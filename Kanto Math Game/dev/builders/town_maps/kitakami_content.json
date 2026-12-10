@@ -885,35 +885,25 @@
   "sp_trainer_05 at 609,1573: an Ogre Clan spot (post-story, D2)",
   "sp_trainer_06 at 1200,1148: an Ogre Clan spot (post-story, D2)",
   "sp_trainer_07 at 1000,985: an Ogre Clan spot (post-story, D2)",
-  "ball CHILLING_WATERHEAD 48,41: Ice Stone (not in our game)",
-  "ball CHILLING_WATERHEAD 54,49: Shiny Stone (not in our game)",
   "ball CHILLING_WATERHEAD 36,19: Ghost Tera Shard (not in our game)",
   "ball ONI_MOUNTAIN 74,88: Unremarkable Teacup (not in our game)",
-  "ball FELLHORN_GORGE 178,219: Moon Stone (not in our game)",
   "ball PARADISE_BARRENS 223,282: Unremarkable Teacup (not in our game)",
   "ball KITAKAMI_WILDS 310,327: Masterpiece Teacup (not in our game)",
   "ball KITAKAMI_HALL 90,19: Fire Tera Shard (not in our game)",
-  "ball ONI_MOUNTAIN 465,271: Fire Stone (not in our game)",
   "ball INFERNAL_PASS 218,56: Normal Tera Shard (not in our game)",
-  "ball ONI_MOUNTAIN 354,173: Dawn Stone (not in our game)",
   "ball INFERNAL_PASS 144,160: Ice Tera Shard (not in our game)",
   "ball INFERNAL_PASS 241,153: Poison Tera Shard (not in our game)",
   "ball INFERNAL_PASS 239,179: Steel Tera Shard (not in our game)",
   "ball INFERNAL_PASS 175,168: Fairy Tera Shard (not in our game)",
   "ball INFERNAL_PASS 217,193: Dragon Tera Shard (not in our game)",
   "ball WISTFUL_FIELDS 186,162: Rock Tera Shard (not in our game)",
-  "ball WISTFUL_FIELDS 146,107: Thunder Stone (not in our game)",
   "ball ONI_MOUNTAIN 13,262: Electric Tera Shard (not in our game)",
   "ball MOSSFELL_CONFLUENCE 102,127: Flying Tera Shard (not in our game)",
   "ball FELLHORN_GORGE 114,205: Water Tera Shard (not in our game)",
-  "ball FELLHORN_GORGE 171,71: Water Stone (not in our game)",
   "ball PARADISE_BARRENS 281,180: Psychic Tera Shard (not in our game)",
-  "ball PARADISE_BARRENS 351,254: Sun Stone (not in our game)",
   "ball PARADISE_BARRENS 287,206: Ground Tera Shard (not in our game)",
   "ball KITAKAMI_WILDS 385,232: Reaper Cloth (not in our game)",
   "ball KITAKAMI_WILDS 402,192: Grass Tera Shard (not in our game)",
-  "ball KITAKAMI_WILDS 391,247: Dusk Stone (not in our game)",
-  "ball KITAKAMI_WILDS 264,299: Leaf Stone (not in our game)",
   "ball KITAKAMI_WILDS 5,180: Fighting Tera Shard (not in our game)",
   "hidden WISTFUL_FIELDS 191,481: area 7 lake - no table or no item we have",
   "hidden FELLHORN_GORGE 72,128: area 9 lake - no table or no item we have",
@@ -1419,6 +1409,17 @@
   },
   {
    "map": "CHILLING_WATERHEAD",
+   "x": 48,
+   "y": 41,
+   "flag": "pd_kt_chilling_waterhead_20",
+   "item": "ICE_STONE",
+   "num": 1,
+   "name": "Ice Stone",
+   "rare": false,
+   "src": "dun_itemball_su1_area05_10"
+  },
+  {
+   "map": "CHILLING_WATERHEAD",
    "x": 62,
    "y": 45,
    "flag": "pd_kt_chilling_waterhead_9",
@@ -1438,6 +1439,17 @@
    "name": "Antidote",
    "rare": false,
    "src": "dun_itemball_su1_area05_12"
+  },
+  {
+   "map": "CHILLING_WATERHEAD",
+   "x": 54,
+   "y": 49,
+   "flag": "pd_kt_chilling_waterhead_21",
+   "item": "SHINY_STONE",
+   "num": 1,
+   "name": "Shiny Stone",
+   "rare": false,
+   "src": "dun_itemball_su1_area05_13"
   },
   {
    "map": "CHILLING_WATERHEAD",
@@ -1680,6 +1692,17 @@
    "name": "Razor Fang",
    "rare": false,
    "src": "dun_itemball_su1_area07_3"
+  },
+  {
+   "map": "FELLHORN_GORGE",
+   "x": 178,
+   "y": 219,
+   "flag": "pd_kt_fellhorn_gorge_44",
+   "item": "MOON_STONE",
+   "num": 1,
+   "name": "Moon Stone",
+   "rare": false,
+   "src": "dun_itemball_su1_area08"
   },
   {
    "map": "FELLHORN_GORGE",
@@ -4730,6 +4753,17 @@
   },
   {
    "map": "ONI_MOUNTAIN",
+   "x": 465,
+   "y": 271,
+   "flag": "pd_kt_oni_mountain_71",
+   "item": "FIRE_STONE",
+   "num": 1,
+   "name": "Fire Stone",
+   "rare": false,
+   "src": "itemball_su1_area03_9"
+  },
+  {
+   "map": "ONI_MOUNTAIN",
    "x": 426,
    "y": 314,
    "flag": "pd_kt_oni_mountain_30",
@@ -5323,6 +5357,17 @@
    "src": "itemball_su1_area05_30"
   },
   {
+   "map": "ONI_MOUNTAIN",
+   "x": 354,
+   "y": 173,
+   "flag": "pd_kt_oni_mountain_72",
+   "item": "DAWN_STONE",
+   "num": 1,
+   "name": "Dawn Stone",
+   "rare": false,
+   "src": "itemball_su1_area05_31"
+  },
+  {
    "map": "INFERNAL_PASS",
    "x": 122,
    "y": 191,
@@ -5783,6 +5828,17 @@
    "name": "Dive Ball",
    "rare": false,
    "src": "itemball_su1_area07_35"
+  },
+  {
+   "map": "WISTFUL_FIELDS",
+   "x": 146,
+   "y": 107,
+   "flag": "pd_kt_wistful_fields_60",
+   "item": "THUNDER_STONE",
+   "num": 1,
+   "name": "Thunder Stone",
+   "rare": false,
+   "src": "itemball_su1_area07_36"
   },
   {
    "map": "WISTFUL_FIELDS",
@@ -6391,6 +6447,17 @@
   },
   {
    "map": "FELLHORN_GORGE",
+   "x": 171,
+   "y": 71,
+   "flag": "pd_kt_fellhorn_gorge_45",
+   "item": "WATER_STONE",
+   "num": 1,
+   "name": "Water Stone",
+   "rare": false,
+   "src": "itemball_su1_area09_23"
+  },
+  {
+   "map": "FELLHORN_GORGE",
    "x": 147,
    "y": 56,
    "flag": "pd_kt_fellhorn_gorge_29",
@@ -6729,6 +6796,17 @@
    "name": "Exp. Candy S",
    "rare": false,
    "src": "itemball_su1_area10_23"
+  },
+  {
+   "map": "PARADISE_BARRENS",
+   "x": 351,
+   "y": 254,
+   "flag": "pd_kt_paradise_barrens_59",
+   "item": "SUN_STONE",
+   "num": 1,
+   "name": "Sun Stone",
+   "rare": false,
+   "src": "itemball_su1_area10_24"
   },
   {
    "map": "PARADISE_BARRENS",
@@ -7480,6 +7558,17 @@
   },
   {
    "map": "KITAKAMI_WILDS",
+   "x": 391,
+   "y": 247,
+   "flag": "pd_kt_kitakami_wilds_119",
+   "item": "DUSK_STONE",
+   "num": 1,
+   "name": "Dusk Stone",
+   "rare": false,
+   "src": "itemball_su1_area11_45"
+  },
+  {
+   "map": "KITAKAMI_WILDS",
    "x": 370,
    "y": 244,
    "flag": "pd_kt_kitakami_wilds_69",
@@ -7719,6 +7808,17 @@
    "name": "Hyper Potion",
    "rare": false,
    "src": "itemball_su1_area11_66"
+  },
+  {
+   "map": "KITAKAMI_WILDS",
+   "x": 264,
+   "y": 299,
+   "flag": "pd_kt_kitakami_wilds_120",
+   "item": "LEAF_STONE",
+   "num": 1,
+   "name": "Leaf Stone",
+   "rare": false,
+   "src": "itemball_su1_area11_67"
   },
   {
    "map": "KITAKAMI_WILDS",
@@ -8153,7 +8253,7 @@
    "map": "INFERNAL_PASS",
    "x": 224,
    "y": 147,
-   "item": "GREAT_BALL",
+   "item": "POKE_BALLS",
    "biome": "rocky_area"
   },
   {
@@ -8657,7 +8757,7 @@
    "map": "WISTFUL_FIELDS",
    "x": 144,
    "y": 41,
-   "item": "SUPER_POTION",
+   "item": "FIRE_STONE",
    "biome": "rocky_area"
   },
   {
@@ -9434,7 +9534,7 @@
    "map": "KITAKAMI_ROAD",
    "x": 384,
    "y": 115,
-   "item": "POTION",
+   "item": "WATER_STONE",
    "biome": "riverside"
   },
   {
@@ -9518,7 +9618,7 @@
    "map": "WISTFUL_FIELDS",
    "x": 164,
    "y": 139,
-   "item": "POKE_BALLS",
+   "item": "SUPER_POTION",
    "biome": "rocky_area"
   },
   {
@@ -9644,7 +9744,7 @@
    "map": "KITAKAMI_ROAD",
    "x": 357,
    "y": 106,
-   "item": "POTION",
+   "item": "WATER_STONE",
    "biome": "riverside"
   },
   {
@@ -9665,7 +9765,7 @@
    "map": "WISTFUL_FIELDS",
    "x": 143,
    "y": 61,
-   "item": "POKE_BALLS",
+   "item": "SUPER_POTION",
    "biome": "rocky_area"
   },
   {
@@ -10323,7 +10423,7 @@
    "map": "INFERNAL_PASS",
    "x": 183,
    "y": 200,
-   "item": "GREAT_BALL",
+   "item": "POKE_BALLS",
    "biome": "rocky_area"
   },
   {
@@ -11793,7 +11893,7 @@
    "map": "ONIS_MAW",
    "x": 25,
    "y": 66,
-   "item": "GREAT_BALL",
+   "item": "PARALYZE_HEAL",
    "biome": "rocky_area"
   },
   {
@@ -12528,7 +12628,7 @@
    "map": "WISTFUL_FIELDS",
    "x": 141,
    "y": 111,
-   "item": "SUPER_POTION",
+   "item": "FIRE_STONE",
    "biome": "rocky_area"
   },
   {
@@ -12668,7 +12768,7 @@
    "map": "ONI_MOUNTAIN",
    "x": 397,
    "y": 366,
-   "item": "PARALYZE_HEAL",
+   "item": "SUPER_POTION",
    "biome": "rocky_area"
   },
   {
@@ -12738,7 +12838,7 @@
    "map": "ONI_MOUNTAIN",
    "x": 205,
    "y": 343,
-   "item": "PARALYZE_HEAL",
+   "item": "SUPER_POTION",
    "biome": "rocky_area"
   },
   {
@@ -12843,7 +12943,7 @@
    "map": "WISTFUL_FIELDS",
    "x": 186,
    "y": 10,
-   "item": "POKE_BALLS",
+   "item": "SUPER_POTION",
    "biome": "rocky_area"
   },
   {
@@ -13515,7 +13615,7 @@
    "map": "ONI_MOUNTAIN",
    "x": 224,
    "y": 324,
-   "item": "PARALYZE_HEAL",
+   "item": "SUPER_POTION",
    "biome": "rocky_area"
   },
   {
@@ -13984,7 +14084,7 @@
    "map": "INFERNAL_PASS",
    "x": 162,
    "y": 177,
-   "item": "POKE_BALLS",
+   "item": "SUPER_POTION",
    "biome": "rocky_area"
   },
   {
@@ -15034,7 +15134,7 @@
    "map": "KITAKAMI_ROAD",
    "x": 366,
    "y": 116,
-   "item": "STARDUST",
+   "item": "POTION",
    "biome": "riverside"
   },
   {
@@ -15048,7 +15148,7 @@
    "map": "INFERNAL_PASS",
    "x": 158,
    "y": 149,
-   "item": "POKE_BALLS",
+   "item": "SUPER_POTION",
    "biome": "rocky_area"
   },
   {
@@ -16147,7 +16247,7 @@
    "map": "INFERNAL_PASS",
    "x": 151,
    "y": 160,
-   "item": "SUPER_POTION",
+   "item": "MOON_STONE",
    "biome": "rocky_area"
   },
   {
@@ -16196,7 +16296,7 @@
    "map": "WISTFUL_FIELDS",
    "x": 131,
    "y": 50,
-   "item": "SUPER_POTION",
+   "item": "FIRE_STONE",
    "biome": "rocky_area"
   },
   {
@@ -17484,7 +17584,7 @@
    "map": "INFERNAL_PASS",
    "x": 224,
    "y": 177,
-   "item": "SUPER_POTION",
+   "item": "MOON_STONE",
    "biome": "rocky_area"
   },
   {
@@ -17603,7 +17703,7 @@
    "map": "WISTFUL_FIELDS",
    "x": 150,
    "y": 65,
-   "item": "POTION",
+   "item": "LEAF_STONE",
    "biome": "rocky_area"
   },
   {
@@ -18002,7 +18102,7 @@
    "map": "WISTFUL_FIELDS",
    "x": 212,
    "y": 63,
-   "item": "POKE_BALLS",
+   "item": "SUPER_POTION",
    "biome": "rocky_area"
   },
   {
@@ -18716,7 +18816,7 @@
    "map": "INFERNAL_PASS",
    "x": 159,
    "y": 148,
-   "item": "SUPER_POTION",
+   "item": "MOON_STONE",
    "biome": "rocky_area"
   },
   {
@@ -19290,7 +19390,7 @@
    "map": "INFERNAL_PASS",
    "x": 234,
    "y": 152,
-   "item": "POKE_BALLS",
+   "item": "SUPER_POTION",
    "biome": "rocky_area"
   },
   {
@@ -19444,7 +19544,7 @@
    "map": "INFERNAL_PASS",
    "x": 174,
    "y": 186,
-   "item": "GREAT_BALL",
+   "item": "POKE_BALLS",
    "biome": "rocky_area"
   },
   {
@@ -20291,7 +20391,7 @@
    "map": "KITAKAMI_ROAD",
    "x": 343,
    "y": 104,
-   "item": "POTION",
+   "item": "WATER_STONE",
    "biome": "riverside"
   },
   {
@@ -20403,7 +20503,7 @@
    "map": "ONI_MOUNTAIN",
    "x": 326,
    "y": 365,
-   "item": "SUPER_POTION",
+   "item": "MOON_STONE",
    "biome": "rocky_area"
   },
   {
@@ -20438,7 +20538,7 @@
    "map": "WISTFUL_FIELDS",
    "x": 178,
    "y": 4,
-   "item": "SUPER_POTION",
+   "item": "FIRE_STONE",
    "biome": "rocky_area"
   },
   {
@@ -20935,7 +21035,7 @@
    "map": "KITAKAMI_ROAD",
    "x": 354,
    "y": 115,
-   "item": "POKE_BALLS",
+   "item": "STARDUST",
    "biome": "riverside"
   },
   {
@@ -21012,7 +21112,7 @@
    "map": "ONI_MOUNTAIN",
    "x": 226,
    "y": 335,
-   "item": "SUPER_POTION",
+   "item": "MOON_STONE",
    "biome": "rocky_area"
   },
   {

@@ -5,7 +5,9 @@ Writes REGION_START.PALDEA in assets/data/paldea_area_data.json:
   in Kitakami order - one list, as Kalos keeps its Central, Coastal and Mountain dexes (the Pokedex screen and the
   dex count read it).
 - kitakami_dex: the Kitakami Pokedex (200, in its own order) - Perrin's 150 (src/world/paldea_dex.py).
-dex_range stays (evolution.native_region reads it). The lists are Serebii's Paldea and Kitakami Pokedex pages.
+- blueberry_dex: the Blueberry Pokedex (243, in its own order; the Indigo Disk). dex_list ends with the species it has
+  that the other two lack, in Blueberry order.
+dex_range stays (evolution.native_region reads it). The lists are Serebii's Paldea, Kitakami and Blueberry Pokedex pages.
     python dev/builders/paldea_dex.py
 """
 import json
@@ -62,6 +64,26 @@ Garchomp|Carbink|Salandit|Salazzle|Sneasel|Weavile|Snorunt|Glalie|Froslass|Tynam
 Goodra|Ducklett|Swanna|Chewtle|Drednaw|Cramorant|Pawniard|Bisharp|Kingambit|Mimikyu|Impidimp|Morgrem|Grimmsnarl|Indeedee|
 Basculin|Basculegion|Ursaluna|Okidogi|Munkidori|Fezandipiti|Ogerpon"""
 
+BLUEBERRY = """Doduo|Dodrio|Exeggcute|Exeggutor|Rhyhorn|Rhydon|Rhyperior|Venonat|Venomoth|Elekid|Electabuzz|Electivire|Magby|Magmar|
+Magmortar|Happiny|Chansey|Blissey|Scyther|Scizor|Kleavor|Tauros|Blitzle|Zebstrika|Girafarig|Farigiraf|Sandile|Krokorok|
+Krookodile|Rellor|Rabsca|Rufflet|Braviary|Vullaby|Mandibuzz|Litleo|Pyroar|Deerling|Sawsbuck|Smeargle|Rotom|Milcery|
+Alcremie|Trapinch|Vibrava|Flygon|Pikipek|Trumbeak|Toucannon|Tentacool|Tentacruel|Horsea|Seadra|Kingdra|Bruxish|Cottonee|
+Whimsicott|Comfey|Slakoth|Vigoroth|Slaking|Oddish|Gloom|Vileplume|Bellossom|Diglett|Dugtrio|Grimer|Muk|Zangoose|Seviper|
+Crabrawler|Crabominable|Oricorio|Slowpoke|Slowbro|Slowking|Chinchou|Lanturn|Inkay|Malamar|Luvdisc|Finneon|Lumineon|
+Alomomola|Torkoal|Fletchling|Fletchinder|Talonflame|Dewpider|Araquanid|Tyrogue|Hitmonlee|Hitmonchan|Hitmontop|Geodude|
+Graveler|Golem|Drilbur|Excadrill|Gothita|Gothorita|Gothitelle|Espurr|Meowstic|Minior|Cranidos|Rampardos|Shieldon|
+Bastiodon|Minccino|Cinccino|Skarmory|Swablu|Altaria|Magnemite|Magneton|Magnezone|Plusle|Minun|Scraggy|Scrafty|Golett|
+Golurk|Numel|Camerupt|Sinistea|Polteageist|Porygon|Porygon2|Porygon-Z|Joltik|Galvantula|Tynamo|Eelektrik|Eelektross|
+Beldum|Metang|Metagross|Axew|Fraxure|Haxorus|Seel|Dewgong|Lapras|Qwilfish|Overqwil|Solosis|Duosion|Reuniclus|Snubbull|
+Granbull|Cubchoo|Beartic|Sandshrew|Sandslash|Vulpix|Ninetales|Snover|Abomasnow|Duraludon|Archaludon|Hydrapple|Bulbasaur|
+Ivysaur|Venusaur|Charmander|Charmeleon|Charizard|Squirtle|Wartortle|Blastoise|Chikorita|Bayleef|Meganium|Cyndaquil|
+Quilava|Typhlosion|Totodile|Croconaw|Feraligatr|Treecko|Grovyle|Sceptile|Torchic|Combusken|Blaziken|Mudkip|Marshtomp|
+Swampert|Turtwig|Grotle|Torterra|Chimchar|Monferno|Infernape|Piplup|Prinplup|Empoleon|Snivy|Servine|Serperior|Tepig|
+Pignite|Emboar|Oshawott|Dewott|Samurott|Chespin|Quilladin|Chesnaught|Fennekin|Braixen|Delphox|Froakie|Frogadier|
+Greninja|Rowlet|Dartrix|Decidueye|Litten|Torracat|Incineroar|Popplio|Brionne|Primarina|Grookey|Thwackey|Rillaboom|
+Scorbunny|Raboot|Cinderace|Sobble|Drizzile|Inteleon|Gouging Fire|Raging Bolt|Iron Crown|Iron Boulder|Terapagos|
+Walking Wake|Iron Leaves|Pecharunt"""
+
 
 def _ids(text, by_name):
     out = []
@@ -77,18 +99,24 @@ def _ids(text, by_name):
 def main():
     names = json.load(open(os.path.join(ROOT, "assets", "data", "pokemon_names.json"), encoding="utf-8"))
     by_name = {v: int(k) for k, v in names.items() if str(k).isdigit()}
-    paldea, kitakami = _ids(PALDEA, by_name), _ids(KITAKAMI, by_name)
+    paldea, kitakami, blueberry = _ids(PALDEA, by_name), _ids(KITAKAMI, by_name), _ids(BLUEBERRY, by_name)
     assert len(paldea) == len(set(paldea)) == 400 and len(kitakami) == len(set(kitakami)) == 200, (len(paldea), len(kitakami))
+    assert len(blueberry) == len(set(blueberry)) == 243, len(blueberry)
     dex = paldea + [p for p in kitakami if p not in set(paldea)]
+    dex += [p for p in blueberry if p not in set(dex)]
     path = os.path.join(ROOT, "assets", "data", "paldea_area_data.json")
     raw = open(path, "rb").read().decode("utf-8")
-    raw = re.sub(r'\n      "dex_list": \[[^\]]*\],\n      "kitakami_dex": \[[^\]]*\],', "", raw)   # (a rerun replaces them)
+    crlf = "\r\n" in raw
+    raw = raw.replace("\r\n", "\n")   # (the file's own line ends are put back on writing)
+    raw = re.sub(r'\n      "dex_list": \[[^\]]*\],\n      "kitakami_dex": \[[^\]]*\],(\n      "blueberry_dex": \[[^\]]*\],)?', "", raw)   # (a rerun replaces them)
     anchor = '\n      "dex_extra": [],'
     assert raw.count(anchor) == 1, "REGION_START.PALDEA's dex_extra line moved"
-    raw = raw.replace(anchor, anchor + '\n      "dex_list": %s,\n      "kitakami_dex": %s,' % (json.dumps(dex), json.dumps(kitakami)))
+    raw = raw.replace(anchor, anchor + '\n      "dex_list": %s,\n      "kitakami_dex": %s,\n      "blueberry_dex": %s,' % (
+        json.dumps(dex), json.dumps(kitakami), json.dumps(blueberry)))
     json.loads(raw)
-    open(path, "wb").write(raw.encode("utf-8"))
-    print(f"Paldea dex {len(paldea)} + {len(dex) - len(paldea)} Kitakami-only = {len(dex)}; Kitakami dex {len(kitakami)}")
+    open(path, "wb").write((raw.replace("\n", "\r\n") if crlf else raw).encode("utf-8"))
+    print(f"Paldea dex {len(paldea)} + {len(dex) - len(paldea)} Kitakami/Blueberry-only = {len(dex)}; "
+          f"Kitakami dex {len(kitakami)}; Blueberry dex {len(blueberry)}")
 
 
 if __name__ == "__main__":

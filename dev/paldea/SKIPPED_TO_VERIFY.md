@@ -22,7 +22,7 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 - Oinkologne: the female form isn't separate in our game, so both forms' weights are on 916.
 - Poco Path lighthouse music: Scarlet plays none there (SOUTH_NO_BGM), but ours falls back to the path's track.
 - The Academy's lively track resolves to the same stems as Mesagoza's c01.
-- Area One's east field: not cut (a later batch). SOUTH_PROVINCE_AREA_1, the menu-era key, is left alone.
+- Area One's east field: not cut (a later batch). SOUTH_PROVINCE_AREA_1, the menu-era key, is left alone. **Done (Batch 2):** cut as AREA_ONE_EAST.
 
 ## Pilot close-out (A)
 - Nemona's house: four floor tiles by the side walls (1,2 / 2,2 / 3,2 / 28,2) are shut. The scene has no floor under them, and that made the whole house draw flat.
@@ -69,7 +69,7 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 - Pockets: some seam tiles open onto ground reached only from the other map, as in Scarlet (for example, an Area One Road ball reached from Area Three). These maps are marked "split" for the reach check: Cabo Poco, Poco Path, Area One Road, Area One North, Mesagoza East, Area Three and Area One East.
 - Cortondo has no town music of its own inside AREA_TWO: the whole map plays the South Province field theme. Scarlet switches to the town theme (south_town) in town. The houses play south_town and the Gym lobby gym_front_in_south.
 - Cortondo's four house doors are made up. The file has no doors, because the houses are shut in Scarlet; the door spots come from each house model's door part. The houses' people are ours too (one each, our own words).
-- Katy stands on her court and only talks. Her battle and the Gym test wait for the olive-course engine card.
+- Katy stands on her court and only talks. Her battle and the Gym test wait for the olive-course engine card. **Done:** Katy's Gym Test and battle (cacda4c2a, below).
 - Olive course, pushed one tile at a time (region-paldea's crates). Scarlet rolls the olive with physics, so these are guesses to check:
   - The boards and the goal ramp (up to 4.5 m) are pushed up like flat tiles.
   - The hurdles (1 m) are read as walls, but the olive may roll over them in Scarlet.
@@ -78,7 +78,7 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 - League Reps for Areas Two and Three: none placed. Which trainers count, and the TM, are unknown.
 - Trainer sprites for the Batch 2 classes (worker, chef, businessman, musician, artist, model, karate and the student types) are the nearest existing ones, as in Batch 1.
 - Mario (area15_trainer_businessman_1) stands on AREA_THREE at the nearest open tile to his file spot (3267.6, 1995.5). That spot is in a_w15 (Stony Cliff), just outside AREA_THREE's own ground.
-- Ball items "not in our game" are skipped: Tera Shards, mints, Bottle Cap, Cracked Pot, Gimmighoul Coins and Moon Stone. Check Moon Stone: it should exist.
+- Ball items "not in our game" are skipped: Tera Shards, mints, Bottle Cap, Cracked Pot, Gimmighoul Coins and Moon Stone. Check Moon Stone: it should exist. **12-10:** it does - the evolution stones are cases.STONES, which the ball reader missed; Moon, Sun, Dusk, Dawn, Shiny and Ice Stone balls are placed now (below).
 - Wild levels: AREA_TWO 10, AREA_THREE 12 (the file's median minimum is 10 for both, and trainers go up to Lv 17), AREA_ONE_EAST 7. Check these against canon levels.
 - The whole-area maps have no flat preview in dev/builders/out/maps. They are over 300 tiles a side, and live 3D draws them.
 - Load and frame times, measured in the game (headless, real GPU, 12-07), first entry / later entry / frames:
@@ -111,7 +111,7 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 - The Segin base: its outline runs through open ground (barricades only by the gates). Every seam tile more than 12 tiles from the file's two gate exits is shut on both sides, so the base is walled by an unseen line on its outline (410 tiles). Check this against Scarlet's own fence.
 - The sandwich shop is a talk-only counter. Sandwich making is not built.
 - The Artazon houses (a_t04_i01-03) are shut in Scarlet. Ours use the file's a_t04_i01 inside (a_com_house_a02) for all three, with our own people.
-- The cafe, bakery, canned-food shop and restaurants' doors in Artazon: not opened (no rooms, no door menus yet).
+- The cafe, bakery, canned-food shop and restaurants' doors in Artazon: not opened (no rooms, no door menus yet). **Opened 12-07:** into the shared rooms (Shops, below).
 - 12 of the 30 Sunflora and 6 of the 7 Sunflora pots sit on shut tiles (roofs, hedges, the pots' own models). batch3_spots_tiles.json gives each one's nearest open tile.
 - West Province Area One's split line follows cliff bands (west_one_split.json: 5 walkable 4 m cells cross it, against 204 on a straight line at north 2200). The two halves meet on 26-29 seam tiles, all around x 614-698.
 - Area Four's Center and West One's south-west Center sit on an outline: their shop counters fell in the next map. Each has one nurse, with the clerk standing on the other nurse spot.
@@ -138,7 +138,7 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 - The Schedar base plays East Province's field track (east_normal), as the file's area table gives it. The base's event music is region-paldea's.
 - The Schedar base: as with the Segin base, every seam tile more than 12 tiles from its two gates (both onto East One) is shut on both sides, and its edges with Artazon and Area Three are shut whole: 250 tiles. 53 seam tiles stay at the gates. Check this against Scarlet's own fence.
 - Levincia's two inner districts (town_c03_02 / _03 streaming scenes) and Zapapico's small props are missing from the field pack the placement index reads. svscene.EXTRA_SCENES reads them from their copies in the resident_gym_koori_course packs. Mesagoza's town_c01_01 and parts of Cortondo's are missing too and are left out, so the built towns don't change. To check whether the built towns lack people or doors because of it.
-- Levincia's shops, restaurants and stands: not opened. They wait on Jordan's shop rule (paldea2/batch4/SHOP_LIST.md). Cosmetic shops (hair salon, boutiques, eyewear, phone shops, picnic goods) stay shut under that rule.
+- Levincia's shops, restaurants and stands: not opened. They wait on Jordan's shop rule (paldea2/batch4/SHOP_LIST.md). Cosmetic shops (hair salon, boutiques, eyewear, phone shops, picnic goods) stay shut under that rule. **Opened 12-07:** under that rule (Shops, below).
 - The towns' own sandwich rooms (a_c01_sandwich01-06, a_t03/t04/t07_sandwich01, a_c03_sandwich01/02) and Levincia's hair salon (a_c03_hairsalon01) have no model or collision in this copy of Scarlet.
 - Hidden spots with no draw table in the file: in East Province Areas One to Three (rocky_area, town, ocean and others; listed in paldea_content.json "skipped").
 - New trainer class: waiter (exdy_waiter, hg_waiter).
@@ -155,7 +155,7 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
   - Sure Cans, Aquiesta Supermarket, Chansey Supply and Delibird Presents: a_sch_shop01 (the Academy store).
   - Verify that one room per kind reads right in every town, and the clerk spots behind each counter.
 - Names are from Serebii's Paldea pages, so the '?' marks are cleared: Chansey Supply, Delibird Presents, Sure Cans, Aquiesta Supermarket, Artisan Bakery, Every Wich Way, Seabreeze Cafe, Go-For-Broke Grill, Seafood Fresco, Sushi High Roller, Jade Palace Garden, Gastronome En Famille, Barato's, Smoochurro, Kanto Crepes, Sugar-N-Ice. Two file kinds are still ours: deli = Deli Cioso, patisserie = 'Patisserie'; both are only building fronts, so shut.
-- Menus are not in yet: meal clerks say 'not ready' (region-paldea's meal engine reads each clerk's "meal"). The store clerks use the plain SHOP stock with a "shop" tag (ingredients, medicine, items); their own Serebii stock is to verify.
+- Menus are not in yet: meal clerks say 'not ready' (region-paldea's meal engine reads each clerk's "meal"). **Menus in 12-07** (src/world/meals.py; check paldea_meals). The store clerks use the plain SHOP stock with a "shop" tag (ingredients, medicine, items); their own Serebii stock is to verify.
 - Shop doors have no building letter (23 letters can't cover Mesagoza's fronts): a D in the picture's own wall.
 - Shut, cosmetic: hair salons (2), bag/hat/shoe/sock boutiques (8), eyewear (2), ride gear (1), phone carriers (3), phone cases (5), Picnic Knacks (2).
 - Shut, building fronts the file gives no door: banks (2), post offices (2), bookshops (2), variety stores (5), and food or item fronts with no door: in Mesagoza 1 Chansey Supply, 1 Sure Cans, 1 bakery, 1 cafe, 1 deli, 1 Spanish bar, 1 family restaurant, 1 seafood and 1 sandwich shop; in Artazon 1 bakery, 1 cafe and 1 deli; in Cortondo a deli and a patisserie; in Levincia 1 deli, 1 seafood and 1 sushi.
@@ -199,7 +199,7 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 
 ## Batch 6 build (paldea-2, 12-08)
 - Maps: Medali, Montenevera, Dalizapa Passage, West Province Area Three and Glaseado Mountain, all whole (paldea2/batch6/BATCH6_BLOCKOUT.md, Jordan 12-08). Tagtree re-exported with its box to north 3624 (the 797-cell gap Batch 5 left); no ball changed its flag.
-- Glaseado is a_w17 plus a_w19's ground east of x 2440 and south of north 4170, cut on straight lines, not yet moved onto a ridge or cliff top. The Batch 8 Gym (door 2842,3746) is inside it and shut until Batch 8.
+- Glaseado is a_w17 plus a_w19's ground east of x 2440 and south of north 4170, cut on straight lines, not yet moved onto a ridge or cliff top. The Batch 8 Gym (door 2842,3746) is inside it and shut until Batch 8. **Opened in Batch 8** (GLASEADO_GYM).
 - Dalizapa Passage is a new kind of map, a tunnel under Glaseado's ground (the cave-floor mode: svgrid.cave_floor, svexport3d cave=, paldea_import CAVES). Its walked floor is the cave models' floors more than 2 m under the height map, carried on over ground at the height map's own height only in a pit 30 m or more under the ground within 16 m: the Center's cavern, and the two mouths' ends. Over the tunnel, its 3D view drops the terrain, every face more than 8 m over the walked floor, and every downward face (the ceilings). To check in game: the walls are tall enough, nothing hangs over the view, the Center's cavern looks right, and the cavern is a cave in Scarlet and not open to the sky. Looked 12-08 (dz_tunnel.png): the tunnel shows white sky through gaps and missing rock faces; sent to paldea-2. Glaseado keeps the surface over the tunnel, except the cavern.
 - Dalizapa joins other maps only from its two mouths, and only where the two grounds are within 3 m (paldea.py CAVE_MAPS). Check both mouths in game.
 - Music: Medali's town state (SET_STATE_WEST_T06) and the cave's (SET_STATE_CAVE_M_IN) don't resolve to a stream (svmusic). Medali plays Porto Marinada's town track (west_t05) and Dalizapa Glaseado's (north_normal) for now. Montenevera plays north_town, Glaseado north_normal, West Three west_mountain. Montenevera's Gym lobby plays gym_front_in_north and Medali's gym_front_in_west.
@@ -352,7 +352,7 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
   - The legends' moves and Tera types are not set (level-up moves, no Tera).
 - Area Zero folded into the walk (Jordan's pick):
   - The menu-only Area Zero, Zero Lab, Great Crater and Ruinous Shrines (and their four shrines) are gone from the area data, map points, levels and route recipes. Their old wild pools are left in the file, unused.
-  - The DLC's Area Zero Underdepths entry stays for build_dlc.py, but nothing leads to it now (its way back points at the walked Zero Lab). Terapagos waits in the lab's machine room behind the old Blueberry gates. The Underdepths' own wild Pokemon are not walked.
+  - The DLC's Area Zero Underdepths entry stays for build_dlc.py, but nothing leads to it now (its way back points at the walked Zero Lab). Terapagos waits in the lab's machine room behind the old Blueberry gates. The Underdepths' own wild Pokemon are not walked. **12-10: D4 builds the Underdepths and Terapagos (Jordan's Indigo Disk picks).**
   - Each level's wild Pokemon come from Bulbapedia's Area Zero tables. The Small Cave, Station No. 3 Cave, Waterfall Cave and Grassy Cave tables count as the Lower Field. Bulbapedia's bold after-the-ending level ranges are not used: levels follow our usual rule.
   - Your own Koraidon / Miraidon after the ending: Lv72, in the Zero Lab's machine room. Serebii lists it as caught in Area Zero; the exact spot and level are unverified (Bulbapedia refused the fetch).
   - Walking Wake (Scarlet) and Iron Leaves (Violet) after the ending, Lv75, by the lab's door. In Scarlet they came from events and The Indigo Disk; the old menu offered them after the Champion, so they stay. The Blueberry four, also Lv75, keep the old menu's bb_league_champion gate. Each version gets its own, as in the DLC.
@@ -414,6 +414,29 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 - The den's rim tiles fell through to the grass 80 m under its floor model, so you arrived standing on the grass. Fixed: kitakami_import FLOOR_MIN shuts every tile under 300 (svgrid units); 17 floor tiles left, the 1 m lip read as a climb wall opened (paldea.py), and a mouth joins it to Oni Mountain's stone bridge (363,273) at the same height (paldea.py: caves no 4 m mouth reached join within 12 m).
 - Skipped: the den is still drawn as a cave (the cut 8 m over its floor), so the cliffs round it and Ogerpon's oak 30 m up do not show; the sky around is dark. Tried: drawn as a place (the grass under it came back over the floor) and a taller cave cut (no change). To verify at the end: what the den should look like from the game's camera.
 
-## The Paldea and Kitakami Pokedexes (region-paldea, 12-09; dev/builders/paldea_dex.py)
-- REGION_START.PALDEA.dex_list is Serebii's Paldea Pokedex (400, its own order), then the 99 Kitakami species it lacks, in Kitakami order (499). kitakami_dex is the Kitakami Pokedex's 200. Blueberry's 243 come with D3-D4.
-- Not audited: that each of the 499 can be had in one playthrough of each version. A rough pass found 39 not named in any Paldea pool or event list (mostly evolutions such as Chandelure, Dusknoir, Politoed and Milotic, plus the story legends); check their items and trades.
+## The Paldea, Kitakami and Blueberry Pokedexes (region-paldea, 12-09 / 12-10; dev/builders/paldea_dex.py)
+- REGION_START.PALDEA.dex_list is Serebii's Paldea Pokedex (400, its own order), then the 99 Kitakami species it lacks (Kitakami order), then the 165 Blueberry species the other two lack (Blueberry order): 664. kitakami_dex is the Kitakami Pokedex's 200, blueberry_dex the Blueberry Pokedex's 243 (Serebii's page, 12-10).
+- Audit 12-10 (every wild pool, raid den, event and gift, then evolutions and breeding): all 499 of Paldea and Kitakami have a way in, except Basculegion (below). The story legends (the four Treasures of Ruin, Koraidon / Miraidon, the Loyal Three, Ogerpon, the Bloodmoon Ursaluna) are events. Blueberry's 156 others come with D3-D5.
+- Evolution stones: the Moon, Sun, Dusk, Dawn, Shiny and Ice Stone item balls had been skipped as "not in our game" (the reader missed cases.STONES), so Clefable, Wigglytuff, Sunflora, Mismagius, Honchkrow, Chandelure, Gallade, Froslass, Florges, Cetitan and the rest had no stone. Fixed 12-10 (paldea_content._known): the balls are placed. Fire, Water, Thunder and Leaf are also at Delibird Presents.
+- Basculegion: Scarlet's Kitakami has White-Striped Basculin on its rivers and lakes (pokedata_su1 biomes 8/9), and it evolves after 294 recoil damage. Ours had none. Fixed 12-10: White-Striped Basculin (2059, the Hisuian form) is on Kitakami's Surf table, and regional forms evolve in Paldea (evolution.regional_step_allowed: regional_forms.FORMS_IN_THE_WILD). Check a Basculin evolving in game.
+- Ursaluna (plain) is Peat Block + full moon from Ursaring, which needs Legends: Arceus in Scarlet; the Kitakami dex's entry is the Bloodmoon form (Perrin's event). Not added.
+- Trade evolutions (Politoed, Dusknoir, Milotic, Scizor and others) use our game's held-item rules: not checked here.
+
+## Kitakami's water (region-paldea, 12-10)
+- Kitakami's rivers, lakes and ponds were walked as land (their water is see-through models, not the height map). Now water, "o", from Scarlet's own water models (kanto_handoff/paldea_rom_tools/kitakami_water.py; svgrid.WATER_TOP, set by kitakami_import): a tile whose water top is over 0.3 m above its floor. About 29,000 tiles across 13 maps; Apple Hills, Kitakami Hall, Paradise Barrens and the Dreaded Den have none. Only the walk rows changed (paldea_geo.json); the 3D scenes were not re-exported.
+- Kitakami can come before the ride swims (pd_bombirdier), so every person, item and story spot stays reachable on foot: the path to them crosses the water as a ford (svgrid.join, swim off). In Scarlet the ride swims there from the start of the DLC. Check the fords in game.
+- Shallow water (0.3 m or less) stays walkable land. Waterfalls and rapids are water like the rest.
+- Caves read only their own pool models (the river over Oni Mountain's cave is not its water). Oni Mountain's cave is kept dry: its pool model (ground_un_dlc1_area06_cave01_water01) lies 3-10 m over our cave floor across the whole west chamber and the way to Infernal Pass. Look at it in game: either our cave floor is the wrong layer there, or Scarlet's chamber is a pool you swim. Chilling Waterhead has its pools.
+- Walkable patches of 4 tiles or fewer with only water and walls around them (rocks in a pool) are water too (kitakami_import._islands_to_water).
+- Surf tables (dev/builders/kitakami_surf.py): KITAKAMI_SURF (Scarlet's river and lake swimmers) on nine places, KITAKAMI_CAVE_SURF (the cave water's: Feebas, Tynamo, Barboach...) on Chilling Waterhead (the one cave with its own pools: Oni Mountain's cave is kept dry, Oni's Maw has none). No version swap on Surf tables, so Cramorant (Scarlet only) is in both. Levels are each place's.
+
+## The Terarium, D3-B (paldea-2, 12-10; block-out paldea2/d3/D3A_BLOCKOUT.md)
+- Blueberry Academy's way into the Terarium: the file gives Central Plaza no door, so the Entrance Hall's escalators (its south end) come down to a door placed beside the plaza's Pokemon Center counter. To verify: where the Academy meets the plaza in Scarlet. The hall's front doors (north end) stay shut till the flight scene.
+- Central Plaza's SE corner (x116-152, y79-126 on the plaza map) is a terrace 82-89 m high, walled from the plaza's floor (about 75 m): it leads only into the Savanna. So the plaza's floor walks straight into Coastal, Canyon and Polar, and the Savanna is reached through Coastal or Canyon. To verify: whether a ramp joins them in Scarlet (the block-out said all four on foot).
+- The menu-era plaza battle with Carmine (TERARIUM_CENTRAL_PLAZA on_enter_event) still fires on entering the walked plaza after The Way Home; the story part redoes it.
+- Which model is which: a_sch_2_class1/2 named Classroom 1-4 and 3-2, dorm01-03 yours, Carmine's and Kieran's (Kieran's is post-Mochi Mayhem in Scarlet; it is on the lift from the start here).
+- The Club Room: only the first look (clubroom01) built; looks 02-08 are decor - shut (cosmetic, Jordan's pick). Its computer sells the four biome upgrades at 200 BP each: our price, to check against Scarlet's. Invited trainers and the tutors come with the story part.
+- The School Store: Dragon Scale, Protector, Electirizer, Magmarizer, Dubious Disc and Metal Alloy left out (not in our game). The Cafeteria's meals (their battle boosts) not built: a cook who talks.
+- League Club members: one team each (the Terarium is after The Way Home); their battle pictures are Paldea students' / Black 2 Ace Trainers' stand-ins; they walk on Blueberry's own student sheets.
+- Item balls: Tera Shards, Sweets and the evolution items above skipped (not in our game). Hidden items: (area, biome) pairs with no table skipped (cache/hidden_biome_su2.json, read off hiddenItemBiomeTable_su2).
+- Wild Pokemon: where each lives from IGN's Blueberry Pokedex (the file's biome numbers aren't the maps); weights from the file's pokedata_su2. One pool per map (no per-biome, time-of-day or water pools); the 30 small caves take their biome's pool. Torchlit Labyrinth's upgrade comes with Coastal's, Chargestone's with Polar's.

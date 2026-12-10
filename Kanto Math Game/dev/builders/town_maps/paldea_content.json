@@ -10004,6 +10004,17 @@
   },
   {
    "map": "AREA_FOUR",
+   "x": 203,
+   "y": 348,
+   "flag": "pd_area_four_136",
+   "item": "WATER_STONE",
+   "num": 1,
+   "name": "Water Stone",
+   "rare": false,
+   "src": "itemball_area05_30"
+  },
+  {
+   "map": "AREA_FOUR",
    "x": 37,
    "y": 79,
    "flag": "pd_area_four_49",
@@ -10881,6 +10892,17 @@
    "name": "X Sp. Def",
    "rare": false,
    "src": "itemball_area06_2"
+  },
+  {
+   "map": "SOUTH_SIX",
+   "x": 327,
+   "y": 138,
+   "flag": "pd_south_six_52",
+   "item": "SHINY_STONE",
+   "num": 1,
+   "name": "Shiny Stone",
+   "rare": false,
+   "src": "itemball_area06_20"
   },
   {
    "map": "ALFORNADA_CAVERN",
@@ -13084,6 +13106,17 @@
   },
   {
    "map": "AREA_THREE",
+   "x": 356,
+   "y": 141,
+   "flag": "pd_area_three_162",
+   "item": "MOON_STONE",
+   "num": 1,
+   "name": "Moon Stone",
+   "rare": false,
+   "src": "itemball_area08_10"
+  },
+  {
+   "map": "AREA_THREE",
    "x": 446,
    "y": 37,
    "flag": "pd_area_three_10",
@@ -14668,6 +14701,17 @@
   },
   {
    "map": "WEST_ONE_NORTH",
+   "x": 374,
+   "y": 415,
+   "flag": "pd_west_one_north_113",
+   "item": "SUN_STONE",
+   "num": 1,
+   "name": "Sun Stone",
+   "rare": false,
+   "src": "itemball_area09_118"
+  },
+  {
+   "map": "WEST_ONE_NORTH",
    "x": 328,
    "y": 441,
    "flag": "pd_west_one_north_12",
@@ -15140,6 +15184,17 @@
    "src": "itemball_area09_158"
   },
   {
+   "map": "WEST_ONE_NORTH",
+   "x": 279,
+   "y": 503,
+   "flag": "pd_west_one_north_114",
+   "item": "THUNDER_STONE",
+   "num": 1,
+   "name": "Thunder Stone",
+   "rare": false,
+   "src": "itemball_area09_159"
+  },
+  {
    "map": "WEST_ONE_SOUTH",
    "x": 301,
    "y": 379,
@@ -15578,6 +15633,17 @@
    "name": "Poké Doll",
    "rare": false,
    "src": "itemball_area09_34"
+  },
+  {
+   "map": "WEST_ONE_NORTH",
+   "x": 555,
+   "y": 427,
+   "flag": "pd_west_one_north_115",
+   "item": "THUNDER_STONE",
+   "num": 1,
+   "name": "Thunder Stone",
+   "rare": false,
+   "src": "itemball_area09_35"
   },
   {
    "map": "AREA_TWO",
@@ -16348,6 +16414,17 @@
    "name": "Max Elixir",
    "rare": false,
    "src": "itemball_area10_13"
+  },
+  {
+   "map": "CASCARRAFA",
+   "x": 82,
+   "y": 138,
+   "flag": "pd_cascarrafa_25",
+   "item": "WATER_STONE",
+   "num": 1,
+   "name": "Water Stone",
+   "rare": false,
+   "src": "itemball_area10_14"
   },
   {
    "map": "CASCARRAFA",
@@ -17638,6 +17715,17 @@
   },
   {
    "map": "PORTO_MARINADA",
+   "x": 23,
+   "y": 12,
+   "flag": "pd_porto_marinada_14",
+   "item": "MOON_STONE",
+   "num": 1,
+   "name": "Moon Stone",
+   "rare": false,
+   "src": "itemball_area11_47"
+  },
+  {
+   "map": "PORTO_MARINADA",
    "x": 86,
    "y": 94,
    "flag": "pd_porto_marinada_4",
@@ -18374,6 +18462,17 @@
    "src": "itemball_area12_109"
   },
   {
+   "map": "WEST_THREE",
+   "x": 95,
+   "y": 339,
+   "flag": "pd_west_three_116",
+   "item": "DAWN_STONE",
+   "num": 1,
+   "name": "Dawn Stone",
+   "rare": false,
+   "src": "itemball_area12_11"
+  },
+  {
    "map": "DALIZAPA",
    "x": 68,
    "y": 127,
@@ -18625,6 +18724,17 @@
    "name": "Burn Heal",
    "rare": false,
    "src": "itemball_area12_130"
+  },
+  {
+   "map": "WEST_ONE_NORTH",
+   "x": 762,
+   "y": 188,
+   "flag": "pd_west_one_north_116",
+   "item": "DUSK_STONE",
+   "num": 1,
+   "name": "Dusk Stone",
+   "rare": false,
+   "src": "itemball_area12_131"
   },
   {
    "map": "CASSEROYA",
@@ -20234,6 +20344,17 @@
   },
   {
    "map": "TAGTREE",
+   "x": 216,
+   "y": 165,
+   "flag": "pd_tagtree_44",
+   "item": "LEAF_STONE",
+   "num": 1,
+   "name": "Leaf Stone",
+   "rare": false,
+   "src": "itemball_area13_5"
+  },
+  {
+   "map": "TAGTREE",
    "x": 164,
    "y": 235,
    "flag": "pd_tagtree_25",
@@ -20770,6 +20891,17 @@
    "name": "Heal Ball",
    "rare": false,
    "src": "itemball_area14_139"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 515,
+   "y": 142,
+   "flag": "pd_east_three_183",
+   "item": "SUN_STONE",
+   "num": 1,
+   "name": "Sun Stone",
+   "rare": false,
+   "src": "itemball_area14_14"
   },
   {
    "map": "EAST_THREE",
@@ -21422,6 +21554,17 @@
   },
   {
    "map": "EAST_THREE",
+   "x": 681,
+   "y": 175,
+   "flag": "pd_east_three_184",
+   "item": "DAWN_STONE",
+   "num": 1,
+   "name": "Dawn Stone",
+   "rare": false,
+   "src": "itemball_area14_52"
+  },
+  {
+   "map": "EAST_THREE",
    "x": 690,
    "y": 174,
    "flag": "pd_east_three_100",
@@ -21452,6 +21595,17 @@
    "name": "Energy Root",
    "rare": false,
    "src": "itemball_area14_55"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 683,
+   "y": 164,
+   "flag": "pd_east_three_185",
+   "item": "FIRE_STONE",
+   "num": 1,
+   "name": "Fire Stone",
+   "rare": false,
+   "src": "itemball_area14_56"
   },
   {
    "map": "EAST_THREE",
@@ -23027,6 +23181,17 @@
    "src": "itemball_area15_69"
   },
   {
+   "map": "LEVINCIA",
+   "x": 163,
+   "y": 129,
+   "flag": "pd_levincia_43",
+   "item": "THUNDER_STONE",
+   "num": 1,
+   "name": "Thunder Stone",
+   "rare": false,
+   "src": "itemball_area15_7"
+  },
+  {
    "map": "SCHEDAR_BASE",
    "x": 94,
    "y": 43,
@@ -23487,6 +23652,17 @@
    "name": "Hyper Potion",
    "rare": false,
    "src": "itemball_area16_19"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 317,
+   "y": 339,
+   "flag": "pd_east_two_38",
+   "item": "FIRE_STONE",
+   "num": 1,
+   "name": "Fire Stone",
+   "rare": false,
+   "src": "itemball_area16_2"
   },
   {
    "map": "EAST_TWO",
@@ -25085,6 +25261,17 @@
   },
   {
    "map": "DALIZAPA",
+   "x": 299,
+   "y": 69,
+   "flag": "pd_dalizapa_59",
+   "item": "ICE_STONE",
+   "num": 1,
+   "name": "Ice Stone",
+   "rare": false,
+   "src": "itemball_area17_30"
+  },
+  {
+   "map": "DALIZAPA",
    "x": 533,
    "y": 254,
    "flag": "pd_dalizapa_17",
@@ -26053,6 +26240,17 @@
   },
   {
    "map": "SOCARRAT_TRAIL",
+   "x": 331,
+   "y": 47,
+   "flag": "pd_socarrat_trail_42",
+   "item": "SHINY_STONE",
+   "num": 1,
+   "name": "Shiny Stone",
+   "rare": false,
+   "src": "itemball_area18_113"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
    "x": 336,
    "y": 110,
    "flag": "pd_socarrat_trail_14",
@@ -26933,6 +27131,17 @@
   },
   {
    "map": "CASSEROYA",
+   "x": 157,
+   "y": 335,
+   "flag": "pd_casseroya_157",
+   "item": "THUNDER_STONE",
+   "num": 1,
+   "name": "Thunder Stone",
+   "rare": false,
+   "src": "itemball_area18_75"
+  },
+  {
+   "map": "CASSEROYA",
    "x": 152,
    "y": 322,
    "flag": "pd_casseroya_110",
@@ -27425,6 +27634,17 @@
    "name": "Awakening",
    "rare": false,
    "src": "itemball_area19_16"
+  },
+  {
+   "map": "MONTENEVERA",
+   "x": 67,
+   "y": 63,
+   "flag": "pd_montenevera_6",
+   "item": "DUSK_STONE",
+   "num": 1,
+   "name": "Dusk Stone",
+   "rare": false,
+   "src": "itemball_area19_17"
   },
   {
    "map": "GLASEADO_NORTH",
@@ -27931,6 +28151,17 @@
    "name": "Revive",
    "rare": false,
    "src": "itemball_area19_61"
+  },
+  {
+   "map": "GLASEADO_NORTH",
+   "x": 272,
+   "y": 452,
+   "flag": "pd_glaseado_north_94",
+   "item": "ICE_STONE",
+   "num": 1,
+   "name": "Ice Stone",
+   "rare": false,
+   "src": "itemball_area19_62"
   },
   {
    "map": "GLASEADO_NORTH",
@@ -30527,6 +30758,17 @@
    "name": "Full Restore",
    "rare": false,
    "src": "itemball_area22_53"
+  },
+  {
+   "map": "NORTH_TWO",
+   "x": 275,
+   "y": 326,
+   "flag": "pd_north_two_110",
+   "item": "LEAF_STONE",
+   "num": 1,
+   "name": "Leaf Stone",
+   "rare": false,
+   "src": "itemball_area22_54"
   },
   {
    "map": "NORTH_TWO",
@@ -38940,7 +39182,7 @@
    "map": "SOUTH_SIX",
    "x": 284,
    "y": 142,
-   "item": "HARD_STONE",
+   "item": "DUSK_STONE",
    "biome": "cave"
   },
   {
@@ -38968,7 +39210,7 @@
    "map": "SOUTH_SIX",
    "x": 291,
    "y": 151,
-   "item": "POTION",
+   "item": "SUPER_POTION",
    "biome": "cave"
   },
   {
@@ -42384,14 +42626,14 @@
    "map": "ASADO_DESERT",
    "x": 281,
    "y": 119,
-   "item": "SOFT_SAND",
+   "item": "MOON_STONE",
    "biome": "desert"
   },
   {
    "map": "ASADO_DESERT",
    "x": 326,
    "y": 120,
-   "item": "POTION",
+   "item": "STARDUST",
    "biome": "desert"
   },
   {
@@ -42412,35 +42654,35 @@
    "map": "ASADO_DESERT",
    "x": 529,
    "y": 51,
-   "item": "STARDUST",
+   "item": "SOFT_SAND",
    "biome": "desert"
   },
   {
    "map": "ASADO_DESERT",
    "x": 360,
    "y": 82,
-   "item": "SOFT_SAND",
+   "item": "SUN_STONE",
    "biome": "desert"
   },
   {
    "map": "ASADO_DESERT",
    "x": 323,
    "y": 222,
-   "item": "STARDUST",
+   "item": "SOFT_SAND",
    "biome": "desert"
   },
   {
    "map": "ASADO_DESERT",
    "x": 338,
    "y": 36,
-   "item": "STARDUST",
+   "item": "SOFT_SAND",
    "biome": "desert"
   },
   {
    "map": "ASADO_DESERT",
    "x": 230,
    "y": 226,
-   "item": "SOFT_SAND",
+   "item": "SUN_STONE",
    "biome": "desert"
   },
   {
@@ -42454,14 +42696,14 @@
    "map": "ASADO_DESERT",
    "x": 249,
    "y": 132,
-   "item": "SOFT_SAND",
+   "item": "MOON_STONE",
    "biome": "desert"
   },
   {
    "map": "ASADO_DESERT",
    "x": 267,
    "y": 146,
-   "item": "SOFT_SAND",
+   "item": "MOON_STONE",
    "biome": "desert"
   },
   {
@@ -42489,7 +42731,7 @@
    "map": "ASADO_DESERT",
    "x": 480,
    "y": 89,
-   "item": "STARDUST",
+   "item": "SOFT_SAND",
    "biome": "desert"
   },
   {
@@ -42559,7 +42801,7 @@
    "map": "ASADO_DESERT",
    "x": 400,
    "y": 229,
-   "item": "POTION",
+   "item": "STARDUST",
    "biome": "desert"
   },
   {
@@ -42573,7 +42815,7 @@
    "map": "ASADO_DESERT",
    "x": 445,
    "y": 139,
-   "item": "STARDUST",
+   "item": "SOFT_SAND",
    "biome": "desert"
   },
   {
@@ -42587,7 +42829,7 @@
    "map": "ASADO_DESERT",
    "x": 550,
    "y": 68,
-   "item": "STARDUST",
+   "item": "SOFT_SAND",
    "biome": "desert"
   },
   {
@@ -42629,14 +42871,14 @@
    "map": "ASADO_DESERT",
    "x": 327,
    "y": 157,
-   "item": "STARDUST",
+   "item": "SOFT_SAND",
    "biome": "desert"
   },
   {
    "map": "ASADO_DESERT",
    "x": 383,
    "y": 239,
-   "item": "SOFT_SAND",
+   "item": "MOON_STONE",
    "biome": "desert"
   },
   {
@@ -42650,7 +42892,7 @@
    "map": "ASADO_DESERT",
    "x": 448,
    "y": 78,
-   "item": "SOFT_SAND",
+   "item": "MOON_STONE",
    "biome": "desert"
   },
   {
@@ -42664,7 +42906,7 @@
    "map": "ASADO_DESERT",
    "x": 524,
    "y": 97,
-   "item": "STARDUST",
+   "item": "SOFT_SAND",
    "biome": "desert"
   },
   {
@@ -42685,21 +42927,21 @@
    "map": "ASADO_DESERT",
    "x": 400,
    "y": 160,
-   "item": "POTION",
+   "item": "STARDUST",
    "biome": "desert"
   },
   {
    "map": "ASADO_DESERT",
    "x": 360,
    "y": 82,
-   "item": "SOFT_SAND",
+   "item": "SUN_STONE",
    "biome": "desert"
   },
   {
    "map": "ASADO_DESERT",
    "x": 406,
    "y": 45,
-   "item": "POTION",
+   "item": "STARDUST",
    "biome": "desert"
   },
   {
@@ -42762,7 +43004,7 @@
    "map": "ASADO_DESERT",
    "x": 546,
    "y": 61,
-   "item": "STARDUST",
+   "item": "SOFT_SAND",
    "biome": "desert"
   },
   {
@@ -42783,14 +43025,14 @@
    "map": "ASADO_DESERT",
    "x": 515,
    "y": 77,
-   "item": "SOFT_SAND",
+   "item": "MOON_STONE",
    "biome": "desert"
   },
   {
    "map": "ASADO_DESERT",
    "x": 198,
    "y": 192,
-   "item": "SOFT_SAND",
+   "item": "SUN_STONE",
    "biome": "desert"
   },
   {
@@ -42867,14 +43109,14 @@
    "map": "ASADO_DESERT",
    "x": 501,
    "y": 111,
-   "item": "STARDUST",
+   "item": "SOFT_SAND",
    "biome": "desert"
   },
   {
    "map": "ASADO_DESERT",
    "x": 362,
    "y": 194,
-   "item": "STAR_PIECE",
+   "item": "POTION",
    "biome": "desert"
   },
   {
@@ -42888,7 +43130,7 @@
    "map": "ASADO_DESERT",
    "x": 251,
    "y": 218,
-   "item": "STARDUST",
+   "item": "SOFT_SAND",
    "biome": "desert"
   },
   {
@@ -42923,7 +43165,7 @@
    "map": "ASADO_DESERT",
    "x": 358,
    "y": 95,
-   "item": "STARDUST",
+   "item": "SOFT_SAND",
    "biome": "desert"
   },
   {
@@ -42951,7 +43193,7 @@
    "map": "ASADO_DESERT",
    "x": 370,
    "y": 134,
-   "item": "SOFT_SAND",
+   "item": "MOON_STONE",
    "biome": "desert"
   },
   {
@@ -42979,7 +43221,7 @@
    "map": "ASADO_DESERT",
    "x": 305,
    "y": 242,
-   "item": "POTION",
+   "item": "STARDUST",
    "biome": "desert"
   },
   {
@@ -42993,7 +43235,7 @@
    "map": "ASADO_DESERT",
    "x": 534,
    "y": 64,
-   "item": "POTION",
+   "item": "STARDUST",
    "biome": "desert"
   },
   {
@@ -43007,7 +43249,7 @@
    "map": "ASADO_DESERT",
    "x": 158,
    "y": 237,
-   "item": "STARDUST",
+   "item": "SOFT_SAND",
    "biome": "desert"
   },
   {
@@ -43070,14 +43312,14 @@
    "map": "ASADO_DESERT",
    "x": 460,
    "y": 101,
-   "item": "SOFT_SAND",
+   "item": "MOON_STONE",
    "biome": "desert"
   },
   {
    "map": "ASADO_DESERT",
    "x": 237,
    "y": 154,
-   "item": "STARDUST",
+   "item": "SOFT_SAND",
    "biome": "desert"
   },
   {
@@ -43098,7 +43340,7 @@
    "map": "ASADO_DESERT",
    "x": 401,
    "y": 152,
-   "item": "SOFT_SAND",
+   "item": "MOON_STONE",
    "biome": "desert"
   },
   {
@@ -43126,7 +43368,7 @@
    "map": "ASADO_DESERT",
    "x": 473,
    "y": 186,
-   "item": "SOFT_SAND",
+   "item": "MOON_STONE",
    "biome": "desert"
   },
   {
@@ -43168,7 +43410,7 @@
    "map": "ASADO_DESERT",
    "x": 468,
    "y": 151,
-   "item": "STARDUST",
+   "item": "SOFT_SAND",
    "biome": "desert"
   },
   {
@@ -43189,21 +43431,21 @@
    "map": "ASADO_DESERT",
    "x": 164,
    "y": 203,
-   "item": "STARDUST",
+   "item": "SOFT_SAND",
    "biome": "desert"
   },
   {
    "map": "ASADO_DESERT",
    "x": 312,
    "y": 113,
-   "item": "SOFT_SAND",
+   "item": "MOON_STONE",
    "biome": "desert"
   },
   {
    "map": "ASADO_DESERT",
    "x": 261,
    "y": 92,
-   "item": "POTION",
+   "item": "STARDUST",
    "biome": "desert"
   },
   {
@@ -43224,7 +43466,7 @@
    "map": "ASADO_DESERT",
    "x": 264,
    "y": 102,
-   "item": "SOFT_SAND",
+   "item": "MOON_STONE",
    "biome": "desert"
   },
   {
@@ -43238,7 +43480,7 @@
    "map": "ASADO_DESERT",
    "x": 347,
    "y": 56,
-   "item": "SOFT_SAND",
+   "item": "SUN_STONE",
    "biome": "desert"
   },
   {
@@ -43294,7 +43536,7 @@
    "map": "ASADO_DESERT",
    "x": 242,
    "y": 140,
-   "item": "STARDUST",
+   "item": "SOFT_SAND",
    "biome": "desert"
   },
   {
@@ -43343,7 +43585,7 @@
    "map": "ASADO_DESERT",
    "x": 161,
    "y": 165,
-   "item": "STARDUST",
+   "item": "SOFT_SAND",
    "biome": "desert"
   },
   {
@@ -43357,7 +43599,7 @@
    "map": "ASADO_DESERT",
    "x": 70,
    "y": 257,
-   "item": "STARDUST",
+   "item": "SOFT_SAND",
    "biome": "desert"
   },
   {
@@ -43406,7 +43648,7 @@
    "map": "ASADO_DESERT",
    "x": 86,
    "y": 165,
-   "item": "SOFT_SAND",
+   "item": "MOON_STONE",
    "biome": "desert"
   },
   {
@@ -43434,7 +43676,7 @@
    "map": "ASADO_DESERT",
    "x": 136,
    "y": 154,
-   "item": "STARDUST",
+   "item": "SOFT_SAND",
    "biome": "desert"
   },
   {
@@ -45142,7 +45384,7 @@
    "map": "TAGTREE",
    "x": 187,
    "y": 205,
-   "item": "SWEET_APPLE",
+   "item": "LEAF_STONE",
    "biome": "forest"
   },
   {
@@ -45156,14 +45398,14 @@
    "map": "TAGTREE",
    "x": 229,
    "y": 65,
-   "item": "ABSORB_BULB",
+   "item": "TART_APPLE",
    "biome": "forest"
   },
   {
    "map": "TAGTREE",
    "x": 232,
    "y": 131,
-   "item": "PECHA_BERRY",
+   "item": "LUM_BERRY",
    "biome": "forest"
   },
   {
@@ -45205,7 +45447,7 @@
    "map": "TAGTREE",
    "x": 139,
    "y": 121,
-   "item": "BALM_MUSHROOM",
+   "item": "GREAT_BALL",
    "biome": "forest"
   },
   {
@@ -45254,7 +45496,7 @@
    "map": "TAGTREE",
    "x": 137,
    "y": 186,
-   "item": "GREAT_BALL",
+   "item": "PECHA_BERRY",
    "biome": "forest"
   },
   {
@@ -45275,14 +45517,14 @@
    "map": "TAGTREE",
    "x": 173,
    "y": 123,
-   "item": "BALM_MUSHROOM",
+   "item": "GREAT_BALL",
    "biome": "forest"
   },
   {
    "map": "TAGTREE",
    "x": 178,
    "y": 226,
-   "item": "PECHA_BERRY",
+   "item": "LUM_BERRY",
    "biome": "forest"
   },
   {
@@ -45310,7 +45552,7 @@
    "map": "TAGTREE",
    "x": 231,
    "y": 145,
-   "item": "LUM_BERRY",
+   "item": "LEAF_STONE",
    "biome": "forest"
   },
   {
@@ -45345,70 +45587,70 @@
    "map": "EAST_THREE",
    "x": 697,
    "y": 224,
-   "item": "DAMP_ROCK",
+   "item": "SMOOTH_ROCK",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 252,
    "y": 222,
-   "item": "POTION",
+   "item": "SUPER_POTION",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 272,
    "y": 353,
-   "item": "DAMP_ROCK",
+   "item": "SMOOTH_ROCK",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 313,
    "y": 138,
-   "item": "SMOOTH_ROCK",
+   "item": "HEAT_ROCK",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 109,
    "y": 264,
-   "item": "SUPER_POTION",
+   "item": "STARDUST",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 177,
    "y": 215,
-   "item": "SUPER_POTION",
+   "item": "STARDUST",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 450,
    "y": 306,
-   "item": "SMOOTH_ROCK",
+   "item": "THUNDER_STONE",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 221,
    "y": 222,
-   "item": "HEAT_ROCK",
+   "item": "FIRE_STONE",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 353,
    "y": 187,
-   "item": "STARDUST",
+   "item": "DAMP_ROCK",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 185,
    "y": 260,
-   "item": "DAMP_ROCK",
+   "item": "SMOOTH_ROCK",
    "biome": "mine"
   },
   {
@@ -45429,42 +45671,42 @@
    "map": "EAST_THREE",
    "x": 378,
    "y": 375,
-   "item": "SUPER_POTION",
+   "item": "STARDUST",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 194,
    "y": 313,
-   "item": "DAMP_ROCK",
+   "item": "SMOOTH_ROCK",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 268,
    "y": 110,
-   "item": "DAMP_ROCK",
+   "item": "SMOOTH_ROCK",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 389,
    "y": 308,
-   "item": "SUPER_POTION",
+   "item": "STARDUST",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 266,
    "y": 150,
-   "item": "STARDUST",
+   "item": "DAMP_ROCK",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 302,
    "y": 347,
-   "item": "HEAT_ROCK",
+   "item": "THUNDER_STONE",
    "biome": "mine"
   },
   {
@@ -45478,14 +45720,14 @@
    "map": "EAST_THREE",
    "x": 583,
    "y": 225,
-   "item": "DAMP_ROCK",
+   "item": "SMOOTH_ROCK",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 369,
    "y": 244,
-   "item": "POTION",
+   "item": "SUPER_POTION",
    "biome": "mine"
   },
   {
@@ -45513,7 +45755,7 @@
    "map": "EAST_THREE",
    "x": 565,
    "y": 169,
-   "item": "HEAT_ROCK",
+   "item": "FIRE_STONE",
    "biome": "mine"
   },
   {
@@ -45534,7 +45776,7 @@
    "map": "EAST_THREE",
    "x": 140,
    "y": 358,
-   "item": "SMOOTH_ROCK",
+   "item": "THUNDER_STONE",
    "biome": "mine"
   },
   {
@@ -45555,42 +45797,42 @@
    "map": "EAST_THREE",
    "x": 336,
    "y": 210,
-   "item": "HEAT_ROCK",
+   "item": "FIRE_STONE",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 186,
    "y": 178,
-   "item": "STARDUST",
+   "item": "DAMP_ROCK",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 490,
    "y": 235,
-   "item": "SUPER_POTION",
+   "item": "STARDUST",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 191,
    "y": 351,
-   "item": "HEAT_ROCK",
+   "item": "FIRE_STONE",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 227,
    "y": 365,
-   "item": "DAMP_ROCK",
+   "item": "SMOOTH_ROCK",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 184,
    "y": 285,
-   "item": "HEAT_ROCK",
+   "item": "THUNDER_STONE",
    "biome": "mine"
   },
   {
@@ -45618,7 +45860,7 @@
    "map": "EAST_THREE",
    "x": 187,
    "y": 204,
-   "item": "STARDUST",
+   "item": "DAMP_ROCK",
    "biome": "mine"
   },
   {
@@ -45632,14 +45874,14 @@
    "map": "EAST_THREE",
    "x": 211,
    "y": 192,
-   "item": "HEAT_ROCK",
+   "item": "FIRE_STONE",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 374,
    "y": 64,
-   "item": "HEAT_ROCK",
+   "item": "FIRE_STONE",
    "biome": "mine"
   },
   {
@@ -45660,7 +45902,7 @@
    "map": "EAST_THREE",
    "x": 207,
    "y": 168,
-   "item": "DAMP_ROCK",
+   "item": "SMOOTH_ROCK",
    "biome": "mine"
   },
   {
@@ -45674,42 +45916,42 @@
    "map": "EAST_THREE",
    "x": 434,
    "y": 329,
-   "item": "SUPER_POTION",
+   "item": "STARDUST",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 392,
    "y": 269,
-   "item": "POTION",
+   "item": "SUPER_POTION",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 388,
    "y": 322,
-   "item": "SMOOTH_ROCK",
+   "item": "THUNDER_STONE",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 228,
    "y": 274,
-   "item": "SMOOTH_ROCK",
+   "item": "THUNDER_STONE",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 135,
    "y": 244,
-   "item": "STARDUST",
+   "item": "DAMP_ROCK",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 173,
    "y": 204,
-   "item": "SUPER_POTION",
+   "item": "STARDUST",
    "biome": "mine"
   },
   {
@@ -45730,7 +45972,7 @@
    "map": "EAST_THREE",
    "x": 70,
    "y": 276,
-   "item": "DAMP_ROCK",
+   "item": "SMOOTH_ROCK",
    "biome": "mine"
   },
   {
@@ -45751,49 +45993,49 @@
    "map": "EAST_THREE",
    "x": 410,
    "y": 160,
-   "item": "SMOOTH_ROCK",
+   "item": "HEAT_ROCK",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 140,
    "y": 387,
-   "item": "HEAT_ROCK",
+   "item": "THUNDER_STONE",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 302,
    "y": 312,
-   "item": "DAMP_ROCK",
+   "item": "SMOOTH_ROCK",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 307,
    "y": 269,
-   "item": "DAMP_ROCK",
+   "item": "SMOOTH_ROCK",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 367,
    "y": 186,
-   "item": "SMOOTH_ROCK",
+   "item": "HEAT_ROCK",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 279,
    "y": 126,
-   "item": "STARDUST",
+   "item": "DAMP_ROCK",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 444,
    "y": 165,
-   "item": "SMOOTH_ROCK",
+   "item": "HEAT_ROCK",
    "biome": "mine"
   },
   {
@@ -45807,35 +46049,35 @@
    "map": "EAST_THREE",
    "x": 174,
    "y": 188,
-   "item": "HEAT_ROCK",
+   "item": "FIRE_STONE",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 593,
    "y": 174,
-   "item": "STARDUST",
+   "item": "DAMP_ROCK",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 473,
    "y": 178,
-   "item": "DAMP_ROCK",
+   "item": "SMOOTH_ROCK",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 319,
    "y": 94,
-   "item": "SUPER_POTION",
+   "item": "STARDUST",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 292,
    "y": 168,
-   "item": "STARDUST",
+   "item": "DAMP_ROCK",
    "biome": "mine"
   },
   {
@@ -45849,7 +46091,7 @@
    "map": "EAST_THREE",
    "x": 247,
    "y": 293,
-   "item": "DAMP_ROCK",
+   "item": "SMOOTH_ROCK",
    "biome": "mine"
   },
   {
@@ -45877,14 +46119,14 @@
    "map": "EAST_THREE",
    "x": 361,
    "y": 163,
-   "item": "DAMP_ROCK",
+   "item": "HEAT_ROCK",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 272,
    "y": 261,
-   "item": "HEAT_ROCK",
+   "item": "THUNDER_STONE",
    "biome": "mine"
   },
   {
@@ -45905,21 +46147,21 @@
    "map": "EAST_THREE",
    "x": 245,
    "y": 105,
-   "item": "SMOOTH_ROCK",
+   "item": "HEAT_ROCK",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 182,
    "y": 325,
-   "item": "STARDUST",
+   "item": "DAMP_ROCK",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 263,
    "y": 246,
-   "item": "STARDUST",
+   "item": "DAMP_ROCK",
    "biome": "mine"
   },
   {
@@ -45933,42 +46175,42 @@
    "map": "EAST_THREE",
    "x": 624,
    "y": 209,
-   "item": "STARDUST",
+   "item": "DAMP_ROCK",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 473,
    "y": 158,
-   "item": "HEAT_ROCK",
+   "item": "FIRE_STONE",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 576,
    "y": 198,
-   "item": "DAMP_ROCK",
+   "item": "SMOOTH_ROCK",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 156,
    "y": 261,
-   "item": "DAMP_ROCK",
+   "item": "SMOOTH_ROCK",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 311,
    "y": 40,
-   "item": "HEAT_ROCK",
+   "item": "THUNDER_STONE",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 191,
    "y": 233,
-   "item": "HEAT_ROCK",
+   "item": "FIRE_STONE",
    "biome": "mine"
   },
   {
@@ -46010,7 +46252,7 @@
    "map": "EAST_THREE",
    "x": 263,
    "y": 129,
-   "item": "DAMP_ROCK",
+   "item": "SMOOTH_ROCK",
    "biome": "mine"
   },
   {
@@ -46031,7 +46273,7 @@
    "map": "EAST_THREE",
    "x": 164,
    "y": 357,
-   "item": "HEAT_ROCK",
+   "item": "FIRE_STONE",
    "biome": "mine"
   },
   {
@@ -46045,7 +46287,7 @@
    "map": "EAST_THREE",
    "x": 133,
    "y": 275,
-   "item": "HEAT_ROCK",
+   "item": "FIRE_STONE",
    "biome": "mine"
   },
   {
@@ -46059,14 +46301,14 @@
    "map": "EAST_THREE",
    "x": 318,
    "y": 328,
-   "item": "SMOOTH_ROCK",
+   "item": "THUNDER_STONE",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 253,
    "y": 238,
-   "item": "SMOOTH_ROCK",
+   "item": "HEAT_ROCK",
    "biome": "mine"
   },
   {
@@ -46080,42 +46322,42 @@
    "map": "EAST_THREE",
    "x": 252,
    "y": 160,
-   "item": "POTION",
+   "item": "SUPER_POTION",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 246,
    "y": 209,
-   "item": "HEAT_ROCK",
+   "item": "FIRE_STONE",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 303,
    "y": 72,
-   "item": "HEAT_ROCK",
+   "item": "THUNDER_STONE",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 299,
    "y": 201,
-   "item": "SMOOTH_ROCK",
+   "item": "HEAT_ROCK",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 276,
    "y": 192,
-   "item": "POTION",
+   "item": "SUPER_POTION",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 395,
    "y": 313,
-   "item": "SMOOTH_ROCK",
+   "item": "THUNDER_STONE",
    "biome": "mine"
   },
   {
@@ -46136,7 +46378,7 @@
    "map": "EAST_THREE",
    "x": 338,
    "y": 406,
-   "item": "HEAT_ROCK",
+   "item": "FIRE_STONE",
    "biome": "mine"
   },
   {
@@ -46157,21 +46399,21 @@
    "map": "EAST_THREE",
    "x": 366,
    "y": 184,
-   "item": "STARDUST",
+   "item": "DAMP_ROCK",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 383,
    "y": 311,
-   "item": "STARDUST",
+   "item": "DAMP_ROCK",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 300,
    "y": 153,
-   "item": "SUPER_POTION",
+   "item": "STARDUST",
    "biome": "mine"
   },
   {
@@ -46192,7 +46434,7 @@
    "map": "EAST_THREE",
    "x": 340,
    "y": 53,
-   "item": "HEAT_ROCK",
+   "item": "FIRE_STONE",
    "biome": "mine"
   },
   {
@@ -46213,7 +46455,7 @@
    "map": "EAST_THREE",
    "x": 520,
    "y": 237,
-   "item": "DAMP_ROCK",
+   "item": "SMOOTH_ROCK",
    "biome": "mine"
   },
   {
@@ -46255,28 +46497,28 @@
    "map": "EAST_THREE",
    "x": 480,
    "y": 268,
-   "item": "DAMP_ROCK",
+   "item": "SMOOTH_ROCK",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 640,
    "y": 191,
-   "item": "SMOOTH_ROCK",
+   "item": "HEAT_ROCK",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 366,
    "y": 170,
-   "item": "SMOOTH_ROCK",
+   "item": "THUNDER_STONE",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 439,
    "y": 227,
-   "item": "HEAT_ROCK",
+   "item": "THUNDER_STONE",
    "biome": "mine"
   },
   {
@@ -46290,7 +46532,7 @@
    "map": "EAST_THREE",
    "x": 490,
    "y": 138,
-   "item": "HEAT_ROCK",
+   "item": "FIRE_STONE",
    "biome": "mine"
   },
   {
@@ -46311,7 +46553,7 @@
    "map": "EAST_THREE",
    "x": 582,
    "y": 258,
-   "item": "SUPER_POTION",
+   "item": "STARDUST",
    "biome": "mine"
   },
   {
@@ -46346,28 +46588,28 @@
    "map": "EAST_THREE",
    "x": 505,
    "y": 209,
-   "item": "STARDUST",
+   "item": "DAMP_ROCK",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 544,
    "y": 257,
-   "item": "SMOOTH_ROCK",
+   "item": "HEAT_ROCK",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 667,
    "y": 211,
-   "item": "HEAT_ROCK",
+   "item": "FIRE_STONE",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 611,
    "y": 218,
-   "item": "SMOOTH_ROCK",
+   "item": "HEAT_ROCK",
    "biome": "mine"
   },
   {
@@ -46416,14 +46658,14 @@
    "map": "EAST_THREE",
    "x": 669,
    "y": 189,
-   "item": "HEAT_ROCK",
+   "item": "FIRE_STONE",
    "biome": "mine"
   },
   {
    "map": "EAST_THREE",
    "x": 749,
    "y": 208,
-   "item": "STARDUST",
+   "item": "DAMP_ROCK",
    "biome": "mine"
   },
   {
@@ -46444,7 +46686,7 @@
    "map": "EAST_THREE",
    "x": 703,
    "y": 208,
-   "item": "SMOOTH_ROCK",
+   "item": "HEAT_ROCK",
    "biome": "mine"
   },
   {
@@ -47683,7 +47925,7 @@
    "map": "EAST_TWO",
    "x": 471,
    "y": 297,
-   "item": "BIG_PEARL",
+   "item": "WATER_STONE",
    "biome": "beach"
   },
   {
@@ -47809,7 +48051,7 @@
    "map": "EAST_TWO",
    "x": 472,
    "y": 314,
-   "item": "GREAT_BALL",
+   "item": "PEARL_STRING",
    "biome": "beach"
   },
   {
@@ -48096,7 +48338,7 @@
    "map": "EAST_TWO",
    "x": 465,
    "y": 287,
-   "item": "PEARL_STRING",
+   "item": "WATER_STONE",
    "biome": "beach"
   },
   {
@@ -48138,7 +48380,7 @@
    "map": "EAST_TWO",
    "x": 491,
    "y": 286,
-   "item": "PEARL_STRING",
+   "item": "WATER_STONE",
    "biome": "beach"
   },
   {
@@ -48173,7 +48415,7 @@
    "map": "EAST_TWO",
    "x": 521,
    "y": 319,
-   "item": "GREAT_BALL",
+   "item": "BIG_PEARL",
    "biome": "beach"
   },
   {
@@ -48187,7 +48429,7 @@
    "map": "GLASEADO",
    "x": 501,
    "y": 212,
-   "item": "ULTRA_BALL",
+   "item": "ICY_ROCK",
    "biome": "snowfield"
   },
   {
@@ -48201,21 +48443,21 @@
    "map": "DALIZAPA",
    "x": 476,
    "y": 273,
-   "item": "ULTRA_BALL",
+   "item": "REVIVE",
    "biome": "mountain"
   },
   {
    "map": "GLASEADO",
    "x": 498,
    "y": 279,
-   "item": "RARE_BONE",
+   "item": "DAWN_STONE",
    "biome": "rocky_area"
   },
   {
    "map": "GLASEADO",
    "x": 438,
    "y": 180,
-   "item": "SNOWBALL",
+   "item": "ICE_STONE",
    "biome": "snowfield"
   },
   {
@@ -48229,14 +48471,14 @@
    "map": "GLASEADO",
    "x": 477,
    "y": 188,
-   "item": "NEVER_MELT_ICE",
+   "item": "SNOWBALL",
    "biome": "snowfield"
   },
   {
    "map": "GLASEADO",
    "x": 319,
    "y": 583,
-   "item": "RARE_BONE",
+   "item": "DAWN_STONE",
    "biome": "mountain"
   },
   {
@@ -48299,35 +48541,35 @@
    "map": "GLASEADO",
    "x": 186,
    "y": 418,
-   "item": "ULTRA_BALL",
+   "item": "REVIVE",
    "biome": "mountain"
   },
   {
    "map": "GLASEADO",
    "x": 16,
    "y": 545,
-   "item": "GREAT_BALL",
+   "item": "MAX_REVIVE",
    "biome": "rocky_area"
   },
   {
    "map": "GLASEADO",
    "x": 195,
    "y": 538,
-   "item": "HYPER_POTION",
+   "item": "RARE_BONE",
    "biome": "mountain"
   },
   {
    "map": "GLASEADO",
    "x": 595,
    "y": 77,
-   "item": "REVIVE",
+   "item": "POTION",
    "biome": "rocky_area"
   },
   {
    "map": "GLASEADO",
    "x": 656,
    "y": 81,
-   "item": "SUPER_POTION",
+   "item": "RARE_BONE",
    "biome": "rocky_area"
   },
   {
@@ -48355,7 +48597,7 @@
    "map": "DALIZAPA",
    "x": 280,
    "y": 116,
-   "item": "POKE_BALLS",
+   "item": "HARD_STONE",
    "biome": "cave"
   },
   {
@@ -48390,21 +48632,21 @@
    "map": "GLASEADO",
    "x": 182,
    "y": 373,
-   "item": "MAX_REVIVE",
+   "item": "REVIVE",
    "biome": "mountain"
   },
   {
    "map": "GLASEADO",
    "x": 390,
    "y": 465,
-   "item": "GREAT_BALL",
+   "item": "REVIVE",
    "biome": "rocky_area"
   },
   {
    "map": "GLASEADO",
    "x": 349,
    "y": 267,
-   "item": "ULTRA_BALL",
+   "item": "ICY_ROCK",
    "biome": "snowfield"
   },
   {
@@ -48418,7 +48660,7 @@
    "map": "GLASEADO",
    "x": 85,
    "y": 348,
-   "item": "REVIVE",
+   "item": "SUPER_POTION",
    "biome": "mountain"
   },
   {
@@ -48432,7 +48674,7 @@
    "map": "GLASEADO",
    "x": 239,
    "y": 396,
-   "item": "HYPER_POTION",
+   "item": "RARE_BONE",
    "biome": "mountain"
   },
   {
@@ -48453,7 +48695,7 @@
    "map": "GLASEADO",
    "x": 585,
    "y": 236,
-   "item": "POKE_BALLS",
+   "item": "GREAT_BALL",
    "biome": "rocky_area"
   },
   {
@@ -48481,7 +48723,7 @@
    "map": "GLASEADO",
    "x": 426,
    "y": 760,
-   "item": "REVIVE",
+   "item": "SUPER_POTION",
    "biome": "mountain"
   },
   {
@@ -48523,14 +48765,14 @@
    "map": "GLASEADO",
    "x": 494,
    "y": 365,
-   "item": "SUPER_POTION",
+   "item": "RARE_BONE",
    "biome": "rocky_area"
   },
   {
    "map": "GLASEADO",
    "x": 89,
    "y": 383,
-   "item": "HYPER_POTION",
+   "item": "RARE_BONE",
    "biome": "mountain"
   },
   {
@@ -48551,28 +48793,28 @@
    "map": "GLASEADO",
    "x": 305,
    "y": 388,
-   "item": "SUPER_POTION",
+   "item": "DAWN_STONE",
    "biome": "rocky_area"
   },
   {
    "map": "GLASEADO",
    "x": 383,
    "y": 254,
-   "item": "SNOWBALL",
+   "item": "ICE_STONE",
    "biome": "snowfield"
   },
   {
    "map": "GLASEADO",
    "x": 122,
    "y": 454,
-   "item": "RARE_BONE",
+   "item": "DAWN_STONE",
    "biome": "mountain"
   },
   {
    "map": "GLASEADO",
    "x": 447,
    "y": 699,
-   "item": "SUPER_POTION",
+   "item": "HYPER_POTION",
    "biome": "mountain"
   },
   {
@@ -48586,7 +48828,7 @@
    "map": "GLASEADO",
    "x": 321,
    "y": 560,
-   "item": "MAX_REVIVE",
+   "item": "REVIVE",
    "biome": "rocky_area"
   },
   {
@@ -48642,28 +48884,28 @@
    "map": "GLASEADO",
    "x": 293,
    "y": 371,
-   "item": "GREAT_BALL",
+   "item": "MAX_REVIVE",
    "biome": "rocky_area"
   },
   {
    "map": "GLASEADO",
    "x": 523,
    "y": 302,
-   "item": "REVIVE",
+   "item": "POTION",
    "biome": "rocky_area"
   },
   {
    "map": "DALIZAPA",
    "x": 508,
    "y": 253,
-   "item": "HYPER_POTION",
+   "item": "RARE_BONE",
    "biome": "mountain"
   },
   {
    "map": "GLASEADO",
    "x": 439,
    "y": 352,
-   "item": "RARE_BONE",
+   "item": "DAWN_STONE",
    "biome": "rocky_area"
   },
   {
@@ -48684,14 +48926,14 @@
    "map": "GLASEADO",
    "x": 478,
    "y": 742,
-   "item": "HYPER_POTION",
+   "item": "RARE_BONE",
    "biome": "mountain"
   },
   {
    "map": "GLASEADO",
    "x": 144,
    "y": 314,
-   "item": "ULTRA_BALL",
+   "item": "ICY_ROCK",
    "biome": "snowfield"
   },
   {
@@ -48740,7 +48982,7 @@
    "map": "GLASEADO",
    "x": 440,
    "y": 225,
-   "item": "ULTRA_BALL",
+   "item": "ICY_ROCK",
    "biome": "snowfield"
   },
   {
@@ -48768,14 +49010,14 @@
    "map": "DALIZAPA",
    "x": 430,
    "y": 252,
-   "item": "ULTRA_BALL",
+   "item": "MAX_REVIVE",
    "biome": "mountain"
   },
   {
    "map": "GLASEADO",
    "x": 419,
    "y": 704,
-   "item": "HYPER_POTION",
+   "item": "RARE_BONE",
    "biome": "mountain"
   },
   {
@@ -48796,7 +49038,7 @@
    "map": "GLASEADO",
    "x": 43,
    "y": 533,
-   "item": "SUPER_POTION",
+   "item": "HYPER_POTION",
    "biome": "mountain"
   },
   {
@@ -48810,14 +49052,14 @@
    "map": "GLASEADO",
    "x": 259,
    "y": 399,
-   "item": "ULTRA_BALL",
+   "item": "MAX_REVIVE",
    "biome": "mountain"
   },
   {
    "map": "GLASEADO",
    "x": 344,
    "y": 294,
-   "item": "SNOWBALL",
+   "item": "ICE_STONE",
    "biome": "snowfield"
   },
   {
@@ -48852,14 +49094,14 @@
    "map": "GLASEADO",
    "x": 423,
    "y": 756,
-   "item": "MAX_REVIVE",
+   "item": "REVIVE",
    "biome": "mountain"
   },
   {
    "map": "GLASEADO",
    "x": 138,
    "y": 376,
-   "item": "REVIVE",
+   "item": "SUPER_POTION",
    "biome": "mountain"
   },
   {
@@ -48873,14 +49115,14 @@
    "map": "GLASEADO",
    "x": 451,
    "y": 191,
-   "item": "ICY_ROCK",
+   "item": "NEVER_MELT_ICE",
    "biome": "snowfield"
   },
   {
    "map": "GLASEADO",
    "x": 449,
    "y": 759,
-   "item": "SUPER_POTION",
+   "item": "RARE_BONE",
    "biome": "rocky_area"
   },
   {
@@ -48901,21 +49143,21 @@
    "map": "GLASEADO",
    "x": 215,
    "y": 467,
-   "item": "RARE_BONE",
+   "item": "DAWN_STONE",
    "biome": "mountain"
   },
   {
    "map": "GLASEADO",
    "x": 447,
    "y": 731,
-   "item": "GREAT_BALL",
+   "item": "ULTRA_BALL",
    "biome": "mountain"
   },
   {
    "map": "GLASEADO",
    "x": 51,
    "y": 497,
-   "item": "ULTRA_BALL",
+   "item": "MAX_REVIVE",
    "biome": "mountain"
   },
   {
@@ -48929,7 +49171,7 @@
    "map": "GLASEADO",
    "x": 333,
    "y": 440,
-   "item": "SUPER_POTION",
+   "item": "RARE_BONE",
    "biome": "rocky_area"
   },
   {
@@ -48950,7 +49192,7 @@
    "map": "GLASEADO",
    "x": 572,
    "y": 141,
-   "item": "SUPER_POTION",
+   "item": "ICE_STONE",
    "biome": "snowfield"
   },
   {
@@ -48992,7 +49234,7 @@
    "map": "GLASEADO",
    "x": 330,
    "y": 299,
-   "item": "NEVER_MELT_ICE",
+   "item": "SNOWBALL",
    "biome": "snowfield"
   },
   {
@@ -49041,7 +49283,7 @@
    "map": "GLASEADO",
    "x": 129,
    "y": 447,
-   "item": "GREAT_BALL",
+   "item": "ULTRA_BALL",
    "biome": "mountain"
   },
   {
@@ -49055,7 +49297,7 @@
    "map": "GLASEADO",
    "x": 399,
    "y": 421,
-   "item": "POKE_BALLS",
+   "item": "GREAT_BALL",
    "biome": "rocky_area"
   },
   {
@@ -49069,7 +49311,7 @@
    "map": "GLASEADO",
    "x": 537,
    "y": 320,
-   "item": "GREAT_BALL",
+   "item": "MAX_REVIVE",
    "biome": "rocky_area"
   },
   {
@@ -49104,21 +49346,21 @@
    "map": "GLASEADO",
    "x": 64,
    "y": 504,
-   "item": "SUPER_POTION",
+   "item": "RARE_BONE",
    "biome": "mountain"
   },
   {
    "map": "GLASEADO",
    "x": 73,
    "y": 477,
-   "item": "RARE_BONE",
+   "item": "DAWN_STONE",
    "biome": "rocky_area"
   },
   {
    "map": "GLASEADO",
    "x": 239,
    "y": 314,
-   "item": "SNOWBALL",
+   "item": "ICE_STONE",
    "biome": "snowfield"
   },
   {
@@ -49139,14 +49381,14 @@
    "map": "DALIZAPA",
    "x": 280,
    "y": 110,
-   "item": "HARD_STONE",
+   "item": "SHINY_STONE",
    "biome": "cave"
   },
   {
    "map": "GLASEADO",
    "x": 307,
    "y": 297,
-   "item": "SNOWBALL",
+   "item": "ICE_STONE",
    "biome": "snowfield"
   },
   {
@@ -49174,7 +49416,7 @@
    "map": "GLASEADO",
    "x": 159,
    "y": 473,
-   "item": "RARE_BONE",
+   "item": "DAWN_STONE",
    "biome": "mountain"
   },
   {
@@ -49188,14 +49430,14 @@
    "map": "GLASEADO",
    "x": 451,
    "y": 735,
-   "item": "SUPER_POTION",
+   "item": "HYPER_POTION",
    "biome": "mountain"
   },
   {
    "map": "GLASEADO",
    "x": 8,
    "y": 534,
-   "item": "GREAT_BALL",
+   "item": "MAX_REVIVE",
    "biome": "rocky_area"
   },
   {
@@ -49209,7 +49451,7 @@
    "map": "GLASEADO",
    "x": 441,
    "y": 311,
-   "item": "NEVER_MELT_ICE",
+   "item": "SNOWBALL",
    "biome": "snowfield"
   },
   {
@@ -49230,7 +49472,7 @@
    "map": "GLASEADO",
    "x": 305,
    "y": 423,
-   "item": "RARE_BONE",
+   "item": "DAWN_STONE",
    "biome": "rocky_area"
   },
   {
@@ -49251,21 +49493,21 @@
    "map": "GLASEADO",
    "x": 279,
    "y": 292,
-   "item": "SUPER_POTION",
+   "item": "ICE_STONE",
    "biome": "snowfield"
   },
   {
    "map": "GLASEADO",
    "x": 151,
    "y": 467,
-   "item": "GREAT_BALL",
+   "item": "ULTRA_BALL",
    "biome": "mountain"
   },
   {
    "map": "GLASEADO",
    "x": 318,
    "y": 375,
-   "item": "SUPER_POTION",
+   "item": "ICE_STONE",
    "biome": "snowfield"
   },
   {
@@ -49279,14 +49521,14 @@
    "map": "GLASEADO",
    "x": 426,
    "y": 221,
-   "item": "NEVER_MELT_ICE",
+   "item": "SNOWBALL",
    "biome": "snowfield"
   },
   {
    "map": "GLASEADO",
    "x": 272,
    "y": 398,
-   "item": "MAX_REVIVE",
+   "item": "REVIVE",
    "biome": "rocky_area"
   },
   {
@@ -49300,14 +49542,14 @@
    "map": "GLASEADO",
    "x": 547,
    "y": 247,
-   "item": "MAX_REVIVE",
+   "item": "REVIVE",
    "biome": "rocky_area"
   },
   {
    "map": "GLASEADO",
    "x": 283,
    "y": 440,
-   "item": "HYPER_POTION",
+   "item": "DAWN_STONE",
    "biome": "mountain"
   },
   {
@@ -49321,7 +49563,7 @@
    "map": "GLASEADO",
    "x": 524,
    "y": 250,
-   "item": "RARE_BONE",
+   "item": "DAWN_STONE",
    "biome": "rocky_area"
   },
   {
@@ -49349,7 +49591,7 @@
    "map": "GLASEADO",
    "x": 38,
    "y": 505,
-   "item": "HYPER_POTION",
+   "item": "RARE_BONE",
    "biome": "mountain"
   },
   {
@@ -49391,7 +49633,7 @@
    "map": "GLASEADO",
    "x": 482,
    "y": 748,
-   "item": "POTION",
+   "item": "SUPER_POTION",
    "biome": "rocky_area"
   },
   {
@@ -49405,14 +49647,14 @@
    "map": "GLASEADO",
    "x": 649,
    "y": 28,
-   "item": "RARE_BONE",
+   "item": "DAWN_STONE",
    "biome": "rocky_area"
   },
   {
    "map": "DALIZAPA",
    "x": 429,
    "y": 188,
-   "item": "SUPER_POTION",
+   "item": "HYPER_POTION",
    "biome": "mountain"
   },
   {
@@ -49440,7 +49682,7 @@
    "map": "GLASEADO",
    "x": 600,
    "y": 50,
-   "item": "RARE_BONE",
+   "item": "DAWN_STONE",
    "biome": "rocky_area"
   },
   {
@@ -49454,14 +49696,14 @@
    "map": "DALIZAPA",
    "x": 445,
    "y": 255,
-   "item": "HYPER_POTION",
+   "item": "DAWN_STONE",
    "biome": "mountain"
   },
   {
    "map": "GLASEADO",
    "x": 437,
    "y": 400,
-   "item": "POTION",
+   "item": "SUPER_POTION",
    "biome": "rocky_area"
   },
   {
@@ -49482,7 +49724,7 @@
    "map": "GLASEADO",
    "x": 552,
    "y": 102,
-   "item": "HYPER_POTION",
+   "item": "SUPER_POTION",
    "biome": "snowfield"
   },
   {
@@ -49496,7 +49738,7 @@
    "map": "GLASEADO",
    "x": 627,
    "y": 77,
-   "item": "POTION",
+   "item": "SUPER_POTION",
    "biome": "rocky_area"
   },
   {
@@ -49538,14 +49780,14 @@
    "map": "GLASEADO",
    "x": 261,
    "y": 322,
-   "item": "SUPER_POTION",
+   "item": "ICE_STONE",
    "biome": "snowfield"
   },
   {
    "map": "GLASEADO",
    "x": 317,
    "y": 454,
-   "item": "REVIVE",
+   "item": "SUPER_POTION",
    "biome": "mountain"
   },
   {
@@ -49559,7 +49801,7 @@
    "map": "GLASEADO",
    "x": 29,
    "y": 512,
-   "item": "SUPER_POTION",
+   "item": "HYPER_POTION",
    "biome": "mountain"
   },
   {
@@ -49573,35 +49815,35 @@
    "map": "GLASEADO",
    "x": 268,
    "y": 484,
-   "item": "HYPER_POTION",
+   "item": "DAWN_STONE",
    "biome": "mountain"
   },
   {
    "map": "GLASEADO",
    "x": 289,
    "y": 388,
-   "item": "GREAT_BALL",
+   "item": "MAX_REVIVE",
    "biome": "rocky_area"
   },
   {
    "map": "GLASEADO",
    "x": 115,
    "y": 338,
-   "item": "POTION",
+   "item": "RARE_BONE",
    "biome": "rocky_area"
   },
   {
    "map": "GLASEADO",
    "x": 430,
    "y": 415,
-   "item": "REVIVE",
+   "item": "POTION",
    "biome": "rocky_area"
   },
   {
    "map": "GLASEADO",
    "x": 136,
    "y": 397,
-   "item": "REVIVE",
+   "item": "SUPER_POTION",
    "biome": "mountain"
   },
   {
@@ -49615,7 +49857,7 @@
    "map": "GLASEADO",
    "x": 612,
    "y": 205,
-   "item": "RARE_BONE",
+   "item": "DAWN_STONE",
    "biome": "rocky_area"
   },
   {
@@ -49643,7 +49885,7 @@
    "map": "GLASEADO",
    "x": 283,
    "y": 503,
-   "item": "HYPER_POTION",
+   "item": "RARE_BONE",
    "biome": "mountain"
   },
   {
@@ -54193,7 +54435,7 @@
    "map": "GLASEADO_NORTH",
    "x": 365,
    "y": 289,
-   "item": "NEVER_MELT_ICE",
+   "item": "SNOWBALL",
    "biome": "snowfield"
   },
   {
@@ -54368,7 +54610,7 @@
    "map": "GLASEADO",
    "x": 420,
    "y": 75,
-   "item": "ICY_ROCK",
+   "item": "NEVER_MELT_ICE",
    "biome": "snowfield"
   },
   {
@@ -54389,14 +54631,14 @@
    "map": "GLASEADO_NORTH",
    "x": 574,
    "y": 104,
-   "item": "SNOWBALL",
+   "item": "ICE_STONE",
    "biome": "snowfield"
   },
   {
    "map": "GLASEADO",
    "x": 354,
    "y": 118,
-   "item": "NEVER_MELT_ICE",
+   "item": "SNOWBALL",
    "biome": "snowfield"
   },
   {
@@ -54438,7 +54680,7 @@
    "map": "GLASEADO",
    "x": 334,
    "y": 151,
-   "item": "HYPER_POTION",
+   "item": "SUPER_POTION",
    "biome": "snowfield"
   },
   {
@@ -54452,14 +54694,14 @@
    "map": "GLASEADO_NORTH",
    "x": 566,
    "y": 355,
-   "item": "GREAT_BALL",
+   "item": "ULTRA_BALL",
    "biome": "snowfield"
   },
   {
    "map": "GLASEADO_NORTH",
    "x": 722,
    "y": 192,
-   "item": "NEVER_MELT_ICE",
+   "item": "SNOWBALL",
    "biome": "snowfield"
   },
   {
@@ -54480,7 +54722,7 @@
    "map": "GLASEADO_NORTH",
    "x": 620,
    "y": 343,
-   "item": "ULTRA_BALL",
+   "item": "ICY_ROCK",
    "biome": "snowfield"
   },
   {
@@ -54494,7 +54736,7 @@
    "map": "GLASEADO",
    "x": 411,
    "y": 163,
-   "item": "SUPER_POTION",
+   "item": "ICE_STONE",
    "biome": "snowfield"
   },
   {
@@ -54522,7 +54764,7 @@
    "map": "GLASEADO",
    "x": 278,
    "y": 185,
-   "item": "NEVER_MELT_ICE",
+   "item": "SNOWBALL",
    "biome": "snowfield"
   },
   {
@@ -54557,7 +54799,7 @@
    "map": "GLASEADO",
    "x": 528,
    "y": 64,
-   "item": "SNOWBALL",
+   "item": "ICE_STONE",
    "biome": "snowfield"
   },
   {
@@ -54592,7 +54834,7 @@
    "map": "GLASEADO_NORTH",
    "x": 564,
    "y": 294,
-   "item": "SUPER_POTION",
+   "item": "ICE_STONE",
    "biome": "snowfield"
   },
   {
@@ -54606,7 +54848,7 @@
    "map": "GLASEADO_NORTH",
    "x": 414,
    "y": 254,
-   "item": "SNOWBALL",
+   "item": "ICE_STONE",
    "biome": "snowfield"
   },
   {
@@ -54627,7 +54869,7 @@
    "map": "GLASEADO_NORTH",
    "x": 692,
    "y": 241,
-   "item": "SUPER_POTION",
+   "item": "ICE_STONE",
    "biome": "snowfield"
   },
   {
@@ -54641,7 +54883,7 @@
    "map": "GLASEADO_NORTH",
    "x": 473,
    "y": 242,
-   "item": "SUPER_POTION",
+   "item": "ICE_STONE",
    "biome": "snowfield"
   },
   {
@@ -54711,7 +54953,7 @@
    "map": "GLASEADO_NORTH",
    "x": 351,
    "y": 363,
-   "item": "GREAT_BALL",
+   "item": "ULTRA_BALL",
    "biome": "snowfield"
   },
   {
@@ -54725,14 +54967,14 @@
    "map": "GLASEADO",
    "x": 407,
    "y": 26,
-   "item": "GREAT_BALL",
+   "item": "ULTRA_BALL",
    "biome": "snowfield"
   },
   {
    "map": "GLASEADO_NORTH",
    "x": 651,
    "y": 315,
-   "item": "NEVER_MELT_ICE",
+   "item": "SNOWBALL",
    "biome": "snowfield"
   },
   {
@@ -54788,7 +55030,7 @@
    "map": "GLASEADO_NORTH",
    "x": 103,
    "y": 200,
-   "item": "SUPER_POTION",
+   "item": "ICE_STONE",
    "biome": "snowfield"
   },
   {
@@ -54823,7 +55065,7 @@
    "map": "GLASEADO_NORTH",
    "x": 604,
    "y": 199,
-   "item": "NEVER_MELT_ICE",
+   "item": "SNOWBALL",
    "biome": "snowfield"
   },
   {
@@ -54837,7 +55079,7 @@
    "map": "GLASEADO",
    "x": 161,
    "y": 171,
-   "item": "SNOWBALL",
+   "item": "ICE_STONE",
    "biome": "snowfield"
   },
   {
@@ -54879,7 +55121,7 @@
    "map": "GLASEADO_NORTH",
    "x": 730,
    "y": 222,
-   "item": "ULTRA_BALL",
+   "item": "ICY_ROCK",
    "biome": "snowfield"
   },
   {
@@ -54900,7 +55142,7 @@
    "map": "GLASEADO_NORTH",
    "x": 324,
    "y": 291,
-   "item": "SUPER_POTION",
+   "item": "ICE_STONE",
    "biome": "snowfield"
   },
   {
@@ -54914,7 +55156,7 @@
    "map": "GLASEADO_NORTH",
    "x": 718,
    "y": 195,
-   "item": "NEVER_MELT_ICE",
+   "item": "SNOWBALL",
    "biome": "snowfield"
   },
   {
@@ -54956,7 +55198,7 @@
    "map": "GLASEADO",
    "x": 377,
    "y": 54,
-   "item": "ICY_ROCK",
+   "item": "NEVER_MELT_ICE",
    "biome": "snowfield"
   },
   {
@@ -55047,7 +55289,7 @@
    "map": "GLASEADO_NORTH",
    "x": 225,
    "y": 126,
-   "item": "SUPER_POTION",
+   "item": "ICE_STONE",
    "biome": "snowfield"
   },
   {
@@ -55068,14 +55310,14 @@
    "map": "GLASEADO_NORTH",
    "x": 683,
    "y": 258,
-   "item": "HYPER_POTION",
+   "item": "SUPER_POTION",
    "biome": "snowfield"
   },
   {
    "map": "GLASEADO_NORTH",
    "x": 417,
    "y": 363,
-   "item": "SNOWBALL",
+   "item": "ICE_STONE",
    "biome": "snowfield"
   },
   {
@@ -55096,49 +55338,49 @@
    "map": "GLASEADO_NORTH",
    "x": 548,
    "y": 247,
-   "item": "NEVER_MELT_ICE",
+   "item": "SNOWBALL",
    "biome": "snowfield"
   },
   {
    "map": "GLASEADO_NORTH",
    "x": 633,
    "y": 99,
-   "item": "NEVER_MELT_ICE",
+   "item": "SNOWBALL",
    "biome": "snowfield"
   },
   {
    "map": "GLASEADO_NORTH",
    "x": 578,
    "y": 173,
-   "item": "ICY_ROCK",
+   "item": "NEVER_MELT_ICE",
    "biome": "snowfield"
   },
   {
    "map": "GLASEADO",
    "x": 167,
    "y": 214,
-   "item": "SNOWBALL",
+   "item": "ICE_STONE",
    "biome": "snowfield"
   },
   {
    "map": "GLASEADO_NORTH",
    "x": 702,
    "y": 189,
-   "item": "SUPER_POTION",
+   "item": "ICE_STONE",
    "biome": "snowfield"
   },
   {
    "map": "GLASEADO_NORTH",
    "x": 665,
    "y": 133,
-   "item": "ICY_ROCK",
+   "item": "NEVER_MELT_ICE",
    "biome": "snowfield"
   },
   {
    "map": "GLASEADO_NORTH",
    "x": 332,
    "y": 365,
-   "item": "SNOWBALL",
+   "item": "ICE_STONE",
    "biome": "snowfield"
   },
   {
@@ -55201,7 +55443,7 @@
    "map": "GLASEADO_NORTH",
    "x": 683,
    "y": 187,
-   "item": "ICY_ROCK",
+   "item": "NEVER_MELT_ICE",
    "biome": "snowfield"
   },
   {
@@ -55215,21 +55457,21 @@
    "map": "GLASEADO",
    "x": 337,
    "y": 130,
-   "item": "SNOWBALL",
+   "item": "ICE_STONE",
    "biome": "snowfield"
   },
   {
    "map": "GLASEADO_NORTH",
    "x": 433,
    "y": 223,
-   "item": "SNOWBALL",
+   "item": "ICE_STONE",
    "biome": "snowfield"
   },
   {
    "map": "GLASEADO",
    "x": 335,
    "y": 180,
-   "item": "SNOWBALL",
+   "item": "ICE_STONE",
    "biome": "snowfield"
   },
   {
@@ -55250,7 +55492,7 @@
    "map": "GLASEADO_NORTH",
    "x": 815,
    "y": 312,
-   "item": "SNOWBALL",
+   "item": "ICE_STONE",
    "biome": "snowfield"
   },
   {
@@ -55306,7 +55548,7 @@
    "map": "GLASEADO",
    "x": 309,
    "y": 7,
-   "item": "NEVER_MELT_ICE",
+   "item": "SNOWBALL",
    "biome": "snowfield"
   },
   {
@@ -55320,7 +55562,7 @@
    "map": "GLASEADO_NORTH",
    "x": 430,
    "y": 445,
-   "item": "SUPER_POTION",
+   "item": "ICE_STONE",
    "biome": "snowfield"
   },
   {
@@ -55355,7 +55597,7 @@
    "map": "GLASEADO_NORTH",
    "x": 160,
    "y": 180,
-   "item": "ICY_ROCK",
+   "item": "NEVER_MELT_ICE",
    "biome": "snowfield"
   },
   {
@@ -55460,7 +55702,7 @@
    "map": "GLASEADO",
    "x": 301,
    "y": 172,
-   "item": "NEVER_MELT_ICE",
+   "item": "SNOWBALL",
    "biome": "snowfield"
   },
   {
@@ -55495,7 +55737,7 @@
    "map": "GLASEADO",
    "x": 484,
    "y": 0,
-   "item": "NEVER_MELT_ICE",
+   "item": "SNOWBALL",
    "biome": "snowfield"
   },
   {
@@ -55516,7 +55758,7 @@
    "map": "GLASEADO",
    "x": 548,
    "y": 67,
-   "item": "HYPER_POTION",
+   "item": "SUPER_POTION",
    "biome": "snowfield"
   },
   {
@@ -55537,14 +55779,14 @@
    "map": "GLASEADO_NORTH",
    "x": 623,
    "y": 170,
-   "item": "ULTRA_BALL",
+   "item": "ICY_ROCK",
    "biome": "snowfield"
   },
   {
    "map": "GLASEADO_NORTH",
    "x": 851,
    "y": 355,
-   "item": "NEVER_MELT_ICE",
+   "item": "SNOWBALL",
    "biome": "snowfield"
   },
   {
@@ -55628,7 +55870,7 @@
    "map": "GLASEADO_NORTH",
    "x": 871,
    "y": 358,
-   "item": "SUPER_POTION",
+   "item": "ICE_STONE",
    "biome": "snowfield"
   },
   {
@@ -55663,7 +55905,7 @@
    "map": "GLASEADO_NORTH",
    "x": 764,
    "y": 311,
-   "item": "SNOWBALL",
+   "item": "ICE_STONE",
    "biome": "snowfield"
   },
   {
@@ -55705,28 +55947,28 @@
    "map": "NORTH_THREE",
    "x": 285,
    "y": 46,
-   "item": "BIG_PEARL",
+   "item": "WATER_STONE",
    "biome": "beach"
   },
   {
    "map": "NORTH_THREE",
    "x": 91,
    "y": 79,
-   "item": "BIG_PEARL",
+   "item": "WATER_STONE",
    "biome": "beach"
   },
   {
    "map": "NORTH_THREE",
    "x": 114,
    "y": 85,
-   "item": "PEARL",
+   "item": "GREAT_BALL",
    "biome": "beach"
   },
   {
    "map": "NORTH_THREE",
    "x": 132,
    "y": 57,
-   "item": "PEARL",
+   "item": "GREAT_BALL",
    "biome": "beach"
   },
   {
@@ -55838,7 +56080,7 @@
    "map": "NORTH_ONE",
    "x": 200,
    "y": 145,
-   "item": "GREAT_BALL",
+   "item": "PEARL_STRING",
    "biome": "beach"
   },
   {
@@ -56076,7 +56318,7 @@
    "map": "NORTH_ONE",
    "x": 198,
    "y": 90,
-   "item": "PEARL_STRING",
+   "item": "WATER_STONE",
    "biome": "beach"
   },
   {
@@ -56658,70 +56900,48 @@
   "ball MESAGOZA_EAST 94,184: Gimmighoul Coin x15 (not in our game)",
   "ball AREA_TWO 110,212: Bug Tera Shard x3 (not in our game)",
   "ball AREA_FOUR 546,312: Normal Tera Shard x3 (not in our game)",
-  "ball AREA_FOUR 203,348: Water Stone x1 (not in our game)",
   "ball AREA_FOUR 156,313: Dragon Tera Shard x3 (not in our game)",
   "ball SOUTH_SIX 324,212: Psychic Tera Shard x3 (not in our game)",
-  "ball SOUTH_SIX 327,138: Shiny Stone x1 (not in our game)",
   "ball ALFORNADA_CAVERN 100,167: Oval Stone x1 (not in our game)",
   "ball SOUTH_SIX 233,36: Grass Tera Shard x3 (not in our game)",
   "ball AREA_FIVE 392,188: Flying Tera Shard x3 (not in our game)",
   "ball AREA_FIVE 271,236: Steel Tera Shard x3 (not in our game)",
   "ball AREA_FIVE 154,338: Ground Tera Shard x3 (not in our game)",
-  "ball AREA_THREE 356,141: Moon Stone x1 (not in our game)",
   "ball AREA_THREE 517,189: Rock Tera Shard x3 (not in our game)",
-  "ball WEST_ONE_NORTH 374,415: Sun Stone x1 (not in our game)",
-  "ball WEST_ONE_NORTH 279,503: Thunder Stone x1 (not in our game)",
   "ball AREA_TWO 289,56: Cracked Pot x1 (not in our game)",
-  "ball WEST_ONE_NORTH 555,427: Thunder Stone x1 (not in our game)",
   "ball WEST_ONE_NORTH 101,455: Flying Tera Shard x3 (not in our game)",
   "ball SEGIN_BASE 136,93: Dark Tera Shard x3 (not in our game)",
   "ball ASADO_DESERT 343,225: Oval Stone x1 (not in our game)",
-  "ball CASCARRAFA 82,138: Water Stone x1 (not in our game)",
   "ball CASCARRAFA 54,6: Water Tera Shard x3 (not in our game)",
   "ball ASADO_DESERT 264,310: Ground Tera Shard x3 (not in our game)",
   "ball CASSEROYA 500,602: Oval Stone x1 (not in our game)",
-  "ball PORTO_MARINADA 23,12: Moon Stone x1 (not in our game)",
   "ball PORTO_MARINADA 114,76: Chipped Pot x1 (not in our game)",
   "ball WEST_TWO 498,72: Fighting Tera Shard x3 (not in our game)",
-  "ball WEST_THREE 95,339: Dawn Stone x1 (not in our game)",
-  "ball WEST_ONE_NORTH 762,188: Dusk Stone x1 (not in our game)",
   "ball MEDALI 95,55: Normal Tera Shard x1 (not in our game)",
   "ball WEST_THREE 282,223: Murkrow Bauble x1 (not in our game)",
   "ball WEST_THREE 324,106: Fairy Tera Shard x3 (not in our game)",
   "ball NAVI_BASE 67,129: Poison Tera Shard x3 (not in our game)",
-  "ball TAGTREE 216,165: Leaf Stone x1 (not in our game)",
-  "ball EAST_THREE 515,142: Sun Stone x1 (not in our game)",
   "ball ZAPAPICO 56,27: Steel Tera Shard x3 (not in our game)",
-  "ball EAST_THREE 681,175: Dawn Stone x1 (not in our game)",
-  "ball EAST_THREE 683,164: Fire Stone x1 (not in our game)",
   "ball EAST_THREE 704,164: Oval Stone x1 (not in our game)",
-  "ball LEVINCIA 163,129: Thunder Stone x1 (not in our game)",
   "ball LEVINCIA 51,22: Electric Tera Shard x3 (not in our game)",
-  "ball EAST_TWO 317,339: Fire Stone x1 (not in our game)",
   "ball SCHEDAR_BASE 3,73: Fire Tera Shard x3 (not in our game)",
   "ball LEVINCIA 91,59: Oval Stone x1 (not in our game)",
   "ball GLASEADO 478,335: Dark Tera Shard x3 (not in our game)",
   "ball GLASEADO 330,208: Ice Tera Shard x3 (not in our game)",
-  "ball DALIZAPA 299,69: Ice Stone x1 (not in our game)",
   "ball DALIZAPA 247,114: Meditite Sweat x1 (not in our game)",
   "ball GLASEADO 295,569: Ghost Tera Shard x3 (not in our game)",
   "ball DALIZAPA 308,48: Fire Tera Shard x3 (not in our game)",
-  "ball SOCARRAT_TRAIL 331,47: Shiny Stone x1 (not in our game)",
   "ball CASSEROYA 414,385: Electric Tera Shard x3 (not in our game)",
   "ball SOCARRAT_TRAIL 189,145: Cracked Pot x1 (not in our game)",
   "ball CASSEROYA 567,235: Ice Tera Shard x3 (not in our game)",
   "ball CASSEROYA 487,488: Dragon Tera Shard x3 (not in our game)",
-  "ball CASSEROYA 157,335: Thunder Stone x1 (not in our game)",
-  "ball MONTENEVERA 67,63: Dusk Stone x1 (not in our game)",
   "ball GLASEADO 290,94: Ghost Tera Shard x3 (not in our game)",
   "ball GLASEADO_NORTH 524,234: Psychic Tera Shard x3 (not in our game)",
-  "ball GLASEADO_NORTH 272,452: Ice Stone x1 (not in our game)",
   "ball NORTH_THREE 87,121: Poison Tera Shard x3 (not in our game)",
   "ball RUCHBAH_BASE 74,5: Fairy Tera Shard x1 (not in our game)",
   "ball NORTH_ONE 187,199: Rock Tera Shard x3 (not in our game)",
   "ball NORTH_ONE 518,377: Bug Tera Shard x3 (not in our game)",
   "ball NORTH_TWO 86,309: Oval Stone x1 (not in our game)",
-  "ball NORTH_TWO 275,326: Leaf Stone x1 (not in our game)",
   "ball CAPH_BASE 186,79: Fighting Tera Shard x3 (not in our game)",
   "hidden AREA_THREE 80,246: area 1 riverside has no draw table",
   "hidden AREA_ONE_EAST 197,74: area 1 lake has no draw table",
