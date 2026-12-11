@@ -181009,7 +181009,7 @@
    "TTTTTTTTTiRRRRRekYYYYYYYYYeSSSSSeeeeeeeeeeeeaaaaaeeeeeeeeUUUUUii",
    "TTTTTTTTTiZZZZeekYYYYDYYYYNeΡΡΡeeeaaaaaaaaaaaaaaaaaaaaaeeUUUUUii",
    "TTTTTTTTTiZZZZeekeeeeeeeeeeeeeeeeeaaaaaaaaaaaaaaaaaaaaaeeΑΑΑΑΑii",
-   "TTTTTTTTTiZZZZeekee!eeeeeeeeeeeeeeaaaaaaaaaaNaaaaaaaaaaeeΑΑΑΑΑii",
+   "TTTTTTTTTiZZZZeekee!eeeeNeeeeeeeeeaaaaaaaaaaNaaaaaaaaaaeeΑΑΑΑΑii",
    "TTTTTTTTTiZZZZeeeeeeeeeeeeeeeeeeeeaaaaaaaaaaaaaaaaaaaaaeeΑΑΑΑΑii",
    "TTTTTTTTTiZZZZeeeeeeeeeeeeeΗΗΗΗΗΒΒΒΒeeeeeeeeaaaaaeeeNeNeeΑΑΑΑΑii",
    "TTTTTTTTTiZZZZΣeeeeeeeeeeeeΗΗΗΗΗΒΒΒΒeΖΖΖΖΖeeaaaaaeeeeeeeeΑΑΑΑΑii",
@@ -182957,6 +182957,18 @@
      "lines": [
       "The Global Terminal is up ahead. You can trade with people all over the world!"
      ]
+    }
+   },
+   {
+    "text": "Space-Time Rift",
+    "action": "EVENT",
+    "condition": "beat_sinnoh_champion",
+    "event": {
+     "lines": [
+      "A rift in space and time hangs over the plaza, swirling with a strange light...",
+      "Something on the other side is pulling you in!"
+     ],
+     "travel": "PRELUDE_BEACH"
     }
    },
    {
@@ -2772991,7 +2773003,7 @@
       "class": "BUSINESSMAN",
       "sprite": "b2_clerk_m.png",
       "team": [
-       194
+       2058
       ],
       "levels": [
        8
@@ -2796264,7 +2796276,7 @@
       "class": "BACKPACKER",
       "sprite": "b2_backpacker_m.png",
       "team": [
-       741,
+       7043,
        397,
        199
       ],
@@ -2802596,7 +2802608,7 @@
       "team": [
        185,
        215,
-       745
+       7007
       ],
       "levels": [
        23,
@@ -2846042,7 +2846054,7 @@
       "class": "HIKER",
       "sprite": "b2_hiker.png",
       "team": [
-       194
+       2058
       ],
       "levels": [
        24
@@ -2846139,7 +2846151,7 @@
       "class": "STUDENT",
       "sprite": "b2_school_kid_m.png",
       "team": [
-       745,
+       7044,
        123
       ],
       "levels": [
@@ -2859724,7 +2859736,7 @@
       "sprite": "b2_school_kid_f.png",
       "team": [
        951,
-       741
+       7042
       ],
       "levels": [
        24,
@@ -2876393,7 +2876405,7 @@
       "class": "STUDENT",
       "sprite": "exdy_schoolboy.png",
       "team": [
-       128
+       2056
       ],
       "levels": [
        36
@@ -2879044,7 +2879056,7 @@
       "class": "STUDENT",
       "sprite": "exdy_schoolboy.png",
       "team": [
-       128
+       2057
       ],
       "levels": [
        29
@@ -2885433,7 +2885445,7 @@
       "class": "COURIER",
       "sprite": "b2_depot_agent.png",
       "team": [
-       128
+       2057
       ],
       "levels": [
        37
@@ -2904814,7 +2904826,7 @@
       "sprite": "b2_black_belt.png",
       "team": [
        454,
-       128,
+       2057,
        475
       ],
       "levels": [
@@ -2909376,7 +2909388,7 @@
       "team": [
        571,
        429,
-       128
+       2055
       ],
       "levels": [
        36,
@@ -2972251,7 +2972263,7 @@
        "sprite": "b2_backpacker_m.png",
        "team": [
         736,
-        74
+        2012
        ],
        "levels": [
         16,
@@ -2972289,7 +2972301,7 @@
        "sprite": "b2_backpacker_m.png",
        "team": [
         736,
-        74
+        2012
        ],
        "levels": [
         57,
@@ -2977872,8 +2977884,8 @@
        "class": "HIKER",
        "sprite": "b2_hiker.png",
        "team": [
-        27,
-        37
+        2004,
+        2006
        ],
        "levels": [
         16,
@@ -2977910,8 +2977922,8 @@
        "class": "HIKER",
        "sprite": "b2_hiker.png",
        "team": [
-        27,
-        37
+        2004,
+        2006
        ],
        "levels": [
         59,
@@ -2980765,7 +2980777,7 @@
        "class": "POKEMANIAC",
        "sprite": "b2_pokefan_m.png",
        "team": [
-        128,
+        2057,
         980
        ],
        "levels": [
@@ -2980803,7 +2980815,7 @@
        "class": "POKEMANIAC",
        "sprite": "b2_pokefan_m.png",
        "team": [
-        128,
+        2057,
         980
        ],
        "levels": [
@@ -3005678,7 +3005690,7 @@
       "sprite": "exdy_schoolboy.png",
       "team": [
        611,
-       75
+       2013
       ],
       "levels": [
        74,
@@ -3009466,7 +3009478,7 @@
          "class": "PKMN_TRAINER",
          "sprite": "grusha.png",
          "team": [
-          38,
+          2007,
           614,
           873,
           975,
@@ -3009836,7 +3009848,7 @@
           59,
           317,
           750,
-          80,
+          2023,
           981
          ],
          "levels": [
@@ -3009895,8 +3009907,8 @@
          "sprite": "dendra.png",
          "team": [
           237,
-          128,
-          128,
+          2056,
+          2055,
           308,
           701,
           297
@@ -3010146,7 +3010158,7 @@
           430,
           53,
           770,
-          28,
+          2005,
           26
          ],
          "levels": [
@@ -3010205,7 +3010217,7 @@
          "sprite": "tyme.png",
          "team": [
           900,
-          745,
+          7007,
           834,
           874,
           839,
@@ -3013182,7 +3013194,7 @@
        "class": "BB_ELITE_FOUR",
        "sprite": "crispin.png",
        "team": [
-        479,
+        4003,
         663,
         103,
         323,
@@ -3016817,8 +3016829,8 @@
       "class": "LEAGUE CLUB",
       "sprite": "b2_ace_trainer_f.png",
       "team": [
-       80,
-       199
+       2023,
+       2030
       ],
       "levels": [
        75,
@@ -3016974,7 +3016986,7 @@
         547,
         210,
         730,
-        80,
+        2023,
         869,
         530
        ],
@@ -3017152,7 +3017164,7 @@
        "sprite": "exdy_schoolboy.png",
        "team": [
         855,
-        80
+        2023
        ],
        "levels": [
         75,
@@ -3017577,9 +3017589,9 @@
       "class": "LEAGUE CLUB",
       "sprite": "exdy_schoolgirl.png",
       "team": [
-       51,
-       103,
-       28
+       2009,
+       2017,
+       2005
       ],
       "levels": [
        74,
@@ -3018469,9 +3018481,9 @@
       "class": "LEAGUE CLUB",
       "sprite": "b2_ace_trainer_m.png",
       "team": [
-       50,
-       88,
-       103
+       2008,
+       2015,
+       2017
       ],
       "levels": [
        74,
@@ -3018539,7 +3018551,7 @@
       "class": "LEAGUE CLUB",
       "sprite": "exdy_schoolgirl.png",
       "team": [
-       79,
+       2022,
        289
       ],
       "levels": [
@@ -3018694,7 +3018706,7 @@
       "sprite": "exdy_schoolboy.png",
       "team": [
        235,
-       89
+       2016
       ],
       "levels": [
        75,
@@ -3019523,8 +3019535,8 @@
       "class": "LEAGUE CLUB",
       "sprite": "exdy_schoolboy.png",
       "team": [
-       741,
-       741
+       7042,
+       7042
       ],
       "levels": [
        75,
@@ -3019703,7 +3019715,7 @@
       "class": "LEAGUE CLUB",
       "sprite": "exdy_schoolgirl.png",
       "team": [
-       51,
+       2009,
        740
       ],
       "levels": [
@@ -3022986,7 +3022998,7 @@
        "sprite": "amarys.png",
        "team": [
         227,
-        51,
+        2009,
         212,
         579,
         395,
@@ -3026518,7 +3026530,7 @@
       "sprite": "b2_ace_trainer_m.png",
       "team": [
        87,
-       28,
+       2005,
        171,
        131
       ],
@@ -3027120,7 +3027132,7 @@
        "sprite": "exdy_schoolboy.png",
        "team": [
         87,
-        28
+        2005
        ],
        "levels": [
         68,
@@ -3027558,8 +3027570,8 @@
       "class": "LEAGUE CLUB",
       "sprite": "exdy_schoolboy.png",
       "team": [
-       38,
-       479,
+       2007,
+       4005,
        869
       ],
       "levels": [
@@ -3027820,7 +3027832,7 @@
       "class": "LEAGUE CLUB",
       "sprite": "b2_ace_trainer_m.png",
       "team": [
-       211,
+       2044,
        87
       ],
       "levels": [
@@ -3028723,7 +3028735,7 @@
       "sprite": "b2_ace_trainer_f.png",
       "team": [
        578,
-       211
+       2044
       ],
       "levels": [
        74,
@@ -3028759,8 +3028771,8 @@
       "sprite": "b2_ace_trainer_m.png",
       "team": [
        86,
-       37,
-       27,
+       2006,
+       2004,
        740
       ],
       "levels": [
@@ -3028814,8 +3028826,8 @@
       "class": "LEAGUE CLUB",
       "sprite": "exdy_schoolgirl.png",
       "team": [
-       38,
-       28,
+       2007,
+       2005,
        740
       ],
       "levels": [
@@ -3030873,7 +3030885,7 @@
       "team": [
        884,
        596,
-       76,
+       2014,
        230
       ],
       "levels": [
@@ -3031086,7 +3031098,7 @@
       "team": [
        774,
        462,
-       479,
+       4004,
        623
       ],
       "levels": [
@@ -3031624,7 +3031636,7 @@
       "sprite": "b2_ace_trainer_m.png",
       "team": [
        171,
-       76,
+       2014,
        464,
        604
       ],

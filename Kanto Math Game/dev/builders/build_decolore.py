@@ -1,6 +1,12 @@
 """The Decolore Islands (Unova, after the Unova title): five islands, a ferry with trainers, and
-Team Plasma's Genesect. Run from the game folder: python build_decolore.py <scratchpad>"""
+Team Plasma's Genesect. Run from the game folder: python build_decolore.py <scratchpad>
+
+STALE (12-10): this is the pre-anime Decolore (Plasma lab, Drives). "Decolore as in the anime" (b964151e6) replaced it and
+assets/data/decolore_area_data.json is now edited directly - rerunning this would wipe the current Decolore. Kept for
+reference only; it refuses to run."""
 import sys
+
+raise SystemExit("build_decolore.py is stale (pre-anime Decolore): edit assets/data/decolore_area_data.json instead.")
 
 sys.path.insert(0, sys.argv[1])
 from sublib import Sub, event, trainer, battle  # noqa: E402
