@@ -162,3 +162,22 @@ SHOPS["sv_blueberry_tms"] = ("League Club TMs", [   # (the Club Room's TM seller
     ("TM:SKITTER-SMACK", 60), ("TM:METEOR-BEAM", 60), ("TM:THROAT-CHOP", 60), ("TM:BREAKING-SWIPE", 60),
     ("TM:METAL-SOUND", 60), ("TM:CURSE", 60), ("TM:HARD-PRESS", 60), ("TM:DRAGON-CHEER", 60),
     ("TM:ALLURING-VOICE", 60), ("TM:PSYCHIC-NOISE", 60), ("TM:UPPER-HAND", 60)])
+
+# Ultra Sun / Ultra Moon's Battle Tree (Bulbapedia's Battle Tree page, 12-10; Alola batch 20): its three exchange
+# counters, price for price - the left one's evolution items, the middle one's held items, the right one's Mega Stones
+# (Ultra Sun / Ultra Moon's list).
+SHOPS["usum_tree_left"] = ("Battle Tree: evolution items", [(k, 32) for k in (
+    "KINGS_ROCK", "DEEP_SEA_TOOTH", "DEEP_SEA_SCALE", "DRAGON_SCALE", "UP_GRADE", "DUBIOUS_DISC", "PROTECTOR",
+    "ELECTIRIZER", "MAGMARIZER", "REAPER_CLOTH", "WHIPPED_DREAM", "SACHET")])
+SHOPS["usum_tree_middle"] = ("Battle Tree: held items", [
+    ("TOXIC_ORB", 16), ("FLAME_ORB", 16), ("IRON_BALL", 16), ("RING_TARGET", 16), ("WHITE_HERB", 24), ("MENTAL_HERB", 24),
+    ("POWER_HERB", 24), ("FOCUS_SASH", 32), ("AIR_BALLOON", 32), ("RED_CARD", 32), ("EJECT_BUTTON", 32),
+    ("WEAKNESS_POLICY", 32), ("CHOICE_BAND", 48), ("CHOICE_SPECS", 48), ("CHOICE_SCARF", 48), ("LIFE_ORB", 48),
+    ("ROCKY_HELMET", 48), ("ASSAULT_VEST", 48), ("SAFETY_GOGGLES", 48), ("TERRAIN_EXTENDER", 48), ("PROTECTIVE_PADS", 48)])
+SHOPS["usum_tree_right"] = ("Battle Tree: Mega Stones", [(k, 64) for k in (
+    "ABSOLITE", "GALLADITE", "GLALITITE", "PINSIRITE", "GARCHOMPITE", "KANGASKHANITE", "GYARADOSITE", "MAWILITE",
+    "GENGARITE", "GARDEVOIRITE", "SHARPEDONITE", "SCEPTILITE", "BANETTITE", "BEEDRILLITE", "AUDINITE", "MEDICHAMITE",
+    "ALTARIANITE", "AMPHAROSITE", "STEELIXITE", "CAMERUPTITE", "BLAZIKENITE", "SCIZORITE", "TYRANITARITE", "PIDGEOTITE",
+    "ALAKAZITE", "AERODACTYLITE", "HERACRONITE", "HOUNDOOMINITE", "SALAMENCITE", "AGGRONITE", "LOPUNNITE", "MEWTWONITE_X",
+    "MEWTWONITE_Y", "METAGROSSITE", "SLOWBRONITE", "SABLENITE", "ABOMASITE", "MANECTITE", "SWAMPERTITE", "LATIASITE",
+    "LATIOSITE", "LUCARIONITE")])

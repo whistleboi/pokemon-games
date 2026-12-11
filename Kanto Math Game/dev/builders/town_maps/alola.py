@@ -5277,7 +5277,7 @@ _add_person(KONIKONI_CITY, *_open_near("KONIKONI_CITY", 28, 51), {
 # ==================================================================================================== batch 19 (12-01)
 # Jordan via the hub: build batch 19 before closing. Each part lives in its own file beside this one (so the sessions
 # building them don't edit the same lines), run here in this file's namespace once every map is in MAPS.
-for _b19 in ("alola_b19_world.py", "alola_b19_scripts.py", "alola_b19_battle.py", "alola_open.py"):
+for _b19 in ("alola_b19_world.py", "alola_b19_scripts.py", "alola_b19_battle.py", "alola_open.py", "alola_b20_tree.py"):
     _b19p = os.path.join(os.path.dirname(os.path.abspath(__file__)), _b19)
     if os.path.exists(_b19p):
         exec(compile(open(_b19p, encoding="utf-8").read(), _b19p, "exec"))

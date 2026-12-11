@@ -1046,19 +1046,7 @@ def _run_story_event(state, key, check, show):
         from src.pokemon import forms as _forms
         lines.append(f"{game.player_name} traded the {_forms.item_label(have).upper()} for the {_forms.item_label(give).upper()}!")
     if ev.get("judge"):  # the Judge (ORAS's Battle Resort, now at the Frontier): your first Pokemon's potential, from its IVs
-        lead = next((p for p in story.player_team if p and not getattr(p, "is_egg", False)), None)
-        if lead is not None:
-            ivs = getattr(lead, "ivs", None) or {}
-            total = sum(ivs.values())
-            overall = ("decent" if total <= 90 else "above average" if total <= 120 else "relatively superior" if total <= 150
-                       else "outstanding")
-            lines.append(f"Hmm... Your {lead.display_name}'s overall potential is {overall}.")
-            names = {"HP": "HP", "ATTACK": "Attack", "DEFENSE": "Defense", "SPATK": "Sp. Atk", "SPDEF": "Sp. Def", "SPEED": "Speed"}
-            best = max(ivs.values()) if ivs else 0
-            tops = [names[k] for k in names if ivs.get(k) == best]
-            word = ("It can't be beat!" if best == 31 else "It's fantastic!" if best >= 30 else "It's very good." if best >= 26
-                    else "It's pretty good." if best >= 16 else "It's decent." if best >= 1 else "It's no good.")
-            lines.append(f"Its best stat{'s are' if len(tops) > 1 else ' is'} {' and '.join(tops)}. {word}")
+        lines += judge_lines(game)
     if ev.get("medal_rally"):  # Mr. Medal at a Pokemon Center: the Medals you've earned (B2W2; src/world/medals.py)
         from src.world import medals
         lines += medals.hand_out(story)
@@ -1841,3 +1829,23 @@ def _draw_season_hud(game, screen, area_key, x, y=HUD_INFO_Y):
     for text, color in lines:
         Utils.draw_text_outline(screen, text, font, color, x, y, align="left", outline_color=BLACK)
         y += lh
+
+
+def judge_lines(game):
+    """The Judge's words on your first Pokemon's potential, from its IVs (ORAS's; the Battle Tree's IV judge too)."""
+    lines = []
+    story = game.story_manager
+    lead = next((p for p in story.player_team if p and not getattr(p, "is_egg", False)), None)
+    if lead is not None:
+        ivs = getattr(lead, "ivs", None) or {}
+        total = sum(ivs.values())
+        overall = ("decent" if total <= 90 else "above average" if total <= 120 else "relatively superior" if total <= 150
+                   else "outstanding")
+        lines.append(f"Hmm... Your {lead.display_name}'s overall potential is {overall}.")
+        names = {"HP": "HP", "ATTACK": "Attack", "DEFENSE": "Defense", "SPATK": "Sp. Atk", "SPDEF": "Sp. Def", "SPEED": "Speed"}
+        best = max(ivs.values()) if ivs else 0
+        tops = [names[k] for k in names if ivs.get(k) == best]
+        word = ("It can't be beat!" if best == 31 else "It's fantastic!" if best >= 30 else "It's very good." if best >= 26
+                else "It's pretty good." if best >= 16 else "It's decent." if best >= 1 else "It's no good.")
+        lines.append(f"Its best stat{'s are' if len(tops) > 1 else ' is'} {' and '.join(tops)}. {word}")
+    return lines

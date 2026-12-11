@@ -296,8 +296,8 @@ def next_trainer(game, fac):
         title, sprite, silver, gold, _sym = BRAINS[fac]
         is_gold = bool(_flags(game).get(f"frontier_{fac}_silver")) or fac in SUPER_OF   # (a Super course: the second team)
         team = (gold if is_gold else silver) or _team(game, [3], fac=fac)
-        info = {"name": title, "class": "FRONTIER_BRAIN", "sprite": sprite, "team": list(team),
-                "is_boss_battle": True, "rewards": {"balls": 5}}
+        info = {"name": title, "class": "BATTLE_LEGEND" if fac in TREE else "FRONTIER_BRAIN", "sprite": sprite,
+                "team": list(team), "is_boss_battle": True, "rewards": {"balls": 5}}
         if fac in BRAIN_MOVES:
             info["movesets"] = dict(BRAIN_MOVES[fac][1 if is_gold else 0])
         if fac in BRAIN_HELD:   # (their held items, by team slot)
@@ -305,6 +305,9 @@ def next_trainer(game, fac):
         if fac in DOUBLES:   # (Blue's Double Battle)
             info["double"] = True
         return info
+    if fac in TREE:   # (the Tree's own Trainers and sets, Ultra Moon's: src/world/battle_tree.py, Alola batch 20)
+        from src.world import battle_tree
+        return battle_tree.tree_trainer(game, fac)
     col = trainer_column(game, fac)
     pool = data4(game)["trainers"] if fac in GEN4 else data(game)["trainers"]   # (Johto and Sinnoh: Gen IV's own trainers)
     trainers = [t for t in pool if col in t["cols"]] or pool
@@ -397,6 +400,11 @@ def after_battle(game, fac, won):
             lines.append(f"Your team received the {alola_ribbons.label(rib)}!")
         if first and fac in SUPER:
             lines.append(f"The {NAMES[SUPER[fac]]} are open to you now! Pick the Super course at the counter.")
+        if not flags.get("al_tree_megastones"):   # (USUM: Red's four Mega Stones, once you've beaten a Battle Legend on the Tree)
+            flags["al_tree_megastones"] = True
+            for _st in ("CHARIZARDITE_X", "CHARIZARDITE_Y", "VENUSAURITE", "BLASTOISINITE"):
+                game.story_manager.add_item(_st, 1)
+            lines.append("Red: ...! (Red handed you the Charizardite X and Y, the Venusaurite and the Blastoisinite!)")
     if fac.startswith("j") and all(flags.get(f"frontier_{f}_silver") for f in JOHTO_FIVE) and not flags.get("johto_battle_frontier_cleared"):
         flags["johto_battle_frontier_cleared"] = True
         lines.append("You hold a Silver Print from every facility in the Battle Frontier!")
