@@ -56,4 +56,23 @@ class _S: pass
 _g = _G(); _g.data = _G(); _g.data.data = {"seen_pokemon": [1, 2, 3], "pokedex": {"4-normal": {"id": 4}}}
 _s = _S(); _s.game = _g
 check(paldea_dex.registered(_s, [1, 2, 3, 4]) == [4], "seen 1-3, caught 4: one counts")
+
+print("7) F3b: trainers keep their forms (the Encyclopedia's find: Leo's \"Alolan forms\" were Kanto ones)")
+_TB = "dev/builders/town_maps/"
+_tc = {t["id"]: t for f in ("paldea_content.json", "kitakami_content.json", "terarium_content.json")
+       for t in json.load(open(_TB + f, encoding="utf-8"))["trainers"]}
+check(_tc["area02_dlc2_trainer_b_adult_m"]["team"] == [2008, 2015, 2017], f"Leo: Alolan Diglett, Grimer, Exeggutor {_tc['area02_dlc2_trainer_b_adult_m']['team']}")
+check(_tc["area02_dlc2_trainer_b_youth_f_2"]["team"] == [2009, 2017, 2005], f"Cia: Alolan Dugtrio, Exeggutor, Sandslash {_tc['area02_dlc2_trainer_b_youth_f_2']['team']}")
+check([_tc[k]["team"][-1] for k in ("area12_trainer_sch_middle_m", "area17_trainer_sch_boy", "area19_trainer_sch_young_f")] == [2057, 2056, 2055]
+      and _tc["area16_trainer_sch_senior_f"]["team"][0] == 741 and _tc["area01_dlc2_trainer_b_youth_f_3"]["team"][1] == 128,
+      "Emilio / Teo / Valeria: Combat, Blaze, Aqua Tauros; form 0 stays plain (Rosario's Baile Oricorio, Kanade's Kanto Tauros)")
+_bb = json.load(open(_TB + "blueberry_teams.json", encoding="utf-8"))["trainers"]
+check(2023 in _bb["fairy4_02_02"]["team"] and 2056 in _bb["su2_bukatu_kihada"]["team"],
+      "Blueberry's teams too: Lacey's Galarian Slowbro, Dendra's Blaze Tauros")
+
+print("8) F3b: menu-era leftovers in the Indigo Disk's data")
+_DL = json.load(open("assets/data/dlc_area_data.json", encoding="utf-8"))
+check(not any(m.get("id") == "dlc_id" for m in _DL.get("JOURNAL_MISSIONS", [])), "no menu-era 'The Indigo Disk' mission (the walked indigo_m0-m3 tell it)")
+check(not any(_DL["STORY_PROGRESSION"][k].get("trainer_pool") for k in ("SAVANNA_BIOME", "COASTAL_BIOME", "CANYON_BIOME", "POLAR_BIOME")),
+      "the biomes' trainers stand on their maps only (no copies in a menu pool)")
 print(f"##### {len(fails)} failures")

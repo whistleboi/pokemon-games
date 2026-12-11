@@ -386,8 +386,8 @@
    "sprite": "exdy_schoolboy",
    "sheet": "kx_teenager",
    "team": [
-    741,
-    741
+    7042,
+    7042
    ],
    "levels": [
     75,
@@ -412,7 +412,7 @@
    "sprite": "exdy_schoolgirl",
    "sheet": "kx_schoolgirl",
    "team": [
-    51,
+    2009,
     740
    ],
    "levels": [
@@ -438,9 +438,9 @@
    "sprite": "b2_ace_trainer_m",
    "sheet": "kx_ace_m",
    "team": [
-    50,
-    88,
-    103
+    2008,
+    2015,
+    2017
    ],
    "levels": [
     74,
@@ -492,7 +492,7 @@
    "sprite": "exdy_schoolgirl",
    "sheet": "kx_schoolgirl",
    "team": [
-    79,
+    2022,
     289
    ],
    "levels": [
@@ -577,7 +577,7 @@
    "sheet": "kx_teenager",
    "team": [
     235,
-    89
+    2016
    ],
    "levels": [
     75,
@@ -628,8 +628,8 @@
    "sprite": "b2_ace_trainer_f",
    "sheet": "b2_c31",
    "team": [
-    80,
-    199
+    2023,
+    2030
    ],
    "levels": [
     75,
@@ -684,9 +684,9 @@
    "sprite": "exdy_schoolgirl",
    "sheet": "kx_schoolgirl",
    "team": [
-    51,
-    103,
-    28
+    2009,
+    2017,
+    2005
    ],
    "levels": [
     74,
@@ -797,7 +797,7 @@
    "sheet": "kx_ace_m",
    "team": [
     171,
-    76,
+    2014,
     464,
     604
    ],
@@ -827,7 +827,7 @@
    "sheet": "kx_teenager",
    "team": [
     611,
-    75
+    2013
    ],
    "levels": [
     74,
@@ -1130,7 +1130,7 @@
    "team": [
     774,
     462,
-    479,
+    4004,
     623
    ],
    "levels": [
@@ -1216,7 +1216,7 @@
    "sprite": "b2_ace_trainer_m",
    "sheet": "kx_ace_m",
    "team": [
-    211,
+    2044,
     87
    ],
    "levels": [
@@ -1243,7 +1243,7 @@
    "sheet": "b2_c31",
    "team": [
     578,
-    211
+    2044
    ],
    "levels": [
     74,
@@ -1355,7 +1355,7 @@
    "sheet": "kx_ace_m",
    "team": [
     87,
-    28,
+    2005,
     171,
     131
    ],
@@ -1410,8 +1410,8 @@
    "sprite": "exdy_schoolgirl",
    "sheet": "kx_schoolgirl",
    "team": [
-    38,
-    28,
+    2007,
+    2005,
     740
    ],
    "levels": [
@@ -1439,8 +1439,8 @@
    "sheet": "kx_ace_m",
    "team": [
     86,
-    37,
-    27,
+    2006,
+    2004,
     740
    ],
    "levels": [
@@ -1494,8 +1494,8 @@
    "sprite": "exdy_schoolboy",
    "sheet": "kx_teenager",
    "team": [
-    38,
-    479,
+    2007,
+    4005,
     869
    ],
    "levels": [
@@ -1640,7 +1640,7 @@
    "team": [
     884,
     596,
-    76,
+    2014,
     230
    ],
    "levels": [
