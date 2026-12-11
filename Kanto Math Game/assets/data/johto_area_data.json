@@ -4458,8 +4458,8 @@
             "condition": { "start_region": "JOHTO", "flag": "beat_johto_champion", "visited_not": "PEWTER_CITY" }
         },
         {
-            "id": "kanto_johto_travel", "type": "MAIN", "title": "Johto Bound", "description": "Route 26 runs from Indigo Plateau into the Johto region.",
-            "condition": { "start_region": "KANTO", "flag": "beat_champion", "visited_not": "NEW_BARK_TOWN" }
+            "id": "kanto_johto_travel", "type": "SIDE", "region": "KANTO", "title": "Johto Bound", "description": "The Pokémon League Gate on Route 22 opens onto Route 26, and Route 27 runs on to New Bark Town in the Johto region.", "target": "KANTO_ROUTE_26",
+            "condition": { "required_region": "KANTO", "flag": "beat_champion", "visited_not": "NEW_BARK_TOWN" }
         }
     ],
 

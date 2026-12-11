@@ -34,7 +34,6 @@ def power(tm):
 # MAIN missions left out of a book on purpose (with why); anything else missing fails.
 LEFT_OUT = {
     "ORANGE": {"orange_m2", "orange_m3"},   # (the old all-badges / League missions: exact missions cover them, 11-23)
-    "JOHTO": {"kanto_johto_travel"},   # (a Kanto Champion's way in, before Johto's own story starts at New Bark)
 }
 # Open items already on the Journal plan (ROADMAP_JOURNAL): listed so the check stays green until they're done; a NEW
 # one fails. Remove an entry when it is fixed.

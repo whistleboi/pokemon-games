@@ -2347,5 +2347,31 @@ _bad += [] if _egb and _egb[0].get("sprite") == "jupiter.png" else ["Jupiter's p
 _bad += [s for s in _fr.SINNOH_FIVE if _fr.BRAINS[s][1] == "master.png"]
 check(not _bad, f"Platinum's own looks: Gym trainers, Looker, Roark, Dawn, the Frontier's people and the grunts walk on Platinum's sheets, Jupiter is herself, the Brains their own pictures {_bad}")
 
+# (12-10, the Encyclopedia's Sinnoh oddities) a story legend you lose to is there to retry; the legends have the games'
+# levels; Turnback Cave's Reaper Cloth for three pillar rooms in a row; Moonlit Islands follows the sailor's son; the
+# Ribbon Syndicate's clerk sells its Ribbons
+from src.states.battle import WildBattleState as _WBS
+from src.world import turnback_cave as _tbc
+story.current_area_key = "SPEAR_PILLAR_RIFT"
+_lb = _WBS(g, mk(484), "SPEAR_PILLAR_RIFT", is_boss_battle=True)
+_lb.victory_flag = "zz_test_legend_flag"
+g.change_state(_lb)
+_lb.player_won = False
+_lb.exit_battle(lost=True)
+_lost_kept = not story.story_flags.get("zz_test_legend_flag")
+story.story_flags.pop("zz_test_legend_flag", None)
+_sp = _SAD["STORY_PROGRESSION"]
+_lvls = (_sp["LAKE_VERITY"]["area_boss"].get("level"), _sp["SPEAR_PILLAR_RIFT"]["area_boss"].get("level"),
+         _sp["FULLMOON_ISLAND"]["area_boss"].get("level"),
+         next(o["boss"].get("level") for o in _sp["DISTORTION_WORLD"]["route_menu"] if o.get("text") == "FACE GIRATINA"))
+_s11 = next(m for m in _SAD["JOURNAL_MISSIONS"] if m.get("id") == "sinnoh_s11")
+_clerk = next(p for p in _TMJ["RESORT_AREA"]["rooms"]["house_0101"]["people"] if isinstance(p, dict) and p.get("text") == "Boutique clerk")
+check(_lost_kept and _lvls == (50, 47, 50, 47) and _tbc.item_for(5 - 2) == "REAPER_CLOTH"
+      and _s11["steps"][0]["done"] == "canalave_dream_seen" and _s11["completed_flag"] == "canalave_dream_woke"
+      and _clerk["event"].get("world") == "ribbon_syndicate" and _clerk["event"].get("shop")
+      and _sp["FLOWER_PARADISE"]["next_area"] == "SINNOH_ROUTE_224",
+      f"the Encyclopedia's oddities: a lost legend battle leaves its flag unset ({_lost_kept}), legend levels {_lvls}, "
+      "the Reaper Cloth reachable, Moonlit Islands from the sailor's son, the Ribbon clerk's shop, Flower Paradise to Route 224")
+
 g.walk_towns = False
 print(f"##### {fails} failures")

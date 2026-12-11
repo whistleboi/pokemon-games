@@ -1662,7 +1662,15 @@ CASTELIA = town(
             2: _ball("Poke Ball at the pier's end", "HEART_SCALE", "b2_castelia_heart_scale", name="a Heart Scale"),
             3: _say("Woman by the water", "That's a strange ship out there. A sailing ship, these days?"),
             4: _say("Man by the rail", "When you just can't take it any more, scream at the ocean!")},
-            {}, scenes=PRIME_PIER_SCENES, title="Prime Pier"),
+            {}, scenes=PRIME_PIER_SCENES, title="Prime Pier", extra_people=[
+                # (12-10: the Decolore ferry - our own islands, after the Unova title; the walked map's door for the menu's
+                #  "Ferry to the Decolore Islands", which it keeps: the long trip heals the team, as the menu's long_ride)
+                (11, 14, [_say("Decolore ferry sailor", "The ferry to the Decolore Islands only sails for Trainers who've beaten the Champion.",
+                               condition=["not:beat_unova_champion"], _look="sheet:b2_c71.png"),
+                          {"text": "Decolore ferry sailor ", "action": "EVENT", "condition": ["beat_unova_champion"],
+                           "_look": "sheet:b2_c71.png", "event": {
+                               "lines": ["Sailing for the colorful Decolore Islands! All aboard!"], "heal": True,
+                               "travel": "DECOLORE_FERRY"}}])]),
         "thumb_pier": castelia_room(40, {
             1: _say("Iris ", "Iris: The sewers are right there! Go on!", condition=["b2_iris_thumb", "not:b2_sewers_done"],
                     _look="sheet:b2_c355.png"),

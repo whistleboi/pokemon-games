@@ -2838,7 +2838,9 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             area_key = self.game.story_manager.current_area_key
             self.game.story_manager.mark_trainer_defeated(area_key, self.trainer_index)
 
-        if self.victory_flag and not (self.battle_type == "gym" and not self.player_won)                 and not (self.battle_options.get("sky") and not self.player_won):   # (a lost Sky Battle: try again, as in X)
+        if (self.victory_flag and not (self.battle_type == "gym" and not self.player_won)
+                and not (self.battle_options.get("sky") and not self.player_won)   # (a lost Sky Battle: try again, as in X)
+                and not (self.trainer_class == "WILD" and (lost or not self.player_won))):   # (a story legend you lost to or ran from is there to retry, as in the games; a win sets it in _record_boss_win - 12-10)
             # (a lost gym/League match must not count: Lance's beat_elite_four, beat_champion)
             self.game.story_manager.story_flags[self.victory_flag] = True
         if self.player_won and self.battle_options.get("heal_after"):   # (a tag partner patches your team up after: Barry at Spear Pillar)
