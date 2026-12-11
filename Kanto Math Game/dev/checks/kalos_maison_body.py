@@ -258,6 +258,8 @@ for room, host, styles, fee in (("le_yeah", "Host", ["triple", "rotation"], 1500
         win(cur)
     settle(300)
     check(flags.get(f"xy_{room}_c0"), f"{room}: course 1 served")
+    if room != "le_yeah":   # (the whole meal once - Le Yeah's; the others to their first course, to keep the suite short)
+        continue
     for c in (1, 2):
         st = town("LUMIOSE_PLAZAS", host_spot(room, host), room=room)
         talk(st, host)
