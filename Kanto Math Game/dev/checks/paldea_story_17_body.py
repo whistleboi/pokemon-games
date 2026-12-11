@@ -107,7 +107,7 @@ check(talk(st, "Nemona") or talk(town(LG, beside(st, spot_of(st, "Nemona"))), "N
 check(flags.get("pd_nemona_ask") and "plaza" in heard().lower(), f"she asks for a battle in Mesagoza's plaza {said[-1:]}")
 k = talk_event(MZ, "paldea_nemona_8")
 cur = until(BATTLES, 900)
-_t = team_of(cur)
+_t = team_of(cur)   # (F3: Serebii's team for a Quaxly player)
 check(type(cur).__name__ in BATTLES and len(_t) == 6 and _t[:5] == [(745, 65), (706, 65), (982, 65), (968, 65), (923, 65)] and _t[5][1] == 66,
       f"Champion Nemona in the plaza ({k}): {_t}")
 if type(cur).__name__ in BATTLES:
@@ -134,7 +134,7 @@ k = talk_event(AC, "paldea_clavell")
 settle(100)
 cur = until(BATTLES, 900)
 _t = team_of(cur)
-check(type(cur).__name__ in BATTLES and _t[:5] == [(765, 60), (460, 60), (130, 60), (855, 60), (591, 60)] and _t[5][1] == 61,
+check(type(cur).__name__ in BATTLES and _t == [(765, 60), (460, 60), (855, 60), (130, 60), (229, 60), (908, 61)],
       f"Director Clavell ({k}): {_t} {type(cur).__name__} {said[-3:]}")
 if type(cur).__name__ in BATTLES:
     win(cur)

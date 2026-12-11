@@ -34,8 +34,12 @@ if len(_pdx.registered(story, _kd)) < 150:
     check(any("150" in str(s) for s in said) and not flags.get("pd_kt_perrin"),
           f"under 150 Kitakami entries ({len(_pdx.registered(story, _kd))}), Perrin waits {said[-1:]}")
 _seen = g.data.data.setdefault("seen_pokemon", [])
-_seen += [p for p in _kd if p not in _seen]   # (the Kitakami Pokedex filled in)
-check(_pdx.condition(story, "kitakami:150"), "150 Kitakami entries: Perrin will talk")
+_seen += [p for p in _kd if p not in _seen]   # (seeing them all isn't enough: Perrin counts catches, F3 12-10)
+check(not _pdx.condition(story, "kitakami:150") or len(_pdx.registered(story, _kd)) >= 150, "sightings alone don't count")
+_dex = g.data.data.setdefault("pokedex", {})
+for _p in _kd:
+    _dex.setdefault("%d-normal" % _p, {"id": _p, "name": g.assets.pokemon_names.get(str(_p), str(_p)), "form": "normal", "shiny": False, "gmax": False})   # (the Kitakami Pokedex caught)
+check(_pdx.condition(story, "kitakami:150"), "150 Kitakami catches: Perrin will talk")
 check(talk_event(MT, "kitakami_perrin"), "Perrin, the photographer from Sinnoh, in Mossui")
 fight([(164, 68), (470, 70)], "Perrin (Noctowl Lv 68, Leafeon Lv 70)")
 check(flags.get("pd_kt_perrin"), "Perrin: meet her in the Timeless Woods")
