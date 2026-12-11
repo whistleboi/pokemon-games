@@ -1483,8 +1483,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             text = info.get("text") if m.kind == "figure" else info.get("name")
             if any(getattr(o, "motion", None) is not None and getattr(o.motion, "leader", None) == text for o in f.movers):
                 continue   # (the map gives it one already)
-            got = partners.partner_for(self.game, self.area_data, info)
-            if not got:
+            _twin = self._twin_sheet(info) if m.kind == "trainer" else None   # (a Twins pair: the other twin on the next tile,
+            got = None if _twin else partners.partner_for(self.game, self.area_data, info)   #  dungeon_sprites "twin_pairs", 12-10)
+            if not got and not _twin:
                 continue
             _free = lambda t: (0 <= t[0] < f.w and 0 <= t[1] < f.h and f.walkable(*t) and not f.occupied(*t)
                                and f.tile(*t) != core.SURF and t != tuple(self.run.player))
@@ -1495,6 +1496,13 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                                                                                      #  nor the one way into a room: Ein's Golbat)
             if spot is None:
                 continue
+            if _twin:
+                p = core.Mover("figure", spot[0], spot[1], {"text": f"{text} (twin)", "action": "EVENT", "_look": "sheet:" + _twin,
+                                                             "event": {"lines": [f"{text}: We battle together!"]}})
+                p._partner_of = m
+                p.motion = npc.Motion(spot, {"m": "trail", "who": text}, seed=self.area_key)
+                f.movers.append(p)
+                continue
             species, owner = got
             p = core.Mover("figure", spot[0], spot[1], {"text": species, "action": "EVENT",
                                                          "event": {"lines": partners.line(owner, species)}})
@@ -1502,6 +1510,18 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             p.motion = npc.Motion(spot, {"m": "trail", "who": text}, seed=self.area_key)
             f.movers.append(p)
         self._partners_key = (id(f), len(f.movers))
+
+    def _twin_sheet(self, info):
+        """The other twin's sheet for a trainer drawn with a twin_pairs sheet (dungeon_sprites.json), else None."""
+        sm = sprite_map(self.game)
+        pairs = sm.get("twin_pairs") or {}
+        if not pairs:
+            return None
+        _reg = self.area_data.get("region") or self.game.story_manager.get_current_region() or ""
+        own = sm.get("trainers_" + str(_reg)) or {}
+        name = info.get("sprite") or ""
+        sheet = (own.get(f"name:{info.get('name')}") if info.get("name") else None) or own.get(name) or (sm.get("trainers") or {}).get(name)
+        return pairs.get(str(sheet)) if sheet else None
 
     def _boss_spot(self):
         """The tile the area's boss sleeps on (the map's "boss_spot"), while it is still there."""
