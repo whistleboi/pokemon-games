@@ -73,3 +73,45 @@ Looked at: Mesagoza's two gates from both sides (A36), the Cabo Poco / Area One 
 
 ### Not looked at this sitting
 - A19's two plaza fountains and five doors (F13 adds the streaming scenes first).
+
+## Group 2: the bases' fences (paldea-2, 12-11)
+
+Looked at: the five Team Star bases (A36). For each base: its gates (4 turns), and the three longest edge runs where another map's open ground lies within 4 tiles outside, more than 12 tiles from a gate (looking out, and 45 degrees either side). Shots: `paldea2_look_pass/g2/sheet_<base>.png`. Measure: `fence.py`.
+
+Each base joins its area only through its seam tiles at the gates; every other edge tile is shut on both sides (the cut's `_gates_only` rule).
+
+| Base | Gate seam | Edge tiles with open ground just outside, away from gates | The 3 longest runs |
+| --- | --- | --- | --- |
+| Segin | West One North, 31 tiles | 324 | 35, 30, 22 |
+| Schedar | East One, 53 tiles | 229 | 23, 22, 20 |
+| Navi | Tagtree 9 tiles, Glaseado 10 tiles | 220 | 51, 36, 31 |
+| Ruchbah | North Three, 17 tiles | 445 | 79, 71, 54 |
+| Caph | North Two, 15 tiles | 65 | 16, 15, 11 |
+
+### Findings
+
+**G2-1. Away from the gates, most edges are an unseen line on open ground (A36, needs a decision).**
+- Every gate shows Scarlet's own barricade panels and banners, as expected.
+- Elsewhere, the line stands on:
+  - a real cliff or pit: Segin run 0, Schedar runs 0-2, Caph run 1. These read right.
+  - Scarlet's own low wooden fence: Navi run 1, Ruchbah run 2, and part of Caph's south edge. These read right.
+  - open grass with nothing to stop you: Segin run 1 (186,6), Navi run 0 (73,10) and run 2 (159,95), Ruchbah run 0 (131,39), Caph runs 0 and 2 (140,132; 125,134). Here you walk into nothing.
+  - a road that runs on out of the base: Ruchbah run 1 (31,20). This one is the worst.
+- Choices:
+  - (a) Keep the bases shut except at their gates, and put a fence or barricade prop along the open stretches.
+  - (b) Open each base's open-ground edges to its area once its boss is beaten, keeping only the gates and real cliffs shut beforehand.
+  - (c) Open them from the start, as an open-world area (the raid only needs the gate).
+  - Scarlet's own behaviour should decide this. In the game, the base raid happens inside a closed arena. Check how far the bases are walkable from outside outside the raid.
+
+**G2-2. Navi has a second way in, from Glaseado (A36, check).**
+- A 10-tile seam at (27-36, 1-10) onto Glaseado. Earlier notes name only the Tagtree gate.
+- The shots show a rock gully with grass, and no barricade. Check in Scarlet whether this is a real path into the base; if not, shut it.
+
+### Looked at, fine
+- All six gates: barricades, banners and the boss's area read right from inside.
+- Cliff and fence stretches listed above.
+
+### Not looked at this sitting
+- The bases from outside (the area's side of each edge).
+- The raid arenas and the boss's stage (the story suites cover them).
+
