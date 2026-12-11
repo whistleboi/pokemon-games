@@ -252,11 +252,11 @@ def _restaurant_seat(state, r, lines, show):
 
 def _maison(state, ev):
     """{"world": "kalos_story", "maison": "kmaison" | "kmaison2" | "kmaison3" | "kmaison4"}: Kiloude's Battle Maison receptionist
-    (singles, doubles, Dana's triples, Morgan's rotations) - the streak's next
-    battle (src/world/frontier.py's Kalos facilities), from a walked town (towns have no FRONTIER button): healed first, no
-    whiting out, BP for each win, the Chatelaine after the streak."""
+    (singles, doubles, Dana's triples, Morgan's rotations) - the streak's next battle (src/world/frontier.py's Kalos facilities,
+    X's rules: 20 to the Chatelaine, then Super - 12-11), from a walked town (towns have no FRONTIER button): healed first,
+    no whiting out, BP for each win. Once the format's Chatelaine is beaten, the counter asks: Normal or Super."""
     from src.world import frontier
-    from src.states.overworld.common import _say_then, _start_event_battle
+    from src.states.overworld.common import _say_then
     game, fac = state.game, ev["maison"]
     able = [p for p in game.story_manager.player_team if p is not None and not getattr(p, "is_egg", False)]
     if fac in frontier.DOUBLES and len(able) < 2:
@@ -264,14 +264,33 @@ def _maison(state, ev):
     if (fac in frontier.TRIPLES or fac in frontier.ROTATIONS) and len(able) < 3:
         return _say_then(state, [f"{frontier.battle_word(fac).capitalize()} Battles take at least three Pokemon. Bring more, then come back."],
                          lambda: None) or True
+    _normal_or_super(state, fac, lambda f: _maison_go(state, f))
+    return True
+
+
+def _normal_or_super(state, fac, go):
+    """The counter's question once the format's Super challenge is open: Normal or Super (each its own streak)."""
+    from src.world import frontier
+    from src.states.systems.pick_list import PickListState
+    game = state.game
+    if not frontier.kmaison_super_open(game, fac):
+        return go(fac)
+    sup = frontier.KMAISON_SUPER[fac]
+    rows = [(f"Normal ({frontier.wins(game, fac)} in a row)", fac), (f"Super ({frontier.wins(game, sup)} in a row)", sup)]
+    game.change_state(PickListState(game, state, "NORMAL OR SUPER?", rows, lambda f: go(f) if f else None))
+
+
+def _maison_go(state, fac):
+    from src.world import frontier
+    from src.states.overworld.common import _say_then, _start_event_battle
+    game = state.game
     frontier.heal(game)
     info = frontier.next_trainer(game, fac)
     intro = _start_event_battle(game, game.story_manager.current_area_key, dict(info, _intro_lines=["..."]), None)
     battle = getattr(intro, "next_state", None) or intro
     battle.frontier = fac
     _maison_arena(game, battle)
-    _say_then(state, frontier.intro_lines(game, fac), lambda: game.change_state(intro))
-    return True
+    _say_then(game.current_state, frontier.intro_lines(game, fac), lambda: game.change_state(intro))
 
 
 def _maison_arena(game, battle):
@@ -360,33 +379,40 @@ def _chatelaine(who, super_team):
     return info
 
 
-def maison_multi_next(game):
-    """The Multi streak's next battle: two Maison Trainers, two Pokemon each (or two Chatelaines), your partner beside you."""
+def maison_multi_next(game, fac=MAISON_MULTI):
+    """The Multi streak's next battle (fac: the Normal "kmaison_multi" or the Super "kmaison_multi_super"): two of X's Maison
+    Trainers, two Pokemon each (or two Chatelaines at the Chatelaine's battle), your partner beside you, all at Lv. 50."""
     from src.world import frontier
-    fac = MAISON_MULTI
     if frontier.brain_next(game, fac):
-        gold = bool(game.story_manager.story_flags.get(f"frontier_{fac}_silver"))
+        gold = frontier.kmaison_super(fac)
         first = _chatelaine("Nita" if gold else "Evelyn", gold)
         second = _chatelaine(random.choice(["Dana", "Morgan"]), gold)
     else:
-        first, second = frontier.next_trainer(game, fac), frontier.next_trainer(game, fac)
-        for t in (first, second):
-            t["team"] = frontier._team(game, frontier._groups(game, fac), 2, fac=fac)
+        first, second = frontier.kmaison_trainer(game, fac, 2), frontier.kmaison_trainer(game, fac, 2)
+        while second["name"] == first["name"]:
+            second = frontier.kmaison_trainer(game, fac, 2)
+    partner = maison_partner(game)
+    for t in (first, second, partner):
+        if t:
+            t["levels"] = [frontier.KMAISON_LEVEL] * len(t["team"])
+            t.pop("battle_options", None)
     first["double"] = True
-    first["battle_options"] = {"double": True, "partner": maison_partner(game), "second_trainer": second}
+    first["battle_options"] = {"double": True, "partner": partner, "second_trainer": second, "level_cap": frontier.KMAISON_LEVEL}
     return first
 
 
-def maison_multi_intro(game):
+def maison_multi_intro(game, fac=MAISON_MULTI):
     from src.world import frontier
-    w, g = frontier.wins(game, MAISON_MULTI), frontier.goal(game, MAISON_MULTI)
-    if frontier.brain_next(game, MAISON_MULTI):
-        two = "Nita" if game.story_manager.story_flags.get(f"frontier_{MAISON_MULTI}_silver") else "Evelyn"
+    w, g = frontier.wins(game, fac), frontier.goal(game, fac)
+    if frontier.brain_next(game, fac):
+        two = "Nita" if frontier.kmaison_super(fac) else "Evelyn"
         return [f"{w} wins in a row! Two of the Chatelaines - {two} and one of her sisters - will battle you together!"]
     if w == 0:
-        return [f"Welcome to the Multi Battles! You and your partner take on two Trainers at once. Win {g} in a row and two of "
-                "the Chatelaines will battle you together.", "Your team will be healed before every battle. This way to the battle room!"]
-    return [f"Your streak: {w} win{'s' if w != 1 else ''}. Battle {w + 1} of {g}. Your team has been healed. Good luck!"]
+        return [f"Welcome to the {'Super ' if frontier.kmaison_super(fac) else ''}Multi Battles! You and your partner take on two "
+                f"Trainers at once. Win {g} in a row and two of the Chatelaines will battle you together.",
+                "Every Pokemon battles at Lv. 50 at most. Your team will be healed before every battle."]
+    left = f" Battle {w + 1} of {g}." if g < 10 ** 9 else f" Battle {w + 1}."
+    return [f"Your streak: {w} win{'s' if w != 1 else ''}.{left} Your team has been healed. Good luck!"]
 
 
 def maison_multi_problem(game):
@@ -409,21 +435,24 @@ def _maison_multi(state):
     if problem:
         return _say_then(state, problem, lambda: None) or True
 
-    def go(who):
-        if not who:
-            return
-        game.story_manager.story_flags[MAISON_PARTNER] = who
-        frontier.heal(game)
-        info = maison_multi_next(game)
-        intro = _start_event_battle(game, game.story_manager.current_area_key, dict(info, _intro_lines=["..."]), None)
-        battle = getattr(intro, "next_state", None) or intro
-        battle.frontier = MAISON_MULTI
-        _maison_arena(game, battle)
-        _say_then(game.current_state, [f"{who} will battle beside you."] + maison_multi_intro(game),
-                  lambda: game.change_state(intro))
+    def partner(fac):
+        def go(who):
+            if not who:
+                return
+            game.story_manager.story_flags[MAISON_PARTNER] = who
+            frontier.heal(game)
+            info = maison_multi_next(game, fac)
+            intro = _start_event_battle(game, game.story_manager.current_area_key, dict(info, _intro_lines=["..."]), None)
+            battle = getattr(intro, "next_state", None) or intro
+            battle.frontier = fac
+            _maison_arena(game, battle)
+            _say_then(game.current_state, [f"{who} will battle beside you."] + maison_multi_intro(game, fac),
+                      lambda: game.change_state(intro))
 
-    rows = [(f"{who} ({MAISON_PAIRS[who]})", who) for who in MAISON_PARTNERS]
-    game.change_state(PickListState(game, state, "PICK YOUR PARTNER", rows, go))
+        rows = [(f"{who} ({MAISON_PAIRS[who]})", who) for who in MAISON_PARTNERS]
+        game.change_state(PickListState(game, state, "PICK YOUR PARTNER", rows, go))
+
+    _normal_or_super(state, MAISON_MULTI, partner)
     return True
 
 
