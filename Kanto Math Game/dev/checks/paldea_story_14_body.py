@@ -24,7 +24,7 @@ exec(open("dev/checks/paldea_b8_lib.py", encoding="utf-8").read())
 
 print("49) the Glaseado Gym: sign up, the Snow Slope Run (too slow, then in time), the goal's prize")
 heal()
-t = town(GL, (15, 10), room="gym"); settle(60)
+t = town(GL, (8, 10), room="gym"); settle(60)
 check(talk(t, "Receptionist") and flags.get("pd_slope_signup") and "90 seconds" in heard(), f"the lobby signs you up {said[:2]}")
 check(talk(t, "Nemona") and not flags.get("pd_grusha") and "no battle" in heard().lower(), f"Nemona watches, no battle {said[-1:]}")
 t, k = go_to(GL, "Gym Staff")

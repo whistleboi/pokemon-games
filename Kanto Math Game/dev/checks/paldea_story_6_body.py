@@ -143,7 +143,7 @@ def run_barrage(n=40000):
 lap("maps")
 print("33) Kofu's Gym Test: his wallet to Porto Marinada, Hugo, the auction")
 heal()
-t = town(CA, (15, 10), room="gym"); settle(60)
+t = town(CA, (8, 10), room="gym"); settle(60)
 check(talk(t, "Receptionist") and flags.get("pd_kofu_wallet") and "wallet" in heard().lower(), f"the lobby: Kofu's wallet {said[:2]}")
 t = town(PM, w5("PORTO_MARINADA", 473, 3062)); settle(60)
 k = spot_of(t, "Kofu")

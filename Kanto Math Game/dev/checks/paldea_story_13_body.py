@@ -80,8 +80,8 @@ print("48) Glaseado's Gym door: Grusha's lobby, and back out")
 GL = "PALDEA_GLASEADO"
 door = next(((x, y) for y, r in enumerate(_tm[GL]["art"]) for x, c in enumerate(r) if c == "D"), None)
 check(door is not None and "gym" in (_tm[GL].get("rooms") or {}), f"the Gym's door on Glaseado ({door})")
-st = town(GL, (15, 10), room="gym"); settle(60)
-check(type(g.current_state).__name__ in ("CityState", "WalkTownState") and len(_tm[GL]["rooms"]["gym"]["art"]) == 23,
+st = town(GL, (8, 10), room="gym"); settle(60)
+check(type(g.current_state).__name__ in ("CityState", "WalkTownState") and len(_tm[GL]["rooms"]["gym"]["art"]) == 18,
       f"the lobby loads ({type(g.current_state).__name__})")
 lap("the Gym lobby")
 gs_write_save(13)
