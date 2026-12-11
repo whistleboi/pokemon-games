@@ -93,6 +93,8 @@ def event(state, ev, lines, show):
         return _legend(state, ev, lines)
     if ev.get("rift"):
         return _rift(state, ev, show)
+    if ev.get("maison_multi"):
+        return _maison_multi(state)
     if ev.get("maison"):
         return _maison(state, ev)
     if ev.get("inverse"):
@@ -220,7 +222,14 @@ def _maison(state, ev):
     intro = _start_event_battle(game, game.story_manager.current_area_key, dict(info, _intro_lines=["..."]), None)
     battle = getattr(intro, "next_state", None) or intro
     battle.frontier = fac
-    try:   # (the streak's battles in X's Maison arena: battle_bg's KALOS index, "facility")
+    _maison_arena(game, battle)
+    _say_then(state, frontier.intro_lines(game, fac), lambda: game.change_state(intro))
+    return True
+
+
+def _maison_arena(game, battle):
+    """The streak's battles in X's Maison arena (battle_bg's KALOS index, "facility")."""
+    try:
         import os as _os
         import pygame as _pg
         from src.world import battle_bg as _bbg
@@ -231,7 +240,143 @@ def _maison(state, ev):
             battle.background = _pg.transform.scale(_raw, (game.width, _U.get_full_dialogue_rect(game).top))
     except Exception:
         pass
-    _say_then(state, frontier.intro_lines(game, fac), lambda: game.change_state(intro))
+
+
+# The Maison's Multi Battles (12-11, Jordan): X's sets, from Bulbapedia's Battle Maison page (saved in sources/kalos).
+# Each set: (species, held item, moves). Your partners use the same two every time (X); the sisters bring two of their
+# team, picked at random - Evelyn with Dana or Morgan at the first streak's end (Normal teams), Nita with Dana or Morgan
+# after that (Super teams). Its streak is frontier.py's "kmaison_multi" (BP for each win, the sisters at its end).
+MAISON_MULTI = "kmaison_multi"
+MAISON_PARTNER = "xy_maison_partner"
+MAISON_PARTNERS = {
+    "Shauna": ("shauna.png", [(700, "LEFTOVERS", ["MISTY-TERRAIN", "TAIL-WHIP", "HELPING-HAND", "DAZZLING-GLEAM"]),
+                              (706, "LUM_BERRY", ["AQUA-TAIL", "BODY-SLAM", "EARTHQUAKE", "OUTRAGE"])]),
+    "Tierno": ("tierno.png", [(701, "SALAC_BERRY", ["ACROBATICS", "HIGH-JUMP-KICK", "FEATHER-DANCE", "TAUNT"]),
+                              (663, "SITRUS_BERRY", ["BRAVE-BIRD", "FLARE-BLITZ", "QUICK-ATTACK", "SWORDS-DANCE"])]),
+    "Trevor": ("trevor.png", [(697, "LEFTOVERS", ["CRUNCH", "CHARM", "SANDSTORM", "DRAGON-CLAW"]),
+                              (699, "EXPERT_BELT", ["GIGA-IMPACT", "EARTHQUAKE", "STONE-EDGE", "FROST-BREATH"])]),
+}
+MAISON_PAIRS = {"Shauna": "Sylveon, Goodra", "Tierno": "Hawlucha, Talonflame", "Trevor": "Tyrantrum, Aurorus"}
+CHATELAINES = {   # name: (sprite, Normal team, Super team)
+    "Nita": ("sd_nita.png", [], [
+        (641, "YACHE_BERRY", ["SUBSTITUTE", "DOUBLE-TEAM", "FOCUS-BLAST", "HURRICANE"]),
+        (642, "SITRUS_BERRY", ["WILD-CHARGE", "U-TURN", "CRUNCH", "SKY-DROP"]),
+        (645, "CHOICE_SCARF", ["EARTH-POWER", "EXTRASENSORY", "FOCUS-BLAST", "GRASS-KNOT"])]),
+    "Evelyn": ("sd_evelyn.png", [
+        (57, "SCOPE_LENS", ["CROSS-CHOP", "STONE-EDGE", "RETALIATE", "EARTHQUAKE"]),
+        (53, "LIFE_ORB", ["ROUND", "FAKE-OUT", "POWER-GEM", "DARK-PULSE"]),
+        (417, "SITRUS_BERRY", ["VOLT-SWITCH", "U-TURN", "SUPER-FANG", "LIGHT-SCREEN"]),
+        (457, "EXPERT_BELT", ["RAIN-DANCE", "SURF", "ICE-BEAM", "SILVER-WIND"])], []),
+    "Dana": ("sd_dana.png", [
+        (221, "PERSIM_BERRY", ["BLIZZARD", "THRASH", "EARTHQUAKE", "HAIL"]),
+        (691, "BRIGHT_POWDER", ["WATERFALL", "FACADE", "DOUBLE-TEAM", "POISON-TAIL"]),
+        (547, "SITRUS_BERRY", ["ENERGY-BALL", "MOONBLAST", "LEECH-SEED", "TAILWIND"]),
+        (82, "SHUCA_BERRY", ["THUNDERBOLT", "FLASH-CANNON", "SCREECH", "METAL-SOUND"]),
+        (203, "COLBUR_BERRY", ["PSYCHIC", "THUNDERBOLT", "ENERGY-BALL", "DAZZLING-GLEAM"]),
+        (219, "WHITE_HERB", ["OVERHEAT", "EARTH-POWER", "GYRO-BALL", "BODY-SLAM"])], [
+        (144, "CHARTI_BERRY", ["FROST-BREATH", "REFLECT", "STEEL-WING", "U-TURN"]),
+        (145, "PETAYA_BERRY", ["THUNDER", "LIGHT-SCREEN", "RAIN-DANCE", "DRILL-PECK"]),
+        (146, "WHITE_HERB", ["OVERHEAT", "AIR-SLASH", "TAILWIND", "WILL-O-WISP"]),
+        (377, "LUMINOUS_MOSS", ["ICE-PUNCH", "ROCK-SLIDE", "DRAIN-PUNCH", "EARTHQUAKE"]),
+        (378, "ZOOM_LENS", ["THUNDER", "BLIZZARD", "FOCUS-BLAST", "THUNDER-WAVE"]),
+        (379, "KINGS_ROCK", ["ROCK-POLISH", "EARTHQUAKE", "IRON-HEAD", "THUNDER-PUNCH"])]),
+    "Morgan": ("sd_morgan.png", [
+        (226, "WACAN_BERRY", ["AIR-SLASH", "SCALD", "WIDE-GUARD", "AQUA-RING"]),
+        (586, "SHELL_BELL", ["HORN-LEECH", "DOUBLE-EDGE", "MEGAHORN", "LEECH-SEED"]),
+        (317, "BLACK_SLUDGE", ["STOCKPILE", "TOXIC", "PROTECT", "EARTHQUAKE"]),
+        (707, "APICOT_BERRY", ["FLASH-CANNON", "RECYCLE", "DRAINING-KISS", "METAL-SOUND"])], [
+        (638, "MARANGA_BERRY", ["METAL-BURST", "SACRED-SWORD", "QUICK-ATTACK", "IRON-HEAD"]),
+        (639, "SITRUS_BERRY", ["SWORDS-DANCE", "SACRED-SWORD", "EARTHQUAKE", "ROCK-SLIDE"]),
+        (640, "COBA_BERRY", ["LEAF-BLADE", "STONE-EDGE", "SACRED-SWORD", "PROTECT"]),
+        (380, "LAX_INCENSE", ["CALM-MIND", "MIST-BALL", "DRAGON-PULSE", "RECOVER"])]),
+}
+
+
+def _sets_info(name, cls, sprite, sets):
+    return {"name": name, "class": cls, "sprite": sprite, "team": [p for p, _h, _m in sets],
+            "held": [h for _p, h, _m in sets], "movesets": {str(p): list(m) for p, _h, m in sets}}
+
+
+def maison_partner(game):
+    """Your Multi partner (picked at the counter): their trainer info, X's two Pokemon."""
+    who = (game.story_manager.story_flags or {}).get(MAISON_PARTNER)
+    if who not in MAISON_PARTNERS:
+        return None
+    sprite, sets = MAISON_PARTNERS[who]
+    return _sets_info(who, "PKMN_TRAINER", sprite, sets)
+
+
+def _chatelaine(who, super_team):
+    sprite, normal, sup = CHATELAINES[who]
+    info = _sets_info("Chatelaine " + who, "FRONTIER_BRAIN", sprite, random.sample(sup if super_team else normal, 2))
+    info.update({"is_boss_battle": True, "rewards": {"balls": 5}})
+    return info
+
+
+def maison_multi_next(game):
+    """The Multi streak's next battle: two Maison Trainers, two Pokemon each (or two Chatelaines), your partner beside you."""
+    from src.world import frontier
+    fac = MAISON_MULTI
+    if frontier.brain_next(game, fac):
+        gold = bool(game.story_manager.story_flags.get(f"frontier_{fac}_silver"))
+        first = _chatelaine("Nita" if gold else "Evelyn", gold)
+        second = _chatelaine(random.choice(["Dana", "Morgan"]), gold)
+    else:
+        first, second = frontier.next_trainer(game, fac), frontier.next_trainer(game, fac)
+        for t in (first, second):
+            t["team"] = frontier._team(game, frontier._groups(game, fac), 2, fac=fac)
+    first["double"] = True
+    first["battle_options"] = {"double": True, "partner": maison_partner(game), "second_trainer": second}
+    return first
+
+
+def maison_multi_intro(game):
+    from src.world import frontier
+    w, g = frontier.wins(game, MAISON_MULTI), frontier.goal(game, MAISON_MULTI)
+    if frontier.brain_next(game, MAISON_MULTI):
+        two = "Nita" if game.story_manager.story_flags.get(f"frontier_{MAISON_MULTI}_silver") else "Evelyn"
+        return [f"{w} wins in a row! Two of the Chatelaines - {two} and one of her sisters - will battle you together!"]
+    if w == 0:
+        return [f"Welcome to the Multi Battles! You and your partner take on two Trainers at once. Win {g} in a row and two of "
+                "the Chatelaines will battle you together.", "Your team will be healed before every battle. This way to the battle room!"]
+    return [f"Your streak: {w} win{'s' if w != 1 else ''}. Battle {w + 1} of {g}. Your team has been healed. Good luck!"]
+
+
+def maison_multi_problem(game):
+    """Why your party can't enter the Multi Battles (lines), else None: two Pokemon each, as X."""
+    team = [p for p in game.story_manager.player_team if p is not None and not getattr(p, "is_egg", False)]
+    if len(team) != 2:
+        return [f"Multi Battles take exactly 2 Pokemon each. You have {len(team)} with you.",
+                "Leave the rest in a PC, then come back."]
+    return None
+
+
+def _maison_multi(state):
+    """{"world": "kalos_story", "maison_multi": true}: the Multi Battle receptionist - pick your partner, then the streak's
+    next battle (healed first, no whiting out, BP for each win, two Chatelaines at the streak's end)."""
+    from src.world import frontier
+    from src.states.overworld.common import _say_then, _start_event_battle
+    from src.states.systems.pick_list import PickListState
+    game = state.game
+    problem = maison_multi_problem(game)
+    if problem:
+        return _say_then(state, problem, lambda: None) or True
+
+    def go(who):
+        if not who:
+            return
+        game.story_manager.story_flags[MAISON_PARTNER] = who
+        frontier.heal(game)
+        info = maison_multi_next(game)
+        intro = _start_event_battle(game, game.story_manager.current_area_key, dict(info, _intro_lines=["..."]), None)
+        battle = getattr(intro, "next_state", None) or intro
+        battle.frontier = MAISON_MULTI
+        _maison_arena(game, battle)
+        _say_then(game.current_state, [f"{who} will battle beside you."] + maison_multi_intro(game),
+                  lambda: game.change_state(intro))
+
+    rows = [(f"{who} ({MAISON_PAIRS[who]})", who) for who in MAISON_PARTNERS]
+    game.change_state(PickListState(game, state, "PICK YOUR PARTNER", rows, go))
     return True
 
 

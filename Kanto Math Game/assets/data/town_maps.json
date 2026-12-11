@@ -2481878,7 +2481878,7 @@
      "c....cccccccc........c..c..c....c",
      "c....c.....c.........c.....c....c",
      "c....c.....cccc...cccc.....c....c",
-     "c............N.....N............c",
+     "c............N..N..N............c",
      "c....c...cc................c....c",
      "c....c...cc................c....c",
      "c....c......cc.......cc....c....c",
@@ -2481931,7 +2481931,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Dana: Triple battles are mine... but they aren't held here. Try my sisters."
+        "Dana: Win enough Multi Battles in a row and I'll team up with a sister against you!"
        ]
       },
       "_look": "sheet:kx_chatelaine_dana.png"
@@ -2481941,7 +2481941,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Morgan: Rotation battles - spin and strike. Not here, I'm afraid. Nita and Evelyn will see you."
+        "Morgan: Multi Battles, two against two. Bring a good partner - my sisters and I fight as one."
        ]
       },
       "_look": "sheet:kx_chatelaine_morgan.png"
@@ -2481951,7 +2481951,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Win your streak and a Chatelaine will greet you - Nita for singles, Evelyn for doubles."
+        "Win your streak and a Chatelaine will greet you - Nita for singles, Evelyn for doubles, two sisters at once for Multi."
        ]
       },
       "_look": "sheet:kx_man.png"
@@ -2481984,6 +2481984,15 @@
        "maison": "kmaison2"
       },
       "_look": "sheet:kx_clerk.png"
+     },
+     {
+      "text": "Receptionist: Multi",
+      "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
+      "event": {
+       "world": "kalos_story",
+       "maison_multi": true
+      }
      },
      {
       "text": "Receptionist: singles",
