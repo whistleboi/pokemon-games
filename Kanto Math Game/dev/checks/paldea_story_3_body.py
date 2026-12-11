@@ -186,7 +186,7 @@ if type(cur).__name__ in BATTLES:
     win(cur)
 settle(300)
 check(flags.get("pd_klawf_1") and not flags.get("pd_klawf"), f"Klawf runs for its hideout {said[-2:]}")
-t = walked("PALDEA_AREA_THREE", (455, 52)); settle(400)
+t = walked("PALDEA_AREA_THREE", (455, 50)); settle(400)   # (F5: the hideout's rock shut by the cliff-shell re-cut; same trigger zone)
 cur = until(BATTLES, 900)
 _b = getattr(cur, "next_state", None) or cur
 check(team_of(cur) == [(950, 16)] and getattr(_b, "totem", None), f"the Herba Mystica: Klawf again, with a Titan's aura ({team_of(cur)})")
