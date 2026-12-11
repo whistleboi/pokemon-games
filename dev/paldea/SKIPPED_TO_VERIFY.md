@@ -651,4 +651,23 @@ Done:
 - Every Gym lobby's main scene in Scarlet (room/<id>/<id>_0.trscn) loads Cortondo's a_t03_g01_obj and camera over its own a_t04_g01, which is a block-out (plan_vc: vertex colours, no textures). The lobbies' event scenes match too (reception at the origin, staff 11.8 m north; only the staff's gender differs). So the finished lobby in play is Cortondo's in all eight Gyms. Nothing was built from pictures.
 - The seven others (Artazon, Levincia, Cascarrafa, Medali, Montenevera, Alfornada, Glaseado) now use Cortondo's grid (18 x 18) and its scene P_CORTONDO_GYM (paldea_import.SHARED_LOBBY; the seven old block-out scenes removed). Each keeps its own room id (music), door, people and Gym test; the people stand where Katy's lobby has them (paldea.py LOBBY_DESK / LOBBY_GUEST / LOBBY_GUEST_2). Check paldea_final_4 part 4.
 Still to verify:
-- Each lobby's receptionist is our one clerk look; Scarlet alternates a man (tr0920_staffm: Cortondo, Levincia, Medali, Glaseado) and a woman (tr0930_stafff: Artazon, Cascarrafa, Montenevera, Alfornada).
+- The lobby staff as Scarlet's: a man (tr0920_staffm: Cortondo, Levincia, Medali, Glaseado) on the outdoor Gym Staff's look (kx_gym_guide -> b2_c187, Sprites 12-10), a woman (tr0930_stafff: Artazon, Cascarrafa, Montenevera, Alfornada) on pt_bfsw1.png - Platinum's Battle Frontier woman, a stand-in Jordan OK'd 12-10 (Sprites; kanto_handoff/standin_sprites/paldea.md) until a Gen 5 sheet comes.
+
+## Final pass, batch 5: the cliff-shell re-cut (paldea-2, 12-10; triage A17, Jordan OK'd plan 1)
+Done:
+- West One North, West One South, Areas Three, Four and Five, and West Two re-imported with the cliff-shell rule (svgrid.shell_top).
+- Every sea tile stays sea (Paldea 12-10, "maps as in the game"): svgrid drops the shell wherever the height map is under the sea line (SHELL_SEA, 0.35 m). A first cut let shells over the sea stand and read Area Four's south-west bay as a 105 m table, breaking the sea ring (paldea_story_19). A test of the rule on South Seas 1-2 shut about 90% of their water, so the sea maps were not re-cut.
+- Mesagoza's east gate: Area Three's re-cut shut the first 2-5 tiles past the archway (cliff14_06's foot), so paldea._gate_gap now opens the shut tiles on both maps' sides (reach 10 at the east gate). Area Three <-> Mesagoza East links 0 -> 38 / 28.
+- Every map is still reached from Mesagoza (58 -> 58). The six maps' walkable tiles fell 5-20% (the shut cliff tops).
+- Grasswither Shrine's door moved from Area Five to Area One East (291,136), the cliff face now nearest Scarlet's shrine object. That is South Province (Area One), as in Scarlet; entered from the west.
+- The Titans' nests stand on cliff tops the re-cut shut: Klawf's (Area Three) and Bombirdier's (West One North). Their trigger zones keep open tiles at the cliff's foot. paldea_story_3 walks to Klawf's (455,50) instead of (455,52); Bombirdier's two saved stands (paldea_batch3_spots.json) moved to the nearest open tile (154,405 -> 154,406; the cave entrance 152,400 -> 157,402). No other story spot on the six maps is shut.
+Kept as rock in the water (the file's cliff stands there; list for the look pass):
+- 338 tiles the old cut had as water are shut, all thin fringes at a sea cliff's foot where Scarlet's cliff stands 2-43 m over the water: West One North 74 (35 groups, the largest 6 tiles at 82-87,304-309), West One South 128 (84 groups, the largest 14 tiles at 58,45-58), Area Four 136 (79 groups, the largest 11 tiles at 390-400,378-388). The sea ring and every coast's sea links still join.
+Moved more than 3 tiles (builder's nearest open tile; to look at in the game):
+- Tera Raid Crystals: West One North 138 (752,404 -> 782,296), 12 and 9; West One South 6; Area Three 27 and 9; Area Five 12 and 6.
+- People: Aurora and Virginia (West Two), 5 tiles each.
+- 37 item balls, 4-13 tiles each.
+Still to verify:
+- Links fewer on some land seams (shut cliff edges): Area Four -> Area One Road, Area Five -> Area One Road, Area Three -> East One. The maps are still reached by other seams; check each in the look pass (plan 2) for a canon path that is now shut.
+- The far-moved crystals above (West One North's 138 above all): place by hand if the new spot is off.
+- The Titans' nest fights start at the cliff's foot: look in the game that each starts where Arven stands.
