@@ -2792268,29 +2792268,24 @@
   "rooms": {
    "gym": {
     "art": [
-     "cccccccccccccccccccccccccccccc",
-     "ccccccccccccccccc....ccccccccc",
-     "cccccccccc...........ccccccccc",
-     "cccccccccc...........ccccccccc",
-     "ccccccccc............ccccccccc",
-     "cccccccccc...........ccccccccc",
-     "cccccccccc...........ccccccccc",
-     "cccccccccc..........cccccccccc",
-     "cccccccccc.....N....cccccccccc",
-     "cccccccccc..........cccccccccc",
-     "cccccccccc..........cccccccccc",
-     "ccccccccc............ccccccccc",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "cccccccccccccccvcccccccccccccc"
+     "cccccccccccccccccc",
+     "cccccccccccccccccc",
+     "c...............cc",
+     "c...........cccccc",
+     "c...........c..ccc",
+     "c...cccccccc...ccc",
+     "cc.cc..........ccc",
+     "cc.............ccc",
+     "cc......N......ccc",
+     "cc.............ccc",
+     "cc.............ccc",
+     "cc..............cc",
+     "c....c..........cc",
+     "c.ccccc....ccccccc",
+     "c......c........cc",
+     "c......c..c.....cc",
+     "cc.....cc.c.....cc",
+     "cccccccccvcccccccc"
     ],
     "exits": {
      "v": "OUT:61,114"
@@ -2792298,7 +2792293,7 @@
     "buildings": {},
     "roofs": {
      "_picture": {
-      "f": "sv_ground/P_ARTAZON_GYM.png",
+      "f": "sv_ground/P_CORTONDO_GYM.png",
       "at": [
        0,
        0
@@ -2823991,29 +2823986,24 @@
   "rooms": {
    "gym": {
     "art": [
-     "cccccccccccccccccccccccccccccc",
-     "ccccccccccccccccc....ccccccccc",
-     "cccccccccc...........ccccccccc",
-     "cccccccccc...........ccccccccc",
-     "ccccccccc............ccccccccc",
-     "cccccccccc...........ccccccccc",
-     "cccccccccc...........ccccccccc",
-     "cccccccccc..........cccccccccc",
-     "cccccccccc.....N....cccccccccc",
-     "cccccccccc..........cccccccccc",
-     "cccccccccc..........cccccccccc",
-     "ccccccccc............ccccccccc",
-     "c............................c",
-     "c............................c",
-     "c...........N................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "cccccccccccccccvcccccccccccccc"
+     "cccccccccccccccccc",
+     "cccccccccccccccccc",
+     "c...............cc",
+     "c...........cccccc",
+     "c...........c..ccc",
+     "c...cccccccc...ccc",
+     "cc.cc..........ccc",
+     "cc.............ccc",
+     "cc......N......ccc",
+     "cc.............ccc",
+     "cc.............ccc",
+     "cc....N.........cc",
+     "c....c..........cc",
+     "c.ccccc....ccccccc",
+     "c......c........cc",
+     "c......c..c.....cc",
+     "cc.....cc.c.....cc",
+     "cccccccccvcccccccc"
     ],
     "exits": {
      "v": "OUT:48,147"
@@ -2824021,7 +2824011,7 @@
     "buildings": {},
     "roofs": {
      "_picture": {
-      "f": "sv_ground/P_LEVINCIA_GYM.png",
+      "f": "sv_ground/P_CORTONDO_GYM.png",
       "at": [
        0,
        0
@@ -2853638,29 +2853628,24 @@
   "rooms": {
    "gym": {
     "art": [
-     "cccccccccccccccccccccccccccccc",
-     "ccccccccccccccccc....ccccccccc",
-     "cccccccccc...........ccccccccc",
-     "cccccccccc...........ccccccccc",
-     "ccccccccc............ccccccccc",
-     "cccccccccc...........ccccccccc",
-     "cccccccccc...........ccccccccc",
-     "cccccccccc..........cccccccccc",
-     "cccccccccc.....N....cccccccccc",
-     "cccccccccc..........cccccccccc",
-     "cccccccccc..........cccccccccc",
-     "ccccccccc............ccccccccc",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "cccccccccccccccvcccccccccccccc"
+     "cccccccccccccccccc",
+     "cccccccccccccccccc",
+     "c...............cc",
+     "c...........cccccc",
+     "c...........c..ccc",
+     "c...cccccccc...ccc",
+     "cc.cc..........ccc",
+     "cc.............ccc",
+     "cc......N......ccc",
+     "cc.............ccc",
+     "cc.............ccc",
+     "cc..............cc",
+     "c....c..........cc",
+     "c.ccccc....ccccccc",
+     "c......c........cc",
+     "c......c..c.....cc",
+     "cc.....cc.c.....cc",
+     "cccccccccvcccccccc"
     ],
     "exits": {
      "v": "OUT:77,113"
@@ -2853668,7 +2853653,7 @@
     "buildings": {},
     "roofs": {
      "_picture": {
-      "f": "sv_ground/P_CASCARRAFA_GYM.png",
+      "f": "sv_ground/P_CORTONDO_GYM.png",
       "at": [
        0,
        0
@@ -2872349,29 +2872334,24 @@
   "rooms": {
    "gym": {
     "art": [
-     "cccccccccccccccccccccccccccccc",
-     "ccccccccccccccccc....ccccccccc",
-     "cccccccccc...........ccccccccc",
-     "cccccccccc...........ccccccccc",
-     "ccccccccc............ccccccccc",
-     "cccccccccc...........ccccccccc",
-     "cccccccccc...........ccccccccc",
-     "cccccccccc..........cccccccccc",
-     "cccccccccc.....N....cccccccccc",
-     "cccccccccc..........cccccccccc",
-     "cccccccccc..........cccccccccc",
-     "ccccccccc............ccccccccc",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "cccccccccccccccvcccccccccccccc"
+     "cccccccccccccccccc",
+     "cccccccccccccccccc",
+     "c...............cc",
+     "c...........cccccc",
+     "c...........c..ccc",
+     "c...cccccccc...ccc",
+     "cc.cc..........ccc",
+     "cc.............ccc",
+     "cc......N......ccc",
+     "cc.............ccc",
+     "cc.............ccc",
+     "cc..............cc",
+     "c....c..........cc",
+     "c.ccccc....ccccccc",
+     "c......c........cc",
+     "c......c..c.....cc",
+     "cc.....cc.c.....cc",
+     "cccccccccvcccccccc"
     ],
     "exits": {
      "v": "OUT:46,27"
@@ -2872379,7 +2872359,7 @@
     "buildings": {},
     "roofs": {
      "_picture": {
-      "f": "sv_ground/P_MEDALI_GYM.png",
+      "f": "sv_ground/P_CORTONDO_GYM.png",
       "at": [
        0,
        0
@@ -2874680,29 +2874660,24 @@
   "rooms": {
    "gym": {
     "art": [
-     "cccccccccccccccccccccccccccccc",
-     "ccccccccccccccccc....ccccccccc",
-     "cccccccccc...........ccccccccc",
-     "cccccccccc...........ccccccccc",
-     "ccccccccc............ccccccccc",
-     "cccccccccc...........ccccccccc",
-     "cccccccccc...........ccccccccc",
-     "cccccccccc..........cccccccccc",
-     "cccccccccc.....N....cccccccccc",
-     "cccccccccc..........cccccccccc",
-     "cccccccccc..........cccccccccc",
-     "ccccccccc............ccccccccc",
-     "c............................c",
-     "c............................c",
-     "c...........N................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "cccccccccccccccvcccccccccccccc"
+     "cccccccccccccccccc",
+     "cccccccccccccccccc",
+     "c...............cc",
+     "c...........cccccc",
+     "c...........c..ccc",
+     "c...cccccccc...ccc",
+     "cc.cc..........ccc",
+     "cc.............ccc",
+     "cc......N......ccc",
+     "cc.............ccc",
+     "cc.............ccc",
+     "cc....N.........cc",
+     "c....c..........cc",
+     "c.ccccc....ccccccc",
+     "c......c........cc",
+     "c......c..c.....cc",
+     "cc.....cc.c.....cc",
+     "cccccccccvcccccccc"
     ],
     "exits": {
      "v": "OUT:59,63"
@@ -2874710,7 +2874685,7 @@
     "buildings": {},
     "roofs": {
      "_picture": {
-      "f": "sv_ground/P_MONTENEVERA_GYM.png",
+      "f": "sv_ground/P_CORTONDO_GYM.png",
       "at": [
        0,
        0
@@ -2890844,29 +2890819,24 @@
   "rooms": {
    "gym": {
     "art": [
-     "cccccccccccccccccccccccccccccc",
-     "ccccccccccccccccc....ccccccccc",
-     "cccccccccc...........ccccccccc",
-     "cccccccccc...........ccccccccc",
-     "ccccccccc............ccccccccc",
-     "cccccccccc...........ccccccccc",
-     "cccccccccc...........ccccccccc",
-     "cccccccccc..........cccccccccc",
-     "cccccccccc.....N....cccccccccc",
-     "cccccccccc..........cccccccccc",
-     "cccccccccc..........cccccccccc",
-     "ccccccccc............ccccccccc",
-     "c............................c",
-     "c............................c",
-     "c...........N.N..............c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "cccccccccccccccvcccccccccccccc"
+     "cccccccccccccccccc",
+     "cccccccccccccccccc",
+     "c...............cc",
+     "c...........cccccc",
+     "c...........c..ccc",
+     "c...cccccccc...ccc",
+     "cc.cc..........ccc",
+     "cc.............ccc",
+     "cc......N......ccc",
+     "cc.............ccc",
+     "cc.............ccc",
+     "cc....N.....N...cc",
+     "c....c..........cc",
+     "c.ccccc....ccccccc",
+     "c......c........cc",
+     "c......c..c.....cc",
+     "cc.....cc.c.....cc",
+     "cccccccccvcccccccc"
     ],
     "exits": {
      "v": "OUT:338,211"
@@ -2890874,7 +2890844,7 @@
     "buildings": {},
     "roofs": {
      "_picture": {
-      "f": "sv_ground/P_GLASEADO_GYM.png",
+      "f": "sv_ground/P_CORTONDO_GYM.png",
       "at": [
        0,
        0
@@ -2893151,29 +2893121,24 @@
   "rooms": {
    "gym": {
     "art": [
-     "cccccccccccccccccccccccccccccc",
-     "ccccccccccccccccc....ccccccccc",
-     "cccccccccc...........ccccccccc",
-     "cccccccccc...........ccccccccc",
-     "ccccccccc............ccccccccc",
-     "cccccccccc...........ccccccccc",
-     "cccccccccc...........ccccccccc",
-     "cccccccccc..........cccccccccc",
-     "cccccccccc.....N....cccccccccc",
-     "cccccccccc..........cccccccccc",
-     "cccccccccc..........cccccccccc",
-     "ccccccccc............ccccccccc",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "c............................c",
-     "cccccccccccccccvcccccccccccccc"
+     "cccccccccccccccccc",
+     "cccccccccccccccccc",
+     "c...............cc",
+     "c...........cccccc",
+     "c...........c..ccc",
+     "c...cccccccc...ccc",
+     "cc.cc..........ccc",
+     "cc.............ccc",
+     "cc......N......ccc",
+     "cc.............ccc",
+     "cc.............ccc",
+     "cc..............cc",
+     "c....c..........cc",
+     "c.ccccc....ccccccc",
+     "c......c........cc",
+     "c......c..c.....cc",
+     "cc.....cc.c.....cc",
+     "cccccccccvcccccccc"
     ],
     "exits": {
      "v": "OUT:134,38"
@@ -2893181,7 +2893146,7 @@
     "buildings": {},
     "roofs": {
      "_picture": {
-      "f": "sv_ground/P_ALFORNADA_GYM.png",
+      "f": "sv_ground/P_CORTONDO_GYM.png",
       "at": [
        0,
        0
