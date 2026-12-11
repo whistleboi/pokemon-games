@@ -36,6 +36,8 @@ SRC = os.path.join(_sources(), "kanto", "RegentOfRaios")
 OUT = os.path.join(GAME, "assets", "graphics", "dungeon", "characters", "kanto")
 OUT_ALOLA = os.path.join(GAME, "assets", "graphics", "dungeon", "characters", "alola")
 OUT_KALOS = os.path.join(GAME, "assets", "graphics", "dungeon", "characters", "kalos")
+OUT_HOENN = os.path.join(GAME, "assets", "graphics", "dungeon", "characters", "hoenn")
+OUT_SHARED = os.path.join(GAME, "assets", "graphics", "dungeon", "characters")
 
 DOUBLED = {"ariana": "ariana", "archer": "archer_hat", "archer_nohat": "archer", "proton": "proton", "giovanni": "giovanni",
            "blue": "blue", "petrel": "petrel"}
@@ -95,6 +97,17 @@ def dehalo(im, passes=2, near=90):
                     drop.append((x, y))
         for x, y in drop:
             px[x, y] = (0, 0, 0, 0)
+    return im
+
+
+def lone_px(im):
+    """Clear opaque pixels with no opaque neighbour (specks a soft page leaves round a figure)."""
+    px = im.load()
+    w, h = im.size
+    lone = [(x, y) for y in range(h) for x in range(w) if px[x, y][3] and not any(
+        0 <= x + dx < w and 0 <= y + dy < h and px[x + dx, y + dy][3] for dx in (-1, 0, 1) for dy in (-1, 0, 1) if dx or dy)]
+    for x, y in lone:
+        px[x, y] = (0, 0, 0, 0)
     return im
 
 
@@ -159,6 +172,23 @@ def usum():
     return out
 
 
+def cooltrainer(path):
+    """Hoenn's Cooltrainer M (12-10): a page of 3 x 4 cells, 2x, soft colours on purple (right half: cells 48 x 62 at
+    x 86 / 136 / 186, y 1 / 65 / 129 / 193); rows up / down / left / left, columns stand / step / step. Right = left mirrored."""
+    if not os.path.exists(path):
+        return None
+    im = Image.open(path).convert("RGBA")
+    fr = [[clear_edge(im.crop((x, y, x + 48, y + 62)), 70) for x in (86, 136, 186)] for y in (1, 65, 129, 193)]
+    # (every other pixel from (1, 1), not halve(): the page is a soft 2x, and the 2 x 2 vote lost his eyes - Jordan 12-10
+    #  "the eyes went transparent"; 32 colours keep their blue apart from his hair)
+    odd = lambda f: f.crop((1, 1, f.width, f.height)).resize(((f.width - 1) // 2, (f.height - 1) // 2), Image.NEAREST)
+    fr = [[lone_px(snap(odd(f), 32)) for f in row] for row in fr]
+    order = lambda row: [row[0], row[1], row[0], row[2]]
+    up, down, left = order(fr[0]), order(fr[1]), order(fr[2])
+    right = [f.transpose(Image.FLIP_LEFT_RIGHT) for f in left]
+    return pack([down, left, right, up])
+
+
 def build():
     os.makedirs(OUT, exist_ok=True)
     made = {}
@@ -193,6 +223,16 @@ def build():
             name = "g5_%s_%s.png" % (region, who)
             made[name] = pack(cells(halve(Image.open(p).convert("RGBA")), 32, 32))
             made[name].save(os.path.join(out, name))
+    for region, who, out in (("hoenn", "twin_a", OUT_HOENN), ("hoenn", "twin_b", OUT_HOENN), ("shared", "breeder_f", OUT_SHARED)):
+        p = os.path.join(_sources(), region, "gen5_12-10", who + ".png")   # (12-10: Hoenn's Twins, one sheet each; a
+        if os.path.exists(p):                                               #  Breeder F for Kanto/Sevii and Sinnoh)
+            name = ("g5_hoenn_%s.png" if region == "hoenn" else "g5_%s.png") % who
+            made[name] = pack(cells(halve(Image.open(p).convert("RGBA")), 32, 32))
+            made[name].save(os.path.join(out, name))
+    ace = cooltrainer(os.path.join(_sources(), "hoenn", "gen5_12-10", "ace_trainer_m.png"))
+    if ace is not None:
+        made["g5_hoenn_ace_trainer_m.png"] = ace
+        ace.save(os.path.join(OUT_HOENN, "g5_hoenn_ace_trainer_m.png"))
     for who in ALOLA + ALOLA_DIEGOWT:
         p = os.path.join(_sources(), "alola", "diegowt" if who in ALOLA_DIEGOWT else "RegentOfRaios", who + ".png")
         if os.path.exists(p):

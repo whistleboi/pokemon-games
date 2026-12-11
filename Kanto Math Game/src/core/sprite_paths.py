@@ -29,6 +29,7 @@ _HOENN_BW = {100: "brendan", 105: "may", 6: "twins", 15: "rich_boy", 18: "pokefa
              127: "wattson", 128: "flannery", 129: "norman", 130: "winona", 131: "liza", 132: "tate", 133: "wallace",
              134: "steven", 135: "wally", 195: "archie", 196: "maxie"}
 SWAP = {f"em_{n}.png": f"g5_hoenn_{w}.png" for n, w in _HOENN_BW.items()}
+SWAP["em_33.png"] = "g5_hoenn_ace_trainer_m.png"   # (Emerald's Cooltrainer M: a Gen 5 page Jordan found, 12-10)
 # Kanto's people in the Black 2 style (Jordan 12-10): RegentOfRaios's sheets (dev/builders/import_kanto_regent_sheets.py), for
 # FireRed's, SoulSilver's and Pokemon Journeys' sheets of the same person, wherever they stand (Kanto, Sevii, Johto).
 # SoulSilver's shared Rocket Executive sheet (hg_rkanbum: Archer, Proton, Petrel) isn't swapped: they're by name in
