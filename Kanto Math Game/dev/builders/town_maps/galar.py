@@ -2043,7 +2043,8 @@ _add(ST, 49, 82, _say("Doctor Evelyn", "Evelyn: We're on call for Challengers wh
 _add(ST, 42, 71, {"text": "Cara Liss", "action": "NPC", "target": "fossil_lab", "_look": "sheet:g5_cara_liss.png"})   # (Jordan's Gemini sheet, 12-09)
 _add(ST, 46, 71, _say("Backpacker", "Camping's the best! Cook a curry, and your Pokemon will love you for it.",
                       _look=STAND_INS["tr0050_00_backpacker"], no_tag=True))
-_add(ST, 34, 56, _both([   # (Sword: two Fossilized Birds; Shield: two Drakes - Bulbapedia, part 10)
+_add(ST, 34, 56, _both([   # (Sword: two Fossilized Birds; Shield: two Drakes - Bulbapedia, part 10. The flag is
+    #  gl_st_drake in both versions on purpose: one flag for 'he's given his fossils'; kept so saves and galar_s7 hold)
     {"text": "Fossil man", "action": "EVENT", "_look": STAND_INS["tr0151_00_middleM"], "condition": ["not:gl_st_drake"],
      "event": {"lines": ["Man: I dug these up in the Wild Area. No use to me - take them to Cara Liss on Route 6!",
                          "{player_name} received 2 Fossilized Birds!"],
@@ -3052,7 +3053,9 @@ _add(_wsl, 15, 4, [
     _ev("Receptionist", STAFF, "galar_wy_semis", ["has_dragon_badge", "not:defeated_hop_semis"]),
     _ev("Receptionist", STAFF, "galar_wy_to_final", ["gl_wy_champ_day", "not:beat_galar_champion"]),
     _ev("Receptionist", STAFF, {"lines": [], "world": "galar_cup", "desk": True}, ["beat_galar_champion"]),   # (the Champion
-    #  tournaments, after the post-game story: src/world/galar_cup.py - the checklist's Gym / League rematches, 12-07)
+    #  tournaments, after the post-game story: src/world/galar_cup.py - the checklist's Gym / League rematches, 12-07.
+    #  The desk stands from beat_galar_champion but galar_cup only opens at its OPEN flag, gl_pg_hop_final, and says
+    #  "come back soon" until then - so the desk and the galar_pg mission's gl_pg_hop_final agree in play)
     _say("Receptionist", "Receptionist: The Champion Cup! Eight badges to enter.", _look=STAFF,
          condition=["not:has_dragon_badge"]),
     _say("Receptionist", "Receptionist: The finals are tomorrow. Rest up!", _look=STAFF,

@@ -29,6 +29,25 @@ _HOENN_BW = {100: "brendan", 105: "may", 6: "twins", 15: "rich_boy", 18: "pokefa
              127: "wattson", 128: "flannery", 129: "norman", 130: "winona", 131: "liza", 132: "tate", 133: "wallace",
              134: "steven", 135: "wally", 195: "archie", 196: "maxie"}
 SWAP = {f"em_{n}.png": f"g5_hoenn_{w}.png" for n, w in _HOENN_BW.items()}
+SWAP["em_33.png"] = "g5_hoenn_ace_trainer_m.png"   # (Emerald's Cooltrainer M: a Gen 5 page Jordan found, 12-10)
+# Kanto's people in the Black 2 style (Jordan 12-10): RegentOfRaios's sheets (dev/builders/import_kanto_regent_sheets.py), for
+# FireRed's, SoulSilver's and Pokemon Journeys' sheets of the same person, wherever they stand (Kanto, Sevii, Johto).
+# SoulSilver's shared Rocket Executive sheet (hg_rkanbum: Archer, Proton, Petrel) isn't swapped: they're by name in
+# dungeon_sprites.json trainers_JOHTO. The Orange Islands' own (oi_) stay.
+SWAP.update({
+    "fr_72.png": "g5_kanto_blue.png", "fr_74.png": "g5_kanto_lance.png", "hg_wataru.png": "g5_kanto_lance.png",
+    "fr_75.png": "g5_kanto_agatha.png", "fr_77.png": "g5_kanto_lorelei.png", "fr_79.png": "g5_kanto_bruno.png",
+    "hg_gsbigfour3.png": "g5_kanto_bruno.png", "fr_87.png": "g5_kanto_giovanni.png", "trchar031.png": "g5_kanto_giovanni.png",
+    "hg_rkanbuw.png": "g5_kanto_ariana.png", "trchar029.png": "g5_kanto_ariana.png", "trchar030.png": "g5_kanto_archer.png",
+    "trchar027.png": "g5_kanto_proton.png",
+    "fr_80.png": "g5_kantohd_brock.png", "fr_81.png": "g5_kantohd_misty.png", "fr_82.png": "g5_kantohd_surge.png",
+    "fr_83.png": "g5_kantohd_erika.png", "fr_85.png": "g5_kantohd_sabrina.png", "fr_86.png": "g5_kantohd_blaine.png"})
+# Alola's named people in the Black 2 style (Jordan 12-10, RegentOfRaios): for the fan sheets they wore before.
+SWAP.update({"al_%s.png" % w: "g5_alola_%s.png" % w for w in ("acerola", "mina", "ilima", "kahili", "wicke", "lusamine")})
+# Kalos's in the Black 2 style (Jordan 12-10): Gen 5 versions of the fan sheets (kx_) they wore, wherever they're used.
+SWAP.update({"kx_%s.png" % w: "g5_kalos_%s.png" % w for w in (
+    "breeder_m", "waitress", "ramos", "breeder_f", "backpacker", "ranger_m", "ranger_f", "swimmer_f", "furisode_1",
+    "valerie", "clemont", "grant", "swimmer_m")})
 
 
 def swapped(name):

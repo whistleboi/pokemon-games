@@ -133,6 +133,14 @@ ALOLA_READY = any(m.get("id") == "alola_rr" for m in ALOLA.get("JOURNAL_MISSIONS
 HISUI = load("hisui_area_data.json") if os.path.exists(os.path.join(A, "data", "hisui_area_data.json")) else {"STORY_PROGRESSION": {}}   # (12-02)
 GALAR = load("galar_area_data.json") if os.path.exists(os.path.join(A, "data", "galar_area_data.json")) else {"STORY_PROGRESSION": {}}   # (12-06: the walked Galar)
 PALDEA = load("paldea_area_data.json") if os.path.exists(os.path.join(A, "data", "paldea_area_data.json")) else {"STORY_PROGRESSION": {}}   # (12-08: the walked Paldea)
+if os.path.exists(os.path.join(A, "data", "dlc_area_data.json")):   # (12-10: The Indigo Disk's own file - the Terarium, the Underdepths - all region PALDEA; read as Paldea's)
+    for k, v in load("dlc_area_data.json").items():
+        if k == "STORY_PROGRESSION":
+            PALDEA[k] = dict(v, **PALDEA.get(k, {}))
+        elif k == "JOURNAL_MISSIONS":
+            PALDEA[k] = PALDEA.get(k, []) + [m for m in v if m.get("id") not in {x.get("id") for x in PALDEA.get(k, [])}]
+        elif k not in PALDEA:
+            PALDEA[k] = v
 for k, v in list(KALOS.items()) + list(ALOLA.items()) + list(HISUI.items()) + list(GALAR.items()) + list(PALDEA.items()):   # (Kalos's, Alola's and Hisui's own files, merged the same way; Alola only once it's on the branch)
     if k == "STORY_PROGRESSION":
         DATA[k] = dict(DATA[k], **v)
