@@ -5023,7 +5023,7 @@ LOOKER = [
                          "(Later, Emma calls you back. Looker's gone, and a butler has come to the Bureau.)"],
                "flag": LK[7]}},
 ]
-CHALMERS = _lk_fight("Butler", "sheet:kx_butler.png",
+CHALMERS = _lk_fight("Butler Chalmers", "sheet:kx_butler.png",   # (12-11: named, as his battle - the hub's notes)
                      ["Chalmers: I have a request for you - but first, allow me to verify your strength."], "xy_looker_chalmers",
                      _lk_battle("Butler Chalmers", "BUTLER", "gentleman.png", [628], [62],   # (X's trainer 506)
                                 "Chalmers: Formerly of Team Flare. My mistress awaits you in Hotel Richissime's Royal Suite. Go at once."),
@@ -5123,7 +5123,7 @@ for _n, (_name, _team, _lv) in enumerate(_GANG, 1):
 _add_person(LUMIOSE_NORTH_E["rooms"]["hotel_5f"], *_near_open(LUMIOSE_NORTH_E["rooms"]["hotel_5f"], 10, 6),
             _lk_fight("Malva", "sheet:kx_malva.png", ["Malva: So you're the Champion. Before I tell you why you're here - battle me."],
                       "xy_looker_malva",
-                      _lk_battle("Malva", "ELITE_FOUR", "malva.png", [668], [63], "Malva: Essentia really is Emma. Xerosic made the suit.",
+                      _lk_battle("Malva", "POKEMON_TRAINER", "malva.png", [668], [63], "Malva: Essentia really is Emma. Xerosic made the suit.",   # (X's class here: Pokemon Trainer - no League prizes, 12-11)
                                  moves={"668": ["HYPER-VOICE", "FLAMETHROWER", "WILD-CHARGE", "NOBLE-ROAR"]}),
                       ["xy_looker_chalmers"],
                       done=["Malva: Make Xerosic disappear - for Team Flare's name, and for Emma. He's under Lysandre Cafe. Prepare well, or face death."]))
