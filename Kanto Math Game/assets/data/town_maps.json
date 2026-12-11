@@ -181009,7 +181009,7 @@
    "TTTTTTTTTiRRRRRekYYYYYYYYYeSSSSSeeeeeeeeeeeeaaaaaeeeeeeeeUUUUUii",
    "TTTTTTTTTiZZZZeekYYYYDYYYYNeΡΡΡeeeaaaaaaaaaaaaaaaaaaaaaeeUUUUUii",
    "TTTTTTTTTiZZZZeekeeeeeeeeeeeeeeeeeaaaaaaaaaaaaaaaaaaaaaeeΑΑΑΑΑii",
-   "TTTTTTTTTiZZZZeekee!eeeeeeeeeeeeeeaaaaaaaaaaNaaaaaaaaaaeeΑΑΑΑΑii",
+   "TTTTTTTTTiZZZZeekee!eeeeNeeeeeeeeeaaaaaaaaaaNaaaaaaaaaaeeΑΑΑΑΑii",
    "TTTTTTTTTiZZZZeeeeeeeeeeeeeeeeeeeeaaaaaaaaaaaaaaaaaaaaaeeΑΑΑΑΑii",
    "TTTTTTTTTiZZZZeeeeeeeeeeeeeΗΗΗΗΗΒΒΒΒeeeeeeeeaaaaaeeeNeNeeΑΑΑΑΑii",
    "TTTTTTTTTiZZZZΣeeeeeeeeeeeeΗΗΗΗΗΒΒΒΒeΖΖΖΖΖeeaaaaaeeeeeeeeΑΑΑΑΑii",
@@ -182957,6 +182957,18 @@
      "lines": [
       "The Global Terminal is up ahead. You can trade with people all over the world!"
      ]
+    }
+   },
+   {
+    "text": "Space-Time Rift",
+    "action": "EVENT",
+    "condition": "beat_sinnoh_champion",
+    "event": {
+     "lines": [
+      "A rift in space and time hangs over the plaza, swirling with a strange light...",
+      "Something on the other side is pulling you in!"
+     ],
+     "travel": "PRELUDE_BEACH"
     }
    },
    {

@@ -154,6 +154,7 @@ hoenn_soaring3d        hoenn    world
 sinnoh_barry           sinnoh   story
 sinnoh_canon           sinnoh   canon,report
 sinnoh_maps            sinnoh   maps
+sinnoh_maps_b          sinnoh   maps
 sinnoh_gates           sinnoh   story,gates
 sinnoh_live3d          sinnoh   live3d
 sinnoh_played          sinnoh   story
@@ -326,7 +327,7 @@ alias rowdy_pikachu kanto_rowdy_pikachu
 alias giant_volcano kanto_giant_volcano
 alias ferry_landing kanto_ferry_landing
 alias sevii sevii_story
-alias sinnoh sinnoh_maps
+alias sinnoh sinnoh_maps sinnoh_maps_b
 alias sinnohfolk sinnoh_folk
 alias sinnohstart sinnoh_start
 alias eterna sinnoh_barry
