@@ -725,6 +725,16 @@ CLERK_F = "sheet:pt_bfsw1.png"   # (12-10, Sprites / Jordan: the Gym lobby's wom
 #  woman as a stand-in, as Galar's League staff; Artazon, Cascarrafa, Montenevera, Alfornada. kanto_handoff/standin_sprites/paldea.md)
 BALL = "sheet:b2_item_ball.png"
 SIDES = (("scarlet", "world:paldea_story:scarlet"), ("violet", "world:paldea_story:violet"))
+# F5 plan 2 (12-11, LOOK_PASS G1-2): Cabo Poco's two ways out by land - Poco Path, and the beach into Area One East - are
+# held until you have your first Pokemon, as in Scarlet (Nemona and her mum send you back). Nothing marks them.
+for _to, _lines in ((KEYS.get("POCO_PATH", "POCO_PATH"), ["Nemona: Hey, wait up! You can't head out there without a Pokemon.",
+                                                          "Nemona: Come round to my place - I've got some partner Pokemon to show you!"]),
+                    (KEYS.get("AREA_ONE_EAST", "AREA_ONE_EAST"), ["Nemona's mum: Oh, not that way, dear! The wild Pokemon out there are no joke.",
+                                                                  "Nemona's mum: Come by our house first. Nemona has something for you."])):
+    _ts = [list(map(int, q.split(","))) for q in CP.get("edge_to", {})
+           if CP["exits"].get(CP["art"][int(q.split(",")[1])][int(q.split(",")[0])]) == _to]
+    assert _ts, _to
+    CP.setdefault("barred", []).append({"tiles": _ts, "until": {"condition": [STARTED]}, "look": "unseen", "lines": _lines})
 
 
 def _open(m):

@@ -48,6 +48,24 @@ Looked at: Mesagoza's two gates from both sides (A36), the Cabo Poco / Area One 
 - a_d02 is fully owned (Area Two / Area Four). Nothing lost there.
 - Fix idea: grow each built map over its strip (Batch 2's list), re-import those maps, rerun paldea_content, and check that the 20 return. For the crater rim, check in Scarlet whether it is walkable ground or the rim's cliff, before growing a map over it.
 
+### Fixes (paldea-2, 12-11; Paldea's go-ahead)
+**G1-1, done.** Gate tiles take the open-gate level.
+- paldea_import's new prebake_map: after the prebake, a tile the built map opens (shut in the cut: the gate gaps) or a door tile that reads 0 m beside higher open ground takes the height of that ground, spread in from it. `--rebake NAME...` re-bakes a map's scene without re-exporting.
+- Raised: Mesagoza West 72 tiles, Mesagoza East 170, the Plaza 12 (its doors), the Academy 3, Levincia 20.
+- The rescan finds no 0 m gate tile left. The heights match the street beside them (Mesagoza's gates 59.5 m, its doors 69-71 m, the Academy door 82.8 m, Levincia 21.5 m).
+- Looked in the game at all five: the views now show the street and the city, not a blank under the city (notes folder `paldea2_look_pass/g1_fixes/sheet.png`).
+- Two 0 m tiles remain, outside Mesagoza: South Six (78,62) and South Sea 2 (43,69). Both are ground at the foot of a cliff, and are left alone.
+
+**G1-2, done.** Cabo Poco bars its two ways out until you have a Pokémon (`received_starter_paldea`), as in Scarlet.
+- Towards Poco Path (33 tiles): Nemona stops you.
+- Towards Area One East (25 tiles): Nemona's mum stops you.
+
+**G1-3, done.** The built maps grow into their strips (paldea_import GROW: each map takes the leftover strip within a box, land only, never another map's outline, city or built tiles).
+- Cabo Poco +2,038 open tiles, Poco Path +200, Area Two +1,914, East One +1,808; Area Three, Area Four and West One North re-cut whole.
+- Back in: trainers area01_trainer_sch_infant_m and area01_trainer_mountain; 16 balls (13 in Area Four's west strip, Cabo Poco's two Rare Candies, TM076 on East One's rim).
+- TM128 (itemball_rare_area02_6), 16 m north of the Academy's grid, is placed on the Academy's nearest open tile (paldea_content BALL_ON). It is on the verify list.
+- journal_rules: 0 fails (no Feat TM clash).
+
 ### Looked at, fine
 - Mesagoza's gates from outside: Area Two's side (the bridge road and gatepost) and Area Three's side (the canyon road and the city wall) read right (`sheet_gates.png`).
 - The Cabo Poco / Area One East seam is a sandy beach path between cliffs, which reads right from both sides (`sheet_seam_strip.png`).
