@@ -3858,7 +3858,8 @@
       },
       "target": "SNOWPOINT_TEMPLE",
       "completed_flag": "SNOWPOINT_TEMPLE_boss_defeated",
-      "reward": "Regigigas"
+      "reward": "Regigigas",
+      "steps": [{"area": "SNOWPOINT_TEMPLE", "floor": 5, "at": [11, 12], "label": "The bottom of the temple", "done": "SNOWPOINT_TEMPLE_boss_defeated"}]
     },
     {
       "id": "sinnoh_s10",
