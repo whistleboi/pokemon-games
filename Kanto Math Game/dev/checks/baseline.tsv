@@ -124,7 +124,7 @@ kalos_battle_bg	27	2026-11-30
 kalos_canon	95	2026-12-06
 kalos_league_rematch	11	2026-11-30
 kalos_live3d	447	2026-12-01
-kalos_maison	22	2026-12-11
+kalos_maison	47	2026-12-11
 kalos_pilot	34	2026-11-29
 kalos_played	26	2026-12-07
 kalos_portraits	30	2026-12-08
@@ -316,3 +316,5 @@ za_megas	64	2026-11-30
 galar_live3d_quick	21	2026-12-09
 tms_hazards	61	2026-12-09
 sinnoh_maps_b	92	2026-12-10
+triples	21	2026-12-11
+rotations	21	2026-12-11
