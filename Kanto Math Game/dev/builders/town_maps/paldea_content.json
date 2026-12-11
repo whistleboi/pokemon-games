@@ -8662,6 +8662,17 @@
   },
   {
    "map": "AREA_TWO",
+   "x": 110,
+   "y": 212,
+   "flag": "pd_area_two_116",
+   "item": "BUG_TERA_SHARD",
+   "num": 3,
+   "name": "Bug Tera Shard",
+   "rare": false,
+   "src": "itemball_area04_22"
+  },
+  {
+   "map": "AREA_TWO",
    "x": 104,
    "y": 346,
    "flag": "pd_area_two_22",
@@ -9638,6 +9649,17 @@
    "name": "Max Ether",
    "rare": false,
    "src": "itemball_area05_107"
+  },
+  {
+   "map": "AREA_FOUR",
+   "x": 546,
+   "y": 312,
+   "flag": "pd_area_four_137",
+   "item": "NORMAL_TERA_SHARD",
+   "num": 3,
+   "name": "Normal Tera Shard",
+   "rare": false,
+   "src": "itemball_area05_108"
   },
   {
    "map": "AREA_FOUR",
@@ -10686,6 +10708,17 @@
   },
   {
    "map": "AREA_FOUR",
+   "x": 156,
+   "y": 313,
+   "flag": "pd_area_four_138",
+   "item": "DRAGON_TERA_SHARD",
+   "num": 3,
+   "name": "Dragon Tera Shard",
+   "rare": false,
+   "src": "itemball_area05_92"
+  },
+  {
+   "map": "AREA_FOUR",
    "x": 169,
    "y": 347,
    "flag": "pd_area_four_109",
@@ -10782,6 +10815,17 @@
    "name": "Zinc",
    "rare": false,
    "src": "itemball_area06_1"
+  },
+  {
+   "map": "SOUTH_SIX",
+   "x": 324,
+   "y": 212,
+   "flag": "pd_south_six_53",
+   "item": "PSYCHIC_TERA_SHARD",
+   "num": 3,
+   "name": "Psychic Tera Shard",
+   "rare": false,
+   "src": "itemball_area06_10"
   },
   {
    "map": "SOUTH_SIX",
@@ -10950,6 +10994,17 @@
   },
   {
    "map": "ALFORNADA_CAVERN",
+   "x": 100,
+   "y": 167,
+   "flag": "pd_alfornada_cavern_31",
+   "item": "OVAL_STONE",
+   "num": 1,
+   "name": "Oval Stone",
+   "rare": false,
+   "src": "itemball_area06_25"
+  },
+  {
+   "map": "ALFORNADA_CAVERN",
    "x": 54,
    "y": 148,
    "flag": "pd_alfornada_cavern_9",
@@ -11068,6 +11123,17 @@
    "name": "Ultra Ball",
    "rare": false,
    "src": "itemball_area06_35"
+  },
+  {
+   "map": "SOUTH_SIX",
+   "x": 233,
+   "y": 36,
+   "flag": "pd_south_six_54",
+   "item": "GRASS_TERA_SHARD",
+   "num": 3,
+   "name": "Grass Tera Shard",
+   "rare": false,
+   "src": "itemball_area06_36"
   },
   {
    "map": "SOUTH_SIX",
@@ -12446,6 +12512,17 @@
   },
   {
    "map": "AREA_FIVE",
+   "x": 392,
+   "y": 188,
+   "flag": "pd_area_five_155",
+   "item": "FLYING_TERA_SHARD",
+   "num": 3,
+   "name": "Flying Tera Shard",
+   "rare": false,
+   "src": "itemball_area07_43"
+  },
+  {
+   "map": "AREA_FIVE",
    "x": 413,
    "y": 115,
    "flag": "pd_area_five_78",
@@ -12930,6 +13007,17 @@
   },
   {
    "map": "AREA_FIVE",
+   "x": 271,
+   "y": 236,
+   "flag": "pd_area_five_156",
+   "item": "STEEL_TERA_SHARD",
+   "num": 3,
+   "name": "Steel Tera Shard",
+   "rare": false,
+   "src": "itemball_area07_84"
+  },
+  {
+   "map": "AREA_FIVE",
    "x": 295,
    "y": 248,
    "flag": "pd_area_five_119",
@@ -13015,6 +13103,17 @@
    "name": "Energy Powder",
    "rare": false,
    "src": "itemball_area07_91"
+  },
+  {
+   "map": "AREA_FIVE",
+   "x": 154,
+   "y": 338,
+   "flag": "pd_area_five_157",
+   "item": "GROUND_TERA_SHARD",
+   "num": 3,
+   "name": "Ground Tera Shard",
+   "rare": false,
+   "src": "itemball_area07_92"
   },
   {
    "map": "AREA_FIVE",
@@ -13488,6 +13587,17 @@
    "name": "Exp. Candy XS",
    "rare": false,
    "src": "itemball_area08_18"
+  },
+  {
+   "map": "AREA_THREE",
+   "x": 517,
+   "y": 189,
+   "flag": "pd_area_three_163",
+   "item": "ROCK_TERA_SHARD",
+   "num": 3,
+   "name": "Rock Tera Shard",
+   "rare": false,
+   "src": "itemball_area08_19"
   },
   {
    "map": "AREA_THREE",
@@ -15503,6 +15613,17 @@
    "src": "itemball_area09_22"
   },
   {
+   "map": "AREA_TWO",
+   "x": 289,
+   "y": 56,
+   "flag": "pd_area_two_117",
+   "item": "CRACKED_POT",
+   "num": 1,
+   "name": "Cracked Pot",
+   "rare": false,
+   "src": "itemball_area09_23"
+  },
+  {
    "map": "WEST_ONE_NORTH",
    "x": 751,
    "y": 293,
@@ -15767,6 +15888,17 @@
    "src": "itemball_area09_45"
   },
   {
+   "map": "WEST_ONE_NORTH",
+   "x": 101,
+   "y": 455,
+   "flag": "pd_west_one_north_117",
+   "item": "FLYING_TERA_SHARD",
+   "num": 3,
+   "name": "Flying Tera Shard",
+   "rare": false,
+   "src": "itemball_area09_46"
+  },
+  {
    "map": "WEST_ONE_SOUTH",
    "x": 124,
    "y": 81,
@@ -15787,6 +15919,17 @@
    "name": "Nugget",
    "rare": false,
    "src": "itemball_area09_48"
+  },
+  {
+   "map": "SEGIN_BASE",
+   "x": 136,
+   "y": 93,
+   "flag": "pd_segin_base_5",
+   "item": "DARK_TERA_SHARD",
+   "num": 3,
+   "name": "Dark Tera Shard",
+   "rare": false,
+   "src": "itemball_area09_49"
   },
   {
    "map": "WEST_ONE_SOUTH",
@@ -16395,6 +16538,17 @@
   },
   {
    "map": "ASADO_DESERT",
+   "x": 343,
+   "y": 225,
+   "flag": "pd_asado_desert_80",
+   "item": "OVAL_STONE",
+   "num": 1,
+   "name": "Oval Stone",
+   "rare": false,
+   "src": "itemball_area10_11"
+  },
+  {
+   "map": "ASADO_DESERT",
    "x": 385,
    "y": 250,
    "flag": "pd_asado_desert_4",
@@ -16436,6 +16590,17 @@
    "name": "Fresh Water",
    "rare": false,
    "src": "itemball_area10_15"
+  },
+  {
+   "map": "CASCARRAFA",
+   "x": 54,
+   "y": 6,
+   "flag": "pd_cascarrafa_26",
+   "item": "WATER_TERA_SHARD",
+   "num": 3,
+   "name": "Water Tera Shard",
+   "rare": false,
+   "src": "itemball_area10_16"
   },
   {
    "map": "ASADO_DESERT",
@@ -17197,6 +17362,17 @@
    "src": "itemball_area10_8"
   },
   {
+   "map": "ASADO_DESERT",
+   "x": 264,
+   "y": 310,
+   "flag": "pd_asado_desert_81",
+   "item": "GROUND_TERA_SHARD",
+   "num": 3,
+   "name": "Ground Tera Shard",
+   "rare": false,
+   "src": "itemball_area10_9"
+  },
+  {
    "map": "PORTO_MARINADA",
    "x": 82,
    "y": 16,
@@ -17294,6 +17470,17 @@
    "name": "Burn Heal",
    "rare": false,
    "src": "itemball_area11_105"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 500,
+   "y": 602,
+   "flag": "pd_casseroya_158",
+   "item": "OVAL_STONE",
+   "num": 1,
+   "name": "Oval Stone",
+   "rare": false,
+   "src": "itemball_area11_11"
   },
   {
    "map": "WEST_TWO",
@@ -17726,6 +17913,17 @@
   },
   {
    "map": "PORTO_MARINADA",
+   "x": 114,
+   "y": 76,
+   "flag": "pd_porto_marinada_15",
+   "item": "CHIPPED_POT",
+   "num": 1,
+   "name": "Chipped Pot",
+   "rare": false,
+   "src": "itemball_area11_48"
+  },
+  {
+   "map": "PORTO_MARINADA",
    "x": 86,
    "y": 94,
    "flag": "pd_porto_marinada_4",
@@ -17888,6 +18086,17 @@
    "name": "Exp. Candy S",
    "rare": false,
    "src": "itemball_area11_61"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 498,
+   "y": 72,
+   "flag": "pd_west_two_91",
+   "item": "FIGHTING_TERA_SHARD",
+   "num": 3,
+   "name": "Fighting Tera Shard",
+   "rare": false,
+   "src": "itemball_area11_62"
   },
   {
    "map": "WEST_TWO",
@@ -19353,6 +19562,17 @@
    "src": "itemball_area12_49"
   },
   {
+   "map": "MEDALI",
+   "x": 95,
+   "y": 55,
+   "flag": "pd_medali_10",
+   "item": "NORMAL_TERA_SHARD",
+   "num": 1,
+   "name": "Normal Tera Shard",
+   "rare": false,
+   "src": "itemball_area12_5"
+  },
+  {
    "map": "WEST_THREE",
    "x": 59,
    "y": 381,
@@ -19859,6 +20079,17 @@
    "src": "itemball_area12_92"
   },
   {
+   "map": "WEST_THREE",
+   "x": 324,
+   "y": 106,
+   "flag": "pd_west_three_117",
+   "item": "FAIRY_TERA_SHARD",
+   "num": 3,
+   "name": "Fairy Tera Shard",
+   "rare": false,
+   "src": "itemball_area12_93"
+  },
+  {
    "map": "CASSEROYA",
    "x": 841,
    "y": 480,
@@ -19934,6 +20165,17 @@
    "name": "Revive",
    "rare": false,
    "src": "itemball_area13_1"
+  },
+  {
+   "map": "NAVI_BASE",
+   "x": 67,
+   "y": 129,
+   "flag": "pd_navi_base_12",
+   "item": "POISON_TERA_SHARD",
+   "num": 3,
+   "name": "Poison Tera Shard",
+   "rare": false,
+   "src": "itemball_area13_10"
   },
   {
    "map": "NAVI_BASE",
@@ -21234,6 +21476,17 @@
    "src": "itemball_area14_24"
   },
   {
+   "map": "ZAPAPICO",
+   "x": 56,
+   "y": 27,
+   "flag": "pd_zapapico_2",
+   "item": "STEEL_TERA_SHARD",
+   "num": 3,
+   "name": "Steel Tera Shard",
+   "rare": false,
+   "src": "itemball_area14_25"
+  },
+  {
    "map": "EAST_THREE",
    "x": 166,
    "y": 359,
@@ -21617,6 +21870,17 @@
    "name": "Rare Bone",
    "rare": false,
    "src": "itemball_area14_57"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 704,
+   "y": 164,
+   "flag": "pd_east_three_186",
+   "item": "OVAL_STONE",
+   "num": 1,
+   "name": "Oval Stone",
+   "rare": false,
+   "src": "itemball_area14_58"
   },
   {
    "map": "EAST_THREE",
@@ -23423,6 +23687,17 @@
    "src": "itemball_area15_89"
   },
   {
+   "map": "LEVINCIA",
+   "x": 51,
+   "y": 22,
+   "flag": "pd_levincia_44",
+   "item": "ELECTRIC_TERA_SHARD",
+   "num": 3,
+   "name": "Electric Tera Shard",
+   "rare": false,
+   "src": "itemball_area15_9"
+  },
+  {
    "map": "EAST_ONE",
    "x": 127,
    "y": 177,
@@ -23775,6 +24050,17 @@
    "src": "itemball_area16_29"
   },
   {
+   "map": "SCHEDAR_BASE",
+   "x": 3,
+   "y": 73,
+   "flag": "pd_schedar_base_5",
+   "item": "FIRE_TERA_SHARD",
+   "num": 3,
+   "name": "Fire Tera Shard",
+   "rare": false,
+   "src": "itemball_area16_3"
+  },
+  {
    "map": "LEVINCIA",
    "x": 129,
    "y": 154,
@@ -24092,6 +24378,17 @@
    "name": "HP Up",
    "rare": false,
    "src": "itemball_area16_56"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 91,
+   "y": 59,
+   "flag": "pd_levincia_45",
+   "item": "OVAL_STONE",
+   "num": 1,
+   "name": "Oval Stone",
+   "rare": false,
+   "src": "itemball_area16_57"
   },
   {
    "map": "LEVINCIA",
@@ -24810,6 +25107,17 @@
   },
   {
    "map": "GLASEADO",
+   "x": 478,
+   "y": 335,
+   "flag": "pd_glaseado_201",
+   "item": "DARK_TERA_SHARD",
+   "num": 3,
+   "name": "Dark Tera Shard",
+   "rare": false,
+   "src": "itemball_area17_163"
+  },
+  {
+   "map": "GLASEADO",
    "x": 573,
    "y": 234,
    "flag": "pd_glaseado_58",
@@ -25195,6 +25503,17 @@
   },
   {
    "map": "GLASEADO",
+   "x": 330,
+   "y": 208,
+   "flag": "pd_glaseado_202",
+   "item": "ICE_TERA_SHARD",
+   "num": 3,
+   "name": "Ice Tera Shard",
+   "rare": false,
+   "src": "itemball_area17_24"
+  },
+  {
+   "map": "GLASEADO",
    "x": 345,
    "y": 314,
    "flag": "pd_glaseado_91",
@@ -25577,6 +25896,17 @@
    "name": "X Accuracy",
    "rare": false,
    "src": "itemball_area17_57"
+  },
+  {
+   "map": "GLASEADO",
+   "x": 295,
+   "y": 569,
+   "flag": "pd_glaseado_203",
+   "item": "GHOST_TERA_SHARD",
+   "num": 3,
+   "name": "Ghost Tera Shard",
+   "rare": false,
+   "src": "itemball_area17_58"
   },
   {
    "map": "GLASEADO",
@@ -25975,6 +26305,17 @@
    "src": "itemball_area17_90"
   },
   {
+   "map": "DALIZAPA",
+   "x": 308,
+   "y": 48,
+   "flag": "pd_dalizapa_60",
+   "item": "FIRE_TERA_SHARD",
+   "num": 3,
+   "name": "Fire Tera Shard",
+   "rare": false,
+   "src": "itemball_area17_91"
+  },
+  {
    "map": "GLASEADO",
    "x": 249,
    "y": 388,
@@ -26283,6 +26624,17 @@
    "src": "itemball_area18_116"
   },
   {
+   "map": "CASSEROYA",
+   "x": 414,
+   "y": 385,
+   "flag": "pd_casseroya_159",
+   "item": "ELECTRIC_TERA_SHARD",
+   "num": 3,
+   "name": "Electric Tera Shard",
+   "rare": false,
+   "src": "itemball_area18_117"
+  },
+  {
    "map": "SOCARRAT_TRAIL",
    "x": 265,
    "y": 164,
@@ -26413,6 +26765,17 @@
    "name": "Full Restore",
    "rare": false,
    "src": "itemball_area18_128"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 189,
+   "y": 145,
+   "flag": "pd_socarrat_trail_43",
+   "item": "CRACKED_POT",
+   "num": 1,
+   "name": "Cracked Pot",
+   "rare": false,
+   "src": "itemball_area18_13"
   },
   {
    "map": "SOCARRAT_TRAIL",
@@ -26636,6 +26999,17 @@
   },
   {
    "map": "CASSEROYA",
+   "x": 567,
+   "y": 235,
+   "flag": "pd_casseroya_160",
+   "item": "ICE_TERA_SHARD",
+   "num": 3,
+   "name": "Ice Tera Shard",
+   "rare": false,
+   "src": "itemball_area18_32"
+  },
+  {
+   "map": "CASSEROYA",
    "x": 528,
    "y": 215,
    "flag": "pd_casseroya_67",
@@ -26831,6 +27205,17 @@
    "name": "Calcium",
    "rare": false,
    "src": "itemball_area18_49"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 487,
+   "y": 488,
+   "flag": "pd_casseroya_161",
+   "item": "DRAGON_TERA_SHARD",
+   "num": 3,
+   "name": "Dragon Tera Shard",
+   "rare": false,
+   "src": "itemball_area18_5"
   },
   {
    "map": "CASSEROYA",
@@ -27669,6 +28054,17 @@
    "src": "itemball_area19_19"
   },
   {
+   "map": "GLASEADO",
+   "x": 290,
+   "y": 94,
+   "flag": "pd_glaseado_204",
+   "item": "GHOST_TERA_SHARD",
+   "num": 3,
+   "name": "Ghost Tera Shard",
+   "rare": false,
+   "src": "itemball_area19_2"
+  },
+  {
    "map": "GLASEADO_NORTH",
    "x": 203,
    "y": 191,
@@ -28030,6 +28426,17 @@
    "name": "Max Ether",
    "rare": false,
    "src": "itemball_area19_50"
+  },
+  {
+   "map": "GLASEADO_NORTH",
+   "x": 524,
+   "y": 234,
+   "flag": "pd_glaseado_north_95",
+   "item": "PSYCHIC_TERA_SHARD",
+   "num": 3,
+   "name": "Psychic Tera Shard",
+   "rare": false,
+   "src": "itemball_area19_51"
   },
   {
    "map": "GLASEADO_NORTH",
@@ -28869,6 +29276,17 @@
   },
   {
    "map": "NORTH_THREE",
+   "x": 87,
+   "y": 121,
+   "flag": "pd_north_three_26",
+   "item": "POISON_TERA_SHARD",
+   "num": 3,
+   "name": "Poison Tera Shard",
+   "rare": false,
+   "src": "itemball_area20_31"
+  },
+  {
+   "map": "NORTH_THREE",
    "x": 98,
    "y": 127,
    "flag": "pd_north_three_17",
@@ -28899,6 +29317,17 @@
    "name": "Rare Candy",
    "rare": false,
    "src": "itemball_area20_5"
+  },
+  {
+   "map": "RUCHBAH_BASE",
+   "x": 74,
+   "y": 5,
+   "flag": "pd_ruchbah_base_10",
+   "item": "FAIRY_TERA_SHARD",
+   "num": 1,
+   "name": "Fairy Tera Shard",
+   "rare": false,
+   "src": "itemball_area20_6"
   },
   {
    "map": "RUCHBAH_BASE",
@@ -29328,6 +29757,17 @@
    "name": "Energy Root",
    "rare": false,
    "src": "itemball_area21_37"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 187,
+   "y": 199,
+   "flag": "pd_north_one_134",
+   "item": "ROCK_TERA_SHARD",
+   "num": 3,
+   "name": "Rock Tera Shard",
+   "rare": false,
+   "src": "itemball_area21_38"
   },
   {
    "map": "NORTH_ONE",
@@ -29969,6 +30409,17 @@
   },
   {
    "map": "NORTH_ONE",
+   "x": 518,
+   "y": 377,
+   "flag": "pd_north_one_135",
+   "item": "BUG_TERA_SHARD",
+   "num": 3,
+   "name": "Bug Tera Shard",
+   "rare": false,
+   "src": "itemball_area21_91"
+  },
+  {
+   "map": "NORTH_ONE",
    "x": 491,
    "y": 342,
    "flag": "pd_north_one_95",
@@ -30351,6 +30802,17 @@
    "name": "Exp. Candy M",
    "rare": false,
    "src": "itemball_area22_19"
+  },
+  {
+   "map": "NORTH_TWO",
+   "x": 86,
+   "y": 309,
+   "flag": "pd_north_two_111",
+   "item": "OVAL_STONE",
+   "num": 1,
+   "name": "Oval Stone",
+   "rare": false,
+   "src": "itemball_area22_2"
   },
   {
    "map": "NORTH_TWO",
@@ -31066,6 +31528,17 @@
    "name": "Full Restore",
    "rare": false,
    "src": "itemball_area22_79"
+  },
+  {
+   "map": "CAPH_BASE",
+   "x": 186,
+   "y": 79,
+   "flag": "pd_caph_base_30",
+   "item": "FIGHTING_TERA_SHARD",
+   "num": 3,
+   "name": "Fighting Tera Shard",
+   "rare": false,
+   "src": "itemball_area22_8"
   },
   {
    "map": "NORTH_TWO",
@@ -56898,51 +57371,8 @@
  ],
  "skipped": [
   "ball MESAGOZA_EAST 94,184: Gimmighoul Coin x15 (not in our game)",
-  "ball AREA_TWO 110,212: Bug Tera Shard x3 (not in our game)",
-  "ball AREA_FOUR 546,312: Normal Tera Shard x3 (not in our game)",
-  "ball AREA_FOUR 156,313: Dragon Tera Shard x3 (not in our game)",
-  "ball SOUTH_SIX 324,212: Psychic Tera Shard x3 (not in our game)",
-  "ball ALFORNADA_CAVERN 100,167: Oval Stone x1 (not in our game)",
-  "ball SOUTH_SIX 233,36: Grass Tera Shard x3 (not in our game)",
-  "ball AREA_FIVE 392,188: Flying Tera Shard x3 (not in our game)",
-  "ball AREA_FIVE 271,236: Steel Tera Shard x3 (not in our game)",
-  "ball AREA_FIVE 154,338: Ground Tera Shard x3 (not in our game)",
-  "ball AREA_THREE 517,189: Rock Tera Shard x3 (not in our game)",
-  "ball AREA_TWO 289,56: Cracked Pot x1 (not in our game)",
-  "ball WEST_ONE_NORTH 101,455: Flying Tera Shard x3 (not in our game)",
-  "ball SEGIN_BASE 136,93: Dark Tera Shard x3 (not in our game)",
-  "ball ASADO_DESERT 343,225: Oval Stone x1 (not in our game)",
-  "ball CASCARRAFA 54,6: Water Tera Shard x3 (not in our game)",
-  "ball ASADO_DESERT 264,310: Ground Tera Shard x3 (not in our game)",
-  "ball CASSEROYA 500,602: Oval Stone x1 (not in our game)",
-  "ball PORTO_MARINADA 114,76: Chipped Pot x1 (not in our game)",
-  "ball WEST_TWO 498,72: Fighting Tera Shard x3 (not in our game)",
-  "ball MEDALI 95,55: Normal Tera Shard x1 (not in our game)",
   "ball WEST_THREE 282,223: Murkrow Bauble x1 (not in our game)",
-  "ball WEST_THREE 324,106: Fairy Tera Shard x3 (not in our game)",
-  "ball NAVI_BASE 67,129: Poison Tera Shard x3 (not in our game)",
-  "ball ZAPAPICO 56,27: Steel Tera Shard x3 (not in our game)",
-  "ball EAST_THREE 704,164: Oval Stone x1 (not in our game)",
-  "ball LEVINCIA 51,22: Electric Tera Shard x3 (not in our game)",
-  "ball SCHEDAR_BASE 3,73: Fire Tera Shard x3 (not in our game)",
-  "ball LEVINCIA 91,59: Oval Stone x1 (not in our game)",
-  "ball GLASEADO 478,335: Dark Tera Shard x3 (not in our game)",
-  "ball GLASEADO 330,208: Ice Tera Shard x3 (not in our game)",
   "ball DALIZAPA 247,114: Meditite Sweat x1 (not in our game)",
-  "ball GLASEADO 295,569: Ghost Tera Shard x3 (not in our game)",
-  "ball DALIZAPA 308,48: Fire Tera Shard x3 (not in our game)",
-  "ball CASSEROYA 414,385: Electric Tera Shard x3 (not in our game)",
-  "ball SOCARRAT_TRAIL 189,145: Cracked Pot x1 (not in our game)",
-  "ball CASSEROYA 567,235: Ice Tera Shard x3 (not in our game)",
-  "ball CASSEROYA 487,488: Dragon Tera Shard x3 (not in our game)",
-  "ball GLASEADO 290,94: Ghost Tera Shard x3 (not in our game)",
-  "ball GLASEADO_NORTH 524,234: Psychic Tera Shard x3 (not in our game)",
-  "ball NORTH_THREE 87,121: Poison Tera Shard x3 (not in our game)",
-  "ball RUCHBAH_BASE 74,5: Fairy Tera Shard x1 (not in our game)",
-  "ball NORTH_ONE 187,199: Rock Tera Shard x3 (not in our game)",
-  "ball NORTH_ONE 518,377: Bug Tera Shard x3 (not in our game)",
-  "ball NORTH_TWO 86,309: Oval Stone x1 (not in our game)",
-  "ball CAPH_BASE 186,79: Fighting Tera Shard x3 (not in our game)",
   "hidden AREA_THREE 80,246: area 1 riverside has no draw table",
   "hidden AREA_ONE_EAST 197,74: area 1 lake has no draw table",
   "hidden AREA_ONE_EAST 31,154: area 1 ocean has no draw table",

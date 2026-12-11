@@ -2016,7 +2016,7 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
     "paldea_larry_e4": {"flag": "pd_larry_e4", "heal": True,
                         "lines": ["Larry: ...Us again. Yes, I'm Elite Four too. Flying types, this time.",
                                   "Larry: Overtime's still time. Let's get it done."], "battle": {
-        "name": "Elite Four Larry", "class": "ELITE_FOUR", "sprite": "larry.png", "team": [357, 741, 334, 398, 973],
+        "name": "Elite Four Larry", "class": "ELITE_FOUR", "sprite": "larry.png", "team": [357, 7041, 334, 398, 973],
         "levels": [59, 59, 59, 59, 60], "tera": [None, None, None, None, "FLYING"], "is_boss_battle": True, "rewards": {"balls": 5},
         "dialogue": {"player_won": ["Larry: Clocking out. Hassel's the last of us."],
                      "player_lost": ["Larry: Back to work. Come try again."]}}},
