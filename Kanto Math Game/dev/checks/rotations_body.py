@@ -85,7 +85,6 @@ story.current_area_key = "KILOUDE_CITY"
 info = {"name": "Chatelaine Morgan", "class": "FRONTIER_BRAIN", "sprite": "sd_morgan.png", "team": [226, 586, 317, 707],
         "levels": [50, 50, 50, 50], "rotation": True, "rewards": {"balls": 1}}
 
-import random as _r0; _r0.seed(7)   # (12-11 Checks: the whole run on one seed - a move missing in 2) or 3) failed 1 run in 24)
 print("1) a rotation battle from the data: a wheel of three a side")
 check(battle_options(info).get("rotation") is True, "\"rotation\": true on the trainer is a battle option")
 a1 = mon(9, 50, ["SURF", "ICE-BEAM", "PROTECT", "TACKLE"])
