@@ -847,5 +847,19 @@ check(_opts[0] == "Joyful Games" and _rows == ["Pokemon Jump", "Dodrio Berry Pic
       f"Two Island's Joyful Game Corner: the attendant runs FireRed's two games, single-player - Dodrio Berry Picking wants a Dodrio; Pokemon Jump played, a prize Berry ({_opts}, {_rows})")
 story.inventory.clear(); story.inventory.update(_inv)
 story.story_flags.clear(); story.story_flags.update(_flags)
+
+# Navel Rock and Birth Island are "border" islands: they count as the region you sailed from (12-10, the Encyclopedia asked).
+_ar, _ck = story.current_area_key, story.last_area_key
+_seen = []
+for _frm, _isl in (("LILYCOVE_CITY", "NAVEL_ROCK"), ("LILYCOVE_CITY", "BIRTH_ISLAND"), ("ONE_ISLAND", "NAVEL_ROCK"), ("ONE_ISLAND", "BIRTH_ISLAND")):
+    story.current_area_key = _frm
+    _to, _ = story.prepare_travel(_isl)
+    story.last_area_key, story.current_area_key = _frm, _to
+    _reg = story.get_current_region()
+    _boat = g.loader.area_data["STORY_PROGRESSION"][_isl]["boat_home"]
+    _seen.append((_reg, story.special_condition("playing_region:HOENN"), _boat.get(_reg, _boat["dock"])))
+story.current_area_key, story.last_area_key = _ar, _ck
+check(_seen == [("HOENN", True, "LILYCOVE_CITY")] * 2 + [("KANTO", False, "ONE_ISLAND")] * 2,
+      f"Navel Rock / Birth Island: from Lilycove they count as Hoenn (the sailor and the water exit go back to Lilycove), from One Island as Kanto ({_seen})")
 g.walk_towns = False
 print(f"##### {fails} failures")
