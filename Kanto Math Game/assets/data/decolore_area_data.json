@@ -1586,7 +1586,7 @@
       "title": "The Paladin Tournament",
       "description": "Gym Leaders from all over Unova battle in the Paladin Tournament. Can you beat Alder in the final?",
       "condition": {
-        "flag": "decolore_lab_cleared",
+        "flag": "visited_PALADIN_ISLAND",
         "flag_not": "paladin_tournament_won",
         "required_region": "UNOVA"
       },
