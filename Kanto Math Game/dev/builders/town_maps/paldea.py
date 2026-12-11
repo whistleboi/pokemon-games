@@ -429,15 +429,18 @@ B11 = {k: _base(k) for k in SEA_KEYS}   # (Batch 11: the coastal ring)
 def _gate_gap(ka, A, kb, B, box, most=6):
     """Mesagoza's west and east gates (Batch 2): the city's own collision shuts the last few tiles of each archway, short
     of the area beyond. Where an open tile of A and one of B sit at most `most` tiles apart along a row with only shut
-    tiles between, those tiles are opened (in A's grid; the scene's own ground under each, its stored pre_hit) - the
-    archway walked through as in Scarlet. box (x0, y0, x1, y1): the gate's tiles in A's grid."""
+    tiles between, those tiles are opened (the scene's own ground under each, its stored pre_hit) - the archway walked
+    through as in Scarlet. box (x0, y0, x1, y1): the gate's tiles in A's grid. F5 (12-10): the shut tiles may run on
+    into B's grid (Area Three's cliff-shell re-import shut the first 2-5 tiles outside the east gate, cliff14_06's
+    foot): those are opened in B's grid too."""
     import numpy as _np
-    hit = _np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "3d", "paldea",
-                                GEO[ka]["scene"] + ".npz"))["pre_hit"]
+    _sc = lambda k: _np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "3d",  # noqa: E731
+                                          "paldea", GEO[k]["scene"] + ".npz"))["pre_hit"]
+    hit, hit_b = _sc(ka), _sc(kb)
     rows = [list(r) for r in GEO[ka]["rows"]]
     ox, oz = GEO[kb]["origin"]
     bx, bz = round(ox / 2), round(oz / 2)
-    other = GEO[kb]["rows"]
+    other = [list(r) for r in GEO[kb]["rows"]]
     n = 0
     for y, r in enumerate(rows):
         for x, c in enumerate(r):
@@ -448,21 +451,30 @@ def _gate_gap(ka, A, kb, B, box, most=6):
                 for k in range(2, most + 2):
                     tx, ty = cx + d * k - bx, bz - cz
                     if 0 <= ty < len(other) and 0 <= tx < len(other[0]) and other[ty][tx] in OPEN:
-                        mid = [x + d * j for j in range(1, k)]
-                        if all(0 <= a < len(r) and rows[y][a] == "c" and hit[y, a] for a in mid):
-                            for a in mid:
-                                rows[y][a] = "."
-                                A["art"][y][a] = "."
+                        mid = []
+                        for j in range(1, k):
+                            a = x + d * j
+                            if 0 <= a < len(r):
+                                mid.append((0, y, a) if rows[y][a] == "c" and hit[y, a] else None)
+                            else:
+                                bxx = cx + d * j - bx
+                                mid.append((1, ty, bxx) if 0 <= bxx < len(other[0]) and other[ty][bxx] == "c"
+                                           and hit_b[ty, bxx] else None)
+                        if all(mid):
+                            for w, yy, xx in mid:
+                                (rows if w == 0 else other)[yy][xx] = "."
+                                (A if w == 0 else B)["art"][yy][xx] = "."
                                 n += 1
                         break
                     if 0 <= x + d * k < len(r) and rows[y][x + d * k] in OPEN:
                         break
     GEO[ka]["rows"] = ["".join(r) for r in rows]
+    GEO[kb]["rows"] = ["".join(r) for r in other]
     return n
 
 
 GATES_OPENED = {"MESAGOZA_WEST": _gate_gap("MESAGOZA_WEST", MW, "AREA_TWO", AT, (0, 150, 12, 200)),
-                "MESAGOZA_EAST": _gate_gap("MESAGOZA_EAST", ME, "AREA_THREE", A3, (85, 160, 97, 192))}
+                "MESAGOZA_EAST": _gate_gap("MESAGOZA_EAST", ME, "AREA_THREE", A3, (85, 160, 97, 192), most=10)}   # (F5: 10 - the cliff foot outside)
 
 SEAMS = _seams({"AREA_TWO": AT, "AREA_THREE": A3, "AREA_ONE_EAST": AE, "CABO_POCO": CP, "POCO_PATH": PP, "INLET_GROTTO": IG, "AREA_ONE_ROAD": AR, "LOS_PLATOS": LP,
                 "AREA_ONE_NORTH": AN, "ACADEMY": AC, "MESAGOZA_PLAZA": MZ, "MESAGOZA_WEST": MW, "MESAGOZA_EAST": ME,
@@ -708,6 +720,9 @@ STARTED = "received_starter_paldea"
 MUM = "sheet:b2_mom.png"   # (Jordan 12-08: every region's Mom walks as Black 2's Mom)
 NEMONA, ARVEN = "sheet:pd_nemona.png", "sheet:pd_arven.png"
 NURSE, CLERK = "sheet:kx_nurse.png", "sheet:kx_clerk.png"
+CLERK_M = "sheet:kx_gym_guide.png"   # (12-10, Sprites: the lobby's man is tr0920_staffm, the outdoor Gym Staff's model -> b2_c187)
+CLERK_F = "sheet:pt_bfsw1.png"   # (12-10, Sprites / Jordan: the Gym lobby's woman, Scarlet's tr0930_stafff - Platinum's Battle Frontier
+#  woman as a stand-in, as Galar's League staff; Artazon, Cascarrafa, Montenevera, Alfornada. kanto_handoff/standin_sprites/paldea.md)
 BALL = "sheet:b2_item_ball.png"
 SIDES = (("scarlet", "world:paldea_story:scarlet"), ("violet", "world:paldea_story:violet"))
 
@@ -1211,11 +1226,11 @@ _add(AT, *OLIVE_STAFF, [
     _say("Gym Staff", "Gym Staff: Great rolling! Katy's waiting for you on her court.", _look="sheet:kx_gym_guide.png",
          condition=["pd_olive_goal"])])
 _add(AT["rooms"]["gym"], 8, 8, [
-    {"text": "Receptionist", "action": "EVENT", "_look": CLERK, "condition": ["not:pd_katy_signup"], "event": {
+    {"text": "Receptionist", "action": "EVENT", "_look": CLERK_M, "condition": ["not:pd_katy_signup"], "event": {
         "lines": ["Receptionist: Welcome to the Cortondo Gym! You're signed up for Katy's Gym Test.",
                   "Receptionist: Roll a giant olive into the goal basket on the course west of town. The Gym staff there will let you on."],
         "flag": "pd_katy_signup"}},
-    _say("Receptionist", "Receptionist: Katy's Gym Test is the olive roll, on the course west of town.", _look=CLERK,
+    _say("Receptionist", "Receptionist: Katy's Gym Test is the olive roll, on the course west of town.", _look=CLERK_M,
          condition=["pd_katy_signup"])])
 # The course's two Gym Trainers (Scarlet's gym01 trainers: talk to battle, as everywhere in Paldea). Teams as Scarlet's.
 for _nm, _sp, _sh, (_x, _y), _tm, _lv, _won in (
@@ -1306,11 +1321,11 @@ for _i, ((_x, _y), _fl) in enumerate(zip(SUNFLORA, SUNFLORA_FLAGS), 1):
          "event": {"lines": ["Sunflora: Flora flora! (It hopped up to follow you!)", "Sunflora found: %d of %d." % (_i, len(SUNFLORA))],
                    "flag": _fl}}])
 _add(AZ["rooms"]["gym"], *LOBBY_DESK, [
-    {"text": "Receptionist", "action": "EVENT", "_look": CLERK, "condition": ["not:pd_brassius_signup"], "event": {
+    {"text": "Receptionist", "action": "EVENT", "_look": CLERK_F, "condition": ["not:pd_brassius_signup"], "event": {
         "lines": ["Receptionist: Welcome to the Artazon Gym! You're signed up for Brassius's Gym Test.",
                   "Receptionist: Ten Sunflora are hiding all over town. Find them all and bring them to the Gym staff outside."],
         "flag": "pd_brassius_signup"}},
-    _say("Receptionist", "Receptionist: Find the ten Sunflora round town, then see the Gym staff outside.", _look=CLERK,
+    _say("Receptionist", "Receptionist: Find the ten Sunflora round town, then see the Gym staff outside.", _look=CLERK_F,
          condition=["pd_brassius_signup"])])
 _add(AZ, *SUNFLORA_STAFF, [
     {"text": "Gym Staff", "action": "EVENT", "_look": "sheet:kx_gym_guide.png", "condition": ["pd_brassius_signup", "not:pd_sunflora_done"],
@@ -1511,18 +1526,18 @@ LV["stream"] = {
     "done": "All found! Go back to the Gym lobby for the real battle."}
 _add(LV["rooms"]["gym"], *LOBBY_DESK, [
     _say("Receptionist", "Receptionist: Welcome to the Levincia Gym! Oh - your friend over there's been waiting for you.",
-         _look=CLERK, condition=["not:pd_nemona_3", "not:pd_iono_signup"]),   # (Nemona's third-Gym battle first, 12-08)
-    {"text": "Receptionist", "action": "EVENT", "_look": CLERK, "condition": ["pd_nemona_3", "not:pd_iono_signup"], "event": {
+         _look=CLERK_M, condition=["not:pd_nemona_3", "not:pd_iono_signup"]),   # (Nemona's third-Gym battle first, 12-08)
+    {"text": "Receptionist", "action": "EVENT", "_look": CLERK_M, "condition": ["pd_nemona_3", "not:pd_iono_signup"], "event": {
         "lines": ["Receptionist: Welcome to the Levincia Gym! Your Gym Test stars on one of Iono's live streams.",
                   "Receptionist: Find Mr. Walksabout hiding in the crowd, three times, to win her viewers over.",
                   "Receptionist: Head outside - the stream's about to start!"],
         "flag": "pd_iono_signup"}},
-    {"text": "Receptionist", "action": "EVENT", "_look": CLERK, "condition": ["pd_iono_signup", "not:pd_iono_test"],
+    {"text": "Receptionist", "action": "EVENT", "_look": CLERK_M, "condition": ["pd_iono_signup", "not:pd_iono_test"],
      "event": {"stages": [{"flag": "pd_iono_test", "requires": WALKSABOUT_FLAGS, "lines": [
          "Receptionist: Congratulations, you've passed the Gym Test! The viewers loved it.",
          "Receptionist: Iono's waiting for you on the battle court on the bridge."]}],
          "done": ["Receptionist: Find Mr. Walksabout three times on Iono's stream, then come back here."]}},
-    _say("Receptionist", "Receptionist: Iono's on the battle court on the bridge. Good luck!", _look=CLERK,
+    _say("Receptionist", "Receptionist: Iono's on the battle court on the bridge. Good luck!", _look=CLERK_M,
          condition=["pd_iono_test"])])
 _add(LV, *IONO_COURT, [
     _say("Iono", "Iono: Hiya! Wanna battle me? Sign up at the Gym lobby and pass my stream test first!",
@@ -1618,16 +1633,16 @@ KOFU_AUCTION = {"purse": 50000, "flag": "pd_kofu_auction", "lot": "legendary Hoe
                 "rounds": [[12000, [11000, 13000, 52000]], [21000, [55000, 20000, 22000]], [34000, [35000, 30000, 51000]]],
                 "won": ["Kofu: You got it! Bellissimo! Now back to Cascarrafa - I'll meet you on the court!"]}
 _add(CA["rooms"]["gym"], *LOBBY_DESK, [
-    {"text": "Receptionist", "action": "EVENT", "_look": CLERK, "condition": ["not:pd_kofu_wallet"], "event": {
+    {"text": "Receptionist", "action": "EVENT", "_look": CLERK_F, "condition": ["not:pd_kofu_wallet"], "event": {
         "lines": ["Receptionist: Oh no - Kofu just ran off to the auction in Porto Marinada, and he forgot his wallet!",
                   "Receptionist: Could you take it to him? That's where his Gym Test is anyway.",
                   "You got Kofu's Wallet!"],
         "flag": "pd_kofu_wallet"}},
-    _say("Receptionist", "Receptionist: Kofu's at the market in Porto Marinada, down the coast to the west.", _look=CLERK,
+    _say("Receptionist", "Receptionist: Kofu's at the market in Porto Marinada, down the coast to the west.", _look=CLERK_F,
          condition=["pd_kofu_wallet", "not:pd_kofu_test"]),
-    _say("Receptionist", "Receptionist: Kofu's back! He's waiting for you on the battle court.", _look=CLERK,
+    _say("Receptionist", "Receptionist: Kofu's back! He's waiting for you on the battle court.", _look=CLERK_F,
          condition=["pd_kofu_test", "not:pd_kofu"]),
-    _say("Receptionist", "Receptionist: Congratulations on the Water Badge!", _look=CLERK, condition=["pd_kofu"])])
+    _say("Receptionist", "Receptionist: Congratulations on the Water Badge!", _look=CLERK_F, condition=["pd_kofu"])])
 _add(PM, *_KOFU_PM, [
     _say("Kofu", "Kofu: Where's my wallet... the auction's about to start!", _look=KOFU, condition=["not:pd_kofu_wallet"]),
     _ev("Kofu", KOFU, "paldea_kofu_hugo", ["pd_kofu_wallet", "not:pd_kofu_hugo"]),
@@ -1999,14 +2014,14 @@ LARRY_MENU = {"flag": "pd_larry_menu", "asks": [
     "right": ["Waiter: ...One secret-menu special, coming right up. The gentleman at the back will see you now."],
     "wrong": ["Waiter: Hmm. I'm afraid that's not on our secret menu.", "(Look for more clues around Medali.)"]}
 _add(MD["rooms"]["gym"], *LOBBY_DESK, [
-    {"text": "Receptionist", "action": "EVENT", "_look": CLERK, "condition": ["not:pd_larry_signup"], "event": {
+    {"text": "Receptionist", "action": "EVENT", "_look": CLERK_M, "condition": ["not:pd_larry_signup"], "event": {
         "lines": ["Receptionist: Welcome to the Medali Gym! Larry's Gym Test is a hunt for the secret menu.",
                   "Receptionist: Find the clues around town, then tell the waiter at the Treasure Eatery the secret order.",
                   "Receptionist: Other students are hunting too - battle them for hints!"],
         "flag": "pd_larry_signup"}},
     _say("Receptionist", "Receptionist: The Treasure Eatery's just east of here. Good luck with the order!",
-         _look=CLERK, condition=["pd_larry_signup", "not:pd_larry"]),
-    _say("Receptionist", "Receptionist: Congratulations on the Normal Badge!", _look=CLERK, condition=["pd_larry"])])
+         _look=CLERK_M, condition=["pd_larry_signup", "not:pd_larry"]),
+    _say("Receptionist", "Receptionist: Congratulations on the Normal Badge!", _look=CLERK_M, condition=["pd_larry"])])
 for _who, _sh, (_x, _n), _ek, _fl in (
         ("Santiago", "sheet:kx_schoolboy.png", (1979.7, 3151.6), "paldea_medali_santiago", "pd_larry_hint_1"),
         ("Gisela", "sheet:kx_ace_f.png", (1968.2, 3226.3), "paldea_medali_gisela", "pd_larry_hint_2"),
@@ -2061,13 +2076,13 @@ _add(MD, _NEM6[0] + 2, _NEM6[1], [
 # Montenevera: Jacq waits in the lobby with a Lucky Egg once you've five Badges; the receptionist signs you up; MC Sledge
 # runs the stage's three Double Battles (one talk each, healed between); then Ryme on her stage.
 _add(MV["rooms"]["gym"], *LOBBY_DESK, [
-    {"text": "Receptionist", "action": "EVENT", "_look": CLERK, "condition": ["not:pd_ryme_signup"], "event": {
+    {"text": "Receptionist", "action": "EVENT", "_look": CLERK_F, "condition": ["not:pd_ryme_signup"], "event": {
         "lines": ["Receptionist: Welcome to the Montenevera Gym! Ryme's Gym Test is on the stage outside.",
                   "Receptionist: Win three Double Battles in a row, and Ryme herself will take the mic!"],
         "flag": "pd_ryme_signup"}},
-    _say("Receptionist", "Receptionist: The stage is just outside. Break a leg!", _look=CLERK,
+    _say("Receptionist", "Receptionist: The stage is just outside. Break a leg!", _look=CLERK_F,
          condition=["pd_ryme_signup", "not:pd_ryme"]),
-    _say("Receptionist", "Receptionist: Congratulations on the Ghost Badge!", _look=CLERK, condition=["pd_ryme"])])
+    _say("Receptionist", "Receptionist: Congratulations on the Ghost Badge!", _look=CLERK_F, condition=["pd_ryme"])])
 _add(MV["rooms"]["gym"], *LOBBY_GUEST, [
     _ev("Mr. Jacq", JACQ, "paldea_jacq_egg", ["pd_nemona_5", "not:pd_jacq_egg"]),
     _say("Mr. Jacq", "Mr. Jacq: Give that Lucky Egg to a Pokemon you want to train up!", _look=JACQ,
@@ -2128,16 +2143,16 @@ _add(AF, *_NEM7, [
     _say("Nemona", "Nemona: Seven Badges! Just one more to go!", _look=NEMONA, condition=["pd_tulip"])])
 _add(AF["rooms"]["gym"], *LOBBY_DESK, [
     _say("Receptionist", "Receptionist: Welcome to the Alfornada Gym! A friend of yours is waiting just outside.",
-         _look=CLERK, condition=["pd_ryme", "not:pd_nemona_7"]),
-    {"text": "Receptionist", "action": "EVENT", "_look": CLERK, "condition": ["pd_nemona_7", "not:pd_tulip_signup"], "event": {
+         _look=CLERK_F, condition=["pd_ryme", "not:pd_nemona_7"]),
+    {"text": "Receptionist", "action": "EVENT", "_look": CLERK_F, "condition": ["pd_nemona_7", "not:pd_tulip_signup"], "event": {
         "lines": ["Receptionist: Tulip's Gym Test is her Emotional Spectrum Practice.",
                   "Receptionist: Find Dendra in the field just east of here, and copy every feeling she shows you!"],
         "flag": "pd_tulip_signup"}},
-    _say("Receptionist", "Receptionist: Welcome to the Alfornada Gym! Come back once you've six Badges.", _look=CLERK,
+    _say("Receptionist", "Receptionist: Welcome to the Alfornada Gym! Come back once you've six Badges.", _look=CLERK_F,
          condition=["not:pd_ryme"]),
-    _say("Receptionist", "Receptionist: Dendra's in the field east of the Gym. Good luck!", _look=CLERK,
+    _say("Receptionist", "Receptionist: Dendra's in the field east of the Gym. Good luck!", _look=CLERK_F,
          condition=["pd_tulip_signup", "not:pd_tulip"]),
-    _say("Receptionist", "Receptionist: Congratulations on the Psychic Badge!", _look=CLERK, condition=["pd_tulip"])])
+    _say("Receptionist", "Receptionist: Congratulations on the Psychic Badge!", _look=CLERK_F, condition=["pd_tulip"])])
 TULIP_FIELD = _w7("ALFORNADA", 928, 1102)
 _add(AF, *TULIP_FIELD, [
     _say("Dendra", "Dendra: Hi! I run Tulip's Emotional Spectrum Practice. Sign up at the Gym first!", _look=DENDRA,
@@ -2275,17 +2290,17 @@ _door(GL, *GLASEADO_GYM_DOOR, "gym", "gym", _letters)
 GL["rooms"] = {"gym": _room("GLASEADO_GYM")}
 GL["labels"] = {"gym": "GLASEADO GYM"}
 _add(GL["rooms"]["gym"], *LOBBY_DESK, [
-    _say("Receptionist", "Receptionist: Welcome to the Glaseado Gym! Come back once you've seven Badges.", _look=CLERK,
+    _say("Receptionist", "Receptionist: Welcome to the Glaseado Gym! Come back once you've seven Badges.", _look=CLERK_M,
          condition=["not:pd_tulip"]),
-    {"text": "Receptionist", "action": "EVENT", "_look": CLERK, "condition": ["pd_tulip", "not:pd_slope_signup"], "event": {
+    {"text": "Receptionist", "action": "EVENT", "_look": CLERK_M, "condition": ["pd_tulip", "not:pd_slope_signup"], "event": {
         "lines": ["Receptionist: Grusha's Gym Test is the Snow Slope Run.",
                   "Receptionist: Ride down the course to the goal in 90 seconds. It starts west of the Pokemon Center - talk to our staff there!"],
         "flag": "pd_slope_signup"}},
-    _say("Receptionist", "Receptionist: The Snow Slope Run starts west of the Pokemon Center. Good luck!", _look=CLERK,
+    _say("Receptionist", "Receptionist: The Snow Slope Run starts west of the Pokemon Center. Good luck!", _look=CLERK_M,
          condition=["pd_slope_signup", "not:pd_slope"]),
-    _say("Receptionist", "Receptionist: You passed the run! Grusha's waiting on the court up above the Gym.", _look=CLERK,
+    _say("Receptionist", "Receptionist: You passed the run! Grusha's waiting on the court up above the Gym.", _look=CLERK_M,
          condition=["pd_slope", "not:pd_grusha"]),
-    _say("Receptionist", "Receptionist: Congratulations on the Ice Badge - all eight!", _look=CLERK, condition=["pd_grusha"])])
+    _say("Receptionist", "Receptionist: Congratulations on the Ice Badge - all eight!", _look=CLERK_M, condition=["pd_grusha"])])
 _add(GL["rooms"]["gym"], *LOBBY_GUEST, [
     _say("Nemona", "Nemona: Your last Gym! No battle this time - I just want to watch you win it!", _look=NEMONA,
          condition=["pd_tulip", "not:pd_grusha"]),
