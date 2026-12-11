@@ -564,3 +564,27 @@ Still to verify:
 - Music: Medali's WEST_T06 plays Porto Marinada's track and Dalizapa plays North Province's (the file's). Cortondo still has no town zone. Poco Path's lighthouse and the League themes are unchecked.
 - Still not placed: the Masterpiece Teacup and the Berry / Love / Clover / Flower Sweets (no evolution for them in our data), the Stellar Tera Shard (no Stellar Tera Type), and the Gimmighoul Coins, Murkrow Bauble and Meditite Sweat (bucket C).
 - Iono's fans already battle as "Iono Fan". The "Passerby" seen was the map person's name.
+
+## Final pass, batch 2: old saves and the menu era (paldea-2, 12-10; triage A10, A12-A14, plus Jordan's GLASEADO_MOUNTAIN save)
+Fixed:
+- The 46 menu-era Paldea areas are gone from paldea_area_data, with their menus, exits and 29 unused wild pools. The four seas' pools were renamed to PALDEA_<DIR>_SEA_PERCENTAGES first, because the walked seas read them.
+- AREA_MOVED (paldea_area_data) maps each old key to the walked map that replaced it. game.load_game_data moves a save standing in one onto that map, at the map's usual arrival (the old spot is dropped). Each visited_<old> flag also sets visited_<new>. Any region can list its own AREA_MOVED.
+- Check paldea_old_saves (Checklist row 17): Jordan's frozen slot-3 save (dev/checks/old_saves/paldea) wakes on the walked Glaseado Mountain with its team and badges. The Academy, Cortondo, a sea and Area One land on their maps too.
+- Callers moved onto the walked keys:
+  - levels.GYM_ORDER: Cortondo's Gym is PALDEA_AREA_TWO;
+  - map_points and build_map_points;
+  - area_levels: 18 walked maps keep the old towns' levels, and Los Platos keeps Area One's (A12);
+  - dungeon_routes: the four menu dungeons are dropped;
+  - gym_tms: reads the Leaders' story events;
+  - moves_all: Levincia's Orbs are on its Delibird shelf;
+  - dungeon_johto: no Paldea entries.
+- build_dlc.py now stops after Galar, so it can't write the menu-era Paldea DLC back. build_black_fog.py drops Paldea's menu Dalizapa haunt.
+- The Journal's Path of Legends reward reads "Poke Balls from each Titan's den", and the herbs go to Arven (A10).
+- The Treasure Eatery has its own menu in meals.py: Grilled Rice Balls, Treasure Paella, Golden Croquettes and Lemon Fritters (A13).
+- The Academy's School Store has a clerk with Bulbapedia's shelf. Nemona's house has a housekeeper (A14).
+Still to verify:
+- Paldea's Black Fog has no haunt now. The walked Dalizapa, or another spot, is Jordan's pick.
+- Blueberry Academy and the Terarium (dlc_area_data) are still menu areas. The Terarium menu holds Snacksworth's legends, and the Central Plaza's travel option leads there. They move with F9/F11. Old saves there still load as menus.
+- The Treasure Eatery's dishes and Nemona's housekeeper are ours, and so is the painting line. Scarlet's house has no one inside to talk to.
+- The Paldea League and its roof have no area level (default 7). Their battles set their own levels.
+- The menu-era Loyalty Plaza is gone (it moves to Apple Hills). Part 38's "no menu Pecharunt" check now passes trivially.
