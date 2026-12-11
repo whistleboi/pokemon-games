@@ -13,7 +13,7 @@ Nothing here is loaded by the game. Rules for map work and which checks to run: 
   (learnsets, TMs, EV yields, followers, music, region maps...). Some are one-offs whose output was hand-edited
   since: read one before re-running it.
 - Old (menu) region builders: `build_orange.py`, `orange_*.py`, `build_orre.py`, `orre_shadows.py`,
-  `build_decolore.py`, `build_sinjoh.py`, `build_dlc.py`, `kalos_*.py`, `make_kalos_*`, `make_unova_buildings.py`.
+  `build_decolore.py` (stale, refuses to run), `build_sinjoh.py`, `build_dlc.py`, `kalos_*.py`, `make_kalos_*`, `make_unova_buildings.py`.
 - `data/`, `sources/`, `art/`: inputs the builders read. `rxdata.py`, `gba_maps.py`, `textjson.py`, `sublib.py`: helpers.
 - Not in git: `out/` (generated; `out/pokeapi_csv` and `out/swsh_maps` are builder inputs, keep them),
   `bulbapedia_cache/` (saved character pages).
