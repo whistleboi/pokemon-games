@@ -86,7 +86,7 @@ def save(img, name, shiny):
 
 def forms_by_id():
     out = {}
-    for path in glob.glob(os.path.join("assets", "*.json")):
+    for path in glob.glob(os.path.join("assets", "data", "*.json")):   # (assets/data/ since the 12-09 move)
         try:
             data = json.load(open(path, encoding="utf-8-sig"))
         except ValueError:
