@@ -453,6 +453,13 @@ def reward_words(t):
         mm = re.match(r"^(?:POKEMON_?)?(\d+)$", str(k))
         nm = F.mon_name(mm.group(1)) if mm else F.item_name(k)
         out.append(f"{nm} ×{v}" if isinstance(v, int) and v > 1 else nm)
+    cls = str(t.get("class") or "").upper()
+    keys = [str(k) for k in (t.get("reward_keys") or {})]
+    if cls in ("ELITE_FOUR", "CHAMPION"):   # (battle.py, every region: _calc_candy_reward 4 / 10 on a win; _tm_reward a TM unless their rewards hold one)
+        if "RARE_CANDY" not in keys:
+            out.append(f"Rare Candy ×{10 if cls == 'CHAMPION' else 4}")
+        if not any(re.match(r"^TM\d{3}$", k) for k in keys):
+            out.append("a TM")
     if t.get("badge"):
         b = t["badge"].replace("_", " ").title()
         out.insert(0, f"the {b}" if b.lower().endswith(("badge", "trophy")) else f"the {b} Badge")
