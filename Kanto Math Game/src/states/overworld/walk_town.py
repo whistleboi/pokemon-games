@@ -3625,7 +3625,7 @@ class WalkTownState(TownWalkUps, CityState):
         #  is the same - the goal, and the first door / pad still ahead - so no new search. Off it, or anything changed: search.)
         _big = max(getattr(self, "w", 0), getattr(self, "h", 0)) > self.BIG_MAP and not here and not tog and frm is None
         _flags = getattr(getattr(self.game, "story_manager", None), "story_flags", None) or {}
-        _mkey = (getattr(self, "area_key", None), frozenset(goals), len(_flags), sum(1 for v in _flags.values() if v))
+        _mkey = (getattr(self, "area_key", None), frozenset(goals), hash(tuple(sorted((k, repr(v)) for k, v in _flags.items())))) if _big else None   # (every flag and value: a counter going 1 -> 2, or one set while another clears, searches again)
         _memo = getattr(self, "_guide_memo", None) if _big else None
         if _memo and _memo[0] == _mkey:
             _i = _memo[1].get((here, tuple(self.player)))
