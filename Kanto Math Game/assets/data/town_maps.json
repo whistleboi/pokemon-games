@@ -2435033,7 +2435033,7 @@
        "flag": "xy_looker_malva",
        "battle": {
         "name": "Malva",
-        "class": "ELITE_FOUR",
+        "class": "POKEMON_TRAINER",
         "sprite": "malva.png",
         "team": [
          668
@@ -2438502,7 +2438502,7 @@
       "_look": "sheet:kx_essentia.png"
      },
      {
-      "text": "Butler",
+      "text": "Butler Chalmers",
       "action": "EVENT",
       "condition": [
        "xy_looker_7",
