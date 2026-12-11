@@ -40,6 +40,10 @@ DOUBLED = {"ariana": "ariana", "archer": "archer_hat", "archer_nohat": "archer",
            "blue": "blue", "petrel": "petrel"}
 SINGLE = {"blaine": "blaine", "sabrina": "sabrina", "lt_surge": "surge", "erika": "erika", "janine": "janine",
           "misty": "misty", "brock": "brock", "rocket_elite_m": "rocket_elite_m", "rocket_elite_f": "rocket_elite_f"}
+# Alola (Jordan 12-10): the same 2x pages, from sources/alola/RegentOfRaios -> characters/alola/g5_alola_<who>.png
+ALOLA = ["acerola", "mina", "ilima", "kahili", "wicke", "lusamine", "sightseer_f", "swimmer_f", "punk_girl", "punk_guy",
+         "rising_star_m", "rising_star_f", "veteran_m", "veteran_f"]
+ALOLA_DIEGOWT = ["hiker", "youngster", "police_officer"]   # (diegowt's, DeviantArt: sources/alola/diegowt, 12-10)
 ELITE = {"lance": "lance", "agatha": "agatha", "bruno": "bruno", "lorelei": "lorelei"}
 
 
@@ -174,6 +178,12 @@ def build():
             made["g5_kanto_%s.png" % who] = pack(cells(dehalo(snap(halve(sheet))), 34, 36))
     for name, sheet in made.items():
         sheet.save(os.path.join(OUT, name))
+    for who in ALOLA + ALOLA_DIEGOWT:
+        p = os.path.join(_sources(), "alola", "diegowt" if who in ALOLA_DIEGOWT else "RegentOfRaios", who + ".png")
+        if os.path.exists(p):
+            name = "g5_alola_%s.png" % who
+            made[name] = pack(cells(halve(Image.open(p).convert("RGBA")), 32, 32))
+            made[name].save(os.path.join(OUT_ALOLA, name))
     # (usum(): NOT used - that page is USUM's own overworlds, frames in no fixed order and soft colours; Alola's g5_rr_ sheets
     #  stay as they are until a clean page turns up, 12-10)
     return made
