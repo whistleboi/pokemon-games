@@ -1873,7 +1873,8 @@ SHALOUR = town(
         "house_far": room(176, {1: _say("Girl", "I left my luggage somewhere far away. I'll just have to go back for it someday..."),
                                 2: _say("Rising Star", "A Pokemon that's grown a lot since you met it - now that's something.")}, {}),
         "house_bell": room(177, {3: _gift("Madame", ["Oh my! Your Pokemon looks so happy. Take this Soothe Bell!"], "SOOTHE_BELL",
-                                          "xy_soothe_bell", ["A Pokemon holding a Soothe Bell grows friendly faster."]),
+                                          "xy_soothe_bell", ["A Pokemon holding a Soothe Bell grows friendly faster."],
+                                          _look="sheet:g5_kalos_madame.png"),   # (Jordan 12-10: Kalos's Madame, Gen 5)
                                  1: _say("Battle Girl", "Battles aren't the only thing. I'm the best at eating, for one!")}, {}),
         "house_dex": room(178, {0: _gift("Scientist", ["A Coastal Kalos Pokedex! Let me see... Splendid. Take this Eviolite!"],
                                          "EVIOLITE", "xy_eviolite", ["An Eviolite toughens a Pokemon that can still evolve."]),
@@ -4233,7 +4234,8 @@ COURIWAY_GATE = _door_tiles(room(39, {0: _say("Woman", "People who pass through 
                             39, 281, "<", "KALOS_ROUTE_19")
 COURIWAY = town(
     38, {7: _gift("Madame", ["I have two of the TM for U-turn. Here, I'll share one with you."], "TM060", "xy_tm_uturn",
-                  ["That man is always changing his mind... Well, one U-turn deserves another."]),
+                  ["That man is always changing his mind... Well, one U-turn deserves another."],
+                  _look="sheet:g5_kalos_madame.png"),   # (Jordan 12-10: Kalos's Madame, Gen 5)
          5: {"text": "Fresh Water seller", "action": "SHOP", "stock": ["FRESH_WATER"]},   # (Couriway's famous water, sold: 12-01)
          8: _say("Hex Maniac", "Abilities that stop Pokemon fleeing don't work on Ghost types! Tee hee hee!"),
          9: _say("Hex Maniac", "In Dendemille Town, you can make Pokemon remember moves they once knew..."),
