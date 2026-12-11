@@ -12,6 +12,7 @@ teachers' into their aces' first type - SKIPPED_TO_VERIFY).
 """
 import json
 import os
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GAME = os.path.normpath(os.path.join(HERE, "..", ".."))
@@ -49,7 +50,8 @@ GYMS = {"katy": ("mushi", "BUG", "katy.png"), "brassius": ("kusa", "GRASS", "bra
 # (national, the table's form) -> our own form id: Dendra's Paldean Tauros (Combat / Blaze / Aqua), Tyme's Midnight Lycanroc (as
 # Olivia's, alola_title_data). The table's other forms (Low Key Toxtricity, female Oinkologne, Sawsbuck, Three-Segment Dudunsparce) have no id of
 # their own here - they keep the species'. (12-09: the encyclopedia found the forms lost)
-FORM_IDS = {(128, 1): 2057, (128, 2): 2056, (128, 3): 2055, (745, 1): 7044}
+sys.path.insert(0, TOOLS)
+from form_ids import FORM_IDS  # noqa: E402  (F3b 12-10: every form our game has - Tauros, Lycanroc, regional forms...)
 
 
 def _team(t, tera):

@@ -397,7 +397,7 @@
    "sprite": "sd_officeworker",
    "sheet": "kx_man_1",
    "team": [
-    194
+    2058
    ],
    "levels": [
     8
@@ -678,7 +678,7 @@
    "sprite": "exdy_backpacker",
    "sheet": "kx_backpacker",
    "team": [
-    741,
+    7043,
     397,
     199
    ],
@@ -1514,7 +1514,7 @@
    "team": [
     185,
     215,
-    745
+    7007
    ],
    "levels": [
     23,
@@ -3086,7 +3086,7 @@
    "sheet": "kx_school_girl_t",
    "team": [
     951,
-    741
+    7042
    ],
    "levels": [
     24,
@@ -3443,7 +3443,7 @@
    "sprite": "exdy_schoolboy",
    "sheet": "kx_schoolboy",
    "team": [
-    128
+    2057
    ],
    "levels": [
     29
@@ -3911,7 +3911,7 @@
    "sprite": "hiker",
    "sheet": "kx_hiker",
    "team": [
-    194
+    2058
    ],
    "levels": [
     24
@@ -4275,7 +4275,7 @@
    "sprite": "b2_school_kid_m",
    "sheet": "kx_school_boy_t",
    "team": [
-    745,
+    7044,
     123
    ],
    "levels": [
@@ -5444,7 +5444,7 @@
    "sprite": "exdy_worker",
    "sheet": "hg_delivery",
    "team": [
-    128
+    2057
    ],
    "levels": [
     37
@@ -5596,7 +5596,7 @@
    "sprite": "exdy_schoolboy",
    "sheet": "kx_schoolboy",
    "team": [
-    128
+    2056
    ],
    "levels": [
     36
@@ -6145,7 +6145,7 @@
    "team": [
     571,
     429,
-    128
+    2055
    ],
    "levels": [
     36,
@@ -6882,7 +6882,7 @@
    "sheet": "kx_blackbelt",
    "team": [
     454,
-    128,
+    2057,
     475
    ],
    "levels": [

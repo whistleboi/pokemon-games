@@ -124,20 +124,7 @@
       "upgrades": {"flag": "pd_bb_up_polar_biome", "pools": {"POLAR_BIOME_PERCENTAGES": "POLAR_BIOME_UPGRADED_PERCENTAGES"}},
       "version_pools": {"SCARLET": {"POLAR_BIOME_PERCENTAGES": "POLAR_BIOME_SCARLET_PERCENTAGES", "POLAR_BIOME_UPGRADED_PERCENTAGES": "POLAR_BIOME_UPGRADED_SCARLET_PERCENTAGES"}, "VIOLET": {"POLAR_BIOME_PERCENTAGES": "POLAR_BIOME_VIOLET_PERCENTAGES", "POLAR_BIOME_UPGRADED_PERCENTAGES": "POLAR_BIOME_UPGRADED_VIOLET_PERCENTAGES"}},
       "min_rounds": 2,
-      "trainer_pool": [
-        {"name": "League Club Craig", "class": "PKMN_TRAINER", "sprite": "acetrainer_m.png", "team": [409, 411], "rewards": {"balls": 4}},
-        {"name": "League Club Winter", "class": "PKMN_TRAINER", "sprite": "acetrainer_f.png", "team": [87, 28], "rewards": {"balls": 4}},
-        {"name": "League Club Ray", "class": "PKMN_TRAINER", "sprite": "acetrainer_m.png", "team": [523, 462], "rewards": {"balls": 4}},
-        {"name": "League Club Eve", "class": "PKMN_TRAINER", "sprite": "acetrainer_m.png", "team": [578, 211], "rewards": {"balls": 4}},
-        {"name": "League Club Apinya", "class": "PKMN_TRAINER", "sprite": "acetrainer_f.png", "team": [774, 623, 774, 774], "rewards": {"balls": 5}},
-        {"name": "League Club Rebeccah", "class": "PKMN_TRAINER", "sprite": "acetrainer_m.png", "team": [578, 375], "rewards": {"balls": 4}},
-        {"name": "League Club Cecelia", "class": "LEAGUE_CLUB", "sprite": "school_kid_f.png", "team": [663, 630, 733], "rewards": {"balls": 2}, "levels": [75, 75, 75]},
-        {"name": "League Club Cindy", "class": "LEAGUE_CLUB", "sprite": "school_kid_f.png", "team": [884, 596, 230], "rewards": {"balls": 2}, "levels": [74, 75, 74]},
-        {"name": "League Club Rayford", "class": "LEAGUE_CLUB", "sprite": "school_kid_f.png", "team": [87], "rewards": {"balls": 2}, "levels": [75]},
-        {"name": "League Club Sam", "class": "LEAGUE_CLUB", "sprite": "school_kid_f.png", "team": [87, 171, 131], "rewards": {"balls": 2}, "levels": [75, 75, 76]},
-        {"name": "League Club Alex", "class": "LEAGUE_CLUB", "sprite": "school_kid_f.png", "team": [86, 740], "rewards": {"balls": 2}, "levels": [73, 73]},
-        {"name": "League Club Hank", "class": "LEAGUE_CLUB", "sprite": "school_kid_f.png", "team": [289, 235, 764, 242], "rewards": {"balls": 2}, "levels": [75, 75, 76, 76]}
-      ],
+      "trainer_pool": [],
       "route_menu": [
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
         {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
@@ -159,20 +146,7 @@
       "upgrades": {"flag": "pd_bb_up_canyon_biome", "pools": {"CANYON_BIOME_PERCENTAGES": "CANYON_BIOME_UPGRADED_PERCENTAGES"}},
       "version_pools": {"SCARLET": {"CANYON_BIOME_PERCENTAGES": "CANYON_BIOME_SCARLET_PERCENTAGES", "CANYON_BIOME_UPGRADED_PERCENTAGES": "CANYON_BIOME_UPGRADED_SCARLET_PERCENTAGES"}, "VIOLET": {"CANYON_BIOME_PERCENTAGES": "CANYON_BIOME_VIOLET_PERCENTAGES", "CANYON_BIOME_UPGRADED_PERCENTAGES": "CANYON_BIOME_UPGRADED_VIOLET_PERCENTAGES"}},
       "min_rounds": 2,
-      "trainer_pool": [
-        {"name": "League Club Ramona", "class": "PKMN_TRAINER", "sprite": "acetrainer_f.png", "team": [237, 106, 560], "rewards": {"balls": 5}},
-        {"name": "League Club Chun", "class": "PKMN_TRAINER", "sprite": "acetrainer_m.png", "team": [311, 312], "rewards": {"balls": 4}},
-        {"name": "League Club Seori", "class": "PKMN_TRAINER", "sprite": "acetrainer_f.png", "team": [237, 560, 740], "rewards": {"balls": 5}},
-        {"name": "League Club Wayne", "class": "PKMN_TRAINER", "sprite": "acetrainer_m.png", "team": [855, 576, 623], "rewards": {"balls": 5}},
-        {"name": "League Club Danyo", "class": "PKMN_TRAINER", "sprite": "acetrainer_f.png", "team": [774, 462, 479, 623], "rewards": {"balls": 5}},
-        {"name": "League Club Tsubasa", "class": "PKMN_TRAINER", "sprite": "acetrainer_m.png", "team": [227, 409, 123, 466], "rewards": {"balls": 5}},
-        {"name": "League Club Yama", "class": "LEAGUE_CLUB", "sprite": "school_kid_f.png", "team": [82, 411, 884], "rewards": {"balls": 2}, "levels": [74, 75, 74]},
-        {"name": "League Club Anne", "class": "LEAGUE_CLUB", "sprite": "school_kid_f.png", "team": [106, 107], "rewards": {"balls": 2}, "levels": [75, 75]},
-        {"name": "League Club Dana", "class": "LEAGUE_CLUB", "sprite": "school_kid_f.png", "team": [573, 547, 604, 612], "rewards": {"balls": 2}, "levels": [75, 75, 76, 76]},
-        {"name": "League Club Fiona", "class": "LEAGUE_CLUB", "sprite": "school_kid_f.png", "team": [854, 868], "rewards": {"balls": 2}, "levels": [75, 75]},
-        {"name": "League Club Harry", "class": "LEAGUE_CLUB", "sprite": "school_kid_f.png", "team": [611], "rewards": {"balls": 2}, "levels": [74]},
-        {"name": "League Club John", "class": "LEAGUE_CLUB", "sprite": "school_kid_f.png", "team": [678, 576, 579], "rewards": {"balls": 2}, "levels": [75, 75, 76]}
-      ],
+      "trainer_pool": [],
       "route_menu": [
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
         {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
@@ -194,20 +168,7 @@
       "upgrades": {"flag": "pd_bb_up_coastal_biome", "pools": {"COASTAL_BIOME_PERCENTAGES": "COASTAL_BIOME_UPGRADED_PERCENTAGES"}},
       "version_pools": {"SCARLET": {"COASTAL_BIOME_PERCENTAGES": "COASTAL_BIOME_SCARLET_PERCENTAGES", "COASTAL_BIOME_UPGRADED_PERCENTAGES": "COASTAL_BIOME_UPGRADED_SCARLET_PERCENTAGES"}, "VIOLET": {"COASTAL_BIOME_PERCENTAGES": "COASTAL_BIOME_VIOLET_PERCENTAGES", "COASTAL_BIOME_UPGRADED_PERCENTAGES": "COASTAL_BIOME_UPGRADED_VIOLET_PERCENTAGES"}},
       "min_rounds": 2,
-      "trainer_pool": [
-        {"name": "League Club Tony", "class": "PKMN_TRAINER", "sprite": "acetrainer_m.png", "team": [370, 25], "rewards": {"balls": 4}},
-        {"name": "League Club Peter", "class": "PKMN_TRAINER", "sprite": "acetrainer_f.png", "team": [49, 576], "rewards": {"balls": 4}},
-        {"name": "League Club Felicia", "class": "PKMN_TRAINER", "sprite": "acetrainer_m.png", "team": [855, 80], "rewards": {"balls": 4}},
-        {"name": "League Club Seth", "class": "PKMN_TRAINER", "sprite": "acetrainer_f.png", "team": [774, 774], "rewards": {"balls": 4}},
-        {"name": "League Club Vanessa", "class": "PKMN_TRAINER", "sprite": "acetrainer_m.png", "team": [573, 553], "rewards": {"balls": 4}},
-        {"name": "League Club Yun Hee", "class": "PKMN_TRAINER", "sprite": "acetrainer_m.png", "team": [324, 288], "rewards": {"balls": 4}},
-        {"name": "League Club Daria", "class": "LEAGUE_CLUB", "sprite": "school_kid_f.png", "team": [44, 44, 45], "rewards": {"balls": 2}, "levels": [74, 74, 74]},
-        {"name": "League Club Annie", "class": "LEAGUE_CLUB", "sprite": "school_kid_f.png", "team": [663, 733], "rewards": {"balls": 2}, "levels": [75, 75]},
-        {"name": "League Club Mikkel", "class": "LEAGUE_CLUB", "sprite": "school_kid_f.png", "team": [954, 330, 594, 324], "rewards": {"balls": 2}, "levels": [74, 75, 74, 74]},
-        {"name": "League Club Pietro", "class": "LEAGUE_CLUB", "sprite": "school_kid_f.png", "team": [336, 779], "rewards": {"balls": 2}, "levels": [75, 75]},
-        {"name": "League Club Ian", "class": "LEAGUE_CLUB", "sprite": "school_kid_f.png", "team": [171, 464, 604], "rewards": {"balls": 2}, "levels": [74, 74, 74]},
-        {"name": "League Club Lila", "class": "LEAGUE_CLUB", "sprite": "school_kid_f.png", "team": [740], "rewards": {"balls": 2}, "levels": [75]}
-      ],
+      "trainer_pool": [],
       "route_menu": [
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
         {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
@@ -228,20 +189,7 @@
       "upgrades": {"flag": "pd_bb_up_savanna_biome", "pools": {"SAVANNA_BIOME_PERCENTAGES": "SAVANNA_BIOME_UPGRADED_PERCENTAGES"}},
       "version_pools": {"SCARLET": {"SAVANNA_BIOME_PERCENTAGES": "SAVANNA_BIOME_SCARLET_PERCENTAGES", "SAVANNA_BIOME_UPGRADED_PERCENTAGES": "SAVANNA_BIOME_UPGRADED_SCARLET_PERCENTAGES"}, "VIOLET": {"SAVANNA_BIOME_PERCENTAGES": "SAVANNA_BIOME_VIOLET_PERCENTAGES", "SAVANNA_BIOME_UPGRADED_PERCENTAGES": "SAVANNA_BIOME_UPGRADED_VIOLET_PERCENTAGES"}},
       "min_rounds": 2,
-      "trainer_pool": [
-        {"name": "League Club Carmela", "class": "PKMN_TRAINER", "sprite": "acetrainer_m.png", "team": [668, 668], "rewards": {"balls": 4}},
-        {"name": "League Club Julienne", "class": "PKMN_TRAINER", "sprite": "acetrainer_f.png", "team": [323, 604], "rewards": {"balls": 4}},
-        {"name": "League Club Roux", "class": "PKMN_TRAINER", "sprite": "acetrainer_m.png", "team": [324, 182, 45, 126], "rewards": {"balls": 5}},
-        {"name": "League Club Imani", "class": "PKMN_TRAINER", "sprite": "acetrainer_m.png", "team": [103, 85], "rewards": {"balls": 4}},
-        {"name": "League Club Riley", "class": "PKMN_TRAINER", "sprite": "acetrainer_f.png", "team": [869, 954], "rewards": {"balls": 4}},
-        {"name": "League Club Sophie", "class": "PKMN_TRAINER", "sprite": "acetrainer_m.png", "team": [242, 981, 752, 954], "rewards": {"balls": 5}},
-        {"name": "League Club Michael", "class": "LEAGUE_CLUB", "sprite": "school_kid_f.png", "team": [410, 329], "rewards": {"balls": 2}, "levels": [75, 75]},
-        {"name": "League Club Tsukasa", "class": "LEAGUE_CLUB", "sprite": "school_kid_f.png", "team": [203, 235], "rewards": {"balls": 2}, "levels": [75, 75]},
-        {"name": "League Club Armin", "class": "LEAGUE_CLUB", "sprite": "school_kid_f.png", "team": [630, 329], "rewards": {"balls": 2}, "levels": [75, 75]},
-        {"name": "League Club Yuchen", "class": "LEAGUE_CLUB", "sprite": "school_kid_f.png", "team": [522, 479, 329], "rewards": {"balls": 2}, "levels": [73, 73, 73]},
-        {"name": "League Club Sarah", "class": "LEAGUE_CLUB", "sprite": "school_kid_f.png", "team": [551, 552, 553], "rewards": {"balls": 2}, "levels": [74, 74, 75]},
-        {"name": "League Club Chloe", "class": "LEAGUE_CLUB", "sprite": "school_kid_f.png", "team": [203, 126], "rewards": {"balls": 2}, "levels": [75, 75]}
-      ],
+      "trainer_pool": [],
       "route_menu": [
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
         {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
@@ -388,19 +336,6 @@
     }
   },
   "JOURNAL_MISSIONS": [
-    {
-      "id": "dlc_id",
-      "type": "SIDE",
-      "title": "The Indigo Disk",
-      "description": "Go on exchange to Blueberry Academy, beat the BB League, and join Briar's expedition for Terapagos.",
-      "condition": {
-        "flag": "KITAKAMI_boss_defeated",
-        "flag_not": "briar_expedition",
-        "required_region": "PALDEA"
-      },
-      "reward": "Terapagos",
-      "region": "PALDEA"
-    }
   ],
   "DLC_TERARIUM_PERCENTAGES": {
     "128": 8,
