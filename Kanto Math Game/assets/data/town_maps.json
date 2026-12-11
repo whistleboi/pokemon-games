@@ -271458,9 +271458,12 @@
      {
       "text": "Boutique clerk",
       "action": "EVENT",
+      "condition": "world:ribbon_syndicate:member",
       "event": {
+       "world": "ribbon_syndicate",
+       "shop": true,
        "lines": [
-        "Welcome! Only the finest people shop here."
+        "Clerk: Welcome. May I interest you in a Ribbon? Ours are specially imported - you'll find them nowhere else."
        ]
       }
      },
