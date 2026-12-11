@@ -93,6 +93,10 @@ def event(state, ev, lines, show):
         return _legend(state, ev, lines)
     if ev.get("rift"):
         return _rift(state, ev, show)
+    if ev.get("restaurant"):
+        return _restaurant_seat(state, ev["restaurant"], lines, show)
+    if ev.get("maison_multi"):
+        return _maison_multi(state)
     if ev.get("maison"):
         return _maison(state, ev)
     if ev.get("inverse"):
@@ -205,22 +209,93 @@ def _wild(state, ev, lines, show):
     return True
 
 
+# Lumiose's restaurants (12-11, Jordan: "Maison + restaurants"): as X, you pick the battle style when you're seated - Le Yeah
+# serves Triple and Rotation Battles, Le Wow and Sushi High Roller Double, Triple and Rotation (Le Nah only doubles: its
+# host still seats you straight away). The courses are town people's options in kalos.py (_restaurant), one per style.
+RESTAURANT_STYLES = {"double": ("Double Battle", 2), "triple": ("Triple Battle", 3), "rotation": ("Rotation Battle", 3)}
+
+
+def restaurant_style_flag(key, style):
+    return "xy_%s_%s" % (key, style)
+
+
+def _restaurant_seat(state, r, lines, show):
+    """{"world": "kalos_story", "restaurant": {"key", "fee", "styles", "seated", "clear"}}: the host's table - pick the
+    battle style, pay the fee, and the first course comes."""
+    from src.states.overworld.common import _say_then
+    from src.states.systems.pick_list import PickListState
+    game = state.game
+    story = game.story_manager
+    fee = int(r.get("fee") or 0)
+    rows = [(f"{RESTAURANT_STYLES[st][0]}s", st) for st in r.get("styles") or [] if st in RESTAURANT_STYLES]
+
+    def picked(style):
+        if style is None:
+            return show(["Do come again!"])
+        name, need = RESTAURANT_STYLES[style]
+        able = [p for p in story.player_team if p is not None and not getattr(p, "is_egg", False) and p.current_hp > 0]
+        if len(able) < need:
+            return show([f"A {name} takes at least {need} Pokemon ready to battle. Do come back with more!"])
+        if story.money < fee:
+            return show([f"I'm terribly sorry - a table is ${fee:,}."])
+        story.money -= fee
+        for c in r.get("clear") or []:
+            story.story_flags.pop(c, None)
+        story.story_flags[r["seated"]] = True
+        story.story_flags[restaurant_style_flag(r["key"], style)] = True
+        show([f"{name}s it is! Please, take your seat. Your first course will be right with you."])
+
+    _say_then(state, list(lines or []) or [f"Welcome! A table for you? That's ${fee:,}, and your Pokemon battle with every course."],
+              lambda: game.change_state(PickListState(game, state, "WHICH BATTLE STYLE?", rows, picked)))
+    return True
+
+
 def _maison(state, ev):
-    """{"world": "kalos_story", "maison": "kmaison" | "kmaison2"}: Kiloude's Battle Maison receptionist - the streak's next
-    battle (src/world/frontier.py's Kalos facilities), from a walked town (towns have no FRONTIER button): healed first, no
-    whiting out, BP for each win, the Chatelaine after the streak."""
+    """{"world": "kalos_story", "maison": "kmaison" | "kmaison2" | "kmaison3" | "kmaison4"}: Kiloude's Battle Maison receptionist
+    (singles, doubles, Dana's triples, Morgan's rotations) - the streak's next battle (src/world/frontier.py's Kalos facilities,
+    X's rules: 20 to the Chatelaine, then Super - 12-11), from a walked town (towns have no FRONTIER button): healed first,
+    no whiting out, BP for each win. Once the format's Chatelaine is beaten, the counter asks: Normal or Super."""
     from src.world import frontier
-    from src.states.overworld.common import _say_then, _start_event_battle
+    from src.states.overworld.common import _say_then
     game, fac = state.game, ev["maison"]
     able = [p for p in game.story_manager.player_team if p is not None and not getattr(p, "is_egg", False)]
     if fac in frontier.DOUBLES and len(able) < 2:
         return _say_then(state, ["Double battles take at least two Pokemon. Bring more, then come back."], lambda: None) or True
+    if (fac in frontier.TRIPLES or fac in frontier.ROTATIONS) and len(able) < 3:
+        return _say_then(state, [f"{frontier.battle_word(fac).capitalize()} Battles take at least three Pokemon. Bring more, then come back."],
+                         lambda: None) or True
+    _normal_or_super(state, fac, lambda f: _maison_go(state, f))
+    return True
+
+
+def _normal_or_super(state, fac, go):
+    """The counter's question once the format's Super challenge is open: Normal or Super (each its own streak)."""
+    from src.world import frontier
+    from src.states.systems.pick_list import PickListState
+    game = state.game
+    if not frontier.kmaison_super_open(game, fac):
+        return go(fac)
+    sup = frontier.KMAISON_SUPER[fac]
+    rows = [(f"Normal ({frontier.wins(game, fac)} in a row)", fac), (f"Super ({frontier.wins(game, sup)} in a row)", sup)]
+    game.change_state(PickListState(game, state, "NORMAL OR SUPER?", rows, lambda f: go(f) if f else None))
+
+
+def _maison_go(state, fac):
+    from src.world import frontier
+    from src.states.overworld.common import _say_then, _start_event_battle
+    game = state.game
     frontier.heal(game)
     info = frontier.next_trainer(game, fac)
     intro = _start_event_battle(game, game.story_manager.current_area_key, dict(info, _intro_lines=["..."]), None)
     battle = getattr(intro, "next_state", None) or intro
     battle.frontier = fac
-    try:   # (the streak's battles in X's Maison arena: battle_bg's KALOS index, "facility")
+    _maison_arena(game, battle)
+    _say_then(game.current_state, frontier.intro_lines(game, fac), lambda: game.change_state(intro))
+
+
+def _maison_arena(game, battle):
+    """The streak's battles in X's Maison arena (battle_bg's KALOS index, "facility")."""
+    try:
         import os as _os
         import pygame as _pg
         from src.world import battle_bg as _bbg
@@ -231,7 +306,153 @@ def _maison(state, ev):
             battle.background = _pg.transform.scale(_raw, (game.width, _U.get_full_dialogue_rect(game).top))
     except Exception:
         pass
-    _say_then(state, frontier.intro_lines(game, fac), lambda: game.change_state(intro))
+
+
+# The Maison's Multi Battles (12-11, Jordan): X's sets, from Bulbapedia's Battle Maison page (saved in sources/kalos).
+# Each set: (species, held item, moves). Your partners use the same two every time (X); the sisters bring two of their
+# team, picked at random - Evelyn with Dana or Morgan at the first streak's end (Normal teams), Nita with Dana or Morgan
+# after that (Super teams). Its streak is frontier.py's "kmaison_multi" (BP for each win, the sisters at its end).
+MAISON_MULTI = "kmaison_multi"
+MAISON_PARTNER = "xy_maison_partner"
+MAISON_PARTNERS = {
+    "Shauna": ("shauna.png", [(700, "LEFTOVERS", ["MISTY-TERRAIN", "TAIL-WHIP", "HELPING-HAND", "DAZZLING-GLEAM"]),
+                              (706, "LUM_BERRY", ["AQUA-TAIL", "BODY-SLAM", "EARTHQUAKE", "OUTRAGE"])]),
+    "Tierno": ("tierno.png", [(701, "SALAC_BERRY", ["ACROBATICS", "HIGH-JUMP-KICK", "FEATHER-DANCE", "TAUNT"]),
+                              (663, "SITRUS_BERRY", ["BRAVE-BIRD", "FLARE-BLITZ", "QUICK-ATTACK", "SWORDS-DANCE"])]),
+    "Trevor": ("trevor.png", [(697, "LEFTOVERS", ["CRUNCH", "CHARM", "SANDSTORM", "DRAGON-CLAW"]),
+                              (699, "EXPERT_BELT", ["GIGA-IMPACT", "EARTHQUAKE", "STONE-EDGE", "FROST-BREATH"])]),
+}
+MAISON_PAIRS = {"Shauna": "Sylveon, Goodra", "Tierno": "Hawlucha, Talonflame", "Trevor": "Tyrantrum, Aurorus"}
+CHATELAINES = {   # name: (sprite, Normal team, Super team)
+    "Nita": ("sd_nita.png", [], [
+        (641, "YACHE_BERRY", ["SUBSTITUTE", "DOUBLE-TEAM", "FOCUS-BLAST", "HURRICANE"]),
+        (642, "SITRUS_BERRY", ["WILD-CHARGE", "U-TURN", "CRUNCH", "SKY-DROP"]),
+        (645, "CHOICE_SCARF", ["EARTH-POWER", "EXTRASENSORY", "FOCUS-BLAST", "GRASS-KNOT"])]),
+    "Evelyn": ("sd_evelyn.png", [
+        (57, "SCOPE_LENS", ["CROSS-CHOP", "STONE-EDGE", "RETALIATE", "EARTHQUAKE"]),
+        (53, "LIFE_ORB", ["ROUND", "FAKE-OUT", "POWER-GEM", "DARK-PULSE"]),
+        (417, "SITRUS_BERRY", ["VOLT-SWITCH", "U-TURN", "SUPER-FANG", "LIGHT-SCREEN"]),
+        (457, "EXPERT_BELT", ["RAIN-DANCE", "SURF", "ICE-BEAM", "SILVER-WIND"])], []),
+    "Dana": ("sd_dana.png", [
+        (221, "PERSIM_BERRY", ["BLIZZARD", "THRASH", "EARTHQUAKE", "HAIL"]),
+        (691, "BRIGHT_POWDER", ["WATERFALL", "FACADE", "DOUBLE-TEAM", "POISON-TAIL"]),
+        (547, "SITRUS_BERRY", ["ENERGY-BALL", "MOONBLAST", "LEECH-SEED", "TAILWIND"]),
+        (82, "SHUCA_BERRY", ["THUNDERBOLT", "FLASH-CANNON", "SCREECH", "METAL-SOUND"]),
+        (203, "COLBUR_BERRY", ["PSYCHIC", "THUNDERBOLT", "ENERGY-BALL", "DAZZLING-GLEAM"]),
+        (219, "WHITE_HERB", ["OVERHEAT", "EARTH-POWER", "GYRO-BALL", "BODY-SLAM"])], [
+        (144, "CHARTI_BERRY", ["FROST-BREATH", "REFLECT", "STEEL-WING", "U-TURN"]),
+        (145, "PETAYA_BERRY", ["THUNDER", "LIGHT-SCREEN", "RAIN-DANCE", "DRILL-PECK"]),
+        (146, "WHITE_HERB", ["OVERHEAT", "AIR-SLASH", "TAILWIND", "WILL-O-WISP"]),
+        (377, "LUMINOUS_MOSS", ["ICE-PUNCH", "ROCK-SLIDE", "DRAIN-PUNCH", "EARTHQUAKE"]),
+        (378, "ZOOM_LENS", ["THUNDER", "BLIZZARD", "FOCUS-BLAST", "THUNDER-WAVE"]),
+        (379, "KINGS_ROCK", ["ROCK-POLISH", "EARTHQUAKE", "IRON-HEAD", "THUNDER-PUNCH"])]),
+    "Morgan": ("sd_morgan.png", [
+        (226, "WACAN_BERRY", ["AIR-SLASH", "SCALD", "WIDE-GUARD", "AQUA-RING"]),
+        (586, "SHELL_BELL", ["HORN-LEECH", "DOUBLE-EDGE", "MEGAHORN", "LEECH-SEED"]),
+        (317, "BLACK_SLUDGE", ["STOCKPILE", "TOXIC", "PROTECT", "EARTHQUAKE"]),
+        (707, "APICOT_BERRY", ["FLASH-CANNON", "RECYCLE", "DRAINING-KISS", "METAL-SOUND"])], [
+        (638, "MARANGA_BERRY", ["METAL-BURST", "SACRED-SWORD", "QUICK-ATTACK", "IRON-HEAD"]),
+        (639, "SITRUS_BERRY", ["SWORDS-DANCE", "SACRED-SWORD", "EARTHQUAKE", "ROCK-SLIDE"]),
+        (640, "COBA_BERRY", ["LEAF-BLADE", "STONE-EDGE", "SACRED-SWORD", "PROTECT"]),
+        (380, "LAX_INCENSE", ["CALM-MIND", "MIST-BALL", "DRAGON-PULSE", "RECOVER"])]),
+}
+
+
+def _sets_info(name, cls, sprite, sets):
+    return {"name": name, "class": cls, "sprite": sprite, "team": [p for p, _h, _m in sets],
+            "held": [h for _p, h, _m in sets], "movesets": {str(p): list(m) for p, _h, m in sets}}
+
+
+def maison_partner(game):
+    """Your Multi partner (picked at the counter): their trainer info, X's two Pokemon."""
+    who = (game.story_manager.story_flags or {}).get(MAISON_PARTNER)
+    if who not in MAISON_PARTNERS:
+        return None
+    sprite, sets = MAISON_PARTNERS[who]
+    return _sets_info(who, "PKMN_TRAINER", sprite, sets)
+
+
+def _chatelaine(who, super_team):
+    sprite, normal, sup = CHATELAINES[who]
+    info = _sets_info("Chatelaine " + who, "FRONTIER_BRAIN", sprite, random.sample(sup if super_team else normal, 2))
+    info.update({"is_boss_battle": True, "rewards": {"balls": 5}})
+    return info
+
+
+def maison_multi_next(game, fac=MAISON_MULTI):
+    """The Multi streak's next battle (fac: the Normal "kmaison_multi" or the Super "kmaison_multi_super"): two of X's Maison
+    Trainers, two Pokemon each (or two Chatelaines at the Chatelaine's battle), your partner beside you, all at Lv. 50."""
+    from src.world import frontier
+    if frontier.brain_next(game, fac):
+        gold = frontier.kmaison_super(fac)
+        first = _chatelaine("Nita" if gold else "Evelyn", gold)
+        second = _chatelaine(random.choice(["Dana", "Morgan"]), gold)
+    else:
+        first, second = frontier.kmaison_trainer(game, fac, 2), frontier.kmaison_trainer(game, fac, 2)
+        while second["name"] == first["name"]:
+            second = frontier.kmaison_trainer(game, fac, 2)
+    partner = maison_partner(game)
+    for t in (first, second, partner):
+        if t:
+            t["levels"] = [frontier.KMAISON_LEVEL] * len(t["team"])
+            t.pop("battle_options", None)
+    first["double"] = True
+    first["battle_options"] = {"double": True, "partner": partner, "second_trainer": second, "level_cap": frontier.KMAISON_LEVEL}
+    return first
+
+
+def maison_multi_intro(game, fac=MAISON_MULTI):
+    from src.world import frontier
+    w, g = frontier.wins(game, fac), frontier.goal(game, fac)
+    if frontier.brain_next(game, fac):
+        two = "Nita" if frontier.kmaison_super(fac) else "Evelyn"
+        return [f"{w} wins in a row! Two of the Chatelaines - {two} and one of her sisters - will battle you together!"]
+    if w == 0:
+        return [f"Welcome to the {'Super ' if frontier.kmaison_super(fac) else ''}Multi Battles! You and your partner take on two "
+                f"Trainers at once. Win {g} in a row and two of the Chatelaines will battle you together.",
+                "Every Pokemon battles at Lv. 50 at most. Your team will be healed before every battle."]
+    left = f" Battle {w + 1} of {g}." if g < 10 ** 9 else f" Battle {w + 1}."
+    return [f"Your streak: {w} win{'s' if w != 1 else ''}.{left} Your team has been healed. Good luck!"]
+
+
+def maison_multi_problem(game):
+    """Why your party can't enter the Multi Battles (lines), else None: two Pokemon each, as X."""
+    team = [p for p in game.story_manager.player_team if p is not None and not getattr(p, "is_egg", False)]
+    if len(team) != 2:
+        return [f"Multi Battles take exactly 2 Pokemon each. You have {len(team)} with you.",
+                "Leave the rest in a PC, then come back."]
+    return None
+
+
+def _maison_multi(state):
+    """{"world": "kalos_story", "maison_multi": true}: the Multi Battle receptionist - pick your partner, then the streak's
+    next battle (healed first, no whiting out, BP for each win, two Chatelaines at the streak's end)."""
+    from src.world import frontier
+    from src.states.overworld.common import _say_then, _start_event_battle
+    from src.states.systems.pick_list import PickListState
+    game = state.game
+    problem = maison_multi_problem(game)
+    if problem:
+        return _say_then(state, problem, lambda: None) or True
+
+    def partner(fac):
+        def go(who):
+            if not who:
+                return
+            game.story_manager.story_flags[MAISON_PARTNER] = who
+            frontier.heal(game)
+            info = maison_multi_next(game, fac)
+            intro = _start_event_battle(game, game.story_manager.current_area_key, dict(info, _intro_lines=["..."]), None)
+            battle = getattr(intro, "next_state", None) or intro
+            battle.frontier = fac
+            _maison_arena(game, battle)
+            _say_then(game.current_state, [f"{who} will battle beside you."] + maison_multi_intro(game, fac),
+                      lambda: game.change_state(intro))
+
+        rows = [(f"{who} ({MAISON_PAIRS[who]})", who) for who in MAISON_PARTNERS]
+        game.change_state(PickListState(game, state, "PICK YOUR PARTNER", rows, go))
+
+    _normal_or_super(state, MAISON_MULTI, partner)
     return True
 
 

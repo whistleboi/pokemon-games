@@ -37,6 +37,12 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
     def __new__(cls, *args, **kwargs):
         # A double battle (options {"double": True}) is its own class, so every caller that builds a trainer battle from
         # data gets one by the flag alone (Luana now; Twins and tag battles later).
+        if cls is TrainerBattleState and (kwargs.get("options") or {}).get("rotation"):   # (a wheel of three: Kalos's Maison)
+            from src.states.battle_rotation import RotationBattleState
+            return super().__new__(RotationBattleState)
+        if cls is TrainerBattleState and (kwargs.get("options") or {}).get("triple"):   # (three a side: Kalos's Maison, 12-11)
+            from src.states.battle_triple import TripleBattleState
+            return super().__new__(TripleBattleState)
         if cls is TrainerBattleState and (kwargs.get("options") or {}).get("double"):
             from src.states.battle_double import DoubleBattleState
             cls = DoubleBattleState
@@ -4308,7 +4314,8 @@ class TrainerIntroState(GameState):
             mons = [m for m in (ns.o_slots if side == "opponent" else ns.p_slots) if m is not None]
         else:
             mons = [ns.opponent_pokemon if side == "opponent" else ns.player_pokemon]
-        return " and ".join(m.display_name.upper() for m in mons)
+        names = [m.display_name.upper() for m in mons]
+        return ", ".join(names[:-1]) + " and " + names[-1] if len(names) > 2 else " and ".join(names)   # (three: a triple battle)
 
     def _start_foe_out(self):
         self.phase = "FOE_OUT"

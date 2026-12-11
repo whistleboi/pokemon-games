@@ -344,7 +344,7 @@ def intro_lines(game, fac):
         return [f"Welcome to the {name}! Win {g} {'double' if fac in DOUBLES else 'single'} battles in a row and {BRAINS[fac][0]} will battle you.",
                 "Your team will be healed before every battle. This way to the battle room!"]
     if w == 0 and fac in MAISONS:
-        return [f"Welcome to the Battle Maison! Win {g} {'double' if fac in DOUBLES else 'single'} battles in a row and the Chatelaine will battle you.",
+        return [f"Welcome to the Battle Maison! Win {g} {battle_word(fac)} battles in a row and the Chatelaine will battle you.",
                 "Your team will be healed before every battle. This way to the battle room!"]
     if w == 0:
         return [f"Welcome to the {name}! Win {g} battles in a row to face its Frontier Brain.",
@@ -446,17 +446,252 @@ NAMES.update({"kmaison": "Battle Maison", "kmaison2": "Battle Maison's doubles"}
 MAISONS.update({"kmaison", "kmaison2"})
 GEN4.update({"kmaison", "kmaison2"})   # (their trainers and Pokemon: Gen IV's Frontier sets)
 DOUBLES.update({"kmaison2"})   # (beside the Battle Tree's doubles)
+# The Maison's Multi Battles (12-11, Jordan: X's Multi first of the missing pieces): you and a partner (Shauna, Tierno or
+# Trevor, with X's pairs) against two Maison Trainers, two Pokemon each; at the streak's end Evelyn with Dana or Morgan (their
+# Normal teams), after that Nita with Dana or Morgan (their Super teams) - two of each sister's team, picked at random, as X.
+# Its battles are put together in src/world/kalos_story.py (maison_multi_next); here only its streak's names.
+BRAINS["kmaison_multi"] = ("the Chatelaine sisters", "sd_evelyn.png", [57, 53, 417, 457], [645, 641, 642], "Maison")
+NAMES["kmaison_multi"] = "Battle Maison's Multi Battles"
+MAISONS.add("kmaison_multi")
+GEN4.add("kmaison_multi")
+# The Maison's Triple Battles (Chatelaine Dana) and Rotation Battles (Chatelaine Morgan) (12-11, Jordan: "Triple and rotation";
+# the engines are src/states/battle_triple.py and battle_rotation.py). X's teams from Bulbapedia's Battle Maison page (saved
+# in sources/kalos): six a side in a Triple Battle, four in a Rotation Battle; the Chatelaine's Normal team at the first
+# streak's end, her Super team after that.
+BRAINS.update({"kmaison3": ("Chatelaine Dana", "sd_dana.png", [221, 691, 547, 82, 203, 219], [144, 145, 146, 377, 378, 379], "Maison"),
+               "kmaison4": ("Chatelaine Morgan", "sd_morgan.png", [226, 586, 317, 707], [638, 639, 640, 380], "Maison")})
+BRAIN_MOVES.update({
+    "kmaison3": ({"221": ["BLIZZARD", "THRASH", "EARTHQUAKE", "HAIL"], "691": ["WATERFALL", "FACADE", "DOUBLE-TEAM", "POISON-TAIL"],
+                  "547": ["ENERGY-BALL", "MOONBLAST", "LEECH-SEED", "TAILWIND"], "82": ["THUNDERBOLT", "FLASH-CANNON", "SCREECH", "METAL-SOUND"],
+                  "203": ["PSYCHIC", "THUNDERBOLT", "ENERGY-BALL", "DAZZLING-GLEAM"], "219": ["OVERHEAT", "EARTH-POWER", "GYRO-BALL", "BODY-SLAM"]},
+                 {"144": ["FROST-BREATH", "REFLECT", "STEEL-WING", "U-TURN"], "145": ["THUNDER", "LIGHT-SCREEN", "RAIN-DANCE", "DRILL-PECK"],
+                  "146": ["OVERHEAT", "AIR-SLASH", "TAILWIND", "WILL-O-WISP"], "377": ["ICE-PUNCH", "ROCK-SLIDE", "DRAIN-PUNCH", "EARTHQUAKE"],
+                  "378": ["THUNDER", "BLIZZARD", "FOCUS-BLAST", "THUNDER-WAVE"], "379": ["ROCK-POLISH", "EARTHQUAKE", "IRON-HEAD", "THUNDER-PUNCH"]}),
+    "kmaison4": ({"226": ["AIR-SLASH", "SCALD", "WIDE-GUARD", "AQUA-RING"], "586": ["HORN-LEECH", "DOUBLE-EDGE", "MEGAHORN", "LEECH-SEED"],
+                  "317": ["STOCKPILE", "TOXIC", "PROTECT", "EARTHQUAKE"], "707": ["FLASH-CANNON", "RECYCLE", "DRAINING-KISS", "METAL-SOUND"]},
+                 {"638": ["METAL-BURST", "SACRED-SWORD", "QUICK-ATTACK", "IRON-HEAD"], "639": ["SWORDS-DANCE", "SACRED-SWORD", "EARTHQUAKE", "ROCK-SLIDE"],
+                  "640": ["LEAF-BLADE", "STONE-EDGE", "SACRED-SWORD", "PROTECT"], "380": ["CALM-MIND", "MIST-BALL", "DRAGON-PULSE", "RECOVER"]})})
+BRAIN_HELD.update({"kmaison3": (["PERSIM_BERRY", "BRIGHT_POWDER", "SITRUS_BERRY", "SHUCA_BERRY", "COLBUR_BERRY", "WHITE_HERB"],
+                                ["CHARTI_BERRY", "PETAYA_BERRY", "WHITE_HERB", "LUMINOUS_MOSS", "ZOOM_LENS", "KINGS_ROCK"]),
+                   "kmaison4": (["WACAN_BERRY", "SHELL_BELL", "BLACK_SLUDGE", "APICOT_BERRY"],
+                                ["MARANGA_BERRY", "SITRUS_BERRY", "COBA_BERRY", "LAX_INCENSE"])})
+NAMES.update({"kmaison3": "Battle Maison's Triple Battles", "kmaison4": "Battle Maison's Rotation Battles"})
+MAISONS.update({"kmaison3", "kmaison4"})
+GEN4.update({"kmaison3", "kmaison4"})
+TRIPLES = {"kmaison3": 6}     # (facility: how many each side brings)
+ROTATIONS = {"kmaison4": 4}
 _next_trainer = next_trainer
 
 
 def next_trainer(game, fac):
-    """As above; the Maison's doubles are double battles, its Chatelaine's four too."""
+    """As above; the Maison's doubles are double battles, its Chatelaine's four too; its triples and rotations theirs."""
     info = _next_trainer(game, fac)
     if fac in DOUBLES:
         info["double"] = True
         if len(info.get("team") or []) < 2:
             info["team"] = _team(game, _groups(game, fac), 2, fac=fac)
+    for table, key in ((TRIPLES, "triple"), (ROTATIONS, "rotation")):
+        if fac in table:
+            info[key] = True
+            if not info.get("is_boss_battle"):
+                info["team"] = _team(game, _groups(game, fac), table[fac], fac=fac)
     return info
+
+
+def battle_word(fac):
+    """single / double / triple / rotation: the kind of battle a facility's streak is."""
+    return ("triple" if fac in TRIPLES else "rotation" if fac in ROTATIONS else "double" if fac in DOUBLES else "single")
+
+
+# ---------------------------------------------------------------- Kalos's Battle Maison: X's own rules (12-11, Jordan: "X's 20 / 50",
+# "X's trainers and sets", "X's Lv 50 rule"; Bulbapedia's Battle Maison page, saved in sources/kalos)
+# - Normal: the Chatelaine is the 20th battle, and the streak ends there; beating her the first time opens that format's
+#   Super challenge (its own facility, "<fac>_super": the receptionist asks Normal or Super). Super: the Chatelaine with her
+#   Super team on the 50th; the streak goes on after her (7 BP a win). Each kind keeps its own streak.
+# - Battle Points by the win's number, X's table: Normal 1 (1-10), 2 (11-19), 20 (the Chatelaine); Super 2 (1-10),
+#   3 (11-20), 4 (21-30), 5 (31-40), 6 (41-49), 50 (the Chatelaine), 7 (51 on).
+# - The trainers: X's own (kalos_maison.json, kanto_handoff/kalos_map_tools/xmaison.py): the Normal trainers and sets in the
+#   Normal challenges, the Super ones in Super; each brings Pokemon from their own pool, with X's moves, held items, natures
+#   and effort values; two the same species or item never. Which trainers turn up as the streak goes on is ours (X's
+#   tables for that aren't read): the list's order, weakest first, spread over the streak.
+# - Lv 50: every opponent Lv 50, yours above 50 battle at 50 ("level_cap": no Exp.).
+KMAISON_BASE = ("kmaison", "kmaison2", "kmaison3", "kmaison4", "kmaison_multi")
+KMAISON_SUPER = {f: f + "_super" for f in KMAISON_BASE}
+KMAISON_NORMAL_OF = {v: k for k, v in KMAISON_SUPER.items()}
+KMAISON = set(KMAISON_BASE) | set(KMAISON_NORMAL_OF)
+KMAISON_GOAL, KMAISON_SUPER_GOAL, KMAISON_LEVEL = 20, 50, 50
+_KWORD = {"kmaison": "Single", "kmaison2": "Double", "kmaison3": "Triple", "kmaison4": "Rotation", "kmaison_multi": "Multi"}
+for _f, _sf in KMAISON_SUPER.items():
+    BRAINS[_sf] = BRAINS[_f]
+    if _f in BRAIN_MOVES:
+        BRAIN_MOVES[_sf] = BRAIN_MOVES[_f]
+    if _f in BRAIN_HELD:
+        BRAIN_HELD[_sf] = BRAIN_HELD[_f]
+    NAMES[_sf] = "Battle Maison's Super %s Battles" % _KWORD[_f]
+    MAISONS.add(_sf)
+    GEN4.add(_sf)
+    for _tab in (DOUBLES, TRIPLES, ROTATIONS):
+        if _f in _tab:
+            _tab.add(_sf) if isinstance(_tab, set) else _tab.__setitem__(_sf, _tab[_f])
+NAMES.update({"kmaison": "Battle Maison's Single Battles", "kmaison2": "Battle Maison's Double Battles",
+              "kmaison3": "Battle Maison's Triple Battles", "kmaison4": "Battle Maison's Rotation Battles"})
+_KDATA = None
+
+
+def kmaison_data(game):
+    global _KDATA
+    if _KDATA is None:
+        with open(os.path.join(game.assets.assets_dir, "data", "kalos_maison.json"), encoding="utf-8") as f:
+            _KDATA = json.load(f)
+    return _KDATA
+
+
+def kmaison_super(fac):
+    return fac in KMAISON_NORMAL_OF
+
+
+def kmaison_super_open(game, fac):
+    """The Super challenge of this format is open: its Chatelaine beaten in the Normal one."""
+    return bool(_flags(game).get(f"frontier_{KMAISON_NORMAL_OF.get(fac, fac)}_silver"))
+
+
+def kmaison_bp(fac, n, brain):
+    """X's Battle Points for the n-th win in a row."""
+    if not kmaison_super(fac):
+        return 20 if brain else 1 if n <= 10 else 2
+    if brain:
+        return 50
+    return 2 if n <= 10 else 3 if n <= 20 else 4 if n <= 30 else 5 if n <= 40 else 6 if n <= 49 else 7
+
+
+def kmaison_trainer(game, fac, n):
+    """An X Maison Trainer (Normal or Super) for this point of the streak, with n Pokemon from their own pool."""
+    tier = "super" if kmaison_super(fac) else "normal"
+    d = kmaison_data(game)[tier]
+    me = str(getattr(game, "player_character", "") or "").lower()
+    trainers = [t for t in d["trainers"] if t.get("rival") != me and len({d["sets"][str(i)]["species"] for i in t["sets"]}) >= n]
+    w, g = wins(game, fac), (KMAISON_SUPER_GOAL if tier == "super" else KMAISON_GOAL)
+    at = min(len(trainers) - 1, len(trainers) * min(w, g - 1) // g)
+    span = max(4, len(trainers) // 6)
+    t = random.choice(trainers[max(0, at - span):at + span + 1])
+    pool = list(t["sets"])
+    random.shuffle(pool)
+    picked, species, items = [], set(), set()
+    for strict in (True, False):   # (no two the same species, nor the same held item - unless the pool runs short)
+        for i in pool:
+            s = d["sets"][str(i)]
+            if len(picked) >= n or s["species"] in species or (strict and s.get("item") and s["item"] in items) or i in picked:
+                continue
+            picked.append(i)
+            species.add(s["species"])
+            if s.get("item"):
+                items.add(s["item"])
+    sets = [d["sets"][str(i)] for i in picked]
+    return {"name": f"{t['class_name']} {t['name']}", "class": t["class"], "sprite": t["sprite"],
+            "team": [s["species"] for s in sets], "levels": [KMAISON_LEVEL] * len(sets),
+            "team_moves": [s["moves"] for s in sets], "held": [s.get("item") for s in sets],
+            "team_natures": [s.get("nature") for s in sets], "team_evs": [s.get("evs") or {} for s in sets],
+            "battle_options": {"level_cap": KMAISON_LEVEL}}
+
+
+_goal_before_kmaison = goal
+
+
+def goal(game, fac):
+    if fac in KMAISON:   # (Normal: 20; Super: 50, then the streak goes on with no Chatelaine)
+        if not kmaison_super(fac):
+            return KMAISON_GOAL
+        return KMAISON_SUPER_GOAL if wins(game, fac) < KMAISON_SUPER_GOAL else 10 ** 9
+    return _goal_before_kmaison(game, fac)
+
+
+_brain_next_before_kmaison = brain_next
+
+
+def brain_next(game, fac):
+    if fac in KMAISON:   # (X: the Chatelaine IS the 20th / 50th battle - after 19 / 49 wins)
+        return wins(game, fac) == goal(game, fac) - 1
+    return _brain_next_before_kmaison(game, fac)
+
+
+_next_trainer_before_kmaison = next_trainer
+
+
+def next_trainer(game, fac):
+    if fac not in KMAISON:
+        return _next_trainer_before_kmaison(game, fac)
+    n = 6 if fac in TRIPLES else 4 if fac in DOUBLES or fac in ROTATIONS else 2 if fac.startswith("kmaison_multi") else 3
+    if brain_next(game, fac):
+        info = _next_trainer_before_kmaison(game, fac)   # (the Chatelaine: her Normal team, or her Super one in Super)
+        sup = kmaison_super(fac)
+        title, _sp, silver, gold, _sym = BRAINS[fac]
+        info["team"] = list(gold if sup else silver)
+        if fac in BRAIN_MOVES:
+            info["movesets"] = dict(BRAIN_MOVES[fac][1 if sup else 0])
+        if fac in BRAIN_HELD:
+            info["held"] = list(BRAIN_HELD[fac][1 if sup else 0])
+        info["levels"] = [KMAISON_LEVEL] * len(info["team"])
+        info["battle_options"] = {"level_cap": KMAISON_LEVEL}
+    else:
+        info = kmaison_trainer(game, fac, n)
+    for table, key in ((DOUBLES, "double"), (TRIPLES, "triple"), (ROTATIONS, "rotation")):
+        if fac in table:
+            info[key] = True
+    return info
+
+
+_intro_before_kmaison = intro_lines
+
+
+def intro_lines(game, fac):
+    if fac not in KMAISON or brain_next(game, fac):
+        return _intro_before_kmaison(game, fac)
+    w, word = wins(game, fac), battle_word(fac)
+    if w == 0 and kmaison_super(fac):
+        return [f"Welcome to the Super {word.capitalize()} Battles! The Chatelaine waits at your 50th win in a row - and the streak "
+                "goes on after her.", "Every Pokemon battles at Lv. 50 at most. Your team will be healed before every battle."]
+    if w == 0:
+        return [f"Welcome to the Battle Maison! Win 20 {word} battles in a row and the Chatelaine will battle you.",
+                "Every Pokemon battles at Lv. 50 at most. Your team will be healed before every battle."]
+    g = goal(game, fac)
+    left = f" Battle {w + 1} of {g}." if g < 10 ** 9 else f" Battle {w + 1}."
+    return [f"Your streak: {w} win{'s' if w != 1 else ''}.{left} Your team has been healed. Good luck!"]
+
+
+_after_battle_before_kmaison = after_battle
+
+
+def after_battle(game, fac, won):
+    if fac not in KMAISON:
+        return _after_battle_before_kmaison(game, fac, won)
+    flags = _flags(game)
+    key = f"frontier_{fac}_wins"
+    flags[f"frontier_{fac}_{'won' if won else 'lost'}"] = int(flags.get(f"frontier_{fac}_{'won' if won else 'lost'}", 0) or 0) + 1
+    if not won:
+        w = wins(game, fac)
+        flags[key] = 0
+        heal(game)
+        return [f"Your streak ended at {w} win{'s' if w != 1 else ''}. Your team was healed. Try again any time!"]
+    from src.world import battle_points as _bp
+    brain = brain_next(game, fac)
+    n = wins(game, fac) + 1
+    flags[f"frontier_{fac}_best"] = max(int(flags.get(f"frontier_{fac}_best", 0) or 0), n)
+    got = _bp.add_bp(game.story_manager, kmaison_bp(fac, n, brain))
+    lines = []
+    if brain:
+        title = BRAINS[fac][0]
+        if kmaison_super(fac):
+            flags[f"frontier_{fac}_gold"] = True
+            lines.append(f"You beat {title} at her very best! Your name goes up on the Maison's wall of grand champions!")
+        else:
+            first = not flags.get(f"frontier_{fac}_silver")
+            flags[f"frontier_{fac}_silver"] = True
+            lines.append(f"You beat {title}! Your name goes up on the Maison's wall of champions!")
+            if first:
+                lines.append(f"The {NAMES[KMAISON_SUPER[fac]]} are open to you now! Ask for Super at the counter.")
+    flags[key] = 0 if brain and not kmaison_super(fac) else n   # (Normal ends at the Chatelaine; Super goes on)
+    lines.append(f"You earned {got} BP! You have {_bp.bp(game.story_manager)} BP.")
+    return lines
 
 
 # ---------------------------------------------------------------- Galar's Battle Tower (Wyndon, once Rose Tower; Galar batch 9)
