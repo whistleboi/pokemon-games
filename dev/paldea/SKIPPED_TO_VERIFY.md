@@ -588,3 +588,30 @@ Still to verify:
 - The Treasure Eatery's dishes and Nemona's housekeeper are ours, and so is the painting line. Scarlet's house has no one inside to talk to.
 - The Paldea League and its roof have no area level (default 7). Their battles set their own levels.
 - The menu-era Loyalty Plaza is gone (it moves to Apple Hills). Part 38's "no menu Pecharunt" check now passes trivially.
+
+## Final pass, batch 3: facts (paldea-2, 12-10; triage A23-A35)
+Sources: the saved pages in sources/paldea, Serebii (titanpokemon, starfallstreet, teraraidbattles, the PokeEarth area pages), and the file. Bulbapedia refuses fetches (403).
+Fixed:
+- A24: the six Titans fight with Serebii's moves in both rounds: Klawf, Bombirdier, Orthworm, Great Tusk / Iron Treads, Tatsugiri. Their levels already matched.
+- A26: Clavell has Serebii's three teams. Gyarados goes with Skeledirge, Houndoom with Quaquaval, and both with Meowscarada.
+- A27: Cassiopeia pays 10,000 and 20,000 LP for the fourth and fifth base (IGN: 5k/6k/7k/10k/20k by bases beaten). It was 8,000 and 9,000.
+- A29: the other Koraidon / Miraidon waits at the bottom of Area Zero (the Depths, off the lab's door) after The Way Home (pd_zero_koraidon). Before, it was in the lab's machine room from the League title. Lv 72 matches.
+- A30: Perrin counts Kitakami catches, not sightings (Bulbapedia: "after obtaining 150").
+- A31: 4-star raids start at 6 badges (Serebii), not 7.
+- A34:
+  - Inlet Grotto is Bulbapedia's Diglett 20 / Houndour 60 / Yungoos 60. It was Houndour and Pawmi.
+  - Dalizapa is Bulbapedia's fifteen cave Pokemon with their weights. Bagon was added. Sneasel, Arctibax, Lycanroc and Weavile are gone, and Glimmet is rare (it was 72).
+  - Gulpin: Violet-only, in Area Three and East One, through new version_pools.
+  - Golduck is on land and water in Area Six and Casseroya (weight 20). Whiscash is water-only in Area Six (10).
+Signed off against a source:
+- A23: Katy's Gym Trainers, Esmeralda (Kricketune 13) and Antonio (Venonat 13), are Bulbapedia's.
+- A28: the Underdepths balls hold TM171 Tera Blast and TM220 Meteor Beam (from the file). The Stellar guardians and levels are Serebii's: Glimmora 78, Noivern 78, Sandy Shocks / Iron Thorns 79, Garganacl 80.
+- A32: Izan the Courier (Revavroom Lv 39) is in Area Six on Bulbapedia's page and in the file.
+- A33: the Delibird and Chansey shelves are from the saved Bulbapedia pages. The Syrupy Apple stall's $500 matches Mossfell's page.
+- A35: AREA_TWO 10, AREA_THREE 12 and AREA_ONE_EAST 7 sit inside Serebii's ranges (5-27, 12-35, 3-8). Kitakami's before-ending levels match Serebii's fixed spawns: Mossfell 22, Fellhorn 30, Barrens 20, Wilds 34.
+Still to verify:
+- A24/A25: no source gives the Titans' second-round aura or Fezandipiti's boost. Serebii's summary says Fezandipiti gets "a Speed boost", amount unstated. Ours: Klawf Def/Atk +1, Bombirdier SpA/Spe +1, Orthworm Def/SpD +1, Great Tusk / Iron Treads / Dondozo Atk/Def +1, Fezandipiti Spe +1. Dondozo's moves are not on Serebii's page.
+- A29: the plateau's exact spot is ours (16 tiles out from the lab's door).
+- A31: the file's last row (3-6 stars 30/35/25/10) is kept. Serebii shows 30/40/30 plus one 6-star a day.
+- A34: Paldea's mainland pools have no Scarlet / Violet split, apart from Gulpin's two areas. Bulbapedia's pages mark each species' version. A full pass over every area's version, the biome-number names, the 0.0% rows and Poco Path's biome mix is still open.
+- A35: Kitakami's after-ending levels (Mossfell 62, Fellhorn 70, Barrens 60, Wilds 51) are still estimates. Serebii and the saved pages give no after-ending band for these four.

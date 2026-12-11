@@ -1,7 +1,7 @@
 """Paldea's Pokedexes beyond the Paldea one (REGION_START.PALDEA.kitakami_dex, dev/builders/paldea_dex.py).
 
-- "kitakami:<n>": at least n of the Kitakami Pokedex's 200 registered (seen or caught, as the Pokedex counts a
-  sighting). Scarlet's Perrin waits for 150 (Bulbapedia's Perrin page).
+- "kitakami:<n>": at least n of the Kitakami Pokedex's 200 caught. Scarlet's Perrin waits for 150 "obtained"
+  (Bulbapedia's Mossui Town page; F3 12-10 - sightings counted before).
 """
 
 
@@ -10,11 +10,10 @@ def kitakami_dex(story):
 
 
 def registered(story, dex):
-    """The species of dex you've seen or caught."""
+    """The species of dex you've caught (the Pokedex's registered entries)."""
     game = getattr(story, "game", None)
     data = getattr(getattr(game, "data", None), "data", None) or {}
-    have = {int(v) for v in data.get("seen_pokemon", []) or [] if str(v).isdigit()}
-    have |= {int(v.get("id", 0)) for v in (data.get("pokedex") or {}).values() if isinstance(v, dict)}
+    have = {int(v.get("id", 0)) for v in (data.get("pokedex") or {}).values() if isinstance(v, dict)}
     return [p for p in dex if p in have]
 
 
