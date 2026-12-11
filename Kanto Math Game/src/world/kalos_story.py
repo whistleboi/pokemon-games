@@ -93,6 +93,8 @@ def event(state, ev, lines, show):
         return _legend(state, ev, lines)
     if ev.get("rift"):
         return _rift(state, ev, show)
+    if ev.get("restaurant"):
+        return _restaurant_seat(state, ev["restaurant"], lines, show)
     if ev.get("maison_multi"):
         return _maison_multi(state)
     if ev.get("maison"):
@@ -207,8 +209,50 @@ def _wild(state, ev, lines, show):
     return True
 
 
+# Lumiose's restaurants (12-11, Jordan: "Maison + restaurants"): as X, you pick the battle style when you're seated - Le Yeah
+# serves Triple and Rotation Battles, Le Wow and Sushi High Roller Double, Triple and Rotation (Le Nah only doubles: its
+# host still seats you straight away). The courses are town people's options in kalos.py (_restaurant), one per style.
+RESTAURANT_STYLES = {"double": ("Double Battle", 2), "triple": ("Triple Battle", 3), "rotation": ("Rotation Battle", 3)}
+
+
+def restaurant_style_flag(key, style):
+    return "xy_%s_%s" % (key, style)
+
+
+def _restaurant_seat(state, r, lines, show):
+    """{"world": "kalos_story", "restaurant": {"key", "fee", "styles", "seated", "clear"}}: the host's table - pick the
+    battle style, pay the fee, and the first course comes."""
+    from src.states.overworld.common import _say_then
+    from src.states.systems.pick_list import PickListState
+    game = state.game
+    story = game.story_manager
+    fee = int(r.get("fee") or 0)
+    rows = [(f"{RESTAURANT_STYLES[st][0]}s", st) for st in r.get("styles") or [] if st in RESTAURANT_STYLES]
+
+    def picked(style):
+        if style is None:
+            return show(["Do come again!"])
+        name, need = RESTAURANT_STYLES[style]
+        able = [p for p in story.player_team if p is not None and not getattr(p, "is_egg", False) and p.current_hp > 0]
+        if len(able) < need:
+            return show([f"A {name} takes at least {need} Pokemon ready to battle. Do come back with more!"])
+        if story.money < fee:
+            return show([f"I'm terribly sorry - a table is ${fee:,}."])
+        story.money -= fee
+        for c in r.get("clear") or []:
+            story.story_flags.pop(c, None)
+        story.story_flags[r["seated"]] = True
+        story.story_flags[restaurant_style_flag(r["key"], style)] = True
+        show([f"{name}s it is! Please, take your seat. Your first course will be right with you."])
+
+    _say_then(state, list(lines or []) or [f"Welcome! A table for you? That's ${fee:,}, and your Pokemon battle with every course."],
+              lambda: game.change_state(PickListState(game, state, "WHICH BATTLE STYLE?", rows, picked)))
+    return True
+
+
 def _maison(state, ev):
-    """{"world": "kalos_story", "maison": "kmaison" | "kmaison2"}: Kiloude's Battle Maison receptionist - the streak's next
+    """{"world": "kalos_story", "maison": "kmaison" | "kmaison2" | "kmaison3" | "kmaison4"}: Kiloude's Battle Maison receptionist
+    (singles, doubles, Dana's triples, Morgan's rotations) - the streak's next
     battle (src/world/frontier.py's Kalos facilities), from a walked town (towns have no FRONTIER button): healed first, no
     whiting out, BP for each win, the Chatelaine after the streak."""
     from src.world import frontier
@@ -217,6 +261,9 @@ def _maison(state, ev):
     able = [p for p in game.story_manager.player_team if p is not None and not getattr(p, "is_egg", False)]
     if fac in frontier.DOUBLES and len(able) < 2:
         return _say_then(state, ["Double battles take at least two Pokemon. Bring more, then come back."], lambda: None) or True
+    if (fac in frontier.TRIPLES or fac in frontier.ROTATIONS) and len(able) < 3:
+        return _say_then(state, [f"{frontier.battle_word(fac).capitalize()} Battles take at least three Pokemon. Bring more, then come back."],
+                         lambda: None) or True
     frontier.heal(game)
     info = frontier.next_trainer(game, fac)
     intro = _start_event_battle(game, game.story_manager.current_area_key, dict(info, _intro_lines=["..."]), None)

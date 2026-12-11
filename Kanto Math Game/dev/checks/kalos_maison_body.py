@@ -1,7 +1,8 @@
 # Kalos's Battle Maison (Kiloude City, 11-30; Jordan: build it - questions/KALOS.md "Battle Maison"): X's own building (zones
 # 241 / 242) behind Kiloude's door, the singles and doubles receptionists running the Battle Frontier's streaks
 # (src/world/frontier.py "kmaison" / "kmaison2"), Chatelaines Nita and Evelyn with X's Standard then Super teams, Battle
-# Points for each win and X's Battle Shop (battle_points.py "xy_items" / "xy_tms"); its Multi Battles (12-11).
+# Points for each win and X's Battle Shop (battle_points.py "xy_items" / "xy_tms"); its Multi Battles (12-11); Dana's Triple
+# and Morgan's Rotation Battles, and Lumiose's restaurants serving X's styles (12-11).
 # Screenshots: dev/checks/out/kalos_maison_*.png. Glue after harness_head.py:
 #   bash dev/checks/run.sh kalos_maison
 import json
@@ -24,7 +25,7 @@ def shot(name):
 
 g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True; g.player_character = "calem"
 said = []
-BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState", "TagBattleState")
+BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState", "TagBattleState", "TripleBattleState", "RotationBattleState")
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 flags = story.story_flags
 story.starting_region = "KALOS"
@@ -173,5 +174,104 @@ settle(400)
 check(flags.get("frontier_kmaison_multi_gold") and frontier.wins(g, "kmaison_multi") == 0,
       "two Chatelaines beaten together: the Maison's grand champions")
 check("kmaison_multi" not in frontier.FRONTIER_SEVEN and not flags.get("hoenn_battle_frontier_cleared"), "still no Hoenn Symbol")
+
+print("7) Dana's Triple Battles and Morgan's Rotation Battles (12-11)")
+for fac, who, kind, size, normal, sup in (("kmaison3", "Receptionist: Triple", "TripleBattleState", 6, [221, 691, 547, 82, 203, 219],
+                                           [144, 145, 146, 377, 378, 379]),
+                                          ("kmaison4", "Receptionist: Rotation", "RotationBattleState", 4, [226, 586, 317, 707],
+                                           [638, 639, 640, 380])):
+    story.player_team = [mk(658), mk(6)]
+    st = town("KILOUDE_CITY", near("maison_hall", who), room="maison_hall")
+    talk(st, who)
+    settle(60)
+    check(type(g.current_state).__name__ not in BATTLES and frontier.wins(g, fac) == 0, f"{who}: two Pokemon aren't enough (three at least)")
+    story.player_team = [mk(658), mk(6), mk(149), mk(448)]
+    bp0 = bpm.bp(story)
+    st = town("KILOUDE_CITY", near("maison_hall", who), room="maison_hall")
+    shot("hall_" + fac)
+    talk(st, who)
+    settle(200)
+    cur = until(BATTLES, 1500)
+    inner = getattr(cur, "next_state", None) or cur
+    check(type(inner).__name__ == kind and len(inner.opponent_team) == size,
+          f"{who}: a {kind} against {size} ({type(inner).__name__}, {len(getattr(inner, 'opponent_team', []))})")
+    for _ in range(400):   # (into the battle for the picture)
+        if g.current_state is inner and getattr(inner, "phase", "") == "MENU":
+            break
+        b = g.current_state
+        if getattr(b, "dialogue_box", None) is not None and b.dialogue_box.visible and not b.dialogue_box.is_finished:
+            b.dialogue_box.advance()
+        b.update()
+    shot(fac)
+    win(cur)
+    settle(400)
+    check(frontier.wins(g, fac) == 1 and bpm.bp(story) - bp0 == 1, f"a win: the streak and a BP ({frontier.wins(g, fac)})")
+    flags[f"frontier_{fac}_wins"] = frontier.FIRST
+    info = frontier.next_trainer(g, fac)
+    check(info["name"] == frontier.BRAINS[fac][0] and info["team"] == normal and info.get(kind[:-11].lower()),
+          f"the streak's end: {info['name']}, X's Normal team ({info['team']})")
+    flags[f"frontier_{fac}_silver"] = True; flags[f"frontier_{fac}_wins"] = frontier.AGAIN
+    info = frontier.next_trainer(g, fac)
+    check(info["team"] == sup and len(info.get("held") or []) == size, f"after that: her Super team, held items ({info['team']})")
+
+print("8) Lumiose's restaurants: pick the battle style, as X (12-11)")
+from src.states.overworld import walk_town as _wt
+story.player_team = [mk(658), mk(6), mk(149)]
+story.money = 1000000
+LP = _tm["LUMIOSE_PLAZAS"]["rooms"]
+
+
+def host_spot(room, host):
+    m = LP[room]
+    ns = [(x, y) for y, r in enumerate(m["art"]) for x, c in enumerate(r) if c == "N"]
+    for (x, y), o in zip(ns, m["people"]):
+        if any(isinstance(c, dict) and c.get("text") == host for c in (o if isinstance(o, list) else [o])):
+            return next((a, b) for a, b in ((x, y + 1), (x - 1, y), (x + 1, y), (x, y - 1)) if m["art"][b][a] in ".")
+    return None
+
+
+for room, host, styles, fee in (("le_yeah", "Host", ["triple", "rotation"], 15000),
+                                ("le_wow", "Maitre d'", ["double", "triple", "rotation"], 100000),
+                                ("sushi", "Owner", ["double", "triple", "rotation"], 500000)):
+    m0 = story.money
+    st = town("LUMIOSE_PLAZAS", host_spot(room, host), room=room)
+    talk(st, host)
+    settle(60)
+    pick = g.current_state
+    check(type(pick).__name__ == "PickListState" and [v for _l, v in pick.choices] == styles,
+          f"{room}: the host asks which style ({[v for _l, v in getattr(pick, 'choices', [])]})")
+    if type(pick).__name__ != "PickListState":
+        continue
+    pick.pick(styles[-1 if room == "le_yeah" else 1])
+    settle(60)
+    check(story.money == m0 - fee and flags.get(f"xy_{room}_seated"), f"{room}: ${fee:,} paid, seated")
+    st = town("LUMIOSE_PLAZAS", host_spot(room, host), room=room)
+    talk(st, host)
+    settle(200)
+    cur = until(BATTLES, 1500)
+    inner = getattr(cur, "next_state", None) or cur
+    want = "RotationBattleState" if room == "le_yeah" else "TripleBattleState"
+    check(type(inner).__name__ == want and len(inner.opponent_team) == 3, f"{room}: the first course is a {want} against three ({type(inner).__name__})")
+    if room == "le_yeah":
+        shot("le_yeah_rotation")
+    if type(cur).__name__ in BATTLES:
+        win(cur)
+    settle(300)
+    check(flags.get(f"xy_{room}_c0"), f"{room}: course 1 served")
+    for c in (1, 2):
+        st = town("LUMIOSE_PLAZAS", host_spot(room, host), room=room)
+        talk(st, host)
+        settle(200)
+        cur = until(BATTLES, 1500)
+        if type(cur).__name__ in BATTLES:
+            win(cur)
+        settle(300)
+    inv0 = dict(story.inventory)
+    st = town("LUMIOSE_PLAZAS", host_spot(room, host), room=room)
+    talk(st, host)
+    settle(120)
+    got = {k: v - inv0.get(k, 0) for k, v in story.inventory.items() if v != inv0.get(k, 0)}
+    check(got and not flags.get(f"xy_{room}_seated") and not any(flags.get(f"xy_{room}_{x}") for x in styles),
+          f"{room}: the prize after three courses, and the table's cleared for next time ({got})")
 
 print(f"##### {len(fails)} failures")

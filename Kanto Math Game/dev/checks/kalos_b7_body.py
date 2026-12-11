@@ -184,10 +184,15 @@ st = town("LUMIOSE_NORTH_EAST", (18, 20), room="hotel")
 talk(st, "Hotel staff")
 check(type(g.current_state).__name__ == "PickListState" and len(g.current_state.choices) == 3, "Hotel Richissime: three part-time jobs a day")
 rest = [c for o in _tm["LUMIOSE_PLAZAS"]["rooms"]["le_yeah"]["people"] for c in _opts(o) if isinstance(c, dict) and c.get("text") == "Host"]
-check(any(c.get("event", {}).get("pay") == 15000 for c in rest) and sum(1 for c in rest if c.get("event", {}).get("battle", {}).get("double")) == 3
-      and any(c.get("event", {}).get("gift_item", {}).get("BIG_MUSHROOM") for c in rest), "Restaurant Le Yeah: $15,000, three Double Battle courses, Big Mushrooms")
+_seat = next((c["event"]["restaurant"] for c in rest if c.get("event", {}).get("restaurant")), {})
+check(_seat.get("fee") == 15000 and _seat.get("styles") == ["triple", "rotation"]
+      and sum(1 for c in rest if c.get("event", {}).get("battle", {}).get("triple")) == 3
+      and sum(1 for c in rest if c.get("event", {}).get("battle", {}).get("rotation")) == 3
+      and any(c.get("event", {}).get("gift_item", {}).get("BIG_MUSHROOM") for c in rest),
+      "Restaurant Le Yeah: $15,000, three Triple or Rotation Battle courses (12-11, as X), Big Mushrooms")
 wow = [c for o in _tm["LUMIOSE_PLAZAS"]["rooms"]["le_wow"]["people"] for c in _opts(o) if isinstance(c, dict)]
-check(all("beat_kalos_champion" in c.get("condition", []) for c in wow if c.get("event", {}).get("pay")), "Le Wow seats only Champions")
+check(all("beat_kalos_champion" in c.get("condition", []) for c in wow if c.get("event", {}).get("pay") or c.get("event", {}).get("restaurant"))
+      and any(c.get("event", {}).get("restaurant") for c in wow), "Le Wow seats only Champions")
 flags["xy_style"] = 0
 check(not ks.condition(story, "style:100"), "style starts at nothing...")
 ks.add_style(story, 150)
