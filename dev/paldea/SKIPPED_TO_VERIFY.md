@@ -671,3 +671,9 @@ Still to verify:
 - Links fewer on some land seams (shut cliff edges): Area Four -> Area One Road, Area Five -> Area One Road, Area Three -> East One. The maps are still reached by other seams; check each in the look pass (plan 2) for a canon path that is now shut.
 - The far-moved crystals above (West One North's 138 above all): place by hand if the new spot is off.
 - The Titans' nest fights start at the cliff's foot: look in the game that each starts where Arven stands.
+
+## Final pass, plan 2 group 1 fixes (12-11)
+- TM128 (itemball_rare_area02_6, Scarlet 2397,2014) lies 16 m north of every map's grid, on Mesagoza's north edge. It now stands on the Academy's nearest open tile (paldea_content BALL_ON). Check in the game that it reads as the same spot, or grow a map over the edge.
+- Grown strips (paldea_import GROW): Cabo Poco's beaches, Poco Path, Area Two's and Area Three's crater rim, Area Four's west strip, West One North, East One's rim. Walk each in the look pass and check it is ground Scarlet lets you walk, not a cliff top.
+- Gate heights spread in from the street (prebake_map): Mesagoza West/East, the Plaza doors, the Academy, Levincia. Look again when F13 adds the streaming scenes.
+- Cabo Poco's two bars (Nemona, her mum): their lines are ours, not Scarlet's text. Check them against the game's own lines.

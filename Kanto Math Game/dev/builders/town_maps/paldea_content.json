@@ -126,6 +126,33 @@
    }
   },
   {
+   "map": "AREA_FOUR",
+   "x": 605,
+   "y": 237,
+   "id": "area01_trainer_sch_infant_m",
+   "name": "Pere",
+   "class": "STUDENT",
+   "sprite": "exdy_preschooler_m",
+   "sheet": "kx_school_boy_t",
+   "team": [
+    298,
+    228
+   ],
+   "levels": [
+    4,
+    5
+   ],
+   "money": 8,
+   "face": "r",
+   "sight": 3,
+   "model": "chara/savm_vr/tr0660_sinfantm/tr0660_sinfantm.ccdatam",
+   "lines": {
+    "start": "I got two whole Pokemon! Am I cool or what?",
+    "lose": "Waaah! My two Pokemon!",
+    "after": "When you battle, the Pokemon at the top of your team gets sent out first! Every Pokemon Trainer's gotta know that!"
+   }
+  },
+  {
    "map": "AREA_ONE_NORTH",
    "x": 17,
    "y": 106,
@@ -148,6 +175,31 @@
     "start": "Got time to battle a fella like me on your way to school?",
     "lose": "Safe trip, then!",
     "after": "This road'll take you right to Mesagoza, where the school is! Don't get lost, now."
+   }
+  },
+  {
+   "map": "AREA_FOUR",
+   "x": 574,
+   "y": 217,
+   "id": "area01_trainer_mountain",
+   "name": "Lucia",
+   "class": "HIKER",
+   "sprite": "hiker",
+   "sheet": "kx_hiker",
+   "team": [
+    837
+   ],
+   "levels": [
+    7
+   ],
+   "money": 15,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0420_mountain/tr0420_mountain.ccdatam",
+   "lines": {
+    "start": "I'll tell you all you need to know about hiking! Rule one: Work those legs! Rule two: Work those legs!!!",
+    "lose": "You wanna know the third and fourth rules? There are none! It's all legs, kiddo!",
+    "after": "Climbing mountains means tackling some slopes! I'm sure even a kiddo like you can make it up a hill like the one leading into Mesagoza, if you try!"
    }
   },
   {
@@ -6956,6 +7008,17 @@
    "src": "itemball_area01_10"
   },
   {
+   "map": "AREA_FOUR",
+   "x": 577,
+   "y": 136,
+   "flag": "pd_area_four_139",
+   "item": "HEAL_BALL",
+   "num": 1,
+   "name": "Heal Ball",
+   "rare": false,
+   "src": "itemball_area01_100"
+  },
+  {
    "map": "AREA_ONE_ROAD",
    "x": 66,
    "y": 18,
@@ -7330,6 +7393,17 @@
    "src": "itemball_area01_131"
   },
   {
+   "map": "CABO_POCO",
+   "x": 85,
+   "y": 77,
+   "flag": "pd_cabo_poco_16",
+   "item": "RARE_CANDY",
+   "num": 1,
+   "name": "Rare Candy",
+   "rare": false,
+   "src": "itemball_area01_132"
+  },
+  {
    "map": "AREA_THREE",
    "x": 132,
    "y": 276,
@@ -7394,6 +7468,17 @@
    "name": "Poké Ball",
    "rare": false,
    "src": "itemball_area01_19"
+  },
+  {
+   "map": "CABO_POCO",
+   "x": 52,
+   "y": 52,
+   "flag": "pd_cabo_poco_17",
+   "item": "RARE_CANDY",
+   "num": 1,
+   "name": "Rare Candy",
+   "rare": false,
+   "src": "itemball_area01_2"
   },
   {
    "map": "INLET_GROTTO",
@@ -8177,6 +8262,17 @@
    "src": "itemball_area01_85"
   },
   {
+   "map": "AREA_FOUR",
+   "x": 611,
+   "y": 272,
+   "flag": "pd_area_four_140",
+   "item": "EXP_CANDY_XS",
+   "num": 1,
+   "name": "Exp. Candy XS",
+   "rare": false,
+   "src": "itemball_area01_86"
+  },
+  {
    "map": "AREA_ONE_ROAD",
    "x": 11,
    "y": 64,
@@ -8186,6 +8282,28 @@
    "name": "Potion",
    "rare": false,
    "src": "itemball_area01_87"
+  },
+  {
+   "map": "AREA_FOUR",
+   "x": 604,
+   "y": 241,
+   "flag": "pd_area_four_141",
+   "item": "ANTIDOTE",
+   "num": 1,
+   "name": "Antidote",
+   "rare": false,
+   "src": "itemball_area01_88"
+  },
+  {
+   "map": "AREA_FOUR",
+   "x": 586,
+   "y": 255,
+   "flag": "pd_area_four_142",
+   "item": "NET_BALL",
+   "num": 1,
+   "name": "Net Ball",
+   "rare": false,
+   "src": "itemball_area01_89"
   },
   {
    "map": "AREA_ONE_NORTH",
@@ -8199,6 +8317,17 @@
    "src": "itemball_area01_90"
   },
   {
+   "map": "AREA_FOUR",
+   "x": 593,
+   "y": 240,
+   "flag": "pd_area_four_143",
+   "item": "POKE_BALLS",
+   "num": 1,
+   "name": "Poké Ball",
+   "rare": false,
+   "src": "itemball_area01_91"
+  },
+  {
    "map": "AREA_ONE_ROAD",
    "x": 7,
    "y": 30,
@@ -8210,6 +8339,28 @@
    "src": "itemball_area01_92"
   },
   {
+   "map": "AREA_FOUR",
+   "x": 609,
+   "y": 222,
+   "flag": "pd_area_four_144",
+   "item": "POKE_BALLS",
+   "num": 1,
+   "name": "Poké Ball",
+   "rare": false,
+   "src": "itemball_area01_93"
+  },
+  {
+   "map": "AREA_FOUR",
+   "x": 588,
+   "y": 202,
+   "flag": "pd_area_four_145",
+   "item": "POTION",
+   "num": 1,
+   "name": "Potion",
+   "rare": false,
+   "src": "itemball_area01_94"
+  },
+  {
    "map": "AREA_ONE_NORTH",
    "x": 4,
    "y": 80,
@@ -8219,6 +8370,39 @@
    "name": "Poké Ball",
    "rare": false,
    "src": "itemball_area01_95"
+  },
+  {
+   "map": "AREA_FOUR",
+   "x": 585,
+   "y": 187,
+   "flag": "pd_area_four_146",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area01_96"
+  },
+  {
+   "map": "AREA_FOUR",
+   "x": 571,
+   "y": 185,
+   "flag": "pd_area_four_147",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area01_97"
+  },
+  {
+   "map": "AREA_FOUR",
+   "x": 545,
+   "y": 208,
+   "flag": "pd_area_four_148",
+   "item": "ETHER",
+   "num": 1,
+   "name": "Ether",
+   "rare": false,
+   "src": "itemball_area01_98"
   },
   {
    "map": "AREA_ONE_NORTH",
@@ -31926,6 +32110,28 @@
    "src": "itemball_rare_area01_23"
   },
   {
+   "map": "AREA_FOUR",
+   "x": 595,
+   "y": 257,
+   "flag": "pd_area_four_149",
+   "item": "TM041",
+   "num": 1,
+   "name": "TM041",
+   "rare": true,
+   "src": "itemball_rare_area01_24"
+  },
+  {
+   "map": "AREA_FOUR",
+   "x": 579,
+   "y": 97,
+   "flag": "pd_area_four_150",
+   "item": "TM087",
+   "num": 1,
+   "name": "TM087",
+   "rare": true,
+   "src": "itemball_rare_area01_26"
+  },
+  {
    "map": "AREA_THREE",
    "x": 61,
    "y": 407,
@@ -31957,6 +32163,17 @@
    "name": "TM032",
    "rare": true,
    "src": "itemball_rare_area01_29"
+  },
+  {
+   "map": "AREA_FOUR",
+   "x": 561,
+   "y": 192,
+   "flag": "pd_area_four_151",
+   "item": "TM032",
+   "num": 1,
+   "name": "TM032",
+   "rare": true,
+   "src": "itemball_rare_area01_3"
   },
   {
    "map": "INLET_GROTTO",
@@ -32111,6 +32328,17 @@
    "name": "TM019",
    "rare": true,
    "src": "itemball_rare_area02_5"
+  },
+  {
+   "map": "ACADEMY",
+   "x": 49,
+   "y": 0,
+   "flag": "pd_academy_3",
+   "item": "TM128",
+   "num": 1,
+   "name": "TM128",
+   "rare": true,
+   "src": "itemball_rare_area02_6"
   },
   {
    "map": "MESAGOZA_PLAZA",
@@ -35402,6 +35630,17 @@
    "src": "itemball_rare_area15_38"
   },
   {
+   "map": "EAST_ONE",
+   "x": 51,
+   "y": 343,
+   "flag": "pd_east_one_152",
+   "item": "TM076",
+   "num": 1,
+   "name": "TM076",
+   "rare": true,
+   "src": "itemball_rare_area15_39"
+  },
+  {
    "map": "LEVINCIA",
    "x": 116,
    "y": 53,
@@ -37738,6 +37977,13 @@
    "x": 63,
    "y": 134,
    "item": "ASPEAR_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "AREA_FOUR",
+   "x": 587,
+   "y": 197,
+   "item": "PERSIM_BERRY",
    "biome": "prairie"
   },
   {
@@ -57387,6 +57633,7 @@
   "hidden AREA_ONE_EAST 220,176: area 1 ocean has no draw table",
   "hidden AREA_THREE 51,306: area 1 riverside has no draw table",
   "hidden AREA_ONE_EAST 146,98: area 1 lake has no draw table",
+  "hidden AREA_FOUR 625,78: area 1 riverside has no draw table",
   "hidden AREA_THREE 111,182: area 1 riverside has no draw table",
   "hidden AREA_ONE_ROAD 2,61: area 1 town has no draw table",
   "hidden AREA_ONE_EAST 77,116: area 1 riverside has no draw table",
@@ -57399,10 +57646,12 @@
   "hidden AREA_ONE_EAST 95,131: area 1 riverside has no draw table",
   "hidden AREA_THREE 137,237: area 1 riverside has no draw table",
   "hidden AREA_ONE_EAST 123,172: area 1 ocean has no draw table",
+  "hidden AREA_FOUR 587,79: area 1 riverside has no draw table",
   "hidden AREA_ONE_EAST 88,184: area 1 ocean has no draw table",
   "hidden AREA_THREE 75,141: area 1 riverside has no draw table",
   "hidden AREA_THREE 104,188: area 1 riverside has no draw table",
   "hidden AREA_THREE 59,277: area 1 riverside has no draw table",
+  "hidden AREA_FOUR 572,210: area 1 lake has no draw table",
   "hidden AREA_ONE_EAST 193,116: area 1 lake has no draw table",
   "hidden AREA_THREE 56,269: area 1 riverside has no draw table",
   "hidden AREA_THREE 26,271: area 1 riverside has no draw table",
@@ -57416,9 +57665,13 @@
   "hidden AREA_ONE_EAST 154,189: area 1 ocean has no draw table",
   "hidden AREA_ONE_EAST 216,194: area 1 ocean has no draw table",
   "hidden AREA_ONE_ROAD 108,87: area 1 lake has no draw table",
+  "hidden CABO_POCO 127,80: area 1 ocean has no draw table",
   "hidden AREA_THREE 110,240: area 1 riverside has no draw table",
+  "hidden CABO_POCO 23,63: area 1 ocean has no draw table",
+  "hidden AREA_FOUR 610,86: area 1 riverside has no draw table",
   "hidden AREA_ONE_EAST 215,82: area 1 lake has no draw table",
   "hidden AREA_ONE_ROAD 83,87: area 1 town has no draw table",
+  "hidden CABO_POCO 83,73: area 1 ocean has no draw table",
   "hidden AREA_THREE 11,302: area 1 riverside has no draw table",
   "hidden AREA_ONE_NORTH 145,6: area 1 riverside has no draw table",
   "hidden AREA_ONE_NORTH 86,8: area 1 riverside has no draw table",
