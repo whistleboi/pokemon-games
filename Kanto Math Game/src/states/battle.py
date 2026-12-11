@@ -37,6 +37,9 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
     def __new__(cls, *args, **kwargs):
         # A double battle (options {"double": True}) is its own class, so every caller that builds a trainer battle from
         # data gets one by the flag alone (Luana now; Twins and tag battles later).
+        if cls is TrainerBattleState and (kwargs.get("options") or {}).get("rotation"):   # (a wheel of three: Kalos's Maison)
+            from src.states.battle_rotation import RotationBattleState
+            return super().__new__(RotationBattleState)
         if cls is TrainerBattleState and (kwargs.get("options") or {}).get("triple"):   # (three a side: Kalos's Maison, 12-11)
             from src.states.battle_triple import TripleBattleState
             return super().__new__(TripleBattleState)
