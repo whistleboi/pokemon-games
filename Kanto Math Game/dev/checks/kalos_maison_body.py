@@ -47,9 +47,12 @@ def near(room, text):
     return None
 
 
-def battle_once(room, who):
+def battle_once(room, who, choose=None):
     st = town("KILOUDE_CITY", near(room, who), room=room)
     talk(st, who)
+    settle(30)
+    if choose and type(g.current_state).__name__ == "PickListState":   # (Normal or Super, once the Super challenge is open)
+        g.current_state.pick(choose)
     settle(200)
     cur = until(BATTLES, 1500)
     inner = getattr(cur, "next_state", None) or cur
@@ -68,25 +71,67 @@ check(all("xy_ground/" in json.dumps(KC["rooms"][r].get("roofs") or {}) for r in
 st = town("KILOUDE_CITY", near("maison_hall", "Receptionist: singles"), room="maison_hall")
 shot("01_hall")
 
-print("2) singles: the streak, Battle Points, Chatelaine Nita")
+print("2) singles: X's trainers and sets at Lv 50, 20 to Chatelaine Nita, then Super (12-11)")
+KM = json.load(open("assets/data/kalos_maison.json", encoding="utf-8"))
+check(len(KM["normal"]["trainers"]) == 110 and len(KM["super"]["trainers"]) == 190 and len(KM["super"]["sets"]) == 864,
+      "X's own Maison Trainers: 110 Normal, 190 Super, 864 Super sets (Chatelaines and the rivals apart)")
+info = frontier.next_trainer(g, "kmaison")
+xs = {(t["class_name"] + " " + t["name"]): t for t in KM["normal"]["trainers"]}
+mine = xs.get(info["name"], {})
+pool = {KM["normal"]["sets"][str(i)]["species"] for i in mine.get("sets", [])}
+check(mine and set(info["team"]) <= pool and len(set(info["team"])) == 3 and info["levels"] == [50] * 3
+      and (info.get("battle_options") or {}).get("level_cap") == 50 and len(info["team_moves"]) == 3 and any(info["team_natures"]),
+      f"a Normal Trainer from X's list, three from their own pool, Lv 50, X's moves and natures ({info['name']} {info['team']})")
+story.player_team[1].level = 70
 bp0 = bpm.bp(story)
-for i in range(frontier.FIRST):
-    t, _d = battle_once("maison_hall", "Receptionist: singles")
-check(frontier.wins(g, "kmaison") == frontier.FIRST and bpm.bp(story) - bp0 == frontier.FIRST,
-      f"{frontier.FIRST} wins in a row, a BP each ({bpm.bp(story) - bp0} BP)")
+st = town("KILOUDE_CITY", near("maison_hall", "Receptionist: singles"), room="maison_hall")
+talk(st, "Receptionist: singles")
+settle(200)
+cur = until(BATTLES, 1500)
+inner = getattr(cur, "next_state", None) or cur
+check(all(l == 50 for _s, l in team_of(cur)) and story.player_team[1].level == 50, "in the battle: theirs Lv 50, your Lv 70 Charizard at 50")
+win(cur)
+settle(400)
+check(story.player_team[1].level == 70, "and back to Lv 70 after")
+for i in range(2):
+    battle_once("maison_hall", "Receptionist: singles")
+check(frontier.wins(g, "kmaison") == 3 and bpm.bp(story) - bp0 == 3, f"3 wins in a row, a BP each ({bpm.bp(story) - bp0} BP)")
+check([frontier.kmaison_bp("kmaison", n, False) for n in (1, 10, 11, 19)] == [1, 1, 2, 2]
+      and [frontier.kmaison_bp("kmaison_super", n, False) for n in (1, 11, 21, 31, 41, 49, 51, 200)] == [2, 3, 4, 5, 6, 6, 7, 7],
+      "X's BP table: Normal 1 / 2, Super 2 up to 7 a win")
+flags["frontier_kmaison_wins"] = 19
+bp0 = bpm.bp(story)
 t, _d = battle_once("maison_hall", "Receptionist: singles")
-check(sorted(s for s, _l in t) == sorted([40, 432, 326]) and flags.get("frontier_kmaison_silver"),
-      f"Chatelaine Nita: X's Wigglytuff, Purugly and Grumpig ({t})")
-check(bpm.bp(story) - bp0 == frontier.FIRST + bpm.BRAIN_BP, f"and {bpm.BRAIN_BP} BP for the Chatelaine ({bpm.bp(story) - bp0})")
-flags["frontier_kmaison_wins"] = frontier.AGAIN
-t, _d = battle_once("maison_hall", "Receptionist: singles")
-check(sorted(s for s, _l in t) == sorted([645, 641, 642]) and flags.get("frontier_kmaison_gold"),
-      f"after {frontier.AGAIN} more: her Super team, Landorus, Tornadus and Thundurus ({t})")
+check(sorted(s for s, _l in t) == sorted([40, 432, 326]) and flags.get("frontier_kmaison_silver") and all(l == 50 for _s, l in t),
+      f"the 20th: Chatelaine Nita, X's Wigglytuff, Purugly and Grumpig at Lv 50 ({t})")
+check(bpm.bp(story) - bp0 == 20 and frontier.wins(g, "kmaison") == 0, f"20 BP for her, and the Normal streak ends ({bpm.bp(story) - bp0})")
+st = town("KILOUDE_CITY", near("maison_hall", "Receptionist: singles"), room="maison_hall")
+talk(st, "Receptionist: singles")
+settle(30)
+pick = g.current_state
+check(type(pick).__name__ == "PickListState" and [v for _l, v in pick.choices] == ["kmaison", "kmaison_super"],
+      "now the counter asks: Normal or Super")
+pick.pick("kmaison_super")
+settle(200)
+cur = until(BATTLES, 1500)
+info = frontier.next_trainer(g, "kmaison_super")
+xs = {(t["class_name"] + " " + t["name"]) for t in KM["super"]["trainers"]}
+check(type(cur).__name__ in BATTLES and info["name"] in xs, f"Super: one of X's Super Trainers ({info['name']})")
+win(cur)
+settle(400)
+check(frontier.wins(g, "kmaison_super") == 1 and frontier.wins(g, "kmaison") == 0, "its own streak")
+flags["frontier_kmaison_super_wins"] = 49
+bp0 = bpm.bp(story)
+t, _d = battle_once("maison_hall", "Receptionist: singles", "kmaison_super")
+check(sorted(s for s, _l in t) == sorted([645, 641, 642]) and flags.get("frontier_kmaison_super_gold") and bpm.bp(story) - bp0 == 50,
+      f"the 50th: her Super team, Landorus, Tornadus and Thundurus; 50 BP ({t})")
+check(frontier.wins(g, "kmaison_super") == 50 and not frontier.brain_next(g, "kmaison_super")
+      and frontier.next_trainer(g, "kmaison_super")["name"] in xs, "and the Super streak goes on after her")
 
 print("3) doubles: Chatelaine Evelyn")
 t, d = battle_once("maison_hall", "Receptionist: doubles")
-check(d and len(t) >= 2 and frontier.wins(g, "kmaison2") == 1, f"a double battle, its first win ({t})")
-flags["frontier_kmaison2_wins"] = frontier.FIRST
+check(d and len(t) == 4 and frontier.wins(g, "kmaison2") == 1, f"a double battle, four of X's sets, its first win ({t})")
+flags["frontier_kmaison2_wins"] = 19
 t, d = battle_once("maison_hall", "Receptionist: doubles")
 check(d and sorted(s for s, _l in t) == sorted([57, 53, 417, 457]) and flags.get("frontier_kmaison2_silver"),
       f"Chatelaine Evelyn's double battle: Primeape, Persian, Pachirisu, Lumineon ({t})")
@@ -106,6 +151,9 @@ check(story.inventory.get("LIFE_ORB", 0) >= 1 and bpm.bp(story) == 12, f"a Life 
 print("5) X's Maison arena")
 st = town("KILOUDE_CITY", near("maison_hall", "Receptionist: singles"), room="maison_hall")
 talk(st, "Receptionist: singles")
+settle(30)
+if type(g.current_state).__name__ == "PickListState":
+    g.current_state.pick("kmaison")
 settle(200)
 cur = until(BATTLES, 1500)
 inner = getattr(cur, "next_state", None) or cur
