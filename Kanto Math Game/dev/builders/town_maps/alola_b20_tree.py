@@ -1,6 +1,6 @@
 # Alola batch 20, the Battle Tree's lobby (12-10, Jordan: "do all as one batch"; Bulbapedia's Battle Tree page): run at
 # the end of alola.py in its namespace, after alola_b19_battle.py (its _b19_free). The rules and the Tree's own Trainers
-# live in src/world/battle_tree.py (assets/alola_tree.json, from Ultra Moon); the shops in src/world/battle_points.py.
+# live in src/world/battle_tree.py (assets/data/alola_tree.json, from Ultra Moon); the shops in src/world/battle_points.py.
 
 _B20_MET = ["al_tree_met"]
 

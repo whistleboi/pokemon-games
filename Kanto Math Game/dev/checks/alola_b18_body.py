@@ -221,7 +221,7 @@ from src.world import battle_points as _bp20, alola_version as _av20
 from src.pokemon import items as _it20, breeding as _br20
 _td = _bt.tree_data(g)
 check(len(_td["sets"]) == 999 and _td["sets"][0][0] == 689 and len(_td["trainers"]) == 190 and len(_td["special"]) == 12
-      and _td["lillie"], "assets/alola_tree.json: Ultra Moon's 999 sets (set 0 Rada's Barbaracle), 190 Trainers, 12 special")
+      and _td["lillie"], "assets/data/alola_tree.json: Ultra Moon's 999 sets (set 0 Rada's Barbaracle), 190 Trainers, 12 special")
 story.player_team = [mk(724), mk(745), mk(784)]
 for _k in [k for k in story.story_flags if k.startswith("frontier_tree")]:
     story.story_flags.pop(_k, None)

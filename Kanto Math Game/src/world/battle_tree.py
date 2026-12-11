@@ -18,7 +18,7 @@ first two sets of the Tree's list), heads the partner list; and once a format's 
 course, its counter asks which course - normal or Super (frontier.py SUPER: their own streaks).
 
 Batch 20 (12-10, Jordan: "do all as one batch"; Bulbapedia's Battle Tree page):
-- the Tree's own Trainers and Pokemon sets, read from Ultra Moon (assets/alola_tree.json, dev/builders/import_alola_tree.py):
+- the Tree's own Trainers and Pokemon sets, read from Ultra Moon (assets/data/alola_tree.json, dev/builders/import_alola_tree.py):
   weakest first, a window moving up the list as the streak grows; no two of the same Pokemon or item on a team;
 - the Super courses' special Trainers (every SPECIAL_EVERY-th battle): Anabel, Colress, Cynthia, Grimsley, Kukui and Wally,
   with Dexio, Guzma and Mallow on the Moon side, Kiawe, Plumeria and Sina on the Sun side;
@@ -64,10 +64,10 @@ _DATA = None
 
 
 def tree_data(game):
-    """assets/alola_tree.json: the Tree's sets and Trainers (Ultra Moon's)."""
+    """assets/data/alola_tree.json: the Tree's sets and Trainers (Ultra Moon's)."""
     global _DATA
     if _DATA is None:
-        with open(os.path.join(game.assets.assets_dir, "alola_tree.json"), encoding="utf-8") as f:
+        with open(os.path.join(game.assets.assets_dir, "data", "alola_tree.json"), encoding="utf-8") as f:
             _DATA = json.load(f)
     return _DATA
 

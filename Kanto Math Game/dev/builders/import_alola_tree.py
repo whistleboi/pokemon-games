@@ -1,4 +1,4 @@
-"""The Battle Tree's own Trainers and Pokemon sets -> assets/alola_tree.json (Alola batch 20, 12-10).
+"""The Battle Tree's own Trainers and Pokemon sets -> assets/data/alola_tree.json (Alola batch 20, 12-10).
 
 Reads kanto_handoff/alola_rom_tools/content/um_tree.json (smtree.py, from Jordan's Ultra Moon file: 999 sets, 210
 Trainers) and writes what src/world/battle_tree.py draws from:
@@ -20,7 +20,7 @@ SRC = os.environ.get("UM_TREE") or os.path.join(os.path.dirname(os.path.dirname(
                                                   "content", "um_tree.json")
 if not os.path.exists(SRC):   # (a worktree: kanto_handoff sits beside the main checkout)
     SRC = os.path.join("C:/Users/Dad/Games/Python Games/pokemon-games/kanto_handoff/alola_rom_tools/content/um_tree.json")
-OUT = os.path.join(ROOT, "assets", "alola_tree.json")
+OUT = os.path.join(ROOT, "assets", "data", "alola_tree.json")
 
 ALOLAN = {19: 2001, 20: 2002, 26: 2003, 27: 2004, 28: 2005, 37: 2006, 38: 2007, 50: 2008, 51: 2009, 52: 2010, 53: 2011,
           74: 2012, 75: 2013, 76: 2014, 88: 2015, 89: 2016, 103: 2017, 105: 2018}
