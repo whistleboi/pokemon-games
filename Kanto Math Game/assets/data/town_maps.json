@@ -2438066,6 +2438066,7 @@
        "action": "EVENT",
        "condition": [
         "beat_kalos_champion",
+        "xy_home_champion",
         "not:xy_looker_1",
         "not:world:kalos_story:za_mode"
        ],
@@ -2441714,6 +2441715,7 @@
     "trigger": "enter",
     "condition": [
      "beat_kalos_champion",
+     "xy_home_champion",
      "not:xy_looker_0",
      "not:world:kalos_story:za_mode"
     ],
