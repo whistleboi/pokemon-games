@@ -18,7 +18,7 @@ import random
 
 import pygame
 
-from src.states.battle_triple import TripleBattleState, MY_FEET_X3, FOE_FEET3
+from src.states.battle_triple import TripleBattleState, MY_FEET_X3
 from src.pokemon import moves as movelib
 from src.pokemon.mechanics import TypeAdvantage
 from src.ui.panels import CommandButton
@@ -28,6 +28,7 @@ from src.utils import Utils
 ROTATE_COLOR = (60, 170, 160)
 # Where the wheel's three stand: the front one in the middle, the others either side and a little back.
 WHEEL_POS = (1, 0, 2)
+FOE_WHEEL = ((0.70, 0.40), (0.53, 0.34), (0.87, 0.31))   # (the foe's: front, then its two sides further back)
 SIDE_ALPHA = 150
 
 
@@ -182,7 +183,7 @@ class RotationBattleState(TripleBattleState):
             return img
         key = (id(mon), id(img), "side")
         if key not in self._sprite_cache:
-            dim = img.copy()
+            dim = img.convert_alpha() if pygame.display.get_surface() is not None else img.copy()   # (a picture without its own alpha fades too)
             dim.fill((255, 255, 255, SIDE_ALPHA), special_flags=pygame.BLEND_RGBA_MULT)
             self._sprite_cache[key] = dim
         return self._sprite_cache[key]
@@ -191,8 +192,8 @@ class RotationBattleState(TripleBattleState):
         pos = WHEEL_POS[max(0, min(2, k or 0))]
         w, h = self.game.width, self.game.height
         if side == "opponent":
-            fx, fy = FOE_FEET3[pos]
-            return w * fx, h * (fy - (0.03 if pos != 1 else 0))
+            fx, fy = FOE_WHEEL[max(0, min(2, k or 0))]
+            return w * fx, h * fy
         top = Utils.get_full_dialogue_rect(self.game).top
         return w * MY_FEET_X3[pos], top + (10 if pos == 1 else -18)
 
