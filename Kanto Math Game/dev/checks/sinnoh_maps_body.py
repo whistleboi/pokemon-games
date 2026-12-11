@@ -2373,5 +2373,14 @@ check(_lost_kept and _lvls == (50, 47, 50, 47) and _tbc.item_for(5 - 2) == "REAP
       f"the Encyclopedia's oddities: a lost legend battle leaves its flag unset ({_lost_kept}), legend levels {_lvls}, "
       "the Reaper Cloth reachable, Moonlit Islands from the sailor's son, the Ribbon clerk's shop, Flower Paradise to Route 224")
 
+# (12-10, the hub) the way to Hisui: the Space-Time Rift stands in Jubilife's plaza once you're Champion, and takes you to Prelude Beach
+_jub = _TMJ["JUBILIFE_CITY"]
+_rift = [p for p in _jub["people"] if isinstance(p, dict) and p.get("text") == "Space-Time Rift"]
+_npos = [(x, y) for y, r in enumerate(_jub["art"]) for x, c in enumerate(r) if c == "N"]
+check(len(_rift) == 1 and _rift[0]["event"].get("travel") == "PRELUDE_BEACH" and _rift[0].get("condition") == "beat_sinnoh_champion"
+      and len(_npos) == len(_jub["people"]) and _npos[_jub["people"].index(_rift[0])] == (24, 44)
+      and os.path.exists("assets/graphics/dungeon/effects/space_time_rift.png"),
+      "the Space-Time Rift to Hisui stands in Jubilife's plaza (24, 44) after the League, a trip to Prelude Beach")
+
 g.walk_towns = False
 print(f"##### {fails} failures")

@@ -7010,6 +7010,7 @@
     "SANDGEM_TOWN:Talk to Dawn": {"sheet": "pt_heroine.png"},
     "JUBILIFE_CITY:Repel Team Galactic": {"sheet": "pt_gingam.png"},
     "JUBILIFE_CITY:Talk to Looker": {"sheet": "pt_icpo.png"},
+    "JUBILIFE_CITY:Space-Time Rift": {"pic": "graphics/dungeon/effects/space_time_rift.png"},
     "ETERNA_CITY:Name Rater": {"sheet": "pt_oldman1.png"},
     "HEARTHOME_CITY:Lass Molly": {"sheet": "pt_girl1.png"},
     "HEARTHOME_CITY:Youngster Donny": {"sheet": "pt_boy2.png"},
