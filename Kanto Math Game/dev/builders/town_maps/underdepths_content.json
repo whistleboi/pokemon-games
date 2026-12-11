@@ -13,6 +13,17 @@
   },
   {
    "map": "UNDERDEPTHS_UPPER",
+   "x": 80,
+   "y": 132,
+   "flag": "pd_ud_upper_17",
+   "item": "GROUND_TERA_SHARD",
+   "num": 16,
+   "name": "Ground Tera Shard",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_11"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
    "x": 168,
    "y": 130,
    "flag": "pd_ud_upper_2",
@@ -35,6 +46,127 @@
   },
   {
    "map": "UNDERDEPTHS_UPPER",
+   "x": 193,
+   "y": 87,
+   "flag": "pd_ud_upper_18",
+   "item": "FAIRY_TERA_SHARD",
+   "num": 23,
+   "name": "Fairy Tera Shard",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_17"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 195,
+   "y": 172,
+   "flag": "pd_ud_upper_19",
+   "item": "DRAGON_TERA_SHARD",
+   "num": 26,
+   "name": "Dragon Tera Shard",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_18"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 197,
+   "y": 172,
+   "flag": "pd_ud_upper_20",
+   "item": "STEEL_TERA_SHARD",
+   "num": 31,
+   "name": "Steel Tera Shard",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_19"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 107,
+   "y": 209,
+   "flag": "pd_ud_upper_21",
+   "item": "FIRE_TERA_SHARD",
+   "num": 24,
+   "name": "Fire Tera Shard",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_2"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 198,
+   "y": 173,
+   "flag": "pd_ud_upper_22",
+   "item": "NORMAL_TERA_SHARD",
+   "num": 25,
+   "name": "Normal Tera Shard",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_20"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 197,
+   "y": 175,
+   "flag": "pd_ud_upper_23",
+   "item": "FIRE_TERA_SHARD",
+   "num": 22,
+   "name": "Fire Tera Shard",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_21"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 197,
+   "y": 176,
+   "flag": "pd_ud_upper_24",
+   "item": "WATER_TERA_SHARD",
+   "num": 18,
+   "name": "Water Tera Shard",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_22"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 197,
+   "y": 178,
+   "flag": "pd_ud_upper_25",
+   "item": "ELECTRIC_TERA_SHARD",
+   "num": 29,
+   "name": "Electric Tera Shard",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_23"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 197,
+   "y": 180,
+   "flag": "pd_ud_upper_26",
+   "item": "GRASS_TERA_SHARD",
+   "num": 17,
+   "name": "Grass Tera Shard",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_24"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 191,
+   "y": 172,
+   "flag": "pd_ud_upper_27",
+   "item": "ICE_TERA_SHARD",
+   "num": 28,
+   "name": "Ice Tera Shard",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_25"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 194,
+   "y": 176,
+   "flag": "pd_ud_upper_28",
+   "item": "FIGHTING_TERA_SHARD",
+   "num": 26,
+   "name": "Fighting Tera Shard",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_26"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
    "x": 195,
    "y": 181,
    "flag": "pd_ud_upper_4",
@@ -43,6 +175,138 @@
    "name": "Premier Ball",
    "rare": false,
    "src": "a_w23_d10_event_item_ball_27"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 190,
+   "y": 175,
+   "flag": "pd_ud_upper_29",
+   "item": "POISON_TERA_SHARD",
+   "num": 26,
+   "name": "Poison Tera Shard",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_28"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 177,
+   "y": 181,
+   "flag": "pd_ud_upper_30",
+   "item": "GROUND_TERA_SHARD",
+   "num": 23,
+   "name": "Ground Tera Shard",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_29"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 97,
+   "y": 202,
+   "flag": "pd_ud_upper_31",
+   "item": "FLYING_TERA_SHARD",
+   "num": 21,
+   "name": "Flying Tera Shard",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_3"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 181,
+   "y": 186,
+   "flag": "pd_ud_upper_32",
+   "item": "FLYING_TERA_SHARD",
+   "num": 19,
+   "name": "Flying Tera Shard",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_30"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 181,
+   "y": 190,
+   "flag": "pd_ud_upper_33",
+   "item": "PSYCHIC_TERA_SHARD",
+   "num": 17,
+   "name": "Psychic Tera Shard",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_31"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 185,
+   "y": 191,
+   "flag": "pd_ud_upper_34",
+   "item": "BUG_TERA_SHARD",
+   "num": 24,
+   "name": "Bug Tera Shard",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_32"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 186,
+   "y": 191,
+   "flag": "pd_ud_upper_35",
+   "item": "ROCK_TERA_SHARD",
+   "num": 17,
+   "name": "Rock Tera Shard",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_33"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 187,
+   "y": 187,
+   "flag": "pd_ud_upper_36",
+   "item": "GHOST_TERA_SHARD",
+   "num": 17,
+   "name": "Ghost Tera Shard",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_34"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 186,
+   "y": 183,
+   "flag": "pd_ud_upper_37",
+   "item": "DRAGON_TERA_SHARD",
+   "num": 19,
+   "name": "Dragon Tera Shard",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_35"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 190,
+   "y": 187,
+   "flag": "pd_ud_upper_38",
+   "item": "DARK_TERA_SHARD",
+   "num": 24,
+   "name": "Dark Tera Shard",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_36"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 190,
+   "y": 185,
+   "flag": "pd_ud_upper_39",
+   "item": "STEEL_TERA_SHARD",
+   "num": 17,
+   "name": "Steel Tera Shard",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_37"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 187,
+   "y": 177,
+   "flag": "pd_ud_upper_40",
+   "item": "FAIRY_TERA_SHARD",
+   "num": 22,
+   "name": "Fairy Tera Shard",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_38"
   },
   {
    "map": "UNDERDEPTHS_UPPER",
@@ -57,6 +321,17 @@
   },
   {
    "map": "UNDERDEPTHS_UPPER",
+   "x": 132,
+   "y": 195,
+   "flag": "pd_ud_upper_41",
+   "item": "ICE_TERA_SHARD",
+   "num": 15,
+   "name": "Ice Tera Shard",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_4"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
    "x": 99,
    "y": 151,
    "flag": "pd_ud_upper_6",
@@ -65,6 +340,39 @@
    "name": "Max Revive",
    "rare": false,
    "src": "a_w23_d10_event_item_ball_5"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 86,
+   "y": 168,
+   "flag": "pd_ud_upper_42",
+   "item": "GRASS_TERA_SHARD",
+   "num": 20,
+   "name": "Grass Tera Shard",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_6"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 25,
+   "y": 117,
+   "flag": "pd_ud_upper_43",
+   "item": "NORMAL_TERA_SHARD",
+   "num": 13,
+   "name": "Normal Tera Shard",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_8"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 23,
+   "y": 89,
+   "flag": "pd_ud_upper_44",
+   "item": "WATER_TERA_SHARD",
+   "num": 22,
+   "name": "Water Tera Shard",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_9"
   },
   {
    "map": "UNDERDEPTHS_UPPER",
@@ -178,6 +486,17 @@
   },
   {
    "map": "UNDERDEPTHS_LOWER",
+   "x": 66,
+   "y": 106,
+   "flag": "pd_ud_lower_5",
+   "item": "PSYCHIC_TERA_SHARD",
+   "num": 23,
+   "name": "Psychic Tera Shard",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_10"
+  },
+  {
+   "map": "UNDERDEPTHS_LOWER",
    "x": 157,
    "y": 113,
    "flag": "pd_ud_lower_1",
@@ -200,6 +519,17 @@
   },
   {
    "map": "UNDERDEPTHS_LOWER",
+   "x": 107,
+   "y": 85,
+   "flag": "pd_ud_lower_6",
+   "item": "GHOST_TERA_SHARD",
+   "num": 27,
+   "name": "Ghost Tera Shard",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_16"
+  },
+  {
+   "map": "UNDERDEPTHS_LOWER",
    "x": 158,
    "y": 113,
    "flag": "pd_ud_lower_3",
@@ -219,41 +549,21 @@
    "name": "Full Heal",
    "rare": false,
    "src": "a_w23_d10_event_item_ball_40"
+  },
+  {
+   "map": "UNDERDEPTHS_LOWER",
+   "x": 36,
+   "y": 133,
+   "flag": "pd_ud_lower_7",
+   "item": "DARK_TERA_SHARD",
+   "num": 17,
+   "name": "Dark Tera Shard",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_7"
   }
  ],
  "skipped": [
-  "ball UNDERDEPTHS_UPPER 139,245: Stellar Tera Shard (not in our game)",
-  "ball UNDERDEPTHS_UPPER 80,132: Ground Tera Shard (not in our game)",
-  "ball UNDERDEPTHS_UPPER 193,87: Fairy Tera Shard (not in our game)",
-  "ball UNDERDEPTHS_UPPER 195,172: Dragon Tera Shard (not in our game)",
-  "ball UNDERDEPTHS_UPPER 197,172: Steel Tera Shard (not in our game)",
-  "ball UNDERDEPTHS_UPPER 107,209: Fire Tera Shard (not in our game)",
-  "ball UNDERDEPTHS_UPPER 198,173: Normal Tera Shard (not in our game)",
-  "ball UNDERDEPTHS_UPPER 197,175: Fire Tera Shard (not in our game)",
-  "ball UNDERDEPTHS_UPPER 197,176: Water Tera Shard (not in our game)",
-  "ball UNDERDEPTHS_UPPER 197,178: Electric Tera Shard (not in our game)",
-  "ball UNDERDEPTHS_UPPER 197,180: Grass Tera Shard (not in our game)",
-  "ball UNDERDEPTHS_UPPER 191,172: Ice Tera Shard (not in our game)",
-  "ball UNDERDEPTHS_UPPER 194,176: Fighting Tera Shard (not in our game)",
-  "ball UNDERDEPTHS_UPPER 190,175: Poison Tera Shard (not in our game)",
-  "ball UNDERDEPTHS_UPPER 177,181: Ground Tera Shard (not in our game)",
-  "ball UNDERDEPTHS_UPPER 97,202: Flying Tera Shard (not in our game)",
-  "ball UNDERDEPTHS_UPPER 181,186: Flying Tera Shard (not in our game)",
-  "ball UNDERDEPTHS_UPPER 181,190: Psychic Tera Shard (not in our game)",
-  "ball UNDERDEPTHS_UPPER 185,191: Bug Tera Shard (not in our game)",
-  "ball UNDERDEPTHS_UPPER 186,191: Rock Tera Shard (not in our game)",
-  "ball UNDERDEPTHS_UPPER 187,187: Ghost Tera Shard (not in our game)",
-  "ball UNDERDEPTHS_UPPER 186,183: Dragon Tera Shard (not in our game)",
-  "ball UNDERDEPTHS_UPPER 190,187: Dark Tera Shard (not in our game)",
-  "ball UNDERDEPTHS_UPPER 190,185: Steel Tera Shard (not in our game)",
-  "ball UNDERDEPTHS_UPPER 187,177: Fairy Tera Shard (not in our game)",
-  "ball UNDERDEPTHS_UPPER 132,195: Ice Tera Shard (not in our game)",
-  "ball UNDERDEPTHS_UPPER 86,168: Grass Tera Shard (not in our game)",
-  "ball UNDERDEPTHS_UPPER 25,117: Normal Tera Shard (not in our game)",
-  "ball UNDERDEPTHS_UPPER 23,89: Water Tera Shard (not in our game)",
-  "ball UNDERDEPTHS_LOWER 66,106: Psychic Tera Shard (not in our game)",
-  "ball UNDERDEPTHS_LOWER 107,85: Ghost Tera Shard (not in our game)",
-  "ball UNDERDEPTHS_LOWER 36,133: Dark Tera Shard (not in our game)"
+  "ball UNDERDEPTHS_UPPER 139,245: Stellar Tera Shard (not in our game)"
  ],
  "fixed": [
   [

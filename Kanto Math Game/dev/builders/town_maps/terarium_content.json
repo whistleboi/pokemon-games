@@ -1660,163 +1660,17 @@
   }
  ],
  "skipped": [
-  "ball SAVANNA_BIOME 299,302: Bug Tera Shard (not in our game)",
-  "ball SAVANNA_BIOME 396,52: Psychic Tera Shard (not in our game)",
-  "ball SAVANNA_BIOME 343,74: Bug Tera Shard (not in our game)",
-  "ball SAVANNA_BIOME 220,102: Grass Tera Shard (not in our game)",
-  "ball SAVANNA_BIOME 252,133: Fairy Tera Shard (not in our game)",
-  "ball SAVANNA_BIOME 223,136: Dragon Tera Shard (not in our game)",
   "ball SAVANNA_BIOME 255,17: Berry Sweet (not in our game)",
-  "ball SAVANNA_BIOME 235,339: Ground Tera Shard (not in our game)",
-  "ball SAVANNA_BIOME 176,224: Flying Tera Shard (not in our game)",
-  "ball SAVANNA_BIOME 252,271: Ghost Tera Shard (not in our game)",
-  "ball SAVANNA_BIOME 139,275: Dark Tera Shard (not in our game)",
-  "ball SAVANNA_BIOME 124,282: Strawberry Sweet (not in our game)",
-  "ball SAVANNA_BIOME 104,315: Ghost Tera Shard (not in our game)",
-  "ball SAVANNA_BIOME 160,389: Steel Tera Shard (not in our game)",
   "ball SAVANNA_BIOME 137,365: Berry Sweet (not in our game)",
-  "ball SAVANNA_BIOME 71,402: Normal Tera Shard (not in our game)",
-  "ball SAVANNA_BIOME 12,412: Rock Tera Shard (not in our game)",
-  "ball SAVANNA_BIOME 276,309: Fighting Tera Shard (not in our game)",
-  "ball SAVANNA_BIOME 74,315: Fire Tera Shard (not in our game)",
-  "ball SAVANNA_BIOME 75,314: Fire Tera Shard (not in our game)",
-  "ball SAVANNA_BIOME 75,316: Fire Tera Shard (not in our game)",
-  "ball SAVANNA_BIOME 73,316: Fire Tera Shard (not in our game)",
-  "ball SAVANNA_BIOME 72,314: Fire Tera Shard (not in our game)",
-  "ball SAVANNA_BIOME 74,313: Fire Tera Shard (not in our game)",
-  "ball SAVANNA_BIOME 261,315: Poison Tera Shard (not in our game)",
   "ball SAVANNA_BIOME 57,302: Love Sweet (not in our game)",
-  "ball SAVANNA_BIOME 15,334: Dragon Tera Shard (not in our game)",
-  "ball SAVANNA_BIOME 23,259: Ice Tera Shard (not in our game)",
-  "ball SAVANNA_BIOME 121,217: Water Tera Shard (not in our game)",
-  "ball SAVANNA_BIOME 190,209: Fighting Tera Shard (not in our game)",
-  "ball SAVANNA_BIOME 225,200: Dark Tera Shard (not in our game)",
-  "ball SAVANNA_BIOME 20,123: Rock Tera Shard (not in our game)",
-  "ball SAVANNA_BIOME 74,82: Steel Tera Shard (not in our game)",
-  "ball SAVANNA_BIOME 77,64: Ice Tera Shard (not in our game)",
-  "ball SAVANNA_BIOME 70,46: Ground Tera Shard (not in our game)",
-  "ball SAVANNA_BIOME 27,72: Normal Tera Shard (not in our game)",
-  "ball SAVANNA_BIOME 34,185: Fire Tera Shard (not in our game)",
-  "ball SAVANNA_BIOME 203,17: Water Tera Shard (not in our game)",
-  "ball SAVANNA_BIOME 293,38: Psychic Tera Shard (not in our game)",
-  "ball SAVANNA_BIOME 353,44: Electric Tera Shard (not in our game)",
-  "ball TERARIUM_PLAZA 112,53: Ghost Tera Shard (not in our game)",
-  "ball COASTAL_BIOME 217,246: Dark Tera Shard (not in our game)",
-  "ball COASTAL_BIOME 258,234: Ice Tera Shard (not in our game)",
   "ball COASTAL_BIOME 266,208: Clover Sweet (not in our game)",
-  "ball COASTAL_BIOME 188,235: Flying Tera Shard (not in our game)",
-  "ball COASTAL_BIOME 162,232: Fire Tera Shard (not in our game)",
   "ball COASTAL_BIOME 206,215: Flower Sweet (not in our game)",
-  "ball COASTAL_BIOME 128,223: Water Tera Shard (not in our game)",
-  "ball COASTAL_BIOME 79,205: Rock Tera Shard (not in our game)",
-  "ball COASTAL_BIOME 65,154: Poison Tera Shard (not in our game)",
-  "ball COASTAL_BIOME 79,298: Dragon Tera Shard (not in our game)",
-  "ball COASTAL_BIOME 89,293: Normal Tera Shard (not in our game)",
-  "ball TERARIUM_PLAZA 83,22: Ground Tera Shard (not in our game)",
   "ball COASTAL_BIOME 161,333: Berry Sweet (not in our game)",
-  "ball COASTAL_BIOME 204,336: Flying Tera Shard (not in our game)",
-  "ball COASTAL_BIOME 92,403: Fire Tera Shard (not in our game)",
-  "ball COASTAL_BIOME 146,394: Bug Tera Shard (not in our game)",
-  "ball TERARIUM_PLAZA 99,16: Electric Tera Shard (not in our game)",
   "ball COASTAL_BIOME 42,409: Love Sweet (not in our game)",
-  "ball COASTAL_BIOME 218,387: Psychic Tera Shard (not in our game)",
-  "ball COASTAL_BIOME 213,409: Electric Tera Shard (not in our game)",
-  "ball COASTAL_BIOME 13,409: Grass Tera Shard (not in our game)",
-  "ball COASTAL_BIOME 277,315: Steel Tera Shard (not in our game)",
-  "ball TERARIUM_PLAZA 129,66: Rock Tera Shard (not in our game)",
-  "ball COASTAL_BIOME 161,497: Fairy Tera Shard (not in our game)",
-  "ball COASTAL_BIOME 216,490: Poison Tera Shard (not in our game)",
-  "ball COASTAL_BIOME 247,460: Water Tera Shard (not in our game)",
-  "ball COASTAL_BIOME 279,467: Dark Tera Shard (not in our game)",
   "ball COASTAL_BIOME 320,493: Berry Sweet (not in our game)",
-  "ball COASTAL_BIOME 371,433: Ice Tera Shard (not in our game)",
-  "ball COASTAL_BIOME 11,373: Fighting Tera Shard (not in our game)",
-  "ball COASTAL_BIOME 266,387: Normal Tera Shard (not in our game)",
-  "ball COASTAL_BIOME 273,409: Steel Tera Shard (not in our game)",
-  "ball COASTAL_BIOME 320,411: Ground Tera Shard (not in our game)",
-  "ball COASTAL_BIOME 325,393: Fairy Tera Shard (not in our game)",
-  "ball COASTAL_BIOME 291,368: Ghost Tera Shard (not in our game)",
-  "ball COASTAL_BIOME 358,337: Fighting Tera Shard (not in our game)",
-  "ball COASTAL_BIOME 323,323: Dragon Tera Shard (not in our game)",
-  "ball COASTAL_BIOME 354,300: Grass Tera Shard (not in our game)",
-  "ball COASTAL_BIOME 224,262: Bug Tera Shard (not in our game)",
-  "ball CANYON_BIOME 493,397: Dragon Tera Shard (not in our game)",
-  "ball CANYON_BIOME 84,34: Rock Tera Shard (not in our game)",
-  "ball CANYON_BIOME 225,302: Ice Tera Shard (not in our game)",
-  "ball CANYON_BIOME 78,65: Steel Tera Shard (not in our game)",
-  "ball CANYON_BIOME 109,158: Normal Tera Shard (not in our game)",
-  "ball CANYON_BIOME 127,135: Dark Tera Shard (not in our game)",
-  "ball CANYON_BIOME 264,329: Bug Tera Shard (not in our game)",
-  "ball CANYON_BIOME 328,348: Fighting Tera Shard (not in our game)",
-  "ball CANYON_BIOME 483,225: Ground Tera Shard (not in our game)",
-  "ball CANYON_BIOME 472,267: Ghost Tera Shard (not in our game)",
-  "ball CANYON_BIOME 463,415: Rock Tera Shard (not in our game)",
-  "ball CANYON_BIOME 424,287: Water Tera Shard (not in our game)",
-  "ball CANYON_BIOME 429,239: Flying Tera Shard (not in our game)",
-  "ball CANYON_BIOME 437,418: Poison Tera Shard (not in our game)",
-  "ball CANYON_BIOME 454,193: Fire Tera Shard (not in our game)",
-  "ball CANYON_BIOME 476,76: Dark Tera Shard (not in our game)",
-  "ball CANYON_BIOME 181,121: Normal Tera Shard (not in our game)",
-  "ball CANYON_BIOME 161,159: Bug Tera Shard (not in our game)",
-  "ball TERARIUM_PLAZA 63,105: Grass Tera Shard (not in our game)",
-  "ball CANYON_BIOME 430,2: Steel Tera Shard (not in our game)",
-  "ball CANYON_BIOME 412,51: Fighting Tera Shard (not in our game)",
-  "ball CANYON_BIOME 423,157: Electric Tera Shard (not in our game)",
-  "ball CANYON_BIOME 354,231: Dragon Tera Shard (not in our game)",
-  "ball CANYON_BIOME 334,240: Fire Tera Shard (not in our game)",
-  "ball CANYON_BIOME 496,380: Fairy Tera Shard (not in our game)",
-  "ball CANYON_BIOME 344,194: Psychic Tera Shard (not in our game)",
-  "ball CANYON_BIOME 465,375: Psychic Tera Shard (not in our game)",
-  "ball CANYON_BIOME 258,236: Ice Tera Shard (not in our game)",
-  "ball CANYON_BIOME 225,218: Grass Tera Shard (not in our game)",
-  "ball CANYON_BIOME 277,222: Fairy Tera Shard (not in our game)",
-  "ball CANYON_BIOME 290,133: Water Tera Shard (not in our game)",
-  "ball CANYON_BIOME 231,89: Ground Tera Shard (not in our game)",
-  "ball CANYON_BIOME 255,29: Electric Tera Shard (not in our game)",
-  "ball CANYON_BIOME 244,13: Ghost Tera Shard (not in our game)",
-  "ball CANYON_BIOME 257,9: Poison Tera Shard (not in our game)",
-  "ball CANYON_BIOME 253,69: Flying Tera Shard (not in our game)",
-  "ball TERARIUM_PLAZA 39,53: Steel Tera Shard (not in our game)",
-  "ball POLAR_BIOME 289,353: Bug Tera Shard (not in our game)",
-  "ball POLAR_BIOME 313,364: Dark Tera Shard (not in our game)",
-  "ball POLAR_BIOME 326,310: Ice Tera Shard (not in our game)",
   "ball POLAR_BIOME 354,318: Love Sweet (not in our game)",
-  "ball POLAR_BIOME 387,336: Normal Tera Shard (not in our game)",
-  "ball POLAR_BIOME 406,321: Ghost Tera Shard (not in our game)",
-  "ball POLAR_BIOME 377,320: Fighting Tera Shard (not in our game)",
-  "ball POLAR_BIOME 465,399: Grass Tera Shard (not in our game)",
-  "ball POLAR_BIOME 428,266: Dark Tera Shard (not in our game)",
-  "ball POLAR_BIOME 470,293: Water Tera Shard (not in our game)",
   "ball POLAR_BIOME 454,363: Berry Sweet (not in our game)",
-  "ball POLAR_BIOME 421,436: Fighting Tera Shard (not in our game)",
-  "ball TERARIUM_PLAZA 31,32: Poison Tera Shard (not in our game)",
-  "ball POLAR_BIOME 263,485: Rock Tera Shard (not in our game)",
-  "ball POLAR_BIOME 266,410: Steel Tera Shard (not in our game)",
-  "ball POLAR_BIOME 219,416: Fire Tera Shard (not in our game)",
-  "ball POLAR_BIOME 200,458: Flying Tera Shard (not in our game)",
-  "ball POLAR_BIOME 487,422: Water Tera Shard (not in our game)",
-  "ball POLAR_BIOME 131,406: Psychic Tera Shard (not in our game)",
-  "ball POLAR_BIOME 109,419: Electric Tera Shard (not in our game)",
-  "ball POLAR_BIOME 157,337: Grass Tera Shard (not in our game)",
-  "ball POLAR_BIOME 451,423: Ghost Tera Shard (not in our game)",
-  "ball POLAR_BIOME 195,227: Dragon Tera Shard (not in our game)",
-  "ball POLAR_BIOME 198,216: Strawberry Sweet (not in our game)",
-  "ball POLAR_BIOME 235,197: Normal Tera Shard (not in our game)",
-  "ball POLAR_BIOME 270,185: Ground Tera Shard (not in our game)",
-  "ball POLAR_BIOME 222,208: Rock Tera Shard (not in our game)",
-  "ball POLAR_BIOME 219,228: Fairy Tera Shard (not in our game)",
-  "ball POLAR_BIOME 200,278: Ice Tera Shard (not in our game)",
-  "ball POLAR_BIOME 175,268: Dragon Tera Shard (not in our game)",
-  "ball POLAR_BIOME 185,293: Poison Tera Shard (not in our game)",
-  "ball POLAR_BIOME 280,361: Fire Tera Shard (not in our game)",
-  "ball POLAR_BIOME 265,258: Bug Tera Shard (not in our game)",
-  "ball POLAR_BIOME 472,412: Flying Tera Shard (not in our game)",
-  "ball POLAR_BIOME 228,236: Ground Tera Shard (not in our game)",
-  "ball POLAR_BIOME 295,209: Fairy Tera Shard (not in our game)",
-  "ball POLAR_BIOME 299,222: Psychic Tera Shard (not in our game)",
   "ball POLAR_BIOME 353,121: Berry Sweet (not in our game)",
-  "ball POLAR_BIOME 465,93: Electric Tera Shard (not in our game)",
-  "ball TERARIUM_PLAZA 72,84: Gold Bottle Cap (not in our game)",
   "ball TERARIUM_PLAZA 68,77: Stellar Tera Shard (not in our game)",
   "hidden SAVANNA_BIOME 189,166: area 1 volcano - no table or no item we have",
   "hidden COASTAL_BIOME 186,407: area 2 swamp - no table or no item we have",
@@ -3041,6 +2895,17 @@
   },
   {
    "map": "SAVANNA_BIOME",
+   "x": 299,
+   "y": 302,
+   "flag": "pd_tr_savanna_biome_95",
+   "item": "BUG_TERA_SHARD",
+   "num": 8,
+   "name": "Bug Tera Shard",
+   "rare": false,
+   "src": "su2_area01_event_item_ball"
+  },
+  {
+   "map": "SAVANNA_BIOME",
    "x": 264,
    "y": 287,
    "flag": "pd_tr_savanna_biome_8",
@@ -3060,6 +2925,17 @@
    "name": "Ether",
    "rare": false,
    "src": "su2_area01_event_item_ball_10"
+  },
+  {
+   "map": "SAVANNA_BIOME",
+   "x": 396,
+   "y": 52,
+   "flag": "pd_tr_savanna_biome_96",
+   "item": "PSYCHIC_TERA_SHARD",
+   "num": 12,
+   "name": "Psychic Tera Shard",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_100"
   },
   {
    "map": "SAVANNA_BIOME",
@@ -3093,6 +2969,17 @@
    "name": "Super Potion",
    "rare": false,
    "src": "su2_area01_event_item_ball_103"
+  },
+  {
+   "map": "SAVANNA_BIOME",
+   "x": 343,
+   "y": 74,
+   "flag": "pd_tr_savanna_biome_97",
+   "item": "BUG_TERA_SHARD",
+   "num": 17,
+   "name": "Bug Tera Shard",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_104"
   },
   {
    "map": "SAVANNA_BIOME",
@@ -3140,6 +3027,17 @@
   },
   {
    "map": "SAVANNA_BIOME",
+   "x": 220,
+   "y": 102,
+   "flag": "pd_tr_savanna_biome_98",
+   "item": "GRASS_TERA_SHARD",
+   "num": 14,
+   "name": "Grass Tera Shard",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_109"
+  },
+  {
+   "map": "SAVANNA_BIOME",
    "x": 234,
    "y": 247,
    "flag": "pd_tr_savanna_biome_17",
@@ -3151,6 +3049,28 @@
   },
   {
    "map": "SAVANNA_BIOME",
+   "x": 252,
+   "y": 133,
+   "flag": "pd_tr_savanna_biome_99",
+   "item": "FAIRY_TERA_SHARD",
+   "num": 6,
+   "name": "Fairy Tera Shard",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_110"
+  },
+  {
+   "map": "SAVANNA_BIOME",
+   "x": 223,
+   "y": 136,
+   "flag": "pd_tr_savanna_biome_100",
+   "item": "DRAGON_TERA_SHARD",
+   "num": 15,
+   "name": "Dragon Tera Shard",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_111"
+  },
+  {
+   "map": "SAVANNA_BIOME",
    "x": 421,
    "y": 2,
    "flag": "pd_tr_savanna_biome_18",
@@ -3159,6 +3079,17 @@
    "name": "Elixir",
    "rare": false,
    "src": "su2_area01_event_item_ball_113"
+  },
+  {
+   "map": "SAVANNA_BIOME",
+   "x": 235,
+   "y": 339,
+   "flag": "pd_tr_savanna_biome_101",
+   "item": "GROUND_TERA_SHARD",
+   "num": 12,
+   "name": "Ground Tera Shard",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_12"
   },
   {
    "map": "SAVANNA_BIOME",
@@ -3206,6 +3137,17 @@
   },
   {
    "map": "SAVANNA_BIOME",
+   "x": 176,
+   "y": 224,
+   "flag": "pd_tr_savanna_biome_102",
+   "item": "FLYING_TERA_SHARD",
+   "num": 15,
+   "name": "Flying Tera Shard",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_17"
+  },
+  {
+   "map": "SAVANNA_BIOME",
    "x": 149,
    "y": 224,
    "flag": "pd_tr_savanna_biome_23",
@@ -3228,6 +3170,17 @@
   },
   {
    "map": "SAVANNA_BIOME",
+   "x": 252,
+   "y": 271,
+   "flag": "pd_tr_savanna_biome_103",
+   "item": "GHOST_TERA_SHARD",
+   "num": 19,
+   "name": "Ghost Tera Shard",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_2"
+  },
+  {
+   "map": "SAVANNA_BIOME",
    "x": 131,
    "y": 261,
    "flag": "pd_tr_savanna_biome_25",
@@ -3236,6 +3189,28 @@
    "name": "Exp. Candy M",
    "rare": false,
    "src": "su2_area01_event_item_ball_20"
+  },
+  {
+   "map": "SAVANNA_BIOME",
+   "x": 139,
+   "y": 275,
+   "flag": "pd_tr_savanna_biome_104",
+   "item": "DARK_TERA_SHARD",
+   "num": 16,
+   "name": "Dark Tera Shard",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_21"
+  },
+  {
+   "map": "SAVANNA_BIOME",
+   "x": 124,
+   "y": 282,
+   "flag": "pd_tr_savanna_biome_105",
+   "item": "STRAWBERRY_SWEET",
+   "num": 1,
+   "name": "Strawberry Sweet",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_22"
   },
   {
    "map": "SAVANNA_BIOME",
@@ -3261,6 +3236,17 @@
   },
   {
    "map": "SAVANNA_BIOME",
+   "x": 104,
+   "y": 315,
+   "flag": "pd_tr_savanna_biome_106",
+   "item": "GHOST_TERA_SHARD",
+   "num": 6,
+   "name": "Ghost Tera Shard",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_25"
+  },
+  {
+   "map": "SAVANNA_BIOME",
    "x": 117,
    "y": 342,
    "flag": "pd_tr_savanna_biome_28",
@@ -3269,6 +3255,17 @@
    "name": "Exp. Candy M",
    "rare": false,
    "src": "su2_area01_event_item_ball_26"
+  },
+  {
+   "map": "SAVANNA_BIOME",
+   "x": 160,
+   "y": 389,
+   "flag": "pd_tr_savanna_biome_107",
+   "item": "STEEL_TERA_SHARD",
+   "num": 8,
+   "name": "Steel Tera Shard",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_27"
   },
   {
    "map": "SAVANNA_BIOME",
@@ -3327,6 +3324,17 @@
   },
   {
    "map": "SAVANNA_BIOME",
+   "x": 71,
+   "y": 402,
+   "flag": "pd_tr_savanna_biome_108",
+   "item": "NORMAL_TERA_SHARD",
+   "num": 16,
+   "name": "Normal Tera Shard",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_33"
+  },
+  {
+   "map": "SAVANNA_BIOME",
    "x": 85,
    "y": 414,
    "flag": "pd_tr_savanna_biome_93",
@@ -3371,6 +3379,17 @@
   },
   {
    "map": "SAVANNA_BIOME",
+   "x": 12,
+   "y": 412,
+   "flag": "pd_tr_savanna_biome_109",
+   "item": "ROCK_TERA_SHARD",
+   "num": 7,
+   "name": "Rock Tera Shard",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_38"
+  },
+  {
+   "map": "SAVANNA_BIOME",
    "x": 1,
    "y": 392,
    "flag": "pd_tr_savanna_biome_37",
@@ -3382,6 +3401,17 @@
   },
   {
    "map": "SAVANNA_BIOME",
+   "x": 276,
+   "y": 309,
+   "flag": "pd_tr_savanna_biome_110",
+   "item": "FIGHTING_TERA_SHARD",
+   "num": 9,
+   "name": "Fighting Tera Shard",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_4"
+  },
+  {
+   "map": "SAVANNA_BIOME",
    "x": 17,
    "y": 375,
    "flag": "pd_tr_savanna_biome_38",
@@ -3390,6 +3420,72 @@
    "name": "Max Ether",
    "rare": false,
    "src": "su2_area01_event_item_ball_40"
+  },
+  {
+   "map": "SAVANNA_BIOME",
+   "x": 74,
+   "y": 315,
+   "flag": "pd_tr_savanna_biome_111",
+   "item": "FIRE_TERA_SHARD",
+   "num": 5,
+   "name": "Fire Tera Shard",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_41"
+  },
+  {
+   "map": "SAVANNA_BIOME",
+   "x": 75,
+   "y": 314,
+   "flag": "pd_tr_savanna_biome_112",
+   "item": "FIRE_TERA_SHARD",
+   "num": 9,
+   "name": "Fire Tera Shard",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_42"
+  },
+  {
+   "map": "SAVANNA_BIOME",
+   "x": 75,
+   "y": 316,
+   "flag": "pd_tr_savanna_biome_113",
+   "item": "FIRE_TERA_SHARD",
+   "num": 10,
+   "name": "Fire Tera Shard",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_43"
+  },
+  {
+   "map": "SAVANNA_BIOME",
+   "x": 73,
+   "y": 316,
+   "flag": "pd_tr_savanna_biome_114",
+   "item": "FIRE_TERA_SHARD",
+   "num": 8,
+   "name": "Fire Tera Shard",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_44"
+  },
+  {
+   "map": "SAVANNA_BIOME",
+   "x": 72,
+   "y": 314,
+   "flag": "pd_tr_savanna_biome_115",
+   "item": "FIRE_TERA_SHARD",
+   "num": 12,
+   "name": "Fire Tera Shard",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_45"
+  },
+  {
+   "map": "SAVANNA_BIOME",
+   "x": 74,
+   "y": 313,
+   "flag": "pd_tr_savanna_biome_116",
+   "item": "FIRE_TERA_SHARD",
+   "num": 6,
+   "name": "Fire Tera Shard",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_46"
   },
   {
    "map": "SAVANNA_BIOME",
@@ -3426,6 +3522,17 @@
   },
   {
    "map": "SAVANNA_BIOME",
+   "x": 261,
+   "y": 315,
+   "flag": "pd_tr_savanna_biome_117",
+   "item": "POISON_TERA_SHARD",
+   "num": 17,
+   "name": "Poison Tera Shard",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_5"
+  },
+  {
+   "map": "SAVANNA_BIOME",
    "x": 34,
    "y": 344,
    "flag": "pd_tr_savanna_biome_42",
@@ -3434,6 +3541,17 @@
    "name": "Guard Spec.",
    "rare": false,
    "src": "su2_area01_event_item_ball_51"
+  },
+  {
+   "map": "SAVANNA_BIOME",
+   "x": 15,
+   "y": 334,
+   "flag": "pd_tr_savanna_biome_118",
+   "item": "DRAGON_TERA_SHARD",
+   "num": 10,
+   "name": "Dragon Tera Shard",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_52"
   },
   {
    "map": "SAVANNA_BIOME",
@@ -3478,6 +3596,17 @@
    "name": "Elixir",
    "rare": false,
    "src": "su2_area01_event_item_ball_56"
+  },
+  {
+   "map": "SAVANNA_BIOME",
+   "x": 23,
+   "y": 259,
+   "flag": "pd_tr_savanna_biome_119",
+   "item": "ICE_TERA_SHARD",
+   "num": 18,
+   "name": "Ice Tera Shard",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_57"
   },
   {
    "map": "SAVANNA_BIOME",
@@ -3558,6 +3687,17 @@
   },
   {
    "map": "SAVANNA_BIOME",
+   "x": 121,
+   "y": 217,
+   "flag": "pd_tr_savanna_biome_120",
+   "item": "WATER_TERA_SHARD",
+   "num": 9,
+   "name": "Water Tera Shard",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_64"
+  },
+  {
+   "map": "SAVANNA_BIOME",
    "x": 142,
    "y": 200,
    "flag": "pd_tr_savanna_biome_54",
@@ -3591,6 +3731,17 @@
   },
   {
    "map": "SAVANNA_BIOME",
+   "x": 190,
+   "y": 209,
+   "flag": "pd_tr_savanna_biome_121",
+   "item": "FIGHTING_TERA_SHARD",
+   "num": 16,
+   "name": "Fighting Tera Shard",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_68"
+  },
+  {
+   "map": "SAVANNA_BIOME",
    "x": 202,
    "y": 207,
    "flag": "pd_tr_savanna_biome_57",
@@ -3610,6 +3761,17 @@
    "name": "X Speed",
    "rare": false,
    "src": "su2_area01_event_item_ball_7"
+  },
+  {
+   "map": "SAVANNA_BIOME",
+   "x": 225,
+   "y": 200,
+   "flag": "pd_tr_savanna_biome_122",
+   "item": "DARK_TERA_SHARD",
+   "num": 9,
+   "name": "Dark Tera Shard",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_70"
   },
   {
    "map": "SAVANNA_BIOME",
@@ -3635,6 +3797,17 @@
   },
   {
    "map": "SAVANNA_BIOME",
+   "x": 20,
+   "y": 123,
+   "flag": "pd_tr_savanna_biome_123",
+   "item": "ROCK_TERA_SHARD",
+   "num": 18,
+   "name": "Rock Tera Shard",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_73"
+  },
+  {
+   "map": "SAVANNA_BIOME",
    "x": 2,
    "y": 89,
    "flag": "pd_tr_savanna_biome_61",
@@ -3657,6 +3830,17 @@
   },
   {
    "map": "SAVANNA_BIOME",
+   "x": 74,
+   "y": 82,
+   "flag": "pd_tr_savanna_biome_124",
+   "item": "STEEL_TERA_SHARD",
+   "num": 17,
+   "name": "Steel Tera Shard",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_76"
+  },
+  {
+   "map": "SAVANNA_BIOME",
    "x": 68,
    "y": 55,
    "flag": "pd_tr_savanna_biome_94",
@@ -3665,6 +3849,28 @@
    "name": "Magmarizer",
    "rare": false,
    "src": "su2_area01_event_item_ball_77"
+  },
+  {
+   "map": "SAVANNA_BIOME",
+   "x": 77,
+   "y": 64,
+   "flag": "pd_tr_savanna_biome_125",
+   "item": "ICE_TERA_SHARD",
+   "num": 7,
+   "name": "Ice Tera Shard",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_78"
+  },
+  {
+   "map": "SAVANNA_BIOME",
+   "x": 70,
+   "y": 46,
+   "flag": "pd_tr_savanna_biome_126",
+   "item": "GROUND_TERA_SHARD",
+   "num": 13,
+   "name": "Ground Tera Shard",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_79"
   },
   {
    "map": "SAVANNA_BIOME",
@@ -3756,6 +3962,28 @@
   },
   {
    "map": "SAVANNA_BIOME",
+   "x": 27,
+   "y": 72,
+   "flag": "pd_tr_savanna_biome_127",
+   "item": "NORMAL_TERA_SHARD",
+   "num": 9,
+   "name": "Normal Tera Shard",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_87"
+  },
+  {
+   "map": "SAVANNA_BIOME",
+   "x": 34,
+   "y": 185,
+   "flag": "pd_tr_savanna_biome_128",
+   "item": "FIRE_TERA_SHARD",
+   "num": 10,
+   "name": "Fire Tera Shard",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_88"
+  },
+  {
+   "map": "SAVANNA_BIOME",
    "x": 99,
    "y": 154,
    "flag": "pd_tr_savanna_biome_65",
@@ -3789,6 +4017,17 @@
   },
   {
    "map": "SAVANNA_BIOME",
+   "x": 203,
+   "y": 17,
+   "flag": "pd_tr_savanna_biome_129",
+   "item": "WATER_TERA_SHARD",
+   "num": 16,
+   "name": "Water Tera Shard",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_91"
+  },
+  {
+   "map": "SAVANNA_BIOME",
    "x": 231,
    "y": 27,
    "flag": "pd_tr_savanna_biome_68",
@@ -3811,6 +4050,17 @@
   },
   {
    "map": "SAVANNA_BIOME",
+   "x": 293,
+   "y": 38,
+   "flag": "pd_tr_savanna_biome_130",
+   "item": "PSYCHIC_TERA_SHARD",
+   "num": 13,
+   "name": "Psychic Tera Shard",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_94"
+  },
+  {
+   "map": "SAVANNA_BIOME",
    "x": 320,
    "y": 17,
    "flag": "pd_tr_savanna_biome_70",
@@ -3819,6 +4069,17 @@
    "name": "Exp. Candy M",
    "rare": false,
    "src": "su2_area01_event_item_ball_95"
+  },
+  {
+   "map": "SAVANNA_BIOME",
+   "x": 353,
+   "y": 44,
+   "flag": "pd_tr_savanna_biome_131",
+   "item": "ELECTRIC_TERA_SHARD",
+   "num": 13,
+   "name": "Electric Tera Shard",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_96"
   },
   {
    "map": "SAVANNA_BIOME",
@@ -4085,6 +4346,17 @@
    "src": "su2_area02_event_item_ball"
   },
   {
+   "map": "TERARIUM_PLAZA",
+   "x": 112,
+   "y": 53,
+   "flag": "pd_tr_terarium_plaza_32",
+   "item": "GHOST_TERA_SHARD",
+   "num": 11,
+   "name": "Ghost Tera Shard",
+   "rare": false,
+   "src": "su2_area02_event_item_ball_1"
+  },
+  {
    "map": "COASTAL_BIOME",
    "x": 2,
    "y": 317,
@@ -4094,6 +4366,17 @@
    "name": "Exp. Candy L",
    "rare": false,
    "src": "su2_area02_event_item_ball_10"
+  },
+  {
+   "map": "COASTAL_BIOME",
+   "x": 217,
+   "y": 246,
+   "flag": "pd_tr_coastal_biome_108",
+   "item": "DARK_TERA_SHARD",
+   "num": 15,
+   "name": "Dark Tera Shard",
+   "rare": false,
+   "src": "su2_area02_event_item_ball_100"
   },
   {
    "map": "COASTAL_BIOME",
@@ -4130,6 +4413,28 @@
   },
   {
    "map": "COASTAL_BIOME",
+   "x": 258,
+   "y": 234,
+   "flag": "pd_tr_coastal_biome_109",
+   "item": "ICE_TERA_SHARD",
+   "num": 18,
+   "name": "Ice Tera Shard",
+   "rare": false,
+   "src": "su2_area02_event_item_ball_104"
+  },
+  {
+   "map": "COASTAL_BIOME",
+   "x": 188,
+   "y": 235,
+   "flag": "pd_tr_coastal_biome_110",
+   "item": "FLYING_TERA_SHARD",
+   "num": 13,
+   "name": "Flying Tera Shard",
+   "rare": false,
+   "src": "su2_area02_event_item_ball_106"
+  },
+  {
+   "map": "COASTAL_BIOME",
    "x": 187,
    "y": 219,
    "flag": "pd_tr_coastal_biome_16",
@@ -4138,6 +4443,17 @@
    "name": "Max Potion",
    "rare": false,
    "src": "su2_area02_event_item_ball_107"
+  },
+  {
+   "map": "COASTAL_BIOME",
+   "x": 162,
+   "y": 232,
+   "flag": "pd_tr_coastal_biome_111",
+   "item": "FIRE_TERA_SHARD",
+   "num": 12,
+   "name": "Fire Tera Shard",
+   "rare": false,
+   "src": "su2_area02_event_item_ball_108"
   },
   {
    "map": "COASTAL_BIOME",
@@ -4196,6 +4512,28 @@
   },
   {
    "map": "COASTAL_BIOME",
+   "x": 128,
+   "y": 223,
+   "flag": "pd_tr_coastal_biome_112",
+   "item": "WATER_TERA_SHARD",
+   "num": 11,
+   "name": "Water Tera Shard",
+   "rare": false,
+   "src": "su2_area02_event_item_ball_116"
+  },
+  {
+   "map": "COASTAL_BIOME",
+   "x": 79,
+   "y": 205,
+   "flag": "pd_tr_coastal_biome_113",
+   "item": "ROCK_TERA_SHARD",
+   "num": 16,
+   "name": "Rock Tera Shard",
+   "rare": false,
+   "src": "su2_area02_event_item_ball_117"
+  },
+  {
+   "map": "COASTAL_BIOME",
    "x": 53,
    "y": 202,
    "flag": "pd_tr_coastal_biome_22",
@@ -4204,6 +4542,17 @@
    "name": "Serious Mint",
    "rare": false,
    "src": "su2_area02_event_item_ball_118"
+  },
+  {
+   "map": "COASTAL_BIOME",
+   "x": 65,
+   "y": 154,
+   "flag": "pd_tr_coastal_biome_114",
+   "item": "POISON_TERA_SHARD",
+   "num": 9,
+   "name": "Poison Tera Shard",
+   "rare": false,
+   "src": "su2_area02_event_item_ball_119"
   },
   {
    "map": "COASTAL_BIOME",
@@ -4251,6 +4600,17 @@
   },
   {
    "map": "COASTAL_BIOME",
+   "x": 79,
+   "y": 298,
+   "flag": "pd_tr_coastal_biome_115",
+   "item": "DRAGON_TERA_SHARD",
+   "num": 9,
+   "name": "Dragon Tera Shard",
+   "rare": false,
+   "src": "su2_area02_event_item_ball_15"
+  },
+  {
+   "map": "COASTAL_BIOME",
    "x": 96,
    "y": 330,
    "flag": "pd_tr_coastal_biome_27",
@@ -4259,6 +4619,17 @@
    "name": "Quick Ball",
    "rare": false,
    "src": "su2_area02_event_item_ball_16"
+  },
+  {
+   "map": "COASTAL_BIOME",
+   "x": 89,
+   "y": 293,
+   "flag": "pd_tr_coastal_biome_116",
+   "item": "NORMAL_TERA_SHARD",
+   "num": 6,
+   "name": "Normal Tera Shard",
+   "rare": false,
+   "src": "su2_area02_event_item_ball_17"
   },
   {
    "map": "COASTAL_BIOME",
@@ -4283,6 +4654,17 @@
    "src": "su2_area02_event_item_ball_19"
   },
   {
+   "map": "TERARIUM_PLAZA",
+   "x": 83,
+   "y": 22,
+   "flag": "pd_tr_terarium_plaza_33",
+   "item": "GROUND_TERA_SHARD",
+   "num": 8,
+   "name": "Ground Tera Shard",
+   "rare": false,
+   "src": "su2_area02_event_item_ball_2"
+  },
+  {
    "map": "COASTAL_BIOME",
    "x": 74,
    "y": 336,
@@ -4303,6 +4685,17 @@
    "name": "Great Ball",
    "rare": false,
    "src": "su2_area02_event_item_ball_22"
+  },
+  {
+   "map": "COASTAL_BIOME",
+   "x": 204,
+   "y": 336,
+   "flag": "pd_tr_coastal_biome_117",
+   "item": "FLYING_TERA_SHARD",
+   "num": 12,
+   "name": "Flying Tera Shard",
+   "rare": false,
+   "src": "su2_area02_event_item_ball_23"
   },
   {
    "map": "COASTAL_BIOME",
@@ -4339,6 +4732,28 @@
   },
   {
    "map": "COASTAL_BIOME",
+   "x": 92,
+   "y": 403,
+   "flag": "pd_tr_coastal_biome_118",
+   "item": "FIRE_TERA_SHARD",
+   "num": 13,
+   "name": "Fire Tera Shard",
+   "rare": false,
+   "src": "su2_area02_event_item_ball_27"
+  },
+  {
+   "map": "COASTAL_BIOME",
+   "x": 146,
+   "y": 394,
+   "flag": "pd_tr_coastal_biome_119",
+   "item": "BUG_TERA_SHARD",
+   "num": 10,
+   "name": "Bug Tera Shard",
+   "rare": false,
+   "src": "su2_area02_event_item_ball_28"
+  },
+  {
+   "map": "COASTAL_BIOME",
    "x": 162,
    "y": 383,
    "flag": "pd_tr_coastal_biome_35",
@@ -4347,6 +4762,17 @@
    "name": "Heal Ball",
    "rare": false,
    "src": "su2_area02_event_item_ball_29"
+  },
+  {
+   "map": "TERARIUM_PLAZA",
+   "x": 99,
+   "y": 16,
+   "flag": "pd_tr_terarium_plaza_34",
+   "item": "ELECTRIC_TERA_SHARD",
+   "num": 14,
+   "name": "Electric Tera Shard",
+   "rare": false,
+   "src": "su2_area02_event_item_ball_3"
   },
   {
    "map": "COASTAL_BIOME",
@@ -4515,6 +4941,17 @@
   },
   {
    "map": "COASTAL_BIOME",
+   "x": 218,
+   "y": 387,
+   "flag": "pd_tr_coastal_biome_120",
+   "item": "PSYCHIC_TERA_SHARD",
+   "num": 8,
+   "name": "Psychic Tera Shard",
+   "rare": false,
+   "src": "su2_area02_event_item_ball_45"
+  },
+  {
+   "map": "COASTAL_BIOME",
    "x": 250,
    "y": 359,
    "flag": "pd_tr_coastal_biome_51",
@@ -4536,6 +4973,39 @@
    "src": "su2_area02_event_item_ball_48"
   },
   {
+   "map": "COASTAL_BIOME",
+   "x": 213,
+   "y": 409,
+   "flag": "pd_tr_coastal_biome_121",
+   "item": "ELECTRIC_TERA_SHARD",
+   "num": 11,
+   "name": "Electric Tera Shard",
+   "rare": false,
+   "src": "su2_area02_event_item_ball_49"
+  },
+  {
+   "map": "COASTAL_BIOME",
+   "x": 13,
+   "y": 409,
+   "flag": "pd_tr_coastal_biome_122",
+   "item": "GRASS_TERA_SHARD",
+   "num": 15,
+   "name": "Grass Tera Shard",
+   "rare": false,
+   "src": "su2_area02_event_item_ball_5"
+  },
+  {
+   "map": "COASTAL_BIOME",
+   "x": 277,
+   "y": 315,
+   "flag": "pd_tr_coastal_biome_123",
+   "item": "STEEL_TERA_SHARD",
+   "num": 11,
+   "name": "Steel Tera Shard",
+   "rare": false,
+   "src": "su2_area02_event_item_ball_50"
+  },
+  {
    "map": "TERARIUM_PLAZA",
    "x": 107,
    "y": 77,
@@ -4545,6 +5015,17 @@
    "name": "Rare Candy",
    "rare": false,
    "src": "su2_area02_event_item_ball_51"
+  },
+  {
+   "map": "TERARIUM_PLAZA",
+   "x": 129,
+   "y": 66,
+   "flag": "pd_tr_terarium_plaza_35",
+   "item": "ROCK_TERA_SHARD",
+   "num": 9,
+   "name": "Rock Tera Shard",
+   "rare": false,
+   "src": "su2_area02_event_item_ball_52"
   },
   {
    "map": "COASTAL_BIOME",
@@ -4578,6 +5059,28 @@
    "name": "Hyper Potion",
    "rare": false,
    "src": "su2_area02_event_item_ball_55"
+  },
+  {
+   "map": "COASTAL_BIOME",
+   "x": 161,
+   "y": 497,
+   "flag": "pd_tr_coastal_biome_124",
+   "item": "FAIRY_TERA_SHARD",
+   "num": 7,
+   "name": "Fairy Tera Shard",
+   "rare": false,
+   "src": "su2_area02_event_item_ball_56"
+  },
+  {
+   "map": "COASTAL_BIOME",
+   "x": 216,
+   "y": 490,
+   "flag": "pd_tr_coastal_biome_125",
+   "item": "POISON_TERA_SHARD",
+   "num": 16,
+   "name": "Poison Tera Shard",
+   "rare": false,
+   "src": "su2_area02_event_item_ball_57"
   },
   {
    "map": "COASTAL_BIOME",
@@ -4625,6 +5128,17 @@
   },
   {
    "map": "COASTAL_BIOME",
+   "x": 247,
+   "y": 460,
+   "flag": "pd_tr_coastal_biome_126",
+   "item": "WATER_TERA_SHARD",
+   "num": 14,
+   "name": "Water Tera Shard",
+   "rare": false,
+   "src": "su2_area02_event_item_ball_61"
+  },
+  {
+   "map": "COASTAL_BIOME",
    "x": 242,
    "y": 497,
    "flag": "pd_tr_coastal_biome_59",
@@ -4658,6 +5172,17 @@
   },
   {
    "map": "COASTAL_BIOME",
+   "x": 279,
+   "y": 467,
+   "flag": "pd_tr_coastal_biome_127",
+   "item": "DARK_TERA_SHARD",
+   "num": 10,
+   "name": "Dark Tera Shard",
+   "rare": false,
+   "src": "su2_area02_event_item_ball_65"
+  },
+  {
+   "map": "COASTAL_BIOME",
    "x": 323,
    "y": 475,
    "flag": "pd_tr_coastal_biome_62",
@@ -4677,6 +5202,28 @@
    "name": "HP Up",
    "rare": false,
    "src": "su2_area02_event_item_ball_68"
+  },
+  {
+   "map": "COASTAL_BIOME",
+   "x": 371,
+   "y": 433,
+   "flag": "pd_tr_coastal_biome_128",
+   "item": "ICE_TERA_SHARD",
+   "num": 7,
+   "name": "Ice Tera Shard",
+   "rare": false,
+   "src": "su2_area02_event_item_ball_69"
+  },
+  {
+   "map": "COASTAL_BIOME",
+   "x": 11,
+   "y": 373,
+   "flag": "pd_tr_coastal_biome_129",
+   "item": "FIGHTING_TERA_SHARD",
+   "num": 17,
+   "name": "Fighting Tera Shard",
+   "rare": false,
+   "src": "su2_area02_event_item_ball_7"
   },
   {
    "map": "COASTAL_BIOME",
@@ -4702,6 +5249,17 @@
   },
   {
    "map": "COASTAL_BIOME",
+   "x": 266,
+   "y": 387,
+   "flag": "pd_tr_coastal_biome_130",
+   "item": "NORMAL_TERA_SHARD",
+   "num": 19,
+   "name": "Normal Tera Shard",
+   "rare": false,
+   "src": "su2_area02_event_item_ball_72"
+  },
+  {
+   "map": "COASTAL_BIOME",
    "x": 299,
    "y": 424,
    "flag": "pd_tr_coastal_biome_66",
@@ -4710,6 +5268,17 @@
    "name": "Full Restore",
    "rare": false,
    "src": "su2_area02_event_item_ball_73"
+  },
+  {
+   "map": "COASTAL_BIOME",
+   "x": 273,
+   "y": 409,
+   "flag": "pd_tr_coastal_biome_131",
+   "item": "STEEL_TERA_SHARD",
+   "num": 14,
+   "name": "Steel Tera Shard",
+   "rare": false,
+   "src": "su2_area02_event_item_ball_74"
   },
   {
    "map": "COASTAL_BIOME",
@@ -4724,6 +5293,17 @@
   },
   {
    "map": "COASTAL_BIOME",
+   "x": 320,
+   "y": 411,
+   "flag": "pd_tr_coastal_biome_132",
+   "item": "GROUND_TERA_SHARD",
+   "num": 17,
+   "name": "Ground Tera Shard",
+   "rare": false,
+   "src": "su2_area02_event_item_ball_76"
+  },
+  {
+   "map": "COASTAL_BIOME",
    "x": 337,
    "y": 403,
    "flag": "pd_tr_coastal_biome_68",
@@ -4732,6 +5312,17 @@
    "name": "Poké Ball",
    "rare": false,
    "src": "su2_area02_event_item_ball_77"
+  },
+  {
+   "map": "COASTAL_BIOME",
+   "x": 325,
+   "y": 393,
+   "flag": "pd_tr_coastal_biome_133",
+   "item": "FAIRY_TERA_SHARD",
+   "num": 18,
+   "name": "Fairy Tera Shard",
+   "rare": false,
+   "src": "su2_area02_event_item_ball_78"
   },
   {
    "map": "COASTAL_BIOME",
@@ -4779,6 +5370,17 @@
   },
   {
    "map": "COASTAL_BIOME",
+   "x": 291,
+   "y": 368,
+   "flag": "pd_tr_coastal_biome_134",
+   "item": "GHOST_TERA_SHARD",
+   "num": 14,
+   "name": "Ghost Tera Shard",
+   "rare": false,
+   "src": "su2_area02_event_item_ball_82"
+  },
+  {
+   "map": "COASTAL_BIOME",
    "x": 342,
    "y": 348,
    "flag": "pd_tr_coastal_biome_73",
@@ -4787,6 +5389,17 @@
    "name": "Great Ball",
    "rare": false,
    "src": "su2_area02_event_item_ball_83"
+  },
+  {
+   "map": "COASTAL_BIOME",
+   "x": 358,
+   "y": 337,
+   "flag": "pd_tr_coastal_biome_135",
+   "item": "FIGHTING_TERA_SHARD",
+   "num": 8,
+   "name": "Fighting Tera Shard",
+   "rare": false,
+   "src": "su2_area02_event_item_ball_84"
   },
   {
    "map": "COASTAL_BIOME",
@@ -4823,6 +5436,17 @@
   },
   {
    "map": "COASTAL_BIOME",
+   "x": 323,
+   "y": 323,
+   "flag": "pd_tr_coastal_biome_136",
+   "item": "DRAGON_TERA_SHARD",
+   "num": 16,
+   "name": "Dragon Tera Shard",
+   "rare": false,
+   "src": "su2_area02_event_item_ball_88"
+  },
+  {
+   "map": "COASTAL_BIOME",
    "x": 293,
    "y": 318,
    "flag": "pd_tr_coastal_biome_77",
@@ -4853,6 +5477,17 @@
    "name": "Exp. Candy M",
    "rare": false,
    "src": "su2_area02_event_item_ball_90"
+  },
+  {
+   "map": "COASTAL_BIOME",
+   "x": 354,
+   "y": 300,
+   "flag": "pd_tr_coastal_biome_137",
+   "item": "GRASS_TERA_SHARD",
+   "num": 10,
+   "name": "Grass Tera Shard",
+   "rare": false,
+   "src": "su2_area02_event_item_ball_91"
   },
   {
    "map": "COASTAL_BIOME",
@@ -4919,6 +5554,17 @@
    "name": "Ultra Ball",
    "rare": false,
    "src": "su2_area02_event_item_ball_97"
+  },
+  {
+   "map": "COASTAL_BIOME",
+   "x": 224,
+   "y": 262,
+   "flag": "pd_tr_coastal_biome_138",
+   "item": "BUG_TERA_SHARD",
+   "num": 15,
+   "name": "Bug Tera Shard",
+   "rare": false,
+   "src": "su2_area02_event_item_ball_98"
   },
   {
    "map": "COASTAL_BIOME",
@@ -5175,6 +5821,17 @@
   },
   {
    "map": "CANYON_BIOME",
+   "x": 493,
+   "y": 397,
+   "flag": "pd_tr_canyon_biome_106",
+   "item": "DRAGON_TERA_SHARD",
+   "num": 14,
+   "name": "Dragon Tera Shard",
+   "rare": false,
+   "src": "su2_area03_event_item_ball_1"
+  },
+  {
+   "map": "CANYON_BIOME",
    "x": 470,
    "y": 312,
    "flag": "pd_tr_canyon_biome_14",
@@ -5183,6 +5840,28 @@
    "name": "Hyper Potion",
    "rare": false,
    "src": "su2_area03_event_item_ball_10"
+  },
+  {
+   "map": "CANYON_BIOME",
+   "x": 84,
+   "y": 34,
+   "flag": "pd_tr_canyon_biome_107",
+   "item": "ROCK_TERA_SHARD",
+   "num": 18,
+   "name": "Rock Tera Shard",
+   "rare": false,
+   "src": "su2_area03_event_item_ball_100"
+  },
+  {
+   "map": "CANYON_BIOME",
+   "x": 225,
+   "y": 302,
+   "flag": "pd_tr_canyon_biome_108",
+   "item": "ICE_TERA_SHARD",
+   "num": 11,
+   "name": "Ice Tera Shard",
+   "rare": false,
+   "src": "su2_area03_event_item_ball_101"
   },
   {
    "map": "CANYON_BIOME",
@@ -5197,6 +5876,17 @@
   },
   {
    "map": "CANYON_BIOME",
+   "x": 78,
+   "y": 65,
+   "flag": "pd_tr_canyon_biome_109",
+   "item": "STEEL_TERA_SHARD",
+   "num": 13,
+   "name": "Steel Tera Shard",
+   "rare": false,
+   "src": "su2_area03_event_item_ball_103"
+  },
+  {
+   "map": "CANYON_BIOME",
    "x": 96,
    "y": 117,
    "flag": "pd_tr_canyon_biome_16",
@@ -5205,6 +5895,28 @@
    "name": "Exp. Candy M",
    "rare": false,
    "src": "su2_area03_event_item_ball_104"
+  },
+  {
+   "map": "CANYON_BIOME",
+   "x": 109,
+   "y": 158,
+   "flag": "pd_tr_canyon_biome_110",
+   "item": "NORMAL_TERA_SHARD",
+   "num": 12,
+   "name": "Normal Tera Shard",
+   "rare": false,
+   "src": "su2_area03_event_item_ball_105"
+  },
+  {
+   "map": "CANYON_BIOME",
+   "x": 127,
+   "y": 135,
+   "flag": "pd_tr_canyon_biome_111",
+   "item": "DARK_TERA_SHARD",
+   "num": 18,
+   "name": "Dark Tera Shard",
+   "rare": false,
+   "src": "su2_area03_event_item_ball_106"
   },
   {
    "map": "CANYON_BIOME",
@@ -5230,6 +5942,17 @@
   },
   {
    "map": "CANYON_BIOME",
+   "x": 264,
+   "y": 329,
+   "flag": "pd_tr_canyon_biome_112",
+   "item": "BUG_TERA_SHARD",
+   "num": 14,
+   "name": "Bug Tera Shard",
+   "rare": false,
+   "src": "su2_area03_event_item_ball_109"
+  },
+  {
+   "map": "CANYON_BIOME",
    "x": 494,
    "y": 261,
    "flag": "pd_tr_canyon_biome_19",
@@ -5249,6 +5972,28 @@
    "name": "Poké Ball",
    "rare": false,
    "src": "su2_area03_event_item_ball_110"
+  },
+  {
+   "map": "CANYON_BIOME",
+   "x": 328,
+   "y": 348,
+   "flag": "pd_tr_canyon_biome_113",
+   "item": "FIGHTING_TERA_SHARD",
+   "num": 19,
+   "name": "Fighting Tera Shard",
+   "rare": false,
+   "src": "su2_area03_event_item_ball_111"
+  },
+  {
+   "map": "CANYON_BIOME",
+   "x": 483,
+   "y": 225,
+   "flag": "pd_tr_canyon_biome_114",
+   "item": "GROUND_TERA_SHARD",
+   "num": 13,
+   "name": "Ground Tera Shard",
+   "rare": false,
+   "src": "su2_area03_event_item_ball_12"
   },
   {
    "map": "CANYON_BIOME",
@@ -5307,6 +6052,17 @@
   },
   {
    "map": "CANYON_BIOME",
+   "x": 472,
+   "y": 267,
+   "flag": "pd_tr_canyon_biome_115",
+   "item": "GHOST_TERA_SHARD",
+   "num": 8,
+   "name": "Ghost Tera Shard",
+   "rare": false,
+   "src": "su2_area03_event_item_ball_18"
+  },
+  {
+   "map": "CANYON_BIOME",
    "x": 452,
    "y": 266,
    "flag": "pd_tr_canyon_biome_26",
@@ -5315,6 +6071,17 @@
    "name": "Quick Ball",
    "rare": false,
    "src": "su2_area03_event_item_ball_19"
+  },
+  {
+   "map": "CANYON_BIOME",
+   "x": 463,
+   "y": 415,
+   "flag": "pd_tr_canyon_biome_116",
+   "item": "ROCK_TERA_SHARD",
+   "num": 7,
+   "name": "Rock Tera Shard",
+   "rare": false,
+   "src": "su2_area03_event_item_ball_2"
   },
   {
    "map": "CANYON_BIOME",
@@ -5362,6 +6129,17 @@
   },
   {
    "map": "CANYON_BIOME",
+   "x": 424,
+   "y": 287,
+   "flag": "pd_tr_canyon_biome_117",
+   "item": "WATER_TERA_SHARD",
+   "num": 12,
+   "name": "Water Tera Shard",
+   "rare": false,
+   "src": "su2_area03_event_item_ball_24"
+  },
+  {
+   "map": "CANYON_BIOME",
    "x": 414,
    "y": 243,
    "flag": "pd_tr_canyon_biome_31",
@@ -5403,6 +6181,28 @@
    "name": "Super Potion",
    "rare": false,
    "src": "su2_area03_event_item_ball_28"
+  },
+  {
+   "map": "CANYON_BIOME",
+   "x": 429,
+   "y": 239,
+   "flag": "pd_tr_canyon_biome_118",
+   "item": "FLYING_TERA_SHARD",
+   "num": 11,
+   "name": "Flying Tera Shard",
+   "rare": false,
+   "src": "su2_area03_event_item_ball_29"
+  },
+  {
+   "map": "CANYON_BIOME",
+   "x": 437,
+   "y": 418,
+   "flag": "pd_tr_canyon_biome_119",
+   "item": "POISON_TERA_SHARD",
+   "num": 11,
+   "name": "Poison Tera Shard",
+   "rare": false,
+   "src": "su2_area03_event_item_ball_3"
   },
   {
    "map": "CANYON_BIOME",
@@ -5450,6 +6250,17 @@
   },
   {
    "map": "CANYON_BIOME",
+   "x": 454,
+   "y": 193,
+   "flag": "pd_tr_canyon_biome_120",
+   "item": "FIRE_TERA_SHARD",
+   "num": 6,
+   "name": "Fire Tera Shard",
+   "rare": false,
+   "src": "su2_area03_event_item_ball_34"
+  },
+  {
+   "map": "CANYON_BIOME",
    "x": 434,
    "y": 127,
    "flag": "pd_tr_canyon_biome_39",
@@ -5480,6 +6291,17 @@
    "name": "Naughty Mint",
    "rare": false,
    "src": "su2_area03_event_item_ball_37"
+  },
+  {
+   "map": "CANYON_BIOME",
+   "x": 476,
+   "y": 76,
+   "flag": "pd_tr_canyon_biome_121",
+   "item": "DARK_TERA_SHARD",
+   "num": 7,
+   "name": "Dark Tera Shard",
+   "rare": false,
+   "src": "su2_area03_event_item_ball_38"
   },
   {
    "map": "CANYON_BIOME",
@@ -5560,6 +6382,28 @@
   },
   {
    "map": "CANYON_BIOME",
+   "x": 181,
+   "y": 121,
+   "flag": "pd_tr_canyon_biome_122",
+   "item": "NORMAL_TERA_SHARD",
+   "num": 13,
+   "name": "Normal Tera Shard",
+   "rare": false,
+   "src": "su2_area03_event_item_ball_45"
+  },
+  {
+   "map": "CANYON_BIOME",
+   "x": 161,
+   "y": 159,
+   "flag": "pd_tr_canyon_biome_123",
+   "item": "BUG_TERA_SHARD",
+   "num": 11,
+   "name": "Bug Tera Shard",
+   "rare": false,
+   "src": "su2_area03_event_item_ball_46"
+  },
+  {
+   "map": "CANYON_BIOME",
    "x": 145,
    "y": 192,
    "flag": "pd_tr_canyon_biome_48",
@@ -5579,6 +6423,17 @@
    "name": "PP Up",
    "rare": false,
    "src": "su2_area03_event_item_ball_48"
+  },
+  {
+   "map": "TERARIUM_PLAZA",
+   "x": 63,
+   "y": 105,
+   "flag": "pd_tr_terarium_plaza_36",
+   "item": "GRASS_TERA_SHARD",
+   "num": 9,
+   "name": "Grass Tera Shard",
+   "rare": false,
+   "src": "su2_area03_event_item_ball_49"
   },
   {
    "map": "CANYON_BIOME",
@@ -5625,6 +6480,17 @@
    "src": "su2_area03_event_item_ball_52"
   },
   {
+   "map": "CANYON_BIOME",
+   "x": 430,
+   "y": 2,
+   "flag": "pd_tr_canyon_biome_124",
+   "item": "STEEL_TERA_SHARD",
+   "num": 12,
+   "name": "Steel Tera Shard",
+   "rare": false,
+   "src": "su2_area03_event_item_ball_53"
+  },
+  {
    "map": "TERARIUM_PLAZA",
    "x": 23,
    "y": 123,
@@ -5645,6 +6511,17 @@
    "name": "Rare Bone",
    "rare": false,
    "src": "su2_area03_event_item_ball_55"
+  },
+  {
+   "map": "CANYON_BIOME",
+   "x": 412,
+   "y": 51,
+   "flag": "pd_tr_canyon_biome_125",
+   "item": "FIGHTING_TERA_SHARD",
+   "num": 6,
+   "name": "Fighting Tera Shard",
+   "rare": false,
+   "src": "su2_area03_event_item_ball_56"
   },
   {
    "map": "CANYON_BIOME",
@@ -5725,6 +6602,17 @@
   },
   {
    "map": "CANYON_BIOME",
+   "x": 423,
+   "y": 157,
+   "flag": "pd_tr_canyon_biome_126",
+   "item": "ELECTRIC_TERA_SHARD",
+   "num": 10,
+   "name": "Electric Tera Shard",
+   "rare": false,
+   "src": "su2_area03_event_item_ball_63"
+  },
+  {
+   "map": "CANYON_BIOME",
    "x": 372,
    "y": 238,
    "flag": "pd_tr_canyon_biome_59",
@@ -5758,6 +6646,17 @@
   },
   {
    "map": "CANYON_BIOME",
+   "x": 354,
+   "y": 231,
+   "flag": "pd_tr_canyon_biome_127",
+   "item": "DRAGON_TERA_SHARD",
+   "num": 11,
+   "name": "Dragon Tera Shard",
+   "rare": false,
+   "src": "su2_area03_event_item_ball_67"
+  },
+  {
+   "map": "CANYON_BIOME",
    "x": 347,
    "y": 224,
    "flag": "pd_tr_canyon_biome_62",
@@ -5766,6 +6665,28 @@
    "name": "Dive Ball",
    "rare": false,
    "src": "su2_area03_event_item_ball_68"
+  },
+  {
+   "map": "CANYON_BIOME",
+   "x": 334,
+   "y": 240,
+   "flag": "pd_tr_canyon_biome_128",
+   "item": "FIRE_TERA_SHARD",
+   "num": 19,
+   "name": "Fire Tera Shard",
+   "rare": false,
+   "src": "su2_area03_event_item_ball_69"
+  },
+  {
+   "map": "CANYON_BIOME",
+   "x": 496,
+   "y": 380,
+   "flag": "pd_tr_canyon_biome_129",
+   "item": "FAIRY_TERA_SHARD",
+   "num": 9,
+   "name": "Fairy Tera Shard",
+   "rare": false,
+   "src": "su2_area03_event_item_ball_7"
   },
   {
    "map": "CANYON_BIOME",
@@ -5799,6 +6720,17 @@
    "name": "Full Restore",
    "rare": false,
    "src": "su2_area03_event_item_ball_72"
+  },
+  {
+   "map": "CANYON_BIOME",
+   "x": 344,
+   "y": 194,
+   "flag": "pd_tr_canyon_biome_130",
+   "item": "PSYCHIC_TERA_SHARD",
+   "num": 15,
+   "name": "Psychic Tera Shard",
+   "rare": false,
+   "src": "su2_area03_event_item_ball_73"
   },
   {
    "map": "CANYON_BIOME",
@@ -5868,6 +6800,17 @@
   },
   {
    "map": "CANYON_BIOME",
+   "x": 465,
+   "y": 375,
+   "flag": "pd_tr_canyon_biome_131",
+   "item": "PSYCHIC_TERA_SHARD",
+   "num": 10,
+   "name": "Psychic Tera Shard",
+   "rare": false,
+   "src": "su2_area03_event_item_ball_8"
+  },
+  {
+   "map": "CANYON_BIOME",
    "x": 234,
    "y": 253,
    "flag": "pd_tr_canyon_biome_72",
@@ -5876,6 +6819,17 @@
    "name": "X Sp. Atk",
    "rare": false,
    "src": "su2_area03_event_item_ball_80"
+  },
+  {
+   "map": "CANYON_BIOME",
+   "x": 258,
+   "y": 236,
+   "flag": "pd_tr_canyon_biome_132",
+   "item": "ICE_TERA_SHARD",
+   "num": 14,
+   "name": "Ice Tera Shard",
+   "rare": false,
+   "src": "su2_area03_event_item_ball_81"
   },
   {
    "map": "CANYON_BIOME",
@@ -5890,6 +6844,17 @@
   },
   {
    "map": "CANYON_BIOME",
+   "x": 225,
+   "y": 218,
+   "flag": "pd_tr_canyon_biome_133",
+   "item": "GRASS_TERA_SHARD",
+   "num": 16,
+   "name": "Grass Tera Shard",
+   "rare": false,
+   "src": "su2_area03_event_item_ball_83"
+  },
+  {
+   "map": "CANYON_BIOME",
    "x": 275,
    "y": 203,
    "flag": "pd_tr_canyon_biome_74",
@@ -5901,6 +6866,17 @@
   },
   {
    "map": "CANYON_BIOME",
+   "x": 277,
+   "y": 222,
+   "flag": "pd_tr_canyon_biome_134",
+   "item": "FAIRY_TERA_SHARD",
+   "num": 16,
+   "name": "Fairy Tera Shard",
+   "rare": false,
+   "src": "su2_area03_event_item_ball_85"
+  },
+  {
+   "map": "CANYON_BIOME",
    "x": 296,
    "y": 157,
    "flag": "pd_tr_canyon_biome_75",
@@ -5909,6 +6885,28 @@
    "name": "Heal Ball",
    "rare": false,
    "src": "su2_area03_event_item_ball_86"
+  },
+  {
+   "map": "CANYON_BIOME",
+   "x": 290,
+   "y": 133,
+   "flag": "pd_tr_canyon_biome_135",
+   "item": "WATER_TERA_SHARD",
+   "num": 13,
+   "name": "Water Tera Shard",
+   "rare": false,
+   "src": "su2_area03_event_item_ball_87"
+  },
+  {
+   "map": "CANYON_BIOME",
+   "x": 231,
+   "y": 89,
+   "flag": "pd_tr_canyon_biome_136",
+   "item": "GROUND_TERA_SHARD",
+   "num": 12,
+   "name": "Ground Tera Shard",
+   "rare": false,
+   "src": "su2_area03_event_item_ball_88"
   },
   {
    "map": "CANYON_BIOME",
@@ -5945,6 +6943,17 @@
   },
   {
    "map": "CANYON_BIOME",
+   "x": 255,
+   "y": 29,
+   "flag": "pd_tr_canyon_biome_137",
+   "item": "ELECTRIC_TERA_SHARD",
+   "num": 15,
+   "name": "Electric Tera Shard",
+   "rare": false,
+   "src": "su2_area03_event_item_ball_91"
+  },
+  {
+   "map": "CANYON_BIOME",
    "x": 305,
    "y": 35,
    "flag": "pd_tr_canyon_biome_79",
@@ -5956,6 +6965,28 @@
   },
   {
    "map": "CANYON_BIOME",
+   "x": 244,
+   "y": 13,
+   "flag": "pd_tr_canyon_biome_138",
+   "item": "GHOST_TERA_SHARD",
+   "num": 17,
+   "name": "Ghost Tera Shard",
+   "rare": false,
+   "src": "su2_area03_event_item_ball_93"
+  },
+  {
+   "map": "CANYON_BIOME",
+   "x": 257,
+   "y": 9,
+   "flag": "pd_tr_canyon_biome_139",
+   "item": "POISON_TERA_SHARD",
+   "num": 14,
+   "name": "Poison Tera Shard",
+   "rare": false,
+   "src": "su2_area03_event_item_ball_94"
+  },
+  {
+   "map": "CANYON_BIOME",
    "x": 217,
    "y": 48,
    "flag": "pd_tr_canyon_biome_80",
@@ -5964,6 +6995,17 @@
    "name": "Full Heal",
    "rare": false,
    "src": "su2_area03_event_item_ball_95"
+  },
+  {
+   "map": "CANYON_BIOME",
+   "x": 253,
+   "y": 69,
+   "flag": "pd_tr_canyon_biome_140",
+   "item": "FLYING_TERA_SHARD",
+   "num": 14,
+   "name": "Flying Tera Shard",
+   "rare": false,
+   "src": "su2_area03_event_item_ball_96"
   },
   {
    "map": "CANYON_BIOME",
@@ -6231,6 +7273,17 @@
   },
   {
    "map": "TERARIUM_PLAZA",
+   "x": 39,
+   "y": 53,
+   "flag": "pd_tr_terarium_plaza_37",
+   "item": "STEEL_TERA_SHARD",
+   "num": 6,
+   "name": "Steel Tera Shard",
+   "rare": false,
+   "src": "su2_area04_event_item_ball"
+  },
+  {
+   "map": "TERARIUM_PLAZA",
    "x": 48,
    "y": 77,
    "flag": "pd_tr_terarium_plaza_16",
@@ -6253,6 +7306,28 @@
   },
   {
    "map": "POLAR_BIOME",
+   "x": 289,
+   "y": 353,
+   "flag": "pd_tr_polar_biome_102",
+   "item": "BUG_TERA_SHARD",
+   "num": 17,
+   "name": "Bug Tera Shard",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_100"
+  },
+  {
+   "map": "POLAR_BIOME",
+   "x": 313,
+   "y": 364,
+   "flag": "pd_tr_polar_biome_103",
+   "item": "DARK_TERA_SHARD",
+   "num": 7,
+   "name": "Dark Tera Shard",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_101"
+  },
+  {
+   "map": "POLAR_BIOME",
    "x": 307,
    "y": 326,
    "flag": "pd_tr_polar_biome_9",
@@ -6261,6 +7336,17 @@
    "name": "Great Ball",
    "rare": false,
    "src": "su2_area04_event_item_ball_102"
+  },
+  {
+   "map": "POLAR_BIOME",
+   "x": 326,
+   "y": 310,
+   "flag": "pd_tr_polar_biome_104",
+   "item": "ICE_TERA_SHARD",
+   "num": 14,
+   "name": "Ice Tera Shard",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_103"
   },
   {
    "map": "POLAR_BIOME",
@@ -6286,6 +7372,61 @@
   },
   {
    "map": "POLAR_BIOME",
+   "x": 387,
+   "y": 336,
+   "flag": "pd_tr_polar_biome_105",
+   "item": "NORMAL_TERA_SHARD",
+   "num": 18,
+   "name": "Normal Tera Shard",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_107"
+  },
+  {
+   "map": "POLAR_BIOME",
+   "x": 406,
+   "y": 321,
+   "flag": "pd_tr_polar_biome_106",
+   "item": "GHOST_TERA_SHARD",
+   "num": 15,
+   "name": "Ghost Tera Shard",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_108"
+  },
+  {
+   "map": "POLAR_BIOME",
+   "x": 377,
+   "y": 320,
+   "flag": "pd_tr_polar_biome_107",
+   "item": "FIGHTING_TERA_SHARD",
+   "num": 13,
+   "name": "Fighting Tera Shard",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_109"
+  },
+  {
+   "map": "POLAR_BIOME",
+   "x": 465,
+   "y": 399,
+   "flag": "pd_tr_polar_biome_108",
+   "item": "GRASS_TERA_SHARD",
+   "num": 11,
+   "name": "Grass Tera Shard",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_11"
+  },
+  {
+   "map": "POLAR_BIOME",
+   "x": 428,
+   "y": 266,
+   "flag": "pd_tr_polar_biome_109",
+   "item": "DARK_TERA_SHARD",
+   "num": 18,
+   "name": "Dark Tera Shard",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_110"
+  },
+  {
+   "map": "POLAR_BIOME",
    "x": 424,
    "y": 316,
    "flag": "pd_tr_polar_biome_12",
@@ -6294,6 +7435,17 @@
    "name": "Hasty Mint",
    "rare": false,
    "src": "su2_area04_event_item_ball_111"
+  },
+  {
+   "map": "POLAR_BIOME",
+   "x": 470,
+   "y": 293,
+   "flag": "pd_tr_polar_biome_110",
+   "item": "WATER_TERA_SHARD",
+   "num": 16,
+   "name": "Water Tera Shard",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_112"
   },
   {
    "map": "POLAR_BIOME",
@@ -6473,6 +7625,17 @@
   },
   {
    "map": "POLAR_BIOME",
+   "x": 421,
+   "y": 436,
+   "flag": "pd_tr_polar_biome_111",
+   "item": "FIGHTING_TERA_SHARD",
+   "num": 12,
+   "name": "Fighting Tera Shard",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_27"
+  },
+  {
+   "map": "POLAR_BIOME",
    "x": 378,
    "y": 418,
    "flag": "pd_tr_polar_biome_28",
@@ -6492,6 +7655,17 @@
    "name": "Exp. Candy M",
    "rare": false,
    "src": "su2_area04_event_item_ball_29"
+  },
+  {
+   "map": "TERARIUM_PLAZA",
+   "x": 31,
+   "y": 32,
+   "flag": "pd_tr_terarium_plaza_38",
+   "item": "POISON_TERA_SHARD",
+   "num": 8,
+   "name": "Poison Tera Shard",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_3"
   },
   {
    "map": "POLAR_BIOME",
@@ -6517,6 +7691,28 @@
   },
   {
    "map": "POLAR_BIOME",
+   "x": 263,
+   "y": 485,
+   "flag": "pd_tr_polar_biome_112",
+   "item": "ROCK_TERA_SHARD",
+   "num": 8,
+   "name": "Rock Tera Shard",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_32"
+  },
+  {
+   "map": "POLAR_BIOME",
+   "x": 266,
+   "y": 410,
+   "flag": "pd_tr_polar_biome_113",
+   "item": "STEEL_TERA_SHARD",
+   "num": 19,
+   "name": "Steel Tera Shard",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_33"
+  },
+  {
+   "map": "POLAR_BIOME",
    "x": 220,
    "y": 376,
    "flag": "pd_tr_polar_biome_32",
@@ -6525,6 +7721,28 @@
    "name": "Hyper Potion",
    "rare": false,
    "src": "su2_area04_event_item_ball_34"
+  },
+  {
+   "map": "POLAR_BIOME",
+   "x": 219,
+   "y": 416,
+   "flag": "pd_tr_polar_biome_114",
+   "item": "FIRE_TERA_SHARD",
+   "num": 13,
+   "name": "Fire Tera Shard",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_35"
+  },
+  {
+   "map": "POLAR_BIOME",
+   "x": 200,
+   "y": 458,
+   "flag": "pd_tr_polar_biome_115",
+   "item": "FLYING_TERA_SHARD",
+   "num": 18,
+   "name": "Flying Tera Shard",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_36"
   },
   {
    "map": "POLAR_BIOME",
@@ -6561,6 +7779,28 @@
   },
   {
    "map": "POLAR_BIOME",
+   "x": 487,
+   "y": 422,
+   "flag": "pd_tr_polar_biome_116",
+   "item": "WATER_TERA_SHARD",
+   "num": 9,
+   "name": "Water Tera Shard",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_4"
+  },
+  {
+   "map": "POLAR_BIOME",
+   "x": 131,
+   "y": 406,
+   "flag": "pd_tr_polar_biome_117",
+   "item": "PSYCHIC_TERA_SHARD",
+   "num": 8,
+   "name": "Psychic Tera Shard",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_40"
+  },
+  {
+   "map": "POLAR_BIOME",
    "x": 191,
    "y": 398,
    "flag": "pd_tr_polar_biome_36",
@@ -6569,6 +7809,17 @@
    "name": "Premier Ball",
    "rare": false,
    "src": "su2_area04_event_item_ball_41"
+  },
+  {
+   "map": "POLAR_BIOME",
+   "x": 109,
+   "y": 419,
+   "flag": "pd_tr_polar_biome_118",
+   "item": "ELECTRIC_TERA_SHARD",
+   "num": 9,
+   "name": "Electric Tera Shard",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_42"
   },
   {
    "map": "POLAR_BIOME",
@@ -6627,6 +7878,17 @@
   },
   {
    "map": "POLAR_BIOME",
+   "x": 157,
+   "y": 337,
+   "flag": "pd_tr_polar_biome_119",
+   "item": "GRASS_TERA_SHARD",
+   "num": 14,
+   "name": "Grass Tera Shard",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_48"
+  },
+  {
+   "map": "POLAR_BIOME",
    "x": 159,
    "y": 286,
    "flag": "pd_tr_polar_biome_41",
@@ -6635,6 +7897,17 @@
    "name": "Exp. Candy M",
    "rare": false,
    "src": "su2_area04_event_item_ball_49"
+  },
+  {
+   "map": "POLAR_BIOME",
+   "x": 451,
+   "y": 423,
+   "flag": "pd_tr_polar_biome_120",
+   "item": "GHOST_TERA_SHARD",
+   "num": 10,
+   "name": "Ghost Tera Shard",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_5"
   },
   {
    "map": "POLAR_BIOME",
@@ -6649,6 +7922,39 @@
   },
   {
    "map": "POLAR_BIOME",
+   "x": 195,
+   "y": 227,
+   "flag": "pd_tr_polar_biome_121",
+   "item": "DRAGON_TERA_SHARD",
+   "num": 6,
+   "name": "Dragon Tera Shard",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_51"
+  },
+  {
+   "map": "POLAR_BIOME",
+   "x": 198,
+   "y": 216,
+   "flag": "pd_tr_polar_biome_122",
+   "item": "STRAWBERRY_SWEET",
+   "num": 1,
+   "name": "Strawberry Sweet",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_52"
+  },
+  {
+   "map": "POLAR_BIOME",
+   "x": 235,
+   "y": 197,
+   "flag": "pd_tr_polar_biome_123",
+   "item": "NORMAL_TERA_SHARD",
+   "num": 7,
+   "name": "Normal Tera Shard",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_53"
+  },
+  {
+   "map": "POLAR_BIOME",
    "x": 267,
    "y": 155,
    "flag": "pd_tr_polar_biome_43",
@@ -6657,6 +7963,17 @@
    "name": "Comet Shard",
    "rare": false,
    "src": "su2_area04_event_item_ball_54"
+  },
+  {
+   "map": "POLAR_BIOME",
+   "x": 270,
+   "y": 185,
+   "flag": "pd_tr_polar_biome_124",
+   "item": "GROUND_TERA_SHARD",
+   "num": 10,
+   "name": "Ground Tera Shard",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_55"
   },
   {
    "map": "POLAR_BIOME",
@@ -6737,6 +8054,50 @@
   },
   {
    "map": "POLAR_BIOME",
+   "x": 222,
+   "y": 208,
+   "flag": "pd_tr_polar_biome_125",
+   "item": "ROCK_TERA_SHARD",
+   "num": 17,
+   "name": "Rock Tera Shard",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_62"
+  },
+  {
+   "map": "POLAR_BIOME",
+   "x": 219,
+   "y": 228,
+   "flag": "pd_tr_polar_biome_126",
+   "item": "FAIRY_TERA_SHARD",
+   "num": 12,
+   "name": "Fairy Tera Shard",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_63"
+  },
+  {
+   "map": "POLAR_BIOME",
+   "x": 200,
+   "y": 278,
+   "flag": "pd_tr_polar_biome_127",
+   "item": "ICE_TERA_SHARD",
+   "num": 11,
+   "name": "Ice Tera Shard",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_64"
+  },
+  {
+   "map": "POLAR_BIOME",
+   "x": 175,
+   "y": 268,
+   "flag": "pd_tr_polar_biome_128",
+   "item": "DRAGON_TERA_SHARD",
+   "num": 19,
+   "name": "Dragon Tera Shard",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_65"
+  },
+  {
+   "map": "POLAR_BIOME",
    "x": 151,
    "y": 295,
    "flag": "pd_tr_polar_biome_51",
@@ -6745,6 +8106,17 @@
    "name": "Protein",
    "rare": false,
    "src": "su2_area04_event_item_ball_66"
+  },
+  {
+   "map": "POLAR_BIOME",
+   "x": 185,
+   "y": 293,
+   "flag": "pd_tr_polar_biome_129",
+   "item": "POISON_TERA_SHARD",
+   "num": 17,
+   "name": "Poison Tera Shard",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_67"
   },
   {
    "map": "POLAR_BIOME",
@@ -6836,6 +8208,17 @@
   },
   {
    "map": "POLAR_BIOME",
+   "x": 280,
+   "y": 361,
+   "flag": "pd_tr_polar_biome_130",
+   "item": "FIRE_TERA_SHARD",
+   "num": 12,
+   "name": "Fire Tera Shard",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_75"
+  },
+  {
+   "map": "POLAR_BIOME",
    "x": 310,
    "y": 404,
    "flag": "pd_tr_polar_biome_60",
@@ -6869,6 +8252,39 @@
   },
   {
    "map": "POLAR_BIOME",
+   "x": 265,
+   "y": 258,
+   "flag": "pd_tr_polar_biome_131",
+   "item": "BUG_TERA_SHARD",
+   "num": 8,
+   "name": "Bug Tera Shard",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_79"
+  },
+  {
+   "map": "POLAR_BIOME",
+   "x": 472,
+   "y": 412,
+   "flag": "pd_tr_polar_biome_132",
+   "item": "FLYING_TERA_SHARD",
+   "num": 7,
+   "name": "Flying Tera Shard",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_8"
+  },
+  {
+   "map": "POLAR_BIOME",
+   "x": 228,
+   "y": 236,
+   "flag": "pd_tr_polar_biome_133",
+   "item": "GROUND_TERA_SHARD",
+   "num": 15,
+   "name": "Ground Tera Shard",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_80"
+  },
+  {
+   "map": "POLAR_BIOME",
    "x": 283,
    "y": 282,
    "flag": "pd_tr_polar_biome_63",
@@ -6891,6 +8307,17 @@
   },
   {
    "map": "POLAR_BIOME",
+   "x": 295,
+   "y": 209,
+   "flag": "pd_tr_polar_biome_134",
+   "item": "FAIRY_TERA_SHARD",
+   "num": 13,
+   "name": "Fairy Tera Shard",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_83"
+  },
+  {
+   "map": "POLAR_BIOME",
    "x": 330,
    "y": 256,
    "flag": "pd_tr_polar_biome_65",
@@ -6899,6 +8326,17 @@
    "name": "Revive",
    "rare": false,
    "src": "su2_area04_event_item_ball_84"
+  },
+  {
+   "map": "POLAR_BIOME",
+   "x": 299,
+   "y": 222,
+   "flag": "pd_tr_polar_biome_135",
+   "item": "PSYCHIC_TERA_SHARD",
+   "num": 17,
+   "name": "Psychic Tera Shard",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_85"
   },
   {
    "map": "POLAR_BIOME",
@@ -7020,6 +8458,17 @@
    "name": "Careful Mint",
    "rare": false,
    "src": "su2_area04_event_item_ball_96"
+  },
+  {
+   "map": "POLAR_BIOME",
+   "x": 465,
+   "y": 93,
+   "flag": "pd_tr_polar_biome_136",
+   "item": "ELECTRIC_TERA_SHARD",
+   "num": 16,
+   "name": "Electric Tera Shard",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_97"
   },
   {
    "map": "POLAR_BIOME",
@@ -7306,6 +8755,17 @@
    "name": "Great Ball",
    "rare": false,
    "src": "su2_city_event_item_ball_1"
+  },
+  {
+   "map": "TERARIUM_PLAZA",
+   "x": 72,
+   "y": 84,
+   "flag": "pd_tr_terarium_plaza_39",
+   "item": "GOLD_BOTTLE_CAP",
+   "num": 1,
+   "name": "Gold Bottle Cap",
+   "rare": false,
+   "src": "su2_city_event_item_ball_10"
   },
   {
    "map": "TERARIUM_PLAZA",

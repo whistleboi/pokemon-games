@@ -123,7 +123,7 @@ lap("the walk")
 
 print("116) the item balls, and the file's wild Pokemon")
 _balls = [(k, t) for k in (UU, UL) for t, o in st[k].people.items() for c in _opts(o) if isinstance(c, dict) and c.get("text") == "Item ball"]
-check(len(_balls) == 20 and all(near(seen[k], t) for k, t in _balls), f"20 item balls, each reached ({len(_balls)})")
+check(len(_balls) == 51 and all(near(seen[k], t) for k, t in _balls), f"51 item balls (12-10: the Tera Shards too), each reached ({len(_balls)})")
 _tmb = next((k, t, c) for k, t in _balls for c in _opts(st[k].people[t]) if isinstance(c, dict)
             and any(str(i).startswith("TM") for i in ((c.get("event") or {}).get("gift_item") or {})))
 _tmn = next(i for i in _tmb[2]["event"]["gift_item"] if str(i).startswith("TM"))
