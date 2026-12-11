@@ -441,7 +441,7 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 - League Club members: one team each (the Terarium is after The Way Home); their battle pictures are Paldea students' / Black 2 Ace Trainers' stand-ins; they walk on Blueberry's own student sheets.
 - Item balls: Tera Shards, Sweets and any item not in our game skipped (terarium_content.json's skipped list; the evolution items were re-checked 12-10 - see the Surf/Store note below). Hidden items: (area, biome) pairs with no table skipped (cache/hidden_biome_su2.json, read off hiddenItemBiomeTable_su2).
 - Terarium Surf (12-10, dev/builders/terarium_surf.py): Scarlet's water rows (pokedata_su2 biomes 8/9/10/18, cave 23), swimmers only, each kept to the map whose land pool has it; the water starters stay upgrade-only (not by Surf). The Central Plaza's water gets all four biomes' swimmers together (our pick: the file has no plaza rows). Torchlit Labyrinth's 92 water tiles have no cave-water rows: it takes the Canyon's Surf table (the biome over it). Hisuian Qwilfish kept as 211, as the Polar land pool has it.
-- Wild Pokemon: where each lives from IGN's Blueberry Pokedex (the file's biome numbers aren't the maps); weights from the file's pokedata_su2. One pool per map (no per-biome, time-of-day or water pools); the 30 small caves take their biome's pool. Torchlit Labyrinth's upgrade comes with Coastal's, Chargestone's with Polar's.
+- Wild Pokemon: where each lives from IGN's Blueberry Pokedex (the file's biome numbers aren't the maps); weights from the file's pokedata_su2. One pool per map (no per-biome, time-of-day or water pools); the 30 small caves take their biome's pool. Chargestone's upgrade comes with Polar's. Torchlit Labyrinth has no upgrade: IGN's Blueberry Pokedex lists no upgrade-only Pokemon there (F3b).
 
 ## The Indigo Disk's arrival, D3-C (paldea-2, 12-10; IGN's walkthrough pages)
 - The flight (src/states/blueberry_flight.py): Scarlet's own sky (the live-3D sky picture) scrolls behind; the sea, the plane, Blueberry Academy and Paldea's coast are drawn in code - stand-ins till Jordan has art. Words ours. The exchange desks (one in each Entrance Hall, after the first flight) are ours: in Scarlet you fly from the academies' fronts.
@@ -615,3 +615,24 @@ Still to verify:
 - A31: the file's last row (3-6 stars 30/35/25/10) is kept. Serebii shows 30/40/30 plus one 6-star a day.
 - A34: Paldea's mainland pools have no Scarlet / Violet split, apart from Gulpin's two areas. Bulbapedia's pages mark each species' version. A full pass over every area's version, the biome-number names, the 0.0% rows and Poco Path's biome mix is still open.
 - A35: Kitakami's after-ending levels (Mossfell 62, Fellhorn 70, Barrens 60, Wilds 51) are still estimates. Serebii and the saved pages give no after-ending band for these four.
+
+## Final pass, batch 3b: the Encyclopedia's DLC oddities (paldea-2, 12-10)
+Fixed:
+- Trainer forms. The content readers dropped every trainer's form. kanto_handoff/paldea_rom_tools/form_ids.py is now the one table, used by paldea_content, kitakami_content, terarium_content, blueberry_teams and dev/builders/paldea_postgame.py. It covers regional forms, Paldean Tauros and Wooper, Rotom, Oricorio, Lycanroc, Basculin and Flabebe's colours. 47 teams changed, for example:
+  - Leo: Alolan Diglett, Grimer and Exeggutor.
+  - Cia: Alolan Dugtrio, Exeggutor and Sandslash.
+  - Lacey, Felicia and Jacq: Galarian Slowbro.
+  - Dendra: Blaze and Aqua Tauros.
+  - Crispin: Heat Rotom.
+  - Grusha (Club Room): Alolan Ninetales.
+  - Tyme (Club Room): Dusk Lycanroc.
+- dlc_id (the menu-era "The Indigo Disk" mission, closed by a flag nothing sets) is gone; the walked indigo_m0-m3 tell the story.
+- The four biomes' menu trainer_pools (12 "League Club" copies each, at other levels) are empty, as Paldea's mainland pools are. Their trainers stand on the maps.
+Signed off:
+- Chespin in the upgraded Polar and Canyon Biomes and Chargestone Cavern: IGN's Blueberry Pokedex.
+- Yun Hee, Sophie and Harry on the plaza map: they stand on its outer ring, which Jordan's cut joins to the biomes. Sophie's raised patch is entered from the Savanna through the ring's exit tiles.
+- "Pokémon Center" in the plaza text is good UTF-8; the odd character came from the reader's codec.
+- Briar's "man in a coat at the front gate" is canon (IGN). He is Snacksworth, planned as F11b.
+Still to verify:
+- Cosmetic forms keep one look, because our game draws only one for each: Minior's colours, Alcremie, Deerling / Sawsbuck seasons (seasons.py turns the looks), East Sea Shellos / Gastrodon, Squawkabilly, female Meowstic / Indeedee / Oinkologne, Dudunsparce, Low Key Toxtricity, Florges's flowers.
+- Leftovers for F9/F11: the plaza's and Blueberry Academy's travel menus to the menu Terarium ("Return to Mesagoza"), Drayton's trial area list, the menu-only AREA_ZERO_UNDERDEPTHS, and the Pecharunt / Paradox battles running through "kalos_story" code (the name only).
