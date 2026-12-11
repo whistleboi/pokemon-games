@@ -8,7 +8,7 @@ alola_b14	64	2026-12-09
 alola_b15	40	2026-12-06
 alola_b16	30	2026-12-09
 alola_b17	21	2026-12-06
-alola_b18	41	2026-12-09
+alola_b18	66	2026-12-10
 alola_b19_battle	68	2026-12-06
 alola_b19_scripts	10	2026-12-06
 alola_b19_world	60	2026-12-06
@@ -29,7 +29,7 @@ area_changes	146	2026-11-24
 battle2	14	2026-11-24
 battle_bg	61	2026-12-09
 battle_intros	81	2026-11-24
-battle_points	68	2026-12-10
+battle_points	71	2026-12-10
 canon_species	9	2026-11-24
 canon_species_alola	1	2026-12-06
 canon_species_galar	8	2026-12-08
@@ -285,7 +285,7 @@ unova_b4a	50	2026-11-24
 unova_b4b	57	2026-11-24
 unova_b4c	45	2026-11-24
 unova_b5a	43	2026-11-24
-unova_b5b	68	2026-11-24
+unova_b5b	88	2026-12-10
 unova_b6a	66	2026-11-24
 unova_b6b	52	2026-11-24
 unova_b7a	35	2026-11-24

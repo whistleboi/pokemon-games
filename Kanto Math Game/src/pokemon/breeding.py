@@ -226,4 +226,6 @@ def on_travel(game, rng=random):
             p.egg_steps = getattr(p, "egg_steps", 0) + (2 if helpers else 1)
             if p.egg_steps >= HATCH_TRAVELS and ready is None:
                 ready = i
+    if ready is not None:   # (Eggs hatched, all told: the Battle Tree's IV judge looks once you've hatched 21)
+        story.story_flags["eggs_hatched"] = int(story.story_flags.get("eggs_hatched", 0) or 0) + 1
     return ready, lines

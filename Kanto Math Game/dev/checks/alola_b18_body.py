@@ -94,7 +94,7 @@ from src.world import frontier as _fr, battle_tree as _bt
 from src.states.systems.pick_list import PickListState as _PL
 _tm18c = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _bt_ppl = [c for o in _tm18c["BATTLE_TREE"]["people"] for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict)]
-_multi = [c for c in _bt_ppl if (c.get("event") or {}).get("world") == "battle_tree"]
+_multi = [c for c in _bt_ppl if (c.get("event") or {}).get("world") == "battle_tree" and (c.get("event") or {}).get("multi")]
 check(len(_multi) == 1 and _multi[0]["event"].get("multi") and _multi[0]["condition"] == ["al_tree_met"],
       f"the Battle Tree's Multi Battle counter, open once you've met Red and Blue ({[c.get('text') for c in _multi]})")
 check(sorted(c.get("facility") for c in _bt_ppl if c.get("action") == "FRONTIER") == ["tree", "tree_double"],
@@ -127,6 +127,9 @@ check(_ok and type(cur).__name__ in _BATTLES18c and getattr(_b, "frontier", None
       f"Single Battles: the streak's first battle ({type(cur).__name__}, {_foe.get('name')})")
 if type(cur).__name__ in _BATTLES18c:
     said.clear()
+    story.story_flags["battle_points"] = 0   # (batch 20: scouting costs SCOUT_BP - a win's BP isn't enough)
+    from src.world import battle_points as _bp18
+    _bp18.add_bp(story, _bt.SCOUT_BP)
     win(cur)
 _pick = until(("PickListState",), 400)
 check(isinstance(_pick, _PL) and "SCOUT" in _pick.title and _fr.wins(g, "tree") == 1 and "BP" in heard(),
@@ -151,6 +154,7 @@ check(len(story.story_flags[_bt.SCOUTED]) == _bt.SCOUT_KEEP and _bt.scouted(g)[3
 print("18c 3) the Multi counter: pick a partner, then a tag battle")
 story.story_flags[_bt.SCOUTED] = [{"name": _foe.get("name") or "Ace Trainer Test", "class": _foe.get("class"),
                                    "sprite": _foe.get("sprite"), "team": (_foe.get("team") or [1, 4])[:2]}]
+story.player_team = story.player_team[:2]   # (batch 20: the Multi Battles take exactly two)
 for _p in story.player_team:
     _p.current_hp = _p.get_max_hp()
 st = town("BATTLE_TREE", (20, 20))
@@ -211,5 +215,106 @@ settle(80)
 check(type(g.current_state).__name__ == "WalkTownState" and _at18c.counted(story) == 1 and "Hall of Fame" in heard()
       and not g.current_state.__dict__.get("rang"),
       f"then back in the chamber: the defense counted, said so ({type(g.current_state).__name__}; {heard()[-120:]})")
+
+print("20) the Battle Tree's own Trainers, the shops, prizes, rules, Lillie (batch 20)")
+from src.world import battle_points as _bp20, alola_version as _av20
+from src.pokemon import items as _it20, breeding as _br20
+_td = _bt.tree_data(g)
+check(len(_td["sets"]) == 999 and _td["sets"][0][0] == 689 and len(_td["trainers"]) == 190 and len(_td["special"]) == 12
+      and _td["lillie"], "assets/data/alola_tree.json: Ultra Moon's 999 sets (set 0 Rada's Barbaracle), 190 Trainers, 12 special")
+story.player_team = [mk(724), mk(745), mk(784)]
+for _k in [k for k in story.story_flags if k.startswith("frontier_tree")]:
+    story.story_flags.pop(_k, None)
+_ok20 = True
+for _i in range(30):
+    _t = _fr.next_trainer(g, "tree")
+    _sp = [_bt._species(g, p) for p in _t["team"]]
+    _hd = [h for h in _t.get("held") or [] if h]
+    _ok20 &= (len(_t["team"]) == 3 and len(set(_sp)) == 3 and len(set(_hd)) == len(_hd)
+              and all(str(p) in _t["movesets"] for p in _t["team"]) and _t["name"] in {x["name"] for x in _td["trainers"]})
+check(_ok20, f"a Single Battle foe: one of the Tree's Trainers, three of their sets, no two alike ({_t['name']}, {_t['team']})")
+_t = _fr.next_trainer(g, "tree_double")
+check(len(_t["team"]) == 4 and _t.get("double"), f"a Double Battle foe brings four ({_t['name']})")
+_weak = {x["name"] for x in _td["trainers"][:len(_td["trainers"]) // 4]}
+check(all(_bt.tree_trainer(g, "tree")["name"] in _weak for _ in range(20)), "a new streak draws from the weakest Trainers")
+story.story_flags["alola_version"] = "MOON"
+story.story_flags["frontier_tree_super_wins"] = 1
+_sps = {_bt.tree_trainer(g, "tree_super")["name"] for _ in range(60)}
+check(_sps and all(n.split()[-1] in _td["special"] for n in _sps) and not {"Kiawe", "Plumeria", "Sina"} & {n.split()[-1] for n in _sps},
+      f"the Super course's special Trainers, the Moon side's ({sorted(_sps)[:4]})")
+story.story_flags["frontier_tree_super_wins"] = 0
+story.story_flags["frontier_tree_wins"] = _fr.goal(g, "tree")
+_lg20 = _fr.next_trainer(g, "tree")
+check(_lg20["name"] == "Battle Legend Red" and _lg20["class"] == "BATTLE_LEGEND", "Red at the top: the Battle Legend class")
+story.story_flags.pop("al_tree_megastones", None)
+for _st20 in ("CHARIZARDITE_X", "CHARIZARDITE_Y", "VENUSAURITE", "BLASTOISINITE"):
+    story.inventory.pop(_st20, None)
+_l20 = _fr.after_battle(g, "tree", True)
+check(all(story.inventory.get(k) == 1 for k in ("CHARIZARDITE_X", "CHARIZARDITE_Y", "VENUSAURITE", "BLASTOISINITE"))
+      and any("Red handed you" in l for l in _l20), "Red's four Mega Stones after the first Battle Legend")
+story.story_flags["frontier_tree_wins"] = _fr.goal(g, "tree")
+_fr.after_battle(g, "tree", True)
+check(story.inventory.get("CHARIZARDITE_X") == 1, "...only once")
+
+story.player_team = [mk(724), mk(745), mk(784), mk(25)]
+check(_bt.rule_problem(g, "tree") and "exactly 3" in _bt.rule_problem(g, "tree")[0], "Single Battles: exactly three Pokemon")
+check(_bt.rule_problem(g, "tree_double") is None, "Double Battles: four")
+story.player_team = [mk(724), mk(724), mk(784)]
+check(_bt.rule_problem(g, "tree") and "same Pokemon" in _bt.rule_problem(g, "tree")[0], "no two of the same Pokemon")
+story.player_team = [mk(724), mk(745), mk(784)]
+story.player_team[0].held_item = story.player_team[1].held_item = "LEFTOVERS"
+check(_bt.rule_problem(g, "tree") and "same item" in _bt.rule_problem(g, "tree")[0], "no two of the same held item")
+story.player_team = [mk(150), mk(745), mk(784)]
+check(_bt.rule_problem(g, "tree") is None and _bt.rule_problem(g, "tree_super"), "legends: the normal course yes, the Super course no")
+story.player_team = [mk(724), mk(745)]
+check(_bt.rule_problem(g, "tree_multi") is None, "Multi Battles: two")
+
+_shops = {c.get("shop") for c in _bt_ppl if c.get("action") == "BP_SHOP"}
+check(_shops == {"usum_tree_left", "usum_tree_middle", "usum_tree_right"}
+      and [len(_bp20.stock(g, k)) for k in ("usum_tree_left", "usum_tree_middle", "usum_tree_right")] == [12, 21, 42],
+      f"the three exchange counters, stocked as Ultra Sun / Ultra Moon's ({sorted(_shops)})")
+_tut = [c for c in _bt_ppl if (c.get("event") or {}).get("tutor")]
+check(len(_tut) == 1 and len(_tut[0]["event"]["tutor"]["choices"]) == 18 and _tut[0]["event"]["tutor"]["bp_costs"]["LIQUIDATION"] == 16,
+      "the Move Tutor: USUM's 18 moves for BP")
+
+story.story_flags.pop(_bt.PRIZE_FLAG, None)
+for _k in [k for k in story.story_flags if k.startswith("frontier_tree") and k.endswith("_best")]:
+    story.story_flags.pop(_k, None)
+story.story_flags["frontier_tree_double_best"] = 5
+for _k in ("MOOMOO_MILK", "PP_UP", "RARE_CANDY", "BOTTLE_CAP"):
+    story.inventory.pop(_k, None)
+_pz = _bt.give_prizes(g)
+check([story.inventory.get(k, 0) for k in ("MOOMOO_MILK", "PP_UP", "RARE_CANDY", "BOTTLE_CAP")] == [1, 1, 1, 0]
+      and "8" in _pz[-1], f"the receptionist's prizes for a 5-win streak ({_pz})")
+check(story.inventory.get("MOOMOO_MILK") == 1 and "Reach 8" in _bt.give_prizes(g)[0], "...each once")
+
+_said20 = []
+story.story_flags["eggs_hatched"] = 3
+_bt.event(st, {"world": "battle_tree", "judge": True}, [], _said20.extend)
+check(_said20 and "21" in _said20[0] and "3" in _said20[0], f"the IV judge: not before 21 Eggs ({_said20[:1]})")
+_said20.clear()
+story.story_flags["eggs_hatched"] = 21
+_bt.event(st, {"world": "battle_tree", "judge": True}, [], _said20.extend)
+check(len(_said20) >= 3 and "potential" in _said20[1], f"...then he judges your lead ({_said20[1:2]})")
+_egg = mk(25)
+_br20.make_unhatched(g, _egg, steps=_br20.HATCH_TRAVELS - 1)
+story.player_team = [mk(724), _egg]
+_br20.on_travel(g)
+check(story.story_flags["eggs_hatched"] == 22, "an Egg ready to hatch counts")
+
+_cap = mk(25)
+_cap.ivs = {k: 3 for k in ("HP", "ATTACK", "DEFENSE", "SPATK", "SPDEF", "SPEED")}
+check(_it20.use_more(g, _cap, "GOLD_BOTTLE_CAP")[0] and set(_cap.ivs.values()) == {31}
+      and not _it20.use_more(g, _cap, "GOLD_BOTTLE_CAP")[0], "the Gold Bottle Cap: every IV to the top")
+
+_lab20 = _tm18c["HAUOLI_OUTSKIRTS"]["rooms"]["lab"]
+_lil = [c for o in _lab20["people"] for c in (o if isinstance(o, list) else [o]) if c.get("text") == "Lillie"]
+check(len(_lil) == 2 and _lil[0]["condition"] == ["al_rr_end", "not:al_tree_lillie"], "Lillie in Kukui's lab after Episode RR")
+story.story_flags.pop(_bt.LILLIE_FLAG, None)
+check("Lillie" not in [t["key"] for t in _bt.scouted(g)], "...not a partner before")
+_bt.event(st, _lil[0]["event"], _lil[0]["event"]["lines"], lambda l: None)
+_lp = [t for t in _bt.scouted(g) if t["key"] == "Lillie"]
+check(bool(_lp) and len(_lp[0]["team"]) == 2,
+      f"...then on the Tree's partner list with her two ({_lp and _lp[0]['team']})")
 
 print(f"\n##### {len(fails)} failures")

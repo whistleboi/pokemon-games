@@ -4348,6 +4348,9 @@ PWT_LOBBY = room(192, {
                   {"as": 0, "lines": ["Roxie: Next time, it's you and me!"], "leave": [17, 15]}]},
     ])
 PWT_LOBBY["title"] = "PWT Hall"
+# (12-10: the terminal by the left desk - the tournament board - runs the Download Tournaments; Black 2's were sent over
+#  Wi-Fi: src/world/pwt.py, their teams Bulbapedia's)
+PWT_LOBBY["sign_events"] = {"13,6": {"text": "Download terminal", "action": "EVENT", "event": {"world": "pwt", "desk": "download"}}}
 PWT_STADIUM = room(193, {}, {}, (0, 0), stairs={192: ("v", "ROOM:lobby")})
 PWT_STADIUM["title"] = "PWT Stadium"
 PWT_STADIUM["barred"] = [{"tiles": [[42, y] for y in range(14, 17)], "when": {"condition": ["b2_pwt_run"]},
