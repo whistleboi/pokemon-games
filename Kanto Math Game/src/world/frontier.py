@@ -344,7 +344,7 @@ def intro_lines(game, fac):
         return [f"Welcome to the {name}! Win {g} {'double' if fac in DOUBLES else 'single'} battles in a row and {BRAINS[fac][0]} will battle you.",
                 "Your team will be healed before every battle. This way to the battle room!"]
     if w == 0 and fac in MAISONS:
-        return [f"Welcome to the Battle Maison! Win {g} {'double' if fac in DOUBLES else 'single'} battles in a row and the Chatelaine will battle you.",
+        return [f"Welcome to the Battle Maison! Win {g} {battle_word(fac)} battles in a row and the Chatelaine will battle you.",
                 "Your team will be healed before every battle. This way to the battle room!"]
     if w == 0:
         return [f"Welcome to the {name}! Win {g} battles in a row to face its Frontier Brain.",
@@ -454,17 +454,53 @@ BRAINS["kmaison_multi"] = ("the Chatelaine sisters", "sd_evelyn.png", [57, 53, 4
 NAMES["kmaison_multi"] = "Battle Maison's Multi Battles"
 MAISONS.add("kmaison_multi")
 GEN4.add("kmaison_multi")
+# The Maison's Triple Battles (Chatelaine Dana) and Rotation Battles (Chatelaine Morgan) (12-11, Jordan: "Triple and rotation";
+# the engines are src/states/battle_triple.py and battle_rotation.py). X's teams from Bulbapedia's Battle Maison page (saved
+# in sources/kalos): six a side in a Triple Battle, four in a Rotation Battle; the Chatelaine's Normal team at the first
+# streak's end, her Super team after that.
+BRAINS.update({"kmaison3": ("Chatelaine Dana", "sd_dana.png", [221, 691, 547, 82, 203, 219], [144, 145, 146, 377, 378, 379], "Maison"),
+               "kmaison4": ("Chatelaine Morgan", "sd_morgan.png", [226, 586, 317, 707], [638, 639, 640, 380], "Maison")})
+BRAIN_MOVES.update({
+    "kmaison3": ({"221": ["BLIZZARD", "THRASH", "EARTHQUAKE", "HAIL"], "691": ["WATERFALL", "FACADE", "DOUBLE-TEAM", "POISON-TAIL"],
+                  "547": ["ENERGY-BALL", "MOONBLAST", "LEECH-SEED", "TAILWIND"], "82": ["THUNDERBOLT", "FLASH-CANNON", "SCREECH", "METAL-SOUND"],
+                  "203": ["PSYCHIC", "THUNDERBOLT", "ENERGY-BALL", "DAZZLING-GLEAM"], "219": ["OVERHEAT", "EARTH-POWER", "GYRO-BALL", "BODY-SLAM"]},
+                 {"144": ["FROST-BREATH", "REFLECT", "STEEL-WING", "U-TURN"], "145": ["THUNDER", "LIGHT-SCREEN", "RAIN-DANCE", "DRILL-PECK"],
+                  "146": ["OVERHEAT", "AIR-SLASH", "TAILWIND", "WILL-O-WISP"], "377": ["ICE-PUNCH", "ROCK-SLIDE", "DRAIN-PUNCH", "EARTHQUAKE"],
+                  "378": ["THUNDER", "BLIZZARD", "FOCUS-BLAST", "THUNDER-WAVE"], "379": ["ROCK-POLISH", "EARTHQUAKE", "IRON-HEAD", "THUNDER-PUNCH"]}),
+    "kmaison4": ({"226": ["AIR-SLASH", "SCALD", "WIDE-GUARD", "AQUA-RING"], "586": ["HORN-LEECH", "DOUBLE-EDGE", "MEGAHORN", "LEECH-SEED"],
+                  "317": ["STOCKPILE", "TOXIC", "PROTECT", "EARTHQUAKE"], "707": ["FLASH-CANNON", "RECYCLE", "DRAINING-KISS", "METAL-SOUND"]},
+                 {"638": ["METAL-BURST", "SACRED-SWORD", "QUICK-ATTACK", "IRON-HEAD"], "639": ["SWORDS-DANCE", "SACRED-SWORD", "EARTHQUAKE", "ROCK-SLIDE"],
+                  "640": ["LEAF-BLADE", "STONE-EDGE", "SACRED-SWORD", "PROTECT"], "380": ["CALM-MIND", "MIST-BALL", "DRAGON-PULSE", "RECOVER"]})})
+BRAIN_HELD.update({"kmaison3": (["PERSIM_BERRY", "BRIGHT_POWDER", "SITRUS_BERRY", "SHUCA_BERRY", "COLBUR_BERRY", "WHITE_HERB"],
+                                ["CHARTI_BERRY", "PETAYA_BERRY", "WHITE_HERB", "LUMINOUS_MOSS", "ZOOM_LENS", "KINGS_ROCK"]),
+                   "kmaison4": (["WACAN_BERRY", "SHELL_BELL", "BLACK_SLUDGE", "APICOT_BERRY"],
+                                ["MARANGA_BERRY", "SITRUS_BERRY", "COBA_BERRY", "LAX_INCENSE"])})
+NAMES.update({"kmaison3": "Battle Maison's Triple Battles", "kmaison4": "Battle Maison's Rotation Battles"})
+MAISONS.update({"kmaison3", "kmaison4"})
+GEN4.update({"kmaison3", "kmaison4"})
+TRIPLES = {"kmaison3": 6}     # (facility: how many each side brings)
+ROTATIONS = {"kmaison4": 4}
 _next_trainer = next_trainer
 
 
 def next_trainer(game, fac):
-    """As above; the Maison's doubles are double battles, its Chatelaine's four too."""
+    """As above; the Maison's doubles are double battles, its Chatelaine's four too; its triples and rotations theirs."""
     info = _next_trainer(game, fac)
     if fac in DOUBLES:
         info["double"] = True
         if len(info.get("team") or []) < 2:
             info["team"] = _team(game, _groups(game, fac), 2, fac=fac)
+    for table, key in ((TRIPLES, "triple"), (ROTATIONS, "rotation")):
+        if fac in table:
+            info[key] = True
+            if not info.get("is_boss_battle"):
+                info["team"] = _team(game, _groups(game, fac), table[fac], fac=fac)
     return info
+
+
+def battle_word(fac):
+    """single / double / triple / rotation: the kind of battle a facility's streak is."""
+    return ("triple" if fac in TRIPLES else "rotation" if fac in ROTATIONS else "double" if fac in DOUBLES else "single")
 
 
 # ---------------------------------------------------------------- Galar's Battle Tower (Wyndon, once Rose Tower; Galar batch 9)

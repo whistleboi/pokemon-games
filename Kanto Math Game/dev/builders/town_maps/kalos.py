@@ -2946,26 +2946,42 @@ LUMIOSE_PLAZAS_S["rooms"]["couture"]["barred"] = [{"tiles": _cb, "until": {"cond
                                                    "look": "unseen", "lines": ["Doorman: I'm so sorry - the boutique is for the most stylish customers only."]}]
 
 
-def _restaurant(rm, host, key, fee, prize, courses, champion=False):
-    """A restaurant (X): the host takes the fee and seats you; three Double Battle courses (each waiter or diner pair is
-    one host talk), then the prize, and you may come again. courses: [(name, cls, sprite, [two species], level)]."""
+def _restaurant(rm, host, key, fee, prize, courses, champion=False, styles=None):
+    """A restaurant (X): the host takes the fee and seats you; three battle courses (each waiter or diner pair is one host
+    talk), then the prize, and you may come again. courses: [(name, cls, sprite, [two species], level[, third species])].
+    styles (12-11, Jordan: "Maison + restaurants"): the battle styles it serves, as X - you pick one when seated
+    (kalos_story's "restaurant" event); a Triple or Rotation course brings the third species too. None: Double Battles only."""
     seated, done = "xy_%s_seated" % key, ["xy_%s_c%d" % (key, i) for i in range(len(courses))]
+    style_flags = ["xy_%s_%s" % (key, st) for st in styles or []]
     first = [CHAMPION] if champion else []
     opts = [dict(_say(host, "Welcome! I'm afraid only Champions dine with us.", condition=["not:" + CHAMPION]))] if champion else []
-    opts.append({"text": host, "action": "EVENT", "condition": first + ["not:" + seated],
-                 "event": {"lines": ["Welcome! A table for you? That's $%s, and your Pokemon battle with every course." % format(fee, ",")],
-                           "pay": fee, "flag": seated, "clear": done}})
-    for i, (name, cls, sprite, team, lv) in enumerate(courses):
+    if styles:
+        opts.append({"text": host, "action": "EVENT", "condition": first + ["not:" + seated],
+                     "event": {"world": "kalos_story", "restaurant": {"key": key, "fee": fee, "styles": list(styles), "seated": seated,
+                                                                       "clear": done + style_flags},
+                               "lines": ["Welcome! A table for you? That's $%s, and your Pokemon battle with every course. "
+                                         "Which style of battle would you like?" % format(fee, ",")]}})
+    else:
+        opts.append({"text": host, "action": "EVENT", "condition": first + ["not:" + seated],
+                     "event": {"lines": ["Welcome! A table for you? That's $%s, and your Pokemon battle with every course." % format(fee, ",")],
+                               "pay": fee, "flag": seated, "clear": done}})
+    kinds = {"double": ("a Double Battle", {"double": True}), "triple": ("a Triple Battle", {"triple": True}),
+             "rotation": ("a Rotation Battle", {"rotation": True})}
+    for i, course in enumerate(courses):
+        name, cls, sprite, team, lv = course[:5]
         need = [seated] + ([done[i - 1]] if i else [])
-        opts.append({"text": host, "action": "EVENT", "condition": first + need + ["not:" + done[i]],
-                     "event": {"lines": ["Course %d of %d: %s, a Double Battle!" % (i + 1, len(courses), name)], "flag": done[i],
-                               "battle": {"name": name, "class": cls, "sprite": sprite, "team": team, "levels": [lv, lv],
-                                          "double": True, "rewards": {"balls": 0},
-                                          "dialogue": {"player_won": ["Magnifique! Your next course awaits."]}}}})
+        for st in styles or ["double"]:
+            word, flag = kinds[st]
+            mons = list(team) + ([course[5]] if st != "double" and len(course) > 5 else [])
+            opts.append({"text": host, "action": "EVENT", "condition": first + need + (["xy_%s_%s" % (key, st)] if styles else []) + ["not:" + done[i]],
+                         "event": {"lines": ["Course %d of %d: %s, %s!" % (i + 1, len(courses), name, word)], "flag": done[i],
+                                   "battle": dict({"name": name, "class": cls, "sprite": sprite, "team": mons, "levels": [lv] * len(mons),
+                                                   "rewards": {"balls": 0},
+                                                   "dialogue": {"player_won": ["Magnifique! Your next course awaits."]}}, **flag)}})
     item, n = prize
     opts.append({"text": host, "action": "EVENT", "condition": first + [done[-1]],
                  "event": {"lines": ["What a meal! Please accept this, with our compliments."], "gift_item": {item: n},
-                           "clear": [seated] + done}})
+                           "clear": [seated] + done + style_flags}})
     for i, o in enumerate(rm["people"]):
         if isinstance(o, dict) and str(o.get("text", "")).rstrip() == host or isinstance(o, list) and any(
                 isinstance(c, dict) and str(c.get("text", "")).rstrip() == host for c in o):
@@ -2977,19 +2993,20 @@ def _restaurant(rm, host, key, fee, prize, courses, champion=False):
 
 # (X's fees and prizes where Bulbapedia's walkthrough gives them - Le Yeah $15,000 and Big Mushrooms, Le Wow $100,000 and
 #  Balm Mushrooms, Sushi High Roller $500,000 and Big Nuggets; Le Nah's fee and the courses' teams are ours: X's are
-#  not in the saved pages. One prize a meal - X's depends on how few turns you take.)
+#  not in the saved pages; each course's third Pokemon, for a Triple or Rotation course, is ours too. One prize a meal -
+#  X's depends on how few turns you take. Le Nah serves only doubles in X; the others as X, 12-11.)
 _restaurant(LUMIOSE_SOUTH["rooms"]["le_nah"], "Waiter", "le_nah", 3000, ("TINY_MUSHROOM", 5),
             [("Waiter Pierre", "WAITER", "b2_waiter.png", [427, 52], 26), ("Diner Luc", "GENTLEMAN", "gentleman.png", [300, 506], 27),
              ("Chef Jacques", "WAITER", "b2_waiter.png", [679, 676], 28)])
 _restaurant(_PLAZA_ROOMS["le_yeah"], "Host", "le_yeah", 15000, ("BIG_MUSHROOM", 10),
-            [("Garcon Andre", "WAITER", "b2_waiter.png", [585, 608], 36), ("Waitress Odile", "WAITRESS", "b2_waitress.png", [676, 700], 37),
-             ("Chef Marcel", "WAITER", "b2_waiter.png", [668, 707], 38)])
+            [("Garcon Andre", "WAITER", "b2_waiter.png", [585, 608], 36, 667), ("Waitress Odile", "WAITRESS", "b2_waitress.png", [676, 700], 37, 682),
+             ("Chef Marcel", "WAITER", "b2_waiter.png", [668, 707], 38, 678)], styles=["triple", "rotation"])
 _restaurant(_PLAZA_ROOMS["le_wow"], "Maitre d'", "le_wow", 100000, ("BALM_MUSHROOM", 10),
-            [("Garcon Remy", "WAITER", "b2_waiter.png", [700, 683], 60), ("Waitress Celine", "WAITRESS", "b2_waitress.png", [671, 681], 61),
-             ("Chef Bastien", "WAITER", "b2_waiter.png", [715, 706], 62)], champion=True)
+            [("Garcon Remy", "WAITER", "b2_waiter.png", [700, 683], 60, 685), ("Waitress Celine", "WAITRESS", "b2_waitress.png", [671, 681], 61, 695),
+             ("Chef Bastien", "WAITER", "b2_waiter.png", [715, 706], 62, 697)], champion=True, styles=["double", "triple", "rotation"])
 _restaurant(_PLAZA_ROOMS["sushi"], "Owner", "sushi", 500000, ("BIG_NUGGET", 5),
-            [("Sushi Chef Ryo", "WAITER", "b2_waiter.png", [130, 319], 65), ("Waitress Mai", "WAITRESS", "b2_waitress.png", [350, 593], 66),
-             ("Sushi Chef Ken", "WAITER", "b2_waiter.png", [134, 693], 67)], champion=True)
+            [("Sushi Chef Ryo", "WAITER", "b2_waiter.png", [130, 319], 65, 691), ("Waitress Mai", "WAITRESS", "b2_waitress.png", [350, 593], 66, 689),
+             ("Sushi Chef Ken", "WAITER", "b2_waiter.png", [134, 693], 67, 365)], champion=True, styles=["double", "triple", "rotation"])
 
 # ====================================================================================================== batch 8 (11-30)
 # Route 14 (the swamp, your rival's battle at the Lumiose gate, the Scary House), Laverre City (Valerie's doll-house Gym,
@@ -6280,9 +6297,9 @@ _sm_reward(CENTRICO, 96, {"TM237": 1}, ["(You receive TM Self-Destruct.)"])
 # The streaks are the Battle Frontier's (src/world/frontier.py, facilities "kmaison" singles with Chatelaine Nita and
 # "kmaison2" doubles with Chatelaine Evelyn; X's Standard teams first, their Super teams after), started from the walked
 # town by kalos_story's "maison" event; Battle Points for each win (battle_points.py), spent at X's shop ("xy_items" /
-# "xy_tms"). Dana's triples and Morgan's rotations aren't in our battles; the two sisters battle in the Multi Battles
-# (12-11: the third receptionist, kalos_story's "maison_multi" - you and Shauna, Tierno or Trevor against two Trainers; at the
-# streak's end Evelyn with Dana or Morgan, then Nita with one of them).
+# "xy_tms"). The Multi Battles (12-11: the third receptionist, kalos_story's "maison_multi" - you and Shauna, Tierno or Trevor
+# against two Trainers; at the streak's end Evelyn with Dana or Morgan, then Nita with one of them). Dana's Triple Battles
+# ("kmaison3") and Morgan's Rotation Battles ("kmaison4") (12-11, Jordan: "Triple and rotation"): the counter's two ends.
 MAISON_LOBBY = room(241, {0: {"text": "Battle Shop: items", "action": "BP_SHOP", "shop": "xy_items", "color": "GOLD"},
                           1: {"text": "Battle Shop: TMs", "action": "BP_SHOP", "shop": "xy_tms", "color": "GOLD"},
                           2: _say("Maison fan", "Four sisters run the Battle Maison. Win enough in a row and one of them battles you herself."),
@@ -6295,14 +6312,18 @@ MAISON_HALL = room(242, {1: {"text": "Receptionist: singles", "action": "EVENT",
                          0: _say("Stylist", "The Chatelaines dress for every battle. Win and you'll see why they're the stars here."),
                          3: _say("Waitress", "Tea between battles? Your Pokemon are healed before every one anyway."),
                          5: {"text": "Espurr", "action": "EVENT", "_look": "mon:677", "event": {"lines": ["Espurr: Mew?"]}},
-                         9: _say("Gentleman", "Win your streak and a Chatelaine will greet you - Nita for singles, Evelyn for doubles, two sisters at once for Multi.")},
+                         9: _say("Gentleman", "Win your streak and a Chatelaine will greet you - Nita for singles, Evelyn for doubles, Dana for triples, Morgan for rotations.")},
                    {}, links={241: ("v", "ROOM:maison")},
                    extra_people=[(12, 6, _say("Chatelaine Nita", "Nita: Welcome to the Battle Maison. Single battles are my stage.", _look="sheet:kx_chatelaine_nita.png")),
                                  (14, 6, _say("Chatelaine Evelyn", "Evelyn: Double battles, darling. Two at once - do keep up.", _look="sheet:kx_chatelaine_evelyn.png")),
-                                 (18, 6, _say("Chatelaine Dana", "Dana: Win enough Multi Battles in a row and I'll team up with a sister against you!", _look="sheet:kx_chatelaine_dana.png")),
-                                 (20, 6, _say("Chatelaine Morgan", "Morgan: Multi Battles, two against two. Bring a good partner - my sisters and I fight as one.", _look="sheet:kx_chatelaine_morgan.png")),
+                                 (18, 6, _say("Chatelaine Dana", "Dana: Triple Battles - three at once! Mind who your Pokemon can reach from where they stand.", _look="sheet:kx_chatelaine_dana.png")),
+                                 (20, 6, _say("Chatelaine Morgan", "Morgan: Rotation Battles, sweetie. Three on the wheel, one in front - turn it at the right moment.", _look="sheet:kx_chatelaine_morgan.png")),
                                  (16, 21, {"text": "Receptionist: Multi", "action": "EVENT", "_look": "sheet:kx_clerk.png",
-                                           "event": {"world": "kalos_story", "maison_multi": True}})])
+                                           "event": {"world": "kalos_story", "maison_multi": True}}),
+                                 (10, 21, {"text": "Receptionist: Triple", "action": "EVENT", "_look": "sheet:kx_clerk.png",
+                                           "event": {"world": "kalos_story", "maison": "kmaison3"}}),
+                                 (22, 21, {"text": "Receptionist: Rotation", "action": "EVENT", "_look": "sheet:kx_clerk.png",
+                                           "event": {"world": "kalos_story", "maison": "kmaison4"}})])
 _add_room(KILOUDE, 241, (36, 32), "maison", MAISON_LOBBY)
 KILOUDE["rooms"]["maison_hall"] = MAISON_HALL
 

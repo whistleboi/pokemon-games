@@ -1071,6 +1071,10 @@ class DoubleBattleState(TrainerBattleState):
             if mon is not None and (mon.current_hp > 0 or self._has(self._d_faint_queue, mon)):
                 self._draw_box(screen, mon, side, k, dx)
 
+    def _draw_order(self, side):
+        """Back to front (a rotation battle draws its wheel's sides behind the front one)."""
+        return self._slots(side)
+
     def draw(self):
         screen = self.game.screen
         if getattr(self, "overworld", None) is not None:
@@ -1090,7 +1094,7 @@ class DoubleBattleState(TrainerBattleState):
         if self.move_anim:
             self.move_anim.draw_back(screen)
         for side in ("opponent", "player"):
-            for mon in self._slots(side):
+            for mon in self._draw_order(side):
                 if self._shown(mon):
                     self._draw_mon(screen, mon)
         if self.trainer_sprite is not None and self.show_trainer:
@@ -1118,7 +1122,7 @@ class DoubleBattleState(TrainerBattleState):
 def battle_options(t_info):
     """A trainer's battle options from its data: "battle_options": {...}, or "double" / "no_switch" on the trainer."""
     opts = dict((t_info or {}).get("battle_options") or {})
-    for key in ("double", "no_switch", "music"):   # ("music": the battle's own track, e.g. "orre/willie_battle")
+    for key in ("double", "triple", "rotation", "no_switch", "music"):   # ("music": the battle's own track, e.g. "orre/willie_battle")
         if (t_info or {}).get(key):
             opts.setdefault(key, t_info[key])
     from src.ui import theme   # (a walking partner with you: a pair battles you both, and they heal you after; walk_partners.py)

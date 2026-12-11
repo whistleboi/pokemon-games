@@ -16,6 +16,8 @@ battle_points          main     battle
 catch                  main     items,quick
 doors                  main     world
 doubles                main     battle,quick
+triples                main     battle
+rotations              main     battle
 dungeon                main     world,quick
 events                 main     story
 exp_mode               main     battle

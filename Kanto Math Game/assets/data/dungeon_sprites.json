@@ -2653,6 +2653,8 @@
     "KILOUDE_CITY:Receptionist": {"sheet": "kx_clerk.png"},
     "KILOUDE_CITY:Receptionist: doubles": {"sheet": "kx_clerk.png"},
     "KILOUDE_CITY:Receptionist: Multi": {"sheet": "kx_clerk.png"},
+    "KILOUDE_CITY:Receptionist: Triple": {"sheet": "kx_clerk.png"},
+    "KILOUDE_CITY:Receptionist: Rotation": {"sheet": "kx_clerk.png"},
     "KILOUDE_CITY:Receptionist: singles": {"sheet": "kx_clerk.png"},
     "KILOUDE_CITY:Rising Star": {"sheet": "kx_rising_star_f.png"},
     "KILOUDE_CITY:Rival": {"sheet": "kx_calem.png"},

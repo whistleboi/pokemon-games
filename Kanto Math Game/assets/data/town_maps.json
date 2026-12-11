@@ -2398561,7 +2398561,6 @@
           26,
           26
          ],
-         "double": true,
          "rewards": {
           "balls": 0
          },
@@ -2398569,7 +2398568,8 @@
           "player_won": [
            "Magnifique! Your next course awaits."
           ]
-         }
+         },
+         "double": true
         }
        },
        "_look": "sheet:kx_butler.png"
@@ -2398600,7 +2398600,6 @@
           27,
           27
          ],
-         "double": true,
          "rewards": {
           "balls": 0
          },
@@ -2398608,7 +2398607,8 @@
           "player_won": [
            "Magnifique! Your next course awaits."
           ]
-         }
+         },
+         "double": true
         }
        },
        "_look": "sheet:kx_butler.png"
@@ -2398639,7 +2398639,6 @@
           28,
           28
          ],
-         "double": true,
          "rewards": {
           "balls": 0
          },
@@ -2398647,7 +2398646,8 @@
           "player_won": [
            "Magnifique! Your next course awaits."
           ]
-         }
+         },
+         "double": true
         }
        },
        "_look": "sheet:kx_butler.png"
@@ -2437890,15 +2437890,25 @@
         "not:world:kalos_story:za_mode"
        ],
        "event": {
+        "world": "kalos_story",
+        "restaurant": {
+         "key": "le_yeah",
+         "fee": 15000,
+         "styles": [
+          "triple",
+          "rotation"
+         ],
+         "seated": "xy_le_yeah_seated",
+         "clear": [
+          "xy_le_yeah_c0",
+          "xy_le_yeah_c1",
+          "xy_le_yeah_c2",
+          "xy_le_yeah_triple",
+          "xy_le_yeah_rotation"
+         ]
+        },
         "lines": [
-         "Welcome! A table for you? That's $15,000, and your Pokemon battle with every course."
-        ],
-        "pay": 15000,
-        "flag": "xy_le_yeah_seated",
-        "clear": [
-         "xy_le_yeah_c0",
-         "xy_le_yeah_c1",
-         "xy_le_yeah_c2"
+         "Welcome! A table for you? That's $15,000, and your Pokemon battle with every course. Which style of battle would you like?"
         ]
        },
        "_look": "sheet:kx_gentleman.png"
@@ -2437908,12 +2437918,13 @@
        "action": "EVENT",
        "condition": [
         "xy_le_yeah_seated",
+        "xy_le_yeah_triple",
         "not:xy_le_yeah_c0",
         "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
-         "Course 1 of 3: Garcon Andre, a Double Battle!"
+         "Course 1 of 3: Garcon Andre, a Triple Battle!"
         ],
         "flag": "xy_le_yeah_c0",
         "battle": {
@@ -2437922,13 +2437933,14 @@
          "sprite": "sd_garcon.png",
          "team": [
           585,
-          608
+          608,
+          667
          ],
          "levels": [
           36,
+          36,
           36
          ],
-         "double": true,
          "rewards": {
           "balls": 0
          },
@@ -2437936,7 +2437948,49 @@
           "player_won": [
            "Magnifique! Your next course awaits."
           ]
-         }
+         },
+         "triple": true
+        }
+       },
+       "_look": "sheet:kx_gentleman.png"
+      },
+      {
+       "text": "Host",
+       "action": "EVENT",
+       "condition": [
+        "xy_le_yeah_seated",
+        "xy_le_yeah_rotation",
+        "not:xy_le_yeah_c0",
+        "not:world:kalos_story:za_mode"
+       ],
+       "event": {
+        "lines": [
+         "Course 1 of 3: Garcon Andre, a Rotation Battle!"
+        ],
+        "flag": "xy_le_yeah_c0",
+        "battle": {
+         "name": "Garcon Andre",
+         "class": "WAITER",
+         "sprite": "sd_garcon.png",
+         "team": [
+          585,
+          608,
+          667
+         ],
+         "levels": [
+          36,
+          36,
+          36
+         ],
+         "rewards": {
+          "balls": 0
+         },
+         "dialogue": {
+          "player_won": [
+           "Magnifique! Your next course awaits."
+          ]
+         },
+         "rotation": true
         }
        },
        "_look": "sheet:kx_gentleman.png"
@@ -2437947,12 +2438001,13 @@
        "condition": [
         "xy_le_yeah_seated",
         "xy_le_yeah_c0",
+        "xy_le_yeah_triple",
         "not:xy_le_yeah_c1",
         "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
-         "Course 2 of 3: Waitress Odile, a Double Battle!"
+         "Course 2 of 3: Waitress Odile, a Triple Battle!"
         ],
         "flag": "xy_le_yeah_c1",
         "battle": {
@@ -2437961,13 +2438016,14 @@
          "sprite": "exdy_waitress.png",
          "team": [
           676,
-          700
+          700,
+          682
          ],
          "levels": [
           37,
+          37,
           37
          ],
-         "double": true,
          "rewards": {
           "balls": 0
          },
@@ -2437975,7 +2438031,50 @@
           "player_won": [
            "Magnifique! Your next course awaits."
           ]
-         }
+         },
+         "triple": true
+        }
+       },
+       "_look": "sheet:kx_gentleman.png"
+      },
+      {
+       "text": "Host",
+       "action": "EVENT",
+       "condition": [
+        "xy_le_yeah_seated",
+        "xy_le_yeah_c0",
+        "xy_le_yeah_rotation",
+        "not:xy_le_yeah_c1",
+        "not:world:kalos_story:za_mode"
+       ],
+       "event": {
+        "lines": [
+         "Course 2 of 3: Waitress Odile, a Rotation Battle!"
+        ],
+        "flag": "xy_le_yeah_c1",
+        "battle": {
+         "name": "Waitress Odile",
+         "class": "WAITRESS",
+         "sprite": "exdy_waitress.png",
+         "team": [
+          676,
+          700,
+          682
+         ],
+         "levels": [
+          37,
+          37,
+          37
+         ],
+         "rewards": {
+          "balls": 0
+         },
+         "dialogue": {
+          "player_won": [
+           "Magnifique! Your next course awaits."
+          ]
+         },
+         "rotation": true
         }
        },
        "_look": "sheet:kx_gentleman.png"
@@ -2437986,12 +2438085,13 @@
        "condition": [
         "xy_le_yeah_seated",
         "xy_le_yeah_c1",
+        "xy_le_yeah_triple",
         "not:xy_le_yeah_c2",
         "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
-         "Course 3 of 3: Chef Marcel, a Double Battle!"
+         "Course 3 of 3: Chef Marcel, a Triple Battle!"
         ],
         "flag": "xy_le_yeah_c2",
         "battle": {
@@ -2438000,13 +2438100,14 @@
          "sprite": "exdy_chef.png",
          "team": [
           668,
-          707
+          707,
+          678
          ],
          "levels": [
           38,
+          38,
           38
          ],
-         "double": true,
          "rewards": {
           "balls": 0
          },
@@ -2438014,7 +2438115,50 @@
           "player_won": [
            "Magnifique! Your next course awaits."
           ]
-         }
+         },
+         "triple": true
+        }
+       },
+       "_look": "sheet:kx_gentleman.png"
+      },
+      {
+       "text": "Host",
+       "action": "EVENT",
+       "condition": [
+        "xy_le_yeah_seated",
+        "xy_le_yeah_c1",
+        "xy_le_yeah_rotation",
+        "not:xy_le_yeah_c2",
+        "not:world:kalos_story:za_mode"
+       ],
+       "event": {
+        "lines": [
+         "Course 3 of 3: Chef Marcel, a Rotation Battle!"
+        ],
+        "flag": "xy_le_yeah_c2",
+        "battle": {
+         "name": "Chef Marcel",
+         "class": "WAITER",
+         "sprite": "exdy_chef.png",
+         "team": [
+          668,
+          707,
+          678
+         ],
+         "levels": [
+          38,
+          38,
+          38
+         ],
+         "rewards": {
+          "balls": 0
+         },
+         "dialogue": {
+          "player_won": [
+           "Magnifique! Your next course awaits."
+          ]
+         },
+         "rotation": true
         }
        },
        "_look": "sheet:kx_gentleman.png"
@@ -2438037,7 +2438181,9 @@
          "xy_le_yeah_seated",
          "xy_le_yeah_c0",
          "xy_le_yeah_c1",
-         "xy_le_yeah_c2"
+         "xy_le_yeah_c2",
+         "xy_le_yeah_triple",
+         "xy_le_yeah_rotation"
         ]
        },
        "_look": "sheet:kx_gentleman.png"
@@ -2438981,15 +2439127,27 @@
         "not:world:kalos_story:za_mode"
        ],
        "event": {
+        "world": "kalos_story",
+        "restaurant": {
+         "key": "le_wow",
+         "fee": 100000,
+         "styles": [
+          "double",
+          "triple",
+          "rotation"
+         ],
+         "seated": "xy_le_wow_seated",
+         "clear": [
+          "xy_le_wow_c0",
+          "xy_le_wow_c1",
+          "xy_le_wow_c2",
+          "xy_le_wow_double",
+          "xy_le_wow_triple",
+          "xy_le_wow_rotation"
+         ]
+        },
         "lines": [
-         "Welcome! A table for you? That's $100,000, and your Pokemon battle with every course."
-        ],
-        "pay": 100000,
-        "flag": "xy_le_wow_seated",
-        "clear": [
-         "xy_le_wow_c0",
-         "xy_le_wow_c1",
-         "xy_le_wow_c2"
+         "Welcome! A table for you? That's $100,000, and your Pokemon battle with every course. Which style of battle would you like?"
         ]
        },
        "_look": "sheet:kx_waitress.png"
@@ -2439000,6 +2439158,7 @@
        "condition": [
         "beat_kalos_champion",
         "xy_le_wow_seated",
+        "xy_le_wow_double",
         "not:xy_le_wow_c0",
         "not:world:kalos_story:za_mode"
        ],
@@ -2439020,7 +2439179,6 @@
           60,
           60
          ],
-         "double": true,
          "rewards": {
           "balls": 0
          },
@@ -2439028,7 +2439186,92 @@
           "player_won": [
            "Magnifique! Your next course awaits."
           ]
-         }
+         },
+         "double": true
+        }
+       },
+       "_look": "sheet:kx_waitress.png"
+      },
+      {
+       "text": "Maitre d'",
+       "action": "EVENT",
+       "condition": [
+        "beat_kalos_champion",
+        "xy_le_wow_seated",
+        "xy_le_wow_triple",
+        "not:xy_le_wow_c0",
+        "not:world:kalos_story:za_mode"
+       ],
+       "event": {
+        "lines": [
+         "Course 1 of 3: Garcon Remy, a Triple Battle!"
+        ],
+        "flag": "xy_le_wow_c0",
+        "battle": {
+         "name": "Garcon Remy",
+         "class": "WAITER",
+         "sprite": "sd_garcon.png",
+         "team": [
+          700,
+          683,
+          685
+         ],
+         "levels": [
+          60,
+          60,
+          60
+         ],
+         "rewards": {
+          "balls": 0
+         },
+         "dialogue": {
+          "player_won": [
+           "Magnifique! Your next course awaits."
+          ]
+         },
+         "triple": true
+        }
+       },
+       "_look": "sheet:kx_waitress.png"
+      },
+      {
+       "text": "Maitre d'",
+       "action": "EVENT",
+       "condition": [
+        "beat_kalos_champion",
+        "xy_le_wow_seated",
+        "xy_le_wow_rotation",
+        "not:xy_le_wow_c0",
+        "not:world:kalos_story:za_mode"
+       ],
+       "event": {
+        "lines": [
+         "Course 1 of 3: Garcon Remy, a Rotation Battle!"
+        ],
+        "flag": "xy_le_wow_c0",
+        "battle": {
+         "name": "Garcon Remy",
+         "class": "WAITER",
+         "sprite": "sd_garcon.png",
+         "team": [
+          700,
+          683,
+          685
+         ],
+         "levels": [
+          60,
+          60,
+          60
+         ],
+         "rewards": {
+          "balls": 0
+         },
+         "dialogue": {
+          "player_won": [
+           "Magnifique! Your next course awaits."
+          ]
+         },
+         "rotation": true
         }
        },
        "_look": "sheet:kx_waitress.png"
@@ -2439040,6 +2439283,7 @@
         "beat_kalos_champion",
         "xy_le_wow_seated",
         "xy_le_wow_c0",
+        "xy_le_wow_double",
         "not:xy_le_wow_c1",
         "not:world:kalos_story:za_mode"
        ],
@@ -2439060,7 +2439304,6 @@
           61,
           61
          ],
-         "double": true,
          "rewards": {
           "balls": 0
          },
@@ -2439068,7 +2439311,94 @@
           "player_won": [
            "Magnifique! Your next course awaits."
           ]
-         }
+         },
+         "double": true
+        }
+       },
+       "_look": "sheet:kx_waitress.png"
+      },
+      {
+       "text": "Maitre d'",
+       "action": "EVENT",
+       "condition": [
+        "beat_kalos_champion",
+        "xy_le_wow_seated",
+        "xy_le_wow_c0",
+        "xy_le_wow_triple",
+        "not:xy_le_wow_c1",
+        "not:world:kalos_story:za_mode"
+       ],
+       "event": {
+        "lines": [
+         "Course 2 of 3: Waitress Celine, a Triple Battle!"
+        ],
+        "flag": "xy_le_wow_c1",
+        "battle": {
+         "name": "Waitress Celine",
+         "class": "WAITRESS",
+         "sprite": "exdy_waitress.png",
+         "team": [
+          671,
+          681,
+          695
+         ],
+         "levels": [
+          61,
+          61,
+          61
+         ],
+         "rewards": {
+          "balls": 0
+         },
+         "dialogue": {
+          "player_won": [
+           "Magnifique! Your next course awaits."
+          ]
+         },
+         "triple": true
+        }
+       },
+       "_look": "sheet:kx_waitress.png"
+      },
+      {
+       "text": "Maitre d'",
+       "action": "EVENT",
+       "condition": [
+        "beat_kalos_champion",
+        "xy_le_wow_seated",
+        "xy_le_wow_c0",
+        "xy_le_wow_rotation",
+        "not:xy_le_wow_c1",
+        "not:world:kalos_story:za_mode"
+       ],
+       "event": {
+        "lines": [
+         "Course 2 of 3: Waitress Celine, a Rotation Battle!"
+        ],
+        "flag": "xy_le_wow_c1",
+        "battle": {
+         "name": "Waitress Celine",
+         "class": "WAITRESS",
+         "sprite": "exdy_waitress.png",
+         "team": [
+          671,
+          681,
+          695
+         ],
+         "levels": [
+          61,
+          61,
+          61
+         ],
+         "rewards": {
+          "balls": 0
+         },
+         "dialogue": {
+          "player_won": [
+           "Magnifique! Your next course awaits."
+          ]
+         },
+         "rotation": true
         }
        },
        "_look": "sheet:kx_waitress.png"
@@ -2439080,6 +2439410,7 @@
         "beat_kalos_champion",
         "xy_le_wow_seated",
         "xy_le_wow_c1",
+        "xy_le_wow_double",
         "not:xy_le_wow_c2",
         "not:world:kalos_story:za_mode"
        ],
@@ -2439100,7 +2439431,6 @@
           62,
           62
          ],
-         "double": true,
          "rewards": {
           "balls": 0
          },
@@ -2439108,7 +2439438,94 @@
           "player_won": [
            "Magnifique! Your next course awaits."
           ]
-         }
+         },
+         "double": true
+        }
+       },
+       "_look": "sheet:kx_waitress.png"
+      },
+      {
+       "text": "Maitre d'",
+       "action": "EVENT",
+       "condition": [
+        "beat_kalos_champion",
+        "xy_le_wow_seated",
+        "xy_le_wow_c1",
+        "xy_le_wow_triple",
+        "not:xy_le_wow_c2",
+        "not:world:kalos_story:za_mode"
+       ],
+       "event": {
+        "lines": [
+         "Course 3 of 3: Chef Bastien, a Triple Battle!"
+        ],
+        "flag": "xy_le_wow_c2",
+        "battle": {
+         "name": "Chef Bastien",
+         "class": "WAITER",
+         "sprite": "exdy_chef.png",
+         "team": [
+          715,
+          706,
+          697
+         ],
+         "levels": [
+          62,
+          62,
+          62
+         ],
+         "rewards": {
+          "balls": 0
+         },
+         "dialogue": {
+          "player_won": [
+           "Magnifique! Your next course awaits."
+          ]
+         },
+         "triple": true
+        }
+       },
+       "_look": "sheet:kx_waitress.png"
+      },
+      {
+       "text": "Maitre d'",
+       "action": "EVENT",
+       "condition": [
+        "beat_kalos_champion",
+        "xy_le_wow_seated",
+        "xy_le_wow_c1",
+        "xy_le_wow_rotation",
+        "not:xy_le_wow_c2",
+        "not:world:kalos_story:za_mode"
+       ],
+       "event": {
+        "lines": [
+         "Course 3 of 3: Chef Bastien, a Rotation Battle!"
+        ],
+        "flag": "xy_le_wow_c2",
+        "battle": {
+         "name": "Chef Bastien",
+         "class": "WAITER",
+         "sprite": "exdy_chef.png",
+         "team": [
+          715,
+          706,
+          697
+         ],
+         "levels": [
+          62,
+          62,
+          62
+         ],
+         "rewards": {
+          "balls": 0
+         },
+         "dialogue": {
+          "player_won": [
+           "Magnifique! Your next course awaits."
+          ]
+         },
+         "rotation": true
         }
        },
        "_look": "sheet:kx_waitress.png"
@@ -2439132,7 +2439549,10 @@
          "xy_le_wow_seated",
          "xy_le_wow_c0",
          "xy_le_wow_c1",
-         "xy_le_wow_c2"
+         "xy_le_wow_c2",
+         "xy_le_wow_double",
+         "xy_le_wow_triple",
+         "xy_le_wow_rotation"
         ]
        },
        "_look": "sheet:kx_waitress.png"
@@ -2439400,15 +2439820,27 @@
         "not:world:kalos_story:za_mode"
        ],
        "event": {
+        "world": "kalos_story",
+        "restaurant": {
+         "key": "sushi",
+         "fee": 500000,
+         "styles": [
+          "double",
+          "triple",
+          "rotation"
+         ],
+         "seated": "xy_sushi_seated",
+         "clear": [
+          "xy_sushi_c0",
+          "xy_sushi_c1",
+          "xy_sushi_c2",
+          "xy_sushi_double",
+          "xy_sushi_triple",
+          "xy_sushi_rotation"
+         ]
+        },
         "lines": [
-         "Welcome! A table for you? That's $500,000, and your Pokemon battle with every course."
-        ],
-        "pay": 500000,
-        "flag": "xy_sushi_seated",
-        "clear": [
-         "xy_sushi_c0",
-         "xy_sushi_c1",
-         "xy_sushi_c2"
+         "Welcome! A table for you? That's $500,000, and your Pokemon battle with every course. Which style of battle would you like?"
         ]
        },
        "_look": "sheet:kx_blackbelt.png"
@@ -2439419,6 +2439851,7 @@
        "condition": [
         "beat_kalos_champion",
         "xy_sushi_seated",
+        "xy_sushi_double",
         "not:xy_sushi_c0",
         "not:world:kalos_story:za_mode"
        ],
@@ -2439439,7 +2439872,6 @@
           65,
           65
          ],
-         "double": true,
          "rewards": {
           "balls": 0
          },
@@ -2439447,7 +2439879,92 @@
           "player_won": [
            "Magnifique! Your next course awaits."
           ]
-         }
+         },
+         "double": true
+        }
+       },
+       "_look": "sheet:kx_blackbelt.png"
+      },
+      {
+       "text": "Owner",
+       "action": "EVENT",
+       "condition": [
+        "beat_kalos_champion",
+        "xy_sushi_seated",
+        "xy_sushi_triple",
+        "not:xy_sushi_c0",
+        "not:world:kalos_story:za_mode"
+       ],
+       "event": {
+        "lines": [
+         "Course 1 of 3: Sushi Chef Ryo, a Triple Battle!"
+        ],
+        "flag": "xy_sushi_c0",
+        "battle": {
+         "name": "Sushi Chef Ryo",
+         "class": "WAITER",
+         "sprite": "exdy_chef.png",
+         "team": [
+          130,
+          319,
+          691
+         ],
+         "levels": [
+          65,
+          65,
+          65
+         ],
+         "rewards": {
+          "balls": 0
+         },
+         "dialogue": {
+          "player_won": [
+           "Magnifique! Your next course awaits."
+          ]
+         },
+         "triple": true
+        }
+       },
+       "_look": "sheet:kx_blackbelt.png"
+      },
+      {
+       "text": "Owner",
+       "action": "EVENT",
+       "condition": [
+        "beat_kalos_champion",
+        "xy_sushi_seated",
+        "xy_sushi_rotation",
+        "not:xy_sushi_c0",
+        "not:world:kalos_story:za_mode"
+       ],
+       "event": {
+        "lines": [
+         "Course 1 of 3: Sushi Chef Ryo, a Rotation Battle!"
+        ],
+        "flag": "xy_sushi_c0",
+        "battle": {
+         "name": "Sushi Chef Ryo",
+         "class": "WAITER",
+         "sprite": "exdy_chef.png",
+         "team": [
+          130,
+          319,
+          691
+         ],
+         "levels": [
+          65,
+          65,
+          65
+         ],
+         "rewards": {
+          "balls": 0
+         },
+         "dialogue": {
+          "player_won": [
+           "Magnifique! Your next course awaits."
+          ]
+         },
+         "rotation": true
         }
        },
        "_look": "sheet:kx_blackbelt.png"
@@ -2439459,6 +2439976,7 @@
         "beat_kalos_champion",
         "xy_sushi_seated",
         "xy_sushi_c0",
+        "xy_sushi_double",
         "not:xy_sushi_c1",
         "not:world:kalos_story:za_mode"
        ],
@@ -2439479,7 +2439997,6 @@
           66,
           66
          ],
-         "double": true,
          "rewards": {
           "balls": 0
          },
@@ -2439487,7 +2440004,94 @@
           "player_won": [
            "Magnifique! Your next course awaits."
           ]
-         }
+         },
+         "double": true
+        }
+       },
+       "_look": "sheet:kx_blackbelt.png"
+      },
+      {
+       "text": "Owner",
+       "action": "EVENT",
+       "condition": [
+        "beat_kalos_champion",
+        "xy_sushi_seated",
+        "xy_sushi_c0",
+        "xy_sushi_triple",
+        "not:xy_sushi_c1",
+        "not:world:kalos_story:za_mode"
+       ],
+       "event": {
+        "lines": [
+         "Course 2 of 3: Waitress Mai, a Triple Battle!"
+        ],
+        "flag": "xy_sushi_c1",
+        "battle": {
+         "name": "Waitress Mai",
+         "class": "WAITRESS",
+         "sprite": "exdy_waitress.png",
+         "team": [
+          350,
+          593,
+          689
+         ],
+         "levels": [
+          66,
+          66,
+          66
+         ],
+         "rewards": {
+          "balls": 0
+         },
+         "dialogue": {
+          "player_won": [
+           "Magnifique! Your next course awaits."
+          ]
+         },
+         "triple": true
+        }
+       },
+       "_look": "sheet:kx_blackbelt.png"
+      },
+      {
+       "text": "Owner",
+       "action": "EVENT",
+       "condition": [
+        "beat_kalos_champion",
+        "xy_sushi_seated",
+        "xy_sushi_c0",
+        "xy_sushi_rotation",
+        "not:xy_sushi_c1",
+        "not:world:kalos_story:za_mode"
+       ],
+       "event": {
+        "lines": [
+         "Course 2 of 3: Waitress Mai, a Rotation Battle!"
+        ],
+        "flag": "xy_sushi_c1",
+        "battle": {
+         "name": "Waitress Mai",
+         "class": "WAITRESS",
+         "sprite": "exdy_waitress.png",
+         "team": [
+          350,
+          593,
+          689
+         ],
+         "levels": [
+          66,
+          66,
+          66
+         ],
+         "rewards": {
+          "balls": 0
+         },
+         "dialogue": {
+          "player_won": [
+           "Magnifique! Your next course awaits."
+          ]
+         },
+         "rotation": true
         }
        },
        "_look": "sheet:kx_blackbelt.png"
@@ -2439499,6 +2440103,7 @@
         "beat_kalos_champion",
         "xy_sushi_seated",
         "xy_sushi_c1",
+        "xy_sushi_double",
         "not:xy_sushi_c2",
         "not:world:kalos_story:za_mode"
        ],
@@ -2439519,7 +2440124,6 @@
           67,
           67
          ],
-         "double": true,
          "rewards": {
           "balls": 0
          },
@@ -2439527,7 +2440131,94 @@
           "player_won": [
            "Magnifique! Your next course awaits."
           ]
-         }
+         },
+         "double": true
+        }
+       },
+       "_look": "sheet:kx_blackbelt.png"
+      },
+      {
+       "text": "Owner",
+       "action": "EVENT",
+       "condition": [
+        "beat_kalos_champion",
+        "xy_sushi_seated",
+        "xy_sushi_c1",
+        "xy_sushi_triple",
+        "not:xy_sushi_c2",
+        "not:world:kalos_story:za_mode"
+       ],
+       "event": {
+        "lines": [
+         "Course 3 of 3: Sushi Chef Ken, a Triple Battle!"
+        ],
+        "flag": "xy_sushi_c2",
+        "battle": {
+         "name": "Sushi Chef Ken",
+         "class": "WAITER",
+         "sprite": "exdy_chef.png",
+         "team": [
+          134,
+          693,
+          365
+         ],
+         "levels": [
+          67,
+          67,
+          67
+         ],
+         "rewards": {
+          "balls": 0
+         },
+         "dialogue": {
+          "player_won": [
+           "Magnifique! Your next course awaits."
+          ]
+         },
+         "triple": true
+        }
+       },
+       "_look": "sheet:kx_blackbelt.png"
+      },
+      {
+       "text": "Owner",
+       "action": "EVENT",
+       "condition": [
+        "beat_kalos_champion",
+        "xy_sushi_seated",
+        "xy_sushi_c1",
+        "xy_sushi_rotation",
+        "not:xy_sushi_c2",
+        "not:world:kalos_story:za_mode"
+       ],
+       "event": {
+        "lines": [
+         "Course 3 of 3: Sushi Chef Ken, a Rotation Battle!"
+        ],
+        "flag": "xy_sushi_c2",
+        "battle": {
+         "name": "Sushi Chef Ken",
+         "class": "WAITER",
+         "sprite": "exdy_chef.png",
+         "team": [
+          134,
+          693,
+          365
+         ],
+         "levels": [
+          67,
+          67,
+          67
+         ],
+         "rewards": {
+          "balls": 0
+         },
+         "dialogue": {
+          "player_won": [
+           "Magnifique! Your next course awaits."
+          ]
+         },
+         "rotation": true
         }
        },
        "_look": "sheet:kx_blackbelt.png"
@@ -2439551,7 +2440242,10 @@
          "xy_sushi_seated",
          "xy_sushi_c0",
          "xy_sushi_c1",
-         "xy_sushi_c2"
+         "xy_sushi_c2",
+         "xy_sushi_double",
+         "xy_sushi_triple",
+         "xy_sushi_rotation"
         ]
        },
        "_look": "sheet:kx_blackbelt.png"
@@ -2481878,7 +2482572,7 @@
      "c....cccccccc........c..c..c....c",
      "c....c.....c.........c.....c....c",
      "c....c.....cccc...cccc.....c....c",
-     "c............N..N..N............c",
+     "c.........N..N..N..N..N.........c",
      "c....c...cc................c....c",
      "c....c...cc................c....c",
      "c....c......cc.......cc....c....c",
@@ -2481931,7 +2482625,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Dana: Win enough Multi Battles in a row and I'll team up with a sister against you!"
+        "Dana: Triple Battles - three at once! Mind who your Pokemon can reach from where they stand."
        ]
       },
       "_look": "sheet:kx_chatelaine_dana.png"
@@ -2481941,7 +2482635,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Morgan: Multi Battles, two against two. Bring a good partner - my sisters and I fight as one."
+        "Morgan: Rotation Battles, sweetie. Three on the wheel, one in front - turn it at the right moment."
        ]
       },
       "_look": "sheet:kx_chatelaine_morgan.png"
@@ -2481951,7 +2482645,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Win your streak and a Chatelaine will greet you - Nita for singles, Evelyn for doubles, two sisters at once for Multi."
+        "Win your streak and a Chatelaine will greet you - Nita for singles, Evelyn for doubles, Dana for triples, Morgan for rotations."
        ]
       },
       "_look": "sheet:kx_man.png"
@@ -2481975,6 +2482669,15 @@
        ]
       },
       "_look": "sheet:kx_stylist.png"
+     },
+     {
+      "text": "Receptionist: Triple",
+      "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
+      "event": {
+       "world": "kalos_story",
+       "maison": "kmaison3"
+      }
      },
      {
       "text": "Receptionist: doubles",
@@ -2482002,6 +2482705,15 @@
        "maison": "kmaison"
       },
       "_look": "sheet:kx_clerk.png"
+     },
+     {
+      "text": "Receptionist: Rotation",
+      "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
+      "event": {
+       "world": "kalos_story",
+       "maison": "kmaison4"
+      }
      },
      {
       "text": "Espurr",
