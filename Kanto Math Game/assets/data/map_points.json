@@ -583,49 +583,9 @@
    145.5,
    542.5
   ],
-  "MESAGOZA": [
-   195.5,
-   784.5
-  ],
   "CABO_POCO": [
    200.5,
    812.5
-  ],
-  "CORTONDO": [
-   142.5,
-   810.5
-  ],
-  "ARTAZON": [
-   163.5,
-   784.5
-  ],
-  "LEVINCIA": [
-   251.5,
-   757.5
-  ],
-  "CASCARRAFA": [
-   159.5,
-   755.5
-  ],
-  "PORTO_MARINADA": [
-   123.5,
-   751.5
-  ],
-  "MEDALI": [
-   172.5,
-   740.5
-  ],
-  "MONTENEVERA": [
-   195.5,
-   695.5
-  ],
-  "GLASEADO": [
-   205.5,
-   714.5
-  ],
-  "ALFORNADA": [
-   240.5,
-   785.5
   ],
   "VALENCIA_ISLAND": [
    917.5,
@@ -763,13 +723,53 @@
    1270.5,
    484.5
   ],
-  "NARANJA_ACADEMY": [
-   201.5,
-   790.5
-  ],
   "BIG_WAVE_BEACH": [
    733.5,
    1143.5
+  ],
+  "PALDEA_MESAGOZA": [
+   195.5,
+   784.5
+  ],
+  "PALDEA_AREA_TWO": [
+   142.5,
+   810.5
+  ],
+  "PALDEA_ARTAZON": [
+   163.5,
+   784.5
+  ],
+  "PALDEA_LEVINCIA": [
+   251.5,
+   757.5
+  ],
+  "PALDEA_CASCARRAFA": [
+   159.5,
+   755.5
+  ],
+  "PALDEA_PORTO_MARINADA": [
+   123.5,
+   751.5
+  ],
+  "PALDEA_MEDALI": [
+   172.5,
+   740.5
+  ],
+  "PALDEA_MONTENEVERA": [
+   195.5,
+   695.5
+  ],
+  "PALDEA_GLASEADO": [
+   205.5,
+   714.5
+  ],
+  "PALDEA_ALFORNADA": [
+   240.5,
+   785.5
+  ],
+  "PALDEA_ACADEMY": [
+   201.5,
+   790.5
   ]
  },
  "region_maps": {

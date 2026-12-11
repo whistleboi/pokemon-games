@@ -31,8 +31,9 @@ CANON = {
               "LUMIOSE_CENTRICO": "THUNDERBOLT", "LAVERRE_CITY": "DAZZLING-GLEAM", "ANISTAR_CITY": "CALM-MIND", "SNOWBELLE_CITY": "ICE-BEAM"},
     "galar": {"TURFFIELD": "MAGICAL-LEAF", "HULBURY": "WHIRLPOOL", "MOTOSTOKE": "WILL-O-WISP", "STOW_ON_SIDE": "HEX",
               "BALLONLEA": "DRAINING-KISS", "CIRCHESTER": "ICY-WIND", "SPIKEMUTH": "SNARL", "HAMMERLOCKE": "BREAKING-SWIPE"},   # (Shield's Leaders: Allister Hex, Melony Icy Wind - 12-09)
-    "paldea": {"CORTONDO": "POUNCE", "ARTAZON": "TRAILBLAZE", "LEVINCIA": "VOLT-SWITCH", "CASCARRAFA": "CHILLING-WATER",
-               "MEDALI": "FACADE", "MONTENEVERA": "SHADOW-BALL", "ALFORNADA": "PSYCHIC", "GLASEADO": "ICE-SPINNER"},
+    # (Paldea is walked: its Leaders are story events, paldea_<leader>; the menu-era town keys went 12-10)
+    "paldea": {"paldea_katy": "POUNCE", "paldea_brassius": "TRAILBLAZE", "paldea_iono": "VOLT-SWITCH", "paldea_kofu": "CHILLING-WATER",
+               "paldea_larry": "FACADE", "paldea_ryme": "SHADOW-BALL", "paldea_tulip": "PSYCHIC", "paldea_grusha": "ICE-SPINNER"},
 }
 
 print("1) every Leader's own TM is in their rewards")
@@ -40,8 +41,12 @@ for reg, d in CANON.items():
     A = json.load(open(f"assets/data/{reg}_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
     wrong = []
     for area, move in d.items():
-        gy = A[area]["gym"]
-        L = gy.get("leader") if isinstance(gy.get("leader"), dict) else gy
+        if area.startswith("paldea_"):
+            from src.world.story_events import EVENTS as _EV
+            L = _EV[area]["battle"]
+        else:
+            gy = A[area]["gym"]
+            L = gy.get("leader") if isinstance(gy.get("leader"), dict) else gy
         if not any(tms.move_of(g, k) == move for k in L.get("rewards", {}) if tms.is_tm(k)):
             wrong.append((area, move))
     check(not wrong, f"{reg}: {len(d)} Leaders, each with their TM {wrong[:4]}")

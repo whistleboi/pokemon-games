@@ -11,6 +11,7 @@ if not GS_MAKING:
     print("== " + _gs_from, flush=True)
 exec(open("dev/checks/paldea_b8_lib.py", encoding="utf-8").read())
 exec(open("dev/checks/paldea_b9_lib.py", encoding="utf-8").read())
+import re
 import time as _clock_b11
 
 
@@ -66,7 +67,8 @@ for k in SEAS:
     menu = {o.get("target_area") for o in a.get("route_menu") or [] if o.get("action") == "EXIT"}
     back = [_tm[k]["exits"][c] for c in sea if k not in {v for v in _tm[_tm[k]["exits"][c]]["exits"].values()}]
     check(a.get("area_type") == "wild_route" and a.get("battle_type") == "water" and a.get("level")
-          and "PALDEAN_SEA" in str(a.get("surf_pool_percentages")) and sea and not bad and not back
+          and re.fullmatch(r"PALDEA_(NORTH|EAST|WEST|SOUTH)_SEA_PERCENTAGES", str(a.get("surf_pool_percentages")))   # (renamed 12-10, F2)
+          and sea and not bad and not back
           and {_tm[k]["exits"][c] for c in sea} <= menu,
           f"{k[7:]}: {a.get('route_name')} Lv{a.get('level')}, sea ways out {sea} to "
           f"{sorted({_tm[k]['exits'][c][7:] for c in sea})}, each with its partner and its way back {bad or ''}{back or ''}")

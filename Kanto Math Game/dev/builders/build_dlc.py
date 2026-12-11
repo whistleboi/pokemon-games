@@ -76,6 +76,12 @@ if not gsp["GLIMWOOD_TANGLE"].get("area_boss"):
 # (Enamorus: the walked Hisui's Forces of Nature now - hisui-2's batch 7; the menu-era SPACE_TIME_DISTORTION is gone, 12-02)
 G.save()
 
+# (12-10, Paldea's final pass) Paldea is walked: its menu-era areas (MESAGOZA, AREA_ZERO_UNDERDEPTHS, the BB League
+# menu...) are gone from paldea_area_data, and the walked story lives in town_maps/paldea.py. Stop before writing
+# them back; Galar's part above still runs.
+print("build_dlc: Galar done; Paldea's menu-era part is retired (walked maps, 12-10)")
+sys.exit(0)
+
 # ---- Paldea: the Teal Mask's Carmine and Kieran; Ogerpon after the Loyal Three.
 P = TextJSON("assets/data/paldea_area_data.json")
 psp = P.data()["STORY_PROGRESSION"]

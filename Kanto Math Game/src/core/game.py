@@ -303,6 +303,16 @@ class Game:
         from src.core import settings
         settings.apply(self)
         prog = self.loader.area_data.get("STORY_PROGRESSION", {})
+        # (12-10) A save standing in a key its region retired (Paldea's menu-era GLASEADO_MOUNTAIN...) wakes on the walked
+        # map that replaced it, at that map's arrival: each region's area data lists its own in AREA_MOVED {old: new}.
+        moved = {k: v for k, v in self.loader.area_data.get("AREA_MOVED", {}).items() if not k.startswith("_")}
+        _fl = self.story_manager.story_flags   # (the places it had been to count as the walked maps: Fly, the Town Map)
+        for _old, _new in moved.items():
+            if _fl.get("visited_" + _old):
+                _fl.setdefault("visited_" + _new, True)
+        if self.story_manager.current_area_key in moved:
+            self.story_manager.current_area_key = moved[self.story_manager.current_area_key]
+            story_data = dict(story_data, spot=None)
         if self.story_manager.current_area_key not in prog:  # unknown area: back to the region's start
             self.story_manager.current_area_key = self.story_manager.get_region_start().get("start_area", "PALLET_TOWN")
 

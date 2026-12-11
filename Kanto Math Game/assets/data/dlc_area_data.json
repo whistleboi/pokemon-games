@@ -309,7 +309,7 @@
         },
         {
           "text": "Return to Mesagoza",
-          "target_area": "MESAGOZA",
+          "target_area": "PALDEA_MESAGOZA",
           "message": "Your exchange term is over for now. You fly home to Paldea."
         }
       ],

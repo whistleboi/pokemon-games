@@ -1956,6 +1956,21 @@ for _c in _SHOPS["counters"]:
                                                 % (_c["kind"], _c["name"])))
     SHOPS_OPENED.append((_key, "counter", _c["name"]))
 
+# ---- Final pass F2 (12-10): the Academy's School Store had no one at its counter, and Nemona's house stood empty.
+# The School Store's shelf is Bulbapedia's Naranja Academy page (sources/paldea); Nemona's housekeeper is ours (the
+# game's house has no one to talk to inside - SKIPPED_TO_VERIFY.md), pointing out the painting the page mentions.
+_SCHOOL_STORE = _shelf("Fresh Water; Soda Pop; Lemonade; Moomoo Milk; Potion; Super Potion@1; Hyper Potion@4; Max Potion@7; "
+                       "Full Restore@8; Poke Ball; Great Ball@1; Ultra Ball@5; Heal Ball@1; Net Ball@2; Repeat Ball@3; "
+                       "Nest Ball@3; Luxury Ball@4; Dive Ball@5; Quick Ball@6; Dusk Ball@7; Timer Ball@8; Antidote; Burn Heal; "
+                       "Ice Heal; Awakening; Paralyze Heal; Full Heal@7; Revive; Poke Doll")
+_SS = AC["rooms"]["store"]
+_add(_SS, *_spot(_SS, 6, 1), {"text": "School Store", "action": "EVENT", "_look": CLERK,
+                              "event": {"lines": ["Clerk: Welcome to the School Store! Supplies for your adventure, and the bread's fresh."],
+                                        "stock": _stock(_SCHOOL_STORE)}})
+_add(_NH, *_spot(_NH, 14, 22), _say("Housekeeper", "Housekeeper: Welcome! Nemona's always out battling - she'll be thrilled you came by.",
+                                    "Housekeeper: That painting? Nemona's parents bought it on a trip. Some say it's a Greninja.",
+                                    _look=CLERK))
+
 # ---- Batch 6 story (12-08): Larry's Gym Test in Medali (the secret menu), Larry at the Treasure Eatery, Nemona's battle
 # with Geeta watching, Jacq's Lucky Egg, Ryme's Gym Test (three Double Battles on her stage) and Ryme. Spots: Scarlet's
 # file (paldea2/batch6/BATCH6_TIP.md). Once you sign up in the lobby, four clues give the secret order: the Sugar-N-Ice

@@ -2752832,7 +2752832,7 @@
      "c..........cc....cc..........c",
      "c...........c....c...........c",
      "c...........cccvcc...........c",
-     "c............................c",
+     "c.............N..............c",
      "cccccccccccccccccccccccccccccc"
     ],
     "exits": {
@@ -2752853,7 +2752853,19 @@
      "_shadows": true
     },
     "signs": [],
-    "people": [],
+    "people": [
+     {
+      "text": "Housekeeper",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Housekeeper: Welcome! Nemona's always out battling - she'll be thrilled you came by.",
+        "Housekeeper: That painting? Nemona's parents bought it on a trip. Some say it's a Greninja."
+       ]
+      },
+      "_look": "sheet:b2_c79.png"
+     }
+    ],
     "edge_to": {},
     "theme": "room"
    }
@@ -2769517,7 +2769529,7 @@
    "store": {
     "art": [
      "cccccccccccccccc",
-     "cc............cc",
+     "cc....N.......cc",
      "ccc.cccccc.....c",
      "ccc......c.....c",
      "ccc..cc..ccccc.c",
@@ -2769550,7 +2769562,49 @@
       "Pick a room to go to."
      ]
     ],
-    "people": [],
+    "people": [
+     {
+      "text": "School Store",
+      "action": "EVENT",
+      "_look": "sheet:b2_c79.png",
+      "event": {
+       "lines": [
+        "Clerk: Welcome to the School Store! Supplies for your adventure, and the bread's fresh."
+       ],
+       "stock": [
+        "FRESH_WATER",
+        "SODA_POP",
+        "LEMONADE",
+        "MOOMOO_MILK",
+        "POTION",
+        "SUPER_POTION@1",
+        "HYPER_POTION@4",
+        "MAX_POTION@7",
+        "FULL_RESTORE@8",
+        "POKE_BALLS",
+        "GREAT_BALL@1$600",
+        "ULTRA_BALL@5$800",
+        "HEAL_BALL@1$300",
+        "NET_BALL@2$1000",
+        "REPEAT_BALL@3$1000",
+        "NEST_BALL@3$1000",
+        "LUXURY_BALL@4$3000",
+        "DIVE_BALL@5$1000",
+        "QUICK_BALL@6$1000",
+        "DUSK_BALL@7$1000",
+        "TIMER_BALL@8$1000",
+        "ANTIDOTE",
+        "BURN_HEAL",
+        "ICE_HEAL",
+        "AWAKENING",
+        "PARALYZE_HEAL",
+        "FULL_HEAL@7",
+        "REVIVE",
+        "POKE_DOLL"
+       ]
+      }
+     }
+    ],
     "edge_to": {},
     "theme": "room",
     "sign_events": {

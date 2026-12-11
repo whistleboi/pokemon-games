@@ -36,8 +36,9 @@ GYM_ORDER = {
     "ALOLA": ["IKI_TOWN", "RUINS_OF_LIFE", "MALIE_CITY", "EXEGGUTOR_ISLAND"],
     "GALAR": ["TURFFIELD", "HULBURY", "MOTOSTOKE", "STOW_ON_SIDE", "BALLONLEA", "CIRCHESTER",
               "SPIKEMUTH", "HAMMERLOCKE"],
-    "PALDEA": ["CORTONDO", "ARTAZON", "LEVINCIA", "CASCARRAFA", "MEDALI", "MONTENEVERA",
-               "ALFORNADA", "GLASEADO"],
+    # (12-10 final pass: the walked maps - Cortondo's Gym stands in Area Two; the menu-era town keys are gone)
+    "PALDEA": ["PALDEA_AREA_TWO", "PALDEA_ARTAZON", "PALDEA_LEVINCIA", "PALDEA_CASCARRAFA", "PALDEA_MEDALI",
+               "PALDEA_MONTENEVERA", "PALDEA_ALFORNADA", "PALDEA_GLASEADO"],
     # The Orange Islands (the anime's Orange League): post-game, after the Kanto and Johto titles.
     "ORANGE": ["MIKAN_ISLAND", "NAVEL_ISLAND", "TROVITA_ISLAND", "KUMQUAT_ISLAND"],
     # Orre (story rework 11-24): eight Gyms - Misty, Duking, Blaine & Erika, Pryce, then Jasmine, Norman, Drake, Birch.
