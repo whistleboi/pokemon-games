@@ -2280,7 +2280,7 @@
     "COURIWAY_TOWN:Gentleman": {"sheet": "kx_gentleman.png"},
     "COURIWAY_TOWN:Hex Maniac": {"sheet": "kx_hex_maniac.png"},
     "COURIWAY_TOWN:Lady": {"sheet": "kx_clerk.png"},
-    "COURIWAY_TOWN:Madame": {"sheet": "kx_woman.png"},
+    "COURIWAY_TOWN:Madame": {"sheet": "g5_kalos_madame.png"},
     "COURIWAY_TOWN:Mr. Bonding": {"sheet": "kx_mr_bonding.png"},
     "COURIWAY_TOWN:Nurse": {"sheet": "kx_nurse.png"},
     "COURIWAY_TOWN:Poke Ball below the falls": {"sheet": "b2_item_ball.png"},
@@ -3373,7 +3373,7 @@
     "SHALOUR_CITY:Hiker": {"sheet": "kx_hiker.png"},
     "SHALOUR_CITY:Korrina": {"sheet": "kx_korrina.png"},
     "SHALOUR_CITY:Lucario": {"pokemon": 448},
-    "SHALOUR_CITY:Madame": {"sheet": "kx_waitress.png"},
+    "SHALOUR_CITY:Madame": {"sheet": "g5_kalos_madame.png"},
     "SHALOUR_CITY:Man": {"sheet": "kx_man.png"},
     "SHALOUR_CITY:Mr. Bonding": {"sheet": "kx_mr_bonding.png"},
     "SHALOUR_CITY:Nurse": {"sheet": "kx_nurse.png"},
@@ -13739,7 +13739,7 @@
       "sheet": "fr_61.png"
     },
     "VERMILLION_CITY:Rocker Baily": {
-      "sheet": "fr_30.png"
+      "sheet": "g5_kanto_rocker.png"
     },
     "VERMILLION_CITY:Sailor Dwayne": {
       "sheet": "fr_62.png"
@@ -23822,7 +23822,7 @@
     "fr_swimmer_f.png": "fr_44.png",
     "fr_psychic_m.png": "fr_41.png",
     "fr_psychic_f.png": "fr_23.png",
-    "fr_rocker.png": "fr_26.png",
+    "fr_rocker.png": "g5_kanto_rocker.png",
     "fr_juggler.png": "fr_26.png",
     "fr_tamer.png": "fr_25.png",
     "fr_bird_keeper.png": "fr_26.png",

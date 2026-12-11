@@ -44,9 +44,9 @@ SINGLE = {"blaine": "blaine", "sabrina": "sabrina", "lt_surge": "surge", "erika"
 # Alola (Jordan 12-10): the same 2x pages, from sources/alola/RegentOfRaios -> characters/alola/g5_alola_<who>.png
 ALOLA = ["acerola", "mina", "ilima", "kahili", "wicke", "lusamine", "sightseer_f", "swimmer_f", "punk_girl", "punk_guy",
          "rising_star_m", "rising_star_f", "veteran_m", "veteran_f"]
-ALOLA_DIEGOWT = ["hiker", "youngster", "police_officer"]   # (diegowt's, DeviantArt: sources/alola/diegowt, 12-10)
+ALOLA_DIEGOWT = ["hiker", "police_officer"]   # (the youngster: sources/alola/gen5_12-10, Jordan's pick 12-10; diegowt's kept unused)   # (diegowt's, DeviantArt: sources/alola/diegowt, 12-10)
 KALOS = ["breeder_m", "waitress", "ramos", "breeder_f", "backpacker", "ranger_m", "ranger_f", "swimmer_f", "furisode_1",
-         "valerie", "clemont", "grant", "swimmer_m"]   # (Jordan 12-10: Gen 5 versions of Kalos's fan sheets; each replaces its kx_<who>)
+         "valerie", "clemont", "grant", "swimmer_m", "madame"]   # (Jordan 12-10: Gen 5 versions of Kalos's fan sheets; each replaces its kx_<who>)
 ELITE = {"lance": "lance", "agatha": "agatha", "bruno": "bruno", "lorelei": "lorelei"}
 
 
@@ -187,6 +187,12 @@ def build():
             name = "g5_kalos_%s.png" % who
             made[name] = pack(cells(halve(Image.open(p).convert("RGBA")), 32, 32))
             made[name].save(os.path.join(OUT_KALOS, name))
+    for region, who, out in (("kanto", "rocker", OUT), ("alola", "youngster", OUT_ALOLA)):   # (sent 12-10, sources/<region>/gen5_12-10)
+        p = os.path.join(_sources(), region, "gen5_12-10", who + ".png")
+        if os.path.exists(p):
+            name = "g5_%s_%s.png" % (region, who)
+            made[name] = pack(cells(halve(Image.open(p).convert("RGBA")), 32, 32))
+            made[name].save(os.path.join(out, name))
     for who in ALOLA + ALOLA_DIEGOWT:
         p = os.path.join(_sources(), "alola", "diegowt" if who in ALOLA_DIEGOWT else "RegentOfRaios", who + ".png")
         if os.path.exists(p):
