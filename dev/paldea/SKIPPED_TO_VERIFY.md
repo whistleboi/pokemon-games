@@ -677,3 +677,9 @@ Still to verify:
 - Grown strips (paldea_import GROW): Cabo Poco's beaches, Poco Path, Area Two's and Area Three's crater rim, Area Four's west strip, West One North, East One's rim. Walk each in the look pass and check it is ground Scarlet lets you walk, not a cliff top.
 - Gate heights spread in from the street (prebake_map): Mesagoza West/East, the Plaza doors, the Academy, Levincia. Look again when F13 adds the streaming scenes.
 - Cabo Poco's two bars (Nemona, her mum): their lines are ours, not Scarlet's text. Check them against the game's own lines.
+
+## Final pass, plan 2 group 2 fixes (12-11)
+- The bases' barricades (363 panels of Scarlet's barricade04 along the open edges, base_fences.py) are our placement: the file stands barricades only at the gates. Look at each base from outside, and check that no panel floats over or sinks into a slope.
+- Not re-exported with the barricades: Glaseado (1 panel by Navi) and Dalizapa (6 panels by Navi; a cave scene drawn from below). From those maps, those panels don't show.
+- Navi's second way in from Glaseado (27-36, 1-10) is kept: open ground in Scarlet's terrain with nothing placed there, but the file's only exit event for the base is the Tagtree gate. Check it in Scarlet.
+

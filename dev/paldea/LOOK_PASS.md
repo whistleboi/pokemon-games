@@ -107,6 +107,16 @@ Each base joins its area only through its seam tiles at the gates; every other e
 - A 10-tile seam at (27-36, 1-10) onto Glaseado. Earlier notes name only the Tagtree gate.
 - The shots show a rock gully with grass, and no barricade. Check in Scarlet whether this is a real path into the base; if not, shut it.
 
+### Fixes (paldea-2, 12-11; Jordan: "Barricades, as in game")
+**G2-1, done.** Scarlet's own base barricade (objects_un_base_barricade04, 6.3 m wide, the one the file stands at the gates and in the dan_<type>_streaming_m scenes) now stands along every open stretch of the five bases' edges.
+- An open stretch: a base tile beside a shut tile, more than 12 tiles from a gate, with another map's open ground within 4 tiles straight out, and no more than 2.5 m up or down in between (cliffs and pits stay bare).
+- 363 panels, one every 6 m along each stretch, turned along it: Segin 93, Schedar 58, Navi 70, Ruchbah 121 (across its road too), Caph 21. Tool: paldea_rom_tools/base_fences.py writes base_fences.json; svscene.placements() adds them as scene "pd_base_fence".
+- The walk grid is unchanged: the panels stand on tiles that were already shut. The gates are as they were.
+- Re-exported: the five base scenes, and the scenes beside them (Artazon, North Two, East Three, Tagtree, North Three, Area Three, East One, West One North), so the barricades also show from outside.
+- Looked in the game from inside each base (`paldea2_look_pass/g2_fixes/sheet_<base>.png`): continuous barricades on the open runs, Ruchbah's road closed, cliff runs bare.
+
+**G2-2, kept.** Navi's 10-tile seam onto Glaseado (27-36, 1-10) is open ground in Scarlet's terrain: 138-140 m across it, no steeper than the slopes inside the base, and the file places nothing there (no wall, rock or invisible-wall object). So it stays a second way in, as the game's terrain has it. It is on the verify list, because the file's only base exit event is the Tagtree gate.
+
 ### Looked at, fine
 - All six gates: barricades, banners and the boss's area read right from inside.
 - Cliff and fence stretches listed above.
@@ -114,4 +124,51 @@ Each base joins its area only through its seam tiles at the gates; every other e
 ### Not looked at this sitting
 - The bases from outside (the area's side of each edge).
 - The raid arenas and the boss's stage (the story suites cover them).
+
+## Group 3: the caves (paldea-2, 12-11)
+
+Looked at: Dalizapa, Alfornada Cavern, Oni Mountain's cave, Oni's Maw and the Dreaded Den (A37). For each: every way out from both sides (4 turns), the spot farthest from every way out, the map's own cave fog (as the game draws it), and whether every way out joins every other on the walk grid. Shots: `paldea2_look_pass/g3/sheet_<cave>.png` (one row per spot: deep, then each "from_<area>", then each "mouth_<area>"). Script: `zz_look6_body.py`.
+
+| Cave | Open tiles | Walk pieces | All ways out joined? |
+| --- | --- | --- | --- |
+| Dalizapa | 34,705 | 1 | yes (Glaseado, Medali, West Three, Zapapico) |
+| Alfornada Cavern | 24,463 | 21 (main 23,499) | yes, but 964 tiles are cut off |
+| Oni Mountain's cave | 737 | 1 | yes (Infernal Pass, Oni's Maw, Oni Mountain) |
+| Oni's Maw | 673 | 16 (largest 504) | **no** |
+| Dreaded Den | 19 | 1 | yes (its one way out) |
+
+### Findings
+
+**G3-1. Oni's Maw does not join through (A37, must fix).**
+- Its way in from Oni Mountain (2 tiles) is in a 504-tile pocket. Its 65-tile seam onto Oni Mountain's cave is in a separate 86-tile pocket around (65,35). Nothing joins them: no climb tile, ledge or warp.
+- The rest of the map is 14 more pockets (64 tiles at (129,17), and smaller). Of 191x132 tiles only 673 are open, so the cut keeps only thin strips of a large cavern.
+- In Scarlet the Maw is one walkable cavern. Re-cut it so the two ways in join and the cavern floor is walkable as one.
+
+**G3-2. Alfornada Cavern: 964 floor tiles cut off (A37, "its floor"; must fix).**
+- The three ways out (Alfornada, South Six, West One South) all join. But 20 pockets don't join the main floor.
+- The largest, 693 tiles at x 193-212 / y 183-199, is walled off by one straight column of shut tiles at x=192 running down rows 183-199. That looks like a cut seam (an outline or crop line), not rock. The others are 168 tiles at (28,110), 47 at (171,224), and smaller.
+- The map's climb slopes ("/" with rock_climb) don't join them either.
+
+**G3-3. Grey grid blocks deep in Alfornada Cavern (A37, look).**
+- At the spot farthest from every way out, (191,210), the view is untextured grey blocks with a grid on them. They look like stand-in or collision boxes the export drew as models.
+- Find their model names and leave them out of the scene.
+
+**G3-4. See-through walls inside every cave but Dalizapa (A37, look).**
+- Oni's Maw, Oni Mountain's cave, the Dreaded Den and Alfornada's mouths show large jagged holes in the rock (the fog colour through missing faces) and bits of the outside (grass, sky) through them.
+- The cave export keeps only faces near the walked floor (CAVE_HEAD 8 m) and drops downward-facing ones (CAVE_ROOF). In these tight caves that also drops walls and ceilings right beside you.
+- Oni Mountain's cave at its Infernal Pass mouth also shows a flat untextured beige plane.
+
+**G3-5. Dalizapa's dark sky over Medali and Zapapico (A37, minor).**
+- Dalizapa is one piece, and its walls and floor read right inside.
+- Its seams onto Medali and Zapapico lie out in the open towns, so for the last stretch you walk in the town under the cave's dark fog sky. From the town's own map the sky is normal.
+- Either end the cave's seams at the tunnel mouths, or let the cave's fog fade out past its walls.
+
+### Looked at, fine
+- Every way out reads right from the outside map (Glaseado, Medali, West Three, Zapapico, Alfornada, South Six, West One South, Infernal Pass, Oni Mountain).
+- Dalizapa's inside: dark rock walls, the fog reads as cave darkness.
+- Oni Mountain's cave from Oni Mountain: a proper tunnel.
+
+### Not looked at this sitting
+- Kitakami's other cave mouths on its outdoor maps (Timeless Woods, Fellhorn Gorge): only Oni Mountain's were covered here.
+- Wild encounters, items and people inside the caves (the story suites cover the story ones).
 
