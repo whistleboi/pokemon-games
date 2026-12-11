@@ -221,4 +221,50 @@ for room, host, styles, fee in (("le_yeah", "Host", ["triple", "rotation"], 1500
     check(got and not flags.get(f"xy_{room}_seated") and not any(flags.get(f"xy_{room}_{x}") for x in styles),
           f"{room}: the prize after three courses, and the table's cleared for next time ({got})")
 
+print("9) X's Battler Ribbons, the little girl's Berries, the lobby's monuments (12-11)")
+story.player_team = [mk(658), mk(6), mk(149)]
+flags["frontier_kmaison_wins"] = 19
+said_ = frontier.after_battle(g, "kmaison", True)
+check(all("SKILLFUL_BATTLER" in p.ribbons for p in story.player_team) and any("Skillful Battler Ribbon" in x for x in said_),
+      "a Chatelaine beaten (Normal): the whole team gets X's Skillful Battler Ribbon")
+flags["frontier_kmaison_super_wins"] = 49
+said_ = frontier.after_battle(g, "kmaison_super", True)
+check(all("EXPERT_BATTLER" in p.ribbons for p in story.player_team) and flags.get("frontier_kmaison_super_gold"),
+      "...and in Super, the Expert Battler Ribbon")
+from src.pokemon.contest import ribbon_label
+check(ribbon_label("EXPERT_BATTLER") == "Expert Battler Ribbon", "named on the Summary's ribbon list")
+flags.pop("frontier_kmaison_super_best", None); flags.pop("frontier_kmaison_best", None)
+for f_ in frontier.KMAISON:
+    flags.pop(f"frontier_{f_}_best", None)
+inv0 = dict(story.inventory)
+st = town("KILOUDE_CITY", near("maison", "Little girl"), room="maison")
+talk(st, "Little girl")
+check(story.inventory.get("LANSAT_BERRY", 0) == inv0.get("LANSAT_BERRY", 0), "the little girl: nothing till 100 wins in a row")
+flags["frontier_kmaison3_super_best"] = 104
+st = town("KILOUDE_CITY", near("maison", "Little girl"), room="maison")
+talk(st, "Little girl")
+check(story.inventory.get("LANSAT_BERRY", 0) == inv0.get("LANSAT_BERRY", 0) + 1, "100 wins in a row (any challenge): a Lansat Berry")
+flags["frontier_kmaison_multi_super_best"] = 200
+st = town("KILOUDE_CITY", near("maison", "Little girl"), room="maison")
+talk(st, "Little girl")
+talk(st, "Little girl")
+check(story.inventory.get("STARF_BERRY", 0) == inv0.get("STARF_BERRY", 0) + 1 and story.inventory.get("LANSAT_BERRY", 0) == inv0.get("LANSAT_BERRY", 0) + 1,
+      "200: a Starf Berry, once each")
+for f_ in ("kmaison2", "kmaison3", "kmaison4", "kmaison_multi"):
+    flags.pop(f"frontier_{f_}_super_gold", None)
+flags["frontier_kmaison_multi_super_gold"] = True
+st = town("KILOUDE_CITY", (11, 10), room="maison", face=(0, -1))
+bars = getattr(st, "barred", {})
+check(bars.get((11, 8), {}).get("look") == "prop:xy_monument1" and bars.get((13, 8), {}).get("look") == "prop:xy_monument5"
+      and (12, 8) not in bars and (10, 8) not in bars and (9, 8) not in bars,
+      f"the lobby's monuments: Super Singles' in the middle, Super Multi's at the end - only those won ({sorted(bars)})")
+from src.dungeon import live3d as _l3
+check(_l3.prop(g, "xy_monument1") is not None, "X's own monument model (c09_bm_monument01)")
+g.current_state.draw()
+pygame.image.save(pygame.display.get_surface(), f"{S}/kalos_maison_monuments.png")
+said.clear()
+st._step_tile(0, -1); settle(5); st._step_tile(0, -1); settle(30)
+check(any("Super Single Battles" in str(x) for x in said) or "Super Single" in str(getattr(getattr(st, "dialogue_box", None), "text", "")),
+      f"walk up to it: X's words, a monument to 50 wins in a row ({said[-1:] if said else ''})")
+
 print(f"##### {len(fails)} failures")

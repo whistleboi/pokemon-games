@@ -2482537,14 +2482537,100 @@
       "_look": "sheet:kx_woman_1.png"
      },
      {
-      "text": "Maison fan",
+      "text": "Little girl",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "Four sisters run the Battle Maison. Win enough in a row and one of them battles you herself."
-       ]
+       "world": "kalos_story",
+       "maison_girl": true
       },
       "_look": "sheet:kx_preschooler_f.png"
+     }
+    ],
+    "barred": [
+     {
+      "tiles": [
+       [
+        11,
+        8
+       ]
+      ],
+      "look": "prop:xy_monument1",
+      "when": {
+       "flag_condition": "frontier_kmaison_super_gold"
+      },
+      "on_bump": {
+       "lines": [
+        "(It's a monument to your 50 wins in a row in the Super Single Battles.)"
+       ]
+      }
+     },
+     {
+      "tiles": [
+       [
+        12,
+        8
+       ]
+      ],
+      "look": "prop:xy_monument3",
+      "when": {
+       "flag_condition": "frontier_kmaison2_super_gold"
+      },
+      "on_bump": {
+       "lines": [
+        "(It's a monument to your 50 wins in a row in the Super Double Battles.)"
+       ]
+      }
+     },
+     {
+      "tiles": [
+       [
+        10,
+        8
+       ]
+      ],
+      "look": "prop:xy_monument2",
+      "when": {
+       "flag_condition": "frontier_kmaison3_super_gold"
+      },
+      "on_bump": {
+       "lines": [
+        "(It's a monument to your 50 wins in a row in the Super Triple Battles.)"
+       ]
+      }
+     },
+     {
+      "tiles": [
+       [
+        9,
+        8
+       ]
+      ],
+      "look": "prop:xy_monument4",
+      "when": {
+       "flag_condition": "frontier_kmaison4_super_gold"
+      },
+      "on_bump": {
+       "lines": [
+        "(It's a monument to your 50 wins in a row in the Super Rotation Battles.)"
+       ]
+      }
+     },
+     {
+      "tiles": [
+       [
+        13,
+        8
+       ]
+      ],
+      "look": "prop:xy_monument5",
+      "when": {
+       "flag_condition": "frontier_kmaison_multi_super_gold"
+      },
+      "on_bump": {
+       "lines": [
+        "(It's a monument to your 50 wins in a row in the Super Multi Battles.)"
+       ]
+      }
      }
     ]
    },
