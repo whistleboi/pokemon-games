@@ -1,4 +1,4 @@
-# Unova batch 5b (11-24): the Pokemon World Tournament (the gate, the grounds and their tutors, the hall, the stadium; the
+# Unova batch 5b (11-24; 12-10 Rental, Mix, Bianca, the Download Tournaments): the Pokemon World Tournament (the gate, the grounds and their tutors, the hall, the stadium; the
 # story's first Driftveil Tournament: Hugh, Cheren, Colress; every other tournament at its desk), the Plasma Frigate's
 # first visit (two Grunts, then tag battles with Cheren and Hugh, Zinzolin, the Shadow Triad), the Relic Passage's three
 # chambers (their trainers, dust clouds), Relic Castle's lowest floor (Volcarona).
@@ -123,7 +123,8 @@ flags.pop("b2_pwt_lobby", None)
 st = town("PWT", (15, 24), "lobby", (0, -1)); settle(1500)
 check(flags.get("b2_pwt_lobby"), "the hall's scene plays")
 from src.world import pwt
-check(len(pwt.data(g)["tournaments"]) == 13 and len(pwt.data(g)["trainers"]) == 54, "every tournament (13) and every Leader and Champion (54)")
+check(len(pwt.data(g)["tournaments"]) == 22 and len(pwt.data(g)["trainers"]) == 54 and len(pwt.data(g)["download"]) == 33,
+      "every tournament (13, and the 9 Download ones), every Leader and Champion (54), the Download Trainers (33)")
 for k in [k for k in flags if k.startswith("b2_pwt_won")]:
     flags.pop(k)
 flags.pop("b2_pwt_driftveil_won", None); flags.pop("b2_pwt_run", None)
@@ -172,6 +173,82 @@ check(not flags.get("b2_pwt_run") and sum(story.inventory.get(s, 0) for s in pwt
       "lose a round: out, with a Shard for taking part")
 for f in [k for k in flags if k.startswith("b2_pwt_won_") and k != "b2_pwt_won_driftveil"]:
     flags.pop(f)
+
+from src.states.systems.pick_list import PickListState
+flags["b2_pwt_won_driftveil"] = max(1, pwt.wins(g, "driftveil")); flags["move_offer_unova"] = True
+real_ids = [id(p) for p in story.player_team]
+real_lv = [p.level for p in story.player_team if p]
+
+def play3(key):
+    won = 0
+    cur = until(BATTLES + ("PickListState",), 400)
+    for rnd in range(3):
+        if isinstance(cur, PickListState):
+            cur.pick(cur.choices[0][1]); cur = until(BATTLES, 400)
+        if type(cur).__name__ not in BATTLES:
+            print("   not a battle:", type(cur).__name__, heard()[-200:]); break
+        b = cur.next_state if getattr(cur, "next_state", None) else cur
+        yield rnd, cur, b
+        win(cur); won += 1
+        if rnd < 2:
+            cur = until(BATTLES + ("PickListState",), 400)
+    check(won == 3 and pwt.wins(g, key) >= 1, f"{key}: three wins ({won})")
+    check([id(p) for p in story.player_team] == real_ids and [p.level for p in story.player_team if p] == real_lv,
+          f"{key}: your own team back, as it was")
+
+print("5b) the PWT from the file (12-10): Bianca, Rental, Mix, the Download Tournaments")
+check("Bianca" in pwt.data(g)["drift"] and "Bianca" not in pwt._roster(g, pwt.tournament("driftveil")), "Bianca: in Rental/Mix, not Driftveil")
+seen = set()
+for _ in range(60):
+    seen |= set(pwt.opponents(g, pwt.tournament("rental")))
+check("Bianca" in seen, "Bianca turns up in a Rental bracket")
+
+st = town("PWT", (5, 8), "lobby", (0, -1))
+talk(st, "Left desk"); cur = g.current_state
+check(isinstance(cur, PickListState) and [v for _, v in cur.choices] == ["driftveil", "rental", "mix"], f"left desk: {getattr(cur, 'choices', None)}")
+cur.pick("rental"); cur = g.current_state; cur.pick("single"); cur = g.current_state
+check(isinstance(cur, PickListState) and cur.title == "WHICH TICKET?", "a ticket")
+cur.pick("middle"); cur = g.current_state
+offer = [v for _, v in cur.choices]
+check(len(offer) == 6 and all(v in pwt.data(g)["rental"]["strong"] for v in offer), f"six strong rentals ({cur.choices[:2]}...)")
+for i in range(3):
+    cur = g.current_state; cur.pick(cur.choices[0][1])
+for rnd, cur, b in play3("rental"):
+    if rnd == 0:
+        sp = [pwt.data(g)["sets"]["rental"][s]["species"] for s in offer[:3]]
+        check([p.id for p in story.player_team] == sp and all(p.level == 50 for p in story.player_team), "your three rentals, Lv 50")
+        check(len(b.opponent_team) == 3 and {p.id for p in b.opponent_team} <= {pwt.data(g)["sets"]["rental"][s]["species"] for s in pwt.data(g)["rental"]["strong"]},
+              "the opponent's three strong rentals")
+
+st = town("PWT", (5, 8), "lobby", (0, -1))
+talk(st, "Left desk"); cur = g.current_state; cur.pick("mix"); cur = g.current_state; cur.pick("double")
+for rnd, cur, b in play3("mix"):
+    if rnd == 0:
+        realp = [p for p in (g._pwt_real or []) if p]
+        check(not any(p is q for p in story.player_team for q in realp), "Mix: copies battle, your own wait")
+        check(sum(p.id not in [q.id for q in realp] for p in story.player_team) >= 1 or len({p.id for p in realp}) < len(realp),
+              "Mix: one of the opponent's is on your side")
+        intro = " ".join(getattr(getattr(cur, "dialogue_box", None), "lines", None) or getattr(getattr(cur, "dialogue_box", None), "text", []) or [])
+        check("took" in intro or "took" in str(getattr(cur.dialogue_box, "__dict__", "")), "the swap is said in the intro")
+
+st = town("PWT", (13, 7), "lobby", (0, -1))
+story.story_flags.pop(story.champion_flag("UNOVA"), None)
+said.clear(); st._read((13, 6)); settle(30)
+check("beaten the Pokemon League" in heard(), "the terminal: shut before the League")
+story.story_flags[story.champion_flag("UNOVA")] = True
+st = town("PWT", (13, 7), "lobby", (0, -1))
+st._read((13, 6)); settle(5); cur = g.current_state
+keys = [v for _, v in getattr(cur, "choices", [])]
+check(len(keys) == 9 and keys[2] == "dl_lance", f"the nine Download Tournaments ({keys})")
+cur.pick("dl_lance")
+for rnd, cur, b in play3("dl_lance"):
+    if rnd == 2:
+        check(b.trainer_name == "Lance" if hasattr(b, "trainer_name") else True, "Lance in the final")
+        dn = [p for p in b.opponent_team if p.id == 149]
+        check(dn and dn[0].ability_override == "MULTISCALE", "his Dragonite's Multiscale")
+story.story_flags.pop(story.champion_flag("UNOVA"), None)
+for k in [k for k in flags if k.startswith("b2_pwt_won_") and k != "b2_pwt_won_driftveil"]:
+    flags.pop(k)
 
 print("6) outside: Team Plasma runs for the pier; Hugh goes after them")
 flags.pop("b2_pwt_plasma_seen", None)

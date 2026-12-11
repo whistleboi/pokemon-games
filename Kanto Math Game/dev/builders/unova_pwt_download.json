@@ -1,0 +1,197 @@
+{
+"_about": "Black 2 / White 2's Download Tournaments (sent over Nintendo Wi-Fi Connection 2012-2014, so not in the game file): the teams as Bulbapedia lists them (read 12-10 from each tournament's page). Every Pokemon Lv 50. Per trainer: [class, name, Bulbapedia's battle picture, [[species, gender, ability, item, moves, form]]]. World Finalist Brendan: the updated team (the first one had an error and was replaced). Read by dev/builders/unova_pwt.py.",
+"tournaments": [
+ {"key": "dl_japan", "name": "2012 Japan Representative Challenge", "style": "double", "final": "Furyu", "trainers": [
+  ["Junior Representative", "Ichi-Ichi", "School_Kid_M", [
+   ["Zapdos", null, "Pressure", "Choice Specs", "Thunderbolt|Hidden Power|Heat Wave|Discharge", null],
+   ["Jellicent", "M", "Cursed Body", "Water Gem", "Water Spout|Shadow Ball|Recover|Trick Room", null],
+   ["Garchomp", "M", "Sand Veil", "Choice Scarf", "Dragon Claw|Outrage|Earthquake|Rock Slide", null],
+   ["Chandelure", "F", "Flash Fire", "Focus Sash", "Heat Wave|Shadow Ball|Trick Room|Will-O-Wisp", null],
+   ["Abomasnow", "M", "Snow Warning", "Life Orb", "Wood Hammer|Blizzard|Ice Shard|Protect", null],
+   ["Hitmontop", "M", "Intimidate", "Fighting Gem", "Fake Out|Close Combat|Feint|Helping Hand", null]]],
+  ["Senior Representative", "Hiromi", "Ace_Trainer_M", [
+   ["Gastrodon", "M", "Storm Drain", "Rindo Berry", "Protect|Ice Beam|Earth Power|Recover", null],
+   ["Tyranitar", "M", "Sand Stream", "Chople Berry", "Protect|Rock Slide|Crunch|Low Kick", null],
+   ["Salamence", "M", "Intimidate", "Choice Scarf", "Fire Blast|Dragon Tail|Heat Wave|Draco Meteor", null],
+   ["Metagross", null, "Clear Body", "Lum Berry", "Zen Headbutt|Meteor Mash|Protect|Earthquake", null],
+   ["Thundurus", "M", "Prankster", "Sitrus Berry", "Thunderbolt|Taunt|Thunder Wave|Swagger", null],
+   ["Conkeldurr", "M", "Guts", "Persim Berry", "Drain Punch|Mach Punch|Protect|Rock Slide", null]]],
+  ["Master Representative", "Furyu", "Veteran_M", [
+   ["Cresselia", "F", "Levitate", "Leftovers", "Psychic|Ice Beam|Swagger|Thunder Wave", null],
+   ["Rotom", null, "Levitate", "Choice Specs", "Thunderbolt|Hydro Pump|Thunder|Trick", "wash"],
+   ["Metagross", null, "Clear Body", "Lum Berry", "Meteor Mash|Bullet Punch|Earthquake|Protect", null],
+   ["Conkeldurr", "M", "Guts", "Persim Berry", "Drain Punch|Mach Punch|Rock Slide|Detect", null],
+   ["Hydreigon", "F", "Levitate", "Haban Berry", "Draco Meteor|Dark Pulse|Flamethrower|Protect", null],
+   ["Thundurus", "M", "Prankster", "Sitrus Berry", "Thunderbolt|Swagger|Thunder Wave|Taunt", null]]]]},
+ {"key": "dl_gym", "name": "Gathered! Gym Leader!", "style": "double", "final": null, "trainers": [
+  ["Gym Leader", "Volkner", "Volkner", [
+   ["Electivire", "M", "Motor Drive", "Shuca Berry", "Fire Punch|ThunderPunch|Low Kick|Discharge", null],
+   ["Eelektross", "F", "Levitate", "Sitrus Berry", "Thunderbolt|Crunch|Acid Spray|Thunder Wave", null],
+   ["Galvantula", "M", "Compoundeyes", "Occa Berry", "Thunder|Bug Buzz|Sucker Punch|Discharge", null],
+   ["Zebstrika", "F", "Motor Drive", "Lum Berry", "Discharge|Wild Charge|Flame Charge|Overheat", null]]],
+  ["Gym Leader", "Norman", "Norman", [
+   ["Slaking", "M", "Truant", "Chople Berry", "Giga Impact|Hammer Arm|Rock Slide|Facade", null],
+   ["Bouffalant", "M", "Sap Sipper", "Lum Berry", "Head Charge|Megahorn|Reversal|Pursuit", null],
+   ["Sawsbuck", "F", "Sap Sipper", "Occa Berry", "Horn Leech|Double-Edge|Megahorn|Jump Kick", null],
+   ["Stoutland", "F", "Intimidate", "Sitrus Berry", "Snarl|Giga Impact|Ice Fang|Roar", null]]],
+  ["Gym Leader", "Jasmine", "Jasmine", [
+   ["Steelix", "M", "Sturdy", "Passho Berry", "Stone Edge|Bulldoze|Gyro Ball|Explosion", null],
+   ["Klinklang", null, "Plus", "Shuca Berry", "Shift Gear|Wild Charge|Giga Impact|Gear Grind", null],
+   ["Ferrothorn", "M", "Iron Barbs", "Occa Berry", "Power Whip|Gyro Ball|Iron Head|Explosion", null],
+   ["Excadrill", "M", "Sand Rush", "Chople Berry", "Drill Run|X-Scissor|Rock Slide|Swords Dance", null]]],
+  ["Gym Leader", "Misty", "Misty", [
+   ["Starmie", null, "Natural Cure", "Rindo Berry", "Hydro Pump|Psychic|Ice Beam|Thunderbolt", null],
+   ["Jellicent", "F", "Cursed Body", "Colbur Berry", "Water Spout|Shadow Ball|Recover|Will-O-Wisp", null],
+   ["Swanna", "F", "Keen Eye", "Wacan Berry", "Scald|Air Slash|Brave Bird|FeatherDance", null],
+   ["Carracosta", "M", "Sturdy", "Chople Berry", "Shell Smash|Aqua Jet|Rock Slide|Waterfall", null]]]]},
+ {"key": "dl_lance", "name": "Challenge the Champion Lance!", "style": "single", "final": "Lance", "trainers": [
+  ["Gym Leader", "Morty", "Morty", [
+   ["Cofagrigus", "M", "Mummy", "Leftovers", "Curse|Protect|Will-O-Wisp|Shadow Ball", null],
+   ["Jellicent", "M", "Cursed Body", "Water Gem", "Water Spout|Ominous Wind|Recover|Night Shade", null],
+   ["Gengar", "M", "Levitate", "Focus Sash", "Shadow Ball|Confuse Ray|Thunderbolt|Sludge Bomb", null]]],
+  ["Gym Leader", "Whitney", "Whitney", [
+   ["Watchog", "F", "Keen Eye", "Focus Band", "Hyper Fang|Low Kick|Zen Headbutt|ThunderPunch", null],
+   ["Cinccino", "F", "Technician", "Silk Scarf", "Tail Slap|Bullet Seed|Rock Blast|Wake-Up Slap", null],
+   ["Miltank", "F", "Scrappy", "Sitrus Berry", "Body Slam|Fire Punch|Defense Curl|Rollout", null]]],
+  ["Gym Leader", "Erika", "Erika", [
+   ["Whimsicott", "F", "Prankster", "Mental Herb", "Taunt|Tailwind|Giga Drain|Substitute", null],
+   ["Lilligant", "F", "Own Tempo", "Occa Berry", "Teeter Dance|Quiver Dance|Petal Dance|Attract", null],
+   ["Vileplume", "F", "Chlorophyll", "Power Herb", "SolarBeam|Toxic|Venoshock|Synthesis", null]]],
+  ["Champion", "Lance", "Lance", [
+   ["Haxorus", "M", "Mold Breaker", "Haban Berry", "Outrage|Superpower|Swords Dance|Earthquake", null],
+   ["Hydreigon", "M", "Levitate", "Chople Berry", "Dragon Pulse|Dark Pulse|Fire Blast|Focus Blast", null],
+   ["Dragonite", "F", "Multiscale", "Yache Berry", "Dragon Dance|Outrage|Aerial Ace|Fire Punch", null]]]]},
+ {"key": "dl_rotation", "name": "The Legendary Rotation Battle!", "style": "double", "final": "Madoka", "trainers": [
+  ["Veteran", "En", "Veteran_M", [
+   ["Articuno", null, "Pressure", "Occa Berry", "Reflect|Blizzard|Ice Shard|Roost", null],
+   ["Zapdos", null, "Pressure", "Yache Berry", "Light Screen|Thunder|Drill Peck|Roost", null],
+   ["Moltres", null, "Pressure", "Charti Berry", "Leer|Fire Blast|Air Slash|Roost", null],
+   ["Dragonite", "M", "Inner Focus", "Haban Berry", "Thunder Wave|Dragon Rush|Dragon Tail|Roost", null]]],
+  ["Veteran", "Madoka", "Veteran_F", [
+   ["Raikou", null, "Pressure", "Shuca Berry", "Thunderbolt|Extrasensory|Calm Mind|Reflect", null],
+   ["Entei", null, "Pressure", "Passho Berry", "Flamethrower|Extrasensory|Calm Mind|Swagger", null],
+   ["Suicune", null, "Pressure", "Rindo Berry", "Scald|Extrasensory|Calm Mind|Mirror Coat", null],
+   ["Tyranitar", "F", "Sand Stream", "Chople Berry", "Crunch|Stone Edge|Giga Impact|Screech", null]]]]},
+ {"key": "dl_legends", "name": "The Battle Between Legendary Pokemon", "style": "single", "final": null, "trainers": [
+  ["Gym Leader", "Sabrina", "Sabrina", [
+   ["Mewtwo", null, "Pressure", "Psychic Gem", "Psystrike|Shadow Ball|Aura Sphere|Flamethrower", null],
+   ["Alakazam", "M", "Synchronize", "Colbur Berry", "Psychic|Focus Blast|Energy Ball|Light Screen", null],
+   ["Espeon", "F", "Magic Bounce", "Kasib Berry", "Psychic|Shadow Ball|Calm Mind|Yawn", null]]],
+  ["Gym Leader", "Falkner", "Falkner", [
+   ["Lugia", null, "Pressure", "Leftovers", "Psyshock|Aeroblast|Calm Mind|Recover", null],
+   ["Pidgeot", "M", "Tangled Feet", "Charti Berry", "Air Slash|Tailwind|Brave Bird|Quick Attack", null],
+   ["Noctowl", "F", "Tinted Lens", "Yache Berry", "Hypnosis|Air Slash|Reflect|Heat Wave", null]]],
+  ["Gym Leader", "Winona", "Winona", [
+   ["Rayquaza", null, "Air Lock", "Dragon Gem", "ExtremeSpeed|Draco Meteor|Air Slash|Flamethrower", null],
+   ["Altaria", "F", "Cloud Nine", "Yache Berry", "Cotton Guard|Dragon Pulse|Ice Beam|Roost", null],
+   ["Tropius", "M", "Harvest", "Sitrus Berry", "Leaf Blade|Curse|Synthesis|Toxic", null]]],
+  ["Gym Leader", "Fantina", "Fantina", [
+   ["Giratina", null, "Levitate", "Ghost Gem", "Shadow Force|Aura Sphere|Shadow Sneak|Draco Meteor", "origin"],
+   ["Mismagius", "F", "Levitate", "Lum Berry", "Shadow Ball|Thunderbolt|Pain Split|Confuse Ray", null],
+   ["Drifblim", "M", "Aftermath", "Wacan Berry", "Shadow Ball|Minimize|Baton Pass|Psychic", null]]]]},
+ {"key": "dl_junior", "name": "2012: Junior Division Challenge", "style": "double", "final": "Abram", "trainers": [
+  ["World Champion", "Abram", "Youngster", [
+   ["Cloyster", "M", "Skill Link", "Choice Scarf", "Icicle Spear|Rock Blast|Hidden Power|Razor Shell", null],
+   ["Thundurus", "M", "Prankster", "Flying Gem", "Thunder Wave|Thunderbolt|Taunt|Hidden Power", null],
+   ["Volcarona", "F", "Flame Body", "Lum Berry", "Heat Wave|Quiver Dance|Bug Buzz|Protect", null],
+   ["Landorus", "M", "Sand Force", "Yache Berry", "Rock Slide|Earthquake|U-turn|Protect", null],
+   ["Tyranitar", "F", "Sand Stream", "Focus Sash", "Rock Slide|Crunch|Low Kick|Protect", null],
+   ["Hitmontop", "M", "Intimidate", "Fighting Gem", "Close Combat|Sucker Punch|Fake Out|Wide Guard", null]]],
+  ["World Runner-up", "Brian", "Youngster", [
+   ["Sableye", "M", "Prankster", "Lagging Tail", "Trick|Fake Out|Will-O-Wisp|Recover", null],
+   ["Tyranitar", "M", "Sand Stream", "Chople Berry", "Protect|Stone Edge|Crunch|Ice Punch", null],
+   ["Hydreigon", "F", "Levitate", "Haban Berry", "Dark Pulse|Dragon Pulse|Protect|Flamethrower", null],
+   ["Metagross", null, "Clear Body", "Occa Berry", "Bullet Punch|Meteor Mash|Protect|Zen Headbutt", null],
+   ["Hitmontop", "M", "Intimidate", "Fighting Gem", "Detect|Feint|Close Combat|Sucker Punch", null],
+   ["Rotom", null, "Levitate", "Choice Specs", "Thunderbolt|Hydro Pump|Trick|Hidden Power", "wash"]]],
+  ["World Finalist", "Brendan", "Youngster", [
+   ["Garchomp", "M", "Sand Veil", "Yache Berry", "Rock Slide|Earthquake|Dragon Claw|Protect", null],
+   ["Tyranitar", "F", "Sand Stream", "Chople Berry", "Rock Slide|Crunch|Low Kick|Protect", null],
+   ["Scizor", "M", "Technician", "Steel Gem", "Bullet Punch|Bug Bite|Swords Dance|Protect", null],
+   ["Thundurus", "M", "Prankster", "Sitrus Berry", "Hidden Power|Thunderbolt|Thunder Wave|Taunt", null],
+   ["Hitmontop", "M", "Intimidate", "Fighting Gem", "Fake Out|Close Combat|Sucker Punch|Wide Guard", null],
+   ["Cresselia", "F", "Levitate", "Choice Specs", "Hidden Power|Icy Wind|Psyshock|Trick", null]]],
+  ["World Finalist", "Kippei", "Youngster", [
+   ["Metagross", null, "Clear Body", "Shuca Berry", "Meteor Mash|Zen Headbutt|Earthquake|Protect", null],
+   ["Tyranitar", "M", "Sand Stream", "Dark Gem", "Rock Slide|Crunch|Taunt|Protect", null],
+   ["Hitmontop", "M", "Intimidate", "Fighting Gem", "Close Combat|Sucker Punch|Fake Out|Wide Guard", null],
+   ["Cresselia", "F", "Levitate", "Sitrus Berry", "Ice Beam|Thunder Wave|Swagger|Safeguard", null],
+   ["Zapdos", null, "Pressure", "Leftovers", "Thunderbolt|Heat Wave|Tailwind|Detect", null],
+   ["Gastrodon", "F", "Storm Drain", "Rindo Berry", "Earth Power|Ice Beam|Recover|Protect", null]]]]},
+ {"key": "dl_senior", "name": "2012: Senior Division Challenge", "style": "double", "final": "Toler", "trainers": [
+  ["World Champion", "Toler", "School_Kid_M", [
+   ["Garchomp", "F", "Sand Veil", "Haban Berry", "Dragon Claw|Swords Dance|Protect|Earthquake", null],
+   ["Ludicolo", "M", "Swift Swim", "Sitrus Berry", "Scald|Giga Drain|Ice Beam|Sunny Day", null],
+   ["Cresselia", "F", "Levitate", "Expert Belt", "Trick Room|Ice Beam|Psyshock|Helping Hand", null],
+   ["Hydreigon", "F", "Levitate", "Dark Gem", "Flamethrower|Dragon Pulse|Dark Pulse|Protect", null],
+   ["Rotom", null, "Levitate", "Fire Gem", "Protect|Thunderbolt|Hidden Power|Overheat", "heat"],
+   ["Metagross", null, "Clear Body", "Occa Berry", "Meteor Mash|Zen Headbutt|Protect|Bullet Punch", null]]],
+  ["World Runner-up", "Jaime", "School_Kid_M", [
+   ["Thundurus", "M", "Prankster", "Sitrus Berry", "Thunderbolt|Hidden Power|Thunder Wave|Swagger", null],
+   ["Tyranitar", "F", "Sand Stream", "Focus Sash", "Crunch|Low Kick|Rock Slide|Protect", null],
+   ["Metagross", null, "Clear Body", "Lum Berry", "Meteor Mash|Zen Headbutt|Earthquake|Protect", null],
+   ["Hitmontop", "M", "Intimidate", "Fighting Gem", "Fake Out|Sucker Punch|Wide Guard|Close Combat", null],
+   ["Latios", "M", "Levitate", "Dragon Gem", "Draco Meteor|Protect|Psyshock|Hidden Power", null],
+   ["Swampert", "M", "Torrent", "Persim Berry", "Ice Punch|Waterfall|Protect|Earthquake", null]]],
+  ["World Finalist", "Nitesh", "School_Kid_M", [
+   ["Heatran", "M", "Flash Fire", "Shuca Berry", "Heat Wave|Earth Power|Hidden Power|Protect", null],
+   ["Cresselia", "F", "Levitate", "Sitrus Berry", "Trick Room|Ice Beam|Psyshock|Thunder Wave", null],
+   ["Amoonguss", "M", "Effect Spore", "Yache Berry", "Protect|Rage Powder|Spore|Giga Drain", null],
+   ["Metagross", null, "Clear Body", "Steel Gem", "Meteor Mash|Zen Headbutt|Protect|Bullet Punch", null],
+   ["Gyarados", "F", "Intimidate", "Charti Berry", "Thunder Wave|Ice Fang|Protect|Waterfall", null],
+   ["Gastrodon", "M", "Storm Drain", "Rindo Berry", "Ice Beam|Recover|Earth Power|Stockpile", null]]],
+  ["World Finalist", "Henry", "School_Kid_M", [
+   ["Tyranitar", "F", "Sand Stream", "Passho Berry", "Rock Slide|Crunch|Thunder Wave|Protect", null],
+   ["Excadrill", "M", "Sand Rush", "Leftovers", "Earthquake|Rock Slide|Substitute|Protect", null],
+   ["Thundurus", "M", "Prankster", "Electric Gem", "Thunderbolt|Grass Knot|Taunt|Thunder Wave", null],
+   ["Volcarona", "F", "Flame Body", "Fire Gem", "Bug Buzz|Overheat|Hidden Power|Protect", null],
+   ["Latios", "M", "Levitate", "Dragon Gem", "Draco Meteor|Protect|Psyshock|Calm Mind", null],
+   ["Hitmontop", "M", "Intimidate", "Fighting Gem", "Fake Out|Helping Hand|Close Combat|Feint", null]]]]},
+ {"key": "dl_masters", "name": "2012: Masters Division Challenge", "style": "double", "final": "Ray", "trainers": [
+  ["World Champion", "Ray", "Ace_Trainer_M", [
+   ["Tyranitar", "F", "Sand Stream", "Chople Berry", "Rock Slide|Low Kick|Fire Punch|Protect", null],
+   ["Garchomp", "F", "Sand Veil", "Haban Berry", "Dragon Claw|Earthquake|Substitute|Protect", null],
+   ["Cresselia", "F", "Levitate", "Sitrus Berry", "Ice Beam|Psyshock|Swagger|Trick Room", null],
+   ["Hydreigon", "F", "Levitate", "Dragon Gem", "Draco Meteor|Dark Pulse|Flamethrower|Protect", null],
+   ["Rotom", null, "Levitate", "Choice Specs", "Thunderbolt|Hydro Pump|Hidden Power|Thunder", "wash"],
+   ["Metagross", null, "Clear Body", "Lum Berry", "Meteor Mash|Earthquake|Zen Headbutt|Protect", null]]],
+  ["World Runner-up", "Wolfe", "Ace_Trainer_M", [
+   ["Hitmontop", "M", "Intimidate", "Chesto Berry", "Close Combat|Fake Out|Stone Edge|Rest", null],
+   ["Cresselia", "F", "Levitate", "Leftovers", "Icy Wind|Psyshock|Skill Swap|Sunny Day", null],
+   ["Thundurus", "M", "Prankster", "Electric Gem", "Thunderbolt|Taunt|Hidden Power|Thunder Wave", null],
+   ["Terrakion", null, "Justified", "Choice Band", "Rock Slide|Close Combat|Quick Attack|X-Scissor", null],
+   ["Heatran", "F", "Flash Fire", "Chople Berry", "Heat Wave|Protect|Substitute|Earth Power", null],
+   ["Exeggutor", "F", "Harvest", "Sitrus Berry", "Leaf Storm|Psyshock|Power Swap|Protect", null]]],
+  ["World Finalist", "Abel", "Ace_Trainer_M", [
+   ["Thundurus", "M", "Prankster", "Flying Gem", "Hidden Power|Thunderbolt|Substitute|Thunder Wave", null],
+   ["Hitmontop", "M", "Intimidate", "Fighting Gem", "Close Combat|Fake Out|Stone Edge|Detect", null],
+   ["Latios", "M", "Levitate", "Dragon Gem", "Energy Ball|Psyshock|Protect|Draco Meteor", null],
+   ["Cresselia", "F", "Levitate", "Fire Gem", "Psyshock|Ice Beam|Hidden Power|Helping Hand", null],
+   ["Metagross", null, "Clear Body", "Choice Band", "Meteor Mash|Earthquake|Ice Punch|Bullet Punch", null],
+   ["Tyranitar", "F", "Sand Stream", "Focus Sash", "Protect|Avalanche|Rock Slide|Low Kick", null]]],
+  ["World Finalist", "Joe", "Ace_Trainer_M", [
+   ["Excadrill", "M", "Sand Rush", "Life Orb", "Protect|Rock Slide|X-Scissor|Earthquake", null],
+   ["Tyranitar", "M", "Sand Stream", "Chople Berry", "Rock Slide|Crunch|Protect|Superpower", null],
+   ["Gastrodon", "M", "Storm Drain", "Rindo Berry", "Earth Power|Recover|Muddy Water|Ice Beam", "east"],
+   ["Salamence", "F", "Intimidate", "Dragon Gem", "Protect|Substitute|Fire Blast|Draco Meteor", null],
+   ["Rotom", null, "Levitate", "Fire Gem", "Overheat|Hidden Power|Thunderbolt|Protect", "heat"],
+   ["Cresselia", "F", "Levitate", "Sitrus Berry", "Icy Wind|Psychic|Hidden Power|Light Screen", null]]]]},
+ {"key": "dl_anime", "name": "You Challenge the Unova League Too!", "style": "single", "final": null, "trainers": [
+  ["PKMN Trainer", "Trip", "Ace_Trainer_M", [
+   ["Serperior", "M", "Overgrow", "Occa Berry", "Dragon Tail|Energy Ball|Wrap|Frenzy Plant", null],
+   ["Jellicent", "M", "Cursed Body", "Sitrus Berry", "Hex|Scald|Will-O-Wisp|Recover", null],
+   ["Conkeldurr", "M", "Guts", "Lum Berry", "Bulk Up|Strength|Rock Tomb|Stone Edge", null]]],
+  ["PKMN Trainer", "Stephan", "Black_Belt", [
+   ["Sawk", "M", "Sturdy", "Fighting Gem", "Bulk Up|Close Combat|Karate Chop|Low Sweep", null],
+   ["Zebstrika", "M", "Lightningrod", "Shuca Berry", "Thunderbolt|Giga Impact|Stomp|Flame Charge", null],
+   ["Liepard", "M", "Unburden", "Sitrus Berry", "Shadow Claw|Shadow Ball|Hyper Beam|Double Team", null]]],
+  ["PKMN Trainer", "Cameron", "Youngster", [
+   ["Samurott", "F", "Torrent", "Wacan Berry", "Hydro Cannon|Razor Shell|Aqua Jet|Megahorn", null],
+   ["Hydreigon", "M", "Levitate", "Sitrus Berry", "Dragon Pulse|Dragon Rush|Tri Attack|Double Hit", null],
+   ["Lucario", "M", "Inner Focus", "Lum Berry", "Circle Throw|Force Palm|Aura Sphere|Copycat", null]]],
+  ["PKMN Trainer", "Virgil", "Pokemon_Ranger_M", [
+   ["Eevee", "F", "Adaptability", "Eviolite", "Dig|Iron Tail|Trump Card|Return", null],
+   ["Umbreon", "M", "Synchronize", "Leftovers", "Payback|Confuse Ray|Curse|Moonlight", null],
+   ["Espeon", "M", "Synchronize", "Lum Berry", "Psychic|Shadow Ball|Calm Mind|Morning Sun", null]]]]}
+]
+}
