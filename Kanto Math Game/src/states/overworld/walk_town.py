@@ -3253,9 +3253,11 @@ class WalkTownState(TownWalkUps, CityState):
         else the nearest way out toward its next stop. None when there's nowhere to point."""
         from src.world import guide
         key = (self.player, getattr(self, "room", None), pygame.time.get_ticks() // 1000)
-        if max(getattr(self, "w", 0), getattr(self, "h", 0)) > self.BIG_MAP and not getattr(self, "room", None):
+        _on_path = (getattr(self, "_guide_memo", None) or (None, {}))[1].get((None, tuple(self.player))) is not None
+        if max(getattr(self, "w", 0), getattr(self, "h", 0)) > self.BIG_MAP and not getattr(self, "room", None) and not _on_path:
             # (12-07, Paldea's whole-area maps: the way is searched over 100,000 tiles - a third of a second - so not every
-            #  step and second there: every 6 tiles or 5 s; the marker's target barely moves in between)
+            #  step and second there: every 6 tiles or 5 s; the marker's target barely moves in between. On the last path
+            #  found (_guide_walk's memo, F4) every step is free, so the marker keeps up step by step there)
             key = ((self.player[0] // 6, self.player[1] // 6), None, pygame.time.get_ticks() // 5000)
         if getattr(self, "_guide_key", None) == key:
             return self._guide_hit
@@ -3618,6 +3620,21 @@ class WalkTownState(TownWalkUps, CityState):
         doors, mats, stairs and pads, round whoever and whatever stands in the way now. -> (the goal reached, the first
         door / mat / stairs / pad on the way and its kind, or None when the goal is in this room), or None: no way."""
         here = getattr(self, "room", None)
+        # (F3b/F4 12-10, Paldea's whole-area maps: the search covers 100,000+ tiles, a third of a second. On a big map the
+        #  last path found is kept: standing on it, with the way ahead still clear and no flag changed since, the answer
+        #  is the same - the goal, and the first door / pad still ahead - so no new search. Off it, or anything changed: search.)
+        _big = max(getattr(self, "w", 0), getattr(self, "h", 0)) > self.BIG_MAP and not here and not tog and frm is None
+        _flags = getattr(getattr(self.game, "story_manager", None), "story_flags", None) or {}
+        _mkey = (getattr(self, "area_key", None), frozenset(goals), len(_flags), sum(1 for v in _flags.values() if v))
+        _memo = getattr(self, "_guide_memo", None) if _big else None
+        if _memo and _memo[0] == _mkey:
+            _i = _memo[1].get((here, tuple(self.player)))
+            if _i is not None:
+                _busy = set(self._people()) | set(self._rot_bars())
+                _ahead = _memo[2][_i:]   # (from your own tile on: each entry's via is its way out)
+                if not any(r == here and t in _busy for (r, t), _v in _ahead[1:]):
+                    _first = next((v for _n, v in _ahead if v is not None), None)
+                    return (_memo[3], _first)
         rooms = self.town_map.get("rooms") or {}
         inside = self.town_map.get("inside") or {}
         shut, parts = {}, {}   # room -> tiles nobody can stand on now: its people, whatever bars the way
@@ -3776,14 +3793,21 @@ class WalkTownState(TownWalkUps, CityState):
                         prev[(room, n)] = (cur, None)
                         q.append((room, n))
         if found is None:
+            if _big:
+                self._guide_memo = None
             return None
         first, node = None, found
+        _path = [(found, None)]   # (the walk back: [(node, the via that led into the next node)], goal first)
         for _ in range(len(prev) + 1):   # (bounded: back-links can never spin forever)
             if prev.get(node) is None:
                 break
             node, via = prev[node]
+            _path.append((node, via))
             if via is not None:
                 first = via
+        if _big:   # (start first: each node, then the via that leads out of it toward the goal)
+            _fw = [(_path[k][0], _path[k][1]) for k in range(len(_path) - 1, -1, -1)]
+            self._guide_memo = (_mkey, {nd: k for k, (nd, _v) in enumerate(_fw)}, _fw, found)
         return (found, first)
 
     def _guide_toward(self, goals, label):
