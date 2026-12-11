@@ -35,6 +35,7 @@ def _sources():
 SRC = os.path.join(_sources(), "kanto", "RegentOfRaios")
 OUT = os.path.join(GAME, "assets", "graphics", "dungeon", "characters", "kanto")
 OUT_ALOLA = os.path.join(GAME, "assets", "graphics", "dungeon", "characters", "alola")
+OUT_KALOS = os.path.join(GAME, "assets", "graphics", "dungeon", "characters", "kalos")
 
 DOUBLED = {"ariana": "ariana", "archer": "archer_hat", "archer_nohat": "archer", "proton": "proton", "giovanni": "giovanni",
            "blue": "blue", "petrel": "petrel"}
@@ -44,6 +45,8 @@ SINGLE = {"blaine": "blaine", "sabrina": "sabrina", "lt_surge": "surge", "erika"
 ALOLA = ["acerola", "mina", "ilima", "kahili", "wicke", "lusamine", "sightseer_f", "swimmer_f", "punk_girl", "punk_guy",
          "rising_star_m", "rising_star_f", "veteran_m", "veteran_f"]
 ALOLA_DIEGOWT = ["hiker", "youngster", "police_officer"]   # (diegowt's, DeviantArt: sources/alola/diegowt, 12-10)
+KALOS = ["breeder_m", "waitress", "ramos", "breeder_f", "backpacker", "ranger_m", "ranger_f", "swimmer_f", "furisode_1",
+         "valerie", "clemont", "grant", "swimmer_m"]   # (Jordan 12-10: Gen 5 versions of Kalos's fan sheets; each replaces its kx_<who>)
 ELITE = {"lance": "lance", "agatha": "agatha", "bruno": "bruno", "lorelei": "lorelei"}
 
 
@@ -178,6 +181,12 @@ def build():
             made["g5_kanto_%s.png" % who] = pack(cells(dehalo(snap(halve(sheet))), 34, 36))
     for name, sheet in made.items():
         sheet.save(os.path.join(OUT, name))
+    for who in KALOS:   # (Kalos, 12-10: sources/kalos/gen5_12-10 -> characters/kalos/g5_kalos_<who>.png)
+        p = os.path.join(_sources(), "kalos", "gen5_12-10", who + ".png")
+        if os.path.exists(p):
+            name = "g5_kalos_%s.png" % who
+            made[name] = pack(cells(halve(Image.open(p).convert("RGBA")), 32, 32))
+            made[name].save(os.path.join(OUT_KALOS, name))
     for who in ALOLA + ALOLA_DIEGOWT:
         p = os.path.join(_sources(), "alola", "diegowt" if who in ALOLA_DIEGOWT else "RegentOfRaios", who + ".png")
         if os.path.exists(p):

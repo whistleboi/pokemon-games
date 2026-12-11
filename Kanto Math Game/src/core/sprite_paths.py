@@ -43,6 +43,10 @@ SWAP.update({
     "fr_83.png": "g5_kantohd_erika.png", "fr_85.png": "g5_kantohd_sabrina.png", "fr_86.png": "g5_kantohd_blaine.png"})
 # Alola's named people in the Black 2 style (Jordan 12-10, RegentOfRaios): for the fan sheets they wore before.
 SWAP.update({"al_%s.png" % w: "g5_alola_%s.png" % w for w in ("acerola", "mina", "ilima", "kahili", "wicke", "lusamine")})
+# Kalos's in the Black 2 style (Jordan 12-10): Gen 5 versions of the fan sheets (kx_) they wore, wherever they're used.
+SWAP.update({"kx_%s.png" % w: "g5_kalos_%s.png" % w for w in (
+    "breeder_m", "waitress", "ramos", "breeder_f", "backpacker", "ranger_m", "ranger_f", "swimmer_f", "furisode_1",
+    "valerie", "clemont", "grant", "swimmer_m")})
 
 
 def swapped(name):
