@@ -2209,8 +2209,8 @@ _add(RB, *ORTEGA_SPOT, [
     _ev("Ortega", "sheet:g5_ortega.png", "paldea_ruchbah_starmobile", ["pd_ortega_1", "not:pd_ortega"]),
     {"text": "Ortega", "action": "EVENT", "_look": "sheet:g5_ortega.png", "condition": ["pd_ortega", "not:pd_ruchbah_lp"], "event": {
         "lines": ["Ortega: Ugh, your phone. Just answer it already.",
-                  "(Your phone buzzes.) Cassiopeia: Well done. Here's 8,000 LP for your trouble."],
-        "gift_item": {"money": 8000}, "flag": "pd_ruchbah_lp"}},   # (Cassiopeia's LP after the base, as region-paldea's cleanup 12-08)
+                  "(Your phone buzzes.) Cassiopeia: Well done. Here's 10,000 LP for your trouble."],
+        "gift_item": {"money": 10000}, "flag": "pd_ruchbah_lp"}},   # (Scarlet pays 5k/6k/7k/10k/20k by bases beaten - IGN, F3 12-10)
     _say("Ortega", "Ortega: Whatever. The Ruchbah Squad's done. ...Happy now?", _look="sheet:g5_ortega.png",
          condition=["pd_ruchbah_lp"])])
 # The Caph base (Team Star's Fighting crew, North Province Area Two; its one gate onto North Two): the same, the Barrage's
@@ -2244,8 +2244,8 @@ _add(CB, *ERI_SPOT, [
     _ev("Eri", "sheet:g5_eri.png", "paldea_caph_starmobile", ["pd_eri_1", "not:pd_eri"]),
     {"text": "Eri", "action": "EVENT", "_look": "sheet:g5_eri.png", "condition": ["pd_eri", "not:pd_caph_lp"], "event": {
         "lines": ["Eri: Someone's calling you. Go on.",
-                  "(Your phone buzzes.) Cassiopeia: Well done. Here's 9,000 LP for your trouble."],
-        "gift_item": {"money": 9000}, "flag": "pd_caph_lp"}},   # (Cassiopeia's LP after the base, as region-paldea's cleanup 12-08)
+                  "(Your phone buzzes.) Cassiopeia: Well done. Here's 20,000 LP for your trouble."],
+        "gift_item": {"money": 20000}, "flag": "pd_caph_lp"}},   # (Scarlet pays 5k/6k/7k/10k/20k by bases beaten - IGN, F3 12-10)
     _say("Eri", "Eri: The Caph Squad's finished. ...Thank you for not holding back.", _look="sheet:g5_eri.png",
          condition=["pd_caph_lp"])])
 
@@ -2896,11 +2896,6 @@ def _zero_legend(name, pid, flag, level, cond, line):
 
 
 _SC, _VI = "world:paldea_story:scarlet", "world:paldea_story:violet"
-_add(DEEP, 46, 40, [
-    _zero_legend("Koraidon", 1007, "caught_koraidon", 72, ["beat_paldea_champion", _SC],
-                 "(Koraidon waits by the machine. It wants to battle you one more time - then come along in a Poke Ball.)"),
-    _zero_legend("Miraidon", 1008, "caught_miraidon", 72, ["beat_paldea_champion", _VI],
-                 "(Miraidon waits by the machine. It wants to battle you one more time - then come along in a Poke Ball.)")])
 # (The menu-era Terapagos stood here at (54, 40): D4-D, the Indigo Disk's crystal chamber, has it now - paldea-2 12-10.)
 _zx = sorted(t for t in ((x, y) for y, r in enumerate(ZD["art"]) for x, c in enumerate(r))
              if ZD["exits"].get(ZD["art"][t[1]][t[0]]) == "PALDEA_ZERO_LAB")
@@ -2915,6 +2910,15 @@ for _i, (_nm, _pid, _fl, _cond) in enumerate((
     _dx, _dy = ((-8, 6), (8, 6), (-14, 10), (14, 10), (-14, 10), (14, 10))[_i]
     _add(ZD, _zx[0] + _dx, _zx[1] + _dy, _zero_legend(_nm, _pid, _fl, 75, _cond,
                                                       "(A Paradox Pokemon prowls near the Zero Lab... %s attacks!)" % _nm))
+
+# The other Koraidon / Miraidon (F3 12-10, Bulbapedia's Area Zero page): after The Way Home it waits on a raised spot at
+# the very bottom of Area Zero - the Depths, out from the lab's door (the plateau's own spot is ours: SKIPPED) - Lv 72,
+# back after a rest till caught (it was in the lab's machine room from the League title before).
+_add(ZD, *_spot(ZD, _zx[0], _zx[1] + 16), [
+    _zero_legend("Koraidon", 1007, "caught_koraidon", 72, ["pd_zero_koraidon", _SC],
+                 "(The other Koraidon stands on the rise, alone. It wants to battle you - then come along in a Poke Ball.)"),
+    _zero_legend("Miraidon", 1008, "caught_miraidon", 72, ["pd_zero_koraidon", _VI],
+                 "(The other Miraidon stands on the rise, alone. It wants to battle you - then come along in a Poke Ball.)")])
 
 for _sk, *_r in RUIN:   # (all four caught - none of them back: paldea_side_03's "The Ruin Legendaries" done)
     _rm = _BY_KEY[RUIN_AT[_sk]]["rooms"]["shrine_" + _sk]

@@ -384,6 +384,8 @@
     "PALDEA_AREA_ZERO_DEPTHS:Iron Crown": {"pokemon": 1023},
     "PALDEA_AREA_ZERO_DEPTHS:Iron Leaves": {"pokemon": 1010},
     "PALDEA_AREA_ZERO_DEPTHS:Kieran": {"sheet": "g5_kieran.png"},
+    "PALDEA_AREA_ZERO_DEPTHS:Koraidon": {"pokemon": 1007},
+    "PALDEA_AREA_ZERO_DEPTHS:Miraidon": {"pokemon": 1008},
     "PALDEA_AREA_ZERO_DEPTHS:Nemona": {"sheet": "pd_nemona.png"},
     "PALDEA_AREA_ZERO_DEPTHS:Paradox Pokemon": {"pokemon": 992},
     "PALDEA_AREA_ZERO_DEPTHS:Penny": {"sheet": "pd_penny.png"},
