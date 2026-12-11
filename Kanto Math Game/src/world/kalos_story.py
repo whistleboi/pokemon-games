@@ -97,6 +97,8 @@ def event(state, ev, lines, show):
         return _restaurant_seat(state, ev["restaurant"], lines, show)
     if ev.get("maison_multi"):
         return _maison_multi(state)
+    if ev.get("maison_girl"):
+        return show(maison_girl(state.game))
     if ev.get("maison"):
         return _maison(state, ev)
     if ev.get("inverse"):
@@ -422,6 +424,30 @@ def maison_multi_problem(game):
         return [f"Multi Battles take exactly 2 Pokemon each. You have {len(team)} with you.",
                 "Leave the rest in a PC, then come back."]
     return None
+
+
+MAISON_GIRL_GIFTS = ((100, "LANSAT_BERRY", "xy_maison_lansat"), (200, "STARF_BERRY", "xy_maison_starf"))
+
+
+def maison_best(game):
+    """The longest streak of wins in a row in any of the Maison's challenges, Normal or Super."""
+    from src.world import frontier
+    return max(frontier.best(game, f) for f in frontier.KMAISON)
+
+
+def maison_girl(game):
+    """The little girl in the Maison's lobby (X's, at (4, 13)): a Lansat Berry for 100 wins in a row, a Starf Berry for 200."""
+    story, best = game.story_manager, maison_best(game)
+    for need, item, flag in MAISON_GIRL_GIFTS:
+        if best >= need and not story.story_flags.get(flag):
+            story.story_flags[flag] = True
+            story.add_item(item, 1)
+            return [f"Little girl: {need} wins in a row?! You're amazing! Here, you can have my favourite Berry!",
+                    f"{getattr(game, 'player_name', 'You')} received the {item.replace('_', ' ')}!"]
+    if story.story_flags.get("xy_maison_starf"):
+        return ["Little girl: I tell everyone about you! Nobody has won as many in a row as you!"]
+    need = next(n for n, _i, f in MAISON_GIRL_GIFTS if not story.story_flags.get(f))
+    return [f"Little girl: If you ever win {need} battles in a row here, I'll give you something special!"]
 
 
 def _maison_multi(state):

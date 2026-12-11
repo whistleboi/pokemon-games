@@ -6302,7 +6302,8 @@ _sm_reward(CENTRICO, 96, {"TM237": 1}, ["(You receive TM Self-Destruct.)"])
 # ("kmaison3") and Morgan's Rotation Battles ("kmaison4") (12-11, Jordan: "Triple and rotation"): the counter's two ends.
 MAISON_LOBBY = room(241, {0: {"text": "Battle Shop: items", "action": "BP_SHOP", "shop": "xy_items", "color": "GOLD"},
                           1: {"text": "Battle Shop: TMs", "action": "BP_SHOP", "shop": "xy_tms", "color": "GOLD"},
-                          2: _say("Maison fan", "Four sisters run the Battle Maison. Win enough in a row and one of them battles you herself."),
+                          2: {"text": "Little girl", "action": "EVENT", "event": {"world": "kalos_story", "maison_girl": True}},   # (X's: a Lansat
+                          #  Berry for 100 wins in a row, a Starf Berry for 200 - 12-11)
                           3: _say("Lady", "Every win here earns Battle Points. The shop by the door takes them.")},
                     {}, links={242: ("^", "ROOM:maison_hall")})
 MAISON_HALL = room(242, {1: {"text": "Receptionist: singles", "action": "EVENT",
@@ -6324,6 +6325,16 @@ MAISON_HALL = room(242, {1: {"text": "Receptionist: singles", "action": "EVENT",
                                            "event": {"world": "kalos_story", "maison": "kmaison3"}}),
                                  (22, 21, {"text": "Receptionist: Rotation", "action": "EVENT", "_look": "sheet:kx_clerk.png",
                                            "event": {"world": "kalos_story", "maison": "kmaison4"}})])
+# The lobby's monuments (12-11, Jordan: "keep looking in X"): X's own five, c09_bm_monument01-05 (a/0/2/4 246-250), stood in
+# a row at the back of the pocket in the middle block, each there once that Super format's Chatelaine is beaten on the 50th
+# battle (X's zone 241 furniture, scripts 3-7, and its lines 6-10). Cut from the scene by kalos_map_tools/xmaison.py
+# monuments (assets/3d/unova/prop_xy_monument<n>.npz); in X they are the same grey statue (no colour in the files).
+MAISON_MONUMENTS = [(11, 1, "kmaison", "Single"), (12, 3, "kmaison2", "Double"), (10, 2, "kmaison3", "Triple"),
+                    (9, 4, "kmaison4", "Rotation"), (13, 5, "kmaison_multi", "Multi")]
+for _x, _n, _fac, _word in MAISON_MONUMENTS:
+    MAISON_LOBBY.setdefault("barred", []).append({
+        "tiles": [[_x, 8]], "look": "prop:xy_monument%d" % _n, "when": {"flag_condition": "frontier_%s_super_gold" % _fac},
+        "on_bump": {"lines": ["(It's a monument to your 50 wins in a row in the Super %s Battles.)" % _word]}})
 _add_room(KILOUDE, 241, (36, 32), "maison", MAISON_LOBBY)
 KILOUDE["rooms"]["maison_hall"] = MAISON_HALL
 
