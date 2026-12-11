@@ -77,6 +77,8 @@ def open_fight(b, move):
     click(next(x for x in b.move_buttons[:-1] if x.text == move.replace("-", " ")).rect.center)
 
 
+import random as _rnd
+_rnd.seed(1211)   # (12-11: pinned, as triples - a crit or a miss can't change the turn)
 story.level_cap_mode = "NONE"
 story.enter_region("KALOS")
 story.current_area_key = "KILOUDE_CITY"
@@ -94,6 +96,8 @@ intro = _common._start_event_battle(g, "KILOUDE_CITY", dict(info), None)
 b = intro.next_state
 check(isinstance(b, RotationBattleState), f"a RotationBattleState ({type(b).__name__})")
 check([p.id for p in b.o_slots] == [226, 586, 317] and b.p_slots == [a1, a2, a3], "three foes out; your first three")
+for _f in b.opponent_team:   # (the foes only Growl till part 5: nothing of yours faints by chance)
+    _f.moves = ["GROWL"]
 check(b.battlers("player") == [a1] and b.battlers("opponent") == [b.o_slots[0]], "only the fronts battle")
 g.change_state(intro)
 for _ in range(800):
