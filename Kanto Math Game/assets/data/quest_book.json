@@ -509,6 +509,17 @@
     {"title": "The Kalos League", "chapters": [
       {"mission": "kalos_m20", "title": "Champion Diantha", "say": "Eight badges. Victory Road climbs to the Pokémon League, where four of Kalos's strongest wait, and then Champion Diantha."},
       {"mission": "kalos_m21", "title": "The Honor of Kalos", "say": "The Hall of Fame records the new Champion's team. Then Lumiose cheers Kalos's defenders, AZ has one question left, and the road leads home to Vaniville."}
+    ]},
+    {"title": "The Looker Bureau", "chapters": [
+      {"mission": "kalos_lb1", "title": "A Holo Clip", "say": "A Holo Clip with no name, a vacant shop by Rouge Plaza, and a man in a trench coat who calls himself Looker."},
+      {"mission": "kalos_lb2", "title": "Five Looker Tickets", "say": "Prism Tower, a cafe, the museum, the station, the hotel: five sparkles, five tickets, one new assistant."},
+      {"mission": "kalos_lb3", "title": "The Secret Base", "say": "Four children guard a secret base in a South Boulevard alley. Behind them, a girl and an Espurr have nowhere else to go."},
+      {"mission": "kalos_lb4", "title": "Mimi", "say": "Mimi hides from every grown-up. A dance does what words can't, and the Bureau gains two new tenants."},
+      {"mission": "kalos_lb5", "title": "The Lumiose Gang", "say": "Emma's old gang took a tourist's Pokemon to Lumiose Station. Three of them stand between you and the stolen team."},
+      {"mission": "kalos_lb6", "title": "The Sting", "say": "Disguised thieves in North Boulevard's alleys, a sting that goes wrong, and a masked figure called Essentia."},
+      {"mission": "kalos_lb7", "title": "An Old Enemy's Butler", "say": "A butler who once served Team Flare tests your strength, and Malva waits in the Royal Suite with a request."},
+      {"mission": "kalos_lb8", "title": "Under Lysandre Cafe", "say": "A hidden floor, shelves of a scientist's notes, and Essentia's suit fighting on against the girl inside it."},
+      {"mission": "kalos_lb9", "title": "A Letter from Looker", "say": "Looker's real job, a building left to Emma and Mimi, and a codename passed on."}
     ]}
   ],
   "LUMIOSE": [
