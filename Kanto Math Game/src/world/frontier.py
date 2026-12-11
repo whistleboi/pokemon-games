@@ -446,6 +446,14 @@ NAMES.update({"kmaison": "Battle Maison", "kmaison2": "Battle Maison's doubles"}
 MAISONS.update({"kmaison", "kmaison2"})
 GEN4.update({"kmaison", "kmaison2"})   # (their trainers and Pokemon: Gen IV's Frontier sets)
 DOUBLES.update({"kmaison2"})   # (beside the Battle Tree's doubles)
+# The Maison's Multi Battles (12-11, Jordan: X's Multi first of the missing pieces): you and a partner (Shauna, Tierno or
+# Trevor, with X's pairs) against two Maison Trainers, two Pokemon each; at the streak's end Evelyn with Dana or Morgan (their
+# Normal teams), after that Nita with Dana or Morgan (their Super teams) - two of each sister's team, picked at random, as X.
+# Its battles are put together in src/world/kalos_story.py (maison_multi_next); here only its streak's names.
+BRAINS["kmaison_multi"] = ("the Chatelaine sisters", "sd_evelyn.png", [57, 53, 417, 457], [645, 641, 642], "Maison")
+NAMES["kmaison_multi"] = "Battle Maison's Multi Battles"
+MAISONS.add("kmaison_multi")
+GEN4.add("kmaison_multi")
 _next_trainer = next_trainer
 
 

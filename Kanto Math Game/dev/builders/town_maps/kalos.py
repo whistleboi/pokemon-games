@@ -6278,7 +6278,9 @@ _sm_reward(CENTRICO, 96, {"TM237": 1}, ["(You receive TM Self-Destruct.)"])
 # The streaks are the Battle Frontier's (src/world/frontier.py, facilities "kmaison" singles with Chatelaine Nita and
 # "kmaison2" doubles with Chatelaine Evelyn; X's Standard teams first, their Super teams after), started from the walked
 # town by kalos_story's "maison" event; Battle Points for each win (battle_points.py), spent at X's shop ("xy_items" /
-# "xy_tms"). Dana's triples and Morgan's rotations aren't in our battles: the two sisters stand in the hall and say so.
+# "xy_tms"). Dana's triples and Morgan's rotations aren't in our battles; the two sisters battle in the Multi Battles
+# (12-11: the third receptionist, kalos_story's "maison_multi" - you and Shauna, Tierno or Trevor against two Trainers; at the
+# streak's end Evelyn with Dana or Morgan, then Nita with one of them).
 MAISON_LOBBY = room(241, {0: {"text": "Battle Shop: items", "action": "BP_SHOP", "shop": "xy_items", "color": "GOLD"},
                           1: {"text": "Battle Shop: TMs", "action": "BP_SHOP", "shop": "xy_tms", "color": "GOLD"},
                           2: _say("Maison fan", "Four sisters run the Battle Maison. Win enough in a row and one of them battles you herself."),
@@ -6291,12 +6293,14 @@ MAISON_HALL = room(242, {1: {"text": "Receptionist: singles", "action": "EVENT",
                          0: _say("Stylist", "The Chatelaines dress for every battle. Win and you'll see why they're the stars here."),
                          3: _say("Waitress", "Tea between battles? Your Pokemon are healed before every one anyway."),
                          5: {"text": "Espurr", "action": "EVENT", "_look": "mon:677", "event": {"lines": ["Espurr: Mew?"]}},
-                         9: _say("Gentleman", "Win your streak and a Chatelaine will greet you - Nita for singles, Evelyn for doubles.")},
+                         9: _say("Gentleman", "Win your streak and a Chatelaine will greet you - Nita for singles, Evelyn for doubles, two sisters at once for Multi.")},
                    {}, links={241: ("v", "ROOM:maison")},
                    extra_people=[(12, 6, _say("Chatelaine Nita", "Nita: Welcome to the Battle Maison. Single battles are my stage.", _look="sheet:kx_chatelaine_nita.png")),
                                  (14, 6, _say("Chatelaine Evelyn", "Evelyn: Double battles, darling. Two at once - do keep up.", _look="sheet:kx_chatelaine_evelyn.png")),
-                                 (18, 6, _say("Chatelaine Dana", "Dana: Triple battles are mine... but they aren't held here. Try my sisters.", _look="sheet:kx_chatelaine_dana.png")),
-                                 (20, 6, _say("Chatelaine Morgan", "Morgan: Rotation battles - spin and strike. Not here, I'm afraid. Nita and Evelyn will see you.", _look="sheet:kx_chatelaine_morgan.png"))])
+                                 (18, 6, _say("Chatelaine Dana", "Dana: Win enough Multi Battles in a row and I'll team up with a sister against you!", _look="sheet:kx_chatelaine_dana.png")),
+                                 (20, 6, _say("Chatelaine Morgan", "Morgan: Multi Battles, two against two. Bring a good partner - my sisters and I fight as one.", _look="sheet:kx_chatelaine_morgan.png")),
+                                 (16, 21, {"text": "Receptionist: Multi", "action": "EVENT", "_look": "sheet:kx_clerk.png",
+                                           "event": {"world": "kalos_story", "maison_multi": True}})])
 _add_room(KILOUDE, 241, (36, 32), "maison", MAISON_LOBBY)
 KILOUDE["rooms"]["maison_hall"] = MAISON_HALL
 

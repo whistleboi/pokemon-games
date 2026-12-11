@@ -1,7 +1,7 @@
 # Kalos's Battle Maison (Kiloude City, 11-30; Jordan: build it - questions/KALOS.md "Battle Maison"): X's own building (zones
 # 241 / 242) behind Kiloude's door, the singles and doubles receptionists running the Battle Frontier's streaks
 # (src/world/frontier.py "kmaison" / "kmaison2"), Chatelaines Nita and Evelyn with X's Standard then Super teams, Battle
-# Points for each win and X's Battle Shop (battle_points.py "xy_items" / "xy_tms").
+# Points for each win and X's Battle Shop (battle_points.py "xy_items" / "xy_tms"); its Multi Battles (12-11).
 # Screenshots: dev/checks/out/kalos_maison_*.png. Glue after harness_head.py:
 #   bash dev/checks/run.sh kalos_maison
 import json
@@ -117,5 +117,61 @@ pygame.image.save(pygame.display.get_surface(), f"{S}/kalos_maison_arena.png")
 if type(cur).__name__ in BATTLES:
     win(cur)
 settle(400)
+
+print("6) Multi Battles: a partner, two Trainers, two Chatelaines at once (12-11)")
+from src.world import kalos_story as ks
+st = town("KILOUDE_CITY", near("maison_hall", "Receptionist: Multi"), room="maison_hall")
+talk(st, "Receptionist: Multi")
+settle(30)
+check(type(g.current_state).__name__ != "PickListState" and not ks.maison_partner(g), "three Pokemon along: X's rule, two each - no battle")
+story.player_team = [mk(658), mk(6)]
+bp0 = bpm.bp(story)
+st = town("KILOUDE_CITY", near("maison_hall", "Receptionist: Multi"), room="maison_hall")
+talk(st, "Receptionist: Multi")
+settle(30)
+pick = g.current_state
+check(type(pick).__name__ == "PickListState" and [v for _l, v in pick.choices] == ["Shauna", "Tierno", "Trevor"],
+      "the counter asks for a partner: Shauna, Tierno or Trevor")
+pick.pick("Tierno")
+settle(200)
+cur = until(BATTLES, 1500)
+inner = getattr(cur, "next_state", None) or cur
+shot("multi")
+if type(cur).__name__ in BATTLES:
+    win(cur)
+settle(400)
+check(frontier.wins(g, "kmaison_multi") == 1 and bpm.bp(story) - bp0 == 1, f"a Multi win: the streak and a BP ({frontier.wins(g, 'kmaison_multi')}, {bpm.bp(story) - bp0})")
+info = ks.maison_multi_next(g)
+opt = info.get("battle_options") or {}
+check(info.get("double") and len(info["team"]) == 2 and len((opt.get("second_trainer") or {}).get("team") or []) == 2
+      and (opt.get("partner") or {}).get("team") == [701, 663],
+      f"two Trainers with two Pokemon each, Tierno beside you with X's Hawlucha and Talonflame ({info['team']}, {opt.get('partner', {}).get('team')})")
+flags["frontier_kmaison_multi_wins"] = frontier.FIRST
+info = ks.maison_multi_next(g)
+two = (info.get("battle_options") or {}).get("second_trainer") or {}
+ev = {p for p, _h, _m in ks.CHATELAINES["Evelyn"][1]}
+check(info["name"] == "Chatelaine Evelyn" and set(info["team"]) <= ev and len(info["team"]) == 2
+      and two.get("name") in ("Chatelaine Dana", "Chatelaine Morgan") and len(two.get("team") or []) == 2,
+      f"the streak's end: Evelyn with {two.get('name')}, two of each Normal team ({info['team']}, {two.get('team')})")
+flags["frontier_kmaison_multi_silver"] = True; flags["frontier_kmaison_multi_wins"] = frontier.AGAIN
+info = ks.maison_multi_next(g)
+two = (info.get("battle_options") or {}).get("second_trainer") or {}
+sup = {p for p, _h, _m in ks.CHATELAINES["Dana"][2] + ks.CHATELAINES["Morgan"][2]}
+check(info["name"] == "Chatelaine Nita" and set(info["team"]) <= {641, 642, 645} and set(two.get("team") or [0]) <= sup,
+      f"after that: Nita with {two.get('name')}, their Super teams ({info['team']}, {two.get('team')})")
+st = town("KILOUDE_CITY", near("maison_hall", "Receptionist: Multi"), room="maison_hall")
+talk(st, "Receptionist: Multi")
+settle(30)
+if type(g.current_state).__name__ == "PickListState":
+    g.current_state.pick("Shauna")
+settle(200)
+cur = until(BATTLES, 1500)
+shot("multi_chatelaines")
+if type(cur).__name__ in BATTLES:
+    win(cur)
+settle(400)
+check(flags.get("frontier_kmaison_multi_gold") and frontier.wins(g, "kmaison_multi") == 0,
+      "two Chatelaines beaten together: the Maison's grand champions")
+check("kmaison_multi" not in frontier.FRONTIER_SEVEN and not flags.get("hoenn_battle_frontier_cleared"), "still no Hoenn Symbol")
 
 print(f"##### {len(fails)} failures")
