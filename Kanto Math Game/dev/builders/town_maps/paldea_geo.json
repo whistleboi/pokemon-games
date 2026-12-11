@@ -10401,8 +10401,8 @@
     "id": "a_t04_g01_door",
     "to": "ARTAZON_GYM",
     "arrive": [
-     15,
-     21
+     9,
+     16
     ]
    },
    {
@@ -11277,47 +11277,42 @@
   "area": "a_t04_g01",
   "zone": "a_t04_g01",
   "origin": [
-   -15.0,
-   -13.0
+   -9.0,
+   -16.0
   ],
-  "w": 30,
-  "h": 23,
+  "w": 18,
+  "h": 18,
   "tile_m": 1.0,
   "outdoor": false,
   "rows": [
-   "cccccccccccccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccc",
-   "cccccccccc...........ccccccccc",
-   "cccccccccc...........ccccccccc",
-   "ccccccccc............ccccccccc",
-   "cccccccccc...........ccccccccc",
-   "cccccccccc...........ccccccccc",
-   "cccccccccc..........cccccccccc",
-   "cccccccccc..........cccccccccc",
-   "cccccccccc..........cccccccccc",
-   "cccccccccc..........cccccccccc",
-   "ccccccccc............ccccccccc",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "ccccccccccccccc.cccccccccccccc"
+   "cccccccccccccccccc",
+   "cccccccccccccccccc",
+   "c...............cc",
+   "c...........cccccc",
+   "c...........c..ccc",
+   "c...cccccccc...ccc",
+   "cc.cc..........ccc",
+   "cc.............ccc",
+   "cc.............ccc",
+   "cc.............ccc",
+   "cc.............ccc",
+   "cc..............cc",
+   "c....c..........cc",
+   "c.ccccc....ccccccc",
+   "c......c........cc",
+   "c......c..c.....cc",
+   "cc.....cc.c.....cc",
+   "ccccccccc.cccccccc"
   ],
-  "scene": "P_ARTAZON_GYM",
+  "scene": "P_CORTONDO_GYM",
   "scene_at": [
    0,
    0
   ],
   "doors": [
    {
-    "x": 15,
-    "y": 22,
+    "x": 9,
+    "y": 17,
     "id": "a_t04_g01_entrance",
     "to": "ARTAZON",
     "arrive": [
@@ -11338,12 +11333,12 @@
   "patches": {},
   "gates": [],
   "grid_stats": {
-   "open": 393
+   "open": 180
   },
   "bgm": "SET_STATE_GYM_FRONT_IN_EAST",
   "entry": [
-   15,
-   22
+   9,
+   17
   ]
  },
  "ARTAZON_HOUSE_1": {
@@ -16642,8 +16637,8 @@
     "id": "a_c03_g01_door",
     "to": "LEVINCIA_GYM",
     "arrive": [
-     15,
-     21
+     9,
+     16
     ]
    }
   ],
@@ -21001,47 +20996,42 @@
   "area": "a_c03_g01",
   "zone": "a_c03_g01",
   "origin": [
-   -15.0,
-   -13.0
+   -9.0,
+   -16.0
   ],
-  "w": 30,
-  "h": 23,
+  "w": 18,
+  "h": 18,
   "tile_m": 1.0,
   "outdoor": false,
   "rows": [
-   "cccccccccccccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccc",
-   "cccccccccc...........ccccccccc",
-   "cccccccccc...........ccccccccc",
-   "ccccccccc............ccccccccc",
-   "cccccccccc...........ccccccccc",
-   "cccccccccc...........ccccccccc",
-   "cccccccccc..........cccccccccc",
-   "cccccccccc..........cccccccccc",
-   "cccccccccc..........cccccccccc",
-   "cccccccccc..........cccccccccc",
-   "ccccccccc............ccccccccc",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "ccccccccccccccc.cccccccccccccc"
+   "cccccccccccccccccc",
+   "cccccccccccccccccc",
+   "c...............cc",
+   "c...........cccccc",
+   "c...........c..ccc",
+   "c...cccccccc...ccc",
+   "cc.cc..........ccc",
+   "cc.............ccc",
+   "cc.............ccc",
+   "cc.............ccc",
+   "cc.............ccc",
+   "cc..............cc",
+   "c....c..........cc",
+   "c.ccccc....ccccccc",
+   "c......c........cc",
+   "c......c..c.....cc",
+   "cc.....cc.c.....cc",
+   "ccccccccc.cccccccc"
   ],
-  "scene": "P_LEVINCIA_GYM",
+  "scene": "P_CORTONDO_GYM",
   "scene_at": [
    0,
    0
   ],
   "doors": [
    {
-    "x": 15,
-    "y": 22,
+    "x": 9,
+    "y": 17,
     "id": "a_c03_g01_entrance",
     "to": "LEVINCIA",
     "arrive": [
@@ -21062,12 +21052,12 @@
   "patches": {},
   "gates": [],
   "grid_stats": {
-   "open": 393
+   "open": 180
   },
   "bgm": "SET_STATE_GYM_FRONT_IN_EAST",
   "entry": [
-   15,
-   22
+   9,
+   17
   ]
  },
  "SHOP_EATERY": {
@@ -21328,8 +21318,8 @@
     "id": "a_c02_g01_door",
     "to": "CASCARRAFA_GYM",
     "arrive": [
-     15,
-     21
+     9,
+     16
     ]
    }
   ],
@@ -21649,47 +21639,42 @@
   "area": "a_c02_g01",
   "zone": "a_c02_g01",
   "origin": [
-   -15.0,
-   -13.0
+   -9.0,
+   -16.0
   ],
-  "w": 30,
-  "h": 23,
+  "w": 18,
+  "h": 18,
   "tile_m": 1.0,
   "outdoor": false,
   "rows": [
-   "cccccccccccccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccc",
-   "cccccccccc...........ccccccccc",
-   "cccccccccc...........ccccccccc",
-   "ccccccccc............ccccccccc",
-   "cccccccccc...........ccccccccc",
-   "cccccccccc...........ccccccccc",
-   "cccccccccc..........cccccccccc",
-   "cccccccccc..........cccccccccc",
-   "cccccccccc..........cccccccccc",
-   "cccccccccc..........cccccccccc",
-   "ccccccccc............ccccccccc",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "ccccccccccccccc.cccccccccccccc"
+   "cccccccccccccccccc",
+   "cccccccccccccccccc",
+   "c...............cc",
+   "c...........cccccc",
+   "c...........c..ccc",
+   "c...cccccccc...ccc",
+   "cc.cc..........ccc",
+   "cc.............ccc",
+   "cc.............ccc",
+   "cc.............ccc",
+   "cc.............ccc",
+   "cc..............cc",
+   "c....c..........cc",
+   "c.ccccc....ccccccc",
+   "c......c........cc",
+   "c......c..c.....cc",
+   "cc.....cc.c.....cc",
+   "ccccccccc.cccccccc"
   ],
-  "scene": "P_CASCARRAFA_GYM",
+  "scene": "P_CORTONDO_GYM",
   "scene_at": [
    0,
    0
   ],
   "doors": [
    {
-    "x": 15,
-    "y": 22,
+    "x": 9,
+    "y": 17,
     "id": "a_c02_g01_entrance",
     "to": "CASCARRAFA",
     "arrive": [
@@ -21710,12 +21695,12 @@
   "patches": {},
   "gates": [],
   "grid_stats": {
-   "open": 393
+   "open": 180
   },
   "bgm": "SET_STATE_GYM_FRONT_IN_WEST",
   "entry": [
-   15,
-   22
+   9,
+   17
   ]
  },
  "PORTO_MARINADA": {
@@ -24384,8 +24369,8 @@
     "id": "a_t06_g01_door",
     "to": "MEDALI_GYM",
     "arrive": [
-     15,
-     21
+     9,
+     16
     ]
    }
   ],
@@ -24726,8 +24711,8 @@
     "id": "a_t08_g01_door",
     "to": "MONTENEVERA_GYM",
     "arrive": [
-     15,
-     21
+     9,
+     16
     ]
    }
   ],
@@ -25187,47 +25172,42 @@
   "area": "a_t06_g01",
   "zone": "a_t06_g01",
   "origin": [
-   -15.0,
-   -13.0
+   -9.0,
+   -16.0
   ],
-  "w": 30,
-  "h": 23,
+  "w": 18,
+  "h": 18,
   "tile_m": 1.0,
   "outdoor": false,
   "rows": [
-   "cccccccccccccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccc",
-   "cccccccccc...........ccccccccc",
-   "cccccccccc...........ccccccccc",
-   "ccccccccc............ccccccccc",
-   "cccccccccc...........ccccccccc",
-   "cccccccccc...........ccccccccc",
-   "cccccccccc..........cccccccccc",
-   "cccccccccc..........cccccccccc",
-   "cccccccccc..........cccccccccc",
-   "cccccccccc..........cccccccccc",
-   "ccccccccc............ccccccccc",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "ccccccccccccccc.cccccccccccccc"
+   "cccccccccccccccccc",
+   "cccccccccccccccccc",
+   "c...............cc",
+   "c...........cccccc",
+   "c...........c..ccc",
+   "c...cccccccc...ccc",
+   "cc.cc..........ccc",
+   "cc.............ccc",
+   "cc.............ccc",
+   "cc.............ccc",
+   "cc.............ccc",
+   "cc..............cc",
+   "c....c..........cc",
+   "c.ccccc....ccccccc",
+   "c......c........cc",
+   "c......c..c.....cc",
+   "cc.....cc.c.....cc",
+   "ccccccccc.cccccccc"
   ],
-  "scene": "P_MEDALI_GYM",
+  "scene": "P_CORTONDO_GYM",
   "scene_at": [
    0,
    0
   ],
   "doors": [
    {
-    "x": 15,
-    "y": 22,
+    "x": 9,
+    "y": 17,
     "id": "a_t06_g01_entrance",
     "to": "MEDALI",
     "arrive": [
@@ -25248,12 +25228,12 @@
   "patches": {},
   "gates": [],
   "grid_stats": {
-   "open": 393
+   "open": 180
   },
   "bgm": "SET_STATE_GYM_FRONT_IN_WEST",
   "entry": [
-   15,
-   22
+   9,
+   17
   ]
  },
  "MONTENEVERA_GYM": {
@@ -25261,47 +25241,42 @@
   "area": "a_t08_g01",
   "zone": "a_t08_g01",
   "origin": [
-   -15.0,
-   -13.0
+   -9.0,
+   -16.0
   ],
-  "w": 30,
-  "h": 23,
+  "w": 18,
+  "h": 18,
   "tile_m": 1.0,
   "outdoor": false,
   "rows": [
-   "cccccccccccccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccc",
-   "cccccccccc...........ccccccccc",
-   "cccccccccc...........ccccccccc",
-   "ccccccccc............ccccccccc",
-   "cccccccccc...........ccccccccc",
-   "cccccccccc...........ccccccccc",
-   "cccccccccc..........cccccccccc",
-   "cccccccccc..........cccccccccc",
-   "cccccccccc..........cccccccccc",
-   "cccccccccc..........cccccccccc",
-   "ccccccccc............ccccccccc",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "ccccccccccccccc.cccccccccccccc"
+   "cccccccccccccccccc",
+   "cccccccccccccccccc",
+   "c...............cc",
+   "c...........cccccc",
+   "c...........c..ccc",
+   "c...cccccccc...ccc",
+   "cc.cc..........ccc",
+   "cc.............ccc",
+   "cc.............ccc",
+   "cc.............ccc",
+   "cc.............ccc",
+   "cc..............cc",
+   "c....c..........cc",
+   "c.ccccc....ccccccc",
+   "c......c........cc",
+   "c......c..c.....cc",
+   "cc.....cc.c.....cc",
+   "ccccccccc.cccccccc"
   ],
-  "scene": "P_MONTENEVERA_GYM",
+  "scene": "P_CORTONDO_GYM",
   "scene_at": [
    0,
    0
   ],
   "doors": [
    {
-    "x": 15,
-    "y": 22,
+    "x": 9,
+    "y": 17,
     "id": "a_t08_g01_entrance",
     "to": "MONTENEVERA",
     "arrive": [
@@ -25322,12 +25297,12 @@
   "patches": {},
   "gates": [],
   "grid_stats": {
-   "open": 393
+   "open": 180
   },
   "bgm": "SET_STATE_GYM_FRONT_IN_NORTH",
   "entry": [
-   15,
-   22
+   9,
+   17
   ]
  },
  "DALIZAPA": {
@@ -27598,8 +27573,8 @@
     "id": "a_w17_g01_door",
     "to": "GLASEADO_GYM",
     "arrive": [
-     15,
-     21
+     9,
+     16
     ]
    }
   ],
@@ -27893,8 +27868,8 @@
     "id": "a_t09_g01_door",
     "to": "ALFORNADA_GYM",
     "arrive": [
-     15,
-     21
+     9,
+     16
     ]
    }
   ],
@@ -28253,47 +28228,42 @@
   "area": "a_t09_g01",
   "zone": "a_t09_g01",
   "origin": [
-   -15.0,
-   -13.0
+   -9.0,
+   -16.0
   ],
-  "w": 30,
-  "h": 23,
+  "w": 18,
+  "h": 18,
   "tile_m": 1.0,
   "outdoor": false,
   "rows": [
-   "cccccccccccccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccc",
-   "cccccccccc...........ccccccccc",
-   "cccccccccc...........ccccccccc",
-   "ccccccccc............ccccccccc",
-   "cccccccccc...........ccccccccc",
-   "cccccccccc...........ccccccccc",
-   "cccccccccc..........cccccccccc",
-   "cccccccccc..........cccccccccc",
-   "cccccccccc..........cccccccccc",
-   "cccccccccc..........cccccccccc",
-   "ccccccccc............ccccccccc",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "ccccccccccccccc.cccccccccccccc"
+   "cccccccccccccccccc",
+   "cccccccccccccccccc",
+   "c...............cc",
+   "c...........cccccc",
+   "c...........c..ccc",
+   "c...cccccccc...ccc",
+   "cc.cc..........ccc",
+   "cc.............ccc",
+   "cc.............ccc",
+   "cc.............ccc",
+   "cc.............ccc",
+   "cc..............cc",
+   "c....c..........cc",
+   "c.ccccc....ccccccc",
+   "c......c........cc",
+   "c......c..c.....cc",
+   "cc.....cc.c.....cc",
+   "ccccccccc.cccccccc"
   ],
-  "scene": "P_ALFORNADA_GYM",
+  "scene": "P_CORTONDO_GYM",
   "scene_at": [
    0,
    0
   ],
   "doors": [
    {
-    "x": 15,
-    "y": 22,
+    "x": 9,
+    "y": 17,
     "id": "a_t09_g01_entrance",
     "to": "ALFORNADA",
     "arrive": [
@@ -28314,12 +28284,12 @@
   "patches": {},
   "gates": [],
   "grid_stats": {
-   "open": 393
+   "open": 180
   },
   "bgm": "SET_STATE_GYM_FRONT_IN_SOUTH",
   "entry": [
-   15,
-   22
+   9,
+   17
   ]
  },
  "RUCHBAH_BASE": {
@@ -34270,47 +34240,42 @@
   "area": "a_w17_g01",
   "zone": "a_w17_g01",
   "origin": [
-   -15.0,
-   -13.0
+   -9.0,
+   -16.0
   ],
-  "w": 30,
-  "h": 23,
+  "w": 18,
+  "h": 18,
   "tile_m": 1.0,
   "outdoor": false,
   "rows": [
-   "cccccccccccccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccc",
-   "cccccccccc...........ccccccccc",
-   "cccccccccc...........ccccccccc",
-   "ccccccccc............ccccccccc",
-   "cccccccccc...........ccccccccc",
-   "cccccccccc...........ccccccccc",
-   "cccccccccc..........cccccccccc",
-   "cccccccccc..........cccccccccc",
-   "cccccccccc..........cccccccccc",
-   "cccccccccc..........cccccccccc",
-   "ccccccccc............ccccccccc",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "c............................c",
-   "ccccccccccccccc.cccccccccccccc"
+   "cccccccccccccccccc",
+   "cccccccccccccccccc",
+   "c...............cc",
+   "c...........cccccc",
+   "c...........c..ccc",
+   "c...cccccccc...ccc",
+   "cc.cc..........ccc",
+   "cc.............ccc",
+   "cc.............ccc",
+   "cc.............ccc",
+   "cc.............ccc",
+   "cc..............cc",
+   "c....c..........cc",
+   "c.ccccc....ccccccc",
+   "c......c........cc",
+   "c......c..c.....cc",
+   "cc.....cc.c.....cc",
+   "ccccccccc.cccccccc"
   ],
-  "scene": "P_GLASEADO_GYM",
+  "scene": "P_CORTONDO_GYM",
   "scene_at": [
    0,
    0
   ],
   "doors": [
    {
-    "x": 15,
-    "y": 22,
+    "x": 9,
+    "y": 17,
     "id": "a_w17_g01_entrance",
     "to": "GLASEADO",
     "arrive": [
@@ -34331,12 +34296,12 @@
   "patches": {},
   "gates": [],
   "grid_stats": {
-   "open": 393
+   "open": 180
   },
   "bgm": "SET_STATE_GYM_FRONT_IN_NORTH",
   "entry": [
-   15,
-   22
+   9,
+   17
   ]
  },
  "SOCARRAT_TRAIL": {

@@ -85,7 +85,7 @@ def go_to(area, label):
 
 print("42) Alfornada: Nemona before the seventh Gym")
 heal()
-t = town(AF, (15, 10), room="gym"); settle(60)
+t = town(AF, (8, 10), room="gym"); settle(60)
 check(talk(t, "Receptionist") and not flags.get("pd_tulip_signup") and "outside" in heard().lower(),
       f"the lobby sends you to Nemona first {said[:1]}")
 t, k = go_to(AF, "Nemona")
@@ -104,7 +104,7 @@ shot("p33_nemona")
 lap("Nemona")
 print("43) Tulip's Emotional Spectrum Practice: sign up, Dendra's two halves, Emily and Rafael")
 heal()
-t = town(AF, (15, 10), room="gym"); settle(60)
+t = town(AF, (8, 10), room="gym"); settle(60)
 check(talk(t, "Receptionist") and flags.get("pd_tulip_signup") and "dendra" in heard().lower(), f"the lobby signs you up {said[:2]}")
 t, k = go_to(AF, "Dendra")
 check(k is not None and talk(t, "Dendra") and picks("Anger", "Anger", "Anger", "Anger") and not flags.get("pd_tulip_1")

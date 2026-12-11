@@ -38,7 +38,7 @@ no_evolve()
 check(flags.get("pd_grusha") and "ICE" in [str(b).upper() for b in (story.badges.get("PALDEA") or [])],
       f"the Ice Badge ({story.badges.get('PALDEA')})")
 check(story.inventory.get("TM124"), "TM124 Ice Spinner")
-t = town(GL, (15, 10), room="gym"); settle(60)
+t = town(GL, (8, 10), room="gym"); settle(60)
 check(talk(t, "Nemona") and flags.get("pd_grusha_league") and "league" in heard().lower(), f"Nemona and Geeta: on to the League {said[-2:]}")
 shot("p40_grusha")
 lap("Grusha")
