@@ -1,5 +1,5 @@
 {
-"_about": "Black 2's Pokemon World Tournament: dev/builders/unova_pwt.py (a/2/5/5 + a/2/5/6 the Leaders and Champions, a/2/5/2 + a/2/5/0 the Driftveil Tournament; rosters and BP from Bulbapedia) Sets' \"form\": Rotom's appliance by name (Black 2's 1 heat, 2 wash, 3 frost, 4 fan, 5 mow); an Ampharos set's form 5 was bad data, now 0 (11-24).",
+"_about": "Black 2's Pokemon World Tournament: dev/builders/unova_pwt.py (a/2/5/5 + a/2/5/6 the Leaders and Champions, a/2/5/2 + a/2/5/0 the Driftveil Tournament; rosters and BP from Bulbapedia; the Rental sets the Battle Subway's; the Download Tournaments' teams Bulbapedia's)",
 "trainers": {
 "Cheren": {
 "name": "Cheren",
@@ -79,7 +79,7 @@
 "Skyla": {
 "name": "Skyla",
 "class": "GYM_LEADER",
-"sprite": "skyla.png",
+"sprite": "b2_skyla.png",
 "sets": [
 31,
 32,
@@ -274,7 +274,7 @@
 "Cynthia": {
 "name": "Cynthia",
 "class": "CHAMPION",
-"sprite": "cynthia.png",
+"sprite": "b2_cynthia.png",
 "sets": [
 367,
 368,
@@ -1022,6 +1022,20 @@
 96
 ],
 "pool": "drift"
+},
+"Bianca": {
+"name": "Bianca",
+"class": "PKMN_TRAINER",
+"sprite": "bianca.png",
+"sets": [
+97,
+98,
+99,
+100,
+101,
+102
+],
+"pool": "drift"
 }
 },
 "story": {
@@ -1079,6 +1093,632 @@
 }
 }
 },
+"download": {
+"dl_japan:Ichi-Ichi": {
+"name": "Ichi-Ichi",
+"class": "JUNIOR_REPRESENTATIVE",
+"sprite": "b2_school_kid_m.png",
+"sets": [
+1,
+2,
+3,
+4,
+5,
+6
+],
+"pool": "download"
+},
+"dl_japan:Hiromi": {
+"name": "Hiromi",
+"class": "SENIOR_REPRESENTATIVE",
+"sprite": "b2_ace_trainer_m.png",
+"sets": [
+7,
+8,
+9,
+10,
+11,
+12
+],
+"pool": "download"
+},
+"dl_japan:Furyu": {
+"name": "Furyu",
+"class": "MASTER_REPRESENTATIVE",
+"sprite": "b2_veteran_m.png",
+"sets": [
+13,
+14,
+15,
+16,
+17,
+18
+],
+"pool": "download"
+},
+"dl_gym:Volkner": {
+"name": "Volkner",
+"class": "GYM_LEADER",
+"sprite": "volkner.png",
+"sets": [
+19,
+20,
+21,
+22
+],
+"pool": "download"
+},
+"dl_gym:Norman": {
+"name": "Norman",
+"class": "GYM_LEADER",
+"sprite": "norman.png",
+"sets": [
+23,
+24,
+25,
+26
+],
+"pool": "download"
+},
+"dl_gym:Jasmine": {
+"name": "Jasmine",
+"class": "GYM_LEADER",
+"sprite": "jasmine.png",
+"sets": [
+27,
+28,
+29,
+30
+],
+"pool": "download"
+},
+"dl_gym:Misty": {
+"name": "Misty",
+"class": "GYM_LEADER",
+"sprite": "misty.png",
+"sets": [
+31,
+32,
+33,
+34
+],
+"pool": "download"
+},
+"dl_lance:Morty": {
+"name": "Morty",
+"class": "GYM_LEADER",
+"sprite": "morty.png",
+"sets": [
+35,
+36,
+37
+],
+"pool": "download"
+},
+"dl_lance:Whitney": {
+"name": "Whitney",
+"class": "GYM_LEADER",
+"sprite": "whitney.png",
+"sets": [
+38,
+39,
+40
+],
+"pool": "download"
+},
+"dl_lance:Erika": {
+"name": "Erika",
+"class": "GYM_LEADER",
+"sprite": "erika.png",
+"sets": [
+41,
+42,
+43
+],
+"pool": "download"
+},
+"dl_lance:Lance": {
+"name": "Lance",
+"class": "CHAMPION",
+"sprite": "lance.png",
+"sets": [
+44,
+45,
+46
+],
+"pool": "download"
+},
+"dl_rotation:En": {
+"name": "En",
+"class": "VETERAN",
+"sprite": "b2_veteran_m.png",
+"sets": [
+47,
+48,
+49,
+50
+],
+"pool": "download"
+},
+"dl_rotation:Madoka": {
+"name": "Madoka",
+"class": "VETERAN",
+"sprite": "b2_veteran_f.png",
+"sets": [
+51,
+52,
+53,
+54
+],
+"pool": "download"
+},
+"dl_legends:Sabrina": {
+"name": "Sabrina",
+"class": "GYM_LEADER",
+"sprite": "sabrina.png",
+"sets": [
+55,
+56,
+57
+],
+"pool": "download"
+},
+"dl_legends:Falkner": {
+"name": "Falkner",
+"class": "GYM_LEADER",
+"sprite": "falkner.png",
+"sets": [
+58,
+59,
+60
+],
+"pool": "download"
+},
+"dl_legends:Winona": {
+"name": "Winona",
+"class": "GYM_LEADER",
+"sprite": "winona.png",
+"sets": [
+61,
+62,
+63
+],
+"pool": "download"
+},
+"dl_legends:Fantina": {
+"name": "Fantina",
+"class": "GYM_LEADER",
+"sprite": "fantina.png",
+"sets": [
+64,
+65,
+66
+],
+"pool": "download"
+},
+"dl_junior:Abram": {
+"name": "Abram",
+"class": "WORLD_CHAMPION",
+"sprite": "b2_youngster.png",
+"sets": [
+67,
+68,
+69,
+70,
+71,
+72
+],
+"pool": "download"
+},
+"dl_junior:Brian": {
+"name": "Brian",
+"class": "WORLD_RUNNER_UP",
+"sprite": "b2_youngster.png",
+"sets": [
+73,
+74,
+75,
+76,
+77,
+78
+],
+"pool": "download"
+},
+"dl_junior:Brendan": {
+"name": "Brendan",
+"class": "WORLD_FINALIST",
+"sprite": "b2_youngster.png",
+"sets": [
+79,
+80,
+81,
+82,
+83,
+84
+],
+"pool": "download"
+},
+"dl_junior:Kippei": {
+"name": "Kippei",
+"class": "WORLD_FINALIST",
+"sprite": "b2_youngster.png",
+"sets": [
+85,
+86,
+87,
+88,
+89,
+90
+],
+"pool": "download"
+},
+"dl_senior:Toler": {
+"name": "Toler",
+"class": "WORLD_CHAMPION",
+"sprite": "b2_school_kid_m.png",
+"sets": [
+91,
+92,
+93,
+94,
+95,
+96
+],
+"pool": "download"
+},
+"dl_senior:Jaime": {
+"name": "Jaime",
+"class": "WORLD_RUNNER_UP",
+"sprite": "b2_school_kid_m.png",
+"sets": [
+97,
+98,
+99,
+100,
+101,
+102
+],
+"pool": "download"
+},
+"dl_senior:Nitesh": {
+"name": "Nitesh",
+"class": "WORLD_FINALIST",
+"sprite": "b2_school_kid_m.png",
+"sets": [
+103,
+104,
+105,
+106,
+107,
+108
+],
+"pool": "download"
+},
+"dl_senior:Henry": {
+"name": "Henry",
+"class": "WORLD_FINALIST",
+"sprite": "b2_school_kid_m.png",
+"sets": [
+109,
+110,
+111,
+112,
+113,
+114
+],
+"pool": "download"
+},
+"dl_masters:Ray": {
+"name": "Ray",
+"class": "WORLD_CHAMPION",
+"sprite": "b2_ace_trainer_m.png",
+"sets": [
+115,
+116,
+117,
+118,
+119,
+120
+],
+"pool": "download"
+},
+"dl_masters:Wolfe": {
+"name": "Wolfe",
+"class": "WORLD_RUNNER_UP",
+"sprite": "b2_ace_trainer_m.png",
+"sets": [
+121,
+122,
+123,
+124,
+125,
+126
+],
+"pool": "download"
+},
+"dl_masters:Abel": {
+"name": "Abel",
+"class": "WORLD_FINALIST",
+"sprite": "b2_ace_trainer_m.png",
+"sets": [
+127,
+128,
+129,
+130,
+131,
+132
+],
+"pool": "download"
+},
+"dl_masters:Joe": {
+"name": "Joe",
+"class": "WORLD_FINALIST",
+"sprite": "b2_ace_trainer_m.png",
+"sets": [
+133,
+134,
+135,
+136,
+137,
+138
+],
+"pool": "download"
+},
+"dl_anime:Trip": {
+"name": "Trip",
+"class": "PKMN_TRAINER",
+"sprite": "b2_ace_trainer_m.png",
+"sets": [
+139,
+140,
+141
+],
+"pool": "download"
+},
+"dl_anime:Stephan": {
+"name": "Stephan",
+"class": "PKMN_TRAINER",
+"sprite": "b2_black_belt.png",
+"sets": [
+142,
+143,
+144
+],
+"pool": "download"
+},
+"dl_anime:Cameron": {
+"name": "Cameron",
+"class": "PKMN_TRAINER",
+"sprite": "b2_youngster.png",
+"sets": [
+145,
+146,
+147
+],
+"pool": "download"
+},
+"dl_anime:Virgil": {
+"name": "Virgil",
+"class": "PKMN_TRAINER",
+"sprite": "b2_ranger_m.png",
+"sets": [
+148,
+149,
+150
+],
+"pool": "download"
+}
+},
+"rental": {
+"weak": [
+"1",
+"2",
+"3",
+"4",
+"5",
+"6",
+"7",
+"8",
+"9",
+"10",
+"11",
+"12",
+"13",
+"14",
+"15",
+"16",
+"17",
+"18",
+"19",
+"20",
+"21",
+"22",
+"23",
+"24",
+"25",
+"26",
+"27",
+"28",
+"29",
+"30",
+"31",
+"32",
+"33",
+"34",
+"35",
+"36",
+"37",
+"38",
+"39",
+"40",
+"41",
+"42",
+"43",
+"44",
+"45",
+"46",
+"47",
+"48",
+"49",
+"50",
+"51",
+"52",
+"53",
+"54",
+"55",
+"56",
+"57",
+"58",
+"59",
+"60",
+"61",
+"62",
+"63",
+"64",
+"65",
+"66"
+],
+"strong": [
+"133",
+"134",
+"135",
+"136",
+"137",
+"138",
+"139",
+"140",
+"141",
+"142",
+"143",
+"144",
+"145",
+"146",
+"147",
+"148",
+"149",
+"150",
+"151",
+"152",
+"153",
+"154",
+"155",
+"156",
+"157",
+"158",
+"159",
+"160",
+"161",
+"162",
+"163",
+"164",
+"165",
+"166",
+"167",
+"168",
+"169",
+"170",
+"171",
+"172",
+"173",
+"174",
+"175",
+"176",
+"177",
+"178",
+"179",
+"180",
+"181",
+"182",
+"183",
+"184",
+"185",
+"186",
+"187",
+"188",
+"189",
+"190",
+"191",
+"192",
+"193",
+"194",
+"195",
+"196",
+"197",
+"198",
+"199",
+"200",
+"201",
+"202",
+"203",
+"204",
+"205",
+"206",
+"207",
+"208"
+],
+"master": [
+"135",
+"139",
+"141",
+"142",
+"144",
+"145",
+"146",
+"147",
+"148",
+"149",
+"150",
+"151",
+"153",
+"154",
+"155",
+"156",
+"157",
+"158",
+"159",
+"160",
+"161",
+"162",
+"163",
+"164",
+"165",
+"166",
+"167",
+"168",
+"169",
+"170",
+"173",
+"177",
+"179",
+"180",
+"182",
+"183",
+"184",
+"185",
+"186",
+"187",
+"188",
+"189",
+"191",
+"192",
+"193",
+"194",
+"195",
+"196",
+"197",
+"198",
+"199",
+"200",
+"201",
+"202",
+"203",
+"204",
+"205",
+"206",
+"207",
+"208"
+]
+},
 "tournaments": [
 {
 "key": "driftveil",
@@ -1096,7 +1736,7 @@
 "key": "rental",
 "name": "Rental Tournament",
 "desk": "left",
-"roster": "driftveil",
+"roster": "rental",
 "level": 50,
 "bp": [
 1,
@@ -1110,7 +1750,7 @@
 "key": "mix",
 "name": "Mix Tournament",
 "desk": "left",
-"roster": "driftveil",
+"roster": "rental",
 "level": 50,
 "bp": [
 1,
@@ -1443,6 +2083,192 @@
 "won:hoenn",
 "won:sinnoh"
 ]
+},
+{
+"key": "dl_japan",
+"name": "2012 Japan Representative Challenge",
+"desk": "download",
+"roster": [
+"dl_japan:Ichi-Ichi",
+"dl_japan:Hiromi",
+"dl_japan:Furyu"
+],
+"level": 50,
+"bp": [
+3,
+3
+],
+"opens": [
+"beat_unova_champion"
+],
+"style": "double",
+"final": "dl_japan:Furyu"
+},
+{
+"key": "dl_gym",
+"name": "Gathered! Gym Leader!",
+"desk": "download",
+"roster": [
+"dl_gym:Volkner",
+"dl_gym:Norman",
+"dl_gym:Jasmine",
+"dl_gym:Misty"
+],
+"level": 50,
+"bp": [
+3,
+3
+],
+"opens": [
+"beat_unova_champion"
+],
+"style": "double",
+"final": null
+},
+{
+"key": "dl_lance",
+"name": "Challenge the Champion Lance!",
+"desk": "download",
+"roster": [
+"dl_lance:Morty",
+"dl_lance:Whitney",
+"dl_lance:Erika",
+"dl_lance:Lance"
+],
+"level": 50,
+"bp": [
+3,
+3
+],
+"opens": [
+"beat_unova_champion"
+],
+"style": "single",
+"final": "dl_lance:Lance"
+},
+{
+"key": "dl_rotation",
+"name": "The Legendary Rotation Battle!",
+"desk": "download",
+"roster": [
+"dl_rotation:En",
+"dl_rotation:Madoka"
+],
+"level": 50,
+"bp": [
+3,
+3
+],
+"opens": [
+"beat_unova_champion"
+],
+"style": "double",
+"final": "dl_rotation:Madoka"
+},
+{
+"key": "dl_legends",
+"name": "The Battle Between Legendary Pokemon",
+"desk": "download",
+"roster": [
+"dl_legends:Sabrina",
+"dl_legends:Falkner",
+"dl_legends:Winona",
+"dl_legends:Fantina"
+],
+"level": 50,
+"bp": [
+3,
+3
+],
+"opens": [
+"beat_unova_champion"
+],
+"style": "single",
+"final": null
+},
+{
+"key": "dl_junior",
+"name": "2012: Junior Division Challenge",
+"desk": "download",
+"roster": [
+"dl_junior:Abram",
+"dl_junior:Brian",
+"dl_junior:Brendan",
+"dl_junior:Kippei"
+],
+"level": 50,
+"bp": [
+3,
+3
+],
+"opens": [
+"beat_unova_champion"
+],
+"style": "double",
+"final": "dl_junior:Abram"
+},
+{
+"key": "dl_senior",
+"name": "2012: Senior Division Challenge",
+"desk": "download",
+"roster": [
+"dl_senior:Toler",
+"dl_senior:Jaime",
+"dl_senior:Nitesh",
+"dl_senior:Henry"
+],
+"level": 50,
+"bp": [
+3,
+3
+],
+"opens": [
+"beat_unova_champion"
+],
+"style": "double",
+"final": "dl_senior:Toler"
+},
+{
+"key": "dl_masters",
+"name": "2012: Masters Division Challenge",
+"desk": "download",
+"roster": [
+"dl_masters:Ray",
+"dl_masters:Wolfe",
+"dl_masters:Abel",
+"dl_masters:Joe"
+],
+"level": 50,
+"bp": [
+3,
+3
+],
+"opens": [
+"beat_unova_champion"
+],
+"style": "double",
+"final": "dl_masters:Ray"
+},
+{
+"key": "dl_anime",
+"name": "You Challenge the Unova League Too!",
+"desk": "download",
+"roster": [
+"dl_anime:Trip",
+"dl_anime:Stephan",
+"dl_anime:Cameron",
+"dl_anime:Virgil"
+],
+"level": 50,
+"bp": [
+3,
+3
+],
+"opens": [
+"beat_unova_champion"
+],
+"style": "single",
+"final": null
 }
 ],
 "sets": {
@@ -17899,6 +18725,4456 @@
 ],
 "item": "LEFTOVERS",
 "nature": 23,
+"form": 0
+}
+},
+"rental": {
+"1": {
+"species": 504,
+"moves": [
+"SUPER-FANG",
+"CRUNCH",
+"HYPNOSIS",
+"SAND-ATTACK"
+],
+"item": "CHERI_BERRY",
+"nature": 13,
+"form": 0
+},
+"2": {
+"species": 543,
+"moves": [
+"VENOSHOCK",
+"STRUGGLE-BUG",
+"PROTECT",
+"TOXIC"
+],
+"item": "CHESTO_BERRY",
+"nature": 8,
+"form": 0
+},
+"3": {
+"species": 519,
+"moves": [
+"AIR-SLASH",
+"QUICK-ATTACK",
+"TAUNT",
+"DETECT"
+],
+"item": "WACAN_BERRY",
+"nature": 13,
+"form": 0
+},
+"4": {
+"species": 506,
+"moves": [
+"CRUNCH",
+"TAKE-DOWN",
+"THUNDER-WAVE",
+"ROAR"
+],
+"item": "CHOPLE_BERRY",
+"nature": 3,
+"form": 0
+},
+"5": {
+"species": 607,
+"moves": [
+"FLAME-BURST",
+"CONFUSE-RAY",
+"WILL-O-WISP",
+"HEX"
+],
+"item": "PERSIM_BERRY",
+"nature": 15,
+"form": 0
+},
+"6": {
+"species": 524,
+"moves": [
+"SMACK-DOWN",
+"BULLDOZE",
+"HEADBUTT",
+"IRON-DEFENSE"
+],
+"item": "SHUCA_BERRY",
+"nature": 3,
+"form": 0
+},
+"7": {
+"species": 546,
+"moves": [
+"GIGA-DRAIN",
+"CHARM",
+"LEECH-SEED",
+"POISON-POWDER"
+],
+"item": "BIG_ROOT",
+"nature": 15,
+"form": 0
+},
+"8": {
+"species": 548,
+"moves": [
+"MAGICAL-LEAF",
+"FLASH",
+"HELPING-HAND",
+"ATTRACT"
+],
+"item": "PERSIM_BERRY",
+"nature": 15,
+"form": 0
+},
+"9": {
+"species": 619,
+"moves": [
+"LOW-SWEEP",
+"FAKE-OUT",
+"QUICK-GUARD",
+"DETECT"
+],
+"item": "CHERI_BERRY",
+"nature": 3,
+"form": 0
+},
+"10": {
+"species": 509,
+"moves": [
+"NIGHT-SLASH",
+"ECHOED-VOICE",
+"HONE-CLAWS",
+"FAKE-OUT"
+],
+"item": "BLACKGLASSES",
+"nature": 6,
+"form": 0
+},
+"11": {
+"species": 574,
+"moves": [
+"PSYBEAM",
+"CHARGE-BEAM",
+"FAKE-TEARS",
+"TRICK-ROOM"
+],
+"item": "PERSIM_BERRY",
+"nature": 20,
+"form": 0
+},
+"12": {
+"species": 577,
+"moves": [
+"PSYWAVE",
+"ROUND",
+"PAIN-SPLIT",
+"LIGHT-SCREEN"
+],
+"item": "QUICK_CLAW",
+"nature": 15,
+"form": 0
+},
+"13": {
+"species": 517,
+"moves": [
+"SYNCHRONOISE",
+"CHARGE-BEAM",
+"YAWN",
+"MOONLIGHT"
+],
+"item": "TWISTEDSPOON",
+"nature": 15,
+"form": 0
+},
+"14": {
+"species": 551,
+"moves": [
+"CRUNCH",
+"BULLDOZE",
+"SCARY-FACE",
+"SWAGGER"
+],
+"item": "PERSIM_BERRY",
+"nature": 13,
+"form": 0
+},
+"15": {
+"species": 535,
+"moves": [
+"BUBBLE-BEAM",
+"ROUND",
+"GROWL",
+"AQUA-RING"
+],
+"item": "CHERI_BERRY",
+"nature": 10,
+"form": 0
+},
+"16": {
+"species": 590,
+"moves": [
+"GIGA-DRAIN",
+"VENOSHOCK",
+"TOXIC",
+"INGRAIN"
+],
+"item": "BIG_ROOT",
+"nature": 15,
+"form": 0
+},
+"17": {
+"species": 522,
+"moves": [
+"SPARK",
+"QUICK-ATTACK",
+"THUNDER-WAVE",
+"TAIL-WHIP"
+],
+"item": "MAGNET",
+"nature": 13,
+"form": 0
+},
+"18": {
+"species": 572,
+"moves": [
+"DOUBLE-SLAP",
+"U-TURN",
+"ENCORE",
+"TICKLE"
+],
+"item": "PECHA_BERRY",
+"nature": 3,
+"form": 0
+},
+"19": {
+"species": 599,
+"moves": [
+"BIND",
+"TOXIC",
+"SCREECH",
+"SANDSTORM"
+],
+"item": "BINDING_BAND",
+"nature": 8,
+"form": 0
+},
+"20": {
+"species": 633,
+"moves": [
+"DRAGON-TAIL",
+"HEADBUTT",
+"INCINERATE",
+"ROAR"
+],
+"item": "YACHE_BERRY",
+"nature": 3,
+"form": 0
+},
+"21": {
+"species": 511,
+"moves": [
+"SEED-BOMB",
+"ACROBATICS",
+"LEER",
+"GRASS-KNOT"
+],
+"item": "SITRUS_BERRY",
+"nature": 13,
+"form": 0
+},
+"22": {
+"species": 513,
+"moves": [
+"FLAME-BURST",
+"FURY-SWIPES",
+"LEER",
+"HONE-CLAWS"
+],
+"item": "PASSHO_BERRY",
+"nature": 18,
+"form": 0
+},
+"23": {
+"species": 515,
+"moves": [
+"SCALD",
+"TAUNT",
+"WATER-SPORT",
+"LEER"
+],
+"item": "CHERI_BERRY",
+"nature": 15,
+"form": 0
+},
+"24": {
+"species": 562,
+"moves": [
+"HEX",
+"WILL-O-WISP",
+"CURSE",
+"TOXIC"
+],
+"item": "GANLON_BERRY",
+"nature": 15,
+"form": 0
+},
+"25": {
+"species": 622,
+"moves": [
+"SHADOW-PUNCH",
+"MAGNITUDE",
+"IRON-DEFENSE",
+"CURSE"
+],
+"item": "LIECHI_BERRY",
+"nature": 3,
+"form": 0
+},
+"26": {
+"species": 532,
+"moves": [
+"LOW-KICK",
+"POISON-JAB",
+"ROCK-THROW",
+"SCARY-FACE"
+],
+"item": "PAYAPA_BERRY",
+"nature": 3,
+"form": 0
+},
+"27": {
+"species": 580,
+"moves": [
+"AERIAL-ACE",
+"WATER-PULSE",
+"FEATHER-DANCE",
+"DEFOG"
+],
+"item": "SHARP_BEAK",
+"nature": 12,
+"form": 0
+},
+"28": {
+"species": 582,
+"moves": [
+"ICY-WIND",
+"MIRROR-SHOT",
+"MIST",
+"HAIL"
+],
+"item": "PETAYA_BERRY",
+"nature": 20,
+"form": 0
+},
+"29": {
+"species": 597,
+"moves": [
+"METAL-CLAW",
+"POISON-JAB",
+"IRON-DEFENSE",
+"INGRAIN"
+],
+"item": "ROCKY_HELMET",
+"nature": 0,
+"form": 0
+},
+"30": {
+"species": 613,
+"moves": [
+"SLASH",
+"SHADOW-CLAW",
+"BIDE",
+"HAIL"
+],
+"item": "OCCA_BERRY",
+"nature": 3,
+"form": 0
+},
+"31": {
+"species": 616,
+"moves": [
+"STRUGGLE-BUG",
+"BIDE",
+"ACID-ARMOR",
+"PROTECT"
+],
+"item": "SITRUS_BERRY",
+"nature": 5,
+"form": 0
+},
+"32": {
+"species": 495,
+"moves": [
+"LEAF-TORNADO",
+"WRING-OUT",
+"WRAP",
+"LEECH-SEED"
+],
+"item": "BINDING_BAND",
+"nature": 3,
+"form": 0
+},
+"33": {
+"species": 498,
+"moves": [
+"FLAME-CHARGE",
+"ROLLOUT",
+"DEFENSE-CURL",
+"SMOG"
+],
+"item": "SHUCA_BERRY",
+"nature": 3,
+"form": 0
+},
+"34": {
+"species": 501,
+"moves": [
+"RAZOR-SHELL",
+"AQUA-JET",
+"REVENGE",
+"TAIL-WHIP"
+],
+"item": "WACAN_BERRY",
+"nature": 3,
+"form": 0
+},
+"35": {
+"species": 540,
+"moves": [
+"BUG-BITE",
+"RAZOR-LEAF",
+"STRING-SHOT",
+"GRASS-KNOT"
+],
+"item": "SILVERPOWDER",
+"nature": 8,
+"form": 0
+},
+"36": {
+"species": 527,
+"moves": [
+"AIR-CUTTER",
+"PSYSHOCK",
+"ATTRACT",
+"ODOR-SLEUTH"
+],
+"item": "CHERI_BERRY",
+"nature": 15,
+"form": 0
+},
+"37": {
+"species": 554,
+"moves": [
+"FIRE-FANG",
+"HEADBUTT",
+"ROCK-TOMB",
+"PROTECT"
+],
+"item": "PERSIM_BERRY",
+"nature": 3,
+"form": 0
+},
+"38": {
+"species": 588,
+"moves": [
+"FURY-CUTTER",
+"AERIAL-ACE",
+"FLAIL",
+"ENDURE"
+],
+"item": "COBA_BERRY",
+"nature": 13,
+"form": 0
+},
+"39": {
+"species": 595,
+"moves": [
+"ELECTROWEB",
+"BUG-BITE",
+"STRING-SHOT",
+"GASTRO-ACID"
+],
+"item": "LIECHI_BERRY",
+"nature": 13,
+"form": 0
+},
+"40": {
+"species": 610,
+"moves": [
+"DUAL-CHOP",
+"SLASH",
+"TAUNT",
+"LEER"
+],
+"item": "YACHE_BERRY",
+"nature": 3,
+"form": 0
+},
+"41": {
+"species": 557,
+"moves": [
+"BUG-BITE",
+"SMACK-DOWN",
+"DOUBLE-TEAM",
+"SAND-ATTACK"
+],
+"item": "RING_TARGET",
+"nature": 8,
+"form": 0
+},
+"42": {
+"species": 602,
+"moves": [
+"CHARGE-BEAM",
+"SPARK",
+"THUNDER-WAVE",
+"TACKLE"
+],
+"item": "RAZOR_FANG",
+"nature": 0,
+"form": 0
+},
+"43": {
+"species": 529,
+"moves": [
+"DIG",
+"METAL-CLAW",
+"RAPID-SPIN",
+"SANDSTORM"
+],
+"item": "RINDO_BERRY",
+"nature": 3,
+"form": 0
+},
+"44": {
+"species": 568,
+"moves": [
+"ACID-SPRAY",
+"TOXIC-SPIKES",
+"STOCKPILE",
+"SWALLOW"
+],
+"item": "PAYAPA_BERRY",
+"nature": 0,
+"form": 0
+},
+"45": {
+"species": 570,
+"moves": [
+"FOUL-PLAY",
+"AERIAL-ACE",
+"PURSUIT",
+"LEER"
+],
+"item": "BLACKGLASSES",
+"nature": 3,
+"form": 0
+},
+"46": {
+"species": 585,
+"moves": [
+"DOUBLE-KICK",
+"FEINT-ATTACK",
+"SAND-ATTACK",
+"LEECH-SEED"
+],
+"item": "PECHA_BERRY",
+"nature": 3,
+"form": 0
+},
+"47": {
+"species": 592,
+"moves": [
+"BUBBLE-BEAM",
+"NIGHT-SHADE",
+"ATTRACT",
+"FLASH"
+],
+"item": "SITRUS_BERRY",
+"nature": 20,
+"form": 0
+},
+"48": {
+"species": 605,
+"moves": [
+"PSYBEAM",
+"CHARGE-BEAM",
+"SIMPLE-BEAM",
+"HEAL-BLOCK"
+],
+"item": "PERSIM_BERRY",
+"nature": 15,
+"form": 0
+},
+"49": {
+"species": 624,
+"moves": [
+"FEINT-ATTACK",
+"METAL-CLAW",
+"TORMENT",
+"IRON-DEFENSE"
+],
+"item": "CHOPLE_BERRY",
+"nature": 8,
+"form": 0
+},
+"50": {
+"species": 559,
+"moves": [
+"LOW-SWEEP",
+"LOW-KICK",
+"CHIP-AWAY",
+"FACADE"
+],
+"item": "SITRUS_BERRY",
+"nature": 8,
+"form": 0
+},
+"51": {
+"species": 627,
+"moves": [
+"AERIAL-ACE",
+"FURY-ATTACK",
+"SCARY-FACE",
+"DEFOG"
+],
+"item": "SHARP_BEAK",
+"nature": 13,
+"form": 0
+},
+"52": {
+"species": 552,
+"moves": [
+"BULLDOZE",
+"CRUNCH",
+"SAND-ATTACK",
+"TORMENT"
+],
+"item": "SOFT_SAND",
+"nature": 13,
+"form": 0
+},
+"53": {
+"species": 564,
+"moves": [
+"AQUA-JET",
+"SMACK-DOWN",
+"WIDE-GUARD",
+"SHELL-SMASH"
+],
+"item": "SHELL_BELL",
+"nature": 8,
+"form": 0
+},
+"54": {
+"species": 520,
+"moves": [
+"AIR-CUTTER",
+"QUICK-ATTACK",
+"TAUNT",
+"DETECT"
+],
+"item": "CHERI_BERRY",
+"nature": 8,
+"form": 0
+},
+"55": {
+"species": 544,
+"moves": [
+"POISON-TAIL",
+"BUG-BITE",
+"ROLLOUT",
+"DEFENSE-CURL"
+],
+"item": "COBA_BERRY",
+"nature": 8,
+"form": 0
+},
+"56": {
+"species": 636,
+"moves": [
+"FLAME-CHARGE",
+"BUG-BITE",
+"AMNESIA",
+"WILL-O-WISP"
+],
+"item": "CHESTO_BERRY",
+"nature": 3,
+"form": 0
+},
+"57": {
+"species": 578,
+"moves": [
+"PSYWAVE",
+"ROUND",
+"RECOVER",
+"LIGHT-SCREEN"
+],
+"item": "FOCUS_BAND",
+"nature": 15,
+"form": 0
+},
+"58": {
+"species": 608,
+"moves": [
+"FLAME-BURST",
+"HEX",
+"CONFUSE-RAY",
+"WILL-O-WISP"
+],
+"item": "ABSORB_BULB",
+"nature": 15,
+"form": 0
+},
+"59": {
+"species": 629,
+"moves": [
+"PLUCK",
+"FEINT-ATTACK",
+"FLATTER",
+"TAILWIND"
+],
+"item": "CHERI_BERRY",
+"nature": 3,
+"form": 0
+},
+"60": {
+"species": 507,
+"moves": [
+"TAKE-DOWN",
+"CRUNCH",
+"ODOR-SLEUTH",
+"ROAR"
+],
+"item": "SILK_SCARF",
+"nature": 3,
+"form": 0
+},
+"61": {
+"species": 541,
+"moves": [
+"RAZOR-LEAF",
+"BUG-BITE",
+"GRASS-WHISTLE",
+"STRING-SHOT"
+],
+"item": "OCCA_BERRY",
+"nature": 8,
+"form": 0
+},
+"62": {
+"species": 536,
+"moves": [
+"ROUND",
+"BUBBLE-BEAM",
+"MUD-SHOT",
+"SUPERSONIC"
+],
+"item": "RINDO_BERRY",
+"nature": 10,
+"form": 0
+},
+"63": {
+"species": 525,
+"moves": [
+"SMACK-DOWN",
+"HEADBUTT",
+"SAND-ATTACK",
+"IRON-DEFENSE"
+],
+"item": "ROCKY_HELMET",
+"nature": 3,
+"form": 0
+},
+"64": {
+"species": 575,
+"moves": [
+"PSYBEAM",
+"CHARGE-BEAM",
+"FUTURE-SIGHT",
+"FAKE-TEARS"
+],
+"item": "PERSIM_BERRY",
+"nature": 0,
+"form": 0
+},
+"65": {
+"species": 583,
+"moves": [
+"ICY-WIND",
+"MIRROR-SHOT",
+"TAUNT",
+"ACID-ARMOR"
+],
+"item": "PECHA_BERRY",
+"nature": 15,
+"form": 0
+},
+"66": {
+"species": 566,
+"moves": [
+"ROCK-SLIDE",
+"PLUCK",
+"DOUBLE-TEAM",
+"SCARY-FACE"
+],
+"item": "WACAN_BERRY",
+"nature": 3,
+"form": 0
+},
+"67": {
+"species": 504,
+"moves": [
+"HYPER-FANG",
+"SLAM",
+"CRUNCH",
+"HYPNOSIS"
+],
+"item": "RAZOR_FANG",
+"nature": 13,
+"form": 0
+},
+"68": {
+"species": 543,
+"moves": [
+"SLUDGE-BOMB",
+"STEAMROLLER",
+"PAYBACK",
+"SCREECH"
+],
+"item": "POISON_BARB",
+"nature": 8,
+"form": 0
+},
+"69": {
+"species": 519,
+"moves": [
+"FLY",
+"FACADE",
+"SWAGGER",
+"FEATHER-DANCE"
+],
+"item": "SCOPE_LENS",
+"nature": 13,
+"form": 0
+},
+"70": {
+"species": 506,
+"moves": [
+"RETURN",
+"RETALIATE",
+"AERIAL-ACE",
+"ROAR"
+],
+"item": "SILK_SCARF",
+"nature": 3,
+"form": 0
+},
+"71": {
+"species": 607,
+"moves": [
+"SHADOW-BALL",
+"INFERNO",
+"PAIN-SPLIT",
+"MEMENTO"
+],
+"item": "QUICK_CLAW",
+"nature": 15,
+"form": 0
+},
+"72": {
+"species": 524,
+"moves": [
+"STONE-EDGE",
+"EARTHQUAKE",
+"IRON-DEFENSE",
+"SANDSTORM"
+],
+"item": "SMOOTH_ROCK",
+"nature": 3,
+"form": 0
+},
+"73": {
+"species": 546,
+"moves": [
+"GIGA-DRAIN",
+"DOUBLE-TEAM",
+"COTTON-GUARD",
+"LEECH-SEED"
+],
+"item": "BIG_ROOT",
+"nature": 5,
+"form": 0
+},
+"74": {
+"species": 548,
+"moves": [
+"ENERGY-BALL",
+"ROUND",
+"GRASS-KNOT",
+"SLEEP-POWDER"
+],
+"item": "ROSE_INCENSE",
+"nature": 15,
+"form": 0
+},
+"75": {
+"species": 619,
+"moves": [
+"JUMP-KICK",
+"BOUNCE",
+"U-TURN",
+"QUICK-GUARD"
+],
+"item": "MUSCLE_BAND",
+"nature": 3,
+"form": 0
+},
+"76": {
+"species": 509,
+"moves": [
+"SUCKER-PUNCH",
+"SHADOW-CLAW",
+"AERIAL-ACE",
+"FAKE-OUT"
+],
+"item": "RAZOR_FANG",
+"nature": 3,
+"form": 0
+},
+"77": {
+"species": 574,
+"moves": [
+"PSYCHIC",
+"THUNDERBOLT",
+"HEAL-BLOCK",
+"TRICK-ROOM"
+],
+"item": "COLBUR_BERRY",
+"nature": 20,
+"form": 0
+},
+"78": {
+"species": 577,
+"moves": [
+"PSYCHIC",
+"SHADOW-BALL",
+"RECOVER",
+"WONDER-ROOM"
+],
+"item": "SITRUS_BERRY",
+"nature": 15,
+"form": 0
+},
+"79": {
+"species": 517,
+"moves": [
+"PSYCHIC",
+"ENERGY-BALL",
+"SHADOW-BALL",
+"THUNDER-WAVE"
+],
+"item": "WISE_GLASSES",
+"nature": 15,
+"form": 0
+},
+"80": {
+"species": 551,
+"moves": [
+"EARTHQUAKE",
+"FOUL-PLAY",
+"STONE-EDGE",
+"SCARY-FACE"
+],
+"item": "MUSCLE_BAND",
+"nature": 13,
+"form": 0
+},
+"81": {
+"species": 535,
+"moves": [
+"SURF",
+"ECHOED-VOICE",
+"AQUA-RING",
+"RAIN-DANCE"
+],
+"item": "DAMP_ROCK",
+"nature": 10,
+"form": 0
+},
+"82": {
+"species": 590,
+"moves": [
+"ENERGY-BALL",
+"CLEAR-SMOG",
+"RAGE-POWDER",
+"SPORE"
+],
+"item": "BRIGHTPOWDER",
+"nature": 15,
+"form": 0
+},
+"83": {
+"species": 522,
+"moves": [
+"SPARK",
+"FACADE",
+"PURSUIT",
+"THUNDER-WAVE"
+],
+"item": "AIR_BALLOON",
+"nature": 13,
+"form": 0
+},
+"84": {
+"species": 572,
+"moves": [
+"TAIL-SLAP",
+"DIG",
+"U-TURN",
+"CAPTIVATE"
+],
+"item": "KINGS_ROCK",
+"nature": 3,
+"form": 0
+},
+"85": {
+"species": 599,
+"moves": [
+"GEAR-GRIND",
+"ROCK-SMASH",
+"SHIFT-GEAR",
+"SCREECH"
+],
+"item": "METAL_COAT",
+"nature": 3,
+"form": 0
+},
+"86": {
+"species": 633,
+"moves": [
+"DRAGON-RUSH",
+"CRUNCH",
+"FACADE",
+"ROAR"
+],
+"item": "MUSCLE_BAND",
+"nature": 3,
+"form": 0
+},
+"87": {
+"species": 511,
+"moves": [
+"SEED-BOMB",
+"CRUNCH",
+"ACROBATICS",
+"TORMENT"
+],
+"item": "SALAC_BERRY",
+"nature": 13,
+"form": 0
+},
+"88": {
+"species": 513,
+"moves": [
+"FLAME-CHARGE",
+"SHADOW-CLAW",
+"ACROBATICS",
+"YAWN"
+],
+"item": "LIECHI_BERRY",
+"nature": 13,
+"form": 0
+},
+"89": {
+"species": 515,
+"moves": [
+"WATERFALL",
+"ACROBATICS",
+"CRUNCH",
+"TAUNT"
+],
+"item": "SHELL_BELL",
+"nature": 3,
+"form": 0
+},
+"90": {
+"species": 562,
+"moves": [
+"SHADOW-BALL",
+"PSYCHIC",
+"GRUDGE",
+"WILL-O-WISP"
+],
+"item": "SPELL_TAG",
+"nature": 5,
+"form": 0
+},
+"91": {
+"species": 622,
+"moves": [
+"SHADOW-PUNCH",
+"HAMMER-ARM",
+"EARTHQUAKE",
+"IRON-DEFENSE"
+],
+"item": "MUSCLE_BAND",
+"nature": 3,
+"form": 0
+},
+"92": {
+"species": 532,
+"moves": [
+"HAMMER-ARM",
+"CHIP-AWAY",
+"STONE-EDGE",
+"BULK-UP"
+],
+"item": "SCOPE_LENS",
+"nature": 3,
+"form": 0
+},
+"93": {
+"species": 580,
+"moves": [
+"AIR-SLASH",
+"SURF",
+"TAILWIND",
+"ROOST"
+],
+"item": "WACAN_BERRY",
+"nature": 15,
+"form": 0
+},
+"94": {
+"species": 582,
+"moves": [
+"ICE-BEAM",
+"FLASH-CANNON",
+"ACID-ARMOR",
+"HAIL"
+],
+"item": "ICY_ROCK",
+"nature": 15,
+"form": 0
+},
+"95": {
+"species": 597,
+"moves": [
+"IRON-HEAD",
+"PAYBACK",
+"INGRAIN",
+"CURSE"
+],
+"item": "ROCKY_HELMET",
+"nature": 23,
+"form": 0
+},
+"96": {
+"species": 613,
+"moves": [
+"AVALANCHE",
+"SHADOW-CLAW",
+"AERIAL-ACE",
+"SLASH"
+],
+"item": "EXPERT_BELT",
+"nature": 3,
+"form": 0
+},
+"97": {
+"species": 616,
+"moves": [
+"BUG-BUZZ",
+"GIGA-DRAIN",
+"RECOVER",
+"FINAL-GAMBIT"
+],
+"item": "COBA_BERRY",
+"nature": 5,
+"form": 0
+},
+"98": {
+"species": 495,
+"moves": [
+"LEAF-BLADE",
+"SLAM",
+"GASTRO-ACID",
+"COIL"
+],
+"item": "MIRACLE_SEED",
+"nature": 3,
+"form": 0
+},
+"99": {
+"species": 498,
+"moves": [
+"HEAT-CRASH",
+"ASSURANCE",
+"ROCK-TOMB",
+"ROAR"
+],
+"item": "PASSHO_BERRY",
+"nature": 3,
+"form": 0
+},
+"100": {
+"species": 501,
+"moves": [
+"SURF",
+"ICE-BEAM",
+"SCALD",
+"ENCORE"
+],
+"item": "RINDO_BERRY",
+"nature": 15,
+"form": 0
+},
+"101": {
+"species": 540,
+"moves": [
+"BUG-BITE",
+"PAYBACK",
+"FACADE",
+"STRING-SHOT"
+],
+"item": "FOCUS_BAND",
+"nature": 8,
+"form": 0
+},
+"102": {
+"species": 527,
+"moves": [
+"AIR-SLASH",
+"PSYCHIC",
+"ATTRACT",
+"CALM-MIND"
+],
+"item": "RAZOR_FANG",
+"nature": 15,
+"form": 0
+},
+"103": {
+"species": 554,
+"moves": [
+"FIRE-PUNCH",
+"UPROAR",
+"ROCK-SLIDE",
+"TAUNT"
+],
+"item": "SHUCA_BERRY",
+"nature": 3,
+"form": 0
+},
+"104": {
+"species": 588,
+"moves": [
+"X-SCISSOR",
+"SLASH",
+"POISON-JAB",
+"SWORDS-DANCE"
+],
+"item": "SILVERPOWDER",
+"nature": 13,
+"form": 0
+},
+"105": {
+"species": 595,
+"moves": [
+"SIGNAL-BEAM",
+"ELECTRO-BALL",
+"ENERGY-BALL",
+"AGILITY"
+],
+"item": "SALAC_BERRY",
+"nature": 10,
+"form": 0
+},
+"106": {
+"species": 610,
+"moves": [
+"DRAGON-CLAW",
+"X-SCISSOR",
+"AERIAL-ACE",
+"DRAGON-DANCE"
+],
+"item": "MUSCLE_BAND",
+"nature": 3,
+"form": 0
+},
+"107": {
+"species": 557,
+"moves": [
+"X-SCISSOR",
+"ROCK-SLIDE",
+"STEALTH-ROCK",
+"SWORDS-DANCE"
+],
+"item": "ROCKY_HELMET",
+"nature": 8,
+"form": 0
+},
+"108": {
+"species": 602,
+"moves": [
+"CHARGE-BEAM",
+"SPARK",
+"THUNDER-WAVE",
+"TACKLE"
+],
+"item": "RAZOR_CLAW",
+"nature": 0,
+"form": 0
+},
+"109": {
+"species": 529,
+"moves": [
+"DRILL-RUN",
+"EARTHQUAKE",
+"SHADOW-CLAW",
+"HONE-CLAWS"
+],
+"item": "QUICK_CLAW",
+"nature": 3,
+"form": 0
+},
+"110": {
+"species": 568,
+"moves": [
+"SLUDGE-BOMB",
+"AMNESIA",
+"STOCKPILE",
+"SWALLOW"
+],
+"item": "BLACK_SLUDGE",
+"nature": 8,
+"form": 0
+},
+"111": {
+"species": 570,
+"moves": [
+"NIGHT-DAZE",
+"SHADOW-BALL",
+"ROUND",
+"TORMENT"
+],
+"item": "WISE_GLASSES",
+"nature": 15,
+"form": 0
+},
+"112": {
+"species": 585,
+"moves": [
+"TAKE-DOWN",
+"JUMP-KICK",
+"RETALIATE",
+"CHARM"
+],
+"item": "SALAC_BERRY",
+"nature": 13,
+"form": 0
+},
+"113": {
+"species": 592,
+"moves": [
+"SURF",
+"SHADOW-BALL",
+"PSYCHIC",
+"RECOVER"
+],
+"item": "SHELL_BELL",
+"nature": 20,
+"form": 0
+},
+"114": {
+"species": 605,
+"moves": [
+"PSYSHOCK",
+"HIDDEN-POWER",
+"RECOVER",
+"CALM-MIND"
+],
+"item": "QUICK_CLAW",
+"nature": 15,
+"form": 0
+},
+"115": {
+"species": 624,
+"moves": [
+"IRON-HEAD",
+"NIGHT-SLASH",
+"AERIAL-ACE",
+"SWORDS-DANCE"
+],
+"item": "MUSCLE_BAND",
+"nature": 8,
+"form": 0
+},
+"116": {
+"species": 559,
+"moves": [
+"BRICK-BREAK",
+"CRUNCH",
+"ROCK-CLIMB",
+"SWAGGER"
+],
+"item": "MUSCLE_BAND",
+"nature": 8,
+"form": 0
+},
+"117": {
+"species": 627,
+"moves": [
+"SKY-DROP",
+"CRUSH-CLAW",
+"SHADOW-CLAW",
+"TAILWIND"
+],
+"item": "RAZOR_FANG",
+"nature": 13,
+"form": 0
+},
+"118": {
+"species": 552,
+"moves": [
+"EARTHQUAKE",
+"FOUL-PLAY",
+"ROCK-SLIDE",
+"SAND-TOMB"
+],
+"item": "LIECHI_BERRY",
+"nature": 13,
+"form": 0
+},
+"119": {
+"species": 564,
+"moves": [
+"AQUA-TAIL",
+"ROCK-SLIDE",
+"BULLDOZE",
+"SHELL-SMASH"
+],
+"item": "RINDO_BERRY",
+"nature": 13,
+"form": 0
+},
+"120": {
+"species": 520,
+"moves": [
+"RAZOR-WIND",
+"FACADE",
+"FEATHER-DANCE",
+"TAILWIND"
+],
+"item": "POWER_HERB",
+"nature": 8,
+"form": 0
+},
+"121": {
+"species": 544,
+"moves": [
+"STEAMROLLER",
+"POISON-JAB",
+"PAYBACK",
+"IRON-DEFENSE"
+],
+"item": "BLACK_SLUDGE",
+"nature": 8,
+"form": 0
+},
+"122": {
+"species": 636,
+"moves": [
+"FLAME-WHEEL",
+"U-TURN",
+"ACROBATICS",
+"WILL-O-WISP"
+],
+"item": "CHARTI_BERRY",
+"nature": 3,
+"form": 0
+},
+"123": {
+"species": 578,
+"moves": [
+"PSYCHIC",
+"ENERGY-BALL",
+"PAIN-SPLIT",
+"REFLECT"
+],
+"item": "QUICK_CLAW",
+"nature": 15,
+"form": 0
+},
+"124": {
+"species": 608,
+"moves": [
+"INFERNO",
+"SHADOW-BALL",
+"CONFUSE-RAY",
+"CURSE"
+],
+"item": "ABSORB_BULB",
+"nature": 15,
+"form": 0
+},
+"125": {
+"species": 629,
+"moves": [
+"AIR-SLASH",
+"DARK-PULSE",
+"TAILWIND",
+"NASTY-PLOT"
+],
+"item": "WISE_GLASSES",
+"nature": 15,
+"form": 0
+},
+"126": {
+"species": 507,
+"moves": [
+"RETURN",
+"RETALIATE",
+"REVERSAL",
+"WORK-UP"
+],
+"item": "FOCUS_BAND",
+"nature": 3,
+"form": 0
+},
+"127": {
+"species": 541,
+"moves": [
+"RAZOR-LEAF",
+"DREAM-EATER",
+"GRASS-WHISTLE",
+"PROTECT"
+],
+"item": "WIDE_LENS",
+"nature": 8,
+"form": 0
+},
+"128": {
+"species": 536,
+"moves": [
+"HYPER-VOICE",
+"MUDDY-WATER",
+"MUD-SHOT",
+"AQUA-RING"
+],
+"item": "WISE_GLASSES",
+"nature": 10,
+"form": 0
+},
+"129": {
+"species": 525,
+"moves": [
+"STONE-EDGE",
+"EARTHQUAKE",
+"HEADBUTT",
+"SANDSTORM"
+],
+"item": "AIR_BALLOON",
+"nature": 3,
+"form": 0
+},
+"130": {
+"species": 575,
+"moves": [
+"PSYSHOCK",
+"THUNDERBOLT",
+"FLATTER",
+"THUNDER-WAVE"
+],
+"item": "TWISTEDSPOON",
+"nature": 20,
+"form": 0
+},
+"131": {
+"species": 583,
+"moves": [
+"ICE-BEAM",
+"MIRROR-SHOT",
+"MIRROR-COAT",
+"HAIL"
+],
+"item": "ICY_ROCK",
+"nature": 15,
+"form": 0
+},
+"132": {
+"species": 566,
+"moves": [
+"STONE-EDGE",
+"ACROBATICS",
+"DRAGON-CLAW",
+"AGILITY"
+],
+"item": "PETAYA_BERRY",
+"nature": 13,
+"form": 0
+},
+"133": {
+"species": 533,
+"moves": [
+"DYNAMIC-PUNCH",
+"POISON-JAB",
+"SMACK-DOWN",
+"MACH-PUNCH"
+],
+"item": "ZOOM_LENS",
+"nature": 3,
+"form": 0
+},
+"134": {
+"species": 611,
+"moves": [
+"OUTRAGE",
+"SLASH",
+"SHADOW-CLAW",
+"POISON-JAB"
+],
+"item": "PERSIM_BERRY",
+"nature": 3,
+"form": 0
+},
+"135": {
+"species": 620,
+"moves": [
+"DRAIN-PUNCH",
+"ACROBATICS",
+"WIDE-GUARD",
+"FAKE-OUT"
+],
+"item": "MUSCLE_BAND",
+"nature": 13,
+"form": 0
+},
+"136": {
+"species": 496,
+"moves": [
+"LEAF-BLADE",
+"SLAM",
+"IRON-TAIL",
+"WRAP"
+],
+"item": "GRIP_CLAW",
+"nature": 3,
+"form": 0
+},
+"137": {
+"species": 502,
+"moves": [
+"RAZOR-SHELL",
+"X-SCISSOR",
+"NIGHT-SLASH",
+"AQUA-JET"
+],
+"item": "RAZOR_CLAW",
+"nature": 3,
+"form": 0
+},
+"138": {
+"species": 499,
+"moves": [
+"HEAT-CRASH",
+"SUPERPOWER",
+"POISON-JAB",
+"ROAR"
+],
+"item": "WHITE_HERB",
+"nature": 3,
+"form": 0
+},
+"139": {
+"species": 505,
+"moves": [
+"SUPER-FANG",
+"LOW-KICK",
+"IRON-TAIL",
+"HYPNOSIS"
+],
+"item": "CHESTO_BERRY",
+"nature": 13,
+"form": 0
+},
+"140": {
+"species": 634,
+"moves": [
+"DRAGON-TAIL",
+"HEADBUTT",
+"ROCK-SMASH",
+"ROAR"
+],
+"item": "YACHE_BERRY",
+"nature": 3,
+"form": 0
+},
+"141": {
+"species": 528,
+"moves": [
+"PSYSHOCK",
+"AIR-CUTTER",
+"ROUND",
+"ATTRACT"
+],
+"item": "LUM_BERRY",
+"nature": 10,
+"form": 0
+},
+"142": {
+"species": 587,
+"moves": [
+"ELECTRO-BALL",
+"ACROBATICS",
+"DOUBLE-TEAM",
+"ENCORE"
+],
+"item": "BRIGHTPOWDER",
+"nature": 0,
+"form": 0
+},
+"143": {
+"species": 600,
+"moves": [
+"FLASH-CANNON",
+"THUNDERBOLT",
+"RETURN",
+"METAL-SOUND"
+],
+"item": "SHUCA_BERRY",
+"nature": 0,
+"form": 0
+},
+"144": {
+"species": 531,
+"moves": [
+"HYPER-BEAM",
+"SIMPLE-BEAM",
+"THUNDER",
+"HEAL-PULSE"
+],
+"item": "LEFTOVERS",
+"nature": 15,
+"form": 0
+},
+"145": {
+"species": 510,
+"moves": [
+"NIGHT-SLASH",
+"AERIAL-ACE",
+"ASSIST",
+"FAKE-OUT"
+],
+"item": "SALAC_BERRY",
+"nature": 13,
+"form": 0
+},
+"146": {
+"species": 550,
+"moves": [
+"AQUA-TAIL",
+"CHIP-AWAY",
+"FLAIL",
+"FINAL-GAMBIT"
+],
+"item": "FOCUS_SASH",
+"nature": 3,
+"form": 0
+},
+"147": {
+"species": 556,
+"moves": [
+"GIGA-DRAIN",
+"DOUBLE-TEAM",
+"SYNTHESIS",
+"INGRAIN"
+],
+"item": "BIG_ROOT",
+"nature": 15,
+"form": 0
+},
+"148": {
+"species": 512,
+"moves": [
+"ENERGY-BALL",
+"FOCUS-BLAST",
+"ROUND",
+"PROTECT"
+],
+"item": "SITRUS_BERRY",
+"nature": 10,
+"form": 0
+},
+"149": {
+"species": 514,
+"moves": [
+"OVERHEAT",
+"FOCUS-BLAST",
+"ROUND",
+"PROTECT"
+],
+"item": "WHITE_HERB",
+"nature": 13,
+"form": 0
+},
+"150": {
+"species": 516,
+"moves": [
+"SURF",
+"ICE-BEAM",
+"FOCUS-BLAST",
+"SCALD"
+],
+"item": "EXPERT_BELT",
+"nature": 10,
+"form": 0
+},
+"151": {
+"species": 591,
+"moves": [
+"GIGA-DRAIN",
+"DOUBLE-TEAM",
+"INGRAIN",
+"SPORE"
+],
+"item": "LEFTOVERS",
+"nature": 15,
+"form": 0
+},
+"152": {
+"species": 603,
+"moves": [
+"THUNDERBOLT",
+"ACID-SPRAY",
+"ACROBATICS",
+"GASTRO-ACID"
+],
+"item": "QUICK_CLAW",
+"nature": 0,
+"form": 0
+},
+"153": {
+"species": 573,
+"moves": [
+"DOUBLE-SLAP",
+"DIG",
+"U-TURN",
+"AQUA-TAIL"
+],
+"item": "LAX_INCENSE",
+"nature": 3,
+"form": 0
+},
+"154": {
+"species": 594,
+"moves": [
+"DIVE",
+"AQUA-RING",
+"HEALING-WISH",
+"WIDE-GUARD"
+],
+"item": "LEFTOVERS",
+"nature": 3,
+"form": 0
+},
+"155": {
+"species": 618,
+"moves": [
+"THUNDERBOLT",
+"EARTHQUAKE",
+"FLAIL",
+"ENDURE"
+],
+"item": "FOCUS_SASH",
+"nature": 17,
+"form": 0
+},
+"156": {
+"species": 596,
+"moves": [
+"X-SCISSOR",
+"WILD-CHARGE",
+"CROSS-POISON",
+"THUNDER-WAVE"
+],
+"item": "SCOPE_LENS",
+"nature": 3,
+"form": 0
+},
+"157": {
+"species": 581,
+"moves": [
+"BRAVE-BIRD",
+"FACADE",
+"PLUCK",
+"ROOST"
+],
+"item": "LEFTOVERS",
+"nature": 3,
+"form": 0
+},
+"158": {
+"species": 569,
+"moves": [
+"VENOSHOCK",
+"PSYCHIC",
+"FOCUS-BLAST",
+"TOXIC"
+],
+"item": "BLACK_SLUDGE",
+"nature": 15,
+"form": 0
+},
+"159": {
+"species": 545,
+"moves": [
+"X-SCISSOR",
+"POISON-JAB",
+"ROCK-SLIDE",
+"SCREECH"
+],
+"item": "SCOPE_LENS",
+"nature": 3,
+"form": 0
+},
+"160": {
+"species": 558,
+"moves": [
+"STONE-EDGE",
+"X-SCISSOR",
+"EARTHQUAKE",
+"FLAIL"
+],
+"item": "ROCKY_HELMET",
+"nature": 3,
+"form": 0
+},
+"161": {
+"species": 586,
+"moves": [
+"HORN-LEECH",
+"DOUBLE-EDGE",
+"WILD-CHARGE",
+"JUMP-KICK"
+],
+"item": "LUM_BERRY",
+"nature": 3,
+"form": 0
+},
+"162": {
+"species": 547,
+"moves": [
+"SOLAR-BEAM",
+"PSYCHIC",
+"SHADOW-BALL",
+"SUNNY-DAY"
+],
+"item": "COBA_BERRY",
+"nature": 14,
+"form": 0
+},
+"163": {
+"species": 593,
+"moves": [
+"SURF",
+"ICE-BEAM",
+"PSYCHIC",
+"TRICK-ROOM"
+],
+"item": "BRIGHTPOWDER",
+"nature": 20,
+"form": 0
+},
+"164": {
+"species": 631,
+"moves": [
+"FLAME-BURST",
+"STOCKPILE",
+"SWALLOW",
+"SPIT-UP"
+],
+"item": "LAX_INCENSE",
+"nature": 15,
+"form": 0
+},
+"165": {
+"species": 606,
+"moves": [
+"PSYCHIC",
+"SHADOW-BALL",
+"RECOVER",
+"WONDER-ROOM"
+],
+"item": "QUICK_CLAW",
+"nature": 15,
+"form": 0
+},
+"166": {
+"species": 614,
+"moves": [
+"ICICLE-CRASH",
+"SLASH",
+"BULLDOZE",
+"SHADOW-CLAW"
+],
+"item": "RAZOR_CLAW",
+"nature": 3,
+"form": 0
+},
+"167": {
+"species": 508,
+"moves": [
+"CRUNCH",
+"ICE-FANG",
+"FIRE-FANG",
+"THUNDER-FANG"
+],
+"item": "LUM_BERRY",
+"nature": 3,
+"form": 0
+},
+"168": {
+"species": 542,
+"moves": [
+"LEAF-BLADE",
+"BUG-BITE",
+"SHADOW-CLAW",
+"AERIAL-ACE"
+],
+"item": "RAZOR_FANG",
+"nature": 13,
+"form": 0
+},
+"169": {
+"species": 561,
+"moves": [
+"SKY-ATTACK",
+"PSYCHIC",
+"HYPNOSIS",
+"TAILWIND"
+],
+"item": "POWER_HERB",
+"nature": 0,
+"form": 0
+},
+"170": {
+"species": 626,
+"moves": [
+"HEAD-CHARGE",
+"BULLDOZE",
+"STONE-EDGE",
+"REVENGE"
+],
+"item": "ROCKY_HELMET",
+"nature": 3,
+"form": 0
+},
+"171": {
+"species": 533,
+"moves": [
+"SUPERPOWER",
+"STONE-EDGE",
+"CHIP-AWAY",
+"BULK-UP"
+],
+"item": "WHITE_HERB",
+"nature": 3,
+"form": 0
+},
+"172": {
+"species": 611,
+"moves": [
+"DRAGON-TAIL",
+"GUILLOTINE",
+"AERIAL-ACE",
+"DRAGON-DANCE"
+],
+"item": "LUM_BERRY",
+"nature": 3,
+"form": 0
+},
+"173": {
+"species": 620,
+"moves": [
+"JUMP-KICK",
+"BOUNCE",
+"AERIAL-ACE",
+"U-TURN"
+],
+"item": "POWER_HERB",
+"nature": 13,
+"form": 0
+},
+"174": {
+"species": 496,
+"moves": [
+"LEAF-STORM",
+"WRING-OUT",
+"GASTRO-ACID",
+"MIRROR-COAT"
+],
+"item": "WHITE_HERB",
+"nature": 15,
+"form": 0
+},
+"175": {
+"species": 502,
+"moves": [
+"HYDRO-PUMP",
+"ICE-BEAM",
+"SCALD",
+"AIR-SLASH"
+],
+"item": "SHELL_BELL",
+"nature": 15,
+"form": 0
+},
+"176": {
+"species": 499,
+"moves": [
+"FLARE-BLITZ",
+"HEAD-SMASH",
+"STONE-EDGE",
+"HEAVY-SLAM"
+],
+"item": "QUICK_CLAW",
+"nature": 3,
+"form": 0
+},
+"177": {
+"species": 505,
+"moves": [
+"HYPER-FANG",
+"CRUNCH",
+"FLAIL",
+"CONFUSE-RAY"
+],
+"item": "RAZOR_FANG",
+"nature": 13,
+"form": 0
+},
+"178": {
+"species": 634,
+"moves": [
+"DRAGON-RUSH",
+"BODY-SLAM",
+"CRUNCH",
+"DOUBLE-HIT"
+],
+"item": "QUICK_CLAW",
+"nature": 3,
+"form": 0
+},
+"179": {
+"species": 528,
+"moves": [
+"PSYCHIC",
+"AIR-SLASH",
+"CHARGE-BEAM",
+"SHADOW-BALL"
+],
+"item": "RAZOR_FANG",
+"nature": 10,
+"form": 0
+},
+"180": {
+"species": 587,
+"moves": [
+"VOLT-SWITCH",
+"ACROBATICS",
+"THUNDER-WAVE",
+"LIGHT-SCREEN"
+],
+"item": "SITRUS_BERRY",
+"nature": 0,
+"form": 0
+},
+"181": {
+"species": 600,
+"moves": [
+"GEAR-GRIND",
+"THUNDERBOLT",
+"HYPER-BEAM",
+"SHIFT-GEAR"
+],
+"item": "OCCA_BERRY",
+"nature": 0,
+"form": 0
+},
+"182": {
+"species": 531,
+"moves": [
+"DOUBLE-EDGE",
+"SWEET-KISS",
+"ATTRACT",
+"HEAL-PULSE"
+],
+"item": "SHELL_BELL",
+"nature": 3,
+"form": 0
+},
+"183": {
+"species": 510,
+"moves": [
+"NIGHT-SLASH",
+"SHADOW-CLAW",
+"SLASH",
+"HONE-CLAWS"
+],
+"item": "RAZOR_CLAW",
+"nature": 3,
+"form": 0
+},
+"184": {
+"species": 550,
+"moves": [
+"WATERFALL",
+"DOUBLE-EDGE",
+"CRUNCH",
+"FINAL-GAMBIT"
+],
+"item": "CELL_BATTERY",
+"nature": 3,
+"form": 0
+},
+"185": {
+"species": 556,
+"moves": [
+"SOLAR-BEAM",
+"SYNTHESIS",
+"SUNNY-DAY",
+"COTTON-GUARD"
+],
+"item": "HEAT_ROCK",
+"nature": 15,
+"form": 0
+},
+"186": {
+"species": 512,
+"moves": [
+"GIGA-IMPACT",
+"SHADOW-CLAW",
+"LOW-SWEEP",
+"ACROBATICS"
+],
+"item": "MUSCLE_BAND",
+"nature": 13,
+"form": 0
+},
+"187": {
+"species": 514,
+"moves": [
+"FLAME-CHARGE",
+"SHADOW-CLAW",
+"ROCK-SLIDE",
+"ACROBATICS"
+],
+"item": "SCOPE_LENS",
+"nature": 13,
+"form": 0
+},
+"188": {
+"species": 516,
+"moves": [
+"WATERFALL",
+"SHADOW-CLAW",
+"ACROBATICS",
+"ROCK-SLIDE"
+],
+"item": "EXPERT_BELT",
+"nature": 13,
+"form": 0
+},
+"189": {
+"species": 591,
+"moves": [
+"ENERGY-BALL",
+"SLUDGE-BOMB",
+"SYNTHESIS",
+"SPORE"
+],
+"item": "BRIGHTPOWDER",
+"nature": 15,
+"form": 0
+},
+"190": {
+"species": 603,
+"moves": [
+"WILD-CHARGE",
+"THRASH",
+"CRUNCH",
+"COIL"
+],
+"item": "PERSIM_BERRY",
+"nature": 3,
+"form": 0
+},
+"191": {
+"species": 573,
+"moves": [
+"DOUBLE-SLAP",
+"BULLET-SEED",
+"ROCK-BLAST",
+"SING"
+],
+"item": "NORMAL_GEM",
+"nature": 3,
+"form": 0
+},
+"192": {
+"species": 594,
+"moves": [
+"DIVE",
+"AQUA-JET",
+"WISH",
+"MIRROR-COAT"
+],
+"item": "CELL_BATTERY",
+"nature": 8,
+"form": 0
+},
+"193": {
+"species": 618,
+"moves": [
+"THUNDERBOLT",
+"MUDDY-WATER",
+"SCALD",
+"FISSURE"
+],
+"item": "ZOOM_LENS",
+"nature": 15,
+"form": 0
+},
+"194": {
+"species": 596,
+"moves": [
+"ELECTRO-BALL",
+"BUG-BUZZ",
+"AGILITY",
+"THUNDER-WAVE"
+],
+"item": "SALAC_BERRY",
+"nature": 10,
+"form": 0
+},
+"195": {
+"species": 581,
+"moves": [
+"HURRICANE",
+"SURF",
+"SCALD",
+"RAIN-DANCE"
+],
+"item": "WACAN_BERRY",
+"nature": 15,
+"form": 0
+},
+"196": {
+"species": 569,
+"moves": [
+"GUNK-SHOT",
+"BODY-SLAM",
+"SMACK-DOWN",
+"EXPLOSION"
+],
+"item": "QUICK_CLAW",
+"nature": 3,
+"form": 0
+},
+"197": {
+"species": 545,
+"moves": [
+"STEAMROLLER",
+"POISON-TAIL",
+"EARTHQUAKE",
+"ROCK-SLIDE"
+],
+"item": "KINGS_ROCK",
+"nature": 13,
+"form": 0
+},
+"198": {
+"species": 558,
+"moves": [
+"ROCK-WRECKER",
+"X-SCISSOR",
+"EARTHQUAKE",
+"GIGA-IMPACT"
+],
+"item": "QUICK_CLAW",
+"nature": 3,
+"form": 0
+},
+"199": {
+"species": 586,
+"moves": [
+"HORN-LEECH",
+"DOUBLE-EDGE",
+"MEGAHORN",
+"LEECH-SEED"
+],
+"item": "SHELL_BELL",
+"nature": 3,
+"form": 0
+},
+"200": {
+"species": 547,
+"moves": [
+"ENERGY-BALL",
+"HURRICANE",
+"LEECH-SEED",
+"TAILWIND"
+],
+"item": "SITRUS_BERRY",
+"nature": 15,
+"form": 0
+},
+"201": {
+"species": 593,
+"moves": [
+"HYDRO-PUMP",
+"HEX",
+"RECOVER",
+"TOXIC"
+],
+"item": "LEFTOVERS",
+"nature": 20,
+"form": 0
+},
+"202": {
+"species": 631,
+"moves": [
+"INFERNO",
+"NIGHT-SLASH",
+"FOCUS-BLAST",
+"AERIAL-ACE"
+],
+"item": "LEFTOVERS",
+"nature": 0,
+"form": 0
+},
+"203": {
+"species": 606,
+"moves": [
+"PSYSHOCK",
+"THUNDERBOLT",
+"ENERGY-BALL",
+"TRICK-ROOM"
+],
+"item": "WHITE_HERB",
+"nature": 15,
+"form": 0
+},
+"204": {
+"species": 614,
+"moves": [
+"AVALANCHE",
+"DIVE",
+"SUPERPOWER",
+"SHEER-COLD"
+],
+"item": "LIFE_ORB",
+"nature": 3,
+"form": 0
+},
+"205": {
+"species": 508,
+"moves": [
+"GIGA-IMPACT",
+"CRUNCH",
+"WILD-CHARGE",
+"AERIAL-ACE"
+],
+"item": "RAZOR_CLAW",
+"nature": 3,
+"form": 0
+},
+"206": {
+"species": 542,
+"moves": [
+"LEAF-BLADE",
+"X-SCISSOR",
+"SLASH",
+"SWORDS-DANCE"
+],
+"item": "SCOPE_LENS",
+"nature": 13,
+"form": 0
+},
+"207": {
+"species": 561,
+"moves": [
+"AIR-SLASH",
+"SYNCHRONOISE",
+"ICE-BEAM",
+"ENERGY-BALL"
+],
+"item": "EXPERT_BELT",
+"nature": 15,
+"form": 0
+},
+"208": {
+"species": 626,
+"moves": [
+"HEAD-CHARGE",
+"MEGAHORN",
+"THRASH",
+"EARTHQUAKE"
+],
+"item": "LIFE_ORB",
+"nature": 3,
+"form": 0
+}
+},
+"download": {
+"1": {
+"species": 145,
+"moves": [
+"THUNDERBOLT",
+"HIDDEN-POWER",
+"HEAT-WAVE",
+"DISCHARGE"
+],
+"item": "CHOICE_SPECS",
+"ability": "PRESSURE",
+"gender": null,
+"form": 0
+},
+"2": {
+"species": 593,
+"moves": [
+"WATER-SPOUT",
+"SHADOW-BALL",
+"RECOVER",
+"TRICK-ROOM"
+],
+"item": "WATER_GEM",
+"ability": "CURSEDBODY",
+"gender": "M",
+"form": 0
+},
+"3": {
+"species": 445,
+"moves": [
+"DRAGON-CLAW",
+"OUTRAGE",
+"EARTHQUAKE",
+"ROCK-SLIDE"
+],
+"item": "CHOICE_SCARF",
+"ability": "SANDVEIL",
+"gender": "M",
+"form": 0
+},
+"4": {
+"species": 609,
+"moves": [
+"HEAT-WAVE",
+"SHADOW-BALL",
+"TRICK-ROOM",
+"WILL-O-WISP"
+],
+"item": "FOCUS_SASH",
+"ability": "FLASHFIRE",
+"gender": "F",
+"form": 0
+},
+"5": {
+"species": 460,
+"moves": [
+"WOOD-HAMMER",
+"BLIZZARD",
+"ICE-SHARD",
+"PROTECT"
+],
+"item": "LIFE_ORB",
+"ability": "SNOWWARNING",
+"gender": "M",
+"form": 0
+},
+"6": {
+"species": 237,
+"moves": [
+"FAKE-OUT",
+"CLOSE-COMBAT",
+"FEINT",
+"HELPING-HAND"
+],
+"item": "FIGHTING_GEM",
+"ability": "INTIMIDATE",
+"gender": "M",
+"form": 0
+},
+"7": {
+"species": 423,
+"moves": [
+"PROTECT",
+"ICE-BEAM",
+"EARTH-POWER",
+"RECOVER"
+],
+"item": "RINDO_BERRY",
+"ability": "STORMDRAIN",
+"gender": "M",
+"form": 0
+},
+"8": {
+"species": 248,
+"moves": [
+"PROTECT",
+"ROCK-SLIDE",
+"CRUNCH",
+"LOW-KICK"
+],
+"item": "CHOPLE_BERRY",
+"ability": "SANDSTREAM",
+"gender": "M",
+"form": 0
+},
+"9": {
+"species": 373,
+"moves": [
+"FIRE-BLAST",
+"DRAGON-TAIL",
+"HEAT-WAVE",
+"DRACO-METEOR"
+],
+"item": "CHOICE_SCARF",
+"ability": "INTIMIDATE",
+"gender": "M",
+"form": 0
+},
+"10": {
+"species": 376,
+"moves": [
+"ZEN-HEADBUTT",
+"METEOR-MASH",
+"PROTECT",
+"EARTHQUAKE"
+],
+"item": "LUM_BERRY",
+"ability": "CLEARBODY",
+"gender": null,
+"form": 0
+},
+"11": {
+"species": 642,
+"moves": [
+"THUNDERBOLT",
+"TAUNT",
+"THUNDER-WAVE",
+"SWAGGER"
+],
+"item": "SITRUS_BERRY",
+"ability": "PRANKSTER",
+"gender": "M",
+"form": 0
+},
+"12": {
+"species": 534,
+"moves": [
+"DRAIN-PUNCH",
+"MACH-PUNCH",
+"PROTECT",
+"ROCK-SLIDE"
+],
+"item": "PERSIM_BERRY",
+"ability": "GUTS",
+"gender": "M",
+"form": 0
+},
+"13": {
+"species": 488,
+"moves": [
+"PSYCHIC",
+"ICE-BEAM",
+"SWAGGER",
+"THUNDER-WAVE"
+],
+"item": "LEFTOVERS",
+"ability": "LEVITATE",
+"gender": "F",
+"form": 0
+},
+"14": {
+"species": 479,
+"moves": [
+"THUNDERBOLT",
+"HYDRO-PUMP",
+"THUNDER",
+"TRICK"
+],
+"item": "CHOICE_SPECS",
+"ability": "LEVITATE",
+"gender": null,
+"form": "wash"
+},
+"15": {
+"species": 376,
+"moves": [
+"METEOR-MASH",
+"BULLET-PUNCH",
+"EARTHQUAKE",
+"PROTECT"
+],
+"item": "LUM_BERRY",
+"ability": "CLEARBODY",
+"gender": null,
+"form": 0
+},
+"16": {
+"species": 534,
+"moves": [
+"DRAIN-PUNCH",
+"MACH-PUNCH",
+"ROCK-SLIDE",
+"DETECT"
+],
+"item": "PERSIM_BERRY",
+"ability": "GUTS",
+"gender": "M",
+"form": 0
+},
+"17": {
+"species": 635,
+"moves": [
+"DRACO-METEOR",
+"DARK-PULSE",
+"FLAMETHROWER",
+"PROTECT"
+],
+"item": "HABAN_BERRY",
+"ability": "LEVITATE",
+"gender": "F",
+"form": 0
+},
+"18": {
+"species": 642,
+"moves": [
+"THUNDERBOLT",
+"SWAGGER",
+"THUNDER-WAVE",
+"TAUNT"
+],
+"item": "SITRUS_BERRY",
+"ability": "PRANKSTER",
+"gender": "M",
+"form": 0
+},
+"19": {
+"species": 466,
+"moves": [
+"FIRE-PUNCH",
+"THUNDER-PUNCH",
+"LOW-KICK",
+"DISCHARGE"
+],
+"item": "SHUCA_BERRY",
+"ability": "MOTORDRIVE",
+"gender": "M",
+"form": 0
+},
+"20": {
+"species": 604,
+"moves": [
+"THUNDERBOLT",
+"CRUNCH",
+"ACID-SPRAY",
+"THUNDER-WAVE"
+],
+"item": "SITRUS_BERRY",
+"ability": "LEVITATE",
+"gender": "F",
+"form": 0
+},
+"21": {
+"species": 596,
+"moves": [
+"THUNDER",
+"BUG-BUZZ",
+"SUCKER-PUNCH",
+"DISCHARGE"
+],
+"item": "OCCA_BERRY",
+"ability": "COMPOUNDEYES",
+"gender": "M",
+"form": 0
+},
+"22": {
+"species": 523,
+"moves": [
+"DISCHARGE",
+"WILD-CHARGE",
+"FLAME-CHARGE",
+"OVERHEAT"
+],
+"item": "LUM_BERRY",
+"ability": "MOTORDRIVE",
+"gender": "F",
+"form": 0
+},
+"23": {
+"species": 289,
+"moves": [
+"GIGA-IMPACT",
+"HAMMER-ARM",
+"ROCK-SLIDE",
+"FACADE"
+],
+"item": "CHOPLE_BERRY",
+"ability": "TRUANT",
+"gender": "M",
+"form": 0
+},
+"24": {
+"species": 626,
+"moves": [
+"HEAD-CHARGE",
+"MEGAHORN",
+"REVERSAL",
+"PURSUIT"
+],
+"item": "LUM_BERRY",
+"ability": "SAPSIPPER",
+"gender": "M",
+"form": 0
+},
+"25": {
+"species": 586,
+"moves": [
+"HORN-LEECH",
+"DOUBLE-EDGE",
+"MEGAHORN",
+"JUMP-KICK"
+],
+"item": "OCCA_BERRY",
+"ability": "SAPSIPPER",
+"gender": "F",
+"form": 0
+},
+"26": {
+"species": 508,
+"moves": [
+"SNARL",
+"GIGA-IMPACT",
+"ICE-FANG",
+"ROAR"
+],
+"item": "SITRUS_BERRY",
+"ability": "INTIMIDATE",
+"gender": "F",
+"form": 0
+},
+"27": {
+"species": 208,
+"moves": [
+"STONE-EDGE",
+"BULLDOZE",
+"GYRO-BALL",
+"EXPLOSION"
+],
+"item": "PASSHO_BERRY",
+"ability": "STURDY",
+"gender": "M",
+"form": 0
+},
+"28": {
+"species": 601,
+"moves": [
+"SHIFT-GEAR",
+"WILD-CHARGE",
+"GIGA-IMPACT",
+"GEAR-GRIND"
+],
+"item": "SHUCA_BERRY",
+"ability": "PLUS",
+"gender": null,
+"form": 0
+},
+"29": {
+"species": 598,
+"moves": [
+"POWER-WHIP",
+"GYRO-BALL",
+"IRON-HEAD",
+"EXPLOSION"
+],
+"item": "OCCA_BERRY",
+"ability": "IRONBARBS",
+"gender": "M",
+"form": 0
+},
+"30": {
+"species": 530,
+"moves": [
+"DRILL-RUN",
+"X-SCISSOR",
+"ROCK-SLIDE",
+"SWORDS-DANCE"
+],
+"item": "CHOPLE_BERRY",
+"ability": "SANDRUSH",
+"gender": "M",
+"form": 0
+},
+"31": {
+"species": 121,
+"moves": [
+"HYDRO-PUMP",
+"PSYCHIC",
+"ICE-BEAM",
+"THUNDERBOLT"
+],
+"item": "RINDO_BERRY",
+"ability": "NATURALCURE",
+"gender": null,
+"form": 0
+},
+"32": {
+"species": 593,
+"moves": [
+"WATER-SPOUT",
+"SHADOW-BALL",
+"RECOVER",
+"WILL-O-WISP"
+],
+"item": "COLBUR_BERRY",
+"ability": "CURSEDBODY",
+"gender": "F",
+"form": 0
+},
+"33": {
+"species": 581,
+"moves": [
+"SCALD",
+"AIR-SLASH",
+"BRAVE-BIRD",
+"FEATHER-DANCE"
+],
+"item": "WACAN_BERRY",
+"ability": "KEENEYE",
+"gender": "F",
+"form": 0
+},
+"34": {
+"species": 565,
+"moves": [
+"SHELL-SMASH",
+"AQUA-JET",
+"ROCK-SLIDE",
+"WATERFALL"
+],
+"item": "CHOPLE_BERRY",
+"ability": "STURDY",
+"gender": "M",
+"form": 0
+},
+"35": {
+"species": 563,
+"moves": [
+"CURSE",
+"PROTECT",
+"WILL-O-WISP",
+"SHADOW-BALL"
+],
+"item": "LEFTOVERS",
+"ability": "MUMMY",
+"gender": "M",
+"form": 0
+},
+"36": {
+"species": 593,
+"moves": [
+"WATER-SPOUT",
+"OMINOUS-WIND",
+"RECOVER",
+"NIGHT-SHADE"
+],
+"item": "WATER_GEM",
+"ability": "CURSEDBODY",
+"gender": "M",
+"form": 0
+},
+"37": {
+"species": 94,
+"moves": [
+"SHADOW-BALL",
+"CONFUSE-RAY",
+"THUNDERBOLT",
+"SLUDGE-BOMB"
+],
+"item": "FOCUS_SASH",
+"ability": "LEVITATE",
+"gender": "M",
+"form": 0
+},
+"38": {
+"species": 505,
+"moves": [
+"HYPER-FANG",
+"LOW-KICK",
+"ZEN-HEADBUTT",
+"THUNDER-PUNCH"
+],
+"item": "FOCUS_BAND",
+"ability": "KEENEYE",
+"gender": "F",
+"form": 0
+},
+"39": {
+"species": 573,
+"moves": [
+"TAIL-SLAP",
+"BULLET-SEED",
+"ROCK-BLAST",
+"WAKE-UP-SLAP"
+],
+"item": "SILK_SCARF",
+"ability": "TECHNICIAN",
+"gender": "F",
+"form": 0
+},
+"40": {
+"species": 241,
+"moves": [
+"BODY-SLAM",
+"FIRE-PUNCH",
+"DEFENSE-CURL",
+"ROLLOUT"
+],
+"item": "SITRUS_BERRY",
+"ability": "SCRAPPY",
+"gender": "F",
+"form": 0
+},
+"41": {
+"species": 547,
+"moves": [
+"TAUNT",
+"TAILWIND",
+"GIGA-DRAIN",
+"SUBSTITUTE"
+],
+"item": "MENTAL_HERB",
+"ability": "PRANKSTER",
+"gender": "F",
+"form": 0
+},
+"42": {
+"species": 549,
+"moves": [
+"TEETER-DANCE",
+"QUIVER-DANCE",
+"PETAL-DANCE",
+"ATTRACT"
+],
+"item": "OCCA_BERRY",
+"ability": "OWNTEMPO",
+"gender": "F",
+"form": 0
+},
+"43": {
+"species": 45,
+"moves": [
+"SOLAR-BEAM",
+"TOXIC",
+"VENOSHOCK",
+"SYNTHESIS"
+],
+"item": "POWER_HERB",
+"ability": "CHLOROPHYLL",
+"gender": "F",
+"form": 0
+},
+"44": {
+"species": 612,
+"moves": [
+"OUTRAGE",
+"SUPERPOWER",
+"SWORDS-DANCE",
+"EARTHQUAKE"
+],
+"item": "HABAN_BERRY",
+"ability": "MOLDBREAKER",
+"gender": "M",
+"form": 0
+},
+"45": {
+"species": 635,
+"moves": [
+"DRAGON-PULSE",
+"DARK-PULSE",
+"FIRE-BLAST",
+"FOCUS-BLAST"
+],
+"item": "CHOPLE_BERRY",
+"ability": "LEVITATE",
+"gender": "M",
+"form": 0
+},
+"46": {
+"species": 149,
+"moves": [
+"DRAGON-DANCE",
+"OUTRAGE",
+"AERIAL-ACE",
+"FIRE-PUNCH"
+],
+"item": "YACHE_BERRY",
+"ability": "MULTISCALE",
+"gender": "F",
+"form": 0
+},
+"47": {
+"species": 144,
+"moves": [
+"REFLECT",
+"BLIZZARD",
+"ICE-SHARD",
+"ROOST"
+],
+"item": "OCCA_BERRY",
+"ability": "PRESSURE",
+"gender": null,
+"form": 0
+},
+"48": {
+"species": 145,
+"moves": [
+"LIGHT-SCREEN",
+"THUNDER",
+"DRILL-PECK",
+"ROOST"
+],
+"item": "YACHE_BERRY",
+"ability": "PRESSURE",
+"gender": null,
+"form": 0
+},
+"49": {
+"species": 146,
+"moves": [
+"LEER",
+"FIRE-BLAST",
+"AIR-SLASH",
+"ROOST"
+],
+"item": "CHARTI_BERRY",
+"ability": "PRESSURE",
+"gender": null,
+"form": 0
+},
+"50": {
+"species": 149,
+"moves": [
+"THUNDER-WAVE",
+"DRAGON-RUSH",
+"DRAGON-TAIL",
+"ROOST"
+],
+"item": "HABAN_BERRY",
+"ability": "INNERFOCUS",
+"gender": "M",
+"form": 0
+},
+"51": {
+"species": 243,
+"moves": [
+"THUNDERBOLT",
+"EXTRASENSORY",
+"CALM-MIND",
+"REFLECT"
+],
+"item": "SHUCA_BERRY",
+"ability": "PRESSURE",
+"gender": null,
+"form": 0
+},
+"52": {
+"species": 244,
+"moves": [
+"FLAMETHROWER",
+"EXTRASENSORY",
+"CALM-MIND",
+"SWAGGER"
+],
+"item": "PASSHO_BERRY",
+"ability": "PRESSURE",
+"gender": null,
+"form": 0
+},
+"53": {
+"species": 245,
+"moves": [
+"SCALD",
+"EXTRASENSORY",
+"CALM-MIND",
+"MIRROR-COAT"
+],
+"item": "RINDO_BERRY",
+"ability": "PRESSURE",
+"gender": null,
+"form": 0
+},
+"54": {
+"species": 248,
+"moves": [
+"CRUNCH",
+"STONE-EDGE",
+"GIGA-IMPACT",
+"SCREECH"
+],
+"item": "CHOPLE_BERRY",
+"ability": "SANDSTREAM",
+"gender": "F",
+"form": 0
+},
+"55": {
+"species": 150,
+"moves": [
+"PSYSTRIKE",
+"SHADOW-BALL",
+"AURA-SPHERE",
+"FLAMETHROWER"
+],
+"item": "PSYCHIC_GEM",
+"ability": "PRESSURE",
+"gender": null,
+"form": 0
+},
+"56": {
+"species": 65,
+"moves": [
+"PSYCHIC",
+"FOCUS-BLAST",
+"ENERGY-BALL",
+"LIGHT-SCREEN"
+],
+"item": "COLBUR_BERRY",
+"ability": "SYNCHRONIZE",
+"gender": "M",
+"form": 0
+},
+"57": {
+"species": 196,
+"moves": [
+"PSYCHIC",
+"SHADOW-BALL",
+"CALM-MIND",
+"YAWN"
+],
+"item": "KASIB_BERRY",
+"ability": "MAGICBOUNCE",
+"gender": "F",
+"form": 0
+},
+"58": {
+"species": 249,
+"moves": [
+"PSYSHOCK",
+"AEROBLAST",
+"CALM-MIND",
+"RECOVER"
+],
+"item": "LEFTOVERS",
+"ability": "PRESSURE",
+"gender": null,
+"form": 0
+},
+"59": {
+"species": 18,
+"moves": [
+"AIR-SLASH",
+"TAILWIND",
+"BRAVE-BIRD",
+"QUICK-ATTACK"
+],
+"item": "CHARTI_BERRY",
+"ability": "TANGLEDFEET",
+"gender": "M",
+"form": 0
+},
+"60": {
+"species": 164,
+"moves": [
+"HYPNOSIS",
+"AIR-SLASH",
+"REFLECT",
+"HEAT-WAVE"
+],
+"item": "YACHE_BERRY",
+"ability": "TINTEDLENS",
+"gender": "F",
+"form": 0
+},
+"61": {
+"species": 384,
+"moves": [
+"EXTREME-SPEED",
+"DRACO-METEOR",
+"AIR-SLASH",
+"FLAMETHROWER"
+],
+"item": "DRAGON_GEM",
+"ability": "AIRLOCK",
+"gender": null,
+"form": 0
+},
+"62": {
+"species": 334,
+"moves": [
+"COTTON-GUARD",
+"DRAGON-PULSE",
+"ICE-BEAM",
+"ROOST"
+],
+"item": "YACHE_BERRY",
+"ability": "CLOUDNINE",
+"gender": "F",
+"form": 0
+},
+"63": {
+"species": 357,
+"moves": [
+"LEAF-BLADE",
+"CURSE",
+"SYNTHESIS",
+"TOXIC"
+],
+"item": "SITRUS_BERRY",
+"ability": "HARVEST",
+"gender": "M",
+"form": 0
+},
+"64": {
+"species": 487,
+"moves": [
+"SHADOW-FORCE",
+"AURA-SPHERE",
+"SHADOW-SNEAK",
+"DRACO-METEOR"
+],
+"item": "GHOST_GEM",
+"ability": "LEVITATE",
+"gender": null,
+"form": "origin"
+},
+"65": {
+"species": 429,
+"moves": [
+"SHADOW-BALL",
+"THUNDERBOLT",
+"PAIN-SPLIT",
+"CONFUSE-RAY"
+],
+"item": "LUM_BERRY",
+"ability": "LEVITATE",
+"gender": "F",
+"form": 0
+},
+"66": {
+"species": 426,
+"moves": [
+"SHADOW-BALL",
+"MINIMIZE",
+"BATON-PASS",
+"PSYCHIC"
+],
+"item": "WACAN_BERRY",
+"ability": "AFTERMATH",
+"gender": "M",
+"form": 0
+},
+"67": {
+"species": 91,
+"moves": [
+"ICICLE-SPEAR",
+"ROCK-BLAST",
+"HIDDEN-POWER",
+"RAZOR-SHELL"
+],
+"item": "CHOICE_SCARF",
+"ability": "SKILLLINK",
+"gender": "M",
+"form": 0
+},
+"68": {
+"species": 642,
+"moves": [
+"THUNDER-WAVE",
+"THUNDERBOLT",
+"TAUNT",
+"HIDDEN-POWER"
+],
+"item": "FLYING_GEM",
+"ability": "PRANKSTER",
+"gender": "M",
+"form": 0
+},
+"69": {
+"species": 637,
+"moves": [
+"HEAT-WAVE",
+"QUIVER-DANCE",
+"BUG-BUZZ",
+"PROTECT"
+],
+"item": "LUM_BERRY",
+"ability": "FLAMEBODY",
+"gender": "F",
+"form": 0
+},
+"70": {
+"species": 645,
+"moves": [
+"ROCK-SLIDE",
+"EARTHQUAKE",
+"U-TURN",
+"PROTECT"
+],
+"item": "YACHE_BERRY",
+"ability": "SANDFORCE",
+"gender": "M",
+"form": 0
+},
+"71": {
+"species": 248,
+"moves": [
+"ROCK-SLIDE",
+"CRUNCH",
+"LOW-KICK",
+"PROTECT"
+],
+"item": "FOCUS_SASH",
+"ability": "SANDSTREAM",
+"gender": "F",
+"form": 0
+},
+"72": {
+"species": 237,
+"moves": [
+"CLOSE-COMBAT",
+"SUCKER-PUNCH",
+"FAKE-OUT",
+"WIDE-GUARD"
+],
+"item": "FIGHTING_GEM",
+"ability": "INTIMIDATE",
+"gender": "M",
+"form": 0
+},
+"73": {
+"species": 302,
+"moves": [
+"TRICK",
+"FAKE-OUT",
+"WILL-O-WISP",
+"RECOVER"
+],
+"item": "LAGGING_TAIL",
+"ability": "PRANKSTER",
+"gender": "M",
+"form": 0
+},
+"74": {
+"species": 248,
+"moves": [
+"PROTECT",
+"STONE-EDGE",
+"CRUNCH",
+"ICE-PUNCH"
+],
+"item": "CHOPLE_BERRY",
+"ability": "SANDSTREAM",
+"gender": "M",
+"form": 0
+},
+"75": {
+"species": 635,
+"moves": [
+"DARK-PULSE",
+"DRAGON-PULSE",
+"PROTECT",
+"FLAMETHROWER"
+],
+"item": "HABAN_BERRY",
+"ability": "LEVITATE",
+"gender": "F",
+"form": 0
+},
+"76": {
+"species": 376,
+"moves": [
+"BULLET-PUNCH",
+"METEOR-MASH",
+"PROTECT",
+"ZEN-HEADBUTT"
+],
+"item": "OCCA_BERRY",
+"ability": "CLEARBODY",
+"gender": null,
+"form": 0
+},
+"77": {
+"species": 237,
+"moves": [
+"DETECT",
+"FEINT",
+"CLOSE-COMBAT",
+"SUCKER-PUNCH"
+],
+"item": "FIGHTING_GEM",
+"ability": "INTIMIDATE",
+"gender": "M",
+"form": 0
+},
+"78": {
+"species": 479,
+"moves": [
+"THUNDERBOLT",
+"HYDRO-PUMP",
+"TRICK",
+"HIDDEN-POWER"
+],
+"item": "CHOICE_SPECS",
+"ability": "LEVITATE",
+"gender": null,
+"form": "wash"
+},
+"79": {
+"species": 445,
+"moves": [
+"ROCK-SLIDE",
+"EARTHQUAKE",
+"DRAGON-CLAW",
+"PROTECT"
+],
+"item": "YACHE_BERRY",
+"ability": "SANDVEIL",
+"gender": "M",
+"form": 0
+},
+"80": {
+"species": 248,
+"moves": [
+"ROCK-SLIDE",
+"CRUNCH",
+"LOW-KICK",
+"PROTECT"
+],
+"item": "CHOPLE_BERRY",
+"ability": "SANDSTREAM",
+"gender": "F",
+"form": 0
+},
+"81": {
+"species": 212,
+"moves": [
+"BULLET-PUNCH",
+"BUG-BITE",
+"SWORDS-DANCE",
+"PROTECT"
+],
+"item": "STEEL_GEM",
+"ability": "TECHNICIAN",
+"gender": "M",
+"form": 0
+},
+"82": {
+"species": 642,
+"moves": [
+"HIDDEN-POWER",
+"THUNDERBOLT",
+"THUNDER-WAVE",
+"TAUNT"
+],
+"item": "SITRUS_BERRY",
+"ability": "PRANKSTER",
+"gender": "M",
+"form": 0
+},
+"83": {
+"species": 237,
+"moves": [
+"FAKE-OUT",
+"CLOSE-COMBAT",
+"SUCKER-PUNCH",
+"WIDE-GUARD"
+],
+"item": "FIGHTING_GEM",
+"ability": "INTIMIDATE",
+"gender": "M",
+"form": 0
+},
+"84": {
+"species": 488,
+"moves": [
+"HIDDEN-POWER",
+"ICY-WIND",
+"PSYSHOCK",
+"TRICK"
+],
+"item": "CHOICE_SPECS",
+"ability": "LEVITATE",
+"gender": "F",
+"form": 0
+},
+"85": {
+"species": 376,
+"moves": [
+"METEOR-MASH",
+"ZEN-HEADBUTT",
+"EARTHQUAKE",
+"PROTECT"
+],
+"item": "SHUCA_BERRY",
+"ability": "CLEARBODY",
+"gender": null,
+"form": 0
+},
+"86": {
+"species": 248,
+"moves": [
+"ROCK-SLIDE",
+"CRUNCH",
+"TAUNT",
+"PROTECT"
+],
+"item": "DARK_GEM",
+"ability": "SANDSTREAM",
+"gender": "M",
+"form": 0
+},
+"87": {
+"species": 237,
+"moves": [
+"CLOSE-COMBAT",
+"SUCKER-PUNCH",
+"FAKE-OUT",
+"WIDE-GUARD"
+],
+"item": "FIGHTING_GEM",
+"ability": "INTIMIDATE",
+"gender": "M",
+"form": 0
+},
+"88": {
+"species": 488,
+"moves": [
+"ICE-BEAM",
+"THUNDER-WAVE",
+"SWAGGER",
+"SAFEGUARD"
+],
+"item": "SITRUS_BERRY",
+"ability": "LEVITATE",
+"gender": "F",
+"form": 0
+},
+"89": {
+"species": 145,
+"moves": [
+"THUNDERBOLT",
+"HEAT-WAVE",
+"TAILWIND",
+"DETECT"
+],
+"item": "LEFTOVERS",
+"ability": "PRESSURE",
+"gender": null,
+"form": 0
+},
+"90": {
+"species": 423,
+"moves": [
+"EARTH-POWER",
+"ICE-BEAM",
+"RECOVER",
+"PROTECT"
+],
+"item": "RINDO_BERRY",
+"ability": "STORMDRAIN",
+"gender": "F",
+"form": 0
+},
+"91": {
+"species": 445,
+"moves": [
+"DRAGON-CLAW",
+"SWORDS-DANCE",
+"PROTECT",
+"EARTHQUAKE"
+],
+"item": "HABAN_BERRY",
+"ability": "SANDVEIL",
+"gender": "F",
+"form": 0
+},
+"92": {
+"species": 272,
+"moves": [
+"SCALD",
+"GIGA-DRAIN",
+"ICE-BEAM",
+"SUNNY-DAY"
+],
+"item": "SITRUS_BERRY",
+"ability": "SWIFTSWIM",
+"gender": "M",
+"form": 0
+},
+"93": {
+"species": 488,
+"moves": [
+"TRICK-ROOM",
+"ICE-BEAM",
+"PSYSHOCK",
+"HELPING-HAND"
+],
+"item": "EXPERT_BELT",
+"ability": "LEVITATE",
+"gender": "F",
+"form": 0
+},
+"94": {
+"species": 635,
+"moves": [
+"FLAMETHROWER",
+"DRAGON-PULSE",
+"DARK-PULSE",
+"PROTECT"
+],
+"item": "DARK_GEM",
+"ability": "LEVITATE",
+"gender": "F",
+"form": 0
+},
+"95": {
+"species": 479,
+"moves": [
+"PROTECT",
+"THUNDERBOLT",
+"HIDDEN-POWER",
+"OVERHEAT"
+],
+"item": "FIRE_GEM",
+"ability": "LEVITATE",
+"gender": null,
+"form": "heat"
+},
+"96": {
+"species": 376,
+"moves": [
+"METEOR-MASH",
+"ZEN-HEADBUTT",
+"PROTECT",
+"BULLET-PUNCH"
+],
+"item": "OCCA_BERRY",
+"ability": "CLEARBODY",
+"gender": null,
+"form": 0
+},
+"97": {
+"species": 642,
+"moves": [
+"THUNDERBOLT",
+"HIDDEN-POWER",
+"THUNDER-WAVE",
+"SWAGGER"
+],
+"item": "SITRUS_BERRY",
+"ability": "PRANKSTER",
+"gender": "M",
+"form": 0
+},
+"98": {
+"species": 248,
+"moves": [
+"CRUNCH",
+"LOW-KICK",
+"ROCK-SLIDE",
+"PROTECT"
+],
+"item": "FOCUS_SASH",
+"ability": "SANDSTREAM",
+"gender": "F",
+"form": 0
+},
+"99": {
+"species": 376,
+"moves": [
+"METEOR-MASH",
+"ZEN-HEADBUTT",
+"EARTHQUAKE",
+"PROTECT"
+],
+"item": "LUM_BERRY",
+"ability": "CLEARBODY",
+"gender": null,
+"form": 0
+},
+"100": {
+"species": 237,
+"moves": [
+"FAKE-OUT",
+"SUCKER-PUNCH",
+"WIDE-GUARD",
+"CLOSE-COMBAT"
+],
+"item": "FIGHTING_GEM",
+"ability": "INTIMIDATE",
+"gender": "M",
+"form": 0
+},
+"101": {
+"species": 381,
+"moves": [
+"DRACO-METEOR",
+"PROTECT",
+"PSYSHOCK",
+"HIDDEN-POWER"
+],
+"item": "DRAGON_GEM",
+"ability": "LEVITATE",
+"gender": "M",
+"form": 0
+},
+"102": {
+"species": 260,
+"moves": [
+"ICE-PUNCH",
+"WATERFALL",
+"PROTECT",
+"EARTHQUAKE"
+],
+"item": "PERSIM_BERRY",
+"ability": "TORRENT",
+"gender": "M",
+"form": 0
+},
+"103": {
+"species": 485,
+"moves": [
+"HEAT-WAVE",
+"EARTH-POWER",
+"HIDDEN-POWER",
+"PROTECT"
+],
+"item": "SHUCA_BERRY",
+"ability": "FLASHFIRE",
+"gender": "M",
+"form": 0
+},
+"104": {
+"species": 488,
+"moves": [
+"TRICK-ROOM",
+"ICE-BEAM",
+"PSYSHOCK",
+"THUNDER-WAVE"
+],
+"item": "SITRUS_BERRY",
+"ability": "LEVITATE",
+"gender": "F",
+"form": 0
+},
+"105": {
+"species": 591,
+"moves": [
+"PROTECT",
+"RAGE-POWDER",
+"SPORE",
+"GIGA-DRAIN"
+],
+"item": "YACHE_BERRY",
+"ability": "EFFECTSPORE",
+"gender": "M",
+"form": 0
+},
+"106": {
+"species": 376,
+"moves": [
+"METEOR-MASH",
+"ZEN-HEADBUTT",
+"PROTECT",
+"BULLET-PUNCH"
+],
+"item": "STEEL_GEM",
+"ability": "CLEARBODY",
+"gender": null,
+"form": 0
+},
+"107": {
+"species": 130,
+"moves": [
+"THUNDER-WAVE",
+"ICE-FANG",
+"PROTECT",
+"WATERFALL"
+],
+"item": "CHARTI_BERRY",
+"ability": "INTIMIDATE",
+"gender": "F",
+"form": 0
+},
+"108": {
+"species": 423,
+"moves": [
+"ICE-BEAM",
+"RECOVER",
+"EARTH-POWER",
+"STOCKPILE"
+],
+"item": "RINDO_BERRY",
+"ability": "STORMDRAIN",
+"gender": "M",
+"form": 0
+},
+"109": {
+"species": 248,
+"moves": [
+"ROCK-SLIDE",
+"CRUNCH",
+"THUNDER-WAVE",
+"PROTECT"
+],
+"item": "PASSHO_BERRY",
+"ability": "SANDSTREAM",
+"gender": "F",
+"form": 0
+},
+"110": {
+"species": 530,
+"moves": [
+"EARTHQUAKE",
+"ROCK-SLIDE",
+"SUBSTITUTE",
+"PROTECT"
+],
+"item": "LEFTOVERS",
+"ability": "SANDRUSH",
+"gender": "M",
+"form": 0
+},
+"111": {
+"species": 642,
+"moves": [
+"THUNDERBOLT",
+"GRASS-KNOT",
+"TAUNT",
+"THUNDER-WAVE"
+],
+"item": "ELECTRIC_GEM",
+"ability": "PRANKSTER",
+"gender": "M",
+"form": 0
+},
+"112": {
+"species": 637,
+"moves": [
+"BUG-BUZZ",
+"OVERHEAT",
+"HIDDEN-POWER",
+"PROTECT"
+],
+"item": "FIRE_GEM",
+"ability": "FLAMEBODY",
+"gender": "F",
+"form": 0
+},
+"113": {
+"species": 381,
+"moves": [
+"DRACO-METEOR",
+"PROTECT",
+"PSYSHOCK",
+"CALM-MIND"
+],
+"item": "DRAGON_GEM",
+"ability": "LEVITATE",
+"gender": "M",
+"form": 0
+},
+"114": {
+"species": 237,
+"moves": [
+"FAKE-OUT",
+"HELPING-HAND",
+"CLOSE-COMBAT",
+"FEINT"
+],
+"item": "FIGHTING_GEM",
+"ability": "INTIMIDATE",
+"gender": "M",
+"form": 0
+},
+"115": {
+"species": 248,
+"moves": [
+"ROCK-SLIDE",
+"LOW-KICK",
+"FIRE-PUNCH",
+"PROTECT"
+],
+"item": "CHOPLE_BERRY",
+"ability": "SANDSTREAM",
+"gender": "F",
+"form": 0
+},
+"116": {
+"species": 445,
+"moves": [
+"DRAGON-CLAW",
+"EARTHQUAKE",
+"SUBSTITUTE",
+"PROTECT"
+],
+"item": "HABAN_BERRY",
+"ability": "SANDVEIL",
+"gender": "F",
+"form": 0
+},
+"117": {
+"species": 488,
+"moves": [
+"ICE-BEAM",
+"PSYSHOCK",
+"SWAGGER",
+"TRICK-ROOM"
+],
+"item": "SITRUS_BERRY",
+"ability": "LEVITATE",
+"gender": "F",
+"form": 0
+},
+"118": {
+"species": 635,
+"moves": [
+"DRACO-METEOR",
+"DARK-PULSE",
+"FLAMETHROWER",
+"PROTECT"
+],
+"item": "DRAGON_GEM",
+"ability": "LEVITATE",
+"gender": "F",
+"form": 0
+},
+"119": {
+"species": 479,
+"moves": [
+"THUNDERBOLT",
+"HYDRO-PUMP",
+"HIDDEN-POWER",
+"THUNDER"
+],
+"item": "CHOICE_SPECS",
+"ability": "LEVITATE",
+"gender": null,
+"form": "wash"
+},
+"120": {
+"species": 376,
+"moves": [
+"METEOR-MASH",
+"EARTHQUAKE",
+"ZEN-HEADBUTT",
+"PROTECT"
+],
+"item": "LUM_BERRY",
+"ability": "CLEARBODY",
+"gender": null,
+"form": 0
+},
+"121": {
+"species": 237,
+"moves": [
+"CLOSE-COMBAT",
+"FAKE-OUT",
+"STONE-EDGE",
+"REST"
+],
+"item": "CHESTO_BERRY",
+"ability": "INTIMIDATE",
+"gender": "M",
+"form": 0
+},
+"122": {
+"species": 488,
+"moves": [
+"ICY-WIND",
+"PSYSHOCK",
+"SKILL-SWAP",
+"SUNNY-DAY"
+],
+"item": "LEFTOVERS",
+"ability": "LEVITATE",
+"gender": "F",
+"form": 0
+},
+"123": {
+"species": 642,
+"moves": [
+"THUNDERBOLT",
+"TAUNT",
+"HIDDEN-POWER",
+"THUNDER-WAVE"
+],
+"item": "ELECTRIC_GEM",
+"ability": "PRANKSTER",
+"gender": "M",
+"form": 0
+},
+"124": {
+"species": 639,
+"moves": [
+"ROCK-SLIDE",
+"CLOSE-COMBAT",
+"QUICK-ATTACK",
+"X-SCISSOR"
+],
+"item": "CHOICE_BAND",
+"ability": "JUSTIFIED",
+"gender": null,
+"form": 0
+},
+"125": {
+"species": 485,
+"moves": [
+"HEAT-WAVE",
+"PROTECT",
+"SUBSTITUTE",
+"EARTH-POWER"
+],
+"item": "CHOPLE_BERRY",
+"ability": "FLASHFIRE",
+"gender": "F",
+"form": 0
+},
+"126": {
+"species": 103,
+"moves": [
+"LEAF-STORM",
+"PSYSHOCK",
+"POWER-SWAP",
+"PROTECT"
+],
+"item": "SITRUS_BERRY",
+"ability": "HARVEST",
+"gender": "F",
+"form": 0
+},
+"127": {
+"species": 642,
+"moves": [
+"HIDDEN-POWER",
+"THUNDERBOLT",
+"SUBSTITUTE",
+"THUNDER-WAVE"
+],
+"item": "FLYING_GEM",
+"ability": "PRANKSTER",
+"gender": "M",
+"form": 0
+},
+"128": {
+"species": 237,
+"moves": [
+"CLOSE-COMBAT",
+"FAKE-OUT",
+"STONE-EDGE",
+"DETECT"
+],
+"item": "FIGHTING_GEM",
+"ability": "INTIMIDATE",
+"gender": "M",
+"form": 0
+},
+"129": {
+"species": 381,
+"moves": [
+"ENERGY-BALL",
+"PSYSHOCK",
+"PROTECT",
+"DRACO-METEOR"
+],
+"item": "DRAGON_GEM",
+"ability": "LEVITATE",
+"gender": "M",
+"form": 0
+},
+"130": {
+"species": 488,
+"moves": [
+"PSYSHOCK",
+"ICE-BEAM",
+"HIDDEN-POWER",
+"HELPING-HAND"
+],
+"item": "FIRE_GEM",
+"ability": "LEVITATE",
+"gender": "F",
+"form": 0
+},
+"131": {
+"species": 376,
+"moves": [
+"METEOR-MASH",
+"EARTHQUAKE",
+"ICE-PUNCH",
+"BULLET-PUNCH"
+],
+"item": "CHOICE_BAND",
+"ability": "CLEARBODY",
+"gender": null,
+"form": 0
+},
+"132": {
+"species": 248,
+"moves": [
+"PROTECT",
+"AVALANCHE",
+"ROCK-SLIDE",
+"LOW-KICK"
+],
+"item": "FOCUS_SASH",
+"ability": "SANDSTREAM",
+"gender": "F",
+"form": 0
+},
+"133": {
+"species": 530,
+"moves": [
+"PROTECT",
+"ROCK-SLIDE",
+"X-SCISSOR",
+"EARTHQUAKE"
+],
+"item": "LIFE_ORB",
+"ability": "SANDRUSH",
+"gender": "M",
+"form": 0
+},
+"134": {
+"species": 248,
+"moves": [
+"ROCK-SLIDE",
+"CRUNCH",
+"PROTECT",
+"SUPERPOWER"
+],
+"item": "CHOPLE_BERRY",
+"ability": "SANDSTREAM",
+"gender": "M",
+"form": 0
+},
+"135": {
+"species": 423,
+"moves": [
+"EARTH-POWER",
+"RECOVER",
+"MUDDY-WATER",
+"ICE-BEAM"
+],
+"item": "RINDO_BERRY",
+"ability": "STORMDRAIN",
+"gender": "M",
+"form": "east"
+},
+"136": {
+"species": 373,
+"moves": [
+"PROTECT",
+"SUBSTITUTE",
+"FIRE-BLAST",
+"DRACO-METEOR"
+],
+"item": "DRAGON_GEM",
+"ability": "INTIMIDATE",
+"gender": "F",
+"form": 0
+},
+"137": {
+"species": 479,
+"moves": [
+"OVERHEAT",
+"HIDDEN-POWER",
+"THUNDERBOLT",
+"PROTECT"
+],
+"item": "FIRE_GEM",
+"ability": "LEVITATE",
+"gender": null,
+"form": "heat"
+},
+"138": {
+"species": 488,
+"moves": [
+"ICY-WIND",
+"PSYCHIC",
+"HIDDEN-POWER",
+"LIGHT-SCREEN"
+],
+"item": "SITRUS_BERRY",
+"ability": "LEVITATE",
+"gender": "F",
+"form": 0
+},
+"139": {
+"species": 497,
+"moves": [
+"DRAGON-TAIL",
+"ENERGY-BALL",
+"WRAP",
+"FRENZY-PLANT"
+],
+"item": "OCCA_BERRY",
+"ability": "OVERGROW",
+"gender": "M",
+"form": 0
+},
+"140": {
+"species": 593,
+"moves": [
+"HEX",
+"SCALD",
+"WILL-O-WISP",
+"RECOVER"
+],
+"item": "SITRUS_BERRY",
+"ability": "CURSEDBODY",
+"gender": "M",
+"form": 0
+},
+"141": {
+"species": 534,
+"moves": [
+"BULK-UP",
+"STRENGTH",
+"ROCK-TOMB",
+"STONE-EDGE"
+],
+"item": "LUM_BERRY",
+"ability": "GUTS",
+"gender": "M",
+"form": 0
+},
+"142": {
+"species": 539,
+"moves": [
+"BULK-UP",
+"CLOSE-COMBAT",
+"KARATE-CHOP",
+"LOW-SWEEP"
+],
+"item": "FIGHTING_GEM",
+"ability": "STURDY",
+"gender": "M",
+"form": 0
+},
+"143": {
+"species": 523,
+"moves": [
+"THUNDERBOLT",
+"GIGA-IMPACT",
+"STOMP",
+"FLAME-CHARGE"
+],
+"item": "SHUCA_BERRY",
+"ability": "LIGHTNINGROD",
+"gender": "M",
+"form": 0
+},
+"144": {
+"species": 510,
+"moves": [
+"SHADOW-CLAW",
+"SHADOW-BALL",
+"HYPER-BEAM",
+"DOUBLE-TEAM"
+],
+"item": "SITRUS_BERRY",
+"ability": "UNBURDEN",
+"gender": "M",
+"form": 0
+},
+"145": {
+"species": 503,
+"moves": [
+"HYDRO-CANNON",
+"RAZOR-SHELL",
+"AQUA-JET",
+"MEGAHORN"
+],
+"item": "WACAN_BERRY",
+"ability": "TORRENT",
+"gender": "F",
+"form": 0
+},
+"146": {
+"species": 635,
+"moves": [
+"DRAGON-PULSE",
+"DRAGON-RUSH",
+"TRI-ATTACK",
+"DOUBLE-HIT"
+],
+"item": "SITRUS_BERRY",
+"ability": "LEVITATE",
+"gender": "M",
+"form": 0
+},
+"147": {
+"species": 448,
+"moves": [
+"CIRCLE-THROW",
+"FORCE-PALM",
+"AURA-SPHERE",
+"COPYCAT"
+],
+"item": "LUM_BERRY",
+"ability": "INNERFOCUS",
+"gender": "M",
+"form": 0
+},
+"148": {
+"species": 133,
+"moves": [
+"DIG",
+"IRON-TAIL",
+"TRUMP-CARD",
+"RETURN"
+],
+"item": "EVIOLITE",
+"ability": "ADAPTABILITY",
+"gender": "F",
+"form": 0
+},
+"149": {
+"species": 197,
+"moves": [
+"PAYBACK",
+"CONFUSE-RAY",
+"CURSE",
+"MOONLIGHT"
+],
+"item": "LEFTOVERS",
+"ability": "SYNCHRONIZE",
+"gender": "M",
+"form": 0
+},
+"150": {
+"species": 196,
+"moves": [
+"PSYCHIC",
+"SHADOW-BALL",
+"CALM-MIND",
+"MORNING-SUN"
+],
+"item": "LUM_BERRY",
+"ability": "SYNCHRONIZE",
+"gender": "M",
 "form": 0
 }
 }

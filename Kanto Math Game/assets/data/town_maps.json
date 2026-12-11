@@ -752707,7 +752707,17 @@
       ]
      }
     ],
-    "title": "PWT Hall"
+    "title": "PWT Hall",
+    "sign_events": {
+     "13,6": {
+      "text": "Download terminal",
+      "action": "EVENT",
+      "event": {
+       "world": "pwt",
+       "desk": "download"
+      }
+     }
+    }
    },
    "stadium": {
     "theme": "room",
