@@ -910,3 +910,38 @@ _rows_set(_r15, [(x, y) for x, y in SEA_ROCKS if _r15["art"][y][x] == "c"], "o")
 for _x, _y in SEA_ROCKS:
     _bar(_r15, [(_x, _y)], ["al_ride_sharpedo"], ["(A rock juts out of the sea.)", "(Sharpedo Jet could smash it!)"],
          look="prop:sm_r15_rock_%d_%d" % (_x, _y))
+
+
+# ---------------------------------------------------------------- Alola's own Gen 5 sheets (12-10, Jordan: RegentOfRaios's)
+# dev/builders/import_kanto_regent_sheets.py -> g5_alola_<who>.png. The named people (Acerola, Mina, Ilima, Kahili, Wicke,
+# Lusamine) are swapped in src/core/sprite_paths.SWAP; the classes are here (the map people) and in dungeon_sprites.json
+# trainers_ALOLA (the route trainers). A Swimmer out at sea keeps Black 2's head in the water.
+G5_ALOLA = [   # (name starts, sheet now or None for any) -> Alola's sheet
+    ("Veteran", "b2_c32.png", "g5_alola_veteran_m.png"), ("Veteran", "b2_c33.png", "g5_alola_veteran_f.png"),
+    ("Veteran", "kx_veteran_m.png", "g5_alola_veteran_m.png"), ("Veteran", "kx_veteran_f.png", "g5_alola_veteran_f.png"),
+    ("Rising Star", "b2_c30.png", "g5_alola_rising_star_m.png"), ("Rising Star", "b2_c31.png", "g5_alola_rising_star_f.png"),
+    ("Rising Star", "kx_rising_star_m.png", "g5_alola_rising_star_m.png"),
+    ("Rising Star", "kx_rising_star_f.png", "g5_alola_rising_star_f.png"),
+    ("Swimmer", "kx_swimmer_f.png", "g5_alola_swimmer_f.png"),
+    ("Sightseer", "b2_c49.png", "g5_alola_sightseer_f.png"), ("Sightseer", "kx_backpacker.png", "g5_alola_sightseer_f.png"),
+    ("Punk Girl", None, "g5_alola_punk_girl.png"), ("Punk Guy", None, "g5_alola_punk_guy.png"),
+    ("", "b2_c64.png", "g5_alola_hiker.png"), ("", "b2_c11.png", "g5_alola_youngster.png"),   # (diegowt's, 12-10: anyone in
+    ("", "b2_c72.png", "g5_alola_police_officer.png"),                                     #  that Black 2 class sheet)
+]
+_g5n = 0
+for _k, _m in MAPS.items():
+    _places = [_m] + list((_m.get("rooms") or {}).values())
+    for _sm in _m.get("story_maps") or []:
+        if isinstance(_sm.get("map"), dict):
+            _places += [_sm["map"]] + list((_sm["map"].get("rooms") or {}).values())
+    for _pl in _places:
+        for _p in _pl.get("people", []):
+            for _o in (_p if isinstance(_p, list) else [_p]):
+                if isinstance(_o, dict) and str(_o.get("_look", "")).startswith("sheet:"):
+                    _t = str(_o.get("text", "")) or str((_o.get("battle") or {}).get("name", ""))
+                    for _start, _was, _now in G5_ALOLA:
+                        if _t.startswith(_start) and (_was is None or _o["_look"][6:] == _was):
+                            _o["_look"] = "sheet:" + _now
+                            _g5n += 1
+                            break
+print("  (classes on Alola's own Gen 5 sheets: %d)" % _g5n)

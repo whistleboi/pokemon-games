@@ -2486559,7 +2486559,7 @@
     {
      "text": "Youngster Kevin",
      "action": "EVENT",
-     "_look": "sheet:b2_c11.png",
+     "_look": "sheet:g5_alola_youngster.png",
      "condition": [
       "received_starter_alola",
       "not:sm_tr_kevin"
@@ -2486598,7 +2486598,7 @@
        "Kevin: Inkay's Topsy-Turvy... I'll get it working next time!"
       ]
      },
-     "_look": "sheet:b2_c11.png",
+     "_look": "sheet:g5_alola_youngster.png",
      "condition": [
       "received_starter_alola",
       "sm_tr_kevin"
@@ -2486698,7 +2486698,7 @@
        "Natasha: The sea here is so warm. I could swim all day!"
       ]
      },
-     "_look": "sheet:kx_swimmer_f.png",
+     "_look": "sheet:g5_alola_swimmer_f.png",
      "condition": [
       "received_starter_alola",
       "sm_tr_natasha"
@@ -2487368,7 +2487368,7 @@
       {
        "text": "Rising Star Joseph",
        "action": "EVENT",
-       "_look": "sheet:b2_c30.png",
+       "_look": "sheet:g5_alola_rising_star_m.png",
        "condition": [
         "sm_rotom_dex",
         "not:al_school_joseph",
@@ -2487385,7 +2487385,7 @@
       {
        "text": "Rising Star Joseph",
        "action": "EVENT",
-       "_look": "sheet:b2_c30.png",
+       "_look": "sheet:g5_alola_rising_star_m.png",
        "condition": [
         "sm_rotom_dex",
         "not:al_school_joseph",
@@ -2487428,7 +2487428,7 @@
       {
        "text": "Rising Star Joseph",
        "action": "EVENT",
-       "_look": "sheet:b2_c30.png",
+       "_look": "sheet:g5_alola_rising_star_m.png",
        "condition": [
         "al_school_joseph",
         "not:al_school_tm"
@@ -2487453,7 +2487453,7 @@
          "Joseph: Emily's on the second floor. Good luck!"
         ]
        },
-       "_look": "sheet:b2_c30.png",
+       "_look": "sheet:g5_alola_rising_star_m.png",
        "condition": [
         "al_school_tm"
        ]
@@ -2487573,7 +2487573,7 @@
       {
        "text": "Youngster Joey",
        "action": "EVENT",
-       "_look": "sheet:b2_c11.png",
+       "_look": "sheet:g5_alola_youngster.png",
        "condition": [
         "sm_rotom_dex",
         "not:al_school_joey"
@@ -2487618,7 +2487618,7 @@
          "Joey: Alolan Grimer have crystals in their mouths, from the toxins they eat."
         ]
        },
-       "_look": "sheet:b2_c11.png",
+       "_look": "sheet:g5_alola_youngster.png",
        "condition": [
         "al_school_joey"
        ]
@@ -2496094,7 +2496094,7 @@
       "Hiker: I love tunnels AND resorts! Diglett's Tunnel is that way; the Hano Grand Resort is straight down this road."
      ]
     },
-    "_look": "sheet:b2_c64.png",
+    "_look": "sheet:g5_alola_hiker.png",
     "_file_person": [
      "HEAHEA_CITY",
      16
@@ -2499485,7 +2499485,7 @@
       "Hiker: Up this path is a Pokemon Center, and past it the trial site, Brooklet Hill!"
      ]
     },
-    "_look": "sheet:b2_c64.png",
+    "_look": "sheet:g5_alola_hiker.png",
     "_file_person": [
      "ALOLA_ROUTE_5",
      12
@@ -2501040,7 +2501040,7 @@
     {
      "text": "Youngster Kenway",
      "action": "EVENT",
-     "_look": "sheet:b2_c11.png",
+     "_look": "sheet:g5_alola_youngster.png",
      "condition": [
       "al_altar_rite",
       "not:al_ra_kenway"
@@ -2501088,7 +2501088,7 @@
        "Kenway: Lycanroc and I will catch up with you someday."
       ]
      },
-     "_look": "sheet:b2_c11.png",
+     "_look": "sheet:g5_alola_youngster.png",
      "condition": [
       "al_altar_rite",
       "al_ra_kenway"
@@ -2501751,7 +2501751,7 @@
         "Hiker: I travel cheap. A supermarket like this is a jackpot!"
        ]
       },
-      "_look": "sheet:b2_c64.png",
+      "_look": "sheet:g5_alola_hiker.png",
       "_file_person": [
        "ROYAL_MEGAMART",
        13
@@ -2501780,7 +2501780,7 @@
          "Veteran: Hmph. Come back when you're Alola's Champion, and maybe I'll have something to say."
         ]
        },
-       "_look": "sheet:b2_c32.png",
+       "_look": "sheet:g5_alola_veteran_m.png",
        "condition": [
         "not:beat_alola_champion"
        ]
@@ -2501788,7 +2501788,7 @@
       {
        "text": "Kagetora",
        "action": "EVENT",
-       "_look": "sheet:b2_c32.png",
+       "_look": "sheet:g5_alola_veteran_m.png",
        "condition": [
         "beat_alola_champion",
         "not:al_eevee_met"
@@ -2501805,7 +2501805,7 @@
       {
        "text": "Kagetora",
        "action": "EVENT",
-       "_look": "sheet:b2_c32.png",
+       "_look": "sheet:g5_alola_veteran_m.png",
        "condition": [
         "al_eevee_met",
         "not:al_eevee_kagetora",
@@ -2501862,7 +2501862,7 @@
          "Kagetora: Some Eevee Users are still out there - the Trainers' School, the Tide Song Hotel, Malie's Community Center, the power plant, the cemetery, Iki Town, Hano Beach, Seafolk's Steelix boat."
         ]
        },
-       "_look": "sheet:b2_c32.png",
+       "_look": "sheet:g5_alola_veteran_m.png",
        "condition": [
         "al_eevee_met",
         "not:al_eevee_kagetora"
@@ -2501876,7 +2501876,7 @@
          "Kagetora: Eevee and I can rest easy now. Thank you, Champion."
         ]
        },
-       "_look": "sheet:b2_c32.png",
+       "_look": "sheet:g5_alola_veteran_m.png",
        "condition": [
         "al_eevee_kagetora"
        ]
@@ -2502772,7 +2502772,7 @@
        "Tiare: Alomomola heals its friends in the water. Lovely, right?"
       ]
      },
-     "_look": "sheet:kx_swimmer_f.png",
+     "_look": "sheet:g5_alola_swimmer_f.png",
      "condition": [
       "al_r7_tiare"
      ]
@@ -2502820,7 +2502820,7 @@
        "Vanessa: Shellder's shell is harder than it looks!"
       ]
      },
-     "_look": "sheet:kx_swimmer_f.png",
+     "_look": "sheet:g5_alola_swimmer_f.png",
      "condition": [
       "al_r7_vanessa"
      ]
@@ -2504255,7 +2504255,7 @@
       {
        "text": "Police Officer",
        "action": "EVENT",
-       "_look": "sheet:b2_c72.png",
+       "_look": "sheet:g5_alola_police_officer.png",
        "condition": [
         "not:al_ditto_1"
        ],
@@ -2504278,7 +2504278,7 @@
       {
        "text": "Police Officer",
        "action": "EVENT",
-       "_look": "sheet:b2_c72.png",
+       "_look": "sheet:g5_alola_police_officer.png",
        "condition": [
         "al_ditto_1",
         "not:al_ditto_1_paid"
@@ -2504298,7 +2504298,7 @@
       {
        "text": "Police Officer",
        "action": "EVENT",
-       "_look": "sheet:b2_c72.png",
+       "_look": "sheet:g5_alola_police_officer.png",
        "condition": [
         "al_ditto_2",
         "not:al_ditto_2_paid"
@@ -2504318,7 +2504318,7 @@
       {
        "text": "Police Officer",
        "action": "EVENT",
-       "_look": "sheet:b2_c72.png",
+       "_look": "sheet:g5_alola_police_officer.png",
        "condition": [
         "al_ditto_3",
         "not:al_ditto_3_paid"
@@ -2504338,7 +2504338,7 @@
       {
        "text": "Police Officer",
        "action": "EVENT",
-       "_look": "sheet:b2_c72.png",
+       "_look": "sheet:g5_alola_police_officer.png",
        "condition": [
         "al_ditto_4",
         "not:al_ditto_4_paid"
@@ -2504358,7 +2504358,7 @@
       {
        "text": "Police Officer",
        "action": "EVENT",
-       "_look": "sheet:b2_c72.png",
+       "_look": "sheet:g5_alola_police_officer.png",
        "condition": [
         "al_ditto_5",
         "not:al_ditto_5_paid"
@@ -2504385,7 +2504385,7 @@
          "Officer: Something's off about my partner in the back... Hmm."
         ]
        },
-       "_look": "sheet:b2_c72.png",
+       "_look": "sheet:g5_alola_police_officer.png",
        "condition": [
         "not:al_ditto_1"
        ]
@@ -2504398,7 +2504398,7 @@
          "Officer: The Ditto Five are hiding in Konikoni City. Anyone there could be one!"
         ]
        },
-       "_look": "sheet:b2_c72.png",
+       "_look": "sheet:g5_alola_police_officer.png",
        "condition": [
         "al_ditto_1_paid",
         "not:al_ditto_5_paid"
@@ -2504412,7 +2504412,7 @@
          "Officer: Thanks to you, the Ditto Five are no more!"
         ]
        },
-       "_look": "sheet:b2_c72.png",
+       "_look": "sheet:g5_alola_police_officer.png",
        "condition": [
         "al_ditto_5_paid"
        ]
@@ -2504670,7 +2504670,7 @@
     {
      "text": "Herb seller",
      "action": "EVENT",
-     "_look": "sheet:b2_c64.png",
+     "_look": "sheet:g5_alola_hiker.png",
      "condition": [
       "al_ditto_1_paid",
       "not:al_ditto_2"
@@ -2504787,7 +2504787,7 @@
    {
     "text": "Hiker",
     "action": "EVENT",
-    "_look": "sheet:b2_c64.png",
+    "_look": "sheet:g5_alola_hiker.png",
     "event": {
      "lines": [
       "Hiker: Herbal medicine! Bitter, but it works. Your Pokemon might not thank you, though."
@@ -2507055,7 +2507055,7 @@
       {
        "text": "Veteran Kiara",
        "action": "EVENT",
-       "_look": "sheet:b2_c33.png",
+       "_look": "sheet:g5_alola_veteran_f.png",
        "condition": [
         "not:al_hano_kiara"
        ],
@@ -2507094,7 +2507094,7 @@
          "Kiara: The resort is lovely, but I miss the road."
         ]
        },
-       "_look": "sheet:b2_c33.png"
+       "_look": "sheet:g5_alola_veteran_f.png"
       }
      ],
      {
@@ -2507568,7 +2507568,7 @@
       "Swimmer: I work at the Tide Song Hotel - when I'm not Mantine Surfing, that is!"
      ]
     },
-    "_look": "sheet:kx_swimmer_f.png",
+    "_look": "sheet:g5_alola_swimmer_f.png",
     "_file_person": [
      "HEAHEA_BEACH",
      15
@@ -2507794,7 +2507794,7 @@
       "Swimmer: Can't chat on a Mantine Surf date. I'm too busy nailing tricks!"
      ]
     },
-    "_look": "sheet:kx_swimmer_f.png",
+    "_look": "sheet:g5_alola_swimmer_f.png",
     "_file_person": [
      "HEAHEA_BEACH",
      3
@@ -2514041,7 +2514041,7 @@
       "Swimmer: The sea washes everything away - like Haze clearing stat changes in battle."
      ]
     },
-    "_look": "sheet:kx_swimmer_f.png",
+    "_look": "sheet:g5_alola_swimmer_f.png",
     "_file_person": [
      "MALIE_CITY",
      31
@@ -2514067,7 +2514067,7 @@
     {
      "text": "Rising Star Nainoa",
      "action": "EVENT",
-     "_look": "sheet:b2_c30.png",
+     "_look": "sheet:g5_alola_rising_star_m.png",
      "condition": [
       "not:al_tr_nainoa"
      ],
@@ -2514107,7 +2514107,7 @@
        "Nainoa: The cape's breeze is the best in Malie."
       ]
      },
-     "_look": "sheet:b2_c30.png",
+     "_look": "sheet:g5_alola_rising_star_m.png",
      "condition": [
       "al_tr_nainoa"
      ]
@@ -2514920,7 +2514920,7 @@
         "Hiker: A Sand Stream teammate would let my Probopass fight its hardest!"
        ]
       },
-      "_look": "sheet:b2_c64.png",
+      "_look": "sheet:g5_alola_hiker.png",
       "_file_person": [
        "MALIE_ROOM_230",
        3
@@ -2517166,7 +2517166,7 @@
       "Hiker: Walking down? The next bus stop is a long way!"
      ]
     },
-    "_look": "sheet:b2_c64.png",
+    "_look": "sheet:g5_alola_hiker.png",
     "_file_person": [
      "MOUNT_HOKULANI",
      22
@@ -2517878,7 +2517878,7 @@
         "Hiker: A cafe in the Pokemon Center! Drinks cost a fortune up on the mountain otherwise."
        ]
       },
-      "_look": "sheet:b2_c64.png",
+      "_look": "sheet:g5_alola_hiker.png",
       "_file_person": [
        "HOKULANI_ROOM_263",
        9
@@ -2518209,7 +2518209,7 @@
       "Hiker: I evolved from Swimmer to Hiker who swims! Some Pokemon gain a type when they evolve, too."
      ]
     },
-    "_look": "sheet:b2_c64.png",
+    "_look": "sheet:g5_alola_hiker.png",
     "_file_person": [
      "ALOLA_ROUTE_11",
      2
@@ -2518430,7 +2518430,7 @@
       "Hiker: This is about the roughest path there is - but a Mudsdale gallops right through."
      ]
     },
-    "_look": "sheet:b2_c64.png",
+    "_look": "sheet:g5_alola_hiker.png",
     "_file_person": [
      "ALOLA_ROUTE_12",
      1
@@ -2526764,7 +2526764,7 @@
       "Hiker: Haina Desert is nature's maze. Watch the stone stacks and you'll find your way."
      ]
     },
-    "_look": "sheet:b2_c64.png",
+    "_look": "sheet:g5_alola_hiker.png",
     "_file_person": [
      "ALOLA_ROUTE_13",
      12
@@ -2527123,7 +2527123,7 @@
         "Hiker: The desert changes daily as the winds shift the sand. The Ruins of Abundance hide in there somewhere."
        ]
       },
-      "_look": "sheet:b2_c64.png",
+      "_look": "sheet:g5_alola_hiker.png",
       "_file_person": [
        "ALOLA_R13_ROOM_250",
        1
@@ -2527862,7 +2527862,7 @@
     {
      "text": "Veteran Angus",
      "action": "EVENT",
-     "_look": "sheet:b2_c32.png",
+     "_look": "sheet:g5_alola_veteran_m.png",
      "condition": [
       "not:al_tr_angus"
      ],
@@ -2527904,7 +2527904,7 @@
        "Angus: This village was flattened by the guardian's anger."
       ]
      },
-     "_look": "sheet:b2_c32.png",
+     "_look": "sheet:g5_alola_veteran_m.png",
      "condition": [
       "al_tr_angus"
      ]
@@ -2530949,7 +2530949,7 @@
       "Hiker: That crumbling old shrine... what happened to it, I wonder?"
      ]
     },
-    "_look": "sheet:b2_c64.png",
+    "_look": "sheet:g5_alola_hiker.png",
     "_file_person": [
      "ULAULA_MEADOW",
      2
@@ -2533529,7 +2533529,7 @@
       {
        "text": "Hiker Anuhea",
        "action": "EVENT",
-       "_look": "sheet:b2_c64.png",
+       "_look": "sheet:g5_alola_hiker.png",
        "condition": [
         "not:al_lk_anuhea"
        ],
@@ -2533562,7 +2533562,7 @@
          "Anuhea: Go on. The peak's not far now."
         ]
        },
-       "_look": "sheet:b2_c64.png",
+       "_look": "sheet:g5_alola_hiker.png",
        "condition": [
         "al_lk_anuhea"
        ]
@@ -2533875,7 +2533875,7 @@
       {
        "text": "Veteran Alonsa",
        "action": "EVENT",
-       "_look": "sheet:b2_c32.png",
+       "_look": "sheet:g5_alola_veteran_m.png",
        "condition": [
         "not:al_lk_alonsa"
        ],
@@ -2533922,7 +2533922,7 @@
          "Alonsa: Go on. The peak's not far now."
         ]
        },
-       "_look": "sheet:b2_c32.png",
+       "_look": "sheet:g5_alola_veteran_m.png",
        "condition": [
         "al_lk_alonsa"
        ]
@@ -2534496,7 +2534496,7 @@
       {
        "text": "Veteran Ella",
        "action": "EVENT",
-       "_look": "sheet:b2_c32.png",
+       "_look": "sheet:g5_alola_veteran_m.png",
        "condition": [
         "not:al_lk_ella"
        ],
@@ -2534547,7 +2534547,7 @@
          "Ella: Go on. The peak's not far now."
         ]
        },
-       "_look": "sheet:b2_c32.png",
+       "_look": "sheet:g5_alola_veteran_m.png",
        "condition": [
         "al_lk_ella"
        ]
@@ -2534661,7 +2534661,7 @@
       {
        "text": "Veteran Breon",
        "action": "EVENT",
-       "_look": "sheet:b2_c32.png",
+       "_look": "sheet:g5_alola_veteran_m.png",
        "condition": [
         "not:al_lk_breon"
        ],
@@ -2534717,7 +2534717,7 @@
          "Breon: Go on. The peak's not far now."
         ]
        },
-       "_look": "sheet:b2_c32.png",
+       "_look": "sheet:g5_alola_veteran_m.png",
        "condition": [
         "al_lk_breon"
        ]
@@ -2535126,7 +2535126,7 @@
       {
        "text": "Veteran Aristo",
        "action": "EVENT",
-       "_look": "sheet:b2_c32.png",
+       "_look": "sheet:g5_alola_veteran_m.png",
        "condition": [
         "beat_alola_champion",
         "not:al_aristo"
@@ -2535204,7 +2535204,7 @@
          "Aristo: Whatever the weather, you came through."
         ]
        },
-       "_look": "sheet:b2_c32.png",
+       "_look": "sheet:g5_alola_veteran_m.png",
        "condition": [
         "beat_alola_champion",
         "al_aristo"
@@ -2539648,7 +2539648,7 @@
     {
      "text": "Veteran",
      "action": "EVENT",
-     "_look": "sheet:b2_c33.png",
+     "_look": "sheet:g5_alola_veteran_f.png",
      "condition": [
       "not:al_seafolk_shellos"
      ],
@@ -2539678,7 +2539678,7 @@
        "Veteran: Look after my West Sea Shellos!"
       ]
      },
-     "_look": "sheet:b2_c33.png",
+     "_look": "sheet:g5_alola_veteran_f.png",
      "condition": [
       "al_seafolk_shellos"
      ]
@@ -2540498,7 +2540498,7 @@
       {
        "text": "Veteran",
        "action": "EVENT",
-       "_look": "sheet:b2_c33.png",
+       "_look": "sheet:g5_alola_veteran_f.png",
        "condition": [
         "world:alola_side:has_mon:26:alolan",
         "not:al_seafolk_aloraichium"
@@ -2540522,7 +2540522,7 @@
          "Veteran: Raichu here ride their tails like surfboards. Show me one, and I've a crystal for it."
         ]
        },
-       "_look": "sheet:b2_c33.png",
+       "_look": "sheet:g5_alola_veteran_f.png",
        "condition": [
         "not:al_seafolk_aloraichium"
        ]
@@ -2540535,7 +2540535,7 @@
          "Veteran: Stoked Sparksurfer! Ride that wave, you two."
         ]
        },
-       "_look": "sheet:b2_c33.png",
+       "_look": "sheet:g5_alola_veteran_f.png",
        "condition": [
         "al_seafolk_aloraichium"
        ]
@@ -2547599,7 +2547599,7 @@
       "Hiker: When I got hurt out here, this Probopass carried me all the way to town!"
      ]
     },
-    "_look": "sheet:b2_c64.png",
+    "_look": "sheet:g5_alola_hiker.png",
     "_file_person": [
      "PONI_MEADOW",
      1

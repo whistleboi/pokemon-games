@@ -41,6 +41,8 @@ SWAP.update({
     "trchar027.png": "g5_kanto_proton.png",
     "fr_80.png": "g5_kantohd_brock.png", "fr_81.png": "g5_kantohd_misty.png", "fr_82.png": "g5_kantohd_surge.png",
     "fr_83.png": "g5_kantohd_erika.png", "fr_85.png": "g5_kantohd_sabrina.png", "fr_86.png": "g5_kantohd_blaine.png"})
+# Alola's named people in the Black 2 style (Jordan 12-10, RegentOfRaios): for the fan sheets they wore before.
+SWAP.update({"al_%s.png" % w: "g5_alola_%s.png" % w for w in ("acerola", "mina", "ilima", "kahili", "wicke", "lusamine")})
 
 
 def swapped(name):
