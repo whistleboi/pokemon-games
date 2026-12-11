@@ -266,6 +266,7 @@ kalos_b14f             kalos    story
 lumiose_start          kalos    story
 kalos_b15              kalos    story
 kalos_maison           kalos    story
+kalos_maison_b         kalos    story   # (12-11: Multi, Triple, Rotation streaks and the restaurants - split from kalos_maison for time)
 kalos_league_rematch   kalos    story
 kalos_battle_bg        kalos    ui
 kalos_played           kalos    story,battle
