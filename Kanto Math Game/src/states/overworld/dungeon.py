@@ -946,7 +946,9 @@ CELL_SIZED = {"b2_item_ball.png"}
 # people. A person-shaped frame from a known set is scaled so its set's adult comes out PERSON_H pixels tall (children stay
 # shorter, a big man taller); anything else - Pokemon, items, a set not listed - keeps the whole-number scale.
 PERSON_H = 72   # (Jordan's pick: about 1.3 tiles; SoulSilver's and Platinum's people at exactly 3x)
-SET_ADULT = (("pm_", 63), ("hg_", 24), ("pt_", 24), ("b2_", 28), ("g5_hoenn_", 25), ("g5_", 28), ("w1_", 28), ("fr_", 20), ("em_", 20), ("oi_", 20), ("trchar", 40), ("NPC ", 40), ("orre_", 40), ("kx_", 48), ("hi_", 54), ("gl_", 54), ("kxz_", 58), ("al_", 44), ("pd_", 50))   # (g5_: Jordan's Gemini walking sheets cut to Black 2's size, dev/builders/gemini_gen5.py, 12-08; pd_: Paldea's fan sheets, 64 px cells, an adult 50 px, 12-06; gl_: Galar's, 12-06 - Zender1752's cut as Hisui's; kx_: Kalos's fan-made sheets, 64 px cells: Taiga's and wergan's, 11-29; hi_: Hisui's, 12-01 - Zender1752's cut to Wergan's 54 px adults; kxz_: Legends Z-A's cast, drawn bigger - an adult 58 px, 12-01)
+SET_ADULT = (("pm_", 63), ("hg_", 24), ("pt_", 24), ("b2_", 28), ("g5_hoenn_", 25), ("g5_kantohd_", 46), ("g5_kanto_", 25), ("g5_", 28), ("w1_", 28), ("fr_", 20), ("em_", 20), ("oi_", 20), ("trchar", 40), ("NPC ", 40), ("orre_", 40), ("kx_", 48), ("hi_", 54), ("gl_", 54), ("kxz_", 58), ("al_", 44), ("pd_", 50))   # (g5_: Jordan's Gemini walking sheets cut to Black 2's size, dev/builders/gemini_gen5.py, 12-08; pd_: Paldea's fan sheets, 64 px cells, an adult 50 px, 12-06; gl_: Galar's, 12-06 - Zender1752's cut as Hisui's; kx_: Kalos's fan-made sheets, 64 px cells: Taiga's and wergan's, 11-29; hi_: Hisui's, 12-01 - Zender1752's cut to Wergan's 54 px adults; kxz_: Legends Z-A's cast, drawn bigger - an adult 58 px, 12-01)
+# (g5_kanto_ / g5_kantohd_: RegentOfRaios's Kanto people, Jordan 12-10 - the halved ones at Hoenn's face size; the Gym Leaders
+#  drawn in more detail in 64 px cells, set at 46 so they stand as tall as the rest, ~80 px)
 # (g5_hoenn_: WesleyFG's Hoenn people, Jordan 12-10 "the faces look too small": drawn at Emerald's face size, a head 18.8 px
 #  wide against Emerald's 14.9 - an adult about 80 px, a little taller than the rest)
 
@@ -1013,7 +1015,7 @@ def same_kind(new, old):
     return new
 
 
-SQUARE_CELL_SETS = ("kx_", "hi_", "kxz_", "al_", "gl_", "pd_")   # (fan sheets of people in square 64 px cells: Kalos's, Hisui's, Legends Z-A's cast, Alola's - 12-06: Lillie stood twice your height; Galar's - 12-06: Leon walking up on the pitch, the same)
+SQUARE_CELL_SETS = ("kx_", "hi_", "kxz_", "al_", "gl_", "pd_", "g5_kantohd_")   # (fan sheets of people in square 64 px cells: Kalos's, Hisui's, Legends Z-A's cast, Alola's - 12-06: Lillie stood twice your height; Galar's - 12-06: Leon walking up on the pitch, the same)
 
 
 def person_scale(sheet, cw, ch):
