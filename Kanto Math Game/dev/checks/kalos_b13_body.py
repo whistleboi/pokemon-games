@@ -104,6 +104,12 @@ shot("03_zygarde")
 
 print("4) the Looker Bureau")
 LUM = "LUMIOSE_PLAZAS"
+_lk = [c for o in _tm[LUM]["rooms"]["vacant"]["people"] for c in _opts(o) if isinstance(c, dict) and c.get("text") == "Looker"
+       and "not:xy_looker_1" in (c.get("condition") or [])]
+_clip = [sc for m in _tm.values() for sc in (m.get("scenes") or []) if sc.get("flag") == "xy_looker_0"]
+check(_lk and _clip and all("xy_home_champion" in x["condition"] for x in _lk + _clip),
+      "the Holo Clip and Looker's first talk wait till you've gone home as Champion (xy_home_champion, as X)")
+flags["xy_home_champion"] = True
 st = town(LUM, (6, 11), room="vacant", face=(0, -1))
 check(talk(st, "Looker") and flags.get("xy_looker_1"), f"Looker hires you: find five Looker Tickets ({said[-1:]})")
 st = town("LUMIOSE_NORTH_EAST", (30, 13), room="museum", face=(0, -1))
