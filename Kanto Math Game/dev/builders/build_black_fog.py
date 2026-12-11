@@ -17,7 +17,7 @@ HAUNTS = {  # file -> haunted areas
     "kalos_area_data.json": ["LOST_HOTEL"],
     "alola_area_data.json": ["THRIFTY_MEGAMART"],
     "galar_area_data.json": ["CROWN_OLD_CEMETERY"],
-    "paldea_area_data.json": ["DALIZAPA_PASSAGE"],
+    # (12-10: Paldea's menu-era DALIZAPA_PASSAGE is gone - its Black Fog waits for a walked spot, SKIPPED)
     "sevii_area_data.json": ["LOST_CAVE"],
     "decolore_area_data.json": ["SPECTRALA_WOODS"],
 }

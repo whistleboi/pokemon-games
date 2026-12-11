@@ -5,7 +5,7 @@ exec(open("dev/checks/dungeon_lib.py", encoding="utf-8").read())
 g.dungeon_routes = True
 
 # every region (Jordan, 11-05: each region's maps checked against its games)
-_want = {"HAINA_DESERT": "desert", "ASADO_DESERT": "desert", "GLASEADO_MOUNTAIN": "snow",
+_want = {"HAINA_DESERT": "desert",   # (Paldea's menu-era Asado / Glaseado routes retired 12-10: walked maps)
          "HOENN_TRACKLESS_FOREST": "forest", "SPROUT_TOWER": "field", "MOUNT_LANAKILA": "snow"}  # (Sprout Tower: our own exact floors now;
 # Pledge Grove: Black 2's own map and picture since 11-20, the Desert Resort since 11-21: unova suites)
 _got = {k: _dg.recipe_for(g, k).get("style") for k in _want}
