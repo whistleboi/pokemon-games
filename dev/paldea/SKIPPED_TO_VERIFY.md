@@ -547,3 +547,71 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 - The morning is one scene on the plaza: everyone is themselves again, pd_mochi_night is cleared (the tint goes off) and the team is healed. The walk home isn't shown.
 - The League Club: Nemona, Arven and Penny can be invited only after pd_mochi_done (blueberry_club.AFTER_MOCHI), as Scarlet does.
 - The old menu Loyalty Plaza (paldea_area_data KITAKAMI_LOYALTY_PLAZA) has lost its Pecharunt boss. The area itself is unreachable and still listed.
+
+## Final pass, batch 1 (paldea-2, 12-10; triage bucket A items 1-9, 15, 18)
+Fixed:
+- The content reader knows Tera Shards (zpower's <TYPE>_TERA_SHARD) and the item evolutions pokemon_levels.json adds. The four content sets were re-read; no saved ball flag moved. Newly placed: Paldea +43, Kitakami +19, Terarium +145, Underdepths +31.
+- The Gold Bottle Cap (every IV to 31) is a real item; its Terarium ball is placed and the Ace Tournament gives it.
+- Paldean Tauros: the forms data is 2055 Aqua / 2056 Blaze / 2057 Combat. The raid tables and the walked fields used 2055 for Combat; both now use 2057. Dendra's team was already right.
+- Larry's Oricorio is Pom-Pom (7041). Kitakami's Oricorio is Sensu (7043), its Lycanroc Midday and Midnight (7044). The Navi base's Star Barrage Wooper is Paldean (2058).
+- Kitakami's Jacq wears g5_jacq.
+- Town music: svmusic skipped Scarlet's silent variants wrongly. Cascarrafa (west_c02) and Levincia (east_c03) now have their own tracks; Artazon plays the East towns' track, as the file says.
+- League Reps: 18 more, beside each area's Pokemon Center (Casseroya: by its trainers). Rewards are from IGN's list. Check paldea_final_1.
+Still to verify:
+- Kitakami's Midnight Lycanroc is in the pool all day at Midday's weight; Scarlet has it at night only.
+- How many Tera Shards the Ace Tournament gives (we give 5 of a random type). The Gym rematch inspections still give no shards, and raid rewards are bucket B1.
+- Where each League Rep stands is ours (beside the Center the file puts nearest that area's trainers; Asado's at Cascarrafa North, West Three's at Medali East as IGN says). Which trainers count is the file's areaNN; Dalizapa vs Glaseado are split by our maps.
+- Music: Medali's WEST_T06 plays Porto Marinada's track and Dalizapa plays North Province's (the file's). Cortondo still has no town zone. Poco Path's lighthouse and the League themes are unchecked.
+- Still not placed: the Masterpiece Teacup and the Berry / Love / Clover / Flower Sweets (no evolution for them in our data), the Stellar Tera Shard (no Stellar Tera Type), and the Gimmighoul Coins, Murkrow Bauble and Meditite Sweat (bucket C).
+- Iono's fans already battle as "Iono Fan". The "Passerby" seen was the map person's name.
+
+## Final pass, batch 2: old saves and the menu era (paldea-2, 12-10; triage A10, A12-A14, plus Jordan's GLASEADO_MOUNTAIN save)
+Fixed:
+- The 46 menu-era Paldea areas are gone from paldea_area_data, with their menus, exits and 29 unused wild pools. The four seas' pools were renamed to PALDEA_<DIR>_SEA_PERCENTAGES first, because the walked seas read them.
+- AREA_MOVED (paldea_area_data) maps each old key to the walked map that replaced it. game.load_game_data moves a save standing in one onto that map, at the map's usual arrival (the old spot is dropped). Each visited_<old> flag also sets visited_<new>. Any region can list its own AREA_MOVED.
+- Check paldea_old_saves (Checklist row 17): Jordan's frozen slot-3 save (dev/checks/old_saves/paldea) wakes on the walked Glaseado Mountain with its team and badges. The Academy, Cortondo, a sea and Area One land on their maps too.
+- Callers moved onto the walked keys:
+  - levels.GYM_ORDER: Cortondo's Gym is PALDEA_AREA_TWO;
+  - map_points and build_map_points;
+  - area_levels: 18 walked maps keep the old towns' levels, and Los Platos keeps Area One's (A12);
+  - dungeon_routes: the four menu dungeons are dropped;
+  - gym_tms: reads the Leaders' story events;
+  - moves_all: Levincia's Orbs are on its Delibird shelf;
+  - dungeon_johto: no Paldea entries.
+- build_dlc.py now stops after Galar, so it can't write the menu-era Paldea DLC back. build_black_fog.py drops Paldea's menu Dalizapa haunt.
+- The Journal's Path of Legends reward reads "Poke Balls from each Titan's den", and the herbs go to Arven (A10).
+- The Treasure Eatery has its own menu in meals.py: Grilled Rice Balls, Treasure Paella, Golden Croquettes and Lemon Fritters (A13).
+- The Academy's School Store has a clerk with Bulbapedia's shelf. Nemona's house has a housekeeper (A14).
+Still to verify:
+- Paldea's Black Fog has no haunt now. The walked Dalizapa, or another spot, is Jordan's pick.
+- Blueberry Academy and the Terarium (dlc_area_data) are still menu areas. The Terarium menu holds Snacksworth's legends, and the Central Plaza's travel option leads there. They move with F9/F11. Old saves there still load as menus.
+- The Treasure Eatery's dishes and Nemona's housekeeper are ours, and so is the painting line. Scarlet's house has no one inside to talk to.
+- The Paldea League and its roof have no area level (default 7). Their battles set their own levels.
+- The menu-era Loyalty Plaza is gone (it moves to Apple Hills). Part 38's "no menu Pecharunt" check now passes trivially.
+
+## Final pass, batch 3: facts (paldea-2, 12-10; triage A23-A35)
+Sources: the saved pages in sources/paldea, Serebii (titanpokemon, starfallstreet, teraraidbattles, the PokeEarth area pages), and the file. Bulbapedia refuses fetches (403).
+Fixed:
+- A24: the six Titans fight with Serebii's moves in both rounds: Klawf, Bombirdier, Orthworm, Great Tusk / Iron Treads, Tatsugiri. Their levels already matched.
+- A26: Clavell has Serebii's three teams. Gyarados goes with Skeledirge, Houndoom with Quaquaval, and both with Meowscarada.
+- A27: Cassiopeia pays 10,000 and 20,000 LP for the fourth and fifth base (IGN: 5k/6k/7k/10k/20k by bases beaten). It was 8,000 and 9,000.
+- A29: the other Koraidon / Miraidon waits at the bottom of Area Zero (the Depths, off the lab's door) after The Way Home (pd_zero_koraidon). Before, it was in the lab's machine room from the League title. Lv 72 matches.
+- A30: Perrin counts Kitakami catches, not sightings (Bulbapedia: "after obtaining 150").
+- A31: 4-star raids start at 6 badges (Serebii), not 7.
+- A34:
+  - Inlet Grotto is Bulbapedia's Diglett 20 / Houndour 60 / Yungoos 60. It was Houndour and Pawmi.
+  - Dalizapa is Bulbapedia's fifteen cave Pokemon with their weights. Bagon was added. Sneasel, Arctibax, Lycanroc and Weavile are gone, and Glimmet is rare (it was 72).
+  - Gulpin: Violet-only, in Area Three and East One, through new version_pools.
+  - Golduck is on land and water in Area Six and Casseroya (weight 20). Whiscash is water-only in Area Six (10).
+Signed off against a source:
+- A23: Katy's Gym Trainers, Esmeralda (Kricketune 13) and Antonio (Venonat 13), are Bulbapedia's.
+- A28: the Underdepths balls hold TM171 Tera Blast and TM220 Meteor Beam (from the file). The Stellar guardians and levels are Serebii's: Glimmora 78, Noivern 78, Sandy Shocks / Iron Thorns 79, Garganacl 80.
+- A32: Izan the Courier (Revavroom Lv 39) is in Area Six on Bulbapedia's page and in the file.
+- A33: the Delibird and Chansey shelves are from the saved Bulbapedia pages. The Syrupy Apple stall's $500 matches Mossfell's page.
+- A35: AREA_TWO 10, AREA_THREE 12 and AREA_ONE_EAST 7 sit inside Serebii's ranges (5-27, 12-35, 3-8). Kitakami's before-ending levels match Serebii's fixed spawns: Mossfell 22, Fellhorn 30, Barrens 20, Wilds 34.
+Still to verify:
+- A24/A25: no source gives the Titans' second-round aura or Fezandipiti's boost. Serebii's summary says Fezandipiti gets "a Speed boost", amount unstated. Ours: Klawf Def/Atk +1, Bombirdier SpA/Spe +1, Orthworm Def/SpD +1, Great Tusk / Iron Treads / Dondozo Atk/Def +1, Fezandipiti Spe +1. Dondozo's moves are not on Serebii's page.
+- A29: the plateau's exact spot is ours (16 tiles out from the lab's door).
+- A31: the file's last row (3-6 stars 30/35/25/10) is kept. Serebii shows 30/40/30 plus one 6-star a day.
+- A34: Paldea's mainland pools have no Scarlet / Violet split, apart from Gulpin's two areas. Bulbapedia's pages mark each species' version. A full pass over every area's version, the biome-number names, the 0.0% rows and Poco Path's biome mix is still open.
+- A35: Kitakami's after-ending levels (Mossfell 62, Fellhorn 70, Barrens 60, Wilds 51) are still estimates. Serebii and the saved pages give no after-ending band for these four.

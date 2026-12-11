@@ -3907,12 +3907,13 @@
       "id": "sinnoh_hisui",
       "type": "SIDE",
       "title": "The Hisui Region",
-      "description": "Since the League, a space-time rift has opened in Jubilife City. Through it lies Prelude Beach, in the ancient Hisui region.",
+      "description": "Since the League, a space-time rift has opened in the plaza of Jubilife City, by the Global Terminal. Through it lies Prelude Beach, in the ancient Hisui region.",
       "condition": {
         "required_region": "SINNOH",
         "flag": "beat_sinnoh_champion"
       },
       "target": "JUBILIFE_CITY",
+      "steps": [{"area": "JUBILIFE_CITY", "at": [24, 44], "label": "The Space-Time Rift", "done": "visited_PRELUDE_BEACH"}],
       "reward": "A journey to ancient Hisui",
       "completed_flag": "visited_PRELUDE_BEACH"
     },

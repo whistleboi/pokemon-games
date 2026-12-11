@@ -4976,7 +4976,7 @@ def _ticket(n, where):
 
 # The Bureau (127): Looker's office. Each chapter starts here.
 LOOKER = [
-    {"text": "Looker", "action": "EVENT", "condition": [CHAMPION, "not:" + LK[1]],
+    {"text": "Looker", "action": "EVENT", "condition": [CHAMPION, "xy_home_champion", "not:" + LK[1]],   # (X's case opens once you're home)
      "event": {"lines": ["Looker: Ah, the new Champion - the hero who stopped Team Flare! I am a detective. My name is... Looker.",
                          "Looker: Become my assistant! But a rookie must prove themself: five Looker Tickets are hidden around Lumiose.",
                          "Looker: My notebook on the desk has hints. A sparkle marks each one: Prism Tower, a cafe, the museum, the station, the hotel."],
@@ -5034,7 +5034,7 @@ BUREAU = room(127, {4: ESSENTIA_WEEKLY,
                7: ["Looker and a bluish-purple Pokemon are in the photo."]})
 LUMIOSE_PLAZAS["rooms"]["vacant"] = BUREAU
 LUMIOSE_PLAZAS.setdefault("scenes", []).append(
-    {"trigger": "enter", "condition": [CHAMPION, "not:" + LK[0]], "flag": LK[0], "cast": [],
+    {"trigger": "enter", "condition": [CHAMPION, "xy_home_champion", "not:" + LK[0]], "flag": LK[0], "cast": [],   # (after going home, as X)
      "call": ["(Your Holo Caster chimes: a Holo Clip from someone who won't give a name.)",
               "???: New Champion... come to the Looker Bureau, by Rouge Plaza. I have a proposal."]})
 
@@ -7025,9 +7025,10 @@ def _form_ids():
     here = os.path.dirname(os.path.abspath(__file__))
     assets = os.path.normpath(os.path.join(here, "..", "..", "..", "assets"))
     fm = {}
-    for f in sorted(os.listdir(assets)):
+    data = os.path.join(assets, "data") if os.path.isdir(os.path.join(assets, "data")) else assets   # (12-09 layout: assets/data)
+    for f in sorted(os.listdir(data)):
         if f.endswith("area_data.json"):
-            fm.update(json.load(open(os.path.join(assets, f), encoding="utf-8")).get("FORM_MAP") or {})
+            fm.update(json.load(open(os.path.join(data, f), encoding="utf-8")).get("FORM_MAP") or {})
     sheets = set(os.listdir(os.path.join(assets, "graphics", "dungeon", "followers")))
     out = {}
     for k, v in fm.items():

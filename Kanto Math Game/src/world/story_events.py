@@ -1633,12 +1633,14 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
         "tera": [None, None, "BUG"], "badge_reward": "BUG", "is_boss_battle": True, "rewards": {"balls": 5, "TM021": 1},
         "dialogue": {"player_won": ["Katy: Oh my, you're a natural! Here's the Bug Badge - and my TM, Pounce. Enjoy!"],
                      "player_lost": ["Katy: Not quite baked yet! Rest up and try again, sweetie."]}}},
-    "paldea_klawf_1": {"flag": "pd_klawf_1", "battle": {   # (the Stony Cliff Titan, first round: 12-07)
+    "paldea_klawf_1": {"flag": "pd_klawf_1", "battle": {"movesets": {"950": ["VICE-GRIP", "ROCK-SMASH", "BLOCK", "ROCK-TOMB"]},   # (Serebii's Titan page, F3 12-10)
+           # (the Stony Cliff Titan, first round: 12-07)
         "name": "Klawf", "class": "POKEMON", "sprite": "mon:950", "team": [950], "levels": [16], "rewards": {"balls": 0},
         "is_boss_battle": True, "no_catch": True,
         "dialogue": {"player_won": ["Klawf scuttled away up the cliff!", "Arven: It's heading for its hideout - up the slope, quick!"],
                      "player_lost": ["Arven: Whoa, are you okay? Let's patch up your team and try again."]}}},
-    "paldea_klawf_2": {"flag": "pd_klawf", "heal": True, "battle": {   # (round two: Klawf ate the Herba Mystica - a Titan's aura)
+    "paldea_klawf_2": {"flag": "pd_klawf", "heal": True, "battle": {"movesets": {"950": ["VICE-GRIP", "ROCK-SMASH", "BLOCK", "ROCK-TOMB"]},   # (Serebii's Titan page, F3 12-10)
+           # (round two: Klawf ate the Herba Mystica - a Titan's aura)
         "name": "Klawf", "class": "POKEMON", "sprite": "mon:950", "team": [950], "levels": [16], "rewards": {"balls": 3},
         "is_boss_battle": True, "no_catch": True, "totem": {"aura": {"DEF": 1, "ATK": 1}},
         "dialogue": {"player_won": ["Klawf shrank back to its normal size and scurried off.",
@@ -1663,12 +1665,14 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
         "dialogue": {"player_won": ["The Starmobile sputtered to a stop!", "Giacomo: ...That's it. Segin Squad's done. The band breaks up.",
                                     "Giacomo: Take this TM, Foul Play. You earned it.", "(Your phone buzzes.) Cassiopeia: The Dark crew's base is down. One down, four to go."],
                      "player_lost": ["Giacomo: The Starmobile hits the high notes. Try again when you're ready."]}}},
-    "paldea_bombirdier_1": {"flag": "pd_bombirdier_1", "battle": {   # (the Open Sky Titan, first round: 12-07)
+    "paldea_bombirdier_1": {"flag": "pd_bombirdier_1", "battle": {"movesets": {"962": ["ROCK-THROW", "WING-ATTACK", "PLUCK", "TORMENT"]},   # (Serebii's Titan page, F3 12-10)
+           # (the Open Sky Titan, first round: 12-07)
         "name": "Bombirdier", "class": "POKEMON", "sprite": "mon:962", "team": [962], "levels": [20], "rewards": {"balls": 0},
         "is_boss_battle": True, "no_catch": True,
         "dialogue": {"player_won": ["Bombirdier flapped off toward the cliff above!", "Arven: It's going back to its nest - come on!"],
                      "player_lost": ["Arven: You okay? Let's rest up and give it another go."]}}},
-    "paldea_bombirdier_2": {"flag": "pd_bombirdier", "heal": True, "battle": {   # (round two at its nest: the Herba Mystica - a Titan's aura)
+    "paldea_bombirdier_2": {"flag": "pd_bombirdier", "heal": True, "battle": {"movesets": {"962": ["ROCK-THROW", "WING-ATTACK", "PLUCK", "TORMENT"]},   # (Serebii's Titan page, F3 12-10)
+           # (round two at its nest: the Herba Mystica - a Titan's aura)
         "name": "Bombirdier", "class": "POKEMON", "sprite": "mon:962", "team": [962], "levels": [20], "rewards": {"balls": 3},
         "is_boss_battle": True, "no_catch": True, "totem": {"aura": {"SPA": 1, "SPE": 1}},
         "dialogue": {"player_won": ["Bombirdier shrank back down and flew away.",
@@ -1687,12 +1691,14 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
                                     "Mela: Here - Flame Charge. Don't make me regret it.",
                                     "(Your phone buzzes.) Cassiopeia: The Fire crew's base is down. Two down, three to go."],
                      "player_lost": ["Mela: Ha! The Starmobile runs hot. Try again when you've cooled off."]}}},
-    "paldea_orthworm_1": {"flag": "pd_orthworm_1", "battle": {   # (the Lurking Steel Titan, first round: 12-07)
+    "paldea_orthworm_1": {"flag": "pd_orthworm_1", "battle": {"movesets": {"968": ["IRON-TAIL", "HEADBUTT", "WRAP", "SANDSTORM"]},   # (Serebii's Titan page, F3 12-10)
+           # (the Lurking Steel Titan, first round: 12-07)
         "name": "Orthworm", "class": "POKEMON", "sprite": "mon:968", "team": [968], "levels": [29], "rewards": {"balls": 0},
         "is_boss_battle": True, "no_catch": True,
         "dialogue": {"player_won": ["Orthworm burrowed into the ground and tunneled off!", "Arven: It's heading for its den up the valley - after it!"],
                      "player_lost": ["Arven: That thing's tough. Let's heal up and go again."]}}},
-    "paldea_orthworm_2": {"flag": "pd_orthworm", "heal": True, "battle": {   # (round two at its den: the Herba Mystica - a Titan's aura)
+    "paldea_orthworm_2": {"flag": "pd_orthworm", "heal": True, "battle": {"movesets": {"968": ["IRON-TAIL", "HEADBUTT", "WRAP", "SANDSTORM"]},   # (Serebii's Titan page, F3 12-10)
+           # (round two at its den: the Herba Mystica - a Titan's aura)
         "name": "Orthworm", "class": "POKEMON", "sprite": "mon:968", "team": [968], "levels": [29], "rewards": {"balls": 3},
         "is_boss_battle": True, "no_catch": True, "totem": {"aura": {"DEF": 1, "SPD": 1}},
         "dialogue": {"player_won": ["Orthworm shrank back down and slithered away.",
@@ -1756,24 +1762,28 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
                                     "Atticus: Take Gunk Shot. Let it remind you of this day.",
                                     "(Your phone buzzes.) Cassiopeia: The Poison crew's base is down. Three down, two to go."],
                      "player_lost": ["Atticus: The poison lingers. Come again when you've recovered."]}}},
-    "paldea_great_tusk_1": {"flag": "pd_tusk_1", "battle": {   # (the Quaking Earth Titan, first round: 12-07; Great Tusk, its side's own)
+    "paldea_great_tusk_1": {"flag": "pd_tusk_1", "battle": {"movesets": {"984": ["RAPID-SPIN", "BRICK-BREAK", "KNOCK-OFF", "STOMPING-TANTRUM"]},   # (Serebii's Titan page, F3 12-10)
+           # (the Quaking Earth Titan, first round: 12-07; Great Tusk, its side's own)
         "name": "Great Tusk", "class": "POKEMON", "sprite": "mon:984", "team": [984], "levels": [45], "rewards": {"balls": 0},
         "is_boss_battle": True, "no_catch": True,
         "dialogue": {"player_won": ["Great Tusk smashed through the rock wall and charged off!", "Arven: It's heading for its den behind the rocks - come on!"],
                      "player_lost": ["Arven: That Titan hits like a landslide. Heal up and we'll go again."]}}},
-    "paldea_great_tusk_2": {"flag": "pd_tusk", "heal": True, "battle": {   # (round two at its den: the Herba Mystica - a Titan's aura)
+    "paldea_great_tusk_2": {"flag": "pd_tusk", "heal": True, "battle": {"movesets": {"984": ["RAPID-SPIN", "BRICK-BREAK", "KNOCK-OFF", "STOMPING-TANTRUM"]},   # (Serebii's Titan page, F3 12-10)
+           # (round two at its den: the Herba Mystica - a Titan's aura)
         "name": "Great Tusk", "class": "POKEMON", "sprite": "mon:984", "team": [984], "levels": [45], "rewards": {"balls": 3},
         "is_boss_battle": True, "no_catch": True, "totem": {"aura": {"ATK": 1, "DEF": 1}},
         "dialogue": {"player_won": ["Great Tusk shrank back down and wandered off into the desert.",
                                     "Arven: Herba Mystica number four! One more and Mabosstiff's back to its old self.",
                                     "Arven: I'll mark the last Titan on your map. Thanks, really."],
                      "player_lost": ["Arven: The herb made it even stronger. Rest up and we'll try again."]}}},
-    "paldea_iron_treads_1": {"flag": "pd_tusk_1", "battle": {   # (the Quaking Earth Titan, first round: 12-07; Iron Treads, its side's own)
+    "paldea_iron_treads_1": {"flag": "pd_tusk_1", "battle": {"movesets": {"990": ["RAPID-SPIN", "IRON-HEAD", "KNOCK-OFF", "STOMPING-TANTRUM"]},   # (Serebii's Titan page, F3 12-10)
+           # (the Quaking Earth Titan, first round: 12-07; Iron Treads, its side's own)
         "name": "Iron Treads", "class": "POKEMON", "sprite": "mon:990", "team": [990], "levels": [45], "rewards": {"balls": 0},
         "is_boss_battle": True, "no_catch": True,
         "dialogue": {"player_won": ["Iron Treads smashed through the rock wall and charged off!", "Arven: It's heading for its den behind the rocks - come on!"],
                      "player_lost": ["Arven: That Titan hits like a landslide. Heal up and we'll go again."]}}},
-    "paldea_iron_treads_2": {"flag": "pd_tusk", "heal": True, "battle": {   # (round two at its den: the Herba Mystica - a Titan's aura)
+    "paldea_iron_treads_2": {"flag": "pd_tusk", "heal": True, "battle": {"movesets": {"990": ["RAPID-SPIN", "IRON-HEAD", "KNOCK-OFF", "STOMPING-TANTRUM"]},   # (Serebii's Titan page, F3 12-10)
+           # (round two at its den: the Herba Mystica - a Titan's aura)
         "name": "Iron Treads", "class": "POKEMON", "sprite": "mon:990", "team": [990], "levels": [45], "rewards": {"balls": 3},
         "is_boss_battle": True, "no_catch": True, "totem": {"aura": {"ATK": 1, "DEF": 1}},
         "dialogue": {"player_won": ["Iron Treads shrank back down and wandered off into the desert.",
@@ -1976,7 +1986,8 @@ EVENTS.update({   # (Paldea Batch 8, 12-08: Grusha after the Snow Slope Run; the
         "is_boss_battle": True, "no_catch": True, "totem": {"aura": {"ATK": 1, "DEF": 1}},
         "dialogue": {"player_won": ["Dondozo flopped over and lay still.", "Arven: We did it! That's the last Titan - wait, what's that little guy doing?"],
                      "player_lost": ["Arven: The herb made it even tougher. Rest up and we'll go again."]}}},
-    "paldea_tatsugiri": {"flag": "pd_dondozo", "heal": True, "battle": {   # (round three: the Tatsugiri was the real Titan all along)
+    "paldea_tatsugiri": {"flag": "pd_dondozo", "heal": True, "battle": {"movesets": {"978": ["MUDDY-WATER", "ICY-WIND", "TAUNT", "DRAGON-PULSE"]},   # (Serebii's Titan page, F3 12-10)
+           # (round three: the Tatsugiri was the real Titan all along)
         "name": "Tatsugiri", "class": "POKEMON", "sprite": "mon:978", "team": [978], "levels": [57], "rewards": {"balls": 3},
         "is_boss_battle": True, "no_catch": True, "titan": 2,
         "dialogue": {"player_won": ["Tatsugiri shrank back down and darted into the water.",
@@ -2016,7 +2027,7 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
     "paldea_larry_e4": {"flag": "pd_larry_e4", "heal": True,
                         "lines": ["Larry: ...Us again. Yes, I'm Elite Four too. Flying types, this time.",
                                   "Larry: Overtime's still time. Let's get it done."], "battle": {
-        "name": "Elite Four Larry", "class": "ELITE_FOUR", "sprite": "larry.png", "team": [357, 741, 334, 398, 973],
+        "name": "Elite Four Larry", "class": "ELITE_FOUR", "sprite": "larry.png", "team": [357, 7041, 334, 398, 973],
         "levels": [59, 59, 59, 59, 60], "tera": [None, None, None, None, "FLYING"], "is_boss_battle": True, "rewards": {"balls": 5},
         "dialogue": {"player_won": ["Larry: Clocking out. Hassel's the last of us."],
                      "player_lost": ["Larry: Back to work. Come try again."]}}},
@@ -2065,9 +2076,9 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
                                  "(He pulls off the wig and glasses - it's Director Clavell!)",
                                  "Clavell: Yes, I've been watching you as Clive. And I'm the one behind Team Star. Cassiopeia - that's me!",
                                  "Clavell: If you want the truth, you'll have to beat it out of me."], "battle": {
-        "name": "Director Clavell", "class": "BOSS", "sprite": "clavell.png", "team": [765, 460, 130, 855, 591, 911],
+        "name": "Director Clavell", "class": "BOSS", "sprite": "clavell.png", "team": [765, 460, 855, 591, 130, 911],
         "levels": [60, 60, 60, 60, 60, 61],
-        "team_choice": {"906": [765, 460, 130, 855, 591, 911], "909": [765, 460, 130, 855, 591, 914], "912": [765, 460, 130, 855, 591, 908]},
+        "team_choice": {"906": [765, 460, 855, 591, 130, 911], "909": [765, 460, 855, 229, 591, 914], "912": [765, 460, 855, 130, 229, 908]},   # (Serebii's three teams, F3 12-10: Houndoom / Gyarados by starter)
         "is_boss_battle": True, "rewards": {"balls": 5},
         "dialogue": {"player_won": ["Clavell: Wonderful! ...And I must confess. I am not Cassiopeia.",
                                     "Clavell: The real one wants to meet you - in the schoolyard, tonight."],

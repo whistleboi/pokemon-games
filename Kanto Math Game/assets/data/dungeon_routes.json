@@ -1297,15 +1297,6 @@
   "MARINE_TUBE": {
     "style": "building"
   },
-  "ASADO_DESERT": {
-    "style": "desert"
-  },
-  "TAGTREE_THICKET": {
-    "style": "forest"
-  },
-  "GLASEADO_MOUNTAIN": {
-    "style": "snow"
-  },
   "RADIO_TOWER": {
     "floors": 4
   },
@@ -1510,10 +1501,6 @@
   "ROSE_TOWER": {
     "floors": 3,
     "style": "building"
-  },
-  "AREA_ZERO_UNDERDEPTHS": {
-    "floors": 2,
-    "descend": true
   },
   "XD_CIPHER_LAB": {
     "floors": 2

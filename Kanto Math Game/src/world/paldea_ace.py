@@ -21,7 +21,8 @@ PRIZES = [("FAST_BALL", 1), ("LEVEL_BALL", 1), ("LURE_BALL", 1), ("HEAVY_BALL", 
           ("MOON_BALL", 1), ("DREAM_BALL", 1), ("BEAST_BALL", 1), ("RARE_CANDY", 3), ("NUGGET", 1), ("BIG_NUGGET", 1),
           ("HP_UP", 3), ("PROTEIN", 3), ("IRON", 3), ("CALCIUM", 3), ("ZINC", 3), ("CARBOS", 3), ("PP_UP", 1),
           ("PP_MAX", 1), ("BOTTLE_CAP", 1), ("GOLD_BOTTLE_CAP", 1), ("ADAMANT_MINT", 1), ("MODEST_MINT", 1),
-          ("JOLLY_MINT", 1), ("TIMID_MINT", 1)]   # (Bulbapedia's list; the Tera Shards we don't have)
+          ("JOLLY_MINT", 1), ("TIMID_MINT", 1), ("TERA_SHARD", 5)]   # (Bulbapedia's list; 12-10: the Tera Shards too -
+#  "TERA_SHARD" draws one of the 18 types, zpower's <TYPE>_TERA_SHARD; how many Scarlet gives is our guess, SKIPPED)
 _DATA = None
 
 
@@ -153,6 +154,9 @@ def after_battle(game, info, won):
                             "Nemona: And the front desk will sign you up whenever you want a rematch. Every time - I'll be there!"])
     story = game.story_manager
     item, n = random.choice(PRIZES)
+    if item == "TERA_SHARD":
+        from src.pokemon import zpower
+        item = random.choice(sorted(zpower.CRYSTAL)) + "_TERA_SHARD"
     story.inventory[item] = story.inventory.get(item, 0) + n
     return _back(game, ["Announcer: And the winner of the Academy Ace Tournament is... %s!" % game.player_name,
                         "Receptionist: Congratulations! Here's your prize!",

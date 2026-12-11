@@ -1956,6 +1956,21 @@ for _c in _SHOPS["counters"]:
                                                 % (_c["kind"], _c["name"])))
     SHOPS_OPENED.append((_key, "counter", _c["name"]))
 
+# ---- Final pass F2 (12-10): the Academy's School Store had no one at its counter, and Nemona's house stood empty.
+# The School Store's shelf is Bulbapedia's Naranja Academy page (sources/paldea); Nemona's housekeeper is ours (the
+# game's house has no one to talk to inside - SKIPPED_TO_VERIFY.md), pointing out the painting the page mentions.
+_SCHOOL_STORE = _shelf("Fresh Water; Soda Pop; Lemonade; Moomoo Milk; Potion; Super Potion@1; Hyper Potion@4; Max Potion@7; "
+                       "Full Restore@8; Poke Ball; Great Ball@1; Ultra Ball@5; Heal Ball@1; Net Ball@2; Repeat Ball@3; "
+                       "Nest Ball@3; Luxury Ball@4; Dive Ball@5; Quick Ball@6; Dusk Ball@7; Timer Ball@8; Antidote; Burn Heal; "
+                       "Ice Heal; Awakening; Paralyze Heal; Full Heal@7; Revive; Poke Doll")
+_SS = AC["rooms"]["store"]
+_add(_SS, *_spot(_SS, 6, 1), {"text": "School Store", "action": "EVENT", "_look": CLERK,
+                              "event": {"lines": ["Clerk: Welcome to the School Store! Supplies for your adventure, and the bread's fresh."],
+                                        "stock": _stock(_SCHOOL_STORE)}})
+_add(_NH, *_spot(_NH, 14, 22), _say("Housekeeper", "Housekeeper: Welcome! Nemona's always out battling - she'll be thrilled you came by.",
+                                    "Housekeeper: That painting? Nemona's parents bought it on a trip. Some say it's a Greninja.",
+                                    _look=CLERK))
+
 # ---- Batch 6 story (12-08): Larry's Gym Test in Medali (the secret menu), Larry at the Treasure Eatery, Nemona's battle
 # with Geeta watching, Jacq's Lucky Egg, Ryme's Gym Test (three Double Battles on her stage) and Ryme. Spots: Scarlet's
 # file (paldea2/batch6/BATCH6_TIP.md). Once you sign up in the lobby, four clues give the secret order: the Sugar-N-Ice
@@ -2194,8 +2209,8 @@ _add(RB, *ORTEGA_SPOT, [
     _ev("Ortega", "sheet:g5_ortega.png", "paldea_ruchbah_starmobile", ["pd_ortega_1", "not:pd_ortega"]),
     {"text": "Ortega", "action": "EVENT", "_look": "sheet:g5_ortega.png", "condition": ["pd_ortega", "not:pd_ruchbah_lp"], "event": {
         "lines": ["Ortega: Ugh, your phone. Just answer it already.",
-                  "(Your phone buzzes.) Cassiopeia: Well done. Here's 8,000 LP for your trouble."],
-        "gift_item": {"money": 8000}, "flag": "pd_ruchbah_lp"}},   # (Cassiopeia's LP after the base, as region-paldea's cleanup 12-08)
+                  "(Your phone buzzes.) Cassiopeia: Well done. Here's 10,000 LP for your trouble."],
+        "gift_item": {"money": 10000}, "flag": "pd_ruchbah_lp"}},   # (Scarlet pays 5k/6k/7k/10k/20k by bases beaten - IGN, F3 12-10)
     _say("Ortega", "Ortega: Whatever. The Ruchbah Squad's done. ...Happy now?", _look="sheet:g5_ortega.png",
          condition=["pd_ruchbah_lp"])])
 # The Caph base (Team Star's Fighting crew, North Province Area Two; its one gate onto North Two): the same, the Barrage's
@@ -2229,8 +2244,8 @@ _add(CB, *ERI_SPOT, [
     _ev("Eri", "sheet:g5_eri.png", "paldea_caph_starmobile", ["pd_eri_1", "not:pd_eri"]),
     {"text": "Eri", "action": "EVENT", "_look": "sheet:g5_eri.png", "condition": ["pd_eri", "not:pd_caph_lp"], "event": {
         "lines": ["Eri: Someone's calling you. Go on.",
-                  "(Your phone buzzes.) Cassiopeia: Well done. Here's 9,000 LP for your trouble."],
-        "gift_item": {"money": 9000}, "flag": "pd_caph_lp"}},   # (Cassiopeia's LP after the base, as region-paldea's cleanup 12-08)
+                  "(Your phone buzzes.) Cassiopeia: Well done. Here's 20,000 LP for your trouble."],
+        "gift_item": {"money": 20000}, "flag": "pd_caph_lp"}},   # (Scarlet pays 5k/6k/7k/10k/20k by bases beaten - IGN, F3 12-10)
     _say("Eri", "Eri: The Caph Squad's finished. ...Thank you for not holding back.", _look="sheet:g5_eri.png",
          condition=["pd_caph_lp"])])
 
@@ -2881,11 +2896,6 @@ def _zero_legend(name, pid, flag, level, cond, line):
 
 
 _SC, _VI = "world:paldea_story:scarlet", "world:paldea_story:violet"
-_add(DEEP, 46, 40, [
-    _zero_legend("Koraidon", 1007, "caught_koraidon", 72, ["beat_paldea_champion", _SC],
-                 "(Koraidon waits by the machine. It wants to battle you one more time - then come along in a Poke Ball.)"),
-    _zero_legend("Miraidon", 1008, "caught_miraidon", 72, ["beat_paldea_champion", _VI],
-                 "(Miraidon waits by the machine. It wants to battle you one more time - then come along in a Poke Ball.)")])
 # (The menu-era Terapagos stood here at (54, 40): D4-D, the Indigo Disk's crystal chamber, has it now - paldea-2 12-10.)
 _zx = sorted(t for t in ((x, y) for y, r in enumerate(ZD["art"]) for x, c in enumerate(r))
              if ZD["exits"].get(ZD["art"][t[1]][t[0]]) == "PALDEA_ZERO_LAB")
@@ -2900,6 +2910,15 @@ for _i, (_nm, _pid, _fl, _cond) in enumerate((
     _dx, _dy = ((-8, 6), (8, 6), (-14, 10), (14, 10), (-14, 10), (14, 10))[_i]
     _add(ZD, _zx[0] + _dx, _zx[1] + _dy, _zero_legend(_nm, _pid, _fl, 75, _cond,
                                                       "(A Paradox Pokemon prowls near the Zero Lab... %s attacks!)" % _nm))
+
+# The other Koraidon / Miraidon (F3 12-10, Bulbapedia's Area Zero page): after The Way Home it waits on a raised spot at
+# the very bottom of Area Zero - the Depths, out from the lab's door (the plateau's own spot is ours: SKIPPED) - Lv 72,
+# back after a rest till caught (it was in the lab's machine room from the League title before).
+_add(ZD, *_spot(ZD, _zx[0], _zx[1] + 16), [
+    _zero_legend("Koraidon", 1007, "caught_koraidon", 72, ["pd_zero_koraidon", _SC],
+                 "(The other Koraidon stands on the rise, alone. It wants to battle you - then come along in a Poke Ball.)"),
+    _zero_legend("Miraidon", 1008, "caught_miraidon", 72, ["pd_zero_koraidon", _VI],
+                 "(The other Miraidon stands on the rise, alone. It wants to battle you - then come along in a Poke Ball.)")])
 
 for _sk, *_r in RUIN:   # (all four caught - none of them back: paldea_side_03's "The Ruin Legendaries" done)
     _rm = _BY_KEY[RUIN_AT[_sk]]["rooms"]["shrine_" + _sk]
@@ -3173,12 +3192,12 @@ AH["sign_events"] = {"%d,%d" % K_SIGN_1: {"text": "Signpost", "action": "EVENT",
 _rr_ch = next(c for c, t in RR["exits"].items() if t == "MOSSUI_TOWN")
 _rr_seam = sorted((x, y) for y, r in enumerate(RR["art"]) for x, c in enumerate(r) if c == _rr_ch)
 K_JACQ = _spot(RR, _rr_seam[len(_rr_seam) // 2][0] + 6, _rr_seam[len(_rr_seam) // 2][1])
-_add(RR, *K_JACQ, [{"text": "Jacq", "action": "EVENT", "_look": "sheet:kx_scientist_m.png", "condition": ["pd_kt_sign1", "not:pd_kt_egg"], "event": {
+_add(RR, *K_JACQ, [{"text": "Jacq", "action": "EVENT", "_look": "sheet:g5_jacq.png", "condition": ["pd_kt_sign1", "not:pd_kt_egg"], "event": {
     "lines": ["Jacq: Well, if it isn't my favourite student! I'm here with the school trip too - fancy a picnic under this tree?",
               "(...)", "Jacq: Huh? What's this? An Egg, right here by the basket! ...You hang on to it - I've a feeling it's meant for you."],
     "gift_egg": [387, 390, 393], "requires": ["party_room"], "fail": ["Jacq: Your party's full! Make some room and come back for this Egg."],
     "flag": "pd_kt_egg"}},
-    _say("Jacq", "Jacq: Take good care of that Egg! I'd wager it's one of Sinnoh's first partners.", _look="sheet:kx_scientist_m.png",
+    _say("Jacq", "Jacq: Take good care of that Egg! I'd wager it's one of Sinnoh's first partners.", _look="sheet:g5_jacq.png",
          condition=["pd_kt_egg"])])
 # the second signpost: Kitakami Hall, the file's su1_world_slsignboard at (1368.1, 804.1) m, up Reveler's Road
 K_SIGN_2 = (int((1368.1 - 1300.0) / 2), int((900.0 - 804.1) / 2))
@@ -4825,6 +4844,48 @@ AH["scenes"].append({
                     "Kieran: Hey... come visit Blueberry, all of you. The League Club would love to battle Paldea's best."],
                    event={"lines": ["(Nemona, Arven and Penny can be invited to Blueberry's League Club now.)"],
                           "unset_flags": ["pd_mochi_night"], "flag": "pd_mochi_done", "heal": True})]})
+# ---- Final pass (paldea-2, 12-10): Scarlet's League Reps (IGN's "Pokemon League Rep Rewards"): one beside each area's
+# Pokemon Center (Casseroya: no Center - by its trainers, Scarlet's is at Watchtower No. 2), its reward for beating every
+# Trainer the file puts in that area (svfield's areaNN). Area One's (TM082 Thunder Wave) is above. The spots are ours.
+_REPS = (   # (flag, file areas, only on these maps (None: any), Center's map, which Center (None: nearest the trainers), reward, area)
+    ("pd_rep_south2", ("area04",), None, "AREA_TWO", None, "TM027", "South Province (Area Two)"),
+    ("pd_rep_south3", ("area08",), None, "AREA_THREE", None, "SHELL_BELL", "South Province (Area Three)"),
+    ("pd_rep_south4", ("area05",), None, "AREA_FOUR", None, "ROCKY_HELMET", "South Province (Area Four)"),
+    ("pd_rep_south5", ("area07",), None, "AREA_FIVE", None, "EVIOLITE", "South Province (Area Five)"),
+    ("pd_rep_south6", ("area06",), None, "ALFORNADA", None, "TM165", "South Province (Area Six)"),
+    ("pd_rep_east1", ("area15",), None, "EAST_ONE", None, "LOADED_DICE", "East Province (Area One)"),
+    ("pd_rep_east2", ("area16",), None, "EAST_TWO", None, "TM084", "East Province (Area Two)"),
+    ("pd_rep_east3", ("area14",), None, "EAST_THREE", None, "PUNCHING_GLOVE", "East Province (Area Three)"),
+    ("pd_rep_west1", ("area09",), None, "WEST_ONE_NORTH", None, "CLEAR_AMULET", "West Province (Area One)"),
+    ("pd_rep_asado", ("area10",), None, "CASCARRAFA", (30, 31), "TM149", "the Asado Desert"),
+    ("pd_rep_west2", ("area11",), None, "PORTO_MARINADA", None, "FOCUS_SASH", "West Province (Area Two)"),
+    ("pd_rep_west3", ("area12",), None, "MEDALI", (90, 34), "AMULET_COIN", "West Province (Area Three)"),
+    ("pd_rep_dalizapa", ("area17",), ("DALIZAPA",), "DALIZAPA", None, "EXPERT_BELT", "Dalizapa Passage"),
+    ("pd_rep_glaseado", ("area17", "area19"), ("GLASEADO", "GLASEADO_NORTH", "WEST_THREE"), "GLASEADO", None, "TM143",
+     "Glaseado Mountain"),
+    ("pd_rep_north1", ("area21",), None, "NORTH_ONE", None, "TM150", "North Province (Area One)"),
+    ("pd_rep_north2", ("area22",), None, "NORTH_TWO", None, "TM156", "North Province (Area Two)"),
+    ("pd_rep_north3", ("area20",), None, "NORTH_THREE", None, "TM159", "North Province (Area Three)"),
+    ("pd_rep_casseroya", ("area18",), None, "CASSEROYA", None, "TM142", "Casseroya Lake"))
+REP_FLAGS = {}   # (flag -> the trainer flags it needs: checks read it)
+for _fl, _ar, _only, _g, _at, _gift, _nm in _REPS:
+    _ts = [t for t in _CONTENT["trainers"] if t["id"].split("_")[0] in _ar and (_only is None or t["map"] in _only)]
+    _need = ["pd_tr_" + t["id"] for t in _ts]
+    REP_FLAGS[_fl] = _need
+    _m = _BY_GEO[_g]
+    _mine = [t for t in _ts if t["map"] == _g] or _ts
+    _cx, _cy = sum(t["x"] for t in _mine) / len(_mine), sum(t["y"] for t in _mine) / len(_mine)
+    _hs = [(p["x"], p["y"]) for p in GEO[_g]["points"] if p["name"] == "pos_talk_kaifuku"]
+    _h = _at or (min(_hs, key=lambda h: (h[0] - _cx) ** 2 + (h[1] - _cy) ** 2) if _hs else (int(_cx), int(_cy)))
+    _x, _y = _spot(_m, _h[0] + 3, _h[1])
+    _add(_m, _x, _y, {"text": "League Rep", "action": "EVENT", "_look": "sheet:kx_clerk.png", "event": {
+        "lines": ["League Rep: You've beaten every Trainer in %s! For the Pokemon League - take this!" % _nm],
+        "requires": _need,
+        "fail": ["League Rep: I'm with the Pokemon League. There are %d Trainers out in %s." % (len(_need), _nm),
+                 "League Rep: Beat every one of them and come see me for a reward!"],
+        "gift_item": {_gift: 1}, "flag": _fl,
+        "done": ["League Rep: Keep battling Trainers all over Paldea - every area has a rep like me!"]}})
+
 MAPS.update({UD_KEYS[_k]: _v for _k, _v in UD.items()})   # (D4-B)
 
 

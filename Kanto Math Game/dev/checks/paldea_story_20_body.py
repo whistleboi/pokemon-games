@@ -56,9 +56,11 @@ check(not _bad, f"each level's own wild Pokemon ({_side}): Paradox ones of your 
 # the legends: your own Koraidon / Miraidon in the machine room; the Paradox legend by the lab's door; the DLC ones shut
 _mine_leg = ("Koraidon", 1007, "caught_koraidon") if _side == "SCARLET" else ("Miraidon", 1008, "caught_miraidon")
 st = town("PALDEA_ZERO_LAB", tiles_of("PALDEA_ZERO_LAB", ".", room="deep")[0], room="deep"); settle(20)
+_dlc = shown_opt(st, lambda c: ((c.get("event") or {}).get("legend") or {}).get("id") in (1024, _mine_leg[1]))
+check(_dlc[1] is None, "no legend in the machine room (Terapagos: the Indigo Disk's chamber; yours: the Depths, F3 12-10)")
+st = town("PALDEA_AREA_ZERO_DEPTHS", open_tile("PALDEA_AREA_ZERO_DEPTHS")); settle(20)   # (Bulbapedia: the bottom of Area Zero)
 k, c, on = shown_opt(st, lambda c: ((c.get("event") or {}).get("legend") or {}).get("id") == _mine_leg[1])
-_dlc = shown_opt(st, lambda c: ((c.get("event") or {}).get("legend") or {}).get("id") == 1024)
-check(on and _dlc[1] is None, f"{_mine_leg[0]} waits by the machine; no Terapagos here (the Indigo Disk's crystal chamber has it: D4-D, paldea-2 12-10)")
+check(on, f"{_mine_leg[0]} waits at the bottom of Area Zero after the ending")
 if k is not None and on:
     st.player = beside(st, k); said.clear(); st._talk(k)
     cur = until(BATTLES + ("WildBattleState",), 600)

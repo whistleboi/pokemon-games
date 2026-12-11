@@ -942,9 +942,10 @@ _rm_balls = [o for m in [_rmi] + [sm["map"] for sm in _rmi.get("story_maps") or 
 _wyn = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))["WYNDON"]   # (Galar's: the walked stadium lobby's ball, 12-07)
 _wy_balls = {k for r in (_wyn.get("rooms") or {}).values() for p in r.get("people") or [] for o in (p if isinstance(p, list) else [p])
              if isinstance(o, dict) for k in ((o.get("event") or {}).get("gift_item") or {})}
+_lev_shelf = open("dev/builders/town_maps/paldea.py", encoding="utf-8").read().split('"LEVINCIA": _shelf(', 1)[1].split('"CASCARRAFA"', 1)[0]   # (12-10: Levincia's walked Delibird Presents)
 check({"FLAME_ORB", "TOXIC_ORB"} <= {k for o in _rm_balls for k in o["event"]["gift_item"]} and "FLAME_ORB" in gifts("ULAULA_MEADOW", "alola")
       and "TOXIC_ORB" in gifts("RESOLUTION_CAVE", "alola") and {"FLAME_ORB", "TOXIC_ORB"} <= _wy_balls
-      and {e["item"] for e in _d["paldea"]["LEVINCIA"]["extra_stock"]} == {"FLAME_ORB", "TOXIC_ORB"},
+      and all(o in _lev_shelf for o in ("Toxic Orb", "Flame Orb")),
       "Flame / Toxic Orb: Reversal Mountain, Ula'ula Meadow, Resolution Cave, Wyndon Stadium, Levincia's shop")
 import json as _json
 
