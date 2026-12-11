@@ -84,7 +84,7 @@ check(by_event(st, "paldea_poppy") is None or not st._shown(next(c for c in _opt
       "Poppy waits her turn")
 e4("paldea_rika", [(340, 57), (323, 57), (232, 57), (51, 57), (980, 58)], "pd_rika", "Rika")
 e4("paldea_poppy", [(879, 58), (462, 58), (437, 58), (823, 58), (959, 59)], "pd_poppy", "Poppy")
-e4("paldea_larry_e4", [(357, 59), (741, 59), (334, 59), (398, 59), (973, 60)], "pd_larry_e4", "Larry")
+e4("paldea_larry_e4", [(357, 59), (7041, 59), (334, 59), (398, 59), (973, 60)], "pd_larry_e4", "Larry")
 e4("paldea_hassel", [(715, 60), (612, 60), (691, 60), (841, 60), (998, 61)], "pd_hassel", "Hassel")
 st = town(LG, (24, 60), room="elite"); settle(40)
 stairs = tiles_of(LG, "^", room="elite")

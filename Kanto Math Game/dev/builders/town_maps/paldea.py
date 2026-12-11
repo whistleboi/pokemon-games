@@ -3173,12 +3173,12 @@ AH["sign_events"] = {"%d,%d" % K_SIGN_1: {"text": "Signpost", "action": "EVENT",
 _rr_ch = next(c for c, t in RR["exits"].items() if t == "MOSSUI_TOWN")
 _rr_seam = sorted((x, y) for y, r in enumerate(RR["art"]) for x, c in enumerate(r) if c == _rr_ch)
 K_JACQ = _spot(RR, _rr_seam[len(_rr_seam) // 2][0] + 6, _rr_seam[len(_rr_seam) // 2][1])
-_add(RR, *K_JACQ, [{"text": "Jacq", "action": "EVENT", "_look": "sheet:kx_scientist_m.png", "condition": ["pd_kt_sign1", "not:pd_kt_egg"], "event": {
+_add(RR, *K_JACQ, [{"text": "Jacq", "action": "EVENT", "_look": "sheet:g5_jacq.png", "condition": ["pd_kt_sign1", "not:pd_kt_egg"], "event": {
     "lines": ["Jacq: Well, if it isn't my favourite student! I'm here with the school trip too - fancy a picnic under this tree?",
               "(...)", "Jacq: Huh? What's this? An Egg, right here by the basket! ...You hang on to it - I've a feeling it's meant for you."],
     "gift_egg": [387, 390, 393], "requires": ["party_room"], "fail": ["Jacq: Your party's full! Make some room and come back for this Egg."],
     "flag": "pd_kt_egg"}},
-    _say("Jacq", "Jacq: Take good care of that Egg! I'd wager it's one of Sinnoh's first partners.", _look="sheet:kx_scientist_m.png",
+    _say("Jacq", "Jacq: Take good care of that Egg! I'd wager it's one of Sinnoh's first partners.", _look="sheet:g5_jacq.png",
          condition=["pd_kt_egg"])])
 # the second signpost: Kitakami Hall, the file's su1_world_slsignboard at (1368.1, 804.1) m, up Reveler's Road
 K_SIGN_2 = (int((1368.1 - 1300.0) / 2), int((900.0 - 804.1) / 2))
@@ -4825,6 +4825,48 @@ AH["scenes"].append({
                     "Kieran: Hey... come visit Blueberry, all of you. The League Club would love to battle Paldea's best."],
                    event={"lines": ["(Nemona, Arven and Penny can be invited to Blueberry's League Club now.)"],
                           "unset_flags": ["pd_mochi_night"], "flag": "pd_mochi_done", "heal": True})]})
+# ---- Final pass (paldea-2, 12-10): Scarlet's League Reps (IGN's "Pokemon League Rep Rewards"): one beside each area's
+# Pokemon Center (Casseroya: no Center - by its trainers, Scarlet's is at Watchtower No. 2), its reward for beating every
+# Trainer the file puts in that area (svfield's areaNN). Area One's (TM082 Thunder Wave) is above. The spots are ours.
+_REPS = (   # (flag, file areas, only on these maps (None: any), Center's map, which Center (None: nearest the trainers), reward, area)
+    ("pd_rep_south2", ("area04",), None, "AREA_TWO", None, "TM027", "South Province (Area Two)"),
+    ("pd_rep_south3", ("area08",), None, "AREA_THREE", None, "SHELL_BELL", "South Province (Area Three)"),
+    ("pd_rep_south4", ("area05",), None, "AREA_FOUR", None, "ROCKY_HELMET", "South Province (Area Four)"),
+    ("pd_rep_south5", ("area07",), None, "AREA_FIVE", None, "EVIOLITE", "South Province (Area Five)"),
+    ("pd_rep_south6", ("area06",), None, "ALFORNADA", None, "TM165", "South Province (Area Six)"),
+    ("pd_rep_east1", ("area15",), None, "EAST_ONE", None, "LOADED_DICE", "East Province (Area One)"),
+    ("pd_rep_east2", ("area16",), None, "EAST_TWO", None, "TM084", "East Province (Area Two)"),
+    ("pd_rep_east3", ("area14",), None, "EAST_THREE", None, "PUNCHING_GLOVE", "East Province (Area Three)"),
+    ("pd_rep_west1", ("area09",), None, "WEST_ONE_NORTH", None, "CLEAR_AMULET", "West Province (Area One)"),
+    ("pd_rep_asado", ("area10",), None, "CASCARRAFA", (30, 31), "TM149", "the Asado Desert"),
+    ("pd_rep_west2", ("area11",), None, "PORTO_MARINADA", None, "FOCUS_SASH", "West Province (Area Two)"),
+    ("pd_rep_west3", ("area12",), None, "MEDALI", (90, 34), "AMULET_COIN", "West Province (Area Three)"),
+    ("pd_rep_dalizapa", ("area17",), ("DALIZAPA",), "DALIZAPA", None, "EXPERT_BELT", "Dalizapa Passage"),
+    ("pd_rep_glaseado", ("area17", "area19"), ("GLASEADO", "GLASEADO_NORTH", "WEST_THREE"), "GLASEADO", None, "TM143",
+     "Glaseado Mountain"),
+    ("pd_rep_north1", ("area21",), None, "NORTH_ONE", None, "TM150", "North Province (Area One)"),
+    ("pd_rep_north2", ("area22",), None, "NORTH_TWO", None, "TM156", "North Province (Area Two)"),
+    ("pd_rep_north3", ("area20",), None, "NORTH_THREE", None, "TM159", "North Province (Area Three)"),
+    ("pd_rep_casseroya", ("area18",), None, "CASSEROYA", None, "TM142", "Casseroya Lake"))
+REP_FLAGS = {}   # (flag -> the trainer flags it needs: checks read it)
+for _fl, _ar, _only, _g, _at, _gift, _nm in _REPS:
+    _ts = [t for t in _CONTENT["trainers"] if t["id"].split("_")[0] in _ar and (_only is None or t["map"] in _only)]
+    _need = ["pd_tr_" + t["id"] for t in _ts]
+    REP_FLAGS[_fl] = _need
+    _m = _BY_GEO[_g]
+    _mine = [t for t in _ts if t["map"] == _g] or _ts
+    _cx, _cy = sum(t["x"] for t in _mine) / len(_mine), sum(t["y"] for t in _mine) / len(_mine)
+    _hs = [(p["x"], p["y"]) for p in GEO[_g]["points"] if p["name"] == "pos_talk_kaifuku"]
+    _h = _at or (min(_hs, key=lambda h: (h[0] - _cx) ** 2 + (h[1] - _cy) ** 2) if _hs else (int(_cx), int(_cy)))
+    _x, _y = _spot(_m, _h[0] + 3, _h[1])
+    _add(_m, _x, _y, {"text": "League Rep", "action": "EVENT", "_look": "sheet:kx_clerk.png", "event": {
+        "lines": ["League Rep: You've beaten every Trainer in %s! For the Pokemon League - take this!" % _nm],
+        "requires": _need,
+        "fail": ["League Rep: I'm with the Pokemon League. There are %d Trainers out in %s." % (len(_need), _nm),
+                 "League Rep: Beat every one of them and come see me for a reward!"],
+        "gift_item": {_gift: 1}, "flag": _fl,
+        "done": ["League Rep: Keep battling Trainers all over Paldea - every area has a rep like me!"]}})
+
 MAPS.update({UD_KEYS[_k]: _v for _k, _v in UD.items()})   # (D4-B)
 
 

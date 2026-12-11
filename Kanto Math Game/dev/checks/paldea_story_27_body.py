@@ -1,6 +1,6 @@
 # Paldea's walked story, part 27 (12-09): D2's second half, from part 26's save. Perrin the photographer (Mossui Town) and the
 # Bloodmoon Beast: her battle, the Timeless Woods' Ariados, the photos in the fog, catching Ursaluna, her Choice Scarf and
-# Hisuian Growlithe; the Glitterati's seven meetings (Billy and O'Nare), Kitakami to the Great Crater.
+# Hisuian Growlithe. (The Glitterati's seven meetings moved to part 27b, 12-10, for time.)
 # Maps: dev/builders/town_maps/paldea.py ("D2"). Glue after harness_head.py:  bash dev/checks/run.sh paldea_story_27
 exec(open("dev/checks/paldea_story_lib.py", encoding="utf-8").read())
 _gs_from = gs_load_save(26)
@@ -81,24 +81,6 @@ _g = [p for p in list(story.player_team) + list(story.pc_pokemon) if p and int(p
 check(story.inventory.get("CHOICE_SCARF", 0) > _had and len(_g) > _n58 and int(_g[-1].id) == 2039
       and int(_g[-1].level) == 15, f"a Choice Scarf and a Hisuian Growlithe Lv 15 ({_g and (_g[-1].id, _g[-1].level)})")
 
-print("95) The Glitterati: Billy and O'Nare's seven meetings, Kitakami to the Great Crater")
-GL = ((1, "KITAKAMI", "battle", [(53, 65)]), (2, "PALDEA_NORTH_TWO", "BIG_PEARL", 15), (3, "PALDEA_AREA_ONE_EAST", "NUGGET", 15),
-      (4, "APPLE_HILLS", "battle", [(53, 65)]), (5, "PALDEA_CASSEROYA", "PEARL_STRING", 10), (6, "PALDEA_GLASEADO_NORTH", "BIG_NUGGET", 10),
-      (7, "PALDEA_AREA_THREE", "battle", [(930, 65), (53, 69)]))
-st = town("APPLE_HILLS", open_tile("APPLE_HILLS")); settle(20)
-check(not any(st._shown(c) for o in st.people.values() for c in _opts(o) if isinstance(c, dict) and c.get("text") == "O'Nare"),
-      "O'Nare isn't in Apple Hills before the first meeting")
-for n, area, what, x in GL:
-    if what == "battle":
-        check(talk_event(area, "glitterati_%d" % n), f"meeting {n}: O'Nare challenges you ({area})")
-        fight(x, f"O'Nare, meeting {n} ({x})")
-    else:
-        _had = story.inventory.get(what, 0)
-        check(talk_to(area, "O'Nare") is not None and story.inventory.get(what, 0) == _had + x, f"meeting {n}: {x} x {what} ({area}) {said[-1:]}")
-    check(flags.get("pd_gl_%d" % n), f"meeting {n} done")
-_had = story.inventory.get("BIG_NUGGET", 0)
-check(talk_to("PALDEA_AREA_THREE", "O'Nare") is not None and flags.get("pd_gl_prize") and story.inventory.get("BIG_NUGGET", 0) == _had + 25,
-      f"the last meeting's prize: 25 Big Nuggets {said[-1:]}")
 gs_write_save(27)
 if not GS_MAKING:
     print(f"##### {len(fails)} failures")

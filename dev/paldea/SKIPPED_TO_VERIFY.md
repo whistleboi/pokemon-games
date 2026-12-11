@@ -547,3 +547,20 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 - The morning is one scene on the plaza: everyone is themselves again, pd_mochi_night is cleared (the tint goes off) and the team is healed. The walk home isn't shown.
 - The League Club: Nemona, Arven and Penny can be invited only after pd_mochi_done (blueberry_club.AFTER_MOCHI), as Scarlet does.
 - The old menu Loyalty Plaza (paldea_area_data KITAKAMI_LOYALTY_PLAZA) has lost its Pecharunt boss. The area itself is unreachable and still listed.
+
+## Final pass, batch 1 (paldea-2, 12-10; triage bucket A items 1-9, 15, 18)
+Fixed:
+- The content reader knows Tera Shards (zpower's <TYPE>_TERA_SHARD) and the item evolutions pokemon_levels.json adds. The four content sets were re-read; no saved ball flag moved. Newly placed: Paldea +43, Kitakami +19, Terarium +145, Underdepths +31.
+- The Gold Bottle Cap (every IV to 31) is a real item; its Terarium ball is placed and the Ace Tournament gives it.
+- Paldean Tauros: the forms data is 2055 Aqua / 2056 Blaze / 2057 Combat. The raid tables and the walked fields used 2055 for Combat; both now use 2057. Dendra's team was already right.
+- Larry's Oricorio is Pom-Pom (7041). Kitakami's Oricorio is Sensu (7043), its Lycanroc Midday and Midnight (7044). The Navi base's Star Barrage Wooper is Paldean (2058).
+- Kitakami's Jacq wears g5_jacq.
+- Town music: svmusic skipped Scarlet's silent variants wrongly. Cascarrafa (west_c02) and Levincia (east_c03) now have their own tracks; Artazon plays the East towns' track, as the file says.
+- League Reps: 18 more, beside each area's Pokemon Center (Casseroya: by its trainers). Rewards are from IGN's list. Check paldea_final_1.
+Still to verify:
+- Kitakami's Midnight Lycanroc is in the pool all day at Midday's weight; Scarlet has it at night only.
+- How many Tera Shards the Ace Tournament gives (we give 5 of a random type). The Gym rematch inspections still give no shards, and raid rewards are bucket B1.
+- Where each League Rep stands is ours (beside the Center the file puts nearest that area's trainers; Asado's at Cascarrafa North, West Three's at Medali East as IGN says). Which trainers count is the file's areaNN; Dalizapa vs Glaseado are split by our maps.
+- Music: Medali's WEST_T06 plays Porto Marinada's track and Dalizapa plays North Province's (the file's). Cortondo still has no town zone. Poco Path's lighthouse and the League themes are unchecked.
+- Still not placed: the Masterpiece Teacup and the Berry / Love / Clover / Flower Sweets (no evolution for them in our data), the Stellar Tera Shard (no Stellar Tera Type), and the Gimmighoul Coins, Murkrow Bauble and Meditite Sweat (bucket C).
+- Iono's fans already battle as "Iono Fan". The "Passerby" seen was the map person's name.
