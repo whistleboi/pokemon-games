@@ -64,7 +64,9 @@ SPECIAL_RIBBONS = {"GORGEOUS": "Gorgeous Ribbon", "ROYAL": "Royal Ribbon", "GORG
                    "EFFORT": "Effort Ribbon",
                    # (Alola batch 19, Ultra Sun / Ultra Moon's: src/world/alola_ribbons.py)
                    "BEST_FRIENDS": "Best Friends Ribbon", "ALOLA_CHAMPION": "Alola Champion Ribbon",
-                   "BATTLE_TREE_GREAT": "Battle Tree Great Ribbon", "BATTLE_TREE_MASTER": "Battle Tree Master Ribbon"}   # (given, Platinum's Julia and Dr. Footstep: Sinnoh 11-25; the line below:
+                   "BATTLE_TREE_GREAT": "Battle Tree Great Ribbon", "BATTLE_TREE_MASTER": "Battle Tree Master Ribbon",
+                   # (Kalos 12-11, X's Battle Maison: a Chatelaine beaten - Normal, then Super: frontier.after_battle)
+                   "SKILLFUL_BATTLER": "Skillful Battler Ribbon", "EXPERT_BATTLER": "Expert Battler Ribbon"}   # (given, Platinum's Julia and Dr. Footstep: Sinnoh 11-25; the line below:
                                                                                     #  not won: Platinum's Ribbon Syndicate, Sinnoh 11-24)
 
 
