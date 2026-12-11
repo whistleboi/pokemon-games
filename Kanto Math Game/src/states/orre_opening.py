@@ -43,7 +43,7 @@ class OrreOpeningState(GameState):
         self.out_t = None
         self.sparks = []
         A = game.assets.assets_dir
-        load = lambda *p: pygame.image.load(os.path.join(A, *p)).convert_alpha()
+        load = lambda *p: pygame.image.load(os.path.join(A, "graphics", *p)).convert_alpha()   # (tiles/, sprites/ under graphics/ since 12-09)
         try:
             ground = load("tiles", "orre_ground", "131.png")
             top = load("tiles", "orre_top", "131.png")

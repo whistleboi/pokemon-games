@@ -120,7 +120,7 @@ def facing(face, yaw_deg):
 # stick (Scarlet's field_camera: RotationTurn 90 degrees a second, kanto_handoff/paldea_rom_tools/svbfbs.py cameras); here a
 # button (or C) turns it a quarter at a time, clockwise. In a town or a room (fixed()) the camera looks that way and the
 # arrows go by the screen, up away from the camera; on a route it stays behind you, turned by that much more.
-SWING_REGIONS = {"HISUI", "PALDEA"}
+SWING_REGIONS = {"HISUI", "PALDEA", "GALAR"}   # (Galar added 12-10, Jordan: "add the same camera function to galar")
 SWING_EASE = 0.22   # (how far the shown turn moves toward the chosen one each frame)
 SWING_NAMES = {0: "N", 270: "E", 180: "S", 90: "W"}   # (a yaw of -90 looks east: goal((1, 0)))
 
@@ -141,14 +141,61 @@ def locked(state):
 
 
 def swing(state):
-    """Turn the camera a quarter, clockwise: looking north -> east -> south -> west."""
+    """Turn the camera a quarter, clockwise: looking north -> east -> south -> west (from a dragged angle: the next
+    quarter clockwise of it)."""
     if locked(state):
         return
-    state._cam_swing = (getattr(state, "_cam_swing", 0) - 90) % 360
+    s = float(getattr(state, "_cam_swing", 0) or 0)
+    state._cam_swing = (math.ceil(s / 90.0 - 1e-6) * 90 - 90) % 360
+
+
+def quarter(state):
+    """The camera's chosen turn to the nearest quarter (0, 90, 180, 270)."""
+    return int(round(float(getattr(state, "_cam_swing", 0) or 0) / 90.0)) * 90 % 360
 
 
 def swing_name(state):
-    return SWING_NAMES.get(getattr(state, "_cam_swing", 0) % 360, "N")
+    return SWING_NAMES.get(quarter(state), "N")
+
+
+# 12-10, Jordan: "could you allow for middle mouse button to freely pivot the camera? the camera swapping is janky and feels
+# too much like N64 era". Held middle mouse and dragged: left / right turns the camera round you any amount (the same
+# _cam_swing the CAMERA button turns by quarters), up / down tips it lower or higher (_cam_tilt, degrees added to the
+# camera's pitch in live3d.play_cam). Only where the camera turns at all (can_swing: Hisui, Paldea, Galar).
+DRAG_YAW = 0.35    # (degrees a pixel dragged across)
+DRAG_TILT = 0.25   # (degrees a pixel dragged up / down)
+TILT_RANGE = (-20.0, 35.0)   # (how far below / above the camera's own angle)
+
+
+def mouse(state, game, e, live=True):
+    """A mouse event for the middle-button camera drag: True when it was used (the caller skips it)."""
+    import pygame
+    if e.type == pygame.MOUSEBUTTONDOWN and getattr(e, "button", 0) == 2:
+        if live and can_swing(game) and not locked(state):
+            state._cam_drag = True
+            return True
+        return False
+    if e.type == pygame.MOUSEBUTTONUP and getattr(e, "button", 0) == 2:
+        was = bool(getattr(state, "_cam_drag", False))
+        state._cam_drag = False
+        return was
+    if e.type == pygame.MOUSEMOTION and getattr(state, "_cam_drag", False):
+        if not (getattr(e, "buttons", (0, 1, 0)) or (0, 1, 0))[1]:   # (let go outside the window)
+            state._cam_drag = False
+            return False
+        dx, dy = e.rel
+        state._cam_swing = (float(getattr(state, "_cam_swing", 0) or 0) - dx * DRAG_YAW) % 360
+        t = float(getattr(state, "_cam_tilt", 0.0) or 0.0) + dy * DRAG_TILT
+        state._cam_tilt = max(TILT_RANGE[0], min(TILT_RANGE[1], t))
+        return True
+    return False
+
+
+def tilt(state):
+    """Degrees the dragged camera is tipped by (added to its pitch), 0 where it can't turn."""
+    if state is None or not can_swing(getattr(state, "game", None)) or locked(state):
+        return 0.0
+    return float(getattr(state, "_cam_tilt", 0.0) or 0.0)
 
 
 def swung(state, game):
@@ -156,7 +203,7 @@ def swung(state, game):
     goal_deg = getattr(state, "_cam_swing", 0) if can_swing(game) and not locked(state) else 0
     cur = getattr(state, "_cam_swing_shown", None)
     cur = goal_deg if cur is None else cur + ((goal_deg - cur + 540) % 360 - 180) * SWING_EASE
-    if abs((goal_deg - cur + 540) % 360 - 180) < 0.5:
+    if abs((goal_deg - cur + 540) % 360 - 180) < 0.5 or getattr(state, "_cam_drag", False):   # (dragged: right under the mouse)
         cur = goal_deg
     state._cam_swing_shown = cur
     return cur
@@ -164,7 +211,7 @@ def swung(state, game):
 
 def look_face(state, game):
     """The map way the camera looks along when turned (north (0, -1) unturned): for the arrows in a town or a room."""
-    s = (getattr(state, "_cam_swing", 0) if can_swing(game) and not locked(state) else 0)
+    s = (quarter(state) if can_swing(game) and not locked(state) else 0)   # (a dragged angle: the nearest quarter)
     tm = getattr(state, "town_map", None) or {}   # (a map's "cam_turn": its camera turned for good - Stow-on-Side Gym, 12-09)
     m = ((tm.get("rooms") or {}).get(state.room) if getattr(state, "room", None) else tm) or {}
     s = int(s + int(float(m.get("cam_turn") or 0))) % 360

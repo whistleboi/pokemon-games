@@ -325,7 +325,9 @@ def _handoff():
     return os.path.join(d, "kanto_handoff")
 
 
-TILE_CACHE = os.path.join(_handoff(), "encyclopedia_tiles", "Kanto Math Game", "assets", "graphics", "tiles")
+TILE_CACHE = os.path.join(_handoff(), "encyclopedia_tiles", "Kanto Math Game", "assets", "tiles")   # (the copy keeps the old layout: the 12-09 assets tidy moved only the repo's own folders)
+if not os.path.isdir(TILE_CACHE):
+    TILE_CACHE = os.path.join(_handoff(), "encyclopedia_tiles", "Kanto Math Game", "assets", "graphics", "tiles")
 
 
 def tile_path(f):

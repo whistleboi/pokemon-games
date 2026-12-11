@@ -3973,7 +3973,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return
         if self.mode not in ("WALKUP", "SWARM"):   # (not while wild ones walk up to you or battle you on the map)
             events = [e for e in events if not self._qp_event(e)]  # (the POKEMON button and its list first)
+        from src.world import third_cam as _tcm
         for e in events:
+            if _tcm.mouse(self, self.game, e, self._dl_live()):   # (middle mouse held: the camera turned freely, 12-10)
+                continue
             if e.type == pygame.MOUSEBUTTONUP and e.button == 1:
                 self._map_press = False
             if self.dialogue_box.visible:  # a tap anywhere (or Enter) moves the text on
