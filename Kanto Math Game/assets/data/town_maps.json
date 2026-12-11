@@ -2767700,9 +2767700,9 @@
        "team": [
         765,
         460,
-        130,
         855,
         591,
+        130,
         911
        ],
        "levels": [
@@ -2767717,25 +2767717,25 @@
         "906": [
          765,
          460,
-         130,
          855,
          591,
+         130,
          911
         ],
         "909": [
          765,
          460,
-         130,
          855,
+         229,
          591,
          914
         ],
         "912": [
          765,
          460,
-         130,
          855,
-         591,
+         130,
+         229,
          908
         ]
        },
@@ -2767785,9 +2767785,9 @@
        "team": [
         765,
         460,
-        130,
         855,
         591,
+        130,
         911
        ],
        "levels": [
@@ -2767802,25 +2767802,25 @@
         "906": [
          765,
          460,
-         130,
          855,
          591,
+         130,
          911
         ],
         "909": [
          765,
          460,
-         130,
          855,
+         229,
          591,
          914
         ],
         "912": [
          765,
          460,
-         130,
          855,
-         591,
+         130,
+         229,
          908
         ]
        },
@@ -2779693,6 +2779693,14 @@
      "event": {
       "flag": "pd_klawf_1",
       "battle": {
+       "movesets": {
+        "950": [
+         "VICE-GRIP",
+         "ROCK-SMASH",
+         "BLOCK",
+         "ROCK-TOMB"
+        ]
+       },
        "name": "Klawf",
        "class": "POKEMON",
        "sprite": "mon:950",
@@ -2779732,6 +2779740,14 @@
       "flag": "pd_klawf",
       "heal": true,
       "battle": {
+       "movesets": {
+        "950": [
+         "VICE-GRIP",
+         "ROCK-SMASH",
+         "BLOCK",
+         "ROCK-TOMB"
+        ]
+       },
        "name": "Klawf",
        "class": "POKEMON",
        "sprite": "mon:950",
@@ -2811465,6 +2811481,14 @@
       "flag": "pd_bombirdier",
       "heal": true,
       "battle": {
+       "movesets": {
+        "962": [
+         "ROCK-THROW",
+         "WING-ATTACK",
+         "PLUCK",
+         "TORMENT"
+        ]
+       },
        "name": "Bombirdier",
        "class": "POKEMON",
        "sprite": "mon:962",
@@ -2845730,6 +2845754,14 @@
       "flag": "pd_orthworm",
       "heal": true,
       "battle": {
+       "movesets": {
+        "968": [
+         "IRON-TAIL",
+         "HEADBUTT",
+         "WRAP",
+         "SANDSTORM"
+        ]
+       },
        "name": "Orthworm",
        "class": "POKEMON",
        "sprite": "mon:968",
@@ -2859262,6 +2859294,14 @@
       "flag": "pd_tusk",
       "heal": true,
       "battle": {
+       "movesets": {
+        "984": [
+         "RAPID-SPIN",
+         "BRICK-BREAK",
+         "KNOCK-OFF",
+         "STOMPING-TANTRUM"
+        ]
+       },
        "name": "Great Tusk",
        "class": "POKEMON",
        "sprite": "mon:984",
@@ -2859309,6 +2859349,14 @@
       "flag": "pd_tusk",
       "heal": true,
       "battle": {
+       "movesets": {
+        "990": [
+         "RAPID-SPIN",
+         "IRON-HEAD",
+         "KNOCK-OFF",
+         "STOMPING-TANTRUM"
+        ]
+       },
        "name": "Iron Treads",
        "class": "POKEMON",
        "sprite": "mon:990",
@@ -2893839,10 +2893887,10 @@
      "event": {
       "lines": [
        "Ortega: Ugh, your phone. Just answer it already.",
-       "(Your phone buzzes.) Cassiopeia: Well done. Here's 8,000 LP for your trouble."
+       "(Your phone buzzes.) Cassiopeia: Well done. Here's 10,000 LP for your trouble."
       ],
       "gift_item": {
-       "money": 8000
+       "money": 10000
       },
       "flag": "pd_ruchbah_lp"
      }
@@ -2895085,10 +2895133,10 @@
      "event": {
       "lines": [
        "Eri: Someone's calling you. Go on.",
-       "(Your phone buzzes.) Cassiopeia: Well done. Here's 9,000 LP for your trouble."
+       "(Your phone buzzes.) Cassiopeia: Well done. Here's 20,000 LP for your trouble."
       ],
       "gift_item": {
-       "money": 9000
+       "money": 20000
       },
       "flag": "pd_caph_lp"
      }
@@ -2917321,6 +2917369,14 @@
       "flag": "pd_dondozo",
       "heal": true,
       "battle": {
+       "movesets": {
+        "978": [
+         "MUDDY-WATER",
+         "ICY-WIND",
+         "TAUNT",
+         "DRAGON-PULSE"
+        ]
+       },
        "name": "Tatsugiri",
        "class": "POKEMON",
        "sprite": "mon:978",
@@ -2932503,7 +2932559,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............ccc......................cccccc......cccc.....................ccccccccccccccccc............ccccccccccccccccccccccccccccccccccccccccccccccc................c..cccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............ccc........................cccccccccccccc.....................ccccccccccccccccc...........ccccccccccccccccccccccccccccccccccccccccccccccc.................c.ccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...h....................................cccccccccccc......................ccccccccccccccc............ccccccccccccccccccccccccccccccccccccccccccccccc................c..ccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................cccccccccccc.....................cccccccccccccc............ccccccccccccccccccccccccccccccccccccccccccccc..................c...ccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................................N...cccccccccccc.....................cccccccccccccc............ccccccccccccccccccccccccccccccccccccccccccccc..................c...ccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................cccccccccc./....................cccccccccccccc............ccccccccccccccccccccccccccccccccccccccccccccc...................c..cccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........c............................ccccccccc.c.....................ccccccccccc..............cccccccccccccccccccccccccccccccccccccccccccc...................c...cccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........................................cccccccc.c......................ccccccccc..............ccccccccccccccccccccc.cccccccccccccccc.............................ccccccccccccccccccccccccccc",
@@ -2932954,6 +2933010,64 @@
      }
     }
    },
+   [
+    {
+     "text": "Koraidon",
+     "action": "EVENT",
+     "color": "RED",
+     "_look": "mon:1007",
+     "condition": [
+      "pd_zero_koraidon",
+      "world:paldea_story:scarlet",
+      {
+       "any": [
+        "not:caught_koraidon",
+        "legend_back:caught_koraidon"
+       ]
+      }
+     ],
+     "event": {
+      "world": "kalos_story",
+      "lines": [
+       "(The other Koraidon stands on the rise, alone. It wants to battle you - then come along in a Poke Ball.)"
+      ],
+      "legend": {
+       "id": 1007,
+       "name": "Koraidon",
+       "level": 72,
+       "victory_flag": "caught_koraidon"
+      }
+     }
+    },
+    {
+     "text": "Miraidon",
+     "action": "EVENT",
+     "color": "RED",
+     "_look": "mon:1008",
+     "condition": [
+      "pd_zero_koraidon",
+      "world:paldea_story:violet",
+      {
+       "any": [
+        "not:caught_miraidon",
+        "legend_back:caught_miraidon"
+       ]
+      }
+     ],
+     "event": {
+      "world": "kalos_story",
+      "lines": [
+       "(The other Miraidon stands on the rise, alone. It wants to battle you - then come along in a Poke Ball.)"
+      ],
+      "legend": {
+       "id": 1008,
+       "name": "Miraidon",
+       "level": 72,
+       "victory_flag": "caught_miraidon"
+      }
+     }
+    }
+   ],
    {
     "text": "Penny",
     "action": "EVENT",
@@ -2933695,7 +2933809,7 @@
      "ccccccccccc........................c............................c..........cc.ccc.cc.cc.cc.ccccccccc",
      "ccccccccc..........................c............................c..........cc.ccc.cc.cc.cc.ccccccccc",
      "cccccccc............................c..........................c...........cc.ccc.cc.cc.cc.ccccccccc",
-     "cccccc..............................c.........N...N............c...........cc.ccc.cc.cc.cc.ccccccccc",
+     "cccccc..............................c.............N............c...........cc.ccc.cc.cc.cc.ccccccccc",
      "ccc..................................c........................c............cc.ccc.cc.cc.cc.ccccccccc",
      "cc....................................c......................c............cccccccccccccccccccccccccc",
      "ccccccccc.cc.cc.cc.ccc.cc............cc......................c....................................cc",
@@ -2933782,64 +2933896,6 @@
        ]
       }
      },
-     [
-      {
-       "text": "Koraidon",
-       "action": "EVENT",
-       "color": "RED",
-       "_look": "mon:1007",
-       "condition": [
-        "beat_paldea_champion",
-        "world:paldea_story:scarlet",
-        {
-         "any": [
-          "not:caught_koraidon",
-          "legend_back:caught_koraidon"
-         ]
-        }
-       ],
-       "event": {
-        "world": "kalos_story",
-        "lines": [
-         "(Koraidon waits by the machine. It wants to battle you one more time - then come along in a Poke Ball.)"
-        ],
-        "legend": {
-         "id": 1007,
-         "name": "Koraidon",
-         "level": 72,
-         "victory_flag": "caught_koraidon"
-        }
-       }
-      },
-      {
-       "text": "Miraidon",
-       "action": "EVENT",
-       "color": "RED",
-       "_look": "mon:1008",
-       "condition": [
-        "beat_paldea_champion",
-        "world:paldea_story:violet",
-        {
-         "any": [
-          "not:caught_miraidon",
-          "legend_back:caught_miraidon"
-         ]
-        }
-       ],
-       "event": {
-        "world": "kalos_story",
-        "lines": [
-         "(Miraidon waits by the machine. It wants to battle you one more time - then come along in a Poke Ball.)"
-        ],
-        "legend": {
-         "id": 1008,
-         "name": "Miraidon",
-         "level": 72,
-         "victory_flag": "caught_miraidon"
-        }
-       }
-      }
-     ],
      [
       {
        "text": "AI Professor Sada",
