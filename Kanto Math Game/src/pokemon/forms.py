@@ -294,6 +294,15 @@ def mark_trainer_team(team, trainer_info):
     for p, item in [pi for key in ("team_items", "held") for pi in zip(team, (trainer_info or {}).get(key) or [])]:
         if p and item:
             p.held_item = item
+    # Natures and effort values by team slot ("team_natures": ["ADAMANT", ...] - a Mint's way, items.NATURE_STATS; "team_evs":
+    # [{"ATTACK": 252, ...}, ...]): X's Battle Maison sets (kalos_maison.json, 12-11)
+    for p, nat in zip(team, (trainer_info or {}).get("team_natures") or []):
+        if p and nat:
+            p.mint = nat
+    for p, evs in zip(team, (trainer_info or {}).get("team_evs") or []):
+        if p and evs:
+            p.evs = dict(evs)
+            p.current_hp = p.get_max_hp()
     # ...and by species ("held_items": {"58": "ORAN_BERRY"}: Black 2's / White's own, unova_trainers.py; the Black Tower's) -
     # 11-30: the data had them, nothing gave them out
     held = (trainer_info or {}).get("held_items") or {}
