@@ -25,7 +25,8 @@ STARTERS = {"1": 810, "2": 813, "3": 816, "A": 810, "B": 813, "C": 816}
 SPECIAL = {
     "Leon": ("PKMN_TRAINER", "leon.png", [("TRID_CHAMPION_TN0%s" % k, None, k) for k in "123"]),
     "Hop": ("PKMN_TRAINER", "hop.png", [("TRID_RIVAL_TN%s%s" % (k, v), "SWORD" if v == "K" else "SHIELD", k)
-                                        for k in "ABC" for v in "KT"]),
+                                        for k in "ABC" for v in "KT"]),   # (Shield's TRID_RIVAL_TN*_2 are the same
+    #  teams as his first, Lv 68-70 - checked in the file 12-10, so his after-Star-Tournament teams match on purpose)
     "Bede": ("GYM_LEADER", "bede.png", [("TRID_SENIOR_TN", None, None)]),
     "Milo": ("GYM_LEADER", "milo.png", [("TRID_GYM01L_TN", "SWORD", None), ("TRID_GYM01L_TNT", "SHIELD", None)]),
     "Nessa": ("GYM_LEADER", "nessa.png", [("TRID_GYM02L_TN", None, None)]),
