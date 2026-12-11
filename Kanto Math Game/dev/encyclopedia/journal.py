@@ -42,7 +42,8 @@ def place_link(k, slug):
     if not isinstance(k, str):
         return ""
     nm = (F.PLACES.get(k) or {}).get("route_name") or k.replace("_", " ").title()
-    return f'<a href="#place-{slug(k)}">{B.esc(F.fix(nm))}</a>' if k in F.MAPS else B.esc(F.fix(nm))
+    has_page = k in B.PLACE_ID if B.PLACE_ID else k in F.MAPS   # (a map with no place page yet, e.g. one still being built, stays plain text)
+    return f'<a href="#place-{slug(k)}">{B.esc(F.fix(nm))}</a>' if has_page else B.esc(F.fix(nm))
 
 
 def cond_words(c, slug):
