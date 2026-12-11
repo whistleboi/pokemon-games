@@ -489702,7 +489702,7 @@
      "ccccccccccc........c.ccccccccccc",
      "ccccccccccc........c.ccccccccccc",
      "ccccccccccc........c.ccccccccccc",
-     "ccccccccccc..........ccccccccccc",
+     "cccccccccccN.........ccccccccccc",
      "ccccccccccc..........ccccccccccc",
      "cccccccccccc........cccccccccccc",
      "ccccccccccc..........ccccccccccc",
@@ -490940,6 +490940,36 @@
         ]
        },
        "_look": "sheet:b2_c359.png"
+      }
+     ],
+     [
+      {
+       "text": "Decolore ferry sailor",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "The ferry to the Decolore Islands only sails for Trainers who've beaten the Champion."
+        ]
+       },
+       "condition": [
+        "not:beat_unova_champion"
+       ],
+       "_look": "sheet:b2_c71.png"
+      },
+      {
+       "text": "Decolore ferry sailor ",
+       "action": "EVENT",
+       "condition": [
+        "beat_unova_champion"
+       ],
+       "_look": "sheet:b2_c71.png",
+       "event": {
+        "lines": [
+         "Sailing for the colorful Decolore Islands! All aboard!"
+        ],
+        "heal": true,
+        "travel": "DECOLORE_FERRY"
+       }
       }
      ],
      {
