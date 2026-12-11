@@ -574,6 +574,7 @@ MORE_ITEMS = {**{k: {"price": 20000, "text": (f"Its scent gives a Pokemon a {n.t
                                                "Its scent clears a Pokemon's Mint nature, so no stat is raised or lowered.")}
                  for k, n in MINTS.items() for s in [NATURE_STATS[n]]},
               "BOTTLE_CAP": {"price": 20000, "text": "A shiny cap. It raises a Pokemon's weakest gene (IV) all the way."},
+              "GOLD_BOTTLE_CAP": {"price": 60000, "text": "A dazzling cap. It raises all of a Pokemon's genes (IVs) all the way."},
               "SWEET_APPLE": {"price": 2200, "text": "A very sweet apple. Give it to Applin and it evolves into Appletun."},
               "TART_APPLE": {"price": 2200, "text": "A very sour apple. Give it to Applin and it evolves into Flapple."}}
 APPLES = {"SWEET_APPLE", "TART_APPLE"}   # (evolution items: pokemon_levels.json "840>841"/"840>842", used from the Bag)
@@ -597,6 +598,14 @@ def use_more(game, pokemon, item):
         pokemon.mint = nature
         return True, (f"{who} took in the scent. It now has a {nature.title()} nature!" if nature
                       else f"{who} took in the scent. Its stats are back to normal!")
+    if item == "GOLD_BOTTLE_CAP":   # (every IV at once: the Battle Tree's 50-win prize in Ultra Sun / Ultra Moon)
+        ivs = pokemon.__dict__.get("ivs") or {k: 15 for k in ("HP", "ATTACK", "DEFENSE", "SPATK", "SPDEF", "SPEED")}
+        if all(v >= 31 for v in ivs.values()):
+            return False, "It won't have any effect."
+        before = pokemon.get_max_hp()
+        pokemon.ivs = {k: 31 for k in ivs}
+        pokemon.current_hp = min(pokemon.get_max_hp(), pokemon.current_hp + pokemon.get_max_hp() - before)
+        return True, f"{who}'s genes all grew as strong as they can be!"
     if item == "BOTTLE_CAP":
         ivs = pokemon.__dict__.get("ivs") or {k: 15 for k in ("HP", "ATTACK", "DEFENSE", "SPATK", "SPDEF", "SPEED")}
         low = min(ivs, key=lambda k: ivs[k])

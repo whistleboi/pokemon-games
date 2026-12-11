@@ -2487041,7 +2487041,7 @@
      "ccc.c........3.ccc",
      "ccc.cc.........ccc",
      "ccc.c..........ccc",
-     "ccc............ccc",
+     "ccc...N........ccc",
      "ccc...........cccc",
      "ccc...........cccc",
      "ccc..c.c.c......cc",
@@ -2487089,6 +2487089,39 @@
         "gift_level": 60,
         "flag": "got_meltan"
        }
+      }
+     ],
+     [
+      {
+       "text": "Lillie",
+       "action": "EVENT",
+       "_look": "sheet:al_lillie.png",
+       "condition": [
+        "al_rr_end",
+        "not:al_tree_lillie"
+       ],
+       "event": {
+        "world": "battle_tree",
+        "lillie": true,
+        "lines": [
+         "Lillie: You were amazing against Team Rainbow Rocket... I want to get stronger too.",
+         "Lillie: The Battle Tree's Multi Battles - may I be your partner there? I'll do my best!",
+         "(Lillie can now be picked as your partner at the Battle Tree's Multi Battle counter.)"
+        ]
+       }
+      },
+      {
+       "text": "Lillie",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Lillie: See you at the Battle Tree! I'll be ready whenever you pick me."
+        ]
+       },
+       "_look": "sheet:al_lillie.png",
+       "condition": [
+        "al_tree_lillie"
+       ]
       }
      ]
     ],
@@ -2543116,13 +2543149,13 @@
    "ccccccccccccccccccc..ccccccccccccccccccc",
    "ccccccccccccccccccc..ccccccccccccccccccc",
    "cccccccccc....ccc.c..c.ccccccccccccccccc",
-   "cccccccccc....ccc......ccccccccccccccccc",
-   "cccccccccc.....cc......ccccccccccccccccc",
+   "cccccccccc.NNNccc......ccccccccccccccccc",
+   "cccccccccc....Ncc......ccccccccccccccccc",
    "ccccccccc.........N....ccccccccccccccccc",
    "ccccccccc.........c.Nc.ccccccccccccccccc",
-   "cccccccccc......ccc..ccc.ccccccccccccccc",
+   "cccccccccc...N..ccc..ccc.ccccccccccccccc",
    "ccccccccccc......N.....N.ccccccccccccccc",
-   "ccccccccccc..............ccccccccccccccc",
+   "ccccccccccc.....N...N....ccccccccccccccc",
    "ccccccccccccc...........Nccccccccccccccc",
    "ccccccccccccccc.........cccccccccccccccc",
    "cccccccccccccccc........cccccccccccccccc",
@@ -2543169,6 +2543202,98 @@
   "people": [
    [
     {
+     "text": "Battle Tree: evolution items",
+     "action": "BP_SHOP",
+     "shop": "usum_tree_left",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "al_tree_met"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Battle Tree: held items",
+     "action": "BP_SHOP",
+     "shop": "usum_tree_middle",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "al_tree_met"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Battle Tree: Mega Stones",
+     "action": "BP_SHOP",
+     "shop": "usum_tree_right",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "al_tree_met"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Move Tutor",
+     "action": "EVENT",
+     "_look": "sheet:kx_veteran_m.png",
+     "condition": [
+      "al_tree_met"
+     ],
+     "event": {
+      "lines": [
+       "Tutor: Moves for Battle Points! Pick one."
+      ],
+      "tutor": {
+       "choices": [
+        "LIQUIDATION",
+        "GASTRO-ACID",
+        "FOUL-PLAY",
+        "SUPER-FANG",
+        "OUTRAGE",
+        "SKY-ATTACK",
+        "THROAT-CHOP",
+        "STOMPING-TANTRUM",
+        "SKILL-SWAP",
+        "EARTH-POWER",
+        "GUNK-SHOT",
+        "DUAL-CHOP",
+        "DRAIN-PUNCH",
+        "HEAT-WAVE",
+        "HYPER-VOICE",
+        "SUPERPOWER",
+        "KNOCK-OFF",
+        "DRAGON-PULSE"
+       ],
+       "price": "tm",
+       "bp": 12,
+       "bp_costs": {
+        "LIQUIDATION": 16,
+        "GASTRO-ACID": 8,
+        "FOUL-PLAY": 12,
+        "SUPER-FANG": 12,
+        "OUTRAGE": 16,
+        "SKY-ATTACK": 16,
+        "THROAT-CHOP": 16,
+        "STOMPING-TANTRUM": 12,
+        "SKILL-SWAP": 8,
+        "EARTH-POWER": 12,
+        "GUNK-SHOT": 16,
+        "DUAL-CHOP": 12,
+        "DRAIN-PUNCH": 8,
+        "HEAT-WAVE": 12,
+        "HYPER-VOICE": 12,
+        "SUPERPOWER": 16,
+        "KNOCK-OFF": 12,
+        "DRAGON-PULSE": 12
+       }
+      }
+     }
+    }
+   ],
+   [
+    {
      "text": "Pokemon Breeder Rada",
      "action": "EVENT",
      "event": {
@@ -2543207,6 +2543332,20 @@
      "condition": [
       "not:al_tree_met"
      ]
+    }
+   ],
+   [
+    {
+     "text": "Ace Trainer",
+     "action": "EVENT",
+     "_look": "sheet:kx_ace_m.png",
+     "condition": [
+      "al_tree_met"
+     ],
+     "event": {
+      "world": "battle_tree",
+      "judge": true
+     }
     }
    ],
    [
@@ -2543343,6 +2543482,37 @@
      "condition": [
       "not:al_tree_met"
      ]
+    }
+   ],
+   [
+    {
+     "text": "Pokemon Center Lady",
+     "action": "EVENT",
+     "_look": "sheet:al_nurse.png",
+     "event": {
+      "world": "battle_tree",
+      "pc": true,
+      "lines": [
+       "Pokemon Center Lady: I'll heal your Pokemon... There you go! The PC is right here too."
+      ]
+     }
+    }
+   ],
+   [
+    {
+     "text": "Streak prizes",
+     "action": "EVENT",
+     "_look": "sheet:al_nurse.png",
+     "condition": [
+      "al_tree_met"
+     ],
+     "event": {
+      "world": "battle_tree",
+      "prizes": true,
+      "lines": [
+       "Receptionist: Win streaks earn prizes! Let me see your best one..."
+      ]
+     }
     }
    ],
    [
