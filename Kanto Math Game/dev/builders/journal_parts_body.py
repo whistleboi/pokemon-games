@@ -61,7 +61,34 @@ def groups(area, kit, open_bars=True):
         seen |= grp
         got.append(grp)
     groups.last_from = frm
+    groups.last = (st, outs)
     return outs, frozenset(got)
+
+
+STEPS = {}   # (every Journal way-point, by place: [(floor or room, (x, y))] - 12-11, the steps' parts below)
+for _m in g.loader.area_data.get("JOURNAL_MISSIONS") or []:
+    for _s in _m.get("steps") or []:
+        if _s.get("area") and isinstance(_s.get("at"), list) and len(_s["at"]) == 2:
+            STEPS.setdefault(_s["area"], set()).add((_s.get("room") or _s.get("floor", 0), tuple(_s["at"])))
+
+
+def _step_ways():
+    """{"floor,x,y": [[floor, x, y], ...]} for the last groups() read: from each Journal way-point in the place, the ways out
+    you can walk to (12-11, J7: the marker going into the goal place picks a way in that lands where its way-point can be
+    walked to, before you've been there - Hoenn's Route 131, where Route 130's top sea lands by Wallace and its bottom one
+    in a pocket; till now it learned that only on coming in the wrong way). Only way-points that can't reach every way out."""
+    st, outs = groups.last
+    rooms = (st.run.recipe.get("art") or {}).get("room_floors") or {}
+    got = {}
+    for fl, at in sorted(STEPS.get(st.area_key, ()), key=str):
+        fl = rooms.get(fl) if isinstance(fl, str) else fl
+        if not isinstance(fl, int) or not 0 <= fl < st.run.n_floors:
+            continue
+        reach = st._step_route((fl, *at), frozenset(), None, reach=True, loose=True) or ()
+        ways = sorted([*n] for n in outs if n in reach)
+        if len(ways) < len(outs):
+            got["%d,%d,%d" % (fl, *at)] = ways
+    return got
 
 
 def _from(outs, frm):
@@ -88,17 +115,21 @@ def entry_for(area):
         #           with no HMs - past Twist Mountain's floors, whose bottom pocket can't reach the north side; 11-29)
         _, walls = groups(area, HMS, open_bars=True)
         if len(walls) > 1:   # (with the bars open: coarser than with them, so it never shuts a way the story opens)
-            return {"hms": [], "sets": {"": [sorted([*n, outs[n]] for n in gr) for gr in sorted(walls, key=lambda s: sorted(s))]},
-                         "from": {"": _from(outs, groups.last_from)}}
+            sw = _step_ways()
+            return dict({"hms": [], "sets": {"": [sorted([*n, outs[n]] for n in gr) for gr in sorted(walls, key=lambda s: sorted(s))]},
+                         "from": {"": _from(outs, groups.last_from)}}, **({"steps": {"": sw}} if sw else {}))
         return None
-    sets = {}
+    sets, stp = {}, {}
     for n in range(len(rel) + 1):
         for kit in itertools.combinations(rel, n):
             _, grp = groups(area, list(kit) + [x for x in HMS if x not in rel])   # (the HMs that don't change it: held)
             if len(grp) > 1:
                 sets[",".join(sorted(kit))] = [sorted([*n, outs[n]] for n in gr) for gr in sorted(grp, key=lambda s: sorted(s))]
                 frm_all[",".join(sorted(kit))] = _from(outs, groups.last_from)
-    return {"hms": rel, "sets": sets, "from": frm_all} if sets else None
+                sw = _step_ways()
+                if sw:
+                    stp[",".join(sorted(kit))] = sw
+    return dict({"hms": rel, "sets": sets, "from": frm_all}, **({"steps": stp} if stp else {})) if sets else None
 
 
 entry_for.read = 0
@@ -151,6 +182,23 @@ done = entry_for.read
 story.story_flags.clear(); story.story_flags.update(base_flags)
 story.inventory.clear(); story.inventory.update(base_inv)
 path = "assets/data/journal_parts.json"
+
+
+def compact(e):
+    """An entry with its "from" reach as numbers into "ways" (each way out once): 12-11, the table was 97 MB (GitHub refuses
+    100), 14 this way. guide.place_from reads it back. Already compact (merged from the file): left as it is."""
+    if not isinstance(e, dict):
+        return e
+    if "seasons" in e:
+        e = dict(e, seasons={k: compact(v) for k, v in e["seasons"].items()})
+    if "ways" in e or not e.get("from"):
+        return e
+    ways = sorted({tuple(w) for m in e["from"].values() for r in m.values() for w in r})
+    at = {w: i for i, w in enumerate(ways)}
+    return dict(e, ways=[list(w) for w in ways],
+                **{"from": {kit: {k: [at[tuple(w)] for w in r] for k, r in m.items()} for kit, m in e["from"].items()}})
+
+
 if sys.argv[2:]:   # (some areas: merge into the file)
     try:
         old = json.load(open(path, encoding="utf-8"))
@@ -161,6 +209,6 @@ if sys.argv[2:]:   # (some areas: merge into the file)
     old.update(out)
     out = old
 with open(path, "w", encoding="utf-8", newline="\n") as f:
-    f.write("{\n" + ",\n".join(f"  {json.dumps(k)}: {json.dumps(v, separators=(',', ':'))}" for k, v in sorted(out.items())) + "\n}\n")
+    f.write("{\n" + ",\n".join(f"  {json.dumps(k)}: {json.dumps(compact(v), separators=(',', ':'))}" for k, v in sorted(out.items())) + "\n}\n")
 print(f"{done} places read, {len(out)} in parts, {time.time() - t0:.0f} s")
 print("##### 0 failures")

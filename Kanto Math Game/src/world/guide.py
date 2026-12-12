@@ -254,8 +254,35 @@ def place_from(game, area_key, kit=None):
     if place_groups(game, area_key, kit) is None:
         return None
     entry = _season_entry(game, _GROUPS["table"].get(area_key)) or {}
+    held = ",".join(sorted(h for h in entry.get("hms") or [] if h in kit))
+    got = (entry.get("from") or {}).get(held)
+    ways = entry.get("ways")
+    if got is None or ways is None:
+        return got
+    key = (id(entry), held)   # (12-11: the table keeps each place's ways out once, "ways", and each reach as their numbers -
+    if key not in _FROMX:      #  97 MB down to 14, GitHub's 100 MB limit; read back here once)
+        _FROMX[key] = {k: [ways[i] for i in idx] for k, idx in got.items()}
+    return _FROMX[key]
+
+
+_FROMX = {}   # (place_from's reach, read back from the table's numbers: kept, the table doesn't change)
+
+
+def step_ways(game, area_key, step, floor=None):
+    """A Journal way-point in a place in parts: the ways out of the place (frozenset of (floor, x, y)) you can walk to from
+    it, with the HMs you carry (journal_parts.json "steps", 12-11). The marker coming into the goal place picks a way in that
+    lands where these can be walked to - before you've been in (Hoenn's Route 131: Route 130's top sea lands by Wallace, its
+    bottom one in a pocket). floor: the step's floor as the place numbers it (a room's). None: not told."""
+    if not step or not isinstance(step.get("at"), (list, tuple)) or place_groups(game, area_key) is None:
+        return None
+    entry = _season_entry(game, _GROUPS["table"].get(area_key)) or {}
+    kit = _kit(game)
     held = sorted(h for h in entry.get("hms") or [] if h in kit)
-    return (entry.get("from") or {}).get(",".join(held))
+    fl = step.get("floor", 0) if floor is None else floor
+    if not isinstance(fl, int):
+        return None
+    ways = ((entry.get("steps") or {}).get(",".join(held)) or {}).get("%d,%d,%d" % (fl, *step["at"]))
+    return frozenset(tuple(w) for w in ways) if ways else None
 
 
 def _landing(game, here, tile, hop, kit=None):
