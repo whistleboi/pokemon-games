@@ -186,6 +186,8 @@ class AssetManager:
         target_dir = self.pokemon_sprites_dir
         target_map = self.sprite_map
         fname_lower = f"{p_id}.png"
+        if form == "eternamax":   # (Eternamax Eternatus: its picture is filed as 890's Gigantamax)
+            form = "gmax"
 
         if p_id >= 2000 and fname_lower in target_map:
             form = "normal"
