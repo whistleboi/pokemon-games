@@ -272,8 +272,9 @@ class CoopWatchState(GameState):
         info, play = self.feed.get("map"), self.back
         if not info or not hasattr(play, "draw_backdrop") or getattr(play, "area_key", None) != info["area"]:
             return None
-        here = play.floor if hasattr(play, "surf") else getattr(getattr(play, "run", None), "index", None)
-        if here != info["floor"] or (hasattr(play, "surf") and not play.surf):
+        guest = getattr(play, "guest_map", False)   # (a guest's map: CoopWorldState; else the host's own walk)
+        here = play.floor if guest else getattr(getattr(play, "run", None), "index", None)
+        if here != info["floor"] or (guest and not play.grid):
             return None
         key = repr((info["spot"], info["mine"], info["focus"]))
         if key != self.view_key:

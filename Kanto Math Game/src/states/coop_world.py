@@ -32,6 +32,8 @@ KEYS = {pygame.K_UP: (0, -1), pygame.K_DOWN: (0, 1), pygame.K_LEFT: (-1, 0), pyg
 RECONNECT_FOR = sess.GRACE_SECONDS
 TAP_GUARD = 800     # ms: a fight that opens from a tap ignores taps this long, so a second tap can't press POKEMON
 TETHER = 4          # tiles: how far a fainted guest can be from the host
+BIG_TILES = 25000   # tiles past which a map is drawn in squares (its whole picture: 300 MB here, 5 GB for West Province)
+SQUARE, SPARE, SQUARES_KEPT = 16, 6, 24   # (tiles a side, the tiles round each looked at as it is drawn; how many stay drawn: 75 MB)
 BALLS = 10          # a guest's Poke Balls (their own shopping comes with the guest's money)
 BLOCKED = set("ob")  # (water and boulders: not on foot; Surf and Strength are the host's journey for now)
 
@@ -162,7 +164,8 @@ class CoopWorldState(GameState):
         self.area_key, self.area_data = None, {}
         self.scene, self.solid, self.signs, self.wilds = {}, set(), {}, {}
         self.reading, self.want = None, None
-        self.area, self.floor, self.grid, self.surf = None, 0, None, None
+        self.area, self.floor, self.grid = None, 0, None
+        self._look, self._squares = None, {}   # (how the map is drawn; what of it is drawn: _ground)
         self.player, self.facing, self.anim, self.anim_from = (0, 0), (0, 1), 0, (0, 0)
         self.partner = self.partner_from = self.player
         self.mine_prev = self.player
@@ -283,6 +286,7 @@ class CoopWorldState(GameState):
         self.game.change_state(_GuestBag(self.game, self))
 
     after_menu = False
+    guest_map = True   # (coop_watch: a fight on the map seen from a guest's)
 
     def start(self):
         if self.after_menu:  # (back from the Pokemon or the Bag: what changed goes to the host)
@@ -313,7 +317,7 @@ class CoopWorldState(GameState):
 
     # ------------------------------------------------------------------ the map
     def _load(self, area, floor):
-        self.area, self.floor, self.grid, self.surf = area, floor, None, None
+        self.area, self.floor, self.grid, self._look, self._squares = area, floor, None, None, {}
         self.area_key = area
         self.game.story_manager.current_area_key = area
         self.scene, self.solid, self.signs, self.reading, self.want = {}, set(), {}, None, None
@@ -322,16 +326,52 @@ class CoopWorldState(GameState):
         m = custom(self.game).get(area)
         if not m:
             return
-        floors = m.get("floors")
+        floors, own = m.get("floors"), {}
         if floors and floor < len(floors):
-            self.grid = floors[floor]["art"]
+            own = floors[floor]   # (a floor's own look, as the host draws it: DungeonState)
+            self.grid = own["art"]
         elif not floors:
             self.grid = m["art"]
         if self.grid:
-            self.surf = art.surface(self.grid, m.get("buildings", {}), TILE, m.get("roofs"), m.get("theme"))
+            self._look = (m.get("buildings", {}), own.get("roofs") or m.get("roofs"), own.get("theme") or m.get("theme"))
             for t, letter in art.doors(self.grid).items():
                 if letter not in m.get("exits", {}):
                     self.doors[t] = m.get("buildings", {}).get(letter, "house")
+
+    def _piece(self, x0, y0, x1, y1, spare=0):
+        """The map's tiles (x0, y0) up to (x1, y1) drawn, with spare tiles round them looked at but cut off again (an edge, a
+        shore, a building running past the side is drawn as on the whole map)."""
+        kinds, roofs, look = self._look
+        a, b = max(0, x0 - spare), max(0, y0 - spare)
+        c, d = min(len(self.grid[0]), x1 + spare), min(len(self.grid), y1 + spare)
+        roofs = dict(roofs or {})
+        if isinstance(roofs.get("_picture"), dict):
+            at = roofs["_picture"].get("at") or [0, 0]
+            roofs["_picture"] = dict(roofs["_picture"], at=[at[0] + a, at[1] + b])
+        img = art.surface([row[a:c] for row in self.grid[b:d]], kinds, TILE, roofs or None, look)
+        if (a, b, c, d) == (x0, y0, x1, y1):
+            return img
+        return img.subsurface(((x0 - a) * TILE, (y0 - b) * TILE, (x1 - x0) * TILE, (y1 - y0) * TILE)).copy()
+
+    def _ground(self, screen, ox, oy):
+        """The map onto screen, its top-left at (ox, oy): the whole picture, or past BIG_TILES the squares of it in sight,
+        each drawn once and the last few kept (12-12: West Province's whole picture, 5.2 GB, crashed pygame the moment a guest
+        joined a host there; fixed squares, not a window that follows you: the ground's random detail never changes)."""
+        w, h = len(self.grid[0]), len(self.grid)
+        side = SQUARE if w * h > BIG_TILES else max(w, h)
+        span = side * TILE
+        seen = screen.get_rect().move(-ox, -oy).clip((0, 0, w * TILE, h * TILE))
+        if not seen.w or not seen.h:
+            return
+        for j in range(seen.top // span, (seen.bottom - 1) // span + 1):
+            for i in range(seen.left // span, (seen.right - 1) // span + 1):
+                img = self._squares.pop((i, j), None)
+                if img is None:
+                    while len(self._squares) >= SQUARES_KEPT:   # (the one unseen longest goes)
+                        self._squares.pop(next(iter(self._squares)))
+                    img = self._piece(i * side, j * side, min(w, (i + 1) * side), min(h, (j + 1) * side), SPARE if side == SQUARE else 0)
+                self._squares[(i, j)] = img   # (now the newest)
+                screen.blit(img, (ox + i * span, oy + j * span))
 
     def _open(self, t):
         x, y = t
@@ -657,8 +697,8 @@ class CoopWorldState(GameState):
         cx, cy = px * TILE + TILE / 2, py * TILE + TILE / 2
         if self._backdrop and self._focus:
             cx, cy = self._focus[0], self._focus[1] + H * 0.14
-        if self.surf:
-            mw, mh = self.surf.get_size()
+        if self.grid:
+            mw, mh = len(self.grid[0]) * TILE, len(self.grid) * TILE
             cx = mw / 2 if mw <= W else min(max(cx, W / 2), mw - W / 2)
             cy = mh / 2 if mh <= H else min(max(cy, H / 2), mh - H / 2)
         return cx, cy
@@ -1031,9 +1071,9 @@ class CoopWorldState(GameState):
         screen = self.game.screen
         screen.fill((10, 14, 24))
         font = self.game.assets.fonts["label"]
-        if self.surf:
+        if self.grid:
             ox, oy = self._origin()
-            screen.blit(self.surf, (ox, oy))
+            self._ground(screen, ox, oy)
             h = self.host
             people = self._draw_things(ox, oy)
             for o in self.host.get("others", []):  # (the other guests)
