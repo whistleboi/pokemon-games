@@ -685,7 +685,8 @@ class MoveMechanics:
         fv, fs = self.vol(defender), self.side(defender)
         target = d.get("target")
         lines = []
-        # Piercing Drill (Mega Excadrill) and Unseen Fist (Mega Golurk; Champions' rules): its contact moves go through any protection for a quarter of the damage
+        # Piercing Drill (Mega Excadrill) and Unseen Fist (Mega Golurk, Urshifu): its contact moves go through any protection,
+        # for a quarter of the damage as a Mega (Champions), in full for Urshifu (Sword / Shield) - mv_hit_mult
         drill = self.ab(attacker) in ("PIERCINGDRILL", "UNSEENFIST") and d.get("category") != "STATUS" and "contact" in self._flags(name)
 
         def pierce():
@@ -792,7 +793,8 @@ class MoveMechanics:
         if self.vol(defender).get("minimized") and name in MINIMIZE_PUNISH:
             mult *= 2
         if getattr(self, "_pierced", None) == (id(attacker), id(defender)):
-            mult *= 0.25   # (Piercing Drill through a protection: a quarter of the damage)
+            full = self.ab(attacker) == "UNSEENFIST" and not str(getattr(attacker, "form", "") or "").startswith("mega")
+            mult *= 1.0 if full else 0.25   # (through a protection: a Mega's a quarter of the damage, Urshifu's all of it)
         g = self.vol(defender).get("glaive_rush")
         if g is not None and g >= self.turn_count - 1:
             mult *= 2

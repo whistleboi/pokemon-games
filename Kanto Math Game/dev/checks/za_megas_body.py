@@ -262,10 +262,25 @@ b = fresh(19)
 give(b, b.opponent_pokemon, "SPICYSPRAY")
 use(b, "SWIFT")
 check(b.player_pokemon.status == "burn", f"Spicy Spray burns whoever hits it, contact or not ({b.player_pokemon.status})")
-b = fresh(19)
-b.vol(b.opponent_pokemon)["protected"] = "PROTECT"
-give(b, b.player_pokemon, "UNSEENFIST")
-check(use(b, "TACKLE")[0] > 0, "Unseen Fist: a contact move through Protect")
+
+
+def fist(pid, mega, guard, n=40):
+    random.seed(7)
+    total = 0
+    for _ in range(n):
+        b = fresh(pid, 143)
+        if mega:
+            forms.apply_form(g.assets, b.player_pokemon, mf[str(pid)][0])
+        if guard:
+            b.vol(b.opponent_pokemon)["protected"] = "PROTECT"
+        total += use(b, "BRICK-BREAK")[0]
+    return total / n
+
+
+check(abilities.ability(g, mk(892)) == "UNSEENFIST", "Urshifu has Unseen Fist")
+for pid, mega, lo, hi, who in ((623, True, 0.15, 0.35, "Mega Golurk: a quarter (Champions)"), (892, False, 0.9, 1.1, "Urshifu: in full (Sword / Shield)")):
+    through, plain = fist(pid, mega, True), fist(pid, mega, False)
+    check(plain > 0 and lo * plain < through < hi * plain, f"Unseen Fist through Protect, {who} ({plain:.1f} -> {through:.1f})")
 b = fresh()
 give(b, b.opponent_pokemon, "WATERCOMPACTION")
 use(b, "WATER-GUN")
