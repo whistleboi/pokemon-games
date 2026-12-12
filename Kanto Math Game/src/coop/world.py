@@ -341,10 +341,11 @@ FRIEND_DOT = (255, 170, 70)
 
 def draw_friends_on_minimap(game, rect, area, floor):
     """Guests on the host's mini-map."""
+    s = getattr(game.current_state, "_mini_scale", lambda: 4)()   # (its pixels a tile: fewer on a big map)
     for g in game.coop_host.guests.values():
         at = g.get("at")
         if at and g["cid"] is not None and at[0] == area and at[1] == floor:
-            pygame.draw.circle(game.screen, FRIEND_DOT, (rect.x + 6 + at[2] * 4, rect.y + 6 + at[3] * 4), 3)
+            pygame.draw.circle(game.screen, FRIEND_DOT, (int(rect.x + 4 + at[2] * s + s // 2), int(rect.y + 4 + at[3] * s + s // 2)), 3)
 
 
 def _watchable(game):
