@@ -165,5 +165,49 @@ _turned = [n for n in ("9_gmax.png", "52_gmax.png", "131_gmax.png", "809_gmax.pn
                        "shiny/809_gmax.png", "shiny/892_gmax.png") if _across(n)[0] >= _across(n)[1]]
 check(not _turned, f"a Gigantamax's second row is its left side, not its back {_turned}")
 
+# Every sheet's rows are down, left, right, up (12-12: Galar's forms and Dreepy stood as down, up, left, right, and two
+# shinies had left and right the wrong way round): the left row is the right row's mirror, the back row is not; and a
+# shiny's rows face the way its normal sheet's do.
+import numpy as np
+
+
+def _rows(path):
+    a = pygame.surfarray.array_alpha(pygame.transform.scale(pygame.image.load(path).convert_alpha(), (256, 256))).T > 40
+    return [a[r * 64:r * 64 + 64, :64] for r in range(4)]
+
+
+def _tight(m):
+    ys, xs = np.nonzero(m)
+    return m[ys.min():, xs.min():xs.max() + 1] if len(ys) else m[:1, :1]
+
+
+def _unlike(a, b):
+    """How unlike two shapes are, b mirrored, both standing at the bottom left of their own box."""
+    a, b = _tight(a), _tight(b)[:, ::-1]
+    h, w = max(a.shape[0], b.shape[0]), max(a.shape[1], b.shape[1])
+    x, y = np.zeros((2, h, w), bool)
+    x[h - a.shape[0]:, :a.shape[1]] = a
+    y[h - b.shape[0]:, :b.shape[1]] = b
+    return int((x != y).sum())
+
+
+_mixed, _apart, _normal = [], [], {}
+for _d in ("", "shiny"):
+    for _f in sorted(os.listdir(os.path.join(BASE, _d))):
+        if not _f.endswith(".png"):
+            continue
+        _r = _rows(os.path.join(BASE, _d, _f))
+        if _f != "858.png" and _unlike(_r[2], _r[3]) * 2 < _unlike(_r[1], _r[2]) - 40:
+            _mixed.append(_d + "/" + _f)
+        if not _d:
+            _normal[_f] = _r
+        elif _f in _normal:
+            _n = _normal[_f]
+            _as_is = int((_r[1] != _n[1]).sum() + (_r[2] != _n[2]).sum())
+            if int((_r[1] != _n[2]).sum() + (_r[2] != _n[1]).sum()) * 2 < _as_is:
+                _apart.append(_f)
+check(not _mixed, f"no sheet has its back where its left side belongs {_mixed[:6]}")
+check(not _apart, f"every shiny faces the way its normal sheet does {_apart[:6]}")
+
 print(f"   ({checked} FORM_MAP forms checked; still needing art: {len(set(gaps))})")
 print(f"##### {fails} failures")
