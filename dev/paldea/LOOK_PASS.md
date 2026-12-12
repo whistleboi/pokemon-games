@@ -206,3 +206,37 @@ Shots after: `paldea2_look_pass/g3_fixes/sheet_<cave>.png` (same spots as the fi
 - Kitakami's other cave mouths on its outdoor maps (Timeless Woods, Fellhorn Gorge): only Oni Mountain's were covered here.
 - Wild encounters, items and people inside the caves (the story suites cover the story ones).
 
+
+## Group 4: water and rides (paldea-2, 12-11)
+
+Looked at (A38): every Paldea and Kitakami map's people, balls and land ways out, reached three ways from the map's land ways in: on foot, with the swim (the ride swims after the Open Sky Titan, `pd_bombirdier`), and with the climb (it climbs "/" faces after the Spicy Herb, `pd_ride_climb`). The build's own reach rules were used (doors, rooms, link pads and counters all count), with deep water "o" and "/" faces taken out for "on foot". Plus shots of the shores, Kitakami's rivers, and South Six's re-cut coast. Also done first, on Paldea's word: the leftovers from group 3 (re-export the 5 Paldea scenes with leaked DLC pieces, re-cut them; Kitakami's outdoor scenes re-exported for their water). Shots in the notes folder, paldea2_look_pass/g4.
+
+### Findings
+- **Nothing story-gated is reached early, and nothing is out of reach.** Every land way out on every map is reached on foot. All people and balls are reached one way or another.
+- **Swim only (after Bombirdier):** Casseroya Lake's islands: the False Dragon Titan (Arven and the Tatsugiri), the League Rep at Watchtower No. 2, trainers Yaiza, Oscar and Aimar, 2 Stakes, 73 balls and 3 raid crystals. All of that is on the lake's islands in Scarlet too (the Casseroya Lake page: Oscar takes Arven to "a small island" for the Titan; the Rep's TM is at Watchtower No. 2). South Six (new, see the re-cut): student Alan and 2 balls on the beaches under the west cliffs, and 1 raid crystal.
+- **Climb only (after the herb):** balls only, 1-6 a map (Area Three, Caph base 6, Dalizapa, Glaseado, North One with a raid crystal, Route 1, Tagtree, West One North, South Six 2, and the Kitakami maps); 2 Stakes (West One North, West One South), and Walking Wake in Area Zero's depths (after the Champion, when the ride climbs anyway).
+- **Kitakami needs neither** for anything but balls: every person, way out and story spot is on foot. The Teal Mask can be played before either Titan, so this matters. Its rivers are fords: the shallow beds walk, only the pools and lakes are deep.
+- **The South Six re-cut** (the Terarium leak, group 3's leftover): 3,007 tiles of the old map stood on Terarium ground, 28-221 m up over what is sea in Scarlet. They are sea now. That moved three things.
+  - The low Alfornada Cavern mouth stood on that ground, 30 m out to sea. Scarlet's mouth (its cave_entrance_trigger at 161 m) is a ledge on the sea cliff. The ledge opens, with "/" faces up to it from the water.
+  - A 122 m ledge west of the north low mouth, 2 balls on it, was walked to over the leak. It is reached by a 2-tile climb from the 34 m shore.
+  - The Terarium's Pokémon Center and Shop counters (157 m) stood on South Six as a Center with a nurse and a clerk. They are gone; the import's point reader dropped the DLC's own points too.
+- **Water colour:** Kitakami's rivers, lakes and falls are blue water now (they were beige). The orange along Kitakami's banks (Wistful Fields, Mossfell Confluence, Fellhorn Gorge, Timeless Woods) is the ground's own colour, not water; it was there before the re-export. To check against Scarlet: see the verify list.
+
+### Fixes (paldea-2, 12-11)
+| What | How |
+| --- | --- |
+| DLC pieces on 5 Paldea scenes | Re-exported: Area Four, Alfornada, South Six, South Sea 1, South Sea 2. Area Four's and Alfornada's grids came out the same. |
+| South Six and the South Seas' grids | Re-cut, but only the tiles whose ground came from the leak take the new cut (South Six 26,359; South Sea 1 4,204; South Sea 2 1). Water those bring in next to ground over 3 m up is a cliff face (16 tiles). |
+| The Terarium's Center on South Six | paldea_import.story_points drops Kitakami/Terarium scenes' points (the same rule as the models). |
+| South Six's low cavern mouth | Moved to (91,162) on the 161 m ledge; the ledge opens and its cliff to the sea is "/" (paldea.py `_s6_ledge`). Swim + climb, as in Scarlet. |
+| South Six's 122 m ball ledge | Its cliff from the shore, (88,107)-(89,107), is "/". |
+| Kitakami's water | The 12 outdoor scenes re-exported (scenes only; their grids are the same). |
+
+### Looked at, fine
+- Casseroya's shores and islands from the water: blue lake, grey rock islands.
+- The sea along South Six, Area Four and South Sea 2: blue, the cliffs and beaches meet it.
+- Kitakami: Infernal Pass's lake and river, Oni Mountain's pools, Wistful Fields' lake, Mossfell's shallow river.
+
+### Not looked at this sitting
+- Riding over the water and up the faces in the game (the reach was worked out on the walk grids; the story suites ride where the story needs it).
+- Glides: the game has none; everything Scarlet reaches by gliding is reached on foot or by a climb here.
