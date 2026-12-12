@@ -156,10 +156,10 @@ check(talk(t, "Mr. Jacq") and story.inventory.get("LUCKY_EGG"), f"Jacq's Lucky E
 check(talk(t, "Receptionist") and flags.get("pd_ryme_signup"), f"the lobby signs you up {said[:1]}")
 t, k = go_to(MV, "MC Sledge", at=(46, 82))
 for want, fl in (([(353, 40), (971, 40)], "pd_ryme_1"), ([(93, 40), (200, 40)], "pd_ryme_2"), ([(302, 40), (426, 40)], "pd_ryme_3")):
-    heal()
-    t, k = go_to(MV, "MC Sledge", at=(46, 82))
-    check(k is not None and talk(t, "MC Sledge"), f"MC Sledge ({k}) {said[:1]}")
+    if fl == "pd_ryme_1":   # (one talk: the other two step up by themselves, back to back, F10 12-13)
+        check(k is not None and talk(t, "MC Sledge"), f"MC Sledge ({k}) {said[:1]}")
     cur = until(BATTLES, 900)
+    check(all(p.current_hp == p.get_max_hp() for p in story.player_team if p), f"healed before {fl}")
     check(dbl(cur) and team_of(cur) == want, f"a Double Battle {want} ({type(cur).__name__} {team_of(cur)})")
     if type(cur).__name__ in BATTLES:
         win(cur)

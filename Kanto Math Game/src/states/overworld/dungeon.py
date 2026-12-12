@@ -112,8 +112,30 @@ def camera_rect(game):
 
 
 def mini_scale(w, h, room_w, room_h):
-    """The mini-map's pixels a tile: 4, smaller for a big map so it fits the left band."""
-    return max(1, min(4, (room_w - 8) // max(1, w), (room_h - 8) // max(1, h)))
+    """The mini-map's pixels a tile: 4, smaller for a big map so it fits the left band; under one pixel (a share of one)
+    for a map too wide even at 1 (12-13: Paldea's West Province is 815 tiles across, and the panel covered half the screen)."""
+    s = min(4, (room_w - 8) // max(1, w), (room_h - 8) // max(1, h))
+    return s if s >= 1 else max(0.05, min((room_w - 8) / max(1, w), (room_h - 8) / max(1, h)))
+
+
+def mini_size(w, h, s):
+    """The mini-map's picture size in pixels, w x h tiles at s pixels a tile."""
+    return max(1, int(w * s)), max(1, int(h * s))
+
+
+def mini_mark(x, y, s, grow=0):
+    """A mark on tile (x, y) of the mini-map's picture, `grow` pixels past the tile each way: its rect. Under one pixel a
+    tile it's a dot of 2 pixels, so it can still be seen."""
+    if s >= 1:
+        return x * s - grow, y * s - grow, s + 2 * grow, s + 2 * grow
+    return int(x * s) - grow, int(y * s) - grow, 2 + grow, 2 + grow
+
+
+def mini_shrunk(pic, s):
+    """The ground's picture drawn at one pixel a tile, scaled down to s a tile (its thin walls dim there, not gone)."""
+    return pygame.transform.smoothscale(pic, mini_size(*pic.get_size(), s))
+
+
 STEP_FRAMES = 6          # frames a step takes (the walk animation)
 MATH_SECONDS = 30
 TAP_FRAMES = 12     # how long a tapped tile stays lit, when it isn't where you're walking to
@@ -2462,6 +2484,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
     def _ready(self):
         return self.mode == "MAP" and self.anim == 0 and not self.dialogue_box.visible and not getattr(self, "_scene_lock", False) \
             and not getattr(self, "_pose_then", None) \
+            and not getattr(self, "_stun", 0) \
             and not getattr(self, "_ride", None)   # (mid-cast: see fish_here; riding a platform or hook, or falling: Citadark 11-21)
 
     braking = False  # (on a slope: you've braked (WAIT), and stay put till you move again)
@@ -2769,8 +2792,11 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             self._contest_tick()
             self._handle(self.run.wait())
 
+    def _slope_on(self):
+        return bool(self.game.story_manager.story_flags.get("pd_slope_run"))
+
     def _handle(self, events):
-        if getattr(self.game, "coop_host_down", False):  # (nothing to fight with: nothing starts a fight)
+        if getattr(self.game, "coop_host_down", False) or self._slope_on():  # (nothing to fight with - or riding Grusha's slope run: nothing starts a fight)
             events = [ev for ev in events if ev[0] not in ("ambush", "spotted") and not (ev[0] == "bump" and ev[1].kind in ("wild", "trainer"))]
         for ev in events:
             kind = ev[0]
@@ -5147,6 +5173,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if self.mode == "MAP" and hasattr(self, "run") and not self.dialogue_box.visible:
             self._sync_partners()
             self._npc_tick()
+        if hasattr(self, "run") and self.game.story_manager.story_flags.get("pd_slope_run"):   # (Grusha's Snow Slope Run: its clock, gates and goal, 12-13)
+            __import__("src.world.slope_run", fromlist=["tick"]).tick(self)
         if self.mode == "MAP":
             self._contest_check()
             self._safari_check()
@@ -5717,8 +5745,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         sm = sprite_map(self.game)
         spec = (sm.get("figures") or {}).get(f"{self.area_key}:{item.get('text')}") or {}
         _own = str(item.get("_look") or "")   # (no entry in the table: the person's own map look - Galar's people, many to one name, 12-08)
-        if not spec and _own.startswith(("sheet:", "mon:", "pokemon:")):
+        if (not spec or spec.get("own")) and _own.startswith(("sheet:", "mon:", "pokemon:")):   # ("own": a crowd's one name, a look each; 12-13)
             spec = {"pokemon": int(_own[8:])} if _own.startswith("pokemon:") else {"sheet": _own[6:] if _own.startswith("sheet:") else _own}
+            if _own.count(":") > 1 and _own.startswith("mon:"):   # ("mon:901:bloodmoon": a form's own sheet)
+                spec = {"pokemon": mon_look(_own)[0], "form": mon_look(_own)[1]}
         _mom =sm.get("player_mom") or {}   # (your own Mom: one look in every region, Jordan 11-29)
         if _mom.get("sheet") and f"{self.area_key}:{item.get('text')}" in (_mom.get("who") or ()):
             spec = dict(spec, sheet=_mom["sheet"])
@@ -6568,6 +6598,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         """Over the map: its frame, the HUD, the encounter, the dialogue."""
         draw_frame(screen, view)
         self._draw_hud(screen)
+        if self._slope_on():
+            __import__("src.world.slope_run", fromlist=["draw"]).draw(self, screen, fonts, view)
         self._draw_qparty(screen)
         if self.mode in ("CHOICE", "MATH", "THROW"):
             self._draw_encounter(screen)
@@ -7480,9 +7512,16 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
     def _mini_ground(self, f, s):
         """A big floor's seen open ground for the mini-map, as a picture: only tiles newly seen are painted on."""
+        if s < 1:   # (drawn at one pixel a tile, then scaled down)
+            full = self._mini_ground(f, 1)
+            d = self.__dict__.get("_mini_down")
+            if not d or d[0] is not full or d[1:3] != [s, len(f.seen)]:
+                d = self._mini_down = [full, s, len(f.seen), mini_shrunk(full, s)]
+            return d[3]
         c = self.__dict__.get("_mini_cache")
         if not c or c[0] is not f or c[1] != s:
             c = self._mini_cache = [f, s, pygame.Surface((f.w * s, f.h * s), pygame.SRCALPHA), set()]
+            c[2].fill((150, 190, 230, 0))   # (clear, in the ground's own colour: scaled down, its edges don't darken)
         if len(c[3]) != len(f.seen):
             new = f.seen - c[3]
             for (x, y) in new:
@@ -7506,7 +7545,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         f = self.run.floor
         s = self._mini_scale()
         top = self._mini_room()[0]
-        return pygame.Rect(16, top, f.w * s + 8, f.h * s + 8)
+        w, h = mini_size(f.w, f.h, s)
+        return pygame.Rect(16, top, w + 8, h + 8)
 
     def _draw_journal(self, screen):
         r = self._journal_rect()
@@ -7607,7 +7647,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         panel.fill((10, 14, 24, 170))
         screen.blit(panel, mm.topleft)
         s = self._mini_scale()
-        if max(f.w, f.h) > self.BIG_MAP:   # (12-07, Paldea's whole-area routes: 100,000s of seen tiles - painted once each, kept)
+        mark = lambda x, y, grow=0: pygame.Rect(mini_mark(x, y, s, grow)).move(mm.x + 4, mm.y + 4)
+        if s < 1 or max(f.w, f.h) > self.BIG_MAP:   # (12-07, Paldea's whole-area routes: 100,000s of seen tiles - painted once each, kept)
             screen.blit(self._mini_ground(f, s), (mm.x + 4, mm.y + 4))
         else:
             for (x, y) in f.seen:
@@ -7615,20 +7656,20 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                     screen.fill((150, 190, 230), (mm.x + 4 + x * s, mm.y + 4 + y * s, s, s))
         for (x, y), target in f.exits.items():
             if (x, y) in f.seen:
-                screen.fill((250, 200, 60), (mm.x + 3 + x * s, mm.y + 3 + y * s, s + 2, s + 2))
+                screen.fill((250, 200, 60), mark(x, y, 1) if s >= 1 else mark(x, y))
         for (x, y) in list(f.items) + list(f.tm_spots):
             if (x, y) in f.seen:
-                screen.fill((90, 220, 120), (mm.x + 4 + x * s, mm.y + 4 + y * s, s, s))
+                screen.fill((90, 220, 120), mark(x, y))
         for m in f.movers:
             if self.run.visible(m.x, m.y) or (m.kind == "figure" and (m.x, m.y) in f.seen):
                 color = {"wild": (230, 80, 70), "figure": (250, 210, 60)}.get(m.kind, (170, 110, 230))
-                screen.fill(color, (mm.x + 4 + m.x * s, mm.y + 4 + m.y * s, s, s))
+                screen.fill(color, mark(m.x, m.y))
         hit = self._guide_spot() if self.mode == "MAP" else None
         if hit and (pygame.time.get_ticks() // 300) % 2:
             gx, gy = hit[0]
-            pygame.draw.rect(screen, (255, 214, 64), (mm.x + 2 + gx * s, mm.y + 2 + gy * s, s + 4, s + 4))
+            pygame.draw.rect(screen, (255, 214, 64), mark(gx, gy, 2))
         px, py = self.run.player
-        pygame.draw.circle(screen, (255, 255, 255), (mm.x + 4 + px * s + s // 2, mm.y + 4 + py * s + s // 2), 3)
+        pygame.draw.circle(screen, (255, 255, 255), (int(mm.x + 4 + px * s + s // 2), int(mm.y + 4 + py * s + s // 2)), 3)
         # the buttons
         if self.mode == "MAP" and not self.dialogue_box.visible:
             mouse = pygame.mouse.get_pos()

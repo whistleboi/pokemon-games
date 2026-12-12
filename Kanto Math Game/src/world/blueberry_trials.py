@@ -4,11 +4,14 @@ he pays it himself), and once it's passed you can battle them - doubles, the fil
 A region hook:
     {"world": "blueberry_trials", "pay": "crispin" | "amarys" | "lacey" | "drayton"}   the trial desk
     {"world": "blueberry_trials", "rings": true}     Amarys's: the Canyon's flying course (src/states/blueberry_rings.py)
-    {"world": "blueberry_trials", "quiz": true}      Lacey's: her five questions; a wrong answer, and the student who set
+    {"world": "blueberry_trials", "party": true}     Drayton's: your party isn't all from the Terarium - who isn't, and an
+                                                     offer to swap in those of your PC's that are (Scarlet picks your six)
+    {"world": "blueberry_trials", "quiz": true}      Lacey's: her five questions (shown: src/states/lacey_quiz.py); a wrong answer, and the student who set
                                                      that question battles you (fairychallenge_01-05), then ask again
     {"world": "blueberry_trials", "trivia": true}    Crispin's trial: the student's riddle ("mayonnaise", once you have it)
 Crispin's trial is people's trades and battles on the map (flags pd_bb_cr_*); Drayton's, three students who battle only
-a party caught in the Terarium (condition "world:blueberry_trials:terarium_party").
+a party caught in the Terarium (condition "world:blueberry_trials:terarium_party"; one caught before the game noted where,
+12-02, counts if its kind lives there).
 Conditions ("world:blueberry_trials:<arg>"): "terarium_party", "sandwich" (every spicy ingredient), "e4" (all four beaten)."""
 TRIAL_BP = 50
 WHO = {"crispin": "Crispin", "amarys": "Amarys", "lacey": "Lacey", "drayton": "Drayton"}
@@ -16,14 +19,12 @@ TERARIUM = {"TERARIUM_CENTRAL_PLAZA", "SAVANNA_BIOME", "COASTAL_BIOME", "CANYON_
             "CHARGESTONE_CAVERN", "TORCHLIT_LABYRINTH"}
 SANDWICH = ("pd_bb_cr_jal1", "pd_bb_cr_jal2", "pd_bb_cr_onion", "pd_bb_cr_chorizo", "pd_bb_cr_mustard", "pd_bb_cr_mayo",
             "pd_bb_cr_chili")
-QUIZ = [   # (question, choices, the right one) - Lacey's five, in Scarlet's order
-    ("Question 1! Where does Pikachu store its electricity?", ["Its tail", "Its cheeks", "Its ears"], "Its cheeks"),
-    ("Question 2! Venonat's body has a radar of sorts. Which part?", ["Its antennae", "Its eyes", "Its fangs"], "Its eyes"),
-    ("Question 3! Three Sinistea in three cups. Spin them... One cup has a maker's mark on the bottom - the Antique Form. Which?",
-     ["The left cup (plain)", "The middle cup (marked)", "The right cup (plain)"], "The middle cup (marked)"),
-    ("Question 4! A pink Minior goes under the left shell. Left and middle swap, then middle and right swap. Where is it?",
-     ["Left", "Middle", "Right"], "Middle"),
-    ("Question 5! Where on my Granbull do I like to nap?", ["Its head", "Its back", "Its tummy"], "Its tummy"),
+QUIZ = [   # (question, what's shown: src/states/lacey_quiz.py, choices, the right one) - Lacey's five, in Scarlet's order
+    ("Where does Pikachu store its electricity?", {"mon": 25}, ["Its tail", "Its cheeks", "Its ears"], "Its cheeks"),
+    ("Venonat's body has a radar of sorts. Which part is it?", {"mon": 48}, ["Its antennae", "Its eyes", "Its fangs"], "Its eyes"),
+    ("One of these Sinistea has a maker's mark under its cup: the Antique Form. Where does it end up?", {"shuffle": "cups"}, [], None),
+    ("A pink Minior goes under a shell, and the shells get shuffled. Where is it?", {"shuffle": "shells", "form": "altform/774.png"}, [], None),
+    ("Where on my Granbull do I like to nap?", {"mon": 210}, ["Its head", "Its back", "Its tummy"], "Its tummy"),
 ]
 E4_FLAGS = ("pd_bb_e4_crispin", "pd_bb_e4_amarys", "pd_bb_e4_lacey", "pd_bb_e4_drayton")
 
@@ -36,7 +37,7 @@ def condition(story, arg):
     f = story.story_flags
     if arg == "terarium_party":
         team = [p for p in story.player_team if p and not getattr(p, "is_egg", False)]
-        return bool(team) and all(getattr(p, "caught_area", None) in TERARIUM for p in team)
+        return bool(team) and all(from_terarium(story, p) for p in team)
     if arg == "sandwich":
         return all(f.get(k) for k in SANDWICH)
     if arg == "e4":
@@ -44,7 +45,57 @@ def condition(story, arg):
     return False
 
 
+_lives = {}
+
+
+def from_terarium(story, p):
+    """Caught in the Terarium: by its catch place; with none noted, if its kind lives in one of the biomes."""
+    area = getattr(p, "caught_area", None)
+    if area is not None:
+        return area in TERARIUM
+    if not _lives:
+        data = getattr(getattr(story.game, "loader", None), "area_data", None) or {}
+        for k, pool in data.items():
+            if k.endswith("_PERCENTAGES") and isinstance(pool, dict) and k.startswith(tuple(a for a in TERARIUM if "PLAZA" not in a) + ("TERARIUM",)):
+                _lives.update((str(s).split(":")[0].split("-")[0], True) for s in pool)
+    return str(int(p.id)) in _lives
+
+
+def _party(state, ev, lines, show):
+    """Who in your party isn't from the Terarium; the PC's own that are can be swapped in."""
+    from src.states.overworld.common import _say_then
+    from src.states.systems.pick_list import PickListState
+    game = state.game
+    story = game.story_manager
+    team = story.player_team
+    out = [p for p in team if p and not getattr(p, "is_egg", False) and not from_terarium(story, p)]
+    said = list(lines or []) + ["(Not caught in the Terarium: {}.)".format(", ".join(p.display_name.title() for p in out))]
+    spare = [i for i, p in enumerate(story.pc_pokemon) if p and not getattr(p, "is_egg", False) and from_terarium(story, p)]
+    spare.sort(key=lambda i: -int(getattr(story.pc_pokemon[i], "level", 1) or 1))
+    stay = [p for p in team if p and (getattr(p, "is_egg", False) or p not in out)]
+    if not spare and not [p for p in stay if not getattr(p, "is_egg", False)]:
+        return show(said + ["(Catch some Pokemon in the Terarium first!)"])
+    if list(story.pc_pokemon).count(None) + len(spare) < len(out):
+        return show(said + ["(Your PC is too full to swap them out.)"])
+
+    def swap(yes):
+        if not yes:
+            return
+        new = stay + [story.pc_pokemon[i] for i in spare[:max(0, 6 - len(stay))]]
+        for i in spare[:max(0, 6 - len(stay))]:
+            story.pc_pokemon[i] = None
+        for p in out:
+            story.pc_pokemon[story.pc_pokemon.index(None)] = p
+        team[:] = new
+        show(["(Your party is all from the Terarium now. The others are waiting in your PC.)"])
+    _say_then(state, said, lambda: game.change_state(PickListState(
+        game, state, "ONLY TERARIUM POKEMON?", [("Swap them in from the PC" if spare else "Leave the others in the PC", True)], swap)))
+    return True
+
+
 def event(state, ev, lines, show):
+    if ev.get("party"):
+        return _party(state, ev, lines, show)
     if ev.get("pay"):
         return _pay(state, ev, lines, show)
     if ev.get("rings"):
@@ -97,7 +148,7 @@ def _rings(state, ev, lines, show):
 
 
 def _quiz(state, ev, show):
-    from src.states.systems.pick_list import PickListState
+    from src.states.lacey_quiz import LaceyQuizState
     from src.states.overworld.common import _start_event_battle
     game = state.game
     story = game.story_manager
@@ -105,13 +156,12 @@ def _quiz(state, ev, show):
     if n is None:
         story.story_flags["pd_bb_lacey_trial"] = True
         return show(["Lacey: Full marks! You've passed my Elite Trial. Now let's battle!"])
-    q, choices, right = QUIZ[n]
+    q, shown, choices, right = QUIZ[n]
 
     def chose(v):
-        game.change_state(state)
         if v is None:
             return show(["Lacey: Take your time. Come back when you're ready!"])
-        if v == right:
+        if v:
             story.story_flags["pd_bb_lq%d" % (n + 1)] = True
             if n + 1 >= len(QUIZ):
                 story.story_flags["pd_bb_lacey_trial"] = True
@@ -124,8 +174,8 @@ def _quiz(state, ev, show):
         _say_then(state, ["Lacey: Wrong! The student who set that question gets to battle you. Then try again!"],
                   lambda: game.change_state(_start_event_battle(game, story.current_area_key, dict(b), None)))
     from src.states.overworld.common import _say_then
-    _say_then(state, ["Lacey: " + q], lambda: game.change_state(PickListState(game, state, "LACEY'S QUIZ - QUESTION %d" % (n + 1),
-                                                                             [(c, c) for c in choices], chose)))
+    _say_then(state, ["Lacey: Question %d! %s" % (n + 1, q)],
+              lambda: game.change_state(LaceyQuizState(game, state, n, q, shown, choices, right, chose)))
     return True
 
 

@@ -45,12 +45,28 @@ st = at("COASTAL_BIOME")
 check(talk(st, "Trial Desk") and flags.get("pd_bb_lacey_on") and bpl.bp(story) == 50, f"50 BP ({bpl.bp(story)})")
 st = at("COASTAL_BIOME")
 check(talk(st, "Lacey"), "Lacey's quiz")
-picks("Its tail"); settle(30)
+def quiz(*answers):
+    """Lacey's questions answered, each on its board (None: the right place after the shuffle)."""
+    for a in answers:
+        st_ = until(("LaceyQuizState",), 300)
+        if type(st_).__name__ != "LaceyQuizState":
+            return False
+        if st_.shuffle:
+            st_.pick(st_.choices[0])
+            if g.current_state is not st_:   # (not before the shuffle's over)
+                return False
+            st_.clock = 99.0
+        st_.draw()
+        st_.pick(a or st_.right); settle(80)
+    return True
+
+
+quiz("Its tail"); settle(30)
 fight(want("fairychallenge_01"), "a wrong answer: the student who set it")
 check(not flags.get("pd_bb_lq1"), "question 1 still to answer")
 st = at("COASTAL_BIOME")
 talk(st, "Lacey")
-check(picks("Its cheeks", "Its eyes", "The middle cup (marked)", "Middle", "Its tummy"), "five answers")
+check(quiz("Its cheeks", "Its eyes", None, None, "Its tummy"), "five answers, the cups and the Minior followed through their shuffles")
 settle(60)
 check(flags.get("pd_bb_lacey_trial"), f"full marks {said[-1:]}")
 st = at("COASTAL_BIOME")
@@ -68,6 +84,14 @@ _areas[0][0].caught_area = "PALDEA_MESAGOZA"
 st = at("POLAR_BIOME")
 check(talk(st, _BBT["dragonchallenge_01"]["name"]) and "Terarium" in heard() and type(g.current_state).__name__ not in BATTLES,
       f"a Pokemon from outside the Terarium: no battle {said[-1:]}")
+_pl = until(("PickListState",), 300)   # (those caught elsewhere stay in the PC, if you like: F10)
+_n, _pc = len([p for p in story.player_team if p]), sum(1 for p in story.pc_pokemon if p)
+if type(_pl).__name__ == "PickListState":
+    _pl.pick(True); settle(80)
+check(bbt.condition(story, "terarium_party") and _areas[0][0] in story.pc_pokemon and sum(1 for p in story.pc_pokemon if p) + len([p for p in story.player_team if p]) == _n + _pc,
+      f"swapped for Terarium Pokemon, none lost ({_n}, {_pc}) {said[-1:]}")
+_areas[0][0].caught_area = None   # (no catch place noted: by its kind)
+check(bbt.from_terarium(story, _areas[0][0]) == (str(_areas[0][0].id) in bbt._lives) and len(bbt._lives) > 100, f"an older catch counts if its kind lives there ({len(bbt._lives)} kinds)")
 _areas[0][0].caught_area = "POLAR_BIOME"
 st = at("POLAR_BIOME")
 check(talk(st, _BBT["dragonchallenge_01"]["name"]), _BBT["dragonchallenge_01"]["name"])

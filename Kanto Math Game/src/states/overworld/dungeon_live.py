@@ -304,6 +304,12 @@ class RouteLive:
         for a in self._scenes().actors:   # (a scene's cast)
             ax, ay = a["m"].at()
             put(self._actor_img(a["sheet"], _third.facing(a["m"].facing, getattr(self, "_dl_yaw", None)), a["m"].frame(), native=bool(a.get("native"))), ax, ay)
+        if self._slope_on():   # (Grusha's slope run: the gates' poles, the Glalie: src/world/slope_run.py)
+            from src.world import slope_run as _slope
+            for _img, _px, _py, _tall in _slope.sprites(self):
+                put(_img, _px, _py, tall=_tall)
+            for _gx, _gy, _gf in _slope.movers(self):
+                put(self._actor_img("mon:362", _third.facing(_gf, getattr(self, "_dl_yaw", None)), pygame.time.get_ticks() // 160), _gx, _gy, tall=1.5)
         # you, with your lead Pokemon a step behind (a hop over a ledge: up and down again)
         k = 1 - self.anim / STEP_FRAMES if self.anim > 0 else 1
         mfx, mfy = self._dl_feet()

@@ -3293,7 +3293,8 @@ class WalkTownState(TownWalkUps, CityState):
     def _minimap_rect(self):
         jr = self._journal_rect()
         s = self._mini_scale()
-        return pygame.Rect(16, jr.bottom + 10 if jr else 128, self.w * s + 8, self.h * s + 8)
+        w, h = dn.mini_size(self.w, self.h, s)
+        return pygame.Rect(16, jr.bottom + 10 if jr else 128, w + 8, h + 8)
 
     # ---------------------------------------------------------------- the way to go
     def _guide_spot(self):
@@ -4126,18 +4127,24 @@ class WalkTownState(TownWalkUps, CityState):
         if getattr(self, "_mini", None) is None or self._mini.get_size() != mm.size:
             self._mini = pygame.Surface(mm.size, pygame.SRCALPHA)
             self._mini.fill((10, 14, 24, 170))
+            ground, k = self._mini, s
+            if s < 1:   # (too wide for a pixel a tile: drawn at one, then scaled down)
+                ground, k = pygame.Surface((self.w + 8, self.h + 8), pygame.SRCALPHA), 1
+                ground.fill((150, 190, 230, 0))
             for y, row in enumerate(self.rows):
                 for x, c in enumerate(row):
                     if c == ".":
-                        self._mini.fill((150, 190, 230), (4 + x * s, 4 + y * s, s, s))
+                        ground.fill((150, 190, 230), (4 + x * k, 4 + y * k, k, k))
+            if s < 1:
+                self._mini.blit(dn.mini_shrunk(ground.subsurface((4, 4, self.w, self.h)), s), (4, 4))
             for x, y in self.exits:
-                self._mini.fill((250, 200, 60), (3 + x * s, 3 + y * s, s + 2, s + 2))
+                self._mini.fill((250, 200, 60), pygame.Rect(dn.mini_mark(x, y, s, 1 if s >= 1 else 0)).move(4, 4))
             for x, y in self.doors:
-                self._mini.fill((240, 120, 90), (3 + x * s, 3 + y * s, s + 2, s + 2))
+                self._mini.fill((240, 120, 90), pygame.Rect(dn.mini_mark(x, y, s, 1)).move(4, 4))
         screen.blit(self._mini, mm.topleft)
         for (x, y) in self._people():
-            screen.fill((250, 210, 60), (mm.x + 4 + x * s, mm.y + 4 + y * s, s, s))
-        pygame.draw.circle(screen, (255, 255, 255), (mm.x + 4 + self.player[0] * s + s // 2, mm.y + 4 + self.player[1] * s + s // 2), 3)
+            screen.fill((250, 210, 60), pygame.Rect(dn.mini_mark(x, y, s)).move(mm.x + 4, mm.y + 4))
+        pygame.draw.circle(screen, (255, 255, 255), (int(mm.x + 4 + self.player[0] * s + s // 2), int(mm.y + 4 + self.player[1] * s + s // 2)), 3)
 
     def _draw_hud(self, screen, fonts):
         self._draw_journal(screen)
