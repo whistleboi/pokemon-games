@@ -17,7 +17,7 @@ INKS = {   # the model's colour, normal shades, shiny shades, lines, weight
 
 def eyes(o, view, step):
     """By hand: its red eyes, too small to survive."""
-    for x, y in {"front": ((29, 19), (30, 20), (34, 19), (33, 20)), "left": ((19, 20), (20, 19)), "right": ((44, 20), (43, 19))}.get(view, ()):
+    for x, y in {"front": ((29, 22), (30, 23), (34, 22), (33, 23)), "left": ((22, 22), (21, 23)), "right": ((41, 22), (42, 23))}.get(view, ()):
         o[x, y] = ("e", 2)
 
 

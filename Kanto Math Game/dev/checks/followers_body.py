@@ -20,9 +20,9 @@ BASE = os.path.join(g.assets.assets_dir, "graphics", "dungeon", "followers")
 fm = g.loader.area_data.get("FORM_MAP", {})
 SAME_LOOK = {"shadow", "single", "own_tempo"}            # (looks like its species in the games: the species' sheet is right)
 SAME_IDS = {7005, 3025}                                   # (Silvally Normal; Nown)
-NEEDS_ART = {10501}   # (no walking art anywhere yet: FOLLOWER_FORMS.md)
+NEEDS_ART = set()   # (no walking art anywhere yet: FOLLOWER_FORMS.md)
 NEEDS_ART_MEGA = set()
-NEEDS_ART_UNOWN = {"k"}
+NEEDS_ART_UNOWN = set()
 CRYSTAL = 9201                                            # (Crystal Onix: its sheet is another worker's, 95_crystal.png)
 
 
@@ -87,7 +87,7 @@ a, b, ok = own(_Mon(964, "hero"), 964)
 check(ok, f"Palafin Hero Form: {a} / {b}")
 a, b, ok = own(_Mon(150, "shadow"), 150)   # (no shiny sheet: it keeps its own colours)
 check(ok, f"Shadow Mewtwo: {a} / {b}")
-for letter in "bcdefghijlmnopqrstuvwxyz":   # (K: needs art)
+for letter in "bcdefghijklmnopqrstuvwxyz":   # (the A is 201.png itself)
     a, b, ok = own(_Mon(201, letter), 201)
     check(ok, f"Unown {letter.upper()}: {a} / {b}")
 for f in ("question", "exclamation"):

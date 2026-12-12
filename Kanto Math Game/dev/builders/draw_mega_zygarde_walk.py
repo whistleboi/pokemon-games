@@ -61,43 +61,23 @@ def cell(v):
         rim=any((x+i,y+j) not in g for i,j in ((1,0),(-1,0),(0,1),(0,-1)))      # (the outline is there already: one pixel, as in the fan sheets)
         out[x,y]=(k,"L") if line and not rim else (k,max(0,lv-1) if line else lv)
     return out
-MUZZLE="""
-.......#p
-.....##pp
-...##ppp3
-..#b33333
-.#bp33333
-.#b3p3333
-#bb3pp333
-#3333pp33
-#33333pp3
-#222222pp
-#222222pp
-#22222pp2
-#b222pp22
-.#b2pp222
-.#b2p2222
-..#b22222
-...##2222
-.....##pp
-.......#p""".strip("\n").split("\n")
-MY=7
 def touch(o,v):
-    """By hand: the cannon's mouth and the eyes (front)."""
+    """By hand: the glowing X in the cannon's mouth and the eyes."""
     o=dict(o)
     if v in ("left","right"):
         m=(lambda x:x) if v=="left" else (lambda x:C-1-x)
         y,x=max((y,-m(x)) for (x,y),(k,l) in o.items() if k=="y" and 28<y<39 and m(x)<30 and l!="L"); x=-x
         o[m(x),y+1]=("w",2); o[m(x+1),y+1]=("k","L"); o[m(x-1),y+1]=("k","L")
         for (a,b),(k,l) in list(o.items()):
-            if m(a)>41 and b>38 and k in "kG" and l!="L": o[a,b]=(k,max(1,l)+(k=="G" and l<2))
+            if m(a)>39 and b>37 and k in "kG" and l!="L": o[a,b]=(k,max(1,l)+(k=="G" and l<2))
     if v!="front": return o
-    for p in ((22,21),(22,22),(41,21),(41,22),(22,20),(41,20)):
-        if o.get(p,("k",0))[0] in "rb": o[p]=("k",0)
-    for y,r in enumerate(MUZZLE):
-        for x,ch in enumerate(r+r[::-1]):
-            if ch!=".": o[23+x,MY+y]=("k","L") if ch=="#" else ("k",int(ch)-1) if ch in "23" else ("r" if ch=="b" and x>8 else ch,2)
-    for x,c in zip(range(29,35),(("k","L"),("w",2),("k","L"),("k","L"),("w",2),("k","L"))): o[x,MY+27]=c
+    for y in range(16,25):
+        for x in range(27,37): o[x,y]=("k",1)
+        a=abs(y-20)
+        for x in (31-max(0,a-1),32+max(0,a-1)):
+            o[x,y]=("p",2)
+            if a>1: o[x+(1 if x<32 else -1),y]=("p",1)
+    for x,c in zip(range(29,35),(("k","L"),("w",2),("k","L"),("k","L"),("w",2),("k","L"))): o[x,27]=c
     return o
 def paint(o,sh):
     im=Image.new("RGBA",(C,C)); px=im.load()

@@ -37,4 +37,4 @@ for step in range(3):
             n = still(o, f"{v}{step}", o.name, fix(s, bool(v)))
             n.color = (1, 0, 0, 1) if "Wing" in o.name else (0, 0, 1, 1) if "Eye" in o.name or "Head" in o.name else (0, 1, 0, 1)
             M.append(n)
-shoot(out, sets, 64, 5.7, (0, .9, 4.35), usum.texture(src))
+shoot(out, sets, 64, 4.6, (0, .9, 4.35), usum.texture(src))

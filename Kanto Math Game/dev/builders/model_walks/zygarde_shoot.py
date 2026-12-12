@@ -2,7 +2,7 @@
 import bpy,sys,math,os
 from mathutils import Vector,Matrix
 src,out=sys.argv[sys.argv.index("--")+1:][:2]
-CELL,K=64,8; PX=5.2              # native cell, supersample, px a unit
+CELL,K=64,8; PX=4.1              # native cell, supersample, px a unit
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.fbx(filepath=src+"/pm0770_51_00.fbx")
 S=bpy.context.scene; arm=[o for o in S.objects if o.type=="ARMATURE"][0]; A=arm.matrix_world
