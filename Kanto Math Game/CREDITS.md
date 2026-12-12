@@ -180,6 +180,10 @@ The battle pictures of #810-1025 (`assets/graphics/sprites/pokemon/<id>.png`, `b
 
 Bloodmoon Ursaluna's back, shiny and shiny back (`assets/graphics/sprites/pokemon/back/9001.png`, `shiny/9001.png`, `back/shiny/9001.png`) and Terapagos's Terastal and Stellar Forms (`sprites/pokemon/mega/1024_terastal.png` and `1024_stellar.png`, with their `back/`, `shiny/` and `back/shiny/` copies; the Stellar front also in `altform/1024_stellar.png`) are the **Smogon Sprite Project**'s Black / White-style sprites as Pokemon Showdown serves them (https://play.pokemonshowdown.com/sprites/gen5/; the project, https://www.smogon.com/forums/threads/smogon-sprite-project.3647722/ - "free for use as long as the spriter or the project itself is credited", non-profit use), unedited. The project's Gen 9 credits sheet doesn't list these three forms yet, so their artists aren't named here. Bloodmoon Ursaluna's and the Terastal Form's fronts are the pictures Jordan already had (`altform/901_bloodmoon.png`, `altform/1024_terra.png`). The same project's sprites, all four views, are the born forms `9002`-`9010` (Female Oinkologne and Indeedee, Low Key Toxtricity, Three-Segment Dudunsparce, Maushold's Family of Three, Droopy and Stretchy Tatsugiri, East Sea Shellos and Gastrodon).
 
+## Paldea's systems (12-12)
+
+The TM Machine's recipes, League Points, materials and the Tera Raid table (`assets/data/paldea_systems.json`) come from Pokemon Scarlet's own data (Nintendo, Game Freak, Creatures); what the raid actions, cheers and outbreak counts do was checked against **Serebii** (https://www.serebii.net/scarletviolet/).
+
 ## Paldea trainer battle sprites (12-12)
 
 Paldea's trainer battle portraits (Jordan's pick: Showdown's Gen 9 set; named in `dev/builders/town_maps/paldea_looks.py`, the classes fetched by `dev/builders/paldea_portraits.py`) are Pokemon Showdown's trainer sprites (https://play.pokemonshowdown.com/sprites/trainers/ - "Credit must be given to the appropriate artist"), unedited.

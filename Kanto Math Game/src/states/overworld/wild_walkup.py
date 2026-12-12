@@ -318,6 +318,10 @@ class WildWalkUps:
         from src.world import swarms
         story = self.game.story_manager
         region = story.area_region(self.area_key) if hasattr(story, "area_region") else story.get_current_region()
+        if str(region or "").upper() == "PALDEA":   # (a mass outbreak: src/world/paldea_outbreaks.py, F9 12-12)
+            from src.world import paldea_outbreaks
+            sp = paldea_outbreaks.here(self.game, self.area_key)
+            return (int(sp), "grass") if sp else None
         sw = swarms.today(story, region)
         if not sw or sw[0] != self.area_key:
             return None

@@ -85,6 +85,13 @@ def adjust(game, pool, area_key, kind="grass"):
     """The pool (grass, surf or a rod's) with today's swarm in it (40% of encounters), when this area has it that way."""
     story = game.story_manager
     region = story.area_region(area_key) if hasattr(story, "area_region") else story.get_current_region()
+    if str(region or "").upper() == "PALDEA":   # (Scarlet's mass outbreaks, several a day: src/world/paldea_outbreaks.py, F9 12-12)
+        from src.world import paldea_outbreaks as _po
+        sp = _po.here(game, area_key) if pool and kind == "grass" else None
+        if not sp:
+            return pool
+        rest = sum(v for k, v in pool.items() if k != str(sp))
+        return dict(pool, **{str(sp): max(1, round(rest * _po.SHARE / (1 - _po.SHARE)))})
     sw = today(story, region)
     k = kind_today(story, region)
     if not sw or sw[0] != area_key or not pool or not (k == kind or (k == "fish" and str(kind).endswith("_rod"))):
@@ -103,6 +110,9 @@ def adjust(game, pool, area_key, kind="grass"):
 def news(game, region="SINNOH"):
     """What the TV news said today, or None."""
     story = game.story_manager
+    if str(region).upper() == "PALDEA":
+        from src.world import paldea_outbreaks as _po
+        return _po.news(game)
     sw = today(story, region)
     if not sw:
         return None
@@ -119,6 +129,10 @@ def pick_wild(game, area_key, kind, rng):
     SHARE of its grass meetings, else None (dungeon.py _from_wild_tables asks before its own slots; 11-29, Unova)."""
     story = game.story_manager
     region = story.area_region(area_key) if hasattr(story, "area_region") else story.get_current_region()
+    if str(region or "").upper() == "PALDEA":   # (the Terarium's: level None = its own slots')
+        from src.world import paldea_outbreaks as _po
+        sp = _po.here(game, area_key) if kind == "grass" else None
+        return (sp, None) if sp and rng.random() < _po.SHARE else None
     sw = today(story, region)
     if not sw or sw[0] != area_key or kind != "grass" or kind_today(story, region) != "grass":
         return None

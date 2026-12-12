@@ -480,3 +480,6 @@ paldea_canon           paldea   canon,report   # (12-12, F14: Scarlet's Trainers
 paldea_leaders         paldea   battle   # (12-12, F14: the eight Gym Leaders fought turn by turn on the real battle screen: team, levels, the Tera, Badge and TM)
 paldea_live3d          paldea   live3d   # (12-12, F14: every walked map has its scene; one map per camera kind drawn four ways)
 paldea_centers         paldea   look   # (12-12, F14: every Center stand Scarlet's file places has its nurse and shop; the shops' own shelves)
+paldea_lp              paldea   quick   # (12-12, F9: League Points, materials, the TM Machine; hidden items new each day; mass outbreaks)
+paldea_raids           paldea   quick   # (12-12, F9: Tera Raid rules - a crystal's raid of the day, own moves, shield, cheers, time, rewards)
+canon_species_paldea   paldea   dex   # (12-12, F14: every Paldea dex species (906-1025) in one playthrough, Scarlet and Violet each)

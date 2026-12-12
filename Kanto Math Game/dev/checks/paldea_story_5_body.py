@@ -160,8 +160,8 @@ if type(cur).__name__ in BATTLES:
     win(cur)
 no_evolve()
 check(flags.get("pd_mela") and story.inventory.get("TM038"), f"Schedar Squad beaten: TM038 Flame Charge {said[-2:]}")
-_m0 = story.money   # (Cassiopeia's LP after the base, 12-08)
-check(talk(g.current_state, "Mela") and flags.get("pd_schedar_lp") and story.money - _m0 == 6000, f"Mela: Cassiopeia's 6,000 LP ({story.money - _m0}) {said[-1:]}")
+_m0 = flags.get("league_points", 0)   # (Cassiopeia's LP after the base, 12-08)
+check(talk(g.current_state, "Mela") and flags.get("pd_schedar_lp") and flags.get("league_points", 0) - _m0 == 6000, f"Mela: Cassiopeia's 6,000 LP ({flags.get('league_points', 0) - _m0}) {said[-1:]}")
 shot("p23_mela")
 
 print("31) the Lurking Steel Titan: Orthworm, with Arven")

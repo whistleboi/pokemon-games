@@ -1212,6 +1212,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         self.spot_timer = 0
         self.pending = None        # ("wild" | "trainer", mover): a battle we're away at
         self.toast, self.toast_timer = "", 0
+        if game.story_manager.get_current_region() == "PALDEA":   # (a mass outbreak here today: F9 12-12)
+            from src.world import paldea_outbreaks
+            self.toast = paldea_outbreaks.banner(game, self.area_key)
+            self.toast_timer = 240 if self.toast else 0
         self.scent_floor = -1      # the floor Sweet Scent was used on (once a floor)
         self.banner = 150          # the area's name, when you arrive
         self.sign, self._sign_due = None, True   # (a region with its game's profile: that game's sign instead, src/vfx/area_changes.py)
@@ -3157,20 +3161,22 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
     def _hidden_item(self, t):
         """An item hidden on this floor (a map's "hidden" {"x,y": item}, the game's own hidden items): found by stepping on
-        its spot, or by walking into it where the spot is solid. Once each."""
+        its spot, or by walking into it where the spot is solid. Once each (Paldea: new ones each day)."""
+        from src.world import daily_hidden
         m = self.run.recipe.get("art") or {}
         if m.get("floors"):
             m = m["floors"][self.run.index] if self.run.index < len(m["floors"]) else {}
         item = (m.get("hidden") or {}).get(f"{t[0]},{t[1]}")
         story = self.game.story_manager
         flag = f"hidden_{self.area_key}_{self.run.index}_{t[0]}_{t[1]}"
-        if not item or story.story_flags.get(flag):
+        if not item or daily_hidden.found(story, flag):
             return False
+        item = daily_hidden.today(story, m["hidden"], flag, item)
         from src.world import hisui_rides
         _dig = str(story.get_current_region()).upper() == hisui_rides.REGION
         if _dig and not hisui_rides.digs(story):   # (Hisui's buried things: only Ursaluna's nose finds them, 12-02)
             return False
-        story.story_flags[flag] = True
+        daily_hidden.mark(story, flag)
         if item == "POKE_BALLS":  # (Poke Balls are the one ball count)
             story.balls_left = getattr(story, "balls_left", 0) + 1
         else:

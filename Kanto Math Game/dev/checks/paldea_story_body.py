@@ -129,7 +129,7 @@ lap("grotto")
 print("8) Los Platos")
 m0 = story.money
 t = town("LOS_PLATOS", (78, 47))
-check(talk(t, "Nemona") and flags.get("pd_lp") and story.money >= m0 + 5000, f"Nemona's 5000 {said[:2]}")
+check(talk(t, "Nemona") and flags.get("pd_lp") and story.money == m0 and flags.get("league_points", 0) >= 5000, f"Nemona's 5,000 LP {said[:2]}")
 check(talk(t, "Pokemon Center"), "the Center counter"); shot("p6_los_platos")
 lap("los platos")
 print("9) Scarlet's sky behind the 3D view")

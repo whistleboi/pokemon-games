@@ -32,7 +32,7 @@ check(_tc == {"906": [765, 460, 855, 591, 130, 911], "909": [765, 460, 855, 229,
 
 print("3) Cassiopeia pays 5k / 6k / 7k / 10k / 20k LP (IGN's crew pages)")
 _txt = open("dev/builders/town_maps/paldea.py", encoding="utf-8").read()
-check('"money": 10000}, "flag": "pd_ruchbah_lp"' in _txt and '"money": 20000}, "flag": "pd_caph_lp"' in _txt,
+check('"lp": 10000}, "flag": "pd_ruchbah_lp"' in _txt and '"lp": 20000}, "flag": "pd_caph_lp"' in _txt,
       "the fourth base 10,000 and the fifth 20,000")
 
 print("4) Tera Raid stars: 4-star raids from 6 badges (Serebii)")

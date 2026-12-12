@@ -865,7 +865,9 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         # entry hazards hurt the Pokemon that just came out, not the one that left: Jordan, 11-17.)
         self.player_max_hp = self.player_pokemon.get_max_hp()
         foe = self.opponent_pokemon
-        self.opp_hp_mult = forms.DYNAMAX_HP_MULT if getattr(foe, "raid_stage", None) else 1   # (a Dynamax from the button doubles its own: dynamax.py)
+        from src.world import paldea_raids   # (a Tera Raid boss: its own row's HP; F9 12-12)
+        self.opp_hp_mult = paldea_raids.hp_mult(foe) if getattr(foe, "tera_row", None) else \
+            forms.DYNAMAX_HP_MULT if getattr(foe, "raid_stage", None) else 1   # (a Dynamax from the button doubles its own: dynamax.py)
         self.opp_max_hp = foe.get_max_hp() * self.opp_hp_mult
         self.player_hp = max(0, self.player_pokemon.current_hp)
         if reset_opponent_hp:
@@ -1267,6 +1269,9 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
 
     def _noble_buttons(self):
         """A Noble's BALM button (Hisui: src/world/noble.py)."""
+        if getattr(self.opponent_pokemon, "tera_row", None):   # (a Tera Raid's CHEER)
+            from src.world import paldea_raids
+            return paldea_raids.menu_buttons(self)
         if not getattr(self, "noble", None):
             return []
         from src.world import noble as _noble
@@ -1303,6 +1308,15 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
     def _back_to_map(self):
         """The map a wild battle goes back to: the route's walk as it was, or, for a battle begun on a town's
         walked map ("back_to_town": fishing from its shore, 11-17), that town, where you stood."""
+        state = self._map_to_go_back_to()
+        if self.game.story_manager.get_current_region() == "PALDEA":   # (the materials a beaten wild Pokemon drops; F9 12-12)
+            from src.world import paldea_lp
+            said = paldea_lp.battle_over(self)
+            if said and hasattr(state, "flash"):
+                state.flash(said, 150)
+        return state
+
+    def _map_to_go_back_to(self):
         if getattr(self, "back_to_town", False):
             from src.states.overworld import CityState
             self.game.states["city"] = CityState(self.game)
@@ -1488,6 +1502,10 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             self._award_battle_xp()
 
     def on_flee_complete(self):
+        if getattr(self.opponent_pokemon, "tera_row", None):   # (a Tera Raid won: its rewards first)
+            from src.world import paldea_raids
+            if paldea_raids.pay(self, self.on_flee_complete):
+                return
         self._level_cap_restore()
         self._settle_xp()
         pygame.event.clear()
@@ -1695,6 +1713,10 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             from src.world import noble as _noble
             if _noble.take_turn(self, player_was_correct):
                 return
+        if self.__dict__.get("_tera_cheer"):   # (a cheer in a Tera Raid instead of a move: src/world/paldea_raids.py)
+            from src.world import paldea_raids
+            if paldea_raids.take_turn(self, player_was_correct):
+                return
         self._apply_transforms()
         self._flinched = set()
         self._acts_second = None
@@ -1734,6 +1756,9 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             self.turn_actions.append(self.raid_allies_attack)
             from src.coop import raid as coop_raid
             coop_raid.on_turn(self)  # (co-op: friends' answers first)
+        if getattr(self.opponent_pokemon, "tera_row", None):   # (a Tera Raid's time, shield and boss actions: src/world/paldea_raids.py)
+            from src.world import paldea_raids
+            self.turn_actions.append(lambda: paldea_raids.turn_end(self))
 
     # ------------------------------------------------------------------ a trainer switching by choice (11-18)
     AI_SWITCH_CHANCE = (0.2, 0.5)   # (an ordinary trainer, a boss: Gym Leaders, rivals, the League...)
@@ -2301,9 +2326,16 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         self.player_move = name.replace("-", " ")
         self._answer_used = None
         target = self.opponent_pokemon
-        damage, messages, _ = self._use_move(mon, target, name, label,
-                                             f"Foe {self.opponent_pokemon.display_name.upper()}",
-                                             self.opp_max_hp // getattr(self, "opp_hp_mult", 1), self.opponent_hp)
+        _raid = getattr(target, "tera_row", None)   # (a Tera Raid boss: src/world/paldea_raids.py, F9 12-12)
+        from src.world import paldea_raids
+        if _raid and paldea_raids.blocks(self, movelib.info(self.game, name)):
+            damage, messages = 0, [f"{label} used {self.player_move}!", "The shield kept it out!"]
+        else:
+            damage, messages, _ = self._use_move(mon, target, name, label,
+                                                 f"Foe {self.opponent_pokemon.display_name.upper()}",
+                                                 self.opp_max_hp // getattr(self, "opp_hp_mult", 1), self.opponent_hp)
+        if _raid and target is self.opponent_pokemon:
+            damage = paldea_raids.hit(self, mon, movelib.info(self.game, name), damage, messages)
         messages = pre + messages + pp_lines + self._answer_notes(label, damage) + self.end_rampage_turn(mon)
         self._answer_mode = None
         if target is self.opponent_pokemon:
@@ -2425,9 +2457,13 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         return kos if isinstance(kos, dict) else None
 
     def _raid_ko_back(self, mon, messages):
-        """Your Pokemon was knocked out in a Dynamax Adventure: one of the run's knockouts is used. While any are left it
+        """(A Tera Raid: time lost, and back at once - paldea_raids.ko_back.)
+        Your Pokemon was knocked out in a Dynamax Adventure: one of the run's knockouts is used. While any are left it
         is back at once with its HP restored (as in Sword / Shield) and True is returned; the last one ends the run - False,
         and it faints as usual (your rental is your only Pokemon, so the battle is lost)."""
+        if getattr(self.opponent_pokemon, "tera_row", None):
+            from src.world import paldea_raids
+            return paldea_raids.ko_back(self, mon, messages)
         kos = self._raid_kos()
         if kos is None:
             return False
@@ -2503,11 +2539,16 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                                      stab=move.get("type") in (mon.types or []), effectiveness=eff)
             dmg = min(room, max(1, int(dmg * self.RAID_ALLY_POWER))) if eff else 0
             room -= dmg
+            extra = []
+            if getattr(foe, "tera_row", None):
+                from src.world import paldea_raids
+                dmg = paldea_raids.hit(self, mon, move, dmg, extra)
             self.opponent_hp = max(0, self.opponent_hp - dmg)
             foe.current_hp = self.opponent_hp
             lines.append(f"{name}'s {mon.display_name.upper()} used {str(move.get('name', 'TACKLE')).replace('-', ' ')}!")
             if eff > 1:
                 lines.append("It's super effective!")
+            lines += extra
         lines += coop_raid.boss_strikes(self)
         lines += self._raid_partner_hit(foe, chart)
         coop_raid.next_turn(self)
@@ -2553,6 +2594,9 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         messages = pre + messages + pp_lines + self.end_rampage_turn(foe)
         if mon is not self.player_pokemon:   # (it switched out in the middle of the move: nothing more to apply)
             damage = 0
+        if getattr(foe, "tera_row", None):   # (a Tera Raid: the defence cheer)
+            from src.world import paldea_raids
+            damage = paldea_raids.guard(self, damage)
         if damage >= self.player_hp > 1 and affection.endures(mon):
             damage = self.player_hp - 1
             messages.append(affection.ENDURE_TEXT.format(n=mon.display_name.upper()))
@@ -2629,7 +2673,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             if self.player_hp > 0:
                 msgs += self._award_battle_xp()
             side = "opponent"
-        elif self.player_hp <= 0 and self.player_pokemon and self._raid_kos() is not None and self._raid_kos().get("left", 0) > 1:
+        elif self.player_hp <= 0 and self.player_pokemon and (getattr(self.opponent_pokemon, "tera_row", None)
+                                                              or self._raid_kos() is not None and self._raid_kos().get("left", 0) > 1):
             msgs = []   # (a Dynamax Adventure: poison, recoil... a knockout like any other, and back at once; the lines are
             self._raid_ko_back(self.player_pokemon, msgs)   #  shown and the turn goes on as it was)
             self.dialogue_box.reset(msgs)
@@ -3138,6 +3183,9 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
 
     def _draw_raid_allies(self, screen):
         """The Max Raid teammates, small, down the left: each trainer's name and Pokemon."""
+        if getattr(self.opponent_pokemon, "tera_row", None):   # (a Tera Raid's time and shield under them)
+            from src.world import paldea_raids
+            paldea_raids.draw(self, screen)
         from src.ui import theme
         from src.minigames.base import icon
         fonts = self.game.assets.fonts
@@ -3840,6 +3888,12 @@ class WildBattleState(TrainerBattleState):
         pokemon = Pokemon(raw, self.game.assets, size_mult=2.5)
         pokemon.is_shiny = boss.is_shiny
         pokemon.gmax_factor = boss.form == "gmax"
+        if getattr(boss, "tera_row", None):   # (a Tera Raid's: its Tera Type, level and moves are its own, as in Scarlet; F9 12-12)
+            from src.world import paldea_raids
+            pokemon.level = min(int(boss.level), paldea_raids.CATCH_LEVEL)
+            pokemon.tera_type = boss.tera_type
+            pokemon.moves = list(boss.tera_row["moves"])
+            pokemon.current_hp = pokemon.get_max_hp()
         return pokemon
 
     def _catch_prompt_text(self):
@@ -4079,6 +4133,10 @@ class WildBattleState(TrainerBattleState):
             self.show_message(lines + ["You're out of Poke Balls!"], callback=self.catch_no)
 
     def _on_catch_exit(self):
+        if getattr(self.opponent_pokemon, "tera_row", None):   # (a Tera Raid won: its rewards first)
+            from src.world import paldea_raids
+            if paldea_raids.pay(self, self._on_catch_exit):
+                return
         self._settle_xp()
         if self._sos_continue():
             return
