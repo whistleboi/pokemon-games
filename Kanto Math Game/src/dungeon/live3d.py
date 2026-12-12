@@ -76,6 +76,7 @@ def _sky_index(path):
 VERT = """
 #version 330
 uniform mat4 mvp;
+uniform vec2 uvflow;   // (12-11, Paldea: a part's picture sliding along - Cascarrafa's falls; 0 for every other part)
 in vec3 pos;
 in vec2 uv;
 in vec3 dark;   // (a corner's own shading, as darkening: 0 where a scene has none - Kalos's 3d/kalos has it, 11-29)
@@ -84,7 +85,7 @@ out vec3 v_dark;
 out float v_y;
 out vec2 v_wp;   // (where on the ground, tiles: a terrain part's layers repeat by it)
 out float v_dist;   // (how far from the camera, tiles: the fog, 12-06)
-void main() { gl_Position = mvp * vec4(pos, 1.0); v_uv = uv; v_y = pos.y; v_dark = dark; v_wp = pos.xz; v_dist = gl_Position.w; }
+void main() { gl_Position = mvp * vec4(pos, 1.0); v_uv = uv + uvflow; v_y = pos.y; v_dark = dark; v_wp = pos.xz; v_dist = gl_Position.w; }
 """
 FRAG = """
 #version 330
@@ -318,6 +319,8 @@ class Scene:
             if terr is not None:
                 self.__dict__.setdefault("_terr", {})[id(vao)] = terr
             self.parts.append((kind, tex, vao))
+            if "f" + i in data.files:   # (12-11: a part whose picture slides, pictures a second - a waterfall's sheet)
+                self.__dict__.setdefault("_flow", {})[id(vao)] = tuple(float(v) for v in data["f" + i])
             if kind in (0, 1, 5) and (rgba[..., 3] == GLASS[3]).any():
                 self.__dict__.setdefault("_glass", []).append((tex, vao))
         self.parts.sort(key=lambda p: (p[0] == 2) + 2 * (p[0] == 3))   # (shadow sheets after the solid, light sheets last)
@@ -1047,9 +1050,15 @@ class Scene:
             prog["kind"].value, prog["alpha"].value = 3, LIGHT_ALPHA
             prog["tint"].value = (1.0, 1.0, 1.0)   # (a lamp's glow is never darkened by the night)
             prog["glowcol"].value = self.glow_col
+            _fl = self.__dict__.get("_flow") or {}
+            _t = float(cam["t"]) if "t" in cam else pygame.time.get_ticks() / 1000.0
             for tex, vao in light:
                 tex.use(0)
+                if id(vao) in _fl:
+                    _uset(prog, "uvflow", ((_fl[id(vao)][0] * _t) % 1.0, (_fl[id(vao)][1] * _t) % 1.0))
                 vao.render()
+                if id(vao) in _fl:
+                    _uset(prog, "uvflow", (0.0, 0.0))
             ctx.depth_mask = True
             prog["alpha"].value = 1.0
         raw = fbo.read(components=3)
