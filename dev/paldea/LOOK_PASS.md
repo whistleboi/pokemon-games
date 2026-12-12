@@ -268,3 +268,33 @@ Looked at (A39), on the game's own screen from part 18's save (Paldea finished):
 ### Not looked at this sitting
 - Riding Cascarrafa's waterwheel lifts (whether they're walkable lifts in our map).
 - Every one of the ~100 shop rooms one by one (one per kind per town shot; titles checked by data).
+
+## Group 6: performance (paldea-2, 12-11)
+
+Measured (A40) from part 18's save (Paldea finished), with the Journal tracking its mission. Each map was entered, then walked for 240 frames (turning when blocked), each frame updated, drawn and shown. Machine: RTX 5060 Ti. "Real window" is the game's own window. "Slow PC" is the portable copy's Mesa drawing on the CPU (llvmpipe). "Phone" is the flat view with no live 3D. Script and logs: the paldea-2 notes folder, paldea2_look_pass/g6 (perf.py, not in the repo). The numbers are below.
+
+| Map | Real window: first entry | fps, guide off | fps, guide on (95% frame) | Slow PC fps | Memory added |
+|---|---|---|---|---|---|
+| Casseroya (868 x 696) | 5.1-6.6 s (2.4 s again) | 57 | **5 (1.5 s)** | 14 | 1.0 GB |
+| North One (628 x 690) | 2.6 s (0.7 s again) | 65 | 31 (116 ms) | - | 0.65 GB |
+| Area Two (514 x 512) | 2.7-3.0 s | 64 | **8 (354 ms)** | 14 | 0.62 GB |
+| Area Three (592 x 440) | 2.3-2.6 s | 59 | 35 (25 ms) | - | 0.55 GB |
+| Glaseado's north (954 x 642) | 3.5 s | 73 | 53 (49 ms) | - | 0.8 GB |
+| Wistful Fields (390 x 672) | 2.8 s | 104 | 108 | - | 0.75 GB |
+| Mesagoza | 1.5 s | 160 | 160 | 30 | 0.26 GB |
+
+### Findings
+1. **The phone, and any PC without live 3D, crash on every big Paldea map.** With no live 3D, walk_town draws the whole map's flat picture. A map over 300 tiles a side builds one picture of gigabytes (Casseroya would be about 28,000 x 22,000 px), and pygame segfaults as Casseroya is entered. paldea_flat_draw passes only because it tests the route walker (DungeonState), which draws a window of the picture. Paldea's maps are played in walk_town, which has no windowed flat drawing. 40 Paldea maps are past 300 tiles a side.
+2. **A sea with a scene hole goes flat, even with a working graphics card.** 11 maps have open tiles with no floor in their scene: East Sea 1 (19), North Seas 1-4 (18, 9, 16, 10), West Sea 1 (28), South Sea 1 (5,930), South Sea 2 (10,595), South Sea 3 (16), South Sea 4 (7) and Torchlit Labyrinth (6). On the real window, South Sea 2 drew flat (no 3D, +2 GB) and **East Sea 1 crashed the game** (the same segfault as finding 1). The holes are water tiles at the scene's edge or gaps in the sea sheet. South Seas 1-2's holes cover most of their east (their scenes are the 12-09 export; a fresh export gives fewer parts, see the group 5 fixes).
+3. **The Journal guide freezes big maps.** Off the guide's last path, each route search takes about 2 s on Casseroya and about 0.35 s on Area Two. It runs every 6 tiles or every 5 s, so Casseroya drops to 5 fps with 1.5 s freezes. Off the guide, the same map draws at 57 fps. (The 12-07 note had 350 ms in Area Three; Casseroya's lake and shore make it six times worse.)
+4. **Scenes are never let go.** live3d._SCENES keeps every scene for the rest of the session: 0.25-1 GB a big Paldea map. Eight maps took the game from 0.6 GB to 5.2 GB, and it only grows. A phone would run out within a few maps, and a PC with 8 GB soon after.
+5. **Slow PC (Mesa on the CPU):** 14 fps on Casseroya and Area Two, 30 in Mesagoza, on a fast desktop CPU. A slower CPU will be lower. Playable but rough.
+
+### Looked at, fine
+- Real-window drawing with live 3D: 57-104 fps on every big map with the guide off, and 160 fps in Mesagoza. No frame over 50 ms.
+- First entry 1.5-6.6 s (Casseroya slowest), about 0.7-2.4 s on a second entry.
+- Mesa's renderer was checked: llvmpipe (Mesa 26.3.1), the portable copy's opengl32.dll.
+
+### Not looked at this sitting
+- A real phone: no Android device here. The phone result comes from the flat view (finding 1), which is what a phone without moderngl draws.
+- Flat frame times on big maps: none could be measured, because the flat view crashes first (finding 1).
