@@ -85,7 +85,7 @@ IMPLEMENTED = (set(SURGE) | set(WEATHER_SETTERS) | set(PINCH) | set(ATE) | set(T
     "BEASTBOOST", "AFTERMATH", "STENCH", "SERENEGRACE", "SHIELDDUST", "ROCKHEAD", "SKILLLINK", "SPEEDBOOST",
     "MOODY", "RAINDISH", "ICEBODY", "POISONHEAL", "SHEDSKIN", "HYDRATION", "BADDREAMS", "TRUANT",
     "NATURALCURE", "REGENERATOR", "RUNAWAY", "SHADOWTAG", "ARENATRAP", "MOLDBREAKER", "SYNCHRONIZE",
-    "MAGICBOUNCE", "INNARDSOUT", "MEGASOL", "STALWART", "PIERCINGDRILL", "EELEVATE", "INFILTRATOR", "PROTEAN"})
+    "MAGICBOUNCE", "INNARDSOUT", "MEGASOL", "STALWART", "PIERCINGDRILL", "UNSEENFIST", "SPICYSPRAY", "SPECIALORDER", "EELEVATE", "INFILTRATOR", "PROTEAN"})
 
 
 class AbilityEffects:
@@ -166,6 +166,8 @@ class AbilityEffects:
             lines += [f"{label}'s Download!"] + self.change_stages(mon, [["SPATK" if sdf > dfn else "ATTACK", 1]])
         elif a == "INTREPIDSWORD":
             lines += [f"{label}'s Intrepid Sword!"] + self.change_stages(mon, [["ATTACK", 1]])
+        elif a == "SPECIALORDER":   # (Mega Tatsugiri's, Pokemon Champions, 12-12)
+            lines += [f"{label}'s Special Order!"] + self.change_stages(mon, [["SPATK", 1]])
         elif a == "DAUNTLESSSHIELD":
             lines += [f"{label}'s Dauntless Shield!"] + self.change_stages(mon, [["DEFENSE", 1]])
         elif a == "TRACE" and foe:
@@ -508,6 +510,8 @@ class AbilityEffects:
         contact = self.held_makes_contact(attacker, name)   # (not with Protective Pads / a Punching Glove)
         t = d.get("type")
         # the defender's abilities
+        if fa == "SPICYSPRAY" and self._hp(attacker) > 0 and self._can_inflict("burn", attacker):   # (Mega Scovillain's: any damaging move)
+            lines += [f"{dl}'s Spicy Spray!", self._inflict("burn", attacker, al)]
         if contact and self._hp(attacker) > 0:
             if fa in CONTACT_STATUS and random.random() < 0.3 and self._can_inflict(CONTACT_STATUS[fa], attacker):
                 lines += [f"{dl}'s {self.ab_name(defender)}!", self._inflict(CONTACT_STATUS[fa], attacker, al)]

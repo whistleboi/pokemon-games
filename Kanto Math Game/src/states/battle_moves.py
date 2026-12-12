@@ -685,8 +685,8 @@ class MoveMechanics:
         fv, fs = self.vol(defender), self.side(defender)
         target = d.get("target")
         lines = []
-        # Piercing Drill (Mega Excadrill): its contact moves go through any protection for a quarter of the damage
-        drill = self.ab(attacker) == "PIERCINGDRILL" and d.get("category") != "STATUS" and "contact" in self._flags(name)
+        # Piercing Drill (Mega Excadrill) and Unseen Fist (Mega Golurk; Champions' rules): its contact moves go through any protection for a quarter of the damage
+        drill = self.ab(attacker) in ("PIERCINGDRILL", "UNSEENFIST") and d.get("category") != "STATUS" and "contact" in self._flags(name)
 
         def pierce():
             self._pierced = (id(attacker), id(defender))
