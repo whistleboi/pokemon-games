@@ -104,4 +104,73 @@ for area_key in ("KANTO_ROUTE_22", "SILPH_CITY", "ROCKET_HIDEOUT", "JOHTO_ROUTE_
 print("    route partners:", found[:12])
 check(len(found) >= 1, f"at least one rival or villain on a route map has a partner ({len(found)})")
 check(all(not str(w).lower().startswith(("grunt", "team rocket grunt")) for _, _, w, _ in found), "...and no grunt does")
+print("4) walking companions stand in the live 3D picture (12-12: Lance, Dragonite and Platinum's five were never drawn there)")
+from src.dungeon import live3d as _l3
+from src.world import walk_partners as _wp
+from src.states.overworld import PlayState as _PS3
+
+
+def _walk_out(p):
+    """Walk p's player six tiles sideways, on the straight row nearest the way in (heading north the low camera leaves
+    even your own Pokemon under the picture's edge); the spots of everyone walking with you."""
+    f, (sx, sy) = p.run.floor, p.run.player
+    ok = lambda x, y: f.walkable(x, y) and (x, y) not in f.exits and not p._on_surf((x, y)) and f.mover_at(x, y) is None
+    rows = [(abs(x - sx) + abs(y - sy), x, y) for y in range(f.h) for x in range(f.w - 6) if all(ok(x + i, y) for i in range(7))]
+    for _, x, y in sorted(rows):
+        p.run.player = p.anim_from = p.partner = p.partner_from = (x, y); p.anim = 0
+        p._follow_trail = []; p._reset_trail(); p.run.look() if hasattr(p.run, "look") else None
+        p.dialogue_box.visible = False
+        for _i in range(6):
+            p.step(1, 0)
+            for _ in range(20):
+                p.update()
+        if tuple(p.run.player) == (x + 6, y):
+            break
+    return p._companion_spots()
+
+
+def _companions_seen(region, area, came_from, flags, want):
+    _keep = (story.starting_region, dict(story.story_flags), story.current_area_key, story.last_area_key, getattr(g, "live3d_headless", None),
+             getattr(g, "dungeon_routes", None), list(story.player_team), pygame.time.get_ticks)
+    g.live3d_headless = True; g.dungeon_routes = True
+    story.starting_region = region; story.story_flags.update(flags)
+    story.current_area_key, story.last_area_key = area, came_from
+    got = {}
+    try:
+        p = _PS3(g); g.change_state(p)
+        for i in range(1, p.run.n_floors):   # (outdoors the camera sits behind your back, and those behind you at its foot: go inside)
+            if getattr((p._dl_live() or (None,))[0], "indoor", False):
+                break
+            p.run.enter_floor(i); p._reset_trail(); p.update(); p.draw()
+        p.run.floor.movers[:] = []   # (nobody to stop you, or to stand in the picture)
+        p.npc_active = False; p.dialogue_box.visible = False
+        spots = _walk_out(p)
+        pygame.time.get_ticks = lambda: 1000   # (water and lamps held still between the pictures)
+        shot = lambda: (p.draw(), pygame.surfarray.array3d(pygame.display.get_surface()).astype(int))[1]
+        p.dialogue_box.visible = False
+        whole = shot()
+        pygame.image.save(pygame.display.get_surface(), _os.path.join(SHOTS, f"walk_{area}.png"))
+        real = p._companion_spots
+        for who, *_ in spots:   # (the same picture without this one: what changes is them)
+            p._companion_spots = lambda w=who: [s for s in real() if s[0] != w]
+            d = abs(shot() - whole).sum(2) > 24
+            p._companion_spots = real
+            got[who] = int(d.sum())
+        here = bool(p._dl_live())
+    finally:
+        pygame.time.get_ticks = _keep[7]
+        story.starting_region = _keep[0]; story.story_flags.clear(); story.story_flags.update(_keep[1])
+        story.current_area_key, story.last_area_key = _keep[2], _keep[3]
+        g.live3d_headless, g.dungeon_routes = _keep[4], _keep[5]; story.player_team = _keep[6]
+    check(here and set(got) == set(want) and all(1000 < v < 60000 for v in got.values()), f"{area}: {', '.join(want)} seen in the live 3D picture, behind you (pixels each: {got}, live {here})")
+
+
+_hl3 = getattr(g, "live3d_headless", None); g.live3d_headless = True
+if _l3.available(g):
+    _companions_seen("JOHTO", "ROCKET_HQ", "MAHOGANY_TOWN", {"defeated_red_gyarados": True, "got_hm_whirlpool_lance": False}, ("Lance", "Dragonite"))
+    for _k, _from in (("cheryl", "SINNOH_ROUTE_205"), ("mira", "SINNOH_ROUTE_206"), ("riley", "CANALAVE_CITY"), ("buck", "SINNOH_ROUTE_227"), ("marley", "SINNOH_LEAGUE")):
+        _companions_seen("SINNOH", _wp.PARTNERS[_k]["area"], _from, {f"walk_{_k}": True, f"walk_{_k}_done": False}, (_wp.PARTNERS[_k]["figure"],))
+else:
+    print("   (no OpenGL 3.3 card here: the live view isn't checked)")
+g.live3d_headless = _hl3
 print(f"##### {fails} failures")
