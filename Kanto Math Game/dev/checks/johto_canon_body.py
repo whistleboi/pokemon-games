@@ -920,6 +920,8 @@ story.current_area_key, story.last_area_key = "ROCKET_HQ", "MAHOGANY_TOWN"
 _hq = PlayState(g); g.change_state(_hq)
 _left = [m.payload.get("text") for fl in _hq.run.floors for m in fl.movers if m.kind == "figure" and isinstance(m.payload, dict)
          and m.payload.get("text", "").strip() in ("Lance", "Dragonite")]
+_hq.run.floor.movers[:] = [m for m in _hq.run.floor.movers if m.kind != "wild"]   # (a wandering wild one that caught you on the
+#  second step opened its battle, and the later steps were ignored: 4 runs in 300, 12-12)
 for _d in [(-1, 0), (-1, 0), (0, -1), (-1, 0), (1, 0), (0, 1), (-1, 0), (0, -1)]:   # (until three real steps: someone
     if len(set(list(_hq._ctrail)[:3])) == 3:                                                    # wandering can block one, 11-22)
         break
