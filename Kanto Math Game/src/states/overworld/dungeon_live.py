@@ -360,15 +360,28 @@ class RouteLive:
             if str(target).startswith("WARP:") or target == "BOSS":
                 continue
             ways.setdefault(target, []).append((x, y))
+        _px, _py = self.run.player
+        _placed = []
         for target, tiles in ways.items():
             tiles.sort()
-            r = at(*tiles[len(tiles) // 2])
+            spot = tiles[len(tiles) // 2]
+            if max(t[0] for t in tiles) - min(t[0] for t in tiles) > 12 or max(t[1] for t in tiles) - min(t[1] for t in tiles) > 12:
+                # (G5 12-11: a way out scattered over the map - Area Zero's drop and climb spots - is signed at its
+                #  spot nearest you, and not at all from far off: a far sign projects onto the horizon, over the others)
+                spot = min(tiles, key=lambda t: abs(t[0] - _px) + abs(t[1] - _py))
+                if abs(spot[0] - _px) + abs(spot[1] - _py) > 30:
+                    continue
+            r = at(*spot)
             name = (self._floor_name(self.run.index + (1 if target == core.STAIRS else -1))
                     if target in (core.STAIRS, core.STAIRS_UP) else self._area_name(target))
             tag = fonts["caption"].render(theme.pokemon_word(str(name).upper()), True, (255, 255, 255))
             pill = tag.get_rect(center=r.center).inflate(12, 6)
             if view.inflate(120, 120).colliderect(pill):
                 pill.clamp_ip(view.inflate(-8, -8))
+                for _o in sorted(_placed, key=lambda q: -q.y):   # (never over another sign: the next one up)
+                    if pill.colliderect(_o):
+                        pill.bottom = _o.top - 2
+                _placed.append(pill)
                 pygame.draw.rect(screen, (30, 36, 58), pill, border_radius=8)
                 screen.blit(tag, tag.get_rect(center=pill.center))
         from src.world import poke_radar as _radar, dexnav as _dexnav, phenomena as _phen

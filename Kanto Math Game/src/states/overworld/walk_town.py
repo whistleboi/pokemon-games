@@ -3457,6 +3457,12 @@ class WalkTownState(TownWalkUps, CityState):
                 return False
         return True
 
+    def _way_kind(self, room, to):
+        """A room's passage to another room: "stairs", or "lift_way" where the room says it's a lift ("lift_ways": the
+        rooms its lift goes to - Paldea's Zero Gate lift, G5 12-11)."""
+        rm = (self.town_map.get("rooms") or {}).get(room) if room else self.town_map
+        return "lift_way" if to in ((rm or {}).get("lift_ways") or ()) else "stairs"
+
     def _guide_passages(self, room):
         """[(tile, the room it leads to (None: outside), what kind)] for a room's doors, mats, stairs, pads and cocoons."""
         part, out = self._guide_part(room), []
@@ -3471,7 +3477,7 @@ class WalkTownState(TownWalkUps, CityState):
             elif target.startswith("ROOM:"):
                 to = None if target[5:] == "MAIN" else target[5:]
                 if to is None or to in rooms:   # (ROOM:MAIN is the building's front door back to the town: "Way out", Unova 11-24)
-                    out.append((t, to, "out" if to is None else "stairs"))
+                    out.append((t, to, "out" if to is None else self._way_kind(room, to)))
         dyn = (rooms.get(room) or {}).get("dynamic_exit") if room else None
         if dyn:   # (a lift car leads to every floor it serves: its attendant takes you there)
             mat = next((t for t, target in part["exits"].items() if str(target).startswith("ROOM:")), None)
@@ -3703,7 +3709,7 @@ class WalkTownState(TownWalkUps, CityState):
                     return ((None, arrive(None, target)), "out")
                 if target.startswith("ROOM:"):
                     to = None if target[5:] == "MAIN" else target[5:]
-                    return ((to, arrive(to, "ROOM:" + (room or "MAIN"))), "out" if to is None else "stairs") if to is None or to in rooms else None
+                    return ((to, arrive(to, "ROOM:" + (room or "MAIN"))), "out" if to is None else self._way_kind(room, to)) if to is None or to in rooms else None
                 return None
             if room is None and t in part["doors"]:
                 to = inside.get("%d,%d" % t)
@@ -3832,7 +3838,8 @@ class WalkTownState(TownWalkUps, CityState):
         goals = {(r, live(tuple(t)) if r == here else tuple(t)) for r, t in goals}
         px, py = self.player
         near = lambda t: (abs(t[0] - px) + abs(t[1] - py), t)
-        names = {"out": "Way out", "stairs": "Stairs", "pad": "Warp", "door": "Here", "cocoon": "Cocoon", "car": "Ride", "lift": "Lift"}
+        names = {"out": "Way out", "stairs": "Stairs", "pad": "Warp", "door": "Here", "cocoon": "Cocoon", "car": "Ride", "lift": "Lift",
+                 "lift_way": "Lift"}
         if (here, tuple(self.player)) in goals:
             return (tuple(self.player), label)
         hit = self._guide_walk(goals)
@@ -4057,6 +4064,9 @@ class WalkTownState(TownWalkUps, CityState):
         if getattr(self, "sign", None):   # (this region's game's sign: src/vfx/area_changes.py)
             self.sign.draw(screen, dn.map_view(self.game))
         name = theme.pokemon_word(self.area_data.get("route_name") or self.area_key.replace("_", " ").title())
+        _pn = ((self.town_map.get("rooms") or {}).get(getattr(self, "room", None)) or {}).get("place_name")
+        if _pn:   # (a room that is a place of its own - the Zero Gate's lift room, G5 12-11: its name, not the map's)
+            name = theme.pokemon_word(_pn)
         if self.banner > 0 and self.town_map.get("part_names"):   # (a named part: "Floccesy Town - Outskirts")
             if getattr(self, "_banner_part", 0) == 0:
                 self._banner_part = self.part_name()

@@ -1369,9 +1369,11 @@ for _i, (_sh, _nm, _ln) in enumerate([
     _add(_rm, len(_rm["art"][0]) // 2, 2, _say(_nm, *_ln, _look="sheet:" + _sh))
 _SW = AZ["rooms"]["sandwich"]
 _add(_SW, *_spot(_SW, len(_SW["art"][0]) // 2, 3), {   # (a meal's power: src/world/meals.py, Jordan 12-07)
-    "text": "Sandwich Shop", "action": "EVENT", "_look": CLERK,
-    "event": {"world": "meals", "meal": "sandwich", "shop": "the Artazon sandwich shop",
-              "lines": ["Clerk: Welcome! Every sandwich comes with a little boost for your adventure."]}})
+    "text": "Every Wich Way", "action": "EVENT", "_look": CLERK,
+    "event": {"world": "meals", "meal": "sandwich", "shop": "Every Wich Way",
+              "lines": ["Clerk: Welcome to Every Wich Way! Every sandwich comes with a little boost for your adventure."]}})
+_SW["title"] = "Every Wich Way"   # (the file's own sandwich room is Artazon's Every Wich Way - Bulbapedia's page, G5 12-11)
+_SW["shop"] = {"name": "Every Wich Way", "kind": "sandwich", "room": "sandwich"}
 
 # ---- Batch 3 story (12-07). Spots from Scarlet's file (paldea_batch3_spots.json, paldea-2: tiles in the built maps).
 _B3 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "paldea_batch3_spots.json"), encoding="utf-8"))
@@ -2611,6 +2613,8 @@ ZLIFT["art"][_ll[1]][_ll[0]] = "v"
 _lz = _spot(ZLIFT, 19, 1)    # (the room's far end: out onto the landing - event_pos_event_base, room (0.2, -30.7))
 ZLIFT["art"][_lz[1]][_lz[0]] = "^"
 ZLIFT["exits"] = {"v": "ROOM:zero_gate", "^": "PALDEA_AREA_ZERO_UPPER"}
+ZLIFT["title"] = ZLIFT["place_name"] = "Zero Gate"   # (G5 12-11: its own name on the banner, not West Province's)
+ZLIFT["lift_ways"] = ["zero_gate"]   # (its way back up is the lift, as in Scarlet: the guide says "Lift", not "Stairs")
 W3.setdefault("rooms", {}).update({"zero_gate": ZGATE, "zero_lift": ZLIFT})
 _add(ZGATE, 20, 8, [
     *[_say("Arven", "Arven: ...Not yet. %s first." % _left, _look=ARVEN, condition=THREE[:_i] + ["not:" + THREE[_i]])
