@@ -163,6 +163,40 @@ Looked at: Dalizapa, Alfornada Cavern, Oni Mountain's cave, Oni's Maw and the Dr
 - Its seams onto Medali and Zapapico lie out in the open towns, so for the last stretch you walk in the town under the cave's dark fog sky. From the town's own map the sky is normal.
 - Either end the cave's seams at the tunnel mouths, or let the cave's fog fade out past its walls.
 
+### Fixes (paldea-2, 12-11; Paldea's go-ahead: "fix all five so the caves match Scarlet")
+Shots after: `paldea2_look_pass/g3_fixes/sheet_<cave>.png` (same spots as the findings).
+
+| Cave | Open tiles | Walk pieces (warps counted) | All ways out joined? |
+| --- | --- | --- | --- |
+| Alfornada Cavern | 21,581 | 1 (21,551) + scraps of 9 tiles or less | yes, all four (South Six's low mouth by its passage's link pads) |
+| Oni's Maw | 2,420 | 13, every one with a mouth onto Oni Mountain's crater | yes: 2,414 reached from Oni Mountain |
+| Oni Mountain's cave | 737 | 1 | yes |
+| Dreaded Den | 19 | 1 | yes |
+| Dalizapa | 34,705 | 1 | yes |
+
+- **G3-1, done.** Oni's Maw's open-air crater (1,522 tiles) is Oni Mountain's map, and its story is there: the Dreaded Den's mouth, Kieran's battle and 5 balls. The Maw's floor around it was cut into pockets with no way out, and 1,105 tiles of it were shut.
+  - Now every pocket of 10+ tiles gets up to 4 mouths onto the crater ground it meets: within 2 cells and 1 m of height, the best in each 20 m patch, 6 tiles apart (paldea.py `_pocket_mouths`).
+  - Only floor the game walks on; no wall opened. The Maw and the crater are walked as one, as in Scarlet.
+  - Open tiles 673 -> 2,420. All of them but 6 are reached from Oni Mountain, and the Maw's 4 balls/people are all in reach.
+- **G3-2, done, and the finding was wrong.** The "floor" east of x=192 was not Alfornada Cavern.
+  - It was the Indigo Disk Terarium's sea planes (`objects_un_dlc2_sea01_n` / `_e`, 149.5 m, 70+ m under the cave floor). The x=192 "cut column" is the 1-tile seam between those two planes.
+  - The cause: in Paldea's own mapset the model index let every DLC scene through except the `ter_` terrain ones (svblockout.paldea_own). So the Terarium's cave, sea, water, cube city, Center and benches (39 pieces) were read here as cave floor and drawn. Kitakami's and the Terarium's own scenes are now left out of Paldea's maps.
+  - Alfornada Cavern re-cut: 3,629 tiles gone, 628 joined in. Of the cut: 1,618 on the sea planes, 1,857 on the Terarium's other planes and its a_su203 cave model (100-160 m), and 154 at cave-floor height that the old joins had opened to reach them.
+  - Scarlet's real floor is all one piece: Alfornada, South Six's upper mouth and West One South join on foot.
+  - South Six's low mouth (17,154) opens into a passage at 163-187 m that climbs east under the cavern's 228-290 m upper floor and comes out at the foot of the wall onto its 207 m floor (x=104, y 159-165). This was traced on Scarlet's own floor faces.
+  - One walk layer can't hold both levels, so the passage is a pair of walk_town link pads, (38,160) <-> (104,162): step onto one end and you come out at the other. paldea_story_10's walker now follows link pads too.
+  - Before, it joined only across the sea planes.
+- **G3-3, done.** The grey grid blocks were the Terarium's cube city and Center machines (same cause). They're gone with the filter.
+- **G3-4, done.**
+  - The black shards in Kitakami's cave walls were the caves' `covermesh` parts: all-black opaque caps the game shows over a cave from outside. They're left out of cave scenes, drawing only.
+  - A wall's faces now take the height of the walked floor within 6 m (CAVE_WALL), not the height map's. Downward faces are left out only over the walkway and past the walls' reach.
+  - The beige plane at the Infernal Pass mouth was the cave's pool: Kitakami's water is shader water with no picture. Untextured water/sea/lake/river materials are now drawn as the export's water.
+  - Re-exported: Alfornada Cavern, Oni's Maw, Oni Mountain's cave, the Dreaded Den.
+  - What shows through now is the outdoors past each mouth, and the Maw's open crater.
+- **G3-5, done, by the fog rather than by moving the seams.**
+  - Dalizapa's map holds the passage and also its snowy slopes at both ends, down to Medali and Zapapico: 22,361 tiles no other map has. Moving the seams to the mouths would mean new outdoor maps.
+  - Instead the cave's fog now holds only over the tunnel's own tiles. On the slopes and at the town seams you have the outdoors' own sky (walk_town `_fog_here`, map key `fog_tiles`; only Dalizapa has one).
+
 ### Looked at, fine
 - Every way out reads right from the outside map (Glaseado, Medali, West Three, Zapapico, Alfornada, South Six, West One South, Infernal Pass, Oni Mountain).
 - Dalizapa's inside: dark rock walls, the fog reads as cave darkness.

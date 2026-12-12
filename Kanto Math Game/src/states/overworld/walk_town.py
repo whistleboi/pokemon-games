@@ -199,6 +199,17 @@ LIVE_SPRITE = 1.5   # (people in the live 3D view: Black 2's 32-pixel characters
 from src.states.overworld.wild_walkup import TownWalkUps   # (a town's swarm walking up to you: region/systems)
 
 
+def _fog_here(fog, m, x, y):
+    """A map's fog where you stand (12-11, F5 plan 2 LOOK_PASS G3-5): a map with "fog_tiles" ([[row, from x, to x], ...] -
+    Dalizapa's passage, its outdoor slopes at either end on the same map) has its fog only on those tiles; off them, the
+    outdoors' own sky."""
+    runs = m.get("fog_tiles")
+    if not fog or not runs:
+        return fog
+    xi, yi = int(x), int(y)
+    return fog if any(r == yi and a <= xi <= b for r, a, b in runs) else None
+
+
 class WalkTownState(TownWalkUps, CityState):
     is_walked = True   # (CityState skips the menu's town picture for it)
     HONEY_PACK = dn.DungeonState.HONEY_PACK
@@ -2997,7 +3008,7 @@ class WalkTownState(TownWalkUps, CityState):
         if _zc and _zc[1] and third_cam.locked(self):   # (a forced view - Stow-on-Side Gym's cup ride, Jordan 12-09: "the player
             sc = None                                  #  cannot change the camera"; it holds its place, never pulled in by a wall)
         from src.world import night_tint   # (12-10: a story night - cam["night"], live3d tints all but lamps and windows)
-        return night_tint.dress(self, live3d.play_cam(px, py, pz, None if focus else sc, yaw, fog=m.get("fog3d") or (None if getattr(self, "room", None) else tm.get("fog3d")), indoor=bool(getattr(self, "room", None)), state=self, room=rc, zone=_zc))   # (a map's fog; a room indoors; eased; the map's own camera angles - 12-06)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
+        return night_tint.dress(self, live3d.play_cam(px, py, pz, None if focus else sc, yaw, fog=_fog_here(m.get("fog3d") or (None if getattr(self, "room", None) else tm.get("fog3d")), m, fx, fy), indoor=bool(getattr(self, "room", None)), state=self, room=rc, zone=_zc))   # (a map's fog; a room indoors; eased; the map's own camera angles - 12-06)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
         # the scene's own game camera below, its rails, strips and zoom, kept for reference)
         _z = None if getattr(self, "_cam_focus", None) else self._cam_zone(fx, fy)
         if _z:   # (a moving strip from the game file: the view slides as you cross it, Aspertia's Outlook, 11-21)
