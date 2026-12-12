@@ -796,3 +796,5 @@ Still to verify:
 - Parked: sandwiches (with Herba Mystica).
 - Moved to F11b, where Snacksworth's battles replace the old menu: the menu-only Terarium and Blueberry travel menus, Drayton's trial area list, AREA_ZERO_UNDERDEPTHS.
 - To verify in the game: a raid's length for a child's pace, and that the shield isn't a wall without Terastallizing.
+- The Hall of Fame: your team goes in as Geeta puts your name on the League's register (Scarlet shows no Hall of Fame screen; ours is every region's). No call from Mum there, since The Way Home is still ahead. Old saves with the title get the team they have in Paldea now.
+- Perrin walks on her fan sheet (sources/paldea/carmine-perrin.png; the maker's name isn't on it - to credit if found). Director Cyrano still wears Black 2's Clerk: no fan sheet found, so he's on the Gemini stand-in list.

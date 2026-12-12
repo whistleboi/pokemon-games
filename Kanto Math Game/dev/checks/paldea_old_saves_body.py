@@ -83,4 +83,13 @@ for _k in ("NARANJA_ACADEMY", "CORTONDO", "NORTH_PALDEAN_SEA", "SOUTH_PROVINCE_A
 print("4) a save already on a walked map stays where it was")
 ok, story, st = _load("PALDEA_MEDALI")
 check(ok and story.current_area_key == "PALDEA_MEDALI" and _is_map(st), f"PALDEA_MEDALI stays ({story.current_area_key})")
+print("the Hall of Fame for a Champion from before 12-12")
+for _on in (False, True):
+    _d = _SV["data"]["story"].setdefault("story_flags", {})
+    _was = _d.get("beat_paldea_champion"), _d.get("pd_champion")
+    _d["beat_paldea_champion"], _d["pd_champion"] = _on, _on
+    _ok, _st, _ = _load()
+    _r = [r for r in _st.story_flags.get("hall_of_fame_records") or [] if r.get("region") == "PALDEA"]
+    check(_ok and len(_r) == int(_on) and (not _on or _r[0]["team"]), f"{'Champion: the Paldea team is recorded once' if _on else 'not Champion yet: no record'} ({len(_r)})")
+    _d["beat_paldea_champion"], _d["pd_champion"] = _was
 print(f"##### {len(fails)} failures")
