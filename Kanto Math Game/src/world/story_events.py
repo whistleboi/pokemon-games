@@ -988,20 +988,12 @@ EVENTS = {
         "gift_item": {"balls": 5}, "flag": "rowan_assistant_balls",
         "done": ["Dawn: Catch lots of Pokemon, okay? The Professor will be thrilled!"]},
     "looker": {"lines": ["sinnoh_looker_intro"], "flag": "met_looker"},
-    "looker_veilstone": {"lines": ["sinnoh_looker_galactic_tip"]},
     "gts_building": {"lines": ["The Global Trade Station is buzzing with trainers from far away.",
                                "Trades will open up once the link is finished. Come back later!"]},
     "galactic_jubilife": {
         "lines": ["sinnoh_galactic_jubilife"], "flag": "galactic_jubilife_cleared",
         "battle": _t(GRUNT_G, team=[41, 431], levels=[11, 11],   # (Platinum's grunts at this stage are Lv 11; with no levels they fell to the area's 5-6)
                      dialogue={"player_won": ["Galactic Grunt: Ugh! Retreat! Back to Eterna!"]})},
-    "galactic_windworks_grunt": {
-        "lines": ["Galactic Grunt: The Valley Windworks belongs to Team Galactic now!",
-                  "You want in? You'll need this key... if you can take it!"],
-        "flag": "got_works_key",
-        "done": ["The grunts ran off to the Valley Windworks on Route 205. Stop them there!"],
-        "battle": _t(GRUNT_G, team=[434, 41], levels=[11, 11], rewards={"WORKS_KEY": 1},
-                     dialogue={"player_won": ["Galactic Grunt: Fine! Take the Works Key and see if we care!"]})},
     "rad_rickshaw": {
         "lines": ["Rad Rickshaw: Thanks for chasing off Team Galactic!",
                   "Take this Bicycle. Ride it with pride!"],
@@ -1011,9 +1003,7 @@ EVENTS = {
                                "Your partner sniffs around happily. It found nothing... this time."]},
     "day_care": {"lines": ["Day Care Lady: We raise Pokemon for trainers on the go.",
                            "Come back when you have a Pokemon you'd like us to look after!"]},
-    "celestic_ruins": {"lines": ["sinnoh_cynthia_celestic"]},
     "celestic_elder": {"lines": ["sinnoh_celestic_elder"]},
-    "old_charm_delivery": {"lines": ["sinnoh_old_charm_deliver"], "flag": "delivered_old_charm"},
     # BDSP: after the Mine Badge, Rowan meets you and your rival here; then Lake Valor explodes.
     "canalave_library": {
         "stages": [{"requires": ["has_mine_badge"], "flag": "canalave_library_meeting",
@@ -1026,8 +1016,6 @@ EVENTS = {
         "done": ["Canalave Library. One book is called 'Sinnoh's Myth'.",
                  "'Three Pokemon were born from the Original One: two of time and space, one of antimatter.'",
                  "'Then three more were born to give the world spirit: knowledge, emotion and willpower.'"]},
-    "sunyshore_lighthouse": {"lines": ["Vista Lighthouse. From the top you can see the Pokemon League across the sea.",
-                                       "Volkner sometimes comes up here when the Gym gets boring."]},
     "roark_mine": {
         "lines": ["A man in a hard hat is breaking boulders deep in the mine.",
                   "Roark: Hm? A new face! I'm Roark, the Oreburgh Gym Leader.",
