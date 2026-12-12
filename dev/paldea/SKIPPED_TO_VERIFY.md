@@ -20,7 +20,7 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 - Team Star grunt battle portraits: done 12-12 (F7), Showdown's, Scarlet's or Violet's look.
 - Stand-in walking sheets (Jordan 12-07: keep): grunts kx_punk_f/m, Jacq kx_scientist_m.
 - Oinkologne: the female form isn't separate in our game, so both forms' weights are on 916.
-- Poco Path lighthouse music: Scarlet plays none there (SOUTH_NO_BGM), but ours falls back to the path's track.
+- Poco Path lighthouse music: Scarlet plays none there (SOUTH_NO_BGM), but ours falls back to the path's track. Done F14 12-12: silent, as in Scarlet.
 - The Academy's lively track resolves to the same stems as Mesagoza's c01.
 - Area One's east field: not cut (a later batch). SOUTH_PROVINCE_AREA_1, the menu-era key, is left alone. **Done (Batch 2):** cut as AREA_ONE_EAST.
 
@@ -107,7 +107,7 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 ## Batch 3 build (paldea-2, 12-07)
 - Brassius's Gym lobby (a_t04_g01): in this copy of Scarlet the room is a single vertex-coloured placeholder model (plan_vc) with no textures and no collision file. Its walk grid comes from that model's own faces, so it's drawn plain beige. To check: find the lobby the game really draws (perhaps another room's scene), or use a stand-in.
 - Artazon's music: SET_STATE_EAST_T04 doesn't resolve to a stream through PLAY_BGM_FIELD (svmusic). It plays the Los Platos town track (south_town) for now; the houses and the sandwich shop do too.
-- The Segin base plays West Province Area One's field track (west_mountain). The file's area table gives the base no music of its own; the base's event music (Star Barrage, VS_AJITO) is region-paldea's.
+- The Segin base plays West Province Area One's field track (west_mountain). The file's area table gives the base no music of its own; the base's event music (Star Barrage, VS_AJITO) is region-paldea's. The Star Barrage's and the boss's own themes: F14 12-12.
 - The Segin base: its outline runs through open ground (barricades only by the gates). Every seam tile more than 12 tiles from the file's two gate exits is shut on both sides, so the base is walled by an unseen line on its outline (410 tiles). Check this against Scarlet's own fence.
 - The sandwich shop is a talk-only counter. Sandwich making is not built.
 - The Artazon houses (a_t04_i01-03) are shut in Scarlet. Ours use the file's a_t04_i01 inside (a_com_house_a02) for all three, with our own people.
@@ -135,7 +135,7 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 ## Batch 4 build (paldea-2, 12-07)
 - Levincia's Gym lobby (a_c03_g01) uses Artazon's lobby model (a_t04_g01): the same untextured placeholder with no collision file. Its grid comes from the model's own faces.
 - Levincia's music: SET_STATE_EAST_C03 doesn't resolve to a stream through PLAY_BGM_FIELD (svmusic). It plays Zapapico's town track (east_town) for now.
-- The Schedar base plays East Province's field track (east_normal), as the file's area table gives it. The base's event music is region-paldea's.
+- The Schedar base plays East Province's field track (east_normal), as the file's area table gives it. The base's event music is region-paldea's. (F14 12-12, as Segin's.)
 - The Schedar base: as with the Segin base, every seam tile more than 12 tiles from its two gates (both onto East One) is shut on both sides, and its edges with Artazon and Area Three are shut whole: 250 tiles. 53 seam tiles stay at the gates. Check this against Scarlet's own fence.
 - Levincia's two inner districts (town_c03_02 / _03 streaming scenes) and Zapapico's small props are missing from the field pack the placement index reads. svscene.EXTRA_SCENES reads them from their copies in the resident_gym_koori_course packs. Mesagoza's town_c01_01 and parts of Cortondo's are missing too and are left out, so the built towns don't change. To check whether the built towns lack people or doors because of it.
 - Levincia's shops, restaurants and stands: not opened. They wait on Jordan's shop rule (paldea2/batch4/SHOP_LIST.md). Cosmetic shops (hair salon, boutiques, eyewear, phone shops, picnic goods) stay shut under that rule. **Opened 12-07:** under that rule (Shops, below).
@@ -262,7 +262,7 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 - Three tiles of the interview room's back walkway have no floor in its scene and are shut (_shut_holes).
 - Wild Pokemon on the hill: none (a town). Check whether Scarlet has any on a_w03.
 - Content: the hill's 2 trainers, 1 item ball and 1 hidden item from the file. No new trainer classes.
-- Music: the hill plays SET_STATE_SOUTH_NO_BGM, as the file's area says; the rooms have none. Check Scarlet's League themes (lobby, the Elite Four, Geeta's battle).
+- Music: the hill plays SET_STATE_SOUTH_NO_BGM, as the file's area says; the rooms have none. Check Scarlet's League themes (lobby, the Elite Four, Geeta's battle). Done F14 12-12: the hill and the roof silent, the hall and the Elite Four's rooms with their own tracks, the battles with theirs.
 
 ## Batch 9 story (paldea-2, 12-08)
 - Rika's interview is a five-question pick-list (Jordan 12-08); one wrong answer and you start again. Scarlet's has ten questions, some about you with no wrong answer. Ours are facts from the journey, in our own words.
@@ -561,7 +561,7 @@ Still to verify:
 - Kitakami's Midnight Lycanroc is in the pool all day at Midday's weight; Scarlet has it at night only.
 - How many Tera Shards the Ace Tournament gives (we give 5 of a random type). The Gym rematch inspections still give no shards, and raid rewards are bucket B1.
 - Where each League Rep stands is ours (beside the Center the file puts nearest that area's trainers; Asado's at Cascarrafa North, West Three's at Medali East as IGN says). Which trainers count is the file's areaNN; Dalizapa vs Glaseado are split by our maps.
-- Music: Medali's WEST_T06 plays Porto Marinada's track and Dalizapa plays North Province's (the file's). Cortondo still has no town zone. Poco Path's lighthouse and the League themes are unchecked.
+- Music: Medali's WEST_T06 plays Porto Marinada's track and Dalizapa plays North Province's (the file's). Cortondo still has no town zone. Poco Path's lighthouse and the League themes are unchecked. Lighthouse and League: done F14 12-12.
 - Still not placed: the Masterpiece Teacup and the Berry / Love / Clover / Flower Sweets (no evolution for them in our data), the Stellar Tera Shard (no Stellar Tera Type), and the Gimmighoul Coins, Murkrow Bauble and Meditite Sweat (bucket C).
 - Iono's fans already battle as "Iono Fan". The "Passerby" seen was the map person's name.
 
@@ -758,3 +758,20 @@ Still to verify:
   - Where Kieran's hair is tied back: ours is the Champion's battle and the Underdepths; Mochi Mayhem has it down.
   - kieran-festival and carmine-festival exist, but no battle of theirs is known to be in festival clothes, so they aren't used.
   - Kieran, Nemona, Arven and Penny as partners show their front picture: no back sprites (PARTNER_BACK_SPRITES.md).
+## F14, the region checklist's close-out (paldea-2, 12-12)
+- Music (dev/builders/paldea_music.py, from Scarlet's own BGM tables): every walked map has its track now - Kitakami, Mossui Town, the Crystal Pool's, the Terarium's plaza and four biomes, Blueberry's halls and dorms, Area Zero, the Underdepths, the seas (their province's), the League. Scarlet's silent places are silent.
+- Battle themes: the wild theme by province (Kitakami's and the Terarium's too); each Trainer's by their class in Scarlet's trtype (Nemona, Arven, Penny, Clavell, Team Star and its bosses, the Elite Four, Geeta, Carmine, Kieran's four, the BB Elite Four, Blueberry's students, the possessed); the Titans, raids, the Treasures of Ruin, the AI Professor, the ride Pokemon, the Loyal Three, Ogerpon, the Bloodmoon, Terapagos twice, Pecharunt, the Houndoom; the Star Barrage; the wins. A Leader's theme moves on with their next and their last Pokemon.
+- To verify by ear:
+  - The Leader's last piece is picked by a state with no name in the table (0x1f1a6cff), read as "the last Pokemon, Terastallized".
+  - Terapagos: its first piece for Kieran's battle and its second for the Stellar Form; which phase each belongs to is read from the order in the table.
+  - Nemona, Arven, Penny = MAIN_A, B, C from the trainer table (sure); the Loyal Three and Ogerpon by event names.
+  - The Crystal Pool is a spot in Infernal Pass, not its own map: its track is exported (crystal_pool) but not played yet. The same for the Festival of Masks (mask_festival), which needs the festival (F12).
+  - Cortondo still plays Area Two's field track: no town zone inside a map.
+  - Snacksworth's legends' themes (DO_TYPE_01-15) wait for his battles (F11b).
+- Battle backgrounds (dev/builders/paldea_battle_bg.py): a shot of each walked place, as Hisui's (Scarlet battles where you stand), with the Leaders' own courts, the water, and the rooms battles happen in. They are day pictures only, as Hisui's. One picture a map: a big area's corners all show its one view.
+- Found by the new suites: Scarlet's Pokemon Center by Mesagoza's south gate (South Province Area One) wasn't on our map; added, nurse and shop.
+- To verify in the game: the round platforms on the new pictures.
+- Found by paldea_leaders: in a Double Battle the foe's Pokemon never Terastallized (Ryme's Houndstone, and the Blueberry doubles with a Tera); it does now, once a side.
+- Found by paldea_canon: 148 hidden items had been lost (items off the walked ground piled on one tile). Each has its own spot now; one more than 20 tiles off goes on the map beside it when that map has the ground.
+- The schoolyard's trees and Cabo Poco's house plants drew as black squares, and a light flare stood over the court as a black panel: the three rooms exported again (svexport3d: plants always cut out, additive materials skipped). To verify: outdoor flowers whose material says Opaque (geranium, lavender, bougainvillea), which the outdoor export still draws solid.
+- Found by canon_species_paldea, to be done with F9 (materials and raids): Gimmighoul and its coins; the Auspicious and Malicious Armor trade; the other version's own Pokemon in one playthrough (Jordan, roadmap 7); Clavell's two other starters. The suite comes with F9 too.
