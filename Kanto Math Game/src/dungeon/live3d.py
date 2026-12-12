@@ -25,6 +25,27 @@ except ImportError:
 
 _CTX = {}
 _SCENES = {}
+_GROUPS = {}   # (G6 12-11: area key -> the scene keys used there, most recently used area last: _keep)
+KEEP_AREAS = 3   # (the scenes of this many areas stay loaded - the one you're in, rooms and all, and the two before it)
+
+
+def _keep(game, key):
+    """Note scene `key` as used in the current area, then let go of every scene only used by areas past the last
+    KEEP_AREAS (G6 12-11: _SCENES kept every scene for the whole session, 0.25-1 GB each of Paldea's big maps: 5 GB after
+    eight). A room's scene shares its map's area key, so going in and out of a door keeps both."""
+    st = getattr(game, "story_manager", None)
+    area = getattr(st, "current_area_key", None) if st is not None else None
+    keys = _GROUPS.pop(area, None) or set()
+    keys.add(key)
+    _GROUPS[area] = keys   # (now the newest)
+    while len(_GROUPS) > KEEP_AREAS:
+        old = next(iter(_GROUPS))
+        gone = _GROUPS.pop(old)
+        still = set().union(*_GROUPS.values())
+        for k in gone - still:
+            sc = _SCENES.pop(k, None)
+            if sc is not None:
+                sc.release()
 KEY = (230, 57, 255)   # (an atlas's unused space)
 LIGHT_ALPHA = 0.42     # (a light sheet: the lamps' glow, the clouds)
 PLAY_CAM = (58.0, 28.0, 30.0)   # (12-01: Hisui's camera B, facing north from high up - replaced 12-06, see THIRD)
@@ -316,6 +337,7 @@ class Scene:
             if corner is not None and len(corner) == len(verts):   # (a corner's colour: Kalos's 3d/kalos, X's vertex colours, 11-29)
                 bufs.append((ctx.buffer((1.0 - np.clip(corner, 0, 1)).astype("f4").tobytes()), "3f", "dark"))
             vao = ctx.vertex_array(prog, bufs)
+            self.__dict__.setdefault("_gl", []).extend([vao, tex] + [b_[0] for b_ in bufs])   # (release(): the card's copies freed)
             if terr is not None:
                 self.__dict__.setdefault("_terr", {})[id(vao)] = terr
             self.parts.append((kind, tex, vao))
@@ -716,6 +738,22 @@ class Scene:
         if key not in self._covers:
             self._covers[key] = not self.holes(tiles)
         return self._covers[key]
+
+    def release(self):
+        """Free this scene's textures and buffers on the card (G6 12-11: let go of by _keep)."""
+        objs = list(self.__dict__.get("_gl") or [])
+        for t in (self.__dict__.get("_terr") or {}).values():
+            objs += [v for v in (t.values() if isinstance(t, dict) else [])]
+        objs += [v[1] for v in (self.__dict__.get("_sprites") or {}).values() if isinstance(v, tuple) and len(v) > 1]
+        for o in objs:
+            try:
+                if hasattr(o, "release"):
+                    o.release()
+            except Exception:
+                pass
+        self.parts = []
+        self.__dict__["_gl"] = []
+        self._sprites = {}
 
     def holes(self, tiles):
         """The tiles given with nothing of the scene under their middles. (12-06: every triangle's tiles tested at once -
@@ -1241,6 +1279,7 @@ def prop(game, name):
     if key not in _SCENES:
         path = os.path.join(scene_dir(game.assets.assets_dir, "b2"), "prop_%s.npz" % name)
         _SCENES[key] = Scene(path) if os.path.exists(path) else None
+    _keep(game, key)
     return _SCENES[key]
 
 
@@ -1265,6 +1304,7 @@ def scene(game, zone, season=None, kind="b2"):
     if ck not in _SCENES:
         _SCENES[ck] = Scene(own) if own else (Scene(os.path.join(scene_dir(game.assets.assets_dir, kind), "%d.npz" % key))
                                               if has_scene(game, key, kind) else None)
+    _keep(game, ck)
     return _SCENES[ck]
 
 
@@ -1297,6 +1337,7 @@ def scene_of(game, pic, at=None, screen=False):
                 _SCENES[key] = Scene(path, at) if os.path.exists(path) else None
             except KeyError:   # (exported before its room's grid was known)
                 _SCENES[key] = None
+        _keep(game, key)
         return _SCENES[key]
     return None
 

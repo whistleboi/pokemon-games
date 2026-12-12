@@ -714,3 +714,15 @@ Still to verify:
 - Area Zero's landing: one sign per way out, never on top of another; a way out spread over a wide area (the Depths, the lower level) is signed at its nearest tile and only when it's within 30 tiles. The lift room is "Zero Gate" on the banner, and its way back up reads "Lift". To verify: the signs from other spots in Area Zero.
 - Trees: the scene and grid tools read only each terrain tile's first instance list (X0Z0) and missed the rest. That is why Kitakami (Wilds, Apple Hills, Wistful Fields, Paradise Barrens and others) had few trees. All 12 Kitakami maps were re-exported with them. Paldea's West One South, Alfornada (and its cavern), South Six, two seas (West 2, South 1 and 2) and the Terarium's Coastal Biome got their missing trees too, and their grids shut under the trunks (Kitakami 7,700+ tiles, Paldea 194, Coastal 294). To verify: walking routes through Kitakami's forests, and the shut sea tiles (trees on islets) on the surf routes.
 - Shrines: the 4 Treasures-of-Ruin shrine door models (objects_un_slshrine01) now draw. svscene skipped a template's own model when it had children. Scarlet has no shrine interior room: the sealed chamber is part of the outdoor shrine model. So the 2D cave rooms behind the doors stay as Jordan chose on 12-09. To verify: whether the rooms should be redone from the outdoor model's inside.
+
+## Final pass, plan 2 group 6: performance (paldea-2, 12-11)
+- No live 3D (a phone, a PC without OpenGL 3.3 or Mesa): every Paldea map over 300 tiles a side crashes walk_town's flat view, because it builds the whole picture. paldea_flat_draw tests only the route walker. Not fixed: waits for Paldea's word.
+- Scene holes on 10 seas and Torchlit Labyrinth make those maps draw flat: East Sea 1 crashed, and South Sea 2 used 2 GB. Not fixed.
+- The Journal guide's search takes about 2 s on Casseroya (5 fps while off its path) and 0.35 s on Area Two. Not fixed; it is the Journal lane's distance field.
+- live3d keeps every scene loaded (0.25-1 GB each): 5.2 GB after eight Paldea maps. Not fixed; shared engine.
+- The slow-PC (Mesa CPU) frame rate is 14 fps on the big maps. To verify on a real slow PC.
+- G6 fixes (12-11): the four above are fixed (windowed flat view, no scene holes, the guide stopgap, the last 3 areas' scenes). Still to verify:
+  - a real phone (moderngl or not, memory);
+  - Area Two's 0.28 s guide search every 6 tiles (under the 600 line), until the Journal lane's distance field;
+  - the sea patches' look: flat sheet-coloured squares at the sheet's height, South Seas 1-2 mostly patch;
+  - reloads after the last 3 areas: Casseroya takes 4-6 s again.
