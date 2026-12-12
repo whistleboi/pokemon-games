@@ -1626,8 +1626,8 @@ for _i, (_rx, _ry) in enumerate(((152, 446), (151, 431))):   # (in the gully tha
     WN["scenes"].append({
         "trigger": {"zone": _zone(WN, _rx, _ry, 6)}, "condition": ["pd_treasure_hunt", "not:pd_bombirdier_1"],
         "flag": "pd_bombirdier_rocks_%d" % (_i + 1), "shake": 500,
-        "cast": [{"sheet": "Object boulder.png", "from": [_rx + _bx, _ry - 8], "path": [[_rx + _bx, _ry - 3]],
-                  "leave_path": [[_rx + _bx, _ry + 9]], "concurrent": _bx > -2,
+        "cast": [{"sheet": "Object boulder.png", "from": [_rx + _bx, _ry - 8], "path": [[_rx + _bx, _ry + 9]],   # (right past you: F10 - they stopped short and were gone)
+                  "concurrent": _bx > -2,
                   "lines": ["(Rocks! Something up there is dropping them down the mountain!)"] if _bx == -2 and not _i else []}
                  for _bx in (-2, 2)]})
 _add(WN, *ARVEN_SKY, [
@@ -2566,7 +2566,8 @@ CS.setdefault("scenes", []).extend([
                "flag": "pd_ride_climb"}},
     {"trigger": {"zone": _zone(CS, *_spot(CS, *DONDOZO_CALL), 7)}, "condition": ["pd_dondozo_1", "not:pd_dondozo_2"],
      "flag": "pd_dondozo_run",   # (F8 12-12: it swims off in front of you)
-     "cast": [{"sheet": "mon:977", "from": [DONDOZO_CALL[0] - 4, DONDOZO_CALL[1] - 1], "to": [DONDOZO_CALL[0] - 4, DONDOZO_CALL[1] - 1],
+     "cast": [{"sheet": "mon:977", "from": [DONDOZO_CALL[0] - 16, DONDOZO_CALL[1] - 4], "to": [DONDOZO_CALL[0] - 15, DONDOZO_CALL[1] - 4],
+               "look": [DONDOZO_CALL[0] - 14, DONDOZO_CALL[1] - 4],   # (out in the lake, the view on it: from the bank it was behind the slope, F10)
                "lines": ["(Dondozo gulps down the little Tatsugiri and dives! A huge wave rolls off to the west.)"],
                "leave_path": [list(DONDOZO_DEN)], "shake": 700}]}])
 _add(CS, *ARVEN_DEN, [
@@ -2793,7 +2794,8 @@ ZD["art"][LAB_DOOR[1]][LAB_DOOR[0]] = "l"
 ZD["exits"]["l"] = "PALDEA_ZERO_LAB"
 ZD.setdefault("barred", []).append({"tiles": [list(LAB_DOOR)], "until": {"condition": ["pd_zero_lab_open"]}, "look": "unseen",
                                     "lines": ["(The Zero Lab's door is sealed.)"]})
-_sw = next((p["x"], p["y"]) for p in GEO["AREA_ZERO_DEPTHS"]["points"] if p["name"] == "npc_poke_base" and p["h"] < -630)
+_sw = (LAB_DOOR[0] - 2, LAB_DOOR[1])   # (on the ramp at the door: Scarlet's own spots are on the floor under it, which the map has not; they
+#                                          had landed on the ledge behind. F10 12-13)
 _add(ZD, *_sw, [_say("Paradox Pokemon", "(Strange Pokemon circle the lab's door. Open all four locks first.)", _look="mon:986",
                      no_tag=True, condition=["not:pd_zero_lock4"]),
                 *[_ev(_nm, "mon:%d" % _pid, "paldea_zero_lab_door" + _k + _v, LOCKS + ["not:pd_zero_lab_open", _side, *_got], no_tag=True)
