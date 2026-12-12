@@ -234,17 +234,53 @@ check(_sp and _sp[0] != (46, 2), f"and the marker isn't the door you came in by 
 for _f in ("galactic_lake_acuity_cleared", "sinnoh_storage_door_open"):
     story.story_flags.pop(_f, None)
 
-print("Way-points sharing one done flag are one leg: any of its places leads (Hoenn's sail to Sky Pillar, 11-25)")
+print("Into the goal place by the part its way-point is in, before you've been there (J7, 12-11: Hoenn's Delta Episode, no stand-in steps)")
 guide.WALKED_REGIONS |= {"HOENN"}
+story.enter_region("HOENN")
+for _f in ("beat_hoenn_champion", "delta_matt_mossdeep"):
+    story.story_flags[_f] = True
+kit("HM_SURF", "HM_DIVE")
 _d1 = next(m for m in g.loader.area_data["JOURNAL_MISSIONS"] if m["id"] == "hoenn_d1")
-_shared = [s_ for s_ in _d1.get("steps") or [] if s_.get("area") == "HOENN_ROUTE_128"]
-if _shared and any(o is not _shared[0] and o.get("done") == _shared[0].get("done") for o in _d1["steps"]):
-    story.story_flags["delta_matt_mossdeep"] = True
-    inv["HM_SURF"] = 1
-    story.current_area_key, story.last_area_key = "HOENN_ROUTE_128", "HOENN_ROUTE_127"
-    _r128 = _DS(g)
-    check(_r128._guide_step(_d1) is not None, f"on Route 128 the marker takes its way-point though Route 127's, under the same flag, isn't done ({_r128._guide_step(_d1)})")
-else:
-    check(True, "(hoenn_d1 has no shared-flag legs any more: nothing to test)")
+check(not any(str(s_.get("label", "")).startswith("To Route") for s_ in _d1.get("steps") or []), "hoenn_d1 has no stand-in sea steps")
+_wal = next(s_ for s_ in _d1["steps"] if s_.get("label") == "Wallace")
+_gt = guide.step_ways(g, "HOENN_ROUTE_131", _wal)
+check(bool(_gt), f"the table tells Wallace's part of Route 131 ({sorted(_gt or ())})")
+_tracked = getattr(story, "tracked_mission", None)
+story.tracked_mission = "hoenn_d1"
+story.current_area_key, story.last_area_key = "HOENN_ROUTE_130", "HOENN_ROUTE_129"
+story.story_flags.pop("visited_HOENN_ROUTE_131", None)
+story._guide_part_goal = None
+_r130 = _DS(g)
+_r130.run.index, _r130.run.player = 0, (71, 18)
+_sp = _r130._guide_spot()
+_out = _sp and _r130.run.made(0).exits.get(tuple(_sp[0])) == "HOENN_ROUTE_131"
+_ld = _out and guide._landing(g, "HOENN_ROUTE_130", tuple(_sp[0]), "HOENN_ROUTE_131")
+_ok131 = bool(_sp) and (not _out or (bool(_ld) and any(tuple(e[:3]) in _gt for e in guide.place_groups(g, "HOENN_ROUTE_131")[_ld[3]])))
+check(_ok131, f"Route 130's lower sea: the marker leads round (by the seabed) to a way into Route 131 that lands by Wallace, not out into"
+              f" the pocket ({_sp}, lands {_ld}; till 12-11: out at (0, 22), in, and back)")
+story.tracked_mission = _tracked
+for _f in ("beat_hoenn_champion", "delta_matt_mossdeep"):
+    story.story_flags.pop(_f, None)
+
+print("Mt. Coronet's Route 211 sides on the way north (sinnoh_m12): the marker heads for the Strength boulder toward Route 216")
+story.enter_region("SINNOH")
+story.badges["SINNOH"] = ["COAL", "FOREST", "COBBLE", "FEN", "RELIC", "MINE"]
+story.story_flags["galactic_lake_verity_cleared"] = True
+kit("HM_SURF", "HM_STRENGTH")
+for _h in ("HM_ROCK_SMASH", "HM_CUT", "HM_FLY", "HM_DEFOG"):
+    inv[_h] = 1
+_m12 = next(m for m in g.loader.area_data["JOURNAL_MISSIONS"] if m["id"] == "sinnoh_m12")
+_tm_real = guide.tracked_mission
+guide.tracked_mission = lambda game: _m12
+try:
+    for _at, _want in (((28, 28), (29, 23)), ((3, 34), (18, 32))):
+        story.current_area_key, story.last_area_key = "MT_CORONET_BASE", "SINNOH_ROUTE_211"
+        _co = _DS(g)
+        _co.run.made(7)
+        _co.run.index, _co.run.player = 7, _at
+        _sp = _co._guide_spot()
+        check(_sp and tuple(_sp[0]) == _want and _sp[1] == "Boulder", f"in from Route 211 at {_at}: the boulder at {_want}, not back out ({_sp})")
+finally:
+    guide.tracked_mission = _tm_real
 
 print(f"##### {fails} failures")
