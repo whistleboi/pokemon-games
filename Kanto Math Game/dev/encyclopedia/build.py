@@ -318,6 +318,8 @@ def item_rows(f, room=None):
                    else "Hidden: step on the spot (the Itemfinder beeps near it)")
         elif i.get("found"):
             how = "On the ground"
+        elif str(i.get("who") or "").lower() == "item ball":
+            how = "In a Poké Ball on the ground"
         else:
             who = re.sub(r"^(Talk to |Show )", "", i.get("who") or "")
             if who.split(" ")[0] in ("A", "An", "The", "Return", "Give", "Visit", "Trade", "Bring", "Take", "Use", "Look"):
