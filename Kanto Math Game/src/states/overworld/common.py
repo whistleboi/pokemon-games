@@ -260,7 +260,8 @@ def _trainer_sprite(game, sprite_name):
         if img:                                                                          #  not a person; Alola 12-01)
             return img
     elif sprite_name != "{rival_character}":
-        img = game.assets.get_trainer_image(sprite_name or "rival.png")
+        from src.world import paldea_version as _pv   # (Arven, Nemona and Team Star dress by Scarlet or Violet: F7 12-12)
+        img = game.assets.get_trainer_image(_pv.portrait(game.story_manager, sprite_name) or "rival.png")
         if img:
             return img
     return (rival_image(game, getattr(game, "rival_character", None))

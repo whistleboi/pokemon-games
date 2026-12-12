@@ -129,7 +129,8 @@ class DoubleBattleState(TrainerBattleState):
             self.foe_teams = [first, second]
             self.opponent_team = first + second
             self.foe2_name = _fill_names(self.game, info.get("name") or info.get("class") or "Trainer")
-            self.foe2_sprite = _trainer_sprite(self.game, info.get("sprite"))
+            self.foe2_sprite = None if info.get("in_first_picture") else _trainer_sprite(self.game, info.get("sprite"))   # (a couple
+            #  drawn together in the first trainer's picture: Paldea's Hideko and Yukito, F7 12-12)
             for k, v in (info.get("rewards") or {"balls": 3}).items():   # (both trainers pay out)
                 if isinstance(v, (int, float)):
                     self.rewards[k] = self.rewards.get(k, 0) + v

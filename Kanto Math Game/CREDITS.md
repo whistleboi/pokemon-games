@@ -70,6 +70,7 @@ A personal game for learning math. Pokémon and all related names, characters an
 - **diegowt** (DeviantArt): Alola's Hiker and Police Officer walking sheets in the Black 2 style (12-10, Jordan; `sources/alola/diegowt`, built by `dev/builders/import_kanto_regent_sheets.py` as `g5_alola_<who>.png`).
 - **Kalos's people in the Black 2 style** (DeviantArt, saved by Jordan 12-10; artist to be named - the downloads dnfoc93, dgvhhb6, dgvhhhy, dgvhgoi, dg0exva, dgvhhpz, dgvhhw9, dhq03m0, djeqlg2, dlrutv0, dlruupx, dmyvcng): Ramos, Grant, Clemont, Valerie, the Furisode Girl, the Pokemon Breeders, the Pokemon Rangers, the Backpacker, the Swimmers and the Waitress (`sources/kalos/gen5_12-10`, `g5_kalos_<who>.png`, replacing the `kx_` fan sheets through `src/core/sprite_paths.SWAP`).
 - **Gen 5 style walking sheets sent by Jordan 12-10** (artists to be named): Kanto's Rocker, Alola's Youngster, Kalos's Madame, Hoenn's Cooltrainer and Twins and a Pokemon Breeder (Sevii, Sinnoh) (`sources/<region>/gen5_12-10`, `g5_kanto_rocker.png`, `g5_alola_youngster.png`, `g5_kalos_madame.png`).
+- **Paldea's born forms walking** (12-12: Female Oinkologne, Low Key Toxtricity, Three-Segment Dudunsparce, Maushold's Family of Three, Droopy and Stretchy Tatsugiri, normal and shiny, `assets/graphics/dungeon/followers/<species>_<form>.png`, `dev/builders/import_paldea_form_followers.py`): the **Pokemon Legends Apotheosis Resource Pack**'s following sheets, unedited (credited per species on the pack's Full Sprites Credit List - see the Hisui entry above).
 - **Gen 9 (Paldea) Pokémon Overworlds** (DeviantArt, darkusshadow's gallery; free to use with credit): sprites by **Darkus_Shadow, Princess-Phoenix, shaderr31, Wolfang62, CarmaNekko and EduarPokeN**, normal and shiny: Paldea's Pokémon walking on the maps (`dev/builders/import_paldea_followers.py`).
 - **Sword and Shield Ultimate Plus** (a FireRed ROM hack by Pclg and Jeanstars, translated by Phantonomy; tiles by KingTapir): Galar's town and route backgrounds, from the maps on its wiki ([github.com/Ddaretrogamer/sword-and-shield-ultimate-plus-wiki](https://github.com/Ddaretrogamer/sword-and-shield-ultimate-plus-wiki)), and Wyndon's, drawn from the maps of its v3.1.5 ROM.
 - **Serebii.net** (PokéEarth) and **Bulbapedia**: the references for areas, wild Pokémon, trainers and story walkthroughs. Serebii's Legends: Z-A TM list and Attackdex pages: which Pokémon learn the 19 Z-A-only TMs (`dev/builders/data/za_tm_learners.json`). Bulbapedia's Battle Tree page and Ultra Sun / Ultra Moon walkthrough (saved in sources/alola): Pokémon Breeder Rada's two Multi Battle sets, the Super courses, and where Alola's ribbons are given (Alola batch 19).
@@ -173,6 +174,19 @@ rf
 ## Paldea form battle sprites (12-12)
 
 Bloodmoon Ursaluna's back, shiny and shiny back (`assets/graphics/sprites/pokemon/back/9001.png`, `shiny/9001.png`, `back/shiny/9001.png`) and Terapagos's Terastal and Stellar Forms (`sprites/pokemon/mega/1024_terastal.png` and `1024_stellar.png`, with their `back/`, `shiny/` and `back/shiny/` copies; the Stellar front also in `altform/1024_stellar.png`) are the **Smogon Sprite Project**'s Black / White-style sprites as Pokemon Showdown serves them (https://play.pokemonshowdown.com/sprites/gen5/; the project, https://www.smogon.com/forums/threads/smogon-sprite-project.3647722/ - "free for use as long as the spriter or the project itself is credited", non-profit use), unedited. The project's Gen 9 credits sheet doesn't list these three forms yet, so their artists aren't named here. Bloodmoon Ursaluna's and the Terastal Form's fronts are the pictures Jordan already had (`altform/901_bloodmoon.png`, `altform/1024_terra.png`). The same project's sprites, all four views, are the born forms `9002`-`9010` (Female Oinkologne and Indeedee, Low Key Toxtricity, Three-Segment Dudunsparce, Maushold's Family of Three, Droopy and Stretchy Tatsugiri, East Sea Shellos and Gastrodon).
+
+## Paldea trainer battle sprites (12-12)
+
+Paldea's trainer battle portraits (Jordan's pick: Showdown's Gen 9 set; named in `dev/builders/town_maps/paldea_looks.py`, the classes fetched by `dev/builders/paldea_portraits.py`) are Pokemon Showdown's trainer sprites (https://play.pokemonshowdown.com/sprites/trainers/ - "Credit must be given to the appropriate artist"), unedited.
+
+The classes and the story's looks (`assets/graphics/sprites/trainers/sd_<name>.png`):
+- **kyledove**: artist-gen9, backpacker-gen9, beauty-gen9, blackbelt-gen9, cabbie-gen9, cook-gen9, courier, delinquentf2-gen9, dragontamer-gen9, hiker-gen9, janitor-gen9, kieran-champion, musician-gen9, nemona-v, officeworker-gen9, officeworkerf-gen9, ogreclan, pokemaniac-gen9, ruffian, scientist-gen9, stargrunt-s, stargrunt-v, stargruntf-s, stargruntf-v, waiter-gen9, waitress-gen9, worker-gen9, youngster-gen9, yukito-hideko
+- **Brumirage**: sada-ai, turo-ai
+- **ZacWeavile**: arven-v
+
+The named people (`assets/graphics/sprites/trainers/<name>.png`, Showdown's name; `arven.png`, `nemona.png` and `clavell.png` are its Scarlet looks):
+- **kyledove**: geeta, rika, poppy, hassel, larry, brassius, iono, katy, kofu, ryme, tulip, kieran, carmine, drayton, lacey, crispin, amarys, cyrano, perrin, jacq, dendra, miriam, raifort, saguaro, salvatore, tyme, arven-s, nemona-s, clavell-s
+- **ZacWeavile**: penny, grusha, giacomo, mela, atticus, ortega, eri
 
 ## Galar trainer battle sprites (12-07)
 
