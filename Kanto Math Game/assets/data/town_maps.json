@@ -53857,6 +53857,7 @@
    }
   ],
   "surf": true,
+  "rock_climb": true,
   "overheads": [
    {
     "kind": "picture",
@@ -79404,6 +79405,7 @@
    "_signs_in_picture": true
   },
   "surf": true,
+  "rock_climb": true,
   "signs": [
    [
     "Olivine Gym",
@@ -2807730,12 +2807732,6 @@
       "path": [
        [
         150,
-        443
-       ]
-      ],
-      "leave_path": [
-       [
-        150,
         455
        ]
       ],
@@ -2807751,12 +2807747,6 @@
        438
       ],
       "path": [
-       [
-        154,
-        443
-       ]
-      ],
-      "leave_path": [
        [
         154,
         455
@@ -2807792,12 +2807782,6 @@
       "path": [
        [
         149,
-        428
-       ]
-      ],
-      "leave_path": [
-       [
-        149,
         440
        ]
       ],
@@ -2807811,12 +2807795,6 @@
        423
       ],
       "path": [
-       [
-        153,
-        428
-       ]
-      ],
-      "leave_path": [
        [
         153,
         440
@@ -2813967,6 +2813945,36 @@
      },
      "_look": "sheet:pd_iono.png",
      "condition": [
+      "not:pd_iono_signup"
+     ]
+    },
+    {
+     "text": "Iono",
+     "action": "EVENT",
+     "_look": "sheet:pd_iono.png",
+     "condition": [
+      "pd_iono_signup",
+      "not:pd_walksabout_3"
+     ],
+     "event": {
+      "world": "iono_hunt",
+      "lines": [
+       "Iono: What's up, it's your streamer Iono! Today our challenger goes looking for Mr. Walksabout!",
+       "Iono: Keep your eyes on the camera, and pick him out of the crowd!"
+      ]
+     }
+    },
+    {
+     "text": "Iono",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Iono: What a stream! Check in at the Gym lobby, then it's you and me!"
+      ]
+     },
+     "_look": "sheet:pd_iono.png",
+     "condition": [
+      "pd_walksabout_3",
       "not:pd_iono_test"
      ]
     },
@@ -2815571,7 +2815579,7 @@
         "lines": [
          "Receptionist: Welcome to the Levincia Gym! Your Gym Test stars on one of Iono's live streams.",
          "Receptionist: Find Mr. Walksabout hiding in the crowd, three times, to win her viewers over.",
-         "Receptionist: Head outside - the stream's about to start!"
+         "Receptionist: Iono's waiting on the battle court on the bridge to go live - or look for him yourself outside!"
         ],
         "flag": "pd_iono_signup"
        }
@@ -2846717,31 +2846725,21 @@
        "purse": 50000,
        "flag": "pd_kofu_auction",
        "lot": "legendary Hoenn wakame",
-       "rounds": [
-        [
-         12000,
-         [
-          11000,
-          13000,
-          52000
-         ]
-        ],
-        [
-         21000,
-         [
-          55000,
-          20000,
-          22000
-         ]
-        ],
-        [
-         34000,
-         [
-          35000,
-          30000,
-          51000
-         ]
-        ]
+       "start": 10000,
+       "raises": [
+        5000,
+        10000
+       ],
+       "large_rate": 0.3,
+       "bidders": [
+        {
+         "name": "Woman",
+         "budget": 2.5
+        },
+        {
+         "name": "Gentleman",
+         "budget": 4.0
+        }
        ],
        "won": [
         "Kofu: You got it! Bellissimo! Now back to Cascarrafa - I'll meet you on the court!"
@@ -2859890,12 +2859888,27 @@
      "action": "EVENT",
      "event": {
       "lines": [
-       "Gisela: Good luck with Larry!"
+       "Gisela: My hint was the blue bird Pokemon. Listen to what it says!"
       ]
      },
      "_look": "sheet:@student_f2",
      "condition": [
-      "pd_larry_hint_2"
+      "pd_larry_hint_2",
+      "not:pd_larry_menu"
+     ]
+    },
+    {
+     "text": "Gisela",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Gisela: You cracked it? Good luck with Larry!"
+      ]
+     },
+     "_look": "sheet:@student_f2",
+     "condition": [
+      "pd_larry_hint_2",
+      "pd_larry_menu"
      ]
     }
    ],
@@ -2860133,12 +2860146,27 @@
      "action": "EVENT",
      "event": {
       "lines": [
-       "Adara: Good luck with Larry!"
+       "Adara: My hint was a dark spot with stairs all around it, by the amphitheater."
       ]
      },
      "_look": "sheet:@student_f2",
      "condition": [
-      "pd_larry_hint_3"
+      "pd_larry_hint_3",
+      "not:pd_larry_menu"
+     ]
+    },
+    {
+     "text": "Adara",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Adara: You cracked it? Good luck with Larry!"
+      ]
+     },
+     "_look": "sheet:@student_f2",
+     "condition": [
+      "pd_larry_hint_3",
+      "pd_larry_menu"
      ]
     }
    ],
@@ -2860504,12 +2860532,27 @@
      "action": "EVENT",
      "event": {
       "lines": [
-       "Santiago: Good luck with Larry!"
+       "Santiago: My hint was about ice cream. One thing on Sugar-N-Ice's board doesn't belong there!"
       ]
      },
      "_look": "sheet:@student_m4",
      "condition": [
-      "pd_larry_hint_1"
+      "pd_larry_hint_1",
+      "not:pd_larry_menu"
+     ]
+    },
+    {
+     "text": "Santiago",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Santiago: You cracked it? Good luck with Larry!"
+      ]
+     },
+     "_look": "sheet:@student_m4",
+     "condition": [
+      "pd_larry_hint_1",
+      "pd_larry_menu"
      ]
     }
    ]
@@ -2861500,7 +2861543,8 @@
         "lines": [
          "Receptionist: Welcome to the Medali Gym! Larry's Gym Test is a hunt for the secret menu.",
          "Receptionist: Find the clues around town, then tell the waiter at the Treasure Eatery the secret order.",
-         "Receptionist: Other students are hunting too - battle them for hints!"
+         "Receptionist: Other students are hunting too - battle them for the hints they were given!",
+         "Receptionist: Here's yours: speak to a regular at the Treasure Eatery."
         ],
         "flag": "pd_larry_signup"
        }
@@ -2864683,6 +2864727,112 @@
   },
   "split": true,
   "hidden": {},
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      44,
+      79,
+      48,
+      83
+     ]
+    },
+    "condition": [
+     "pd_ryme_1",
+     "not:pd_ryme_2"
+    ],
+    "flag": "pd_ryme_next_1",
+    "every": true,
+    "cast": [],
+    "event": {
+     "flag": "pd_ryme_2",
+     "heal": true,
+     "lines": [
+      "MC Sledge: Round two! Gym Trainer Lani takes the stage!"
+     ],
+     "battle": {
+      "name": "Gym Trainer Lani",
+      "class": "PKMN_TRAINER",
+      "sprite": "b2_guitarist.png",
+      "team": [
+       93,
+       200
+      ],
+      "levels": [
+       40,
+       40
+      ],
+      "rewards": {
+       "balls": 1
+      },
+      "battle_options": {
+       "double": true
+      },
+      "dialogue": {
+       "player_won": [
+        "Lani: Okay, you've got rhythm. One more!"
+       ],
+       "player_lost": [
+        "Lani: Off-key! Come back and try again."
+       ]
+      }
+     },
+     "_from_event": "paldea_ryme_lani"
+    }
+   },
+   {
+    "trigger": {
+     "zone": [
+      44,
+      79,
+      48,
+      83
+     ]
+    },
+    "condition": [
+     "pd_ryme_2",
+     "not:pd_ryme_3"
+    ],
+    "flag": "pd_ryme_next_2",
+    "every": true,
+    "cast": [],
+    "event": {
+     "flag": "pd_ryme_3",
+     "heal": true,
+     "lines": [
+      "MC Sledge: And last, it's me - MC Sledge! Show me your flow!"
+     ],
+     "battle": {
+      "name": "Gym Trainer MC Sledge",
+      "class": "PKMN_TRAINER",
+      "sprite": "b2_musician.png",
+      "team": [
+       302,
+       426
+      ],
+      "levels": [
+       40,
+       40
+      ],
+      "rewards": {
+       "balls": 1
+      },
+      "battle_options": {
+       "double": true
+      },
+      "dialogue": {
+       "player_won": [
+        "MC Sledge: That's a pass! Ryme's coming out - make some noise!"
+       ],
+       "player_lost": [
+        "MC Sledge: The crowd's not feeling it. Heal up and try again!"
+       ]
+      }
+     },
+     "_from_event": "paldea_ryme_sledge"
+    }
+   }
+  ],
   "rock_climb": true
  },
  "PALDEA_DALIZAPA": {
@@ -2875652,41 +2875802,7 @@
        "Course Staff: This is the goal of the Snow Slope Run. Start from the top, by the Pokemon Center!"
       ]
      },
-     "_look": "sheet:b2_c187.png",
-     "condition": [
-      "not:pd_slope"
-     ]
-    },
-    {
-     "text": "Course Staff",
-     "action": "EVENT",
-     "_look": "sheet:b2_c187.png",
-     "condition": [
-      "pd_slope",
-      "not:pd_slope_prize"
-     ],
-     "event": {
-      "lines": [
-       "Course Staff: A first clear of the Powder Snow Course! Here's your prize."
-      ],
-      "gift_item": {
-       "NEVER_MELT_ICE": 1
-      },
-      "flag": "pd_slope_prize"
-     }
-    },
-    {
-     "text": "Course Staff",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "Course Staff: Nice carving out there!"
-      ]
-     },
-     "_look": "sheet:b2_c187.png",
-     "condition": [
-      "pd_slope_prize"
-     ]
+     "_look": "sheet:b2_c187.png"
     }
    ],
    {
@@ -2875728,13 +2875844,11 @@
       "not:pd_slope"
      ],
      "event": {
-      "world": "paldea_story",
-      "slope": {
-       "start": true
-      },
+      "world": "slope_run",
+      "start": "gym",
       "lines": [
-       "Gym Staff: Ready? Head down the course to the goal at the bottom.",
-       "Gym Staff: You've got 90 seconds. Three, two, one - go!"
+       "Gym Staff: Ready? Ride down the course, through the red gates, to the goal at the bottom.",
+       "Gym Staff: You've got 90 seconds, and every gate you miss adds 5 more. Take a look first!"
       ]
      }
     },
@@ -2875755,15 +2875869,17 @@
     {
      "text": "Gym Staff",
      "action": "EVENT",
-     "event": {
-      "lines": [
-       "Gym Staff: Come ride the slope anytime!"
-      ]
-     },
      "_look": "sheet:b2_c187.png",
      "condition": [
       "pd_grusha"
-     ]
+     ],
+     "event": {
+      "world": "slope_run",
+      "pick": true,
+      "lines": [
+       "Gym Staff: Want to ride the slope again? There's a prize for every course you clear!"
+      ]
+     }
     }
    ],
    {
@@ -2881995,37 +2882111,8 @@
   "labels": {
    "gym": "GLASEADO GYM"
   },
+  "rock_climb": true,
   "scenes": [
-   {
-    "trigger": {
-     "zone": [
-      201,
-      198,
-      207,
-      204
-     ]
-    },
-    "condition": [
-     "pd_slope_on"
-    ],
-    "flag": "pd_slope_goal_seen",
-    "every": true,
-    "cast": [],
-    "event": {
-     "world": "paldea_story",
-     "slope": {
-      "limit": 90,
-      "flag": "pd_slope",
-      "won": [
-       "Gym Staff: You made it in time! You've passed Grusha's Gym Test!",
-       "Gym Staff: Grusha's waiting on the court above the Gym."
-      ],
-      "late": [
-       "Gym Staff: Too slow, sorry! Head back up to the top and try again."
-      ]
-     }
-    }
-   },
    {
     "trigger": {
      "zone": [
@@ -2882053,8 +2882140,7 @@
      "(All eight light-blue stakes are out. The Firescourge Shrine's chains have fallen away!)"
     ]
    }
-  ],
-  "rock_climb": true
+  ]
  },
  "PALDEA_ALFORNADA": {
   "art": [
@@ -2882505,61 +2882591,29 @@
      ],
      "event": {
       "world": "paldea_story",
-      "menu": {
+      "practice": {
        "flag": "pd_tulip_1",
-       "asks": [
+       "seconds": 6,
+       "poses": [
         [
          "Dendra flings her arms wide with a huge grin!",
-         [
-          "Joy",
-          "Anger",
-          "Surprise",
-          "Excitement"
-         ],
          "Joy"
         ],
         [
          "Dendra stamps her foot and scowls!",
-         [
-          "Joy",
-          "Anger",
-          "Surprise",
-          "Excitement"
-         ],
          "Anger"
         ],
         [
          "Dendra's eyes go wide and she jumps back!",
-         [
-          "Joy",
-          "Anger",
-          "Surprise",
-          "Excitement"
-         ],
          "Surprise"
         ],
         [
          "Dendra pumps both fists, bouncing on her toes!",
-         [
-          "Joy",
-          "Anger",
-          "Surprise",
-          "Excitement"
-         ],
          "Excitement"
         ]
        ],
        "right": [
         "Dendra: Beautiful! The first half's done. Now, a battle to warm up those feelings!"
-       ],
-       "wrong": [
-        "Dendra: Not quite! Watch closely and copy my feelings exactly.",
-        "Dendra: Let's take it from the top!"
-       ],
-       "ask": "",
-       "title": "FEELING",
-       "wait": [
-        "Dendra: Take your time - copy me when you're ready."
        ]
       },
       "lines": [
@@ -2882591,71 +2882645,33 @@
      ],
      "event": {
       "world": "paldea_story",
-      "menu": {
+      "practice": {
        "flag": "pd_tulip_3",
-       "asks": [
+       "seconds": 4,
+       "poses": [
         [
          "Dendra bounces on her toes, fists pumping!",
-         [
-          "Joy",
-          "Anger",
-          "Surprise",
-          "Excitement"
-         ],
          "Excitement"
         ],
         [
          "Dendra gasps, hands flying to her cheeks!",
-         [
-          "Joy",
-          "Anger",
-          "Surprise",
-          "Excitement"
-         ],
          "Surprise"
         ],
         [
          "Dendra beams and twirls round!",
-         [
-          "Joy",
-          "Anger",
-          "Surprise",
-          "Excitement"
-         ],
          "Joy"
         ],
         [
          "Dendra crosses her arms with a fierce glare!",
-         [
-          "Joy",
-          "Anger",
-          "Surprise",
-          "Excitement"
-         ],
          "Anger"
         ],
         [
          "Dendra laughs and claps her hands!",
-         [
-          "Joy",
-          "Anger",
-          "Surprise",
-          "Excitement"
-         ],
          "Joy"
         ]
        ],
        "right": [
         "Dendra: Flawless! That's the whole practice. One last battle!"
-       ],
-       "wrong": [
-        "Dendra: Not quite! Watch closely and copy my feelings exactly.",
-        "Dendra: Let's take it from the top!"
-       ],
-       "ask": "",
-       "title": "FEELING",
-       "wait": [
-        "Dendra: Take your time - copy me when you're ready."
        ]
       },
       "lines": [
@@ -2919201,12 +2919217,16 @@
      {
       "sheet": "mon:977",
       "from": [
-       603,
-       402
+       591,
+       399
       ],
       "to": [
-       603,
-       402
+       592,
+       399
+      ],
+      "look": [
+       593,
+       399
       ],
       "lines": [
        "(Dondozo gulps down the little Tatsugiri and dives! A huge wave rolls off to the west.)"
@@ -2929917,10 +2929937,10 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.h......cccccccccccccccccccccccccc..........ccccccccccccccccccccccccccccc.//.....ccccccccccccccccccccccccccccccccccc.....ccccccccccccccccc..........................cccccccccccccccccccccccccccccccccccccccccccc...............ccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..c......ccccccccccccccccccccccccc.........ccccccccccccccccccccccccccccccc.cc.....cccccccccccccccccccccccccccccccccc....cccccccccccccccccccc........................cccccccccccccccccccccccccccccccccccccccccc................c..ccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc./cc..ccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccc..c......ccccccccccccccccccccccccccccccc......cccccccccccccccccccc......................ccccccccccccccccccccccccccccccccccccccccccc................c..cccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....c.ccccccccccccccccccccccccccccc..c......cccccccccccccccccccccccccccccc..c.....lccccccccccccccccccccccccc.cc........cccccccccccccccccccc...................ccccccccccccccccccccccccccccccccccccccccccccc................c...cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....c.ccccccccccccccccccccccccccccc..c......cccccccccccccccccccccccccccccc..c...N.lccccccccccccccccccccccccc.cc........cccccccccccccccccccc...................ccccccccccccccccccccccccccccccccccccccccccccc................c...cccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccc.cc......h.cccccccccccccccccccccccccccc..cc.....Nccccccccccccccccccccccc...........ccccccccccccccccccccc..................cccccccccccccccccccccccccccccccccccccccccccccc...............c....cccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccc..cc......ccccccccccccccccc................ccccccccccccccccccccc..................cccccccccccccccccccccccccccccccccccccccccccccc...............c...ccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccc.............cccccccccccccccccccccccccccNN.//.....ccccccccccccc.c..................cccccccccccccccccccccc................cccccccccccccccccccccccccccccccccccccccccccccc...............c...cccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccc.............cccccccccccccccccccccccccccN..//.....ccccccccccccc.c..................cccccccccccccccccccccc................cccccccccccccccccccccccccccccccccccccccccccccc...............c...cccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccc..........cc.cccccccccccccccccccccccccccccccNN.N..ccccccccccc....................ccccccccccccccccccccccc...............ccccccccccccccccccccccccccccccccccccccccccccccc..............c...ccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccc.............ccc..cccccccccccccccccccccccccc.........ccc........................cccccccccccccccccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccc...............c...ccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccccccc.................cccccccccccccccccccccccccc........N.........................cccccccccccccccccccccccc...........ccccccccccccccccccccccccccccccccccccccccccccccccc...............c...cccccccccccccccccc",
@@ -2930169,52 +2930189,6 @@
      "world:paldea_story:violet",
      "world:paldea_raids:ZERO_986"
     ]
-   },
-   {
-    "text": "Control console",
-    "action": "EVENT",
-    "_look": "unseen",
-    "no_tag": true,
-    "condition": [
-     "pd_ud_trip",
-     "not:pd_ud_lab"
-    ],
-    "event": {
-     "lines": [
-      "(ACCESS DENIED.)",
-      "Briar: Try the disk Geeta gave you!",
-      "(You slot the Indigo Disk into the console. ...ACCESS GRANTED. The door slides open.)"
-     ],
-     "flag": "pd_ud_lab"
-    }
-   },
-   {
-    "text": "Walking Wake",
-    "action": "EVENT",
-    "color": "RED",
-    "_look": "mon:1009",
-    "condition": [
-     "beat_paldea_champion",
-     "world:paldea_story:scarlet",
-     {
-      "any": [
-       "not:paradox_walking_wake_caught",
-       "legend_back:paradox_walking_wake_caught"
-      ]
-     }
-    ],
-    "event": {
-     "world": "kalos_story",
-     "lines": [
-      "(A Paradox Pokemon prowls near the Zero Lab... Walking Wake attacks!)"
-     ],
-     "legend": {
-      "id": 1009,
-      "name": "Walking Wake",
-      "level": 75,
-      "victory_flag": "paradox_walking_wake_caught"
-     }
-    }
    },
    [
     {
@@ -2931015,6 +2930989,52 @@
     }
    ],
    {
+    "text": "Control console",
+    "action": "EVENT",
+    "_look": "unseen",
+    "no_tag": true,
+    "condition": [
+     "pd_ud_trip",
+     "not:pd_ud_lab"
+    ],
+    "event": {
+     "lines": [
+      "(ACCESS DENIED.)",
+      "Briar: Try the disk Geeta gave you!",
+      "(You slot the Indigo Disk into the console. ...ACCESS GRANTED. The door slides open.)"
+     ],
+     "flag": "pd_ud_lab"
+    }
+   },
+   {
+    "text": "Walking Wake",
+    "action": "EVENT",
+    "color": "RED",
+    "_look": "mon:1009",
+    "condition": [
+     "beat_paldea_champion",
+     "world:paldea_story:scarlet",
+     {
+      "any": [
+       "not:paradox_walking_wake_caught",
+       "legend_back:paradox_walking_wake_caught"
+      ]
+     }
+    ],
+    "event": {
+     "world": "kalos_story",
+     "lines": [
+      "(A Paradox Pokemon prowls near the Zero Lab... Walking Wake attacks!)"
+     ],
+     "legend": {
+      "id": 1009,
+      "name": "Walking Wake",
+      "level": 75,
+      "victory_flag": "paradox_walking_wake_caught"
+     }
+    }
+   },
+   {
     "text": "Briar",
     "action": "EVENT",
     "event": {
@@ -2931801,10 +2931821,10 @@
    {
     "trigger": {
      "zone": [
-      141,
-      169,
-      151,
-      179
+      145,
+      164,
+      155,
+      174
      ]
     },
     "condition": [
@@ -2931822,7 +2931842,7 @@
       "sheet": "pd_penny.png",
       "from": [
        152,
-       176
+       171
       ],
       "to": "player",
       "lines": [
@@ -2931836,10 +2931856,10 @@
    {
     "trigger": {
      "zone": [
-      141,
-      169,
-      151,
-      179
+      145,
+      164,
+      155,
+      174
      ]
     },
     "condition": [
@@ -2931857,7 +2931877,7 @@
       "sheet": "pd_arven.png",
       "from": [
        152,
-       176
+       171
       ],
       "to": "player",
       "lines": [
@@ -2931871,10 +2931891,10 @@
    {
     "trigger": {
      "zone": [
-      141,
-      169,
-      151,
-      179
+      145,
+      164,
+      155,
+      174
      ]
     },
     "condition": [
@@ -2931892,7 +2931912,7 @@
       "sheet": "pd_penny.png",
       "from": [
        152,
-       176
+       171
       ],
       "to": "player",
       "lines": [
@@ -2931906,10 +2931926,10 @@
    {
     "trigger": {
      "zone": [
-      141,
-      169,
-      151,
-      179
+      145,
+      164,
+      155,
+      174
      ]
     },
     "condition": [
@@ -2931927,7 +2931947,7 @@
       "sheet": "pd_arven.png",
       "from": [
        152,
-       176
+       171
       ],
       "to": "player",
       "lines": [
@@ -3017300,7 +3017320,7 @@
     {
      "text": "Julienne",
      "action": "EVENT",
-     "_look": "sheet:@student_f1",
+     "_look": "sheet:g5_student_blueberry_f3.png",
      "condition": [
       "pd_bb_crispin_on",
       "not:pd_bb_cr_salad"
@@ -3017393,7 +3017413,7 @@
     {
      "text": "Roux",
      "action": "EVENT",
-     "_look": "sheet:@student_m2",
+     "_look": "sheet:g5_student_blueberry_m2.png",
      "condition": [
       "pd_bb_crispin_on",
       "not:pd_bb_cr_jal1"
@@ -3017454,7 +3017474,7 @@
     {
      "text": "Carmela",
      "action": "EVENT",
-     "_look": "sheet:@student_f1",
+     "_look": "sheet:g5_student_blueberry_f4.png",
      "condition": [
       "pd_bb_crispin_on",
       "not:pd_bb_cr_mayo"
@@ -3031132,7 +3031152,7 @@
     {
      "text": "Craig",
      "action": "EVENT",
-     "_look": "sheet:@student_m2",
+     "_look": "sheet:g5_student_blueberry_m4.png",
      "condition": [
       "pd_bb_drayton_on",
       "world:blueberry_trials:terarium_party",
@@ -3031171,17 +3031191,19 @@
     {
      "text": "Craig",
      "action": "EVENT",
-     "event": {
-      "lines": [
-       "Craig: Drayton's trial: only Pokemon you caught in the Terarium. Your whole party, yeah? Swap 'em at a PC and come back."
-      ]
-     },
      "_look": "sheet:g5_student_blueberry_m4.png",
      "condition": [
       "pd_bb_drayton_on",
       "not:world:blueberry_trials:terarium_party",
       "not:pd_bb_dr_dragonchallenge_01"
-     ]
+     ],
+     "event": {
+      "world": "blueberry_trials",
+      "party": true,
+      "lines": [
+       "Craig: Drayton's trial: only Pokemon you caught in the Terarium. Your whole party, yeah?"
+      ]
+     }
     },
     {
      "text": "Craig",
@@ -3031201,7 +3031223,7 @@
     {
      "text": "Winter",
      "action": "EVENT",
-     "_look": "sheet:@student_f1",
+     "_look": "sheet:g5_student_blueberry_f3.png",
      "condition": [
       "pd_bb_drayton_on",
       "world:blueberry_trials:terarium_party",
@@ -3031240,17 +3031262,19 @@
     {
      "text": "Winter",
      "action": "EVENT",
-     "event": {
-      "lines": [
-       "Winter: Drayton's trial: only Pokemon you caught in the Terarium. Your whole party, yeah? Swap 'em at a PC and come back."
-      ]
-     },
      "_look": "sheet:g5_student_blueberry_f3.png",
      "condition": [
       "pd_bb_drayton_on",
       "not:world:blueberry_trials:terarium_party",
       "not:pd_bb_dr_dragonchallenge_02"
-     ]
+     ],
+     "event": {
+      "world": "blueberry_trials",
+      "party": true,
+      "lines": [
+       "Winter: Drayton's trial: only Pokemon you caught in the Terarium. Your whole party, yeah?"
+      ]
+     }
     },
     {
      "text": "Winter",
@@ -3031270,7 +3031294,7 @@
     {
      "text": "Ray",
      "action": "EVENT",
-     "_look": "sheet:@student_m1",
+     "_look": "sheet:g5_student_blueberry_m2.png",
      "condition": [
       "pd_bb_drayton_on",
       "world:blueberry_trials:terarium_party",
@@ -3031309,17 +3031333,19 @@
     {
      "text": "Ray",
      "action": "EVENT",
-     "event": {
-      "lines": [
-       "Ray: Drayton's trial: only Pokemon you caught in the Terarium. Your whole party, yeah? Swap 'em at a PC and come back."
-      ]
-     },
      "_look": "sheet:g5_student_blueberry_m2.png",
      "condition": [
       "pd_bb_drayton_on",
       "not:world:blueberry_trials:terarium_party",
       "not:pd_bb_dr_dragonchallenge_03"
-     ]
+     ],
+     "event": {
+      "world": "blueberry_trials",
+      "party": true,
+      "lines": [
+       "Ray: Drayton's trial: only Pokemon you caught in the Terarium. Your whole party, yeah?"
+      ]
+     }
     },
     {
      "text": "Ray",

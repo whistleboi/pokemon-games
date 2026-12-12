@@ -355,7 +355,7 @@ class Scene:
                 self.__dict__.setdefault("_kind0", []).append(verts[:, :3].reshape(-1, 3, 3))
             elif kind == 1:   # (stairs, pier ramps: walked on where there's no ground of the block's own)
                 self.__dict__.setdefault("_kind1", []).append(verts[:, :3].reshape(-1, 3, 3))
-            _hide = next((h for h in _skips.get("hide") or () if i in (h, h[0])), None)
+            _hide = next((h for h in _skips.get("hide") or () if i == (h[0] if isinstance(h, list) else h)), None)
             if _hide is not None:
                 _keep_ = np.repeat(verts[:, 2].reshape(-1, 3).max(1) < (_hide[1] if isinstance(_hide, list) else -1e9), 3)
                 if not _keep_.any():

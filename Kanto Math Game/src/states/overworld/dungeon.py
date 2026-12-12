@@ -172,7 +172,7 @@ DECOR_C = {"slot": ((200, 60, 70), (250, 230, 120)), "counter": ((150, 100, 60),
 FACING_ROW = {(0, 1): 0, (-1, 0): 1, (1, 0): 2, (0, -1): 3}  # a sheet's rows: down, left, right, up
 # Forms whose sheet isn't named <species>_<FORM_MAP form>: the two-Mega Pokemon (their form is just "mega")
 FORM_SHEETS = {3002: "6_mega_x", 3003: "6_mega_y", 3007: "26_mega_x", 3008: "26_mega_y", 3020: "150_mega_x",
-               3021: "150_mega_y"}
+               3021: "150_mega_y", 8003: "890_gmax"}   # (Eternamax Eternatus: the packs file it as its Gigantamax)
 
 
 def follower_names(game, pokemon):

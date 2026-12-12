@@ -1139,4 +1139,43 @@ check(not _stale, f"no TM looks left under numbers no option has ({_stale[:6]})"
 
 if fails:
     print("FAILS:", len(fails))
+print("The Rock Climb walls in Johto's towns: SoulSilver's hidden items at the top (Paldea's find, 12-12)")
+_flK, _bK, _invK = dict(story.story_flags), {k: list(v) for k, v in story.badges.items()}, dict(story.inventory)
+for _key, _foot, _steps, _item in (
+        ("CHERRYGROVE_CITY", (13, 8), [(0, -1)] * 3 + [(-1, 0)] * 3 + [(0, -1)], "NUGGET"),
+        ("OLIVINE_CITY", (49, 32), [(1, 0)] * 4, "RARE_CANDY")):
+    story.current_area_key, story.last_area_key = _key, None
+    g.walk_town_pos = None; g.walk_town_room = None
+    for _k in [k for k in story.story_flags if k.startswith(f"hidden_{_key}_")]:
+        story.story_flags.pop(_k)
+    story.inventory.pop(_item, None); story.inventory.pop("HM_ROCK_CLIMB", None); story.badges["JOHTO"] = []
+    _ct = CityState(g); g.change_state(_ct); _ct = g.current_state
+
+    def _go1(d):
+        _ct.step(*d)
+        for _ in range(20):
+            _ct.update()
+            if _ct.npc_active:   # (what you found: read and closed)
+                _ct.end_npc_interaction()
+    for _ in range(40):   # (whatever greets you on the way in: read and closed first)
+        if _ct.npc_active:
+            _ct.end_npc_interaction()
+        _ct.update()
+    _ct.player = _ct.partner = _ct.partner_from = _ct.anim_from = _foot; _ct.anim = 0
+    _quiet = not _ct._busy()
+    _ct.step(*_steps[0])
+    _stay = _quiet and tuple(_ct.player) == _foot                       # (no Rock Climb yet: the wall stops you)
+    for _ in range(20):
+        _ct.update()
+    story.badges["JOHTO"] = ["ZEPHYR", "HIVE", "PLAIN", "FOG", "STORM", "MINERAL", "GLACIER", "RISING"]
+    story.inventory["HM_ROCK_CLIMB"] = 1
+    for _d in _steps:
+        _go1(_d)
+    _top, _got = tuple(_ct.player), story.inventory.get(_item, 0)
+    for _d in reversed(_steps):
+        _go1((-_d[0], -_d[1]))
+    check(_stay and _got == 1 and tuple(_ct.player) == _foot,
+          f"{_key}: the wall stops you without Rock Climb ({_stay}); with it you climb to {_top}, find the hidden {_item} ({_got}) and come back down to {tuple(_ct.player)}")
+story.story_flags.clear(); story.story_flags.update(_flK); story.badges.clear(); story.badges.update(_bK); story.inventory.clear(); story.inventory.update(_invK)
+
 print(f"##### {len(fails)} failures")
