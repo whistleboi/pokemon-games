@@ -2924380,6 +2924380,8 @@
        "Geeta: Now - someone has been pacing outside the whole time. Let's go down."
       ],
       "flag": "pd_champion",
+      "scene": "hall_of_fame",
+      "call": false,
       "travel": "PALDEA_LEAGUE",
       "land": [
        null,
@@ -2962463,7 +2962465,7 @@
     {
      "text": "Perrin",
      "action": "EVENT",
-     "_look": "sheet:b2_c20.png",
+     "_look": "sheet:pd_perrin.png",
      "event": {
       "flag": "pd_kt_perrin",
       "heal": true,
@@ -2962513,7 +2962515,7 @@
        "Perrin: A Trainer who knows Kitakami's Pokemon - fill 150 pages of your Kitakami Pokedex, then talk to me."
       ]
      },
-     "_look": "sheet:b2_c20.png",
+     "_look": "sheet:pd_perrin.png",
      "condition": [
       "pd_kt_done",
       "not:world:paldea_dex:kitakami:150",
@@ -2962528,7 +2962530,7 @@
        "Perrin: The Bloodmoon Beast lives in the Timeless Woods. Meet me there!"
       ]
      },
-     "_look": "sheet:b2_c20.png",
+     "_look": "sheet:pd_perrin.png",
      "condition": [
       "pd_kt_perrin",
       "not:pd_kt_ursaluna"
@@ -2962537,7 +2962539,7 @@
     {
      "text": "Perrin",
      "action": "EVENT",
-     "_look": "sheet:b2_c20.png",
+     "_look": "sheet:pd_perrin.png",
      "condition": [
       "pd_kt_ursaluna",
       "not:pd_kt_perrin_done"
@@ -2962563,7 +2962565,7 @@
        "Perrin: Every photo I take now, I think of that night in the woods."
       ]
      },
-     "_look": "sheet:b2_c20.png",
+     "_look": "sheet:pd_perrin.png",
      "condition": [
       "pd_kt_perrin_done"
      ]
@@ -2993490,7 +2993492,7 @@
        "Perrin: Here we are, the Timeless Woods... Wait - something's in the trees!"
       ]
      },
-     "_look": "sheet:b2_c20.png",
+     "_look": "sheet:pd_perrin.png",
      "condition": [
       "pd_kt_perrin",
       "not:pd_kt_ariados"
@@ -2993499,7 +2993501,7 @@
     {
      "text": "Perrin",
      "action": "EVENT",
-     "_look": "sheet:b2_c20.png",
+     "_look": "sheet:pd_perrin.png",
      "condition": [
       "pd_kt_ariados",
       "not:pd_kt_photos"
@@ -2993521,7 +2993523,7 @@
        "Perrin: Go on - I'll get the photo. You just get it to calm down!"
       ]
      },
-     "_look": "sheet:b2_c20.png",
+     "_look": "sheet:pd_perrin.png",
      "condition": [
       "pd_kt_photos",
       "not:pd_kt_ursaluna"
@@ -2993535,7 +2993537,7 @@
        "Perrin: Let's head back to Mossui. I need to look at these photos!"
       ]
      },
-     "_look": "sheet:b2_c20.png",
+     "_look": "sheet:pd_perrin.png",
      "condition": [
       "pd_kt_ursaluna"
      ]
