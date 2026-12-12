@@ -486,7 +486,7 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 - The menu-era "briar_expedition" flag stays unset: setting it would wake the old menu Terapagos in the lab's deep room, which D4-D replaces.
 
 ## Terapagos, D4-D (paldea-2, 12-10; IGN's "The Hidden Treasure of Area Zero", Bulbapedia's Area Zero Underdepths)
-- The chamber's scenes are lines, with everyone standing where they appear: Kieran pulling the crystal, his Master Ball catch, Terapagos growing into its Stellar Form. Terapagos has only its base form here, with no Terastal or Stellar Form sprites or stats. The crystal and Kieran stand at our own spots at the chamber's north end.
+- The chamber's scenes are lines, with everyone standing where they appear: Kieran pulling the crystal, his Master Ball catch, Terapagos growing into its Stellar Form. Terapagos now takes its Terastal Form as it comes out (Tera Shift) and its Stellar Form when it terastallizes, with their stats and pictures (F6, 12-12); the walking look stays its base form. The crystal and Kieran stand at our own spots at the chamber's north end.
 - Kieran's battle: Terapagos Lv 85 at twice its HP, with Bulbapedia's three moves. Its Tera Shift and Tera Shell abilities aren't ours, and there's no big HP bar.
 - The Stellar Form battle: a double with Carmine (Sinistcha Lv 75, Bulbapedia's moves) against one Terapagos at four times its HP, Stellar, with Tera Starstorm. Scarlet's three phases aren't ours:
   - no shields;
@@ -726,3 +726,13 @@ Still to verify:
   - Area Two's 0.28 s guide search every 6 tiles (under the 600 line), until the Journal lane's distance field;
   - the sea patches' look: flat sheet-coloured squares at the sheet's height, South Seas 1-2 mostly patch;
   - reloads after the last 3 areas: Casseroya takes 4-6 s again.
+  - Drop-in co-op (the hub, 12-11): live3d._keep groups scenes by story.current_area_key. With the two players in different areas they share that one key, so each one's scenes could keep unloading and reloading the other's. Untested; verify when co-op lands.
+
+## F6, the form sprites (paldea-2, 12-12)
+- Bloodmoon Ursaluna is its own form, id 9001 (FORM_MAP in paldea_area_data). It has Scarlet's types, stats (PokeAPI), Mind's Eye and level-up moves up to Blood Moon at 70, and is male only. The Timeless Woods' Bloodmoon Beast is now 9001, and a catch is a Bloodmoon Ursaluna. Its walking sheet is the existing 901_bloodmoon.
+  - Mind's Eye does Scrappy's work and blocks accuracy drops; it doesn't yet ignore the target's evasion.
+  - Not done yet (F6 bullet 2): the 5x HP and the guaranteed catch.
+- Terapagos's battle forms (items.TERAPAGOS_FORMS, mega/1024_*): Terastal as it comes out, Stellar when it terastallizes, its HP share kept each time and put back after the battle.
+  - Tera Shell and Teraform Zero are names only, with no effect yet; F8's three phases cover them.
+- The sprites: Showdown's gen5 back, shiny and shiny back for all three, plus the Stellar front; Jordan's own fronts were kept. To verify: the artists' names, since the Smogon Sprite Project's Gen 9 sheet doesn't list these three yet (CREDITS credits the project).
+- To verify in the game: a caught Bloodmoon in the party, the Pokedex and boxes; the Underdepths battles' form lines.

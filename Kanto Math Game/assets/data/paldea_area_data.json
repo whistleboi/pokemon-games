@@ -32,7 +32,7 @@
   "ONI_MOUNTAIN_CAVE_PERCENTAGES": {"163": 67, "173": 27, "35": 6},
   "ONI_MOUNTAIN_CAVE_SCARLET_PERCENTAGES": {"163": 67, "173": 27, "35": 6},
   "ONI_MOUNTAIN_CAVE_VIOLET_PERCENTAGES": {"163": 67, "173": 27, "35": 6},
-  "FORM_MAP": {},
+  "FORM_MAP": {"9001": {"id": 901, "form": "bloodmoon", "name": "Bloodmoon Ursaluna", "types": ["GROUND", "NORMAL"]}},
   "GAME_TEXT": {
     "paldea_intro": "After defeating Leon and claiming the Galar Championship, a mysterious letter arrived — Professor Sada of the Paldea region wrote of ancient Pokémon sightings near the Great Crater. With your mother already purchasing a seaside cottage in Cabo Poco, you set sail for a land of open skies and untamed frontiers.",
     "paldea_departure_from_galar": "The memory of Leon's smile as he handed you the Championship Crown stays with you as the ferry carries you south toward Paldea. Eight regions. Eight championships. And ahead — three paths converging on a mystery at the bottom of the world.",

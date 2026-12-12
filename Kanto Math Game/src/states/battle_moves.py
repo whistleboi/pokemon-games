@@ -1864,6 +1864,12 @@ class MoveMechanics:
     def mv_mask_form(self, mon):
         """Ogerpon holding a mask (Wellspring, Hearthflame, Cornerstone) is in that mask's form in battle: Grass and
         the mask's type, the mask's Ability, its picture. No mask: the Teal Mask form (Grass, Defiant)."""
+        if int(getattr(mon, "id", 0) or 0) == itemlib.TERAPAGOS:   # (Tera Shift: Terastal Form as it comes out - F6 12-12)
+            from src.pokemon import forms
+            if forms.is_changed(mon):
+                return []
+            itemlib.terapagos_form(self.game.assets, mon, "terastal")
+            return [f"{self._label(mon)} transformed into its Terastal Form!"]
         crown = itemlib.CROWNED.get((int(getattr(mon, "id", 0) or 0), getattr(mon, "held_item", None)))
         if crown:   # (Zacian / Zamazenta with its Rusted Sword / Shield: its Crowned form - Galar 12-07)
             return self.mv_crown_form(mon, crown)
