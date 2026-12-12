@@ -10,7 +10,7 @@ ability to an egg 60% of the time (the Daycare).
 Data:
   assets/data/abilities.json     {KEY: {"name", "desc"}}
   assets/data/species_data.json  {id: {"abilities", "hidden", "gender", "egg_groups"}}
-  assets/data/move_flags.json    {MOVE: ["contact", "punch", "bite", "sound", "pulse", "bomb", "powder", "dance"]}
+  assets/data/move_flags.json    {MOVE: ["contact", "punch", "bite", "sound", "pulse", "bomb", "powder", "dance", "slicing"]}
 The battle effects are in src/states/battle_abilities.py.
 """
 import json

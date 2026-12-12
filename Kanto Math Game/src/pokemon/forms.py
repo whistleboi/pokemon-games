@@ -68,20 +68,24 @@ def has_key_stone(inventory):
     return any(inventory.get(k, 0) > 0 for k in KEY_STONES)
 
 
+def player_forms(assets, pokemon, inventory, form_used):
+    """Every form the player's Pokemon can change into right now: two with both its stones (Charizard X and Y,
+    Lucario and Lucario Z), a button each (12-12)."""
+    if form_used or is_changed(pokemon) or pokemon.form not in ("normal",) + COLOUR_VARIANTS:
+        return []
+    return [f for f in forms_for(assets, _species(pokemon))
+            if (inventory.get(f["item"], 0) > 0 if f["form"] == "primal" else
+                has_key_stone(inventory) and (pokemon.id == RAYQUAZA or inventory.get(f["item"], 0) > 0))]
+
+
 def player_form(assets, pokemon, inventory, form_used):
     """The form the player's Pokemon can change into right now (MEGA/PRIMAL button), or None."""
-    if form_used or is_changed(pokemon) or pokemon.form not in ("normal",) + COLOUR_VARIANTS:
-        return None
-    for f in forms_for(assets, _species(pokemon)):
-        if f["form"] == "primal":
-            if inventory.get(f["item"], 0) > 0:
-                return f
-            continue
-        if not has_key_stone(inventory):
-            continue
-        if pokemon.id == RAYQUAZA or inventory.get(f["item"], 0) > 0:
-            return f
-    return None
+    return next(iter(player_forms(assets, pokemon, inventory, form_used)), None)
+
+
+def button_label(form):
+    """What a form's button says when there are two: MEGA, MEGA X, MEGA Y, MEGA Z."""
+    return form["form"].replace("_", " ").upper()
 
 
 def opponent_form(assets, pokemon, form_used):

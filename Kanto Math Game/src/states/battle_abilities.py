@@ -78,7 +78,7 @@ IMPLEMENTED = (set(SURGE) | set(WEATHER_SETTERS) | set(PINCH) | set(ATE) | set(T
     "TINTEDLENS", "SNIPER", "SCRAPPY", "NORMALIZE", "BATTLEARMOR", "SHELLARMOR", "SUPERLUCK", "MERCILESS",
     "COMPOUNDEYES", "NOGUARD", "VICTORYSTAR", "SNOWCLOAK", "TANGLEDFEET", "SWIFTSWIM", "CHLOROPHYLL",
     "SLUSHRUSH", "QUICKFEET", "PRANKSTER", "GALEWINGS", "TRIAGE", "LEAFGUARD", "INNERFOCUS", "STEADFAST",
-    "SIMPLE", "CONTRARY", "DEFIANT", "COMPETITIVE", "UNAWARE", "EFFECTSPORE", "CUTECHARM", "ROUGHSKIN",
+    "SHARPNESS", "AURAGUARD", "SIMPLE", "CONTRARY", "DEFIANT", "COMPETITIVE", "UNAWARE", "EFFECTSPORE", "CUTECHARM", "ROUGHSKIN",
     "IRONBARBS", "GOOEY", "TANGLINGHAIR", "WEAKARMOR", "STAMINA", "JUSTIFIED", "RATTLED", "WATERCOMPACTION",
     "STEAMENGINE", "ANGERPOINT", "BERSERK", "POISONTOUCH", "MOXIE", "CHILLINGNEIGH", "GRIMNEIGH",
     "BEASTBOOST", "AFTERMATH", "STENCH", "SERENEGRACE", "SHIELDDUST", "ROCKHEAD", "SKILLLINK", "SPEEDBOOST",
@@ -311,6 +311,8 @@ class AbilityEffects:
             mult *= 1.2
         if a == "STRONGJAW" and "bite" in flags:
             mult *= 1.5
+        if a == "SHARPNESS" and "slicing" in flags:
+            mult *= 1.5
         if a == "TOUGHCLAWS" and "contact" in flags:
             mult *= 1.3
         if a == "MEGALAUNCHER" and "pulse" in flags:
@@ -380,6 +382,8 @@ class AbilityEffects:
             mult *= 0.5
         if fa == "FLUFFY":
             mult *= (0.5 if "contact" in flags else 1) * (2 if t == "FIRE" else 1)
+        if fa == "AURAGUARD" and "contact" in flags:   # (Mega Lucario Z's, Legends: Z-A Mega Dimension)
+            mult *= 0.5
         if fa == "ICESCALES" and special:
             mult *= 0.5
         if fa == "PUNKROCK" and "sound" in flags:

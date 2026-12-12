@@ -828,10 +828,17 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         return forms.player_form(self.game.assets, self.player_pokemon,
                                  self.game.story_manager.inventory, used)
 
-    def activate_player_form(self):
+    def player_form_options(self):
+        """Every one it can take (two with both a species' stones: Charizard X and Y, Lucario and Lucario Z)."""
+        if self.starter_battle or not self.player_pokemon:
+            return []
+        return forms.player_forms(self.game.assets, self.player_pokemon, self.game.story_manager.inventory,
+                                  getattr(self, "mega_used", {}).get("player", False))
+
+    def activate_player_form(self, form=None):
         """MEGA / PRIMAL button: then pick a move and answer as usual. The change comes first when the turn plays
         out (Jordan, 11-08); it isn't a turn of its own. BACK from the moves takes it back."""
-        form = self.player_form_option()
+        form = form or self.player_form_option()
         if not form or self.phase != "MENU":
             return
         self.form_armed = form
@@ -1245,6 +1252,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
 
     def setup_action_menu(self):
         form = self.player_form_option()
+        two = self.player_form_options() if form else []   # (both its stones: a button each, 12-12)
         self.action_menu = BattleActionMenu(
             self.game,
             self.player_pokemon.display_name,
@@ -1253,8 +1261,9 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             on_pkmn=lambda: self.open_party_menu(),
             on_run=lambda: self.handle_run(),
             on_mega=self.activate_player_form if form else None,
-            mega_label="PRIMAL" if form and form["form"] == "primal" else "MEGA",
-            extra=([("Z-MOVE", self.activate_z, (230, 170, 40))] if self.z_option() else [])
+            mega_label="PRIMAL" if form and form["form"] == "primal" else forms.button_label(form) if len(two) > 1 else "MEGA",
+            extra=[(forms.button_label(f), lambda f=f: self.activate_player_form(f), theme.MEGA) for f in two[1:]]
+            + ([("Z-MOVE", self.activate_z, (230, 170, 40))] if self.z_option() else [])
             + ([("TERA", self.activate_tera, (90, 190, 220))] if self.tera_option() else [])
             + self.dynamax_button()
             + self._noble_buttons(),
