@@ -165,6 +165,16 @@ for k, m in T.items():
 check(not big, f"every map's mini-map fits its band {big[:3]}")
 print(f"   ({time.time() - t0:.0f} s)")
 
+import numpy as _np   # (the tunnel mouths' fades left out of the scenes, F10 12-13: _skip.json's counts must fit the scenes)
+_sk, _bad = json.load(open("assets/3d/paldea/_skip.json", encoding="utf-8")), []
+for k, parts in _sk.items():
+    z = _np.load("assets/3d/paldea/%s.npz" % k)
+    for i, v in parts.items():
+        n = len(z["y" + i] if "y" + i in z.files else z["x" + i]) // 3 if i != "hide" else 0
+        if i != "hide" and (n != v[0] or max(b for _a, b in v[1:]) >= n):
+            _bad.append((k, i, n, v[0]))
+check(len(_sk) >= 44 and not _bad, f"the tunnel mouths' fade sheets are left out of {len(_sk)} scenes {_bad[:3]}")
+
 print("in the game: arrivals with no room beside the way in, and the slopes of Kitakami Hall")
 g.live3d_headless = g.dungeon_routes = g.walk_towns = True
 flags = story.story_flags
