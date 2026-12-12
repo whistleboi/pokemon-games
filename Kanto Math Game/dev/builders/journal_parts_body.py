@@ -14,7 +14,7 @@ story = g.story_manager
 g.walk_towns = True
 g.dungeon_routes = True
 prog = g.loader.area_data["STORY_PROGRESSION"]
-REGIONS = {"KANTO", "JOHTO", "ORANGE", "HOENN", "SINNOH", "UNOVA", "ORRE", "KALOS", "HISUI"}   # (HISUI 12-02: its cliff-cut maps, the rides as HMs - hms.RIDE_FLAGS; KALOS 11-30: Route 8, Connecting Cave... the playthrough took the wrong half)
+REGIONS = {"KANTO", "JOHTO", "ORANGE", "HOENN", "SINNOH", "UNOVA", "ORRE", "KALOS", "HISUI", "PALDEA"}   # (PALDEA 12-12: big_entry)  # (HISUI 12-02: its cliff-cut maps, the rides as HMs - hms.RIDE_FLAGS; KALOS 11-30: Route 8, Connecting Cave... the playthrough took the wrong half)
 HMS = ["HM_SURF", "HM_STRENGTH", "HM_CUT", "HM_ROCK_SMASH", "HM_WATERFALL", "HM_ROCK_CLIMB", "HM_DIVE", "HM_WHIRLPOOL",
        "HM_DEFOG", "HM_FLASH", "BICYCLE"]
 hms.usable = lambda st, item: st.inventory.get(item, 0) > 0   # (badges: a kit counts as usable here)
@@ -25,7 +25,7 @@ base_flags, base_inv = dict(story.story_flags), dict(story.inventory)
 saved = {k: getattr(g, k, None) for k in ("arrive_edge", "arrive_floor", "walk_town_pos", "walk_town_room")}
 
 
-def groups(area, kit, open_bars=True):
+def groups(area, kit, open_bars=True, each=True):
     """open_bars: every story bar on the place's floors taken away (its gates, doors and people that stand aside later), so
     what stays in parts is split by its own walls (11-29: Twist Mountain's floors, split the same with every HM and none).
     (12-03: the default - a bar shut on a new game is a way the story opens later, and read as a wall it made a part never
@@ -53,6 +53,8 @@ def groups(area, kit, open_bars=True):
                 outs[(i, x, y)] = t
     got, seen, frm = [], set(), {}
     for node in sorted(outs):   # (from each way in, the ways out you can walk to: one way over ledges - 11-29, past Twist
+        if not each and node in seen:   # (each=False: once a part - big_entry)
+            continue
         reach = st._step_route(node, frozenset(), None, reach=True, loose=True)   #  Mountain going back south looped in
         frm[node] = sorted(n for n in outs if n in reach and n != node)            #  a pocket a ledge drops you into)
         if node in seen:
@@ -133,6 +135,61 @@ def entry_for(area):
 
 
 entry_for.read = 0
+
+
+def big_entry(area):
+    """Paldea (12-12): whole-area maps of up to 600,000 tiles whose edges are hundreds of ways out each. Only its ride's two
+    skills change a place (swim, climb: hms.RIDE_FLAGS), a reach is worked out once per part, not per tile, and the table
+    keeps the parts alone (no "from": hardly a ledge there, and a list per edge tile would be 100 MB)."""
+    rides, sets = ["HM_ROCK_CLIMB", "HM_SURF"], {}
+    town = prog[area].get("area_type") == "town"
+    for n in range(3):
+        for kit in itertools.combinations(rides, n):
+            try:
+                outs, grp = town_groups(area, kit) if town else groups(area, kit, each=False)
+            except Exception as e:
+                print(f"   skip {area}: {type(e).__name__}: {e}")
+                return None
+            if len(grp) > 1:
+                sets[",".join(kit)] = [sorted([*m, outs[m]] for m in gr) for gr in sorted(grp, key=lambda s: sorted(s))]
+    entry_for.read += 1
+    return {"hms": rides, "sets": sets} if sets else None
+
+
+def town_groups(area, kit):
+    """groups() for a town (12-12: Kitakami Hall's east side, a pocket Fellhorn Gorge's road lands in that only leads back
+    out): its ways out by the ground you can walk between them on the town's own map, as the town's walker tells it."""
+    from src.states.overworld import CityState
+    story.story_flags.clear(); story.story_flags.update(base_flags)
+    story.inventory.clear(); story.inventory.update(base_inv)
+    for h in kit:
+        story.inventory[h] = 1
+    for k, v in saved.items():
+        setattr(g, k, v)
+    story.current_area_key, story.last_area_key = area, None
+    st = CityState(g)
+    outs = {(0, *t): a for t, a in st.exits.items() if isinstance(a, str) and a in prog and a != area}
+    got, seen = [], set()
+    for node in sorted(outs):
+        if node in seen:
+            continue
+        reach, todo = {node[1:]}, [node[1:]]
+        while todo:
+            x, y = todo.pop()
+            for t in ((x, y + 1), (x, y - 1), (x + 1, y), (x - 1, y)):
+                if t not in reach and st._open(t):
+                    reach.add(t)
+                    if t not in st.exits:
+                        todo.append(t)
+        grp = frozenset(n for n in outs if n[1:] in reach)
+        seen |= grp
+        for other in [o for o in got if o & grp]:   # (an edge tile behind another: the same ground)
+            got.remove(other)
+            grp |= other
+        got.append(grp)
+    return outs, frozenset(got)
+
+
 # (12-01: Unova's seasons turn by the month - past Twist Mountain's winter map has its own walls, and December put the
 #  marker on the plain map's parts. A place with season maps ("season:<S>" story_maps) is read once on its plain map and
 #  once per season map; a season whose parts differ goes in the entry's "seasons", read by guide.place_groups.)
@@ -162,7 +219,7 @@ for area in areas:
     own = _season_whens(area)
     if not own:
         _seasons._today = _real_today
-        e = entry_for(area)
+        e = big_entry(area) if str(story.area_region(area)).upper() == "PALDEA" else entry_for(area)
     else:
         _on(next(x for x in _seasons.SEASONS if x not in own))   # (the plain map: a season with no map of its own)
         e = entry_for(area)
