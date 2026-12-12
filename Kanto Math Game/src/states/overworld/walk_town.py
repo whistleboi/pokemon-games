@@ -273,6 +273,21 @@ class WalkTownState(TownWalkUps, CityState):
             img = self.__dict__["_map_img"] = self.__dict__.pop("_map_img_make")()
         return img
 
+    def _map_part(self, need):
+        """(picture, its top-left tile) covering need (a Rect of map px) on a map past BIG_MAP drawn flat: a window of the
+        map's picture round it with 12 tiles to spare, drawn again when need leaves it (G6 12-11, as DungeonState._floor_part)."""
+        pad = 12
+        tx0, ty0 = max(0, need.left // TILE), max(0, need.top // TILE)
+        tx1, ty1 = min(self.w, need.right // TILE + 1), min(self.h, need.bottom // TILE + 1)
+        ch = self.__dict__.get("_map_chunk")
+        if ch and ch[1][0] <= tx0 and ch[1][1] <= ty0 and tx1 <= ch[1][2] and ty1 <= ch[1][3]:
+            return ch[0], ch[1][:2]
+        x0, y0 = max(0, tx0 - pad), max(0, ty0 - pad)
+        x1, y1 = min(self.w, max(tx1, tx0 + 1) + pad), min(self.h, max(ty1, ty0 + 1) + pad)
+        img = self.__dict__["_map_win"](x0, y0, x1 - x0, y1 - y0)
+        self.__dict__["_map_chunk"] = (img, (x0, y0, x1, y1))
+        return img, (x0, y0)
+
     @map_img.setter
     def map_img(self, img):
         self.__dict__["_map_img"] = img
@@ -386,9 +401,19 @@ class WalkTownState(TownWalkUps, CityState):
             else:
                 cache[_ck] = cache.pop(_ck)   # (now the newest)
             return cache[_ck]
+        self.__dict__.pop("_map_win", None)
+        self.__dict__["_map_chunk"] = None
         if max(self.w, self.h) > self.BIG_MAP and _ck not in cache:   # (12-07, Paldea's whole-area maps: 512 tiles a side is a
             self.map_img = None                                        #  flat picture of gigabytes; drawn only if the flat
             self.__dict__["_map_img_make"] = _make                     #  view ever needs it - in live 3D it never does)
+            _r0 = m.get("roofs") or {}
+            def _win(x0, y0, w, h, _g=grid, _b=kinds, _r0=_r0, _t=m.get("theme")):   # (G6 12-11: the flat view draws such a map a window at a
+                r = dict(_r0)                                                         #  time, as dungeon.py's routes do - its whole picture, gigabytes,
+                if isinstance(r.get("_picture"), dict):                               #  crashed pygame on entering Casseroya with no live 3D: a phone)
+                    pc = dict(r["_picture"]); a0 = pc.get("at") or [0, 0]
+                    pc["at"] = [a0[0] + x0, a0[1] + y0]; r["_picture"] = pc
+                return art.surface([row[x0:x0 + w] for row in _g[y0:y0 + h]], _b, TILE, r or None, _t)
+            self.__dict__["_map_win"] = _win
         else:
             self.map_img = _make()
         self.overheads = [(o, *art.overhead(o, TILE)) for o in m.get("overheads", [])]
@@ -2612,10 +2637,15 @@ class WalkTownState(TownWalkUps, CityState):
         def lp(fx, fy):   # (how many px the ground there is raised on screen: B2W2's terraces and stairs)
             return round(c3.lift(fx, fy) * TILE) if c3 else 0
 
+        _base, _base_at = None, (0, 0)
         if c3:
             c3.draw_ground(screen, ox, oy)
+        elif self.__dict__.get("_map_win") is not None and getattr(self, "room", None) is None:   # (a big map drawn flat: a window of it, G6 12-11)
+            _base, _base_at = self._map_part(pygame.Rect(view.x - ox, view.y - oy, view.w, view.h))
+            screen.blit(_base, (ox + _base_at[0] * TILE, oy + _base_at[1] * TILE))
         else:
-            screen.blit(self.map_img, (ox, oy))
+            _base = self.map_img
+            screen.blit(_base, (ox, oy))
 
         def at(t):
             return pygame.Rect(ox + t[0] * TILE, oy + t[1] * TILE - lp(t[0], t[1]), TILE, TILE)
@@ -2767,7 +2797,7 @@ class WalkTownState(TownWalkUps, CityState):
             #  underpass beneath its main street too, 11-20)
             from src.dungeon import art as _ab
             _under = [rc for rc, fr_, to_ in _mine_rects if _ab.under_bridge(self.bridge, fr_, to_, self.deck)]
-            _ab.bridge_over(screen, self.bridge, _under, (ox, oy), TILE, self.map_img)
+            _ab.bridge_over(screen, self.bridge, _under, (ox, oy), TILE, _base if _base is not None else self.map_img, _base_at)
         for _o, img, (bx, by) in getattr(self, "overheads", []):  # (solid, over you: you walk under it, out of view)
             screen.blit(img, (ox + bx, oy + by))
         from src.dungeon import art as _art
@@ -3262,6 +3292,14 @@ class WalkTownState(TownWalkUps, CityState):
     def _guide_spot(self):
         """(tile, label) for the Journal's tracked mission: a door or person here that does what it needs,
         else the nearest way out toward its next stop. None when there's nowhere to point."""
+        hit = self._guide_spot_now()
+        hits = self.__dict__.setdefault("_guide_hits", {})   # (G6 12-11: the last few answers by key - on a big map the on-path key
+        hits[getattr(self, "_guide_key", None)] = hit         #  and the off-path one took turns, and each turn threw the other's away:
+        while len(hits) > 4:                                  #  a 1.5 s search on Casseroya every time you stepped back off the path)
+            hits.pop(next(iter(hits)))
+        return hit
+
+    def _guide_spot_now(self):
         from src.world import guide
         key = (self.player, getattr(self, "room", None), pygame.time.get_ticks() // 1000)
         _on_path = (getattr(self, "_guide_memo", None) or (None, {}))[1].get((None, tuple(self.player))) is not None
@@ -3269,8 +3307,18 @@ class WalkTownState(TownWalkUps, CityState):
             # (12-07, Paldea's whole-area maps: the way is searched over 100,000 tiles - a third of a second - so not every
             #  step and second there: every 6 tiles or 5 s; the marker's target barely moves in between. On the last path
             #  found (_guide_walk's memo, F4) every step is free, so the marker keeps up step by step there)
-            key = ((self.player[0] // 6, self.player[1] // 6), None, pygame.time.get_ticks() // 5000)
+            _span = 16 if max(self.w, self.h) > 600 else 6   # (G6 12-11, the stopgap: past 600 tiles a side one search is up to 2 s -
+            _secs = 20000 if _span == 16 else 5000            #  Casseroya - so every 16 tiles or 20 s there; the Journal lane's distance field is the fix)
+            _fl = getattr(getattr(self.game, "story_manager", None), "story_flags", None) or {}
+            _fh = hash(frozenset((k, repr(v)) for k, v in _fl.items() if not str(k).startswith("_")))   # (a story flag changed: searched again at once, as the F4
+            #  memo's key; "_" flags are step counters and chatter - _shadow_steps goes up every step and searched again each one)
+            key = ((self.player[0] // _span, self.player[1] // _span), None, pygame.time.get_ticks() // _secs, _fh,
+                   getattr(getattr(self.game, "story_manager", None), "tracked_mission", None))   # (another mission picked: searched at once)
         if getattr(self, "_guide_key", None) == key:
+            return self._guide_hit
+        _hits = self.__dict__.get("_guide_hits") or {}
+        if key in _hits:
+            self._guide_key, self._guide_hit = key, _hits[key]
             return self._guide_hit
         self._guide_key, self._guide_hit = key, None
         mission = guide.tracked_mission(self.game)
@@ -3642,7 +3690,7 @@ class WalkTownState(TownWalkUps, CityState):
         #  is the same - the goal, and the first door / pad still ahead - so no new search. Off it, or anything changed: search.)
         _big = max(getattr(self, "w", 0), getattr(self, "h", 0)) > self.BIG_MAP and not here and not tog and frm is None
         _flags = getattr(getattr(self.game, "story_manager", None), "story_flags", None) or {}
-        _mkey = (getattr(self, "area_key", None), frozenset(goals), hash(tuple(sorted((k, repr(v)) for k, v in _flags.items())))) if _big else None   # (every flag and value: a counter going 1 -> 2, or one set while another clears, searches again)
+        _mkey = (getattr(self, "area_key", None), frozenset(goals), hash(tuple(sorted((k, repr(v)) for k, v in _flags.items() if not str(k).startswith("_"))))) if _big else None   # (G6 12-11: not the "_" step counters)   # (every flag and value: a counter going 1 -> 2, or one set while another clears, searches again)
         _memo = getattr(self, "_guide_memo", None) if _big else None
         if _memo and _memo[0] == _mkey:
             _i = _memo[1].get((here, tuple(self.player)))
