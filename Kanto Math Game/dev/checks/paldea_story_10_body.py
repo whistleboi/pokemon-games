@@ -43,6 +43,10 @@ def walk_from(st, start):
             if n not in seen and st._open(n, ppl):
                 seen.add(n)
                 q.append(n)
+        far = getattr(st, "links", {}).get(t)   # (12-11: a link pad walks you to its far pad - Alfornada Cavern's low passage)
+        if far and tuple(far) not in seen and t not in getattr(st, "room_links", {}):
+            seen.add(tuple(far))
+            q.append(tuple(far))
     return seen
 
 

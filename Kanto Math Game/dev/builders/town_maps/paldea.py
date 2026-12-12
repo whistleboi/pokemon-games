@@ -628,6 +628,12 @@ def _shut_holes(key, m):
 
 
 _shut_holes("ALFORNADA_CAVERN", AV)
+# (12-11, F5 plan 2 LOOK_PASS G3-2: South Six's low mouth (17,154) leads into a passage at 163-187 m that climbs east
+#  UNDER the cavern's 228-290 m upper floor and comes out at the foot of the wall onto its 207 m floor, x=104 y 159-165
+#  (traced on Scarlet's own cave floors, paldea2_look_pass/g3_fixes). One walk layer can't hold both, so the passage
+#  is a pair of walk_town "links" (a step onto one end and you come out at the other); it used to join only across the
+#  Terarium's sea planes, now left out.)
+AV.setdefault("links", {}).update({"38,160": [0, 104, 162], "104,162": [0, 38, 160]})   # (floor 0: a pad on this map, not a room link)
 _shut_holes("NORTH_ONE", N1)   # (Batch 8: one water tile at a lake edge with no floor in the scene - drew it flat)
 
 # (12-08 looks, Jordan's round 2: a cave map's 3D scene keeps only what is under the ground, so past its walls - where
@@ -636,6 +642,33 @@ _shut_holes("NORTH_ONE", N1)   # (Batch 8: one water tile at a lake edge with no
 CAVE_FOG = {"color": [22, 20, 26], "near": 22, "far": 48}
 for _cm in (DZ, AV):
     _cm["fog3d"] = dict(CAVE_FOG)
+
+
+def _fog_tiles(key, m):
+    """12-11 (F5 plan 2, LOOK_PASS G3-5): a cave map that also holds outdoor ground (Dalizapa: its passage, and the snowy
+    slopes at each end down to Medali and Zapapico, 22,361 tiles no other map has) - the cave's fog only over its
+    tunnel's tiles (walk_town._fog_here); out on the slopes and at the town seams, the outdoors' own sky."""
+    t = GEO[key].get("tunnel")
+    if not t:
+        return
+    runs = []
+    for y, r in enumerate(t):
+        x = 0
+        while x < len(r):
+            if r[x] == "1":
+                x1 = x
+                while x1 + 1 < len(r) and r[x1 + 1] == "1":
+                    x1 += 1
+                runs.append([y, x, x1])
+                x = x1 + 1
+            else:
+                x += 1
+    if any(c in OPEN and t[y][x] != "1" for y, row in enumerate(m["art"]) for x, c in enumerate(row)):
+        m["fog_tiles"] = runs
+
+
+for _ck, _cm in (("DALIZAPA", DZ), ("ALFORNADA_CAVERN", AV)):
+    _fog_tiles(_ck, _cm)
 
 NEW_MAPS = ("AREA_TWO", "AREA_THREE", "AREA_ONE_EAST", "ARTAZON", "SEGIN_BASE", "AREA_FOUR", "AREA_FIVE", "WEST_ONE_NORTH",
             "WEST_ONE_SOUTH", "LEVINCIA", "ZAPAPICO", "SCHEDAR_BASE", "EAST_ONE", "EAST_TWO", "EAST_THREE",
@@ -3105,6 +3138,46 @@ for _cv in [c for c in K_CAVES if not K_MOUTHS.get(c)]:   # (12-09: a cave no mo
     if _best:
         _mouth(_best[1], K1[_best[1]], _best[2], _cv, K1[_cv], _best[3])
         K_MOUTHS[_cv] = [(_best[1], _best[2], _best[3])]
+def _pocket_mouths(cv, m, got, most=4):
+    """12-11 (F5 plan 2, LOOK_PASS G3-1): a cave pocket with no way out, cut off only because the floor it ran on into
+    went to an outdoor map (Oni's Maw: its open-air crater is Oni Mountain's, 1,522 tiles; 1,105 of the Maw's floor in
+    pockets around it was shut) - joined to that outdoor ground where the two meet, as in Scarlet, where the crater and
+    the Maw's floor are one: up to `most` mouths a pocket (cave tile and outdoor tile at most 2 cells apart and 1 m of
+    height), the best in each 20 m patch, 6 tiles apart. No wall is opened: only floor the game walks on."""
+    h = _walk_h(cv)
+    gs = set(got)
+    best = {}
+    for k in [k for k in K1 if k not in K_CAVES]:
+        A, oh = K1[k], None
+        bx, bz = _cell(k, 0, 0)
+        for x, y in got:
+            if m["art"][y][x] not in OPEN:
+                continue
+            cx, cz = _cell(cv, x, y)
+            for dx in range(-2, 3):
+                for dz in range(-2, 3):
+                    ox, oy = cx + dx - bx, bz - (cz + dz)
+                    if not (0 <= oy < len(A["art"]) and 0 <= ox < len(A["art"][0])) or A["art"][oy][ox] not in OPEN:
+                        continue
+                    oh = _walk_h(k) if oh is None else oh
+                    dh = abs(float(oh[oy, ox]) - float(h[y, x]))
+                    if dh <= 1.0:
+                        pk = (k, (cx + dx) // 10, (cz + dz) // 10)
+                        sc = abs(dx) + abs(dz) + dh
+                        if pk not in best or sc < best[pk][0]:
+                            best[pk] = (sc, k, (ox, oy), (x, y))
+    used = []
+    for sc, k, at_o, at_c in sorted(best.values()):
+        if len(used) >= most or any(abs(at_c[0] - u[0]) + abs(at_c[1] - u[1]) < 6 for u in used):
+            continue
+        if K1[k]["art"][at_o[1]][at_o[0]] not in OPEN or m["art"][at_c[1]][at_c[0]] not in OPEN or at_c not in gs:
+            continue
+        _mouth(k, K1[k], at_o, cv, m, at_c)
+        used.append(at_c)
+        K_MOUTHS.setdefault(cv, []).append((k, at_o, at_c))
+    return used
+
+
 for _k in K_CAVES:   # (a cave's floor no mouth reaches - Oni's Maw's pockets cut off by the maw it gave the mountain - and
     _m = K1[_k]      #  any scrap under 10 tiles, its mouth with it: shut, so its balls stand on floor you can walk to)
     _art = _m["art"]
@@ -3124,6 +3197,8 @@ for _k in K_CAVES:   # (a cave's floor no mouth reaches - Oni's Maw's pockets cu
                         _piece[_n] = 1
                         _got.append(_n)
                         _todo.append(_n)
+            if len(_got) >= 10 and not any(_art[_y][_x] in _m["exits"] for _x, _y in _got):
+                _pocket_mouths(_k, _m, _got)   # (12-11 LOOK_PASS G3-1: Oni's Maw's pockets beside the crater)
             if len(_got) < 10 or not any(_art[_y][_x] in _m["exits"] for _x, _y in _got):
                 for _x, _y in _got:
                     _art[_y][_x] = "c"
