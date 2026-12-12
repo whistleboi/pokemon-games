@@ -3612,6 +3612,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
 # [REF-0025: Wild Battle Core]
 class WildBattleState(TrainerBattleState):
     def __init__(self, game, pokemon, area_name, background_image=None, is_boss_battle=False):
+        from src.pokemon import variants   # (met in the wild: its born form - a female Oinkologne, a Droopy Tatsugiri... F6 12-12)
+        pokemon = variants.for_new(game, pokemon, area_name)
         super().__init__(
             game,
             pokemon,
@@ -4003,6 +4005,9 @@ class WildBattleState(TrainerBattleState):
                                 self.game.story_manager.story_flags["caught_snorlax"] = True
 
                         forms.revert_form(self.opponent_pokemon)  # a Primal boss is caught in its normal form
+                        _mult = self.opponent_pokemon.__dict__.pop("_hp_mult", None)   # (a boss's extra HP - the Bloodmoon Beast's 5x,
+                        if _mult:                                                       #  F6 12-12 - isn't kept: the same share of its own)
+                            self.opponent_pokemon.current_hp = max(1, self.opponent_pokemon.current_hp // _mult)
                         caught = self.opponent_pokemon
                         if getattr(caught, "raid_stage", None):
                             caught = self._raid_catch_to_party_pokemon(caught)
