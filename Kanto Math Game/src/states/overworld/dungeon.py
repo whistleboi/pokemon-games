@@ -6675,6 +6675,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         _cs = guide.current_step(self.game, mission) if mission else None
         if not (_pgoal and _pgoal[0] == _goal and _cs and _cs.get("area") == _goal and list(_pgoal[1][1:]) == list(_cs.get("at") or [])):
             _pgoal = None
+        if _pgoal is None and _cs and _cs.get("area") == _goal and _goal != self.area_key and not _cs.get("room"):   # (not been in yet:
+            _gt = guide.step_ways(self.game, _goal, _cs)   # the way-point's part from the table - Route 131's Wallace, 12-11)
+            if _gt:
+                _pgoal = (_goal, (_cs.get("floor", 0), *_cs["at"]), _gt)
         if _goal and _goal != self.area_key and (guide.place_from(self.game, self.area_key) is not None or guide.place_from(self.game, hop) is not None):
             _trips = {}                        #  past Twist Mountain going back south: its upper floor from the north
             for t_, ts_ in outs.items():         #  part only drops into a pocket. Every way out you can get to, part by
@@ -6685,7 +6689,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                     elif t_ == _goal:                #  every floor's ways - Route 213's gate room, floor 6, is its
                         v = 0                        #  only way on to Pastoria: Sinnoh 11-29)
                     elif guide.place_groups(self.game, t_):
-                        v = guide.part_trip(self.game, self.area_key, (tl[1], tl[2]) if tl[0] == 0 else None, t_, _goal)
+                        v = guide.part_trip(self.game, self.area_key, (tl[1], tl[2]) if tl[0] == 0 else None, t_, _goal,
+                                            goal_tiles=_pgoal[2] if _pgoal else None)   # (through to the goal's own part, 12-11)
                     else:
                         p_ = guide.path_to(self.game, t_, _goal, came=self.area_key)
                         v = len(p_) - 1 if p_ else None
