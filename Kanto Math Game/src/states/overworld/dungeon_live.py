@@ -316,6 +316,7 @@ class RouteLive:
             self.facing = _keep
         lead = self.follower()
         surfing = self._on_surf() or (self.anim > 0 and self._on_surf(self.anim_from))
+        _water = surfing
         from src.world import rides as _rides
         if surfing and _rides.active(self) in _rides.WATER:   # (12-02: your own ride Pokemon: you on it is your picture)
             surfing = False
@@ -340,6 +341,17 @@ class RouteLive:
             _li = self._icon(lead, TILE, flip=(self.run.player[0] > bx), facing=way)
             from src.states.overworld.dungeon import follower_height
             put(_li, _fx, _fy, tall=follower_height(lead, _li, LIVE_SPRITE))   # (by its real height beside you, 12-06)
+        # whoever walks with you (Lance and Dragonite, Platinum's five, Hugh...): behind your Pokemon, as on the flat map (12-12)
+        for _who, (ax, ay), (bx, by), _ahead in (self._companion_spots() if me is not None and not self._backdrop and not _water else ()):
+            way = (_ahead[0] - bx, _ahead[1] - by)
+            way = (max(-1, min(1, way[0])), 0) if way[0] else (0, max(-1, min(1, way[1])) or 1)
+            _ci = self._companion_img(_who, _third.facing(way, getattr(self, "_dl_yaw", None)) or way)
+            _tall = None
+            if _who == "Dragonite":   # (by its real height, as your lead)
+                import types
+                from src.states.overworld.dungeon import follower_height
+                _tall = follower_height(types.SimpleNamespace(id=149), _ci, LIVE_SPRITE)
+            put(_ci, ax + (bx - ax) * k, ay + (by - ay) * k, tall=_tall)
         put(me, mfx, mfy, hop)
         screen.fill((0, 0, 0), view)
         sc.props = [(_boss_prop, (_boss[0] + 0.5, h(*_boss), sc.wz(*_boss) + 0.5), False)] if _boss_prop is not None else []
