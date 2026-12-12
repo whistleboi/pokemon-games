@@ -47,8 +47,7 @@ SEATS = {   # (fx across its outline where you sit; sink: how far into its back 
     "koraidon": ((0.5, 0), (0.56, 0.06), (0.44, 0.06), (0.5, 0.08)),
     "miraidon": ((0.5, 0), (0.56, 0.06), (0.44, 0.06), (0.5, 0.08)),
 }
-SEATS["koraidon_water"], SEATS["miraidon_water"] = SEATS["koraidon"], SEATS["miraidon"]   # (the same Pokemon, swimming: 12-12)
-WATER = {"lapras", "sharpedo", "basculegion", "koraidon_water", "miraidon_water"}
+WATER = {"lapras", "sharpedo", "basculegion", "koraidon_water", "miraidon_water"}   # ("<ride>_water": the same sheet and seat, swimming; 12-12)
 ROWS = {(0, 1): 0, (-1, 0): 1, (1, 0): 2, (0, -1): 3}
 _cache = {}
 
@@ -171,7 +170,7 @@ def compose(game, name, facing, col, rider_cell):
     mb = mount.get_bounding_rect()
     rb = rider_cell.get_bounding_rect()
     me = rider_cell.subsurface((rb.x, rb.y, rb.w, max(1, int(rb.h * CUT))))
-    fx, fy = SEATS.get(name, SEATS["tauros"])[row]
+    fx, fy = SEATS.get(name.replace("_water", ""), SEATS["tauros"])[row]
     sx = mb.x + int(mb.w * fx)
     top = _back(mount, sx, mb)   # (the top of its back there - a tail or a horn standing up doesn't count)
     if row == 0:   # (facing you, behind its head: your head and shoulders over it)
