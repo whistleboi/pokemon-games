@@ -3778,12 +3778,39 @@ class WalkTownState(TownWalkUps, CityState):
         _lif = {}
         lifts = lambda room: _lif[room] if room in _lif else _lif.setdefault(room, self._guide_lifts(room))
         start = frm or (here, tuple(self.player))   # (frm: walked on from a switch just pressed - the coaster's cars go one way)
+        _sp = {}
+
+        def special(room):
+            """The tiles of a room the search must look at closely: its ways out, doors, pads, ride and lift tiles and cocoons.
+            Every other tile is plain ground, a ledge or a counter (G6 12-12, Paldea: Area Two's 114,000 tiles each looked
+            up every ride, lift and cocoon and asked where it leads - 0.8 s a search; the same answer, a fraction of it)."""
+            if room not in _sp:
+                part = P(room)
+                _sp[room] = (set(part["exits"]) | set(part["doors"]) | set(part["pads"]) | set(rides(room)) | set(lifts(room))
+                             | {k[0] for k in cocoons(room)})
+            return _sp[room]
+        W_, H_ = self.w, self.h
+        _ph = P(here)["grid"]
+        _pk = (id(rows), id(_ph), surf, cut, fall, climb, frozenset(special(here)))
+        _pm = self.__dict__.get("_guide_plain")
+        if not _pm or _pm[0] != _pk:   # (this room's plain ground: walkable now by your HMs, not a way out, door, pad, ride, lift, cocoon,
+            _ok = "." + ("o" if surf else "") + ("2" if cut else "") + ("$" if fall else "") + ("/" if climb else "")   # ledge, counter
+            _spc, _pl = special(here), bytearray(W_ * H_)   # or spin tile - kept while those stand; who stands where is looked at each step)
+            for _y in range(H_):
+                _r, _g = rows[_y], (_ph[_y] if _y < len(_ph) else "")
+                for _x in range(W_):
+                    _gc = _g[_x] if _x < len(_g) else ""
+                    if _r[_x] in _ok and (_x, _y) not in _spc and _gc != "m" and _gc not in "3456" and _LEDGES.get(_gc) is None:
+                        _pl[_y * W_ + _x] = 1
+            _pm = self._guide_plain = (_pk, _pl)
+        plain = _pm[1]
         prev, q = {start: None}, deque([start])
         found = None
         while q and found is None:
             cur = q.popleft()
             room, (x, y) = cur
             part = P(room)
+            spec = special(room)
             grid = part["grid"]
             for dx, dy in DIRS:
                 n = (x + dx, y + dy)
@@ -3792,6 +3819,11 @@ class WalkTownState(TownWalkUps, CityState):
                     if found not in prev:   # (the goal already reached, the start itself included: a second link would loop - Unova 11-23)
                         prev[found] = (cur, None)
                     break
+                if room == here and 0 <= n[0] < W_ and 0 <= n[1] < H_ and plain[n[1] * W_ + n[0]]:   # (plain ground: a step, as the
+                    if n not in busy and (room, n) not in prev:                                       #  long way below takes it)
+                        prev[(room, n)] = (cur, None)
+                        q.append((room, n))
+                    continue
                 if 0 <= n[1] < len(grid) and 0 <= n[0] < len(grid[0]) and grid[n[1]][n[0]] == "m":   # (someone behind a counter: talked to across it)
                     over = next(((room, (n[0] + k * dx, n[1] + k * dy)) for k in (1, 2) if (room, (n[0] + k * dx, n[1] + k * dy)) in goals), None)
                     if over:
@@ -3799,36 +3831,37 @@ class WalkTownState(TownWalkUps, CityState):
                         if found not in prev:
                             prev[found] = (cur, None)
                         break
-                coc = cocoons(room).get((n, (dx, dy)))   # (into a cocoon that way: its thread carries you on, Castelia Gym)
-                if coc is not None:
-                    if coc not in prev:
-                        prev[coc] = (cur, (n, "cocoon"))
-                        q.append(coc)
-                    continue
-                _rd = rides(room).get(n)   # (onto a ride's tile: it carries you to its landing, as its switch stands - Nimbasa's coaster)
-                if _rd:
-                    _land = next((l for c, l in _rd if self._ride_ok(c, tog)), None)
-                    if _land is not None:
-                        dest = _land
-                        if dest not in prev:
-                            prev[dest] = (cur, (n, "car"))
+                if n in spec:   # (G6 12-12: a cocoon, ride, lift, door, mat or pad tile - plain ground skips these looks)
+                    coc = cocoons(room).get((n, (dx, dy)))   # (into a cocoon that way: its thread carries you on, Castelia Gym)
+                    if coc is not None:
+                        if coc not in prev:
+                            prev[coc] = (cur, (n, "cocoon"))
+                            q.append(coc)
+                        continue
+                    _rd = rides(room).get(n)   # (onto a ride's tile: it carries you to its landing, as its switch stands - Nimbasa's coaster)
+                    if _rd:
+                        _land = next((l for c, l in _rd if self._ride_ok(c, tog)), None)
+                        if _land is not None:
+                            dest = _land
+                            if dest not in prev:
+                                prev[dest] = (cur, (n, "car"))
+                                q.append(dest)
+                            continue
+                    _lf = lifts(room).get(n)   # (a lift panel: read it and pick a floor - Driftveil Gym's mine lift, 11-24)
+                    if _lf is not None:
+                        for f in _lf:
+                            dest = (f[1], (int(f[2]), int(f[3])))
+                            if dest not in prev:
+                                prev[dest] = (cur, (n, "lift", f))
+                                q.append(dest)
+                        continue
+                    on = beyond(room, n)
+                    if on is not None:
+                        dest, kind = on
+                        if dest[1] is not None and dest not in prev:
+                            prev[dest] = (cur, (n, kind))
                             q.append(dest)
                         continue
-                _lf = lifts(room).get(n)   # (a lift panel: read it and pick a floor - Driftveil Gym's mine lift, 11-24)
-                if _lf is not None:
-                    for f in _lf:
-                        dest = (f[1], (int(f[2]), int(f[3])))
-                        if dest not in prev:
-                            prev[dest] = (cur, (n, "lift", f))
-                            q.append(dest)
-                    continue
-                on = beyond(room, n)
-                if on is not None:
-                    dest, kind = on
-                    if dest[1] is not None and dest not in prev:
-                        prev[dest] = (cur, (n, kind))
-                        q.append(dest)
-                    continue
                 if 0 <= n[1] < len(grid) and 0 <= n[0] < len(grid[0]) and _LEDGES.get(grid[n[1]][n[0]]) == (dx, dy):
                     over = (n[0] + dx, n[1] + dy)   # (a ledge from its high side: hop over it, as the walker does - Lavaridge Gym, 11-24)
                     if free(room, over) and over not in part["doors"] and (room, over) not in prev:
