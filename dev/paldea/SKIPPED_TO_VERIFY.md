@@ -702,8 +702,15 @@ Still to verify:
 
 ## Final pass, plan 2 group 5: the look list (paldea-2, 12-11)
 - Cascarrafa's waterfalls are particle effects in Scarlet and don't draw: dry walls and channels.
-- Shop names and towns against Bulbapedia: "Gastronome En Famille" should be "Gastronomie en Famille"; Mesagoza lacks Artisan Bakery, Barato's, Every Wich Way, Sure Cans and has 5 Seabreeze Café doors; Artazon lacks Every Wich Way; Cortondo and Porto Marinada have no shop rooms. Not fixed: waits for Paldea's word.
+- Shop names and towns against Bulbapedia (fixed in the G5 fixes, see below): Mesagoza's shops were all there, spread over its three maps (9 Seabreeze Cafes, as Bulbapedia says); the first check read only the plaza map.
 - Area Zero's landing: the Depths and West Three signs overlap.
 - The lift room shows West Three's name, and its lift up is signed "Stairs".
 - Kitakami Wilds: bare orange ground, no forest seen; its 20,861 shut no-ground tiles not seen from walked tiles.
 - The shrine doors show no door model, and the shrine rooms are flat 2D rooms.
+
+## Final pass, plan 2 group 5 fixes (paldea-2, 12-11)
+- Cascarrafa's falls: a STAND-IN, not Scarlet's particles. 21 see-through water sheets, their picture sliding down (live3d's new per-part "f" flow), one per area10_waterfall emitter with 1.5 m or more of drop under it (41 emitters; the rest are splash spots at a pool). Built by kanto_handoff/paldea_rom_tools/cascarrafa_falls.py, which paldea_import runs on every CASCARRAFA export. To verify: how they look beside the game's falls, sheet widths, and the two 4.5 m falls (02_00, 02_01).
+- Shops: "Gastronomie en Famille" spelled as in the game. Artazon's sandwich shop is the file's own Every Wich Way room (named so now). Mesagoza East's three street doors (Barato's, Go-For-Broke, Every Wich Way) wait for F13's growing of the East map; their street is still uncut. Porto Marinada has no shop doors in the file, only the outdoor market, so it has none. To verify: these three left to F13.
+- Area Zero's landing: one sign per way out, never on top of another; a way out spread over a wide area (the Depths, the lower level) is signed at its nearest tile and only when it's within 30 tiles. The lift room is "Zero Gate" on the banner, and its way back up reads "Lift". To verify: the signs from other spots in Area Zero.
+- Trees: the scene and grid tools read only each terrain tile's first instance list (X0Z0) and missed the rest. That is why Kitakami (Wilds, Apple Hills, Wistful Fields, Paradise Barrens and others) had few trees. All 12 Kitakami maps were re-exported with them. Paldea's West One South, Alfornada (and its cavern), South Six, two seas (West 2, South 1 and 2) and the Terarium's Coastal Biome got their missing trees too, and their grids shut under the trunks (Kitakami 7,700+ tiles, Paldea 194, Coastal 294). To verify: walking routes through Kitakami's forests, and the shut sea tiles (trees on islets) on the surf routes.
+- Shrines: the 4 Treasures-of-Ruin shrine door models (objects_un_slshrine01) now draw. svscene skipped a template's own model when it had children. Scarlet has no shrine interior room: the sealed chamber is part of the outdoor shrine model. So the 2D cave rooms behind the doors stay as Jordan chose on 12-09. To verify: whether the rooms should be redone from the outdoor model's inside.

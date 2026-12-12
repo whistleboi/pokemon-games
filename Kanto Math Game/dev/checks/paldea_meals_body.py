@@ -94,7 +94,7 @@ else:
     t = g.current_state
     check(type(t).__name__ == "WalkTownState", f"in the shop ({type(t).__name__})")
     sp = next((k for k, o in (getattr(t, "people", None) or {}).items() for c in ([o] if isinstance(o, dict) else o)
-               if isinstance(c, dict) and c.get("text") == "Sandwich Shop"), None)
+               if isinstance(c, dict) and c.get("text") == "Every Wich Way"), None)
     check(sp is not None, "a clerk at the counter")
     if sp:
         said.clear(); t._talk(sp)
