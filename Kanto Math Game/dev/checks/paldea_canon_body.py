@@ -102,7 +102,7 @@ def _handoff():
 
 _T = os.path.join(_handoff(), "paldea_rom_tools")
 if not os.path.isdir(os.path.join(_T, "cache")):
-    print("   (no Pokemon Scarlet cache on this PC - skipped)")
+    check(False, "the Scarlet file's cache is missing (kanto_handoff/paldea_rom_tools/cache): the League's teams weren't compared")
 else:
     _sys.path[:0] = [_T, os.path.join(_handoff(), "hisui_rom_tools"), os.path.join(_handoff(), "galar_rom_tools")]
     import svcontent as _ct
