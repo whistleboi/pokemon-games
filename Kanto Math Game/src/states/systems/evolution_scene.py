@@ -125,6 +125,8 @@ class EvolutionState(GameState):
                         or next((k for k, v in fm.items() if v.get("form") == "shadow" and int(v.get("id", 0)) == int(evo_id)), None)
                     if fid:
                         evo_id, evo_form = int(fid), "normal"
+                from src.pokemon import variants
+                evo_id = variants.EVOLVES.get(int(getattr(self.pokemon, "id", 0) or 0), evo_id) if evo_form == "normal" else evo_id
                 raw_data = self.game.loader.fetch_specific(
                     evo_id, form=evo_form,
                     is_shiny=self.pokemon.is_shiny
@@ -139,6 +141,9 @@ class EvolutionState(GameState):
                              "shadow", "met_level", "caught_level", "caught_date", "caught_area", "size", "alpha", "mint", "evs"):   # (Orre: a Shadow Pokemon evolves still Shadow, its Heart Gauge kept - Jordan's rule, 11-20)
                     if hasattr(self.pokemon, attr):
                         setattr(self.evolved_pokemon_obj, attr, getattr(self.pokemon, attr))
+                if evo_form == "normal":   # (its born form: a female Lechonk's Oinkologne, a 1-in-100 Dudunsparce, a hatched Tatsugiri - F6)
+                    self.evolved_pokemon_obj = variants.for_new(self.game, self.evolved_pokemon_obj,
+                                                                self.game.story_manager.current_area_key)
 
         elif self.phase == "FLASH":
             if self.timer <= 0:

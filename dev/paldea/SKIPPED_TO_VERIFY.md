@@ -634,7 +634,7 @@ Signed off:
 - "Pokémon Center" in the plaza text is good UTF-8; the odd character came from the reader's codec.
 - Briar's "man in a coat at the front gate" is canon (IGN). He is Snacksworth, planned as F11b.
 Still to verify:
-- Cosmetic forms keep one look, because our game draws only one for each: Minior's colours, Alcremie, Deerling / Sawsbuck seasons (seasons.py turns the looks), East Sea Shellos / Gastrodon, Squawkabilly, female Meowstic / Indeedee / Oinkologne, Dudunsparce, Low Key Toxtricity, Florges's flowers.
+- Cosmetic forms keep one look, because our game draws only one for each: Minior's colours, Alcremie, Deerling / Sawsbuck seasons (seasons.py turns the looks), Squawkabilly, female Meowstic, Florges's flowers. (F6 12-12: East Sea Shellos / Gastrodon, female Indeedee / Oinkologne, Three-Segment Dudunsparce, Low Key Toxtricity, Family of Three Maushold and Tatsugiri's looks now have their own forms: see F6 below.)
 - Leftovers for F9/F11: the plaza's and Blueberry Academy's travel menus to the menu Terarium ("Return to Mesagoza"), Drayton's trial area list, the menu-only AREA_ZERO_UNDERDEPTHS, and the Pecharunt / Paradox battles running through "kalos_story" code (the name only).
 
 ## Final pass, batch 4: engine (paldea-2, 12-10; triage A19-A22)
@@ -731,8 +731,16 @@ Still to verify:
 ## F6, the form sprites (paldea-2, 12-12)
 - Bloodmoon Ursaluna is its own form, id 9001 (FORM_MAP in paldea_area_data). It has Scarlet's types, stats (PokeAPI), Mind's Eye and level-up moves up to Blood Moon at 70, and is male only. The Timeless Woods' Bloodmoon Beast is now 9001, and a catch is a Bloodmoon Ursaluna. Its walking sheet is the existing 901_bloodmoon.
   - Mind's Eye does Scrappy's work and blocks accuracy drops; it doesn't yet ignore the target's evasion.
-  - Not done yet (F6 bullet 2): the 5x HP and the guaranteed catch.
+  - The Timeless Woods' battle: five times its HP (the legend's "hp_mult", taken off on a catch: battle.py) and a sure catch (a boss battle with a victory flag already was one). paldea_story_27 checks both.
 - Terapagos's battle forms (items.TERAPAGOS_FORMS, mega/1024_*): Terastal as it comes out, Stellar when it terastallizes, its HP share kept each time and put back after the battle.
   - Tera Shell and Teraform Zero are names only, with no effect yet; F8's three phases cover them.
 - The sprites: Showdown's gen5 back, shiny and shiny back for all three, plus the Stellar front; Jordan's own fronts were kept. To verify: the artists' names, since the Smogon Sprite Project's Gen 9 sheet doesn't list these three yet (CREDITS credits the project).
 - To verify in the game: a caught Bloodmoon in the party, the Pokedex and boxes; the Underdepths battles' form lines.
+- Born forms (src/pokemon/variants.py, ids 9002-9010 in FORM_MAP, Showdown's four views each, CREDITS): chosen when a Pokemon is met in the wild (WildBattleState), evolves or hatches (EvolutionState), never on a save's load.
+  - By gender: Female Oinkologne (9002, its own stats and Abilities; Oinkologne is half female again - it was set to male only) and Female Indeedee (9003), in every region as in the games.
+  - By chance: Low Key Toxtricity (9004) 12 in 25, since our Pokemon have no natures; Three-Segment Dudunsparce (9005) and Maushold's Family of Three (9006) 1 in 100; Tatsugiri Curly / Droopy (9007) / Stretchy (9008) a third each. Scarlet makes Dudunsparce's and Maushold's on evolving; here a wild one can be too.
+  - By place: East Sea Shellos / Gastrodon (9009 / 9010) on Paldea's east maps ("_EAST_" in the area key: East Province Area One has Shellos). The West Sea form is the species' own; an East Shellos evolves East anywhere. Sinnoh's east side isn't given the form; that's a Sinnoh question.
+  - Story trainers keep the ids in their teams (no one's team names a form yet). The forms walk with the species' following sheet, except Female Indeedee's own (876_female).
+  - Not done: the Starmobile. Showdown has no Starmobile sprite (revavroom-segin etc. 404) and PokeAPI has no form, so Revavroom stands in. It needs art: a render of Scarlet's model or a Gemini stand-in from Jordan.
+  - To verify: where the East Sea form lives in Scarlet; whether Kitakami's or the Terarium's Shellos are East.
+  - Not ours (a Sprites-lane question): Gen 8-9 species (858-1025, and #9) have no shiny fronts. Our Gen 9 fronts are a different set from Showdown's (different poses: Koraidon, Gimmighoul), so Showdown's shinies would look like other Pokemon. Paldea species are also named as PokeAPI's default forms ("OINKOLOGNE-MALE", "TATSUGIRI-CURLY", "DUDUNSPARCE-TWO-SEGMENT"), as are Giratina-Altered and Meowstic-Male elsewhere. Evolution finds Pokemon by those names, so renaming them is its own change.
