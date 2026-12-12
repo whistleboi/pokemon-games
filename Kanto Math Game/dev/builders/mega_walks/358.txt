@@ -1,0 +1,108 @@
+// Mega Chimecho: the little chime inside its great gold ring, two sleeved arms on top, small chimes hanging at the sides
+# 101010
+y ffd55a
+Y ffe694
+o e6a44a
+b a47352
+p f6527b ffbd29
+P b4415a cd6a00
+Q 7b2941 9c4100
+w ffffff
+l c5e6ff cdffcd
+L 9cc5e6 94e694
+u 6a94b4 39834a
+U 414a6a 39834a
+g 4bbc69
+soft pPQ 7b2941 9c4100
+soft yYob 5c3d24
+soft wlLu 414a6a 2a5c36
+lift front 0,0,10,9 | 22,0,32,9
+lift side 2,0,12,8 | 16,0,26,8
+lift back 0,0,10,9 | 22,0,32,9
+[front]
+..#.##..........|
+.#p#ww#.........|
+.#pp#w##........|
+#P#pppPP#.......|
+.#pppppP#.......|
+.#ppppppP#....##|
+..#wwppwlP#..#Yy|
+...#wwwwlPP##oyy|
+....##wwlPP##ooo|
+......######yyyy|
+......##yyyooooo|
+.....#yyoo######|
+....#yoo##.#Llll|
+...#yoo#..#Lllll|
+.###yo#...#Plyll|
+#yy#yo#####Lplll|
+#Yyooo#yyo#uLLUU|
+#oo#yo#y#yo##uLL|
+.###yo#o##o#.#Ll|
+#Lu#yo##oo##.#Ll|
+#pu#yoo#ooooo#Ll|
+.#l##yo#L#L##uLL|
+.#l#.#oo#g#g.#pL|
+.#p#.#boo#.#.#pp|
+..#...#boo##.#Pp|
+.......##boo##PP|
+.........##boo##|
+...........####.|
+[side]
+...##..............##......
+..#pw#............#wp#.....
+.#ppwp#..........#pwpP#....
+.#ppppP#........#ppppP#....
+..#pppP#.......#pppppP#....
+..#wwppP#.....#pppwwl#.....
+...#wwlP##.##.#pwwll#......
+....##wlPP#Yy##PPl##.......
+......####oyy#####.........
+........#yyyyoo#...........
+.......#yyo##boo#..........
+......#yyo#..#boo#.........
+......#yo####.#bo#.........
+.....#yo#Llll###bo#........
+....#yo#llllluP#bo#........
+....#yo#lylllpP#bo#........
+...##yo#UlllpLu#bo##.......
+...#yyo##ULLLu##boyy#......
+...#Yyo#..#uL#.#booYy#.....
+....##yo#.#lL#.#bo###......
+....#Lyo####lL##bo#Lu#.....
+....#p#yooooolL#o##pu#.....
+....#l#yo##g#lLLo#.#l#.....
+....#l##yo#g##ppP#.#l#.....
+....#p#.#yo##boppP##p#.....
+.....#..#yyooob##P#.#......
+.........#yoob#.##.........
+..........####.............
+[back]
+..#.##..........|
+.#P#ww#.........|
+.#PP#w##........|
+#Q#PPPQQ#.......|
+.#PPPPPQ#.......|
+.#PPPPPPQ#....##|
+..#wwPPwlQ#..#Yy|
+...#wwwwlQQ##oyy|
+....##wwlQQ##ooo|
+......######yyyy|
+......##yyyooooo|
+.....#yyoo######|
+....#yoo##.#Llll|
+...#yoo#..#Lllll|
+.###yo#...#PPLPP|
+#yy#yo#####LPPLL|
+#Yyooo#yyo#uLLLL|
+#oo#yo#y#yo##uLL|
+.###yo#o##o#.#Ll|
+#Lu#yo##oo##.#Ll|
+#pu#yoo#ooooo#Ll|
+.#l##yo#L#L##uLL|
+.#l#.#oo#g#g.#PL|
+.#p#.#boo#.#.#PP|
+..#...#boo##.#QP|
+.......##boo##QQ|
+.........##boo##|
+...........####.|

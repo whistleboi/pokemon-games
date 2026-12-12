@@ -5785,7 +5785,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         def make():  # (a whole number of times, so its pixels stay square; at least 2 tiles tall)
             k = max(1, round(height / max(1, img.get_height())))
             return pygame.transform.scale(img, (img.get_width() * k, img.get_height() * k))
-        return self._sprite(("jumbo", id(img), height), make)  # (the frames it's made from are kept: their ids hold)
+        self._sprite(("jumbo_of", id(img)), lambda: img)   # (kept: a dropped picture's id goes to the next one, which then
+        return self._sprite(("jumbo", id(img), height), make)   #  showed the wrong way round, or another Pokemon - 12-12)
 
     def _fit_jumbo(self, m):
         """A Max Raid den's figure takes up 2 x 2 tiles: moved, once, to where all four are free."""

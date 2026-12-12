@@ -1,0 +1,115 @@
+// Mega Chesnaught: the great shell and its shoulder plates, the gold mask in its red hood, white beard, spiked green arms, red cape
+# 101010
+t f7dbaa 62944f
+T b59a7a 486d3a
+U 8d704e 2e4526
+g 6dc650 8c3f3f
+G 428a28 592828
+D 1f5a07 401d1d
+r ac3646 ee6044
+R 771623 a33f32
+Q 4f1c23 5b231c
+w f8f8f8 ffc68c
+v b5bdb5 bf9469
+V 858985 594531
+y ffd55a
+o e6a44a
+O a47352
+soft tTU 5c4830 24361d
+soft gG 1f5a07 401d1d
+lift front 6,28,13,31 | 20,28,27,31
+lift side 4,27,12,31 | 13,27,22,31
+lift back 7,28,13,31 | 20,28,26,31
+[front]
+...........#####|
+....##...##ttttt|
+...#tt#.#ttggttt|
+...#Tttt#tttTTT#|
+..##TtttT#TT#rOy|
+.#ttttttT##rrrOy|
+.#TtttttT#rOrOyy|
+..#TTTttT#RyOoyy|
+...##TTTU#Ryyyy#|
+.....#UUU#Royyy#|
+...####RR#RO##oy|
+..#gGG#RR#RTw#To|
+.##ggGG#R#wwTTTr|
+#gg#ggG##wwwwwwv|
+.##gggGw#vwwvwwv|
+..#ggGww#GvwwwvV|
+.##ggGwv#gGvwvVG|
+#ggggGwv#vGGvGGg|
+.##ggGwv#wvGGggg|
+..#gGwwv#vwvDGGG|
+..#gGwv#TvwwvDDD|
+..#Gwwv#TTvwwvwv|
+..#yovV#tTTvwv#w|
+.#yoyo##ttTTv#Q#|
+.#y#y##tttTT#QRR|
+..#.#.#TTTT#QRRR|
+......#tttT#RRQR|
+.....#ttttT##QRR|
+.....#yyoyo#.###|
+......#####.....|
+[side]
+..........####..#####..........
+.........#tttt##tttgg##........
+........#tTttttttttttgt#.......
+.....###tTTTTTtttttttttt#..##..
+.....#y#rrrrrTTTttttttTtt##t#..
+.....#yyOrORrrTTTttttTtttttt#..
+....#yyyyOyORrrTTTTTTtttttT#...
+....#yyOyyyo#Rr#TTTTTTttTTT#...
+....#oyOyyoO#Rr##TTTTTTTTT##...
+....#OO##OOT#Rr#g#UTTTTUU#.....
+...#TTw#TTTw##gggg#UUUU#rr#....
+...#rrTTwwwwv#ggggG####RrR#....
+....#wwwwvwwv#gggggG#g#RRR#....
+.....#vwwwwvV#wggggG#gg#RRQ#...
+.....#VvwwvGG#wwgggGggg#RRR#...
+......#VvvGgG#vwgggGg##QRRR#...
+......#wVGGGD#vwwgggG#g#RRRQ#..
+......#vwvDDv#vwwgggGggg#RRR#..
+.......#vwvwvv#vwwggGgg##QRRR#.
+.......#TvwvTT#vwwggG##QRRRRR#.
+......#tTTvTT#vwwggG#RRRRQRRR#.
+......#ttTTT#vwwvgG#TRRRRRRQRR#
+.....#tttTT#yovvV##TTQRRRRRRR#.
+.....#ttTT#yoyo##tTTT#RRQRRRR#.
+.....#TTT#y#y#o#ttTTT#QRRRRQR#.
+....#tttT##.#.##tttTT##RR#RR#..
+....#tttT#....#tttTT#..##.##...
+...#yytTT#...#yyttT#...........
+...#yoyoo#...#yoyoo#...........
+....#####.....#####............
+[back]
+...........#####|
+....##...##ttttt|
+...#tt#.#ttggttt|
+...#Tttt#ttttttt|
+..##TtttT#tTTTTT|
+.#ttttttT#TTTTTT|
+.#TttttT#TTTTTTT|
+..#TTTT##TTTTTTT|
+...#####TTtttTTT|
+...#gG#TTttttTTT|
+..#ggG#TTtttTTTT|
+.##ggG#TTTTTTTTT|
+#ggggG#UTTTTTTTr|
+.##ggG#RUTTTTTrR|
+..#ggG##RUTTTTrR|
+.##gGw#RrRUTTrRR|
+#gggGw#RRrRRrRRR|
+.##gGw#QRR######|
+..#gGv#RRRRQRRRR|
+..#Gwv#RQRRRRRQR|
+..#Gv##RRRRQRRRR|
+..#yo#RRRRRRRRRR|
+.#yoy#RQRRRQRRQR|
+.#y#y#RRRRRRRRRR|
+..#.##RRRQRRRQRR|
+.....#RRRRRRRRRR|
+.....#QRRRQRRRQ#|
+......#RR#RRRR#.|
+......##tT####..|
+.......####.....|

@@ -8,6 +8,7 @@ Before, 142 of them had no shiny front and showed their normal colours. #9 only 
 Showdown has no real back for Gen 9 yet: its "back" is the front flipped. Where ours is a real back, ours stays, with
 its shiny back. And where it has no pixel art, only a shrunken 3D render (PIXEL), ours stays too: its "shiny" is then
 often the normal render again. Rerun after a newer download: real art then takes ours' place.
+(Pawmo, Naclstack, Toedscruel and Rabsca: our fronts' shinies come from recolor_shiny_fronts.py.)
 Forms (altform/, mega/, gmax/, ids over 1025) are not touched."""
 import os
 import shutil

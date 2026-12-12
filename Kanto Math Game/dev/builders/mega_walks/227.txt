@@ -1,0 +1,105 @@
+// Mega Skarmory: the gold crest and hooked beak, dark blade feathers under gold wing edges, great clawed feet
+# 101010
+k 393941 4a8b08
+K 393941 7b7352
+o b48331 c5b49c
+y ffbd31 e6deb4
+r c5314a
+R 831820
+w ffffff eeeecd
+soft yow 6a5a20 524a20
+soft k 1c1c22 234404
+lift front 4,24,15,31 | 18,24,29,31
+lift side 8,23,16,31 | 15,23,25,31
+lift back 5,24,14,31 | 18,24,28,31
+[front]
+...............#|
+.#.............#|
+#y##..........#y|
+#yyy##........#y|
+.#oyyy##......#y|
+.##oyyyy#....#Ky|
+#kk##oyyy#...#Ky|
+#kkkk##oyy#..#oy|
+.##kkkk#oyy##oyy|
+.#k##kkk#oy#oyyw|
+.#kkk##kk#o#oyyy|
+..##kkk##k##yyyy|
+..#k##kkk#k#R#yy|
+..#kkk##kk##r#oy|
+...##kkk#k#K##oy|
+...#k##kk##K#R#o|
+...#kkk#k##KK#r#|
+....##kk##oKKK##|
+......###ooKKKKK|
+........#ooooKKK|
+........#yooooyy|
+........#yyooyyy|
+.........#yo#oyy|
+........##oo##oo|
+.......#ko#o#.##|
+......#yo##ko#..|
+.....#yo#yo#yo#.|
+....#y##y##.#k#.|
+....##.##....##.|
+[side]
+.......#......................
+......#y#................##...
+......#y#..............##yy#..
+......#yo#...........##yyyo#..
+......#yo#K#........#yyyoo##..
+......#yyoK#.......#yyoo#kkk#.
+.....#yyyoKK#.....#yyo##kkkkk#
+....#wyyyyoK#....#yyo#kkkk###.
+...#wyy#royKK#...#yo#kkk##kk#.
+..#wyyy#RooKK#..#yyo#k##kkkkk#
+..#yyyoRR#oKK#..#yo#k#kkkk###.
+.#yyo#Ryo#KKK#.#yyo##kkk#kk#..
+.#yo##yo#.#KKK##yo#kk##kkk#...
+.#y#.##...#KKKK#yo#k#kkk##....
+..#.......##KKK#oo##kk#kk#....
+..........#oKKKo#oo#kk###.....
+.........#yooKKoo#oo##........
+.........#yyooooooo#oo##......
+.........#yyyooooooooo#kk##...
+.........#oyyyooooooo##kkkk#..
+..........#oyyyooooo#kk##k##..
+...........#ooyyooo#.#kk##....
+............##oooo#...##......
+.............#oK#oo#..........
+.............#K##oK#..........
+............#oK#.#ok#.........
+...........#yok#.#yok#........
+.........##yo#k##yyo#k#.......
+........#yyo#k#yyo##.#k#......
+.........###.##.###...##......
+[back]
+...............#|
+.#.............#|
+#y##..........#K|
+#yyy##........#K|
+.#oyyy##......#K|
+.##oyyyy#....#yK|
+#yy##oyyy#...#yK|
+#oyyy##oyy#..#yy|
+.##oyyy#oyy##oyy|
+.#y##oyy#oy#oyyy|
+.#oyy##yy#o#oyyy|
+..##oyy##y##ooyy|
+..#y##oyy#o##ooo|
+..#oyy##yy#K####|
+...##oyy#o##KKKK|
+...#y##yy#yo#KKK|
+...#oyy#o#yyyo##|
+....##oy#ywyyyyy|
+......###ywyyyyy|
+........#yyyyyyy|
+........#oyyyyyy|
+........#ooyyyyy|
+.........#ooyyyy|
+.........#oo#oyy|
+........#ko##.#y|
+.......#yo#ko##y|
+......#yo#yo##oy|
+.....#y##y##.#oo|
+.....##.##....##|

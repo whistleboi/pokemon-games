@@ -18,7 +18,7 @@ def check(c, m):
 ZA = [36, 71, 121, 149, 154, 160, 227, 478, 500, 530, 545, 560, 604, 609, 652, 655, 658, 668, 670, 687, 689, 691, 701,
       718, 780, 870]
 NO_ABILITY = {718}   # (Mega Zygarde's ability: given nowhere yet)
-ART = {36, 71, 121, 149, 154, 160, 227, 478}   # (Pokemon Orre 2.1.1's pictures; the rest show their species till art is found)
+ART = set(ZA)   # (Pokemon Orre 2.1.1's 8 pictures, and since 12-12 the Generation 9 Pack's 18)
 mf = json.load(open("assets/data/mega_forms.json", encoding="utf-8"))
 keys = set(g.loader.area_data["GAME_CONFIG"]["KEY_ITEMS"])
 abtab = abilities.table(g)
