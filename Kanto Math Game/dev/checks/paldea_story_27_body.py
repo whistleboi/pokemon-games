@@ -53,7 +53,7 @@ check(flags.get("pd_kt_ariados"), "the Ariados driven off")
 check(talk_to(KW, "Perrin") and flags.get("pd_kt_photos"), f"photos in the fog: the Beast comes {said[-1:]}")
 st = town(KW, open_tile(KW)); settle(20)
 k = next((k for k, o in st.people.items() for c in _opts(o) if isinstance(c, dict)
-          and ((c.get("event") or {}).get("legend") or {}).get("id") == 901 and st._shown(c)), None)
+          and ((c.get("event") or {}).get("legend") or {}).get("id") == 9001 and st._shown(c)), None)
 check(k is not None, "the Bloodmoon Beast, out of the fog")
 from src.states.overworld.dungeon import mon_look, follower_names
 _lk = next((c.get("_look") for o in [st.people.get(k)] if o for c in _opts(o) if isinstance(c, dict) and (c.get("event") or {}).get("legend")), "")
@@ -66,13 +66,14 @@ if k is not None:
     cur = until(BATTLES + ("WildBattleState",), 600)
     b = getattr(cur, "next_state", None) or cur
     _o = getattr(b, "opponent_pokemon", None)
-    check(type(b).__name__ == "WildBattleState" and _o is not None and int(_o.id) == 901 and int(_o.level) == 70,
-          f"a wild battle with Ursaluna Lv 70 ({type(b).__name__} {_o and (_o.id, _o.level)})")
+    check(type(b).__name__ == "WildBattleState" and _o is not None and int(_o.id) == 9001 and int(_o.level) == 70
+          and (_o.base_stats or {}).get("SPECIAL-ATTACK") == 135 and getattr(_o, "back_image", None) is not None,
+          f"a wild battle with Bloodmoon Ursaluna Lv 70, its own form (9001: stats, back picture - F6) ({type(b).__name__} {_o and (_o.id, _o.level)})")
     if type(b).__name__ == "WildBattleState":
         b._record_boss_win(); b.player_won = True; b.exit_battle(); settle(300)   # (beaten, not caught)
     check(flags.get("pd_kt_ursaluna") and flags.get("legend_rematch_pd_kt_ursaluna"), "beaten, not caught: it's back another day")
     _ur = lambda st: any(st._shown(c) for o in st.people.values() for c in _opts(o) if isinstance(c, dict)
-                         and ((c.get("event") or {}).get("legend") or {}).get("id") == 901)
+                         and ((c.get("event") or {}).get("legend") or {}).get("id") == 9001)
     check(not _ur(town(KW, open_tile(KW))), "today the woods are quiet")
     flags["legend_rematch_pd_kt_ursaluna"] -= 1   # (the next day)
     check(_ur(town(KW, open_tile(KW))), "the next day, the Bloodmoon Beast is back")

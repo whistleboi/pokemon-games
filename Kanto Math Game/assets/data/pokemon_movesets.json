@@ -357363,5 +357363,310 @@
       }
     ],
     "evolution": null
+  },
+  "9001": {
+    "name": "URSALUNA",
+    "types": [
+      "GROUND",
+      "NORMAL"
+    ],
+    "stats": {
+      "HP": 113,
+      "ATTACK": 70,
+      "DEFENSE": 120,
+      "SPECIAL-ATTACK": 135,
+      "SPECIAL-DEFENSE": 65,
+      "SPEED": 52
+    },
+    "base_xp": 275,
+    "capture_rate": 5,
+    "moves": [
+      {
+        "name": "HEADLONG-RUSH",
+        "power": 120,
+        "type": "GROUND",
+        "accuracy": 100,
+        "category": "PHYSICAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "LEER",
+        "power": 0,
+        "type": "NORMAL",
+        "accuracy": 100,
+        "category": "STATUS",
+        "effect_chance": 100,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "LICK",
+        "power": 30,
+        "type": "GHOST",
+        "accuracy": 100,
+        "category": "PHYSICAL",
+        "effect_chance": 30,
+        "is_inflicter": false,
+        "ailment": "paralysis",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "PARALYSIS",
+            "chance": 30
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "SCRATCH",
+        "power": 40,
+        "type": "NORMAL",
+        "accuracy": 100,
+        "category": "PHYSICAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "FURY-SWIPES",
+        "power": 18,
+        "type": "NORMAL",
+        "accuracy": 80,
+        "category": "PHYSICAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "PAYBACK",
+        "power": 50,
+        "type": "DARK",
+        "accuracy": 100,
+        "category": "PHYSICAL"
+      },
+      {
+        "name": "HARDEN",
+        "power": 0,
+        "type": "NORMAL",
+        "accuracy": null,
+        "category": "STATUS"
+      },
+      {
+        "name": "SLASH",
+        "power": 70,
+        "type": "NORMAL",
+        "accuracy": 100,
+        "category": "PHYSICAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "PLAY-NICE",
+        "power": 0,
+        "type": "NORMAL",
+        "accuracy": 100,
+        "category": "STATUS",
+        "effect_chance": 100,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "SCARY-FACE",
+        "power": 0,
+        "type": "NORMAL",
+        "accuracy": 100,
+        "category": "STATUS",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "REST",
+        "power": 0,
+        "type": "PSYCHIC",
+        "accuracy": null,
+        "category": "STATUS"
+      },
+      {
+        "name": "SNORE",
+        "power": 50,
+        "type": "NORMAL",
+        "accuracy": 100,
+        "category": "SPECIAL",
+        "effect_chance": 30,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          },
+          {
+            "type": "flinch",
+            "chance": 30
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "EARTH-POWER",
+        "power": 90,
+        "type": "GROUND",
+        "accuracy": 100,
+        "category": "SPECIAL",
+        "effect_chance": 10,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "MOONBLAST",
+        "power": 95,
+        "type": "FAIRY",
+        "accuracy": 100,
+        "category": "SPECIAL",
+        "effect_chance": 30,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "HAMMER-ARM",
+        "power": 100,
+        "type": "FIGHTING",
+        "accuracy": 90,
+        "category": "PHYSICAL",
+        "effect_chance": 100,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "BLOOD-MOON",
+        "power": 140,
+        "type": "NORMAL",
+        "accuracy": 100,
+        "category": "SPECIAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      }
+    ],
+    "evolution": null
   }
 }

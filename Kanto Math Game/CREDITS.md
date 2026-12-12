@@ -170,6 +170,10 @@ Alola's trainer battle portraits (`assets/graphics/sprites/trainers/sm_*.png`) a
 
 - Hisui space-time distortion look (src/world/hisui_distortion_fx.py): drawn in code from Jordan's reference screenshots of Legends: Arceus (12-03).
 rf
+## Paldea form battle sprites (12-12)
+
+Bloodmoon Ursaluna's back, shiny and shiny back (`assets/graphics/sprites/pokemon/back/9001.png`, `shiny/9001.png`, `back/shiny/9001.png`) and Terapagos's Terastal and Stellar Forms (`sprites/pokemon/mega/1024_terastal.png` and `1024_stellar.png`, with their `back/`, `shiny/` and `back/shiny/` copies; the Stellar front also in `altform/1024_stellar.png`) are the **Smogon Sprite Project**'s Black / White-style sprites as Pokemon Showdown serves them (https://play.pokemonshowdown.com/sprites/gen5/; the project, https://www.smogon.com/forums/threads/smogon-sprite-project.3647722/ - "free for use as long as the spriter or the project itself is credited", non-profit use), unedited. The project's Gen 9 credits sheet doesn't list these three forms yet, so their artists aren't named here. Bloodmoon Ursaluna's and the Terastal Form's fronts are the pictures Jordan already had (`altform/901_bloodmoon.png`, `altform/1024_terra.png`).
+
 ## Galar trainer battle sprites (12-07)
 
 Galar's trainer battle portraits (`assets/graphics/sprites/trainers/sd_*.png`, Jordan 12-07: 2D fan-made Gen 8 sprites; named in `dev/builders/town_maps/galar_looks.py`, fetched by `dev/builders/galar_portraits.py`) are Pokemon Showdown's trainer sprites (https://play.pokemonshowdown.com/sprites/trainers/ - "Credit must be given to the appropriate artist"), unedited:

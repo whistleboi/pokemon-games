@@ -307,3 +307,22 @@ Measured (A40) from part 18's save (Paldea finished), with the Journal tracking 
 ### Not looked at this sitting
 - A real phone: no Android device here. The phone result comes from the flat view (finding 1), which is what a phone without moderngl draws.
 - Flat frame times on big maps: none could be measured, because the flat view crashes first (finding 1).
+
+## F5 close-out (paldea-2, 12-12)
+
+F5 is done. Both plans are in main:
+- **Plan 1 (A17, the cliff shells):** West One North, West One South, Areas Three to Five and West Two were re-cut with svgrid's shell rule, and every sea tile stays sea. Mesagoza's east gate and the Titan nests are re-checked (ac43bdb98; see SKIPPED "batch 5").
+- **Plan 2 (A36-A41, the walk-and-look pass):** all six groups were looked at and their fixes are in:
+  - 1, Mesagoza and the south;
+  - 2, the bases' fences;
+  - 3, the caves;
+  - 4, water and rides;
+  - 5, the look list: falls, shops, Area Zero's signs, Kitakami's trees, shrine doors;
+  - 6, performance: windowed flat view, no scene holes, the guide stopgap, 3 areas of scenes. Group 6 is in main as 821a9d255.
+
+Still open, each on SKIPPED_TO_VERIFY for the region's final pass (nothing signed off as skipped until then):
+- each group's "Not looked at this sitting" list above;
+- a real phone;
+- Area Two's guide search, which waits for the Journal lane's distance field;
+- the stand-ins: Cascarrafa's falls, the sea patches and the shrine rooms;
+- the co-op scene cache.

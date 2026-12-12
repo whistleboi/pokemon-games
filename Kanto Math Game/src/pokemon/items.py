@@ -512,6 +512,26 @@ CROWNED = {(888, "RUSTED_SWORD"): {"form": "crowned", "name": "CROWNED ZACIAN", 
                                     "stats": {"HP": 92, "ATTACK": 130, "DEFENSE": 145, "SPECIAL-ATTACK": 80, "SPECIAL-DEFENSE": 145, "SPEED": 128},
                                     "sprite": "889_crowned.png"}}
 
+# Terapagos's battle forms (Paldea F6, 12-12; stats PokeAPI, pictures Showdown's - sprites/pokemon/mega/1024_*): Tera Shift
+# turns it Terastal as it comes out; terastallizing turns it Stellar. Both are put back by forms.revert_form after the battle.
+TERAPAGOS = 1024
+TERAPAGOS_FORMS = {
+    "terastal": {"form": "terastal", "name": "TERAPAGOS", "types": ["NORMAL"], "ability": "TERASHELL", "sprite": "1024_terastal.png",
+                 "stats": {"HP": 95, "ATTACK": 95, "DEFENSE": 110, "SPECIAL-ATTACK": 105, "SPECIAL-DEFENSE": 110, "SPEED": 85}},
+    "stellar": {"form": "stellar", "name": "TERAPAGOS", "types": ["NORMAL"], "ability": "TERAFORMZERO", "sprite": "1024_stellar.png",
+                "stats": {"HP": 160, "ATTACK": 105, "DEFENSE": 110, "SPECIAL-ATTACK": 130, "SPECIAL-DEFENSE": 110, "SPEED": 85}}}
+
+
+def terapagos_form(assets, mon, which):
+    """Terapagos into one of its battle forms, keeping the same share of its HP (and back again with forms.revert_form)."""
+    from src.pokemon import forms
+    was, cur = mon.get_max_hp(), mon.current_hp
+    forms.apply_form(assets, mon, TERAPAGOS_FORMS[which])
+    now = mon.get_max_hp()
+    if cur > 0 and was:
+        mon.current_hp = max(1, min(now, round(cur * now / was)))
+    mon._form_hp = (was, now)
+
 
 # Max Soup (Galar, 12-07, Jordan "make ... Max Mushrooms ... work"): three Max Mushrooms cooked into Max Soup give a
 # Pokemon the Gigantamax Factor (its G-MAX tag; as Sword / Shield's soup, only for the species that can Gigantamax -
