@@ -620,6 +620,18 @@ def _mouth(ka, A, at_a, kb, B, at_b):
         m["edge_to"]["%d,%d" % (x, y)] = [x2, y2]
 
 
+def _mouth_aside(A, was, to, B):
+    """12-12: a way out isn't walked through, so one made in a one-tile neck cuts the map in two (you came out on the
+    side with no way on). It goes one tile aside, to `to`; the neck is ground again. B: the map it leads to."""
+    (ax, ay), (bx, by) = was, to
+    art = A["art"]
+    assert "%d,%d" % was in A["edge_to"] and art[by][bx] in OPEN, (was, to, "the way out has moved")
+    there = A["edge_to"].pop("%d,%d" % was)
+    art[by][bx], art[ay][ax] = art[ay][ax], "."
+    A["edge_to"]["%d,%d" % to] = there
+    B["edge_to"]["%d,%d" % tuple(there)] = [bx, by]
+
+
 # Alfornada Cavern's four mouths (paldea-2 12-08, measured in paldea2/batch7): by Alfornada's west side, two low on South
 # Six's west cliffs, and the north end onto West One South.
 _mouth("ALFORNADA", AF, (25, 53), "ALFORNADA_CAVERN", AV, (20, 184))
@@ -651,7 +663,8 @@ for _x in (88, 89):   # (12-11 G4: the 122 m ledge west of the north low mouth, 
     assert S6["art"][107][_x] == "c", (_x, S6["art"][107][_x])   #  the old map walked to it over the Terarium's leaked
     S6["art"][107][_x] = "/"                                       #  ground; in Scarlet it is a climb from the 34 m shore)
 _mouth("SOUTH_SIX", S6, (91, 162), "ALFORNADA_CAVERN", AV, (17, 154))   # (12-11 G4: on the ledge; was (72, 156), see _s6_ledge)
-_mouth("SOUTH_SIX", S6, (89, 102), "ALFORNADA_CAVERN", AV, (28, 110))
+_mouth("SOUTH_SIX", S6, (89, 102), "ALFORNADA_CAVERN", AV, (29, 110))   # (12-12: was (28, 110), a tile with no floor that
+#  _shut_holes shut: no way back out, and coming in you landed at the other low mouth, shut in without the climb)
 _mouth("WEST_ONE_SOUTH", WS, (356, 391), "ALFORNADA_CAVERN", AV, (143, 11))
 
 
@@ -790,6 +803,7 @@ _pocket_seams({"AREA_TWO": AT, "AREA_THREE": A3, "AREA_ONE_EAST": AE, "CABO_POCO
                "SCHEDAR_BASE": SC, "EAST_ONE": E1, "EAST_TWO": E2, "EAST_THREE": E3, "CASCARRAFA": CA,
                "PORTO_MARINADA": PM, "NAVI_BASE": NB, "ASADO_DESERT": AD, "WEST_TWO": W2, "TAGTREE": TT, "MEDALI": MD, "MONTENEVERA": MV, "DALIZAPA": DZ, "WEST_THREE": W3, "GLASEADO": GL,
                **B7, **B8, **B9, **B11})
+_mouth_aside(WS, (348, 405), (349, 405), S6)   # (12-12: West One South's corner onto South Six, in a one-tile neck)
 
 
 # ================================================================================================================ story
@@ -3310,6 +3324,10 @@ for _cv in [c for c in K_CAVES if not K_MOUTHS.get(c)]:   # (12-09: a cave no mo
     if _best:
         _mouth(_best[1], K1[_best[1]], _best[2], _cv, K1[_cv], _best[3])
         K_MOUTHS[_cv] = [(_best[1], _best[2], _best[3])]
+# (12-12: Oni Mountain Cave's south mouth was in the neck between the mountain and the nook north of it)
+_mouth_aside(K1["ONI_MOUNTAIN"], (284, 300), (283, 300), K1["ONI_MOUNTAIN_CAVE"])
+
+
 def _pocket_mouths(cv, m, got, most=4):
     """12-11 (F5 plan 2, LOOK_PASS G3-1): a cave pocket with no way out, cut off only because the floor it ran on into
     went to an outdoor map (Oni's Maw: its open-air crater is Oni Mountain's, 1,522 tiles; 1,105 of the Maw's floor in
@@ -3378,6 +3396,28 @@ for _k in K_CAVES:   # (a cave's floor no mouth reaches - Oni's Maw's pockets cu
     _left = {c for r in _art for c in r}
     for _ch in [c for c in _m["exits"] if c not in _left]:
         del _m["exits"][_ch]
+def _maw_junction():
+    """12-12: where Oni Mountain Cave's south tunnel forks, the floor is also in Oni's Maw's map, and the seams made all
+    ~110 tiles of it ways out in both: nobody could cross it, and from the south mouth you ended in the Maw's little west
+    ledge with no way back but a climb. The fork is the cave's floor; the Maw keeps one way through, (58,41), by that ledge."""
+    maw, cave = K1["ONIS_MAW"], K1["ONI_MOUNTAIN_CAVE"]
+    door, there = (58, 41), (22, 76)
+    up = next(c for c, t in maw["exits"].items() if t == "ONI_MOUNTAIN_CAVE")
+    back = next(c for c, t in cave["exits"].items() if t == "ONIS_MAW")
+    assert maw["art"][door[1]][door[0]] == up and cave["art"][there[1]][there[0]] == back, "the fork has moved"
+    for m, ch, keep, to, put in ((maw, up, door, there, "c"), (cave, back, there, door, ".")):
+        for y, r in enumerate(m["art"]):
+            for x, c in enumerate(r):
+                if c == ch and (x, y) != keep:
+                    r[x] = put
+                    m["edge_to"].pop("%d,%d" % (x, y), None)
+        m["edge_to"]["%d,%d" % keep] = list(to)
+    maw["art"][41][67] = "c"   # (one tile left over at the fork's east side, no way on or off)
+
+
+_maw_junction()
+for _k in ("MOSSUI_TOWN", "KITAKAMI_HALL"):   # (a town's map climbs its "/" slopes only with this - a route's always does; 12-12,
+    K1[_k]["rock_climb"] = True               #  the Journal lane: the Hall's side by Fellhorn Gorge had no way on)
 MT, KR, AH, KH, RR = (K1[k] for k in ("MOSSUI_TOWN", "KITAKAMI_ROAD", "APPLE_HILLS", "KITAKAMI_HALL", "REVELERS_ROAD"))
 _kl = iter(LETTERS)
 _door(MT, *_door_of("MOSSUI_TOWN", "MOSSUI_COMMUNITY_CENTER"), "house", "center", _kl)
@@ -3915,7 +3955,11 @@ def _cave_close(caves, maps, mouths):
 
 
 _cave_close(T_CAVES, T3, T_MOUTHS)
+T3["CANYON_BIOME"]["art"][120][394] = "."   # (12-12: Chargestone's mouth onto the Canyon Biome stood on a 3-tile scrap
+_mouth("CANYON_BIOME", T3["CANYON_BIOME"], (394, 120), "CHARGESTONE_CAVERN", T3["CHARGESTONE_CAVERN"], (184, 276))
+#  _cave_close shut, so you could go in there and not back out: now two tiles on, over the 2 m lip it was cut off by)
 TP = T3["TERARIUM_PLAZA"]
+TP["rock_climb"] = True   # (12-12: a town's map too, as Mossui Town and Kitakami Hall)
 # The Terarium's Pokemon Centers: the file's counters (pos_talk_kaifuku: the healing machine; pos_talk_waza: the TM machine)
 for _k, _m in T3.items():
     _seen = set()

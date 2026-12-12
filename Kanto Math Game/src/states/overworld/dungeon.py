@@ -1189,6 +1189,16 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                     near = min(((t[0] + dx, t[1] + dy) for dx, dy in core.DIRS if f.walkable(t[0] + dx, t[1] + dy)
                                  and (t[0] + dx, t[1] + dy) not in f.exits),   # (the open side nearest the map's own pairing: past
                                key=lambda n: (nook(n), abs(n[0] - p2[0]) + abs(n[1] - p2[1])), default=None)   #  Twist Mountain's (49, 16), 11-29)
+                    if not near:   # (no open side at all: the nearest of these ways in that has one, as a town's map does - not
+                        # the one of the same count along, which can be far down a long seam; Kitakami 12-12)
+                        _swim = self._can_surf()   # (never out on the water if you can't cross it)
+                        _dry = lambda x, y: f.walkable(x, y) and (x, y) not in f.exits and (_swim or f.tile(x, y) != core.SURF)
+                        near = min(((e[0] + dx, e[1] + dy) for e in own for dx, dy in core.DIRS if _dry(e[0] + dx, e[1] + dy)),
+                                   key=lambda n: (nook(n), abs(n[0] - p2[0]) + abs(n[1] - p2[1])), default=None)
+                    if not near:   # (they all open onto a slope you can't climb yet: the ground nearest it, not the map's middle)
+                        near = min(((x, y) for y in range(max(0, p2[1] - 12), min(f.h, p2[1] + 13))
+                                    for x in range(max(0, p2[0] - 12), min(f.w, p2[0] + 13)) if _dry(x, y)),
+                                   key=lambda n: (nook(n), abs(n[0] - p2[0]) + abs(n[1] - p2[1])), default=None)
                     if near:
                         self.run.player = near
         _arr = ((self.recipe.get("art") or {}).get("arrive") or {}).get(came) if not at_edge else None
