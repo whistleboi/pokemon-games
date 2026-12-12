@@ -29,6 +29,7 @@ user switching after a KO (`_pivot_after_ko`, picked up where battle.py ends a f
 import math
 import random
 
+from src.pokemon import forms
 from src.pokemon import items as itemlib
 from src.pokemon import moves as movelib
 from src.states.battle_doubles import NO_ALLY
@@ -372,6 +373,9 @@ class MoveMechanics:
                 team = [attacker] + team
             d["_powers"] = [5 + int(p.base_stats.get("ATTACK", 50)) // 10 for p in team]
             power = d["_powers"][0]
+        elif name == "WATER-SHURIKEN" and forms.is_ash_greninja(attacker):   # (Ash-Greninja's: stronger, always three hits)
+            power, d["min_hits"] = forms.ASH_SHURIKEN
+            d["max_hits"] = d["min_hits"]
         elif name in ("TRIPLE-AXEL", "TRIPLE-KICK"):
             step = 20 if name == "TRIPLE-AXEL" else 10
             d["_powers"], d["_each_acc"] = [step, step * 2, step * 3], True
