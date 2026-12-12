@@ -1174,9 +1174,21 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 if f.walkable(*inn) and inn not in f.exits:
                     self.run.player = inn
                 else:   # (a door inside the map, rock straight in from it: beside it, any open side - Unova 11-24)
+                    def nook(n):
+                        """Under 8 tiles of ground there: a gap in the rock you could only step back out of (Paldea's long
+                        edges, 12-12: West Province's road in put you in a 3-tile one, and the marker sent you back)."""
+                        got, q = {n}, [n]
+                        while q and len(got) < 8:
+                            a = q.pop()
+                            for dx, dy in core.DIRS:
+                                b = (a[0] + dx, a[1] + dy)
+                                if b not in got and f.walkable(*b) and b not in f.exits:
+                                    got.add(b)
+                                    q.append(b)
+                        return len(got) < 8
                     near = min(((t[0] + dx, t[1] + dy) for dx, dy in core.DIRS if f.walkable(t[0] + dx, t[1] + dy)
                                  and (t[0] + dx, t[1] + dy) not in f.exits),   # (the open side nearest the map's own pairing: past
-                               key=lambda n: abs(n[0] - p2[0]) + abs(n[1] - p2[1]), default=None)   #  Twist Mountain's (49, 16), 11-29)
+                               key=lambda n: (nook(n), abs(n[0] - p2[0]) + abs(n[1] - p2[1])), default=None)   #  Twist Mountain's (49, 16), 11-29)
                     if near:
                         self.run.player = near
         _arr = ((self.recipe.get("art") or {}).get("arrive") or {}).get(came) if not at_edge else None
@@ -5773,7 +5785,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         def make():  # (a whole number of times, so its pixels stay square; at least 2 tiles tall)
             k = max(1, round(height / max(1, img.get_height())))
             return pygame.transform.scale(img, (img.get_width() * k, img.get_height() * k))
-        return self._sprite(("jumbo", id(img), height), make)  # (the frames it's made from are kept: their ids hold)
+        self._sprite(("jumbo_of", id(img)), lambda: img)   # (kept: a dropped picture's id goes to the next one, which then
+        return self._sprite(("jumbo", id(img), height), make)   #  showed the wrong way round, or another Pokemon - 12-12)
 
     def _fit_jumbo(self, m):
         """A Max Raid den's figure takes up 2 x 2 tiles: moved, once, to where all four are free."""
@@ -6626,8 +6639,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if walked:  # (a drawn map: the way out toward the next stop that you can walk to, over every floor and room: Mt. Moon's ladders; 11-17)
             start = (self.run.index, *self.run.player)
             wkey = (start, hop, (mission or {}).get("id"), tuple(sorted(k for k, v in story.inventory.items() if v)), len(story.story_flags), sum(1 for v in story.story_flags.values() if v))
-            if getattr(self, "_way_key", None) != wkey:
+            if getattr(self, "_way_key", None) != wkey and not self._big_kept("_way_big", wkey[1:], start):
+                self._route_tiles = frozenset()
                 self._way_key, self._way_hit = wkey, self._guide_way(start, hop, mission)
+                self._way_big = (wkey[1:], self._route_tiles, start)
             if self._way_hit:
                 self._guide_hit = self._way_hit
                 return self._guide_hit
@@ -6784,6 +6799,21 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             hit = self._step_route(start, goals, label, loose=True)
         return hit
 
+    def _big_kept(self, name, key, start):
+        """On a big map, is the marker worked out before (self.<name>: (key, the way's tiles, where you stood)) still the
+        one? While nothing it goes by changed and you're on the way it found, or within 40 tiles of where you last were:
+        it's a spot far off, not a step, and a search crosses the whole map (12-12, Paldea: one for every step you took)."""
+        if max(self.run.floor.w, self.run.floor.h) <= self.BIG_MAP:
+            return False
+        was = getattr(self, name, None)
+        hit = getattr(self, "_step_hit" if name == "_step_big" else "_way_hit", None)
+        if not was or was[0] != key or was[2][0] != start[0] or (hit and hit[1] in ("Boulder", "Switch")):   # (things you move: looked at anew)
+            return False
+        if start in was[1]:
+            setattr(self, name, (key, was[1], start))
+            return True
+        return abs(was[2][1] - start[1]) + abs(was[2][2] - start[2]) <= 40
+
     def _guide_step(self, mission):
         """(tile, label) toward a Journal mission's next "steps" way-point in this place ({"floor", "at", "label",
         "done"}: Jordan, 11-14: Silph Co. guided floor by floor): on its floor, the spot itself; elsewhere, the stairs
@@ -6807,10 +6837,12 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         goal = (fl, *step["at"])
         start = (self.run.index, *self.run.player)
         key = (start, goal, tuple(sorted(k for k, v in story.inventory.items() if v)), len(story.story_flags), sum(1 for v in story.story_flags.values() if v))
-        if getattr(self, "_step_key", None) != key:
+        if getattr(self, "_step_key", None) != key and not self._big_kept("_step_big", key[1:], start):
+            self._route_tiles = frozenset()
             self._step_key, self._step_hit = key, self._guide_route(start, goal, step.get("label") or "Here")
             if self._step_hit is None:   # (the step is in a part of this place you can't reach from here: out, and round to a
                 self._step_hit = self._guide_round(start, goal)   #  way in that reaches it - Team Galactic HQ's front door; 11-24)
+            self._step_big = (key[1:], self._route_tiles, start)
         return self._step_hit
 
     def _guide_round(self, start, goal):
@@ -6873,6 +6905,55 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         free = (0, 1, 15)
         return ha not in free and hb not in free and ha != hb
 
+    def _open_ground(self, i, fl, surf, shut, warps=()):
+        """A big floor's open ground (12-12, Paldea's whole-area maps: 100,000s of tiles a search): a byte a tile, 1 where the
+        tile and the four beside it are plain - walkable (water too, with Surf), nothing drawn on them that stops or carries
+        you, no way out, no bar, no drop to the next level. Off such a tile every step is just a step. None: this floor has
+        no such table (small, or a Gen 3 floor with levels). Kept while those stand."""
+        if max(fl.w, fl.h) < 100:
+            return None
+        live = self._dl_live() if i == self.run.index else None
+        key = (surf, frozenset(shut), frozenset(warps), len(fl.decor), len(fl.exits), live is not None)
+        kept = self.__dict__.setdefault("_open_kept", {}).get(i)
+        if kept and kept[0] is fl and kept[1] == key:
+            return kept[2]
+        art = self.run.recipe.get("art") or {}
+        plans = art.get("floors") or [art]
+        plan = plans[i] if i < len(plans) and isinstance(plans[i], dict) else {}
+        table = None
+        if not plan.get("heights"):
+            from src.states.overworld.dungeon_live import LEVEL_STEP
+            W, H = fl.w, fl.h
+            odd = set(shut) | set(warps) | set(fl.decor) | set(fl.exits) | set(getattr(fl, "current", None) or ()) | set(getattr(fl, "ice", None) or ())
+            no = (core.WALL, core.WATER) if surf else (core.WALL, core.WATER, core.SURF)
+            plain = bytearray(W * H)
+            grid = None
+            if live:   # (the ground's height a tile, as _dl_height keeps it)
+                self._dl_height(*self.run.player)
+                grid = self._dl_ground.get((id(live[0]), self.area_key, self.run.index))
+            for y in range(H):
+                for x in range(W):
+                    if fl.tile(x, y) not in no and (x, y) not in odd:
+                        plain[y * W + x] = 1
+            if live:   # (where the ground may drop between two tiles _level_edge is asked, as before)
+                hs = {}
+                for y in range(H):
+                    for j in range(y * W, y * W + W):
+                        if plain[j]:
+                            v = grid.get((j - y * W, y)) if grid else None
+                            hs[j] = self._dl_height(j - y * W, y) if v is None else v
+                for j, v in hs.items():
+                    for o in (j + 1, j + W):
+                        if o in hs and abs(v - hs[o]) > LEVEL_STEP:
+                            plain[j] = plain[o] = 0
+            table = bytearray(W * H)
+            for y in range(1, H - 1):
+                for j in range(y * W + 1, y * W + W - 1):
+                    if plain[j] and plain[j - 1] and plain[j + 1] and plain[j - W] and plain[j + W]:
+                        table[j] = 1
+        self._open_kept[i] = (fl, key, table)
+        return table
+
     def _step_route(self, start, goal, label, reach=False, loose=False):
         """The first tile to head for on the shortest way from start to beside goal ((floor, x, y) each; goal can be a
         set of them: the nearest is taken), by ways you can walk now: over ledges their one way, across water with
@@ -6933,6 +7014,14 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             soft.append(wait)
             swing.append(turn)
         gates = {}
+        stood = []   # (each floor's movers by their tiles, the first on a tile as Floor.mover_at finds it: asked for every tile
+        for fl in floors:   # searched, a walk down the whole list each time - Casseroya's 186 took 15 s a search; 12-12)
+            at_ = {}
+            for m in fl.movers:
+                for dx_ in range(getattr(m, "size", 1)):
+                    for dy_ in range(getattr(m, "size", 1)):
+                        at_.setdefault((m.x + dx_, m.y + dy_), m)
+            stood.append(at_)
 
         def swung(i, tog):
             """(tiles shut, tiles open) of floor i's swinging gates, with the switches in tog pressed once more."""
@@ -6952,7 +7041,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 return "bar"
             if not (fl.walkable(x, y) or (x, y) in opened[i] or (x, y) in free or str(fl.decor.get((x, y), "")).split(":")[0] in clears):
                 return "boulder" if str(fl.decor.get((x, y), "")).startswith("boulder:") else "wall"
-            m = fl.mover_at(x, y)
+            m = stood[i].get((x, y))
             if m is not None and m.kind not in ("trainer", "wild"):
                 return "mover"
             return "boss" if fl.exits.get((x, y)) == "BOSS" else None
@@ -7111,12 +7200,26 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         warped = {}
         first = (*start, frozenset())
         prev, q, passed = {first: None}, deque([first]), set()
+        _open = [None if press[i] or secrets[i] or panels[i] or thin[i][1] or cracks[i][1] or pulls[i] or swing[i]
+                 or (_diver and (getattr(fl, "deep", None) or lay(i).get("surface") is not None))
+                 else self._open_ground(i, fl, surf, bars[i], warps[i]) for i, fl in enumerate(floors)]   # (a big floor's open ground: 12-12)
         while q:
             cur = q.popleft()
             if cur[:3] in goals:
                 goal = cur
                 break
             i, x, y, tog = cur
+            if _open[i] is not None and _open[i][y * floors[i].w + x]:
+                for dx, dy in core.DIRS:
+                    n = (i, x + dx, y + dy, tog)
+                    if n not in prev:
+                        if not loose:
+                            m = stood[i].get((x + dx, y + dy))
+                            if m is not None and m.kind not in ("trainer", "wild") and n[:3] not in goals:
+                                continue
+                        prev[n] = cur
+                        q.append(n)
+                continue
             through = cur != first and (x, y) in floors[i].exits and not (loose and floors[i].exits[(x, y)] == "BOSS")   # (stairs or a pad: on through it)
             nxt = onward(i, x, y, tog) if through else [slide(i, x, y, tog, dx, dy) for dx, dy in core.DIRS] + ramp_lands(i, x, y, tog)
             if not through and thin[i][1]:   # (onto a thin-ice tile beside you, once more: down to the floor below, the same spot)
@@ -7179,6 +7282,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             path.append(c)
             c = prev[c]
         path.reverse()
+        self._route_tiles = frozenset(n[:3] for n in path)   # (the last way found: _big_kept)
         if loose:   # (who or what stands across the way: the way to the first of them)
             for node in path[1:]:
                 kind = None if node[:3] in goals else hard(*node)
