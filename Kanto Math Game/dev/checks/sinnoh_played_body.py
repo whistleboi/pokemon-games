@@ -145,14 +145,13 @@ def lobby_run(limit=4000):
 
 
 # ================================================================================ 1. Jordan's old save
-print("1) Jordan's old save, slot 1 (a copy of the main folder's: Ecruteak, every badge of the menu days), set down in Twinleaf")
-_main = (os.path.normpath(os.path.join(os.getcwd(), "..", "..", "..", "..", "Kanto Math Game")) if ".claude" in os.getcwd() else os.getcwd())
+print("1) Jordan's old save (frozen 12-10: every badge of the menu days), set down in Twinleaf")
 _new_game, _story0 = copy.deepcopy(g.data.data), g.story_manager
-for _p in [os.path.join(_main, "game_data_1.json.bak"), os.path.join(_main, "game_data_1.json")]:
+for _p in [os.path.join("dev", "checks", "old_saves", "paldea", "paldea_menu_glaseado_1210.json")]:   # (Checks 12-12: the frozen copy of Jordan's all-regions save, in git - the live slot 1 file went away 12-10 and the two checks below were skipped without a word)
     if not os.path.exists(_p):
-        print(f"   --   not found: {_p}")
+        check(False, f"not found: {_p}")
         continue
-    _d = json.load(open(_p, encoding="utf-8"))
+    _d = json.load(open(_p, encoding="utf-8"))["data"]
     g.data.data = copy.deepcopy(_d)
     try:
         ok = g.load_game_data()
