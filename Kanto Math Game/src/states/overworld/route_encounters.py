@@ -651,7 +651,7 @@ class RouteEncounters:
     # Raid star rank -> battle stage (1★ easy, 4-5★ fully powered).
     RAID_STAR_STAGE = {1: 1, 2: 2, 3: 2, 4: 3, 5: 3, 6: 3}   # (6: Paldea's black crystals)
 
-    def _roll_raid_star(self):
+    def _roll_raid_star(self, rng=random):
         """Star rank from the region's MAX_RAID star table, keyed by badges earned (champion counts as 9)."""
         story = self.game.story_manager
         region = story.get_current_region()
@@ -664,7 +664,7 @@ class RouteEncounters:
                 progress = max(progress, at)
         rows = [r for r in cfg.get("star_odds_by_badges", [[0, [100, 0, 0, 0, 0]]]) if r[0] <= progress]
         odds = rows[-1][1]
-        return random.choices(range(1, len(odds) + 1), weights=odds)[0]
+        return rng.choices(range(1, len(odds) + 1), weights=odds)[0]
 
     # Raid teammates (Jordan, 11-06): three trainers of random classes, each with one fully evolved,
     # non-legendary Pokemon from the region's own Pokedex, at the raid's level.
@@ -711,6 +711,8 @@ class RouteEncounters:
         rolls = self.__dict__.setdefault("_raid_rolls", {}) if item is not None else None
         if rolls is not None and rolls.get(id(item)):
             return rolls[id(item)]
+        if item is not None and item.get("raid"):   # (a crystal with its own boss: Area Zero's, [star, "id"] - paldea_others.py)
+            return tuple(item["raid"])
         if rolls is None and getattr(self, "_raid_next", None):
             return self._raid_next
         cfg = self.game.loader.area_data.get("MAX_RAID", {}) or {}
@@ -719,13 +721,17 @@ class RouteEncounters:
         if _vd:
             from src.world import version_pools as _vp
             den = dict(den, **(_vd.get(_vp.side(self.game.story_manager) or "") or {}))
-        star = self._roll_raid_star()
+        rng = random
+        if "tera" in cfg:   # (Paldea's crystals: one raid a day each, Kitakami's and the Terarium's from their own tables - F9 12-12)
+            from src.world import paldea_raids
+            den, rng = paldea_raids.den(self.game, self.game.story_manager.current_area_key, den), paldea_raids.rng_for(item)
+        star = self._roll_raid_star() if rng is random else self._roll_raid_star(rng)
         while star > 1 and not den.get(str(star)):
             star -= 1
         table = den.get(str(star))
         if not table:
             return None
-        got = (star, random.choices(list(table), weights=list(table.values()))[0])
+        got = (star, rng.choices(list(table), weights=list(table.values()))[0])
         if rolls is not None:
             rolls[id(item)] = got
         else:
@@ -778,6 +784,12 @@ class RouteEncounters:
             tt = str(((tera.get(str(star)) or {}).get(str(pid))) or random.choice(list(pokemon.types or ["NORMAL"]))).upper()
             pokemon.tera_type, pokemon._story_tera, pokemon.raid_kind = tt, True, "tera"
             intro = [f"A {star}★ Tera Raid Battle!", f"A Tera {tt.title()} {base_name} burst out of the crystal!"]
+            from src.world import paldea_lp, paldea_raids   # (its row of Scarlet's table: moves, shield, rewards; F9 12-12)
+            paldea_raids.dress(pokemon, star, self.game.story_manager.current_area_key, paldea_raids.rng_for(item), self.game)
+            pokemon.tera_crystal = (item or {}).get("crystal")
+            if paldea_raids.visit(self.game.story_manager, item):
+                got = paldea_lp.add_lp(self.game.story_manager, paldea_raids.VISIT_LP.get(star, 500))
+                intro.insert(0, f"The crystal's energy gave you {got:,} League Points!")
 
         def start_battle():
             from src.states.battle import WildBattleState
@@ -786,6 +798,8 @@ class RouteEncounters:
                 background_image=self._get_battle_background_for_area(),
                 is_boss_battle=True
             )
+            if getattr(pokemon, "tera_row", None):
+                battle_state.no_switch = "One Pokemon each in a Tera Raid! Yours comes back if it faints."
             battle_state.play_state_data = {
                 "balls_left": self.balls_left,
                 "current_streak": self.current_streak,

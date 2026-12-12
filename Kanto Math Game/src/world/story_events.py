@@ -1615,8 +1615,8 @@ EVENTS.update({
     "paldea_swift": {"lines": ["Nemona: You're okay! Let's swap numbers - and take this, a little thank-you present."],
                      "gift_item": {"TM032": 1}, "flag": "pd_swift"},
     "paldea_legend": {"world": "paldea_story", "legend": True, "flag": "pd_legend"},
-    "paldea_lp": {"lines": ["Nemona: Here's some spending money for the Academy - you'll need it in Mesagoza!"],
-                  "gift_item": {"money": 5000}, "flag": "pd_lp"},   # (League Points, as money until LP exist)
+    "paldea_lp": {"lines": ["Nemona: Here, some League Points! Every Pokemon Center has a TM Machine, and it runs on them."],
+                  "gift_item": {"lp": 5000}, "flag": "pd_lp"},   # (League Points: src/world/paldea_lp.py)
 })
 EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt - Bulbapedia's walkthrough parts 2-3, our
     # words; the scenes dev/builders/town_maps/paldea.py. Teams and levels as the walkthrough's: Nemona's second, the two

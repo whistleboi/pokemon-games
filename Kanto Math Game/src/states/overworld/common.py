@@ -372,6 +372,11 @@ def _give_items(game, story, ev, lines):
             story.money = getattr(story, "money", 0) + qty
             lines.append(f"{getattr(game, 'player_name', 'You')} received ${qty:,}!")
             continue
+        if item == "lp":   # (Paldea's League Points: src/world/paldea_lp.py, F9 12-12)
+            from src.world import paldea_lp
+            paldea_lp.add_lp(story, qty)
+            lines.append(f"{getattr(game, 'player_name', 'You')} received {qty:,} League Points!")
+            continue
         story.inventory[item] = story.inventory.get(item, 0) + qty
         lines.append(f"{getattr(game, 'player_name', 'You')} received the {forms.item_label(item).upper()}!")
         if item.endswith("_APRICORN"):

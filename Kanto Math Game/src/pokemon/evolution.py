@@ -13,7 +13,7 @@ Rules come from the real games, with stand-ins where the real trigger can't happ
     beauty         Feebas: Beauty from Pokeblocks (contests)
     counter        battle feats: crits (they add up over battles), damage taken in a battle or in total,
                    attacks used, battles won, Bisharp defeated, catches made together
-    money          you have at least this much money (Gimmighoul's coins)
+    material       you have this many of a Paldea material, spent as it evolves (999 Gimmighoul Coins: src/world/paldea_lp.py)
     shed           Nincada: Shedinja also appears if there's room in the party
 
 Rules with an item only happen from the Bag; everything else is checked after battles,
@@ -330,9 +330,11 @@ def rule_met(game, poke, rule, party=None, area_key=None):
     for counter, need in (rule.get("counter") or {}).items():
         if poke.counters.get(counter, 0) < need:
             return False
-    if rule.get("money") and story.money < rule["money"]:
-        return False
-    if not any(k in rule for k in ("level", "friendship", "move", "move_type", "counter", "money", "beauty",
+    if rule.get("material"):
+        from src.world.paldea_lp import materials
+        if materials(story).get(rule["material"][0], 0) < rule["material"][1]:
+            return False
+    if not any(k in rule for k in ("level", "friendship", "move", "move_type", "counter", "material", "beauty",
                                    "party_species", "party_type", "weather")):
         return False
     return True
@@ -377,8 +379,8 @@ def condition_hint(rule):
                 "damage_total": f"take {need} damage in total",
                 "attacks": f"attack {need} times", "wins": f"win {need} battles",
                 "bisharp": f"defeat {need} Bisharp", "catches": f"catch {need} Pokemon with it in your party"}[name]
-    elif rule.get("money"):
-        text = f"have ${rule['money']:,}"
+    elif rule.get("material"):
+        text = f"level up with {rule['material'][1]} {rule['material'][0]}s"
     elif rule.get("beauty"):
         text = "raise its Beauty with Pokeblocks"
     elif rule.get("level"):
