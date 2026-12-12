@@ -199,12 +199,14 @@ def gen5(path, out, height=HEIGHT):
 
 
 def main():
+    from gemini_faces import touch
     only = next((x.split("=", 1)[1] for x in sys.argv[1:] if x.startswith("--only=")), None)
     src = os.path.dirname(gp.ap._sources())
     out = os.path.join(GAME, "assets", "graphics", "dungeon", "characters")
     for region, l in lists(only).items():
         for name, path in (l.get("sheets") or {}).items():
             k = gen5(os.path.join(src, *path.split("/")), char_at(out, name))
+            touch(char_at(out, name))   # (the faces drawn by hand: gemini_faces.py)
             print("%s: %s from %s (shrunk x%.3f)" % (region, name, path, k))
         for name in l.get("palette_only") or ():
             palette_only(char_at(out, name))
