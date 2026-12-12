@@ -109,7 +109,15 @@ _current = None  # the game's MusicManager (for line_cue)
 #   {"areas": {AREA: track | {SEASON: track}}, "rooms": {"AREA:room": track}, "kinds": {kind: track}}
 # tracks are <name>.ogg in that folder; a kind there ("wild", "trainer", "gym", "final", "victory", "center", "villain"...)
 # wins over the shared themes. Rooms: a town's room or a route map's room floor (the Center, a Gym, a grotto).
+# 12-12 (Paldea, as Scarlet's own tables have it): a place whose track is SILENCE plays nothing (its Elite Four's rooms, the
+# lighthouse, Area Zero's lab); "wild_areas" {AREA or "AREA:room": track} - the wild theme by where you are (a province's);
+# "flags" {a battle's story flag, or its start ending in "*": track} - one exact story battle's; "trainers" also takes
+# "CLASS/Name" and "AREA/Name" before the bare name; "trainer_classes" {CLASS: track}; "trainer_areas" {AREA: track} - the
+# trainer theme there; "eyes" {"*": track} - everyone's; "phases" {track: {"next": track, "last": track}} - a Leader's theme as
+# their next, then their last Pokemon comes out.
 REGION_MUSIC = {}
+SILENCE = "(silence)"
+WILD_KINDS = ("wild",)
 
 
 def class_key(cls):
@@ -181,11 +189,19 @@ class MusicManager:
             name = name or (table.get("areas") or {}).get(area)
             if isinstance(name, dict):
                 name = self._pick_variant(name)
+            if name == SILENCE:
+                return SILENCE
         else:
             name = (table.get("kinds") or {}).get(kind)
-            if kind == "victory" and self.kind == "wild":   # (after a wild battle its own fanfare, where the region has one: B2W2's WIN2)
+            before = getattr(self, "battle_kind", None) or self.kind   # (a battle with its own theme plays as a "scene")
+            if kind in WILD_KINDS and table.get("wild_areas"):
+                area, room = self.place_key()
+                name = table["wild_areas"].get(f"{area}:{room}") or table["wild_areas"].get(area) or name
+            elif kind == "trainer" and table.get("trainer_areas"):
+                name = table["trainer_areas"].get(self.place_key()[0]) or name
+            if kind == "victory" and before == "wild":   # (after a wild battle its own fanfare, where the region has one: B2W2's WIN2)
                 name = (table.get("kinds") or {}).get("victory_wild") or name
-            elif kind == "victory" and self.kind in ("gym", "final"):   # (after a Gym Leader or the League: its own, Shield's win03)
+            elif kind == "victory" and before in ("gym", "final"):   # (after a Gym Leader or the League: its own, Shield's win03)
                 name = (table.get("kinds") or {}).get("victory_gym") or name
         path = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "audio", "music", str(region).lower(), f"{name}.ogg") if name else None
         return path if path and os.path.isfile(path) else None
@@ -254,6 +270,30 @@ class MusicManager:
         pygame.mixer.music.set_volume(music_volume())
         pygame.mixer.music.play(loops)
 
+    def foe_out(self, battle):
+        """A foe's Pokemon comes out: a theme with "phases" in music.json turns to its "next" piece once a Pokemon of theirs
+        is down, and to its "last" for their last one (Scarlet's Gym Leaders: the crowd joins in). Called by battle.py."""
+        table = self._table()
+        base = getattr(self, "phase_of", None)
+        here = os.path.splitext(os.path.basename(self.path or ""))[0]
+        if here in (table.get("phases") or {}):
+            base = self.phase_of = here
+        ph = (table.get("phases") or {}).get(base) or {}
+        if not ph or here not in {base, *ph.values()}:
+            return
+        team = [p for p in (getattr(battle, "opponent_team", None) or []) if p is not None]
+        up = sum(1 for p in team if int(getattr(p, "current_hp", 0) or 0) > 0)
+        if len(team) < 2 or up >= len(team):
+            return
+        want = ph.get("last") if up <= 1 else ph.get("next")
+        path = os.path.join(os.path.dirname(self.path), f"{want}.ogg") if want else None
+        if path and path != self.path and os.path.isfile(path) and pygame.mixer.get_init():
+            try:
+                self._load_play(path, -1)
+                self.path = path
+            except Exception as e:
+                print(f"Music: couldn't play {path}: {e}")
+
     def foe_dynamax(self, battle):
         """The foe Dynamaxes: a battle theme with a "<name>_dynamax.ogg" beside it turns to that (Shield: the Gym Leader's
         and the Tournament's themes, the crowd joining in as the last Pokemon grows). Called by battle_gimmicks.dynamax."""
@@ -267,6 +307,13 @@ class MusicManager:
                 self.path = path
             except Exception as e:
                 print(f"Music: couldn't play {path}: {e}")
+
+    def _table(self):
+        """The current region's music.json, or {}."""
+        try:
+            return self.region_table(self.game.story_manager.get_current_region()) or {}
+        except Exception:
+            return {}
 
     def _has_kind(self, kind):
         """The current region's music.json names a track for this kind."""
@@ -320,6 +367,12 @@ class MusicManager:
         except Exception:
             pass
         path = self.region_track(kind, region) or self.kanto_track(kind, region)
+        if path == SILENCE:
+            if self.path != SILENCE or pygame.mixer.music.get_busy():
+                self._layers_stop()
+                pygame.mixer.music.fadeout(600)
+            self.kind, self.path = kind, SILENCE
+            return
         if path and path == self.path and pygame.mixer.music.get_busy() and not force:
             return
         if not path:
@@ -464,6 +517,7 @@ class MusicManager:
         if not table or not table.get(what) and what != "trainers":
             return None
         name = None
+        cls, who = class_key(getattr(battle, "trainer_class", "")), str(getattr(battle, "trainer_name", "") or "")
         if what == "classes":
             name = (table.get("classes") or {}).get(type(battle).__name__)
         elif what == "legends":
@@ -472,10 +526,17 @@ class MusicManager:
             name = (table.get("legends") or {}).get(str(pid)) if pid is not None else None
         elif what == "eyes":   # (11-30: Black 2's class table; "eyes_names" for a trainer whose own line differs - a girl School Kid)
             name = ((table.get("eyes_names") or {}).get(str(getattr(battle, "trainer_name", "") or ""))
-                    or (table.get("eyes") or {}).get(class_key(getattr(battle, "trainer_class", ""))))
+                    or (table.get("eyes") or {}).get(cls)
+                    or (self.encounter_kind(battle) and (table.get("eyes") or {}).get("*")))
         else:
             kinds = table.get("kinds") or {}
-            name = (table.get("trainers") or {}).get(str(getattr(battle, "trainer_name", "") or ""))
+            flag = str(getattr(battle, "victory_flag", "") or "")
+            if flag:
+                name = next((t for f, t in (table.get("flags") or {}).items()
+                             if f == flag or f.endswith("*") and flag.startswith(f[:-1])), None)
+            own = table.get("trainers") or {}
+            name = name or own.get(f"{cls}/{who}") or own.get(f"{self.place_key()[0]}/{who}") or own.get(who)
+            name = name or (table.get("trainer_classes") or {}).get(cls)
             if not name and self.encounter_kind(battle) == "enc_rival":
                 name = kinds.get("rival")
             if not name and getattr(battle, "trainer_class", "") == "CHAMPION":
@@ -506,11 +567,17 @@ class MusicManager:
         from src.states.battle import TrainerBattleState, WildBattleState
         from src.states.overworld import CityState, PlayState, GymLobbyState
         from src.states.menus import MainMenuState
+        if isinstance(state, WildBattleState) or isinstance(state, TrainerBattleState):   # (which fanfare its win plays)
+            big = getattr(state, "battle_type", "") == "gym" or getattr(state, "trainer_class", "") in ("GYM_LEADER", "ELITE_FOUR", "CHAMPION")
+            self.battle_kind = "wild" if isinstance(state, WildBattleState) else "gym" if big else "trainer"
+            self.phase_of = None
         if isinstance(state, WildBattleState):
             own = self._region_own(state, "classes") or self._region_own(state, "legends")   # (a battle of its own kind by its
             if own:   #  class first - Galar's fog battle, "classes" {class name: track}, 12-08; then a legend's, "legends" {dex number: track})
                 return self.play_file(own)
             kind = "gym" if getattr(state, "is_boss_battle", False) else "wild"
+            if kind == "gym" and self._table().get("boss_is_wild"):   # (Scarlet: a standing Pokemon plays the place's own wild theme)
+                kind = "wild"
             if getattr(getattr(state, "opponent_pokemon", None), "raid_stage", None) and self._has_kind("raid"):
                 kind = "raid"   # (a Max Raid: the region's own raid theme, Galar 12-08)
         elif type(state).__name__ == "TrainerIntroState" and self._orre() and isinstance(getattr(state, "next_state", None), TrainerBattleState):
