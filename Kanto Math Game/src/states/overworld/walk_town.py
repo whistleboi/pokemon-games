@@ -243,6 +243,10 @@ class WalkTownState(TownWalkUps, CityState):
         self.facing, self.anim, self.steps = (0, 1), 0, 0
         self.walk_goal = None
         self.toast, self.toast_timer, self.banner = "", 0, 120
+        if game.story_manager.get_current_region() == "PALDEA":   # (a mass outbreak here today: F9 12-12)
+            from src.world import paldea_outbreaks
+            self.toast = paldea_outbreaks.banner(game, self.area_key)
+            self.toast_timer = 240 if self.toast else 0
         self.signs, self.water_exits, self.locked = {}, set(), {}
         mark_story_arrival(game, self.area_key)
         mine = story_map(game, self.area_key)   # (its own map, or the one the story swaps in now: Shamouti in the storm)
@@ -779,12 +783,15 @@ class WalkTownState(TownWalkUps, CityState):
         """An item hidden in town (the map's or room's "hidden" {"x,y": item}: the game's own hidden items, as on the
         routes): found by stepping on its spot, or walking into it where it's solid (or into whoever stands on it). Once each.
         "hidden_when" {"x,y": conditions}: not there to find till they are met (Viridian Gym's Macho Brace, once Giovanni is beaten)."""
-        item = self._hidden_now().get(f"{t[0]},{t[1]}")
+        from src.world import daily_hidden
+        here = self._hidden_now()
+        item = here.get(f"{t[0]},{t[1]}")
         story = self.game.story_manager
         flag = f"hidden_{self.area_key}_{getattr(self, 'room', None) or ''}_{t[0]}_{t[1]}"
-        if not item or story.story_flags.get(flag):
+        if not item or daily_hidden.found(story, flag):
             return False
-        story.story_flags[flag] = True
+        item = daily_hidden.today(story, here, flag, item)   # (Paldea: new ones each day; F9 12-12)
+        daily_hidden.mark(story, flag)
         if item == "POKE_BALLS":   # (Poke Balls are the one ball count)
             story.balls_left = getattr(story, "balls_left", 0) + 1
         else:

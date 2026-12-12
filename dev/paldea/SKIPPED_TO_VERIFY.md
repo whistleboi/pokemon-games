@@ -775,3 +775,24 @@ Still to verify:
 - Found by paldea_canon: 148 hidden items had been lost (items off the walked ground piled on one tile). Each has its own spot now; one more than 20 tiles off goes on the map beside it when that map has the ground.
 - The schoolyard's trees and Cabo Poco's house plants drew as black squares, and a light flare stood over the court as a black panel: the three rooms exported again (svexport3d: plants always cut out, additive materials skipped). To verify: outdoor flowers whose material says Opaque (geranium, lavender, bougainvillea), which the outdoor export still draws solid.
 - Found by canon_species_paldea, to be done with F9 (materials and raids): Gimmighoul and its coins; the Auspicious and Malicious Armor trade; the other version's own Pokemon in one playthrough (Jordan, roadmap 7); Clavell's two other starters. The suite comes with F9 too.
+## F9, the region's systems (paldea-2, 12-12)
+- League Points and the TM Machine (src/world/paldea_lp.py; Scarlet's own table: 229 recipes, prices, materials and what drops them): a machine in every Pokemon Center. Stand-ins:
+  - A recipe opens by its price and how many Team Star bosses you've beaten (800 / 3,000 / 5,000 / 8,000 / 12,000 / 15,000 LP); Kitakami's and Blueberry's on arrival. Scarlet opens them one by one, by bosses and by TMs found. A TM is made once (ours are kept for good). The Feats' TMs are never on the list.
+  - 1-3 materials a Pokemon (guessed; Let's Go isn't here). Materials trade for LP at the machine itself, not at each Center's separate counter.
+  - Shops still take only money: LP as shop money isn't built.
+- Hidden items are new every day: the spot's own item first, then a draw from the same map's hidden items (Scarlet re-rolls its glowing items from area tables).
+- Mass outbreaks: four a day in Paldea, two each in Kitakami and the Terarium, from the place's own wild Pokemon; 36 Pokemon to clear one, Shiny odds up at 10 and 20 (a third of Scarlet's about 100, 30 and 60). The League's Outbreak News person beside four Centers stands in for the map's marks. No Poke Portal event outbreaks.
+- Tera Raids (src/world/paldea_raids.py; Scarlet's own rows: moves, HP, shield, boss actions, rewards, weights by version and land). Stand-ins:
+  - Time is 24 turns, a knockout costs 3. HP is a third of Scarlet's multiplier. The shield is 30% of the boss's HP.
+  - The boss's "steal a Tera Orb charge" action isn't used: our Terastallizing has no charge inside a battle.
+  - How many drawn items a star gives (4-9) is ours. Left out: Figy, Wiki, Mago, Aguav and Iapapa Berries and Herba Mystica (we don't have them; Herba Mystica waits for sandwiches).
+  - Kitakami's and the Terarium's crystals stand on spots we picked, as Paldea's do. Their dens open with the Tera Orb.
+  - No 7-star raids (event only).
+- The Paldea dex in one playthrough, either version (Jordan's rule; src/world/paldea_others.py). Ours, not Scarlet's:
+  - A Strange Tera Crystal in Area Zero for each Paradox Pokemon of the other version, and its Koraidon or Miraidon, after The Way Home (the DLC ones after Blueberry's Championship). Scarlet had some of these as event raids.
+  - Zapapico's armor collector swaps both armors in either version. His sheet is a stand-in.
+  - Clavell gives the other two starters after the League title and the eight Gym inspections.
+  - Gimmighoul: 16 chests on the old watchtowers, 65 coins each (Scarlet: 50, and the loose Roaming Form's). Gholdengo takes 999 coins and spends them, as in Scarlet; it used to ask for money. The chest draws as a small Gimmighoul.
+- Parked: sandwiches (with Herba Mystica).
+- Moved to F11b, where Snacksworth's battles replace the old menu: the menu-only Terarium and Blueberry travel menus, Drayton's trial area list, AREA_ZERO_UNDERDEPTHS.
+- To verify in the game: a raid's length for a child's pace, and that the shield isn't a wall without Terastallizing.

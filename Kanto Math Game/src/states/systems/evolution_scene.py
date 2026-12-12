@@ -73,6 +73,11 @@ class EvolutionState(GameState):
         self.evolve_yes()
 
     def evolve_yes(self):
+        from src.pokemon.evolution import evolution_options
+        for _name, pid, rule in evolution_options(self.game, self.pokemon):   # (Gimmighoul's 999 coins are spent; F9 12-12)
+            if rule.get("material") and pid == self.evolution_id:
+                from src.world.paldea_lp import add_material
+                add_material(self.game.story_manager, rule["material"][0], -rule["material"][1])
         self.phase = "START"
         self.btn_yes.set_visibility(False)
         self.btn_no.set_visibility(False)

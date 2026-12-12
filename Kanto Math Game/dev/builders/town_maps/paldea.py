@@ -1551,7 +1551,7 @@ _add(SB, *_SEGIN["stage_and_boss"]["giacomo_030"], [
     {"text": "Giacomo", "action": "EVENT", "_look": "sheet:g5_giacomo.png", "condition": ["pd_giacomo", "not:pd_segin_lp"], "event": {
         "lines": ["Giacomo: Hey. You did good in there. Go on - someone's calling you.",
                   "(Your phone buzzes.) Cassiopeia: Well done. Here's 5,000 LP for your trouble."],
-        "gift_item": {"money": 5000}, "flag": "pd_segin_lp"}},   # (Cassiopeia's LP after the base, as in Scarlet: 12-08)
+        "gift_item": {"lp": 5000}, "flag": "pd_segin_lp"}},   # (Cassiopeia's LP after the base, as in Scarlet: 12-08)
     _say("Giacomo", "Giacomo: The Segin Squad's broken up. Guess I'll find a new sound.", _look="sheet:g5_giacomo.png",
          condition=["pd_segin_lp"])])
 # The Open Sky Titan: Bombirdier, with Arven (West Province Area One, north; Scarlet's nushi_hiko spots). It fights at the
@@ -1695,7 +1695,7 @@ _add(SC, *MELA_SPOT, [
     {"text": "Mela", "action": "EVENT", "_look": "sheet:g5_mela.png", "condition": ["pd_mela", "not:pd_schedar_lp"], "event": {
         "lines": ["Mela: Your phone's going off. Better answer it.",
                   "(Your phone buzzes.) Cassiopeia: Well done. Here's 6,000 LP for your trouble."],
-        "gift_item": {"money": 6000}, "flag": "pd_schedar_lp"}},   # (Cassiopeia's LP after the base, as in Scarlet: 12-08)
+        "gift_item": {"lp": 6000}, "flag": "pd_schedar_lp"}},   # (Cassiopeia's LP after the base, as in Scarlet: 12-08)
     _say("Mela", "Mela: The Schedar Squad's finished. I'll... figure out what's next.", _look="sheet:g5_mela.png",
          condition=["pd_schedar_lp"])])
 # The Lurking Steel Titan: Orthworm, with Arven (East Province Area Three; Scarlet's nushi_hagane spots). It fights in the
@@ -1820,7 +1820,7 @@ _add(NB, *ATTICUS_SPOT, [
                   "Cassiopeia: Operation Starfall's real goal is Team Star's boss. Take down every base, and they'll show themselves.",
                   "Penny: Um... h-hi. Cassiopeia asked me to bring you some supplies. ...Wah! Your Pokemon popped out!",
                   "Penny: Taking down the boss matters to me too. ...Bye."],
-        "gift_item": {"money": 7000}, "flag": "pd_navi_lp"}},   # (Cassiopeia's LP after the base, as in Scarlet: 12-08)
+        "gift_item": {"lp": 7000}, "flag": "pd_navi_lp"}},   # (Cassiopeia's LP after the base, as in Scarlet: 12-08)
     _say("Atticus", "Atticus: The Navi Squad's verse is done. Yet a new one may begin.", _look="sheet:g5_atticus.png",
          condition=["pd_navi_lp"])])
 # The Quaking Earth Titan (Asado Desert; Scarlet's nushi_jimen spots): Great Tusk in Scarlet, Iron Treads in Violet, by
@@ -2339,7 +2339,7 @@ _add(RB, *ORTEGA_SPOT, [
     {"text": "Ortega", "action": "EVENT", "_look": "sheet:g5_ortega.png", "condition": ["pd_ortega", "not:pd_ruchbah_lp"], "event": {
         "lines": ["Ortega: Ugh, your phone. Just answer it already.",
                   "(Your phone buzzes.) Cassiopeia: Well done. Here's 10,000 LP for your trouble."],
-        "gift_item": {"money": 10000}, "flag": "pd_ruchbah_lp"}},   # (Scarlet pays 5k/6k/7k/10k/20k by bases beaten - IGN, F3 12-10)
+        "gift_item": {"lp": 10000}, "flag": "pd_ruchbah_lp"}},   # (Scarlet pays 5k/6k/7k/10k/20k by bases beaten - IGN, F3 12-10)
     _say("Ortega", "Ortega: Whatever. The Ruchbah Squad's done. ...Happy now?", _look="sheet:g5_ortega.png",
          condition=["pd_ruchbah_lp"])])
 # The Caph base (Team Star's Fighting crew, North Province Area Two; its one gate onto North Two): the same, the Barrage's
@@ -2374,7 +2374,7 @@ _add(CB, *ERI_SPOT, [
     {"text": "Eri", "action": "EVENT", "_look": "sheet:g5_eri.png", "condition": ["pd_eri", "not:pd_caph_lp"], "event": {
         "lines": ["Eri: Someone's calling you. Go on.",
                   "(Your phone buzzes.) Cassiopeia: Well done. Here's 20,000 LP for your trouble."],
-        "gift_item": {"money": 20000}, "flag": "pd_caph_lp"}},   # (Scarlet pays 5k/6k/7k/10k/20k by bases beaten - IGN, F3 12-10)
+        "gift_item": {"lp": 20000}, "flag": "pd_caph_lp"}},   # (Scarlet pays 5k/6k/7k/10k/20k by bases beaten - IGN, F3 12-10)
     _say("Eri", "Eri: The Caph Squad's finished. ...Thank you for not holding back.", _look="sheet:g5_eri.png",
          condition=["pd_caph_lp"])])
 
@@ -3071,8 +3071,21 @@ RAID_AREAS = ("POCO_PATH", "AREA_ONE_ROAD", "AREA_ONE_NORTH", "AREA_ONE_EAST", "
 RAID_CRYSTALS = {}   # (map key -> its crystals' tiles)
 
 
-def _crystal_spots(m, k):
-    """k open tiles spread as far apart as they go (farthest point first, from the open ground's middle)."""
+def _walked(m, ground):
+    """The tiles you can come to from the map's ways in, over this ground."""
+    art, ways = m["art"], set(m.get("exits") or {}) | set(m.get("buildings") or {})
+    seen = {(x, y) for y, r in enumerate(art) for x, c in enumerate(r) if c in ways}
+    todo = list(seen)
+    while todo:
+        x, y = todo.pop()
+        for a, b in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if (a, b) not in seen and 0 <= b < len(art) and 0 <= a < len(art[b]) and art[b][a] in ground:
+                seen.add((a, b)); todo.append((a, b))
+    return seen
+
+
+def _crystal_spots(m, k, ride="/o$2"):
+    """k open tiles you can get to (ride "": on foot) spread as far apart as they go (farthest point first, from the open ground's middle)."""
     art = m["art"]
     cand = [(x, y) for y in range(2, len(art) - 2, 3) for x in range(2, len(art[0]) - 2, 3) if art[y][x] in OPEN]
     if not cand:
@@ -3081,7 +3094,9 @@ def _crystal_spots(m, k):
     got = [min(cand, key=lambda t: (t[0] - cx) ** 2 + (t[1] - cy) ** 2)]
     while len(got) < k:
         got.append(max(cand, key=lambda t: min(abs(t[0] - a) + abs(t[1] - b) for a, b in got)))
-    return got
+    can = _walked(m, OPEN + ride)
+    return [t if t in can else min((c for c in cand if c in can and c not in got), key=lambda c: abs(c[0] - t[0]) + abs(c[1] - t[1]))
+            for t in got]
 
 
 for _key in RAID_AREAS:
@@ -3090,7 +3105,9 @@ for _key in RAID_AREAS:
     _k = 2 if _n < 6000 else 3 if _n < 20000 else 4
     RAID_CRYSTALS[_key] = []
     for _x, _y in _crystal_spots(_m, _k):
-        _add(_m, _x, _y, {"text": "Tera Raid Crystal", "action": "MAX_RAID", "no_tag": True, "condition": ["pd_tera_orb"]})
+        _cr = "%s_%d" % (_key, len(RAID_CRYSTALS[_key]) + 1)   # (its own raid each day: src/world/paldea_raids.py, F9 12-12)
+        _add(_m, _x, _y, {"text": "Tera Raid Crystal", "action": "MAX_RAID", "no_tag": True, "crystal": _cr,
+                          "condition": ["pd_tera_orb", "world:paldea_raids:" + _cr]})
         RAID_CRYSTALS[_key].append((_x, _y))
 
 # ---- D1 part A (paldea-2 12-09, The Teal Mask; Jordan's cut paldea2/d1/D1A_BLOCKOUT.md: 12 maps, one per file area, the
@@ -5061,6 +5078,69 @@ for _fl, _ar, _only, _g, _at, _gift, _nm in _REPS:
         "done": ["League Rep: Keep battling Trainers all over Paldea - every area has a rep like me!"]}})
 
 MAPS.update({UD_KEYS[_k]: _v for _k, _v in UD.items()})   # (D4-B)
+
+# ---- F9 (12-12): the TM Machine of every Pokemon Center - the green end of its counter, the file's own spot (pos_talk_waza;
+# a Center whose spot fell in the next map's tiles: the machine itself, paldea_spots.json) - src/world/paldea_lp.py
+_SPOTS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "paldea_spots.json"), encoding="utf-8"))
+_BY_ANY = {_k: MAPS[KEYS.get(_k, _k)] for _k in GEO if KEYS.get(_k, _k) in MAPS}
+_BY_ANY.update({_k: _v for _g in (K1, T3) for _k, _v in _g.items()})
+TM_MACHINES = []   # (geo name, x, y: the checks')
+for _g, _m in _BY_ANY.items():
+    _pts = [(p["x"], p["y"]) for p in GEO[_g].get("points", []) if p["name"].startswith("pos_talk_waza")] \
+        + [tuple(p) for p in _SPOTS["machines"].get(_g, [])]
+    _ns = sorted((b, a) for b, r in enumerate(_m["art"]) for a, c in enumerate(r) if c == "N")   # (a stand whose machine fell
+    _pts += [(a + 2, b) for (b, a), p in zip(_ns, _m["people"])                                   #  in the next map - Area Four's -
+             if any(d.get("action") == "HEAL" and d["text"] == "Pokemon Center"                   #  and the Terarium's rest stops:
+                    for d in (p if isinstance(p, list) else [p]))]                                #  beside the nurse)
+    _made = []
+    for _x, _y in _pts:
+        if any(abs(_x - a) + abs(_y - b) < 12 for a, b in _made):
+            continue
+        _made.append((_x, _y))
+        _x, _y = _spot(_m, _x, _y)
+        _add(_m, _x, _y, {"text": "TM Machine", "action": "EVENT", "_look": "unseen",
+                          "event": {"world": "paldea_lp", "machine": True}})
+        TM_MACHINES.append((_g, _x, _y))
+for _g, _k in (("KITAKAMI_ROAD", 2), ("APPLE_HILLS", 2), ("REVELERS_ROAD", 2), ("WISTFUL_FIELDS", 2), ("FELLHORN_GORGE", 2),
+               ("INFERNAL_PASS", 2), ("ONI_MOUNTAIN", 2), ("MOSSFELL_CONFLUENCE", 3), ("PARADISE_BARRENS", 2), ("KITAKAMI_WILDS", 2),
+               ("SAVANNA_BIOME", 4), ("COASTAL_BIOME", 4), ("CANYON_BIOME", 4), ("POLAR_BIOME", 4)):   # (the add-ons' Tera Raids)
+    RAID_CRYSTALS[_g] = []
+    for _x, _y in _crystal_spots(_BY_ANY[_g], _k):
+        _cr = "%s_%d" % (_g, len(RAID_CRYSTALS[_g]) + 1)
+        _add(_BY_ANY[_g], _x, _y, {"text": "Tera Raid Crystal", "action": "MAX_RAID", "no_tag": True, "crystal": _cr,
+                                   "condition": ["pd_tera_orb", "world:paldea_raids:" + _cr]})
+        RAID_CRYSTALS[_g].append((_x, _y))
+# The rest of the Paldea dex in either version (Jordan's dex rule; src/world/paldea_others.py): a Gimmighoul in its chest on each
+# old watchtower (the file's own towers, paldea_spots.json), Zapapico's armor collector, Clavell's other two partners, and
+# after The Way Home a Tera crystal in Area Zero for each Paradox Pokemon of the other version (Scarlet's came as event raids).
+CHESTS = []
+for _g, _pts in _SPOTS["towers"].items():
+    for _x, _y in _pts:
+        _m, _fl = _BY_ANY[_g], "pd_chest_%d" % (len(CHESTS) + 1)
+        _x, _y = _spot(_m, _x, _y)
+        _add(_m, _x, _y, {"text": "Old Chest", "action": "EVENT", "_look": "mon:999", "no_tag": True, "condition": ["not:" + _fl],
+                          "event": {"world": "kalos_story", "lines": ["(An old chest full of coins... Something's inside it!)"],
+                                    "legend": {"id": 999, "name": "Gimmighoul", "level": 5 + 5 * (len(CHESTS) % 9),
+                                               "victory_flag": _fl}}})
+        CHESTS.append((_g, _x, _y))
+_x, _y = next((x, y) for g, x, y in TM_MACHINES if g == "ZAPAPICO")
+_add(ZP, *_spot(ZP, _x + 6, _y + 4), {"text": "Armor Collector", "action": "EVENT", "_look": "sheet:kx_clerk.png",
+                                      "event": {"world": "paldea_others", "swap": True, "gives": ["AUSPICIOUS_ARMOR", "MALICIOUS_ARMOR"]}})
+_add(OFFICE, 7, 5, [{"text": "Director Clavell", "action": "EVENT", "_look": "sheet:" + sh,
+                     "condition": ["beat_paldea_champion", "not:pd_other_starters"] + INSPECTED + [c],
+                     "event": {"world": "paldea_others", "starters": True, "gives": [906, 909, 912]}} for sh, c in CLAVELL])
+for _ids, _who, _post in (((990, 991, 992, 993, 994, 995, 1006, 1008, 1010), _SC, "pd_zero_koraidon"), ((1022, 1023), _SC, "bb_league_champion"),
+                          ((984, 985, 986, 987, 988, 989, 1005, 1007, 1009), _VI, "pd_zero_koraidon"), ((1020, 1021), _VI, "bb_league_champion")):
+    for _i, _pid in enumerate(_ids):
+        _m = (ZU, ZL, ZD)[_i % 3] if len(_ids) > 2 else ZD
+        _at = _crystal_spots(_m, 5, "")[_i // 3 if len(_ids) > 2 else 3 + _i]
+        _cr = "ZERO_%d" % _pid
+        _add(_m, *_at, {"text": "Strange Tera Crystal", "action": "MAX_RAID", "no_tag": True, "crystal": _cr, "raid": [5, str(_pid)],
+                        "condition": ["pd_tera_orb", _post, _who, "world:paldea_raids:" + _cr]})
+for _g in ("MESAGOZA_WEST", "MESAGOZA_EAST", "MOSSUI_TOWN", "TERARIUM_PLAZA"):   # (where today's mass outbreaks are: the League's staff
+    _x, _y = next((x, y) for g, x, y in TM_MACHINES if g == _g)                  #  beside these Centers; Scarlet marks its map)
+    _add(_BY_ANY[_g], _x + 2, _y + 2, {"text": "Outbreak News", "action": "EVENT", "_look": "sheet:kx_clerk.png",
+                                       "event": {"swarm_news": "PALDEA", "lines": []}})
 
 
 _KITAKAMI = set(K1_KEYS.values())

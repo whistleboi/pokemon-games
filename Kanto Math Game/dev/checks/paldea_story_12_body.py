@@ -104,9 +104,9 @@ def base(area, boss, team, star_lv, tera, flag1, flag, tm, label, lp_flag, lp):
         win(cur)
     no_evolve()
     check(flags.get(flag) and story.inventory.get(tm), f"{label} beaten: {tm} {said[-2:]}")
-    _m = story.money
+    _m = flags.get("league_points", 0)
     t = town(area, beside(g.current_state, at)); settle(60)
-    check(talk(t, boss) and flags.get(lp_flag) and story.money == _m + lp, f"{label}: Cassiopeia's {lp} LP ({story.money - _m}) {said[-1:]}")
+    check(talk(t, boss) and flags.get(lp_flag) and flags.get("league_points", 0) == _m + lp, f"{label}: Cassiopeia's {lp} LP ({flags.get('league_points', 0) - _m}) {said[-1:]}")
 
 
 print("45) the Ruchbah base: the Fairy crew's Star Barrage, Ortega and the Starmobile")
