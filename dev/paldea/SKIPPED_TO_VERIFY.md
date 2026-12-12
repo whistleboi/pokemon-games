@@ -699,3 +699,11 @@ Still to verify:
 - Kitakami's orange ground along its rivers (Wistful Fields, Mossfell Confluence, Fellhorn Gorge, Timeless Woods): the terrain's own colour layer, there before the re-export. Check against Scarlet (autumn leaves or flowers, or a wrong colour).
 - The low cavern mouth on South Six's ledge shows the same flat grey panels as Alfornada's mouth.
 - The group 3 items above on the DLC leak (5 Paldea scenes) and Kitakami's beige water are done in group 4.
+
+## Final pass, plan 2 group 5: the look list (paldea-2, 12-11)
+- Cascarrafa's waterfalls are particle effects in Scarlet and don't draw: dry walls and channels.
+- Shop names and towns against Bulbapedia: "Gastronome En Famille" should be "Gastronomie en Famille"; Mesagoza lacks Artisan Bakery, Barato's, Every Wich Way, Sure Cans and has 5 Seabreeze Café doors; Artazon lacks Every Wich Way; Cortondo and Porto Marinada have no shop rooms. Not fixed: waits for Paldea's word.
+- Area Zero's landing: the Depths and West Three signs overlap.
+- The lift room shows West Three's name, and its lift up is signed "Stairs".
+- Kitakami Wilds: bare orange ground, no forest seen; its 20,861 shut no-ground tiles not seen from walked tiles.
+- The shrine doors show no door model, and the shrine rooms are flat 2D rooms.
