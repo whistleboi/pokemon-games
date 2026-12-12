@@ -36,10 +36,9 @@ _scene_events |= set(_re.findall(r'"then": "event:([a-z0-9_]+)"', _json.dumps(_m
 # (events parked until the batch that walks their place, by Jordan: Black and White's Cheren at Victory Road waits for
 #  Unova's batch 12, the "two years ago" chapter; Unova 11-24, questions/UNOVA.md 14)
 PARKED = {"cheren_victory_road": "Unova batch 12"}
-# (menu-era events no walked map reaches any more, for Sinnoh to retire, as Galar did with three 12-09; found 12-12, when the
-#  "leads to it" check below was mended. Each is played another way on the walked map, so nothing is lost to the player)
-MENU_LEFTOVERS = {"looker_veilstone": "two lines of his", "galactic_windworks_grunt": "Floaroma Meadow's second grunt gives the Works Key",
-                  "celestic_ruins": "the ruins are a room", "old_charm_delivery": "the Elder's scene, same flag", "sunyshore_lighthouse": "the lighthouse is a room"}
+# (menu-era events no walked map reaches any more: {key: why}, listed here only till their region retires them. Empty since
+#  12-12: Galar retired three, Sinnoh five)
+MENU_LEFTOVERS = {}
 missing = [k for k in story_events.EVENTS if k not in where and k not in _scene_events and k not in PARKED]
 check(not missing, f"every event has a button: missing {missing}")
 

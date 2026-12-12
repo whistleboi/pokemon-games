@@ -10,7 +10,6 @@ if not GS_MAKING:
     print("== " + _gs_from, flush=True)
 exec(open("dev/checks/paldea_b8_lib.py", encoding="utf-8").read())
 exec(open("dev/checks/paldea_b9_lib.py", encoding="utf-8").read())
-BATTLES = ("TrainerIntroState", "TrainerBattleState")
 K5 = ("MOSSUI_TOWN", "KITAKAMI", "APPLE_HILLS", "KITAKAMI_HALL", "KITAKAMI_REVELERS_ROAD")
 _SP = g.loader.area_data["STORY_PROGRESSION"]
 
