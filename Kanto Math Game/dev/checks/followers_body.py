@@ -21,7 +21,7 @@ fm = g.loader.area_data.get("FORM_MAP", {})
 SAME_LOOK = {"shadow", "single", "own_tempo"}            # (looks like its species in the games: the species' sheet is right)
 SAME_IDS = {7005, 3025}                                   # (Silvally Normal; Nown)
 NEEDS_ART = {6002, 6003, 7003, 7004, 8003, 10501, 3022, 3023, 3044}   # (no walking art anywhere yet: FOLLOWER_FORMS.md)
-NEEDS_ART_MEGA = {"154", "160", "227", "358", "478", "500", "652", "670", "689", "691", "718", "870"}
+NEEDS_ART_MEGA = {"227", "358", "478", "500", "689", "691", "718", "870"}
 NEEDS_ART_UNOWN = {"k"}
 CRYSTAL = 9201                                            # (Crystal Onix: its sheet is another worker's, 95_crystal.png)
 
