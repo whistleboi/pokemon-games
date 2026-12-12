@@ -240,3 +240,30 @@ Looked at (A38): every Paldea and Kitakami map's people, balls and land ways out
 ### Not looked at this sitting
 - Riding over the water and up the faces in the game (the reach was worked out on the walk grids; the story suites ride where the story needs it).
 - Glides: the game has none; everything Scarlet reaches by gliding is reached on foot or by a climb here.
+
+## Group 5: the look list (paldea-2, 12-11)
+
+Looked at (A39), on the game's own screen from part 18's save (Paldea finished): Cascarrafa's waterfalls, Levincia's edges, Kitakami Wilds, the League roof, Area Zero's way signs on the route walker, the lift room, the four shrine doors and rooms, the Terarium's escalator door and Savanna terrace, and each shop kind in Levincia, Cascarrafa and Mesagoza. Shops also checked against each shop's saved Bulbapedia page. Sheets in the notes folder, paldea2_look_pass/g5.
+
+### Findings
+1. **Cascarrafa's waterfalls don't draw.** Scarlet's falls down the town's tiers (22 pieces, rows 22-81, round the two waterwheel lifts at (92,52) and (56,68)) are particle effects (`effect/field/enviroment/area10/area10_waterfall_*.ptcl`), not models, so the export has nothing to draw. The walls and channels stand dry. A stand-in would be needed (a water sheet per fall, or a scrolling texture).
+2. **Shops against Bulbapedia:**
+   - "Gastronome En Famille" is misspelt: Scarlet's is **Gastronomie en Famille**. Its towns match (Levincia, Cascarrafa, Medali, Alfornada).
+   - Chansey Supply, Delibird Presents, Go-For-Broke Grill, Jade Palace Garden, Seabreeze Café, Seafood Fresco and Aquiesta match town for town.
+   - Missing against the pages: **Mesagoza** has no Artisan Bakery, Barato's, Every Wich Way or Sure Cans, and has 5 Seabreeze Café doors. **Artazon** has no Every Wich Way. **Cortondo** and **Porto Marinada** have no shop rooms; the pages list Artisan Bakery and Every Wich Way there, and Sure Cans in Porto Marinada. To be checked against the file's doors: a page's "Locations" text can over-list, and some may be cosmetic shops we shut on purpose.
+3. **Area Zero's signs overlap at the landing:** arriving on the Upper Field, the "Area Zero (Depths)" and "West Province (Area Three)" signs draw over each other. The Lower Field / Depths signs sit at the middle of each level's scattered drop and climb spots, as noted before.
+4. **The lift room reads "West Province (Area Three)"** (it's a room of West Three), and its way up to Area Zero is signed "Stairs". Scarlet's is the Zero Gate's lift.
+5. **Kitakami Wilds looks bare:** open orange ground with rocks, no forest. The 20,861 tiles with no ground (the map's shut middle) weren't on screen from any walked tile. The orange is the same ground colour as on the river banks (verify list).
+6. **The shrine doors have no door model:** each is a cliff tile with its label and marker, no Scarlet shrine door in the scene. Inside, each shrine is a flat 2D cave room, not a 3D scene.
+
+### Looked at, fine
+- Levincia: the north-west hills draw (brown hill and grass up to the city's edge), the west beach meets the boardwalk, and the city's floors join the terrain without gaps.
+- The League roof: the court's shape, the white parapets read as walls, and the way down at the south-west tip is marked. Geeta stays with her "Congratulations again, Champion" line (as built).
+- Area Zero on the route walker: the levels draw, and each drop and climb spot carries its level's sign. The Zero Lab door is signed.
+- The lift room: arriving down puts you by the lift, and the way out is marked.
+- The Terarium: the Academy hall's south end shows the escalators; the plaza's door by the Center; the Savanna terrace (grey walls 82-89 m) stands apart from the plaza floor, with no ramp (as noted).
+- Shops: the three shared rooms (shop, sandwich, eatery) draw right with their clerk, the same in every town.
+
+### Not looked at this sitting
+- Riding Cascarrafa's waterwheel lifts (whether they're walkable lifts in our map).
+- Every one of the ~100 shop rooms one by one (one per kind per town shot; titles checked by data).
