@@ -2756471,7 +2756471,7 @@
      "battle": {
       "name": "Elian",
       "class": "YOUNGSTER",
-      "sprite": "b2_youngster.png",
+      "sprite": "sd_youngster-gen9.png",
       "team": [
        917
       ],
@@ -2761950,7 +2761950,7 @@
      "battle": {
       "name": "Paula",
       "class": "HIKER",
-      "sprite": "b2_hiker.png",
+      "sprite": "sd_hiker-gen9.png",
       "team": [
        287
       ],
@@ -2762083,7 +2762083,7 @@
      "battle": {
       "name": "Iker",
       "class": "COURIER",
-      "sprite": "b2_depot_agent.png",
+      "sprite": "sd_courier.png",
       "team": [
        821
       ],
@@ -2762220,7 +2762220,7 @@
      "battle": {
       "name": "Luka",
       "class": "YOUNGSTER",
-      "sprite": "b2_youngster.png",
+      "sprite": "sd_youngster-gen9.png",
       "team": [
        833
       ],
@@ -2762414,7 +2762414,7 @@
      "battle": {
       "name": "Ruben",
       "class": "JANITOR",
-      "sprite": "b2_janitor.png",
+      "sprite": "sd_janitor-gen9.png",
       "team": [
        316
       ],
@@ -2769862,7 +2769862,7 @@
       "battle": {
        "name": "Team Star Grunt",
        "class": "GRUNT",
-       "sprite": "star_grunt_f.png",
+       "sprite": "sd_stargruntf-s.png",
        "team": [
         944
        ],
@@ -2769926,7 +2769926,7 @@
       "battle": {
        "name": "Team Star Grunt",
        "class": "GRUNT",
-       "sprite": "star_grunt_m.png",
+       "sprite": "sd_stargrunt-s.png",
        "team": [
         734
        ],
@@ -2772820,7 +2772820,7 @@
      "battle": {
       "name": "Simon",
       "class": "POKEMANIAC",
-      "sprite": "b2_pokefan_m.png",
+      "sprite": "sd_pokemaniac-gen9.png",
       "team": [
        443
       ],
@@ -2773583,7 +2773583,7 @@
      "battle": {
       "name": "Aday",
       "class": "YOUNGSTER",
-      "sprite": "b2_youngster.png",
+      "sprite": "sd_youngster-gen9.png",
       "team": [
        664
       ],
@@ -2774098,7 +2774098,7 @@
      "battle": {
       "name": "Alba",
       "class": "WAITRESS",
-      "sprite": "b2_waitress.png",
+      "sprite": "sd_waitress-gen9.png",
       "team": [
        172
       ],
@@ -2774402,7 +2774402,7 @@
      "battle": {
       "name": "David",
       "class": "BUSINESSMAN",
-      "sprite": "b2_clerk_m.png",
+      "sprite": "sd_officeworker-gen9.png",
       "team": [
        231
       ],
@@ -2774509,7 +2774509,7 @@
      "battle": {
       "name": "Alex",
       "class": "BACKPACKER",
-      "sprite": "b2_backpacker_m.png",
+      "sprite": "sd_backpacker-gen9.png",
       "team": [
        58,
        302
@@ -2774560,7 +2774560,7 @@
      "battle": {
       "name": "Angelines",
       "class": "CHEF",
-      "sprite": "b2_baker.png",
+      "sprite": "sd_cook-gen9.png",
       "team": [
        415,
        928
@@ -2774844,7 +2774844,7 @@
      "battle": {
       "name": "Sergio",
       "class": "BUSINESSMAN",
-      "sprite": "b2_clerk_m.png",
+      "sprite": "sd_officeworker-gen9.png",
       "team": [
        2058
       ],
@@ -2774893,7 +2774893,7 @@
      "battle": {
       "name": "Angel",
       "class": "COURIER",
-      "sprite": "b2_depot_agent.png",
+      "sprite": "sd_courier.png",
       "team": [
        54,
        942,
@@ -2775074,7 +2775074,7 @@
      "battle": {
       "name": "Roi",
       "class": "YOUNGSTER",
-      "sprite": "b2_youngster.png",
+      "sprite": "sd_youngster-gen9.png",
       "team": [
        401
       ],
@@ -2778513,7 +2778513,7 @@
       "battle": {
        "name": "O'Nare",
        "class": "GLITTERATI",
-       "sprite": "b2_lass.png",
+       "sprite": "sd_beauty-gen9.png",
        "team": [
         930,
         53
@@ -2778683,7 +2778683,7 @@
      "battle": {
       "name": "Adrian",
       "class": "BUSINESSMAN",
-      "sprite": "b2_clerk_m.png",
+      "sprite": "sd_officeworker-gen9.png",
       "team": [
        667
       ],
@@ -2778844,7 +2778844,7 @@
      "battle": {
       "name": "Irene",
       "class": "ARTIST",
-      "sprite": "b2_lady.png",
+      "sprite": "sd_artist-gen9.png",
       "team": [
        926
       ],
@@ -2779470,7 +2779470,7 @@
      "battle": {
       "name": "Laura",
       "class": "ARTIST",
-      "sprite": "b2_lady.png",
+      "sprite": "sd_artist-gen9.png",
       "team": [
        666
       ],
@@ -2780127,7 +2780127,7 @@
      "battle": {
       "name": "Andrea",
       "class": "MODEL",
-      "sprite": "b2_socialite.png",
+      "sprite": "sd_beauty-gen9.png",
       "team": [
        669
       ],
@@ -2780336,7 +2780336,7 @@
      "battle": {
       "name": "Noelia",
       "class": "MUSICIAN",
-      "sprite": "b2_guitarist.png",
+      "sprite": "sd_musician-gen9.png",
       "team": [
        848
       ],
@@ -2780465,7 +2780465,7 @@
      "battle": {
       "name": "Severino",
       "class": "BUSINESSMAN",
-      "sprite": "b2_clerk_m.png",
+      "sprite": "sd_officeworker-gen9.png",
       "team": [
        39,
        672
@@ -2780676,7 +2780676,7 @@
      "battle": {
       "name": "Alicia",
       "class": "MUSICIAN",
-      "sprite": "b2_guitarist.png",
+      "sprite": "sd_musician-gen9.png",
       "team": [
        174
       ],
@@ -2781322,7 +2781322,7 @@
      "battle": {
       "name": "Arnau",
       "class": "POKEMANIAC",
-      "sprite": "b2_pokefan_m.png",
+      "sprite": "sd_pokemaniac-gen9.png",
       "team": [
        246
       ],
@@ -2781531,7 +2781531,7 @@
      "battle": {
       "name": "Samuel",
       "class": "BACKPACKER",
-      "sprite": "b2_backpacker_m.png",
+      "sprite": "sd_backpacker-gen9.png",
       "team": [
        396
       ],
@@ -2781850,7 +2781850,7 @@
      "battle": {
       "name": "Alberto",
       "class": "WORKER",
-      "sprite": "b2_worker.png",
+      "sprite": "sd_worker-gen9.png",
       "team": [
        403
       ],
@@ -2783657,7 +2783657,7 @@
      "battle": {
       "name": "Alejandro",
       "class": "BLACK BELT",
-      "sprite": "b2_black_belt.png",
+      "sprite": "sd_blackbelt-gen9.png",
       "team": [
        744,
        915,
@@ -2791238,7 +2791238,7 @@
      "battle": {
       "name": "Armando",
       "class": "BLACK BELT",
-      "sprite": "b2_black_belt.png",
+      "sprite": "sd_blackbelt-gen9.png",
       "team": [
        453
       ],
@@ -2791560,7 +2791560,7 @@
      "battle": {
       "name": "Julen",
       "class": "YOUNGSTER",
-      "sprite": "b2_youngster.png",
+      "sprite": "sd_youngster-gen9.png",
       "team": [
        938,
        133
@@ -2792247,7 +2792247,7 @@
      "battle": {
       "name": "Carla",
       "class": "HIKER",
-      "sprite": "b2_hiker.png",
+      "sprite": "sd_hiker-gen9.png",
       "team": [
        322
       ],
@@ -2792296,7 +2792296,7 @@
      "battle": {
       "name": "Lucia",
       "class": "HIKER",
-      "sprite": "b2_hiker.png",
+      "sprite": "sd_hiker-gen9.png",
       "team": [
        837
       ],
@@ -2792824,7 +2792824,7 @@
      "battle": {
       "name": "Jaime",
       "class": "BACKPACKER",
-      "sprite": "b2_backpacker_m.png",
+      "sprite": "sd_backpacker-gen9.png",
       "team": [
        7043,
        397,
@@ -2793194,7 +2793194,7 @@
      "battle": {
       "name": "Iago",
       "class": "BLACK BELT",
-      "sprite": "b2_black_belt.png",
+      "sprite": "sd_blackbelt-gen9.png",
       "team": [
        870
       ],
@@ -2793448,7 +2793448,7 @@
      "battle": {
       "name": "Matias",
       "class": "POKEMANIAC",
-      "sprite": "b2_pokefan_m.png",
+      "sprite": "sd_pokemaniac-gen9.png",
       "team": [
        610
       ],
@@ -2796903,7 +2796903,7 @@
      "battle": {
       "name": "Marius",
       "class": "WORKER",
-      "sprite": "b2_worker.png",
+      "sprite": "sd_worker-gen9.png",
       "team": [
        100,
        81
@@ -2797018,7 +2797018,7 @@
      "battle": {
       "name": "Marina",
       "class": "HIKER",
-      "sprite": "b2_hiker.png",
+      "sprite": "sd_hiker-gen9.png",
       "team": [
        948
       ],
@@ -2797607,7 +2797607,7 @@
      "battle": {
       "name": "Ricard",
       "class": "JANITOR",
-      "sprite": "b2_janitor.png",
+      "sprite": "sd_janitor-gen9.png",
       "team": [
        88
       ],
@@ -2798057,7 +2798057,7 @@
      "battle": {
       "name": "Nerea",
       "class": "HIKER",
-      "sprite": "b2_hiker.png",
+      "sprite": "sd_hiker-gen9.png",
       "team": [
        185,
        215,
@@ -2798339,7 +2798339,7 @@
      "battle": {
       "name": "Roman",
       "class": "BLACK BELT",
-      "sprite": "b2_black_belt.png",
+      "sprite": "sd_blackbelt-gen9.png",
       "team": [
        935,
        214
@@ -2798502,7 +2798502,7 @@
      "battle": {
       "name": "Federico",
       "class": "POKEMANIAC",
-      "sprite": "b2_pokefan_m.png",
+      "sprite": "sd_pokemaniac-gen9.png",
       "team": [
        633
       ],
@@ -2798551,7 +2798551,7 @@
      "battle": {
       "name": "Antoni",
       "class": "BLACK BELT",
-      "sprite": "b2_black_belt.png",
+      "sprite": "sd_blackbelt-gen9.png",
       "team": [
        56
       ],
@@ -2798902,7 +2798902,7 @@
      "battle": {
       "name": "Iban",
       "class": "POKEMANIAC",
-      "sprite": "b2_pokefan_m.png",
+      "sprite": "sd_pokemaniac-gen9.png",
       "team": [
        371
       ],
@@ -2799231,7 +2799231,7 @@
      "battle": {
       "name": "Sofia",
       "class": "WAITRESS",
-      "sprite": "b2_waitress.png",
+      "sprite": "sd_waitress-gen9.png",
       "team": [
        876,
        316,
@@ -2799332,7 +2799332,7 @@
      "battle": {
       "name": "Ainhoa",
       "class": "MODEL",
-      "sprite": "b2_socialite.png",
+      "sprite": "sd_beauty-gen9.png",
       "team": [
        872
       ],
@@ -2802189,7 +2802189,7 @@
      "battle": {
       "name": "Felipe",
       "class": "SCIENTIST",
-      "sprite": "b2_scientist_m.png",
+      "sprite": "sd_scientist-gen9.png",
       "team": [
        316,
        81
@@ -2802272,7 +2802272,7 @@
      "battle": {
       "name": "Kevin",
       "class": "BACKPACKER",
-      "sprite": "b2_backpacker_m.png",
+      "sprite": "sd_backpacker-gen9.png",
       "team": [
        203
       ],
@@ -2802997,7 +2802997,7 @@
      "battle": {
       "name": "Alejandra",
       "class": "DRAGON TAMER",
-      "sprite": "b2_ace_trainer_f.png",
+      "sprite": "sd_dragontamer-gen9.png",
       "team": [
        885
       ],
@@ -2803284,7 +2803284,7 @@
      "battle": {
       "name": "Adam",
       "class": "COURIER",
-      "sprite": "b2_depot_agent.png",
+      "sprite": "sd_courier.png",
       "team": [
        878
       ],
@@ -2803349,7 +2803349,7 @@
      "battle": {
       "name": "Hernan",
       "class": "YOUNGSTER",
-      "sprite": "b2_youngster.png",
+      "sprite": "sd_youngster-gen9.png",
       "team": [
        434
       ],
@@ -2803783,7 +2803783,7 @@
      "battle": {
       "name": "Jon",
       "class": "BLACK BELT",
-      "sprite": "b2_black_belt.png",
+      "sprite": "sd_blackbelt-gen9.png",
       "team": [
        307
       ],
@@ -2804294,7 +2804294,7 @@
      "battle": {
       "name": "Mateo",
       "class": "BACKPACKER",
-      "sprite": "b2_backpacker_m.png",
+      "sprite": "sd_backpacker-gen9.png",
       "team": [
        133
       ],
@@ -2804575,7 +2804575,7 @@
      "battle": {
       "name": "Candina",
       "class": "MODEL",
-      "sprite": "b2_socialite.png",
+      "sprite": "sd_beauty-gen9.png",
       "team": [
        916,
        404
@@ -2808079,7 +2808079,7 @@
      "battle": {
       "name": "Asier",
       "class": "BACKPACKER",
-      "sprite": "b2_backpacker_m.png",
+      "sprite": "sd_backpacker-gen9.png",
       "team": [
        590
       ],
@@ -2808389,7 +2808389,7 @@
      "battle": {
       "name": "Esteban",
       "class": "BLACK BELT",
-      "sprite": "b2_black_belt.png",
+      "sprite": "sd_blackbelt-gen9.png",
       "team": [
        447
       ],
@@ -2808679,7 +2808679,7 @@
      "battle": {
       "name": "Mireia",
       "class": "MUSICIAN",
-      "sprite": "b2_guitarist.png",
+      "sprite": "sd_musician-gen9.png",
       "team": [
        52
       ],
@@ -2809103,7 +2809103,7 @@
      "battle": {
       "name": "Tristan",
       "class": "YOUNGSTER",
-      "sprite": "b2_youngster.png",
+      "sprite": "sd_youngster-gen9.png",
       "team": [
        757
       ],
@@ -2809309,7 +2809309,7 @@
      "battle": {
       "name": "Nicolas",
       "class": "SCIENTIST",
-      "sprite": "b2_scientist_m.png",
+      "sprite": "sd_scientist-gen9.png",
       "team": [
        132
       ],
@@ -2809342,7 +2809342,7 @@
      "battle": {
       "name": "Ahmed",
       "class": "COURIER",
-      "sprite": "b2_depot_agent.png",
+      "sprite": "sd_courier.png",
       "team": [
        278
       ],
@@ -2809549,7 +2809549,7 @@
      "battle": {
       "name": "Oriol",
       "class": "DRIVER",
-      "sprite": "b2_depot_agent.png",
+      "sprite": "sd_cabbie-gen9.png",
       "team": [
        822,
        931
@@ -2819179,7 +2819179,7 @@
      "battle": {
       "name": "Abel",
       "class": "WORKER",
-      "sprite": "b2_worker.png",
+      "sprite": "sd_worker-gen9.png",
       "team": [
        924
       ],
@@ -2819468,7 +2819468,7 @@
      "battle": {
       "name": "Javier",
       "class": "WORKER",
-      "sprite": "b2_worker.png",
+      "sprite": "sd_worker-gen9.png",
       "team": [
        479
       ],
@@ -2820318,7 +2820318,7 @@
      "battle": {
       "name": "Laia",
       "class": "DRAGON TAMER",
-      "sprite": "b2_ace_trainer_f.png",
+      "sprite": "sd_dragontamer-gen9.png",
       "team": [
        840
       ],
@@ -2820687,7 +2820687,7 @@
      "battle": {
       "name": "Saul",
       "class": "WAITER",
-      "sprite": "b2_waiter.png",
+      "sprite": "sd_waiter-gen9.png",
       "team": [
        447
       ],
@@ -2820874,7 +2820874,7 @@
      "battle": {
       "name": "Mario",
       "class": "BUSINESSMAN",
-      "sprite": "b2_clerk_m.png",
+      "sprite": "sd_officeworker-gen9.png",
       "team": [
        198,
        453,
@@ -2821104,7 +2821104,7 @@
      "battle": {
       "name": "Eleonor",
       "class": "CHEF",
-      "sprite": "b2_baker.png",
+      "sprite": "sd_cook-gen9.png",
       "team": [
        79
       ],
@@ -2821265,7 +2821265,7 @@
      "battle": {
       "name": "Pablo",
       "class": "DRIVER",
-      "sprite": "b2_depot_agent.png",
+      "sprite": "sd_cabbie-gen9.png",
       "team": [
        931
       ],
@@ -2821346,7 +2821346,7 @@
      "battle": {
       "name": "Salvador",
       "class": "JANITOR",
-      "sprite": "b2_janitor.png",
+      "sprite": "sd_janitor-gen9.png",
       "team": [
        747
       ],
@@ -2821475,7 +2821475,7 @@
      "battle": {
       "name": "Isabella",
       "class": "WAITRESS",
-      "sprite": "b2_waitress.png",
+      "sprite": "sd_waitress-gen9.png",
       "team": [
        54
       ],
@@ -2828033,7 +2828033,7 @@
      "battle": {
       "name": "Rebeca",
       "class": "DRAGON TAMER",
-      "sprite": "b2_ace_trainer_f.png",
+      "sprite": "sd_dragontamer-gen9.png",
       "team": [
        690,
        333,
@@ -2828086,7 +2828086,7 @@
      "battle": {
       "name": "Jonathan",
       "class": "BACKPACKER",
-      "sprite": "b2_backpacker_m.png",
+      "sprite": "sd_backpacker-gen9.png",
       "team": [
        585,
        234
@@ -2828188,7 +2828188,7 @@
      "battle": {
       "name": "Cristian",
       "class": "BUSINESSMAN",
-      "sprite": "b2_clerk_m.png",
+      "sprite": "sd_officeworker-gen9.png",
       "team": [
        707
       ],
@@ -2828542,7 +2828542,7 @@
      "battle": {
       "name": "Arturo",
       "class": "BACKPACKER",
-      "sprite": "b2_backpacker_m.png",
+      "sprite": "sd_backpacker-gen9.png",
       "team": [
        551
       ],
@@ -2828607,7 +2828607,7 @@
      "battle": {
       "name": "Omar",
       "class": "DRIVER",
-      "sprite": "b2_depot_agent.png",
+      "sprite": "sd_cabbie-gen9.png",
       "team": [
        965
       ],
@@ -2833930,7 +2833930,7 @@
      "battle": {
       "name": "Marta",
       "class": "DRAGON TAMER",
-      "sprite": "b2_ace_trainer_f.png",
+      "sprite": "sd_dragontamer-gen9.png",
       "team": [
        842
       ],
@@ -2834187,7 +2834187,7 @@
      "battle": {
       "name": "Cristobal",
       "class": "WORKER",
-      "sprite": "b2_worker.png",
+      "sprite": "sd_worker-gen9.png",
       "team": [
        97
       ],
@@ -2835400,7 +2835400,7 @@
      "battle": {
       "name": "Dario",
       "class": "POKEMANIAC",
-      "sprite": "b2_pokefan_m.png",
+      "sprite": "sd_pokemaniac-gen9.png",
       "team": [
        130
       ],
@@ -2835777,7 +2835777,7 @@
      "battle": {
       "name": "Oliver",
       "class": "WORKER",
-      "sprite": "b2_worker.png",
+      "sprite": "sd_worker-gen9.png",
       "team": [
        965
       ],
@@ -2835810,7 +2835810,7 @@
      "battle": {
       "name": "Angela",
       "class": "HIKER",
-      "sprite": "b2_hiker.png",
+      "sprite": "sd_hiker-gen9.png",
       "team": [
        2058
       ],
@@ -2836046,7 +2836046,7 @@
      "battle": {
       "name": "Herminio",
       "class": "BLACK BELT",
-      "sprite": "b2_black_belt.png",
+      "sprite": "sd_blackbelt-gen9.png",
       "team": [
        297
       ],
@@ -2836127,7 +2836127,7 @@
      "battle": {
       "name": "Efren",
       "class": "WORKER",
-      "sprite": "b2_worker.png",
+      "sprite": "sd_worker-gen9.png",
       "team": [
        874
       ],
@@ -2836448,7 +2836448,7 @@
      "battle": {
       "name": "Lidia",
       "class": "MUSICIAN",
-      "sprite": "b2_guitarist.png",
+      "sprite": "sd_musician-gen9.png",
       "team": [
        402
       ],
@@ -2836692,7 +2836692,7 @@
      "battle": {
       "name": "Celia",
       "class": "HIKER",
-      "sprite": "b2_hiker.png",
+      "sprite": "sd_hiker-gen9.png",
       "team": [
        933,
        297,
@@ -2837037,7 +2837037,7 @@
      "battle": {
       "name": "Lander",
       "class": "BACKPACKER",
-      "sprite": "b2_backpacker_m.png",
+      "sprite": "sd_backpacker-gen9.png",
       "team": [
        859
       ],
@@ -2837617,7 +2837617,7 @@
      "battle": {
       "name": "Eva",
       "class": "DRAGON TAMER",
-      "sprite": "b2_ace_trainer_f.png",
+      "sprite": "sd_dragontamer-gen9.png",
       "team": [
        841
       ],
@@ -2848273,7 +2848273,7 @@
      "battle": {
       "name": "Gregorio",
       "class": "POKEMANIAC",
-      "sprite": "b2_pokefan_m.png",
+      "sprite": "sd_pokemaniac-gen9.png",
       "team": [
        147
       ],
@@ -2848391,7 +2848391,7 @@
      "battle": {
       "name": "Fabio",
       "class": "BLACK BELT",
-      "sprite": "b2_black_belt.png",
+      "sprite": "sd_blackbelt-gen9.png",
       "team": [
        701
       ],
@@ -2848656,7 +2848656,7 @@
      "battle": {
       "name": "Claudia",
       "class": "MUSICIAN",
-      "sprite": "b2_guitarist.png",
+      "sprite": "sd_musician-gen9.png",
       "team": [
        585,
        40
@@ -2848707,7 +2848707,7 @@
      "battle": {
       "name": "Renardo",
       "class": "SCIENTIST",
-      "sprite": "b2_scientist_m.png",
+      "sprite": "sd_scientist-gen9.png",
       "team": [
        88
       ],
@@ -2848821,7 +2848821,7 @@
      "battle": {
       "name": "Elias",
       "class": "BLACK BELT",
-      "sprite": "b2_black_belt.png",
+      "sprite": "sd_blackbelt-gen9.png",
       "team": [
        286,
        214
@@ -2849141,7 +2849141,7 @@
      "battle": {
       "name": "Beltran",
       "class": "YOUNGSTER",
-      "sprite": "b2_youngster.png",
+      "sprite": "sd_youngster-gen9.png",
       "team": [
        418
       ],
@@ -2852098,7 +2852098,7 @@
      "battle": {
       "name": "Virginia",
       "class": "DRAGON TAMER",
-      "sprite": "b2_ace_trainer_f.png",
+      "sprite": "sd_dragontamer-gen9.png",
       "team": [
        444
       ],
@@ -2852147,7 +2852147,7 @@
      "battle": {
       "name": "Mikel",
       "class": "POKEMANIAC",
-      "sprite": "b2_pokefan_m.png",
+      "sprite": "sd_pokemaniac-gen9.png",
       "team": [
        935,
        442
@@ -2852395,7 +2852395,7 @@
      "battle": {
       "name": "Aina",
       "class": "WAITRESS",
-      "sprite": "b2_waitress.png",
+      "sprite": "sd_waitress-gen9.png",
       "team": [
        281
       ],
@@ -2852460,7 +2852460,7 @@
      "battle": {
       "name": "Juan",
       "class": "SCIENTIST",
-      "sprite": "b2_scientist_m.png",
+      "sprite": "sd_scientist-gen9.png",
       "team": [
        180
       ],
@@ -2852797,7 +2852797,7 @@
      "battle": {
       "name": "Fatima",
       "class": "HIKER",
-      "sprite": "b2_hiker.png",
+      "sprite": "sd_hiker-gen9.png",
       "team": [
        203
       ],
@@ -2853134,7 +2853134,7 @@
      "battle": {
       "name": "Joaquin",
       "class": "COURIER",
-      "sprite": "b2_depot_agent.png",
+      "sprite": "sd_courier.png",
       "team": [
        627
       ],
@@ -2856456,7 +2856456,7 @@
      "battle": {
       "name": "Pol",
       "class": "COURIER",
-      "sprite": "b2_depot_agent.png",
+      "sprite": "sd_courier.png",
       "team": [
        279
       ],
@@ -2862551,7 +2862551,7 @@
      "battle": {
       "name": "Leire",
       "class": "HIKER",
-      "sprite": "b2_hiker.png",
+      "sprite": "sd_hiker-gen9.png",
       "team": [
        740
       ],
@@ -2862874,7 +2862874,7 @@
      "battle": {
       "name": "Andre",
       "class": "COURIER",
-      "sprite": "b2_depot_agent.png",
+      "sprite": "sd_courier.png",
       "team": [
        823
       ],
@@ -2862923,7 +2862923,7 @@
      "battle": {
       "name": "Helena",
       "class": "HIKER",
-      "sprite": "b2_hiker.png",
+      "sprite": "sd_hiker-gen9.png",
       "team": [
        423,
        423
@@ -2862958,7 +2862958,7 @@
      "battle": {
       "name": "Mar",
       "class": "HIKER",
-      "sprite": "b2_hiker.png",
+      "sprite": "sd_hiker-gen9.png",
       "team": [
        750
       ],
@@ -2863668,7 +2863668,7 @@
      "battle": {
       "name": "Sara",
       "class": "MUSICIAN",
-      "sprite": "b2_guitarist.png",
+      "sprite": "sd_musician-gen9.png",
       "team": [
        849
       ],
@@ -2866516,7 +2866516,7 @@
      "battle": {
       "name": "Nil",
       "class": "BACKPACKER",
-      "sprite": "b2_backpacker_m.png",
+      "sprite": "sd_backpacker-gen9.png",
       "team": [
        470,
        981
@@ -2866647,7 +2866647,7 @@
      "battle": {
       "name": "Estela",
       "class": "HIKER",
-      "sprite": "b2_hiker.png",
+      "sprite": "sd_hiker-gen9.png",
       "team": [
        340
       ],
@@ -2866869,7 +2866869,7 @@
      "battle": {
       "name": "Alfonso",
       "class": "COURIER",
-      "sprite": "b2_depot_agent.png",
+      "sprite": "sd_courier.png",
       "team": [
        334,
        673,
@@ -2866938,7 +2866938,7 @@
      "battle": {
       "name": "Daniel",
       "class": "BUSINESSMAN",
-      "sprite": "b2_clerk_m.png",
+      "sprite": "sd_officeworker-gen9.png",
       "team": [
        215,
        335
@@ -2867486,7 +2867486,7 @@
      "battle": {
       "name": "Ander",
       "class": "WAITER",
-      "sprite": "b2_waiter.png",
+      "sprite": "sd_waiter-gen9.png",
       "team": [
        712
       ],
@@ -2867639,7 +2867639,7 @@
      "battle": {
       "name": "Tomas",
       "class": "JANITOR",
-      "sprite": "b2_janitor.png",
+      "sprite": "sd_janitor-gen9.png",
       "team": [
        317
       ],
@@ -2867720,7 +2867720,7 @@
      "battle": {
       "name": "Salma",
       "class": "MODEL",
-      "sprite": "b2_socialite.png",
+      "sprite": "sd_beauty-gen9.png",
       "team": [
        570,
        426
@@ -2867755,7 +2867755,7 @@
      "battle": {
       "name": "Elsa",
       "class": "WAITRESS",
-      "sprite": "b2_waitress.png",
+      "sprite": "sd_waitress-gen9.png",
       "team": [
        53
       ],
@@ -2868285,7 +2868285,7 @@
      "battle": {
       "name": "Isaac",
       "class": "SCIENTIST",
-      "sprite": "b2_scientist_m.png",
+      "sprite": "sd_scientist-gen9.png",
       "team": [
        82
       ],
@@ -2868318,7 +2868318,7 @@
      "battle": {
       "name": "Sheila",
       "class": "MUSICIAN",
-      "sprite": "b2_guitarist.png",
+      "sprite": "sd_musician-gen9.png",
       "team": [
        922
       ],
@@ -2872318,7 +2872318,7 @@
      "battle": {
       "name": "Edgar",
       "class": "COURIER",
-      "sprite": "b2_depot_agent.png",
+      "sprite": "sd_courier.png",
       "team": [
        225
       ],
@@ -2872367,7 +2872367,7 @@
      "battle": {
       "name": "Nancy",
       "class": "HIKER",
-      "sprite": "b2_hiker.png",
+      "sprite": "sd_hiker-gen9.png",
       "team": [
        844
       ],
@@ -2872624,7 +2872624,7 @@
      "battle": {
       "name": "Julia",
       "class": "MUSICIAN",
-      "sprite": "b2_guitarist.png",
+      "sprite": "sd_musician-gen9.png",
       "team": [
        849
       ],
@@ -2873301,7 +2873301,7 @@
      "battle": {
       "name": "Anna",
       "class": "DRAGON TAMER",
-      "sprite": "b2_ace_trainer_f.png",
+      "sprite": "sd_dragontamer-gen9.png",
       "team": [
        148
       ],
@@ -2873350,7 +2873350,7 @@
      "battle": {
       "name": "Marcos",
       "class": "BLACK BELT",
-      "sprite": "b2_black_belt.png",
+      "sprite": "sd_blackbelt-gen9.png",
       "team": [
        923
       ],
@@ -2873447,7 +2873447,7 @@
      "battle": {
       "name": "Martin",
       "class": "COURIER",
-      "sprite": "b2_depot_agent.png",
+      "sprite": "sd_courier.png",
       "team": [
        2057
       ],
@@ -2874294,7 +2874294,7 @@
      "battle": {
       "name": "Carolina",
       "class": "ARTIST",
-      "sprite": "b2_lady.png",
+      "sprite": "sd_artist-gen9.png",
       "team": [
        671,
        779,
@@ -2875140,7 +2875140,7 @@
      "battle": {
       "name": "Tania",
       "class": "ARTIST",
-      "sprite": "b2_lady.png",
+      "sprite": "sd_artist-gen9.png",
       "team": [
        457,
        478
@@ -2875399,7 +2875399,7 @@
      "battle": {
       "name": "Roger",
       "class": "BLACK BELT",
-      "sprite": "b2_black_belt.png",
+      "sprite": "sd_blackbelt-gen9.png",
       "team": [
        57
       ],
@@ -2875608,7 +2875608,7 @@
      "battle": {
       "name": "Luisa",
       "class": "DRAGON TAMER",
-      "sprite": "b2_ace_trainer_f.png",
+      "sprite": "sd_dragontamer-gen9.png",
       "team": [
        997
       ],
@@ -2875705,7 +2875705,7 @@
      "battle": {
       "name": "Sayid",
       "class": "BLACK BELT",
-      "sprite": "b2_black_belt.png",
+      "sprite": "sd_blackbelt-gen9.png",
       "team": [
        308
       ],
@@ -2880004,7 +2880004,7 @@
      "battle": {
       "name": "Izan",
       "class": "COURIER",
-      "sprite": "b2_depot_agent.png",
+      "sprite": "sd_courier.png",
       "team": [
        966
       ],
@@ -2883705,7 +2883705,7 @@
      "battle": {
       "name": "Domingo",
       "class": "SCIENTIST",
-      "sprite": "b2_scientist_m.png",
+      "sprite": "sd_scientist-gen9.png",
       "team": [
        101
       ],
@@ -2883786,7 +2883786,7 @@
      "battle": {
       "name": "Adan",
       "class": "YOUNGSTER",
-      "sprite": "b2_youngster.png",
+      "sprite": "sd_youngster-gen9.png",
       "team": [
        49,
        205
@@ -2883917,7 +2883917,7 @@
      "battle": {
       "name": "Tamara",
       "class": "DRAGON TAMER",
-      "sprite": "b2_ace_trainer_f.png",
+      "sprite": "sd_dragontamer-gen9.png",
       "team": [
        372,
        705,
@@ -2883954,7 +2883954,7 @@
      "battle": {
       "name": "Aitor",
       "class": "BACKPACKER",
-      "sprite": "b2_backpacker_m.png",
+      "sprite": "sd_backpacker-gen9.png",
       "team": [
        405
       ],
@@ -2884199,7 +2884199,7 @@
      "battle": {
       "name": "Daniela",
       "class": "HIKER",
-      "sprite": "b2_hiker.png",
+      "sprite": "sd_hiker-gen9.png",
       "team": [
        450,
        745
@@ -2884429,7 +2884429,7 @@
      "battle": {
       "name": "Joel",
       "class": "COURIER",
-      "sprite": "b2_depot_agent.png",
+      "sprite": "sd_courier.png",
       "team": [
        750
       ],
@@ -2885077,7 +2885077,7 @@
      "battle": {
       "name": "Pau",
       "class": "BACKPACKER",
-      "sprite": "b2_backpacker_m.png",
+      "sprite": "sd_backpacker-gen9.png",
       "team": [
        673
       ],
@@ -2885139,7 +2885139,7 @@
      "battle": {
       "name": "Rocio",
       "class": "HIKER",
-      "sprite": "b2_hiker.png",
+      "sprite": "sd_hiker-gen9.png",
       "team": [
        947
       ],
@@ -2885548,7 +2885548,7 @@
      "battle": {
       "name": "Jacobo",
       "class": "BLACK BELT",
-      "sprite": "b2_black_belt.png",
+      "sprite": "sd_blackbelt-gen9.png",
       "team": [
        766,
        57
@@ -2885895,7 +2885895,7 @@
      "battle": {
       "name": "Eric",
       "class": "WORKER",
-      "sprite": "b2_worker.png",
+      "sprite": "sd_worker-gen9.png",
       "team": [
        26,
        405,
@@ -2894361,7 +2894361,7 @@
      "battle": {
       "name": "Tatiana",
       "class": "MUSICIAN",
-      "sprite": "b2_guitarist.png",
+      "sprite": "sd_musician-gen9.png",
       "team": [
        40,
        402,
@@ -2894518,7 +2894518,7 @@
      "battle": {
       "name": "Jordi",
       "class": "POKEMANIAC",
-      "sprite": "b2_pokefan_m.png",
+      "sprite": "sd_pokemaniac-gen9.png",
       "team": [
        636,
        603
@@ -2894569,7 +2894569,7 @@
      "battle": {
       "name": "Ester",
       "class": "OFFICE_LADY",
-      "sprite": "b2_clerk_f.png",
+      "sprite": "sd_officeworkerf-gen9.png",
       "team": [
        308
       ],
@@ -2894650,7 +2894650,7 @@
      "battle": {
       "name": "Desiree",
       "class": "ARTIST",
-      "sprite": "b2_lady.png",
+      "sprite": "sd_artist-gen9.png",
       "team": [
        576
       ],
@@ -2897853,7 +2897853,7 @@
      "battle": {
       "name": "Blanca",
       "class": "ARTIST",
-      "sprite": "b2_lady.png",
+      "sprite": "sd_artist-gen9.png",
       "team": [
        779,
        671
@@ -2897952,7 +2897952,7 @@
      "battle": {
       "name": "Alexia",
       "class": "MODEL",
-      "sprite": "b2_socialite.png",
+      "sprite": "sd_beauty-gen9.png",
       "team": [
        758,
        873,
@@ -2898023,7 +2898023,7 @@
      "battle": {
       "name": "Lola",
       "class": "CHEF",
-      "sprite": "b2_baker.png",
+      "sprite": "sd_cook-gen9.png",
       "team": [
        930
       ],
@@ -2898197,7 +2898197,7 @@
      "battle": {
       "name": "Fernando",
       "class": "BLACK BELT",
-      "sprite": "b2_black_belt.png",
+      "sprite": "sd_blackbelt-gen9.png",
       "team": [
        454,
        2057,
@@ -2902034,7 +2902034,7 @@
      "battle": {
       "name": "Ignacio",
       "class": "SCIENTIST",
-      "sprite": "b2_scientist_m.png",
+      "sprite": "sd_scientist-gen9.png",
       "team": [
        462,
        89,
@@ -2902071,7 +2902071,7 @@
      "battle": {
       "name": "Sebastian",
       "class": "BLACK BELT",
-      "sprite": "b2_black_belt.png",
+      "sprite": "sd_blackbelt-gen9.png",
       "team": [
        448
       ],
@@ -2902152,7 +2902152,7 @@
      "battle": {
       "name": "Markel",
       "class": "BACKPACKER",
-      "sprite": "b2_backpacker_m.png",
+      "sprite": "sd_backpacker-gen9.png",
       "team": [
        943,
        134,
@@ -2902269,7 +2902269,7 @@
      "battle": {
       "name": "Manuela",
       "class": "HIKER",
-      "sprite": "b2_hiker.png",
+      "sprite": "sd_hiker-gen9.png",
       "team": [
        323,
        702,
@@ -2902725,7 +2902725,7 @@
      "battle": {
       "name": "Xabier",
       "class": "COURIER",
-      "sprite": "b2_depot_agent.png",
+      "sprite": "sd_courier.png",
       "team": [
        398
       ],
@@ -2902983,7 +2902983,7 @@
      "battle": {
       "name": "Elisabet",
       "class": "DRAGON TAMER",
-      "sprite": "b2_ace_trainer_f.png",
+      "sprite": "sd_dragontamer-gen9.png",
       "team": [
        334
       ],
@@ -2903064,7 +2903064,7 @@
      "battle": {
       "name": "Roberto",
       "class": "SCIENTIST",
-      "sprite": "b2_scientist_m.png",
+      "sprite": "sd_scientist-gen9.png",
       "team": [
        135
       ],
@@ -2907290,7 +2907290,7 @@
      "battle": {
       "name": "Irma",
       "class": "CHEF",
-      "sprite": "b2_baker.png",
+      "sprite": "sd_cook-gen9.png",
       "team": [
        286,
        591,
@@ -2909694,7 +2909694,7 @@
      "battle": {
       "name": "Leticia",
       "class": "DRAGON TAMER",
-      "sprite": "b2_ace_trainer_f.png",
+      "sprite": "sd_dragontamer-gen9.png",
       "team": [
        714,
        612
@@ -2909793,7 +2909793,7 @@
      "battle": {
       "name": "Luna",
       "class": "HIKER",
-      "sprite": "b2_hiker.png",
+      "sprite": "sd_hiker-gen9.png",
       "team": [
        934
       ],
@@ -2910434,7 +2910434,7 @@
      "battle": {
       "name": "Yaiza",
       "class": "MODEL",
-      "sprite": "b2_socialite.png",
+      "sprite": "sd_beauty-gen9.png",
       "team": [
        615,
        91,
@@ -2910551,7 +2910551,7 @@
      "battle": {
       "name": "Oscar",
       "class": "DRIVER",
-      "sprite": "b2_depot_agent.png",
+      "sprite": "sd_cabbie-gen9.png",
       "team": [
        879
       ],
@@ -2911244,7 +2911244,7 @@
      "battle": {
       "name": "Ivan",
       "class": "BUSINESSMAN",
-      "sprite": "b2_clerk_m.png",
+      "sprite": "sd_officeworker-gen9.png",
       "team": [
        419
       ],
@@ -2912512,7 +2912512,7 @@
      "battle": {
       "name": "Jan",
       "class": "WAITER",
-      "sprite": "b2_waiter.png",
+      "sprite": "sd_waiter-gen9.png",
       "team": [
        26
       ],
@@ -2912561,7 +2912561,7 @@
      "battle": {
       "name": "Valentina",
       "class": "CHEF",
-      "sprite": "b2_baker.png",
+      "sprite": "sd_cook-gen9.png",
       "team": [
        930
       ],
@@ -2917407,7 +2917407,7 @@
      "battle": {
       "name": "Paloma",
       "class": "DRAGON TAMER",
-      "sprite": "b2_ace_trainer_f.png",
+      "sprite": "sd_dragontamer-gen9.png",
       "team": [
        715
       ],
@@ -2917536,7 +2917536,7 @@
      "battle": {
       "name": "Gema",
       "class": "DRAGON TAMER",
-      "sprite": "b2_ace_trainer_f.png",
+      "sprite": "sd_dragontamer-gen9.png",
       "team": [
        691
       ],
@@ -2917758,7 +2917758,7 @@
      "battle": {
       "name": "Diana",
       "class": "DRAGON TAMER",
-      "sprite": "b2_ace_trainer_f.png",
+      "sprite": "sd_dragontamer-gen9.png",
       "team": [
        706
       ],
@@ -2917807,7 +2917807,7 @@
      "battle": {
       "name": "Yanira",
       "class": "HIKER",
-      "sprite": "b2_hiker.png",
+      "sprite": "sd_hiker-gen9.png",
       "team": [
        553
       ],
@@ -2917936,7 +2917936,7 @@
      "battle": {
       "name": "Guillermo",
       "class": "POKEMANIAC",
-      "sprite": "b2_pokefan_m.png",
+      "sprite": "sd_pokemaniac-gen9.png",
       "team": [
        247,
        80,
@@ -2918578,7 +2918578,7 @@
      "battle": {
       "name": "Julio",
       "class": "BACKPACKER",
-      "sprite": "b2_backpacker_m.png",
+      "sprite": "sd_backpacker-gen9.png",
       "team": [
        136
       ],
@@ -2921607,7 +2921607,7 @@
      "battle": {
       "name": "Paco",
       "class": "DRIVER",
-      "sprite": "b2_depot_agent.png",
+      "sprite": "sd_cabbie-gen9.png",
       "team": [
        553,
        437,
@@ -2927104,7 +2927104,7 @@
         "battle": {
          "name": "AI Professor Sada",
          "class": "BOSS",
-         "sprite": "sada.png",
+         "sprite": "sd_sada-ai.png",
          "team": [
           988,
           985,
@@ -2927158,7 +2927158,7 @@
         "battle": {
          "name": "AI Professor Turo",
          "class": "BOSS",
-         "sprite": "b2_scientist_m.png",
+         "sprite": "sd_turo-ai.png",
          "team": [
           994,
           991,
@@ -2960972,7 +2960972,7 @@
       "battle": {
        "name": "Perrin",
        "class": "PHOTOGRAPHER",
-       "sprite": "b2_lass.png",
+       "sprite": "perrin.png",
        "team": [
         164,
         470
@@ -2963602,7 +2963602,7 @@
       "battle": {
        "name": "Hideko",
        "class": "KITAKAMI_TRAINER",
-       "sprite": "sd_madame-gen8.png",
+       "sprite": "sd_yukito-hideko.png",
        "team": [
         609,
         473
@@ -2963657,7 +2963657,7 @@
         "second_trainer": {
          "name": "Yukito",
          "class": "KITAKAMI_TRAINER",
-         "sprite": "oldman.png",
+         "sprite": "sd_yukito-hideko.png",
          "team": [
           24,
           110
@@ -2963668,7 +2963668,8 @@
          ],
          "rewards": {
           "balls": 8
-         }
+         },
+         "in_first_picture": true
         }
        }
       }
@@ -2963714,7 +2963715,7 @@
       "battle": {
        "name": "Muramasa",
        "class": "OGRE CLAN",
-       "sprite": "b2_black_belt.png",
+       "sprite": "sd_ogreclan.png",
        "team": [
         94,
         342,
@@ -2964513,7 +2964514,7 @@
       "battle": {
        "name": "Shinsaku",
        "class": "RUFFIAN",
-       "sprite": "b2_roughneck.png",
+       "sprite": "sd_ruffian.png",
        "team": [
         194,
         23
@@ -2964551,7 +2964552,7 @@
       "battle": {
        "name": "Shinsaku",
        "class": "RUFFIAN",
-       "sprite": "b2_roughneck.png",
+       "sprite": "sd_ruffian.png",
        "team": [
         194,
         23
@@ -2965354,7 +2965355,7 @@
       "battle": {
        "name": "O'Nare",
        "class": "GLITTERATI",
-       "sprite": "b2_lass.png",
+       "sprite": "sd_beauty-gen9.png",
        "team": [
         53
        ],
@@ -2968035,7 +2968036,7 @@
       "battle": {
        "name": "Raikiri",
        "class": "OGRE CLAN",
-       "sprite": "b2_roughneck.png",
+       "sprite": "sd_ogreclan.png",
        "team": [
         26,
         476,
@@ -2968182,7 +2968183,7 @@
       "battle": {
        "name": "Kaya",
        "class": "DELINQUENT",
-       "sprite": "exdy_punktrainer_f.png",
+       "sprite": "sd_delinquentf2-gen9.png",
        "team": [
         261,
         273
@@ -2968220,7 +2968221,7 @@
       "battle": {
        "name": "Kaya",
        "class": "DELINQUENT",
-       "sprite": "exdy_punktrainer_f.png",
+       "sprite": "sd_delinquentf2-gen9.png",
        "team": [
         261,
         273
@@ -2968606,7 +2968607,7 @@
       "battle": {
        "name": "O'Nare",
        "class": "GLITTERATI",
-       "sprite": "b2_lass.png",
+       "sprite": "sd_beauty-gen9.png",
        "team": [
         53
        ],
@@ -2968730,7 +2968731,7 @@
       "battle": {
        "name": "Kaname",
        "class": "DELINQUENT",
-       "sprite": "exdy_punktrainer_f.png",
+       "sprite": "sd_delinquentf2-gen9.png",
        "team": [
         167,
         744
@@ -2968768,7 +2968769,7 @@
       "battle": {
        "name": "Kaname",
        "class": "DELINQUENT",
-       "sprite": "exdy_punktrainer_f.png",
+       "sprite": "sd_delinquentf2-gen9.png",
        "team": [
         167,
         744
@@ -2970533,7 +2970534,7 @@
       "battle": {
        "name": "Tomo",
        "class": "COURIER",
-       "sprite": "b2_depot_agent.png",
+       "sprite": "sd_courier.png",
        "team": [
         931,
         931,
@@ -2970573,7 +2970574,7 @@
       "battle": {
        "name": "Tomo",
        "class": "COURIER",
-       "sprite": "b2_depot_agent.png",
+       "sprite": "sd_courier.png",
        "team": [
         931,
         931,
@@ -2971019,7 +2971020,7 @@
       "battle": {
        "name": "Kento",
        "class": "RUFFIAN",
-       "sprite": "b2_roughneck.png",
+       "sprite": "sd_ruffian.png",
        "team": [
         228,
         624
@@ -2971057,7 +2971058,7 @@
       "battle": {
        "name": "Kento",
        "class": "RUFFIAN",
-       "sprite": "b2_roughneck.png",
+       "sprite": "sd_ruffian.png",
        "team": [
         228,
         624
@@ -2971129,7 +2971130,7 @@
       "battle": {
        "name": "Kosuke",
        "class": "BACKPACKER",
-       "sprite": "b2_backpacker_m.png",
+       "sprite": "sd_backpacker-gen9.png",
        "team": [
         736,
         2012
@@ -2971167,7 +2971168,7 @@
       "battle": {
        "name": "Kosuke",
        "class": "BACKPACKER",
-       "sprite": "b2_backpacker_m.png",
+       "sprite": "sd_backpacker-gen9.png",
        "team": [
         736,
         2012
@@ -2971500,7 +2971501,7 @@
       "battle": {
        "name": "Rio",
        "class": "DELINQUENT",
-       "sprite": "exdy_punktrainer_f.png",
+       "sprite": "sd_delinquentf2-gen9.png",
        "team": [
         220
        ],
@@ -2971536,7 +2971537,7 @@
       "battle": {
        "name": "Rio",
        "class": "DELINQUENT",
-       "sprite": "exdy_punktrainer_f.png",
+       "sprite": "sd_delinquentf2-gen9.png",
        "team": [
         220
        ],
@@ -2975627,7 +2975628,7 @@
       "battle": {
        "name": "Munechika",
        "class": "OGRE CLAN",
-       "sprite": "b2_roughneck.png",
+       "sprite": "sd_ogreclan.png",
        "team": [
         424,
         925,
@@ -2975689,7 +2975690,7 @@
       "battle": {
        "name": "Kotetsu",
        "class": "OGRE CLAN",
-       "sprite": "b2_roughneck.png",
+       "sprite": "sd_ogreclan.png",
        "team": [
         214,
         475,
@@ -2975884,7 +2975885,7 @@
       "battle": {
        "name": "Mikiya",
        "class": "RUFFIAN",
-       "sprite": "b2_roughneck.png",
+       "sprite": "sd_ruffian.png",
        "team": [
         109,
         218
@@ -2975922,7 +2975923,7 @@
       "battle": {
        "name": "Mikiya",
        "class": "RUFFIAN",
-       "sprite": "b2_roughneck.png",
+       "sprite": "sd_ruffian.png",
        "team": [
         109,
         218
@@ -2976735,7 +2976736,7 @@
       "battle": {
        "name": "Miyu",
        "class": "HIKER",
-       "sprite": "b2_hiker.png",
+       "sprite": "sd_hiker-gen9.png",
        "team": [
         2004,
         2006
@@ -2976773,7 +2976774,7 @@
       "battle": {
        "name": "Miyu",
        "class": "HIKER",
-       "sprite": "b2_hiker.png",
+       "sprite": "sd_hiker-gen9.png",
        "team": [
         2004,
         2006
@@ -2977192,7 +2977193,7 @@
       "battle": {
        "name": "Kunitsuna",
        "class": "OGRE CLAN",
-       "sprite": "b2_roughneck.png",
+       "sprite": "sd_ogreclan.png",
        "team": [
         703,
         76,
@@ -2979458,7 +2979459,7 @@
       "battle": {
        "name": "Mutsumi",
        "class": "DELINQUENT",
-       "sprite": "exdy_punktrainer_f.png",
+       "sprite": "sd_delinquentf2-gen9.png",
        "team": [
         262,
         207
@@ -2979496,7 +2979497,7 @@
       "battle": {
        "name": "Mutsumi",
        "class": "DELINQUENT",
-       "sprite": "exdy_punktrainer_f.png",
+       "sprite": "sd_delinquentf2-gen9.png",
        "team": [
         262,
         207
@@ -2979664,7 +2979665,7 @@
       "battle": {
        "name": "Yoshiyuki",
        "class": "POKEMANIAC",
-       "sprite": "b2_pokefan_m.png",
+       "sprite": "sd_pokemaniac-gen9.png",
        "team": [
         2057,
         980
@@ -2979702,7 +2979703,7 @@
       "battle": {
        "name": "Yoshiyuki",
        "class": "POKEMANIAC",
-       "sprite": "b2_pokefan_m.png",
+       "sprite": "sd_pokemaniac-gen9.png",
        "team": [
         2057,
         980
@@ -2982970,7 +2982971,7 @@
       "battle": {
        "name": "Masamune",
        "class": "OGRE CLAN",
-       "sprite": "b2_roughneck.png",
+       "sprite": "sd_ogreclan.png",
        "team": [
         861,
         282,
@@ -2983306,7 +2983307,7 @@
       "battle": {
        "name": "Kazuhiro",
        "class": "BUSINESSMAN",
-       "sprite": "b2_clerk_m.png",
+       "sprite": "sd_officeworker-gen9.png",
        "team": [
         876,
         820
@@ -2983344,7 +2983345,7 @@
       "battle": {
        "name": "Kazuhiro",
        "class": "BUSINESSMAN",
-       "sprite": "b2_clerk_m.png",
+       "sprite": "sd_officeworker-gen9.png",
        "team": [
         876,
         820
@@ -2985360,7 +2985361,7 @@
       "battle": {
        "name": "Hasebe",
        "class": "OGRE CLAN",
-       "sprite": "b2_roughneck.png",
+       "sprite": "sd_ogreclan.png",
        "team": [
         186,
         272,
@@ -2985555,7 +2985556,7 @@
       "battle": {
        "name": "Airi",
        "class": "DRAGON TAMER",
-       "sprite": "b2_ace_trainer_f.png",
+       "sprite": "sd_dragontamer-gen9.png",
        "team": [
         147,
         782
@@ -2985593,7 +2985594,7 @@
       "battle": {
        "name": "Airi",
        "class": "DRAGON TAMER",
-       "sprite": "b2_ace_trainer_f.png",
+       "sprite": "sd_dragontamer-gen9.png",
        "team": [
         147,
         782
@@ -2987881,7 +2987882,7 @@
       "battle": {
        "name": "Kanemitsu",
        "class": "OGRE CLAN",
-       "sprite": "b2_roughneck.png",
+       "sprite": "sd_ogreclan.png",
        "team": [
         38,
         275,
@@ -2987964,7 +2987965,7 @@
       "battle": {
        "name": "Hokuto",
        "class": "BLACK BELT",
-       "sprite": "b2_black_belt.png",
+       "sprite": "sd_blackbelt-gen9.png",
        "team": [
         532,
         533
@@ -2988002,7 +2988003,7 @@
       "battle": {
        "name": "Hokuto",
        "class": "BLACK BELT",
-       "sprite": "b2_black_belt.png",
+       "sprite": "sd_blackbelt-gen9.png",
        "team": [
         532,
         533
@@ -3005878,7 +3005879,7 @@
         "battle": {
          "name": "Kieran",
          "class": "BB_CHAMPION",
-         "sprite": "kieran.png",
+         "sprite": "sd_kieran-champion.png",
          "team": [
           186,
           149,
@@ -3033964,7 +3033965,7 @@
       "battle": {
        "name": "Kieran",
        "class": "PKMN_TRAINER",
-       "sprite": "kieran.png",
+       "sprite": "sd_kieran-champion.png",
        "team": [
         1024
        ],
