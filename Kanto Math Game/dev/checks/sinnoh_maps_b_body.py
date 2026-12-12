@@ -791,6 +791,7 @@ _b = next((tuple(b) for b in _vr[0]["boxes"] for d in ((1, 0), (-1, 0), (0, 1), 
            and (b[0] + d[0], b[1] + d[1]) not in r.run.floor.decor), None)
 _d = next(d for d in ((1, 0), (-1, 0), (0, 1), (0, -1)) if _b and r.run.floor.walkable(_b[0] - d[0], _b[1] - d[1])
           and r.run.floor.tile(_b[0] + d[0], _b[1] + d[1]) == 1 and (_b[0] + d[0], _b[1] + d[1]) not in r.run.floor.decor) if _b else None
+r.run.floor.movers = [m for m in r.run.floor.movers if m.kind != "wild"]   # (a wild Pokemon wandering onto the next tile stops the boulder: one run in many failed here, 12-12)
 _moved = bool(_b) and r._push_box(_b, *_d) and str(r.run.floor.decor.get((_b[0] + _d[0], _b[1] + _d[1]), "")).startswith("box:")
 story.last_area_key = "SINNOH_ROUTE_223"
 r = route("VICTORY_ROAD_SINNOH", "SINNOH_ROUTE_223")
@@ -1701,6 +1702,29 @@ check(len(_rift) == 1 and _rift[0]["event"].get("travel") == "PRELUDE_BEACH" and
       and len(_npos) == len(_jub["people"]) and _npos[_jub["people"].index(_rift[0])] == (24, 44)
       and os.path.exists("assets/graphics/dungeon/effects/space_time_rift.png"),
       "the Space-Time Rift to Hisui stands in Jubilife's plaza (24, 44) after the League, a trip to Prelude Beach")
+
+# (12-12, the hub) Shellos and Gastrodon east of Mt. Coronet are the East Sea form, by Platinum's own encounter data; Route 218
+# is West Sea. On the map already, kept as the battle starts; Tuber Jared's two East and one West; their own walking sheets
+from src.pokemon import variants as _var
+_want = {"PASTORIA_CITY": 9009, "SINNOH_ROUTE_212": 9009, "SINNOH_ROUTE_213": 9009, "SINNOH_ROUTE_224": 9009, "CANALAVE_CITY": 422,
+         "SINNOH_ROUTE_205": 422, "SINNOH_ROUTE_218": 422, "VALLEY_WINDWORKS": 422, "FUEGO_IRONWORKS": 422}
+_got = {a: _var.for_new(g, mk(422), a).id for a in _want}
+_r213 = route("SINNOH_ROUTE_213", "PASTORIA_CITY")
+_r213._wild_for_pool = lambda rng, kind=None: mk(422)
+_em = _r213._make_wild(__import__("random").Random(1))
+del _r213._wild_for_pool
+_eb = _WBS(g, _em, "SINNOH_ROUTE_218").opponent_pokemon
+_jared = next(t for t in _area["SINNOH_ROUTE_213"]["trainer_pool"] if t["name"] == "Tuber Jared")
+_fol = "assets/graphics/dungeon/followers/"
+if os.environ.get("EAST_SHOT"):
+    _ms = [mk(422), _em, mk(423), mk(9010)]
+    g.screen.fill((90, 150, 100))
+    for _i, _m in enumerate(_ms):
+        g.screen.blit(_r213._follower_img(_m, (0, 1)), (60 + _i * 150, 60)); g.screen.blit(_m.image, (30 + _i * 300, 200))
+    pygame.image.save(g.screen, os.environ["EAST_SHOT"])
+check(_got == _want and _em.id == 9009 and _eb.id == 9009 and _jared["team"] == [9009, 9009, 422]
+      and all(os.path.exists(f"{_fol}{s}{n}_east.png") for s in ("", "shiny/") for n in (422, 423)),
+      f"East Sea Shellos: {_got}; on Route 213's map {_em.id}, in its battle {_eb.id}; Jared {_jared['team']}")
 
 g.walk_towns = False
 print(f"##### {fails} failures")

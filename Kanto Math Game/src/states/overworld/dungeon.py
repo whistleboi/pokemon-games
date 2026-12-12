@@ -2173,7 +2173,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 if got is not None:
                     return got
             from src.world import meals as _meals   # (an Encounter Power meal: its type turns up more; Paldea, 12-07)
-            return _meals.pick(self.game, lambda: self._wild_for_pool(rng))
+            mon = _meals.pick(self.game, lambda: self._wild_for_pool(rng))
+            from src.pokemon import variants as _variants   # (its born form on the map too: an East Sea Shellos, 12-12)
+            return _variants.for_new(self.game, mon, self.area_key) if mon is not None else None
         finally:
             if keep is not None:
                 story.story_flags[flag] = keep

@@ -5,7 +5,8 @@ that id: sprites/pokemon/<id>.png, back/, shiny/, back/shiny/), so the rest of t
 - by gender: a female Oinkologne or Indeedee is its Female form (its own stats and Abilities);
 - by chance: Low Key Toxtricity (twelve of the 25 natures in the games: 12/25 here, our Pokemon have no nature),
   Three-Segment Dudunsparce and Maushold's Family of Three (1 in 100), Tatsugiri's three looks (a third each);
-- by place: Shellos and Gastrodon are the East Sea form in Paldea's east (its East Province and East Paldean Sea).
+- by place: Shellos and Gastrodon are the East Sea form in Paldea's east (its East Province and East Paldean Sea) and in
+  Sinnoh's (SINNOH_EAST).
 """
 import random
 
@@ -20,9 +21,16 @@ EVOLVES = {9009: 9010}   # (an East Sea Shellos evolves into an East Sea Gastrod
 ALL = set(FEMALE.values()) | {LOW_KEY, THREE_SEGMENT, FAMILY_OF_THREE, 9007, 9008} | set(EAST.values())
 
 
-def east_paldea(area_key):
+# Sinnoh's east, from Platinum's own encounter data (each place's Shellos / Gastrodon form, pl_enc_data.narc at +140: 100 =
+# East Sea, 0 = West Sea). West: Canalave, Routes 205 and 218 (both its sides), Valley Windworks, Fuego Ironworks.
+SINNOH_EAST = {"PASTORIA_CITY", "SUNYSHORE_CITY", "GREAT_MARSH", "LAKE_VALOR"} | {
+    f"SINNOH_ROUTE_{n}" for n in (208, 209, 210, 212, 213, 214, 215, 222, 223, 224, 225, 226, 227, 228, 229, 230)}
+
+
+def east_sea(area_key):
+    """Is this a place whose Shellos and Gastrodon are the East Sea form?"""
     a = str(area_key or "").upper()
-    return a.startswith("PALDEA_") and ("_EAST_" in a or a.startswith("PALDEA_EAST"))
+    return a in SINNOH_EAST or (a.startswith("PALDEA_") and ("_EAST_" in a or a.startswith("PALDEA_EAST")))
 
 
 def pick(species, gender=None, area_key=None, rng=random):
@@ -39,7 +47,7 @@ def pick(species, gender=None, area_key=None, rng=random):
     if species == TATSUGIRI:
         return rng.choice(TATSUGIRI_LOOKS)
     if species in EAST:
-        return EAST[species] if east_paldea(area_key) else None
+        return EAST[species] if east_sea(area_key) else None
     return None
 
 
@@ -75,6 +83,9 @@ def for_new(game, mon, area_key=None, rng=random):
         sid = int(getattr(mon, "id", 0) or 0)
     except (TypeError, ValueError):
         return mon
+    if getattr(mon, "_born", False):   # (picked already, as it was put on the map: not a second time as the battle starts)
+        return mon
+    mon._born = True
     if sid in ALL or (getattr(mon, "form", "normal") or "normal") != "normal":
         return mon
     fid = pick(sid, getattr(mon, "gender", None), area_key, rng)
