@@ -1634,6 +1634,7 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
         "dialogue": {"player_won": ["Klawf shrank back to its normal size and scurried off.",
                                     "Arven: You did it! The Herba Mystica's ours! Mabosstiff, hang on - I'll make you a sandwich.",
                                     "Arven: Here, your partner gets one too. It looks so happy!",
+                                    "Your ride learned to Dash! Hold Shift out in the wild to race along on its back.",
                                     "Arven: That's one Titan down. I'll mark the next one on your map."],
                      "player_lost": ["Arven: That herb made it way tougher. Rest up and we'll try again."]}}},
     "paldea_brassius": {"flag": "pd_brassius", "heal": True,   # (Artazon's Gym Leader on the windmill court, once the ten Sunflora are back: 12-07)
@@ -1665,6 +1666,7 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
         "is_boss_battle": True, "no_catch": True, "totem": {"aura": {"SPA": 1, "SPE": 1}},
         "dialogue": {"player_won": ["Bombirdier shrank back down and flew away.",
                                     "Arven: Another Herba Mystica! Mabosstiff, sandwich time - and one for your partner, too.",
+                                    "Your ride learned to Swim! It can carry you across the water now.",
                                     "Arven: That's two Titans down. I'll mark the next one on your map."],
                      "player_lost": ["Arven: The herb made it way tougher. Rest up and we'll try again."]}}},
     "paldea_mela": {"flag": "pd_mela_1", "heal": True, "battle": {   # (the Schedar Squad's boss, after the Star Barrage: 12-07)
@@ -1691,6 +1693,7 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
         "is_boss_battle": True, "no_catch": True, "totem": {"aura": {"DEF": 1, "SPD": 1}},
         "dialogue": {"player_won": ["Orthworm shrank back down and slithered away.",
                                     "Arven: Herba Mystica number three! Mabosstiff's going to love this one.",
+                                    "Your ride learned the High Jump! It can leap up the lower rock faces now.",
                                     "Arven: I'll mark the next Titan on your map. See you there!"],
                      "player_lost": ["Arven: The herb made it super tough. Rest up and we'll try again."]}}},
     "paldea_iono_fan_1": {"flag": "pd_walksabout_1", "heal": True,   # (Iono's Gym Test, round 1 found: a fan battles you on stream, 12-07)
@@ -1762,6 +1765,7 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
         "is_boss_battle": True, "no_catch": True, "totem": {"aura": {"ATK": 1, "DEF": 1}},
         "dialogue": {"player_won": ["Great Tusk shrank back down and wandered off into the desert.",
                                     "Arven: Herba Mystica number four! One more and Mabosstiff's back to its old self.",
+                                    "Your ride learned to Glide! It can sail down off steep rock faces now.",
                                     "Arven: I'll mark the last Titan on your map. Thanks, really."],
                      "player_lost": ["Arven: The herb made it even stronger. Rest up and we'll try again."]}}},
     "paldea_iron_treads_1": {"flag": "pd_tusk_1", "battle": {"movesets": {"990": ["RAPID-SPIN", "IRON-HEAD", "KNOCK-OFF", "STOMPING-TANTRUM"]},   # (Serebii's Titan page, F3 12-10)
@@ -1776,6 +1780,7 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
         "is_boss_battle": True, "no_catch": True, "totem": {"aura": {"ATK": 1, "DEF": 1}},
         "dialogue": {"player_won": ["Iron Treads shrank back down and wandered off into the desert.",
                                     "Arven: Herba Mystica number four! One more and Mabosstiff's back to its old self.",
+                                    "Your ride learned to Glide! It can sail down off steep rock faces now.",
                                     "Arven: I'll mark the last Titan on your map. Thanks, really."],
                      "player_lost": ["Arven: The herb made it even stronger. Rest up and we'll try again."]}}},
     "paldea_nemona_3": {"flag": "pd_nemona_3", "heal": True,   # (Levincia's Gym lobby, before Iono's test: the third Gym; 12-08)

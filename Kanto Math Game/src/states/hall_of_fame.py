@@ -75,6 +75,12 @@ class HallOfFameState(GameState):
                 _then = then
                 self.then = lambda said, t=_then: t(["Every Pokemon on your team received the Alola Champion Ribbon!"]
                                                     + list(said or []))
+        if self.region == "PALDEA":   # (12-12, Scarlet / Violet: each Pokemon that beat Geeta with you; an entry in the crater has them already)
+            from src.world import alola_ribbons
+            if alola_ribbons.give(self.team, "PALDEA_CHAMPION"):
+                _then = then
+                self.then = lambda said, t=_then: t(["Every Pokemon on your team received the Paldea Champion Ribbon!"]
+                                                    + list(said or []))
         record(game, self.region, self.team)
         self.t0 = pygame.time.get_ticks()
         self.skip = 0          # (time skipped ahead by taps)

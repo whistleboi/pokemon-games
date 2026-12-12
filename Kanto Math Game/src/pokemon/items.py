@@ -734,6 +734,7 @@ OTHER_TEXT = {
     "LAPRAS_PADDLE": "Calls Lapras to carry you across the water. Registered to the Ride Pager.",
     "ROLLER_SKATES": "Wear them to glide around at speed. Kalos's paths are made for skating.",
     "PIKACHU_CAP": "A cap that belongs to a Pikachu in Pikachu Valley. It's looking for its owner.",
+    "SPORTY_CAP": "The cap given to the first winner of the Academy Ace Tournament. Wear it with pride!",
     "ZYGARDE_CELL": "A Cell of Zygarde. Collect them in the Zygarde Cube to put Zygarde together.",
     "ZYGARDE_CUBE": "A case that stores Zygarde Cells and Cores, and teaches Zygarde new moves.",
     "UP_GRADE": "A clear little device. Give it to Porygon and it evolves into Porygon2.",

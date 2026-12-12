@@ -13,6 +13,8 @@ Which ride, by what you're doing (active()):
   (src/world/hisui_rides.current: Wyrdeer till you pick, Ursaluna, Sneasler, or on foot); towns on foot.
 - Alola: on the water Lapras (the Lapras Paddle), or Sharpedo while you run (al_ride_sharpedo); on the routes Tauros
   while you run (al_ride_tauros); Mudsdale on Route 12's rough ground (al_ride_mudsdale, the map's "ride_ground").
+- Paldea: Koraidon / Miraidon (src/world/paldea_rides.py; its walking sheet at half size): out in the wild while you run,
+  in the air, and on the water.
 - Kalos: Rhyhorn, Mamoswine or Skiddo while you're on it (xy_ride_rhyhorn / _mamoswine / _skiddo, batch 15's rides).
 """
 import os
@@ -42,8 +44,10 @@ SEATS = {   # (fx across its outline where you sit; sink: how far into its back 
     "sneasler": ((0.5, 0), (0.55, 0.06), (0.45, 0.06), (0.5, 0.08)),
     "braviary": ((0.5, 0), (0.56, 0.06), (0.44, 0.06), (0.5, 0.08)),
     "ursaluna": ((0.5, 0), (0.60, 0.06), (0.40, 0.06), (0.5, 0.08)),
+    "koraidon": ((0.5, 0), (0.56, 0.06), (0.44, 0.06), (0.5, 0.08)),
+    "miraidon": ((0.5, 0), (0.56, 0.06), (0.44, 0.06), (0.5, 0.08)),
 }
-WATER = {"lapras", "sharpedo", "basculegion"}
+WATER = {"lapras", "sharpedo", "basculegion", "koraidon_water", "miraidon_water"}   # ("<ride>_water": the same sheet and seat, swimming; 12-12)
 ROWS = {(0, 1): 0, (-1, 0): 1, (1, 0): 2, (0, -1): 3}
 _cache = {}
 
@@ -52,7 +56,7 @@ def _sheet(game, name):
     key = ("sheet", name)
     if key not in _cache:
         base = getattr(getattr(game, "assets", None), "assets_dir", None) or "assets"
-        path = os.path.join(base, "graphics", "dungeon", "rides", name + ".png")
+        path = os.path.join(base, "graphics", "dungeon", "rides", name.replace("_water", "") + ".png")
         try:
             img = pygame.image.load(path)
             _cache[key] = img.convert_alpha() if pygame.display.get_surface() is not None else img
@@ -108,6 +112,15 @@ def active(state):
             return "basculegion" if _flag(story, "hi_ride_basculegion") else None
         from src.world import hisui_rides   # (the land ride the Celestica Flute picked - Wyrdeer till you pick: Hisui 12-02)
         return (hisui_rides.current(story) if wild else None) or None
+    if region == "PALDEA":
+        from src.world import paldea_rides   # (12-12)
+        name = paldea_rides.mount(story)
+        if not name or paldea_rides.crater(getattr(state, "area_key", None)):
+            return None
+        if water:
+            return name + "_water"
+        outdoors = _area(state).get("area_type") == "wild_route" and str(_area(state).get("battle_type") or "") != "cave"
+        return name if paldea_rides.air(state) or (outdoors and _running()) else None
     if region == "ALOLA":
         if water:
             if _running() and _flag(story, "al_ride_sharpedo"):
@@ -157,7 +170,7 @@ def compose(game, name, facing, col, rider_cell):
     mb = mount.get_bounding_rect()
     rb = rider_cell.get_bounding_rect()
     me = rider_cell.subsurface((rb.x, rb.y, rb.w, max(1, int(rb.h * CUT))))
-    fx, fy = SEATS.get(name, SEATS["tauros"])[row]
+    fx, fy = SEATS.get(name.replace("_water", ""), SEATS["tauros"])[row]
     sx = mb.x + int(mb.w * fx)
     top = _back(mount, sx, mb)   # (the top of its back there - a tail or a horn standing up doesn't count)
     if row == 0:   # (facing you, behind its head: your head and shoulders over it)
