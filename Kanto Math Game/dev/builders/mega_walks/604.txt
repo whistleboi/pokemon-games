@@ -1,0 +1,111 @@
+// Mega Eelektross: the eel's head and its sail, the pale floating body, two arms ending in round sucker mouths, the curled tail
+# 101010
+w cfe4e2 d5efe1
+v 91abae a9c8b6
+g 4e6f7c 4f7d66
+b 206273 31a473
+B 103141 107352
+o de7352 de738b
+O 9c3110 9c315a
+y ffd500 d5ff6a
+W ffffff
+t eedea4 d5f6ff
+T c5ac7b b4d5e6
+l f2ff59
+soft wvyl 4e6f7c 4f7d66
+soft tT 837341 7394ac
+lift front 0,15,9,30 | 22,15,32,30
+lift side 4,17,12,26 | 7,25,12,30 20,25,28,30
+lift back 0,15,8,29 | 23,15,32,29
+[front]
+..............##|
+.............#vb|
+.............#bb|
+............#TbB|
+...........#TtbB|
+...........#Ttbb|
+............#bbb|
+...........#bbby|
+..........#bbbyy|
+..........#bbbby|
+.........#bbbybb|
+.........#byybbb|
+........#yyoybbb|
+........#yo#ybbb|
+........#byyyooo|
+....###.#Bboo###|
+..##www##BoW####|
+.#wwwwww##oo####|
+.#wwwwwww#OoW###|
+#wwylwwww##OOOOO|
+#wwwoooow#W####W|
+#wwoWWWoow#w#www|
+#woWWWWWow#wwwww|
+#voWWlWWov#wwyww|
+#vOllllvOv#vwwww|
+.#OvvlvvO#gvvwww|
+..#OvvvO#.#gvvvv|
+...#OOO#.#w#gggg|
+....###..#vw####|
+..........##....|
+[side]
+.......................##......
+......................#vb#.....
+..................####bb#......
+.............#####bbbbB#.......
+..........###bbbbbbBBT#........
+........##bbbbbBBBTTtTT#.......
+.......#bbbbbBB#TtttTt#..##....
+......#bbbbyybbB#T#TT#..#vw#...
+.....#bbbyyybbybb##.#..#wwvw#..
+....#bbyyOoy#bbybB#....#w##vw#.
+...#oobyo##yybbbyB#....##..#w#.
+..#oooobbyyybbbbbB#.......#ww#.
+.#Wo##oobbbbbBbbybB#.....#wwv#.
+.#oO##WoBBBBB#BbbbB#.....#wwv#.
+..#OOOO#####.#BbbyB##...#wwv#..
+..#W##W#....#wBbbbBww####wwv#..
+...#..#.....#wwBbbBwwwwwwwwv#..
+......####..#wwwBBwylwwwwwwv#..
+.....#oooo##vwwwwwlywwwwwvv#...
+....#oWWWoo#wwwwwwwwwwwwvvv#...
+....#oWWWWowwyywyywywwwvvv#....
+....#OllllOwwyywyywywwvvvg#....
+....#OWvvWOvwwwwwwwwvvvvg#.....
+....#OOvvOOvvvwwwvvvvvgg#......
+.....#OOOO#gvvvvvvvvggg##......
+......####vw#ggvgggg##vw#......
+.......#wvyv##.####.#vyvw#.....
+......#wwvv#.........##vww#....
+.......###.............###.....
+[back]
+..............##|
+.............#vb|
+.............#bb|
+............#TbB|
+...........#TtbB|
+...........#Ttbb|
+..........##bbbb|
+.........#bbbbbb|
+........#bbybbbb|
+........#bbbbvbb|
+.......#bybbbvvb|
+.......#bbbbbbbb|
+.......#bybbbbbb|
+.......#Bbbbbbbb|
+.......#BbybbbbB|
+....###.#Bbbbb##|
+..##www##BBbb#ww|
+.#wwwwwww#BB#wwv|
+.#wwwwwwww##w#wv|
+#wwwyywwwwwww#ww|
+#wwwyywwwwwww#ww|
+#vwwwwwwylwww#wv|
+#vwwyywwlywww#wv|
+#vvwyywwwwww#wwv|
+#Ovvwwwwwwww#wwv|
+.#Ovvvwwwwwwwwvv|
+..#OOvv#vvwwwvvv|
+...####.#gvvvvvv|
+.......#wv#ggggg|
+........##.#####|
