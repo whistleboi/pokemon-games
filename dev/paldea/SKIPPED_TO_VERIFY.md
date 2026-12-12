@@ -683,3 +683,10 @@ Still to verify:
 - Not re-exported with the barricades: Glaseado (1 panel by Navi) and Dalizapa (6 panels by Navi; a cave scene drawn from below). From those maps, those panels don't show.
 - Navi's second way in from Glaseado (27-36, 1-10) is kept: open ground in Scarlet's terrain with nothing placed there, but the file's only exit event for the base is the Tagtree gate. Check it in Scarlet.
 
+## Final pass, plan 2 group 3 fixes: the caves (paldea-2, 12-11)
+- Oni's Maw's crater stays Oni Mountain's map (Dreaded Den mouth, Kieran's battle, 5 balls). The Maw's pockets join it by mouths: walked as one with the crater, but on two maps. 6 Maw tiles (scraps) stay unreached.
+- Alfornada Cavern: South Six's low passage under the upper floor is a pair of link pads (38,160) <-> (104,162), not walked. Scarlet walks it under the 228-290 m floor. Scraps of 9 tiles or less stay apart. The mouth onto Alfornada keeps the height map's flat rock colour on its outside ground (it was in the shots before, not from the leak).
+- The DLC leak is fixed in the tools (svblockout.paldea_own), but only Alfornada Cavern was re-cut and re-exported. These Paldea maps still draw Terarium/Kitakami pieces until re-exported, mostly 100-270 m up or 130 m underground: Area Four 23, Alfornada 4, South Six 49, South Sea 1 69, South Sea 2 15. Their walk grids may change slightly on a re-cut (decks/walls from those pieces).
+- Kitakami's outdoor maps draw their rivers, lakes and falls in the export's beige: the shader water has no picture. Seen at Infernal Pass from Oni Mountain's cave. The export now draws them as water, but only the four caves were re-exported. The outdoor maps need a scenes-only re-export.
+- Dalizapa's dark fog holds only over its tunnel's tiles. Stepping out of the passage onto its slopes switches straight to the outdoor sky; there's no fade.
+- Cave covermesh caps are left out of cave scenes. From outside, the game may draw them over a cave mouth; ours shows the mouth open.
