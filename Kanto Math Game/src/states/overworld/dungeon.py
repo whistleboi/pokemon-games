@@ -1424,12 +1424,30 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             f.movers = [m for m in f.movers if not (m.kind == "figure" and isinstance(m.payload, dict)
                                                     and str(m.payload.get("text", "")).strip() in names)]
 
+    def _companion_spots(self):
+        """Who is walking with you and where: [(name, tile they step from, tile they stand on, the tile ahead of them)].
+        On the flat map a step behind your Pokemon; in the live 3D view one step more, since your Pokemon is drawn a tile
+        further back there (12-12). Nobody whose tile someone ahead of them still has: they come out from behind you."""
+        if not hasattr(self, "_ctrail"):
+            return []
+        out, back = [], 2 if self._dl_live() else 1
+        for i, who in enumerate(self._companions()):
+            j = i + back
+            if j < len(self._ctrail) and self._ctrail[j] not in (self.run.player, self.partner, *self._ctrail[:j]):
+                out.append((who, self._ctrail_from[j], self._ctrail[j], self._ctrail[j - 1]))
+        return out
+
+    def _companion_img(self, who, way):
+        """Someone walking with you, facing `way`, stepping while you step."""
+        frame = (1 + 2 * (self.steps % 2)) if self.anim > STEP_FRAMES // 2 else 0
+        if who == "Dragonite":
+            return self._mon_img(149, way)
+        if who == "Rui":
+            return self._sheet_frame("orre_partner_rui.png", way, frame=frame)
+        return self._figure_img({"text": who}, way, frame)
+
     def _companion_at(self, tile):
-        names = self._companions()
-        for i, who in enumerate(names):
-            if i + 1 < len(self._ctrail) and self._ctrail[i + 1] == tile and tile != self.run.player and tile != self.partner:
-                return who
-        return None
+        return next((who for who, _from, to, _ahead in self._companion_spots() if to == tile), None)
 
     def _talk_companion(self, who):
         """Talking to someone walking with you: this floor's line of theirs (their figure's), else a word in passing."""
@@ -6366,19 +6384,13 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                     img = white(img)
             _trail[len(drawn)] = (self.partner_from, self.partner)
             drawn.append((r.bottom, img, img.get_rect(midbottom=(r.centerx, r.bottom - 2))))
-        for _ci, _who in enumerate(self._companions() if me is not None and not self._backdrop and not surfing else ()):
-            (fx, fy), (tx, ty) = self._ctrail_from[_ci + 1], self._ctrail[_ci + 1]
-            if (tx, ty) in (self.run.player, self.partner):
-                continue                                  # (not out yet: they come out from behind you)
+        for _who, (fx, fy), (tx, ty), ahead in (self._companion_spots() if me is not None and not self._backdrop and not surfing else ()):
             r = pygame.Rect(int(ox + (fx + (tx - fx) * k) * TILE), int(oy + (fy + (ty - fy) * k) * TILE), TILE, TILE)
-            ahead = self._ctrail[_ci] if _ci else self.partner
             way = (ahead[0] - tx, ahead[1] - ty)
             way = (max(-1, min(1, way[0])), 0) if way[0] else (0, max(-1, min(1, way[1])) or 1)
-            img = (self._mon_img(149, way) if _who == "Dragonite"
-                   else self._sheet_frame("orre_partner_rui.png", way, frame=(1 + 2 * (self.steps % 2)) if self.anim > STEP_FRAMES // 2 else 0)
-                   if _who == "Rui" else self._figure_img({"text": _who}, way, (1 + 2 * (self.steps % 2)) if self.anim > STEP_FRAMES // 2 else 0))
+            img = self._companion_img(_who, way)
             if img is not None:
-                _trail[len(drawn)] = (self._ctrail_from[_ci + 1], self._ctrail[_ci + 1])
+                _trail[len(drawn)] = ((fx, fy), (tx, ty))
                 drawn.append((r.bottom, img, img.get_rect(midbottom=(r.centerx, r.bottom - 2))))
         if me is not None and surfing:  # on the sea: you ride your Pokemon (a hop on and off)
             drawn += self._surf_draw(me, pr, at, k)
