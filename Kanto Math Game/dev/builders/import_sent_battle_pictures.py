@@ -6,7 +6,7 @@ drawing a pixel or two aside is moved onto it, so the Pokemon doesn't shift. Run
 import os
 import re
 
-from PIL import Image, ImageChops
+from PIL import Image
 
 GAME = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(GAME, "assets", "graphics", "sprites", "pokemon")
@@ -27,7 +27,7 @@ def load(path):
     im = Image.open(path).convert("RGBA")
     if im.size == (192, 192):
         half = im.resize((96, 96), Image.NEAREST)
-        if ImageChops.difference(half.resize(im.size, Image.NEAREST), im).getbbox():
+        if half.resize(im.size, Image.NEAREST).tobytes() != im.tobytes():   # (tobytes: getbbox on RGBA sees only alpha)
             raise SystemExit(f"{path}: not a clean 2x picture")
         im = half
     if im.size != (96, 96):
