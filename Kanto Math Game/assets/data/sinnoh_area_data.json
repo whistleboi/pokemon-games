@@ -64,22 +64,11 @@
       "Their leader, Cyrus, has plans that threaten all of Sinnoh.",
       "Should you learn anything... find me."
     ],
-    "sinnoh_looker_galactic_tip": [
-      "Looker: Team Galactic is operating out of Veilstone City.",
-      "Their headquarters is behind the game corner.",
-      "Be careful. These people are not ordinary criminals."
-    ],
     "sinnoh_cynthia_hm": [
       "Cynthia: You look like a capable trainer.",
       "Team Galactic has been cutting down trees and blocking roads.",
       "Take this — it lets your Pokémon learn Cut.",
       "You received HM CUT!"
-    ],
-    "sinnoh_cynthia_celestic": [
-      "Cynthia: The ruins here tell the story of Sinnoh's origin.",
-      "Dialga controls time. Palkia controls space.",
-      "And at the top of Mt. Coronet... the Spear Pillar.",
-      "That is where Team Galactic intends to awaken them."
     ],
     "sinnoh_celestic_elder": ["Elder: The painting in our ruins shows the three Pokemon of the lakes.", "Elder: Uxie, Mesprit and Azelf keep the time and space of Sinnoh in balance.", "Elder: If Team Galactic captures them, that balance shatters. Please, protect the lakes."],
     "sinnoh_riley_intro": [
@@ -130,12 +119,6 @@
     ],
     "sinnoh_barry_rival_won": ["{rival_name}: Ugh! I lost again!", "You're seriously the best. I'm gonna catch up, I promise!"],
     "sinnoh_barry_rival_lost": ["{rival_name}: Yes! I finally beat you!", "I told you I've been training! Now I'm gonna beat the Champion too!"],
-    "sinnoh_old_charm_deliver": [
-      "You delivered the Old Charm to the elder at Celestic Town.",
-      "The elder smiled warmly. 'Thank you, dear. This belonged to my family.'",
-      "As thanks, she shared the ancient knowledge of Surf with your Pokémon.",
-      "You received the ability to use SURF!"
-    ],
     "sinnoh_regigigas_awakening": [
       "The statue in the Snowpoint Temple begins to tremble...",
       "Ancient power fills the room as Regigigas stirs from its thousand-year slumber!",
@@ -1329,8 +1312,7 @@
         "explore_options": [
             {"text": "Heal", "action": "HEAL"},
             {"text": "Shop", "action": "SHOP"},
-            {"text": "Flower Shop", "action": "NPC", "target": "berry_shop", "door": "flower"},
-            {"text": "Drive off Galactic Grunt", "action": "NPC", "target": "galactic_windworks_grunt", "flag_condition": "not windworks_cleared"}
+            {"text": "Flower Shop", "action": "NPC", "target": "berry_shop", "door": "flower"}
         ],
         "next_area": "SINNOH_ROUTE_205",
         "on_enter_event": null,
@@ -1440,7 +1422,6 @@
             {"text": "Gym", "action": "GYM"},
             {"text": "Game Corner", "action": "GAMECORNER"},
             {"text": "Galactic Veilstone HQ", "action": "TRAVEL", "target_area": "TEAM_GALACTIC_HQ", "item_condition": "GALACTIC_KEY"},
-            {"text": "Talk to Looker", "action": "NPC", "target": "looker_veilstone", "condition": "has_cobble_badge"},
             {"text": "Warehouse Underpass", "action": "EVENT", "color": "GOLD", "condition": ["galactic_lake_acuity_cleared", "not:has_item:GALACTIC_KEY", "not:galactic_hq_cleared"], "event": {"lines": ["A Galactic Grunt is guarding the underpass beneath the Galactic Warehouse.", "Grunt: The boss has all three lake Pokémon now! Nobody gets into HQ!"], "flag": "got_galactic_key", "battle": {"name": "Galactic Grunt", "class": "GALACTIC_GRUNT", "sprite": "galactic_grunt.png", "team": [41, 434], "rewards": {"balls": 3, "GALACTIC_KEY": 1}, "dialogue": {"player_won": ["Grunt: No! The Galactic Key!", "You found the GALACTIC KEY! It opens Team Galactic HQ."]}}}},
             {"text": "FULL INCENSE", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_full_incense_veilstone_city_c07_18_37", "event": {"lines": ["A Full Incense, lying by the path."], "gift_item": {"FULL_INCENSE": 1}, "flag": "got_full_incense_veilstone_city_c07_18_37"}},
             {"text": "RARE CANDY", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_rare_candy_veilstone_city_c07_38_8", "event": {"lines": ["A Rare Candy, left on the ground."], "gift_item": {"RARE_CANDY": 1}, "flag": "got_rare_candy_veilstone_city_c07_38_8"}},
@@ -1489,9 +1470,7 @@
         ],
         "explore_options": [
             {"text": "Heal", "action": "HEAL"},
-            {"text": "Celestic Ruins", "action": "NPC", "target": "celestic_ruins"},
             {"text": "Talk to Elder", "action": "NPC", "target": "celestic_elder", "door": "elder"},
-            {"text": "Deliver Old Charm", "action": "NPC", "target": "old_charm_delivery", "flag_condition": "not delivered_old_charm"},
             {"text": "DRAGON FANG", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_dragon_fang_celestic_town_t05_21_21", "event": {"lines": ["A Dragon Fang, lying by the path."], "gift_item": {"DRAGON_FANG": 1}, "flag": "got_dragon_fang_celestic_town_t05_21_21"}}
         ],
         "trainer_pool": []
@@ -1559,7 +1538,6 @@
             {"text": "Heal", "action": "HEAL"},
             {"text": "Shop", "action": "SHOP"},
             {"text": "Gym", "action": "GYM"},
-            {"text": "Lighthouse", "action": "NPC", "target": "sunyshore_lighthouse"},
             {"text": "THUNDER STONE", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_thunder_stone_sunyshore_city_c08_49_43", "event": {"lines": ["A Thunder Stone, lying by the path."], "gift_item": {"THUNDER_STONE": 1}, "flag": "got_thunder_stone_sunyshore_city_c08_49_43"}}
         ],
         "on_enter_event": null,
