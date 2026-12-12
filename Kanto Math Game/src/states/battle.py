@@ -862,6 +862,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             self.mega_used[side] = True
             lines = lines if side == "player" else ["Foe " + lines[0]] + lines[1:]
             self._form_msgs.extend(lines + self._start_form_weather(mon))
+            if form.get("ability"):   # (its new Ability starts as it changes: Electric Surge, Trace, Intimidate..., 12-12)
+                self._form_msgs.extend(self.ability_on_entry(mon))
             if side == "player":
                 self._ready_attacks()
                 self.setup_action_menu()

@@ -213,7 +213,8 @@ g.story_manager.inventory.clear()
 g.story_manager.inventory.update(inv0)
 themes = g.loader.area_data["HYPERSPACE_THEMES"]
 put = [s for t in themes.values() for s in t["hyperspace"].get("stones", [])]
-check(sorted(put) == sorted(v[0] for v in Z.values()), f"their stones are Hyperspace Lumiose's rift cores' ({put})")
+NEW = [(int(k), e) for k, v in mf.items() for e in v if e.get("source") == "Legends: Z-A Mega Dimension" and e["form"] != "mega_z"]
+check(sorted(put) == sorted([v[0] for v in Z.values()] + list({e["item"] for _, e in NEW})), f"their stones are Hyperspace Lumiose's rift cores' ({put})")
 plain = avg(lambda b: None)
 guard = avg(lambda b: give(b, b.opponent_pokemon, "AURAGUARD"))
 check(0.4 * plain < guard < 0.6 * plain, f"Aura Guard halves contact moves ({plain:.1f} -> {guard:.1f})")
@@ -223,5 +224,66 @@ check(guard == far, "and no others")
 plain = avg(lambda b: None, "SLASH")
 sharp = avg(lambda b: give(b, b.player_pokemon, "SHARPNESS"), "SLASH")
 check(1.35 * plain < sharp < 1.65 * plain, f"Sharpness: slicing moves x1.5 ({plain:.1f} -> {sharp:.1f})")
+
+print("6) Mega Dimension's other Megas (12-12): stats as Serebii's, Abilities as Pokemon Champions' (none told: the species' own)")
+TOTAL = {26: 585, 358: 555, 398: 585, 485: 700, 491: 700, 623: 583, 678: 566, 740: 578, 768: 630, 801: 700, 807: 700, 952: 586,
+         970: 625, 978: 575, 998: 700, 9007: 575, 9008: 575}
+check({p for p, _ in NEW} == set(TOTAL) and len(NEW) == 18, f"all of them ({len(NEW)})")
+for pid, e in NEW:
+    stone, ab = e["item"], e.get("ability")
+    ok = sum(e["stats"].values()) == TOTAL[pid] and (ab in battle_abilities.IMPLEMENTED and ab in abtab if ab else pid in (801, 807))
+    ok = ok and stone in keys and cases.case_of(stone) == "MEGA_STONE_CASE" and itemlib.describe(stone).startswith("A Mega Stone.")
+    ok = ok and os.path.isfile(f"assets/graphics/sprites/items/{stone.lower()}.png")
+    ok = ok and all(os.path.isfile(os.path.join(base, *p, e["sprite"])) for p in ((), ("shiny",), ("back",), ("back", "shiny")))
+    mon = mk(pid)
+    was, own = mon.form, abilities.ability(g, mon)
+    ok = ok and forms.player_form(g.assets, mon, {"MEGA_RING": 1}, False) is None
+    got = forms.player_form(g.assets, mon, {"MEGA_RING": 1, stone: 1}, False)
+    ok = ok and got == e
+    forms.apply_form(g.assets, mon, e)
+    ok = ok and mon.form == e["form"] and mon.types == e["types"] and abilities.ability(g, mon) == (ab or own)
+    forms.revert_form(mon)
+    check(ok and mon.form == was and mon.id == pid, f"{e['name']} ({pid}): {'/'.join(e['types'])}, {ab or own}, {stone}")
+
+
+def changed(pid, foe=19, n=0):
+    b = battle("KANTO_ROUTE_1", pid, foe)
+    b.form_armed = [e for p, e in NEW if p == pid][n]
+    b._form_msgs = []
+    b._apply_transforms()
+    return b
+
+
+b = changed(26)
+check(any("Electric Surge" in m for m in b._form_msgs), f"a Mega's Ability starts as it changes: {b._form_msgs[-2:]}")
+b = changed(978)
+check(b.stages(b.player_pokemon)["SPATK"] == 1, "Special Order: Sp. Atk up as Mega Tatsugiri changes")
+b = fresh(19)
+give(b, b.opponent_pokemon, "SPICYSPRAY")
+use(b, "SWIFT")
+check(b.player_pokemon.status == "burn", f"Spicy Spray burns whoever hits it, contact or not ({b.player_pokemon.status})")
+
+
+def fist(pid, mega, guard, n=40):
+    random.seed(7)
+    total = 0
+    for _ in range(n):
+        b = fresh(pid, 143)
+        if mega:
+            forms.apply_form(g.assets, b.player_pokemon, mf[str(pid)][0])
+        if guard:
+            b.vol(b.opponent_pokemon)["protected"] = "PROTECT"
+        total += use(b, "BRICK-BREAK")[0]
+    return total / n
+
+
+check(abilities.ability(g, mk(892)) == "UNSEENFIST", "Urshifu has Unseen Fist")
+for pid, mega, lo, hi, who in ((623, True, 0.15, 0.35, "Mega Golurk: a quarter (Champions)"), (892, False, 0.9, 1.1, "Urshifu: in full (Sword / Shield)")):
+    through, plain = fist(pid, mega, True), fist(pid, mega, False)
+    check(plain > 0 and lo * plain < through < hi * plain, f"Unseen Fist through Protect, {who} ({plain:.1f} -> {through:.1f})")
+b = fresh()
+give(b, b.opponent_pokemon, "WATERCOMPACTION")
+use(b, "WATER-GUN")
+check(b.stages(b.opponent_pokemon)["DEFENSE"] == 2, "Water Compaction: a Water move raises Defense by two")
 
 print(f"##### {fails} failures")

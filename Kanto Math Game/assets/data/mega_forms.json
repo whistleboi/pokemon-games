@@ -1611,5 +1611,392 @@
    "source": "Legends: Z-A",
    "ability": "DEFIANT"
   }
+ ],
+ "485": [
+  {
+   "form": "mega",
+   "name": "MEGA HEATRAN",
+   "item": "HEATRANITE",
+   "types": [
+    "FIRE",
+    "STEEL"
+   ],
+   "stats": {
+    "HP": 91,
+    "ATTACK": 120,
+    "DEFENSE": 106,
+    "SPECIAL-ATTACK": 175,
+    "SPECIAL-DEFENSE": 141,
+    "SPEED": 67
+   },
+   "sprite": "485_mega.png",
+   "source": "Legends: Z-A Mega Dimension",
+   "ability": "WATERCOMPACTION"
+  }
+ ],
+ "491": [
+  {
+   "form": "mega",
+   "name": "MEGA DARKRAI",
+   "item": "DARKRANITE",
+   "types": [
+    "DARK"
+   ],
+   "stats": {
+    "HP": 70,
+    "ATTACK": 120,
+    "DEFENSE": 130,
+    "SPECIAL-ATTACK": 165,
+    "SPECIAL-DEFENSE": 130,
+    "SPEED": 85
+   },
+   "sprite": "491_mega.png",
+   "source": "Legends: Z-A Mega Dimension",
+   "ability": "BADDREAMS"
+  }
+ ],
+ "26": [
+  {
+   "form": "mega_x",
+   "name": "MEGA RAICHU X",
+   "item": "RAICHUNITE_X",
+   "types": [
+    "ELECTRIC"
+   ],
+   "stats": {
+    "HP": 60,
+    "ATTACK": 135,
+    "DEFENSE": 95,
+    "SPECIAL-ATTACK": 90,
+    "SPECIAL-DEFENSE": 95,
+    "SPEED": 110
+   },
+   "sprite": "26_mega_x.png",
+   "source": "Legends: Z-A Mega Dimension",
+   "ability": "ELECTRICSURGE"
+  },
+  {
+   "form": "mega_y",
+   "name": "MEGA RAICHU Y",
+   "item": "RAICHUNITE_Y",
+   "types": [
+    "ELECTRIC"
+   ],
+   "stats": {
+    "HP": 60,
+    "ATTACK": 100,
+    "DEFENSE": 55,
+    "SPECIAL-ATTACK": 160,
+    "SPECIAL-DEFENSE": 80,
+    "SPEED": 130
+   },
+   "sprite": "26_mega_y.png",
+   "source": "Legends: Z-A Mega Dimension",
+   "ability": "NOGUARD"
+  }
+ ],
+ "358": [
+  {
+   "form": "mega",
+   "name": "MEGA CHIMECHO",
+   "item": "CHIMECHITE",
+   "types": [
+    "PSYCHIC",
+    "STEEL"
+   ],
+   "stats": {
+    "HP": 75,
+    "ATTACK": 50,
+    "DEFENSE": 110,
+    "SPECIAL-ATTACK": 135,
+    "SPECIAL-DEFENSE": 120,
+    "SPEED": 65
+   },
+   "sprite": "358_mega.png",
+   "source": "Legends: Z-A Mega Dimension",
+   "ability": "LEVITATE"
+  }
+ ],
+ "398": [
+  {
+   "form": "mega",
+   "name": "MEGA STARAPTOR",
+   "item": "STARAPTITE",
+   "types": [
+    "FIGHTING",
+    "FLYING"
+   ],
+   "stats": {
+    "HP": 85,
+    "ATTACK": 140,
+    "DEFENSE": 100,
+    "SPECIAL-ATTACK": 60,
+    "SPECIAL-DEFENSE": 90,
+    "SPEED": 110
+   },
+   "sprite": "398_mega.png",
+   "source": "Legends: Z-A Mega Dimension",
+   "ability": "CONTRARY"
+  }
+ ],
+ "623": [
+  {
+   "form": "mega",
+   "name": "MEGA GOLURK",
+   "item": "GOLURKITE",
+   "types": [
+    "GROUND",
+    "GHOST"
+   ],
+   "stats": {
+    "HP": 89,
+    "ATTACK": 159,
+    "DEFENSE": 105,
+    "SPECIAL-ATTACK": 70,
+    "SPECIAL-DEFENSE": 105,
+    "SPEED": 55
+   },
+   "sprite": "623_mega.png",
+   "source": "Legends: Z-A Mega Dimension",
+   "ability": "UNSEENFIST"
+  }
+ ],
+ "678": [
+  {
+   "form": "mega",
+   "name": "MEGA MEOWSTIC",
+   "item": "MEOWSTICITE",
+   "types": [
+    "PSYCHIC"
+   ],
+   "stats": {
+    "HP": 74,
+    "ATTACK": 48,
+    "DEFENSE": 76,
+    "SPECIAL-ATTACK": 143,
+    "SPECIAL-DEFENSE": 101,
+    "SPEED": 124
+   },
+   "sprite": "678_mega.png",
+   "source": "Legends: Z-A Mega Dimension",
+   "ability": "TRACE"
+  }
+ ],
+ "740": [
+  {
+   "form": "mega",
+   "name": "MEGA CRABOMINABLE",
+   "item": "CRABOMINITE",
+   "types": [
+    "FIGHTING",
+    "ICE"
+   ],
+   "stats": {
+    "HP": 97,
+    "ATTACK": 157,
+    "DEFENSE": 122,
+    "SPECIAL-ATTACK": 62,
+    "SPECIAL-DEFENSE": 107,
+    "SPEED": 33
+   },
+   "sprite": "740_mega.png",
+   "source": "Legends: Z-A Mega Dimension",
+   "ability": "IRONFIST"
+  }
+ ],
+ "768": [
+  {
+   "form": "mega",
+   "name": "MEGA GOLISOPOD",
+   "item": "GOLISOPITE",
+   "types": [
+    "BUG",
+    "STEEL"
+   ],
+   "stats": {
+    "HP": 75,
+    "ATTACK": 150,
+    "DEFENSE": 175,
+    "SPECIAL-ATTACK": 70,
+    "SPECIAL-DEFENSE": 120,
+    "SPEED": 40
+   },
+   "sprite": "768_mega.png",
+   "source": "Legends: Z-A Mega Dimension",
+   "ability": "TOUGHCLAWS"
+  }
+ ],
+ "801": [
+  {
+   "form": "mega",
+   "name": "MEGA MAGEARNA",
+   "item": "MAGEARNITE",
+   "types": [
+    "STEEL",
+    "FAIRY"
+   ],
+   "stats": {
+    "HP": 80,
+    "ATTACK": 125,
+    "DEFENSE": 115,
+    "SPECIAL-ATTACK": 170,
+    "SPECIAL-DEFENSE": 115,
+    "SPEED": 95
+   },
+   "sprite": "801_mega.png",
+   "source": "Legends: Z-A Mega Dimension"
+  }
+ ],
+ "807": [
+  {
+   "form": "mega",
+   "name": "MEGA ZERAORA",
+   "item": "ZERAORITE",
+   "types": [
+    "ELECTRIC"
+   ],
+   "stats": {
+    "HP": 88,
+    "ATTACK": 157,
+    "DEFENSE": 75,
+    "SPECIAL-ATTACK": 147,
+    "SPECIAL-DEFENSE": 80,
+    "SPEED": 153
+   },
+   "sprite": "807_mega.png",
+   "source": "Legends: Z-A Mega Dimension"
+  }
+ ],
+ "952": [
+  {
+   "form": "mega",
+   "name": "MEGA SCOVILLAIN",
+   "item": "SCOVILLAINITE",
+   "types": [
+    "GRASS",
+    "FIRE"
+   ],
+   "stats": {
+    "HP": 65,
+    "ATTACK": 138,
+    "DEFENSE": 85,
+    "SPECIAL-ATTACK": 138,
+    "SPECIAL-DEFENSE": 85,
+    "SPEED": 75
+   },
+   "sprite": "952_mega.png",
+   "source": "Legends: Z-A Mega Dimension",
+   "ability": "SPICYSPRAY"
+  }
+ ],
+ "970": [
+  {
+   "form": "mega",
+   "name": "MEGA GLIMMORA",
+   "item": "GLIMMORANITE",
+   "types": [
+    "ROCK",
+    "POISON"
+   ],
+   "stats": {
+    "HP": 83,
+    "ATTACK": 90,
+    "DEFENSE": 105,
+    "SPECIAL-ATTACK": 150,
+    "SPECIAL-DEFENSE": 96,
+    "SPEED": 101
+   },
+   "sprite": "970_mega.png",
+   "source": "Legends: Z-A Mega Dimension",
+   "ability": "ADAPTABILITY"
+  }
+ ],
+ "978": [
+  {
+   "form": "mega",
+   "name": "MEGA TATSUGIRI",
+   "item": "TATSUGIRINITE",
+   "types": [
+    "DRAGON",
+    "WATER"
+   ],
+   "stats": {
+    "HP": 68,
+    "ATTACK": 65,
+    "DEFENSE": 90,
+    "SPECIAL-ATTACK": 135,
+    "SPECIAL-DEFENSE": 125,
+    "SPEED": 92
+   },
+   "sprite": "978_mega.png",
+   "source": "Legends: Z-A Mega Dimension",
+   "ability": "SPECIALORDER"
+  }
+ ],
+ "998": [
+  {
+   "form": "mega",
+   "name": "MEGA BAXCALIBUR",
+   "item": "BAXCALIBRITE",
+   "types": [
+    "DRAGON",
+    "ICE"
+   ],
+   "stats": {
+    "HP": 115,
+    "ATTACK": 175,
+    "DEFENSE": 117,
+    "SPECIAL-ATTACK": 105,
+    "SPECIAL-DEFENSE": 101,
+    "SPEED": 87
+   },
+   "sprite": "998_mega.png",
+   "source": "Legends: Z-A Mega Dimension",
+   "ability": "THERMALEXCHANGE"
+  }
+ ],
+ "9007": [
+  {
+   "form": "mega",
+   "name": "MEGA TATSUGIRI",
+   "item": "TATSUGIRINITE",
+   "types": [
+    "DRAGON",
+    "WATER"
+   ],
+   "stats": {
+    "HP": 68,
+    "ATTACK": 65,
+    "DEFENSE": 90,
+    "SPECIAL-ATTACK": 135,
+    "SPECIAL-DEFENSE": 125,
+    "SPEED": 92
+   },
+   "sprite": "978_droopy_mega.png",
+   "source": "Legends: Z-A Mega Dimension",
+   "ability": "SPECIALORDER"
+  }
+ ],
+ "9008": [
+  {
+   "form": "mega",
+   "name": "MEGA TATSUGIRI",
+   "item": "TATSUGIRINITE",
+   "types": [
+    "DRAGON",
+    "WATER"
+   ],
+   "stats": {
+    "HP": 68,
+    "ATTACK": 65,
+    "DEFENSE": 90,
+    "SPECIAL-ATTACK": 135,
+    "SPECIAL-DEFENSE": 125,
+    "SPEED": 92
+   },
+   "sprite": "978_stretchy_mega.png",
+   "source": "Legends: Z-A Mega Dimension",
+   "ability": "SPECIALORDER"
+  }
  ]
 }
