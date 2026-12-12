@@ -483,4 +483,5 @@ paldea_centers         paldea   look   # (12-12, F14: every Center stand Scarlet
 paldea_lp              paldea   quick   # (12-12, F9: League Points, materials, the TM Machine; hidden items new each day; mass outbreaks)
 paldea_raids           paldea   quick   # (12-12, F9: Tera Raid rules - a crystal's raid of the day, own moves, shield, cheers, time, rewards)
 paldea_bosses          paldea   quick   # (12-12, F8: the boss bar, Terapagos's phases, the Guardian of Paradise, Area Zero's tag battles, the Titans' chases, Stellar once a type)
+paldea_ways            paldea   maps    # (12-12: every way between Paldea's, Kitakami's and the Terarium's maps leads back - on foot, swimming, climbing; no one-way doors)
 canon_species_paldea   paldea   dex   # (12-12, F14: every Paldea dex species (906-1025) in one playthrough, Scarlet and Violet each)
