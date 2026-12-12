@@ -24,7 +24,7 @@ SHINY = {"154": {"bfcf57": "f6f608", "839e5b": "c5cd00", "465b29": "7b7b18", "59
                  "e5c6d2": "f7d6bc", "c093a7": "ef8680"},
          "160": {"f03655": "4a7bff", "cc405c": "4a7bff", "cd203b": "385ebc", "b2263e": "385ebc", "791726": "00189c", "8d1221": "00189c",
                  "611c29": "00189c", "461f26": "001260", "74aee3": "4adec5", "81aad2": "4adec5", "5280b2": "18aca4", "426887": "007362",
-                 "133f5a": "004c41", "d7c187": "eeee6a", "a4a37e": "cdc529", "b0a266": "cdc529", "1b0000": "000400"}}
+                 "133f5a": "004c41", "9ccdf4": "7bffee", "d7c187": "eeee6a", "a4a37e": "cdc529", "b0a266": "cdc529", "1b0000": "000400"}}
 
 
 def rgb(h):
@@ -114,6 +114,24 @@ def clean(im, fringe):
     return im.crop(im.getbbox())
 
 
+def filled(im, colour):
+    """With the see-through spots inside it in this colour (Feraligatr's nose from the front, as pale as its ground)."""
+    grown = Image.new("RGBA", (im.width + 2, im.height + 2))
+    grown.paste(im, (1, 1))
+    out, todo = {(0, 0)}, [(0, 0)]
+    while todo:
+        x, y = todo.pop()
+        for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if 0 <= q[0] < grown.width and 0 <= q[1] < grown.height and q not in out and not grown.getpixel(q)[3]:
+                out.add(q)
+                todo.append(q)
+    for y in range(im.height):
+        for x in range(im.width):
+            if not im.getpixel((x, y))[3] and (x + 1, y + 1) not in out:
+                im.putpixel((x, y), rgb(colour) + (255,))
+    return im
+
+
 def frames(page, name):
     y0, y1, ground, n, tol, gap = BANDS[name]
     cells = blocks(page, y0, y1, ground, n, tol, gap)
@@ -132,7 +150,7 @@ def frames(page, name):
         half = side.width // 2
         out += [im.crop(im.getbbox()) for im in (last.crop((0, 0, gap, last.height)), side.crop((0, 0, half, side.height)),
                                                  side.crop((half, 0, side.width, side.height)))]
-    return out
+    return [filled(im, "9ccdf4") for im in out[:2]] + out[2:] if name == "160" else out
 
 
 def row(ims):
