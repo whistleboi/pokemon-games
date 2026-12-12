@@ -4275,8 +4275,11 @@ for (_ck, _cn, _ct, _cs), _at in zip(_bbc.COACHES, _COACH_AT):
          "event": {"lines": ["%s: Thanks for the invite! I'm one of the club's special coaches now. Let's battle - doubles, Blueberry style!" % _cn],
                    "flag": "pd_bb_cbeat_" + _ck, "heal": True, "battle": _coach_battle(_ck, _cn, _ct, _cs)}}
         for _lk, _lc in _looks] + [
-        _say(_cn, "%s: Coaching at Blueberry's fun! Come battle again some time." % _cn, _look=_lk,
-             condition=["pd_bb_cbeat_" + _ck] + _lc) for _lk, _lc in _looks])
+        # (12-12: again once a day - Scarlet's coaches battle you as often as you ask)
+        {"text": _cn, "action": "EVENT", "_look": _lk, "condition": ["pd_bb_cbeat_" + _ck] + _lc,
+         "event": {"lines": ["%s: Coaching at Blueberry's fun! Ready for today's battle?" % _cn], "daily": True,
+                   "flag": "pd_bb_cday_" + _ck, "done": ["%s: Great battle today! Come back tomorrow and we'll go again." % _cn],
+                   "heal": True, "battle": _coach_battle(_ck, _cn, _ct, _cs)}} for _lk, _lc in _looks])
     BB_CLUB.setdefault("moves", {})["%d,%d" % (_cx, _cy)] = {"m": "face", "d": "r"}
 _add(BB_CLUB, *_spot(BB_CLUB, 23, 10), [
     {"text": "Director Cyrano", "action": "EVENT", "_look": CYRANO, "color": "RED",
@@ -4385,6 +4388,17 @@ _add(_CN, _cx + 2, _cy + 1, {"text": "Amarys", "action": "EVENT", "_look": AMARY
                              "event": {"world": "blueberry_trials", "rings": True,
                                        "lines": ["Amarys: My trial: fly the canyon course in 30 seconds. My herb lets your ride really fly.",
                                                  "Amarys: Fly through the Magnemite rings for more time. Ready? Go."]}})
+# Amarys in Classroom 3-2 once the Indigo Disk's story is told: her supplements let your ride fly for good (as in Scarlet;
+# src/world/paldea_rides.py, 12-12)
+_C2 = TP["rooms"]["class_2"]
+_add(_C2, *_spot(_C2, _bb_entry("BB_CLASS_2")[0], _bb_entry("BB_CLASS_2")[1] - 3), [
+    {"text": "Amarys", "action": "EVENT", "_look": AMARYS, "condition": ["pd_ud_done", "not:pd_ride_fly"], "event": {
+        "lines": ["Amarys: ...You came. I finished it - the herb blend from my trial. This one lasts.",
+                  "({legend} leaped out of its Ball and ate every bite!)",
+                  "Amarys: ...Good. It can fly now. Anywhere out in the wild.",
+                  "(Your ride learned to Fly! Face whatever bars your way and press Space: it flies you over.)"],
+        "flag": "pd_ride_fly"}},
+    _say("Amarys", "Amarys: ...How's the sky? Face a cliff and press Space. It'll carry you over.", _look=AMARYS, condition=["pd_ride_fly"])])
 # Lacey, the Coastal Plaza: her quiz (a wrong answer: that question's student battles you)
 _LQ = [_trial_battle("fairychallenge_0%d" % i, ["%s: You win! Now get the next one right!" % BBT["fairychallenge_0%d" % i]["name"]])
        for i in range(1, 6)]

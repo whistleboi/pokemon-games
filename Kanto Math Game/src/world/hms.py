@@ -83,8 +83,19 @@ def ride_words(story, item):
     return w
 
 
+# Places where a region's ride does an HM's job whatever its flag says (12-12: Kitakami's water, from the day you come - The
+# Teal Mask's ride swims there before its Titan, the ride itself given with the Treasure Hunt, pd_ceremony).
+RIDE_PLACES = {"PALDEA": {"HM_SURF": ("pd_ceremony", {
+    "KITAKAMI", "KITAKAMI_REVELERS_ROAD", "KITAKAMI_PARADISE_BARRENS", "KITAKAMI_TIMELESS_WOODS", "KITAKAMI_HALL", "MOSSUI_TOWN",
+    "APPLE_HILLS", "WISTFUL_FIELDS", "MOSSFELL_CONFLUENCE", "FELLHORN_GORGE", "INFERNAL_PASS", "ONI_MOUNTAIN", "ONI_MOUNTAIN_CAVE",
+    "ONIS_MAW", "CHILLING_WATERHEAD", "DREADED_DEN"})}}
+
+
 def _carried(story, item):
     region = str(story.get_current_region()).upper()
+    _flag, _areas = RIDE_PLACES.get(region, {}).get(item, (None, ()))
+    if _flag and getattr(story, "current_area_key", None) in _areas and (getattr(story, "story_flags", None) or {}).get(_flag):
+        return True
     ride = RIDE_ITEMS.get(region, {}).get(item)
     flag = RIDE_FLAGS.get(region, {}).get(item)
     flags = getattr(story, "story_flags", None) or {}
