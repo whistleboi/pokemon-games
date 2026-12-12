@@ -92,7 +92,7 @@ lap("Blueberry")
 print("124) the menu-era Terapagos and expedition gone; the Journal's Indigo Disk missions")
 _deep = _tm[LAB]["rooms"]["deep"]
 check(not any(c.get("text") == "Terapagos" for o in _deep["people"] for c in _opts(o) if isinstance(c, dict)), "no Terapagos in the lab's deep room")
-_bb = g.loader.area_data["STORY_PROGRESSION"]["BLUEBERRY_ACADEMY"]
+_bb = g.loader.area_data["STORY_PROGRESSION"].get("BLUEBERRY_ACADEMY") or {}
 check(not any(o.get("text") == "Briar's Expedition" for o in _bb.get("explore_options") or []), "no 'Briar's Expedition' menu button")
 check([_JM[k]["completed_flag"] for k in ("indigo_m0", "indigo_m1", "indigo_m2")] == ["bb_league_champion", "pd_ud_gem_d", "pd_ud_done"]
       and _JM["indigo_m1"]["condition"]["flag"] == "bb_league_champion" and _JM["indigo_m2"]["condition"]["flag"] == "pd_ud_gem_d",
