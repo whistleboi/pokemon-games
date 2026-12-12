@@ -1626,8 +1626,8 @@ for _i, (_rx, _ry) in enumerate(((152, 446), (151, 431))):   # (in the gully tha
     WN["scenes"].append({
         "trigger": {"zone": _zone(WN, _rx, _ry, 6)}, "condition": ["pd_treasure_hunt", "not:pd_bombirdier_1"],
         "flag": "pd_bombirdier_rocks_%d" % (_i + 1), "shake": 500,
-        "cast": [{"sheet": "Object boulder.png", "from": [_rx + _bx, _ry - 8], "path": [[_rx + _bx, _ry - 3]],
-                  "leave_path": [[_rx + _bx, _ry + 9]], "concurrent": _bx > -2,
+        "cast": [{"sheet": "Object boulder.png", "from": [_rx + _bx, _ry - 8], "path": [[_rx + _bx, _ry + 9]],   # (right past you: F10 - they stopped short and were gone)
+                  "concurrent": _bx > -2,
                   "lines": ["(Rocks! Something up there is dropping them down the mountain!)"] if _bx == -2 and not _i else []}
                  for _bx in (-2, 2)]})
 _add(WN, *ARVEN_SKY, [
@@ -1695,7 +1695,7 @@ _add(LV["rooms"]["gym"], *LOBBY_DESK, [
     {"text": "Receptionist", "action": "EVENT", "_look": CLERK_M, "condition": [_no_nemona(NEMONA_3), "not:pd_iono_signup"], "event": {
         "lines": ["Receptionist: Welcome to the Levincia Gym! Your Gym Test stars on one of Iono's live streams.",
                   "Receptionist: Find Mr. Walksabout hiding in the crowd, three times, to win her viewers over.",
-                  "Receptionist: Head outside - the stream's about to start!"],
+                  "Receptionist: Iono's waiting on the battle court on the bridge to go live - or look for him yourself outside!"],
         "flag": "pd_iono_signup"}},
     {"text": "Receptionist", "action": "EVENT", "_look": CLERK_M, "condition": ["pd_iono_signup", "not:pd_iono_test"],
      "event": {"stages": [{"flag": "pd_iono_test", "requires": WALKSABOUT_FLAGS, "lines": [
@@ -1706,7 +1706,13 @@ _add(LV["rooms"]["gym"], *LOBBY_DESK, [
          condition=["pd_iono_test"])])
 _add(LV, *IONO_COURT, [
     _say("Iono", "Iono: Hiya! Wanna battle me? Sign up at the Gym lobby and pass my stream test first!",
-         _look="sheet:pd_iono.png", condition=["not:pd_iono_test"]),
+         _look="sheet:pd_iono.png", condition=["not:pd_iono_signup"]),
+    {"text": "Iono", "action": "EVENT", "_look": "sheet:pd_iono.png", "condition": ["pd_iono_signup", "not:pd_walksabout_3"],
+     "event": {"world": "iono_hunt",   # (her stream's camera and a cursor: src/world/iono_hunt.py, F10 12-13)
+               "lines": ["Iono: What's up, it's your streamer Iono! Today our challenger goes looking for Mr. Walksabout!",
+                         "Iono: Keep your eyes on the camera, and pick him out of the crowd!"]}},
+    _say("Iono", "Iono: What a stream! Check in at the Gym lobby, then it's you and me!", _look="sheet:pd_iono.png",
+         condition=["pd_walksabout_3", "not:pd_iono_test"]),
     _ev("Iono", "sheet:pd_iono.png", "paldea_iono", ["pd_iono_test", "not:pd_iono"]),
     _say("Iono", "Iono: That battle got SO many views! Come back anytime, okay?", _look="sheet:pd_iono.png",
          condition=["pd_iono"])])
@@ -1798,7 +1804,8 @@ _KOFU_PM = _w5("PORTO_MARINADA", 473, 3062)
 _AUCTION_AT = _w5("PORTO_MARINADA", 505, 3067)
 KOFU_COURT = _w5("CASCARRAFA", 1465, 2913)
 KOFU_AUCTION = {"purse": 50000, "flag": "pd_kofu_auction", "lot": "legendary Hoenn wakame",
-                "rounds": [[12000, [11000, 13000, 52000]], [21000, [55000, 20000, 22000]], [34000, [35000, 30000, 51000]]],
+                "start": 10000, "raises": [5000, 10000], "large_rate": 0.3,   # (Scarlet's auction table, F10 12-13)
+                "bidders": [{"name": "Woman", "budget": 2.5}, {"name": "Gentleman", "budget": 4.0}],
                 "won": ["Kofu: You got it! Bellissimo! Now back to Cascarrafa - I'll meet you on the court!"]}
 _add(CA["rooms"]["gym"], *LOBBY_DESK, [
     {"text": "Receptionist", "action": "EVENT", "_look": CLERK_F, "condition": ["not:pd_kofu_wallet"], "event": {
@@ -2190,20 +2197,25 @@ _add(MD["rooms"]["gym"], *LOBBY_DESK, [
     {"text": "Receptionist", "action": "EVENT", "_look": CLERK_M, "condition": ["not:pd_larry_signup"], "event": {
         "lines": ["Receptionist: Welcome to the Medali Gym! Larry's Gym Test is a hunt for the secret menu.",
                   "Receptionist: Find the clues around town, then tell the waiter at the Treasure Eatery the secret order.",
-                  "Receptionist: Other students are hunting too - battle them for hints!"],
+                  "Receptionist: Other students are hunting too - battle them for the hints they were given!",
+                  "Receptionist: Here's yours: speak to a regular at the Treasure Eatery."],
         "flag": "pd_larry_signup"}},
     _say("Receptionist", "Receptionist: The Treasure Eatery's just east of here. Good luck with the order!",
          _look=CLERK_M, condition=["pd_larry_signup", "not:pd_larry"]),
     _say("Receptionist", "Receptionist: Congratulations on the Normal Badge!", _look=CLERK_M, condition=["pd_larry"])])
-for _who, _sh, (_x, _n), _ek, _fl in (
-        ("Santiago", "sheet:kx_schoolboy.png", (1979.7, 3151.6), "paldea_medali_santiago", "pd_larry_hint_1"),
-        ("Gisela", "sheet:kx_ace_f.png", (1968.2, 3226.3), "paldea_medali_gisela", "pd_larry_hint_2"),
-        ("Adara", "sheet:kx_ace_f.png", (2020.1, 3204.5), "paldea_medali_adara", "pd_larry_hint_3")):
+for _who, _sh, (_x, _n), _ek, _fl, _hint in (
+        ("Santiago", "sheet:kx_schoolboy.png", (1979.7, 3151.6), "paldea_medali_santiago", "pd_larry_hint_1",
+         "My hint was about ice cream. One thing on Sugar-N-Ice's board doesn't belong there!"),
+        ("Gisela", "sheet:kx_ace_f.png", (1968.2, 3226.3), "paldea_medali_gisela", "pd_larry_hint_2",
+         "My hint was the blue bird Pokemon. Listen to what it says!"),
+        ("Adara", "sheet:kx_ace_f.png", (2020.1, 3204.5), "paldea_medali_adara", "pd_larry_hint_3",
+         "My hint was a dark spot with stairs all around it, by the amphitheater.")):
     _add(MD, *_w6("MEDALI", _x, _n), [
         _say(_who, "%s: I'm after Larry's secret menu. Sign up at the Gym and you can hunt too!" % _who, _look=_sh,
              condition=["not:pd_larry_signup"]),
         _ev(_who, _sh, _ek, ["pd_larry_signup", "not:" + _fl]),
-        _say(_who, "%s: Good luck with Larry!" % _who, _look=_sh, condition=[_fl])])
+        _say(_who, "%s: %s" % (_who, _hint), _look=_sh, condition=[_fl, "not:pd_larry_menu"]),   # (the hint, as often as you ask)
+        _say(_who, "%s: You cracked it? Good luck with Larry!" % _who, _look=_sh, condition=[_fl, "pd_larry_menu"])])
 SUGAR_CART, SQUAWK, GRATE = (62, 33), (78, 42), (35, 37)
 _add(MD, SUGAR_CART[0] + 1, SUGAR_CART[1] + 1, [   # (the cart's board, beside its vendor - the shops block's)
     {"text": "Menu board", "action": "EVENT", "_look": "unseen", "condition": ["pd_larry_signup"], "event": {
@@ -2270,8 +2282,13 @@ _add(MV, *_SLEDGE, [
     _say("MC Sledge", "MC Sledge: Sign up at the Gym first, then come show the crowd what you've got!",
          _look="sheet:kx_punk_m.png", condition=["not:pd_ryme_signup"]),
     {"text": "MC Sledge", "action": "EVENT", "_look": "sheet:kx_punk_m.png", "condition": ["pd_ryme_signup", "not:pd_ryme_3"],
-     "event": {"stages": _RYME_STAGES}},
+     "event": {"stages": _RYME_STAGES}},   # (after the first, the next comes by itself: the scenes below)
     _say("MC Sledge", "MC Sledge: Ryme's on! Make some noise!", _look="sheet:kx_punk_m.png", condition=["pd_ryme_3"])])
+for _r in (1, 2):   # (back to back, as in Scarlet: the next Gym Trainer steps up as you come off the last battle, your team healed)
+    MV.setdefault("scenes", []).append(
+        {"trigger": {"zone": _zone(MV, *_SLEDGE, 2)}, "condition": ["pd_ryme_%d" % _r, "not:pd_ryme_%d" % (_r + 1)],
+         "flag": "pd_ryme_next_%d" % _r, "every": True, "cast": [],
+         "event": json.loads(json.dumps(_RYME_STAGES[_r]))})
 _add(MV, *RYME_STAGE, [
     _say("Ryme", "Ryme: Pass the test first, then we'll drop the beat.", _look=RYME, condition=["not:pd_ryme_3"]),
     _ev("Ryme", RYME, "paldea_ryme", ["pd_ryme_3", "not:pd_ryme"]),
@@ -2280,30 +2297,27 @@ _add(MV, *RYME_STAGE, [
 # ---- Batch 7 story (12-08): Nemona before Tulip's test (the seventh Gym), Tulip's Emotional Spectrum Practice (two
 # halves, a Gym Trainer after each), Tulip at the observatory; the Ruchbah base (Ortega) and the Caph base (Eri), each a
 # Star Barrage from the file, the boss, then the Starmobile. Spots: Scarlet's file (paldea2/batch7/BATCH7_TIP.md). The
-# practice is a pick-list: Dendra strikes a pose, you copy it (the Switch's four expression buttons, here four choices).
-# Not built (skip list): the practice's timing; Rika and Poppy at the Gym's door after the badge; the bosses' flashbacks.
+# practice goes to the beat: Dendra strikes a pose, you copy it before time runs out (src/states/dendra_practice.py, F10 12-13).
+# Not built (skip list): Rika and Poppy at the Gym's door after the badge; the bosses' flashbacks.
 def _w7(key, x, n):
     ox, on = GEO[key]["origin"]
     return int((x - ox) / 2), int((on - n) / 2)
 
 
 TULIP, DENDRA, PSYCHIC = "sheet:pd_tulip.png", "sheet:g5_dendra.png", "sheet:kx_psychic.png"
-_EMOS = ["Joy", "Anger", "Surprise", "Excitement"]
 
 
-def _emo_menu(flag, poses, right):
-    return {"flag": flag, "asks": [[p, list(_EMOS), a] for p, a in poses], "right": right,
-            "wrong": ["Dendra: Not quite! Watch closely and copy my feelings exactly.", "Dendra: Let's take it from the top!"],
-            "ask": "", "title": "FEELING", "wait": ["Dendra: Take your time - copy me when you're ready."]}
+def _emo(flag, seconds, poses, right):   # (to the beat: src/states/dendra_practice.py, F10 12-13)
+    return {"flag": flag, "seconds": seconds, "poses": [list(p) for p in poses], "right": right}
 
 
-TULIP_PRACTICE_1 = _emo_menu("pd_tulip_1", [
+TULIP_PRACTICE_1 = _emo("pd_tulip_1", 6, [
     ("Dendra flings her arms wide with a huge grin!", "Joy"),
     ("Dendra stamps her foot and scowls!", "Anger"),
     ("Dendra's eyes go wide and she jumps back!", "Surprise"),
     ("Dendra pumps both fists, bouncing on her toes!", "Excitement")],
     ["Dendra: Beautiful! The first half's done. Now, a battle to warm up those feelings!"])
-TULIP_PRACTICE_2 = _emo_menu("pd_tulip_3", [
+TULIP_PRACTICE_2 = _emo("pd_tulip_3", 4, [
     ("Dendra bounces on her toes, fists pumping!", "Excitement"),
     ("Dendra gasps, hands flying to her cheeks!", "Surprise"),
     ("Dendra beams and twirls round!", "Joy"),
@@ -2332,11 +2346,11 @@ _add(AF, *TULIP_FIELD, [
     _say("Dendra", "Dendra: Hi! I run Tulip's Emotional Spectrum Practice. Sign up at the Gym first!", _look=DENDRA,
          condition=["not:pd_tulip_signup"]),
     {"text": "Dendra", "action": "EVENT", "_look": DENDRA, "condition": ["pd_tulip_signup", "not:pd_tulip_1"],
-     "event": {"world": "paldea_story", "menu": TULIP_PRACTICE_1,
+     "event": {"world": "paldea_story", "practice": TULIP_PRACTICE_1,
                "lines": ["Dendra: Ready? I'll show you a feeling - you copy it. First half, let's go!"]}},
     _say("Dendra", "Dendra: Gym Trainer Emily's waiting just beside me!", _look=DENDRA, condition=["pd_tulip_1", "not:pd_tulip_2"]),
     {"text": "Dendra", "action": "EVENT", "_look": DENDRA, "condition": ["pd_tulip_2", "not:pd_tulip_3"],
-     "event": {"world": "paldea_story", "menu": TULIP_PRACTICE_2,
+     "event": {"world": "paldea_story", "practice": TULIP_PRACTICE_2,
                "lines": ["Dendra: Second half! It gets faster - keep up!"]}},
     _say("Dendra", "Dendra: Gym Trainer Rafael's next!", _look=DENDRA, condition=["pd_tulip_3", "not:pd_tulip_4"]),
     _say("Dendra", "Dendra: You passed! Tulip's at the observatory, west of the Gym.", _look=DENDRA,
@@ -2509,27 +2523,17 @@ _add(GL, *SLOPE_STAFF, [
     _say("Gym Staff", "Gym Staff: This is the Snow Slope Run course. Sign up at the Gym first!", _look=GYM_STAFF8,
          condition=["not:pd_slope_signup"]),
     {"text": "Gym Staff", "action": "EVENT", "_look": GYM_STAFF8, "condition": ["pd_slope_signup", "not:pd_slope"],
-     "event": {"world": "paldea_story", "slope": {"start": True},
-               "lines": ["Gym Staff: Ready? Head down the course to the goal at the bottom.",
-                         "Gym Staff: You've got 90 seconds. Three, two, one - go!"]}},
+     "event": {"world": "slope_run", "start": "gym",
+               "lines": ["Gym Staff: Ready? Ride down the course, through the red gates, to the goal at the bottom.",
+                         "Gym Staff: You've got 90 seconds, and every gate you miss adds 5 more. Take a look first!"]}},
     _say("Gym Staff", "Gym Staff: Great run! Grusha's waiting on the court above the Gym.", _look=GYM_STAFF8,
          condition=["pd_slope", "not:pd_grusha"]),
-    _say("Gym Staff", "Gym Staff: Come ride the slope anytime!", _look=GYM_STAFF8, condition=["pd_grusha"])])
-GL.setdefault("scenes", []).append(
-    {"trigger": {"zone": _zone(GL, *_spot(GL, *SLOPE_GOAL), 3)}, "condition": ["pd_slope_on"], "flag": "pd_slope_goal_seen",
-     "every": True, "cast": [],
-     "event": {"world": "paldea_story", "slope": {
-         "limit": 90, "flag": "pd_slope",
-         "won": ["Gym Staff: You made it in time! You've passed Grusha's Gym Test!",
-                 "Gym Staff: Grusha's waiting on the court above the Gym."],
-         "late": ["Gym Staff: Too slow, sorry! Head back up to the top and try again."]}}})
+    {"text": "Gym Staff", "action": "EVENT", "_look": GYM_STAFF8, "condition": ["pd_grusha"],   # (the three courses, as often as
+     "event": {"world": "slope_run", "pick": True,                                              #  you like: src/world/slope_run.py)
+               "lines": ["Gym Staff: Want to ride the slope again? There's a prize for every course you clear!"]}}])
 _add(GL, SLOPE_GOAL[0] + 2, SLOPE_GOAL[1], [
     _say("Course Staff", "Course Staff: This is the goal of the Snow Slope Run. Start from the top, by the Pokemon Center!",
-         _look=GYM_STAFF8, condition=["not:pd_slope"]),
-    {"text": "Course Staff", "action": "EVENT", "_look": GYM_STAFF8, "condition": ["pd_slope", "not:pd_slope_prize"], "event": {
-        "lines": ["Course Staff: A first clear of the Powder Snow Course! Here's your prize."],
-        "gift_item": {"NEVER_MELT_ICE": 1}, "flag": "pd_slope_prize"}},
-    _say("Course Staff", "Course Staff: Nice carving out there!", _look=GYM_STAFF8, condition=["pd_slope_prize"])])
+         _look=GYM_STAFF8)])
 _add(GL, *GRUSHA_COURT, [
     _say("Grusha", "Grusha: ...Clear the Snow Slope Run first. Then we'll talk.", _look=GRUSHA, condition=["not:pd_slope"]),
     _ev("Grusha", GRUSHA, "paldea_grusha", ["pd_slope", "not:pd_grusha"]),
@@ -2566,7 +2570,8 @@ CS.setdefault("scenes", []).extend([
                "flag": "pd_ride_climb"}},
     {"trigger": {"zone": _zone(CS, *_spot(CS, *DONDOZO_CALL), 7)}, "condition": ["pd_dondozo_1", "not:pd_dondozo_2"],
      "flag": "pd_dondozo_run",   # (F8 12-12: it swims off in front of you)
-     "cast": [{"sheet": "mon:977", "from": [DONDOZO_CALL[0] - 4, DONDOZO_CALL[1] - 1], "to": [DONDOZO_CALL[0] - 4, DONDOZO_CALL[1] - 1],
+     "cast": [{"sheet": "mon:977", "from": [DONDOZO_CALL[0] - 16, DONDOZO_CALL[1] - 4], "to": [DONDOZO_CALL[0] - 15, DONDOZO_CALL[1] - 4],
+               "look": [DONDOZO_CALL[0] - 14, DONDOZO_CALL[1] - 4],   # (out in the lake, the view on it: from the bank it was behind the slope, F10)
                "lines": ["(Dondozo gulps down the little Tatsugiri and dives! A huge wave rolls off to the west.)"],
                "leave_path": [list(DONDOZO_DEN)], "shake": 700}]}])
 _add(CS, *ARVEN_DEN, [
@@ -2793,7 +2798,8 @@ ZD["art"][LAB_DOOR[1]][LAB_DOOR[0]] = "l"
 ZD["exits"]["l"] = "PALDEA_ZERO_LAB"
 ZD.setdefault("barred", []).append({"tiles": [list(LAB_DOOR)], "until": {"condition": ["pd_zero_lab_open"]}, "look": "unseen",
                                     "lines": ["(The Zero Lab's door is sealed.)"]})
-_sw = next((p["x"], p["y"]) for p in GEO["AREA_ZERO_DEPTHS"]["points"] if p["name"] == "npc_poke_base" and p["h"] < -630)
+_sw = (LAB_DOOR[0] - 2, LAB_DOOR[1])   # (on the ramp at the door: Scarlet's own spots are on the floor under it, which the map has not; they
+#                                          had landed on the ledge behind. F10 12-13)
 _add(ZD, *_sw, [_say("Paradox Pokemon", "(Strange Pokemon circle the lab's door. Open all four locks first.)", _look="mon:986",
                      no_tag=True, condition=["not:pd_zero_lock4"]),
                 *[_ev(_nm, "mon:%d" % _pid, "paldea_zero_lab_door" + _k + _v, LOCKS + ["not:pd_zero_lab_open", _side, *_got], no_tag=True)
@@ -4394,6 +4400,7 @@ _e4(_CO, (_cx2 + 4, _cy2 - 2), "lacey", "fairy4_02_02", "lacey.png", "TM227",
 _add(_CO, _cx2 + 3, _cy2 - 1, {"text": "Lacey", "action": "EVENT", "_look": LACEY, "condition": ["pd_bb_lacey_on", "not:pd_bb_lacey_trial"],
                                "event": {"world": "blueberry_trials", "quiz": True, "students": _LQ,
                                          "lines": ["Lacey: My Elite Trial is a quiz! Five questions. Ready?"]}})
+# (Satoru, west of the plaza, tells you about the nap after a battle: the content file's trainer, as in Scarlet)
 # Drayton, the Polar Plaza: three students, only Pokemon caught in the Terarium
 _PO, _px, _py = T3["POLAR_BIOME"], BB_PLAZAS["POLAR_BIOME"][0], BB_PLAZAS["POLAR_BIOME"][1]
 _desk(_PO, (_px - 3, _py), "drayton")
@@ -4412,8 +4419,10 @@ for _j, _tid in enumerate(("dragonchallenge_01", "dragonchallenge_02", "dragonch
              "lines": ["%s: Drayton's trial! Your team's all caught in the Terarium? Then battle!" % _nm],
              "flag": "pd_bb_dr_" + _tid, "heal": True,
              "battle": _trial_battle(_tid, ["%s: Beaten by Terarium Pokemon... nice." % _nm])}},
-        _say(_nm, "%s: Drayton's trial: only Pokemon you caught in the Terarium. Your whole party, yeah? Swap 'em at a PC and come back." % _nm,
-             _look=_sh, condition=["pd_bb_drayton_on", "not:world:blueberry_trials:terarium_party", "not:pd_bb_dr_" + _tid]),
+        {"text": _nm, "action": "EVENT", "_look": _sh,
+         "condition": ["pd_bb_drayton_on", "not:world:blueberry_trials:terarium_party", "not:pd_bb_dr_" + _tid],
+         "event": {"world": "blueberry_trials", "party": True,
+                   "lines": ["%s: Drayton's trial: only Pokemon you caught in the Terarium. Your whole party, yeah?" % _nm]}},
         _say(_nm, "%s: Good luck against Drayton!" % _nm, _look=_sh, condition=["pd_bb_dr_" + _tid])])
 # Kieran, the Champion: at Blueberry's front desk once all four are beaten
 _add(BB_HALL, BB_DESK[0] + 2, BB_DESK[1], [
@@ -4474,6 +4483,8 @@ def _b2_sheet(val, who, student=False):
     pre = "sheet:" if val.startswith("sheet:") else ""
     base = val[len(pre):]
     stem = base[:-4] if base.endswith(".png") else base
+    if stem.startswith("g5_student_"):   # (a uniform already: Blueberry's students changed into the Academy's for their battles, 12-13)
+        return val
     if who in ("Gisela", "Adara"):   # (Medali's two students, in Academy uniform)
         return pre + _student_look(who, "f")
     if _ACADEMY_ON[0] and (stem in _SCHOOL_STEMS or student):   # (a Student trainer on any sheet: a boy's or a girl's)

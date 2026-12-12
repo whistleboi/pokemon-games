@@ -115,6 +115,8 @@ class CoopWorldState(GameState):
     _throw_spot = owb.OverworldBattles._throw_spot
     _journal_rect = dn.DungeonState._journal_rect
     _minimap_rect = dn.DungeonState._minimap_rect
+    _mini_room = dn.DungeonState._mini_room     # (its size, as the host's own: 12-13)
+    _mini_scale = dn.DungeonState._mini_scale
     _draw_journal = dn.DungeonState._draw_journal
     contest = None
 
@@ -966,38 +968,44 @@ class CoopWorldState(GameState):
                 theme.shadow_text(screen, "!", label, r.right - 4, r.y - 20, color=(250, 210, 60))
 
     def _draw_minimap(self, screen):
-        mm, s = self._minimap_rect(), 4
+        mm, s = self._minimap_rect(), self._mini_scale()
+        mark = lambda x, y, grow=0: pygame.Rect(dn.mini_mark(x, y, s, grow)).move(mm.x + 4, mm.y + 4)
+        spot = lambda x, y: (int(mm.x + 4 + x * s + s // 2), int(mm.y + 4 + y * s + s // 2))
         seen = self.fog
-        key = (self.area, self.floor, len(seen) if seen is not None else -1)
+        key = (self.area, self.floor, len(seen) if seen is not None else -1, mm.size)
         if getattr(self, "_mini_key", None) != key:
             self._mini_key = key
             self._mini = pygame.Surface(mm.size, pygame.SRCALPHA)
             self._mini.fill((10, 14, 24, 170))
+            k = max(1, s)   # (a map too wide for a pixel a tile: drawn at one, then scaled down)
+            ground = pygame.Surface((len(self.grid[0]) * k, len(self.grid) * k), pygame.SRCALPHA)
+            ground.fill((150, 190, 230, 0))
             for y, row in enumerate(self.grid):
                 for x, _c in enumerate(row):
                     if art.walkable(self.grid, x, y) and (seen is None or (x, y) in seen):
-                        self._mini.fill((150, 190, 230), (4 + x * s, 4 + y * s, s, s))
+                        ground.fill((150, 190, 230), (x * k, y * k, k, k))
+            self._mini.blit(ground if s >= 1 else dn.mini_shrunk(ground, s), (4, 4))
         screen.blit(self._mini, mm.topleft)
         for t in self.exits:
             if seen is not None and t not in seen:
                 continue
-            screen.fill((250, 200, 60), (mm.x + 3 + t[0] * s, mm.y + 3 + t[1] * s, s + 2, s + 2))
+            screen.fill((250, 200, 60), mark(t[0], t[1], 1 if s >= 1 else 0))
         for i in self.scene.get("items", []):
             if seen is not None and (i[0], i[1]) not in seen:
                 continue
-            screen.fill((90, 220, 120), (mm.x + 4 + i[0] * s, mm.y + 4 + i[1] * s, s, s))
+            screen.fill((90, 220, 120), mark(i[0], i[1]))
         for m in self.scene["movers"]:
             if seen is not None and (m["x"], m["y"]) not in seen:
                 continue
-            screen.fill({"w": (230, 80, 70), "f": (250, 210, 60)}.get(m["k"], (170, 110, 230)), (mm.x + 4 + m["x"] * s, mm.y + 4 + m["y"] * s, s, s))
+            screen.fill({"w": (230, 80, 70), "f": (250, 210, 60)}.get(m["k"], (170, 110, 230)), mark(m["x"], m["y"]))
         h = self.host
         if h.get("area") == self.area and h.get("floor") == self.floor:
-            pygame.draw.circle(screen, (255, 170, 70), (mm.x + 6 + h["x"] * s, mm.y + 6 + h["y"] * s), 3)
+            pygame.draw.circle(screen, (255, 170, 70), spot(h["x"], h["y"]), 3)
         for o in h.get("others", []):
             at = o["at"]
             if o["pid"] != self.link.pid and at[0] == self.area and at[1] == self.floor:
-                pygame.draw.circle(screen, (255, 170, 70), (mm.x + 6 + at[2] * s, mm.y + 6 + at[3] * s), 3)
-        pygame.draw.circle(screen, (255, 255, 255), (mm.x + 6 + self.player[0] * s, mm.y + 6 + self.player[1] * s), 3)
+                pygame.draw.circle(screen, (255, 170, 70), spot(at[2], at[3]), 3)
+        pygame.draw.circle(screen, (255, 255, 255), spot(*self.player), 3)
 
     def _draw_reading(self, screen):
         font = self.game.assets.fonts["label"]

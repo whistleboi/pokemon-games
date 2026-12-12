@@ -153,7 +153,27 @@ for name, start in START.items():
         check(not dry, f"{name}, {how}: every way out has ground to stand on at the far side {dry[:3]}")
 no = [k for s in START.values() for k in group(s) if town_map(k) and any("/" in r for r in T[k]["art"]) and not T[k].get("rock_climb")]
 check(not no, f"every town with slopes lets your ride climb them {no}")
+from src.states.overworld import dungeon as dn   # (12-13: the mini-map of any region's map stays in its band; whole pixels where they fit)
+big = []
+for k, m in T.items():
+    if isinstance(m.get("art"), list) and m["art"]:
+        w, h = len(m["art"][0]), len(m["art"])
+        s = dn.mini_scale(w, h, 268, 282)
+        size = dn.mini_size(w, h, s)
+        if size[0] > 260 or size[1] > 274 or (w <= 260 and h <= 274 and s != min(4, 260 // w, 274 // h)):
+            big.append((k, w, h, s))
+check(not big, f"every map's mini-map fits its band {big[:3]}")
 print(f"   ({time.time() - t0:.0f} s)")
+
+import numpy as _np   # (the tunnel mouths' fades left out of the scenes, F10 12-13: _skip.json's counts must fit the scenes)
+_sk, _bad = json.load(open("assets/3d/paldea/_skip.json", encoding="utf-8")), []
+for k, parts in _sk.items():
+    z = _np.load("assets/3d/paldea/%s.npz" % k)
+    for i, v in parts.items():
+        n = len(z["y" + i] if "y" + i in z.files else z["x" + i]) // 3 if i != "hide" else 0
+        if i != "hide" and (n != v[0] or max(b for _a, b in v[1:]) >= n):
+            _bad.append((k, i, n, v[0]))
+check(len(_sk) >= 44 and not _bad, f"the tunnel mouths' fade sheets are left out of {len(_sk)} scenes {_bad[:3]}")
 
 print("in the game: arrivals with no room beside the way in, and the slopes of Kitakami Hall")
 g.live3d_headless = g.dungeon_routes = g.walk_towns = True

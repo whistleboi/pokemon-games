@@ -86,6 +86,21 @@ SKY_LOW = -15.0   # (degrees: the sky picture's bottom row - alola_rom_tools/sms
 _SKY_IDX = {}
 
 
+def _skip_index(path):
+    """A folder's _skip.json, {scene file stem: {"part": [its triangles, [first, last], ...], "hide": [part or [part, row], ...]}}: triangles a
+    scene holds that its game never shows, left out, and parts not drawn, or not from a row south (Paldea's tunnel-mouth fades, 12-13;
+    kanto_handoff/paldea_rom_tools/fade_sheets.py). None there: nothing skipped."""
+    key = ("skip", path)
+    if key not in _SKY_IDX:
+        import json
+        try:
+            with open(path, encoding="utf-8") as f:
+                _SKY_IDX[key] = json.load(f)
+        except (OSError, ValueError):
+            _SKY_IDX[key] = {}
+    return _SKY_IDX[key]
+
+
 def _sky_index(path):
     """A scene folder's _sky.json (scene file stem -> sky picture), read once."""
     if path not in _SKY_IDX:
@@ -307,10 +322,21 @@ class Scene:
         #  outdoors - Kalos's 3d/kalos: X's own "cloud" picture, kalos_map_tools/xsky.py; CLOUD_SHADOW says how)   # (12-07, Jordan: the game's own sky and clouds behind an outdoor
         #  scene - a panorama baked from the game's sky dome, wrapped round the camera: Alola's 3d/alola (alola_rom_tools/smsky.py))
         self.parts = []
+        _skips = _skip_index(os.path.join(os.path.dirname(os.path.abspath(path)), "_skip.json")).get(os.path.splitext(os.path.basename(path))[0]) or {}
         solid, cam_solid = [], []
         lo, hi = np.full(3, 1e9, np.float32), np.full(3, -1e9, np.float32)
         for i in sorted({k[1:] for k in data.files if k[:1] in ("v", "q") and k[1:].isdigit()}):
             verts, corner, rgba0 = _part(data, i)
+            _cut = _skips.get(i)
+            if _cut and _cut[0] * 3 == len(verts):   # (a count that doesn't fit: the scene was exported again since)
+                _keep_ = np.ones(_cut[0], bool)
+                for _a, _b in _cut[1:]:
+                    _keep_[_a:_b + 1] = False
+                if not _keep_.any():
+                    continue
+                _keep_ = np.repeat(_keep_, 3)
+                corner = corner[_keep_] if corner is not None and len(corner) == len(verts) else corner
+                verts = verts[_keep_]
             terr = self._terrain_part(data, i, ox, oz) if "tsa" + i in data.files else None
             if ox or oz:
                 verts[:, 0] -= ox
@@ -329,6 +355,13 @@ class Scene:
                 self.__dict__.setdefault("_kind0", []).append(verts[:, :3].reshape(-1, 3, 3))
             elif kind == 1:   # (stairs, pier ramps: walked on where there's no ground of the block's own)
                 self.__dict__.setdefault("_kind1", []).append(verts[:, :3].reshape(-1, 3, 3))
+            _hide = next((h for h in _skips.get("hide") or () if i == (h[0] if isinstance(h, list) else h)), None)
+            if _hide is not None:
+                _keep_ = np.repeat(verts[:, 2].reshape(-1, 3).max(1) < (_hide[1] if isinstance(_hide, list) else -1e9), 3)
+                if not _keep_.any():
+                    continue
+                corner = corner[_keep_] if corner is not None and len(corner) == len(verts) else corner
+                verts = np.ascontiguousarray(verts[_keep_])
             tex = ctx.texture((rgba.shape[1], rgba.shape[0]), 4, np.ascontiguousarray(rgba).tobytes())
             tex.filter = (mgl.NEAREST, mgl.NEAREST)
             tex.repeat_x = tex.repeat_y = True

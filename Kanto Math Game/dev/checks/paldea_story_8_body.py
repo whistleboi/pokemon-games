@@ -94,7 +94,8 @@ def _paldea_looks():   # (as dev/builders/unova_figures.py looks("paldea"), read
     return out
 _want = _paldea_looks()
 _have = json.load(open("assets/data/dungeon_sprites.json", encoding="utf-8"))["figures"]
-_miss = sorted(k for k, v in _want.items() if _have.get(k) != v)
+_own = {k for k, v in _have.items() if v.get("own")}   # (a crowd's one name: each drawn by their own "_look", F10 12-13)
+_miss = sorted(k for k, v in _want.items() if k not in _own and _have.get(k) != v)
 check(not _miss, f"every Paldea person has their own look ({len(_want)}; missing {_miss[:5]})")
 # Every Paldea area's wild pools are where the game looks them up: the area file's top level (12-08: 19 sat inside
 #  STORY_PROGRESSION, so from Area Two on nothing was wild)
