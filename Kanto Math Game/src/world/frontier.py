@@ -689,6 +689,11 @@ def after_battle(game, fac, won):
             lines.append(f"You beat {title}! Your name goes up on the Maison's wall of champions!")
             if first:
                 lines.append(f"The {NAMES[KMAISON_SUPER[fac]]} are open to you now! Ask for Super at the counter.")
+    if brain:   # (X: every Pokemon in the battle gets the Skillful Battler Ribbon - Normal - or the Expert Battler Ribbon - Super)
+        from src.world import alola_ribbons
+        rib = "EXPERT_BATTLER" if kmaison_super(fac) else "SKILLFUL_BATTLER"
+        if alola_ribbons.give(alola_ribbons.team(game.story_manager), rib):
+            lines.append(f"Your team received the {alola_ribbons.label(rib)}!")
     flags[key] = 0 if brain and not kmaison_super(fac) else n   # (Normal ends at the Chatelaine; Super goes on)
     lines.append(f"You earned {got} BP! You have {_bp.bp(game.story_manager)} BP.")
     return lines

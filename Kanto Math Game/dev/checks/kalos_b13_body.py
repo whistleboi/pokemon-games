@@ -143,7 +143,7 @@ check(ok and flags.get("xy_looker_sting_1"), f"the suspicious woman - a suit und
 flags.update({"xy_looker_sting_2": True, "xy_looker_sting_3": True})
 st = town(LUM, (6, 11), room="vacant", face=(0, -1))
 check(talk(st, "Looker") and flags.get("xy_looker_7"), "Essentia is Emma; Looker 'goes to the hospital'")
-ok, t = fight(g.current_state, "Butler", 628)
+ok, t = fight(g.current_state, "Butler Chalmers", 628)
 check(ok and flags.get("xy_looker_chalmers"), f"Chalmers the butler ({t})")
 st = town("LUMIOSE_NORTH_EAST", (5, 5), room="hotel_5f")
 ok, t = fight(st, "Malva", 668)
