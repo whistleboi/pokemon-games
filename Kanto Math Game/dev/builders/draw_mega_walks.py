@@ -3,8 +3,9 @@
 One file a Mega in dev/builders/mega_walks/<dex>.txt, read top to bottom:
   <letter> <normal colour> [<shiny colour>]           an ink (the colours are its battle pictures')
   soft <letters> <normal> [<shiny>]                    the outline's lit side round these inks takes this dark colour, not black
-  lift <front|side|back> x0,y0,x1,y1 ... | x0,...      the parts that lift on step 2 | on step 4 (px of the 32 x 32 cell)
-  [front] [side] [back]                                the drawing, a letter a pixel, "." clear; its last line stands on row 31.
+  cell <size>                                          a bigger cell than 32 (a Mega with a long reach: Barbaracle's arms)
+  lift <front|side|back> x0,y0,x1,y1 ... | x0,...      the parts that lift on step 2 | on step 4 (px of the cell)
+  [front] [side] [back]                                the drawing, a letter a pixel, "." clear; its last line stands on the cell's foot.
                                                        A line ending in "|" is the left half and its middle column, mirrored.
 The side looks STRAIGHT left (Jordan), never the menu icon's three-quarter pose; the right is it mirrored.
 Run from the game folder: python dev/builders/draw_mega_walks.py [output folder] [dex ...]
@@ -23,7 +24,7 @@ def rgb(h):
 
 
 def read(dex):
-    inks, soft, lift, views, view = {}, [], {}, {}, None
+    inks, soft, lift, views, view, size = {}, [], {}, {}, None, 32
     with open(os.path.join(HERE, f"{dex}.txt"), encoding="utf-8") as f:
         lines = f.read().split("\n")
     for line in lines:
@@ -38,27 +39,29 @@ def read(dex):
         elif line.startswith("soft "):
             _, letters, *hexes = line.split()
             soft.append((set(letters), hexes[0], hexes[-1]))
+        elif line.startswith("cell "):
+            size = int(line.split()[1])
         elif line.startswith("lift "):
             _, name, boxes = line.split(" ", 2)
             lift[name] = [[tuple(map(int, b.split(","))) for b in half.split()] for half in boxes.split("|")]
         else:
             letter, *hexes = line.split()
             inks[letter] = (hexes[0], hexes[-1])
-    return inks, soft, lift, views
+    return inks, soft, lift, views, size
 
 
-def drawn(rows, inks, soft, which):
-    """One view in a 32 x 32 cell, in the normal (0) or shiny (1) colours."""
+def drawn(rows, inks, soft, which, size):
+    """One view in its cell, in the normal (0) or shiny (1) colours."""
     wide = max(map(len, rows))
-    assert wide <= 32 and len(rows) <= 31, (wide, len(rows))
+    assert wide <= size and len(rows) < size, (wide, len(rows))
     for y, row in enumerate(rows):
         assert len(row) == wide, f"line {y} is {len(row)} wide, not {wide}: {row}"
-    x0, y0 = (33 - wide) // 2, 31 - len(rows)
+    x0, y0 = (size + 1 - wide) // 2, size - 1 - len(rows)
     cell = {(x + x0, y + y0): c for y, row in enumerate(rows) for x, c in enumerate(row) if c != "."}
-    im = Image.new("RGBA", (32, 32))
+    im = Image.new("RGBA", (size, size))
     for (x, y), c in cell.items():
         colour = inks[c][which]
-        if c == "#" and y < 26 and cell.get((x, y - 1), "#") == "#" and (x, y + 1) in cell:   # (the ground's edge stays black)
+        if c == "#" and y < size - 6 and cell.get((x, y - 1), "#") == "#" and (x, y + 1) in cell:   # (the ground's edge stays black)
             near = {cell.get(p, "#") for p in ((x + 1, y), (x - 1, y), (x, y + 1))} - {"#"}
             colour = next((s[1 + which] for s in soft if near and near <= s[0]), colour)
         im.putpixel((x, y), rgb(colour))
@@ -75,7 +78,7 @@ def steps(im, lift):
             cell.paste((0, 0, 0, 0), box)
             cell.alpha_composite(part, (box[0], box[1] - 1))
         if boxes:
-            low = Image.new("RGBA", (32, 32))
+            low = Image.new("RGBA", im.size)
             low.paste(cell, (0, 1))
             cell = low
         out.append(cell)
@@ -83,13 +86,13 @@ def steps(im, lift):
 
 
 def sheet(dex, which):
-    inks, soft, lift, views = read(dex)
-    front, left, back = (steps(drawn(views[v], inks, soft, which), lift[v]) for v in ("front", "side", "back"))
-    out = Image.new("RGBA", (128, 128))
+    inks, soft, lift, views, size = read(dex)
+    front, left, back = (steps(drawn(views[v], inks, soft, which, size), lift[v]) for v in ("front", "side", "back"))
+    out = Image.new("RGBA", (size * 4, size * 4))
     for r, row in enumerate((front, left, [ImageOps.mirror(c) for c in left], back)):
         for c, cell in enumerate(row):
-            out.paste(cell, (c * 32, r * 32))
-    return out.resize((256, 256), Image.NEAREST)
+            out.paste(cell, (c * size, r * size))
+    return out.resize((size * 8, size * 8), Image.NEAREST)
 
 
 def main():
