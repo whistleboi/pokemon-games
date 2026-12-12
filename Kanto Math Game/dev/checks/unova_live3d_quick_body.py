@@ -165,4 +165,17 @@ for _kind, _z in (("b2", 427), ("w1", 389)):
           and sum(1 for q in _px if q[2] > 180 and q[2] > q[0] + 50) > 20 and (150, 190, 235) not in _px and (150, 190, 235) in _fp,
           f"{_kind}: the game's own sky picture behind the live view, the flat colour with backdrop=False")
 
+# people aren't squashed (12-12, Johto's find): Unova's scenes carry no heights, so figures stood upright under the rooms'
+# camera, 50 degrees down, about half their height. A square figure's height over its width on screen, where you stand.
+_sq = pygame.Surface((32, 32), pygame.SRCALPHA); _sq.fill((255, 0, 255, 255))
+_shape = {}
+for _area, _rn in (("ASPERTIA_CITY", "center"), ("ASPERTIA_CITY", None)):
+    t = place(_area, _rn); settle(30)
+    _sc, _p = t._live()[0], t.player
+    _cam = live3d.play_cam(_p[0] + 0.5, t._live_height(*_p), _sc.wz(*_p) + 0.5, _sc, indoor=bool(_rn))
+    _a = pygame.surfarray.array3d(_sc.render((826, 624), _cam, [(_sq, (_p[0] + 0.5, t._live_height(*_p), _sc.wz(*_p) + 0.5), 1.3)])).astype(int)
+    _xs, _ys = np.where((_a[..., 0] > 200) & (_a[..., 1] < 60) & (_a[..., 2] > 200))
+    _shape[_rn] = round(float(np.ptp(_ys) + 1) / float(np.ptp(_xs) + 1), 2) if len(_xs) else 0
+check(all(v >= 0.7 for v in _shape.values()), f"people keep their height, in a room as outdoors ({_shape})")
+
 print(f"##### {len(fails)} failures")
