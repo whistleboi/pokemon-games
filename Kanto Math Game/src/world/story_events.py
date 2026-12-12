@@ -1552,7 +1552,7 @@ def gift_ability_slot(game, pid, ability):
     if a.isdigit():
         return int(a)
     norm = lambda k: str(k or "").upper().replace(" ", "").replace("-", "").replace("_", "")
-    for slot in (0, 1, _ab.HIDDEN_SLOT):
+    for slot in (0, 1, _ab.HIDDEN_SLOT, _ab.SPECIAL_SLOT):
         if norm(_ab.key_for(game, pid, slot)) == a:
             return slot
     return _ab.roll_slot()

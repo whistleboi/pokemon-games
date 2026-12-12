@@ -572,6 +572,8 @@ def use_ability_item(game, pokemon, item):
     slot = getattr(pokemon, "ability_slot", None)
     slot = ablib.roll_slot() if slot is None else slot
     who = pokemon.display_name.upper()
+    if slot == ablib.SPECIAL_SLOT and entry.get("special"):   # (a Battle Bond Greninja keeps its bond)
+        return False, "It won't have any effect."
     if item == "ABILITY_PATCH":
         if not hidden or slot == ablib.HIDDEN_SLOT or hidden in usual:
             return False, "It won't have any effect."

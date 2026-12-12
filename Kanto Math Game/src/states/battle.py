@@ -3224,6 +3224,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             return
         self.dialogue_box.reset(messages[:i + 1])
         self.dialogue_box.set_visibility(True)
+        bond, self._bond_new = getattr(self, "_bond_new", None), None
+        self._bond_look = (bond, forms.hold_look(bond)) if bond is not None and forms.is_changed(bond) else None
         self._move_seq = {"stage": "text", "rest": messages[i + 1:], "callback": callback, "then": then,
                           "lunge": lunge}
 
@@ -3259,6 +3261,11 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         if self.renderer.hp_animating() or self.anim_ctrl.hit_timer > 0:
             return True
         self._move_seq = None
+        if getattr(self, "_bond_look", None):   # (Battle Bond: the attack has landed - now it's Ash-Greninja, 12-12)
+            forms.show_look(*self._bond_look)
+            if self._bond_look[0] is self.player_pokemon:
+                self.action_menu.pokemon_name = self.player_pokemon.display_name
+            self._bond_look = None
         if seq["rest"]:
             self.dialogue_box.reset(seq["rest"])
             self.dialogue_box.callback = seq["callback"]

@@ -29,6 +29,7 @@ on the Summary and do nothing here yet (IMPLEMENTED lists the ones that work). W
 import random
 
 from src.pokemon import abilities as ablib
+from src.pokemon import forms
 
 MOLD_BREAKERS = {"MOLDBREAKER", "TERAVOLT", "TURBOBLAZE"}
 WEATHER_SETTERS = {"DRIZZLE": "RAIN", "DROUGHT": "SUN", "SANDSTREAM": "SAND", "SNOWWARNING": "SNOW"}
@@ -169,7 +170,7 @@ class AbilityEffects:
             lines += [f"{label}'s Dauntless Shield!"] + self.change_stages(mon, [["DEFENSE", 1]])
         elif a == "TRACE" and foe:
             copy = self.ab(foe)
-            if copy and copy not in ("TRACE", "MULTITYPE", "STANCECHANGE", "DISGUISE", "ZENMODE", "IMPOSTER"):
+            if copy and copy not in ("TRACE", "MULTITYPE", "STANCECHANGE", "DISGUISE", "ZENMODE", "IMPOSTER", "BATTLEBOND"):
                 self.vol(mon)["ability"] = copy
                 lines.append(f"{label} traced {self._label(foe)}'s {ablib.name(self.game, copy)}!")
                 lines += self.ability_on_entry(mon)
@@ -550,6 +551,11 @@ class AbilityEffects:
             elif a in ("BEASTBOOST", "EELEVATE"):
                 best = max(("ATTACK", "DEFENSE", "SPATK", "SPDEF", "SPEED"), key=attacker.stat_value)
                 lines += [f"{al}'s {self.ab_name(attacker)}!"] + self.change_stages(attacker, [[best, 1]])
+            elif a == "BATTLEBOND" and self.side_of(attacker) != self.side_of(defender) \
+                    and ablib.ability(self.game, attacker) == "BATTLEBOND":   # (its own, not a copy: Ash-Greninja until the battle ends)
+                bond = forms.battle_bond(self.game.assets, attacker)
+                self._bond_new = attacker if bond else None   # (seen once the attack has landed: battle.py _show_move_text)
+                lines += bond
         return lines
 
     # ------------------------------------------------------------------ before moving
