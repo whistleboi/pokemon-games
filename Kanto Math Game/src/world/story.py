@@ -1746,7 +1746,7 @@ class StoryManager:
             "fused_with": getattr(p, "fused_with", None),   # (Necrozma fused: its partner - src/pokemon/fusion.py)
         }
 
-    TEMPORARY_FORMS = ("mega", "mega_x", "mega_y", "primal")
+    TEMPORARY_FORMS = ("mega", "mega_x", "mega_y", "mega_z", "primal")
 
     def _load_pokemon(self, p_data, loader):
         form = p_data.get("form", "normal")

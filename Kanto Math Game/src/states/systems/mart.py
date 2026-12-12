@@ -169,7 +169,7 @@ class PokeMartState(GameState):
         if item in self.BASE_PRICES:
             return self.BASE_PRICES[item]
         return (2000 if item in self.WEATHER_ROCKS.values()
-                else 5000 if item.endswith(("ITE", "ITE_X", "ITE_Y"))
+                else 5000 if item.endswith(("ITE", "ITE_X", "ITE_Y", "ITE_Z"))
                 else POKEBLOCK_PRICE if item in POKEBLOCKS
                 else BERRY_PRICE if item.endswith("_BERRY") else 10000)
 
@@ -389,7 +389,7 @@ class PokeMartState(GameState):
         if item in itemlib.BATTLE or item in self.WEATHER_ROCKS.values():
             return "BATTLE"
         evo = self.game.loader.evolution_map.get("EVOLUTION_ITEMS", {})
-        if item in evo or item == "EVERSTONE" or item.endswith(("ITE", "ITE_X", "ITE_Y", "_STONE")):
+        if item in evo or item == "EVERSTONE" or item.endswith(("ITE", "ITE_X", "ITE_Y", "ITE_Z", "_STONE")):
             return "EVOLUTION"
         return "OTHER"
 
