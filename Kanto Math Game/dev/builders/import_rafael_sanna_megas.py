@@ -93,9 +93,9 @@ def clean(im, fringe):
         for p in spots:
             if im.getpixel(p)[:3] in bad and im.getpixel(p)[3] and (len(beside(p)) < 4 or any(not im.getpixel(q)[3] for q in beside(p))):
                 im.putpixel(p, (0, 0, 0, 0))
-    for p in spots:   # (inside the sprite it is a light spot the noise tinted: the lightest colour beside it)
+    for p in spots:   # (inside the sprite it is a light spot the noise tinted: the palest beside it)
         if im.getpixel(p)[:3] in bad and im.getpixel(p)[3]:
-            im.putpixel(p, max((im.getpixel(q) for q in beside(p) if im.getpixel(q)[:3] not in bad), key=sum, default=(0, 0, 0, 0)))
+            im.putpixel(p, max((im.getpixel(q) for q in beside(p) if im.getpixel(q)[:3] not in bad), key=lambda c: c[2], default=(0, 0, 0, 0)))
     for p in spots:
         if p in seen or not im.getpixel(p)[3]:
             continue
