@@ -1226,10 +1226,23 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
 
     CROWD_RIGHT, CROWD_WRONG = 3, 2   # (answers in a row that get the crowd cheering: yours right, or wrong for the foe)
 
+    def crowd_cheer(self, side):
+        """The crowd behind one side ("player" / "foe"): its Pokemon out raise their better attack. The lines to say."""
+        mons = (getattr(self, "p_slots", None) or [self.player_pokemon]) if side == "player" else (getattr(self, "o_slots", None) or [self.opponent_pokemon])
+        mons = [m for m in mons if m is not None and m.current_hp > 0]
+        if not mons:
+            return []
+        lines = ["The crowd goes wild for you!" if side == "player" else "The crowd cheers for your opponent!"]
+        for mon in mons:
+            stat = "ATTACK" if mon.get_stat("ATTACK") >= mon.get_stat("SPATK") else "SPATK"
+            lines.extend(self.change_stages(mon, [[stat, 1]]))
+        return lines
+
     def _crowd_then_turn(self, correct):
         """A watching crowd (battle_options "crowd": Ryme's concert stage, Paldea 12-08): our take on Scarlet's cheers - a
         run of right answers and they cheer you on (your Pokemon out raise their better attack), a run of wrong ones and
-        they cheer the foe's instead. Then the turn as ever."""
+        they cheer the foe's instead (a knockout gets a cheer too, for the side that scored it: battle_double's faints,
+        F10 12-13). Then the turn as ever."""
         lines = []
         if self.battle_options.get("crowd"):
             run = self.__dict__.setdefault("_crowd_run", {"right": 0, "wrong": 0})
@@ -1240,11 +1253,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             elif run["wrong"] >= self.CROWD_WRONG:
                 run["wrong"], side = 0, "foe"
             if side:
-                mons = (getattr(self, "p_slots", None) or [self.player_pokemon]) if side == "player" else                     (getattr(self, "o_slots", None) or [self.opponent_pokemon])
-                lines.append("The crowd goes wild for you!" if side == "player" else "The crowd cheers for your opponent!")
-                for mon in [m for m in mons if m is not None and m.current_hp > 0]:
-                    stat = "ATTACK" if mon.get_stat("ATTACK") >= mon.get_stat("SPATK") else "SPATK"
-                    lines.extend(self.change_stages(mon, [[stat, 1]]))
+                lines = self.crowd_cheer(side)
         if lines:
             self.show_message(lines, callback=lambda: self.resolve_turn(correct))
         else:

@@ -40,6 +40,22 @@ def looks(region="unova"):
     return out
 
 
+def many_looks(region):
+    """Names more than one person on a map goes by, each with a look of their own (a crowd's "Passerby", "Student"): the table
+    holds one look a name, so theirs is marked "own": whoever carries a "_look" is drawn by it (Paldea F10, 12-13:
+    Levincia's crowd all wore one face)."""
+    maps, out = importlib.import_module("town_maps." + region).MAPS, set()
+    for key, m in maps.items():
+        seen = {}
+        for place in [m] + list((m.get("rooms") or {}).values()):
+            for p in place.get("people", []):
+                for o in (p if isinstance(p, list) else [p]):
+                    if isinstance(o, dict) and o.get("text"):
+                        seen.setdefault(o["text"], set()).add(str(o.get("_look") or ""))
+        out |= {f"{key}:{t}" for t, s in seen.items() if len(s) > 1 and all(v.startswith(("sheet:", "mon:", "pokemon:")) for v in s)}
+    return out
+
+
 def main():
     region = sys.argv[1] if len(sys.argv) > 1 else "unova"
     want = looks(region)
@@ -48,6 +64,10 @@ def main():
     nl = "\r\n" if "\r\n" in text else "\n"
     for k in want:          # (an entry already there: taken out, to be written again)
         text = re.sub(r'%s\s*%s: \{[^{}]*\},' % (re.escape(nl), re.escape(json.dumps(k))), "", text)
+    if region == "paldea":
+        own = many_looks(region)
+        want = {k: dict(v, own=True) if k in own else v for k, v in want.items()}
+        print(len(own), "names drawn by each person's own look")
     anchor = '"figures": {'
     i = text.index(anchor) + len(anchor)
     text = text[:i] + "".join(f"{nl}    {json.dumps(k)}: {json.dumps(v)}," for k, v in sorted(want.items())) + text[i:]

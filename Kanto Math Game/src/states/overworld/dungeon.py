@@ -2484,6 +2484,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
     def _ready(self):
         return self.mode == "MAP" and self.anim == 0 and not self.dialogue_box.visible and not getattr(self, "_scene_lock", False) \
             and not getattr(self, "_pose_then", None) \
+            and not getattr(self, "_stun", 0) \
             and not getattr(self, "_ride", None)   # (mid-cast: see fish_here; riding a platform or hook, or falling: Citadark 11-21)
 
     braking = False  # (on a slope: you've braked (WAIT), and stay put till you move again)
@@ -2791,8 +2792,11 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             self._contest_tick()
             self._handle(self.run.wait())
 
+    def _slope_on(self):
+        return bool(self.game.story_manager.story_flags.get("pd_slope_run"))
+
     def _handle(self, events):
-        if getattr(self.game, "coop_host_down", False):  # (nothing to fight with: nothing starts a fight)
+        if getattr(self.game, "coop_host_down", False) or self._slope_on():  # (nothing to fight with - or riding Grusha's slope run: nothing starts a fight)
             events = [ev for ev in events if ev[0] not in ("ambush", "spotted") and not (ev[0] == "bump" and ev[1].kind in ("wild", "trainer"))]
         for ev in events:
             kind = ev[0]
@@ -5169,6 +5173,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if self.mode == "MAP" and hasattr(self, "run") and not self.dialogue_box.visible:
             self._sync_partners()
             self._npc_tick()
+        if hasattr(self, "run") and self.game.story_manager.story_flags.get("pd_slope_run"):   # (Grusha's Snow Slope Run: its clock, gates and goal, 12-13)
+            __import__("src.world.slope_run", fromlist=["tick"]).tick(self)
         if self.mode == "MAP":
             self._contest_check()
             self._safari_check()
@@ -5739,8 +5745,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         sm = sprite_map(self.game)
         spec = (sm.get("figures") or {}).get(f"{self.area_key}:{item.get('text')}") or {}
         _own = str(item.get("_look") or "")   # (no entry in the table: the person's own map look - Galar's people, many to one name, 12-08)
-        if not spec and _own.startswith(("sheet:", "mon:", "pokemon:")):
+        if (not spec or spec.get("own")) and _own.startswith(("sheet:", "mon:", "pokemon:")):   # ("own": a crowd's one name, a look each; 12-13)
             spec = {"pokemon": int(_own[8:])} if _own.startswith("pokemon:") else {"sheet": _own[6:] if _own.startswith("sheet:") else _own}
+            if _own.count(":") > 1 and _own.startswith("mon:"):   # ("mon:901:bloodmoon": a form's own sheet)
+                spec = {"pokemon": mon_look(_own)[0], "form": mon_look(_own)[1]}
         _mom =sm.get("player_mom") or {}   # (your own Mom: one look in every region, Jordan 11-29)
         if _mom.get("sheet") and f"{self.area_key}:{item.get('text')}" in (_mom.get("who") or ()):
             spec = dict(spec, sheet=_mom["sheet"])
@@ -6590,6 +6598,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         """Over the map: its frame, the HUD, the encounter, the dialogue."""
         draw_frame(screen, view)
         self._draw_hud(screen)
+        if self._slope_on():
+            __import__("src.world.slope_run", fromlist=["draw"]).draw(self, screen, fonts, view)
         self._draw_qparty(screen)
         if self.mode in ("CHOICE", "MATH", "THROW"):
             self._draw_encounter(screen)

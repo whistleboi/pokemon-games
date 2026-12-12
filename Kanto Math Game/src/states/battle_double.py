@@ -782,6 +782,7 @@ class DoubleBattleState(TrainerBattleState):
     def _collect_faints(self):
         """Every Pokemon out that has just hit 0 HP: its line (and the XP for a foe); it sinks after the text."""
         lines = paldea_bosses.settle(self) if self.__dict__.get("boss_rules") else []   # (a shield broken, the next phase: F8 12-12)
+        cheers = []
         for side in ("opponent", "player"):
             for mon in self._slots(side):
                 if mon is None or mon.current_hp > 0 or id(mon) in self._d_down:
@@ -801,6 +802,10 @@ class DoubleBattleState(TrainerBattleState):
                         self._xp_participants = list(mine)
                         lines += self._award_battle_xp()
                         self._focus(*keep)
+                if self.battle_options.get("crowd") and any(m is not None and m.current_hp > 0 for m in self._slots(side)):
+                    cheers.append("player" if side == "opponent" else "foe")   # (a knockout: the crowd's behind whoever scored it - Ryme's)
+        for who in dict.fromkeys(cheers):
+            lines += self.crowd_cheer(who)
         return lines
 
     def _end_check(self):
