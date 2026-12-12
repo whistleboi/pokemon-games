@@ -96,6 +96,7 @@ check(talk(t, "Receptionist") and flags.get("pd_iono_signup"), f"signed up at th
 t = town(LV, (IC[0], IC[1] + 2)); settle(100)
 check(talk(t, "Iono"), f"Iono on the court goes live {said[:1]}")
 ih = until(("IonoHuntState",), 300)
+check(type(ih).__name__ == "IonoHuntState", "her camera over the crowd opens")
 if type(ih).__name__ == "IonoHuntState":
     ih.draw(); settle(2)
     _him = next(s for s, h in ih.folk if h)

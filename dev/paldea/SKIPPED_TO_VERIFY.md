@@ -822,3 +822,5 @@ Still to verify:
 - Amarys's ring course: as it was (our own 2D course).
 - The mini-map: a map too wide for its box is scaled down to fit. A map that fits looks exactly as before.
 - Crowds (Levincia's passersby and Pokemon, Clavell by version, the Professor) are drawn by each person's own look; before, everyone of one name wore one face.
+- Tunnel mouths: Scarlet's see-through fades (drawn as beige walls on 44 maps) are left out (assets/3d/paldea/_skip.json, paldea_rom_tools/fade_sheets.py). The battle pictures taken in caves before this were not retaken.
+- Oni Mountain's cave: the pool that hung over the dry floor is gone and the green ground no longer shows through. Still off: no drawn floor along its west edge (columns 6-9) and round (30,42), dark there; the three tiles at its Infernal Pass mouth stand on the crater lake, 64 tiles above the cave floor beside them; in Oni Mountain's own south tunnel (283,300) a corner of green ground and water still shows.
