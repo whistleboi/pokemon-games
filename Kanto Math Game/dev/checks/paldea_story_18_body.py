@@ -163,6 +163,16 @@ heal()
 st = town(ZD, beside(town(ZD, open_tile(ZD)), lab_door[0]))
 check(lab_door[0] in st.barred, "the lab's door sealed")
 k = talk_event(ZD, MINE["door"][0])
+win(until(BATTLES, 900)); no_evolve()   # (begun by talking; now as the game walks it, a route map: back where you stood after each)
+for _f in ("pd_zero_door_1", "pd_zero_door_2"):
+    flags.pop(_f, None)
+heal()
+from src.states.overworld.route import PlayState as _PS18
+from src.states.overworld.common import _run_story_event
+story.current_area_key, story.last_area_key = ZD, ZL
+g.change_state(_PS18(g)); settle(5); st = g.current_state
+st.run.player = min(((x, y) for x in range(142, 151) for y in range(170, 179) if _tm[ZD]["art"][y][x] == "."), key=lambda p: abs(p[0] - 146) + abs(p[1] - 174))
+_run_story_event(st, MINE["door"][0], lambda c: True, lambda l: None)
 for _n, _p in enumerate(MINE["door"][1]):   # (F8 12-12: three tag battles, one straight after the other)
     _cur = fight([(_p, 64)], "the Paradox Pokemon, with " + ("Nemona", "Penny", "Arven")[_n])
     check(getattr(_cur, "partner_name", None) == ("Nemona", "Penny", "Arven")[_n] or
@@ -208,7 +218,7 @@ shot("p47_way_home")
 lap("the Zero Lab")
 print("65) the other side (12-09, the encyclopedia): its own Paradox Pokemon, book, AI Professor and legend - each shown on its map")
 _keep = {f: flags.get(f) for f in ("paldea_version", "beat_paldea_champion", "pd_zero_st2_mon", "pd_zero_lock2", "pd_zero_st3_mon",
-                                    "pd_zero_lab_open", "pd_zero_lab_talk", "pd_ai_sada", "pd_zero_koraidon")}
+                                    "pd_zero_lab_open", "pd_zero_lab_talk", "pd_ai_sada", "pd_zero_koraidon", "pd_zero_door_1", "pd_zero_door_2")}
 flags["paldea_version"] = "SCARLET" if VIOLET else "VIOLET"
 for _f in list(_keep)[1:]:
     flags[_f] = False
@@ -235,7 +245,8 @@ check(_shows(LAB, OTHER["ai"][0], room="deep", at=(50, 30)) and not _shows(LAB, 
 flags["pd_ai_sada"] = True
 check(_shows(LAB, OTHER["legend"][0], room="deep", at=(50, 30)), f"the other side's legend ({OTHER['legend'][0]})")
 _EV = __import__("src.world.story_events", fromlist=["EVENTS"]).EVENTS
-check(all(_EV[SIDE[v]["ai"][0]]["battle"]["team"] == SIDE[v]["ai"][1] and _EV[SIDE[v]["legend"][0]]["battle"]["levels"] == [72]
+from src.world import paldea_bosses as _PB
+check(all(_EV[SIDE[v]["ai"][0]]["battle"]["team"] == SIDE[v]["ai"][1] and _EV[SIDE[v]["legend"][0]].get("guardian") and _PB.GUARDIAN_LEVEL == 72
           for v in (False, True)), "both AI Professors' teams and the legends' Lv72 (Bulbapedia's Zero Lab)")
 flags.update(_keep)
 lap("the other side")

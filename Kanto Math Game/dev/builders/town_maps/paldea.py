@@ -2689,8 +2689,8 @@ for _sc in AC["rooms"]["schoolyard"].get("scenes") or []:
 # spots (back up, on the ride); the Zero Gate in West Province Area Three's new rim (the observatory's door -> its lobby ->
 # the lift room -> the landing); the Zero Lab its own map (its hall; the time machine room by the hall's lift).
 # Not built (skip list): the Booster Energy; Station 4's
-# underground approach as its own cave; the lab rooms' later states (a_w23_i21_2, i22, i22_2); Poke Balls locked for
-# the Koraidon battle; the credits; Area Zero's own per-level wild tables (one pool for all three).
+# underground approach as its own cave; the lab rooms' later states (a_w23_i21_2, i22, i22_2);
+# the credits; Area Zero's own per-level wild tables (one pool for all three).
 B10_KEYS = {"AREA_ZERO_UPPER": "PALDEA_AREA_ZERO_UPPER", "AREA_ZERO_LOWER": "PALDEA_AREA_ZERO_LOWER",
             "AREA_ZERO_DEPTHS": "PALDEA_AREA_ZERO_DEPTHS"}
 KEYS.update(B10_KEYS)

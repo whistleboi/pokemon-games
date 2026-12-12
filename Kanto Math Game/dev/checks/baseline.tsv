@@ -201,7 +201,7 @@ paldea_story_14	8	2026-12-08
 paldea_story_15	6	2026-12-08
 paldea_story_16	9	2026-12-08
 paldea_story_17	50	2026-12-12
-paldea_story_18	70	2026-12-09
+paldea_story_18	75	2026-12-12
 paldea_story_19	50	2026-12-09
 paldea_story_19b	13	2026-12-09
 paldea_story_19c	13	2026-12-09
@@ -223,13 +223,13 @@ paldea_story_31	33	2026-12-10
 paldea_story_32	18	2026-12-10
 paldea_story_33	23	2026-12-10
 paldea_story_34	28	2026-12-10
-paldea_story_35	18	2026-12-10
+paldea_story_35	17	2026-12-12
 paldea_story_36	18	2026-12-10
 paldea_story_37	18	2026-12-10
 paldea_story_38	19	2026-12-10
 paldea_final_1	28	2026-12-12
 paldea_old_saves	17	2026-12-12
-paldea_final_3	16	2026-12-10
+paldea_final_3	16	2026-12-12
 paldea_final_4	8	2026-12-10
 paldea_tools	7	2026-12-08
 paldea_meals	23	2026-12-08
@@ -328,3 +328,4 @@ paldea_centers	2	2026-12-12
 paldea_lp	37	2026-12-12
 paldea_raids	33	2026-12-12
 canon_species_paldea	2	2026-12-12
+paldea_bosses	56	2026-12-12
