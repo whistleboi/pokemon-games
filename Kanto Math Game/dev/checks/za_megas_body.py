@@ -213,7 +213,8 @@ g.story_manager.inventory.clear()
 g.story_manager.inventory.update(inv0)
 themes = g.loader.area_data["HYPERSPACE_THEMES"]
 put = [s for t in themes.values() for s in t["hyperspace"].get("stones", [])]
-check(sorted(put) == sorted(v[0] for v in Z.values()), f"their stones are Hyperspace Lumiose's rift cores' ({put})")
+NEW = {485: ("HEATRANITE", "WATERCOMPACTION", ["FIRE", "STEEL"]), 491: ("DARKRANITE", "BADDREAMS", ["DARK"])}
+check(sorted(put) == sorted([v[0] for v in Z.values()] + [v[0] for v in NEW.values()]), f"their stones are Hyperspace Lumiose's rift cores' ({put})")
 plain = avg(lambda b: None)
 guard = avg(lambda b: give(b, b.opponent_pokemon, "AURAGUARD"))
 check(0.4 * plain < guard < 0.6 * plain, f"Aura Guard halves contact moves ({plain:.1f} -> {guard:.1f})")
@@ -223,5 +224,26 @@ check(guard == far, "and no others")
 plain = avg(lambda b: None, "SLASH")
 sharp = avg(lambda b: give(b, b.player_pokemon, "SHARPNESS"), "SLASH")
 check(1.35 * plain < sharp < 1.65 * plain, f"Sharpness: slicing moves x1.5 ({plain:.1f} -> {sharp:.1f})")
+
+print("6) Mega Dimension's Mega Heatran and Mega Darkrai (12-12)")
+for pid, (stone, ab, types) in NEW.items():
+    e = mf[str(pid)][0]
+    check(e["item"] == stone and e["types"] == types and e["ability"] == ab and ab in battle_abilities.IMPLEMENTED
+          and sum(e["stats"].values()) == 700, f"{e['name']}: {'/'.join(types)}, 700 total, {ab}")
+    check(stone in keys and cases.case_of(stone) == "MEGA_STONE_CASE" and itemlib.describe(stone).startswith("A Mega Stone.")
+          and os.path.isfile(f"assets/graphics/sprites/items/{stone.lower()}.png"), f"the {stone}: a key item with its icon")
+    check(all(os.path.isfile(os.path.join(base, *p, f"{pid}_mega.png")) for p in ((), ("shiny",), ("back",), ("back", "shiny"))),
+          "front, back, shiny")
+    mon = mk(pid)
+    check(forms.player_form(g.assets, mon, {"MEGA_RING": 1}, False) is None, "no stone, no Mega")
+    got = forms.player_form(g.assets, mon, {"MEGA_RING": 1, stone: 1}, False)
+    forms.apply_form(g.assets, mon, got)
+    check(mon.form == "mega" and mon.types == types and abilities.ability(g, mon) == ab, f"with it: {mon.display_name}")
+    forms.revert_form(mon)
+    check(mon.form == "normal" and mon.id == pid, "and changes back")
+b = fresh()
+give(b, b.opponent_pokemon, "WATERCOMPACTION")
+use(b, "WATER-GUN")
+check(b.stages(b.opponent_pokemon)["DEFENSE"] == 2, "Water Compaction: a Water move raises Defense by two")
 
 print(f"##### {fails} failures")

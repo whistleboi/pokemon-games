@@ -1611,5 +1611,48 @@
    "source": "Legends: Z-A",
    "ability": "DEFIANT"
   }
+ ],
+ "485": [
+  {
+   "form": "mega",
+   "name": "MEGA HEATRAN",
+   "item": "HEATRANITE",
+   "types": [
+    "FIRE",
+    "STEEL"
+   ],
+   "stats": {
+    "HP": 91,
+    "ATTACK": 120,
+    "DEFENSE": 106,
+    "SPECIAL-ATTACK": 175,
+    "SPECIAL-DEFENSE": 141,
+    "SPEED": 67
+   },
+   "sprite": "485_mega.png",
+   "source": "Legends: Z-A Mega Dimension",
+   "ability": "WATERCOMPACTION"
+  }
+ ],
+ "491": [
+  {
+   "form": "mega",
+   "name": "MEGA DARKRAI",
+   "item": "DARKRANITE",
+   "types": [
+    "DARK"
+   ],
+   "stats": {
+    "HP": 70,
+    "ATTACK": 120,
+    "DEFENSE": 130,
+    "SPECIAL-ATTACK": 165,
+    "SPECIAL-DEFENSE": 130,
+    "SPEED": 85
+   },
+   "sprite": "491_mega.png",
+   "source": "Legends: Z-A Mega Dimension",
+   "ability": "BADDREAMS"
+  }
  ]
 }

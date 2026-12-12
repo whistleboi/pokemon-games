@@ -1,5 +1,5 @@
 """The battle pictures of the 18 Megas of Legends: Z-A that had none (Jordan 12-12): front, back and both shinies; and of the
-three Mega Dimension adds to older Megas, Lucario Z, Garchomp Z and Absol Z, with their stones.
+three Mega Dimension adds to older Megas, Lucario Z, Garchomp Z and Absol Z, and its Mega Heatran and Darkrai, with their stones.
 
 From the Generation 9 Pack v3.3.8 (Jordan's download; sources/shared/gen9_pack_megas), halved to our 96 x 96.
 Its shinies are the official ones but for Emboar's blue and the inside of Dragalge's wings, put right here (RECOLOUR).
@@ -15,8 +15,10 @@ OUT = "assets/graphics/sprites/pokemon/mega"
 MEGAS = {500: "EMBOAR_1", 530: "EXCADRILL_1", 545: "SCOLIPEDE_1", 560: "SCRAFTY_1", 604: "EELEKTROSS_1", 609: "CHANDELURE_1",
          652: "CHESNAUGHT_1", 655: "DELPHOX_1", 658: "GRENINJA_3", 668: "PYROAR_1", 670: "FLOETTE_6", 687: "MALAMAR_1",
          689: "BARBARACLE_1", 691: "DRAGALGE_1", 701: "HAWLUCHA_1", 718: "ZYGARDE_4", 780: "DRAMPA_1", 870: "FALINKS_1",
-         "448_mega_z": "LUCARIO_2", "445_mega_z": "GARCHOMP_2", "359_mega_z": "ABSOL_2"}
-STONES = {"lucarionite_z": "LUCARIONITEZ", "garchompite_z": "GARCHOMPITEZ", "absolite_z": "ABSOLITEZ"}
+         "448_mega_z": "LUCARIO_2", "445_mega_z": "GARCHOMP_2", "359_mega_z": "ABSOL_2",
+         485: "HEATRAN_1", 491: "DARKRAI_1"}
+STONES = {"lucarionite_z": "LUCARIONITEZ", "garchompite_z": "GARCHOMPITEZ", "absolite_z": "ABSOLITEZ",
+          "heatranite": "HEATRANITE", "darkranite": "DARKRANITE"}
 ITEMS = "assets/graphics/sprites/items"
 VIEWS = {"Front": "", "Back": "back", "Front shiny": "shiny", "Back shiny": "back/shiny"}
 RECOLOUR = {   # (shinies only)
