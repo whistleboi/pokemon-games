@@ -819,6 +819,38 @@ def _spot(m, x, y):
     raise ValueError("no open tile")
 
 
+def _hide(m, h, others=None):
+    """One of the file's hidden items on its spot, or on the nearest open tile with none yet (F14, 12-12: items off the walked
+    ground used to pile on one tile and all but the last were lost). More than 20 tiles off, the map that has that
+    ground open takes it (others: {geo name: map}; the same world spot)."""
+    def free(q, x, y, far):
+        H, W, art, got = len(q["art"]), len(q["art"][0]), q["art"], q.setdefault("hidden", {})
+        for d in range(far + 1):
+            for b in range(max(0, y - d), min(H, y + d + 1)):
+                for a in sorted({x - (d - abs(b - y)), x + (d - abs(b - y))}):
+                    if 0 <= a < W and art[b][a] in OPEN and "%d,%d" % (a, b) not in got:
+                        return d, a, b
+        return None
+    x, y, at = h["x"], h["y"], None
+    hit = free(m, x, y, 20)
+    if hit is None and others:
+        g = GEO[h["map"]]
+        tm = g.get("tile_m", 1.0)
+        wx, wz = g["origin"][0] + x * tm, g["origin"][1] + y * tm
+        for k, q in others.items():
+            o = GEO.get(k) or {}
+            if q is m or not o.get("outdoor") or not o.get("origin"):
+                continue
+            om = o.get("tile_m", 1.0)
+            c = free(q, int((wx - o["origin"][0]) / om), int((wz - o["origin"][1]) / om), 4)
+            if c and (at is None or c < at[0]):
+                at = (c, q)
+    if at:
+        hit, m = at
+    hit = hit or free(m, x, y, len(m["art"]) + len(m["art"][0]))
+    m["hidden"]["%d,%d" % hit[1:]] = h["item"]
+
+
 def _add(m, x, y, opt):
     """Someone on the map at (x, y) (or the nearest open tile), slotted in the reading order the walker pairs them by."""
     x, y = _spot(m, x, y)
@@ -1846,6 +1878,8 @@ for _t in _CONTENT["trainers"]:
 # The League rep at the South Province Center (Area One North's counter): four of the area's trainers -> TM082
 _REP_FOR = ("area01_trainer_deliverer", "area01_trainer_tanpan_1", "area01_trainer_sch_girl", "area01_trainer_mountain_1")
 _REP_NAMES = ", ".join(t["name"] for i in _REP_FOR for t in _CONTENT["trainers"] if t["id"] == i)
+_add(AN, 83, 27, {"text": "Pokemon Center", "action": "HEAL", "_look": NURSE})   # (the stand by Mesagoza's south gate: the file's
+_add(AN, 84, 27, {"text": "Shop", "action": "SHOP", "_look": CLERK})   #  pokecen_woman and shop_man; F14 12-12, found by paldea_centers)
 _add(AN, 82, 27, {"text": "League Rep", "action": "EVENT", "_look": "sheet:kx_clerk.png", "event": {
     "lines": ["League Rep: You beat the Trainers around here - %s! For the Pokemon League, take this TM!" % _REP_NAMES],
     "requires": ["pd_tr_" + i for i in _REP_FOR],
@@ -1864,8 +1898,7 @@ for _x, _y in ((1, 2), (2, 2), (3, 2), (28, 2)):
     if _NH["art"][_y][_x] == ".":
         _NH["art"][_y][_x] = "c"
 for _h in _CONTENT["hidden"]:
-    _m = _BY_GEO[_h["map"]]
-    _m.setdefault("hidden", {})["%d,%d" % _spot(_m, _h["x"], _h["y"])] = _h["item"]
+    _hide(_BY_GEO[_h["map"]], _h, _BY_GEO)
 
 # ---- Shops (paldea-2 12-07; Jordan's rule via region-paldea): cosmetic shops shut; restaurants, cafes, bakeries and the
 # item shops open, each door into its kind's one shared room from the file - sandwich shops, cafes and bakeries into
@@ -3686,8 +3719,7 @@ for _b in _KCON.get("balls", []):
     _bm = K1[_b["map"]]
     _ball(_bm, *_spot(_bm, _b["x"], _b["y"]), _b["flag"], _gift, _nm.replace("é", "e"))
 for _h in _KCON.get("hidden", []):
-    _hm = K1[_h["map"]]
-    _hm.setdefault("hidden", {})["%d,%d" % _spot(_hm, _h["x"], _h["y"])] = _h["item"]
+    _hide(K1[_h["map"]], _h)
 # (12-10) Mossfell Confluence's Syrupy Apple stall: $500 an apple, Applin -> Dipplin (Bulbapedia's page). Its spot in
 #  Scarlet is not read from the file yet: open ground by the Ogre Clan's spot (SKIPPED_TO_VERIFY).
 _add(K1["MOSSFELL_CONFLUENCE"], 45, 70, {"text": "Apple stall", "action": "EVENT", "_look": "sheet:b2_c66.png",
@@ -3886,8 +3918,7 @@ for _b in _TCON.get("balls", []):
     _bm = T3[_b["map"]]
     _ball(_bm, *_spot(_bm, _b["x"], _b["y"]), _b["flag"], _gift, _nm.replace("é", "e"))
 for _h in _TCON.get("hidden", []):
-    _hm = T3[_h["map"]]
-    _hm.setdefault("hidden", {})["%d,%d" % _spot(_hm, _h["x"], _h["y"])] = _h["item"]
+    _hide(T3[_h["map"]], _h)
 MAPS.update({T3_KEYS[_k]: _v for _k, _v in T3.items()})   # (D3-B)
 
 # ---- D3 part C (paldea-2 12-10, The Indigo Disk's arrival; Jordan's picks: a flight scene after The Teal Mask takes you

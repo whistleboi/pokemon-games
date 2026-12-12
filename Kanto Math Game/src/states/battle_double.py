@@ -293,7 +293,9 @@ class DoubleBattleState(TrainerBattleState):
             self._form_msgs.extend(self.ability_on_entry(mon))
             self._form_msgs.extend(self.held_on_entry(mon))   # (a terrain seed, 12-02)
             if self.side_of(mon) == "opponent":
+                self._form_msgs.extend(self.foe_tera_on_entry(mon))   # (Ryme's Houndstone, the Blueberry doubles: F14 12-12)
                 self._form_msgs.extend(self.foe_dynamax_on_entry(mon))   # (Galar's Leaders: Raihan's Duraludon)
+                self._foe_out_music()
         seen.intersection_update({id(m) for m in self.p_slots + self.o_slots if m is not None})
         self._focus(*keep)
 

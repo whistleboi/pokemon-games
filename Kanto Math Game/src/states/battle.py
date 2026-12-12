@@ -748,6 +748,13 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             self._form_msgs.extend(self._phase_open(mon))   # (a fight in phases: its first one - Ogerpon's first mask)
             self._form_msgs.extend(self.foe_tera_on_entry(mon))
             self._form_msgs.extend(self.foe_dynamax_on_entry(mon))   # (Galar's Leaders: battle_gimmicks.py)
+        self._foe_out_music()
+
+    def _foe_out_music(self):
+        """The Leader's theme follows their team (Scarlet's: src/core/music.py foe_out)."""
+        mu = getattr(self.game, "music", None)
+        if mu is not None and hasattr(mu, "foe_out"):
+            mu.foe_out(self)
 
     def _quiz_stages(self):
         """A quiz asked before the battle (Opal's Gym, Shield; Jordan 12-07): battle option "quiz_stages": {"flag": the quiz's

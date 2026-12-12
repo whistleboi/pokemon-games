@@ -701,10 +701,17 @@ class WildWalkUps:
     # spec: {"count", "seconds", "pool": [[species, level], ...], "flag": set when won, "win": [lines], "lose": [lines]}
     def barrage_start(self, spec, intro=()):
         self._barrage = {"spec": dict(spec), "beaten": 0, "frames": FPS * int(spec.get("seconds", 600)), "wave": 0}
+        self._barrage_music(True)
         if intro:
             self._wu_say(list(intro), then=self._barrage_wave)
         else:
             self._barrage_wave()
+
+    def _barrage_music(self, on):
+        """The region's own barrage theme (music.json kinds "barrage"), then the place's again."""
+        mu = getattr(self.game, "music", None)
+        if mu is not None and hasattr(mu, "_has_kind") and mu._has_kind("barrage"):
+            mu.play("barrage", force=True) if on else mu.for_state(self)
 
     def _barrage_wave(self):
         from src.pokemon.data import Pokemon
@@ -741,6 +748,7 @@ class WildWalkUps:
     def _barrage_done(self, won):
         b = self._barrage
         self._barrage = None
+        self._barrage_music(False)
         sw, wu = getattr(self, "_sw", None), getattr(self, "_wu", None)
         left = (sw["order"][sw["k"]:] if sw else []) or ((wu or {}).get("movers") or [])
         self._sw = None
