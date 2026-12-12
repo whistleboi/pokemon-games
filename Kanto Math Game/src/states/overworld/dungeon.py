@@ -299,6 +299,21 @@ def skating(game):
         return False
 
 
+def _run_pace(state, fast):
+    """How many of a step's frames go by each frame: 2 running, 3 on Koraidon / Miraidon once it can Dash, 1 walking - and in
+    the air (src/world/paldea_rides.py, 12-12)."""
+    if getattr(state, "_air", None):
+        from src.world import paldea_rides
+        if paldea_rides.air(state):
+            return 1
+    if not fast:
+        return 1
+    from src.world import paldea_rides, rides
+    if paldea_rides.has(state.game.story_manager, "dash") and rides.active(state):
+        return 3
+    return 2
+
+
 def running():
     """Shift held down (Jordan, 11-14: hold Shift while moving to run; no shoes needed): each step takes half the time."""
     try:
@@ -2047,6 +2062,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return "FISH", self.fish_here
         if self._beside("tree") and self._menu_item("HEADBUTT"):
             return "HEADBUTT", self.headbutt_here
+        _over = self._ride_fly()   # (Paldea, after The Indigo Disk: over what's in the way, on your ride; 12-12)
+        if _over:
+            return "FLY", lambda: self._ride_land(_over, "fly", *self.facing)
         return None
 
     # ---------------------------------------------------------------- braille puzzles (Emerald's Regi caves)
@@ -2528,6 +2546,51 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         """Top gear on the Bicycle (Shift held): off a bike ramp you fly the far way (Platinum's fourth gear)."""
         return running()
 
+    def _ride_over(self, at, dx, dy):
+        """(landing, "jump" | "glide") over the steep face beside you that way on Koraidon / Miraidon, where it's clear to
+        land, or None (src/world/paldea_rides.py)."""
+        from src.world import paldea_rides as _pr
+        if not _pr.here(self.game.story_manager) or not hasattr(self, "run"):
+            return None
+        f = self.run.floor
+        if not str(f.decor.get((at[0] + dx, at[1] + dy), "")).startswith("climb:"):
+            return None
+        got = _pr.landing(self.game.story_manager, self.area_key, self._here_art().get("art") or [], at, dx, dy)
+        return got if got and f.walkable(*got[0]) and f.mover_at(*got[0]) is None else None
+
+    def _ride_land(self, to, kind, dx, dy):
+        """Through the air to tile to: the landing is a step like any other (what's there happens), shown as the flight."""
+        from src.world import paldea_rides as _pr
+        before = tuple(self.run.player)
+        self.run.player = (to[0] - dx, to[1] - dy)
+        self.run.step(dx, dy)
+        if tuple(self.run.player) != tuple(to):
+            self.run.player = before
+            self.walk_goal = None
+            return False
+        self.sliding, self.hop = None, False
+        self.anim_from = before
+        self.anim = _pr.take_off(self, before, to, kind, self._dl_height if self._dl_live() else None)
+        self.partner_from, self.partner = self.partner, before
+        self._ctrail_from = list(self._ctrail)
+        self._ctrail = [before] + self._ctrail[:3]
+        self.steps += 1
+        self._note_area()
+        return True
+
+    def _ride_fly(self):
+        """The way you face is barred: your ride can fly you over it (Amarys's gift) - the landing tile, or None."""
+        from src.world import paldea_rides as _pr
+        story = self.game.story_manager
+        if not _pr.has(story, "fly") or _pr.crater(self.area_key) or self.area_data.get("area_type") != "wild_route" \
+                or str(self.area_data.get("battle_type") or "") == "cave" or self.anim > 0:
+            return None
+        f = self.run.floor
+        wet = self._can_surf()
+        opened = lambda t: (f.walkable(*t) and f.mover_at(*t) is None and t not in f.exits
+                            and (wet or not self._on_surf(t)))
+        return _pr.fly_to(tuple(self.run.player), self.facing[0], self.facing[1], opened, (f.w, f.h))
+
     def _ramp_landing(self, ramp, dx, dy):
         """Where riding (dx, dy) onto the bike ramp at ramp lands you, or None (not a ramp that way, no Bicycle, or
         nowhere clear to land: someone or something there)."""
@@ -2681,6 +2744,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         self._clear_boulders()  # (one already pushed aside isn't in the way)
         before = self.run.player
         to = (before[0] + dx, before[1] + dy)
+        over = self._ride_over(tuple(before), dx, dy)   # (Paldea's ride: over a steep face - High Jump, Glide; 12-12)
+        if over:
+            return self._ride_land(over[0], over[1], dx, dy)
         if self._level_edge(tuple(before), tuple(to)) or self._height_edge(tuple(before), tuple(to)):   # (a drop between two levels: no stepping off it, as in Black 2; a Gen 3 cliff: 11-23)
             self.walk_goal = None
             return
@@ -4972,7 +5038,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             self.say(["A wall of rushing water!", "A Pokemon that knows Waterfall could climb it."])
             return True
         if what.startswith("climb:"):
-            self.say(["A steep rock wall, with footholds.", "A Pokemon that knows Rock Climb could scale it."
+            _rw = __import__("src.world.hms", fromlist=["ride_words"]).ride_words(self.game.story_manager, "HM_ROCK_CLIMB")   # (Hisui: Sneasler; Paldea: Koraidon)
+            self.say(list(_rw) if _rw else ["A steep rock wall, with footholds.", "A Pokemon that knows Rock Climb could scale it."
                       if self.area_data.get("region") != "ORANGE" else "A Climb Kit would get you up it."])
             return True
         if what.startswith("hole:"):
@@ -5160,7 +5227,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if self.banner > 0:
             self.banner -= 1
         if self.anim > 0:
-            self.anim = max(0, self.anim - (2 if self._may_run() or (skating(self.game) and self._may_skate()) else 1))
+            self.anim = max(0, self.anim - _run_pace(self, self._may_run() or (skating(self.game) and self._may_skate())))
         if getattr(self, "_walker", None):
             self._walker_step()
             return
@@ -6388,8 +6455,14 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         k = 1 - self.anim / STEP_FRAMES if self.anim > 0 else 1
         lead = self.follower()
         pr = pygame.Rect(0, 0, TILE, TILE)
+        from src.world import paldea_rides as _prd   # (over a steep face on Paldea's ride: 12-12)
+        _air = _prd.air(self)
+        if _air:
+            k = _prd.part(self, _air)
         (fx0, fy0), (tx0, ty0) = (self.anim_from if self.anim > 0 else self.run.player), self.run.player
         pr.topleft = (int(ox + (fx0 + (tx0 - fx0) * k) * TILE), int(oy + (fy0 + (ty0 - fy0) * k) * TILE))  # (you, mid-step)
+        if _air:
+            pr.y -= int(math.sin(math.pi * k) * TILE * _air["arc"])
         stones = self._on_stones() or (self.anim > 0 and self._on_stones(self.anim_from))
         if self.hop and self.anim > 0:  # (over a ledge: up and down again; from stone to stone on the Bicycle, a smaller hop)
             pr.y -= int(math.sin(math.pi * k) * TILE * (0.3 if stones else 0.55))
@@ -7129,10 +7202,16 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         _puller = self.game.story_manager.inventory.get("WHIRLPULLER", 0) > 0   # (Orange 5.7: through flowing whirlpools, _whirl_pull)
         pulls = [({tuple(t) for t in (plan_of(i).get("whirl") or ())} if _puller else set()) for i in range(len(floors))]
 
+        from src.world import paldea_rides as _prd
+        _links = _prd.links(story, self.area_key, art.get("art") or []) if _prd.here(story) else {}
+
         def slide(i, x, y, tog, dx, dy):
             """Where a step from (x, y) ends: over a ledge, or on a spin tile or ice you're carried on (the Rocket
             Hideout's maze). None: no step that way."""
             fl, at, seen = floors[i], (x + dx, y + dy), set()
+            _lk = _links.get((x, y, dx, dy)) if i == 0 else None
+            if _lk and "climb" not in clears:   # (over a steep face on Paldea's ride: src/world/paldea_rides.py, 12-12)
+                return (i, *_lk[0], tog) if hard(i, *_lk[0], tog) is None else None
             if str(fl.decor.get(at, "")) == "ledge:%d,%d" % (dx, dy):  # (a ledge, from its high side: you land beyond it)
                 over = (at[0] + dx, at[1] + dy)
                 return (i, *over, tog) if fl.inside(*over) and hard(i, *over, tog) is None else None

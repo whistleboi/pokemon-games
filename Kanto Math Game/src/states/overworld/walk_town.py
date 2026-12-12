@@ -1397,6 +1397,14 @@ class WalkTownState(TownWalkUps, CityState):
                 over = (to[0] + dx, to[1] + dy)
                 if self._open(over) and over not in self.doors and over not in self.signs:
                     to = over
+        _lk = None
+        if 0 <= to[0] < self.w and 0 <= to[1] < self.h and self.rows[to[1]][to[0]] == "/" and not getattr(self, "room", None):
+            from src.world import paldea_rides as _prd   # (over a steep face on Paldea's ride - High Jump, Glide: 12-12)
+            _lk = _prd.landing(self.game.story_manager, self.area_key, (self.town_map or {}).get("art") or [], tuple(self.player), dx, dy)
+            if _lk and self._open(_lk[0]) and _lk[0] not in self.doors and _lk[0] not in self.signs:
+                to = _lk[0]
+            else:
+                _lk = None
         if grid and 0 <= to[0] < self.w and 0 <= to[1] < self.h and grid[to[1]][to[0]] == "0" and getattr(self, "_smash_map", False):
             self.walk_goal = None   # (a cracked rock on a "smash_wild" map: your Pokemon breaks it; a wild Pokemon may jump out)
             return self._town_smash(tuple(to))
@@ -1439,7 +1447,9 @@ class WalkTownState(TownWalkUps, CityState):
             elif tuple(to) not in spans:
                 self.deck = True
         self.anim_from, self.anim = self.player, STEP
-        if grid and 0 <= to[1] < len(grid) and 0 <= to[0] < len(grid[to[1]]) and grid[to[1]][to[0]] in "89":
+        if _lk:
+            self.anim = _prd.take_off(self, tuple(self.player), tuple(to), _lk[1], self._live_height if self._live() else None)
+        elif grid and 0 <= to[1] < len(grid) and 0 <= to[0] < len(grid[to[1]]) and grid[to[1]][to[0]] in "89":
             self.anim = STEP * 2  # (deep snow, marsh mud: each step takes twice as long)
         self.rui_from, self.rui = getattr(self, "rui", self.partner), self.partner   # (Orre: Rui, a step behind your Pokemon)
         self._trail_step()
@@ -2226,7 +2236,7 @@ class WalkTownState(TownWalkUps, CityState):
         if not _free:
             _fm.off(self)
         if self.anim > 0:
-            self.anim = max(0, self.anim - (2 if self._may_run() or self._may_skate() else 1))   # (Shift held: running, Jordan 11-14;
+            self.anim = max(0, self.anim - dn._run_pace(self, self._may_run() or self._may_skate()))   # (Shift held: running, Jordan 11-14;
             #  Kalos's Roller Skates: always, 11-29)
             if not (_free and _fm.gliding(self)):   # (walked onto freely: the step's frames are only your legs and your Pokemon)
                 return
@@ -2871,6 +2881,12 @@ class WalkTownState(TownWalkUps, CityState):
             _f = _lc.feet(_c)
             if abs(_f[0] - fx) < 1e-6 and abs(_f[1] - fy) < 1e-6:
                 return _lc.height(_c)
+        if getattr(self, "_air", None):   # (you, in the air on Paldea's ride: src/world/paldea_rides.py)
+            from src.world import paldea_rides as _prd
+            _a = _prd.air(self)
+            _f = _prd.feet(self, _a) if _a else (None, None)
+            if _a and abs(_f[0] - fx) < 1e-6 and abs(_f[1] - fy) < 1e-6:
+                return _prd.height(self, _a)
         _r = getattr(self, "_dride", None)
         if _r and _r.get("n", 0) > 0:   # (you, on a dragon head mid-ride: its height, Drayden's Gym)
             from src.world import drayden_gym as _dg
@@ -3004,6 +3020,11 @@ class WalkTownState(TownWalkUps, CityState):
         if getattr(self, "_dride", None):   # (on a dragon head, gliding to the far pad: Drayden's Gym)
             from src.world import drayden_gym as _dg
             return _dg.feet(self._dride)
+        if getattr(self, "_air", None):   # (in the air over a steep face, on Paldea's ride: 12-12)
+            from src.world import paldea_rides as _prd
+            _a = _prd.air(self)
+            if _a:
+                return _prd.feet(self, _a)
         k = 1 - self.anim / STEP if self.anim > 0 else 1
         fx, fy = self.anim_from
         tx, ty = self.player
@@ -3114,6 +3135,9 @@ class WalkTownState(TownWalkUps, CityState):
         put(me, mfx, mfy)
         if lead and self.partner != self.player:
             k = 1 - self.anim / STEP if self.anim > 0 else 1
+            if getattr(self, "_air", None):   # (in the air on Paldea's ride)
+                from src.world import paldea_rides as _prd
+                k = _prd.part(self) if _prd.air(self) else k
             (ax, ay), (bx, by) = self.partner_from, self.partner
             tx, ty = self.player
             way = (tx - bx, ty - by)
@@ -3719,6 +3743,9 @@ class WalkTownState(TownWalkUps, CityState):
                 busy.update(tuple(t) for t in bar.get("tiles", []))
         surf, cut, fall = self._has("HM_SURF"), self._has("HM_CUT"), self._has_waterfall()
         climb = self._has("HM_ROCK_CLIMB")
+        from src.world import paldea_rides as _prd
+        _lks = (_prd.links(self.game.story_manager, self.area_key, (self.town_map or {}).get("art") or [])
+                if not climb and _prd.here(self.game.story_manager) else {})
         rows, ways = self.rows, self.exits
 
         def closed(room):
@@ -3873,6 +3900,12 @@ class WalkTownState(TownWalkUps, CityState):
                 if 0 <= n[1] < len(grid) and 0 <= n[0] < len(grid[0]) and _LEDGES.get(grid[n[1]][n[0]]) == (dx, dy):
                     over = (n[0] + dx, n[1] + dy)   # (a ledge from its high side: hop over it, as the walker does - Lavaridge Gym, 11-24)
                     if free(room, over) and over not in part["doors"] and (room, over) not in prev:
+                        prev[(room, over)] = (cur, None)
+                        q.append((room, over))
+                    continue
+                if room is None and (n[0] - dx, n[1] - dy, dx, dy) in _lks and (None, _lks[(n[0] - dx, n[1] - dy, dx, dy)][0]) not in prev:
+                    over = _lks[(n[0] - dx, n[1] - dy, dx, dy)][0]   # (over a steep face on Paldea's ride, 12-12)
+                    if free(room, over) and over not in part["doors"]:
                         prev[(room, over)] = (cur, None)
                         q.append((room, over))
                     continue

@@ -2743,6 +2743,10 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
     def _calc_money_reward(self):
         rate = self.PRIZE_RATE.get(self.trainer_class, self.PRIZE_RATE_TRAINER)
         top = max((p.level for p in self.opponent_team if p), default=10)
+        from src.world import paldea_prizes   # (Paldea: each trainer's own rate, Scarlet's file; 12-12)
+        own = paldea_prizes.prize(self.game.story_manager, self.trainer_name, self.trainer_class, top)
+        if own is not None:
+            return own
         return rate * top
 
     def _calc_candy_reward(self):
