@@ -1110,6 +1110,12 @@ class Scene:
         right = np.cross(fwd, np.array([0, 1, 0], "f4"))
         right /= max(1e-6, np.linalg.norm(right))
         prog["kind"].value = kind
+        tilt = np.cross(right, fwd)
+        tilt /= max(1e-6, np.linalg.norm(tilt))
+        # (12-12, Johto's find: Black 2's and White's scenes carry no heights, so their figures stood upright and the rooms'
+        #  camera, 50 degrees down since 12-06, squashed them to 0.64. Where the camera looks down so far that an upright
+        #  figure would show less than the others' 0.77, it faces the camera as theirs do; a lower view, as outdoors: upright.)
+        faces = self.bdhc is not None or abs(float(tilt[1])) < 0.77
         rows = []
         for surf, (x, y, z), h in sprites:
             if surf is None:
@@ -1118,15 +1124,13 @@ class Scene:
             base = np.array([x, y, z], "f4")
             r = right * (w / 2)
             up = np.array([0, h, 0], "f4")
-            if self.bdhc is not None:   # (SoulSilver's scenes, 11-22: a figure FACES the camera, as on the DS, so it looks the
+            if faces:   # (SoulSilver's scenes, 11-22: a figure FACES the camera, as on the DS, so it looks the
                 # same height from any of the game's cameras. Upright, it shrank as the camera looked down: a little
                 # everywhere outdoors, to half height in the Battle Frontier's lobbies (59 degrees down). 0.77: what an
                 # upright figure shows from Black 2's usual 40 degrees, so both regions' people look alike.)
-                tilt = np.cross(right, fwd)
-                tilt /= max(1e-6, np.linalg.norm(tilt))
                 up = tilt * (h * 0.77) * (1 if tilt[1] >= 0 else -1)
             a, b, c, d = base - r, base + r, base + r + up, base - r + up
-            if self.bdhc is not None:   # (11-23, Johto J4: leaning back to face the camera, a figure's top half reached into
+            if faces:   # (11-23, Johto J4: leaning back to face the camera, a figure's top half reached into
                 # the tile behind it, so a counter, shelf or bed there was drawn over it and you showed only faint. Its top
                 # corners slide along their own lines from the eye to the depth they'd have standing upright: on screen
                 # exactly where they were, but as near as an upright figure's - furniture behind you stays behind,
