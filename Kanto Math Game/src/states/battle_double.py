@@ -34,6 +34,7 @@ import pygame
 
 from src.states.battle import TrainerBattleState
 from src.states.battle_doubles import FOE_SPREAD
+from src.world import paldea_bosses
 from src.pokemon import moves as movelib
 from src.pokemon import pp as pplib
 from src.pokemon import affection
@@ -638,7 +639,12 @@ class DoubleBattleState(TrainerBattleState):
             self._acts_second = id(t) if act is not None and act in self.turn_actions else None
             self._answer_used = None
             hp = self._hp(t)
-            dmg, lines, _ = self._use_move(mon, t, name, label, self._label(t), self._max_hp(t), hp)
+            if self.__dict__.get("boss_rules") and paldea_bosses.blocks(self, mon, t, d):   # (Terapagos's shield: F8 12-12)
+                dmg, lines = 0, [f"{label} used {name.replace('-', ' ')}!", "The shield kept it out!"]
+            else:
+                dmg, lines, _ = self._use_move(mon, t, name, label, self._label(t), self._max_hp(t), hp)
+            if dmg and self.__dict__.get("boss_rules"):
+                dmg = paldea_bosses.hit(self, mon, t, getattr(self, "_mv_last_d", None) or d, dmg, lines)
             if not first:   # (one "X used Y!" for a move that hits two)
                 i = self._used_line(lines)
                 lines = lines[i + 1:] if i is not None else lines
@@ -775,7 +781,7 @@ class DoubleBattleState(TrainerBattleState):
     # ================================================================== faints and the end of the turn
     def _collect_faints(self):
         """Every Pokemon out that has just hit 0 HP: its line (and the XP for a foe); it sinks after the text."""
-        lines = []
+        lines = paldea_bosses.settle(self) if self.__dict__.get("boss_rules") else []   # (a shield broken, the next phase: F8 12-12)
         for side in ("opponent", "player"):
             for mon in self._slots(side):
                 if mon is None or mon.current_hp > 0 or id(mon) in self._d_down:
@@ -1048,6 +1054,8 @@ class DoubleBattleState(TrainerBattleState):
 
     def _draw_box(self, screen, mon, side, k, dx=0):
         r = self.renderer
+        if side == "opponent" and k == 0 and getattr(r, "boss", None) is not None:   # (a Paldea boss's wide bar: F8 12-12)
+            return r.draw_foe_box(screen, mon, mon.current_hp, mon.get_max_hp(), dx)
         box = self._box_rect(side, k, dx)
         mine = side == "player"
         r._box(screen, box, "left" if mine else "right")

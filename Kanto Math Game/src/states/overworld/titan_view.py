@@ -63,8 +63,9 @@ def titan(info):
     """The Titan round a story battle is (1 or 2), or 0 when it is no Titan."""
     if not isinstance(info, dict):
         return 0
-    if info.get("titan"):
-        return 2 if int(info["titan"]) >= 2 else 1
+    if "titan" in info:   # (0: said not to be one - Area Zero's Great Tusk; F8 12-12)
+        n = int(info["titan"] or 0)
+        return 0 if n <= 0 else 2 if n >= 2 else 1
     team = list(info.get("team") or [])
     if str(info.get("class", "")).upper() != "POKEMON" or not info.get("no_catch") or len(team) != 1:
         return 0

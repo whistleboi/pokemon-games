@@ -1791,14 +1791,14 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
                                     "Arven: I'll mark the last Titan on your map. Thanks, really."],
                      "player_lost": ["Arven: The herb made it even stronger. Rest up and we'll try again."]}}},
     "paldea_nemona_3": {"flag": "pd_nemona_3", "heal": True,   # (Levincia's Gym lobby, before Iono's test: the third Gym; 12-08)
-                        "lines": ["Nemona: There you are! You're in Levincia, so I came running.",
-                                  "Nemona: Before Iono's test - let's battle! I want to see how strong your team's gotten!"], "battle": {
+                        "lines": ["Nemona: There you are! Your third Gym - I came running!",
+                                  "Nemona: Before the test - let's battle! I want to see how strong your team's gotten!"], "battle": {
         "name": "Nemona", "class": "PKMN_TRAINER", "sprite": "nemona.png", "team": [744, 921, 913], "levels": [21, 21, 22],
         "team_choice": {"906": [744, 921, 913], "909": [744, 921, 907], "912": [744, 921, 910]},
         "tera_choice": {"906": [None, None, "WATER"], "909": [None, None, "GRASS"], "912": [None, None, "FIRE"]},
         "rewards": {"FULL_HEAL": 3},
-        "dialogue": {"player_won": ["Nemona: Wow! You keep getting better! Here - some Full Heals for Iono's test."],
-                     "player_lost": ["Nemona: Ha, I won! Take these Full Heals anyway - good luck with Iono!"]}}},
+        "dialogue": {"player_won": ["Nemona: Wow! You keep getting better! Here - some Full Heals for the Gym Test."],
+                     "player_lost": ["Nemona: Ha, I won! Take these Full Heals anyway - good luck with the Gym!"]}}},
     "paldea_medali_santiago": {"flag": "pd_larry_hint_1", "heal": True,   # (Medali's Gym Test: students who are after Larry too, 12-08)
                                "lines": ["Santiago: You're hunting Larry's secret menu too? Battle me for a hint!"], "battle": {
         "name": "Santiago", "class": "PKMN_TRAINER", "sprite": "b2_school_kid_m.png", "team": [206], "levels": [34],
@@ -1919,7 +1919,7 @@ EVENTS.update({   # (Paldea Batch 7, 12-08: Nemona before Tulip's test, the Emot
         "dialogue": {"player_won": ["Nemona: Wow... you just keep getting stronger! I love it!",
                                     "Nemona: Here, take these Max Potions. One more Gym after this one - go get it!"],
                      "player_lost": ["Nemona: Got you this time! Here, take these Max Potions anyway.",
-                                     "Nemona: Rest up and go show Tulip what you've got!"]}}},
+                                     "Nemona: Rest up and go show this Gym what you've got!"]}}},
     "paldea_tulip_emily": {"flag": "pd_tulip_2", "heal": True,   # (after the practice's first half)
                            "lines": ["Dendra: First half done! Now show those feelings in battle - Gym Trainer Emily!"], "battle": {
         "name": "Gym Trainer Emily", "class": "PKMN_TRAINER", "sprite": "b2_psychic_f.png", "team": [575, 281], "levels": [43, 43],
@@ -2104,7 +2104,7 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
                         "gift_item": {"TM169": 1}},
     # ---- Batch 10 (paldea-2 12-08): The Way Home - the Zero Gate, Area Zero's four Research Stations, the Zero Lab, the
     # AI Professor and the other Koraidon; the ending (Bulbapedia's Area Zero and Zero Lab pages, IGN's The Way Home). The
-    # Paradox Pokemon fights are single battles (Scarlet: multi battles beside Nemona / Penny / Arven - skip list). Each
+    # Paradox Pokemon fights are tag battles beside Nemona / Penny / Arven (the block after this one; F8 12-12). Each
     # side its own (12-09, the encyclopedia: Jordan 12-06, both versions' stories): Scarlet's ancient Paradox Pokemon, Sada
     # and Koraidon; Violet's (the "_v" events, same flags) future ones, Turo and Miraidon.
     "paldea_zero_gate": {"flag": "pd_zero_gate",   # (the Zero Gate's lobby: Arven, once all three paths are done)
@@ -2200,28 +2200,26 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
         "dialogue": {"player_won": ["Professor: ...Thank you. Now - wait. Something's wrong.",
                                     "PARADISE PROTECTION PROTOCOL ACTIVATED. All Poke Balls not registered to the Professor are locked."],
                      "player_lost": ["Professor: Please... try again. You have to stop me."]}}},
-    "paldea_zero_koraidon": {"flag": "pd_zero_koraidon", "heal": True,   # (the other {legend} - your own fights it; Lv 72,
-                             "lines": ["A second {legend} roared down from the machine - the one from long ago.",   # Bulbapedia's
-                                       "Your {legend} stepped forward. Its Tera Orb began to glow..."], "battle": {   # Zero Lab)
-        "name": "Koraidon", "class": "POKEMON", "sprite": "mon:1007", "team": [1007], "levels": [72],
-        "rewards": {"balls": 10}, "is_boss_battle": True, "no_catch": True,
+    "paldea_zero_koraidon": {"world": "paldea_bosses", "guardian": True, "flag": "pd_zero_koraidon",   # (the other {legend} against your own:
+        "lines": ["A second {legend} roared down from the machine - the one from long ago.",   # src/world/paldea_bosses.py; F8 12-12)
+                  "You reached for a Poke Ball... It won't open! None of them will!",
+                  "One Poke Ball shook in your Bag - the one Arven gave you. Your {legend} leapt out to face its rival!"],
         "dialogue": {"player_won": ["The other {legend} fell. The Paradise Protection Protocol shut off.",
                                     "Professor: The machine can't stop while I'm part of it. So I'll go - through it, with it.",
                                     "Professor: Take care of each other. And of {legend}. ...Goodbye.",
                                     "The time machine went dark. Arven, Nemona and Penny ran in. It was over.",
                                     "...You all took the long way home, to Mesagoza."],
-                     "player_lost": ["Arven: Not yet! Get back up - we can still do this!"]}}},
-    "paldea_zero_miraidon": {"flag": "pd_zero_koraidon", "heal": True,   # (Violet: the other Miraidon)
-                             "lines": ["A second {legend} roared down from the machine - the one from the far future.",
-                                       "Your {legend} stepped forward. Its Tera Orb began to glow..."], "battle": {
-        "name": "Miraidon", "class": "POKEMON", "sprite": "mon:1008", "team": [1008], "levels": [72],
-        "rewards": {"balls": 10}, "is_boss_battle": True, "no_catch": True,
+                     "player_lost": ["Arven: Not yet! Get back up - we can still do this!"]}},
+    "paldea_zero_miraidon": {"world": "paldea_bosses", "guardian": True, "flag": "pd_zero_koraidon",   # (the other {legend} against your own:
+        "lines": ["A second {legend} roared down from the machine - the one from the far future.",   # src/world/paldea_bosses.py; F8 12-12)
+                  "You reached for a Poke Ball... It won't open! None of them will!",
+                  "One Poke Ball shook in your Bag - the one Arven gave you. Your {legend} leapt out to face its rival!"],
         "dialogue": {"player_won": ["The other {legend} fell. The Paradise Protection Protocol shut off.",
                                     "Professor: The machine can't stop while I'm part of it. So I'll go - through it, with it.",
                                     "Professor: Take care of each other. And of {legend}. ...Goodbye.",
                                     "The time machine went dark. Arven, Nemona and Penny ran in. It was over.",
                                     "...You all took the long way home, to Mesagoza."],
-                     "player_lost": ["Arven: Not yet! Get back up - we can still do this!"]}}},
+                     "player_lost": ["Arven: Not yet! Get back up - we can still do this!"]}},
     "paldea_way_home_end": {"flag": "beat_paldea_champion",   # (the Director's office after the credits: the region's end)
                             "lines": ["Clavell: Welcome back - all of you. I've heard everything. You did something remarkable.",
                                       "Clavell: Please take this. A Master Ball - for the one who saved Paldea.",
@@ -2240,6 +2238,61 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
     "paldea_insp_grusha": {"flag": "pd_insp_grusha", "heal": True, "lines": ["Grusha: ...An inspection. I'll make it cold enough to count."], "battle": {"name": "Grusha", "class": "GYM_LEADER", "sprite": "grusha.png", "team": [873, 614, 975, 461, 334], "levels": [65, 65, 65, 65, 66], "tera": [None, None, None, None, "ICE"], "is_boss_battle": True, "rewards": {"balls": 3}, "dialogue": {"player_won": ["Grusha: ...You're the real thing. I'll tell Geeta my Gym passed - barely."], "player_lost": ["Grusha: Not this time, Champion. Rest up and come back!"]}}},
     "paldea_ace_done": {"flag": "pd_ace_told", "lines": ["Nemona: Every Gym inspected? Then it's time! The Academy Ace Tournament - students AND teachers!", "Nemona: Come to the Academy's front steps when you're ready. I'll be waiting!"]},
 })
+# ---- F8 (paldea-2 12-12): Area Zero's battles as tag battles, as in Scarlet - Nemona at Station No. 1, Penny at No. 2, Arven at
+# No. 3, then the lab door's three in a row with each of them (Bulbapedia's Area Zero page: both sides' Pokemon and moves).
+_QBP = ["QUICK-ATTACK", "BABY-DOLL-EYES"]
+AREA_ZERO_FRIENDS = {
+    "Nemona": {"name": "Nemona", "class": "PKMN_TRAINER", "sprite": "nemona.png", "team": [745, 706, 982, 968, 923, 914],
+               "team_choice": {"906": [745, 706, 982, 968, 923, 914], "909": [745, 706, 982, 968, 923, 908],   # (her starter: the
+                               "912": [745, 706, 982, 968, 923, 911]},                                       # one yours is weak to)
+               "levels": [65, 65, 65, 65, 65, 66],
+               "movesets": {"745": ["ACCELEROCK", "DRILL-RUN", "STONE-EDGE", "STEALTH-ROCK"],
+                            "706": ["DRAGON-PULSE", "MUDDY-WATER", "ICE-BEAM", "SLUDGE-BOMB"],
+                            "982": ["HYPER-DRILL", "DRILL-RUN", "DRAGON-RUSH", "COIL"],
+                            "968": ["IRON-TAIL", "BODY-PRESS", "EARTHQUAKE", "ROCK-BLAST"],
+                            "923": ["DOUBLE-SHOCK", "CLOSE-COMBAT", "ICE-PUNCH", "QUICK-ATTACK"],
+                            "914": ["AQUA-STEP", "BRICK-BREAK", "AERIAL-ACE", "ICE-SPINNER"],
+                            "908": ["FLOWER-TRICK", "THUNDER-PUNCH", "SHADOW-CLAW", "PLAY-ROUGH"],
+                            "911": ["TORCH-SONG", "EARTH-POWER", "SHADOW-BALL", "SNARL"]}},
+    "Penny": {"name": "Penny", "class": "PKMN_TRAINER", "sprite": "penny.png", "team": [197, 134, 135, 136, 470, 700],
+              "levels": [62, 62, 62, 62, 62, 63],
+              "movesets": {"197": ["DARK-PULSE", *_QBP, "PSYCHIC"], "134": ["HYDRO-PUMP", *_QBP, "AURORA-BEAM"],
+                           "135": ["THUNDER", *_QBP, "PIN-MISSILE"], "136": ["FLARE-BLITZ", *_QBP, "FIRE-SPIN"],
+                           "470": ["LEAF-BLADE", *_QBP, "X-SCISSOR"], "700": ["MOONBLAST", *_QBP, "SHADOW-BALL"]}},
+    "Arven": {"name": "Arven", "class": "PKMN_TRAINER", "sprite": "arven.png", "team": [943, 91, 952, 949, 934, 820],
+              "levels": [63, 62, 62, 62, 62, 62],
+              "movesets": {"943": ["CRUNCH", "PLAY-ROUGH", "PSYCHIC-FANGS", "FIRE-FANG"],
+                           "91": ["ROCK-BLAST", "ICICLE-SPEAR", "LIQUIDATION", "LIGHT-SCREEN"],
+                           "952": ["FIRE-BLAST", "ENERGY-BALL", "ZEN-HEADBUTT", "CRUNCH"],
+                           "949": ["POWER-WHIP", "EARTH-POWER", "SPORE", "SLUDGE-BOMB"],
+                           "934": ["STONE-EDGE", "EARTHQUAKE", "BODY-PRESS", "STEALTH-ROCK"],
+                           "820": ["BULLET-SEED", "PSYCHIC-FANGS", "BODY-SLAM", "EARTHQUAKE"]}}}
+_LAB_DOOR = (("Great Tusk", 984, ["GIGA-IMPACT", "EARTHQUAKE", "KNOCK-OFF", "CLOSE-COMBAT"]),
+             ("Brute Bonnet", 986, ["SPORE", "SUCKER-PUNCH", "GIGA-DRAIN", "THRASH"]),
+             ("Flutter Mane", 987, ["PSYSHOCK", "POWER-GEM", "MYSTICAL-FIRE", "SHADOW-BALL"]))
+_LAB_DOOR_V = (("Iron Treads", 990, ["HEAVY-SLAM", "EARTHQUAKE", "KNOCK-OFF", "WILD-CHARGE"]),
+               ("Iron Hands", 992, ["CLOSE-COMBAT", "WILD-CHARGE", "CHARGE", "SEISMIC-TOSS"]),
+               ("Iron Jugulis", 993, ["KNOCK-OFF", "AIR-SLASH", "HYPER-VOICE", "CRUNCH"]))
+for _k, _who, _mv in (("glimmora", "Nemona", ["SLUDGE-WAVE", "ACID-ARMOR", "POWER-GEM", "ROCK-SLIDE"]),
+                      ("screamtail", "Penny", ["PSYCHIC-FANGS", "HYPER-VOICE", "PLAY-ROUGH", "REST"]),
+                      ("ironbundle", "Penny", ["ICE-BEAM", "FLIP-TURN", "FREEZE-DRY", "HELPING-HAND"]),
+                      ("greattusk", "Arven", ["GIGA-IMPACT", "EARTHQUAKE", "KNOCK-OFF", "STOMPING-TANTRUM"]),
+                      ("irontreads", "Arven", ["HEAVY-SLAM", "EARTHQUAKE", "KNOCK-OFF", "STOMPING-TANTRUM"])):
+    _b = EVENTS["paldea_zero_" + _k]["battle"]
+    _b.update(movesets={str(_b["team"][0]): _mv}, titan=0, titan_partner=None,   # (Great Tusk / Iron Treads here is no Titan)
+              battle_options={"double": True, "partner": AREA_ZERO_FRIENDS[_who]})
+for _sfx, _rows in (("", _LAB_DOOR), ("_v", _LAB_DOOR_V)):
+    for _n, ((_nm, _pid, _mv), _who) in enumerate(zip(_rows, ("Nemona", "Penny", "Arven")), 1):
+        _won = [["Nemona: One down! They just keep coming!", "Penny: My turn, I guess. ...Stay close, okay?"],
+                ["Penny: Did... did we do it?", "Arven: There's one more! Mabosstiff, with me!"],
+                ["The Paradox Pokemon fell back - but more are coming!",
+                 "Nemona: Go on, get inside! We'll hold them off out here!", "Arven: Go! The Professor's waiting!"]][_n - 1]
+        EVENTS["paldea_zero_lab_door" + ("" if _n == 1 else "_%d" % _n) + _sfx] = {
+            "flag": ("pd_zero_door_1", "pd_zero_door_2", "pd_zero_lab_open")[_n - 1], "heal": True, "battle": {
+                "name": _nm, "class": "POKEMON", "sprite": "mon:%d" % _pid, "team": [_pid], "levels": [64], "movesets": {str(_pid): _mv},
+                "rewards": {"balls": (1, 2, 2)[_n - 1]}, "is_boss_battle": True, "no_catch": True, "titan": 0, "titan_partner": None,
+                "battle_options": {"double": True, "partner": AREA_ZERO_FRIENDS[_who]},
+                "dialogue": {"player_won": _won, "player_lost": ["Penny: There's too many! Heal up - we'll go again together."]}}}
 EVENTS.update({   # (D1, paldea-2 12-09: The Teal Mask's arrival - the school trip to Kitakami. Carmine's and Kieran's teams
     # from Bulbapedia's Mossui Town page: before / after The Way Home (beat_paldea_champion), as Scarlet's two copies.)
     "kitakami_carmine_1": {"flag": "pd_kt_carmine1", "heal": True, "battle": {
@@ -2330,3 +2383,22 @@ EVENTS.update({   # (D2, paldea-2 12-09: after The Teal Mask - Bulbapedia's Kita
     "glitterati_4": {"flag": "pd_gl_4", "heal": True, "lines": ["O'Nare: You again! This time my Persian is ready for you!"], "battle": {"name": "O'Nare", "class": "GLITTERATI", "sprite": "sd_beauty-gen9.png", "team": [53], "levels": [65], "is_boss_battle": True, "rewards": {"balls": 8}, "dialogue": {"player_won": ["O'Nare: Beaten twice! Billy, we must find a better hobby."], "player_lost": ["O'Nare: Ho ho! Money buys a great many things - including training!"]}}},
     "glitterati_7": {"flag": "pd_gl_7", "heal": True, "lines": ["O'Nare: The edge of the Great Crater - what a view for our last battle, darling!"], "battle": {"name": "O'Nare", "class": "GLITTERATI", "sprite": "sd_beauty-gen9.png", "team": [930, 53], "levels": [65, 69], "is_boss_battle": True, "rewards": {"balls": 8}, "dialogue": {"player_won": ["O'Nare: Marvellous! A battle worth every penny."], "player_lost": ["O'Nare: Ho ho! Money buys a great many things - including training!"]}}}
 })
+# ---- F8: the Titans' moves by round (Scarlet's own battle table: round one has the first three, the herb brings the fourth),
+# and the Titanic Loyal Three's and the Crystal Pool Milotic's by level.
+for _k in ("klawf", "bombirdier", "orthworm", "great_tusk", "iron_treads"):
+    _b = EVENTS["paldea_%s_1" % _k]["battle"]
+    _b["movesets"] = {_s: _m[:3] for _s, _m in _b["movesets"].items()}
+for _k, _mv in {
+        "paldea_dondozo_1": ["AQUA-TAIL", "BODY-SLAM", "WATER-PULSE"],
+        "paldea_dondozo_2": ["AQUA-TAIL", "BODY-SLAM", "WATER-PULSE", "ORDER-UP"],
+        "kitakami_okidogi": ["BITE", "POISON-FANG", "LOW-KICK", "BRUTAL-SWING"],
+        "kitakami_okidogi_strong": ["CRUNCH", "CLOSE-COMBAT", "BRUTAL-SWING", "POISON-JAB"],
+        "kitakami_munkidori_1": ["CONFUSION", "PSYBEAM", "SPITE", "CLEAR-SMOG"],
+        "kitakami_munkidori_1_strong": ["PSYCHIC", "POISON-JAB", "NASTY-PLOT", "SPITE"],
+        "kitakami_munkidori_2": ["CONFUSION", "CLEAR-SMOG", "PSYBEAM", "SPITE"],
+        "kitakami_munkidori_2_strong": ["PSYCHIC", "SLUDGE-WAVE", "SHADOW-BALL", "NASTY-PLOT"],
+        "kitakami_fezandipiti": ["QUICK-ATTACK", "WING-ATTACK", "POISON-JAB", "DAZZLING-GLEAM"],
+        "kitakami_fezandipiti_strong": ["CROSS-POISON", "PLAY-ROUGH", "DUAL-WINGBEAT", "DAZZLING-GLEAM"],
+        "kitakami_milotic": ["TWISTER", "WATER-PULSE", "DISARMING-VOICE", "RAIN-DANCE"],
+        "kitakami_milotic_strong": ["DRAGON-PULSE", "SURF", "ICE-BEAM", "RAIN-DANCE"]}.items():
+    EVENTS[_k]["battle"]["movesets"] = {str(EVENTS[_k]["battle"]["team"][0]): _mv}
