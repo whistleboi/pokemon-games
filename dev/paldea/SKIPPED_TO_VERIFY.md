@@ -690,3 +690,12 @@ Still to verify:
 - Kitakami's outdoor maps draw their rivers, lakes and falls in the export's beige: the shader water has no picture. Seen at Infernal Pass from Oni Mountain's cave. The export now draws them as water, but only the four caves were re-exported. The outdoor maps need a scenes-only re-export.
 - Dalizapa's dark fog holds only over its tunnel's tiles. Stepping out of the passage onto its slopes switches straight to the outdoor sky; there's no fade.
 - Cave covermesh caps are left out of cave scenes. From outside, the game may draw them over a cave mouth; ours shows the mouth open.
+
+## Final pass, plan 2 group 4: water and rides (paldea-2, 12-11)
+- South Six re-cut: student Alan (68,96) and 2 balls on the beaches under the west cliffs are reached only by swimming now. The old map walked to them over leaked Terarium ground. Scarlet's own ground there is beach at sea level ringed by sea and cliff, but how Scarlet reaches it (a path down, or the swim) is not checked.
+- South Six's raid crystal spot at (65,263) is on a small swim-only patch; crystal spots are spread automatically over open ground.
+- South Six's two leftover Terarium battle-court points (resident_btpos, 157 m) stay in its geo points; nothing uses them.
+- South Sea 2: one beach tile at the waterline, (445,124), has no ground in the re-exported scene (a hole).
+- Kitakami's orange ground along its rivers (Wistful Fields, Mossfell Confluence, Fellhorn Gorge, Timeless Woods): the terrain's own colour layer, there before the re-export. Check against Scarlet (autumn leaves or flowers, or a wrong colour).
+- The low cavern mouth on South Six's ledge shows the same flat grey panels as Alfornada's mouth.
+- The group 3 items above on the DLC leak (5 Paldea scenes) and Kitakami's beige water are done in group 4.

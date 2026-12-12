@@ -607,7 +607,34 @@ def _mouth(ka, A, at_a, kb, B, at_b):
 # Alfornada Cavern's four mouths (paldea-2 12-08, measured in paldea2/batch7): by Alfornada's west side, two low on South
 # Six's west cliffs, and the north end onto West One South.
 _mouth("ALFORNADA", AF, (25, 53), "ALFORNADA_CAVERN", AV, (20, 184))
-_mouth("SOUTH_SIX", S6, (72, 156), "ALFORNADA_CAVERN", AV, (17, 154))
+def _s6_ledge():
+    """(12-11, F5 plan 2 group 4) South Six's low mouth is a ledge at 161-164 m on the sea cliff (x 86-97, y 156-166),
+    by the file's cave_entrance_trigger (609.9, 161.1, -1175.9). The grid reads the flat ledge as cliff, and the old mouth
+    (72,156) stood 30 m out to sea on the Indigo Disk Terarium's leaked ground. The ledge opens (only where it meets no
+    open tile more than 4 m above or below it - the plateau is 130 m up); the cliff tile between it and the sea is a "/"
+    face: swim there (Bombirdier), climb up (the herb), as in Scarlet."""
+    h = _walk_h("SOUTH_SIX") * 2.0   # (2 m units -> m)
+    art = S6["art"]
+    got = {(x, y) for y in range(156, 167) for x in range(86, 98) if art[y][x] == "c" and 159.0 <= float(h[y, x]) <= 166.0}
+    near = lambda x, y: ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1))
+    bad = True
+    while bad:
+        bad = {t for t in got if any(art[b][a] in OPEN and (a, b) not in got and abs(float(h[b, a]) - float(h[t[1], t[0]])) > 4.0
+                                     for a, b in near(*t))}
+        got -= bad
+    for x, y in got:
+        art[y][x] = "."
+    for x, y in sorted(got):
+        if art[y][x - 1] == "c" and art[y][x - 2] == "o":
+            art[y][x - 1] = "/"
+    return got
+
+
+_s6_ledge()
+for _x in (88, 89):   # (12-11 G4: the 122 m ledge west of the north low mouth, two balls on it, is reached over this cliff -
+    assert S6["art"][107][_x] == "c", (_x, S6["art"][107][_x])   #  the old map walked to it over the Terarium's leaked
+    S6["art"][107][_x] = "/"                                       #  ground; in Scarlet it is a climb from the 34 m shore)
+_mouth("SOUTH_SIX", S6, (91, 162), "ALFORNADA_CAVERN", AV, (17, 154))   # (12-11 G4: on the ledge; was (72, 156), see _s6_ledge)
 _mouth("SOUTH_SIX", S6, (89, 102), "ALFORNADA_CAVERN", AV, (28, 110))
 _mouth("WEST_ONE_SOUTH", WS, (356, 391), "ALFORNADA_CAVERN", AV, (143, 11))
 
