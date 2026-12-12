@@ -2050,7 +2050,8 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
                      "player_lost": ["Geeta: Not today. Train well, and come back to the roof."]}}},
     "paldea_champion": {"lines": ["Geeta: Your name goes on the League's register as a Champion-ranked trainer.",
                                   "Geeta: Now - someone has been pacing outside the whole time. Let's go down."],
-                        "flag": "pd_champion", "travel": "PALDEA_LEAGUE"},
+                        "flag": "pd_champion", "scene": "hall_of_fame", "call": False, "travel": "PALDEA_LEAGUE"},   # (your
+    #  team on the register: the Hall of Fame's record, no call from Mum yet - The Way Home is still to come; 12-12)
     "paldea_nemona_8": {"flag": "pd_nemona_champ", "heal": True,   # (Mesagoza's central plaza by the Center: champion to champion)
                         "lines": ["Nemona: You came! Champion versus Champion - I've waited for this since the day we met!",
                                   "Nemona: No holding back. Let's go!"], "battle": {

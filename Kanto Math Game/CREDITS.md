@@ -184,6 +184,8 @@ Bloodmoon Ursaluna's back, shiny and shiny back (`assets/graphics/sprites/pokemo
 
 The TM Machine's recipes, League Points, materials and the Tera Raid table (`assets/data/paldea_systems.json`) come from Pokemon Scarlet's own data (Nintendo, Game Freak, Creatures); what the raid actions, cheers and outbreak counts do was checked against **Serebii** (https://www.serebii.net/scarletviolet/).
 
+Perrin's walking sheet (`characters/paldea/pd_perrin.png`) is cut from a fan sheet of Carmine and Perrin that Jordan found; it carries no maker's name.
+
 ## Paldea trainer battle sprites (12-12)
 
 Paldea's trainer battle portraits (Jordan's pick: Showdown's Gen 9 set; named in `dev/builders/town_maps/paldea_looks.py`, the classes fetched by `dev/builders/paldea_portraits.py`) are Pokemon Showdown's trainer sprites (https://play.pokemonshowdown.com/sprites/trainers/ - "Credit must be given to the appropriate artist"), unedited.

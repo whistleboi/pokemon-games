@@ -100,8 +100,13 @@ cur = fight([(956, 61), (673, 61), (976, 61), (713, 61), (983, 61), (970, 62)], 
 check(flags.get("pd_geeta_champ"), f"Geeta beaten {said[-1:]}")
 heal()
 k = talk_event(RF, "paldea_champion")
-settle(300)
+settle(120)
+if type(g.current_state).__name__ == "HallOfFameState":   # (shown on the clock: skipped to its end)
+    g.current_state.skip += 10 ** 6
+settle(400)
 check(flags.get("pd_champion") and not flags.get("beat_paldea_champion") and getattr(g.current_state, "area_key", None) == LG, f"Champion: Geeta takes you down to the front ({getattr(g.current_state, 'area_key', None)}) {said[:1]}")
+_hof = [r for r in flags.get("hall_of_fame_records") or [] if r.get("region") == "PALDEA"]
+check(len(_hof) == 1 and _hof[0]["team"], f"your team in the Hall of Fame, on Geeta's register ({len(_hof)}: {[p['species'] for p in _hof[0]['team']] if _hof else None})")
 st = g.current_state
 check(talk(st, "Nemona") or talk(town(LG, beside(st, spot_of(st, "Nemona"))), "Nemona"), "Nemona's at the front")
 check(flags.get("pd_nemona_ask") and "plaza" in heard().lower(), f"she asks for a battle in Mesagoza's plaza {said[-1:]}")

@@ -1924,6 +1924,7 @@ class StoryManager:
         self._migrate_kanto_start()
         self._migrate_sinnoh_start()
         self._migrate_unova_hall_of_fame()
+        self._migrate_paldea_hall_of_fame()
         self._migrate_tm_numbers()
 
     # TMs went to one list in every region on Scarlet/Violet's numbers (Jordan, 11-17). Older saves hold Sword/Shield's
@@ -2032,6 +2033,16 @@ class StoryManager:
                 isinstance(r, dict) and str(r.get("region", "")).upper() == "UNOVA" for r in f.get("hall_of_fame_records") or []):
             f["b2_hall_of_fame"] = True
             f.pop("hall_of_fame_due_UNOVA_POKEMON_LEAGUE", None)
+
+    def _migrate_paldea_hall_of_fame(self):
+        """A Paldea Champion saved before 12-12: Geeta put no team in the Hall of Fame. The team you have in Paldea goes in."""
+        f = self.story_flags
+        if (f.get("pd_champion") or f.get("beat_paldea_champion")) and not any(
+                isinstance(r, dict) and str(r.get("region", "")).upper() == "PALDEA" for r in f.get("hall_of_fame_records") or []):
+            team = [p for p in (self.region_stores.get(self.store_key("PALDEA")) or {}).get("team") or [] if p and not getattr(p, "is_egg", False)]
+            if team:
+                from src.states.hall_of_fame import record
+                record(self.game, "PALDEA", team)
 
     def _migrate_sinnoh_start(self):
         """The BDSP opening (Lake Verity's briefcase and the Starly, then Rowan's Pokedex before any

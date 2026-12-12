@@ -6,7 +6,11 @@
 #   bash dev/checks/run.sh paldea_leaders
 import json
 import os
+import random
+
 import pygame
+
+random.seed(1212)   # (the same crits and misses every run)
 
 fails = []
 
@@ -163,5 +167,34 @@ def leader(who, n):
 for i, who in enumerate(TYPE):
     if who in FOUND:
         leader(who, i)
+
+print("9) the Champion again: the first Academy Ace Tournament (Arven, Jacq, Dendra, Geeta), every battle turn by turn")
+from src.world import paldea_ace as _ace   # noqa: E402
+PG = json.load(open("assets/data/paldea_postgame.json", encoding="utf-8"))
+from src.states.overworld import CityState   # noqa: E402
+story.player_team = [ace]
+ace.current_hp = ace.get_max_hp()
+F.update({"beat_paldea_champion": True, "pd_ace_told": True})
+F.update({"pd_insp_" + w.lower(): True for w in TYPE})
+story.current_area_key = "PALDEA_ACADEMY"
+st = CityState(g); g.states["city"] = st; g.change_state(st)
+_ace.begin(g, first=True)
+for who in PG["first"]:
+    b = _to_battle(3000)
+    e = _ace.entry(g, who)
+    check(b is not None and [p.id for p in b.opponent_team if p] == list(e["team"]), f"  {PG['trainers'][who]['name']}: {e['team']}")
+    if b is None:
+        break
+    turns = _play(b)
+    check(getattr(b, "player_won", False) and turns >= len(e["team"]), f"  beaten turn by turn ({turns} turns)")
+    for _f in range(3000):   # (its end words, up to the next battle or the map)
+        if g.current_state is not b:
+            break
+        if b.dialogue_box.visible and not b.dialogue_box.is_finished:
+            b.dialogue_box.advance()
+        b.update()
+for _ in range(300):
+    g.current_state.update()
+check(F.get("pd_ace_won"), "the tournament won")
 
 print(f"\n##### {len(fails)} failures")

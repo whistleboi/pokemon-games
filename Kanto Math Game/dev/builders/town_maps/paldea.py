@@ -3644,7 +3644,7 @@ _add(KH, *K_MURAMASA, [_ev("Muramasa", "sheet:b2_c46.png", "kitakami_ogre_murama
                        _say("Muramasa", "Muramasa: The Ogre Clan is finished. ...Kitakami already has its ogre, it seems - and a kind one.",
                             _look="sheet:b2_c46.png", condition=["pd_kt_ogre_muramasa"])])
 # Perrin the photographer (Scarlet: after 150 in the Kitakami Pokedex; src/world/paldea_dex.py) - a battle to prove yourself, then the Timeless Woods
-PERRIN = "sheet:b2_c20.png"
+PERRIN = "sheet:pd_perrin.png"   # (her fan sheet, dev/builders/paldea_perrin.py; was Black 2's class woman)
 K_PERRIN = _spot(MT, K_HOUSE[0] + 8, K_HOUSE[1] + 4)
 _add(MT, *K_PERRIN, [_ev("Perrin", PERRIN, "kitakami_perrin", [_POST, "world:paldea_dex:kitakami:150", "not:pd_kt_perrin"]),
                      _say("Perrin", "Perrin: A Trainer who knows Kitakami's Pokemon - fill 150 pages of your Kitakami Pokedex, then talk to me.",
