@@ -17,9 +17,12 @@ INKS = {   # the model's colour, normal shades, shiny shades, lines, weight
 
 def mouth(o, view, step):
     """The open mouth has nothing behind it in the model: dark there."""
+    if view == "front":                                                       # (its grin, lit teeth and all)
+        for x, c in zip(range(28, 36), "nncnncnn"):
+            o[x, 41] = (c, 1)
     if view in ("left", "right"):
         for x in range(64):
-            for y in range(34, 48):
+            for y in range(32, 46):
                 if (x, y) not in o and x in (range(18) if view == "left" else range(46, 64)) and \
                         all(any((x + i * n, y + j * n) in o for n in range(1, 8)) for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1))):
                     o[x, y] = ("n", 0)

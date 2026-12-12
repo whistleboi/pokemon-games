@@ -11,5 +11,17 @@ INKS = {   # the model's colour, normal shades, shiny shades, lines, weight
     "w": ((240, 238, 236), ["a09ca8", "ccc8d0", "f8f8f8", "ffffff"], ["a09ca8", "ccc8d0", "f8f8f8", "ffffff"], "5c5860", "5c5860", 1.1),
     "b": ((90, 180, 230), ["58b0f0"] * 4, ["58b0f0"] * 4, "", "", 2),
 }
+
+
+def visor(o, view, step):
+    """By hand: the dark visor and its two lit eyes, too small to survive."""
+    if view == "front":
+        for y in (23, 24):
+            for x in range(21, 28):
+                o[x, y] = ("k", 1)
+            for x in (23, 26):
+                o[x, y] = ("w", 2) if y == 23 else ("b", 2)
+
+
 if __name__ == "__main__":
-    make("870_mega", MODEL, "falinks_shoot.py", 48, INKS, sys.argv[1:], jump=.12, same=.2)
+    make("870_mega", MODEL, "falinks_shoot.py", 48, INKS, sys.argv[1:], jump=.12, same=.2, touch=visor)

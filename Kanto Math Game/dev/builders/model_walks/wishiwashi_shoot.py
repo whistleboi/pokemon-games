@@ -32,4 +32,4 @@ for step in range(3):
         n = still(o, step, o.name, fix((0, 1, -1)[step]))
         n.color = (1, 0, 0, 1) if "Vco01" in o.name else (0, 0, 1, 1) if "Body02" in o.name else (0, 1, 0, 1)
         M.append(n)
-shoot(out, sets, 64, 8.7, (0, -.8, 2.55), usum.texture(src))
+shoot(out, sets, 64, 6.4, (0, -.8, 2.55), usum.texture(src))

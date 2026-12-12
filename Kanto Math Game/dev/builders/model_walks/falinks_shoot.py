@@ -50,4 +50,4 @@ def texture(name, shiny):
     return f"{src}/pm0923_51_{k}_{'rare_' if shiny else ''}alb (Composite).png"
 
 
-shoot(out, sets, 48, 10.6, (-.1, 0, 2.05), texture)
+shoot(out, sets, 48, 7.6, (-.1, 0, 2.05), texture)
