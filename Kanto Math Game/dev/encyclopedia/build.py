@@ -410,6 +410,8 @@ def trainers_html(f, room=None):
             continue
         if id(t) in BOXED:
             continue   # (it has its own battle box somewhere in the walkthrough)
+        if t.get("name") == "Nemona" and str(f["key"]).startswith("PALDEA_"):
+            continue   # (she waits in every Gym's lobby, by your Badges: three battles, each boxed once in the walkthrough)
         if t["where"].startswith("story") or (t.get("boss") and "Gym" not in t["where"]):
             continue   # (bosses get a battle box: Jessie & James, a Rocket admin)
         if room and t["where"] != room:
