@@ -639,14 +639,17 @@ _mouth("SOUTH_SIX", S6, (89, 102), "ALFORNADA_CAVERN", AV, (28, 110))
 _mouth("WEST_ONE_SOUTH", WS, (356, 391), "ALFORNADA_CAVERN", AV, (143, 11))
 
 
-def _shut_holes(key, m):
+def _shut_holes(key, m, water=False):
     """Batch 7: shut every walked tile the map's live scene has no floor under (the game shows a scene only when it
     covers every walked tile, else the flat picture). Alfornada Cavern's cave-mode export leaves 258 such tiles at its
     walls, so it drew flat."""
     from src.dungeon import live3d as _l3
     sc = _l3.Scene(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "3d", "paldea",
                                 GEO[key]["scene"] + ".npz"), (0, 0))
-    at = {(x, int(round(sc.wz(x, y)))): (x, y) for y, r in enumerate(m["art"]) for x, c in enumerate(r) if c in OPEN}
+    at = {(x, int(round(sc.wz(x, y)))): (x, y) for y, r in enumerate(m["art"]) for x, c in enumerate(r) if c in OPEN or water and c == "o"}   # (water: Surf's tiles count as walked too, G6 12-11)
+    for _s in (m.get("edge_to") or {}) if water else ():   # (an edge crossing is walked too - the game counts it: G6 12-11, South Sea 1's 109)
+        x, y = (int(v) for v in _s.split(","))
+        at.setdefault((x, int(round(sc.wz(x, y)))), (x, y))
     for t in sc.holes(list(at)):
         x, y = at[t]
         m["art"][y][x] = "c"
@@ -654,7 +657,7 @@ def _shut_holes(key, m):
     return len(at)
 
 
-_shut_holes("ALFORNADA_CAVERN", AV)
+_shut_holes("ALFORNADA_CAVERN", AV, water=True)   # (G6 12-11: water and edge crossings too - one edge tile of its way out had no floor)
 # (12-11, F5 plan 2 LOOK_PASS G3-2: South Six's low mouth (17,154) leads into a passage at 163-187 m that climbs east
 #  UNDER the cavern's 228-290 m upper floor and comes out at the foot of the wall onto its 207 m floor, x=104 y 159-165
 #  (traced on Scarlet's own cave floors, paldea2_look_pass/g3_fixes). One walk layer can't hold both, so the passage
@@ -662,6 +665,8 @@ _shut_holes("ALFORNADA_CAVERN", AV)
 #  Terarium's sea planes, now left out.)
 AV.setdefault("links", {}).update({"38,160": [0, 104, 162], "104,162": [0, 38, 160]})   # (floor 0: a pad on this map, not a room link)
 _shut_holes("NORTH_ONE", N1)   # (Batch 8: one water tile at a lake edge with no floor in the scene - drew it flat)
+for _k, _m in B11.items():   # (G6 fixes 12-11: land tiles with no floor in the sea's scene shut, as Scarlet has land or cliff there - the
+    _shut_holes(_k, _m, water=True)   #  sea sheet's own gaps are patched in the scene: paldea_rom_tools/sea_patch.py; any hole drew the map flat)
 
 # (12-08 looks, Jordan's round 2: a cave map's 3D scene keeps only what is under the ground, so past its walls - where
 #  the game's cave has rock the scene left out - the sky showed through, white. A dark cave fog: what is past the walls
@@ -3081,7 +3086,7 @@ OUTSIDE += tuple(K1_KEYS)
 NEW_MAPS += tuple(K1_KEYS)
 K1 = {k: _base(k) for k in K1_KEYS}
 for _k, _m in K1.items():   # (D1-B: every walked tile the live scene covers - Kitakami Wilds' export left 20,861 bare)
-    _shut_holes(_k, _m)
+    _shut_holes(_k, _m, water=True)
 for _k in K_CAVES:   # (a cave's dark: what is past its walls clears to the cave's dark, as Paldea's caves)
     K1[_k]["fog3d"] = dict(CAVE_FOG)
     K1[_k]["theme"] = "cave"
@@ -3707,7 +3712,7 @@ OUTSIDE += tuple(T3_KEYS)
 NEW_MAPS += tuple(T3_KEYS)
 T3 = {k: _base(k) for k in T3_KEYS}
 for _k, _m in T3.items():
-    _shut_holes(_k, _m)
+    _shut_holes(_k, _m, water=True)   # (G6 12-11: Torchlit's six stray water tiles in its walls, no floor under them, drew it flat)
 for _k in T_CAVES:
     T3[_k]["fog3d"] = dict(CAVE_FOG)
     T3[_k]["theme"] = "cave"

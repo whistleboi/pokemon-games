@@ -721,3 +721,8 @@ Still to verify:
 - The Journal guide's search takes about 2 s on Casseroya (5 fps while off its path) and 0.35 s on Area Two. Not fixed; it is the Journal lane's distance field.
 - live3d keeps every scene loaded (0.25-1 GB each): 5.2 GB after eight Paldea maps. Not fixed; shared engine.
 - The slow-PC (Mesa CPU) frame rate is 14 fps on the big maps. To verify on a real slow PC.
+- G6 fixes (12-11): the four above are fixed (windowed flat view, no scene holes, the guide stopgap, the last 3 areas' scenes). Still to verify:
+  - a real phone (moderngl or not, memory);
+  - Area Two's 0.28 s guide search every 6 tiles (under the 600 line), until the Journal lane's distance field;
+  - the sea patches' look: flat sheet-coloured squares at the sheet's height, South Seas 1-2 mostly patch;
+  - reloads after the last 3 areas: Casseroya takes 4-6 s again.
