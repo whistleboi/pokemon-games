@@ -76,10 +76,10 @@ def walk(goal):
         if (here, came) in seen or len(seen) > 40:
             return None
         seen.add((here, came))
-        t0 = time.time()
+        t0 = time.process_time()   # (12-12: the game's own work, not the wait for other programs; it counts every thread)
         p = guide.path_to(g, here, goal, came=came)
-        if time.time() - t0 > 1.5:
-            slow.append((here, goal, round(time.time() - t0, 1)))
+        if time.process_time() - t0 > 1.5:
+            slow.append((here, goal, round(time.process_time() - t0, 1)))
         if not p or len(p) < 2 or p[1] not in guide.neighbours(g, here, True):   # (a way that isn't open now is no way)
             return None
         came, here = here, p[1]
