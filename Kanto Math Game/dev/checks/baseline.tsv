@@ -54,7 +54,7 @@ exp_mode	8	2026-11-24
 faces	8	2026-11-24
 flyrule	10	2026-11-24
 fog3d	10	2026-12-06
-followers	582	2026-12-09
+followers	618	2026-12-12
 galar_canon	4	2026-12-07
 galar_centers	27	2026-12-07
 galar_cup	37	2026-12-07
@@ -227,7 +227,7 @@ paldea_story_35	18	2026-12-10
 paldea_story_36	18	2026-12-10
 paldea_story_37	18	2026-12-10
 paldea_story_38	19	2026-12-10
-paldea_final_1	22	2026-12-10
+paldea_final_1	28	2026-12-12
 paldea_old_saves	15	2026-12-10
 paldea_final_3	16	2026-12-10
 paldea_final_4	8	2026-12-10
@@ -315,7 +315,7 @@ world_events	8	2026-12-02
 za_megas	64	2026-11-30
 galar_live3d_quick	21	2026-12-09
 tms_hazards	61	2026-12-09
-sinnoh_maps_b	92	2026-12-10
+sinnoh_maps_b	93	2026-12-12
 triples	21	2026-12-11
 rotations	21	2026-12-11
 kalos_maison_b	40	2026-12-11
