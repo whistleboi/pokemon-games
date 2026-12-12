@@ -21,6 +21,16 @@ NEUTRAL = {"legend": "the legendary Pokemon", "other_legend": "the other legenda
            "academy": "the Academy", "professor": "the Professor", "paradox": "Paradox"}
 
 
+# Violet's looks (F7, 12-12): the people who dress by version, their Scarlet battle picture -> Violet's (Showdown's sprites)
+VIOLET_LOOKS = {"arven.png": "sd_arven-v.png", "nemona.png": "sd_nemona-v.png", "sd_stargrunt-s.png": "sd_stargrunt-v.png",
+                "sd_stargruntf-s.png": "sd_stargruntf-v.png"}
+
+
+def portrait(story, name):
+    """A trainer's battle picture for this save: Violet's look for those who have one, else as named."""
+    return VIOLET_LOOKS.get(name, name) if name in VIOLET_LOOKS and version(story) == "VIOLET" else name
+
+
 def version(story):
     return (story.story_flags or {}).get("paldea_version")
 
