@@ -174,6 +174,8 @@ FACING_ROW = {(0, 1): 0, (-1, 0): 1, (1, 0): 2, (0, -1): 3}  # a sheet's rows: d
 FORM_SHEETS = {3002: "6_mega_x", 3003: "6_mega_y", 3007: "26_mega_x", 3008: "26_mega_y", 3020: "150_mega_x",
                3021: "150_mega_y", 8003: "890_gmax"}   # (Eternamax Eternatus: the packs file it as its Gigantamax)
 
+MEGA_LOOKS = {9007: "978_droopy_mega", 9008: "978_stretchy_mega"}   # (Tatsugiri's three looks, each its own Mega)
+
 
 def follower_names(game, pokemon):
     """The assets/graphics/dungeon/followers sheet names (no .png) to try for a Pokemon, best first (Jordan, 11-17: every
@@ -201,6 +203,8 @@ def follower_names(game, pokemon):
     variant = str(((getattr(pokemon, "_form_state", None) or {}).get("form")) or "").lower()
     if form in ("mega", "gmax") and variant in ("pinkan", "valencia"):   # (a Mega Pinkan: 15_pinkan_mega, Jordan 11-23)
         names.append(f"{species}_{variant}_{form}")
+    if form == "mega" and raw in MEGA_LOOKS:
+        names.append(MEGA_LOOKS[raw])
     if form != "normal":
         names.append(f"{species}_{form}")
     if own:

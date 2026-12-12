@@ -22,7 +22,7 @@ def make(name, model, shoot, cell, inks, argv=(), unpack=None, **how):
         else:
             zipfile.ZipFile(HOME + "sources/" + model).extractall(src)
             src = os.path.dirname(glob.glob(src + "/**/*.fbx", recursive=True)[0])
-        r = subprocess.run([BLENDER, "-b", "--factory-startup", "--python-exit-code", "1", "-P", f"{HERE}/{shoot}", "--", src, shots],
+        r = subprocess.run([BLENDER, "-b", "--factory-startup", "--python-exit-code", "1", "-P", f"{HERE}/{shoot}", "--", src, shots, name],
                            capture_output=True, text=True)
         if r.returncode:
             raise SystemExit(r.stdout[-3000:] + r.stderr[-3000:])
