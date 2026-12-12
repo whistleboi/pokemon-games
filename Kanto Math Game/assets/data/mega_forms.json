@@ -485,6 +485,26 @@
     "SPEED": 115
    },
    "sprite": "359_mega.png"
+  },
+  {
+   "form": "mega_z",
+   "name": "MEGA ABSOL Z",
+   "item": "ABSOLITE_Z",
+   "types": [
+    "DARK",
+    "GHOST"
+   ],
+   "stats": {
+    "HP": 65,
+    "ATTACK": 154,
+    "DEFENSE": 60,
+    "SPECIAL-ATTACK": 75,
+    "SPECIAL-DEFENSE": 60,
+    "SPEED": 151
+   },
+   "sprite": "359_mega_z.png",
+   "source": "Legends: Z-A Mega Dimension",
+   "ability": "SHARPNESS"
   }
  ],
  "445": [
@@ -505,6 +525,25 @@
     "SPEED": 92
    },
    "sprite": "445_mega.png"
+  },
+  {
+   "form": "mega_z",
+   "name": "MEGA GARCHOMP Z",
+   "item": "GARCHOMPITE_Z",
+   "types": [
+    "DRAGON"
+   ],
+   "stats": {
+    "HP": 108,
+    "ATTACK": 130,
+    "DEFENSE": 85,
+    "SPECIAL-ATTACK": 141,
+    "SPECIAL-DEFENSE": 85,
+    "SPEED": 151
+   },
+   "sprite": "445_mega_z.png",
+   "source": "Legends: Z-A Mega Dimension",
+   "ability": "LEVITATE"
   }
  ],
  "448": [
@@ -525,6 +564,26 @@
     "SPEED": 112
    },
    "sprite": "448_mega.png"
+  },
+  {
+   "form": "mega_z",
+   "name": "MEGA LUCARIO Z",
+   "item": "LUCARIONITE_Z",
+   "types": [
+    "FIGHTING",
+    "STEEL"
+   ],
+   "stats": {
+    "HP": 70,
+    "ATTACK": 100,
+    "DEFENSE": 70,
+    "SPECIAL-ATTACK": 164,
+    "SPECIAL-DEFENSE": 70,
+    "SPEED": 151
+   },
+   "sprite": "448_mega_z.png",
+   "source": "Legends: Z-A Mega Dimension",
+   "ability": "AURAGUARD"
   }
  ],
  "460": [

@@ -115,8 +115,7 @@ class AndroidInput:
             return
         self.away = True
         try:
-            pygame.mixer.pause()
-            pygame.mixer.music.pause()
+            self.game.music.go_away()
         except pygame.error:
             pass
         story = getattr(self.game, "story_manager", None)
@@ -130,7 +129,6 @@ class AndroidInput:
             return
         self.away = False
         try:
-            pygame.mixer.unpause()
-            pygame.mixer.music.unpause()
+            self.game.music.come_back()
         except pygame.error:
             pass

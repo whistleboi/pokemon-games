@@ -172,6 +172,128 @@ check(_gt and _gt[0]["event"]["battle"].get("totem") and _gg and _gg[0]["event"]
       "Hau'oli's traveller: calm his Totem-sized Greninja, and it's yours - with Battle Bond")
 
 
+print("16d) Battle Bond: Greninja becomes Ash-Greninja for the rest of a battle (12-12)")
+
+
+def _fold_battle_bond():
+    import random
+    from src.pokemon import abilities as ablib, forms, items as itemlib, moves as movelib
+    from src.pokemon.data import Pokemon
+    from src.world import story_events
+    team0, pc0 = list(story.player_team), list(story.pc_pokemon)
+
+    def gren(slot=ablib.SPECIAL_SLOT, shiny=False, foe=19):
+        b = battle("HAUOLI_CITY", 658, foe)
+        p = Pokemon(g.loader.fetch_specific(658, is_shiny=shiny), g.assets, size_mult=2.5)
+        p.level, p.ability_slot = 50, slot
+        p.is_shiny = shiny
+        p.current_hp = p.get_max_hp()
+        story.player_team[:] = [p]
+        b.player_pokemon = p
+        b.player_hp = b.player_max_hp = p.get_max_hp()
+        b.opponent_hp = b.opp_max_hp = b.opponent_pokemon.get_max_hp()
+        return b, p
+
+    def hit(b, p, name="TACKLE", ko=True):
+        b.opponent_hp = 1 if ko else 9999
+        b.opp_max_hp = 9999
+        for _ in range(20):   # (a miss: again)
+            dmg, lines, _c = b._use_move(p, b.opponent_pokemon, name, "GRENINJA", "FOE", b.opp_max_hp, b.opponent_hp)
+            if dmg:
+                break
+        return lines
+
+    def pix(s):
+        return pygame.image.tobytes(s, "RGBA")
+
+    story.player_team[:] = []
+    story_events.gift_pokemon(g, 658, level=36, ability="BATTLEBOND")
+    p = story.player_team[-1]
+    check(ablib.ability(g, p) == "BATTLEBOND" and p.ability_slot == ablib.SPECIAL_SLOT,
+          f"the traveller's Greninja really has Battle Bond ({ablib.ability(g, p)})")
+    check(all(ablib.key_for(g, 658, s) != "BATTLEBOND" for s in (0, 1, 2)), "a caught or hatched one never does")
+    check(not itemlib.use_ability_item(g, p, "ABILITY_PATCH")[0] and ablib.ability(g, p) == "BATTLEBOND", "an Ability Patch leaves the bond alone")
+
+    looks = {}
+    for shiny in (False, True):
+        word = "shiny" if shiny else "normal"
+        b, p = gren(shiny=shiny)
+        before = (p.display_name, p.form, list(p.types), dict(p.base_stats), pix(p.image), pix(p.back_image), p.get_max_hp())
+        hit(b, p, ko=False)
+        check(p.form == "normal", f"{word}: no knock-out, no change")
+        lines = hit(b, p)
+        check(p.form == "ash" and p.display_name == "ASH-GRENINJA" and any("became Ash-Greninja" in l for l in lines), f"{word}: a knock-out, and it's Ash-Greninja ({lines[-2:]})")
+        check((p.base_stats["ATTACK"], p.base_stats["SPECIAL-ATTACK"], p.base_stats["SPEED"]) == (145, 153, 132) and p.get_max_hp() == before[6]
+              and ablib.ability(g, p) == "BATTLEBOND", f"{word}: its stats, the same HP, still Battle Bond")
+        looks[shiny] = (pix(p.image), pix(p.back_image))
+        check(looks[shiny][0] != before[4] and looks[shiny][1] != before[5], f"{word}: its own pictures, front and back")
+        again = hit(b, p)
+        check(p.form == "ash" and not any("bond with its Trainer" in l for l in again), f"{word}: another knock-out changes nothing more")
+        b.player_won = True
+        b.exit_battle()
+        check((p.display_name, p.form, list(p.types), dict(p.base_stats), pix(p.image), pix(p.back_image), p.get_max_hp()) == before
+              and not forms.is_changed(p) and ablib.ability(g, p) == "BATTLEBOND", f"{word}: the battle ends, and it's Greninja again")
+    check(looks[False] != looks[True], "the shiny one has its own colours")
+
+    for slot, who in ((0, "Torrent"), (ablib.HIDDEN_SLOT, "Protean")):
+        b, p = gren(slot)
+        hit(b, p)
+        check(p.form == "normal" and not forms.is_changed(p), f"a Greninja with {who} never changes")
+    b, p = gren()
+    b.vol(p)["ability"] = "NONE"
+    hit(b, p)
+    check(p.form == "normal", "nor with its Ability suppressed (Gastro Acid)")
+
+    b, p = gren()
+    d0 = b.mv_prepare(p, b.opponent_pokemon, "WATER-SHURIKEN", movelib.info(g, "WATER-SHURIKEN"))
+    hit(b, p)
+    d = b.mv_prepare(p, b.opponent_pokemon, "WATER-SHURIKEN", movelib.info(g, "WATER-SHURIKEN"))
+    p.held_item = "LOADED_DICE"
+    check((d0["power"], d0["min_hits"], d0["max_hits"]) == (15, 2, 5) and d["power"] == 20
+          and {b.held_hit_count(p, d, b._hit_count(d)) for _ in range(30)} == {3}, "Water Shuriken: power 20, always three hits as Ash-Greninja")
+    p.held_item = None
+    check(not b.player_form_option(), "no Mega Evolution once it's Ash-Greninja")
+    forms.revert_form(p)
+
+    b, p = gren()
+    old_back = pix(p.back_image)
+    b.opponent_hp, b.chosen_move = 1, "SWIFT"   # (never misses)
+    b.catch_offer_ready = lambda: False
+    b.player_attack()
+    held = p.form == "ash" and p.display_name == "GRENINJA" and pix(p.back_image) == old_back
+    for _ in range(600):
+        if not getattr(b, "_move_seq", None):
+            break
+        b.update()
+    check(held and p.display_name == "ASH-GRENINJA" and pix(p.back_image) != old_back and b.action_menu.pokemon_name == "ASH-GRENINJA",
+          "on screen it changes once its attack has landed, not before")
+    forms.revert_form(p)
+
+    # the foe's too
+    b, p = gren()
+    foe = Pokemon(g.loader.fetch_specific(658), g.assets, size_mult=2.5)
+    foe.level, foe.ability_slot = 50, ablib.SPECIAL_SLOT
+    b.opponent_pokemon = foe
+    b.opponent_hp = b.opp_max_hp = foe.current_hp = foe.get_max_hp()
+    for _ in range(20):
+        if b._use_move(foe, p, "TACKLE", "FOE", "GRENINJA", b.player_max_hp, 1)[0]:
+            break
+    check(foe.form == "ash", "a foe's Battle Bond works the same way")
+
+    # a Greninja given before 12-12
+    from src.world import alola_side
+    old = Pokemon(g.loader.fetch_specific(658), g.assets); old.ability_slot = 0
+    story.player_team[:] = [old]
+    shown = []
+    st = type("_S", (), {})(); st.game = g
+    alola_side.event(st, {"bond": {"flag": "al_gren_bond"}}, [], shown.extend)
+    check(ablib.ability(g, old) == "BATTLEBOND" and story.story_flags.pop("al_gren_bond", None), "an older save: the traveller wakes its Battle Bond")
+    story.player_team[:], story.pc_pokemon[:] = team0, pc0
+
+
+_fold_battle_bond()
+
+
 
 # (12-06, Checks' review: folded in from alola_open, the after-close cards' suite, now gone - each place's checks
 #  in the suite that owns it)

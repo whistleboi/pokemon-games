@@ -68,20 +68,24 @@ def has_key_stone(inventory):
     return any(inventory.get(k, 0) > 0 for k in KEY_STONES)
 
 
+def player_forms(assets, pokemon, inventory, form_used):
+    """Every form the player's Pokemon can change into right now: two with both its stones (Charizard X and Y,
+    Lucario and Lucario Z), a button each (12-12)."""
+    if form_used or is_changed(pokemon) or pokemon.form not in ("normal",) + COLOUR_VARIANTS:
+        return []
+    return [f for f in forms_for(assets, _species(pokemon))
+            if (inventory.get(f["item"], 0) > 0 if f["form"] == "primal" else
+                has_key_stone(inventory) and (pokemon.id == RAYQUAZA or inventory.get(f["item"], 0) > 0))]
+
+
 def player_form(assets, pokemon, inventory, form_used):
     """The form the player's Pokemon can change into right now (MEGA/PRIMAL button), or None."""
-    if form_used or is_changed(pokemon) or pokemon.form not in ("normal",) + COLOUR_VARIANTS:
-        return None
-    for f in forms_for(assets, _species(pokemon)):
-        if f["form"] == "primal":
-            if inventory.get(f["item"], 0) > 0:
-                return f
-            continue
-        if not has_key_stone(inventory):
-            continue
-        if pokemon.id == RAYQUAZA or inventory.get(f["item"], 0) > 0:
-            return f
-    return None
+    return next(iter(player_forms(assets, pokemon, inventory, form_used)), None)
+
+
+def button_label(form):
+    """What a form's button says when there are two: MEGA, MEGA X, MEGA Y, MEGA Z."""
+    return form["form"].replace("_", " ").upper()
 
 
 def opponent_form(assets, pokemon, form_used):
@@ -94,6 +98,49 @@ def opponent_form(assets, pokemon, form_used):
         if f["form"] != "primal" and getattr(pokemon, "mega_ready", False):
             return f
     return None
+
+
+# Ash-Greninja (Sun / Moon and the Ultra games' Battle Bond; stats Bulbapedia, pictures dev/builders/import_ash_greninja.py):
+# a Greninja with Battle Bond that knocks out a foe takes this form until the battle ends (revert_form, as a Mega). Its Water
+# Shuriken then has power ASH_SHURIKEN[0] and always hits ASH_SHURIKEN[1] times (battle_moves.mv_prepare).
+GRENINJA = 658
+ASH_GRENINJA = {"form": "ash", "name": "ASH-GRENINJA", "types": ["WATER", "DARK"], "ability": "BATTLEBOND", "sprite": "658_ash.png",
+                "stats": {"HP": 72, "ATTACK": 145, "DEFENSE": 67, "SPECIAL-ATTACK": 153, "SPECIAL-DEFENSE": 71, "SPEED": 132}}
+ASH_SHURIKEN = (20, 3)
+
+
+def is_ash_greninja(pokemon):
+    return is_changed(pokemon) and int(getattr(pokemon, "id", 0) or 0) == GRENINJA and pokemon.form == "ash"
+
+
+def battle_bond(assets, pokemon):
+    """Greninja becomes Ash-Greninja for this battle. Returns the lines, or [] if it can't (already changed, Dynamaxed)."""
+    if int(getattr(pokemon, "id", 0) or 0) != GRENINJA or is_changed(pokemon) or is_dynamax(pokemon) \
+            or pokemon.form != "normal":
+        return []
+    name, types = pokemon.display_name.upper(), pokemon.types
+    apply_form(assets, pokemon, ASH_GRENINJA)
+    pokemon.types = types               # (its types don't change: a Tera type or Soak stays, and is put back by its own rule)
+    del pokemon._form_state["types"]
+    return [f"{name} became fully charged due to its bond with its Trainer!", f"{name} became Ash-Greninja!"]
+
+
+_LOOK = ("display_name", "image", "back_image", "sidebar_image")
+
+
+def hold_look(pokemon):
+    """Ash-Greninja keeps Greninja's pictures and name while the attack that knocked its foe out still plays. Returns the
+    new look, for show_look once it has."""
+    look = {k: getattr(pokemon, k, None) for k in _LOOK}
+    for k in _LOOK:
+        setattr(pokemon, k, pokemon._form_state[k])
+    return look
+
+
+def show_look(pokemon, look):
+    if is_changed(pokemon):   # (not if the battle ended meanwhile)
+        for k, v in look.items():
+            setattr(pokemon, k, v)
 
 
 def is_changed(pokemon):

@@ -2490406,7 +2490406,10 @@
       "gift_pokemon": 658,
       "gift_level": 36,
       "gift_ability": "BATTLEBOND",
-      "flag": "al_gren_done"
+      "flag": "al_gren_done",
+      "also_flags": [
+       "al_gren_bond"
+      ]
      }
     },
     {
@@ -2490422,6 +2490425,21 @@
       "al_gren_start",
       "not:al_gren_calm"
      ]
+    },
+    {
+     "text": "Traveller",
+     "action": "EVENT",
+     "_look": "sheet:b2_c48.png",
+     "condition": [
+      "al_gren_done",
+      "not:al_gren_bond"
+     ],
+     "event": {
+      "world": "alola_side",
+      "bond": {
+       "flag": "al_gren_bond"
+      }
+     }
     },
     {
      "text": "Traveller",

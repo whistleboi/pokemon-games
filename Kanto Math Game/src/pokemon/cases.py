@@ -53,7 +53,7 @@ def _pokeblock(key):
 CASES = [
     ("TM_CASE", "TM Case", lambda k: bool(_TM.match(k)), "KEY ITEMS"),
     ("Z_CRYSTAL_CASE", "Z-Crystal Case", _z, "KEY ITEMS"),
-    ("MEGA_STONE_CASE", "Mega Stone Case", lambda k: k in _mega_stones() or k.endswith(("ITE_X", "ITE_Y")), "ITEMS"),
+    ("MEGA_STONE_CASE", "Mega Stone Case", lambda k: k in _mega_stones() or k.endswith(("ITE_X", "ITE_Y", "ITE_Z")), "ITEMS"),
     ("STONE_CASE", "Evolution Stone Case", lambda k: k in STONES, "ITEMS"),
     ("PLATE_CASE", "Plate Case", lambda k: k.endswith("_PLATE"), "ITEMS"),
     ("MEMORY_CASE", "Memory Case", lambda k: k.endswith("_MEMORY"), "ITEMS"),

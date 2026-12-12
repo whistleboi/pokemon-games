@@ -21,7 +21,7 @@ fm = g.loader.area_data.get("FORM_MAP", {})
 SAME_LOOK = {"shadow", "single", "own_tempo"}            # (looks like its species in the games: the species' sheet is right)
 SAME_IDS = {7005, 3025}                                   # (Silvally Normal; Nown)
 NEEDS_ART = {6002, 6003, 7003, 7004, 8003, 10501}   # (no walking art anywhere yet: FOLLOWER_FORMS.md)
-NEEDS_ART_MEGA = {"500", "689", "691", "718", "870"}
+NEEDS_ART_MEGA = {"718", "870"}
 NEEDS_ART_UNOWN = {"k"}
 CRYSTAL = 9201                                            # (Crystal Onix: its sheet is another worker's, 95_crystal.png)
 
@@ -80,8 +80,13 @@ for sp, forms in sorted(mf.items(), key=lambda kv: int(kv[0])):
         check(ok, f"{f['name']} ({sp} {f['form']}): {a} / {b}")
 a, b, ok = own(_Mon(658, "ash"), 658)
 check(ok, f"Ash-Greninja: {a} / {b}")
-a, b, ok = own(_Mon(448, "mega_z"), 448)
-check(ok, f"Mega Lucario Z: {a} / {b}")
+for sp, n in ((491, "Darkrai"), (485, "Heatran")):   # (sheets ready; not Megas in the game yet)
+    a, b, ok = own(_Mon(sp, "mega"), sp)
+    check(ok, f"Mega {n}: {a} / {b}")
+a, b, ok = own(_Mon(964, "hero"), 964)
+check(ok, f"Palafin Hero Form: {a} / {b}")
+a, b, ok = own(_Mon(150, "shadow"), 150)   # (no shiny sheet: it keeps its own colours)
+check(ok, f"Shadow Mewtwo: {a} / {b}")
 for letter in "bcdefghijlmnopqrstuvwxyz":   # (K: needs art)
     a, b, ok = own(_Mon(201, letter), 201)
     check(ok, f"Unown {letter.upper()}: {a} / {b}")
