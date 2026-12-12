@@ -3619,7 +3619,7 @@ _add(KW, *K_WOODS, [_say("Perrin", "Perrin: Here we are, the Timeless Woods... W
                     _say("Perrin", "Perrin: Let's head back to Mossui. I need to look at these photos!", _look=PERRIN,
                          condition=["pd_kt_ursaluna"])])
 _add(KW, K_WOODS[0] - 2, K_WOODS[1], [_ev("Ariados", "mon:168", "kitakami_ariados", ["pd_kt_perrin", "not:pd_kt_ariados"], color="RED")])
-_add(KW, K_WOODS[0] + 3, K_WOODS[1], [_legend("Ursaluna", 901, 70, "pd_kt_ursaluna",
+_add(KW, K_WOODS[0] + 3, K_WOODS[1], [_legend("Ursaluna", 9001, 70, "pd_kt_ursaluna",   # (9001: Bloodmoon Ursaluna, its own form - F6 12-12)
                                               ["(Under a blood-red moon, a huge Ursaluna rears up out of the fog!)"], cond=["pd_kt_photos"],
                                               look="mon:901:bloodmoon", rematch=True)])   # (its Bloodmoon following sheet)
 # The Glitterati, Billy and O'Nare (Bulbapedia's Glitterati page): seven meetings in order, from your arrival in Kitakami -

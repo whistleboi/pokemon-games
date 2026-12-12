@@ -51,9 +51,9 @@ STATUS_IMMUNE = {"LIMBER": {"paralysis"}, "INSOMNIA": {"sleep"}, "VITALSPIRIT": 
 VOLATILE_IMMUNE = {"OWNTEMPO": "confusion", "OBLIVIOUS": "infatuation"}
 CONTACT_STATUS = {"STATIC": "paralysis", "FLAMEBODY": "burn", "POISONPOINT": "poison"}
 STAT_GUARD = {"CLEARBODY": None, "WHITESMOKE": None, "FULLMETALBODY": None, "HYPERCUTTER": "ATTACK",
-              "KEENEYE": "ACCURACY", "BIGPECKS": "DEFENSE"}
+              "KEENEYE": "ACCURACY", "BIGPECKS": "DEFENSE", "MINDSEYE": "ACCURACY"}   # (Mind's Eye: Bloodmoon Ursaluna, F6 12-12)
 SAND_PROOF = {"SANDVEIL", "SANDRUSH", "SANDFORCE", "OVERCOAT", "MAGICGUARD"}
-INTIMIDATE_PROOF = {"INNERFOCUS", "OBLIVIOUS", "OWNTEMPO", "SCRAPPY"} | set(STAT_GUARD) - {"KEENEYE", "BIGPECKS"}
+INTIMIDATE_PROOF = {"INNERFOCUS", "OBLIVIOUS", "OWNTEMPO", "SCRAPPY"} | set(STAT_GUARD) - {"KEENEYE", "BIGPECKS", "MINDSEYE"}
 ANNOUNCE = {"PRESSURE": "{n} is exerting its pressure!", "MOLDBREAKER": "{n} breaks the mold!",
             "UNNERVE": "{n} is too nervous to eat Berries!", "TERAVOLT": "{n} is radiating a bursting aura!",
             "TURBOBLAZE": "{n} is radiating a blazing aura!", "AIRLOCK": "The effects of the weather disappeared.",
@@ -285,8 +285,8 @@ class AbilityEffects:
         return lines + [f"It doesn't affect {label}..."]
 
     def ability_effectiveness(self, attacker, defender, d, eff):
-        """Scrappy: Normal and Fighting moves hit Ghosts."""
-        if eff == 0 and self.ab(attacker) == "SCRAPPY" and d.get("type") in ("NORMAL", "FIGHTING") \
+        """Scrappy and Mind's Eye: Normal and Fighting moves hit Ghosts."""
+        if eff == 0 and self.ab(attacker) in ("SCRAPPY", "MINDSEYE") and d.get("type") in ("NORMAL", "FIGHTING") \
                 and "GHOST" in (defender.types or []):
             from src.pokemon.mechanics import TypeAdvantage
             chart = TypeAdvantage(self.game.loader.area_data.get("TYPE_CHART", {}))
