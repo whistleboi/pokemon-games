@@ -207,7 +207,8 @@ def evolution_options(game, poke):
         return _rockruff_options(game, poke)
     evo_map = game.loader.evolution_map
     key = poke.name.upper()
-    if poke.form and poke.form != "normal":
+    from src.pokemon import variants
+    if poke.form and poke.form != "normal" and int(poke.id) not in variants.ALL:   # (a born form evolves as its species: East Shellos, F6)
         key += f"_{poke.form.upper()}"
     entries = list(evo_map.get(key) or evo_map.get(key.title()) or [])
     src = base_id(poke)

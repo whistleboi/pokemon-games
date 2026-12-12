@@ -3562,11 +3562,12 @@ def _people_with(m, key):
     return [o for o in m["people"] if isinstance(o, list) and any(isinstance(c, dict) and c.get("_from_event") == key for c in o)][0]
 
 
-def _legend(name, pid, lv, vf, lines, cond=None, look=None, rematch=False):
+def _legend(name, pid, lv, vf, lines, cond=None, look=None, rematch=False, hp_mult=None):
     return {"text": name, "action": "EVENT", "color": "RED", "_look": look or "mon:%d" % pid,
             "condition": (cond or [_POST]) + [{"any": ["not:" + vf, "legend_back:" + vf]}],
             "event": {"world": "kalos_story", "lines": lines, "legend": dict({"id": pid, "name": name, "level": lv, "victory_flag": vf},
-                                                                            **({"rematch": True} if rematch else {}))}}
+                                                                            **({"rematch": True} if rematch else {}),
+                                                                            **({"hp_mult": hp_mult} if hp_mult else {}))}}
 
 
 for _nm, _gk, _pid, _ek in (("Okidogi", "PARADISE_BARRENS", 1014, "kitakami_okidogi"), ("Munkidori", "WISTFUL_FIELDS", 1015, "kitakami_munkidori_2")):
@@ -3621,7 +3622,7 @@ _add(KW, *K_WOODS, [_say("Perrin", "Perrin: Here we are, the Timeless Woods... W
 _add(KW, K_WOODS[0] - 2, K_WOODS[1], [_ev("Ariados", "mon:168", "kitakami_ariados", ["pd_kt_perrin", "not:pd_kt_ariados"], color="RED")])
 _add(KW, K_WOODS[0] + 3, K_WOODS[1], [_legend("Ursaluna", 9001, 70, "pd_kt_ursaluna",   # (9001: Bloodmoon Ursaluna, its own form - F6 12-12)
                                               ["(Under a blood-red moon, a huge Ursaluna rears up out of the fog!)"], cond=["pd_kt_photos"],
-                                              look="mon:901:bloodmoon", rematch=True)])   # (its Bloodmoon following sheet)
+                                              look="mon:901:bloodmoon", rematch=True, hp_mult=5)])   # (5x HP, a sure catch: F6)   # (its Bloodmoon following sheet)
 # The Glitterati, Billy and O'Nare (Bulbapedia's Glitterati page): seven meetings in order, from your arrival in Kitakami -
 # O'Nare battles at the 1st, 4th and 7th, and they hand over treasure at the rest. Billy stands beside her (his model is
 # Scarlet's Black Belt's, O'Nare's the Model's: stand-ins until masked / fancy sheets exist). Spots picked by the page's words.

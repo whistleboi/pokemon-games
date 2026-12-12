@@ -1,0 +1,81 @@
+"""Forms a Pokemon is born with (Paldea F6, 12-12, "as in the game"): picked when a new one is made - met in the wild,
+evolved or hatched - never when a save loads. Each form is its own id in paldea_area_data's FORM_MAP (pictures under
+that id: sprites/pokemon/<id>.png, back/, shiny/, back/shiny/), so the rest of the game needs nothing more.
+
+- by gender: a female Oinkologne or Indeedee is its Female form (its own stats and Abilities);
+- by chance: Low Key Toxtricity (twelve of the 25 natures in the games: 12/25 here, our Pokemon have no nature),
+  Three-Segment Dudunsparce and Maushold's Family of Three (1 in 100), Tatsugiri's three looks (a third each);
+- by place: Shellos and Gastrodon are the East Sea form in Paldea's east (its East Province and East Paldean Sea).
+"""
+import random
+
+OINKOLOGNE, INDEEDEE, TOXTRICITY, DUDUNSPARCE, MAUSHOLD, TATSUGIRI, SHELLOS, GASTRODON = 916, 876, 849, 982, 925, 978, 422, 423
+FEMALE = {OINKOLOGNE: 9002, INDEEDEE: 9003}
+LOW_KEY = 9004
+THREE_SEGMENT = 9005
+FAMILY_OF_THREE = 9006
+TATSUGIRI_LOOKS = (None, 9007, 9008)   # (Curly - the species' own picture -, Droopy, Stretchy)
+EAST = {SHELLOS: 9009, GASTRODON: 9010}
+EVOLVES = {9009: 9010}   # (an East Sea Shellos evolves into an East Sea Gastrodon wherever it is)
+ALL = set(FEMALE.values()) | {LOW_KEY, THREE_SEGMENT, FAMILY_OF_THREE, 9007, 9008} | set(EAST.values())
+
+
+def east_paldea(area_key):
+    a = str(area_key or "").upper()
+    return a.startswith("PALDEA_") and ("_EAST_" in a or a.startswith("PALDEA_EAST"))
+
+
+def pick(species, gender=None, area_key=None, rng=random):
+    """The form id a new Pokemon of this species is born as, or None for the species itself."""
+    species = int(species or 0)
+    if species in FEMALE:
+        return FEMALE[species] if gender == "F" else None
+    if species == TOXTRICITY:
+        return LOW_KEY if rng.random() < 12 / 25 else None
+    if species == DUDUNSPARCE:
+        return THREE_SEGMENT if rng.random() < 0.01 else None
+    if species == MAUSHOLD:
+        return FAMILY_OF_THREE if rng.random() < 0.01 else None
+    if species == TATSUGIRI:
+        return rng.choice(TATSUGIRI_LOOKS)
+    if species in EAST:
+        return EAST[species] if east_paldea(area_key) else None
+    return None
+
+
+# What a form brings of its own (all else - level, moves, gender, a raid boss's stage, a boss's HP - stays the Pokemon's).
+OWN = {"id", "meta_id", "name", "display_name", "_display_name", "form", "stage", "raw_cry_bytes", "types", "base_stats", "image", "back_image",
+       "sidebar_image", "cry", "max_hp", "current_hp", "tera_type"}
+
+
+def remake(game, mon, form_id):
+    """The same Pokemon as its form: the form's data, keeping everything else it has and its pictures' sizes."""
+    import pygame
+    from src.pokemon.data import Pokemon
+    raw = game.loader.fetch_specific(int(form_id), is_shiny=bool(getattr(mon, "is_shiny", False)))
+    new = Pokemon(raw, game.assets)
+    full = int(getattr(mon, "current_hp", 0) or 0) >= int(mon.get_max_hp() or 0)
+    for k, v in mon.__dict__.items():
+        if k not in OWN:
+            new.__dict__[k] = v
+    if getattr(mon, "tera_type", None) in (new.types or []):
+        new.tera_type = mon.tera_type
+    for attr in ("image", "back_image", "sidebar_image"):
+        old, img = getattr(mon, attr, None), getattr(new, attr, None)
+        if old is not None and img is not None:
+            setattr(new, attr, pygame.transform.scale(img, old.get_size()))
+    new.max_hp = new.get_max_hp()
+    new.current_hp = new.max_hp if full else min(int(getattr(mon, "current_hp", 0) or 0), new.max_hp)   # (full stays full)
+    return new
+
+
+def for_new(game, mon, area_key=None, rng=random):
+    """A newly met Pokemon in its born form (mon itself when it has none, or already is one)."""
+    try:
+        sid = int(getattr(mon, "id", 0) or 0)
+    except (TypeError, ValueError):
+        return mon
+    if sid in ALL or (getattr(mon, "form", "normal") or "normal") != "normal":
+        return mon
+    fid = pick(sid, getattr(mon, "gender", None), area_key, rng)
+    return remake(game, mon, fid) if fid else mon

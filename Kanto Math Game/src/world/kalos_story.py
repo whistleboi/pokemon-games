@@ -864,6 +864,8 @@ def _legend(state, ev, lines):
     raw["name"] = raw["display_name"] = b.get("name") or raw.get("name")
     mon = Pokemon(raw, game.assets, size_mult=2.0)
     mon.level = int(b["level"])
+    if b.get("hp_mult"):   # (a boss with more HP: Kitakami's Bloodmoon Beast, five times - F6 12-12; taken off on a catch, battle.py)
+        mon.__dict__["_hp_mult"] = int(b["hp_mult"])
     mon.current_hp = mon.get_max_hp()
 
     def go():

@@ -69,6 +69,10 @@ if k is not None:
     check(type(b).__name__ == "WildBattleState" and _o is not None and int(_o.id) == 9001 and int(_o.level) == 70
           and (_o.base_stats or {}).get("SPECIAL-ATTACK") == 135 and getattr(_o, "back_image", None) is not None,
           f"a wild battle with Bloodmoon Ursaluna Lv 70, its own form (9001: stats, back picture - F6) ({type(b).__name__} {_o and (_o.id, _o.level)})")
+    if _o is not None:
+        _m = _o.__dict__.get("_hp_mult")
+        _o.__dict__.pop("_hp_mult", None); _one = _o.get_max_hp(); _o.__dict__["_hp_mult"] = _m
+        check(_m == 5 and _o.get_max_hp() == 5 * _one and b._sure_catch(), f"five times its HP ({_o.get_max_hp()} vs {_one}) and a sure catch (F6)")
     if type(b).__name__ == "WildBattleState":
         b._record_boss_win(); b.player_won = True; b.exit_battle(); settle(300)   # (beaten, not caught)
     check(flags.get("pd_kt_ursaluna") and flags.get("legend_rematch_pd_kt_ursaluna"), "beaten, not caught: it's back another day")
@@ -87,5 +91,25 @@ check(story.inventory.get("CHOICE_SCARF", 0) > _had and len(_g) > _n58 and int(_
       and int(_g[-1].level) == 15, f"a Choice Scarf and a Hisuian Growlithe Lv 15 ({_g and (_g[-1].id, _g[-1].level)})")
 
 gs_write_save(27)
-if not GS_MAKING:
+if not GS_MAKING:   # (F6 12-12: forms a Pokemon is born with - src/pokemon/variants.py; after the save, so it isn't in it)
+    print("97) born forms: by gender, by chance, by place (F6)")
+    import random as _rv
+    from src.pokemon.data import Pokemon as _P
+    from src.pokemon import variants as _var, evolution as _evo
+    def _mk(i, gd=None):
+        m = _P(g.loader.fetch_specific(i), g.assets, size_mult=2.5); m.level = 30
+        if gd: m.gender = gd
+        return m
+    _f = _var.for_new(g, _mk(916, "F")); _m = _var.for_new(g, _mk(916, "M"))
+    check(_f.id == 9002 and _f.base_stats.get("HP") == 115 and _f.gender == "F" and _f.back_image is not None and _m.id == 916,
+          f"a female Oinkologne is its Female form, its own stats; a male stays ({_f.id} {_f.base_stats.get('HP')}, {_m.id})")
+    _e, _w = _var.for_new(g, _mk(422), "PALDEA_EAST_ONE"), _var.for_new(g, _mk(422), "PALDEA_WEST_TWO")
+    check(_e.id == 9009 and _w.id == 422 and _evo.evolution_options(g, _e) and _var.EVOLVES.get(_e.id) == 9010,
+          f"Shellos is the East Sea form in the east, the West Sea one elsewhere, and evolves East ({_e.id} {_w.id})")
+    _t = {(_var.pick(978, rng=_rv.Random(k)) or 978) for k in range(60)}
+    _d = sum(_var.pick(982, rng=_rv.Random(k)) is not None for k in range(20000))
+    check(_t == {978, 9007, 9008} and 120 < _d < 280, f"Tatsugiri's three looks {sorted(_t)}; Three-Segment Dudunsparce 1 in 100 ({_d} in 20000)")
+    from src.states.battle import WildBattleState as _WB
+    _b = _WB(g, _mk(876, "F"), "PALDEA_EAST_ONE")
+    check(_b.opponent_pokemon.id == 9003 and _b.opponent_pokemon.name == "INDEEDEE", f"met in the wild in its form ({_b.opponent_pokemon.id})")
     print(f"##### {len(fails)} failures")

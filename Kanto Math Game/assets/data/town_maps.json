@@ -2991833,7 +2991833,8 @@
        "name": "Ursaluna",
        "level": 70,
        "victory_flag": "pd_kt_ursaluna",
-       "rematch": true
+       "rematch": true,
+       "hp_mult": 5
       }
      }
     }
