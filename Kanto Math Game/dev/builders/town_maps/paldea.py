@@ -4243,7 +4243,7 @@ _add(BB_HALL, BB_DESK[0] + 2, BB_DESK[1], [
                    "Kieran: ...Took you long enough.", "Kieran: I'm not the kid you beat in Kitakami. I'm the Champion now.",
                    "Kieran: This time, I win. Doubles. Let's go!"],
          "flag": "bb_league_champion", "heal": True,
-         "battle": dict(_bb_battle("brother_02_01", "BB_CHAMPION", "kieran.png",
+         "battle": dict(_bb_battle("brother_02_01", "BB_CHAMPION", "sd_kieran-champion.png",
                               ["Kieran: ...No. No way. I... lost again?",
                                "Drayton: That's it! We've got a new Champion! Here - the League's prize. A Master Ball!"],
                               ["Kieran: See? I'm the strongest now!"]), rewards={"balls": 25, "MASTER_BALL": 1})}},
@@ -4654,7 +4654,7 @@ for _dx, (_who, _lk, _ln) in zip((2, 3, 4), (("Briar", BRIAR, "Briar: Each cryst
 UC_TP = _spot(UC, 21, 10)   # (the crystal: the chamber's north end, across from its way in)
 UC_KIERAN = _spot(UC, 21, 13)
 TP_MOVES = ["ZEN-HEADBUTT", "EARTH-POWER", "WATER-PULSE"]
-UD_KIERAN_TP = {"name": "Kieran", "class": "PKMN_TRAINER", "sprite": "kieran.png", "team": [1024], "levels": [85],
+UD_KIERAN_TP = {"name": "Kieran", "class": "PKMN_TRAINER", "sprite": "sd_kieran-champion.png", "team": [1024], "levels": [85],
                 "movesets": {"1024": list(TP_MOVES)}, "hp_mult": 2, "is_boss_battle": True, "rewards": {"balls": 0},
                 "dialogue": {"player_won": ["Kieran: No... Not even with Terapagos?!",
                                             "Briar: Wait - Kieran! Something's missing. It's a Tera Pokemon... it needs Tera energy!",
@@ -4836,6 +4836,8 @@ def _mochi_tag(tid, tid2, cls, sprite, sprite2, won, lost=None, balls=8):
     b = _bb_battle(tid, cls, sprite, won, lost, balls=balls, double=False)
     t2 = _bb_battle(tid2, cls, sprite2, [], balls=balls, double=False, boss=False)
     t2 = {k: v for k, v in t2.items() if k != "dialogue"}
+    if sprite2 is None:   # (both drawn in the first one's picture)
+        t2.update(sprite=sprite, in_first_picture=True)
     kp = _bb_battle("s2_side_brother", "PKMN_TRAINER", "kieran.png", [], double=False, boss=False)
     kp = {k: v for k, v in kp.items() if k not in ("dialogue", "rewards", "is_boss_battle")}
     b["battle_options"] = {"double": True, "partner": kp, "second_trainer": t2}
@@ -4879,7 +4881,7 @@ _add(KH, *M_GRANDMA, [
     {"text": "Grandma", "action": "EVENT", "_look": "sheet:b2_c29.png", "condition": ["pd_mochi_grand_on", "not:pd_mochi_grand"],
      "event": {"lines": ["Grandma: Mochi... mochi for everyone...", "Kieran: Sorry, Grandma, Grandpa... We have to!"],
                "flag": "pd_mochi_grand",
-               "battle": _mochi_tag("s2_side_grandmother", "s2_side_grandfather", "KITAKAMI_TRAINER", "sd_madame-gen8.png", "oldman.png",
+               "battle": _mochi_tag("s2_side_grandmother", "s2_side_grandfather", "KITAKAMI_TRAINER", "sd_yukito-hideko.png", None,   # (one picture of both)
                                     ["Grandma: Mochi... ...zzz...",
                                      "(Your phone rings. It's Arven - and he's shouting.)",
                                      "Arven: Something's floating around in Mossui! Penny saw it too - by Peachy's! Get back here!",
@@ -5035,6 +5037,13 @@ for _k, _m in MAPS.items():
     _ACADEMY_ON[0] = _k not in _KITAKAMI
     _b2_pass(_m)
 _ACADEMY_ON[0] = True
+# Trainer battle pictures (F7, 12-12; Jordan's pick): every class Showdown drew for Gen 9 wears its sprite (paldea_looks.py;
+# dev/builders/paldea_portraits.py fetches them). Last, so it has the final word over the classes' older stand-ins above.
+import importlib.util as _ilu   # noqa: E402  (paldea_looks.py beside this file, however this one's loaded)
+_spec = _ilu.spec_from_file_location("paldea_looks", os.path.join(os.path.dirname(os.path.abspath(__file__)), "paldea_looks.py"))
+_looks = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(_looks)
+_looks.portraits(MAPS)
 for _m in MAPS.values():
     _m["art"] = ["".join(r) for r in _m["art"]]
     for _rm in (_m.get("rooms") or {}).values():

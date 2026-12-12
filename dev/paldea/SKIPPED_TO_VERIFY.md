@@ -15,9 +15,9 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 - Trainer sight: none, as in Scarlet, where you talk to a trainer to battle. The file's popup line at 4.5 m isn't shown.
 - Stand-in art:
   - Trainer walking sheets: kx_youngster, kx_schoolgirl, kx_school_girl_t, kx_worker_1, kx_hiker, hg_delivery.
-  - Battle sprites: exdy_youngster, exdy_schoolgirl, preschooler_f, janitor, hiker, exdy_worker. There is no courier sprite.
+  - Battle sprites: the Students' (exdy_schoolgirl, preschooler_f ...). The other classes are Showdown's Gen 9 ones since 12-12 (F7).
   - The League Rep uses kx_clerk.
-- Team Star grunt battle portraits (star_grunt_f/m.png): none. Scarlet has no 2D portraits. Getting them needs a source OK (Showdown Gen 9 download, or a render of the 3D model).
+- Team Star grunt battle portraits: done 12-12 (F7), Showdown's, Scarlet's or Violet's look.
 - Stand-in walking sheets (Jordan 12-07: keep): grunts kx_punk_f/m, Jacq kx_scientist_m.
 - Oinkologne: the female form isn't separate in our game, so both forms' weights are on 916.
 - Poco Path lighthouse music: Scarlet plays none there (SOUTH_NO_BGM), but ours falls back to the path's track.
@@ -283,7 +283,7 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 - 12-09 (the encyclopedia's Batches 8-10 list): each side now has its own Area Zero, from Bulbapedia's Area Zero and Zero Lab pages.
   - Scarlet: Scream Tail and Great Tusk at the stations; Great Tusk, Brute Bonnet and Flutter Mane at the lab door; AI Sada (Slither Wing, Scream Tail, Brute Bonnet, Flutter Mane, Sandy Shocks Lv66, Roaring Moon Lv67); Koraidon Lv72.
   - Violet: Iron Bundle and Iron Treads; Iron Treads, Iron Hands and Iron Jugulis; AI Turo (Iron Moth, Iron Bundle, Iron Hands, Iron Jugulis, Iron Thorns Lv66, Iron Valiant Lv67); Miraidon Lv72; the Violet Book.
-  - Stand-in: AI Turo's battle picture is Black 2's male Scientist (b2_scientist_m). There is no Turo battle picture in the game's files; Showdown's trainer set has one if Jordan wants it fetched. His walking sheet is pd_turo.
+  - Stand-in: AI Turo's battle picture is Black 2's male Scientist (b2_scientist_m). (12-12, F7: now Showdown's turo-ai; Sada's is sada-ai.) His walking sheet is pd_turo.
   - Both sides' Station 1 is Glimmora (Lv62, from IGN).
 - The level cap: Paldea's REGION_START "ace_steps" lifts the story ace to 67 at pd_zero_gate, so the cap is 69 (levels.story_ace). The legend at Lv72 is above it, as Scarlet's is.
 - ~~Nemona's Champion battle over Geeta's cap of 64~~ FIXED 12-09 (5df222712): ace_steps pd_champion 66 lifts the cap to 68 after Geeta.
@@ -740,7 +740,21 @@ Still to verify:
   - By gender: Female Oinkologne (9002, its own stats and Abilities; Oinkologne is half female again - it was set to male only) and Female Indeedee (9003), in every region as in the games.
   - By chance: Low Key Toxtricity (9004) 12 in 25, since our Pokemon have no natures; Three-Segment Dudunsparce (9005) and Maushold's Family of Three (9006) 1 in 100; Tatsugiri Curly / Droopy (9007) / Stretchy (9008) a third each. Scarlet makes Dudunsparce's and Maushold's on evolving; here a wild one can be too.
   - By place: East Sea Shellos / Gastrodon (9009 / 9010) on Paldea's east maps ("_EAST_" in the area key: East Province Area One has Shellos). The West Sea form is the species' own; an East Shellos evolves East anywhere. Sinnoh's east side isn't given the form; that's a Sinnoh question.
-  - Story trainers keep the ids in their teams (no one's team names a form yet). The forms walk with the species' following sheet, except Female Indeedee's own (876_female).
+  - Story trainers keep the ids in their teams (no one's team names a form yet). Each form walks on its own sheet (12-12: the Legends Apotheosis pack's, dev/builders/import_paldea_form_followers.py; the East Sea pair's are Sinnoh's). Female Indeedee's (876_female) has no shiny: the pack's is drawn differently, so a shiny one walks in normal colours.
   - Not done: the Starmobile. Showdown has no Starmobile sprite (revavroom-segin etc. 404) and PokeAPI has no form, so Revavroom stands in. It needs art: a render of Scarlet's model or a Gemini stand-in from Jordan.
   - To verify: where the East Sea form lives in Scarlet; whether Kitakami's or the Terarium's Shellos are East.
   - Not ours (a Sprites-lane question): Gen 8-9 species (858-1025, and #9) have no shiny fronts. Our Gen 9 fronts are a different set from Showdown's (different poses: Koraidon, Gimmighoul), so Showdown's shinies would look like other Pokemon. Paldea species are also named as PokeAPI's default forms ("OINKOLOGNE-MALE", "TATSUGIRI-CURLY", "DUDUNSPARCE-TWO-SEGMENT"), as are Giratina-Altered and Meowstic-Male elsewhere. Evolution finds Pokemon by those names, so renaming them is its own change.
+## F7, the trainers' battle pictures (paldea-2, 12-12)
+- Showdown's Gen 9 sprites for 23 classes (dev/builders/town_maps/paldea_looks.py), Team Star's grunts (their battles had no picture at all: star_grunt_f/m.png never existed, so the stand-in rival showed), the AI Professors, Perrin, O'Nare, the Ogre Clan, Kieran as Blueberry's Champion and in the Underdepths, Hideko and Yukito. Arven, Nemona and the grunts wear Violet's look in a Violet save (paldea_version.VIOLET_LOOKS). The other named people's pictures were already Showdown's.
+- No Showdown Gen 9 sprite, so a stand-in stays:
+  - Academy Students, all ages (107 trainers: exdy_schoolboy / schoolgirl, b2_school_kid, school_kid, the preschoolers). Showdown only has Florian and Juliana in uniform, the player characters.
+  - Blueberry's League Club (the 60 in the Terarium) and the trial students (exdy_schoolboy / schoolgirl, b2_ace_trainer). Showdown only has Florian and Juliana in Blueberry's uniform.
+  - Kitakami's Festival Boy and Girl (b2_school_kid_m, b2_lass).
+  - The Gyms' own trainers: Esmeralda, Antonio, Hugo, Lani, Tas, MC Sledge, Emily, Rafael, Santiago, Gisela, Adara; Iono's fans; Youssef at the Navi base.
+  - Kitakami's villagers in Mochi Mayhem: Aya, Shige and the possessed five (Masao, Chiyo, Genta, Hana, Tetsu).
+  - The Starmobile (see F6). Clavell has only Scarlet's look, so a Violet save shows it too.
+- To verify:
+  - The Delinquent: Showdown has two Gen 9 women, delinquentf-gen9 (blue and white track top) and delinquentf2-gen9 (black and yellow, beside the Ruffian's colours). Ours is the second; check Kitakami's.
+  - Where Kieran's hair is tied back: ours is the Champion's battle and the Underdepths; Mochi Mayhem has it down.
+  - kieran-festival and carmine-festival exist, but no battle of theirs is known to be in festival clothes, so they aren't used.
+  - Kieran, Nemona, Arven and Penny as partners show their front picture: no back sprites (PARTNER_BACK_SPRITES.md).

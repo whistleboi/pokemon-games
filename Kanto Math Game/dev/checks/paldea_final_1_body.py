@@ -100,5 +100,54 @@ for _f in _rq["requires"]:
 st = town("PALDEA_AREA_TWO", beside(st, _k)); settle(10)
 said.clear(); st._talk(_k); settle(120)
 check(flags.get("pd_rep_south2") and story.inventory.get("TM027", 0) == _had + 1, f"after: TM027 Aerial Ace {said[-2:]}")
+print("F7 (12-12): the trainers' battle pictures - Showdown's Gen 9 sprites (dev/builders/town_maps/paldea_looks.py)")
+import sys as _sys
+_sys.path.insert(0, os.path.abspath("dev/builders/town_maps"))
+import paldea_looks as _pl
+from src.world import paldea_version as _pv
+from src.states.battle import TrainerBattleState, TrainerIntroState
+from src.states.overworld.common import _trainer_sprite as _tsp
+
+
+def _fights(o):
+    if isinstance(o, dict):
+        if isinstance(o.get("team"), list) and "sprite" in o and "class" in o:
+            yield o
+        for v in o.values():
+            yield from _fights(v)
+    elif isinstance(o, (list, tuple)):
+        for v in o:
+            yield from _fights(v)
+
+
+_all = list(_fights(_PAL)) + [b for k, e in _SE.items() if str(k).startswith(("paldea_", "kitakami_", "glitterati_")) for b in _fights(e)]
+_people = [b for b in _all if not str(b["sprite"]).startswith("mon:") and "{" not in str(b["sprite"])]
+_gone = sorted({(b["name"], b["sprite"]) for b in _people if g.assets.trainer_map.get(str(b["sprite"]).lower()) is None})
+check(len(_people) > 400 and not _gone, f"every trainer's picture is in the game ({len(_people)} battles; missing: {_gone[:5]})")
+_off = sorted({(b["class"], b["sprite"]) for b in _people if b["class"] in _pl.CLASSES and b["sprite"] != _pl.picture(_pl.CLASSES[b["class"]])})
+check(not _off and {b["class"] for b in _people} >= set(_pl.CLASSES), f"each of the {len(_pl.CLASSES)} classes wears its own {_off[:4]}")
+check(all(g.assets.trainer_map.get(n + ".png") for n in _pl.KEPT), "the named people's are there")
+_was = flags.get("paldea_version")
+for _v, _want in (("SCARLET", ("arven.png", "sd_stargrunt-s.png")), ("VIOLET", ("sd_arven-v.png", "sd_stargrunt-v.png"))):
+    flags["paldea_version"] = _v
+    check((_pv.portrait(story, "arven.png"), _pv.portrait(story, "sd_stargrunt-s.png")) == _want
+          and _pv.portrait(story, "katy.png") == "katy.png" and _tsp(g, "arven.png") is not None, f"{_v.title()}: Arven and Star's grunts dress for it")
+    if not GS_MAKING:
+        pygame.image.save(_tsp(g, "arven.png"), f"dev/checks/out/paldea_portrait_arven_{_v.lower()}.png")
+flags["paldea_version"] = _was
+_couple = next(b for b in _fights(_PAL) if b["sprite"] == "sd_yukito-hideko.png" and b.get("battle_options"))
+for _nm, _b in (("hiker", next(b for b in _people if b["class"] == "HIKER")), ("ogre", _SE["kitakami_ogre_hasebe"]["battle"]),
+                ("turo", _SE["paldea_ai_turo"]["battle"]), ("couple", _couple)):
+    _bt = TrainerBattleState(g, [mk(25)], trainer_sprite=_tsp(g, _b["sprite"]), trainer_class=_b["class"], trainer_name=_b["name"],
+                             options=_b.get("battle_options"))
+    _in = TrainerIntroState(g, _tsp(g, _b["sprite"]), [_b["name"] + ": Let's battle!"], _bt)
+    g.current_state = _in
+    for _ in range(40):
+        _in.update()
+    _in.draw()
+    pygame.image.save(pygame.display.get_surface(), f"dev/checks/out/paldea_portrait_{_nm}.png")
+    if _nm == "couple":
+        check(_bt.foe2_name and _bt.foe2_sprite is None and _bt.partner_sprite is not None,
+              f"Hideko and {_bt.foe2_name} stand in one picture, Kieran beside you")
 if not GS_MAKING:
     print(f"##### {len(fails)} failures")
