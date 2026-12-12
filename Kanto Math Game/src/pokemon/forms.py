@@ -46,6 +46,12 @@ def forms_for(assets, species_id):
 COLOUR_VARIANTS = ("pinkan", "valencia", "shadow")   # (Orre's Shadow forms Mega Evolve too, Jordan 11-24 - their stats swapped)
 
 
+def _can_change(assets, pokemon):
+    """In its everyday form, an island's colours, or a look with its own Mega (Droopy and Stretchy Tatsugiri: their own
+    ids in mega_forms.json, 12-12)."""
+    return pokemon.form in ("normal",) + COLOUR_VARIANTS or (int(pokemon.id) > 9000 and bool(forms_for(assets, pokemon.id)))
+
+
 def _species(pokemon):
     """The species whose Megas a Pokemon has: a colour variant's (Pinkan Beedrill 9106 -> 15), else its own id."""
     if getattr(pokemon, "form", "normal") in COLOUR_VARIANTS:
@@ -71,7 +77,7 @@ def has_key_stone(inventory):
 def player_forms(assets, pokemon, inventory, form_used):
     """Every form the player's Pokemon can change into right now: two with both its stones (Charizard X and Y,
     Lucario and Lucario Z), a button each (12-12)."""
-    if form_used or is_changed(pokemon) or pokemon.form not in ("normal",) + COLOUR_VARIANTS:
+    if form_used or is_changed(pokemon) or not _can_change(assets, pokemon):
         return []
     return [f for f in forms_for(assets, _species(pokemon))
             if (inventory.get(f["item"], 0) > 0 if f["form"] == "primal" else
@@ -90,7 +96,7 @@ def button_label(form):
 
 def opponent_form(assets, pokemon, form_used):
     """Foes change form on entering battle, only when flagged (a trainer's Mega Pokemon or a Primal boss)."""
-    if form_used or is_changed(pokemon) or pokemon.form not in ("normal",) + COLOUR_VARIANTS:
+    if form_used or is_changed(pokemon) or not _can_change(assets, pokemon):
         return None
     for f in forms_for(assets, _species(pokemon)):
         if f["form"] == "primal" and getattr(pokemon, "primal_ready", False):

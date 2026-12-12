@@ -959,6 +959,10 @@
   "name": "Soundproof",
   "desc": "Gives full immunity to all sound-based moves."
  },
+ "SPECIALORDER": {
+  "name": "Special Order",
+  "desc": "When the Pokémon enters a battle, its Sp. Atk stat is boosted by 1 stage."
+ },
  "SPEEDBOOST": {
   "name": "Speed Boost",
   "desc": "Its Speed stat is gradually boosted."
