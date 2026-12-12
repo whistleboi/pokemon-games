@@ -3,6 +3,7 @@
 Conditions ("world:paldea_story:<arg>"):
     scarlet / violet - the side picked at the start (src/world/paldea_version.py); none picked yet counts as Scarlet,
     the game file we have. Who looks different by side (Director Clavell's and Clive's clothes) is listed twice.
+    badges_<n> - at least n of Paldea's eight Badges, won in any order (F8 12-12: Nemona turns up by the count, as in Scarlet).
 
 Events ({"world": "paldea_story", ...}):
     "houndoom": {"id", "level"} - Inlet Grotto's Houndoom (Bulbapedia's walkthrough, part 2): your partner can't touch
@@ -23,12 +24,15 @@ import time
 from src.world import paldea_version as pv
 
 HOUNDOOM_TURNS = 2
+GYM_FLAGS = ("pd_katy", "pd_brassius", "pd_iono", "pd_kofu", "pd_larry", "pd_ryme", "pd_tulip", "pd_grusha")
 
 
 def condition(story, arg):
     side = pv.version(story) or "SCARLET"
     if arg in ("scarlet", "violet"):
         return side == arg.upper()
+    if str(arg).startswith("badges_"):
+        return sum(1 for f in GYM_FLAGS if story.story_flags.get(f)) >= int(arg[7:])
     return False
 
 

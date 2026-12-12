@@ -22,7 +22,7 @@ _want = {"paldea_klawf_2": (950, 16, "ROCK-TOMB"), "paldea_bombirdier_2": (962, 
 _bad = [k for k, (sp, lv, mv) in _want.items()
         if EVENTS[k]["battle"]["team"] != [sp] or EVENTS[k]["battle"]["levels"] != [lv] or mv not in EVENTS[k]["battle"].get("movesets", {}).get(str(sp), [])]
 check(not _bad, f"six Titans with their own four moves {_bad}")
-check(all(EVENTS[k]["battle"].get("movesets") == EVENTS[k.replace("_2", "_1")]["battle"].get("movesets")
+check(all({s: m[:3] for s, m in EVENTS[k]["battle"]["movesets"].items()} == EVENTS[k.replace("_2", "_1")]["battle"].get("movesets")
           for k in _want if k.endswith("_2")), "the same moves in both rounds")
 
 print("2) Clavell: Serebii's three teams, by the starter you and Nemona didn't pick")

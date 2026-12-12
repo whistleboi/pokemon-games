@@ -1089,7 +1089,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         label = (self.weather.replace("_", " ") if self.weather_primal
                  else f"{self.weather}  {self.weather_turns}")
         text = self.game.assets.fonts["tiny"].render(label, True, WHITE)
-        box = text.get_rect(midtop=(w // 2, 16)).inflate(16, 8)
+        box = text.get_rect(midtop=(w // 2, 102 if self.__dict__.get("boss_title") else 16)).inflate(16, 8)   # (under a boss's bar)
         pygame.draw.rect(screen, BLACK, box, border_radius=6)
         screen.blit(text, text.get_rect(center=box.center))
 
@@ -1692,6 +1692,10 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
 
     def perform_battle_black_out(self):
         """Back to the last Pokemon Center (or home) with a healed team."""
+        self._sky_restore()   # (the Pokemon that waited out of it are yours again before anything else: F8 12-12)
+        if self.__dict__.get("lost_clears"):
+            from src.world import paldea_bosses
+            paldea_bosses.lost(self)   # (Terapagos: back to before Kieran's battle)
         from src.states.overworld import white_out, reset_league_after_loss
         from src.coop import roster
         if self.battle_type != "gym" and roster.host_down(self.game):  # (co-op: a friend's still going; revive on the map)
@@ -2368,6 +2372,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         if self.opponent_hp <= 0 and (self.player_hp > 0 or self._bench_left()) and self.catch_offer_ready():  # the catch window, once the HP bar is empty
             # (not if your Pokemon went down with it: Explosion, recoil - it faints too, then the battle goes on or ends)
             self._xp_owed = True  # (paid at the very end: caught, or let go)
+            messages += getattr(self, "worn_lines", None) or []   # (Pecharunt out of its shell: F8 12-12)
             self._show_move_text(messages, lunge, then=self.try_trigger_wild_catch_prompt)
             return
         xp_messages = self._award_battle_xp() if self.opponent_hp <= 0 else []
@@ -4084,7 +4089,7 @@ class WildBattleState(TrainerBattleState):
                         forms.revert_form(self.opponent_pokemon)  # a Primal boss is caught in its normal form
                         _mult = self.opponent_pokemon.__dict__.pop("_hp_mult", None)   # (a boss's extra HP - the Bloodmoon Beast's 5x,
                         if _mult:                                                       #  F6 12-12 - isn't kept: the same share of its own)
-                            self.opponent_pokemon.current_hp = max(1, self.opponent_pokemon.current_hp // _mult)
+                            self.opponent_pokemon.current_hp = max(1, int(self.opponent_pokemon.current_hp / _mult))
                         caught = self.opponent_pokemon
                         if getattr(caught, "raid_stage", None):
                             caught = self._raid_catch_to_party_pokemon(caught)

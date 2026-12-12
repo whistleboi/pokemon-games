@@ -358,6 +358,8 @@ def _start_event_battle(game, area_key, t_info, flag):
         options=battle_options(t_info))   # (a double battle, no switching...: src/states/battle_double.py)
     battle.totem = t_info.get("totem")   # (a Totem's aura and allies: TrainerBattleState._totem_open / _totem_call)
     titan_view.start(game, battle, t_info)
+    from src.world import paldea_bosses   # (Paldea's Titans, Starmobiles, Terapagos...: the wide named HP bar, its own rules; F8 12-12)
+    paldea_bosses.attach(battle, t_info)
     return TrainerIntroState(game, sprite, t_info.get("_intro_lines") or ["..."], battle)
 
 
