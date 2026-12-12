@@ -80,6 +80,8 @@ for sp, forms in sorted(mf.items(), key=lambda kv: int(kv[0])):
         check(ok, f"{f['name']} ({sp} {f['form']}): {a} / {b}")
 a, b, ok = own(_Mon(658, "ash"), 658)
 check(ok, f"Ash-Greninja: {a} / {b}")
+a, b, ok = own(_Mon(448, "mega_z"), 448)
+check(ok, f"Mega Lucario Z: {a} / {b}")
 for letter in "bcdefghijlmnopqrstuvwxyz":   # (K: needs art)
     a, b, ok = own(_Mon(201, letter), 201)
     check(ok, f"Unown {letter.upper()}: {a} / {b}")
