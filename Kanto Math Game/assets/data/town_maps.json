@@ -53857,6 +53857,7 @@
    }
   ],
   "surf": true,
+  "rock_climb": true,
   "overheads": [
    {
     "kind": "picture",
@@ -79404,6 +79405,7 @@
    "_signs_in_picture": true
   },
   "surf": true,
+  "rock_climb": true,
   "signs": [
    [
     "Olivine Gym",
