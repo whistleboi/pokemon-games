@@ -11,25 +11,39 @@ from src.world import rides as _rides
 print("1) the ride sheets, and you on each one, every way")
 _bad = [n for n in _rides.SEATS if not _os.path.isfile("assets/graphics/dungeon/rides/%s.png" % n)]
 check(not _bad, f"a walking sheet for every ride ({len(_rides.SEATS)}; missing {_bad})")
-_pl = pygame.image.load(char_sheet("assets", "pt_hero.png")).convert_alpha()
-_hidden = []
-import numpy as _np
-for n in _rides.SEATS:
-    for row, f in enumerate(((0, 1), (-1, 0), (1, 0), (0, -1))):
-        cell = pygame.transform.scale(_pl.subsurface((0, row * 48, 32, 48)), (96, 144))
-        img = _rides.compose(g, n, f, 0, cell)
-        blank = cell.copy(); blank.fill((0, 0, 0, 0)); blank.set_at((48, 140), (1, 1, 1, 255))   # (a rider of one pixel: the mount alone)
-        alone = _rides.compose(g, n, f, 0, blank)
-        # (how much of you shows: the pixels where you on it differ from it alone, against your own size, head to hips)
-        if img is None or alone is None or img.get_size() != alone.get_size():
-            seen = (img.get_bounding_rect().h if img else 0) > 0 and 1.0
-        else:
-            d = _np.abs(pygame.surfarray.array3d(img).astype(int) - pygame.surfarray.array3d(alone).astype(int)).sum(2) > 30
-            mine = (pygame.surfarray.pixels_alpha(cell) > 0).sum() * _rides.CUT
-            seen = d.sum() / max(1, mine)
-        if seen < (0.35 if row == 0 else 0.6):   # (facing you, your head and shoulders; else most of you)
-            _hidden.append((n, f, round(float(seen), 2)))
-check(not _hidden, f"you show on every ride from every side - your head over its back or head ({_hidden[:6]})")
+_who = g.loader.area_data["GAME_CONFIG"]["PLAYABLE_CHARACTERS"]
+_players = _dn.sprite_map(g)["players"]
+_none = [w for w in _who if w not in _rides.riders(g) or w not in _players]
+check(not _none, f"every character you can be has a riding picture and a walking sheet of their own ({len(_who)}; missing {_none})")
+_hidden, _off = [], []
+for w in _who:   # (12-12: your riding picture painted one colour, to count what the mount leaves showing and where its middle is)
+    g.player_character = w
+    walk = pygame.image.load(char_sheet("assets", _players[w])).convert_alpha()
+    cw, ch = walk.get_width() // 4, walk.get_height() // 4
+    pic = _rides._sheet(g, "riders/" + w)
+    paint = pygame.mask.from_surface(pic).to_surface(setcolor=(255, 0, 255, 255), unsetcolor=(0, 0, 0, 0))
+    for n in _rides.SEATS:
+        for row, f in enumerate(((0, 1), (-1, 0), (1, 0), (0, -1))):
+            cell = walk.subsurface((0, row * ch, cw, ch)); cell = cell.subsurface(cell.get_bounding_rect())
+            k = _dn.person_scale(_players[w], cw, ch) or 3.6
+            cell = pygame.transform.scale(cell, (round(cell.get_width() * k), round(cell.get_height() * k)))
+            _rides._cache.clear(); _rides._cache[("sheet", "riders/" + w)] = paint
+            img = _rides.compose(g, n, f, 0, cell)
+            me = pygame.mask.from_threshold(img, (255, 0, 255), (1, 1, 1, 255))
+            mine = pygame.mask.from_surface(cell).count()
+            if me.count() < mine * (0.45 if row == 0 else 0.6):   # (facing you, your head and shoulders; else most of you)
+                _hidden.append((w, n, f, round(me.count() / mine, 2)))
+            box = me.get_bounding_rects()
+            if n in ("lapras", "wyrdeer") and row in (0, 3):   # (Jordan 12-12: "centered on lapras front and back, and wyrdeer front")
+                _m = pygame.mask.from_surface(img); _b = _m.get_bounding_rects()[0]
+                _l, _r = min(q.left for q in box), max(q.right for q in box)
+                _c = abs((_l + _r) / 2 - _b.centerx)
+                if _c > 4:
+                    _off.append((w, n, f, _c))
+_rides._cache.clear()
+check(not _hidden, f"you show on every ride from every side, whoever you are ({len(_hidden)}: {_hidden[:6]})")
+check(not _off, f"you sit in the middle of Lapras and Wyrdeer, front and back ({_off[:6]})")
+g.player_character = "red"
 
 print("2) which ride, by what you're doing")
 g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
