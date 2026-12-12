@@ -1,5 +1,6 @@
 """Turns shoot_lib.py's pictures into walking sheets in the fan-made sheets' style: each 8 x 8 block is one pixel, every
 colour in 3-4 flat shades, a thin dark line where one part stands in front of another, one black pixel all round."""
+import os
 from collections import Counter
 
 import numpy as np
@@ -15,17 +16,20 @@ def rgb(h):
 
 
 class Sheet:
-    """inks: {letter: ((the model's own colour), normal shades, shiny shades, line normal, line shiny, weight)};
+    """inks: {letter: ((the model's own colour; 6 numbers: and its shiny's), normal shades, shiny shades, line normal, line shiny, weight)};
     shades dark to light, 4 of them. jump / same: how far back a pixel must be to get a line (another part / its own)."""
     def __init__(self, shots, cell, inks, jump=.3, same=.3, step=(96, 158, 216), far=40, lines=None, touch=None, cover=.42):
         self.p, self.c, self.inks, self.jump, self.same = shots, cell, inks, jump, same
         self.step, self.far, self.lines, self.touch, self.cover = step, far, lines, touch, cover
+        if os.path.exists(shots + "/px.txt"):                  # (a model of any size: jump and same are in pixels then)
+            px = float(open(shots + "/px.txt").read()); self.jump, self.same = jump / px, same / px
         self.keys = list(inks); self.ref = np.array([inks[k][0] for k in self.keys], float)
 
     def grid(self, v):
         im = lambda k, m="RGB": np.array(Image.open(f"{self.p}/{v}_{k}.png").convert(m))
         a = im("alb", "RGBA").astype(float); al = a[..., 3] > 127
-        cl = ((a[..., None, :3] - self.ref) ** 2).sum(-1).argmin(-1)
+        c = np.concatenate([a[..., :3], im("rare").astype(float)], -1)[..., :self.ref.shape[1]]
+        cl = ((c[..., None, :] - self.ref) ** 2).sum(-1).argmin(-1)
         li = im("light")[..., 0].astype(float); pt = im("part") > 64; pt = pt[..., 0] * 1 + pt[..., 1] * 2 + pt[..., 2] * 4
         d = np.array(Image.open(f"{self.p}/{v}_depth.png")).astype(float); d = d[..., 0] if d.ndim == 3 else d
         d = d / (65535 if d.max() > 300 else 255) * self.far
