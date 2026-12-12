@@ -853,7 +853,8 @@ def _sky(state, ev, show):
 
 
 def _legend(state, ev, lines):
-    """{"world": "kalos_story", "legend": {"id", "name", "level", "victory_flag", "form"?, "rematch"?}}: a legendary met on a walked Lumiose map
+    """{"world": "kalos_story", "legend": {"id", "name", "level", "victory_flag", "form"?, "rematch"?, "hp_mult"?, "title"? (the
+    wide boss bar, its words), "moves"?, "mint"? (its nature), "no_shiny"?, "worn"? (lines as it's worn out)}}: a legendary met on a walked Lumiose map
     (Legends: Z-A's Xerneas, Yveltal, Zygarde; batch 14d) - a wild boss battle you can catch it in, as a route's BOSS button
     gives (a beaten, uncaught one is back the next day: legend_back), then back to the map. Towns have no BOSS button."""
     from src.pokemon.data import Pokemon
@@ -866,6 +867,12 @@ def _legend(state, ev, lines):
     mon.level = int(b["level"])
     if b.get("hp_mult"):   # (a boss with more HP: Kitakami's Bloodmoon Beast, five times - F6 12-12; taken off on a catch, battle.py)
         mon.__dict__["_hp_mult"] = int(b["hp_mult"])
+    if b.get("moves"):
+        mon.moves = list(b["moves"])
+    if b.get("mint"):
+        mon.mint = b["mint"]
+    if b.get("no_shiny"):
+        mon.is_shiny = False
     mon.current_hp = mon.get_max_hp()
 
     def go():
@@ -873,6 +880,12 @@ def _legend(state, ev, lines):
                                  is_boss_battle=True)
         battle.victory_flag = b["victory_flag"]
         battle.back_to_town = True
+        battle.worn_lines = list(b.get("worn") or ())
+        if b.get("title"):   # (Paldea's bosses: F8 12-12)
+            from src.world import paldea_bosses
+            paldea_bosses.set_bar(battle, b["title"])
+            if mon.id == 1025:
+                battle.__dict__.setdefault("_form_msgs", []).extend(paldea_bosses.pecharunt_lines(game))
         if b.get("rematch"):   # (not a legendary, but back the next day if beaten and not caught, as one is: Kitakami's
             import datetime    #  Bloodmoon Ursaluna, 12-09 - a catch takes the flag away again, battle.py)
             game.story_manager.story_flags[f"legend_rematch_{b['victory_flag']}"] = datetime.date.today().toordinal()

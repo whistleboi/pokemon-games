@@ -15,6 +15,7 @@ EVENT_HANDLES = ("flag",)
 
 OGERPON = 1017
 VICTORY = "pd_kt_ogerpon"
+HP_MULT = 1.7   # (170% of its HP in each mask, as in Scarlet; its own again once caught - battle.py; F8 12-12)
 MASK_FLAGS = ("pd_kt_og_hearthflame", "pd_kt_og_wellspring", "pd_kt_og_cornerstone")
 # The four phases, in the game's order; embody: Embody Aspect's stat (Bulbapedia, Ogerpon: Teal Speed, Wellspring Sp. Def,
 # Hearthflame Attack, Cornerstone Defense)
@@ -37,6 +38,10 @@ def make(game, level):
     raw["name"] = raw["display_name"] = "Ogerpon"
     mon = Pokemon(raw, game.assets, size_mult=2.0)
     mon.level = int(level)
+    mon.is_shiny = False
+    mon.moves = (["IVY-CUDGEL", "LOW-KICK", "SLAM", "GRASSY-TERRAIN"] if mon.level >= 50   # (Scarlet's battle table, F8 12-12)
+                 else ["IVY-CUDGEL", "SLAM", "GROWTH", "VINE-WHIP"])
+    mon.__dict__["_hp_mult"] = HP_MULT
     mon.current_hp = mon.get_max_hp()
     return mon
 
@@ -114,6 +119,8 @@ def build(game, level, area=None):
     battle = WildBattleState(game, mon, area or game.story_manager.current_area_key, is_boss_battle=True)
     battle.victory_flag = VICTORY
     battle.back_to_town = True
+    from src.world import paldea_bosses
+    paldea_bosses.set_bar(battle, "Ogerpon")   # (the wide HP bar along the top)
     battle.phases = [dict(p) for p in PHASES]
     battle.phases_done = phases_done
     # (the battle has met its Pokemon already as it was made: the first mask now, its lines as the battle opens)

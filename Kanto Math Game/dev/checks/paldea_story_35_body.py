@@ -63,12 +63,8 @@ _hp = [p.current_hp for p in story.player_team if p]
 if type(cur).__name__ in BATTLES:
     win(cur)
 check(flags.get("pd_ud_kieran"), "Kieran beaten")
-settle(500)
-check(flags.get("pd_ud_berserk") and "Stellar Form" in heard(), f"Briar: Terastallize it! - it goes berserk {said[-2:]}")
-_t = tuple(STEP["pd_ud_stellar"]["at"])
-st = town(UC, beside(town(UC, _t), _t)); settle(30)
-check(talk(st, "Terapagos"), "Terapagos, berserk")
-cur = until(BATTLES, 900)
+cur = until(BATTLES, 1500)   # (F8 12-12: straight on into it)
+check("Stellar Form" in heard(), f"Briar: Terastallize it! - it goes berserk {said[-2:]}")
 b, foes = foe_of(cur)
 _pt = [int(p.id) for p in (getattr(b, "partner_team", None) or []) if p is not None]
 check(type(b).__name__ == "DoubleBattleState" and _pt == [1013] and getattr(b, "partner_name", "") == "Carmine",

@@ -215,6 +215,10 @@ class BattleRenderer:
 
     def draw_foe_box(self, screen, opponent_pokemon, opp_hp, opp_max_hp, dx=0):
         """The foe's box (top left); dx slides it (the trainer intro)."""
+        if getattr(self, "boss", None) is not None:   # (a Paldea boss: one wide named bar along the top; F8 12-12)
+            from src.world import paldea_bosses
+            paldea_bosses.draw_bar(self, screen, opponent_pokemon, opp_hp, opp_max_hp, dx)
+            return
         bw, bh = self.FOE_BOX
         box = pygame.Rect(self.MARGIN + int(dx), self.MARGIN, bw, bh)
         self._box(screen, box, "right")

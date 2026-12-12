@@ -776,6 +776,9 @@ class MoveMechanics:
                 eff *= m if m else 1.0
         if t == "FIRE" and self.vol(defender).get("tar_shot"):
             eff *= 2
+        if eff >= 1 and attacker is not defender and self.def_ab(attacker, defender) == "TERASHELL" \
+                and self._hp(defender) >= self._max_hp(defender):   # (Terapagos, unhurt: every hit not very effective; F8 12-12)
+            eff = 0.5
         return eff
 
     def mv_hit_mult(self, attacker, defender, name, d, eff):
@@ -1935,6 +1938,8 @@ class MoveMechanics:
         """What the battle remembers once a move is done."""
         m, v = self._mv(), self.vol(attacker)
         m["moved"].add(id(attacker))
+        if damage and getattr(attacker, "_stellar", False) and d.get("type"):   # (Stellar: that type's one boost, used this turn)
+            attacker.__dict__.setdefault("_stellar_used", {}).setdefault(d["type"], self.turn_count)
         failed = not damage and any(f in str(ln) for ln in lines for f in (
             "But it failed", "missed", "avoided the attack", "doesn't affect", "protected itself", "protected",
             "can't use", "lost its focus", "didn't work", "has nothing", "no Berry", "has to use"))
