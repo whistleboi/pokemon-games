@@ -584,7 +584,7 @@ Fixed:
 - The Academy's School Store has a clerk with Bulbapedia's shelf. Nemona's house has a housekeeper (A14).
 Still to verify:
 - Paldea's Black Fog has no haunt now. The walked Dalizapa, or another spot, is Jordan's pick.
-- Blueberry Academy and the Terarium (dlc_area_data) are still menu areas. The Terarium menu holds Snacksworth's legends, and the Central Plaza's travel option leads there. They move with F9/F11. Old saves there still load as menus.
+- Blueberry Academy and the Terarium (dlc_area_data) are still menu areas. The Terarium menu holds Snacksworth's legends, and the Central Plaza's travel option leads there. They move with F9/F11. Old saves there still load as menus. (Done in F11b, 12-12.)
 - The Treasure Eatery's dishes and Nemona's housekeeper are ours, and so is the painting line. Scarlet's house has no one inside to talk to.
 - The Paldea League and its roof have no area level (default 7). Their battles set their own levels.
 - The menu-era Loyalty Plaza is gone (it moves to Apple Hills). Part 38's "no menu Pecharunt" check now passes trivially.
@@ -635,7 +635,7 @@ Signed off:
 - Briar's "man in a coat at the front gate" is canon (IGN). He is Snacksworth, planned as F11b.
 Still to verify:
 - Cosmetic forms keep one look, because our game draws only one for each: Minior's colours, Alcremie, Deerling / Sawsbuck seasons (seasons.py turns the looks), Squawkabilly, female Meowstic, Florges's flowers. (F6 12-12: East Sea Shellos / Gastrodon, female Indeedee / Oinkologne, Three-Segment Dudunsparce, Low Key Toxtricity, Family of Three Maushold and Tatsugiri's looks now have their own forms: see F6 below.)
-- Leftovers for F9/F11: the plaza's and Blueberry Academy's travel menus to the menu Terarium ("Return to Mesagoza"), Drayton's trial area list, the menu-only AREA_ZERO_UNDERDEPTHS, and the Pecharunt / Paradox battles running through "kalos_story" code (the name only).
+- Leftovers for F9/F11: the plaza's and Blueberry Academy's travel menus to the menu Terarium ("Return to Mesagoza"), Drayton's trial area list, the menu-only AREA_ZERO_UNDERDEPTHS, and the Pecharunt / Paradox battles running through "kalos_story" code (the name only). (Done in F11b, 12-12.)
 
 ## Final pass, batch 4: engine (paldea-2, 12-10; triage A19-A22)
 Done:
@@ -767,7 +767,7 @@ Still to verify:
   - Nemona, Arven, Penny = MAIN_A, B, C from the trainer table (sure); the Loyal Three and Ogerpon by event names.
   - The Crystal Pool is a spot in Infernal Pass, not its own map: its track is exported (crystal_pool) but not played yet. The same for the Festival of Masks (mask_festival), which needs the festival (F12).
   - Cortondo still plays Area Two's field track: no town zone inside a map.
-  - Snacksworth's legends' themes (DO_TYPE_01-15) wait for his battles (F11b).
+  - Snacksworth's legends' themes (DO_TYPE_01-15) wait for his battles (F11b). (Done in F11b, 12-12.)
 - Battle backgrounds (dev/builders/paldea_battle_bg.py): a shot of each walked place, as Hisui's (Scarlet battles where you stand), with the Leaders' own courts, the water, and the rooms battles happen in. They are day pictures only, as Hisui's. One picture a map: a big area's corners all show its one view.
 - Found by the new suites: Scarlet's Pokemon Center by Mesagoza's south gate (South Province Area One) wasn't on our map; added, nurse and shop.
 - To verify in the game: the round platforms on the new pictures.
@@ -794,7 +794,7 @@ Still to verify:
   - Clavell gives the other two starters after the League title and the eight Gym inspections.
   - Gimmighoul: 16 chests on the old watchtowers, 65 coins each (Scarlet: 50, and the loose Roaming Form's). Gholdengo takes 999 coins and spends them, as in Scarlet; it used to ask for money. The chest draws as a small Gimmighoul.
 - Parked: sandwiches (with Herba Mystica).
-- Moved to F11b, where Snacksworth's battles replace the old menu: the menu-only Terarium and Blueberry travel menus, Drayton's trial area list, AREA_ZERO_UNDERDEPTHS.
+- Moved to F11b, where Snacksworth's battles replace the old menu: the menu-only Terarium and Blueberry travel menus, Drayton's trial area list, AREA_ZERO_UNDERDEPTHS. (Done in F11b, 12-12.)
 - To verify in the game: a raid's length for a child's pace, and that the shield isn't a wall without Terastallizing.
 - The Hall of Fame: your team goes in as Geeta puts your name on the League's register (Scarlet shows no Hall of Fame screen; ours is every region's). No call from Mum there, since The Way Home is still ahead. Old saves with the title get the team they have in Paldea now.
 - Perrin walks on her fan sheet (sources/paldea/carmine-perrin.png; the maker's name isn't on it - to credit if found). Director Cyrano still wears Black 2's Clerk: no fan sheet found, so he's on the Gemini stand-in list.
@@ -838,3 +838,16 @@ Still to verify:
 - Prize money in Paldea: the game file's own rate for each trainer x highest level x 4 (assets/data/paldea_prizes.json). Titans, Starmobiles and other lone Pokemon pay nothing. Names not in the file use their kind's usual rate. The other regions keep the shared rates.
 - The League Club's coaches battle again once a day after the first win. Once a day is ours: no limit was found for Scarlet's.
 - The Paldea Champion Ribbon goes to each Pokemon with you when Geeta signs the register and on any Academy Ace Tournament win. The Sporty Cap is a key item in the Bag (not worn: outfits are F12). Wins from before this give the cap when the save loads, not the ribbon.
+
+## F11b (12-12): Snacksworth and the legends his treats call
+- He stands inside Blueberry's front doors once the Indigo Disk's story is told (the file's spot, s2_sub_012). A treat for every ten Blueberry Quests since the Indigo Disk, as Scarlet's solo quests give. Each legend waits at the file's own spot, with its level, Tera Type, moves and battle music; never Shiny (src/world/paldea_snacks.py). Ours, not Scarlet's:
+  - Your version's 13 treats come first, then the other version's and the three that only group quests give (Rayquaza, Kyurem, Necrozma). Scarlet needs a second player for those.
+  - Quests done before you met him count, and every treat you're owed is handed over at once.
+  - A legend you beat without catching it is back the next day, as our other legends are.
+  - He can tell you again where each uncaught one turns up.
+  - Zapdos stands three tiles east of the file's spot, on open ground; Rayquaza two tiles west, off the cliff's lip.
+  - His picture is a stand-in (Hoenn's gentleman: hat and coat).
+- A legend caught in the old menu's battles counts as caught: no second treat.
+- The menu-era Terarium and Blueberry Academy are gone. A save standing in either wakes in the Central Plaza. The way home is the Exchange Desk in the Entrance Hall.
+- The Journal doesn't list the 25 legends yet (Journal lane's).
+- To verify in the game: all 25 reached on foot or ride from a real save.

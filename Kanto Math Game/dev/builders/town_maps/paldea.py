@@ -3113,7 +3113,7 @@ for _sk, _mk, _shrine, _leg, _pid, _col, (_sx, _sn) in RUIN:
     _rm["people"].append([
         {"text": _leg, "action": "EVENT", "color": "RED", "_look": "mon:%d" % _pid,
          "condition": [{"any": ["not:" + _vf, "legend_back:" + _vf]}],
-         "event": {"world": "kalos_story",
+         "event": {"world": "walked_legend",
                    "lines": ["(The sealed door creaks open... %s comes out, its eyes burning!)" % _leg],
                    "legend": {"id": _pid, "name": _leg, "level": 60, "victory_flag": _vf}}},
         _say("Shrine", "(The %s is quiet. Its door stands open.)" % _shrine, _look="unseen", no_tag=True,
@@ -3128,7 +3128,7 @@ for _sk, _mk, _shrine, _leg, _pid, _col, (_sx, _sn) in RUIN:
 def _zero_legend(name, pid, flag, level, cond, line):
     return {"text": name, "action": "EVENT", "color": "RED", "_look": "mon:%d" % pid,
             "condition": list(cond) + [{"any": ["not:" + flag, "legend_back:" + flag]}],
-            "event": {"world": "kalos_story", "lines": [line],
+            "event": {"world": "walked_legend", "lines": [line],
                       "legend": {"id": pid, "name": name, "level": level, "victory_flag": flag}}}
 
 
@@ -3714,7 +3714,7 @@ for _ph, _mask in enumerate(("hearthflame", "wellspring", "cornerstone")):
 for _lv, _c in ((20, _OLD), (70, _NEW)):
     _OG.append({"text": "Ogerpon", "action": "EVENT", "color": "RED", "_look": "mon:1017",
                 "condition": ["pd_kt_og_cornerstone", {"any": ["not:pd_kt_ogerpon", "legend_back:pd_kt_ogerpon"]}, _c],
-                "event": {"world": "kalos_story", "lines": ["(Ogerpon puts on the Teal Mask. Its last mask - it's tired, but it won't give up!)"],
+                "event": {"world": "walked_legend", "lines": ["(Ogerpon puts on the Teal Mask. Its last mask - it's tired, but it won't give up!)"],
                           "legend": {"id": 1017, "name": "Ogerpon", "level": _lv, "victory_flag": "pd_kt_ogerpon"}}})
 _add(DD, *next((x, y) for y, r in enumerate(DD["art"]) for x, c in enumerate(r) if c in OPEN), _OG)
 K_HOUSE_OPTS.append({"text": "Kieran's house", "action": "EVENT", "no_tag": True, "_look": "none",
@@ -3747,7 +3747,7 @@ def _people_with(m, key):
 def _legend(name, pid, lv, vf, lines, cond=None, look=None, rematch=False, hp_mult=None, title=None, moves=None):
     return {"text": name, "action": "EVENT", "color": "RED", "_look": look or "mon:%d" % pid,
             "condition": (cond or [_POST]) + [{"any": ["not:" + vf, "legend_back:" + vf]}],
-            "event": {"world": "kalos_story", "lines": lines, "legend": dict({"id": pid, "name": name, "level": lv, "victory_flag": vf},
+            "event": {"world": "walked_legend", "lines": lines, "legend": dict({"id": pid, "name": name, "level": lv, "victory_flag": vf},
                                                                             **({"rematch": True} if rematch else {}),
                                                                             **({"hp_mult": hp_mult, "title": title or name} if hp_mult else {}),
                                                                             **({"moves": moves} if moves else {}))}}
@@ -5179,7 +5179,7 @@ _add(AH, *M_NEMONA, [
     _say("Nemona", "Nemona: My head... What happened? ...Go get it!", _look=NEMONA, condition=["pd_mochi_nemona", "not:pd_mochi_done"])])
 _add(AH, *M_PECHA, {"text": "Pecharunt", "action": "EVENT", "color": "RED", "_look": "mon:1025",
                     "condition": ["pd_mochi_nemona", {"any": ["not:pd_mochi_pecharunt", "legend_back:pd_mochi_pecharunt"]}],
-                    "event": {"world": "kalos_story",
+                    "event": {"world": "walked_legend",
                               "lines": ["(Pecharunt's out of tricks. Its shell shudders - and it flies at you!)"],
                               "legend": {"id": 1025, "name": "Pecharunt", "level": 88, "victory_flag": "pd_mochi_pecharunt",
                                          "rematch": True, "title": "Pecharunt", "hp_mult": 2, "mint": "TIMID", "no_shiny": True,
@@ -5283,7 +5283,7 @@ for _g, _pts in _SPOTS["towers"].items():
         _m, _fl = _BY_ANY[_g], "pd_chest_%d" % (len(CHESTS) + 1)
         _x, _y = _spot(_m, _x, _y)
         _add(_m, _x, _y, {"text": "Old Chest", "action": "EVENT", "_look": "mon:999", "no_tag": True, "condition": ["not:" + _fl],
-                          "event": {"world": "kalos_story", "lines": ["(An old chest full of coins... Something's inside it!)"],
+                          "event": {"world": "walked_legend", "lines": ["(An old chest full of coins... Something's inside it!)"],
                                     "legend": {"id": 999, "name": "Gimmighoul", "level": 5 + 5 * (len(CHESTS) % 9),
                                                "victory_flag": _fl}}})
         CHESTS.append((_g, _x, _y))
@@ -5305,6 +5305,23 @@ for _g in ("MESAGOZA_WEST", "MESAGOZA_EAST", "MOSSUI_TOWN", "TERARIUM_PLAZA"):  
     _x, _y = next((x, y) for g, x, y in TM_MACHINES if g == _g)                  #  beside these Centers; Scarlet marks its map)
     _add(_BY_ANY[_g], _x + 2, _y + 2, {"text": "Outbreak News", "action": "EVENT", "_look": "sheet:kx_clerk.png",
                                        "event": {"swarm_news": "PALDEA", "lines": []}})
+
+
+# ---- F11b (paldea-2 12-12): Snacksworth inside Blueberry's front doors once the Indigo Disk's story is told (the file stands
+# him there: s2_sub_012, tr1820_sweets), and the legends his treats call, each at its own spot in Scarlet's file (src/world/
+# paldea_snacks.py has the table). In place of the menu-era Terarium's "Snacksworth" buttons.
+from src.world import paldea_snacks as _snk   # noqa: E402
+_add(BB_HALL, *_spot(BB_HALL, 62, 37), {"text": "Snacksworth", "action": "EVENT", "_look": "sheet:g5_hoenn_gentleman.png",   # (a man in
+                                        "condition": ["pd_ud_done"], "event": {"world": "paldea_snacks", "lines": []}})   # a coat: stand-in)
+SNACK_AT = {}
+for _key, _pid, _nm, _lv, _who, _g, (_x, _y), _where, _tera, _moves in _snk.LEGENDS:
+    _m = RF if _g == "LEAGUE_ROOF" else _BY_ANY[_g]
+    SNACK_AT[_key] = _at = _spot(_m, _x, _y)
+    assert abs(_at[0] - _x) + abs(_at[1] - _y) <= 6, (_key, _at)
+    _o = _legend(_nm, _pid, _lv, _snk.flag(_key), ["(%s came for the treat! It turns to face you...)" % _nm],
+                 cond=["pd_ud_done", "world:paldea_snacks:" + _key], moves=_moves)
+    _o["event"]["legend"].update({"tera": _tera, "no_shiny": True})
+    _add(_m, *_at, _o)
 
 
 _KITAKAMI = set(K1_KEYS.values())

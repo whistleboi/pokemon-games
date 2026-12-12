@@ -12,7 +12,7 @@ def check(c, m):
 
 
 import json, random
-from src.world import paldea_bosses as B, story_events as SE, kalos_story as KS, ogerpon_fight as OF
+from src.world import paldea_bosses as B, story_events as SE, walked_legend as WL, ogerpon_fight as OF
 from src.states.overworld import common as C, titan_view as TV
 from src.states.battle import TrainerBattleState, TrainerIntroState
 random.seed(8)
@@ -231,7 +231,7 @@ class _Map:
         callback()
 
 
-KS._legend(_Map(), {"legend": pe}, []); b = getattr(g.current_state, "next_state", None) or g.current_state
+WL.event(_Map(), {"legend": pe}, [], None); b = getattr(g.current_state, "next_state", None) or g.current_state
 check(b.boss_title == "Pecharunt" and b.opponent_pokemon.__dict__["_hp_mult"] == 2 and b.opponent_pokemon.mint == "TIMID" and not b.opponent_pokemon.is_shiny and b.worn_lines, "Pecharunt at twice its HP, under its bar, never Shiny")
 print("11) Nemona by your Badges")
 from src.world import paldea_story as PS
