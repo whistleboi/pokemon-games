@@ -88,6 +88,7 @@ check(mean(g.screen, view) == d, "flat: flag cleared, the map as by day again")
 # --- live 3D ---
 g.live3d = True
 st = town("MOSSUI_TOWN")
+st._guide_spot = lambda *a, **k: None   # (the Journal marker bobs: not in a picture held against another; Paldea has one since 12-12)
 if not st._live():
     print("   (no live 3D here - moderngl / OpenGL 3.3 missing: the 3D checks skipped)")
 else:

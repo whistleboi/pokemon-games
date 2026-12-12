@@ -75,7 +75,7 @@ class JournalState(GameState):
         story = self.game.story_manager
         tracked = guide.tracked_mission(self.game)
         rows = []
-        pick = 0
+        pick, best = 0, 0
         if self.tab == "STORY":
             for n, arc in enumerate(quest_book.arcs(self.game), 1):
                 if arc["state"] == "later":
@@ -84,12 +84,13 @@ class JournalState(GameState):
                 rows.append({"kind": "arc", "n": n, "arc": arc, "title": arc["title"], "done": arc["state"] == "done",
                              "mission": (now or {}).get("mission")})
                 if arc["state"] == "now":   # the arc being played: its chapters under it
-                    pick = len(rows) - 1
+                    if best < 2:   # (the chapter being played is picked; the main story's before a side story's - 12-12)
+                        pick, best = len(rows) - 1, 1
                     for k, c in enumerate(arc["chapters"], 1):
                         rows.append({"kind": "chapter", "n": k, "arc_n": n, "mission": c["mission"], "chapter": c,
                                      "title": c["title"] if c["state"] != "later" else "???", "done": c["state"] == "done"})
-                        if c["state"] == "now":
-                            pick = len(rows) - 1
+                        if c["state"] == "now" and (3 if not arc.get("side") else 2) >= best:
+                            pick, best = len(rows) - 1, 3 if not arc.get("side") else 2
         elif self.tab == "SIDE":
             side = [m for m in self.entries if str(m.get("type", "")).upper() != "MAIN"]
             side.sort(key=lambda m: 0 if m["status"] == "ACTIVE" else 1)
