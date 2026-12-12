@@ -103,7 +103,7 @@ class Ways:
         got = near(e) if e else []
         got = got or [q for o in own for q in near(o)]
         got = got or [(x, y) for y in range(p[1] - 12, p[1] + 13) for x in range(p[0] - 12, p[0] + 13) if self.ok(to, x, y)]
-        return min(got, key=lambda q: gap(q, p), default=None)
+        return min(got, key=lambda q: (self.size[self.piece[(to,) + q]] < 8, gap(q, p)), default=None)   # (dungeon's nook())
 
     def _follow(self, me, t):
         k = me[0]

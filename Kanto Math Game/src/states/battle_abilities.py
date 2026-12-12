@@ -29,6 +29,7 @@ on the Summary and do nothing here yet (IMPLEMENTED lists the ones that work). W
 import random
 
 from src.pokemon import abilities as ablib
+from src.pokemon import forms
 
 MOLD_BREAKERS = {"MOLDBREAKER", "TERAVOLT", "TURBOBLAZE"}
 WEATHER_SETTERS = {"DRIZZLE": "RAIN", "DROUGHT": "SUN", "SANDSTREAM": "SAND", "SNOWWARNING": "SNOW"}
@@ -78,7 +79,7 @@ IMPLEMENTED = (set(SURGE) | set(WEATHER_SETTERS) | set(PINCH) | set(ATE) | set(T
     "TINTEDLENS", "SNIPER", "SCRAPPY", "NORMALIZE", "BATTLEARMOR", "SHELLARMOR", "SUPERLUCK", "MERCILESS",
     "COMPOUNDEYES", "NOGUARD", "VICTORYSTAR", "SNOWCLOAK", "TANGLEDFEET", "SWIFTSWIM", "CHLOROPHYLL",
     "SLUSHRUSH", "QUICKFEET", "PRANKSTER", "GALEWINGS", "TRIAGE", "LEAFGUARD", "INNERFOCUS", "STEADFAST",
-    "SIMPLE", "CONTRARY", "DEFIANT", "COMPETITIVE", "UNAWARE", "EFFECTSPORE", "CUTECHARM", "ROUGHSKIN",
+    "SHARPNESS", "AURAGUARD", "SIMPLE", "CONTRARY", "DEFIANT", "COMPETITIVE", "UNAWARE", "EFFECTSPORE", "CUTECHARM", "ROUGHSKIN",
     "IRONBARBS", "GOOEY", "TANGLINGHAIR", "WEAKARMOR", "STAMINA", "JUSTIFIED", "RATTLED", "WATERCOMPACTION",
     "STEAMENGINE", "ANGERPOINT", "BERSERK", "POISONTOUCH", "MOXIE", "CHILLINGNEIGH", "GRIMNEIGH",
     "BEASTBOOST", "AFTERMATH", "STENCH", "SERENEGRACE", "SHIELDDUST", "ROCKHEAD", "SKILLLINK", "SPEEDBOOST",
@@ -169,7 +170,7 @@ class AbilityEffects:
             lines += [f"{label}'s Dauntless Shield!"] + self.change_stages(mon, [["DEFENSE", 1]])
         elif a == "TRACE" and foe:
             copy = self.ab(foe)
-            if copy and copy not in ("TRACE", "MULTITYPE", "STANCECHANGE", "DISGUISE", "ZENMODE", "IMPOSTER"):
+            if copy and copy not in ("TRACE", "MULTITYPE", "STANCECHANGE", "DISGUISE", "ZENMODE", "IMPOSTER", "BATTLEBOND"):
                 self.vol(mon)["ability"] = copy
                 lines.append(f"{label} traced {self._label(foe)}'s {ablib.name(self.game, copy)}!")
                 lines += self.ability_on_entry(mon)
@@ -311,6 +312,8 @@ class AbilityEffects:
             mult *= 1.2
         if a == "STRONGJAW" and "bite" in flags:
             mult *= 1.5
+        if a == "SHARPNESS" and "slicing" in flags:
+            mult *= 1.5
         if a == "TOUGHCLAWS" and "contact" in flags:
             mult *= 1.3
         if a == "MEGALAUNCHER" and "pulse" in flags:
@@ -380,6 +383,8 @@ class AbilityEffects:
             mult *= 0.5
         if fa == "FLUFFY":
             mult *= (0.5 if "contact" in flags else 1) * (2 if t == "FIRE" else 1)
+        if fa == "AURAGUARD" and "contact" in flags:   # (Mega Lucario Z's, Legends: Z-A Mega Dimension)
+            mult *= 0.5
         if fa == "ICESCALES" and special:
             mult *= 0.5
         if fa == "PUNKROCK" and "sound" in flags:
@@ -550,6 +555,11 @@ class AbilityEffects:
             elif a in ("BEASTBOOST", "EELEVATE"):
                 best = max(("ATTACK", "DEFENSE", "SPATK", "SPDEF", "SPEED"), key=attacker.stat_value)
                 lines += [f"{al}'s {self.ab_name(attacker)}!"] + self.change_stages(attacker, [[best, 1]])
+            elif a == "BATTLEBOND" and self.side_of(attacker) != self.side_of(defender) \
+                    and ablib.ability(self.game, attacker) == "BATTLEBOND":   # (its own, not a copy: Ash-Greninja until the battle ends)
+                bond = forms.battle_bond(self.game.assets, attacker)
+                self._bond_new = attacker if bond else None   # (seen once the attack has landed: battle.py _show_move_text)
+                lines += bond
         return lines
 
     # ------------------------------------------------------------------ before moving

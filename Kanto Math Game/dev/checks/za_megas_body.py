@@ -18,7 +18,7 @@ def check(c, m):
 ZA = [36, 71, 121, 149, 154, 160, 227, 478, 500, 530, 545, 560, 604, 609, 652, 655, 658, 668, 670, 687, 689, 691, 701,
       718, 780, 870]
 NO_ABILITY = {718}   # (Mega Zygarde's ability: given nowhere yet)
-ART = {36, 71, 121, 149, 154, 160, 227, 478}   # (Pokemon Orre 2.1.1's pictures; the rest show their species till art is found)
+ART = set(ZA)   # (Pokemon Orre 2.1.1's 8 pictures, and since 12-12 the Generation 9 Pack's 18)
 mf = json.load(open("assets/data/mega_forms.json", encoding="utf-8"))
 keys = set(g.loader.area_data["GAME_CONFIG"]["KEY_ITEMS"])
 abtab = abilities.table(g)
@@ -168,5 +168,60 @@ give(b, b.player_pokemon, "AURABREAK")
 broke = b.ability_power_mult(b.player_pokemon, b.opponent_pokemon, "FAIRY-WIND", d)
 check(abs(aura / base_m - 5448 / 4096) < 1e-6 and abs(broke / base_m - 0.75) < 1e-6,
       f"Fairy Aura: every Fairy move x1.33 (Aura Break: x0.75) ({aura / base_m:.3f}, {broke / base_m:.3f})")
+
+print("5) Mega Dimension's Z forms (12-12): a second Mega for Lucario, Garchomp and Absol, as X and Y are")
+Z = {359: ("ABSOLITE_Z", "SHARPNESS", 565), 445: ("GARCHOMPITE_Z", "LEVITATE", 700), 448: ("LUCARIONITE_Z", "AURAGUARD", 625)}
+from src.pokemon import cases
+for pid, (stone, ab, total) in Z.items():
+    e = next((f for f in mf[str(pid)] if f["form"] == "mega_z"), {})
+    first = mf[str(pid)][0]
+    check(e.get("item") == stone and e.get("ability") == ab and sum(e["stats"].values()) == total and first["form"] == "mega",
+          f"{e.get('name')}: {'/'.join(e.get('types') or [])}, {total} total, {ab}")
+    check(stone in keys and cases.case_of(stone) == "MEGA_STONE_CASE" and itemlib.describe(stone).startswith("A Mega Stone."),
+          f"the {stone}: a key item in the Mega Stone Case")
+    n = f"{pid}_mega_z.png"
+    check(all(os.path.isfile(os.path.join(base, *p, n)) for p in ((), ("shiny",), ("back",), ("back", "shiny"))), f"{n}: front, back, shiny")
+    mon = mk(pid)
+    both = {"MEGA_RING": 1, first["item"]: 1, stone: 1}
+    check(forms.player_form(g.assets, mon, {"MEGA_RING": 1, stone: 1}, False) is e or
+          (forms.player_form(g.assets, mon, {"MEGA_RING": 1, stone: 1}, False) or {}).get("form") == "mega_z", "its stone alone: the Z form")
+    check([f["form"] for f in forms.player_forms(g.assets, mon, both, False)] == ["mega", "mega_z"], "both stones: a button each")
+    forms.apply_form(g.assets, mon, e)
+    check(mon.form == "mega_z" and mon.types == e["types"] and abilities.ability(g, mon) == ab and mon.image is not None, f"it becomes {mon.display_name}")
+    forms.revert_form(mon)
+    check(mon.form == "normal" and mon.id == pid, "and changes back")
+inv0 = dict(g.story_manager.inventory)
+g.story_manager.inventory.update({"MEGA_RING": 1, "LUCARIONITE": 1, "LUCARIONITE_Z": 1})
+b = battle("KANTO_ROUTE_1", 448, 19)
+b.phase = "MENU"
+b.setup_action_menu()
+labels = [getattr(x, "text", getattr(x, "label", "")) for x in b.action_menu.special_buttons]
+check(labels[:2] == ["MEGA", "MEGA Z"], f"the battle menu: {labels}")
+b.action_menu.special_buttons[1].callback()
+check((b.form_armed or {}).get("form") == "mega_z", "MEGA Z arms Lucario Z")
+from src.states.overworld.dungeon import DungeonState
+story.player_team, story.current_area_key = [mk(448)], "KANTO_ROUTE_1"
+p = DungeonState(g)
+g.change_state(p)
+p.update()
+p._map_mega()
+pick = g.current_state
+check([c[0] for c in getattr(pick, "choices", [])] == ["MEGA LUCARIO", "MEGA LUCARIO Z"], "the map's MEGA button asks which")
+pick.rows[1].callback()
+check(g.current_state is p and story.player_team[0].form == "mega_z", "and it walks with you as Mega Lucario Z")
+g.story_manager.inventory.clear()
+g.story_manager.inventory.update(inv0)
+themes = g.loader.area_data["HYPERSPACE_THEMES"]
+put = [s for t in themes.values() for s in t["hyperspace"].get("stones", [])]
+check(sorted(put) == sorted(v[0] for v in Z.values()), f"their stones are Hyperspace Lumiose's rift cores' ({put})")
+plain = avg(lambda b: None)
+guard = avg(lambda b: give(b, b.opponent_pokemon, "AURAGUARD"))
+check(0.4 * plain < guard < 0.6 * plain, f"Aura Guard halves contact moves ({plain:.1f} -> {guard:.1f})")
+far = avg(lambda b: None, "EMBER")
+guard = avg(lambda b: give(b, b.opponent_pokemon, "AURAGUARD"), "EMBER")
+check(guard == far, "and no others")
+plain = avg(lambda b: None, "SLASH")
+sharp = avg(lambda b: give(b, b.player_pokemon, "SHARPNESS"), "SLASH")
+check(1.35 * plain < sharp < 1.65 * plain, f"Sharpness: slicing moves x1.5 ({plain:.1f} -> {sharp:.1f})")
 
 print(f"##### {fails} failures")

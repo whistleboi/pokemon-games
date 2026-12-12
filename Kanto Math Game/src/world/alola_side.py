@@ -326,3 +326,22 @@ def _zygarde_split(state, ev, lines, show):
 
 
 B19["zygarde_split"] = _zygarde_split
+
+
+# Hau'oli's traveller, for a Greninja he gave before 12-12 (its set Ability wasn't in the game's data, so it came with
+# Torrent or Protean). bond {"flag"}: the first Greninja in your party without it gets Battle Bond, once.
+def _bond(state, ev, lines, show):
+    from src.pokemon import abilities as ablib
+    story = state.game.story_manager
+    mon = next((p for p in story.player_team if p is not None and not getattr(p, "is_egg", False)
+                and int(getattr(p, "id", 0) or 0) == 658 and ablib.ability(state.game, p) != "BATTLEBOND"), None)
+    if mon is None:
+        return show(["Traveller: Look after Greninja for me! Bring it by some time - I never showed you what your bond can do."])
+    mon.ability_slot = ablib.SPECIAL_SLOT
+    story.story_flags[ev["bond"]["flag"]] = True
+    return show(["Traveller: There's my old partner! Look how it watches you... Its bond with you has woken up.",
+                 f"{mon.display_name}'s Ability became Battle Bond!",
+                 "Traveller: Knock out a foe with it, and you'll see!"])
+
+
+B19["bond"] = _bond

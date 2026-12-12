@@ -36,6 +36,10 @@ _scene_events |= set(_re.findall(r'"then": "event:([a-z0-9_]+)"', _json.dumps(_m
 # (events parked until the batch that walks their place, by Jordan: Black and White's Cheren at Victory Road waits for
 #  Unova's batch 12, the "two years ago" chapter; Unova 11-24, questions/UNOVA.md 14)
 PARKED = {"cheren_victory_road": "Unova batch 12"}
+# (menu-era events no walked map reaches any more, for Sinnoh to retire, as Galar did with three 12-09; found 12-12, when the
+#  "leads to it" check below was mended. Each is played another way on the walked map, so nothing is lost to the player)
+MENU_LEFTOVERS = {"looker_veilstone": "two lines of his", "galactic_windworks_grunt": "Floaroma Meadow's second grunt gives the Works Key",
+                  "celestic_ruins": "the ruins are a room", "old_charm_delivery": "the Elder's scene, same flag", "sunyshore_lighthouse": "the lighthouse is a room"}
 missing = [k for k in story_events.EVENTS if k not in where and k not in _scene_events and k not in PARKED]
 check(not missing, f"every event has a button: missing {missing}")
 
@@ -57,17 +61,25 @@ def make_state(area):
     return s
 
 
+from src.states.overworld.walk_town import option_kind as _option_kind
+
+
 def _people_everywhere(s):
     """Every person's options on a walked town's map and in its rooms, whatever their conditions."""
     m = s.town_map
     for part in [m] + list((m.get("rooms") or {}).values()):
         pp = part.get("people") or {}
-        for o in (pp.values() if isinstance(pp, dict) else pp):
-            if not isinstance(o, dict):
-                continue
-            yield o
-            for x in o.get("any") or []:
-                yield x
+        for who in (pp.values() if isinstance(pp, dict) else pp):
+            for o in (who if isinstance(who, list) else [who]):
+                if isinstance(o, str):   # (12-12: a town option by its text, or "door:<kind>", a building's options from inside it - as WalkTownState reads them)
+                    if o.startswith("door:"):
+                        yield from (x for x in prog[s.area_key].get("explore_options") or [] if _option_kind(x) == o[5:])
+                    else:
+                        yield {"text": o}
+                elif isinstance(o, dict):
+                    yield o
+                    for x in o.get("any") or []:
+                        yield x if isinstance(x, dict) else {"text": x}
 
 
 def shown(s):
@@ -102,9 +114,12 @@ for key, ev in story_events.EVENTS.items():
         _arr = prog[area].get("on_enter_event")
         _arr = _arr if isinstance(_arr, list) else [_arr] if _arr else []
         _on = (any(o.get("text") in _texts or _ok(o) in _kinds | set(s.doors.values()) for o in _opts)
-              or any(o.get("target") == key for o in _people_everywhere(s)) or any(e.get("event") == key for e in _arr),
-              )
-        check(_on, f"{key} @ {area}: someone (or a door) on the walked map leads to it")
+              or any(o.get("target") == key for o in _people_everywhere(s)) or any(e.get("event") == key for e in _arr))   # (12-12: a stray comma made this a tuple, always true)
+        if key in MENU_LEFTOVERS:
+            print(f"   gap  {key} @ {area}: menu-era event nothing on the walked map leads to ({MENU_LEFTOVERS[key]})")
+            check(not _on, f"{key} @ {area}: still a leftover (reachable again? take it off MENU_LEFTOVERS)")
+        else:
+            check(_on, f"{key} @ {area}: someone (or a door) on the walked map leads to it")
     try:
         s.story_event(key)
     except Exception as e:

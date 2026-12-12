@@ -4927,9 +4927,12 @@ _add_person(_hc, *_art_near(_hc, _hw2 // 2, _hh2 // 2), [
     {"text": "Traveller", "action": "EVENT", "_look": "sheet:kx_backpacker.png", "condition": ["al_gren_calm", "not:al_gren_done"],
      "event": {"lines": ["Traveller: You calmed it! It trusts you now - more than me, I think. Take it with you; it'll grow even stronger.",
                          "{player_name} received Greninja! Its bond with you is something special: Battle Bond."],
-               "gift_pokemon": 658, "gift_level": 36, "gift_ability": "BATTLEBOND", "flag": "al_gren_done"}},
+               "gift_pokemon": 658, "gift_level": 36, "gift_ability": "BATTLEBOND", "flag": "al_gren_done",
+               "also_flags": ["al_gren_bond"]}},
     _say("Traveller", "Traveller: The shore's that way. Be careful - it's strong!", _look="sheet:kx_backpacker.png",
          condition=["al_gren_start", "not:al_gren_calm"]),
+    {"text": "Traveller", "action": "EVENT", "_look": "sheet:kx_backpacker.png", "condition": ["al_gren_done", "not:al_gren_bond"],
+     "event": {"world": "alola_side", "bond": {"flag": "al_gren_bond"}}},   # (a Greninja from before 12-12: its Battle Bond)
     _say("Traveller", "Traveller: Look after Greninja for me!", _look="sheet:kx_backpacker.png", condition=["al_gren_done"])])
 _add_person(_hc, *_art_near(_hc, _hw2 // 2, _hh2 - 4), [
     {"text": "Greninja", "action": "EVENT", "_look": "mon:658", "condition": ["al_gren_start", "not:al_gren_calm"],

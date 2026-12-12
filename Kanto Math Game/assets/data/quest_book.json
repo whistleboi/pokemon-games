@@ -1,5 +1,5 @@
 {
-  "_about": "The Quest Book's story (src/world/quest_book.py; kanto_handoff/QUEST_BOOK_DESIGN.md): per region, arcs of chapters over the Journal's missions. A chapter: mission (its id), title, say (its page), optional steps (part of a mission: those way-points), done / when (the chapter's own conditions).",
+  "_about": "The Quest Book's story (src/world/quest_book.py; kanto_handoff/QUEST_BOOK_DESIGN.md): per region, arcs of chapters over the Journal's missions. A chapter: mission (its id), title, say (its page), optional steps (part of a mission: those way-points), done / when (the chapter's own conditions). An arc: \"own\" (played beside others, its chapters count by themselves: Paldea's three paths), \"side\" (the same, its missions SIDE pages).",
   "KANTO": [
     {"title": "A World of Pokemon", "chapters": [
       {"mission": "m0a", "title": "The First Step", "say": "The tall grass north of Pallet Town is calling. Something tells you today won't be an ordinary day..."},
@@ -960,7 +960,7 @@
       {"mission": "paldea_m7", "title": "First Day at the Academy", "say": "The Director, homeroom, the Staff Room, Arven in the cafeteria, a mystery caller, and a call from the Professor."},
       {"mission": "paldea_m8", "title": "The Treasure Hunt", "say": "The Treasure Hunt begins: Nemona's Gyms, Arven's Titans, and Team Star's five bases."}
     ]},
-    {"title": "Victory Road", "chapters": [
+    {"title": "Victory Road", "own": true, "chapters": [
       {"mission": "paldea_m10", "title": "Cortondo Gym", "say": "Cortondo's Gym Test, a giant olive to roll, and Katy's Bug-type team."},
       {"mission": "paldea_m11", "title": "Artazon Gym", "say": "Ten Sunflora hidden round Artazon, and Brassius's Grass-type team on the windmill court."},
       {"mission": "paldea_m14", "title": "Levincia Gym", "say": "Levincia's live-streamed Gym Test, three hunts for Mr. Walksabout, and Iono's Electric-type team."},
@@ -972,7 +972,7 @@
       {"mission": "paldea_m27", "title": "The Pokemon League", "say": "Rika's interview, the Elite Four in the hall, and Geeta on the roof."},
       {"mission": "paldea_m28", "title": "Nemona", "say": "Nemona, at last, in the plaza by the Pokemon Center."}
     ]},
-    {"title": "Path of Legends", "chapters": [
+    {"title": "Path of Legends", "own": true, "chapters": [
       {"mission": "paldea_m9", "title": "The Stony Cliff Titan", "say": "A Titan on the stony cliffs, a hideout, and the first Herba Mystica."},
       {"mission": "paldea_m12", "title": "The Open Sky Titan", "say": "A Titan in the open sky, two rounds below its nest, and a second Herba Mystica."},
       {"mission": "paldea_m15", "title": "The Lurking Steel Titan", "say": "A steel Titan hiding in the eastern wastes, its den, and a third Herba Mystica."},
@@ -980,7 +980,7 @@
       {"mission": "paldea_m26", "title": "The False Dragon Titan", "say": "A Titan by the lake that isn't what it seems, and the last Herba Mystica."},
       {"mission": "paldea_m29", "title": "The Lighthouse", "say": "Back to the lighthouse where it started, and Arven's partner."}
     ]},
-    {"title": "Starfall Street", "chapters": [
+    {"title": "Starfall Street", "own": true, "chapters": [
       {"mission": "paldea_m13", "title": "The Dark Crew's Base", "say": "Team Star's Dark Crew, a Star Barrage at the gate, and Giacomo on his Starmobile."},
       {"mission": "paldea_m16", "title": "The Fire Crew's Base", "say": "Team Star's Fire Crew, another Star Barrage, and Mela on her Starmobile."},
       {"mission": "paldea_m19", "title": "The Poison Crew's Base", "say": "Youssef at the gate, Team Star's Poison Crew, and Atticus on his Starmobile."},
@@ -996,6 +996,24 @@
     {"title": "The Academy Ace Tournament", "chapters": [
       {"mission": "paldea_m34", "title": "Gym Inspections", "say": "Eight Gym Leaders on their own courts, all over again, and Nemona with news on the front steps."},
       {"mission": "paldea_m35", "title": "The Academy Ace Tournament", "say": "Four of Paldea's best, back to back, for the title of Academy Ace."}
+    ]},
+    {"title": "The Teal Mask", "side": true, "chapters": [
+      {"mission": "kitakami_m1", "title": "A School Trip", "say": "A bus to the far north, a village under the mountain, and a brother and sister who don't agree about visitors."},
+      {"mission": "kitakami_m2", "title": "The Mask Festival", "say": "Masks, candy apples and an old tale about an ogre. Somebody small is watching from the steps."},
+      {"mission": "kitakami_m3", "title": "The Loyal Three", "say": "The last signpost, a cracked mask, and Kieran, who has found out what you kept from him. Three heroes wake up, and they aren't heroes."},
+      {"mission": "kitakami_m4", "title": "Ogerpon", "say": "Three thieves, three masks, and a whole village with an apology to make. Then Kieran asks for one more battle."}
+    ]},
+    {"title": "The Indigo Disk", "side": true, "chapters": [
+      {"mission": "indigo_m0", "title": "Blueberry Academy", "say": "An academy under the sea, four biomes under one dome, and a League Club whose new Champion doesn't smile any more.", "steps": [0, 1, 2, 3, 4, 5]},
+      {"mission": "indigo_m0", "title": "The Elite Trials", "say": "Crispin, Amarys, Lacey and Drayton, each with a trial before the battle.", "steps": [6, 7, 8, 9]},
+      {"mission": "indigo_m0", "title": "The BB League Champion", "say": "Kieran waits in the Entrance Hall. He's been training for this since Kitakami.", "steps": [10]},
+      {"mission": "indigo_m1", "title": "The Hidden Treasure", "say": "Briar's expedition, a disk from Geeta, and a second lift under the Zero Lab that nobody has ridden in years."},
+      {"mission": "indigo_m2", "title": "Terapagos", "say": "The crystal chamber, and something asleep at the bottom of it. Kieran won't wait for anyone."}
+    ]},
+    {"title": "Mochi Mayhem", "side": true, "chapters": [
+      {"mission": "indigo_m3", "title": "A Berry with No Name", "say": "A parcel nobody signed, a call from Arven, and the whole crew off to Kitakami.", "steps": [0, 1, 2, 3]},
+      {"mission": "indigo_m3", "title": "Something in the Mochi", "say": "Purple eyes all over Mossui, and only one word on anyone's lips. Keep Kieran close.", "steps": [4, 5, 6, 7, 8]},
+      {"mission": "indigo_m3", "title": "Loyalty Plaza", "say": "Nemona's at the shrine, and she isn't herself. Behind her, the one who sent the berry.", "steps": [9, 10, 11]}
     ]}
   ]
 }

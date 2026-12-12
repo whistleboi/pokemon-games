@@ -187,6 +187,7 @@ def main():
         entry["form_of"] = base
         data[fid] = entry
 
+    data["658"]["special"] = "BATTLEBOND"   # (12-12: an ability only a gift has, never rolled - abilities.SPECIAL_SLOT)
     missing = sorted({a for e in data.values() for a in e["abilities"] + [e["hidden"] or ""] if a and a not in abilities})
     json.dump(dict(sorted(abilities.items())), open(os.path.join("assets", "data", "abilities.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)

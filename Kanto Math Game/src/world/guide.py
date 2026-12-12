@@ -117,8 +117,9 @@ def current_step(game, mission):
     return None
 
 
-WALKED_REGIONS = {"KANTO", "ORANGE", "JOHTO", "HOENN", "ORRE", "UNOVA", "SINNOH", "KALOS", "ALOLA", "LUMIOSE", "HISUI", "GALAR"}  # (Galar: 12-08, its full playthrough Postwick to Leon passed with 0 stuck on region/galar 82df42a80; Hisui: 12-02, its story on the walked maps (main b9b102e72), the Journal over its own lifts and gate guards - the hub; Lumiose: 12-01, Legends Z-A as its own region on Kalos's walked Lumiose maps, its missions moved from Kalos (Jordan via the hub; claude/lumiose-region); Alola: 12-01, its full playthrough (a Moon game, bedroom to the Hall of Fame) passed with 0 stuck on region/alola-ahead-2 10ca40dfa, main 26c2fa9dd - Jordan's "merge whenever safe" via the hub; Kalos: 12-01, its full playthrough Vaniville to Diantha passed with 0 STUCK on region/kalos b51f20e4d; Sinnoh: 11-25, its full playthrough Twinleaf to Cynthia passed with 0 stuck, 0 skips on main 8e3ee2763 - Journal J3; Unova: 11-25, its full playthrough Aspertia to Iris and the Hall of Fame passed with 0 stuck points on main 5c7fe040 - Journal J4; Orre: 11-24, its playthrough to the Champion passed with 0 stuck points, main 3a633ad5d - Journal J5; Orange: 11-17, its walked maps from 5.7, batch by batch; Johto: 11-22, after its playthrough passed, Jordan: "Yes, add Johto"; Hoenn: 11-24, its playthrough Littleroot to Steven passed with 0 stuck points - Dev Map M6) (regions whose Journal is led over the walked maps' own ways out, not the old menus' jumps: each joins after its own scripted playthrough)
-PEOPLE_LINKS = {"UNOVA", "ALOLA", "HISUI", "GALAR"}  # (Galar 12-08: its Gym Receptionists, League staff, Rose Tower's monorail and lifts, the trains and the Flying Taxi are people with a "travel"; Hisui 12-02: its gate guards, wardens and Volo's lifts; Alola 12-01: its ferries, boats and rides are people with a "travel"; regions whose walked maps' people with a "travel" count as ways in the Journal's plan: Unova, built map-first; 11-25)
+WALKED_REGIONS = {"KANTO", "ORANGE", "JOHTO", "HOENN", "ORRE", "UNOVA", "SINNOH", "KALOS", "ALOLA", "LUMIOSE", "HISUI", "GALAR", "PALDEA"}  # (Paldea: 12-12, every story, Teal Mask, Indigo Disk and Mochi Mayhem step led to from the one before - journal_paldea; Galar: 12-08, its full playthrough Postwick to Leon passed with 0 stuck on region/galar 82df42a80; Hisui: 12-02, its story on the walked maps (main b9b102e72), the Journal over its own lifts and gate guards - the hub; Lumiose: 12-01, Legends Z-A as its own region on Kalos's walked Lumiose maps, its missions moved from Kalos (Jordan via the hub; claude/lumiose-region); Alola: 12-01, its full playthrough (a Moon game, bedroom to the Hall of Fame) passed with 0 stuck on region/alola-ahead-2 10ca40dfa, main 26c2fa9dd - Jordan's "merge whenever safe" via the hub; Kalos: 12-01, its full playthrough Vaniville to Diantha passed with 0 STUCK on region/kalos b51f20e4d; Sinnoh: 11-25, its full playthrough Twinleaf to Cynthia passed with 0 stuck, 0 skips on main 8e3ee2763 - Journal J3; Unova: 11-25, its full playthrough Aspertia to Iris and the Hall of Fame passed with 0 stuck points on main 5c7fe040 - Journal J4; Orre: 11-24, its playthrough to the Champion passed with 0 stuck points, main 3a633ad5d - Journal J5; Orange: 11-17, its walked maps from 5.7, batch by batch; Johto: 11-22, after its playthrough passed, Jordan: "Yes, add Johto"; Hoenn: 11-24, its playthrough Littleroot to Steven passed with 0 stuck points - Dev Map M6) (regions whose Journal is led over the walked maps' own ways out, not the old menus' jumps: each joins after its own scripted playthrough)
+MAP_LINKS = {"PALDEA"}   # (regions whose walked maps' own ways out are the only links: Paldea's menu buttons are older than its maps - Los Platos' led to Area Three, and the marker went round by sea; 12-12)
+PEOPLE_LINKS = {"UNOVA", "ALOLA", "HISUI", "GALAR", "PALDEA"}  # (Galar 12-08: its Gym Receptionists, League staff, Rose Tower's monorail and lifts, the trains and the Flying Taxi are people with a "travel"; Hisui 12-02: its gate guards, wardens and Volo's lifts; Alola 12-01: its ferries, boats and rides are people with a "travel"; regions whose walked maps' people with a "travel" count as ways in the Journal's plan: Unova, built map-first; 11-25)
 _WAYS = {}
 
 
@@ -154,6 +155,7 @@ def map_ways(game, area_key):
 
 
 _PARTS = {}
+_PARTSETS = {}
 _GROUPS = {}
 
 
@@ -181,6 +183,8 @@ def _kit(game):
         if str(story.get_current_region()).upper() == "HISUI":
             flags = story.story_flags or {}
             out |= {h for h, f in hms.RIDE_FLAGS.get("HISUI", {}).items() if isinstance(f, str) and flags.get(f)}
+        elif str(story.get_current_region()).upper() == "PALDEA":   # (Koraidon / Miraidon swims and climbs once the Titans are beaten; 12-12)
+            out = {h for h in out if h not in hms.RIDE_FLAGS["PALDEA"]} | {h for h in hms.RIDE_FLAGS["PALDEA"] if hms.usable(story, h)}
     except Exception:
         pass
     return frozenset(out)
@@ -453,7 +457,9 @@ def map_parts(game, area_key):
         return None
     groups = place_groups(game, area_key)   # (a place in parts by its own floors and seas: the table, 11-24)
     if groups:
-        return [{e[3] for e in grp} for grp in groups]
+        if id(groups) not in _PARTSETS:   # (kept: the table's groups don't change; Paldea's long edges, 12-12)
+            _PARTSETS[id(groups)] = [{e[3] for e in grp} for grp in groups]
+        return _PARTSETS[id(groups)]
     from src.states.overworld.walk_town import story_map
     m = story_map(game, area_key)
     key = (id(m), area_key)
@@ -663,6 +669,9 @@ def travel_targets(game, ev, area_key=None, open_only=True):
     if not isinstance(ev, dict):
         return []
     out = [ev["travel"]] if isinstance(ev.get("travel"), str) else []
+    if ev.get("world") == "blueberry_story" and ev.get("fly"):   # (the flight between the academies: Cyrano, Blueberry's desk; 12-12)
+        from src.world.blueberry_story import DEST
+        out += [DEST[ev["fly"]]] if ev["fly"] in DEST else []
     for c in ev.get("travel_choices") or []:
         if isinstance(c, dict) and isinstance(c.get("to"), str) and c["to"] not in out \
                 and (not open_only or _ok(game.story_manager, c.get("requires"), area_key)):
@@ -684,12 +693,13 @@ def neighbours(game, area_key, open_only=True, came=None):
     area = game.loader.area_data.get("STORY_PROGRESSION", {}).get(area_key, {})
     ways = map_ways(game, area_key)  # (a walked map: only where its own ways out and doors lead, not the menu's jumps)
     out = []
-    for opt in (area.get("travel_options") or []):
+    own_links = ways is not None and str(story.area_region(area_key)).upper() in MAP_LINKS
+    for opt in [] if own_links else (area.get("travel_options") or []):
         if opt.get("target_area") and (ways is None or opt["target_area"] in ways or opt.get("door")) \
                 and (not open_only or (_ok(story, opt.get("condition"), area_key) and _flag_ok(story, opt.get("flag_condition"))
                                        and (ways is None or not opt.get("item_condition") or story.inventory.get(opt["item_condition"], 0) > 0))):
             out.append(opt["target_area"])
-    for opt in (area.get("explore_options") or []) + (area.get("route_menu") or []):
+    for opt in [] if own_links else (area.get("explore_options") or []) + (area.get("route_menu") or []):
         target = leads_to(game, area_key, opt)
         if target and (ways is None or target in ways or opt.get("door") or opt.get("action") == "GAMECORNER") \
                 and (not open_only or (_ok(story, opt.get("condition"), area_key) and _flag_ok(story, opt.get("flag_condition")))):
@@ -714,7 +724,7 @@ def neighbours(game, area_key, open_only=True, came=None):
                             continue
                         if isinstance(t, str) and t in prog and t != area_key and t not in out                             and (not open_only or _ok(story, o.get("condition"), area_key)):
                             out.append(t)
-    if ways and not (area.get("travel_options") or area.get("explore_options") or area.get("route_menu")):
+    if ways and (own_links or not (area.get("travel_options") or area.get("explore_options") or area.get("route_menu"))):
         # (a walked place with no menu links at all - Unova's later routes: Route 11-13, the Marine Tube, Victory Road -
         #  is joined by its map's own ways out, less any its map gates shut ("gated_exits": {area: [conditions]}); 11-25)
         try:

@@ -2490406,7 +2490406,10 @@
       "gift_pokemon": 658,
       "gift_level": 36,
       "gift_ability": "BATTLEBOND",
-      "flag": "al_gren_done"
+      "flag": "al_gren_done",
+      "also_flags": [
+       "al_gren_bond"
+      ]
      }
     },
     {
@@ -2490422,6 +2490425,21 @@
       "al_gren_start",
       "not:al_gren_calm"
      ]
+    },
+    {
+     "text": "Traveller",
+     "action": "EVENT",
+     "_look": "sheet:b2_c48.png",
+     "condition": [
+      "al_gren_done",
+      "not:al_gren_bond"
+     ],
+     "event": {
+      "world": "alola_side",
+      "bond": {
+       "flag": "al_gren_bond"
+      }
+     }
     },
     {
      "text": "Traveller",
@@ -2777131,7 +2777149,7 @@
      "cc......N......ccc",
      "cc.............ccc",
      "cc.............ccc",
-     "cc..............cc",
+     "cc....N.........cc",
      "c....c..........cc",
      "c.ccccc....ccccccc",
      "c......c........cc",
@@ -2777185,6 +2777203,267 @@
        "_look": "sheet:b2_c187.png",
        "condition": [
         "pd_katy_signup"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Nemona",
+       "action": "EVENT",
+       "_look": "sheet:pd_nemona.png",
+       "event": {
+        "flag": "pd_nemona_3",
+        "heal": true,
+        "lines": [
+         "Nemona: There you are! Your third Gym - I came running!",
+         "Nemona: Before the test - let's battle! I want to see how strong your team's gotten!"
+        ],
+        "battle": {
+         "name": "Nemona",
+         "class": "PKMN_TRAINER",
+         "sprite": "nemona.png",
+         "team": [
+          744,
+          921,
+          913
+         ],
+         "levels": [
+          21,
+          21,
+          22
+         ],
+         "team_choice": {
+          "906": [
+           744,
+           921,
+           913
+          ],
+          "909": [
+           744,
+           921,
+           907
+          ],
+          "912": [
+           744,
+           921,
+           910
+          ]
+         },
+         "tera_choice": {
+          "906": [
+           null,
+           null,
+           "WATER"
+          ],
+          "909": [
+           null,
+           null,
+           "GRASS"
+          ],
+          "912": [
+           null,
+           null,
+           "FIRE"
+          ]
+         },
+         "rewards": {
+          "FULL_HEAL": 3
+         },
+         "dialogue": {
+          "player_won": [
+           "Nemona: Wow! You keep getting better! Here - some Full Heals for the Gym Test."
+          ],
+          "player_lost": [
+           "Nemona: Ha, I won! Take these Full Heals anyway - good luck with the Gym!"
+          ]
+         }
+        }
+       },
+       "_from_event": "paldea_nemona_3",
+       "condition": [
+        "world:paldea_story:badges_2",
+        "not:world:paldea_story:badges_5",
+        "not:pd_nemona_3",
+        "not:pd_katy"
+       ]
+      },
+      {
+       "text": "Nemona",
+       "action": "EVENT",
+       "_look": "sheet:pd_nemona.png",
+       "event": {
+        "flag": "pd_nemona_5",
+        "heal": true,
+        "lines": [
+         "Nemona: Five Badges! Okay, that battle you promised me - right now!",
+         "Geeta: Don't mind me. I'll heal your team first. Show me what you can do."
+        ],
+        "battle": {
+         "name": "Nemona",
+         "class": "PKMN_TRAINER",
+         "sprite": "nemona.png",
+         "team": [
+          745,
+          704,
+          922,
+          914
+         ],
+         "levels": [
+          36,
+          36,
+          36,
+          37
+         ],
+         "team_choice": {
+          "906": [
+           745,
+           704,
+           922,
+           914
+          ],
+          "909": [
+           745,
+           704,
+           922,
+           908
+          ],
+          "912": [
+           745,
+           704,
+           922,
+           911
+          ]
+         },
+         "tera_choice": {
+          "906": [
+           null,
+           null,
+           null,
+           "WATER"
+          ],
+          "909": [
+           null,
+           null,
+           null,
+           "GRASS"
+          ],
+          "912": [
+           null,
+           null,
+           null,
+           "FIRE"
+          ]
+         },
+         "rewards": {
+          "TM171": 1
+         },
+         "dialogue": {
+          "player_won": [
+           "Nemona: That was SO good! You're the best rival ever!",
+           "Geeta: Impressive. Take this - Tera Blast. It takes on your Tera Type when you Terastallize.",
+           "Geeta: I look forward to seeing you at the League."
+          ],
+          "player_lost": [
+           "Nemona: Yes! But wow, that was close. Again soon, okay?",
+           "Geeta: Take this Tera Blast TM anyway. I'll be watching."
+          ]
+         }
+        }
+       },
+       "_from_event": "paldea_nemona_5",
+       "condition": [
+        "world:paldea_story:badges_5",
+        "not:pd_nemona_5"
+       ]
+      },
+      {
+       "text": "Nemona",
+       "action": "EVENT",
+       "_look": "sheet:pd_nemona.png",
+       "event": {
+        "flag": "pd_nemona_7",
+        "heal": true,
+        "lines": [
+         "Nemona: There you are! Six Badges - that means it's time for our next battle!",
+         "Nemona: I've been training nonstop. Don't go easy on me!"
+        ],
+        "battle": {
+         "name": "Nemona",
+         "class": "PKMN_TRAINER",
+         "sprite": "nemona.png",
+         "team": [
+          745,
+          705,
+          923,
+          914
+         ],
+         "levels": [
+          42,
+          42,
+          42,
+          43
+         ],
+         "team_choice": {
+          "906": [
+           745,
+           705,
+           923,
+           914
+          ],
+          "909": [
+           745,
+           705,
+           923,
+           908
+          ],
+          "912": [
+           745,
+           705,
+           923,
+           911
+          ]
+         },
+         "tera_choice": {
+          "906": [
+           null,
+           null,
+           null,
+           "WATER"
+          ],
+          "909": [
+           null,
+           null,
+           null,
+           "GRASS"
+          ],
+          "912": [
+           null,
+           null,
+           null,
+           "FIRE"
+          ]
+         },
+         "rewards": {
+          "MAX_POTION": 3
+         },
+         "dialogue": {
+          "player_won": [
+           "Nemona: Wow... you just keep getting stronger! I love it!",
+           "Nemona: Here, take these Max Potions. One more Gym after this one - go get it!"
+          ],
+          "player_lost": [
+           "Nemona: Got you this time! Here, take these Max Potions anyway.",
+           "Nemona: Rest up and go show this Gym what you've got!"
+          ]
+         }
+        }
+       },
+       "_from_event": "paldea_nemona_7",
+       "condition": [
+        "world:paldea_story:badges_6",
+        "pd_nemona_5",
+        "not:pd_nemona_7",
+        "not:pd_katy"
        ]
       }
      ]
@@ -2779300,8 +2779579,7 @@
         "950": [
          "VICE-GRIP",
          "ROCK-SMASH",
-         "BLOCK",
-         "ROCK-TOMB"
+         "BLOCK"
         ]
        },
        "name": "Klawf",
@@ -2783452,6 +2783730,55 @@
       ],
       "stay": true,
       "then": "event:paldea_klawf_2"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      460,
+      51,
+      474,
+      65
+     ]
+    },
+    "condition": [
+     "pd_klawf_1",
+     "not:pd_klawf"
+    ],
+    "flag": "pd_klawf_run",
+    "cast": [
+     {
+      "sheet": "mon:950",
+      "from": [
+       464,
+       56
+      ],
+      "to": [
+       464,
+       56
+      ],
+      "lines": [
+       "(Klawf scuttles away, straight up the cliff face!)"
+      ],
+      "leave_path": [
+       [
+        455,
+        51
+       ]
+      ]
+     },
+     {
+      "sheet": "pd_arven.png",
+      "from": [
+       465,
+       60
+      ],
+      "to": "player",
+      "lines": [
+       "Arven: It's getting away! It went up there - after it!"
+      ],
+      "leave": "back"
      }
     ]
    },
@@ -2788897,7 +2789224,7 @@
      "cc......N......ccc",
      "cc.............ccc",
      "cc.............ccc",
-     "cc..............cc",
+     "cc....N.........cc",
      "c....c..........cc",
      "c.ccccc....ccccccc",
      "c......c........cc",
@@ -2788951,6 +2789278,267 @@
        "_look": "sheet:pt_bfsw1.png",
        "condition": [
         "pd_brassius_signup"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Nemona",
+       "action": "EVENT",
+       "_look": "sheet:pd_nemona.png",
+       "event": {
+        "flag": "pd_nemona_3",
+        "heal": true,
+        "lines": [
+         "Nemona: There you are! Your third Gym - I came running!",
+         "Nemona: Before the test - let's battle! I want to see how strong your team's gotten!"
+        ],
+        "battle": {
+         "name": "Nemona",
+         "class": "PKMN_TRAINER",
+         "sprite": "nemona.png",
+         "team": [
+          744,
+          921,
+          913
+         ],
+         "levels": [
+          21,
+          21,
+          22
+         ],
+         "team_choice": {
+          "906": [
+           744,
+           921,
+           913
+          ],
+          "909": [
+           744,
+           921,
+           907
+          ],
+          "912": [
+           744,
+           921,
+           910
+          ]
+         },
+         "tera_choice": {
+          "906": [
+           null,
+           null,
+           "WATER"
+          ],
+          "909": [
+           null,
+           null,
+           "GRASS"
+          ],
+          "912": [
+           null,
+           null,
+           "FIRE"
+          ]
+         },
+         "rewards": {
+          "FULL_HEAL": 3
+         },
+         "dialogue": {
+          "player_won": [
+           "Nemona: Wow! You keep getting better! Here - some Full Heals for the Gym Test."
+          ],
+          "player_lost": [
+           "Nemona: Ha, I won! Take these Full Heals anyway - good luck with the Gym!"
+          ]
+         }
+        }
+       },
+       "_from_event": "paldea_nemona_3",
+       "condition": [
+        "world:paldea_story:badges_2",
+        "not:world:paldea_story:badges_5",
+        "not:pd_nemona_3",
+        "not:pd_brassius"
+       ]
+      },
+      {
+       "text": "Nemona",
+       "action": "EVENT",
+       "_look": "sheet:pd_nemona.png",
+       "event": {
+        "flag": "pd_nemona_5",
+        "heal": true,
+        "lines": [
+         "Nemona: Five Badges! Okay, that battle you promised me - right now!",
+         "Geeta: Don't mind me. I'll heal your team first. Show me what you can do."
+        ],
+        "battle": {
+         "name": "Nemona",
+         "class": "PKMN_TRAINER",
+         "sprite": "nemona.png",
+         "team": [
+          745,
+          704,
+          922,
+          914
+         ],
+         "levels": [
+          36,
+          36,
+          36,
+          37
+         ],
+         "team_choice": {
+          "906": [
+           745,
+           704,
+           922,
+           914
+          ],
+          "909": [
+           745,
+           704,
+           922,
+           908
+          ],
+          "912": [
+           745,
+           704,
+           922,
+           911
+          ]
+         },
+         "tera_choice": {
+          "906": [
+           null,
+           null,
+           null,
+           "WATER"
+          ],
+          "909": [
+           null,
+           null,
+           null,
+           "GRASS"
+          ],
+          "912": [
+           null,
+           null,
+           null,
+           "FIRE"
+          ]
+         },
+         "rewards": {
+          "TM171": 1
+         },
+         "dialogue": {
+          "player_won": [
+           "Nemona: That was SO good! You're the best rival ever!",
+           "Geeta: Impressive. Take this - Tera Blast. It takes on your Tera Type when you Terastallize.",
+           "Geeta: I look forward to seeing you at the League."
+          ],
+          "player_lost": [
+           "Nemona: Yes! But wow, that was close. Again soon, okay?",
+           "Geeta: Take this Tera Blast TM anyway. I'll be watching."
+          ]
+         }
+        }
+       },
+       "_from_event": "paldea_nemona_5",
+       "condition": [
+        "world:paldea_story:badges_5",
+        "not:pd_nemona_5"
+       ]
+      },
+      {
+       "text": "Nemona",
+       "action": "EVENT",
+       "_look": "sheet:pd_nemona.png",
+       "event": {
+        "flag": "pd_nemona_7",
+        "heal": true,
+        "lines": [
+         "Nemona: There you are! Six Badges - that means it's time for our next battle!",
+         "Nemona: I've been training nonstop. Don't go easy on me!"
+        ],
+        "battle": {
+         "name": "Nemona",
+         "class": "PKMN_TRAINER",
+         "sprite": "nemona.png",
+         "team": [
+          745,
+          705,
+          923,
+          914
+         ],
+         "levels": [
+          42,
+          42,
+          42,
+          43
+         ],
+         "team_choice": {
+          "906": [
+           745,
+           705,
+           923,
+           914
+          ],
+          "909": [
+           745,
+           705,
+           923,
+           908
+          ],
+          "912": [
+           745,
+           705,
+           923,
+           911
+          ]
+         },
+         "tera_choice": {
+          "906": [
+           null,
+           null,
+           null,
+           "WATER"
+          ],
+          "909": [
+           null,
+           null,
+           null,
+           "GRASS"
+          ],
+          "912": [
+           null,
+           null,
+           null,
+           "FIRE"
+          ]
+         },
+         "rewards": {
+          "MAX_POTION": 3
+         },
+         "dialogue": {
+          "player_won": [
+           "Nemona: Wow... you just keep getting stronger! I love it!",
+           "Nemona: Here, take these Max Potions. One more Gym after this one - go get it!"
+          ],
+          "player_lost": [
+           "Nemona: Got you this time! Here, take these Max Potions anyway.",
+           "Nemona: Rest up and go show this Gym what you've got!"
+          ]
+         }
+        }
+       },
+       "_from_event": "paldea_nemona_7",
+       "condition": [
+        "world:paldea_story:badges_6",
+        "pd_nemona_5",
+        "not:pd_nemona_7",
+        "not:pd_brassius"
        ]
       }
      ]
@@ -2807071,6 +2807659,177 @@
    {
     "trigger": {
      "zone": [
+      154,
+      408,
+      168,
+      422
+     ]
+    },
+    "condition": [
+     "pd_bombirdier_1",
+     "not:pd_bombirdier"
+    ],
+    "flag": "pd_bombirdier_run",
+    "cast": [
+     {
+      "sheet": "mon:962",
+      "from": [
+       159,
+       412
+      ],
+      "to": [
+       159,
+       412
+      ],
+      "lines": [
+       "(Bombirdier spreads its wings and flaps off, up over the cliff!)"
+      ],
+      "leave_path": [
+       [
+        154,
+        406
+       ]
+      ]
+     },
+     {
+      "sheet": "pd_arven.png",
+      "from": [
+       159,
+       417
+      ],
+      "to": "player",
+      "lines": [
+       "Arven: It's heading back to its nest! Up the path, quick!"
+      ],
+      "leave": "back"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      146,
+      440,
+      158,
+      452
+     ]
+    },
+    "condition": [
+     "pd_treasure_hunt",
+     "not:pd_bombirdier_1"
+    ],
+    "flag": "pd_bombirdier_rocks_1",
+    "shake": 500,
+    "cast": [
+     {
+      "sheet": "Object boulder.png",
+      "from": [
+       150,
+       438
+      ],
+      "path": [
+       [
+        150,
+        443
+       ]
+      ],
+      "leave_path": [
+       [
+        150,
+        455
+       ]
+      ],
+      "concurrent": false,
+      "lines": [
+       "(Rocks! Something up there is dropping them down the mountain!)"
+      ]
+     },
+     {
+      "sheet": "Object boulder.png",
+      "from": [
+       154,
+       438
+      ],
+      "path": [
+       [
+        154,
+        443
+       ]
+      ],
+      "leave_path": [
+       [
+        154,
+        455
+       ]
+      ],
+      "concurrent": true,
+      "lines": []
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      145,
+      425,
+      157,
+      437
+     ]
+    },
+    "condition": [
+     "pd_treasure_hunt",
+     "not:pd_bombirdier_1"
+    ],
+    "flag": "pd_bombirdier_rocks_2",
+    "shake": 500,
+    "cast": [
+     {
+      "sheet": "Object boulder.png",
+      "from": [
+       149,
+       423
+      ],
+      "path": [
+       [
+        149,
+        428
+       ]
+      ],
+      "leave_path": [
+       [
+        149,
+        440
+       ]
+      ],
+      "concurrent": false,
+      "lines": []
+     },
+     {
+      "sheet": "Object boulder.png",
+      "from": [
+       153,
+       423
+      ],
+      "path": [
+       [
+        153,
+        428
+       ]
+      ],
+      "leave_path": [
+       [
+        153,
+        440
+       ]
+      ],
+      "concurrent": true,
+      "lines": []
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
       0,
       0,
       814,
@@ -2814788,6 +2815547,8 @@
        },
        "_look": "sheet:b2_c187.png",
        "condition": [
+        "world:paldea_story:badges_2",
+        "not:world:paldea_story:badges_5",
         "not:pd_nemona_3",
         "not:pd_iono_signup"
        ]
@@ -2814797,7 +2815558,13 @@
        "action": "EVENT",
        "_look": "sheet:b2_c187.png",
        "condition": [
-        "pd_nemona_3",
+        {
+         "any": [
+          "not:world:paldea_story:badges_2",
+          "world:paldea_story:badges_5",
+          "pd_nemona_3"
+         ]
+        },
         "not:pd_iono_signup"
        ],
        "event": {
@@ -2814857,11 +2815624,190 @@
        "action": "EVENT",
        "_look": "sheet:pd_nemona.png",
        "event": {
+        "flag": "pd_nemona_5",
+        "heal": true,
+        "lines": [
+         "Nemona: Five Badges! Okay, that battle you promised me - right now!",
+         "Geeta: Don't mind me. I'll heal your team first. Show me what you can do."
+        ],
+        "battle": {
+         "name": "Nemona",
+         "class": "PKMN_TRAINER",
+         "sprite": "nemona.png",
+         "team": [
+          745,
+          704,
+          922,
+          914
+         ],
+         "levels": [
+          36,
+          36,
+          36,
+          37
+         ],
+         "team_choice": {
+          "906": [
+           745,
+           704,
+           922,
+           914
+          ],
+          "909": [
+           745,
+           704,
+           922,
+           908
+          ],
+          "912": [
+           745,
+           704,
+           922,
+           911
+          ]
+         },
+         "tera_choice": {
+          "906": [
+           null,
+           null,
+           null,
+           "WATER"
+          ],
+          "909": [
+           null,
+           null,
+           null,
+           "GRASS"
+          ],
+          "912": [
+           null,
+           null,
+           null,
+           "FIRE"
+          ]
+         },
+         "rewards": {
+          "TM171": 1
+         },
+         "dialogue": {
+          "player_won": [
+           "Nemona: That was SO good! You're the best rival ever!",
+           "Geeta: Impressive. Take this - Tera Blast. It takes on your Tera Type when you Terastallize.",
+           "Geeta: I look forward to seeing you at the League."
+          ],
+          "player_lost": [
+           "Nemona: Yes! But wow, that was close. Again soon, okay?",
+           "Geeta: Take this Tera Blast TM anyway. I'll be watching."
+          ]
+         }
+        }
+       },
+       "_from_event": "paldea_nemona_5",
+       "condition": [
+        "world:paldea_story:badges_5",
+        "not:pd_nemona_5"
+       ]
+      },
+      {
+       "text": "Nemona",
+       "action": "EVENT",
+       "_look": "sheet:pd_nemona.png",
+       "event": {
+        "flag": "pd_nemona_7",
+        "heal": true,
+        "lines": [
+         "Nemona: There you are! Six Badges - that means it's time for our next battle!",
+         "Nemona: I've been training nonstop. Don't go easy on me!"
+        ],
+        "battle": {
+         "name": "Nemona",
+         "class": "PKMN_TRAINER",
+         "sprite": "nemona.png",
+         "team": [
+          745,
+          705,
+          923,
+          914
+         ],
+         "levels": [
+          42,
+          42,
+          42,
+          43
+         ],
+         "team_choice": {
+          "906": [
+           745,
+           705,
+           923,
+           914
+          ],
+          "909": [
+           745,
+           705,
+           923,
+           908
+          ],
+          "912": [
+           745,
+           705,
+           923,
+           911
+          ]
+         },
+         "tera_choice": {
+          "906": [
+           null,
+           null,
+           null,
+           "WATER"
+          ],
+          "909": [
+           null,
+           null,
+           null,
+           "GRASS"
+          ],
+          "912": [
+           null,
+           null,
+           null,
+           "FIRE"
+          ]
+         },
+         "rewards": {
+          "MAX_POTION": 3
+         },
+         "dialogue": {
+          "player_won": [
+           "Nemona: Wow... you just keep getting stronger! I love it!",
+           "Nemona: Here, take these Max Potions. One more Gym after this one - go get it!"
+          ],
+          "player_lost": [
+           "Nemona: Got you this time! Here, take these Max Potions anyway.",
+           "Nemona: Rest up and go show this Gym what you've got!"
+          ]
+         }
+        }
+       },
+       "_from_event": "paldea_nemona_7",
+       "condition": [
+        "world:paldea_story:badges_6",
+        "pd_nemona_5",
+        "not:pd_nemona_7",
+        "not:pd_iono"
+       ]
+      },
+      {
+       "text": "Nemona",
+       "action": "EVENT",
+       "_look": "sheet:pd_nemona.png",
+       "event": {
         "flag": "pd_nemona_3",
         "heal": true,
         "lines": [
-         "Nemona: There you are! You're in Levincia, so I came running.",
-         "Nemona: Before Iono's test - let's battle! I want to see how strong your team's gotten!"
+         "Nemona: There you are! Your third Gym - I came running!",
+         "Nemona: Before the test - let's battle! I want to see how strong your team's gotten!"
         ],
         "battle": {
          "name": "Nemona",
@@ -2814916,18 +2815862,26 @@
          },
          "dialogue": {
           "player_won": [
-           "Nemona: Wow! You keep getting better! Here - some Full Heals for Iono's test."
+           "Nemona: Wow! You keep getting better! Here - some Full Heals for the Gym Test."
           ],
           "player_lost": [
-           "Nemona: Ha, I won! Take these Full Heals anyway - good luck with Iono!"
+           "Nemona: Ha, I won! Take these Full Heals anyway - good luck with the Gym!"
           ]
          }
         }
        },
        "_from_event": "paldea_nemona_3",
        "condition": [
+        "world:paldea_story:badges_2",
+        "not:world:paldea_story:badges_5",
         "not:pd_nemona_3",
-        "not:pd_iono_signup"
+        "not:pd_iono",
+        {
+         "any": [
+          "not:world:paldea_story:badges_5",
+          "pd_nemona_5"
+         ]
+        }
        ]
       },
       {
@@ -2814941,7 +2815895,21 @@
        "_look": "sheet:pd_nemona.png",
        "condition": [
         "pd_nemona_3",
-        "not:pd_iono"
+        "not:pd_iono",
+        {
+         "any": [
+          "not:world:paldea_story:badges_5",
+          "pd_nemona_5"
+         ]
+        },
+        {
+         "any": [
+          "not:world:paldea_story:badges_6",
+          "not:pd_nemona_5",
+          "pd_nemona_7",
+          "pd_iono"
+         ]
+        }
        ]
       }
      ]
@@ -2841968,6 +2842936,56 @@
       "then": "event:paldea_orthworm_2"
      }
     ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      410,
+      255,
+      424,
+      269
+     ]
+    },
+    "condition": [
+     "pd_orthworm_1",
+     "not:pd_orthworm"
+    ],
+    "flag": "pd_orthworm_run",
+    "cast": [
+     {
+      "sheet": "mon:968",
+      "from": [
+       420,
+       260
+      ],
+      "to": [
+       420,
+       260
+      ],
+      "lines": [
+       "(The ground heaves - Orthworm tunnels off under the sand!)"
+      ],
+      "leave_path": [
+       [
+        499,
+        207
+       ]
+      ],
+      "shake": 900
+     },
+     {
+      "sheet": "pd_arven.png",
+      "from": [
+       415,
+       264
+      ],
+      "to": "player",
+      "lines": [
+       "Arven: It's digging its way northeast. Follow the rumbling!"
+      ],
+      "leave": "back"
+     }
+    ]
    }
   ],
   "moves": {
@@ -2844014,7 +2845032,7 @@
      "cc......N......ccc",
      "cc.............ccc",
      "cc.............ccc",
-     "cc..............cc",
+     "cc....N.........cc",
      "c....c..........cc",
      "c.ccccc....ccccccc",
      "c......c........cc",
@@ -2844097,6 +2845115,267 @@
        "_look": "sheet:pt_bfsw1.png",
        "condition": [
         "pd_kofu"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Nemona",
+       "action": "EVENT",
+       "_look": "sheet:pd_nemona.png",
+       "event": {
+        "flag": "pd_nemona_3",
+        "heal": true,
+        "lines": [
+         "Nemona: There you are! Your third Gym - I came running!",
+         "Nemona: Before the test - let's battle! I want to see how strong your team's gotten!"
+        ],
+        "battle": {
+         "name": "Nemona",
+         "class": "PKMN_TRAINER",
+         "sprite": "nemona.png",
+         "team": [
+          744,
+          921,
+          913
+         ],
+         "levels": [
+          21,
+          21,
+          22
+         ],
+         "team_choice": {
+          "906": [
+           744,
+           921,
+           913
+          ],
+          "909": [
+           744,
+           921,
+           907
+          ],
+          "912": [
+           744,
+           921,
+           910
+          ]
+         },
+         "tera_choice": {
+          "906": [
+           null,
+           null,
+           "WATER"
+          ],
+          "909": [
+           null,
+           null,
+           "GRASS"
+          ],
+          "912": [
+           null,
+           null,
+           "FIRE"
+          ]
+         },
+         "rewards": {
+          "FULL_HEAL": 3
+         },
+         "dialogue": {
+          "player_won": [
+           "Nemona: Wow! You keep getting better! Here - some Full Heals for the Gym Test."
+          ],
+          "player_lost": [
+           "Nemona: Ha, I won! Take these Full Heals anyway - good luck with the Gym!"
+          ]
+         }
+        }
+       },
+       "_from_event": "paldea_nemona_3",
+       "condition": [
+        "world:paldea_story:badges_2",
+        "not:world:paldea_story:badges_5",
+        "not:pd_nemona_3",
+        "not:pd_kofu"
+       ]
+      },
+      {
+       "text": "Nemona",
+       "action": "EVENT",
+       "_look": "sheet:pd_nemona.png",
+       "event": {
+        "flag": "pd_nemona_5",
+        "heal": true,
+        "lines": [
+         "Nemona: Five Badges! Okay, that battle you promised me - right now!",
+         "Geeta: Don't mind me. I'll heal your team first. Show me what you can do."
+        ],
+        "battle": {
+         "name": "Nemona",
+         "class": "PKMN_TRAINER",
+         "sprite": "nemona.png",
+         "team": [
+          745,
+          704,
+          922,
+          914
+         ],
+         "levels": [
+          36,
+          36,
+          36,
+          37
+         ],
+         "team_choice": {
+          "906": [
+           745,
+           704,
+           922,
+           914
+          ],
+          "909": [
+           745,
+           704,
+           922,
+           908
+          ],
+          "912": [
+           745,
+           704,
+           922,
+           911
+          ]
+         },
+         "tera_choice": {
+          "906": [
+           null,
+           null,
+           null,
+           "WATER"
+          ],
+          "909": [
+           null,
+           null,
+           null,
+           "GRASS"
+          ],
+          "912": [
+           null,
+           null,
+           null,
+           "FIRE"
+          ]
+         },
+         "rewards": {
+          "TM171": 1
+         },
+         "dialogue": {
+          "player_won": [
+           "Nemona: That was SO good! You're the best rival ever!",
+           "Geeta: Impressive. Take this - Tera Blast. It takes on your Tera Type when you Terastallize.",
+           "Geeta: I look forward to seeing you at the League."
+          ],
+          "player_lost": [
+           "Nemona: Yes! But wow, that was close. Again soon, okay?",
+           "Geeta: Take this Tera Blast TM anyway. I'll be watching."
+          ]
+         }
+        }
+       },
+       "_from_event": "paldea_nemona_5",
+       "condition": [
+        "world:paldea_story:badges_5",
+        "not:pd_nemona_5"
+       ]
+      },
+      {
+       "text": "Nemona",
+       "action": "EVENT",
+       "_look": "sheet:pd_nemona.png",
+       "event": {
+        "flag": "pd_nemona_7",
+        "heal": true,
+        "lines": [
+         "Nemona: There you are! Six Badges - that means it's time for our next battle!",
+         "Nemona: I've been training nonstop. Don't go easy on me!"
+        ],
+        "battle": {
+         "name": "Nemona",
+         "class": "PKMN_TRAINER",
+         "sprite": "nemona.png",
+         "team": [
+          745,
+          705,
+          923,
+          914
+         ],
+         "levels": [
+          42,
+          42,
+          42,
+          43
+         ],
+         "team_choice": {
+          "906": [
+           745,
+           705,
+           923,
+           914
+          ],
+          "909": [
+           745,
+           705,
+           923,
+           908
+          ],
+          "912": [
+           745,
+           705,
+           923,
+           911
+          ]
+         },
+         "tera_choice": {
+          "906": [
+           null,
+           null,
+           null,
+           "WATER"
+          ],
+          "909": [
+           null,
+           null,
+           null,
+           "GRASS"
+          ],
+          "912": [
+           null,
+           null,
+           null,
+           "FIRE"
+          ]
+         },
+         "rewards": {
+          "MAX_POTION": 3
+         },
+         "dialogue": {
+          "player_won": [
+           "Nemona: Wow... you just keep getting stronger! I love it!",
+           "Nemona: Here, take these Max Potions. One more Gym after this one - go get it!"
+          ],
+          "player_lost": [
+           "Nemona: Got you this time! Here, take these Max Potions anyway.",
+           "Nemona: Rest up and go show this Gym what you've got!"
+          ]
+         }
+        }
+       },
+       "_from_event": "paldea_nemona_7",
+       "condition": [
+        "world:paldea_story:badges_6",
+        "pd_nemona_5",
+        "not:pd_nemona_7",
+        "not:pd_kofu"
        ]
       }
      ]
@@ -2851720,6 +2852999,57 @@
    {
     "trigger": {
      "zone": [
+      142,
+      163,
+      156,
+      177
+     ]
+    },
+    "condition": [
+     "pd_tusk_1",
+     "not:pd_tusk",
+     "world:paldea_story:scarlet"
+    ],
+    "flag": "pd_tusk_run_scarlet",
+    "cast": [
+     {
+      "sheet": "mon:984",
+      "from": [
+       146,
+       173
+      ],
+      "to": [
+       146,
+       173
+      ],
+      "lines": [
+       "(Great Tusk turns and charges off across the desert - CRASH! - straight through a wall of rock!)"
+      ],
+      "leave_path": [
+       [
+        98,
+        222
+       ]
+      ],
+      "shake": 900
+     },
+     {
+      "sheet": "pd_arven.png",
+      "from": [
+       147,
+       172
+      ],
+      "to": "player",
+      "lines": [
+       "Arven: Did you see that? It smashed right through! Its den must be behind that wall. Southwest - come on!"
+      ],
+      "leave": "back"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
       145,
       166,
       153,
@@ -2851778,6 +2853108,57 @@
       ],
       "stay": true,
       "then": "event:paldea_iron_treads_2"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      142,
+      163,
+      156,
+      177
+     ]
+    },
+    "condition": [
+     "pd_tusk_1",
+     "not:pd_tusk",
+     "world:paldea_story:violet"
+    ],
+    "flag": "pd_tusk_run_violet",
+    "cast": [
+     {
+      "sheet": "mon:990",
+      "from": [
+       146,
+       173
+      ],
+      "to": [
+       146,
+       173
+      ],
+      "lines": [
+       "(Iron Treads turns and charges off across the desert - CRASH! - straight through a wall of rock!)"
+      ],
+      "leave_path": [
+       [
+        98,
+        222
+       ]
+      ],
+      "shake": 900
+     },
+     {
+      "sheet": "pd_arven.png",
+      "from": [
+       147,
+       172
+      ],
+      "to": "player",
+      "lines": [
+       "Arven: Did you see that? It smashed right through! Its den must be behind that wall. Southwest - come on!"
+      ],
+      "leave": "back"
      }
     ]
    }
@@ -2858848,7 +2860229,22 @@
      "_from_event": "paldea_nemona_5",
      "condition": [
       "pd_larry",
+      "world:paldea_story:badges_5",
       "not:pd_nemona_5"
+     ]
+    },
+    {
+     "text": "Nemona",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Nemona: The Normal Badge! When you've got five Badges, come back - I've promised Geeta a real battle!"
+      ]
+     },
+     "_look": "sheet:pd_nemona.png",
+     "condition": [
+      "pd_larry",
+      "not:world:paldea_story:badges_5"
      ]
     },
     {
@@ -2858877,6 +2860273,7 @@
      "_look": "sheet:pd_geeta.png",
      "condition": [
       "pd_larry",
+      "world:paldea_story:badges_5",
       "not:pd_nemona_5"
      ]
     },
@@ -2860064,7 +2861461,7 @@
      "cc......N......ccc",
      "cc.............ccc",
      "cc.............ccc",
-     "cc..............cc",
+     "cc....N.........cc",
      "c....c..........cc",
      "c.ccccc....ccccccc",
      "c......c........cc",
@@ -2860133,6 +2861530,268 @@
        "_look": "sheet:b2_c187.png",
        "condition": [
         "pd_larry"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Nemona",
+       "action": "EVENT",
+       "_look": "sheet:pd_nemona.png",
+       "event": {
+        "flag": "pd_nemona_3",
+        "heal": true,
+        "lines": [
+         "Nemona: There you are! Your third Gym - I came running!",
+         "Nemona: Before the test - let's battle! I want to see how strong your team's gotten!"
+        ],
+        "battle": {
+         "name": "Nemona",
+         "class": "PKMN_TRAINER",
+         "sprite": "nemona.png",
+         "team": [
+          744,
+          921,
+          913
+         ],
+         "levels": [
+          21,
+          21,
+          22
+         ],
+         "team_choice": {
+          "906": [
+           744,
+           921,
+           913
+          ],
+          "909": [
+           744,
+           921,
+           907
+          ],
+          "912": [
+           744,
+           921,
+           910
+          ]
+         },
+         "tera_choice": {
+          "906": [
+           null,
+           null,
+           "WATER"
+          ],
+          "909": [
+           null,
+           null,
+           "GRASS"
+          ],
+          "912": [
+           null,
+           null,
+           "FIRE"
+          ]
+         },
+         "rewards": {
+          "FULL_HEAL": 3
+         },
+         "dialogue": {
+          "player_won": [
+           "Nemona: Wow! You keep getting better! Here - some Full Heals for the Gym Test."
+          ],
+          "player_lost": [
+           "Nemona: Ha, I won! Take these Full Heals anyway - good luck with the Gym!"
+          ]
+         }
+        }
+       },
+       "_from_event": "paldea_nemona_3",
+       "condition": [
+        "world:paldea_story:badges_2",
+        "not:world:paldea_story:badges_5",
+        "not:pd_nemona_3",
+        "not:pd_larry"
+       ]
+      },
+      {
+       "text": "Nemona",
+       "action": "EVENT",
+       "_look": "sheet:pd_nemona.png",
+       "event": {
+        "flag": "pd_nemona_5",
+        "heal": true,
+        "lines": [
+         "Nemona: Five Badges! Okay, that battle you promised me - right now!",
+         "Geeta: Don't mind me. I'll heal your team first. Show me what you can do."
+        ],
+        "battle": {
+         "name": "Nemona",
+         "class": "PKMN_TRAINER",
+         "sprite": "nemona.png",
+         "team": [
+          745,
+          704,
+          922,
+          914
+         ],
+         "levels": [
+          36,
+          36,
+          36,
+          37
+         ],
+         "team_choice": {
+          "906": [
+           745,
+           704,
+           922,
+           914
+          ],
+          "909": [
+           745,
+           704,
+           922,
+           908
+          ],
+          "912": [
+           745,
+           704,
+           922,
+           911
+          ]
+         },
+         "tera_choice": {
+          "906": [
+           null,
+           null,
+           null,
+           "WATER"
+          ],
+          "909": [
+           null,
+           null,
+           null,
+           "GRASS"
+          ],
+          "912": [
+           null,
+           null,
+           null,
+           "FIRE"
+          ]
+         },
+         "rewards": {
+          "TM171": 1
+         },
+         "dialogue": {
+          "player_won": [
+           "Nemona: That was SO good! You're the best rival ever!",
+           "Geeta: Impressive. Take this - Tera Blast. It takes on your Tera Type when you Terastallize.",
+           "Geeta: I look forward to seeing you at the League."
+          ],
+          "player_lost": [
+           "Nemona: Yes! But wow, that was close. Again soon, okay?",
+           "Geeta: Take this Tera Blast TM anyway. I'll be watching."
+          ]
+         }
+        }
+       },
+       "_from_event": "paldea_nemona_5",
+       "condition": [
+        "world:paldea_story:badges_5",
+        "not:pd_nemona_5",
+        "not:pd_larry"
+       ]
+      },
+      {
+       "text": "Nemona",
+       "action": "EVENT",
+       "_look": "sheet:pd_nemona.png",
+       "event": {
+        "flag": "pd_nemona_7",
+        "heal": true,
+        "lines": [
+         "Nemona: There you are! Six Badges - that means it's time for our next battle!",
+         "Nemona: I've been training nonstop. Don't go easy on me!"
+        ],
+        "battle": {
+         "name": "Nemona",
+         "class": "PKMN_TRAINER",
+         "sprite": "nemona.png",
+         "team": [
+          745,
+          705,
+          923,
+          914
+         ],
+         "levels": [
+          42,
+          42,
+          42,
+          43
+         ],
+         "team_choice": {
+          "906": [
+           745,
+           705,
+           923,
+           914
+          ],
+          "909": [
+           745,
+           705,
+           923,
+           908
+          ],
+          "912": [
+           745,
+           705,
+           923,
+           911
+          ]
+         },
+         "tera_choice": {
+          "906": [
+           null,
+           null,
+           null,
+           "WATER"
+          ],
+          "909": [
+           null,
+           null,
+           null,
+           "GRASS"
+          ],
+          "912": [
+           null,
+           null,
+           null,
+           "FIRE"
+          ]
+         },
+         "rewards": {
+          "MAX_POTION": 3
+         },
+         "dialogue": {
+          "player_won": [
+           "Nemona: Wow... you just keep getting stronger! I love it!",
+           "Nemona: Here, take these Max Potions. One more Gym after this one - go get it!"
+          ],
+          "player_lost": [
+           "Nemona: Got you this time! Here, take these Max Potions anyway.",
+           "Nemona: Rest up and go show this Gym what you've got!"
+          ]
+         }
+        }
+       },
+       "_from_event": "paldea_nemona_7",
+       "condition": [
+        "world:paldea_story:badges_6",
+        "pd_nemona_5",
+        "not:pd_nemona_7",
+        "not:pd_larry"
        ]
       }
      ]
@@ -2862400,7 +2864059,7 @@
      "cc......N......ccc",
      "cc.............ccc",
      "cc.............ccc",
-     "cc....N.........cc",
+     "cc....N.....N...cc",
      "c....c..........cc",
      "c.ccccc....ccccccc",
      "c......c........cc",
@@ -2862503,6 +2864162,267 @@
        "_look": "sheet:g5_jacq.png",
        "condition": [
         "pd_jacq_egg",
+        "not:pd_ryme"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Nemona",
+       "action": "EVENT",
+       "_look": "sheet:pd_nemona.png",
+       "event": {
+        "flag": "pd_nemona_3",
+        "heal": true,
+        "lines": [
+         "Nemona: There you are! Your third Gym - I came running!",
+         "Nemona: Before the test - let's battle! I want to see how strong your team's gotten!"
+        ],
+        "battle": {
+         "name": "Nemona",
+         "class": "PKMN_TRAINER",
+         "sprite": "nemona.png",
+         "team": [
+          744,
+          921,
+          913
+         ],
+         "levels": [
+          21,
+          21,
+          22
+         ],
+         "team_choice": {
+          "906": [
+           744,
+           921,
+           913
+          ],
+          "909": [
+           744,
+           921,
+           907
+          ],
+          "912": [
+           744,
+           921,
+           910
+          ]
+         },
+         "tera_choice": {
+          "906": [
+           null,
+           null,
+           "WATER"
+          ],
+          "909": [
+           null,
+           null,
+           "GRASS"
+          ],
+          "912": [
+           null,
+           null,
+           "FIRE"
+          ]
+         },
+         "rewards": {
+          "FULL_HEAL": 3
+         },
+         "dialogue": {
+          "player_won": [
+           "Nemona: Wow! You keep getting better! Here - some Full Heals for the Gym Test."
+          ],
+          "player_lost": [
+           "Nemona: Ha, I won! Take these Full Heals anyway - good luck with the Gym!"
+          ]
+         }
+        }
+       },
+       "_from_event": "paldea_nemona_3",
+       "condition": [
+        "world:paldea_story:badges_2",
+        "not:world:paldea_story:badges_5",
+        "not:pd_nemona_3",
+        "not:pd_ryme"
+       ]
+      },
+      {
+       "text": "Nemona",
+       "action": "EVENT",
+       "_look": "sheet:pd_nemona.png",
+       "event": {
+        "flag": "pd_nemona_5",
+        "heal": true,
+        "lines": [
+         "Nemona: Five Badges! Okay, that battle you promised me - right now!",
+         "Geeta: Don't mind me. I'll heal your team first. Show me what you can do."
+        ],
+        "battle": {
+         "name": "Nemona",
+         "class": "PKMN_TRAINER",
+         "sprite": "nemona.png",
+         "team": [
+          745,
+          704,
+          922,
+          914
+         ],
+         "levels": [
+          36,
+          36,
+          36,
+          37
+         ],
+         "team_choice": {
+          "906": [
+           745,
+           704,
+           922,
+           914
+          ],
+          "909": [
+           745,
+           704,
+           922,
+           908
+          ],
+          "912": [
+           745,
+           704,
+           922,
+           911
+          ]
+         },
+         "tera_choice": {
+          "906": [
+           null,
+           null,
+           null,
+           "WATER"
+          ],
+          "909": [
+           null,
+           null,
+           null,
+           "GRASS"
+          ],
+          "912": [
+           null,
+           null,
+           null,
+           "FIRE"
+          ]
+         },
+         "rewards": {
+          "TM171": 1
+         },
+         "dialogue": {
+          "player_won": [
+           "Nemona: That was SO good! You're the best rival ever!",
+           "Geeta: Impressive. Take this - Tera Blast. It takes on your Tera Type when you Terastallize.",
+           "Geeta: I look forward to seeing you at the League."
+          ],
+          "player_lost": [
+           "Nemona: Yes! But wow, that was close. Again soon, okay?",
+           "Geeta: Take this Tera Blast TM anyway. I'll be watching."
+          ]
+         }
+        }
+       },
+       "_from_event": "paldea_nemona_5",
+       "condition": [
+        "world:paldea_story:badges_5",
+        "not:pd_nemona_5"
+       ]
+      },
+      {
+       "text": "Nemona",
+       "action": "EVENT",
+       "_look": "sheet:pd_nemona.png",
+       "event": {
+        "flag": "pd_nemona_7",
+        "heal": true,
+        "lines": [
+         "Nemona: There you are! Six Badges - that means it's time for our next battle!",
+         "Nemona: I've been training nonstop. Don't go easy on me!"
+        ],
+        "battle": {
+         "name": "Nemona",
+         "class": "PKMN_TRAINER",
+         "sprite": "nemona.png",
+         "team": [
+          745,
+          705,
+          923,
+          914
+         ],
+         "levels": [
+          42,
+          42,
+          42,
+          43
+         ],
+         "team_choice": {
+          "906": [
+           745,
+           705,
+           923,
+           914
+          ],
+          "909": [
+           745,
+           705,
+           923,
+           908
+          ],
+          "912": [
+           745,
+           705,
+           923,
+           911
+          ]
+         },
+         "tera_choice": {
+          "906": [
+           null,
+           null,
+           null,
+           "WATER"
+          ],
+          "909": [
+           null,
+           null,
+           null,
+           "GRASS"
+          ],
+          "912": [
+           null,
+           null,
+           null,
+           "FIRE"
+          ]
+         },
+         "rewards": {
+          "MAX_POTION": 3
+         },
+         "dialogue": {
+          "player_won": [
+           "Nemona: Wow... you just keep getting stronger! I love it!",
+           "Nemona: Here, take these Max Potions. One more Gym after this one - go get it!"
+          ],
+          "player_lost": [
+           "Nemona: Got you this time! Here, take these Max Potions anyway.",
+           "Nemona: Rest up and go show this Gym what you've got!"
+          ]
+         }
+        }
+       },
+       "_from_event": "paldea_nemona_7",
+       "condition": [
+        "world:paldea_story:badges_6",
+        "pd_nemona_5",
+        "not:pd_nemona_7",
         "not:pd_ryme"
        ]
       }
@@ -2879614,22 +2881534,8 @@
       {
        "text": "Receptionist",
        "action": "EVENT",
-       "event": {
-        "lines": [
-         "Receptionist: Welcome to the Glaseado Gym! Come back once you've seven Badges."
-        ]
-       },
        "_look": "sheet:b2_c187.png",
        "condition": [
-        "not:pd_tulip"
-       ]
-      },
-      {
-       "text": "Receptionist",
-       "action": "EVENT",
-       "_look": "sheet:b2_c187.png",
-       "condition": [
-        "pd_tulip",
         "not:pd_slope_signup"
        ],
        "event": {
@@ -2879673,7 +2881579,7 @@
        "action": "EVENT",
        "event": {
         "lines": [
-         "Receptionist: Congratulations on the Ice Badge - all eight!"
+         "Receptionist: Congratulations on the Ice Badge!"
         ]
        },
        "_look": "sheet:b2_c187.png",
@@ -2879686,6 +2881592,265 @@
       {
        "text": "Nemona",
        "action": "EVENT",
+       "_look": "sheet:pd_nemona.png",
+       "event": {
+        "flag": "pd_nemona_3",
+        "heal": true,
+        "lines": [
+         "Nemona: There you are! Your third Gym - I came running!",
+         "Nemona: Before the test - let's battle! I want to see how strong your team's gotten!"
+        ],
+        "battle": {
+         "name": "Nemona",
+         "class": "PKMN_TRAINER",
+         "sprite": "nemona.png",
+         "team": [
+          744,
+          921,
+          913
+         ],
+         "levels": [
+          21,
+          21,
+          22
+         ],
+         "team_choice": {
+          "906": [
+           744,
+           921,
+           913
+          ],
+          "909": [
+           744,
+           921,
+           907
+          ],
+          "912": [
+           744,
+           921,
+           910
+          ]
+         },
+         "tera_choice": {
+          "906": [
+           null,
+           null,
+           "WATER"
+          ],
+          "909": [
+           null,
+           null,
+           "GRASS"
+          ],
+          "912": [
+           null,
+           null,
+           "FIRE"
+          ]
+         },
+         "rewards": {
+          "FULL_HEAL": 3
+         },
+         "dialogue": {
+          "player_won": [
+           "Nemona: Wow! You keep getting better! Here - some Full Heals for the Gym Test."
+          ],
+          "player_lost": [
+           "Nemona: Ha, I won! Take these Full Heals anyway - good luck with the Gym!"
+          ]
+         }
+        }
+       },
+       "_from_event": "paldea_nemona_3",
+       "condition": [
+        "world:paldea_story:badges_2",
+        "not:world:paldea_story:badges_5",
+        "not:pd_nemona_3",
+        "not:pd_grusha"
+       ]
+      },
+      {
+       "text": "Nemona",
+       "action": "EVENT",
+       "_look": "sheet:pd_nemona.png",
+       "event": {
+        "flag": "pd_nemona_5",
+        "heal": true,
+        "lines": [
+         "Nemona: Five Badges! Okay, that battle you promised me - right now!",
+         "Geeta: Don't mind me. I'll heal your team first. Show me what you can do."
+        ],
+        "battle": {
+         "name": "Nemona",
+         "class": "PKMN_TRAINER",
+         "sprite": "nemona.png",
+         "team": [
+          745,
+          704,
+          922,
+          914
+         ],
+         "levels": [
+          36,
+          36,
+          36,
+          37
+         ],
+         "team_choice": {
+          "906": [
+           745,
+           704,
+           922,
+           914
+          ],
+          "909": [
+           745,
+           704,
+           922,
+           908
+          ],
+          "912": [
+           745,
+           704,
+           922,
+           911
+          ]
+         },
+         "tera_choice": {
+          "906": [
+           null,
+           null,
+           null,
+           "WATER"
+          ],
+          "909": [
+           null,
+           null,
+           null,
+           "GRASS"
+          ],
+          "912": [
+           null,
+           null,
+           null,
+           "FIRE"
+          ]
+         },
+         "rewards": {
+          "TM171": 1
+         },
+         "dialogue": {
+          "player_won": [
+           "Nemona: That was SO good! You're the best rival ever!",
+           "Geeta: Impressive. Take this - Tera Blast. It takes on your Tera Type when you Terastallize.",
+           "Geeta: I look forward to seeing you at the League."
+          ],
+          "player_lost": [
+           "Nemona: Yes! But wow, that was close. Again soon, okay?",
+           "Geeta: Take this Tera Blast TM anyway. I'll be watching."
+          ]
+         }
+        }
+       },
+       "_from_event": "paldea_nemona_5",
+       "condition": [
+        "world:paldea_story:badges_5",
+        "not:pd_nemona_5"
+       ]
+      },
+      {
+       "text": "Nemona",
+       "action": "EVENT",
+       "_look": "sheet:pd_nemona.png",
+       "event": {
+        "flag": "pd_nemona_7",
+        "heal": true,
+        "lines": [
+         "Nemona: There you are! Six Badges - that means it's time for our next battle!",
+         "Nemona: I've been training nonstop. Don't go easy on me!"
+        ],
+        "battle": {
+         "name": "Nemona",
+         "class": "PKMN_TRAINER",
+         "sprite": "nemona.png",
+         "team": [
+          745,
+          705,
+          923,
+          914
+         ],
+         "levels": [
+          42,
+          42,
+          42,
+          43
+         ],
+         "team_choice": {
+          "906": [
+           745,
+           705,
+           923,
+           914
+          ],
+          "909": [
+           745,
+           705,
+           923,
+           908
+          ],
+          "912": [
+           745,
+           705,
+           923,
+           911
+          ]
+         },
+         "tera_choice": {
+          "906": [
+           null,
+           null,
+           null,
+           "WATER"
+          ],
+          "909": [
+           null,
+           null,
+           null,
+           "GRASS"
+          ],
+          "912": [
+           null,
+           null,
+           null,
+           "FIRE"
+          ]
+         },
+         "rewards": {
+          "MAX_POTION": 3
+         },
+         "dialogue": {
+          "player_won": [
+           "Nemona: Wow... you just keep getting stronger! I love it!",
+           "Nemona: Here, take these Max Potions. One more Gym after this one - go get it!"
+          ],
+          "player_lost": [
+           "Nemona: Got you this time! Here, take these Max Potions anyway.",
+           "Nemona: Rest up and go show this Gym what you've got!"
+          ]
+         }
+        }
+       },
+       "_from_event": "paldea_nemona_7",
+       "condition": [
+        "world:paldea_story:badges_6",
+        "pd_nemona_5",
+        "not:pd_nemona_7",
+        "not:pd_grusha"
+       ]
+      },
+      {
+       "text": "Nemona",
+       "action": "EVENT",
        "event": {
         "lines": [
          "Nemona: Your last Gym! No battle this time - I just want to watch you win it!"
@@ -2879693,8 +2881858,50 @@
        },
        "_look": "sheet:pd_nemona.png",
        "condition": [
-        "pd_tulip",
-        "not:pd_grusha"
+        "world:paldea_story:badges_7",
+        "not:pd_grusha",
+        {
+         "any": [
+          "not:world:paldea_story:badges_5",
+          "pd_nemona_5"
+         ]
+        },
+        {
+         "any": [
+          "not:world:paldea_story:badges_6",
+          "not:pd_nemona_5",
+          "pd_nemona_7",
+          "pd_grusha"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Nemona",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Nemona: The Ice Badge! Come and find me here once you've got all eight!"
+        ]
+       },
+       "_look": "sheet:pd_nemona.png",
+       "condition": [
+        "pd_grusha",
+        "not:world:paldea_story:badges_8",
+        {
+         "any": [
+          "not:world:paldea_story:badges_5",
+          "pd_nemona_5"
+         ]
+        },
+        {
+         "any": [
+          "not:world:paldea_story:badges_6",
+          "not:pd_nemona_5",
+          "pd_nemona_7",
+          "pd_grusha"
+         ]
+        }
        ]
       },
       {
@@ -2879703,7 +2881910,22 @@
        "_look": "sheet:pd_nemona.png",
        "condition": [
         "pd_grusha",
-        "not:pd_grusha_league"
+        "world:paldea_story:badges_8",
+        "not:pd_grusha_league",
+        {
+         "any": [
+          "not:world:paldea_story:badges_5",
+          "pd_nemona_5"
+         ]
+        },
+        {
+         "any": [
+          "not:world:paldea_story:badges_6",
+          "not:pd_nemona_5",
+          "pd_nemona_7",
+          "pd_grusha"
+         ]
+        }
        ],
        "event": {
         "lines": [
@@ -2879725,7 +2881947,21 @@
        },
        "_look": "sheet:pd_nemona.png",
        "condition": [
-        "pd_grusha_league"
+        "pd_grusha_league",
+        {
+         "any": [
+          "not:world:paldea_story:badges_5",
+          "pd_nemona_5"
+         ]
+        },
+        {
+         "any": [
+          "not:world:paldea_story:badges_6",
+          "not:pd_nemona_5",
+          "pd_nemona_7",
+          "pd_grusha"
+         ]
+        }
        ]
       }
      ],
@@ -2879740,7 +2881976,8 @@
        },
        "_look": "sheet:pd_geeta.png",
        "condition": [
-        "pd_grusha"
+        "pd_grusha",
+        "world:paldea_story:badges_8"
        ]
       }
      ]
@@ -2880686,15 +2882923,17 @@
         ],
         "player_lost": [
          "Nemona: Got you this time! Here, take these Max Potions anyway.",
-         "Nemona: Rest up and go show Tulip what you've got!"
+         "Nemona: Rest up and go show this Gym what you've got!"
         ]
        }
       }
      },
      "_from_event": "paldea_nemona_7",
      "condition": [
-      "pd_ryme",
-      "not:pd_nemona_7"
+      "world:paldea_story:badges_6",
+      "pd_nemona_5",
+      "not:pd_nemona_7",
+      "not:pd_tulip"
      ]
     },
     {
@@ -2880721,7 +2882960,9 @@
      },
      "_look": "sheet:pd_nemona.png",
      "condition": [
-      "pd_tulip"
+      "pd_tulip",
+      "world:paldea_story:badges_7",
+      "not:world:paldea_story:badges_8"
      ]
     }
    ],
@@ -2881894,7 +2884135,7 @@
      "cc......N......ccc",
      "cc.............ccc",
      "cc.............ccc",
-     "cc..............cc",
+     "cc....N.........cc",
      "c....c..........cc",
      "c.ccccc....ccccccc",
      "c......c........cc",
@@ -2881932,8 +2884173,10 @@
        },
        "_look": "sheet:pt_bfsw1.png",
        "condition": [
-        "pd_ryme",
-        "not:pd_nemona_7"
+        "world:paldea_story:badges_6",
+        "pd_nemona_5",
+        "not:pd_nemona_7",
+        "not:pd_tulip_signup"
        ]
       },
       {
@@ -2881941,7 +2884184,13 @@
        "action": "EVENT",
        "_look": "sheet:pt_bfsw1.png",
        "condition": [
-        "pd_nemona_7",
+        {
+         "any": [
+          "not:world:paldea_story:badges_6",
+          "not:pd_nemona_5",
+          "pd_nemona_7"
+         ]
+        },
         "not:pd_tulip_signup"
        ],
        "event": {
@@ -2881951,19 +2884200,6 @@
         ],
         "flag": "pd_tulip_signup"
        }
-      },
-      {
-       "text": "Receptionist",
-       "action": "EVENT",
-       "event": {
-        "lines": [
-         "Receptionist: Welcome to the Alfornada Gym! Come back once you've six Badges."
-        ]
-       },
-       "_look": "sheet:pt_bfsw1.png",
-       "condition": [
-        "not:pd_ryme"
-       ]
       },
       {
        "text": "Receptionist",
@@ -2881990,6 +2884226,177 @@
        "_look": "sheet:pt_bfsw1.png",
        "condition": [
         "pd_tulip"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Nemona",
+       "action": "EVENT",
+       "_look": "sheet:pd_nemona.png",
+       "event": {
+        "flag": "pd_nemona_3",
+        "heal": true,
+        "lines": [
+         "Nemona: There you are! Your third Gym - I came running!",
+         "Nemona: Before the test - let's battle! I want to see how strong your team's gotten!"
+        ],
+        "battle": {
+         "name": "Nemona",
+         "class": "PKMN_TRAINER",
+         "sprite": "nemona.png",
+         "team": [
+          744,
+          921,
+          913
+         ],
+         "levels": [
+          21,
+          21,
+          22
+         ],
+         "team_choice": {
+          "906": [
+           744,
+           921,
+           913
+          ],
+          "909": [
+           744,
+           921,
+           907
+          ],
+          "912": [
+           744,
+           921,
+           910
+          ]
+         },
+         "tera_choice": {
+          "906": [
+           null,
+           null,
+           "WATER"
+          ],
+          "909": [
+           null,
+           null,
+           "GRASS"
+          ],
+          "912": [
+           null,
+           null,
+           "FIRE"
+          ]
+         },
+         "rewards": {
+          "FULL_HEAL": 3
+         },
+         "dialogue": {
+          "player_won": [
+           "Nemona: Wow! You keep getting better! Here - some Full Heals for the Gym Test."
+          ],
+          "player_lost": [
+           "Nemona: Ha, I won! Take these Full Heals anyway - good luck with the Gym!"
+          ]
+         }
+        }
+       },
+       "_from_event": "paldea_nemona_3",
+       "condition": [
+        "world:paldea_story:badges_2",
+        "not:world:paldea_story:badges_5",
+        "not:pd_nemona_3",
+        "not:pd_tulip"
+       ]
+      },
+      {
+       "text": "Nemona",
+       "action": "EVENT",
+       "_look": "sheet:pd_nemona.png",
+       "event": {
+        "flag": "pd_nemona_5",
+        "heal": true,
+        "lines": [
+         "Nemona: Five Badges! Okay, that battle you promised me - right now!",
+         "Geeta: Don't mind me. I'll heal your team first. Show me what you can do."
+        ],
+        "battle": {
+         "name": "Nemona",
+         "class": "PKMN_TRAINER",
+         "sprite": "nemona.png",
+         "team": [
+          745,
+          704,
+          922,
+          914
+         ],
+         "levels": [
+          36,
+          36,
+          36,
+          37
+         ],
+         "team_choice": {
+          "906": [
+           745,
+           704,
+           922,
+           914
+          ],
+          "909": [
+           745,
+           704,
+           922,
+           908
+          ],
+          "912": [
+           745,
+           704,
+           922,
+           911
+          ]
+         },
+         "tera_choice": {
+          "906": [
+           null,
+           null,
+           null,
+           "WATER"
+          ],
+          "909": [
+           null,
+           null,
+           null,
+           "GRASS"
+          ],
+          "912": [
+           null,
+           null,
+           null,
+           "FIRE"
+          ]
+         },
+         "rewards": {
+          "TM171": 1
+         },
+         "dialogue": {
+          "player_won": [
+           "Nemona: That was SO good! You're the best rival ever!",
+           "Geeta: Impressive. Take this - Tera Blast. It takes on your Tera Type when you Terastallize.",
+           "Geeta: I look forward to seeing you at the League."
+          ],
+          "player_lost": [
+           "Nemona: Yes! But wow, that was close. Again soon, okay?",
+           "Geeta: Take this Tera Blast TM anyway. I'll be watching."
+          ]
+         }
+        }
+       },
+       "_from_event": "paldea_nemona_5",
+       "condition": [
+        "world:paldea_story:badges_5",
+        "not:pd_nemona_5"
        ]
       }
      ]
@@ -2911619,6 +2914026,14 @@
         "player_lost": [
          "Arven: The herb made it even tougher. Rest up and we'll go again."
         ]
+       },
+       "movesets": {
+        "977": [
+         "AQUA-TAIL",
+         "BODY-SLAM",
+         "WATER-PULSE",
+         "ORDER-UP"
+        ]
        }
       }
      },
@@ -2911954,6 +2914369,13 @@
         ],
         "player_lost": [
          "Arven: (on the phone) You okay? That thing's enormous. Heal up and try again."
+        ]
+       },
+       "movesets": {
+        "977": [
+         "AQUA-TAIL",
+         "BODY-SLAM",
+         "WATER-PULSE"
         ]
        }
       }
@@ -2916756,6 +2919178,44 @@
      ],
      "flag": "pd_ride_climb"
     }
+   },
+   {
+    "trigger": {
+     "zone": [
+      600,
+      395,
+      614,
+      409
+     ]
+    },
+    "condition": [
+     "pd_dondozo_1",
+     "not:pd_dondozo_2"
+    ],
+    "flag": "pd_dondozo_run",
+    "cast": [
+     {
+      "sheet": "mon:977",
+      "from": [
+       603,
+       402
+      ],
+      "to": [
+       603,
+       402
+      ],
+      "lines": [
+       "(Dondozo gulps down the little Tatsugiri and dives! A huge wave rolls off to the west.)"
+      ],
+      "leave_path": [
+       [
+        481,
+        363
+       ]
+      ],
+      "shake": 700
+     }
+    ]
    },
    {
     "trigger": {
@@ -2925147,6 +2927607,116 @@
        "player_lost": [
         "Arven: That thing's tough. Let's regroup and try again."
        ]
+      },
+      "movesets": {
+       "970": [
+        "SLUDGE-WAVE",
+        "ACID-ARMOR",
+        "POWER-GEM",
+        "ROCK-SLIDE"
+       ]
+      },
+      "titan": 0,
+      "titan_partner": null,
+      "battle_options": {
+       "double": true,
+       "partner": {
+        "name": "Nemona",
+        "class": "PKMN_TRAINER",
+        "sprite": "nemona.png",
+        "team": [
+         745,
+         706,
+         982,
+         968,
+         923,
+         914
+        ],
+        "team_choice": {
+         "906": [
+          745,
+          706,
+          982,
+          968,
+          923,
+          914
+         ],
+         "909": [
+          745,
+          706,
+          982,
+          968,
+          923,
+          908
+         ],
+         "912": [
+          745,
+          706,
+          982,
+          968,
+          923,
+          911
+         ]
+        },
+        "levels": [
+         65,
+         65,
+         65,
+         65,
+         65,
+         66
+        ],
+        "movesets": {
+         "745": [
+          "ACCELEROCK",
+          "DRILL-RUN",
+          "STONE-EDGE",
+          "STEALTH-ROCK"
+         ],
+         "706": [
+          "DRAGON-PULSE",
+          "MUDDY-WATER",
+          "ICE-BEAM",
+          "SLUDGE-BOMB"
+         ],
+         "982": [
+          "HYPER-DRILL",
+          "DRILL-RUN",
+          "DRAGON-RUSH",
+          "COIL"
+         ],
+         "968": [
+          "IRON-TAIL",
+          "BODY-PRESS",
+          "EARTHQUAKE",
+          "ROCK-BLAST"
+         ],
+         "923": [
+          "DOUBLE-SHOCK",
+          "CLOSE-COMBAT",
+          "ICE-PUNCH",
+          "QUICK-ATTACK"
+         ],
+         "914": [
+          "AQUA-STEP",
+          "BRICK-BREAK",
+          "AERIAL-ACE",
+          "ICE-SPINNER"
+         ],
+         "908": [
+          "FLOWER-TRICK",
+          "THUNDER-PUNCH",
+          "SHADOW-CLAW",
+          "PLAY-ROUGH"
+         ],
+         "911": [
+          "TORCH-SONG",
+          "EARTH-POWER",
+          "SHADOW-BALL",
+          "SNARL"
+         ]
+        }
+       }
       }
      }
     },
@@ -2926132,6 +2928702,78 @@
         "player_lost": [
          "Penny: Let's back off and heal. Then try again."
         ]
+       },
+       "movesets": {
+        "985": [
+         "PSYCHIC-FANGS",
+         "HYPER-VOICE",
+         "PLAY-ROUGH",
+         "REST"
+        ]
+       },
+       "titan": 0,
+       "titan_partner": null,
+       "battle_options": {
+        "double": true,
+        "partner": {
+         "name": "Penny",
+         "class": "PKMN_TRAINER",
+         "sprite": "penny.png",
+         "team": [
+          197,
+          134,
+          135,
+          136,
+          470,
+          700
+         ],
+         "levels": [
+          62,
+          62,
+          62,
+          62,
+          62,
+          63
+         ],
+         "movesets": {
+          "197": [
+           "DARK-PULSE",
+           "QUICK-ATTACK",
+           "BABY-DOLL-EYES",
+           "PSYCHIC"
+          ],
+          "134": [
+           "HYDRO-PUMP",
+           "QUICK-ATTACK",
+           "BABY-DOLL-EYES",
+           "AURORA-BEAM"
+          ],
+          "135": [
+           "THUNDER",
+           "QUICK-ATTACK",
+           "BABY-DOLL-EYES",
+           "PIN-MISSILE"
+          ],
+          "136": [
+           "FLARE-BLITZ",
+           "QUICK-ATTACK",
+           "BABY-DOLL-EYES",
+           "FIRE-SPIN"
+          ],
+          "470": [
+           "LEAF-BLADE",
+           "QUICK-ATTACK",
+           "BABY-DOLL-EYES",
+           "X-SCISSOR"
+          ],
+          "700": [
+           "MOONBLAST",
+           "QUICK-ATTACK",
+           "BABY-DOLL-EYES",
+           "SHADOW-BALL"
+          ]
+         }
+        }
        }
       }
      },
@@ -2926173,6 +2928815,78 @@
         "player_lost": [
          "Penny: Let's back off and heal. Then try again."
         ]
+       },
+       "movesets": {
+        "991": [
+         "ICE-BEAM",
+         "FLIP-TURN",
+         "FREEZE-DRY",
+         "HELPING-HAND"
+        ]
+       },
+       "titan": 0,
+       "titan_partner": null,
+       "battle_options": {
+        "double": true,
+        "partner": {
+         "name": "Penny",
+         "class": "PKMN_TRAINER",
+         "sprite": "penny.png",
+         "team": [
+          197,
+          134,
+          135,
+          136,
+          470,
+          700
+         ],
+         "levels": [
+          62,
+          62,
+          62,
+          62,
+          62,
+          63
+         ],
+         "movesets": {
+          "197": [
+           "DARK-PULSE",
+           "QUICK-ATTACK",
+           "BABY-DOLL-EYES",
+           "PSYCHIC"
+          ],
+          "134": [
+           "HYDRO-PUMP",
+           "QUICK-ATTACK",
+           "BABY-DOLL-EYES",
+           "AURORA-BEAM"
+          ],
+          "135": [
+           "THUNDER",
+           "QUICK-ATTACK",
+           "BABY-DOLL-EYES",
+           "PIN-MISSILE"
+          ],
+          "136": [
+           "FLARE-BLITZ",
+           "QUICK-ATTACK",
+           "BABY-DOLL-EYES",
+           "FIRE-SPIN"
+          ],
+          "470": [
+           "LEAF-BLADE",
+           "QUICK-ATTACK",
+           "BABY-DOLL-EYES",
+           "X-SCISSOR"
+          ],
+          "700": [
+           "MOONBLAST",
+           "QUICK-ATTACK",
+           "BABY-DOLL-EYES",
+           "SHADOW-BALL"
+          ]
+         }
+        }
        }
       }
      },
@@ -2926248,6 +2928962,78 @@
         "player_lost": [
          "Nemona: Ow... let's heal up and go again!"
         ]
+       },
+       "movesets": {
+        "984": [
+         "GIGA-IMPACT",
+         "EARTHQUAKE",
+         "KNOCK-OFF",
+         "STOMPING-TANTRUM"
+        ]
+       },
+       "titan": 0,
+       "titan_partner": null,
+       "battle_options": {
+        "double": true,
+        "partner": {
+         "name": "Arven",
+         "class": "PKMN_TRAINER",
+         "sprite": "arven.png",
+         "team": [
+          943,
+          91,
+          952,
+          949,
+          934,
+          820
+         ],
+         "levels": [
+          63,
+          62,
+          62,
+          62,
+          62,
+          62
+         ],
+         "movesets": {
+          "943": [
+           "CRUNCH",
+           "PLAY-ROUGH",
+           "PSYCHIC-FANGS",
+           "FIRE-FANG"
+          ],
+          "91": [
+           "ROCK-BLAST",
+           "ICICLE-SPEAR",
+           "LIQUIDATION",
+           "LIGHT-SCREEN"
+          ],
+          "952": [
+           "FIRE-BLAST",
+           "ENERGY-BALL",
+           "ZEN-HEADBUTT",
+           "CRUNCH"
+          ],
+          "949": [
+           "POWER-WHIP",
+           "EARTH-POWER",
+           "SPORE",
+           "SLUDGE-BOMB"
+          ],
+          "934": [
+           "STONE-EDGE",
+           "EARTHQUAKE",
+           "BODY-PRESS",
+           "STEALTH-ROCK"
+          ],
+          "820": [
+           "BULLET-SEED",
+           "PSYCHIC-FANGS",
+           "BODY-SLAM",
+           "EARTHQUAKE"
+          ]
+         }
+        }
        }
       }
      },
@@ -2926289,6 +2929075,78 @@
         "player_lost": [
          "Nemona: Ow... let's heal up and go again!"
         ]
+       },
+       "movesets": {
+        "990": [
+         "HEAVY-SLAM",
+         "EARTHQUAKE",
+         "KNOCK-OFF",
+         "STOMPING-TANTRUM"
+        ]
+       },
+       "titan": 0,
+       "titan_partner": null,
+       "battle_options": {
+        "double": true,
+        "partner": {
+         "name": "Arven",
+         "class": "PKMN_TRAINER",
+         "sprite": "arven.png",
+         "team": [
+          943,
+          91,
+          952,
+          949,
+          934,
+          820
+         ],
+         "levels": [
+          63,
+          62,
+          62,
+          62,
+          62,
+          62
+         ],
+         "movesets": {
+          "943": [
+           "CRUNCH",
+           "PLAY-ROUGH",
+           "PSYCHIC-FANGS",
+           "FIRE-FANG"
+          ],
+          "91": [
+           "ROCK-BLAST",
+           "ICICLE-SPEAR",
+           "LIQUIDATION",
+           "LIGHT-SCREEN"
+          ],
+          "952": [
+           "FIRE-BLAST",
+           "ENERGY-BALL",
+           "ZEN-HEADBUTT",
+           "CRUNCH"
+          ],
+          "949": [
+           "POWER-WHIP",
+           "EARTH-POWER",
+           "SPORE",
+           "SLUDGE-BOMB"
+          ],
+          "934": [
+           "STONE-EDGE",
+           "EARTHQUAKE",
+           "BODY-PRESS",
+           "STEALTH-ROCK"
+          ],
+          "820": [
+           "BULLET-SEED",
+           "PSYCHIC-FANGS",
+           "BODY-SLAM",
+           "EARTHQUAKE"
+          ]
+         }
+        }
        }
       }
      },
@@ -2927370,36 +2930228,141 @@
      ]
     },
     {
-     "text": "Paradox Pokemon",
+     "text": "Great Tusk",
      "action": "EVENT",
-     "_look": "mon:986",
+     "_look": "mon:984",
      "event": {
-      "flag": "pd_zero_lab_open",
+      "flag": "pd_zero_door_1",
       "heal": true,
       "battle": {
-       "name": "Paradox Pokemon",
+       "name": "Great Tusk",
        "class": "POKEMON",
        "sprite": "mon:984",
        "team": [
-        984,
-        986,
-        987
+        984
        ],
        "levels": [
-        64,
-        64,
         64
        ],
+       "movesets": {
+        "984": [
+         "GIGA-IMPACT",
+         "EARTHQUAKE",
+         "KNOCK-OFF",
+         "CLOSE-COMBAT"
+        ]
+       },
        "rewards": {
-        "balls": 5
+        "balls": 1
        },
        "is_boss_battle": true,
        "no_catch": true,
+       "titan": 0,
+       "titan_partner": null,
+       "battle_options": {
+        "double": true,
+        "partner": {
+         "name": "Nemona",
+         "class": "PKMN_TRAINER",
+         "sprite": "nemona.png",
+         "team": [
+          745,
+          706,
+          982,
+          968,
+          923,
+          914
+         ],
+         "team_choice": {
+          "906": [
+           745,
+           706,
+           982,
+           968,
+           923,
+           914
+          ],
+          "909": [
+           745,
+           706,
+           982,
+           968,
+           923,
+           908
+          ],
+          "912": [
+           745,
+           706,
+           982,
+           968,
+           923,
+           911
+          ]
+         },
+         "levels": [
+          65,
+          65,
+          65,
+          65,
+          65,
+          66
+         ],
+         "movesets": {
+          "745": [
+           "ACCELEROCK",
+           "DRILL-RUN",
+           "STONE-EDGE",
+           "STEALTH-ROCK"
+          ],
+          "706": [
+           "DRAGON-PULSE",
+           "MUDDY-WATER",
+           "ICE-BEAM",
+           "SLUDGE-BOMB"
+          ],
+          "982": [
+           "HYPER-DRILL",
+           "DRILL-RUN",
+           "DRAGON-RUSH",
+           "COIL"
+          ],
+          "968": [
+           "IRON-TAIL",
+           "BODY-PRESS",
+           "EARTHQUAKE",
+           "ROCK-BLAST"
+          ],
+          "923": [
+           "DOUBLE-SHOCK",
+           "CLOSE-COMBAT",
+           "ICE-PUNCH",
+           "QUICK-ATTACK"
+          ],
+          "914": [
+           "AQUA-STEP",
+           "BRICK-BREAK",
+           "AERIAL-ACE",
+           "ICE-SPINNER"
+          ],
+          "908": [
+           "FLOWER-TRICK",
+           "THUNDER-PUNCH",
+           "SHADOW-CLAW",
+           "PLAY-ROUGH"
+          ],
+          "911": [
+           "TORCH-SONG",
+           "EARTH-POWER",
+           "SHADOW-BALL",
+           "SNARL"
+          ]
+         }
+        }
+       },
        "dialogue": {
         "player_won": [
-         "The Paradox Pokemon fell back - but more are coming!",
-         "Nemona: Go on, get inside! We'll hold them off out here!",
-         "Arven: Go! The Professor's waiting!"
+         "Nemona: One down! They just keep coming!",
+         "Penny: My turn, I guess. ...Stay close, okay?"
         ],
         "player_lost": [
          "Penny: There's too many! Heal up - we'll go again together."
@@ -2927414,41 +2930377,383 @@
       "pd_zero_lock3",
       "pd_zero_lock4",
       "not:pd_zero_lab_open",
-      "world:paldea_story:scarlet"
+      "world:paldea_story:scarlet",
+      "not:pd_zero_door_1"
      ],
      "no_tag": true
     },
     {
-     "text": "Paradox Pokemon",
+     "text": "Brute Bonnet",
      "action": "EVENT",
-     "_look": "mon:992",
+     "_look": "mon:986",
+     "event": {
+      "flag": "pd_zero_door_2",
+      "heal": true,
+      "battle": {
+       "name": "Brute Bonnet",
+       "class": "POKEMON",
+       "sprite": "mon:986",
+       "team": [
+        986
+       ],
+       "levels": [
+        64
+       ],
+       "movesets": {
+        "986": [
+         "SPORE",
+         "SUCKER-PUNCH",
+         "GIGA-DRAIN",
+         "THRASH"
+        ]
+       },
+       "rewards": {
+        "balls": 2
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "titan": 0,
+       "titan_partner": null,
+       "battle_options": {
+        "double": true,
+        "partner": {
+         "name": "Penny",
+         "class": "PKMN_TRAINER",
+         "sprite": "penny.png",
+         "team": [
+          197,
+          134,
+          135,
+          136,
+          470,
+          700
+         ],
+         "levels": [
+          62,
+          62,
+          62,
+          62,
+          62,
+          63
+         ],
+         "movesets": {
+          "197": [
+           "DARK-PULSE",
+           "QUICK-ATTACK",
+           "BABY-DOLL-EYES",
+           "PSYCHIC"
+          ],
+          "134": [
+           "HYDRO-PUMP",
+           "QUICK-ATTACK",
+           "BABY-DOLL-EYES",
+           "AURORA-BEAM"
+          ],
+          "135": [
+           "THUNDER",
+           "QUICK-ATTACK",
+           "BABY-DOLL-EYES",
+           "PIN-MISSILE"
+          ],
+          "136": [
+           "FLARE-BLITZ",
+           "QUICK-ATTACK",
+           "BABY-DOLL-EYES",
+           "FIRE-SPIN"
+          ],
+          "470": [
+           "LEAF-BLADE",
+           "QUICK-ATTACK",
+           "BABY-DOLL-EYES",
+           "X-SCISSOR"
+          ],
+          "700": [
+           "MOONBLAST",
+           "QUICK-ATTACK",
+           "BABY-DOLL-EYES",
+           "SHADOW-BALL"
+          ]
+         }
+        }
+       },
+       "dialogue": {
+        "player_won": [
+         "Penny: Did... did we do it?",
+         "Arven: There's one more! Mabosstiff, with me!"
+        ],
+        "player_lost": [
+         "Penny: There's too many! Heal up - we'll go again together."
+        ]
+       }
+      }
+     },
+     "_from_event": "paldea_zero_lab_door_2",
+     "condition": [
+      "pd_zero_lock1",
+      "pd_zero_lock2",
+      "pd_zero_lock3",
+      "pd_zero_lock4",
+      "not:pd_zero_lab_open",
+      "world:paldea_story:scarlet",
+      "pd_zero_door_1",
+      "not:pd_zero_door_2"
+     ],
+     "no_tag": true
+    },
+    {
+     "text": "Flutter Mane",
+     "action": "EVENT",
+     "_look": "mon:987",
      "event": {
       "flag": "pd_zero_lab_open",
       "heal": true,
       "battle": {
-       "name": "Paradox Pokemon",
+       "name": "Flutter Mane",
        "class": "POKEMON",
-       "sprite": "mon:990",
+       "sprite": "mon:987",
        "team": [
-        990,
-        992,
-        993
+        987
        ],
        "levels": [
-        64,
-        64,
         64
        ],
+       "movesets": {
+        "987": [
+         "PSYSHOCK",
+         "POWER-GEM",
+         "MYSTICAL-FIRE",
+         "SHADOW-BALL"
+        ]
+       },
        "rewards": {
-        "balls": 5
+        "balls": 2
        },
        "is_boss_battle": true,
        "no_catch": true,
+       "titan": 0,
+       "titan_partner": null,
+       "battle_options": {
+        "double": true,
+        "partner": {
+         "name": "Arven",
+         "class": "PKMN_TRAINER",
+         "sprite": "arven.png",
+         "team": [
+          943,
+          91,
+          952,
+          949,
+          934,
+          820
+         ],
+         "levels": [
+          63,
+          62,
+          62,
+          62,
+          62,
+          62
+         ],
+         "movesets": {
+          "943": [
+           "CRUNCH",
+           "PLAY-ROUGH",
+           "PSYCHIC-FANGS",
+           "FIRE-FANG"
+          ],
+          "91": [
+           "ROCK-BLAST",
+           "ICICLE-SPEAR",
+           "LIQUIDATION",
+           "LIGHT-SCREEN"
+          ],
+          "952": [
+           "FIRE-BLAST",
+           "ENERGY-BALL",
+           "ZEN-HEADBUTT",
+           "CRUNCH"
+          ],
+          "949": [
+           "POWER-WHIP",
+           "EARTH-POWER",
+           "SPORE",
+           "SLUDGE-BOMB"
+          ],
+          "934": [
+           "STONE-EDGE",
+           "EARTHQUAKE",
+           "BODY-PRESS",
+           "STEALTH-ROCK"
+          ],
+          "820": [
+           "BULLET-SEED",
+           "PSYCHIC-FANGS",
+           "BODY-SLAM",
+           "EARTHQUAKE"
+          ]
+         }
+        }
+       },
        "dialogue": {
         "player_won": [
          "The Paradox Pokemon fell back - but more are coming!",
          "Nemona: Go on, get inside! We'll hold them off out here!",
          "Arven: Go! The Professor's waiting!"
+        ],
+        "player_lost": [
+         "Penny: There's too many! Heal up - we'll go again together."
+        ]
+       }
+      }
+     },
+     "_from_event": "paldea_zero_lab_door_3",
+     "condition": [
+      "pd_zero_lock1",
+      "pd_zero_lock2",
+      "pd_zero_lock3",
+      "pd_zero_lock4",
+      "not:pd_zero_lab_open",
+      "world:paldea_story:scarlet",
+      "pd_zero_door_2"
+     ],
+     "no_tag": true
+    },
+    {
+     "text": "Iron Treads",
+     "action": "EVENT",
+     "_look": "mon:990",
+     "event": {
+      "flag": "pd_zero_door_1",
+      "heal": true,
+      "battle": {
+       "name": "Iron Treads",
+       "class": "POKEMON",
+       "sprite": "mon:990",
+       "team": [
+        990
+       ],
+       "levels": [
+        64
+       ],
+       "movesets": {
+        "990": [
+         "HEAVY-SLAM",
+         "EARTHQUAKE",
+         "KNOCK-OFF",
+         "WILD-CHARGE"
+        ]
+       },
+       "rewards": {
+        "balls": 1
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "titan": 0,
+       "titan_partner": null,
+       "battle_options": {
+        "double": true,
+        "partner": {
+         "name": "Nemona",
+         "class": "PKMN_TRAINER",
+         "sprite": "nemona.png",
+         "team": [
+          745,
+          706,
+          982,
+          968,
+          923,
+          914
+         ],
+         "team_choice": {
+          "906": [
+           745,
+           706,
+           982,
+           968,
+           923,
+           914
+          ],
+          "909": [
+           745,
+           706,
+           982,
+           968,
+           923,
+           908
+          ],
+          "912": [
+           745,
+           706,
+           982,
+           968,
+           923,
+           911
+          ]
+         },
+         "levels": [
+          65,
+          65,
+          65,
+          65,
+          65,
+          66
+         ],
+         "movesets": {
+          "745": [
+           "ACCELEROCK",
+           "DRILL-RUN",
+           "STONE-EDGE",
+           "STEALTH-ROCK"
+          ],
+          "706": [
+           "DRAGON-PULSE",
+           "MUDDY-WATER",
+           "ICE-BEAM",
+           "SLUDGE-BOMB"
+          ],
+          "982": [
+           "HYPER-DRILL",
+           "DRILL-RUN",
+           "DRAGON-RUSH",
+           "COIL"
+          ],
+          "968": [
+           "IRON-TAIL",
+           "BODY-PRESS",
+           "EARTHQUAKE",
+           "ROCK-BLAST"
+          ],
+          "923": [
+           "DOUBLE-SHOCK",
+           "CLOSE-COMBAT",
+           "ICE-PUNCH",
+           "QUICK-ATTACK"
+          ],
+          "914": [
+           "AQUA-STEP",
+           "BRICK-BREAK",
+           "AERIAL-ACE",
+           "ICE-SPINNER"
+          ],
+          "908": [
+           "FLOWER-TRICK",
+           "THUNDER-PUNCH",
+           "SHADOW-CLAW",
+           "PLAY-ROUGH"
+          ],
+          "911": [
+           "TORCH-SONG",
+           "EARTH-POWER",
+           "SHADOW-BALL",
+           "SNARL"
+          ]
+         }
+        }
+       },
+       "dialogue": {
+        "player_won": [
+         "Nemona: One down! They just keep coming!",
+         "Penny: My turn, I guess. ...Stay close, okay?"
         ],
         "player_lost": [
          "Penny: There's too many! Heal up - we'll go again together."
@@ -2927463,7 +2930768,244 @@
       "pd_zero_lock3",
       "pd_zero_lock4",
       "not:pd_zero_lab_open",
-      "world:paldea_story:violet"
+      "world:paldea_story:violet",
+      "not:pd_zero_door_1"
+     ],
+     "no_tag": true
+    },
+    {
+     "text": "Iron Hands",
+     "action": "EVENT",
+     "_look": "mon:992",
+     "event": {
+      "flag": "pd_zero_door_2",
+      "heal": true,
+      "battle": {
+       "name": "Iron Hands",
+       "class": "POKEMON",
+       "sprite": "mon:992",
+       "team": [
+        992
+       ],
+       "levels": [
+        64
+       ],
+       "movesets": {
+        "992": [
+         "CLOSE-COMBAT",
+         "WILD-CHARGE",
+         "CHARGE",
+         "SEISMIC-TOSS"
+        ]
+       },
+       "rewards": {
+        "balls": 2
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "titan": 0,
+       "titan_partner": null,
+       "battle_options": {
+        "double": true,
+        "partner": {
+         "name": "Penny",
+         "class": "PKMN_TRAINER",
+         "sprite": "penny.png",
+         "team": [
+          197,
+          134,
+          135,
+          136,
+          470,
+          700
+         ],
+         "levels": [
+          62,
+          62,
+          62,
+          62,
+          62,
+          63
+         ],
+         "movesets": {
+          "197": [
+           "DARK-PULSE",
+           "QUICK-ATTACK",
+           "BABY-DOLL-EYES",
+           "PSYCHIC"
+          ],
+          "134": [
+           "HYDRO-PUMP",
+           "QUICK-ATTACK",
+           "BABY-DOLL-EYES",
+           "AURORA-BEAM"
+          ],
+          "135": [
+           "THUNDER",
+           "QUICK-ATTACK",
+           "BABY-DOLL-EYES",
+           "PIN-MISSILE"
+          ],
+          "136": [
+           "FLARE-BLITZ",
+           "QUICK-ATTACK",
+           "BABY-DOLL-EYES",
+           "FIRE-SPIN"
+          ],
+          "470": [
+           "LEAF-BLADE",
+           "QUICK-ATTACK",
+           "BABY-DOLL-EYES",
+           "X-SCISSOR"
+          ],
+          "700": [
+           "MOONBLAST",
+           "QUICK-ATTACK",
+           "BABY-DOLL-EYES",
+           "SHADOW-BALL"
+          ]
+         }
+        }
+       },
+       "dialogue": {
+        "player_won": [
+         "Penny: Did... did we do it?",
+         "Arven: There's one more! Mabosstiff, with me!"
+        ],
+        "player_lost": [
+         "Penny: There's too many! Heal up - we'll go again together."
+        ]
+       }
+      }
+     },
+     "_from_event": "paldea_zero_lab_door_2_v",
+     "condition": [
+      "pd_zero_lock1",
+      "pd_zero_lock2",
+      "pd_zero_lock3",
+      "pd_zero_lock4",
+      "not:pd_zero_lab_open",
+      "world:paldea_story:violet",
+      "pd_zero_door_1",
+      "not:pd_zero_door_2"
+     ],
+     "no_tag": true
+    },
+    {
+     "text": "Iron Jugulis",
+     "action": "EVENT",
+     "_look": "mon:993",
+     "event": {
+      "flag": "pd_zero_lab_open",
+      "heal": true,
+      "battle": {
+       "name": "Iron Jugulis",
+       "class": "POKEMON",
+       "sprite": "mon:993",
+       "team": [
+        993
+       ],
+       "levels": [
+        64
+       ],
+       "movesets": {
+        "993": [
+         "KNOCK-OFF",
+         "AIR-SLASH",
+         "HYPER-VOICE",
+         "CRUNCH"
+        ]
+       },
+       "rewards": {
+        "balls": 2
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "titan": 0,
+       "titan_partner": null,
+       "battle_options": {
+        "double": true,
+        "partner": {
+         "name": "Arven",
+         "class": "PKMN_TRAINER",
+         "sprite": "arven.png",
+         "team": [
+          943,
+          91,
+          952,
+          949,
+          934,
+          820
+         ],
+         "levels": [
+          63,
+          62,
+          62,
+          62,
+          62,
+          62
+         ],
+         "movesets": {
+          "943": [
+           "CRUNCH",
+           "PLAY-ROUGH",
+           "PSYCHIC-FANGS",
+           "FIRE-FANG"
+          ],
+          "91": [
+           "ROCK-BLAST",
+           "ICICLE-SPEAR",
+           "LIQUIDATION",
+           "LIGHT-SCREEN"
+          ],
+          "952": [
+           "FIRE-BLAST",
+           "ENERGY-BALL",
+           "ZEN-HEADBUTT",
+           "CRUNCH"
+          ],
+          "949": [
+           "POWER-WHIP",
+           "EARTH-POWER",
+           "SPORE",
+           "SLUDGE-BOMB"
+          ],
+          "934": [
+           "STONE-EDGE",
+           "EARTHQUAKE",
+           "BODY-PRESS",
+           "STEALTH-ROCK"
+          ],
+          "820": [
+           "BULLET-SEED",
+           "PSYCHIC-FANGS",
+           "BODY-SLAM",
+           "EARTHQUAKE"
+          ]
+         }
+        }
+       },
+       "dialogue": {
+        "player_won": [
+         "The Paradox Pokemon fell back - but more are coming!",
+         "Nemona: Go on, get inside! We'll hold them off out here!",
+         "Arven: Go! The Professor's waiting!"
+        ],
+        "player_lost": [
+         "Penny: There's too many! Heal up - we'll go again together."
+        ]
+       }
+      }
+     },
+     "_from_event": "paldea_zero_lab_door_3_v",
+     "condition": [
+      "pd_zero_lock1",
+      "pd_zero_lock2",
+      "pd_zero_lock3",
+      "pd_zero_lock4",
+      "not:pd_zero_lab_open",
+      "world:paldea_story:violet",
+      "pd_zero_door_2"
      ],
      "no_tag": true
     }
@@ -2928251,6 +2931793,148 @@
     ]
    }
   ],
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      141,
+      169,
+      151,
+      179
+     ]
+    },
+    "condition": [
+     "pd_zero_lock1",
+     "pd_zero_lock2",
+     "pd_zero_lock3",
+     "pd_zero_lock4",
+     "pd_zero_door_1",
+     "not:pd_zero_door_2",
+     "world:paldea_story:scarlet"
+    ],
+    "flag": "pd_zero_door_2_on",
+    "cast": [
+     {
+      "sheet": "pd_penny.png",
+      "from": [
+       152,
+       176
+      ],
+      "to": "player",
+      "lines": [
+       "Penny: Another one's coming. Um... together, then!"
+      ],
+      "stay": true,
+      "then": "event:paldea_zero_lab_door_2"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      141,
+      169,
+      151,
+      179
+     ]
+    },
+    "condition": [
+     "pd_zero_lock1",
+     "pd_zero_lock2",
+     "pd_zero_lock3",
+     "pd_zero_lock4",
+     "pd_zero_door_2",
+     "not:pd_zero_lab_open",
+     "world:paldea_story:scarlet"
+    ],
+    "flag": "pd_zero_door_3_on",
+    "cast": [
+     {
+      "sheet": "pd_arven.png",
+      "from": [
+       152,
+       176
+      ],
+      "to": "player",
+      "lines": [
+       "Arven: Here comes the next! Let's send it packing!"
+      ],
+      "stay": true,
+      "then": "event:paldea_zero_lab_door_3"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      141,
+      169,
+      151,
+      179
+     ]
+    },
+    "condition": [
+     "pd_zero_lock1",
+     "pd_zero_lock2",
+     "pd_zero_lock3",
+     "pd_zero_lock4",
+     "pd_zero_door_1",
+     "not:pd_zero_door_2",
+     "world:paldea_story:violet"
+    ],
+    "flag": "pd_zero_door_2_on",
+    "cast": [
+     {
+      "sheet": "pd_penny.png",
+      "from": [
+       152,
+       176
+      ],
+      "to": "player",
+      "lines": [
+       "Penny: Another one's coming. Um... together, then!"
+      ],
+      "stay": true,
+      "then": "event:paldea_zero_lab_door_2_v"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      141,
+      169,
+      151,
+      179
+     ]
+    },
+    "condition": [
+     "pd_zero_lock1",
+     "pd_zero_lock2",
+     "pd_zero_lock3",
+     "pd_zero_lock4",
+     "pd_zero_door_2",
+     "not:pd_zero_lab_open",
+     "world:paldea_story:violet"
+    ],
+    "flag": "pd_zero_door_3_on",
+    "cast": [
+     {
+      "sheet": "pd_arven.png",
+      "from": [
+       152,
+       176
+      ],
+      "to": "player",
+      "lines": [
+       "Arven: Here comes the next! Let's send it packing!"
+      ],
+      "stay": true,
+      "then": "event:paldea_zero_lab_door_3_v"
+     }
+    ]
+   }
+  ],
   "rock_climb": true,
   "parts": true
  },
@@ -2928682,39 +2932366,25 @@
        "action": "EVENT",
        "_look": "mon:1007",
        "event": {
+        "world": "paldea_bosses",
+        "guardian": true,
         "flag": "pd_zero_koraidon",
-        "heal": true,
         "lines": [
          "A second {legend} roared down from the machine - the one from long ago.",
-         "Your {legend} stepped forward. Its Tera Orb began to glow..."
+         "You reached for a Poke Ball... It won't open! None of them will!",
+         "One Poke Ball shook in your Bag - the one Arven gave you. Your {legend} leapt out to face its rival!"
         ],
-        "battle": {
-         "name": "Koraidon",
-         "class": "POKEMON",
-         "sprite": "mon:1007",
-         "team": [
-          1007
+        "dialogue": {
+         "player_won": [
+          "The other {legend} fell. The Paradise Protection Protocol shut off.",
+          "Professor: The machine can't stop while I'm part of it. So I'll go - through it, with it.",
+          "Professor: Take care of each other. And of {legend}. ...Goodbye.",
+          "The time machine went dark. Arven, Nemona and Penny ran in. It was over.",
+          "...You all took the long way home, to Mesagoza."
          ],
-         "levels": [
-          72
-         ],
-         "rewards": {
-          "balls": 10
-         },
-         "is_boss_battle": true,
-         "no_catch": true,
-         "dialogue": {
-          "player_won": [
-           "The other {legend} fell. The Paradise Protection Protocol shut off.",
-           "Professor: The machine can't stop while I'm part of it. So I'll go - through it, with it.",
-           "Professor: Take care of each other. And of {legend}. ...Goodbye.",
-           "The time machine went dark. Arven, Nemona and Penny ran in. It was over.",
-           "...You all took the long way home, to Mesagoza."
-          ],
-          "player_lost": [
-           "Arven: Not yet! Get back up - we can still do this!"
-          ]
-         }
+         "player_lost": [
+          "Arven: Not yet! Get back up - we can still do this!"
+         ]
         }
        },
        "_from_event": "paldea_zero_koraidon",
@@ -2928729,39 +2932399,25 @@
        "action": "EVENT",
        "_look": "mon:1008",
        "event": {
+        "world": "paldea_bosses",
+        "guardian": true,
         "flag": "pd_zero_koraidon",
-        "heal": true,
         "lines": [
          "A second {legend} roared down from the machine - the one from the far future.",
-         "Your {legend} stepped forward. Its Tera Orb began to glow..."
+         "You reached for a Poke Ball... It won't open! None of them will!",
+         "One Poke Ball shook in your Bag - the one Arven gave you. Your {legend} leapt out to face its rival!"
         ],
-        "battle": {
-         "name": "Miraidon",
-         "class": "POKEMON",
-         "sprite": "mon:1008",
-         "team": [
-          1008
+        "dialogue": {
+         "player_won": [
+          "The other {legend} fell. The Paradise Protection Protocol shut off.",
+          "Professor: The machine can't stop while I'm part of it. So I'll go - through it, with it.",
+          "Professor: Take care of each other. And of {legend}. ...Goodbye.",
+          "The time machine went dark. Arven, Nemona and Penny ran in. It was over.",
+          "...You all took the long way home, to Mesagoza."
          ],
-         "levels": [
-          72
-         ],
-         "rewards": {
-          "balls": 10
-         },
-         "is_boss_battle": true,
-         "no_catch": true,
-         "dialogue": {
-          "player_won": [
-           "The other {legend} fell. The Paradise Protection Protocol shut off.",
-           "Professor: The machine can't stop while I'm part of it. So I'll go - through it, with it.",
-           "Professor: Take care of each other. And of {legend}. ...Goodbye.",
-           "The time machine went dark. Arven, Nemona and Penny ran in. It was over.",
-           "...You all took the long way home, to Mesagoza."
-          ],
-          "player_lost": [
-           "Arven: Not yet! Get back up - we can still do this!"
-          ]
-         }
+         "player_lost": [
+          "Arven: Not yet! Get back up - we can still do this!"
+         ]
         }
        },
        "_from_event": "paldea_zero_miraidon",
@@ -2969045,7 +2972701,20 @@
       "name": "Pecharunt",
       "level": 88,
       "victory_flag": "pd_mochi_pecharunt",
-      "rematch": true
+      "rematch": true,
+      "title": "Pecharunt",
+      "hp_mult": 2,
+      "mint": "TIMID",
+      "no_shiny": true,
+      "moves": [
+       "NASTY-PLOT",
+       "TOXIC",
+       "MALIGNANT-CHAIN",
+       "SHADOW-BALL"
+      ],
+      "worn": [
+       "(Pecharunt's shell cracks open - and out it tumbles, worn out!)"
+      ]
      }
     }
    },
@@ -2975736,6 +2979405,14 @@
           35
          ]
         }
+       },
+       "movesets": {
+        "350": [
+         "TWISTER",
+         "WATER-PULSE",
+         "DISARMING-VOICE",
+         "RAIN-DANCE"
+        ]
        }
       }
      },
@@ -2975799,6 +2979476,14 @@
           74
          ]
         }
+       },
+       "movesets": {
+        "350": [
+         "DRAGON-PULSE",
+         "SURF",
+         "ICE-BEAM",
+         "RAIN-DANCE"
+        ]
        }
       }
      },
@@ -2978048,6 +2981733,14 @@
         "player_lost": [
          "Munkidori's still standing. Heal up and get back to the den!"
         ]
+       },
+       "movesets": {
+        "1015": [
+         "CONFUSION",
+         "PSYBEAM",
+         "SPITE",
+         "CLEAR-SMOG"
+        ]
        }
       }
      },
@@ -2978088,6 +2981781,14 @@
         ],
         "player_lost": [
          "Munkidori's still standing. Heal up and get back to the den!"
+        ]
+       },
+       "movesets": {
+        "1015": [
+         "PSYCHIC",
+         "POISON-JAB",
+         "NASTY-PLOT",
+         "SPITE"
         ]
        }
       }
@@ -2982078,6 +2985779,14 @@
           35
          ]
         }
+       },
+       "movesets": {
+        "1015": [
+         "CONFUSION",
+         "CLEAR-SMOG",
+         "PSYBEAM",
+         "SPITE"
+        ]
        }
       }
      },
@@ -2982146,6 +2985855,14 @@
           74
          ]
         }
+       },
+       "movesets": {
+        "1015": [
+         "PSYCHIC",
+         "SLUDGE-WAVE",
+         "SHADOW-BALL",
+         "NASTY-PLOT"
+        ]
        }
       }
      },
@@ -2989345,6 +2993062,14 @@
           35
          ]
         }
+       },
+       "movesets": {
+        "1014": [
+         "BITE",
+         "POISON-FANG",
+         "LOW-KICK",
+         "BRUTAL-SWING"
+        ]
        }
       }
      },
@@ -2989413,6 +2993138,14 @@
           74
          ]
         }
+       },
+       "movesets": {
+        "1014": [
+         "CRUNCH",
+         "CLOSE-COMBAT",
+         "BRUTAL-SWING",
+         "POISON-JAB"
+        ]
        }
       }
      },
@@ -2993569,7 +2997302,14 @@
        "level": 70,
        "victory_flag": "pd_kt_ursaluna",
        "rematch": true,
-       "hp_mult": 5
+       "hp_mult": 5,
+       "title": "The Bloodmoon Beast",
+       "moves": [
+        "BLOOD-MOON",
+        "EARTH-POWER",
+        "SLASH",
+        "CALM-MIND"
+       ]
       }
      }
     }
@@ -2998062,6 +3001802,14 @@
           35
          ]
         }
+       },
+       "movesets": {
+        "1016": [
+         "QUICK-ATTACK",
+         "WING-ATTACK",
+         "POISON-JAB",
+         "DAZZLING-GLEAM"
+        ]
        }
       }
      },
@@ -2998130,6 +3001878,14 @@
           74
          ]
         }
+       },
+       "movesets": {
+        "1016": [
+         "CROSS-POISON",
+         "PLAY-ROUGH",
+         "DUAL-WINGBEAT",
+         "DAZZLING-GLEAM"
+        ]
        }
       }
      },
@@ -3035934,6 +3039690,14 @@
       "rewards": {
        "balls": 0
       },
+      "boss": {
+       "title": "Terapagos, the Hidden Treasure of Area Zero",
+       "rules": "terapagos",
+       "lost_clears": [
+        "pd_ud_kieran",
+        "pd_ud_berserk"
+       ]
+      },
       "battle_options": {
        "double": true,
        "partner": {
@@ -3036000,6 +3039764,9 @@
         ]
        },
        "hp_mult": 2,
+       "boss": {
+        "title": "Terapagos, the Indigo Disk"
+       },
        "is_boss_battle": true,
        "rewards": {
         "balls": 0
@@ -3036116,6 +3039883,7 @@
     "trigger": "enter",
     "condition": [
      "pd_ud_kieran",
+     "not:pd_ud_stellar",
      "not:pd_ud_berserk"
     ],
     "flag": "pd_ud_berserk",
@@ -3036149,8 +3039917,81 @@
       ],
       "lines": [
        "Carmine: Snap out of it, Briar! We've gotta stop it - together, Champ!",
-       "Carmine: Talk to it when you're ready - I'm right beside you!"
-      ]
+       "Carmine: Sinistcha, you're up!"
+      ],
+      "event": {
+       "lines": [
+        "(Terapagos rages in its Stellar Form!)"
+       ],
+       "flag": "pd_ud_stellar",
+       "battle": {
+        "name": "Terapagos",
+        "class": "POKEMON",
+        "sprite": "mon:1024",
+        "team": [
+         1024
+        ],
+        "levels": [
+         85
+        ],
+        "tera": [
+         "STELLAR"
+        ],
+        "movesets": {
+         "1024": [
+          "TERA-STARSTORM",
+          "ZEN-HEADBUTT",
+          "EARTH-POWER",
+          "WATER-PULSE"
+         ]
+        },
+        "hp_mult": 4,
+        "no_catch": true,
+        "is_boss_battle": true,
+        "rewards": {
+         "balls": 0
+        },
+        "boss": {
+         "title": "Terapagos, the Hidden Treasure of Area Zero",
+         "rules": "terapagos",
+         "lost_clears": [
+          "pd_ud_kieran",
+          "pd_ud_berserk"
+         ]
+        },
+        "battle_options": {
+         "double": true,
+         "partner": {
+          "name": "Carmine",
+          "class": "PKMN_TRAINER",
+          "sprite": "carmine.png",
+          "team": [
+           1013
+          ],
+          "levels": [
+           75
+          ],
+          "movesets": {
+           "1013": [
+            "MATCHA-GOTCHA",
+            "LIFE-DEW",
+            "SHADOW-BALL",
+            "RAGE-POWDER"
+           ]
+          }
+         }
+        },
+        "dialogue": {
+         "player_won": [
+          "Terapagos's glow fades... It's worn out!",
+          "Carmine: Now! Throw a Poke Ball!"
+         ],
+         "player_lost": [
+          "Carmine: It's too strong! Pull back - we'll try again!"
+         ]
+        }
+       }
+      }
      }
     ]
    },
