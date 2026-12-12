@@ -94,5 +94,61 @@ g.coop_host = types.SimpleNamespace(guests={1: {"cid": 1, "at": [w.area, 0, frie
 g.screen.fill((0, 0, 0))
 CW.draw_friends_on_minimap(g, mm, w.area, 0)
 check(near(at(friend), FRIEND, 1), "the friend's dot, at the mini-map's own scale")
+print("a map drawn in squares looks as it would drawn whole; and a floor has its own look")
+import time
+from src.states import coop_world as CS
+
+
+class Still(__import__("random").Random):   # (the ground's random detail held still, to compare pictures)
+    def __init__(self, *a): super().__init__(1)
+    def random(self): return .5
+    def getrandbits(self, k): return 0
+
+
+was_random, T = A.random, CS.TILE
+for area in ("KALOS_ROUTE_17", "PALDEA_WEST_ONE_NORTH"):
+    w._load(area, 0)
+    G = w.grid
+    check(len(G) * len(G[0]) > CS.BIG_TILES, f"{area} is one of them")
+    ends = [(cx, cy) for cy in range(25, len(G) - 13, 16) for cx in range(20, len(G[0]) - 23, 16)]   # (screens with a seam down and across)
+    spots = sorted(ends, key=lambda p: -len({(G[p[1] + j][p[0] + i]) for i in range(23) for j in range(13)}))[:4]   # (the most to see)
+    A.random = types.SimpleNamespace(Random=Still)
+    bad, seen = [], {}
+    for cx, cy in spots:
+        g.screen.fill((0, 0, 0))
+        w._ground(g.screen, -cx * T, -cy * T)
+        a, b = max(0, cx - 25), max(0, cy - 25)
+        c, d = min(len(G[0]), cx + 48), min(len(G), cy + 38)
+        r = dict(w._look[1])
+        at = r["_picture"].get("at") or [0, 0]
+        r["_picture"] = dict(r["_picture"], at=[at[0] + a, at[1] + b])
+        whole = pygame.Surface(g.screen.get_size())
+        whole.blit(real([row[a:c] for row in G[b:d]], w._look[0], T, r, w._look[2]), ((a - cx) * T, (b - cy) * T))
+        for i in range(22):
+            for j in range(12):   # (rock and water, which look at what is round them; grass, and what stands on it: its tufts fall where they like)
+                r = (i * T, j * T, T, T)
+                if G[cy + j][cx + i] in "co" and pygame.image.tobytes(whole.subsurface(r), "RGB") != pygame.image.tobytes(g.screen.subsurface(r), "RGB"):
+                    bad.append((cx + i, cy + j, G[cy + j][cx + i]))
+                seen[G[cy + j][cx + i]] = seen.get(G[cy + j][cx + i], 0) + 1
+    A.random = was_random
+    check(not bad, f"  - its busiest spots, across the squares' sides, are the same ({seen}) {len(bad)} {bad[:8]}")
+asked.clear(); slow = 0
+w._load("PALDEA_WEST_ONE_NORTH", 0)
+for x in range(560, 660):   # (a walk of 100 tiles)
+    t0 = time.time(); w._ground(g.screen, -x * T, -340 * T); slow = max(slow, time.time() - t0 if x > 560 else 0)
+check(len(asked) <= 18 and len(w._squares) <= CS.SQUARES_KEPT, f"a walk of 100 tiles: {len(asked)} squares drawn, {len(w._squares)} kept ({slow * 1000:.0f} ms at most)")
+first = g.screen.copy(); w._ground(g.screen, -600 * T, -340 * T); w._squares.clear(); w._ground(g.screen, -659 * T, -340 * T)
+check(pygame.image.tobytes(first, "RGB") == pygame.image.tobytes(g.screen, "RGB"), "  - back again later: the same ground, its detail unchanged")
+print("a fight on the map, watched by a guest")
+from src.states.coop_watch import CoopWatchState
+w._load("VIRIDIAN_CITY", 0)
+seer = types.SimpleNamespace(back=w, view=None, view_key=None, feed={"map": {"area": "VIRIDIAN_CITY", "floor": 0, "spot": [5, 5], "mine": [5, 6], "focus": [300, 300]}})
+check(CoopWatchState._map_view(seer) is not None, "the guest's own map is behind it")
+w.floor = 1
+check(CoopWatchState._map_view(seer) is None, "  - not on another floor")
+maps = custom(g)
+k, n = next((k, i) for k, m in maps.items() if isinstance(m, dict) for i, f in enumerate(m.get("floors") or []) if i and f.get("roofs") and f["roofs"] != m.get("roofs"))
+w._load(k, n)
+check(w._look[1] is maps[k]["floors"][n]["roofs"], f"{k}, floor {n}: the floor's own look, as the host sees it")
 A.surface = real
 print(f"##### {len(fails)} failures")
