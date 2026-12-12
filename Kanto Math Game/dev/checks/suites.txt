@@ -78,6 +78,7 @@ medal_rally            systems  items,quick
 map_attacks            systems  world
 menu_screens           systems  ui
 music_layers           systems  sound,quick
+music_pause            systems  sound,quick   # (12-12: the music paused for a fanfare / leaving the app without the freeze - music.pause_music; music_pause_load.py is its worker)
 partners               systems  world
 walkup                 systems  world,wild
 
