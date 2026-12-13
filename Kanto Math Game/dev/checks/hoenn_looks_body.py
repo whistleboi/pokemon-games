@@ -159,6 +159,7 @@ _walk_tr(json.load(open("assets/data/hoenn_oras.json", encoding="utf-8")).get("A
 _kept = {"steven.png", "zinnia.png", "courtney.png", "tate_liza.png", "ranger_m.png", "biker.png", "school_kid_f.png", "{rival_character}"}
 _kept |= {"b2_backpacker_m.png", "b2_roughneck.png", "b2_biker.png"}   # (Jordan 12-08: ORAS-only classes Emerald has no art for borrow Black 2's own class)
 _kept |= {"sd_scubadiver.png", "sd_freediver.png", "sd_delinquent.png", "sd_acetrainercouple.png", "exdy_fairytalegirl.png"}   # (ORAS-only classes, their own pictures: Showdown, Jordan 12-12)
+_kept |= {"g5_brains_brawn.png", "g5_mysterious_sisters.png"}   # (ORAS-only pair classes, SP2's pair pictures: Jordan 12-13)
 _other = {k: v for k, v in _bp.items() if not k.startswith("em_tp_") and k not in _kept}
 _gone = [k for k in _bp if "{" not in k and not os.path.isfile(os.path.join(g.assets.assets_dir, "graphics", "sprites", "trainers", k))]
 check(not _other and not _gone, f"every Hoenn trainer battles with Emerald's picture ({sum(v for k, v in _bp.items() if k.startswith('em_tp_'))} do; others {_other}; missing files {_gone})")

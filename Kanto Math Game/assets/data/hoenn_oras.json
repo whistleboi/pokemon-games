@@ -591,7 +591,7 @@
     {
      "name": "Mysterious Sisters Elle & Aya",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "g5_mysterious_sisters.png",
      "team": [
       203,
       303
@@ -3847,7 +3847,7 @@
     {
      "name": "Brains & Brawn Jael & Kael",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "g5_brains_brawn.png",
      "team": [
       64,
       67
@@ -7667,7 +7667,7 @@
     {
      "name": "Brains & Brawn Aden & Finn",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "g5_brains_brawn.png",
      "team": [
       518,
       57

@@ -1855,7 +1855,7 @@ _add6(PORTAL, "STONE_PORTAL", 8, 37, [
     _ev("Beni", BENI, {"flag": "hi_beni_battled", "heal": True, "lines": [
         "Beni: I'd rather be at the Wallflower. But the Commander's right hand has a job: no one gets past.",
         "(A puff of smoke - Beni's in a ninja's garb!) Beni: Show me what you've got!"],
-        "battle": {"name": "Beni", "class": "GALAXY_TEAM", "sprite": "beni.png", "team": [429, 903, 282, 475],
+        "battle": {"name": "Beni", "class": "GALAXY_TEAM", "sprite": "sd_beni_ninja.png", "team": [429, 903, 282, 475],
                    "levels": [59, 59, 60, 60], "rewards": {"balls": 5}, "dialogue": {"player_won": [
                        "Beni: Hm. You'll do. Kamado only wants Hisui safe - save him from himself, if it comes to it."]}}},
         ["hi_reinstated", "not:hi_beni_battled"]),
