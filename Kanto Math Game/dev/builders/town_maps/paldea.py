@@ -254,6 +254,9 @@ for _fx, _fn in ((2368.7, 1609.4), (2416.5, 1610.2)):
 MW = _base("MESAGOZA_WEST")
 ME = _base("MESAGOZA_EAST")
 AC = _base("ACADEMY")
+MZ["parts"] = ME["parts"] = AC["parts"] = True   # (F13 12-13: the city's walk keeps its north-east terraces - Mesagoza East's three
+#  restaurants - which each map reaches only across its seam with the next (paldea_import CITY_KEEP): pieces, reached
+#  from their own ways in)
 
 # The Academy: its door leads into the Entrance Hall; the other rooms are reached as in Scarlet, by the academy's map
 # (Bulbapedia's walkthrough part 3: "approach the doorway ... to access a fast-travel map of the school"): a map board
