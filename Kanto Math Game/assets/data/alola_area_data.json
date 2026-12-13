@@ -795,7 +795,7 @@
         {
           "name": "Punk Girl Marie",
           "class": "ROCKER",
-          "sprite": "rocker.png",
+          "sprite": "sm_punkgirl_gen7.png",
           "team": [745],
           "rewards": {
             "balls": 3
@@ -884,7 +884,7 @@
         {
           "name": "Sightseer Steve",
           "class": "PKMN_TRAINER",
-          "sprite": "sm_acetrainer_gen7.png",
+          "sprite": "sm_sightseer.png",
           "team": [2017],
           "rewards": {
             "balls": 3
@@ -893,7 +893,7 @@
         {
           "name": "Punk Girl Reika",
           "class": "ROCKER",
-          "sprite": "rocker.png",
+          "sprite": "sm_punkgirl_gen7.png",
           "team": [2017],
           "rewards": {
             "balls": 3
@@ -911,7 +911,7 @@
         {
           "name": "Sightseer Devin",
           "class": "PKMN_TRAINER",
-          "sprite": "sm_acetrainerf_gen7.png",
+          "sprite": "sm_sightseerf.png",
           "team": [2012, 2013, 2014],
           "rewards": {
             "balls": 5
@@ -920,7 +920,7 @@
         {
           "name": "Sightseer Noriko",
           "class": "PKMN_TRAINER",
-          "sprite": "sm_acetrainer_gen7.png",
+          "sprite": "sm_sightseerf.png",
           "team": [2007, 2005],
           "rewards": {
             "balls": 4
@@ -929,7 +929,7 @@
         {
           "name": "Firefighter Aiden",
           "class": "PKMN_TRAINER",
-          "sprite": "sm_acetrainerf_gen7.png",
+          "sprite": "sm_firefighter.png",
           "team": [224, 693],
           "rewards": {
             "balls": 4
@@ -1130,7 +1130,7 @@
       "wild_pool_percentages": "PONI_BREAKER_COAST_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Sightseer Jamie", "class": "SIGHTSEER", "sprite": "sm_backpackerf.png", "team": [27, 53], "levels": [44, 44], "rewards": {"balls": 2}},
+        {"name": "Sightseer Jamie", "class": "SIGHTSEER", "sprite": "sm_sightseerf.png", "team": [27, 53], "levels": [44, 44], "rewards": {"balls": 2}},
         {"name": "Swimmer Derek", "class": "SWIMMER", "sprite": "sm_swimmer_gen7.png", "team": [691], "levels": [44], "rewards": {"balls": 2}}
       ],
       "route_menu": [{"text": "Poni Grove", "action": "EXIT", "target_area": "PONI_GROVE", "condition": "can_exit", "color": "RED"}, 
@@ -1223,7 +1223,7 @@
         {"name": "Dancer Cara", "class": "DANCER", "sprite": "sm_dancer_gen7.png", "team": [619], "levels": [44], "rewards": {"balls": 2}, "movesets": {"619": ["SWORDS-DANCE", "HIGH-JUMP-KICK", "U-TURN", "HELPING-HAND"]}},
         {"name": "Ace Trainer Lindsey", "class": "ACE_TRAINER", "sprite": "sm_acetrainerf_gen7.png", "team": [569, 748], "levels": [45, 46], "rewards": {"balls": 2}, "movesets": {"569": ["TOXIC", "GUNK-SHOT", "PROTECT", "BODY-SLAM"], "748": ["POISON-JAB", "LIQUIDATION", "PIN-MISSILE"]}},
         {"name": "Ace Trainer Kekoa", "class": "ACE_TRAINER", "sprite": "sm_acetrainer_gen7.png", "team": [210, 319, 181], "levels": [45, 45, 46], "rewards": {"balls": 2}, "movesets": {"210": ["PLAY-ROUGH", "ICE-FANG", "FIRE-FANG", "THUNDER-FANG"], "319": ["AQUA-JET", "NIGHT-SLASH", "LIQUIDATION"], "181": ["DISCHARGE", "POWER-GEM", "DRAGON-PULSE"]}},
-        {"name": "Cook Fil", "class": "COOK", "sprite": "sm_veteran_gen7.png", "team": [102, 743], "levels": [44, 44], "rewards": {"balls": 2}},
+        {"name": "Cook Fil", "class": "COOK", "sprite": "sm_cook_gen7.png", "team": [102, 743], "levels": [44, 44], "rewards": {"balls": 2}},
         {"name": "Dancer Julia", "class": "DANCER", "sprite": "sm_dancer_gen7.png", "team": [741, 741, 741, 741], "levels": [46, 46, 46, 46], "rewards": {"balls": 2}, "movesets": {"741": ["AIR-SLASH", "REVELATION-DANCE", "TEETER-DANCE"]}}
       ],
       "route_menu": [
@@ -1320,7 +1320,7 @@
         {"name": "Dancer Mireille", "class": "DANCER", "sprite": "sm_dancer_gen7.png", "team": [670], "levels": [36], "rewards": {"balls": 2}},
         {"name": "Office Worker Michelle", "class": "OFFICE_WORKER", "sprite": "sm_officeworkerf.png", "team": [324, 547], "levels": [36, 36], "rewards": {"balls": 2}, "movesets": {"324": ["FLAME-WHEEL", "RAPID-SPIN"], "547": ["ENERGY-BALL", "DAZZLING-GLEAM"]}},
         {"name": "Lass Rylee", "class": "LASS", "sprite": "sm_lass_gen7.png", "team": [215, 775], "levels": [35, 35], "rewards": {"balls": 2}},
-        {"name": "Golfer Dean", "class": "GOLFER", "sprite": "sm_gentleman_gen7.png", "team": [297, 65], "levels": [39, 39], "rewards": {"balls": 2, "FLAME_ORB": 1}, "movesets": {"297": ["KNOCK-OFF", "FAKE-OUT", "ARM-THRUST"], "65": ["RECOVER", "PSYBEAM", "TRICK"]}}
+        {"name": "Golfer Dean", "class": "GOLFER", "sprite": "sm_golfer.png", "team": [297, 65], "levels": [39, 39], "rewards": {"balls": 2, "FLAME_ORB": 1}, "movesets": {"297": ["KNOCK-OFF", "FAKE-OUT", "ARM-THRUST"], "65": ["RECOVER", "PSYBEAM", "TRICK"]}}
       ],
       "route_menu": [{"text": "Lake of the Moone", "action": "EXIT", "target_area": "LAKE_OF_THE_MOONE", "condition": "can_exit", "color": "RED"}, 
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
@@ -1568,11 +1568,11 @@
       "night_pool_percentages": "MALIE_GARDEN_NIGHT_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Sightseer Mitch", "class": "SIGHTSEER", "sprite": "sm_backpacker.png", "team": [20], "levels": [28], "rewards": {"balls": 2}},
+        {"name": "Sightseer Mitch", "class": "SIGHTSEER", "sprite": "sm_sightseer.png", "team": [20], "levels": [28], "rewards": {"balls": 2}},
         {"name": "Preschooler Nancy", "class": "PRESCHOOLER", "sprite": "sm_preschoolerf.png", "team": [173], "levels": [27], "rewards": {"balls": 2}},
-        {"name": "Sightseer Akali", "class": "SIGHTSEER", "sprite": "sm_backpackerf.png", "team": [26], "levels": [28], "rewards": {"balls": 2}},
-        {"name": "Bellhop Landon", "class": "BELLHOP", "sprite": "sm_gentleman_gen7.png", "team": [2006], "levels": [28], "rewards": {"balls": 2}},
-        {"name": "Sightseer Yuriko", "class": "SIGHTSEER", "sprite": "sm_backpackerf.png", "team": [37], "levels": [28], "rewards": {"balls": 2}}
+        {"name": "Sightseer Akali", "class": "SIGHTSEER", "sprite": "sm_sightseerf.png", "team": [26], "levels": [28], "rewards": {"balls": 2}},
+        {"name": "Bellhop Landon", "class": "BELLHOP", "sprite": "sm_bellhop.png", "team": [2006], "levels": [28], "rewards": {"balls": 2}},
+        {"name": "Sightseer Yuriko", "class": "SIGHTSEER", "sprite": "sm_sightseerf.png", "team": [37], "levels": [28], "rewards": {"balls": 2}}
       ],
       "route_menu": [
         {
@@ -2554,7 +2554,7 @@
       "wild_pool_percentages": "ALOLA_WELA_VOLCANO_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Sightseer Mariah", "class": "SIGHTSEER", "sprite": "sm_backpackerf.png", "team": [52], "levels": [19], "rewards": {"balls": 2}},
+        {"name": "Sightseer Mariah", "class": "SIGHTSEER", "sprite": "sm_sightseerf.png", "team": [52], "levels": [19], "rewards": {"balls": 2}},
         {"name": "Ace Trainer Jim", "class": "ACE_TRAINER", "sprite": "sm_acetrainer_gen7.png", "team": [714, 64], "levels": [20, 21], "rewards": {"balls": 2}, "movesets": {"714": ["WING-ATTACK", "BITE", "SUPERSONIC"], "64": ["PSYBEAM", "DISABLE"]}},
         {"name": "Hiker Calhoun", "class": "HIKER", "sprite": "sm_hiker_gen7.png", "team": [524], "levels": [19], "rewards": {"balls": 2}}
       ],
@@ -2626,7 +2626,7 @@
       "trainer_pool": [
         {"name": "Office Worker Jessica", "class": "OFFICE_WORKER", "sprite": "sm_officeworkerf.png", "team": [35], "levels": [30], "rewards": {"balls": 2}},
         {"name": "Hiker Thomas", "class": "HIKER", "sprite": "sm_hiker_gen7.png", "team": [2012], "levels": [30], "rewards": {"balls": 2}},
-        {"name": "Golfer Sky", "class": "GOLFER", "sprite": "sm_gentleman_gen7.png", "team": [774, 774, 774], "levels": [30, 30, 30], "rewards": {"balls": 2}, "movesets": {"774": ["DOUBLE-EDGE", "ROLLOUT"]}},
+        {"name": "Golfer Sky", "class": "GOLFER", "sprite": "sm_golfer.png", "team": [774, 774, 774], "levels": [30, 30, 30], "rewards": {"balls": 2}, "movesets": {"774": ["DOUBLE-EDGE", "ROLLOUT"]}},
         {"name": "Collector Todd", "class": "COLLECTOR", "sprite": "sm_collector_gen7.png", "team": [766, 765], "levels": [30, 30], "rewards": {"balls": 2}},
         {"name": "Veteran Akira", "class": "VETERAN", "sprite": "sm_veteran_gen7.png", "team": [2011, 359], "levels": [33, 33], "rewards": {"balls": 2}, "movesets": {"2011": ["FAKE-OUT", "FEINT-ATTACK", "SCREECH"], "359": ["NIGHT-SLASH", "SLASH", "QUICK-ATTACK"]}}
       ],
@@ -2666,7 +2666,7 @@
         {"name": "Scientist Ikaika", "class": "SCIENTIST", "sprite": "sm_scientist_gen7.png", "team": [462], "levels": [46], "rewards": {"balls": 2}},
         {"name": "Black Belt Terry", "class": "BLACK_BELT", "sprite": "sm_blackbelt_gen7.png", "team": [740], "levels": [47], "rewards": {"balls": 2}},
         {"name": "Surfer Joshah", "class": "SURFER", "sprite": "sm_swimmer_gen7.png", "team": [55], "levels": [47], "rewards": {"balls": 2}},
-        {"name": "Punk Girl Anna", "class": "PUNK_GIRL", "sprite": "sm_punkguy.png", "team": [560], "levels": [46], "rewards": {"balls": 2}},
+        {"name": "Punk Girl Anna", "class": "PUNK_GIRL", "sprite": "sm_punkgirl_gen7.png", "team": [560], "levels": [46], "rewards": {"balls": 2}},
         {"name": "Punk Guy Adam", "class": "PUNK_GUY", "sprite": "sm_punkguy.png", "team": [675, 342], "levels": [46, 46], "rewards": {"balls": 2}},
         {"name": "Black Belt Curtis", "class": "BLACK_BELT", "sprite": "sm_blackbelt_gen7.png", "team": [62], "levels": [47], "rewards": {"balls": 2}},
         {"name": "Team Skull Grunt", "class": "SKULL", "sprite": "sm_skullgrunt.png", "team": [624], "levels": [46], "rewards": {"balls": 2}},
@@ -2781,11 +2781,11 @@
       "night_pool_percentages": "ALOLA_ROUTE_4_NIGHT_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Bellhop Jody", "class": "BELLHOP", "sprite": "sm_gentleman_gen7.png", "team": [753], "levels": [14], "rewards": {"balls": 2}},
+        {"name": "Bellhop Jody", "class": "BELLHOP", "sprite": "sm_bellhop.png", "team": [753], "levels": [14], "rewards": {"balls": 2}},
         {"name": "Collector Bryan", "class": "COLLECTOR", "sprite": "sm_collector_gen7.png", "team": [446, 371], "levels": [14, 14], "rewards": {"balls": 2}},
-        {"name": "Sightseer Scotty", "class": "SIGHTSEER", "sprite": "sm_backpacker.png", "team": [19], "levels": [14], "rewards": {"balls": 2}},
-        {"name": "Sightseer Perdita", "class": "SIGHTSEER", "sprite": "sm_backpackerf.png", "team": [52], "levels": [14], "rewards": {"balls": 2}},
-        {"name": "Cook Ernie", "class": "COOK", "sprite": "sm_veteran_gen7.png", "team": [742], "levels": [14], "rewards": {"balls": 2}}
+        {"name": "Sightseer Scotty", "class": "SIGHTSEER", "sprite": "sm_sightseer.png", "team": [19], "levels": [14], "rewards": {"balls": 2}},
+        {"name": "Sightseer Perdita", "class": "SIGHTSEER", "sprite": "sm_sightseerf.png", "team": [52], "levels": [14], "rewards": {"balls": 2}},
+        {"name": "Cook Ernie", "class": "COOK", "sprite": "sm_cook_gen7.png", "team": [742], "levels": [14], "rewards": {"balls": 2}}
       ],
       "route_menu": [
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
@@ -2809,13 +2809,13 @@
       "night_pool_percentages": "ALOLA_ROUTE_5_NIGHT_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Preschooler Isa", "class": "TWINS", "sprite": "twins.png", "team": [546], "levels": [15], "rewards": {"balls": 2}},
-        {"name": "Preschooler Nico", "class": "TWINS", "sprite": "twins.png", "team": [548], "levels": [15], "rewards": {"balls": 2}},
+        {"name": "Preschooler Isa", "class": "TWINS", "sprite": "sm_preschoolers.png", "team": [546], "levels": [15], "rewards": {"balls": 2}},
+        {"name": "Preschooler Nico", "class": "TWINS", "sprite": "sm_preschoolers.png", "team": [548], "levels": [15], "rewards": {"balls": 2}},
         {"name": "Pokemon Breeder Yuka", "class": "POKEMON_BREEDER", "sprite": "b2_breeder_f.png", "team": [755, 165], "levels": [16, 16], "rewards": {"balls": 2}},
         {"name": "Rising Star Lauren", "class": "ACE_TRAINER", "sprite": "sm_acetrainerf_gen7.png", "team": [629], "levels": [17], "rewards": {"balls": 2}},
         {"name": "Rising Star Justin", "class": "ACE_TRAINER", "sprite": "sm_acetrainer_gen7.png", "team": [627], "levels": [17], "rewards": {"balls": 2}},
         {"name": "Pokemon Breeder Cory", "class": "POKEMON_BREEDER", "sprite": "b2_breeder.png", "team": [46, 167], "levels": [16, 16], "rewards": {"balls": 2}},
-        {"name": "Trial Guide Bronson", "class": "TRIAL_GUIDE", "sprite": "sm_acetrainer_gen7.png", "team": [79, 122], "levels": [24, 24], "rewards": {"balls": 2}, "movesets": {"79": ["CONFUSION", "WATER-GUN", "YAWN"], "122": ["PSYWAVE", "DOUBLE-SLAP", "LIGHT-SCREEN", "REFLECT"]}}
+        {"name": "Trial Guide Bronson", "class": "TRIAL_GUIDE", "sprite": "sm_trialguide.png", "team": [79, 122], "levels": [24, 24], "rewards": {"balls": 2}, "movesets": {"79": ["CONFUSION", "WATER-GUN", "YAWN"], "122": ["PSYWAVE", "DOUBLE-SLAP", "LIGHT-SCREEN", "REFLECT"]}}
       ],
       "route_menu": [
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
@@ -2859,7 +2859,7 @@
         {"name": "Scientist Tyrone", "class": "SCIENTIST", "sprite": "sm_scientist_gen7.png", "team": [698, 138], "levels": [20, 20], "rewards": {"balls": 2}, "movesets": {"698": ["ROCK-THROW", "TAKE-DOWN", "AURORA-BEAM"], "138": ["ROLLOUT", "BITE", "WATER-GUN"]}},
         {"name": "Preschooler Kaleb", "class": "PRESCHOOLER", "sprite": "sm_preschooler.png", "team": [115], "levels": [19], "rewards": {"balls": 2}, "movesets": {"115": ["FAKE-OUT", "REVERSAL", "FACADE", "FLING"]}},
         {"name": "Golfer Maile", "class": "GOLFER", "sprite": "sm_backpackerf.png", "team": [177], "levels": [20], "rewards": {"balls": 2}},
-        {"name": "Golfer Alan", "class": "GOLFER", "sprite": "sm_backpacker.png", "team": [163], "levels": [20], "rewards": {"balls": 2}},
+        {"name": "Golfer Alan", "class": "GOLFER", "sprite": "sm_golfer.png", "team": [163], "levels": [20], "rewards": {"balls": 2}},
         {"name": "Ace Trainer Eileen", "class": "ACE_TRAINER", "sprite": "sm_acetrainerf_gen7.png", "team": [662, 22], "levels": [23, 23], "rewards": {"balls": 2}, "movesets": {"662": ["EMBER", "PECK", "QUICK-ATTACK"], "22": ["AERIAL-ACE", "PURSUIT", "FURY-ATTACK"]}}
       ],
       "route_menu": [{"text": "Lush Jungle", "action": "EXIT", "target_area": "LUSH_JUNGLE", "condition": "can_exit", "color": "RED"}, 
@@ -2885,7 +2885,7 @@
       "night_pool_percentages": "ALOLA_ROUTE_10_NIGHT_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Firefighter Alex", "class": "FIREFIGHTER", "sprite": "sm_janitor_gen7.png", "team": [224], "levels": [30], "rewards": {"balls": 2}, "movesets": {"224": ["PSYBEAM", "AURORA-BEAM", "BUBBLE-BEAM"]}},
+        {"name": "Firefighter Alex", "class": "FIREFIGHTER", "sprite": "sm_firefighter.png", "team": [224], "levels": [30], "rewards": {"balls": 2}, "movesets": {"224": ["PSYBEAM", "AURORA-BEAM", "BUBBLE-BEAM"]}},
         {"name": "Beauty Andrea", "class": "BEAUTY", "sprite": "sm_beauty_gen7.png", "team": [180], "levels": [29], "rewards": {"balls": 2}},
         {"name": "Police Officer Mitchell", "class": "POLICEMAN", "sprite": "sm_policeman_gen7.png", "team": [58], "levels": [30], "rewards": {"balls": 2}}
       ],
@@ -3048,7 +3048,7 @@
         {"name": "Preschooler Liam", "class": "PRESCHOOLER", "sprite": "sm_preschooler.png", "team": [240, 166], "levels": [23, 23], "rewards": {"balls": 2}},
         {"name": "Gentleman Smith", "class": "GENTLEMAN", "sprite": "sm_gentleman_gen7.png", "team": [135], "levels": [24], "rewards": {"balls": 2}},
         {"name": "Madame Sayuri", "class": "MADAME", "sprite": "b2_socialite.png", "team": [676, 764], "levels": [24, 24], "rewards": {"balls": 2}},
-        {"name": "Punk Girl Melissa", "class": "PUNK_GIRL", "sprite": "sm_skullgrunt.png", "team": [168], "levels": [24], "rewards": {"balls": 2}}
+        {"name": "Punk Girl Melissa", "class": "PUNK_GIRL", "sprite": "sm_punkgirl_gen7.png", "team": [168], "levels": [24], "rewards": {"balls": 2}}
       ],
       "battle_type": "grass",
       "wild_pool_percentages": "MEMORIAL_HILL_PERCENTAGES",

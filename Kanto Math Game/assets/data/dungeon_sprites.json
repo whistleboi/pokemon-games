@@ -23708,6 +23708,11 @@
   },
   "twin_pairs": {"_about": "A trainer drawn with the first sheet has their twin on the next tile, drawn with the second (Jordan 12-10: Hoenn's Twins side by side; dungeon.py _sync_partners)", "g5_hoenn_twin_a.png": "g5_hoenn_twin_b.png"},
   "trainers_HOENN": {
+    "sd_scubadiver.png": "pt_swimmerm.png",
+    "sd_freediver.png": "pt_swimmerw.png",
+    "sd_delinquent.png": "pt_woman2.png",
+    "sd_acetrainercouple.png": "em_33.png",
+    "exdy_fairytalegirl.png": "pt_princess.png",
     "em_tp_6.png": "g5_hoenn_aqua_grunt_f.png",
     "em_tp_12.png": "g5_hoenn_shelly.png",
     "em_tp_26.png": "g5_hoenn_magma_grunt_f.png",
@@ -24177,6 +24182,15 @@
     "exdy_waiter.png": "b2_c42.png"
   },
   "trainers_ALOLA": {
+    "sm_sightseer.png": "b2_c48.png",
+    "sm_sightseerf.png": "g5_alola_sightseer_f.png",
+    "sm_punkgirl_gen7.png": "g5_alola_punk_girl.png",
+    "sm_golfer.png": "b2_c44.png",
+    "sm_cook_gen7.png": "g5_hoenn_cook.png",
+    "sm_bellhop.png": "b2_c44.png",
+    "sm_firefighter.png": "b2_c69.png",
+    "sm_preschoolers.png": "b2_c9.png",
+    "sm_trialguide.png": "pt_campboy.png",
     "sm_veteranf_gen7.png": "g5_alola_veteran_f.png",
     "sm_punkguy.png": "g5_alola_punk_guy.png",
     "name:Punk Girl Anna": "g5_alola_punk_girl.png",
