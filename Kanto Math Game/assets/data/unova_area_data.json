@@ -700,48 +700,6 @@
     "550": 70,
     "183": 30
   },
-  "WELLSPRING_CAVE_B1F_SUPER_ROD_PERCENTAGES": {
-    "60": 70,
-    "550": 30
-  },
-  "WELLSPRING_CAVE_B1F_SURF_PERCENTAGES": {
-    "550": 100
-  },
-  "WELLSPRING_CAVE_B1F_PERCENTAGES": {
-    "525": 50,
-    "527": 50
-  },
-  "WELLSPRING_CAVE_SUPER_ROD_PERCENTAGES": {
-    "60": 70,
-    "550": 30
-  },
-  "WELLSPRING_CAVE_SURF_PERCENTAGES": {
-    "550": 100
-  },
-  "UNOVA_ROUTE_3_SUPER_ROD_PERCENTAGES": {
-    "118": 70,
-    "550": 30
-  },
-  "UNOVA_ROUTE_3_SURF_PERCENTAGES": {
-    "550": 70,
-    "341": 30
-  },
-  "PINWHEEL_FOREST_OUTSIDE_PERCENTAGES": {
-    "533": 40,
-    "536": 25,
-    "454": 10,
-    "193": 10,
-    "539": 8,
-    "538": 8
-  },
-  "PINWHEEL_FOREST_SUPER_ROD_PERCENTAGES": {
-    "118": 70,
-    "550": 30
-  },
-  "PINWHEEL_FOREST_SURF_PERCENTAGES": {
-    "550": 70,
-    "183": 30
-  },
   "N_CASTLE_PERCENTAGES": {
     "621": 80,
     "634": 20
