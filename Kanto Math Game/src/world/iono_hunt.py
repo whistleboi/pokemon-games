@@ -18,7 +18,7 @@ NOPE = ("Bzzt! That's not him. Look again!", "Nope, wrong one! Chat's laughing a
 SPEED = 9        # (pixels a frame the cursor moves)
 EDGE = 60        # (pixels from the picture's edge where it starts to follow)
 CAST = ("Passerby", "Pokemon")
-HIM = "sheet:kx_gentleman.png"
+HIM = ("sheet:pd_clavell_scarlet.png", "sheet:pd_clavell_violet.png", "sheet:kx_gentleman.png")   # (Clavell in disguise, F13 12-12; the old stand-in for old builds)
 
 
 def condition(story, arg):
@@ -40,7 +40,7 @@ def crowd(town):
     for spot, o in town.people.items():
         for c in (o.get("any") or [o]) if isinstance(o, dict) else o:
             if isinstance(c, dict) and c.get("text") in CAST and c.get("no_tag") and town._shown(c):
-                out.append((tuple(spot), c.get("_look") == HIM))
+                out.append((tuple(spot), c.get("_look") in HIM))
                 break
     return out if any(him for _s, him in out) else []
 
