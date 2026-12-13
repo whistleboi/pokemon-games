@@ -2326,6 +2326,9 @@ class WalkTownState(TownWalkUps, CityState):
             from src.world import galar_teacup as _tcup
             if _tcup.course(self) is not None:
                 return None
+        from src.world import rides
+        if rides.on_partner(self):   # (it carries you: Kanto, 12-12)
+            return None
         return rowdy.in_party(self.game.story_manager) or self.lead()
 
     GATE_ARMS = [[1, 0, 1, 0, 0, 0, 0, 0], [1, 1, 1, 0, 0, 0, 0, 0], [1, 0, 1, 1, 0, 0, 0, 0], [1, 1, 1, 1, 0, 0, 0, 0],

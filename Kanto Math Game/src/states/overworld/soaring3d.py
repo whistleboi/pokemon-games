@@ -707,11 +707,22 @@ class Soaring3DState(PlayState):
         return self.eon_imgs[key]
 
     def _rider(self):
-        """You, from behind (your trainer's facing-up frame), cut off at the waist: sat on its back."""
+        """You, from behind, sat on its back: your riding picture (src/world/rides.py, 12-12), else your trainer's facing-up frame
+        cut off at the waist."""
+        high = 70 if S3.EON_LOOK == "sprite" else 60
+        from src.world import rides
+        who = rides.rider_name(self.game)
+        pic = rides._sheet(self.game, "riders/" + who)
+        if pic is not None:
+            w, h = pic.get_width() // 3, pic.get_height()
+            me = pic.subsurface((2 * w, 0, w, h))
+            me = me.subsurface(me.get_bounding_rect())
+            k = high / rides.riders(self.game)[who]["tall"][2]
+            return pygame.transform.scale(me, (round(me.get_width() * k), round(me.get_height() * k)))
         try:
             from src.coop import world
             char = str(getattr(self.game, "player_character", "") or "red")
-            img = world.person_img(self.game, char, (0, -1), height=70 if S3.EON_LOOK == "sprite" else 60)
+            img = world.person_img(self.game, char, (0, -1), height=high)
         except Exception:
             return None
         if img is None:
