@@ -816,7 +816,7 @@ MUM = "sheet:b2_mom.png"   # (Jordan 12-08: every region's Mom walks as Black 2'
 NEMONA, ARVEN = "sheet:pd_nemona.png", "sheet:pd_arven.png"
 NURSE, CLERK = "sheet:kx_nurse.png", "sheet:kx_clerk.png"
 CLERK_M = "sheet:kx_gym_guide.png"   # (12-10, Sprites: the lobby's man is tr0920_staffm, the outdoor Gym Staff's model -> b2_c187)
-CLERK_F = "sheet:pt_bfsw1.png"   # (12-10, Sprites / Jordan: the Gym lobby's woman, Scarlet's tr0930_stafff - Platinum's Battle Frontier
+CLERK_F = "sheet:g5_gym_staff.png"   # (12-10, Sprites / Jordan: the Gym lobby's woman, Scarlet's tr0930_stafff - Platinum's Battle Frontier
 #  woman as a stand-in, as Galar's League staff; Artazon, Cascarrafa, Montenevera, Alfornada. kanto_handoff/standin_sprites/paldea.md)
 BALL = "sheet:b2_item_ball.png"
 SIDES = (("scarlet", "world:paldea_story:scarlet"), ("violet", "world:paldea_story:violet"))
@@ -3782,12 +3782,14 @@ _OGRE_SPOTS = (("Masamune", "MOSSFELL_CONFLUENCE", (39, 68)), ("Hasebe", "FELLHO
                ("Kunitsuna", "ONI_MOUNTAIN", (362, 370)), ("Munechika", "ONI_MOUNTAIN", (56, 128)), ("Kotetsu", "ONI_MOUNTAIN", (391, 148)),
                ("Kanemitsu", "PARADISE_BARRENS", (len(PB["art"][0]) // 3, len(PB["art"]) // 2)),
                ("Raikiri", "APPLE_HILLS", (len(AH["art"][0]) // 2, len(AH["art"]) // 3)))
+_OGRE_F = {"Hasebe", "Munechika", "Kanemitsu", "Raikiri"}   # (12-13: the masked sheets, dev/builders/paldea_walkers.py)
 for _nm, _gk, (_x, _y) in _OGRE_SPOTS:
     _at = _spot(K1[_gk], _x, _y)
+    _oglook = "sheet:g5_ogre_clan_%s.png" % ("f" if _nm in _OGRE_F else "m")
     K_OGRE[_nm] = (_gk, _at)
-    _add(K1[_gk], *_at, [_ev(_nm, "sheet:b2_c372.png", "kitakami_ogre_" + _nm.lower(), [_POST, "not:pd_kt_ogre_" + _nm.lower()], color="RED"),
+    _add(K1[_gk], *_at, [_ev(_nm, _oglook, "kitakami_ogre_" + _nm.lower(), [_POST, "not:pd_kt_ogre_" + _nm.lower()], color="RED"),
                          _say(_nm, "%s: The Ogre Clan doesn't forget a defeat. ...Our boss waits at Kitakami Hall." % _nm,
-                              _look="sheet:b2_c372.png", condition=["pd_kt_ogre_" + _nm.lower()])])
+                              _look=_oglook, condition=["pd_kt_ogre_" + _nm.lower()])])
 _OGRE_ALL = ["pd_kt_ogre_" + n.lower() for n, _g, _a in _OGRE_SPOTS]
 K_MURAMASA = _spot(KH, K_SIGN_2[0] + 6, K_SIGN_2[1])
 _add(KH, *K_MURAMASA, [_ev("Muramasa", "sheet:b2_c46.png", "kitakami_ogre_muramasa", _OGRE_ALL + ["not:pd_kt_ogre_muramasa"], color="RED"),
@@ -3827,7 +3829,7 @@ _add(KW, K_WOODS[0] + 3, K_WOODS[1], [_legend("Ursaluna", 9001, 70, "pd_kt_ursal
 # The Glitterati, Billy and O'Nare (Bulbapedia's Glitterati page): seven meetings in order, from your arrival in Kitakami -
 # O'Nare battles at the 1st, 4th and 7th, and they hand over treasure at the rest. Billy stands beside her (his model is
 # Scarlet's Black Belt's, O'Nare's the Model's: stand-ins until masked / fancy sheets exist). Spots picked by the page's words.
-ONARE, BILLY = "sheet:b2_c20.png", "sheet:b2_c46.png"
+ONARE, BILLY = "sheet:g5_onare.png", "sheet:g5_billy.png"   # (12-13: their own, dev/builders/paldea_walkers.py)
 _shr = _tile_at("AREA_ONE_EAST", 3112.6, 902.9)   # (Grasswither Shrine)
 _NT, _CA, _GN, _A3, _AE = (_BY_GEO[k] for k in ("NORTH_TWO", "CASSEROYA", "GLASEADO_NORTH", "AREA_THREE", "AREA_ONE_EAST"))
 K_GLITTER = [("KITAKAMI_ROAD", KR, _spot(KR, 25, len(KR["art"]) // 2), "battle", "Overlooking the rice paddies"),
@@ -4102,7 +4104,8 @@ MAPS.update({T3_KEYS[_k]: _v for _k, _v in T3.items()})   # (D3-B)
 # -> Carmine in your dorm room -> the Elite Four and Kieran in the Cafeteria -> sign up at the front desk. Teams: the file's
 # trdata (paldea_rom_tools/blueberry_teams.py -> blueberry_teams.json; moves and Tera Types where saved). Flags pd_bb_*.
 BBT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "blueberry_teams.json"), encoding="utf-8"))["trainers"]
-LACEY, DRAYTON, CYRANO = ("sheet:g5_student_blueberry_f3.png", "sheet:g5_student_blueberry_m4.png",   # (stand-ins till their
+KIERAN_CH = "sheet:g5_kieran_champion.png"   # (12-13: Kieran as Champion through the Indigo Disk, dev/builders/paldea_walkers.py)
+LACEY, DRAYTON, CYRANO = ("sheet:g5_lacey.png", "sheet:g5_drayton.png",   # (stand-ins till their
                           "sheet:g5_cyrano.png")   #  own sheets: final pass; Cyrano's own, dev/builders/make_cyrano.py, Jordan 12-12)
 BB_START = ["pd_kt_done", "beat_paldea_champion"]
 
@@ -4314,7 +4317,7 @@ _add(BB_CLUB, *_spot(BB_CLUB, 23, 10), [
 # post-game's paradoxes and Briar's expedition already wait on). Crispin's trial: trades and battles for a spicy sandwich;
 # Amarys's: the Canyon's flying course; Lacey's: her five questions (a wrong one, a student's battle); Drayton's: three
 # students who battle only Pokemon caught in the Terarium.
-CRISPIN, AMARYS = "sheet:g5_student_blueberry_m3.png", "sheet:g5_student_blueberry_f4.png"   # (stand-ins: final pass)
+CRISPIN, AMARYS = "sheet:g5_crispin.png", "sheet:g5_amarys.png"   # (12-13: their own, dev/builders/paldea_walkers.py)
 _STU = {"m": ["sheet:g5_student_blueberry_m%d.png" % i for i in (1, 2, 3, 4)], "f": ["sheet:g5_student_blueberry_f%d.png" % i for i in (1, 2, 3, 4)]}
 
 
@@ -4461,7 +4464,7 @@ for _j, _tid in enumerate(("dragonchallenge_01", "dragonchallenge_02", "dragonch
         _say(_nm, "%s: Good luck against Drayton!" % _nm, _look=_sh, condition=["pd_bb_dr_" + _tid])])
 # Kieran, the Champion: at Blueberry's front desk once all four are beaten
 _add(BB_HALL, BB_DESK[0] + 2, BB_DESK[1], [
-    {"text": "Kieran", "action": "EVENT", "_look": KIERAN, "color": "RED",
+    {"text": "Kieran", "action": "EVENT", "_look": KIERAN_CH, "color": "RED",
      "condition": ["world:blueberry_trials:e4", "not:bb_league_champion"], "event": {
          "lines": ["Clerk: You've beaten the Elite Four! Sign here to challenge the Champion... registered!",
                    "Kieran: ...Took you long enough.", "Kieran: I'm not the kid you beat in Kitakami. I'm the Champion now.",
@@ -4471,7 +4474,7 @@ _add(BB_HALL, BB_DESK[0] + 2, BB_DESK[1], [
                               ["Kieran: ...No. No way. I... lost again?",
                                "Drayton: That's it! We've got a new Champion! Here - the League's prize. A Master Ball!"],
                               ["Kieran: See? I'm the strongest now!"]), rewards={"balls": 25, "MASTER_BALL": 1})}},
-    _say("Kieran", "Kieran: ...Leave me alone.", _look=KIERAN, condition=["bb_league_champion"])])
+    _say("Kieran", "Kieran: ...Leave me alone.", _look=KIERAN_CH, condition=["bb_league_champion"])])
 
 # Jordan 12-08 (kanto_handoff/standin_sprites/README.md): a basic trainer class with no Paldea art of its own takes
 # Black 2's own class sprite - the b2_c walking sheet and the b2_ battle picture (Unova's class->sheet pairs) - not a
@@ -4818,7 +4821,7 @@ _C14.setdefault("scenes", []).append({
     "cast": [_here(_C14, BRIAR, (9, 4), ["Briar: You came! Thank you. Kieran, Carmine - you too. Sit, sit!",
                                          "Briar: My ancestor Heath wrote of a treasure deep in Area Zero... and I believe it's real. "
                                          "Terapagos - the Pokemon behind Terastal itself."]),
-             _here(_C14, KIERAN, (3, 8), ["Kieran: If it's real, I'm going. With a Pokemon like that... nobody could beat me."]),
+             _here(_C14, KIERAN_CH, (3, 8), ["Kieran: If it's real, I'm going. With a Pokemon like that... nobody could beat me."]),
              _here(_C14, CARMINE, (4, 5), ["Carmine: Kieran! ...Fine. If he's going, I'm going."]),
              _here(_C14, GEETA, (14, 5), ["Geeta: Area Zero is closed to all but a few. But this one is the Champion of Paldea - "
                                           "and of Blueberry, it seems.",
@@ -4838,7 +4841,7 @@ _add(BB_HALL, *_EX, {"text": "Briar", "action": "EVENT", "_look": BRIAR, "condit
                                "flag": "pd_ud_trip", "travel": "PALDEA_AREA_ZERO_DEPTHS", "land": [None, UD_LAND[0], UD_LAND[1]]}})
 _add(BB_HALL, _EX[0] - 1, _EX[1], _say("Carmine", "Carmine: Briar's buzzing. Talk to her when you're ready to go.", _look=CARMINE,
                                        condition=["pd_ud_brief", "not:pd_ud_trip"]))
-_add(BB_HALL, _EX[0] + 1, _EX[1], _say("Kieran", "Kieran: ...", _look=KIERAN, condition=["pd_ud_brief", "not:pd_ud_trip"]))
+_add(BB_HALL, _EX[0] + 1, _EX[1], _say("Kieran", "Kieran: ...", _look=KIERAN_CH, condition=["pd_ud_brief", "not:pd_ud_trip"]))
 # the Zero Lab's door: shut while the expedition's on, till the Indigo Disk goes in the console
 ZD.setdefault("barred", []).append({"tiles": [list(LAB_DOOR)], "until": {"condition": [{"any": ["not:pd_ud_trip", "pd_ud_lab"]}]},
                                     "look": "unseen", "lines": ["(The door won't open. The console beside it blinks.)"]})
@@ -4849,7 +4852,7 @@ _add(ZD, *UD_CONSOLE, {"text": "Control console", "action": "EVENT", "_look": "u
               "(You slot the Indigo Disk into the console. ...ACCESS GRANTED. The door slides open.)"], "flag": "pd_ud_lab"}})
 for _dx, (_who, _lk, _ln) in zip((-2, -1, 1), (("Briar", BRIAR, "Briar: The Zero Lab! The Professor's lab - I can't believe I'm here."),
                                               ("Carmine", CARMINE, "Carmine: Creepy down here. Let's get the door open."),
-                                              ("Kieran", KIERAN, "Kieran: Hurry up."))):
+                                              ("Kieran", KIERAN_CH, "Kieran: Hurry up."))):
     _add(ZD, UD_LAND[0] + _dx, UD_LAND[1] + 1, _say(_who, _ln, _look=_lk, condition=["pd_ud_trip", "not:pd_ud_open"]))
 # the lab's hall: the lift goes further down
 LAB.setdefault("scenes", []).append({
@@ -4857,7 +4860,7 @@ LAB.setdefault("scenes", []).append({
     "cast": [_cast(LAB, BRIAR, (_ld[0] + 4, _ld[1] + 2), ["Briar: The disk's woken something up... the lift's display shows a floor "
                                                           "below the time machine!"]),
              _cast(LAB, CARMINE, (_ld[0] + 5, _ld[1] + 3), ["Carmine: Further down? How deep does this go?"]),
-             _cast(LAB, KIERAN, (_ld[0] + 6, _ld[1] + 2), ["Kieran: Down. That's where it is. Come on - the new lift!"])]})
+             _cast(LAB, KIERAN_CH, (_ld[0] + 6, _ld[1] + 2), ["Kieran: Down. That's where it is. Come on - the new lift!"])]})
 # under Area Zero: the Professor's notes; the three by the lift
 _UDL = UD_LIFT
 UU.setdefault("scenes", []).append({
@@ -4867,7 +4870,7 @@ UU.setdefault("scenes", []).append({
              "Briar: Stellar... Look, the way on is full of crystals. Let's see how deep this goes!"], "cast": []})
 for _dx, (_who, _lk, _ln) in zip((2, 3, 4), (("Briar", BRIAR, "Briar: Each crystal cluster has a Stellar Pokemon by it. Beat it and the crystals fade!"),
                                             ("Carmine", CARMINE, "Carmine: Watch out for the Glimmora floating around down here."),
-                                            ("Kieran", KIERAN, "Kieran: Keep going. It's down there somewhere."))):
+                                            ("Kieran", KIERAN_CH, "Kieran: Keep going. It's down there somewhere."))):
     _add(UU, *_spot(UU, _UDL[0] + _dx, _UDL[1] + 1), _say(_who, _ln, _look=_lk, condition=["pd_ud_open", "not:pd_ud_gem_d"]))
 
 # ---- D4 part D (paldea-2 12-10; IGN's "The Hidden Treasure of Area Zero", Bulbapedia's Area Zero Underdepths): the
@@ -4903,13 +4906,13 @@ UC.setdefault("scenes", []).extend([
     {"trigger": "enter", "condition": ["pd_ud_gem_d", "not:pd_ud_found"], "flag": "pd_ud_found",
      "cast": [_here(UC, BRIAR, (17, 22), ["Briar: This is it... the deepest part of the Underdepths. Look - in the middle!"]),
               _here(UC, CARMINE, (25, 22), ["Carmine: A crystal... shaped like a little shell?"]),
-              _here(UC, KIERAN, UC_KIERAN, ["Kieran: It's mine. I found it first!",
+              _here(UC, KIERAN_CH, UC_KIERAN, ["Kieran: It's mine. I found it first!",
                                             "(Kieran pulls the crystal free - and it shines. A small Pokemon blinks awake: Terapagos!)",
                                             "(Kieran threw the Master Ball! ...Gotcha! Terapagos was caught!)",
                                             "Carmine: Kieran! You can't just -",
                                             "Kieran: With this, I'll beat you. Battle me - right here, right now."])]},
     {"trigger": "enter", "condition": ["pd_ud_kieran", "not:pd_ud_stellar", "not:pd_ud_berserk"], "flag": "pd_ud_berserk",
-     "cast": [_here(UC, KIERAN, UC_KIERAN, ["Kieran: Fine. Terapagos - Terastallize!",
+     "cast": [_here(UC, KIERAN_CH, UC_KIERAN, ["Kieran: Fine. Terapagos - Terastallize!",
                                             "(Terapagos glows brighter and brighter... it grows huge, a dome of every colour - its Stellar Form!)",
                                             "Kieran: Terapagos, return! ...It won't go back in the ball!",
                                             "Briar: It's out of control! It's - it's beautiful..."]),
@@ -4929,9 +4932,9 @@ UC.setdefault("scenes", []).extend([
                      event={"gift_pokemon": 1024, "gift_level": 85, "gift_no_shiny": True, "flag": "pd_ud_terapagos",
                             "travel": "TERARIUM_CENTRAL_PLAZA", "land": ["dorm_1", *_bb_entry("BB_DORM_1")]})]}])
 _add(UC, *UC_KIERAN, [
-    {"text": "Kieran", "action": "EVENT", "_look": KIERAN, "condition": ["pd_ud_found", "not:pd_ud_kieran"],
+    {"text": "Kieran", "action": "EVENT", "_look": KIERAN_CH, "condition": ["pd_ud_found", "not:pd_ud_kieran"],
      "event": {"lines": ["Kieran: Ready? Terapagos - let's go!"], "flag": "pd_ud_kieran", "battle": UD_KIERAN_TP}},
-    _say("Kieran", "Kieran: ...", _look=KIERAN, condition=["pd_ud_kieran", "not:pd_ud_terapagos"])])
+    _say("Kieran", "Kieran: ...", _look=KIERAN_CH, condition=["pd_ud_kieran", "not:pd_ud_terapagos"])])
 _add(UC, *UC_TP, {"text": "Terapagos", "action": "EVENT", "_look": "mon:1024", "no_tag": True,
                   "condition": ["pd_ud_berserk", "not:pd_ud_stellar"],
                   "event": {"lines": ["(Terapagos rages in its Stellar Form!)", "Carmine: Come on, Champ - together!"],
@@ -5103,13 +5106,13 @@ _add(MT, M_KIERAN[0] - 2, M_KIERAN[1] + 3, {
 M_GRANDMA, M_GRANDPA = _spot(KH, 24, 46), _spot(KH, 21, 46)
 KH.setdefault("scenes", []).append({
     "trigger": "enter", "condition": ["pd_mochi_workers", "not:pd_mochi_grand_on"], "flag": "pd_mochi_grand_on",
-    "cast": [_here(KH, "sheet:b2_c25.png", M_GRANDPA, ["Grandpa: Oh! It's you two. What are you doing out so late?"]),
-             _here(KH, "sheet:b2_c29.png", M_GRANDMA, ["Grandma: Mochi... Have some mochi, dear... It's so sweet...",
+    "cast": [_here(KH, "sheet:g5_yukito.png", M_GRANDPA, ["Grandpa: Oh! It's you two. What are you doing out so late?"]),
+             _here(KH, "sheet:g5_hideko.png", M_GRANDMA, ["Grandma: Mochi... Have some mochi, dear... It's so sweet...",
                                                        "Grandpa: Mochi? At this hour? ...Well, maybe just one. (munch)",
                                                        "(Grandpa's eyes go a dull purple.)",
                                                        "Kieran: Grandpa, no! It's the mochi - the mochi's doing it!"])]})
 _add(KH, *M_GRANDMA, [
-    {"text": "Grandma", "action": "EVENT", "_look": "sheet:b2_c29.png", "condition": ["pd_mochi_grand_on", "not:pd_mochi_grand"],
+    {"text": "Grandma", "action": "EVENT", "_look": "sheet:g5_hideko.png", "condition": ["pd_mochi_grand_on", "not:pd_mochi_grand"],
      "event": {"lines": ["Grandma: Mochi... mochi for everyone...", "Kieran: Sorry, Grandma, Grandpa... We have to!"],
                "flag": "pd_mochi_grand",
                "battle": _mochi_tag("s2_side_grandmother", "s2_side_grandfather", "KITAKAMI_TRAINER", "sd_yukito-hideko.png", None,   # (one picture of both)
@@ -5117,8 +5120,8 @@ _add(KH, *M_GRANDMA, [
                                      "(Your phone rings. It's Arven - and he's shouting.)",
                                      "Arven: Something's floating around in Mossui! Penny saw it too - by Peachy's! Get back here!",
                                      "Kieran: The mochi stand... Champ, come on!"])}},
-    _say("Grandma", "Grandma: ...Zzz...", _look="sheet:b2_c29.png", condition=["pd_mochi_grand", "not:pd_mochi_done"])])
-_add(KH, *M_GRANDPA, _say("Grandpa", "Grandpa: ...Zzz... mochi...", _look="sheet:b2_c25.png",
+    _say("Grandma", "Grandma: ...Zzz...", _look="sheet:g5_hideko.png", condition=["pd_mochi_grand", "not:pd_mochi_done"])])
+_add(KH, *M_GRANDPA, _say("Grandpa", "Grandpa: ...Zzz... mochi...", _look="sheet:g5_yukito.png",
                           condition=["pd_mochi_grand_on", "not:pd_mochi_done"]))
 # Peachy's: Pecharunt; Arven and Penny
 M_ARVEN = _spot(MT, M_PEACHY[0] - 1, M_PEACHY[1] + 2)
@@ -5332,7 +5335,7 @@ for _g in ("MESAGOZA_WEST", "MESAGOZA_EAST", "MOSSUI_TOWN", "TERARIUM_PLAZA"):  
 # him there: s2_sub_012, tr1820_sweets), and the legends his treats call, each at its own spot in Scarlet's file (src/world/
 # paldea_snacks.py has the table). In place of the menu-era Terarium's "Snacksworth" buttons.
 from src.world import paldea_snacks as _snk   # noqa: E402
-_add(BB_HALL, *_spot(BB_HALL, 62, 37), {"text": "Snacksworth", "action": "EVENT", "_look": "sheet:g5_hoenn_gentleman.png",   # (a man in
+_add(BB_HALL, *_spot(BB_HALL, 62, 37), {"text": "Snacksworth", "action": "EVENT", "_look": "sheet:g5_snacksworth.png",   # (a man in
                                         "condition": ["pd_ud_done"], "event": {"world": "paldea_snacks", "lines": []}})   # a coat: stand-in)
 SNACK_AT = {}
 for _key, _pid, _nm, _lv, _who, _g, (_x, _y), _where, _tera, _moves in _snk.LEGENDS:

@@ -2779030,7 +2779030,7 @@
     {
      "text": "O'Nare",
      "action": "EVENT",
-     "_look": "sheet:b2_c20.png",
+     "_look": "sheet:g5_onare.png",
      "event": {
       "flag": "pd_gl_7",
       "heal": true,
@@ -2779072,7 +2779072,7 @@
     {
      "text": "O'Nare",
      "action": "EVENT",
-     "_look": "sheet:b2_c20.png",
+     "_look": "sheet:g5_onare.png",
      "condition": [
       "pd_gl_7",
       "not:pd_gl_prize"
@@ -2779096,7 +2779096,7 @@
        "O'Nare: Paldea Realty is always hiring, darling. Do think about it!"
       ]
      },
-     "_look": "sheet:b2_c20.png",
+     "_look": "sheet:g5_onare.png",
      "condition": [
       "pd_gl_prize"
      ]
@@ -2779111,7 +2779111,7 @@
        "Billy: My wife does love a battle. ...And spending. Mostly spending."
       ]
      },
-     "_look": "sheet:b2_c46.png",
+     "_look": "sheet:g5_billy.png",
      "condition": [
       "pd_gl_6",
       "not:pd_gl_7"
@@ -2784668,7 +2784668,7 @@
     {
      "text": "O'Nare",
      "action": "EVENT",
-     "_look": "sheet:b2_c20.png",
+     "_look": "sheet:g5_onare.png",
      "condition": [
       "pd_gl_2",
       "not:pd_gl_3"
@@ -2784694,7 +2784694,7 @@
        "Billy: My wife does love a battle. ...And spending. Mostly spending."
       ]
      },
-     "_look": "sheet:b2_c46.png",
+     "_look": "sheet:g5_billy.png",
      "condition": [
       "pd_gl_2",
       "not:pd_gl_3"
@@ -2789330,7 +2789330,7 @@
       {
        "text": "Receptionist",
        "action": "EVENT",
-       "_look": "sheet:pt_bfsw1.png",
+       "_look": "sheet:g5_gym_staff.png",
        "condition": [
         "not:pd_brassius_signup"
        ],
@@ -2789350,7 +2789350,7 @@
          "Receptionist: Find the ten Sunflora round town, then see the Gym staff outside."
         ]
        },
-       "_look": "sheet:pt_bfsw1.png",
+       "_look": "sheet:g5_gym_staff.png",
        "condition": [
         "pd_brassius_signup"
        ]
@@ -2845398,7 +2845398,7 @@
       {
        "text": "Receptionist",
        "action": "EVENT",
-       "_look": "sheet:pt_bfsw1.png",
+       "_look": "sheet:g5_gym_staff.png",
        "condition": [
         "not:pd_kofu_wallet"
        ],
@@ -2845419,7 +2845419,7 @@
          "Receptionist: Kofu's at the market in Porto Marinada, down the coast to the west."
         ]
        },
-       "_look": "sheet:pt_bfsw1.png",
+       "_look": "sheet:g5_gym_staff.png",
        "condition": [
         "pd_kofu_wallet",
         "not:pd_kofu_test"
@@ -2845433,7 +2845433,7 @@
          "Receptionist: Kofu's back! He's waiting for you on the battle court."
         ]
        },
-       "_look": "sheet:pt_bfsw1.png",
+       "_look": "sheet:g5_gym_staff.png",
        "condition": [
         "pd_kofu_test",
         "not:pd_kofu"
@@ -2845447,7 +2845447,7 @@
          "Receptionist: Congratulations on the Water Badge!"
         ]
        },
-       "_look": "sheet:pt_bfsw1.png",
+       "_look": "sheet:g5_gym_staff.png",
        "condition": [
         "pd_kofu"
        ]
@@ -2864535,7 +2864535,7 @@
       {
        "text": "Receptionist",
        "action": "EVENT",
-       "_look": "sheet:pt_bfsw1.png",
+       "_look": "sheet:g5_gym_staff.png",
        "condition": [
         "not:pd_ryme_signup"
        ],
@@ -2864555,7 +2864555,7 @@
          "Receptionist: The stage is just outside. Break a leg!"
         ]
        },
-       "_look": "sheet:pt_bfsw1.png",
+       "_look": "sheet:g5_gym_staff.png",
        "condition": [
         "pd_ryme_signup",
         "not:pd_ryme"
@@ -2864569,7 +2864569,7 @@
          "Receptionist: Congratulations on the Ghost Badge!"
         ]
        },
-       "_look": "sheet:pt_bfsw1.png",
+       "_look": "sheet:g5_gym_staff.png",
        "condition": [
         "pd_ryme"
        ]
@@ -2884732,7 +2884732,7 @@
          "Receptionist: Welcome to the Alfornada Gym! A friend of yours is waiting just outside."
         ]
        },
-       "_look": "sheet:pt_bfsw1.png",
+       "_look": "sheet:g5_gym_staff.png",
        "condition": [
         "world:paldea_story:badges_6",
         "pd_nemona_5",
@@ -2884743,7 +2884743,7 @@
       {
        "text": "Receptionist",
        "action": "EVENT",
-       "_look": "sheet:pt_bfsw1.png",
+       "_look": "sheet:g5_gym_staff.png",
        "condition": [
         {
          "any": [
@@ -2884770,7 +2884770,7 @@
          "Receptionist: Dendra's in the field east of the Gym. Good luck!"
         ]
        },
-       "_look": "sheet:pt_bfsw1.png",
+       "_look": "sheet:g5_gym_staff.png",
        "condition": [
         "pd_tulip_signup",
         "not:pd_tulip"
@@ -2884784,7 +2884784,7 @@
          "Receptionist: Congratulations on the Psychic Badge!"
         ]
        },
-       "_look": "sheet:pt_bfsw1.png",
+       "_look": "sheet:g5_gym_staff.png",
        "condition": [
         "pd_tulip"
        ]
@@ -2901371,7 +2901371,7 @@
     {
      "text": "O'Nare",
      "action": "EVENT",
-     "_look": "sheet:b2_c20.png",
+     "_look": "sheet:g5_onare.png",
      "condition": [
       "pd_gl_1",
       "not:pd_gl_2"
@@ -2901413,7 +2901413,7 @@
        "Billy: My wife does love a battle. ...And spending. Mostly spending."
       ]
      },
-     "_look": "sheet:b2_c46.png",
+     "_look": "sheet:g5_billy.png",
      "condition": [
       "pd_gl_1",
       "not:pd_gl_2"
@@ -2905266,7 +2905266,7 @@
     {
      "text": "O'Nare",
      "action": "EVENT",
-     "_look": "sheet:b2_c20.png",
+     "_look": "sheet:g5_onare.png",
      "condition": [
       "pd_gl_5",
       "not:pd_gl_6"
@@ -2905292,7 +2905292,7 @@
        "Billy: My wife does love a battle. ...And spending. Mostly spending."
       ]
      },
-     "_look": "sheet:b2_c46.png",
+     "_look": "sheet:g5_billy.png",
      "condition": [
       "pd_gl_5",
       "not:pd_gl_6"
@@ -2916614,7 +2916614,7 @@
     {
      "text": "O'Nare",
      "action": "EVENT",
-     "_look": "sheet:b2_c20.png",
+     "_look": "sheet:g5_onare.png",
      "condition": [
       "pd_gl_4",
       "not:pd_gl_5"
@@ -2916640,7 +2916640,7 @@
        "Billy: My wife does love a battle. ...And spending. Mostly spending."
       ]
      },
-     "_look": "sheet:b2_c46.png",
+     "_look": "sheet:g5_billy.png",
      "condition": [
       "pd_gl_4",
       "not:pd_gl_5"
@@ -2931939,7 +2931939,7 @@
       "Kieran: Hurry up."
      ]
     },
-    "_look": "sheet:g5_kieran.png",
+    "_look": "sheet:g5_kieran_champion.png",
     "condition": [
      "pd_ud_trip",
      "not:pd_ud_open"
@@ -2933361,7 +2933361,7 @@
       ]
      },
      {
-      "sheet": "sheet:g5_kieran.png",
+      "sheet": "sheet:g5_kieran_champion.png",
       "from": [
        12,
        11
@@ -2969693,7 +2969693,7 @@
     {
      "text": "Grandma",
      "action": "EVENT",
-     "_look": "sheet:b2_c29.png",
+     "_look": "sheet:g5_hideko.png",
      "condition": [
       "pd_mochi_grand_on",
       "not:pd_mochi_grand"
@@ -2969788,7 +2969788,7 @@
        "Grandma: ...Zzz..."
       ]
      },
-     "_look": "sheet:b2_c29.png",
+     "_look": "sheet:g5_hideko.png",
      "condition": [
       "pd_mochi_grand",
       "not:pd_mochi_done"
@@ -2969803,7 +2969803,7 @@
       "Grandpa: ...Zzz... mochi..."
      ]
     },
-    "_look": "sheet:b2_c25.png",
+    "_look": "sheet:g5_yukito.png",
     "condition": [
      "pd_mochi_grand_on",
      "not:pd_mochi_done"
@@ -2970114,7 +2970114,7 @@
     "flag": "pd_mochi_grand_on",
     "cast": [
      {
-      "sheet": "sheet:b2_c25.png",
+      "sheet": "sheet:g5_yukito.png",
       "from": [
        21,
        46
@@ -2970128,7 +2970128,7 @@
       ]
      },
      {
-      "sheet": "sheet:b2_c29.png",
+      "sheet": "sheet:g5_hideko.png",
       "from": [
        24,
        45
@@ -2971451,7 +2971451,7 @@
     {
      "text": "O'Nare",
      "action": "EVENT",
-     "_look": "sheet:b2_c20.png",
+     "_look": "sheet:g5_onare.png",
      "event": {
       "flag": "pd_gl_1",
       "heal": true,
@@ -2971498,7 +2971498,7 @@
        "Billy: My wife does love a battle. ...And spending. Mostly spending."
       ]
      },
-     "_look": "sheet:b2_c46.png",
+     "_look": "sheet:g5_billy.png",
      "condition": [
       "pd_kt_arrived",
       "not:pd_gl_1"
@@ -2974179,7 +2974179,7 @@
     {
      "text": "Raikiri",
      "action": "EVENT",
-     "_look": "sheet:b2_c372.png",
+     "_look": "sheet:g5_ogre_clan_f.png",
      "event": {
       "flag": "pd_kt_ogre_raikiri",
       "heal": true,
@@ -2974231,7 +2974231,7 @@
        "Raikiri: The Ogre Clan doesn't forget a defeat. ...Our boss waits at Kitakami Hall."
       ]
      },
-     "_look": "sheet:b2_c372.png",
+     "_look": "sheet:g5_ogre_clan_f.png",
      "condition": [
       "pd_kt_ogre_raikiri"
      ]
@@ -2974757,7 +2974757,7 @@
     {
      "text": "O'Nare",
      "action": "EVENT",
-     "_look": "sheet:b2_c20.png",
+     "_look": "sheet:g5_onare.png",
      "event": {
       "flag": "pd_gl_4",
       "heal": true,
@@ -2974804,7 +2974804,7 @@
        "Billy: My wife does love a battle. ...And spending. Mostly spending."
       ]
      },
-     "_look": "sheet:b2_c46.png",
+     "_look": "sheet:g5_billy.png",
      "condition": [
       "pd_gl_3",
       "not:pd_gl_4"
@@ -2981845,7 +2981845,7 @@
     {
      "text": "Munechika",
      "action": "EVENT",
-     "_look": "sheet:b2_c372.png",
+     "_look": "sheet:g5_ogre_clan_f.png",
      "event": {
       "flag": "pd_kt_ogre_munechika",
       "heal": true,
@@ -2981897,7 +2981897,7 @@
        "Munechika: The Ogre Clan doesn't forget a defeat. ...Our boss waits at Kitakami Hall."
       ]
      },
-     "_look": "sheet:b2_c372.png",
+     "_look": "sheet:g5_ogre_clan_f.png",
      "condition": [
       "pd_kt_ogre_munechika"
      ]
@@ -2981907,7 +2981907,7 @@
     {
      "text": "Kotetsu",
      "action": "EVENT",
-     "_look": "sheet:b2_c372.png",
+     "_look": "sheet:g5_ogre_clan_m.png",
      "event": {
       "flag": "pd_kt_ogre_kotetsu",
       "heal": true,
@@ -2981959,7 +2981959,7 @@
        "Kotetsu: The Ogre Clan doesn't forget a defeat. ...Our boss waits at Kitakami Hall."
       ]
      },
-     "_look": "sheet:b2_c372.png",
+     "_look": "sheet:g5_ogre_clan_m.png",
      "condition": [
       "pd_kt_ogre_kotetsu"
      ]
@@ -2983436,7 +2983436,7 @@
     {
      "text": "Kunitsuna",
      "action": "EVENT",
-     "_look": "sheet:b2_c372.png",
+     "_look": "sheet:g5_ogre_clan_m.png",
      "event": {
       "flag": "pd_kt_ogre_kunitsuna",
       "heal": true,
@@ -2983488,7 +2983488,7 @@
        "Kunitsuna: The Ogre Clan doesn't forget a defeat. ...Our boss waits at Kitakami Hall."
       ]
      },
-     "_look": "sheet:b2_c372.png",
+     "_look": "sheet:g5_ogre_clan_m.png",
      "condition": [
       "pd_kt_ogre_kunitsuna"
      ]
@@ -2989260,7 +2989260,7 @@
     {
      "text": "Masamune",
      "action": "EVENT",
-     "_look": "sheet:b2_c372.png",
+     "_look": "sheet:g5_ogre_clan_m.png",
      "event": {
       "flag": "pd_kt_ogre_masamune",
       "heal": true,
@@ -2989312,7 +2989312,7 @@
        "Masamune: The Ogre Clan doesn't forget a defeat. ...Our boss waits at Kitakami Hall."
       ]
      },
-     "_look": "sheet:b2_c372.png",
+     "_look": "sheet:g5_ogre_clan_m.png",
      "condition": [
       "pd_kt_ogre_masamune"
      ]
@@ -2991682,7 +2991682,7 @@
     {
      "text": "Hasebe",
      "action": "EVENT",
-     "_look": "sheet:b2_c372.png",
+     "_look": "sheet:g5_ogre_clan_f.png",
      "event": {
       "flag": "pd_kt_ogre_hasebe",
       "heal": true,
@@ -2991734,7 +2991734,7 @@
        "Hasebe: The Ogre Clan doesn't forget a defeat. ...Our boss waits at Kitakami Hall."
       ]
      },
-     "_look": "sheet:b2_c372.png",
+     "_look": "sheet:g5_ogre_clan_f.png",
      "condition": [
       "pd_kt_ogre_hasebe"
      ]
@@ -2994239,7 +2994239,7 @@
     {
      "text": "Kanemitsu",
      "action": "EVENT",
-     "_look": "sheet:b2_c372.png",
+     "_look": "sheet:g5_ogre_clan_f.png",
      "event": {
       "flag": "pd_kt_ogre_kanemitsu",
       "heal": true,
@@ -2994291,7 +2994291,7 @@
        "Kanemitsu: The Ogre Clan doesn't forget a defeat. ...Our boss waits at Kitakami Hall."
       ]
      },
-     "_look": "sheet:b2_c372.png",
+     "_look": "sheet:g5_ogre_clan_f.png",
      "condition": [
       "pd_kt_ogre_kanemitsu"
      ]
@@ -3009920,7 +3009920,7 @@
     {
      "text": "Drayton",
      "action": "EVENT",
-     "_look": "sheet:g5_student_blueberry_m4.png",
+     "_look": "sheet:g5_drayton.png",
      "condition": [
       "pd_bb_carmine1",
       "not:pd_bb_club"
@@ -3011668,7 +3011668,7 @@
       {
        "text": "Kieran",
        "action": "EVENT",
-       "_look": "sheet:g5_kieran.png",
+       "_look": "sheet:g5_kieran_champion.png",
        "color": "RED",
        "condition": [
         "world:blueberry_trials:e4",
@@ -3011783,7 +3011783,7 @@
          "Kieran: ...Leave me alone."
         ]
        },
-       "_look": "sheet:g5_kieran.png",
+       "_look": "sheet:g5_kieran_champion.png",
        "condition": [
         "bb_league_champion"
        ]
@@ -3011885,7 +3011885,7 @@
         "Kieran: ..."
        ]
       },
-      "_look": "sheet:g5_kieran.png",
+      "_look": "sheet:g5_kieran_champion.png",
       "condition": [
        "pd_ud_brief",
        "not:pd_ud_trip"
@@ -3011895,7 +3011895,7 @@
       {
        "text": "Lacey",
        "action": "EVENT",
-       "_look": "sheet:g5_student_blueberry_f3.png",
+       "_look": "sheet:g5_lacey.png",
        "condition": [
         "pd_bb_lacey1_on",
         "not:pd_bb_lacey1"
@@ -3011963,7 +3011963,7 @@
          "Lacey: The Terarium's down the escalators at the end of the hall. Our class is in the Coastal Biome - don't be late!"
         ]
        },
-       "_look": "sheet:g5_student_blueberry_f3.png",
+       "_look": "sheet:g5_lacey.png",
        "condition": [
         "pd_bb_lacey1",
         "not:pd_bb_class1"
@@ -3011973,7 +3011973,7 @@
      {
       "text": "Snacksworth",
       "action": "EVENT",
-      "_look": "sheet:g5_hoenn_gentleman.png",
+      "_look": "sheet:g5_snacksworth.png",
       "condition": [
        "pd_ud_done"
       ],
@@ -3012079,7 +3012079,7 @@
         "stay": true
        },
        {
-        "sheet": "sheet:g5_student_blueberry_f3.png",
+        "sheet": "sheet:g5_lacey.png",
         "from": [
          50,
          37
@@ -3012312,7 +3012312,7 @@
         ]
        },
        {
-        "sheet": "sheet:g5_kieran.png",
+        "sheet": "sheet:g5_kieran_champion.png",
         "from": [
          3,
          8
@@ -3012458,7 +3012458,7 @@
       {
        "text": "Amarys",
        "action": "EVENT",
-       "_look": "sheet:g5_student_blueberry_f4.png",
+       "_look": "sheet:g5_amarys.png",
        "condition": [
         "pd_ud_done",
         "not:pd_ride_fly"
@@ -3012481,7 +3012481,7 @@
          "Amarys: ...How's the sky? Face a cliff and press Space. It'll carry you over."
         ]
        },
-       "_look": "sheet:g5_student_blueberry_f4.png",
+       "_look": "sheet:g5_amarys.png",
        "condition": [
         "pd_ride_fly"
        ]
@@ -3012617,7 +3012617,7 @@
       {
        "text": "Drayton",
        "action": "EVENT",
-       "_look": "sheet:g5_student_blueberry_m4.png",
+       "_look": "sheet:g5_drayton.png",
        "condition": [
         "pd_bb_dorm",
         "not:pd_bb_cafe"
@@ -3012650,7 +3012650,7 @@
          "Drayton: Front desk, in the Entrance Hall. Go on."
         ]
        },
-       "_look": "sheet:g5_student_blueberry_m4.png",
+       "_look": "sheet:g5_drayton.png",
        "condition": [
         "pd_bb_cafe",
         "not:pd_bb_registered"
@@ -3016055,7 +3016055,7 @@
       "flag": "pd_bb_club",
       "cast": [
        {
-        "sheet": "sheet:g5_student_blueberry_m4.png",
+        "sheet": "sheet:g5_drayton.png",
         "from": [
          19,
          15
@@ -3018902,7 +3018902,7 @@
        "Crispin: Yo! Wanna battle me? Pay the desk and take my Elite Trial first!"
       ]
      },
-     "_look": "sheet:g5_student_blueberry_m3.png",
+     "_look": "sheet:g5_crispin.png",
      "condition": [
       "pd_bb_registered",
       "not:pd_bb_crispin_on"
@@ -3018911,7 +3018911,7 @@
     {
      "text": "Crispin",
      "action": "EVENT",
-     "_look": "sheet:g5_student_blueberry_m3.png",
+     "_look": "sheet:g5_crispin.png",
      "condition": [
       "pd_bb_crispin_on",
       "world:blueberry_trials:sandwich",
@@ -3019020,7 +3019020,7 @@
        "Crispin: That battle was SCORCHING! Go take on the others!"
       ]
      },
-     "_look": "sheet:g5_student_blueberry_m3.png",
+     "_look": "sheet:g5_crispin.png",
      "condition": [
       "pd_bb_e4_crispin"
      ]
@@ -3019117,7 +3019117,7 @@
       "Crispin: Two jalapenos, an onion, chorizo, mustard, mayonnaise and chili sauce. Trade and battle the others for 'em!"
      ]
     },
-    "_look": "sheet:g5_student_blueberry_m3.png",
+    "_look": "sheet:g5_crispin.png",
     "condition": [
      "pd_bb_crispin_on",
      "not:world:blueberry_trials:sandwich",
@@ -3022737,7 +3022737,7 @@
        "Lacey: A challenger? Rules are rules: pay the desk, then take my Elite Trial!"
       ]
      },
-     "_look": "sheet:g5_student_blueberry_f3.png",
+     "_look": "sheet:g5_lacey.png",
      "condition": [
       "pd_bb_registered",
       "not:pd_bb_lacey_on"
@@ -3022746,7 +3022746,7 @@
     {
      "text": "Lacey",
      "action": "EVENT",
-     "_look": "sheet:g5_student_blueberry_f3.png",
+     "_look": "sheet:g5_lacey.png",
      "condition": [
       "pd_bb_lacey_trial",
       "not:pd_bb_e4_lacey"
@@ -3022853,7 +3022853,7 @@
        "Lacey: You passed with flying colors. On to the next!"
       ]
      },
-     "_look": "sheet:g5_student_blueberry_f3.png",
+     "_look": "sheet:g5_lacey.png",
      "condition": [
       "pd_bb_e4_lacey"
      ]
@@ -3022878,7 +3022878,7 @@
    {
     "text": "Lacey",
     "action": "EVENT",
-    "_look": "sheet:g5_student_blueberry_f3.png",
+    "_look": "sheet:g5_lacey.png",
     "condition": [
      "pd_bb_lacey_on",
      "not:pd_bb_lacey_trial"
@@ -3023083,7 +3023083,7 @@
        "Lacey: Welcome to class! Today's lesson is regional forms. Listen to the instructor!"
       ]
      },
-     "_look": "sheet:g5_student_blueberry_f3.png",
+     "_look": "sheet:g5_lacey.png",
      "condition": [
       "pd_bb_terarium",
       "not:pd_bb_class1"
@@ -3028842,7 +3028842,7 @@
        "Amarys: ...A challenger. The desk takes your BP. Then my trial."
       ]
      },
-     "_look": "sheet:g5_student_blueberry_f4.png",
+     "_look": "sheet:g5_amarys.png",
      "condition": [
       "pd_bb_registered",
       "not:pd_bb_amarys_on"
@@ -3028851,7 +3028851,7 @@
     {
      "text": "Amarys",
      "action": "EVENT",
-     "_look": "sheet:g5_student_blueberry_f4.png",
+     "_look": "sheet:g5_amarys.png",
      "condition": [
       "pd_bb_amarys_trial",
       "not:pd_bb_e4_amarys"
@@ -3028958,7 +3028958,7 @@
        "Amarys: ...Go on. The others are waiting."
       ]
      },
-     "_look": "sheet:g5_student_blueberry_f4.png",
+     "_look": "sheet:g5_amarys.png",
      "condition": [
       "pd_bb_e4_amarys"
      ]
@@ -3028967,7 +3028967,7 @@
    {
     "text": "Amarys",
     "action": "EVENT",
-    "_look": "sheet:g5_student_blueberry_f4.png",
+    "_look": "sheet:g5_amarys.png",
     "condition": [
      "pd_bb_amarys_on",
      "not:pd_bb_amarys_trial"
@@ -3032833,7 +3032833,7 @@
        "Drayton: Wanna take me on? Sign up at the desk. It's free - on me."
       ]
      },
-     "_look": "sheet:g5_student_blueberry_m4.png",
+     "_look": "sheet:g5_drayton.png",
      "condition": [
       "pd_bb_registered",
       "not:pd_bb_drayton_on"
@@ -3032842,7 +3032842,7 @@
     {
      "text": "Drayton",
      "action": "EVENT",
-     "_look": "sheet:g5_student_blueberry_m4.png",
+     "_look": "sheet:g5_drayton.png",
      "condition": [
       "pd_bb_dr_dragonchallenge_01",
       "pd_bb_dr_dragonchallenge_02",
@@ -3032950,7 +3032950,7 @@
        "Drayton: That's the Elite Four done? Kieran'll be waiting at the front desk."
       ]
      },
-     "_look": "sheet:g5_student_blueberry_m4.png",
+     "_look": "sheet:g5_drayton.png",
      "condition": [
       "pd_bb_e4_drayton"
      ]
@@ -3039005,7 +3039005,7 @@
       "Kieran: Keep going. It's down there somewhere."
      ]
     },
-    "_look": "sheet:g5_kieran.png",
+    "_look": "sheet:g5_kieran_champion.png",
     "condition": [
      "pd_ud_open",
      "not:pd_ud_gem_d"
@@ -3041054,7 +3041054,7 @@
     {
      "text": "Kieran",
      "action": "EVENT",
-     "_look": "sheet:g5_kieran.png",
+     "_look": "sheet:g5_kieran_champion.png",
      "condition": [
       "pd_ud_found",
       "not:pd_ud_kieran"
@@ -3041111,7 +3041111,7 @@
        "Kieran: ..."
       ]
      },
-     "_look": "sheet:g5_kieran.png",
+     "_look": "sheet:g5_kieran_champion.png",
      "condition": [
       "pd_ud_kieran",
       "not:pd_ud_terapagos"
@@ -3041178,7 +3041178,7 @@
       ]
      },
      {
-      "sheet": "sheet:g5_kieran.png",
+      "sheet": "sheet:g5_kieran_champion.png",
       "from": [
        21,
        13
@@ -3041207,7 +3041207,7 @@
     "flag": "pd_ud_berserk",
     "cast": [
      {
-      "sheet": "sheet:g5_kieran.png",
+      "sheet": "sheet:g5_kieran_champion.png",
       "from": [
        21,
        13
