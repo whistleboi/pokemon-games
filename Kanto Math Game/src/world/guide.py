@@ -414,7 +414,8 @@ def part_trip(game, here, tile, hop, goal, limit=40, goal_tiles=None):
         if not at:
             return True
         ways = _SIGS[(area, kit)][1].get(at[1], []) if at[0] == "x" else PG(area)[at[1]]
-        return any((e[0], e[1], e[2]) in gt for e in ways)
+        return gt <= {(e[0], e[1], e[2]) for e in ways}   # (all of them: what reaches the way-point reaches all it reaches - a
+        #  way out two parts both touch tells neither: Area Zero's Lower Field, Station 3's corner and the pocket beside it; 12-13)
     start = node(here, tile, hop)
     skey = (tuple(start), goal, limit, kit, len(flags), gt)   # (tiles landing in the same state: one search)
     if start == [(hop, None)] and PG(hop):
