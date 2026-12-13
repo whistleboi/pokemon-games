@@ -50,6 +50,8 @@ LEAD = ("GYM_LEADER", "ELITE_FOUR", "CHAMPION")
 WATER = "o"
 SAME = {"DREADED_DEN": "ONIS_MAW"}   # (a nook of a few tiles: the cave next door's picture)
 CAVES = ("DREADED_DEN", "ONIS_MAW")
+VIEWS = {"CHILLING_WATERHEAD": (10, 59, 90), "PALDEA_ALFORNADA_CAVERN": (107, 164, 0),   # (picked by eye from the best
+         "CHARGESTONE_CAVERN": (174, 202, 225)}   #  dozen, 12-12: x, y, yaw - few gaps in the walls)
 OUTSIDE = ("schoolyard",)   # (rooms under the sky)
 
 
@@ -127,12 +129,14 @@ def _flat(H, x, y, r):
     return sum(1 for v in near if v is not None and abs(v - h0) < 0.8) / len(near)
 
 
-def _view(surf, cave):
+def _view(surf, cave, fog=None):
     """How good a battle's backdrop a small picture is: ground all along the bottom, the horizon a bit above the middle, and
     something to see along it - not a wall in the face, nor the edge of the world."""
     g = _gap(surf)
     w, h = g.shape
     arr = pygame.surfarray.array3d(surf).astype("f4")
+    if fog:   # (a cave's own dark: too much of it is a hole in the wall or a lid)
+        g = (abs(arr - [[fog[0]]]).max(axis=2) < 6) | (arr.max(axis=2) < 4)   # (or the rock's black back)
     low = float(g[:, int(h * 0.55):].mean())
     band = arr[:, int(h * 0.15): int(h * 0.55)]
     solid = ~g[:, int(h * 0.15): int(h * 0.55)]
@@ -145,7 +149,7 @@ def _view(surf, cave):
     return min(things, 1.0) - 4.0 * low - 1.5 * max(0.0, 0.25 - top) - 1.2 * max(0.0, top - 0.75)
 
 
-def shot(sc, m, name, spot=None, chars=OPEN, cave=False):
+def shot(sc, m, name, spot=None, chars=OPEN, cave=False, fog=None):
     """One picture of the scene sc, saved as <name>.jpg: at spot (a Leader's), else the best view of many places on the
     tiles in chars, spread over the map, each looked at eight ways."""
     import random
@@ -165,18 +169,23 @@ def shot(sc, m, name, spot=None, chars=OPEN, cave=False):
         tiles = tries[:TRIES]
     cam_of = CAM_IN if cave else CAM
     best = None
-    for x, y in tiles:
-        for yaw in range(0, 360, 45):
+    if fog:   # (12-12: a cave fades to its own dark as it does in the game - before, its gaps showed the land outside)
+        fog = (tuple(fog["color"]), fog["near"], fog["far"])
+    view = VIEWS.get(name)
+    for x, y in [view[:2]] if view else tiles:
+        for yaw in (view[2],) if view else range(0, 360, 45):
             cam = live3d.follow(x + 0.5, H[(x, y)] + 1.2, y + 0.5, cam_of["pitch"], cam_of["dist"], float(yaw), cam_of["fov"])
             if sc.clip_eye(cam["target"], cam["eye"]) != cam["eye"]:   # (a wall or a hill in the way)
                 if not spot and not cave:
                     continue
                 cam = dict(cam, eye=sc.clip_eye(cam["target"], cam["eye"]))
+            if fog:
+                cam["fog"] = fog
             t, e = cam["target"], cam["eye"]
             run = max(0.1, ((t[0] - e[0]) ** 2 + (t[2] - e[2]) ** 2) ** 0.5)
             ahead = (t[0] + (t[0] - e[0]) / run * 7, t[1] + 0.5, t[2] + (t[2] - e[2]) / run * 7)
             blocked = tuple(sc.clip_eye(t, ahead)) != ahead   # (a wall, a bank or leaves right where the foe stands)
-            score = _view(sc.render(PEEK, cam, sky=SKY, backdrop=False), cave) - 0.6 * blocked
+            score = _view(sc.render(PEEK, cam, sky=SKY, backdrop=False), cave, fog) - 0.6 * blocked
             if best is None or score > best[0]:
                 best = (score, cam)
     if best is None:
@@ -202,8 +211,8 @@ def render(key, m):
         cave = m.get("theme") == "cave" or key in CAVES or getattr(sc, "indoor", False)
         art = "".join(m["art"])
         sea = "_SEA_" in key
-        entry = {"wild": shot(sc, m, key, chars=WATER if sea else OPEN, cave=cave)}
-        if not sea and not cave and art.count(WATER) >= 400:
+        entry = {"wild": shot(sc, m, key, chars=WATER if sea else OPEN, cave=cave or bool(m.get("fog3d")), fog=m.get("fog3d"))}
+        if not sea and not cave and not m.get("fog3d") and art.count(WATER) >= 400:
             entry["water"] = shot(sc, m, key + "_water", chars=WATER)
         lead = _leader_spot(m)
         if lead:

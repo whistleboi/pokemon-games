@@ -1186,7 +1186,7 @@
    "src": "dun_itemball_rare_su1_area05_7"
   },
   {
-   "map": "ONI_MOUNTAIN_CAVE",
+   "map": "ONI_MOUNTAIN_CAVE_MIDDLE",
    "x": 53,
    "y": 27,
    "flag": "pd_kt_oni_mountain_cave_1",
@@ -1538,7 +1538,7 @@
    "src": "dun_itemball_su1_area05_9"
   },
   {
-   "map": "ONI_MOUNTAIN_CAVE",
+   "map": "ONI_MOUNTAIN_CAVE_TOP",
    "x": 38,
    "y": 18,
    "flag": "pd_kt_oni_mountain_cave_5",
@@ -1549,7 +1549,7 @@
    "src": "dun_itemball_su1_area06"
   },
   {
-   "map": "ONI_MOUNTAIN_CAVE",
+   "map": "ONI_MOUNTAIN_CAVE_MIDDLE",
    "x": 41,
    "y": 45,
    "flag": "pd_kt_oni_mountain_cave_6",
@@ -1560,7 +1560,7 @@
    "src": "dun_itemball_su1_area06_1"
   },
   {
-   "map": "ONI_MOUNTAIN_CAVE",
+   "map": "ONI_MOUNTAIN_CAVE_MIDDLE",
    "x": 34,
    "y": 27,
    "flag": "pd_kt_oni_mountain_cave_7",
@@ -1582,7 +1582,7 @@
    "src": "dun_itemball_su1_area06_3"
   },
   {
-   "map": "ONI_MOUNTAIN_CAVE",
+   "map": "ONI_MOUNTAIN_CAVE_TOP",
    "x": 54,
    "y": 35,
    "flag": "pd_kt_oni_mountain_cave_9",
@@ -1593,7 +1593,7 @@
    "src": "dun_itemball_su1_area06_4"
   },
   {
-   "map": "ONI_MOUNTAIN_CAVE",
+   "map": "ONI_MOUNTAIN_CAVE_TOP",
    "x": 51,
    "y": 39,
    "flag": "pd_kt_oni_mountain_cave_10",
@@ -1604,7 +1604,7 @@
    "src": "dun_itemball_su1_area06_5"
   },
   {
-   "map": "ONI_MOUNTAIN_CAVE",
+   "map": "ONI_MOUNTAIN_CAVE_TOP",
    "x": 49,
    "y": 40,
    "flag": "pd_kt_oni_mountain_cave_11",
@@ -1615,7 +1615,7 @@
    "src": "dun_itemball_su1_area06_6"
   },
   {
-   "map": "ONI_MOUNTAIN_CAVE",
+   "map": "ONI_MOUNTAIN_CAVE_TOP",
    "x": 39,
    "y": 38,
    "flag": "pd_kt_oni_mountain_cave_12",
