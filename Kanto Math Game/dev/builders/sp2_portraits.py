@@ -204,14 +204,16 @@ def flare_admins():
 
 
 # ---------------------------------------------------------------------------------------------------- L (Z-A)
-# Z-A's own model (sources/kalos/models/lysandre_za, tr0004_00; Jordan 12-13): a red hood with a white horn, a white
-# beard, a grey fur collar over a charcoal coat, a taupe waistcoat with red buttons, grey-brown trousers with a red
+# Z-A's own model (sources/kalos/models/lysandre_za, tr0004_00; Jordan 12-13) with the hood down as in his art: grey
+# swept-back hair, a white beard, the red hood bunched round his neck, a grey fur collar over a charcoal coat, the
+# model's taupe waistcoat with red buttons, grey-brown trousers with a red
 # patch on each knee (an X on the right one), black fingerless gloves. Base: X's own Lysandre picture, the same man.
+GREY = [(214, 214, 220), (176, 176, 184), (128, 128, 138), (92, 92, 104)]   # his hair, gone grey
 HOOD = [(232, 96, 66), (200, 70, 46), (150, 44, 32), (96, 26, 22)]      # light, mid, dark, outline (the model's albedo)
 BEARD = [(246, 246, 246), (214, 214, 222), (164, 164, 176)]
 FUR = [(222, 222, 226), (186, 186, 192), (140, 140, 148), (88, 88, 96)]
 COAT = [(96, 96, 100), (74, 74, 78), (50, 50, 54)]
-VEST = [(156, 138, 128), (124, 108, 100)]
+VEST = [(156, 138, 128), (124, 108, 100)]                           # the model's taupe waistcoat (Jordan 12-13: keep it)
 PANTS = [(146, 132, 124), (112, 100, 94)]
 HAIR = {(231, 114, 53), (196, 81, 31), (138, 60, 36), (136, 44, 28)}
 SKIN = {(222, 164, 123), (255, 213, 189), (189, 123, 98), (123, 74, 90), (197, 74, 107), (255, 255, 255)}
@@ -232,43 +234,32 @@ def l_za():
     im = pic("lysandre")
     px = im.load()
     W, H = im.size
-    cx, cy, rx, ry = 40.0, 12.5, 9.6, 10.5         # the hood: rounder and closer than X's mane
-    inside = lambda x, y: ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1.0
+    cx, cy, rx, ry = 40.5, 11.0, 8.6, 10.5         # the hood is down (Jordan 12-13, Z-A's art): his own spiky hair, gone grey,
+    inside = lambda x, y: ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1.0   # a little closer-cropped than X's mane
     face = {(x, y) for y in range(0, 20) for x in range(W) if px[x, y][3] and px[x, y][:3] in SKIN}
-    # 1) the mane's spikes outside the hood go; inside it, hair, outline and gaps become hood
     for y in range(0, 20):
         for x in range(W):
             p = px[x, y]
-            if p[3] and (p[:3] in HAIR or p[:3] == (0, 0, 0)) and not inside(x, y):
+            if p[3] and (p[:3] in HAIR or p[:3] == (0, 0, 0)) and not inside(x, y) and not (x == 41 and y <= 1):
                 px[x, y] = (0, 0, 0, 0)
-    hood = {(x, y) for y in range(0, 23) for x in range(W) if inside(x, y) and (x, y) not in face
-            and (not px[x, y][3] or px[x, y][:3] in HAIR or px[x, y][:3] == (0, 0, 0))}
-    # the beard (white, as the model's): sideburns from the hood down the jaw, a moustache over the shut mouth, a point
     rows = {13: [(33, 34), (46, 47)], 14: [(33, 35), (45, 47)], 15: [(34, 36), (44, 46)], 16: [(34, 46)], 17: [(35, 45)],
             18: [(35, 45)], 19: [(36, 44)], 20: [(37, 43)], 21: [(38, 42)], 22: [(39, 41)]}
     beard = {(x, y) for y, spans in rows.items() for a0, a1 in spans for x in range(a0, a1 + 1)}
-    hood -= beard
-    for x, y in hood:
-        t = (x - cx) / rx
-        col = HOOD[0] if t < -0.45 or y <= 4 else HOOD[1] if t < 0.4 else HOOD[2]
-        px[x, y] = col + (255,)
+    hair = {(x, y) for y in range(0, 20) for x in range(W) if px[x, y][3] and px[x, y][:3] in HAIR} - beard
+    grey = {(231, 114, 53): GREY[0], (196, 81, 31): GREY[1], (138, 60, 36): GREY[2], (136, 44, 28): GREY[3]}
+    for x, y in hair:
+        px[x, y] = grey[px[x, y][:3]] + (255,)
+    _rim(im, hair, (0, 0, 0))
     for x, y in beard:
         d = abs(x - 40)
         px[x, y] = (BEARD[0] if d <= 2 and y >= 16 else BEARD[1] if d <= 4 else BEARD[2]) + (255,)
     setpx(im, [(38, 17), (39, 17), (40, 17), (41, 17), (42, 17)], BEARD[2])  # the shut mouth's line under the moustache
     setpx(im, [(37, 16), (43, 16)], BEARD[1])
-    _rim(im, hood, HOOD[3])
+    setpx(im, [(40, 19), (40, 20)], (232, 140, 72))                         # the beard's orange streak, as in his art
     for x, y in beard:                                                       # the beard's own edge, grey not black
         if y >= 18 and ((x - 1, y) not in beard or (x + 1, y) not in beard or (x, y + 1) not in beard):
             px[x, y] = (128, 128, 140, 255)
-    for x, y in list(face):                                                  # the hood's opening: a dark rim round the face
-        for dx, dy in ((1, 0), (-1, 0), (0, -1)):
-            n = (x + dx, y + dy)
-            if n in hood and y >= 5:
-                px[n] = HOOD[2] + (255,)
-    setpx(im, [(40, 1), (40, 2), (40, 3)], FUR[0])                          # the white horn on top
-    setpx(im, [(41, 2), (41, 3)], FUR[1])
-    setpx(im, [(40, 0), (39, 1), (41, 1), (39, 2), (42, 2), (39, 3), (42, 3)], FUR[3])
+    hood = set()
     # 2) the torso: the coat charcoal, X's red piping gone, the waistcoat down the front
     for y in range(19, 45):
         for x in range(W):
