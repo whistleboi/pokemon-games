@@ -347,4 +347,41 @@ for who, via in (("raikou", ["PALDEA_ASADO_DESERT", "PALDEA_WEST_ONE_NORTH", "PA
     got = trip(who, via[0])
     check(got == via, f"to {who}: {got}")
 
+
+def trip_to(mid, upto, here, at):
+    """The places (and floors) the marker takes you through from tile at in here to a story page's step, upto."""
+    fresh("pd_ceremony", "pd_treasure_hunt", "pd_ride_climb", "pd_bombirdier")
+    for k in main:
+        if int(k.split("_m")[1]) < int(mid.split("_m")[1]):
+            page_done(k)
+    for s_ in byid[mid]["steps"][:upto]:
+        put(s_["done"])
+    story.tracked_mission = mid
+    goal, came, through = byid[mid]["steps"][upto], None, []
+    while len(through) < 8:
+        story.current_area_key, story.last_area_key = here, came
+        g.arrive_floor = None
+        g.arrive_edge = (came, here, tuple(at)) if at and came else None
+        guide._CACHE.clear()
+        s_ = PlayState(g)
+        g.change_state(s_)
+        if not came:
+            s_.run.player = tuple(at)
+        gf = ((s_.run.recipe.get("art") or {}).get("room_floors") or {}).get(goal.get("room"), 0)
+        hit = s_._guide_spot()
+        through.append(here)
+        if not hit or (here == goal["area"] and s_.run.index == gf and abs(hit[0][0] - goal["at"][0]) + abs(hit[0][1] - goal["at"][1]) <= 1):
+            return through if hit else through + [None]
+        to = s_.run.floor.exits.get(tuple(hit[0]))
+        if to not in prog:
+            return through + [hit]
+        at, came, here = (tm[here].get("edge_to") or {}).get("%d,%d" % tuple(hit[0])), here, to
+    return through + ["..."]
+
+
+got = trip_to("paldea_m32", 4, "PALDEA_AREA_ZERO_LOWER", (123, 186))   # (out of Station 2 to Station 3)
+check(got == ["PALDEA_AREA_ZERO_LOWER", "PALDEA_AREA_ZERO_UPPER", "PALDEA_AREA_ZERO_LOWER"],
+      f"Area Zero, Station 2 to Station 3: up and down into its own corner, not round and round the Depths ({got})")
+got = trip_to("paldea_m32", 2, "PALDEA_AREA_ZERO_UPPER", (414, 225))
+check(got == ["PALDEA_AREA_ZERO_UPPER", "PALDEA_AREA_ZERO_LOWER"], f"Station 1 to Station 2: down by a way that reaches it ({got})")
 print(f"##### {fails} failures")
