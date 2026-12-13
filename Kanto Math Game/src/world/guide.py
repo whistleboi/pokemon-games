@@ -383,8 +383,10 @@ def part_trip(game, here, tile, hop, goal, limit=40, goal_tiles=None):
 
     def node(frm_area, t, n):
         """The states you can be in, in n, come in from frm_area by its way out at t."""
-        if not PG(n) or PF(n) is None:   # (an entry built before its one-way reach, 11-29: as one place - its old groups
-            return [(n, None)]              #  miss ledges; Sinnoh's Route 213)
+        if not PG(n) or (PF(n) is None and not (gt and str(game.story_manager.area_region(n)).upper() in MAP_LINKS)):   # (an entry built before its one-way reach, 11-29: as one place - its old groups
+            return [(n, None)]              #  miss ledges; Sinnoh's Route 213. Paldea's are whole parts, no "from" on
+            #                                  purpose: read when the goal's way-point is off its place's main part - Raikou's
+            #                                  corner of West Province (Area One), 12-12)
         got = LAND(frm_area, t, n) if t else None
         if got is not None:
             if PF(n):
