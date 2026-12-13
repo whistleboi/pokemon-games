@@ -384561,6 +384561,32 @@
        "RAWST_BERRY",
        "RAWST_BERRY",
        "RAWST_BERRY"
+      ],
+      "team_moves": [
+       [
+        "ABSORB",
+        "POISON-POWDER",
+        "STUN-SPORE",
+        "SLEEP-POWDER"
+       ],
+       [
+        "GROWTH",
+        "WRAP",
+        "SLEEP-POWDER",
+        "VINE-WHIP"
+       ],
+       [
+        "ABSORB",
+        "POISON-POWDER",
+        "STUN-SPORE",
+        "SLEEP-POWDER"
+       ],
+       [
+        "GROWTH",
+        "WRAP",
+        "SLEEP-POWDER",
+        "VINE-WHIP"
+       ]
       ]
      },
      "flag": "orange_beat_emma",
@@ -384596,6 +384622,20 @@
       "held": [
        "RAWST_BERRY",
        "RAWST_BERRY"
+      ],
+      "team_moves": [
+       [
+        "LOW-KICK",
+        "LEER",
+        "FOCUS-ENERGY",
+        "KARATE-CHOP"
+       ],
+       [
+        "LEER",
+        "LOW-KICK",
+        "KARATE-CHOP",
+        "FURY-SWIPES"
+       ]
       ]
      },
      "flag": "orange_beat_ayami",
@@ -396322,12 +396362,12 @@
      "cccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccc",
      "......N..........ccccccccccc",
+     "..N..............ccccccccccc",
+     ".................ccccccccccc",
+     "............N....ccccccccccc",
      ".................ccccccccccc",
      ".................ccccccccccc",
-     ".................ccccccccccc",
-     ".................ccccccccccc",
-     ".................ccccccccccc",
-     ".................ccccccccccc",
+     "....N............ccccccccccc",
      "........1........ccccccccccc",
      "cccccccccccccccccccccccccccc"
     ],
@@ -396345,7 +396385,10 @@
      "_buildings_in_picture": true
     },
     "people": [
-     "SPELL TAG"
+     "SPELL TAG",
+     "DIVE BALL",
+     "TM114",
+     "LINKING CORD"
     ],
     "links": {
      "8,9": [
@@ -396357,7 +396400,9 @@
     "pool": "ORANGE_ORANGE_ROUTE_60_6_0_PERCENTAGES",
     "hidden": {
      "16,7": "BIG_PEARL",
-     "1,8": "HEART_SCALE"
+     "1,8": "HEART_SCALE",
+     "9,4": "HYPER_POTION",
+     "14,2": "RARE_CANDY"
     },
     "parts": true,
     "overheads": [
@@ -396388,7 +396433,10 @@
    "Ray": 0,
    "Wade": 0,
    "Clark": 0,
-   "SPELL TAG": 2
+   "SPELL TAG": 2,
+   "DIVE BALL": 2,
+   "TM114": 2,
+   "LINKING CORD": 2
   }
  },
  "GOLDEN_ISLAND": {
@@ -398962,7 +399010,8 @@
          32
         ],
         "rewards": {
-         "balls": 5
+         "balls": 5,
+         "LUCKY_EGG": 1
         },
         "oi_trainer": 30,
         "held": [
@@ -398978,7 +399027,8 @@
          "player_won": [
           "{rival_name}: Hmph. That shouldn't have happened.",
           "{rival_name}: You've got two Orange Crew badges? Same as me. Rudy's Gym is next, on Trovita Island. They say the battle's on a high cliff!",
-          "{rival_name}: To get there you cross to the west side of Mandarin Island South first. Smell ya later!"
+          "{rival_name}: To get there you cross to the west side of Mandarin Island South first.",
+          "{rival_name}: Here, take this Lucky Egg. A Pokémon holding it gains more experience. Not that it'll help you catch up. Smell ya later!"
          ]
         },
         "team_moves": [

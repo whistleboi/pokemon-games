@@ -4482,6 +4482,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
     def _whirlpool(self, t):
         """Walked into a whirlpool (Jordan, 11-09): it bars the way until you clear it with Whirlpool."""
         story = self.game.story_manager
+        if self.area_data.get("region") == "ORANGE":   # (5.7's ring whirlpools: carried across each time, or spun round)
+            return self._ring_whirlpool(t)
         if story.inventory.get("HM_WHIRLPOOL", 0) <= 0 and story.inventory.get("WHIRLPULLER", 0) <= 0:   # (Orange 5.7's Whirlpuller does it too, 11-17)
             self.say(["A fierce whirlpool blocks the way!", "A Pokemon that knows Whirlpool could calm it."
                       if self.area_data.get("region") != "ORANGE" else "A Whirlpuller would get you across it."])
@@ -4498,6 +4500,52 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                     todo.append(n)
         self._clear_boulders()
         self.say(["Your Pokemon used Whirlpool!", "The water calmed. The way is clear!"])
+
+    SPIN_ORDER = ((0, 1), (-1, 0), (0, -1), (1, 0))
+
+    def _ring_whirlpool(self, t):
+        """Orange's ring whirlpools, as 5.7 (Jordan's cards, 12-13): with the Whirlpuller you're pulled straight through to
+        the far side every time (it isn't cleared); without it the whirlpool catches you, spins you round and throws you
+        back where you came from. Returns True when you were carried across."""
+        px, py = self.run.player
+        dx, dy = t[0] - px, t[1] - py
+        if abs(dx) + abs(dy) != 1:
+            dx, dy = self.facing
+        f = self.run.floor
+        if self.game.story_manager.inventory.get("WHIRLPULLER", 0) > 0:
+            x, y = t
+            while str(f.decor.get((x, y), "")).startswith("whirl:"):
+                x, y = x + dx, y + dy
+            land = (x, y)
+            if f.decor.get(land) or not (f.walkable(*land) or self._on_surf(land)) or f.mover_at(*land):
+                self.say(["The Whirlpuller can't find a way out on the far side."])
+                return False
+            self.run.player = land
+            self.anim_from, self.anim = (px, py), STEP_FRAMES
+            self.walk_goal = None
+            self.flash("The Whirlpuller pulls you through the whirlpool!", 70)
+            return True
+        self._spin = 40   # (round and round: update turns you, then you're thrown back - _spin_tick)
+        self._spin_back = (-dx, -dy)
+        self.walk_goal = None
+        self.flash("You're caught in the whirlpool! It spins you round and round...", 90)
+        return False
+
+    def _spin_tick(self):
+        """A ring whirlpool's spin (Orange, 12-13): you turn round on the spot, then it throws you back a tile."""
+        self._spin -= 1
+        self.facing = self.SPIN_ORDER[(self._spin // 3) % 4]
+        if self._spin > 0:
+            return
+        bx, by = self._spin_back
+        px, py = self.run.player
+        back = (px + bx, py + by)
+        f = self.run.floor
+        if not f.decor.get(back) and (f.walkable(*back) or self._on_surf(back)) and not f.mover_at(*back):
+            self.run.player = back
+            self.anim_from, self.anim = (px, py), STEP_FRAMES
+        self.facing = (-bx, -by)
+        self.flash("...and throws you back out!", 60)
 
     # ---------------------------------------------------------------- crates you push (XD's Cipher Key Lair, Jordan 11-21)
     # A floor's "boxes": [[x, y], ...] where its crates start; walk into one and it slides a tile ahead, if the tile beyond
@@ -5192,6 +5240,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
     # ---------------------------------------------------------------- each frame
     def update(self):
+        if getattr(self, "_spin", 0) and getattr(self, "run", None) is not None:   # (an Orange ring whirlpool spinning you: no moving meanwhile)
+            return self._spin_tick()
         if getattr(self, "_climb", None):   # (up or down the lighthouse's ladder, in sight: src/world/ladder_climb.py)
             from src.world import ladder_climb as _lc
             return _lc.tick(self)

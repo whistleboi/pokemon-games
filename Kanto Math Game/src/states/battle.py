@@ -920,6 +920,28 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             self.set_weather(weather)
         self._weather_announced = False
 
+    FIELDS = {"rock": ("weather", "SAND"), "water": ("weather", "RAIN"), "ice": ("weather", "SNOW"),
+              "grass": ("terrain", "grassy"), "electric": ("terrain", "electric"), "plain": (None, None)}
+
+    def field_change(self, kos):
+        """Drake's stadium ("field_changes": [{"after_kos": n, "field": rock / water / grass / ice, "line"}], Orange
+        12-13, the anime's Pummelo Stadium): when his n-th Pokemon has gone down, the field turns over - a weather or a
+        terrain that lasts until the next change. Returns its lines."""
+        for c in self.battle_options.get("field_changes") or []:
+            if int(c.get("after_kos", -1)) != int(kos):
+                continue
+            kind, what = self.FIELDS.get(c.get("field"), (None, None))
+            f = self.field()
+            f.pop("terrain", None)
+            if not self.weather_primal:
+                self.weather, self.weather_turns = None, 0
+            if kind == "weather" and not self.weather_primal:
+                self.weather, self.weather_turns = what, 99
+            elif kind == "terrain":
+                f["terrain"] = (what, 99)
+            return [c.get("line") or "The field changed!"]
+        return []
+
     def set_weather(self, weather):
         self.weather = weather
         has_rock = self.game.story_manager.inventory.get(self.WEATHER_ROCKS[weather], 0) > 0
@@ -2879,8 +2901,12 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             self._sky_saved = None
 
     def _sky_soft_loss(self):
-        """Out of eligible Pokemon with others still able: no white-out - back where you stood (X)."""
-        return bool(self.battle_options.get("sky") and any(
+        """Out of eligible Pokemon with others still able: no white-out - back where you stood (X). Rudy's type rounds
+        too ("type_round": one Pokemon a round, the rest waiting - src/world/orange_gyms.py, Orange 12-13), and Luana's
+        first-knockout match ("first_ko": lost at one knockout, the rest still able - battle_double.py)."""
+        if self.battle_options.get("first_ko") and getattr(self, "_first_ko", None):
+            return any(p is not None and p.current_hp > 0 for p in (self.game.story_manager.player_team or []))
+        return bool((self.battle_options.get("sky") or self.battle_options.get("type_round")) and any(
             p is not None and p.current_hp > 0 and p not in (self.game.story_manager.player_team or [])
             for p in (getattr(self, "_sky_saved", None) or [])))
 
@@ -2926,7 +2952,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             self.game.story_manager.mark_trainer_defeated(area_key, self.trainer_index)
 
         if (self.victory_flag and not (self.battle_type == "gym" and not self.player_won)
-                and not (self.battle_options.get("sky") and not self.player_won)   # (a lost Sky Battle: try again, as in X)
+                and not ((self.battle_options.get("sky") or self.battle_options.get("type_round") or self.battle_options.get("first_ko"))
+                         and not self.player_won)   # (a lost Sky Battle: try again, as in X; Rudy's rounds, Luana's match: Orange 12-13)
                 and not (self.trainer_class == "WILD" and (lost or not self.player_won))):   # (a story legend you lost to or ran from is there to retry, as in the games; a win sets it in _record_boss_win - 12-10)
             # (a lost gym/League match must not count: Lance's beat_elite_four, beat_champion)
             self.game.story_manager.story_flags[self.victory_flag] = True
@@ -3485,6 +3512,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                         display_name = getattr(self.game, "rival_name", "BLUE")
 
                     msg = f"{display_name} sent out {self.opponent_pokemon.display_name.upper()}!"
+                    self._form_msgs.extend(self.field_change(self.current_opponent_idx))
                     self.dialogue_box.reset(msg)
                     self.dialogue_box.set_visibility(True)
 
