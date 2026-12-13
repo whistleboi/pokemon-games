@@ -243,6 +243,14 @@ LP = _base("LOS_PLATOS")
 # stairs climbed, the roofs and the cliff behind the Academy kept off.
 AN = _base("AREA_ONE_NORTH")
 MZ = _base("MESAGOZA_PLAZA")
+# (F13 12-12: the plaza's two fountains, objects_un_c01fountain01 at (2368.7, 1609.4) and (2416.5, 1610.2) from Mesagoza's
+#  streaming scene (svscene LATER_SCENES), 12.4 m across: their basins shut)
+for _fx, _fn in ((2368.7, 1609.4), (2416.5, 1610.2)):
+    _cx, _cy = (_fx - GEO["MESAGOZA_PLAZA"]["origin"][0]) / 2.0, (GEO["MESAGOZA_PLAZA"]["origin"][1] - _fn) / 2.0
+    for _y in range(int(_cy) - 4, int(_cy) + 5):
+        for _x in range(int(_cx) - 4, int(_cx) + 5):
+            if (_x + 0.5 - _cx) ** 2 + (_y + 0.5 - _cy) ** 2 <= 3.0 ** 2 and MZ["art"][_y][_x] in OPEN:
+                MZ["art"][_y][_x] = "c"
 MW = _base("MESAGOZA_WEST")
 ME = _base("MESAGOZA_EAST")
 AC = _base("ACADEMY")
