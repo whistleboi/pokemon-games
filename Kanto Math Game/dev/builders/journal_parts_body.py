@@ -141,7 +141,7 @@ def big_entry(area):
     """Paldea (12-12): whole-area maps of up to 600,000 tiles whose edges are hundreds of ways out each. Only its ride's two
     skills change a place (swim, climb: hms.RIDE_FLAGS), a reach is worked out once per part, not per tile, and the table
     keeps the parts alone (no "from": hardly a ledge there, and a list per edge tile would be 100 MB)."""
-    rides, sets = ["HM_ROCK_CLIMB", "HM_SURF"], {}
+    rides, sets, steps = ["HM_ROCK_CLIMB", "HM_SURF"], {}, {}
     town = prog[area].get("area_type") == "town"
     for n in range(3):
         for kit in itertools.combinations(rides, n):
@@ -152,8 +152,14 @@ def big_entry(area):
                 return None
             if len(grp) > 1:
                 sets[",".join(kit)] = [sorted([*m, outs[m]] for m in gr) for gr in sorted(grp, key=lambda s: sorted(s))]
+                # (a way-point off the place's main part: the ways in that reach it - Raikou's corner of West Province (Area One),
+                #  in only by four tiles off its south side; the rest need none. 12-12)
+                most = max(len(gr) for gr in grp)
+                sw = {} if town else {k: w for k, w in _step_ways().items() if w and len(w) < most}
+                if sw:
+                    steps[",".join(kit)] = sw
     entry_for.read += 1
-    return {"hms": rides, "sets": sets} if sets else None
+    return dict({"hms": rides, "sets": sets}, **({"steps": steps} if steps else {})) if sets else None
 
 
 def town_groups(area, kit):

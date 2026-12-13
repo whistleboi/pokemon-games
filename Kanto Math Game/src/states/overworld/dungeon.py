@@ -1215,6 +1215,12 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 if f.walkable(*inn) and inn not in f.exits:
                     self.run.player = inn
                 else:   # (a door inside the map, rock straight in from it: beside it, any open side - Unova 11-24)
+                    _hm = __import__("src.world.hms", fromlist=["field"])
+                    _up = _hm.field(story, "HM_ROCK_CLIMB") or story.inventory.get("CLIMB_KIT", 0) > 0
+
+                    def open_(n):   # (a slope you can climb is ground too: they open just after this, in _sync_gate; 12-12)
+                        return n not in f.exits and (f.walkable(*n) or (_up and str(f.decor.get(n, "")).startswith("climb:")))
+
                     def nook(n):
                         """Under 8 tiles of ground there: a gap in the rock you could only step back out of (Paldea's long
                         edges, 12-12: West Province's road in put you in a 3-tile one, and the marker sent you back)."""
@@ -1223,7 +1229,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                             a = q.pop()
                             for dx, dy in core.DIRS:
                                 b = (a[0] + dx, a[1] + dy)
-                                if b not in got and f.walkable(*b) and b not in f.exits:
+                                if b not in got and open_(b):
                                     got.add(b)
                                     q.append(b)
                         return len(got) < 8
@@ -1240,6 +1246,15 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                         near = min(((x, y) for y in range(max(0, p2[1] - 12), min(f.h, p2[1] + 13))
                                     for x in range(max(0, p2[0] - 12), min(f.w, p2[0] + 13)) if _dry(x, y)),
                                    key=lambda n: (nook(n), abs(n[0] - p2[0]) + abs(n[1] - p2[1])), default=None)
+                    if near and nook(near):   # (the edge's next tiles over: one with open ground beside it - Socarrat Trail's
+                        for e in sorted(own, key=lambda e: abs(e[0] - t[0]) + abs(e[1] - t[1])):   # west side, a 4-tile gap
+                            if abs(e[0] - t[0]) + abs(e[1] - t[1]) > 3:                            # under its slope; 12-12)
+                                break
+                            good = [n for n in ((e[0] + dx, e[1] + dy) for dx, dy in core.DIRS)
+                                    if open_(n) and not nook(n)]
+                            if good:
+                                near = min(good, key=lambda n: abs(n[0] - p2[0]) + abs(n[1] - p2[1]))
+                                break
                     if near:
                         self.run.player = near
         _arr = ((self.recipe.get("art") or {}).get("arrive") or {}).get(came) if not at_edge else None
@@ -6837,7 +6852,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             _gt = guide.step_ways(self.game, _goal, _cs)   # the way-point's part from the table - Route 131's Wallace, 12-11)
             if _gt:
                 _pgoal = (_goal, (_cs.get("floor", 0), *_cs["at"]), _gt)
-        if _goal and _goal != self.area_key and (guide.place_from(self.game, self.area_key) is not None or guide.place_from(self.game, hop) is not None):
+        if _goal and _goal != self.area_key and (_pgoal or guide.place_from(self.game, self.area_key) is not None or guide.place_from(self.game, hop) is not None):
             _trips = {}                        #  past Twist Mountain going back south: its upper floor from the north
             for t_, ts_ in outs.items():         #  part only drops into a pocket. Every way out you can get to, part by
                 for tl in ts_:                   #  part: the next stop is the one with the shortest trip on;
@@ -6985,7 +7000,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             t = run.made(i).exits.get((x, y))
             if isinstance(t, str) and t in prog and t != self.area_key and (i, x, y) != start:
                 outs.setdefault(t, set()).add((i, x, y))
-        if guide.place_from(self.game, self.area_key) is not None:   # (a place in the parts table: part by part, out and
+        _whole = str(self.game.story_manager.area_region(self.area_key)).upper() in guide.MAP_LINKS   # (Paldea's table: whole parts, no "from")
+        if guide.place_from(self.game, self.area_key) is not None or (_whole and guide.place_groups(self.game, self.area_key)):   # (a place in the parts table: part by part, out and
             gt = frozenset((i, x, y) for i, x, y in there        #  back in where the way-point's part can be walked to - Hisui's
                            if isinstance(run.made(i).exits.get((x, y)), str))   # Diamond Settlement: out to Cloudpool Ridge led back
             self.game.story_manager._guide_part_goal = (self.area_key, tuple(goal), gt)   # into the part you'd left, round and
