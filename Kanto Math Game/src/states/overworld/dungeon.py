@@ -1587,13 +1587,16 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             got = None if _twin else partners.partner_for(self.game, self.area_data, info)   #  dungeon_sprites "twin_pairs", 12-10)
             if not got and not _twin:
                 continue
-            _free = lambda t: (0 <= t[0] < f.w and 0 <= t[1] < f.h and f.walkable(*t) and not f.occupied(*t)
-                               and f.tile(*t) != core.SURF and t != tuple(self.run.player))
-            _ground = lambda t: (0 <= t[0] < f.w and 0 <= t[1] < f.h and f.tile(*t) != core.SURF
-                                 and (f.walkable(*t) or str(f.decor.get(tuple(t), "")).startswith("barrier")
-                                      or any((o.x, o.y) == tuple(t) for o in f.movers)))   # (a barrier, a person: the way)
-            spot = partners.pick_spot((m.x, m.y), _free, self.run.player, _ground)   # (never the owner's last side you can reach,
-                                                                                     #  nor the one way into a room: Ein's Golbat)
+            spot = None
+            for _wet in ((False, True) if _twin else (False,)):   # (a pair in the sea: the other one swims beside them, Sis & Bro)
+                _free = lambda t, w=_wet: (0 <= t[0] < f.w and 0 <= t[1] < f.h and f.walkable(*t) and not f.occupied(*t)
+                                           and (f.tile(*t) == core.SURF) == w and t != tuple(self.run.player))
+                _ground = lambda t, w=_wet: (0 <= t[0] < f.w and 0 <= t[1] < f.h and (f.tile(*t) == core.SURF) == w
+                                             and (f.walkable(*t) or str(f.decor.get(tuple(t), "")).startswith("barrier")
+                                                  or any((o.x, o.y) == tuple(t) for o in f.movers)))   # (a barrier, a person: the way)
+                spot = partners.pick_spot((m.x, m.y), _free, self.run.player, _ground)   # (never the owner's last side you can reach,
+                if spot is not None:                                                     #  nor the one way into a room: Ein's Golbat)
+                    break
             if spot is None:
                 continue
             if _twin:
@@ -1620,6 +1623,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         _reg = self.area_data.get("region") or self.game.story_manager.get_current_region() or ""
         own = sm.get("trainers_" + str(_reg)) or {}
         name = info.get("sprite") or ""
+        for k in ("name:%s" % info.get("name"), "sprite:" + name):   # (a pair class by its trainer or its battle picture:
+            if k in pairs:                                            #  Hoenn's Young Couple, Sis and Bro... Jordan 12-13)
+                return pairs[k]
         sheet = (own.get(f"name:{info.get('name')}") if info.get("name") else None) or own.get(name) or (sm.get("trainers") or {}).get(name)
         return pairs.get(str(sheet)) if sheet else None
 

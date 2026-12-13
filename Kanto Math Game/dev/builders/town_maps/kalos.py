@@ -5916,7 +5916,7 @@ CENTRICO["scenes"].append({"trigger": "enter", "condition": ["za_mm37_6", "not:z
                            "call": ["L: Ninety-nine Cells. The hundredth has travelled with you since the day you arrived.",
                                     "(The speck on your sleeve glows: the last Cell drifts off and joins the others. Zygarde rises in its Complete Forme.)",
                                     "L: It will fight beside you. Command it well."]})
-ZYGARDE_ALLY = {"name": "L", "class": "PKMN_TRAINER", "sprite": "lysandre.png", "team": [718], "levels": [ZL(70)],
+ZYGARDE_ALLY = {"name": "L", "class": "PKMN_TRAINER", "sprite": "g5_l_za.png", "team": [718], "levels": [ZL(70)],
                 "forms": ["complete"]}   # (L commands Zygarde in its Complete Forme beside you)
 _add_person(CENTRICO, *_street(CENTRICO, 60, 60), {
     "text": "Ange Floette", "action": "EVENT", "_look": "mon:670", "color": "RED", "condition": ["za_mm37_cell", "not:za_mm37"],
@@ -6054,7 +6054,7 @@ _add_person(HOTEL_Z, *_near_open(HOTEL_Z, 20, 6), _za_fight(
     "L", "kxz_l_za.png", ["L: Xerneas and Yveltal. Both are needed, and both are dangerous in excess.",
                              "L: I tried to give too much, and then to take too much. Zygarde helped me find the balance.",
                              "L: Show me the balance you have found."], "za_mm42_l",
-    _za_battle("L", "PKMN_TRAINER", "lysandre.png", [668, 671, 302, 715, 569, 130], [78, 78, 78, 79, 79, 80], mega=130,
+    _za_battle("L", "PKMN_TRAINER", "g5_l_za.png", [668, 671, 302, 715, 569, 130], [78, 78, 78, 79, 79, 80], mega=130,
                won="L: Five years ago I would never have fired the weapon, had I understood the five children who stood against me."),
     [ZA_LEGEND["xerneas"], ZA_LEGEND["yveltal"]], done=["L: Zygarde is waiting at Prism Tower."]))
 _ROOF = CENTRICO["rooms"]["roof"]

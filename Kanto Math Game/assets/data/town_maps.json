@@ -2441004,7 +2441004,7 @@
        "battle": {
         "name": "L",
         "class": "PKMN_TRAINER",
-        "sprite": "lysandre.png",
+        "sprite": "g5_l_za.png",
         "team": [
          668,
          671,
@@ -2445107,7 +2445107,7 @@
        "partner": {
         "name": "L",
         "class": "PKMN_TRAINER",
-        "sprite": "lysandre.png",
+        "sprite": "g5_l_za.png",
         "team": [
          718
         ],
