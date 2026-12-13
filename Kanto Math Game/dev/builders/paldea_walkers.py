@@ -585,13 +585,16 @@ def billy():
                 for x in range(9, 23):
                     if fr.opaque(x, y) and y < top + 16:
                         fr.set(x, y, CLEAR)
-            for y, (a, b) in zip(range(top + 11, top + 16), ((10, 21), (11, 20), (12, 19), (13, 18), (13, 18))):
+            # (Jordan 12-13: no pencil neck) the hair full width to the nape, then a short neck as wide as the head's
+            # lower half, shaded at its sides
+            for y, (a, b) in zip(range(top + 11, top + 16), ((9, 22), (9, 22), (10, 21), (10, 21), (10, 21))):
                 for x in range(a, b + 1):
                     edge = x in (a, b)
-                    if y < top + 13:
-                        fr.set(x, y, K if edge else (HD if x in (a + 1, b - 1) else HL))
+                    if y < top + 14:
+                        fr.set(x, y, K if edge or (y == top + 13 and x in (a + 1, b - 1)) else
+                               (HD if x in (a + 1, b - 1) or y == top + 13 else HL))
                     else:
-                        fr.set(x, y, K if edge else SKIN)
+                        fr.set(x, y, K if edge else (c(180, 120, 84) if x in (a + 1, b - 1) else SKIN))
         recolour(fr, HAIR, lambda x, y, dy: dy <= 14)
         recolour(fr, GI, lambda x, y, dy: dy >= 15)
         for x, y, p in list(fr.cells()):
