@@ -2770230,7 +2770230,7 @@
       {
        "text": "Director Cyrano",
        "action": "EVENT",
-       "_look": "sheet:b2_c52.png",
+       "_look": "sheet:g5_cyrano.png",
        "color": "RED",
        "condition": [
         "pd_kt_done",
@@ -3011941,7 +3011941,7 @@
          "Cyrano: Here's your Blueberry uniform and student card. Head down the escalators to the Terarium, yeah?"
         ]
        },
-       "_look": "sheet:b2_c52.png",
+       "_look": "sheet:g5_cyrano.png",
        "condition": [
         "pd_bb_lacey1",
         "not:pd_bb_terarium"
@@ -3012174,7 +3012174,7 @@
       "flag": "pd_bb_lacey1_on",
       "cast": [
        {
-        "sheet": "sheet:b2_c52.png",
+        "sheet": "sheet:g5_cyrano.png",
         "from": [
          45,
          34
@@ -3015043,7 +3015043,7 @@
       {
        "text": "Director Cyrano",
        "action": "EVENT",
-       "_look": "sheet:b2_c52.png",
+       "_look": "sheet:g5_cyrano.png",
        "color": "RED",
        "condition": [
         "world:blueberry_club:coaches10",
@@ -3015151,7 +3015151,7 @@
          "Cyrano: Good battle, that. Come round the Club Room any time, yeah?"
         ]
        },
-       "_look": "sheet:b2_c52.png",
+       "_look": "sheet:g5_cyrano.png",
        "condition": [
         "pd_bb_cyrano"
        ]
