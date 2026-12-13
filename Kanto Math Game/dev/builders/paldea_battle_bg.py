@@ -50,7 +50,7 @@ LEAD = ("GYM_LEADER", "ELITE_FOUR", "CHAMPION")
 WATER = "o"
 SAME = {"DREADED_DEN": "ONIS_MAW"}   # (a nook of a few tiles: the cave next door's picture)
 CAVES = ("DREADED_DEN", "ONIS_MAW")
-VIEWS = {"CHILLING_WATERHEAD": (50, 67, 135), "TORCHLIT_LABYRINTH": (68, 111, 0), "ONIS_MAW": (52, 93, 135), "PALDEA_ALFORNADA_CAVERN": (107, 164, 0),   # (picked by eye from the best
+VIEWS = {"PALDEA_DALIZAPA": (350, 113, 45), "CHILLING_WATERHEAD": (50, 67, 135), "TORCHLIT_LABYRINTH": (68, 111, 0), "ONIS_MAW": (52, 93, 135), "PALDEA_ALFORNADA_CAVERN": (107, 164, 0),   # (picked by eye from the best
          "CHARGESTONE_CAVERN": (159, 261, 270)}   #  dozen, 12-12, again after F13 rebuilt the caves: x, y, yaw - few gaps)
 OUTSIDE = ("schoolyard",)   # (rooms under the sky)
 
