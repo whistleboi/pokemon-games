@@ -17225,7 +17225,7 @@
      false
     ],
     "name": "Beni",
-    "sprite": "beni.png"
+    "sprite": "sd_beni.png"
    },
    "ingo": {
     "team": [
@@ -17731,7 +17731,7 @@
     },
     {
      "name": "Beni",
-     "sprite": "beni.png",
+     "sprite": "sd_beni.png",
      "tiers": [
       {
        "team": [
