@@ -25,7 +25,7 @@ rule = next((r for r in NT.rules(g) if r.get("flag") == FLAG), None)
 maps = (rule or {}).get("maps") or []
 check(rule is not None and len(maps) == 12, f"the Mochi night rule: {FLAG} over Kitakami's 12 outdoor maps ({len(maps)})")
 check(all(m in tm for m in maps), f"every listed map is a walkable map ({[m for m in maps if m not in tm]})")
-check(not any(m in maps for m in ("ONI_MOUNTAIN_CAVE", "CHILLING_WATERHEAD", "ONIS_MAW", "DREADED_DEN")), "no cave on the list")
+check(not any(m in maps for m in ("ONI_MOUNTAIN_CAVE", "ONI_MOUNTAIN_CAVE_MIDDLE", "ONI_MOUNTAIN_CAVE_TOP", "CHILLING_WATERHEAD", "ONIS_MAW", "DREADED_DEN")), "no cave on the list")
 for want in ("MOSSUI_TOWN", "KITAKAMI", "APPLE_HILLS", "MOSSFELL_CONFLUENCE", "KITAKAMI_HALL", "KITAKAMI_REVELERS_ROAD", "ONI_MOUNTAIN"):
     check(want in maps, f"  {want} listed")
 

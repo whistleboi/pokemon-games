@@ -3234,8 +3234,10 @@ K1_KEYS = {"MOSSUI_TOWN": "MOSSUI_TOWN", "KITAKAMI_HALL": "KITAKAMI_HALL", "KITA
            "MOSSFELL_CONFLUENCE": "MOSSFELL_CONFLUENCE", "FELLHORN_GORGE": "FELLHORN_GORGE",
            "PARADISE_BARRENS": "KITAKAMI_PARADISE_BARRENS", "KITAKAMI_WILDS": "KITAKAMI_TIMELESS_WOODS",
            "ONI_MOUNTAIN_CAVE": "ONI_MOUNTAIN_CAVE", "CHILLING_WATERHEAD": "CHILLING_WATERHEAD", "ONIS_MAW": "ONIS_MAW",
-           "DREADED_DEN": "DREADED_DEN"}
-K_CAVES = ("ONI_MOUNTAIN_CAVE", "CHILLING_WATERHEAD", "ONIS_MAW", "DREADED_DEN")
+           "DREADED_DEN": "DREADED_DEN",
+           # (12-12, paldea_rom_tools/oni_cave_import.py: the cave's two floors over the pool, the high one open on the Crystal Pool)
+           "ONI_MOUNTAIN_CAVE_MIDDLE": "ONI_MOUNTAIN_CAVE_MIDDLE", "ONI_MOUNTAIN_CAVE_TOP": "ONI_MOUNTAIN_CAVE_TOP"}
+K_CAVES = ("ONI_MOUNTAIN_CAVE", "ONI_MOUNTAIN_CAVE_MIDDLE", "ONI_MOUNTAIN_CAVE_TOP", "CHILLING_WATERHEAD", "ONIS_MAW", "DREADED_DEN")
 CAVE_MAPS += K_CAVES
 KEYS.update(K1_KEYS)
 OUTSIDE += tuple(K1_KEYS)
@@ -3332,6 +3334,15 @@ for _cv in [c for c in K_CAVES if not K_MOUTHS.get(c)]:   # (12-09: a cave no mo
         K_MOUTHS[_cv] = [(_best[1], _best[2], _best[3])]
 # (12-12: Oni Mountain Cave's south mouth was in the neck between the mountain and the nook north of it)
 _mouth_aside(K1["ONI_MOUNTAIN"], (284, 300), (283, 300), K1["ONI_MOUNTAIN_CAVE"])
+# (12-12, F10's leftovers: the cave's two shafts, climbed on your ride once Dondozo's fallen - the pool's east shore up to the
+#  middle hall, and the hall up to the high hall's ledge. Jumping down needs no climb)
+for (_lo, _at_lo), (_hi, _at_hi) in ((("ONI_MOUNTAIN_CAVE", (41, 39)), ("ONI_MOUNTAIN_CAVE_MIDDLE", (39, 41))),
+                                     (("ONI_MOUNTAIN_CAVE_MIDDLE", (43, 26)), ("ONI_MOUNTAIN_CAVE_TOP", (41, 24)))):
+    _mouth(_lo, K1[_lo], _at_lo, _hi, K1[_hi], _at_hi)
+    K1[_lo].setdefault("labels", {})[K1[_lo]["art"][_at_lo[1]][_at_lo[0]]] = "CLIMB UP"
+    K1[_hi].setdefault("labels", {})[K1[_hi]["art"][_at_hi[1]][_at_hi[0]]] = "CLIMB DOWN"
+    K1[_lo].setdefault("barred", []).append({"tiles": [list(_at_lo)], "until": {"condition": ["pd_ride_climb"]}, "look": "unseen",
+                                             "lines": ["(A shaft climbs away into the dark. The rock's too steep for your ride... for now.)"]})
 
 
 def _pocket_mouths(cv, m, got, most=4):
@@ -3374,38 +3385,11 @@ def _pocket_mouths(cv, m, got, most=4):
     return used
 
 
-for _k in K_CAVES:   # (a cave's floor no mouth reaches - Oni's Maw's pockets cut off by the maw it gave the mountain - and
-    _m = K1[_k]      #  any scrap under 10 tiles, its mouth with it: shut, so its balls stand on floor you can walk to)
-    _art = _m["art"]
-    _piece = {}
-    for _y0, _r0 in enumerate(_art):
-        for _x0, _c0 in enumerate(_r0):
-            if (_x0, _y0) in _piece or not (_c0 in OPEN or _c0 in _m["exits"]):
-                continue
-            _got, _todo = [(_x0, _y0)], [(_x0, _y0)]
-            _piece[(_x0, _y0)] = 1
-            while _todo:
-                _x, _y = _todo.pop()
-                for _dx, _dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                    _n = (_x + _dx, _y + _dy)
-                    if (_n not in _piece and 0 <= _n[1] < len(_art) and 0 <= _n[0] < len(_art[0])
-                            and (_art[_n[1]][_n[0]] in OPEN or _art[_n[1]][_n[0]] in _m["exits"])):
-                        _piece[_n] = 1
-                        _got.append(_n)
-                        _todo.append(_n)
-            if len(_got) >= 10 and not any(_art[_y][_x] in _m["exits"] for _x, _y in _got):
-                _pocket_mouths(_k, _m, _got)   # (12-11 LOOK_PASS G3-1: Oni's Maw's pockets beside the crater)
-            if len(_got) < 10 or not any(_art[_y][_x] in _m["exits"] for _x, _y in _got):
-                for _x, _y in _got:
-                    _art[_y][_x] = "c"
-                    _m["edge_to"].pop("%d,%d" % (_x, _y), None)
-    _left = {c for r in _art for c in r}
-    for _ch in [c for c in _m["exits"] if c not in _left]:
-        del _m["exits"][_ch]
 def _maw_junction():
     """12-12: where Oni Mountain Cave's south tunnel forks, the floor is also in Oni's Maw's map, and the seams made all
     ~110 tiles of it ways out in both: nobody could cross it, and from the south mouth you ended in the Maw's little west
-    ledge with no way back but a climb. The fork is the cave's floor; the Maw keeps one way through, (58,41), by that ledge."""
+    ledge with no way back but a climb. The fork is the cave's floor; the Maw keeps one way through, (58,41), by that ledge.
+    Before the scraps are shut below: a pocket of the Maw the fork alone let out gets its own mouth on the mountain."""
     maw, cave = K1["ONIS_MAW"], K1["ONI_MOUNTAIN_CAVE"]
     door, there = (58, 41), (22, 76)
     up = next(c for c, t in maw["exits"].items() if t == "ONI_MOUNTAIN_CAVE")
@@ -3418,10 +3402,43 @@ def _maw_junction():
                     r[x] = put
                     m["edge_to"].pop("%d,%d" % (x, y), None)
         m["edge_to"]["%d,%d" % keep] = list(to)
-    maw["art"][41][67] = "c"   # (one tile left over at the fork's east side, no way on or off)
+    maw["art"][41][57] = "."   # (the ledge's last step to the door: the cave's floor too since its levels were redrawn)
 
 
 _maw_junction()
+
+
+for _k in K_CAVES:   # (a cave's floor no mouth reaches - Oni's Maw's pockets cut off by the maw it gave the mountain - and
+    _m = K1[_k]      #  any scrap under 10 tiles, its mouth with it: shut, so its balls stand on floor you can walk to)
+    _art = _m["art"]
+    _on = OPEN + ("/o" if _k.startswith("ONI_MOUNTAIN_CAVE") else "")   # (12-12: its levels hold together by climbs and the pool)
+    _piece = {}
+    for _y0, _r0 in enumerate(_art):
+        for _x0, _c0 in enumerate(_r0):
+            if (_x0, _y0) in _piece or not (_c0 in _on or _c0 in _m["exits"]):
+                continue
+            _got, _todo = [(_x0, _y0)], [(_x0, _y0)]
+            _piece[(_x0, _y0)] = 1
+            while _todo:
+                _x, _y = _todo.pop()
+                for _dx, _dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    _n = (_x + _dx, _y + _dy)
+                    if (_n not in _piece and 0 <= _n[1] < len(_art) and 0 <= _n[0] < len(_art[0])
+                            and (_art[_n[1]][_n[0]] in _on or _art[_n[1]][_n[0]] in _m["exits"])):
+                        _piece[_n] = 1
+                        _got.append(_n)
+                        _todo.append(_n)
+            if _k == "ONIS_MAW" and {(56, 42), (57, 41)} & set(_got):   # (the ledge and its step up to the fork's door)
+                continue
+            if len(_got) >= 10 and not any(_art[_y][_x] in _m["exits"] for _x, _y in _got):
+                _pocket_mouths(_k, _m, _got)   # (12-11 LOOK_PASS G3-1: Oni's Maw's pockets beside the crater)
+            if len(_got) < 10 or not any(_art[_y][_x] in _m["exits"] for _x, _y in _got):
+                for _x, _y in _got:
+                    _art[_y][_x] = "c"
+                    _m["edge_to"].pop("%d,%d" % (_x, _y), None)
+    _left = {c for r in _art for c in r}
+    for _ch in [c for c in _m["exits"] if c not in _left]:
+        del _m["exits"][_ch]
 for _k in ("MOSSUI_TOWN", "KITAKAMI_HALL"):   # (a town's map climbs its "/" slopes only with this - a route's always does; 12-12,
     K1[_k]["rock_climb"] = True               #  the Journal lane: the Hall's side by Fellhorn Gorge had no way on)
 MT, KR, AH, KH, RR = (K1[k] for k in ("MOSSUI_TOWN", "KITAKAMI_ROAD", "APPLE_HILLS", "KITAKAMI_HALL", "REVELERS_ROAD"))

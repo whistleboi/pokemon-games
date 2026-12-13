@@ -235,6 +235,8 @@
     "ONI_MOUNTAIN:Munechika": {"sheet": "b2_c372.png"},
     "ONI_MOUNTAIN:Munkidori": {"pokemon": 1015},
     "ONI_MOUNTAIN_CAVE:Item ball": {"sheet": "b2_item_ball.png"},
+    "ONI_MOUNTAIN_CAVE_MIDDLE:Item ball": {"sheet": "b2_item_ball.png"},
+    "ONI_MOUNTAIN_CAVE_TOP:Item ball": {"sheet": "b2_item_ball.png"},
     "PALDEA_ACADEMY:Arven": {"sheet": "pd_arven.png"},
     "PALDEA_ACADEMY:Briar": {"sheet": "g5_briar.png"},
     "PALDEA_ACADEMY:Delivery Worker": {"sheet": "b2_c79.png"},
