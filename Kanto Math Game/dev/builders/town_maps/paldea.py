@@ -3782,7 +3782,8 @@ _OGRE_SPOTS = (("Masamune", "MOSSFELL_CONFLUENCE", (39, 68)), ("Hasebe", "FELLHO
                ("Kunitsuna", "ONI_MOUNTAIN", (362, 370)), ("Munechika", "ONI_MOUNTAIN", (56, 128)), ("Kotetsu", "ONI_MOUNTAIN", (391, 148)),
                ("Kanemitsu", "PARADISE_BARRENS", (len(PB["art"][0]) // 3, len(PB["art"]) // 2)),
                ("Raikiri", "APPLE_HILLS", (len(AH["art"][0]) // 2, len(AH["art"]) // 3)))
-_OGRE_F = {"Hasebe", "Munechika", "Kanemitsu", "Raikiri"}   # (12-13: the masked sheets, dev/builders/paldea_walkers.py)
+_OGRE_F = {"Raikiri", "Hasebe", "Kanemitsu", "Kotetsu"}   # (12-13: the masked sheets, dev/builders/paldea_walkers.py; who is
+#  which as Bulbapedia's VS pictures: F_1 Raikiri, Kanemitsu, Kotetsu; F_2 Hasebe; M_1 the others; M_2 Muramasa)
 for _nm, _gk, (_x, _y) in _OGRE_SPOTS:
     _at = _spot(K1[_gk], _x, _y)
     _oglook = "sheet:g5_ogre_clan_%s.png" % ("f" if _nm in _OGRE_F else "m")
@@ -3792,9 +3793,9 @@ for _nm, _gk, (_x, _y) in _OGRE_SPOTS:
                               _look=_oglook, condition=["pd_kt_ogre_" + _nm.lower()])])
 _OGRE_ALL = ["pd_kt_ogre_" + n.lower() for n, _g, _a in _OGRE_SPOTS]
 K_MURAMASA = _spot(KH, K_SIGN_2[0] + 6, K_SIGN_2[1])
-_add(KH, *K_MURAMASA, [_ev("Muramasa", "sheet:b2_c46.png", "kitakami_ogre_muramasa", _OGRE_ALL + ["not:pd_kt_ogre_muramasa"], color="RED"),
+_add(KH, *K_MURAMASA, [_ev("Muramasa", "sheet:g5_ogre_clan_m.png", "kitakami_ogre_muramasa", _OGRE_ALL + ["not:pd_kt_ogre_muramasa"], color="RED"),
                        _say("Muramasa", "Muramasa: The Ogre Clan is finished. ...Kitakami already has its ogre, it seems - and a kind one.",
-                            _look="sheet:b2_c46.png", condition=["pd_kt_ogre_muramasa"])])
+                            _look="sheet:g5_ogre_clan_m.png", condition=["pd_kt_ogre_muramasa"])])
 # Perrin the photographer (Scarlet: after 150 in the Kitakami Pokedex; src/world/paldea_dex.py) - a battle to prove yourself, then the Timeless Woods
 PERRIN = "sheet:pd_perrin.png"   # (her fan sheet, dev/builders/paldea_perrin.py; was Black 2's class woman)
 K_PERRIN = _spot(MT, K_HOUSE[0] + 8, K_HOUSE[1] + 4)
@@ -4289,7 +4290,7 @@ def _coach_battle(key, name, tid, sprite):
 for (_ck, _cn, _ct, _cs), _at in zip(_bbc.COACHES, _COACH_AT):
     _cx, _cy = _spot(BB_CLUB, *_at)
     _looks = ([("sheet:" + sh, [c]) for sh, c in CLAVELL] if _ck == "clavell"
-              else [(_walker(_cn) or ("sheet:g5_jacq.png" if _ck == "jacq" else NURSE), [])])
+              else [(_walker(_cn) or {"jacq": "sheet:g5_jacq.png", "miriam": "sheet:g5_miriam.png"}.get(_ck, NURSE), [])])   # (12-13: Miriam's own)
     _add(BB_CLUB, _cx, _cy, [
         {"text": _cn, "action": "EVENT", "_look": _lk, "condition": [_bbc.coach_flag(_ck), "not:pd_bb_cbeat_" + _ck] + _lc,
          "event": {"lines": ["%s: Thanks for the invite! I'm one of the club's special coaches now. Let's battle - doubles, Blueberry style!" % _cn],
