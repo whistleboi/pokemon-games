@@ -13,6 +13,8 @@ Which ride, by what you're doing (active()):
   (src/world/hisui_rides.current: Wyrdeer till you pick, Ursaluna, Sneasler, or on foot); towns on foot.
 - Alola: on the water Lapras (the Lapras Paddle), or Sharpedo while you run (al_ride_sharpedo); on the routes Tauros
   while you run (al_ride_tauros); Mudsdale on Route 12's rough ground (al_ride_mudsdale, the map's "ride_ground").
+- Paldea: Koraidon / Miraidon (src/world/paldea_rides.py; its walking sheet at half size): out in the wild while you run,
+  in the air, and on the water.
 - Kalos: Rhyhorn, Mamoswine or Skiddo while you're on it (xy_ride_rhyhorn / _mamoswine / _skiddo, batch 15's rides).
 """
 import json
@@ -41,10 +43,13 @@ SEATS = {
     "sneasler": ((15.5, 7, lambda x, y: True), (21, 17.5, lambda x, y: x <= 18 and y >= 15), (15.5, 18, lambda x, y: False)),
     "braviary": ((15.5, 8, lambda x, y: True), (18.5, 9, lambda x, y: x <= 15 or (x >= 17 and y >= 9)), (15.5, 15, lambda x, y: False)),
     "ursaluna": ((16, 9.5, lambda x, y: True), (21, 12.5, lambda x, y: x <= 16), (16, 12, lambda x, y: False)),
+    "koraidon": ((16, 13, lambda x, y: True), (17, 21, lambda x, y: x <= 13 and y <= 22), (16, 21, lambda x, y: False)),
+    "miraidon": ((16, 13, lambda x, y: True), (18.5, 22, lambda x, y: x <= 16), (16, 22, lambda x, y: False)),
 }
+FINE = {"koraidon", "miraidon"}   # (sheets with no doubled pixels: 64 across a cell, drawn whole at SCALE; seats still in 32nds)
 # your own lap in your riding picture: so many map pixels under your chin (facing you), or over your feet (side, behind)
 LAP = (15, 9, 12)
-WATER = {"lapras", "sharpedo", "basculegion"}
+WATER = {"lapras", "sharpedo", "basculegion", "koraidon_water", "miraidon_water"}   # ("<ride>_water": the same sheet and seat, swimming; 12-12)
 ROWS = {(0, 1): 0, (-1, 0): 1, (1, 0): 2, (0, -1): 3}
 _cache = {}
 
@@ -53,7 +58,7 @@ def _sheet(game, name):
     key = ("sheet", name)
     if key not in _cache:
         base = getattr(getattr(game, "assets", None), "assets_dir", None) or "assets"
-        path = os.path.join(base, "graphics", "dungeon", "rides", name + ".png")
+        path = os.path.join(base, "graphics", "dungeon", "rides", name.replace("_water", "") + ".png")
         try:
             img = pygame.image.load(path)
             _cache[key] = img.convert_alpha() if pygame.display.get_surface() is not None else img
@@ -109,6 +114,15 @@ def active(state):
             return "basculegion" if _flag(story, "hi_ride_basculegion") else None
         from src.world import hisui_rides   # (the land ride the Celestica Flute picked - Wyrdeer till you pick: Hisui 12-02)
         return (hisui_rides.current(story) if wild else None) or None
+    if region == "PALDEA":
+        from src.world import paldea_rides   # (12-12)
+        name = paldea_rides.mount(story)
+        if not name or paldea_rides.crater(getattr(state, "area_key", None)):
+            return None
+        if water:
+            return name + "_water"
+        outdoors = _area(state).get("area_type") == "wild_route" and str(_area(state).get("battle_type") or "") != "cave"
+        return name if paldea_rides.air(state) or (outdoors and _running()) else None
     if region == "ALOLA":
         if water:
             if _running() and _flag(story, "al_ride_sharpedo"):
@@ -162,23 +176,26 @@ def compose(game, name, facing, col, rider_cell, who=None):
         return _cache[key]
     flip, way = row == 2, (0, 1, 1, 2)[row]   # (way: down, left, up)
     line = (0, 1, 1, 3)[row]
-    n = sheet.get_width() // 8   # (the mount's own pixels across a cell)
+    base = name.replace("_water", "")
+    fine = 2 if base in FINE else 1
+    n, PX = sheet.get_width() // 8 * fine, 2 * SCALE // fine   # (the mount's own pixels across a cell, and one of them on the map)
     small = pygame.transform.scale(sheet, (n * 4, n * 4))
     cell = small.subsurface((col % 4 * n, line * n, n, n))
     dy = cell.get_bounding_rect().y - small.subsurface((0, line * n, n, n)).get_bounding_rect().y   # (it bobs: you with it)
-    sx, sy, over = SEATS.get(name, SEATS["tauros"])[way]
+    sx, sy, over = SEATS.get(base, SEATS["tauros"])[way]
+    sx, sy = sx * fine, sy * fine
     front = pygame.Surface((n, n), pygame.SRCALPHA)
     for y in range(n):
         for x in range(n):
-            if over(x, y - dy) and cell.get_at((x, y)).a:
+            if over(x / fine, (y - dy) / fine) and cell.get_at((x, y)).a:
                 front.set_at((x, y), cell.get_at((x, y)))
     info = riders(game)[who]
     pw, ph = you.get_width() // 3, you.get_height()
     k = rider_cell.get_bounding_rect().h / max(1, info["tall"][way])
     me = pygame.transform.scale(you.subsurface((way * pw, 0, pw, ph)), (round(pw * k), round(ph * k)))
     lap = (ph - info["chin"]) * k + LAP[0] if way == 0 else ph * k - LAP[way]
-    side = round(12 * PX)   # (room around it: the same both sides, so its middle stays its middle)
-    head = round(24 * PX)
+    side = round(12 * fine * PX)   # (room around it: the same both sides, so its middle stays its middle)
+    head = round(24 * fine * PX)
     out = pygame.Surface((n * PX + 2 * side, n * PX + head), pygame.SRCALPHA)
     big = (n * PX, n * PX)
     out.blit(pygame.transform.scale(cell, big), (side, head))

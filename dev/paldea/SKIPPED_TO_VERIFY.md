@@ -11,7 +11,7 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
   - Area One Road 2,61; 83,87; 108,87.
 - Hidden spot at Cabo Poco 184,27 (area 24 ocean): it has no draw table. The pilot's maps got no hidden items in 31e19f30f; this is checked again in step A3.
 - Hidden items are found once. In Scarlet each spot re-rolls every day.
-- Trainer prize money uses the engine's class rate. The file's own rates (8-23) are kept in paldea_content.json; using them needs an engine change.
+- Trainer prize money uses the engine's class rate. The file's own rates (8-23) are kept in paldea_content.json; using them needs an engine change. **Done 12-12 (F11):** see F11 below.
 - Trainer sight: none, as in Scarlet, where you talk to a trainer to battle. The file's popup line at 4.5 m isn't shown.
 - Stand-in art:
   - Trainer walking sheets: kx_youngster, kx_schoolgirl, kx_school_girl_t, kx_worker_1, kx_hiker, hg_delivery.
@@ -101,7 +101,7 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 
 ## Batch 2 story (region-paldea)
 - Klawf: two battles at Scarlet's nushi_iwa spots (Lv16, then Lv16 with a +1 Attack/Defense aura after the Herba Mystica). Its moves are its level-up moves, not checked against the file's Titan set.
-- After Klawf, your ride doesn't learn Dash: the engine has no ride speed in Paldea yet. Arven's sandwich is only lines.
+- After Klawf, your ride doesn't learn Dash: the engine has no ride speed in Paldea yet. Arven's sandwich is only lines. **Done 12-12 (F11).**
 - Nemona on Katy's court talks only; there's no battle. Her lines are ours, not the file's champ events.
 
 ## Batch 3 build (paldea-2, 12-07)
@@ -339,7 +339,7 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
   - Scarlet's trainer table has no moves or Tera types. Every team uses level-up moves.
   - The ace's Tera type is from Bulbapedia for the Leaders, Nemona, Clavell, Geeta, Hassel, Arven and Penny. The teachers' aces use their own first type.
   - (Corrected 12-09: post-game trainers keep Scarlet's own levels - the inspections Lv 65-66, the Ace Tournament Lv 65-80 - as every region's do. levels.postgame_trainers is False on purpose: Jordan 10-29, every trainer keeps the games' levels before and after the title; 11-21, rematches never rise to your level.)
-  - Not built: the first win's Sporty Cap and Paldea Champion Ribbon (said only); Tera Shards as a prize; prize money per battle; Geeta's own words on each inspection.
+  - The first win's Sporty Cap and Paldea Champion Ribbon: built 12-12 (F11). Not built: Tera Shards as a prize; prize money per battle; Geeta's own words on each inspection.
   - The front desk's receptionist uses the Gym clerk's look.
 - The Ruin stakes and shrines (Jordan's cave rooms):
   - Each shrine's inside is a small cave room drawn by hand (theme cave, no 3D scene). Scarlet's shrine is a cliff alcove in the open world (ground_un_slshrine_cliff01 and objects_un_slshrine01), with no room behind the door.
@@ -425,7 +425,7 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 
 ## Kitakami's water (region-paldea, 12-10)
 - Kitakami's rivers, lakes and ponds were walked as land (their water is see-through models, not the height map). Now water, "o", from Scarlet's own water models (kanto_handoff/paldea_rom_tools/kitakami_water.py; svgrid.WATER_TOP, set by kitakami_import): a tile whose water top is over 0.3 m above its floor. About 29,000 tiles across 13 maps; Apple Hills, Kitakami Hall, Paradise Barrens and the Dreaded Den have none. Only the walk rows changed (paldea_geo.json); the 3D scenes were not re-exported.
-- Kitakami can come before the ride swims (pd_bombirdier), so every person, item and story spot stays reachable on foot: the path to them crosses the water as a ford (svgrid.join, swim off). In Scarlet the ride swims there from the start of the DLC. Check the fords in game.
+- Kitakami can come before the ride swims (pd_bombirdier), so every person, item and story spot stays reachable on foot: the path to them crosses the water as a ford (svgrid.join, swim off). In Scarlet the ride swims there from the start of the DLC. Check the fords in game. **12-12 (F11):** the ride swims in Kitakami from the start now; the fords stay.
 - Shallow water (0.3 m or less) stays walkable land. Waterfalls and rapids are water like the rest.
 - Caves read only their own pool models (the river over Oni Mountain's cave is not its water). Oni Mountain's cave is kept dry: its pool model (ground_un_dlc1_area06_cave01_water01) lies 3-10 m over our cave floor across the whole west chamber and the way to Infernal Pass. Look at it in game: either our cave floor is the wrong layer there, or Scarlet's chamber is a pool you swim. Chilling Waterhead has its pools.
 - Walkable patches of 4 tiles or fewer with only water and walls around them (rocks in a pool) are water too (kitakami_import._islands_to_water).
@@ -455,7 +455,7 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 
 ## Blueberry Quests and the Club Room, D3-D/E (paldea-2, 12-10; Jordan's cards via the hub)
 - Blueberry Quests (src/world/blueberry_club.py): our own quests and pay, not Scarlet's list - catch N Pokemon (of a type too), win N trainer battles, walk N steps, evolve N Pokemon; 200-700 BP each, three at a time, finished ones paid at a board (the Entrance Hall's Quest Desk, the Club Room's board) rather than at once on the phone. Group quests and the quest-rank bonuses not built. About 40-60 quests buy the four upgrades, the coaches and the TMs. To verify: whether the pay feels right in play.
-- Special coaches: the 23 Paldea people with a su2_bukatu_* team in Scarlet's file (Clavell's and Nemona's go by your starter); Scarlet's list has 30 - the other seven (no team of theirs found in the file yet) to find. Each battles once (doubles); Scarlet lets you battle them again. Moves learned, no held items (the file's coach teams weren't read for them). Miriam walks on the nurse sheet (no sheet of hers). Director Cyrano comes after ten, as in Scarlet.
+- Special coaches: the 23 Paldea people with a su2_bukatu_* team in Scarlet's file (Clavell's and Nemona's go by your starter); Scarlet's list has 30 - the other seven (no team of theirs found in the file yet) to find. Each battles once (doubles); Scarlet lets you battle them again (**12-12, F11:** once a day). Moves learned, no held items (the file's coach teams weren't read for them). Miriam walks on the nurse sheet (no sheet of hers). Director Cyrano comes after ten, as in Scarlet.
 - The TM seller: The Indigo Disk's TMs (Draco Meteor, Steel Beam, Blast Burn, Hydro Cannon, Frenzy Plant, TM172-229) for 70 / 60 BP (the School Store's top TM prices); in Scarlet they're made at the TM Machine with League Points.
 
 ## The BB League, D3-F (paldea-2, 12-10; IGN's four Elite Four pages and the Champion's)
@@ -824,3 +824,17 @@ Still to verify:
 - Crowds (Levincia's passersby and Pokemon, Clavell by version, the Professor) are drawn by each person's own look; before, everyone of one name wore one face.
 - Tunnel mouths: Scarlet's see-through fades (drawn as beige walls on 44 maps) are left out (assets/3d/paldea/_skip.json, paldea_rom_tools/fade_sheets.py). The battle pictures taken in caves before this were not retaken.
 - Oni Mountain's cave: the pool that hung over the dry floor is gone and the green ground no longer shows through. Still off: no drawn floor along its west edge (columns 6-9) and round (30,42), dark there; the three tiles at its Infernal Pass mouth stand on the crater lake, 64 tiles above the cave floor beside them; in Oni Mountain's own south tunnel (283,300) a corner of green ground and water still shows.
+
+## F11, the ride's abilities, prize money, rematches (paldea-2, 12-12)
+- Your ride's abilities, each from its own Titan (src/world/paldea_rides.py): Klawf Dash, Bombirdier Swim, Orthworm High Jump, Great Tusk / Iron Treads Glide, Dondozo Climb; flying from Amarys in Classroom 3-2 after The Indigo Disk. Ours, not Scarlet's:
+  - You ride by running (Shift) out in the wild; Dash makes that half as fast again. In Scarlet you get on with a button. In towns the ride shows only while jumping or gliding; never in the Great Crater.
+  - High Jump takes you up a steep face of two tiles or less (about 4 m), Glide down any face; both over the faces the map already marks as steep, by walking into them. No free jumping or gliding from anywhere else.
+  - Glide won't take you into a pocket you couldn't walk, jump or glide back out of ("!" in assets/data/paldea_rides.json). Scarlet lets you.
+  - Flying: Space (or the FLY button) at something that bars your way carries you straight over it, up to 40 tiles, on routes only. It is not free flight, and it doesn't cross a map's edge.
+  - Two extra ways open early because of this: Kitakami Hall to Fellhorn Gorge (glide) and Alfornada Cavern to South Province Area Six (jump). Both have other ways in.
+  - The riding picture is a stand-in: the follower sheets of Koraidon / Miraidon at half size with you seated on them (no running, gliding or swimming build). Jordan makes the rider bases.
+  - The Journal's marker knows the jumps and glides inside a map; its stored table of ways between maps doesn't (it stays on the long way round).
+- Kitakami: the ride swims there as soon as you have it. No gate there depends on water.
+- Prize money in Paldea: the game file's own rate for each trainer x highest level x 4 (assets/data/paldea_prizes.json). Titans, Starmobiles and other lone Pokemon pay nothing. Names not in the file use their kind's usual rate. The other regions keep the shared rates.
+- The League Club's coaches battle again once a day after the first win. Once a day is ours: no limit was found for Scarlet's.
+- The Paldea Champion Ribbon goes to each Pokemon with you when Geeta signs the register and on any Academy Ace Tournament win. The Sporty Cap is a key item in the Bag (not worn: outfits are F12). Wins from before this give the cap when the save loads, not the ribbon.

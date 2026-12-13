@@ -2779656,6 +2779656,7 @@
          "Klawf shrank back to its normal size and scurried off.",
          "Arven: You did it! The Herba Mystica's ours! Mabosstiff, hang on - I'll make you a sandwich.",
          "Arven: Here, your partner gets one too. It looks so happy!",
+         "Your ride learned to Dash! Hold Shift out in the wild to race along on its back.",
          "Arven: That's one Titan down. I'll mark the next one on your map."
         ],
         "player_lost": [
@@ -2804959,6 +2804960,7 @@
         "player_won": [
          "Bombirdier shrank back down and flew away.",
          "Arven: Another Herba Mystica! Mabosstiff, sandwich time - and one for your partner, too.",
+         "Your ride learned to Swim! It can carry you across the water now.",
          "Arven: That's two Titans down. I'll mark the next one on your map."
         ],
         "player_lost": [
@@ -2837070,6 +2837072,7 @@
         "player_won": [
          "Orthworm shrank back down and slithered away.",
          "Arven: Herba Mystica number three! Mabosstiff's going to love this one.",
+         "Your ride learned the High Jump! It can leap up the lower rock faces now.",
          "Arven: I'll mark the next Titan on your map. See you there!"
         ],
         "player_lost": [
@@ -2850890,6 +2850893,7 @@
         "player_won": [
          "Great Tusk shrank back down and wandered off into the desert.",
          "Arven: Herba Mystica number four! One more and Mabosstiff's back to its old self.",
+         "Your ride learned to Glide! It can sail down off steep rock faces now.",
          "Arven: I'll mark the last Titan on your map. Thanks, really."
         ],
         "player_lost": [
@@ -2850945,6 +2850949,7 @@
         "player_won": [
          "Iron Treads shrank back down and wandered off into the desert.",
          "Arven: Herba Mystica number four! One more and Mabosstiff's back to its old self.",
+         "Your ride learned to Glide! It can sail down off steep rock faces now.",
          "Arven: I'll mark the last Titan on your map. Thanks, really."
         ],
         "player_lost": [
@@ -3011618,7 +3011623,7 @@
      "ccc..cccc.c.cccccc",
      "ccc..c....c.....cc",
      "ccc..c..c.c.c...cc",
-     "ccc..cccc.c.cc..cc",
+     "ccc..ccccNc.cc..cc",
      "ccc..cccc.c.cc..cc",
      "ccc..cccc.cccc.ccc",
      "ccccc........ccccc",
@@ -3011645,7 +3011650,41 @@
       "Pick a room to go to."
      ]
     ],
-    "people": [],
+    "people": [
+     [
+      {
+       "text": "Amarys",
+       "action": "EVENT",
+       "_look": "sheet:g5_student_blueberry_f4.png",
+       "condition": [
+        "pd_ud_done",
+        "not:pd_ride_fly"
+       ],
+       "event": {
+        "lines": [
+         "Amarys: ...You came. I finished it - the herb blend from my trial. This one lasts.",
+         "({legend} leaped out of its Ball and ate every bite!)",
+         "Amarys: ...Good. It can fly now. Anywhere out in the wild.",
+         "(Your ride learned to Fly! Face whatever bars your way and press Space: it flies you over.)"
+        ],
+        "flag": "pd_ride_fly"
+       }
+      },
+      {
+       "text": "Amarys",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Amarys: ...How's the sky? Face a cliff and press Space. It'll carry you over."
+        ]
+       },
+       "_look": "sheet:g5_student_blueberry_f4.png",
+       "condition": [
+        "pd_ride_fly"
+       ]
+      }
+     ]
+    ],
     "edge_to": {},
     "theme": "room",
     "landings": [
@@ -3012523,15 +3012562,78 @@
       {
        "text": "Nemona",
        "action": "EVENT",
-       "event": {
-        "lines": [
-         "Nemona: Coaching at Blueberry's fun! Come battle again some time."
-        ]
-       },
        "_look": "sheet:pd_nemona.png",
        "condition": [
         "pd_bb_cbeat_nemona"
-       ]
+       ],
+       "event": {
+        "lines": [
+         "Nemona: Coaching at Blueberry's fun! Ready for today's battle?"
+        ],
+        "daily": true,
+        "flag": "pd_bb_cday_nemona",
+        "done": [
+         "Nemona: Great battle today! Come back tomorrow and we'll go again."
+        ],
+        "heal": true,
+        "battle": {
+         "name": "Nemona",
+         "class": "PKMN_TRAINER",
+         "sprite": "nemona.png",
+         "team": [
+          745,
+          784,
+          724,
+          743,
+          923,
+          914
+         ],
+         "levels": [
+          86,
+          86,
+          86,
+          86,
+          86,
+          87
+         ],
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Nemona: What a battle! You've got Blueberry's spirit, all right."
+          ]
+         },
+         "is_boss_battle": true,
+         "double": true,
+         "team_choice": {
+          "906": [
+           745,
+           784,
+           724,
+           743,
+           923,
+           914
+          ],
+          "909": [
+           745,
+           784,
+           392,
+           350,
+           923,
+           908
+          ],
+          "912": [
+           745,
+           784,
+           658,
+           477,
+           923,
+           911
+          ]
+         }
+        }
+       }
       }
      ],
      [
@@ -3012585,15 +3012687,52 @@
       {
        "text": "Arven",
        "action": "EVENT",
-       "event": {
-        "lines": [
-         "Arven: Coaching at Blueberry's fun! Come battle again some time."
-        ]
-       },
        "_look": "sheet:pd_arven.png",
        "condition": [
         "pd_bb_cbeat_arven"
-       ]
+       ],
+       "event": {
+        "lines": [
+         "Arven: Coaching at Blueberry's fun! Ready for today's battle?"
+        ],
+        "daily": true,
+        "flag": "pd_bb_cday_arven",
+        "done": [
+         "Arven: Great battle today! Come back tomorrow and we'll go again."
+        ],
+        "heal": true,
+        "battle": {
+         "name": "Arven",
+         "class": "PKMN_TRAINER",
+         "sprite": "arven.png",
+         "team": [
+          820,
+          91,
+          952,
+          949,
+          934,
+          943
+         ],
+         "levels": [
+          82,
+          82,
+          82,
+          82,
+          82,
+          83
+         ],
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Arven: What a battle! You've got Blueberry's spirit, all right."
+          ]
+         },
+         "is_boss_battle": true,
+         "double": true
+        }
+       }
       }
      ],
      [
@@ -3012647,15 +3012786,52 @@
       {
        "text": "Penny",
        "action": "EVENT",
-       "event": {
-        "lines": [
-         "Penny: Coaching at Blueberry's fun! Come battle again some time."
-        ]
-       },
        "_look": "sheet:pd_penny.png",
        "condition": [
         "pd_bb_cbeat_penny"
-       ]
+       ],
+       "event": {
+        "lines": [
+         "Penny: Coaching at Blueberry's fun! Ready for today's battle?"
+        ],
+        "daily": true,
+        "flag": "pd_bb_cday_penny",
+        "done": [
+         "Penny: Great battle today! Come back tomorrow and we'll go again."
+        ],
+        "heal": true,
+        "battle": {
+         "name": "Penny",
+         "class": "PKMN_TRAINER",
+         "sprite": "penny.png",
+         "team": [
+          197,
+          134,
+          135,
+          136,
+          470,
+          700
+         ],
+         "levels": [
+          84,
+          84,
+          84,
+          84,
+          84,
+          85
+         ],
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Penny: What a battle! You've got Blueberry's spirit, all right."
+          ]
+         },
+         "is_boss_battle": true,
+         "double": true
+        }
+       }
       }
      ],
      [
@@ -3012810,30 +3012986,156 @@
       {
        "text": "Clavell",
        "action": "EVENT",
-       "event": {
-        "lines": [
-         "Clavell: Coaching at Blueberry's fun! Come battle again some time."
-        ]
-       },
        "_look": "sheet:pd_clavell_scarlet.png",
        "condition": [
         "pd_bb_cbeat_clavell",
         "world:paldea_story:scarlet"
-       ]
+       ],
+       "event": {
+        "lines": [
+         "Clavell: Coaching at Blueberry's fun! Ready for today's battle?"
+        ],
+        "daily": true,
+        "flag": "pd_bb_cday_clavell",
+        "done": [
+         "Clavell: Great battle today! Come back tomorrow and we'll go again."
+        ],
+        "heal": true,
+        "battle": {
+         "name": "Clavell",
+         "class": "PKMN_TRAINER",
+         "sprite": "clavell.png",
+         "team": [
+          765,
+          460,
+          855,
+          591,
+          130,
+          911
+         ],
+         "levels": [
+          80,
+          80,
+          80,
+          80,
+          80,
+          81
+         ],
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Clavell: What a battle! You've got Blueberry's spirit, all right."
+          ]
+         },
+         "is_boss_battle": true,
+         "double": true,
+         "team_choice": {
+          "906": [
+           765,
+           460,
+           855,
+           591,
+           130,
+           911
+          ],
+          "909": [
+           765,
+           460,
+           855,
+           229,
+           591,
+           914
+          ],
+          "912": [
+           765,
+           460,
+           855,
+           130,
+           229,
+           908
+          ]
+         }
+        }
+       }
       },
       {
        "text": "Clavell",
        "action": "EVENT",
-       "event": {
-        "lines": [
-         "Clavell: Coaching at Blueberry's fun! Come battle again some time."
-        ]
-       },
        "_look": "sheet:pd_clavell_violet.png",
        "condition": [
         "pd_bb_cbeat_clavell",
         "world:paldea_story:violet"
-       ]
+       ],
+       "event": {
+        "lines": [
+         "Clavell: Coaching at Blueberry's fun! Ready for today's battle?"
+        ],
+        "daily": true,
+        "flag": "pd_bb_cday_clavell",
+        "done": [
+         "Clavell: Great battle today! Come back tomorrow and we'll go again."
+        ],
+        "heal": true,
+        "battle": {
+         "name": "Clavell",
+         "class": "PKMN_TRAINER",
+         "sprite": "clavell.png",
+         "team": [
+          765,
+          460,
+          855,
+          591,
+          130,
+          911
+         ],
+         "levels": [
+          80,
+          80,
+          80,
+          80,
+          80,
+          81
+         ],
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Clavell: What a battle! You've got Blueberry's spirit, all right."
+          ]
+         },
+         "is_boss_battle": true,
+         "double": true,
+         "team_choice": {
+          "906": [
+           765,
+           460,
+           855,
+           591,
+           130,
+           911
+          ],
+          "909": [
+           765,
+           460,
+           855,
+           229,
+           591,
+           914
+          ],
+          "912": [
+           765,
+           460,
+           855,
+           130,
+           229,
+           908
+          ]
+         }
+        }
+       }
       }
      ],
      [
@@ -3012887,15 +3013189,52 @@
       {
        "text": "Geeta",
        "action": "EVENT",
-       "event": {
-        "lines": [
-         "Geeta: Coaching at Blueberry's fun! Come battle again some time."
-        ]
-       },
        "_look": "sheet:pd_geeta.png",
        "condition": [
         "pd_bb_cbeat_geeta"
-       ]
+       ],
+       "event": {
+        "lines": [
+         "Geeta: Coaching at Blueberry's fun! Ready for today's battle?"
+        ],
+        "daily": true,
+        "flag": "pd_bb_cday_geeta",
+        "done": [
+         "Geeta: Great battle today! Come back tomorrow and we'll go again."
+        ],
+        "heal": true,
+        "battle": {
+         "name": "Geeta",
+         "class": "PKMN_TRAINER",
+         "sprite": "geeta.png",
+         "team": [
+          970,
+          956,
+          652,
+          713,
+          887,
+          983
+         ],
+         "levels": [
+          84,
+          84,
+          84,
+          84,
+          84,
+          85
+         ],
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Geeta: What a battle! You've got Blueberry's spirit, all right."
+          ]
+         },
+         "is_boss_battle": true,
+         "double": true
+        }
+       }
       }
      ],
      [
@@ -3012949,15 +3013288,52 @@
       {
        "text": "Katy",
        "action": "EVENT",
-       "event": {
-        "lines": [
-         "Katy: Coaching at Blueberry's fun! Come battle again some time."
-        ]
-       },
        "_look": "sheet:pd_katy.png",
        "condition": [
         "pd_bb_cbeat_katy"
-       ]
+       ],
+       "event": {
+        "lines": [
+         "Katy: Coaching at Blueberry's fun! Ready for today's battle?"
+        ],
+        "daily": true,
+        "flag": "pd_bb_cday_katy",
+        "done": [
+         "Katy: Great battle today! Come back tomorrow and we'll go again."
+        ],
+        "heal": true,
+        "battle": {
+         "name": "Katy",
+         "class": "PKMN_TRAINER",
+         "sprite": "katy.png",
+         "team": [
+          918,
+          214,
+          205,
+          920,
+          752,
+          217
+         ],
+         "levels": [
+          80,
+          80,
+          80,
+          80,
+          81,
+          81
+         ],
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Katy: What a battle! You've got Blueberry's spirit, all right."
+          ]
+         },
+         "is_boss_battle": true,
+         "double": true
+        }
+       }
       }
      ],
      [
@@ -3013011,15 +3013387,52 @@
       {
        "text": "Brassius",
        "action": "EVENT",
-       "event": {
-        "lines": [
-         "Brassius: Coaching at Blueberry's fun! Come battle again some time."
-        ]
-       },
        "_look": "sheet:pd_brassius.png",
        "condition": [
         "pd_bb_cbeat_brassius"
-       ]
+       ],
+       "event": {
+        "lines": [
+         "Brassius: Coaching at Blueberry's fun! Ready for today's battle?"
+        ],
+        "daily": true,
+        "flag": "pd_bb_cday_brassius",
+        "done": [
+         "Brassius: Great battle today! Come back tomorrow and we'll go again."
+        ],
+        "heal": true,
+        "battle": {
+         "name": "Brassius",
+         "class": "PKMN_TRAINER",
+         "sprite": "brassius.png",
+         "team": [
+          286,
+          930,
+          45,
+          763,
+          549,
+          185
+         ],
+         "levels": [
+          80,
+          80,
+          80,
+          80,
+          80,
+          81
+         ],
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Brassius: What a battle! You've got Blueberry's spirit, all right."
+          ]
+         },
+         "is_boss_battle": true,
+         "double": true
+        }
+       }
       }
      ],
      {
@@ -3013088,15 +3013501,52 @@
       {
        "text": "Iono",
        "action": "EVENT",
-       "event": {
-        "lines": [
-         "Iono: Coaching at Blueberry's fun! Come battle again some time."
-        ]
-       },
        "_look": "sheet:pd_iono.png",
        "condition": [
         "pd_bb_cbeat_iono"
-       ]
+       ],
+       "event": {
+        "lines": [
+         "Iono: Coaching at Blueberry's fun! Ready for today's battle?"
+        ],
+        "daily": true,
+        "flag": "pd_bb_cday_iono",
+        "done": [
+         "Iono: Great battle today! Come back tomorrow and we'll go again."
+        ],
+        "heal": true,
+        "battle": {
+         "name": "Iono",
+         "class": "PKMN_TRAINER",
+         "sprite": "iono.png",
+         "team": [
+          941,
+          101,
+          939,
+          405,
+          466,
+          429
+         ],
+         "levels": [
+          80,
+          80,
+          80,
+          80,
+          80,
+          81
+         ],
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Iono: What a battle! You've got Blueberry's spirit, all right."
+          ]
+         },
+         "is_boss_battle": true,
+         "double": true
+        }
+       }
       }
      ],
      [
@@ -3013150,15 +3013600,52 @@
       {
        "text": "Kofu",
        "action": "EVENT",
-       "event": {
-        "lines": [
-         "Kofu: Coaching at Blueberry's fun! Come battle again some time."
-        ]
-       },
        "_look": "sheet:pd_kofu.png",
        "condition": [
         "pd_bb_cbeat_kofu"
-       ]
+       ],
+       "event": {
+        "lines": [
+         "Kofu: Coaching at Blueberry's fun! Ready for today's battle?"
+        ],
+        "daily": true,
+        "flag": "pd_bb_cday_kofu",
+        "done": [
+         "Kofu: Great battle today! Come back tomorrow and we'll go again."
+        ],
+        "heal": true,
+        "battle": {
+         "name": "Kofu",
+         "class": "PKMN_TRAINER",
+         "sprite": "kofu.png",
+         "team": [
+          279,
+          976,
+          160,
+          961,
+          693,
+          740
+         ],
+         "levels": [
+          80,
+          80,
+          80,
+          80,
+          80,
+          81
+         ],
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Kofu: What a battle! You've got Blueberry's spirit, all right."
+          ]
+         },
+         "is_boss_battle": true,
+         "double": true
+        }
+       }
       }
      ],
      [
@@ -3013212,15 +3013699,52 @@
       {
        "text": "Larry",
        "action": "EVENT",
-       "event": {
-        "lines": [
-         "Larry: Coaching at Blueberry's fun! Come battle again some time."
-        ]
-       },
        "_look": "sheet:pd_larry.png",
        "condition": [
         "pd_bb_cbeat_larry"
-       ]
+       ],
+       "event": {
+        "lines": [
+         "Larry: Coaching at Blueberry's fun! Ready for today's battle?"
+        ],
+        "daily": true,
+        "flag": "pd_bb_cday_larry",
+        "done": [
+         "Larry: Great battle today! Come back tomorrow and we'll go again."
+        ],
+        "heal": true,
+        "battle": {
+         "name": "Larry",
+         "class": "PKMN_TRAINER",
+         "sprite": "larry.png",
+         "team": [
+          916,
+          128,
+          982,
+          334,
+          973,
+          398
+         ],
+         "levels": [
+          82,
+          82,
+          82,
+          82,
+          82,
+          83
+         ],
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Larry: What a battle! You've got Blueberry's spirit, all right."
+          ]
+         },
+         "is_boss_battle": true,
+         "double": true
+        }
+       }
       }
      ],
      [
@@ -3013274,15 +3013798,52 @@
       {
        "text": "Ryme",
        "action": "EVENT",
-       "event": {
-        "lines": [
-         "Ryme: Coaching at Blueberry's fun! Come battle again some time."
-        ]
-       },
        "_look": "sheet:pd_ryme.png",
        "condition": [
         "pd_bb_cbeat_ryme"
-       ]
+       ],
+       "event": {
+        "lines": [
+         "Ryme: Coaching at Blueberry's fun! Ready for today's battle?"
+        ],
+        "daily": true,
+        "flag": "pd_bb_cday_ryme",
+        "done": [
+         "Ryme: Great battle today! Come back tomorrow and we'll go again."
+        ],
+        "heal": true,
+        "battle": {
+         "name": "Ryme",
+         "class": "PKMN_TRAINER",
+         "sprite": "ryme.png",
+         "team": [
+          354,
+          778,
+          623,
+          442,
+          972,
+          849
+         ],
+         "levels": [
+          80,
+          80,
+          80,
+          80,
+          80,
+          81
+         ],
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Ryme: What a battle! You've got Blueberry's spirit, all right."
+          ]
+         },
+         "is_boss_battle": true,
+         "double": true
+        }
+       }
       }
      ],
      [
@@ -3013336,15 +3013897,52 @@
       {
        "text": "Tulip",
        "action": "EVENT",
-       "event": {
-        "lines": [
-         "Tulip: Coaching at Blueberry's fun! Come battle again some time."
-        ]
-       },
        "_look": "sheet:pd_tulip.png",
        "condition": [
         "pd_bb_cbeat_tulip"
-       ]
+       ],
+       "event": {
+        "lines": [
+         "Tulip: Coaching at Blueberry's fun! Ready for today's battle?"
+        ],
+        "daily": true,
+        "flag": "pd_bb_cday_tulip",
+        "done": [
+         "Tulip: Great battle today! Come back tomorrow and we'll go again."
+        ],
+        "heal": true,
+        "battle": {
+         "name": "Tulip",
+         "class": "PKMN_TRAINER",
+         "sprite": "tulip.png",
+         "team": [
+          981,
+          282,
+          956,
+          475,
+          655,
+          671
+         ],
+         "levels": [
+          80,
+          80,
+          80,
+          80,
+          80,
+          81
+         ],
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Tulip: What a battle! You've got Blueberry's spirit, all right."
+          ]
+         },
+         "is_boss_battle": true,
+         "double": true
+        }
+       }
       }
      ],
      [
@@ -3013398,15 +3013996,52 @@
       {
        "text": "Grusha",
        "action": "EVENT",
-       "event": {
-        "lines": [
-         "Grusha: Coaching at Blueberry's fun! Come battle again some time."
-        ]
-       },
        "_look": "sheet:pd_grusha.png",
        "condition": [
         "pd_bb_cbeat_grusha"
-       ]
+       ],
+       "event": {
+        "lines": [
+         "Grusha: Coaching at Blueberry's fun! Ready for today's battle?"
+        ],
+        "daily": true,
+        "flag": "pd_bb_cday_grusha",
+        "done": [
+         "Grusha: Great battle today! Come back tomorrow and we'll go again."
+        ],
+        "heal": true,
+        "battle": {
+         "name": "Grusha",
+         "class": "PKMN_TRAINER",
+         "sprite": "grusha.png",
+         "team": [
+          2007,
+          614,
+          873,
+          975,
+          461,
+          334
+         ],
+         "levels": [
+          80,
+          80,
+          80,
+          80,
+          80,
+          81
+         ],
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Grusha: What a battle! You've got Blueberry's spirit, all right."
+          ]
+         },
+         "is_boss_battle": true,
+         "double": true
+        }
+       }
       }
      ],
      [
@@ -3013460,15 +3014095,52 @@
       {
        "text": "Rika",
        "action": "EVENT",
-       "event": {
-        "lines": [
-         "Rika: Coaching at Blueberry's fun! Come battle again some time."
-        ]
-       },
        "_look": "sheet:pd_rika.png",
        "condition": [
         "pd_bb_cbeat_rika"
-       ]
+       ],
+       "event": {
+        "lines": [
+         "Rika: Coaching at Blueberry's fun! Ready for today's battle?"
+        ],
+        "daily": true,
+        "flag": "pd_bb_cday_rika",
+        "done": [
+         "Rika: Great battle today! Come back tomorrow and we'll go again."
+        ],
+        "heal": true,
+        "battle": {
+         "name": "Rika",
+         "class": "PKMN_TRAINER",
+         "sprite": "rika.png",
+         "team": [
+          51,
+          340,
+          323,
+          389,
+          232,
+          980
+         ],
+         "levels": [
+          82,
+          82,
+          82,
+          82,
+          82,
+          83
+         ],
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Rika: What a battle! You've got Blueberry's spirit, all right."
+          ]
+         },
+         "is_boss_battle": true,
+         "double": true
+        }
+       }
       }
      ],
      [
@@ -3013640,15 +3014312,52 @@
       {
        "text": "Poppy",
        "action": "EVENT",
-       "event": {
-        "lines": [
-         "Poppy: Coaching at Blueberry's fun! Come battle again some time."
-        ]
-       },
        "_look": "sheet:pd_poppy.png",
        "condition": [
         "pd_bb_cbeat_poppy"
-       ]
+       ],
+       "event": {
+        "lines": [
+         "Poppy: Coaching at Blueberry's fun! Ready for today's battle?"
+        ],
+        "daily": true,
+        "flag": "pd_bb_cday_poppy",
+        "done": [
+         "Poppy: Great battle today! Come back tomorrow and we'll go again."
+        ],
+        "heal": true,
+        "battle": {
+         "name": "Poppy",
+         "class": "PKMN_TRAINER",
+         "sprite": "poppy.png",
+         "team": [
+          879,
+          411,
+          437,
+          462,
+          823,
+          959
+         ],
+         "levels": [
+          82,
+          82,
+          82,
+          82,
+          82,
+          83
+         ],
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Poppy: What a battle! You've got Blueberry's spirit, all right."
+          ]
+         },
+         "is_boss_battle": true,
+         "double": true
+        }
+       }
       }
      ],
      [
@@ -3013702,15 +3014411,52 @@
       {
        "text": "Hassel",
        "action": "EVENT",
-       "event": {
-        "lines": [
-         "Hassel: Coaching at Blueberry's fun! Come battle again some time."
-        ]
-       },
        "_look": "sheet:pd_hassel.png",
        "condition": [
         "pd_bb_cbeat_hassel"
-       ]
+       ],
+       "event": {
+        "lines": [
+         "Hassel: Coaching at Blueberry's fun! Ready for today's battle?"
+        ],
+        "daily": true,
+        "flag": "pd_bb_cday_hassel",
+        "done": [
+         "Hassel: Great battle today! Come back tomorrow and we'll go again."
+        ],
+        "heal": true,
+        "battle": {
+         "name": "Hassel",
+         "class": "PKMN_TRAINER",
+         "sprite": "hassel.png",
+         "team": [
+          884,
+          715,
+          612,
+          691,
+          149,
+          998
+         ],
+         "levels": [
+          82,
+          82,
+          82,
+          82,
+          82,
+          83
+         ],
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Hassel: What a battle! You've got Blueberry's spirit, all right."
+          ]
+         },
+         "is_boss_battle": true,
+         "double": true
+        }
+       }
       }
      ],
      [
@@ -3013764,15 +3014510,52 @@
       {
        "text": "Jacq",
        "action": "EVENT",
-       "event": {
-        "lines": [
-         "Jacq: Coaching at Blueberry's fun! Come battle again some time."
-        ]
-       },
        "_look": "sheet:g5_jacq.png",
        "condition": [
         "pd_bb_cbeat_jacq"
-       ]
+       ],
+       "event": {
+        "lines": [
+         "Jacq: Coaching at Blueberry's fun! Ready for today's battle?"
+        ],
+        "daily": true,
+        "flag": "pd_bb_cday_jacq",
+        "done": [
+         "Jacq: Great battle today! Come back tomorrow and we'll go again."
+        ],
+        "heal": true,
+        "battle": {
+         "name": "Jacq",
+         "class": "PKMN_TRAINER",
+         "sprite": "jacq.png",
+         "team": [
+          71,
+          59,
+          317,
+          750,
+          2023,
+          981
+         ],
+         "levels": [
+          80,
+          80,
+          80,
+          80,
+          80,
+          81
+         ],
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Jacq: What a battle! You've got Blueberry's spirit, all right."
+          ]
+         },
+         "is_boss_battle": true,
+         "double": true
+        }
+       }
       }
      ],
      [
@@ -3013826,15 +3014609,52 @@
       {
        "text": "Dendra",
        "action": "EVENT",
-       "event": {
-        "lines": [
-         "Dendra: Coaching at Blueberry's fun! Come battle again some time."
-        ]
-       },
        "_look": "sheet:g5_dendra.png",
        "condition": [
         "pd_bb_cbeat_dendra"
-       ]
+       ],
+       "event": {
+        "lines": [
+         "Dendra: Coaching at Blueberry's fun! Ready for today's battle?"
+        ],
+        "daily": true,
+        "flag": "pd_bb_cday_dendra",
+        "done": [
+         "Dendra: Great battle today! Come back tomorrow and we'll go again."
+        ],
+        "heal": true,
+        "battle": {
+         "name": "Dendra",
+         "class": "PKMN_TRAINER",
+         "sprite": "dendra.png",
+         "team": [
+          237,
+          2056,
+          2055,
+          308,
+          701,
+          297
+         ],
+         "levels": [
+          80,
+          80,
+          80,
+          80,
+          80,
+          81
+         ],
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Dendra: What a battle! You've got Blueberry's spirit, all right."
+          ]
+         },
+         "is_boss_battle": true,
+         "double": true
+        }
+       }
       }
      ],
      [
@@ -3013888,15 +3014708,52 @@
       {
        "text": "Miriam",
        "action": "EVENT",
-       "event": {
-        "lines": [
-         "Miriam: Coaching at Blueberry's fun! Come battle again some time."
-        ]
-       },
        "_look": "sheet:b2_c78.png",
        "condition": [
         "pd_bb_cbeat_miriam"
-       ]
+       ],
+       "event": {
+        "lines": [
+         "Miriam: Coaching at Blueberry's fun! Ready for today's battle?"
+        ],
+        "daily": true,
+        "flag": "pd_bb_cday_miriam",
+        "done": [
+         "Miriam: Great battle today! Come back tomorrow and we'll go again."
+        ],
+        "heal": true,
+        "battle": {
+         "name": "Miriam",
+         "class": "PKMN_TRAINER",
+         "sprite": "miriam.png",
+         "team": [
+          97,
+          871,
+          154,
+          362,
+          604,
+          748
+         ],
+         "levels": [
+          80,
+          80,
+          80,
+          80,
+          80,
+          81
+         ],
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Miriam: What a battle! You've got Blueberry's spirit, all right."
+          ]
+         },
+         "is_boss_battle": true,
+         "double": true
+        }
+       }
       }
      ],
      [
@@ -3013950,15 +3014807,52 @@
       {
        "text": "Raifort",
        "action": "EVENT",
-       "event": {
-        "lines": [
-         "Raifort: Coaching at Blueberry's fun! Come battle again some time."
-        ]
-       },
        "_look": "sheet:b2_c78.png",
        "condition": [
         "pd_bb_cbeat_raifort"
-       ]
+       ],
+       "event": {
+        "lines": [
+         "Raifort: Coaching at Blueberry's fun! Ready for today's battle?"
+        ],
+        "daily": true,
+        "flag": "pd_bb_cday_raifort",
+        "done": [
+         "Raifort: Great battle today! Come back tomorrow and we'll go again."
+        ],
+        "heal": true,
+        "battle": {
+         "name": "Raifort",
+         "class": "PKMN_TRAINER",
+         "sprite": "raifort.png",
+         "team": [
+          571,
+          336,
+          326,
+          687,
+          212,
+          94
+         ],
+         "levels": [
+          80,
+          80,
+          80,
+          80,
+          80,
+          81
+         ],
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Raifort: What a battle! You've got Blueberry's spirit, all right."
+          ]
+         },
+         "is_boss_battle": true,
+         "double": true
+        }
+       }
       }
      ],
      [
@@ -3014012,15 +3014906,52 @@
       {
        "text": "Saguaro",
        "action": "EVENT",
-       "event": {
-        "lines": [
-         "Saguaro: Coaching at Blueberry's fun! Come battle again some time."
-        ]
-       },
        "_look": "sheet:b2_c78.png",
        "condition": [
         "pd_bb_cbeat_saguaro"
-       ]
+       ],
+       "event": {
+        "lines": [
+         "Saguaro: Coaching at Blueberry's fun! Ready for today's battle?"
+        ],
+        "daily": true,
+        "flag": "pd_bb_cday_saguaro",
+        "done": [
+         "Saguaro: Great battle today! Come back tomorrow and we'll go again."
+        ],
+        "heal": true,
+        "battle": {
+         "name": "Saguaro",
+         "class": "PKMN_TRAINER",
+         "sprite": "saguaro.png",
+         "team": [
+          417,
+          594,
+          869,
+          416,
+          706,
+          858
+         ],
+         "levels": [
+          80,
+          80,
+          80,
+          80,
+          80,
+          81
+         ],
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Saguaro: What a battle! You've got Blueberry's spirit, all right."
+          ]
+         },
+         "is_boss_battle": true,
+         "double": true
+        }
+       }
       }
      ],
      [
@@ -3014074,15 +3015005,52 @@
       {
        "text": "Salvatore",
        "action": "EVENT",
-       "event": {
-        "lines": [
-         "Salvatore: Coaching at Blueberry's fun! Come battle again some time."
-        ]
-       },
        "_look": "sheet:b2_c78.png",
        "condition": [
         "pd_bb_cbeat_salvatore"
-       ]
+       ],
+       "event": {
+        "lines": [
+         "Salvatore: Coaching at Blueberry's fun! Ready for today's battle?"
+        ],
+        "daily": true,
+        "flag": "pd_bb_cday_salvatore",
+        "done": [
+         "Salvatore: Great battle today! Come back tomorrow and we'll go again."
+        ],
+        "heal": true,
+        "battle": {
+         "name": "Salvatore",
+         "class": "PKMN_TRAINER",
+         "sprite": "salvatore.png",
+         "team": [
+          576,
+          430,
+          53,
+          770,
+          2005,
+          26
+         ],
+         "levels": [
+          80,
+          80,
+          80,
+          80,
+          80,
+          81
+         ],
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Salvatore: What a battle! You've got Blueberry's spirit, all right."
+          ]
+         },
+         "is_boss_battle": true,
+         "double": true
+        }
+       }
       }
      ],
      [
@@ -3014136,15 +3015104,52 @@
       {
        "text": "Tyme",
        "action": "EVENT",
-       "event": {
-        "lines": [
-         "Tyme: Coaching at Blueberry's fun! Come battle again some time."
-        ]
-       },
        "_look": "sheet:b2_c78.png",
        "condition": [
         "pd_bb_cbeat_tyme"
-       ]
+       ],
+       "event": {
+        "lines": [
+         "Tyme: Coaching at Blueberry's fun! Ready for today's battle?"
+        ],
+        "daily": true,
+        "flag": "pd_bb_cday_tyme",
+        "done": [
+         "Tyme: Great battle today! Come back tomorrow and we'll go again."
+        ],
+        "heal": true,
+        "battle": {
+         "name": "Tyme",
+         "class": "PKMN_TRAINER",
+         "sprite": "tyme.png",
+         "team": [
+          900,
+          7007,
+          834,
+          874,
+          839,
+          934
+         ],
+         "levels": [
+          80,
+          80,
+          80,
+          80,
+          80,
+          81
+         ],
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Tyme: What a battle! You've got Blueberry's spirit, all right."
+          ]
+         },
+         "is_boss_battle": true,
+         "double": true
+        }
+       }
       }
      ]
     ],

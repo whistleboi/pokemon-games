@@ -1624,6 +1624,8 @@ class StoryManager:
         if ("PALDEA" in self.store_regions() and len(self.badges.get("PALDEA", [])) >= 4
                 and self.inventory.get("LEGEND_FLIGHT", 0) <= 0):
             self.inventory["LEGEND_FLIGHT"] = 1
+        if self.story_flags.get("pd_ace_won") and self.inventory.get("SPORTY_CAP", 0) <= 0:   # (won before the cap was in the game: 12-12)
+            self.inventory["SPORTY_CAP"] = 1
 
         if (self.story_flags.get("visited_RUINS_OF_ALPH") and "JOHTO" in self.store_regions()
                 and self.inventory.get("UNOWN_REPORT", 0) == 0):
