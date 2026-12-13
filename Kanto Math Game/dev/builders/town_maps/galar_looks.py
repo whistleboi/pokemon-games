@@ -42,6 +42,7 @@ CLASSES = {
     "REPORTER": ("reporter-gen8", "reporter-gen8"),
     "INTERVIEWERS": ("reporter-gen8", "reporter-gen8"),
     "DOJO_STUDENT": ("blackbelt-gen8", "b2_battle_girl.png"),   # (12-08: Black 2's, not X / Y's)
+    "DARING_COUPLE": ("g5_daring_couple.png", "g5_daring_couple.png"),   # (12-13 SP2: dev/builders/sp2_portraits.py)
 }
 NAMED = {"Avery": "avery", "Klara": "klara", "Allister": "allister", "Melony": "melony", "Rose": "rose.png",
          "Oleana": "oleana.png"}   # (Allister and Melony wore
@@ -81,7 +82,7 @@ OLDER = {"acetrainer_m.png": "b2_c30", "acetrainer_f.png": "b2_c31",
          # (12-08: Black 2's own class pictures, galar.py _b2_pass / galar_area_data, walk in Black 2's own sheets)
          "b2_ace_trainer_m.png": "b2_c30", "b2_ace_trainer_f.png": "b2_c31", "b2_veteran_m.png": "b2_c32",
          "b2_dancer.png": "b2_c55", "b2_psychic_m.png": "b2_c183", "b2_psychic_f.png": "b2_c184",
-         "b2_parasol_lady.png": "b2_c84", "b2_battle_girl.png": "b2_c47", "b2_roughneck.png": "b2_c372"}   # (the Cup's Challengers, older-game sprites)
+         "b2_parasol_lady.png": "b2_c84", "g5_daring_couple.png": "b2_c13", "b2_battle_girl.png": "b2_c47", "b2_roughneck.png": "b2_c372"}   # (the Cup's Challengers, older-game sprites)
 
 
 def pick(cls, name, old):
