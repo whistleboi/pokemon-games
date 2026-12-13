@@ -243,6 +243,14 @@ LP = _base("LOS_PLATOS")
 # stairs climbed, the roofs and the cliff behind the Academy kept off.
 AN = _base("AREA_ONE_NORTH")
 MZ = _base("MESAGOZA_PLAZA")
+# (F13 12-12: the plaza's two fountains, objects_un_c01fountain01 at (2368.7, 1609.4) and (2416.5, 1610.2) from Mesagoza's
+#  streaming scene (svscene LATER_SCENES), 12.4 m across: their basins shut)
+for _fx, _fn in ((2368.7, 1609.4), (2416.5, 1610.2)):
+    _cx, _cy = (_fx - GEO["MESAGOZA_PLAZA"]["origin"][0]) / 2.0, (GEO["MESAGOZA_PLAZA"]["origin"][1] - _fn) / 2.0
+    for _y in range(int(_cy) - 4, int(_cy) + 5):
+        for _x in range(int(_cx) - 4, int(_cx) + 5):
+            if (_x + 0.5 - _cx) ** 2 + (_y + 0.5 - _cy) ** 2 <= 3.0 ** 2 and MZ["art"][_y][_x] in OPEN:
+                MZ["art"][_y][_x] = "c"
 MW = _base("MESAGOZA_WEST")
 ME = _base("MESAGOZA_EAST")
 AC = _base("ACADEMY")
@@ -3809,9 +3817,11 @@ _add(OM, *K_FEZ_POST, [_legend("Fezandipiti", 1016, 70, "pd_kt_catch_fezandipiti
 # the Kitakami Ogre Clan: masked trainers who think they're the real ogres; beat all seven and their boss turns up at the Hall
 K_OGRE = {}
 _OGRE_SPOTS = (("Masamune", "MOSSFELL_CONFLUENCE", (39, 68)), ("Hasebe", "FELLHORN_GORGE", (106, 120)),
-               ("Kunitsuna", "ONI_MOUNTAIN", (362, 370)), ("Munechika", "ONI_MOUNTAIN", (56, 128)), ("Kotetsu", "ONI_MOUNTAIN", (391, 148)),
+               ("Kunitsuna", "ONI_MOUNTAIN", (362, 370)), ("Munechika", "ONI_MOUNTAIN", (56, 128)), ("Kotetsu", "ONI_MOUNTAIN_CAVE_MIDDLE", (45, 28)),
                ("Kanemitsu", "PARADISE_BARRENS", (len(PB["art"][0]) // 3, len(PB["art"]) // 2)),
                ("Raikiri", "APPLE_HILLS", (len(AH["art"][0]) // 2, len(AH["art"]) // 3)))
+# (F13 12-13, Jordan via Sprites: Kotetsu is down the pit by the Crystal Pool, "a hole beside a pool that is never dark" -
+#  our high cave opens on the pool's south-east side and its shaft drops to the middle hall at (43,26): he waits at its foot)
 _OGRE_F = {"Raikiri", "Hasebe", "Kanemitsu", "Kotetsu"}   # (12-13: the masked sheets, dev/builders/paldea_walkers.py; who is
 #  which as Bulbapedia's VS pictures: F_1 Raikiri, Kanemitsu, Kotetsu; F_2 Hasebe; M_1 the others; M_2 Muramasa)
 for _nm, _gk, (_x, _y) in _OGRE_SPOTS:
