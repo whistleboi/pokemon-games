@@ -23682,6 +23682,11 @@
   },
   "twin_pairs": {"_about": "A trainer drawn with the first sheet has their twin on the next tile, drawn with the second (Jordan 12-10: Hoenn's Twins side by side; dungeon.py _sync_partners)", "g5_hoenn_twin_a.png": "g5_hoenn_twin_b.png"},
   "trainers_HOENN": {
+    "sd_scubadiver.png": "pt_swimmerm.png",
+    "sd_freediver.png": "pt_swimmerw.png",
+    "sd_delinquent.png": "pt_woman2.png",
+    "sd_acetrainercouple.png": "em_33.png",
+    "exdy_fairytalegirl.png": "pt_princess.png",
     "em_tp_6.png": "g5_hoenn_aqua_grunt_f.png",
     "em_tp_12.png": "g5_hoenn_shelly.png",
     "em_tp_26.png": "g5_hoenn_magma_grunt_f.png",
