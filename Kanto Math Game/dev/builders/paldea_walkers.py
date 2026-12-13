@@ -221,11 +221,14 @@ def yukito():
             patch(fr, 12, 11, "ee#eccee#ee", {**P, "c": P["c"]})
             patch(fr, 12, 11, "ee#ecce#ee", P)
             patch(fr, 15, 14, "abba", P)                     # (the goatee under the moustache)
+            for x in (12, 19):                               # (Jordan 12-13: the eyes' whites, as Black 2 draws them)
+                fr.set(x, top + 11, c(255, 255, 255)); fr.set(x, top + 12, c(255, 255, 255))
         elif fr.r == 1:
             patch(fr, 10, 11, "aa", P)
             patch(fr, 11, 9, "ee#ecc", P)
             patch(fr, 12, 10, "e#ec", P)
             patch(fr, 15, 10, "aba", P)
+            fr.set(12, top + 11, c(255, 255, 255)); fr.set(12, top + 12, c(255, 255, 255))
     mirror_side(im)
     reoutline(im)
     return im
@@ -390,11 +393,11 @@ def skin_to(fr, tones, where=lambda x, y, dy: True):
 
 
 def kitakami_tough_m():
-    """Kitakami's tough, the man (tr1300_scarym's plain set, Jordan 12-13: Ace Trainer body): Black 2's Ace Trainer with
-    b2_c133's dark-skinned, short-cropped head, the hair black under a yellow headband; black tee with a gold chain,
-    black shorts over bare shins, red trainers."""
-    im = transplant(sheet("b2_c30"), "b2_c133")
-    HAIR = {(82, 49, 41): c(30, 28, 34)}
+    """Kitakami's tough, the man (tr1300_scarym's plain set, Jordan 12-13: Ace Trainer body): Black 2's Ace Trainer
+    (b2_c30, his own round head kept, Jordan 12-13 "top head too blocky" for a borrowed one), dark skin, the hair black
+    with a yellow headband round it; black tee with a gold chain, black shorts over bare shins, red trainers."""
+    im = sheet("b2_c30")
+    HAIR = dict(zip(sorted(ACE_HAIR, key=sum), [c(14, 14, 18), c(30, 28, 34), c(48, 46, 56), c(70, 68, 80)]))
     BAND, BANDD = c(236, 200, 44), c(186, 146, 20)
     body = {(74, 74, 74): c(28, 28, 34), (115, 115, 115): c(52, 52, 60), (230, 148, 0): c(40, 40, 46),
             (172, 98, 0): c(28, 28, 34), (255, 189, 57): c(62, 62, 70), (123, 41, 24): c(28, 28, 34)}
@@ -402,19 +405,16 @@ def kitakami_tough_m():
         if fr.r == 2:
             continue
         top = fr.top
-        # the headband: the hair's row just above the brow, all the way round
-        by = top + 5 if fr.r != 3 else top + 6
-        for x in range(32):
-            if fr.get(x, by)[:3] == (82, 49, 41):
-                fr.set(x, by, BAND if fr.get(x, by - 1)[:3] == (82, 49, 41) else BANDD)
+        for x in range(32):          # (the headband: the hair's row six under the crown, all the way round)
+            p = fr.get(x, top + 6)[:3]
+            if p in ACE_HAIR:
+                fr.set(x, top + 6, BANDD if p == (49, 57, 90) else BAND)
         recolour(fr, HAIR)
-        legs = fr.bottom - 4
         recolour(fr, {(74, 74, 74): DARK_SKIN["mid"], (115, 115, 115): DARK_SKIN["light"]}, lambda x, y, dy: y == fr.bottom - 2)
         recolour(fr, {(230, 148, 0): c(206, 44, 44), (172, 98, 0): c(150, 30, 30)}, lambda x, y, dy: y >= fr.bottom - 1)
-        # the chain: the shirt's top row at the collar
         recolour(fr, {(230, 148, 0): c(222, 182, 40), (255, 189, 57): c(250, 220, 90)}, lambda x, y, dy: dy == 15)
         recolour(fr, body, lambda x, y, dy: dy >= 15)
-        skin_to(fr, DARK_SKIN, lambda x, y, dy: dy >= 15)
+        skin_to(fr, DARK_SKIN)
     mirror_side(im)
     reoutline(im)
     return im
@@ -465,9 +465,9 @@ def kitakami_tough_f():
 
 
 def drayton():
-    """Drayton (tr1050_bbsenior; Jordan 12-13: Ace Trainer body): Black 2's Ace Trainer, his hair made white and swept
-    up in spikes with a purple streak at the front; black jacket over a white shirt, a long purple skirt to the ankles
-    with a gold hem, white trainers."""
+    """Drayton (tr1050_bbsenior; Jordan 12-13: Ace Trainer body): Black 2's Ace Trainer, his hair white and swept up in
+    three rounded spikes (triangles grown from the crown, outlined after) with a purple streak at the front; black
+    jacket over a white shirt, a long purple skirt to the ankles with a gold hem, white trainers."""
     im = sheet("b2_c30")
     HAIR = dict(zip(sorted(ACE_HAIR, key=sum), [c(120, 120, 136), c(176, 176, 190), c(214, 214, 224), c(244, 244, 250)]))
     STREAK = c(140, 90, 200)
@@ -480,7 +480,6 @@ def drayton():
         top = fr.top
         legs0 = top + 21
         recolour(fr, {(230, 148, 0): c(244, 244, 250), (172, 98, 0): c(190, 190, 204)}, lambda x, y, dy: y >= fr.bottom - 1)
-        # the skirt: the legs' greys purple, the gap between the legs filled, the last row above the shoes gold
         recolour(fr, {(74, 74, 74): SKD, (115, 115, 115): SK}, lambda x, y, dy: y >= legs0)
         for y in range(legs0, fr.bottom - 1):
             xs = [x for x in range(32) if fr.get(x, y)[:3] in (SK[:3], SKD[:3])]
@@ -490,14 +489,12 @@ def drayton():
                         fr.set(x, y, SKD)
         recolour(fr, {SK[:3]: HEM, SKD[:3]: c(176, 138, 24)}, lambda x, y, dy: y == fr.bottom - 2)
         recolour(fr, {(230, 148, 0): SK, (172, 98, 0): SKD, (255, 189, 57): SK, (123, 41, 24): HEM},
-                 lambda x, y, dy: dy >= 19)          # (the skirt's top, tied high over the shirt)
+                 lambda x, y, dy: dy >= 19)
         recolour(fr, body, lambda x, y, dy: dy >= 15)
         recolour(fr, HAIR)
-        # spikes swept up from the crown, and the purple streak down the front
-        for sx, h in ((12, 2), (15, 3), (18, 2)) if fr.r != 1 else ((11, 2), (14, 3), (17, 2)):
-            for k in range(1, h + 1):
-                fr.set(sx, top - k, HAIR[(82, 189, 205)] if k < h else K)
-                fr.set(sx + 1, top - k + 1, HAIR[(65, 156, 172)])
+        L, D = HAIR[(82, 189, 205)], HAIR[(65, 156, 172)]
+        for cx in ((12, 16, 20) if fr.r != 1 else (13, 17, 20)):
+            tuft(fr, cx, top - 2, L, D)
         if fr.r == 0:
             for y in range(top + 2, top + 7):
                 if fr.get(18, y)[:3] in [v[:3] for v in HAIR.values()]:
@@ -559,76 +556,116 @@ def snacksworth():
 GOLD, GOLDL, GOLDD, GOLDDD = c(226, 182, 70), c(248, 216, 118), c(184, 140, 48), c(130, 96, 30)
 
 
+def tuft(fr, cx, y0, light, dark):
+    """One spike of hair rising from the crown: a 3-row triangle (its point at y0), filled, its outline added after."""
+    for j, half in enumerate((0, 1, 2)):
+        for x in range(cx - half, cx + half + 1):
+            fr.set(x, y0 + j, light if x <= cx else dark)
+
+
 def billy():
-    """Billy of the Glitterati (tr0900_richman; Jordan 12-13: gold, as the cards have him): Black 2's Black Belt
-    (b2_c46, his gi, black belt and bare feet already), the black spiky hair made orange-blond, the red headband his
-    blue goggles pushed up on his hair (its tails behind taken off), the gi gold with a faint dotted pattern."""
+    """Billy of the Glitterati (tr0900_richman; gold, as the cards have him): Black 2's Black Belt (b2_c46, his gi, belt
+    and bare feet already), the hair golden blond, the red headband gone into the hair (Jordan 12-13: he wears
+    sunglasses pushed up on his head, not a band), the back of his head filled down to the nape where its tails hung,
+    blue-purple sunglasses on his hair; the gi gold with a faint dotted pattern."""
     im = sheet("b2_c46")
-    HAIR = {(41, 41, 41): c(196, 128, 40), (65, 65, 65): c(238, 180, 76)}
+    HL, HD = c(246, 208, 96), c(206, 150, 44)
+    HAIR = {(41, 41, 41): HD, (65, 65, 65): HL, (139, 32, 32): HD, (222, 74, 90): HL}
     GI = {(205, 189, 172): GOLD, (156, 139, 123): GOLDD, (106, 98, 98): GOLDDD, (255, 255, 255): GOLDL}
-    STRAP, LENS = c(48, 48, 58), c(86, 160, 228)
+    LENS, LENSL = c(92, 84, 196), c(146, 136, 232)
+    SKIN = c(213, 156, 115)
     for fr in frames(im):
         if fr.r == 2:
             continue
         top = fr.top
-        # the headband's tails: from behind they hang to the shoulders, from the side out past the head
-        erase(fr, lambda x, y, p: p[:3] in ((139, 32, 32), (222, 74, 90)) and
-              ((fr.r == 3 and y > top + 10) or (fr.r == 1 and x >= 22)))
-        if fr.r == 3:     # (the neck the tails hung over, from behind: skin, its outline mended below)
+        if fr.r == 1:      # (the tails past the back of his head, from the side)
+            erase(fr, lambda x, y, p: p[:3] in ((139, 32, 32), (222, 74, 90)) and x >= 22)
+        if fr.r == 3:      # the nape: the tails' rows made the back of the head narrowing to a short neck
             for y in range(top + 11, top + 16):
-                for x in range(13, 19):
-                    fr.set(x, y, K if x in (13, 18) or y == top + 15 else c(213, 156, 115))
-        if fr.r == 3:
-            recolour(fr, {(222, 74, 90): STRAP})
-        recolour(fr, {(139, 32, 32): STRAP, (222, 74, 90): LENS}, lambda x, y, dy: dy <= 14)
+                for x in range(9, 23):
+                    if fr.opaque(x, y) and y < top + 16:
+                        fr.set(x, y, CLEAR)
+            for y, (a, b) in zip(range(top + 11, top + 16), ((10, 21), (11, 20), (12, 19), (13, 18), (13, 18))):
+                for x in range(a, b + 1):
+                    edge = x in (a, b)
+                    if y < top + 13:
+                        fr.set(x, y, K if edge else (HD if x in (a + 1, b - 1) else HL))
+                    else:
+                        fr.set(x, y, K if edge else SKIN)
         recolour(fr, HAIR, lambda x, y, dy: dy <= 14)
         recolour(fr, GI, lambda x, y, dy: dy >= 15)
-        for x, y, p in list(fr.cells()):      # (the gi's pattern: a dot every few pixels, as the Glitterati's cloth)
+        for x, y, p in list(fr.cells()):
             if p[:3] == GOLD[:3] and (x * 3 + y * 5) % 7 == 0:
                 fr.set(x, y, GOLDD)
+        y = top + 4            # the sunglasses on his hair
+        if fr.r == 0:
+            for x0 in (11, 17):
+                for x in range(x0, x0 + 4):
+                    fr.set(x, y - 1, K)
+                    fr.set(x, y, LENSL if x == x0 + 1 else LENS)
+                    fr.set(x, y + 1, K)
+            fr.set(15, y, K); fr.set(16, y, K)
+        elif fr.r == 1:
+            for x in range(9, 13):
+                fr.set(x, y - 1, K)
+                fr.set(x, y, LENSL if x == 10 else LENS)
+                fr.set(x, y + 1, K)
+            for x in range(13, 18):
+                fr.set(x, y, K)
+        elif fr.r == 3:
+            for x in range(9, 23):
+                if fr.get(x, y + 1)[:3] in (HL[:3], HD[:3]) and x in (9, 10, 21, 22):
+                    fr.set(x, y + 1, K)
     mirror_side(im)
     reoutline(im)
     return im
 
 
 def onare():
-    """O'Nare of the Glitterati (tr0910_richf; gold, as the cards have her): Black 2's white-haired lady (b2_c45,
-    with her bun on top already), the bun made gold, tan skin, gold-rimmed blue sunglasses, the dress a gold jumpsuit
-    with a band of black diamonds at the waist, bare calves, gold flats."""
-    im = sheet("b2_c45")
-    BUN = {(156, 82, 115): GOLDD, (213, 139, 180): GOLD}
+    """O'Nare of the Glitterati (tr0910_richf; gold, as the cards have her; Jordan 12-13: a young lady's body): Black 2's
+    young woman with the high ponytail (b2_c22), her hair dyed grey (the locks at her cheeks kept, as the card has them),
+    the tie and ponytail gold, tan skin, gold-rimmed blue-purple sunglasses; a gold dress with a band
+    of black diamonds at the waist, bare legs, gold flats."""
+    im = sheet("b2_c22")
+    HC = [(82, 57, 8), (172, 115, 65), (205, 148, 74), (238, 180, 82), (246, 222, 164)]
+    GREY = dict(zip(HC, [c(64, 64, 74), c(128, 128, 142), c(168, 168, 182), c(208, 208, 218), c(242, 242, 248)]))
+    GOLDH = dict(zip(HC, [c(110, 78, 20), GOLDDD, GOLDD, GOLD, GOLDL]))
     SKIN = {(255, 213, 189): c(216, 160, 112), (213, 156, 115): c(172, 114, 74), (123, 74, 49): c(112, 68, 42)}
-    SUIT = {(213, 139, 180): GOLD, (156, 82, 115): GOLDD, (74, 65, 65): GOLDDD, (90, 74, 106): GOLDDD,
-            (123, 123, 106): GOLDD, (131, 90, 180): GOLDD}
-    FRAME, LENS = c(222, 182, 60), c(96, 112, 220)
+    DRESS = {(164, 41, 90): GOLDDD, (238, 90, 139): GOLDD, (255, 156, 189): GOLD, (82, 106, 205): GOLD,
+             (41, 49, 65): GOLDDD}
+    FRAME, LENS, LENSL = c(226, 186, 60), c(92, 84, 196), c(146, 136, 232)
     for fr in frames(im):
         if fr.r == 2:
             continue
         top = fr.top
-        recolour(fr, BUN, lambda x, y, dy: dy <= 6)
-        # the eyes behind sunglasses
+        hair = lambda p: p[:3] in HC
         if fr.r == 0:
-            ey = top + 12
-            for x0 in (12, 17):
-                for x in range(x0, x0 + 3):
-                    fr.set(x, ey - 1, FRAME)
-                    fr.set(x, ey, LENS)
-            fr.set(15, ey - 1, FRAME)
-            fr.set(16, ey - 1, FRAME)
+            gold = lambda x, y: y <= top + 2
         elif fr.r == 1:
-            ey = top + 11
-            for x in range(10, 14):
-                fr.set(x, ey - 1, FRAME)
-            for x in range(10, 13):
-                fr.set(x, ey, LENS)
-        recolour(fr, {(65, 65, 65): SKIN[(213, 156, 115)]}, lambda x, y, dy: y == fr.bottom - 2)   # (bare calves)
-        recolour(fr, {(156, 82, 115): GOLD, (213, 139, 180): GOLD}, lambda x, y, dy: y >= fr.bottom - 1)   # (flats)
-        recolour(fr, SUIT, lambda x, y, dy: dy >= 14)
+            gold = lambda x, y: x >= 21
+        else:
+            gold = lambda x, y: y <= top + 2 or (13 <= x <= 18 and top + 4 <= y <= top + 10)   # (the bun)
+        for x, y, p in list(fr.cells()):
+            if hair(p):
+                fr.set(x, y, (GOLDH if gold(x, y) else GREY)[p[:3]])
         recolour(fr, SKIN)
-        waist = top + 20
+        recolour(fr, DRESS, lambda x, y, dy: dy >= 16)
+        waist = top + 23
         for x in range(32):
             if fr.get(x, waist)[:3] in (GOLD[:3], GOLDD[:3], GOLDDD[:3]):
                 fr.set(x, waist, K if x % 2 == 0 else GOLD)
+        y = top + 13
+        if fr.r == 0:
+            for x0 in (11, 17):
+                for x in range(x0, x0 + 4):
+                    fr.set(x, y, FRAME)
+                    fr.set(x, y + 1, LENSL if x == x0 + 1 else LENS)
+            fr.set(15, y, FRAME); fr.set(16, y, FRAME)
+        elif fr.r == 1:
+            for x in range(10, 14):
+                fr.set(x, y - 1, FRAME)
+                fr.set(x, y, LENSL if x == 11 else LENS)
+            fr.set(14, y - 1, FRAME); fr.set(15, y - 1, FRAME)
     mirror_side(im)
     reoutline(im)
     return im
