@@ -2428172,7 +2428172,7 @@
         "battle": {
          "name": "Team Flare Admin",
          "class": "FLARE_ADMIN",
-         "sprite": "flare_admin.png",
+         "sprite": "g5_flare_admin_m.png",
          "team": [
           229
          ],
@@ -2451850,7 +2451850,7 @@
        "battle": {
         "name": "Team Flare Admin",
         "class": "FLARE_ADMIN",
-        "sprite": "flare_admin.png",
+        "sprite": "g5_flare_admin_f.png",
         "team": [
          559,
          229
@@ -2464531,7 +2464531,7 @@
        "flag": "xy_hq_pair_2",
        "battle": {
         "class": "FLARE_ADMIN",
-        "sprite": "flare_admin.png",
+        "sprite": "g5_flare_admin_m.png",
         "name": "Team Flare Admin ",
         "team": [
          262,
@@ -2464618,7 +2464618,7 @@
        "flag": "xy_hq_pair_1",
        "battle": {
         "class": "FLARE_ADMIN",
-        "sprite": "flare_admin.png",
+        "sprite": "g5_flare_admin_m.png",
         "name": "Team Flare Admin",
         "team": [
          510,
@@ -2464705,7 +2464705,7 @@
        "flag": "xy_hq_pair_3",
        "battle": {
         "class": "FLARE_ADMIN",
-        "sprite": "flare_admin.png",
+        "sprite": "g5_flare_admin_m.png",
         "name": "Team Flare Admin  ",
         "team": [
          560
@@ -2465032,7 +2465032,7 @@
         "also_flags": [],
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "flare_admin.png",
+         "sprite": "g5_flare_admin_m.png",
          "name": "Team Flare Admin",
          "team": [
           454
@@ -2465068,7 +2465068,7 @@
         "also_flags": [],
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "flare_admin.png",
+         "sprite": "g5_flare_admin_f.png",
          "name": "Team Flare Admin   ",
          "team": [
           42
@@ -2465104,7 +2465104,7 @@
         "also_flags": [],
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "flare_admin.png",
+         "sprite": "g5_flare_admin_m.png",
          "name": "Team Flare Admin ",
          "team": [
           262
@@ -2465140,7 +2465140,7 @@
         "also_flags": [],
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "flare_admin.png",
+         "sprite": "g5_flare_admin_f.png",
          "name": "Team Flare Admin    ",
          "team": [
           560
@@ -2465176,7 +2465176,7 @@
         "also_flags": [],
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "flare_admin.png",
+         "sprite": "g5_flare_admin_m.png",
          "name": "Team Flare Admin  ",
          "team": [
           229
@@ -2465212,7 +2465212,7 @@
         "also_flags": [],
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "flare_admin.png",
+         "sprite": "g5_flare_admin_f.png",
          "name": "Team Flare Admin     ",
          "team": [
           510
@@ -2635562,7 +2635562,7 @@
       "battle": {
        "name": "Beni",
        "class": "GALAXY_TEAM",
-       "sprite": "beni.png",
+       "sprite": "sd_beni_ninja.png",
        "team": [
         429,
         903,

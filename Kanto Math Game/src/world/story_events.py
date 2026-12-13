@@ -1311,7 +1311,7 @@ EVENTS.update({
                                     "Bryony: Let's take this one on two versus one. We must improve our chances of winning.",
                                     "{rival_name}: Sorry I'm late! Can you help me fight them, neighbour?"],
                           "done": ["Celosia: Enough already!"], "battle": {
-        "name": "Team Flare Celosia", "class": "FLARE_ADMIN", "sprite": "flare_admin.png", "team": [310], "levels": [41],
+        "name": "Team Flare Celosia", "class": "FLARE_ADMIN", "sprite": "da_celosia.png", "team": [310], "levels": [41],
         "movesets": {"310": ["SPARK", "THUNDER-FANG", "BITE", "ODOR-SLEUTH"]}, "rewards": {"balls": 6}, "is_boss_battle": True,
         "battle_options": {"double": True,
                            "partner": {"name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}", "team": [678, 359, 655],

@@ -2195,7 +2195,7 @@ ROUTE_13 = route(
 # 335 the long hall in (the route), 336 the first room, 337 the generator hall (its walkway round, the bridge out to the
 # middle where the Admin and Aliana wait), 338 the workers' room.
 PLANT_ADMIN = {"flag": "xy_plant_admin_battled", "battle": {   # (X's trainer 174)
-    "name": "Team Flare Admin", "class": "FLARE_ADMIN", "sprite": "flare_admin.png", "team": [229], "levels": [36],
+    "name": "Team Flare Admin", "class": "FLARE_ADMIN", "sprite": "g5_flare_admin_m.png", "team": [229], "levels": [36],
     "rewards": {"balls": 4}, "is_boss_battle": True,
     "dialogue": {"player_won": ["Team Flare Admin: Grr... Aliana! Your turn!"], "player_lost": ["Team Flare Admin: Nobody gets in our way!"]}},
     "lines": ["Team Flare Admin: I didn't think anyone was left after we dealt with the workers. Let's see what you've got!"],
@@ -3308,7 +3308,7 @@ FACTORY_RIVAL = [{"trigger": "enter", "condition": ["not:xy_factory_floor", cond
                             "lines": ["%s: Leave this to me! You go on ahead!" % who]}]}
                  for cond, sheet, who in _RIVALS]
 F_ADMIN = {"flag": "xy_factory_admin_battled", "battle": {   # (X's trainer 304)
-    "name": "Team Flare Admin", "class": "FLARE_ADMIN", "sprite": "flare_admin.png", "team": [559, 229], "levels": [37, 38],
+    "name": "Team Flare Admin", "class": "FLARE_ADMIN", "sprite": "g5_flare_admin_f.png", "team": [559, 229], "levels": [37, 38],
     "rewards": {"balls": 4}, "is_boss_battle": True,
     "dialogue": {"player_won": ["Team Flare Admin: Oh my, oh my?"], "player_lost": ["Team Flare Admin: Getting a little desperate, are we?"]}},
     "lines": ["Team Flare Admin: Well, what do we have here? An intruder?",
@@ -4040,7 +4040,7 @@ RIVAL_PARTNER = {"name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{ri
 
 def _hq_pair(n, a, b, flag, after):
     """A tag battle in the hall: you and your rival against two of X's (a, b: name, team, levels)."""
-    first = _flare(a[0], a[1], a[2], after, class_="FLARE_ADMIN")
+    first = _flare(a[0], a[1], a[2], after, class_="FLARE_ADMIN", sprite="g5_flare_admin_m.png")
     first["battle_options"] = {"double": True, "partner": RIVAL_PARTNER,
                                "second_trainer": dict(GRUNT_F, name=b[0], team=b[1], levels=b[2])}
     return {"text": a[0], "action": "EVENT", "_look": "sheet:kx_flare_admin_m.png", "condition": ["xy_hq_shauna", "not:" + flag],
@@ -4089,7 +4089,8 @@ def _chamber():
                       "condition": ["not:" + flag],
                       "event": {"lines": ["%s: So you really think you can beat us?" % name.rstrip()], "flag": flag,
                                 "also_flags": [],
-                                "battle": _flare(name, team, [lv], "Admin: Contact Lysandre! Call for reinforcements!", class_="FLARE_ADMIN")}}]
+                                "battle": _flare(name, team, [lv], "Admin: Contact Lysandre! Call for reinforcements!", class_="FLARE_ADMIN",
+                                                 sprite="g5_flare_admin_%s.png" % ("m" if n < 5 else "f"))}}]
     rm = room(341, people, {}, links={340: ("h", "ROOM:hall")}, scenes=CHAMBER_SCENES,
               extra_people=[(5, 9, LEGEND_BOSS)])   # (X's legend hangs over the chamber's end: here, a step closer)
     rows = [list(r) for r in rm["art"]]
