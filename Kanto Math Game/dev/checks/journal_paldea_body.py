@@ -319,6 +319,8 @@ print("Paldea: the marker followed over the borders to a legend off its place's 
 def trip(key, here):
     """The places the on-screen marker takes you through from here to this legend, in at each border's own tile."""
     fresh("pd_ud_done", "pd_ride_climb", "pd_bombirdier", "pd_snacksworth_met", "pd_treasure_hunt", "pd_champion")
+    for r in sn.LEGENDS:
+        flags.pop(sn.flag(r[0]), None)   # (all caught by the checks above)
     flags[sn.FLAG] = [key]
     story.tracked_mission = "snack_" + key
     goal, came, at, through = byid["snack_" + key]["steps"][0], None, None, []
