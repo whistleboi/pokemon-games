@@ -2,7 +2,7 @@
 
 The method (Jordan 12-13): a Black 2 picture of a similar body, repainted to the real game's look (Bulbapedia's VS
 pictures), with faces and small parts by hand; pairs laid out side by side at the 80 x 80 pictures' pixel size.
-  daring_couple : Galar's Daring Couple (Shield): a waistcoat-and-tie man with a goatee (Black 2's Rich Boy) and a
+  daring_couple : Galar's Daring Couple (Shield): a waistcoat-and-tie man with a goatee (Black 2's Office Worker) and a
                   woman in a red off-shoulder top, black belt and jeans (Black 2's Beauty). -> g5_daring_couple.png"""
 import os
 import sys
@@ -55,31 +55,24 @@ def pair(back, front, dx_back, dx_front, w=112):
 
 # ---------------------------------------------------------------------------------------------------- Daring Couple
 def daring_man():
-    im = pic("b2_rich_boy")
-    HAIR = {(98, 65, 74): (49, 49, 57), (139, 106, 82): (82, 82, 90), (82, 49, 41): (24, 24, 32)}
-    recolour(im, HAIR, lambda x, y: y <= 22)
-    recolour(im, {(222, 164, 131): (82, 82, 90), (197, 131, 106): (49, 49, 57)}, lambda x, y: y <= 12)  # hair shine
-    setpx(im, [(46, 20), (47, 21), (48, 21), (49, 21), (50, 20), (47, 20)], (49, 49, 57))      # the goatee
-    SLEEVE = {(205, 197, 205): (238, 246, 246), (172, 148, 164): (189, 189, 205), (90, 82, 115): (123, 123, 148)}
-    LEGS = {(205, 197, 205): (66, 74, 74), (172, 148, 164): (41, 49, 49), (90, 82, 115): (24, 28, 28),
-            (238, 246, 246): (98, 106, 106)}
-    body = lambda x, y: 23 <= y <= 47 and 43 <= x <= 57 and not (28 <= y <= 38 and x >= 55)
-    recolour(im, SLEEVE, lambda x, y: 23 <= y <= 47 and not body(x, y))
-    recolour(im, LEGS, lambda x, y: y >= 48)
+    """Black 2's Office Worker: his waistcoat, tie and white shirtsleeves are the model's; the waistcoat goes dark
+    green with red piping, the tie red, a goatee on the chin."""
+    im = pic("b2_clerk_m")
+    recolour(im, {(90, 90, 106): (49, 49, 57), (156, 156, 172): (82, 82, 98), (49, 57, 57): (24, 24, 32)},
+             lambda x, y: y <= 14)                   # (his grey hair dark, as the model's)
     px = im.load()
-    for y in range(23, 48):                         # the waistcoat, with a V of white shirt and a red tie down it
-        for x in range(43, 58):
+    VEST = {(82, 65, 115): (49, 98, 82), (41, 32, 49): (24, 57, 49)}
+    SHIRT = {(238, 238, 255), (197, 197, 222), (156, 156, 172)}
+    recolour(im, {(156, 123, 57): (205, 49, 49), (98, 65, 57): (139, 33, 33)}, lambda x, y: 20 <= y <= 40 and 32 <= x <= 40)
+    for y in range(20, 45):
+        for x in range(im.width):
             p = px[x, y]
-            if not p[3] or p[:3] == OUT or not body(x, y):
-                continue
-            half = max(0, 3 - (y - 23) // 3)
-            if y <= 32 and abs(x - 49) <= half:
-                px[x, y] = ((205, 49, 49) if x == 49 and y >= 24 else (238, 246, 246)) + (255,)
-            elif y <= 32 and abs(x - 49) == half + 1:
-                px[x, y] = (180, 41, 41, 255)       # the waistcoat's red piping
-            else:
-                lum = sum(p[:3])
-                px[x, y] = ((57, 106, 90) if lum > 560 else (33, 74, 62) if lum > 380 else (16, 41, 33)) + (255,)
+            if p[3] and p[:3] == (82, 65, 115) and any(px[x + dx, y][:3] in SHIRT and px[x + dx, y][3]
+                                                       for dx in (-1, 1)) and y <= 32 and 30 <= x <= 42:
+                px[x, y] = (180, 41, 41, 255)        # the piping, where the waistcoat meets the shirt
+    recolour(im, VEST, lambda x, y: 20 <= y <= 44)
+    recolour(im, {(82, 65, 115): (49, 57, 57), (57, 57, 74): (41, 49, 49)}, lambda x, y: y >= 45)
+    setpx(im, [(36, 20), (37, 20), (38, 20), (37, 21)], (41, 41, 49))                  # the goatee
     return im
 
 
@@ -121,7 +114,7 @@ def daring_woman():
 
 
 def daring_couple():
-    pair(daring_man(), daring_woman(), -14, 36).save(os.path.join(T, "g5_daring_couple.png"))
+    pair(daring_man(), daring_woman(), -8, 36).save(os.path.join(T, "g5_daring_couple.png"))
 
 
 JOBS = {"daring_couple": daring_couple}
