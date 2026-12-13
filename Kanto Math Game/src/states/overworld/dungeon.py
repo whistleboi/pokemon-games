@@ -5602,7 +5602,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         """(bottom, image, rect) for you surfing: the Pokemon carrying you (Pokemon Orre's base_surf sheet,
         bobbing), you on its back; stepping on or off the sea you hop across (an arc) while it stays put."""
         from src.world import rides as _rides
-        if _rides.active(self) in _rides.WATER:   # (12-02: on your own ride Pokemon - its picture is you on it: no Surf mount under you)
+        if _rides.swimming(_rides.active(self)):   # (12-02: on your own ride Pokemon - its picture is you on it: no Surf mount under you)
             return [(pr.bottom, me, me.get_rect(midbottom=(pr.centerx, pr.bottom + 4)))]
         frame = (pygame.time.get_ticks() // 160) % 4
         from src.pokemon import rowdy   # (Pokemon Yellow: with the rowdy Pikachu along, you ride its surfboard; Jordan's sheet, 11-16)
@@ -5986,8 +5986,12 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         return next((p for p in team if p and p.current_hp > 0), team[0] if team else None)
 
     def follower(self):
-        """The Pokemon walking behind you: the rowdy Pikachu whenever it's in the party (Yellow), else your lead."""
+        """The Pokemon walking behind you: the rowdy Pikachu whenever it's in the party (Yellow), else your lead; none while
+        it carries you (Kanto: rides.on_partner, 12-12)."""
         from src.pokemon import rowdy
+        from src.world import rides
+        if rides.on_partner(self):
+            return None
         return rowdy.in_party(self.game.story_manager) or self.lead()
 
     _backdrop = False

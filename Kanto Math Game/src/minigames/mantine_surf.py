@@ -294,7 +294,8 @@ class MantineSurf(Minigame):
         if self.dist > FINISH - 10:   # (the far beach coming in)
             sx = int(self.W - (self.dist - (FINISH - 10)) / 10 * self.W * 0.45)
             pygame.draw.rect(screen, (240, 216, 150), (sx, top - 40, self.W - sx, a.bottom - top + 40))
-        img = self._mon(226, 190)   # (Mantine, you on its back)
+        from src.world import rides
+        img = rides.picture(self.game, "mantine", (1, 0)) or self._mon(226, 190)   # (Mantine, you on its back: 12-12)
         rot = 18 if self.air else (-10 if self.lean < 0 else 10 if self.lean > 0 else 0)
         if self.wipe and not self.air:
             rot = 90
