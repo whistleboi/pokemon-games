@@ -337,7 +337,7 @@ class RouteLive:
         surfing = self._on_surf() or (self.anim > 0 and self._on_surf(self.anim_from))
         _water = surfing
         from src.world import rides as _rides
-        if surfing and _rides.active(self) in _rides.WATER:   # (12-02: your own ride Pokemon: you on it is your picture)
+        if surfing and _rides.swimming(_rides.active(self)):   # (12-02: your own ride Pokemon: you on it is your picture)
             surfing = False
             lead = None
         if surfing and me is not None:   # (on the water you ride your Pokemon, as the flat map draws it: 11-22, the Johto

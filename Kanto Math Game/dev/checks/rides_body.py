@@ -9,7 +9,8 @@ from src.states.overworld import dungeon as _dn
 from src.world import rides as _rides
 
 print("1) the ride sheets, and you on each one, every way")
-_bad = [n for n in _rides.SEATS if not _os.path.isfile("assets/graphics/dungeon/rides/%s.png" % n)]
+_bad = [n for n in _rides.SEATS if _rides._sheet(g, n) is None] + [n for n in _rides.SHEETS if _rides._sheet(g, n + "_shiny") is None]
+_bad += [n for n in (set(_rides.PARTNERS.values()) | set(_rides.SURFERS.values())) if n not in _rides.SEATS]   # (12-12)
 check(not _bad, f"a walking sheet for every ride ({len(_rides.SEATS)}; missing {_bad})")
 _who = g.loader.area_data["GAME_CONFIG"]["PLAYABLE_CHARACTERS"]
 _players = _dn.sprite_map(g)["players"]
@@ -82,4 +83,60 @@ check(me is not None and me.get_height() > 120 and me in _dn.PERSON_FRAMES, f"..
 t = _on("KALOS", "KALOS_ROUTE_9")
 me = t._player_img()
 check(me is not None and me.get_height() < 100, "off it: you on foot again")
+
+
+def _with(pid, shiny=False, form="normal"):
+    m = Pokemon(g.loader.fetch_specific(pid), g.assets, size_mult=2.5)
+    m.is_shiny, m.form = shiny, form
+    story.player_team = [m]
+
+
+print("3) Kanto: the Pokemon behind you carries you (Let's Go's 18, Jordan 12-12); Hoenn: ORAS's three surfers")
+check(len(_rides.PARTNERS) == 18, f"Let's Go's 18 ({len(_rides.PARTNERS)})")
+_dn.running = lambda: True
+_with(59)
+t = _on("KANTO", "KANTO_ROUTE_1")
+check(_rides.active(t) == "arcanine" and t.follower() is None, f"running on Route 1, Arcanine first: on Arcanine, none behind you ({_rides.active(t)}, {t.follower()})")
+check(t._player_img().get_height() > 120, "...drawn as you on Arcanine")
+_dn.running = lambda: False
+check(_rides.active(t) is None and t.follower() is story.player_team[0], "...walking: on foot, Arcanine behind you")
+_dn.running = lambda: True
+_with(143, shiny=True)
+check(_rides.active(t) == "snorlax_shiny" and t._player_img().get_height() > 120, f"a shiny Snorlax: ridden in its own colours ({_rides.active(t)})")
+_with(59, form="hisui")
+check(_rides.active(t) is None, "Hisuian Arcanine: not one of them")
+_with(25)
+check(_rides.active(t) is None, "Pikachu: on foot")
+_with(59); story.player_team[0].current_hp = 0
+check(_rides.active(t) is None, "a fainted Arcanine: on foot")
+_with(59)
+check(_rides.active(_on("KANTO", "MT_MOON")) is None, "Mt. Moon: on foot in a cave")
+check(_rides.active(_on("KANTO", "VIRIDIAN_CITY")) is None, "a city: on foot")
+check(_rides.active(_on("JOHTO", "JOHTO_ROUTE_29")) is None, "Johto: on foot")
+_real_water = _rides.on_water
+_rides.on_water = lambda state: True
+t = _on("KANTO", "KANTO_ROUTE_19")
+_champ = story.story_flags.pop("beat_champion", None)
+_got = {}
+for pid in (59, 130, 131, 6, 142, 149):
+    _with(pid); _got[pid] = _rides.active(t)
+check(_got == {59: None, 130: "gyarados_water", 131: "lapras_water", 6: None, 142: None, 149: None}, f"on the sea: Gyarados and Lapras ({_got})")
+story.story_flags["beat_champion"] = True
+for pid in (6, 142, 149):
+    _with(pid); _got[pid] = _rides.active(t)
+check([_got[p] for p in (6, 142, 149)] == ["charizard_water", "aerodactyl_water", "dragonite_water"], f"...the Champion's flyers too ({_got})")
+check(all(_rides.swimming(n) for n in _got.values() if n) and not _rides.swimming("gyarados"), "...with no Surf mount under you")
+if _champ is None:
+    story.story_flags.pop("beat_champion", None)
+t = _on("HOENN", "HOENN_ROUTE_106")
+for pid in (320, 319, 382, 279):
+    _with(pid); _got[pid] = _rides.active(t)
+check([_got[p] for p in (320, 319, 382, 279)] == ["wailmer_water", "sharpedo_water", "kyogre_water", None], f"Hoenn's sea ({_got})")
+check(t._player_img() is not None, "...and you're drawn")
+_rides.on_water = _real_water
+_dn.running = _real_run
+check(_rides.picture(g, "mantine", (1, 0)) is not None, "Mantine Surf: you on Mantine")
+_soar = __import__("src.states.overworld.soaring3d", fromlist=["Soaring3DState"])
+_me = _soar.Soaring3DState._rider(type("S", (), {"game": g})())
+check(_me is not None and _me.get_height() >= 30, f"Soaring: you seated on Latios's back ({_me and _me.get_size()})")
 print(f"##### {fails} failures")

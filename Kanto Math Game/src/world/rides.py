@@ -15,6 +15,9 @@ Which ride, by what you're doing (active()):
   while you run (al_ride_tauros); Mudsdale on Route 12's rough ground (al_ride_mudsdale, the map's "ride_ground").
 - Paldea: Koraidon / Miraidon (src/world/paldea_rides.py; DarkusShadow's riding poses, 12-12): out in the wild while you run,
   in the air, and on the water.
+- Kanto: the Pokemon behind you, if it's one of Let's Go's 18 (PARTNERS; Jordan 12-12), out in the wild while you run; on
+  the water Gyarados or Lapras, and for the Champion Aerodactyl, Charizard or Dragonite. Its shiny colours if it's shiny.
+- Hoenn: on the water, the first Wailmer, Sharpedo or Kyogre on your team (ORAS's own Surf pictures).
 - Kalos: Rhyhorn, Mamoswine or Skiddo while you're on it (xy_ride_rhyhorn / _mamoswine / _skiddo, batch 15's rides).
 """
 import json
@@ -45,10 +48,40 @@ SEATS = {
     "ursaluna": ((16, 9.5, lambda x, y: True), (21, 12.5, lambda x, y: x <= 16), (16, 12, lambda x, y: False)),
     "koraidon": ((16, 14.5, lambda x, y: True), (17, 21.5, lambda x, y: x <= 11.5), (16, 21, lambda x, y: False)),
     "miraidon": ((16, 17, lambda x, y: True), (17.5, 22.5, lambda x, y: x <= 13), (16, 22.5, lambda x, y: False)),
+    # (12-12: Let's Go's partners, ORAS's Wailmer, Kyogre, Latios and Latias, and Mantine: on the sheet that walks behind you, SHEETS)
+    "aerodactyl": ((15.5, 10, lambda x, y: True), (16.5, 17, lambda x, y: x <= 13.5), (16, 19, lambda x, y: False)),
+    "arcanine": ((16, 11, lambda x, y: y >= 10), (18.5, 18.5, lambda x, y: x <= 16.5), (16, 20, lambda x, y: False)),
+    "dodrio": ((16, 6.5, lambda x, y: y >= 7), (21.5, 20.5, lambda x, y: x <= 20 and y <= 17), (16.5, 22, lambda x, y: False)),
+    "dragonite": ((16, 8.5, lambda x, y: True), (19.5, 19.5, lambda x, y: x <= 15.5), (15.5, 20, lambda x, y: False)),
+    "gyarados": ((12, 5.5, lambda x, y: y >= 6), (20.5, 16, lambda x, y: x <= 18 and y <= 16), (15.5, 18, lambda x, y: False)),
+    "haunter": ((16, 13, lambda x, y: True), (18, 14, lambda x, y: False), (15.5, 15, lambda x, y: False)),
+    "kangaskhan": ((16, 10.5, lambda x, y: True), (19.5, 20, lambda x, y: x <= 17), (16, 22, lambda x, y: False)),
+    "onix": ((13, 6.5, lambda x, y: y >= 6), (21, 11, lambda x, y: x <= 18), (17, 10.5, lambda x, y: False)),
+    "persian": ((16, 14.5, lambda x, y: y >= 13), (19.5, 19.5, lambda x, y: x <= 15.5), (16, 20, lambda x, y: False)),
+    "rapidash": ((15.5, 7.5, lambda x, y: y >= 5), (20, 20.5, lambda x, y: x <= 16.5), (15.5, 21, lambda x, y: False)),
+    "rhydon": ((16, 11, lambda x, y: True), (20, 17, lambda x, y: x <= 15), (16, 19, lambda x, y: False)),
+    "snorlax": ((16, 7.5, lambda x, y: True), (22, 12.5, lambda x, y: x <= 18.5), (16.5, 15, lambda x, y: False)),
+    "starmie": ((16, 9.5, lambda x, y: True), (18, 11, lambda x, y: x <= 16.5), (16, 19, lambda x, y: False)),
+    "mantine": ((16, 13.5, lambda x, y: y >= 12), (15.5, 15, lambda x, y: False), (15.5, 15, lambda x, y: False)),
+    "latios": ((16, 10, lambda x, y: True), (18.5, 18, lambda x, y: x <= 14.5), (15.5, 18, lambda x, y: False)),
+    "latias": ((16, 10, lambda x, y: True), (18.5, 18, lambda x, y: x <= 14.5), (15.5, 18, lambda x, y: False)),
+    "wailmer": ((16, 12, lambda x, y: True), (17.5, 12.5, lambda x, y: False), (16, 13.5, lambda x, y: False)),
+    "kyogre": ((16, 20, lambda x, y: y >= 18), (17.5, 18.5, lambda x, y: False), (15.75, 19.5, lambda x, y: False)),
 }
-FINE = {"koraidon": 4, "miraidon": 4}   # (sheets with no doubled pixels: 64 across a cell, each this many map pixels; seats still in 32nds)
+FINE = {"koraidon": 4, "miraidon": 4, "kyogre": 4}   # (sheets 64 of their own pixels across a cell, each this many map pixels; seats still in 32nds)
+# rides with no sheet of their own in rides/: the following-Pokemon sheet of that species (followers/<id>.png)
+SHEETS = {"aerodactyl": 142, "arcanine": 59, "dodrio": 85, "dragonite": 149, "gyarados": 130, "haunter": 93, "kangaskhan": 115,
+          "onix": 95, "persian": 53, "rapidash": 78, "rhydon": 112, "snorlax": 143, "starmie": 121, "mantine": 226,
+          "latios": 381, "latias": 380, "wailmer": 320, "kyogre": 382,
+          "charizard": 6, "lapras": 131, "machamp": 68, "rhyhorn": 111, "tauros": 128, "sharpedo": 319}   # (these six: for a shiny one)
 # your own lap in your riding picture: so many map pixels under your chin (facing you), or over your feet (side, behind)
 LAP = (15, 9, 12)
+# the partners you ride in Kanto, by species (Let's Go's 18, Jordan 12-12): the one walking behind you carries you while you
+# run outdoors; on the water Gyarados and Lapras, and once you are the Champion the three that fly
+PARTNERS = {SHEETS[n]: n for n in ("aerodactyl", "arcanine", "charizard", "dodrio", "dragonite", "gyarados", "haunter", "kangaskhan",
+                                   "lapras", "machamp", "onix", "persian", "rapidash", "rhydon", "rhyhorn", "snorlax", "starmie", "tauros")}
+SWIMS, FLIES = {"gyarados", "lapras"}, {"aerodactyl", "charizard", "dragonite"}
+SURFERS = {320: "wailmer", 319: "sharpedo", 382: "kyogre"}   # (Hoenn: ORAS's three with a Surf picture of their own)
 WATER = {"lapras", "sharpedo", "basculegion", "koraidon_water", "miraidon_water"}   # ("<ride>_water": the same sheet and seat, swimming; 12-12)
 ROWS = {(0, 1): 0, (-1, 0): 1, (1, 0): 2, (0, -1): 3}
 _cache = {}
@@ -58,13 +91,21 @@ def _sheet(game, name):
     key = ("sheet", name)
     if key not in _cache:
         base = getattr(getattr(game, "assets", None), "assets_dir", None) or "assets"
-        path = os.path.join(base, "graphics", "dungeon", "rides", name.replace("_water", "") + ".png")
+        kind, d = plain(name), os.path.join(base, "graphics", "dungeon")
+        path = os.path.join(d, "rides", kind + ".png")
+        if kind in SHEETS and ("_shiny" in name or not os.path.isfile(path)):
+            path = os.path.join(d, "followers", *(["shiny"] if "_shiny" in name else []), f"{SHEETS[kind]}.png")
         try:
             img = pygame.image.load(path)
             _cache[key] = img.convert_alpha() if pygame.display.get_surface() is not None else img
         except (OSError, pygame.error):
             _cache[key] = None
     return _cache[key]
+
+
+def plain(name):
+    """A ride's own name: without "_shiny" (its shiny sheet) and "_water" (swimming)."""
+    return name.replace("_water", "").replace("_shiny", "")
 
 
 def _flag(story, f):
@@ -93,6 +134,40 @@ def on_water(state):
     return bool(rows) and 0 <= y < len(rows) and 0 <= x < len(rows[y]) and rows[y][x] == "o"
 
 
+def _own(mon, table):
+    """The ride a Pokemon of yours is (table: {species: ride}), "_shiny" if it is, or None: another species, another form, fainted."""
+    try:
+        if mon is None or mon.current_hp <= 0 or str(getattr(mon, "form", "normal") or "normal").lower() != "normal":
+            return None
+        name = table.get(int(mon.id))
+    except (AttributeError, TypeError, ValueError):
+        return None
+    return name and name + ("_shiny" if getattr(mon, "is_shiny", False) else "")
+
+
+def partner(state):
+    """The ride the Pokemon behind you is (Kanto, as in Let's Go), or None."""
+    from src.pokemon import rowdy
+    story = state.game.story_manager
+    return None if rowdy.in_party(story) or not hasattr(state, "lead") else _own(state.lead(), PARTNERS)   # (a picture screen has no one walking)
+
+
+def on_partner(state):
+    """You're on the Pokemon that walks behind you: none follows."""
+    name = active(state)
+    if not name:
+        return False
+    try:
+        return str(state.game.story_manager.get_current_region()).upper() == "KANTO"
+    except Exception:
+        return False
+
+
+def swimming(name):
+    """This ride is in (or over) the water: its picture is you on it, no Surf mount under you."""
+    return bool(name) and (name in WATER or name.endswith("_water"))
+
+
 def active(state):
     """The ride you're on now (a key of SEATS), or None: on foot."""
     try:
@@ -108,7 +183,21 @@ def active(state):
             if _flag(story, f):
                 return m
         return None
+    if region == "HOENN":
+        if water:   # (the first of your team that is one of ORAS's three: you surf on it)
+            own = next((n for n in (_own(p, SURFERS) for p in story.player_team) if n), None)
+            return own and own + "_water"
+        return None
     wild = _area(state).get("area_type") in ("wild_route", "dungeon") and str(_area(state).get("battle_type") or "") not in ("cave", "indoor")
+    if region == "KANTO":
+        name = partner(state)
+        if not name:
+            return None
+        if water:
+            swims = plain(name) in SWIMS or (plain(name) in FLIES and _flag(story, "beat_champion"))
+            return name + "_water" if swims else None
+        caves = str(_area(state).get("battle_type") or "") == "mountain" and "_ROUTE_" not in str(getattr(state, "area_key", ""))
+        return name if wild and not caves and _running() else None   # (caves: Mt. Moon, Rock Tunnel and Victory Road are "mountain")
     if region == "HISUI":
         if water:
             return "basculegion" if _flag(story, "hi_ride_basculegion") else None
@@ -176,9 +265,9 @@ def compose(game, name, facing, col, rider_cell, who=None):
         return _cache[key]
     flip, way = row == 2, (0, 1, 1, 2)[row]   # (way: down, left, up)
     line = (0, 1, 1, 3)[row]
-    base = name.replace("_water", "")
+    base = plain(name)
     fine = 2 if base in FINE else 1
-    n, PX = sheet.get_width() // 8 * fine, FINE.get(base, 2 * SCALE)   # (the mount's own pixels across a cell, and one of them on the map)
+    n, PX = 32 * fine, FINE.get(base, 2 * SCALE)   # (the mount's own pixels across a cell, and one of them on the map)
     small = pygame.transform.scale(sheet, (n * 4, n * 4))
     cell = small.subsurface((col % 4 * n, line * n, n, n))
     dy = cell.get_bounding_rect().y - small.subsurface((0, line * n, n, n)).get_bounding_rect().y   # (it bobs: you with it)
@@ -211,12 +300,29 @@ def compose(game, name, facing, col, rider_cell, who=None):
     return res
 
 
+def picture(game, name, facing, col=0):
+    """You on a ride where there is no map to walk on (a minigame), as big as on the map; None without the sheets."""
+    from src.states.overworld import dungeon as dn
+    from src.core.sprite_paths import char_sheet
+    who = rider_name(game)
+    sheet = (dn.sprite_map(game).get("players") or {}).get(who)
+    try:
+        img = pygame.image.load(char_sheet(getattr(game.assets, "assets_dir", None) or "assets", sheet)).convert_alpha()
+    except (OSError, TypeError, pygame.error):
+        return None
+    w, h = img.get_width() // 4, img.get_height() // 4
+    cell = img.subsurface((0, ROWS.get(tuple(facing), 0) * h, w, h))
+    cell = cell.subsurface(cell.get_bounding_rect())
+    k = dn.person_scale(sheet, w, h) or 3.6
+    return compose(game, name, facing, col, pygame.transform.scale(cell, (round(cell.get_width() * k), round(cell.get_height() * k))), who)
+
+
 def player_img(state, walk_frame, rider_cell):
     """You drawn riding, if you're on a ride now (state: a map state; walk_frame: the step you're on), else None."""
     name = active(state)
     if not name:
         return None
-    if name in WATER:   # (on the water it paddles along whether you move or not)
+    if swimming(name):   # (on the water it paddles along whether you move or not)
         import time
         col = int(time.time() * 6) % 4
     else:
