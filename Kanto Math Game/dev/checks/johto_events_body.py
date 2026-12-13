@@ -217,4 +217,67 @@ if type(menu).__name__ == "PokemonPartyMenuState":
         box.text = "Blaze"; box.confirm()
         check(story.player_team[0].nickname == "Blaze", f"renamed: {story.player_team[0].nickname}")
 
+
+print("10) Raikou and Entei roam Johto's walked routes (HGSS, 12-13): they move as you travel, turn up on their route, run")
+print("    unless held, keep their HP, and show on the Town Map")
+from src.world import roamers as _ro
+from src.states.battle import WildBattleState as _WBS
+import random as _rnd
+johto(badges=8)
+story.story_flags.pop("roamers", None); story.story_flags.pop("johto_beasts_fled", None)
+check(_ro.loose(story) == {}, "before the Burned Tower: none out")
+story.story_flags["johto_beasts_fled"] = True
+_l = _ro.loose(story)
+check(set(_l) == {243, 244} and all(e["area"] in _ro.NEXT for e in _l.values()), f"after it: Raikou and Entei out, each on a route ({ {k: e['area'] for k, e in _l.items()} })")
+check(all(set(v) <= set(_ro.NEXT) and all(k in _ro.NEXT[n] for n in v) for k, v in _ro.NEXT.items()), "every route's neighbours are routes, both ways")
+_e = _l[243]; _e["area"] = "JOHTO_ROUTE_36"
+_ro.on_arrive(story, "VIOLET_CITY")
+check(_e["area"] in _ro.NEXT["JOHTO_ROUTE_36"], f"you arrive somewhere: Raikou moves to a route next to its own ({_e['area']})")
+_was = _e["area"]; _ro.on_arrive(story, "VIOLET_CITY")
+check(_e["area"] == _was, "...once an arrival")
+_l[243]["area"] = _l[244]["area"] = "JOHTO_ROUTE_36"
+_l[243].update(hp=None, status=None); _l[244].update(hp=None, status=None)
+story.story_flags["roamers"]["_last"] = "JOHTO_ROUTE_36"   # (already arrived: they stay put for the test)
+_chance = _ro.CHANCE; _ro.CHANCE = 0.0   # (none while the route opens: the check's walk would fight them)
+r36 = route("JOHTO_ROUTE_36", "VIOLET_CITY")
+_ro.CHANCE = 1.0
+for _e2 in _l.values():
+    _e2.pop("_seen", None); _e2.pop("caught", None); _e2["area"] = "JOHTO_ROUTE_36"
+_m1 = r36._make_wild(_rnd.Random(1)); _m2 = r36._make_wild(_rnd.Random(2)); _m3 = r36._make_wild(_rnd.Random(3))
+_ro.CHANCE = _chance
+_ids = [getattr(m, "id", None) for m in (_m1, _m2, _m3)]
+check(getattr(_m1, "roamer", None) in (243, 244) and getattr(_m2, "roamer", None) in (243, 244) and getattr(_m3, "roamer", None) is None
+      and _m1.level == 40, f"on Route 36 they turn up among the wild Pokemon, Lv 40, each once a visit ({_ids}, Lv {getattr(_m1, 'level', None)})")
+_mon = _ro.make(g, 243, _l[243])
+team(158, level=50)
+b = _WBS(g, _mon, "JOHTO_ROUTE_36"); g.change_state(b); frames(2)
+b.opponent_attack()
+check(b.dialogue_box.callback == b.on_flee_complete and any("fled" in x for x in (b.dialogue_box.text_lines or [])),
+      f"in battle it runs on its turn ({(b.dialogue_box.text_lines or [''])[:1]})")
+b2 = _WBS(g, _ro.make(g, 243, _l[243]), "JOHTO_ROUTE_36"); g.change_state(b2); frames(2)
+b2.vol(b2.opponent_pokemon)["no_escape"] = True
+check(_ro.flees(b2) is None, "...not when held (Mean Look)")
+b2.vol(b2.opponent_pokemon).pop("no_escape"); b2.opponent_pokemon.status = "sleep"
+check(_ro.flees(b2) is None, "...nor asleep")
+_mon.current_hp = 37; _mon.status = "paralysis"
+_ro.after_battle(g, _mon)
+_m4 = _ro.make(g, 243, _l[243])
+check(_m4.current_hp == 37 and _m4.status == "paralysis" and _l[243]["area"] in _ro.NEXT, f"it keeps its HP and status for next time, and runs off ({_m4.current_hp}, {_m4.status}, {_l[243]['area']})")
+_mon.current_hp = 0; _ro.after_battle(g, _mon)
+check(243 not in _ro.loose(story), "knocked out: gone...")
+story.story_flags.setdefault("hall_of_fame_records", []).append({"region": "JOHTO", "team": []})
+_m5 = _ro.make(g, 243, _l[243])
+check(243 in _ro.loose(story) and _m5.current_hp == _m5.get_max_hp(), f"...until your next Hall of Fame, back at full HP ({_l[243]}, owned {_ro._owned(story, 243)})")
+story.story_flags["hall_of_fame_records"].pop()
+from src.states.region_map import RegionMapState as _RMS
+story.current_area_key = "VIOLET_CITY"
+_mk = _ro.markers(story, "JOHTO")
+rm = _RMS(g, g.current_state); g.change_state(rm); frames(2)
+_vi = rm.views.index("JOHTO") if "JOHTO" in rm.views else -1
+if _vi >= 0:
+    rm.view_idx = _vi; rm._layout(); frames(2)
+pygame.image.save(g.screen, "dev/checks/out/johto_roamers_map.png")
+check(len(_mk) == 2 and all(isinstance(p, tuple) for _, p in _mk) and _vi >= 0, f"the Town Map marks both on their routes ({_mk}; dev/checks/out/johto_roamers_map.png)")
+story.story_flags.pop("roamers", None); story.story_flags.pop("johto_beasts_fled", None)
+
 print(f"##### {fails} failures")
