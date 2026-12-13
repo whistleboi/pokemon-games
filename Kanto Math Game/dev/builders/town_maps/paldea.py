@@ -4301,7 +4301,11 @@ CRISPIN, AMARYS = "sheet:g5_student_blueberry_m3.png", "sheet:g5_student_blueber
 _STU = {"m": ["sheet:g5_student_blueberry_m%d.png" % i for i in (1, 2, 3, 4)], "f": ["sheet:g5_student_blueberry_f%d.png" % i for i in (1, 2, 3, 4)]}
 
 
-def _trial_battle(tid, won, cls="STUDENT", sprite="exdy_schoolboy.png"):
+_BB_GIRLS = ("Julienne", "Carmela", "Felicia", "Vanessa", "Winter")   # (Blueberry's uniform, boy's or girl's: Showdown's pictures, 12-12)
+
+
+def _trial_battle(tid, won, cls="STUDENT", sprite=None):
+    sprite = sprite or ("sd_juliana-bb.png" if BBT[tid]["name"] in _BB_GIRLS else "sd_florian-bb.png")
     b = _bb_battle(tid, cls, sprite, won, boss=False, balls=3)
     return b
 
