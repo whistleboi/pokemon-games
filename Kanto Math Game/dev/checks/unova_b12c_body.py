@@ -227,6 +227,16 @@ if type(cur).__name__ in ("TrainerIntroState", "TrainerBattleState", "GymBattleS
     win(cur)
 settle(300)
 check(flags.get("past_badge_quake"), "the Quake Badge, a keepsake")
+# (12-13, the Journal's playthrough: Clerk Isaac stood on the lift's own tile, the mine's only way out)
+_mine = dr["rooms"]["mine"]
+_lift = [tuple(sc["trigger"]["zone"][:2]) for sc in _mine.get("scenes") or [] if isinstance(sc.get("trigger"), dict) and sc["trigger"].get("zone")]
+check(_lift and all(_mine["art"][y][x] != "N" for x, y in _lift), f"nobody stands on the mine's lift ({_lift})")
+flags["w1_gym_isaac"] = True
+st = town("PAST_DRIFTVEIL_CITY", (15, 22), "mine")
+st.facing = (0, 1)
+go(0, 1, 1, 120); settle(300)
+st = g.current_state
+check(getattr(st, "room", None) == "gym", f"the lift takes you back up to the Gym's hall ({getattr(st, 'room', None)}, {getattr(st, 'player', None)})")
 
 print("15) the Cold Storage and Route 6, two years ago")
 cs, r6 = tmaps["PAST_COLD_STORAGE"], tmaps["PAST_UNOVA_ROUTE_6"]
