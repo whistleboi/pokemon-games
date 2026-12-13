@@ -208,10 +208,10 @@ for frm, to, near, far in (("PALDEA_SOUTH_SIX", "PALDEA_ALFORNADA_CAVERN", (89, 
                            ("ONI_MOUNTAIN_CAVE_TOP", "ONI_MOUNTAIN_CAVE_MIDDLE", (41, 24), 3),
                            ("ONI_MOUNTAIN_CAVE_MIDDLE", "ONI_MOUNTAIN_CAVE", (39, 41), 3),
                            ("APPLE_HILLS", "KITAKAMI", (194, 128), 12),
-                           ("FELLHORN_GORGE", "KITAKAMI_HALL", (56, 197), 2),
                            # (F13 tip 2: Torchlit Labyrinth's two mouths from Coastal - tip 1 lost a third, a cliff-top one)
                            ("COASTAL_BIOME", "TORCHLIT_LABYRINTH", (114, 411), 2),
-                           ("COASTAL_BIOME", "TORCHLIT_LABYRINTH", (134, 485), 2)):
+                           ("COASTAL_BIOME", "TORCHLIT_LABYRINTH", (134, 485), 2),
+                           ("FELLHORN_GORGE", "KITAKAMI_HALL", (56, 197), 2)):   # (last: Kitakami Hall's slope is tested next)
     st, me, p = arrive(frm, way(frm, to, near), to)
     check(gap(me, p) <= far and T[to]["art"][me[1]][me[0]] not in "c/", f"{frm} to {to}: you stand at {me}, by {p}")
 walled = next((x, y) for y, r in enumerate(T["KITAKAMI_HALL"]["art"]) for x, c in enumerate(r) if c == "/")
