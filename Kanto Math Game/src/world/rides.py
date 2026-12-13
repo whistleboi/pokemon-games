@@ -13,7 +13,7 @@ Which ride, by what you're doing (active()):
   (src/world/hisui_rides.current: Wyrdeer till you pick, Ursaluna, Sneasler, or on foot); towns on foot.
 - Alola: on the water Lapras (the Lapras Paddle), or Sharpedo while you run (al_ride_sharpedo); on the routes Tauros
   while you run (al_ride_tauros); Mudsdale on Route 12's rough ground (al_ride_mudsdale, the map's "ride_ground").
-- Paldea: Koraidon / Miraidon (src/world/paldea_rides.py; its walking sheet at half size): out in the wild while you run,
+- Paldea: Koraidon / Miraidon (src/world/paldea_rides.py; DarkusShadow's riding poses, 12-12): out in the wild while you run,
   in the air, and on the water.
 - Kalos: Rhyhorn, Mamoswine or Skiddo while you're on it (xy_ride_rhyhorn / _mamoswine / _skiddo, batch 15's rides).
 """
@@ -43,10 +43,10 @@ SEATS = {
     "sneasler": ((15.5, 7, lambda x, y: True), (21, 17.5, lambda x, y: x <= 18 and y >= 15), (15.5, 18, lambda x, y: False)),
     "braviary": ((15.5, 8, lambda x, y: True), (18.5, 9, lambda x, y: x <= 15 or (x >= 17 and y >= 9)), (15.5, 15, lambda x, y: False)),
     "ursaluna": ((16, 9.5, lambda x, y: True), (21, 12.5, lambda x, y: x <= 16), (16, 12, lambda x, y: False)),
-    "koraidon": ((16, 13, lambda x, y: True), (17, 21, lambda x, y: x <= 13 and y <= 22), (16, 21, lambda x, y: False)),
-    "miraidon": ((16, 13, lambda x, y: True), (18.5, 22, lambda x, y: x <= 16), (16, 22, lambda x, y: False)),
+    "koraidon": ((16, 14.5, lambda x, y: True), (17, 21.5, lambda x, y: x <= 11.5), (16, 21, lambda x, y: False)),
+    "miraidon": ((16, 17, lambda x, y: True), (17.5, 22.5, lambda x, y: x <= 13), (16, 22.5, lambda x, y: False)),
 }
-FINE = {"koraidon", "miraidon"}   # (sheets with no doubled pixels: 64 across a cell, drawn whole at SCALE; seats still in 32nds)
+FINE = {"koraidon": 4, "miraidon": 4}   # (sheets with no doubled pixels: 64 across a cell, each this many map pixels; seats still in 32nds)
 # your own lap in your riding picture: so many map pixels under your chin (facing you), or over your feet (side, behind)
 LAP = (15, 9, 12)
 WATER = {"lapras", "sharpedo", "basculegion", "koraidon_water", "miraidon_water"}   # ("<ride>_water": the same sheet and seat, swimming; 12-12)
@@ -178,7 +178,7 @@ def compose(game, name, facing, col, rider_cell, who=None):
     line = (0, 1, 1, 3)[row]
     base = name.replace("_water", "")
     fine = 2 if base in FINE else 1
-    n, PX = sheet.get_width() // 8 * fine, 2 * SCALE // fine   # (the mount's own pixels across a cell, and one of them on the map)
+    n, PX = sheet.get_width() // 8 * fine, FINE.get(base, 2 * SCALE)   # (the mount's own pixels across a cell, and one of them on the map)
     small = pygame.transform.scale(sheet, (n * 4, n * 4))
     cell = small.subsurface((col % 4 * n, line * n, n, n))
     dy = cell.get_bounding_rect().y - small.subsurface((0, line * n, n, n)).get_bounding_rect().y   # (it bobs: you with it)
