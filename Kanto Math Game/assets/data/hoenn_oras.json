@@ -235,7 +235,7 @@
     {
      "name": "Fairy Tale Girl Nellie",
      "class": "LASS",
-     "sprite": "em_tp_77.png",
+     "sprite": "exdy_fairytalegirl.png",
      "team": [
       300,
       39
@@ -556,7 +556,7 @@
     {
      "name": "Fairy Tale Girl Momo",
      "class": "LASS",
-     "sprite": "em_tp_77.png",
+     "sprite": "exdy_fairytalegirl.png",
      "team": [
       39
      ],
@@ -1629,7 +1629,7 @@
     {
      "name": "Delinquent Destinee",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "sd_delinquent.png",
      "team": [
       302
      ],
@@ -2189,7 +2189,7 @@
     {
      "name": "Fairy Tale Girl Cece",
      "class": "LASS",
-     "sprite": "em_tp_77.png",
+     "sprite": "exdy_fairytalegirl.png",
      "team": [
       325,
       303
@@ -2662,7 +2662,7 @@
     {
      "name": "Fairy Tale Girl Franny",
      "class": "LASS",
-     "sprite": "em_tp_77.png",
+     "sprite": "exdy_fairytalegirl.png",
      "team": [
       281
      ],
@@ -3637,7 +3637,7 @@
     {
      "name": "Delinquent Miley",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "sd_delinquent.png",
      "team": [
       331,
       262
@@ -4298,7 +4298,7 @@
     {
      "name": "Delinquent Sharlene",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "sd_delinquent.png",
      "team": [
       319
      ],
@@ -4919,7 +4919,7 @@
     {
      "name": "Delinquent Kylie",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "sd_delinquent.png",
      "team": [
       262
      ],
@@ -5345,7 +5345,7 @@
     {
      "name": "Scuba Diver Dmitry",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "sd_scubadiver.png",
      "team": [
       121
      ],
@@ -5360,7 +5360,7 @@
     {
      "name": "Scuba Diver Kylan",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "sd_scubadiver.png",
      "team": [
       117
      ],
@@ -5375,7 +5375,7 @@
     {
      "name": "Free Diver Rischel",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "sd_freediver.png",
      "team": [
       119
      ],
@@ -5390,7 +5390,7 @@
     {
      "name": "Free Diver Arzu",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "sd_freediver.png",
      "team": [
       366,
       366
@@ -5662,7 +5662,7 @@
     {
      "name": "Scuba Diver Yutaka",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "sd_scubadiver.png",
      "team": [
       279,
       171
@@ -5679,7 +5679,7 @@
     {
      "name": "Scuba Diver Tristan",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "sd_scubadiver.png",
      "team": [
       321
      ],
@@ -5694,7 +5694,7 @@
     {
      "name": "Free Diver Jillian",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "sd_freediver.png",
      "team": [
       184
      ],
@@ -5868,7 +5868,7 @@
     {
      "name": "Scuba Diver Javier",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "sd_scubadiver.png",
      "team": [
       369
      ],
@@ -5883,7 +5883,7 @@
     {
      "name": "Free Diver Kailyn",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "sd_freediver.png",
      "team": [
       121
      ],
@@ -5898,7 +5898,7 @@
     {
      "name": "Free Diver Aileen",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "sd_freediver.png",
      "team": [
       364
      ],
@@ -6041,7 +6041,7 @@
     {
      "name": "Free Diver Mayu",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "sd_freediver.png",
      "team": [
       370,
       370
@@ -6136,7 +6136,7 @@
     {
      "name": "Scuba Diver Jason",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "sd_scubadiver.png",
      "team": [
       171
      ],
@@ -6151,7 +6151,7 @@
     {
      "name": "Scuba Diver Colten",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "sd_scubadiver.png",
      "team": [
       55,
       130
@@ -6168,7 +6168,7 @@
     {
      "name": "Free Diver Coral",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "sd_freediver.png",
      "team": [
       366,
       73
@@ -6250,7 +6250,7 @@
     {
      "name": "Scuba Diver Silas",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "sd_scubadiver.png",
      "team": [
       364,
       340
@@ -6267,7 +6267,7 @@
     {
      "name": "Free Diver Cordura",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "sd_freediver.png",
      "team": [
       222
      ],
@@ -7617,7 +7617,7 @@
     {
      "name": "Ace Duo Jude & Rory",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "sd_acetrainercouple.png",
      "team": [
       348,
       346

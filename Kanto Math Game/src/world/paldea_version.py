@@ -23,7 +23,9 @@ NEUTRAL = {"legend": "the legendary Pokemon", "other_legend": "the other legenda
 
 # Violet's looks (F7, 12-12): the people who dress by version, their Scarlet battle picture -> Violet's (Showdown's sprites)
 VIOLET_LOOKS = {"arven.png": "sd_arven-v.png", "nemona.png": "sd_nemona-v.png", "sd_stargrunt-s.png": "sd_stargrunt-v.png",
-                "sd_stargruntf-s.png": "sd_stargruntf-v.png"}
+                "sd_stargruntf-s.png": "sd_stargruntf-v.png",
+                # (the Academy's students: only Naranja's orange uniform is drawn, and its artist asks for no recolours, 12-12)
+                "sd_florian-s.png": "exdy_schoolboy.png", "sd_juliana-s.png": "exdy_schoolgirl.png"}
 
 
 def portrait(story, name):
