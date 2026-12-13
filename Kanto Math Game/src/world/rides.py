@@ -4,49 +4,51 @@ visible from those POVs" - shown by what you're doing).
 
 A ride is the Pokemon's own walking sheet (assets/graphics/dungeon/rides/<name>.png, 4 x 4: rows down, left, right, up; columns
 its steps - dev/builders/import_ride_sheets.py: Everlasting X / Devastating Y's Ride Pager sheets and the Legends
-Apotheosis pack's followers) drawn SCALE times its pixels (whole pixels, no stretching), with you on its back: your own
-character's walking frame for that way, cut at the hips, so your side and back show from the side and from behind; facing
-you, you sit behind its head, which covers your lap. Where the seat is: SEATS, per ride and per way.
+Apotheosis pack's followers) drawn SCALE times its pixels (whole pixels, no stretching), in two layers with you between them:
+your own character in a riding pose (dev/builders/draw_riders.py, 12-12: every character you can be), its neck or head over
+your hands and lap. Where you sit and what is over you: SEATS, per ride and per way.
 
 Which ride, by what you're doing (active()):
 - Hisui: on the water Basculegion (hi_ride_basculegion); in the wild areas the land ride the Celestica Flute picked
   (src/world/hisui_rides.current: Wyrdeer till you pick, Ursaluna, Sneasler, or on foot); towns on foot.
 - Alola: on the water Lapras (the Lapras Paddle), or Sharpedo while you run (al_ride_sharpedo); on the routes Tauros
   while you run (al_ride_tauros); Mudsdale on Route 12's rough ground (al_ride_mudsdale, the map's "ride_ground").
-- Paldea: Koraidon / Miraidon (src/world/paldea_rides.py; its walking sheet at half size): out in the wild while you run,
+- Paldea: Koraidon / Miraidon (src/world/paldea_rides.py; DarkusShadow's riding poses, 12-12): out in the wild while you run,
   in the air, and on the water.
 - Kalos: Rhyhorn, Mamoswine or Skiddo while you're on it (xy_ride_rhyhorn / _mamoswine / _skiddo, batch 15's rides).
 """
+import json
 import os
 
 import pygame
 
 SCALE = 3   # (the ride sheets' pixels, x3: a mount about two of you tall - Jordan's pick, 12-02)
-CUT = 0.74   # (how much of you shows: head to hips)
-FRONT_SHOW = 0.5   # (facing you: this much of you, head and shoulders, over the top of its head)
-FRONT_OWN = {"wyrdeer": 0.8, "sharpedo": 0.65}   # (where its head, antlers or fin stand taller than the rest)
-# (seat: fraction of the mount's outline across (fx) and down (fy) where your hips sit, per way: down, left, right, up)
-SEATS = {   # (fx across its outline where you sit; sink: how far into its back you sit, as a share of its height. Down:
-    #  facing you, your head and shoulders over its head - FRONT_SHOW of you)
-    "tauros": ((0.5, 0), (0.62, 0.06), (0.38, 0.06), (0.5, 0.08)),
-    "lapras": ((0.5, 0), (0.66, 0.06), (0.34, 0.06), (0.5, 0.10)),
-    "sharpedo": ((0.5, 0), (0.55, 0.06), (0.45, 0.06), (0.5, 0.08)),
-    "machamp": ((0.5, 0), (0.5, 0.04), (0.5, 0.04), (0.5, 0.06)),
-    "mudsdale": ((0.5, 0), (0.62, 0.06), (0.38, 0.06), (0.5, 0.08)),
-    "stoutland": ((0.5, 0), (0.62, 0.06), (0.38, 0.06), (0.5, 0.08)),
-    "charizard": ((0.5, 0), (0.56, 0.06), (0.44, 0.06), (0.5, 0.08)),
-    "rhyhorn": ((0.5, 0), (0.60, 0.06), (0.40, 0.06), (0.5, 0.08)),
-    "mamoswine": ((0.5, 0), (0.60, 0.06), (0.40, 0.06), (0.5, 0.08)),
-    "gogoat": ((0.5, 0), (0.60, 0.06), (0.40, 0.06), (0.5, 0.08)),
-    "skiddo": ((0.5, 0), (0.60, 0.06), (0.40, 0.06), (0.5, 0.08)),
-    "wyrdeer": ((0.5, 0), (0.76, 0.06), (0.24, 0.06), (0.5, 0.08)),
-    "basculegion": ((0.5, 0), (0.56, 0.06), (0.44, 0.06), (0.5, 0.08)),
-    "sneasler": ((0.5, 0), (0.55, 0.06), (0.45, 0.06), (0.5, 0.08)),
-    "braviary": ((0.5, 0), (0.56, 0.06), (0.44, 0.06), (0.5, 0.08)),
-    "ursaluna": ((0.5, 0), (0.60, 0.06), (0.40, 0.06), (0.5, 0.08)),
-    "koraidon": ((0.5, 0), (0.56, 0.06), (0.44, 0.06), (0.5, 0.08)),
-    "miraidon": ((0.5, 0), (0.56, 0.06), (0.44, 0.06), (0.5, 0.08)),
+PX = 2 * SCALE   # (the sheets hold each drawn pixel twice: a mount pixel on the map)
+# Where you sit, in the mount's own 32 x 32 pixels, per way (down, left, up; right is left mirrored): (x, y, what of the mount
+# is drawn over you). Facing you: x its middle, y where your lap is behind its head. Each ride looked at on its own (12-12).
+SEATS = {
+    "tauros": ((15.5, 13, lambda x, y: y >= 12), (18.5, 18, lambda x, y: x <= 14 and y >= 14), (15.5, 17.5, lambda x, y: y >= 18 and 13 <= x <= 17)),
+    "lapras": ((16.5, 10.5, lambda x, y: True), (23.5, 19, lambda x, y: x <= 19), (16.5, 19, lambda x, y: False)),
+    "sharpedo": ((16.5, 7.5, lambda x, y: True), (21.5, 13, lambda x, y: x <= 18), (16.5, 18, lambda x, y: False)),
+    "machamp": ((16.5, 8.5, lambda x, y: True), (19, 16, lambda x, y: x <= 16 and y >= 15), (16.5, 17, lambda x, y: False)),
+    "mudsdale": ((15.5, 7.5, lambda x, y: True), (18.5, 17.5, lambda x, y: x <= 15), (15.5, 18, lambda x, y: False)),
+    "stoutland": ((16, 13, lambda x, y: y >= 12), (19.5, 18, lambda x, y: x <= 16), (16, 19, lambda x, y: False)),
+    "charizard": ((16, 10, lambda x, y: True), (19.5, 14, lambda x, y: x <= 15 or y >= 14), (16, 16, lambda x, y: 13 <= x <= 17 and 14 <= y <= 20)),
+    "rhyhorn": ((15.5, 12.5, lambda x, y: y >= 12), (21, 16.5, lambda x, y: x <= 17), (15.5, 16, lambda x, y: False)),
+    "mamoswine": ((15.5, 7.5, lambda x, y: True), (16.5, 8, lambda x, y: x <= 11), (15.5, 9, lambda x, y: False)),
+    "gogoat": ((16, 8.5, lambda x, y: True), (19, 18, lambda x, y: x <= 16), (16, 18.5, lambda x, y: False)),
+    "skiddo": ((16, 13, lambda x, y: y >= 12), (17.5, 21.5, lambda x, y: x <= 13), (16, 19, lambda x, y: False)),
+    "wyrdeer": ((16, 12, lambda x, y: y >= 10), (18.5, 21, lambda x, y: x <= 14), (15, 20.5, lambda x, y: False)),
+    "basculegion": ((15.5, 14.5, lambda x, y: y >= 14), (21, 13, lambda x, y: x <= 19), (15.5, 14, lambda x, y: False)),
+    "sneasler": ((15.5, 7, lambda x, y: True), (21, 17.5, lambda x, y: x <= 18 and y >= 15), (15.5, 18, lambda x, y: False)),
+    "braviary": ((15.5, 8, lambda x, y: True), (18.5, 9, lambda x, y: x <= 15 or (x >= 17 and y >= 9)), (15.5, 15, lambda x, y: False)),
+    "ursaluna": ((16, 9.5, lambda x, y: True), (21, 12.5, lambda x, y: x <= 16), (16, 12, lambda x, y: False)),
+    "koraidon": ((16, 14.5, lambda x, y: True), (17, 21.5, lambda x, y: x <= 11.5), (16, 21, lambda x, y: False)),
+    "miraidon": ((16, 17, lambda x, y: True), (17.5, 22.5, lambda x, y: x <= 13), (16, 22.5, lambda x, y: False)),
 }
+FINE = {"koraidon": 4, "miraidon": 4}   # (sheets with no doubled pixels: 64 across a cell, each this many map pixels; seats still in 32nds)
+# your own lap in your riding picture: so many map pixels under your chin (facing you), or over your feet (side, behind)
+LAP = (15, 9, 12)
 WATER = {"lapras", "sharpedo", "basculegion", "koraidon_water", "miraidon_water"}   # ("<ride>_water": the same sheet and seat, swimming; 12-12)
 ROWS = {(0, 1): 0, (-1, 0): 1, (1, 0): 2, (0, -1): 3}
 _cache = {}
@@ -137,59 +139,75 @@ def active(state):
     return None
 
 
-def _back(img, sx, mb):
-    """The top edge of img's outline around column sx: across a span of columns, the lower part of their tops, so a thin
-    tail, horn or antler standing up there doesn't lift the seat."""
-    span = max(3, mb.w // 8)
-    tops = []
-    for x in range(max(mb.x, sx - span), min(mb.right, sx + span + 1), max(1, SCALE)):
-        for y in range(mb.y, mb.bottom):
-            if img.get_at((x, y)).a > 0:
-                tops.append(y)
-                break
-    if not tops:
-        return mb.y
-    tops.sort()
-    return tops[int(len(tops) * 0.7)]
+def riders(game):
+    """Who has riding pictures: {character: {tall: your walking picture's height per way, chin, mid}} (draw_riders.py)."""
+    if "riders" not in _cache:
+        base = getattr(getattr(game, "assets", None), "assets_dir", None) or "assets"
+        try:
+            with open(os.path.join(base, "graphics", "dungeon", "rides", "riders", "riders.json"), encoding="utf-8") as f:
+                _cache["riders"] = json.load(f)
+        except (OSError, ValueError):
+            _cache["riders"] = {}
+    return _cache["riders"]
 
 
-def compose(game, name, facing, col, rider_cell):
-    """You (rider_cell: your walking frame that way, as drawn on the map) on ride name, its step col: a Surface whose
-    bottom middle is where the ride stands, or None (no sheet)."""
+def rider_name(game):
+    """Your character, if you have riding pictures; else Red or Leaf, as your walking picture falls back."""
+    who = str(getattr(game, "player_character", "") or "red").lower()
+    if who in riders(game):
+        return who
+    from src.states.overworld import dungeon as dn
+    girls = (dn.sprite_map(game).get("players") or {}).get("girls") or []
+    return "leaf" if who in girls or who == "female" else "red"
+
+
+def compose(game, name, facing, col, rider_cell, who=None):
+    """You (who, riding: assets/graphics/dungeon/rides/riders) on ride name, its step col: a Surface whose bottom middle is
+    where the ride stands, or None (no sheet). rider_cell: your walking picture that way, as drawn on the map - you ride at
+    the same size. The mount goes on in two layers with you between them: SEATS says which of its pixels are over you."""
     sheet = _sheet(game, name)
-    if sheet is None or rider_cell is None:
+    who = who or rider_name(game)
+    you = _sheet(game, "riders/" + who)
+    if sheet is None or rider_cell is None or you is None:
         return None
     row = ROWS.get(tuple(facing), 0)
-    key = ("ride", name, row, col, id(rider_cell))
-    got = _cache.get(key)
-    if got is not None and got[0] is rider_cell:
-        return got[1]
-    cw, ch = sheet.get_width() // 4, sheet.get_height() // 4
-    cell = sheet.subsurface((col % 4 * cw, row * ch, cw, ch))
-    mount = pygame.transform.scale(cell, (cw * SCALE, ch * SCALE))
-    mb = mount.get_bounding_rect()
-    rb = rider_cell.get_bounding_rect()
-    me = rider_cell.subsurface((rb.x, rb.y, rb.w, max(1, int(rb.h * CUT))))
-    fx, fy = SEATS.get(name.replace("_water", ""), SEATS["tauros"])[row]
-    sx = mb.x + int(mb.w * fx)
-    top = _back(mount, sx, mb)   # (the top of its back there - a tail or a horn standing up doesn't count)
-    if row == 0:   # (facing you, behind its head: your head and shoulders over it)
-        sy = top + int(me.get_height() * (1 - FRONT_OWN.get(name, FRONT_SHOW)))
-    else:          # (your hips a little into its back)
-        sy = top + int(mb.h * fy)
-    rx, ry = sx - me.get_width() // 2, sy - me.get_height()
-    left, top = min(0, rx), min(0, ry)
-    out = pygame.Surface((max(mount.get_width(), rx + me.get_width()) - left, max(mount.get_height(), ry + me.get_height()) - top), pygame.SRCALPHA)
-    if row == 0:   # (facing you: you behind its head)
-        out.blit(me, (rx - left, ry - top))
-        out.blit(mount, (-left, -top))
-    else:          # (from the side and from behind: you on its back, in full view)
-        out.blit(mount, (-left, -top))
-        out.blit(me, (rx - left, ry - top))
-    # (its feet at the bottom of the picture: trim the empty rows under them)
-    trim = out.subsurface((0, 0, out.get_width(), (mb.bottom - top)))
-    res = trim.copy()
-    _cache[key] = (rider_cell, res)
+    key = ("ride", name, row, col % 4, who, rider_cell.get_height())
+    if key in _cache:
+        return _cache[key]
+    flip, way = row == 2, (0, 1, 1, 2)[row]   # (way: down, left, up)
+    line = (0, 1, 1, 3)[row]
+    base = name.replace("_water", "")
+    fine = 2 if base in FINE else 1
+    n, PX = sheet.get_width() // 8 * fine, FINE.get(base, 2 * SCALE)   # (the mount's own pixels across a cell, and one of them on the map)
+    small = pygame.transform.scale(sheet, (n * 4, n * 4))
+    cell = small.subsurface((col % 4 * n, line * n, n, n))
+    dy = cell.get_bounding_rect().y - small.subsurface((0, line * n, n, n)).get_bounding_rect().y   # (it bobs: you with it)
+    sx, sy, over = SEATS.get(base, SEATS["tauros"])[way]
+    sx, sy = sx * fine, sy * fine
+    front = pygame.Surface((n, n), pygame.SRCALPHA)
+    for y in range(n):
+        for x in range(n):
+            if over(x / fine, (y - dy) / fine) and cell.get_at((x, y)).a:
+                front.set_at((x, y), cell.get_at((x, y)))
+    info = riders(game)[who]
+    pw, ph = you.get_width() // 3, you.get_height()
+    k = rider_cell.get_bounding_rect().h / max(1, info["tall"][way])
+    me = pygame.transform.scale(you.subsurface((way * pw, 0, pw, ph)), (round(pw * k), round(ph * k)))
+    lap = (ph - info["chin"]) * k + LAP[0] if way == 0 else ph * k - LAP[way]
+    side = round(12 * fine * PX)   # (room around it: the same both sides, so its middle stays its middle)
+    head = round(24 * fine * PX)
+    out = pygame.Surface((n * PX + 2 * side, n * PX + head), pygame.SRCALPHA)
+    big = (n * PX, n * PX)
+    out.blit(pygame.transform.scale(cell, big), (side, head))
+    out.blit(me, (side + round(sx * PX - info["mid"][way] * k), head + round((sy + dy) * PX - lap)))
+    out.blit(pygame.transform.scale(front, big), (side, head))
+    if flip:
+        out = pygame.transform.flip(out, True, False)
+    box = out.get_bounding_rect()
+    half = max(out.get_width() // 2 - box.x, box.right - out.get_width() // 2)
+    feet = head + cell.get_bounding_rect().bottom * PX
+    res = out.subsurface((out.get_width() // 2 - half, box.y, 2 * half, feet - box.y)).copy()
+    _cache[key] = res
     return res
 
 
