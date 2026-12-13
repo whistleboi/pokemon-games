@@ -50,8 +50,8 @@ LEAD = ("GYM_LEADER", "ELITE_FOUR", "CHAMPION")
 WATER = "o"
 SAME = {"DREADED_DEN": "ONIS_MAW"}   # (a nook of a few tiles: the cave next door's picture)
 CAVES = ("DREADED_DEN", "ONIS_MAW")
-VIEWS = {"CHILLING_WATERHEAD": (10, 59, 90), "PALDEA_ALFORNADA_CAVERN": (107, 164, 0),   # (picked by eye from the best
-         "CHARGESTONE_CAVERN": (174, 202, 225)}   #  dozen, 12-12: x, y, yaw - few gaps in the walls)
+VIEWS = {"CHILLING_WATERHEAD": (50, 67, 135), "TORCHLIT_LABYRINTH": (68, 111, 0), "ONIS_MAW": (52, 93, 135), "PALDEA_ALFORNADA_CAVERN": (107, 164, 0),   # (picked by eye from the best
+         "CHARGESTONE_CAVERN": (159, 261, 270)}   #  dozen, 12-12, again after F13 rebuilt the caves: x, y, yaw - few gaps)
 OUTSIDE = ("schoolyard",)   # (rooms under the sky)
 
 
@@ -90,9 +90,60 @@ def _gap(surf):
     return (arr[:, :, 0] == g[0]) & (arr[:, :, 1] == g[1]) & (arr[:, :, 2] == g[2])
 
 
-def _sky(surf, cave=False):
-    """The gap painted as a day sky (a soft gradient), or dark in a cave."""
+def _fill(surf, m):
+    """F13 12-12 (12. Paldea: the caves' pictures showed black holes in their walls): a cave's gaps - where the scene has
+    nothing, past a wall's outer side or a ceiling left out - filled with the rock round them, as if the wall went on.
+    Each gap pixel takes the nearby rock's colour (an average spread in from the edges, coarse to fine), with the
+    rock's own grain laid back over it from a nearby patch of wall, darkened a little like a wall in shadow."""
+    import numpy as np
+    arr = pygame.surfarray.array3d(surf).astype(np.float32)
+    ok = (~m).astype(np.float32)
+    if ok.sum() < 100:
+        return surf
+    # (push-pull: average the rock down a pyramid, then fill each level's gaps from the coarser one)
+    levels = [(arr * ok[:, :, None], ok)]
+    while min(levels[-1][1].shape) > 4:
+        c, w = levels[-1]
+        W, H = (c.shape[0] // 2) * 2, (c.shape[1] // 2) * 2
+        c2 = c[:W:2, :H:2] + c[1:W:2, :H:2] + c[:W:2, 1:H:2] + c[1:W:2, 1:H:2]
+        w2 = w[:W:2, :H:2] + w[1:W:2, :H:2] + w[:W:2, 1:H:2] + w[1:W:2, 1:H:2]
+        levels.append((c2, w2))
+    col = levels[-1][0] / np.maximum(levels[-1][1], 1e-6)[:, :, None]
+    for c, w in reversed(levels[:-1]):
+        up = np.repeat(np.repeat(col, 2, 0), 2, 1)
+        up = np.pad(up, ((0, c.shape[0] - up.shape[0]), (0, c.shape[1] - up.shape[1]), (0, 0)), mode="edge")
+        here = c / np.maximum(w, 1e-6)[:, :, None]
+        a = np.clip(w, 0, 1)[:, :, None]
+        col = here * a + up * (1 - a)
+    # (the grain: the rock's own detail from the nearest wall above or below, kept to its swing round its local average)
+    blur = col
+    for _ in range(3):
+        blur = (np.roll(blur, 3, 0) + np.roll(blur, -3, 0) + np.roll(blur, 3, 1) + np.roll(blur, -3, 1) + blur) / 5
+    detail = np.where(m[:, :, None], 0.0, arr - blur)
+    grain = np.zeros_like(arr)
+    have = np.zeros(m.shape, bool)
+    for dy in (24, -24, 48, -48, 96, -96, 192, -192):
+        for dx in (0, 37):
+            src = np.roll(np.roll(detail, dy, 1), dx, 0)
+            sm = ~np.roll(np.roll(m, dy, 1), dx, 0)
+            take = m & ~have & sm
+            grain[take] = src[take]
+            have |= take
+    out = np.where(m[:, :, None], np.clip(col * 0.85 + grain, 0, 255), arr)
+    pygame.surfarray.blit_array(surf, out.astype(np.uint8))
+    return surf
+
+
+def _sky(surf, cave=False, fog=None):
+    """The gap painted as a day sky (a soft gradient), or in a cave filled with the rock round it."""
     m = _gap(surf)
+    if cave:   # (and the rock's black back: a wall seen from outside)
+        import numpy as np
+        arr = pygame.surfarray.array3d(surf).astype(np.int16)
+        m = m | (arr.max(axis=2) < 4)
+        if fog:   # (and the cave's own dark seen through a hole, far off)
+            m = m | (np.abs(arr - np.array(fog[0], np.int16)[None, None]).max(axis=2) < 8)
+        return _fill(surf, m)
     arr = pygame.surfarray.pixels3d(surf)
     h = arr.shape[1]
     for y in range(h):
@@ -191,7 +242,7 @@ def shot(sc, m, name, spot=None, chars=OPEN, cave=False, fog=None):
     if best is None:
         print("no view", name)
         return None
-    surf = _sky(sc.render(BIG, best[1], sky=(0, 0, 0) if cave else SKY), cave=cave)
+    surf = _sky(sc.render(BIG, best[1], sky=(0, 0, 0) if cave else SKY), cave=cave, fog=fog)
     os.makedirs(OUT, exist_ok=True)
     _save(surf, os.path.join(OUT, name + EXT))
     print("  %-40s %.2f" % (name, best[0]), flush=True)

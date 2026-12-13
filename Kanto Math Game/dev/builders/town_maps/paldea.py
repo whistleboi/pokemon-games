@@ -675,7 +675,7 @@ def _shut_holes(key, m, water=False):
     from src.dungeon import live3d as _l3
     sc = _l3.Scene(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "3d", "paldea",
                                 GEO[key]["scene"] + ".npz"), (0, 0))
-    at = {(x, int(round(sc.wz(x, y)))): (x, y) for y, r in enumerate(m["art"]) for x, c in enumerate(r) if c in OPEN or water and c == "o"}   # (water: Surf's tiles count as walked too, G6 12-11)
+    at = {(x, int(round(sc.wz(x, y)))): (x, y) for y, r in enumerate(m["art"]) for x, c in enumerate(r) if c in OPEN or water and c in "o/"}   # (water: Surf's tiles count as walked too, G6 12-11)
     for _s in (m.get("edge_to") or {}) if water else ():   # (an edge crossing is walked too - the game counts it: G6 12-11, South Sea 1's 109)
         x, y = (int(v) for v in _s.split(","))
         at.setdefault((x, int(round(sc.wz(x, y)))), (x, y))
@@ -693,6 +693,34 @@ _shut_holes("ALFORNADA_CAVERN", AV, water=True)   # (G6 12-11: water and edge cr
 #  is a pair of walk_town "links" (a step onto one end and you come out at the other); it used to join only across the
 #  Terarium's sea planes, now left out.)
 AV.setdefault("links", {}).update({"38,160": [0, 104, 162], "104,162": [0, 38, 160]})   # (floor 0: a pad on this map, not a room link)
+def _shut_lone_climbs(m):
+    """F13 12-12: a patch of climb faces touching no floor or water (a stray "/" sealed in a cave's rock: Torchlit's 57,82)
+    is shut - no one reaches it, and its view looked into the rock."""
+    art = m["art"]
+    H, W = len(art), len(art[0])
+    seen = set()
+    for y0 in range(H):
+        for x0 in range(W):
+            if art[y0][x0] != "/" or (x0, y0) in seen:
+                continue
+            part, todo, ground = [], [(x0, y0)], False
+            seen.add((x0, y0))
+            while todo:
+                x, y = todo.pop()
+                part.append((x, y))
+                for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                    if 0 <= nx < W and 0 <= ny < H and (nx, ny) not in seen:
+                        c = art[ny][nx]
+                        if c == "/":
+                            seen.add((nx, ny))
+                            todo.append((nx, ny))
+                        elif c in OPEN or c == "o" or "%d,%d" % (nx, ny) in (m.get("exits") or {}):
+                            ground = True
+            if not ground:
+                for x, y in part:
+                    art[y][x] = "c"
+
+
 _shut_holes("NORTH_ONE", N1)   # (Batch 8: one water tile at a lake edge with no floor in the scene - drew it flat)
 for _k, _m in B11.items():   # (G6 fixes 12-11: land tiles with no floor in the sea's scene shut, as Scarlet has land or cliff there - the
     _shut_holes(_k, _m, water=True)   #  sea sheet's own gaps are patched in the scene: paldea_rom_tools/sea_patch.py; any hole drew the map flat)
@@ -1643,7 +1671,7 @@ _add(WN, *ARVEN_SKY, [
 _B4 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "paldea_batch4_spots.json"), encoding="utf-8"))
 _IO = _B4["LEVINCIA"]
 IONO_COURT = tuple(_IO["iono"]["stand"])
-WALKSABOUT = "sheet:kx_gentleman.png"
+WALKSABOUT = [("sheet:" + sh, [c]) for sh, c in CLAVELL]   # (Clavell in disguise: their own sheet, by version - Jordan 12-09)
 WALKSABOUT_FLAGS = ["pd_walksabout_1", "pd_walksabout_2", "pd_walksabout_3"]
 _CROWD = {"childf": "kx_lass", "infantf": "kx_lass", "youthm": "kx_teenager", "youthf": "kx_beauty", "adultm": "kx_man_1",
           "adultf": "kx_woman", "middlem": "kx_man_2", "middlef": "kx_woman_1", "ol": "kx_lady", "backpacker": "pd_backpacker",
@@ -1665,14 +1693,14 @@ for _r, _on in enumerate(_ROUND_ON):
                                       _look="mon:%d" % _sp, no_tag=True, condition=list(_on))])
     _wk = _rd["walksabout"]["stand"]
     if _r < 2:
-        _add(LV, *_wk, [_ev("Passerby", WALKSABOUT, "paldea_iono_fan_%d" % (_r + 1), _on, no_tag=True)])
+        _add(LV, *_wk, [_ev("Passerby", _lk, "paldea_iono_fan_%d" % (_r + 1), _on + _lc, no_tag=True) for _lk, _lc in WALKSABOUT])
     else:
-        _add(LV, *_wk, [{"text": "Passerby", "action": "EVENT", "_look": WALKSABOUT, "no_tag": True, "condition": list(_on),
+        _add(LV, *_wk, [{"text": "Passerby", "action": "EVENT", "_look": _lk, "no_tag": True, "condition": _on + _lc,
                          "event": {"lines": ["Mr. Walksabout: Well spotted! Down here by the water, too.",
                                              "Mr. Walksabout: Good luck finding your treasure!",
                                              "Iono: That's all three! My subscriber count's soaring!",
                                              "Iono: Head back to the Gym lobby, and then it's you and me on the court!"],
-                                   "flag": "pd_walksabout_3"}}])
+                                   "flag": "pd_walksabout_3"}} for _lk, _lc in WALKSABOUT])
 _add(LV["rooms"]["gym"], *LOBBY_GUEST, [   # (Nemona's battle at the third Gym: she comes to the lobby before Iono's test, 12-08)
     _ev("Nemona", NEMONA, "paldea_nemona_3", NEMONA_3 + ["not:pd_iono"]),
     _say("Nemona", "Nemona: Go get that Electric Badge! I'll be cheering on the stream!", _look=NEMONA,
@@ -2773,6 +2801,7 @@ for _n, _key, _m in ((1, "ZERO_STATION_1", ZU), (2, "ZERO_STATION_2", ZL), (3, "
     _door(_m, *_d, "station", "station%d" % _n, _ZLET[id(_m)])
     _m.setdefault("labels", {})["station"] = "RESEARCH STATION"
     _r = _room(_key)
+    _shut_holes(_key, _r)   # (F13 12-12: a few tiles past the station's walls - 47 down Stations 2 and 3's west edge - had no floor, so they drew flat)
     _m.setdefault("rooms", {})["station%d" % _n] = _r
     ZS[_n] = (_m, _d, _r)
     _need = {1: "pd_zero_st1_mon", 2: "pd_zero_st2_mon", 3: "pd_zero_st3_mon", 4: "pd_zero_lock3"}[_n]
@@ -3436,6 +3465,7 @@ for _k in K_CAVES:   # (a cave's floor no mouth reaches - Oni's Maw's pockets cu
                 for _x, _y in _got:
                     _art[_y][_x] = "c"
                     _m["edge_to"].pop("%d,%d" % (_x, _y), None)
+    _shut_lone_climbs(_m)   # (after the pockets: a climb they leave sealed in the rock)
     _left = {c for r in _art for c in r}
     for _ch in [c for c in _m["exits"] if c not in _left]:
         del _m["exits"][_ch]
@@ -3978,6 +4008,8 @@ def _cave_close(caves, maps, mouths):
 
 
 _cave_close(T_CAVES, T3, T_MOUTHS)
+for _k in T_CAVES:
+    _shut_lone_climbs(T3[_k])   # (after the pockets: a climb they leave sealed in the rock - Torchlit's 57,82)
 T3["CANYON_BIOME"]["art"][120][394] = "."   # (12-12: Chargestone's mouth onto the Canyon Biome stood on a 3-tile scrap
 _mouth("CANYON_BIOME", T3["CANYON_BIOME"], (394, 120), "CHARGESTONE_CAVERN", T3["CHARGESTONE_CAVERN"], (184, 276))
 #  _cave_close shut, so you could go in there and not back out: now two tiles on, over the 2 m lip it was cut off by)
@@ -4053,9 +4085,17 @@ BB_HALL = TP["rooms"]["entrance"]
 # The League Club Room's computer (the play-changing upgrades for BP: src/world/blueberry_club.py) on the desk by the
 # north wall; the School Store's clerk (Blueberry's BP counter, battle_points.SHOPS "sv_blueberry") before her counter
 BB_CLUB, BB_STORE, BB_CAFE = TP["rooms"]["club"], TP["rooms"]["shop"], TP["rooms"]["cafe"]
-BB_CLUB["art"][1][5] = "!"
+# (F13 12-12: the room's grid is a ring of corridor round its model (x 15-32, y 3-21: the carpeted room and the landing's hall
+#  south of it), drawn as black - the coaches, the computer, the quest board and the TM seller stood out there. The ring is
+#  shut, the landing's step opens into the room, the computer on the desk by the west wall, the board on that wall)
+for _y, _r in enumerate(BB_CLUB["art"]):
+    for _x, _c in enumerate(_r):
+        if _c == "." and not (15 <= _x <= 32 and 3 <= _y <= 21):
+            _r[_x] = "c"
+BB_CLUB["art"][16][18] = "."
+BB_CLUB["art"][8][15] = "!"
 BB_CLUB["signs"].append(["LEAGUE CLUB COMPUTER", "Send BP to other clubs."])
-BB_CLUB["sign_events"]["5,1"] = {"text": "Club computer", "action": "EVENT", "event": {"world": "blueberry_club", "club_pc": True}}
+BB_CLUB["sign_events"]["15,8"] = {"text": "Club computer", "action": "EVENT", "event": {"world": "blueberry_club", "club_pc": True}}
 _add(BB_STORE, 5, 3, {"text": "School Store", "action": "EVENT", "_look": CLERK,
                       "event": {"world": "blueberry_club", "bp_shop": "sv_blueberry"}})
 _add(BB_CAFE, 14, 4, _say("Cafeteria Cook", "Cook: Hungry? Eat up - there's always seconds at Blueberry!", _look="sheet:b2_c66.png"))
@@ -4265,13 +4305,14 @@ def _walker(name):
 _BBQ_EV = {"world": "blueberry_club", "bbq": True}
 _add(BB_HALL, *_spot(BB_HALL, BB_HALL_LOBBY[0] - 4, BB_HALL_LOBBY[1] + 1), {"text": "Quest Desk", "action": "EVENT", "_look": CLERK,
      "condition": ["pd_bb_class1"], "event": dict(_BBQ_EV, lines=["Clerk: Blueberry Quests! Finish one and come back for your BP."])})
-BB_CLUB["art"][1][9] = "!"
+BB_CLUB["art"][14][15] = "!"
 BB_CLUB["signs"].append(["BLUEBERRY QUESTS", "The quest board: three quests at a time."])
-BB_CLUB["sign_events"]["9,1"] = {"text": "Quest board", "action": "EVENT", "event": dict(_BBQ_EV)}
-_add(BB_CLUB, 33, 6, {"text": "TM Seller", "action": "EVENT", "_look": CLERK, "condition": ["pd_bb_club"],
+BB_CLUB["sign_events"]["15,14"] = {"text": "Quest board", "action": "EVENT", "event": dict(_BBQ_EV)}
+_add(BB_CLUB, 30, 10, {"text": "TM Seller", "action": "EVENT", "_look": CLERK, "condition": ["pd_bb_club"],
                       "event": {"world": "blueberry_club", "bp_shop": "sv_blueberry_tms",
                                 "lines": ["Club member: The League Club's TMs - Draco Meteor, Steel Beam and the rest. BP only!"]}})
-_COACH_AT = [(x, y) for y in (5, 8, 11, 14) for x in (2, 4, 6, 8, 10, 12, 14)]
+# (F13: round the carpet, clear of the desks, the sofa, Cyrano's desk and the shelves - the room's own floor)
+_COACH_AT = ([(x, y) for y in (6, 8, 14) for x in range(18, 31, 2)] + [(18, 11), (20, 11), (22, 12), (29, 11)])
 
 
 def _coach_battle(key, name, tid, sprite):
@@ -4283,10 +4324,12 @@ def _coach_battle(key, name, tid, sprite):
     return b
 
 
+# (those who stand nowhere else in Paldea by this name; the school nurse is Miriam's own look)
+_COACH_OWN = {"jacq": "sheet:g5_jacq.png", "miriam": NURSE, **{_c: "sheet:pd_%s.png" % _c for _c in ("raifort", "saguaro", "salvatore", "tyme")}}
 for (_ck, _cn, _ct, _cs), _at in zip(_bbc.COACHES, _COACH_AT):
     _cx, _cy = _spot(BB_CLUB, *_at)
     _looks = ([("sheet:" + sh, [c]) for sh, c in CLAVELL] if _ck == "clavell"
-              else [(_walker(_cn) or ("sheet:g5_jacq.png" if _ck == "jacq" else NURSE), [])])
+              else [(_walker(_cn) or _COACH_OWN[_ck], [])])
     _add(BB_CLUB, _cx, _cy, [
         {"text": _cn, "action": "EVENT", "_look": _lk, "condition": [_bbc.coach_flag(_ck), "not:pd_bb_cbeat_" + _ck] + _lc,
          "event": {"lines": ["%s: Thanks for the invite! I'm one of the club's special coaches now. Let's battle - doubles, Blueberry style!" % _cn],
@@ -4521,7 +4564,7 @@ def _b2_sheet(val, who, student=False):
     if _ACADEMY_ON[0] and (stem in _SCHOOL_STEMS or student):   # (a Student trainer on any sheet: a boy's or a girl's)
         girl = any(t in stem for t in ("girl", "lass", "_f", "woman", "lady", "beauty", "b2_c15"))
         return pre + _student_look(who, _SCHOOL_STEMS.get(stem) or ("f" if girl else "m"))
-    if who in _B2_KEEP or who.startswith("Mr. Jacq") or (who == "Passerby" and val == WALKSABOUT):   # (Mr. Walksabout: Clavell)
+    if who in _B2_KEEP or who.startswith("Mr. Jacq") or stem.startswith("pd_clavell"):   # (Mr. Walksabout is a "Passerby" on Clavell's)
         return val
     new = _B2_BY_NAME.get(who) if stem in ("kx_psychic", "kx_man_1", "kx_punk_m") else None
     new = new or _B2_SHEET.get(stem)
