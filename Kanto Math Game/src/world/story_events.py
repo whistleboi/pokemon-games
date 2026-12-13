@@ -1434,7 +1434,7 @@ EVENTS.update({   # (Alola batch 5, alola-ahead 11-30: Bulbapedia's USUM part 9 
     #  Gladion (185) and Hau (82-84: his starter weak against yours, as USUM). It ends when anyone is out of Pokemon; the round
     #  counts as done whoever wins, as in USUM)
     "al_battle_royal": {"flag": "al_battle_royal", "battle": {
-        "name": "The Royal", "class": "PRO_WRESTLER", "sprite": "sm_kukui.png", "team": [744], "levels": [20],
+        "name": "The Royal", "class": "PRO_WRESTLER", "sprite": "sm_theroyal.png", "team": [744], "levels": [20],
         "movesets": {"744": ["ROCK-THROW", "BITE", "PROTECT"]}, "rewards": {"balls": 3},
         "battle_options": {"royal": [
             {"name": "Gladion", "class": "SKULL", "sprite": "sm_gladion.png", "team": [772], "levels": [20],

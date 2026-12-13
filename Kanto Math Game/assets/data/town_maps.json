@@ -2488830,7 +2488830,7 @@
         "battle": {
          "name": "Teacher Emily",
          "class": "TEACHER",
-         "sprite": "ss_teacher.png",
+         "sprite": "sm_teacher_gen7.png",
          "team": [
           728
          ],
@@ -2509137,7 +2509137,7 @@
       "battle": {
        "name": "Aether Employee",
        "class": "AETHER_EMPLOYEE",
-       "sprite": "sm_scientist_gen7.png",
+       "sprite": "sm_aetheremployeef.png",
        "team": [
         2009,
         733
@@ -2509184,7 +2509184,7 @@
       "battle": {
        "name": "Aether Employee",
        "class": "AETHER_EMPLOYEE",
-       "sprite": "sm_scientist_gen7.png",
+       "sprite": "sm_aetheremployee.png",
        "team": [
         59
        ],
@@ -2509229,7 +2509229,7 @@
       "battle": {
        "name": "Aether Employee",
        "class": "AETHER_EMPLOYEE",
-       "sprite": "sm_scientist_gen7.png",
+       "sprite": "sm_aetheremployeef.png",
        "team": [
         57
        ],
@@ -2509302,7 +2509302,7 @@
       "battle": {
        "name": "Aether Employee",
        "class": "AETHER_EMPLOYEE",
-       "sprite": "sm_scientist_gen7.png",
+       "sprite": "sm_aetheremployeef.png",
        "team": [
         24,
         754
@@ -2509349,7 +2509349,7 @@
       "battle": {
        "name": "Aether Employee",
        "class": "AETHER_EMPLOYEE",
-       "sprite": "sm_scientist_gen7.png",
+       "sprite": "sm_aetheremployee.png",
        "team": [
         352,
         508
@@ -2509396,7 +2509396,7 @@
       "battle": {
        "name": "Aether Employee",
        "class": "AETHER_EMPLOYEE",
-       "sprite": "sm_scientist_gen7.png",
+       "sprite": "sm_aetheremployee.png",
        "team": [
         47,
         426,
@@ -2510046,7 +2510046,7 @@
           "second_trainer": {
            "name": "Aether Employee",
            "class": "AETHER_EMPLOYEE",
-           "sprite": "sm_scientist_gen7.png",
+           "sprite": "sm_aetheremployee.png",
            "team": [
             166,
             247
@@ -2510109,7 +2510109,7 @@
         "battle": {
          "name": "Aether Employee",
          "class": "AETHER_EMPLOYEE",
-         "sprite": "sm_scientist_gen7.png",
+         "sprite": "sm_aetheremployee.png",
          "team": [
           345
          ],
@@ -2510205,7 +2510205,7 @@
           "second_trainer": {
            "name": "Aether Employee",
            "class": "AETHER_EMPLOYEE",
-           "sprite": "sm_scientist_gen7.png",
+           "sprite": "sm_aetheremployeef.png",
            "team": [
             347
            ],
@@ -2510254,7 +2510254,7 @@
         "battle": {
          "name": "Aether Employee",
          "class": "AETHER_EMPLOYEE",
-         "sprite": "sm_scientist_gen7.png",
+         "sprite": "sm_aetheremployee.png",
          "team": [
           126,
           229
@@ -2510352,7 +2510352,7 @@
           "second_trainer": {
            "name": "Aether Employee",
            "class": "AETHER_EMPLOYEE",
-           "sprite": "sm_scientist_gen7.png",
+           "sprite": "sm_aetheremployeef.png",
            "team": [
             125,
             310
@@ -2511190,7 +2511190,7 @@
         "battle": {
          "name": "Aether Employee",
          "class": "AETHER_EMPLOYEE",
-         "sprite": "sm_scientist_gen7.png",
+         "sprite": "sm_aetheremployee.png",
          "team": [
           2016
          ],
@@ -2511235,7 +2511235,7 @@
         "battle": {
          "name": "Aether Employee",
          "class": "AETHER_EMPLOYEE",
-         "sprite": "sm_scientist_gen7.png",
+         "sprite": "sm_aetheremployeef.png",
          "team": [
           82
          ],
@@ -2511280,7 +2511280,7 @@
         "battle": {
          "name": "Aether Employee",
          "class": "AETHER_EMPLOYEE",
-         "sprite": "sm_scientist_gen7.png",
+         "sprite": "sm_aetheremployee.png",
          "team": [
           233
          ],
@@ -2511508,7 +2511508,7 @@
         "battle": {
          "name": "Aether Employee",
          "class": "AETHER_EMPLOYEE",
-         "sprite": "sm_scientist_gen7.png",
+         "sprite": "sm_aetheremployee.png",
          "team": [
           367
          ],
@@ -2511523,7 +2511523,7 @@
           "second_trainer": {
            "name": "Aether Employee",
            "class": "AETHER_EMPLOYEE",
-           "sprite": "sm_scientist_gen7.png",
+           "sprite": "sm_aetheremployeef.png",
            "team": [
             368
            ],
@@ -2549730,7 +2549730,7 @@
         "second_trainer": {
          "name": "Aether Foundation Employee",
          "class": "AETHER_EMPLOYEE",
-         "sprite": "sm_scientist_gen7.png",
+         "sprite": "sm_aetheremployee.png",
          "team": [
           210,
           560,

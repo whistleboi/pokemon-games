@@ -24156,6 +24156,15 @@
     "exdy_waiter.png": "b2_c42.png"
   },
   "trainers_ALOLA": {
+    "sm_sightseer.png": "b2_c48.png",
+    "sm_sightseerf.png": "g5_alola_sightseer_f.png",
+    "sm_punkgirl_gen7.png": "g5_alola_punk_girl.png",
+    "sm_golfer.png": "b2_c44.png",
+    "sm_cook_gen7.png": "g5_hoenn_cook.png",
+    "sm_bellhop.png": "b2_c44.png",
+    "sm_firefighter.png": "b2_c69.png",
+    "sm_preschoolers.png": "b2_c9.png",
+    "sm_trialguide.png": "pt_campboy.png",
     "sm_veteranf_gen7.png": "g5_alola_veteran_f.png",
     "sm_punkguy.png": "g5_alola_punk_guy.png",
     "name:Punk Girl Anna": "g5_alola_punk_girl.png",
