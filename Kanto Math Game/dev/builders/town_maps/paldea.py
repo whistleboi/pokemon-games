@@ -4103,7 +4103,7 @@ MAPS.update({T3_KEYS[_k]: _v for _k, _v in T3.items()})   # (D3-B)
 # trdata (paldea_rom_tools/blueberry_teams.py -> blueberry_teams.json; moves and Tera Types where saved). Flags pd_bb_*.
 BBT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "blueberry_teams.json"), encoding="utf-8"))["trainers"]
 LACEY, DRAYTON, CYRANO = ("sheet:g5_student_blueberry_f3.png", "sheet:g5_student_blueberry_m4.png",   # (stand-ins till their
-                          "sheet:b2_c52.png")                                                         #  own sheets: final pass)
+                          "sheet:g5_cyrano.png")   #  own sheets: final pass; Cyrano's own, dev/builders/make_cyrano.py, Jordan 12-12)
 BB_START = ["pd_kt_done", "beat_paldea_champion"]
 
 
