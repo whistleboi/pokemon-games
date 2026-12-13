@@ -2488830,7 +2488830,7 @@
         "battle": {
          "name": "Teacher Emily",
          "class": "TEACHER",
-         "sprite": "ss_teacher.png",
+         "sprite": "sm_teacher_gen7.png",
          "team": [
           728
          ],
@@ -2509137,7 +2509137,7 @@
       "battle": {
        "name": "Aether Employee",
        "class": "AETHER_EMPLOYEE",
-       "sprite": "sm_scientist_gen7.png",
+       "sprite": "sm_aetheremployeef.png",
        "team": [
         2009,
         733
@@ -2509184,7 +2509184,7 @@
       "battle": {
        "name": "Aether Employee",
        "class": "AETHER_EMPLOYEE",
-       "sprite": "sm_scientist_gen7.png",
+       "sprite": "sm_aetheremployee.png",
        "team": [
         59
        ],
@@ -2509229,7 +2509229,7 @@
       "battle": {
        "name": "Aether Employee",
        "class": "AETHER_EMPLOYEE",
-       "sprite": "sm_scientist_gen7.png",
+       "sprite": "sm_aetheremployeef.png",
        "team": [
         57
        ],
@@ -2509302,7 +2509302,7 @@
       "battle": {
        "name": "Aether Employee",
        "class": "AETHER_EMPLOYEE",
-       "sprite": "sm_scientist_gen7.png",
+       "sprite": "sm_aetheremployeef.png",
        "team": [
         24,
         754
@@ -2509349,7 +2509349,7 @@
       "battle": {
        "name": "Aether Employee",
        "class": "AETHER_EMPLOYEE",
-       "sprite": "sm_scientist_gen7.png",
+       "sprite": "sm_aetheremployee.png",
        "team": [
         352,
         508
@@ -2509396,7 +2509396,7 @@
       "battle": {
        "name": "Aether Employee",
        "class": "AETHER_EMPLOYEE",
-       "sprite": "sm_scientist_gen7.png",
+       "sprite": "sm_aetheremployee.png",
        "team": [
         47,
         426,
@@ -2510046,7 +2510046,7 @@
           "second_trainer": {
            "name": "Aether Employee",
            "class": "AETHER_EMPLOYEE",
-           "sprite": "sm_scientist_gen7.png",
+           "sprite": "sm_aetheremployee.png",
            "team": [
             166,
             247
@@ -2510109,7 +2510109,7 @@
         "battle": {
          "name": "Aether Employee",
          "class": "AETHER_EMPLOYEE",
-         "sprite": "sm_scientist_gen7.png",
+         "sprite": "sm_aetheremployee.png",
          "team": [
           345
          ],
@@ -2510205,7 +2510205,7 @@
           "second_trainer": {
            "name": "Aether Employee",
            "class": "AETHER_EMPLOYEE",
-           "sprite": "sm_scientist_gen7.png",
+           "sprite": "sm_aetheremployeef.png",
            "team": [
             347
            ],
@@ -2510254,7 +2510254,7 @@
         "battle": {
          "name": "Aether Employee",
          "class": "AETHER_EMPLOYEE",
-         "sprite": "sm_scientist_gen7.png",
+         "sprite": "sm_aetheremployee.png",
          "team": [
           126,
           229
@@ -2510352,7 +2510352,7 @@
           "second_trainer": {
            "name": "Aether Employee",
            "class": "AETHER_EMPLOYEE",
-           "sprite": "sm_scientist_gen7.png",
+           "sprite": "sm_aetheremployeef.png",
            "team": [
             125,
             310
@@ -2511190,7 +2511190,7 @@
         "battle": {
          "name": "Aether Employee",
          "class": "AETHER_EMPLOYEE",
-         "sprite": "sm_scientist_gen7.png",
+         "sprite": "sm_aetheremployee.png",
          "team": [
           2016
          ],
@@ -2511235,7 +2511235,7 @@
         "battle": {
          "name": "Aether Employee",
          "class": "AETHER_EMPLOYEE",
-         "sprite": "sm_scientist_gen7.png",
+         "sprite": "sm_aetheremployeef.png",
          "team": [
           82
          ],
@@ -2511280,7 +2511280,7 @@
         "battle": {
          "name": "Aether Employee",
          "class": "AETHER_EMPLOYEE",
-         "sprite": "sm_scientist_gen7.png",
+         "sprite": "sm_aetheremployee.png",
          "team": [
           233
          ],
@@ -2511508,7 +2511508,7 @@
         "battle": {
          "name": "Aether Employee",
          "class": "AETHER_EMPLOYEE",
-         "sprite": "sm_scientist_gen7.png",
+         "sprite": "sm_aetheremployee.png",
          "team": [
           367
          ],
@@ -2511523,7 +2511523,7 @@
           "second_trainer": {
            "name": "Aether Employee",
            "class": "AETHER_EMPLOYEE",
-           "sprite": "sm_scientist_gen7.png",
+           "sprite": "sm_aetheremployeef.png",
            "team": [
             368
            ],
@@ -2549730,7 +2549730,7 @@
         "second_trainer": {
          "name": "Aether Foundation Employee",
          "class": "AETHER_EMPLOYEE",
-         "sprite": "sm_scientist_gen7.png",
+         "sprite": "sm_aetheremployee.png",
          "team": [
           210,
           560,
@@ -2762467,7 +2762467,7 @@
      "battle": {
       "name": "Carlota",
       "class": "STUDENT",
-      "sprite": "exdy_schoolgirl.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        761
       ],
@@ -2773135,7 +2773135,7 @@
      "battle": {
       "name": "Raul",
       "class": "STUDENT",
-      "sprite": "exdy_schoolboy.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        942
       ],
@@ -2773852,7 +2773852,7 @@
      "battle": {
       "name": "Manuel",
       "class": "STUDENT",
-      "sprite": "exdy_schoolboy.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        665
       ],
@@ -2774570,7 +2774570,7 @@
      "battle": {
       "name": "Noa",
       "class": "STUDENT",
-      "sprite": "exdy_schoolgirl.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        664,
        425
@@ -2775620,7 +2775620,7 @@
      "battle": {
       "name": "Carlos",
       "class": "STUDENT",
-      "sprite": "b2_school_kid_m.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        938
       ],
@@ -2779440,7 +2779440,7 @@
      "battle": {
       "name": "Clara",
       "class": "STUDENT",
-      "sprite": "b2_school_kid_f.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        187,
        757,
@@ -2780468,7 +2780468,7 @@
      "battle": {
       "name": "Nora",
       "class": "STUDENT",
-      "sprite": "exdy_schoolgirl.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        370
       ],
@@ -2780613,7 +2780613,7 @@
      "battle": {
       "name": "Cristina",
       "class": "STUDENT",
-      "sprite": "exdy_schoolgirl.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        92,
        198
@@ -2781371,7 +2781371,7 @@
      "battle": {
       "name": "Miguel",
       "class": "STUDENT",
-      "sprite": "b2_school_kid_m.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        739
       ],
@@ -2781617,7 +2781617,7 @@
      "battle": {
       "name": "Rayan",
       "class": "STUDENT",
-      "sprite": "exdy_schoolboy.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        50,
        404
@@ -2782163,7 +2782163,7 @@
      "battle": {
       "name": "Martina",
       "class": "STUDENT",
-      "sprite": "exdy_schoolgirl.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        846
       ],
@@ -2784729,7 +2784729,7 @@
      "battle": {
       "name": "Axel",
       "class": "STUDENT",
-      "sprite": "exdy_schoolboy.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        931
       ],
@@ -2792454,7 +2792454,7 @@
      "battle": {
       "name": "Pascal",
       "class": "STUDENT",
-      "sprite": "exdy_schoolboy.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        331
       ],
@@ -2792874,7 +2792874,7 @@
      "battle": {
       "name": "Patricia",
       "class": "STUDENT",
-      "sprite": "exdy_schoolgirl.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        819
       ],
@@ -2793457,7 +2793457,7 @@
      "battle": {
       "name": "Isona",
       "class": "STUDENT",
-      "sprite": "b2_school_kid_f.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        548,
        188
@@ -2793670,7 +2793670,7 @@
      "battle": {
       "name": "Marc",
       "class": "STUDENT",
-      "sprite": "b2_school_kid_m.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        971
       ],
@@ -2797809,7 +2797809,7 @@
      "battle": {
       "name": "Lorena",
       "class": "STUDENT",
-      "sprite": "b2_school_kid_f.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        856
       ],
@@ -2798368,7 +2798368,7 @@
      "battle": {
       "name": "Rodrigo",
       "class": "STUDENT",
-      "sprite": "b2_school_kid_m.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        96,
        203
@@ -2798435,7 +2798435,7 @@
      "battle": {
       "name": "Alain",
       "class": "STUDENT",
-      "sprite": "school_kid_m.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        339
       ],
@@ -2798826,7 +2798826,7 @@
      "battle": {
       "name": "Elia",
       "class": "STUDENT",
-      "sprite": "school_kid_f.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        280
       ],
@@ -2799837,7 +2799837,7 @@
      "battle": {
       "name": "Vega",
       "class": "STUDENT",
-      "sprite": "exdy_schoolgirl.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        973
       ],
@@ -2800511,7 +2800511,7 @@
      "battle": {
       "name": "Adriana",
       "class": "STUDENT",
-      "sprite": "b2_school_kid_f.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        90,
        932
@@ -2803526,7 +2803526,7 @@
      "battle": {
       "name": "Alfredo",
       "class": "STUDENT",
-      "sprite": "exdy_schoolboy.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        129,
        846
@@ -2803881,7 +2803881,7 @@
      "battle": {
       "name": "Isabel",
       "class": "STUDENT",
-      "sprite": "exdy_schoolgirl.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        854
       ],
@@ -2804655,7 +2804655,7 @@
      "battle": {
       "name": "Nuria",
       "class": "STUDENT",
-      "sprite": "exdy_schoolgirl.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        206
       ],
@@ -2805381,7 +2805381,7 @@
      "battle": {
       "name": "Maya",
       "class": "STUDENT",
-      "sprite": "exdy_schoolgirl.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        753
       ],
@@ -2809230,7 +2809230,7 @@
      "battle": {
       "name": "Enrique",
       "class": "STUDENT",
-      "sprite": "exdy_schoolboy.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        204,
        919
@@ -2809625,7 +2809625,7 @@
      "battle": {
       "name": "Elena",
       "class": "STUDENT",
-      "sprite": "exdy_schoolgirl.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        179
       ],
@@ -2810040,7 +2810040,7 @@
      "battle": {
       "name": "Aroa",
       "class": "STUDENT",
-      "sprite": "b2_school_kid_f.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        353
       ],
@@ -2810242,7 +2810242,7 @@
      "battle": {
       "name": "Yeray",
       "class": "STUDENT",
-      "sprite": "b2_school_kid_m.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        661
       ],
@@ -2810631,7 +2810631,7 @@
      "battle": {
       "name": "Maren",
       "class": "STUDENT",
-      "sprite": "exdy_schoolgirl.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        25,
        200
@@ -2810857,7 +2810857,7 @@
      "battle": {
       "name": "Leo",
       "class": "STUDENT",
-      "sprite": "exdy_schoolboy.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        871
       ],
@@ -2820573,7 +2820573,7 @@
      "battle": {
       "name": "Mercedes",
       "class": "STUDENT",
-      "sprite": "exdy_schoolgirl.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        953
       ],
@@ -2820738,7 +2820738,7 @@
      "battle": {
       "name": "Jorge",
       "class": "STUDENT",
-      "sprite": "exdy_schoolboy.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        775
       ],
@@ -2821317,7 +2821317,7 @@
      "battle": {
       "name": "Valentin",
       "class": "STUDENT",
-      "sprite": "b2_school_kid_m.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        946
       ],
@@ -2821707,7 +2821707,7 @@
      "battle": {
       "name": "Xavier",
       "class": "STUDENT",
-      "sprite": "exdy_schoolboy.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        281,
        714,
@@ -2821792,7 +2821792,7 @@
      "battle": {
       "name": "Petra",
       "class": "STUDENT",
-      "sprite": "b2_school_kid_f.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        955,
        184
@@ -2822731,7 +2822731,7 @@
      "battle": {
       "name": "Felix",
       "class": "STUDENT",
-      "sprite": "b2_school_kid_m.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        192
       ],
@@ -2829603,7 +2829603,7 @@
      "battle": {
       "name": "Rosario",
       "class": "STUDENT",
-      "sprite": "exdy_schoolgirl.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        741,
        229
@@ -2829760,7 +2829760,7 @@
      "battle": {
       "name": "Ramon",
       "class": "STUDENT",
-      "sprite": "exdy_schoolboy.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        627,
        834
@@ -2830153,7 +2830153,7 @@
      "battle": {
       "name": "Monica",
       "class": "STUDENT",
-      "sprite": "exdy_schoolgirl.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        422
       ],
@@ -2830249,7 +2830249,7 @@
      "battle": {
       "name": "Beatriz",
       "class": "STUDENT",
-      "sprite": "b2_school_kid_f.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        594
       ],
@@ -2836571,7 +2836571,7 @@
      "battle": {
       "name": "Esther",
       "class": "STUDENT",
-      "sprite": "b2_school_kid_f.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        192,
        284,
@@ -2837121,7 +2837121,7 @@
      "battle": {
       "name": "Judith",
       "class": "STUDENT",
-      "sprite": "b2_school_kid_f.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        963
       ],
@@ -2837449,7 +2837449,7 @@
      "battle": {
       "name": "Veronica",
       "class": "STUDENT",
-      "sprite": "exdy_schoolgirl.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        820,
        735
@@ -2837710,7 +2837710,7 @@
      "battle": {
       "name": "Gerard",
       "class": "STUDENT",
-      "sprite": "b2_school_kid_m.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        7044,
        123
@@ -2838343,7 +2838343,7 @@
      "battle": {
       "name": "Ernesto",
       "class": "STUDENT",
-      "sprite": "exdy_schoolboy.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        916,
        916
@@ -2838720,7 +2838720,7 @@
      "battle": {
       "name": "Lorenzo",
       "class": "STUDENT",
-      "sprite": "exdy_schoolboy.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        456,
        211
@@ -2839268,7 +2839268,7 @@
      "battle": {
       "name": "Aitana",
       "class": "STUDENT",
-      "sprite": "b2_school_kid_f.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        549,
        416
@@ -2850455,7 +2850455,7 @@
      "battle": {
       "name": "Luis",
       "class": "STUDENT",
-      "sprite": "exdy_schoolboy.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        550,
        624
@@ -2850555,7 +2850555,7 @@
      "battle": {
       "name": "Raquel",
       "class": "STUDENT",
-      "sprite": "exdy_schoolgirl.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        422,
        336,
@@ -2850996,7 +2850996,7 @@
      "battle": {
       "name": "Ismael",
       "class": "STUDENT",
-      "sprite": "b2_school_kid_m.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        692
       ],
@@ -2851650,7 +2851650,7 @@
      "battle": {
       "name": "Belen",
       "class": "STUDENT",
-      "sprite": "b2_school_kid_f.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        951,
        7042
@@ -2854098,7 +2854098,7 @@
      "battle": {
       "name": "Abril",
       "class": "STUDENT",
-      "sprite": "b2_school_kid_f.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        336
       ],
@@ -2855610,7 +2855610,7 @@
      "battle": {
       "name": "Yassin",
       "class": "STUDENT",
-      "sprite": "school_kid_m.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        769,
        284
@@ -2858814,7 +2858814,7 @@
      "battle": {
       "name": "Unai",
       "class": "STUDENT",
-      "sprite": "exdy_schoolboy.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        189,
        247,
@@ -2859240,7 +2859240,7 @@
      "battle": {
       "name": "Malak",
       "class": "STUDENT",
-      "sprite": "exdy_schoolgirl.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        778
       ],
@@ -2860258,7 +2860258,7 @@
       "battle": {
        "name": "Gisela",
        "class": "PKMN_TRAINER",
-       "sprite": "b2_school_kid_f.png",
+       "sprite": "sd_juliana-s.png",
        "team": [
         217
        ],
@@ -2860514,7 +2860514,7 @@
       "battle": {
        "name": "Adara",
        "class": "PKMN_TRAINER",
-       "sprite": "b2_school_kid_f.png",
+       "sprite": "sd_juliana-s.png",
        "team": [
         735,
         820
@@ -2860901,7 +2860901,7 @@
       "battle": {
        "name": "Santiago",
        "class": "PKMN_TRAINER",
-       "sprite": "b2_school_kid_m.png",
+       "sprite": "sd_florian-s.png",
        "team": [
         206
        ],
@@ -2865837,7 +2865837,7 @@
      "battle": {
       "name": "Sandra",
       "class": "STUDENT",
-      "sprite": "exdy_schoolgirl.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        242
       ],
@@ -2865982,7 +2865982,7 @@
      "battle": {
       "name": "Triana",
       "class": "STUDENT",
-      "sprite": "school_kid_f.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        575
       ],
@@ -2866388,7 +2866388,7 @@
      "battle": {
       "name": "Mihai",
       "class": "STUDENT",
-      "sprite": "exdy_schoolboy.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        297
       ],
@@ -2866625,7 +2866625,7 @@
      "battle": {
       "name": "Teo",
       "class": "STUDENT",
-      "sprite": "exdy_schoolboy.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        2056
       ],
@@ -2869623,7 +2869623,7 @@
      "battle": {
       "name": "Vidal",
       "class": "STUDENT",
-      "sprite": "b2_school_kid_m.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        454,
        693
@@ -2870269,7 +2870269,7 @@
      "battle": {
       "name": "Emilio",
       "class": "STUDENT",
-      "sprite": "exdy_schoolboy.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        2057
       ],
@@ -2871246,7 +2871246,7 @@
      "battle": {
       "name": "Coral",
       "class": "STUDENT",
-      "sprite": "exdy_schoolgirl.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        702
       ],
@@ -2877004,7 +2877004,7 @@
      "battle": {
       "name": "Alma",
       "class": "STUDENT",
-      "sprite": "exdy_schoolgirl.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        354,
        471
@@ -2877283,7 +2877283,7 @@
      "battle": {
       "name": "Jana",
       "class": "STUDENT",
-      "sprite": "exdy_schoolgirl.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        196,
        197
@@ -2877835,7 +2877835,7 @@
      "battle": {
       "name": "Mark",
       "class": "STUDENT",
-      "sprite": "school_kid_m.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        59,
        839,
@@ -2878096,7 +2878096,7 @@
      "battle": {
       "name": "Silvia",
       "class": "STUDENT",
-      "sprite": "exdy_schoolgirl.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        949
       ],
@@ -2878145,7 +2878145,7 @@
      "battle": {
       "name": "Abraham",
       "class": "STUDENT",
-      "sprite": "exdy_schoolboy.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        332,
        961
@@ -2878225,7 +2878225,7 @@
      "battle": {
       "name": "Max",
       "class": "STUDENT",
-      "sprite": "exdy_schoolboy.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        435,
        945
@@ -2879230,7 +2879230,7 @@
      "battle": {
       "name": "Denis",
       "class": "STUDENT",
-      "sprite": "school_kid_m.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        860,
        941
@@ -2887754,7 +2887754,7 @@
      "battle": {
       "name": "Yolanda",
       "class": "STUDENT",
-      "sprite": "b2_school_kid_f.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        552,
        754
@@ -2887837,7 +2887837,7 @@
      "battle": {
       "name": "Alexis",
       "class": "STUDENT",
-      "sprite": "exdy_schoolboy.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        954
       ],
@@ -2888049,7 +2888049,7 @@
      "battle": {
       "name": "Eloisa",
       "class": "STUDENT",
-      "sprite": "exdy_schoolgirl.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        857,
        282
@@ -2889051,7 +2889051,7 @@
      "battle": {
       "name": "Andres",
       "class": "STUDENT",
-      "sprite": "exdy_schoolboy.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        586,
        55,
@@ -2889136,7 +2889136,7 @@
      "battle": {
       "name": "Alan",
       "class": "STUDENT",
-      "sprite": "b2_school_kid_m.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        976,
        614
@@ -2897859,7 +2897859,7 @@
      "battle": {
       "name": "Jimena",
       "class": "STUDENT",
-      "sprite": "b2_school_kid_f.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        952,
        858
@@ -2898010,7 +2898010,7 @@
      "battle": {
       "name": "Stefan",
       "class": "STUDENT",
-      "sprite": "b2_school_kid_m.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        861
       ],
@@ -2901232,7 +2901232,7 @@
      "battle": {
       "name": "Ana Maria",
       "class": "STUDENT",
-      "sprite": "exdy_schoolgirl.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        94,
        437
@@ -2901544,7 +2901544,7 @@
      "battle": {
       "name": "Ali",
       "class": "STUDENT",
-      "sprite": "school_kid_m.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        939
       ],
@@ -2906579,7 +2906579,7 @@
      "battle": {
       "name": "Eduardo",
       "class": "STUDENT",
-      "sprite": "exdy_schoolboy.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        855,
        982
@@ -2906695,7 +2906695,7 @@
      "battle": {
       "name": "Valeria",
       "class": "STUDENT",
-      "sprite": "b2_school_kid_f.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        571,
        429,
@@ -2911405,7 +2911405,7 @@
      "battle": {
       "name": "Natalia",
       "class": "STUDENT",
-      "sprite": "exdy_schoolgirl.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        927
       ],
@@ -2913550,7 +2913550,7 @@
      "battle": {
       "name": "Dolores",
       "class": "STUDENT",
-      "sprite": "exdy_schoolgirl.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        113
       ],
@@ -2914715,7 +2914715,7 @@
      "battle": {
       "name": "Jose",
       "class": "STUDENT",
-      "sprite": "exdy_schoolboy.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        918,
        430
@@ -2915281,7 +2915281,7 @@
      "battle": {
       "name": "Aimar",
       "class": "STUDENT",
-      "sprite": "b2_school_kid_m.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        212,
        199
@@ -2916071,7 +2916071,7 @@
      "battle": {
       "name": "Vicente",
       "class": "STUDENT",
-      "sprite": "exdy_schoolboy.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        94,
        847,
@@ -2916339,7 +2916339,7 @@
      "battle": {
       "name": "Maria",
       "class": "STUDENT",
-      "sprite": "exdy_schoolgirl.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        217,
        181
@@ -2916390,7 +2916390,7 @@
      "battle": {
       "name": "Ricardo",
       "class": "STUDENT",
-      "sprite": "b2_school_kid_m.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        763,
        671
@@ -2916457,7 +2916457,7 @@
      "battle": {
       "name": "Leandro",
       "class": "STUDENT",
-      "sprite": "b2_school_kid_m.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        429
       ],
@@ -2921683,7 +2921683,7 @@
      "battle": {
       "name": "Victoria",
       "class": "STUDENT",
-      "sprite": "b2_school_kid_f.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        763
       ],
@@ -2923378,7 +2923378,7 @@
      "battle": {
       "name": "Naia",
       "class": "STUDENT",
-      "sprite": "exdy_schoolgirl.png",
+      "sprite": "sd_juliana-s.png",
       "team": [
        754
       ],
@@ -2923411,7 +2923411,7 @@
      "battle": {
       "name": "Aleix",
       "class": "STUDENT",
-      "sprite": "exdy_schoolboy.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        920,
        663
@@ -2923475,7 +2923475,7 @@
      "battle": {
       "name": "Pedro",
       "class": "STUDENT",
-      "sprite": "exdy_schoolboy.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        765,
        362
@@ -2926087,7 +2926087,7 @@
      "battle": {
       "name": "Jaxon",
       "class": "STUDENT",
-      "sprite": "exdy_schoolboy.png",
+      "sprite": "sd_florian-s.png",
       "team": [
        52
       ],
@@ -2979648,11 +2979648,11 @@
    "ccccccccc....c..........................................ccccccccccccccc.c.ccccccccc.....................ccccccccccc...cc........cc....cc.......cccccccccccccccc.....ccc.....................ooocoooccocoocococoooc....c...............cccc.....Ncccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccc....c............................................ccccccccccccc.ccccccccc.........c............cccccccccc.cc........cc...ccccccccc..cc.ccccccccccccccccc.cccccc....................oooocccccoccooccoocoooo....c..............ccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccc.....c...................................c.........cccccccccccc.ccccccc...........cc..........ccccccccc....cc..cccccccc..ccccccccccccc....ccccccccccccccccccccc....................ooooooocoococcccocooooo....c.............ccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccc..........................................c........cccccccccccc.cccccc............cc.ccccc...ccccccccc........cccccccccc..ccccccccccccc.........cccccccccccccc......................ooooooooooocooocoooooo....c.............cccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccc..........................................c........cccccccccccc.cccccc............cc.ccccc...ccccccccc........cccccccccc..ccccccccccccc.........cccccccccccccc......................ooooooooooocooocoooooo....c.............ccccv.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccc.....c...................................cc........ccccccccccc.cccccc...........cccccccccccccccccccc.........ccccccccccc..cccccccccccc........cccccccccccccc.cc....................cooooooooooooooooooooo..................cccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccc.....c...................................///.........cccccccc..cccccc..........ccccccccccccccccccc.............cccccccccc...ccccccccccc........cccccccccccc...c.....................cooooooooooooooooooo...................ccc.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccc.....cc.....................................c.........cccccc..ccccccc.........ccccccccccccccccccc..............ccccccccccc....ccccccccc....ccc.cccccccccccc....cc.....................ooooooo...ooooooo......................c.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccc......c.....................................c.........cccc....cccccccc......cccccccccccccccccccc.................ccccccccccc..ccccccccc..cccccccccccccccccc.c..ccc/....................v.........ooooo......................cc.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccc......c.....................................c.........cccc....cccccccc......cccccccccccccccccccc.................ccccccccccc..ccccccccc..cccccccccccccccccc.c..ccc/..............................ooooo......................cc.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccc.....c.....................................c...cc..ccccc....ccccccccc..ccccccccccccccccccccccc...c.................ccccccccc.cccccccccc.ccccccccccccccccccc.....c/c..............................ooo......................cc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccc.....c.................................N....ccc...cccccc....cccccccccccccccccccccccccccccccccc.......................ccccccc..ccccccccc.ccccccccccccccccccccc..../c......................................................cc........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccc......c...........................................cccccc...cccccccccccccccccccccccccccccccccc.............................ccc.ccccccccc........cccccccccccc.......c....................................................cccc........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2979666,7 +2979666,7 @@
    "ccccccccccc.........c.....................................ccccc.....cccccccccccccccccccccccccc.........ccc......................cccccc....cccccc...........cccccccccccccccccc.....c.................................................c..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccc........c....................................ccccc...c.ccccccccccccccccccccccccc............ccc.....................ccccc.....cccccc..........cccccccccccccccccc.......c................................................c...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccc.............................................ccccc....cccccccccccccccccccccc.c..............ccc....................cccccccc....ccccc........cccccccccccccccccccc.......c...c.......................................cccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccc.......cc...................................cccccc.c.ccccccccccccccccccccc..................ccc...................cccccccc....cccccccc...cccccccccccccccccccccccc......ccccc..........v..........................///.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccc.......cc...................................cccccc.c.ccccccccccccccccccccc..................ccc...................cccccccc....cccccccc...cccccccccccccccccccccccc......ccccc.....................................///.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccc........cc..................................cccccc.c.cccccccccccccccccccc....cc..............c....................ccccccccc....ccccccccc.cccccccccccccccccccccccc..........c.....................................ccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccc..c...cccc..................................cccccc.c.cccccccccccccccccc.......c..............c.....c..............cccccccccc....ccccccccccccccccccccccccccccccccccc........c....................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccc..c..ccccc.................................cccccc.c.ccccccccccccccccccc......cc........c........cccccc......../cccccccccccc....cccccccccccc^cccccccccccccccccccccc...c....c...........................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2979768,7 +2979768,7 @@
   ],
   "exits": {
    "^": "ONI_MOUNTAIN",
-   "v": "ONI_MOUNTAIN_CAVE"
+   "v": "ONI_MOUNTAIN_CAVE_TOP"
   },
   "buildings": {},
   "roofs": {
@@ -2981050,13 +2981050,9 @@
     174,
     344
    ],
-   "192,186": [
-    6,
-    26
-   ],
-   "195,200": [
-    9,
-    40
+   "232,182": [
+    45,
+    22
    ]
   },
   "split": true,
@@ -3001516,7 +3001512,6 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccc/ccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -3001526,72 +3001521,73 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccc.cccccccc/ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccc....ccc.......ccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccv..ccc..........///cccccccccccccc/ccccccccccccccccccccccccccccc",
-   "cccccc.ccc...c....cc..ccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccc.cc...........ccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccc.cc...........ccccccccccccccccccccccccccc/ccccccccccccccccccccc",
-   "cccccc.c.............cccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccc.c..c...........ccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccc.cc.............ccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccc.c..............//cc..ccccccccccccccccccccccccccccccccccccccccc",
-   "cccccc.cc..cc...........cc....Ncccccccccccccccccccccccccccccccccccccc",
-   "ccccccccc..ccc..ccccccc..cc...cNNcccccccccccccccccccccccccccccccccccc",
-   "cccccccc///ccc..cccccccc...c/..Nccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccc...c.cccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccc...Ncccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccc..cc...ccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccc.....cc.cNccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccc.../..Nccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccc.cc.Nccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccc/cc...ccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccc/......Nccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccc",
+   "ccccccccccccooooooooocccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccoooccoooococccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccoocoocoocoo.cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccooccooooooooocooccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccocooooooooooooooccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccoooocooooooooooocccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccoooooooooooooooocoooocccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccocooooooooooooooocooocccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccocooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccc",
+   "ccccccooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccc",
+   "cccccccccoooooooooooooooooooooooooooccccccccccccccccccccccccccccccccc",
+   "cccccccoocooooooooooooooooooooooooooccccccccccccccccccccccccccccccccc",
+   "ccccccccoooccooccooooooooooooooooooocoocccccccccccccccccccccccccccccc",
+   "cccccccccooo.ooooooooooooooooooooooooooooc....ccccccccccccccccccccccc",
+   "ccccccccccooocooooooooooooooooooooooooooc<....ccccccccccccccccccccccc",
+   "cccccccccccccccoooccccoooooooooooooooooooc.cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccooooooooooooooooooococcccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccoooooocooooooooooo.occccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccooooooooocoooooo.o.cccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccoooooooooooooooo...cccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccoooooooooooooooo..ccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccooooooooooooooooNcccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccoooc.oooooooooo..cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccocc.oooooooooo.ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccc......oooooco.cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc.............occccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc............oocccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccc.........ccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccc........cccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccc..........cccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc..N...ccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccc.N...ccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccc.........cccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccc.c.c....ccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccc..c/cc..cccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccc...c/cc..cccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccc.....cc.ccc.ccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccc.....ccccc...cccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccc....ccccc...cccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccc....ccccc....ccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccc.N..ccc......Nccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc........cccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc........cccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc..../.......ccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccc.....c......cccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccc.....c.......ccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccc......c....../.cccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccc......c....../..ccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccc.....c.....c....cccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccc...../.cc..c....cccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc....c.....c.....ccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc...N.c...c.....N.cccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc.....ccc........cccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccc..............ccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccc.........ccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccc^.....ccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc..^........cccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccc........cccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccc........cccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccc.......ccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccc<cccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc..v..cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -3001599,8 +3001595,8 @@
   ],
   "exits": {
    "^": "ONIS_MAW",
-   "v": "INFERNAL_PASS",
-   "<": "ONI_MOUNTAIN"
+   "v": "ONI_MOUNTAIN",
+   "<": "ONI_MOUNTAIN_CAVE_MIDDLE"
   },
   "buildings": {},
   "roofs": {
@@ -3001618,134 +3001614,6 @@
   },
   "signs": [],
   "people": [
-   {
-    "text": "Item ball",
-    "action": "EVENT",
-    "no_tag": true,
-    "_look": "sheet:b2_item_ball.png",
-    "flag_condition": "not pd_kt_oni_mountain_cave_5",
-    "event": {
-     "lines": [
-      "You found Revive!"
-     ],
-     "gift_item": {
-      "REVIVE": 1
-     },
-     "flag": "pd_kt_oni_mountain_cave_5"
-    }
-   },
-   {
-    "text": "Item ball",
-    "action": "EVENT",
-    "no_tag": true,
-    "_look": "sheet:b2_item_ball.png",
-    "flag_condition": "not pd_kt_oni_mountain_cave_7",
-    "event": {
-     "lines": [
-      "You found X Defense!"
-     ],
-     "gift_item": {
-      "X_DEFENSE": 1
-     },
-     "flag": "pd_kt_oni_mountain_cave_7"
-    }
-   },
-   {
-    "text": "Item ball",
-    "action": "EVENT",
-    "no_tag": true,
-    "_look": "sheet:b2_item_ball.png",
-    "flag_condition": "not pd_kt_oni_mountain_cave_1",
-    "event": {
-     "lines": [
-      "You found TM116!"
-     ],
-     "gift_item": {
-      "TM116": 1
-     },
-     "flag": "pd_kt_oni_mountain_cave_1"
-    }
-   },
-   {
-    "text": "Item ball",
-    "action": "EVENT",
-    "no_tag": true,
-    "_look": "sheet:b2_item_ball.png",
-    "flag_condition": "not pd_kt_oni_mountain_cave_9",
-    "event": {
-     "lines": [
-      "You found Luxury Ball!"
-     ],
-     "gift_item": {
-      "LUXURY_BALL": 1
-     },
-     "flag": "pd_kt_oni_mountain_cave_9"
-    }
-   },
-   {
-    "text": "Item ball",
-    "action": "EVENT",
-    "no_tag": true,
-    "_look": "sheet:b2_item_ball.png",
-    "flag_condition": "not pd_kt_oni_mountain_cave_12",
-    "event": {
-     "lines": [
-      "You found Big Nugget!"
-     ],
-     "gift_item": {
-      "BIG_NUGGET": 1
-     },
-     "flag": "pd_kt_oni_mountain_cave_12"
-    }
-   },
-   {
-    "text": "Item ball",
-    "action": "EVENT",
-    "no_tag": true,
-    "_look": "sheet:b2_item_ball.png",
-    "flag_condition": "not pd_kt_oni_mountain_cave_10",
-    "event": {
-     "lines": [
-      "You found Nugget!"
-     ],
-     "gift_item": {
-      "NUGGET": 1
-     },
-     "flag": "pd_kt_oni_mountain_cave_10"
-    }
-   },
-   {
-    "text": "Item ball",
-    "action": "EVENT",
-    "no_tag": true,
-    "_look": "sheet:b2_item_ball.png",
-    "flag_condition": "not pd_kt_oni_mountain_cave_11",
-    "event": {
-     "lines": [
-      "You found Nugget!"
-     ],
-     "gift_item": {
-      "NUGGET": 1
-     },
-     "flag": "pd_kt_oni_mountain_cave_11"
-    }
-   },
-   {
-    "text": "Item ball",
-    "action": "EVENT",
-    "no_tag": true,
-    "_look": "sheet:b2_item_ball.png",
-    "flag_condition": "not pd_kt_oni_mountain_cave_6",
-    "event": {
-     "lines": [
-      "You found Exp. Candy S!"
-     ],
-     "gift_item": {
-      "EXP_CANDY_S": 1
-     },
-     "flag": "pd_kt_oni_mountain_cave_6"
-    }
-   },
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -3001816,13 +3001684,13 @@
     58,
     41
    ],
-   "6,26": [
-    192,
-    186
-   ],
    "24,86": [
     283,
     300
+   ],
+   "41,39": [
+    39,
+    41
    ]
   },
   "fog3d": {
@@ -3001835,7 +3001703,29 @@
    "far": 48
   },
   "theme": "cave",
-  "split": true
+  "split": true,
+  "labels": {
+   "<": "CLIMB UP"
+  },
+  "barred": [
+   {
+    "tiles": [
+     [
+      41,
+      39
+     ]
+    ],
+    "until": {
+     "condition": [
+      "pd_ride_climb"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "(A shaft climbs away into the dark. The rock's too steep for your ride... for now.)"
+    ]
+   }
+  ]
  },
  "CHILLING_WATERHEAD": {
   "art": [
@@ -3002649,10 +3002539,10 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cc..cccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cc..cccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccc...ccc..^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cc.vcccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc...cccc.^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cc.vcccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccc.c.cc../cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cc...ccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccc.c.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.c.....cccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccc.c..cc.c.ccccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc.c..cc.ccccccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccc.cccc......cc..cccc..........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........ccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccc..............cccccc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........../ccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccc..............cccccc............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........c/ccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -3019252,7 +3019142,7 @@
       "battle": {
        "name": "Julienne",
        "class": "STUDENT",
-       "sprite": "exdy_schoolboy.png",
+       "sprite": "sd_juliana-bb.png",
        "team": [
         323,
         604
@@ -3019345,7 +3019235,7 @@
       "battle": {
        "name": "Roux",
        "class": "STUDENT",
-       "sprite": "exdy_schoolboy.png",
+       "sprite": "sd_florian-bb.png",
        "team": [
         324,
         182,
@@ -3019406,7 +3019296,7 @@
       "battle": {
        "name": "Carmela",
        "class": "STUDENT",
-       "sprite": "exdy_schoolboy.png",
+       "sprite": "sd_juliana-bb.png",
        "team": [
         668,
         668
@@ -3023000,7 +3022890,7 @@
       {
        "name": "Tony",
        "class": "STUDENT",
-       "sprite": "exdy_schoolboy.png",
+       "sprite": "sd_florian-bb.png",
        "team": [
         370,
         25
@@ -3023025,7 +3022915,7 @@
       {
        "name": "Peter",
        "class": "STUDENT",
-       "sprite": "exdy_schoolboy.png",
+       "sprite": "sd_florian-bb.png",
        "team": [
         49,
         576
@@ -3023050,7 +3022940,7 @@
       {
        "name": "Felicia",
        "class": "STUDENT",
-       "sprite": "exdy_schoolboy.png",
+       "sprite": "sd_juliana-bb.png",
        "team": [
         855,
         2023
@@ -3023079,7 +3022969,7 @@
       {
        "name": "Seth",
        "class": "STUDENT",
-       "sprite": "exdy_schoolboy.png",
+       "sprite": "sd_florian-bb.png",
        "team": [
         774,
         774
@@ -3023104,7 +3022994,7 @@
       {
        "name": "Vanessa",
        "class": "STUDENT",
-       "sprite": "exdy_schoolboy.png",
+       "sprite": "sd_juliana-bb.png",
        "team": [
         573,
         553
@@ -3033085,7 +3032975,7 @@
       "battle": {
        "name": "Craig",
        "class": "STUDENT",
-       "sprite": "exdy_schoolboy.png",
+       "sprite": "sd_florian-bb.png",
        "team": [
         409,
         411
@@ -3033156,7 +3033046,7 @@
       "battle": {
        "name": "Winter",
        "class": "STUDENT",
-       "sprite": "exdy_schoolboy.png",
+       "sprite": "sd_juliana-bb.png",
        "team": [
         87,
         2005
@@ -3033227,7 +3033117,7 @@
       "battle": {
        "name": "Ray",
        "class": "STUDENT",
-       "sprite": "exdy_schoolboy.png",
+       "sprite": "sd_florian-bb.png",
        "team": [
         523,
         462
@@ -3041464,5 +3041354,435 @@
     ]
    }
   ]
+ },
+ "ONI_MOUNTAIN_CAVE_MIDDLE": {
+  "art": [
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccc....c..ccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc..............ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccc.........c....cccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc.................ccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc.................cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc.................cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc...................cccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc....................cccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc....................ccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc.....................cccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc.....................cccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc......................ccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc...N.......cvcc.......cccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.cc/.c.....ccccccc...Ncccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc..../cccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc...cc.ccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc..ccc^.cccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc...cc..cccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccNccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "^": "ONI_MOUNTAIN_CAVE",
+   "v": "ONI_MOUNTAIN_CAVE_TOP"
+  },
+  "buildings": {},
+  "roofs": {
+   "_picture": {
+    "f": "sv_ground/P_ONI_MOUNTAIN_CAVE_MIDDLE.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_kt_oni_mountain_cave_7",
+    "event": {
+     "lines": [
+      "You found X Defense!"
+     ],
+     "gift_item": {
+      "X_DEFENSE": 1
+     },
+     "flag": "pd_kt_oni_mountain_cave_7"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_kt_oni_mountain_cave_1",
+    "event": {
+     "lines": [
+      "You found TM116!"
+     ],
+     "gift_item": {
+      "TM116": 1
+     },
+     "flag": "pd_kt_oni_mountain_cave_1"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_kt_oni_mountain_cave_6",
+    "event": {
+     "lines": [
+      "You found Exp. Candy S!"
+     ],
+     "gift_item": {
+      "EXP_CANDY_S": 1
+     },
+     "flag": "pd_kt_oni_mountain_cave_6"
+    }
+   }
+  ],
+  "edge_to": {
+   "39,41": [
+    41,
+    39
+   ],
+   "43,26": [
+    41,
+    24
+   ]
+  },
+  "fog3d": {
+   "color": [
+    22,
+    20,
+    26
+   ],
+   "near": 22,
+   "far": 48
+  },
+  "theme": "cave",
+  "labels": {
+   "^": "CLIMB DOWN",
+   "v": "CLIMB UP"
+  },
+  "barred": [
+   {
+    "tiles": [
+     [
+      43,
+      26
+     ]
+    ],
+    "until": {
+     "condition": [
+      "pd_ride_climb"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "(A shaft climbs away into the dark. The rock's too steep for your ride... for now.)"
+    ]
+   }
+  ]
+ },
+ "ONI_MOUNTAIN_CAVE_TOP": {
+  "art": [
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccc/..ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc.N.ccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc..cccccc.cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc..ccccc...ccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc/..cc...^ccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc/cccc.cccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc/...v/cccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccc...c...ccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccc.........cccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccc..........ccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccc...........cccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccc..............cccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccc...............ccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc..............N.ccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccc.................ccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccc.................cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccc.N...............cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccc.............Nccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccc........N..ccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc.c.cccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "^": "INFERNAL_PASS",
+   "v": "ONI_MOUNTAIN_CAVE_MIDDLE"
+  },
+  "buildings": {},
+  "roofs": {
+   "_picture": {
+    "f": "sv_ground/P_ONI_MOUNTAIN_CAVE_TOP.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_kt_oni_mountain_cave_5",
+    "event": {
+     "lines": [
+      "You found Revive!"
+     ],
+     "gift_item": {
+      "REVIVE": 1
+     },
+     "flag": "pd_kt_oni_mountain_cave_5"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_kt_oni_mountain_cave_9",
+    "event": {
+     "lines": [
+      "You found Luxury Ball!"
+     ],
+     "gift_item": {
+      "LUXURY_BALL": 1
+     },
+     "flag": "pd_kt_oni_mountain_cave_9"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_kt_oni_mountain_cave_12",
+    "event": {
+     "lines": [
+      "You found Big Nugget!"
+     ],
+     "gift_item": {
+      "BIG_NUGGET": 1
+     },
+     "flag": "pd_kt_oni_mountain_cave_12"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_kt_oni_mountain_cave_10",
+    "event": {
+     "lines": [
+      "You found Nugget!"
+     ],
+     "gift_item": {
+      "NUGGET": 1
+     },
+     "flag": "pd_kt_oni_mountain_cave_10"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_kt_oni_mountain_cave_11",
+    "event": {
+     "lines": [
+      "You found Nugget!"
+     ],
+     "gift_item": {
+      "NUGGET": 1
+     },
+     "flag": "pd_kt_oni_mountain_cave_11"
+    }
+   }
+  ],
+  "edge_to": {
+   "45,22": [
+    232,
+    182
+   ],
+   "41,24": [
+    43,
+    26
+   ]
+  },
+  "fog3d": {
+   "color": [
+    22,
+    20,
+    26
+   ],
+   "near": 22,
+   "far": 48
+  },
+  "theme": "cave",
+  "labels": {
+   "v": "CLIMB DOWN"
+  }
  }
 }

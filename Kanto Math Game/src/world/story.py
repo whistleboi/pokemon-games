@@ -584,7 +584,12 @@ class StoryManager:
 
     def mission_flag_done(self, mission):
         flags = self.mission_flags(mission)
-        return bool(flags) and all(self.story_flags.get(f) for f in flags)
+        return bool(flags) and all(self.mission_flag_met(mission, f) for f in flags)
+
+    def mission_flag_met(self, mission, f):
+        """One of a mission's flags set. ("caught": its flags are legends' - one beaten but not caught, its flag set till it's
+        back the next day, isn't done yet: Snacksworth's, Paldea 12-12.)"""
+        return bool(self.story_flags.get(f)) and not (mission.get("caught") and self.story_flags.get(f"legend_rematch_{f}"))
 
     def kanto_caught_count(self):
         """Different Kanto species caught, #1-150 (Mew waits until all of them are)."""
@@ -797,6 +802,11 @@ class StoryManager:
         if "flag_not" in cond:
             flags = cond["flag_not"] if isinstance(cond["flag_not"], list) else [cond["flag_not"]]
             if any(self.story_flags.get(f) for f in flags):
+                return False
+
+        if cond.get("when"):   # (any of the Journal's own conditions: "world:paldea_snacks:lugia", that treat is yours; 12-12)
+            from src.world.guide import _ok
+            if not _ok(self, cond["when"]):
                 return False
 
         if "visited" in cond and not self.story_flags.get(f"visited_{cond['visited']}"):
@@ -1266,7 +1276,7 @@ class StoryManager:
             m_copy["text"] += f" ({have}/{goal})"
         flags = self.mission_flags(mission)
         if len(flags) > 1:  # a place's legends: how many found
-            have = sum(1 for f in flags if self.story_flags.get(f))
+            have = sum(1 for f in flags if self.mission_flag_met(mission, f))
             m_copy["desc"] += f"\n(Progress: {have}/{len(flags)})"
             m_copy["details"] = m_copy["desc"]
             m_copy["text"] += f" ({have}/{len(flags)})"

@@ -57,7 +57,7 @@
    "id": "area01_trainer_sch_girl",
    "name": "Carlota",
    "class": "STUDENT",
-   "sprite": "exdy_schoolgirl",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_schoolgirl",
    "team": [
     761
@@ -259,7 +259,7 @@
    "id": "area01_trainer_sch_boy",
    "name": "Axel",
    "class": "STUDENT",
-   "sprite": "exdy_schoolboy",
+   "sprite": "sd_florian-s",
    "sheet": "kx_schoolboy",
    "team": [
     931
@@ -313,7 +313,7 @@
    "id": "area03_trainer_sch_boy",
    "name": "Jaxon",
    "class": "STUDENT",
-   "sprite": "exdy_schoolboy",
+   "sprite": "sd_florian-s",
    "sheet": "kx_schoolboy",
    "team": [
     52
@@ -367,7 +367,7 @@
    "id": "area04_trainer_sch_girl",
    "name": "Noa",
    "class": "STUDENT",
-   "sprite": "exdy_schoolgirl",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_schoolgirl",
    "team": [
     664,
@@ -471,7 +471,7 @@
    "id": "area04_trainer_sch_middle_m",
    "name": "Raul",
    "class": "STUDENT",
-   "sprite": "exdy_schoolboy",
+   "sprite": "sd_florian-s",
    "sheet": "kx_schoolboy",
    "team": [
     942
@@ -496,7 +496,7 @@
    "id": "area04_trainer_sch_senior_m",
    "name": "Manuel",
    "class": "STUDENT",
-   "sprite": "exdy_schoolboy",
+   "sprite": "sd_florian-s",
    "sheet": "kx_teenager",
    "team": [
     665
@@ -573,7 +573,7 @@
    "id": "area04_trainer_sch_young_m",
    "name": "Carlos",
    "class": "STUDENT",
-   "sprite": "b2_school_kid_m",
+   "sprite": "sd_florian-s",
    "sheet": "kx_school_boy_t",
    "team": [
     938
@@ -833,7 +833,7 @@
    "id": "area05_trainer_sch_young_m",
    "name": "Marc",
    "class": "STUDENT",
-   "sprite": "b2_school_kid_m",
+   "sprite": "sd_florian-s",
    "sheet": "kx_school_boy_t",
    "team": [
     971
@@ -858,7 +858,7 @@
    "id": "area05_trainer_sch_middle_f",
    "name": "Patricia",
    "class": "STUDENT",
-   "sprite": "exdy_schoolgirl",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_schoolgirl",
    "team": [
     819
@@ -883,7 +883,7 @@
    "id": "area05_trainer_sch_young_f",
    "name": "Isona",
    "class": "STUDENT",
-   "sprite": "b2_school_kid_f",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_school_girl_t",
    "team": [
     548,
@@ -960,7 +960,7 @@
    "id": "area05_trainer_sch_middle_m",
    "name": "Pascal",
    "class": "STUDENT",
-   "sprite": "exdy_schoolboy",
+   "sprite": "sd_florian-s",
    "sheet": "kx_schoolboy",
    "team": [
     331
@@ -1035,7 +1035,7 @@
    "id": "area06_trainer_sch_young_m",
    "name": "Alan",
    "class": "STUDENT",
-   "sprite": "b2_school_kid_m",
+   "sprite": "sd_florian-s",
    "sheet": "kx_school_boy_t",
    "team": [
     976,
@@ -1089,7 +1089,7 @@
    "id": "area06_trainer_sch_boy",
    "name": "Andres",
    "class": "STUDENT",
-   "sprite": "exdy_schoolboy",
+   "sprite": "sd_florian-s",
    "sheet": "kx_schoolboy",
    "team": [
     586,
@@ -1249,7 +1249,7 @@
    "id": "area06_trainer_sch_young_f",
    "name": "Yolanda",
    "class": "STUDENT",
-   "sprite": "b2_school_kid_f",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_school_girl_t",
    "team": [
     552,
@@ -1276,7 +1276,7 @@
    "id": "area06_trainer_sch_girl",
    "name": "Eloisa",
    "class": "STUDENT",
-   "sprite": "exdy_schoolgirl",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_schoolgirl",
    "team": [
     857,
@@ -1409,7 +1409,7 @@
    "id": "area06_trainer_sch_boy_1",
    "name": "Alexis",
    "class": "STUDENT",
-   "sprite": "exdy_schoolboy",
+   "sprite": "sd_florian-s",
    "sheet": "kx_schoolboy",
    "team": [
     954
@@ -1461,7 +1461,7 @@
    "id": "area07_trainer_sch_child_m",
    "name": "Alain",
    "class": "STUDENT",
-   "sprite": "school_kid_m",
+   "sprite": "sd_florian-s",
    "sheet": "kx_school_boy_t",
    "team": [
     339
@@ -1511,7 +1511,7 @@
    "id": "area07_trainer_sch_young_f",
    "name": "Lorena",
    "class": "STUDENT",
-   "sprite": "b2_school_kid_f",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_school_girl_t",
    "team": [
     856
@@ -1590,7 +1590,7 @@
    "id": "area07_trainer_sch_young_m",
    "name": "Rodrigo",
    "class": "STUDENT",
-   "sprite": "b2_school_kid_m",
+   "sprite": "sd_florian-s",
    "sheet": "kx_school_boy_t",
    "team": [
     96,
@@ -1667,7 +1667,7 @@
    "id": "area07_trainer_sch_child_f",
    "name": "Elia",
    "class": "STUDENT",
-   "sprite": "school_kid_f",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_school_girl_t",
    "team": [
     280
@@ -1692,7 +1692,7 @@
    "id": "area07_trainer_sch_young_f_1",
    "name": "Adriana",
    "class": "STUDENT",
-   "sprite": "b2_school_kid_f",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_school_girl_t",
    "team": [
     90,
@@ -1719,7 +1719,7 @@
    "id": "area07_trainer_sch_girl_1",
    "name": "Vega",
    "class": "STUDENT",
-   "sprite": "exdy_schoolgirl",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_schoolgirl",
    "team": [
     973
@@ -1850,7 +1850,7 @@
    "id": "area08_trainer_sch_girl",
    "name": "Martina",
    "class": "STUDENT",
-   "sprite": "exdy_schoolgirl",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_schoolgirl",
    "team": [
     846
@@ -1875,7 +1875,7 @@
    "id": "area08_trainer_sch_young_m_1",
    "name": "Miguel",
    "class": "STUDENT",
-   "sprite": "b2_school_kid_m",
+   "sprite": "sd_florian-s",
    "sheet": "kx_school_boy_t",
    "team": [
     739
@@ -2077,7 +2077,7 @@
    "id": "area08_trainer_sch_girl_1",
    "name": "Nora",
    "class": "STUDENT",
-   "sprite": "exdy_schoolgirl",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_schoolgirl",
    "team": [
     370
@@ -2102,7 +2102,7 @@
    "id": "area08_trainer_sch_boy_1",
    "name": "Rayan",
    "class": "STUDENT",
-   "sprite": "exdy_schoolboy",
+   "sprite": "sd_florian-s",
    "sheet": "kx_schoolboy",
    "team": [
     50,
@@ -2179,7 +2179,7 @@
    "id": "area08_trainer_sch_young_f_1",
    "name": "Clara",
    "class": "STUDENT",
-   "sprite": "b2_school_kid_f",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_school_girl_t",
    "team": [
     187,
@@ -2208,7 +2208,7 @@
    "id": "area08_trainer_sch_middle_f",
    "name": "Cristina",
    "class": "STUDENT",
-   "sprite": "exdy_schoolgirl",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_schoolgirl",
    "team": [
     92,
@@ -2287,7 +2287,7 @@
    "id": "area09_trainer_sch_young_m_2",
    "name": "Yeray",
    "class": "STUDENT",
-   "sprite": "b2_school_kid_m",
+   "sprite": "sd_florian-s",
    "sheet": "kx_school_boy_t",
    "team": [
     661
@@ -2312,7 +2312,7 @@
    "id": "area09_trainer_sch_young_f_2",
    "name": "Aroa",
    "class": "STUDENT",
-   "sprite": "b2_school_kid_f",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_school_girl_t",
    "team": [
     353
@@ -2337,7 +2337,7 @@
    "id": "area09_trainer_sch_middle_f_1",
    "name": "Elena",
    "class": "STUDENT",
-   "sprite": "exdy_schoolgirl",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_schoolgirl",
    "team": [
     179
@@ -2387,7 +2387,7 @@
    "id": "area09_trainer_sch_girl_1",
    "name": "Maya",
    "class": "STUDENT",
-   "sprite": "exdy_schoolgirl",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_schoolgirl",
    "team": [
     753
@@ -2512,7 +2512,7 @@
    "id": "area09_trainer_sch_boy_2",
    "name": "Leo",
    "class": "STUDENT",
-   "sprite": "exdy_schoolboy",
+   "sprite": "sd_florian-s",
    "sheet": "kx_schoolboy",
    "team": [
     871
@@ -2537,7 +2537,7 @@
    "id": "area09_trainer_sch_girl_2",
    "name": "Maren",
    "class": "STUDENT",
-   "sprite": "exdy_schoolgirl",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_schoolgirl",
    "team": [
     25,
@@ -2616,7 +2616,7 @@
    "id": "area09_trainer_sch_senior_f_1",
    "name": "Isabel",
    "class": "STUDENT",
-   "sprite": "exdy_schoolgirl",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_schoolgirl",
    "team": [
     854
@@ -2641,7 +2641,7 @@
    "id": "area09_trainer_sch_senior_m_1",
    "name": "Enrique",
    "class": "STUDENT",
-   "sprite": "exdy_schoolboy",
+   "sprite": "sd_florian-s",
    "sheet": "kx_teenager",
    "team": [
     204,
@@ -2770,7 +2770,7 @@
    "id": "area09_trainer_sch_middle_m_2",
    "name": "Alfredo",
    "class": "STUDENT",
-   "sprite": "exdy_schoolboy",
+   "sprite": "sd_florian-s",
    "sheet": "kx_schoolboy",
    "team": [
     129,
@@ -2797,7 +2797,7 @@
    "id": "area09_trainer_sch_middle_f_2",
    "name": "Nuria",
    "class": "STUDENT",
-   "sprite": "exdy_schoolgirl",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_schoolgirl",
    "team": [
     206
@@ -2976,7 +2976,7 @@
    "id": "area10_trainer_sch_middle_m",
    "name": "Luis",
    "class": "STUDENT",
-   "sprite": "exdy_schoolboy",
+   "sprite": "sd_florian-s",
    "sheet": "kx_schoolboy",
    "team": [
     550,
@@ -3028,7 +3028,7 @@
    "id": "area10_trainer_sch_middle_f",
    "name": "Raquel",
    "class": "STUDENT",
-   "sprite": "exdy_schoolgirl",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_schoolgirl",
    "team": [
     422,
@@ -3134,7 +3134,7 @@
    "id": "area10_trainer_sch_young_f",
    "name": "Belen",
    "class": "STUDENT",
-   "sprite": "b2_school_kid_f",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_school_girl_t",
    "team": [
     951,
@@ -3186,7 +3186,7 @@
    "id": "area10_trainer_sch_young_m",
    "name": "Ismael",
    "class": "STUDENT",
-   "sprite": "b2_school_kid_m",
+   "sprite": "sd_florian-s",
    "sheet": "kx_school_boy_t",
    "team": [
     692
@@ -3238,7 +3238,7 @@
    "id": "area11_trainer_sch_child_m",
    "name": "Yassin",
    "class": "STUDENT",
-   "sprite": "school_kid_m",
+   "sprite": "sd_florian-s",
    "sheet": "kx_school_boy_t",
    "team": [
     769,
@@ -3292,7 +3292,7 @@
    "id": "area11_trainer_sch_young_f",
    "name": "Abril",
    "class": "STUDENT",
-   "sprite": "b2_school_kid_f",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_school_girl_t",
    "team": [
     336
@@ -3467,7 +3467,7 @@
    "id": "area12_trainer_sch_girl",
    "name": "Coral",
    "class": "STUDENT",
-   "sprite": "exdy_schoolgirl",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_schoolgirl",
    "team": [
     702
@@ -3492,7 +3492,7 @@
    "id": "area12_trainer_sch_middle_m",
    "name": "Emilio",
    "class": "STUDENT",
-   "sprite": "exdy_schoolboy",
+   "sprite": "sd_florian-s",
    "sheet": "kx_schoolboy",
    "team": [
     2057
@@ -3725,7 +3725,7 @@
    "id": "area19_trainer_sch_young_m",
    "name": "Vidal",
    "class": "STUDENT",
-   "sprite": "b2_school_kid_m",
+   "sprite": "sd_florian-s",
    "sheet": "kx_school_boy_t",
    "team": [
     454,
@@ -3829,7 +3829,7 @@
    "id": "area13_trainer_sch_boy",
    "name": "Unai",
    "class": "STUDENT",
-   "sprite": "exdy_schoolboy",
+   "sprite": "sd_florian-s",
    "sheet": "kx_schoolboy",
    "team": [
     189,
@@ -3858,7 +3858,7 @@
    "id": "area13_trainer_sch_girl",
    "name": "Malak",
    "class": "STUDENT",
-   "sprite": "exdy_schoolgirl",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_schoolgirl",
    "team": [
     778
@@ -3883,7 +3883,7 @@
    "id": "area14_trainer_sch_middle_m",
    "name": "Ernesto",
    "class": "STUDENT",
-   "sprite": "exdy_schoolboy",
+   "sprite": "sd_florian-s",
    "sheet": "kx_schoolboy",
    "team": [
     916,
@@ -4010,7 +4010,7 @@
    "id": "area14_trainer_sch_young_f",
    "name": "Esther",
    "class": "STUDENT",
-   "sprite": "b2_school_kid_f",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_school_girl_t",
    "team": [
     192,
@@ -4139,7 +4139,7 @@
    "id": "area14_trainer_sch_young_f_1",
    "name": "Aitana",
    "class": "STUDENT",
-   "sprite": "b2_school_kid_f",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_school_girl_t",
    "team": [
     549,
@@ -4220,7 +4220,7 @@
    "id": "area14_trainer_sch_middle_m_1",
    "name": "Lorenzo",
    "class": "STUDENT",
-   "sprite": "exdy_schoolboy",
+   "sprite": "sd_florian-s",
    "sheet": "kx_schoolboy",
    "team": [
     456,
@@ -4247,7 +4247,7 @@
    "id": "area14_trainer_sch_middle_f_1",
    "name": "Veronica",
    "class": "STUDENT",
-   "sprite": "exdy_schoolgirl",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_schoolgirl",
    "team": [
     820,
@@ -4324,7 +4324,7 @@
    "id": "area14_trainer_sch_young_m_2",
    "name": "Gerard",
    "class": "STUDENT",
-   "sprite": "b2_school_kid_m",
+   "sprite": "sd_florian-s",
    "sheet": "kx_school_boy_t",
    "team": [
     7044,
@@ -4351,7 +4351,7 @@
    "id": "area14_trainer_sch_young_f_2",
    "name": "Judith",
    "class": "STUDENT",
-   "sprite": "b2_school_kid_f",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_school_girl_t",
    "team": [
     963
@@ -4476,7 +4476,7 @@
    "id": "area15_trainer_sch_middle_m",
    "name": "Xavier",
    "class": "STUDENT",
-   "sprite": "exdy_schoolboy",
+   "sprite": "sd_florian-s",
    "sheet": "kx_schoolboy",
    "team": [
     281,
@@ -4555,7 +4555,7 @@
    "id": "area15_trainer_sch_young_m_1",
    "name": "Felix",
    "class": "STUDENT",
-   "sprite": "b2_school_kid_m",
+   "sprite": "sd_florian-s",
    "sheet": "kx_school_boy_t",
    "team": [
     192
@@ -4580,7 +4580,7 @@
    "id": "area15_trainer_sch_young_f_1",
    "name": "Petra",
    "class": "STUDENT",
-   "sprite": "b2_school_kid_f",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_school_girl_t",
    "team": [
     955,
@@ -4607,7 +4607,7 @@
    "id": "area15_trainer_sch_young_m",
    "name": "Valentin",
    "class": "STUDENT",
-   "sprite": "b2_school_kid_m",
+   "sprite": "sd_florian-s",
    "sheet": "kx_school_boy_t",
    "team": [
     946
@@ -4657,7 +4657,7 @@
    "id": "area15_trainer_sch_senior_m_1",
    "name": "Jorge",
    "class": "STUDENT",
-   "sprite": "exdy_schoolboy",
+   "sprite": "sd_florian-s",
    "sheet": "kx_teenager",
    "team": [
     775
@@ -4682,7 +4682,7 @@
    "id": "area15_trainer_sch_senior_f_1",
    "name": "Mercedes",
    "class": "STUDENT",
-   "sprite": "exdy_schoolgirl",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_schoolgirl",
    "team": [
     953
@@ -4761,7 +4761,7 @@
    "id": "area16_trainer_sch_young_f",
    "name": "Beatriz",
    "class": "STUDENT",
-   "sprite": "b2_school_kid_f",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_school_girl_t",
    "team": [
     594
@@ -4886,7 +4886,7 @@
    "id": "area16_trainer_sch_middle_f",
    "name": "Monica",
    "class": "STUDENT",
-   "sprite": "exdy_schoolgirl",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_schoolgirl",
    "team": [
     422
@@ -4965,7 +4965,7 @@
    "id": "area16_trainer_sch_senior_m",
    "name": "Ramon",
    "class": "STUDENT",
-   "sprite": "exdy_schoolboy",
+   "sprite": "sd_florian-s",
    "sheet": "kx_teenager",
    "team": [
     627,
@@ -4992,7 +4992,7 @@
    "id": "area16_trainer_sch_senior_f",
    "name": "Rosario",
    "class": "STUDENT",
-   "sprite": "exdy_schoolgirl",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_schoolgirl",
    "team": [
     741,
@@ -5048,7 +5048,7 @@
    "id": "area17_trainer_sch_child_m",
    "name": "Mark",
    "class": "STUDENT",
-   "sprite": "school_kid_m",
+   "sprite": "sd_florian-s",
    "sheet": "kx_school_boy_t",
    "team": [
     59,
@@ -5077,7 +5077,7 @@
    "id": "area17_trainer_sch_child_f",
    "name": "Triana",
    "class": "STUDENT",
-   "sprite": "school_kid_f",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_school_girl_t",
    "team": [
     575
@@ -5102,7 +5102,7 @@
    "id": "area17_trainer_sch_middle_f_1",
    "name": "Silvia",
    "class": "STUDENT",
-   "sprite": "exdy_schoolgirl",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_schoolgirl",
    "team": [
     949
@@ -5127,7 +5127,7 @@
    "id": "area17_trainer_sch_middle_m",
    "name": "Mihai",
    "class": "STUDENT",
-   "sprite": "exdy_schoolboy",
+   "sprite": "sd_florian-s",
    "sheet": "kx_schoolboy",
    "team": [
     297
@@ -5152,7 +5152,7 @@
    "id": "area17_trainer_sch_girl",
    "name": "Alma",
    "class": "STUDENT",
-   "sprite": "exdy_schoolgirl",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_schoolgirl",
    "team": [
     354,
@@ -5179,7 +5179,7 @@
    "id": "area17_trainer_sch_middle_m_1",
    "name": "Abraham",
    "class": "STUDENT",
-   "sprite": "exdy_schoolboy",
+   "sprite": "sd_florian-s",
    "sheet": "kx_schoolboy",
    "team": [
     332,
@@ -5312,7 +5312,7 @@
    "id": "area17_trainer_sch_child_m_1",
    "name": "Denis",
    "class": "STUDENT",
-   "sprite": "school_kid_m",
+   "sprite": "sd_florian-s",
    "sheet": "kx_school_boy_t",
    "team": [
     860,
@@ -5364,7 +5364,7 @@
    "id": "area17_trainer_sch_boy_1",
    "name": "Max",
    "class": "STUDENT",
-   "sprite": "exdy_schoolboy",
+   "sprite": "sd_florian-s",
    "sheet": "kx_schoolboy",
    "team": [
     435,
@@ -5391,7 +5391,7 @@
    "id": "area17_trainer_sch_girl_1",
    "name": "Jana",
    "class": "STUDENT",
-   "sprite": "exdy_schoolgirl",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_schoolgirl",
    "team": [
     196,
@@ -5620,7 +5620,7 @@
    "id": "area17_trainer_sch_middle_f",
    "name": "Sandra",
    "class": "STUDENT",
-   "sprite": "exdy_schoolgirl",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_schoolgirl",
    "team": [
     242
@@ -5645,7 +5645,7 @@
    "id": "area17_trainer_sch_boy",
    "name": "Teo",
    "class": "STUDENT",
-   "sprite": "exdy_schoolboy",
+   "sprite": "sd_florian-s",
    "sheet": "kx_schoolboy",
    "team": [
     2056
@@ -5720,7 +5720,7 @@
    "id": "area12_trainer_sch_senior_m",
    "name": "Vicente",
    "class": "STUDENT",
-   "sprite": "exdy_schoolboy",
+   "sprite": "sd_florian-s",
    "sheet": "kx_teenager",
    "team": [
     94,
@@ -5749,7 +5749,7 @@
    "id": "area12_trainer_sch_senior_f",
    "name": "Maria",
    "class": "STUDENT",
-   "sprite": "exdy_schoolgirl",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_schoolgirl",
    "team": [
     217,
@@ -5776,7 +5776,7 @@
    "id": "area11_trainer_sch_young_m_1",
    "name": "Leandro",
    "class": "STUDENT",
-   "sprite": "b2_school_kid_m",
+   "sprite": "sd_florian-s",
    "sheet": "kx_school_boy_t",
    "team": [
     429
@@ -5801,7 +5801,7 @@
    "id": "area18_trainer_sch_young_m",
    "name": "Aimar",
    "class": "STUDENT",
-   "sprite": "b2_school_kid_m",
+   "sprite": "sd_florian-s",
    "sheet": "kx_school_boy_t",
    "team": [
     212,
@@ -5880,7 +5880,7 @@
    "id": "area18_trainer_sch_senior_m",
    "name": "Jose",
    "class": "STUDENT",
-   "sprite": "exdy_schoolboy",
+   "sprite": "sd_florian-s",
    "sheet": "kx_teenager",
    "team": [
     918,
@@ -5907,7 +5907,7 @@
    "id": "area18_trainer_sch_middle_f",
    "name": "Natalia",
    "class": "STUDENT",
-   "sprite": "exdy_schoolgirl",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_schoolgirl",
    "team": [
     927
@@ -5986,7 +5986,7 @@
    "id": "area18_trainer_sch_senior_f",
    "name": "Dolores",
    "class": "STUDENT",
-   "sprite": "exdy_schoolgirl",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_schoolgirl",
    "team": [
     113
@@ -6090,7 +6090,7 @@
    "id": "area11_trainer_sch_young_m",
    "name": "Ricardo",
    "class": "STUDENT",
-   "sprite": "b2_school_kid_m",
+   "sprite": "sd_florian-s",
    "sheet": "kx_school_boy_t",
    "team": [
     763,
@@ -6192,7 +6192,7 @@
    "id": "area19_trainer_sch_young_f",
    "name": "Valeria",
    "class": "STUDENT",
-   "sprite": "b2_school_kid_f",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_school_girl_t",
    "team": [
     571,
@@ -6250,7 +6250,7 @@
    "id": "area19_trainer_sch_middle_m",
    "name": "Eduardo",
    "class": "STUDENT",
-   "sprite": "exdy_schoolboy",
+   "sprite": "sd_florian-s",
    "sheet": "kx_schoolboy",
    "team": [
     855,
@@ -6489,7 +6489,7 @@
    "id": "area20_trainer_sch_young_f",
    "name": "Jimena",
    "class": "STUDENT",
-   "sprite": "b2_school_kid_f",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_school_girl_t",
    "team": [
     952,
@@ -6516,7 +6516,7 @@
    "id": "area20_trainer_sch_young_m",
    "name": "Stefan",
    "class": "STUDENT",
-   "sprite": "b2_school_kid_m",
+   "sprite": "sd_florian-s",
    "sheet": "kx_school_boy_t",
    "team": [
     861
@@ -6618,7 +6618,7 @@
    "id": "area21_trainer_sch_boy",
    "name": "Aleix",
    "class": "STUDENT",
-   "sprite": "exdy_schoolboy",
+   "sprite": "sd_florian-s",
    "sheet": "kx_schoolboy",
    "team": [
     920,
@@ -6645,7 +6645,7 @@
    "id": "area21_trainer_sch_senior_m",
    "name": "Pedro",
    "class": "STUDENT",
-   "sprite": "exdy_schoolboy",
+   "sprite": "sd_florian-s",
    "sheet": "kx_teenager",
    "team": [
     765,
@@ -6672,7 +6672,7 @@
    "id": "area21_trainer_sch_girl",
    "name": "Naia",
    "class": "STUDENT",
-   "sprite": "exdy_schoolgirl",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_schoolgirl",
    "team": [
     754
@@ -6726,7 +6726,7 @@
    "id": "area21_trainer_sch_young_f",
    "name": "Victoria",
    "class": "STUDENT",
-   "sprite": "b2_school_kid_f",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_school_girl_t",
    "team": [
     763
@@ -6851,7 +6851,7 @@
    "id": "area22_trainer_sch_child_m",
    "name": "Ali",
    "class": "STUDENT",
-   "sprite": "school_kid_m",
+   "sprite": "sd_florian-s",
    "sheet": "kx_school_boy_t",
    "team": [
     939
@@ -6903,7 +6903,7 @@
    "id": "area22_trainer_sch_senior_f",
    "name": "Ana Maria",
    "class": "STUDENT",
-   "sprite": "exdy_schoolgirl",
+   "sprite": "sd_juliana-s",
    "sheet": "kx_schoolgirl",
    "team": [
     94,

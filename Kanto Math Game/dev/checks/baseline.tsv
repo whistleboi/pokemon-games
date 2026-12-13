@@ -247,7 +247,7 @@ quest_book_sinnoh	58	2026-11-24
 reach_rides	9	2026-11-24
 region_dex	17	2026-11-24
 region_followers	10	2026-11-24
-rides	11	2026-12-12
+rides	29	2026-12-12
 rivals	17	2026-11-24
 room_light	13	2026-11-24
 rotom_forms	11	2026-11-24
@@ -330,7 +330,7 @@ paldea_centers	2	2026-12-12
 paldea_lp	37	2026-12-12
 paldea_raids	33	2026-12-12
 canon_species_paldea	2	2026-12-12
-journal_paldea	26	2026-12-12
+journal_paldea	41	2026-12-12
 paldea_bosses	56	2026-12-12
 paldea_ways	32	2026-12-12
 paldea_rides	41	2026-12-12
