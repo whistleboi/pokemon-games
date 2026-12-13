@@ -165,13 +165,11 @@ def cogita_sheet():
 
 
 def main():
-    swap(os.path.join(REFS, "rye_battle_sprite.png"), os.path.join(T, "ress.png"), ress)
-    swap(os.path.join(REFS, "rye_battle_sprite.png"), os.path.join(T, "security.png"), security)
+    # (ress, security and mai are Showdown's own pictures since 12-12: see CREDITS.md; their recolours above are kept, unused)
     swap(os.path.join(T, "ninja_boy.png"), os.path.join(T, "beni.png"), beni)
     swap(os.path.join(REFS, "cogita_base_lady.png"), os.path.join(T, "cogita.png"), cogita, cut=cogita_cut)
-    swap(os.path.join(T, "b2_battle_girl.png"), os.path.join(T, "mai.png"), mai)
     cogita_sheet()
-    print("ress, security, beni, cogita (+ her walking sheet)")
+    print("beni, cogita (+ her walking sheet)")
 
 
 if __name__ == "__main__":

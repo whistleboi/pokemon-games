@@ -637,7 +637,7 @@ _people(_2f, "ALOLA_SCHOOL_56", {
          "condition": ["al_school_tm", "not:al_school_done"],
          "event": {"lines": ["Emily: You beat all four of my students! Now a test from the teacher herself!"],
                    "flag": "al_school_done",
-                   "battle": _fight("Teacher Emily", "TEACHER", "ss_teacher.png", [728], [10],
+                   "battle": _fight("Teacher Emily", "TEACHER", "sm_teacher_gen7.png", [728], [10],
                                     {722: ["TACKLE", "LEAFAGE"], 725: ["SCRATCH", "EMBER"], 728: ["POUND", "WATER-GUN"]},
                                     "Emily: Top marks! You're ready for the island challenge.", balls=3,
                                     team_choice=_EMILY)}},
@@ -2937,7 +2937,7 @@ for _n, _f, _t, _l, _at in _DOCK_FOES:
     _x, _y = _open_near("AETHER_DOCKS", *_at)
     _add_person(AETHER_PARADISE, _x, _y, _aether_trainer(
         _f, _EMPLOYEE_M if _n % 2 else _EMPLOYEE_F, ["Employee: Intruders! The president's orders - nobody gets through!"],
-        _ab("Aether Employee", "AETHER_EMPLOYEE", "sm_scientist_gen7.png", _t, _l),
+        _ab("Aether Employee", "AETHER_EMPLOYEE", "sm_aetheremployee.png" if _n % 2 else "sm_aetheremployeef.png", _t, _l),
         "Employee: ...Go on, then. You won't get past the Branch Chief."))
 _DOCKS_CLEAR = [f for _n, f, _t, _l, _at in _DOCK_FOES]
 _bar(AETHER_PARADISE, _tiles(AETHER_PARADISE, "D"), _DOCKS_CLEAR, ["Employee: The lift's locked down! Not one step further!"])
@@ -2983,11 +2983,11 @@ for _n, _f, _t, _l in ((2, "al_a2_hall1", [2016], [41]), (3, "al_a2_hall2", [82]
     _gp = next(p for p in GEO["AETHER_B2F_HALL"]["people"] if p["n"] == _n)
     _add_person(_hall, *_open_near("AETHER_B2F_HALL", _gp["x"], _gp["y"]), _aether_trainer(
         _f, _EMPLOYEE_F if _n % 2 else _EMPLOYEE_M, ["Employee: The labs are classified! Halt!"],
-        _ab("Aether Employee", "AETHER_EMPLOYEE", "sm_scientist_gen7.png", _t, _l), "Employee: The files... they're in Lab B."))
+        _ab("Aether Employee", "AETHER_EMPLOYEE", "sm_aetheremployeef.png" if _n % 2 else "sm_aetheremployee.png", _t, _l), "Employee: The files... they're in Lab B."))
 _add_person(AETHER_PARADISE["rooms"]["lab_b"], *_open_near("AETHER_LAB_B", 7, 12), _aether_trainer(
     "al_a2_labb", _EMPLOYEE_M, ["Employees: The Cosmog files are ours! Both of us - get them!"],
-    _ab("Aether Employee", "AETHER_EMPLOYEE", "sm_scientist_gen7.png", [367], [41],
-        battle_options={"double": True, "second_trainer": _ab("Aether Employee", "AETHER_EMPLOYEE", "sm_scientist_gen7.png",
+    _ab("Aether Employee", "AETHER_EMPLOYEE", "sm_aetheremployee.png", [367], [41],
+        battle_options={"double": True, "second_trainer": _ab("Aether Employee", "AETHER_EMPLOYEE", "sm_aetheremployeef.png",
                                                                [368], [41])}),
     "Employee: The files say it all: Cosmog, the Ultra Beasts... the president wants them all."))
 _add_person(AETHER_PARADISE["rooms"]["lab_b"], *_open_near("AETHER_LAB_B", 4, 14), [
@@ -3012,9 +3012,9 @@ for _xy, _f, (_t1, _l1), (_t2, _l2) in (((58, 44), "al_a2_multi1", ([345], [41])
                                         ((68, 44), "al_a2_multi2", ([126, 229], [42, 42]), ([125, 310], [42, 42]))):
     _add_person(_ent, *_open_near("AETHER_PARADISE", *_xy), _aether_trainer(
         _f, _EMPLOYEE_M, ["Employees: Two of us, two of you? Fine - Hau, is it? You're going down too!"],
-        _ab("Aether Employee", "AETHER_EMPLOYEE", "sm_scientist_gen7.png", _t1, _l1,
+        _ab("Aether Employee", "AETHER_EMPLOYEE", "sm_aetheremployee.png", _t1, _l1,
             battle_options={"double": True, "partner": _HAU_PARTNER,
-                            "second_trainer": _ab("Aether Employee", "AETHER_EMPLOYEE", "sm_scientist_gen7.png", _t2, _l2)}),
+                            "second_trainer": _ab("Aether Employee", "AETHER_EMPLOYEE", "sm_aetheremployeef.png", _t2, _l2)}),
         "Employee: ...The Branch Chief still holds the north doors.", cond=(AETHER2, "al_a2_wicke")))
 _add_person(_ent, *_open_near("AETHER_PARADISE", 63, 40), _aether_trainer(
     "al_faba2", "sheet:al_aether_m.png",
@@ -3025,7 +3025,7 @@ _add_person(_ent, *_open_near("AETHER_PARADISE", 63, 40), _aether_trainer(
          779: ["AQUA-JET", "CRUNCH", "PSYCHIC-FANGS", "WATERFALL"], 97: ["PSYCHIC", "HYPNOSIS", "FOCUS-BLAST", "NIGHTMARE"]},
         is_boss_battle=True, rewards={"balls": 4},
         battle_options={"double": True, "partner": _GLADION_PARTNER,
-                        "second_trainer": _ab("Aether Employee", "AETHER_EMPLOYEE", "sm_scientist_gen7.png", [166, 247], [42, 42],
+                        "second_trainer": _ab("Aether Employee", "AETHER_EMPLOYEE", "sm_aetheremployee.png", [166, 247], [42, 42],
                                               {166: ["LIGHT-SCREEN", "REFLECT", "BUG-BUZZ", "AIR-SLASH"], 247: ["SNARL"]})}),
     "Faba: Fine! Take the key - the president's mansion is yours to fall in. Hmph!",
     cond=(AETHER2, "al_a2_multi1", "al_a2_multi2")))
@@ -4563,7 +4563,7 @@ _add_person(ROCKET_CASTLE, *_open_near("CASTLE_COURT", 63, 30), _rr_fight(
     "al_rr_faba1", _FABA, ["Faba: The Foundation abandoned me - Team Rainbow Rocket did not! You and the girl? Then my partner and I!"],
     dict(_rr(561, "Aether Branch Chief Faba", "AETHER_BRANCH_CHIEF", "faba.png", is_boss_battle=True),
          battle_options={"double": True, "partner": _LILLIE_PARTNER,
-                         "second_trainer": _rr(544, "Aether Foundation Employee", "AETHER_EMPLOYEE", "sm_scientist_gen7.png")}),
+                         "second_trainer": _rr(544, "Aether Foundation Employee", "AETHER_EMPLOYEE", "sm_aetheremployee.png")}),
     "Faba: Not over! Not over yet!", cond=_COURT4))
 _add_person(ROCKET_CASTLE, *_open_near("CASTLE_COURT", 66, 28), _rr_fight(
     "al_rr_faba2", _FABA, ["Faba: Again! Just you and me - the great Faba!"],
