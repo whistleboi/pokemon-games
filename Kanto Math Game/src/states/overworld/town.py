@@ -283,6 +283,10 @@ class CityState(TownMenu, TownStory, KantoTown, JohtoTown, GameState):
         )
 
     def visit_contest_hall(self):
+        if self.game.story_manager.get_current_region() == "SINNOH":   # (Platinum's Super Contest: Sinnoh gap G8, 12-14)
+            from src.states.super_contest import SuperContestHallState
+            self.game.change_state(SuperContestHallState(self.game, self))
+            return
         from src.states.contest import ContestHallState
         self.game.change_state(ContestHallState(self.game, self))
 

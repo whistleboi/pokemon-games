@@ -1,0 +1,2373 @@
+{
+ "_source": "Bulbapedia (Accessory, Visual Competition, Amity Square, Veilstone City, Pick a Peck of Colors Flower Shop, Jubilife TV, Pastoria City, Keira pages, read 12-14) and Platinum's own text (msgdata banks 23/31/128/148/160/226/475/572). Sinnoh canon gap G8-2.",
+ "themes": [
+  "Bright",
+  "Colorful",
+  "Created",
+  "Festive",
+  "Flexible",
+  "Gaudy",
+  "Intangible",
+  "Natural",
+  "Relaxed",
+  "Shapely",
+  "Sharp",
+  "Solid"
+ ],
+ "rank_themes": {
+  "NORMAL": [
+   "Colorful",
+   "Natural",
+   "Created"
+  ],
+  "GREAT": [
+   "Shapely",
+   "Sharp",
+   "Solid"
+  ],
+  "ULTRA": [
+   "Bright",
+   "Gaudy",
+   "Flexible"
+  ],
+  "MASTER": [
+   "Festive",
+   "Intangible",
+   "Relaxed"
+  ]
+ },
+ "rank_slots": {
+  "NORMAL": 5,
+  "GREAT": 10,
+  "ULTRA": 15,
+  "MASTER": 20
+ },
+ "condition_hearts": {
+  "NORMAL": [
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   70,
+   80
+  ],
+  "GREAT": [
+   90,
+   110,
+   130,
+   150,
+   170,
+   190,
+   210,
+   230
+  ],
+  "ULTRA": [
+   170,
+   200,
+   230,
+   260,
+   290,
+   320,
+   350,
+   380
+  ],
+  "MASTER": [
+   320,
+   360,
+   400,
+   440,
+   480,
+   520,
+   560,
+   600
+  ]
+ },
+ "dress_hearts": {
+  "NORMAL": [
+   1,
+   3,
+   5,
+   8
+  ],
+  "GREAT": [
+   1,
+   5,
+   10,
+   15
+  ],
+  "ULTRA": [
+   1,
+   7,
+   15,
+   23
+  ],
+  "MASTER": [
+   1,
+   10,
+   20,
+   30
+  ]
+ },
+ "accessories": {
+  "White Fluff": {
+   "n": 0,
+   "page": 1,
+   "max": 9,
+   "scores": {
+    "Bright": 2,
+    "Colorful": 1,
+    "Created": 0,
+    "Festive": 1,
+    "Flexible": 2,
+    "Gaudy": 1,
+    "Intangible": 1,
+    "Natural": 2,
+    "Relaxed": 0,
+    "Shapely": 1,
+    "Sharp": 0,
+    "Solid": 1
+   }
+  },
+  "Yellow Fluff": {
+   "n": 1,
+   "page": 1,
+   "max": 9,
+   "scores": {
+    "Bright": 2,
+    "Colorful": 2,
+    "Created": 0,
+    "Festive": 1,
+    "Flexible": 2,
+    "Gaudy": 1,
+    "Intangible": 1,
+    "Natural": 2,
+    "Relaxed": 1,
+    "Shapely": 1,
+    "Sharp": 0,
+    "Solid": 1
+   }
+  },
+  "Pink Fluff": {
+   "n": 2,
+   "page": 1,
+   "max": 9,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 2,
+    "Created": 0,
+    "Festive": 1,
+    "Flexible": 2,
+    "Gaudy": 1,
+    "Intangible": 1,
+    "Natural": 2,
+    "Relaxed": 1,
+    "Shapely": 1,
+    "Sharp": 0,
+    "Solid": 1
+   }
+  },
+  "Brown Fluff": {
+   "n": 3,
+   "page": 1,
+   "max": 9,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 2,
+    "Created": 0,
+    "Festive": 1,
+    "Flexible": 2,
+    "Gaudy": 1,
+    "Intangible": 1,
+    "Natural": 2,
+    "Relaxed": 2,
+    "Shapely": 1,
+    "Sharp": 0,
+    "Solid": 1
+   }
+  },
+  "Black Fluff": {
+   "n": 4,
+   "page": 1,
+   "max": 9,
+   "scores": {
+    "Bright": 0,
+    "Colorful": 2,
+    "Created": 0,
+    "Festive": 1,
+    "Flexible": 2,
+    "Gaudy": 1,
+    "Intangible": 1,
+    "Natural": 2,
+    "Relaxed": 2,
+    "Shapely": 1,
+    "Sharp": 0,
+    "Solid": 1
+   }
+  },
+  "Orange Fluff": {
+   "n": 5,
+   "page": 1,
+   "max": 9,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 2,
+    "Created": 0,
+    "Festive": 1,
+    "Flexible": 2,
+    "Gaudy": 1,
+    "Intangible": 1,
+    "Natural": 2,
+    "Relaxed": 1,
+    "Shapely": 1,
+    "Sharp": 0,
+    "Solid": 1
+   }
+  },
+  "Round Pebble": {
+   "n": 6,
+   "page": 2,
+   "max": 9,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 1,
+    "Created": 1,
+    "Festive": 1,
+    "Flexible": 0,
+    "Gaudy": 2,
+    "Intangible": 0,
+    "Natural": 1,
+    "Relaxed": 1,
+    "Shapely": 2,
+    "Sharp": 0,
+    "Solid": 2
+   }
+  },
+  "Glitter Boulder": {
+   "n": 7,
+   "page": 2,
+   "max": 9,
+   "scores": {
+    "Bright": 2,
+    "Colorful": 1,
+    "Created": 1,
+    "Festive": 2,
+    "Flexible": 0,
+    "Gaudy": 2,
+    "Intangible": 0,
+    "Natural": 1,
+    "Relaxed": 0,
+    "Shapely": 2,
+    "Sharp": 0,
+    "Solid": 2
+   }
+  },
+  "Snaggy Pebble": {
+   "n": 8,
+   "page": 2,
+   "max": 9,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 0,
+    "Created": 0,
+    "Festive": 0,
+    "Flexible": 0,
+    "Gaudy": 1,
+    "Intangible": 0,
+    "Natural": 2,
+    "Relaxed": 1,
+    "Shapely": 2,
+    "Sharp": 0,
+    "Solid": 2
+   }
+  },
+  "Jagged Boulder": {
+   "n": 9,
+   "page": 2,
+   "max": 9,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 0,
+    "Created": 0,
+    "Festive": 0,
+    "Flexible": 0,
+    "Gaudy": 1,
+    "Intangible": 0,
+    "Natural": 2,
+    "Relaxed": 2,
+    "Shapely": 2,
+    "Sharp": 0,
+    "Solid": 2
+   }
+  },
+  "Black Pebble": {
+   "n": 10,
+   "page": 2,
+   "max": 9,
+   "scores": {
+    "Bright": 0,
+    "Colorful": 2,
+    "Created": 1,
+    "Festive": 1,
+    "Flexible": 0,
+    "Gaudy": 2,
+    "Intangible": 0,
+    "Natural": 1,
+    "Relaxed": 2,
+    "Shapely": 2,
+    "Sharp": 0,
+    "Solid": 2
+   }
+  },
+  "Mini Pebble": {
+   "n": 11,
+   "page": 2,
+   "max": 9,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 1,
+    "Created": 1,
+    "Festive": 1,
+    "Flexible": 0,
+    "Gaudy": 2,
+    "Intangible": 0,
+    "Natural": 1,
+    "Relaxed": 1,
+    "Shapely": 2,
+    "Sharp": 0,
+    "Solid": 2
+   }
+  },
+  "Pink Scale": {
+   "n": 12,
+   "page": 3,
+   "max": 9,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 2,
+    "Created": 0,
+    "Festive": 1,
+    "Flexible": 1,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 2,
+    "Relaxed": 1,
+    "Shapely": 1,
+    "Sharp": 1,
+    "Solid": 2
+   }
+  },
+  "Blue Scale": {
+   "n": 13,
+   "page": 3,
+   "max": 9,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 2,
+    "Created": 0,
+    "Festive": 1,
+    "Flexible": 1,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 2,
+    "Relaxed": 2,
+    "Shapely": 1,
+    "Sharp": 2,
+    "Solid": 2
+   }
+  },
+  "Green Scale": {
+   "n": 14,
+   "page": 3,
+   "max": 9,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 2,
+    "Created": 0,
+    "Festive": 1,
+    "Flexible": 1,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 2,
+    "Relaxed": 1,
+    "Shapely": 1,
+    "Sharp": 0,
+    "Solid": 2
+   }
+  },
+  "Purple Scale": {
+   "n": 15,
+   "page": 3,
+   "max": 9,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 2,
+    "Created": 0,
+    "Festive": 1,
+    "Flexible": 1,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 2,
+    "Relaxed": 1,
+    "Shapely": 1,
+    "Sharp": 2,
+    "Solid": 2
+   }
+  },
+  "Big Scale": {
+   "n": 16,
+   "page": 3,
+   "max": 9,
+   "scores": {
+    "Bright": 2,
+    "Colorful": 1,
+    "Created": 0,
+    "Festive": 1,
+    "Flexible": 1,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 2,
+    "Relaxed": 0,
+    "Shapely": 1,
+    "Sharp": 2,
+    "Solid": 2
+   }
+  },
+  "Narrow Scale": {
+   "n": 17,
+   "page": 3,
+   "max": 9,
+   "scores": {
+    "Bright": 0,
+    "Colorful": 1,
+    "Created": 0,
+    "Festive": 1,
+    "Flexible": 1,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 2,
+    "Relaxed": 2,
+    "Shapely": 1,
+    "Sharp": 2,
+    "Solid": 2
+   }
+  },
+  "Blue Feather": {
+   "n": 18,
+   "page": 4,
+   "max": 9,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 2,
+    "Created": 0,
+    "Festive": 1,
+    "Flexible": 1,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 2,
+    "Relaxed": 1,
+    "Shapely": 1,
+    "Sharp": 2,
+    "Solid": 1
+   }
+  },
+  "Red Feather": {
+   "n": 19,
+   "page": 4,
+   "max": 9,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 2,
+    "Created": 0,
+    "Festive": 1,
+    "Flexible": 1,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 2,
+    "Relaxed": 1,
+    "Shapely": 1,
+    "Sharp": 2,
+    "Solid": 1
+   }
+  },
+  "Yellow Feather": {
+   "n": 20,
+   "page": 4,
+   "max": 9,
+   "scores": {
+    "Bright": 2,
+    "Colorful": 2,
+    "Created": 0,
+    "Festive": 1,
+    "Flexible": 1,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 2,
+    "Relaxed": 1,
+    "Shapely": 1,
+    "Sharp": 2,
+    "Solid": 1
+   }
+  },
+  "White Feather": {
+   "n": 21,
+   "page": 4,
+   "max": 9,
+   "scores": {
+    "Bright": 2,
+    "Colorful": 2,
+    "Created": 0,
+    "Festive": 1,
+    "Flexible": 1,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 2,
+    "Relaxed": 0,
+    "Shapely": 1,
+    "Sharp": 2,
+    "Solid": 1
+   }
+  },
+  "Black Moustache": {
+   "n": 22,
+   "page": 5,
+   "max": 9,
+   "scores": {
+    "Bright": 0,
+    "Colorful": 2,
+    "Created": 2,
+    "Festive": 0,
+    "Flexible": 2,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 0,
+    "Relaxed": 2,
+    "Shapely": 1,
+    "Sharp": 1,
+    "Solid": 1
+   }
+  },
+  "White Moustache": {
+   "n": 23,
+   "page": 5,
+   "max": 9,
+   "scores": {
+    "Bright": 2,
+    "Colorful": 1,
+    "Created": 2,
+    "Festive": 0,
+    "Flexible": 2,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 0,
+    "Relaxed": 0,
+    "Shapely": 1,
+    "Sharp": 1,
+    "Solid": 1
+   }
+  },
+  "Black Beard": {
+   "n": 24,
+   "page": 5,
+   "max": 9,
+   "scores": {
+    "Bright": 0,
+    "Colorful": 2,
+    "Created": 2,
+    "Festive": 0,
+    "Flexible": 2,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 0,
+    "Relaxed": 2,
+    "Shapely": 1,
+    "Sharp": 2,
+    "Solid": 1
+   }
+  },
+  "White Beard": {
+   "n": 25,
+   "page": 5,
+   "max": 9,
+   "scores": {
+    "Bright": 2,
+    "Colorful": 1,
+    "Created": 2,
+    "Festive": 0,
+    "Flexible": 2,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 0,
+    "Relaxed": 0,
+    "Shapely": 1,
+    "Sharp": 2,
+    "Solid": 1
+   }
+  },
+  "Small Leaf": {
+   "n": 26,
+   "page": 5,
+   "max": 9,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 1,
+    "Created": 0,
+    "Festive": 0,
+    "Flexible": 2,
+    "Gaudy": 1,
+    "Intangible": 1,
+    "Natural": 2,
+    "Relaxed": 1,
+    "Shapely": 1,
+    "Sharp": 1,
+    "Solid": 1
+   }
+  },
+  "Big Leaf": {
+   "n": 27,
+   "page": 5,
+   "max": 9,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 1,
+    "Created": 0,
+    "Festive": 0,
+    "Flexible": 2,
+    "Gaudy": 1,
+    "Intangible": 1,
+    "Natural": 2,
+    "Relaxed": 1,
+    "Shapely": 2,
+    "Sharp": 1,
+    "Solid": 1
+   }
+  },
+  "Narrow Leaf": {
+   "n": 28,
+   "page": 5,
+   "max": 9,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 1,
+    "Created": 0,
+    "Festive": 0,
+    "Flexible": 2,
+    "Gaudy": 1,
+    "Intangible": 1,
+    "Natural": 2,
+    "Relaxed": 1,
+    "Shapely": 1,
+    "Sharp": 2,
+    "Solid": 1
+   }
+  },
+  "Shed Claw": {
+   "n": 29,
+   "page": 6,
+   "max": 9,
+   "scores": {
+    "Bright": 2,
+    "Colorful": 0,
+    "Created": 1,
+    "Festive": 1,
+    "Flexible": 0,
+    "Gaudy": 1,
+    "Intangible": 1,
+    "Natural": 2,
+    "Relaxed": 0,
+    "Shapely": 2,
+    "Sharp": 2,
+    "Solid": 2
+   }
+  },
+  "Shed Horn": {
+   "n": 30,
+   "page": 6,
+   "max": 9,
+   "scores": {
+    "Bright": 2,
+    "Colorful": 0,
+    "Created": 1,
+    "Festive": 1,
+    "Flexible": 0,
+    "Gaudy": 1,
+    "Intangible": 1,
+    "Natural": 2,
+    "Relaxed": 0,
+    "Shapely": 2,
+    "Sharp": 2,
+    "Solid": 2
+   }
+  },
+  "Thin Mushroom": {
+   "n": 31,
+   "page": 6,
+   "max": 9,
+   "scores": {
+    "Bright": 2,
+    "Colorful": 1,
+    "Created": 1,
+    "Festive": 1,
+    "Flexible": 1,
+    "Gaudy": 1,
+    "Intangible": 1,
+    "Natural": 2,
+    "Relaxed": 0,
+    "Shapely": 1,
+    "Sharp": 2,
+    "Solid": 1
+   }
+  },
+  "Thick Mushroom": {
+   "n": 32,
+   "page": 6,
+   "max": 9,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 1,
+    "Created": 1,
+    "Festive": 1,
+    "Flexible": 1,
+    "Gaudy": 1,
+    "Intangible": 1,
+    "Natural": 2,
+    "Relaxed": 0,
+    "Shapely": 2,
+    "Sharp": 1,
+    "Solid": 1
+   }
+  },
+  "Stump": {
+   "n": 33,
+   "page": 6,
+   "max": 9,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 0,
+    "Created": 1,
+    "Festive": 0,
+    "Flexible": 0,
+    "Gaudy": 1,
+    "Intangible": 1,
+    "Natural": 2,
+    "Relaxed": 1,
+    "Shapely": 2,
+    "Sharp": 1,
+    "Solid": 2
+   }
+  },
+  "Pretty Dewdrop": {
+   "n": 34,
+   "page": 7,
+   "max": 9,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 1,
+    "Created": 0,
+    "Festive": 2,
+    "Flexible": 2,
+    "Gaudy": 1,
+    "Intangible": 2,
+    "Natural": 2,
+    "Relaxed": 0,
+    "Shapely": 1,
+    "Sharp": 0,
+    "Solid": 0
+   }
+  },
+  "Snow Crystal": {
+   "n": 35,
+   "page": 7,
+   "max": 9,
+   "scores": {
+    "Bright": 2,
+    "Colorful": 1,
+    "Created": 0,
+    "Festive": 2,
+    "Flexible": 2,
+    "Gaudy": 1,
+    "Intangible": 2,
+    "Natural": 2,
+    "Relaxed": 0,
+    "Shapely": 1,
+    "Sharp": 1,
+    "Solid": 0
+   }
+  },
+  "Sparks": {
+   "n": 36,
+   "page": 7,
+   "max": 9,
+   "scores": {
+    "Bright": 2,
+    "Colorful": 1,
+    "Created": 1,
+    "Festive": 2,
+    "Flexible": 2,
+    "Gaudy": 1,
+    "Intangible": 2,
+    "Natural": 2,
+    "Relaxed": 1,
+    "Shapely": 0,
+    "Sharp": 0,
+    "Solid": 0
+   }
+  },
+  "Shimmering Fire": {
+   "n": 37,
+   "page": 7,
+   "max": 9,
+   "scores": {
+    "Bright": 2,
+    "Colorful": 1,
+    "Created": 1,
+    "Festive": 2,
+    "Flexible": 2,
+    "Gaudy": 2,
+    "Intangible": 2,
+    "Natural": 2,
+    "Relaxed": 1,
+    "Shapely": 0,
+    "Sharp": 0,
+    "Solid": 0
+   }
+  },
+  "Mystic Fire": {
+   "n": 38,
+   "page": 7,
+   "max": 9,
+   "scores": {
+    "Bright": 2,
+    "Colorful": 1,
+    "Created": 1,
+    "Festive": 2,
+    "Flexible": 2,
+    "Gaudy": 1,
+    "Intangible": 2,
+    "Natural": 2,
+    "Relaxed": 1,
+    "Shapely": 0,
+    "Sharp": 0,
+    "Solid": 0
+   }
+  },
+  "Determination": {
+   "n": 39,
+   "page": 8,
+   "max": 9,
+   "scores": {
+    "Bright": 2,
+    "Colorful": 1,
+    "Created": 1,
+    "Festive": 1,
+    "Flexible": 2,
+    "Gaudy": 2,
+    "Intangible": 2,
+    "Natural": 1,
+    "Relaxed": 1,
+    "Shapely": 0,
+    "Sharp": 1,
+    "Solid": 0
+   }
+  },
+  "Peculiar Spoon": {
+   "n": 40,
+   "page": 8,
+   "max": 9,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 0,
+    "Created": 2,
+    "Festive": 1,
+    "Flexible": 1,
+    "Gaudy": 1,
+    "Intangible": 0,
+    "Natural": 0,
+    "Relaxed": 1,
+    "Shapely": 2,
+    "Sharp": 1,
+    "Solid": 2
+   }
+  },
+  "Puffy Smoke": {
+   "n": 41,
+   "page": 8,
+   "max": 9,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 1,
+    "Created": 0,
+    "Festive": 0,
+    "Flexible": 2,
+    "Gaudy": 1,
+    "Intangible": 2,
+    "Natural": 2,
+    "Relaxed": 1,
+    "Shapely": 0,
+    "Sharp": 0,
+    "Solid": 0
+   }
+  },
+  "Poison Extract": {
+   "n": 42,
+   "page": 8,
+   "max": 9,
+   "scores": {
+    "Bright": 0,
+    "Colorful": 2,
+    "Created": 1,
+    "Festive": 0,
+    "Flexible": 2,
+    "Gaudy": 0,
+    "Intangible": 2,
+    "Natural": 2,
+    "Relaxed": 2,
+    "Shapely": 0,
+    "Sharp": 0,
+    "Solid": 0
+   }
+  },
+  "Wealthy Coin": {
+   "n": 43,
+   "page": 9,
+   "max": 9,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 1,
+    "Created": 2,
+    "Festive": 2,
+    "Flexible": 0,
+    "Gaudy": 2,
+    "Intangible": 0,
+    "Natural": 0,
+    "Relaxed": 0,
+    "Shapely": 2,
+    "Sharp": 0,
+    "Solid": 2
+   }
+  },
+  "Eerie Thing": {
+   "n": 44,
+   "page": 9,
+   "max": 9,
+   "scores": {
+    "Bright": 0,
+    "Colorful": 2,
+    "Created": 1,
+    "Festive": 0,
+    "Flexible": 2,
+    "Gaudy": 0,
+    "Intangible": 2,
+    "Natural": 2,
+    "Relaxed": 2,
+    "Shapely": 1,
+    "Sharp": 0,
+    "Solid": 0
+   }
+  },
+  "Spring": {
+   "n": 45,
+   "page": 9,
+   "max": 9,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 1,
+    "Created": 2,
+    "Festive": 1,
+    "Flexible": 2,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 0,
+    "Relaxed": 1,
+    "Shapely": 2,
+    "Sharp": 2,
+    "Solid": 2
+   }
+  },
+  "Seashell": {
+   "n": 46,
+   "page": 9,
+   "max": 9,
+   "scores": {
+    "Bright": 2,
+    "Colorful": 0,
+    "Created": 0,
+    "Festive": 1,
+    "Flexible": 0,
+    "Gaudy": 1,
+    "Intangible": 1,
+    "Natural": 2,
+    "Relaxed": 1,
+    "Shapely": 2,
+    "Sharp": 1,
+    "Solid": 2
+   }
+  },
+  "Humming Note": {
+   "n": 47,
+   "page": 9,
+   "max": 9,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 1,
+    "Created": 2,
+    "Festive": 2,
+    "Flexible": 2,
+    "Gaudy": 2,
+    "Intangible": 2,
+    "Natural": 1,
+    "Relaxed": 1,
+    "Shapely": 0,
+    "Sharp": 1,
+    "Solid": 1
+   }
+  },
+  "Shiny Powder": {
+   "n": 48,
+   "page": 9,
+   "max": 9,
+   "scores": {
+    "Bright": 2,
+    "Colorful": 1,
+    "Created": 2,
+    "Festive": 2,
+    "Flexible": 2,
+    "Gaudy": 2,
+    "Intangible": 2,
+    "Natural": 1,
+    "Relaxed": 0,
+    "Shapely": 1,
+    "Sharp": 0,
+    "Solid": 1
+   }
+  },
+  "Glitter Powder": {
+   "n": 49,
+   "page": 9,
+   "max": 9,
+   "scores": {
+    "Bright": 2,
+    "Colorful": 1,
+    "Created": 2,
+    "Festive": 2,
+    "Flexible": 2,
+    "Gaudy": 2,
+    "Intangible": 2,
+    "Natural": 1,
+    "Relaxed": 0,
+    "Shapely": 1,
+    "Sharp": 0,
+    "Solid": 1
+   }
+  },
+  "Red Flower": {
+   "n": 50,
+   "page": 10,
+   "max": 9,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 2,
+    "Created": 0,
+    "Festive": 1,
+    "Flexible": 1,
+    "Gaudy": 1,
+    "Intangible": 1,
+    "Natural": 2,
+    "Relaxed": 1,
+    "Shapely": 2,
+    "Sharp": 1,
+    "Solid": 1
+   }
+  },
+  "Pink Flower": {
+   "n": 51,
+   "page": 10,
+   "max": 9,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 2,
+    "Created": 0,
+    "Festive": 1,
+    "Flexible": 1,
+    "Gaudy": 1,
+    "Intangible": 1,
+    "Natural": 2,
+    "Relaxed": 1,
+    "Shapely": 2,
+    "Sharp": 1,
+    "Solid": 1
+   }
+  },
+  "White Flower": {
+   "n": 52,
+   "page": 10,
+   "max": 9,
+   "scores": {
+    "Bright": 2,
+    "Colorful": 1,
+    "Created": 0,
+    "Festive": 1,
+    "Flexible": 1,
+    "Gaudy": 1,
+    "Intangible": 1,
+    "Natural": 2,
+    "Relaxed": 0,
+    "Shapely": 2,
+    "Sharp": 1,
+    "Solid": 1
+   }
+  },
+  "Blue Flower": {
+   "n": 53,
+   "page": 10,
+   "max": 9,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 2,
+    "Created": 0,
+    "Festive": 1,
+    "Flexible": 1,
+    "Gaudy": 1,
+    "Intangible": 1,
+    "Natural": 2,
+    "Relaxed": 1,
+    "Shapely": 2,
+    "Sharp": 1,
+    "Solid": 1
+   }
+  },
+  "Orange Flower": {
+   "n": 54,
+   "page": 10,
+   "max": 9,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 2,
+    "Created": 0,
+    "Festive": 1,
+    "Flexible": 1,
+    "Gaudy": 1,
+    "Intangible": 1,
+    "Natural": 2,
+    "Relaxed": 1,
+    "Shapely": 2,
+    "Sharp": 1,
+    "Solid": 1
+   }
+  },
+  "Yellow Flower": {
+   "n": 55,
+   "page": 10,
+   "max": 9,
+   "scores": {
+    "Bright": 2,
+    "Colorful": 2,
+    "Created": 0,
+    "Festive": 1,
+    "Flexible": 1,
+    "Gaudy": 1,
+    "Intangible": 1,
+    "Natural": 2,
+    "Relaxed": 1,
+    "Shapely": 2,
+    "Sharp": 1,
+    "Solid": 1
+   }
+  },
+  "Googly Specs": {
+   "n": 56,
+   "page": 11,
+   "max": 9,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 1,
+    "Created": 2,
+    "Festive": 0,
+    "Flexible": 0,
+    "Gaudy": 1,
+    "Intangible": 1,
+    "Natural": 0,
+    "Relaxed": 2,
+    "Shapely": 2,
+    "Sharp": 1,
+    "Solid": 2
+   }
+  },
+  "Black Specs": {
+   "n": 57,
+   "page": 11,
+   "max": 9,
+   "scores": {
+    "Bright": 0,
+    "Colorful": 2,
+    "Created": 2,
+    "Festive": 0,
+    "Flexible": 0,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 0,
+    "Relaxed": 2,
+    "Shapely": 2,
+    "Sharp": 1,
+    "Solid": 2
+   }
+  },
+  "Gorgeous Specs": {
+   "n": 58,
+   "page": 11,
+   "max": 9,
+   "scores": {
+    "Bright": 0,
+    "Colorful": 2,
+    "Created": 2,
+    "Festive": 2,
+    "Flexible": 0,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 0,
+    "Relaxed": 1,
+    "Shapely": 2,
+    "Sharp": 1,
+    "Solid": 2
+   }
+  },
+  "Sweet Candy": {
+   "n": 59,
+   "page": 11,
+   "max": 9,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 1,
+    "Created": 2,
+    "Festive": 1,
+    "Flexible": 1,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 0,
+    "Relaxed": 1,
+    "Shapely": 2,
+    "Sharp": 1,
+    "Solid": 2
+   }
+  },
+  "Confetti": {
+   "n": 60,
+   "page": 11,
+   "max": 9,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 2,
+    "Created": 2,
+    "Festive": 1,
+    "Flexible": 2,
+    "Gaudy": 2,
+    "Intangible": 2,
+    "Natural": 0,
+    "Relaxed": 1,
+    "Shapely": 1,
+    "Sharp": 1,
+    "Solid": 1
+   }
+  },
+  "Colored Parasol": {
+   "n": 61,
+   "page": 12,
+   "max": 1,
+   "scores": {
+    "Bright": 2,
+    "Colorful": 2,
+    "Created": 2,
+    "Festive": 2,
+    "Flexible": 1,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 0,
+    "Relaxed": 1,
+    "Shapely": 2,
+    "Sharp": 2,
+    "Solid": 2
+   }
+  },
+  "Old Umbrella": {
+   "n": 62,
+   "page": 12,
+   "max": 1,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 1,
+    "Created": 2,
+    "Festive": 0,
+    "Flexible": 1,
+    "Gaudy": 1,
+    "Intangible": 1,
+    "Natural": 0,
+    "Relaxed": 2,
+    "Shapely": 2,
+    "Sharp": 2,
+    "Solid": 2
+   }
+  },
+  "Spotlight": {
+   "n": 63,
+   "page": 12,
+   "max": 1,
+   "scores": {
+    "Bright": 2,
+    "Colorful": 0,
+    "Created": 2,
+    "Festive": 2,
+    "Flexible": 1,
+    "Gaudy": 2,
+    "Intangible": 2,
+    "Natural": 0,
+    "Relaxed": 0,
+    "Shapely": 2,
+    "Sharp": 1,
+    "Solid": 2
+   }
+  },
+  "Cape": {
+   "n": 64,
+   "page": 12,
+   "max": 1,
+   "scores": {
+    "Bright": 0,
+    "Colorful": 2,
+    "Created": 2,
+    "Festive": 1,
+    "Flexible": 2,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 0,
+    "Relaxed": 2,
+    "Shapely": 2,
+    "Sharp": 2,
+    "Solid": 1
+   }
+  },
+  "Standing Mike": {
+   "n": 65,
+   "page": 12,
+   "max": 1,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 1,
+    "Created": 2,
+    "Festive": 1,
+    "Flexible": 1,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 0,
+    "Relaxed": 1,
+    "Shapely": 2,
+    "Sharp": 2,
+    "Solid": 2
+   }
+  },
+  "Surfboard": {
+   "n": 66,
+   "page": 12,
+   "max": 1,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 1,
+    "Created": 2,
+    "Festive": 1,
+    "Flexible": 0,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 0,
+    "Relaxed": 1,
+    "Shapely": 2,
+    "Sharp": 2,
+    "Solid": 2
+   }
+  },
+  "Carpet": {
+   "n": 67,
+   "page": 12,
+   "max": 1,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 2,
+    "Created": 2,
+    "Festive": 2,
+    "Flexible": 2,
+    "Gaudy": 2,
+    "Intangible": 2,
+    "Natural": 0,
+    "Relaxed": 1,
+    "Shapely": 2,
+    "Sharp": 0,
+    "Solid": 2
+   }
+  },
+  "Retro Pipe": {
+   "n": 68,
+   "page": 12,
+   "max": 1,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 1,
+    "Created": 2,
+    "Festive": 0,
+    "Flexible": 0,
+    "Gaudy": 1,
+    "Intangible": 0,
+    "Natural": 0,
+    "Relaxed": 1,
+    "Shapely": 2,
+    "Sharp": 1,
+    "Solid": 2
+   }
+  },
+  "Fluffy Bed": {
+   "n": 69,
+   "page": 12,
+   "max": 1,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 1,
+    "Created": 2,
+    "Festive": 1,
+    "Flexible": 2,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 0,
+    "Relaxed": 1,
+    "Shapely": 2,
+    "Sharp": 0,
+    "Solid": 1
+   }
+  },
+  "Mirror Ball": {
+   "n": 70,
+   "page": 12,
+   "max": 1,
+   "scores": {
+    "Bright": 2,
+    "Colorful": 1,
+    "Created": 2,
+    "Festive": 2,
+    "Flexible": 0,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 0,
+    "Relaxed": 0,
+    "Shapely": 2,
+    "Sharp": 0,
+    "Solid": 2
+   }
+  },
+  "Photo Board": {
+   "n": 71,
+   "page": 12,
+   "max": 1,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 1,
+    "Created": 2,
+    "Festive": 1,
+    "Flexible": 1,
+    "Gaudy": 2,
+    "Intangible": 2,
+    "Natural": 0,
+    "Relaxed": 1,
+    "Shapely": 2,
+    "Sharp": 1,
+    "Solid": 2
+   }
+  },
+  "Pink Barrette": {
+   "n": 72,
+   "page": 13,
+   "max": 1,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 2,
+    "Created": 2,
+    "Festive": 1,
+    "Flexible": 1,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 0,
+    "Relaxed": 1,
+    "Shapely": 1,
+    "Sharp": 1,
+    "Solid": 1
+   }
+  },
+  "Red Barrette": {
+   "n": 73,
+   "page": 13,
+   "max": 1,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 2,
+    "Created": 2,
+    "Festive": 1,
+    "Flexible": 1,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 0,
+    "Relaxed": 1,
+    "Shapely": 1,
+    "Sharp": 1,
+    "Solid": 1
+   }
+  },
+  "Blue Barrette": {
+   "n": 74,
+   "page": 13,
+   "max": 1,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 2,
+    "Created": 2,
+    "Festive": 1,
+    "Flexible": 1,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 0,
+    "Relaxed": 1,
+    "Shapely": 1,
+    "Sharp": 1,
+    "Solid": 1
+   }
+  },
+  "Yellow Barrette": {
+   "n": 75,
+   "page": 13,
+   "max": 1,
+   "scores": {
+    "Bright": 2,
+    "Colorful": 2,
+    "Created": 2,
+    "Festive": 1,
+    "Flexible": 1,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 0,
+    "Relaxed": 1,
+    "Shapely": 1,
+    "Sharp": 1,
+    "Solid": 1
+   }
+  },
+  "Green Barrette": {
+   "n": 76,
+   "page": 13,
+   "max": 1,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 2,
+    "Created": 2,
+    "Festive": 1,
+    "Flexible": 1,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 0,
+    "Relaxed": 1,
+    "Shapely": 1,
+    "Sharp": 1,
+    "Solid": 1
+   }
+  },
+  "Pink Balloon": {
+   "n": 77,
+   "page": 13,
+   "max": 1,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 2,
+    "Created": 2,
+    "Festive": 1,
+    "Flexible": 2,
+    "Gaudy": 2,
+    "Intangible": 2,
+    "Natural": 0,
+    "Relaxed": 1,
+    "Shapely": 1,
+    "Sharp": 0,
+    "Solid": 0
+   }
+  },
+  "Red Balloons": {
+   "n": 78,
+   "page": 13,
+   "max": 1,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 2,
+    "Created": 2,
+    "Festive": 1,
+    "Flexible": 2,
+    "Gaudy": 2,
+    "Intangible": 2,
+    "Natural": 0,
+    "Relaxed": 1,
+    "Shapely": 1,
+    "Sharp": 0,
+    "Solid": 0
+   }
+  },
+  "Blue Balloons": {
+   "n": 79,
+   "page": 13,
+   "max": 1,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 2,
+    "Created": 2,
+    "Festive": 1,
+    "Flexible": 2,
+    "Gaudy": 2,
+    "Intangible": 2,
+    "Natural": 0,
+    "Relaxed": 1,
+    "Shapely": 1,
+    "Sharp": 0,
+    "Solid": 0
+   }
+  },
+  "Yellow Balloon": {
+   "n": 80,
+   "page": 13,
+   "max": 1,
+   "scores": {
+    "Bright": 2,
+    "Colorful": 2,
+    "Created": 2,
+    "Festive": 1,
+    "Flexible": 2,
+    "Gaudy": 2,
+    "Intangible": 2,
+    "Natural": 0,
+    "Relaxed": 1,
+    "Shapely": 1,
+    "Sharp": 0,
+    "Solid": 0
+   }
+  },
+  "Green Balloons": {
+   "n": 81,
+   "page": 13,
+   "max": 1,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 2,
+    "Created": 2,
+    "Festive": 1,
+    "Flexible": 2,
+    "Gaudy": 2,
+    "Intangible": 2,
+    "Natural": 0,
+    "Relaxed": 1,
+    "Shapely": 1,
+    "Sharp": 0,
+    "Solid": 0
+   }
+  },
+  "Lace Headdress": {
+   "n": 82,
+   "page": 13,
+   "max": 1,
+   "scores": {
+    "Bright": 2,
+    "Colorful": 0,
+    "Created": 2,
+    "Festive": 2,
+    "Flexible": 1,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 0,
+    "Relaxed": 1,
+    "Shapely": 2,
+    "Sharp": 2,
+    "Solid": 1
+   }
+  },
+  "Top Hat": {
+   "n": 83,
+   "page": 13,
+   "max": 1,
+   "scores": {
+    "Bright": 0,
+    "Colorful": 2,
+    "Created": 2,
+    "Festive": 2,
+    "Flexible": 1,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 0,
+    "Relaxed": 2,
+    "Shapely": 2,
+    "Sharp": 1,
+    "Solid": 1
+   }
+  },
+  "Silk Veil": {
+   "n": 84,
+   "page": 13,
+   "max": 1,
+   "scores": {
+    "Bright": 2,
+    "Colorful": 1,
+    "Created": 2,
+    "Festive": 2,
+    "Flexible": 2,
+    "Gaudy": 2,
+    "Intangible": 2,
+    "Natural": 0,
+    "Relaxed": 0,
+    "Shapely": 2,
+    "Sharp": 1,
+    "Solid": 1
+   }
+  },
+  "Heroic Headband": {
+   "n": 85,
+   "page": 13,
+   "max": 1,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 1,
+    "Created": 2,
+    "Festive": 1,
+    "Flexible": 2,
+    "Gaudy": 2,
+    "Intangible": 2,
+    "Natural": 0,
+    "Relaxed": 1,
+    "Shapely": 2,
+    "Sharp": 1,
+    "Solid": 1
+   }
+  },
+  "Professor Hat": {
+   "n": 86,
+   "page": 13,
+   "max": 1,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 2,
+    "Created": 2,
+    "Festive": 1,
+    "Flexible": 1,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 0,
+    "Relaxed": 1,
+    "Shapely": 2,
+    "Sharp": 2,
+    "Solid": 2
+   }
+  },
+  "Flower Stage": {
+   "n": 87,
+   "page": 13,
+   "max": 1,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 1,
+    "Created": 2,
+    "Festive": 2,
+    "Flexible": 0,
+    "Gaudy": 2,
+    "Intangible": 0,
+    "Natural": 0,
+    "Relaxed": 1,
+    "Shapely": 2,
+    "Sharp": 1,
+    "Solid": 2
+   }
+  },
+  "Gold Pedestal": {
+   "n": 88,
+   "page": 13,
+   "max": 1,
+   "scores": {
+    "Bright": 2,
+    "Colorful": 2,
+    "Created": 2,
+    "Festive": 2,
+    "Flexible": 0,
+    "Gaudy": 2,
+    "Intangible": 0,
+    "Natural": 0,
+    "Relaxed": 0,
+    "Shapely": 2,
+    "Sharp": 1,
+    "Solid": 2
+   }
+  },
+  "Glass Stage": {
+   "n": 89,
+   "page": 13,
+   "max": 1,
+   "scores": {
+    "Bright": 2,
+    "Colorful": 1,
+    "Created": 2,
+    "Festive": 2,
+    "Flexible": 0,
+    "Gaudy": 2,
+    "Intangible": 0,
+    "Natural": 0,
+    "Relaxed": 1,
+    "Shapely": 2,
+    "Sharp": 1,
+    "Solid": 2
+   }
+  },
+  "Award Podium": {
+   "n": 90,
+   "page": 13,
+   "max": 1,
+   "scores": {
+    "Bright": 2,
+    "Colorful": 1,
+    "Created": 2,
+    "Festive": 1,
+    "Flexible": 0,
+    "Gaudy": 2,
+    "Intangible": 0,
+    "Natural": 0,
+    "Relaxed": 1,
+    "Shapely": 2,
+    "Sharp": 1,
+    "Solid": 2
+   }
+  },
+  "Cube Stage": {
+   "n": 91,
+   "page": 13,
+   "max": 1,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 1,
+    "Created": 2,
+    "Festive": 1,
+    "Flexible": 0,
+    "Gaudy": 2,
+    "Intangible": 0,
+    "Natural": 0,
+    "Relaxed": 1,
+    "Shapely": 2,
+    "Sharp": 1,
+    "Solid": 2
+   }
+  },
+  "Turtwig Mask": {
+   "n": 92,
+   "page": 14,
+   "max": 1,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 1,
+    "Created": 2,
+    "Festive": 1,
+    "Flexible": 1,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 0,
+    "Relaxed": 1,
+    "Shapely": 2,
+    "Sharp": 0,
+    "Solid": 1
+   }
+  },
+  "Chimchar Mask": {
+   "n": 93,
+   "page": 14,
+   "max": 1,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 1,
+    "Created": 2,
+    "Festive": 1,
+    "Flexible": 1,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 0,
+    "Relaxed": 1,
+    "Shapely": 2,
+    "Sharp": 0,
+    "Solid": 1
+   }
+  },
+  "Piplup Mask": {
+   "n": 94,
+   "page": 14,
+   "max": 1,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 1,
+    "Created": 2,
+    "Festive": 1,
+    "Flexible": 1,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 0,
+    "Relaxed": 1,
+    "Shapely": 2,
+    "Sharp": 0,
+    "Solid": 1
+   }
+  },
+  "Big Tree": {
+   "n": 95,
+   "page": 14,
+   "max": 1,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 1,
+    "Created": 0,
+    "Festive": 1,
+    "Flexible": 1,
+    "Gaudy": 1,
+    "Intangible": 0,
+    "Natural": 2,
+    "Relaxed": 1,
+    "Shapely": 2,
+    "Sharp": 1,
+    "Solid": 2
+   }
+  },
+  "Flag": {
+   "n": 96,
+   "page": 14,
+   "max": 1,
+   "scores": {
+    "Bright": 1,
+    "Colorful": 2,
+    "Created": 2,
+    "Festive": 1,
+    "Flexible": 2,
+    "Gaudy": 2,
+    "Intangible": 2,
+    "Natural": 0,
+    "Relaxed": 1,
+    "Shapely": 2,
+    "Sharp": 2,
+    "Solid": 2
+   }
+  },
+  "Crown": {
+   "n": 97,
+   "page": 14,
+   "max": 1,
+   "scores": {
+    "Bright": 2,
+    "Colorful": 1,
+    "Created": 2,
+    "Festive": 2,
+    "Flexible": 1,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 0,
+    "Relaxed": 0,
+    "Shapely": 2,
+    "Sharp": 2,
+    "Solid": 2
+   }
+  },
+  "Tiara": {
+   "n": 98,
+   "page": 14,
+   "max": 1,
+   "scores": {
+    "Bright": 2,
+    "Colorful": 1,
+    "Created": 2,
+    "Festive": 2,
+    "Flexible": 1,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 0,
+    "Relaxed": 0,
+    "Shapely": 2,
+    "Sharp": 2,
+    "Solid": 2
+   }
+  },
+  "Comet": {
+   "n": 99,
+   "page": 14,
+   "max": 1,
+   "scores": {
+    "Bright": 2,
+    "Colorful": 2,
+    "Created": 0,
+    "Festive": 2,
+    "Flexible": 1,
+    "Gaudy": 2,
+    "Intangible": 1,
+    "Natural": 2,
+    "Relaxed": 1,
+    "Shapely": 2,
+    "Sharp": 1,
+    "Solid": 2
+   }
+  }
+ },
+ "prizes": {
+  "CUTE": [
+   "Pink Barrette",
+   "Pink Balloon",
+   "Lace Headdress",
+   "Flower Stage"
+  ],
+  "COOL": [
+   "Red Barrette",
+   "Red Balloons",
+   "Top Hat",
+   "Gold Pedestal"
+  ],
+  "BEAUTY": [
+   "Blue Barrette",
+   "Blue Balloons",
+   "Silk Veil",
+   "Glass Stage"
+  ],
+  "TOUGH": [
+   "Yellow Barrette",
+   "Yellow Balloon",
+   "Heroic Headband",
+   "Award Podium"
+  ],
+  "SMART": [
+   "Green Barrette",
+   "Green Balloons",
+   "Professor Hat",
+   "Cube Stage"
+  ]
+ },
+ "massage": [
+  "Pretty Dewdrop",
+  "Snow Crystal",
+  "Sparks",
+  "Shimmering Fire",
+  "Mystic Fire",
+  "Determination",
+  "Peculiar Spoon",
+  "Puffy Smoke",
+  "Poison Extract",
+  "Wealthy Coin",
+  "Eerie Thing",
+  "Spring",
+  "Seashell",
+  "Humming Note",
+  "Shiny Powder",
+  "Glitter Powder"
+ ],
+ "flower_shop": [
+  [
+   "Red Flower",
+   "CHERI_BERRY",
+   1
+  ],
+  [
+   "Pink Flower",
+   "CHESTO_BERRY",
+   1
+  ],
+  [
+   "White Flower",
+   "PECHA_BERRY",
+   1
+  ],
+  [
+   "Blue Flower",
+   "ORAN_BERRY",
+   1
+  ],
+  [
+   "Orange Flower",
+   "RAWST_BERRY",
+   1
+  ],
+  [
+   "Yellow Flower",
+   "ASPEAR_BERRY",
+   1
+  ],
+  [
+   "Googly Specs",
+   "LEPPA_BERRY",
+   1
+  ],
+  [
+   "Black Specs",
+   "PERSIM_BERRY",
+   1
+  ],
+  [
+   "Gorgeous Specs",
+   "RAZZ_BERRY",
+   10
+  ],
+  [
+   "Sweet Candy",
+   "BLUK_BERRY",
+   10
+  ],
+  [
+   "Confetti",
+   "NANAB_BERRY",
+   10
+  ],
+  [
+   "Colored Parasol",
+   "WEPEAR_BERRY",
+   10
+  ],
+  [
+   "Old Umbrella",
+   "PINAP_BERRY",
+   10
+  ],
+  [
+   "Spotlight",
+   "CORNN_BERRY",
+   50
+  ],
+  [
+   "Cape",
+   "PAMTRE_BERRY",
+   100
+  ],
+  [
+   "Standing Mike",
+   "MAGOST_BERRY",
+   50
+  ],
+  [
+   "Surfboard",
+   "WATMEL_BERRY",
+   100
+  ],
+  [
+   "Carpet",
+   "RABUTA_BERRY",
+   50
+  ],
+  [
+   "Retro Pipe",
+   "NOMEL_BERRY",
+   50
+  ],
+  [
+   "Fluffy Bed",
+   "DURIN_BERRY",
+   100
+  ],
+  [
+   "Mirror Ball",
+   "SPELON_BERRY",
+   100
+  ],
+  [
+   "Photo Board",
+   "BELUE_BERRY",
+   100
+  ]
+ ],
+ "amity_man": [
+  [
+   "CORNN_BERRY",
+   "Glitter Boulder"
+  ],
+  [
+   "MAGOST_BERRY",
+   "Black Pebble"
+  ],
+  [
+   "RABUTA_BERRY",
+   "Mini Pebble"
+  ],
+  [
+   "NOMEL_BERRY",
+   "Big Scale"
+  ],
+  [
+   "SPELON_BERRY",
+   "Big Leaf"
+  ],
+  [
+   "PAMTRE_BERRY",
+   "Thick Mushroom"
+  ],
+  [
+   "WATMEL_BERRY",
+   "Stump"
+  ],
+  [
+   "DURIN_BERRY",
+   null
+  ],
+  [
+   "BELUE_BERRY",
+   null
+  ]
+ ],
+ "amity_pickup": {
+  "_weights": [
+   15,
+   15,
+   15,
+   15,
+   10,
+   10,
+   8,
+   5,
+   5,
+   2
+  ],
+  "groups": [
+   {
+    "species": [
+     25,
+     35,
+     417,
+     440
+    ],
+    "items": [
+     "Orange Fluff",
+     "Brown Fluff",
+     "Small Leaf",
+     "Red Feather",
+     "Yellow Feather",
+     "Yellow Fluff",
+     "Mini Pebble",
+     "Big Scale",
+     "Black Moustache",
+     "Purple Scale"
+    ]
+   },
+   {
+    "species": [
+     39,
+     255,
+     285,
+     300
+    ],
+    "items": [
+     "Pink Scale",
+     "Shed Horn",
+     "Pink Fluff",
+     "Yellow Feather",
+     "Shed Claw",
+     "Black Fluff",
+     "Jagged Boulder",
+     "Big Leaf",
+     "Green Scale",
+     "Black Pebble"
+    ]
+   },
+   {
+    "species": [
+     54,
+     425,
+     427
+    ],
+    "items": [
+     "Pink Scale",
+     "Blue Feather",
+     "White Feather",
+     "Blue Scale",
+     "Thin Mushroom",
+     "Snaggy Pebble",
+     "White Beard",
+     "Black Beard",
+     "Big Leaf",
+     "Glitter Boulder"
+    ]
+   },
+   {
+    "species": [
+     387,
+     388,
+     389
+    ],
+    "items": [
+     "Jagged Boulder",
+     "Snaggy Pebble",
+     "Brown Fluff",
+     "Round Pebble",
+     "Black Moustache",
+     "Shed Horn",
+     "Narrow Scale",
+     "Glitter Boulder",
+     "Green Scale",
+     "Thick Mushroom"
+    ]
+   },
+   {
+    "species": [
+     390,
+     391,
+     392
+    ],
+    "items": [
+     "White Fluff",
+     "Orange Fluff",
+     "White Feather",
+     "Round Pebble",
+     "Small Leaf",
+     "Blue Scale",
+     "White Beard",
+     "Thin Mushroom",
+     "Big Scale",
+     "Stump"
+    ]
+   },
+   {
+    "species": [
+     393,
+     394,
+     395
+    ],
+    "items": [
+     "Pink Fluff",
+     "Red Feather",
+     "Yellow Feather",
+     "Black Beard",
+     "Narrow Scale",
+     "White Fluff",
+     "White Moustache",
+     "Shed Claw",
+     "Narrow Leaf",
+     "Purple Scale"
+    ]
+   }
+  ]
+ },
+ "masks": {
+  "_by_starter": "Each place gives a mask by your first partner (Bulbapedia's Accessory table): Jubilife TV 2F your own, Veilstone Dept. Store 1F and Pastoria's Parasol Lady the other two - so you end with all three.",
+  "jubilife": {
+   "387": "Turtwig Mask",
+   "390": "Chimchar Mask",
+   "393": "Piplup Mask"
+  },
+  "veilstone": {
+   "387": "Piplup Mask",
+   "390": "Turtwig Mask",
+   "393": "Chimchar Mask"
+  },
+  "pastoria": {
+   "387": "Chimchar Mask",
+   "390": "Piplup Mask",
+   "393": "Turtwig Mask"
+  }
+ },
+ "case_start": [
+  "White Fluff",
+  "Round Pebble",
+  "Small Leaf",
+  "Pink Scale",
+  "Red Feather"
+ ],
+ "_case_start_note": "OURS: Platinum's Fashion Case 'comes with a few Accessories' - which ones isn't listed; these five, one of each."
+}

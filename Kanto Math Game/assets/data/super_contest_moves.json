@@ -1,0 +1,1963 @@
+{
+ "_source": "Platinum's move table (poketool/waza/pl_waza_tbl.narc: each move's contest effect and type bytes) read from Jordan's file; each effect's base hearts from Bulbapedia's move pages (appealsc) and its wording from the game's text (msgdata bank 210). Sinnoh G8, 12-14.",
+ "effects": {
+  "BASIC": [
+   3,
+   "A basic performance using a move known by the Pokemon."
+  ],
+  "FIRST_NEXT_TURN": [
+   2,
+   "Enables the user to perform first in the next turn."
+  ],
+  "LAST_NEXT_TURN": [
+   2,
+   "Enables the user to perform last in the next turn."
+  ],
+  "2_HEARTS_WHEN_VOLTAGE_UP": [
+   2,
+   "Earn +2 if the Judge's Voltage goes up."
+  ],
+  "UNIQUE_JUDGE": [
+   1,
+   "Earn +3 if no other Pokemon has chosen the same Judge."
+  ],
+  "CONSECUTIVE_USE": [
+   2,
+   "Allows performance of the same move twice in a row."
+  ],
+  "VOLTAGE": [
+   0,
+   "Increased Voltage is added to the performance score."
+  ],
+  "ALL_SAME_JUDGE": [
+   0,
+   "Earn +15 if all the Pokemon choose the same Judge."
+  ],
+  "LOWERS_VOLTAGE": [
+   2,
+   "Lowers the Voltage of all Judges by one each."
+  ],
+  "DOUBLE_NEXT_TURN": [
+   0,
+   "Earn double the score in the next turn."
+  ],
+  "STEAL_VOLTAGE": [
+   0,
+   "Steals the Voltage of the Pokemon that just went."
+  ],
+  "SUPPRESS_VOLTAGE": [
+   2,
+   "Prevents the Voltage from going up in the same turn."
+  ],
+  "RANDOM_ORDER": [
+   2,
+   "Makes the order of contestants random in the next turn."
+  ],
+  "DOUBLE_FINAL_ACT": [
+   2,
+   "Earns double the score on the final performance."
+  ],
+  "LOW_VOLTAGE_ADVANTAGE": [
+   0,
+   "Raises the score if the Voltage is low."
+  ],
+  "FIRST_PERFORMANCE_ADVANTAGE": [
+   2,
+   "Earn +2 if the Pokemon performs first in the turn."
+  ],
+  "FINAL_PERFORMANCE_ADVANTAGE": [
+   2,
+   "Earn +2 if the Pokemon performs last in the turn."
+  ],
+  "NO_VOLTAGE_DOWN": [
+   2,
+   "Prevents the Voltage from going down in the same turn."
+  ],
+  "TWO_VOLTAGE_IN_A_ROW_ADVANTAGE": [
+   1,
+   "Earn +3 if two Pokemon raise the Voltage in a row."
+  ],
+  "HIGH_SCORE_LATER_TURN": [
+   0,
+   "Earn a higher score the later the Pokemon performs."
+  ],
+  "MAX_VOLTAGE_ADVANTAGE": [
+   2,
+   "Earn +3 if the Pokemon that just went hit max Voltage."
+  ],
+  "PITY_POINTS": [
+   1,
+   "Earn +3 if the Pokemon gets the lowest score."
+  ]
+ },
+ "moves": {
+  "ABSORB": [
+   "SMART",
+   "TWO_VOLTAGE_IN_A_ROW_ADVANTAGE"
+  ],
+  "ACID": [
+   "SMART",
+   "BASIC"
+  ],
+  "ACID-ARMOR": [
+   "TOUGH",
+   "DOUBLE_NEXT_TURN"
+  ],
+  "ACUPRESSURE": [
+   "COOL",
+   "DOUBLE_NEXT_TURN"
+  ],
+  "AERIAL-ACE": [
+   "COOL",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "AEROBLAST": [
+   "COOL",
+   "MAX_VOLTAGE_ADVANTAGE"
+  ],
+  "AGILITY": [
+   "COOL",
+   "FIRST_NEXT_TURN"
+  ],
+  "AIR-CUTTER": [
+   "COOL",
+   "BASIC"
+  ],
+  "AIR-SLASH": [
+   "COOL",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "AMNESIA": [
+   "CUTE",
+   "DOUBLE_NEXT_TURN"
+  ],
+  "ANCIENT-POWER": [
+   "TOUGH",
+   "FINAL_PERFORMANCE_ADVANTAGE"
+  ],
+  "AQUA-JET": [
+   "BEAUTY",
+   "FIRST_NEXT_TURN"
+  ],
+  "AQUA-RING": [
+   "BEAUTY",
+   "VOLTAGE"
+  ],
+  "AQUA-TAIL": [
+   "CUTE",
+   "BASIC"
+  ],
+  "ARM-THRUST": [
+   "TOUGH",
+   "CONSECUTIVE_USE"
+  ],
+  "AROMATHERAPY": [
+   "SMART",
+   "VOLTAGE"
+  ],
+  "ASSIST": [
+   "CUTE",
+   "RANDOM_ORDER"
+  ],
+  "ASSURANCE": [
+   "BEAUTY",
+   "DOUBLE_FINAL_ACT"
+  ],
+  "ASTONISH": [
+   "SMART",
+   "BASIC"
+  ],
+  "ATTACK-ORDER": [
+   "SMART",
+   "2_HEARTS_WHEN_VOLTAGE_UP"
+  ],
+  "ATTRACT": [
+   "CUTE",
+   "NO_VOLTAGE_DOWN"
+  ],
+  "AURA-SPHERE": [
+   "BEAUTY",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "AURORA-BEAM": [
+   "BEAUTY",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "AVALANCHE": [
+   "COOL",
+   "DOUBLE_FINAL_ACT"
+  ],
+  "BARRAGE": [
+   "TOUGH",
+   "CONSECUTIVE_USE"
+  ],
+  "BARRIER": [
+   "COOL",
+   "SUPPRESS_VOLTAGE"
+  ],
+  "BATON-PASS": [
+   "CUTE",
+   "LOW_VOLTAGE_ADVANTAGE"
+  ],
+  "BEAT-UP": [
+   "SMART",
+   "CONSECUTIVE_USE"
+  ],
+  "BELLY-DRUM": [
+   "CUTE",
+   "DOUBLE_NEXT_TURN"
+  ],
+  "BIDE": [
+   "TOUGH",
+   "DOUBLE_FINAL_ACT"
+  ],
+  "BIND": [
+   "TOUGH",
+   "HIGH_SCORE_LATER_TURN"
+  ],
+  "BITE": [
+   "TOUGH",
+   "BASIC"
+  ],
+  "BLAST-BURN": [
+   "BEAUTY",
+   "MAX_VOLTAGE_ADVANTAGE"
+  ],
+  "BLAZE-KICK": [
+   "BEAUTY",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "BLIZZARD": [
+   "BEAUTY",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "BLOCK": [
+   "CUTE",
+   "SUPPRESS_VOLTAGE"
+  ],
+  "BODY-SLAM": [
+   "TOUGH",
+   "BASIC"
+  ],
+  "BONE-CLUB": [
+   "TOUGH",
+   "BASIC"
+  ],
+  "BONE-RUSH": [
+   "TOUGH",
+   "CONSECUTIVE_USE"
+  ],
+  "BONEMERANG": [
+   "TOUGH",
+   "CONSECUTIVE_USE"
+  ],
+  "BOUNCE": [
+   "CUTE",
+   "UNIQUE_JUDGE"
+  ],
+  "BRAVE-BIRD": [
+   "CUTE",
+   "FINAL_PERFORMANCE_ADVANTAGE"
+  ],
+  "BRICK-BREAK": [
+   "COOL",
+   "BASIC"
+  ],
+  "BRINE": [
+   "SMART",
+   "2_HEARTS_WHEN_VOLTAGE_UP"
+  ],
+  "BUBBLE": [
+   "CUTE",
+   "LAST_NEXT_TURN"
+  ],
+  "BUBBLE-BEAM": [
+   "BEAUTY",
+   "LAST_NEXT_TURN"
+  ],
+  "BUG-BITE": [
+   "TOUGH",
+   "STEAL_VOLTAGE"
+  ],
+  "BUG-BUZZ": [
+   "CUTE",
+   "2_HEARTS_WHEN_VOLTAGE_UP"
+  ],
+  "BULK-UP": [
+   "BEAUTY",
+   "DOUBLE_NEXT_TURN"
+  ],
+  "BULLET-PUNCH": [
+   "SMART",
+   "FIRST_NEXT_TURN"
+  ],
+  "BULLET-SEED": [
+   "COOL",
+   "CONSECUTIVE_USE"
+  ],
+  "CALM-MIND": [
+   "SMART",
+   "DOUBLE_NEXT_TURN"
+  ],
+  "CAMOUFLAGE": [
+   "SMART",
+   "SUPPRESS_VOLTAGE"
+  ],
+  "CAPTIVATE": [
+   "BEAUTY",
+   "NO_VOLTAGE_DOWN"
+  ],
+  "CHARGE": [
+   "SMART",
+   "DOUBLE_NEXT_TURN"
+  ],
+  "CHARGE-BEAM": [
+   "BEAUTY",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "CHARM": [
+   "CUTE",
+   "NO_VOLTAGE_DOWN"
+  ],
+  "CHATTER": [
+   "SMART",
+   "PITY_POINTS"
+  ],
+  "CLAMP": [
+   "TOUGH",
+   "BASIC"
+  ],
+  "CLOSE-COMBAT": [
+   "SMART",
+   "MAX_VOLTAGE_ADVANTAGE"
+  ],
+  "COMET-PUNCH": [
+   "TOUGH",
+   "CONSECUTIVE_USE"
+  ],
+  "CONFUSE-RAY": [
+   "SMART",
+   "LOWERS_VOLTAGE"
+  ],
+  "CONFUSION": [
+   "SMART",
+   "BASIC"
+  ],
+  "CONSTRICT": [
+   "TOUGH",
+   "HIGH_SCORE_LATER_TURN"
+  ],
+  "CONVERSION": [
+   "BEAUTY",
+   "PITY_POINTS"
+  ],
+  "CONVERSION-2": [
+   "BEAUTY",
+   "PITY_POINTS"
+  ],
+  "COPYCAT": [
+   "COOL",
+   "STEAL_VOLTAGE"
+  ],
+  "COSMIC-POWER": [
+   "COOL",
+   "DOUBLE_NEXT_TURN"
+  ],
+  "COTTON-SPORE": [
+   "BEAUTY",
+   "FIRST_NEXT_TURN"
+  ],
+  "COUNTER": [
+   "TOUGH",
+   "DOUBLE_FINAL_ACT"
+  ],
+  "COVET": [
+   "CUTE",
+   "STEAL_VOLTAGE"
+  ],
+  "CRABHAMMER": [
+   "TOUGH",
+   "FINAL_PERFORMANCE_ADVANTAGE"
+  ],
+  "CROSS-CHOP": [
+   "COOL",
+   "FINAL_PERFORMANCE_ADVANTAGE"
+  ],
+  "CROSS-POISON": [
+   "COOL",
+   "BASIC"
+  ],
+  "CRUNCH": [
+   "TOUGH",
+   "FINAL_PERFORMANCE_ADVANTAGE"
+  ],
+  "CRUSH-CLAW": [
+   "COOL",
+   "BASIC"
+  ],
+  "CRUSH-GRIP": [
+   "TOUGH",
+   "DOUBLE_FINAL_ACT"
+  ],
+  "CURSE": [
+   "TOUGH",
+   "HIGH_SCORE_LATER_TURN"
+  ],
+  "CUT": [
+   "COOL",
+   "BASIC"
+  ],
+  "DARK-PULSE": [
+   "COOL",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "DARK-VOID": [
+   "SMART",
+   "NO_VOLTAGE_DOWN"
+  ],
+  "DEFEND-ORDER": [
+   "SMART",
+   "DOUBLE_NEXT_TURN"
+  ],
+  "DEFENSE-CURL": [
+   "CUTE",
+   "SUPPRESS_VOLTAGE"
+  ],
+  "DEFOG": [
+   "BEAUTY",
+   "SUPPRESS_VOLTAGE"
+  ],
+  "DESTINY-BOND": [
+   "SMART",
+   "ALL_SAME_JUDGE"
+  ],
+  "DETECT": [
+   "COOL",
+   "LOW_VOLTAGE_ADVANTAGE"
+  ],
+  "DIG": [
+   "SMART",
+   "UNIQUE_JUDGE"
+  ],
+  "DISABLE": [
+   "SMART",
+   "NO_VOLTAGE_DOWN"
+  ],
+  "DISCHARGE": [
+   "COOL",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "DIVE": [
+   "BEAUTY",
+   "UNIQUE_JUDGE"
+  ],
+  "DIZZY-PUNCH": [
+   "COOL",
+   "LOW_VOLTAGE_ADVANTAGE"
+  ],
+  "DOOM-DESIRE": [
+   "COOL",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "DOUBLE-EDGE": [
+   "TOUGH",
+   "ALL_SAME_JUDGE"
+  ],
+  "DOUBLE-HIT": [
+   "SMART",
+   "CONSECUTIVE_USE"
+  ],
+  "DOUBLE-KICK": [
+   "COOL",
+   "CONSECUTIVE_USE"
+  ],
+  "DOUBLE-SLAP": [
+   "TOUGH",
+   "CONSECUTIVE_USE"
+  ],
+  "DOUBLE-TEAM": [
+   "COOL",
+   "FIRST_NEXT_TURN"
+  ],
+  "DRACO-METEOR": [
+   "SMART",
+   "MAX_VOLTAGE_ADVANTAGE"
+  ],
+  "DRAGON-BREATH": [
+   "COOL",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "DRAGON-CLAW": [
+   "COOL",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "DRAGON-DANCE": [
+   "COOL",
+   "DOUBLE_NEXT_TURN"
+  ],
+  "DRAGON-PULSE": [
+   "SMART",
+   "2_HEARTS_WHEN_VOLTAGE_UP"
+  ],
+  "DRAGON-RAGE": [
+   "COOL",
+   "BASIC"
+  ],
+  "DRAGON-RUSH": [
+   "COOL",
+   "FINAL_PERFORMANCE_ADVANTAGE"
+  ],
+  "DRAIN-PUNCH": [
+   "BEAUTY",
+   "TWO_VOLTAGE_IN_A_ROW_ADVANTAGE"
+  ],
+  "DREAM-EATER": [
+   "SMART",
+   "TWO_VOLTAGE_IN_A_ROW_ADVANTAGE"
+  ],
+  "DRILL-PECK": [
+   "COOL",
+   "BASIC"
+  ],
+  "DYNAMIC-PUNCH": [
+   "COOL",
+   "FINAL_PERFORMANCE_ADVANTAGE"
+  ],
+  "EARTH-POWER": [
+   "SMART",
+   "FINAL_PERFORMANCE_ADVANTAGE"
+  ],
+  "EARTHQUAKE": [
+   "TOUGH",
+   "FINAL_PERFORMANCE_ADVANTAGE"
+  ],
+  "EGG-BOMB": [
+   "TOUGH",
+   "BASIC"
+  ],
+  "EMBARGO": [
+   "CUTE",
+   "SUPPRESS_VOLTAGE"
+  ],
+  "EMBER": [
+   "BEAUTY",
+   "BASIC"
+  ],
+  "ENCORE": [
+   "CUTE",
+   "TWO_VOLTAGE_IN_A_ROW_ADVANTAGE"
+  ],
+  "ENDEAVOR": [
+   "TOUGH",
+   "DOUBLE_FINAL_ACT"
+  ],
+  "ENDURE": [
+   "TOUGH",
+   "SUPPRESS_VOLTAGE"
+  ],
+  "ENERGY-BALL": [
+   "BEAUTY",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "ERUPTION": [
+   "BEAUTY",
+   "FINAL_PERFORMANCE_ADVANTAGE"
+  ],
+  "EXPLOSION": [
+   "BEAUTY",
+   "ALL_SAME_JUDGE"
+  ],
+  "EXTRASENSORY": [
+   "COOL",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "EXTREME-SPEED": [
+   "COOL",
+   "FIRST_NEXT_TURN"
+  ],
+  "FACADE": [
+   "CUTE",
+   "DOUBLE_FINAL_ACT"
+  ],
+  "FAKE-OUT": [
+   "CUTE",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "FAKE-TEARS": [
+   "SMART",
+   "NO_VOLTAGE_DOWN"
+  ],
+  "FALSE-SWIPE": [
+   "COOL",
+   "LOW_VOLTAGE_ADVANTAGE"
+  ],
+  "FEATHER-DANCE": [
+   "BEAUTY",
+   "NO_VOLTAGE_DOWN"
+  ],
+  "FEINT": [
+   "BEAUTY",
+   "LOW_VOLTAGE_ADVANTAGE"
+  ],
+  "FEINT-ATTACK": [
+   "SMART",
+   "FINAL_PERFORMANCE_ADVANTAGE"
+  ],
+  "FIRE-BLAST": [
+   "BEAUTY",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "FIRE-FANG": [
+   "BEAUTY",
+   "BASIC"
+  ],
+  "FIRE-PUNCH": [
+   "BEAUTY",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "FIRE-SPIN": [
+   "BEAUTY",
+   "HIGH_SCORE_LATER_TURN"
+  ],
+  "FISSURE": [
+   "TOUGH",
+   "ALL_SAME_JUDGE"
+  ],
+  "FLAIL": [
+   "CUTE",
+   "DOUBLE_FINAL_ACT"
+  ],
+  "FLAME-WHEEL": [
+   "BEAUTY",
+   "CONSECUTIVE_USE"
+  ],
+  "FLAMETHROWER": [
+   "BEAUTY",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "FLARE-BLITZ": [
+   "SMART",
+   "MAX_VOLTAGE_ADVANTAGE"
+  ],
+  "FLASH": [
+   "BEAUTY",
+   "LOWERS_VOLTAGE"
+  ],
+  "FLASH-CANNON": [
+   "SMART",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "FLATTER": [
+   "SMART",
+   "NO_VOLTAGE_DOWN"
+  ],
+  "FLING": [
+   "TOUGH",
+   "PITY_POINTS"
+  ],
+  "FLY": [
+   "SMART",
+   "UNIQUE_JUDGE"
+  ],
+  "FOCUS-BLAST": [
+   "COOL",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "FOCUS-ENERGY": [
+   "COOL",
+   "DOUBLE_NEXT_TURN"
+  ],
+  "FOCUS-PUNCH": [
+   "TOUGH",
+   "UNIQUE_JUDGE"
+  ],
+  "FOLLOW-ME": [
+   "CUTE",
+   "RANDOM_ORDER"
+  ],
+  "FORCE-PALM": [
+   "COOL",
+   "FINAL_PERFORMANCE_ADVANTAGE"
+  ],
+  "FORESIGHT": [
+   "SMART",
+   "TWO_VOLTAGE_IN_A_ROW_ADVANTAGE"
+  ],
+  "FRENZY-PLANT": [
+   "COOL",
+   "MAX_VOLTAGE_ADVANTAGE"
+  ],
+  "FRUSTRATION": [
+   "CUTE",
+   "FINAL_PERFORMANCE_ADVANTAGE"
+  ],
+  "FURY-ATTACK": [
+   "COOL",
+   "CONSECUTIVE_USE"
+  ],
+  "FURY-CUTTER": [
+   "COOL",
+   "CONSECUTIVE_USE"
+  ],
+  "FURY-SWIPES": [
+   "TOUGH",
+   "CONSECUTIVE_USE"
+  ],
+  "FUTURE-SIGHT": [
+   "SMART",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "GASTRO-ACID": [
+   "BEAUTY",
+   "SUPPRESS_VOLTAGE"
+  ],
+  "GIGA-DRAIN": [
+   "SMART",
+   "TWO_VOLTAGE_IN_A_ROW_ADVANTAGE"
+  ],
+  "GIGA-IMPACT": [
+   "BEAUTY",
+   "MAX_VOLTAGE_ADVANTAGE"
+  ],
+  "GLARE": [
+   "TOUGH",
+   "NO_VOLTAGE_DOWN"
+  ],
+  "GRASS-KNOT": [
+   "SMART",
+   "2_HEARTS_WHEN_VOLTAGE_UP"
+  ],
+  "GRASS-WHISTLE": [
+   "SMART",
+   "NO_VOLTAGE_DOWN"
+  ],
+  "GRAVITY": [
+   "BEAUTY",
+   "SUPPRESS_VOLTAGE"
+  ],
+  "GROWL": [
+   "CUTE",
+   "NO_VOLTAGE_DOWN"
+  ],
+  "GROWTH": [
+   "BEAUTY",
+   "DOUBLE_NEXT_TURN"
+  ],
+  "GRUDGE": [
+   "TOUGH",
+   "LOWERS_VOLTAGE"
+  ],
+  "GUARD-SWAP": [
+   "CUTE",
+   "LOW_VOLTAGE_ADVANTAGE"
+  ],
+  "GUILLOTINE": [
+   "COOL",
+   "ALL_SAME_JUDGE"
+  ],
+  "GUNK-SHOT": [
+   "COOL",
+   "BASIC"
+  ],
+  "GUST": [
+   "SMART",
+   "BASIC"
+  ],
+  "GYRO-BALL": [
+   "BEAUTY",
+   "DOUBLE_FINAL_ACT"
+  ],
+  "HAIL": [
+   "BEAUTY",
+   "SUPPRESS_VOLTAGE"
+  ],
+  "HAMMER-ARM": [
+   "COOL",
+   "LAST_NEXT_TURN"
+  ],
+  "HARDEN": [
+   "TOUGH",
+   "SUPPRESS_VOLTAGE"
+  ],
+  "HAZE": [
+   "BEAUTY",
+   "SUPPRESS_VOLTAGE"
+  ],
+  "HEAD-SMASH": [
+   "TOUGH",
+   "MAX_VOLTAGE_ADVANTAGE"
+  ],
+  "HEADBUTT": [
+   "TOUGH",
+   "BASIC"
+  ],
+  "HEAL-BELL": [
+   "BEAUTY",
+   "VOLTAGE"
+  ],
+  "HEAL-BLOCK": [
+   "CUTE",
+   "SUPPRESS_VOLTAGE"
+  ],
+  "HEAL-ORDER": [
+   "SMART",
+   "VOLTAGE"
+  ],
+  "HEALING-WISH": [
+   "CUTE",
+   "VOLTAGE"
+  ],
+  "HEART-SWAP": [
+   "COOL",
+   "LOW_VOLTAGE_ADVANTAGE"
+  ],
+  "HEAT-WAVE": [
+   "BEAUTY",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "HELPING-HAND": [
+   "SMART",
+   "TWO_VOLTAGE_IN_A_ROW_ADVANTAGE"
+  ],
+  "HIDDEN-POWER": [
+   "SMART",
+   "PITY_POINTS"
+  ],
+  "HIGH-JUMP-KICK": [
+   "COOL",
+   "BASIC"
+  ],
+  "HORN-ATTACK": [
+   "COOL",
+   "BASIC"
+  ],
+  "HORN-DRILL": [
+   "COOL",
+   "ALL_SAME_JUDGE"
+  ],
+  "HOWL": [
+   "COOL",
+   "DOUBLE_NEXT_TURN"
+  ],
+  "HYDRO-CANNON": [
+   "BEAUTY",
+   "MAX_VOLTAGE_ADVANTAGE"
+  ],
+  "HYDRO-PUMP": [
+   "BEAUTY",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "HYPER-BEAM": [
+   "COOL",
+   "MAX_VOLTAGE_ADVANTAGE"
+  ],
+  "HYPER-FANG": [
+   "COOL",
+   "FINAL_PERFORMANCE_ADVANTAGE"
+  ],
+  "HYPER-VOICE": [
+   "COOL",
+   "BASIC"
+  ],
+  "HYPNOSIS": [
+   "SMART",
+   "NO_VOLTAGE_DOWN"
+  ],
+  "ICE-BALL": [
+   "BEAUTY",
+   "CONSECUTIVE_USE"
+  ],
+  "ICE-BEAM": [
+   "BEAUTY",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "ICE-FANG": [
+   "COOL",
+   "BASIC"
+  ],
+  "ICE-PUNCH": [
+   "BEAUTY",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "ICE-SHARD": [
+   "BEAUTY",
+   "FIRST_NEXT_TURN"
+  ],
+  "ICICLE-SPEAR": [
+   "BEAUTY",
+   "CONSECUTIVE_USE"
+  ],
+  "ICY-WIND": [
+   "BEAUTY",
+   "LAST_NEXT_TURN"
+  ],
+  "IMPRISON": [
+   "SMART",
+   "TWO_VOLTAGE_IN_A_ROW_ADVANTAGE"
+  ],
+  "INGRAIN": [
+   "SMART",
+   "HIGH_SCORE_LATER_TURN"
+  ],
+  "IRON-DEFENSE": [
+   "TOUGH",
+   "SUPPRESS_VOLTAGE"
+  ],
+  "IRON-HEAD": [
+   "TOUGH",
+   "FINAL_PERFORMANCE_ADVANTAGE"
+  ],
+  "IRON-TAIL": [
+   "COOL",
+   "FINAL_PERFORMANCE_ADVANTAGE"
+  ],
+  "JUDGMENT": [
+   "SMART",
+   "RANDOM_ORDER"
+  ],
+  "JUMP-KICK": [
+   "COOL",
+   "BASIC"
+  ],
+  "KARATE-CHOP": [
+   "TOUGH",
+   "BASIC"
+  ],
+  "KINESIS": [
+   "SMART",
+   "DOUBLE_NEXT_TURN"
+  ],
+  "KNOCK-OFF": [
+   "SMART",
+   "BASIC"
+  ],
+  "LAST-RESORT": [
+   "CUTE",
+   "HIGH_SCORE_LATER_TURN"
+  ],
+  "LAVA-PLUME": [
+   "TOUGH",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "LEAF-BLADE": [
+   "COOL",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "LEAF-STORM": [
+   "CUTE",
+   "MAX_VOLTAGE_ADVANTAGE"
+  ],
+  "LEECH-LIFE": [
+   "SMART",
+   "TWO_VOLTAGE_IN_A_ROW_ADVANTAGE"
+  ],
+  "LEECH-SEED": [
+   "SMART",
+   "HIGH_SCORE_LATER_TURN"
+  ],
+  "LEER": [
+   "COOL",
+   "NO_VOLTAGE_DOWN"
+  ],
+  "LICK": [
+   "TOUGH",
+   "LOW_VOLTAGE_ADVANTAGE"
+  ],
+  "LIGHT-SCREEN": [
+   "BEAUTY",
+   "SUPPRESS_VOLTAGE"
+  ],
+  "LOCK-ON": [
+   "SMART",
+   "TWO_VOLTAGE_IN_A_ROW_ADVANTAGE"
+  ],
+  "LOVELY-KISS": [
+   "BEAUTY",
+   "NO_VOLTAGE_DOWN"
+  ],
+  "LOW-KICK": [
+   "TOUGH",
+   "BASIC"
+  ],
+  "LUCKY-CHANT": [
+   "CUTE",
+   "SUPPRESS_VOLTAGE"
+  ],
+  "LUNAR-DANCE": [
+   "BEAUTY",
+   "VOLTAGE"
+  ],
+  "LUSTER-PURGE": [
+   "SMART",
+   "MAX_VOLTAGE_ADVANTAGE"
+  ],
+  "MACH-PUNCH": [
+   "COOL",
+   "FIRST_NEXT_TURN"
+  ],
+  "MAGIC-COAT": [
+   "BEAUTY",
+   "DOUBLE_FINAL_ACT"
+  ],
+  "MAGICAL-LEAF": [
+   "BEAUTY",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "MAGMA-STORM": [
+   "TOUGH",
+   "CONSECUTIVE_USE"
+  ],
+  "MAGNET-BOMB": [
+   "COOL",
+   "BASIC"
+  ],
+  "MAGNET-RISE": [
+   "CUTE",
+   "SUPPRESS_VOLTAGE"
+  ],
+  "MAGNITUDE": [
+   "TOUGH",
+   "FINAL_PERFORMANCE_ADVANTAGE"
+  ],
+  "ME-FIRST": [
+   "CUTE",
+   "FIRST_NEXT_TURN"
+  ],
+  "MEAN-LOOK": [
+   "BEAUTY",
+   "LOWERS_VOLTAGE"
+  ],
+  "MEDITATE": [
+   "BEAUTY",
+   "DOUBLE_NEXT_TURN"
+  ],
+  "MEGA-DRAIN": [
+   "SMART",
+   "TWO_VOLTAGE_IN_A_ROW_ADVANTAGE"
+  ],
+  "MEGA-KICK": [
+   "COOL",
+   "FINAL_PERFORMANCE_ADVANTAGE"
+  ],
+  "MEGA-PUNCH": [
+   "TOUGH",
+   "FINAL_PERFORMANCE_ADVANTAGE"
+  ],
+  "MEGAHORN": [
+   "COOL",
+   "FINAL_PERFORMANCE_ADVANTAGE"
+  ],
+  "MEMENTO": [
+   "TOUGH",
+   "ALL_SAME_JUDGE"
+  ],
+  "METAL-BURST": [
+   "BEAUTY",
+   "DOUBLE_FINAL_ACT"
+  ],
+  "METAL-CLAW": [
+   "COOL",
+   "FINAL_PERFORMANCE_ADVANTAGE"
+  ],
+  "METAL-SOUND": [
+   "SMART",
+   "LOWERS_VOLTAGE"
+  ],
+  "METEOR-MASH": [
+   "COOL",
+   "FINAL_PERFORMANCE_ADVANTAGE"
+  ],
+  "METRONOME": [
+   "CUTE",
+   "RANDOM_ORDER"
+  ],
+  "MILK-DRINK": [
+   "CUTE",
+   "VOLTAGE"
+  ],
+  "MIMIC": [
+   "CUTE",
+   "STEAL_VOLTAGE"
+  ],
+  "MIND-READER": [
+   "SMART",
+   "TWO_VOLTAGE_IN_A_ROW_ADVANTAGE"
+  ],
+  "MINIMIZE": [
+   "CUTE",
+   "SUPPRESS_VOLTAGE"
+  ],
+  "MIRACLE-EYE": [
+   "CUTE",
+   "TWO_VOLTAGE_IN_A_ROW_ADVANTAGE"
+  ],
+  "MIRROR-COAT": [
+   "BEAUTY",
+   "DOUBLE_FINAL_ACT"
+  ],
+  "MIRROR-MOVE": [
+   "SMART",
+   "DOUBLE_FINAL_ACT"
+  ],
+  "MIRROR-SHOT": [
+   "CUTE",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "MIST": [
+   "BEAUTY",
+   "SUPPRESS_VOLTAGE"
+  ],
+  "MIST-BALL": [
+   "SMART",
+   "MAX_VOLTAGE_ADVANTAGE"
+  ],
+  "MOONLIGHT": [
+   "BEAUTY",
+   "VOLTAGE"
+  ],
+  "MORNING-SUN": [
+   "BEAUTY",
+   "VOLTAGE"
+  ],
+  "MUD-BOMB": [
+   "SMART",
+   "FINAL_PERFORMANCE_ADVANTAGE"
+  ],
+  "MUD-SHOT": [
+   "TOUGH",
+   "LAST_NEXT_TURN"
+  ],
+  "MUD-SLAP": [
+   "CUTE",
+   "BASIC"
+  ],
+  "MUD-SPORT": [
+   "CUTE",
+   "SUPPRESS_VOLTAGE"
+  ],
+  "MUDDY-WATER": [
+   "TOUGH",
+   "FINAL_PERFORMANCE_ADVANTAGE"
+  ],
+  "NASTY-PLOT": [
+   "CUTE",
+   "DOUBLE_NEXT_TURN"
+  ],
+  "NATURAL-GIFT": [
+   "COOL",
+   "FINAL_PERFORMANCE_ADVANTAGE"
+  ],
+  "NATURE-POWER": [
+   "BEAUTY",
+   "RANDOM_ORDER"
+  ],
+  "NEEDLE-ARM": [
+   "SMART",
+   "BASIC"
+  ],
+  "NIGHT-SHADE": [
+   "SMART",
+   "BASIC"
+  ],
+  "NIGHT-SLASH": [
+   "BEAUTY",
+   "BASIC"
+  ],
+  "NIGHTMARE": [
+   "SMART",
+   "NO_VOLTAGE_DOWN"
+  ],
+  "OCTAZOOKA": [
+   "TOUGH",
+   "2_HEARTS_WHEN_VOLTAGE_UP"
+  ],
+  "ODOR-SLEUTH": [
+   "SMART",
+   "TWO_VOLTAGE_IN_A_ROW_ADVANTAGE"
+  ],
+  "OMINOUS-WIND": [
+   "SMART",
+   "DOUBLE_NEXT_TURN"
+  ],
+  "OUTRAGE": [
+   "COOL",
+   "CONSECUTIVE_USE"
+  ],
+  "OVERHEAT": [
+   "BEAUTY",
+   "MAX_VOLTAGE_ADVANTAGE"
+  ],
+  "PAIN-SPLIT": [
+   "SMART",
+   "LOWERS_VOLTAGE"
+  ],
+  "PAY-DAY": [
+   "SMART",
+   "PITY_POINTS"
+  ],
+  "PAYBACK": [
+   "COOL",
+   "UNIQUE_JUDGE"
+  ],
+  "PECK": [
+   "COOL",
+   "BASIC"
+  ],
+  "PERISH-SONG": [
+   "BEAUTY",
+   "LOWERS_VOLTAGE"
+  ],
+  "PETAL-DANCE": [
+   "BEAUTY",
+   "HIGH_SCORE_LATER_TURN"
+  ],
+  "PIN-MISSILE": [
+   "COOL",
+   "CONSECUTIVE_USE"
+  ],
+  "PLUCK": [
+   "CUTE",
+   "STEAL_VOLTAGE"
+  ],
+  "POISON-FANG": [
+   "SMART",
+   "2_HEARTS_WHEN_VOLTAGE_UP"
+  ],
+  "POISON-GAS": [
+   "SMART",
+   "BASIC"
+  ],
+  "POISON-JAB": [
+   "SMART",
+   "2_HEARTS_WHEN_VOLTAGE_UP"
+  ],
+  "POISON-POWDER": [
+   "SMART",
+   "NO_VOLTAGE_DOWN"
+  ],
+  "POISON-STING": [
+   "SMART",
+   "NO_VOLTAGE_DOWN"
+  ],
+  "POISON-TAIL": [
+   "SMART",
+   "2_HEARTS_WHEN_VOLTAGE_UP"
+  ],
+  "POUND": [
+   "TOUGH",
+   "BASIC"
+  ],
+  "POWDER-SNOW": [
+   "BEAUTY",
+   "BASIC"
+  ],
+  "POWER-GEM": [
+   "BEAUTY",
+   "BASIC"
+  ],
+  "POWER-SWAP": [
+   "BEAUTY",
+   "LOW_VOLTAGE_ADVANTAGE"
+  ],
+  "POWER-TRICK": [
+   "COOL",
+   "LOW_VOLTAGE_ADVANTAGE"
+  ],
+  "POWER-WHIP": [
+   "BEAUTY",
+   "BASIC"
+  ],
+  "PRESENT": [
+   "CUTE",
+   "LOW_VOLTAGE_ADVANTAGE"
+  ],
+  "PROTECT": [
+   "CUTE",
+   "LOW_VOLTAGE_ADVANTAGE"
+  ],
+  "PSYBEAM": [
+   "BEAUTY",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "PSYCH-UP": [
+   "SMART",
+   "DOUBLE_NEXT_TURN"
+  ],
+  "PSYCHIC": [
+   "SMART",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "PSYCHO-BOOST": [
+   "SMART",
+   "MAX_VOLTAGE_ADVANTAGE"
+  ],
+  "PSYCHO-CUT": [
+   "COOL",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "PSYCHO-SHIFT": [
+   "COOL",
+   "LOW_VOLTAGE_ADVANTAGE"
+  ],
+  "PSYWAVE": [
+   "SMART",
+   "BASIC"
+  ],
+  "PUNISHMENT": [
+   "SMART",
+   "PITY_POINTS"
+  ],
+  "PURSUIT": [
+   "SMART",
+   "TWO_VOLTAGE_IN_A_ROW_ADVANTAGE"
+  ],
+  "QUICK-ATTACK": [
+   "COOL",
+   "FIRST_NEXT_TURN"
+  ],
+  "RAGE": [
+   "COOL",
+   "DOUBLE_NEXT_TURN"
+  ],
+  "RAIN-DANCE": [
+   "TOUGH",
+   "SUPPRESS_VOLTAGE"
+  ],
+  "RAPID-SPIN": [
+   "COOL",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "RAZOR-LEAF": [
+   "COOL",
+   "BASIC"
+  ],
+  "RAZOR-WIND": [
+   "COOL",
+   "UNIQUE_JUDGE"
+  ],
+  "RECOVER": [
+   "SMART",
+   "VOLTAGE"
+  ],
+  "RECYCLE": [
+   "SMART",
+   "STEAL_VOLTAGE"
+  ],
+  "REFLECT": [
+   "SMART",
+   "SUPPRESS_VOLTAGE"
+  ],
+  "REFRESH": [
+   "CUTE",
+   "VOLTAGE"
+  ],
+  "REST": [
+   "CUTE",
+   "VOLTAGE"
+  ],
+  "RETURN": [
+   "CUTE",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "REVENGE": [
+   "TOUGH",
+   "DOUBLE_FINAL_ACT"
+  ],
+  "REVERSAL": [
+   "COOL",
+   "DOUBLE_FINAL_ACT"
+  ],
+  "ROAR": [
+   "COOL",
+   "NO_VOLTAGE_DOWN"
+  ],
+  "ROAR-OF-TIME": [
+   "COOL",
+   "MAX_VOLTAGE_ADVANTAGE"
+  ],
+  "ROCK-BLAST": [
+   "TOUGH",
+   "CONSECUTIVE_USE"
+  ],
+  "ROCK-CLIMB": [
+   "COOL",
+   "FINAL_PERFORMANCE_ADVANTAGE"
+  ],
+  "ROCK-POLISH": [
+   "TOUGH",
+   "FIRST_NEXT_TURN"
+  ],
+  "ROCK-SLIDE": [
+   "TOUGH",
+   "BASIC"
+  ],
+  "ROCK-SMASH": [
+   "TOUGH",
+   "FINAL_PERFORMANCE_ADVANTAGE"
+  ],
+  "ROCK-THROW": [
+   "TOUGH",
+   "BASIC"
+  ],
+  "ROCK-TOMB": [
+   "SMART",
+   "LAST_NEXT_TURN"
+  ],
+  "ROCK-WRECKER": [
+   "TOUGH",
+   "MAX_VOLTAGE_ADVANTAGE"
+  ],
+  "ROLE-PLAY": [
+   "CUTE",
+   "PITY_POINTS"
+  ],
+  "ROLLING-KICK": [
+   "COOL",
+   "BASIC"
+  ],
+  "ROLLOUT": [
+   "TOUGH",
+   "CONSECUTIVE_USE"
+  ],
+  "ROOST": [
+   "COOL",
+   "VOLTAGE"
+  ],
+  "SACRED-FIRE": [
+   "BEAUTY",
+   "MAX_VOLTAGE_ADVANTAGE"
+  ],
+  "SAFEGUARD": [
+   "BEAUTY",
+   "SUPPRESS_VOLTAGE"
+  ],
+  "SAND-ATTACK": [
+   "CUTE",
+   "NO_VOLTAGE_DOWN"
+  ],
+  "SAND-TOMB": [
+   "SMART",
+   "HIGH_SCORE_LATER_TURN"
+  ],
+  "SANDSTORM": [
+   "TOUGH",
+   "SUPPRESS_VOLTAGE"
+  ],
+  "SCARY-FACE": [
+   "TOUGH",
+   "LAST_NEXT_TURN"
+  ],
+  "SCRATCH": [
+   "TOUGH",
+   "BASIC"
+  ],
+  "SCREECH": [
+   "SMART",
+   "LOWERS_VOLTAGE"
+  ],
+  "SECRET-POWER": [
+   "SMART",
+   "RANDOM_ORDER"
+  ],
+  "SEED-BOMB": [
+   "SMART",
+   "BASIC"
+  ],
+  "SEED-FLARE": [
+   "COOL",
+   "MAX_VOLTAGE_ADVANTAGE"
+  ],
+  "SEISMIC-TOSS": [
+   "TOUGH",
+   "BASIC"
+  ],
+  "SELF-DESTRUCT": [
+   "BEAUTY",
+   "ALL_SAME_JUDGE"
+  ],
+  "SHADOW-BALL": [
+   "SMART",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "SHADOW-CLAW": [
+   "CUTE",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "SHADOW-FORCE": [
+   "SMART",
+   "MAX_VOLTAGE_ADVANTAGE"
+  ],
+  "SHADOW-PUNCH": [
+   "SMART",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "SHADOW-SNEAK": [
+   "SMART",
+   "FIRST_NEXT_TURN"
+  ],
+  "SHARPEN": [
+   "CUTE",
+   "DOUBLE_NEXT_TURN"
+  ],
+  "SHEER-COLD": [
+   "BEAUTY",
+   "ALL_SAME_JUDGE"
+  ],
+  "SHOCK-WAVE": [
+   "COOL",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "SIGNAL-BEAM": [
+   "BEAUTY",
+   "2_HEARTS_WHEN_VOLTAGE_UP"
+  ],
+  "SILVER-WIND": [
+   "BEAUTY",
+   "2_HEARTS_WHEN_VOLTAGE_UP"
+  ],
+  "SING": [
+   "CUTE",
+   "NO_VOLTAGE_DOWN"
+  ],
+  "SKETCH": [
+   "SMART",
+   "PITY_POINTS"
+  ],
+  "SKILL-SWAP": [
+   "SMART",
+   "STEAL_VOLTAGE"
+  ],
+  "SKULL-BASH": [
+   "TOUGH",
+   "UNIQUE_JUDGE"
+  ],
+  "SKY-ATTACK": [
+   "COOL",
+   "UNIQUE_JUDGE"
+  ],
+  "SKY-UPPERCUT": [
+   "COOL",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "SLACK-OFF": [
+   "CUTE",
+   "VOLTAGE"
+  ],
+  "SLAM": [
+   "TOUGH",
+   "BASIC"
+  ],
+  "SLASH": [
+   "COOL",
+   "BASIC"
+  ],
+  "SLEEP-POWDER": [
+   "SMART",
+   "NO_VOLTAGE_DOWN"
+  ],
+  "SLEEP-TALK": [
+   "CUTE",
+   "BASIC"
+  ],
+  "SLUDGE": [
+   "TOUGH",
+   "FINAL_PERFORMANCE_ADVANTAGE"
+  ],
+  "SLUDGE-BOMB": [
+   "TOUGH",
+   "FINAL_PERFORMANCE_ADVANTAGE"
+  ],
+  "SMELLING-SALTS": [
+   "SMART",
+   "LOW_VOLTAGE_ADVANTAGE"
+  ],
+  "SMOG": [
+   "TOUGH",
+   "BASIC"
+  ],
+  "SMOKESCREEN": [
+   "SMART",
+   "LOWERS_VOLTAGE"
+  ],
+  "SNATCH": [
+   "SMART",
+   "STEAL_VOLTAGE"
+  ],
+  "SNORE": [
+   "CUTE",
+   "BASIC"
+  ],
+  "SOFT-BOILED": [
+   "BEAUTY",
+   "VOLTAGE"
+  ],
+  "SOLAR-BEAM": [
+   "COOL",
+   "UNIQUE_JUDGE"
+  ],
+  "SONIC-BOOM": [
+   "COOL",
+   "BASIC"
+  ],
+  "SPACIAL-REND": [
+   "TOUGH",
+   "2_HEARTS_WHEN_VOLTAGE_UP"
+  ],
+  "SPARK": [
+   "COOL",
+   "BASIC"
+  ],
+  "SPIDER-WEB": [
+   "SMART",
+   "SUPPRESS_VOLTAGE"
+  ],
+  "SPIKE-CANNON": [
+   "COOL",
+   "CONSECUTIVE_USE"
+  ],
+  "SPIKES": [
+   "SMART",
+   "SUPPRESS_VOLTAGE"
+  ],
+  "SPIT-UP": [
+   "TOUGH",
+   "FINAL_PERFORMANCE_ADVANTAGE"
+  ],
+  "SPITE": [
+   "TOUGH",
+   "NO_VOLTAGE_DOWN"
+  ],
+  "SPLASH": [
+   "CUTE",
+   "LOW_VOLTAGE_ADVANTAGE"
+  ],
+  "SPORE": [
+   "BEAUTY",
+   "LOWERS_VOLTAGE"
+  ],
+  "STEALTH-ROCK": [
+   "COOL",
+   "SUPPRESS_VOLTAGE"
+  ],
+  "STEEL-WING": [
+   "COOL",
+   "BASIC"
+  ],
+  "STOCKPILE": [
+   "TOUGH",
+   "DOUBLE_NEXT_TURN"
+  ],
+  "STOMP": [
+   "TOUGH",
+   "BASIC"
+  ],
+  "STONE-EDGE": [
+   "TOUGH",
+   "2_HEARTS_WHEN_VOLTAGE_UP"
+  ],
+  "STRENGTH": [
+   "TOUGH",
+   "BASIC"
+  ],
+  "STRING-SHOT": [
+   "SMART",
+   "NO_VOLTAGE_DOWN"
+  ],
+  "STRUGGLE": [
+   "COOL",
+   "BASIC"
+  ],
+  "STUN-SPORE": [
+   "SMART",
+   "NO_VOLTAGE_DOWN"
+  ],
+  "SUBMISSION": [
+   "COOL",
+   "BASIC"
+  ],
+  "SUBSTITUTE": [
+   "SMART",
+   "PITY_POINTS"
+  ],
+  "SUCKER-PUNCH": [
+   "SMART",
+   "FIRST_NEXT_TURN"
+  ],
+  "SUNNY-DAY": [
+   "BEAUTY",
+   "SUPPRESS_VOLTAGE"
+  ],
+  "SUPER-FANG": [
+   "TOUGH",
+   "BASIC"
+  ],
+  "SUPERPOWER": [
+   "TOUGH",
+   "FINAL_PERFORMANCE_ADVANTAGE"
+  ],
+  "SUPERSONIC": [
+   "SMART",
+   "NO_VOLTAGE_DOWN"
+  ],
+  "SURF": [
+   "BEAUTY",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "SWAGGER": [
+   "CUTE",
+   "NO_VOLTAGE_DOWN"
+  ],
+  "SWALLOW": [
+   "TOUGH",
+   "VOLTAGE"
+  ],
+  "SWEET-KISS": [
+   "CUTE",
+   "NO_VOLTAGE_DOWN"
+  ],
+  "SWEET-SCENT": [
+   "CUTE",
+   "NO_VOLTAGE_DOWN"
+  ],
+  "SWIFT": [
+   "COOL",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "SWITCHEROO": [
+   "COOL",
+   "STEAL_VOLTAGE"
+  ],
+  "SWORDS-DANCE": [
+   "BEAUTY",
+   "DOUBLE_NEXT_TURN"
+  ],
+  "SYNTHESIS": [
+   "SMART",
+   "VOLTAGE"
+  ],
+  "TACKLE": [
+   "TOUGH",
+   "BASIC"
+  ],
+  "TAIL-GLOW": [
+   "BEAUTY",
+   "DOUBLE_NEXT_TURN"
+  ],
+  "TAIL-WHIP": [
+   "CUTE",
+   "NO_VOLTAGE_DOWN"
+  ],
+  "TAILWIND": [
+   "SMART",
+   "FIRST_NEXT_TURN"
+  ],
+  "TAKE-DOWN": [
+   "TOUGH",
+   "BASIC"
+  ],
+  "TAUNT": [
+   "SMART",
+   "LOW_VOLTAGE_ADVANTAGE"
+  ],
+  "TEETER-DANCE": [
+   "CUTE",
+   "RANDOM_ORDER"
+  ],
+  "TELEPORT": [
+   "COOL",
+   "FIRST_NEXT_TURN"
+  ],
+  "THIEF": [
+   "TOUGH",
+   "STEAL_VOLTAGE"
+  ],
+  "THRASH": [
+   "TOUGH",
+   "CONSECUTIVE_USE"
+  ],
+  "THUNDER": [
+   "COOL",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "THUNDER-FANG": [
+   "SMART",
+   "BASIC"
+  ],
+  "THUNDER-PUNCH": [
+   "COOL",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "THUNDER-SHOCK": [
+   "COOL",
+   "BASIC"
+  ],
+  "THUNDER-WAVE": [
+   "COOL",
+   "NO_VOLTAGE_DOWN"
+  ],
+  "THUNDERBOLT": [
+   "COOL",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "TICKLE": [
+   "CUTE",
+   "NO_VOLTAGE_DOWN"
+  ],
+  "TORMENT": [
+   "TOUGH",
+   "LOW_VOLTAGE_ADVANTAGE"
+  ],
+  "TOXIC": [
+   "SMART",
+   "NO_VOLTAGE_DOWN"
+  ],
+  "TOXIC-SPIKES": [
+   "SMART",
+   "SUPPRESS_VOLTAGE"
+  ],
+  "TRANSFORM": [
+   "SMART",
+   "PITY_POINTS"
+  ],
+  "TRI-ATTACK": [
+   "BEAUTY",
+   "BASIC"
+  ],
+  "TRICK": [
+   "SMART",
+   "STEAL_VOLTAGE"
+  ],
+  "TRICK-ROOM": [
+   "CUTE",
+   "RANDOM_ORDER"
+  ],
+  "TRIPLE-KICK": [
+   "COOL",
+   "CONSECUTIVE_USE"
+  ],
+  "TRUMP-CARD": [
+   "COOL",
+   "HIGH_SCORE_LATER_TURN"
+  ],
+  "TWINEEDLE": [
+   "COOL",
+   "CONSECUTIVE_USE"
+  ],
+  "TWISTER": [
+   "COOL",
+   "BASIC"
+  ],
+  "U-TURN": [
+   "CUTE",
+   "LOW_VOLTAGE_ADVANTAGE"
+  ],
+  "UPROAR": [
+   "CUTE",
+   "LOWERS_VOLTAGE"
+  ],
+  "VACUUM-WAVE": [
+   "SMART",
+   "FIRST_NEXT_TURN"
+  ],
+  "VICE-GRIP": [
+   "TOUGH",
+   "BASIC"
+  ],
+  "VINE-WHIP": [
+   "COOL",
+   "BASIC"
+  ],
+  "VITAL-THROW": [
+   "COOL",
+   "LAST_NEXT_TURN"
+  ],
+  "VOLT-TACKLE": [
+   "COOL",
+   "MAX_VOLTAGE_ADVANTAGE"
+  ],
+  "WAKE-UP-SLAP": [
+   "SMART",
+   "LOW_VOLTAGE_ADVANTAGE"
+  ],
+  "WATER-GUN": [
+   "CUTE",
+   "BASIC"
+  ],
+  "WATER-PULSE": [
+   "BEAUTY",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "WATER-SPORT": [
+   "CUTE",
+   "SUPPRESS_VOLTAGE"
+  ],
+  "WATER-SPOUT": [
+   "BEAUTY",
+   "MAX_VOLTAGE_ADVANTAGE"
+  ],
+  "WATERFALL": [
+   "TOUGH",
+   "BASIC"
+  ],
+  "WEATHER-BALL": [
+   "SMART",
+   "2_HEARTS_WHEN_VOLTAGE_UP"
+  ],
+  "WHIRLPOOL": [
+   "BEAUTY",
+   "HIGH_SCORE_LATER_TURN"
+  ],
+  "WHIRLWIND": [
+   "SMART",
+   "ALL_SAME_JUDGE"
+  ],
+  "WILL-O-WISP": [
+   "BEAUTY",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "WING-ATTACK": [
+   "COOL",
+   "BASIC"
+  ],
+  "WISH": [
+   "CUTE",
+   "VOLTAGE"
+  ],
+  "WITHDRAW": [
+   "CUTE",
+   "SUPPRESS_VOLTAGE"
+  ],
+  "WOOD-HAMMER": [
+   "TOUGH",
+   "FINAL_PERFORMANCE_ADVANTAGE"
+  ],
+  "WORRY-SEED": [
+   "BEAUTY",
+   "NO_VOLTAGE_DOWN"
+  ],
+  "WRAP": [
+   "TOUGH",
+   "HIGH_SCORE_LATER_TURN"
+  ],
+  "WRING-OUT": [
+   "SMART",
+   "MAX_VOLTAGE_ADVANTAGE"
+  ],
+  "X-SCISSOR": [
+   "BEAUTY",
+   "FIRST_PERFORMANCE_ADVANTAGE"
+  ],
+  "YAWN": [
+   "CUTE",
+   "NO_VOLTAGE_DOWN"
+  ],
+  "ZAP-CANNON": [
+   "COOL",
+   "2_HEARTS_WHEN_VOLTAGE_UP"
+  ],
+  "ZEN-HEADBUTT": [
+   "BEAUTY",
+   "FINAL_PERFORMANCE_ADVANTAGE"
+  ]
+ }
+}
