@@ -200,6 +200,10 @@ class ContestHallState(GameState):
         def picked(index):
             team = self.story.player_team
             if index < len(team):
+                if self.region == "HOENN":   # (Hoenn: Omega Ruby / Alpha Sapphire's Contest Spectacular - G9, 12-14)
+                    from src.states.spectacular import SpectacularState
+                    self.game.change_state(SpectacularState(self.game, self, team[index], category, rank))
+                    return
                 self.game.change_state(ContestState(self.game, self, team[index], category, rank))
 
         def cancel():
@@ -633,7 +637,7 @@ class ContestState(GameState):
             draw_heart(screen, rect.x + 108, rect.y + 80, 24)
             theme.shadow_text(screen, str(c.hearts), small, rect.x + 142, rect.y + 74, color=(214, 70, 110))
             if c.last_gain:
-                theme.shadow_text(screen, f"+{c.last_gain}", small, rect.x + 108, rect.y + 112, color=(170, 120, 20))
+                theme.shadow_text(screen, f"{c.last_gain:+d}", small, rect.x + 108, rect.y + 112, color=(170, 120, 20))
 
         # Crowd meter and turn counter.
         meter_y = 210
