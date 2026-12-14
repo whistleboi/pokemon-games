@@ -1,0 +1,914 @@
+{
+ "source": "SoulSilver's own file: a/2/5/8 (teams), message banks 310 (names) and 311 (greetings); overlay 96 picks three of a course's five (j_athlon_rom.py).",
+ "courses": {
+  "speed": 0,
+  "power": 1,
+  "skill": 2,
+  "stamina": 3,
+  "jump": 4
+ },
+ "per_course": 5,
+ "supreme": 50,
+ "teams": [
+  {
+   "mons": [
+    25,
+    216,
+    37
+   ],
+   "name": "Susie",
+   "line": "Wow, you're energetic and hardworking! I won't get tricked by your cuteness!"
+  },
+  {
+   "mons": [
+    187,
+    43,
+    69
+   ],
+   "name": "Eva",
+   "line": "Don't eat the grass along the road of life! My personal slogan!"
+  },
+  {
+   "mons": [
+    19,
+    161,
+    27
+   ],
+   "name": "Chase",
+   "line": "Together with these three Pokemon I'll get stronger! I'll get bigger!"
+  },
+  {
+   "mons": [
+    77,
+    84,
+    58
+   ],
+   "name": "Victor",
+   "line": "Do you think you can keep up with me? They call me the \"Victorious Victor\"!"
+  },
+  {
+   "mons": [
+    16,
+    21,
+    177
+   ],
+   "name": "Richard",
+   "line": "Jump! Fight! Be like the wind! Someday I want to fly high!"
+  },
+  {
+   "mons": [
+    35,
+    39,
+    25
+   ],
+   "name": "Aven",
+   "line": "Behind that cute face lies hidden power! You'll see it with your own eyes!"
+  },
+  {
+   "mons": [
+    92,
+    23,
+    88
+   ],
+   "name": "Mandie",
+   "line": "This is our team! This is our power!"
+  },
+  {
+   "mons": [
+    220,
+    231,
+    66
+   ],
+   "name": "Yona",
+   "line": "Power is strength! Strength is power! I'll use that power to climb to the top!"
+  },
+  {
+   "mons": [
+    234,
+    203,
+    225
+   ],
+   "name": "Holden",
+   "line": "Do you know me!? Do you know what kind of hidden talents I have?!"
+  },
+  {
+   "mons": [
+    128,
+    190,
+    209
+   ],
+   "name": "Mac",
+   "line": "A Pokemon's strength and power... I'll show them to you!"
+  },
+  {
+   "mons": [
+    79,
+    202,
+    132
+   ],
+   "name": "Kyra",
+   "line": "Pokemon's friendship and affection! If you've got that, you'll never lose!"
+  },
+  {
+   "mons": [
+    52,
+    175,
+    113
+   ],
+   "name": "Allie",
+   "line": "My Pokemon are always protecting me! So there's no way that we'll lose!"
+  },
+  {
+   "mons": [
+    10,
+    13,
+    193
+   ],
+   "name": "Chaz",
+   "line": "The accuracy of Bug-type Pokemon! I'm a man who knows all about them!"
+  },
+  {
+   "mons": [
+    96,
+    63,
+    122
+   ],
+   "name": "Hogan",
+   "line": "That skill is like a well-oiled machine! The result of the calculation is...!"
+  },
+  {
+   "mons": [
+    48,
+    102,
+    185
+   ],
+   "name": "Lionel",
+   "line": "Do you know the skill of these Pokemon?!"
+  },
+  {
+   "mons": [
+    14,
+    11,
+    204
+   ],
+   "name": "Elaine",
+   "line": "Never crumble, no matter what happens! That's the kind of friendship we've got!"
+  },
+  {
+   "mons": [
+    60,
+    183,
+    147
+   ],
+   "name": "Mari",
+   "line": "That kind of tenacity is common in everyone! That spirit! That gutsiness!"
+  },
+  {
+   "mons": [
+    95,
+    74,
+    112
+   ],
+   "name": "Irvin",
+   "line": "On the mountain five years together... The friendship is everlasting!"
+  },
+  {
+   "mons": [
+    56,
+    66,
+    236
+   ],
+   "name": "Mandu",
+   "line": "Master fighting! Live for fighting! And live for the Pokeathlon!"
+  },
+  {
+   "mons": [
+    81,
+    100,
+    213
+   ],
+   "name": "Hudson",
+   "line": "I can see victory! That's because I don't think there's any way I'll lose!"
+  },
+  {
+   "mons": [
+    165,
+    167,
+    46
+   ],
+   "name": "Krise",
+   "line": "I can fly with these Pokemon so far! Over the rainbow!"
+  },
+  {
+   "mons": [
+    83,
+    16,
+    21
+   ],
+   "name": "Pia",
+   "line": "Jump to victory! Jump to the other side of victory!"
+  },
+  {
+   "mons": [
+    129,
+    118,
+    223
+   ],
+   "name": "Mendel",
+   "line": "Why can you jump that high?! Simple, it's because it's all you can do."
+  },
+  {
+   "mons": [
+    240,
+    238,
+    239
+   ],
+   "name": "Amelie",
+   "line": "We're not done. We're just beginning! We'll show you just how far we can jump!"
+  },
+  {
+   "mons": [
+    163,
+    42,
+    188
+   ],
+   "name": "Noel",
+   "line": "Flying is like breathing to me! That's only natural, if you ask me."
+  },
+  {
+   "mons": [
+    25,
+    216,
+    37
+   ],
+   "name": "Susie",
+   "line": "Wow, you're energetic and hardworking! I won't get tricked by your cuteness!"
+  },
+  {
+   "mons": [
+    187,
+    43,
+    69
+   ],
+   "name": "Eva",
+   "line": "Don't eat the grass along the road of life! My personal slogan!"
+  },
+  {
+   "mons": [
+    19,
+    161,
+    27
+   ],
+   "name": "Chase",
+   "line": "Together with these three Pokemon I'll get stronger! I'll get bigger!"
+  },
+  {
+   "mons": [
+    240,
+    238,
+    239
+   ],
+   "name": "Amelie",
+   "line": "We're not done. We're just beginning! We'll show you just how far we can jump!"
+  },
+  {
+   "mons": [
+    163,
+    42,
+    188
+   ],
+   "name": "Noel",
+   "line": "Flying is like breathing to me! That's only natural, if you ask me."
+  },
+  {
+   "mons": [
+    165,
+    167,
+    46
+   ],
+   "name": "Krise",
+   "line": "I can fly with these Pokemon so far! Over the rainbow!"
+  },
+  {
+   "mons": [
+    83,
+    16,
+    21
+   ],
+   "name": "Pia",
+   "line": "Jump to victory! Jump to the other side of victory!"
+  },
+  {
+   "mons": [
+    129,
+    118,
+    223
+   ],
+   "name": "Mendel",
+   "line": "Why can you jump that high?! Simple, it's because it's all you can do."
+  },
+  {
+   "mons": [
+    96,
+    63,
+    122
+   ],
+   "name": "Hogan",
+   "line": "That skill is like a well-oiled machine! The result of the calculation is...!"
+  },
+  {
+   "mons": [
+    48,
+    102,
+    185
+   ],
+   "name": "Lionel",
+   "line": "Do you know the skill of these Pokemon?!"
+  },
+  {
+   "mons": [
+    79,
+    202,
+    132
+   ],
+   "name": "Kyra",
+   "line": "Pokemon's friendship and affection! If you've got that, you'll never lose!"
+  },
+  {
+   "mons": [
+    52,
+    175,
+    113
+   ],
+   "name": "Allie",
+   "line": "My Pokemon are always protecting me! So there's no way that we'll lose!"
+  },
+  {
+   "mons": [
+    10,
+    13,
+    193
+   ],
+   "name": "Chaz",
+   "line": "The accuracy of Bug-type Pokemon! I'm a man who knows all about them!"
+  },
+  {
+   "mons": [
+    234,
+    203,
+    225
+   ],
+   "name": "Holden",
+   "line": "Do you know me!? Do you know what kind of hidden talents I have?!"
+  },
+  {
+   "mons": [
+    128,
+    190,
+    209
+   ],
+   "name": "Mac",
+   "line": "A Pokemon's strength and power... I'll show them to you!"
+  },
+  {
+   "mons": [
+    35,
+    39,
+    25
+   ],
+   "name": "Aven",
+   "line": "Behind that cute face lies hidden power! You'll see it with your own eyes!"
+  },
+  {
+   "mons": [
+    92,
+    23,
+    88
+   ],
+   "name": "Mandie",
+   "line": "This is our team! This is our power!"
+  },
+  {
+   "mons": [
+    220,
+    231,
+    66
+   ],
+   "name": "Yona",
+   "line": "Power is strength! Strength is power! I'll use that power to climb to the top!"
+  },
+  {
+   "mons": [
+    56,
+    66,
+    236
+   ],
+   "name": "Mandu",
+   "line": "Master fighting! Live for fighting! And live for the Pokeathlon!"
+  },
+  {
+   "mons": [
+    81,
+    100,
+    213
+   ],
+   "name": "Hudson",
+   "line": "I can see victory! That's because I don't think there's any way I'll lose!"
+  },
+  {
+   "mons": [
+    14,
+    11,
+    204
+   ],
+   "name": "Elaine",
+   "line": "Never crumble, no matter what happens! That's the kind of friendship we've got!"
+  },
+  {
+   "mons": [
+    60,
+    183,
+    147
+   ],
+   "name": "Mari",
+   "line": "That kind of tenacity is common in everyone! That spirit! That gutsiness!"
+  },
+  {
+   "mons": [
+    95,
+    74,
+    112
+   ],
+   "name": "Irvin",
+   "line": "On the mountain five years together... The friendship is everlasting!"
+  },
+  {
+   "mons": [
+    77,
+    84,
+    58
+   ],
+   "name": "Victor",
+   "line": "Do you think you can keep up with me? They call me the \"Victorious Victor\"!"
+  },
+  {
+   "mons": [
+    16,
+    21,
+    177
+   ],
+   "name": "Richard",
+   "line": "Jump! Fight! Be like the wind! Someday I want to fly high!"
+  },
+  {
+   "mons": [
+    85,
+    78,
+    128
+   ],
+   "name": "Jet",
+   "line": "It's impossible to measure that speed! A legendary team known for speed!"
+  },
+  {
+   "mons": [
+    241,
+    35,
+    36
+   ],
+   "name": "Whitney",
+   "line": "Finally here! The amazingly persistent Gym Leader! How much true power?"
+  },
+  {
+   "mons": [
+    26,
+    217,
+    38
+   ],
+   "name": "Susie",
+   "line": "Cuteness, strength, and speed! A girl with sparkle!"
+  },
+  {
+   "mons": [
+    101,
+    82,
+    121
+   ],
+   "name": "Heath",
+   "line": "Nothing in front of this guy... Even a bolt of lightning can come from behind!"
+  },
+  {
+   "mons": [
+    227,
+    142,
+    207
+   ],
+   "name": "Rory",
+   "line": "Run! The thing beyond that--the goal is called friendship!"
+  },
+  {
+   "mons": [
+    68,
+    112,
+    210
+   ],
+   "name": "Primo",
+   "line": "The famous guy on the TV all the time is now participating in the Pokeathlon!"
+  },
+  {
+   "mons": [
+    448,
+    307,
+    67
+   ],
+   "name": "Maylene",
+   "line": "All right! The cute and energetic Gym Leader from the Sinnoh region!"
+  },
+  {
+   "mons": [
+    36,
+    40,
+    26
+   ],
+   "name": "Aven",
+   "line": "Power... That is cuteness! Could you possibly believe that power?"
+  },
+  {
+   "mons": [
+    212,
+    205,
+    82
+   ],
+   "name": "Antonio",
+   "line": "Abandon common sense! This is reality!"
+  },
+  {
+   "mons": [
+    232,
+    221,
+    217
+   ],
+   "name": "Hanson",
+   "line": "Power is everything! Power is right! Power is proof of friendship!"
+  },
+  {
+   "mons": [
+    200,
+    94,
+    110
+   ],
+   "name": "Gilmore",
+   "line": "I've got innate talent! This genius is going to seize victory!"
+  },
+  {
+   "mons": [
+    162,
+    20,
+    181
+   ],
+   "name": "Nick",
+   "line": "Friendship? We don't need it. That's because we are already one."
+  },
+  {
+   "mons": [
+    53,
+    468,
+    242
+   ],
+   "name": "Allie",
+   "line": "My Pokemon are always protecting me, so there's no way we can lose!"
+  },
+  {
+   "mons": [
+    196,
+    197,
+    133
+   ],
+   "name": "Kuni",
+   "line": "Such splendid dancing and splendid winning! I've come from Ecruteak City!"
+  },
+  {
+   "mons": [
+    97,
+    65,
+    131
+   ],
+   "name": "Neil",
+   "line": "Are we looking at an illusion? The most skilled Pokeathlete!"
+  },
+  {
+   "mons": [
+    208,
+    82,
+    81
+   ],
+   "name": "Jasmine",
+   "line": "Gym Leader of steel is participating! I'll show you steely determination!"
+  },
+  {
+   "mons": [
+    464,
+    229,
+    233
+   ],
+   "name": "Madge",
+   "line": "I'm so full of energy! What's fatigue? Where's this stamina coming from?!"
+  },
+  {
+   "mons": [
+    82,
+    101,
+    213
+   ],
+   "name": "Hudson",
+   "line": "Chance of victory: 100%! No doubt! I just came up with that calculation!"
+  },
+  {
+   "mons": [
+    107,
+    106,
+    237
+   ],
+   "name": "Hubert",
+   "line": "Morning is practice, noon is practice, and evening...is training!"
+  },
+  {
+   "mons": [
+    214,
+    212,
+    127
+   ],
+   "name": "Gayle",
+   "line": "He said it... Fatigue is not in our vocabulary!"
+  },
+  {
+   "mons": [
+    277,
+    164,
+    178
+   ],
+   "name": "Brent",
+   "line": "The world we're aiming for is the championship, that world!"
+  },
+  {
+   "mons": [
+    189,
+    188,
+    187
+   ],
+   "name": "Linda",
+   "line": "Flying... Even gravity is keeping its distance from her!"
+  },
+  {
+   "mons": [
+    277,
+    18,
+    398
+   ],
+   "name": "Falkner",
+   "line": "The Gym Leader of flight appears! My dad's Pokemon really soar!"
+  },
+  {
+   "mons": [
+    467,
+    124,
+    466
+   ],
+   "name": "Amelie",
+   "line": "We can go as far as we want... Come on, let's go together!"
+  },
+  {
+   "mons": [
+    430,
+    469,
+    472
+   ],
+   "name": "Jude",
+   "line": "There's no sky above him! There's a sky below him!"
+  },
+  {
+   "mons": [
+    85,
+    78,
+    128
+   ],
+   "name": "Jet",
+   "line": "It's impossible to measure that speed! A legendary team known for speed!"
+  },
+  {
+   "mons": [
+    241,
+    35,
+    36
+   ],
+   "name": "Whitney",
+   "line": "Finally here! The amazingly persistent Gym Leader! How much true power?"
+  },
+  {
+   "mons": [
+    26,
+    217,
+    38
+   ],
+   "name": "Susie",
+   "line": "Cuteness, strength, and speed! A girl with sparkle!"
+  },
+  {
+   "mons": [
+    467,
+    124,
+    466
+   ],
+   "name": "Amelie",
+   "line": "We can go as far as we want... Come on, let's go together!"
+  },
+  {
+   "mons": [
+    430,
+    469,
+    472
+   ],
+   "name": "Jude",
+   "line": "There's no sky above him! There's a sky below him!"
+  },
+  {
+   "mons": [
+    277,
+    164,
+    178
+   ],
+   "name": "Brent",
+   "line": "The world we're aiming for is the championship, that world!"
+  },
+  {
+   "mons": [
+    189,
+    188,
+    187
+   ],
+   "name": "Linda",
+   "line": "Flying... Even gravity is keeping its distance from her!"
+  },
+  {
+   "mons": [
+    277,
+    18,
+    398
+   ],
+   "name": "Falkner",
+   "line": "The Gym Leader of flight appears! My dad's Pokemon really soar!"
+  },
+  {
+   "mons": [
+    196,
+    197,
+    133
+   ],
+   "name": "Kuni",
+   "line": "Such splendid dancing and splendid winning! I've come from Ecruteak City!"
+  },
+  {
+   "mons": [
+    97,
+    65,
+    131
+   ],
+   "name": "Neil",
+   "line": "Are we looking at an illusion? The most skilled Pokeathlete!"
+  },
+  {
+   "mons": [
+    200,
+    94,
+    110
+   ],
+   "name": "Gilmore",
+   "line": "I've got innate talent! This genius is going to seize victory!"
+  },
+  {
+   "mons": [
+    162,
+    20,
+    181
+   ],
+   "name": "Nick",
+   "line": "Friendship? We don't need it. That's because we are already one."
+  },
+  {
+   "mons": [
+    53,
+    468,
+    242
+   ],
+   "name": "Allie",
+   "line": "My Pokemon are always protecting me, so there's no way we can lose!"
+  },
+  {
+   "mons": [
+    212,
+    205,
+    82
+   ],
+   "name": "Antonio",
+   "line": "Abandon common sense! This is reality!"
+  },
+  {
+   "mons": [
+    232,
+    221,
+    217
+   ],
+   "name": "Hanson",
+   "line": "Power is everything! Power is right! Power is proof of friendship!"
+  },
+  {
+   "mons": [
+    68,
+    112,
+    210
+   ],
+   "name": "Primo",
+   "line": "The famous guy on the TV all the time is now participating in the Pokeathlon!"
+  },
+  {
+   "mons": [
+    448,
+    307,
+    67
+   ],
+   "name": "Maylene",
+   "line": "All right! The cute and energetic Gym Leader from the Sinnoh region!"
+  },
+  {
+   "mons": [
+    36,
+    40,
+    26
+   ],
+   "name": "Aven",
+   "line": "Power... That is cuteness! Could you possibly believe that power?"
+  },
+  {
+   "mons": [
+    107,
+    106,
+    237
+   ],
+   "name": "Hubert",
+   "line": "Morning is practice, noon is practice, and evening...is training!"
+  },
+  {
+   "mons": [
+    214,
+    212,
+    127
+   ],
+   "name": "Gayle",
+   "line": "He said it... Fatigue is not in our vocabulary!"
+  },
+  {
+   "mons": [
+    208,
+    82,
+    81
+   ],
+   "name": "Jasmine",
+   "line": "Gym Leader of steel is participating! I'll show you steely determination!"
+  },
+  {
+   "mons": [
+    464,
+    229,
+    233
+   ],
+   "name": "Madge",
+   "line": "I'm so full of energy! What's fatigue? Where's this stamina coming from?!"
+  },
+  {
+   "mons": [
+    82,
+    101,
+    213
+   ],
+   "name": "Hudson",
+   "line": "Chance of victory: 100%! No doubt! I just came up with that calculation!"
+  },
+  {
+   "mons": [
+    101,
+    82,
+    121
+   ],
+   "name": "Heath",
+   "line": "Nothing in front of this guy... Even a bolt of lightning can come from behind!"
+  },
+  {
+   "mons": [
+    227,
+    142,
+    207
+   ],
+   "name": "Rory",
+   "line": "Run! The thing beyond that--the goal is called friendship!"
+  }
+ ]
+}

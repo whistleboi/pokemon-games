@@ -1051,7 +1051,7 @@ _ln = _fr2.after_battle(g, "jfactory", False)
 check(not _fru.rentals(g, "jfactory") and any("returned" in l for l in _ln), "...a loss ends the streak: the rentals go back")
 
 
-print("27) the Pokeathlon's Speed Course (12-14, HGSS; Bulbapedia's pages): the Dome after Whitney, stars, three events, medals")
+print("27) the Pokeathlon's Speed Course (12-14, HGSS: SoulSilver's own stars, teams and event art; Bulbapedia's rules)")
 import datetime as _dt27
 import random as _r27
 from src.world import pokeathlon as _pa
@@ -1059,11 +1059,26 @@ from src.states.systems import pokeathlon_events as _pe
 johto(badges=2)
 for _k in [k for k in story.story_flags if k.startswith("athlon_")]:
     story.story_flags.pop(_k, None)
-check(len(_pa.data()["stats"]) >= 490 and _pa.species_stars(25)["speed"] == (3, 4), "every Gen 1-4 Pokemon's stars (Pikachu: Speed 3, at most 4)")
+check(len(_pa.data()["stats"]) == 493 and _pa.species_stars(25)["speed"] == (3, 4, 1) and _pa.species_stars(250)["jump"] == (5, 5, 5),
+      "every Gen 1-4 Pokemon's stars from SoulSilver's file (Pikachu's Speed: 3, at most 4, at least 1; Ho-Oh's Jump always 5)")
 _pk = mk(25); _pk.nature = "HARDY"
 _days = {_pa.stars(_pk, _dt27.date(2026, 12, d))["speed"] for d in range(1, 29)}
 _pows = {_pa.stars(_pk, _dt27.date(2026, 12, d))["power"] for d in range(1, 29)}
-check(_days <= {2, 3} and _pows <= {3, 4} and len(_days | _pows) > 2, f"...a Hardy one: Speed 2-3, Power 3-4 by the day ({_days}, {_pows})")
+check(_days <= {1, 2, 3, 4} and _pows <= {1, 2, 3, 4} and len(_days | _pows) > 2, f"...a Hardy one moves by the day, within its least and most ({_days}, {_pows})")
+_hoh = mk(250); _hoh.nature = "BRAVE"
+check({_pa.stars(_hoh, _dt27.date(2026, 12, d))["jump"] for d in range(1, 29)} == {5}, "...and never below its least (Ho-Oh's Jump)")
+_rv = _pa.rivals()["teams"]
+check(len(_rv) == 100 and _rv[0]["mons"] == [25, 216, 37] and _rv[0]["name"] == "Susie",
+      "the other teams from the file: 100 (Susie's Pikachu, Teddiursa, Vulpix first)")
+_seen = set()
+for _s in range(40):
+    for _t in _pa.rival_teams(_r27.Random(_s), "speed"):
+        _seen.add(_t["leader"])
+check(_seen == {_rv[k]["name"] for k in range(5)} and all(_t["name"].startswith("Team ") for _t in _pa.rival_teams(_r27.Random(1), "jump")),
+      f"...the Speed Course draws three of its own five ({sorted(_seen)})")
+import os as _os27
+_need = ["hurdle_lane1", "hurdle_hurdle", "hurdle_hurdle_down", "pennant_field", "pennant_flag", "relay_track", "relay_switch", "ready"]
+check(all(_os27.path.isfile(_os27.path.join(_pe.ART_DIR, n + ".png")) for n in _need), "the events' own pictures, from the file")
 dome = route("POKEATHLON_DOME", "NATIONAL_PARK")
 _door = next(o for o in g.loader.area_data["STORY_PROGRESSION"]["POKEATHLON_DOME"]["explore_options"] if o.get("door") == "dome")
 said.clear()
@@ -1124,7 +1139,6 @@ check(_place == 1 and story.story_flags.get("athlon_points") == 100 and "speed" 
       and _ch == 75 - _pa.team_stars(story.player_team[:3]),
       f"a win: 100 Athlete Points and a Speed Medal for each species; the Challenge bonus = 75 - the team's stars ({_ln[:2]}, {_ch})")
 check(story.story_flags["athlon_records"]["speed"] == _run.teams[0]["total"], "...and the course record")
-
 
 # (pictures to look at: the Bell Tower's Suicune, Ilex's Farfetch'd)
 johto(badges=8, flags=("wise_trio_beaten",), items=("CLEAR_BELL",))

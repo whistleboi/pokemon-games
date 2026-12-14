@@ -1,15 +1,20 @@
-"""The Pokeathlon's events (HGSS; Johto gaps 12-14) - Bulbapedia's event pages, our own drawing. AthlonState plays a course:
-its three events in a row, then the results (src/world/pokeathlon.py). Your Pokemon's stars of the day decide how they do.
+"""The Pokeathlon's events (HGSS; Johto gaps 12-14) - SoulSilver's own event art (assets/graphics/minigames/pokeathlon, from
+kanto_handoff/johto_map_tools/j_athlon_rom.py), Bulbapedia's rules. AthlonState plays a course: its three events in a row,
+then the results (src/world/pokeathlon.py). Your Pokemon's stars of the day decide how they do; they run as their walking
+sprites (assets/graphics/dungeon/followers), as the DS draws its athletes.
 
-HURDLE DASH: your three run at once, one lane each; tap a lane (or 1 / 2 / 3) to jump. Jumping just before a hurdle gives a
-  boost (up to four); hitting one breaks it and slows you (a miss). Points: 11500 / the three finish times added up.
-PENNANT CAPTURE (60 s): one Pokemon at a time; tap where it should run. It picks up flags (nine at most) and brings them back
-  to the start, where the next Pokemon takes over. Points: 3 a flag.
-RELAY RUN (90 s): one Pokemon at a time runs the track; DASH (tap it, or SPACE) speeds it up but tires it faster; a tired
-  Pokemon sweats and slows, and one too tired faints for a moment (a miss). SWITCH (or S) sends the next one out, and the
-  one coming in rests. Rocks on the track slow it. Points: 10 a lap.
-Every event's points stop at 200. The other teams play by the same rules, by their own stars."""
+HURDLE DASH (the DS's three lanes, seen from above, running up): your three run at once, one lane each; tap a lane (or
+  1 / 2 / 3) to jump. Jumping just before a hurdle gives a boost (up to four); hitting one knocks it down and stops you a
+  moment (a miss). Points: 11500 / the three finish times added up.
+PENNANT CAPTURE (60 s, the DS's beach): one Pokemon at a time; tap where it should run. It picks up flags (nine at most) and
+  brings them back to the start lane, where the next Pokemon takes over. Points: 3 a flag.
+RELAY RUN (90 s, the DS's track): one Pokemon at a time runs; DASH (tap it, or SPACE) speeds it up but tires it faster; a
+  tired Pokemon sweats and slows, and one too tired faints for a moment (a miss). SWITCH (or S) sends the next one out, and
+  the one coming in rests. Rocks on the track slow it. Points: 10 a lap.
+Every event's points stop at 200. The other teams play by the same rules, by their own stars. Team colours as the DS: you
+red, then blue, green, yellow."""
 import math
+import os
 import random
 import time
 
@@ -23,13 +28,43 @@ from src.config import WHITE
 
 ACCENT = (230, 120, 40)
 INK = (40, 24, 10)
-TEAM_COL = [(250, 200, 60), (90, 160, 240), (230, 90, 90), (120, 200, 110)]
+TEAM_COL = [(235, 80, 80), (90, 130, 240), (90, 200, 100), (240, 210, 70)]
 CAP = 200
 STEP = 1 / 30
+ART_DIR = os.path.join("assets", "graphics", "minigames", "pokeathlon")
+_ART = {}
+DOWN, LEFT, RIGHT, UP = 0, 1, 2, 3   # (the follower sheets' rows)
+
+
+def art(name, k=1.0):
+    """One of the game's own Pokeathlon pictures, scaled k times (pixels kept sharp); None if it's missing."""
+    key = (name, k)
+    if key not in _ART:
+        path = os.path.join(ART_DIR, name + ".png")
+        img = None
+        if os.path.isfile(path):
+            img = pygame.image.load(path)
+            img = img.convert_alpha() if pygame.display.get_surface() else img
+            if k != 1.0:
+                img = pygame.transform.scale(img, (max(1, round(img.get_width() * k)), max(1, round(img.get_height() * k))))
+        _ART[key] = img
+    return _ART[key]
+
+
+def _blit_c(screen, img, x, y):
+    """Draws img centred on x, its bottom at y."""
+    if img is not None:
+        screen.blit(img, (int(x - img.get_width() / 2), int(y - img.get_height())))
 
 
 def _txt(screen, text, font, col, x, y):
     Utils.draw_text_outline(screen, text, font, col, x, y, outline_color=INK)
+
+
+def _row(dx, dy):
+    if abs(dx) > abs(dy):
+        return RIGHT if dx > 0 else LEFT
+    return DOWN if dy > 0 else UP
 
 
 class _Event:
@@ -64,6 +99,10 @@ class _Event:
 class HurdleDash(_Event):
     name, help = "HURDLE DASH", "Tap a lane (or 1, 2, 3) to jump. Jump just before a hurdle for a boost!"
     L, HURDLES = 100.0, [10.0 * k for k in range(1, 10)]
+    S = 1.25                         # (the lane pictures' scale)
+    PX = 34.0                        # (screen pixels a unit of the course)
+    RUN_Y = 610                      # (where your runners stay on screen; the lanes scroll under them)
+    TOP = 96
 
     def __init__(self, run, rng):
         super().__init__(run, rng)
@@ -73,13 +112,14 @@ class HurdleDash(_Event):
                 s = self.st[ti][mi]
                 self.r.append({"ti": ti, "mi": mi, "x": 0.0, "boost": 0, "air": 0.0, "from": None, "stun": 0.0, "time": None,
                                "v": 2.4 + 0.3 * s["speed"], "airtime": 0.35 + 0.06 * s["jump"], "win": 0.5 + 0.15 * s["skill"],
-                               "aim": self._aim(s)})
+                               "aim": self._aim(s), "down": set()})
 
     def _aim(self, s):
         return self.rng.uniform(0.25, 0.9 + (5 - s["skill"]) * 0.45)
 
     def lanes(self):
-        return [pygame.Rect(60, 150 + k * 110, 1160, 96) for k in range(3)]
+        w = round(88 * self.S)
+        return [pygame.Rect(170 + k * 150, self.TOP, w, 720 - self.TOP) for k in range(3)]
 
     def jump(self, r):
         if r["air"] <= 0 and r["stun"] <= 0 and r["time"] is None:
@@ -129,8 +169,9 @@ class HurdleDash(_Event):
                     if r["air"] > 0:
                         if h - r["from"] <= r["win"]:
                             r["boost"] = min(4, r["boost"] + 1)
-                    else:   # (a broken hurdle: the boost is lost, a stumble)
+                    else:   # (a knocked-down hurdle: the boost is lost, a stumble)
                         r["boost"], r["stun"], r["x"] = 0, 1.5, h
+                        r["down"].add(h)
                         self.misses[r["ti"]][r["mi"]] = True
             if r["x"] >= self.L:
                 r["time"] = self.t
@@ -147,57 +188,96 @@ class HurdleDash(_Event):
         tot = sum((r["time"] or 0) for r in self.r if r["ti"] == ti)
         return f"{tot:.1f} s  -  {self.points[ti]}"
 
-    def draw(self, screen, f, sprites):
+    def draw(self, screen, f, run):
+        S = self.S
+        tile = art("hurdle_lane1", S)
+        clip = screen.get_clip()
         for k, lane in enumerate(self.lanes()):
-            pygame.draw.rect(screen, (150, 90, 60), lane, border_radius=10)
-            pygame.draw.line(screen, WHITE, (lane.x + 10, lane.bottom - 14), (lane.right - 10, lane.bottom - 14), 2)
-            for h in self.HURDLES:
-                hx = lane.x + 20 + h / self.L * (lane.w - 60)
-                pygame.draw.rect(screen, WHITE, (hx - 3, lane.bottom - 44, 6, 30))
-                pygame.draw.rect(screen, (220, 60, 60), (hx - 10, lane.bottom - 46, 20, 6))
-            pygame.draw.rect(screen, WHITE, (lane.right - 40, lane.y + 6, 6, lane.h - 12))
             r = self.mine(k)
-            rx = lane.x + 20 + min(r["x"], self.L) / self.L * (lane.w - 60)
-            lift = int(36 * math.sin(math.pi * max(0.0, r["air"]) / r["airtime"])) if r["air"] > 0 else 0
-            img = sprites[0][k]
-            if img is not None:
-                screen.blit(img, (rx - img.get_width() // 2, lane.bottom - img.get_height() + 6 - lift))
+            pic = art(f"hurdle_lane{k + 1}", S)
+            if pic is None:
+                pygame.draw.rect(screen, (240, 140, 80), lane)
+            else:
+                screen.set_clip(lane)
+                plain = pic.subsurface((0, 0, pic.get_width(), round(400 * S)))   # (the lane above its start line)
+                start_y = self.RUN_Y + r["x"] * self.PX                         # (where the start line is now)
+                ph = plain.get_height()
+                y = start_y - round(410 * S)
+                screen.blit(pic, (lane.x, y))                                    # (the start, its number)
+                y -= ph
+                while y + ph > self.TOP:
+                    screen.blit(plain, (lane.x, y))
+                    y -= ph
+                screen.set_clip(clip)
+            cx = lane.x + round(48 * S)
+            gy = self.RUN_Y - (self.L - r["x"]) * self.PX                       # (the goal)
+            if self.TOP < gy < 720:
+                strip = art("hurdle_start", S)
+                if strip is not None:
+                    screen.blit(strip, (lane.x + round(20 * S), gy - strip.get_height() // 2),
+                                (0, 0, round(56 * S), strip.get_height()))
+                _txt(screen, "GOAL", f["label"], WHITE, cx, gy - 26)
+            for h in self.HURDLES:
+                hy = self.RUN_Y - (h - r["x"]) * self.PX
+                if self.TOP - 20 < hy < 740:
+                    _blit_c(screen, art("hurdle_hurdle_down" if h in r["down"] else "hurdle_hurdle", S), cx, hy + 8)
+            # your runner: running up, bigger in the air, a shadow under it
+            lift = math.sin(math.pi * max(0.0, r["air"]) / r["airtime"]) if r["air"] > 0 else 0.0
             if r["boost"]:
-                pygame.draw.circle(screen, (90, 170, 255) if r["boost"] < 4 else (255, 70, 70), (int(rx), lane.bottom - 42 - lift), 38, 3)
-            _txt(screen, str(k + 1), f["label"], WHITE, lane.x + 14, lane.y + 16)
-        # the others, as lines
-        y = 490
-        for ti in range(1, 4):
+                _blit_c(screen, art(f"hurdle_boost{r['boost']}", S), cx, self.RUN_Y + 34)
+            pygame.draw.ellipse(screen, (120, 60, 30), (cx - 18, self.RUN_Y - 6, 36, 12))
+            img = run.walker(0, k, UP, 64 * (1 + 0.35 * lift), moving=r["stun"] <= 0 and r["time"] is None)
+            _blit_c(screen, img, cx, self.RUN_Y - 22 * lift)
+            if r["stun"] > 0:
+                _blit_c(screen, art("hurdle_crash", S), cx, self.RUN_Y - 40)
+            if r["time"] is not None:
+                _txt(screen, f"{r['time']:.1f} s", f["label"], WHITE, cx, self.RUN_Y + 40)
+        # the other teams: how far along each runner is
+        x0, x1 = 720, 1230
+        _txt(screen, "THE RACE", f["label"], WHITE, (x0 + x1) // 2, 130)
+        for ti in range(4):
+            y = 180 + ti * 120
+            _blit_c(screen, art(f"hurdle_ring{ti + 1}", 2.0), x0 + 20, y + 10)
+            _txt(screen, run.teams[ti]["name"], f["label"], TEAM_COL[ti], x0 + 130, y - 22)
             for mi in range(3):
-                r = self.r[ti * 3 + mi]
-                pygame.draw.line(screen, (70, 70, 80), (80, y), (1200, y), 2)
-                px = 80 + min(r["x"], self.L) / self.L * 1120
-                pygame.draw.circle(screen, TEAM_COL[ti], (int(px), y), 5)
-                y += 9
+                rr = self.r[ti * 3 + mi]
+                ly = y + 8 + mi * 26
+                pygame.draw.line(screen, (90, 90, 110), (x0 + 50, ly), (x1, ly), 2)
+                px = x0 + 50 + min(rr["x"], self.L) / self.L * (x1 - x0 - 70)
+                _blit_c(screen, run.walker(ti, mi, RIGHT, 30, moving=rr["time"] is None), px, ly + 6)
 
 
 # ---------------------------------------------------------------- Pennant Capture
 class PennantCapture(_Event):
-    name, help = "PENNANT CAPTURE", "Tap where to run. Grab flags (nine at most) and bring them back to the start!"
+    name, help = "PENNANT CAPTURE", "Tap where to run. Grab flags (nine at most) and bring them back to the start lane!"
     length = 60.0
-    FIELD = pygame.Rect(190, 130, 900, 440)
-    ZONE = pygame.Rect(560, 500, 160, 70)
-    SPOTS = [(250, 180), (250, 280), (250, 380), (250, 470), (1030, 180), (1030, 280), (1030, 380), (1030, 470),
-             (640, 170), (640, 260), (640, 350), (450, 220), (830, 220), (450, 400), (830, 400)]
+    S, OX, OY = 1.2, 333, 100                     # (the beach picture's scale and place)
+
+    @classmethod
+    def at(cls, x, y):
+        """A point of the beach picture, on the screen."""
+        return cls.OX + x * cls.S, cls.OY + y * cls.S
 
     def __init__(self, run, rng):
         super().__init__(run, rng)
+        a, b = self.at(144, 112), self.at(382, 410)
+        self.FIELD = pygame.Rect(round(a[0]), round(a[1]), round(b[0] - a[0]), round(b[1] - a[1]) + round(100 * self.S))
+        z0, z1 = self.at(196, 440), self.at(316, 510)
+        self.ZONE = pygame.Rect(round(z0[0]), round(z0[1]), round(z1[0] - z0[0]), round(z1[1] - z0[1]))
+        self.SPOTS = [self.at(x, y) for y in (140, 205, 270, 335, 395) for x in (172, 263, 354)]
         self.flags = {i: 0.0 for i in range(len(self.SPOTS))}   # (spot: seconds till it's back; 0 = there)
         self.active, self.carry, self.got = 0, 0, 0
         self.pos = list(self.ZONE.center)
         self.target = None
+        self.face = UP
+        self.pops = []
         self.ai = [0.0] * 4
         self.rate = [0.0] + [0.30 + 0.07 * sum(s["speed"] + s["skill"] for s in self.st[ti]) / 6 for ti in range(1, 4)]
         self.rate = [r * self.rng.uniform(0.85, 1.15) for r in self.rate]
 
     def speed(self):
         s = self.st[0][self.active]
-        return 60 + 15 * s["speed"]
+        return 26 + 6.5 * s["speed"]
 
     def tap(self, pos):
         if self.FIELD.collidepoint(pos):
@@ -215,17 +295,21 @@ class PennantCapture(_Event):
         for i in self.flags:
             if self.flags[i] > 0:
                 self.flags[i] = max(0.0, self.flags[i] - dt)
+        self.pops = [(x, y, w - dt) for x, y, w in self.pops if w > dt]
         if self.target:
             dx, dy = self.target[0] - self.pos[0], self.target[1] - self.pos[1]
             d = math.hypot(dx, dy)
             go = min(d, self.speed() * dt)
+            if d > 0.5:
+                self.face = _row(dx, dy)
             if d > 0:
                 self.pos[0] += dx / d * go
                 self.pos[1] += dy / d * go
         for i, (sx, sy) in enumerate(self.SPOTS):
-            if self.flags[i] <= 0 and self.carry < 9 and math.hypot(sx - self.pos[0], sy - self.pos[1]) < 28:
+            if self.flags[i] <= 0 and self.carry < 9 and math.hypot(sx - self.pos[0], sy - self.pos[1]) < 16:
                 self.carry += 1
                 self.flags[i] = 2.5
+                self.pops.append((sx, sy, 0.6))
         if self.carry and self.ZONE.collidepoint(self.pos):   # (flags in; the next Pokemon takes over)
             self.got += self.carry
             self.carry = 0
@@ -242,22 +326,36 @@ class PennantCapture(_Event):
     def score_text(self, ti):
         return f"{int(self.ai[ti] if ti else self.got)} flags  -  {self.points[ti]}"
 
-    def draw(self, screen, f, sprites):
-        pygame.draw.rect(screen, (220, 200, 140), self.FIELD, border_radius=14)
-        pygame.draw.rect(screen, (250, 250, 250), self.ZONE, border_radius=8)
-        _txt(screen, "START", f["label"], (200, 80, 40), self.ZONE.centerx, self.ZONE.centery)
+    def draw(self, screen, f, run):
+        field = art("pennant_field", self.S)
+        if field is not None:
+            screen.blit(field, (self.OX, self.OY))
+        else:
+            pygame.draw.rect(screen, (230, 200, 140), self.FIELD)
+        _blit_c(screen, art("pennant_zone1", 3.0), self.ZONE.centerx, self.ZONE.centery + 14)
+        flag = art("pennant_flag", 2.5)
         for i, (sx, sy) in enumerate(self.SPOTS):
             if self.flags[i] <= 0:
-                pygame.draw.line(screen, (60, 60, 60), (sx, sy + 14), (sx, sy - 14), 3)
-                pygame.draw.polygon(screen, (230, 60, 60), [(sx, sy - 14), (sx + 18, sy - 8), (sx, sy - 2)])
-        img = sprites[0][self.active]
-        if img is not None:
-            screen.blit(img, (self.pos[0] - img.get_width() // 2, self.pos[1] - img.get_height() + 20))
-        _txt(screen, f"Carrying {self.carry}/9", f["label"], WHITE, self.pos[0], self.pos[1] + 24)
-        for k in range(3):
-            im = sprites[0][k]
-            if im is not None and k != self.active:
-                screen.blit(pygame.transform.scale(im, (72, 72)), (self.ZONE.x - 150 + k * 60 + (300 if k > self.active else 0), self.ZONE.bottom - 40))
+                _blit_c(screen, flag, sx + 6, sy + 6)
+        for x, y, _w in self.pops:
+            _blit_c(screen, art("pennant_flag_pop", 2.0), x, y - 10)
+        moving = self.target is not None and math.hypot(self.target[0] - self.pos[0], self.target[1] - self.pos[1]) > 1
+        _blit_c(screen, run.walker(0, self.active, self.face, 56, moving=moving), self.pos[0], self.pos[1] + 10)
+        _txt(screen, f"{self.carry}/9", f["label"], WHITE, self.pos[0], self.pos[1] + 26)
+        # waiting their turn, beside the start lane
+        bench = [k for k in range(3) if k != self.active]
+        for j, k in enumerate(bench):
+            _blit_c(screen, run.walker(0, k, UP, 44, moving=False), self.ZONE.x - 60 - j * 50 if j == 0 else self.ZONE.right + 60,
+                    self.ZONE.bottom)
+        # the other teams' flags
+        x0 = 990
+        _txt(screen, "FLAGS", f["label"], WHITE, x0 + 110, 130)
+        for ti in range(4):
+            y = 190 + ti * 90
+            _blit_c(screen, art(f"pennant_zone{ti + 1}", 2.0), x0 + 20, y + 10)
+            n = int(self.ai[ti]) if ti else self.got
+            _txt(screen, f"{run.teams[ti]['name']}", f["label"], TEAM_COL[ti], x0 + 130, y - 14)
+            _txt(screen, f"{n}", f["button"], WHITE, x0 + 130, y + 20)
 
 
 # ---------------------------------------------------------------- Relay Run
@@ -265,18 +363,23 @@ class RelayRun(_Event):
     name, help = "RELAY RUN", "DASH (tap your runner, or SPACE) to speed up; SWITCH (or S) before it tires out!"
     length = 90.0
     ROCKS = [(0.28, 0.33), (0.70, 0.75)]
+    S, TY, ME_X = 1.25, 150, 470                 # (the track picture's scale, its top, where your runner stays)
 
     def __init__(self, run, rng):
         super().__init__(run, rng)
         self.tm = [{"a": 0, "fat": [0.0, 0.0, 0.0], "laps": 0.0, "faint": 0.0, "hand": 0.0, "dash": 0.0,
                     "want": self.rng.uniform(45, 70)} for _ in range(4)]
-        self.btn_dash = pygame.Rect(400, 590, 200, 60)
-        self.btn_switch = pygame.Rect(680, 590, 200, 60)
+        self.btn_dash = pygame.Rect(430, 600, 200, 64)
+        self.btn_switch = pygame.Rect(680, 600, 200, 64)
+
+    def lap_px(self):
+        return 512 * self.S
+
+    def lane_y(self, ti):
+        return self.TY + round((52 + ti * 36) * self.S)
 
     def runner_pos(self, ti):
-        a = self.tm[ti]["laps"] % 1.0 * 2 * math.pi - math.pi / 2
-        rx, ry = 430 - ti * 22, 180 - ti * 14
-        return 640 + rx * math.cos(a), 350 + ry * math.sin(a)
+        return self.ME_X + (self.tm[ti]["laps"] - self.tm[0]["laps"]) * self.lap_px(), self.lane_y(ti)
 
     def dash(self, ti=0):
         t = self.tm[ti]
@@ -294,7 +397,7 @@ class RelayRun(_Event):
         if self.btn_switch.collidepoint(pos):
             return self.switch()
         x, y = self.runner_pos(0)
-        if self.btn_dash.collidepoint(pos) or math.hypot(pos[0] - x, pos[1] - y) < 60:
+        if self.btn_dash.collidepoint(pos) or math.hypot(pos[0] - x, pos[1] - y + 30) < 60:
             self.dash()
 
     def key(self, k):
@@ -348,34 +451,68 @@ class RelayRun(_Event):
     def score_text(self, ti):
         return f"{self.tm[ti]['laps']:.1f} laps  -  {self.points[ti]}"
 
-    def draw(self, screen, f, sprites):
-        pygame.draw.ellipse(screen, (190, 110, 80), (180, 140, 920, 420))
-        pygame.draw.ellipse(screen, (60, 120, 60), (300, 220, 680, 260))
-        for a, b in self.ROCKS:
-            for k in range(4):
-                ang = (a + (b - a) * k / 3) * 2 * math.pi - math.pi / 2
-                pygame.draw.circle(screen, (120, 110, 100), (int(640 + 400 * math.cos(ang)), int(350 + 170 * math.sin(ang))), 8)
+    def draw(self, screen, f, run):
+        W = screen.get_width()
+        track = art("relay_track", self.S)
+        lp = self.lap_px()
+        me = self.tm[0]["laps"]
+        if track is not None:   # (one lap a picture, its checkered line the start; it scrolls with your runner)
+            x = self.ME_X - (me % 1.0) * lp - round(92 * self.S)
+            while x > 0:
+                x -= track.get_width()
+            while x < W:
+                screen.blit(track, (round(x), self.TY))
+                x += track.get_width()
+        else:
+            pygame.draw.rect(screen, (220, 110, 80), (0, self.TY, W, 240))
+        rock = art("relay_rock", 1.25)
+        for a, b in self.ROCKS:   # (one rough patch a lane, where the rocks slow every runner)
+            for n in range(int(me) - 1, int(me) + 3):
+                rx = self.ME_X + (n + (a + b) / 2 - me) * lp
+                if -40 < rx < W + 40:
+                    for ti in range(4):
+                        _blit_c(screen, rock, rx, self.lane_y(ti) + 12)
         for ti in range(3, -1, -1):
             x, y = self.runner_pos(ti)
             t = self.tm[ti]
-            img = sprites[ti][t["a"]]
-            if img is not None:
-                screen.blit(img, (x - img.get_width() / 2, y - img.get_height() + 24))
-            else:
-                pygame.draw.circle(screen, TEAM_COL[ti], (int(x), int(y)), 10)
-            if t["faint"] > 0 and ti == 0:
-                _txt(screen, "Fainted!", f["label"], (255, 120, 120), x, y - 70)
+            edge = None
+            if x < 30:
+                x, edge = 30, "<"
+            elif x > W - 30:
+                x, edge = W - 30, ">"
+            _blit_c(screen, art(f"relay_oval{ti + 1}", 1.5), x, y + 6)
+            if t["dash"] > 0 and t["faint"] <= 0:
+                _blit_c(screen, art(f"relay_dash{1 + int(self.t * 10) % 3}", 1.5), x - 44, y)
+            _blit_c(screen, run.walker(ti, t["a"], RIGHT, 52 if ti == 0 else 40, moving=t["faint"] <= 0 and t["hand"] <= 0), x, y)
+            if t["faint"] > 0:
+                _blit_c(screen, art("relay_dizzy", 2.0), x, y - 46)
+            elif t["fat"][t["a"]] >= 60:
+                _blit_c(screen, art(f"relay_sweat{1 + int(self.t * 6) % 3}", 2.0), x, y - 44)
+            if edge:
+                _txt(screen, edge, f["button"], TEAM_COL[ti], x, y - 50)
+        # your three: who's out, how tired
         t = self.tm[0]
         for k in range(3):
-            fx = 1040
-            fy = 150 + k * 50
-            pygame.draw.rect(screen, (60, 60, 70), (fx, fy, 200, 16), border_radius=6)
+            fx, fy = 120 + k * 280, 470
+            _blit_c(screen, run.walker(0, k, DOWN, 48, moving=False), fx - 40, fy + 30)
+            pygame.draw.rect(screen, (60, 60, 70), (fx, fy, 180, 16), border_radius=6)
             fat = min(100, t["fat"][k])
-            pygame.draw.rect(screen, (230, 80, 60) if fat >= 60 else (240, 200, 80), (fx, fy, int(2 * fat), 16), border_radius=6)
-            _txt(screen, ("> " if k == t["a"] else "") + str(k + 1), f["label"], WHITE, fx - 20, fy + 8)
-        for r, label in ((self.btn_dash, "DASH"), (self.btn_switch, "SWITCH")):
-            pygame.draw.rect(screen, ACCENT, r, border_radius=10)
-            _txt(screen, label, f["button"], WHITE, r.centerx, r.centery)
+            pygame.draw.rect(screen, (230, 80, 60) if fat >= 60 else (240, 200, 80), (fx, fy, int(1.8 * fat), 16), border_radius=6)
+            if k == t["a"]:
+                pygame.draw.rect(screen, WHITE, (fx - 70, fy - 20, 260, 66), 2, border_radius=8)
+        laps = art("relay_laps", 1.5)
+        if laps is not None:
+            screen.blit(laps, (W - 300, 110))
+        _txt(screen, f"{me:.1f}", f["button"], WHITE, W - 110, 128)
+        pygame.draw.rect(screen, ACCENT, self.btn_dash, border_radius=10)
+        _txt(screen, "DASH", f["button"], WHITE, self.btn_dash.centerx, self.btn_dash.centery)
+        ok = t["faint"] <= 0 and t["hand"] <= 0
+        sw = art("relay_switch" if ok else "relay_switch_off", 3.2)
+        if sw is not None:
+            screen.blit(sw, sw.get_rect(center=self.btn_switch.center))
+        else:
+            pygame.draw.rect(screen, ACCENT, self.btn_switch, border_radius=10)
+            _txt(screen, "SWITCH", f["button"], WHITE, self.btn_switch.centerx, self.btn_switch.centery)
 
 
 EVENTS = {"hurdle": HurdleDash, "pennant": PennantCapture, "relay": RelayRun}
@@ -387,27 +524,30 @@ class AthlonState(GameState):
         super().__init__(game)
         from src.world import pokeathlon as pa
         self.pa, self.back, self.course, self.rng = pa, back, course, rng or random
-        rivals = pa.rival_teams(self.rng)
+        rivals = pa.rival_teams(self.rng, course)
         self.teams = [{"name": getattr(game, "player_name", None) or "You", "mons": list(mons), "events": [], "misses": [False] * 3}] + \
                      [dict(r, events=[], misses=[False] * 3) for r in rivals]
         self.stars = [[pa.stars(m) for m in t["mons"]] for t in self.teams]
         self.order = pa.COURSES[course]
         self.k, self.ev, self.phase = 0, None, "intro"
         self.final = None
-        self.sprites = [[self._img(m, 128 if ti == 0 else 84) for m in t["mons"]] for ti, t in enumerate(self.teams)]   # (the pictures have room round them)
         self.last = None
+        self._walk = {}
         f = game.assets.fonts
         self.btn_back = CommandButton((16, 14, 140, 56), "QUIT", f["button"], self.quit, bg_color=theme.BACK, autosize=False)
 
-    def _img(self, m, size):
-        try:
-            img = getattr(m, "image", None)
-            if img is None:
-                from src.pokemon.data import Pokemon
-                img = Pokemon(self.game.loader.fetch_specific(int(m.id)), self.game.assets).image
-            return pygame.transform.scale(img, (size, size)) if img is not None else None
-        except Exception:
-            return None
+    def walker(self, ti, mi, row, size, moving=True):
+        """A team's Pokemon as it walks (its follower sheet: row 0 down, 1 left, 2 right, 3 up), this tall."""
+        from src.states.overworld.soaring3d import follower
+        m = self.teams[ti]["mons"][mi]
+        frame = (pygame.time.get_ticks() // 110) % 4 if moving else 0
+        key = (int(m.id), row, frame, int(size))
+        if key not in self._walk:
+            try:
+                self._walk[key] = follower(self.game, int(m.id), size, row, frame)
+            except Exception:
+                self._walk[key] = None
+        return self._walk[key]
 
     # ---- flow
     def begin(self):
@@ -489,33 +629,57 @@ class AthlonState(GameState):
         if self.ev.done:
             self.end_event()
 
+    def _teams_list(self, screen, f, y0, show_line=False):
+        W = self.game.width
+        for ti, t in enumerate(self.teams):
+            y = y0 + ti * 70
+            _blit_c(screen, art(f"hurdle_ring{ti + 1}", 2.0), 130, y + 14)
+            for mi in range(3):
+                _blit_c(screen, self.walker(ti, mi, DOWN, 46, moving=False), 200 + mi * 52, y + 26)
+            _txt(screen, f"{t['name']}: {sum(t['events'])}", f["label"], TEAM_COL[ti], 520, y)
+            if show_line and t.get("line"):
+                line = t["line"] if len(t["line"]) <= 58 else t["line"][:56].rsplit(" ", 1)[0] + "..."
+                _txt(screen, f'"{line}"', f["label"], (225, 225, 225), 760, y + 30)
+        return W
+
     def draw(self):
         screen, f = self.game.screen, self.game.assets.fonts
         theme.menu_background(screen, ACCENT, f"{self.pa.STAT_NAMES[self.course].upper()} COURSE", f["button"], title_x=176)
         W = self.game.width
         if self.phase == "intro":
             name = self.pa.EVENT_NAMES[self.order[self.k]]
-            _txt(screen, f"Event {self.k + 1} of 3: {name}", f["button"], WHITE, W // 2, 220)
-            _txt(screen, EVENTS[self.order[self.k]].help, f["label"], WHITE, W // 2, 290)
-            for ti, t in enumerate(self.teams):
-                _txt(screen, f"{t['name']}: {sum(t['events'])}", f["label"], TEAM_COL[ti], W // 2, 360 + ti * 34)
-            _txt(screen, "Tap to start!", f["button"], (255, 230, 120), W // 2, 560)
+            ready = art("ready", 1.6)
+            if ready is not None:
+                screen.blit(ready, ready.get_rect(center=(W // 2, 150)))
+            _txt(screen, f"Event {self.k + 1} of 3: {name}", f["button"], WHITE, W // 2, 232)
+            _txt(screen, EVENTS[self.order[self.k]].help, f["label"], WHITE, W // 2, 282)
+            self._teams_list(screen, f, 326, show_line=self.k == 0)
+            _txt(screen, "Tap to start!", f["button"], (255, 230, 120), W // 2, 640)
         elif self.phase == "play":
-            self.ev.draw(screen, f, self.sprites)
+            self.ev.draw(screen, f, self)
             left = max(0, getattr(self.ev, "length", 60) - self.ev.t)
-            _txt(screen, f"{self.ev.name}   {left:4.1f} s", f["label"], WHITE, W // 2, 110)
+            _txt(screen, f"{self.ev.name}   {left:4.1f} s", f["label"], WHITE, W // 2 + 120, 50)
         elif self.phase == "score":
-            _txt(screen, f"{self.ev.name}: RESULTS", f["button"], WHITE, W // 2, 200)
-            for ti, t in enumerate(self.teams):
-                _txt(screen, f"{t['name']}: {self.ev.score_text(ti)}", f["label"], TEAM_COL[ti], W // 2, 270 + ti * 40)
-            _txt(screen, "Tap to go on", f["button"], (255, 230, 120), W // 2, 560)
+            _txt(screen, f"{self.ev.name}: RESULTS", f["button"], WHITE, W // 2, 160)
+            for k, ti in enumerate(sorted(range(4), key=lambda i: -self.ev.points[i])):
+                y = 230 + k * 80
+                _blit_c(screen, art(f"hurdle_place{k + 1}", 1.2), 300, y + 30)
+                for mi in range(3):
+                    _blit_c(screen, self.walker(ti, mi, DOWN, 46, moving=False), 420 + mi * 52, y + 30)
+                _txt(screen, f"{self.teams[ti]['name']}: {self.ev.score_text(ti)}", f["label"], TEAM_COL[ti], 800, y + 10)
+            _txt(screen, "Tap to go on", f["button"], (255, 230, 120), W // 2, 640)
         else:
-            _txt(screen, "FINAL RESULTS", f["button"], WHITE, W // 2, 160)
+            _txt(screen, "FINAL RESULTS", f["button"], WHITE, W // 2, 130)
             for k, t in enumerate(sorted(self.teams, key=lambda t: -t["total"])):
                 ti = self.teams.index(t)
                 b = t["bonus"]
-                _txt(screen, f"{k + 1}. {t['name']}: {t['total']}  (events {sum(t['events'])}, challenge {b['challenge']}, no-miss {b['nomiss']})",
-                     f["label"], TEAM_COL[ti], W // 2, 230 + k * 40)
-            _txt(screen, "You won!" if self.final[0] == 1 else f"Place {self.final[0]}", f["button"], (255, 230, 120), W // 2, 440)
-            _txt(screen, "Tap to finish", f["label"], WHITE, W // 2, 560)
+                y = 190 + k * 80
+                _blit_c(screen, art(f"hurdle_place{k + 1}", 1.2), 170, y + 30)
+                for mi in range(3):
+                    _blit_c(screen, self.walker(ti, mi, DOWN, 46, moving=False), 270 + mi * 52, y + 30)
+                _txt(screen, f"{t['name']}: {t['total']}", f["button"], TEAM_COL[ti], 620, y + 4)
+                _txt(screen, f"events {sum(t['events'])}, challenge {b['challenge']}, no-miss {b['nomiss']}", f["label"],
+                     (230, 230, 230), 620, y + 38)
+            _txt(screen, "You won!" if self.final[0] == 1 else f"Place {self.final[0]}", f["button"], (255, 230, 120), 1080, 300)
+            _txt(screen, "Tap to finish", f["label"], WHITE, W // 2, 660)
         self.game.ui_manager.draw(screen)

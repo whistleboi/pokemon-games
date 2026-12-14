@@ -1,13 +1,13 @@
-"""The Pokeathlon (HeartGold / SoulSilver; Johto gaps 12-14), as Bulbapedia's Pokeathlon pages tell it - our own drawing.
+"""The Pokeathlon (HeartGold / SoulSilver; Johto gaps 12-14): SoulSilver's own stars, rival teams and event art, Bulbapedia's
+rules (kanto_handoff/johto_map_tools/j_athlon_rom.py reads the file; j_athlon_stats.py the Natures' swings).
 
 The Dome west of Route 35 opens once Whitney is beaten. At its reception you pick a course and three of your Pokemon; four
 teams of three (yours and three others) play the course's three events in a row, then the bonuses are added, and the best
 score wins. A win: 100 Athlete Points, and the course's medal for each of your three Pokemon's species.
 
-Every Pokemon has five performance stats, in stars: Speed, Power, Skill, Stamina, Jump - its species' usual stars and its
-most (assets/data/pokeathlon_stats.json: each species' Bulbapedia page, kanto_handoff/johto_map_tools/j_athlon_stats.py).
-Day to day its Nature moves them up or down (Bulbapedia's table, "natures": how far each can swing), never past the species'
-most or below one star. Ours has no personality value, so which way today goes comes from the day of the month and the
+Every Pokemon has five performance stats, in stars: Speed, Power, Skill, Stamina, Jump - its species' usual stars, its most
+and its least (assets/data/pokeathlon_stats.json, from SoulSilver's performance file). Day to day its Nature moves them up or
+down (Bulbapedia's table, "natures": how far each can swing), never past the species' most or below its least. Ours has no personality value, so which way today goes comes from the day of the month and the
 Pokemon itself.
 
 The courses (Bulbapedia): Speed (Hurdle Dash, Pennant Capture, Relay Run), Power (Block Smash, Circle Push, Goal Roll), Skill
@@ -30,8 +30,8 @@ EVENT_NAMES = {"hurdle": "Hurdle Dash", "pennant": "Pennant Capture", "relay": "
                "disc": "Disc Catch"}
 WIN_POINTS = 100
 OPEN_BADGE = "PLAIN"
-RIVALS = ["Team Jet", "Team Ruby", "Team Sprout", "Team Lucky", "Team Hustle", "Team Whirl", "Team Breeze", "Team Spark"]
 _DATA = {}
+_RIVALS = {}
 
 
 def data():
@@ -41,9 +41,9 @@ def data():
 
 
 def species_stars(pid):
-    """{stat: (usual, most)} for a species (an unlisted one: 2 of 3 each)."""
+    """{stat: (usual, most, least)} for a species (an unlisted one: 2, at most 3, at least 1)."""
     st = data()["stats"].get(str(int(pid)))
-    return {s: tuple(st[s]) if st else (2, 3) for s in STATS}
+    return {s: tuple(st[s]) if st else (2, 3, 1) for s in STATS}
 
 
 def _seed(mon):
@@ -58,12 +58,12 @@ def stars(mon, date=None):
     swing = data().get("natures", {}).get(str(getattr(mon, "nature", "") or "").upper(), [0] * 5)
     out = {}
     for k, s in enumerate(STATS):
-        usual, most = base[s]
+        usual, most, least = base[s]
         w = swing[k] if k < len(swing) else 0
         step = 0
         if w:
             step = ((_seed(mon) * 7 + date.day * (2 * k + 3) + k) % (abs(w) + 1)) * (1 if w > 0 else -1)
-        out[s] = max(1, min(most, usual + step))
+        out[s] = max(least, min(most, usual + step))
     return out
 
 
@@ -90,11 +90,21 @@ class Athlete:
         self.level = 30
 
 
-def rival_teams(rng=random, n=3):
-    """Three other teams: a name each and three Pokemon of Gen 1-4 (Johto's own first)."""
-    pool = [int(k) for k in data()["stats"] if int(k) <= 251] or [25]
-    names = rng.sample(RIVALS, n)
-    return [{"name": names[i], "mons": [Athlete(rng.choice(pool)) for _ in range(3)]} for i in range(n)]
+def rivals():
+    if not _RIVALS:
+        _RIVALS.update(json.load(open(os.path.join("assets", "data", "pokeathlon_rivals.json"), encoding="utf-8")))
+    return _RIVALS
+
+
+def rival_teams(rng=random, course="speed", n=3, supreme=False):
+    """Three other teams, as SoulSilver picks them: three of the course's own five (the Supreme Cup's: those + 50)."""
+    rv = rivals()
+    first = rv["courses"][course] * rv["per_course"] + (rv["supreme"] if supreme else 0)
+    out = []
+    for k in rng.sample(range(rv["per_course"]), n):
+        t = rv["teams"][first + k]
+        out.append({"name": f"Team {t['name']}", "leader": t["name"], "line": t["line"], "mons": [Athlete(p) for p in t["mons"]]})
+    return out
 
 
 # ---------------------------------------------------------------- results
