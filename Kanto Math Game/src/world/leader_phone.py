@@ -113,10 +113,8 @@ def _now():
 
 
 def _time_of(hour):
-    from src.world import game_clock   # (morning, day, evening, night: the game's parts of the day)
-    t = game_clock.four(hour)
-    return "day" if t == "night" and game_clock.part(hour) == "late_night" else t   # (12-14: 0:00-3:59 has always read as
-    # "day" here - kept so nothing changes in the fold-in; likely a slip, the games' night runs to 4:00: the hub was told)
+    from src.world import game_clock   # (morning, day, evening, night: the game's parts of the day; night runs 20:00-3:59 as in the games - Johto's fix 15e730ce4 on Systems' clock)
+    return game_clock.four(hour)
 
 
 def their_time(who, now=None):

@@ -734,6 +734,7 @@ def describe(item):
 
 # (11-22: items the games give that no table above covered; the items_pp suite's "no item without a description")
 OTHER_TEXT = {
+    "RIBBON_LEGEND": "The Legend Ribbon: beat Red on Mt. Silver and every Pokemon on the team wears it (a reward, not a Bag item).",
     "MAX_MUSHROOMS": "Rare mushrooms from the Max Raid dens. Cook three into Max Soup and a Pokemon that can Gigantamax gains the Gigantamax Factor.",
     "DYNITE_ORE": "A glowing ore from the Max Lair. The scientist there trades items for it.",
     "WOODEN_CROWN": "An old wooden crown, worn and weathered. It belongs on the statue in Freezington.",
