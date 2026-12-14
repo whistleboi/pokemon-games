@@ -323,6 +323,8 @@ for _f in ("johto_den_double_done", "johto_den_double_seen"):
 story.story_flags["starter_johto"] = 155; story.story_flags["johto_starter"] = 155
 team(157, level=70)
 den = route("DRAGONS_DEN", "BLACKTHORN_CITY", floor=1)
+den.run.floor.movers = [m for m in den.run.floor.movers if m.kind != "wild"]   # (Checks 12-14: a wild one that comes for you
+#  could jump in beside you before the scene - a wild battle, no Lance and Clair; 1 run seen, as Ilex below)
 den.run.player = (24, 37); frames(2)
 den.step(0, 1) if hasattr(den, "step") else None
 _b = None
