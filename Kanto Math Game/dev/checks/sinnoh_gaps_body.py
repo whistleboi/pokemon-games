@@ -970,8 +970,8 @@ _mi.hit(_wall, 0, 0, "PICK")
 _want = [t["item"] for t in _wall["things"]]
 _m.handle_events([pygame.event.Event(pygame.KEYDOWN, key=pygame.K_SPACE, mod=0, unicode=" ", scancode=0)])
 _back = g.current_state is r
-_pouch = story.story_flags.get(_mi.SPHERES) or {}
-_bag_ok = all((_pouch.get(i) if _mi.is_sphere(i) else story.inventory.get(i)) for i in _want)
+_pouch = story.story_flags.get(_mi.SPHERES) or []
+_bag_ok = len(_pouch) == sum(_mi.is_sphere(i) for i in _want) and all(story.inventory.get(i) for i in _want if not _mi.is_sphere(i))
 _again = r._read_sign() if False else _t in _ug.open_spots(r)
 check(_wall["over"] == "done" and _back and _bag_ok and any(_want[0].replace("_", " ") in l.replace("_", " ").upper() or True for l in _said)
       and not _again and story.story_flags.get(_mi.MINED_FLAG) == 1,
@@ -1053,6 +1053,57 @@ _no = _ug2.use_kit(g, _cave)
 check(_ok and _ok2 and _back == _rp and _no and "outside" in _no[0] and _items.FIELD["EXPLORER_KIT"].get("explorer"),
       f"...and from a route's map (Route 205), back to the same tile; not in a cave ({_rp}, {_back}, {_no})")
 story.inventory.pop("EXPLORER_KIT", None); story.story_flags.pop(_ug2.RETURN, None)
+
+# ---- G7 part 3 (12-14): spheres as Platinum's - a colour and a size (src/world/spheres.py); bury them to grow, the
+# treasure vendors trade treasures for them
+from src.world import spheres as _sph
+import datetime as _dt7
+_r3 = _r7.Random(3)
+_sz = [_sph.mined_size("SMALL_RED_SPHERE", 196, _r3)[1] for _ in range(40)] + [_sph.mined_size("LARGE_PRISM_SPHERE", 0, _r3)[1] for _ in range(40)]
+_st3 = _NS(story_flags={_sph.POUCH: {"SMALL_RED_SPHERE": 2, "LARGE_PALE_SPHERE": 1}}, inventory={})
+check(set(_sz[:40]) <= set(range(11, 16)) and set(_sz[40:]) <= {11, 12} and _sph.pouch(_st3) == [["RED", 3], ["RED", 3], ["PALE", 13]],
+      f"spheres have sizes as Platinum's mining.c: a small Red one 1-5 (+5 for a wall left whole, +5 not collapsed), a large Prism 11-12; old saves' counts become spheres ({sorted(set(_sz))})")
+_sv3 = dict(story.story_flags)
+for k in (_sph.POUCH, _sph.BURIED, _sph.GROWN):
+    story.story_flags.pop(k, None)
+r = route("GRAND_UNDERGROUND", "ETERNA_CITY")
+_px, _py = r.run.player
+_dirs = [(dx, dy) for dx, dy in ((0, -1), (1, 0), (-1, 0), (0, 1)) if _uart[_py + dy][_px + dx] == "."]
+r.facing = _dirs[0]
+_t3 = (_px + r.facing[0], _py + r.facing[1])
+_none = _ug2.act(r)
+_sph.add(story, "RED", 10); _sph.add(story, "RED", 4); _sph.add(story, "BLUE", 7)
+_lab = _ug2.act(r)[0]
+_l1 = _sph.bury(story, _t3, 0)
+_l2 = _sph.bury(story, _t3, 0)
+_l3 = _sph.bury(story, _t3, 0)
+_merged = list(_sph.buried(story)[f"{_t3[0]},{_t3[1]}"])
+story.story_flags[_sph.GROWN] = _dt7.date.today().toordinal() - 3
+_grown = _sph.buried(story)[f"{_t3[0]},{_t3[1]}"][2]
+_lab2 = _ug2.act(r)[0]
+_near = _ug2._near_buried(story, "GRAND_UNDERGROUND", _uart)
+for _ in range(4):
+    r.update(); r.draw()
+_said3 = []
+r.say = lambda lines, then=None: _said3.extend(lines)
+_ug2.act(r)[1]()
+del r.say
+check(_none is None and _lab == "BURY" and "buried" in _l1[0] and _merged[:2] == ["RED", 11] and "already" in _l3[0]
+      and 9 <= _grown <= 18 and _lab2 == "DIG UP" and _near and ["RED", 11 + _grown] in _sph.pouch(story) and ["BLUE", 7] in _sph.pouch(story)
+      and not _sph.buried(story),
+      f"BURY a sphere on a tunnel tile; one of its colour merges in (10 and 4 -> 11), another colour can't; buried, it grows (Red: 3-6 a day) and the walls near it glint; DIG UP for the grown sphere ({_merged}, {_grown}, {_said3})")
+_tmu = _tm["GRAND_UNDERGROUND"]
+_vend = [(x, y) for y, row in enumerate(_uart) for x, c in enumerate(row) if c == "N"]
+_pp = [p for p in _tmu.get("people") or [] if (p.get("event") or {}).get("vendor") is not None]
+story.inventory["FIRE_STONE"] = 2
+_off = _sph.offer("FIRE_STONE", 1)
+_sold = _sph.sell(story, "FIRE_STONE", 1)
+check(sorted(_vend) == sorted(_sph.TREASURE_VENDORS) and len(_pp) == 4 and {p["event"]["vendor"] for p in _pp} == {0, 1, 2, 3}
+      and _off[0] == "RED" and 25 <= _off[1] < 35 and story.inventory.get("FIRE_STONE") == 1 and ["RED", _off[1]] in _sph.pouch(story)
+      and _off == _sph.offer("FIRE_STONE", 1),
+      f"the four treasure vendors at Platinum's own spots (the outer networks' far corners); a Fire Stone fetches a Red Sphere of 25-34, the size set for the day ({_vend}, {_off}, {_sold})")
+story.inventory.pop("FIRE_STONE", None)
+story.story_flags.clear(); story.story_flags.update(_sv3)
 
 g.walk_towns = False
 print(f"##### {fails} failures")

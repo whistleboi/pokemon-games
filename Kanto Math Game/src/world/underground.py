@@ -81,7 +81,8 @@ def open_spots(ds):
     if not m or ds.run.index != 0:
         return set()
     done = dug_today(ds.game.story_manager)
-    return {t for t in spots(ds.area_key, m["art"]) if f"{t[0]},{t[1]}" not in done}
+    return {t for t in spots(ds.area_key, m["art"]) | _near_buried(ds.game.story_manager, ds.area_key, m["art"])
+            if f"{t[0]},{t[1]}" not in done}
 
 
 def face(ds, t):
@@ -101,15 +102,23 @@ def face(ds, t):
     from src.states.systems.mining_screen import MiningState
     from src.pokemon import forms
 
+    from src.world import spheres
+    wall = mining.new_wall(story)
+
     def done(got):
         ds.walk_goal = None
         if not got:
             ds.say(["Nothing came out of the wall this time."])
             return
-        ds.say([f"You dug up {'an' if forms.item_label(i)[:1] in 'AEIOU' else 'a'} {forms.item_label(i).upper()}!" for i in got]
-               + (["(Spheres go in the Underground's own pouch.)"] if any(mining.is_sphere(i) for i in got) else []))
+        sph = list(wall.get("spheres") or [])
+        out = [f"You dug up {'an' if forms.item_label(i)[:1] in 'AEIOU' else 'a'} {forms.item_label(i).upper()}!" for i in got
+               if not mining.is_sphere(i)]
+        for c, size, kept in sph:
+            out.append(f"You dug up a {spheres.name(c, size).upper()}!" if kept else
+                       f"You found a {spheres.name(c, size)}, but your sphere case is full. (You can carry 40.)")
+        ds.say(out)
 
-    ds.game.change_state(MiningState(ds.game, ds, mining.new_wall(story), done))
+    ds.game.change_state(MiningState(ds.game, ds, wall, done))
     return True
 
 
@@ -133,6 +142,19 @@ def draw(ds, screen, at):
         pygame.draw.line(s, (255, 245, 180, a), (rad * 2, 0), (rad * 2, rad * 4), 2)
         pygame.draw.circle(s, (255, 255, 255, a), (rad * 2, rad * 2), max(1, rad // 2))
         screen.blit(s, s.get_rect(center=r.center))
+    from src.world import spheres   # (buried spheres: a gold twinkle now and then, G7 part 3)
+    for k in spheres.buried(ds.game.story_manager):
+        x, y = (int(v) for v in k.split(","))
+        r = at(x, y)
+        if r.right < 0 or r.bottom < 0 or r.x > sw or r.y > sh:
+            continue
+        ph = (ms / 900.0 + (x * 5 + y * 11) % 10 / 10.0) % 1.0
+        if ph < 0.35:
+            a = int(255 * math.sin(ph / 0.35 * math.pi))
+            pygame.draw.circle(screen, (255, 215, 90), (r.centerx, r.centery + r.h // 4), max(2, r.w // 10))
+            s = pygame.Surface((r.w, r.h), pygame.SRCALPHA)
+            pygame.draw.circle(s, (255, 240, 160, a), (r.w // 2, r.h // 2 + r.h // 4), max(3, r.w // 5), 2)
+            screen.blit(s, r.topleft)
 
 
 # ---- G7 part 2 (12-14): the Explorer Kit. As in Platinum, use it anywhere outdoors in Sinnoh (from the Bag) and you go
@@ -273,3 +295,76 @@ def use_kit(game, prev):
         if go_down(game, area, *prev.player, face=tuple(getattr(prev, "facing", (0, 1))), kind="town"):
             return None
     return ["You can't use that here. Use it outside, in Sinnoh."]
+
+
+# ---- G7 part 3 (12-14): spheres, as Platinum's (src/world/spheres.py). Facing an open tunnel tile: BURY a sphere there, or
+# DIG UP the one buried there; buried spheres sparkle now and then and make the walls near them glint more (Platinum: "they
+# appear more frequently near buried spheres"). The treasure vendors (people on the map: {"world": "underground",
+# "vendor": n}) take treasures from your Bag for spheres.
+def act(ds):
+    """The map's action button facing a tunnel tile: ("BURY" | "DIG UP", do), else None."""
+    if not _map(ds) or getattr(ds.run, "index", 0) != 0:
+        return None
+    from src.world import spheres
+    story = ds.game.story_manager
+    px, py = ds.run.player
+    t = (px + ds.facing[0], py + ds.facing[1])
+    art = _map(ds)["art"]
+    if not (0 <= t[1] < len(art) and 0 <= t[0] < len(art[t[1]])) or art[t[1]][t[0]] != "." or not ds.run.floor.walkable(*t):
+        return None
+    if f"{t[0]},{t[1]}" in spheres.buried(story):
+        return "DIG UP", lambda: ds.say(spheres.dig_up(story, t) or ["There's nothing buried here."])
+    if spheres.pouch(story):
+        return "BURY", lambda: _bury_pick(ds, t)
+    return None
+
+
+def _bury_pick(ds, t):
+    from src.world import spheres
+    from src.states.systems.pick_list import PickListState
+    story = ds.game.story_manager
+    rows = [(spheres.name(c, s), i) for i, (c, s) in enumerate(spheres.pouch(story))]
+
+    def picked(i):
+        if i is not None:
+            ds.say(spheres.bury(story, t, i))
+    ds.game.change_state(PickListState(ds.game, ds, "BURY WHICH SPHERE?", rows, picked))
+
+
+def event(state_, ev, lines, show):
+    """A treasure vendor ({"vendor": n}): a treasure from your Bag for a sphere."""
+    from src.world import spheres
+    from src.pokemon import forms
+    from src.states.overworld.common import _say_then
+    from src.states.systems.pick_list import PickListState
+    game, story = state_.game, state_.game.story_manager
+    n = int(ev.get("vendor") or 0)
+    rows = []
+    for item in sorted(k for k in spheres.PRICES if story.inventory.get(k, 0) > 0):
+        c, s = spheres.offer(item, n)
+        rows.append((f"{forms.item_label(item)} x{story.inventory[item]}: {spheres.name(c, s)}", item))
+    head = ["Vendor: I'll trade spheres for treasures! The sizes change every day."]
+    if not rows:
+        show(head + ["Vendor: You've no treasures I'm after. Fossils, stones, shards, Plates... dig some up!"])
+        return
+
+    def picked(item):
+        if item:
+            show(spheres.sell(story, item, n))
+    _say_then(state_, head, lambda: game.change_state(PickListState(game, state_, "TRADE WHICH TREASURE?", rows, picked)))
+
+
+def _near_buried(story, key, art):
+    """Extra glinting wall tiles near buried spheres (within 5 tiles of each)."""
+    from src.world import spheres
+    b = spheres.buried(story)
+    if not b:
+        return set()
+    edges = _edges(key, art)
+    rng = _rnd.Random(f"{key}@{_day()}:near")
+    out = set()
+    for k in sorted(b):
+        x, y = (int(v) for v in k.split(","))
+        near = [e for e in edges if abs(e[0] - x) <= 5 and abs(e[1] - y) <= 5]
+        out.update(rng.sample(near, min(len(near), 2)))
+    return out

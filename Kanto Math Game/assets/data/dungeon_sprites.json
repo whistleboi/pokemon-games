@@ -76,6 +76,7 @@
     ]
   },
   "figures": {
+    "GRAND_UNDERGROUND:Treasure vendor": {"sheet": "pt_explore.png"},
     "SINNOH_ROUTE_221:Giratina statue": {"pokemon": 487},
     "SINNOH_ROUTE_221:Rayquaza statue": {"pokemon": 384},
     "SINNOH_ROUTE_221:Groudon statue": {"pokemon": 383},

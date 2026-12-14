@@ -2153,6 +2153,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return "CHECK", self.flip_statue
         if self._beside("water") and self._menu_item("FISH"):
             return "FISH", self.fish_here
+        _ugx = __import__("src.world.underground", fromlist=["act"]).act(self)   # (the Underground: BURY / DIG UP a sphere, G7 part 3)
+        if _ugx:
+            return _ugx
         from src.world import honey_trees as _honey   # (Sinnoh's 21 Honey Trees, 12-13)
         _ht = _honey.ahead(self)
         if _ht:

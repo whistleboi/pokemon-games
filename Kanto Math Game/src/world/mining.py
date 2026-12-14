@@ -185,13 +185,15 @@ def finish(story, wall):
     got = [t["item"] for t in wall["things"] if dug(wall, t)]
     f = story.story_flags
     f[MINED_FLAG] = int(f.get(MINED_FLAG) or 0) + 1
-    pouch = dict(f.get(SPHERES) or {})
+    from src.world import spheres   # (G7 part 3: a sphere is a colour and a size, as Platinum's; wall["spheres"] says which)
+    rng = random.Random()
+    wall["spheres"] = []
     for item in got:
         if is_sphere(item):
-            pouch[item] = pouch.get(item, 0) + 1
+            colour, size = spheres.mined_size(item, wall["meter"], rng)
+            wall["spheres"].append((colour, size, spheres.add(story, colour, size)))
         else:
             story.inventory[item] = story.inventory.get(item, 0) + 1
             if item.endswith("_PLATE"):
                 f[PLATES_FLAG] = sorted(set(f.get(PLATES_FLAG) or []) | {item})
-    f[SPHERES] = pouch
     return got
