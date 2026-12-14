@@ -312821,9 +312821,9 @@
      "c..N............c",
      "c........N......c",
      "c...............c",
-     "cccccccvcccccc..c",
+     "ccccccc1cccccc..c",
      "cz..mc.......c..c",
-     "c....c.......c..c",
+     "c.N..c.......c..c",
      "c....c.......c..c",
      "c....ccccccccc..c",
      "c..........ccc..c",
@@ -313148,11 +313148,968 @@
       }
      },
      {
+      "text": "Slate clerk",
+      "action": "EVENT",
+      "event": {
+       "world": "ramanas",
+       "clerk": true
+      }
+     },
+     {
       "text": "Visitor",
       "action": "EVENT",
       "event": {
        "lines": [
         "Rare Pokemon take longer to show up. Maybe start with common ones?"
+       ]
+      }
+     }
+    ],
+    "links": {
+     "7,5": [
+      "ramanas_park",
+      24,
+      51
+     ]
+    },
+    "barred": [
+     {
+      "tiles": [
+       [
+        7,
+        5
+       ]
+      ],
+      "when": {
+       "condition": "world:ramanas:closed"
+      },
+      "flag": "ramanas_closed",
+      "look": "unseen",
+      "lines": [
+       "Clerk: Sorry, Ramanas Park is only open to Champions with a National Pokedex."
+      ]
+     }
+    ]
+   },
+   "ramanas_park": {
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcccccccccccccccckkcccccccccccccccc",
+     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcccccccccccccccckkccccccccccckkccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccckkccc",
+     "cTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTccccccccccccccccccccccccccccccccc",
+     "cTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTccccccccccccccccccccccccccccccccc",
+     "cTTTTccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cTTTTcTTTTTTTTTTTTTTTTTTTTTTTTkkcccccccccccccccccccccccccccccccc",
+     "cTTTTcTTTTTTTTTTTTTTTTTTTTTTTTkkcccccccccccccccccccccccccccccccc",
+     "cTTTTcTTcccccccccccccccccccccccccccccccccccc~~~~~~~~~~cccccccccc",
+     "cTTTTcTTcTTTTTTTTTTTTTTTTTTTTTTcc1cccc1ccc1c~~~~~~~~~~cccccccccc",
+     "cTTTTcTTcTTTTTTTTTTTTTTTTTTTTTTc..k....k....~~~~~~~~~~cccccccccc",
+     "cTTTTcTTcTT\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".=............~~~~~~~~~~cccccccccc",
+     "cTTTTcTTcTT\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".=............~~~~~~~~~~ccccckkccc",
+     "cTTTTcTTcTT\"\"TTccccccccccccccccc............~~~~~~~~~~ccccckkccc",
+     "cTTTTcTTcTT\"\"TTcTTTTTTTTcccccccccccc__cccccc~~~~~~~~~~cccccccccc",
+     "cTTTTcTTcTT\"\"TTcTTTTTTTTcccccccccccc..cccccc~~~~~~~~~~cccccccccc",
+     "cTTTTcTTcTT\"\"TTcTTTTTTTTcccccccccccc\".cccccc~~~~~~~~~~cccccccccc",
+     "cTTTTcTTcTT\"\"TTcTTTTTTTTcccccccccccc.\"cccccc~~~~~~~~~~cccccccccc",
+     "cTTTTcTTcTT\"\"TTcTTTTTTTTccccccccc1cc\"\"ccc1ccc==ccccccccccccccccc",
+     "cTTTTcTTcTT\"\"TTcTTTTTTTTcccccccc\"\"\"\"\"\"\"\"\"\"\"\"c........ccccccccccc",
+     "cTTTTcTTcTT\"\"TTcTTTTcccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"c........ccccccccccc",
+     "cTTTTcTTcTT\"\"TTcTTTTcTTTTTTTTTTc\"\"\"\"\"\"\"\"\"\"\"\"ccccccc..ccccccccccc",
+     "cTTTTcTTcTT\"\"TTcTTTTcTTTTTTTTTTc\"\"\"\"\"\"\"\"\"\"\"\"\"\".).kc..ccccccccccc",
+     "cTTTTcTTcTT\"\"TTcTTTTcTT........c\"\"\"\"\"\"\"\"\"\"\"\"\".\")..c..ccccccccccc",
+     "cTTTTcTTcTT\"\"TTcTTTTcTT........c\".\"\"\"\"\"\"\"\"\"\".\".)..c..ccccccccccc",
+     "ccccccTTcTT\"\"TTcTTTTcTT..TTc==cc.\"c____________c..=..ccccccccccc",
+     "TTTTTTTTcTT\"\"TTcTTTTcTT..TTc....\".)...............=..ccccccccccc",
+     "TTTTTTTTcTT\"\"TTcTTTTcTT..TTc......)...............cccccccccccccc",
+     "TTTTTTTTcTT..TTccccccTT..TTcccccccccc==ccccccccccccccccccccccccc",
+     "TTTTTTTTccc==ccc1ccc1cc==cccccccccccc==cccc1ccccc1cccccccccccccc",
+     "TTTTTTTTcc.....\".\"...\"....ccccccccccc.............sssscccccccccc",
+     "TTTTTTTTcc....\"...\".......ccccccccccc_________....sksscccccccccc",
+     "ccccTT..cc.\".\"\".\"\"\"\"\".\"...ccccccccccc...........sssskscccccccccc",
+     "ccccTT..cc\".\"\"\"\"\"\"\"\"\"\"\"...c1ccccccccc......ssssssssssscccccccccc",
+     "TTcc..TTcc..\"\".\"\"\"\"\"\"\"\".....ccccccccc..sssssssssss~~~kcccccccccc",
+     "TTcc..TTcc.\"\"\"\"\"\"\"\"\"\"\"......cccccc1cc..ssssssss~~~~~~~cccccccccc",
+     "TTccTT..cc...\"\"\"\"\"\"\"\"\"\"......\"..)......sssss~~~~~~~~~~cccccccccc",
+     "TTccTT..cc.\"\"\"\"\"\"\"\"\"\"\"\"....\"...\")......ss~~~~~~~~~~k~~cccccccccc",
+     "TTcc..TTcc.\"\"\"\"\"\"\"\"\"\"\"\".....\"\"..)..ssssss~~~~~~~~~~~~~cccccccccc",
+     "TTcc..TTcc\".\"\"\"\"\"\"\"\"\"\".....\"\"\"\".)..ssssss~~~~~~~~~rr~~cccccccccc",
+     "TTccTT..cc\".\"\"\"\"\"\"\".\"\"\"....\".\"\"....sss~~~~~~~~~~~~rr~~cccccccccc",
+     "TTccTT..cc.\".\".\"\"\"\"\"\"\"\"....\"\"\"\"....sss~~~~~~~~~~~~~~~~cccccccccc",
+     "TTcccc..cc..\"\"\".\"\"\"\".\"......\"\"\".)..sks~~~~~~~~~~~~~~~~cccccccccc",
+     "TTcTTc..cc....\"..\"\".\".\"....\"\"\"\".)..sss~~~~~~~~~~~~~~~~cccccccccc",
+     "TTcTTcf.cc\"....\"..\"\"\"\"......\"\"\"\")..sks~~~~~~~~~~~~~k~~cccccccccc",
+     "TTc..c..cccccccccc.\".........\"\".)..sss~~~~~~~~~~~~~~~~cccccccccc",
+     "TTc..c..cccccccccc..............)..sssk~~~~k~~~~~~~~~~cccccccccc",
+     "TTc..c.....f....cc...ccc==ccc...cccccckc~~~~~~~~rr~~~~cccccccccc",
+     "TTc..cccccc...f.cc...c......c...cccccccc~~~~~~~~rr~~~~~rr~~~~~~~",
+     "TTccccccc.c.....cccccc......cccccc....cc~~~~~~~~~~~~~~~rr~rr~~~~",
+     "TTTTTTTTc.c.....cccccccc11cccccccc....ccccccccccccccccrrrrrrk~rr",
+     "TTTTTTTTc.c..........ccccccccf........ccccccccccccccccrrrr~~~~rr",
+     "TTTTTTTTc.c.f......f.cccccccc.........cccccccccccccccc~rr~k~~~~~",
+     "TTTTTTTTc.c..........cccccccc.........cccccccccccccccc~rr~~rr~k~",
+     "TTTTTTTTc.ccccccc....cccccccc.........c..ccccccccccccc~~~k~rr~~~",
+     "TTTTTTTTc.......c....cccccccc...ccccccc...c~~~~~~~~~~~~k~~~~~~k~",
+     "TTTTTTTTc.......cccccc......ccccc.....ccccc~~k~~~~~rr~~~rr~~~~~~",
+     "TTTTTTTTcccccccccccccccc==ccccccccccccccccc~~~~~k~~rr~~~rr~k~k~~",
+     "TTTTTTTT................==..TTTTTTTTTTccccc~~rr~~~~~~~k~~~~~~~~~",
+     "TTTTTTTT....................TTTTTTTTTTccccc~~rr~~~~~~~~~k~~rr~~~",
+     "TTTTff......TTTTTTTTff......TTTTTTTTTTccccc~~~~~~~k~~~~~k~~rr~~~",
+     "TTTTff......TTTTTTTTff......TTTTTTTTTTccccc~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "exits": {},
+    "links": {
+     "24,52": [
+      "house_0101",
+      7,
+      6
+     ],
+     "25,52": [
+      "house_0101",
+      7,
+      6
+     ],
+     "27,35": [
+      "slate_discovery",
+      7,
+      11
+     ],
+     "34,37": [
+      "slate_kanto",
+      7,
+      11
+     ],
+     "16,31": [
+      "slate_johto",
+      7,
+      11
+     ],
+     "20,31": [
+      "slate_soul",
+      7,
+      11
+     ],
+     "43,31": [
+      "slate_rainbow",
+      7,
+      11
+     ],
+     "49,31": [
+      "slate_squall",
+      7,
+      11
+     ],
+     "33,20": [
+      "slate_oceanic",
+      7,
+      11
+     ],
+     "41,20": [
+      "slate_tectonic",
+      7,
+      11
+     ],
+     "33,11": [
+      "slate_stratospheric",
+      7,
+      11
+     ],
+     "38,11": [
+      "slate_genome",
+      7,
+      11
+     ],
+     "42,11": [
+      "slate_distortion",
+      7,
+      11
+     ]
+    },
+    "title": "Ramanas Park",
+    "roofs": {
+     "_picture": {
+      "f": "pt_ground/D10R0101.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_models": true
+    }
+   },
+   "slate_discovery": {
+    "theme": "cave",
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "cc...........cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc..N.....N..cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "ccccccc1ccccccc"
+    ],
+    "exits": {},
+    "title": "Discovery Room",
+    "links": {
+     "7,12": [
+      "ramanas_park",
+      27,
+      36
+     ]
+    },
+    "roofs": {
+     "_look": {
+      "floor": [
+       150,
+       130,
+       110
+      ],
+      "wall": [
+       90,
+       70,
+       50
+      ]
+     }
+    },
+    "people": [
+     {
+      "text": "Pedestal",
+      "action": "EVENT",
+      "event": {
+       "world": "ramanas",
+       "pedestal": "DISCOVERY"
+      }
+     },
+     {
+      "text": "Regirock statue",
+      "action": "EVENT",
+      "condition": [
+       "world:ramanas:statue:377"
+      ],
+      "event": {
+       "lines": [
+        "A statue of Regirock. It looks as if it could move at any moment."
+       ]
+      }
+     },
+     {
+      "text": "Registeel statue",
+      "action": "EVENT",
+      "condition": [
+       "world:ramanas:statue:379"
+      ],
+      "event": {
+       "lines": [
+        "A statue of Registeel. It looks as if it could move at any moment."
+       ]
+      }
+     },
+     {
+      "text": "Regice statue",
+      "action": "EVENT",
+      "condition": [
+       "world:ramanas:statue:378"
+      ],
+      "event": {
+       "lines": [
+        "A statue of Regice. It looks as if it could move at any moment."
+       ]
+      }
+     }
+    ]
+   },
+   "slate_kanto": {
+    "theme": "cave",
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "cc...........cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc..N.....N..cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "ccccccc1ccccccc"
+    ],
+    "exits": {},
+    "title": "Kanto Room",
+    "links": {
+     "7,12": [
+      "ramanas_park",
+      34,
+      38
+     ]
+    },
+    "roofs": {
+     "_look": {
+      "floor": [
+       120,
+       150,
+       190
+      ],
+      "wall": [
+       60,
+       90,
+       130
+      ]
+     }
+    },
+    "people": [
+     {
+      "text": "Pedestal",
+      "action": "EVENT",
+      "event": {
+       "world": "ramanas",
+       "pedestal": "KANTO"
+      }
+     },
+     {
+      "text": "Articuno statue",
+      "action": "EVENT",
+      "condition": [
+       "world:ramanas:statue:144"
+      ],
+      "event": {
+       "lines": [
+        "A statue of Articuno. It looks as if it could move at any moment."
+       ]
+      }
+     },
+     {
+      "text": "Moltres statue",
+      "action": "EVENT",
+      "condition": [
+       "world:ramanas:statue:146"
+      ],
+      "event": {
+       "lines": [
+        "A statue of Moltres. It looks as if it could move at any moment."
+       ]
+      }
+     },
+     {
+      "text": "Zapdos statue",
+      "action": "EVENT",
+      "condition": [
+       "world:ramanas:statue:145"
+      ],
+      "event": {
+       "lines": [
+        "A statue of Zapdos. It looks as if it could move at any moment."
+       ]
+      }
+     }
+    ]
+   },
+   "slate_johto": {
+    "theme": "cave",
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "cc...........cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc..N.....N..cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "ccccccc1ccccccc"
+    ],
+    "exits": {},
+    "title": "Johto Room",
+    "links": {
+     "7,12": [
+      "ramanas_park",
+      16,
+      32
+     ]
+    },
+    "roofs": {
+     "_look": {
+      "floor": [
+       170,
+       140,
+       110
+      ],
+      "wall": [
+       110,
+       80,
+       50
+      ]
+     }
+    },
+    "people": [
+     {
+      "text": "Pedestal",
+      "action": "EVENT",
+      "event": {
+       "world": "ramanas",
+       "pedestal": "JOHTO"
+      }
+     },
+     {
+      "text": "Raikou statue",
+      "action": "EVENT",
+      "condition": [
+       "world:ramanas:statue:243"
+      ],
+      "event": {
+       "lines": [
+        "A statue of Raikou. It looks as if it could move at any moment."
+       ]
+      }
+     },
+     {
+      "text": "Suicune statue",
+      "action": "EVENT",
+      "condition": [
+       "world:ramanas:statue:245"
+      ],
+      "event": {
+       "lines": [
+        "A statue of Suicune. It looks as if it could move at any moment."
+       ]
+      }
+     },
+     {
+      "text": "Entei statue",
+      "action": "EVENT",
+      "condition": [
+       "world:ramanas:statue:244"
+      ],
+      "event": {
+       "lines": [
+        "A statue of Entei. It looks as if it could move at any moment."
+       ]
+      }
+     }
+    ]
+   },
+   "slate_soul": {
+    "theme": "cave",
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "cc...........cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...N...N...cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "ccccccc1ccccccc"
+    ],
+    "exits": {},
+    "title": "Soul Room",
+    "links": {
+     "7,12": [
+      "ramanas_park",
+      20,
+      32
+     ]
+    },
+    "roofs": {
+     "_look": {
+      "floor": [
+       190,
+       150,
+       170
+      ],
+      "wall": [
+       130,
+       90,
+       110
+      ]
+     }
+    },
+    "people": [
+     {
+      "text": "Pedestal",
+      "action": "EVENT",
+      "event": {
+       "world": "ramanas",
+       "pedestal": "SOUL"
+      }
+     },
+     {
+      "text": "Latias statue",
+      "action": "EVENT",
+      "condition": [
+       "world:ramanas:statue:380"
+      ],
+      "event": {
+       "lines": [
+        "A statue of Latias. It looks as if it could move at any moment."
+       ]
+      }
+     },
+     {
+      "text": "Latios statue",
+      "action": "EVENT",
+      "condition": [
+       "world:ramanas:statue:381"
+      ],
+      "event": {
+       "lines": [
+        "A statue of Latios. It looks as if it could move at any moment."
+       ]
+      }
+     }
+    ]
+   },
+   "slate_rainbow": {
+    "theme": "cave",
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "cc...........cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "ccccccc1ccccccc"
+    ],
+    "exits": {},
+    "title": "Rainbow Room",
+    "links": {
+     "7,12": [
+      "ramanas_park",
+      43,
+      32
+     ]
+    },
+    "roofs": {
+     "_look": {
+      "floor": [
+       200,
+       170,
+       110
+      ],
+      "wall": [
+       140,
+       110,
+       50
+      ]
+     }
+    },
+    "people": [
+     {
+      "text": "Pedestal",
+      "action": "EVENT",
+      "event": {
+       "world": "ramanas",
+       "pedestal": "RAINBOW"
+      }
+     },
+     {
+      "text": "Ho-Oh statue",
+      "action": "EVENT",
+      "condition": [
+       "world:ramanas:statue:250"
+      ],
+      "event": {
+       "lines": [
+        "A statue of Ho-Oh. It looks as if it could move at any moment."
+       ]
+      }
+     }
+    ]
+   },
+   "slate_squall": {
+    "theme": "cave",
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "cc...........cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "ccccccc1ccccccc"
+    ],
+    "exits": {},
+    "title": "Squall Room",
+    "links": {
+     "7,12": [
+      "ramanas_park",
+      49,
+      32
+     ]
+    },
+    "roofs": {
+     "_look": {
+      "floor": [
+       130,
+       160,
+       200
+      ],
+      "wall": [
+       70,
+       100,
+       140
+      ]
+     }
+    },
+    "people": [
+     {
+      "text": "Pedestal",
+      "action": "EVENT",
+      "event": {
+       "world": "ramanas",
+       "pedestal": "SQUALL"
+      }
+     },
+     {
+      "text": "Lugia statue",
+      "action": "EVENT",
+      "condition": [
+       "world:ramanas:statue:249"
+      ],
+      "event": {
+       "lines": [
+        "A statue of Lugia. It looks as if it could move at any moment."
+       ]
+      }
+     }
+    ]
+   },
+   "slate_oceanic": {
+    "theme": "cave",
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "cc...........cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "ccccccc1ccccccc"
+    ],
+    "exits": {},
+    "title": "Oceanic Room",
+    "links": {
+     "7,12": [
+      "ramanas_park",
+      33,
+      21
+     ]
+    },
+    "roofs": {
+     "_look": {
+      "floor": [
+       90,
+       130,
+       180
+      ],
+      "wall": [
+       30,
+       70,
+       120
+      ]
+     }
+    },
+    "people": [
+     {
+      "text": "Pedestal",
+      "action": "EVENT",
+      "event": {
+       "world": "ramanas",
+       "pedestal": "OCEANIC"
+      }
+     },
+     {
+      "text": "Kyogre statue",
+      "action": "EVENT",
+      "condition": [
+       "world:ramanas:statue:382"
+      ],
+      "event": {
+       "lines": [
+        "A statue of Kyogre. It looks as if it could move at any moment."
+       ]
+      }
+     }
+    ]
+   },
+   "slate_tectonic": {
+    "theme": "cave",
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "cc...........cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "ccccccc1ccccccc"
+    ],
+    "exits": {},
+    "title": "Tectonic Room",
+    "links": {
+     "7,12": [
+      "ramanas_park",
+      41,
+      21
+     ]
+    },
+    "roofs": {
+     "_look": {
+      "floor": [
+       170,
+       100,
+       80
+      ],
+      "wall": [
+       110,
+       40,
+       20
+      ]
+     }
+    },
+    "people": [
+     {
+      "text": "Pedestal",
+      "action": "EVENT",
+      "event": {
+       "world": "ramanas",
+       "pedestal": "TECTONIC"
+      }
+     },
+     {
+      "text": "Groudon statue",
+      "action": "EVENT",
+      "condition": [
+       "world:ramanas:statue:383"
+      ],
+      "event": {
+       "lines": [
+        "A statue of Groudon. It looks as if it could move at any moment."
+       ]
+      }
+     }
+    ]
+   },
+   "slate_stratospheric": {
+    "theme": "cave",
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "cc...........cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "ccccccc1ccccccc"
+    ],
+    "exits": {},
+    "title": "Stratospheric Room",
+    "links": {
+     "7,12": [
+      "ramanas_park",
+      33,
+      12
+     ]
+    },
+    "roofs": {
+     "_look": {
+      "floor": [
+       110,
+       160,
+       120
+      ],
+      "wall": [
+       50,
+       100,
+       60
+      ]
+     }
+    },
+    "people": [
+     {
+      "text": "Pedestal",
+      "action": "EVENT",
+      "event": {
+       "world": "ramanas",
+       "pedestal": "STRATOSPHERIC"
+      }
+     },
+     {
+      "text": "Rayquaza statue",
+      "action": "EVENT",
+      "condition": [
+       "world:ramanas:statue:384"
+      ],
+      "event": {
+       "lines": [
+        "A statue of Rayquaza. It looks as if it could move at any moment."
+       ]
+      }
+     }
+    ]
+   },
+   "slate_genome": {
+    "theme": "cave",
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "cc...........cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "ccccccc1ccccccc"
+    ],
+    "exits": {},
+    "title": "Genome Room",
+    "links": {
+     "7,12": [
+      "ramanas_park",
+      38,
+      12
+     ]
+    },
+    "roofs": {
+     "_look": {
+      "floor": [
+       160,
+       130,
+       180
+      ],
+      "wall": [
+       100,
+       70,
+       120
+      ]
+     }
+    },
+    "people": [
+     {
+      "text": "Pedestal",
+      "action": "EVENT",
+      "event": {
+       "world": "ramanas",
+       "pedestal": "GENOME"
+      }
+     },
+     {
+      "text": "Mewtwo statue",
+      "action": "EVENT",
+      "condition": [
+       "world:ramanas:statue:150"
+      ],
+      "event": {
+       "lines": [
+        "A statue of Mewtwo. It looks as if it could move at any moment."
+       ]
+      }
+     }
+    ]
+   },
+   "slate_distortion": {
+    "theme": "cave",
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "cc...........cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "ccccccc1ccccccc"
+    ],
+    "exits": {},
+    "title": "Distortion Room",
+    "links": {
+     "7,12": [
+      "ramanas_park",
+      42,
+      12
+     ]
+    },
+    "roofs": {
+     "_look": {
+      "floor": [
+       90,
+       80,
+       110
+      ],
+      "wall": [
+       30,
+       20,
+       50
+      ]
+     }
+    },
+    "people": [
+     {
+      "text": "Pedestal",
+      "action": "EVENT",
+      "event": {
+       "world": "ramanas",
+       "pedestal": "DISTORTION"
+      }
+     },
+     {
+      "text": "Giratina statue",
+      "action": "EVENT",
+      "condition": [
+       "world:ramanas:statue:487"
+      ],
+      "event": {
+       "lines": [
+        "A statue of Giratina. It looks as if it could move at any moment."
        ]
       }
      }

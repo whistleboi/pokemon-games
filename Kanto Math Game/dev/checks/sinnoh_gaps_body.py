@@ -832,5 +832,108 @@ _vi.event(t, {"visitor": "MAYLENE_CANDICE"}, [], lambda l: _ok.extend(l))
 check("Champion" in _ok[0] and _ok[1].startswith("Candice") and len(_ok) == 4, f"a piece's own words, a pair's talk ({_ok[:2]})")
 story.story_flags.clear(); story.story_flags.update(_sv); story.inventory.clear(); story.inventory.update(_iv); story.money = _mo
 
+# ---- G11 (12-14): Ramanas Park (src/world/ramanas.py; sinnoh_map_tools/s_g11_ramanas.py) and its shards from Sinnoh's caves
+# (src/world/shard_finds.py: not canon, till the Underground)
+from src.world import ramanas as _ra, shard_finds as _sf
+_sv, _iv, _team = dict(story.story_flags), dict(story.inventory), list(story.player_team)
+_dex = g.data.data.setdefault("pokedex", {})
+_dex0 = dict(_dex)
+for _k in [k for k, v in _dex.items() if isinstance(v, dict) and str(v.get("id")) in {str(p) for p in _ra.NAMES}]:
+    del _dex[_k]
+_add = lambda p: _dex.__setitem__(f"g11_{p}", {"id": str(p)})
+story.story_flags.pop("hall_of_fame_records", None)
+r = route("SINNOH_ROUTE_221", "SINNOH_ROUTE_220")
+_fl = r.recipe["art"]
+_rf = _fl["room_floors"]
+_gate, _park = _rf.get("house_0101"), _rf.get("ramanas_park")
+_rooms = [k for k in _rf if k.startswith("slate_")]
+_shut = []
+_ra.event(r, {"clerk": True}, [], lambda l: _shut.extend(l))
+check(_gate is not None and _park is not None and len(_rooms) == 11 and not _ra.is_open(g) and "Champions" in _shut[0],
+      f"Route 221: the Pal Park gate leads to Ramanas Park and its 11 slate rooms, shut till you're Champion with a National Pokedex ({_gate}, {_park}, {len(_rooms)}, {_shut[:1]})")
+story.story_flags.update({"unlocked_national_dex": True, "hall_of_fame_records": [{"region": "SINNOH"}]})
+r = route("SINNOH_ROUTE_221", "SINNOH_ROUTE_220")
+r.run.enter_floor(_gate)
+r.run.player = (7, 6); r.walk_goal = None; r.mode = "MAP"
+r.step(0, -1); frames(r, 30)
+_in_park = (r.run.index, tuple(r.run.player))
+frames(r, 3)
+pygame.image.save(pygame.display.get_surface(), f"{S}/sinnoh_g11_park.png")
+r.run.player = (27, 36); r.walk_goal = None; r.mode = "MAP"
+r.step(0, -1); frames(r, 30)
+_in_room = r.run.index
+r.run.player = (7, 5); frames(r, 3)
+pygame.image.save(pygame.display.get_surface(), f"{S}/sinnoh_g11_discovery.png")
+_st0 = sum(1 for m in r.run.floor.movers if m.kind == "figure" and "statue" in str((m.payload or {}).get("text")))
+r.run.player = (7, 11); r.walk_goal = None; r.mode = "MAP"
+r.step(0, 1); frames(r, 30)
+_back = (r.run.index, tuple(r.run.player))
+check(_ra.is_open(g) and _in_park[0] == _park and _in_park[1][0] == 24 and _in_room == _rf["slate_discovery"] and _back[0] == _park and _back[1][0] == 27 and _st0 == 0,
+      f"once open: through the gate into the park, in at the Discovery Room's door and back out; no statues yet ({_in_park}, {_in_room}, {_back}, {_st0})")
+_rows0 = [k for _, k in _ra.slate_rows(g)]
+story.inventory.pop(_sf.SHARD_S, None); story.inventory.pop(_sf.SHARD_L, None)
+_poor = _ra.buy(story, "DISCOVERY", "S")
+story.inventory[_sf.SHARD_S] = 4
+story.inventory[_sf.SHARD_L] = 1
+_ra.buy(story, "DISCOVERY", "S"); _ra.buy(story, "DISCOVERY", "L")
+check(_rows0 == ["DISCOVERY"] and "need 3" in _poor[0] and story.inventory.get("DISCOVERY_SLATE") == 2 and story.inventory.get(_sf.SHARD_S) == 1
+      and _sf.SHARD_L not in story.inventory,
+      f"the clerk lists only the Discovery Slate at first; a slate for 3 small shards or 1 large ({_rows0}, {_poor}, {story.inventory.get('DISCOVERY_SLATE')})")
+story.player_team = [mk(387)]
+for _p in story.player_team:
+    _p.level = 50; _p.current_hp = _p.get_max_hp()
+_ra.event(r, {"pedestal": "DISCOVERY"}, [], lambda l: None)
+_drive(r, 600, done=lambda: isinstance(g.current_state, _WBS))
+_b = g.current_state
+_fight = isinstance(_b, _WBS) and int(_b.opponent_pokemon.id) in (377, 378, 379) and _b.opponent_pokemon.level == 70
+g.change_state(r)
+check(_fight and story.inventory.get("DISCOVERY_SLATE") == 1, f"the slate on the pedestal calls a Regi, Lv 70, and is used up ({_fight}, {story.inventory.get('DISCOVERY_SLATE')})")
+for _p in (377, 378, 379):
+    _add(_p)
+_rows1 = [k for _, k in _ra.slate_rows(g)]
+for _p in (243, 244, 245):
+    _add(_p)
+_rows2 = [k for _, k in _ra.slate_rows(g)]
+_add(487)
+_rows3 = [k for _, k in _ra.slate_rows(g)]
+check(_rows1 == ["KANTO", "JOHTO", "SOUL"] and _rows2 == ["KANTO", "SOUL", "RAINBOW", "OCEANIC", "TECTONIC", "STRATOSPHERIC", "GENOME"]
+      and "DISTORTION" in _rows3,
+      f"BDSP's slate order: the giants open Kanto, Johto and Soul; the beasts Rainbow and the big four; Giratina the Distortion Room ({_rows1}, {_rows2}, {_rows3})")
+_rw = []
+_ra.event(r, {"pedestal": "DISCOVERY"}, [], lambda l: _rw.extend(l))
+for _p in (380, 381):
+    _add(_p)
+_ra.event(r, {"pedestal": "SOUL"}, [], lambda l: _rw.extend(l))
+_ra.event(r, {"pedestal": "SOUL"}, [], lambda l: _rw.extend(l))
+check("set fast" in _rw[0] and story.inventory.get("SOUL_DEW") == 1 and sum("SOUL DEW" in l for l in _rw) == 1,
+      f"a finished room's slate stays in its pedestal; the Soul Room's Soul Dew and Berries, once ({_rw})")
+del _dex["g11_487"]
+story.inventory["DISTORTION_SLATE"] = 1
+_ra.event(r, {"pedestal": "DISTORTION"}, [], lambda l: None)
+_drive(r, 600, done=lambda: isinstance(g.current_state, _WBS))
+_b = g.current_state
+_gi = isinstance(_b, _WBS) and int(_b.opponent_pokemon.id) == 487 and _b.opponent_pokemon.level == 100
+g.change_state(r)
+r = route("SINNOH_ROUTE_221", "SINNOH_ROUTE_220")
+r.run.enter_floor(_rf["slate_discovery"]); frames(r, 3)
+_st3 = sorted(str(m.payload.get("text")) for m in r.run.floor.movers if m.kind == "figure" and "statue" in str((m.payload or {}).get("text")))
+check(_gi and len(_st3) == 3, f"the Distortion Room: Giratina, Lv 100; the Discovery Room's three statues once all are caught ({_gi}, {_st3})")
+story.story_flags.pop("hall_of_fame_records", None)
+_none = _sf.pick(story, "WAYWARD_CAVE", "hidden_x")
+story.story_flags["hall_of_fame_records"] = [{"region": "SINNOH"}]
+_flags = [f"hidden_WAYWARD_CAVE_0_{n}_1" for n in range(400)]
+_picks = [_sf.pick(story, "WAYWARD_CAVE", f) for f in _flags]
+_road = _sf.pick(story, "SINNOH_ROUTE_201", _flags[0])
+_hit = next(f for f, p in zip(_flags, _picks) if p)
+_said = []
+r.say = lambda lines, then=None: _said.extend(lines)
+_found = _sf.find(r, story, "WAYWARD_CAVE", _hit) and not _sf.find(r, story, "WAYWARD_CAVE", _hit)
+del r.say
+_n = sum(1 for p in _picks if p)
+check(_none is None and 150 < _n < 250 and _sf.SHARD_L in _picks and _road is None and _found and "glints" in _said[0],
+      f"not canon: after the Hall of Fame an emptied hidden spot in a Sinnoh cave may glint with a shard, once a day ({_none}, {_n}, {_road}, {_said[:1]})")
+_dex.clear(); _dex.update(_dex0)
+story.story_flags.clear(); story.story_flags.update(_sv); story.inventory.clear(); story.inventory.update(_iv); story.player_team = _team
+
 g.walk_towns = False
 print(f"##### {fails} failures")
