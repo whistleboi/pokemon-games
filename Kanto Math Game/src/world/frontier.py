@@ -924,12 +924,18 @@ def after_battle(game, fac, won):
 ENDLESS.update({"stower_double": (4, None, True), "stower_multi": (2, None, True)})
 NAMES.update({"stower_double": "Battle Tower's Double Battle Room", "stower_multi": "Battle Tower's Multi Battle Room"})
 GEN4.update({"stower_double", "stower_multi"})
+# (G9-6: the Factory's Double Battles, as Platinum's - three rentals of six, two out at a time, Lv 50; no Thorton there,
+#  he battles in the singles only: an endless streak like the Tower's Double room. The Factory's own rules: RULE_OF.)
+ENDLESS["sfactory_double"] = (3, 50, True)
+NAMES["sfactory_double"] = "Battle Factory's Double Battles"
+GEN4.add("sfactory_double")
+RULE_OF["sfactory_double"] = "factory"
 _next_trainer_before_stower = next_trainer
 _rule_problem_before_stower = rule_problem
 
 
 def next_trainer(game, fac):
-    if fac in ("stower_double", "stower_multi"):
+    if fac in ("stower_double", "stower_multi", "sfactory_double"):
         from src.world import frontier_tower
         return frontier_tower.next_trainer(game, fac)
     return _next_trainer_before_stower(game, fac)

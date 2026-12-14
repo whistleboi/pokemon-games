@@ -18,6 +18,7 @@ ROOMS = ("stower", "stower_double", "stower_multi")
 PARTNERS = [("cheryl", "Cheryl", "HP"), ("mira", "Mira", "Sp. Atk"), ("riley", "Riley", "Attack"),
             ("marley", "Marley", "Speed"), ("buck", "Buck", "Defense")]
 _DATA = None
+FACTORY_LEVEL = 50
 
 
 def _f(game):
@@ -69,6 +70,15 @@ def next_trainer(game, fac):
         info = _trainer(game, fac, 4)
         info["double"] = True
         return info
+    if fac == "sfactory_double":   # (G9-6: the Factory's Double Battles - rentals, Lv 50, the beaten team kept for a swap)
+        from src.world import frontier, frontier_rules
+        info = _trainer(game, fac, 3)
+        info["double"] = True
+        info["levels"] = [FACTORY_LEVEL] * 3
+        info["battle_options"] = dict(frontier.RULES["factory"], double=True, flat_level=FACTORY_LEVEL,
+                                      rental=frontier_rules.rentals(game, fac))
+        _f(game)[f"frontier_{fac}_foe_next"] = list(info["team"])
+        return info
     info = _trainer(game, fac, 2)
     info["double"] = True
     info["battle_options"] = {"double": True, "partner": partner_info(game), "second_trainer": _trainer(game, fac, 2)}
@@ -80,6 +90,26 @@ def rule_problem(game, fac):
     if fac == "stower_double" and len(team) < 2:
         return ["Double Battles take at least two Pokemon that can battle. Heal your team or bring more, then come back."]
     return None
+
+
+# ---------------------------------------------------------------- the Factory's attendant (G9-6): Single or Double
+def factory_counter(state, game, then, rest):
+    """Single (the streak to Thorton: rest() - the usual rental counter) or Double Battles (their own streak)."""
+    from src.states.systems.pick_list import PickListState
+    from src.world import frontier
+
+    def chose(fac):
+        if fac is None:
+            return
+        if fac == "sfactory":
+            return rest() or then()
+        return state.action_frontier({"facility": "sfactory_double"})
+    rows = []
+    for fac, label in (("sfactory", "Single Battles"), ("sfactory_double", "Double Battles")):
+        w = frontier.wins(game, fac)
+        rows.append((f"{label}{f' - {w} win streak' if w else ''}", fac))
+    game.change_state(PickListState(game, game.current_state, "WHICH BATTLES?", rows, chose))
+    return True
 
 
 # ---------------------------------------------------------------- the attendant

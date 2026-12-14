@@ -296,6 +296,14 @@ def counter(state, game, fac, then):
         return __import__("src.world.frontier_castle", fromlist=["counter"]).counter(state, game, then)
     if fac == "shall":   # (Sinnoh's Battle Hall: enter one Pokemon, then pick a type - src/world/frontier_hall.py)
         return __import__("src.world.frontier_hall", fromlist=["counter"]).counter(state, game, then)
+    if fac == "sfactory" and not rentals(game, fac) and not getattr(state, "_factory_room", False):   # (Sinnoh's Factory:
+        def rest():                                                                     #  Single or Double Battles, G9-6)
+            state._factory_room = True
+            try:
+                return counter(state, game, fac, then)
+            finally:
+                state._factory_room = False
+        return __import__("src.world.frontier_tower", fromlist=["factory_counter"]).factory_counter(state, game, then, rest)
     flags = _f(game)
     if not rentals(game, fac):
         from src.world import frontier
