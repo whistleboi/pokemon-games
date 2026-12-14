@@ -2419,6 +2419,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if pool and own_kind == "surf_pool_percentages" and area.get("wild_pool_percentages") == self.area_data.get(own_kind):
             from src.world import swarms as _swarms   # (a swarm out on the water: Route 27's Luvdisc, SoulSilver; 11-19)
             pool = _swarms.adjust(self.game, pool, self.area_key, "surf")
+            if self.area_key == "JOHTO_SAFARI_ZONE":   # (each Safari area's own water, its objects in: src/world/johto_safari.py, 12-14)
+                pool = __import__("src.world.johto_safari", fromlist=["pool"]).pool(self.game, "surf") or pool
         if not pool:
             return None
         pid = int(__import__("src.pokemon.field_abilities", fromlist=["pick"]).pick(self.game, pool))   # (the lead's Static / Magnet Pull and the like, 12-13)

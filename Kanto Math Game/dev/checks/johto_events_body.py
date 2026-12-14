@@ -943,6 +943,87 @@ check(not story.story_flags.get("pokewalker", {}).get("mon") and story.story_fla
 check(_pw.next_course(story) is None, "...one course a Stroll, and the next needs its watts (Beautiful Beach: 200)")
 
 
+print("25) the Safari Zone's objects and day counts (12-14, SoulSilver's a/2/3/0): points x the days' multiplier bring Pokemon")
+import datetime as _dt
+from src.world import johto_safari as _js
+from src.states.systems import safari_objects as _so
+johto(badges=8)
+for _f in ("jsafari_objects", "jsafari_days", "jsafari_stamp", "jsafari_obj_since", "unlocked_national_dex"):
+    story.story_flags.pop(_f, None)
+story.story_flags["safari_layout"] = 0
+check(_js.objects_open(story) == [], "no objects before the National Pokedex")
+story.story_flags["unlocked_national_dex"] = True
+story.play_seconds = 1000.0
+_o1 = _js.objects_open(story)
+story.play_seconds = 1000.0 + 3 * 3600
+_o2 = _js.objects_open(story)
+story.play_seconds = 1000.0 + 20 * 3600
+check(len(_o1) == 6 and _o1[0] == "SHRUBBERY" and len(_o2) == 12 and len(_js.objects_open(story)) == 24,
+      f"...then six objects, six more every 3 hours played, all 24 ({len(_o1)}, {len(_o2)}, {len(_js.objects_open(story))})")
+check(_js.layout(story) == ["plains", "swamp", "meadow", "wetland", "peak", "forest"], "layout 1's six areas (the receptionist's first)")
+_day = _dt.date(2026, 12, 1)
+story.story_flags.pop("jsafari_stamp", None)
+_js.tick(story, _day)
+_js.tick(story, _day + _dt.timedelta(days=12))
+check(_js.days(story, "peak") == 12 and _js.days(story, "desert") == 0 and _js.multiplier(story, "peak", "plains") == 2
+      and _js.multiplier(story, "peak", "forest") == 1,
+      f"each midnight ages the areas in the layout only; Plains objects count x2 from 10 days, Forest from 20 ({_js.days(story, 'peak')} days)")
+check(_js.place(story, "peak", "SHRUBBERY", 5) == 5 and _js.points(story, "peak")["plains"] == 10 and _js.place(story, "peak", "TREE", 40) == 25
+      and _js.total_placed(story, "peak") == 30, "placing: 5 Shrubbery = 10 Plains points at x2; 30 objects an area at most")
+_js.place(story, "peak", "TREE", -25)
+_noon = 12
+_sl = _js.slots(story, "peak", "grass", _noon)
+check(_sl[0] == (264, 46) and _sl[1][0] != 335, f"Peak: 10 Plains points bring Linoone (slot 0, Lv 46), not yet Zangoose (12) ({_sl[:2]})")
+story.story_flags["jsafari_days"]["peak"] = 110
+_js.place(story, "peak", "SHRUBBERY", 2)
+_js.place(story, "peak", "TREE", 14)
+_p = _js.points(story, "peak")
+check(_p["forest"] == 56 and _p["plains"] == 28 and (288, 47) in _js.slots(story, "peak", "grass", _noon),
+      f"after 110 days (x4 each): 14 Trees + 7 Shrubbery = Forest 56 + Plains 28 - Vigoroth, as Bulbapedia's Peak table ({_p})")
+_js.place(story, "peak", "PUDDLE", 10)
+_sf = _js.slots(story, "peak", "surf", _noon)
+check(_sf[0] == (195, 25), f"...and its water: 10 Puddles (x3 Waterside at 110 days) bring Quagsire ({_sf[:2]})")
+saf = route("JOHTO_SAFARI_ZONE", "SAFARI_ZONE_GATE")
+story.story_flags["zone_JOHTO_SAFARI_ZONE"] = "peak"
+_pool = saf._get_wild_pool(saf.area_data)
+check(_pool.get("288") and _pool.get("264") and sum(_pool.values()) == 100, f"in the Safari's Peak the grass has them now ({_pool})")
+from src.world import levels as _lv
+_m = mk(288)
+_lv._set_wild(g, _m, "JOHTO_SAFARI_ZONE", "land")
+check(_m.level == 47, f"...at the game's own level (Vigoroth Lv {_m.level})")
+check(_js.pool(g, "OLD_ROD") and sum(_js.pool(g, "SUPER_ROD").values()) == 100, "the rods fish the area's own slots")
+story.story_flags["zone_JOHTO_SAFARI_ZONE"] = "plains"
+check(not _js.pool(g, "grass").get("288"), "...and another area keeps its own (no Vigoroth in the Plains)")
+_ad = g.loader.area_data["STORY_PROGRESSION"]["SAFARI_ZONE_GATE"]
+_rc = next(o for o in _ad["explore_options"] if o.get("text") == "Safari receptionist")
+said.clear()
+_js.event(saf, _rc["event"], [], lambda ls: said.extend(ls))
+_pl = g.current_state
+check([r[1] for r in getattr(_pl, "choices", [])] == ["area", "objects"], "the receptionist: AREA SETUP or OBJECT SETUP, with the National Dex")
+_pl.pick("objects")
+_os = g.current_state
+check(isinstance(_os, _so.SafariObjectsState) and _os.areas[_os.sel] == "plains", "OBJECT SETUP opens on the layout's first area")
+_os.sel = _os.areas.index("peak")
+_n0 = _js.placed(story, "peak").get("RED_FLOWER", 0)
+_rows = {k: (mi, pl) for mi, pl, _r, k in _os.object_rects()}
+_os.tap(_rows["RED_FLOWER"][1].center)
+_os.draw()
+check(_js.placed(story, "peak").get("RED_FLOWER", 0) == _n0 or _js.total_placed(story, "peak") == 30,
+      "a tap on + with the area full does nothing (30 at most)")
+_js.place(story, "peak", "PUDDLE", -10)
+_os.tap(_rows["RED_FLOWER"][1].center)
+check(_js.placed(story, "peak").get("RED_FLOWER", 0) == _n0 + 1, "...with room, + puts one in")
+import pygame as _pg
+_os.draw(); _pg.image.save(g.screen, "dev/checks/out/jsafari_objects.png")
+_os.leave()
+story.story_flags.pop("unlocked_national_dex", None)
+_js.event(saf, _rc["event"], [], lambda ls: said.extend(ls))
+_seen = []
+play(until=lambda: type(g.current_state).__name__ == "PickListState" and _seen.append(len(g.current_state.choices)) is None)
+check(_seen[:1] == [12],
+      "...before the National Dex, straight to the Area Setup (12 layouts)")
+
+
 # (pictures to look at: the Bell Tower's Suicune, Ilex's Farfetch'd)
 johto(badges=8, flags=("wise_trio_beaten",), items=("CLEAR_BELL",))
 story.story_flags.pop("bell_tower_suicune_defeated", None)

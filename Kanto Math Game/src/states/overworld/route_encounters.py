@@ -377,6 +377,8 @@ class RouteEncounters:
             if key == "GREAT_MARSH" and area_data is self.area_data:   # (the area's Pokemon of the day: src/world/great_marsh.py, Sinnoh G3 12-13)
                 from src.world import great_marsh as _gm
                 pool = _gm.adjust(self.game, pool, key, (self._zone() or {}).get("key"))
+            if key == "JOHTO_SAFARI_ZONE" and area_data is self.area_data:   # (the area's objects and days: src/world/johto_safari.py, 12-14)
+                pool = __import__("src.world.johto_safari", fromlist=["pool"]).pool(self.game, "grass") or pool
         return seasons.adjust_pool(self.game, pool, key)
 
     def _base_wild_pool(self, area_data):
