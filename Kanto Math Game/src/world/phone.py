@@ -161,6 +161,11 @@ def ring(game, area_key, town=False):
         if region == str(story.get_current_region()).upper() and not story.story_flags.get(flag) and all(_cond(story, c) for c in conds):
             story.story_flags[flag] = True
             return list(lines)
+    if str(story.get_current_region()).upper() == "KANTO":   # (Kanto's Leaders ring on their day: src/world/leader_phone.py, 12-13)
+        from src.world import leader_phone
+        call = leader_phone.ring(game)
+        if call:
+            return call
     from src.world import mom_savings   # (Mom rings when she's bought you something, HGSS)
     if str(story.get_current_region()).upper() in mom_savings.REGIONS:
         mom = mom_savings.call_lines(story)
@@ -267,6 +272,9 @@ def book(game):
     story = game.story_manager
     data = game.loader.area_data.get("STORY_PROGRESSION", {})
     out = [(n, w, l) for n, w, l, f in PEOPLE.get(str(story.get_current_region()).upper(), []) if not f or story.story_flags.get(f)] if has_phone(story) else []
+    if has_phone(story) and str(story.get_current_region()).upper() == "KANTO":   # (Kanto's Leaders: src/world/leader_phone.py, 12-13)
+        from src.world import leader_phone
+        out += leader_phone.book(game)
     for k in contacts(story):
         area, name = k.split("|", 1)
         a = data.get(area) or {}

@@ -93,7 +93,8 @@ class PokeCenterState(GameState):
         self.nurse_sprite = None  # (no nurse drawn in any Pokemon Center, Jordan 11-02)
         self.dialogue_box = ClassicDialogueBox(
             Utils.get_full_dialogue_rect(game),
-            lines or ["Welcome to the Pokémon Center!", "We've restored your team to full health."],
+            lines or (["Welcome to the Pokémon Center!", "We've restored your team to full health."]
+                      + __import__("src.pokemon.pokerus", fromlist=["nurse_lines"]).nurse_lines(game.story_manager)),
             game.assets.fonts["med"],
             callback=self.finish_heal
         )

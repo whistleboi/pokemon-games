@@ -7494,6 +7494,18 @@
       "item": "GREAT_BALL"
     },
     "PYRITE_TOWN:GYM LEADER DUKING": {"sheet": "orre_npc_duking.png"},
+    "PHENAC_CITY:Seedot": {
+      "pokemon": 273
+    },
+    "PHENAC_CITY:Linoone": {
+      "pokemon": 264
+    },
+    "PHENAC_CITY:Azumarill": {
+      "pokemon": 184
+    },
+    "PHENAC_CITY:Castform": {
+      "pokemon": 351
+    },
     "PHENAC_CITY:Teacher": {
       "sheet": "orre_npc_15.png"
     },
@@ -7812,6 +7824,15 @@
     "SNAGEM_HIDEOUT:GYM LEADER PRYCE": {
       "sheet": "orre_trainer_leader_pryce.png"
     },
+    "GATEON_PORT:Krabby": {
+      "pokemon": 98
+    },
+    "GATEON_PORT:Magnemite": {
+      "pokemon": 81
+    },
+    "GATEON_PORT:Oddish": {
+      "pokemon": 43
+    },
     "GATEON_PORT:SUPER POTION": {
       "item": "SUPER_POTION"
     },
@@ -8025,6 +8046,18 @@
     },
     "JOHTO_BATTLE_FRONTIER:Tower attendant": {
       "sheet": "hg_bfsm.png"
+    },
+    "JOHTO_BATTLE_FRONTIER:Judge": {
+      "sheet": "hg_gsassistantm.png"
+    },
+    "FRONTIER_ACCESS:Shopper": {
+      "sheet": "hg_gsdsboy.png"
+    },
+    "FRONTIER_ACCESS:Hiker": {
+      "sheet": "hg_mount.png"
+    },
+    "FRONTIER_ACCESS:Ball clerk": {
+      "sheet": "hg_shopm1.png"
     },
     "JOHTO_BATTLE_FRONTIER:Frontier fan": {
       "sheet": "hg_gsassistantm.png"
@@ -9773,6 +9806,12 @@
     },
     "SHADOW_PKMN_LAB:FULL RESTORE": {
       "item": "FULL_RESTORE"
+    },
+    "MT_BATTLE:Mt. Battle staff": {
+      "sheet": "orre_npc_21.png"
+    },
+    "MT_BATTLE:Prize corner": {
+      "sheet": "orre_npc_19.png"
     },
     "MT_BATTLE:Vander": {
       "sheet": "orre_trainer_blackbelt.png"

@@ -478,8 +478,8 @@
             },
             "flag": "got_rainbow_pass"
           },
-          "condition": "beat_champion",
-          "flag_condition": "not got_rainbow_pass", "condition": {"any": ["got_tri_pass", "has_item:TRI_PASS"]}
+          "condition": ["beat_champion", {"any": ["got_tri_pass", "has_item:TRI_PASS"]}],
+          "flag_condition": "not got_rainbow_pass"
         },
         {
           "text": "Give Celio the Gems", "door": "center",
