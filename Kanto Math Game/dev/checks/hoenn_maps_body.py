@@ -1950,6 +1950,9 @@ def _solve22(use_switches):
                 _seen.add((_n, _nf, _np)); _todo.append((_n, _nf, _np))
     return False
 check(_solve22(True) and not _solve22(False), "Mauville Gym: Wattson can only be reached by flipping the barriers with the switches")
+from src.world import phone as _ph22   # (no PokeNav call as you arrive: its text box would hold the step, G3 12-13)
+for _c in _ph22.STORY_CALLS:
+    story.story_flags[_c[2]] = True
 st = open_map("MAUVILLE_CITY", "HOENN_ROUTE_110")
 st._go("gym", ""); frames(2)
 _before = (4, 7) in st.barred

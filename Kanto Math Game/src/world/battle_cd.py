@@ -137,5 +137,11 @@ def after_battle(game, battle, won):
         prize = cd.get("prize") if first else None   # (XD's prize for each CD, the first clear only: Serebii's CD pages, 11-24)
         if prize:
             lines += _give_prize(game, prize)
+        story = game.story_manager
+        if first and all(cleared(game, k) for k in data(game)) and not story.story_flags.get("battle_cd_all_paid"):
+            from src.world import orre_coupons   # (XD: every CD cleared pays 15,000 Poke Coupons; G5b)
+            story.story_flags["battle_cd_all_paid"] = True
+            orre_coupons.add(story, orre_coupons.ALL_CDS)
+            lines.append(f"All {len(data(game))} Battle CDs cleared! You received {orre_coupons.ALL_CDS:,} Poke Coupons!")
         return lines
     return [f"Battle CD {key} not cleared. Your own team is back. Try again any time!"]

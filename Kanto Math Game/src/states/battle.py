@@ -2971,6 +2971,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             for p in (getattr(self, "_sky_saved", None) or [])))
 
     def exit_battle(self, lost=False):
+        from src.pokemon import pokerus as _pkrs   # (after any battle: Pokerus may pass to a party neighbour - 12-13)
+        _pkrs.spread(self.game)
         if not self.is_trainer_battle:   # (a wild one beaten or lost: a Funfest Mission's count, 12-13)
             __import__("src.world.funfest", fromlist=["battle_over"]).battle_over(self, "won" if self.player_won and not lost else "lost")
         self._sky_restore()
@@ -3805,6 +3807,8 @@ class WildBattleState(TrainerBattleState):
     def __init__(self, game, pokemon, area_name, background_image=None, is_boss_battle=False):
         from src.pokemon import variants   # (met in the wild: its born form - a female Oinkologne, a Droopy Tatsugiri... F6 12-12)
         pokemon = variants.for_new(game, pokemon, area_name)
+        from src.pokemon import pokerus as _pkrs   # (3 in 65,536: a party Pokemon picks up Pokerus - 12-13)
+        _pkrs.maybe_catch(game)
         super().__init__(
             game,
             pokemon,

@@ -2291,7 +2291,7 @@
      "....c.....c....",
      "...............",
      "...............",
-     "...c.......c...",
+     "...c.N.....c...",
      "...............",
      "...............",
      "....c.....c....",
@@ -2315,12 +2315,29 @@
      "_buildings_in_picture": true
     },
     "people": [
-     "GATE GUARD"
+     "GATE GUARD",
+     {
+      "text": "Koga",
+      "action": "EVENT",
+      "_look": "fr_84.png",
+      "condition": "world:leader_phone:can:KOGA",
+      "event": {
+       "world": "leader_phone",
+       "who": "KOGA",
+       "lines": [
+        "Koga: A ninja is never far from the League's road."
+       ]
+      }
+     }
     ],
     "moves": {
      "8,2": {
       "m": "face",
       "d": "d"
+     },
+     "5,6": {
+      "m": "face",
+      "d": "r"
      }
     },
     "overheads": [
@@ -6255,7 +6272,7 @@
      "c.oo.oooo.Noooo.c",
      "c.oo......ooooo.c",
      "c.ooooooo.ooooo.c",
-     "c.ooooooo.ooooo.c",
+     "c.oooooooNooooo.c",
      "c.oooo.N...oooo.c",
      "c.oooo!...!oooo.c",
      "c......vvv......c",
@@ -6348,6 +6365,20 @@
       }
      },
      {
+      "text": "Rocket Grunt",
+      "action": "EVENT",
+      "_look": "fr_60.png",
+      "condition": [
+       "heard_machine_part",
+       "not:machine_part_grunt_fled"
+      ],
+      "event": {
+       "lines": [
+        "Grunt: You no see me! I not here!"
+       ]
+      }
+     },
+     {
       "text": "Gym Guide",
       "action": "EVENT",
       "event": {
@@ -6386,6 +6417,10 @@
       "m": "face",
       "d": "l",
       "s": 1
+     },
+     "9,15": {
+      "m": "face",
+      "d": "d"
      }
     },
     "overheads": [
@@ -6403,7 +6438,37 @@
      }
     ],
     "theme": "room",
-    "title": "Cerulean Gym"
+    "title": "Cerulean Gym",
+    "scenes": [
+     {
+      "who": "Rocket Grunt",
+      "trigger": {
+       "zone": [
+        5,
+        14,
+        11,
+        17
+       ]
+      },
+      "condition": [
+       "heard_machine_part",
+       "not:machine_part_grunt_fled"
+      ],
+      "flag": "machine_part_grunt_fled",
+      "approach": true,
+      "lines": [
+       "Bump!",
+       "Grunt: Oops! So sorry, so sorry! You not hurt, OK?",
+       "Grunt: Me very busy. Nobody supposed to see me here...",
+       "Grunt: You saw nothing, heard nothing, know nothing, OK? Bye-bye!"
+      ],
+      "after": "leave",
+      "exit": [
+       8,
+       18
+      ]
+     }
+    ]
    },
    "bike": {
     "art": [
@@ -6781,7 +6846,7 @@
    "cccc.........)...(.....>",
    "ccc____..____c...c______",
    "ccc....................>",
-   "ccc....N...............>",
+   "ccc....N.......N.......>",
    "ccc....................>",
    "ccc..........ccccccccccc",
    "ccc..........c.........>",
@@ -6855,6 +6920,43 @@
      "done": [
       "Damian: Raise that Charmander right, and it'll be a Charizard before you know it!"
      ]
+    }
+   },
+   {
+    "text": "Rocket Grunt ",
+    "action": "EVENT",
+    "_look": "fr_60.png",
+    "condition": [
+     "machine_part_grunt_fled",
+     "not:machine_part_grunt_beaten"
+    ],
+    "event": {
+     "lines": [
+      "Grunt: Oh no! Me hiding so well, and you find me so fast!",
+      "Grunt: Big secret mission, me. No power, big panic for everybody! ...But if you win, maybe me tell you."
+     ],
+     "flag": "machine_part_grunt_beaten",
+     "battle": {
+      "name": "Rocket Grunt",
+      "class": "ROCKET_GRUNT",
+      "sprite": "fr_team_rocket.png",
+      "team": [
+       42
+      ],
+      "levels": [
+       39
+      ],
+      "rewards": {
+       "balls": 5
+      },
+      "dialogue": {
+       "player_won": [
+        "Grunt: OK, OK! Me tell the secret. The Machine Part, me took it!",
+        "Grunt: Me hid it in the Cerulean Gym, by the inflatable tube next to the pool. Go and look!",
+        "Grunt: ...Team Rocket is broken up? Then me go home to my country. Good-bye!"
+       ]
+      }
+     }
     }
    },
    "{rival_name}"
@@ -7008,6 +7110,10 @@
     "m": "face",
     "d": "l",
     "s": 2
+   },
+   "15,8": {
+    "m": "face",
+    "d": "l"
    }
   },
   "scenes": [
@@ -7057,7 +7163,7 @@
    "<...............cX..c....c......cc...........................ccccccccccc",
    "<............c..cc..c.X.........c............................ccccccccccc",
    "<............c......c.c....X....c..........oooooo.....oooooo.ccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccooooooN....oooooo.ccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccooooooNN...oooooo.ccccccccccc",
    "<..........................................ooooooN....oooooo.ccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccc....................ccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -7092,6 +7198,21 @@
     "event": {
      "lines": [
       "This cape's a famous date spot. Even Misty dreams of coming here!"
+     ]
+    }
+   },
+   {
+    "text": "Misty",
+    "action": "EVENT",
+    "_look": "fr_81.png",
+    "condition": [
+     "heard_machine_part",
+     "not:misty_date_done",
+     "has_badge:CASCADE"
+    ],
+    "event": {
+     "lines": [
+      "Misty: ..."
      ]
     }
    },
@@ -7213,6 +7334,10 @@
     "m": "face",
     "d": "u",
     "s": 3
+   },
+   "50,10": {
+    "m": "face",
+    "d": "l"
    }
   },
   "hidden": {
@@ -7232,6 +7357,33 @@
     "size": [
      72,
      20
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "who": "Misty",
+    "trigger": "talk",
+    "condition": [
+     "heard_machine_part",
+     "not:misty_date_done"
+    ],
+    "flag": "misty_date_done",
+    "lines": [
+     "Misty: Aww! Why'd you have to show up now? We were having such a nice time!",
+     "Misty: Do you know what they call people like you? Pests!",
+     "Misty: ...Huh? A Team Rocket thief, hiding near my Gym? Ugh, fine. I'd better get back to Cerulean.",
+     "Misty: Sorry, I have to go! See you at the Gym!"
+    ],
+    "event": {
+     "world": "leader_phone",
+     "who": "MISTY",
+     "lines": []
+    },
+    "after": "leave",
+    "exit": [
+     0,
+     11
     ]
    }
   ]
@@ -11873,7 +12025,7 @@
      "cccccccccc",
      "cccccccccc",
      "cc......cc",
-     "cc......cc",
+     "cc....N.cc",
      "cc..N.1.cc",
      "cc......cc",
      "cc..<...cc",
@@ -11896,6 +12048,19 @@
     },
     "people": [
      {
+      "text": "Brock",
+      "action": "EVENT",
+      "_look": "fr_80.png",
+      "condition": "world:leader_phone:can:BROCK",
+      "event": {
+       "world": "leader_phone",
+       "who": "BROCK",
+       "lines": [
+        "Brock: Diglett tunnels are something, aren't they? I come here to think."
+       ]
+      }
+     },
+     {
       "text": "Hiker",
       "action": "EVENT",
       "event": {
@@ -11916,6 +12081,10 @@
      "4,4": {
       "m": "look",
       "d": "udlr"
+     },
+     "6,3": {
+      "m": "face",
+      "d": "d"
      }
     },
     "parts": true
@@ -12294,7 +12463,7 @@
    "c..cccccccccccccc..ooocc",
    "c.ccccccccccccccc..ooocc",
    "c__cccc>cccc.cccc..ooocc",
-   "c............ccc...ooocc",
+   "c........N...ccc...ooocc",
    "cc....!......ccc...ooocc",
    "cc...........ccc...ooocc",
    "cc...........X.....ooocc",
@@ -12363,6 +12532,10 @@
     "m": "face",
     "d": "l",
     "s": 5
+   },
+   "9,41": {
+    "m": "face",
+    "d": "d"
    }
   },
   "rooms": {
@@ -12606,6 +12779,21 @@
      24,
      50
     ]
+   }
+  ],
+  "people": [
+   {
+    "text": "Lt. Surge",
+    "action": "EVENT",
+    "_look": "fr_82.png",
+    "condition": "world:leader_phone:can:SURGE",
+    "event": {
+     "world": "leader_phone",
+     "who": "SURGE",
+     "lines": [
+      "Lt. Surge: Hey, kid! The Power Plant's humming along nicely now!"
+     ]
+    }
    }
   ]
  },
@@ -18497,7 +18685,7 @@
    "cccccccccccccccccccccccc........cccccIcccJcccccccKcccc..cccc",
    "cccccccccccHcccccccccccc........cccccDcccDcccccccDcccc..cccc",
    "cccc.....NcDc.......cccc................................cccc",
-   "cccc............!...cccc..............N.................cccc",
+   "cccc.........N..!...cccc..............N.................cccc",
    "cccc................cccc................................cccc",
    "cccc______..________cccc................................cccc",
    "cccc................cccccccccccccccccccc.cccccccccc.....cccc",
@@ -18640,6 +18828,19 @@
     "event": {
      "lines": [
       "Heheh! This Gym is great! It's full of women!"
+     ]
+    }
+   },
+   {
+    "text": "Erika",
+    "action": "EVENT",
+    "_look": "fr_83.png",
+    "condition": "world:leader_phone:can:ERIKA",
+    "event": {
+     "world": "leader_phone",
+     "who": "ERIKA",
+     "lines": [
+      "Erika: The flowers by the Gym are lovely today."
      ]
     }
    },
@@ -18791,6 +18992,10 @@
     "d": "udlr"
    },
    "5,3": {
+    "m": "face",
+    "d": "d"
+   },
+   "13,31": {
     "m": "face",
     "d": "d"
    }
@@ -27418,7 +27623,7 @@
    "~~oooccccccc.....ccccccc",
    "~~ooocccnccc!....cccAccc",
    "c~~oo..............cDccc",
-   "c~~oo.................!~",
+   "c~~oo.............N...!~",
    "c~~oo.........N........F",
    "c~~ooccccccc...........D",
    "~~ooocccBcccccccc......N",
@@ -27459,6 +27664,19 @@
    "_buildings_in_picture": true
   },
   "people": [
+   {
+    "text": "Blaine",
+    "action": "EVENT",
+    "_look": "fr_86.png",
+    "condition": "world:leader_phone:can:BLAINE",
+    "event": {
+     "world": "leader_phone",
+     "who": "BLAINE",
+     "lines": [
+      "Blaine: Hah! This island's volcano keeps my fire burning!"
+     ]
+    }
+   },
    {
     "text": "Islander",
     "action": "EVENT",
@@ -27573,6 +27791,31 @@
     17
    ]
   },
+  "barred": [
+   {
+    "tiles": [
+     [
+      20,
+      4
+     ]
+    ],
+    "look": "unseen",
+    "until_any": [
+     {
+      "item_condition": "SECRET_KEY"
+     },
+     {
+      "flag_condition": "got_secret_key"
+     },
+     {
+      "condition": "has_volcano_badge"
+     }
+    ],
+    "lines": [
+     "The Gym's door is locked. Its key must be somewhere in the old Pokémon Mansion..."
+    ]
+   }
+  ],
   "rooms": {
    "gym": {
     "art": [
@@ -28627,10 +28870,6 @@
      "Young Trader"
     ],
     "moves": {
-     "11,8": {
-      "m": "face",
-      "d": "u"
-     },
      "12,3": {
       "m": "wander",
       "d": "udlr",
@@ -28638,6 +28877,10 @@
        1,
        1
       ]
+     },
+     "11,8": {
+      "m": "face",
+      "d": "u"
      }
     },
     "overheads": [
@@ -28955,31 +29198,12 @@
     ]
    }
   ],
-  "barred": [
-   {
-    "tiles": [
-     [
-      20,
-      4
-     ]
-    ],
-    "look": "unseen",
-    "until_any": [
-     {
-      "item_condition": "SECRET_KEY"
-     },
-     {
-      "flag_condition": "got_secret_key"
-     },
-     {
-      "condition": "has_volcano_badge"
-     }
-    ],
-    "lines": [
-     "The Gym's door is locked. Its key must be somewhere in the old Pokémon Mansion..."
-    ]
+  "moves": {
+   "18,5": {
+    "m": "face",
+    "d": "d"
    }
-  ]
+  }
  },
  "SAFFRON_CITY": {
   "art": [
@@ -104665,7 +104889,6 @@
   ],
   "rooms": {
    "center": {
-    "title": "Pokémon Center",
     "theme": "room",
     "art": [
      "ccccccccccccccccc",
@@ -104807,6 +105030,7 @@
     "people": [
      "POKEMON CENTER"
     ],
+    "title": "Pokémon Center",
     "overheads": [
      {
       "kind": "picture",
@@ -104824,7 +105048,6 @@
     ]
    },
    "center_2": {
-    "title": "Pokémon Center 2F",
     "theme": "room",
     "art": [
      "ccccccccccccccccc",
@@ -104966,6 +105189,7 @@
       }
      }
     ],
+    "title": "Pokémon Center 2F",
     "overheads": [
      {
       "kind": "picture",
@@ -104983,7 +105207,6 @@
     ]
    },
    "mart": {
-    "title": "Poké Mart",
     "theme": "room",
     "art": [
      "cccccccccccccc",
@@ -104991,12 +105214,12 @@
      "cccccccccccccc",
      "ccccmmmmcccccc",
      "cmmmmmmm....zc",
-     "cccc.........c",
+     "ccNm.........c",
      "cccm.........c",
-     "ccNm..mm.mm.mc",
+     "ccNm..mmNmm.mc",
      "cccc..mm.mm.mc",
      "c............c",
-     "c.......mm...c",
+     "c......Nmm...c",
      "cc......mm..cc",
      "cz..v.......zc",
      "cccccccccccccc"
@@ -105188,8 +105411,42 @@
      "_signs_in_picture": true
     },
     "people": [
-     "POKE MART"
+     {
+      "text": "Ball clerk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! Over here we have special Poke Balls."
+       ],
+       "stock": [
+        "NET_BALL",
+        "DUSK_BALL"
+       ]
+      }
+     },
+     "POKE MART",
+     {
+      "text": "Shopper",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Some Trainers count on a Pokemon's natural potential alone.",
+        "But items and medicine can help a Pokemon grow stronger too!"
+       ]
+      }
+     },
+     {
+      "text": "Hiker",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Climbing mountains and raising Pokemon have a lot in common. It all comes down to potential!",
+        "I don't lean on items. Potential and training, that's my way!"
+       ]
+      }
+     }
     ],
+    "title": "Poké Mart",
     "overheads": [
      {
       "kind": "picture",
@@ -111839,7 +112096,7 @@
      "cccccccccc...c...c...cccccccccc",
      "ccccjjcjjcc.cmc.cmc.cmccjcccccc",
      "ccccjjmjj.............m..jccccc",
-     "ccccc.....................ccccc",
+     "ccccc..................N..ccccc",
      "ccccc.....................ccccc",
      "cmmmm.......j.....j...y.y.mmmmc",
      "cmmmm.N...............y.y.mmmmc",
@@ -112095,6 +112352,17 @@
      }
     ],
     "people": [
+     {
+      "text": "Judge",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "They call me the Judge. It isn't my real name, heh. I just have a knack: I can see how much potential a Pokemon has.",
+        "Let me take a look at the first Pokemon on your team..."
+       ],
+       "judge": true
+      }
+     },
      "Tower attendant",
      {
       "text": "Frontier fan",
@@ -353906,16 +354174,16 @@
    "cccccccccccccccccccccccccN.ccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccc..ccccccccccccccccccccccccc",
    "ccccccccccccccccc.....ccc..ccccccccccccccccccccccccc",
-   "cccccccccccccc.........cc..ccccccccccccccccccccccccc",
+   "cccccccccccccc........Ncc..ccccccccccccccccccccccccc",
    "cccccccccccc..........ccc..ccccccccccccccccccccccccc",
    "ccccccccccccc..cccccccccc..ccccccccccccccccccccccccc",
-   "ccccccccccccc.cc........!...........cccccccccccccccc",
+   "ccccccccccccc.cc........!..N........cccccccccccccccc",
    "ccccccccccccc.c......................ccccccccccccccc",
    "ccccccccccBDB.c......................ccCDCcccccccccc",
    "cccccccc....!.c........cccccc........c......cccccccc",
    "cccccccc...............cccccc............NN.>ccccccc",
-   "cccccccc....N..........cccccc..............Ncccccccc",
-   "cccccccc......c........!EDDE.........c......cccccccc",
+   "cccccccc....N.......N..cccccc..............Ncccccccc",
+   "cccccccc......c........!EDDE..N......c......cccccccc",
    "cccccccc..N...cc....................cc......cccccccc",
    "cccccccc.......cc........N..N......cc.......cccccccc",
    "cccccccc......c.cc........N.......cc.c......cccccccc",
@@ -354038,6 +354306,26 @@
        ]
       }
      }
+    }
+   },
+   {
+    "text": "Seedot",
+    "action": "EVENT",
+    "condition": "xd_le_c5",
+    "event": {
+     "world": "orre_cry",
+     "quiz": 8,
+     "lines": []
+    }
+   },
+   {
+    "text": "Linoone",
+    "action": "EVENT",
+    "condition": "xd_le_c5",
+    "event": {
+     "world": "orre_cry",
+     "quiz": 7,
+     "lines": []
     }
    },
    {
@@ -354171,12 +354459,32 @@
     }
    },
    {
+    "text": "Azumarill",
+    "action": "EVENT",
+    "condition": "xd_le_c5",
+    "event": {
+     "world": "orre_cry",
+     "quiz": 6,
+     "lines": []
+    }
+   },
+   {
     "text": "Old man",
     "action": "EVENT",
     "event": {
      "lines": [
       "The desert out east is no place to wander without strong Pokemon."
      ]
+    }
+   },
+   {
+    "text": "Castform",
+    "action": "EVENT",
+    "condition": "xd_le_c5",
+    "event": {
+     "world": "orre_cry",
+     "quiz": 5,
+     "lines": []
     }
    },
    {
@@ -357088,6 +357396,102 @@
       "lines": [
        "Man: You're back! Something terrible's happening at the Mayor's house!",
        "Man: Men in strange outfits barged in, and they haven't come out!"
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      8,
+      30,
+      13,
+      33
+     ]
+    },
+    "condition": [
+     "not:got_snag_machine",
+     "not:orre_met_mayor",
+     "not:orre_nascour_door"
+    ],
+    "flag": "orre_nascour_door",
+    "cast": [
+     {
+      "sheet": "orre_z_nascour.png",
+      "from": [
+       11,
+       29
+      ],
+      "path": [
+       [
+        11,
+        31
+       ]
+      ],
+      "stay": true,
+      "lines": [
+       "The Mayor's door opens. A tall man with long grey hair steps out.",
+       "???: ...A trainer, here? How quaint. The Mayor is a busy man. Don't keep him long."
+      ]
+     },
+     {
+      "as": 0,
+      "lines": [
+       "He walks past without another look."
+      ],
+      "leave_path": [
+       [
+        11,
+        38
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      42,
+      30,
+      44,
+      32
+     ]
+    },
+    "condition": [
+     "xd_exol_beaten",
+     "not:xd_scooter_sand",
+     "not:xd_deep_sand"
+    ],
+    "flag": "xd_deep_sand",
+    "cast": [
+     {
+      "sheet": "orre_wes_bike.png",
+      "from": [
+       44,
+       31
+      ],
+      "path": [
+       [
+        43,
+        31
+       ]
+      ],
+      "stay": true,
+      "lines": [
+       "You rev the scooter east, toward the wreck of the S.S. Libra...",
+       "...and the tires sink into the deep sand! It won't budge. You push it all the way back to Phenac."
+      ]
+     },
+     {
+      "as": 0,
+      "lines": [
+       "Gate lady: The deep sand? No ordinary scooter can cross that. You'd need something special."
+      ],
+      "leave_path": [
+       [
+        44,
+        31
+       ]
       ]
      }
     ]
@@ -360891,6 +361295,179 @@
       ]
      }
     ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "orre_part2",
+     "not:xd_pyrite_chase"
+    ],
+    "flag": "xd_pyrite_chase",
+    "cast": [
+     {
+      "sheet": "orre_npc_cute_hair_girl.png",
+      "from": [
+       30,
+       78
+      ],
+      "path": [
+       [
+        30,
+        84
+       ]
+      ],
+      "stay": true,
+      "lines": [
+       "Girl: Stop following me! No pictures!"
+      ]
+     },
+     {
+      "sheet": "orre_trainer_engineer.png",
+      "from": [
+       31,
+       76
+      ],
+      "path": [
+       [
+        31,
+        83
+       ]
+      ],
+      "stay": true,
+      "concurrent": true,
+      "lines": [
+       "Man with a camera: Just one shot! Hold still!"
+      ]
+     },
+     {
+      "as": 0,
+      "lines": [],
+      "leave_path": [
+       [
+        30,
+        86
+       ]
+      ]
+     },
+     {
+      "as": 1,
+      "lines": [
+       "The man runs after her, camera clicking. What was that about?"
+      ],
+      "leave_path": [
+       [
+        31,
+        86
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      25,
+      76,
+      36,
+      80
+     ]
+    },
+    "condition": [
+     "orre_part2",
+     "xd_pyrite_chase",
+     "not:xd_pyrite_folly"
+    ],
+    "flag": "xd_pyrite_folly",
+    "cast": [
+     {
+      "sheet": "orre_npc_01.png",
+      "from": [
+       27,
+       77
+      ],
+      "path": [
+       [
+        28,
+        78
+       ]
+      ],
+      "stay": true,
+      "lines": [
+       "Officer: Hold it, you two! I know those faces. Folly and Trudly - Miror B.'s errand boys!"
+      ]
+     },
+     {
+      "sheet": "orre_folly.png",
+      "from": [
+       31,
+       78
+      ],
+      "path": [
+       [
+        30,
+        78
+       ]
+      ],
+      "stay": true,
+      "concurrent": true,
+      "lines": [
+       "Folly: That was five years ago! We're honest now! Mostly!"
+      ]
+     },
+     {
+      "sheet": "orre_trainer_burglar.png",
+      "from": [
+       32,
+       79
+      ],
+      "path": [
+       [
+        31,
+        79
+       ]
+      ],
+      "stay": true,
+      "concurrent": true,
+      "lines": [
+       "Trudly: Run for it!"
+      ]
+     },
+     {
+      "as": 1,
+      "lines": [],
+      "leave_path": [
+       [
+        33,
+        78
+       ],
+       [
+        35,
+        76
+       ]
+      ]
+     },
+     {
+      "as": 2,
+      "lines": [],
+      "leave_path": [
+       [
+        34,
+        79
+       ],
+       [
+        35,
+        76
+       ]
+      ],
+      "concurrent": true
+     },
+     {
+      "as": 0,
+      "lines": [
+       "Officer: Hmph. Those two are up to something. They always are."
+      ]
+     }
+    ]
    }
   ],
   "locked": {
@@ -362538,7 +363115,7 @@
    "ccccccccccccc.cccc.cccccccc....ccccc...cccccccccccccccccccccccccccccccccccc",
    "cccccccccccc..ADAc.cccccccc....cBDBc..ccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccc......cccccccc...........ccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccc...N.cccccccccccc.....ccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc...N.cccccccccccc...N.ccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccc..cccccccccccc..cccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccc..cccccccccccc..cccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccc..cccccccccccc..ccccccccccccccccccccccccccccN.cccccccccccc",
@@ -362660,6 +363237,16 @@
      ]
     },
     "condition": "xd_gateon_bridges"
+   },
+   {
+    "text": "Magnemite",
+    "action": "EVENT",
+    "condition": "xd_le_c5",
+    "event": {
+     "world": "orre_cry",
+     "quiz": 2,
+     "lines": []
+    }
    },
    {
     "text": "Wanderer Miror B.",
@@ -363054,7 +363641,7 @@
      "cccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccc.cccccccccccc",
      "ccccccccccc.cc..........^ccccccccccc",
-     "cccccccccc..cc..........cccccccccccc",
+     "cccccccccc..cc......N.N.cccccccccccc",
      "cccccccccc...............ccccccccccc",
      "ccccccccccccc...cccccccccccccccccccc",
      "ccccccccccc..............ccccccccccc",
@@ -363085,6 +363672,26 @@
     },
     "buildings": {},
     "people": [
+     {
+      "text": "Krabby",
+      "action": "EVENT",
+      "condition": "xd_le_c5",
+      "event": {
+       "world": "orre_cry",
+       "quiz": 3,
+       "lines": []
+      }
+     },
+     {
+      "text": "Krabby",
+      "action": "EVENT",
+      "condition": "xd_le_c5",
+      "event": {
+       "world": "orre_cry",
+       "quiz": 4,
+       "lines": []
+      }
+     },
      {
       "text": "Battle CD 06",
       "action": "EVENT",
@@ -363260,7 +363867,7 @@
      "c.c..............cc",
      "c.cc.............cc",
      "c.......N........cc",
-     "c................vc",
+     "c...N............vc",
      "c................cc",
      "c................cc",
      "c................cc",
@@ -363311,6 +363918,16 @@
         "That's today's stone! Come back tomorrow and I'll have another for you."
        ],
        "daily": true
+      }
+     },
+     {
+      "text": "Oddish",
+      "action": "EVENT",
+      "condition": "xd_le_c5",
+      "event": {
+       "world": "orre_cry",
+       "quiz": 1,
+       "lines": []
       }
      }
     ],
@@ -376512,7 +377129,7 @@
      ".ccccccc.c.Nc...ccccc.",
      "....N.................",
      "...........N..........",
-     "c.........N..........c",
+     "c.........N.N........c",
      "......................",
      ".....cc........cc.....",
      "c....cc........ccN...c",
@@ -376551,6 +377168,14 @@
         "Vander: There were thugs going in and out, and lights on inside. Abandoned, my foot.",
         "Vander: If you go, be careful. That place was never any good."
        ]
+      }
+     },
+     {
+      "text": "Prize corner",
+      "action": "EVENT",
+      "event": {
+       "world": "orre_coupons",
+       "lines": []
       }
      },
      "START OVER FROM AREA 1"
@@ -379066,7 +379691,7 @@
      "ccccccccccc...cc",
      "cccccccccc..X..c",
      "cccccccccc.....c",
-     "cccccccccc.....c",
+     "cccccccccc.N...c",
      "ccccccccccc...cc",
      "cccccccccccc.ccc",
      "cccccccccccc.ccc",
@@ -379145,7 +379770,25 @@
     },
     "parts": true,
     "people": [
-     "MT. BATTLE MASTER"
+     "MT. BATTLE MASTER",
+     {
+      "text": "Mt. Battle staff",
+      "action": "EVENT",
+      "condition": [
+       "mt_battle_battlus"
+      ],
+      "event": {
+       "world": "orre_coupons",
+       "area": 10,
+       "also_flags": [
+        "mt_battle_rest_10"
+       ],
+       "lines": [
+        "Mt. Battle staff: All ten areas! Rest here a while.",
+        "Your Pokemon are fully healed!"
+       ]
+      }
+     }
     ],
     "trainer_spots": [
      "Area 10 Trainer 10",
