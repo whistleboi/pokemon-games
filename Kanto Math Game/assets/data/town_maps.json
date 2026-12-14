@@ -2803517,41 +2803517,20 @@
      ]
     }
    ],
-   [
-    {
-     "text": "Penny",
-     "action": "EVENT",
-     "_look": "sheet:pd_penny.png",
-     "event": {
-      "flag": "starfall_street_complete",
-      "lines": [
-       "Penny: Hey. I... wanted to say thanks properly. Here. It's a strong one.",
-       "Penny: If you ever need a hand - with anything - just ask. I owe you."
-      ],
-      "gift_item": {
-       "TM169": 1
-      }
-     },
-     "_from_event": "paldea_penny_tm",
-     "condition": [
-      "pd_star_office",
-      "not:starfall_street_complete"
+   {
+    "text": "Penny",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Penny: ...Over here. Come down a bit?"
      ]
     },
-    {
-     "text": "Penny",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "Penny: See you around, okay?"
-      ]
-     },
-     "_look": "sheet:pd_penny.png",
-     "condition": [
-      "starfall_street_complete"
-     ]
-    }
-   ],
+    "_look": "sheet:pd_penny.png",
+    "condition": [
+     "pd_penny_call",
+     "not:starfall_street_complete"
+    ]
+   },
    [
     {
      "text": "Penny",
@@ -2806731,6 +2806710,165 @@
       ]
      }
     ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      44,
+      61,
+      50,
+      66
+     ]
+    },
+    "condition": [
+     "pd_giacomo",
+     "pd_mela",
+     "pd_atticus",
+     "pd_ortega",
+     "pd_eri",
+     "not:pd_clive",
+     "world:paldea_story:scarlet"
+    ],
+    "flag": "pd_clive_met",
+    "cast": [
+     {
+      "you": [
+       [
+        47,
+        62
+       ]
+      ],
+      "face": "u"
+     },
+     {
+      "person": "Clive",
+      "path": [
+       [
+        47,
+        60
+       ]
+      ],
+      "face": "d"
+     }
+    ],
+    "then": "event:paldea_clavell"
+   },
+   {
+    "trigger": {
+     "zone": [
+      44,
+      61,
+      50,
+      66
+     ]
+    },
+    "condition": [
+     "pd_giacomo",
+     "pd_mela",
+     "pd_atticus",
+     "pd_ortega",
+     "pd_eri",
+     "not:pd_clive",
+     "world:paldea_story:violet"
+    ],
+    "flag": "pd_clive_met",
+    "cast": [
+     {
+      "you": [
+       [
+        47,
+        62
+       ]
+      ],
+      "face": "u"
+     },
+     {
+      "person": "Clive",
+      "path": [
+       [
+        47,
+        60
+       ]
+      ],
+      "face": "d"
+     }
+    ],
+    "then": "event:paldea_clavell"
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "pd_star_office",
+     "not:pd_penny_call"
+    ],
+    "flag": "pd_penny_call",
+    "cast": [],
+    "call": [
+     "(Your phone rings. It's Penny.)",
+     "Penny: Um... hi. It's me. Got a minute? Meet me at the bottom of the school stairs - where we first met.",
+     "(The call ends.)"
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      45,
+      102,
+      49,
+      110
+     ]
+    },
+    "condition": [
+     "pd_penny_call",
+     "not:starfall_street_complete"
+    ],
+    "flag": "pd_penny_stairs",
+    "cast": [
+     {
+      "you": [
+       [
+        45,
+        102
+       ]
+      ],
+      "face": "u"
+     },
+     {
+      "person": "Penny",
+      "path": [
+       [
+        45,
+        100
+       ]
+      ],
+      "face": "d",
+      "lines": [
+       "Penny: You came. ...Hey, want to know where 'Hasta la vistar' came from?",
+       "Penny: The night we started Team Star, we wanted a goodbye nobody else had.",
+       "Penny: Someone stuck 'star' on the end of 'hasta la vista', and we laughed so hard we kept it.",
+       "Penny: Thanks - for all of it. I mean it. ...Hasta la vistar!"
+      ]
+     },
+     {
+      "as": 1,
+      "path": [
+       [
+        45,
+        93
+       ],
+       [
+        47,
+        93
+       ],
+       [
+        47,
+        86
+       ]
+      ],
+      "gone": true
+     }
+    ],
+    "then": "event:paldea_penny_tm"
    }
   ],
   "hidden": {}
