@@ -76,6 +76,53 @@
     ]
   },
   "figures": {
+    "VALENCIA_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "TANGELO_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "MIKAN_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "MANDARIN_NORTH:Trade attendant ": {"sheet": "oi_65.png"},
+    "SUNBURST_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "KINNOW_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "NAVEL_ISLAND:Trader ": {"sheet": "oi_27.png"},
+    "NAVEL_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "MORO_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "ORANGE_ROUTE_60:DIVE BALL": {"item": "POKE_BALL"},
+    "ORANGE_ROUTE_60:TM114": {"item": "POKE_BALL"},
+    "ORANGE_ROUTE_60:LINKING CORD": {"item": "POKE_BALL"},
+    "MURCOTT_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "MANDARIN_SOUTH:Trade attendant ": {"sheet": "oi_65.png"},
+    "YAMBERA:Trader ": {"sheet": "oi_51.png"},
+    "YAMBERA:Trade attendant ": {"sheet": "oi_65.png"},
+    "TROVITOPOLIS:Trade attendant ": {"sheet": "oi_65.png"},
+    "TROVITA_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "SHAMOUTI_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "ASCORBIA_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "BUTWAL_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "KUMQUAT_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "PUMMELO_ISLAND:Stadium guard  ": {"sheet": "oi_69.png"},
+    "PUMMELO_ISLAND:Stadium guard   ": {"sheet": "oi_69.png"},
+    "PUMMELO_ISLAND:Receptionist": {"sheet": "oi_65.png"},
+    "PUMMELO_ISLAND:Pummelo Pete": {"sheet": "oi_pete.png"},
+    "PUMMELO_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "TARROCO_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "HAMLIN_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "ORANGE_PALLET:CHARIZARD": {"sheet": "oi_116.png"},
+    "ORANGE_PALLET:SQUIRTLE": {"sheet": "oi_172.png"},
+    "ORANGE_PALLET:Man": {"sheet": "oi_23.png"},
+    "ORANGE_PALLET:Doduo": {"sheet": "oi_120.png"},
+    "ORANGE_PALLET:KINGLER": {"sheet": "oi_132.png"},
+    "ORANGE_PALLET:BULBASAUR": {"sheet": "oi_114.png"},
+    "ORANGE_PALLET:Krabby": {"sheet": "oi_133.png"},
+    "ORANGE_PALLET:TAUROS": {"sheet": "oi_174.png"},
+    "ORANGE_PALLET:Oddish": {"sheet": "oi_153.png"},
+    "ORANGE_PALLET:Woman": {"sheet": "oi_27.png"},
+    "ORANGE_PALLET:Fisherman": {"sheet": "oi_18.png"},
+    "ORANGE_PALLET:Mr. Mime": {"sheet": "oi_145.png"},
+    "ORANGE_PALLET:Mom": {"sheet": "oi_88.png"},
+    "ORANGE_PALLET:Daisy": {"sheet": "oi_76.png"},
+    "ORANGE_PALLET:Neighbour": {"sheet": "oi_19.png"},
+    "ORANGE_PALLET:MUK": {"sheet": "oi_147.png"},
+    "ORANGE_PALLET:PIKACHU": {"sheet": "oi_156.png"},
+    "ORANGE_PALLET:Professor Oak": {"sheet": "oi_71.png"},
     "APPLE_HILLS:Billy": {"sheet": "g5_billy.png"},
     "APPLE_HILLS:Carmine": {"sheet": "g5_carmine.png"},
     "APPLE_HILLS:Item ball": {"sheet": "b2_item_ball.png"},
@@ -7371,6 +7418,12 @@
     "ORRE_NEW_ISLAND:BLASTOISE CLONE": {"pokemon": 9},
     "ORRE_NEW_ISLAND:CHARIZARD CLONE": {"pokemon": 6},
     "ORRE_NEW_ISLAND:VENUSAUR CLONE": {"pokemon": 3},
+    "REALGAM_TOWER:Battle Bingo": {
+      "sheet": "orre_npc_15.png"
+    },
+    "REALGAM_TOWER:WANDERER MIROR B.": {
+      "sheet": "orre_trainer_miror_b.png"
+    },
     "REALGAM_TOWER:CARBOS": {
       "item": "CARBOS"
     },
@@ -7415,6 +7468,12 @@
     },
     "ORRE_LAKE_OF_RAGE:RED GYARADOS": {"pokemon": 130},
     "AGATE_VILLAGE:GYM LEADERS BLAINE & ERIKA": {"sheet": "orre_trainer_leader_erika.png"},
+    "PYRITE_TOWN:WANDERER MIROR B.": {
+      "sheet": "orre_trainer_miror_b.png"
+    },
+    "PYRITE_TOWN:Pyrite Colosseum desk": {
+      "sheet": "orre_npc_15.png"
+    },
     "PYRITE_TOWN:HYPER POTION": {
       "item": "HYPER_POTION"
     },
@@ -9540,6 +9599,9 @@
     "PYRITE_TOWN:Battle CD 40": {
       "item": "BATTLE_CD_40"
     },
+    "XD_CIPHER_LAB:Hexagon Brothers": {
+      "sheet": "orre_trainer_cipher_redsix.png"
+    },
     "XD_CIPHER_LAB:FULL HEAL": {
       "item": "FULL_HEAL"
     },
@@ -9617,6 +9679,9 @@
     },
     "THE_UNDER:EIN FILE F": {
       "item": "EIN_FILE_F"
+    },
+    "PYRITE_BUILDING:Hunter Doken (again)": {
+      "sheet": "orre_trainer_hunter_m.png"
     },
     "PYRITE_BUILDING:REVIVE": {
       "item": "REVIVE"

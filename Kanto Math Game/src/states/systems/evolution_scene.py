@@ -143,12 +143,12 @@ class EvolutionState(GameState):
                 for attr in ("level", "xp", "friendship", "affection", "everstone", "counters", "condition", "sheen", "ribbons",
                              "gmax_factor", "caught_region", "ivs", "moves", "move_pool", "status", "ability_slot",
                              "gender", "tera_type", "held_item", "pp", "pp_ups", "nickname", "traded",
-                             "shadow", "met_level", "caught_level", "caught_date", "caught_area", "size", "alpha", "mint", "evs"):   # (Orre: a Shadow Pokemon evolves still Shadow, its Heart Gauge kept - Jordan's rule, 11-20)
+                             "shadow", "met_level", "caught_level", "caught_date", "caught_area", "size", "alpha", "mint", "nature", "evs"):   # (Orre: a Shadow Pokemon evolves still Shadow, its Heart Gauge kept - Jordan's rule, 11-20)
                     if hasattr(self.pokemon, attr):
                         setattr(self.evolved_pokemon_obj, attr, getattr(self.pokemon, attr))
                 if evo_form == "normal":   # (its born form: a female Lechonk's Oinkologne, a 1-in-100 Dudunsparce, a hatched Tatsugiri - F6)
                     self.evolved_pokemon_obj = variants.for_new(self.game, self.evolved_pokemon_obj,
-                                                                self.game.story_manager.current_area_key)
+                                                                self.game.story_manager.current_area_key, wild=False)
 
         elif self.phase == "FLASH":
             if self.timer <= 0:
@@ -226,7 +226,7 @@ class EvolutionState(GameState):
         shed = Pokemon(self.game.loader.fetch_specific(292, is_shiny=shiny), self.game.assets, size_mult=2.5)
         shed.is_shiny = shiny
         shed.level = nincada.level
-        for attr in ("ivs", "caught_region"):
+        for attr in ("ivs", "caught_region", "nature"):   # (Shedinja keeps Nincada's nature, as in the games)
             if hasattr(nincada, attr):
                 setattr(shed, attr, getattr(nincada, attr))
         shed.current_hp = shed.get_max_hp()

@@ -370,6 +370,9 @@ class StoryManager:
         """Conditions shared by town and route menus. None when the condition isn't one of these."""
         if not isinstance(condition, str):
             return None
+        if condition == "miror_b_here":   # (Orre: Miror B. is here today with Shadow Pokemon you missed - Poke Spots, and the
+            from src.world import miror_radar   #  Pyrite / Realgam Colosseums since G4 12-13; src/world/miror_radar.py)
+            return miror_radar.where(self.game) == self.current_area_key
         if condition == "radio_takeover":  # (Johto: Team Rocket holds Goldenrod's Radio Tower - after their Mahogany hideout, till you clear the Tower)
             return (bool(self.story_flags.get("rocket_hq_cleared")) or len(self.badges.get("JOHTO", [])) >= 7) and not self.story_flags.get("radio_tower_cleared")
         if condition.startswith("start_region:"):  # (a game that began in this region, or moved there as home: Johto's HGSS opening plays only then)
@@ -1770,7 +1773,8 @@ class StoryManager:
             "caught_area": getattr(p, "caught_area", None), "size": _kept_size(p),   # (Hisui, 12-02: where caught;
             "alpha": bool(getattr(p, "alpha", False)),                                          #  0-255 size; an alpha)
             "condition": p.condition, "sheen": p.sheen, "ribbons": p.ribbons, "evs": dict(getattr(p, "evs", None) or {}),
-            "ability_slot": getattr(p, "ability_slot", 0), "mint": getattr(p, "mint", None), "gender": getattr(p, "gender", "?"),
+            "ability_slot": getattr(p, "ability_slot", 0), "mint": getattr(p, "mint", None),
+            "nature": __import__("src.pokemon.natures", fromlist=["of"]).of(p), "gender": getattr(p, "gender", "?"),
             "is_egg": bool(getattr(p, "is_egg", False)), "egg_steps": getattr(p, "egg_steps", 0),
             "tera_type": getattr(p, "tera_type", None), "held_item": getattr(p, "held_item", None),
             "pp": dict(getattr(p, "pp", None) or {}), "pp_ups": dict(getattr(p, "pp_ups", None) or {}),
@@ -1841,6 +1845,9 @@ class StoryManager:
         if p_data.get("ivs"):
             pokemon.ivs = dict(p_data["ivs"])
             pokemon.floor_ivs()  # older saves: at least 2 perfect IVs (4 for a legendary)
+        from src.pokemon import natures as _natures   # (12-13: a save from before natures - one from its saved genes,
+        pokemon.nature = (_natures.norm(p_data.get("nature"))   #  the same every load, kept from the next save on)
+                          or _natures.roll(pokemon.id, getattr(pokemon, "ivs", None)))
         pokemon.moves = list(p_data.get("moves", []))
         pokemon.move_pool = list(p_data.get("move_pool", []))  # old saves: rebuilt from the learnset
         pokemon.status = p_data.get("status")

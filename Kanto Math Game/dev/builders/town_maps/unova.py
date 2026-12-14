@@ -5087,7 +5087,7 @@ def _bell_roof(m):
 _bell_roof(CT_ROOF)
 CT_ROOF["sign_events"] = {"16,10": {"text": "The bell", "action": "EVENT", "event": {
     "lines": ["It's Celestial Tower's bell.", "{player_name} rang the bell...", "The sound of the bell reverberates through the area..."],
-    "flag": "b2_celestial_bell"}}}
+    "flag": "b2_celestial_bell", "ff_note": "bell"}}}   # (Ring the Bell..., a Funfest Mission: src/world/funfest.py)
 
 
 # ======================================================================================================== batch 7a (11-24)
@@ -8677,10 +8677,17 @@ THUNDURUS_ROUTES = [("PAST_UNOVA_ROUTE_6", 32, 23), ("PAST_UNOVA_ROUTE_7", 23, 3
 
 
 def _thundurus(i):
-    return {"text": "Thundurus", "action": "BOSS", "color": "RED", "_look": "mon:642",
-            "condition": ["w1_thundurus_free", "not:w1_thundurus", "daily_pick:thundurus:%d:1:%d" % (len(THUNDURUS_ROUTES), i)],
-            "boss": {"id": 642, "name": "Thundurus", "level": 40, "victory_flag": "w1_thundurus", "is_shiny": True,
-                     "lines": ["Thunder cracks overhead - Thundurus swoops down!"]}}
+    """White's roamer; a White 2 player's past is Pokemon Black's, where Tornadus roams the same way (12-13) - one or the
+    other by version, the same flags (w1_thundurus_free / w1_thundurus) so the storm and Landorus need no twins."""
+    pick = "daily_pick:thundurus:%d:1:%d" % (len(THUNDURUS_ROUTES), i)
+    return [{"text": "Thundurus", "action": "BOSS", "color": "RED", "_look": "mon:642",
+             "condition": ["w1_thundurus_free", "not:w1_thundurus", pick, "not:" + _W2[0]],
+             "boss": {"id": 642, "name": "Thundurus", "level": 40, "victory_flag": "w1_thundurus", "is_shiny": True,
+                      "lines": ["Thunder cracks overhead - Thundurus swoops down!"]}},
+            {"text": "Tornadus", "action": "BOSS", "color": "RED", "_look": "mon:641",
+             "condition": ["w1_thundurus_free", "not:w1_thundurus", pick] + _W2,
+             "boss": {"id": 641, "name": "Tornadus", "level": 40, "victory_flag": "w1_thundurus", "is_shiny": True,
+                      "lines": ["A howling gale tears across the route - Tornadus swoops down!"]}}]
 
 
 def _past(build):
@@ -10828,7 +10835,7 @@ def _past_dragon():
                                             (6, 275, "Veteran Kim", "kim", "Show me your strength, young one!"),
                                             (7, 267, "Ace Trainer Dara", "dara", "Let's see if you can tame a dragon!"))}},
         {}, (21, 16),
-        extra_people=[(27, 3, [{"text": "Iris", "action": "EVENT", "_look": "sheet:w1_c92.png", "condition": ["not:past_badge_legend"], "event": {
+        extra_people=[(27, 3, [{"text": "Iris", "action": "EVENT", "_look": "sheet:w1_c92.png", "condition": ["not:past_badge_legend", "not:unova_version:WHITE_2"], "event": {
                           "lines": ["Iris: Hiya! I'm Iris, the Gym Leader here! Me and my dragons are super strong - let's battle "
                                     "with everything we've got!"],
                           "battle": _w1(132, name="Iris", sprite="iris.png", rewards={"balls": 4, "TM044": 1}, **{"class": "GYM_LEADER"},   # (White's Leader, Jordan 11-29; BW: TM82 Dragon Tail)
@@ -10836,19 +10843,38 @@ def _past_dragon():
                                                                  "Badge, and this TM: TM044 Dragon Tail!"]}),
                           "flag": "past_badge_legend"}},
                        _say("Iris ", "Iris: That Legend Badge is a keepsake of our battle. Go on to the Pokemon League!",
-                            condition=["past_badge_legend"], _look="sheet:w1_c92.png")])])
+                            condition=["past_badge_legend", "not:unova_version:WHITE_2"], _look="sheet:w1_c92.png"),
+                       # (12-13, Pokemon Black's past for a White 2 player: Drayden leads the Gym, as Black has it - his own team
+                       #  from the file, trainer 133: Fraxure, Druddigon, Haxorus, the same as White's Iris)
+                       {"text": "Drayden", "action": "EVENT", "_look": "sheet:w1_c180.png",
+                        "condition": ["not:past_badge_legend", "unova_version:WHITE_2"], "event": {
+                          "lines": ["Drayden: I am Drayden, the Gym Leader. Show me the bond you share with your Pokemon - "
+                                    "with all the strength you have!"],
+                          "battle": _w1(133, name="Drayden", sprite="drayden.png", rewards={"balls": 4, "TM044": 1}, **{"class": "GYM_LEADER"},
+                                        dialogue={"player_won": ["Drayden: Wonderful. You've earned the Legend Badge, and this TM: "
+                                                                 "TM044 Dragon Tail!"]}),
+                          "flag": "past_badge_legend"}},
+                       _say("Drayden ", "Drayden: That Legend Badge is proof of our battle. The Pokemon League awaits you.",
+                            condition=["past_badge_legend", "unova_version:WHITE_2"], _look="sheet:w1_c180.png")])])
     gym["title"] = "Opelucid Gym"
     rooms = {
         "gym": gym,
         "center": _past_center(122, (41, 44), 3, {0: {"text": "Shop", "action": "SHOP"}}),
         "drayden": room(123, {
-            0: {"text": "Drayden", "action": "EVENT", "condition": ["w1_dark_stone"], "event": {
+            0: [{"text": "Drayden", "action": "EVENT", "condition": ["w1_dark_stone", "not:unova_version:WHITE_2"], "event": {
                 "lines": ["Drayden: What will it accomplish to separate the worlds of people and Pokemon? The way we live now, "
                           "with different beings understanding and forgiving each other, is surely right.",
                           "Drayden: You've come to challenge the Gym? Iris, the Gym Leader, will be waiting for you there."],
                 "flag": "w1_ope_drayden_met",
                 "done": ["Drayden: Iris will be waiting for you at the Gym."]}},
-            1: _say("Iris  ", "Iris: Everyone, people and Pokemon, can get along and be happy. That's awesome!", "Iris: You're here to battle me? Okay! I'll head back to the Gym - come find me!", _look="sheet:w1_c92.png")},
+                {"text": "Drayden", "action": "EVENT", "condition": ["w1_dark_stone", "unova_version:WHITE_2"], "event": {
+                    "lines": ["Drayden: What will it accomplish to separate the worlds of people and Pokemon? The way we live "
+                              "now, with different beings understanding and forgiving each other, is surely right.",
+                              "Drayden: You've come to challenge the Gym? Then I'll return to the Gym. I'll be waiting for you."],
+                    "flag": "w1_ope_drayden_met",
+                    "done": ["Drayden: I'll be waiting for you at the Gym."]}}],
+            1: [_say("Iris  ", "Iris: Everyone, people and Pokemon, can get along and be happy. That's awesome!", "Iris: You're here to battle me? Okay! I'll head back to the Gym - come find me!", _look="sheet:w1_c92.png", condition=["not:unova_version:WHITE_2"]),
+                _say("Iris  ", "Iris: Everyone, people and Pokemon, can get along and be happy. That's awesome!", "Iris: Drayden's the Gym Leader here. He's super strong - but me and my dragons are getting there!", _look="sheet:w1_c92.png", condition=["unova_version:WHITE_2"])]},
             {}, (34, 31), stairs={124: ("^", "ROOM:drayden_2f")}),
         "drayden_2f": room(124, {
             0: _say("Iris's coach", "I am coaching Iris. But, honestly, she's been stronger than me ever since she came here!"),
@@ -10884,7 +10910,8 @@ def _past_dragon():
         "gate_e": room(133, {0: _say("Guard", "Trainers heading to Route 11, safe travels!")}, {}, (63, 46),
                        exits_extra={365: (">", "PAST_UNOVA_ROUTE_11")}),   # (part 15a: Route 11 two years ago)
     }
-    ope = town(120, {
+    def _ope_town(z):   # (12-13: 120 is Pokemon Black's futuristic look, a White 2 player's past; 615 White's old one, a/0/1/0's
+        return town(z, {   #  version swap 74-77 -> 200-203 - a Black 2 player's past; the same people, doors and rooms)
         0: _say("Gym guard", "A challenger? I'm sorry, but currently, our Gym Leader is at home.",
                 condition=["not:w1_ope_drayden_met"]),
         1: _say("Old man in town", "If all Pokemon are released, Trainers and Gym Leaders will no longer exist. For better or "
@@ -10900,6 +10927,8 @@ def _past_dragon():
              127: ("house", "house_w"), 129: ("house", "house_n"), 131: ("gate", "gate_w", "PAST_UNOVA_ROUTE_9"),
              132: ("house", "gate_n"), 133: ("gate", "gate_e", "PAST_UNOVA_ROUTE_11")},
         rooms, hidden={"44,51": "MAX_REPEL", "35,20": "ULTRA_BALL"}, title="Opelucid City (two years ago)")
+    ope = _ope_town(120)
+    ope["story_maps"] = [{"when": ["not:unova_version:WHITE_2"], "map": _ope_town(615)}]
     for r, t in (("center", "Pokémon Center"), ("drayden", "Drayden's House"), ("drayden_2f", "Drayden's House 2F"),
                  ("house_ne", "House"), ("house_ne_2f", "House 2F"), ("house_w", "House"), ("house_w_2f", "House 2F"),
                  ("house_n", "House"), ("house_n_2f", "House 2F"), ("gate_w", "Opelucid Gate"), ("gate_n", "Opelucid Gate"),
@@ -12299,7 +12328,12 @@ _PAST_BY_KEY = {"PAST_UNOVA_ROUTE_6": PAST_S["r6"], "PAST_UNOVA_ROUTE_7": PAST_P
 for _i, (_k, _x, _y) in enumerate(THUNDURUS_ROUTES):
     _add_person(_PAST_BY_KEY[_k], _x, _y, _thundurus(_i))
 PAST_P["r7"].setdefault("scenes", []).append(
-    {"trigger": "enter", "condition": ["past_badge_legend", "not:w1_thundurus_free"], "flag": "w1_thundurus_free", "cast": [],
+    {"trigger": "enter", "condition": ["past_badge_legend", "not:w1_thundurus_free", "unova_version:WHITE_2"], "flag": "w1_thundurus_free",
+     "cast": [], "call": ["A fierce wind howls over Route 7... The trees bend flat!", "An old lady calls from her doorway:",
+                          "\"A wind like this... It's Tornadus, the one who whips up storms! It wanders all over Unova.\"",
+                          "Tornadus streaks past overhead - and is gone!", "(Tornadus roams Unova: a different route each day.)"]})
+PAST_P["r7"].setdefault("scenes", []).append(
+    {"trigger": "enter", "condition": ["past_badge_legend", "not:w1_thundurus_free", "not:unova_version:WHITE_2"], "flag": "w1_thundurus_free", "cast": [],
      "call": ["Dark clouds boil over Route 7... Lightning splits the sky!", "An old lady calls from her doorway:",
               "\"A storm like this... It's Thundurus, the one who pelts the land with lightning! It wanders all over Unova.\"",
               "Thundurus flashes past overhead - and is gone!", "(Thundurus roams Unova: a different route each day.)"]})
@@ -13295,8 +13329,10 @@ MAPS["CHALLENGERS_CAVE"], MAPS["CHALLENGERS_CAVE_B1F"], MAPS["CHALLENGERS_CAVE_B
 N_CAVE["edge_to"]["2,2"] = [12, 17]   # (into Challenger's Cave, by its way out)
 
 # The Entralink (Black 2's zone 279): the island round the Entree, reached by the C-Gear. Here a lab aide in Nuvema links it
-# (as Juniper links the Memory Link); its own guide sends you back. Its people say Black 2's own lines (the zone's text);
-# Funfest Missions, Pass Powers and the Entree Forest's Game Sync dreams are online features, left out (ROADMAP_UNOVA).
+# (as Juniper links the Memory Link); its own guide sends you back. Its people say Black 2's own lines (the zone's text).
+# 12-13 (Jordan's gap card 5): Funfest Missions and Pass Powers, solo - the Entree (talk to the guide by it) and a visiting
+# adventurer from the other version (src/world/funfest.py); the C-Gear (the lab aide's gift) brings you here from the maps.
+# The Entree Forest's Game Sync dreams stay left out (online).
 _ENTRALINK_HOME = {"text": "Guide by the way home", "action": "EVENT", "event": {
     "lines": ["You can go back to your own world from here. Do you want to go back?", "Your C-Gear hums... You're back in Nuvema."],
     "travel": "NUVEMA_TOWN", "land": ["lab", 4, 9]}}
@@ -13312,17 +13348,24 @@ ENTRALINK = route(279, {
             "Missions test adventurers. Complete these missions and you'll receive helpful things like Pass Orbs and Pass Powers."),
     2: _say("Guide in the east", "Pass Powers are mysterious powers. You can register up to three of them in your C-Gear.",
             "The Entree grows little by little, as if it responds to people's wishes."),
-    5: _say("Guide by the Entree", "The Entree gathers wishes from people. These wishes resonate with each other and turn into Pass "
-            "Powers, which help adventurers.", "It seems that the more adventurers you gather, the more power you bring to the "
-            "Entralink."),
+    5: {"text": "Guide by the Entree", "action": "EVENT", "event": {"world": "funfest", "funfest": "entree", "lines": [
+        "The Entree gathers wishes from people. These wishes resonate with each other and turn into Pass Powers, which help "
+        "adventurers.", "It seems that the more adventurers you gather, the more power you bring to the Entralink."]}},
     4: _ENTRALINK_HOME},
     {0: ["The Entree. It gathers wishes from people, and grows little by little."]}, exits={}, title="Entralink")
 ENTRALINK["landings"] = [[32, 42]]   # (an island reached only by the C-Gear: you arrive by the guide home)
+_add_person(ENTRALINK, 36, 37, {"text": "Visiting adventurer", "action": "EVENT", "_look": "sheet:b2_c49.png", "event": {
+    "world": "funfest", "funfest": "visitor", "lines": ["Hi! I'm visiting from another Unova. Want to join one of my missions?"]}})
 MAPS["ENTRALINK"] = ENTRALINK
-_add_person(NUVEMA["rooms"]["lab"], 2, 8, {"text": "Lab aide at the C-Gear terminal", "action": "EVENT", "event": {
-    "lines": ["Your C-Gear can link you to the Entralink, a mysterious island where adventurers are linked. Want to go?",
-              "Your C-Gear hums... The Entralink unfolds around you!"],
-    "travel": "ENTRALINK", "land_floor": [0, 32, 42]}})
+_add_person(NUVEMA["rooms"]["lab"], 2, 8, [
+    _gift("Lab aide at the C-Gear terminal", ["You came from Aspertia? Then take this C-Gear! It links you to the Entralink, a "
+          "mysterious island where adventurers are linked."], "C_GEAR", "b2_cgear_given",
+          ["Use the C-Gear in your Bag on a route or in a town of Unova, and you'll be on the Entralink in no time!"],
+          condition=["not:b2_cgear_given"]),
+    {"text": "Lab aide at the C-Gear terminal", "action": "EVENT", "condition": ["b2_cgear_given"], "event": {
+        "lines": ["Your C-Gear can link you to the Entralink, a mysterious island where adventurers are linked. Want to go?",
+                  "Your C-Gear hums... The Entralink unfolds around you!"],
+        "travel": "ENTRALINK", "land_floor": [0, 32, 42]}}])
 
 
 # ======================================================================================================== unova-14 (12-01)

@@ -1406,7 +1406,7 @@
         "explore_options": [
             {"text": "Pokémon Day Care", "action": "DAYCARE", "door": "daycare"},
             {"text": "Heal", "action": "HEAL"},
-            {"text": "Day Care Center", "action": "NPC", "target": "day_care", "door": "daycare"},
+            {"text": "Day Care Center", "action": "EVENT", "door": "daycare", "event": {"lines": ["Leave two Pokemon with the lady at the counter, and they'll grow while you travel.", "If they get along, sometimes an Egg turns up. Nobody knows where it comes from!"]}},
             {"text": "Solaceon Ruins", "action": "TRAVEL", "target_area": "SOLACEON_RUINS"},
             {"text": "PP UP", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_pp_up_solaceon_town_t04_40_22", "event": {"lines": ["A Pp Up, lying by the path."], "gift_item": {"PP_UP": 1}, "flag": "got_pp_up_solaceon_town_t04_40_22"}},
             {"text": "RARE CANDY", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_rare_candy_solaceon_town_t04_50_13", "event": {"lines": ["A Rare Candy, left on the ground."], "gift_item": {"RARE_CANDY": 1}, "flag": "got_rare_candy_solaceon_town_t04_50_13"}}
@@ -1494,7 +1494,7 @@
         "region": "SINNOH",
         "backgrounds": {"pokecenter": "canalave_center.png", "pokemart": "canalave_mart.png", "gym": "battle_gym_canalave.png"},
         "has_gym": true,
-        "gym": {"requirements": {"badges": 5, "fail_text": "Byron only accepts challengers with 5 Sinnoh Badges."}, "trainers": [{"name": "Black Belt David", "class": "BLACK_BELT", "sprite": "pt_black_belt.png", "team": [208, 208], "levels": [35, 37], "rewards": {"balls": 2}, "dialogue": {"intro": ["My Steelix will crush you!"], "player_won": ["Steel is strong, but you're stronger."]}}, {"name": "Worker Jackson", "class": "WORKER", "sprite": "pt_worker.png", "team": [81, 81, 81], "levels": [34, 34, 34], "rewards": {"balls": 2}, "dialogue": {"intro": ["Byron's Gym runs on hard work!"], "player_won": ["Back to work for me..."]}}, {"name": "Worker Gary", "class": "WORKER", "sprite": "pt_worker.png", "team": [81], "levels": [37], "rewards": {"balls": 2}, "dialogue": {"intro": ["Watch out for the lifts. And for my Magnemite!"], "player_won": ["You've got a spark, kid."]}}, {"name": "Black Belt Ricky", "class": "BLACK_BELT", "sprite": "pt_black_belt.png", "team": [208], "levels": [38], "rewards": {"balls": 2}, "dialogue": {"intro": ["My Steelix and I train on Iron Island!"], "player_won": ["More training on the island, I think."]}}, {"name": "Ace Trainer Cesar", "class": "ACE_TRAINER", "sprite": "pt_ace_trainer_m.png", "team": [212], "levels": [40], "rewards": {"balls": 2}, "dialogue": {"intro": ["Byron's the strongest. I'm close behind!"], "player_won": ["Not close enough, it seems."]}}, {"name": "Worker Gerardo", "class": "WORKER", "sprite": "pt_worker.png", "team": [81, 81], "levels": [35, 35], "rewards": {"balls": 2}, "dialogue": {"intro": ["Two Magnemite, double the trouble!"], "player_won": ["Double the trouble for me, then."]}}, {"name": "Ace Trainer Breanna", "class": "ACE_TRAINER", "sprite": "pt_ace_trainer_f.png", "team": [436, 436, 436], "levels": [35, 36, 38], "rewards": {"balls": 2}, "dialogue": {"intro": ["Bronzor can take any hit. Try us!"], "player_won": ["They took every hit... except yours."]}}], "leader": {"name": "Byron", "class": "GYM_LEADER", "is_boss_battle": true, "sprite": "byron.png", "team": [436, 208, 411], "levels": [36, 36, 39], "badge_reward": "MINE", "dialogue": {"intro": ["I'm Byron! The Man with the Steel Body!", "My Steel-types are impervious to attack!"], "player_won": ["Hmm! You broke through my steel! The Mine Badge is yours!", "Roark! Your kid is amazing!", "Take this Armor Fossil too. The fossil lab in Oreburgh City can revive it!"], "player_lost": ["Solid as steel! You can't crack my defense!"]}, "rewards": {"balls": 10, "RARE_CANDY": 2, "ARMOR_FOSSIL": 1, "TM093": 1}, "movesets": {"436": ["FLASH-CANNON", "EXTRASENSORY", "CONFUSE-RAY", "HYPNOSIS"], "208": ["GYRO-BALL", "DRAGONBREATH", "ICE-FANG", "SANDSTORM"], "411": ["FLASH-CANNON", "ANCIENT-POWER", "IRON-DEFENSE", "REST"]}}},
+        "gym": {"requirements": {"badges": 5, "fail_text": "Byron only accepts challengers with 5 Sinnoh Badges."}, "trainers": [{"name": "Black Belt David", "class": "BLACK_BELT", "sprite": "pt_black_belt.png", "team": [208, 208], "levels": [35, 37], "rewards": {"balls": 2}, "dialogue": {"intro": ["My Steelix will crush you!"], "player_won": ["Steel is strong, but you're stronger."]}}, {"name": "Worker Jackson", "class": "WORKER", "sprite": "pt_worker.png", "team": [81, 81, 81], "levels": [34, 34, 34], "rewards": {"balls": 2}, "dialogue": {"intro": ["Byron's Gym runs on hard work!"], "player_won": ["Back to work for me..."]}}, {"name": "Worker Gary", "class": "WORKER", "sprite": "pt_worker.png", "team": [81], "levels": [37], "rewards": {"balls": 2}, "dialogue": {"intro": ["Watch out for the lifts. And for my Magnemite!"], "player_won": ["You've got a spark, kid."]}}, {"name": "Black Belt Ricky", "class": "BLACK_BELT", "sprite": "pt_black_belt.png", "team": [208], "levels": [38], "rewards": {"balls": 2}, "dialogue": {"intro": ["My Steelix and I train on Iron Island!"], "player_won": ["More training on the island, I think."]}}, {"name": "Ace Trainer Cesar", "class": "ACE_TRAINER", "sprite": "pt_ace_trainer_m.png", "team": [212], "levels": [40], "rewards": {"balls": 2}, "dialogue": {"intro": ["Byron's the strongest. I'm close behind!"], "player_won": ["Not close enough, it seems."]}}, {"name": "Worker Gerardo", "class": "WORKER", "sprite": "pt_worker.png", "team": [81, 81], "levels": [35, 35], "rewards": {"balls": 2}, "dialogue": {"intro": ["Two Magnemite, double the trouble!"], "player_won": ["Double the trouble for me, then."]}}, {"name": "Ace Trainer Breanna", "class": "ACE_TRAINER", "sprite": "pt_ace_trainer_f.png", "team": [436, 436, 436], "levels": [35, 36, 38], "rewards": {"balls": 2}, "dialogue": {"intro": ["Bronzor can take any hit. Try us!"], "player_won": ["They took every hit... except yours."]}}], "leader": {"name": "Byron", "class": "GYM_LEADER", "is_boss_battle": true, "sprite": "byron.png", "team": [436, 208, 411], "levels": [36, 36, 39], "badge_reward": "MINE", "dialogue": {"intro": ["I'm Byron! The Man with the Steel Body!", "My Steel-types are impervious to attack!"], "player_won": ["Hmm! You broke through my steel! The Mine Badge is yours!", "Roark! Your kid is amazing!", "Take this Armor Fossil too. The fossil lab in Oreburgh City can revive it!"], "player_lost": ["Solid as steel! You can't crack my defense!"]}, "rewards": {"balls": 10, "RARE_CANDY": 2, "ARMOR_FOSSIL": 1, "TM093": 1}, "movesets": {"436": ["FLASH-CANNON", "EXTRASENSORY", "CONFUSE-RAY", "HYPNOSIS"], "208": ["GYRO-BALL", "DRAGON-BREATH", "ICE-FANG", "SANDSTORM"], "411": ["FLASH-CANNON", "ANCIENT-POWER", "IRON-DEFENSE", "REST"]}}},
         "travel_options": [
             {"text": "Route 218", "target_area": "SINNOH_ROUTE_218"},
             {"text": "Iron Island", "target_area": "IRON_ISLAND"},
@@ -2343,6 +2343,7 @@
         "radar_pool_percentages": "SINNOH_ROUTE_208_RADAR_PERCENTAGES"
     },
     "SINNOH_ROUTE_209": {
+        "area_boss": {"id": 442, "level": 25, "name": "Spiritomb", "victory_flag": "sinnoh_spiritomb", "condition": ["hallowed_keystone_set", "world:underground:talks:32"], "until_caught": true},
         "surf_pool_percentages": "SINNOH_ROUTE_209_SURF_PERCENTAGES",
         "area_type": "wild_route",
         "route_name": "Route 209",
@@ -4008,6 +4009,10 @@
         [
           "SNOWPOINT_CITY",
           "sinnoh_trade_gaspar"
+        ],
+        [
+          "SINNOH_ROUTE_226",
+          "sinnoh_trade_foppa"
         ]
       ],
       "condition": {
@@ -4017,7 +4022,8 @@
       "completed_flag": [
         "sinnoh_trade_kazza",
         "sinnoh_trade_charap",
-        "sinnoh_trade_gaspar"
+        "sinnoh_trade_gaspar",
+        "sinnoh_trade_foppa"
       ]
     }
   ],

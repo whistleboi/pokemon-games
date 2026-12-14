@@ -3,8 +3,8 @@ evolved or hatched - never when a save loads. Each form is its own id in paldea_
 that id: sprites/pokemon/<id>.png, back/, shiny/, back/shiny/), so the rest of the game needs nothing more.
 
 - by gender: a female Oinkologne or Indeedee is its Female form (its own stats and Abilities);
-- by chance: Low Key Toxtricity (twelve of the 25 natures in the games: 12/25 here, our Pokemon have no nature),
-  Three-Segment Dudunsparce and Maushold's Family of Three (1 in 100), Tatsugiri's three looks (a third each);
+- by nature: Low Key Toxtricity (its twelve natures, as in the games - src/pokemon/natures.py, 12-13);
+- by chance: Three-Segment Dudunsparce and Maushold's Family of Three (1 in 100), Tatsugiri's three looks (a third each);
 - by place: Shellos and Gastrodon are the East Sea form in Paldea's east (its East Province and East Paldean Sea) and in
   Sinnoh's (SINNOH_EAST).
 """
@@ -33,12 +33,19 @@ def east_sea(area_key):
     return a in SINNOH_EAST or (a.startswith("PALDEA_") and ("_EAST_" in a or a.startswith("PALDEA_EAST")))
 
 
-def pick(species, gender=None, area_key=None, rng=random):
+# Toxel's natures that make a Low Key Toxtricity (the rest: Amped)
+LOW_KEY_NATURES = {"LONELY", "BOLD", "RELAXED", "TIMID", "SERIOUS", "MODEST", "MILD", "QUIET", "BASHFUL", "CALM", "GENTLE",
+                   "CAREFUL"}
+
+
+def pick(species, gender=None, area_key=None, rng=random, nature=None):
     """The form id a new Pokemon of this species is born as, or None for the species itself."""
     species = int(species or 0)
     if species in FEMALE:
         return FEMALE[species] if gender == "F" else None
     if species == TOXTRICITY:
+        if nature:
+            return LOW_KEY if str(nature).upper() in LOW_KEY_NATURES else None
         return LOW_KEY if rng.random() < 12 / 25 else None
     if species == DUDUNSPARCE:
         return THREE_SEGMENT if rng.random() < 0.01 else None
@@ -77,8 +84,12 @@ def remake(game, mon, form_id):
     return new
 
 
-def for_new(game, mon, area_key=None, rng=random):
-    """A newly met Pokemon in its born form (mon itself when it has none, or already is one)."""
+def for_new(game, mon, area_key=None, rng=random, wild=True):
+    """A newly met Pokemon in its born form (mon itself when it has none, or already is one); met in the wild (not
+    evolved: wild=False), maybe holding its species' item (src/pokemon/wild_items.py, 12-13)."""
+    if wild:
+        from src.pokemon import wild_items
+        wild_items.give(game, mon)
     try:
         sid = int(getattr(mon, "id", 0) or 0)
     except (TypeError, ValueError):
@@ -88,5 +99,6 @@ def for_new(game, mon, area_key=None, rng=random):
     mon._born = True
     if sid in ALL or (getattr(mon, "form", "normal") or "normal") != "normal":
         return mon
-    fid = pick(sid, getattr(mon, "gender", None), area_key, rng)
+    from src.pokemon import natures
+    fid = pick(sid, getattr(mon, "gender", None), area_key, rng, nature=natures.of(mon))
     return remake(game, mon, fid) if fid else mon

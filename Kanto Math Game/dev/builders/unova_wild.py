@@ -138,7 +138,8 @@ def main():
     import nds5
     Z = g5map.Zones()
     white = nds5.GAME == "W1"
-    ZW = None if white else g5map.Zones(nds5.W2)   # (White 2's file: its Pokemon go in the same tables, 11-20; not for the past)
+    ZW = g5map.Zones(nds5.B1 if white else nds5.W2)   # (the other version's file: its Pokemon go in the same tables, 11-20 -
+    #  White 2's today; Pokemon Black's in the past, 12-13: Jordan's rule, the version changes the story, never the wild Pokemon)
     raw = open(P, encoding="utf-8", newline="").read()
     global NL
     NL = "\r\n" if "\r\n" in raw[:2000] else "\n"   # (before any lookup: a worktree checks the file out LF)

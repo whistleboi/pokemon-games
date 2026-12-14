@@ -392,8 +392,9 @@ _uts("cc_1f.png")
 _el = tmaps["ENTRALINK"]
 _aide = [c for c in opts(tmaps["NUVEMA_TOWN"]["rooms"]["lab"]) if (c.get("event") or {}).get("travel") == "ENTRALINK"]
 check(_aide and any((c.get("event") or {}).get("travel") == "NUVEMA_TOWN" for c in opts(_el)), "Nuvema's lab aide links the C-Gear to the Entralink; its guide sends you back")
-check(SP["ENTRALINK"]["area_type"] == "dungeon" and not SP["ENTRALINK"].get("explore_options") and len(opts(_el)) == 6,
-      "the Entralink walked, its six people with Black 2's lines, no menu")
+check(SP["ENTRALINK"]["area_type"] == "dungeon" and not SP["ENTRALINK"].get("explore_options") and len(opts(_el)) == 7,
+      "the Entralink walked, its six people with Black 2's lines and the visiting adventurer (12-13), no menu")
+flags["b2_cgear_given"] = True   # (the aide's C-Gear first: the Funfest batch, 12-13)
 _st = town("NUVEMA_TOWN", (2, 9), "lab", face=(0, -1))
 talk(_st, _aide[0]["text"]); _st = until(("DungeonState",), 300)
 check(story.current_area_key == "ENTRALINK" and tuple(_st.run.player) == (32, 42), f"the C-Gear takes you there ({story.current_area_key}, {tuple(getattr(getattr(_st, 'run', None), 'player', ()) or ())})")
@@ -700,6 +701,146 @@ check(flags.get("b2_bt_pinpoint_easy"), "Area 4 cleared on the boss alone: Pinpo
 _ml = _md.hand_out(story)
 check(flags.get("medal_rail") and flags.get("medal_tips_5") and any("Rail Enthusiast" in x for x in _ml), "Mr. Medal hands them over")
 flags.clear(); flags.update(_saved); story.feat_counts["UNOVA"] = _fc
+
+
+print("Funfest Missions and Pass Powers: Black 2's, solo at the Entralink (12-13)")
+from src.world import funfest as ff
+_saved = {k: v for k, v in flags.items()}; _inv = dict(story.inventory); _money = story.money
+for k in [k for k in flags if k.startswith(("ff", "pp_"))]:
+    flags.pop(k)
+own = ff.own_list(story)
+check(len(ff.MISSIONS) == 40 and len(own) == 39 and not any(m.get("ver") == "W2" for m in own) and len(ff.power_list()) == 45,
+      f"40 missions (39 in Black 2's list: no White 2 exclusive), 45 Pass Powers ({len(own)})")
+check(ff.complete(story) == (False, 37), f"Funfest Complete: Black 2's 37 missions besides the first and the event one ({ff.complete(story)})")
+check([m["key"] for m in ff.unlocked(story)] == ["first_berry"] and not ff.unlocked(story, visitor=True),
+      "a first-timer has only The First Berry Search!, and the visitor has nothing yet")
+el = tmaps["ENTRALINK"]; lab = tmaps["NUVEMA_TOWN"]["rooms"]["lab"]
+_eo = {o["text"]: o for o in opts(el)}
+check(_eo.get("Guide by the Entree", {}).get("event", {}).get("funfest") == "entree"
+      and _eo.get("Visiting adventurer", {}).get("event", {}).get("funfest") == "visitor",
+      "the Entralink: the guide by the Entree opens the Entree, a visiting adventurer hosts missions")
+check(any(o.get("event", {}).get("gift_item") == {"C_GEAR": 1} for o in opts(lab)), "Nuvema's lab aide gives the C-Gear")
+from src.pokemon import items as _it
+check(_it.known("C_GEAR") and _it.known("PASS_ORB") and "cgear" in _it.FIELD["C_GEAR"], "the C-Gear (a Bag key item) and Pass Orbs")
+ds = walked("UNOVA_ROUTE_6", (14, 11))
+ff.start(story, "first_berry", 1)
+ff.sync(ds)
+spots = ff._spots(ds, flags["ff"], ff.BY_KEY["first_berry"])
+check(type(ds).__name__ == "DungeonState" and ff._where_ok(ds) and 2 <= len(spots) <= 8, f"Route 6: sparkling spots ({len(spots)})")
+_b0 = sum(story.inventory.get(b, 0) for b, _w in ff.BERRIES_1)
+for sp in spots[:5]:
+    ds.run.player = list(sp); ff.on_step(ds)
+_b1 = sum(story.inventory.get(b, 0) for b, _w in ff.BERRIES_1)
+check(flags["ff"]["score"] == min(5, len(spots)) and _b1 - _b0 == min(5, len(spots)) and ff._spots(ds, flags["ff"], ff.BY_KEY["first_berry"]) == spots[5:],
+      f"stepping on a sparkle: a Berry, a point, the sparkle gone ({flags['ff']['score']})")
+flags["ff"]["score"] = 5; flags["ff"]["ends"] = 0
+_o0 = story.inventory.get("PASS_ORB", 0)
+ds.run.player = [14, 11]; ff.on_step(ds); settle(60)
+check(not ff.active(story) and story.inventory.get("PASS_ORB", 0) - _o0 == 5 and flags["ff_stars"]["first_berry"] == 1
+      and ff.levels(story)[0] == 1 and "Mission cleared" in heard(),
+      f"time up: cleared, 5 Pass Orbs, a star, the Entree Black Lv. 1 ({ff.levels(story)})")
+_un = {m["key"] for m in ff.unlocked(story)}
+check({"collect_berries", "lost_boys", "find_audino", "martial", "shards", "get_rich"} - _un == set() and "first_berry" not in _un
+      and "search_pokemon" not in _un, f"then the missions the game opens after it, and the places you've been ({len(_un)})")
+check(ff.max_level(story, ff.BY_KEY["collect_berries"]) == 1, "Lv. 1 only till it's cleared")
+# bonus and the double-score item: Lv. 3, twice the target
+ff.start(story, "collect_berries", 3); flags["ff"]["score"] = 24; flags["ff"]["ends"] = 0
+_p0, _o0 = story.inventory.get("PREMIER_BALL", 0), story.inventory.get("PASS_ORB", 0)
+_l = ff.finish(story)
+check(story.inventory.get("PASS_ORB", 0) - _o0 == 8 + 24 and story.inventory.get("PREMIER_BALL", 0) - _p0 == 1
+      and flags["ff_stars"]["collect_berries"] == 3 and ff.max_level(story, ff.BY_KEY["collect_berries"]) == 4,
+      f"Lv. 3 at 24/12: 8 Orbs + 24 bonus, the Premier Ball for double score, Lv. 4 opens ({_l})")
+ff.start(story, "collect_berries", 2); flags["ff"]["score"] = 3; flags["ff"]["ends"] = 0
+check("wasn't cleared" in " ".join(ff.finish(story)) and flags["ff_stars"]["collect_berries"] == 3, "short of the target: nothing")
+# people: a lost boy, a Black Belt's battle
+ds = walked("UNOVA_ROUTE_6", (14, 11))
+ff.start(story, "lost_boys", 1); ff.sync(ds)
+_boys = [m for m in ds.run.floor.movers if isinstance(m.payload, dict) and m.payload.get("_ff")]
+check(_boys and all(m.payload["text"] == "Lost boy" and m.payload["action"] == "FUNFEST" for m in _boys), f"lost boys on the route ({len(_boys)})")
+ds._use_figure(_boys[0]); settle(40)
+check(flags["ff"]["score"] == 1 and _boys[0] not in ds.run.floor.movers, "a lost boy helped: a point, and he goes home")
+ff.give_up(story); ff.sync(ds)
+check(not any(isinstance(m.payload, dict) and m.payload.get("_ff") for m in ds.run.floor.movers), "given up: the mission's people leave")
+ff.start(story, "martial", 1); ff.sync(ds)
+_bb = next(m for m in ds.run.floor.movers if isinstance(m.payload, dict) and m.payload.get("_ff"))
+ds._use_figure(_bb)
+cur = until(("TrainerIntroState", "TrainerBattleState"), 600)
+_t = team_of(cur)
+check(cur is not None and len(_t) == 1 and _t[0][0] in (532, 559, 447) and _t[0][1] == 15, f"a Black Belt: Timburr, Scraggy or Riolu at Lv. 15 ({_t})")
+if cur is not None:
+    win(cur)
+ds = g.current_state
+if type(ds).__name__ == "DungeonState":
+    ff.sync(ds)
+check(flags.get("ff", {}).get("score") == 1 and flags["ff"].get("beaten") == 1, f"beaten: a point ({flags.get('ff', {}).get('score')})")
+# Pokemon: rustling grass, fishing, the bell
+ff.start(story, "find_audino", 1)
+class _B: pass
+_bt_ = _B(); _bt_.game = g
+from src.pokemon.data import Pokemon as _Pk
+_bt_.opponent_pokemon = _Pk(g.loader.fetch_specific(531), g.assets)
+ff.meet(g, "rustle"); ff.battle_over(_bt_, "won")
+check(flags["ff"]["score"] == 1, "Find Audino!: an Audino from rustling grass beaten")
+_bt_ = _B(); _bt_.game = g; _bt_.opponent_pokemon = _Pk(g.loader.fetch_specific(531), g.assets)
+ff.battle_over(_bt_, "won")
+check(flags["ff"]["score"] == 1, "...not one met in the grass itself")
+flags.setdefault("ff_done", {})["find_audino"] = 1; flags["visited_CELESTIAL_TOWER"] = True
+ff.start(story, "bell_times", 1)
+ff.note(g, "bell"); ff.note(g, "bell")
+check(flags["ff"]["score"] == 1, "the bell counts once a visit to the tower")
+flags["ff"]["bell_in"] = False; ff.note(g, "bell")
+_e = flags["ff"]["ends"]
+check(flags["ff"]["score"] == 2, "...and again after leaving it")
+ff.note(g, "bell")
+flags["ff"]["bell_in"] = False; ff.note(g, "bell")
+check(ff.over(story) and flags["ff"]["score"] == 3, "The Bell That Rings 3 Times: over on its target")
+_l = ff.finish(story)
+check(any("bonus" in x for x in _l), f"time left: a bonus ({_l[2] if len(_l) > 2 else _l})")
+# Pass Powers
+flags["ff_exp_black"] = 0; flags["ff_exp_white"] = 0
+_avail = {p[0] for p in ff.power_list() if ff.can_buy(story, p[0])}
+check(_avail == {"hp:+", "exp_up:+", "exploring:+"}, f"at Lv. 0 / 0: the three open to all ({sorted(_avail)})")
+flags["ff_exp_black"] = 5 + 10 + 15 + 20 + 25 + 30 + 35 + 40 + 45 + 50   # (Lv. 10)
+_avail = {p[0] for p in ff.power_list() if ff.can_buy(story, p[0])}
+check(ff.levels(story) == (10, 0) and {"prize:++", "capture:+", "grotto:+", "lucky:+", "pp:+", "exp_down:--"} <= _avail
+      and "hatching:+" not in _avail and "prize:+++" not in _avail, f"Black Lv. 10: Black's own and the shared ({len(_avail)})")
+story.inventory["PASS_ORB"] = 6
+check(ff.buy(story, "prize:++")[0] and story.inventory["PASS_ORB"] == 3 and flags["pp_held"] == ["prize:++"], "bought with Pass Orbs, into the C-Gear")
+check(not ff.buy(story, "capture:+")[0], "not without the Orbs")
+story.inventory["PASS_ORB"] = 99
+ff.buy(story, "encounter_up:+"); ff.buy(story, "hp:+")
+check(not ff.buy(story, "exp_up:+")[0] and len(flags["pp_held"]) == 3, "three at most")
+_lines = ff.use(story, "prize:++")
+check(ff.mult(story, "prize") == 2.0 and flags["pp_used"] == 1 and "3 minutes" in _lines[0], "Prize Money Power Lv. 2: double, three minutes")
+ff.use(story, "encounter_up:+")
+check(ff.mult(story, "prize") == 1.0 and ff.encounter_mult(story) == 1.5, "one at a time: the newer takes over")
+flags["pp_on"]["until"] = 0
+check(ff.encounter_mult(story) == 1.0 and "pp_on" not in flags, "worn off after its time")
+_lead = next(p for p in story.player_team if p)
+_lead.current_hp = 1; ff.use(story, "hp:+")
+check(_lead.current_hp == min(21, _lead.get_max_hp()), "HP Restoring Power: the lead gets 20 HP at once")
+flags["pp_on"] = {"kind": "bargain", "val": 0.5, "until": ff._now() + 60, "label": "x"}
+from src.states.systems.mart import PokeMartState as _PM
+_m = _PM(g, g.current_state, stock=["POTION"]); _m.mode = "BUY"
+check(_m._unit_price("POTION") == _m._price("POTION") // 2, f"Bargain Power Lv. 3: half price at a Mart ({_m._unit_price('POTION')})")
+flags["pp_on"] = {"kind": "befriending", "val": 3, "until": ff._now() + 60, "label": "x"}
+_lead.friendship = 100; _lead.held_item = None
+_it.friend_gain(_lead, 1)
+check(_lead.friendship == 104, f"Befriending Power Lv. 3: +3 more each time ({_lead.friendship})")
+flags.pop("pp_on", None)
+# the C-Gear: from a route, to the Entralink and back
+ds = walked("UNOVA_ROUTE_6", (14, 11))
+_rp = ff._return_point(g, ds)
+check(_rp == {"to": "UNOVA_ROUTE_6", "land_floor": [ds.run.index, 14, 11]}, f"the C-Gear knows where you were ({_rp})")
+check(ff._return_point(g, walked("PAST_UNOVA_ROUTE_6", (14, 11))) is None, "...not in the past")
+# Medals
+story.inventory["MEDAL_BOX"] = 1
+flags["pp_used"] = 10; flags["ff_hosted"] = 10; flags["ff_cleared"] = 30; flags["ff_total"] = 100; flags["ff_joined"] = 1
+from src.world import medals as _md
+_got = {m[0] for m in _md.waiting(story)}
+check({"pp_1", "pp_10", "ff_host_10", "ff_join_1", "ff_clear_30", "ff_score_100"} <= _got
+      and not {"pp_50", "ff_host_50", "ff_clear_100", "ff_score_1000", "ff_complete"} & _got, "the Funfest and Pass Power Medals")
+flags.clear(); flags.update(_saved); story.inventory.clear(); story.inventory.update(_inv); story.money = _money
 
 for f_ in fails:
     print("  -", f_)
