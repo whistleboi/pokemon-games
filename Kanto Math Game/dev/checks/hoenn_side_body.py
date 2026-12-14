@@ -56,4 +56,102 @@ _img = g.assets.get_pokemon_image(386, "attack", False)
 check(_img is not None and pygame.image.tostring(_img, "RGBA") != pygame.image.tostring(g.assets.get_pokemon_image(386, "normal", False), "RGBA"),
       "...and its own picture")
 
+print("b) Mauville Game Corner as Emerald has it: slots, roulette, prizes")
+import random as _rnd
+from src.states import game_corner as _gc, game_corner_emerald as E
+check(E.REELS[0][:6] == [E.R7, E.CH, E.AZ, E.RP, E.BO, E.LO] and all(len(r) == 21 for r in E.REELS)
+      and E.REELS[2][-1] == E.CH and E.REELS[1].count(E.CH) == 5,
+      "...Emerald's three reels of 21, in its order")
+check([E.line_pay(*t) for t in ((E.R7,) * 3, (E.B7,) * 3, (E.R7, E.R7, E.B7), (E.B7, E.B7, E.R7), (E.AZ,) * 3, (E.LO,) * 3,
+                                 (E.CH, E.CH, E.LO), (E.CH, E.LO, E.LO), (E.RP,) * 3, (E.BO,) * 3, (E.B7, E.R7, E.R7))]
+      == [300, 300, 90, 90, 12, 6, 4, 2, "REPLAY", ("BOLT", 3), 0], "...its payout table (order matters: Blue-Red-Red pays nothing)")
+check(len(E.LINES[3]) == 5 and len(E.LINES[1]) == 1 and len(E.LINES[2]) == 3, "...1 coin: the middle row; 2: three rows; 3: and the diagonals")
+_slips, _wins, _rounds = [], 0, 400
+rr = E.EmReels(_rnd.Random(11))
+for _ in range(_rounds):
+    rr.start(3)
+    for i in range(3):
+        rr.at[i] = rr.rng.randrange(21)
+        before = rr.at[i]
+        rr.stop(i)
+        _slips.append((before - rr.at[i]) % 21)
+    out = rr.settle()
+    _wins += 1 if out["lines"] else 0
+check(max(_slips) <= 4 and 0 < _wins < _rounds, f"...a reel slides at most four more after STOP ({max(_slips)}); some rounds win ({_wins}/{_rounds})")
+rr = E.EmReels(_rnd.Random(3))
+_lost = 0
+for k in range(60):
+    rr.bias = None; rr.bet = 1; rr.stopped = [False] * 3; rr.rt_round = False
+    for i in range(3):
+        rr.at[i] = (k * 5 + i * 7) % 21
+        rr.stop(i)
+    _lost += 0 if E.line_pay(*[rr.sym(j, 0) for j in range(3)]) else 1
+check(_lost >= 55, f"...no bias: the machine slides away from a match ({_lost}/60 lost)")
+rr = E.EmReels(_rnd.Random(4))
+_hit = {E.AZ: 0, None: 0}
+for bias in (E.AZ, None):
+    for k in range(40):
+        rr.bias = bias; rr.bet = 1; rr.stopped = [False] * 3; rr.rt_round = False
+        for i in range(3):
+            rr.at[i] = (k * 3 + i) % 21
+            rr.stop(i)
+        _hit[bias] += 1 if [rr.sym(j, 0) for j in range(3)] == [E.AZ] * 3 else 0
+check(_hit[E.AZ] >= 12 and _hit[None] == 0, f"...an Azurill bias: three Azurill often (as Emerald's reels allow: {_hit[E.AZ]}/40); never without it")
+rr = E.EmReels(_rnd.Random(9)); rr.lucky = False
+rr.at = [6, 10, 2]; rr.bet = 1; rr.stopped = [True] * 3
+out = rr.settle()
+check(out["pay"] == 300 and rr.lucky and "lucky" in out["events"], f"...three Blue 7s: 300 coins and a lucky game ({out})")
+rr.at = [0, 0, 0]; out = rr.settle()
+check(not rr.lucky, "...three Red 7s: a normal game again")
+ev = []
+for seed in range(40):
+    rr.rng = _rnd.Random(seed); rr.power = 16; rr.reel_time = 0
+    ev.append(tuple(rr.charge()))
+check(any("boom" in e for e in ev) and any(e == ("reel_time",) for e in ev), f"...Reel Time: Pikachu charges the machine, sometimes it blows up ({ev.count(('reel_time', 'boom'))}/40)")
+rr.rng = _rnd.Random(1); rr.power = 16
+while tuple(rr.charge()) != ("reel_time",):
+    rr.power = 16
+rr.bet = 1; rr.stopped = [False] * 3; rr.bias = None
+rr.at = [3, 3, 3]
+for i in range(3):
+    rr.stop(i)
+check(rr.at == [3, 3, 3], f"...and in Reel Time the reels stop right where you press ({rr.at})")
+w = E.Wheel(1, _rnd.Random(1))
+check((w.odds(("slot", 0)), w.odds(("mon", "wynaut")), w.odds(("colour", "green"))) == (12, 4, 3),
+      "...roulette: a slot x12, a Pokemon x4, a colour x3")
+w.taken.add(E.WHEEL.index(("wynaut", "yellow")))
+check(w.odds(("mon", "wynaut")) == 6 and w.odds(("colour", "yellow")) == 4 and w.odds(("slot", E.WHEEL.index(("wynaut", "yellow")))) == 0,
+      "...a ball on Yellow Wynaut: Wynaut x6, yellow x4, that slot gone")
+w = E.Wheel(3, _rnd.Random(2)); outs = [w.spin(("colour", "purple")) for _ in range(6)]
+check(outs[-1]["cleared"] and not w.taken and all(o["pay"] % 3 == 0 for o in outs) and any(o["pay"] for o in outs),
+      f"...six balls, then the wheel is cleared; the 3-coin table pays 3 a coin of the multiplier ({[o['pay'] for o in outs]})")
+check(_gc.prizes_here(type("S", (), {"current_area_key": "MAUVILLE_CITY"})()) == [("ITEM", "TM275", 1500), ("ITEM", "TM120", 3500), ("ITEM", "TM125", 4000), ("ITEM", "TM126", 4000), ("ITEM", "TM135", 4000)],
+      "...the prize windows: Double Team 1,500, Psychic 3,500, Flamethrower, Thunderbolt and Ice Beam 4,000")
+story.inventory["COIN_CASE"] = 1
+_gc.add_coins(story, 500)
+_seen = {}
+for tile, frm in (((2, 6), (2, 5)), ((14, 7), (13, 7)), ((18, 7), (17, 7))):
+    t = town("MAUVILLE_CITY", "HOENN_ROUTE_110", "game_corner")
+    t.player = t.anim_from = frm; t.anim = 0; t.walk_goal = None
+    t.step(tile[0] - frm[0], tile[1] - frm[1])
+    for _ in range(5):
+        frames(1)
+    st = g.current_state
+    _seen[tile] = (type(st).__name__, getattr(getattr(st, "wheel", None), "wager", None))
+    if type(st).__name__ == "EmeraldSlotsState":
+        st.place_bet(3); st.spin()
+        for _ in range(20):
+            frames(1)
+        for i in range(3):
+            st.stop_reel(i)
+        frames(2); shot("side_b_slots")
+    if tile == (14, 7) and type(st).__name__ == "RouletteState":
+        st.choose(("mon", "skitty")); st.spin()
+        for _ in range(140):
+            frames(1)
+        st.choose(("slot", 1)); frames(2); shot("side_b_roulette")
+    g.change_state(t)
+check(_seen.get((2, 6), ("",))[0] == "EmeraldSlotsState" and _seen.get((14, 7)) == ("RouletteState", 1) and _seen.get((18, 7)) == ("RouletteState", 3),
+      f"...walk up: a slot machine, the 1-coin table, the 3-coin table ({_seen})")
+
 print(f"\n##### {fails} failures")
