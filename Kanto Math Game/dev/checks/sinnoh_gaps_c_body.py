@@ -253,8 +253,9 @@ _arc_win(b)
 _land[:] = ["rain"]
 seen, intro = run_counter(g.current_state, pay, _arc_pick)
 b = intro.next_state if intro else None
-check(b is not None and b.weather == "RAIN" and b.weather_turns >= 99 and all(h in _arc.BERRIES[1] for h in [p.held_item for p in story.player_team]),
-      "Game 3, Rain: the whole battle in the rain; the Berries still held (they last the streak)")
+_wab = {str(getattr(p, "ability", "") or "").upper().replace("_", "-") for p in list(b.opponent_team) + list(story.player_team) if p} if b else set()
+check(b is not None and b.battle_options.get("arcade_event") == "rain" and (b.weather == "RAIN" and b.weather_turns >= 99 or _wab & {"DRIZZLE", "DROUGHT", "SAND-STREAM", "SNOW-WARNING"}) and all(h in _arc.BERRIES[1] for h in [p.held_item for p in story.player_team]),
+      f"Game 3, Rain: the whole battle in the rain (unless a weather ability changes it, as in Platinum); the Berries still held - they last the streak ({b.weather if b else None})")
 _arc_win(b)
 _land[:] = ["swap"]
 seen, intro = run_counter(g.current_state, pay, _arc_pick)
@@ -283,5 +284,68 @@ _arc.after_battle(g, False); _fr.after_battle(g, "sarcade", False)
 check(not story.story_flags.get("frontier_sarcade_items") and not story.story_flags.get("frontier_sarcade_speed") and _fr.wins(g, "sarcade") == 0,
       "a loss: the streak's Berries, items and board speed are gone")
 story.player_team[0].held_item = None
+
+print("G9-5: the Battle Tower's Double and Multi Battle Rooms, Platinum's Stat Trainers as partners")
+from src.world import frontier_tower as _tow
+import random
+for _k in [k for k in story.story_flags if k.startswith("frontier_stower")]:
+    story.story_flags.pop(_k)
+for _p in story.player_team:
+    _p.heal_full()
+_room = []
+
+
+def _tow_pick(cur):
+    rows = [c[1] if isinstance(c, tuple) else c for c in cur.choices]
+    want = _room.pop(0) if _room else None
+    return want if want in rows else rows[0]
+
+
+_g4 = {t["name"] for t in _fr.data4(g)["trainers"]}
+_room[:] = ["stower"]
+t, pay = attendant("stower")
+seen, intro = run_counter(t, pay, _tow_pick)
+b = intro.next_state if intro else None
+check(seen and seen[0][0] == "WHICH BATTLE ROOM?" and [r.split(" -")[0] for r in seen[0][1]] == ["Single Battle Room", "Double Battle Room", "Multi Battle Room"]
+      and b is not None and not getattr(b, "partner_team", None) and len([p for p in b.opponent_team if p]) == 3,
+      f"the Tower attendant asks which room; the Single room is as before, three on three ({seen[:1]})")
+if b:
+    b.player_won = False; b.continue_after_starter_loss(); frames(1); tap(g.current_state)
+_room[:] = ["stower_double"]
+seen, intro = run_counter(t, pay, _tow_pick)
+b = intro.next_state if intro else None
+check(b is not None and b.battle_options.get("double") is not None or (b is not None and "Double" in type(b).__name__),
+      f"the Double room: a Double Battle ({type(b).__name__ if b else None})")
+_dn = _fr.next_trainer(g, "stower_double")
+check(b is not None and len([p for p in b.opponent_team if p]) == 4 and _fr.goal(g, "stower_double") > 10 ** 6
+      and _dn["name"].split(" ")[-1] in {n.split(" ")[-1] for n in _g4} and len(_dn["team"]) == 4,
+      f"four Pokemon a side, Platinum's Tower Trainers; no Palmer here - an endless streak, as in Platinum ({_dn['name']})")
+if b:
+    b.player_won = True; b.exit_battle(); frames(1); tap(g.current_state)
+check(_fr.wins(g, "stower_double") == 1 and _fr.wins(g, "stower") == 0, "a Double win counts for the Double room's own streak")
+_room[:] = ["stower_multi", "riley"]
+seen, intro = run_counter(t, pay, _tow_pick)
+b = intro.next_state if intro else None
+_rs = {s[0] for s in _tow.partner_sets(g)["riley"]}
+_pt = list(getattr(b, "partner_team", None) or [])
+check([s[0] for s in seen][-1:] == ["WHICH PARTNER?"] and [r.split(" -")[0] for r in seen[-1][1]] == ["Cheryl", "Mira", "Riley", "Marley", "Buck"],
+      f"the Multi room: pick a partner - Platinum's five Stat Trainers ({seen[-1:]})")
+check(b is not None and len(_pt) == 2 and {p.id for p in _pt} <= _rs and len({p.id for p in _pt}) == 2 and all(p.held_item for p in _pt)
+      and len(getattr(b, "foe_teams", None) or []) == 2 and all(len(x) == 2 for x in b.foe_teams),
+      f"Riley beside you with two of his own Tower Pokemon and items; two Trainers against you, two Pokemon each ({[(p.id, p.held_item) for p in _pt]})")
+_ri = _tow.partner_info(g, random.Random(3))
+check(len(_ri["team_moves"]) == 2 and all(len(m) == 4 for m in _ri["team_moves"])
+      and all(m in g.assets.moves for ms in _ri["team_moves"] for m in ms) if hasattr(g.assets, "moves") else len(_ri["team_moves"]) == 2,
+      f"each partner Pokemon with Platinum's four moves ({_ri['team_moves']})")
+if b:
+    b.player_won = False; b.continue_after_starter_loss(); frames(1); tap(g.current_state)
+check(_fr.wins(g, "stower_multi") == 0 and _fr.wins(g, "stower_double") == 1, "a Multi loss ends only the Multi streak")
+_p0 = list(story.player_team)
+story.player_team = [_p0[0]]
+check(_tow.rule_problem(g, "stower_double") is not None and _fr.rule_problem(g, "stower_double") is not None,
+      "the Double room needs at least two Pokemon that can battle")
+story.player_team = _p0
+for _k in [k for k in story.story_flags if k.startswith("frontier_stower")]:
+    story.story_flags.pop(_k)
 
 print(f"##### {fails} failures")

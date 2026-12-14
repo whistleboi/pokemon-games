@@ -916,3 +916,27 @@ def after_battle(game, fac, won):
         from src.world import frontier_arcade
         lines = frontier_arcade.after_battle(game, won) + list(lines)
     return lines
+
+
+# Sinnoh G9-5 (12-14): the Battle Tower's Double and Multi Battle Rooms, as Platinum's - no Palmer there (he battles in the
+# Single room only), so endless streaks, the best kept, BP for each win; Platinum's own Trainers, and in the Multi room one
+# of the five Stat Trainers beside you (src/world/frontier_tower.py; the attendant asks which room).
+ENDLESS.update({"stower_double": (4, None, True), "stower_multi": (2, None, True)})
+NAMES.update({"stower_double": "Battle Tower's Double Battle Room", "stower_multi": "Battle Tower's Multi Battle Room"})
+GEN4.update({"stower_double", "stower_multi"})
+_next_trainer_before_stower = next_trainer
+_rule_problem_before_stower = rule_problem
+
+
+def next_trainer(game, fac):
+    if fac in ("stower_double", "stower_multi"):
+        from src.world import frontier_tower
+        return frontier_tower.next_trainer(game, fac)
+    return _next_trainer_before_stower(game, fac)
+
+
+def rule_problem(game, fac):
+    if fac in ("stower_double", "stower_multi"):
+        from src.world import frontier_tower
+        return frontier_tower.rule_problem(game, fac)
+    return _rule_problem_before_stower(game, fac)

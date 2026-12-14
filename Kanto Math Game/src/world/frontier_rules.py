@@ -288,6 +288,8 @@ def counter(state, game, fac, then):
     Returns True when it's asking (then() goes on to the battle), False when there's nothing to ask."""
     from src.states.systems.pick_list import PickListState
     from src.states.overworld.common import _say_then
+    if fac == "stower":   # (Sinnoh's Battle Tower: which room - Single, Double or Multi; src/world/frontier_tower.py)
+        return __import__("src.world.frontier_tower", fromlist=["counter"]).counter(state, game, then)
     if fac == "sarcade":   # (Sinnoh's Battle Arcade: the game board before each battle - src/world/frontier_arcade.py)
         return __import__("src.world.frontier_arcade", fromlist=["counter"]).counter(state, game, then)
     if fac == "scastle":   # (Sinnoh's Battle Castle: Castle Points, rentals, a look at the foe - src/world/frontier_castle.py)

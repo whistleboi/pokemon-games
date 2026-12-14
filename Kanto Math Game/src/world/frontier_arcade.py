@@ -261,7 +261,9 @@ class ArcadeBoardState(GameState):
 
     def board_stop(self, ev=None):
         """Stop now (on ev's square if given: the checks) and hand the event on."""
-        if ev is not None and ev in self.cells:
+        if ev is not None:   # (not on this board: it takes the lit square's place)
+            if ev not in self.cells:
+                self.cells[self.at] = ev
             self.at = self.cells.index(ev)
         self.landed = 1
         self._finish()
