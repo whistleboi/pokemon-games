@@ -862,6 +862,12 @@ def recipe_for(game, area_key):
             if isinstance(mine.get("dark"), dict):   # (a map's "dark" {"radius": [r]}: black but a small light round you, as
                 recipe["dark_radius"] = int((mine["dark"].get("radius") or [2])[0])   #  the towns' dark rooms; Mistralton Cave, Unova 11-24)
                 recipe["fog"] = False
+                _rf = mine["dark"].get("radius_flag")   # (light that grows: a story flag adds to the radius, "lit" lights it all -
+                _lit = game.story_manager.story_flags.get(_rf) if _rf else None   #  the Battle Pyramid, each Trainer beaten; Hoenn G8c)
+                if _lit == "lit":
+                    recipe["dark"], recipe["dark_radius"] = False, None
+                elif _lit:
+                    recipe["dark_radius"] += int(_lit)
         return recipe
     real = real_maps(game).get(area_key)
     if real and os.path.isfile(os.path.join(game.assets.assets_dir or "", "walk_routes", f"{area_key}.png")):
@@ -3350,6 +3356,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
     MAX_REVIVE_BADGES = 6  # (late in a region's story a Max Revive can lie on a floor; trainers never give one)
 
     def _floor_loot(self, loot):
+        _lw = (self.recipe.get("art") or {}).get("loot_world") if isinstance(self.recipe.get("art"), dict) else None
+        if _lw:   # (a place whose items its region module picks: loot(game, rng) - the Battle Pyramid's, by round and floor)
+            return lambda rng: __import__("importlib").import_module("src.world." + str(_lw)).loot(self.game, rng)
         def roll(rng):  # (asked as each floor is made)
             if list(loot.get("per_floor") or []) == [0, 0]:   # (a place with nothing lying about - the Trainer Tower and Hill, the
                 return []                                     #  Trick House: not even the late-game Max Revive; 12-14)
@@ -3689,6 +3698,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         battle = WildBattleState(self.game, mover.payload, self.area_key,
                                  background_image=self._get_battle_background_for_area())
         battle.play_state_data = self._play_data()
+        if self.area_data.get("wild_world"):   # (the region module's own rules for the battle: wild_battle(state, battle) -
+            _wm = __import__("importlib").import_module("src.world." + self.area_data["wild_world"])   # the Battle Pyramid's)
+            if hasattr(_wm, "wild_battle"):
+                _wm.wild_battle(self, battle)
         if getattr(mover.payload, "catch_flag", None):   # (one of a kind: set only if it's caught - N's Pokemon, 12-13)
             battle.catch_flag = mover.payload.catch_flag
         if self._ow_on():  # Options > BATTLE STYLE: OVERWORLD: fought here on the map

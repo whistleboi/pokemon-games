@@ -240,6 +240,11 @@ class RouteEncounters:
             trainer_idx = available[0]
 
         trainer_info = _cast_trainer(self.game, trainer_pool[trainer_idx])
+        _fw = (trainer_info.get("facility") or {}).get("world") if isinstance(trainer_info.get("facility"), dict) else None
+        if _fw:   # (a facility Trainer whose team its module makes when you meet them: trainer_info - the Battle Pyramid's)
+            _fm = __import__("importlib").import_module("src.world." + str(_fw))
+            if hasattr(_fm, "trainer_info"):
+                trainer_info = _fm.trainer_info(self.game, trainer_info)
         if not info:   # (a registered phone trainer met again: its stronger team from the games; src/world/phone.py)
             from src.world import phone as _phone
             trainer_info = _phone.rematch_info(self.game, self.game.story_manager.current_area_key, trainer_idx, trainer_info)
@@ -837,6 +842,9 @@ class RouteEncounters:
         """A Battle Frontier facility's attendant: the streak's next battle (src/world/frontier.py)."""
         from src.world import frontier
         fac = item.get("facility")
+        if fac == "pyramid":   # (Emerald's Battle Pyramid: walked, its own module - Hoenn G8c)
+            from src.world import battle_pyramid
+            return battle_pyramid.start(self)
         problem = frontier.rule_problem(self.game, fac)   # (a facility's entry rule: Orre's 2-on-2, Little Cup)
         if problem:
             (self.say if hasattr(self, "say") else self.show_dialogue)(problem, lambda: None)

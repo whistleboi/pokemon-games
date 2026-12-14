@@ -1054,3 +1054,14 @@ def intro_lines(game, fac):
         return ["Welcome to the Battle Pike!", RULE_WORDS["pike"],
                 f"Make it through {goal(game, fac)} passes in a row and the Pike Queen will be waiting for you."]
     return []
+
+# ---------------------------------------------------------------- Emerald's Battle Pyramid (Hoenn G8c, 12-14)
+# Walked: src/world/battle_pyramid.py. Its wins are rounds cleared in a row; Brandon waits at the peak of the third round
+# (Silver), then the tenth (Gold).
+_goal_before_pyramid = goal
+
+
+def goal(game, fac):
+    if fac == "pyramid":
+        return 9 if _flags(game).get("frontier_pyramid_silver") else 2
+    return _goal_before_pyramid(game, fac)

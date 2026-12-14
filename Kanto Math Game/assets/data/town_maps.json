@@ -3080219,5 +3080219,770 @@
    "Pokémon Ranger Nora": 16,
    "Pokémon Ranger Gav": 16
   }
+ },
+ "HOENN_BATTLE_PYRAMID": {
+  "floors": [
+   {
+    "art": [
+     "................ccc.ccc1..ccccc.",
+     ".cc........X..c.................",
+     "..c..c...ccc..c.................",
+     "..c..c...c....c..cc.ccccc.....c.",
+     "..c..c...c....c.........c.....c.",
+     "..c..c...c..ccc.........c.......",
+     ".....cc..c..............c.......",
+     "................ccccccc.ccc.cc..",
+     "..c.......c.....................",
+     "..c..c.c.cc..c...........c.cc.c.",
+     ".cc..c.c.c..cc...........c....c.",
+     ".......c.................c......",
+     ".....c...c.....c..............c.",
+     "cccccc.ccc..c.cc.........c....c.",
+     ".......cc..cc.c..........c.cc.c.",
+     ".......c...c....................",
+     "....ccc..c.c.c.c..ccccc......cc.",
+     "..................X.......cc....",
+     ".cc.ccc.c.c.c.c.c......c.Xc..c..",
+     "................c......cccc..ccc",
+     "ccc.ccc..c.c.c.cc......c.......c",
+     "................c......c..c.....",
+     "ccc.....c.c.c.c.c......c.cc.....",
+     "..................cccc......cc..",
+     "...........c...c........c...c...",
+     ".c.......c...c...cccccc.c.c.c.c.",
+     ".c....c....c...c.c......c.c.c.c.",
+     ".c....c..c...c...c..........c.c.",
+     "ccc........c...c................",
+     "......c..c...c...c......c.c.c.c.",
+     ".cccccc....c...c.c......c.c.c.c.",
+     ".c.......c...c............c...c."
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/220_0.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Pyramid Trainer 1-3",
+     "Pyramid Trainer 1-2",
+     "Pyramid Trainer 1-1"
+    ],
+    "links": {
+     "23,0": [
+      1,
+      4,
+      20
+     ]
+    },
+    "moves": {
+     "25,18": {
+      "m": "face",
+      "d": "u",
+      "s": 3
+     },
+     "18,17": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     },
+     "11,1": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     ".............cc...ccccc.........",
+     ".cccccc...cc.....X.......cc.....",
+     ".c........c..c............c..c..",
+     ".c......ccc..cccc.....c...c..c..",
+     "...............cc.....c...c..c..",
+     ".c........c.....c.........c..c..",
+     ".c.......cc.....c.........1..cc.",
+     "............cc..ccc.cc..........",
+     "....ccc.c...c...................",
+     "........c.c.c.c..c............c.",
+     ".cc.ccc.c.c.c.c..c....c..ccc..c.",
+     "............c.c..c....c..c....c.",
+     "ccc.ccc.........ccc......c....c.",
+     ".......Xc.c.c.c.......c..c..ccc.",
+     "ccc.....c.c.c.c..cccccc..c......",
+     "..........c...c..c..............",
+     "..........c.....ccc.ccc.........",
+     "..........c..c.c.........c.cc.c.",
+     ".........cc..c.c.........c....c.",
+     "...............c.cc.cccc.c......",
+     ".............c................c.",
+     "........cccccc.c.........c....c.",
+     "...............c.........c.cc.c.",
+     "...............cccccccc.........",
+     "..c........c...c.c.c.c.c..ccccc.",
+     ".cc..c..Xc...c..................",
+     ".c..cc.....c...cc.c.c.c.c......c",
+     ".........c...c..........c......c",
+     ".c.....c...c...c.c.c.c.cc......c",
+     "cc..c.cc.c...c..........c......c",
+     "c..cc.c....c...cc.c.c.c.c......c",
+     "...c.....c...c............cccc.."
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/220_1.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Pyramid Trainer 2-2",
+     "Pyramid Trainer 2-3",
+     "Pyramid Trainer 2-1"
+    ],
+    "links": {
+     "26,6": [
+      2,
+      12,
+      4
+     ]
+    },
+    "moves": {
+     "8,25": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     },
+     "17,1": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     },
+     "7,13": {
+      "m": "face",
+      "d": "r",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "ccc.ccc...........ccccc...ccccc.",
+     "..................X.............",
+     "........................c......c",
+     ".cc.cccc........c.....c.c......c",
+     "................c.....c.c......c",
+     "................c.......c......c",
+     "................c.......c......c",
+     "ccccccc.........ccc.cc....cccc..",
+     "........c...c....c.c.c.c....ccc.",
+     ".c......c.c.c.c..........X......",
+     ".c....c.c.c.c.c.c.c.c.c..cc.ccc.",
+     ".c....c.....c.c.................",
+     "ccc..............c.c.c.cccc.ccc.",
+     "......c.c.c.c.c.................",
+     ".cccccc.c.c.c.c.c.c.c.c.ccc.....",
+     ".c........c...c.................",
+     "..c.X........................cc.",
+     ".cc..c...cccccc.......c...cc....",
+     ".c..cc...c.......ccc..c...c..c..",
+     ".........c.......c....c.ccc..ccc",
+     ".c.....c.........c....c........c",
+     "cc..c.cc.c.......c..ccc...c.....",
+     "c..cc.c..c.......c.......cc.....",
+     "1..c........................cc..",
+     "...........c...c..c.............",
+     ".cc......c...c....c..c.c.c.cc.c.",
+     "..c..c.....c...c.cc..c.c.c...Xc.",
+     "..c..c...c...c.........c.c......",
+     "..c..c.....c...c.....c........c.",
+     "..c..c...c...c..cccccc.c.c....c.",
+     ".....cc....c...c.......c.c.cc.c.",
+     ".........c...c.........c........"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/220_2.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Pyramid Trainer 3-2",
+     "Pyramid Trainer 3-1",
+     "Pyramid Trainer 3-3",
+     "Pyramid Trainer 3-4"
+    ],
+    "links": {
+     "0,23": [
+      3,
+      4,
+      20
+     ]
+    },
+    "moves": {
+     "25,9": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     },
+     "18,1": {
+      "m": "face",
+      "d": "r",
+      "s": 3
+     },
+     "4,16": {
+      "m": "face",
+      "d": "u",
+      "s": 3
+     },
+     "29,26": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "..........ccccc..c.c.c.cccc.ccc.",
+     "......c.........................",
+     ".ccc..c.........c.c.c.c.........",
+     ".c....c.c.....c..........cc.cccc",
+     ".c....c.c.....c..c.c.c.c........",
+     ".c..ccc.c.......................",
+     ".c......c.......c.c.c.c.........",
+     "........ccc.cc..........ccccccc.",
+     "c...c.......ccc.................",
+     "c.c.c.c..........cc.............",
+     "c.c.c.c..cc.ccc...c..c..........",
+     "....c.c..........Xc..c..........",
+     "........ccc.ccc...c..c..........",
+     "c.c.c.c...........c..c..........",
+     "c.c.c.c.ccc.......1..ccX........",
+     "..c...c.........................",
+     "..c..................cc...c.....",
+     "..c..c.c.c.cc.c...cc.....cc..c..",
+     ".cc..c.c.c....cX..c..c...c..cc..",
+     ".......c.c......ccc..ccc........",
+     ".....c........c........c.c.....c",
+     "cccccc.c.c....c...c.....cc..c.cc",
+     ".......c.c.cc.c..cc.....c..cc.c.",
+     ".......c............cc.....c....",
+     "...................c...c..ccccc.",
+     ".cccccc..c.......c...c..........",
+     ".c.......c....c...Xc...cc......c",
+     ".c.......c....c..c...c..c......c",
+     "........ccc........c...cc......c",
+     ".c............c..c...c..c......c",
+     ".c.......cccccc....c...cc......c",
+     ".........c.......c...c....cccc.."
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/220_3.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Pyramid Trainer 4-3",
+     "Pyramid Trainer 4-4",
+     "Pyramid Trainer 4-1",
+     "Pyramid Trainer 4-2"
+    ],
+    "links": {
+     "18,14": [
+      4,
+      4,
+      4
+     ]
+    },
+    "moves": {
+     "15,18": {
+      "m": "face",
+      "d": "r",
+      "s": 3
+     },
+     "18,26": {
+      "m": "face",
+      "d": "u",
+      "s": 3
+     },
+     "17,11": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     },
+     "23,14": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "..c.............................",
+     "..c..c.c.cc...........c.........",
+     ".cc..c.c..c..c...ccc..c.........",
+     ".......c..c..c...c....c.........",
+     ".....c....c.Xc...c....c....1....",
+     "cccccc.c..c..c...c..ccc.........",
+     ".......c.....cc..c..............",
+     ".......c........................",
+     "..c..................cc.....ccc.",
+     ".cc..c...c.cc.c...cc............",
+     ".c..cc...c....c...c..c...cc.ccc.",
+     ".........c......ccc..ccc........",
+     ".c.....c......c........cccc.ccc.",
+     "cc..c.cc.c....c...c.............",
+     "c..cc.cX.c.cc.c..cc.....ccc.....",
+     "...c............X...cc..........",
+     "..ccccc....c...c..ccccc.c...c.X.",
+     ".........c...c..........c.c.c.c.",
+     "...........c...cc......cc.c.c.c.",
+     "c.....c..c...c..c......c....c.c.",
+     "c.....c....c...cc......c........",
+     "c........c...c..c......cc.c.c.c.",
+     "c..........c...cc......cc.c.c.c.",
+     "ccc.cc...c...c....cccc....c...c.",
+     ".........c.c.c.cccc.ccc.........",
+     ".cccccc..................c......",
+     ".c......c.c.c.c..........c....c.",
+     ".c...............cc.cccc.c....c.",
+     ".........c.c.c.c........ccc.....",
+     ".c............................c.",
+     ".c......c.c.c.c..........cccccc.",
+     "................ccccccc..c......"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/220_4.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Pyramid Trainer 5-1",
+     "Pyramid Trainer 5-4",
+     "Pyramid Trainer 5-3",
+     "Pyramid Trainer 5-2"
+    ],
+    "links": {
+     "27,4": [
+      5,
+      4,
+      12
+     ]
+    },
+    "moves": {
+     "12,4": {
+      "m": "face",
+      "d": "u",
+      "s": 3
+     },
+     "30,16": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     },
+     "16,15": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     },
+     "7,14": {
+      "m": "face",
+      "d": "r",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     ".............cc....c...c........",
+     ".cccccc...cc.....c...c...c.cc.c.",
+     ".c........c..c.....c...c.c....c.",
+     ".c......ccc..ccc.c...c...c......",
+     "...............c...c...c......c.",
+     ".c........cX.....c...c...c....c.",
+     ".c.......cc........c...c.c.cc.c.",
+     "............cc...c...c..........",
+     "..ccccc.c...c.....c......c.c.c.c",
+     "........c.c.c.c..cc..c..........",
+     "........c.c.c.c..c..cc..c.c.c.c.",
+     "c.....c.....c.c............1....",
+     "c.....c.X........c.....c.c.c.c.c",
+     "c.......c.c.c.c.cc..c.cc........",
+     "c.......c.c.c.c.c..cc.c.c.c.c.c.",
+     "ccc.cc....c...c....c............",
+     "............ccc...........c.....",
+     ".c...............cc.......c..c.c",
+     ".c....c..cc.cccX..c..c...cc..c.c",
+     ".c....c...........c..c.........c",
+     "ccc.....ccc.ccc...c..c.......c..",
+     "......c...........c..c..cccccc.c",
+     ".cccccc.ccc..........cc........c",
+     ".c.............................c",
+     "..ccccc.ccc.ccc.................",
+     "..............................c.",
+     "c......c.................ccc..c.",
+     "c......c.cc.cccc.........c....c.",
+     "c......c.................c....c.",
+     "c......c.................c..ccc.",
+     "c..X...c.....X...........c......",
+     "..cccc..ccccccc................."
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/220_5.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Pyramid Trainer 6-5",
+     "Pyramid Trainer 6-2",
+     "Pyramid Trainer 6-4",
+     "Pyramid Trainer 6-1",
+     "Pyramid Trainer 6-3"
+    ],
+    "links": {
+     "27,11": [
+      6,
+      12,
+      28
+     ]
+    },
+    "moves": {
+     "3,30": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     },
+     "8,12": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     },
+     "13,30": {
+      "m": "face",
+      "d": "r",
+      "s": 3
+     },
+     "15,18": {
+      "m": "face",
+      "d": "u",
+      "s": 3
+     },
+     "11,5": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "..c........c...cc...c...ccc.ccc.",
+     ".cc..c...c...c..c.c.c.c.........",
+     ".c..cc.....c...cc.c.c.c.........",
+     ".........c...c......c.c..cc.cccc",
+     ".c.....c...c...c................",
+     "cc..c.cc.c...c..c.c.c.c.........",
+     "c..cc.c....c...cc.c.c.c.........",
+     "...c.....c...c....c...c.ccccccc.",
+     "............ccc....X.....c.c.c.c",
+     ".c...............cc.............",
+     ".c....c..cc.ccc...c..c..c.c.c.c.",
+     ".c....c...........c..c..........",
+     "ccc.....ccc.ccc...c..c...cXc.c.c",
+     "......c...........c..c..........",
+     ".cccccc.ccc..........cc.c.c.c.c.",
+     ".cX.............................",
+     "..ccccc...ccccc.........1.c.....",
+     "..........................c..c.c",
+     "c......c.................cc..c.c",
+     "c......cc.....c................c",
+     "c......cc.....c..........X...c..",
+     "c......cc...............cccccc.c",
+     "c......cc......................c",
+     "..cccc..ccc.cc.................c",
+     ".............................cc.",
+     ".cccccc..c.cc.c.......c...cc....",
+     ".c.......c....c..ccc..c...c..c..",
+     ".c.......c.......c....c.cccX.ccc",
+     "..............c..c....c........c",
+     ".c.......c....c..c..ccc...c.....",
+     ".c.......c.cc.c..c.......cc.....",
+     "............................cc.."
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/220_6.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Pyramid Trainer 7-5",
+     "Pyramid Trainer 7-4",
+     "Pyramid Trainer 7-2",
+     "Pyramid Trainer 7-3",
+     "Pyramid Trainer 7-1"
+    ],
+    "links": {
+     "24,16": [
+      7,
+      17,
+      17
+     ]
+    },
+    "moves": {
+     "27,27": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     },
+     "2,15": {
+      "m": "face",
+      "d": "r",
+      "s": 3
+     },
+     "25,20": {
+      "m": "face",
+      "d": "u",
+      "s": 3
+     },
+     "26,12": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     },
+     "19,8": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "..................................",
+     "..................................",
+     ".ccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccc...ccccccccccccccc",
+     "cccccccccccccc.......ccccccccccccc",
+     "cccccccccccc...........ccccccccccc",
+     "cccccccccc......c.c......ccccccccc",
+     "cccccccc.........N.........ccccccc",
+     "cccccccc......ccc.ccc......ccccccc",
+     "cccccccc...................ccccccc",
+     "cccccccc....ccccc.ccccc....ccccccc",
+     "cccccccc...................ccccccc",
+     "cccccccc..ccccccc.ccccccc..ccccccc",
+     "cccccccc...................ccccccc",
+     "cccccccccccccccccccccccccccccccccc",
+     "cccccccc...................ccccccc",
+     "cccccccccccccccccccccccccccccccccc",
+     "cccccc.......................ccccc",
+     "cccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/26_27_full.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Attendant",
+      "action": "EVENT",
+      "event": {
+       "world": "battle_pyramid",
+       "bp": "top"
+      }
+     }
+    ],
+    "moves": {
+     "17,11": {
+      "m": "face",
+      "d": "d"
+     }
+    },
+    "landings": [
+     [
+      17,
+      17
+     ]
+    ]
+   }
+  ],
+  "floor_names": [
+   "Floor 1",
+   "Floor 2",
+   "Floor 3",
+   "Floor 4",
+   "Floor 5",
+   "Floor 6",
+   "Floor 7",
+   "The Peak"
+  ],
+  "warp_world": "battle_pyramid",
+  "theme": "indoor",
+  "dark": {
+   "radius": [
+    2
+   ],
+   "radius_flag": "pyr_light"
+  },
+  "loot_world": "battle_pyramid",
+  "pyramid": {
+   "arrive": [
+    [
+     12,
+     20
+    ],
+    [
+     4,
+     20
+    ],
+    [
+     12,
+     4
+    ],
+    [
+     4,
+     20
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     12,
+     28
+    ]
+   ],
+   "exits": [
+    [
+     23,
+     0
+    ],
+    [
+     26,
+     6
+    ],
+    [
+     0,
+     23
+    ],
+    [
+     18,
+     14
+    ],
+    [
+     27,
+     4
+    ],
+    [
+     27,
+     11
+    ],
+    [
+     24,
+     16
+    ]
+   ]
+  },
+  "figure_floors": {
+   "Pyramid Trainer 1-3": 0,
+   "Pyramid Trainer 1-2": 0,
+   "Pyramid Trainer 1-1": 0,
+   "Pyramid Trainer 2-2": 1,
+   "Pyramid Trainer 2-3": 1,
+   "Pyramid Trainer 2-1": 1,
+   "Pyramid Trainer 3-2": 2,
+   "Pyramid Trainer 3-1": 2,
+   "Pyramid Trainer 3-3": 2,
+   "Pyramid Trainer 3-4": 2,
+   "Pyramid Trainer 4-3": 3,
+   "Pyramid Trainer 4-4": 3,
+   "Pyramid Trainer 4-1": 3,
+   "Pyramid Trainer 4-2": 3,
+   "Pyramid Trainer 5-1": 4,
+   "Pyramid Trainer 5-4": 4,
+   "Pyramid Trainer 5-3": 4,
+   "Pyramid Trainer 5-2": 4,
+   "Pyramid Trainer 6-5": 5,
+   "Pyramid Trainer 6-2": 5,
+   "Pyramid Trainer 6-4": 5,
+   "Pyramid Trainer 6-1": 5,
+   "Pyramid Trainer 6-3": 5,
+   "Pyramid Trainer 7-5": 6,
+   "Pyramid Trainer 7-4": 6,
+   "Pyramid Trainer 7-2": 6,
+   "Pyramid Trainer 7-3": 6,
+   "Pyramid Trainer 7-1": 6
+  }
  }
 }
