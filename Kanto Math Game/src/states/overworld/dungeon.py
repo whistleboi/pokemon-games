@@ -6082,6 +6082,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 if not os.path.exists(full):
                     return None
                 img = pygame.image.load(full).convert_alpha()
+                if spec.get("px"):   # ("px": the picture's pixels a tile, drawn true to size - Platinum's Villa furniture, 12-14)
+                    k = TILE / float(spec["px"])
+                    return pygame.transform.scale(img, (round(img.get_width() * k), round(img.get_height() * k)))
                 h = TILE * 2 if img.get_height() > img.get_width() * 1.2 else TILE + 14
                 return pygame.transform.smoothscale(img, (round(img.get_width() * h / img.get_height()), h))
             got = self._sprite(("pic", spec["pic"]), _make)

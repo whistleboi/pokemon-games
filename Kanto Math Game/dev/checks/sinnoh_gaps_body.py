@@ -716,5 +716,121 @@ check(sorted(_loose) == [481, 488] and _on and _moved and set(_mk) == {481, 488}
       f"Mesprit (Verity Cavern) and Cresselia (Fullmoon Island) flee when met and roam Sinnoh's routes at Lv 50: moving on as you go, on the Town Map, caught counts as done ({sorted(_loose)}, {_on}, {_moved}, {sorted(_mk)}, {_rolled}, {bool(_done)})")
 story.story_flags.clear(); story.story_flags.update(_sv); story.inventory.clear(); story.inventory.update(_iv); story.player_team = _team
 
+# ---- G6 part 1 (12-14): Platinum's small daily events (sinnoh_map_tools/s_g6_events.py)
+from src.world import lottery as _lo, news_press as _np, size_judge as _sj
+from types import SimpleNamespace as _NS
+import datetime as _dtm
+_sv, _iv, _team = dict(story.story_flags), dict(story.inventory), list(story.player_team)
+_jtv = next(p for p in _TMJ["JUBILIFE_CITY"]["rooms"]["house_0201"]["people"] if p["text"] == "Lottery clerk")["event"]
+story.story_flags.pop("loto_day", None); story.story_flags.pop("loto_day_sinnoh", None)
+_a = _lo.draw(story, _jtv["who"], _jtv["day_key"])
+_b = _lo.draw(story, _jtv["who"], _jtv["day_key"])
+check(_jtv["world"] == "lottery" and any("Loto Ticket number" in l for l in _a) and "already drawn" in _b[0] and not _lo.checked_today(story),
+      f"Jubilife TV's Loto-ID: today's number checked once a day, its own day apart from Goldenrod's ({_a[:2]}, {_b})")
+
+_npe = next(p for p in _TMJ["SOLACEON_TOWN"]["rooms"]["house_0301"]["people"] if p["text"] == "Reporter")["event"]
+story.story_flags.pop("news_press", None)
+_seen = _np.seen(g)
+_out = []
+_np.seen = lambda game, _s=_seen: [25]
+_np.event(_NS(game=g), _npe, [], lambda l: _out.extend(l))
+_want = story.story_flags["news_press"].get("want")
+story.player_team = [mk(387)]
+_np.event(_NS(game=g), _npe, [], lambda l: _out.extend(l))
+_still = any("Still no" in l for l in _out)
+story.player_team = [mk(387), mk(25)]
+_hs = story.inventory.get("HEART_SCALE", 0)
+_np.event(_NS(game=g), _npe, [], lambda l: _out.extend(l))
+_paid = story.inventory.get("HEART_SCALE", 0) == _hs + 1 and story.story_flags["news_press"].get("paid") == _dtm.date.today().toordinal()
+_o2 = []
+_np.event(_NS(game=g), _npe, [], lambda l: _o2.extend(l))
+story.story_flags["news_press"] = {"day": _dtm.date.today().toordinal() - 1, "want": 25}
+_o3 = []
+_np.event(_NS(game=g), _npe, [], lambda l: _o3.extend(l))
+check(_npe["world"] == "news_press" and _want == 25 and _still and _paid and "tomorrow" in _o2[0] and any("deadline" in l for l in _o3),
+      f"Solaceon's News Press: a seen Pokemon to bring that day; 3 Poke Balls and a Heart Scale; one a day; a missed day is lost ({_want}, {_still}, {_paid}, {_o2}, {_o3[:1]})")
+
+_rm = _TMJ["SINNOH_ROUTE_222"]["rooms"]["house_0201"]
+story.story_flags.pop("remoraid_record", None)
+_r1, _r2 = mk(224), mk(224)
+_r1.ivs = {k: 31 for k in ("HP", "ATTACK", "DEFENSE", "SPATK", "SPDEF", "SPEED")}
+_r2.ivs = {k: 5 for k in ("HP", "ATTACK", "DEFENSE", "SPATK", "SPDEF", "SPEED")}
+story.player_team = [mk(387), _r2]
+_nb = story.inventory.get("NET_BALL", 0)
+_o = []
+_sj.event(_NS(game=g), {}, [], lambda l: _o.extend(l))
+_small = story.inventory.get("NET_BALL", 0) == _nb
+story.player_team = [mk(387), _r1]
+_sj.event(_NS(game=g), {}, [], lambda l: _o.extend(l))
+_big = story.inventory.get("NET_BALL", 0) == _nb + 1 and story.story_flags["remoraid_record"] == 186
+check(_rm["people"][0]["event"]["world"] == "size_judge" and "N" in "".join(_rm["art"]) and _small and _big,
+      f"Route 222's east house: a Remoraid bigger than the record wins a Net Ball and sets the new record ({_small}, {_big}, {_o[-2:]})")
+story.story_flags.clear(); story.story_flags.update(_sv); story.inventory.clear(); story.inventory.update(_iv); story.player_team = _team
+
+# ---- G6 part 2 (12-14): the Villa in the Resort Area (src/world/villa.py; sinnoh_map_tools/s_g6_villa.py)
+from src.world import villa as _vi, battleground as _bg
+_sv, _iv, _mo = dict(story.story_flags), dict(story.inventory), story.money
+for _k in ("villa_owned", "villa_furniture", "villa_visitor"):
+    story.story_flags.pop(_k, None)
+_vr = _TMJ["RESORT_AREA"]["rooms"]["house_0201"]
+t = town("RESORT_AREA", "SINNOH_ROUTE_229"); frames(t, 3)
+t._go("house_0201", "OUT:0,0"); frames(t, 3)
+_byname = lambda txt: next(((xy, o) for xy, o in t.people.items() if isinstance(o, dict) and o.get("text") == txt), (None, None))
+_own_xy, _own = _byname("Villa owner")
+_tab_xy, _tab = _byname("Table")
+_bed_xy, _bed = _byname("Bed")
+check(getattr(t, "room", None) == "house_0201" and _own_xy == (10, 5) and t._shown(_own) and _tab_xy == (12, 7) and t._shown(_tab)
+      and _bed is not None and not t._shown(_bed),
+      f"the Villa: its owner and the table there before it's yours, no furniture yet ({getattr(t, 'room', None)}, {_own_xy}, {_tab_xy})")
+_o = []
+_vi.event(t, {"catalog": True}, [], lambda l: _o.extend(l))
+_vi.event(t, _own["event"], [], lambda l: _o.extend(l))
+check(story.story_flags.get("villa_owned") and not t._shown(_own) and "furniture catalog" in _o[0] and any("got the Villa" in l for l in _o),
+      f"the owner gives you the Villa ({_o[:1]}, {_o[-2:]})")
+_rows = [k for _, k in _vi.catalog_rows(story)]
+story.money = 100000
+_poor = _vi.buy(story, "BED")
+story.money = 3000000
+_sofa = _vi.buy(story, "SMALL_SOFA")
+check(len(_rows) == 10 and "MUSIC_BOX" not in _rows and "TABLE" not in _rows and "enough money" in _poor[0] and story.money == 2910000
+      and _vi.visitor(story) == "COUNTERPART" and any("Dawn" in l for l in _sofa),
+      f"the catalog: Platinum's 10 pieces at first, its prices; the Small Sofa brings Dawn that day ({len(_rows)}, {_poor}, {_sofa[-1:]})")
+_vi.buy(story, "RACK")
+_mb = "MUSIC_BOX" in [k for _, k in _vi.catalog_rows(story)]
+_locked = [k for k in _vi.FURNITURE if not _vi.unlocked(story, k)]
+from src.world import frontier as _fr
+for _f in _fr.SINNOH_FIVE:
+    story.story_flags[f"frontier_{_f}_best"] = 1
+story.story_flags["frontier_stower_silver"] = True
+story.story_flags["hall_of_fame_records"] = [{"region": "SINNOH"}] * 10
+story.story_flags["battleground_won"] = [f"battleground_x@{_n}" for _n in range(49)]
+story.story_flags["battleground_roark@2026-01-01"] = True
+_bgw = _bg.wins(story)
+story.story_flags["eggs_hatched"] = 30
+story.feat_counts = dict(getattr(story, "feat_counts", {}) or {}, SINNOH={"berries": 50, "steps": 300000})
+story.money = 3000000
+for _ in range(3):
+    for _, _k in _vi.catalog_rows(story):
+        _vi.buy(story, _k)
+check(_mb and set(_locked) == {"MUSIC_BOX", "POKEMON_BUST", "POKEMON_BUST_SILVER", "PIANO", "GUEST_SET", "WALL_CLOCK", "MASTERPIECE", "TEA_SET", "CHANDELIER"} - {"MUSIC_BOX"}
+      and _bgw == 50 and len(_vi.owned(story)) == 19 and story.money == 3000000 - 2500000 + 90000 + 127000 - 0 and _vi.visitor(story) == "CYNTHIA",
+      f"the unlocks (Frontier, a Silver Print, 10 Halls of Fame, 50 Battleground wins, 50 Berries, 30 Eggs, 300,000 steps) and all 20 pieces, $2,500,000 ({_mb}, {_locked}, {_bgw}, {len(_vi.owned(story))}, {story.money}, {_vi.visitor(story)})")
+t._go(None, "ROOM:house_0201"); frames(t, 3)
+t._go("house_0201", "OUT:0,0"); frames(t, 3)
+t.barred = {tuple(_b): bar for bar in t._bar_list if not t._bar_met(bar) and t._bar_here(bar) for _b in bar.get("tiles", [])}
+_shown_f = [o.get("text") for o in t.people.values() if isinstance(o, dict) and o.get("text") and t._shown(o)]
+_vis = [o.get("text") for o in (t.people.get((9, 5)) or {}).get("any", []) if t._shown(o)]
+check(len(_shown_f) == 23 and (18, 5) in t.barred and (12, 4) in t.barred and _vis == ["Cynthia"],
+      f"in the Villa: all 23 pieces stand where Platinum stands them, blocking their tiles; today's visitor waits at the table ({len(_shown_f)}, {_vis})")
+t.player = t.anim_from = (10, 8); t.anim = 0; t.facing = (0, -1)
+for _ in range(4):
+    frames(t)
+pygame.image.save(pygame.display.get_surface(), f"{S}/sinnoh_g6_villa.png")
+_ok = []
+_vi.event(t, {"piece": "PIANO"}, [], lambda l: _ok.extend(l))
+_vi.event(t, {"visitor": "MAYLENE_CANDICE"}, [], lambda l: _ok.extend(l))
+check("Champion" in _ok[0] and _ok[1].startswith("Candice") and len(_ok) == 4, f"a piece's own words, a pair's talk ({_ok[:2]})")
+story.story_flags.clear(); story.story_flags.update(_sv); story.inventory.clear(); story.inventory.update(_iv); story.money = _mo
+
 g.walk_towns = False
 print(f"##### {fails} failures")
