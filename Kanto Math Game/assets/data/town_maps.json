@@ -363047,7 +363047,8 @@
        "stages": [
         {
          "requires": [
-          "orre_beat_skrub"
+          "orre_beat_skrub",
+          "not:orre_part2"
          ],
          "flag": "orre_beluh_search",
          "lines": [
@@ -3075536,5 +3075537,143 @@
   },
   "people": [],
   "title": "Route 22 - three years ago"
+ },
+ "ORRE_SHOPPING_MALL": {
+  "art": [
+   "cccccccccccccccccccc",
+   "cccccccccccccccccccc",
+   "cccccccccccccccccccc",
+   "cccccccccccccccccccc",
+   "cccccccccccccccccccc",
+   "cccccccccccccccccccc",
+   "cccccccccccccccccccc",
+   "cccccccccccccccccccc",
+   "cccccccccADAcccccccc",
+   "ccccccccc...cccccccc",
+   "ccccccccc...cccccccc",
+   "ccccccccc...cccccccc",
+   "ccccccccc...cccccccc",
+   "ccccccccc...cccccccc",
+   "ccccccccBDDDBccccccc",
+   "cccccccccccccccccccc",
+   "cccccccccccccccccccc",
+   "cccccccccccccccccccc",
+   "cccccccccccccccccccc",
+   "cccccccccccccccccccc",
+   "cccccccccccccccccccc",
+   "cccccccccccccccccccc"
+  ],
+  "exits": {},
+  "buildings": {
+   "A": "mall",
+   "B": "cycle"
+  },
+  "people": [],
+  "signs": [],
+  "roofs": {
+   "_picture": {
+    "f": "orre_ground/140.png",
+    "at": [
+     0,
+     0
+    ]
+   },
+   "_signs_in_picture": true,
+   "_buildings_in_picture": true
+  },
+  "rooms": {
+   "mall": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccc",
+     "ccNNcNccNccNccNccNccNccNccNccNccc",
+     "ccmmcmccmccmccmccmccmccmccmccmccc",
+     "c...............................c",
+     "cN..............................c",
+     "c...............................c",
+     "c...............................c",
+     "c...............................c",
+     "c..................cccc.......c.c",
+     "c..................c.c........N.c",
+     "c..................c..........N.c",
+     "c.cc.cc.........................c",
+     "c.cc.cc.........................c",
+     "c.cc.cc.............cccc.cccc.c.c",
+     "c.............................c.c",
+     "c.cc.cc..Ncc........cccc.cccc...c",
+     "c.cc.cc...cc..................c.c",
+     "c.cc.cc.............cccc.cccc.c.c",
+     "c...............................c",
+     "c...............................c",
+     "ccccccccccccccccvcccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:10,8"
+    },
+    "buildings": {},
+    "people": [
+     "TM Shop (support)",
+     "TM Shop (attacks)",
+     "Battle Items",
+     "Training Goods",
+     "Poke Mart",
+     "Stone Shop",
+     "Gem Shop",
+     "Shiny Stylist",
+     "Decorations",
+     "Fossil Collector",
+     "Breeder",
+     "Move Tutor (Mall)",
+     "Card Dealer",
+     "Abra",
+     "Mega Stone Dealer"
+    ],
+    "signs": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/141.png",
+      "at": [
+       9,
+       10
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/141.png",
+      "at": [
+       9,
+       10
+      ],
+      "size": [
+       33,
+       23
+      ]
+     }
+    ]
+   }
+  },
+  "inside": {
+   "10,8": "mall"
+  },
+  "overheads": [
+   {
+    "kind": "picture",
+    "f": "orre_top/140.png",
+    "at": [
+     0,
+     0
+    ],
+    "size": [
+     20,
+     22
+    ]
+   }
+  ]
  }
 }

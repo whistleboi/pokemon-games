@@ -76,6 +76,51 @@
     ]
   },
   "figures": {
+    "ORRE_SHOPPING_MALL:Poke Mart": {
+      "sheet": "orre_npc_08.png"
+    },
+    "ORRE_SHOPPING_MALL:TM Shop (attacks)": {
+      "sheet": "orre_npc_19.png"
+    },
+    "ORRE_SHOPPING_MALL:TM Shop (support)": {
+      "sheet": "orre_npc_15.png"
+    },
+    "ORRE_SHOPPING_MALL:Battle Items": {
+      "sheet": "orre_npc_04.png"
+    },
+    "ORRE_SHOPPING_MALL:Training Goods": {
+      "sheet": "orre_npc_07.png"
+    },
+    "ORRE_SHOPPING_MALL:Gem Shop": {
+      "sheet": "orre_npc_19.png"
+    },
+    "ORRE_SHOPPING_MALL:Stone Shop": {
+      "sheet": "orre_npc_blonde.png"
+    },
+    "ORRE_SHOPPING_MALL:Mega Stone Dealer": {
+      "sheet": "orre_npc_18.png"
+    },
+    "ORRE_SHOPPING_MALL:Shiny Stylist": {
+      "sheet": "orre_npc_28.png"
+    },
+    "ORRE_SHOPPING_MALL:Breeder": {
+      "sheet": "orre_npc_06.png"
+    },
+    "ORRE_SHOPPING_MALL:Fossil Collector": {
+      "sheet": "orre_npc_24.png"
+    },
+    "ORRE_SHOPPING_MALL:Move Tutor (Mall)": {
+      "sheet": "orre_npc_pyrite_hotel.png"
+    },
+    "ORRE_SHOPPING_MALL:Card Dealer": {
+      "sheet": "orre_trainer_gentleman.png"
+    },
+    "ORRE_SHOPPING_MALL:Decorations": {
+      "sheet": "orre_trainer_engineer.png"
+    },
+    "ORRE_SHOPPING_MALL:Abra": {
+      "sheet": "orre_pokemon_abra_line.png"
+    },
     "ORRE_BATTLE_FRONTIER:Cooltrainer Chaz": {
       "sheet": "orre_trainer_cooltrainer_m.png"
     },
