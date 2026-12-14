@@ -31,7 +31,7 @@ the menu era (questions 4).
 - 4 Galar has its own start at Postwick, its own team and storage; the menu-era Galar is retired once the walked one
   replaces it. 5 Everything: story, post-game, Champion Tournament, Battle Tower.
 - 6 Built: **Dynamax / Gigantamax**, **Max Raid dens on the Wild Area** + **Wild Area weather changes the wild
-  Pokemon**, **Rotom Bike**. Not for now: Camp / curry, Watts / Digging Duo.
+  Pokemon**, **Rotom Bike**. Not for now: Camp / curry, Watts. The Digging Duo dig at Bridge Field for $1000 (12-08, galar_dig.py, Galar 2: Sword's second Drake fossil) until Watts are built.
 - 7 Tiles are **2 m outdoors, 1 m in rooms and Gyms**; the measurement picture (Postwick at 2 m) is shown before the pilot.
   8 The Wild Area is cut by its named zones. 9 The Galar dex (400).
 - 10 Helper galar-2 on step 0 (brief: side-session-notes/galar2_step0_brief.md). 11 Jordan gathers sheets; exact names
@@ -332,6 +332,61 @@ walkable with its mission (feedback walkable Gyms), music, Journal chapter (Jour
   -> Urshifu, Diglett hunt, Max Soup), **Crown Tundra** (Freezington, Peony, Calyrex + steed, legend clues, Dynamax
   Adventures, the Galar Star Tournament). After the main story, as Hisui's Daybreak.
 
+## Canon gaps (12-14 audit: GALAR_GAPS_12-14.md; Jordan's picks: GAP_DECISIONS_1213.md "Galar (12-14 audit)")
+HELD: build nothing until the current regions finish and the hub sends "go" (memory rotation). Order: quick and one-batch
+items first, multi-batch last. Each batch: its own suite `galar_g<N>` (tell Checks first).
+How they run (Jordan 12-14 via the hub): shared engine pieces come from Systems first and Galar only hooks in (never
+change battle.py for them). Small batches are bundled: one tip and one full check run per bundle. Checks come in two
+levels: while building, only the new checks of the part in hand; the full Galar suites plus any shared suite whose code
+was touched run once, just before the tip. The hub runs the cross-region guard at each merge.
+Tips: A = G1 (all but the catch cap) + G2 + G3; B = G4 + G5 + G6; C = G7 + the badge catch cap (waits on Systems S11
+catch hooks); D = G8 + G9 + G10; then G11, G12, G13, G14 and G15 each their own tip (each of these may take two batches).
+Waits on Systems: C on S11 (catch hooks: marks on catch, the cap); G12's crystal raids and G14 on S10 (N-against-one,
+4-on-1 raids on the Max Lair's partner engine); G2's Team Yell cheers use S9's timed boosts if they land first (else the
+Opal quiz hook). S12 (Agile/Strong, Frostbite/Drowsy) is Hisui's, nothing of Galar's waits on it.
+Kept as is (Jordan 12-14): the Diglett hunt at 30 (canon 151), the Swords of Justice footprints at 20 (canon 50). Where
+Jordan ticked both full and light (marks, Dynamax, Alcremie) the full one is built. Still out: online raids, trades and
+Battle Stadium, Rotom Rally's board, the Boutique and the Hairdresser (shop rule).
+- [ ] G1. Quick fixes: Heavy-Duty Boots in Galar Mine (20,19) and the Absorb Bulb hidden on Route 5 (120,27) - both items
+      exist now - and Stow-on-Side's Cracked Pot ball (32,52); the Fire tracksuit man's TM Acrobatics (Stow-on-Side) and Team Yell's TM Snarl grunt (moved off the
+      Leader); the trial Slowpoke's +6 Speed (Isle trial 1); the Frosmoth trade's nickname; the badge catch-level cap (Lv
+      20 etc., as Shield: over the cap a wild Pokemon can't be caught; built in tip C on S11); the Weald's second wild table after the title (Lv
+      45-47; check first how "early" handles it).
+- [ ] G2. Small scenes and people: Team Yell's cheers in Eric's battles (mid-battle boosts on the Opal quiz's hook), the
+      Champion Cup's opening walk-out, Sonia's crash outside Ballonlea's stadium, Bede vs Hop in the Wild Area, the
+      Milo / Nessa / Kabu send-off after Motostoke; Route 8's Falinks patrols (walking groups, src/dungeon/npc.py);
+      swimmers on water, not shores; the unplaced battle themes (Hop 2 / Marnie 2, Eternatus 3, Mustard 2, Legend 1-3).
+- [ ] G3. Gifts and trades: Wyndon's Rotom Catalog (rotom_change in src/pokemon/forms.py, Unova's), Paula's Old Letter
+      errand and Frank's Choice Scarf, the Applin lend (Shield's Sweet Apple), Spikemuth's Mr. Mime-for-Obstagoon trade
+      (check), Galarica Cuff / Wreath (Galarian Slowpoke evolves), Hyde's Porygon.
+- [ ] G4. Post-game desks: the Battle Tower's rental teams and ranks, the tower's second counter (find what it sells),
+      Marnie's daily rematch, the Maximizers' credits.
+- [ ] G5. Crown Tundra extras: the Galarian birds' own moves, untying Calyrex from its steed (the Reins), the Regi
+      rematches at Peony's ring, full Star Tournament teams (the file's TRID_*_ST), Peony's calls.
+- [ ] G6. Sword's own tables: Sword's encount tables from pkNX / Serebii (we hold only Shield's file) replacing the
+      swapped pairs in galar_version_pools.py; hidden items by version (a when-flag; Sword's Route 6 Fossilized Dino).
+- [ ] G7. Marks and titles: weather / time / personality / rare marks on wild Pokemon, the title in battle, the Mark
+      Charm from Peonia (Crown Tundra).
+- [ ] G8. Alcremie: the seven sweets (Hammerlocke's Strawberry Sweet ball back), the spin rule for its 63 forms, the
+      Battle Cafe's daily battles giving sweets. (Sprites: Alcremie's forms if the dex art lacks them.)
+- [ ] G9. Gym uniforms on the player's sheet (Sprites lane makes them first) + a League Card editor (background, pose,
+      text) beside today's rare-card collection.
+- [ ] G10. Pokemon Jobs, offline: the Center PC's job board (Shield's jobs, durations, Exp. and item rewards), no online part.
+- [ ] G11. Watts (may take two): a Watts wallet, dens and Wishing Pieces pay Watts, the Watt Traders' daily stock (TRs,
+      items), the Digging Duo for Watts (src/world/galar_dig.py), the Rotom Bike upgrades. Before G13's Cram-o-matic.
+- [ ] G12. Dynamax in full (may take two): Dynamax Level 0-10 + Dynamax Candy, Max Soup's G-Max Factor (Isle), the
+      Dynamax Crystals' raids, Isle / Tundra trainers who Dynamax (now narrated).
+- [ ] G13. Isle of Armor extras (two batches): the Cram-o-matic (Watts), Restricted Sparring (the Dojo's single-type
+      tower), Armorite Ore + its tutor + the Diglett gifts, the daily Dojo rematches, Lady Clear / Regina.
+- [ ] G14. Battle forms (two batches): a raid-style 2-v-1 / 4-v-1 form on the Max Lair's partner engine - Motostoke's
+      wild-plus-trainer battles (galar.py's Motostoke mission), the post-game stadium battles as 4-player Max Raids, the
+      Eternamax raid with Zacian and Zamazenta beside you.
+- [ ] G15. Camp and curry (two batches): a Camp button on walked Galar maps outside towns, the play scene, curry from
+      berries and ingredients (151 curries, the Curry Dex), Exp. / friendship / healing, visitors' camps; replaces the
+      menu-era src/states/camp.py for Galar.
+- Sprites lane: Galar's stand-ins (PEOPLE_SHEETS_NEEDED.md: Peony, Peonia, the Mayor, Mustard, Rail Staff, Team Yell);
+      the Gym uniforms on the player's sheet (before G9).
+
 ## Where Galar stands (12-07)
 - Done 12-07: galar-2's f5df22fff + c25f9e789 merged (galar_story's 75 was galar-2's older base; the fresh import is
   committed - Jordan "Update for all": swfs reads the v1.3.2 update since 12-06 17:43, so 14 early maps changed; the DLC
@@ -376,9 +431,24 @@ walkable with its mission (feedback walkable Gyms), music, Journal chapter (Jour
   lights, the Star Tournament's full rosters (two Pokemon each), stand-in looks for Peony / Peonia / Mayor.
   Cleanups waiting: build_dlc's old CROWN_TUNDRA menu step and DYNA_TREE_HILL (Journal's), dungeon_routes'
   SPLIT_DECISION_RUINS. Possible bug: a rider Calyrex's name shows "ICE_RIDER CALYREX - ICE RIDER" (form label).
-- Next, in order: (1) merge galar-2's Max Lair when it's handed over; (2) Isle / Tundra cameras from the v1.3.2 update's
-  area_resident (they use the Wild Area's now); (3) the unidentified sheets in sources/galar (contact sheet 5, 11, 15,
-  17, 19/20, 24, 34-36: ask Jordan).
+- 12-08: (1) Max Lair merged, (2) Isle / Tundra cameras: nothing to read (7d3c70968), (3) the sheets placed from Jordan's
+  numbers (f15d9f380) - all done. Then (main 3ad010f0f): the playthrough's marker gaps closed (a new game to Leon in one
+  stretch, 0 stuck, 0 gaps), the rider Calyrex label, Shield's battle themes (galar-2). Done 12-08 (main f71660c93, galar-2's galar_update.py): the v1.3.2 people
+  who don't walk yet (Klara / Avery at Wedgehurst Station, the Star Tournament Leaders in Wyndon Stadium, the lab's DLC
+  stands, a Battle Tower regular; the tower's second counter left out - the file doesn't say what it sells). Open: battle themes still unplaced (Hop 2 / Marnie 2, Eternatus 3, Mustard 2, the DLC's
+  Legend 1-3: keyed by number only); people sheets as Jordan's Gemini sheets come (PEOPLE_SHEETS_NEEDED.md).
+  12-08 later: Jordan's first Gemini sheets in - Magnolia, Sordward, Shielbert, League Staff (galar_people.gemini() keys the
+  backdrop out, 1024 -> 64 px frames); the Battle Tower's TM seller (z_bt0101_SHOP_WAZA_04) from Bulbapedia's page, ten TMs
+  for money. Next Gemini sheets: Ball Guy, Hop's mum, Hop's grandparents, Honey, a League Staff woman.
+
+- 12-09 loose ends: the Isle's seas walkable (3e6f24dfa), the Isle's 57 item balls (d2fb41e27, Feat swaps f58e8e5b8), the
+  water-locked balls - Lake of Outrage, two islands, Mine No. 2 (2a735c5b0), galar_live3d_quick (e4088ace1). Then the Crown
+  Tundra's 68 item balls at Shield's spots (contents + spots from Serebii's PokeEarth pages - Bulbapedia's leave them blank;
+  TRs on the ItemRare balls), the Cracked / Chipped Pot added (Sinistea -> Polteageist), the Tunnel to the Top's lower half
+  joined by one opened slope tile, Feat swaps Close Combat -> Superpower, Brave Bird -> Dual Wingbeat, Outrage -> Draco
+  Meteor, Hydro Pump -> Surf. Left out: TR44 Cosmic Power by the Max Lair (no such TM), the Shrine's King's Rock (inside).
+  Still open: Gym puzzles (narrated), missing items/mechanics (Rotom Catalog, Strawberry Sweet, Dynamax Crystals...),
+  sprites, unplaced battle themes.
 
 ## People (fan 2D walking sheets; Jordan supplies or picks)
 Already in `sources\galar` (Zender1752, "free use, credit appreciated" - check each page): player M (Victor) + F
@@ -393,15 +463,15 @@ trPokemonbreederF / M, trPostman, trReporter (source to note). Battle portraits:
 | Hop | rival | yes |
 | Leon | Champion | yes (check terms) |
 | Mum; Hop's mum + grandparents | Postwick | **need** |
-| Professor Magnolia | Route 2 | **need** |
+| Professor Magnolia | Route 2 | yes (12-08, Gemini) |
 | Sonia | assistant -> professor | yes (2 looks) |
 | Marnie | rival | yes |
 | Bede | rival -> Fairy Leader | yes (12-06) |
 | Chairman Rose, Oleana | Macro Cosmos | yes |
 | Milo, Nessa, Kabu, Allister (Sh) / Bea (Sw), Opal, Melony (Sh) / Gordie (Sw), Piers, Raihan | Gym Leaders | all yes (12-06: Jordan's sheets) |
 | Team Yell grunts M / F | Marnie's fans | yes (12-06) |
-| Macro Cosmos staff, League Staff, Gym Trainers, Rail Staff | story / Gyms | **need** (Rail Staff stand-in today) |
-| Sordward, Shielbert | post-game | **need** |
+| Macro Cosmos staff, League Staff, Gym Trainers, Rail Staff | story / Gyms | League Staff (man) yes 12-08 (Gemini); rest **need** |
+| Sordward, Shielbert | post-game | yes (12-08, Gemini) |
 | Ball Guy, Cara Liss, Digging Duo, Boutique / Hairdresser clerks, Battle Tower staff | services | **need** |
 | Center nurse + Mart clerk (Galar uniforms) | Centers | **need** |
 | Classes: Youngster, Lass (yes), Hiker, Backpacker, Worker, Pokemon Breeder (yes), Fisher F (yes), Gentleman (yes), Madame (yes), Model (yes), Cameraman (yes), Reporter (yes), Doctor (yes), Dancer F (yes), Cafe Master (yes), Postman (yes), Schoolkids, Musician, Police, Swimmers, office workers | trainers / townsfolk | partly |
@@ -412,7 +482,7 @@ Exact names and who stands where come from the file (0h) before Jordan is asked 
 - **Battle backgrounds, the game's way:** Shield's own battle stages `a_btl01-41` live, else the field behind you. -> yes.
 - **Trainer battle portraits:** Showdown's Gen 8 set (credited). -> yes.
 - **Overworld sprites, no stand-ins:** People above; none left at close (Team Yell / Rail Staff today).
-- **Own music:** Shield's area BGM (0g). -> yes (12-07, main d559d51ac: dev/builders/galar_music.py, 41 tracks, 32 maps + 101 rooms + Center/Lab/Gym lobby; battle themes still to find - another bank's battle state).
+- **Own music:** Shield's area BGM (0g). -> yes (12-07, main d559d51ac: dev/builders/galar_music.py, 41 tracks, 32 maps + 101 rooms + Center/Lab/Gym lobby; battle themes: galar-2's, main 3ad010f0f - 31 themes + 3 fanfares by kind / name / legend / room, Dynamax crowd versions).
 - **12-07 checklist audit, still open:** ~~Champion Cup rematches~~ (done 12-07, main 84636c2a6: src/world/galar_cup.py, galar_cup 27; 12-07 later: rare League Cards unlock the special Trainers, desk invitations, Hop Gigantamaxes his Corviknight (Shield marks it), the 15 Challengers' own pictures from their models - galar_cup 37), ~~old menu entries~~ (done 12-07, b7cd3f2bc), stand-ins (Peony, Mayor, Mustard: part), canon checker (?), canon_species_galar (part), turn-by-turn Leaders/Leon check (part).
 - **Live 3D from the game's models:** 0b-0e. -> yes.
 - **Centers / Marts, one builder, own people:** SwSh's Center holds the Mart counter: one builder from `a_*_pc0101`,
@@ -423,7 +493,7 @@ Exact names and who stands where come from the file (0h) before Jordan is asked 
 - **Old menu buttons cleared:** menu-era Galar retired once replaced.
 - **Story gates checked:** badges, endorsement, Wild Area dens' star levels by badges, `galar_gates`.
 - **Canon content checker:** trainers / teams, items, hidden items, wild tables vs the file (`galar_canon`).
-- **Scripted playthrough to Champion:** Postwick to Leon, stretches from saves, 0 stuck.
+- **Scripted playthrough to Champion:** Postwick to Leon, stretches from saves, 0 stuck. -> DONE 12-08 (galar_playthrough, region/galar 82df42a80; notes galar_check/PLAYTHROUGH.md); GALAR to guide.WALKED_REGIONS via region-journal.
 - **Post-title events played:** Sordward / Shielbert, the Weald legend, Hop.
 - **League rematch / Gym Leader rematches:** the Champion Tournament (no level scaling). -> yes.
 - **Battles turn by turn:** Hop, a Gym Leader, Eternatus, Leon, a raid (if picked).
@@ -446,4 +516,5 @@ Exact names and who stands where come from the file (0h) before Jordan is asked 
 - Sprites: ~25 named people without sheets.
 
 ## Parked / out of scope
-- Camp / curry, Pokemon Jobs, Rotom Rally, League Card customising, online raids - unless questions 6 picks them.
+- Rotom Rally, online raids, trades and Battle Stadium. (Camp / curry, offline Pokemon Jobs and League Card customising
+  were picked 12-14: "Canon gaps" G9, G10, G15.)

@@ -136,10 +136,23 @@ lap("Arven")
 
 print("57) Starfall Street: Clive (Clavell) at the doors, Penny in the schoolyard, the office, Penny's TM169")
 check(all(flags.get(f) for f in ("pd_giacomo", "pd_mela", "pd_atticus", "pd_ortega", "pd_eri")), "all five Team Star squads beaten")
-k = talk_event(AC, "paldea_clavell")
-settle(100)
-check(flags.get("pd_clive") and "after dark" in heard().lower() and type(g.current_state).__name__ not in BATTLES,
-      f"Clive at the doors: Cassiopeia waits in the schoolyard, no battle ({k}) {said[-2:]}")
+
+
+def walk_in(area, frm, to, n=400):
+    """Open the map at frm, then stand on to (a zone scene starts on the tile you stand on): settle."""
+    st = town(area, frm)
+    settle(30)
+    st = g.current_state
+    st.player = tuple(to)
+    settle(n)
+    return g.current_state
+
+
+walk_in(AC, (47, 72), (47, 65))   # (12-14: walking up to the doors, you're stopped two tiles under Clive and he speaks)
+st = g.current_state
+check(flags.get("pd_clive_met") and flags.get("pd_clive") and "after dark" in heard().lower()
+      and type(st).__name__ not in BATTLES and tuple(st.player) == (47, 62),
+      f"Clive at the doors: you stop under him, Cassiopeia waits in the schoolyard, no battle {getattr(st, 'player', None)} {said[-2:]}")
 st = town(AC, beside(town(AC, (47, 62)), spot_of(g.current_state, "Clive") or (47, 60)))
 check(talk(st, "Clive") and "schoolyard" in heard().lower(), f"Clive again: the schoolyard {said[-1:]}")
 heal()
@@ -173,9 +186,14 @@ _won = " ".join(__import__("src.world.story_events", fromlist=["EVENTS"]).EVENTS
 check(flags.get("pd_star_office") and "starfall" in _won and "hacked" in _won,
       f"the Director's office: Penny owns up ({k}) {said[-2:]}")
 _tm169 = story.inventory.get("TM169", 0)
-k = talk_event(AC, "paldea_penny_tm")
-check(flags.get("starfall_street_complete") and story.inventory.get("TM169", 0) == _tm169 + 1,
-      f"Penny's TM169 on the stairs; Starfall Street complete ({k}) {said[-1:]}")
+said.clear()
+walk_in(AC, (47, 70), (47, 72), n=200)   # (12-14, as in Scarlet: out of the Academy, Penny calls)
+check(flags.get("pd_penny_call") and "school stairs" in heard().lower() and not flags.get("starfall_street_complete"),
+      f"out of the Academy: Penny calls - meet at the school stairs {said[-2:]}")
+walk_in(AC, (47, 112), (47, 106), n=600)   # (down at the stairs: she tells how "Hasta la vistar" began, runs up them)
+check(flags.get("starfall_street_complete") and story.inventory.get("TM169", 0) == _tm169 + 1
+      and "hasta la vista" in heard().lower() and "star" in heard().lower(),
+      f"Penny at the school stairs: Hasta la vistar, TM169; Starfall Street complete {said[-3:]}")
 shot("p44_starfall")
 lap("Starfall Street")
 gs_write_save(17)

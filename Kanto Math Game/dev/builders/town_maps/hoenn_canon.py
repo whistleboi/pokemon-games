@@ -385,6 +385,100 @@ def _tvs(maps):
                                                          "event": {"world": "hoenn_tv", "tv": f"{area}:{rk}"}}
 
 
+# Hoenn G9 part 2 (12-14): Omega Ruby / Alpha Sapphire's four Contest Halls. Lilycove keeps Emerald's own lobby; Slateport,
+# Verdanturf and Fallarbor (Emerald's Battle Tents stand there) get the same lobby (Ruby and Sapphire built all four halls
+# from Lilycove's: Emerald map 13_4), reached by the Contest Hall guide at the Tent's counter. Each lobby: the reception
+# (the town's Contest Hall), a few visitors in our own words, and by the door the fans who wait after a contest with gifts
+# (src/world/spectacular.py). The Lilycove lobby's doors up to its stage hall stay Lilycove's own.
+HALL_FOLK = {
+    "SLATEPORT_CITY": {"14,2": "Prize desk",
+                       "3,4": ("Sailor fan", "I sail back to Slateport for every Contest. The sea air makes the Water types sparkle!"),
+                       "8,7": ("Market shopper", "I bought a scarf at the market for my Pokemon. If it matches the Contest, the audience loves it!"),
+                       "23,8": ("Combo coach", "Some moves follow others well. Use the right one next turn and the audience gives you three more hearts!"),
+                       "26,5": ("Shy entrant", "Normal Rank first... then Super, Hyper and Master. One win at a time!")},
+    "VERDANTURF_TOWN": {"14,2": "Prize desk",
+                        "3,4": ("Wind lover", "The wind here is so gentle. My Pokemon's coat stays beautiful all day."),
+                        "8,7": ("Repeat watcher", "Using the same move twice in a row? The audience gets bored and you lose a heart!"),
+                        "23,8": ("Mega dreamer", "When the audience is wildly excited, a Pokemon holding its Mega Stone Mega Evolves on stage!"),
+                        "26,5": ("Quiet grandpa", "I come to watch the young ones. Every Contest is a little festival.")},
+    "FALLARBOR_TOWN": {"14,2": "Prize desk",
+                       "3,4": ("Ash-dusted girl", "The volcanic ash got on my Pokemon's fur... a little grooming and it's Contest-ready!"),
+                       "8,7": ("Startle survivor", "Some moves startle the Pokemon that went before them. Going last can be scary!"),
+                       "23,8": ("Order thinker", "The best appeal last turn goes first next turn. Some moves change the order, too."),
+                       "26,5": ("Professor's helper", "Prof. Cozmo says even meteorites look pretty under the stage lights.")},
+}
+HALL_FAN = (13, 10)
+HALL_COSPLAY = (5, 10)
+HALL_BLENDERS = ((23, 5), (27, 5), (23, 9), (27, 9))
+
+
+def _contest_halls(maps):
+    import copy
+    lily = ((maps.get("LILYCOVE_CITY") or {}).get("rooms") or {}).get("contest_lobby")
+    if not lily:
+        return
+    fan = {"text": "Fans", "action": "EVENT", "event": {"world": "spectacular", "fans": True, "lines": []},
+           "condition": ["world:spectacular:fans"]}
+    for key, folk in HALL_FOLK.items():
+        m = maps.get(key)
+        tent = ((m or {}).get("rooms") or {}).get("tent")
+        if not tent:
+            continue
+        old = [(x, y) for y, r in enumerate(lily["art"]) for x, c in enumerate(r) if c == "N"]
+        old_people = dict(zip(old, lily["people"]))
+        room = copy.deepcopy(lily)
+        rows = [list(r) for r in room["art"]]
+        people, moves = [], {}
+        for (x, y) in old:
+            k = f"{x},{y}"
+            if k in folk or (x, y) == (15, 2):
+                who = folk.get(k)
+                if (x, y) == (15, 2):
+                    who = "door:contest"
+                elif who == "Prize desk":
+                    who = old_people[(x, y)]
+                else:
+                    who = {"text": who[0], "action": "EVENT", "event": {"lines": [who[1]]}}
+                people.append(who)
+                if k in lily.get("moves", {}):
+                    moves[k] = lily["moves"][k]
+            else:
+                rows[y][x] = "."   # (every visitor's spot in 13_4 is open floor in Emerald: checked 12-14)
+        for y, r in enumerate(rows):   # (the doors up to Lilycove's stage hall: not in these towns)
+            for x, c in enumerate(r):
+                if c == "<":
+                    rows[y][x] = "c"
+        room["art"] = ["".join(r) for r in rows]
+        room["people"], room["moves"] = people, moves
+        room["exits"] = {"n": tent["exits"]["n"]}
+        room["title"] = "Contest Hall"
+        m["rooms"]["contest_lobby"] = room
+        tent["people"] = [{"text": "Contest Hall guide", "action": "EVENT",
+                           "event": {"world": "spectacular", "lobby": "contest_lobby",
+                                     "lines": ["The Contest Hall is right through here. Good luck on stage!"]}}
+                          if q == "door:contest" else q for q in tent["people"]]
+    for key in list(HALL_FOLK) + ["LILYCOVE_CITY"]:
+        room = (((maps.get(key) or {}).get("rooms") or {}).get("contest_lobby"))
+        if room:
+            _F._put(room, "N", "people", [[HALL_FAN[0], HALL_FAN[1], dict(fan)]])
+            # (G9 part 4: the Berry Blenders on the lobby's four tables - each a sign that starts the Blender)
+            for bx, by in HALL_BLENDERS:
+                if room["art"][by][bx] != "c":
+                    continue
+                room["art"][by] = room["art"][by][:bx] + "!" + room["art"][by][bx + 1:]
+                spots = [(cx, cy) for cy, row in enumerate(room["art"]) for cx, c in enumerate(row) if c == "!"]
+                room.setdefault("signs", []).insert(spots.index((bx, by)), ["A Berry Blender. Blend Berries with the people here!"])
+                room.setdefault("sign_events", {})[f"{bx},{by}"] = {"text": "Berry Blender", "action": "EVENT",
+                                                                     "event": {"world": "spectacular", "blender": True}}
+            # (G9 part 3: Cosplay Pikachu - its giver after your first contest, then the Breeder who changes its costume)
+            _F._put(room, "N", "people", [[HALL_COSPLAY[0], HALL_COSPLAY[1], [
+                {"text": "Pikachu lover", "action": "EVENT", "event": {"world": "spectacular", "cosplay": "gift", "lines": []},
+                 "condition": ["world:spectacular:cosplay_gift"]},
+                {"text": "Costume Breeder", "action": "EVENT", "event": {"world": "spectacular", "cosplay": "change", "lines": []},
+                 "condition": ["world:spectacular:cosplay_owner"]}]]])
+
+
+
 def _emerald_paths(maps):
     """H7 layout review (Jordan 11-24): ground you can walk in Emerald that was wall in ours.
     - Routes 111 and 115: the mountain tops past Emerald's muddy slopes ('7': up them on the Bicycle) - "a bike path up to
@@ -824,6 +918,27 @@ def _seabeds(maps):
                  figure_floors=on)
 
 
+def _oras_scenes(maps):
+    """Story scenes played as ORAS plays them (G10, 12-14: oras_cast.py, from hoenn_oras_scenes.json - Omega Ruby's own
+    steps; our 2D sheets, our own words). Each replaces the cast of one of our scenes, keeping its trigger, condition
+    and flag."""
+    from . import oras_cast as _oc
+    m = maps.get("LITTLEROOT_TOWN")
+    if m:
+        # Littleroot (zone 6, script 12): Mom stops you at the edge of town after your first Pokemon, walks up, has her
+        # say, then runs back home (ORAS shows off the Running Shoes here). Doors: your house, the rival's, the Lab.
+        f = _oc.fit([((94, 171), (5, 8)), ((106, 171), (14, 8)), ((96, 183), (7, 16))])
+        cast = _oc.cast(6, 12, f, {6: "b2_mom.png"}, {
+            1: ["Mom: {player_name}! Wait a moment!"],
+            2: ["Mom: {player_name}! Did you meet the Professor? And you've got a Pok\u00e9mon of your own!"],
+            5: ["Mom: I'm so proud of you. Just don't push yourself too hard. Come home whenever you need a rest!"],
+        }, pick={"gender": 0}, start={6: (5, 9)})
+        for sc in m.get("scenes") or []:
+            if sc.get("flag") == "hoenn_mom_sendoff":
+                sc["cast"] = cast
+                sc["oras"] = [6, 12]
+
+
 def apply(maps):
     _slateport_sub(maps)
     _museum_queue(maps)
@@ -851,6 +966,7 @@ def apply(maps):
     _wallace_131(maps)
     _jagged_lookout(maps)
     _h7(maps)
+    _oras_scenes(maps)
     for key, floor, room, x, y, who in PEOPLE:
         m = maps.get(key)
         if m:
@@ -898,3 +1014,4 @@ def apply(maps):
         p["people"][i] = list(more) + (had if isinstance(had, list) else [had])
     _seabeds(maps)
     _route110_grunts(maps)   # (after PEOPLE: two of the five are placed there)
+    _contest_halls(maps)   # (G9 part 2: the Contest Hall lobbies)

@@ -2771,7 +2771,16 @@ CLIVE = [("pd_clive_%s.png" % s, c) for s, c in SIDES]   # (F12 12-14, Bulbapedi
 _add(AC, 47, 60, [_ev("Clive", "sheet:" + sh, "paldea_clavell", _STARS + ["not:pd_clive", c]) for sh, c in CLIVE] +
      [_say("Clive", "Clive: The schoolyard, after dark. Cassiopeia's waiting!", _look="sheet:" + sh,
            condition=["pd_clive", "not:pd_penny", c]) for sh, c in CLIVE])
-YARD = AC["rooms"]["schoolyard"]
+# (12-14, 12. Paldea's look: talked to from below, you stood over him and only his hair showed. Walking up to the doors
+#  you're stopped two tiles under him, a free tile between, and he speaks from there: both in view, as in Rika's scene)
+_CLIVE_YOU = (47, 62)
+for sh, c in CLIVE:
+    AC.setdefault("scenes", []).append({
+        "trigger": {"zone": [44, 61, 50, 66]}, "condition": _STARS + ["not:pd_clive", c], "flag": "pd_clive_met",
+        "cast": [{"you": [list(_CLIVE_YOU)], "face": "u"},
+                 {"person": "Clive", "path": [[47, 60]], "face": "d"}],
+        "then": "event:paldea_clavell"})
+YARD =AC["rooms"]["schoolyard"]
 _add(YARD, 59, 54, [
     _ev("Penny", PENNY, "paldea_penny", ["pd_clive", "not:pd_penny"]),
     _say("Penny", "Penny: The Director wants you in his office.", _look=PENNY, condition=["pd_penny", "not:pd_star_office"])])
@@ -2812,9 +2821,26 @@ for sh, c in SIDES:
                 [{"as": 5 + k, "leave_path": [[_BSPOTS[k][0], _BSPOTS[k][1] - 9]]} for k in range(5)]})
 _add(OFFICE, 9, 6, [_ev("Director Clavell", "sheet:" + sh, "paldea_star_office", ["pd_star_gather", "not:pd_star_office", c])
                     for sh, c in CLAVELL])
-_add(AC, 45, 100, [
-    _ev("Penny", PENNY, "paldea_penny_tm", ["pd_star_office", "not:starfall_street_complete"]),
-    _say("Penny", "Penny: See you around, okay?", _look=PENNY, condition=["starfall_street_complete"])])
+# Penny's call and the school stairs, as in Scarlet (F12 12-14, Bulbapedia's Penny page; the words our own): the next time
+# you step out of the Academy she calls, then waits at the foot of the stairs where you first met her. Walking down to her
+# you stop two tiles under her (both in view, as at the doors); she tells how "Hasta la vistar" began and runs up the stairs.
+_add(AC, 45, 100, _say("Penny", "Penny: ...Over here. Come down a bit?", _look=PENNY,
+                       condition=["pd_penny_call", "not:starfall_street_complete"]))
+AC["scenes"] += [
+    {"trigger": "enter", "condition": ["pd_star_office", "not:pd_penny_call"], "flag": "pd_penny_call", "cast": [],
+     "call": ["(Your phone rings. It's Penny.)",
+              "Penny: Um... hi. It's me. Got a minute? Meet me at the bottom of the school stairs - where we first met.",
+              "(The call ends.)"]},
+    {"trigger": {"zone": [45, 102, 49, 110]}, "condition": ["pd_penny_call", "not:starfall_street_complete"],
+     "flag": "pd_penny_stairs",
+     "cast": [{"you": [[45, 102]], "face": "u"},
+              {"person": "Penny", "path": [[45, 100]], "face": "d",
+               "lines": ["Penny: You came. ...Hey, want to know where 'Hasta la vistar' came from?",
+                         "Penny: The night we started Team Star, we wanted a goodbye nobody else had.",
+                         "Penny: Someone stuck 'star' on the end of 'hasta la vista', and we laughed so hard we kept it.",
+                         "Penny: Thanks - for all of it. I mean it. ...Hasta la vistar!"]},
+              {"as": 1, "path": [[45, 93], [47, 93], [47, 86]], "gone": True}],
+     "then": "event:paldea_penny_tm"}]
 for _sc in AC["rooms"]["schoolyard"].get("scenes") or []:
     _sc.setdefault("cast", [])
 

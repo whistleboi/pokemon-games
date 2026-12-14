@@ -366,10 +366,9 @@ class AssetManager:
 
     @staticmethod
     def time_of_day(now=None):
-        """"night" (8pm-6am), "eve" (5pm-8pm) or "" (day), from the clock."""
-        import datetime
-        hour = (now or __import__("src.world.game_clock", fromlist=["now"]).now()).hour   # (the game's clock)
-        return "night" if hour < 6 or hour >= 20 else "eve" if hour >= 17 else ""
+        """"night" (8pm-6am), "eve" (5pm-8pm) or "" (day), from the game's clock (src/world/game_clock.py)."""
+        from src.world import game_clock
+        return game_clock.battle_tag(now)
 
     def _for_time_of_day(self, files, now=None):
         """Battle backgrounds for this time of day: the evening or night ones (named ..._eve.png /

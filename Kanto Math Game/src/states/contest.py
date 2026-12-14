@@ -200,6 +200,10 @@ class ContestHallState(GameState):
         def picked(index):
             team = self.story.player_team
             if index < len(team):
+                if self.region == "HOENN":   # (Hoenn: Omega Ruby / Alpha Sapphire's Contest Spectacular - G9, 12-14)
+                    from src.states.spectacular import SpectacularState
+                    self.game.change_state(SpectacularState(self.game, self, team[index], category, rank))
+                    return
                 self.game.change_state(ContestState(self.game, self, team[index], category, rank))
 
         def cancel():
@@ -301,8 +305,9 @@ class ContestState(GameState):
             lo, hi = self.region_dex()
         allowed = self._stages_for_rank()
         # Legendaries (catch rate 3 or less) don't enter contests.
+        from src.pokemon.balance import is_legendary   # (and the legendary list: Rayquaza's catch rate is 45 - 12-14)
         everyday = [pid for pid in range(lo, hi + 1)
-                    if (movesets.get(str(pid), {}).get("capture_rate") or 45) > 3] or list(range(lo, hi + 1))
+                    if (movesets.get(str(pid), {}).get("capture_rate") or 45) > 3 and not is_legendary(pid)] or list(range(lo, hi + 1))
         in_region = [pid for pid in everyday if self._evo_stage(pid) in allowed] or everyday
         candidates = [pid for pid in in_region
                       if set(movesets.get(str(pid), {}).get("types", [])) & set(wanted_types)] or in_region
@@ -633,7 +638,7 @@ class ContestState(GameState):
             draw_heart(screen, rect.x + 108, rect.y + 80, 24)
             theme.shadow_text(screen, str(c.hearts), small, rect.x + 142, rect.y + 74, color=(214, 70, 110))
             if c.last_gain:
-                theme.shadow_text(screen, f"+{c.last_gain}", small, rect.x + 108, rect.y + 112, color=(170, 120, 20))
+                theme.shadow_text(screen, f"{c.last_gain:+d}", small, rect.x + 108, rect.y + 112, color=(170, 120, 20))
 
         # Crowd meter and turn counter.
         meter_y = 210
