@@ -1173,10 +1173,10 @@ def g31():
 
 def g32():
     gid = "route118_steven_southern"
-    title(gid, "Route 118: Steven meets you with the Balance Badge and gives the Mega Bracelet; no Eon Flute here now (DECISIONS #11)")
+    title(gid, "Route 118: Steven meets you with the Balance Badge and flies you to Southern Island, where the Mega Bracelet waits (G11: hoenn_scenes k); no Eon Flute here now (DECISIONS #11)")
     at("bracelet")
-    ok = scene_flag("HOENN_ROUTE_118", "MAUVILLE_CITY", "got_mega_bracelet", at_=(43, 9), step="u")
-    side(gid, "event", ok and not story.inventory.get("EON_FLUTE"), f"with the Balance Badge: Steven's meeting gives the Mega Bracelet ({ok}), and no Eon Flute (flute: {story.inventory.get('EON_FLUTE', 0)}) {said[:1]}", "event")
+    ok = scene_flag("HOENN_ROUTE_118", "MAUVILLE_CITY", "hoenn_eon_flight", at_=(43, 9), step="u")
+    side(gid, "event", ok and not story.inventory.get("EON_FLUTE"), f"with the Balance Badge: Steven's meeting takes you to Southern Island ({ok}), and no Eon Flute (flute: {story.inventory.get('EON_FLUTE', 0)}) {said[:1]}", "event")
     at("heat", also=True)
     r = route("HOENN_ROUTE_118", "MAUVILLE_CITY")
     opt = find_opt("HOENN_ROUTE_118", "MEET STEVEN")

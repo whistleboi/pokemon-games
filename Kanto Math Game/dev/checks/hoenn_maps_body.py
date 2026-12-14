@@ -1153,8 +1153,8 @@ from src.pokemon import items as _it
 _vp = Pokemon(g.loader.fetch_specific(258), g.assets); _vp.level = 50
 _a0 = _vp.stat_value("ATTACK")
 _r = [_it.use_vitamin(_vp, "PROTEIN")[0] for _ in range(11)]
-check(_r[:10] == [True] * 10 and not _r[10] and _vp.ev("ATTACK") == 100 and _vp.stat_value("ATTACK") - _a0 in (11, 12, 13, 14),
-      f"Vitamins: each adds effort to its stat, ten at most; a Lv 50 Pokemon's Attack up 11-14, its nature's 10% either way ({_a0} -> {_vp.stat_value('ATTACK')})")
+check(_r[:10] == [True] * 10 and not _r[10] and _vp.ev("ATTACK") == 100 and _vp.stat_value("ATTACK") - _a0 in (11, 12, 13, 14, 15),
+      f"Vitamins: each adds effort to its stat, ten at most; a Lv 50 Pokemon's Attack up 11-15 (12-13 from effort, rounded after), its nature's 10% either way ({_a0} -> {_vp.stat_value('ATTACK')})")
 from src.states.systems.mart import PokeMartState as _PM
 _m = _PM.__new__(_PM); _m.game = g
 story.inventory.update({"BIG_PEARL": 1, "NUGGET": 1})
@@ -1556,8 +1556,10 @@ _calm(st)
 st.run.player, st.anim = (10, 43), 0
 st.step(1, 0)
 said = _play(st, 2000)
+if not story.story_flags.get("seafloor_awakening_seen"):   # (G11 bundle 3: two scenes - the Orb raised, then the awakening)
+    said += _play(st, 3000)
 check(str(_sleep).startswith("barrier:") and {b.get("look") for b in _sf[9].get("barred", [])} == {"sheet:em_206.png", "sheet:em_205.png"}
-      and os.path.exists(char_sheet("assets", "em_206.png")) and story.story_flags.get("seafloor_awakening_seen") and any("awoke" in x for x in said),
+      and os.path.exists(char_sheet("assets", "em_206.png")) and story.story_flags.get("seafloor_awakening_seen") and any("awoke" in x for x in said) and story.story_flags.get("seafloor_orb_raised"),
       f"Seafloor Cavern: the legend sleeps in the deepest room (Emerald's greyed sleeping sprite); after the leader's battle it awakens and bursts out ({said[:1]})")
 st = open_map("HOENN_ROUTE_128", "HOENN_ROUTE_127")
 _calm(st)
