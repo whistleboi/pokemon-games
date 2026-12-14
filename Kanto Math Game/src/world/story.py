@@ -221,14 +221,27 @@ class StoryManager:
             self.story_flags["came_from_region"] = self.get_current_region()
         return area_key, lines
 
-    MIRAGE_EVERY = 7   # (about one day in seven: Emerald's own rule is a daily number matching a Pokemon of yours)
+    MIRAGE_NUMBERS = 32   # (Emerald's rule, 12-13: a daily number that matches one of your party's own; 32 numbers, so
+    #                        a party of six sees it about one day in six - Emerald's 65536 made it near impossible)
 
-    def mirage_day(self, day=None):
-        """Is Mirage Island out today? The same answer all day, and for each save its own days."""
-        import datetime
+    def mirage_number(self, p):
+        """A Pokemon's own fixed number for Mirage Island (Emerald's personality value: here from its species and IVs)."""
+        import zlib
+        ivs = getattr(p, "ivs", None) or {}
+        return zlib.crc32(f"{int(p.id)}:{sorted(ivs.items())}".encode()) % self.MIRAGE_NUMBERS
+
+    def mirage_today(self, day=None):
+        """Today's Mirage number: the same all day, each save its own."""
+        import datetime, zlib
         day = day or datetime.date.today()
         seed = int(self.story_flags.get("dungeon_seed") or 0)
-        return (day.toordinal() + seed) % self.MIRAGE_EVERY == 0
+        return zlib.crc32(f"mirage:{seed}:{day.toordinal()}".encode()) % self.MIRAGE_NUMBERS
+
+    def mirage_day(self, day=None):
+        """Is Mirage Island out today? Emerald's rule: today's number matches a Pokemon in your party."""
+        want = self.mirage_today(day)
+        return any(p is not None and not getattr(p, "is_egg", False) and self.mirage_number(p) == want
+                   for p in self.player_team or [])
 
     def pending_starter(self):
         """The region whose starter the player must pick now (first visit, empty party), or None."""
@@ -447,7 +460,10 @@ class StoryManager:
             # Shadow line purified at least once (Jordan, 10-27: keeping Shadow Pokemon doesn't block it)
             prog = self.game.loader.area_data.get("STORY_PROGRESSION", {})
             fm = self.game.loader.area_data.get("FORM_MAP", {})
-            pool = [s for a in prog.values() if isinstance(a, dict) for s in a.get("shadow_pool") or []]
+            sd = self.game.loader.area_data.get("SHADOW_DATA", {})
+            # (12-13, Jordan: Colosseum's 48 only, as in Colosseum - XD's Shadows and Jordan's own don't count)
+            pool = [s for a in prog.values() if isinstance(a, dict) for s in a.get("shadow_pool") or []
+                    if (sd.get(str(s.get("id"))) or {}).get("game") == "col"]
             lines = {int((fm.get(str(s["id"])) or {}).get("id", 0)) for s in pool}
             return bool(pool) and all(self.story_flags.get(s.get("flag")) for s in pool) and all(
                 self.story_flags.get(f"purified_line_{b}") for b in lines)
@@ -772,7 +788,11 @@ class StoryManager:
                 return len(self.badges.get(region, [])) >= 8
             if cond.startswith("has_") and cond.endswith("_badge"):
                 b_name = cond.split("_")[1].upper()
-                return any(b_name in blist for blist in self.badges.values())
+                if any(b_name in blist for blist in self.badges.values()):
+                    return True
+                # (12-13: the whole name between has_ and _badge, so a two-word badge - "has_key_lair_badge" - is
+                #  KEY_LAIR, not KEY)
+                return "_" in cond[4:-6] and self.has_badge(cond[4:-6])
             return self.story_flags.get(cond, False)
 
         total_badges = sum(len(b_list) for b_list in self.badges.values())
@@ -1758,6 +1778,7 @@ class StoryManager:
             "nickname": getattr(p, "nickname", None), "traded": bool(getattr(p, "traded", False)),   # (the Name Rater, 11-18)
             "shadow": dict(p.shadow) if getattr(p, "shadow", None) else None,   # (Orre's Heart Gauge: src/world/shadow.py)
             "fused_with": getattr(p, "fused_with", None),   # (Necrozma fused: its partner - src/pokemon/fusion.py)
+            "dc_level": getattr(p, "dc_level", None),   # (its level when left at a Day Care where Pokemon grow: the fee, breeding.EXP_REGIONS)
         }
 
     TEMPORARY_FORMS = ("mega", "mega_x", "mega_y", "mega_z", "primal")
@@ -1806,6 +1827,8 @@ class StoryManager:
         pokemon.condition.update(p_data.get("condition", {}))
         pokemon.sheen = p_data.get("sheen", 0)
         pokemon.ribbons = list(p_data.get("ribbons", []))
+        if p_data.get("dc_level"):
+            pokemon.dc_level = p_data["dc_level"]
         pokemon.evs = dict(p_data.get("evs") or {})
         if "stage" in p_data:
             pokemon.stage = p_data["stage"]

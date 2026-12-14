@@ -2162,7 +2162,7 @@
 "opens": [
 "beat_unova_champion"
 ],
-"style": "double",
+"style": "rotation",
 "final": "dl_rotation:Madoka"
 },
 {

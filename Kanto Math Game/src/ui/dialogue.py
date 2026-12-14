@@ -6,6 +6,12 @@ from src.ui.manager import UIElement
 TEXT_SPEED = 3  # letters a frame (Options)
 
 
+def _measure(font, text):
+    """A row's width in the font (braille cells drawn as dots: their own width, src/ui/braille.py)."""
+    from src.ui import braille
+    return braille.width(font, text) if braille.has(text) else font.size(text)[0]
+
+
 def wrap_text(text, font, max_width):
     """Split text into lines that fit max_width (long words get a line of their own)."""
     lines = []
@@ -13,7 +19,7 @@ def wrap_text(text, font, max_width):
         line = ""
         for word in para.split(" "):
             test = f"{line} {word}" if line else word
-            if line and font.size(test)[0] > max_width:
+            if line and _measure(font, test) > max_width:
                 lines.append(line)
                 line = word
             else:
@@ -42,7 +48,8 @@ class ClassicDialogueBox(UIElement):
     def _set_lines(self, text_lines):
         from src.ui.theme import pokemon_word  # the data's "PKMN", written out
         lines = text_lines if isinstance(text_lines, list) else [text_lines]
-        self.text_lines = [pokemon_word(t) if isinstance(t, str) else t for t in lines]
+        from src.ui import braille   # ([[braille:WORDS]] in the data: drawn as dots, the Regi caves 12-13)
+        self.text_lines = [braille.expand(pokemon_word(t)) if isinstance(t, str) else t for t in lines]
         self._cued = -1  # the last line whose fanfare was cued (src/core/music.py)
         self.current_line = 0
         self.page = 0
@@ -188,7 +195,11 @@ class ClassicDialogueBox(UIElement):
                 shown = row[:max(0, left)]
                 left -= len(row) + 1
                 if shown:
-                    theme.shadow_text(surface, shown, self.font, self.rect.x + 40, top + lh * i)
+                    from src.ui import braille
+                    if braille.has(shown):
+                        braille.draw_row(surface, shown, self.font, self.rect.x + 40, top + lh * i)
+                    else:
+                        theme.shadow_text(surface, shown, self.font, self.rect.x + 40, top + lh * i)
 
         from src.core import speech
         if speech.available() and self.current_line < len(self.text_lines):
