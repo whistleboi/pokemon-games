@@ -97186,8 +97186,8 @@
      "c.................NmmN...zc",
      "c.................cmmc...cc",
      "c........................cc",
-     "c...zmcccccccmz..........cc",
-     "c...cccccccccNc...cmmc...cc",
+     "c...zmccmccccmz..........cc",
+     "c...ccccNccccNc...cmmc...cc",
      "c...ccccccccccc...cmmc...cc",
      "c.v.ccccccccccc..........zc",
      "ccccccccccccccccccccccccccc",
@@ -97321,6 +97321,18 @@
         "DJ Ben has the dreamiest voice. I just melt when his show's on!"
        ]
       }
+     },
+     {
+      "text": "Felicity",
+      "action": "EVENT",
+      "condition": "not:radio_takeover",
+      "event": {
+       "lines": [
+        "Felicity: This is the Pokemon Lottery Corner! If today's number matches the ID No. of any of your Pokemon, you could win a fabulous prize!"
+       ],
+       "world": "lottery"
+      },
+      "color": "GOLD"
      },
      {
       "text": "Quiz lady",

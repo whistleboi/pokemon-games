@@ -187,6 +187,8 @@ def item_name(key):
         return "Z-Ring"
     if key in ("N_SOLARIZER", "N_LUNARIZER"):   # (Colress's machines, USUM)
         return "N-" + key[2:].title()
+    if key in ("PP_UP", "PP_MAX"):
+        return "PP " + key[3:].title()
     return key.replace("_", " ").title()
 
 

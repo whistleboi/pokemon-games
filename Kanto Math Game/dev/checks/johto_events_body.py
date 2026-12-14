@@ -441,6 +441,92 @@ _tr = _tm["CLIFF_EDGE_GATE"]["floors"][0]["people"][0]["any"]
 check([o["text"] for o in _tr] == ["Traveller"] * 3, "the Cliff Edge Gate traveller, where SoulSilver has her, with her own lines")
 
 
+print("14) Mom's savings and the Lucky Channel (12-13, like HGSS): Mom keeps a quarter of each prize and shops with it;")
+print("    Felicity's daily lottery matches your Pokemon's ID numbers")
+from src.world import mom_savings as _ms, lottery as _lo, phone as _ph, radio as _rad
+import random as _r
+johto(badges=2, flags=("received_starter_johto",), items=("POKEGEAR",))
+ace()
+for _k in [k for k in story.story_flags if k.startswith("mom_")]:
+    story.story_flags.pop(_k)
+nb = town("NEW_BARK_TOWN", "JOHTO_ROUTE_29")
+said.clear(); nb.visit_mom(); play(picks=["yes"])
+check(story.story_flags.get("mom_asked") and story.story_flags.get("mom_saving") and any("save some of your prize money" in l for l in said),
+      f"at home, Mom offers to save some of your prize money: yes ({said[-1:]})")
+story.money = 20000
+_sent = _ms.on_prize(g, 4000)
+check(_sent == 1000 and story.money == 19000, f"a $4,000 prize: a quarter, $1,000, goes to Mom ({_sent}, ${story.money})")
+check(story.story_flags.get("mom_parcels") == [["SUPER_POTION", 1]] and _ms.savings(story) == 400,
+      f"past $900 saved she buys a Super Potion for $600 ({story.story_flags.get('mom_parcels')}, ${_ms.savings(story)})")
+_call = _ph.ring(g, "NEW_BARK_TOWN")
+check(any("It's Mom" in l for l in _call) and any("Super Potion" in l for l in _call), f"...and rings to say so ({_call[1:2]})")
+story.story_flags["mom_bought"] = list(range(len(_ms.ONCE)))
+story.story_flags["mom_savings"] = 2950; story.story_flags["mom_berry_mark"] = 3000
+_ms.on_prize(g, 400)
+_pa = story.story_flags["mom_parcels"]
+check(len(_pa) == 2 and _pa[1][0] in _ms.BERRIES and _pa[1][1] == 5 and _ms.savings(story) == 2950 and story.story_flags["mom_berry_mark"] == 6000,
+      f"crossing $3,000: five of one damage-halving Berry for $100 ({_pa[1:]}, ${_ms.savings(story)})")
+story.story_flags["mom_savings"] = 0; story.story_flags["mom_berry_mark"] = 3000; story.story_flags["mom_parcels"] = [["REPEL", 1]] * 5
+story.story_flags["mom_calls"] = []
+_ms.on_prize(g, 16000)
+check(len(story.story_flags["mom_parcels"]) == 5 and _ms.savings(story) == 4000, "five parcels waiting: she buys nothing more")
+story.story_flags["mom_parcels"] = [["SUPER_POTION", 1], ["OCCA_BERRY", 5]]
+story.inventory.pop("OCCA_BERRY", None); _sp0 = story.inventory.get("SUPER_POTION", 0)
+cg = town("CHERRYGROVE_CITY", "JOHTO_ROUTE_29")
+said.clear(); cg._open_shop(); play()
+check(story.inventory.get("OCCA_BERRY") == 5 and story.inventory.get("SUPER_POTION", 0) == _sp0 + 1 and not story.story_flags["mom_parcels"]
+      and any("Deliveryman" in l for l in said), f"the deliveryman at Cherrygrove's Mart hands the parcels over ({said[:1]})")
+g.change_state(nb); nb = town("NEW_BARK_TOWN", "JOHTO_ROUTE_29")
+story.money = 5000; story.story_flags["mom_savings"] = 4000
+said.clear(); nb.visit_mom(); play(picks=["save", 1000])
+check(story.money == 4000 and _ms.savings(story) == 5000, f"Mom's menu: save $1,000 (${story.money}, saved ${_ms.savings(story)})")
+said.clear(); nb.visit_mom(); play(picks=["take", 5000])
+check(story.money == 9000 and _ms.savings(story) == 0, f"...take it all out (${story.money})")
+said.clear(); nb.visit_mom(); play(picks=["toggle"])
+check(not story.story_flags.get("mom_saving") and not _ms.saving(g, 1000), "...and stop saving prizes")
+story.story_flags["mom_saving"] = True
+# (a real battle: the prize screen says so and the share moves)
+_r30 = g.loader.area_data["STORY_PROGRESSION"]["JOHTO_ROUTE_30"]
+_tn = next(t.get("name") for t in _r30.get("trainer_pool", []) if isinstance(t, dict) and t.get("name"))
+story.defeated_trainers.pop("JOHTO_ROUTE_30", None)
+story.money = 0; story.story_flags["mom_savings"] = 0
+r30 = route("JOHTO_ROUTE_30", "CHERRYGROVE_CITY")
+w = fight_trainer(r30, _tn)
+check(_ms.savings(story) > 0 and any("sent to Mom" in l for l in (w or [])), f"beat {_tn}: 'Some of it was sent to Mom!' (${_ms.savings(story)} saved, ${story.money} kept)")
+
+check(_lo.digits_matched(12345, 99345) == 3 and _lo.digits_matched(12345, 12345) == 5 and _lo.digits_matched(12345, 12340) == 0,
+      "the lottery matches from the last digit up")
+on_day("wed")
+_num = _lo.today_number()
+check(_num == _lo.today_number() and 0 <= _num <= 99999, f"one number a day ({_num:05d})")
+check(("lucky", "LUCKY CHANNEL") in _rad.channels(g) and any(f"{_num:05d}" in l for l in _rad.tune(g, "lucky")), "the radio's Lucky Channel reads it out")
+story.story_flags.pop("radio_takeover_started", None); story.story_flags["radio_tower_cleared"] = True
+story.story_flags.pop("loto_day", None)
+story.trainer_id = _num
+for _k in ("MASTER_BALL", "PP_UP"):
+    story.inventory.pop(_k, None)
+rt = route("RADIO_TOWER", "GOLDENROD_CITY")
+_fe = [m for m in rt.run.floor.movers if m.kind == "figure" and isinstance(m.payload, dict) and m.payload.get("text") == "Felicity"]
+check(len(_fe) == 1 and (_fe[0].x, _fe[0].y) == (8, 9), f"Felicity at the 1F desk, where SoulSilver has her ({[(m.x, m.y) for m in _fe]})")
+rt.run.floor.movers = [m for m in rt.run.floor.movers if m.kind != "wild"]
+rt.run.player = (8, 7); rt.anim = 0
+said.clear(); rt.step(0, 1); play(picks=[True])
+check(story.inventory.get("MASTER_BALL") == 1 and any("jackpot" in l.lower() for l in said),
+      f"talk across the desk: all five digits of your ID match - the Master Ball ({[l for l in said if 'Ticket' in l][:1]})")
+said.clear(); rt.run.player = (8, 7); rt.step(0, 1); play(picks=[True])
+check(story.inventory.get("MASTER_BALL") == 1 and any("already drawn" in l for l in said), "once a day")
+story.story_flags.pop("loto_day", None)
+story.trainer_id = ((_num // 100 + 1) % 1000) * 100 + _num % 100   # (the last two digits only)
+_d0 = _lo.digits_matched(story.trainer_id, _num)
+said.clear(); rt.run.player = (8, 7); rt.step(0, 1); play(picks=[True])
+check(_d0 == 2 and story.inventory.get("PP_UP", 0) == 1 and any("third prize" in l for l in said),
+      f"the last two digits: the third prize, a PP Up ({[l for l in said if 'received' in l]})")
+_tr = mk(25); _tr.traded = True; _tr.nickname = "SPARKY"
+check(_lo.id_no(story, _tr) != story.trainer_id % 100000 and _lo.id_no(story, _tr) == _lo.id_no(story, _tr),
+      "a traded Pokemon brings its own ID No.: more numbers to match")
+_dt.date = _real_date
+
+
 # (pictures to look at: the Bell Tower's Suicune, Ilex's Farfetch'd)
 johto(badges=8, flags=("wise_trio_beaten",), items=("CLEAR_BELL",))
 story.story_flags.pop("bell_tower_suicune_defeated", None)

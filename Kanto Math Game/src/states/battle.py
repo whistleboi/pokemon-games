@@ -2784,6 +2784,9 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                 money_reward *= 2
             if money_reward > 0:
                 msgs.append(f"You got ${money_reward:,} for winning!")
+                from src.world import mom_savings   # (HGSS: Mom's quarter of a trainer battle's prize; 12-13)
+                if self.is_trainer_battle and mom_savings.saving(self.game, money_reward):
+                    msgs.append("Some of it was sent to Mom!")
             if self._mv()["money"]:
                 msgs.append(f"You picked up ${self._mv()['money']:,}!")  # (Pay Day's coins)
 
@@ -2946,6 +2949,9 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         if self.game.story_manager.inventory.get("AMULET_COIN", 0) > 0:
             money_reward *= 2
         self.game.story_manager.money += money_reward
+        if self.is_trainer_battle and money_reward > 0:
+            from src.world import mom_savings   # (Mom's savings, HGSS: src/world/mom_savings.py)
+            mom_savings.on_prize(self.game, money_reward)
 
         candy = 0 if lost else self._calc_candy_reward()
         if candy > 0:
