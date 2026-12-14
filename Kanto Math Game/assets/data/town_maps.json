@@ -3075908,5 +3075908,381 @@
     ]
    }
   ]
+ },
+ "ORRE_SAFARI_GATE": {
+  "art": [
+   "cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc",
+   "cccccccccccccADAcccccccccccccc",
+   "ccccccccc...!.......cccccccccc",
+   "ccccccccccc.......cccccccccccc",
+   "ccccccccccccc...cccccccccccccc",
+   "ccccccccccccc...cccccccccccccc",
+   "cccccccccccccBDBcccccccccccccc",
+   "cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc"
+  ],
+  "exits": {},
+  "buildings": {
+   "A": "gate",
+   "B": "cycle"
+  },
+  "people": [],
+  "signs": [
+   [
+    "SAFARI ZONE",
+    "Catch with Safari Balls. All eight badges needed."
+   ]
+  ],
+  "roofs": {
+   "_picture": {
+    "f": "orre_ground/14.png",
+    "at": [
+     0,
+     0
+    ]
+   },
+   "_signs_in_picture": true,
+   "_buildings_in_picture": true
+  },
+  "rooms": {
+   "gate": {
+    "theme": "room",
+    "art": [
+     "ccccccc",
+     "cc.cccc",
+     "c...ccc",
+     "c...mNc",
+     "c...ccc",
+     "c...ccc",
+     "cN..ccc",
+     "c...ccc",
+     "ccvcccc",
+     "ccccccc"
+    ],
+    "exits": {
+     "v": "OUT:14,14"
+    },
+    "buildings": {},
+    "people": [
+     "Safari Desk",
+     "Safari Visitor"
+    ],
+    "signs": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/203.png",
+      "at": [
+       2,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/203.png",
+      "at": [
+       2,
+       0
+      ],
+      "size": [
+       7,
+       10
+      ]
+     }
+    ]
+   }
+  },
+  "inside": {
+   "14,14": "gate"
+  },
+  "overheads": [
+   {
+    "kind": "picture",
+    "f": "orre_top/14.png",
+    "at": [
+     0,
+     0
+    ],
+    "size": [
+     30,
+     25
+    ]
+   }
+  ]
+ },
+ "ORRE_SAFARI_ZONE": {
+  "floors": [
+   {
+    "art": [
+     "ccccccccccccccccccccc.........ccccccccccccccccccccc",
+     "ccccccccccccccccccccc.........ccccccccccccccccccccc",
+     "ccccccccccccccccccccc.........ccccccccccccccccccccc",
+     "ccccccccccccccccccccc.........ccccccccccccccccccccc",
+     "ccccccccccccccccccccc.........ccccccccccccccccccccc",
+     "ccccccccccccccccccccc.........ccccccccccccccccccccc",
+     "ccccccccc.............c................NN.ccccccccc",
+     "ccccccccc.............c...................ccccccccc",
+     "ccccccccc.............c...................ccccccccc",
+     "ccccccccc.................................ccccccccc",
+     "ccccccccc.................................ccccccccc",
+     "ccccccccc.............c...................ccccccccc",
+     "ccccccccc.............c...................ccccccccc",
+     "ccccccccc.................................ccccccccc",
+     "ccccccccc............................cccccccccccccc",
+     "ccccccccc.............ccccc...............ccccccccc",
+     "......................cccccNcc.....................",
+     "......................cc1cc..c.....................",
+     "...................................................",
+     "ccccccccccccccc...........................ccccccccc",
+     "ccccccccc.................................ccccccccc",
+     "ccccccccc.................................ccccccccc",
+     "ccccccccc...................N.............ccccccccc",
+     "ccccccccc.................................ccccccccc",
+     "ccccccccc.................................ccccccccc",
+     "ccccccccc.................................ccccccccc",
+     "ccccccccc.................................ccccccccc",
+     "ccccccccccccccccccccc.........ccccccccccccccccccccc",
+     "cccccccccccccccccccccccccvccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "ORRE_SAFARI_GATE"
+    },
+    "links": {
+     "24,17": [
+      1,
+      6,
+      10
+     ]
+    },
+    "parts": true,
+    "people": [
+     "LICK TUTOR",
+     "LICKITUNG",
+     "SAFARI GUIDE",
+     "AREA 1 SIGN"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/204.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/204.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       51,
+       30
+      ]
+     }
+    ],
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        23,
+        0,
+        10,
+        11,
+        14
+       ],
+       [
+        163,
+        0,
+        10,
+        11,
+        14
+       ],
+       [
+        56,
+        0,
+        10,
+        12,
+        15
+       ],
+       [
+        52,
+        0,
+        10,
+        12,
+        15
+       ],
+       [
+        29,
+        0,
+        10,
+        12,
+        15
+       ],
+       [
+        32,
+        0,
+        10,
+        12,
+        15
+       ],
+       [
+        43,
+        0,
+        10,
+        12,
+        15
+       ],
+       [
+        16,
+        0,
+        10,
+        11,
+        14
+       ],
+       [
+        261,
+        0,
+        10,
+        11,
+        14
+       ],
+       [
+        19,
+        0,
+        10,
+        11,
+        14
+       ],
+       [
+        161,
+        0,
+        10,
+        11,
+        14
+       ],
+       [
+        21,
+        0,
+        10,
+        11,
+        14
+       ],
+       [
+        276,
+        0,
+        10,
+        11,
+        14
+       ],
+       [
+        263,
+        0,
+        10,
+        11,
+        14
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "c..c...N....cc",
+     "c...........cc",
+     ".............c",
+     "N..........Ncc",
+     "c............c",
+     ".............c",
+     ".............c",
+     "c...........cc",
+     "cccccc1ccccccc",
+     "cccccccccccccc"
+    ],
+    "exits": {},
+    "links": {
+     "6,10": [
+      0,
+      24,
+      17
+     ]
+    },
+    "parts": true,
+    "people": [
+     "SAFARI BALL SHOP",
+     "SMEARGLE SELLER",
+     "BABY SELLER"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/205.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/205.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       14,
+       12
+      ]
+     }
+    ],
+    "indoors": true
+   }
+  ],
+  "floor_names": [
+   "Area 1",
+   "Safari Shop"
+  ],
+  "figure_floors": {
+   "LICK TUTOR": 0,
+   "LICKITUNG": 0,
+   "SAFARI GUIDE": 0,
+   "AREA 1 SIGN": 0,
+   "SAFARI BALL SHOP": 1,
+   "BABY SELLER": 1,
+   "SMEARGLE SELLER": 1
+  },
+  "theme": "tunnel"
  }
 }

@@ -5,6 +5,7 @@
     "328": 10,
     "446": 2
   },
+  "ORRE_SAFARI_ZONE_PERCENTAGES": {"23": 7, "163": 7, "56": 7, "52": 7, "29": 7, "32": 7, "43": 7, "16": 7, "261": 7, "19": 7, "161": 7, "21": 7, "276": 7, "263": 7},
   "STORY_PROGRESSION": {
     "OUTSKIRT_STAND": {
       "mart_stock": [
@@ -57,6 +58,12 @@
           "text": "Shopping Mall",
           "door": "cycle",
           "target_area": "ORRE_SHOPPING_MALL",
+          "condition": "received_starter_orre"
+        },
+        {
+          "text": "Safari Zone",
+          "door": "cycle",
+          "target_area": "ORRE_SAFARI_GATE",
           "condition": "received_starter_orre"
         }
       ],
@@ -419,6 +426,11 @@
           "text": "Shopping Mall",
           "door": "cycle",
           "target_area": "ORRE_SHOPPING_MALL"
+        },
+        {
+          "text": "Safari Zone",
+          "door": "cycle",
+          "target_area": "ORRE_SAFARI_GATE"
         }
       ],
       "next_area": "ORRE_DESERT",
@@ -859,6 +871,11 @@
           "text": "Shopping Mall",
           "door": "cycle",
           "target_area": "ORRE_SHOPPING_MALL"
+        },
+        {
+          "text": "Safari Zone",
+          "door": "cycle",
+          "target_area": "ORRE_SAFARI_GATE"
         }
       ],
       "next_area": "PHENAC_CITY",
@@ -3605,6 +3622,11 @@
           "text": "Shopping Mall",
           "door": "cycle",
           "target_area": "ORRE_SHOPPING_MALL"
+        },
+        {
+          "text": "Safari Zone",
+          "door": "cycle",
+          "target_area": "ORRE_SAFARI_GATE"
         }
       ],
       "next_area": "PYRITE_CAVE"
@@ -4567,6 +4589,203 @@
         }
       ],
       "next_area": "PHENAC_CITY"
+    },
+    "ORRE_SAFARI_GATE": {
+      "area_type": "town",
+      "route_name": "Safari Zone Gate",
+      "region": "ORRE",
+      "level": 30,
+      "has_gym": false,
+      "explore_options": [
+        {
+          "text": "Safari Desk",
+          "action": "EVENT",
+          "color": "GOLD",
+          "event": {
+            "lines": [],
+            "world": "orre_safari",
+            "desk": true
+          }
+        },
+        {
+          "text": "Safari Visitor",
+          "action": "EVENT",
+          "event": {
+            "lines": [
+              "Strange, isn't it? Orre has hardly any wild Pokemon at all...",
+              "...and then, out of nowhere, a whole Safari Zone."
+            ]
+          }
+        }
+      ],
+      "travel_options": [
+        {
+          "text": "Outskirt Stand",
+          "door": "cycle",
+          "target_area": "OUTSKIRT_STAND"
+        },
+        {
+          "text": "Phenac City",
+          "door": "cycle",
+          "target_area": "PHENAC_CITY",
+          "condition": "orre_beat_willie"
+        },
+        {
+          "text": "Pyrite Town",
+          "door": "cycle",
+          "target_area": "PYRITE_TOWN",
+          "condition": "got_snag_machine"
+        },
+        {
+          "text": "Agate Village",
+          "door": "cycle",
+          "target_area": "AGATE_VILLAGE",
+          "condition": {
+            "any": [
+              "orre_fateen",
+              "met_agate_elder"
+            ]
+          }
+        },
+        {
+          "text": "Gateon Port",
+          "door": "cycle",
+          "target_area": "GATEON_PORT",
+          "condition": "orre_part2"
+        },
+        {
+          "text": "Realgam Tower",
+          "door": "cycle",
+          "target_area": "REALGAM_TOWER",
+          "condition": "orre_data_rom_given"
+        }
+      ],
+      "next_area": "PHENAC_CITY"
+    },
+    "ORRE_SAFARI_ZONE": {
+      "area_type": "dungeon",
+      "route_name": "Safari Zone",
+      "region": "ORRE",
+      "level": 15,
+      "battle_type": "field",
+      "min_rounds": 0,
+      "trainer_pool": [],
+      "wild_pool_percentages": "ORRE_SAFARI_ZONE_PERCENTAGES",
+      "safari_game": {
+        "balls": 30,
+        "steps": 500,
+        "screen": true
+      },
+      "route_menu": [
+        {
+          "text": "LICK TUTOR",
+          "action": "EVENT",
+          "color": "GOLD",
+          "event": {
+            "lines": [
+              "I spent months learning the art of licking... and then my Pokemon couldn't learn it.",
+              "Want me to teach one of yours how to lick? I'll sell you the TM, too."
+            ],
+            "tutor": {
+              "choices": [
+                "LICK"
+              ]
+            }
+          }
+        },
+        {
+          "text": "LICKITUNG",
+          "action": "EVENT",
+          "event": {
+            "lines": [
+              "Lickitung: Lickiiiii!"
+            ]
+          }
+        },
+        {
+          "text": "SAFARI GUIDE",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_safari",
+            "guide": true
+          }
+        },
+        {
+          "text": "AREA 1 SIGN",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_safari",
+            "area": 1
+          }
+        },
+        {
+          "text": "SAFARI BALL SHOP",
+          "action": "EVENT",
+          "color": "GOLD",
+          "event": {
+            "lines": [
+              "Clerk: Every kind of Poke Ball you could want, right here."
+            ],
+            "stock": [
+              "POKE_BALLS",
+              "GREAT_BALL",
+              "ULTRA_BALL",
+              "MASTER_BALL$5000",
+              "FAST_BALL$300",
+              "LEVEL_BALL$300",
+              "LURE_BALL$300",
+              "HEAVY_BALL$300",
+              "LOVE_BALL$300",
+              "FRIEND_BALL$300",
+              "MOON_BALL$300",
+              "NET_BALL",
+              "DIVE_BALL",
+              "NEST_BALL",
+              "REPEAT_BALL",
+              "TIMER_BALL",
+              "LUXURY_BALL",
+              "DUSK_BALL",
+              "HEAL_BALL",
+              "QUICK_BALL"
+            ]
+          }
+        },
+        {
+          "text": "BABY SELLER",
+          "action": "EVENT",
+          "color": "GOLD",
+          "event": {
+            "lines": [],
+            "world": "orre_safari",
+            "sell": "babies"
+          }
+        },
+        {
+          "text": "SMEARGLE SELLER",
+          "action": "EVENT",
+          "color": "GOLD",
+          "event": {
+            "lines": [
+              "Smeargle Seller: Want a Smeargle trained to help you catch Pokemon? It's $3,000."
+            ],
+            "world": "orre_safari",
+            "sell": "smeargle"
+          }
+        },
+        {
+          "text": "Safari Zone Gate",
+          "action": "EXIT",
+          "target_area": "ORRE_SAFARI_GATE",
+          "condition": [
+            "can_exit"
+          ],
+          "color": "RED"
+        }
+      ],
+      "travel_options": [],
+      "next_area": "ORRE_SAFARI_GATE"
     },
     "RELIC_CAVE": {
       "area_type": "dungeon",
@@ -13058,6 +13277,11 @@
           "text": "Shopping Mall",
           "door": "cycle",
           "target_area": "ORRE_SHOPPING_MALL"
+        },
+        {
+          "text": "Safari Zone",
+          "door": "cycle",
+          "target_area": "ORRE_SAFARI_GATE"
         }
       ],
       "next_area": "PHENAC_CITY"
@@ -20625,6 +20849,11 @@
           "text": "Shopping Mall",
           "door": "cycle",
           "target_area": "ORRE_SHOPPING_MALL"
+        },
+        {
+          "text": "Safari Zone",
+          "door": "cycle",
+          "target_area": "ORRE_SAFARI_GATE"
         }
       ],
       "next_area": "PHENAC_CITY",

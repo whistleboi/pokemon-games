@@ -1,0 +1,153 @@
+"""Orre's Safari Zone (canon gaps, Safari S1 12-14: the fan game Pokemon Orre 2.1.1's own - its stop (14) by bike from Orre's
+towns, the gate house (203), Area 1 (204) and the Safari Shop (205); the other six areas come in later batches). The Safari
+Game itself is the shared one (the area's "safari_game": 30 Safari Balls, 500 steps, Kanto's Safari screen). This hook:
+    {"world": "orre_safari", "desk": true}            the gate's desk: all eight Orre badges first (the fan game's rule), then
+                                                      $500 for a Safari Game, or $2,000 once for the Gold Pass (in free from
+                                                      then on); paid, into the Safari Zone's Area 1 - out again, you're back
+                                                      in front of the desk
+    {"world": "orre_safari", "guide": true}           the big sign: which Pokemon live in each area that's open
+    {"world": "orre_safari", "area": n}                an area's own sign: its Pokemon
+    {"world": "orre_safari", "sell": "babies" | "smeargle"}   the Safari Shop's sellers, $3,000 each, the fan game's sets
+Moves the game doesn't know are left out of a set (its own level-up moves stay)."""
+FEE = 500
+GOLD_PASS = 2000
+GOLD = "orre_safari_gold_pass"
+PRICE = 3000
+BADGES = 8
+ZONE = "ORRE_SAFARI_ZONE"
+ARRIVE = (0, (25, 27))   # (Area 1, just inside its gate: the fan game's own landing tile)
+
+# each area's Pokemon, as its sign lists them (the fan game's encounter tables; orre_story SAFARI_WILD holds the slots)
+AREAS = {1: ("Area 1", [23, 163, 56, 52, 29, 32, 43, 16, 261, 19, 161, 21, 276, 263])}
+
+# (species, level, moves, nature) - the Safari Shop's two sellers, as sold (31 in every stat, the fan game's)
+SETS = {
+    "babies": [(pid, 5, [], None) for pid in (172, 173, 174, 175, 236, 238, 239, 240, 298, 360, 433, 458, 446, 439, 440, 406)],
+    "smeargle": [(235, 100, ["SPORE", "FALSE-SWIPE", "THUNDER-WAVE", "MEAN-LOOK"], "ADAMANT")],
+}
+WHO = {"babies": "Baby Seller", "smeargle": "Smeargle Seller"}
+
+
+def condition(story, arg):
+    if arg == "gold_pass":
+        return bool(story.story_flags.get(GOLD))
+    return False
+
+
+def _money(story):
+    return int(getattr(story, "money", 0) or 0)
+
+
+def _name(game, pid):
+    raw = game.loader.fetch_specific(int(pid)) or {}
+    return str(raw.get("name", pid)).replace("-", " ").title()
+
+
+def badge_count(story):
+    return len(set((getattr(story, "badges", None) or {}).get("ORRE", []) or []))
+
+
+def _go_in(state, lines):
+    """Into the Safari Zone's Area 1; the gate remembers where you stood, so you come back out in front of the desk."""
+    from src.states.overworld.area_transition import AreaTransitionState
+    game = state.game
+    if hasattr(state, "_remember"):
+        state._remember()
+    game.arrive_floor = (ZONE, ARRIVE[0], list(ARRIVE[1]))
+    game.change_state(AreaTransitionState(game, ZONE, initial_message=lines or None))
+
+
+def _desk(state, lines, show):
+    from src.states.systems.pick_list import PickListState
+    from src.states.overworld.common import _say_then
+    game, story = state.game, state.game.story_manager
+    head = list(lines or []) + ["Attendant: Welcome to the Safari Zone!"]
+    if badge_count(story) < BADGES:
+        return show(head + ["Attendant: Oh, you haven't collected all eight of Orre's badges yet.",
+                            "Attendant: Come back when you have them!"])
+    if story.story_flags.get(GOLD):
+        return _go_in(state, head + ["Attendant: Ah, you have a Gold Pass! Go right on in. Good luck!"])
+
+    def chose(pick):
+        game.change_state(state)
+        if pick is None:
+            return show(["Attendant: Okay. Please come again!"])
+        cost = GOLD_PASS if pick == "gold" else FEE
+        if _money(story) < cost:
+            return show(["Attendant: Oops! Not enough money."])
+        story.money -= cost
+        if pick == "gold":
+            story.story_flags[GOLD] = True
+        paid = f"{getattr(game, 'player_name', 'You')} paid ${cost:,}."
+        _go_in(state, [paid, "Attendant: Here are your Safari Balls. Good luck!"])
+
+    rows = [(f"Safari Game - ${FEE:,}", "game"), (f"Gold Pass (in free from now on) - ${GOLD_PASS:,}", "gold")]
+    _say_then(state, head + [f"Attendant: For just ${FEE:,} you can play the Safari Game: 30 Safari Balls and 500 steps "
+                             "to catch whatever you like.",
+                             f"Attendant: Or for ${GOLD_PASS:,}, a Gold Pass lets you in as often as you like."],
+              lambda: game.change_state(PickListState(game, state, f"${_money(story):,}", rows, chose)))
+
+
+def _guide(state, lines, show):
+    game = state.game
+    out = list(lines or []) + ["Welcome to the Safari Zone! The Pokemon you can find here:"]
+    for n in sorted(AREAS):
+        title, ids = AREAS[n]
+        out.append(f"{title}: " + ", ".join(_name(game, i) for i in ids) + ".")
+    show(out)
+
+
+def _area(state, n, lines, show):
+    title, ids = AREAS[int(n)]
+    show(list(lines or []) + [f"Safari Zone {title}. Pokemon here: " + ", ".join(_name(state.game, i) for i in ids) + "."])
+
+
+def _sell(state, kind, lines, show):
+    from src.states.systems.pick_list import PickListState
+    from src.states.overworld.common import _say_then
+    from src.world import story_events
+    from src.pokemon import moves as movelib
+    game, story = state.game, state.game.story_manager
+    who = WHO[kind]
+    sets = {pid: (lv, moves, nature) for pid, lv, moves, nature in SETS[kind]}
+
+    def chose(pid):
+        game.change_state(state)
+        if pid is None:
+            return show([f"{who}: Come again please!"])
+        if _money(story) < PRICE:
+            return show([f"{who}: Sorry, you'll need more money than that."])
+        lv, moves, nature = sets[pid]
+        before = len(story.player_team)
+        story.money -= PRICE
+        said = story_events.gift_pokemon(game, pid, lv)
+        mon = story.player_team[-1] if len(story.player_team) > before else next(
+            (p for p in reversed(story.pc_pokemon) if p and p.id == pid), None)
+        if mon is not None:
+            known = movelib.table(game) or {}
+            moves = [m for m in moves if not known or m in known]
+            if moves:
+                mon.moves = moves
+            if nature:
+                mon.nature = nature
+            ivs = getattr(mon, "ivs", None)
+            if isinstance(ivs, dict):
+                for k in ivs:
+                    ivs[k] = 31
+        show([said, f"{who}: Here you go!"])
+    rows = [(f"{_name(game, pid)} Lv {lv} - ${PRICE:,}", pid) for pid, lv, _m, _n in SETS[kind]]
+    _say_then(state, list(lines or [f"{who}: Each one's ${PRICE:,}. Which one?"]),
+              lambda: game.change_state(PickListState(game, state, f"${_money(story):,}", rows, chose)))
+
+
+def event(state, ev, lines, show):
+    if ev.get("desk"):
+        return _desk(state, lines, show)
+    if ev.get("guide"):
+        return _guide(state, lines, show)
+    if ev.get("area"):
+        return _area(state, ev["area"], lines, show)
+    if ev.get("sell"):
+        return _sell(state, ev["sell"], lines, show)
+    if lines:
+        show(lines)

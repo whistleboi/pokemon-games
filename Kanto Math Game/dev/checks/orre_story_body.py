@@ -52,8 +52,9 @@ check(25 <= len(ORRE) <= 45, f"{len(ORRE)} Orre areas")   # (story rework S6, 11
 bad = [(k, o.get("target_area")) for k in ORRE for o in prog[k].get("travel_options", []) + prog[k].get("route_menu", [])
        if o.get("target_area") and o["target_area"] not in prog]
 check(not bad, f"every link leads somewhere {bad}")
-check(sorted(k for k in ORRE if prog[k].get("wild_pool_percentages")) == ["CAVE_POKE_SPOT", "OASIS_POKE_SPOT", "ORRE_POKE_SPOTS"],
-      "wild Pokemon only at the three Poke Spots (XD)")
+check(sorted(k for k in ORRE if prog[k].get("wild_pool_percentages")) == ["CAVE_POKE_SPOT", "OASIS_POKE_SPOT", "ORRE_POKE_SPOTS",
+                                                                           "ORRE_SAFARI_ZONE"],
+      "wild Pokemon only at the three Poke Spots (XD) and the fan game's Safari Zone (Safari S1, 12-14)")
 check(sum(len(prog[k].get("shadow_pool") or []) for k in ORRE) == 135, "all 131 Shadow Pokemon, plus Ein's Kanto starters (Jordan, 10-30) and XD's own Makuhita (G5)")
 no_traps(ORRE)
 check("Air Transit to Orre" not in travel("LILYCOVE_CITY"), "no plane from Hoenn: Orre is reached like any region")

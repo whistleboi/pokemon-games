@@ -76,6 +76,33 @@
     ]
   },
   "figures": {
+    "ORRE_SAFARI_ZONE:LICK TUTOR": {
+      "sheet": "orre_trainer_burglar.png"
+    },
+    "ORRE_SAFARI_ZONE:LICKITUNG": {
+      "sheet": "orre_pokemon_19.png"
+    },
+    "ORRE_SAFARI_ZONE:SAFARI GUIDE": {
+      "draw": "none"
+    },
+    "ORRE_SAFARI_ZONE:AREA 1 SIGN": {
+      "draw": "none"
+    },
+    "ORRE_SAFARI_ZONE:SAFARI BALL SHOP": {
+      "sheet": "orre_npc_15.png"
+    },
+    "ORRE_SAFARI_ZONE:BABY SELLER": {
+      "sheet": "orre_npc_04.png"
+    },
+    "ORRE_SAFARI_ZONE:SMEARGLE SELLER": {
+      "sheet": "orre_npc_06.png"
+    },
+    "ORRE_SAFARI_GATE:Safari Desk": {
+      "sheet": "orre_npc_07.png"
+    },
+    "ORRE_SAFARI_GATE:Safari Visitor": {
+      "sheet": "orre_npc_06.png"
+    },
     "ORRE_BATTLE_FRONTIER:ARENA REFEREE (ENDLESS)": {
       "sheet": "orre_npc_23.png"
     },

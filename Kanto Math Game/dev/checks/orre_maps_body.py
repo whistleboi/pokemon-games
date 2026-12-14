@@ -1182,5 +1182,124 @@ for _fac, _name, _fl, _back in (("otower", "ENDLESS", 12, (18, 4)), ("olc", "LIT
 check(all(_g7d.values()), f"G7d: the Battle Tower's arenas - each desk takes you in (the 2-on-2's rule first), the challenger "
       f"battles you there, the referee takes you back to the desk {_g7d}")
 
+# ---- Safari S1 (12-14): the fan game's Safari Zone - by bike from six towns; the gate's desk (all eight badges first, $500 a
+#      game or $2,000 once for the Gold Pass) takes you into Area 1, its own wild Pokemon on the shared Safari screen; the
+#      Safari Shop's sellers; out of Area 1 you're back in front of the desk (src/world/orre_safari.py)
+from src.states.systems.pick_list import PickListState as _PLS1
+from src.world import orre_safari as _osf
+_sps = g.loader.area_data["STORY_PROGRESSION"]
+_s1 = {}
+_s1["bike in"] = all(any(o.get("target_area") == "ORRE_SAFARI_GATE" and o.get("door") == "cycle" for o in _sps[a]["travel_options"])
+                     for a in ("OUTSKIRT_STAND", "PHENAC_CITY", "PYRITE_TOWN", "AGATE_VILLAGE", "GATEON_PORT", "REALGAM_TOWER"))
+g.dungeon_routes = True
+_badges0 = dict(story.badges)
+story.badges = dict(story.badges, ORRE=[])
+story.story_flags.pop(_osf.GOLD, None)
+story.money = 10000
+t = town("ORRE_SAFARI_GATE", "PHENAC_CITY")
+frames(t, 2)
+pygame.image.save(g.screen, f"{S}/s1_safari_stop.png")
+_TMJ1 = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_gd = next(tuple(int(v) for v in d.split(",")) for d, n in _TMJ1["ORRE_SAFARI_GATE"]["inside"].items() if n == "gate")
+_s1["into gate"] = walk_to(t, _gd) and t.room == "gate"
+frames(t, 2)
+pygame.image.save(g.screen, f"{S}/s1_safari_gate.png")
+
+
+def _til1(cond, n=400):
+    for _ in range(n):
+        st = g.current_state
+        if cond(st):
+            return st
+        box = getattr(st, "dialogue_box", None)
+        if getattr(st, "npc_active", False):
+            st.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=(640, 600))])
+        elif box is not None and getattr(box, "visible", False):
+            box.advance()
+        st.update(); st.draw()
+    return None
+
+
+def _desk_spot(t):
+    return next(s for s, o in t._people().items() if o.get("text") == "Safari Desk")
+
+
+_dk = _desk_spot(t)
+_s1["desk reached"] = t.grid[_dk[1]][_dk[0] - 1] == "m" and walk_to(t, (_dk[0] - 2, _dk[1]))   # (across its counter)
+_talk_to(t, "Safari Desk")
+_s1["no badges, no entry"] = _til1(lambda s: isinstance(s, _PLS1), 200) is None and story.money == 10000 and g.current_state is t
+_tap_through(t)
+story.badges = dict(story.badges, ORRE=["PHENAC", "PYRITE", "AGATE", "SNAGEM", "GATEON", "KEY_LAIR", "REALGAM", "CITADARK"])
+_at_desk = tuple(t.player)
+_talk_to(t, "Safari Desk")
+_pl = _til1(lambda s: isinstance(s, _PLS1))
+if _pl is not None:
+    pygame.image.save(g.screen, f"{S}/s1_safari_desk.png")
+    _pl.pick("game")
+d = _til1(lambda s: getattr(s, "area_key", None) == "ORRE_SAFARI_ZONE" and hasattr(s, "run"))
+_s1["paid $500, in"] = d is not None and story.money == 9500 and (d.run.index, tuple(d.run.player)) == (0, (25, 27))
+if d is not None:
+    frames(d, 3)
+    _til1(lambda s: s is d and not d.dialogue_box.visible, 60)
+    pygame.image.save(g.screen, f"{S}/s1_safari_area1.png")
+    _s1["30 balls, 500 steps, the screen"] = d.safari is not None and d.safari["balls"] == 30 and d._safari_screen()
+    _ids = set(_osf.AREAS[1][1])
+    _wild = [m for m in d.run.floor.movers if m.kind == "wild"]
+    _s1["area 1's own"] = bool(_wild) and all(int(m.payload.id) in _ids for m in _wild)
+    if _wild:
+        d._safari_meet(_wild[0])
+        _s1["safari screen"] = "Safari" in type(g.current_state).__name__
+        frames(g.current_state, 30)
+        pygame.image.save(g.screen, f"{S}/s1_safari_meet.png")
+        g.change_state(d)
+    # the shop
+    d.run.jump_floor(1, (6, 9)); d._scene_key = None
+    frames(d, 2)
+    pygame.image.save(g.screen, f"{S}/s1_safari_shop.png")
+    _figs = {(m.payload or {}).get("text") for m in d.run.floor.movers if isinstance(m.payload, dict)}
+    _s1["shop people"] = {"SAFARI BALL SHOP", "BABY SELLER", "SMEARGLE SELLER"} <= _figs
+    _s1["shop clear"] = not d.run.floor.items
+    from src.states.systems import PokeMartState as _PMS1
+    d._use_figure(next(m for m in d.run.floor.movers if isinstance(m.payload, dict) and m.payload.get("text") == "SAFARI BALL SHOP"))
+    _bm = _til1(lambda s: isinstance(s, _PMS1))
+    _s1["ball shop"] = _bm is not None and "MOON_BALL" in _bm._stock_items() and _bm._price("MASTER_BALL") == 5000 and _bm._price("FAST_BALL") == 300
+    if _bm is not None:
+        pygame.image.save(g.screen, f"{S}/s1_safari_balls.png")
+        _bm.exit_shop()
+    _til1(lambda s: s is d and not d.dialogue_box.visible, 200)
+    _n1 = len(story.player_team) + len(story.pc_pokemon)
+    _bs = next(m for m in d.run.floor.movers if m.kind == "figure" and m.payload.get("text") == "BABY SELLER")
+    d._use_figure(_bs)
+    _pl = _til1(lambda s: isinstance(s, _PLS1))
+    if _pl is not None:
+        _pl.pick(175)
+    _til1(lambda s: s is d and not d.dialogue_box.visible, 200)
+    _tog = next((p for p in list(story.player_team) + list(story.pc_pokemon) if p and p.id == 175), None)
+    _s1["Togepi for $3,000"] = _tog is not None and int(_tog.level) == 5 and story.money == 6500 and all(v == 31 for v in _tog.ivs.values())
+    d.run.jump_floor(0, (25, 27)); d._scene_key = None
+    d._leave("ORRE_SAFARI_GATE")
+    t2 = _til1(lambda s: getattr(s, "area_key", None) == "ORRE_SAFARI_GATE" and hasattr(s, "room"))
+    _s1["out to the desk"] = t2 is not None and t2.room == "gate" and tuple(t2.player) == _at_desk
+    # the Gold Pass: $2,000 once, then in free
+    if t2 is not None:
+        _tap_through(t2)
+        _talk_to(t2, "Safari Desk")
+        _pl = _til1(lambda s: isinstance(s, _PLS1))
+        if _pl is not None:
+            _pl.pick("gold")
+        d = _til1(lambda s: getattr(s, "area_key", None) == "ORRE_SAFARI_ZONE" and hasattr(s, "run"))
+        _s1["gold pass"] = d is not None and story.money == 4500 and story.story_flags.get(_osf.GOLD)
+        if d is not None:
+            d._leave("ORRE_SAFARI_GATE")
+            t3 = _til1(lambda s: getattr(s, "area_key", None) == "ORRE_SAFARI_GATE" and hasattr(s, "room"))
+            _tap_through(t3)
+            _talk_to(t3, "Safari Desk")
+            d = _til1(lambda s: getattr(s, "area_key", None) == "ORRE_SAFARI_ZONE" and hasattr(s, "run") or isinstance(s, _PLS1))
+            _s1["gold: in free"] = d is not None and not isinstance(d, _PLS1) and story.money == 4500
+story.badges = _badges0
+story.story_flags.pop(_osf.GOLD, None)
+check(all(_s1.values()) and len(_s1) == 15, f"Safari S1: the Safari Zone - by bike, the desk (eight badges, $500 or the Gold Pass), "
+      f"Area 1's own Pokemon on the Safari screen, the shop's Togepi, out to the desk {_s1}")
+
 g.walk_towns = False
 print(f"##### {fails} failures")

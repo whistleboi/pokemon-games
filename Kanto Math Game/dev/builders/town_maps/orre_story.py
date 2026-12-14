@@ -1891,6 +1891,29 @@ def _kaizo_room(n, who):
     return {"text": who, "action": "EVENT", "event": {"world": "orre_kaizo", "kaizo": "room", "room": n}}
 
 
+# Safari S1 (12-14): each Safari area's own wild Pokemon, the fan game's encounter table as it is ([species, form, chance, lo,
+# hi]; src/world/wild_tables.py). Floor: its ORRE_SAFARI_ZONE floor (towns.py). Kangaskid (Area 6) is the fan game's own
+# made-up Pokemon and is left out when that area comes.
+SAFARI_WILD = {
+    0: {"grass": [[23, 0, 10, 11, 14], [163, 0, 10, 11, 14], [56, 0, 10, 12, 15], [52, 0, 10, 12, 15], [29, 0, 10, 12, 15],
+                  [32, 0, 10, 12, 15], [43, 0, 10, 12, 15], [16, 0, 10, 11, 14], [261, 0, 10, 11, 14], [19, 0, 10, 11, 14],
+                  [161, 0, 10, 11, 14], [21, 0, 10, 11, 14], [276, 0, 10, 11, 14], [263, 0, 10, 11, 14]]},   # Area 1 (204)
+}
+
+
+def _safari(maps):
+    """Safari S1 (12-14): the Safari Zone's areas each with their own wild Pokemon; its shop is a room (nothing wild, no
+    loose items)."""
+    m = maps.get("ORRE_SAFARI_ZONE")
+    if not m:
+        return
+    for i, f in enumerate(m.get("floors", [])):
+        if i in SAFARI_WILD:
+            f["wild_tables"] = {"ALL": SAFARI_WILD[i]}
+    if len(m.get("floors", [])) > 1:
+        m["floors"][1]["indoors"] = True   # (the Safari Shop)
+
+
 def _g7d(maps):
     """Canon gaps G7d (12-14): the Battle Tower's three arenas (towns.py ORRE_BATTLE_FRONTIER floors 12-14, the desks'
     "arena" events: src/world/orre_frontier.py). The Frontier's buildings and arenas are rooms: no loose items lying about
@@ -1978,6 +2001,7 @@ def apply(maps):
     _g7a(maps)
     _g7b(maps)
     _g7d(maps)
+    _safari(maps)
     _tournament(maps)   # (last: after every place has its people)
     _rematch_spots(maps)
     # Story rework L1 (Jordan 11-24): every town battle at Kanto's level caps for its stage (orre_levels.py; the disc
