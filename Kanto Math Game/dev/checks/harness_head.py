@@ -24,7 +24,13 @@ if os.environ.get("CHECKS_MEMTRACE"):   # (CHECKS_MEMTRACE=1 bash dev/checks/run
                 _top = _m
                 _fr = sys._current_frames().get(_main)
                 _st = [f"{os.path.basename(x.filename)}:{x.lineno}" for x in _tb_mem.extract_stack(_fr)][-4:] if _fr else []
-                print(f"(memtrace {_m} MB at {' < '.join(reversed(_st))})", flush=True)
+                import gc as _gcm
+                _live = {}
+                for _o in _gcm.get_objects():
+                    _n = type(_o).__name__
+                    if _n in ("DungeonState", "WalkTownState", "CityState", "PlayState", "Scene"):
+                        _live[_n] = _live.get(_n, 0) + 1
+                print(f"(memtrace {_m} MB at {' < '.join(reversed(_st))}; alive {_live})", flush=True)
             time.sleep(0.2)
     _th_mem.Thread(target=_memtrace, daemon=True).start()
 os.environ["SDL_VIDEODRIVER"] = "dummy"; os.environ["SDL_AUDIODRIVER"] = "dummy"
