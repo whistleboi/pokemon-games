@@ -904,6 +904,33 @@ g.change_state(_js); _js.draw(); pygame.image.save(g.screen, "dev/checks/out/kan
 _js.go_back(); frames(2)
 story.badges.clear(); story.badges.update(_bdg)
 
+# ---- end-of-region verify list (12-14)
+# Berry Forest's hidden Berries come back every 1,500 steps (FireRed's recurring hidden items); others stay found
+from src.world import daily_hidden as _dh, trainer_tower as _tt
+import types as _types
+_fc0 = {k: dict(v) for k, v in (getattr(story, "feat_counts", None) or {}).items()}
+story.feat_counts = {"KANTO": {"steps": 100}}
+_bf, _ot = "hidden_BERRY_FOREST_0_31_25", "hidden_SEVEN_ISLAND__59_32"
+_dh.mark(story, _bf); _dh.mark(story, _ot)
+check(_dh.found(story, _bf) and _dh.found(story, _ot), "Berry Forest: a hidden Berry, once picked, is gone for now")
+story.feat_counts["KANTO"]["steps"] += 1499
+check(_dh.found(story, _bf), "...still gone after 1,499 steps")
+story.feat_counts["KANTO"]["steps"] += 1
+check(not _dh.found(story, _bf) and _dh.found(story, _ot), "...back after 1,500 steps, as in FireRed; Seven Island's hidden Berry stays found")
+story.feat_counts = _fc0
+# the Trainer Tower's owner gives each climb's prize once (FireRed's GiveChallengePrize); a second climb: a time, no prize
+_said_tt = []
+def _tt_climb():
+    story.story_flags.update({"tt_on": True, "tt_climb_KNOCKOUT": True, "tt_floor_8": True})
+    _said_tt.clear(); _tt._owner(_types.SimpleNamespace(game=g), _said_tt.extend)
+_pz = {"UP_GRADE": "UPGRADE"}.get(_tt.data()["prizes"]["KNOCKOUT"], _tt.data()["prizes"]["KNOCKOUT"])
+story.story_flags.pop("tt_prize_KNOCKOUT", None); story.inventory.pop(_pz, None)
+_tt_climb()
+_n1 = story.inventory.get(_pz, 0)
+_tt_climb()
+check(_n1 == 1 and story.inventory.get(_pz, 0) == 1 and not any("received" in str(l) for l in _said_tt),
+      f"Trainer Tower: the Knockout climb's prize ({_pz}) once; climbing again gives a time, no second prize ({_said_tt[-2:]})")
+
 story.story_flags.clear(); story.story_flags.update(_flags0)
 story.inventory.clear(); story.inventory.update(_inv0)
 story.player_team, story.money = _team0, _money0
