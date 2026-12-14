@@ -244922,7 +244922,33 @@
       }
      }
     ],
-    "title": "Great Marsh Observatory"
+    "title": "Great Marsh Observatory",
+    "barred": [
+     {
+      "tiles": [
+       [
+        2,
+        3
+       ],
+       [
+        6,
+        3
+       ],
+       [
+        10,
+        3
+       ]
+      ],
+      "look": "unseen",
+      "binoculars": true,
+      "on_bump": {
+       "event": {
+        "world": "great_marsh",
+        "binoculars": true
+       }
+      }
+     }
+    ]
    }
   },
   "inside": {
