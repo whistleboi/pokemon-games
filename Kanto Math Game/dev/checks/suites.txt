@@ -210,6 +210,7 @@ unova_b12b              unova    story,batch
 unova_b12c              unova    story,batch
 unova_b12d              unova    story,batch
 unova_b12e              unova    story,batch
+unova_b12f              unova    story,batch
 unova_b13               unova    story,batch
 unova_canon            unova    canon,report
 canon_species_unova    unova    dex
