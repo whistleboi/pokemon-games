@@ -63368,6 +63368,58 @@
     "then": "event:celebi_trip_go"
    },
    {
+    "trigger": {
+     "zone": [
+      15,
+      56,
+      17,
+      57
+     ]
+    },
+    "condition": [
+     "party_first:172",
+     "not:johto_spiky_pichu"
+    ],
+    "flag": "spiky_pichu_seen",
+    "cast": [
+     {
+      "sheet": "mon:2060",
+      "from": [
+       16,
+       55
+      ],
+      "to": [
+       16,
+       55
+      ],
+      "face": "d",
+      "shake": 400,
+      "lines": [
+       "It's a Pichu...! One of its ears is spiky!",
+       "Spiky-eared Pichu: Zapzap chu!",
+       "The two Pichu are playing together happily!"
+      ]
+     },
+     {
+      "sheet": "hg_gsoldman1.png",
+      "from": [
+       16,
+       62
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Old man: Hey, hey! You should not tamper with that shrine! People are said to disappear.",
+       "Old man: Kids and Pokemon sometimes vanish around this shrine. They say a Pokemon that wanders across time does it.",
+       "Old man: Well, well... This must be the Pichu that has lived in this forest for some time. When I first saw it, it looked lonely. It is full of energy today.",
+       "Old man: I see. It seems these old friends finally meet again after a long time.",
+       "It wants to join your party. Let it join you!"
+      ]
+     }
+    ],
+    "then": "event:spiky_pichu_join"
+   },
+   {
     "trigger": "enter",
     "condition": [
      "celebi_trip_done",
