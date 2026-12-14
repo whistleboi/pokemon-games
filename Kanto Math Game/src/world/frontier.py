@@ -308,6 +308,11 @@ def next_trainer(game, fac):
     if fac in TREE:   # (the Tree's own Trainers and sets, Ultra Moon's: src/world/battle_tree.py, Alola batch 20)
         from src.world import battle_tree
         return battle_tree.tree_trainer(game, fac)
+    return next_plain(game, fac)
+
+
+def next_plain(game, fac):
+    """A random Frontier Trainer for this point of the streak (not the Brain)."""
     col = trainer_column(game, fac)
     pool = data4(game)["trainers"] if fac in GEN4 else data(game)["trainers"]   # (Johto and Sinnoh: Gen IV's own trainers)
     trainers = [t for t in pool if col in t["cols"]] or pool
@@ -868,3 +873,110 @@ def after_battle(game, fac, won):
     from src.pokemon import forms
     return [f"Congratulations! You beat three Trainers in a row at the {name}!",
             f"{getattr(game, 'player_name', 'You')} received a {forms.item_label(prize).upper()}!"]
+
+
+# ---------------------------------------------------------------- the Battle Dome's tournaments (Hoenn G8, 12-14)
+# Emerald's rules (src/world/frontier_rules.py, the Dome part): a tournament of 16 a challenge, four rounds; the card and
+# two of three before each round; Dome Ace Tucker the 2nd seed, met in the final of your 2nd tournament (the Silver
+# Symbol), then of your 3rd after that (the Gold).
+RULES["dome"] = {"no_bag": True}
+RULE_WORDS["dome"] = ("In the Battle Dome you battle in tournaments of 16 Trainers - four rounds to win one. Before each "
+                      "round you see your opponent's card, then both of you pick two of your three Pokemon. You enter "
+                      "your first three.")
+_goal_before_dome, _next_before_dome, _after_before_dome, _problem_before_dome = goal, next_trainer, after_battle, rule_problem
+
+
+def _is_dome(fac):
+    return RULE_OF.get(fac, fac) == "dome" and fac not in TENTS
+
+
+def goal(game, fac):
+    if _is_dome(fac):
+        from src.world import frontier_rules as fr
+        return fr.DOME_AGAIN if _flags(game).get(f"frontier_{fac}_silver") else fr.DOME_FIRST
+    return _goal_before_dome(game, fac)
+
+
+def rule_problem(game, fac):
+    if _is_dome(fac):
+        from src.world import frontier_rules as fr
+        if len(fr.dome_team(game)) < 3:
+            return ["The Battle Dome takes three Pokemon - you enter your first three. Bring three, then come back."]
+        return None
+    return _problem_before_dome(game, fac)
+
+
+def next_trainer(game, fac):
+    if not _is_dome(fac):
+        return _next_before_dome(game, fac)
+    from src.world import frontier_rules as fr
+    w = wins(game, fac)
+    b = fr.bracket(game, fac)
+    if not b or b.get("round") != w % fr.ROUNDS_DOME:   # (a new tournament - with Tucker if its final is his battle)
+        b = fr.new_bracket(game, fac, tucker=(w - w % fr.ROUNDS_DOME + fr.ROUNDS_DOME - 1 == goal(game, fac)))
+        for _r in range(w % fr.ROUNDS_DOME):   # (an old streak picked up mid-tournament: the rounds before, played)
+            fr.play_round(game, fac)
+            b = fr.bracket(game, fac) or b
+    slot = b["slots"][fr.opponent_slot(b)]
+    three = list(slot["team"])
+    if brain_next(game, fac) or slot.get("tucker"):
+        title, sprite, _s, _g, _sym = BRAINS[fac]
+        sets = {s[0]: s for s in fr.TUCKER[1 if _flags(game).get(f"frontier_{fac}_silver") else 0]}
+        three = list(sets)
+        info = {"name": title, "class": "FRONTIER_BRAIN", "sprite": sprite, "is_boss_battle": True, "rewards": {"balls": 5},
+                "movesets": {str(k): list(v[2]) for k, v in sets.items()}, "held_items": {str(k): v[1] for k, v in sets.items()}}
+    else:
+        info = {"name": slot["name"], "class": slot["class"], "sprite": slot["sprite"],
+                "movesets": {str(pid): fr._moves_at(game, pid, b["lv"]) for pid in three}}
+    yours = [int(getattr(game.story_manager.player_team[i], "id", 0)) for i in fr.dome_team(game)]
+    two = fr.choose_two(game, three, yours, info["movesets"])
+    info["_dome_three"] = three
+    if info.get("is_boss_battle"):
+        info["_dome_evs"] = [dict(sets[pid][4]) for pid in three]
+    info["team"] = two
+    if info.get("is_boss_battle"):
+        info["team_natures"] = [sets[pid][3] for pid in two]
+        info["team_evs"] = [dict(sets[pid][4]) for pid in two]
+    info["battle_options"] = dict(RULES["dome"])
+    return info
+
+
+def after_battle(game, fac, won):
+    if not _is_dome(fac):
+        return _after_before_dome(game, fac, won)
+    from src.world import frontier_rules as fr
+    b, brain = fr.bracket(game, fac), brain_next(game, fac)
+    flags = _flags(game)
+    extra = []
+    if won and b:
+        final = b["round"] == fr.ROUNDS_DOME - 1
+        extra = fr.play_round(game, fac)
+        if final:
+            flags[f"frontier_{fac}_titles"] = int(flags.get(f"frontier_{fac}_titles", 0) or 0) + 1
+            extra = [f"You won the Battle Dome tournament{' - Tucker beaten in the final' if brain else ''}! "
+                     f"(Tournaments won: {flags[f'frontier_{fac}_titles']}.)"]
+        elif not brain:
+            extra = [f"You're through to {fr.ROUND_NAMES[b['round']]}!"] + extra
+    if not won or brain:
+        flags.pop(f"frontier_{fac}_bracket", None)
+    lines = list(_after_before_dome(game, fac, won) or [])
+    return extra + ["Next time, Tucker waits in the final of your third tournament - with his real team."
+                    if l.startswith(f"Next time it's {AGAIN} wins") else l for l in lines]
+
+
+_intro_before_dome = intro_lines
+
+
+def intro_lines(game, fac):
+    if not _is_dome(fac):
+        return _intro_before_dome(game, fac)
+    from src.world import frontier_rules as fr
+    w = wins(game, fac)
+    nth = "third" if _flags(game).get(f"frontier_{fac}_silver") else "second"
+    if brain_next(game, fac):
+        return ["It's the final! Your opponent is the Battle Dome's Frontier Brain, Dome Ace Tucker!"]
+    if w == 0:
+        return ["Welcome to the Battle Dome!", RULE_WORDS["dome"],
+                f"Win your {nth} tournament in a row and Dome Ace Tucker will be waiting for you in its final.",
+                "Your team will be healed before every round. Here's your first opponent!"]
+    return [f"{w} win{'s' if w != 1 else ''} in a row. Your team has been healed. On to {fr.ROUND_NAMES[w % fr.ROUNDS_DOME]}!"]

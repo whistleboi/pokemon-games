@@ -253,6 +253,82 @@ for town, came, door, fac, item in (("SLATEPORT_CITY", "HOENN_ROUTE_109", "OUT:1
           f"three wins: the prize ({item}), the streak resets, your own team ({said[-2:]})")
     opts = st._door_options("contest")
     check(any(o.get("text") == "Contest Hall" for o in opts), "the Contest Hall's option still there for the counter")
+print("6) the Battle Dome (Hoenn G8): tournaments, the card, two of three, Tucker in the final")
+import random as _rd
+_rd.seed(11)
+from src.world import frontier_rules as _R
+for _k in [k for k in story.story_flags if k.startswith("frontier_")]:
+    story.story_flags.pop(_k)
+story.player_team = [mk(254), mk(260), mk(257)]
+_three = [p.id for p in story.player_team]
+st = open_map("HOENN_BATTLE_FRONTIER", "HOENN_SS_TIDAL")
+_dr = st.rooms.get("dome") if hasattr(st, "rooms") else None
+_br = None
+for i in range(1, 12):
+    while len(st.run.floors) <= i:
+        st.run.enter_floor(len(st.run.floors))
+    st.run.enter_floor(i); frames(1)
+    figs = [m for m in st.run.floor.movers if getattr(m, "kind", "") == "figure" and (m.payload or {}).get("facility") == "dome"]
+    if figs:
+        break
+check(bool(figs), "the Dome's attendant stands in its lobby")
+_cards = []
+_dc0 = _R.dome_card
+_R.dome_card = lambda *a: _cards.append(_dc0(*a)) or _cards[-1]
+st._get_route_callback(figs[0].payload)()
+_said, _rows = [], []
+for _ in range(30):
+    cur = g.current_state
+    if getattr(cur, "dialogue_box", None) is not None and cur.dialogue_box.visible:
+        _said += list(cur.dialogue_box.text_lines or [])
+    tap(cur); frames(1)
+    cur = g.current_state
+    if isinstance(cur, _PLS):
+        _rows.append([c[1] for c in cur.choices]); cur.pick(cur.choices[-1][1])
+    elif isinstance(cur, _TIS):
+        break
+_R.dome_card = _dc0
+_br = _R.bracket(g, "dome")
+_txt = " ".join(_said + [l for c in _cards for l in c])
+check(_br and len(_br["slots"]) == 16 and sorted(p["seed"] for p in _br["slots"]) == list(range(1, 17))
+      and [p["seed"] for p in _br["slots"]] == _R.SEED_AT and not any(p.get("tucker") for p in _br["slots"]),
+      f"a tournament of 16, Emerald's bracket, no Tucker in the first ({[p['seed'] for p in (_br or {}).get('slots', [])]})")
+check("first round" in _txt and "Their Pokemon:" in _txt and "Which two" in _txt and "Welcome to the Battle Dome" in _txt,
+      f"the attendant explains, then the opponent's card ({_said[:8]})")
+b = cur.next_state if isinstance(cur, _TIS) else None
+check(_rows == [[0, 1, 2], [0, 1]] and b is not None and b.battle_options.get("team_only") == [2, 1] and b.battle_options.get("no_bag"),
+      f"you pick two of your three ({_rows}, {getattr(b, 'battle_options', None)})")
+check(b is not None and [p.id for p in story.player_team] == [_three[2], _three[1]] and len(b.opponent_team) == 2,
+      f"the battle: your two against their two ({[p.id for p in story.player_team]}, {len(getattr(b, 'opponent_team', []))})")
+b.player_won = True; b.exit_battle(); frames(1)
+_after = _play(g.current_state, 300)
+check([p.id for p in story.player_team] == _three and _fr.wins(g, "dome") == 1 and _R.bracket(g, "dome")["round"] == 1
+      and sum(_R.bracket(g, "dome")["alive"]) == 8, f"after the round: your three back, 8 left in the quarterfinals ({_after[:2]})")
+for _n in range(3):   # (the rest of the first tournament, then the second: Tucker the 2nd seed, met in the final)
+    _fr.next_trainer(g, "dome"); _fr.after_battle(g, "dome", True)
+check(not _R.bracket(g, "dome") and story.story_flags.get("frontier_dome_titles") == 1, "four rounds won: a tournament won")
+for _n in range(3):
+    _ti = _fr.next_trainer(g, "dome")
+    _b2 = _R.bracket(g, "dome")
+    if _n == 0:
+        _tk = next(p for p in _b2["slots"] if p.get("tucker"))
+        check(_tk["seed"] == 2, f"the 2nd tournament: Dome Ace Tucker, seed 2 ({_tk['seed']})")
+    _fr.after_battle(g, "dome", True)
+_ti = _fr.next_trainer(g, "dome")
+_card = _R.dome_card(g, "dome", _ti)
+check(_fr.brain_next(g, "dome") and _ti["name"] == "Dome Ace Tucker" and len(_ti["team"]) == 2 and set(_ti["team"]) <= {260, 373, 6}
+      and _ti["held_items"]["373"] == "LUM_BERRY" and _ti["movesets"]["260"] == ["SURF", "EARTHQUAKE", "ICE-BEAM", "COUNTER"]
+      and len(_ti["team_evs"]) == 2 and "final" in _card[0] and "Dome Ace" in _card[2],
+      f"the final: Tucker, two of his Silver three with Emerald's sets ({_ti['team']}, {_card[:3]})")
+_won = _fr.after_battle(g, "dome", True)
+check(story.story_flags.get("frontier_dome_silver") and _fr.goal(g, "dome") == _R.DOME_AGAIN and any("third tournament" in l for l in _won),
+      f"Tucker beaten: the Silver Tactics Symbol; next, Tucker in the final of the third ({_won})")
+_s = _R.style(g, ["SWORDS-DANCE", "FLAMETHROWER", "SURF", "ICE-BEAM", "PROTECT", "EARTHQUAKE"])
+check(_R.style(g, ["EXPLOSION", "TACKLE"]) == "Willing to risk total disaster at times." and _s == "Uses many popular moves." or _s,
+      f"the card's style line from the moves, Emerald's table ({_s})")
+story.player_team = [mk(254), mk(260)]
+check(_fr.rule_problem(g, "dome") and "three" in _fr.rule_problem(g, "dome")[0], "two Pokemon can't enter: the Dome takes three")
+story.player_team = _own_team
 print(f"##### {len(fails)} failures")
 for m in fails:
     print("   FAIL " + m)

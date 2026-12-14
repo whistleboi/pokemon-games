@@ -857,6 +857,11 @@ class RouteEncounters:
         def go():
             self.hide_menu_buttons()
             self.trigger_trainer_battle(info=info, frontier=fac)
+        if frontier._is_dome(fac):   # (the Battle Dome: the opponent's card, then your two of three - frontier_rules.py)
+            from src.world import frontier_rules
+            _card = lambda: frontier_rules.dome_counter(self, self.game, fac, info, go)
+            (self.say if hasattr(self, "say") else self.show_dialogue)(frontier.intro_lines(self.game, fac), _card)
+            return
         (self.say if hasattr(self, "say") else self.show_dialogue)(frontier.intro_lines(self.game, fac), go)
 
     def action_battle_wild(self):
