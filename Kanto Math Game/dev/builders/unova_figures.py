@@ -61,19 +61,55 @@ def main():
     want = looks(region)
     p = os.path.join(HERE, "..", "..", "assets", "data", "dungeon_sprites.json")
     text = open(p, encoding="utf-8", newline="").read()
+    before = json.loads(text)
     nl = "\r\n" if "\r\n" in text else "\n"
-    for k in want:          # (an entry already there: taken out, to be written again)
-        text = re.sub(r'%s\s*%s: \{[^{}]*\},' % (re.escape(nl), re.escape(json.dumps(k))), "", text)
     if region == "paldea":
         own = many_looks(region)
         want = {k: dict(v, own=True) if k in own else v for k, v in want.items()}
         print(len(own), "names drawn by each person's own look")
-    anchor = '"figures": {'
-    i = text.index(anchor) + len(anchor)
-    text = text[:i] + "".join(f"{nl}    {json.dumps(k)}: {json.dumps(v)}," for k, v in sorted(want.items())) + text[i:]
-    json.loads(text)
+    # (12-13 hub: an entry already there is changed where it stands, and only new ones are added, after this region's last
+    #  entry. It used to take all the region's entries out and write them again as one block at the top of "figures":
+    #  every branch that ran it rewrote the same lines, so merges clashed there and other regions' entries - Orange's
+    #  trade attendants, ORANGE_ROUTE_60's item balls, Pummelo's guards - were lost resolving them.)
+    fig = text.index('"figures": {')
+    entry = re.compile(r'(%s[ \t]*)("(?:[^"\\]|\\.)*"): (\{[^{}]*\})(,?)' % re.escape(nl))
+    changed, last = 0, None
+    out, pos = [], 0
+    for m in entry.finditer(text, fig):
+        k = json.loads(m.group(2))
+        if k in want and json.loads(m.group(3)) != want[k]:
+            out.append(text[pos:m.start()] + f"{m.group(1)}{m.group(2)}: {json.dumps(want[k])}{m.group(4)}")
+            changed += 1
+        else:
+            out.append(text[pos:m.end()])
+        pos = m.end()
+        if k in want:
+            last = len(out)          # (the new ones go after this region's last entry: out[last - 1] ends with it)
+    out.append(text[pos:])
+    have = {k for k in before.get("figures", {})}
+    new = {k: v for k, v in sorted(want.items()) if k not in have}
+    add = "".join(f"{nl}    {json.dumps(k)}: {json.dumps(v)}," for k, v in new.items())
+    if add and last is not None:
+        piece = out[last - 1]
+        if not piece.rstrip().endswith(","):     # (that entry was the table's last: it needs its comma, the new ones not theirs)
+            out[last - 1] = piece + ","
+            add = add[:-1]
+        out[last - 1] += add
+    elif add:
+        out.insert(0, "")
+        head = "".join(out)
+        i = head.index('"figures": {') + len('"figures": {')
+        out = [head[:i] + add + head[i:]]
+    text = "".join(out)
+    after = json.loads(text)
+    lost = [k for k in before.get("figures", {}) if k not in after["figures"]]
+    assert not lost, "would drop entries: %s" % lost[:10]
+    assert all(after["figures"].get(k) == v for k, v in want.items())
+    for sec in before:
+        if sec != "figures":
+            assert after[sec] == before[sec], sec
     open(p, "w", encoding="utf-8", newline="").write(text)
-    print(len(want), region.title(), "people given their own sheets")
+    print(len(want), region.title(), "people given their own sheets:", changed, "changed,", len(new), "new; nothing else touched")
 
 
 if __name__ == "__main__":
