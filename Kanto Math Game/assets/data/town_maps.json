@@ -353869,16 +353869,16 @@
    "cccccccccccccccccccccccccN.ccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccc..ccccccccccccccccccccccccc",
    "ccccccccccccccccc.....ccc..ccccccccccccccccccccccccc",
-   "cccccccccccccc.........cc..ccccccccccccccccccccccccc",
+   "cccccccccccccc........Ncc..ccccccccccccccccccccccccc",
    "cccccccccccc..........ccc..ccccccccccccccccccccccccc",
    "ccccccccccccc..cccccccccc..ccccccccccccccccccccccccc",
-   "ccccccccccccc.cc........!...........cccccccccccccccc",
+   "ccccccccccccc.cc........!..N........cccccccccccccccc",
    "ccccccccccccc.c......................ccccccccccccccc",
    "ccccccccccBDB.c......................ccCDCcccccccccc",
    "cccccccc....!.c........cccccc........c......cccccccc",
    "cccccccc...............cccccc............NN.>ccccccc",
-   "cccccccc....N..........cccccc..............Ncccccccc",
-   "cccccccc......c........!EDDE.........c......cccccccc",
+   "cccccccc....N.......N..cccccc..............Ncccccccc",
+   "cccccccc......c........!EDDE..N......c......cccccccc",
    "cccccccc..N...cc....................cc......cccccccc",
    "cccccccc.......cc........N..N......cc.......cccccccc",
    "cccccccc......c.cc........N.......cc.c......cccccccc",
@@ -354001,6 +354001,26 @@
        ]
       }
      }
+    }
+   },
+   {
+    "text": "Seedot",
+    "action": "EVENT",
+    "condition": "xd_le_c5",
+    "event": {
+     "world": "orre_cry",
+     "quiz": 8,
+     "lines": []
+    }
+   },
+   {
+    "text": "Linoone",
+    "action": "EVENT",
+    "condition": "xd_le_c5",
+    "event": {
+     "world": "orre_cry",
+     "quiz": 7,
+     "lines": []
     }
    },
    {
@@ -354134,12 +354154,32 @@
     }
    },
    {
+    "text": "Azumarill",
+    "action": "EVENT",
+    "condition": "xd_le_c5",
+    "event": {
+     "world": "orre_cry",
+     "quiz": 6,
+     "lines": []
+    }
+   },
+   {
     "text": "Old man",
     "action": "EVENT",
     "event": {
      "lines": [
       "The desert out east is no place to wander without strong Pokemon."
      ]
+    }
+   },
+   {
+    "text": "Castform",
+    "action": "EVENT",
+    "condition": "xd_le_c5",
+    "event": {
+     "world": "orre_cry",
+     "quiz": 5,
+     "lines": []
     }
    },
    {
@@ -357051,6 +357091,102 @@
       "lines": [
        "Man: You're back! Something terrible's happening at the Mayor's house!",
        "Man: Men in strange outfits barged in, and they haven't come out!"
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      8,
+      30,
+      13,
+      33
+     ]
+    },
+    "condition": [
+     "not:got_snag_machine",
+     "not:orre_met_mayor",
+     "not:orre_nascour_door"
+    ],
+    "flag": "orre_nascour_door",
+    "cast": [
+     {
+      "sheet": "orre_z_nascour.png",
+      "from": [
+       11,
+       29
+      ],
+      "path": [
+       [
+        11,
+        31
+       ]
+      ],
+      "stay": true,
+      "lines": [
+       "The Mayor's door opens. A tall man with long grey hair steps out.",
+       "???: ...A trainer, here? How quaint. The Mayor is a busy man. Don't keep him long."
+      ]
+     },
+     {
+      "as": 0,
+      "lines": [
+       "He walks past without another look."
+      ],
+      "leave_path": [
+       [
+        11,
+        38
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      42,
+      30,
+      44,
+      32
+     ]
+    },
+    "condition": [
+     "xd_exol_beaten",
+     "not:xd_scooter_sand",
+     "not:xd_deep_sand"
+    ],
+    "flag": "xd_deep_sand",
+    "cast": [
+     {
+      "sheet": "orre_wes_bike.png",
+      "from": [
+       44,
+       31
+      ],
+      "path": [
+       [
+        43,
+        31
+       ]
+      ],
+      "stay": true,
+      "lines": [
+       "You rev the scooter east, toward the wreck of the S.S. Libra...",
+       "...and the tires sink into the deep sand! It won't budge. You push it all the way back to Phenac."
+      ]
+     },
+     {
+      "as": 0,
+      "lines": [
+       "Gate lady: The deep sand? No ordinary scooter can cross that. You'd need something special."
+      ],
+      "leave_path": [
+       [
+        44,
+        31
+       ]
       ]
      }
     ]
@@ -360854,6 +360990,179 @@
       ]
      }
     ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "orre_part2",
+     "not:xd_pyrite_chase"
+    ],
+    "flag": "xd_pyrite_chase",
+    "cast": [
+     {
+      "sheet": "orre_npc_cute_hair_girl.png",
+      "from": [
+       30,
+       78
+      ],
+      "path": [
+       [
+        30,
+        84
+       ]
+      ],
+      "stay": true,
+      "lines": [
+       "Girl: Stop following me! No pictures!"
+      ]
+     },
+     {
+      "sheet": "orre_trainer_engineer.png",
+      "from": [
+       31,
+       76
+      ],
+      "path": [
+       [
+        31,
+        83
+       ]
+      ],
+      "stay": true,
+      "concurrent": true,
+      "lines": [
+       "Man with a camera: Just one shot! Hold still!"
+      ]
+     },
+     {
+      "as": 0,
+      "lines": [],
+      "leave_path": [
+       [
+        30,
+        86
+       ]
+      ]
+     },
+     {
+      "as": 1,
+      "lines": [
+       "The man runs after her, camera clicking. What was that about?"
+      ],
+      "leave_path": [
+       [
+        31,
+        86
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      25,
+      76,
+      36,
+      80
+     ]
+    },
+    "condition": [
+     "orre_part2",
+     "xd_pyrite_chase",
+     "not:xd_pyrite_folly"
+    ],
+    "flag": "xd_pyrite_folly",
+    "cast": [
+     {
+      "sheet": "orre_npc_01.png",
+      "from": [
+       27,
+       77
+      ],
+      "path": [
+       [
+        28,
+        78
+       ]
+      ],
+      "stay": true,
+      "lines": [
+       "Officer: Hold it, you two! I know those faces. Folly and Trudly - Miror B.'s errand boys!"
+      ]
+     },
+     {
+      "sheet": "orre_folly.png",
+      "from": [
+       31,
+       78
+      ],
+      "path": [
+       [
+        30,
+        78
+       ]
+      ],
+      "stay": true,
+      "concurrent": true,
+      "lines": [
+       "Folly: That was five years ago! We're honest now! Mostly!"
+      ]
+     },
+     {
+      "sheet": "orre_trainer_burglar.png",
+      "from": [
+       32,
+       79
+      ],
+      "path": [
+       [
+        31,
+        79
+       ]
+      ],
+      "stay": true,
+      "concurrent": true,
+      "lines": [
+       "Trudly: Run for it!"
+      ]
+     },
+     {
+      "as": 1,
+      "lines": [],
+      "leave_path": [
+       [
+        33,
+        78
+       ],
+       [
+        35,
+        76
+       ]
+      ]
+     },
+     {
+      "as": 2,
+      "lines": [],
+      "leave_path": [
+       [
+        34,
+        79
+       ],
+       [
+        35,
+        76
+       ]
+      ],
+      "concurrent": true
+     },
+     {
+      "as": 0,
+      "lines": [
+       "Officer: Hmph. Those two are up to something. They always are."
+      ]
+     }
+    ]
    }
   ],
   "locked": {
@@ -362501,7 +362810,7 @@
    "ccccccccccccc.cccc.cccccccc....ccccc...cccccccccccccccccccccccccccccccccccc",
    "cccccccccccc..ADAc.cccccccc....cBDBc..ccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccc......cccccccc...........ccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccc...N.cccccccccccc.....ccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc...N.cccccccccccc...N.ccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccc..cccccccccccc..cccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccc..cccccccccccc..cccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccc..cccccccccccc..ccccccccccccccccccccccccccccN.cccccccccccc",
@@ -362623,6 +362932,16 @@
      ]
     },
     "condition": "xd_gateon_bridges"
+   },
+   {
+    "text": "Magnemite",
+    "action": "EVENT",
+    "condition": "xd_le_c5",
+    "event": {
+     "world": "orre_cry",
+     "quiz": 2,
+     "lines": []
+    }
    },
    {
     "text": "Wanderer Miror B.",
@@ -363017,7 +363336,7 @@
      "cccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccc.cccccccccccc",
      "ccccccccccc.cc..........^ccccccccccc",
-     "cccccccccc..cc..........cccccccccccc",
+     "cccccccccc..cc......N.N.cccccccccccc",
      "cccccccccc...............ccccccccccc",
      "ccccccccccccc...cccccccccccccccccccc",
      "ccccccccccc..............ccccccccccc",
@@ -363048,6 +363367,26 @@
     },
     "buildings": {},
     "people": [
+     {
+      "text": "Krabby",
+      "action": "EVENT",
+      "condition": "xd_le_c5",
+      "event": {
+       "world": "orre_cry",
+       "quiz": 3,
+       "lines": []
+      }
+     },
+     {
+      "text": "Krabby",
+      "action": "EVENT",
+      "condition": "xd_le_c5",
+      "event": {
+       "world": "orre_cry",
+       "quiz": 4,
+       "lines": []
+      }
+     },
      {
       "text": "Battle CD 06",
       "action": "EVENT",
@@ -363223,7 +363562,7 @@
      "c.c..............cc",
      "c.cc.............cc",
      "c.......N........cc",
-     "c................vc",
+     "c...N............vc",
      "c................cc",
      "c................cc",
      "c................cc",
@@ -363274,6 +363613,16 @@
         "That's today's stone! Come back tomorrow and I'll have another for you."
        ],
        "daily": true
+      }
+     },
+     {
+      "text": "Oddish",
+      "action": "EVENT",
+      "condition": "xd_le_c5",
+      "event": {
+       "world": "orre_cry",
+       "quiz": 1,
+       "lines": []
       }
      }
     ],
@@ -376475,7 +376824,7 @@
      ".ccccccc.c.Nc...ccccc.",
      "....N.................",
      "...........N..........",
-     "c.........N..........c",
+     "c.........N.N........c",
      "......................",
      ".....cc........cc.....",
      "c....cc........ccN...c",
@@ -376514,6 +376863,14 @@
         "Vander: There were thugs going in and out, and lights on inside. Abandoned, my foot.",
         "Vander: If you go, be careful. That place was never any good."
        ]
+      }
+     },
+     {
+      "text": "Prize corner",
+      "action": "EVENT",
+      "event": {
+       "world": "orre_coupons",
+       "lines": []
       }
      },
      "START OVER FROM AREA 1"
@@ -379029,7 +379386,7 @@
      "ccccccccccc...cc",
      "cccccccccc..X..c",
      "cccccccccc.....c",
-     "cccccccccc.....c",
+     "cccccccccc.N...c",
      "ccccccccccc...cc",
      "cccccccccccc.ccc",
      "cccccccccccc.ccc",
@@ -379108,7 +379465,25 @@
     },
     "parts": true,
     "people": [
-     "MT. BATTLE MASTER"
+     "MT. BATTLE MASTER",
+     {
+      "text": "Mt. Battle staff",
+      "action": "EVENT",
+      "condition": [
+       "mt_battle_battlus"
+      ],
+      "event": {
+       "world": "orre_coupons",
+       "area": 10,
+       "also_flags": [
+        "mt_battle_rest_10"
+       ],
+       "lines": [
+        "Mt. Battle staff: All ten areas! Rest here a while.",
+        "Your Pokemon are fully healed!"
+       ]
+      }
+     }
     ],
     "trainer_spots": [
      "Area 10 Trainer 10",

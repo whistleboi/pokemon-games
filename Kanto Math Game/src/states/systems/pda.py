@@ -32,6 +32,8 @@ MAIL = [
     ("xd_gorigan_beaten", "Professor Krane", "Thank you", "Cipher's lair is broken, thanks to you. Come by the lab - there is something I must show you."),
     ("xd_greevil_beaten", "Eagun", "Meet me", "{player_name}! Meet me outside the HQ Lab. Bring your best team."),
     ("xd_beluh_mail", "Beluh", "Please come", "Please come to Agate Village. Something is wrong with some of our Pokemon."),
+    ("xd_bonsly_fled", "Acri", "A novel!", "I've decided: I'm writing a novel, and you're the hero! Tell me everything about your adventures, please!"),   # (G5b: the ringtone that scared Bonsly)
+    ("xd_le_analyzer", "Dr. Kaminko", "Chobin!", "My assistant Chobin handed out my old translators in Gateon and Phenac! Use the Cry Analyzer on them."),
     ("xd_le_vc5", "Megg", "My Shroomish!", "My Shroomish has gone completely quiet since someone gave it a translator. Can you help?"),
     ("col_post_nett", "Nett", "A tip", "A kid in Pyrite says Cail battled someone with a Shadow Pokemon. He hides behind a bookcase."),
     ("col_post_nett2", "Nett", "Gurks", "Gurks on the Junk Shop's balcony knows things about Shadow Pokemon. Ask him."),
