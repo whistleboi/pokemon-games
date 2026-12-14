@@ -12309,6 +12309,134 @@ _add_person(PAST_SH["shrine"], 22, 13, {"text": "Landorus", "action": "BOSS", "c
                                                  "is_shiny": True,
                                                  "lines": ["Tornadus and Thundurus stir in their Poke Balls... The ground rumbles - Landorus!"]}})
 
+# ---- 12-13 (Jordan's gap cards: "the Cold Storage Plasma scene, Cheren + Alder at Twist Mountain, and the rest of
+# Chargestone's scenes, with their battles"): Black and White's own scenes two years ago, from White's people and triggers.
+# Cold Storage's container (193): Zinzolin huddled among eight Grunts; Cheren comes in behind you; you take on four of
+# them (White's 81, 276, 278, 610), Cheren the rest; Clay and his Workers come for them. Driftveil's Gym: Ghetsis talks
+# Clay into letting them go. Chargestone's mouth (194): Clay and Krokorok clear the Galvantula web. B1F (196): the
+# Nugget brothers' Nuggets; Team Plasma's Grunts where White stands them (310, 298, 299, 300, 301, 611, 311). Twist
+# Mountain: at the steps, once Cheren is beaten, Alder jumps down (HM03 Surf, if you've none); inside, Clay checking the
+# mines (200); at the way out to Icirrus (202), Cheren and a Grunt - a second says "that item" is found, and they're gone.
+_W1_GRUNT_WON = {"player_won": ["Plasma Grunt: Ugh... Team Plasma will not forget this!"]}
+_cs_in = PAST_S["cs"]["rooms"]["inner"]
+_CS_ON = ["not:w1_cs_plasma"]
+for _n, (_x, _y, _sh) in {0: (3, 7, 98), 1: (4, 7, 98), 5: (5, 7, 98), 6: (3, 8, 99), 7: (5, 8, 99), 8: (3, 9, 98),
+                          9: (4, 9, 98), 10: (5, 9, 99)}.items():
+    _add_person(_cs_in, _x, _y, _say("Plasma Grunt %d" % _n, "Plasma Grunt: We're guarding Lord Zinzolin! Go away!",
+                                     condition=list(_CS_ON), _look="sheet:w1_c%d.png" % _sh))
+_CS_ZONE = [0, 0, 20, 23]
+_cs_fights = [(81, "Plasma Grunt 0", "Plasma Grunt: Brr... You won't get anywhere near Lord Zinzolin!"),
+              (276, "Plasma Grunt 6", "Plasma Grunt: Our Pokemon are freezing, and so are we! Let's warm up with a battle!"),
+              (278, "Plasma Grunt 8", "Plasma Grunt: You think a kid can stop Team Plasma? Think again!"),
+              (610, "Plasma Grunt 10", "Plasma Grunt: I'm the last one you'll get past! Probably!")]
+_cs_in.setdefault("scenes", []).append(
+    {"trigger": "enter", "condition": list(_CS_ON) + ["not:w1_cs_1"], "flag": "w1_cs_met", "cast": [
+        {"person": "Zinzolin story", "face": "d",
+         "lines": ["Zinzolin: Ohh, so cold... Who are you? Ah, the Trainer who keeps meddling with Team Plasma.",
+                   "Zinzolin: I am Zinzolin, one of the Seven Sages. Can't you see we're busy keeping warm?"]},
+        {"sheet": "w1_c7.png", "from": [3, 17], "to": "player", "stay": True,
+         "lines": ["Cheren: {player_name}! Clay said Team Plasma ran in here. So this is where they're hiding.",
+                   "Cheren: There are eight of them. Four each - let's go!"]},
+        {"as": 0, "lines": ["Zinzolin: Grunts! Protect me! And keep me warm while you're at it!"]}],
+     "event": {"flag": "w1_cs_1", "battle": _w1(_cs_fights[0][0], dialogue=_W1_GRUNT_WON)}})
+for _k, (_tid, _who, _line) in enumerate(_cs_fights[1:], 2):
+    _cs_in["scenes"].append({"trigger": {"zone": _CS_ZONE}, "condition": list(_CS_ON) + ["w1_cs_%d" % (_k - 1), "not:w1_cs_%d" % _k],
+                             "flag": "w1_cs_%d_met" % _k, "cast": [{"person": _who, "face": "d", "lines": [_line]}],
+                             "event": {"flag": "w1_cs_%d" % _k, "battle": _w1(_tid, dialogue=_W1_GRUNT_WON)}})
+_cs_in["scenes"].append(
+    {"trigger": {"zone": _CS_ZONE}, "condition": list(_CS_ON) + ["w1_cs_4"], "flag": "w1_cs_clay", "cast": [
+        {"sheet": "w1_c7.png", "from": [3, 17], "to": "player", "stay": True,
+         "lines": ["Cheren: That's my four, too. That makes all eight!"]},
+        {"sheet": "w1_c89.png", "from": [5, 17], "to": "player", "stay": True,
+         "lines": ["Clay: Well, well! Lookit that - you two cleaned out the whole lot of 'em!",
+                   "Clay: Boys! Haul these Team Plasma folks outta my Cold Storage!",
+                   "Clay: Thanks for the hand, squirts. Now come on over to my Gym - I got a battle to give ya!"]},
+        {"as": 0, "lines": ["Cheren: {player_name}, I'll see you at the Gym. I'm going to get stronger, too."]}],
+     "event": {"flag": "w1_cs_plasma", "lines": ["The Workers led Zinzolin and the Grunts away."]}})
+_cs_zz = next(i for i, p in enumerate(_cs_in["people"]) if isinstance(p, dict) and p.get("text") == "Zinzolin")
+_cs_in["people"][_cs_zz] = [_say("Zinzolin story", "Zinzolin: Brr... Leave me be. I'm trying to stay warm.", condition=list(_CS_ON),
+                                 _look="sheet:w1_c192.png"), dict(_cs_in["people"][_cs_zz], condition=["w1_cs_plasma"]
+                                                                  + list(_cs_in["people"][_cs_zz].get("condition") or []))]
+_drift_gym = PAST_D["drift"]["rooms"]["gym"]
+_drift_gym.setdefault("scenes", []).append(
+    {"trigger": "enter", "condition": ["w1_cs_plasma", "not:w1_drift_release", "not:past_badge_quake"], "flag": "w1_drift_release",
+     "cast": [{"sheet": "w1_c89.png", "from": [9, 9], "face": "u", "stay": True,
+               "lines": ["Clay: ...Fine. Ya want 'em, take 'em. I ain't happy about it."]},
+              {"sheet": "w1_c100.png", "from": [9, 4], "face": "d", "stay": True,
+               "lines": ["Ghetsis: Thank you, Gym Leader. Team Plasma will remember your kindness.",
+                         "Ghetsis: Come, my friends. We have work to do."]},
+              {"as": 0, "lines": ["Clay: Hmph. Ghetsis did Driftveil a good turn once - I owed him. Debt's paid now.",
+                                  "Clay: Sorry, kid. Ya caught 'em fair and square. Now go on down the elevator - I'll be waitin'!"]}],
+     "event": {"lines": ["Ghetsis and Team Plasma left Driftveil."]}})
+
+PAST_S["ce"].setdefault("scenes", []).append(
+    {"trigger": "enter", "condition": ["not:w1_cc_web"], "flag": "w1_cc_web", "cast": [
+        {"sheet": "w1_c89.png", "from": [7, 29], "to": "player",
+         "lines": ["Clay: Hold it! There's a Galvantula web over the cave. Ya'll get all tangled up.",
+                   "Clay: Krokorok, clear it out! ...There ya go. Chargestone's open.",
+                   "Clay: Keep an eye out for Team Plasma in there, ya hear?"], "leave": [7, 31]}]})
+PAST_S["c1"].setdefault("scenes", []).append(   # (1F, further north: Bianca and Juniper catch up - more about Klink)
+    {"trigger": {"zone": [10, 11, 20, 14]}, "condition": ["w1_cc_lucky_egg", "not:w1_cc_klink"], "flag": "w1_cc_klink", "cast": [
+        {"sheet": "w1_juniper.png", "from": [18, 20], "to": "player", "stay": True,
+         "lines": ["Professor Juniper: There you are! Did you see them? The Klink here cling to the floating stones.",
+                   "Professor Juniper: Two Klink mesh together and turn, and that's how they live. Maybe the cave's "
+                   "electricity is what keeps them turning!"]},
+        {"sheet": "w1_c134.png", "from": [18, 21], "to": "player", "stay": True,
+         "lines": ["Bianca: And I'm the professor's bodyguard! Not that I've had much guarding to do..."]},
+        {"as": 0, "lines": ["Professor Juniper: Keep going, {player_name}. We'll stay and watch the Klink a while longer."],
+         "leave": [18, 21]},
+        {"as": 1, "lines": ["Bianca: Good luck down there!"], "leave": [18, 21]}]})
+_c2 = PAST_S["c2"]
+for _n, (_x, _y, _tid, _sh) in {7: (34, 4, 301, 98), 11: (31, 9, 311, 99), 10: (42, 12, 611, 99), 6: (39, 15, 300, 98),
+                                3: (39, 21, 310, 99), 5: (34, 29, 299, 98), 4: (38, 33, 298, 98)}.items():
+    _add_person(_c2, _x, _y, {"text": "Plasma Grunt %d" % _n, "action": "EVENT", "_look": "sheet:w1_c%d.png" % _sh,
+                              "condition": ["not:w1_cc_grunt_%d" % _n], "event": {
+                                  "lines": ["Plasma Grunt: Lord N told us to test you. You won't pass Team Plasma!"],
+                                  "flag": "w1_cc_grunt_%d" % _n, "battle": _w1(_tid, dialogue=_W1_GRUNT_WON)}})
+for _n, (_x, _y, _flag, _line) in {0: (26, 52, "w1_cc_nugget_1", "I'm the older brother!"),
+                                   1: (27, 52, "w1_cc_nugget_2", "And I'm the younger brother!")}.items():
+    _add_person(_c2, _x, _y, _gift("Nugget brother %d" % (_n + 1),
+                                   [_line + " We came here to look for Nuggets, and we found plenty. Here, have one!",
+                                    "{player_name} received a Nugget!"], "NUGGET", _flag,
+                                   ["Nuggets sell for a lot at the shop. Or keep it for luck!"], _look="sheet:w1_c24.png"))
+
+PAST_P["tm0"].setdefault("scenes", []).append(
+    {"trigger": {"zone": [8, 11, 24, 30]}, "condition": ["w1_tm_cheren", "not:w1_tm_alder"], "flag": "w1_tm_alder_met", "cast": [
+        {"sheet": "w1_c97.png", "from": [14, 12], "to": "player", "stay": True,
+         "lines": ["Alder: Ho! What a battle! I was watching from up on the cliff.",
+                   "Alder: Cheren, you want to be strong. But what will you do with that strength once you have it? That's what "
+                   "matters."]},
+        {"sheet": "w1_c7.png", "from": [16, 22], "face": "u", "stay": True,
+         "lines": ["Cheren: What I'll do with it...? I... I'll have to think about that."]},
+        {"as": 0, "lines": ["Alder: Good! Think hard. Here - a little something for the both of you. Surf lets your Pokemon carry "
+                            "you over water.", "Alder: Now, I'm off south. Look after your Pokemon!"]}],
+     "event": {"flag": "w1_tm_alder", "lines": ["Alder gave you and Cheren HM03 Surf!"]}})
+PAST_P["tm0"]["scenes"].append(
+    {"trigger": {"zone": [8, 11, 24, 30]}, "condition": ["w1_tm_alder", "not:w1_tm_alder_surf", "not:has_item:HM_SURF"],
+     "flag": "w1_tm_alder_surf_met", "cast": [], "event": {"flag": "w1_tm_alder_surf", "gift_item": {"HM_SURF": 1},
+                                                           "lines": ["{player_name} received HM03 Surf!"]}})
+PAST_P["tm200"].setdefault("scenes", []).append(
+    {"trigger": "enter", "condition": ["not:w1_tw_clay"], "flag": "w1_tw_clay", "cast": [
+        {"sheet": "w1_c89.png", "from": [4, 47], "to": "player", "stay": True,
+         "lines": ["Clay: Well, if it ain't the squirt! I'm checkin' up on the mines.",
+                   "Clay: Ain't seen hide nor hair of Team Plasma lately, and I got no idea where their hideout is. Makes me "
+                   "itchy.", "Clay: Watch yourself in here. Twist Mountain's a maze."], "leave": [3, 52]},
+        {"sheet": "w1_c7.png", "from": [4, 49], "to": "player",
+         "lines": ["Cheren: I'll go on ahead. If Team Plasma's in here, I want to find them first."], "leave": [7, 5]}]})
+PAST_P["tm202"].setdefault("scenes", []).append(
+    {"trigger": {"zone": [52, 13, 52, 15]}, "condition": ["not:w1_tw_grunts"], "flag": "w1_tw_grunts", "cast": [
+        {"sheet": "w1_c7.png", "from": [54, 14], "face": "r", "stay": True,
+         "lines": ["Cheren: Where's your base? What is Team Plasma planning?!"]},
+        {"sheet": "w1_c98.png", "from": [56, 14], "face": "l", "stay": True,
+         "lines": ["Plasma Grunt: Like I'd tell a kid like you!"]},
+        {"sheet": "w1_c98.png", "from": [61, 14], "to": [57, 14], "stay": True,
+         "lines": ["Plasma Grunt: Hey! \"That item\" has been found! We're heading to the tower!"]},
+        {"as": 1, "lines": ["Plasma Grunt: Got it! See ya, kid!"]},
+        {"as": 0, "face": "l", "lines": ["Cheren: They vanished in a flash... The tower? {player_name}, we have to hurry to Icirrus!"],
+         "leave": [61, 14]}],
+     "event": {"lines": ["The Grunts disappeared in a flash of light!"]}})
+
+
 # ---- batch 13a (11-29): today's Routes 17 and 18 and the P2 Laboratory on Black 2's own maps (as two years ago's, part 19:
 # every shared edge from the zones' own cells). Route 17's currents (unova_w1_currents.json "b2:423"); Route 18's trainers,
 # boulders and items, Crasher Wake on the far beach, the Magma Stone that wakes Heatran in Reversal Mountain, the house (388:
