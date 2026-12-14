@@ -7,6 +7,24 @@
   },
   "STORY_PROGRESSION": {
     "OUTSKIRT_STAND": {
+      "mart_stock": [
+        "ANTIDOTE",
+        "AWAKENING",
+        "BURN_HEAL",
+        "ICE_HEAL",
+        "PARALYZE_HEAL",
+        "FULL_HEAL@flag:orre_wakin",
+        "POKE_BALLS@flag:got_snag_machine",
+        "GREAT_BALL@flag:got_snag_machine",
+        "ULTRA_BALL@flag:orre_duking_plusle",
+        "NET_BALL@flag:orre_duking_plusle",
+        "NEST_BALL@flag:orre_duking_plusle",
+        "TIMER_BALL@flag:orre_duking_plusle",
+        "SUPER_POTION@flag:orre_part2",
+        "HYPER_POTION@flag:orre_part2",
+        "REVIVE@flag:orre_part2",
+        "POKE_SNACK@flag:orre_part2$300"
+      ],
       "area_type": "town",
       "route_name": "Outskirt Stand",
       "region": "ORRE",
@@ -201,6 +219,35 @@
       ]
     },
     "PHENAC_CITY": {
+      "mart_stock": [
+        "ANTIDOTE",
+        "AWAKENING",
+        "BURN_HEAL",
+        "ICE_HEAL",
+        "PARALYZE_HEAL",
+        "POTION",
+        "SUPER_POTION",
+        "FULL_HEAL",
+        "GUARD_SPEC",
+        "DIRE_HIT",
+        "X_ATTACK",
+        "X_DEFENSE",
+        "X_SPEED",
+        "X_ACCURACY",
+        "X_SP_ATK",
+        "POKE_BALLS@flag:got_snag_machine",
+        "GREAT_BALL@flag:got_snag_machine",
+        "ULTRA_BALL@flag:orre_part2",
+        "HYPER_POTION@flag:orre_part2",
+        "REVIVE@flag:orre_part2",
+        "HP_UP@flag:orre_part2",
+        "PROTEIN@flag:orre_part2",
+        "IRON@flag:orre_part2",
+        "CARBOS@flag:orre_part2",
+        "CALCIUM@flag:orre_part2",
+        "ZINC@flag:orre_part2",
+        "POKE_SNACK@flag:orre_part2$300"
+      ],
       "area_type": "town",
       "route_name": "Phenac City",
       "region": "ORRE",
@@ -665,6 +712,27 @@
       "next_area": "ORRE_DESERT"
     },
     "PYRITE_TOWN": {
+      "mart_stock": [
+        "SUPER_POTION",
+        "HYPER_POTION",
+        "FULL_HEAL",
+        "REVIVE",
+        "ANTIDOTE",
+        "AWAKENING",
+        "BURN_HEAL",
+        "ICE_HEAL",
+        "PARALYZE_HEAL",
+        "GUARD_SPEC@flag:orre_part2",
+        "DIRE_HIT@flag:orre_part2",
+        "X_ATTACK@flag:orre_part2",
+        "X_DEFENSE@flag:orre_part2",
+        "X_SPEED@flag:orre_part2",
+        "X_ACCURACY@flag:orre_part2",
+        "X_SP_ATK@flag:orre_part2",
+        "POKE_BALLS@flag:got_snag_machine",
+        "GREAT_BALL@flag:got_snag_machine",
+        "POKE_SNACK@flag:xd_exol_beaten$300"
+      ],
       "area_type": "town",
       "route_name": "Pyrite Town",
       "region": "ORRE",
@@ -3207,6 +3275,30 @@
       "next_area": "PYRITE_TOWN"
     },
     "AGATE_VILLAGE": {
+      "mart_stock": [
+        "POTION",
+        "SUPER_POTION",
+        "HYPER_POTION",
+        "FULL_HEAL",
+        "REVIVE",
+        "ANTIDOTE",
+        "AWAKENING",
+        "BURN_HEAL",
+        "ICE_HEAL",
+        "PARALYZE_HEAL",
+        "HP_UP",
+        "PROTEIN",
+        "IRON",
+        "CARBOS",
+        "CALCIUM",
+        "ZINC",
+        "JOY_SCENT",
+        "EXCITE_SCENT",
+        "VIVID_SCENT$1200",
+        "POKE_BALLS@flag:got_snag_machine",
+        "GREAT_BALL@flag:got_snag_machine",
+        "POKE_SNACK@flag:xd_exol_beaten$300"
+      ],
       "gym": {
         "trainers": [],
         "leader": {
@@ -10209,6 +10301,29 @@
       ]
     },
     "THE_UNDER": {
+      "mart_stock": [
+        "FULL_HEAL",
+        "FULL_RESTORE",
+        "HYPER_POTION",
+        "MAX_POTION",
+        "REVIVE",
+        "TM272",
+        "TM143",
+        "TM163",
+        "TM075",
+        "TM007",
+        "TM236",
+        "TM166",
+        "TM074",
+        "TM141",
+        "ENERGY_ROOT",
+        "ENERGY_POWDER",
+        "REVIVAL_HERB",
+        "HEAL_POWDER",
+        "FRESH_WATER",
+        "SODA_POP",
+        "LEMONADE"
+      ],
       "area_type": "dungeon",
       "route_name": "The Under",
       "region": "ORRE",
@@ -12248,6 +12363,28 @@
       "next_area": "THE_UNDER"
     },
     "GATEON_PORT": {
+      "mart_stock": [
+        "POTION",
+        "ANTIDOTE",
+        "AWAKENING",
+        "BURN_HEAL",
+        "ICE_HEAL",
+        "PARALYZE_HEAL",
+        "ENERGY_ROOT",
+        "ENERGY_POWDER",
+        "REVIVAL_HERB",
+        "HEAL_POWDER",
+        "POKE_BALLS@flag:xd_exol_beaten",
+        "GREAT_BALL@flag:xd_exol_beaten",
+        "SUPER_POTION@flag:xd_exol_beaten",
+        "FULL_HEAL@flag:xd_exol_beaten",
+        "REVIVE@flag:xd_exol_beaten",
+        "POKE_SNACK@flag:xd_exol_beaten$300",
+        "ULTRA_BALL@flag:xd_gorigan_beaten",
+        "HYPER_POTION@flag:xd_gorigan_beaten",
+        "MAX_POTION@flag:xd_gorigan_beaten",
+        "FULL_RESTORE@flag:xd_gorigan_beaten"
+      ],
       "gym": {
         "trainers": [],
         "leader": {
@@ -18987,6 +19124,20 @@
       ]
     },
     "REALGAM_TOWER": {
+      "mart_stock": [
+        "HYPER_POTION@flag:orre_part2",
+        "FULL_HEAL@flag:orre_part2",
+        "REVIVE@flag:orre_part2",
+        "TM272@flag:orre_part2",
+        "TM143@flag:orre_part2",
+        "TM163@flag:orre_part2",
+        "TM075@flag:orre_part2",
+        "TM007@flag:orre_part2",
+        "TM236@flag:orre_part2",
+        "TM166@flag:orre_part2",
+        "TM074@flag:orre_part2",
+        "TM141@flag:orre_part2"
+      ],
       "gym_when": [
         {
           "flags": [

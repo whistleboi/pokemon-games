@@ -227,4 +227,51 @@ check(all(t in _sn and _figs.get(f"SNAGEM_HIDEOUT:{t}", {}).get("item") for t in
           ("MAX POTIONS", "ELIXIR", "PP UPS", "MAX ELIXIR", "MAX REVIVES", "MAX ETHERS", "RARE CANDIES")),
       "Snagem Hideout: Colosseum's own loot for the post-game raid, each drawn as its item")
 
+print("G2) Canon gaps, batch 2: disc item balls, colognes (Jordan's cards 12-13)")
+import sys as _sys
+_sys.path.insert(0, "dev/builders")
+from town_maps.orre_story import GAP_BALLS as _GB, _ball_place as _bp
+_miss = []
+for _a, _bs in _GB.items():
+    for _pl, _t, _it, _n, _c, _w in _bs:
+        _where = _bp(_tm[_a], _pl)
+        if not any(isinstance(_p, dict) and _p.get("text") == _t and _p["event"]["gift_item"] == {_it: _n}
+                   for _p in _where.get("people", [])) or _figs.get(f"{_a}:{_t}", {}).get("item") != _it:
+            _miss.append((_a, _pl, _t))
+check(sum(len(v) for v in _GB.values()) >= 59 and not _miss,
+      f"every disc item ball we lacked is on its map, drawn as its item ({sum(len(v) for v in _GB.values())}; missing {_miss[:4]})")
+from src.pokemon import items as _itl
+check(all(_itl.price(k) for k in ("JOY_SCENT", "EXCITE_SCENT", "VIVID_SCENT")), "the three colognes are items with prices")
+from src.world import shadow as _sh
+_mon = Pokemon(g.loader.fetch_specific(9348), g.assets, size_mult=2.5)
+_sh.make_shadow(g, _mon)
+_g0 = _mon.shadow["gauge"]
+_said = _sh.cologne(g, _mon, "VIVID_SCENT")
+check(_mon.shadow["gauge"] < _g0 and _said, f"a Vivid Scent opens a Shadow Pokemon's heart ({_g0} -> {_mon.shadow['gauge']})")
+
+from src.pokemon import tms as _tmsl
+_shops = {k: data["STORY_PROGRESSION"][k].get("mart_stock") for k in
+          ("OUTSKIRT_STAND", "PHENAC_CITY", "PYRITE_TOWN", "AGATE_VILLAGE", "THE_UNDER", "GATEON_PORT", "REALGAM_TOWER")}
+_bad = [(k, e) for k, v in _shops.items() for e in (v or [])
+        if not ("$" in e or _itl.price(e.partition("@")[0]) or _tmsl.is_tm(e.partition("@")[0]))]
+check(all(_shops.values()) and not _bad, f"every Orre Mart has its game's own shelf, every item priced (bad {_bad[:4]})")
+check(all(any(e.startswith(c) for e in _shops["AGATE_VILLAGE"]) for c in ("JOY_SCENT", "EXCITE_SCENT", "VIVID_SCENT"))
+      and not any("SCENT" in e for k, v in _shops.items() if k != "AGATE_VILLAGE" for e in v),
+      "the colognes are sold in Agate's Mart only, as in both games")
+check(not any(e.split("@")[0].endswith("BALL") or e.startswith("POKE_BALLS") for e in _shops["THE_UNDER"])
+      and all("@" in e for e in _shops["REALGAM_TOWER"]),
+      "The Under sells no Poke Balls; Realgam's Mart dome opens in Part 2 (XD's)")
+from src.states.systems import PokeMartState as _PM
+_st = g.story_manager
+_st.current_area_key = "AGATE_VILLAGE"
+_st.story_flags.pop("orre_part2", None); _st.story_flags["got_snag_machine"] = True
+_ag = _PM(g, g.current_state)._shop_items()
+_st.current_area_key = "GATEON_PORT"
+_st.story_flags.pop("xd_exol_beaten", None)
+_ga = _PM(g, g.current_state)._shop_items()
+_st.story_flags["xd_exol_beaten"] = True
+_ga2 = _PM(g, g.current_state)._shop_items()
+_st.story_flags.pop("xd_exol_beaten", None)
+check("VIVID_SCENT" in _ag and "POKE_BALLS" in _ag and "POKE_BALLS" not in _ga and "POKE_BALLS" in _ga2
+      and "ENERGY_ROOT" in _ga, f"the shelves open in game: Agate {len(_ag)}, Gateon {len(_ga)} -> {len(_ga2)} after ONBS")
 print(f"##### {fails} failures")

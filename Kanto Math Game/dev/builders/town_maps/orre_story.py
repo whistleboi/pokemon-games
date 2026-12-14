@@ -1483,25 +1483,118 @@ GAP_BALLS = {
                        (1, "MAX REVIVES", "MAX_REVIVE", 2, "col_cail_post", "in a locker"),
                        (2, "MAX ETHERS", "MAX_ETHER", 2, "col_cail_post", "on a shelf"),
                        (2, "RARE CANDIES", "RARE_CANDY", 3, "col_cail_post", "in a sack")],
+    # G2 (12-13): every disc item ball we didn't have (orre_rom_tools/oitems.py -> out/item_gaps.json). Where: a floor
+    # number, "out" (a town's own map) or a town room; XD's balls in Part 1 towns wait for Part 2 (orre_part2).
+    "AGATE_VILLAGE": [("out", "EXP. SHARE", "EXP_SHARE", 1, None, "by a fence"),
+                      ("out", "ETHER", "ETHER", 1, "orre_part2", "under a bench"),
+                      ("out", "POKE BALLS", "POKE_BALL", 1, "orre_part2", "in the grass"),
+                      ("out", "POTIONS", "POTION", 3, "orre_part2", "by a tree")],
+    "RELIC_CAVE": [(0, "BURN HEALS", "BURN_HEAL", 2, "orre_part2", "between the rocks"),
+                   (1, "POKE BALL", "POKE_BALL", 1, "orre_part2", "in a hollow"),
+                   (1, "SUPER POTION", "SUPER_POTION", 1, "orre_part2", "by the wall")],
+    "MT_BATTLE": [(2, "TM STEEL WING", "TM239", 1, None, "on a ledge"),
+                  (0, "FULL HEAL", "FULL_HEAL", 1, "orre_part2", "by the path")],
+    "SHADOW_PKMN_LAB": [(1, "ELIXIR", "ELIXIR", 1, None, "on a lab bench"),
+                        (2, "HP UP", "HP_UP", 1, None, "in a cabinet"),
+                        (3, "TM EARTHQUAKE", "TM149", 1, None, "on a desk")],
+    "THE_UNDER": [(0, "AMULET COIN", "AMULET_COIN", 1, None, "in a corner"),
+                  (0, "HYPER POTIONS", "HYPER_POTION", 3, None, "behind a crate"),
+                  (5, "BLACKGLASSES", "BLACK_GLASSES", 1, None, "on a shelf"),
+                  (8, "TM ATTRACT", "TM240", 1, None, "under a table"),
+                  (10, "TIMER BALLS", "TIMER_BALL", 2, None, "on the stairs"),
+                  (11, "MAX POTIONS", "MAX_POTION", 2, None, "by a pillar")],
+    "GATEON_PORT": [("out", "POKE BALLS", "POKE_BALL", 3, "orre_part2", "by the pier"),
+                    ("lighthouse", "PARLYZ HEAL", "PARALYZE_HEAL", 1, None, "by the stairs"),
+                    ("lighthouse", "POTION", "POTION", 1, None, "in a crate"),
+                    ("lighthouse_3f", "AWAKENING", "AWAKENING", 1, None, "by the window"),
+                    ("krabby_2f", "SUPER POTION", "SUPER_POTION", 1, None, "under a table")],
+    "KAMINKO_HOUSE": [(3, "RARE CANDIES", "RARE_CANDY", 2, None, "in a box of parts")],
+    "PHENAC_CITY": [("out", "HYPER POTIONS", "HYPER_POTION", 2, "orre_part2", "by the fountain"),
+                    ("out", "ULTRA BALLS", "ULTRA_BALL", 3, "orre_part2", "by the canal"),
+                    ("gym", "PP UP", "PP_UP", 1, "orre_part2", "behind the counter"),
+                    ("gym", "TM WATER PULSE", "TM135", 1, "orre_part2", "by the pool"),
+                    ("gym", "WATER STONE", "WATER_STONE", 1, "orre_part2", "in the fountain")],
+    "POKEMON_HQ_LAB": [("out", "ANTIDOTES", "ANTIDOTE", 2, None, "by the gate"),
+                       ("lab", "POTIONS", "POTION", 3, None, "on a shelf")],
+    "PYRITE_TOWN": [("out", "GREAT BALLS", "GREAT_BALL", 2, "orre_part2", "behind a barrel"),
+                    ("hotel", "GREAT BALLS", "GREAT_BALL", 2, "orre_part2", "under a bed"),
+                    ("hotel", "FOCUS BAND", "FOCUS_BAND", 1, "orre_part2", "in a drawer"),
+                    ("hotel", "PARLYZ HEAL", "PARALYZE_HEAL", 1, "orre_part2", "on a table"),
+                    ("sheriff", "HYPER POTION", "HYPER_POTION", 1, "orre_part2", "on the desk")],
+    "PYRITE_BUILDING": [(0, "ETHER", "ETHER", 1, "orre_part2", "on a desk"),
+                        (1, "HP UP", "HP_UP", 1, "orre_part2", "in a cabinet"),
+                        (1, "REVIVE", "REVIVE", 1, "orre_part2", "by a plant")],
+    "REALGAM_TOWER": [("out", "PROTEIN", "PROTEIN", 1, None, "by a pillar"),
+                      ("realgam", "ULTRA BALL", "ULTRA_BALL", 1, None, "by the stairs"),
+                      ("realgam", "CARBOS", "CARBOS", 1, None, "under a seat")],
+    "SS_LIBRA": [(4, "LEFTOVERS", "LEFTOVERS", 1, None, "in a crate"),
+                 (4, "LUXURY BALL", "LUXURY_BALL", 1, None, "under a tarp"),
+                 (5, "TM FLAMETHROWER", "TM125", 1, None, "in a cabin"),
+                 (5, "YELLOW FLUTE", "YELLOW_FLUTE", 1, None, "in the sand")],
+    "XD_CIPHER_KEY_LAIR": [(0, "HYPER POTION", "HYPER_POTION", 1, None, "by a crate"),
+                           (2, "HYPER POTION", "HYPER_POTION", 1, None, "in a box room"),
+                           (3, "TM EARTHQUAKE", "TM149", 1, None, "by the controls")],
+    "XD_CIPHER_LAB": [(1, "POKE BALLS", "POKE_BALL", 3, None, "in the garage"),
+                      (1, "SUPER POTION", "SUPER_POTION", 1, None, "on a workbench"),
+                      (2, "ETHER", "ETHER", 1, None, "on a lab bench"),
+                      (2, "FULL HEAL", "FULL_HEAL", 1, None, "in a cabinet"),
+                      (2, "GREAT BALL", "GREAT_BALL", 1, None, "by a machine")],
 }
 
 
 def _ball(text, item, n, cond, where, flag):
-    return {"text": text, "action": "EVENT", "color": "GOLD", "condition": cond, "flag_condition": f"not {flag}",
-            "event": {"flag": flag, "gift_item": {item: n}, "lines": [f"Something {where}..."]}}
+    b = {"text": text, "action": "EVENT", "color": "GOLD", "flag_condition": f"not {flag}",
+         "event": {"flag": flag, "gift_item": {item: n}, "lines": [f"Something {where}..."]}}
+    if cond:
+        b["condition"] = cond
+    return b
+
+
+def _ball_place(m, place):
+    """The map a ball lies on: a floor number, "out" (the town's own map) or a town room."""
+    if isinstance(place, int):
+        return m["floors"][place]
+    return m if place == "out" else m["rooms"][place]
 
 
 def _gap_balls(maps):
     for area, balls in GAP_BALLS.items():
         if area not in maps:
             continue
-        for fi, text, item, n, cond, where in balls:
-            f = maps[area]["floors"][fi]
-            if repr(text) in str([p if isinstance(p, str) else p.get("text") if isinstance(p, dict) else p
-                            for p in f.get("people", [])]):
-                continue
+        seen = set()
+        for place, text, item, n, cond, where in balls:
             flag = f"gap_{area.lower()}_{item.lower()}"
-            _set_people(f, {_free_spot(f): _ball(text, item, n, cond, where, flag)})
+            while flag in seen:   # (two of an item in one place: _2, _3...)
+                flag = flag + "_2" if not flag[-2:-1] == "_" else flag[:-1] + str(int(flag[-1]) + 1)
+            seen.add(flag)
+            f = _ball_place(maps[area], place)
+            if flag in str(f.get("people", [])):
+                continue
+            _set_people(f, {_ball_spot(f): _ball(text, item, n, cond, where, flag)})
+
+
+def _ball_spot(m):
+    """Where a ball can lie: _free_spot's open middle if there is one, else any floor tile with open ground on at least
+    three sides, away from the ways out and from people (small rooms, narrow cave floors)."""
+    try:
+        return _free_spot(m)
+    except ValueError:
+        pass
+    art = m["art"]
+    taken = set(_people_at(m))
+    ways = {(x, y) for y, r in enumerate(art) for x, c in enumerate(r) if c in (m.get("exits") or {}) or c.isdigit()}
+    ok = []
+    for y in range(1, len(art) - 1):
+        for x in range(1, len(art[0]) - 1):
+            if art[y][x] != "." or (x, y) in taken:
+                continue
+            if sum(art[y + dy][x + dx] == "." for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))) < 3:
+                continue
+            if any(abs(x - a) + abs(y - c) < 3 for a, c in ways) or any(abs(x - a) + abs(y - c) < 2 for a, c in taken):
+                continue
+            ok.append((y, x))
+    y, x = ok[len(ok) // 2]
+    return (x, y)
 
 
 def _g1(maps):
