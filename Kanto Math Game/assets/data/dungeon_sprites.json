@@ -76,7 +76,54 @@
     ]
   },
   "figures": {
-    "APPLE_HILLS:Billy": {"sheet": "b2_c46.png"},
+    "VALENCIA_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "TANGELO_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "MIKAN_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "MANDARIN_NORTH:Trade attendant ": {"sheet": "oi_65.png"},
+    "SUNBURST_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "KINNOW_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "NAVEL_ISLAND:Trader ": {"sheet": "oi_27.png"},
+    "NAVEL_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "MORO_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "ORANGE_ROUTE_60:DIVE BALL": {"item": "POKE_BALL"},
+    "ORANGE_ROUTE_60:TM114": {"item": "POKE_BALL"},
+    "ORANGE_ROUTE_60:LINKING CORD": {"item": "POKE_BALL"},
+    "MURCOTT_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "MANDARIN_SOUTH:Trade attendant ": {"sheet": "oi_65.png"},
+    "YAMBERA:Trader ": {"sheet": "oi_51.png"},
+    "YAMBERA:Trade attendant ": {"sheet": "oi_65.png"},
+    "TROVITOPOLIS:Trade attendant ": {"sheet": "oi_65.png"},
+    "TROVITA_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "SHAMOUTI_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "ASCORBIA_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "BUTWAL_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "KUMQUAT_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "PUMMELO_ISLAND:Stadium guard  ": {"sheet": "oi_69.png"},
+    "PUMMELO_ISLAND:Stadium guard   ": {"sheet": "oi_69.png"},
+    "PUMMELO_ISLAND:Receptionist": {"sheet": "oi_65.png"},
+    "PUMMELO_ISLAND:Pummelo Pete": {"sheet": "oi_pete.png"},
+    "PUMMELO_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "TARROCO_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "HAMLIN_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "ORANGE_PALLET:CHARIZARD": {"sheet": "oi_116.png"},
+    "ORANGE_PALLET:SQUIRTLE": {"sheet": "oi_172.png"},
+    "ORANGE_PALLET:Man": {"sheet": "oi_23.png"},
+    "ORANGE_PALLET:Doduo": {"sheet": "oi_120.png"},
+    "ORANGE_PALLET:KINGLER": {"sheet": "oi_132.png"},
+    "ORANGE_PALLET:BULBASAUR": {"sheet": "oi_114.png"},
+    "ORANGE_PALLET:Krabby": {"sheet": "oi_133.png"},
+    "ORANGE_PALLET:TAUROS": {"sheet": "oi_174.png"},
+    "ORANGE_PALLET:Oddish": {"sheet": "oi_153.png"},
+    "ORANGE_PALLET:Woman": {"sheet": "oi_27.png"},
+    "ORANGE_PALLET:Fisherman": {"sheet": "oi_18.png"},
+    "ORANGE_PALLET:Mr. Mime": {"sheet": "oi_145.png"},
+    "ORANGE_PALLET:Mom": {"sheet": "oi_88.png"},
+    "ORANGE_PALLET:Daisy": {"sheet": "oi_76.png"},
+    "ORANGE_PALLET:Neighbour": {"sheet": "oi_19.png"},
+    "ORANGE_PALLET:MUK": {"sheet": "oi_147.png"},
+    "ORANGE_PALLET:PIKACHU": {"sheet": "oi_156.png"},
+    "ORANGE_PALLET:Professor Oak": {"sheet": "oi_71.png"},
+    "APPLE_HILLS:Billy": {"sheet": "g5_billy.png"},
     "APPLE_HILLS:Carmine": {"sheet": "g5_carmine.png"},
     "APPLE_HILLS:Item ball": {"sheet": "b2_item_ball.png"},
     "APPLE_HILLS:Kaname": {"sheet": "kx_punk_f.png"},
@@ -85,9 +132,9 @@
     "APPLE_HILLS:Kousei": {"sheet": "b2_c13.png"},
     "APPLE_HILLS:Minami": {"sheet": "b2_c15.png"},
     "APPLE_HILLS:Nemona": {"sheet": "pd_nemona.png"},
-    "APPLE_HILLS:O'Nare": {"sheet": "b2_c20.png"},
+    "APPLE_HILLS:O'Nare": {"sheet": "g5_onare.png"},
     "APPLE_HILLS:Pecharunt": {"pokemon": 1025},
-    "APPLE_HILLS:Raikiri": {"sheet": "b2_c372.png"},
+    "APPLE_HILLS:Raikiri": {"sheet": "g5_ogre_clan_f.png"},
     "APPLE_HILLS:Tatsurou": {"sheet": "b2_c13.png"},
     "APPLE_HILLS:Villager": {"sheet": "b2_c23.png", "own": true},
     "CABO_POCO:Arven": {"sheet": "pd_arven.png"},
@@ -96,7 +143,7 @@
     "CABO_POCO:Item ball": {"sheet": "b2_item_ball.png"},
     "CABO_POCO:Mum": {"sheet": "b2_mom.png"},
     "CABO_POCO:Nemona": {"sheet": "pd_nemona.png"},
-    "CANYON_BIOME:Amarys": {"sheet": "g5_student_blueberry_f4.png"},
+    "CANYON_BIOME:Amarys": {"sheet": "g5_amarys.png"},
     "CANYON_BIOME:Anne": {"sheet": "g5_student_blueberry_f1.png"},
     "CANYON_BIOME:Art": {"sheet": "g5_student_blueberry_m1.png"},
     "CANYON_BIOME:Chun": {"sheet": "g5_student_blueberry_f4.png"},
@@ -127,7 +174,7 @@
     "COASTAL_BIOME:Instructor": {"sheet": "b2_c52.png"},
     "COASTAL_BIOME:Item ball": {"sheet": "b2_item_ball.png"},
     "COASTAL_BIOME:Kaz": {"sheet": "g5_student_blueberry_m2.png"},
-    "COASTAL_BIOME:Lacey": {"sheet": "g5_student_blueberry_f3.png"},
+    "COASTAL_BIOME:Lacey": {"sheet": "g5_lacey.png"},
     "COASTAL_BIOME:Leo": {"sheet": "g5_student_blueberry_m4.png"},
     "COASTAL_BIOME:Lila": {"sheet": "g5_student_blueberry_f2.png"},
     "COASTAL_BIOME:Marika": {"sheet": "g5_student_blueberry_f3.png"},
@@ -143,7 +190,7 @@
     "DREADED_DEN:Ogerpon (Hearthflame Mask)": {"pokemon": 1017, "form": "fire_mask"},
     "DREADED_DEN:Ogerpon (Wellspring Mask)": {"pokemon": 1017, "form": "water_mask"},
     "FELLHORN_GORGE:Airi": {"sheet": "b2_c31.png"},
-    "FELLHORN_GORGE:Hasebe": {"sheet": "b2_c372.png"},
+    "FELLHORN_GORGE:Hasebe": {"sheet": "g5_ogre_clan_f.png"},
     "FELLHORN_GORGE:Item ball": {"sheet": "b2_item_ball.png"},
     "INFERNAL_PASS:Carmine": {"sheet": "g5_carmine.png"},
     "INFERNAL_PASS:Item ball": {"sheet": "b2_item_ball.png"},
@@ -156,25 +203,25 @@
     "INLET_GROTTO:Koraidon": {"pokemon": 1007},
     "INLET_GROTTO:Miraidon": {"pokemon": 1008},
     "INLET_GROTTO:Nemona": {"sheet": "pd_nemona.png"},
-    "KITAKAMI:Billy": {"sheet": "b2_c46.png"},
+    "KITAKAMI:Billy": {"sheet": "g5_billy.png"},
     "KITAKAMI:Bus Driver": {"sheet": "b2_c68.png"},
     "KITAKAMI:Item ball": {"sheet": "b2_item_ball.png"},
     "KITAKAMI:Kazuaki": {"sheet": "b2_c13.png"},
     "KITAKAMI:Makoto": {"sheet": "b2_c13.png"},
     "KITAKAMI:Mayu": {"sheet": "b2_c15.png"},
-    "KITAKAMI:O'Nare": {"sheet": "b2_c20.png"},
+    "KITAKAMI:O'Nare": {"sheet": "g5_onare.png"},
     "KITAKAMI:Shinsaku": {"sheet": "b2_c372.png"},
     "KITAKAMI_HALL:Caretaker": {"sheet": "b2_c79.png"},
-    "KITAKAMI_HALL:Grandma": {"sheet": "b2_c29.png"},
-    "KITAKAMI_HALL:Grandpa": {"sheet": "b2_c25.png"},
+    "KITAKAMI_HALL:Grandma": {"sheet": "g5_hideko.png"},
+    "KITAKAMI_HALL:Grandpa": {"sheet": "g5_yukito.png"},
     "KITAKAMI_HALL:Item ball": {"sheet": "b2_item_ball.png"},
     "KITAKAMI_HALL:Kieran": {"sheet": "g5_kieran.png"},
     "KITAKAMI_HALL:Masked child": {"pokemon": 1017},
-    "KITAKAMI_HALL:Muramasa": {"sheet": "b2_c46.png"},
+    "KITAKAMI_HALL:Muramasa": {"sheet": "g5_ogre_clan_m.png"},
     "KITAKAMI_HALL:Ogre Oustin' stall": {"sheet": "b2_c79.png"},
     "KITAKAMI_PARADISE_BARRENS:Hokuto": {"sheet": "b2_c46.png"},
     "KITAKAMI_PARADISE_BARRENS:Item ball": {"sheet": "b2_item_ball.png"},
-    "KITAKAMI_PARADISE_BARRENS:Kanemitsu": {"sheet": "b2_c372.png"},
+    "KITAKAMI_PARADISE_BARRENS:Kanemitsu": {"sheet": "g5_ogre_clan_f.png"},
     "KITAKAMI_PARADISE_BARRENS:Kieran": {"sheet": "g5_kieran.png"},
     "KITAKAMI_PARADISE_BARRENS:Nanami": {"sheet": "b2_c15.png"},
     "KITAKAMI_PARADISE_BARRENS:Okidogi": {"pokemon": 1014},
@@ -199,7 +246,7 @@
     "MOSSFELL_CONFLUENCE:Apple stall": {"sheet": "b2_c66.png"},
     "MOSSFELL_CONFLUENCE:Item ball": {"sheet": "b2_item_ball.png"},
     "MOSSFELL_CONFLUENCE:Kazuhiro": {"sheet": "b2_c52.png"},
-    "MOSSFELL_CONFLUENCE:Masamune": {"sheet": "b2_c372.png"},
+    "MOSSFELL_CONFLUENCE:Masamune": {"sheet": "g5_ogre_clan_m.png"},
     "MOSSUI_TOWN:Arven": {"sheet": "pd_arven.png"},
     "MOSSUI_TOWN:Aya": {"sheet": "b2_c23.png"},
     "MOSSUI_TOWN:Boy": {"sheet": "b2_c1.png"},
@@ -228,18 +275,20 @@
     "ONI_MOUNTAIN:Fezandipiti": {"pokemon": 1016},
     "ONI_MOUNTAIN:Item ball": {"sheet": "b2_item_ball.png"},
     "ONI_MOUNTAIN:Kieran": {"sheet": "g5_kieran.png"},
-    "ONI_MOUNTAIN:Kotetsu": {"sheet": "b2_c372.png"},
-    "ONI_MOUNTAIN:Kunitsuna": {"sheet": "b2_c372.png"},
+    "ONI_MOUNTAIN:Kunitsuna": {"sheet": "g5_ogre_clan_m.png"},
     "ONI_MOUNTAIN:Mikiya": {"sheet": "b2_c372.png"},
     "ONI_MOUNTAIN:Miyu": {"sheet": "b2_c64.png"},
-    "ONI_MOUNTAIN:Munechika": {"sheet": "b2_c372.png"},
+    "ONI_MOUNTAIN:Munechika": {"sheet": "g5_ogre_clan_m.png"},
     "ONI_MOUNTAIN:Munkidori": {"pokemon": 1015},
     "ONI_MOUNTAIN_CAVE:Item ball": {"sheet": "b2_item_ball.png"},
+    "ONI_MOUNTAIN_CAVE_MIDDLE:Item ball": {"sheet": "b2_item_ball.png"},
+    "ONI_MOUNTAIN_CAVE_MIDDLE:Kotetsu": {"sheet": "g5_ogre_clan_f.png"},
+    "ONI_MOUNTAIN_CAVE_TOP:Item ball": {"sheet": "b2_item_ball.png"},
     "PALDEA_ACADEMY:Arven": {"sheet": "pd_arven.png"},
     "PALDEA_ACADEMY:Briar": {"sheet": "g5_briar.png"},
     "PALDEA_ACADEMY:Delivery Worker": {"sheet": "b2_c79.png"},
     "PALDEA_ACADEMY:Director Clavell": {"sheet": "pd_clavell_violet.png", "own": true},
-    "PALDEA_ACADEMY:Director Cyrano": {"sheet": "b2_c52.png"},
+    "PALDEA_ACADEMY:Director Cyrano": {"sheet": "g5_cyrano.png"},
     "PALDEA_ACADEMY:Exchange Desk": {"sheet": "b2_c79.png"},
     "PALDEA_ACADEMY:Item ball": {"sheet": "b2_item_ball.png"},
     "PALDEA_ACADEMY:Mr. Jacq": {"sheet": "g5_jacq.png"},
@@ -247,6 +296,7 @@
     "PALDEA_ACADEMY:Penny": {"sheet": "pd_penny.png"},
     "PALDEA_ACADEMY:Receptionist": {"sheet": "b2_c79.png"},
     "PALDEA_ACADEMY:School Store": {"sheet": "b2_c79.png"},
+    "PALDEA_ACADEMY:Seabreeze Cafe": {"sheet": "b2_c79.png"},
     "PALDEA_ACADEMY:Team Star Grunt": {"sheet": "g5_star_grunt_m.png", "own": true},
     "PALDEA_ALFORNADA:Artisan Bakery": {"sheet": "b2_c79.png"},
     "PALDEA_ALFORNADA:Dendra": {"sheet": "g5_dendra.png"},
@@ -259,7 +309,7 @@
     "PALDEA_ALFORNADA:Nemona": {"sheet": "pd_nemona.png"},
     "PALDEA_ALFORNADA:Pokemon Center": {"sheet": "b2_c78.png"},
     "PALDEA_ALFORNADA:Rafael": {"sheet": "b2_c183.png"},
-    "PALDEA_ALFORNADA:Receptionist": {"sheet": "pt_bfsw1.png"},
+    "PALDEA_ALFORNADA:Receptionist": {"sheet": "g5_gym_staff.png"},
     "PALDEA_ALFORNADA:Seabreeze Cafe": {"sheet": "b2_c79.png"},
     "PALDEA_ALFORNADA:Shop": {"sheet": "b2_c79.png"},
     "PALDEA_ALFORNADA:Tulip": {"sheet": "pd_tulip.png"},
@@ -269,6 +319,7 @@
     "PALDEA_ALFORNADA_CAVERN:Daniela": {"sheet": "b2_c64.png"},
     "PALDEA_ALFORNADA_CAVERN:Domingo": {"sheet": "b2_c73.png"},
     "PALDEA_ALFORNADA_CAVERN:Eloisa": {"sheet": "@student_f2"},
+    "PALDEA_ALFORNADA_CAVERN:Groudon": {"pokemon": 383},
     "PALDEA_ALFORNADA_CAVERN:Item ball": {"sheet": "b2_item_ball.png"},
     "PALDEA_ALFORNADA_CAVERN:Joel": {"sheet": "b2_c68.png"},
     "PALDEA_ALFORNADA_CAVERN:Tamara": {"sheet": "b2_c31.png"},
@@ -294,13 +345,16 @@
     "PALDEA_AREA_FIVE:Shop": {"sheet": "b2_c79.png"},
     "PALDEA_AREA_FIVE:Sofia": {"sheet": "b2_c43.png"},
     "PALDEA_AREA_FIVE:Vega": {"sheet": "@student_f2"},
+    "PALDEA_AREA_FIVE:Zekrom": {"pokemon": 644},
     "PALDEA_AREA_FOUR:Armando": {"sheet": "b2_c46.png"},
     "PALDEA_AREA_FOUR:Carla": {"sheet": "b2_c64.png"},
+    "PALDEA_AREA_FOUR:Ho-Oh": {"pokemon": 250},
     "PALDEA_AREA_FOUR:Iago": {"sheet": "b2_c46.png"},
     "PALDEA_AREA_FOUR:Isona": {"sheet": "@student_f4"},
     "PALDEA_AREA_FOUR:Item ball": {"sheet": "b2_item_ball.png"},
     "PALDEA_AREA_FOUR:Jaime": {"sheet": "b2_c48.png"},
     "PALDEA_AREA_FOUR:Julen": {"sheet": "b2_c11.png"},
+    "PALDEA_AREA_FOUR:Latias": {"pokemon": 380},
     "PALDEA_AREA_FOUR:League Rep": {"sheet": "b2_c79.png"},
     "PALDEA_AREA_FOUR:Lucia": {"sheet": "b2_c64.png"},
     "PALDEA_AREA_FOUR:Marc": {"sheet": "@student_m4"},
@@ -313,9 +367,9 @@
     "PALDEA_AREA_FOUR:Shop": {"sheet": "b2_c79.png"},
     "PALDEA_AREA_ONE_EAST:Alejandro": {"sheet": "b2_c46.png"},
     "PALDEA_AREA_ONE_EAST:Axel": {"sheet": "@student_m2"},
-    "PALDEA_AREA_ONE_EAST:Billy": {"sheet": "b2_c46.png"},
+    "PALDEA_AREA_ONE_EAST:Billy": {"sheet": "g5_billy.png"},
     "PALDEA_AREA_ONE_EAST:Item ball": {"sheet": "b2_item_ball.png"},
-    "PALDEA_AREA_ONE_EAST:O'Nare": {"sheet": "b2_c20.png"},
+    "PALDEA_AREA_ONE_EAST:O'Nare": {"sheet": "g5_onare.png"},
     "PALDEA_AREA_ONE_EAST:Wo-Chien": {"pokemon": 1001},
     "PALDEA_AREA_ONE_NORTH:Carlota": {"sheet": "@student_f1"},
     "PALDEA_AREA_ONE_NORTH:Iker": {"sheet": "b2_c68.png"},
@@ -337,7 +391,7 @@
     "PALDEA_AREA_THREE:Arnau": {"sheet": "b2_c24.png"},
     "PALDEA_AREA_THREE:Arven": {"sheet": "pd_arven.png"},
     "PALDEA_AREA_THREE:Benjamin": {"sheet": "@student_m2"},
-    "PALDEA_AREA_THREE:Billy": {"sheet": "b2_c46.png"},
+    "PALDEA_AREA_THREE:Billy": {"sheet": "g5_billy.png"},
     "PALDEA_AREA_THREE:Clara": {"sheet": "@student_f3"},
     "PALDEA_AREA_THREE:Cristina": {"sheet": "@student_f2"},
     "PALDEA_AREA_THREE:Irene": {"sheet": "b2_c17.png"},
@@ -348,10 +402,11 @@
     "PALDEA_AREA_THREE:Miguel": {"sheet": "@student_m2"},
     "PALDEA_AREA_THREE:Noelia": {"sheet": "b2_c297.png"},
     "PALDEA_AREA_THREE:Nora": {"sheet": "@student_f2"},
-    "PALDEA_AREA_THREE:O'Nare": {"sheet": "b2_c20.png"},
+    "PALDEA_AREA_THREE:O'Nare": {"sheet": "g5_onare.png"},
     "PALDEA_AREA_THREE:Old Chest": {"pokemon": 999},
     "PALDEA_AREA_THREE:Pokemon Center": {"sheet": "b2_c78.png"},
     "PALDEA_AREA_THREE:Rayan": {"sheet": "@student_m1"},
+    "PALDEA_AREA_THREE:Rayquaza": {"pokemon": 384},
     "PALDEA_AREA_THREE:Samuel": {"sheet": "b2_c48.png"},
     "PALDEA_AREA_THREE:Severino": {"sheet": "b2_c52.png"},
     "PALDEA_AREA_THREE:Shop": {"sheet": "b2_c79.png"},
@@ -399,7 +454,7 @@
     "PALDEA_AREA_ZERO_DEPTHS:Iron Jugulis": {"pokemon": 993},
     "PALDEA_AREA_ZERO_DEPTHS:Iron Leaves": {"pokemon": 1010},
     "PALDEA_AREA_ZERO_DEPTHS:Iron Treads": {"pokemon": 990},
-    "PALDEA_AREA_ZERO_DEPTHS:Kieran": {"sheet": "g5_kieran.png"},
+    "PALDEA_AREA_ZERO_DEPTHS:Kieran": {"sheet": "g5_kieran_champion.png"},
     "PALDEA_AREA_ZERO_DEPTHS:Koraidon": {"pokemon": 1007},
     "PALDEA_AREA_ZERO_DEPTHS:Miraidon": {"pokemon": 1008},
     "PALDEA_AREA_ZERO_DEPTHS:Nemona": {"sheet": "pd_nemona.png"},
@@ -427,7 +482,7 @@
     "PALDEA_ARTAZON:Nemona": {"sheet": "pd_nemona.png"},
     "PALDEA_ARTAZON:Old Man": {"sheet": "b2_c28.png"},
     "PALDEA_ARTAZON:Pokemon Center": {"sheet": "b2_c78.png"},
-    "PALDEA_ARTAZON:Receptionist": {"sheet": "pt_bfsw1.png"},
+    "PALDEA_ARTAZON:Receptionist": {"sheet": "g5_gym_staff.png"},
     "PALDEA_ARTAZON:Seabreeze Cafe": {"sheet": "b2_c79.png"},
     "PALDEA_ARTAZON:Shop": {"sheet": "b2_c79.png"},
     "PALDEA_ARTAZON:Smoochurro": {"sheet": "b2_c79.png"},
@@ -443,6 +498,7 @@
     "PALDEA_ASADO_DESERT:Ismael": {"sheet": "@student_m1"},
     "PALDEA_ASADO_DESERT:Item ball": {"sheet": "b2_item_ball.png"},
     "PALDEA_ASADO_DESERT:Luis": {"sheet": "@student_m3"},
+    "PALDEA_ASADO_DESERT:Moltres": {"pokemon": 146},
     "PALDEA_ASADO_DESERT:Old Chest": {"pokemon": 999},
     "PALDEA_ASADO_DESERT:Raquel": {"sheet": "@student_f2"},
     "PALDEA_ASADO_DESERT:Renardo": {"sheet": "b2_c73.png"},
@@ -461,27 +517,30 @@
     "PALDEA_CASCARRAFA:League Rep": {"sheet": "b2_c79.png"},
     "PALDEA_CASCARRAFA:Nemona": {"sheet": "pd_nemona.png"},
     "PALDEA_CASCARRAFA:Pokemon Center": {"sheet": "b2_c78.png"},
-    "PALDEA_CASCARRAFA:Receptionist": {"sheet": "pt_bfsw1.png"},
+    "PALDEA_CASCARRAFA:Receptionist": {"sheet": "g5_gym_staff.png"},
     "PALDEA_CASCARRAFA:Seabreeze Cafe": {"sheet": "b2_c79.png"},
     "PALDEA_CASCARRAFA:Shop": {"sheet": "b2_c79.png"},
     "PALDEA_CASCARRAFA:Sure Cans": {"sheet": "b2_c79.png"},
     "PALDEA_CASSEROYA:Aimar": {"sheet": "@student_m1"},
     "PALDEA_CASSEROYA:Arven": {"sheet": "pd_arven.png"},
-    "PALDEA_CASSEROYA:Billy": {"sheet": "b2_c46.png"},
+    "PALDEA_CASSEROYA:Billy": {"sheet": "g5_billy.png"},
     "PALDEA_CASSEROYA:Dolores": {"sheet": "@student_f1"},
     "PALDEA_CASSEROYA:Item ball": {"sheet": "b2_item_ball.png"},
     "PALDEA_CASSEROYA:Ivan": {"sheet": "b2_c52.png"},
     "PALDEA_CASSEROYA:Jan": {"sheet": "b2_c42.png"},
     "PALDEA_CASSEROYA:Jose": {"sheet": "@student_m1"},
+    "PALDEA_CASSEROYA:Kyogre": {"pokemon": 382},
     "PALDEA_CASSEROYA:League Rep": {"sheet": "b2_c79.png"},
     "PALDEA_CASSEROYA:Leandro": {"sheet": "@student_m1"},
     "PALDEA_CASSEROYA:Leticia": {"sheet": "b2_c31.png"},
     "PALDEA_CASSEROYA:Luna": {"sheet": "b2_c64.png"},
+    "PALDEA_CASSEROYA:Lunala": {"pokemon": 792},
     "PALDEA_CASSEROYA:Maria": {"sheet": "@student_f2"},
-    "PALDEA_CASSEROYA:O'Nare": {"sheet": "b2_c20.png"},
+    "PALDEA_CASSEROYA:O'Nare": {"sheet": "g5_onare.png"},
     "PALDEA_CASSEROYA:Old Chest": {"pokemon": 999},
     "PALDEA_CASSEROYA:Oscar": {"sheet": "b2_c68.png"},
     "PALDEA_CASSEROYA:Ricardo": {"sheet": "@student_m2"},
+    "PALDEA_CASSEROYA:Suicune": {"pokemon": 245},
     "PALDEA_CASSEROYA:Tatsugiri": {"pokemon": 978},
     "PALDEA_CASSEROYA:Valentina": {"sheet": "b2_c66.png"},
     "PALDEA_CASSEROYA:Vicente": {"sheet": "@student_m3"},
@@ -489,6 +548,7 @@
     "PALDEA_DALIZAPA:Andre": {"sheet": "b2_c68.png"},
     "PALDEA_DALIZAPA:Helena": {"sheet": "b2_c64.png"},
     "PALDEA_DALIZAPA:Item ball": {"sheet": "b2_item_ball.png"},
+    "PALDEA_DALIZAPA:Kyurem": {"pokemon": 646},
     "PALDEA_DALIZAPA:League Rep": {"sheet": "b2_c79.png"},
     "PALDEA_DALIZAPA:Leire": {"sheet": "b2_c64.png"},
     "PALDEA_DALIZAPA:Mar": {"sheet": "b2_c64.png"},
@@ -514,11 +574,14 @@
     "PALDEA_EAST_ONE:Pablo": {"sheet": "b2_c68.png"},
     "PALDEA_EAST_ONE:Petra": {"sheet": "@student_f4"},
     "PALDEA_EAST_ONE:Pokemon Center": {"sheet": "b2_c78.png"},
+    "PALDEA_EAST_ONE:Reshiram": {"pokemon": 643},
     "PALDEA_EAST_ONE:Salvador": {"sheet": "b2_c69.png"},
     "PALDEA_EAST_ONE:Saul": {"sheet": "b2_c42.png"},
     "PALDEA_EAST_ONE:Shop": {"sheet": "b2_c79.png"},
     "PALDEA_EAST_ONE:Valentin": {"sheet": "@student_m1"},
     "PALDEA_EAST_ONE:Xavier": {"sheet": "@student_m4"},
+    "PALDEA_EAST_SEA_1:Item ball": {"sheet": "b2_item_ball.png"},
+    "PALDEA_EAST_SEA_1:Yago": {"sheet": "b2_c52.png"},
     "PALDEA_EAST_THREE:Aitana": {"sheet": "@student_f2"},
     "PALDEA_EAST_THREE:Angela": {"sheet": "b2_c64.png"},
     "PALDEA_EAST_THREE:Arven": {"sheet": "pd_arven.png"},
@@ -526,6 +589,7 @@
     "PALDEA_EAST_THREE:Cristobal": {"sheet": "b2_c67.png"},
     "PALDEA_EAST_THREE:Dario": {"sheet": "b2_c24.png"},
     "PALDEA_EAST_THREE:Efren": {"sheet": "b2_c67.png"},
+    "PALDEA_EAST_THREE:Entei": {"pokemon": 244},
     "PALDEA_EAST_THREE:Ernesto": {"sheet": "@student_m4"},
     "PALDEA_EAST_THREE:Esther": {"sheet": "@student_f3"},
     "PALDEA_EAST_THREE:Eva": {"sheet": "b2_c31.png"},
@@ -562,11 +626,13 @@
     "PALDEA_GLASEADO:Abraham": {"sheet": "@student_m3"},
     "PALDEA_GLASEADO:Alma": {"sheet": "@student_f1"},
     "PALDEA_GLASEADO:Anna": {"sheet": "b2_c31.png"},
+    "PALDEA_GLASEADO:Articuno": {"pokemon": 144},
     "PALDEA_GLASEADO:Carolina": {"sheet": "b2_c17.png"},
     "PALDEA_GLASEADO:Course Staff": {"sheet": "b2_c187.png"},
     "PALDEA_GLASEADO:Denis": {"sheet": "@student_m4"},
     "PALDEA_GLASEADO:Edgar": {"sheet": "b2_c68.png"},
     "PALDEA_GLASEADO:Geeta": {"sheet": "pd_geeta.png"},
+    "PALDEA_GLASEADO:Glastrier": {"pokemon": 896},
     "PALDEA_GLASEADO:Grusha": {"sheet": "pd_grusha.png"},
     "PALDEA_GLASEADO:Gym Staff": {"sheet": "b2_c187.png"},
     "PALDEA_GLASEADO:Item ball": {"sheet": "b2_item_ball.png"},
@@ -587,15 +653,16 @@
     "PALDEA_GLASEADO:Sayid": {"sheet": "b2_c46.png"},
     "PALDEA_GLASEADO:Shop": {"sheet": "b2_c79.png"},
     "PALDEA_GLASEADO:Silvia": {"sheet": "@student_f2"},
+    "PALDEA_GLASEADO:Spectrier": {"pokemon": 897},
     "PALDEA_GLASEADO:Tania": {"sheet": "b2_c17.png"},
-    "PALDEA_GLASEADO_NORTH:Billy": {"sheet": "b2_c46.png"},
+    "PALDEA_GLASEADO_NORTH:Billy": {"sheet": "g5_billy.png"},
     "PALDEA_GLASEADO_NORTH:Eduardo": {"sheet": "@student_m2"},
     "PALDEA_GLASEADO_NORTH:Elisabet": {"sheet": "b2_c31.png"},
     "PALDEA_GLASEADO_NORTH:Ignacio": {"sheet": "b2_c73.png"},
     "PALDEA_GLASEADO_NORTH:Item ball": {"sheet": "b2_item_ball.png"},
     "PALDEA_GLASEADO_NORTH:Manuela": {"sheet": "b2_c64.png"},
     "PALDEA_GLASEADO_NORTH:Markel": {"sheet": "b2_c48.png"},
-    "PALDEA_GLASEADO_NORTH:O'Nare": {"sheet": "b2_c20.png"},
+    "PALDEA_GLASEADO_NORTH:O'Nare": {"sheet": "g5_onare.png"},
     "PALDEA_GLASEADO_NORTH:Pokemon Center": {"sheet": "b2_c78.png"},
     "PALDEA_GLASEADO_NORTH:Roberto": {"sheet": "b2_c73.png"},
     "PALDEA_GLASEADO_NORTH:Sebastian": {"sheet": "b2_c46.png"},
@@ -618,6 +685,7 @@
     "PALDEA_LEAGUE_ROOF:Larry": {"sheet": "pd_larry.png"},
     "PALDEA_LEAGUE_ROOF:Poppy": {"sheet": "pd_poppy.png"},
     "PALDEA_LEAGUE_ROOF:Rika": {"sheet": "pd_rika.png"},
+    "PALDEA_LEAGUE_ROOF:Solgaleo": {"pokemon": 791},
     "PALDEA_LEVINCIA:Aquiesta Supermarket": {"sheet": "b2_c79.png"},
     "PALDEA_LEVINCIA:Artisan Bakery": {"sheet": "b2_c79.png"},
     "PALDEA_LEVINCIA:Barato's": {"sheet": "b2_c79.png"},
@@ -679,6 +747,7 @@
     "PALDEA_MESAGOZA:Penny": {"sheet": "pd_penny.png"},
     "PALDEA_MESAGOZA:Seabreeze Cafe": {"sheet": "b2_c79.png"},
     "PALDEA_MESAGOZA:Seafood Fresco": {"sheet": "b2_c79.png"},
+    "PALDEA_MESAGOZA_EAST:Barato's": {"sheet": "b2_c79.png"},
     "PALDEA_MESAGOZA_EAST:Chansey Supply": {"sheet": "b2_c79.png"},
     "PALDEA_MESAGOZA_EAST:Every Wich Way": {"sheet": "b2_c79.png"},
     "PALDEA_MESAGOZA_EAST:Go-For-Broke Grill": {"sheet": "b2_c79.png"},
@@ -707,7 +776,7 @@
     "PALDEA_MONTENEVERA:Mr. Jacq": {"sheet": "g5_jacq.png"},
     "PALDEA_MONTENEVERA:Nemona": {"sheet": "pd_nemona.png"},
     "PALDEA_MONTENEVERA:Pokemon Center": {"sheet": "b2_c78.png"},
-    "PALDEA_MONTENEVERA:Receptionist": {"sheet": "pt_bfsw1.png"},
+    "PALDEA_MONTENEVERA:Receptionist": {"sheet": "g5_gym_staff.png"},
     "PALDEA_MONTENEVERA:Ryme": {"sheet": "pd_ryme.png"},
     "PALDEA_MONTENEVERA:Shop": {"sheet": "b2_c79.png"},
     "PALDEA_MONTENEVERA:Sushi High Roller": {"sheet": "b2_c79.png"},
@@ -730,6 +799,11 @@
     "PALDEA_NORTH_ONE:Shop": {"sheet": "b2_c79.png"},
     "PALDEA_NORTH_ONE:Victoria": {"sheet": "@student_f1"},
     "PALDEA_NORTH_ONE:Yanira": {"sheet": "b2_c64.png"},
+    "PALDEA_NORTH_SEA_1:Item ball": {"sheet": "b2_item_ball.png"},
+    "PALDEA_NORTH_SEA_1:Lugia": {"pokemon": 249},
+    "PALDEA_NORTH_SEA_1:Susana": {"sheet": "b2_c53.png"},
+    "PALDEA_NORTH_SEA_2:Item ball": {"sheet": "b2_item_ball.png"},
+    "PALDEA_NORTH_SEA_4:Item ball": {"sheet": "b2_item_ball.png"},
     "PALDEA_NORTH_THREE:Desiree": {"sheet": "b2_c17.png"},
     "PALDEA_NORTH_THREE:Ester": {"sheet": "b2_c53.png"},
     "PALDEA_NORTH_THREE:Item ball": {"sheet": "b2_item_ball.png"},
@@ -743,14 +817,17 @@
     "PALDEA_NORTH_TWO:Alexia": {"sheet": "b2_c45.png"},
     "PALDEA_NORTH_TWO:Ali": {"sheet": "@student_m1"},
     "PALDEA_NORTH_TWO:Ana Maria": {"sheet": "@student_f1"},
-    "PALDEA_NORTH_TWO:Billy": {"sheet": "b2_c46.png"},
+    "PALDEA_NORTH_TWO:Billy": {"sheet": "g5_billy.png"},
     "PALDEA_NORTH_TWO:Blanca": {"sheet": "b2_c17.png"},
     "PALDEA_NORTH_TWO:Chi-Yu": {"pokemon": 1004},
+    "PALDEA_NORTH_TWO:Cobalion": {"pokemon": 638},
     "PALDEA_NORTH_TWO:Fernando": {"sheet": "b2_c46.png"},
     "PALDEA_NORTH_TWO:Item ball": {"sheet": "b2_item_ball.png"},
+    "PALDEA_NORTH_TWO:Kubfu": {"pokemon": 891},
+    "PALDEA_NORTH_TWO:Latios": {"pokemon": 381},
     "PALDEA_NORTH_TWO:League Rep": {"sheet": "b2_c79.png"},
     "PALDEA_NORTH_TWO:Lola": {"sheet": "b2_c66.png"},
-    "PALDEA_NORTH_TWO:O'Nare": {"sheet": "b2_c20.png"},
+    "PALDEA_NORTH_TWO:O'Nare": {"sheet": "g5_onare.png"},
     "PALDEA_NORTH_TWO:Pokemon Center": {"sheet": "b2_c78.png"},
     "PALDEA_NORTH_TWO:Shop": {"sheet": "b2_c79.png"},
     "PALDEA_PORTO_MARINADA:Auctioneer": {"sheet": "b2_c18.png"},
@@ -765,6 +842,7 @@
     "PALDEA_ROUTE_1:Lechonk": {"pokemon": 915},
     "PALDEA_ROUTE_1:Miraidon": {"pokemon": 1008},
     "PALDEA_ROUTE_1:Nemona": {"sheet": "pd_nemona.png"},
+    "PALDEA_ROUTE_1:Zapdos": {"pokemon": 145},
     "PALDEA_RUCHBAH_BASE:Item ball": {"sheet": "b2_item_ball.png"},
     "PALDEA_RUCHBAH_BASE:Ortega": {"sheet": "g5_ortega.png"},
     "PALDEA_RUCHBAH_BASE:Team Star Grunt": {"sheet": "g5_star_grunt_m.png"},
@@ -777,7 +855,10 @@
     "PALDEA_SOCARRAT_TRAIL:Irma": {"sheet": "b2_c66.png"},
     "PALDEA_SOCARRAT_TRAIL:Item ball": {"sheet": "b2_item_ball.png"},
     "PALDEA_SOCARRAT_TRAIL:Natalia": {"sheet": "@student_f3"},
+    "PALDEA_SOCARRAT_TRAIL:Necrozma": {"pokemon": 800},
     "PALDEA_SOCARRAT_TRAIL:Ting-Lu": {"pokemon": 1003},
+    "PALDEA_SOUTH_SEA_3:Item ball": {"sheet": "b2_item_ball.png"},
+    "PALDEA_SOUTH_SEA_3:Naiara": {"sheet": "b2_c45.png"},
     "PALDEA_SOUTH_SIX:Alan": {"sheet": "@student_m2"},
     "PALDEA_SOUTH_SIX:Andres": {"sheet": "@student_m1"},
     "PALDEA_SOUTH_SIX:Eric": {"sheet": "b2_c67.png"},
@@ -791,6 +872,7 @@
     "PALDEA_TAGTREE:Malak": {"sheet": "@student_f2"},
     "PALDEA_TAGTREE:Pol": {"sheet": "b2_c68.png"},
     "PALDEA_TAGTREE:Unai": {"sheet": "@student_m1"},
+    "PALDEA_TAGTREE:Virizion": {"pokemon": 640},
     "PALDEA_WEST_ONE_NORTH:Adam": {"sheet": "b2_c68.png"},
     "PALDEA_WEST_ONE_NORTH:Alejandra": {"sheet": "b2_c31.png"},
     "PALDEA_WEST_ONE_NORTH:Alfredo": {"sheet": "@student_m2"},
@@ -809,7 +891,9 @@
     "PALDEA_WEST_ONE_NORTH:Nuria": {"sheet": "@student_f2"},
     "PALDEA_WEST_ONE_NORTH:Old Chest": {"pokemon": 999},
     "PALDEA_WEST_ONE_NORTH:Pokemon Center": {"sheet": "b2_c78.png"},
+    "PALDEA_WEST_ONE_NORTH:Raikou": {"pokemon": 243},
     "PALDEA_WEST_ONE_NORTH:Shop": {"sheet": "b2_c79.png"},
+    "PALDEA_WEST_ONE_NORTH:Terrakion": {"pokemon": 639},
     "PALDEA_WEST_ONE_NORTH:Yasmin": {"sheet": "@student_f2"},
     "PALDEA_WEST_ONE_SOUTH:Ahmed": {"sheet": "b2_c68.png"},
     "PALDEA_WEST_ONE_SOUTH:Aroa": {"sheet": "@student_f3"},
@@ -828,6 +912,8 @@
     "PALDEA_WEST_ONE_SOUTH:Shop": {"sheet": "b2_c79.png"},
     "PALDEA_WEST_ONE_SOUTH:Tristan": {"sheet": "b2_c11.png"},
     "PALDEA_WEST_ONE_SOUTH:Yeray": {"sheet": "@student_m1"},
+    "PALDEA_WEST_SEA_1:Item ball": {"sheet": "b2_item_ball.png"},
+    "PALDEA_WEST_SEA_1:Jaume": {"sheet": "b2_c24.png"},
     "PALDEA_WEST_THREE:Alfonso": {"sheet": "b2_c68.png"},
     "PALDEA_WEST_THREE:Ander": {"sheet": "b2_c42.png"},
     "PALDEA_WEST_THREE:Arven": {"sheet": "pd_arven.png"},
@@ -872,7 +958,7 @@
     "POLAR_BIOME:Apinya": {"sheet": "g5_student_blueberry_f4.png"},
     "POLAR_BIOME:Cathy": {"sheet": "g5_student_blueberry_f2.png"},
     "POLAR_BIOME:Craig": {"sheet": "g5_student_blueberry_m4.png"},
-    "POLAR_BIOME:Drayton": {"sheet": "g5_student_blueberry_m4.png"},
+    "POLAR_BIOME:Drayton": {"sheet": "g5_drayton.png"},
     "POLAR_BIOME:Elli": {"sheet": "g5_student_blueberry_f1.png"},
     "POLAR_BIOME:Eve": {"sheet": "g5_student_blueberry_f3.png"},
     "POLAR_BIOME:Fleur": {"sheet": "g5_student_blueberry_f2.png"},
@@ -891,7 +977,7 @@
     "SAVANNA_BIOME:Armin": {"sheet": "g5_student_blueberry_m4.png"},
     "SAVANNA_BIOME:Carmela": {"sheet": "g5_student_blueberry_f4.png"},
     "SAVANNA_BIOME:Chloe": {"sheet": "g5_student_blueberry_f2.png"},
-    "SAVANNA_BIOME:Crispin": {"sheet": "g5_student_blueberry_m3.png"},
+    "SAVANNA_BIOME:Crispin": {"sheet": "g5_crispin.png"},
     "SAVANNA_BIOME:Darius": {"sheet": "g5_student_blueberry_m2.png"},
     "SAVANNA_BIOME:Imani": {"sheet": "g5_student_blueberry_f4.png"},
     "SAVANNA_BIOME:Item ball": {"sheet": "b2_item_ball.png"},
@@ -910,6 +996,7 @@
     "SAVANNA_BIOME:Tsukasa": {"sheet": "g5_student_blueberry_m3.png"},
     "SAVANNA_BIOME:Yoshiki": {"sheet": "g5_student_blueberry_m2.png"},
     "SAVANNA_BIOME:Yuchen": {"sheet": "g5_student_blueberry_f2.png"},
+    "TERARIUM_CENTRAL_PLAZA:Amarys": {"sheet": "g5_amarys.png"},
     "TERARIUM_CENTRAL_PLAZA:Arven": {"sheet": "pd_arven.png"},
     "TERARIUM_CENTRAL_PLAZA:Brassius": {"sheet": "pd_brassius.png"},
     "TERARIUM_CENTRAL_PLAZA:Briar": {"sheet": "g5_briar.png"},
@@ -917,8 +1004,8 @@
     "TERARIUM_CENTRAL_PLAZA:Carmine": {"sheet": "g5_carmine.png"},
     "TERARIUM_CENTRAL_PLAZA:Clavell": {"sheet": "pd_clavell_violet.png", "own": true},
     "TERARIUM_CENTRAL_PLAZA:Dendra": {"sheet": "g5_dendra.png"},
-    "TERARIUM_CENTRAL_PLAZA:Director Cyrano": {"sheet": "b2_c52.png"},
-    "TERARIUM_CENTRAL_PLAZA:Drayton": {"sheet": "g5_student_blueberry_m4.png"},
+    "TERARIUM_CENTRAL_PLAZA:Director Cyrano": {"sheet": "g5_cyrano.png"},
+    "TERARIUM_CENTRAL_PLAZA:Drayton": {"sheet": "g5_drayton.png"},
     "TERARIUM_CENTRAL_PLAZA:Exchange Desk": {"sheet": "b2_c79.png"},
     "TERARIUM_CENTRAL_PLAZA:Front Desk": {"sheet": "b2_c79.png"},
     "TERARIUM_CENTRAL_PLAZA:Geeta": {"sheet": "pd_geeta.png"},
@@ -929,33 +1016,34 @@
     "TERARIUM_CENTRAL_PLAZA:Item ball": {"sheet": "b2_item_ball.png"},
     "TERARIUM_CENTRAL_PLAZA:Jacq": {"sheet": "g5_jacq.png"},
     "TERARIUM_CENTRAL_PLAZA:Katy": {"sheet": "pd_katy.png"},
-    "TERARIUM_CENTRAL_PLAZA:Kieran": {"sheet": "g5_kieran.png"},
+    "TERARIUM_CENTRAL_PLAZA:Kieran": {"sheet": "g5_kieran_champion.png"},
     "TERARIUM_CENTRAL_PLAZA:Kofu": {"sheet": "pd_kofu.png"},
-    "TERARIUM_CENTRAL_PLAZA:Lacey": {"sheet": "g5_student_blueberry_f3.png"},
+    "TERARIUM_CENTRAL_PLAZA:Lacey": {"sheet": "g5_lacey.png"},
     "TERARIUM_CENTRAL_PLAZA:Larry": {"sheet": "pd_larry.png"},
-    "TERARIUM_CENTRAL_PLAZA:Miriam": {"sheet": "b2_c78.png"},
+    "TERARIUM_CENTRAL_PLAZA:Miriam": {"sheet": "g5_miriam.png"},
     "TERARIUM_CENTRAL_PLAZA:Nemona": {"sheet": "pd_nemona.png"},
     "TERARIUM_CENTRAL_PLAZA:Outbreak News": {"sheet": "b2_c79.png"},
     "TERARIUM_CENTRAL_PLAZA:Penny": {"sheet": "pd_penny.png"},
     "TERARIUM_CENTRAL_PLAZA:Pokemon Center": {"sheet": "b2_c78.png"},
     "TERARIUM_CENTRAL_PLAZA:Poppy": {"sheet": "pd_poppy.png"},
     "TERARIUM_CENTRAL_PLAZA:Quest Desk": {"sheet": "b2_c79.png"},
-    "TERARIUM_CENTRAL_PLAZA:Raifort": {"sheet": "b2_c78.png"},
+    "TERARIUM_CENTRAL_PLAZA:Raifort": {"sheet": "pd_raifort.png"},
     "TERARIUM_CENTRAL_PLAZA:Rika": {"sheet": "pd_rika.png"},
     "TERARIUM_CENTRAL_PLAZA:Ryme": {"sheet": "pd_ryme.png"},
-    "TERARIUM_CENTRAL_PLAZA:Saguaro": {"sheet": "b2_c78.png"},
-    "TERARIUM_CENTRAL_PLAZA:Salvatore": {"sheet": "b2_c78.png"},
+    "TERARIUM_CENTRAL_PLAZA:Saguaro": {"sheet": "pd_saguaro.png"},
+    "TERARIUM_CENTRAL_PLAZA:Salvatore": {"sheet": "pd_salvatore.png"},
     "TERARIUM_CENTRAL_PLAZA:School Store": {"sheet": "b2_c79.png"},
     "TERARIUM_CENTRAL_PLAZA:Shop": {"sheet": "b2_c79.png"},
+    "TERARIUM_CENTRAL_PLAZA:Snacksworth": {"sheet": "g5_snacksworth.png"},
     "TERARIUM_CENTRAL_PLAZA:Sophie": {"sheet": "g5_student_blueberry_f4.png"},
     "TERARIUM_CENTRAL_PLAZA:TM Seller": {"sheet": "b2_c79.png"},
     "TERARIUM_CENTRAL_PLAZA:Tulip": {"sheet": "pd_tulip.png"},
-    "TERARIUM_CENTRAL_PLAZA:Tyme": {"sheet": "b2_c78.png"},
+    "TERARIUM_CENTRAL_PLAZA:Tyme": {"sheet": "pd_tyme.png"},
     "TERARIUM_CENTRAL_PLAZA:Yun Hee": {"sheet": "g5_student_blueberry_f4.png"},
     "TORCHLIT_LABYRINTH:Ian": {"sheet": "g5_student_blueberry_m3.png"},
     "TORCHLIT_LABYRINTH:Item ball": {"sheet": "b2_item_ball.png"},
     "TORCHLIT_LABYRINTH:Mana": {"sheet": "g5_student_blueberry_f1.png"},
-    "UNDERDEPTHS_CHAMBER:Kieran": {"sheet": "g5_kieran.png"},
+    "UNDERDEPTHS_CHAMBER:Kieran": {"sheet": "g5_kieran_champion.png"},
     "UNDERDEPTHS_CHAMBER:Terapagos": {"pokemon": 1024},
     "UNDERDEPTHS_LOWER:Garganacl": {"pokemon": 934},
     "UNDERDEPTHS_LOWER:Item ball": {"sheet": "b2_item_ball.png"},
@@ -965,7 +1053,7 @@
     "UNDERDEPTHS_UPPER:Glimmora": {"pokemon": 970},
     "UNDERDEPTHS_UPPER:Iron Thorns": {"pokemon": 995},
     "UNDERDEPTHS_UPPER:Item ball": {"sheet": "b2_item_ball.png"},
-    "UNDERDEPTHS_UPPER:Kieran": {"sheet": "g5_kieran.png"},
+    "UNDERDEPTHS_UPPER:Kieran": {"sheet": "g5_kieran_champion.png"},
     "UNDERDEPTHS_UPPER:Noivern": {"pokemon": 715},
     "UNDERDEPTHS_UPPER:Sandy Shocks": {"pokemon": 989},
     "WISTFUL_FIELDS:Item ball": {"sheet": "b2_item_ball.png"},
@@ -7042,6 +7130,9 @@
     "WHITE_FOREST:Worker Wiley": {"sheet": "b2_c155.png"},
     "PAST_UNOVA_ROUTE_14:Backpacker in the gate": {"sheet": "w1_c18.png"},
     "PAST_UNOVA_ROUTE_14:Gate guard": {"sheet": "w1_c76.png"},
+    "KAMINKO_HOUSE:RARE CANDIES": {
+      "item": "RARE_CANDY"
+    },
     "KAMINKO_HOUSE:The Robo Kyogre": {
       "pokemon": 382,
       "form": "robo"
@@ -7274,6 +7365,18 @@
     "TEAM_GALACTIC_HQ:Galactic machine": {"pic": "graphics/dungeon/effects/pt_blank.png"},
     "TEAM_GALACTIC_HQ:Cyrus": {"sheet": "pt_gingaboss.png"},
     "TEAM_GALACTIC_HQ:Commander Saturn": {"sheet": "pt_gkanbu2.png"},
+    "AGATE_VILLAGE:POTIONS": {
+      "item": "POTION"
+    },
+    "AGATE_VILLAGE:POKE BALLS": {
+      "item": "POKE_BALLS"
+    },
+    "AGATE_VILLAGE:ETHER": {
+      "item": "ETHER"
+    },
+    "AGATE_VILLAGE:EXP. SHARE": {
+      "item": "EXP_SHARE"
+    },
     "AGATE_VILLAGE:Move Tutor": {"sheet": "orre_npc_06.png"},
     "ORRE_BATTLE_FRONTIER:Ace Trainer": {
       "sheet": "orre_trainer_ace_trainer.png"
@@ -7315,6 +7418,21 @@
     "ORRE_NEW_ISLAND:BLASTOISE CLONE": {"pokemon": 9},
     "ORRE_NEW_ISLAND:CHARIZARD CLONE": {"pokemon": 6},
     "ORRE_NEW_ISLAND:VENUSAUR CLONE": {"pokemon": 3},
+    "REALGAM_TOWER:Battle Bingo": {
+      "sheet": "orre_npc_15.png"
+    },
+    "REALGAM_TOWER:WANDERER MIROR B.": {
+      "sheet": "orre_trainer_miror_b.png"
+    },
+    "REALGAM_TOWER:CARBOS": {
+      "item": "CARBOS"
+    },
+    "REALGAM_TOWER:ULTRA BALL": {
+      "item": "ULTRA_BALL"
+    },
+    "REALGAM_TOWER:PROTEIN": {
+      "item": "PROTEIN"
+    },
     "REALGAM_TOWER:Mr. Fuji": {
       "sheet": "orre_npc_18.png"
     },
@@ -7350,7 +7468,40 @@
     },
     "ORRE_LAKE_OF_RAGE:RED GYARADOS": {"pokemon": 130},
     "AGATE_VILLAGE:GYM LEADERS BLAINE & ERIKA": {"sheet": "orre_trainer_leader_erika.png"},
+    "PYRITE_TOWN:WANDERER MIROR B.": {
+      "sheet": "orre_trainer_miror_b.png"
+    },
+    "PYRITE_TOWN:Pyrite Colosseum desk": {
+      "sheet": "orre_npc_15.png"
+    },
+    "PYRITE_TOWN:HYPER POTION": {
+      "item": "HYPER_POTION"
+    },
+    "PYRITE_TOWN:PARLYZ HEAL": {
+      "item": "PARALYZE_HEAL"
+    },
+    "PYRITE_TOWN:FOCUS BAND": {
+      "item": "FOCUS_BAND"
+    },
+    "PYRITE_TOWN:GREAT BALLS": {
+      "item": "GREAT_BALL"
+    },
     "PYRITE_TOWN:GYM LEADER DUKING": {"sheet": "orre_npc_duking.png"},
+    "PHENAC_CITY:WATER STONE": {
+      "item": "WATER_STONE"
+    },
+    "PHENAC_CITY:TM WATER PULSE": {
+      "item": "TM135"
+    },
+    "PHENAC_CITY:PP UP": {
+      "item": "PP_UP"
+    },
+    "PHENAC_CITY:ULTRA BALLS": {
+      "item": "ULTRA_BALL"
+    },
+    "PHENAC_CITY:HYPER POTIONS": {
+      "item": "HYPER_POTION"
+    },
     "PHENAC_CITY:GYM LEADER MISTY": {"sheet": "orre_trainer_leader_misty.png"},
     "XD_CITADARK_ISLE:GYM LEADER DRAKE (REMATCH)": {
       "sheet": "orre_trainer_leader_drake.png"
@@ -7393,6 +7544,12 @@
     "LAKE_VALOR:Confront Saturn at the Lake": {"sheet": "pt_gkanbu2.png"},
     "LAKE_VERITY:Confront Galactic at the Lake": {"sheet": "pt_gkanbu1.png"},
     "REALGAM_TOWER:GYM LEADER BIRCH": {"sheet": "orre_trainer_leader_birch.png"},
+    "XD_CIPHER_KEY_LAIR:TM EARTHQUAKE": {
+      "item": "TM149"
+    },
+    "XD_CIPHER_KEY_LAIR:HYPER POTION": {
+      "item": "HYPER_POTION"
+    },
     "XD_CIPHER_KEY_LAIR:GYM LEADER NORMAN": {"sheet": "orre_trainer_leader_norman.png"},
     "XD_CITADARK_ISLE:GYM LEADER DRAKE": {"sheet": "orre_trainer_leader_drake.png"},
     "SINNOH_ROUTE_208:Berry Master": {"sheet": "pt_oldman2.png"},
@@ -7621,8 +7778,44 @@
     "AGATE_VILLAGE:Blaine": {
       "sheet": "orre_trainer_leader_blaine.png"
     },
+    "SNAGEM_HIDEOUT:RARE CANDIES": {
+      "item": "RARE_CANDY"
+    },
+    "SNAGEM_HIDEOUT:MAX ETHERS": {
+      "item": "MAX_ETHER"
+    },
+    "SNAGEM_HIDEOUT:MAX REVIVES": {
+      "item": "MAX_REVIVE"
+    },
+    "SNAGEM_HIDEOUT:MAX ELIXIR": {
+      "item": "MAX_ELIXIR"
+    },
+    "SNAGEM_HIDEOUT:PP UPS": {
+      "item": "PP_UP"
+    },
+    "SNAGEM_HIDEOUT:ELIXIR": {
+      "item": "ELIXIR"
+    },
+    "SNAGEM_HIDEOUT:MAX POTIONS": {
+      "item": "MAX_POTION"
+    },
     "SNAGEM_HIDEOUT:GYM LEADER PRYCE": {
       "sheet": "orre_trainer_leader_pryce.png"
+    },
+    "GATEON_PORT:SUPER POTION": {
+      "item": "SUPER_POTION"
+    },
+    "GATEON_PORT:AWAKENING": {
+      "item": "AWAKENING"
+    },
+    "GATEON_PORT:POTION": {
+      "item": "POTION"
+    },
+    "GATEON_PORT:PARLYZ HEAL": {
+      "item": "PARALYZE_HEAL"
+    },
+    "GATEON_PORT:POKE BALLS": {
+      "item": "POKE_BALLS"
     },
     "GATEON_PORT:Old man": {
       "sheet": "orre_npc_10.png"
@@ -7961,7 +8154,7 @@
     "SAFARI_ZONE_GATE:Link desk": {
       "sheet": "hg_pcwoman2.png"
     },
-    "TOHJO_FALLS:Waterfall Cave": {
+    "TOHJO_FALLS:Giovanni": {
       "sheet": "hg_sakaki.png"
     },
     "VIOLET_CITY:Wi-Fi Club": {
@@ -9262,6 +9455,18 @@
     "SNAGEM_HIDEOUT:FULL HEALS": {
       "item": "FULL_HEAL"
     },
+    "SS_LIBRA:YELLOW FLUTE": {
+      "item": "YELLOW_FLUTE"
+    },
+    "SS_LIBRA:TM FLAMETHROWER": {
+      "item": "TM125"
+    },
+    "SS_LIBRA:LUXURY BALL": {
+      "item": "LUXURY_BALL"
+    },
+    "SS_LIBRA:LEFTOVERS": {
+      "item": "LEFTOVERS"
+    },
     "SS_LIBRA:FIRE STONE": {
       "item": "FIRE_STONE"
     },
@@ -9343,6 +9548,12 @@
     "KAMINKO_HOUSE:CHOBIN AGAIN": {
       "sheet": "orre_trainer_scientist.png"
     },
+    "POKEMON_HQ_LAB:POTIONS": {
+      "item": "POTION"
+    },
+    "POKEMON_HQ_LAB:ANTIDOTES": {
+      "item": "ANTIDOTE"
+    },
     "POKEMON_HQ_LAB:Spy Naps": {
       "sheet": "orre_trainer_cipher_grunt.png"
     },
@@ -9388,6 +9599,18 @@
     "PYRITE_TOWN:Battle CD 40": {
       "item": "BATTLE_CD_40"
     },
+    "XD_CIPHER_LAB:Hexagon Brothers": {
+      "sheet": "orre_trainer_cipher_redsix.png"
+    },
+    "XD_CIPHER_LAB:FULL HEAL": {
+      "item": "FULL_HEAL"
+    },
+    "XD_CIPHER_LAB:SUPER POTION": {
+      "item": "SUPER_POTION"
+    },
+    "XD_CIPHER_LAB:POKE BALLS": {
+      "item": "POKE_BALLS"
+    },
     "XD_CIPHER_LAB:BATTLE CD 42": {
       "item": "BATTLE_CD_42"
     },
@@ -9430,6 +9653,24 @@
     "PYRITE_TOWN:Miror B. Peon Ferma": {
       "sheet": "orre_trainer_cipher_grunt.png"
     },
+    "THE_UNDER:MAX POTIONS": {
+      "item": "MAX_POTION"
+    },
+    "THE_UNDER:TIMER BALLS": {
+      "item": "TIMER_BALL"
+    },
+    "THE_UNDER:TM ATTRACT": {
+      "item": "TM240"
+    },
+    "THE_UNDER:BLACKGLASSES": {
+      "item": "BLACK_GLASSES"
+    },
+    "THE_UNDER:HYPER POTIONS": {
+      "item": "HYPER_POTION"
+    },
+    "THE_UNDER:AMULET COIN": {
+      "item": "AMULET_COIN"
+    },
     "THE_UNDER:CIPHER PEON KLOAK": {
       "sheet": "orre_trainer_cipher_grunt.png"
     },
@@ -9438,6 +9679,18 @@
     },
     "THE_UNDER:EIN FILE F": {
       "item": "EIN_FILE_F"
+    },
+    "PYRITE_BUILDING:Hunter Doken (again)": {
+      "sheet": "orre_trainer_hunter_m.png"
+    },
+    "PYRITE_BUILDING:REVIVE": {
+      "item": "REVIVE"
+    },
+    "PYRITE_BUILDING:HP UP": {
+      "item": "HP_UP"
+    },
+    "PYRITE_BUILDING:ETHER": {
+      "item": "ETHER"
     },
     "PYRITE_BUILDING:CHASER KAI AT THE LIFT": {
       "sheet": "orre_trainer_chaser_m.png"
@@ -9478,6 +9731,15 @@
     "THE_UNDER:SUBWAY TRAIN BACK": {
       "sheet": "orre_door_lift.png"
     },
+    "SHADOW_PKMN_LAB:TM EARTHQUAKE": {
+      "item": "TM149"
+    },
+    "SHADOW_PKMN_LAB:HP UP": {
+      "item": "HP_UP"
+    },
+    "SHADOW_PKMN_LAB:ELIXIR": {
+      "item": "ELIXIR"
+    },
     "SHADOW_PKMN_LAB:REVIVES": {
       "item": "REVIVE"
     },
@@ -9501,6 +9763,15 @@
     },
     "SHADOW_PKMN_LAB:FULL RESTORE": {
       "item": "FULL_RESTORE"
+    },
+    "MT_BATTLE:FULL HEAL": {
+      "item": "FULL_HEAL"
+    },
+    "MT_BATTLE:TM STEEL WING": {
+      "item": "TM239"
+    },
+    "MT_BATTLE:MT. BATTLE PRIZE": {
+      "sheet": "orre_npc_15.png"
     },
     "MT_BATTLE:MT. BATTLE RECEPTION": {
       "sheet": "orre_npc_15.png"
@@ -9600,6 +9871,15 @@
     },
     "PYRITE_CAVE:Ein File P": {
       "item": "EIN_FILE_P"
+    },
+    "RELIC_CAVE:SUPER POTION": {
+      "item": "SUPER_POTION"
+    },
+    "RELIC_CAVE:POKE BALL": {
+      "item": "POKE_BALLS"
+    },
+    "RELIC_CAVE:BURN HEALS": {
+      "item": "BURN_HEAL"
     },
     "RELIC_CAVE:Eagun": {
       "sheet": "orre_npc_eagun2.png"
@@ -14917,6 +15197,12 @@
       "sheet": "fr_136.png"
     },
     "POWER_PLANT:ELIXIR": {
+      "item": "POKE_BALL"
+    },
+    "POWER_PLANT:ITEM BALL": {
+      "item": "POKE_BALL"
+    },
+    "POWER_PLANT:ITEM BALL ": {
       "item": "POKE_BALL"
     },
     "POWER_PLANT:TM25": {
@@ -23348,6 +23634,11 @@
     "dawn": "pt_heroine.png",
     "nate": "b2_nate.png",
     "rosa": "b2_rosa.png",
+    "ethan": "hg_hero.png",
+    "lyra": "hg_heroine.png",
+    "silver": "hg_gsrivel.png",
+    "hilbert": "w1_hilbert.png",
+    "hilda": "w1_hilda.png",
     "red": "trchar000_1.png",
     "ash": "ash_oi.png",
     "blue": "g5_kanto_player_blue.png",
@@ -23636,7 +23927,7 @@
     "name:Cipher Admin Dakim": "orre_z_dakim.png",
     "name:Snagem Head Gonzap": "orre_z_gonzap.png",
     "name:Cipher Nascour": "orre_z_nascour.png", "orre_xd_naps.png": "orre_m_naps.png", "orre_cipher_gorigan.png": "orre_m_gorigan.png", "name:Mt. Battle Master Vander": "orre_m_vander.png", "name:Elite Four Vander": "orre_m_vander.png", "name:Area Leader Vander": "orre_m_vander.png",
-    "orre_xd_agnol.png": "orre_trainer_chaser_m.png", "orre_xd_ardos.png": "orre_m_ardos.png", "orre_xd_area_leader.png": "orre_trainer_cooltrainer_m.png", "orre_xd_bandana_guy.png": "hg_gang.png", "orre_xd_cail.png": "orre_trainer_burglar.png", "orre_xd_casual_dude.png": "pt_man1.png", "orre_xd_casual_guy.png": "pt_man5.png", "orre_xd_chobin.png": "orre_trainer_chaser_m.png", "orre_xd_cipher_rd.png": "orre_trainer_scientist.png", "orre_xd_curmudgeon.png": "pt_oldman2.png", "orre_xd_dakim.png": "orre_trainer_cipher_grunt.png", "orre_xd_ein.png": "orre_trainer_cipher_grunt.png", "orre_xd_eldes.png": "orre_m_eldes.png", "orre_xd_greevil.png": "orre_m_greevil.png", "orre_xd_lovrina.png": "orre_m_lovrina.png", "orre_xd_nascour.png": "orre_trainer_chaser_m.png", "orre_xd_navigator.png": "hg_captain.png", "orre_xd_researcher.png": "b2_c73.png", "orre_xd_snattle.png": "orre_m_snattle.png", "orre_xd_supertrainer.png": "b2_c30.png", "orre_xd_zook.png": "orre_trainer_chaser_m.png", "orre_xd_worker.png": "b2_c67.png", "orre_xd_newscaster.png": "hg_reporter.png",
+    "orre_xd_agnol.png": "g5_orre_agnol.png", "orre_xd_ardos.png": "orre_m_ardos.png", "orre_xd_area_leader.png": "g5_orre_area_leader_m.png", "orre_xd_bandana_guy.png": "hg_gang.png", "orre_xd_cail.png": "g5_orre_cail.png", "orre_xd_casual_dude.png": "pt_man1.png", "orre_xd_casual_guy.png": "pt_man5.png", "orre_xd_chobin.png": "g5_orre_chobin.png", "orre_xd_cipher_rd.png": "g5_orre_cipher_rd.png", "orre_xd_curmudgeon.png": "pt_oldman2.png", "orre_xd_dakim.png": "orre_trainer_cipher_grunt.png", "orre_xd_ein.png": "orre_trainer_cipher_grunt.png", "orre_xd_eldes.png": "orre_m_eldes.png", "orre_xd_greevil.png": "orre_m_greevil.png", "orre_xd_lovrina.png": "orre_m_lovrina.png", "orre_xd_nascour.png": "orre_trainer_chaser_m.png", "orre_xd_navigator.png": "hg_captain.png", "orre_xd_researcher.png": "b2_c73.png", "orre_xd_snattle.png": "orre_m_snattle.png", "orre_xd_supertrainer.png": "b2_c30.png", "orre_xd_zook.png": "g5_orre_zook.png", "orre_xd_worker.png": "b2_c67.png", "orre_xd_newscaster.png": "hg_reporter.png",
     "orre_leader_misty.png": "orre_trainer_leader_misty.png",
     "orre_leader_duking.png": "orre_npc_duking.png",
     "orre_leader_blaine_erika.png": "orre_trainer_leader_erika.png",
@@ -23660,22 +23951,29 @@
     "orre_engineer.png": "orre_trainer_engineer.png",
     "orre_fun_old_man.png": "orre_trainer_fun_old_man.png",
     "orre_hunter_f.png": "b2_c37.png",
-    "orre_hunter_m.png": "orre_trainer_hunter_m.png", "orre_mt_battle_master.png": "orre_c_battlus.png", "orre_justy.png": "orre_c_justy.png",
+    "orre_hunter_m.png": "orre_trainer_hunter_m.png", "orre_g5_battlus.png": "g5_orre_battlus.png", "orre_g5_justy.png": "g5_orre_justy.png",
     "orre_aqua_grunt_f.png": "orre_trainer_team_aqua_grunt_f.png", "orre_aqua_grunt_m.png": "orre_trainer_team_aqua_grunt_m.png", "orre_archie.png": "orre_trainer_teamaqua_boss.png", "orre_maxie.png": "orre_trainer_team_mahma_boss.png", "orre_magma_grunt_f.png": "orre_trainer_team_magma_grunt_f.png", "orre_magma_grunt_m.png": "orre_trainer_team_magma_grunt_m.png", "orre_giovanni.png": "orre_trainer_rocketboss.png", "orre_jessie_james.png": "orre_trainer_jessie.png", "orre_leader_evice.png": "orre_trainer_leader_evice.png", "orre_venus.png": "orre_trainer_cipher_venus.png", "orre_trainer_miror_b.png": "orre_trainer_miror_b.png", "orre_rich_boy.png": "orre_trainer_rich_boy.png", "orre_lady_gwin.png": "orre_trainer_lady.png",
     "orre_rider.png": "orre_trainer_rider.png",
     "orre_roller_boy_kaib.png": "pt_boy1.png",
     "orre_sailor.png": "orre_trainer_sailor.png",
     "orre_scientist.png": "orre_trainer_scientist.png",
-    "orre_snagem_grunt.png": "orre_trainer_burglar.png",
+    "orre_snagem_grunt.png": "g5_orre_snagem.png",
     "orre_street_performer.png": "orre_trainer_street_performer.png",
     "roughneck.png": "orre_trainer_biker.png",
     "orre_beauty.png": "orre_trainer_beauty_2.png",
     "orre_athlete.png": "orre_trainer_athlete_2.png",
-    "name:Teacher Glais": "pt_middleman2.png", "name:Navigator Lestor": "hg_captain.png", "name:Curmudgeon Nistil": "pt_oldman2.png", "name:Teacher Holen": "pt_middleman2.png",
+    "name:Teacher Glais": "g5_orre_teacher.png", "name:Navigator Lestor": "hg_captain.png", "name:Curmudgeon Nistil": "pt_oldman2.png", "name:Teacher Holen": "g5_orre_teacher.png", "name:Cipher Cmdr Exol": "g5_orre_exol.png", "name:Area Leader Taria": "g5_orre_area_leader_f.png", "name:Cooltrainer Carben": "orre_trainer_cooltrainer_m.png",
     "orre_matron.png": "pt_oldwoman1.png"
   },
-  "twin_pairs": {"_about": "A trainer drawn with the first sheet has their twin on the next tile, drawn with the second (Jordan 12-10: Hoenn's Twins side by side; dungeon.py _sync_partners)", "g5_hoenn_twin_a.png": "g5_hoenn_twin_b.png"},
+  "twin_pairs": {"_about": "A trainer drawn with the first sheet has their twin on the next tile, drawn with the second (Jordan 12-10: Hoenn's Twins side by side; dungeon.py _sync_partners); keys may also be \"sprite:<battle picture>\" or \"name:<trainer>\" for a pair class (Jordan 12-13: double battle trainers stand side by side)", "g5_hoenn_twin_a.png": "g5_hoenn_twin_b.png", "sprite:g5_brains_brawn.png": "g5_hoenn_psychic_m.png", "sprite:g5_mysterious_sisters.png": "g5_hoenn_hex_maniac.png", "sprite:em_tp_78.png": "g5_hoenn_guitarist.png", "sprite:em_tp_79.png": "g5_hoenn_expert_f.png", "sprite:em_tp_80.png": "g5_hoenn_swimmer_m.png", "sprite:em_tp_17.png": "g5_hoenn_cameraman.png", "sprite:em_tp_50.png": "em_47.png", "sprite:sd_acetrainercouple.png": "em_34.png", "name:Teammates Kate & Joy": "em_47.png", "name:Teammates Kim & Iris": "em_47.png", "name:Teammates Tyra & Ivy": "em_47.png"},
   "trainers_HOENN": {
+    "g5_brains_brawn.png": "em_44.png",
+    "g5_mysterious_sisters.png": "pt_princess.png",
+    "sd_scubadiver.png": "pt_swimmerm.png",
+    "sd_freediver.png": "pt_swimmerw.png",
+    "sd_delinquent.png": "pt_woman2.png",
+    "sd_acetrainercouple.png": "em_33.png",
+    "exdy_fairytalegirl.png": "pt_princess.png",
     "em_tp_6.png": "g5_hoenn_aqua_grunt_f.png",
     "em_tp_12.png": "g5_hoenn_shelly.png",
     "em_tp_26.png": "g5_hoenn_magma_grunt_f.png",
@@ -23709,7 +24007,7 @@
     "name:Delinquent Kylie": "pt_woman2.png",
     "name:Delinquent Miley": "pt_woman2.png",
     "name:Delinquent Sharlene": "pt_woman2.png",
-    "name:Mysterious Sisters Elle & Aya": "em_40.png",
+    "name:Mysterious Sisters Elle & Aya": "pt_princess.png",
     "name:Brains & Brawn Aden & Finn": "em_44.png",
     "name:Brains & Brawn Jael & Kael": "em_44.png",
     "name:Ace Duo Jude & Rory": "em_33.png",
@@ -23733,7 +24031,7 @@
     "em_tp_14.png": "em_40.png",
     "em_tp_15.png": "g5_hoenn_aroma_lady.png",
     "em_tp_16.png": "g5_hoenn_ruin_maniac.png",
-    "em_tp_17.png": "em_33.png",
+    "em_tp_17.png": "pt_reporter.png",
     "em_tp_18.png": "em_47.png",
     "em_tp_19.png": "g5_hoenn_tuber_m.png",
     "em_tp_2.png": "em_33.png",
@@ -23766,7 +24064,7 @@
     "em_tp_48.png": "em_38.png",
     "em_tp_49.png": "em_38.png",
     "em_tp_5.png": "g5_hoenn_collector.png",
-    "em_tp_50.png": "em_6.png",
+    "em_tp_50.png": "em_47.png",
     "em_tp_51.png": "g5_hoenn_pokefan_m.png",
     "em_tp_52.png": "em_18.png",
     "em_tp_53.png": "em_35.png",
@@ -23792,7 +24090,7 @@
     "em_tp_75.png": "g5_hoenn_ranger_f.png",
     "em_tp_76.png": "em_196.png",
     "em_tp_77.png": "em_47.png",
-    "em_tp_78.png": "em_6.png",
+    "em_tp_78.png": "g5_hoenn_beauty.png",
     "em_tp_79.png": "em_21.png",
     "em_tp_8.png": "em_119.png",
     "em_tp_80.png": "em_43.png",
@@ -23853,7 +24151,10 @@
     "archie.png": "em_195.png",
     "maxie.png": "em_196.png",
     "brendan.png": "em_100.png",
-    "may.png": "em_105.png"
+    "may.png": "em_105.png",
+    "name:Teammates Kate & Joy": "em_47.png",
+    "name:Teammates Kim & Iris": "em_47.png",
+    "name:Teammates Tyra & Ivy": "em_47.png"
   },
   "trainers_KANTO": {
     "blue.png": "fr_72.png",
@@ -24145,6 +24446,15 @@
     "exdy_waiter.png": "b2_c42.png"
   },
   "trainers_ALOLA": {
+    "sm_sightseer.png": "b2_c48.png",
+    "sm_sightseerf.png": "g5_alola_sightseer_f.png",
+    "sm_punkgirl_gen7.png": "g5_alola_punk_girl.png",
+    "sm_golfer.png": "b2_c44.png",
+    "sm_cook_gen7.png": "g5_hoenn_cook.png",
+    "sm_bellhop.png": "b2_c44.png",
+    "sm_firefighter.png": "b2_c69.png",
+    "sm_preschoolers.png": "b2_c9.png",
+    "sm_trialguide.png": "pt_campboy.png",
     "sm_veteranf_gen7.png": "g5_alola_veteran_f.png",
     "sm_punkguy.png": "g5_alola_punk_guy.png",
     "name:Punk Girl Anna": "g5_alola_punk_girl.png",
@@ -24302,6 +24612,7 @@
     "b2_psychic_m.png": "b2_c183.png",
     "b2_roughneck.png": "b2_c372.png",
     "b2_veteran_m.png": "b2_c32.png",
+    "g5_daring_couple.png": "b2_c52.png",
     "sd_allister.png": "gl_allister.png",
     "sd_artist-gen8.png": "b2_c28.png",
     "sd_avery.png": "gl_avery.png",

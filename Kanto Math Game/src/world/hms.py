@@ -56,6 +56,8 @@ RIDE_FLAGS = {"ALOLA": {"HM_ROCK_SMASH": "al_ride_tauros", "HM_STRENGTH": "al_ri
               #  swims (Iscan), Sneasler climbs rock faces (Ingo), Braviary glides - our Fly between the camps (Sabi);
               #  Wyrdeer is the speed on land (dungeon.skating) and Ursaluna's digging comes with batch 2, where Calaba gives it)
               "HISUI": {"HM_SURF": "hi_ride_basculegion", "HM_ROCK_CLIMB": "hi_ride_sneasler", "HM_FLY": "hi_ride_braviary"},
+              # (Orange, 12-13 Jordan's card: 5.7's way - Lapras is your surf ride once it joins you on Tangelo; no HM)
+              "ORANGE": {"HM_SURF": "orange_got_lapras"},
               # (Galar, 12-06: Sword / Shield have no Surf - the Rotom Bike's water mode, fitted on Route 9 once you see off
               #  the Team Yell grunts holding up the bike doctor; it crosses Circhester Bay to Outer Spikemuth)
               "GALAR": {"HM_SURF": "gl_bike_water"},
@@ -83,8 +85,19 @@ def ride_words(story, item):
     return w
 
 
+# Places where a region's ride does an HM's job whatever its flag says (12-12: Kitakami's water, from the day you come - The
+# Teal Mask's ride swims there before its Titan, the ride itself given with the Treasure Hunt, pd_ceremony).
+RIDE_PLACES = {"PALDEA": {"HM_SURF": ("pd_ceremony", {
+    "KITAKAMI", "KITAKAMI_REVELERS_ROAD", "KITAKAMI_PARADISE_BARRENS", "KITAKAMI_TIMELESS_WOODS", "KITAKAMI_HALL", "MOSSUI_TOWN",
+    "APPLE_HILLS", "WISTFUL_FIELDS", "MOSSFELL_CONFLUENCE", "FELLHORN_GORGE", "INFERNAL_PASS", "ONI_MOUNTAIN", "ONI_MOUNTAIN_CAVE",
+    "ONIS_MAW", "CHILLING_WATERHEAD", "DREADED_DEN"})}}
+
+
 def _carried(story, item):
     region = str(story.get_current_region()).upper()
+    _flag, _areas = RIDE_PLACES.get(region, {}).get(item, (None, ()))
+    if _flag and getattr(story, "current_area_key", None) in _areas and (getattr(story, "story_flags", None) or {}).get(_flag):
+        return True
     ride = RIDE_ITEMS.get(region, {}).get(item)
     flag = RIDE_FLAGS.get(region, {}).get(item)
     flags = getattr(story, "story_flags", None) or {}
@@ -176,6 +189,10 @@ def item_name(key):
         return "Z-Ring"
     if key in ("N_SOLARIZER", "N_LUNARIZER"):   # (Colress's machines, USUM)
         return "N-" + key[2:].title()
+    if key in ("MYSTICTICKET", "WINNERS_TROPHY"):   # (Orange 5.7's spellings, 12-13)
+        return {"MYSTICTICKET": "MysticTicket", "WINNERS_TROPHY": "Winner's Trophy"}[key]
+    if key in ("PP_UP", "PP_MAX"):
+        return "PP " + key[3:].title()
     return key.replace("_", " ").title()
 
 

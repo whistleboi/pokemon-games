@@ -11,7 +11,7 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
   - Area One Road 2,61; 83,87; 108,87.
 - Hidden spot at Cabo Poco 184,27 (area 24 ocean): it has no draw table. The pilot's maps got no hidden items in 31e19f30f; this is checked again in step A3.
 - Hidden items are found once. In Scarlet each spot re-rolls every day.
-- Trainer prize money uses the engine's class rate. The file's own rates (8-23) are kept in paldea_content.json; using them needs an engine change.
+- Trainer prize money uses the engine's class rate. The file's own rates (8-23) are kept in paldea_content.json; using them needs an engine change. **Done 12-12 (F11):** see F11 below.
 - Trainer sight: none, as in Scarlet, where you talk to a trainer to battle. The file's popup line at 4.5 m isn't shown.
 - Stand-in art:
   - Trainer walking sheets: kx_youngster, kx_schoolgirl, kx_school_girl_t, kx_worker_1, kx_hiker, hg_delivery.
@@ -101,7 +101,7 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 
 ## Batch 2 story (region-paldea)
 - Klawf: two battles at Scarlet's nushi_iwa spots (Lv16, then Lv16 with a +1 Attack/Defense aura after the Herba Mystica). Its moves are its level-up moves, not checked against the file's Titan set.
-- After Klawf, your ride doesn't learn Dash: the engine has no ride speed in Paldea yet. Arven's sandwich is only lines.
+- After Klawf, your ride doesn't learn Dash: the engine has no ride speed in Paldea yet. Arven's sandwich is only lines. **Done 12-12 (F11).**
 - Nemona on Katy's court talks only; there's no battle. Her lines are ours, not the file's champ events.
 
 ## Batch 3 build (paldea-2, 12-07)
@@ -164,7 +164,7 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 
 ## Batch 4 story (region-paldea, 12-07)
 - (Redone in F10, 12-13: see its section at the end.) Iono's Gym Test: you walk up to Mr. Walksabout and talk to him in each round's crowd. In Scarlet you point a cursor at a camera feed. There's no Give Up and no wrong-pick count. The stream window's chat lines and hints are ours (the file's pop-up texts are empty in this copy).
-- Mr. Walksabout uses the kx_gentleman walking sheet (no sprite for Clavell's disguise). In round 3 he stands on the quay below the bridge, because the file's boat isn't built.
+- Mr. Walksabout uses the kx_gentleman walking sheet (no sprite for Clavell's disguise). **F13 12-12:** now on Clavell's own sheet (Jordan OK'd 12-09). In round 3 he stands on the quay below the bridge, because the file's boat isn't built.
 - The crowd Pokemon have no species in the file: ours are Pichu, Mareep, Shinx, Wattrel, Tadbulb and Pawmi. Crowd looks are mapped from the file's townsfolk kinds to our sheets.
 - The file has four fan trainers, but the test has two fan battles. We use gym_denki_02 (Tynamo, Flaaffy) after round 1 and gym_denki_04 (Magnemite, Dedenne) after round 2. Luxio's and Pincurchin's fans aren't used.
 - Iono: Wattrel, Bellibolt and Luxio 23, Mismagius 24 (Tera Electric), with 5 Poke Balls and TM048 Volt Switch. Moves are level-up moves. Her mid-battle chat and the three-way intro choice are lines only.
@@ -339,7 +339,7 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
   - Scarlet's trainer table has no moves or Tera types. Every team uses level-up moves.
   - The ace's Tera type is from Bulbapedia for the Leaders, Nemona, Clavell, Geeta, Hassel, Arven and Penny. The teachers' aces use their own first type.
   - (Corrected 12-09: post-game trainers keep Scarlet's own levels - the inspections Lv 65-66, the Ace Tournament Lv 65-80 - as every region's do. levels.postgame_trainers is False on purpose: Jordan 10-29, every trainer keeps the games' levels before and after the title; 11-21, rematches never rise to your level.)
-  - Not built: the first win's Sporty Cap and Paldea Champion Ribbon (said only); Tera Shards as a prize; prize money per battle; Geeta's own words on each inspection.
+  - The first win's Sporty Cap and Paldea Champion Ribbon: built 12-12 (F11). Not built: Tera Shards as a prize; prize money per battle; Geeta's own words on each inspection.
   - The front desk's receptionist uses the Gym clerk's look.
 - The Ruin stakes and shrines (Jordan's cave rooms):
   - Each shrine's inside is a small cave room drawn by hand (theme cave, no 3D scene). Scarlet's shrine is a cliff alcove in the open world (ground_un_slshrine_cliff01 and objects_un_slshrine01), with no room behind the door.
@@ -400,7 +400,7 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 - D1 part B (all of Kitakami walked: Jordan's 12 maps + the four caves):
   - Kitakami's mountain is models standing on the ground, with its caves inside them. svgrid.cave_floor (Kitakami only) now takes a cave's floor from its own cave models (ground_un_dlc1_areaNN_cave*, common_cave*, *_inside*), wherever it lies against the height map. Check the four caves in game: Dreaded Den has only 19 walkable tiles, and Chilling Waterhead's pools are floor, not water.
   - Oni's Maw: 621 of its floor tiles were also Oni Mountain's open-air maw. They stay on Oni Mountain; the cave keeps the rest and its pockets no mouth reaches are shut. Check its 6 mouths and the walk between the maw and the cave.
-  - Oni Mountain's cave comes in two pieces: a 30-tile chamber by Infernal Pass (its 3 mouths) and the main 677-tile floor (to Oni's Maw and Oni Mountain). The climb between them may be missing from the walk grid. Floor scraps under 10 tiles were shut along with their mouths (Oni's Maw had 1-3-tile scraps). Check against Scarlet.
+  - Oni Mountain's cave: CLOSED 12-12, now three levels (see F10's leftovers). Floor scraps under 10 tiles were shut along with their mouths (Oni's Maw had 1-3-tile scraps). Check against Scarlet.
   - Cave mouths were found from the geometry (a cave tile and an outdoor tile at most 4 m apart and within 2 m of height), not from the file's cave-entrance triggers. Check each against Scarlet.
   - Water: the export found no water on any Kitakami map (water 0), so rivers, lakes and the Crystal Pool are walked as ground. No surfing and no water Pokemon split. Check against Scarlet.
   - Kitakami Wilds: 20,861 tiles had no ground in the 3D scene (the Timeless Woods' canopy?). They are shut by _shut_holes. Check the woods in game.
@@ -425,11 +425,11 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 
 ## Kitakami's water (region-paldea, 12-10)
 - Kitakami's rivers, lakes and ponds were walked as land (their water is see-through models, not the height map). Now water, "o", from Scarlet's own water models (kanto_handoff/paldea_rom_tools/kitakami_water.py; svgrid.WATER_TOP, set by kitakami_import): a tile whose water top is over 0.3 m above its floor. About 29,000 tiles across 13 maps; Apple Hills, Kitakami Hall, Paradise Barrens and the Dreaded Den have none. Only the walk rows changed (paldea_geo.json); the 3D scenes were not re-exported.
-- Kitakami can come before the ride swims (pd_bombirdier), so every person, item and story spot stays reachable on foot: the path to them crosses the water as a ford (svgrid.join, swim off). In Scarlet the ride swims there from the start of the DLC. Check the fords in game.
+- Kitakami can come before the ride swims (pd_bombirdier), so every person, item and story spot stays reachable on foot: the path to them crosses the water as a ford (svgrid.join, swim off). In Scarlet the ride swims there from the start of the DLC. Check the fords in game. **12-12 (F11):** the ride swims in Kitakami from the start now; the fords stay.
 - Shallow water (0.3 m or less) stays walkable land. Waterfalls and rapids are water like the rest.
-- Caves read only their own pool models (the river over Oni Mountain's cave is not its water). Oni Mountain's cave is kept dry: its pool model (ground_un_dlc1_area06_cave01_water01) lies 3-10 m over our cave floor across the whole west chamber and the way to Infernal Pass. Look at it in game: either our cave floor is the wrong layer there, or Scarlet's chamber is a pool you swim. Chilling Waterhead has its pools.
+- Caves read only their own pool models (the river over Oni Mountain's cave is not its water). Oni Mountain's cave was kept dry until 12-12: our floor there was the pool's bed. It is a lake you swim now.
 - Walkable patches of 4 tiles or fewer with only water and walls around them (rocks in a pool) are water too (kitakami_import._islands_to_water).
-- Surf tables (dev/builders/kitakami_surf.py): KITAKAMI_SURF (Scarlet's river and lake swimmers) on nine places, KITAKAMI_CAVE_SURF (the cave water's: Feebas, Tynamo, Barboach...) on Chilling Waterhead (the one cave with its own pools: Oni Mountain's cave is kept dry, Oni's Maw has none). No version swap on Surf tables, so Cramorant (Scarlet only) is in both. Levels are each place's.
+- Surf tables (dev/builders/kitakami_surf.py): KITAKAMI_SURF (Scarlet's river and lake swimmers) on nine places, KITAKAMI_CAVE_SURF (the cave water's: Feebas, Tynamo, Barboach...) on Chilling Waterhead and Oni Mountain's cave (Oni's Maw has no pool). No version swap on Surf tables, so Cramorant (Scarlet only) is in both. Levels are each place's.
 
 ## The Terarium, D3-B (paldea-2, 12-10; block-out paldea2/d3/D3A_BLOCKOUT.md)
 - Blueberry Academy's way into the Terarium: the file gives Central Plaza no door, so the Entrance Hall's escalators (its south end) come down to a door placed beside the plaza's Pokemon Center counter. To verify: where the Academy meets the plaza in Scarlet. The hall's front doors (north end) stay shut till the flight scene.
@@ -455,7 +455,7 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 
 ## Blueberry Quests and the Club Room, D3-D/E (paldea-2, 12-10; Jordan's cards via the hub)
 - Blueberry Quests (src/world/blueberry_club.py): our own quests and pay, not Scarlet's list - catch N Pokemon (of a type too), win N trainer battles, walk N steps, evolve N Pokemon; 200-700 BP each, three at a time, finished ones paid at a board (the Entrance Hall's Quest Desk, the Club Room's board) rather than at once on the phone. Group quests and the quest-rank bonuses not built. About 40-60 quests buy the four upgrades, the coaches and the TMs. To verify: whether the pay feels right in play.
-- Special coaches: the 23 Paldea people with a su2_bukatu_* team in Scarlet's file (Clavell's and Nemona's go by your starter); Scarlet's list has 30 - the other seven (no team of theirs found in the file yet) to find. Each battles once (doubles); Scarlet lets you battle them again. Moves learned, no held items (the file's coach teams weren't read for them). Miriam walks on the nurse sheet (no sheet of hers). Director Cyrano comes after ten, as in Scarlet.
+- Special coaches: the 23 Paldea people with a su2_bukatu_* team in Scarlet's file (Clavell's and Nemona's go by your starter); Scarlet's list has 30 - the other seven (no team of theirs found in the file yet) to find. Each battles once (doubles); Scarlet lets you battle them again (**12-12, F11:** once a day). Moves learned, no held items (the file's coach teams weren't read for them). Miriam walks on the nurse sheet (no sheet of hers). **F13 12-12:** Raifort, Saguaro, Salvatore and Tyme on their own sheets (pd_*), Clavell on his own; paldea_canon checks no other coach wears the nurse. The coaches, the club computer, the quest board and the TM seller stood in a ring of the room's grid outside its model (drawn black): now in the carpeted room itself, the ring shut and the lift's landing opening into the room. Their spots round the carpet are ours. Director Cyrano comes after ten, as in Scarlet.
 - The TM seller: The Indigo Disk's TMs (Draco Meteor, Steel Beam, Blast Burn, Hydro Cannon, Frenzy Plant, TM172-229) for 70 / 60 BP (the School Store's top TM prices); in Scarlet they're made at the TM Machine with League Points.
 
 ## The BB League, D3-F (paldea-2, 12-10; IGN's four Elite Four pages and the Champion's)
@@ -584,7 +584,7 @@ Fixed:
 - The Academy's School Store has a clerk with Bulbapedia's shelf. Nemona's house has a housekeeper (A14).
 Still to verify:
 - Paldea's Black Fog has no haunt now. The walked Dalizapa, or another spot, is Jordan's pick.
-- Blueberry Academy and the Terarium (dlc_area_data) are still menu areas. The Terarium menu holds Snacksworth's legends, and the Central Plaza's travel option leads there. They move with F9/F11. Old saves there still load as menus.
+- Blueberry Academy and the Terarium (dlc_area_data) are still menu areas. The Terarium menu holds Snacksworth's legends, and the Central Plaza's travel option leads there. They move with F9/F11. Old saves there still load as menus. (Done in F11b, 12-12.)
 - The Treasure Eatery's dishes and Nemona's housekeeper are ours, and so is the painting line. Scarlet's house has no one inside to talk to.
 - The Paldea League and its roof have no area level (default 7). Their battles set their own levels.
 - The menu-era Loyalty Plaza is gone (it moves to Apple Hills). Part 38's "no menu Pecharunt" check now passes trivially.
@@ -635,7 +635,7 @@ Signed off:
 - Briar's "man in a coat at the front gate" is canon (IGN). He is Snacksworth, planned as F11b.
 Still to verify:
 - Cosmetic forms keep one look, because our game draws only one for each: Minior's colours, Alcremie, Deerling / Sawsbuck seasons (seasons.py turns the looks), Squawkabilly, female Meowstic, Florges's flowers. (F6 12-12: East Sea Shellos / Gastrodon, female Indeedee / Oinkologne, Three-Segment Dudunsparce, Low Key Toxtricity, Family of Three Maushold and Tatsugiri's looks now have their own forms: see F6 below.)
-- Leftovers for F9/F11: the plaza's and Blueberry Academy's travel menus to the menu Terarium ("Return to Mesagoza"), Drayton's trial area list, the menu-only AREA_ZERO_UNDERDEPTHS, and the Pecharunt / Paradox battles running through "kalos_story" code (the name only).
+- Leftovers for F9/F11: the plaza's and Blueberry Academy's travel menus to the menu Terarium ("Return to Mesagoza"), Drayton's trial area list, the menu-only AREA_ZERO_UNDERDEPTHS, and the Pecharunt / Paradox battles running through "kalos_story" code (the name only). (Done in F11b, 12-12.)
 
 ## Final pass, batch 4: engine (paldea-2, 12-10; triage A19-A22)
 Done:
@@ -767,7 +767,7 @@ Still to verify:
   - Nemona, Arven, Penny = MAIN_A, B, C from the trainer table (sure); the Loyal Three and Ogerpon by event names.
   - The Crystal Pool is a spot in Infernal Pass, not its own map: its track is exported (crystal_pool) but not played yet. The same for the Festival of Masks (mask_festival), which needs the festival (F12).
   - Cortondo still plays Area Two's field track: no town zone inside a map.
-  - Snacksworth's legends' themes (DO_TYPE_01-15) wait for his battles (F11b).
+  - Snacksworth's legends' themes (DO_TYPE_01-15) wait for his battles (F11b). (Done in F11b, 12-12.)
 - Battle backgrounds (dev/builders/paldea_battle_bg.py): a shot of each walked place, as Hisui's (Scarlet battles where you stand), with the Leaders' own courts, the water, and the rooms battles happen in. They are day pictures only, as Hisui's. One picture a map: a big area's corners all show its one view.
 - Found by the new suites: Scarlet's Pokemon Center by Mesagoza's south gate (South Province Area One) wasn't on our map; added, nurse and shop.
 - To verify in the game: the round platforms on the new pictures.
@@ -794,7 +794,7 @@ Still to verify:
   - Clavell gives the other two starters after the League title and the eight Gym inspections.
   - Gimmighoul: 16 chests on the old watchtowers, 65 coins each (Scarlet: 50, and the loose Roaming Form's). Gholdengo takes 999 coins and spends them, as in Scarlet; it used to ask for money. The chest draws as a small Gimmighoul.
 - Parked: sandwiches (with Herba Mystica).
-- Moved to F11b, where Snacksworth's battles replace the old menu: the menu-only Terarium and Blueberry travel menus, Drayton's trial area list, AREA_ZERO_UNDERDEPTHS.
+- Moved to F11b, where Snacksworth's battles replace the old menu: the menu-only Terarium and Blueberry travel menus, Drayton's trial area list, AREA_ZERO_UNDERDEPTHS. (Done in F11b, 12-12.)
 - To verify in the game: a raid's length for a child's pace, and that the shield isn't a wall without Terastallizing.
 - The Hall of Fame: your team goes in as Geeta puts your name on the League's register (Scarlet shows no Hall of Fame screen; ours is every region's). No call from Mum there, since The Way Home is still ahead. Old saves with the title get the team they have in Paldea now.
 - Perrin walks on her fan sheet (sources/paldea/carmine-perrin.png; the maker's name isn't on it - to credit if found). Director Cyrano still wears Black 2's Clerk: no fan sheet found, so he's on the Gemini stand-in list.
@@ -822,5 +822,55 @@ Still to verify:
 - Amarys's ring course: as it was (our own 2D course).
 - The mini-map: a map too wide for its box is scaled down to fit. A map that fits looks exactly as before.
 - Crowds (Levincia's passersby and Pokemon, Clavell by version, the Professor) are drawn by each person's own look; before, everyone of one name wore one face.
-- Tunnel mouths: Scarlet's see-through fades (drawn as beige walls on 44 maps) are left out (assets/3d/paldea/_skip.json, paldea_rom_tools/fade_sheets.py). The battle pictures taken in caves before this were not retaken.
-- Oni Mountain's cave: the pool that hung over the dry floor is gone and the green ground no longer shows through. Still off: no drawn floor along its west edge (columns 6-9) and round (30,42), dark there; the three tiles at its Infernal Pass mouth stand on the crater lake, 64 tiles above the cave floor beside them; in Oni Mountain's own south tunnel (283,300) a corner of green ground and water still shows.
+- Tunnel mouths: Scarlet's see-through fades (drawn as beige walls on 44 maps) are left out (assets/3d/paldea/_skip.json, paldea_rom_tools/fade_sheets.py). The fourteen caves' battle pictures were retaken 12-12, fading to the cave's own dark; small dark gaps in the walls still show in some (Chilling Waterhead, Chargestone Cavern, Torchlit Labyrinth). **F13 12-12:** those three re-exported with the cave's whole rock shell kept (only low ceilings and the land over the cave left out: paldea_rom_tools svexport3d CAVE_SHELL / CAVE_DEEP, cave_patch.json), so their walls are solid; their battle pictures retaken again. A few small gaps high up remain where a ceiling under 14 m was left out. To check in the game.
+- Oni Mountain's cave (F10's leftovers, closed 12-12): rebuilt as Scarlet has it, three levels one above another (ONI_MOUNTAIN_CAVE, _MIDDLE, _TOP; paldea_rom_tools/oni_cave_import.py - don't rerun kitakami_import.py on it). Its lake is back, and the mouth by the Crystal Pool opens on the top level. To verify:
+  - You go up its two shafts once your ride can climb (Dondozo's ability). The way down is always open. Scarlet's shafts are climbed freely; ours are a step that moves you between levels.
+  - The low ceilings of its narrow passages are left out, so the camera can see you.
+  - The file's 12 items sit on the levels their heights give. Every level uses the same wild Pokemon.
+  - The green and blue seen from Oni Mountain's south tunnel (283,300) are real: the gorge's grass bank, and the stream with its fall. Nothing was hidden there.
+
+## F11, the ride's abilities, prize money, rematches (paldea-2, 12-12)
+- Your ride's abilities, each from its own Titan (src/world/paldea_rides.py): Klawf Dash, Bombirdier Swim, Orthworm High Jump, Great Tusk / Iron Treads Glide, Dondozo Climb; flying from Amarys in Classroom 3-2 after The Indigo Disk. Ours, not Scarlet's:
+  - You ride by running (Shift) out in the wild; Dash makes that half as fast again. In Scarlet you get on with a button. In towns the ride shows only while jumping or gliding; never in the Great Crater.
+  - High Jump takes you up a steep face of two tiles or less (about 4 m), Glide down any face; both over the faces the map already marks as steep, by walking into them. No free jumping or gliding from anywhere else.
+  - Glide won't take you into a pocket you couldn't walk, jump or glide back out of ("!" in assets/data/paldea_rides.json). Scarlet lets you.
+  - Flying: Space (or the FLY button) at something that bars your way carries you straight over it, up to 40 tiles, on routes only. It is not free flight, and it doesn't cross a map's edge.
+  - Two extra ways open early because of this: Kitakami Hall to Fellhorn Gorge (glide) and Alfornada Cavern to South Province Area Six (jump). Both have other ways in.
+  - The riding picture is a stand-in: the follower sheets of Koraidon / Miraidon at half size with you seated on them (no running, gliding or swimming build). Jordan makes the rider bases.
+  - The Journal's marker knows the jumps and glides inside a map; its stored table of ways between maps doesn't (it stays on the long way round).
+- Kitakami: the ride swims there as soon as you have it. No gate there depends on water.
+- Prize money in Paldea: the game file's own rate for each trainer x highest level x 4 (assets/data/paldea_prizes.json). Titans, Starmobiles and other lone Pokemon pay nothing. Names not in the file use their kind's usual rate. The other regions keep the shared rates.
+- The League Club's coaches battle again once a day after the first win. Once a day is ours: no limit was found for Scarlet's.
+- The Paldea Champion Ribbon goes to each Pokemon with you when Geeta signs the register and on any Academy Ace Tournament win. The Sporty Cap is a key item in the Bag (not worn: outfits are F12). Wins from before this give the cap when the save loads, not the ribbon.
+
+## F11b (12-12): Snacksworth and the legends his treats call
+- He stands inside Blueberry's front doors once the Indigo Disk's story is told (the file's spot, s2_sub_012). A treat for every ten Blueberry Quests since the Indigo Disk, as Scarlet's solo quests give. Each legend waits at the file's own spot, with its level, Tera Type, moves and battle music; never Shiny (src/world/paldea_snacks.py). Ours, not Scarlet's:
+  - Your version's 13 treats come first, then the other version's and the three that only group quests give (Rayquaza, Kyurem, Necrozma). Scarlet needs a second player for those.
+  - Quests done before you met him count, and every treat you're owed is handed over at once.
+  - A legend you beat without catching it is back the next day, as our other legends are.
+  - He can tell you again where each uncaught one turns up.
+  - Zapdos stands three tiles east of the file's spot, on open ground; Rayquaza two tiles west, off the cliff's lip.
+  - His picture is a stand-in (Hoenn's gentleman: hat and coat).
+- A legend caught in the old menu's battles counts as caught: no second treat.
+- The menu-era Terarium and Blueberry Academy are gone. A save standing in either wakes in the Central Plaza. The way home is the Exchange Desk in the Entrance Hall.
+- The Journal doesn't list the 25 legends yet (Journal lane's).
+- To verify in the game: all 25 reached on foot or ride from a real save.
+
+## F13 (12-12): caves, the Club Room, the stations
+- Area Zero's four Research Stations: a few tiles past their walls had no floor in the room's scene (47 down Stations 2 and 3's west edge), so all four rooms drew as the flat picture. Those tiles are shut; the rooms draw in 3D. To check: nothing needed stood on them.
+- The Gym lobbies were already Cortondo's room for all eight (F4b), so F13 had nothing to rebuild there.
+- Chargestone Cavern (161 tiles), Torchlit Labyrinth (101) and Chilling Waterhead (94): walked tiles, mostly at the floor's edges, with nothing of Scarlet's drawn at their height. They keep the rock or land over them (paldea_rom_tools/cave_patch.json), so the scene doesn't fall back to the flat picture; on them the camera looks into rock (Torchlit 74,79). Shutting them cuts off people and a mouth in Torchlit and one person in Chilling Waterhead. To find what Scarlet draws there. paldea_live3d now takes a cave's middle from tiles with their floor drawn. A lone climb tile sealed in Torchlit's rock (57,82) is shut, with any like it in the caves.
+
+## F13 tip 2 (12-13): Mesagoza's streaming scenes, the seas' content, Dalizapa's picture
+- A19 done: Mesagoza's town_c01_01 (_m, _s), c01_02's _s and Cortondo's t03_s are read (svscene EXTRA_SCENES takes LATER_SCENES). Re-exported: the Plaza, Mesagoza West and East, the Academy (scenes 42-79% bigger; looked at in the game beside the old: the new pieces are the shop fronts' awnings, signs and street trees, no building drawn twice).
+- The plaza's two fountains (objects_un_c01fountain01, placed as bare templates like the Ruinous shrines' doors: svscene TEMPLATE_ONLY) now stand, 12.4 m across; their basins are shut (a 3-tile ring round each centre). Their water spray (an effect) isn't drawn.
+- The five restaurant-type doors on the street (East 54,137 / 42,128 / 43,122; Plaza 58,42; West 45,174) stay shut: all five tiles are outside our walked ground, with no front of ours there. To check against Scarlet's street.
+- The seas (Batch 11) now take Scarlet's trainers and item balls from the file: 4 trainers (East Sea 1, North Sea 1, West Sea 1, South Sea 3) and 47 balls. No other map's balls renumbered. Hidden items: none, as in the file - its biome table has no ocean rows for sea areas 24-27, so those 150-odd spots draw nothing.
+- Dalizapa Passage's battle picture is taken inside the tunnel (it showed the grass outside a mouth).
+- (12-13, Journal's find) Coastal Biome (138,413) no longer crosses to Torchlit Labyrinth (102,79). That crossing ran from Coastal's cliff top (125 m) onto the same land on top of the labyrinth in Torchlit's map, a ledge 30-50 m over the cave floor that leads nowhere inside. F13 tip 1's cave work shut that rooftop, so the crossing went with it. The cave's other two crossings from Coastal are unchanged: (114,411) -> (78,77) and (134,485) -> (98,149). To check against Scarlet.
+- Mesagoza East's three shop doors (54,137 / 42,128 / 43,122) sit deep in shut ground, with no street of ours in front of them. Growing the map needs the city walk grid redrawn there; left for the region's final pass.
+- Kotetsu (Ogre Clan) moved from Oni Mountain's open slope (391,148) to the foot of the pit by the Crystal Pool: our Oni Mountain high cave opens on the pool's south-east side ((1031,971) m against the pool's (970,1054)), and its shaft drops to the middle hall at (43,26). He stands at (45,28) there. Scarlet's rock mound and stone arch bridge before the entrance aren't separate pieces of ours. To check against Scarlet.
+- Kitakami's 25 small caves (a_su01d05xx/d06xx): already walk-in hollows at ground level on their area's maps, drawn and walked, as Jordan asked 12-09 (looked at in the game, 4 of them). Tried walking them on their own cave floors (svgrid cave mode, as the big caves are): it shut more than it opened (Wistful Fields 488 -> 273 of 533 tiles), so it was reverted. 
+
+## F13 tip 3 (12-13, paldea-2)
+- Mesagoza East's three restaurants are open now (Barato's 42,128, Go-For-Broke Grill 43,122, Every Wich Way 54,137), plus Seabreeze Cafe's door on the Academy's east terrace (59,115). This replaces the tip 2 line above and the F13 "east-end doors stay shut" notes. How: the city's walk (svcity) is one grid over the whole city. Each map used to keep only the part joined inside its own box, which shut the north-east terraces: their only way in is the Academy's 142.5 m terrace east of the great stairs, then the Plaza's north-east strip. paldea_import CITY_KEEP keeps the city walk's own tiles in Mesagoza East and the Plaza, and in the Academy only inside that terrace's box. Only the city's main walk is kept; cut-off scraps (shut ledges, land round the city) are not. The three maps are marked "parts" for the reach check. To verify: walk the plaza → great stairs → east terrace → the three doors in the game, and compare the terraces with Scarlet.

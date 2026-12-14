@@ -975,11 +975,18 @@ EVENTS = {
         "gift_item": {"POTION": 5}, "flag": "got_oak_potions",
         "done": ["Professor Oak: Keep a Potion handy, and don't be afraid to rest at a Pokémon Center!"]},
     # ---------------- Sinnoh (Brilliant Diamond / Shining Pearl) ----------------
-    "professor_rowan": {
-        "lines": ["Professor Rowan: Hm. So you're the one who met me at Lake Verity.",
-                  "Your Pokemon looks happy with you. Then take this Pokedex.",
-                  "Record every Pokemon you meet. Sinnoh is wider than you think."],
-        "flag": "received_pokedex_sinnoh",
+    "professor_rowan": {"stages": [   # (12-13, Jordan: the Azure Flute from Rowan once the National Dex is unlocked and
+        #  Dialga, Palkia and Giratina are caught - it opens the stair to the Hall of Origin, Spear Pillar's summit)
+        {"lines": ["Professor Rowan: Hm. So you're the one who met me at Lake Verity.",
+                   "Your Pokemon looks happy with you. Then take this Pokedex.",
+                   "Record every Pokemon you meet. Sinnoh is wider than you think."],
+         "flag": "received_pokedex_sinnoh"},
+        {"ready": ["unlocked_national_dex", "caught_range:483-484", "caught_range:487-487"],
+         "lines": ["Professor Rowan: Dialga, Palkia and Giratina... all three, with you. Remarkable.",
+                   "There is one more legend. The myths say it shaped the universe, and that a flute calls it.",
+                   "This came to me from a colleague's dig - an ancient flute, blue as the sky. Take it.",
+                   "Play it at the top of Spear Pillar. Whatever answers... I would hear of it."],
+         "gift_item": {"AZURE_FLUTE": 1}, "flag": "sinnoh_azure_flute"}],
         "done": ["Professor Rowan: Fill that Pokedex! Every page is a lesson."]},
     "rowan_assistant": {
         "lines": ["Dawn: The Professor asked me to show you how to catch Pokemon.",
@@ -1001,8 +1008,6 @@ EVENTS = {
         "done": ["Rad Rickshaw: How's that Bicycle treating you?"]},
     "amity_square": {"lines": ["Amity Square: small Pokemon can walk alongside their trainers here.",
                                "Your partner sniffs around happily. It found nothing... this time."]},
-    "day_care": {"lines": ["Day Care Lady: We raise Pokemon for trainers on the go.",
-                           "Come back when you have a Pokemon you'd like us to look after!"]},
     "celestic_elder": {"lines": ["sinnoh_celestic_elder"]},
     # BDSP: after the Mine Badge, Rowan meets you and your rival here; then Lake Valor explodes.
     "canalave_library": {
@@ -1152,17 +1157,12 @@ EVENTS = {
                                 "player_lost": ["unova_cheren_rival_lost"]}}},
 
     # ---------------- Johto (HeartGold / SoulSilver) ----------------
-    "giovanni": {
-        "lines": ["A man in a dark suit stands behind the waterfall...",
-                  "Giovanni: So, the one who keeps getting in Team Rocket's way.",
-                  "I have returned to rebuild. Let me see if you are worth my time."],
-        "requires": ["has_8_johto_badges"], "flag": "defeated_giovanni_johto",
-        "done": ["The cave behind the waterfall is quiet now."],
-        "battle": {"name": "Giovanni", "class": "BOSS", "sprite": "leader_giovanni.png", "is_boss_battle": True,
-                   "team": [51, 31, 34, 112], "level": 45,
-                   "dialogue": {"player_won": ["Giovanni: ...Team Rocket is finished. For now.",
-                                               "Giovanni vanished into the mist of the falls."]}}},
+    # ("giovanni", the old Tohjo Falls menu battle, left 12-13: Celebi's time trip (celebi_trip_*) took over, as in HGSS)
     # ("dragon_elder", the old menu button's Elder, left 11-19: the Dragon Shrine's walked Elder took over in Johto N13)
+    # Celebi's time trip (HGSS; Jordan 12-13): the shrine, Route 22 three years ago, Tohjo Falls' hidden room - src/world/celebi_trip.py
+    "celebi_trip_go": {"world": "celebi_trip", "step": "go"},
+    "celebi_trip_falls": {"world": "celebi_trip", "step": "falls"},
+    "celebi_trip_giovanni": {"world": "celebi_trip", "step": "giovanni"},
 
     # ---------------- Hoenn (Omega Ruby / Alpha Sapphire) ----------------
     # The opening (dev/builders/build_hoenn_story.py): Birch isn't at his lab until he's been saved
@@ -1311,7 +1311,7 @@ EVENTS.update({
                                     "Bryony: Let's take this one on two versus one. We must improve our chances of winning.",
                                     "{rival_name}: Sorry I'm late! Can you help me fight them, neighbour?"],
                           "done": ["Celosia: Enough already!"], "battle": {
-        "name": "Team Flare Celosia", "class": "FLARE_ADMIN", "sprite": "flare_admin.png", "team": [310], "levels": [41],
+        "name": "Team Flare Celosia", "class": "FLARE_ADMIN", "sprite": "da_celosia.png", "team": [310], "levels": [41],
         "movesets": {"310": ["SPARK", "THUNDER-FANG", "BITE", "ODOR-SLEUTH"]}, "rewards": {"balls": 6}, "is_boss_battle": True,
         "battle_options": {"double": True,
                            "partner": {"name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}", "team": [678, 359, 655],
@@ -1434,7 +1434,7 @@ EVENTS.update({   # (Alola batch 5, alola-ahead 11-30: Bulbapedia's USUM part 9 
     #  Gladion (185) and Hau (82-84: his starter weak against yours, as USUM). It ends when anyone is out of Pokemon; the round
     #  counts as done whoever wins, as in USUM)
     "al_battle_royal": {"flag": "al_battle_royal", "battle": {
-        "name": "The Royal", "class": "PRO_WRESTLER", "sprite": "sm_kukui.png", "team": [744], "levels": [20],
+        "name": "The Royal", "class": "PRO_WRESTLER", "sprite": "sm_theroyal.png", "team": [744], "levels": [20],
         "movesets": {"744": ["ROCK-THROW", "BITE", "PROTECT"]}, "rewards": {"balls": 3},
         "battle_options": {"royal": [
             {"name": "Gladion", "class": "SKULL", "sprite": "sm_gladion.png", "team": [772], "levels": [20],
@@ -1634,6 +1634,7 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
         "dialogue": {"player_won": ["Klawf shrank back to its normal size and scurried off.",
                                     "Arven: You did it! The Herba Mystica's ours! Mabosstiff, hang on - I'll make you a sandwich.",
                                     "Arven: Here, your partner gets one too. It looks so happy!",
+                                    "Your ride learned to Dash! Hold Shift out in the wild to race along on its back.",
                                     "Arven: That's one Titan down. I'll mark the next one on your map."],
                      "player_lost": ["Arven: That herb made it way tougher. Rest up and we'll try again."]}}},
     "paldea_brassius": {"flag": "pd_brassius", "heal": True,   # (Artazon's Gym Leader on the windmill court, once the ten Sunflora are back: 12-07)
@@ -1665,6 +1666,7 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
         "is_boss_battle": True, "no_catch": True, "totem": {"aura": {"SPA": 1, "SPE": 1}},
         "dialogue": {"player_won": ["Bombirdier shrank back down and flew away.",
                                     "Arven: Another Herba Mystica! Mabosstiff, sandwich time - and one for your partner, too.",
+                                    "Your ride learned to Swim! It can carry you across the water now.",
                                     "Arven: That's two Titans down. I'll mark the next one on your map."],
                      "player_lost": ["Arven: The herb made it way tougher. Rest up and we'll try again."]}}},
     "paldea_mela": {"flag": "pd_mela_1", "heal": True, "battle": {   # (the Schedar Squad's boss, after the Star Barrage: 12-07)
@@ -1691,6 +1693,7 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
         "is_boss_battle": True, "no_catch": True, "totem": {"aura": {"DEF": 1, "SPD": 1}},
         "dialogue": {"player_won": ["Orthworm shrank back down and slithered away.",
                                     "Arven: Herba Mystica number three! Mabosstiff's going to love this one.",
+                                    "Your ride learned the High Jump! It can leap up the lower rock faces now.",
                                     "Arven: I'll mark the next Titan on your map. See you there!"],
                      "player_lost": ["Arven: The herb made it super tough. Rest up and we'll try again."]}}},
     "paldea_iono_fan_1": {"flag": "pd_walksabout_1", "heal": True,   # (Iono's Gym Test, round 1 found: a fan battles you on stream, 12-07)
@@ -1762,6 +1765,7 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
         "is_boss_battle": True, "no_catch": True, "totem": {"aura": {"ATK": 1, "DEF": 1}},
         "dialogue": {"player_won": ["Great Tusk shrank back down and wandered off into the desert.",
                                     "Arven: Herba Mystica number four! One more and Mabosstiff's back to its old self.",
+                                    "Your ride learned to Glide! It can sail down off steep rock faces now.",
                                     "Arven: I'll mark the last Titan on your map. Thanks, really."],
                      "player_lost": ["Arven: The herb made it even stronger. Rest up and we'll try again."]}}},
     "paldea_iron_treads_1": {"flag": "pd_tusk_1", "battle": {"movesets": {"990": ["RAPID-SPIN", "IRON-HEAD", "KNOCK-OFF", "STOMPING-TANTRUM"]},   # (Serebii's Titan page, F3 12-10)
@@ -1776,6 +1780,7 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
         "is_boss_battle": True, "no_catch": True, "totem": {"aura": {"ATK": 1, "DEF": 1}},
         "dialogue": {"player_won": ["Iron Treads shrank back down and wandered off into the desert.",
                                     "Arven: Herba Mystica number four! One more and Mabosstiff's back to its old self.",
+                                    "Your ride learned to Glide! It can sail down off steep rock faces now.",
                                     "Arven: I'll mark the last Titan on your map. Thanks, really."],
                      "player_lost": ["Arven: The herb made it even stronger. Rest up and we'll try again."]}}},
     "paldea_nemona_3": {"flag": "pd_nemona_3", "heal": True,   # (Levincia's Gym lobby, before Iono's test: the third Gym; 12-08)
@@ -1789,20 +1794,20 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
                      "player_lost": ["Nemona: Ha, I won! Take these Full Heals anyway - good luck with the Gym!"]}}},
     "paldea_medali_santiago": {"flag": "pd_larry_hint_1", "heal": True,   # (Medali's Gym Test: students who are after Larry too, 12-08)
                                "lines": ["Santiago: You're hunting Larry's secret menu too? Battle me for a hint!"], "battle": {
-        "name": "Santiago", "class": "PKMN_TRAINER", "sprite": "b2_school_kid_m.png", "team": [206], "levels": [34],
+        "name": "Santiago", "class": "PKMN_TRAINER", "sprite": "sd_florian-s.png", "team": [206], "levels": [34],
         "rewards": {"balls": 1},
         "dialogue": {"player_won": ["Santiago: Fine, here's my hint: I could really go for some ice cream right now...",
                                     "Santiago: Maybe check the Sugar-N-Ice cart by the Treasure Eatery?"],
                      "player_lost": ["Santiago: No hint for you! Come back stronger."]}}},
     "paldea_medali_gisela": {"flag": "pd_larry_hint_2", "heal": True,
                              "lines": ["Gisela: A hint? You'll have to earn it!"], "battle": {
-        "name": "Gisela", "class": "PKMN_TRAINER", "sprite": "b2_school_kid_f.png", "team": [217], "levels": [34],
+        "name": "Gisela", "class": "PKMN_TRAINER", "sprite": "sd_juliana-s.png", "team": [217], "levels": [34],
         "rewards": {"balls": 1},
         "dialogue": {"player_won": ["Gisela: Okay, okay. Listen to the blue bird Pokemon. It knows something!"],
                      "player_lost": ["Gisela: Nope! My hint stays secret."]}}},
     "paldea_medali_adara": {"flag": "pd_larry_hint_3", "heal": True,
                             "lines": ["Adara: Let's battle! Winner gets a clue!"], "battle": {
-        "name": "Adara", "class": "PKMN_TRAINER", "sprite": "b2_school_kid_f.png", "team": [735, 820], "levels": [34, 34],
+        "name": "Adara", "class": "PKMN_TRAINER", "sprite": "sd_juliana-s.png", "team": [735, 820], "levels": [34, 34],
         "rewards": {"balls": 1},
         "dialogue": {"player_won": ["Adara: You win. Look for a dark spot with stairs all around it - by the amphitheater."],
                      "player_lost": ["Adara: Ha! The clue's mine!"]}}},

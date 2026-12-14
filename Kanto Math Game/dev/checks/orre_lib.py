@@ -75,7 +75,10 @@ def _fight(b, n=8000):
             b.throw_from_bag()
             catching.throw = real
         elif b.phase == "TARGET_SELECT" and getattr(b, "_target_buttons", None):
+            real = catching.throw   # (two Shadows out: the snag is thrown once you pick one - G4; the ball still holds)
+            catching.throw = lambda *a, **k: (True, 3, False)
             b._target_buttons[0].callback()
+            catching.throw = real
         elif b.phase in ("MENU", "BATTLE") and not b.dialogue_box.visible and b.math_ui and b.math_ui.visible:
             b.math_ui.on_click(b.options.index(b.correct_ans))
         elif b.phase == "MENU" and not b.dialogue_box.visible:

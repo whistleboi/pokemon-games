@@ -127,6 +127,8 @@ def area_weather(game, area_key, date=None):
         pick = rng.choices(list(weights), weights=list(weights.values()))[0]
         return pick if pick in WEATHERS else None
     if fixed in WEATHERS:
+        if area.get("weather_zone") and not in_weather_zone(game, area_key, area):
+            return None
         return fixed
 
     # Seasonal weather only falls on outdoor routes; towns and caves stay clear.
@@ -161,6 +163,17 @@ def story_weather(game, area_key):
         if all((not flags.get(c[4:])) if str(c).startswith("not:") else flags.get(c) for c in w.get("when") or []):
             return w
     return None
+
+
+def in_weather_zone(game, area_key, area):
+    """True when you stand inside the area's "weather_zone" ([[x0, y0, x1, y1], ...] tiles on its first floor, ends
+    included): Route 111's sandstorm only over Emerald's desert (12-13). The route map leaves your spot in
+    game.weather_spot = (area_key, floor index, (x, y)) as it draws; no spot in this area yet = outside."""
+    spot = getattr(game, "weather_spot", None)
+    if not spot or spot[0] != area_key or spot[1] != 0:
+        return False
+    x, y = spot[2]
+    return any(x0 <= x <= x1 and y0 <= y <= y1 for x0, y0, x1, y1 in area.get("weather_zone") or [])
 
 
 def _hoenn_crisis(game, area_key, area):

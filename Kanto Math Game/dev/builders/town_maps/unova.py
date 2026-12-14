@@ -5087,7 +5087,7 @@ def _bell_roof(m):
 _bell_roof(CT_ROOF)
 CT_ROOF["sign_events"] = {"16,10": {"text": "The bell", "action": "EVENT", "event": {
     "lines": ["It's Celestial Tower's bell.", "{player_name} rang the bell...", "The sound of the bell reverberates through the area..."],
-    "flag": "b2_celestial_bell"}}}
+    "flag": "b2_celestial_bell", "ff_note": "bell"}}}   # (Ring the Bell..., a Funfest Mission: src/world/funfest.py)
 
 
 # ======================================================================================================== batch 7a (11-24)
@@ -8677,10 +8677,17 @@ THUNDURUS_ROUTES = [("PAST_UNOVA_ROUTE_6", 32, 23), ("PAST_UNOVA_ROUTE_7", 23, 3
 
 
 def _thundurus(i):
-    return {"text": "Thundurus", "action": "BOSS", "color": "RED", "_look": "mon:642",
-            "condition": ["w1_thundurus_free", "not:w1_thundurus", "daily_pick:thundurus:%d:1:%d" % (len(THUNDURUS_ROUTES), i)],
-            "boss": {"id": 642, "name": "Thundurus", "level": 40, "victory_flag": "w1_thundurus", "is_shiny": True,
-                     "lines": ["Thunder cracks overhead - Thundurus swoops down!"]}}
+    """White's roamer; a White 2 player's past is Pokemon Black's, where Tornadus roams the same way (12-13) - one or the
+    other by version, the same flags (w1_thundurus_free / w1_thundurus) so the storm and Landorus need no twins."""
+    pick = "daily_pick:thundurus:%d:1:%d" % (len(THUNDURUS_ROUTES), i)
+    return [{"text": "Thundurus", "action": "BOSS", "color": "RED", "_look": "mon:642",
+             "condition": ["w1_thundurus_free", "not:w1_thundurus", pick, "not:" + _W2[0]],
+             "boss": {"id": 642, "name": "Thundurus", "level": 40, "victory_flag": "w1_thundurus", "is_shiny": True,
+                      "lines": ["Thunder cracks overhead - Thundurus swoops down!"]}},
+            {"text": "Tornadus", "action": "BOSS", "color": "RED", "_look": "mon:641",
+             "condition": ["w1_thundurus_free", "not:w1_thundurus", pick] + _W2,
+             "boss": {"id": 641, "name": "Tornadus", "level": 40, "victory_flag": "w1_thundurus", "is_shiny": True,
+                      "lines": ["A howling gale tears across the route - Tornadus swoops down!"]}}]
 
 
 def _past(build):
@@ -10521,7 +10528,7 @@ PAST_S["mist"]["edge_to"] = {"%d,32" % x: [x - 32, 62] for x in range(51, 56)}
 # 115 the Center, 116-118 houses, 117 Aha's quiz, 119 the Fan Club) and Dragonspiral Tower (205-213, Black 2's ways up;
 # BW's Plasma raid, Cheren and Brycen's stand and N on the top floor are story for a later part). Twist Mountain's north
 # level now opens into Icirrus. Route 8 and the Moor two years ago: a later part.
-OUTSIDE_W1.update({114: 113, 115: 113, 116: 113, 117: 113, 119: 113, 206: 205,
+OUTSIDE_W1.update({114: 113, 115: 113, 116: 113, 117: 113, 118: 113, 119: 113, 206: 205,
                    207: -1, 208: -1, 209: -1, 210: -1, 211: -1, 212: -1, 213: -1})
 
 
@@ -10575,6 +10582,18 @@ def _past_freeze():
                 "gift_item": {"ANTIDOTE": 1}, "daily": True, "flag": "w1_icirrus_quiz",
                 "done": ["Aha: That's all for today's quiz! Come back tomorrow!"]}},
             0: _say("Wye", "Wye: I want to be on TV soon!"), 2: _say("Ditoh", "Ditoh: Gussssssssstle!")}, {}, (23, 7)),
+        "rocket": room(118, {   # (12-13: the ex-Rocket's house, BW's - the Grunt from the Power Plant (HGSS) and his family;
+            #  its door on the south side, reached when winter freezes the wetlands, as in BW)
+            0: _say("Former Rocket Grunt", "Former Rocket Grunt: Oh! Team Rocket I was, a long time ago! Team Rocket, all gone. "
+                    "Home to my region I came, to make a new Team Rocket, I swore it!", "Former Rocket Grunt: But now married I am. "
+                    "For Team Rocket no time I have. A happy family is the big hooray!"),
+            1: _say("Boy in the house", "My dad used to have a really cool job in a region far, far away!"),
+            2: {"text": "Woman in the house", "action": "EVENT", "event": {
+                "lines": ["Welcome! My sweetie's old coworker sends us so many souvenirs. Here, you can have one!",
+                          "You received a RageCandyBar!"],
+                "gift_item": {"RAGECANDYBAR": 1}, "flag": "w1_icirrus_ragecandybar",
+                "done": ["They say the RageCandyBar is my sweetie's old coworker's favourite. It brings us all together!"]}}},
+            {}, (50, 57)),
         "fan_club": room(119, {
             0: _say("Fan Club Chairman", "Welcome to the Pokemon Fan Club! Show me a Pokemon you've raised well, and I'll have "
                     "something for you!"),
@@ -10591,8 +10610,9 @@ def _past_freeze():
                  "If you walk in the wetlands, you might surprise wild Pokemon into popping out!"),
         },   # (the file's Rare Candy (8, 30) sits in the west houses' wall on our grid: left out)
         {}, {114: ("gym", "gym"), 115: ("center", "center"), 116: ("house", "house_c"), 117: ("house", "aha"),
-             119: ("house", "fan_club"), 202: ("gate", None, "PAST_TWIST_MOUNTAIN_NORTH")},   # (118, the ex-Rocket's house:
-        #  reached from the south edge, the Moor's side - with Route 8)
+             119: ("house", "fan_club"), 202: ("gate", None, "PAST_TWIST_MOUNTAIN_NORTH"),
+             **({118: ("house", "rocket")} if GEO["113"].get("seasons") is None else {})},   # (118, the ex-Rocket's house: its
+        #  door on the south side, reached over the frozen wetlands - winter's map only, as in BW; _with_seasons builds it)
         rooms, edges={"^": ("PAST_DRAGONSPIRAL_TOWER", [(x, 0) for x in range(17, 23)])},
         hidden={"34,63": "TINY_MUSHROOM", "37,63": "TINY_MUSHROOM", "39,63": "BIG_MUSHROOM", "13,30": "MAX_POTION",
                 "31,46": "MAX_REVIVE", "60,35": "ULTRA_BALL", "62,36": "TIMER_BALL"},
@@ -10815,7 +10835,7 @@ def _past_dragon():
                                             (6, 275, "Veteran Kim", "kim", "Show me your strength, young one!"),
                                             (7, 267, "Ace Trainer Dara", "dara", "Let's see if you can tame a dragon!"))}},
         {}, (21, 16),
-        extra_people=[(27, 3, [{"text": "Iris", "action": "EVENT", "_look": "sheet:w1_c92.png", "condition": ["not:past_badge_legend"], "event": {
+        extra_people=[(27, 3, [{"text": "Iris", "action": "EVENT", "_look": "sheet:w1_c92.png", "condition": ["not:past_badge_legend", "not:unova_version:WHITE_2"], "event": {
                           "lines": ["Iris: Hiya! I'm Iris, the Gym Leader here! Me and my dragons are super strong - let's battle "
                                     "with everything we've got!"],
                           "battle": _w1(132, name="Iris", sprite="iris.png", rewards={"balls": 4, "TM044": 1}, **{"class": "GYM_LEADER"},   # (White's Leader, Jordan 11-29; BW: TM82 Dragon Tail)
@@ -10823,19 +10843,38 @@ def _past_dragon():
                                                                  "Badge, and this TM: TM044 Dragon Tail!"]}),
                           "flag": "past_badge_legend"}},
                        _say("Iris ", "Iris: That Legend Badge is a keepsake of our battle. Go on to the Pokemon League!",
-                            condition=["past_badge_legend"], _look="sheet:w1_c92.png")])])
+                            condition=["past_badge_legend", "not:unova_version:WHITE_2"], _look="sheet:w1_c92.png"),
+                       # (12-13, Pokemon Black's past for a White 2 player: Drayden leads the Gym, as Black has it - his own team
+                       #  from the file, trainer 133: Fraxure, Druddigon, Haxorus, the same as White's Iris)
+                       {"text": "Drayden", "action": "EVENT", "_look": "sheet:w1_c180.png",
+                        "condition": ["not:past_badge_legend", "unova_version:WHITE_2"], "event": {
+                          "lines": ["Drayden: I am Drayden, the Gym Leader. Show me the bond you share with your Pokemon - "
+                                    "with all the strength you have!"],
+                          "battle": _w1(133, name="Drayden", sprite="drayden.png", rewards={"balls": 4, "TM044": 1}, **{"class": "GYM_LEADER"},
+                                        dialogue={"player_won": ["Drayden: Wonderful. You've earned the Legend Badge, and this TM: "
+                                                                 "TM044 Dragon Tail!"]}),
+                          "flag": "past_badge_legend"}},
+                       _say("Drayden ", "Drayden: That Legend Badge is proof of our battle. The Pokemon League awaits you.",
+                            condition=["past_badge_legend", "unova_version:WHITE_2"], _look="sheet:w1_c180.png")])])
     gym["title"] = "Opelucid Gym"
     rooms = {
         "gym": gym,
         "center": _past_center(122, (41, 44), 3, {0: {"text": "Shop", "action": "SHOP"}}),
         "drayden": room(123, {
-            0: {"text": "Drayden", "action": "EVENT", "condition": ["w1_dark_stone"], "event": {
+            0: [{"text": "Drayden", "action": "EVENT", "condition": ["w1_dark_stone", "not:unova_version:WHITE_2"], "event": {
                 "lines": ["Drayden: What will it accomplish to separate the worlds of people and Pokemon? The way we live now, "
                           "with different beings understanding and forgiving each other, is surely right.",
                           "Drayden: You've come to challenge the Gym? Iris, the Gym Leader, will be waiting for you there."],
                 "flag": "w1_ope_drayden_met",
                 "done": ["Drayden: Iris will be waiting for you at the Gym."]}},
-            1: _say("Iris  ", "Iris: Everyone, people and Pokemon, can get along and be happy. That's awesome!", "Iris: You're here to battle me? Okay! I'll head back to the Gym - come find me!", _look="sheet:w1_c92.png")},
+                {"text": "Drayden", "action": "EVENT", "condition": ["w1_dark_stone", "unova_version:WHITE_2"], "event": {
+                    "lines": ["Drayden: What will it accomplish to separate the worlds of people and Pokemon? The way we live "
+                              "now, with different beings understanding and forgiving each other, is surely right.",
+                              "Drayden: You've come to challenge the Gym? Then I'll return to the Gym. I'll be waiting for you."],
+                    "flag": "w1_ope_drayden_met",
+                    "done": ["Drayden: I'll be waiting for you at the Gym."]}}],
+            1: [_say("Iris  ", "Iris: Everyone, people and Pokemon, can get along and be happy. That's awesome!", "Iris: You're here to battle me? Okay! I'll head back to the Gym - come find me!", _look="sheet:w1_c92.png", condition=["not:unova_version:WHITE_2"]),
+                _say("Iris  ", "Iris: Everyone, people and Pokemon, can get along and be happy. That's awesome!", "Iris: Drayden's the Gym Leader here. He's super strong - but me and my dragons are getting there!", _look="sheet:w1_c92.png", condition=["unova_version:WHITE_2"])]},
             {}, (34, 31), stairs={124: ("^", "ROOM:drayden_2f")}),
         "drayden_2f": room(124, {
             0: _say("Iris's coach", "I am coaching Iris. But, honestly, she's been stronger than me ever since she came here!"),
@@ -10871,7 +10910,8 @@ def _past_dragon():
         "gate_e": room(133, {0: _say("Guard", "Trainers heading to Route 11, safe travels!")}, {}, (63, 46),
                        exits_extra={365: (">", "PAST_UNOVA_ROUTE_11")}),   # (part 15a: Route 11 two years ago)
     }
-    ope = town(120, {
+    def _ope_town(z):   # (12-13: 120 is Pokemon Black's futuristic look, a White 2 player's past; 615 White's old one, a/0/1/0's
+        return town(z, {   #  version swap 74-77 -> 200-203 - a Black 2 player's past; the same people, doors and rooms)
         0: _say("Gym guard", "A challenger? I'm sorry, but currently, our Gym Leader is at home.",
                 condition=["not:w1_ope_drayden_met"]),
         1: _say("Old man in town", "If all Pokemon are released, Trainers and Gym Leaders will no longer exist. For better or "
@@ -10887,6 +10927,8 @@ def _past_dragon():
              127: ("house", "house_w"), 129: ("house", "house_n"), 131: ("gate", "gate_w", "PAST_UNOVA_ROUTE_9"),
              132: ("house", "gate_n"), 133: ("gate", "gate_e", "PAST_UNOVA_ROUTE_11")},
         rooms, hidden={"44,51": "MAX_REPEL", "35,20": "ULTRA_BALL"}, title="Opelucid City (two years ago)")
+    ope = _ope_town(120)
+    ope["story_maps"] = [{"when": ["not:unova_version:WHITE_2"], "map": _ope_town(615)}]
     for r, t in (("center", "Pokémon Center"), ("drayden", "Drayden's House"), ("drayden_2f", "Drayden's House 2F"),
                  ("house_ne", "House"), ("house_ne_2f", "House 2F"), ("house_w", "House"), ("house_w_2f", "House 2F"),
                  ("house_n", "House"), ("house_n_2f", "House 2F"), ("gate_w", "Opelucid Gate"), ("gate_n", "Opelucid Gate"),
@@ -12161,8 +12203,8 @@ _r13["edge_to"].update({"%d,0" % x: [x - 32, 30] for x in range(46, 50)})
 
 def _triad(n, label, tid, double, flag, after):
     b = _b2(tid, dialogue={"player_won": ["Shadow Triad: ...We have seen your strength."]})
-    if double:
-        b["battle_options"] = {"double": True}
+    if not double:   # (12-13: 688 / 689 keep the file's own triple / rotation battle)
+        b.pop("battle_options", None)
     return {"text": label, "action": "EVENT", "_look": "sheet:b2_c182.png",
             "condition": ["beat_unova_champion"] + (["%s" % after] if after else []) + ["not:" + flag], "event": {
                 "lines": ["Shadow Triad: You are the one who defeated Lord Ghetsis. Show us that strength once more."],
@@ -12286,7 +12328,12 @@ _PAST_BY_KEY = {"PAST_UNOVA_ROUTE_6": PAST_S["r6"], "PAST_UNOVA_ROUTE_7": PAST_P
 for _i, (_k, _x, _y) in enumerate(THUNDURUS_ROUTES):
     _add_person(_PAST_BY_KEY[_k], _x, _y, _thundurus(_i))
 PAST_P["r7"].setdefault("scenes", []).append(
-    {"trigger": "enter", "condition": ["past_badge_legend", "not:w1_thundurus_free"], "flag": "w1_thundurus_free", "cast": [],
+    {"trigger": "enter", "condition": ["past_badge_legend", "not:w1_thundurus_free", "unova_version:WHITE_2"], "flag": "w1_thundurus_free",
+     "cast": [], "call": ["A fierce wind howls over Route 7... The trees bend flat!", "An old lady calls from her doorway:",
+                          "\"A wind like this... It's Tornadus, the one who whips up storms! It wanders all over Unova.\"",
+                          "Tornadus streaks past overhead - and is gone!", "(Tornadus roams Unova: a different route each day.)"]})
+PAST_P["r7"].setdefault("scenes", []).append(
+    {"trigger": "enter", "condition": ["past_badge_legend", "not:w1_thundurus_free", "not:unova_version:WHITE_2"], "flag": "w1_thundurus_free", "cast": [],
      "call": ["Dark clouds boil over Route 7... Lightning splits the sky!", "An old lady calls from her doorway:",
               "\"A storm like this... It's Thundurus, the one who pelts the land with lightning! It wanders all over Unova.\"",
               "Thundurus flashes past overhead - and is gone!", "(Thundurus roams Unova: a different route each day.)"]})
@@ -12295,6 +12342,134 @@ _add_person(PAST_SH["shrine"], 22, 13, {"text": "Landorus", "action": "BOSS", "c
                                         "boss": {"id": 645, "name": "Landorus", "level": 70, "victory_flag": "w1_landorus",
                                                  "is_shiny": True,
                                                  "lines": ["Tornadus and Thundurus stir in their Poke Balls... The ground rumbles - Landorus!"]}})
+
+# ---- 12-13 (Jordan's gap cards: "the Cold Storage Plasma scene, Cheren + Alder at Twist Mountain, and the rest of
+# Chargestone's scenes, with their battles"): Black and White's own scenes two years ago, from White's people and triggers.
+# Cold Storage's container (193): Zinzolin huddled among eight Grunts; Cheren comes in behind you; you take on four of
+# them (White's 81, 276, 278, 610), Cheren the rest; Clay and his Workers come for them. Driftveil's Gym: Ghetsis talks
+# Clay into letting them go. Chargestone's mouth (194): Clay and Krokorok clear the Galvantula web. B1F (196): the
+# Nugget brothers' Nuggets; Team Plasma's Grunts where White stands them (310, 298, 299, 300, 301, 611, 311). Twist
+# Mountain: at the steps, once Cheren is beaten, Alder jumps down (HM03 Surf, if you've none); inside, Clay checking the
+# mines (200); at the way out to Icirrus (202), Cheren and a Grunt - a second says "that item" is found, and they're gone.
+_W1_GRUNT_WON = {"player_won": ["Plasma Grunt: Ugh... Team Plasma will not forget this!"]}
+_cs_in = PAST_S["cs"]["rooms"]["inner"]
+_CS_ON = ["not:w1_cs_plasma"]
+for _n, (_x, _y, _sh) in {0: (3, 7, 98), 1: (4, 7, 98), 5: (5, 7, 98), 6: (3, 8, 99), 7: (5, 8, 99), 8: (3, 9, 98),
+                          9: (4, 9, 98), 10: (5, 9, 99)}.items():
+    _add_person(_cs_in, _x, _y, _say("Plasma Grunt %d" % _n, "Plasma Grunt: We're guarding Lord Zinzolin! Go away!",
+                                     condition=list(_CS_ON), _look="sheet:w1_c%d.png" % _sh))
+_CS_ZONE = [0, 0, 20, 23]
+_cs_fights = [(81, "Plasma Grunt 0", "Plasma Grunt: Brr... You won't get anywhere near Lord Zinzolin!"),
+              (276, "Plasma Grunt 6", "Plasma Grunt: Our Pokemon are freezing, and so are we! Let's warm up with a battle!"),
+              (278, "Plasma Grunt 8", "Plasma Grunt: You think a kid can stop Team Plasma? Think again!"),
+              (610, "Plasma Grunt 10", "Plasma Grunt: I'm the last one you'll get past! Probably!")]
+_cs_in.setdefault("scenes", []).append(
+    {"trigger": "enter", "condition": list(_CS_ON) + ["not:w1_cs_1"], "flag": "w1_cs_met", "cast": [
+        {"person": "Zinzolin story", "face": "d",
+         "lines": ["Zinzolin: Ohh, so cold... Who are you? Ah, the Trainer who keeps meddling with Team Plasma.",
+                   "Zinzolin: I am Zinzolin, one of the Seven Sages. Can't you see we're busy keeping warm?"]},
+        {"sheet": "w1_c7.png", "from": [3, 17], "to": "player", "stay": True,
+         "lines": ["Cheren: {player_name}! Clay said Team Plasma ran in here. So this is where they're hiding.",
+                   "Cheren: There are eight of them. Four each - let's go!"]},
+        {"as": 0, "lines": ["Zinzolin: Grunts! Protect me! And keep me warm while you're at it!"]}],
+     "event": {"flag": "w1_cs_1", "battle": _w1(_cs_fights[0][0], dialogue=_W1_GRUNT_WON)}})
+for _k, (_tid, _who, _line) in enumerate(_cs_fights[1:], 2):
+    _cs_in["scenes"].append({"trigger": {"zone": _CS_ZONE}, "condition": list(_CS_ON) + ["w1_cs_%d" % (_k - 1), "not:w1_cs_%d" % _k],
+                             "flag": "w1_cs_%d_met" % _k, "cast": [{"person": _who, "face": "d", "lines": [_line]}],
+                             "event": {"flag": "w1_cs_%d" % _k, "battle": _w1(_tid, dialogue=_W1_GRUNT_WON)}})
+_cs_in["scenes"].append(
+    {"trigger": {"zone": _CS_ZONE}, "condition": list(_CS_ON) + ["w1_cs_4"], "flag": "w1_cs_clay", "cast": [
+        {"sheet": "w1_c7.png", "from": [3, 17], "to": "player", "stay": True,
+         "lines": ["Cheren: That's my four, too. That makes all eight!"]},
+        {"sheet": "w1_c89.png", "from": [5, 17], "to": "player", "stay": True,
+         "lines": ["Clay: Well, well! Lookit that - you two cleaned out the whole lot of 'em!",
+                   "Clay: Boys! Haul these Team Plasma folks outta my Cold Storage!",
+                   "Clay: Thanks for the hand, squirts. Now come on over to my Gym - I got a battle to give ya!"]},
+        {"as": 0, "lines": ["Cheren: {player_name}, I'll see you at the Gym. I'm going to get stronger, too."]}],
+     "event": {"flag": "w1_cs_plasma", "lines": ["The Workers led Zinzolin and the Grunts away."]}})
+_cs_zz = next(i for i, p in enumerate(_cs_in["people"]) if isinstance(p, dict) and p.get("text") == "Zinzolin")
+_cs_in["people"][_cs_zz] = [_say("Zinzolin story", "Zinzolin: Brr... Leave me be. I'm trying to stay warm.", condition=list(_CS_ON),
+                                 _look="sheet:w1_c192.png"), dict(_cs_in["people"][_cs_zz], condition=["w1_cs_plasma"]
+                                                                  + list(_cs_in["people"][_cs_zz].get("condition") or []))]
+_drift_gym = PAST_D["drift"]["rooms"]["gym"]
+_drift_gym.setdefault("scenes", []).append(
+    {"trigger": "enter", "condition": ["w1_cs_plasma", "not:w1_drift_release", "not:past_badge_quake"], "flag": "w1_drift_release",
+     "cast": [{"sheet": "w1_c89.png", "from": [9, 9], "face": "u", "stay": True,
+               "lines": ["Clay: ...Fine. Ya want 'em, take 'em. I ain't happy about it."]},
+              {"sheet": "w1_c100.png", "from": [9, 4], "face": "d", "stay": True,
+               "lines": ["Ghetsis: Thank you, Gym Leader. Team Plasma will remember your kindness.",
+                         "Ghetsis: Come, my friends. We have work to do."]},
+              {"as": 0, "lines": ["Clay: Hmph. Ghetsis did Driftveil a good turn once - I owed him. Debt's paid now.",
+                                  "Clay: Sorry, kid. Ya caught 'em fair and square. Now go on down the elevator - I'll be waitin'!"]}],
+     "event": {"lines": ["Ghetsis and Team Plasma left Driftveil."]}})
+
+PAST_S["ce"].setdefault("scenes", []).append(
+    {"trigger": "enter", "condition": ["not:w1_cc_web"], "flag": "w1_cc_web", "cast": [
+        {"sheet": "w1_c89.png", "from": [7, 29], "to": "player",
+         "lines": ["Clay: Hold it! There's a Galvantula web over the cave. Ya'll get all tangled up.",
+                   "Clay: Krokorok, clear it out! ...There ya go. Chargestone's open.",
+                   "Clay: Keep an eye out for Team Plasma in there, ya hear?"], "leave": [7, 31]}]})
+PAST_S["c1"].setdefault("scenes", []).append(   # (1F, further north: Bianca and Juniper catch up - more about Klink)
+    {"trigger": {"zone": [10, 11, 20, 14]}, "condition": ["w1_cc_lucky_egg", "not:w1_cc_klink"], "flag": "w1_cc_klink", "cast": [
+        {"sheet": "w1_juniper.png", "from": [18, 20], "to": "player", "stay": True,
+         "lines": ["Professor Juniper: There you are! Did you see them? The Klink here cling to the floating stones.",
+                   "Professor Juniper: Two Klink mesh together and turn, and that's how they live. Maybe the cave's "
+                   "electricity is what keeps them turning!"]},
+        {"sheet": "w1_c134.png", "from": [18, 21], "to": "player", "stay": True,
+         "lines": ["Bianca: And I'm the professor's bodyguard! Not that I've had much guarding to do..."]},
+        {"as": 0, "lines": ["Professor Juniper: Keep going, {player_name}. We'll stay and watch the Klink a while longer."],
+         "leave": [18, 21]},
+        {"as": 1, "lines": ["Bianca: Good luck down there!"], "leave": [18, 21]}]})
+_c2 = PAST_S["c2"]
+for _n, (_x, _y, _tid, _sh) in {7: (34, 4, 301, 98), 11: (31, 9, 311, 99), 10: (42, 12, 611, 99), 6: (39, 15, 300, 98),
+                                3: (39, 21, 310, 99), 5: (34, 29, 299, 98), 4: (38, 33, 298, 98)}.items():
+    _add_person(_c2, _x, _y, {"text": "Plasma Grunt %d" % _n, "action": "EVENT", "_look": "sheet:w1_c%d.png" % _sh,
+                              "condition": ["not:w1_cc_grunt_%d" % _n], "event": {
+                                  "lines": ["Plasma Grunt: Lord N told us to test you. You won't pass Team Plasma!"],
+                                  "flag": "w1_cc_grunt_%d" % _n, "battle": _w1(_tid, dialogue=_W1_GRUNT_WON)}})
+for _n, (_x, _y, _flag, _line) in {0: (26, 52, "w1_cc_nugget_1", "I'm the older brother!"),
+                                   1: (27, 52, "w1_cc_nugget_2", "And I'm the younger brother!")}.items():
+    _add_person(_c2, _x, _y, _gift("Nugget brother %d" % (_n + 1),
+                                   [_line + " We came here to look for Nuggets, and we found plenty. Here, have one!",
+                                    "{player_name} received a Nugget!"], "NUGGET", _flag,
+                                   ["Nuggets sell for a lot at the shop. Or keep it for luck!"], _look="sheet:w1_c24.png"))
+
+PAST_P["tm0"].setdefault("scenes", []).append(
+    {"trigger": {"zone": [8, 11, 24, 30]}, "condition": ["w1_tm_cheren", "not:w1_tm_alder"], "flag": "w1_tm_alder_met", "cast": [
+        {"sheet": "w1_c97.png", "from": [14, 12], "to": "player", "stay": True,
+         "lines": ["Alder: Ho! What a battle! I was watching from up on the cliff.",
+                   "Alder: Cheren, you want to be strong. But what will you do with that strength once you have it? That's what "
+                   "matters."]},
+        {"sheet": "w1_c7.png", "from": [16, 22], "face": "u", "stay": True,
+         "lines": ["Cheren: What I'll do with it...? I... I'll have to think about that."]},
+        {"as": 0, "lines": ["Alder: Good! Think hard. Here - a little something for the both of you. Surf lets your Pokemon carry "
+                            "you over water.", "Alder: Now, I'm off south. Look after your Pokemon!"]}],
+     "event": {"flag": "w1_tm_alder", "lines": ["Alder gave you and Cheren HM03 Surf!"]}})
+PAST_P["tm0"]["scenes"].append(
+    {"trigger": {"zone": [8, 11, 24, 30]}, "condition": ["w1_tm_alder", "not:w1_tm_alder_surf", "not:has_item:HM_SURF"],
+     "flag": "w1_tm_alder_surf_met", "cast": [], "event": {"flag": "w1_tm_alder_surf", "gift_item": {"HM_SURF": 1},
+                                                           "lines": ["{player_name} received HM03 Surf!"]}})
+PAST_P["tm200"].setdefault("scenes", []).append(
+    {"trigger": "enter", "condition": ["not:w1_tw_clay"], "flag": "w1_tw_clay", "cast": [
+        {"sheet": "w1_c89.png", "from": [4, 47], "to": "player", "stay": True,
+         "lines": ["Clay: Well, if it ain't the squirt! I'm checkin' up on the mines.",
+                   "Clay: Ain't seen hide nor hair of Team Plasma lately, and I got no idea where their hideout is. Makes me "
+                   "itchy.", "Clay: Watch yourself in here. Twist Mountain's a maze."], "leave": [3, 52]},
+        {"sheet": "w1_c7.png", "from": [4, 49], "to": "player",
+         "lines": ["Cheren: I'll go on ahead. If Team Plasma's in here, I want to find them first."], "leave": [7, 5]}]})
+PAST_P["tm202"].setdefault("scenes", []).append(
+    {"trigger": {"zone": [52, 13, 52, 15]}, "condition": ["not:w1_tw_grunts"], "flag": "w1_tw_grunts", "cast": [
+        {"sheet": "w1_c7.png", "from": [54, 14], "face": "r", "stay": True,
+         "lines": ["Cheren: Where's your base? What is Team Plasma planning?!"]},
+        {"sheet": "w1_c98.png", "from": [56, 14], "face": "l", "stay": True,
+         "lines": ["Plasma Grunt: Like I'd tell a kid like you!"]},
+        {"sheet": "w1_c98.png", "from": [61, 14], "to": [57, 14], "stay": True,
+         "lines": ["Plasma Grunt: Hey! \"That item\" has been found! We're heading to the tower!"]},
+        {"as": 1, "lines": ["Plasma Grunt: Got it! See ya, kid!"]},
+        {"as": 0, "face": "l", "lines": ["Cheren: They vanished in a flash... The tower? {player_name}, we have to hurry to Icirrus!"],
+         "leave": [61, 14]}],
+     "event": {"lines": ["The Grunts disappeared in a flash of light!"]}})
+
 
 # ---- batch 13a (11-29): today's Routes 17 and 18 and the P2 Laboratory on Black 2's own maps (as two years ago's, part 19:
 # every shared edge from the zones' own cells). Route 17's currents (unova_w1_currents.json "b2:423"); Route 18's trainers,
@@ -12915,22 +13090,42 @@ CANON_W1_PEOPLE = {
     ("PAST_NACRENE_CITY", "gym"): [(6, 24, _w1_battle("School Kid Carter", 86, "w1_gym_carter", [
         "School Kid Carter: Quiet in the library! ...But a quiet battle is fine."], ["School Kid Carter: Shh... I lost."]))],
     ("PAST_DRIFTVEIL_CITY", "mine"): [
+        # (12-13: Isaac beside the lift, as in BW - on (15, 23) he stood on its only way out)
         (17, 19, _w1_battle("Clerk F Katie", 95, "w1_gym_katie", ["Clerk Katie: Even a clerk digs in Clay's mine!"],
                             ["Clerk Katie: I'll stick to paperwork..."])),
         (20, 19, _w1_battle("Worker Sterling", 202, "w1_gym_sterling", ["Worker Sterling: Hard hats on! Let's battle!"],
                             ["Worker Sterling: Back to the drill, then."])),
         (11, 23, _w1_battle("Worker Don", 203, "w1_gym_don", ["Worker Don: Clay's mine runs on hard work. And battles!"],
                             ["Worker Don: You dug deeper than me."])),
-        (15, 23, _w1_battle("Clerk M Isaac", 168, "w1_gym_isaac", ["Clerk Isaac: I keep the books down here. Let's tally a win!"],
+        (14, 23, _w1_battle("Clerk M Isaac", 168, "w1_gym_isaac", ["Clerk Isaac: I keep the books down here. Let's tally a win!"],
                             ["Clerk Isaac: That doesn't add up..."])),
         (20, 23, _w1_battle("Worker Felix", 201, "w1_gym_felix", ["Worker Felix: Clay's at the bottom. You have to get past me!"],
                             ["Worker Felix: Go on down, then."]))],
-    ("PAST_OPELUCID_CITY", "house_ne"): [(5, 8, _w1_battle("Ace Trainers Eileen & Lou", 513, "w1_rotation_1f", [
-        "Ace Trainer Eileen: Welcome to the Rotation Battle House! Lou and I battle together - ready?"],
-        ["Ace Trainer Lou: Well spun! Come see us upstairs, too."], second=514))],
-    ("PAST_OPELUCID_CITY", "house_ne_2f"): [(6, 7, _w1_battle("Ace Trainers Eileen & Lou ", 604, "w1_rotation_2f", [
-        "Ace Trainer Lou: Upstairs we use our other team. Let's go!"], ["Ace Trainer Eileen: You've mastered the rotation!"],
-        second=605))],
+    # (12-13, Jordan: triple and rotation as the game has them - Eileen and Lou each battle you alone, White's own kinds:
+    #  downstairs Eileen's Rotation (513) and Lou's Triple (514), upstairs Eileen's Triple (604) and Lou's Rotation (605))
+    ("PAST_OPELUCID_CITY", "house_ne"): [
+        (5, 8, _w1_battle("Ace Trainer Eileen", 513, "w1_rotation_1f", [
+            "Ace Trainer Eileen: Welcome to the Rotation Battle House! A Rotation Battle - ready?"],
+            ["Ace Trainer Eileen: Well spun! Lou battles the other way."])),
+        (7, 8, _w1_battle("Ace Trainer Lou", 514, "w1_rotation_1f_lou", [
+            "Ace Trainer Lou: Eileen spins; I go three at once. A Triple Battle!"],
+            ["Ace Trainer Lou: Three wasn't enough! Come see us upstairs, too."]))],
+    ("PAST_OPELUCID_CITY", "house_ne_2f"): [
+        (6, 7, _w1_battle("Ace Trainer Eileen ", 604, "w1_rotation_2f", [
+            "Ace Trainer Eileen: Upstairs we swap. A Triple Battle this time!"], ["Ace Trainer Eileen: You've mastered both!"])),
+        (8, 7, _w1_battle("Ace Trainer Lou ", 605, "w1_rotation_2f_lou", [
+            "Ace Trainer Lou: And I spin the wheel. Let's go!"], ["Ace Trainer Lou: You've mastered the rotation!"]))],
+    # (12-13: White's Triple Battle trainers - Charles on the Driftveil market's west side; Shaye and Briana in White
+    #  Forest's Mayor's house - Bulbapedia's Driftveil City / White Forest pages, White's teams 506, 529, 530)
+    ("PAST_DRIFTVEIL_CITY", "market"): [(3, 14, _w1_battle("Motorcyclist Charles", 506, "w1_drift_charles", [
+        "Motorcyclist Charles: I'm a heartbreaker... My name... Charles. How about a Triple Battle?"],
+        ["Motorcyclist Charles: Schooled when I meant to teach! Riding my bike, becoming the wind..."]))],
+    ("PAST_WHITE_FOREST", "house"): [
+        (5, 7, _w1_battle("School Kid Shaye", 529, "w1_wf_shaye", ["School Kid Shaye: Three Pokemon at once - a Triple Battle!"],
+                          ["School Kid Shaye: I'll study harder on all three!"])),
+        (10, 7, _w1_battle("Nursery Aide Briana", 530, "w1_wf_briana", ["Nursery Aide Briana: My little ones play in threes. "
+                                                                         "A Triple Battle!"],
+                           ["Nursery Aide Briana: You raise them well!"]))],
     ("PAST_DRAGONSPIRAL_TOWER", "f4"): [(x, y, _w1_battle("Team Plasma Grunt" + " " * k, tid, "w1_dt4_%d" % tid, _GRUNT[0], _GRUNT[1],
                                                          cond=["not:w1_dt_reshiram", "not:w1_dt4_%d" % tid]))
                                         for k, (x, y, tid) in enumerate(((6, 8, 302), (0, 17, 312), (18, 21, 303), (6, 24, 304),
@@ -12941,6 +13136,9 @@ CANON_W1_PEOPLE = {
 for (_k, _rn), _ps in CANON_W1_PEOPLE.items():
     _rm = MAPS[_k]["rooms"][_rn]
     for _x, _y, _opt in _ps:
+        for _sc in _rm.get("scenes") or []:   # (12-13: never on a tile a scene fires from - a lift, a way out)
+            _z = (_sc.get("trigger") or {}).get("zone") if isinstance(_sc.get("trigger"), dict) else None
+            assert not (_z and _z[0] <= _x <= _z[2] and _z[1] <= _y <= _z[3]), f"{_k}/{_rn}: a person on a scene's tile ({_x}, {_y})"
         _add_person(_rm, _x, _y, _opt)
         _reach_item(_rm, _x, _y)
 # a hidden item whose rock our grid walls in on every side: the fewest wall tiles opened to beside it (Twist Mountain's Rare Candy)
@@ -13131,8 +13329,10 @@ MAPS["CHALLENGERS_CAVE"], MAPS["CHALLENGERS_CAVE_B1F"], MAPS["CHALLENGERS_CAVE_B
 N_CAVE["edge_to"]["2,2"] = [12, 17]   # (into Challenger's Cave, by its way out)
 
 # The Entralink (Black 2's zone 279): the island round the Entree, reached by the C-Gear. Here a lab aide in Nuvema links it
-# (as Juniper links the Memory Link); its own guide sends you back. Its people say Black 2's own lines (the zone's text);
-# Funfest Missions, Pass Powers and the Entree Forest's Game Sync dreams are online features, left out (ROADMAP_UNOVA).
+# (as Juniper links the Memory Link); its own guide sends you back. Its people say Black 2's own lines (the zone's text).
+# 12-13 (Jordan's gap card 5): Funfest Missions and Pass Powers, solo - the Entree (talk to the guide by it) and a visiting
+# adventurer from the other version (src/world/funfest.py); the C-Gear (the lab aide's gift) brings you here from the maps.
+# The Entree Forest's Game Sync dreams stay left out (online).
 _ENTRALINK_HOME = {"text": "Guide by the way home", "action": "EVENT", "event": {
     "lines": ["You can go back to your own world from here. Do you want to go back?", "Your C-Gear hums... You're back in Nuvema."],
     "travel": "NUVEMA_TOWN", "land": ["lab", 4, 9]}}
@@ -13148,17 +13348,24 @@ ENTRALINK = route(279, {
             "Missions test adventurers. Complete these missions and you'll receive helpful things like Pass Orbs and Pass Powers."),
     2: _say("Guide in the east", "Pass Powers are mysterious powers. You can register up to three of them in your C-Gear.",
             "The Entree grows little by little, as if it responds to people's wishes."),
-    5: _say("Guide by the Entree", "The Entree gathers wishes from people. These wishes resonate with each other and turn into Pass "
-            "Powers, which help adventurers.", "It seems that the more adventurers you gather, the more power you bring to the "
-            "Entralink."),
+    5: {"text": "Guide by the Entree", "action": "EVENT", "event": {"world": "funfest", "funfest": "entree", "lines": [
+        "The Entree gathers wishes from people. These wishes resonate with each other and turn into Pass Powers, which help "
+        "adventurers.", "It seems that the more adventurers you gather, the more power you bring to the Entralink."]}},
     4: _ENTRALINK_HOME},
     {0: ["The Entree. It gathers wishes from people, and grows little by little."]}, exits={}, title="Entralink")
 ENTRALINK["landings"] = [[32, 42]]   # (an island reached only by the C-Gear: you arrive by the guide home)
+_add_person(ENTRALINK, 36, 37, {"text": "Visiting adventurer", "action": "EVENT", "_look": "sheet:b2_c49.png", "event": {
+    "world": "funfest", "funfest": "visitor", "lines": ["Hi! I'm visiting from another Unova. Want to join one of my missions?"]}})
 MAPS["ENTRALINK"] = ENTRALINK
-_add_person(NUVEMA["rooms"]["lab"], 2, 8, {"text": "Lab aide at the C-Gear terminal", "action": "EVENT", "event": {
-    "lines": ["Your C-Gear can link you to the Entralink, a mysterious island where adventurers are linked. Want to go?",
-              "Your C-Gear hums... The Entralink unfolds around you!"],
-    "travel": "ENTRALINK", "land_floor": [0, 32, 42]}})
+_add_person(NUVEMA["rooms"]["lab"], 2, 8, [
+    _gift("Lab aide at the C-Gear terminal", ["You came from Aspertia? Then take this C-Gear! It links you to the Entralink, a "
+          "mysterious island where adventurers are linked."], "C_GEAR", "b2_cgear_given",
+          ["Use the C-Gear in your Bag on a route or in a town of Unova, and you'll be on the Entralink in no time!"],
+          condition=["not:b2_cgear_given"]),
+    {"text": "Lab aide at the C-Gear terminal", "action": "EVENT", "condition": ["b2_cgear_given"], "event": {
+        "lines": ["Your C-Gear can link you to the Entralink, a mysterious island where adventurers are linked. Want to go?",
+                  "Your C-Gear hums... The Entralink unfolds around you!"],
+        "travel": "ENTRALINK", "land_floor": [0, 32, 42]}}])
 
 
 # ======================================================================================================== unova-14 (12-01)
@@ -13286,12 +13493,12 @@ _BC_RES = [   # (name, class, picture, [(species, level)...]) - Black's resident
     ("Backpacker Herman", "BACKPACKER", "b2_backpacker_m.png", [(474, 30)])]
 
 
-def _bc_battle(name, cls, pic, team, lines, double=False, tag="w1bc_win_"):
+def _bc_battle(name, cls, pic, team, lines, double=False, tag="w1bc_win_", style=None):
     first = name.split(" ")[-1]
     b = {"name": name, "class": cls, "sprite": pic, "team": [sp for sp, _l in team], "levels": [lv for _s, lv in team],
          "rewards": {"balls": 3}, "dialogue": {"player_won": ["%s: You're tough! Black City suits you." % first]}}
-    if double:
-        b["battle_options"] = {"double": True}
+    if double or style:   # (style: "rotation" - the Market's two, as Black's; 12-13)
+        b["battle_options"] = {style or "double": True}
     return {"text": name, "action": "EVENT", "event": {
         "lines": lines, "battle": b, "flag": tag + first.lower(),
         "done": ["%s: Strength is worth something here, and you've got plenty!" % first]}}
@@ -13321,9 +13528,9 @@ _PBC_HOUSE = room(2, {0: _say("Man", "Making money's fine! Just make it the hone
 _PBC_HOUSE["title"] = "House"
 _PBC_MARKET = room(5, {
     0: _bc_battle("Roughneck Johnny", "ROUGHNECK", "b2_roughneck.png", [(576, 65), (553, 65), (596, 65)],
-                  ["Johnny: The Market's for winners. Show me you're one!"], double=True, tag="w1bc_market_"),
+                  ["Johnny: The Market's for winners. Show me you're one!"], style="rotation", tag="w1bc_market_"),
     1: _bc_battle("Backpacker Kiyo", "BACKPACKER", "b2_backpacker_m.png", [(614, 65), (530, 65), (631, 65)],
-                  ["Kiyo: I came to Black City to trade up. Let's see what you're worth!"], double=True, tag="w1bc_market_"),
+                  ["Kiyo: I came to Black City to trade up. Let's see what you're worth!"], style="rotation", tag="w1bc_market_"),
     2: {"text": "Market clerk", "action": "EVENT", "event": {
         "lines": ["Welcome to the Black City Market! The rarest goods, for those who can pay!"], "stock": _BC_GOODS}},
     3: {"text": "Man at the back", "action": "EVENT", "event": {

@@ -76,10 +76,10 @@ def walk(goal):
         if (here, came) in seen or len(seen) > 40:
             return None
         seen.add((here, came))
-        t0 = time.time()
+        t0 = time.process_time()   # (12-12: the game's own work, not the wait for other programs; it counts every thread)
         p = guide.path_to(g, here, goal, came=came)
-        if time.time() - t0 > 1.5:
-            slow.append((here, goal, round(time.time() - t0, 1)))
+        if time.process_time() - t0 > 1.5:
+            slow.append((here, goal, round(time.process_time() - t0, 1)))
         if not p or len(p) < 2 or p[1] not in guide.neighbours(g, here, True):   # (a way that isn't open now is no way)
             return None
         came, here = here, p[1]
@@ -262,4 +262,126 @@ check(not off, f"each way-point stands by the person its step is done with ({off
 hall = guide.place_groups(g, "KITAKAMI_HALL")
 check(hall and any({e[3] for e in grp} == {"FELLHORN_GORGE"} for grp in hall), "Kitakami Hall's pocket on Fellhorn Gorge's side is known as one")
 
+print("Paldea: Snacksworth and the 25 legends his treats call")
+from src.world import paldea_snacks as sn
+spot = {}
+for k, m_ in tm.items():
+    N = [(x, y) for y, r in enumerate(m_.get("art") or []) for x, c in enumerate(r) if c == "N"]
+    for t, o in zip(N, m_.get("people") or []):
+        for f_ in sets(o):
+            spot[f_] = (k, t)
+        for c in (o if isinstance(o, list) else [o]):
+            lg = ((c.get("event") or {}).get("legend") or {}) if isinstance(c, dict) else {}
+            if isinstance(lg, dict) and lg.get("victory_flag"):
+                spot[lg["victory_flag"]] = (k, t)
+bad = [r[0] for r in sn.LEGENDS if "snack_" + r[0] not in byid or (byid["snack_" + r[0]]["steps"][0]["area"], tuple(byid["snack_" + r[0]]["steps"][0]["at"])) != spot.get(sn.flag(r[0]))
+       or r[2] not in byid["snack_" + r[0]]["title"] or r[7] not in byid["snack_" + r[0]]["description"]]
+check(not bad and len([k for k in byid if k.startswith("snack_")]) == len(sn.LEGENDS), f"a page each, at the legend's own spot ({len(sn.LEGENDS)}; {bad})")
+
+
+def side():
+    return {m["id"]: m["status"] for m in story.get_all_journal_entries() if m["id"] == "indigo_m4" or m["id"].startswith("snack_")}
+
+
+fresh(); flags.pop("pd_bbq", None)
+check(not side(), f"nothing of his before the Indigo Disk's story is told ({side()})")
+flags["pd_ud_done"] = True
+check(side() == {"indigo_m4": "ACTIVE"}, f"then Snacksworth alone ({side()})")
+at_ = lambda k: (lambda s_: s_ and (s_["area"], tuple(s_["at"])))(guide.current_step(g, byid[k]))
+check(at_("indigo_m4") == ("TERARIUM_CENTRAL_PLAZA", (62, 37)), "his page leads to him")
+flags["pd_snacksworth_met"] = True
+check(at_("indigo_m4") is None, "met, and no treat ready: nowhere to lead")
+flags["pd_bbq"] = {"done": 20}
+check(at_("indigo_m4") == ("TERARIUM_CENTRAL_PLAZA", (62, 37)), "ten quests done: back to him")
+flags[sn.FLAG] = ["lugia", "zapdos"]
+check(side() == {"indigo_m4": "ACTIVE", "snack_zapdos": "ACTIVE", "snack_lugia": "ACTIVE"}, f"a treat handed over opens its legend's page, no other's ({side()})")
+check(at_("snack_lugia") == spot[sn.flag("lugia")], "which leads to it")
+import datetime
+flags[sn.flag("lugia")] = True; flags["legend_rematch_" + sn.flag("lugia")] = datetime.date.today().toordinal()
+check(side()["snack_lugia"] == "ACTIVE" and at_("snack_lugia") is None, "beaten, not caught: still open, nothing to lead to today")
+flags["legend_rematch_" + sn.flag("lugia")] -= 1
+check(at_("snack_lugia") == spot[sn.flag("lugia")], "the next day: there again")
+flags.pop("legend_rematch_" + sn.flag("lugia"))
+e = next(m for m in story.get_all_journal_entries() if m["id"] == "indigo_m4")
+check(side()["snack_lugia"] == "COMPLETED" and "1/25" in e["desc"], f"caught: done, and counted on his page ({e['desc'][-20:]})")
+flags["pd_ride_climb"] = flags["pd_bombirdier"] = True
+flags[sn.FLAG] = [r[0] for r in sn.LEGENDS]
+flags.pop("pd_snacksworth_met")
+lost = [r[0] for r in sn.LEGENDS if not guide.path_to(g, "CABO_POCO", byid["snack_" + r[0]]["steps"][0]["area"], came=None)]
+check(not lost, f"the marker finds a way to every one's place from Cabo Poco ({lost})")
+for r in sn.LEGENDS:
+    flags[sn.flag(r[0])] = True
+check(set(side().values()) == {"COMPLETED"} and len(side()) == 26, "all 25 caught: every page done")
+
+print("Paldea: the marker followed over the borders to a legend off its place's main part (12-12: it sent you back and forth)")
+
+
+def trip(key, here):
+    """The places the on-screen marker takes you through from here to this legend, in at each border's own tile."""
+    fresh("pd_ud_done", "pd_ride_climb", "pd_bombirdier", "pd_snacksworth_met", "pd_treasure_hunt", "pd_champion")
+    for r in sn.LEGENDS:
+        flags.pop(sn.flag(r[0]), None)   # (all caught by the checks above)
+    flags[sn.FLAG] = [key]
+    story.tracked_mission = "snack_" + key
+    goal, came, at, through = byid["snack_" + key]["steps"][0], None, None, []
+    while len(through) < 8:
+        through.append(here)
+        story.current_area_key, story.last_area_key = here, came
+        g.arrive_floor = None
+        g.arrive_edge = (came, here, tuple(at)) if at and came else None
+        guide._CACHE.clear()
+        s_ = PlayState(g)
+        g.change_state(s_)
+        hit = s_._guide_spot()
+        if not hit or (here == goal["area"] and abs(hit[0][0] - goal["at"][0]) + abs(hit[0][1] - goal["at"][1]) <= 1):
+            return through if hit else through + [None]
+        to = s_.run.floor.exits.get(tuple(hit[0]))
+        if to not in prog:
+            return through + [hit]
+        at, came, here = (tm[here].get("edge_to") or {}).get("%d,%d" % tuple(hit[0])), here, to
+    return through + ["..."]
+
+
+for who, via in (("raikou", ["PALDEA_ASADO_DESERT", "PALDEA_WEST_ONE_NORTH", "PALDEA_WEST_ONE_SOUTH", "PALDEA_WEST_ONE_NORTH"]),
+                 ("necrozma", ["PALDEA_WEST_THREE", "PALDEA_CASSEROYA", "PALDEA_SOCARRAT_TRAIL"])):
+    got = trip(who, via[0])
+    check(got == via, f"to {who}: {got}")
+
+
+def trip_to(mid, upto, here, at):
+    """The places (and floors) the marker takes you through from tile at in here to a story page's step, upto."""
+    fresh("pd_ceremony", "pd_treasure_hunt", "pd_ride_climb", "pd_bombirdier")
+    for k in main:
+        if int(k.split("_m")[1]) < int(mid.split("_m")[1]):
+            page_done(k)
+    for s_ in byid[mid]["steps"][:upto]:
+        put(s_["done"])
+    story.tracked_mission = mid
+    goal, came, through = byid[mid]["steps"][upto], None, []
+    while len(through) < 8:
+        story.current_area_key, story.last_area_key = here, came
+        g.arrive_floor = None
+        g.arrive_edge = (came, here, tuple(at)) if at and came else None
+        guide._CACHE.clear()
+        s_ = PlayState(g)
+        g.change_state(s_)
+        if not came:
+            s_.run.player = tuple(at)
+        gf = ((s_.run.recipe.get("art") or {}).get("room_floors") or {}).get(goal.get("room"), 0)
+        hit = s_._guide_spot()
+        through.append(here)
+        if not hit or (here == goal["area"] and s_.run.index == gf and abs(hit[0][0] - goal["at"][0]) + abs(hit[0][1] - goal["at"][1]) <= 1):
+            return through if hit else through + [None]
+        to = s_.run.floor.exits.get(tuple(hit[0]))
+        if to not in prog:
+            return through + [hit]
+        at, came, here = (tm[here].get("edge_to") or {}).get("%d,%d" % tuple(hit[0])), here, to
+    return through + ["..."]
+
+
+got = trip_to("paldea_m32", 4, "PALDEA_AREA_ZERO_LOWER", (123, 186))   # (out of Station 2 to Station 3)
+check(got == ["PALDEA_AREA_ZERO_LOWER", "PALDEA_AREA_ZERO_UPPER", "PALDEA_AREA_ZERO_LOWER"],
+      f"Area Zero, Station 2 to Station 3: up and down into its own corner, not round and round the Depths ({got})")
+got = trip_to("paldea_m32", 2, "PALDEA_AREA_ZERO_UPPER", (414, 225))
+check(got == ["PALDEA_AREA_ZERO_UPPER", "PALDEA_AREA_ZERO_LOWER"], f"Station 1 to Station 2: down by a way that reaches it ({got})")
 print(f"##### {fails} failures")

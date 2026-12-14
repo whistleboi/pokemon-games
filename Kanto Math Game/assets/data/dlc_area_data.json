@@ -206,10 +206,6 @@
       "has_gym": false,
       "travel_options": [
         {
-          "text": "The Terarium",
-          "target_area": "TERARIUM"
-        },
-        {
           "text": "Savanna Biome",
           "target_area": "SAVANNA_BIOME"
         },
@@ -236,125 +232,9 @@
           "action": "SHOP"
         }
       ],
-      "next_area": "TERARIUM"
-    },
-    "BLUEBERRY_ACADEMY": {
-      "area_type": "town",
-      "route_name": "Blueberry Academy",
-      "region": "PALDEA",
-      "level": 70,
-      "has_gym": false,
-      "explore_options": [
-        {"text": "Pokemon Center", "action": "HEAL"},
-        {"text": "Poke Mart", "action": "SHOP"},
-        {"text": "BB League", "action": "GYM", "color": "GOLD"},
-        {"text": "Director Cyrano", "action": "EVENT", "color": "GOLD", "flag_condition": "not defeated_cyrano", "event": {"lines": ["Cyrano: Our new BB League Champion! Let's have a battle, yeah?"], "flag": "defeated_cyrano", "battle": {"name": "Director Cyrano", "class": "PKMN_TRAINER", "sprite": "cyrano.png", "is_boss_battle": true, "team": [523, 630, 576, 500, 503, 497], "levels": [86, 86, 86, 87, 87, 87], "rewards": {"balls": 15}, "dialogue": {"intro": ["Cyrano: Our new BB League Champion! Let's have a battle, yeah?"], "player_won": ["Cyrano: Ha! Wonderful!"]}}}, "condition": "bb_league_champion"}
-      ],
-      "travel_options": [
-        {
-          "text": "The Terarium",
-          "target_area": "TERARIUM"
-        },
-        {
-          "text": "Return to Mesagoza",
-          "target_area": "PALDEA_MESAGOZA",
-          "message": "Your exchange term is over for now. You fly home to Paldea."
-        }
-      ],
-      "next_area": "TERARIUM"
-    },
-    "TERARIUM": {
-      "area_type": "wild_route",
-      "route_name": "The Terarium",
-      "region": "PALDEA",
-      "level": 70,
-      "wild_pool_percentages": "DLC_TERARIUM_PERCENTAGES",
-      "battle_type": "grass",
-      "min_rounds": 2,
-      "trainer_pool": [
-        {
-          "name": "BB Student Nova",
-          "class": "BB_STUDENT",
-          "sprite": "school_kid_f.png",
-          "team": [
-            1018,
-            974,
-            669
-          ],
-          "rewards": {
-            "balls": 6
-          }
-        },
-        {
-          "name": "BB Student Rook",
-          "class": "BB_STUDENT",
-          "sprite": "school_kid_m.png",
-          "team": [
-            884,
-            622,
-            626
-          ],
-          "rewards": {
-            "balls": 6
-          }
-        }
-      ],
-      "route_menu": [
-        {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
-        {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
-        {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"},
-        {"text": "THE FOUR BIOMES", "action": "EVENT", "color": "GOLD", "event": {"lines": ["The Terarium is a giant dome under the sea with four biomes:", "savanna, coastal, canyon and polar. Pokemon from all over the world live here!"]}},
-        {"text": "SNACKSWORTH: ARTICUNO", "action": "BOSS", "color": "PURPLE", "boss": {"id": 144, "name": "Articuno", "victory_flag": "snacksworth_articuno_caught"}, "condition": ["bb_league_champion", "not:snacksworth_articuno_caught"]},
-        {"text": "SNACKSWORTH: ZAPDOS", "action": "BOSS", "color": "PURPLE", "boss": {"id": 145, "name": "Zapdos", "victory_flag": "snacksworth_zapdos_caught"}, "condition": ["bb_league_champion", "not:snacksworth_zapdos_caught"]},
-        {"text": "SNACKSWORTH: MOLTRES", "action": "BOSS", "color": "PURPLE", "boss": {"id": 146, "name": "Moltres", "victory_flag": "snacksworth_moltres_caught"}, "condition": ["bb_league_champion", "not:snacksworth_moltres_caught"]},
-        {"text": "SNACKSWORTH: RAIKOU", "action": "BOSS", "color": "PURPLE", "boss": {"id": 243, "name": "Raikou", "victory_flag": "snacksworth_raikou_caught"}, "condition": ["bb_league_champion", "not:snacksworth_raikou_caught"]},
-        {"text": "SNACKSWORTH: ENTEI", "action": "BOSS", "color": "PURPLE", "boss": {"id": 244, "name": "Entei", "victory_flag": "snacksworth_entei_caught"}, "condition": ["bb_league_champion", "not:snacksworth_entei_caught"]},
-        {"text": "SNACKSWORTH: SUICUNE", "action": "BOSS", "color": "PURPLE", "boss": {"id": 245, "name": "Suicune", "victory_flag": "snacksworth_suicune_caught"}, "condition": ["bb_league_champion", "not:snacksworth_suicune_caught"]},
-        {"text": "SNACKSWORTH: LUGIA", "action": "BOSS", "color": "PURPLE", "boss": {"id": 249, "name": "Lugia", "victory_flag": "snacksworth_lugia_caught"}, "condition": ["bb_league_champion", "not:snacksworth_lugia_caught"]},
-        {"text": "SNACKSWORTH: HO-OH", "action": "BOSS", "color": "PURPLE", "boss": {"id": 250, "name": "Ho-Oh", "victory_flag": "snacksworth_hooh_caught"}, "condition": ["bb_league_champion", "not:snacksworth_hooh_caught"]},
-        {"text": "SNACKSWORTH: LATIAS", "action": "BOSS", "color": "PURPLE", "boss": {"id": 380, "name": "Latias", "victory_flag": "snacksworth_latias_caught"}, "condition": ["bb_league_champion", "not:snacksworth_latias_caught"]},
-        {"text": "SNACKSWORTH: LATIOS", "action": "BOSS", "color": "PURPLE", "boss": {"id": 381, "name": "Latios", "victory_flag": "snacksworth_latios_caught"}, "condition": ["bb_league_champion", "not:snacksworth_latios_caught"]},
-        {"text": "SNACKSWORTH: KYOGRE", "action": "BOSS", "color": "PURPLE", "boss": {"id": 382, "name": "Kyogre", "victory_flag": "snacksworth_kyogre_caught"}, "condition": ["bb_league_champion", "not:snacksworth_kyogre_caught"]},
-        {"text": "SNACKSWORTH: GROUDON", "action": "BOSS", "color": "PURPLE", "boss": {"id": 383, "name": "Groudon", "victory_flag": "snacksworth_groudon_caught"}, "condition": ["bb_league_champion", "not:snacksworth_groudon_caught"]},
-        {"text": "SNACKSWORTH: RAYQUAZA", "action": "BOSS", "color": "PURPLE", "boss": {"id": 384, "name": "Rayquaza", "victory_flag": "snacksworth_rayquaza_caught"}, "condition": ["bb_league_champion", "not:snacksworth_rayquaza_caught"]},
-        {"text": "SNACKSWORTH: COBALION", "action": "BOSS", "color": "PURPLE", "boss": {"id": 638, "name": "Cobalion", "victory_flag": "snacksworth_cobalion_caught"}, "condition": ["bb_league_champion", "not:snacksworth_cobalion_caught"]},
-        {"text": "SNACKSWORTH: TERRAKION", "action": "BOSS", "color": "PURPLE", "boss": {"id": 639, "name": "Terrakion", "victory_flag": "snacksworth_terrakion_caught"}, "condition": ["bb_league_champion", "not:snacksworth_terrakion_caught"]},
-        {"text": "SNACKSWORTH: VIRIZION", "action": "BOSS", "color": "PURPLE", "boss": {"id": 640, "name": "Virizion", "victory_flag": "snacksworth_virizion_caught"}, "condition": ["bb_league_champion", "not:snacksworth_virizion_caught"]},
-        {"text": "SNACKSWORTH: RESHIRAM", "action": "BOSS", "color": "PURPLE", "boss": {"id": 643, "name": "Reshiram", "victory_flag": "snacksworth_reshiram_caught"}, "condition": ["bb_league_champion", "not:snacksworth_reshiram_caught"]},
-        {"text": "SNACKSWORTH: ZEKROM", "action": "BOSS", "color": "PURPLE", "boss": {"id": 644, "name": "Zekrom", "victory_flag": "snacksworth_zekrom_caught"}, "condition": ["bb_league_champion", "not:snacksworth_zekrom_caught"]},
-        {"text": "SNACKSWORTH: KYUREM", "action": "BOSS", "color": "PURPLE", "boss": {"id": 646, "name": "Kyurem", "victory_flag": "snacksworth_kyurem_caught"}, "condition": ["bb_league_champion", "not:snacksworth_kyurem_caught"]},
-        {"text": "SNACKSWORTH: SOLGALEO", "action": "BOSS", "color": "PURPLE", "boss": {"id": 791, "name": "Solgaleo", "victory_flag": "snacksworth_solgaleo_caught"}, "condition": ["bb_league_champion", "not:snacksworth_solgaleo_caught"]},
-        {"text": "SNACKSWORTH: LUNALA", "action": "BOSS", "color": "PURPLE", "boss": {"id": 792, "name": "Lunala", "victory_flag": "snacksworth_lunala_caught"}, "condition": ["bb_league_champion", "not:snacksworth_lunala_caught"]},
-        {"text": "SNACKSWORTH: NECROZMA", "action": "BOSS", "color": "PURPLE", "boss": {"id": 800, "name": "Necrozma", "victory_flag": "snacksworth_necrozma_caught"}, "condition": ["bb_league_champion", "not:snacksworth_necrozma_caught"]},
-        {"text": "SNACKSWORTH: KUBFU", "action": "BOSS", "color": "PURPLE", "boss": {"id": 891, "name": "Kubfu", "victory_flag": "snacksworth_kubfu_caught"}, "condition": ["bb_league_champion", "not:snacksworth_kubfu_caught"]},
-        {"text": "SNACKSWORTH: GLASTRIER", "action": "BOSS", "color": "PURPLE", "boss": {"id": 896, "name": "Glastrier", "victory_flag": "snacksworth_glastrier_caught"}, "condition": ["bb_league_champion", "not:snacksworth_glastrier_caught"]},
-        {"text": "SNACKSWORTH: SPECTRIER", "action": "BOSS", "color": "PURPLE", "boss": {"id": 897, "name": "Spectrier", "victory_flag": "snacksworth_spectrier_caught"}, "condition": ["bb_league_champion", "not:snacksworth_spectrier_caught"]},
-        {"text": "Blueberry Academy", "action": "EXIT", "target_area": "BLUEBERRY_ACADEMY", "condition": "can_exit", "color": "RED"},
-        {"text": "Central Plaza", "action": "EXIT", "target_area": "TERARIUM_CENTRAL_PLAZA", "condition": "can_exit", "color": "RED"}
-      ],
-      "next_area": "BLUEBERRY_ACADEMY"
+      "next_area": "COASTAL_BIOME"
     }
   },
   "JOURNAL_MISSIONS": [
-  ],
-  "DLC_TERARIUM_PERCENTAGES": {
-    "128": 8,
-    "111": 6,
-    "203": 6,
-    "626": 6,
-    "594": 6,
-    "131": 4,
-    "779": 6,
-    "227": 6,
-    "622": 6,
-    "884": 4,
-    "361": 6,
-    "582": 6,
-    "974": 6,
-    "1011": 6,
-    "1019": 2,
-    "1018": 2,
-    "133": 6,
-    "669": 8
-  }
+  ]
 }

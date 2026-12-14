@@ -227,6 +227,16 @@ if type(cur).__name__ in ("TrainerIntroState", "TrainerBattleState", "GymBattleS
     win(cur)
 settle(300)
 check(flags.get("past_badge_quake"), "the Quake Badge, a keepsake")
+# (12-13, the Journal's playthrough: Clerk Isaac stood on the lift's own tile, the mine's only way out)
+_mine = dr["rooms"]["mine"]
+_lift = [tuple(sc["trigger"]["zone"][:2]) for sc in _mine.get("scenes") or [] if isinstance(sc.get("trigger"), dict) and sc["trigger"].get("zone")]
+check(_lift and all(_mine["art"][y][x] != "N" for x, y in _lift), f"nobody stands on the mine's lift ({_lift})")
+flags["w1_gym_isaac"] = True
+st = town("PAST_DRIFTVEIL_CITY", (15, 22), "mine")
+st.facing = (0, 1)
+go(0, 1, 1, 120); settle(300)
+st = g.current_state
+check(getattr(st, "room", None) == "gym", f"the lift takes you back up to the Gym's hall ({getattr(st, 'room', None)}, {getattr(st, 'player', None)})")
 
 print("15) the Cold Storage and Route 6, two years ago")
 cs, r6 = tmaps["PAST_COLD_STORAGE"], tmaps["PAST_UNOVA_ROUTE_6"]
@@ -356,6 +366,11 @@ ic, n2, dt = tmaps["PAST_ICIRRUS_CITY"], tmaps["PAST_TWIST_MOUNTAIN_NORTH"], tma
 check(n2["exits"].get("^") == "PAST_ICIRRUS_CITY" and "PAST_TWIST_MOUNTAIN_NORTH" in ic["exits"].values()
       and ic["exits"].get("^") == "PAST_DRAGONSPIRAL_TOWER", "Twist Mountain -> Icirrus -> Dragonspiral Tower")
 check({"gym", "center", "house_c", "aha", "fan_club"} <= set(ic["rooms"]), "Icirrus: the Gym, Center, a house, Aha's quiz, the Fan Club")
+_win = next(sm["map"] for sm in ic["story_maps"] if sm["when"] == ["season:WINTER"])
+_rk = _win["rooms"].get("rocket") or {}
+_gift = [p for p in _rk.get("people", []) if isinstance(p, dict) and ((p.get("event") or {}).get("gift_item") or {}).get("RAGECANDYBAR")]
+check([k for k, v in _win["inside"].items() if v == "rocket"] == ["50,57"] and not [k for k, v in ic["inside"].items() if v == "rocket"]
+      and _gift, "the ex-Rocket's house (12-13): its door over the frozen wetlands in winter only; his wife's RageCandyBar")
 gy = ic["rooms"]["gym"]
 art = gy["art"]
 check(gy.get("slide_ice") and sum(r.count("%") for r in art) > 400, "the Gym's floor is White's ice, slid across")
@@ -428,6 +443,26 @@ if type(cur).__name__ in ("TrainerIntroState", "TrainerBattleState", "GymBattleS
     win(cur)
 settle(300)
 check(flags.get("past_badge_legend") and story.inventory.get("TM044"), "the Legend Badge, a keepsake, and TM044 Dragon Tail")
+print("25b) 12-13: a White 2 player's past is Pokemon Black's: the futuristic Opelucid, Drayden leads the Gym")
+_sm = op.get("story_maps") or [{}]
+check(op["roofs"]["_picture"]["f"] == "w1_ground/120.png" and _sm[0].get("when") == ["not:unova_version:WHITE_2"]
+      and _sm[0]["map"]["roofs"]["_picture"]["f"] == "w1_ground/615.png", "Opelucid: Black's look (120) for White 2, White's (615) for Black 2")
+flags["unova_version"] = "WHITE_2"
+flags.pop("w1_ope_drayden_met", None); flags.pop("past_badge_legend", None); story.inventory.pop("TM044", None)
+st = town("PAST_OPELUCID_CITY", (4, 6), "drayden", face=(0, -1))
+talk(st, "Drayden"); settle(200)
+check(flags.get("w1_ope_drayden_met"), "White 2: meeting Drayden at his house")
+st = town("PAST_OPELUCID_CITY", (27, 4), "gym", face=(0, -1))
+check(not talk(st, "Iris"), "White 2: no Iris in the Gym")
+talk(st, "Drayden")
+cur = until(("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"), 800)
+t = team_of(cur)
+check(t == [(611, 41), (621, 41), (612, 43)], f"White 2: Drayden battles with Black's team ({t})")
+if type(cur).__name__ in ("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"):
+    win(cur)
+settle(300)
+check(flags.get("past_badge_legend") and story.inventory.get("TM044"), "White 2: Drayden's Legend Badge and TM044")
+flags["unova_version"] = "BLACK_2"
 
 print("26) Route 10's Badge Check Gates and Victory Road, two years ago")
 op, r10, vr = tmaps["PAST_OPELUCID_CITY"], tmaps["PAST_UNOVA_ROUTE_10"], tmaps["PAST_VICTORY_ROAD"]
@@ -771,6 +806,51 @@ st = town("PAST_CHARGESTONE_CAVE_B1F", (2, 2), None); settle(200)
 _b1 = tmaps["PAST_CHARGESTONE_CAVE_B1F"].get("scenes") or []
 check(any(sc.get("flag") == "w1_cs_triad_2" for sc in _b1), "...and again below: Team Plasma is waiting")
 
+print("41e2) BW's own scenes (12-13 gap cards): Cold Storage's Plasma, Chargestone's web and B1F, Twist Mountain's")
+for k in [k for k in flags if k.startswith(("w1_cs_", "w1_cc_", "w1_tw_", "w1_tm_alder", "w1_drift_release"))]:
+    flags.pop(k, None)
+flags["past_badge_quake"] = False
+st = walked("PAST_COLD_STORAGE", (3, 16), 2)   # (the container: the route map's third floor, after the store)
+got = []
+for want in range(4):
+    cur = until(BATTLE, 600)
+    got.append(team_of(cur)[:1])
+    if type(cur).__name__ in BATTLE:
+        win(cur)
+check([t[0] if t else None for t in got] == [(551, 23), (505, 23), (568, 24), (510, 24)],
+      f"the container: Zinzolin's Grunts, your four one after another, White's teams ({got})")
+settle(400)
+check(flags.get("w1_cs_plasma"), "...then Cheren has his four and Clay's Workers take them away (w1_cs_plasma)")
+_in = tmaps["PAST_COLD_STORAGE"]["rooms"]["inner"]["people"]
+_in = [c for c in _in for c in (c if isinstance(c, list) else [c]) if isinstance(c, dict)]
+check(sum(1 for c in _in if str(c.get("text", "")).startswith("Plasma Grunt") and "not:w1_cs_plasma" in c.get("condition", [])) == 8
+      and any(c.get("text") == "Zinzolin" and "w1_cs_plasma" in c.get("condition", []) for c in _in),
+      "eight Grunts round Zinzolin till then; afterwards only Zinzolin, for the post-game")
+st = town("PAST_DRIFTVEIL_CITY", (6, 14), "gym", face=(0, -1)); settle(300)
+check(flags.get("w1_drift_release") and "Ghetsis" in heard(), f"Driftveil's Gym: Ghetsis has Clay let them go ({heard()[:60]})")
+flags["past_badge_quake"] = True
+st = walked("PAST_CHARGESTONE_CAVE_ENTRANCE", (8, 30)); settle(300)
+check(flags.get("w1_cc_web"), "Chargestone's mouth: Clay and Krokorok clear the Galvantula web")
+check(any(sc.get("flag") == "w1_cc_klink" for sc in tmaps["PAST_CHARGESTONE_CAVE"].get("scenes", [])),
+      "1F: Bianca and Juniper catch up further north - more about Klink")
+_b1 = tmaps["PAST_CHARGESTONE_CAVE_B1F"]
+_gr = [c for c in _b1["people"] for c in (c if isinstance(c, list) else [c]) if isinstance(c, dict)
+       and str(c.get("text", "")).startswith("Plasma Grunt")]
+check(len(_gr) == 7 and all(c["event"]["battle"]["name"] == "Team Plasma Grunt" for c in _gr),
+      f"B1F: Team Plasma's seven Grunts where White stands them ({len(_gr)})")
+_ng = [c for c in _b1["people"] for c in (c if isinstance(c, list) else [c]) if isinstance(c, dict)
+       and str(c.get("text", "")).startswith("Nugget brother")]
+check(len(_ng) == 2 and all(c["event"]["gift_item"] == {"NUGGET": 1} for c in _ng), "...and the Nugget brothers, a Nugget each")
+flags["past_badge_jet"] = True; flags["w1_tm_cheren"] = True
+story.inventory.pop("HM_SURF", None)
+st = walked("PAST_TWIST_MOUNTAIN_ENTRANCE", (16, 24)); settle(400)
+check(flags.get("w1_tm_alder") and story.inventory.get("HM_SURF"), "Twist Mountain's steps: Alder jumps down after Cheren's battle - HM03 Surf")
+st = walked("PAST_TWIST_MOUNTAIN", (5, 47)); settle(400)
+check(flags.get("w1_tw_clay"), "inside: Clay checking the mines, Cheren heads on in")
+st = walked("PAST_TWIST_MOUNTAIN_NORTH", (51, 14))
+go(1, 0); settle(400)
+check(flags.get("w1_tw_grunts"), "the way out to Icirrus: Cheren and the Grunts - \"that item\" is found, and they're gone")
+
 print("41f) the Dragon Skull: Nacrene's museum and Pinwheel Forest (part 29)")
 for k in ("w1_skull_stolen", "w1_pw_g1", "w1_pw_g2", "w1_pw_g3", "w1_pw_skull", "w1_pw_moon"):
     flags.pop(k, None)
@@ -946,6 +1026,11 @@ check(all(v and v[0]["boss"]["id"] == 642 and v[0]["boss"].get("is_shiny") for v
 flags["past_badge_legend"] = True; flags.pop("w1_thundurus_free", None)
 st = town("PAST_UNOVA_ROUTE_7", (23, 33), None); settle(300)
 check(flags.get("w1_thundurus_free"), "Route 7's storm after the Legend Badge sets Thundurus loose")
+_alt = [c for k in _th for o in tmaps[k]["people"] for c in (o if isinstance(o, list) else [o])
+        if isinstance(c, dict) and c.get("action") == "BOSS" and c["boss"]["id"] == 641]
+check(len(_alt) == 5 and all("unova_version:WHITE_2" in c["condition"] for c in _alt)
+      and all("not:unova_version:WHITE_2" in v[0]["condition"] for v in _th.values()),
+      "Tornadus roams in Thundurus's place for a White 2 player (Pokemon Black's past)")
 _ld = _boss(tmaps["PAST_ABUNDANT_SHRINE"])
 check(_ld and _ld[0]["boss"]["id"] == 645 and "party_has:642" in _ld[0]["condition"] and _ld[0]["boss"].get("is_shiny"),
       "the Abundant Shrine: Landorus, Lv 70, shiny, when Thundurus is with you")

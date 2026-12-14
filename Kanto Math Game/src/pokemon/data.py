@@ -331,7 +331,7 @@ class Pokemon:
 
     def stat_value(self, stat_name, level=None):
         """The actual stat at a level, as in the games: floor((2 x Base + IV + EV/4) x Lv / 100) + 5."""
-        lv = self.level if level is None else level
+        lv = (self.__dict__.get("_stat_level") or self.level) if level is None else level   # (Unova's Challenge / Easy Mode: key_mode.py)
         value = int((2 * self.get_stat(stat_name) + self.iv(stat_name) + self.ev(stat_name) // 4) * lv / 100) + 5
         from src.pokemon import natures as _natures   # (its nature, or the Mint it took: x1.1 / x0.9 - natures.py)
         m = _natures.mult(self, self.IV_ALIASES.get(stat_name.upper(), stat_name.upper()))
@@ -351,7 +351,7 @@ class Pokemon:
 
     def get_max_hp(self, level=None, **_legacy):
         """Real HP: floor((2 x Base + IV) x Lv / 100) + Lv + 10."""
-        lv = self.level if level is None else level
+        lv = (self.__dict__.get("_stat_level") or self.level) if level is None else level   # (Challenge / Easy Mode: key_mode.py)
         hp = int((2 * self.get_stat("HP") + self.iv("HP") + self.ev("HP") // 4) * lv / 100) + int(lv) + 10
         hp = int(hp * self.__dict__.get("_hp_mult", 1))   # (a Titan's round two: twice its HP - src/states/overworld/titan_view.py)
         return hp * 2 if self.__dict__.get("_dynamax") else hp   # (Dynamaxed in battle: double HP - src/pokemon/dynamax.py)

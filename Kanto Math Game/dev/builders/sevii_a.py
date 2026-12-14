@@ -45,11 +45,7 @@ S.wild("TREASURE_BEACH", "Treasure Beach", 38, "ocean",
        {72: 18, 73: 6, 116: 12, 98: 14, 90: 12, 120: 10, 118: 10, 129: 8, 222: 5, 223: 5},
        [("One Island", "ONE_ISLAND")],
        [trainer("Swimmer Mara", "SWIMMER", "swimmer_f.png", [120, 116]),
-        trainer("Fisherman Ned", "FISHERMAN", "fisherman.png", [129, 118, 223])],
-       extra=[event("DIG IN THE SAND", {
-           "lines": ["You dig around the washed-up driftwood...", "Something shiny was buried in the sand!"],
-           "gift_item": {"RARE_CANDY": 2}, "flag": "treasure_beach_dug"},
-           flag_condition="not treasure_beach_dug")])
+        trainer("Fisherman Ned", "FISHERMAN", "fisherman.png", [129, 118, 223])])   # (12-13, Jordan: the sand dig's 2 Rare Candy removed - not FireRed's)
 
 S.wild("KINDLE_ROAD", "Kindle Road", 40, "mountain",
        {77: 15, 21: 15, 22: 6, 74: 15, 75: 8, 66: 10, 126: 4, 218: 10, 129: 7, 54: 10},

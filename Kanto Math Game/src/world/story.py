@@ -221,14 +221,27 @@ class StoryManager:
             self.story_flags["came_from_region"] = self.get_current_region()
         return area_key, lines
 
-    MIRAGE_EVERY = 7   # (about one day in seven: Emerald's own rule is a daily number matching a Pokemon of yours)
+    MIRAGE_NUMBERS = 32   # (Emerald's rule, 12-13: a daily number that matches one of your party's own; 32 numbers, so
+    #                        a party of six sees it about one day in six - Emerald's 65536 made it near impossible)
 
-    def mirage_day(self, day=None):
-        """Is Mirage Island out today? The same answer all day, and for each save its own days."""
-        import datetime
+    def mirage_number(self, p):
+        """A Pokemon's own fixed number for Mirage Island (Emerald's personality value: here from its species and IVs)."""
+        import zlib
+        ivs = getattr(p, "ivs", None) or {}
+        return zlib.crc32(f"{int(p.id)}:{sorted(ivs.items())}".encode()) % self.MIRAGE_NUMBERS
+
+    def mirage_today(self, day=None):
+        """Today's Mirage number: the same all day, each save its own."""
+        import datetime, zlib
         day = day or datetime.date.today()
         seed = int(self.story_flags.get("dungeon_seed") or 0)
-        return (day.toordinal() + seed) % self.MIRAGE_EVERY == 0
+        return zlib.crc32(f"mirage:{seed}:{day.toordinal()}".encode()) % self.MIRAGE_NUMBERS
+
+    def mirage_day(self, day=None):
+        """Is Mirage Island out today? Emerald's rule: today's number matches a Pokemon in your party."""
+        want = self.mirage_today(day)
+        return any(p is not None and not getattr(p, "is_egg", False) and self.mirage_number(p) == want
+                   for p in self.player_team or [])
 
     def pending_starter(self):
         """The region whose starter the player must pick now (first visit, empty party), or None."""
@@ -357,6 +370,9 @@ class StoryManager:
         """Conditions shared by town and route menus. None when the condition isn't one of these."""
         if not isinstance(condition, str):
             return None
+        if condition == "miror_b_here":   # (Orre: Miror B. is here today with Shadow Pokemon you missed - Poke Spots, and the
+            from src.world import miror_radar   #  Pyrite / Realgam Colosseums since G4 12-13; src/world/miror_radar.py)
+            return miror_radar.where(self.game) == self.current_area_key
         if condition == "radio_takeover":  # (Johto: Team Rocket holds Goldenrod's Radio Tower - after their Mahogany hideout, till you clear the Tower)
             return (bool(self.story_flags.get("rocket_hq_cleared")) or len(self.badges.get("JOHTO", [])) >= 7) and not self.story_flags.get("radio_tower_cleared")
         if condition.startswith("start_region:"):  # (a game that began in this region, or moved there as home: Johto's HGSS opening plays only then)
@@ -447,7 +463,10 @@ class StoryManager:
             # Shadow line purified at least once (Jordan, 10-27: keeping Shadow Pokemon doesn't block it)
             prog = self.game.loader.area_data.get("STORY_PROGRESSION", {})
             fm = self.game.loader.area_data.get("FORM_MAP", {})
-            pool = [s for a in prog.values() if isinstance(a, dict) for s in a.get("shadow_pool") or []]
+            sd = self.game.loader.area_data.get("SHADOW_DATA", {})
+            # (12-13, Jordan: Colosseum's 48 only, as in Colosseum - XD's Shadows and Jordan's own don't count)
+            pool = [s for a in prog.values() if isinstance(a, dict) for s in a.get("shadow_pool") or []
+                    if (sd.get(str(s.get("id"))) or {}).get("game") == "col"]
             lines = {int((fm.get(str(s["id"])) or {}).get("id", 0)) for s in pool}
             return bool(pool) and all(self.story_flags.get(s.get("flag")) for s in pool) and all(
                 self.story_flags.get(f"purified_line_{b}") for b in lines)
@@ -584,7 +603,12 @@ class StoryManager:
 
     def mission_flag_done(self, mission):
         flags = self.mission_flags(mission)
-        return bool(flags) and all(self.story_flags.get(f) for f in flags)
+        return bool(flags) and all(self.mission_flag_met(mission, f) for f in flags)
+
+    def mission_flag_met(self, mission, f):
+        """One of a mission's flags set. ("caught": its flags are legends' - one beaten but not caught, its flag set till it's
+        back the next day, isn't done yet: Snacksworth's, Paldea 12-12.)"""
+        return bool(self.story_flags.get(f)) and not (mission.get("caught") and self.story_flags.get(f"legend_rematch_{f}"))
 
     def kanto_caught_count(self):
         """Different Kanto species caught, #1-150 (Mew waits until all of them are)."""
@@ -767,7 +791,11 @@ class StoryManager:
                 return len(self.badges.get(region, [])) >= 8
             if cond.startswith("has_") and cond.endswith("_badge"):
                 b_name = cond.split("_")[1].upper()
-                return any(b_name in blist for blist in self.badges.values())
+                if any(b_name in blist for blist in self.badges.values()):
+                    return True
+                # (12-13: the whole name between has_ and _badge, so a two-word badge - "has_key_lair_badge" - is
+                #  KEY_LAIR, not KEY)
+                return "_" in cond[4:-6] and self.has_badge(cond[4:-6])
             return self.story_flags.get(cond, False)
 
         total_badges = sum(len(b_list) for b_list in self.badges.values())
@@ -797,6 +825,11 @@ class StoryManager:
         if "flag_not" in cond:
             flags = cond["flag_not"] if isinstance(cond["flag_not"], list) else [cond["flag_not"]]
             if any(self.story_flags.get(f) for f in flags):
+                return False
+
+        if cond.get("when"):   # (any of the Journal's own conditions: "world:paldea_snacks:lugia", that treat is yours; 12-12)
+            from src.world.guide import _ok
+            if not _ok(self, cond["when"]):
                 return False
 
         if "visited" in cond and not self.story_flags.get(f"visited_{cond['visited']}"):
@@ -1266,7 +1299,7 @@ class StoryManager:
             m_copy["text"] += f" ({have}/{goal})"
         flags = self.mission_flags(mission)
         if len(flags) > 1:  # a place's legends: how many found
-            have = sum(1 for f in flags if self.story_flags.get(f))
+            have = sum(1 for f in flags if self.mission_flag_met(mission, f))
             m_copy["desc"] += f"\n(Progress: {have}/{len(flags)})"
             m_copy["details"] = m_copy["desc"]
             m_copy["text"] += f" ({have}/{len(flags)})"
@@ -1624,6 +1657,8 @@ class StoryManager:
         if ("PALDEA" in self.store_regions() and len(self.badges.get("PALDEA", [])) >= 4
                 and self.inventory.get("LEGEND_FLIGHT", 0) <= 0):
             self.inventory["LEGEND_FLIGHT"] = 1
+        if self.story_flags.get("pd_ace_won") and self.inventory.get("SPORTY_CAP", 0) <= 0:   # (won before the cap was in the game: 12-12)
+            self.inventory["SPORTY_CAP"] = 1
 
         if (self.story_flags.get("visited_RUINS_OF_ALPH") and "JOHTO" in self.store_regions()
                 and self.inventory.get("UNOWN_REPORT", 0) == 0):
@@ -1671,7 +1706,9 @@ class StoryManager:
                     "bag": st["bag"],
                     "daycare": {"mons": [self._pokemon_record(p) for p in st.get("daycare", {}).get("mons", [])],
                                 "steps": st.get("daycare", {}).get("steps", 0),
-                                "egg": st.get("daycare", {}).get("egg", False)}}
+                                "egg": st.get("daycare", {}).get("egg", False)},
+                    "daycare_solo": {"mons": [self._pokemon_record(p) for p in st.get("daycare_solo", {}).get("mons", [])],
+                                     "steps": st.get("daycare_solo", {}).get("steps", 0)}}
                 for k, st in self.region_stores.items()},
             "linked_regions": sorted(self.linked_regions),
             "active_store": self.active_store,
@@ -1746,6 +1783,7 @@ class StoryManager:
             "nickname": getattr(p, "nickname", None), "traded": bool(getattr(p, "traded", False)),   # (the Name Rater, 11-18)
             "shadow": dict(p.shadow) if getattr(p, "shadow", None) else None,   # (Orre's Heart Gauge: src/world/shadow.py)
             "fused_with": getattr(p, "fused_with", None),   # (Necrozma fused: its partner - src/pokemon/fusion.py)
+            "dc_level": getattr(p, "dc_level", None),   # (its level when left at a Day Care where Pokemon grow: the fee, breeding.EXP_REGIONS)
         }
 
     TEMPORARY_FORMS = ("mega", "mega_x", "mega_y", "mega_z", "primal")
@@ -1796,6 +1834,8 @@ class StoryManager:
         pokemon.condition.update(p_data.get("condition", {}))
         pokemon.sheen = p_data.get("sheen", 0)
         pokemon.ribbons = list(p_data.get("ribbons", []))
+        if p_data.get("dc_level"):
+            pokemon.dc_level = p_data["dc_level"]
         pokemon.evs = dict(p_data.get("evs") or {})
         if "stage" in p_data:
             pokemon.stage = p_data["stage"]
@@ -1908,6 +1948,9 @@ class StoryManager:
             self.region_stores[key]["daycare"] = {
                 "mons": [self._load_pokemon(r, loader) for r in dc.get("mons", []) if r],
                 "steps": int(dc.get("steps", 0)), "egg": bool(dc.get("egg", False))}
+            solo = st.get("daycare_solo") or {}   # (FireRed's Route 5 Day Care: one Pokemon, no Eggs - Jordan 12-13)
+            self.region_stores[key]["daycare_solo"] = {
+                "mons": [self._load_pokemon(r, loader) for r in solo.get("mons", []) if r], "steps": int(solo.get("steps", 0))}
         # Saves from before Poke Balls moved into the Bag: the one count goes to the Bag in use,
         # every other region's Bag gets the starting few.
         current = self.active_store

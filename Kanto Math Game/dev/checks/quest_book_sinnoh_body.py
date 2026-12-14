@@ -33,7 +33,7 @@ for k in [k for k in flags if k.startswith(("visited_", "feat_", "badge_"))] + [
 at("TWINLEAF_TOWN")
 exec(open("dev/checks/walk_lib.py", encoding="utf-8").read())   # (11-24: the Journal opened from the walked town's map)
 city = walk_town(story.current_area_key, None, play=False)
-SBADGE = {"sinnoh_m2b": "COAL", "sinnoh_m4b": "FOREST", "sinnoh_m5c": "COBBLE", "sinnoh_m6c": "FEN", "sinnoh_m8": "RELIC",
+SBADGE = {"sinnoh_m2b": "COAL", "sinnoh_m4b": "FOREST", "sinnoh_m5b": "RELIC", "sinnoh_m5d": "COBBLE", "sinnoh_m6c": "FEN",
           "sinnoh_m9b": "MINE", "sinnoh_m12b": "ICICLE", "sinnoh_m14b": "BEACON"}
 SSCENE = {"sinnoh_m1": ["received_starter_sinnoh"], "sinnoh_m1b": ["defeated_rival_sinnoh_starter"], "sinnoh_m2": ["met_roark"]}
 n_s = 0

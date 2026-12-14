@@ -8,7 +8,7 @@
   "PETALBURG_CITY_SURF_PERCENTAGES": {"183": 50, "184": 31, "283": 15, "284": 4},
   "HOENN_OLD_ROD_POOL_PERCENTAGES": {"129": 70, "72": 30},
   "HOENN_GOOD_ROD_POOL_PERCENTAGES": {"129": 30, "72": 20, "320": 25, "318": 25},
-  "HOENN_SUPER_ROD_POOL_PERCENTAGES": {"320": 25, "319": 15, "341": 20, "120": 20, "130": 10, "349": 10},
+  "HOENN_SUPER_ROD_POOL_PERCENTAGES": {"320": 25, "319": 15, "341": 20, "120": 20, "130": 10},
   "FORM_MAP": {
     "2200": { "id": 386, "form": "attack", "name": "Deoxys - Attack" },
     "2201": { "id": 386, "form": "defense", "name": "Deoxys - Defense" },
@@ -278,7 +278,7 @@
       "battle_type": "indoor",
       "wild_pool_percentages": null,
       "min_rounds": 0,
-      "trainer_pool": [{"name": "Aroma Lady Carnation", "class": "BEAUTY", "sprite": "em_tp_15.png", "team": [465, 189, 272, 71], "rewards": {"balls": 5}}, {"name": "Rich Boy Antoin", "class": "RICH_BOY", "sprite": "em_tp_23.png", "team": [169, 452, 110, 89], "rewards": {"balls": 5}}, {"name": "Fairy Tale Girl Josephine", "class": "LASS", "sprite": "em_tp_77.png", "team": [547, 40, 685, 210], "rewards": {"balls": 5}}, {"name": "Poke Maniac Kelvin", "class": "PKMN_TRAINER", "sprite": "em_tp_25.png", "team": [464, 34, 473, 450], "rewards": {"balls": 5}}, {"name": "Bug Maniac Felix", "class": "PKMN_TRAINER", "sprite": "em_tp_31.png", "team": [212, 596, 214, 127], "rewards": {"balls": 5}}],
+      "trainer_pool": [{"name": "Aroma Lady Carnation", "class": "BEAUTY", "sprite": "em_tp_15.png", "team": [465, 189, 272, 71], "rewards": {"balls": 5}}, {"name": "Rich Boy Antoin", "class": "RICH_BOY", "sprite": "em_tp_23.png", "team": [169, 452, 110, 89], "rewards": {"balls": 5}}, {"name": "Fairy Tale Girl Josephine", "class": "LASS", "sprite": "exdy_fairytalegirl.png", "team": [547, 40, 685, 210], "rewards": {"balls": 5}}, {"name": "Poke Maniac Kelvin", "class": "PKMN_TRAINER", "sprite": "em_tp_25.png", "team": [464, 34, 473, 450], "rewards": {"balls": 5}}, {"name": "Bug Maniac Felix", "class": "PKMN_TRAINER", "sprite": "em_tp_31.png", "team": [212, 596, 214, 127], "rewards": {"balls": 5}}],
       "route_menu": [
         {"text": "Game Corner clerk", "action": "GAME_CORNER"},
         {"text": "Tower attendant", "action": "FRONTIER", "facility": "tower"},
@@ -398,7 +398,7 @@
       "next_area": "HOENN_ROUTE_134"
     },
     "HOENN_DESERT_RUINS": {"area_type": "dungeon", "route_name": "Desert Ruins", "region": "HOENN", "battle_type": "cave", "wild_pool_percentages": "NO_WILD_INDOORS_PERCENTAGES", "min_rounds": 1, "trainer_pool": [], "route_menu": [{"text": "CHALLENGE REGIROCK", "action": "BOSS", "not_on_map": true, "condition": ["regirock_door_open", "not:defeated_regirock"], "boss": {"id": 377, "level": 40, "name": "Regirock", "victory_flag": "defeated_regirock"}}, {"text": "ROUTE 111", "action": "EXIT", "target_area": "HOENN_ROUTE_111", "condition": "can_exit"}], "next_area": "HOENN_ROUTE_111"},
-    "HOENN_ISLAND_CAVE": {"area_type": "dungeon", "route_name": "Island Cave", "region": "HOENN", "battle_type": "cave", "wild_pool_percentages": "NO_WILD_INDOORS_PERCENTAGES", "min_rounds": 1, "trainer_pool": [], "route_menu": [{"text": "CHALLENGE REGICE", "action": "BOSS", "not_on_map": true, "condition": ["regice_door_open", "not:defeated_regice"], "boss": {"id": 378, "level": 40, "name": "Regice", "victory_flag": "defeated_regice"}}, {"text": "AWAKEN REGIGIGAS", "action": "BOSS", "flag_condition": "not island_cave_regigigas", "boss": {"id": 486, "name": "Regigigas", "victory_flag": "island_cave_regigigas", "lines": ["Regirock, Regice and Registeel react... Regigigas awakens!"]}, "condition": ["defeated_regice", "defeated_regirock", "defeated_registeel"], "not_on_map": true}, {"text": "ROUTE 105", "action": "EXIT", "target_area": "HOENN_ROUTE_105", "condition": "can_exit"}], "next_area": "HOENN_ROUTE_105"},
+    "HOENN_ISLAND_CAVE": {"area_type": "dungeon", "route_name": "Island Cave", "region": "HOENN", "battle_type": "cave", "wild_pool_percentages": "NO_WILD_INDOORS_PERCENTAGES", "min_rounds": 1, "trainer_pool": [], "route_menu": [{"text": "CHALLENGE REGICE", "action": "BOSS", "not_on_map": true, "condition": ["regice_door_open", "not:defeated_regice"], "boss": {"id": 378, "level": 40, "name": "Regice", "victory_flag": "defeated_regice"}}, {"text": "AWAKEN REGIGIGAS", "action": "BOSS", "flag_condition": "not island_cave_regigigas", "boss": {"id": 486, "name": "Regigigas", "victory_flag": "island_cave_regigigas", "lines": ["Regirock, Regice and Registeel react... Regigigas awakens!"]}, "condition": ["party_has:377", "party_has:378", "party_has:379"], "not_on_map": true}, {"text": "ROUTE 105", "action": "EXIT", "target_area": "HOENN_ROUTE_105", "condition": "can_exit"}], "next_area": "HOENN_ROUTE_105"},
     "HOENN_ANCIENT_TOMB": {"area_type": "dungeon", "route_name": "Ancient Tomb", "region": "HOENN", "battle_type": "cave", "wild_pool_percentages": "NO_WILD_INDOORS_PERCENTAGES", "min_rounds": 1, "trainer_pool": [], "route_menu": [{"text": "CHALLENGE REGISTEEL", "action": "BOSS", "not_on_map": true, "condition": ["registeel_door_open", "not:defeated_registeel"], "boss": {"id": 379, "level": 40, "name": "Registeel", "victory_flag": "defeated_registeel"}}, {"text": "ROUTE 120", "action": "EXIT", "target_area": "HOENN_ROUTE_120", "condition": "can_exit"}], "next_area": "HOENN_ROUTE_120"},
     "HOENN_SS_TIDAL": {
       "ferry": {"SLATEPORT_CITY": "LILYCOVE_CITY", "LILYCOVE_CITY": "SLATEPORT_CITY", "HOENN_BATTLE_FRONTIER": "SLATEPORT_CITY"}, "area_type": "dungeon",
@@ -895,7 +895,7 @@
         {"text": "Soaring in the Sky", "target_area": "HOENN_SOARING_IN_THE_SKY", "condition": "has_item:EON_FLUTE"},
         {"text": "Route 127", "target_area": "HOENN_ROUTE_127", "condition": "has_item:HM_SURF"}
       ],
-      "explore_options": [{"text": "Steven's House", "door": "steven", "action": "EVENT", "color": "GOLD", "flag_condition": "not got_metagrossite", "event": {"lines": ["Steven left a stone on his table, with a note: \"For you, my friend.\"", "You found the METAGROSSITE!"], "gift_item": {"METAGROSSITE": 1}, "flag": "got_metagrossite"}}, 
+      "explore_options": [{"text": "Steven's House", "door": "steven", "action": "EVENT", "event": {"lines": ["Steven's desk is covered in notes about rare stones from all over Hoenn."]}}, 
         {"text": "Heal", "action": "HEAL"},
         {"text": "Shop", "action": "SHOP"},
         {"text": "Gym", "action": "GYM"},
@@ -948,12 +948,12 @@
         "gym": ["hoenn_elite_sidney.png", "hoenn_elite_phoebe.png", "hoenn_elite_glacia.png", "hoenn_elite_drake.png", "hoenn_champion.png"]
       },
       "has_gym": true,
-      "gym": {"trainers": [{"name": "Sidney", "class": "ELITE_FOUR", "sprite": "em_tp_36.png", "team": [262, 275, 332, 319, 359], "levels": [50, 50, 50, 50, 52], "rewards": {"balls": 15}, "movesets": {"262": ["CRUNCH", "TAKE-DOWN", "SAND-ATTACK", "ROAR"], "332": ["FEINT-ATTACK", "NEEDLE-ARM", "COTTON-SPORE", "LEECH-SEED"], "275": ["FAKE-OUT", "EXTRASENSORY", "DOUBLE-TEAM", "SWAGGER"], "319": ["SURF", "CRUNCH", "SLASH", "SWAGGER"], "359": ["SWORDS-DANCE", "SLASH", "AERIAL-ACE", "SNATCH"]}, "rematch": {"team": [559, 275, 319, 571, 630, 359], "levels": [70, 70, 70, 70, 70, 72]}}, {"name": "Phoebe", "class": "ELITE_FOUR", "sprite": "em_tp_37.png", "team": [356, 354, 302, 354, 477], "levels": [51, 51, 51, 51, 53], "rewards": {"balls": 15}, "movesets": {"356": ["SHADOW-PUNCH", "CONFUSE-RAY", "CURSE", "PROTECT"], "354": ["SHADOW-BALL", "GRUDGE", "WILL-O-WISP", "FEINT-ATTACK"], "302": ["SHADOW-BALL", "DOUBLE-TEAM", "NIGHT-SHADE", "FEINT-ATTACK"]}, "rematch": {"team": [354, 429, 426, 609, 477, 302], "levels": [71, 71, 71, 71, 71, 73]}}, {"name": "Glacia", "class": "ELITE_FOUR", "sprite": "em_tp_38.png", "team": [362, 478, 362, 478, 365], "levels": [52, 52, 52, 52, 54], "rewards": {"balls": 15}, "movesets": {"362": ["LIGHT-SCREEN", "CRUNCH", "ICY-WIND", "ICE-BEAM"], "365": ["SURF", "BODY-SLAM", "ICE-BEAM", "SHEER-COLD"]}, "rematch": {"team": [460, 614, 478, 584, 365, 362], "levels": [72, 72, 72, 72, 72, 74]}}, {"name": "Drake", "class": "ELITE_FOUR", "sprite": "em_tp_39.png", "team": [334, 330, 230, 330, 373], "levels": [53, 53, 53, 53, 55], "rewards": {"balls": 15}, "movesets": {"334": ["DOUBLE-EDGE", "DRAGONBREATH", "DRAGON-DANCE", "AERIAL-ACE"], "330": ["FLAMETHROWER", "CRUNCH", "DRAGONBREATH", "EARTHQUAKE"], "373": ["FLAMETHROWER", "DRAGON-CLAW", "ROCK-SLIDE", "CRUNCH"]}, "rematch": {"team": [334, 691, 230, 330, 612, 373], "levels": [73, 73, 73, 73, 73, 75]}}], "leader": {"name": "Steven", "class": "CHAMPION", "sprite": "steven.png", "team": [227, 344, 306, 346, 348, 376], "levels": [57, 57, 57, 57, 57, 59], "rewards": {"balls": 25, "NATIONAL_DEX": 1}, "victory_flag": "beat_hoenn_champion", "mega": 376, "dialogue": {"intro": ["Steven: I knew you'd make it here. Now show me everything you've got!", "Let's see if your bond with your Pokemon outshines my Mega Metagross!"], "player_won": ["Congratulations! You are the new Hoenn Champion!"], "player_lost": ["A fine battle. Come back stronger, my friend."]}, "movesets": {"227": ["TOXIC", "AERIAL-ACE", "SPIKES", "STEEL-WING"], "346": ["GIGA-DRAIN", "ANCIENT-POWER", "INGRAIN", "CONFUSE-RAY"], "344": ["REFLECT", "LIGHT-SCREEN", "ANCIENT-POWER", "EARTHQUAKE"], "348": ["WATER-PULSE", "ANCIENT-POWER", "AERIAL-ACE", "SLASH"], "306": ["THUNDER", "EARTHQUAKE", "SOLAR-BEAM", "DRAGON-CLAW"], "376": ["EARTHQUAKE", "PSYCHIC", "METEOR-MASH", "SHADOW-BALL"]}, "rematch": {"team": [227, 344, 703, 142, 306, 376], "levels": [77, 77, 77, 77, 77, 79]}}, "requirements": {"badges": 8, "fail_text": ["The guards at the Pokemon League stop you.", "Only Trainers with all 8 Hoenn Badges who made it through Victory Road may enter!"], "flags": ["defeated_wally_victory"]}},
+      "gym": {"trainers": [{"name": "Sidney", "class": "ELITE_FOUR", "sprite": "em_tp_36.png", "team": [262, 275, 332, 319, 359], "levels": [50, 50, 50, 50, 52], "rewards": {"balls": 15}, "movesets": {"262": ["CRUNCH", "TAKE-DOWN", "SAND-ATTACK", "ROAR"], "332": ["FEINT-ATTACK", "NEEDLE-ARM", "COTTON-SPORE", "LEECH-SEED"], "275": ["FAKE-OUT", "EXTRASENSORY", "DOUBLE-TEAM", "SWAGGER"], "319": ["SURF", "CRUNCH", "SLASH", "SWAGGER"], "359": ["SWORDS-DANCE", "SLASH", "AERIAL-ACE", "SNATCH"]}, "rematch": {"team": [559, 275, 319, 571, 630, 359], "levels": [70, 70, 70, 70, 70, 72], "mega": 359}}, {"name": "Phoebe", "class": "ELITE_FOUR", "sprite": "em_tp_37.png", "team": [356, 354, 302, 354, 477], "levels": [51, 51, 51, 51, 53], "rewards": {"balls": 15}, "movesets": {"356": ["SHADOW-PUNCH", "CONFUSE-RAY", "CURSE", "PROTECT"], "354": ["SHADOW-BALL", "GRUDGE", "WILL-O-WISP", "FEINT-ATTACK"], "302": ["SHADOW-BALL", "DOUBLE-TEAM", "NIGHT-SHADE", "FEINT-ATTACK"]}, "rematch": {"team": [354, 429, 426, 609, 477, 302], "levels": [71, 71, 71, 71, 71, 73], "mega": 302}}, {"name": "Glacia", "class": "ELITE_FOUR", "sprite": "em_tp_38.png", "team": [362, 478, 362, 478, 365], "levels": [52, 52, 52, 52, 54], "rewards": {"balls": 15}, "movesets": {"362": ["LIGHT-SCREEN", "CRUNCH", "ICY-WIND", "ICE-BEAM"], "365": ["SURF", "BODY-SLAM", "ICE-BEAM", "SHEER-COLD"]}, "rematch": {"team": [460, 614, 478, 584, 365, 362], "levels": [72, 72, 72, 72, 72, 74], "mega": 362}}, {"name": "Drake", "class": "ELITE_FOUR", "sprite": "em_tp_39.png", "team": [334, 330, 230, 330, 373], "levels": [53, 53, 53, 53, 55], "rewards": {"balls": 15}, "movesets": {"334": ["DOUBLE-EDGE", "DRAGONBREATH", "DRAGON-DANCE", "AERIAL-ACE"], "330": ["FLAMETHROWER", "CRUNCH", "DRAGONBREATH", "EARTHQUAKE"], "373": ["FLAMETHROWER", "DRAGON-CLAW", "ROCK-SLIDE", "CRUNCH"]}, "rematch": {"team": [334, 691, 230, 330, 612, 373], "levels": [73, 73, 73, 73, 73, 75], "mega": 373}}], "leader": {"name": "Steven", "class": "CHAMPION", "sprite": "steven.png", "team": [227, 344, 306, 346, 348, 376], "levels": [57, 57, 57, 57, 57, 59], "rewards": {"balls": 25, "NATIONAL_DEX": 1}, "victory_flag": "beat_hoenn_champion", "mega": 376, "dialogue": {"intro": ["Steven: I knew you'd make it here. Now show me everything you've got!", "Let's see if your bond with your Pokemon outshines my Mega Metagross!"], "player_won": ["Congratulations! You are the new Hoenn Champion!"], "player_lost": ["A fine battle. Come back stronger, my friend."]}, "movesets": {"227": ["TOXIC", "AERIAL-ACE", "SPIKES", "STEEL-WING"], "346": ["GIGA-DRAIN", "ANCIENT-POWER", "INGRAIN", "CONFUSE-RAY"], "344": ["REFLECT", "LIGHT-SCREEN", "ANCIENT-POWER", "EARTHQUAKE"], "348": ["WATER-PULSE", "ANCIENT-POWER", "AERIAL-ACE", "SLASH"], "306": ["THUNDER", "EARTHQUAKE", "SOLAR-BEAM", "DRAGON-CLAW"], "376": ["EARTHQUAKE", "PSYCHIC", "METEOR-MASH", "SHADOW-BALL"]}, "rematch": {"team": [227, 344, 703, 142, 306, 376], "levels": [77, 77, 77, 77, 77, 79]}}, "requirements": {"badges": 8, "fail_text": ["The guards at the Pokemon League stop you.", "Only Trainers with all 8 Hoenn Badges who made it through Victory Road may enter!"], "flags": ["defeated_wally_victory"]}},
       "travel_options": [
         { "text": "Victory Road", "target_area": "HOENN_VICTORY_ROAD" },
         { "text": "Route 128", "target_area": "HOENN_ROUTE_128" }
       ],
-      "explore_options": [{"text": "A Glinting Stone: Mewtwonite Y", "action": "EVENT", "color": "GOLD", "flag_condition": "not got_mewtwonite_y", "event": {"lines": ["Something glints on the ground... It's a Mega Stone!", "You found the MEWTWONITE Y!"], "gift_item": {"MEWTWONITE_Y": 1}, "flag": "got_mewtwonite_y"}}, {"text": "Heal", "action": "HEAL"}, {"text": "CHALLENGE LEAGUE", "door": "league", "action": "GYM"}],
+      "explore_options": [{"text": "A Glinting Stone: Metagrossite", "action": "EVENT", "color": "GOLD", "condition": "delta_episode_cleared", "flag_condition": "not got_metagrossite", "event": {"lines": ["Something glints on the floor... It's a Mega Stone!", "You found the METAGROSSITE!"], "gift_item": {"METAGROSSITE": 1}, "flag": "got_metagrossite"}}, {"text": "A Glinting Stone: Mewtwonite Y", "action": "EVENT", "color": "GOLD", "flag_condition": "not got_mewtwonite_y", "event": {"lines": ["Something glints on the ground... It's a Mega Stone!", "You found the MEWTWONITE Y!"], "gift_item": {"MEWTWONITE_Y": 1}, "flag": "got_mewtwonite_y"}}, {"text": "Heal", "action": "HEAL"}, {"text": "CHALLENGE LEAGUE", "door": "league", "action": "GYM"}],
       "next_area": "HOENN_VICTORY_ROAD",
       "on_enter_event": null
     },
@@ -963,44 +963,7 @@
       "battle_type": "grass",
       "wild_pool_percentages": "HOENN_ROUTE_101_PERCENTAGES",
       "min_rounds": 2,
-      "trainer_pool": [
-        { "rematch": {"source": "Emerald", "tiers": [{"team": [262], "levels": [27]}, {"team": [277, 262], "levels": [28, 30]}, {"team": [277, 264, 262], "levels": [31, 29, 33]}, {"team": [277, 264, 262], "levels": [34, 32, 36]}], "needs": {"badges": 5}},
-          "name": "Youngster Calvin",
-          "class": "YOUNGSTER",
-          "sprite": "em_tp_53.png",
-          "team": [261],
-          "rewards": { "balls": 2 },
-          "dialogue": {
-            "intro": ["I'm practicing for my first gym battle!"],
-            "player_won": ["I need more practice..."],
-            "player_lost": ["I'm ready for Roxanne!"]
-          }
-        },
-        {
-          "name": "Lass Tiana",
-          "class": "LASS",
-          "sprite": "em_tp_77.png",
-          "team": [263],
-          "rewards": { "balls": 2 },
-          "dialogue": {
-            "intro": ["Have you seen Professor Birch?"],
-            "player_won": ["You're very helpful!"],
-            "player_lost": ["Professor! Help!"]
-          }
-        },
-        {
-          "name": "Bug Catcher Rick",
-          "class": "BUG_CATCHER",
-          "sprite": "em_tp_73.png",
-          "team": [265, 265],
-          "rewards": { "balls": 2 },
-          "dialogue": {
-            "intro": ["My bugs are small but fast!"],
-            "player_won": ["Too fast for me!"],
-            "player_lost": ["The forest is ours!"]
-          }
-        }
-      ],
+      "trainer_pool": [],
       "route_menu": [
         { "text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers" },
         { "text": "LITTLEROOT TOWN", "action": "EXIT", "target_area": "LITTLEROOT_TOWN", "condition": "can_exit" },
@@ -1265,8 +1228,8 @@
         },
         {"name": "Swimmer Beth", "class": "SWIMMER", "sprite": "em_tp_66.png", "team": [279], "levels": [27], "rewards": {"balls": 3}},
         {"name": "Sis & Bro Lisa & Ray", "class": "SWIMMER", "sprite": "em_tp_80.png", "team": [118, 341], "levels": [27, 26], "rewards": {"balls": 3}, "battle_options": {"double": true}},
-        {"name": "Scuba Diver Keaton", "class": "PKMN_TRAINER", "sprite": "em_tp_3.png", "team": [320, 321], "levels": [38, 40], "rewards": {"balls": 3}},
-        {"name": "Free Diver Hollie", "class": "PKMN_TRAINER", "sprite": "em_tp_3.png", "team": [171], "levels": [41], "rewards": {"balls": 3}}
+        {"name": "Scuba Diver Keaton", "class": "PKMN_TRAINER", "sprite": "sd_scubadiver.png", "team": [320, 321], "levels": [38, 40], "rewards": {"balls": 3}},
+        {"name": "Free Diver Hollie", "class": "PKMN_TRAINER", "sprite": "sd_freediver.png", "team": [171], "levels": [41], "rewards": {"balls": 3}}
       ],
       "route_menu": [
         { "text": "BATTLE TRAINER", "action": "TRAINER", "condition": "can_battle" },
@@ -1552,7 +1515,7 @@
       ],
       "next_area": "HOENN_ROUTE_112",
       "region": "HOENN",
-      "weather": "SAND",
+      "weather": "SAND", "weather_zone": [[8, 37, 39, 61], [15, 62, 39, 104]],
       "horde_pool_percentages": "HOENN_ROUTE_111_HORDE_PERCENTAGES",
       "horde_rate": 0.1,
       "horde_levels": [11, 11]
@@ -1908,7 +1871,7 @@
       ],
       "next_area": "FORTREE_CITY",
       "region": "HOENN",
-      "weather": "RAIN",
+      "feebas_tiles": {"one_in": 70, "chance": 50}, "weather": "RAIN",
         "on_enter_event": null,
         "horde_pool_percentages": "HOENN_ROUTE_119_HORDE_PERCENTAGES",
         "horde_rate": 0.1,
@@ -3479,9 +3442,9 @@
   "HOENN_ROUTE_118_OLD_ROD_PERCENTAGES": {"72": 35, "129": 65},
   "HOENN_ROUTE_118_SURF_PERCENTAGES": {"72": 65, "278": 30, "279": 5},
   "HOENN_ROUTE_119_PERCENTAGES": {"44": 40, "264": 40, "352": 5, "357": 15},
-  "HOENN_ROUTE_119_SUPER_ROD_PERCENTAGES": {"318": 60, "319": 35, "349": 5},
-  "HOENN_ROUTE_119_GOOD_ROD_PERCENTAGES": {"129": 60, "318": 35, "349": 5},
-  "HOENN_ROUTE_119_OLD_ROD_PERCENTAGES": {"72": 35, "129": 60, "349": 5},
+  "HOENN_ROUTE_119_SUPER_ROD_PERCENTAGES": {"318": 60, "319": 35},
+  "HOENN_ROUTE_119_GOOD_ROD_PERCENTAGES": {"129": 60, "318": 35},
+  "HOENN_ROUTE_119_OLD_ROD_PERCENTAGES": {"72": 35, "129": 60},
   "HOENN_ROUTE_119_SURF_PERCENTAGES": {"72": 65, "278": 30, "279": 5},
   "HOENN_ROUTE_120_PERCENTAGES": {"44": 80, "264": 80, "352": 10, "357": 20, "359": 10},
   "HOENN_ROUTE_120_SUPER_ROD_PERCENTAGES": {"339": 200},

@@ -72,6 +72,12 @@ class RouteLive:
             _f = _lc.feet(_c)
             if abs(_f[0] - fx) < 1e-6 and abs(_f[1] - fy) < 1e-6:
                 return _lc.height(_c)
+        if getattr(self, "_air", None):   # (you, in the air on Paldea's ride: src/world/paldea_rides.py)
+            from src.world import paldea_rides as _prd
+            _a = _prd.air(self)
+            _f = _prd.feet(self, _a) if _a else (None, None)
+            if _a and abs(_f[0] - fx) < 1e-6 and abs(_f[1] - fy) < 1e-6:
+                return _prd.height(self, _a)
         sc, cam = self._dl_live()
         lift, k = cam.get("lift") or [], float(cam.get("lift_k") or 1.0) or 1.0
         base = float(cam.get("base") or 0.0)
@@ -104,6 +110,10 @@ class RouteLive:
             from src.world import ladder_climb as _lc
             return _lc.feet(self._climb)
         from src.states.overworld.dungeon import STEP_FRAMES
+        from src.world import paldea_rides as _prd   # (in the air over a steep face, on Paldea's ride: 12-12)
+        _air = _prd.air(self)
+        if _air:
+            return _prd.feet(self, _air)
         k = 1 - self.anim / STEP_FRAMES if self.anim > 0 else 1
         (fx, fy), (tx, ty) = (self.anim_from if self.anim > 0 else self.run.player), self.run.player
         from src.world import free_move as _fm   # (off the grid: src/world/free_move.py)
@@ -312,6 +322,9 @@ class RouteLive:
                 put(self._actor_img("mon:362", _third.facing(_gf, getattr(self, "_dl_yaw", None)), pygame.time.get_ticks() // 160), _gx, _gy, tall=1.5)
         # you, with your lead Pokemon a step behind (a hop over a ledge: up and down again)
         k = 1 - self.anim / STEP_FRAMES if self.anim > 0 else 1
+        if getattr(self, "_air", None):   # (in the air on Paldea's ride)
+            from src.world import paldea_rides as _prd
+            k = _prd.part(self) if _prd.air(self) else k
         mfx, mfy = self._dl_feet()
         hop = math.sin(math.pi * k) * 0.55 if self.hop and self.anim > 0 else 0.0
         _keep = self.facing
@@ -324,7 +337,7 @@ class RouteLive:
         surfing = self._on_surf() or (self.anim > 0 and self._on_surf(self.anim_from))
         _water = surfing
         from src.world import rides as _rides
-        if surfing and _rides.active(self) in _rides.WATER:   # (12-02: your own ride Pokemon: you on it is your picture)
+        if surfing and _rides.swimming(_rides.active(self)):   # (12-02: your own ride Pokemon: you on it is your picture)
             surfing = False
             lead = None
         if surfing and me is not None:   # (on the water you ride your Pokemon, as the flat map draws it: 11-22, the Johto

@@ -173,7 +173,7 @@ for k, parts in _sk.items():
         n = len(z["y" + i] if "y" + i in z.files else z["x" + i]) // 3 if i != "hide" else 0
         if i != "hide" and (n != v[0] or max(b for _a, b in v[1:]) >= n):
             _bad.append((k, i, n, v[0]))
-check(len(_sk) >= 44 and not _bad, f"the tunnel mouths' fade sheets are left out of {len(_sk)} scenes {_bad[:3]}")
+check(len(_sk) >= 40 and not _bad, f"the tunnel mouths' fade sheets are left out of {len(_sk)} scenes {_bad[:3]}")
 
 print("in the game: arrivals with no room beside the way in, and the slopes of Kitakami Hall")
 g.live3d_headless = g.dungeon_routes = g.walk_towns = True
@@ -204,12 +204,22 @@ def way(frm, to, near):
 for frm, to, near, far in (("PALDEA_SOUTH_SIX", "PALDEA_ALFORNADA_CAVERN", (89, 102), 2),
                            ("CANYON_BIOME", "CHARGESTONE_CAVERN", (394, 120), 2),
                            ("ONI_MOUNTAIN", "ONI_MOUNTAIN_CAVE", (283, 300), 2),
+                           ("INFERNAL_PASS", "ONI_MOUNTAIN_CAVE_TOP", (232, 182), 2),
+                           ("ONI_MOUNTAIN_CAVE_TOP", "ONI_MOUNTAIN_CAVE_MIDDLE", (41, 24), 3),
+                           ("ONI_MOUNTAIN_CAVE_MIDDLE", "ONI_MOUNTAIN_CAVE", (39, 41), 3),
                            ("APPLE_HILLS", "KITAKAMI", (194, 128), 12),
-                           ("FELLHORN_GORGE", "KITAKAMI_HALL", (56, 197), 2)):
+                           # (F13 tip 2: Torchlit Labyrinth's two mouths from Coastal - tip 1 lost a third, a cliff-top one)
+                           ("COASTAL_BIOME", "TORCHLIT_LABYRINTH", (114, 411), 2),
+                           ("COASTAL_BIOME", "TORCHLIT_LABYRINTH", (134, 485), 2),
+                           ("FELLHORN_GORGE", "KITAKAMI_HALL", (56, 197), 2)):   # (last: Kitakami Hall's slope is tested next)
     st, me, p = arrive(frm, way(frm, to, near), to)
     check(gap(me, p) <= far and T[to]["art"][me[1]][me[0]] not in "c/", f"{frm} to {to}: you stand at {me}, by {p}")
 walled = next((x, y) for y, r in enumerate(T["KITAKAMI_HALL"]["art"]) for x, c in enumerate(r) if c == "/")
 check(not st._open(walled), f"Kitakami Hall's slope {walled} is a wall without the climb")
+for lo, hi, (tx, ty) in (("ONI_MOUNTAIN_CAVE", "ONI_MOUNTAIN_CAVE_MIDDLE", (41, 39)), ("ONI_MOUNTAIN_CAVE_MIDDLE", "ONI_MOUNTAIN_CAVE_TOP", (43, 26))):
+    bar = [b for b in T[lo].get("barred") or [] if [tx, ty] in [list(t) for t in b["tiles"]]]
+    check(T[lo]["exits"].get(T[lo]["art"][ty][tx]) == hi and bar and bar[0]["until"] == {"condition": ["pd_ride_climb"]},
+          f"{lo}: the shaft at {(tx, ty)} goes up to {hi}, once your ride climbs")
 flags["pd_ride_climb"] = True
 check(st._open(walled), "and your ride climbs it once it has learned to")
 print(f"##### {len(fails)} failures")

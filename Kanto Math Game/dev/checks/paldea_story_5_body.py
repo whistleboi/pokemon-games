@@ -57,14 +57,17 @@ def run_barrage(n=40000):
     return False
 
 
+HIM = ("sheet:pd_clavell_scarlet.png", "sheet:pd_clavell_violet.png")   # (Mr. Walksabout: Clavell's own sheet, F13 12-12)
+
+
 def walksabout(st):
     return [k for k, o in st.people.items() for c in _opts(o)
-            if isinstance(c, dict) and c.get("_look") == "sheet:kx_gentleman.png" and st._shown(c)]
+            if isinstance(c, dict) and c.get("text") == "Passerby" and c.get("_look") in HIM and st._shown(c)]
 
 
 def crowd(st):
     return [k for k, o in st.people.items() for c in _opts(o)
-            if isinstance(c, dict) and c.get("text") in ("Passerby", "Pokemon") and c.get("_look") != "sheet:kx_gentleman.png"
+            if isinstance(c, dict) and c.get("text") in ("Passerby", "Pokemon") and c.get("_look") not in HIM
             and st._shown(c)]
 
 
