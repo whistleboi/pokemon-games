@@ -450,10 +450,14 @@ class RouteActions:
         # below the level it evolves at.
         area_key = self.game.story_manager.current_area_key
         level = max(levels.wild_level(self.game, area_key), {"OLD_ROD": 5, "GOOD_ROD": 10, "SUPER_ROD": 15}[rod])
-        pid = evolution.suited_to_level(self.game, int(p_id_str), level)
+        _rod_kind = rod.split("_")[0].lower()   # ("old" / "good" / "super")
+        own = levels.slot_level(self.game, area_key, int(p_id_str), _rod_kind)   # (the place's own game's level for that rod's slot:
+        if own:                                                                  #  FireRed's, Jordan 12-13)
+            level = own
+        pid = int(p_id_str) if own else evolution.suited_to_level(self.game, int(p_id_str), level)
         raw = self.game.loader.fetch_specific(pid)
         pokemon = Pokemon(raw, self.game.assets, size_mult=3.125)
-        levels.set_wild(self.game, pokemon, area_key)
+        levels.set_wild(self.game, pokemon, area_key, kind=_rod_kind)
         if not levels.is_legendary(pokemon.id):
             pokemon.level = level
             pokemon.current_hp = pokemon.get_max_hp()

@@ -1854,7 +1854,7 @@ class WalkTownState(TownWalkUps, CityState):
             self.flash("Your Pokemon used Rock Smash! The rock crumbled away.", 90)
             return False
         mon = Pokemon(raw, self.game.assets, size_mult=3.125)
-        levels.set_wild(self.game, mon, self.area_key)
+        levels.set_wild(self.game, mon, self.area_key, kind="smash")
         self.game.data.mark_seen(mon.id)
         _feats.note(self.game.story_manager, "finds")
         _feats.note(self.game.story_manager, "smash")
@@ -1925,7 +1925,7 @@ class WalkTownState(TownWalkUps, CityState):
         if not raw:
             return False
         mon = Pokemon(raw, self.game.assets, size_mult=3.125)
-        levels.set_wild(self.game, mon, self.area_key)
+        levels.set_wild(self.game, mon, self.area_key, kind="land")
         if patch and patch.get("levels"):
             mon.level = random.randint(int(patch["levels"][0]), int(patch["levels"][-1]))
             mon.current_hp = mon.get_max_hp()
@@ -1954,7 +1954,7 @@ class WalkTownState(TownWalkUps, CityState):
         if not raw:
             return None
         mon = Pokemon(raw, self.game.assets, size_mult=3.125)
-        levels.set_wild(self.game, mon, level_key)
+        levels.set_wild(self.game, mon, level_key, kind="surf")
         return mon
 
     def _fishing_pool(self, rod):
