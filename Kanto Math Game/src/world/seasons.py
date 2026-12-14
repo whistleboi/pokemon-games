@@ -118,6 +118,12 @@ def area_weather(game, area_key, date=None):
         forced = str(forced).upper()
         return forced if forced in WEATHERS else None
 
+    if area.get("weather_yearly"):   # (Platinum's five places with weather by the date: yearly_weather.py, Sinnoh G3 12-13)
+        from src.world import yearly_weather
+        if area.get("weather_zone") and not in_weather_zone(game, area_key, area):
+            return None
+        return yearly_weather.weather(area["weather_yearly"], date)
+
     fixed = str(area.get("weather") or "").upper()
     if fixed == "RANDOM":
         weights = dict(RANDOM_BASE_WEIGHTS)
@@ -222,6 +228,11 @@ def region_weathers(game, region, date=None):
             found.update(WEATHERS)
         elif fixed in WEATHERS:
             found.add(fixed)
+        if area.get("weather_yearly"):
+            from src.world import yearly_weather
+            w = yearly_weather.weather(area["weather_yearly"], date or today())
+            if w:
+                found.add(w)
         forced = str((area.get("season_weather") or {}).get(season) or "").upper()
         if forced in WEATHERS:
             found.add(forced)
