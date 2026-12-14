@@ -419,6 +419,7 @@ APRICORN_BALL = {"RED_APRICORN": "LEVEL_BALL", "BLU_APRICORN": "LURE_BALL", "YLW
                  "PNK_APRICORN": "LOVE_BALL", "WHT_APRICORN": "FAST_BALL", "BLK_APRICORN": "HEAVY_BALL"}
 APRICORNS = {k: {"price": 40, "text": f"A {k.split('_')[0].title().replace('Blu', 'Blue').replace('Ylw', 'Yellow').replace('Grn', 'Green').replace('Pnk', 'Pink').replace('Wht', 'White').replace('Blk', 'Black')} Apricorn. Kurt in Azalea Town makes it into a {APRICORN_BALL[k].replace('_', ' ').title()}."}
              for k in APRICORN_BALL}
+APRICORNS["EXPN_CARD"] = {"text": "A card for the Pokegear radio: it picks up Kanto's stations, the Poke Flute channel too. From Lavender's Radio Tower."}
 APRICORNS["RADIO_CARD"] = {"text": "A card for the Pokegear: it lets you listen to the radio. Won in Goldenrod's Radio Tower quiz."}
 APRICORNS["POKEGEAR"] = {"text": "Mom's gift: a phone (and, with its cards, a Town Map and a radio). Open it from the MENU."}
 APRICORNS["MAP_CARD"] = {"text": "A card for the Pokegear: it loads the Town Map. A gift from Cherrygrove's Guide Gent."}

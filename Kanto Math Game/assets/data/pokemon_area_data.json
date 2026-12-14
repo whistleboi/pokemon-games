@@ -98,7 +98,7 @@
       "BURN_DRIVE", "DOUSE_DRIVE", "CHILL_DRIVE", "SHOCK_DRIVE",
       "TRI_PASS", "RAINBOW_PASS", "RUBY", "SAPPHIRE", "OLD_SEA_MAP",
       "PINKAN_PERMIT", "FIRE_TREASURE", "ICE_TREASURE", "LIGHTNING_TREASURE",
-      "SS_TICKET", "MACHINE_PART", "LOST_ITEM", "PASS", "RED_SCALE", "GS_BALL", "CLEAR_BELL", "BERRY_POTS", "SHINY_CHARM",
+      "SS_TICKET", "MACHINE_PART", "EXPN_CARD", "LOST_ITEM", "PASS", "RED_SCALE", "GS_BALL", "CLEAR_BELL", "BERRY_POTS", "SHINY_CHARM",
       "HM_CUT", "HM_DEFOG", "HM_DIVE", "HM_FLASH", "HM_FLY", "HM_ROCK_CLIMB", "HM_ROCK_SMASH", "HM_STRENGTH", "HM_SURF", "HM_WATERFALL", "HM_WHIRLPOOL",
       "TEA", "DIPLOMA", "GLASS_ORNAMENT", "MAGMA_SUIT", "AQUA_SUIT", "WAILMER_DOLL", "SECRET_KEY", "ROCKY_HELMET", "SILPH_SCOPE", "HELIX_FOSSIL", "DOME_FOSSIL", 
       "OLD_AMBER", "ARMOR_FOSSIL", "SKULL_FOSSIL", "ROOT_FOSSIL", "CLAW_FOSSIL", "OLD_ROD",
@@ -686,7 +686,7 @@
         {"text": "Route 1", "target_area": "KANTO_ROUTE_1", "flag_condition": "received_starter_kanto"},
         {"text": "Route 21", "target_area": "KANTO_ROUTE_21", "item_condition": "HM_SURF"}
       ],
-      "explore_options": [{"text": "Daisy", "action": "EVENT", "door": "rival", "event": {"lines": ["Daisy: Hi there! My little brother is off training again.", "Whenever your Pokemon look tired, a short rest makes all the difference. Good luck out there!"]}}, 
+      "explore_options": [{"text": "Daisy", "action": "EVENT", "door": "rival", "event": {"world": "leader_phone", "who": "RIVAL", "lines": ["Daisy: Hi there! My little brother is off training again.", "Whenever your Pokemon look tired, a short rest makes all the difference. Good luck out there!"]}}, 
         { "text": "Talk to Professor Oak", "action": "NPC", "target": "professor_oak" }, 
         { "text": "Talk to Mom", "action": "NPC", "target": "mom" },
         {"text": "Bulbasaur's Poke Ball", "action": "EVENT", "no_tag": true, "flag_condition": "not received_starter_kanto", "event": {"requires": ["kanto_lab_intro"], "fail": ["A Poké Ball sits on the table. It's Professor Oak's: better not touch it without asking."], "lines": ["This Poké Ball holds BULBASAUR, the Grass-type Pokémon.", "Professor Oak: Let's have a proper look at all three before you decide!"], "starter": "KANTO"}},
@@ -787,7 +787,7 @@
         { "text": "Shop", "action": "SHOP", "stock": ["POKE_BALLS", "SUPER_POTION", "POTION", "ANTIDOTE", "PARALYZE_HEAL", "AWAKENING", "BURN_HEAL", "ESCAPE_ROPE", "REPEL"] },
         { "text": "Gym", "action": "GYM" },
         { "text": "Bike Shop", "action": "BIKESHOP", "door": "bike" },
-            {"text": "Search the Gym's Pool", "action": "EVENT", "door": "gym", "color": "GOLD", "event": {"requires": ["heard_machine_part"], "lines": ["You search the bottom of the Cerulean Gym's pool...", "There's something shiny wedged between the tiles!"], "gift_item": {"MACHINE_PART": 1}, "flag": "got_machine_part"}, "flag_condition": "not got_machine_part", "condition": "heard_machine_part"}
+            {"text": "Search the Gym's Pool", "action": "EVENT", "door": "gym", "color": "GOLD", "event": {"requires": ["machine_part_grunt_beaten"], "lines": ["By the pool, next to the inflatable tube, there's something black...", "It's a part from a machine! The Power Plant's Machine Part!"], "gift_item": {"MACHINE_PART": 1}, "flag": "got_machine_part"}, "flag_condition": "not got_machine_part", "condition": "machine_part_grunt_beaten"}
         ],
       "trainer_pool": [],
       "on_enter_event": null, "wild_levels": {"kinds": {"surf": {"72": [[5, 10, 60], [10, 20, 30], [20, 30, 5], [30, 35, 4], [35, 40, 1]]}, "old": {"129": [[5, 5, 100]]}, "good": {"116": [[5, 15, 60]], "129": [[5, 15, 20]], "98": [[5, 15, 20]]}, "super": {"116": [[15, 25, 80], [25, 35, 4]], "130": [[15, 25, 15]], "54": [[25, 35, 1]], "79": [[25, 35, 1]], "98": [[15, 25, 80], [25, 35, 4]]}}}
@@ -875,7 +875,7 @@
         {"text": "Route 8", "target_area": "KANTO_ROUTE_8"},
         {"text": "Route 12", "target_area": "KANTO_ROUTE_12"}
       ],
-      "explore_options": [{"text": "Radio Tower", "action": "EVENT", "door": "radio", "condition": "power_plant_fixed", "event": {"lines": ["Director: Welcome to the Lavender Radio Tower! We're back on the air, thanks to you!", "Our first show: Math Quiz Hour! Here's a prize for our hero."], "gift_item": {"RARE_CANDY": 2}, "flag": "lavender_radio_visited", "done": ["Director: Tune in to Math Quiz Hour! Every answer counts!"]}}, 
+      "explore_options": [{"text": "Radio Tower", "action": "EVENT", "door": "radio", "condition": "power_plant_fixed", "event": {"lines": ["Director: Welcome to the Lavender Radio Tower! We're back on the air, thanks to you!", "Our first show: Math Quiz Hour! And for our hero, an EXPN Card.", "Slot it into your Pokegear and you'll pick up Kanto's stations, the Poke Flute channel too!", "Our Poke Flute tune can even wake a sleeping Pokemon..."], "gift_item": {"EXPN_CARD": 1, "RARE_CANDY": 2}, "flag": "lavender_radio_visited", "done": ["Director: Tune in to Math Quiz Hour! Every answer counts!"]}}, 
         { "text": "Heal", "action": "HEAL" },
         { "text": "Shop", "action": "SHOP", "stock": ["GREAT_BALL", "SUPER_POTION", "REVIVE", "ANTIDOTE", "PARALYZE_HEAL", "BURN_HEAL", "ICE_HEAL", "ESCAPE_ROPE", "SUPER_REPEL"] },
         { "text": "Talk to Mr. Fuji", "action": "NPC", "door": "fuji", "target": "mr_fuji" },
@@ -3020,8 +3020,8 @@
         { "text": "CHALLENGE ZAPDOS", "action": "BOSS", "condition": "boss_available", "color": "GOLD" },
         { "text": "EXIT TO ROUTE 10", "action": "EXIT", "target": "KANTO_ROUTE_10", "condition": "can_exit", "color": "RED" },
             {"text": "Trader", "action": "EVENT", "color": "GOLD", "event": {"requires": ["party_has:51"], "fail": ["Woman: Do you have a Dugtrio? I'd trade you my Magneton, Maggie, for one!"], "lines": ["Woman: A Dugtrio! Will you trade it for my Magneton? Take good care of Maggie!"], "trade": {"want": 51, "give": 82, "item": "METAL_COAT", "nickname": "MAGGIE"}, "flag": "power_plant_magneton_trade", "done": ["Woman: How is Maggie? My Dugtrio digs tunnels all over the plant!"]}},
-            {"text": "TALK TO THE MANAGER", "action": "EVENT", "color": "GOLD", "event": {"requires": ["visited_LAVENDER_TOWN"], "fail": ["Manager: The Power Plant feeds the Magnet Train between Saffron and Goldenrod.", "...If only somebody who'd been to both cities could help us."], "lines": ["Manager: Disaster! Someone stole the generator's Machine Part!", "Without it, Lavender's Radio Tower is dark, and the Magnet Train can't run!", "A suspicious man in black was seen near the Cerulean Gym...", "Please, find our Machine Part!"], "flag": "heard_machine_part", "done": ["Manager: Any sign of our Machine Part? Try the Cerulean Gym!"]}, "flag_condition": "not heard_machine_part"},
-            {"text": "RETURN THE MACHINE PART", "action": "EVENT", "color": "GOLD", "event": {"requires": ["has_item:MACHINE_PART"], "lines": ["Manager: You found it! That's our Machine Part!", "With this, the generator will run again. Lavender's Radio Tower is back on the air!", "Here, take these as thanks."], "take_item": {"MACHINE_PART": 1}, "gift_item": {"balls": 20}, "flag": "power_plant_fixed"}, "condition": "has_item:MACHINE_PART", "flag_condition": "not power_plant_fixed"},
+            {"text": "TALK TO THE MANAGER", "action": "EVENT", "color": "GOLD", "event": {"requires": ["visited_LAVENDER_TOWN"], "fail": ["Manager: The Power Plant feeds the Magnet Train between Saffron and Goldenrod.", "...If only somebody who'd been to both cities could help us."], "lines": ["Manager: Disaster! Someone stole the generator's Machine Part!", "Without it, Lavender's Radio Tower is dark, and the Magnet Train can't run!", "Word from Cerulean: a shady character was hanging around the Cerulean Gym...", "Please, find our Machine Part!"], "flag": "heard_machine_part", "done": ["Manager: Any sign of our Machine Part? Try the Cerulean Gym!"]}, "flag_condition": "not heard_machine_part"},
+            {"text": "RETURN THE MACHINE PART", "action": "EVENT", "color": "GOLD", "event": {"requires": ["has_item:MACHINE_PART"], "lines": ["Manager: You found it! That's our Machine Part!", "With this, the generator will run again. Lavender's Radio Tower is back on the air!", "Manager: Whirrr! Yes, it's running! Here, take this TM as thanks!", "TM023 is Charge Beam: a beam of electricity that can raise your Special Attack."], "take_item": {"MACHINE_PART": 1}, "gift_item": {"TM023": 1}, "flag": "power_plant_fixed"}, "condition": "has_item:MACHINE_PART", "flag_condition": "not power_plant_fixed"},
             {"text": "ITEM BALL", "action": "BOSS", "color": "GOLD", "flag_condition": "not pplant_electrode_1", "boss": {"id": 101, "level": 34, "name": "Electrode", "victory_flag": "pplant_electrode_1", "lines": ["It's a Poké Ball... No! It's an Electrode!"]}},
             {"text": "ITEM BALL ", "action": "BOSS", "color": "GOLD", "flag_condition": "not pplant_electrode_2", "boss": {"id": 101, "level": 34, "name": "Electrode", "victory_flag": "pplant_electrode_2", "lines": ["It's a Poké Ball... No! It's an Electrode!"]}}
         ],
