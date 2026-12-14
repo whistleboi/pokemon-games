@@ -2108,9 +2108,8 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
                                      [4, "Ortega: But... we'll see you again, right?"],
                                      [0, "Penny: Thanks for being my friends. You're my greatest treasure. ...Hasta la vistar."],
                                      [-1, "She'd been standing just outside their door. The next day, she left for Galar."]]},
-    "paldea_penny_tm": {"flag": "starfall_street_complete",   # (the school stairs: Penny pays you back)
-                        "lines": ["Penny: Hey. I... wanted to say thanks properly. Here. It's a strong one.",
-                                  "Penny: If you ever need a hand - with anything - just ask. I owe you."],
+    "paldea_penny_tm": {"flag": "starfall_street_complete",   # (the school stairs, after she runs up them: her thank-you)
+                        "lines": ["(Penny left something on the step: a TM, with a little star drawn on it.)"],
                         "gift_item": {"TM169": 1}},
     # ---- Batch 10 (paldea-2 12-08): The Way Home - the Zero Gate, Area Zero's four Research Stations, the Zero Lab, the
     # AI Professor and the other Koraidon; the ending (Bulbapedia's Area Zero and Zero Lab pages, IGN's The Way Home). The

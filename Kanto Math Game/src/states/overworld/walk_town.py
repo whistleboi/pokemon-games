@@ -3375,6 +3375,7 @@ class WalkTownState(TownWalkUps, CityState):
     def _draw_tags(self, screen, view, fonts, at, people, centre):
         """Over the map: the buildings' names, the ways out, who people are, gates, the dark, the weather, the guide (at(tile):
         where a tile is on screen: the flat picture's, or the live camera's)."""
+        _quiet = getattr(self, "no_tags", False)   # (drawn as a flashback's backdrop, story_scene: no tags or marker over the memory)
         # the buildings' names over their doors, who the people are, where the ways out go
         _named = []   # (a building with several door tiles, the Dept. Store's two: its name once)
         for spot, kind in sorted(self.doors.items()):
@@ -3387,7 +3388,7 @@ class WalkTownState(TownWalkUps, CityState):
                      or next((o.get("text", "") for o in self.area_data.get("explore_options", [])   #  for a kind: Galar's stadiums, 12-06)
                              if o.get("door") == kind and o.get("action") not in (None, "EVENT")), "").upper())
             if label:   # (a landmark or a place the story names; a plain house or room has no tag)
-                self._pill(screen, label, at(spot).centerx, at(spot).y - 6, fonts)
+                _quiet or self._pill(screen, label, at(spot).centerx, at(spot).y - 6, fonts)
         ways = {}
         for spot, target in self.exits.items():
             ways.setdefault(target, []).append(spot)
@@ -3397,20 +3398,20 @@ class WalkTownState(TownWalkUps, CityState):
             name = (self.game.loader.area_data.get("STORY_PROGRESSION", {}).get(target) or {}).get("route_name") or target
             if str(target).startswith(("OUT:", "ROOM:")):  # (a room's mat or stairs: no place of their own to name, no tag)
                 continue
-            self._pill(screen, str(name).upper(), at(t).centerx, at(t).centery + 10, fonts)
+            _quiet or self._pill(screen, str(name).upper(), at(t).centerx, at(t).centery + 10, fonts)
         from src.states.overworld.common import _fill_names
         taken = []  # (name tags that would sit on top of one another: the one with something to do is shown: a row of clerks)
         for spot, opt in sorted(people.items(), key=lambda kv: (kv[1].get("action") == "EVENT" and not (kv[1].get("event") or {}).get("battle"), kv[0])):
             if not important_person(opt):   # (townsfolk who only chat: no tag)
                 continue
-            self._pill(screen, _fill_names(self.game, opt.get("who") or opt.get("text", "")).upper()[:28], at(spot).centerx,  # ("who": the person, when the option says what they offer)
+            _quiet or self._pill(screen, _fill_names(self.game, opt.get("who") or opt.get("text", "")).upper()[:28], at(spot).centerx,  # ("who": the person, when the option says what they offer)
                        at(spot).y - 34, fonts, taken)
         if getattr(self, "turnstiles", None):
             self._draw_gates(screen, *self._origin())
         if getattr(self, "dark", None):
             self._draw_dark(screen, view, centre, at)
         self._draw_story_weather(screen, view)   # (outdoors the weather; in a room only its own look - G5's fog)
-        if not self._busy():
+        if not self._busy() and not _quiet:
             self._draw_guide(screen, at)
 
     @staticmethod
