@@ -42,7 +42,7 @@ def tutor_moves(obj, out):
 
 def main():
     moves = set()
-    for p in glob.glob(os.path.join("assets", "*_area_data.json")) + [os.path.join("assets", "data", "town_maps.json")]:
+    for p in glob.glob(os.path.join("assets", "data", "*_area_data.json")) + [os.path.join("assets", "data", "town_maps.json")]:
         tutor_moves(json.load(open(p, encoding="utf-8")), moves)
     rows = lambda n: csv.DictReader(open(os.path.join(CSV, n + ".csv"), encoding="utf-8"))
     name = {int(r["id"]): norm(r["identifier"]) for r in rows("moves")}
