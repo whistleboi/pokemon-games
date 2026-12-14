@@ -1721,7 +1721,7 @@
             "route_menu": [
                 {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
                 {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
-                {"text": "Waterfall Cave", "action": "NPC", "target": "giovanni", "condition": "has_8_johto_badges", "color": "GOLD", "is_boss_battle": true},
+                {"text": "Giovanni", "action": "EVENT", "condition": "celebi_past_tohjo", "color": "GOLD", "event": {"world": "celebi_trip", "step": "giovanni"}},
                 {"text": "Route 27", "action": "EXIT", "target_area": "KANTO_ROUTE_27", "condition": "can_exit", "color": "RED"},
                 {"text": "Route 26", "action": "EXIT", "target_area": "KANTO_ROUTE_26", "condition": ["can_exit", "has_item:HM_WATERFALL"], "color": "RED"},
                 {"text": "BLACK FLUTE", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_black_flute_tohjo_falls_d45r0101_23_12", "event": {"lines": ["A Black Flute, lying among the rocks."], "gift_item": {"BLACK_FLUTE": 1}, "flag": "got_black_flute_tohjo_falls_d45r0101_23_12"}}
@@ -1732,6 +1732,16 @@
             "day_pool_percentages": "JOHTO_TOHJO_FALLS_DAY_PERCENTAGES",
             "night_pool_percentages": "JOHTO_TOHJO_FALLS_NIGHT_PERCENTAGES",
             "surf_pool_percentages": "JOHTO_TOHJO_FALLS_SURF_PERCENTAGES"
+        },
+
+        "JOHTO_PAST_ROUTE_22": {
+            "region": "JOHTO",
+            "area_type": "dungeon",
+            "route_name": "Route 22 (three years ago)",
+            "battle_type": "field",
+            "min_rounds": 0,
+            "trainer_pool": [],
+            "route_menu": []
         },
 
         "JOHTO_ROUTE_29": {
