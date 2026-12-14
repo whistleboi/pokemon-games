@@ -288,4 +288,15 @@ answer(r)
 run(r)
 check(any(l.startswith("Hop's ") for l in lines()), f"the partner strikes after you ({[l for l in lines() if 'Hop' in l][:1]})")
 shot("06_raid_partner.png")
+print("10) after a wild double or a horde: healed only with a walking partner (12-14)")
+from src.states.battle_wild_double import WildDoubleBattleState
+from src.states.battle_horde import HordeBattleState
+hurt = mon(9, 60, ["TACKLE"])
+hurt.current_hp = 5
+story.player_team = [hurt]
+wd = WildDoubleBattleState(g, [mon(19, 5, ["GROWL"]), mon(16, 5, ["GROWL"])], AREA)
+check(not wd.battle_options.get("heal_after") and wd._partner_heal_lines() == [] and hurt.current_hp == 5,
+      f"a dark-grass double, no partner: no heal ({hurt.current_hp} HP)")
+hd = HordeBattleState(g, [mon(19, 5, ["GROWL"]) for _ in range(5)], AREA)
+check(hd._partner_heal_lines() == [] and hurt.current_hp == 5, "a horde: no heal")
 print(f"##### {fails} failures")
