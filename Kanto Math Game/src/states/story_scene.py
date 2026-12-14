@@ -43,7 +43,7 @@ END_MS = 4200
 
 
 def _front(game, sheet, h, row=0, frame=0):
-    """An overworld sheet's frame (4 x 4: rows down, left, right, up), cropped and scaled to height h in whole steps."""
+    """An overworld sheet's frame (4 x 4: rows down, left, right, up), cropped and scaled to height h."""
     try:
         img = pygame.image.load(char_sheet(game, sheet)).convert_alpha()
     except (pygame.error, OSError, TypeError):
@@ -53,8 +53,8 @@ def _front(game, sheet, h, row=0, frame=0):
     box = cell.get_bounding_rect()
     if box.w and box.h:
         cell = cell.subsurface(box)
-    k = max(1, round(h / max(1, cell.get_height())))
-    return pygame.transform.scale(cell, (cell.get_width() * k, cell.get_height() * k))
+    k = h / max(1, cell.get_height())   # (every figure the same height, whatever its sheet's size: one row of people)
+    return pygame.transform.scale(cell, (max(1, round(cell.get_width() * k)), int(h)))
 
 
 def _sepia(surf):
@@ -163,7 +163,7 @@ class FlashbackState(GameState):
         else:
             screen.fill((150, 110, 66))
         veil = pygame.Surface((w, h), pygame.SRCALPHA)
-        veil.fill(SEPIA + (110,))
+        veil.fill(SEPIA + (150,))   # (the map pushed back: its own words and cards faint)
         screen.blit(veil, (0, 0))
         for k in range(6):   # (the vignette: darker toward the edges)
             pygame.draw.rect(screen, (40, 22, 6), (k * 10, k * 10, w - k * 20, h - k * 20), 10)
