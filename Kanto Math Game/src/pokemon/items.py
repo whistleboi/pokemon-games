@@ -467,6 +467,9 @@ def gain_battle_evs(game, pokemon, species_id):
     """Add a knocked-out foe's effort points to a Pokemon. Returns {stat: gained}."""
     got = {}
     mult = 2 if getattr(pokemon, "held_item", None) == "MACHO_BRACE" else 1
+    from src.pokemon import pokerus   # (Pokerus, infected or cured: double again - 12-13)
+    if pokerus.doubles(pokemon):
+        mult *= 2
     evs = pokemon.__dict__.setdefault("evs", {})
     yields = ev_yield(game, species_id)
     power = POWER_ITEMS.get(getattr(pokemon, "held_item", None))

@@ -72,7 +72,9 @@ check(natures.of(q) in natures.NATURES and q.nature == natures.of(q), "an old ob
 
 print("6) evolution, Shedinja, Eggs, Toxtricity, trainers")
 src = open("src/states/systems/evolution_scene.py", encoding="utf-8").read()
-check('"mint", "nature", "evs"' in src and '("ivs", "caught_region", "nature")' in src, "evolving (and Shedinja) keep the nature")
+import re as _re
+_kept = _re.search(r'for attr in \(("level".*?)\):', src, _re.S)
+check(_kept and '"nature"' in _kept.group(1) and '("ivs", "caught_region", "nature")' in src, "evolving (and Shedinja) keep the nature")
 a, b = mk(133), mk(133)
 a.gender, b.gender = "F", "M"
 a.nature, b.nature = "MODEST", "JOLLY"
