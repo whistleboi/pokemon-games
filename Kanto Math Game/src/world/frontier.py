@@ -891,12 +891,16 @@ def next_trainer(game, fac):
     if fac == "scastle":   # (Sinnoh G9-3: the Battle Castle - Castle Points, no healing between battles; frontier_castle.py)
         from src.world import frontier_castle
         info = frontier_castle.next_trainer(game, info)
+    if fac == "sarcade":   # (Sinnoh G9-4: the Battle Arcade - the game board's event; src/world/frontier_arcade.py)
+        from src.world import frontier_arcade
+        info = frontier_arcade.next_trainer(game, info)
     return info
 
 
 # ---------------------------------------------------------------- Sinnoh's Battle Hall (Platinum; Sinnoh G9-2, 12-14)
 RULE_OF["shall"] = "hall"
 RULE_OF["scastle"] = "castle"   # (Sinnoh G9-3)
+RULE_OF["sarcade"] = "arcade"   # (Sinnoh G9-4)
 _after_before_shall = after_battle
 
 
@@ -908,4 +912,7 @@ def after_battle(game, fac, won):
     if fac == "scastle":
         from src.world import frontier_castle
         lines = frontier_castle.after_battle(game, won) + list(lines)
+    if fac == "sarcade":
+        from src.world import frontier_arcade
+        lines = frontier_arcade.after_battle(game, won) + list(lines)
     return lines

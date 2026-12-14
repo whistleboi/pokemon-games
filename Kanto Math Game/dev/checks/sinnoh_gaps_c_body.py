@@ -61,6 +61,8 @@ def run_counter(t, payload, pick=None):
             seen.append((cur.title, [c[0] if isinstance(c, tuple) else c for c in cur.choices]))
             first = cur.choices[0]
             cur.pick(pick(cur) if pick else (first[1] if isinstance(first, tuple) else first))
+        elif hasattr(cur, "board_stop"):   # (the Battle Arcade's game board: stop it, on pick(state)'s square if given)
+            cur.board_stop(pick(cur) if pick else None)
         elif isinstance(cur, _TIS):
             return seen, cur
     return seen, None
@@ -201,6 +203,85 @@ _dr = _fr.next_trainer(g, "scastle")
 check(_dr["name"] == "Castle Valet Darach" and _dr["levels"] == [50] * len(_dr["team"]) and _dr["battle_options"].get("level_cap") == 50,
       f"Castle Valet Darach at the end of the streak, at Lv 50 ({_dr['team']})")
 story.story_flags.pop("frontier_scastle_wins", None)
+story.player_team[0].held_item = None
+
+print("G9-4: the Battle Arcade - the game board before each battle, Platinum's events by set")
+from src.world import frontier_arcade as _arc
+for _k in [k for k in story.story_flags if k.startswith("frontier_sarcade")]:
+    story.story_flags.pop(_k)
+story.player_team[0].held_item = "LEFTOVERS"
+_land = []
+
+
+def _arc_pick(cur):
+    if hasattr(cur, "board_stop"):
+        _boards.append(list(cur.cells))
+        return _land.pop(0) if _land else None
+    first = cur.choices[0]
+    return first[1] if isinstance(first, tuple) else first
+
+
+def _arc_win(b):
+    if b:
+        b.player_won = True; b.exit_battle(); frames(1); tap(g.current_state)
+
+
+_boards = []
+_land[:] = ["foe_poison"]
+_arc_set1 = _arc.available(g)
+t, pay = attendant("sarcade")
+seen, intro = run_counter(t, pay, _arc_pick)
+b = intro.next_state if intro else None
+_mine = [p for p in story.player_team if p]
+check(b is not None and len(_boards) == 1 and len(_boards[0]) == 16 and set(_boards[0]) <= set(_arc_set1)
+      and "foe_poison" in _arc_set1 and "swap" in _arc_set1 and not {"foe_hp", "foe_level", "rain", "trick_room", "pass", "bp1"} & set(_arc_set1),
+      f"enter three, then the board spins: Game 1 has only set 1's events - statuses, Berries, swap, no HP, levels, weather, BP ({sorted(_arc_set1)})")
+check(b is not None and [p.id for p in _mine] == _own and {p.level for p in _mine} == {50} and [p.held_item for p in _mine] == [None] * 3
+      and all(p.status == "poison" or {"POISON", "STEEL"} & set(p.types or []) for p in b.opponent_team)
+      and any(p.status == "poison" for p in b.opponent_team),
+      f"it stopped on Foes poisoned: your three at Lv 50 with their items put away; the foes start poisoned ({[p.status for p in b.opponent_team] if b else None})")
+_arc_win(b)
+check(story.player_team[0].held_item == "LEFTOVERS" and _fr.wins(g, "sarcade") == 1 and {p.level for p in story.player_team} == {70},
+      "a win: your own items and levels back")
+_land[:] = ["ally_berry"]
+seen, intro = run_counter(g.current_state, pay, _arc_pick)
+b = intro.next_state if intro else None
+_held = [p.held_item for p in story.player_team]
+check(b is not None and all(h in _arc.BERRIES[1] for h in _held) and len(_arc.rentals(g) if hasattr(_arc, "rentals") else story.story_flags.get("frontier_sarcade_items") or {}) == 3,
+      f"Game 2, You get Berries: each of your three holds one of set 1-3's Berries ({_held})")
+_arc_win(b)
+_land[:] = ["rain"]
+seen, intro = run_counter(g.current_state, pay, _arc_pick)
+b = intro.next_state if intro else None
+check(b is not None and b.weather == "RAIN" and b.weather_turns >= 99 and all(h in _arc.BERRIES[1] for h in [p.held_item for p in story.player_team]),
+      "Game 3, Rain: the whole battle in the rain; the Berries still held (they last the streak)")
+_arc_win(b)
+_land[:] = ["swap"]
+seen, intro = run_counter(g.current_state, pay, _arc_pick)
+b = intro.next_state if intro else None
+_swapped = b is not None and [p.id for p in b.opponent_team] == _own and [p.id for p in story.player_team] != _own
+_arc_win(b)
+check(_swapped and [p.id for p in story.player_team] == _own and _fr.wins(g, "sarcade") == 4,
+      "Game 4, Swap teams: you battle with the foe's Pokemon and they with yours; your own back afterwards")
+check("pass" in _arc.available(g, 5, 2) and "pass" not in _arc.available(g, 5, 3) and "bp1" in _arc.available(g, 4, 1)
+      and "bp3" in _arc.available(g, 7, 4) and "swap" not in _arc.available(g, 7, 7) and "trick_room" in _arc.available(g, 4, 1)
+      and "trick_room" not in _arc.available(g, 5, 1),
+      "Platinum's table: No battle on even games from set 5, 1 BP on odd games from set 4, 3 BP from set 7, no swap on the 7th, Trick Room in set 4 and 6+")
+from src.world import battle_points as _bpm
+_b0, _s0 = _bpm.bp(story), _arc.speed(g)
+_arc.land(g, "bp3"); _arc.land(g, "speed_up")
+check(_bpm.bp(story) == _b0 + 3 and _arc.speed(g) == _s0 - 1, "Get 3 BP; Speed up makes the board quicker for the rest of the streak")
+_w0 = _fr.wins(g, "sarcade")
+_ln = _arc.land(g, "pass")
+check(_fr.wins(g, "sarcade") == _w0 + 1 and "No battle" in " ".join(_ln), "No battle: the game counts as a win")
+story.story_flags["frontier_sarcade_wins"] = _fr.goal(g, "sarcade")
+_dr = _fr.next_trainer(g, "sarcade")
+check(_dr["name"] == "Arcade Star Dahlia" and _dr["levels"] == [50] * len(_dr["team"]) and "pass" not in _arc.available(g, 5, 2),
+      f"Arcade Star Dahlia at the end of the streak, at Lv 50, and no skipping her ({_dr['name']})")
+story.story_flags["frontier_sarcade_wins"] = 2
+_arc.after_battle(g, False); _fr.after_battle(g, "sarcade", False)
+check(not story.story_flags.get("frontier_sarcade_items") and not story.story_flags.get("frontier_sarcade_speed") and _fr.wins(g, "sarcade") == 0,
+      "a loss: the streak's Berries, items and board speed are gone")
 story.player_team[0].held_item = None
 
 print(f"##### {fails} failures")

@@ -836,7 +836,7 @@ class RouteEncounters:
         if problem:
             (self.say if hasattr(self, "say") else self.show_dialogue)(problem, lambda: None)
             return
-        if frontier.RULE_OF.get(fac, fac) in ("factory", "hall", "castle") and not getattr(self, "_factory_asked", False):   # (the Factory's rentals:
+        if frontier.RULE_OF.get(fac, fac) in ("factory", "hall", "castle", "arcade") and not getattr(self, "_factory_asked", False):   # (the Factory's rentals:
             from src.world import frontier_rules                                                          #  chosen, or one swapped)
             def _on():
                 self._factory_asked = True
