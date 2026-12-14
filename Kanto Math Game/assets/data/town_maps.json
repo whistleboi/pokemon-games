@@ -188163,7 +188163,7 @@
      "cccccccccccc",
      "ccmmmz.N..cc",
      "ccccc......c",
-     "cccNm..mm.mc",
+     "ccNNm..mm.mc",
      "ccccc..mm.mc",
      "c.......N..c",
      "c..........c",
@@ -188477,6 +188477,18 @@
       "event": {
        "lines": [
         "Always pack Potions! If your whole team faints, it's lights out for you too."
+       ]
+      }
+     },
+     {
+      "text": "Clerk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! This counter has this shop's special items."
+       ],
+       "stock": [
+        "HEAL_BALL"
        ]
       }
      },
@@ -197544,7 +197556,7 @@
      "cccccccccccc",
      "ccmmmz....cc",
      "ccccc......c",
-     "cccNm..mm.mc",
+     "ccNNm..mm.mc",
      "ccccc.Nmm.mc",
      "c..........c",
      "c..........c",
@@ -197852,6 +197864,19 @@
      }
     },
     "people": [
+     {
+      "text": "Clerk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! This counter has this shop's special items."
+       ],
+       "stock": [
+        "HEAL_BALL",
+        "NET_BALL"
+       ]
+      }
+     },
      "Shop",
      {
       "text": "Shopper",
@@ -204498,7 +204523,7 @@
      "cccccccccccc",
      "ccmmmz....cc",
      "ccccc......c",
-     "cccNm..mm.mc",
+     "ccNNm..mm.mc",
      "ccccc..mmNmc",
      "c..........c",
      "c.....N....c",
@@ -204806,6 +204831,19 @@
      }
     },
     "people": [
+     {
+      "text": "Clerk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! This counter has this shop's special items."
+       ],
+       "stock": [
+        "HEAL_BALL",
+        "NET_BALL"
+       ]
+      }
+     },
      "Shop",
      {
       "text": "Shopper ",
@@ -209572,7 +209610,7 @@
      "cccccccccccc",
      "ccmmmz..N.cc",
      "ccccc......c",
-     "cccNm..mm.mc",
+     "ccNNm..mm.mc",
      "ccccc..mm.mc",
      "c..........c",
      "c.....N....c",
@@ -209886,6 +209924,20 @@
       "event": {
        "lines": [
         "More Badges, more Mart items. I have zero. Gardenia's too strong!"
+       ]
+      }
+     },
+     {
+      "text": "Clerk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! This counter has this shop's special items."
+       ],
+       "stock": [
+        "HEAL_BALL",
+        "NET_BALL",
+        "NEST_BALL"
        ]
       }
      },
@@ -213994,6 +214046,28 @@
     26,
     11,
     1
+   ]
+  ],
+  "berry_soil": [
+   [
+    21,
+    7,
+    "ORAN_BERRY"
+   ],
+   [
+    22,
+    7,
+    "CHERI_BERRY"
+   ],
+   [
+    23,
+    7,
+    "PECHA_BERRY"
+   ],
+   [
+    24,
+    7,
+    "RAWST_BERRY"
    ]
   ]
  },
@@ -219535,7 +219609,7 @@
      "cccccccccccc",
      "ccmmmz..N.cc",
      "ccccc......c",
-     "cccNm..mm.mc",
+     "ccNNm..mm.mc",
      "ccccc..mm.mc",
      "c..........c",
      "c....N.....c",
@@ -219849,6 +219923,20 @@
       "event": {
        "lines": [
         "Amity Square has Accessories you can't buy in any Mart."
+       ]
+      }
+     },
+     {
+      "text": "Clerk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! This counter has this shop's special items."
+       ],
+       "stock": [
+        "HEAL_BALL",
+        "NET_BALL",
+        "NEST_BALL"
        ]
       }
      },
@@ -228244,7 +228332,7 @@
      "cccccccccccc",
      "ccmmmz....cc",
      "ccccc......c",
-     "ccccm..mm.mc",
+     "ccNNm..mm.mc",
      "ccccc..mm.mc",
      "c.......N..c",
      "c..........c",
@@ -228558,6 +228646,21 @@
     },
     "people": [
      {
+      "text": "Clerk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! This counter has this shop's special items."
+       ],
+       "stock": [
+        "NET_BALL",
+        "NEST_BALL",
+        "DUSK_BALL"
+       ]
+      }
+     },
+     "Shop",
+     {
       "text": "Shopper",
       "action": "EVENT",
       "event": {
@@ -228648,6 +228751,28 @@
     }
    },
    "PP UP"
+  ],
+  "berry_soil": [
+   [
+    21,
+    23,
+    "FIGY_BERRY"
+   ],
+   [
+    22,
+    23,
+    "NANAB_BERRY"
+   ],
+   [
+    23,
+    23,
+    "PERSIM_BERRY"
+   ],
+   [
+    24,
+    23,
+    "FIGY_BERRY"
+   ]
   ]
  },
  "VEILSTONE_CITY": {
@@ -242724,7 +242849,7 @@
      "cccccccccccc",
      "ccmcmz....cc",
      "ccccc......c",
-     "cccNm..mm.mc",
+     "ccNNm..mm.mc",
      "ccccc..mm.mc",
      "c.......N..c",
      "c..........c",
@@ -243044,6 +243169,20 @@
      }
     },
     "people": [
+     {
+      "text": "Clerk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! This counter has this shop's special items."
+       ],
+       "stock": [
+        "NEST_BALL",
+        "DUSK_BALL",
+        "QUICK_BALL"
+       ]
+      }
+     },
      "Shop",
      {
       "text": "Shopper ",
@@ -245621,6 +245760,28 @@
      "{rival_name}: What's the matter?! Why aren't you gone already?! Go after that Galactic goon!"
     ]
    }
+  ],
+  "berry_soil": [
+   [
+    32,
+    28,
+    "NANAB_BERRY"
+   ],
+   [
+    33,
+    28,
+    "PERSIM_BERRY"
+   ],
+   [
+    34,
+    28,
+    "NANAB_BERRY"
+   ],
+   [
+    35,
+    28,
+    "PERSIM_BERRY"
+   ]
   ]
  },
  "CELESTIC_TOWN": {
@@ -247172,8 +247333,8 @@
      "ccccccccccc",
      "ccccccccccc",
      "cmcccc..mmc",
-     "cmcccc....c",
-     "cccccc....c",
+     "cmNcNc....c",
+     "ccmcmc....c",
      "c......N..c",
      "c.........c",
      "c...v.....c",
@@ -247354,6 +247515,21 @@
      }
     },
     "people": [
+     {
+      "text": "Clerk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! This counter has this shop's special items."
+       ],
+       "stock": [
+        "DUSK_BALL",
+        "QUICK_BALL",
+        "TIMER_BALL"
+       ]
+      }
+     },
+     "Shop",
      {
       "any": [
        {
@@ -250066,7 +250242,7 @@
      "cccccccccccc",
      "ccmmmz....cc",
      "ccccc......c",
-     "cccNm..mm.mc",
+     "ccNNm..mm.mc",
      "ccccc..mm.mc",
      "c..........c",
      "c..........c",
@@ -250374,6 +250550,20 @@
      }
     },
     "people": [
+     {
+      "text": "Clerk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! This counter has this shop's special items."
+       ],
+       "stock": [
+        "QUICK_BALL",
+        "TIMER_BALL",
+        "REPEAT_BALL"
+       ]
+      }
+     },
      "Shop"
     ]
    },
@@ -254795,7 +254985,7 @@
      "cccccccccccc",
      "ccmmmz....cc",
      "ccccc......c",
-     "cccNm..mm.mc",
+     "ccNNm..mm.mc",
      "ccccc..mm.mc",
      "c..........c",
      "c........N.c",
@@ -255103,6 +255293,20 @@
      }
     },
     "people": [
+     {
+      "text": "Clerk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! This counter has this shop's special items."
+       ],
+       "stock": [
+        "DUSK_BALL",
+        "QUICK_BALL",
+        "TIMER_BALL"
+       ]
+      }
+     },
      "Shop",
      {
       "text": "Shopper ",
@@ -258033,7 +258237,7 @@
      "cccccccccccc",
      "ccmmmz....cc",
      "ccccc......c",
-     "cccNm..mm.mc",
+     "ccNNm..mm.mc",
      "ccccc..mm.mc",
      "c.......N..c",
      "c.....N....c",
@@ -258341,6 +258545,18 @@
      }
     },
     "people": [
+     {
+      "text": "Clerk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! This counter has this shop's special items."
+       ],
+       "stock": [
+        "LUXURY_BALL"
+       ]
+      }
+     },
      "Shop",
      {
       "text": "Shopper ",
@@ -263200,7 +263416,7 @@
      "cczmmcmmNcmcm..cc",
      "c....cmmmcmc....c",
      "c.N..zccmccz....c",
-     "c..N............c",
+     "c.NN............c",
      "c...............c",
      "c........N......c",
      "ccc...........ccc",
@@ -263572,6 +263788,25 @@
       "event": {
        "lines": [
         "Keep your eyes on the League. That's what gets you through Victory Road."
+       ]
+      }
+     },
+     {
+      "text": "Clerk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! This counter has this shop's special items."
+       ],
+       "stock": [
+        "HEAL_BALL",
+        "NET_BALL",
+        "NEST_BALL",
+        "DUSK_BALL",
+        "QUICK_BALL",
+        "TIMER_BALL",
+        "REPEAT_BALL",
+        "LUXURY_BALL"
        ]
       }
      },
@@ -268212,6 +268447,28 @@
     "then": "talk",
     "after": "leave"
    }
+  ],
+  "berry_soil": [
+   [
+    31,
+    13,
+    "ORAN_BERRY"
+   ],
+   [
+    32,
+    13,
+    "CHERI_BERRY"
+   ],
+   [
+    33,
+    13,
+    "PECHA_BERRY"
+   ],
+   [
+    34,
+    13,
+    "RAWST_BERRY"
+   ]
   ]
  },
  "SURVIVAL_AREA": {
@@ -277440,7 +277697,29 @@
    "10,7": "house_0301",
    "24,5": "house_0101",
    "2,24": "center_0101"
-  }
+  },
+  "berry_soil": [
+   [
+    16,
+    21,
+    "ORAN_BERRY"
+   ],
+   [
+    17,
+    21,
+    "CHERI_BERRY"
+   ],
+   [
+    27,
+    21,
+    "PECHA_BERRY"
+   ],
+   [
+    28,
+    21,
+    "RAWST_BERRY"
+   ]
+  ]
  },
  "SINNOH_ROUTE_205": {
   "art": [

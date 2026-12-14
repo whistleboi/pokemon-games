@@ -332,7 +332,9 @@ class RouteEncounters:
             area_name=area_key,
             victory_flag=victory_flag,
             background_image=bg_file,
-            options=battle_options(trainer_info),   # (Twins' double battle, no switching...: battle_double.py)
+            options=dict(battle_options(trainer_info), double=True, second_trainer=self._pair_info) if getattr(self, "_pair_info", None)
+            else battle_options(trainer_info),   # (Twins' double battle, no switching...: battle_double.py; two route trainers who
+            #  both see you at once battle you together, Platinum's way: dungeon._pair_for, Sinnoh G3 12-13)
         )
         battle_state.frontier = frontier
 
