@@ -46779,7 +46779,7 @@
     "parts": true,
     "hidden": {
      "9,11": "SACRED_ASH"
-    }
+    }, "perch": {"9,11": [9, 6]}, "scenes": [{"trigger": {"zone": [7, 12, 11, 12]}, "every": true, "flag_condition": "not navel_rock_ho_oh", "run": "SEEK HO-OH", "cast": [{"person": "SEEK HO-OH", "look": [9, 9], "wait": 64, "face": "d"}, {"as": 0, "cry": 250, "wait": 90, "face": "d"}, {"as": 0, "path": [[9, 11]], "fly": true, "look": "you", "wait": 32, "face": "d"}]}]
    },
    {
     "art": [
