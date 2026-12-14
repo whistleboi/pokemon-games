@@ -15,7 +15,9 @@ LINES = [
     "Rui: We did it... Orre's Shadow Pokemon can all be saved now. Grandpa will want to hear everything!",
     "Rui: I'm going home to Agate to help him at the Relic Stone. Come and see us, {player_name}. Promise?",
     "...",
-    "FIVE YEARS LATER",
+]
+CARD = ("FIVE YEARS LATER", "Orre, five years on")   # (G5, 12-13: an animated card between the two parts - src/states/time_card.py)
+AFTER = [
     "Orre has grown quiet. Phenac has a new mayor, the kids of the Under run a TV station in Pyrite, and Realgam Tower's lights are dark.",
     "But a message has arrived on your P*DA, from Professor Krane at the Pokemon HQ Lab: \"Please come at once.\"",
 ]
@@ -45,7 +47,16 @@ def event(state, ev, lines, show):
     gym_swaps.apply(game)
     from src.states.overworld.common import _say_then, _fill_names
     say = [_fill_names(game, x) for x in (list(lines or []) + LINES)]
-    _say_then(state, say, lambda: _arrive(state))
+    after = [_fill_names(game, x) for x in AFTER]
+
+    def card():
+        from src.states.time_card import TimeCardState
+
+        def back():
+            game.change_state(state)
+            _say_then(state, after, lambda: _arrive(state))
+        game.change_state(TimeCardState(game, CARD[0], back, years=5, subtitle=CARD[1]))
+    _say_then(state, say, card)
 
 
 def _arrive(state):

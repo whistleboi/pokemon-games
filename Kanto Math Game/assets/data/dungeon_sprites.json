@@ -7365,6 +7365,9 @@
     "TEAM_GALACTIC_HQ:Galactic machine": {"pic": "graphics/dungeon/effects/pt_blank.png"},
     "TEAM_GALACTIC_HQ:Cyrus": {"sheet": "pt_gingaboss.png"},
     "TEAM_GALACTIC_HQ:Commander Saturn": {"sheet": "pt_gkanbu2.png"},
+    "AGATE_VILLAGE:Name Rater": {
+      "sheet": "orre_npc_10.png"
+    },
     "AGATE_VILLAGE:POTIONS": {
       "item": "POTION"
     },
@@ -7487,6 +7490,9 @@
       "item": "GREAT_BALL"
     },
     "PYRITE_TOWN:GYM LEADER DUKING": {"sheet": "orre_npc_duking.png"},
+    "PHENAC_CITY:Teacher": {
+      "sheet": "orre_npc_15.png"
+    },
     "PHENAC_CITY:WATER STONE": {
       "item": "WATER_STONE"
     },
@@ -9728,6 +9734,9 @@
     "THE_UNDER:SUBWAY TRAIN BACK": {
       "sheet": "orre_door_lift.png"
     },
+    "SHADOW_PKMN_LAB:DNA Analyzer": {
+      "sheet": "orre_trainer_scientist.png"
+    },
     "SHADOW_PKMN_LAB:TM EARTHQUAKE": {
       "item": "TM149"
     },
@@ -9760,6 +9769,9 @@
     },
     "SHADOW_PKMN_LAB:FULL RESTORE": {
       "item": "FULL_RESTORE"
+    },
+    "MT_BATTLE:Vander": {
+      "sheet": "orre_trainer_blackbelt.png"
     },
     "MT_BATTLE:FULL HEAL": {
       "item": "FULL_HEAL"

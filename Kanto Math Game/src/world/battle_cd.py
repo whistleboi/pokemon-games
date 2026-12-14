@@ -4,7 +4,7 @@ where XD hides it - kanto_handoff/orre_check/BATTLE_CDS.md).
 A CD is a key item BATTLE_CD_NN. Its battle (assets/data/orre_battle_cds.json, from the XD disc): you are lent the CD's own team
 (species, level, moves, held items: never your own Pokemon), the opponent has its own, single or double, and some CDs
 have a turn limit. Your team is put back the moment the battle ends, won or lost; nothing is caught, earned or lost.
-A CD is cleared by winning within its turn limit (flag battle_cd_NN_cleared).
+A CD is cleared by winning within its turn limit (flag battle_cd_NN_cleared); the battle stops as the limit passes.
 
     choices(game)              -> [(label, key)] for the CDs you own, for a pick list
     start(game, key)           -> the battle's intro state (your team is swapped for the CD's)
@@ -83,6 +83,13 @@ def start(game, key):
     battle.frontier = "battle_cd"   # (no whiting out, as a Battle Frontier streak: src/states/battle.py)
     battle.battle_cd = key
     return intro
+
+
+def times_up(game, battle):
+    """XD: a CD's battle stops as its turn limit passes (G5, 12-13; judged at the end before)."""
+    cd = data(game).get(getattr(battle, "battle_cd", None)) or {}
+    limit = int(cd.get("turn_limit") or 0)
+    return bool(limit) and int(getattr(battle, "turn_count", 0) or 0) >= limit
 
 
 def restore(game):
