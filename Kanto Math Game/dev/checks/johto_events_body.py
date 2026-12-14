@@ -280,4 +280,43 @@ pygame.image.save(g.screen, "dev/checks/out/johto_roamers_map.png")
 check(len(_mk) == 2 and all(isinstance(p, tuple) for _, p in _mk) and _vi >= 0, f"the Town Map marks both on their routes ({_mk}; dev/checks/out/johto_roamers_map.png)")
 story.story_flags.pop("roamers", None); story.story_flags.pop("johto_beasts_fled", None)
 
+
+print("11) Dragon's Den after the title (HGSS): Silver training, then Lance and Clair - you and Silver against them, a double")
+from src.states.battle_double import DoubleBattleState as _DBS
+johto(badges=8)
+story.story_flags["beat_johto_champion"] = True
+for _f in ("johto_den_double_done", "johto_den_double_seen"):
+    story.story_flags.pop(_f, None)
+story.story_flags["starter_johto"] = 155; story.story_flags["johto_starter"] = 155
+team(157, level=70)
+den = route("DRAGONS_DEN", "BLACKTHORN_CITY", floor=1)
+den.run.player = (24, 37); frames(2)
+den.step(0, 1) if hasattr(den, "step") else None
+_b = None
+for _ in range(4000):
+    st = g.current_state
+    if isinstance(st, _DBS) or isinstance(getattr(st, "next_state", None), _DBS):
+        _b = st if isinstance(st, _DBS) else st.next_state
+        break
+    if getattr(st, "npc_active", False) or (getattr(st, "dialogue_box", None) is not None and getattr(st.dialogue_box, "visible", False)):
+        _note(st)
+        if getattr(st, "npc_active", False):
+            st.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=(640, 600))])
+        else:
+            st.dialogue_box.advance()
+    st.update(); st.draw()
+_said = " ".join(said)
+check("double battle" in _said and "Clair" in _said, f"the scene plays: Silver, then Lance and Clair ({len(said)} lines)")
+check(_b is not None and [p.id for p in _b.foe_teams[0]] == [130, 6, 149] and [p.id for p in _b.foe_teams[1]] == [148, 230, 149]
+      and [p.id for p in _b.partner_team] == [160, 169, 94] and _b.victory_flag == "johto_den_double_done",
+      f"you and Silver (Feraligatr, Crobat, Gengar: you chose Cyndaquil) against Lance (Gyarados, Charizard, Dragonite) and Clair (Kingdra...) "
+      f"({[p.id for p in _b.partner_team] if _b else None}, {[[p.id for p in t] for t in _b.foe_teams] if _b else None})")
+check(_b is not None and [p.level for p in _b.foe_teams[0]] == [68, 68, 75] and "DRACO-METEOR" in [str(m).upper() for m in getattr(_b.foe_teams[0][2], "preset_moves", [])],
+      f"SoulSilver's levels and moves ({[p.level for p in _b.foe_teams[0]] if _b else None}, {getattr(_b.foe_teams[0][2], "preset_moves", None) if _b else None})")
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_rv = [p for p in _tm["DRAGONS_DEN"]["floors"][1]["people"] if isinstance(p, dict) and p.get("text") == "{rival_name}"][0]
+check(_rv["condition"][0] == "johto_den_double_done", "afterwards Silver trains there on Tuesdays and Thursdays (not before)")
+for _f in ("johto_den_double_done", "johto_den_double_seen", "beat_johto_champion"):
+    story.story_flags.pop(_f, None)
+
 print(f"##### {fails} failures")
