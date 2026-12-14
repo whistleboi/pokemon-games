@@ -12915,13 +12915,14 @@ CANON_W1_PEOPLE = {
     ("PAST_NACRENE_CITY", "gym"): [(6, 24, _w1_battle("School Kid Carter", 86, "w1_gym_carter", [
         "School Kid Carter: Quiet in the library! ...But a quiet battle is fine."], ["School Kid Carter: Shh... I lost."]))],
     ("PAST_DRIFTVEIL_CITY", "mine"): [
+        # (12-13: Isaac beside the lift, as in BW - on (15, 23) he stood on its only way out)
         (17, 19, _w1_battle("Clerk F Katie", 95, "w1_gym_katie", ["Clerk Katie: Even a clerk digs in Clay's mine!"],
                             ["Clerk Katie: I'll stick to paperwork..."])),
         (20, 19, _w1_battle("Worker Sterling", 202, "w1_gym_sterling", ["Worker Sterling: Hard hats on! Let's battle!"],
                             ["Worker Sterling: Back to the drill, then."])),
         (11, 23, _w1_battle("Worker Don", 203, "w1_gym_don", ["Worker Don: Clay's mine runs on hard work. And battles!"],
                             ["Worker Don: You dug deeper than me."])),
-        (15, 23, _w1_battle("Clerk M Isaac", 168, "w1_gym_isaac", ["Clerk Isaac: I keep the books down here. Let's tally a win!"],
+        (14, 23, _w1_battle("Clerk M Isaac", 168, "w1_gym_isaac", ["Clerk Isaac: I keep the books down here. Let's tally a win!"],
                             ["Clerk Isaac: That doesn't add up..."])),
         (20, 23, _w1_battle("Worker Felix", 201, "w1_gym_felix", ["Worker Felix: Clay's at the bottom. You have to get past me!"],
                             ["Worker Felix: Go on down, then."]))],
@@ -12941,6 +12942,9 @@ CANON_W1_PEOPLE = {
 for (_k, _rn), _ps in CANON_W1_PEOPLE.items():
     _rm = MAPS[_k]["rooms"][_rn]
     for _x, _y, _opt in _ps:
+        for _sc in _rm.get("scenes") or []:   # (12-13: never on a tile a scene fires from - a lift, a way out)
+            _z = (_sc.get("trigger") or {}).get("zone") if isinstance(_sc.get("trigger"), dict) else None
+            assert not (_z and _z[0] <= _x <= _z[2] and _z[1] <= _y <= _z[3]), f"{_k}/{_rn}: a person on a scene's tile ({_x}, {_y})"
         _add_person(_rm, _x, _y, _opt)
         _reach_item(_rm, _x, _y)
 # a hidden item whose rock our grid walls in on every side: the fewest wall tiles opened to beside it (Twist Mountain's Rare Candy)
