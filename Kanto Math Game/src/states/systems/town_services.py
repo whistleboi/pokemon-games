@@ -197,7 +197,7 @@ class GameCornerState(GameState):
             # the Gym games you've won (Jordan, 11-06), to play again for coins
             ("GYM GAMES", f"{len(won)} won so far" if won else "Win a Gym's challenge first",
              self.open_gym_games if won else None, theme.POKEMON)])
-        full = gc.coins(story) >= gc.MAX_COINS
+        full = gc.coins(story) >= gc.max_coins(story)
         grid(self.counter_rect, [
             (f"{n:,} COINS", f"${gc.coin_cost(n):,}",
              (lambda n=n: self.buy_coins(n)) if story.money >= gc.coin_cost(n) and not full else None, theme.BAG)
@@ -241,7 +241,7 @@ class GameCornerState(GameState):
                                     chip.centery, outline_color=theme.PANEL_BORDER, thickness=2)
             x = chip.x - 16
         for rect, title, note in ((self.games_rect, "GAMES", "Win coins to spend on prizes"),
-                                  (self.counter_rect, "COIN COUNTER", f"${gc.COIN_PRICE} per coin  |  holds {gc.MAX_COINS:,}")):
+                                  (self.counter_rect, "COIN COUNTER", f"${gc.COIN_PRICE} per coin  |  holds {gc.max_coins(story):,}")):
             theme.draw_panel(screen, rect)
             Utils.draw_text_outline(screen, title, f["label"], WHITE, rect.centerx, rect.y + 30,
                                     outline_color=theme.PANEL_BORDER, thickness=2)
@@ -258,9 +258,9 @@ class GameCornerState(GameState):
         self.game.change_state(GymGamesState(self.game, self))
 
     def start_slot_machine(self):
-        from src.states.game_corner import SlotsState
+        from src.states.game_corner import slots_state   # (Veilstone's: Platinum's Clefairy slots)
         self.clear_menu()
-        self.game.change_state(SlotsState(self.game, self, background=self.bg))
+        self.game.change_state(slots_state(self.game, self, background=self.bg))
 
     def start_voltorb_flip(self):
         from src.states.game_corner import VoltorbFlipState

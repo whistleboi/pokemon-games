@@ -233509,8 +233509,8 @@
      "ccccccccccc",
      "ccccccccccc",
      "cmcccmmc..c",
-     "c.ccccmc..c",
-     "c.cccccc..c",
+     "c.ccNcmc..c",
+     "c.ccmccc..c",
      "c.........c",
      "c.N....N..c",
      "c...v.....c",
@@ -233611,6 +233611,10 @@
      }
     },
     "people": [
+     {
+      "text": "Prize clerk",
+      "action": "PRIZES"
+     },
      {
       "text": "Hidden Power man",
       "action": "EVENT",

@@ -76,6 +76,7 @@
     ]
   },
   "figures": {
+    "VEILSTONE_CITY:Prize clerk": {"sheet": "pt_woman6.png"},
     "CELESTIC_TOWN:Clerk": {"sheet": "pt_oldman1.png"},
     "CELESTIC_TOWN:Shop": {"sheet": "pt_oldwoman2.png"},
     "SINNOH_POKEMON_LEAGUE:Clerk": {"sheet": "pt_shopm1.png"},
