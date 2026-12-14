@@ -114,4 +114,5 @@ def _ds_init_mem(self, *a, **k):
         _gc_floor[0] = _rss_mem()
     _ds_init0(self, *a, **k)
     _ds_left.add(self)
-_DS_mem.__init__ = _ds_init_mem
+if not os.environ.get("CHECKS_NO_MEMTRIM"):   # (CHECKS_NO_MEMTRIM=1: without it, to compare)
+    _DS_mem.__init__ = _ds_init_mem
