@@ -12229,7 +12229,7 @@
           "flag_condition": "not orre_dna_1",
           "event": {
             "lines": [
-              "A DNA sample in a sealed case. Its label: AIPOM."
+              "A DNA sample in a sealed case. Whose DNA? The analyzer by Ein's door can tell."
             ],
             "flag": "orre_dna_1"
           }
@@ -12241,7 +12241,7 @@
           "flag_condition": "not orre_dna_2",
           "event": {
             "lines": [
-              "A second DNA sample. Its label: MURKROW."
+              "A second DNA sample, unlabelled."
             ],
             "flag": "orre_dna_2"
           }
@@ -12253,8 +12253,7 @@
           "flag_condition": "not orre_dna_3",
           "event": {
             "lines": [
-              "The third DNA sample. Its label: FORRETRESS.",
-              "Aipom, Murkrow, Forretress: that must be the analyzer's password."
+              "The third DNA sample. Now the DNA Analyzer can read all three."
             ],
             "flag": "orre_dna_3"
           }
@@ -14708,7 +14707,7 @@
           "team": [
             352,
             283,
-            9406
+            9441
           ],
           "levels": [
             41,
@@ -15292,6 +15291,12 @@
           "name": "Shadow Mawile",
           "flag": "snagged_shadow_mawile",
           "trainer": "Cipher Cmdr Exol"
+        },
+        {
+          "id": 9441,
+          "name": "Shadow Makuhita",
+          "flag": "snagged_shadow_makuhita_xd",
+          "trainer": "Cipher Peon Torkin"
         }
       ]
     },
@@ -25483,7 +25488,7 @@
     {"id": "orre_m8c", "type": "MAIN", "title": "Venus's Studio", "description": "With the F-Disk and the R-Disk, the floating platform reaches Venus's TV studio. Cipher Admin Venus is on air.", "condition": {"required_region": "ORRE", "flag": "orre_r_disk", "flag_not": "cleared_the_under"}, "region": "ORRE", "completed_flag": "cleared_the_under", "target": "THE_UNDER", "steps": [{"area": "THE_UNDER", "at": [7, 6], "label": "Venus", "done": "cleared_the_under", "floor": 1}]},
     {"id": "orre_m8d", "type": "MAIN", "title": "After Venus", "description": "Venus ran down the studio's back stairs to the old subway. Follow her, and find the key to the Shadow Pokemon Lab's main gate.", "condition": {"required_region": "ORRE", "flag": "cleared_the_under", "flag_not": "orre_maingate_key"}, "region": "ORRE", "completed_flag": "orre_maingate_key", "target": "THE_UNDER", "steps": [{"area": "THE_UNDER", "at": [2, 5], "label": "Subway Key", "done": "orre_subway_key", "floor": 11}, {"area": "THE_UNDER", "at": [4, 7], "label": "Subway train", "done": "orre_subway_bomb", "floor": 11}, {"area": "THE_UNDER", "at": [5, 12], "label": "Maingate Key", "done": "orre_maingate_key", "floor": 12}]},
     {"id": "orre_m9", "type": "MAIN", "title": "Under Colosseum", "description": "The Under has its own Colosseum. Win its tournament, and the way to Cipher's lab opens.", "condition": {"required_region": "ORRE", "flag": "orre_maingate_key", "flag_not": "orre_under_colosseum_won"}, "region": "ORRE", "target": "UNDER_COLOSSEUM", "reward": "The Under Colosseum's crown", "completed_flag": "orre_under_colosseum_won"},
-    {"id": "orre_m10", "type": "MAIN", "title": "Ein's Shadow Pokémon Lab", "description": "Cipher makes Shadow Pokémon in a secret lab, and Cipher Admin Ein runs the machines.", "condition": {"required_region": "ORRE", "flag_not": "orre_ein_lab", "flag": "orre_under_colosseum_won"}, "region": "ORRE", "completed_flag": "orre_ein_lab", "target": "SHADOW_PKMN_LAB", "steps": [{"area": "THE_UNDER", "at": [4, 7], "label": "Subway train", "done": "visited_SHADOW_PKMN_LAB", "floor": 11}, {"area": "SHADOW_PKMN_LAB", "at": [25, 5], "label": "Shutter switch", "done": "orre_lab_shutter", "floor": 1}, {"area": "SHADOW_PKMN_LAB", "at": [15, 5], "label": "Card Key", "done": "orre_card_key", "floor": 1}, {"area": "SHADOW_PKMN_LAB", "at": [11, 8], "label": "DNA sample (1)", "done": "orre_dna_1", "floor": 1}, {"area": "SHADOW_PKMN_LAB", "at": [7, 5], "label": "Down St. Key", "done": "orre_down_st_key", "floor": 2}, {"area": "SHADOW_PKMN_LAB", "at": [17, 2], "label": "DNA sample (2)", "done": "orre_dna_2", "floor": 2}, {"area": "SHADOW_PKMN_LAB", "at": [17, 8], "label": "DNA sample (3)", "done": "orre_dna_3", "floor": 3}, {"area": "SHADOW_PKMN_LAB", "at": [5, 3], "label": "Ein", "done": "orre_ein_lab", "floor": 3}]},
+    {"id": "orre_m10", "type": "MAIN", "title": "Ein's Shadow Pokémon Lab", "description": "Cipher makes Shadow Pokémon in a secret lab, and Cipher Admin Ein runs the machines.", "condition": {"required_region": "ORRE", "flag_not": "orre_ein_lab", "flag": "orre_under_colosseum_won"}, "region": "ORRE", "completed_flag": "orre_ein_lab", "target": "SHADOW_PKMN_LAB", "steps": [{"area": "THE_UNDER", "at": [4, 7], "label": "Subway train", "done": "visited_SHADOW_PKMN_LAB", "floor": 11}, {"area": "SHADOW_PKMN_LAB", "at": [25, 5], "label": "Shutter switch", "done": "orre_lab_shutter", "floor": 1}, {"area": "SHADOW_PKMN_LAB", "at": [15, 5], "label": "Card Key", "done": "orre_card_key", "floor": 1}, {"area": "SHADOW_PKMN_LAB", "at": [11, 8], "label": "DNA sample (1)", "done": "orre_dna_1", "floor": 1}, {"area": "SHADOW_PKMN_LAB", "at": [7, 5], "label": "Down St. Key", "done": "orre_down_st_key", "floor": 2}, {"area": "SHADOW_PKMN_LAB", "at": [17, 2], "label": "DNA sample (2)", "done": "orre_dna_2", "floor": 2}, {"area": "SHADOW_PKMN_LAB", "at": [17, 8], "label": "DNA sample (3)", "done": "orre_dna_3", "floor": 3}, {"area": "SHADOW_PKMN_LAB", "at": [5, 5], "label": "DNA Analyzer", "done": "orre_dna_lock", "floor": 3}, {"area": "SHADOW_PKMN_LAB", "at": [5, 3], "label": "Ein", "done": "orre_ein_lab", "floor": 3}]},
     {"id": "orre_m10z", "type": "MAIN", "title": "Ein's Data ROM", "description": "Ein dropped a Data ROM in his lab. Take it to Nett in The Under - the Kids Grid can crack it.", "condition": {"required_region": "ORRE", "flag": "orre_ein_lab", "flag_not": "orre_data_rom_given"}, "region": "ORRE", "completed_flag": "orre_data_rom_given", "target": "THE_UNDER", "steps": [{"area": "SHADOW_PKMN_LAB", "at": [9, 2], "label": "Data ROM", "done": "orre_data_rom", "floor": 3}, {"area": "THE_UNDER", "at": [4, 3], "label": "Nett", "done": "orre_data_rom_given", "floor": 8}]},
     {"id": "orre_m10y", "type": "MAIN", "title": "The Snagem Ruins", "description": "Team Snagem's old hideout in the desert is a Gym now. Its Leader, Pryce, waits in the cold halls with the Snagem Badge.", "condition": {"required_region": "ORRE", "flag": "orre_data_rom_given", "region_badges_less": 4}, "region": "ORRE", "completed_badge": "SNAGEM", "target": "SNAGEM_HIDEOUT", "reward": "Snagem Badge"},
     {"id": "orre_m10b", "type": "MAIN", "title": "Trouble at the HQ Lab", "description": "Professor Krane's Pokemon HQ Lab, near Gateon Port, works on purifying Shadow Pokemon. Pay it a visit.", "condition": {"required_region": "ORRE", "flag": "orre_part2", "flag_not": ["xd_krane_taken", "xd_lovrina_beaten"]}, "region": "ORRE", "completed_flag": "xd_krane_taken", "target": "POKEMON_HQ_LAB"},
@@ -26038,6 +26043,11 @@
       "origins": [
         4
       ]
+    },
+    "9441": {
+      "id": 296,
+      "form": "shadow",
+      "name": "Shadow Makuhita"
     },
     "9399": {
       "id": 248,
@@ -28523,6 +28533,17 @@
         "SHADOW-RUSH"
       ],
       "caught_level": 34
+    },
+    "9441": {
+      "game": "xd",
+      "heart": 2000,
+      "catch_rate": 180,
+      "level": 21,
+      "caught_level": 18,
+      "moves": [
+        "SHADOW-BLITZ",
+        "SHADOW-SHED"
+      ]
     }
   }
 }

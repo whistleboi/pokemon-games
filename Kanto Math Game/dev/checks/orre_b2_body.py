@@ -157,7 +157,11 @@ for it, inv, n in (("Silk Scarf", "SILK_SCARF", 1), ("Ultra Balls", "ULTRA_BALL"
 t = town("AGATE_VILLAGE", "RELIC_CAVE")
 check(t._check_menu_condition(pur), "the Relic Stone purifies now")
 meet(t, "Beluh")
-check(F.get("orre_beluh_tablet"), "Beluh: the Relic Stone, and the e-mail about Mt. Battle")
+_srch = F.get("orre_beluh_search") and not F.get("orre_beluh_tablet")
+meet(town("AGATE_VILLAGE", "RELIC_CAVE"), "Senilor")   # (G5, 12-13: Colosseum's Small Tablet - Senilor's Celebi tale first)
+meet(town("AGATE_VILLAGE", "RELIC_CAVE"), "Beluh")
+check(_srch and F.get("orre_senilor_celebi") and F.get("orre_beluh_tablet") and story.inventory.get("SMALL_TABLET") == 1,
+      "Beluh looks for the Small Tablet, Senilor tells of Celebi, then she gives it: the Relic Stone, the Mt. Battle e-mail")
 mtb = next(o for o in ac["travel_options"] if o["target_area"] == "MT_BATTLE")["condition"]
 check(t._check_menu_condition(mtb), "Mt. Battle opens")
 for who, flag in (("Fun Old Man Skof", "orre_agate_skof"), ("Cooltrainer Dury", "orre_agate_dury")):

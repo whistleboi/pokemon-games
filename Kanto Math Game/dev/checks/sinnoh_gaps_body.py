@@ -439,5 +439,59 @@ check(not _bad, f"Sinnoh's story trainers know only moves the game has (Byron's 
 _sol = [o for o in _SP["SOLACEON_TOWN"].get("explore_options", []) if o.get("action") == "DAYCARE" or o.get("target") == "day_care"]
 check(len(_sol) == 1, "Solaceon: one Day Care service; the second person in it talks about Eggs")
 
+# ---- 12-13 rods (Jordan: "Canon gate gift") and G2's post-game (Dialga and Palkia Lv 70 with the Orbs and Cynthia's
+#      grandmother; Oak's National Dex at Rowan's lab, then at the Pal Park gate; the Trophy Garden waits for it)
+_SAD = __import__("json").load(open("assets/data/sinnoh_area_data.json", encoding="utf-8"))
+_SP = _SAD["STORY_PROGRESSION"]
+_TMJ = __import__("json").load(open("assets/data/town_maps.json", encoding="utf-8"))
+import inspect as _insp
+from src.world import story as _story_mod
+_src = _insp.getsource(_story_mod)
+_sinnoh_gifts = _src[_src.index('"SINNOH": ['):_src.index('"UNOVA": [', _src.index('"SINNOH": ['))]
+_j218 = next(o for o in _SP["JUBILIFE_CITY"]["travel_options"] if o.get("target_area") == "SINNOH_ROUTE_218")
+_gate = _TMJ["SINNOH_ROUTE_218"]["rooms"]["gate_jubilife"]
+_rodman = [p for p in _gate["people"] if isinstance(p, dict) and (p.get("event") or {}).get("gift_item") == {"OLD_ROD": 1}]
+check("ROD" not in _sinnoh_gifts and not _j218.get("condition") and _rodman and _gate["exits"].get("n") == "JUBILIFE_CITY",
+      "Rods as Platinum: no badge rods; Route 218's Jubilife gate (its Old Rod fisherman) opens from Jubilife without Surf")
+_post = ["beat_sinnoh_champion", "sinnoh_elder_orbs", "has_item:ADAMANT_ORB", "has_item:LUSTROUS_ORB"]
+_dl, _pk = _SP["SPEAR_PILLAR"]["area_boss"], _SP["SPEAR_PILLAR_RIFT"]["area_boss"]
+_enc = next(o for o in _SP["SPEAR_PILLAR"]["route_menu"] if o.get("text") == "Encounter Dialga")
+_rift = next(o for o in _SP["SPEAR_PILLAR"]["route_menu"] if o.get("target_area") == "SPEAR_PILLAR_RIFT")
+check(_dl["level"] == _pk["level"] == 70 and _dl["condition"] == _post and _pk["condition"] == _post
+      and set(_post) <= set(_enc["condition"]) and _rift["condition"] == _post and "ROAR-OF-TIME" in _dl["moves"] and "SPACIAL-REND" in _pk["moves"],
+      "Spear Pillar: Dialga and Palkia (Lv 70, Platinum's moves) only after the Champion, with both Orbs and the Elder's word")
+_ruins = _TMJ["CELESTIC_TOWN"]["rooms"]["ruins"]["people"]
+_elder = next(p for p in _ruins if isinstance(p, list) and any(o.get("text") == "Elder" for o in p))
+_sv, _iv = dict(story.story_flags), dict(story.inventory)
+story.story_flags.update({"delivered_old_charm": True, "defeated_cyrus_celestic": True, "got_hm_surf_celestic": True})
+_seen = lambda: [i for i, o in enumerate(_elder) if _cc(o["condition"])]
+_a = _seen(); story.story_flags["beat_sinnoh_champion"] = True; _b = _seen()
+story.inventory.update({"ADAMANT_ORB": 1, "LUSTROUS_ORB": 1}); _c = _seen()
+story.story_flags["sinnoh_elder_orbs"] = True; _d = _seen()
+story.story_flags.clear(); story.story_flags.update(_sv); story.inventory.clear(); story.inventory.update(_iv)
+check(_a == [1] and _b == [1] and _c == [0] and _d == [1] and _elder[0]["event"]["flag"] == "sinnoh_elder_orbs",
+      f"Celestic Ruins: the Elder tells of the Orbs only to a Champion carrying both ({_a} {_b} {_c} {_d})")
+_lab = _TMJ["SANDGEM_TOWN"]["rooms"]["lab"]["people"]
+_oak = next(p for p in _lab if isinstance(p, dict) and p.get("text") == "Professor Oak")
+_gate221 = _TMJ["SINNOH_ROUTE_221"]["rooms"]["house_0101"]["people"]
+_oak2 = next(p for p in _gate221 if isinstance(p, dict) and p.get("text") == "Professor Oak")
+_figs = __import__("json").load(open("assets/data/dungeon_sprites.json", encoding="utf-8"))["figures"]
+check(_oak["event"]["requires"] == ["dex_seen:SINNOH"] and "unlocked_national_dex" in _oak["event"]["also_flags"]
+      and _oak["condition"][0] == "beat_sinnoh_champion" and _oak2["condition"] == ["sinnoh_oak_national"]
+      and _figs.get("SANDGEM_TOWN:Professor Oak", {}).get("sheet") == "pt_ookido.png",
+      "Sandgem: after the Hall of Fame, Oak upgrades to the National Dex once all of Sinnoh's Pokedex is seen; then he's at the Pal Park gate")
+from src.world import pokemon_mansion as _pmn
+_sv = dict(story.story_flags)
+for _k in (_pmn.SLOTS, _pmn.DAY, "unlocked_national_dex"):
+    story.story_flags.pop(_k, None)
+_said = []
+_pmn.event(_St() if False else type("S", (), {"game": g})(), {"world": "pokemon_mansion", "backlot": True}, [], lambda ls: _said.append(ls))
+_none = list(_pmn.slots(story))
+story.story_flags["unlocked_national_dex"] = True
+_pmn.event(type("S", (), {"game": g})(), {"world": "pokemon_mansion", "backlot": True}, [], lambda ls: _said.append(ls))
+_one = list(_pmn.slots(story))
+story.story_flags.clear(); story.story_flags.update(_sv)
+check(_none == [] and len(_one) == 1, "Trophy Garden: Mr. Backlot's Pokemon of the day only once you have the National Dex")
+
 g.walk_towns = False
 print(f"##### {fails} failures")
