@@ -27,7 +27,7 @@ FALL = {1: "fell!", 2: "harshly fell!", 3: "severely fell!"}
 PROTECT = {"PROTECT", "DETECT", "KINGS-SHIELD", "SPIKY-SHIELD", "BANEFUL-BUNKER", "OBSTRUCT", "SILK-TRAP",
            "BURNING-BULWARK", "MAX-GUARD"}
 RAMPAGE = {"THRASH", "OUTRAGE", "PETAL-DANCE", "RAGING-FURY"}
-CANT_ESCAPE = {"MEAN-LOOK", "BLOCK", "SPIDER-WEB"}
+CANT_ESCAPE = {"MEAN-LOOK", "BLOCK", "SPIDER-WEB", "SHADOW-HOLD"}   # (Shadow Hold: XD, G3 12-13)
 HAZARDS = {"SPIKES": "spikes", "TOXIC-SPIKES": "toxic_spikes", "STEALTH-ROCK": "stealth_rock", "STICKY-WEB": "sticky_web"}
 HAZARD_CAP = {"spikes": 3, "toxic_spikes": 2, "stealth_rock": 1, "sticky_web": 1, "steelsurge": 1}
 # (G-Max Steelsurge's sharp steel: Stealth Rock's hurt, Steel against the Pokemon coming in - battle_gimmicks.py, 12-07)
@@ -56,7 +56,7 @@ UNIQUE = {"SPLASH", "CELEBRATE", "HOLD-HANDS", "TELEPORT", "FOCUS-ENERGY", "BELL
           "MUD-SPORT", "WATER-SPORT", "ROAR", "WHIRLWIND", "LASER-FOCUS", "JUNGLE-HEALING", "LUNAR-BLESSING",
           "TAKE-HEART", "TIDY-UP", "SHELL-SMASH", "FILLET-AWAY", "CLANGOROUS-SOUL", "NO-RETREAT",
           "VICTORY-DANCE", "POWER-SWAP", "GUARD-SWAP", "SPEED-SWAP", "WONDER-ROOM", "MAGIC-ROOM", "IMPRISON",
-          "DEFOG", "COURT-CHANGE"} | PROTECT | CANT_ESCAPE | set(HAZARDS) | set(SCREENS) | WEATHER_HEAL | set(TERRAINS)
+          "DEFOG", "COURT-CHANGE", "SHADOW-SHED"} | PROTECT | CANT_ESCAPE | set(HAZARDS) | set(SCREENS) | WEATHER_HEAL | set(TERRAINS)
 # (11-17: every other status move has its own mechanic in battle_moves.py, so every move can be learned now.)
 SUPPORTED_AILMENTS = {"paralysis", "sleep", "freeze", "burn", "poison", "confusion", "infatuation", "trap",
                       "leech-seed", "yawn", "perish-song", "ingrain", "disable"}
@@ -332,6 +332,12 @@ class MoveEffects:
             return [f"{def_label} can no longer escape!"]
         if name in HAZARDS:
             return self.lay_hazard(HAZARDS[name], defender)
+        if name == "SHADOW-SHED":   # (XD: Reflect, Light Screen and Safeguard gone from both sides)
+            gone = False
+            for mon in (attacker, defender):
+                for key in ("reflect", "light_screen", "safeguard"):
+                    gone = bool(self.side(mon).pop(key, None)) or gone
+            return ["The walls of light and Safeguard vanished!"] if gone else fail
         if name in ("DEFOG", "TIDY-UP", "COURT-CHANGE"):
             return self.clear_hazards(name, attacker, defender, att_label, def_label)
         if name in SCREENS:

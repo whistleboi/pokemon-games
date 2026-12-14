@@ -274,4 +274,76 @@ _ga2 = _PM(g, g.current_state)._shop_items()
 _st.story_flags.pop("xd_exol_beaten", None)
 check("VIVID_SCENT" in _ag and "POKE_BALLS" in _ag and "POKE_BALLS" not in _ga and "POKE_BALLS" in _ga2
       and "ENERGY_ROOT" in _ga, f"the shelves open in game: Agate {len(_ag)}, Gateon {len(_ga)} -> {len(_ga2)} after ONBS")
+print("G3) Canon gaps, batch 3: XD's eighteen Shadow moves, each Shadow with its disc's set (Jordan's cards 12-13)")
+from src.pokemon import moves as _ml
+from src.states.battle import TrainerBattleState as _TBS
+_tab = _ml.table(g)
+check(len(_sh.SHADOW_MOVES) == 18 and all(m in _tab and _ml.usable(_ml.info(g, m)) and _ml.info(g, m)["type"] == "SHADOW"
+                                         for m in _sh.SHADOW_MOVES), "all 18 Shadow moves are in the game, Shadow type, usable")
+_used = {m for v in data["SHADOW_DATA"].values() for m in v.get("moves") or []}
+check(_used <= set(_sh.SHADOW_MOVES) and all(v.get("moves") == ["SHADOW-RUSH"] for v in data["SHADOW_DATA"].values()
+                                             if v.get("game") == "col"),
+      f"every disc set is made of them; Colosseum's Shadows know Shadow Rush only ({len(_used)} used)")
+
+
+def _mk(pid, lv=40):
+    p = Pokemon(g.loader.fetch_specific(pid), g.assets, size_mult=2.5)
+    p.level = lv
+    p.current_hp = p.get_max_hp()
+    return p
+
+
+_rhy = _mk(9331)
+_ml.ensure_moves(g, _rhy)
+check(_rhy.moves[:4] == ["SHADOW-END", "SHADOW-DOWN", "SHADOW-PANIC", "SHADOW-HOLD"],
+      f"a trainer's Shadow Rhydon fights with its disc's four Shadow moves ({_rhy.moves})")
+_arb = _mk(9306)
+_ml.ensure_moves(g, _arb)
+check(_arb.moves[:2] == ["SHADOW-RUSH", "SHADOW-HALF"] and len(_arb.moves) == 4 and not set(_arb.moves[2:]) & set(_sh.SHADOW_MOVES),
+      f"Shadow Arbok: its two Shadow moves, then its own ({_arb.moves})")
+_sh.make_shadow(g, _arb)
+check(_arb.moves == ["SHADOW-RUSH", "SHADOW-HALF"] and not set(_arb.shadow["hidden"]) & set(_sh.SHADOW_MOVES),
+      f"snagged, it keeps its Shadow moves and hides its own ({_arb.moves}, hidden {_arb.shadow['hidden']})")
+_sh.open_heart(g, _arb, 0.5)
+check(_arb.moves[:2] == ["SHADOW-RUSH", "SHADOW-HALF"] and 2 < len(_arb.moves) <= 4, f"as its heart opens its own come back, four in all ({_arb.moves})")
+_rec = _sh.to_record(_arb)
+_arb2 = _mk(9306)
+_sh.from_record(_arb2, _rec)
+check(_arb2.shadow["smoves"] == ["SHADOW-RUSH", "SHADOW-HALF"], "its Shadow moves are saved with it")
+_arb.shadow["hyper"] = True
+_orig = _sh.random.random
+_sh.random.random = lambda: 0.0
+_over = {_sh.hyper_override(_arb) for _ in range(30)}
+_sh.random.random = _orig
+check(_over <= {"SHADOW-RUSH", "SHADOW-HALF"} and _over, f"in Hyper Mode it lashes out with one of its own Shadow moves ({_over})")
+_sh.purified(_arb)
+check(not set(_arb.moves) & set(_sh.SHADOW_MOVES), f"purified, every Shadow move is gone ({_arb.moves})")
+
+_st.player_team = [_mk(196)]
+_foe = [_mk(9310)]
+_bt = _TBS(g, _foe, trainer_class="CIPHER_PEON", trainer_name="Test")
+g.change_state(_bt)
+_me, _them = _bt.player_pokemon, _bt.opponent_pokemon
+_ml.ensure_moves(g, _them)
+_d, _ln, _ = _bt._use_move(_them, _me, "SHADOW-SKY", "Foe DUGTRIO", "ESPEON", _bt.player_max_hp, _bt.player_hp)
+_hp0 = _bt.player_hp
+_ohp0 = _bt.opponent_hp
+_ln2 = _bt._weather_end_of_turn()
+check(_bt.weather == "SHADOW_SKY" and _bt.player_hp < _hp0 and _bt.opponent_hp == _ohp0
+      and _bt._weather_type_mult("SHADOW") == 1.5,
+      f"Shadow Sky: a shadowy sky that hurts only the non-Shadow side and powers Shadow moves ({_ln} {_ln2[:2]})")
+_bt.side(_me)["reflect"] = 5
+_bt.side(_them)["light_screen"] = 5
+_d, _ln, _ = _bt._use_move(_them, _me, "SHADOW-SHED", "Foe DUGTRIO", "ESPEON", _bt.player_max_hp, _bt.player_hp)
+check(not _bt.side(_me).get("reflect") and not _bt.side(_them).get("light_screen"), f"Shadow Shed clears both sides' walls ({_ln})")
+_me.current_hp = _bt.player_hp = _bt.player_max_hp
+_bt.opponent_hp = _them.current_hp = _bt.opp_max_hp
+_d, _ln, _ = _bt._use_move(_them, _me, "SHADOW-HALF", "Foe DUGTRIO", "ESPEON", _bt.player_max_hp, _bt.player_hp)
+check(_d == _bt.player_max_hp // 2 and _bt.opponent_hp <= _bt.opp_max_hp // 2 + 1 and "SHADOW-HALF" in _ml.RECHARGE,
+      f"Shadow Half halves the target and the user, then it rests ({_d}, {_ln})")
+for _try in range(12):   # (80% accurate: a miss or two is the game's own)
+    _d, _ln, _ = _bt._use_move(_them, _me, "SHADOW-HOLD", "Foe DUGTRIO", "ESPEON", _bt.player_max_hp, _bt.player_hp)
+    if not any("missed" in x for x in _ln):
+        break
+check(_bt.vol(_me).get("no_escape") or any("escape" in x for x in _ln), f"Shadow Hold: the foe can't get away ({_ln})")
 print(f"##### {fails} failures")
