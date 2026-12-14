@@ -1,6 +1,6 @@
 # [REF-0074: Pokemon-Amie]
 """
-Pokemon-Amie (Kalos Pokemon Centers): choose a party Pokemon, then PET it or PLAY a
+Pokemon-Amie (Kalos Pokemon Centers; 12-13: and the MENU in every region, home_menu.py): choose a party Pokemon, then PET it or PLAY a
 quick math game with it. Both raise its affection (src/pokemon/affection.py), up to
 a daily limit per Pokemon. Affection gives battle perks in every region.
 """

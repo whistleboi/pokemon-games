@@ -1663,7 +1663,8 @@ class WalkTownState(TownWalkUps, CityState):
         _feats.note(story, "heals")   # (a rest at a Center: Black 2's Pokemon Center Fan Medal, 11-25)
         if hasattr(self.game, "music"):
             self.game.music.jingle("pokemon_healed")
-        self.show_message(["Welcome to the Pokémon Center!", "We've restored your team to full health."])
+        from src.pokemon import pokerus as _pkrs   # (the nurse mentions Pokerus: 12-13)
+        self.show_message(["Welcome to the Pokémon Center!", "We've restored your team to full health."] + _pkrs.nurse_lines(story))
 
     def _talk(self, spot):
         home = self._home_at(spot)
