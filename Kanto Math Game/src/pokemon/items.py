@@ -108,6 +108,7 @@ FIELD = {
     "BLACK_FLUTE": {"repel": 1, "keep": True, "price": 400, "text": "A black glass flute. Its tune keeps wild Pokemon away for the next route."},
     "WHITE_FLUTE": {"attract": True, "keep": True, "price": 500, "text": "A white glass flute. Play it out on a route to draw in three wild Pokemon."},
     # (11-18: src/world/vs_seeker.py) not sold: given at Vermilion / Route 207, else after a region's 2nd badge
+    "EXPLORER_KIT": {"explorer": True, "keep": True, "price": 0, "text": "Use it outside in Sinnoh to go down into the Underground right below you. Use it again down there to come back up."},
     "POKE_RADAR": {"radar": True, "keep": True, "price": 0, "text": "Use it in tall grass: patches nearby shake, and rare Pokemon may jump out. Keep meeting the same kind to build a chain. It charges as you walk."},
     "VS_SEEKER": {"seeker": True, "keep": True, "price": 0, "text": "Use it out on a route: trainers you've beaten today may want a rematch. It recharges as you walk."},
     "C_GEAR": {"cgear": True, "keep": True, "price": 0, "text": "Black 2's C-Gear: off to the Entralink from routes and towns, your Pass Powers, a Funfest Mission's progress."},   # (12-13: src/world/funfest.py)

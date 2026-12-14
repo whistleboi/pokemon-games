@@ -326,7 +326,8 @@ class Scenes:
     is you: you walk that way a step at a time ("face": the way you look after; "lines": said when you get there).
     A cast member {"person": an option's text}: someone already standing on the map ("path" moves them, straight over
     anything; "gone": true, gone afterwards for this visit); the scene goes on without them if they aren't there.
-    A scene's own "shake": the screen shakes as it starts.
+    A scene's own "shake": the screen shakes as it starts. A cast member's "cry": a species number, its cry as they set off.
+    A cast scene's "run": an option's text - that person's own option runs when the cast is done (a battle).
     Any cast member's "picture": the map is drawn with that picture (a name in oi_ground / oi_top) from then till the scene
     ends (None: its own again): 5.7's metatile flashes, the shrine's pillars lighting up (host.npc_picture).
     Any cast member's "look": [x, y] moves the view to that tile as they set off (5.7's camera pans: host.npc_look),
@@ -541,6 +542,8 @@ class Scenes:
                 if j in st["spawned"]:
                     continue
                 st["spawned"].add(j)
+                if cast[j].get("cry") and hasattr(h, "npc_cry"):   # (a Pokemon's cry as they set off: FireRed's playmoncry)
+                    h.npc_cry(cast[j]["cry"])
                 if "picture" in cast[j] and hasattr(h, "npc_picture"):   # (the map drawn another way a moment: 5.7's setmetatile flashes)
                     h.npc_picture(cast[j]["picture"])
                 if "look" in cast[j] and hasattr(h, "npc_look"):   # (the view moves there: the camera pans, 5.7's special 0x113)
@@ -717,6 +720,8 @@ class Scenes:
                     h.npc_event(ev if isinstance(ev, dict) else ev[6:], lambda: self._resume("after"))
                 else:
                     self.playing[1] = "after"
+                    if s.get("run"):   # (12-14: then that person's own option runs - Navel Rock's Ho-Oh, down from its perch: the battle)
+                        h.npc_run(s["run"])
             return
         if stage == "notice":
             if m.emote > 0:

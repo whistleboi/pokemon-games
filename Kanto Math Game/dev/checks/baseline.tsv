@@ -99,7 +99,7 @@ johto_alph	26	2026-11-24
 johto_canon	315	2026-12-13
 johto_events	138	2026-12-14
 johto_gates	62	2026-11-24
-johto_live3d	128	2026-12-14
+johto_live3d	134	2026-12-14
 johto_live3d_depth	7	2026-12-01
 johto_looks	5	2026-11-24
 johto_played	28	2026-11-24
@@ -132,7 +132,7 @@ kalos_played	26	2026-12-07
 kalos_portraits	30	2026-12-08
 kalos_tools	38	2026-11-30
 kanto_canon	644	2026-12-13
-kanto_events	164	2026-12-14
+kanto_events	170	2026-12-14
 kanto_ferry_landing	2	2026-11-24
 kanto_frlg	372	2026-11-24
 kanto_gates	261	2026-11-24
@@ -163,7 +163,8 @@ wild_items	17	2026-12-13
 pokerus	24	2026-12-13
 super_training	24	2026-12-13
 field_abilities	47	2026-12-13
-scenery	24	2026-12-14
+scenery	32	2026-12-14
+area_memory	5	2026-12-14
 orange_canon	0	2026-11-24
 orange_events	45	2026-12-06
 orange_forms	38	2026-12-06
@@ -187,7 +188,7 @@ orre_b8d	32	2026-11-24
 orre_canon	3	2026-11-29
 orre_floors	28	2026-11-29
 orre_gates	441	2026-12-14
-orre_maps	147	2026-12-14
+orre_maps	148	2026-12-14
 orre_pilot	48	2026-11-24
 orre_r6	22	2026-11-29
 orre_recheck	125	2026-12-13
@@ -345,7 +346,7 @@ paldea_bosses	56	2026-12-12
 paldea_ways	32	2026-12-12
 paldea_rides	41	2026-12-12
 paldea_snacks	21	2026-12-12
-sinnoh_gaps	65	2026-12-14
+sinnoh_gaps	76	2026-12-14
 unova_b12d	45	2026-12-13
 unova_b12e	88	2026-12-13
 unova_b12f	10	2026-12-14

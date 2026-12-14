@@ -4123,21 +4123,108 @@
         },
         {
           "text": "ENDLESS CHALLENGE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "event": {
+            "lines": [],
+            "world": "orre_frontier",
+            "arena": "otower",
+            "land_floor": [
+              12,
+              3,
+              6
+            ],
+            "to": "ORRE_BATTLE_FRONTIER"
+          }
+        },
+        {
+          "text": "ENDLESS CHALLENGER",
           "action": "FRONTIER",
           "color": "GOLD",
           "facility": "otower"
         },
         {
+          "text": "ARENA REFEREE (ENDLESS)",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_frontier",
+            "leave": [
+              3,
+              18,
+              4
+            ]
+          }
+        },
+        {
           "text": "2-ON-2 CHALLENGE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "event": {
+            "lines": [],
+            "world": "orre_frontier",
+            "arena": "otower2",
+            "land_floor": [
+              14,
+              3,
+              6
+            ],
+            "to": "ORRE_BATTLE_FRONTIER"
+          }
+        },
+        {
+          "text": "2-ON-2 CHALLENGER",
           "action": "FRONTIER",
           "color": "GOLD",
           "facility": "otower2"
         },
         {
+          "text": "ARENA REFEREE (2-ON-2)",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_frontier",
+            "leave": [
+              3,
+              11,
+              4
+            ]
+          }
+        },
+        {
           "text": "LITTLE CUP CHALLENGE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "event": {
+            "lines": [],
+            "world": "orre_frontier",
+            "arena": "olc",
+            "land_floor": [
+              13,
+              3,
+              6
+            ],
+            "to": "ORRE_BATTLE_FRONTIER"
+          }
+        },
+        {
+          "text": "LITTLE CUP CHALLENGER",
           "action": "FRONTIER",
           "color": "GOLD",
           "facility": "olc"
+        },
+        {
+          "text": "ARENA REFEREE (LITTLE CUP)",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_frontier",
+            "leave": [
+              3,
+              25,
+              4
+            ]
+          }
         },
         {
           "text": "LITTLE CUP SELLER",

@@ -6,6 +6,30 @@ g.dungeon_routes = True
 
 # ---- every Kanto area (Jordan, 11-05): routes, caves, the sea, the Safari Zone, the buildings
 from src.states.overworld import dungeon as _dg
+import gc as _gc
+
+
+def _mem():
+    """This process's memory in MB (psutil; None without it)."""
+    try:
+        import psutil
+        return psutil.Process().memory_info().rss // 2**20
+    except ImportError:
+        return None
+
+
+_floor = [None]   # (the memory just after the last collection)
+
+
+def _let_go():
+    """Let go of the maps the loop has finished with (12-14: a map's floors, art and people hold each other in cycles that
+    Python's own collector got to too late - about 70 MB more per area, 17 GB by Paldea). A full collection after every
+    area costs minutes over 1,100 areas, so collect once memory has grown 600 MB since the last one (each area without psutil)."""
+    m = _mem()
+    if m is None or _floor[0] is None or m > _floor[0] + 600:
+        _gc.collect()
+        _floor[0] = _mem()
+    return m or 0
 
 
 def _reach_of(f, start):
@@ -110,6 +134,8 @@ for _a in _kanto:
         import traceback
         traceback.print_exc()
         _bad.append((_a, repr(_e)))
+    _p = None
+    _let_go()
 check(not _bad, f"all {len(_kanto)} areas with their own recipe: a map, every floor crossable and drawn, stairs both ways {_bad[:4]}")
 check({"MT_MOON", "ROCK_TUNNEL", "SEAFOAM_ISLANDS", "KANTO_POKEMON_TOWER", "POWER_PLANT", "KANTO_ROUTE_20",
        "SAFARI_ZONE", "KANTO_SS_ANNE", "CERULEAN_CAVE", "VICTORY_ROAD"} <= set(_kanto), "caves, the sea, the buildings too")
@@ -119,6 +145,7 @@ check({"MT_MOON", "ROCK_TUNNEL", "SEAFOAM_ISLANDS", "KANTO_POKEMON_TOWER", "POWE
 _all = [k for k, a in _prog.items() if isinstance(a, dict) and a.get("area_type") != "town"
         and not a.get("soaring")]   # (Soaring in the Sky is its flight screen, not a map: dev/checks/hoenn_soaring_body.py)
 _bad = []
+_peak = _mem() or 0
 for _a in _all:
     try:
         story.badges.setdefault(str(_prog[_a].get("region") or "KANTO").upper(), [])
@@ -154,7 +181,10 @@ for _a in _all:
         _p.draw()
     except Exception as _e:
         _bad.append((_a, repr(_e)[:80]))
+    _p = None
+    _peak = max(_peak, _let_go())
 check(not _bad, f"every region: all {len(_all)} areas that aren't towns are maps {_bad[:5]}")
+print(f"   (memory through the every-region loop: at most {_peak} MB)")
 _styles = {_dg.recipe_for(g, k).get("style") for k in _all}
 check({"field", "forest", "cave", "building", "sea", "snow", "desert"} <= _styles, f"their looks from their battle types {sorted(_styles)}")
 
