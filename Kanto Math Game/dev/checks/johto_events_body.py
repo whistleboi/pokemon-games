@@ -382,6 +382,8 @@ story.story_flags["slowpoke_well_cleared"] = True
 for _f in ("ilex_farfetchd_1", "ilex_farfetchd_2", "ilex_chase_hint", "ilex_twig_hint"):
     story.story_flags.pop(_f, None)
 il = route("ILEX_FOREST", "AZALEA_TOWN")
+il.run.floor.movers = [m for m in il.run.floor.movers if m.kind != "wild"]   # (Checks 12-14: a wandering Pokemon on its dash
+#  path kept it put - 4 runs in 30; the chase itself is what is checked)
 _ff = [m for m in il.run.floor.movers if isinstance(m.payload, dict) and m.payload.get("chase") and m.payload.get("text") == "Farfetch'd"][0]
 _mo = il._motion(_ff)
 check((_ff.x, _ff.y) == (25, 62) and tuple(_mo.facing) == (0, -1), "the first Farfetch'd waits at (25, 62), looking north")
@@ -600,6 +602,8 @@ check(not [m for m in tj.run.floor.movers if isinstance(m.payload, dict) and m.p
 _cel = mk(251); _cel.level = 100; _cel.moves = ["ICE-BEAM", "PSYCHIC"]; _cel.heal_full()
 story.player_team = [_cel]
 il = route("ILEX_FOREST", "AZALEA_TOWN")
+il.run.floor.movers = [m for m in il.run.floor.movers if m.kind != "wild"]   # (Checks 12-14: a wandering Pokemon on (16, 58)
+#  blocked the step up to the shrine - 1 run in 30)
 il.run.player = (16, 59); frames(2)
 for _k in range(2):
     il.step(0, -1); frames(20)
@@ -836,6 +840,8 @@ story.story_flags["celebi_trip_done"] = story.story_flags["celebi_trip_home"] = 
 _pc = mk(172); _pc.level = 20; _pc.heal_full()
 story.player_team = [_pc]
 il = route("ILEX_FOREST", "AZALEA_TOWN")
+il.run.floor.movers = [m for m in il.run.floor.movers if m.kind != "wild"]   # (Checks 12-14: a wandering Pokemon on (16, 58)
+#  blocked the step up to the shrine - 1 run in 30)
 il.run.player = (16, 59); frames(2)
 for _k in range(2):
     il.step(0, -1); frames(20)
@@ -889,6 +895,8 @@ check(_pw.strolling(story) and story.player_team == [_b] and "Refreshing Field" 
       f"Cyndaquil goes on a Stroll to Refreshing Field and leaves the team (Fire: a favoured type there) ({_lines[0]})")
 check("need another" in _pw.send(g, _b, 0)[0], "...the last Pokemon with you can't go too")
 il = route("ILEX_FOREST", "AZALEA_TOWN")
+il.run.floor.movers = [m for m in il.run.floor.movers if m.kind != "wild"]   # (Checks 12-14: a wandering Pokemon on (16, 58)
+#  blocked the step up to the shrine - 1 run in 30)
 il.run.player = (16, 59); frames(2)
 _s0 = _pw.state(story)["steps"]
 for _k in range(4):
