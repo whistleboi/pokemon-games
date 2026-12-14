@@ -307,3 +307,66 @@ def pick_move(entry, talent, rng):
             s -= 10
         return s + rng.random() * 2
     return max(entry.moves, key=score) if entry.moves else "TACKLE"
+
+
+# ---- the halls (G9 part 2, 12-14) -------------------------------------------------------------------------------------
+# After a contest, fans wait by the lobby's door with gifts (ORAS; Bulbapedia "Pokemon Contest": more fans the higher the
+# rank, at most 10; each rank's own gifts, and a few sweets at any rank). How many at each rank is ours.
+FANS = {"NORMAL": 2, "SUPER": 4, "HYPER": 7, "MASTER": 10}
+FAN_GIFTS = {
+    "NORMAL": ["FRESH_WATER", "SWEET_HEART", "CHERI_BERRY", "CHESTO_BERRY", "PECHA_BERRY", "RAWST_BERRY", "ASPEAR_BERRY",
+               "LEPPA_BERRY", "ORAN_BERRY", "PERSIM_BERRY"],
+    "SUPER": ["HONEY", "SODA_POP", "STARDUST", "SITRUS_BERRY", "FIGY_BERRY", "WIKI_BERRY", "MAGO_BERRY", "AGUAV_BERRY",
+              "IAPAPA_BERRY", "RAZZ_BERRY", "BLUK_BERRY", "NANAB_BERRY", "WEPEAR_BERRY", "PINAP_BERRY"],
+    "HYPER": ["HEART_SCALE", "STAR_PIECE", "LEMONADE", "POMEG_BERRY", "KELPSY_BERRY", "QUALOT_BERRY", "HONDEW_BERRY",
+              "GREPA_BERRY", "TAMATO_BERRY", "CORNN_BERRY", "MAGOST_BERRY", "RABUTA_BERRY", "NOMEL_BERRY", "SPELON_BERRY",
+              "PAMTRE_BERRY", "WATMEL_BERRY", "DURIN_BERRY", "BELUE_BERRY"],
+    "MASTER": ["DESTINY_KNOT", "COMET_SHARD", "MOOMOO_MILK", "OCCA_BERRY", "PASSHO_BERRY", "WACAN_BERRY", "RINDO_BERRY",
+               "YACHE_BERRY", "CHOPLE_BERRY", "KEBIA_BERRY", "SHUCA_BERRY", "COBA_BERRY", "PAYAPA_BERRY", "TANGA_BERRY",
+               "CHARTI_BERRY", "KASIB_BERRY", "HABAN_BERRY", "COLBUR_BERRY", "BABIRI_BERRY", "CHILAN_BERRY", "ROSELI_BERRY"],
+}
+ANY_RANK_GIFTS = ["RAGE_CANDY_BAR", "SHALOUR_SABLE", "LUMIOSE_GALETTE", "OLD_GATEAU"]
+FANS_FLAG = "spectacular_fans"
+FAN_LINES = ["You were wonderful up there!", "I'm your biggest fan! Please take this!", "What a performance! This is for you!",
+             "My Pokemon and I cheered the whole time!", "I'll come to every Contest you enter!"]
+
+
+def after_contest(story, area, rank):
+    """A contest ended: its fans gather in this town's lobby (the last contest's only)."""
+    story.story_flags[FANS_FLAG] = {"area": area, "rank": rank, "n": FANS[rank]}
+
+
+def condition(story, arg):
+    if arg == "fans":
+        f = story.story_flags.get(FANS_FLAG)
+        return isinstance(f, dict) and f.get("n", 0) > 0 and f.get("area") == getattr(story, "current_area_key", None)
+    return False
+
+
+def fan_gifts(rank, n, rng=None):
+    rng = rng or random.Random()
+    return [rng.choice(ANY_RANK_GIFTS) if rng.random() < 0.1 else rng.choice(FAN_GIFTS[rank]) for _ in range(n)]
+
+
+def _name(key):
+    return key.replace("_", " ").title()
+
+
+def event(state_, ev, lines, show):
+    story = state_.game.story_manager
+    if ev.get("lobby"):   # (the Tent's Contest Hall guide: into the town's Contest Hall lobby)
+        state_._go(ev["lobby"], "ROOM:tent")
+        show(list(lines or []))
+        return
+    if ev.get("fans"):
+        f = story.story_flags.get(FANS_FLAG) or {}
+        gifts = fan_gifts(f.get("rank", "NORMAL"), int(f.get("n", 0)))
+        story.story_flags[FANS_FLAG] = dict(f, n=0)
+        out = [f"{len(gifts)} fan{'s' if len(gifts) != 1 else ''} came to see you!"]
+        rng = random.Random()
+        for g in gifts:
+            story.inventory[g] = story.inventory.get(g, 0) + 1
+            out.append(f"Fan: {rng.choice(FAN_LINES)} You received a {_name(g)}!")
+        show(out)
+        return
+    show(list(lines or ["..."]))

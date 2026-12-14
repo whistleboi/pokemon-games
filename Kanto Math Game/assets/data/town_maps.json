@@ -126592,7 +126592,17 @@
        ]
       }
      },
-     "door:contest",
+     {
+      "text": "Contest Hall guide",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "lobby": "contest_lobby",
+       "lines": [
+        "The Contest Hall is right through here. Good luck on stage!"
+       ]
+      }
+     },
      {
       "text": "Picky renter",
       "action": "EVENT",
@@ -126645,6 +126655,147 @@
     ],
     "theme": "room",
     "title": "Battle Tent Slateport Site"
+   },
+   "contest_lobby": {
+    "art": [
+     "ccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccc",
+     "...........mccNNccc............",
+     "...........cmmmmmmc............",
+     "...N...........................",
+     ".......................c..Nc...",
+     "...............................",
+     "........N......................",
+     ".......................N.......",
+     ".......................c...c...",
+     ".............N.................",
+     "..............nn..............."
+    ],
+    "exits": {
+     "n": "OUT:10,12"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/13_4.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Prize desk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Congratulations to every winner! Your prizes are handed out here after each Contest."
+       ]
+      }
+     },
+     "door:contest",
+     {
+      "text": "Sailor fan",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I sail back to Slateport for every Contest. The sea air makes the Water types sparkle!"
+       ]
+      }
+     },
+     {
+      "text": "Shy entrant",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Normal Rank first... then Super, Hyper and Master. One win at a time!"
+       ]
+      }
+     },
+     {
+      "text": "Market shopper",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I bought a scarf at the market for my Pokemon. If it matches the Contest, the audience loves it!"
+       ]
+      }
+     },
+     {
+      "text": "Combo coach",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Some moves follow others well. Use the right one next turn and the audience gives you three more hearts!"
+       ]
+      }
+     },
+     {
+      "text": "Fans",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "fans": true,
+       "lines": []
+      },
+      "condition": [
+       "world:spectacular:fans"
+      ]
+     }
+    ],
+    "moves": {
+     "14,2": {
+      "m": "face",
+      "d": "d"
+     },
+     "15,2": {
+      "m": "face",
+      "d": "d"
+     },
+     "3,4": {
+      "m": "wander",
+      "d": "udlr",
+      "r": [
+       1,
+       1
+      ]
+     },
+     "26,5": {
+      "m": "face",
+      "d": "r"
+     },
+     "8,7": {
+      "m": "wander",
+      "d": "ud",
+      "r": [
+       0,
+       1
+      ]
+     },
+     "23,8": {
+      "m": "face",
+      "d": "d"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/13_4.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       31,
+       12
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Contest Hall"
    }
   }
  },
@@ -130362,7 +130513,17 @@
      "_buildings_in_picture": true
     },
     "people": [
-     "door:contest",
+     {
+      "text": "Contest Hall guide",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "lobby": "contest_lobby",
+       "lines": [
+        "The Contest Hall is right through here. Good luck on stage!"
+       ]
+      }
+     },
      {
       "text": "Verdanturf Tent guide",
       "action": "FRONTIER",
@@ -130455,6 +130616,147 @@
     ],
     "theme": "room",
     "title": "Battle Tent Verdanturf Site"
+   },
+   "contest_lobby": {
+    "art": [
+     "ccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccc",
+     "...........mccNNccc............",
+     "...........cmmmmmmc............",
+     "...N...........................",
+     ".......................c..Nc...",
+     "...............................",
+     "........N......................",
+     ".......................N.......",
+     ".......................c...c...",
+     ".............N.................",
+     "..............nn..............."
+    ],
+    "exits": {
+     "n": "OUT:3,7"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/13_4.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Prize desk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Congratulations to every winner! Your prizes are handed out here after each Contest."
+       ]
+      }
+     },
+     "door:contest",
+     {
+      "text": "Wind lover",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The wind here is so gentle. My Pokemon's coat stays beautiful all day."
+       ]
+      }
+     },
+     {
+      "text": "Quiet grandpa",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I come to watch the young ones. Every Contest is a little festival."
+       ]
+      }
+     },
+     {
+      "text": "Repeat watcher",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Using the same move twice in a row? The audience gets bored and you lose a heart!"
+       ]
+      }
+     },
+     {
+      "text": "Mega dreamer",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "When the audience is wildly excited, a Pokemon holding its Mega Stone Mega Evolves on stage!"
+       ]
+      }
+     },
+     {
+      "text": "Fans",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "fans": true,
+       "lines": []
+      },
+      "condition": [
+       "world:spectacular:fans"
+      ]
+     }
+    ],
+    "moves": {
+     "14,2": {
+      "m": "face",
+      "d": "d"
+     },
+     "15,2": {
+      "m": "face",
+      "d": "d"
+     },
+     "3,4": {
+      "m": "wander",
+      "d": "udlr",
+      "r": [
+       1,
+       1
+      ]
+     },
+     "26,5": {
+      "m": "face",
+      "d": "r"
+     },
+     "8,7": {
+      "m": "wander",
+      "d": "ud",
+      "r": [
+       0,
+       1
+      ]
+     },
+     "23,8": {
+      "m": "face",
+      "d": "d"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/13_4.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       31,
+       12
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Contest Hall"
    }
   },
   "hidden": {
@@ -132997,7 +133299,17 @@
      "_buildings_in_picture": true
     },
     "people": [
-     "door:contest",
+     {
+      "text": "Contest Hall guide",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "lobby": "contest_lobby",
+       "lines": [
+        "The Contest Hall is right through here. Good luck on stage!"
+       ]
+      }
+     },
      {
       "text": "Fallarbor Tent guide",
       "action": "FRONTIER",
@@ -133077,6 +133389,147 @@
     ],
     "theme": "room",
     "title": "Battle Tent Fallarbor Site"
+   },
+   "contest_lobby": {
+    "art": [
+     "ccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccc",
+     "...........mccNNccc............",
+     "...........cmmmmmmc............",
+     "...N...........................",
+     ".......................c..Nc...",
+     "...............................",
+     "........N......................",
+     ".......................N.......",
+     ".......................c...c...",
+     ".............N.................",
+     "..............nn..............."
+    ],
+    "exits": {
+     "n": "OUT:8,7"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/13_4.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Prize desk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Congratulations to every winner! Your prizes are handed out here after each Contest."
+       ]
+      }
+     },
+     "door:contest",
+     {
+      "text": "Ash-dusted girl",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The volcanic ash got on my Pokemon's fur... a little grooming and it's Contest-ready!"
+       ]
+      }
+     },
+     {
+      "text": "Professor's helper",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Prof. Cozmo says even meteorites look pretty under the stage lights."
+       ]
+      }
+     },
+     {
+      "text": "Startle survivor",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Some moves startle the Pokemon that went before them. Going last can be scary!"
+       ]
+      }
+     },
+     {
+      "text": "Order thinker",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The best appeal last turn goes first next turn. Some moves change the order, too."
+       ]
+      }
+     },
+     {
+      "text": "Fans",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "fans": true,
+       "lines": []
+      },
+      "condition": [
+       "world:spectacular:fans"
+      ]
+     }
+    ],
+    "moves": {
+     "14,2": {
+      "m": "face",
+      "d": "d"
+     },
+     "15,2": {
+      "m": "face",
+      "d": "d"
+     },
+     "3,4": {
+      "m": "wander",
+      "d": "udlr",
+      "r": [
+       1,
+       1
+      ]
+     },
+     "26,5": {
+      "m": "face",
+      "d": "r"
+     },
+     "8,7": {
+      "m": "wander",
+      "d": "ud",
+      "r": [
+       0,
+       1
+      ]
+     },
+     "23,8": {
+      "m": "face",
+      "d": "d"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/13_4.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       31,
+       12
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Contest Hall"
    }
   },
   "hidden": {
@@ -142912,7 +143365,7 @@
      "........N.................NNN..",
      "N.................N....N.......",
      "....N.................NcN.NcN..",
-     ".........N.....................",
+     ".........N...N.................",
      "..............nn..............."
     ],
     "exits": {
@@ -143112,6 +143565,18 @@
         "The lady at the counter gave me a case for my Pokéblocks! Yippee!"
        ]
       }
+     },
+     {
+      "text": "Fans",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "fans": true,
+       "lines": []
+      },
+      "condition": [
+       "world:spectacular:fans"
+      ]
      }
     ],
     "moves": {

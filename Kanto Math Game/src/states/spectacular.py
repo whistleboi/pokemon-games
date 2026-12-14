@@ -128,4 +128,7 @@ class SpectacularState(ContestState):
         self.outcome_lines = self._rewards(won) if won else [
             f"{self.player.pokemon.display_name.upper()} placed #{[by_entry[e] for e, _ in board].index(self.player) + 1}.",
             "Raise its condition with Pokeblocks, and look for moves that combine!"]
+        area = getattr(self.hall.previous_state, "area_key", None) or self.story.current_area_key
+        sp.after_contest(self.story, area, self.rank)   # (fans wait in the lobby with gifts - G9 part 2)
+        self.outcome_lines = self.outcome_lines + ["Your fans are waiting by the lobby's door!"]
         self.say(lines + self.outcome_lines, self.finish)

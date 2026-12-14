@@ -127,4 +127,62 @@ check(set(m for m, _ in st.moves) == {"THUNDERBOLT", "SPARK", "QUICK-ATTACK", "A
 check(all(len(e.moves) >= 1 and all(m in D["moves"] for m in e.moves) for e in st.entries.values() if not e.is_player),
       "the rivals' moves are ORAS moves from their own learnsets")
 
+check(isinstance(story.story_flags.get(sp.FANS_FLAG), dict) and story.story_flags[sp.FANS_FLAG].get("area") == "VERDANTURF_TOWN"
+      and story.story_flags[sp.FANS_FLAG].get("n") == sp.FANS["NORMAL"], f"...and afterwards its fans wait in that town's lobby ({story.story_flags.get(sp.FANS_FLAG)})")
+
+print("e) the four walkable Contest Halls (ORAS: Slateport, Verdanturf, Fallarbor, Lilycove)")
+import json as _json
+from src.states.overworld import CityState as _CS
+from src.states.overworld.walk_town import WalkTownState as _WTS
+g.dungeon_routes = True
+g.walk_towns = True
+said = []
+exec(open("dev/checks/events_lib.py", encoding="utf-8").read())
+MAPS = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+for _k in ("SLATEPORT_CITY", "VERDANTURF_TOWN", "FALLARBOR_TOWN", "LILYCOVE_CITY"):
+    _l = MAPS[_k]["rooms"].get("contest_lobby") or {}
+    _n = sum(r.count("N") for r in _l.get("art", []))
+    check(_l and _n == len(_l["people"]) and any(isinstance(q, dict) and q.get("text") == "Fans" for q in _l["people"])
+          and (_k == "LILYCOVE_CITY" or "door:contest" in _l["people"]),
+          f"{_k}: a walkable Contest Hall lobby, Emerald's own (13_4): its reception, visitors and fans' spot ({_n} spots)")
+    if _k != "LILYCOVE_CITY":
+        _tp = MAPS[_k]["rooms"]["tent"]["people"]
+        check(any(isinstance(q, dict) and (q.get("event") or {}).get("lobby") == "contest_lobby" for q in _tp) and "door:contest" not in _tp,
+              f"{_k}: the Tent's counter leads into the Contest Hall")
+story.story_flags.pop(sp.FANS_FLAG, None)
+story.player_team = [mon]
+t = town("SLATEPORT_CITY", "HOENN_ROUTE_109", "tent")
+w = meet(t, "Contest Hall guide")
+check(g.current_state is t and t.room == "contest_lobby" and w and "right through here" in w[0],
+      f"Slateport: the Tent's Contest Hall guide takes you into the Contest Hall ({t.room}, {w and w[:1]})")
+_ppl = t._people()
+check(not any(o.get("text") == "Fans" for o in _ppl.values()), "...no fans before a contest")
+_rec = _ppl.get((15, 2)) or {}
+check("contest" in str(_rec).lower(), f"...the reception at the desk is the town's Contest Hall ({str(_rec)[:80]})")
+frames(2)
+shot("contest_lobby_slateport")
+sp.after_contest(story, "SLATEPORT_CITY", "HYPER")
+t._go("contest_lobby", ""); frames(2)
+check(any(o.get("text") == "Fans" for o in t._people().values()), "...after a Hyper Rank contest the fans are by the door")
+frames(2)
+shot("contest_lobby_fans")
+_before = sum(story.inventory.values())
+w = meet(t, "Fans")
+_got = sum(story.inventory.values()) - _before
+check(_got == sp.FANS["HYPER"] and w and "7 fans" in w[0], f"...7 fans, each with a gift from ORAS's Hyper Rank list ({_got}; {w and w[:2]})")
+check(not sp.condition(story, "fans"), "...and then they go home")
+from src.world import berries as _be
+_known = set()
+for _v in list(vars(__import__("src.pokemon.items", fromlist=["x"])).values()) + list(vars(_be).values()):
+    if isinstance(_v, dict):
+        _known |= {k for k in _v if isinstance(k, str)}
+_miss = [k for k in sum(sp.FAN_GIFTS.values(), []) + sp.ANY_RANK_GIFTS if k not in _known]
+check(not _miss, f"every fan gift is an item the game knows ({_miss})")
+_bad = []
+for _r in sp.RANKS:
+    _h = _CH(g, g.current_state)
+    _st = _SS(g, _h, mon, "COOL", _r)
+    _bad += [c.pokemon.id for c in _st.contestants if not c.is_player and __import__("src.pokemon.balance", fromlist=["x"]).is_legendary(c.pokemon.id)]
+check(not _bad, f"no legendary Pokemon enters a contest (Rayquaza's catch rate is 45) ({_bad})")
+
 print(f"\n##### {fails} failures")
