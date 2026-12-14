@@ -3508,6 +3508,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             self._battle_wild(self.encounter)
 
     def _start_math(self):
+        __import__("src.world.dexnav", fromlist=["seen"]).seen(self.game, self.encounter.payload.id)   # (met to catch: its Search Level, G4)
         self.mode = "MATH"
         self.problem_str, self.correct_ans, self.options = self.generate_math_set(self.total_caught, num_options=3)
         self.math_timer = self.math_full = self.game.story_manager.timer_frames(MATH_SECONDS)
@@ -3545,6 +3546,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
     def _resolve_throw(self):
         mover, p = self.encounter, self.encounter.payload
+        from src.world import dexnav as _dexnav   # (a hidden Pokemon caught adds to the DexNav's chain; it got away: broken, G4 12-13)
+        _dexnav.ended(self.game, p, "caught" if self.throw_result == "caught" else self.throw_result)
         name = p.display_name.upper()
         self.run.remove(mover)
         if getattr(p, "snack_visitor", None):   # (a Poke Spot's snack visitor: caught or gone - Orre batch 8d)
@@ -3590,7 +3593,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         _roamer = getattr(mover.payload, "roamer", None) is not None   # (a roaming legend: always one on one)
         if _roamer:
             wp = None
-        if not wp and not _roamer and hordes.roll(self.game, self.area_data):   # (a horde: five at once, ORAS; the area's horde pool and rate)
+        _hidden = getattr(mover.payload, "_dexnav", False)   # (a DexNav Pokemon: always itself, one on one - G4 12-13)
+        if _hidden:
+            wp = None
+        if not wp and not _roamer and not _hidden and hordes.roll(self.game, self.area_data):   # (a horde: five at once, ORAS; the area's horde pool and rate)
             horde = hordes.make(self.game, self.area_key, self.area_data)
             if horde:
                 from src.states.battle_horde import HordeBattleState
@@ -3611,7 +3617,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 pygame.event.clear()
                 self.game.change_state(battle)
                 return
-        if not _roamer and (mover.x, mover.y) in self._dark_tiles() and random.random() < float(self.area_data.get("dark_double_rate", self.DARK_DOUBLE)):
+        if not _roamer and not _hidden and (mover.x, mover.y) in self._dark_tiles() and random.random() < float(self.area_data.get("dark_double_rate", self.DARK_DOUBLE)):
             # (dark grass: now and then two wild Pokemon at once, a wild double battle - Gen 5; Unova 11-24. A ball can be
             #  thrown only once one of them is down, as in the games: battle_wild_double.py)
             other = self._make_wild(random.Random(), (mover.x, mover.y))
@@ -4341,6 +4347,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 self.wait_turn()
             elif e.key in (pygame.K_SPACE, pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_f):
                 _f8 = __import__("src.world.third_cam", fromlist=["face8"]).face8(self)
+                _pk = __import__("src.world.pika_talk", fromlist=["at"]).at(self, (self.run.player[0] + _f8[0], self.run.player[1] + _f8[1]))
+                if _pk is not None:   # (Yellow: turn round to the rowdy Pikachu and it shows how it feels; Kanto G7)
+                    self.say(__import__("src.world.pika_talk", fromlist=["lines"]).lines(_pk))
+                    return
                 _cw = self._companion_at((self.run.player[0] + _f8[0], self.run.player[1] + _f8[1]))
                 if _cw:
                     self._talk_companion(_cw)
@@ -4387,6 +4397,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                     return
             if (tx, ty) == (px, py):
                 self.wait_turn()
+            elif abs(tx - px) + abs(ty - py) == 1 and __import__("src.world.pika_talk", fromlist=["at"]).at(self, (tx, ty)) is not None:
+                self.walk_goal = None   # (a tap on the rowdy Pikachu beside you: turn to it and it answers - Yellow, Kanto G7)
+                self.facing = (tx - px, ty - py)
+                self.say(__import__("src.world.pika_talk", fromlist=["lines"]).lines(__import__("src.world.pika_talk", fromlist=["at"]).at(self, (tx, ty))))
             elif abs(tx - px) + abs(ty - py) == 1:
                 self.walk_goal = None
                 self.step(tx - px, ty - py)
@@ -6098,7 +6112,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if pid is not None:
             boss = (item.get("boss") or self.area_data.get("area_boss") or {}) if item.get("action") == "BOSS" else {}  # (a shiny boss shiny on the map too: the Red Gyarados, the Giant Volcano's Moltres)
             turns = spec.get("face", item.get("action") != "BOSS")   # (11-18: a Pokemon standing about turns like a person, to you
-            img = self._mon_img(pid, tuple(facing) if turns else (0, 1), spec.get("form") or boss.get("form"), boss.get("is_shiny"))   # (a look's own form: Kaminko's Robo Groudon/Kyogre, "robo")   #  as you talk; a boss keeps facing out)
+            img = self._mon_img(pid, tuple(facing) if turns else (0, 1), spec.get("form") or boss.get("form"), boss.get("is_shiny") or spec.get("shiny"))   # (a look's own form: Kaminko's Robo Groudon/Kyogre, "robo")   #  as you talk; a boss keeps facing out)
             if img is not None:   # (every Pokemon on the maps: its following-Pokemon sheet, Jordan 11-14)
                 return img
             ow = (sm.get("pokemon") or {}).get(str(pid))
