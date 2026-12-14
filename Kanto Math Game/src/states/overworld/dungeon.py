@@ -2221,7 +2221,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         """On deep, dark sea: Dive to the seabed floor, the same spot below."""
         if not self._ready():
             return
-        if self.game.story_manager.inventory.get("HM_DIVE", 0) <= 0 and self.game.story_manager.inventory.get("SCUBA_GEAR", 0) <= 0:   # (Orange 5.7: the Scuba Gear dives, 11-18)
+        if self.game.story_manager.inventory.get("HM_DIVE", 0) <= 0 and self.game.story_manager.inventory.get("SCUBA_GEAR", 0) <= 0 \
+                and not __import__("src.world.hms", fromlist=["by_move"]).by_move(self.game.story_manager, "HM_DIVE"):   # (Orange 5.7: the Scuba Gear dives, 11-18; Orre: by the move)
             self.say(["The sea is deep and dark here.", "A Pokemon could DIVE down to the seabed."])
             return
         plan = self._plan()
@@ -4633,7 +4634,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             elif str(what).startswith("falls:") and __import__("src.world.hms", fromlist=["field"]).field(self.game.story_manager, "HM_WATERFALL"):
                 del f.decor[t]
                 f.tiles[t[1]][t[0]] = core.SURF  # (you climb it: water you Surf up)
-            elif str(what).startswith("cut:") and __import__("src.world.hms", fromlist=["usable"]).usable(self.game.story_manager, "HM_CUT"):
+            elif str(what).startswith("cut:") and (__import__("src.world.hms", fromlist=["usable"]).usable(self.game.story_manager, "HM_CUT")
+                                                   or __import__("src.world.hms", fromlist=["by_move"]).by_move(self.game.story_manager, "HM_CUT")):   # (Orre: by the move)
                 del f.decor[t]
                 f.tiles[t[1]][t[0]] = core.FLOOR  # (your Pokemon cuts it down)
             elif str(what).startswith("slope:") and self.game.story_manager.inventory.get("BICYCLE", 0) > 0:
