@@ -228,7 +228,7 @@ check(_raw["img"] and _raw["img"] != _red and _raw["back_img"] == open("assets/g
 
 print("12) roadmap: a battle played turn by turn (the suites end battles as won): Route 4's Policeman Neagle, Black 2's own moves")
 from src.states.battle import TrainerBattleState as _TBS
-BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState", "GymBattleState", "BattleState")
+BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState", "TripleBattleState", "RotationBattleState", "GymBattleState", "BattleState")
 
 
 def _click(pos):
@@ -556,6 +556,99 @@ for _ in range(4):   # (south along the planks, over the river, to the island)
     _st._step_tile(0, 1); _path.append(tuple(_st.player))
 _uts("past_r13_bridge.png")
 check(_path[-1] == (46, 68), f"...walked across it: south over the river to the island ({_path})")
+
+print("N's Pokemon (12-13, Jordan): in the wild where N let them go, once he's said good-bye two years ago")
+import random as _rnd
+from src.world import ns_pokemon as _ns
+check(len(_ns.data()) == 14 and {e["area"] for e in _ns.data()} == set(_ns.GROUPS.values()),
+      f"fourteen of N's Pokemon in five places (Zorua is Rood's gift) ({len(_ns.data())})")
+check(all(SP[a].get("wild_world") == "ns_pokemon" for a in _ns.GROUPS), "each of their places asks for them")
+for e in _ns.data():
+    story.story_flags.pop(_ns.caught_flag(e), None)
+story.story_flags.pop(_ns.UNLOCK, None)
+check(_ns.waiting(story, "PINWHEEL_FOREST") == [], "none before N's good-bye")
+story.story_flags[_ns.UNLOCK] = True
+check(sorted(e["id"] for e in _ns.waiting(story, "PINWHEEL_FOREST_OUTSIDE")) == [519, 532, 535], "after it: Pidove, Timburr, Tympole in Pinwheel Forest")
+_old = _ns.CHANCE; _ns.CHANCE = 1.0
+_seen = {}
+for _i in range(40):
+    _p = _ns.wild(g, "DESERT_RESORT", _rnd.Random(_i))
+    if _p is not None:
+        _seen[_p.id] = _p
+_ns.CHANCE = _old
+check(sorted(_seen) == [551, 554, 555, 559, 561], f"Desert Resort's five turn up in the wild ({sorted(_seen)})")
+_d = _seen.get(555)
+check(_d is not None and _d.level == 35 and _d.moves == ["THRASH", "BELLY-DRUM", "FLARE-BLITZ", "HAMMER-ARM"] and not _d.is_shiny
+      and set(_d.ivs.values()) == {30} and _d.mint == "CALM" and _d.traded and _d.friendship == 255 and _d.gender == "M",
+      "N's Darmanitan as he left it: Lv 35, its moves, Calm, IVs 30, never shiny, N's (traded), full friendship")
+from src.pokemon import abilities as _ab
+check(_d is not None and _ab.key_for(g, 555, _d.ability_slot) == "ZENMODE", "...with Zen Mode")
+_rec = story._pokemon_record(_d)
+_back = story._load_pokemon(_rec, g.loader)
+check(_back.special == "ns_pokemon" and _back.traded and _back.mint == "CALM" and _back.moves == _d.moves, "kept as N's through a save")
+# caught: gone for good; the battle sets its flag only on the catch
+story.story_flags[_d.catch_flag] = True
+check(555 not in [e["id"] for e in _ns.waiting(story, "DESERT_RESORT")] and len(_ns.waiting(story, "DESERT_RESORT")) == 4,
+      "caught, it's gone; the other four still wander")
+story.current_area_key = "DESERT_RESORT"; g.walk_town_pos = g.walk_town_room = None
+g.arrive_floor = ("DESERT_RESORT", 0, [0, 0]); g.change_state(PlayState(g)); settle(30)
+_ds = g.current_state
+_ns.CHANCE = 1.0
+_m = _ds._make_wild(_rnd.Random(3))
+_ns.CHANCE = _old
+check(getattr(_m, "special", None) == "ns_pokemon", f"walking Desert Resort, the map makes them ({getattr(_m, 'name', _m)})")
+class _Mv:
+    x, y, payload = 0, 0, _m
+_ds._battle_wild(_Mv())
+_b = g.current_state
+check(getattr(_b, "catch_flag", None) == _m.catch_flag, "its battle sets its flag only if it's caught")
+
+print("Challenge Mode and Easy Mode (Black 2 / White 2's Key System, 12-13): Options > Unova trainers")
+from src.world import key_mode as _km
+from src.core import settings as _set
+from src.states.battle import TrainerBattleState as _TBS
+from src.states.systems.options import OptionsState as _Opt
+from src.pokemon.data import Pokemon as _Pk
+_o = _Opt(g, g.current_state, lambda *a: None); _o.tab = _o.tabs.index("GAMEPLAY")
+check(any(r[0] == "Unova trainers" and [k for k, _l in r[1]] == ["NORMAL", "CHALLENGE", "EASY"] for r in _o.rows()), "the option: Normal / Challenge / Easy")
+def _roxie(area="VIRBANK_CITY", cls="GYM_LEADER", name="Roxie"):
+    story.current_area_key = area
+    team = [_pk(i, l) for i, l in ((109, 16), (544, 18))]
+    b = _TBS(g, team, trainer_class=cls, trainer_name=name, area_name=area)
+    b.start()
+    return b
+def _pk(i, l):
+    p = _Pk(g.loader.fetch_specific(i), g.assets, size_mult=3.125); p.level = l; p.current_hp = p.get_max_hp(); return p
+_hadb = list(story.badges.get("UNOVA", [])); _hof = flags.pop("beat_unova_champion", None)
+story.badges["UNOVA"] = ["BASIC"]
+_set.put(g, "unova_key", "CHALLENGE")
+_b = _roxie()
+_t = [(p.id, p.level) for p in _b.opponent_team]
+check(_t == [(109, 17), (88, 17), (544, 19)], f"Challenge: Roxie brings her Challenge team (Koffing, Grimer, Whirlipede), a level up ({_t})")
+_w = _b.opponent_team[2]
+check(_w.get_max_hp() == _w.get_max_hp(level=18) and _w.stat_value("SPEED") == _w.stat_value("SPEED", level=18) and set(_w.ivs.values()) == {30},
+      "...its stats are the Normal level's, its IVs 30")
+_b2x = _roxie(cls="TRAINER", name="Youngster Tom")
+check([(p.id, p.level) for p in _b2x.opponent_team] == [(109, 17), (544, 19)], "an ordinary trainer: the same team, a level up")
+story.badges["UNOVA"] = ["BASIC", "TOXIC", "INSECT", "BOLT", "QUAKE", "JET"]
+check(_km.steps(story) == 4, "with more badges, more levels (up to 4 before the Hall of Fame)")
+flags["beat_unova_champion"] = True
+check(_km.steps(story) == 5, "...5 after it")
+flags.pop("beat_unova_champion", None); story.badges["UNOVA"] = ["BASIC"]
+_set.put(g, "unova_key", "EASY")
+_b = _roxie()
+_t = [(p.id, p.level) for p in _b.opponent_team]
+check(_t == [(109, 15), (544, 17)] and _b.opponent_team[1].__dict__.get("_exp_level") == 18,
+      f"Easy: her usual team a level down; Exp. as at its Normal level ({_t})")
+_b = _roxie(area="PAST_NACRENE_CITY")
+check([p.level for p in _b.opponent_team] == [16, 18], "not in the past (Black and White had no keys)")
+_b = _roxie(area="PWT")
+check([p.level for p in _b.opponent_team] == [16, 18], "not at the PWT (its own levels)")
+_set.put(g, "unova_key", "NORMAL")
+_b = _roxie()
+check([(p.id, p.level) for p in _b.opponent_team] == [(109, 16), (544, 18)], "Normal: as the game has it")
+story.badges["UNOVA"] = _hadb
+if _hof: flags["beat_unova_champion"] = _hof
 
 for f_ in fails:
     print("  -", f_)

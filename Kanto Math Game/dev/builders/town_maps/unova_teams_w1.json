@@ -1906,6 +1906,28 @@
    498
   ]
  },
+ "506": {
+  "b2_id": 506,
+  "battle_options": {
+   "triple": true
+  },
+  "class": "MOTORCYCLIST",
+  "levels": [
+   27,
+   27,
+   27
+  ],
+  "name": "Motorcyclist Charles",
+  "rewards": {
+   "balls": 4
+  },
+  "sprite": "b2_motorcyclist.png",
+  "team": [
+   550,
+   552,
+   523
+  ]
+ },
  "507": {
   "b2_id": 507,
   "class": "TRAINER",
@@ -1972,7 +1994,7 @@
  "513": {
   "b2_id": 513,
   "battle_options": {
-   "double": true
+   "rotation": true
   },
   "class": "ACE_TRAINER",
   "levels": [
@@ -1994,7 +2016,7 @@
  "514": {
   "b2_id": 514,
   "battle_options": {
-   "double": true
+   "triple": true
   },
   "class": "ACE_TRAINER",
   "levels": [
@@ -2091,6 +2113,28 @@
    186
   ]
  },
+ "529": {
+  "b2_id": 529,
+  "battle_options": {
+   "triple": true
+  },
+  "class": "SCHOOL_KID",
+  "levels": [
+   65,
+   65,
+   65
+  ],
+  "name": "School Kid Shaye",
+  "rewards": {
+   "balls": 4
+  },
+  "sprite": "b2_school_kid_m.png",
+  "team": [
+   579,
+   563,
+   560
+  ]
+ },
  "53": {
   "b2_id": 53,
   "class": "TRAINER",
@@ -2104,6 +2148,28 @@
   "sprite": "trainer.png",
   "team": [
    498
+  ]
+ },
+ "530": {
+  "b2_id": 530,
+  "battle_options": {
+   "triple": true
+  },
+  "class": "NURSERY_AIDE",
+  "levels": [
+   65,
+   65,
+   65
+  ],
+  "name": "Nursery Aide Briana",
+  "rewards": {
+   "balls": 4
+  },
+  "sprite": "b2_nursery_aide.png",
+  "team": [
+   584,
+   573,
+   609
   ]
  },
  "539": {
@@ -3105,7 +3171,7 @@
  "604": {
   "b2_id": 604,
   "battle_options": {
-   "double": true
+   "triple": true
   },
   "class": "ACE_TRAINER",
   "levels": [
@@ -3127,7 +3193,7 @@
  "605": {
   "b2_id": 605,
   "battle_options": {
-   "double": true
+   "rotation": true
   },
   "class": "ACE_TRAINER",
   "levels": [

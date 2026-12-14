@@ -2285,6 +2285,11 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 got = _bh.roll(self.game, self.area_key, rng)
                 if got is not None:
                     return got
+            if self.area_data.get("wild_world"):   # (a region's own wild Pokemon, now and then: area data "wild_world":
+                import importlib                      #  "<module>" asks src/world/<module>.py wild() - Unova's N's Pokemon, 12-13)
+                got = importlib.import_module("src.world." + self.area_data["wild_world"]).wild(self.game, self.area_key, rng)
+                if got is not None:
+                    return got
             from src.world import meals as _meals   # (an Encounter Power meal: its type turns up more; Paldea, 12-07)
             mon = _meals.pick(self.game, lambda: self._wild_for_pool(rng))
             from src.pokemon import variants as _variants   # (its born form on the map too: an East Sea Shellos, 12-12)
@@ -3519,6 +3524,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         battle = WildBattleState(self.game, mover.payload, self.area_key,
                                  background_image=self._get_battle_background_for_area())
         battle.play_state_data = self._play_data()
+        if getattr(mover.payload, "catch_flag", None):   # (one of a kind: set only if it's caught - N's Pokemon, 12-13)
+            battle.catch_flag = mover.payload.catch_flag
         if self._ow_on():  # Options > BATTLE STYLE: OVERWORLD: fought here on the map
             from src.states.overworld.overworld_battle import OverworldView
 

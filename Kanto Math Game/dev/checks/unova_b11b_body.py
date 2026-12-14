@@ -33,7 +33,7 @@ TW = json.load(open("assets/data/unova_towers.json", encoding="utf-8"))
 
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())   # (settle, heard, town, until, _opts, talk, walked, team_of, win, ...)
 
-BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState", "GymBattleState", "BattleState")
+BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState", "TripleBattleState", "RotationBattleState", "GymBattleState", "BattleState")
 from src.world import black_tower as BT, unova_city as UC
 
 print("1) the cities")

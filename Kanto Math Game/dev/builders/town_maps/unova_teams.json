@@ -821,7 +821,7 @@
  "339": {
   "b2_id": 339,
   "battle_options": {
-   "double": true
+   "rotation": true
   },
   "class": "MOTORCYCLIST",
   "levels": [
@@ -843,7 +843,7 @@
  "340": {
   "b2_id": 340,
   "battle_options": {
-   "double": true
+   "triple": true
   },
   "class": "MOTORCYCLIST",
   "levels": [
@@ -1375,7 +1375,7 @@
  "366": {
   "b2_id": 366,
   "battle_options": {
-   "double": true
+   "triple": true
   },
   "class": "MOTORCYCLIST",
   "levels": [
@@ -1397,7 +1397,7 @@
  "367": {
   "b2_id": 367,
   "battle_options": {
-   "double": true
+   "rotation": true
   },
   "class": "MOTORCYCLIST",
   "levels": [
@@ -1748,7 +1748,7 @@
  "384": {
   "b2_id": 384,
   "battle_options": {
-   "double": true
+   "triple": true
   },
   "class": "VETERAN",
   "levels": [
@@ -1770,7 +1770,7 @@
  "385": {
   "b2_id": 385,
   "battle_options": {
-   "double": true
+   "rotation": true
   },
   "class": "VETERAN",
   "levels": [
@@ -3231,7 +3231,7 @@
  "688": {
   "b2_id": 688,
   "battle_options": {
-   "double": true
+   "triple": true
   },
   "class": "TEAM_PLASMA",
   "levels": [
@@ -3267,7 +3267,7 @@
  "689": {
   "b2_id": 689,
   "battle_options": {
-   "double": true
+   "rotation": true
   },
   "class": "TEAM_PLASMA",
   "levels": [

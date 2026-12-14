@@ -687462,7 +687462,7 @@
       "flag": "b2_charles",
       "battle": {
        "battle_options": {
-        "double": true
+        "rotation": true
        },
        "class": "MOTORCYCLIST",
        "levels": [
@@ -687504,7 +687504,7 @@
       "flag": "b2_charles",
       "battle": {
        "battle_options": {
-        "double": true
+        "triple": true
        },
        "class": "MOTORCYCLIST",
        "levels": [
@@ -701857,7 +701857,7 @@
       "daily": true,
       "battle": {
        "battle_options": {
-        "double": true
+        "triple": true
        },
        "class": "MOTORCYCLIST",
        "levels": [
@@ -701902,7 +701902,7 @@
       "daily": true,
       "battle": {
        "battle_options": {
-        "double": true
+        "rotation": true
        },
        "class": "MOTORCYCLIST",
        "levels": [
@@ -979127,7 +979127,7 @@
        ],
        "battle": {
         "battle_options": {
-         "double": true
+         "rotation": true
         },
         "class": "VETERAN",
         "levels": [
@@ -979167,7 +979167,7 @@
        ],
        "battle": {
         "battle_options": {
-         "double": true
+         "triple": true
         },
         "class": "VETERAN",
         "levels": [
@@ -991537,7 +991537,7 @@
           ],
           "battle": {
            "battle_options": {
-            "double": true
+            "rotation": true
            },
            "class": "VETERAN",
            "levels": [
@@ -991577,7 +991577,7 @@
           ],
           "battle": {
            "battle_options": {
-            "double": true
+            "triple": true
            },
            "class": "VETERAN",
            "levels": [
@@ -1004080,7 +1004080,7 @@
           ],
           "battle": {
            "battle_options": {
-            "double": true
+            "rotation": true
            },
            "class": "VETERAN",
            "levels": [
@@ -1004120,7 +1004120,7 @@
           ],
           "battle": {
            "battle_options": {
-            "double": true
+            "triple": true
            },
            "class": "VETERAN",
            "levels": [
@@ -1016396,7 +1016396,7 @@
           ],
           "battle": {
            "battle_options": {
-            "double": true
+            "rotation": true
            },
            "class": "VETERAN",
            "levels": [
@@ -1016436,7 +1016436,7 @@
           ],
           "battle": {
            "battle_options": {
-            "double": true
+            "triple": true
            },
            "class": "VETERAN",
            "levels": [
@@ -1563990,7 +1563990,7 @@
      "cc.cccc.....cmmcccccc",
      "cc..c.N.....mNNcccccc",
      "cc..ccc.....cm.cccccc",
-     "cc..ccc.....c....cccc",
+     "cc.Nccc.....c....cccc",
      "cc..ccc.....cc..ccccc",
      "ccNcccc.....ccccccccc",
      "ccccccc.....ccccccccc",
@@ -1564602,6 +1564602,45 @@
        ]
       },
       "_look": "sheet:w1_c23.png"
+     },
+     {
+      "text": "Motorcyclist Charles",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Motorcyclist Charles: I'm a heartbreaker... My name... Charles. How about a Triple Battle?"
+       ],
+       "battle": {
+        "battle_options": {
+         "triple": true
+        },
+        "class": "MOTORCYCLIST",
+        "levels": [
+         27,
+         27,
+         27
+        ],
+        "name": "Motorcyclist Charles",
+        "rewards": {
+         "balls": 4
+        },
+        "sprite": "b2_motorcyclist.png",
+        "team": [
+         550,
+         552,
+         523
+        ],
+        "dialogue": {
+         "player_won": [
+          "Motorcyclist Charles: Schooled when I meant to teach! Riding my bike, becoming the wind..."
+         ]
+        }
+       },
+       "flag": "w1_drift_charles",
+       "done": [
+        "Motorcyclist Charles: Schooled when I meant to teach! Riding my bike, becoming the wind..."
+       ]
+      }
      },
      {
       "text": "Poke Ball by the stalls",
@@ -1647962,6 +1648001,346 @@
     ],
     "title": "Aha's House"
    },
+   "rocket": {
+    "theme": "room",
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "ccc.ccc.cccc",
+     "ccN...N...cc",
+     "c.......cccc",
+     "c..N......cc",
+     "cc......cccc",
+     "cc........cc",
+     "cc.......ccc",
+     "ccccvvvccccc"
+    ],
+    "exits": {
+     "v": "OUT:50,57"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "w1_ground/118.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_signs_in_picture": true,
+     "_objects": [
+      {
+       "k": "w1:118_25_0",
+       "at": [
+        3.00438,
+        1.59189
+       ],
+       "h": 0.6
+      },
+      {
+       "k": "w1:118_2_0",
+       "at": [
+        5.5,
+        2.5
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "w1:118_14_0",
+       "at": [
+        8.5,
+        2.5
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "w1:118_15_0",
+       "at": [
+        9.5,
+        2.5
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "w1:118_17_16384",
+       "at": [
+        2.0,
+        3.0
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "w1:118_16_49152",
+       "at": [
+        9.0,
+        4.5
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "w1:118_25_16384",
+       "at": [
+        1.0,
+        5.0
+       ],
+       "h": 0.6
+      },
+      {
+       "k": "w1:118_25_16384",
+       "at": [
+        1.0,
+        5.0
+       ],
+       "h": 0.6
+      },
+      {
+       "k": "w1:118_25_49152",
+       "at": [
+        10.0,
+        5.0
+       ],
+       "h": 0.6
+      },
+      {
+       "k": "w1:118_25_49152",
+       "at": [
+        10.0,
+        5.0
+       ],
+       "h": 0.6
+      },
+      {
+       "k": "w1:118_16_49152",
+       "at": [
+        9.0,
+        6.5
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "w1:118_11_16384",
+       "at": [
+        1.5,
+        7.0
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "w1:118_20_0",
+       "at": [
+        1.5,
+        8.5
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "w1:118_19_0",
+       "at": [
+        9.5,
+        8.5
+       ],
+       "h": 0.1
+      }
+     ],
+     "_models": true,
+     "_cam": {
+      "picture": "w1_ground/118_cam.png",
+      "top": 59,
+      "base": -0.1,
+      "tops": "w1_ground/118_top",
+      "camera": 0,
+      "pitch": 53.22,
+      "lift_k": 0.7476,
+      "zoom": 1.0,
+      "lean_tile": 0.0675,
+      "lift": [
+       [
+        2.32,
+        2.32,
+        2.32,
+        2.32,
+        2.32,
+        2.32,
+        2.32,
+        2.32,
+        2.32,
+        2.32,
+        2.32,
+        0.0
+       ],
+       [
+        2.32,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        2.32,
+        0.0
+       ],
+       [
+        2.32,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        2.32,
+        0.0
+       ],
+       [
+        2.32,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        2.32,
+        0.0
+       ],
+       [
+        2.32,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        2.32,
+        0.0
+       ],
+       [
+        2.32,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        2.32,
+        0.0
+       ],
+       [
+        2.32,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        2.32,
+        0.0
+       ],
+       [
+        2.32,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        2.32,
+        0.0
+       ],
+       [
+        2.32,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.01,
+        -0.01,
+        -0.01,
+        2.32,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.01,
+        -0.01,
+        -0.01,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      ]
+     },
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Former Rocket Grunt",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Former Rocket Grunt: Oh! Team Rocket I was, a long time ago! Team Rocket, all gone. Home to my region I came, to make a new Team Rocket, I swore it!",
+        "Former Rocket Grunt: But now married I am. For Team Rocket no time I have. A happy family is the big hooray!"
+       ]
+      },
+      "_look": "sheet:w1_c23.png"
+     },
+     {
+      "text": "Boy in the house",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "My dad used to have a really cool job in a region far, far away!"
+       ]
+      },
+      "_look": "sheet:w1_c61.png"
+     },
+     {
+      "text": "Woman in the house",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! My sweetie's old coworker sends us so many souvenirs. Here, you can have one!",
+        "You received a RageCandyBar!"
+       ],
+       "gift_item": {
+        "RAGECANDYBAR": 1
+       },
+       "flag": "w1_icirrus_ragecandybar",
+       "done": [
+        "They say the RageCandyBar is my sweetie's old coworker's favourite. It brings us all together!"
+       ]
+      },
+      "_look": "sheet:w1_c12.png"
+     }
+    ]
+   },
    "fan_club": {
     "theme": "room",
     "art": [
@@ -1648386,7 +1648765,7 @@
       "ccccccccccccccc.......c..................cc.....cccccc..........",
       "ccccccccccccccc.......c..................cc.....cccccc..........",
       "ccccccccccccccccccccccc....ccccc.......ccccccccccccccccccccccccc",
-      "ccccccccccccccccccccccc...cccccc.......cccc.....cccccccccccccccc",
+      "ccccccccccccccccccccccc...cccccc.......cccc.....cHDHcccccccccccc",
       "ccccccccccccccccccccccc...cccccc........................cccccccc",
       "ccccccccccccccccccccccc...cccccc........................cccccccc",
       "ccccccccccccccccccccccc...cccccc........................cccccccc",
@@ -1648405,7 +1648784,8 @@
       "C": "house",
       "E": "house",
       "F": "center",
-      "G": "gate"
+      "G": "gate",
+      "H": "house"
      },
      "roofs": {
       "_picture": {
@@ -1658974,6 +1659354,346 @@
        ],
        "title": "Aha's House"
       },
+      "rocket": {
+       "theme": "room",
+       "art": [
+        "cccccccccccc",
+        "cccccccccccc",
+        "ccc.ccc.cccc",
+        "ccN...N...cc",
+        "c.......cccc",
+        "c..N......cc",
+        "cc......cccc",
+        "cc........cc",
+        "cc.......ccc",
+        "ccccvvvccccc"
+       ],
+       "exits": {
+        "v": "OUT:50,57"
+       },
+       "buildings": {},
+       "roofs": {
+        "_picture": {
+         "f": "w1_ground/118.png",
+         "at": [
+          0,
+          0
+         ],
+         "px": 32
+        },
+        "_signs_in_picture": true,
+        "_objects": [
+         {
+          "k": "w1:118_25_0",
+          "at": [
+           3.00438,
+           1.59189
+          ],
+          "h": 0.6
+         },
+         {
+          "k": "w1:118_2_0",
+          "at": [
+           5.5,
+           2.5
+          ],
+          "h": 0.1
+         },
+         {
+          "k": "w1:118_14_0",
+          "at": [
+           8.5,
+           2.5
+          ],
+          "h": 0.1
+         },
+         {
+          "k": "w1:118_15_0",
+          "at": [
+           9.5,
+           2.5
+          ],
+          "h": 0.1
+         },
+         {
+          "k": "w1:118_17_16384",
+          "at": [
+           2.0,
+           3.0
+          ],
+          "h": 0.1
+         },
+         {
+          "k": "w1:118_16_49152",
+          "at": [
+           9.0,
+           4.5
+          ],
+          "h": 0.1
+         },
+         {
+          "k": "w1:118_25_16384",
+          "at": [
+           1.0,
+           5.0
+          ],
+          "h": 0.6
+         },
+         {
+          "k": "w1:118_25_16384",
+          "at": [
+           1.0,
+           5.0
+          ],
+          "h": 0.6
+         },
+         {
+          "k": "w1:118_25_49152",
+          "at": [
+           10.0,
+           5.0
+          ],
+          "h": 0.6
+         },
+         {
+          "k": "w1:118_25_49152",
+          "at": [
+           10.0,
+           5.0
+          ],
+          "h": 0.6
+         },
+         {
+          "k": "w1:118_16_49152",
+          "at": [
+           9.0,
+           6.5
+          ],
+          "h": 0.1
+         },
+         {
+          "k": "w1:118_11_16384",
+          "at": [
+           1.5,
+           7.0
+          ],
+          "h": 0.1
+         },
+         {
+          "k": "w1:118_20_0",
+          "at": [
+           1.5,
+           8.5
+          ],
+          "h": 0.1
+         },
+         {
+          "k": "w1:118_19_0",
+          "at": [
+           9.5,
+           8.5
+          ],
+          "h": 0.1
+         }
+        ],
+        "_models": true,
+        "_cam": {
+         "picture": "w1_ground/118_cam.png",
+         "top": 59,
+         "base": -0.1,
+         "tops": "w1_ground/118_top",
+         "camera": 0,
+         "pitch": 53.22,
+         "lift_k": 0.7476,
+         "zoom": 1.0,
+         "lean_tile": 0.0675,
+         "lift": [
+          [
+           2.32,
+           2.32,
+           2.32,
+           2.32,
+           2.32,
+           2.32,
+           2.32,
+           2.32,
+           2.32,
+           2.32,
+           2.32,
+           0.0
+          ],
+          [
+           2.32,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           2.32,
+           0.0
+          ],
+          [
+           2.32,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           2.32,
+           0.0
+          ],
+          [
+           2.32,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           2.32,
+           0.0
+          ],
+          [
+           2.32,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           2.32,
+           0.0
+          ],
+          [
+           2.32,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           2.32,
+           0.0
+          ],
+          [
+           2.32,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           2.32,
+           0.0
+          ],
+          [
+           2.32,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.01,
+           2.32,
+           0.0
+          ],
+          [
+           2.32,
+           -0.01,
+           -0.01,
+           -0.01,
+           -0.02,
+           -0.02,
+           -0.02,
+           -0.01,
+           -0.01,
+           -0.01,
+           2.32,
+           0.0
+          ],
+          [
+           0.0,
+           0.0,
+           0.0,
+           0.0,
+           -0.01,
+           -0.01,
+           -0.01,
+           0.0,
+           0.0,
+           0.0,
+           0.0,
+           0.0
+          ]
+         ]
+        },
+        "_shadows": true
+       },
+       "people": [
+        {
+         "text": "Former Rocket Grunt",
+         "action": "EVENT",
+         "event": {
+          "lines": [
+           "Former Rocket Grunt: Oh! Team Rocket I was, a long time ago! Team Rocket, all gone. Home to my region I came, to make a new Team Rocket, I swore it!",
+           "Former Rocket Grunt: But now married I am. For Team Rocket no time I have. A happy family is the big hooray!"
+          ]
+         },
+         "_look": "sheet:w1_c23.png"
+        },
+        {
+         "text": "Boy in the house",
+         "action": "EVENT",
+         "event": {
+          "lines": [
+           "My dad used to have a really cool job in a region far, far away!"
+          ]
+         },
+         "_look": "sheet:w1_c61.png"
+        },
+        {
+         "text": "Woman in the house",
+         "action": "EVENT",
+         "event": {
+          "lines": [
+           "Welcome! My sweetie's old coworker sends us so many souvenirs. Here, you can have one!",
+           "You received a RageCandyBar!"
+          ],
+          "gift_item": {
+           "RAGECANDYBAR": 1
+          },
+          "flag": "w1_icirrus_ragecandybar",
+          "done": [
+           "They say the RageCandyBar is my sweetie's old coworker's favourite. It brings us all together!"
+          ]
+         },
+         "_look": "sheet:w1_c12.png"
+        }
+       ]
+      },
       "fan_club": {
        "theme": "room",
        "art": [
@@ -1659322,7 +1660042,8 @@
       "23,7": "aha",
       "9,21": "fan_club",
       "25,21": "house_c",
-      "24,35": "center"
+      "24,35": "center",
+      "50,57": "rocket"
      },
      "hidden": {
       "34,63": "TINY_MUSHROOM",
@@ -1723341,7 +1724062,7 @@
      "c.......cccc",
      "c..........c",
      "c.c.....c..c",
-     "c....N.....c",
+     "c....N.N...c",
      "c..........c",
      "c.c.....c..c",
      "c..........c",
@@ -1723577,36 +1724298,15 @@
     },
     "people": [
      {
-      "text": "Ace Trainers Eileen & Lou",
+      "text": "Ace Trainer Eileen",
       "action": "EVENT",
       "event": {
        "lines": [
-        "Ace Trainer Eileen: Welcome to the Rotation Battle House! Lou and I battle together - ready?"
+        "Ace Trainer Eileen: Welcome to the Rotation Battle House! A Rotation Battle - ready?"
        ],
        "battle": {
         "battle_options": {
-         "double": true,
-         "second_trainer": {
-          "battle_options": {
-           "double": true
-          },
-          "class": "ACE_TRAINER",
-          "levels": [
-           39,
-           39,
-           39
-          ],
-          "name": "Ace Trainer Lou",
-          "rewards": {
-           "balls": 4
-          },
-          "sprite": "b2_ace_trainer_m.png",
-          "team": [
-           514,
-           516,
-           512
-          ]
-         }
+         "rotation": true
         },
         "class": "ACE_TRAINER",
         "levels": [
@@ -1723626,13 +1724326,52 @@
         ],
         "dialogue": {
          "player_won": [
-          "Ace Trainer Lou: Well spun! Come see us upstairs, too."
+          "Ace Trainer Eileen: Well spun! Lou battles the other way."
          ]
         }
        },
        "flag": "w1_rotation_1f",
        "done": [
-        "Ace Trainer Lou: Well spun! Come see us upstairs, too."
+        "Ace Trainer Eileen: Well spun! Lou battles the other way."
+       ]
+      }
+     },
+     {
+      "text": "Ace Trainer Lou",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Ace Trainer Lou: Eileen spins; I go three at once. A Triple Battle!"
+       ],
+       "battle": {
+        "battle_options": {
+         "triple": true
+        },
+        "class": "ACE_TRAINER",
+        "levels": [
+         39,
+         39,
+         39
+        ],
+        "name": "Ace Trainer Lou",
+        "rewards": {
+         "balls": 4
+        },
+        "sprite": "b2_ace_trainer_m.png",
+        "team": [
+         514,
+         516,
+         512
+        ],
+        "dialogue": {
+         "player_won": [
+          "Ace Trainer Lou: Three wasn't enough! Come see us upstairs, too."
+         ]
+        }
+       },
+       "flag": "w1_rotation_1f_lou",
+       "done": [
+        "Ace Trainer Lou: Three wasn't enough! Come see us upstairs, too."
        ]
       }
      }
@@ -1723649,7 +1724388,7 @@
      ".cccc......cc.",
      ".cccc......cc.",
      ".cccc......cc.",
-     ".cc...N....cc.",
+     ".cc...N.N..cc.",
      ".cc..ccc...cc.",
      ".cc..ccc...cc.",
      ".c........ccc.",
@@ -1723964,36 +1724703,15 @@
     },
     "people": [
      {
-      "text": "Ace Trainers Eileen & Lou ",
+      "text": "Ace Trainer Eileen ",
       "action": "EVENT",
       "event": {
        "lines": [
-        "Ace Trainer Lou: Upstairs we use our other team. Let's go!"
+        "Ace Trainer Eileen: Upstairs we swap. A Triple Battle this time!"
        ],
        "battle": {
         "battle_options": {
-         "double": true,
-         "second_trainer": {
-          "battle_options": {
-           "double": true
-          },
-          "class": "ACE_TRAINER",
-          "levels": [
-           39,
-           39,
-           39
-          ],
-          "name": "Ace Trainer Lou",
-          "rewards": {
-           "balls": 4
-          },
-          "sprite": "b2_ace_trainer_m.png",
-          "team": [
-           619,
-           605,
-           624
-          ]
-         }
+         "triple": true
         },
         "class": "ACE_TRAINER",
         "levels": [
@@ -1724013,13 +1724731,52 @@
         ],
         "dialogue": {
          "player_won": [
-          "Ace Trainer Eileen: You've mastered the rotation!"
+          "Ace Trainer Eileen: You've mastered both!"
          ]
         }
        },
        "flag": "w1_rotation_2f",
        "done": [
-        "Ace Trainer Eileen: You've mastered the rotation!"
+        "Ace Trainer Eileen: You've mastered both!"
+       ]
+      }
+     },
+     {
+      "text": "Ace Trainer Lou ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Ace Trainer Lou: And I spin the wheel. Let's go!"
+       ],
+       "battle": {
+        "battle_options": {
+         "rotation": true
+        },
+        "class": "ACE_TRAINER",
+        "levels": [
+         39,
+         39,
+         39
+        ],
+        "name": "Ace Trainer Lou",
+        "rewards": {
+         "balls": 4
+        },
+        "sprite": "b2_ace_trainer_m.png",
+        "team": [
+         619,
+         605,
+         624
+        ],
+        "dialogue": {
+         "player_won": [
+          "Ace Trainer Lou: You've mastered the rotation!"
+         ]
+        }
+       },
+       "flag": "w1_rotation_2f_lou",
+       "done": [
+        "Ace Trainer Lou: You've mastered the rotation!"
        ]
       }
      }
@@ -1876627,7 +1877384,7 @@
      "cc.c.....N..cc",
      "c.Nm........cc",
      "cc.c.....N..cc",
-     "cc..........cc",
+     "cc...N....N.cc",
      "cc.N........cc",
      "cccccvvvcccccc"
     ],
@@ -1876959,6 +1877716,84 @@
        ]
       },
       "_look": "sheet:w1_c23.png"
+     },
+     {
+      "text": "School Kid Shaye",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "School Kid Shaye: Three Pokemon at once - a Triple Battle!"
+       ],
+       "battle": {
+        "battle_options": {
+         "triple": true
+        },
+        "class": "SCHOOL_KID",
+        "levels": [
+         65,
+         65,
+         65
+        ],
+        "name": "School Kid Shaye",
+        "rewards": {
+         "balls": 4
+        },
+        "sprite": "b2_school_kid_m.png",
+        "team": [
+         579,
+         563,
+         560
+        ],
+        "dialogue": {
+         "player_won": [
+          "School Kid Shaye: I'll study harder on all three!"
+         ]
+        }
+       },
+       "flag": "w1_wf_shaye",
+       "done": [
+        "School Kid Shaye: I'll study harder on all three!"
+       ]
+      }
+     },
+     {
+      "text": "Nursery Aide Briana",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Nursery Aide Briana: My little ones play in threes. A Triple Battle!"
+       ],
+       "battle": {
+        "battle_options": {
+         "triple": true
+        },
+        "class": "NURSERY_AIDE",
+        "levels": [
+         65,
+         65,
+         65
+        ],
+        "name": "Nursery Aide Briana",
+        "rewards": {
+         "balls": 4
+        },
+        "sprite": "b2_nursery_aide.png",
+        "team": [
+         584,
+         573,
+         609
+        ],
+        "dialogue": {
+         "player_won": [
+          "Nursery Aide Briana: You raise them well!"
+         ]
+        }
+       },
+       "flag": "w1_wf_briana",
+       "done": [
+        "Nursery Aide Briana: You raise them well!"
+       ]
+      }
      },
      {
       "text": "Boy in the house",
@@ -1993226,7 +1994061,7 @@
      ],
      "battle": {
       "battle_options": {
-       "double": true
+       "rotation": true
       },
       "class": "TEAM_PLASMA",
       "levels": [
@@ -1993282,7 +1994117,7 @@
      ],
      "battle": {
       "battle_options": {
-       "double": true
+       "triple": true
       },
       "class": "TEAM_PLASMA",
       "levels": [
@@ -2004409,7 +2005244,7 @@
         ],
         "battle": {
          "battle_options": {
-          "double": true
+          "rotation": true
          },
          "class": "TEAM_PLASMA",
          "levels": [
@@ -2004465,7 +2005300,7 @@
         ],
         "battle": {
          "battle_options": {
-          "double": true
+          "triple": true
          },
          "class": "TEAM_PLASMA",
          "levels": [
@@ -2389361,7 +2390196,7 @@
          ]
         },
         "battle_options": {
-         "double": true
+         "rotation": true
         }
        },
        "flag": "w1bc_market_johnny",
@@ -2389521,7 +2390356,7 @@
          ]
         },
         "battle_options": {
-         "double": true
+         "rotation": true
         }
        },
        "flag": "w1bc_market_kiyo",

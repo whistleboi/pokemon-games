@@ -60,7 +60,7 @@ def talk(st, label):
     return True
 
 
-BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState")
+BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState", "TripleBattleState", "RotationBattleState")
 
 
 def win(b, won=True):
@@ -332,6 +332,60 @@ def _room_wild(room):
 for room, want in (("volcarona", {343}), ("middle", {343}), ("hall_w", {562, 551, 28, 552})):
     got = _room_wild(room)
     check(got and got <= want, f"Relic Castle's {room} room: its own wild Pokemon, as Black 2 ({sorted(got)})")
+
+print("9b) Triple and Rotation Battles as the games have them (12-13, Jordan): the PWT, today's trainers, the past's")
+def fought(st, label):
+    """Talk to someone and return the battle's own class name (past its intro); back to the map after."""
+    if not talk(st, label):
+        return "not there"
+    cur = until(BATTLES, 400)
+    b = getattr(cur, "next_state", None) or cur
+    name = type(b).__name__
+    if name in BATTLES:
+        win(cur)
+    return name
+for style, n in (("triple", 6), ("rotation", 4), ("double", 4), ("single", 3)):
+    run = {"key": "champions", "style": style, "round": 3, "opponents": ["Blue", "Lance", "Cynthia"], "kind": None}
+    info = pwt.battle_info(g, run)
+    check(len(info["team"]) == n and (style == "single" or info["battle_options"].get(style)),
+          f"PWT {style.title()}: {n} Pokemon a side, the {style} engine ({len(info['team'])})")
+check(pwt.tournament("dl_rotation")["style"] == "rotation", "The Legendary Rotation Battle! is a Rotation tournament")
+st = town("PWT", (5, 8), "lobby", (0, -1))
+talk(st, "Left desk"); cur = g.current_state; cur.pick("rental"); cur = g.current_state
+check([v for _, v in cur.choices] == ["single", "double", "triple", "rotation"], f"the desks offer all four styles ({cur.choices})")
+cur.pick("triple"); cur = g.current_state; cur.pick("middle")
+for i in range(6):
+    cur = g.current_state
+    if isinstance(cur, PickListState):
+        cur.pick(cur.choices[0][1])
+for rnd, cur, b in play3("rental"):
+    if rnd == 0:
+        check(type(b).__name__ == "TripleBattleState" and len(story.player_team) == 6 and len(b.opponent_team) == 6,
+              f"a Rental Triple: six a side, three out at once ({type(b).__name__}, {len(b.opponent_team)})")
+pools = [t for a in SP.values() for t in (a.get("trainer_pool") or [])]
+kinds = {k: sum(1 for t in pools if (t.get("battle_options") or {}).get(k)) for k in ("triple", "rotation")}
+check(kinds == {"triple": 14, "rotation": 12}, f"the routes' Triple and Rotation trainers, from the files ({kinds})")
+flags["visited_OPELUCID_CITY"] = True
+st = town("OPELUCID_CITY", (8, 20), "gym")
+check(fought(st, "Veteran Ron") == "TripleBattleState", "Drayden's Gym: Veteran Ron's Triple Battle")
+st = town("OPELUCID_CITY", (8, 20), "gym")
+check(fought(st, "Veteran Denae") == "RotationBattleState", "Drayden's Gym: Veteran Denae's Rotation Battle")
+for area, room, at, who, want in (
+        ("PAST_OPELUCID_CITY", "house_ne", (6, 9), "Ace Trainer Eileen", "RotationBattleState"),
+        ("PAST_OPELUCID_CITY", "house_ne", (6, 9), "Ace Trainer Lou", "TripleBattleState"),
+        ("PAST_OPELUCID_CITY", "house_ne_2f", (7, 8), "Ace Trainer Eileen", "TripleBattleState"),
+        ("PAST_OPELUCID_CITY", "house_ne_2f", (7, 8), "Ace Trainer Lou", "RotationBattleState"),
+        ("PAST_DRIFTVEIL_CITY", "market", (2, 13), "Motorcyclist Charles", "TripleBattleState"),
+        ("PAST_WHITE_FOREST", "house", (6, 8), "School Kid Shaye", "TripleBattleState"),
+        ("PAST_WHITE_FOREST", "house", (6, 8), "Nursery Aide Briana", "TripleBattleState"),
+        ("PAST_BLACK_CITY", "market", None, "Roughneck Johnny", "RotationBattleState")):
+    flags["visited_" + area] = True
+    if at is None:
+        rm = tmaps[area]["rooms"][room]
+        at = next((x, y) for y, r in enumerate(rm["art"]) for x, c in enumerate(r) if c == "." and 0 < y < len(rm["art"]) - 2)
+    st = town(area, at, room)
+    got = fought(st, who)
+    check(got == want, f"two years ago, {who} ({area.replace('PAST_', '').title()}): {want[:-11]} ({got})")
 
 print("10) the Journal, the music")
 missions = {m["id"]: m for m in prog["JOURNAL_MISSIONS"]}

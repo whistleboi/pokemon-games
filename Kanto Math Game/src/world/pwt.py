@@ -1,16 +1,16 @@
 """The Pokemon World Tournament (Black 2 / White 2; Unova batch 5b, 11-24), through main's region hook ({"world": "pwt"}).
 Data: assets/data/b2_pwt.json (dev/builders/unova_pwt.py, from Black 2's own file: the Leaders' and Champions' teams, the
-Driftveil Tournament's; rosters and BP from Bulbapedia). Jordan's calls: every tournament, Black 2's levels; Triple and
-Rotation Battles as Doubles. 12-10 (Jordan): Rental and Mix as the game plays them, Bianca in their brackets, and the nine
+Driftveil Tournament's; rosters and BP from Bulbapedia). Jordan's calls: every tournament, Black 2's levels; 12-13: Triple
+and Rotation Battles as the game has them (Kalos's engines; doubles till then). 12-10 (Jordan): Rental and Mix as the game plays them, Bianca in their brackets, and the nine
 Download Tournaments (Bulbapedia's teams) at the hall's terminal.
-- Rental: a ticket (right: six weak rentals, middle: six strong, left: three of each), then you pick three (Single) or four
-  (Double) of the six; your Trainers use rentals too (the Master's: fully evolved ones, and the Leaders and Bianca).
+- Rental: a ticket (right: six weak rentals, middle: six strong, left: three of each), then you pick three (Single), four
+  (Double, Rotation) or all six (Triple); your Trainers use rentals too (the Master's: fully evolved ones, and the Leaders and Bianca).
 - Mix: before each battle you take one of your opponent's Pokemon and they take one of yours (copies: your own come back).
   The Mix Master's: no two of one species on a side.
 Your own team waits out a Rental or Mix battle (as Max Lair's rentals): run["rental"] holds the set ids, so a save is safe.
 
-A tournament: pick it at a desk (left: Driftveil, Rental, Mix; right: the specialty ones, as they open), then Single or
-Double; eight entrants, three rounds: each round a facility battle (no whiting out), healed between, at the tournament's
+A tournament: pick it at a desk (left: Driftveil, Rental, Mix; right: the specialty ones, as they open), then Single, Double,
+Triple or Rotation; eight entrants, three rounds: each round a facility battle (no whiting out), healed between, at the tournament's
 level (Driftveil 25, the rest 50; your Pokemon above it battle at it). Win all three: BP (Black 2's by tournament and
 style) and the title; lose: a Shard as a consolation prize. The story's first Driftveil Tournament (Clay's invitation): Hugh,
 Cheren, Colress in turn, your Pokemon at their own levels; winning it sets b2_pwt_driftveil_won.
@@ -132,7 +132,8 @@ def _entry(game, name, t):
 
 # ---------------------------------------------------------------- Rental and Mix
 def team_size(style):
-    return 3 if style == "single" else 4
+    """Black 2's PWT: three for a Single Battle, four for a Double or Rotation Battle, six for a Triple Battle."""
+    return {"single": 3, "triple": 6}.get(style, 4)
 
 
 def rental_offer(game, ticket, master=False, rng=random):
@@ -250,7 +251,7 @@ def battle_info(game, run):
     elif run["style"] == "single":   # (Black 2: the first two, and one of the other four)
         ids = ids[:2] + ([random.choice(ids[2:])] if len(ids) > 2 else [])
     else:
-        ids = ids[:4]
+        ids = ids[:team_size(run["style"])]
     mons = [sets[str(s)] for s in ids if str(s) in sets]
     level = t["level"]
     info = {"name": e["name"], "class": e["class"], "sprite": e["sprite"], "team": [m["species"] for m in mons],
@@ -263,8 +264,8 @@ def battle_info(game, run):
     opts = {"music": music}
     if not (t["key"] == "driftveil" and first_visit(game)):
         opts["level_cap"] = level   # (yours above the tournament's level battle at it)
-    if run["style"] == "double":
-        opts["double"] = True
+    if run["style"] in ("double", "triple", "rotation"):   # (12-13: triple / rotation on Kalos's engines)
+        opts[run["style"]] = True
     info["battle_options"] = opts
     info["facility"] = {"world": "pwt", "key": run["key"]}
     return info
@@ -438,7 +439,8 @@ def event(state, ev, lines, show):
                 if key == "rental_master":
                     return pick(key, s, None, rental_offer(game, None, master=True), [])
                 begin(game, key, s, kind)
-            game.change_state(PickListState(game, state, "BATTLE STYLE?", [("SINGLE", "single"), ("DOUBLE", "double")], go))
+            game.change_state(PickListState(game, state, "BATTLE STYLE?", [("SINGLE", "single"), ("DOUBLE", "double"),
+                                                                             ("TRIPLE", "triple"), ("ROTATION", "rotation")], go))
 
         def ticket(key, s):
             rows = [("RIGHT: SIX WEAK", "right"), ("MIDDLE: SIX STRONG", "middle"), ("LEFT: THREE OF EACH", "left")]

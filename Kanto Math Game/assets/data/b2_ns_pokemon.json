@@ -1,0 +1,19 @@
+{
+ "_about": "Black 2 / White 2's N's Pokemon (Bulbapedia 'N's Pokemon', read 12-13): released by N; met in the wild once the Memory Link's 'Meeting Friends, Saying Good-Bye' is seen (after N and Ghetsis two years ago). One of each; OT N, ID 00002, IVs 30, set nature, never shiny, can't be nicknamed, max friendship. Zorua is Rood's gift in Driftveil (already built). Read by src/world/ns_pokemon.py; dev/builders/unova_ns_pokemon.py marks the places (area data 'wild_world': 'ns_pokemon').",
+ "pokemon": [
+  {"area": "DESERT_RESORT", "id": 551, "name": "Sandile", "level": 22, "gender": "M", "ability": "MOXIE", "nature": "DOCILE", "moves": ["SAND-TOMB", "ASSURANCE", "MUD-SLAP", "EMBARGO"]},
+  {"area": "DESERT_RESORT", "id": 554, "name": "Darumaka", "level": 22, "gender": "M", "ability": "HUSTLE", "nature": "NAIVE", "moves": ["HEADBUTT", "UPROAR", "FACADE", "FIRE-PUNCH"]},
+  {"area": "DESERT_RESORT", "id": 555, "name": "Darmanitan", "level": 35, "gender": "M", "ability": "ZEN-MODE", "nature": "CALM", "moves": ["THRASH", "BELLY-DRUM", "FLARE-BLITZ", "HAMMER-ARM"]},
+  {"area": "DESERT_RESORT", "id": 559, "name": "Scraggy", "level": 22, "gender": "M", "ability": "SHED-SKIN", "nature": "LAX", "moves": ["FEINT-ATTACK", "HEADBUTT", "SWAGGER", "BRICK-BREAK"]},
+  {"area": "DESERT_RESORT", "id": 561, "name": "Sigilyph", "level": 22, "gender": "M", "ability": "MAGIC-GUARD", "nature": "GENTLE", "moves": ["TAILWIND", "WHIRLWIND", "PSYBEAM", "AIR-CUTTER"]},
+  {"area": "CHARGESTONE_CAVE", "id": 525, "name": "Boldore", "level": 28, "gender": "M", "ability": "STURDY", "nature": "NAIVE", "moves": ["MUD-SLAP", "IRON-DEFENSE", "SMACK-DOWN", "POWER-GEM"]},
+  {"area": "CHARGESTONE_CAVE", "id": 595, "name": "Joltik", "level": 28, "gender": "M", "ability": "UNNERVE", "nature": "DOCILE", "moves": ["ELECTROWEB", "BUG-BITE", "GASTRO-ACID", "SLASH"]},
+  {"area": "CHARGESTONE_CAVE", "id": 597, "name": "Ferroseed", "level": 28, "gender": "M", "ability": "IRON-BARBS", "nature": "BASHFUL", "moves": ["METAL-CLAW", "PIN-MISSILE", "GYRO-BALL", "IRON-DEFENSE"]},
+  {"area": "CHARGESTONE_CAVE", "id": 599, "name": "Klink", "level": 28, "gender": null, "ability": "PLUS", "nature": "RASH", "moves": ["THUNDER-SHOCK", "GEAR-GRIND", "BIND", "CHARGE-BEAM"]},
+  {"area": "PINWHEEL_FOREST", "id": 519, "name": "Pidove", "level": 13, "gender": "M", "ability": "SUPER-LUCK", "nature": "SASSY", "moves": ["GUST", "GROWL", "LEER", "QUICK-ATTACK"]},
+  {"area": "PINWHEEL_FOREST", "id": 532, "name": "Timburr", "level": 13, "gender": "M", "ability": "GUTS", "nature": "RASH", "moves": ["LEER", "FOCUS-ENERGY", "BIDE", "LOW-KICK"]},
+  {"area": "PINWHEEL_FOREST", "id": 535, "name": "Tympole", "level": 13, "gender": "M", "ability": "HYDRATION", "nature": "MODEST", "moves": ["GROWL", "SUPERSONIC", "ROUND", "BUBBLE-BEAM"]},
+  {"area": "UNOVA_ROUTE_2", "id": 509, "name": "Purrloin", "level": 7, "gender": "M", "ability": "UNBURDEN", "nature": "TIMID", "moves": ["SCRATCH", "GROWL", "ASSIST"]},
+  {"area": "WELLSPRING_CAVE", "id": 527, "name": "Woobat", "level": 55, "gender": "M", "ability": "UNAWARE", "nature": "TIMID", "moves": ["AIR-SLASH", "FUTURE-SIGHT", "PSYCHIC", "ENDEAVOR"]}
+ ]
+}
