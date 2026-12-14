@@ -6367,7 +6367,7 @@
      {
       "text": "Rocket Grunt",
       "action": "EVENT",
-      "_look": "fr_60.png",
+      "_look": "fr_49.png",
       "condition": [
        "heard_machine_part",
        "not:machine_part_grunt_fled"
@@ -6925,7 +6925,7 @@
    {
     "text": "Rocket Grunt ",
     "action": "EVENT",
-    "_look": "fr_60.png",
+    "_look": "fr_49.png",
     "condition": [
      "machine_part_grunt_fled",
      "not:machine_part_grunt_beaten"
