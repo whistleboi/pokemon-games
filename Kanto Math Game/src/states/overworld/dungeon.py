@@ -535,7 +535,7 @@ def with_rooms(m):
     floors = [dict(f) for f in m["floors"]] if m.get("floors") else [
         {k: m[k] for k in ("art", "exits", "signs", "people", "trainer_spots", "links", "overheads", "parts", "boss_spot", "inside", "stops",
                            "barred", "moves", "scenes", "berry_soil", "sign_scenes", "edge_to", "dive", "dive_links", "surface", "pool", "hidden", "cycling", "downhill", "heights", "snow_depth", "tram", "gravity", "warps", "hooks", "platforms", "exit_order", "belts", "ride_ledges",
-                           "boxes", "box_look", "box_switches", "box_when", "box_unless", "box_strength") if k in m}]   # (and its crates: Katy's olive course, Paldea 12-07)   # (the map's own floor keeps everything of its own: who's in the way, how people move)
+                           "boxes", "box_look", "box_switches", "box_when", "box_unless", "box_strength", "honey_trees") if k in m}]   # (and its crates: Katy's olive course, Paldea 12-07)   # (the map's own floor keeps everything of its own: who's in the way, how people move)
     n0 = len(floors)
     names = list(m.get("floor_names") or [""] * n0)
     where, doors = {}, {}
@@ -1636,6 +1636,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if not spot and art.get("floors") and hasattr(self, "run") and self.run.index < len(art["floors"]):
             spot = art["floors"][self.run.index].get("boss_spot")   # (a boss on one floor of a place of floors: the Pokemon Tower's ghost on 6F)
         boss = self.area_data.get("area_boss") or {}
+        story = self.game.story_manager
+        if boss.get("until_caught") and story.story_flags.get(boss.get("victory_flag")) and not story.caught_in_range(boss["id"], boss["id"]) \
+                and boss.get("condition") and not self._check_route_condition(boss["condition"], False):
+            story.story_flags.pop(boss["victory_flag"], None)   # (beaten, not caught: back next time it's due - Platinum's Friday Drifloon, 12-13)
         if not spot or not boss or self.game.story_manager.story_flags.get(boss.get("victory_flag")):
             return None
         if boss.get("condition") and not self._check_route_condition(boss["condition"], False):
@@ -2143,6 +2147,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return "CHECK", self.flip_statue
         if self._beside("water") and self._menu_item("FISH"):
             return "FISH", self.fish_here
+        from src.world import honey_trees as _honey   # (Sinnoh's 21 Honey Trees, 12-13)
+        _ht = _honey.ahead(self)
+        if _ht:
+            return "HONEY", lambda: _honey.slather(self, _ht)
         if self._beside("tree") and self._menu_item("HEADBUTT"):
             return "HEADBUTT", self.headbutt_here
         _over = self._ride_fly()   # (Paldea, after The Indigo Disk: over what's in the way, on your ride; 12-12)
@@ -2296,6 +2304,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             self.walk_goal = None
             from src.world import phenomena as _phen
             self._fish_ripple = _phen.is_ripple(self, self._beside("water"))   # (casting into rippling water: its own bites)
+            self.game.fish_spot = (self.area_key, self.run.index, tuple(self._beside("water")))   # (Route 119's Feebas tiles)
+            self._fish_at = self._beside("water")   # (the tile cast at: Feebas's daily tiles, src/world/feebas.py)
             if self._player_extra("fish"):   # (your own casting frames, Orange 5.7's Ash: face the water, cast, then the bite)
                 w = self._beside("water")
                 self.facing = (w[0] - self.run.player[0], w[1] - self.run.player[1])
@@ -2343,6 +2353,11 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 got = _bh.roll(self.game, self.area_key, rng)
                 if got is not None:
                     return got
+            if self.area_data.get("wild_world"):   # (a region's own wild Pokemon, now and then: area data "wild_world":
+                import importlib                      #  "<module>" asks src/world/<module>.py wild() - Unova's N's Pokemon, 12-13)
+                got = importlib.import_module("src.world." + self.area_data["wild_world"]).wild(self.game, self.area_key, rng)
+                if got is not None:
+                    return got
             from src.world import meals as _meals   # (an Encounter Power meal: its type turns up more; Paldea, 12-07)
             mon = _meals.pick(self.game, lambda: self._wild_for_pool(rng))
             from src.pokemon import variants as _variants   # (its born form on the map too: an East Sea Shellos, 12-12)
@@ -2384,11 +2399,15 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if not pool:
             return None
         pid = int(Utils.weighted_random_choice(pool))
-        raw = self.game.loader._fetch_raw(id_pool=[pid], area_data=self.area_data)
+        fetch_area = self.area_data
+        _fw = (self.area_data.get("floor_alt_forms") or {}).get(str(core.CURRENT_FLOOR))
+        if _fw:   # (a floor's own forms: each Tanoby chamber's Unown letters, FireRed's - Jordan 12-13)
+            fetch_area = dict(self.area_data, alt_forms={"enabled": True, "weights": _fw})
+        raw = self.game.loader._fetch_raw(id_pool=[pid], area_data=fetch_area)
         if not raw or raw.get("id", 0) == 0:
             return None
         p = Pokemon(raw, self.game.assets, size_mult=3.125)
-        levels.set_wild(self.game, p, self.area_key)
+        levels.set_wild(self.game, p, self.area_key, kind="smash" if kind == "smash" else None)
         return p
 
     def _dark_tiles(self):
@@ -2908,6 +2927,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 self.flash(_said[-1], 150)                                  #  never called before)
             from src.world import feats as _feats
             _feats.note(self.game.story_manager, "steps")   # (a Feat: steps walked)
+            _ride = bool(self._cycling())
+            if _ride and not self.__dict__.get("_was_riding"):
+                _feats.note(self.game.story_manager, "bike")   # (Black 2's cycling Medals: each time you get riding, 12-13)
+            self._was_riding = _ride
             self._lap_step()
             if not self._hidden_item(self.run.player):
                 self._cracked_floor(self.run.player) or self._thin_ice(self.run.player)
@@ -3578,6 +3601,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         battle = WildBattleState(self.game, mover.payload, self.area_key,
                                  background_image=self._get_battle_background_for_area())
         battle.play_state_data = self._play_data()
+        if getattr(mover.payload, "catch_flag", None):   # (one of a kind: set only if it's caught - N's Pokemon, 12-13)
+            battle.catch_flag = mover.payload.catch_flag
         if self._ow_on():  # Options > BATTLE STYLE: OVERWORLD: fought here on the map
             from src.states.overworld.overworld_battle import OverworldView
 
@@ -4550,6 +4575,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
     def _whirlpool(self, t):
         """Walked into a whirlpool (Jordan, 11-09): it bars the way until you clear it with Whirlpool."""
         story = self.game.story_manager
+        if self.area_data.get("region") == "ORANGE":   # (5.7's ring whirlpools: carried across each time, or spun round)
+            return self._ring_whirlpool(t)
         if story.inventory.get("HM_WHIRLPOOL", 0) <= 0 and story.inventory.get("WHIRLPULLER", 0) <= 0:   # (Orange 5.7's Whirlpuller does it too, 11-17)
             self.say(["A fierce whirlpool blocks the way!", "A Pokemon that knows Whirlpool could calm it."
                       if self.area_data.get("region") != "ORANGE" else "A Whirlpuller would get you across it."])
@@ -4566,6 +4593,52 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                     todo.append(n)
         self._clear_boulders()
         self.say(["Your Pokemon used Whirlpool!", "The water calmed. The way is clear!"])
+
+    SPIN_ORDER = ((0, 1), (-1, 0), (0, -1), (1, 0))
+
+    def _ring_whirlpool(self, t):
+        """Orange's ring whirlpools, as 5.7 (Jordan's cards, 12-13): with the Whirlpuller you're pulled straight through to
+        the far side every time (it isn't cleared); without it the whirlpool catches you, spins you round and throws you
+        back where you came from. Returns True when you were carried across."""
+        px, py = self.run.player
+        dx, dy = t[0] - px, t[1] - py
+        if abs(dx) + abs(dy) != 1:
+            dx, dy = self.facing
+        f = self.run.floor
+        if self.game.story_manager.inventory.get("WHIRLPULLER", 0) > 0:
+            x, y = t
+            while str(f.decor.get((x, y), "")).startswith("whirl:"):
+                x, y = x + dx, y + dy
+            land = (x, y)
+            if f.decor.get(land) or not (f.walkable(*land) or self._on_surf(land)) or f.mover_at(*land):
+                self.say(["The Whirlpuller can't find a way out on the far side."])
+                return False
+            self.run.player = land
+            self.anim_from, self.anim = (px, py), STEP_FRAMES
+            self.walk_goal = None
+            self.flash("The Whirlpuller pulls you through the whirlpool!", 70)
+            return True
+        self._spin = 40   # (round and round: update turns you, then you're thrown back - _spin_tick)
+        self._spin_back = (-dx, -dy)
+        self.walk_goal = None
+        self.flash("You're caught in the whirlpool! It spins you round and round...", 90)
+        return False
+
+    def _spin_tick(self):
+        """A ring whirlpool's spin (Orange, 12-13): you turn round on the spot, then it throws you back a tile."""
+        self._spin -= 1
+        self.facing = self.SPIN_ORDER[(self._spin // 3) % 4]
+        if self._spin > 0:
+            return
+        bx, by = self._spin_back
+        px, py = self.run.player
+        back = (px + bx, py + by)
+        f = self.run.floor
+        if not f.decor.get(back) and (f.walkable(*back) or self._on_surf(back)) and not f.mover_at(*back):
+            self.run.player = back
+            self.anim_from, self.anim = (px, py), STEP_FRAMES
+        self.facing = (-bx, -by)
+        self.flash("...and throws you back out!", 60)
 
     # ---------------------------------------------------------------- crates you push (XD's Cipher Key Lair, Jordan 11-21)
     # A floor's "boxes": [[x, y], ...] where its crates start; walk into one and it slides a tile ahead, if the tile beyond
@@ -5016,6 +5089,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                     self.say(sw.get("lines") or ["Your Pokemon used Strength!", "The boulder rolled onto the floor switch!",
                                                  "Click! Somewhere, a rock barrier sank into the ground."])
                 elif any(tuple(b) == tuple(t) for b, _h, _l in self._drops(self.run.index)):
+                    from src.world import feats as _feats
+                    _feats.note(story, "boulders")   # (Black 2's Hustle Muscle Medal: boulders dropped, 12-13)
                     self.say(["Your Pokemon used Strength!", "The boulder dropped through the hole!", "It landed on the floor below."])
                 else:
                     self.say(["Your Pokemon used Strength!", "The boulder slid out of the way!"])
@@ -5279,6 +5354,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
     # ---------------------------------------------------------------- each frame
     def update(self):
+        if getattr(self, "_spin", 0) and getattr(self, "run", None) is not None:   # (an Orange ring whirlpool spinning you: no moving meanwhile)
+            return self._spin_tick()
         if getattr(self, "_climb", None):   # (up or down the lighthouse's ladder, in sight: src/world/ladder_climb.py)
             from src.world import ladder_climb as _lc
             return _lc.tick(self)
@@ -6221,6 +6298,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         i = getattr(self.run, "index", 0)
         if i < len(lay) and isinstance(lay[i], dict) and lay[i].get("indoors"):
             return
+        try:   # (where you stand, for a weather over only part of the route: seasons.in_weather_zone, 12-13)
+            self.game.weather_spot = (self.area_key, i, tuple(self.run.player))
+        except Exception:
+            pass
         w = weather_fx.shown(self.game, self.area_key)
         if not w:
             return

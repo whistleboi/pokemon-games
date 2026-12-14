@@ -659,7 +659,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                 score = 60 * acc if chart.get_multiplier(d["type"], defender.types) else 0
             elif name in movelib.WEATHER_MOVES:
                 w = movelib.WEATHER_MOVES[name]
-                helps = {"RAIN": "WATER", "SUN": "FIRE", "SAND": "ROCK", "SNOW": "ICE"}[w] in (attacker.types or [])
+                helps = ({"RAIN": "WATER", "SUN": "FIRE", "SAND": "ROCK", "SNOW": "ICE"}.get(w) in (attacker.types or [])
+                         or (w == "SHADOW_SKY" and bool(getattr(attacker, "shadow", None) or self._is_shadow_mon(attacker))))
                 score = 45 if (helps and self.weather != w and not self.weather_primal) else 0
             elif self._can_inflict(d.get("ailment"), defender):
                 score = 40 * acc
@@ -902,6 +903,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         "HARSH_SUN": ("The sunlight turned extremely harsh!", "The sunlight is extremely harsh.",
                       "The extremely harsh sunlight faded!"),
         "HEAVY_RAIN": ("A heavy rain began to fall!", "The heavy rain continues.", "The heavy rain has lifted!"),
+        "SHADOW_SKY": ("A shadowy aura filled the sky!", "The shadowy aura continues.", "The shadowy aura faded away!"),
         "STRONG_WINDS": ("Mysterious strong winds are protecting Flying-type Pokemon!",
                          "The mysterious strong winds blow on.", "The mysterious strong winds have dissipated!"),
     }
@@ -920,9 +922,31 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             self.set_weather(weather)
         self._weather_announced = False
 
+    FIELDS = {"rock": ("weather", "SAND"), "water": ("weather", "RAIN"), "ice": ("weather", "SNOW"),
+              "grass": ("terrain", "grassy"), "electric": ("terrain", "electric"), "plain": (None, None)}
+
+    def field_change(self, kos):
+        """Drake's stadium ("field_changes": [{"after_kos": n, "field": rock / water / grass / ice, "line"}], Orange
+        12-13, the anime's Pummelo Stadium): when his n-th Pokemon has gone down, the field turns over - a weather or a
+        terrain that lasts until the next change. Returns its lines."""
+        for c in self.battle_options.get("field_changes") or []:
+            if int(c.get("after_kos", -1)) != int(kos):
+                continue
+            kind, what = self.FIELDS.get(c.get("field"), (None, None))
+            f = self.field()
+            f.pop("terrain", None)
+            if not self.weather_primal:
+                self.weather, self.weather_turns = None, 0
+            if kind == "weather" and not self.weather_primal:
+                self.weather, self.weather_turns = what, 99
+            elif kind == "terrain":
+                f["terrain"] = (what, 99)
+            return [c.get("line") or "The field changed!"]
+        return []
+
     def set_weather(self, weather):
         self.weather = weather
-        has_rock = self.game.story_manager.inventory.get(self.WEATHER_ROCKS[weather], 0) > 0
+        has_rock = self.game.story_manager.inventory.get(self.WEATHER_ROCKS.get(weather), 0) > 0
         self.weather_turns = 8 if has_rock else 5
 
     def summon_weather(self, rock_item):
@@ -945,6 +969,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             return {"FIRE": 1.5, "WATER": 0.0}.get(attack_type, 1.0)
         if self.weather == "HEAVY_RAIN":
             return {"WATER": 1.5, "FIRE": 0.0}.get(attack_type, 1.0)
+        if self.weather == "SHADOW_SKY":   # (XD: Shadow moves grow stronger under the shadowy sky)
+            return 1.5 if attack_type == "SHADOW" else 1.0
         return 1.0
 
     def _weather_mult(self, attack_type, defender, attacker=None):
@@ -1034,11 +1060,15 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             self.weather = None
             return messages + self._status_chip()
         messages.append(self.WEATHER_TEXT[self.weather][1])
-        if self.weather == "SAND":
-            # Sand chip can knock a Pokemon out; _start_pending_faint handles it.
+        if self.weather in ("SAND", "SHADOW_SKY"):
+            # Sand chip can knock a Pokemon out; _start_pending_faint handles it. (The shadowy sky hurts every Pokemon
+            # that isn't a Shadow Pokemon instead: XD.)
             for side in ("player", "opponent"):
                 mon = self.player_pokemon if side == "player" else self.opponent_pokemon
-                if self.SAND_IMMUNE & set(mon.types or []) or self.ability_sand_proof(mon) or self.held_weather_proof(mon):
+                if self.weather == "SHADOW_SKY":
+                    if self._is_shadow_mon(mon) or self.held_weather_proof(mon):
+                        continue
+                elif self.SAND_IMMUNE & set(mon.types or []) or self.ability_sand_proof(mon) or self.held_weather_proof(mon):
                     continue
                 max_hp = self.player_max_hp if side == "player" else self.opp_max_hp
                 hp = self.player_hp if side == "player" else self.opponent_hp
@@ -1048,17 +1078,23 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                 if side == "player":
                     self.player_hp -= chip
                     self.player_pokemon.current_hp = self.player_hp
-                    messages.append(f"{mon.display_name.upper()} is buffeted by the sandstorm!")
+                    messages.append(f"{mon.display_name.upper()} is buffeted by the sandstorm!" if self.weather == "SAND"
+                                    else f"{mon.display_name.upper()} is hurt by the shadowy aura!")
                 else:
                     self.opponent_hp -= chip
                     self.opponent_pokemon.current_hp = self.opponent_hp
-                    messages.append(f"Foe {mon.display_name.upper()} is buffeted by the sandstorm!")
+                    messages.append(f"Foe {mon.display_name.upper()} is buffeted by the sandstorm!" if self.weather == "SAND"
+                                    else f"Foe {mon.display_name.upper()} is hurt by the shadowy aura!")
         return messages + self._status_chip()
 
     WEATHER_TINT = {"RAIN": (40, 70, 140, 50), "SUN": (255, 200, 60, 45),
                     "SAND": (190, 150, 80, 70), "SNOW": (220, 235, 255, 60),
                     "HARSH_SUN": (255, 110, 30, 80), "HEAVY_RAIN": (20, 40, 110, 90),
-                    "STRONG_WINDS": (120, 200, 150, 50)}
+                    "STRONG_WINDS": (120, 200, 150, 50), "SHADOW_SKY": (70, 20, 90, 80)}
+
+    def _is_shadow_mon(self, mon):
+        from src.world import shadow
+        return mon is not None and (bool(getattr(mon, "shadow", None)) or shadow.is_shadow(self.game, mon))
 
     def _draw_weather(self, screen):
         """Tint the battlefield, drift a few particles, and show the turns left."""
@@ -1630,6 +1666,12 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         ))
 
     def start(self):
+        from src.world import key_mode   # (Unova's Challenge / Easy Mode, once a battle: Options > "Unova trainers", 12-13)
+        key_mode.apply(self)
+        if not self.__dict__.get("_battle_noted"):   # (Black 2's battle Medals: battles fought, once a battle; start() runs again after menus)
+            self._battle_noted = True
+            from src.world import feats as _feats
+            _feats.note(self.game.story_manager, "battles")
         self.problem_str, self.correct_ans, self.options = self.game.states[
             "play"
         ].generate_math_set(self.game.states["play"].total_caught, num_options=4)
@@ -1890,7 +1932,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         if self.battle_options.get("level_cap"):   # (a level-capped battle gives no Exp.: Black 2's Battle Subway)
             return []
         foe = self.opponent_pokemon
-        foe_level = self._level(foe)
+        foe_level = int(foe.__dict__.get("_exp_level") or self._level(foe))   # (Easy Mode: Exp. as at its Normal level - key_mode.py)
         trainer = self.trainer_class != "WILD"
         shares = self._xp_shares()
         self._xp_participants = [self.player_pokemon] if self.player_pokemon is not None else []  # next foe
@@ -1925,6 +1967,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                 continue
             old_level = p.level
             grew = p.gain_xp(gained, cap)
+            from src.world import medals as _medals
+            _medals.note_exp(self.game.story_manager, gained)   # (Black 2's Exp. Millionaire: Exp. in a day, 12-13)
             if p is not lead:
                 if grew:
                     messages.append(f"{p.display_name.upper()} grew to Lv {p.level}!")
@@ -2027,7 +2071,27 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                 self._adjust_hp(attacker, -self._hp(attacker))
         self._exploding = None
         self.mv_end_move(attacker, defender, name, getattr(self, "_mv_last_d", None) or {}, dmg, lines)
+        self._medal_move(attacker, name, lines)
         return dmg, lines, eff
+
+    def _medal_move(self, attacker, name, lines):
+        """Black 2's move Medals (12-13): Splash, Struggle, a move that doesn't affect, super-effective hits - yours only."""
+        try:
+            story = self.game.story_manager
+            if not any(attacker is p for p in (story.player_team or [])):
+                return
+            from src.world import feats as _feats
+            if name == "SPLASH":
+                _feats.note(story, "splash")
+            if name == movelib.STRUGGLE:
+                _feats.note(story, "struggle")
+            text = " ".join(str(x) for x in (lines or []))
+            if "It doesn't affect" in text:
+                _feats.note(story, "noeffect")
+            if "It's super effective!" in text:
+                _feats.note(story, "supereff")
+        except Exception:
+            pass
 
     def _run_move(self, attacker, defender, name, att_label, def_label, defender_max_hp, defender_hp):
         self._pierced = None   # (Piercing Drill through a protection this move: battle_moves.mv_protect)
@@ -2143,6 +2207,10 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                 else self.absorb_with_substitute(defender, min(dmg, defender_hp), def_label)
             if name == "FINAL-GAMBIT":
                 self._adjust_hp(attacker, -self._hp(attacker))
+            if name == "SHADOW-HALF" and self.__dict__.get("_shadow_half_turn") != (id(attacker), self.turn_count):
+                self._shadow_half_turn = (id(attacker), self.turn_count)   # (XD: the user loses half too, once per use)
+                self._adjust_hp(attacker, -(self._hp(attacker) // 2))
+                sub_lines = sub_lines + [f"{att_label}'s HP was halved too!"]
             return dmg, lines + sub_lines, False
         if name == movelib.STRUGGLE:
             dmg = self._calculate_damage(attacker, defender, 50, 1.0, 1.0, category="PHYSICAL",
@@ -2882,8 +2950,12 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             self._sky_saved = None
 
     def _sky_soft_loss(self):
-        """Out of eligible Pokemon with others still able: no white-out - back where you stood (X)."""
-        return bool(self.battle_options.get("sky") and any(
+        """Out of eligible Pokemon with others still able: no white-out - back where you stood (X). Rudy's type rounds
+        too ("type_round": one Pokemon a round, the rest waiting - src/world/orange_gyms.py, Orange 12-13), and Luana's
+        first-knockout match ("first_ko": lost at one knockout, the rest still able - battle_double.py)."""
+        if self.battle_options.get("first_ko") and getattr(self, "_first_ko", None):
+            return any(p is not None and p.current_hp > 0 for p in (self.game.story_manager.player_team or []))
+        return bool((self.battle_options.get("sky") or self.battle_options.get("type_round")) and any(
             p is not None and p.current_hp > 0 and p not in (self.game.story_manager.player_team or [])
             for p in (getattr(self, "_sky_saved", None) or [])))
 
@@ -2909,6 +2981,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         if not lost and self.player_won and self.is_trainer_battle:
             from src.world import feats as _feats
             _feats.note(self.game.story_manager, "trainers")   # (a Feat: trainer battles won)
+            if str(getattr(self, "victory_flag", "") or "").startswith("b2_sport_"):
+                _feats.note(self.game.story_manager, "sports")   # (Black 2's Battle Repeater: Big Stadium / Small Court, 12-13)
         from src.pokemon import mega_clock
         kept = mega_clock.state(self.game).get("mon") if mega_clock.active(self.game) else None
         coins = self.mv_battle_end()  # (types, items and Transform back as they were)
@@ -2929,7 +3003,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             self.game.story_manager.mark_trainer_defeated(area_key, self.trainer_index)
 
         if (self.victory_flag and not (self.battle_type == "gym" and not self.player_won)
-                and not (self.battle_options.get("sky") and not self.player_won)   # (a lost Sky Battle: try again, as in X)
+                and not ((self.battle_options.get("sky") or self.battle_options.get("type_round") or self.battle_options.get("first_ko"))
+                         and not self.player_won)   # (a lost Sky Battle: try again, as in X; Rudy's rounds, Luana's match: Orange 12-13)
                 and not (self.trainer_class == "WILD" and (lost or not self.player_won))):   # (a story legend you lost to or ran from is there to retry, as in the games; a win sets it in _record_boss_win - 12-10)
             # (a lost gym/League match must not count: Lance's beat_elite_four, beat_champion)
             self.game.story_manager.story_flags[self.victory_flag] = True
@@ -3491,6 +3566,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                         display_name = getattr(self.game, "rival_name", "BLUE")
 
                     msg = f"{display_name} sent out {self.opponent_pokemon.display_name.upper()}!"
+                    self._form_msgs.extend(self.field_change(self.current_opponent_idx))
                     self.dialogue_box.reset(msg)
                     self.dialogue_box.set_visibility(True)
 

@@ -56,6 +56,8 @@ RIDE_FLAGS = {"ALOLA": {"HM_ROCK_SMASH": "al_ride_tauros", "HM_STRENGTH": "al_ri
               #  swims (Iscan), Sneasler climbs rock faces (Ingo), Braviary glides - our Fly between the camps (Sabi);
               #  Wyrdeer is the speed on land (dungeon.skating) and Ursaluna's digging comes with batch 2, where Calaba gives it)
               "HISUI": {"HM_SURF": "hi_ride_basculegion", "HM_ROCK_CLIMB": "hi_ride_sneasler", "HM_FLY": "hi_ride_braviary"},
+              # (Orange, 12-13 Jordan's card: 5.7's way - Lapras is your surf ride once it joins you on Tangelo; no HM)
+              "ORANGE": {"HM_SURF": "orange_got_lapras"},
               # (Galar, 12-06: Sword / Shield have no Surf - the Rotom Bike's water mode, fitted on Route 9 once you see off
               #  the Team Yell grunts holding up the bike doctor; it crosses Circhester Bay to Outer Spikemuth)
               "GALAR": {"HM_SURF": "gl_bike_water"},
@@ -187,6 +189,8 @@ def item_name(key):
         return "Z-Ring"
     if key in ("N_SOLARIZER", "N_LUNARIZER"):   # (Colress's machines, USUM)
         return "N-" + key[2:].title()
+    if key in ("MYSTICTICKET", "WINNERS_TROPHY"):   # (Orange 5.7's spellings, 12-13)
+        return {"MYSTICTICKET": "MysticTicket", "WINNERS_TROPHY": "Winner's Trophy"}[key]
     if key in ("PP_UP", "PP_MAX"):
         return "PP " + key[3:].title()
     return key.replace("_", " ").title()

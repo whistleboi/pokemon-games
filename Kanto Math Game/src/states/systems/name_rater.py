@@ -106,6 +106,9 @@ class NameRaterState(GameState):
         p.nickname = name if name and name.upper() != p.species_name.upper() else None
         self._close()
         new = p.display_name
+        if p.nickname:
+            from src.world import feats as _feats
+            _feats.note(self.game.story_manager, "nicknames")   # (Black 2's Naming Champ Medal, 12-13)
         own = self.own.get("same" if new.upper() == old.upper() else "done")
         if own:   # (the region's own words: HGSS's)
             self.show([line.replace("{name}", new.upper()).replace("{old}", old.upper()) for line in own])

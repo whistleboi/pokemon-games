@@ -102,7 +102,8 @@
       "HM_CUT", "HM_DEFOG", "HM_DIVE", "HM_FLASH", "HM_FLY", "HM_ROCK_CLIMB", "HM_ROCK_SMASH", "HM_STRENGTH", "HM_SURF", "HM_WATERFALL", "HM_WHIRLPOOL",
       "TEA", "DIPLOMA", "GLASS_ORNAMENT", "MAGMA_SUIT", "AQUA_SUIT", "WAILMER_DOLL", "SECRET_KEY", "ROCKY_HELMET", "SILPH_SCOPE", "HELIX_FOSSIL", "DOME_FOSSIL", 
       "OLD_AMBER", "ARMOR_FOSSIL", "SKULL_FOSSIL", "ROOT_FOSSIL", "CLAW_FOSSIL", "OLD_ROD",
-      "POKE_FLUTE", "EON_FLUTE", "SPORTY_CAP", "ROLLER_SKATES", "ADVENTURE_RULES", "GOOD_ROD", "WAILMER_PAIL", "POKEBLOCK_KIT", "BIKE_VOUCHER", "BICYCLE", "COIN_CASE", "OAKS_PARCEL", "STORAGE_KEY", "SCANNER", "MYSTIC_TICKET", "AURORA_TICKET", "RM_1_KEY", "RM_2_KEY", "RM_4_KEY", "RM_6_KEY", "RIDE_PAGER", "FLYING_TAXI", "LEGEND_FLIGHT", "SUPER_ROD", "VOLCANO_PASS", "EXP_SHARE", "CERULEAN_CAVE_MAP", "MT_SILVER_MAP", "SQUIRT_BOTTLE", "ICE_MELTER", "CLIFF_GATE_PASS", "MYSTERY_EGG", "UNOWN_REPORT", "TOWN_MAP", "GALARICA_CUFF", "GALARICA_WREATH", "SOOTHE_BELL", "RAINBOW_WING", "SILVER_WING", "TIDAL_BELL", "AMULET_COIN", "POKE_NAV", "DEVON_SCOPE", "DIVE_GEAR", "EON_TICKET", "ROCK_SMASHER", "CONTEST_PASS", "POKEBLOCK_CASE", "BERRY_POUCH", "POFFIN_CASE", "WEATHER_DIAL", "MEGA_BRACELET", "RED_ORB", "BLUE_ORB", "ABOMASITE", "ABSOLITE", "AERODACTYLITE", "AGGRONITE", "ALAKAZITE", "ALTARIANITE", "AMPHAROSITE", "AUDINITE", "BANETTITE", "BEEDRILLITE", "BLASTOISINITE", "BLAZIKENITE", "CAMERUPTITE", "CHARIZARDITE_X", "CHARIZARDITE_Y", "DIANCITE", "GALLADITE", "GARCHOMPITE", "GARDEVOIRITE", "GENGARITE", "GLALITITE", "GYARADOSITE", "HERACRONITE", "HOUNDOOMINITE", "KANGASKHANITE", "LATIASITE", "LATIOSITE", "LOPUNNITE", "LUCARIONITE", "MANECTITE", "MAWILITE", "MEDICHAMITE", "METAGROSSITE", "MEWTWONITE_X", "MEWTWONITE_Y", "PIDGEOTITE", "PINSIRITE", "SABLENITE", "SALAMENCITE", "SCEPTILITE", "SCIZORITE", "SHARPEDONITE", "SLOWBRONITE", "STEELIXITE", "SWAMPERTITE", "TYRANITARITE", "VENUSAURITE"
+      "POKE_FLUTE", "EON_FLUTE", "SPORTY_CAP", "ROLLER_SKATES", "ADVENTURE_RULES", "GOOD_ROD", "WAILMER_PAIL", "POKEBLOCK_KIT", "BIKE_VOUCHER", "BICYCLE", "COIN_CASE", "OAKS_PARCEL", "STORAGE_KEY", "SCANNER", "MYSTIC_TICKET", "AURORA_TICKET", "RM_1_KEY", "RM_2_KEY", "RM_4_KEY", "RM_6_KEY", "RIDE_PAGER", "FLYING_TAXI", "LEGEND_FLIGHT", "SUPER_ROD", "VOLCANO_PASS", "EXP_SHARE", "CERULEAN_CAVE_MAP", "MT_SILVER_MAP", "SQUIRT_BOTTLE", "ICE_MELTER", "CLIFF_GATE_PASS", "MYSTERY_EGG", "UNOWN_REPORT", "TOWN_MAP", "GALARICA_CUFF", "GALARICA_WREATH", "SOOTHE_BELL", "RAINBOW_WING", "SILVER_WING", "TIDAL_BELL", "AMULET_COIN", "POKE_NAV", "DEVON_SCOPE", "DIVE_GEAR", "EON_TICKET", "ROCK_SMASHER", "CONTEST_PASS", "POKEBLOCK_CASE", "BERRY_POUCH", "POFFIN_CASE", "WEATHER_DIAL", "MEGA_BRACELET", "RED_ORB", "BLUE_ORB", "ABOMASITE", "ABSOLITE", "AERODACTYLITE", "AGGRONITE", "ALAKAZITE", "ALTARIANITE", "AMPHAROSITE", "AUDINITE", "BANETTITE", "BEEDRILLITE", "BLASTOISINITE", "BLAZIKENITE", "CAMERUPTITE", "CHARIZARDITE_X", "CHARIZARDITE_Y", "DIANCITE", "GALLADITE", "GARCHOMPITE", "GARDEVOIRITE", "GENGARITE", "GLALITITE", "GYARADOSITE", "HERACRONITE", "HOUNDOOMINITE", "KANGASKHANITE", "LATIASITE", "LATIOSITE", "LOPUNNITE", "LUCARIONITE", "MANECTITE", "MAWILITE", "MEDICHAMITE", "METAGROSSITE", "MEWTWONITE_X", "MEWTWONITE_Y", "PIDGEOTITE", "PINSIRITE", "SABLENITE", "SALAMENCITE", "SCEPTILITE", "SCIZORITE", "SHARPEDONITE", "SLOWBRONITE", "STEELIXITE", "SWAMPERTITE", "TYRANITARITE", "VENUSAURITE",
+        "CLIMB_KIT", "PICKAXE", "SHOWBOAT_PASS", "SCUBA_GEAR", "WHIRLPULLER", "SALVEYO_WEED", "FIRE_SPHERE", "LIGHTNING_SPHERE", "ICE_SPHERE", "MYSTICTICKET", "WINNERS_TROPHY"
     ],
 
     "SPECIAL_EVOLUTION_TARGETS": {
@@ -700,7 +701,7 @@
       "prof_oak_dialogue_key": "professor_oak",
       "mom_dialogue_key": "mom",
       "trainer_pool": [],
-      "on_enter_event": null
+      "on_enter_event": null, "wild_levels": {"kinds": {"surf": {"72": [[5, 10, 60], [10, 20, 30], [20, 30, 5], [30, 35, 4], [35, 40, 1]]}, "old": {"129": [[5, 10, 100]]}, "good": {"116": [[5, 15, 60]], "129": [[5, 15, 20]], "98": [[5, 15, 20]]}, "super": {"116": [[15, 25, 40]], "90": [[15, 25, 40]], "130": [[15, 25, 15]], "117": [[25, 35, 4]], "54": [[25, 35, 1]], "79": [[25, 35, 1]], "120": [[15, 25, 40]], "98": [[15, 25, 40]], "99": [[25, 35, 4]]}}}
     },
 
     "VIRIDIAN_CITY": {
@@ -722,7 +723,7 @@
       "explore_options": [{"text": "Lesson: Types", "action": "EVENT", "door": "school", "event": {"lines": ["Teacher: Every move has a type, and types beat each other like rock, paper, scissors.", "Water beats Fire, Fire beats Grass, Grass beats Water. Pick the move your foe is weak to!"]}}, {"text": "Lesson: Real-Time Battles", "action": "EVENT", "door": "school", "event": {"lines": ["Teacher: In real-time battles, tap a move and it recharges, the strong ones slower.", "You can walk while you fight! Your Pokemon follows you, and the foe follows it.", "Hit a foe from the side or from behind for extra damage. Moves reach 4 tiles."]}}, {"text": "Lesson: Catching", "action": "EVENT", "door": "school", "event": {"lines": ["Teacher: Knock out a wild Pokemon and you get a moment to throw a ball.", "Answer the math question to throw. A quick answer makes it easier to catch!"]}}, {"text": "Lesson: Mega Evolution", "action": "EVENT", "door": "school", "event": {"lines": ["Teacher: With a Key Stone and the right Mega Stone, your Pokemon can Mega Evolve.", "In real-time battles a Mega lasts a minute, then the Key Stone needs a short rest."]}}, {"text": "Lesson: Your Team", "action": "EVENT", "door": "school", "event": {"lines": ["Teacher: Tap POKEMON to see your team. Tap one to send it out or have it follow you.", "Right-click one, or tap its potion, to heal it with your best potion. Easy!"]}}, {"text": "Old Man's House", "action": "EVENT", "door": "oldman", "flag_condition": "got_rocky_helmet", "event": {"lines": ["Old man: Thanks for waking me, youngster! I needed that nap.", "That Rocky Helmet hurts any Pokemon that bumps into yours. Use it well!"]}}, 
         {"text": "Heal", "action": "HEAL"},
         {"text": "Poke Mart", "action": "EVENT", "color": "GOLD", "condition": ["received_starter_kanto", "not:got_oaks_parcel", "not:received_pokedex_kanto"], "event": {"lines": ["Clerk: You're from Pallet Town? Then you know Professor Oak!", "His order just came in. Could you take this parcel to him for me?"], "gift_item": {"OAKS_PARCEL": 1}, "flag": "got_oaks_parcel"}},
-        {"text": "Shop", "action": "SHOP", "flag_condition": "received_pokedex_kanto"},
+        {"text": "Shop", "action": "SHOP", "flag_condition": "received_pokedex_kanto", "stock": ["POKE_BALLS", "POTION", "ANTIDOTE", "PARALYZE_HEAL"]},
         {"text": "Gym", "action": "GYM"},
         {"text": "Wake Sleeping Man", "action": "NPC", "target": "oldman", "flag_condition": "not got_rocky_helmet"},
         {"text": "POTION", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_potion_viridian", "event": {"lines": ["Tucked away behind the little tree: a Potion!"], "gift_item": {"POTION": 1}, "flag": "got_potion_viridian"}},
@@ -732,7 +733,7 @@
       ],
       "oldman_dialogue_key": "sleeping_man",
       "trainer_pool": [],
-      "on_enter_event": null
+      "on_enter_event": null, "wild_levels": {"kinds": {"surf": {"54": [[20, 25, 90], [25, 30, 5], [30, 35, 4], [35, 40, 1]], "79": [[20, 25, 90], [25, 30, 5], [30, 35, 4], [35, 40, 1]]}, "old": {"129": [[5, 5, 100]]}, "good": {"60": [[5, 15, 60]], "129": [[5, 15, 20]], "118": [[5, 15, 20]]}, "super": {"60": [[15, 25, 40]], "61": [[20, 30, 40]], "130": [[15, 25, 15]], "54": [[15, 25, 4], [25, 35, 1]], "79": [[15, 25, 4], [25, 35, 1]]}}}
     },
 
        "PEWTER_CITY": {
@@ -752,7 +753,7 @@
       ],
       "explore_options": [
         { "text": "Heal", "action": "HEAL" },
-        { "text": "Shop", "action": "SHOP" },
+        { "text": "Shop", "action": "SHOP", "stock": ["POKE_BALLS", "POTION", "ANTIDOTE", "PARALYZE_HEAL", "AWAKENING", "BURN_HEAL", "ESCAPE_ROPE", "REPEL"] },
         { "text": "Gym", "action": "GYM" },
         { "text": "Visit Museum", "action": "NPC", "target": "museum", "door": "museum" },
         {"text": "Old Amber", "action": "EVENT", "color": "GOLD", "door": "museum", "flag_condition": "not received_old_amber", "event": {"lines": ["Scientist: You came in the back way? Well, you seem trustworthy.", "Scientist: This Amber has something ancient sealed inside. Take it to the Pokémon Lab on Cinnabar Island: they can bring it back to life!"], "gift_item": {"OLD_AMBER": 1}, "flag": "received_old_amber"}}
@@ -782,13 +783,13 @@
         {"text": "ROCKET GRUNT", "action": "EVENT", "flag_condition": "not got_tm_dig_cerulean", "event": {"lines": ["Grunt: Hey! Stay out! This is none of your business!", "Grunt: ...What, the TM? Never heard of it. Get lost, kid!"], "flag": "got_tm_dig_cerulean", "battle": {"name": "Team Rocket Grunt", "class": "ROCKET_GRUNT", "sprite": "fr_team_rocket.png", "team": [66, 96], "levels": [17, 17], "rewards": {"balls": 2, "TM055": 1}, "dialogue": {"player_won": ["Grunt: Argh! OK, OK, take your TM back! I'm out of here!"]}}}}, 
         {"text": "Trader", "action": "EVENT", "door": "house_mid", "color": "GOLD", "flag_condition": "not cerulean_jynx_trade", "event": {"requires": ["party_has:61"], "fail": ["Old man: I'm looking for a Poliwhirl. Bring me one and I'll trade you my Jynx for it!"], "lines": ["Old man: A Poliwhirl! Will you trade it for my Jynx? Wonderful, thank you!"], "trade": {"want": 61, "give": 124, "nickname": "ZYNX"}, "flag": "cerulean_jynx_trade"}},
         { "text": "Heal", "action": "HEAL" },
-        { "text": "Shop", "action": "SHOP" },
+        { "text": "Shop", "action": "SHOP", "stock": ["POKE_BALLS", "SUPER_POTION", "POTION", "ANTIDOTE", "PARALYZE_HEAL", "AWAKENING", "BURN_HEAL", "ESCAPE_ROPE", "REPEL"] },
         { "text": "Gym", "action": "GYM" },
         { "text": "Bike Shop", "action": "BIKESHOP", "door": "bike" },
             {"text": "Search the Gym's Pool", "action": "EVENT", "door": "gym", "color": "GOLD", "event": {"requires": ["heard_machine_part"], "lines": ["You search the bottom of the Cerulean Gym's pool...", "There's something shiny wedged between the tiles!"], "gift_item": {"MACHINE_PART": 1}, "flag": "got_machine_part"}, "flag_condition": "not got_machine_part", "condition": "heard_machine_part"}
         ],
       "trainer_pool": [],
-      "on_enter_event": null
+      "on_enter_event": null, "wild_levels": {"kinds": {"surf": {"72": [[5, 10, 60], [10, 20, 30], [20, 30, 5], [30, 35, 4], [35, 40, 1]]}, "old": {"129": [[5, 5, 100]]}, "good": {"116": [[5, 15, 60]], "129": [[5, 15, 20]], "98": [[5, 15, 20]]}, "super": {"116": [[15, 25, 80], [25, 35, 4]], "130": [[15, 25, 15]], "54": [[25, 35, 1]], "79": [[25, 35, 1]], "98": [[15, 25, 80], [25, 35, 4]]}}}
     },
 
     "BILLS_HOUSE": {
@@ -849,7 +850,7 @@
         ],
       "explore_options": [
         { "text": "Heal", "action": "HEAL" },
-        { "text": "Shop", "action": "SHOP" },
+        { "text": "Shop", "action": "SHOP", "stock": ["POKE_BALLS", "SUPER_POTION", "ANTIDOTE", "PARALYZE_HEAL", "AWAKENING", "ICE_HEAL", "REPEL"] },
         { "text": "Gym", "action": "GYM" },
         { "text": "Fishing Guru", "action": "NPC", "door": "guru", "target": "fishing_guru", "flag_condition": "not got_old_rod_guru" },
             {"text": "Fan Club Chairman", "action": "EVENT", "door": "fanclub", "color": "GOLD", "condition": ["not:got_bike_voucher", "not:has_item:BIKE_VOUCHER", "not:has_item:BICYCLE"], "event": {"lines": ["Chairman: Welcome to the Pokemon Fan Club! I'm the Chairman.", "I keep more than a hundred Pokemon, and I adore every one. My Rapidash, my Fearow...", "...Oh! You listened right to the end. Thank you! Take this Bike Voucher.", "Swap it for a Bicycle at the Bike Shop in Cerulean City."], "gift_item": {"BIKE_VOUCHER": 1}, "flag": "got_bike_voucher"}},
@@ -858,7 +859,7 @@
             {"text": "Trader", "action": "EVENT", "door": "house_n", "color": "GOLD", "event": {"requires": ["party_has:21"], "fail": ["Girl: Hi! Do you have a Spearow? I'd trade you my Farfetch'd for it!"], "lines": ["Girl: A Spearow! Will you trade it for my Farfetch'd? Thank you!"], "trade": {"want": 21, "give": 83, "item": "STICK", "nickname": "CH'DING"}, "flag": "vermilion_farfetchd_trade", "done": ["Girl: How is my old Farfetch'd? My Spearow is doing great!"]}}
         ],
       "trainer_pool": [],
-      "on_enter_event": null
+      "on_enter_event": null, "wild_levels": {"kinds": {"surf": {"72": [[5, 10, 120], [10, 20, 60], [20, 30, 10], [30, 35, 8], [35, 40, 2]]}, "old": {"129": [[5, 5, 200]]}, "good": {"116": [[5, 15, 120]], "129": [[5, 15, 40]], "98": [[5, 15, 40]]}, "super": {"116": [[15, 25, 80], [25, 35, 8]], "90": [[15, 25, 80]], "130": [[15, 25, 30]], "54": [[25, 35, 2]], "79": [[25, 35, 2]], "120": [[15, 25, 80]], "98": [[15, 25, 80], [25, 35, 8]]}}}
     },
 
     "LAVENDER_TOWN": {
@@ -875,7 +876,7 @@
       ],
       "explore_options": [{"text": "Radio Tower", "action": "EVENT", "door": "radio", "condition": "power_plant_fixed", "event": {"lines": ["Director: Welcome to the Lavender Radio Tower! We're back on the air, thanks to you!", "Our first show: Math Quiz Hour! Here's a prize for our hero."], "gift_item": {"RARE_CANDY": 2}, "flag": "lavender_radio_visited", "done": ["Director: Tune in to Math Quiz Hour! Every answer counts!"]}}, 
         { "text": "Heal", "action": "HEAL" },
-        { "text": "Shop", "action": "SHOP" },
+        { "text": "Shop", "action": "SHOP", "stock": ["GREAT_BALL", "SUPER_POTION", "REVIVE", "ANTIDOTE", "PARALYZE_HEAL", "BURN_HEAL", "ICE_HEAL", "ESCAPE_ROPE", "SUPER_REPEL"] },
         { "text": "Talk to Mr. Fuji", "action": "NPC", "door": "fuji", "target": "mr_fuji" },
         { "text": "Pokemon Tower", "action": "TRAVEL", "door": "ptower", "target_area": "KANTO_POKEMON_TOWER" }
       ],
@@ -901,14 +902,14 @@
         {"text": "EEVEE", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_eevee_celadon", "event": {"requires": ["party_room"], "fail": ["A Poké Ball sits on the table... but your team is full. Make room and come back!"], "lines": ["A Poké Ball sits on the table, with a note: \"Please look after this Eevee.\"", "You got an Eevee!"], "gift_pokemon": 133, "gift_level": 25, "flag": "got_eevee_celadon"}},
         {"text": "ETHER", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_ether_celadon", "event": {"lines": ["An Ether, tucked behind the building."], "gift_item": {"ETHER": 1}, "flag": "got_ether_celadon"}},
         {"text": "Heal", "action": "HEAL"},
-        {"text": "Dept. Store", "action": "SHOP", "door": "dept"},
+        {"text": "Dept. Store", "action": "SHOP", "door": "dept", "stock": ["GREAT_BALL", "SUPER_POTION", "REVIVE", "ANTIDOTE", "PARALYZE_HEAL", "AWAKENING", "BURN_HEAL", "ICE_HEAL", "SUPER_REPEL"]},
         {"text": "Gym", "action": "GYM"},
         {"text": "Game Corner", "action": "GAMECORNER"},
         {"text": "Prize Corner", "action": "PRIZES", "door": "prize corner"},
         {"text": "Celadon Mansion", "action": "EVENT", "event": {"lines": ["An old woman in the Celadon Mansion smiles at you.", "Nothing beats thirst like some hot Tea. Here, take some!", "The guards around Saffron City look thirsty. Maybe they'd like it too?"], "gift_item": {"TEA": 1}, "flag": "got_tea", "done": ["Old woman: My pets keep me young! Pokemon are such good company."], "pikachu_mood": true}}
       ],
       "trainer_pool": [],
-      "on_enter_event": null
+      "on_enter_event": null, "wild_levels": {"kinds": {"surf": {"54": [[5, 10, 60], [10, 20, 30], [20, 30, 5], [30, 40, 4]], "109": [[30, 40, 1]], "79": [[5, 10, 60], [10, 20, 30], [20, 30, 5], [30, 40, 4]]}, "old": {"129": [[5, 5, 100]]}, "good": {"129": [[5, 15, 100]]}, "super": {"129": [[15, 25, 95], [25, 35, 4]], "88": [[30, 40, 1]]}}}
     },
 
     "SAFFRON_CITY": {
@@ -933,7 +934,7 @@
       "explore_options": [{"text": "Mr. Psychic", "action": "EVENT", "door": "psychic", "color": "GOLD", "event": {"lines": ["Mr. Psychic: ...Wait! Don't say a word! You wanted this, didn't you?", "You received TM120, Psychic!"], "gift_item": {"TM120": 1}, "flag": "got_tm126_saffron", "done": ["Mr. Psychic: Psychic hits hard, and it may lower the foe's Sp. Def. I knew you'd ask."]}},
         
         { "text": "Heal", "action": "HEAL" },
-        { "text": "Shop", "action": "SHOP" },
+        { "text": "Shop", "action": "SHOP", "stock": ["GREAT_BALL", "HYPER_POTION", "REVIVE", "FULL_HEAL", "ESCAPE_ROPE", "MAX_REPEL"] },
         { "text": "Gym", "action": "GYM" },
         { "text": "Confront Team Rocket", "action": "TRAVEL", "target_area": "SILPH_CITY", "flag_condition": "not silph_co_cleared", "condition": {"any": ["fuji_rescued", "visited_SILPH_CITY"]} },
         { "text": "Fighting Dojo", "action": "NPC", "target": "dojo", "door": "dojo", "condition": {"any": ["dojo_master_beaten", "dojo_gift_1"]} },
@@ -2269,20 +2270,12 @@
           "flag_condition": "silph_co_cleared",
           "color": "GOLD",
           "event": {
-            "lines": [
-              "President: You saved Silph Co. from Team Rocket!",
-              "Please take our MASTER BALL. It catches any Pokemon without fail!",
-              "And this is PORYGON, the world's first digital Pokemon, built right here at Silph!"
-            ],
+            "lines": ["President: You saved Silph Co. from Team Rocket!", "Please take our MASTER BALL. It catches any Pokémon without fail!"],
             "gift_item": {
               "MASTER_BALL": 1
             },
-            "gift_pokemon": 137,
             "flag": "received_silph_reward",
-            "done": [
-              "President: Silph Co. is back in business, thanks to you!",
-              "Take good care of that Porygon."
-            ]
+            "done": ["President: Silph Co. is back in business, thanks to you!"]
           }
         },
         {
@@ -2485,7 +2478,7 @@
       "area_type": "wild_route",
       "route_name": "Pokemon Mansion",
       "region": "KANTO",
-      "battle_type": "indoor",
+      "battle_type": "indoor", "wild_levels": {"kinds": {"land": {"109": [[28, 28, 80], [30, 30, 40]], "20": [[32, 32, 60], [34, 34, 20], [36, 36, 30], [38, 38, 10]], "58": [[30, 30, 40], [32, 32, 20]], "19": [[26, 26, 20], [28, 28, 30]], "88": [[28, 28, 20]], "110": [[32, 32, 15], [34, 34, 5]], "132": [[30, 30, 10]], "37": [[30, 30, 40], [32, 32, 20]]}}},
       "level": 34,
       "wild_pool_percentages": "POKEMON_MANSION_PERCENTAGES",
       "trainer_encounter_rate": 0,
@@ -2588,11 +2581,11 @@
       "explore_options": [{"text": "RARE CANDY", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_rarecandy_warden", "event": {"lines": ["A Rare Candy, tucked behind the boulder!"], "gift_item": {"RARE_CANDY": 1}, "flag": "got_rarecandy_warden"}},
         {"text": "Warden", "action": "EVENT", "door": "warden", "condition": ["not:has_item:GOLD_TEETH", "not:got_hm_strength_kanto"], "event": {"lines": ["Warden: Hif fuff hefifoo! Ahf hoo hoo...", "(He's lost his teeth! He keeps pointing at the Safari Zone.)"], "flag": "heard_warden_teeth", "done": ["Warden: Hif fuff hefifoo! (He points at the Safari Zone again.)"]}}, {"text": "Return the Gold Teeth", "action": "EVENT", "door": "warden", "condition": "has_item:GOLD_TEETH", "flag_condition": "not got_hm_strength_kanto", "event": {"lines": ["Warden: My teeth! You found my Gold Teeth! Thank you, thank you!", "I can talk again! Here, take this HM. Strength pushes big boulders out of your way!"], "take_item": {"GOLD_TEETH": 1}, "gift_item": {"HM_STRENGTH": 1}, "flag": "got_hm_strength_kanto"}}, {"text": "Fishing Guru's Brother", "action": "EVENT", "door": "brother", "event": {"lines": ["Fisherman: My big brother is the Fishing Guru in Vermilion. I love to fish too!", "Fishing is all about patience, like counting to a hundred. Take this Good Rod!"], "gift_item": {"GOOD_ROD": 1}, "flag": "got_good_rod_kanto", "done": ["Fisherman: The Good Rod pulls up bigger Pokemon than the Old Rod. Try it in the Safari Zone!"]}}, 
         { "text": "Heal", "action": "HEAL" },
-        { "text": "Shop", "action": "SHOP" },
+        { "text": "Shop", "action": "SHOP", "stock": ["ULTRA_BALL", "GREAT_BALL", "SUPER_POTION", "REVIVE", "FULL_HEAL", "MAX_REPEL"] },
         { "text": "Gym", "action": "GYM" }
       ],
       "trainer_pool": [],
-      "on_enter_event": null
+      "on_enter_event": null, "wild_levels": {"kinds": {"surf": {"54": [[20, 25, 90], [25, 30, 5], [30, 35, 4], [35, 40, 1]], "79": [[20, 25, 90], [25, 30, 5], [30, 35, 4], [35, 40, 1]]}, "old": {"129": [[5, 5, 100]]}, "good": {"118": [[5, 15, 60]], "129": [[5, 15, 20]], "60": [[5, 15, 20]]}, "super": {"118": [[15, 25, 40]], "119": [[20, 30, 40]], "130": [[15, 25, 15]], "54": [[15, 25, 4], [25, 35, 1]], "79": [[15, 25, 4], [25, 35, 1]]}}}
     },
 
     "CINNABAR_ISLAND": {
@@ -2614,7 +2607,7 @@
       ],
       "explore_options": [
         {"text": "Heal", "action": "HEAL"},
-        {"text": "Shop", "action": "SHOP"},
+        {"text": "Shop", "action": "SHOP", "stock": ["ULTRA_BALL", "GREAT_BALL", "HYPER_POTION", "REVIVE", "FULL_HEAL", "ESCAPE_ROPE", "MAX_REPEL"]},
         {"text": "Gym", "action": "GYM"},
         {"text": "Pokemon Lab", "action": "NPC", "target": "fossil_lab", "door": "fossil"},
         {"text": "Pokemon Mansion", "action": "TRAVEL", "target_area": "POKEMON_MANSION", "door": "mansion"},
@@ -2623,7 +2616,7 @@
         {"text": "Young Trader", "action": "EVENT", "door": "lab_test", "color": "GOLD", "event": {"requires": ["party_has:77"], "fail": ["Boy: I'm looking for a Ponyta. Got one? I'll trade you my Seel for it!"], "lines": ["Boy: A Ponyta! Will you trade it for my Seel? Hey, thanks!"], "trade": {"want": 77, "give": 86, "nickname": "SEELOR"}, "flag": "cinnabar_seel_trade", "done": ["Boy: Isn't my old Seel great?"]}}
       ],
       "trainer_pool": [],
-      "on_enter_event": null
+      "on_enter_event": null, "wild_levels": {"kinds": {"surf": {"72": [[5, 10, 60], [10, 20, 30], [20, 30, 5], [30, 35, 4], [35, 40, 1]]}, "old": {"129": [[5, 5, 100]]}, "good": {"116": [[5, 15, 60]], "129": [[5, 15, 20]], "98": [[5, 15, 20]]}, "super": {"116": [[15, 25, 40]], "90": [[15, 25, 40]], "130": [[15, 25, 15]], "117": [[25, 35, 4]], "54": [[25, 35, 1]], "79": [[25, 35, 1]], "120": [[15, 25, 40]], "98": [[15, 25, 40]], "99": [[25, 35, 4]]}}}
     },
 
     "POKEMON_LEAGUE_GATE": {
@@ -2666,7 +2659,7 @@
       ],
       "explore_options": [
         { "text": "Heal", "action": "HEAL" },
-        { "text": "Shop", "action": "SHOP" },
+        { "text": "Shop", "action": "SHOP", "stock": ["ULTRA_BALL", "GREAT_BALL", "FULL_RESTORE", "MAX_POTION", "REVIVE", "FULL_HEAL", "MAX_REPEL"] },
         { "text": "ELITE_FOUR", "action": "GYM", "door": "league" }
       ],
       "trainer_pool": [],
@@ -2677,7 +2670,7 @@
     "KANTO_ROUTE_1": {
       "area_type": "wild_route",
       "route_name": "Route 1",
-      "battle_type": "field",
+      "battle_type": "field", "wild_levels": {"kinds": {"land": {"16": [[2, 2, 10], [3, 3, 35], [4, 4, 4], [5, 5, 1]], "19": [[2, 2, 10], [3, 3, 35], [4, 4, 5]]}}},
       "wild_pool_percentages": "KANTO_ROUTE_1_PERCENTAGES",
       "has_trees": true,
       "tree_pool": "KANTO_ROUTE_TREE_PERCENTAGES",
@@ -2705,7 +2698,7 @@
     "VIRIDIAN_FOREST": {
       "area_type": "wild_route",
       "route_name": "Viridian Forest",
-      "battle_type": "forest",
+      "battle_type": "forest", "wild_levels": {"kinds": {"land": {"10": [[3, 3, 10], [4, 4, 20], [5, 5, 10]], "13": [[3, 3, 10], [4, 4, 20], [5, 5, 10]], "11": [[5, 5, 5]], "14": [[4, 4, 4], [5, 5, 5], [6, 6, 1]], "25": [[3, 3, 4], [5, 5, 1]]}}},
       "wild_pool_percentages": "VIRIDIAN_FOREST_PERCENTAGES",
       "has_trees": true,
       "tree_pool": "KANTO_FOREST_TREE_PERCENTAGES",
@@ -2740,7 +2733,7 @@
       "area_type": "wild_route",
       "ambush_chance": 1.0,
       "route_name": "Route 2",
-      "battle_type": "field",
+      "battle_type": "field", "wild_levels": {"kinds": {"land": {"19": [[2, 2, 10], [3, 3, 20], [4, 4, 10], [5, 5, 5]], "16": [[2, 2, 10], [3, 3, 20], [4, 4, 10], [5, 5, 5]], "10": [[4, 4, 4], [5, 5, 1]], "13": [[4, 4, 4], [5, 5, 1]]}}},
       "wild_pool_percentages": "KANTO_ROUTE_2_PERCENTAGES",
       "alt_forms": { "enabled": true, "weights": { "19_alolan": 0.01 } },
       "trainer_encounter_rate": 0.1,
@@ -2761,7 +2754,7 @@
     "KANTO_ROUTE_3": {
       "area_type": "wild_route",
       "route_name": "Route 3",
-      "battle_type": "mountain",
+      "battle_type": "mountain", "wild_levels": {"kinds": {"land": {"21": [[6, 6, 20], [7, 7, 10], [8, 8, 5]], "16": [[6, 6, 20], [7, 7, 10]], "56": [[7, 7, 10]], "32": [[6, 6, 10], [7, 7, 4]], "39": [[3, 3, 5], [5, 5, 4], [7, 7, 1]], "29": [[6, 6, 1]]}}},
       "has_trees": true,
       "tree_pool": "KANTO_MOUNTAIN_TREE_PERCENTAGES",
       "alt_forms": { "enabled": true, "weights": { "27_alolan": 0.01 } },
@@ -2794,7 +2787,7 @@
     "KANTO_ROUTE_4": {
       "area_type": "wild_route", "can_fish": true,
       "route_name": "Route 4",
-      "battle_type": "field", "surf_pool_percentages": "KANTO_ROUTE_4_SURF_PERCENTAGES",
+      "battle_type": "field", "wild_levels": {"kinds": {"land": {"21": [[8, 8, 10], [10, 10, 20], [12, 12, 5]], "19": [[8, 8, 10], [10, 10, 20], [12, 12, 5]], "23": [[6, 6, 10], [8, 8, 4], [10, 10, 10], [12, 12, 1]], "56": [[10, 10, 4], [12, 12, 1]], "27": [[6, 6, 10], [8, 8, 4], [10, 10, 10], [12, 12, 1]]}, "surf": {"72": [[5, 10, 60], [10, 20, 30], [20, 30, 5], [30, 35, 4], [35, 40, 1]]}, "old": {"129": [[5, 5, 100]]}, "good": {"116": [[5, 15, 60]], "129": [[5, 15, 20]], "98": [[5, 15, 20]]}, "super": {"116": [[15, 25, 80], [25, 35, 4]], "130": [[15, 25, 15]], "54": [[25, 35, 1]], "79": [[25, 35, 1]], "98": [[15, 25, 80], [25, 35, 4]]}}}, "surf_pool_percentages": "KANTO_ROUTE_4_SURF_PERCENTAGES",
       "wild_pool_percentages": "KANTO_ROUTE_4_PERCENTAGES",
       "alt_forms": { "enabled": true, "weights": { "19_alolan": 0.01, "27_alolan": 0.01 } },
       "trainer_encounter_rate": 0.1,
@@ -2818,7 +2811,7 @@
     "KANTO_ROUTE_5": {
       "area_type": "wild_route",
       "route_name": "Route 5",
-      "battle_type": "grass",
+      "battle_type": "grass", "wild_levels": {"kinds": {"land": {"52": [[10, 10, 20], [12, 12, 10], [14, 14, 4], [16, 16, 1]], "16": [[13, 13, 20], [15, 15, 15], [16, 16, 5]], "43": [[13, 13, 10], [15, 15, 10], [16, 16, 5]], "69": [[13, 13, 10], [15, 15, 10], [16, 16, 5]]}}},
       "has_trees": true,
       "tree_pool": "KANTO_CITY_TREE_PERCENTAGES",
       "alt_forms": { "enabled": true, "weights": { "19_alolan": 0.01, "37_alolan": 0.01, "52_alolan": 0.01, "52_galarian": 0.01, "58_hisuian": 0.01 } },
@@ -2831,7 +2824,7 @@
         {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "has_balls", "color": "GREEN"},
         {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"},
         {"text": "HEADBUTT TREES", "action": "HEADBUTT", "condition": "can_headbutt", "color": "ORANGE"},
-        { "text": "POKéMON DAY CARE", "action": "DAYCARE", "door": "daycare", "color": "ORANGE" },
+        { "text": "POKéMON DAY CARE", "action": "DAYCARE", "door": "daycare", "color": "ORANGE", "solo": true },
         {"text": "CERULEAN CITY", "action": "EXIT", "target": "CERULEAN_CITY", "condition": "can_exit", "color": "RED"},
         {"text": "UNDERGROUND PATH", "action": "EXIT", "target": "UNDERGROUND_PATH", "condition": "can_exit", "color": "RED"},
         {"text": "SAFFRON CITY", "action": "EXIT", "target": "SAFFRON_CITY", "condition": ["can_exit", "has_item:TEA"], "locked_text": ["Guard: I'm so thirsty... I can't let anyone through to Saffron City.", "If only someone would bring me something to drink!"], "color": "RED"}
@@ -2844,7 +2837,7 @@
       "surf_pool_percentages": "KANTO_ROUTE_6_SURF_PERCENTAGES",
       "area_type": "wild_route", "can_fish": true,
       "route_name": "Route 6",
-      "battle_type": "grass",
+      "battle_type": "grass", "wild_levels": {"kinds": {"land": {"52": [[10, 10, 20], [12, 12, 10], [14, 14, 4], [16, 16, 1]], "16": [[13, 13, 20], [15, 15, 15], [16, 16, 5]], "43": [[13, 13, 10], [15, 15, 10], [16, 16, 5]], "69": [[13, 13, 10], [15, 15, 10], [16, 16, 5]]}, "surf": {"54": [[20, 25, 90], [25, 30, 5], [30, 35, 4], [35, 40, 1]], "79": [[20, 25, 90], [25, 30, 5], [30, 35, 4], [35, 40, 1]]}, "old": {"129": [[5, 5, 100]]}, "good": {"60": [[5, 15, 60]], "129": [[5, 15, 20]], "118": [[5, 15, 20]]}, "super": {"60": [[15, 25, 40]], "61": [[20, 30, 40]], "130": [[15, 25, 15]], "54": [[15, 25, 4], [25, 35, 1]], "79": [[15, 25, 4], [25, 35, 1]]}}},
       "wild_pool_percentages": "KANTO_ROUTE_6_PERCENTAGES",
       "has_trees": true,
       "alt_forms": { "enabled": true, "weights": { "19_alolan": 0.01, "37_alolan": 0.01, "52_alolan": 0.01, "52_galarian": 0.01, "58_hisuian": 0.01 } },
@@ -2875,7 +2868,7 @@
     "KANTO_ROUTE_7": {
       "area_type": "wild_route",
       "route_name": "Route 7",
-      "battle_type": "grass",
+      "battle_type": "grass", "wild_levels": {"kinds": {"land": {"16": [[19, 19, 20], [22, 22, 10]], "52": [[17, 17, 25], [18, 18, 10], [19, 19, 4], [20, 20, 1]], "43": [[19, 19, 10], [22, 22, 10]], "58": [[18, 18, 5], [20, 20, 5]], "69": [[19, 19, 10], [22, 22, 10]], "37": [[18, 18, 5], [20, 20, 5]]}}},
       "wild_pool_percentages": "KANTO_ROUTE_7_PERCENTAGES",
       "trainer_encounter_rate": 0.1,
       "alt_forms": { "enabled": true, "weights": { "19_alolan": 0.01, "37_alolan": 0.01, "52_alolan": 0.01, "52_galarian": 0.01, "58_hisuian": 0.01 } },
@@ -2898,7 +2891,7 @@
     "KANTO_ROUTE_8": {
       "area_type": "wild_route",
       "route_name": "Route 8",
-      "battle_type": "grass",
+      "battle_type": "grass", "wild_levels": {"kinds": {"land": {"16": [[18, 18, 20], [20, 20, 10]], "52": [[18, 18, 20], [20, 20, 10]], "58": [[15, 15, 4], [16, 16, 10], [17, 17, 5], [18, 18, 1]], "23": [[17, 17, 15], [19, 19, 5]], "27": [[17, 17, 15], [19, 19, 5]], "37": [[15, 15, 4], [16, 16, 10], [17, 17, 5], [18, 18, 1]]}}},
       "wild_pool_percentages": "KANTO_ROUTE_8_PERCENTAGES",
       "has_trees": true,
       "alt_forms": { "enabled": true, "weights": { "19_alolan": 0.01, "37_alolan": 0.01, "52_alolan": 0.01, "52_galarian": 0.01, "58_hisuian": 0.01 } },
@@ -2935,7 +2928,7 @@
     "KANTO_ROUTE_9": {
       "area_type": "wild_route",
       "route_name": "Route 9",
-      "battle_type": "field",
+      "battle_type": "field", "wild_levels": {"kinds": {"land": {"21": [[13, 13, 10], [16, 16, 20], [17, 17, 5]], "19": [[14, 14, 15], [16, 16, 20], [17, 17, 5]], "23": [[11, 11, 10], [13, 13, 4], [15, 15, 10], [17, 17, 1]], "27": [[11, 11, 10], [13, 13, 4], [15, 15, 10], [17, 17, 1]]}}},
       "wild_pool_percentages": "KANTO_ROUTE_9_PERCENTAGES",
       "alt_forms": { "enabled": true, "weights": { "19_alolan": 0.01, "27_alolan": 0.01 } },
       "trainer_encounter_rate": 0.1,
@@ -2969,7 +2962,7 @@
       "surf_pool_percentages": "KANTO_ROUTE_10_SURF_PERCENTAGES",
       "area_type": "wild_route",
       "route_name": "Route 10",
-      "battle_type": "grass",
+      "battle_type": "grass", "wild_levels": {"kinds": {"land": {"21": [[13, 13, 10], [16, 16, 20], [17, 17, 5]], "100": [[14, 14, 15], [16, 16, 20], [17, 17, 5]], "23": [[11, 11, 10], [13, 13, 4], [15, 15, 10], [17, 17, 1]], "27": [[11, 11, 10], [13, 13, 4], [15, 15, 10], [17, 17, 1]]}, "surf": {"72": [[5, 10, 60], [10, 20, 30], [20, 30, 5], [30, 35, 4], [35, 40, 1]]}, "old": {"129": [[5, 5, 100]]}, "good": {"116": [[5, 15, 60]], "129": [[5, 15, 20]], "98": [[5, 15, 20]]}, "super": {"116": [[15, 25, 80], [25, 35, 4]], "130": [[15, 25, 15]], "54": [[25, 35, 1]], "79": [[25, 35, 1]], "98": [[15, 25, 80], [25, 35, 4]]}}},
       "wild_pool_percentages": "KANTO_ROUTE_10_PERCENTAGES",
       "trainer_encounter_rate": 0.1,
       "alt_forms": { "enabled": true, "weights": { "19_alolan": 0.01, "100_hisuian": 0.01 } },
@@ -2992,7 +2985,7 @@
       "next_area": "ROCK_TUNNEL",
       "on_enter_event": null
     },
-    "KANTO_ROUTE_10_SOUTH": {"area_type": "wild_route", "route_name": "Route 10", "region": "KANTO", "battle_type": "grass", "wild_pool_percentages": "KANTO_ROUTE_10_PERCENTAGES", "level": 15, "min_rounds": 0, "trainer_pool": [
+    "KANTO_ROUTE_10_SOUTH": {"area_type": "wild_route", "route_name": "Route 10", "region": "KANTO", "battle_type": "grass", "wild_levels": {"kinds": {"land": {"21": [[13, 13, 10], [16, 16, 20], [17, 17, 5]], "100": [[14, 14, 15], [16, 16, 20], [17, 17, 5]], "23": [[11, 11, 10], [13, 13, 4], [15, 15, 10], [17, 17, 1]], "27": [[11, 11, 10], [13, 13, 4], [15, 15, 10], [17, 17, 1]]}, "surf": {"72": [[5, 10, 60], [10, 20, 30], [20, 30, 5], [30, 35, 4], [35, 40, 1]]}, "old": {"129": [[5, 5, 100]]}, "good": {"116": [[5, 15, 60]], "129": [[5, 15, 20]], "98": [[5, 15, 20]]}, "super": {"116": [[15, 25, 80], [25, 35, 4]], "130": [[15, 25, 15]], "54": [[25, 35, 1]], "79": [[25, 35, 1]], "98": [[15, 25, 80], [25, 35, 4]]}}}, "wild_pool_percentages": "KANTO_ROUTE_10_PERCENTAGES", "level": 15, "min_rounds": 0, "trainer_pool": [
         { "rematch": {"source": "FireRed", "tiers": [{"team": [16, 17], "levels": [21, 21]}]}, "sprite": "fr_picnicker.png", "name": "Carol", "class": "PICNICKER", "team": [16, 17], "levels": [21, 21], "rewards": { "balls": 3 } },
         { "rematch": {"source": "FireRed", "tiers": [{"team": [74, 95], "levels": [21, 21], "team_moves": [["MAGNITUDE", "ROCK-THROW", "MUD-SPORT", "DEFENSE-CURL"], ["HARDEN", "ROCK-THROW", "BIND", "SCREECH"]]}]}, "sprite": "fr_hiker.png", "name": "Clark", "class": "HIKER", "team": [74, 95], "levels": [21, 21], "rewards": { "balls": 3 } },
         { "rematch": {"source": "FireRed", "tiers": [null, null, {"team": [95, 75], "levels": [31, 31], "unlock": "visited_FUCHSIA_CITY"}]}, "sprite": "fr_hiker.png", "name": "Trent", "class": "HIKER", "team": [95, 75], "levels": [19, 19], "rewards": { "balls": 3 } },
@@ -3002,7 +2995,7 @@
     "POWER_PLANT": {
       "area_type": "wild_route",
       "route_name": "Power Plant",
-      "battle_type": "indoor",
+      "battle_type": "indoor", "wild_levels": {"kinds": {"land": {"100": [[22, 22, 20], [25, 25, 10]], "81": [[22, 22, 20], [25, 25, 10]], "25": [[22, 22, 10], [24, 24, 10], [26, 26, 5]], "82": [[31, 31, 5], [34, 34, 5]], "125": [[32, 32, 4], [35, 35, 1]], "126": [[32, 32, 4], [35, 35, 1]]}}},
       "area_boss": {
         "id": 145,
         "name": "Zapdos"
@@ -3027,7 +3020,9 @@
         { "text": "EXIT TO ROUTE 10", "action": "EXIT", "target": "KANTO_ROUTE_10", "condition": "can_exit", "color": "RED" },
             {"text": "Trader", "action": "EVENT", "color": "GOLD", "event": {"requires": ["party_has:51"], "fail": ["Woman: Do you have a Dugtrio? I'd trade you my Magneton, Maggie, for one!"], "lines": ["Woman: A Dugtrio! Will you trade it for my Magneton? Take good care of Maggie!"], "trade": {"want": 51, "give": 82, "item": "METAL_COAT", "nickname": "MAGGIE"}, "flag": "power_plant_magneton_trade", "done": ["Woman: How is Maggie? My Dugtrio digs tunnels all over the plant!"]}},
             {"text": "TALK TO THE MANAGER", "action": "EVENT", "color": "GOLD", "event": {"requires": ["visited_LAVENDER_TOWN"], "fail": ["Manager: The Power Plant feeds the Magnet Train between Saffron and Goldenrod.", "...If only somebody who'd been to both cities could help us."], "lines": ["Manager: Disaster! Someone stole the generator's Machine Part!", "Without it, Lavender's Radio Tower is dark, and the Magnet Train can't run!", "A suspicious man in black was seen near the Cerulean Gym...", "Please, find our Machine Part!"], "flag": "heard_machine_part", "done": ["Manager: Any sign of our Machine Part? Try the Cerulean Gym!"]}, "flag_condition": "not heard_machine_part"},
-            {"text": "RETURN THE MACHINE PART", "action": "EVENT", "color": "GOLD", "event": {"requires": ["has_item:MACHINE_PART"], "lines": ["Manager: You found it! That's our Machine Part!", "With this, the generator will run again. Lavender's Radio Tower is back on the air!", "Here, take these as thanks."], "take_item": {"MACHINE_PART": 1}, "gift_item": {"balls": 20}, "flag": "power_plant_fixed"}, "condition": "has_item:MACHINE_PART", "flag_condition": "not power_plant_fixed"}
+            {"text": "RETURN THE MACHINE PART", "action": "EVENT", "color": "GOLD", "event": {"requires": ["has_item:MACHINE_PART"], "lines": ["Manager: You found it! That's our Machine Part!", "With this, the generator will run again. Lavender's Radio Tower is back on the air!", "Here, take these as thanks."], "take_item": {"MACHINE_PART": 1}, "gift_item": {"balls": 20}, "flag": "power_plant_fixed"}, "condition": "has_item:MACHINE_PART", "flag_condition": "not power_plant_fixed"},
+            {"text": "ITEM BALL", "action": "BOSS", "color": "GOLD", "flag_condition": "not pplant_electrode_1", "boss": {"id": 101, "level": 34, "name": "Electrode", "victory_flag": "pplant_electrode_1", "lines": ["It's a Poké Ball... No! It's an Electrode!"]}},
+            {"text": "ITEM BALL ", "action": "BOSS", "color": "GOLD", "flag_condition": "not pplant_electrode_2", "boss": {"id": 101, "level": 34, "name": "Electrode", "victory_flag": "pplant_electrode_2", "lines": ["It's a Poké Ball... No! It's an Electrode!"]}}
         ],
       "next_area": "KANTO_ROUTE_10",
       "on_enter_event": null
@@ -3038,7 +3033,7 @@
       "surf_pool_percentages": "KANTO_ROUTE_11_SURF_PERCENTAGES",
       "area_type": "wild_route",
       "route_name": "Route 11",
-      "battle_type": "field",
+      "battle_type": "field", "wild_levels": {"kinds": {"land": {"23": [[12, 12, 15], [14, 14, 20], [15, 15, 5]], "21": [[13, 13, 10], [15, 15, 20], [17, 17, 5]], "96": [[11, 11, 10], [13, 13, 10], [15, 15, 5]], "27": [[12, 12, 15], [14, 14, 20], [15, 15, 5]]}, "surf": {"72": [[5, 10, 60], [10, 20, 30], [20, 30, 5], [30, 35, 4], [35, 40, 1]]}, "old": {"129": [[5, 5, 100]]}, "good": {"116": [[5, 15, 60]], "129": [[5, 15, 20]], "98": [[5, 15, 20]]}, "super": {"116": [[15, 25, 80], [25, 35, 4]], "130": [[15, 25, 15]], "54": [[25, 35, 1]], "79": [[25, 35, 1]], "98": [[15, 25, 80], [25, 35, 4]]}}},
       "wild_pool_percentages": "KANTO_ROUTE_11_PERCENTAGES",
       "alt_forms": { "enabled": true, "weights": { "19_alolan": 0.01, "20_alolan": 0.01 } },
       "can_fish": true,
@@ -3081,7 +3076,7 @@
       "surf_pool_percentages": "KANTO_ROUTE_12_SURF_PERCENTAGES",
       "area_type": "wild_route",
       "route_name": "Route 12",
-      "battle_type": "field",
+      "battle_type": "field", "wild_levels": {"kinds": {"land": {"43": [[22, 22, 10], [24, 24, 20], [26, 26, 5]], "48": [[24, 24, 20], [26, 26, 10]], "16": [[23, 23, 15], [25, 25, 10], [27, 27, 5]], "44": [[28, 28, 4], [30, 30, 1]], "69": [[22, 22, 10], [24, 24, 20], [26, 26, 5]], "70": [[28, 28, 4], [30, 30, 1]]}, "surf": {"72": [[5, 10, 60], [10, 20, 30], [20, 30, 5], [30, 35, 4], [35, 40, 1]]}, "old": {"129": [[5, 5, 100]]}, "good": {"116": [[5, 15, 60]], "129": [[5, 15, 20]], "98": [[5, 15, 20]]}, "super": {"116": [[15, 25, 80], [25, 35, 4]], "130": [[15, 25, 15]], "54": [[25, 35, 1]], "79": [[25, 35, 1]], "98": [[15, 25, 80], [25, 35, 4]]}}},
       "wild_pool_percentages": "KANTO_ROUTE_12_PERCENTAGES",
       "alt_forms": { "enabled": true, "weights": { "83_galarian": 0.01 } },
       "can_fish": true,
@@ -3119,7 +3114,7 @@
     "DIGGLETT_CAVE": {
       "area_type": "wild_route",
       "route_name": "Diglett Cave",
-      "battle_type": "cave",
+      "battle_type": "cave", "wild_levels": {"kinds": {"land": {"50": [[15, 15, 10], [16, 16, 10], [17, 17, 15], [18, 18, 20], [19, 19, 20], [20, 20, 10], [21, 21, 5], [22, 22, 5]], "51": [[29, 29, 4], [31, 31, 1]]}}},
       "wild_pool_percentages": "DIGGLETT_CAVE_PERCENTAGES",
       "alt_forms": { "enabled": true, "weights": { "50_alolan": 0.01, "51_alolan": 0.01 } },
       "trainer_encounter_rate": 0.1,
@@ -3140,7 +3135,7 @@
       "surf_pool_percentages": "KANTO_ROUTE_13_SURF_PERCENTAGES",
       "area_type": "wild_route",
       "route_name": "Route 13",
-      "battle_type": "grass",
+      "battle_type": "grass", "wild_levels": {"kinds": {"land": {"43": [[22, 22, 10], [24, 24, 20], [26, 26, 5]], "48": [[24, 24, 20], [26, 26, 10]], "16": [[25, 25, 10], [27, 27, 10]], "132": [[25, 25, 5]], "17": [[29, 29, 5]], "44": [[28, 28, 4], [30, 30, 1]], "69": [[22, 22, 10], [24, 24, 20], [26, 26, 5]], "70": [[28, 28, 4], [30, 30, 1]]}, "surf": {"72": [[5, 10, 60], [10, 20, 30], [20, 30, 5], [30, 35, 4], [35, 40, 1]]}, "old": {"129": [[5, 5, 100]]}, "good": {"116": [[5, 15, 60]], "129": [[5, 15, 20]], "98": [[5, 15, 20]]}, "super": {"116": [[15, 25, 80], [25, 35, 4]], "130": [[15, 25, 15]], "54": [[25, 35, 1]], "79": [[25, 35, 1]], "98": [[15, 25, 80], [25, 35, 4]]}}},
       "wild_pool_percentages": "KANTO_ROUTE_13_PERCENTAGES",
       "alt_forms": { "enabled": true, "weights": { "83_galarian": 0.01, "128_paldean": 0.01 } },
       "can_fish": true,
@@ -3173,7 +3168,7 @@
     "KANTO_ROUTE_14": {
       "area_type": "wild_route",
       "route_name": "Route 14",
-      "battle_type": "field",
+      "battle_type": "field", "wild_levels": {"kinds": {"land": {"43": [[22, 22, 10], [24, 24, 20], [26, 26, 5]], "48": [[24, 24, 20], [26, 26, 10]], "132": [[23, 23, 15]], "16": [[27, 27, 10]], "44": [[30, 30, 5]], "17": [[29, 29, 5]], "69": [[22, 22, 10], [24, 24, 20], [26, 26, 5]], "70": [[30, 30, 5]]}}},
       "wild_pool_percentages": "KANTO_ROUTE_14_PERCENTAGES",
       "alt_forms": { "enabled": true, "weights": { "128_paldean": 0.01 } },
       "trainer_encounter_rate": 0.1,
@@ -3205,7 +3200,7 @@
     "KANTO_ROUTE_15": {
       "area_type": "wild_route",
       "route_name": "Route 15",
-      "battle_type": "field",
+      "battle_type": "field", "wild_levels": {"kinds": {"land": {"43": [[22, 22, 10], [24, 24, 20], [26, 26, 5]], "48": [[24, 24, 20], [26, 26, 10]], "16": [[25, 25, 10], [27, 27, 10]], "132": [[25, 25, 5]], "17": [[29, 29, 5]], "44": [[28, 28, 4], [30, 30, 1]], "69": [[22, 22, 10], [24, 24, 20], [26, 26, 5]], "70": [[28, 28, 4], [30, 30, 1]]}}},
       "wild_pool_percentages": "KANTO_ROUTE_15_PERCENTAGES",
       "alt_forms": { "enabled": true, "weights": { "128_paldean": 0.01 } },
       "trainer_encounter_rate": 0.1,
@@ -3243,7 +3238,7 @@
       "zone_pools": {"center": "SAFARI_ZONE_CENTER_PERCENTAGES", "east": "SAFARI_ZONE_EAST_PERCENTAGES", "north": "SAFARI_ZONE_NORTH_PERCENTAGES", "west": "SAFARI_ZONE_WEST_PERCENTAGES"},
       "area_type": "wild_route",
       "route_name": "Safari Zone",
-      "battle_type": "grass",
+      "battle_type": "grass", "wild_levels": {"kinds": {"land": {"111": [[25, 25, 20], [26, 26, 20]], "32": [[22, 22, 40], [24, 24, 20], [30, 30, 20]], "102": [[23, 23, 10], [24, 24, 10], [25, 25, 40], [27, 27, 20]], "48": [[22, 22, 15], [23, 23, 15]], "33": [[30, 30, 20], [31, 31, 10], [33, 33, 10]], "30": [[30, 30, 5], [31, 31, 5]], "47": [[25, 25, 5], [30, 30, 5]], "123": [[23, 23, 4], [28, 28, 1]], "113": [[23, 23, 1], [26, 26, 4]], "84": [[26, 26, 40]], "46": [[22, 22, 15], [23, 23, 15]], "29": [[24, 24, 5], [30, 30, 5]], "115": [[25, 25, 4], [28, 28, 1]], "49": [[32, 32, 10]], "128": [[25, 25, 4], [28, 28, 1]], "127": [[23, 23, 4], [28, 28, 1]]}, "surf": {"54": [[20, 25, 360], [25, 30, 20], [30, 35, 16], [35, 40, 4]], "79": [[20, 25, 360], [25, 30, 20], [30, 35, 16], [35, 40, 4]]}, "old": {"129": [[5, 5, 400]]}, "good": {"118": [[5, 15, 240]], "129": [[5, 15, 80]], "60": [[5, 15, 80]]}, "super": {"118": [[15, 25, 160]], "119": [[20, 30, 160]], "147": [[15, 25, 60]], "54": [[15, 35, 16]], "148": [[25, 35, 4]], "79": [[15, 35, 16]]}}},
       "wild_pool_percentages": "SAFARI_ZONE_PERCENTAGES",
       "can_fish": true,
       "alt_forms": { "enabled": true, "weights": { "128_paldean": 0.01 } },
@@ -3291,7 +3286,7 @@
     "KANTO_ROUTE_16": {
       "area_type": "wild_route",
       "route_name": "Route 16",
-      "battle_type": "field",
+      "battle_type": "field", "wild_levels": {"kinds": {"land": {"21": [[20, 20, 20], [22, 22, 10]], "84": [[18, 18, 20], [20, 20, 10], [22, 22, 5]], "19": [[18, 18, 15], [20, 20, 10], [22, 22, 5]], "20": [[23, 23, 4], [25, 25, 1]]}}},
       "wild_pool_percentages": "KANTO_ROUTE_16_PERCENTAGES",
       "alt_forms": { "enabled": true, "weights": { "19_alolan": 0.01, "20_alolan": 0.01 } },
       "trainer_encounter_rate": 0.1,
@@ -3322,7 +3317,7 @@
     "KANTO_ROUTE_17": {
       "area_type": "wild_route",
       "route_name": "Route 17",
-      "battle_type": "field",
+      "battle_type": "field", "wild_levels": {"kinds": {"land": {"21": [[20, 20, 20], [22, 22, 10]], "84": [[24, 24, 20], [26, 26, 10], [28, 28, 5]], "20": [[25, 25, 10], [27, 27, 10], [29, 29, 5]], "19": [[22, 22, 5]], "22": [[25, 25, 4], [27, 27, 1]]}}},
       "wild_pool_percentages": "KANTO_ROUTE_17_PERCENTAGES",
       "alt_forms": { "enabled": true, "weights": { "19_alolan": 0.01, "20_alolan": 0.01, "77_galarian": 0.01, "78_galarian": 0.01 } },
       "trainer_encounter_rate": 0.1,
@@ -3353,7 +3348,7 @@
     "KANTO_ROUTE_18": {
       "area_type": "wild_route",
       "route_name": "Route 18",
-      "battle_type": "grass",
+      "battle_type": "grass", "wild_levels": {"kinds": {"land": {"21": [[20, 20, 20], [22, 22, 10]], "84": [[24, 24, 20], [26, 26, 10], [28, 28, 5]], "20": [[25, 25, 10], [29, 29, 5]], "22": [[25, 25, 10], [27, 27, 4], [29, 29, 1]], "19": [[22, 22, 5]]}}},
       "wild_pool_percentages": "KANTO_ROUTE_18_PERCENTAGES",
       "alt_forms": { "enabled": true, "weights": { "19_alolan": 0.01, "20_alolan": 0.01 } },
       "has_trees": true,
@@ -3381,7 +3376,7 @@
       "surf_pool_percentages": "KANTO_ROUTE_19_SURF_PERCENTAGES",
       "area_type": "wild_route",
       "route_name": "Route 19",
-      "battle_type": "ocean",
+      "battle_type": "ocean", "wild_levels": {"kinds": {"surf": {"72": [[5, 10, 60], [10, 20, 30], [20, 30, 5], [30, 35, 4], [35, 40, 1]]}, "old": {"129": [[5, 5, 100]]}, "good": {"116": [[5, 15, 60]], "129": [[5, 15, 20]], "98": [[5, 15, 20]]}, "super": {"116": [[15, 25, 80]], "130": [[15, 25, 15]], "117": [[25, 35, 4]], "54": [[25, 35, 1]], "79": [[25, 35, 1]], "98": [[15, 25, 80]], "99": [[25, 35, 4]]}}},
       "wild_pool_percentages": "KANTO_ROUTE_19_PERCENTAGES",
       "alt_forms": { "enabled": true, "weights": { "128_paldean": 0.01 } },
       "can_fish": true,
@@ -3417,7 +3412,7 @@
       "surf_pool_percentages": "KANTO_ROUTE_20_SURF_PERCENTAGES",
       "area_type": "wild_route",
       "route_name": "Route 20",
-      "battle_type": "ocean",
+      "battle_type": "ocean", "wild_levels": {"kinds": {"surf": {"72": [[5, 10, 60], [10, 20, 30], [20, 30, 5], [30, 35, 4], [35, 40, 1]]}, "old": {"129": [[5, 5, 100]]}, "good": {"116": [[5, 15, 60]], "129": [[5, 15, 20]], "98": [[5, 15, 20]]}, "super": {"116": [[15, 25, 80]], "130": [[15, 25, 15]], "117": [[25, 35, 4]], "54": [[25, 35, 1]], "79": [[25, 35, 1]], "98": [[15, 25, 80]], "99": [[25, 35, 4]]}}},
       "wild_pool_percentages": "KANTO_ROUTE_20_PERCENTAGES",
       "alt_forms": { "enabled": true, "weights": { "79_galarian": 0.01, "80_galarian": 0.01, "37_alolan": 0.01, "38_alolan": 0.01 } },
       "can_fish": true,
@@ -3452,7 +3447,7 @@
       "surf_pool_percentages": "KANTO_ROUTE_21_SURF_PERCENTAGES",
       "area_type": "wild_route",
       "route_name": "Route 21",
-      "battle_type": "ocean",
+      "battle_type": "ocean", "wild_levels": {"kinds": {"land": {"114": [[17, 17, 2], [18, 18, 8], [19, 19, 10], [20, 20, 20], [21, 21, 20], [22, 22, 40], [23, 23, 40], [24, 24, 20], [25, 25, 20], [26, 26, 10], [27, 27, 8], [28, 28, 2]]}, "surf": {"72": [[5, 10, 120], [10, 20, 60], [20, 30, 10], [30, 35, 8], [35, 40, 2]]}, "old": {"129": [[5, 5, 200]]}, "good": {"116": [[5, 15, 120]], "129": [[5, 15, 40]], "98": [[5, 15, 40]]}, "super": {"116": [[15, 25, 160]], "130": [[15, 25, 30]], "117": [[25, 35, 8]], "54": [[25, 35, 2]], "79": [[25, 35, 2]], "98": [[15, 25, 160]], "99": [[25, 35, 8]]}}},
       "wild_pool_percentages": "KANTO_ROUTE_21_PERCENTAGES",
       "alt_forms": { "enabled": true, "weights": { "19_alolan": 0.01, "20_alolan": 0.01 } },
       "can_fish": true,
@@ -3485,7 +3480,7 @@
       "surf_pool_percentages": "KANTO_ROUTE_22_SURF_PERCENTAGES",
       "area_type": "wild_route", "can_fish": true,
       "route_name": "Route 22",
-      "battle_type": "grass",
+      "battle_type": "grass", "wild_levels": {"kinds": {"land": {"19": [[2, 2, 10], [3, 3, 20], [4, 4, 10], [5, 5, 5]], "56": [[2, 2, 10], [3, 3, 20], [4, 4, 10], [5, 5, 5]], "21": [[3, 3, 5], [5, 5, 5]]}, "surf": {"54": [[20, 25, 90], [25, 30, 5], [30, 35, 4], [35, 40, 1]], "79": [[20, 25, 90], [25, 30, 5], [30, 35, 4], [35, 40, 1]]}, "old": {"129": [[5, 5, 100]]}, "good": {"60": [[5, 15, 60]], "129": [[5, 15, 20]], "118": [[5, 15, 20]]}, "super": {"60": [[15, 25, 40]], "61": [[20, 30, 40]], "130": [[15, 25, 15]], "54": [[15, 25, 4], [25, 35, 1]], "79": [[15, 25, 4], [25, 35, 1]]}}},
       "wild_pool_percentages": "KANTO_ROUTE_22_PERCENTAGES",
       "alt_forms": { "enabled": true, "weights": { "19_alolan": 0.01, "20_alolan": 0.01 } },
       "trainer_encounter_rate": 0.1,
@@ -3510,7 +3505,7 @@
       "surf_pool_percentages": "KANTO_ROUTE_23_SURF_PERCENTAGES",
       "area_type": "wild_route",
       "route_name": "Route 23",
-      "battle_type": "mountain",
+      "battle_type": "mountain", "wild_levels": {"kinds": {"land": {"56": [[32, 32, 20], [34, 34, 10]], "22": [[40, 40, 20], [42, 42, 4], [44, 44, 1]], "21": [[32, 32, 5], [34, 34, 10]], "23": [[32, 32, 10], [34, 34, 10]], "57": [[42, 42, 5]], "24": [[44, 44, 5]], "27": [[32, 32, 10], [34, 34, 10]], "28": [[44, 44, 5]]}, "surf": {"54": [[20, 25, 90], [25, 30, 5], [30, 35, 4], [35, 40, 1]], "79": [[20, 25, 90], [25, 30, 5], [30, 35, 4], [35, 40, 1]]}, "old": {"129": [[5, 5, 100]]}, "good": {"60": [[5, 15, 60]], "129": [[5, 15, 20]], "118": [[5, 15, 20]]}, "super": {"60": [[15, 25, 40]], "61": [[20, 30, 40]], "130": [[15, 25, 15]], "54": [[15, 25, 4], [25, 35, 1]], "79": [[15, 25, 4], [25, 35, 1]]}}},
       "wild_pool_percentages": "KANTO_ROUTE_23_PERCENTAGES",
       "can_fish": true,
       "alt_forms": { "enabled": true, "weights": { "128_paldean": 0.01 } },
@@ -3545,7 +3540,7 @@
       "surf_pool_percentages": "KANTO_ROUTE_24_SURF_PERCENTAGES",
       "area_type": "wild_route",
       "route_name": "Nugget Bridge",
-      "battle_type": "field",
+      "battle_type": "field", "wild_levels": {"kinds": {"land": {"13": [[7, 7, 20]], "10": [[7, 7, 20]], "16": [[11, 11, 10], [13, 13, 5]], "43": [[12, 12, 10], [13, 13, 10], [14, 14, 5]], "63": [[8, 8, 4], [10, 10, 10], [12, 12, 1]], "14": [[8, 8, 4]], "11": [[8, 8, 1]], "69": [[12, 12, 10], [13, 13, 10], [14, 14, 5]]}, "surf": {"72": [[5, 10, 60], [10, 20, 30], [20, 30, 5], [30, 35, 4], [35, 40, 1]]}, "old": {"129": [[5, 5, 100]]}, "good": {"116": [[5, 15, 60]], "129": [[5, 15, 20]], "98": [[5, 15, 20]]}, "super": {"116": [[15, 25, 80], [25, 35, 4]], "130": [[15, 25, 15]], "54": [[25, 35, 1]], "79": [[25, 35, 1]], "98": [[15, 25, 80], [25, 35, 4]]}}},
       "can_fish": true,
       "has_trees": true,
       "alt_forms": { "enabled": true, "weights": { "19_alolan": 0.01, "20_alolan": 0.01, "52_alolan": 0.01, "52_galarian": 0.01 } },
@@ -3581,7 +3576,7 @@
       "surf_pool_percentages": "KANTO_ROUTE_25_SURF_PERCENTAGES",
       "area_type": "wild_route",
       "route_name": "Route 25",
-      "battle_type": "field",
+      "battle_type": "field", "wild_levels": {"kinds": {"land": {"13": [[8, 8, 20]], "10": [[8, 8, 20]], "16": [[11, 11, 5], [13, 13, 10]], "43": [[12, 12, 5], [13, 13, 10], [14, 14, 10]], "63": [[9, 9, 4], [11, 11, 10], [13, 13, 1]], "14": [[9, 9, 4]], "11": [[9, 9, 1]], "69": [[12, 12, 5], [13, 13, 10], [14, 14, 10]]}, "surf": {"54": [[20, 25, 90], [25, 30, 5], [30, 35, 4], [35, 40, 1]], "79": [[20, 25, 90], [25, 30, 5], [30, 35, 4], [35, 40, 1]]}, "old": {"129": [[5, 5, 100]]}, "good": {"60": [[5, 15, 60]], "129": [[5, 15, 20]], "118": [[5, 15, 20]]}, "super": {"60": [[15, 25, 40]], "61": [[20, 30, 40]], "130": [[15, 25, 15]], "54": [[15, 25, 4], [25, 35, 1]], "79": [[15, 25, 4], [25, 35, 1]]}}},
       "can_fish": true,
       "alt_forms": { "enabled": true, "weights": { "19_alolan": 0.01, "52_alolan": 0.01, "52_galarian": 0.01 } },
       "wild_pool_percentages": "KANTO_ROUTE_25_PERCENTAGES",
@@ -3617,7 +3612,7 @@
     "MT_MOON": {
       "area_type": "wild_route",
       "route_name": "Mt. Moon",
-      "battle_type": "mountain",
+      "battle_type": "mountain", "wild_levels": {"kinds": {"land": {"41": [[7, 7, 29], [8, 8, 40], [9, 9, 20], [10, 10, 20], [11, 11, 9]], "74": [[7, 7, 10], [8, 8, 10], [9, 9, 25], [10, 10, 10]], "46": [[5, 5, 14], [6, 6, 14], [7, 7, 25], [8, 8, 30], [9, 9, 11], [10, 10, 21], [12, 12, 5]], "35": [[8, 8, 1], [10, 10, 5], [12, 12, 1]]}}},
       "wild_pool_percentages": "MT_MOON_PERCENTAGES",
       "alt_forms": { "enabled": true, "weights": { "74_alolan": 0.01 } },
       "trainer_encounter_rate": 0.1,
@@ -3664,7 +3659,7 @@
       "surf_pool_percentages": "CERULEAN_CAVE_SURF_PERCENTAGES",
       "area_type": "wild_route", "can_fish": true,
       "route_name": "Cerulean Cave",
-      "battle_type": "cave",
+      "battle_type": "cave", "wild_levels": {"kinds": {"land": {"82": [[49, 49, 20], [52, 52, 10], [55, 55, 10]], "47": [[49, 49, 20], [52, 52, 10], [55, 55, 10], [58, 58, 5], [61, 61, 4], [64, 64, 4]], "42": [[46, 46, 10], [49, 49, 20], [52, 52, 10], [55, 55, 4], [58, 58, 5], [61, 61, 1]], "67": [[46, 46, 10], [49, 49, 20], [52, 52, 10]], "57": [[52, 52, 10], [61, 61, 1]], "132": [[52, 52, 10], [55, 55, 10], [58, 58, 20], [61, 61, 1], [64, 64, 1], [67, 67, 5]], "101": [[58, 58, 5], [61, 61, 4], [64, 64, 4]], "202": [[55, 55, 4], [58, 58, 5], [61, 61, 1]], "64": [[55, 55, 10], [58, 58, 20], [64, 64, 1], [67, 67, 5]]}, "surf": {"54": [[30, 40, 60], [40, 50, 65], [50, 60, 5]], "55": [[40, 50, 30], [45, 55, 5], [50, 60, 30], [55, 65, 5]], "79": [[30, 40, 60], [40, 50, 65], [50, 60, 5]], "80": [[40, 50, 30], [45, 55, 5], [50, 60, 30], [55, 65, 5]]}, "smash": {"74": [[30, 40, 60], [35, 45, 60], [40, 50, 65], [45, 55, 5], [50, 60, 5]], "75": [[40, 50, 30], [45, 55, 35], [50, 60, 35], [55, 65, 5]]}, "old": {"129": [[5, 5, 200]]}, "good": {"60": [[5, 15, 120]], "129": [[5, 15, 40]], "118": [[5, 15, 40]]}, "super": {"60": [[15, 25, 80]], "61": [[20, 30, 80]], "130": [[15, 25, 30], [25, 35, 1]], "54": [[15, 25, 8], [25, 35, 1]], "79": [[15, 25, 8], [25, 35, 1]]}}},
       "wild_pool_percentages": "CERULEAN_CAVE_PERCENTAGES",
       "area_boss": {
         "id": 150, "level": 70,
@@ -3697,7 +3692,7 @@
     "ROCK_TUNNEL": {
       "area_type": "wild_route",
       "route_name": "Rock Tunnel",
-      "battle_type": "mountain",
+      "battle_type": "mountain", "wild_levels": {"kinds": {"land": {"41": [[15, 15, 30], [16, 16, 30]], "74": [[15, 15, 10], [16, 16, 30], [17, 17, 30]], "56": [[16, 16, 15], [17, 17, 15]], "66": [[16, 16, 10], [17, 17, 15]], "95": [[13, 13, 9], [15, 15, 5], [17, 17, 1]]}, "smash": {"74": [[5, 20, 60], [10, 20, 30], [15, 30, 5]], "75": [[25, 40, 4], [30, 40, 1]]}}},
       "wild_pool_percentages": "ROCK_TUNNEL_PERCENTAGES",
       "alt_forms": { "enabled": true, "weights": { "74_alolan": 0.01, "75_alolan": 0.01, "105_alolan": 0.01 } },
       "trainer_encounter_rate": 0.1,
@@ -3739,7 +3734,7 @@
     "KANTO_POKEMON_TOWER": {
       "area_type": "wild_route",
       "route_name": "Pokémon Tower",
-      "battle_type": "indoor",
+      "battle_type": "indoor", "wild_levels": {"kinds": {"land": {"92": [[13, 13, 30], [14, 14, 40], [15, 15, 80], [16, 16, 100], [17, 17, 85], [18, 18, 60], [19, 19, 27]], "104": [[15, 15, 15], [17, 17, 22], [19, 19, 9]], "93": [[20, 20, 11], [21, 21, 5], [23, 23, 15], [25, 25, 1]]}}},
       "wild_pool_percentages": "KANTO_POKEMON_TOWER_PERCENTAGES",
       "area_boss": {
         "id": 10500,
@@ -3970,7 +3965,7 @@
       "zone_pools": {"1f": "SEAFOAM_ISLANDS_1F_PERCENTAGES", "b1f": "SEAFOAM_ISLANDS_B1F_PERCENTAGES", "b2f": "SEAFOAM_ISLANDS_B2F_PERCENTAGES", "b3f": "SEAFOAM_ISLANDS_B3F_PERCENTAGES", "b4f": "SEAFOAM_ISLANDS_B4F_PERCENTAGES"},
       "area_type": "wild_route", "can_fish": true,
       "route_name": "Seafoam Islands",
-      "battle_type": "cave",
+      "battle_type": "cave", "wild_levels": {"kinds": {"land": {"54": [[26, 26, 1], [27, 27, 20], [29, 29, 40], [30, 30, 30], [31, 31, 30], [32, 32, 40], [33, 33, 4]], "41": [[22, 22, 50], [24, 24, 40], [26, 26, 8]], "42": [[26, 26, 30], [28, 28, 22], [30, 30, 5]], "86": [[28, 28, 10], [30, 30, 50], [32, 32, 50], [34, 34, 10]], "55": [[32, 32, 25], [33, 33, 4], [34, 34, 15], [35, 35, 1]], "87": [[32, 32, 4], [34, 34, 6], [36, 36, 5]], "79": [[26, 26, 1], [27, 27, 20], [29, 29, 40], [30, 30, 30], [31, 31, 30], [32, 32, 40], [33, 33, 4]], "80": [[32, 32, 25], [33, 33, 4], [34, 34, 15], [35, 35, 1]]}, "surf": {"86": [[25, 35, 120]], "116": [[25, 30, 60]], "87": [[35, 40, 10]], "54": [[30, 40, 8]], "55": [[35, 40, 2]], "79": [[30, 40, 8]], "80": [[35, 40, 2]], "98": [[25, 30, 60]]}, "old": {"129": [[5, 5, 200]]}, "good": {"116": [[5, 15, 120]], "129": [[5, 15, 40]], "98": [[5, 15, 40]]}, "super": {"116": [[15, 25, 80], [20, 30, 80]], "130": [[15, 25, 30], [25, 35, 2]], "54": [[15, 25, 8]], "79": [[15, 25, 8]], "98": [[15, 25, 80], [20, 30, 80]]}}},
       "backgrounds": {
         },
       "wild_pool_percentages": "SEAFOAM_ISLANDS_PERCENTAGES",
@@ -4022,7 +4017,7 @@
     "VICTORY_ROAD": {
       "area_type": "wild_route",
       "route_name": "Victory Road",
-      "battle_type": "mountain",
+      "battle_type": "mountain", "wild_levels": {"kinds": {"land": {"66": [[32, 32, 40], [34, 34, 20]], "74": [[32, 32, 40], [34, 34, 20]], "95": [[40, 40, 20], [43, 43, 20], [45, 45, 10], [46, 46, 20], [48, 48, 10]], "41": [[32, 32, 20], [34, 34, 10]], "24": [[44, 44, 10], [46, 46, 5]], "42": [[44, 44, 10], [46, 46, 5]], "105": [[44, 44, 8], [46, 46, 6], [48, 48, 1]], "67": [[44, 44, 8], [46, 46, 6], [48, 48, 1]], "57": [[42, 42, 10]], "28": [[44, 44, 10], [46, 46, 5]]}}},
       "wild_pool_percentages": "VICTORY_ROAD_PERCENTAGES",
       "alt_forms": { "enabled": true, "weights": { "74_alolan": 0.01, "75_alolan": 0.01, "105_alolan": 0.01 } },
       "trainer_encounter_rate": 0.1,

@@ -366,6 +366,11 @@ ic, n2, dt = tmaps["PAST_ICIRRUS_CITY"], tmaps["PAST_TWIST_MOUNTAIN_NORTH"], tma
 check(n2["exits"].get("^") == "PAST_ICIRRUS_CITY" and "PAST_TWIST_MOUNTAIN_NORTH" in ic["exits"].values()
       and ic["exits"].get("^") == "PAST_DRAGONSPIRAL_TOWER", "Twist Mountain -> Icirrus -> Dragonspiral Tower")
 check({"gym", "center", "house_c", "aha", "fan_club"} <= set(ic["rooms"]), "Icirrus: the Gym, Center, a house, Aha's quiz, the Fan Club")
+_win = next(sm["map"] for sm in ic["story_maps"] if sm["when"] == ["season:WINTER"])
+_rk = _win["rooms"].get("rocket") or {}
+_gift = [p for p in _rk.get("people", []) if isinstance(p, dict) and ((p.get("event") or {}).get("gift_item") or {}).get("RAGECANDYBAR")]
+check([k for k, v in _win["inside"].items() if v == "rocket"] == ["50,57"] and not [k for k, v in ic["inside"].items() if v == "rocket"]
+      and _gift, "the ex-Rocket's house (12-13): its door over the frozen wetlands in winter only; his wife's RageCandyBar")
 gy = ic["rooms"]["gym"]
 art = gy["art"]
 check(gy.get("slide_ice") and sum(r.count("%") for r in art) > 400, "the Gym's floor is White's ice, slid across")
@@ -780,6 +785,51 @@ check(flags.get("w1_cs_triad"), "the Shadow Triad brings you to N on the way in"
 st = town("PAST_CHARGESTONE_CAVE_B1F", (2, 2), None); settle(200)
 _b1 = tmaps["PAST_CHARGESTONE_CAVE_B1F"].get("scenes") or []
 check(any(sc.get("flag") == "w1_cs_triad_2" for sc in _b1), "...and again below: Team Plasma is waiting")
+
+print("41e2) BW's own scenes (12-13 gap cards): Cold Storage's Plasma, Chargestone's web and B1F, Twist Mountain's")
+for k in [k for k in flags if k.startswith(("w1_cs_", "w1_cc_", "w1_tw_", "w1_tm_alder", "w1_drift_release"))]:
+    flags.pop(k, None)
+flags["past_badge_quake"] = False
+st = walked("PAST_COLD_STORAGE", (3, 16), 2)   # (the container: the route map's third floor, after the store)
+got = []
+for want in range(4):
+    cur = until(BATTLE, 600)
+    got.append(team_of(cur)[:1])
+    if type(cur).__name__ in BATTLE:
+        win(cur)
+check([t[0] if t else None for t in got] == [(551, 23), (505, 23), (568, 24), (510, 24)],
+      f"the container: Zinzolin's Grunts, your four one after another, White's teams ({got})")
+settle(400)
+check(flags.get("w1_cs_plasma"), "...then Cheren has his four and Clay's Workers take them away (w1_cs_plasma)")
+_in = tmaps["PAST_COLD_STORAGE"]["rooms"]["inner"]["people"]
+_in = [c for c in _in for c in (c if isinstance(c, list) else [c]) if isinstance(c, dict)]
+check(sum(1 for c in _in if str(c.get("text", "")).startswith("Plasma Grunt") and "not:w1_cs_plasma" in c.get("condition", [])) == 8
+      and any(c.get("text") == "Zinzolin" and "w1_cs_plasma" in c.get("condition", []) for c in _in),
+      "eight Grunts round Zinzolin till then; afterwards only Zinzolin, for the post-game")
+st = town("PAST_DRIFTVEIL_CITY", (6, 14), "gym", face=(0, -1)); settle(300)
+check(flags.get("w1_drift_release") and "Ghetsis" in heard(), f"Driftveil's Gym: Ghetsis has Clay let them go ({heard()[:60]})")
+flags["past_badge_quake"] = True
+st = walked("PAST_CHARGESTONE_CAVE_ENTRANCE", (8, 30)); settle(300)
+check(flags.get("w1_cc_web"), "Chargestone's mouth: Clay and Krokorok clear the Galvantula web")
+check(any(sc.get("flag") == "w1_cc_klink" for sc in tmaps["PAST_CHARGESTONE_CAVE"].get("scenes", [])),
+      "1F: Bianca and Juniper catch up further north - more about Klink")
+_b1 = tmaps["PAST_CHARGESTONE_CAVE_B1F"]
+_gr = [c for c in _b1["people"] for c in (c if isinstance(c, list) else [c]) if isinstance(c, dict)
+       and str(c.get("text", "")).startswith("Plasma Grunt")]
+check(len(_gr) == 7 and all(c["event"]["battle"]["name"] == "Team Plasma Grunt" for c in _gr),
+      f"B1F: Team Plasma's seven Grunts where White stands them ({len(_gr)})")
+_ng = [c for c in _b1["people"] for c in (c if isinstance(c, list) else [c]) if isinstance(c, dict)
+       and str(c.get("text", "")).startswith("Nugget brother")]
+check(len(_ng) == 2 and all(c["event"]["gift_item"] == {"NUGGET": 1} for c in _ng), "...and the Nugget brothers, a Nugget each")
+flags["past_badge_jet"] = True; flags["w1_tm_cheren"] = True
+story.inventory.pop("HM_SURF", None)
+st = walked("PAST_TWIST_MOUNTAIN_ENTRANCE", (16, 24)); settle(400)
+check(flags.get("w1_tm_alder") and story.inventory.get("HM_SURF"), "Twist Mountain's steps: Alder jumps down after Cheren's battle - HM03 Surf")
+st = walked("PAST_TWIST_MOUNTAIN", (5, 47)); settle(400)
+check(flags.get("w1_tw_clay"), "inside: Clay checking the mines, Cheren heads on in")
+st = walked("PAST_TWIST_MOUNTAIN_NORTH", (51, 14))
+go(1, 0); settle(400)
+check(flags.get("w1_tw_grunts"), "the way out to Icirrus: Cheren and the Grunts - \"that item\" is found, and they're gone")
 
 print("41f) the Dragon Skull: Nacrene's museum and Pinwheel Forest (part 29)")
 for k in ("w1_skull_stolen", "w1_pw_g1", "w1_pw_g2", "w1_pw_g3", "w1_pw_skull", "w1_pw_moon"):

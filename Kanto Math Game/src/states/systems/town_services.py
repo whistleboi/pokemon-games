@@ -509,6 +509,8 @@ class FossilRevivalState(GameState):
 
         revival_flag = f"revived_fossil_{story.current_area_key}"
         story.story_flags[revival_flag] = True
+        from src.world import feats as _feats
+        _feats.note(story, "fossils")   # (Black 2's Archeology Lover Medal, 12-13)
 
         msg = f"Success! The fossil was revived into {self.evolved_pokemon_obj.display_name}!"
         if len(story.player_team) < 6:

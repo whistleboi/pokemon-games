@@ -279,6 +279,8 @@ def event(state, ev, lines, show):
                                     f"Your streak on this line: {streak(game, line)}. All aboard!"]
 
         def board():
+            from src.world import feats as _feats
+            _feats.note(game.story_manager, "subway_runs")   # (Black 2's Subway Medals: challenges begun, 12-13)
             f["b2_sub_riding"] = line
             f["b2_sub_seen"] = []
             next_foe(game, line)

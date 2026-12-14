@@ -7,6 +7,24 @@
   },
   "STORY_PROGRESSION": {
     "OUTSKIRT_STAND": {
+      "mart_stock": [
+        "ANTIDOTE",
+        "AWAKENING",
+        "BURN_HEAL",
+        "ICE_HEAL",
+        "PARALYZE_HEAL",
+        "FULL_HEAL@flag:orre_wakin",
+        "POKE_BALLS@flag:got_snag_machine",
+        "GREAT_BALL@flag:got_snag_machine",
+        "ULTRA_BALL@flag:orre_duking_plusle",
+        "NET_BALL@flag:orre_duking_plusle",
+        "NEST_BALL@flag:orre_duking_plusle",
+        "TIMER_BALL@flag:orre_duking_plusle",
+        "SUPER_POTION@flag:orre_part2",
+        "HYPER_POTION@flag:orre_part2",
+        "REVIVE@flag:orre_part2",
+        "POKE_SNACK@flag:orre_part2$300"
+      ],
       "area_type": "town",
       "route_name": "Outskirt Stand",
       "region": "ORRE",
@@ -201,6 +219,35 @@
       ]
     },
     "PHENAC_CITY": {
+      "mart_stock": [
+        "ANTIDOTE",
+        "AWAKENING",
+        "BURN_HEAL",
+        "ICE_HEAL",
+        "PARALYZE_HEAL",
+        "POTION",
+        "SUPER_POTION",
+        "FULL_HEAL",
+        "GUARD_SPEC",
+        "DIRE_HIT",
+        "X_ATTACK",
+        "X_DEFENSE",
+        "X_SPEED",
+        "X_ACCURACY",
+        "X_SP_ATK",
+        "POKE_BALLS@flag:got_snag_machine",
+        "GREAT_BALL@flag:got_snag_machine",
+        "ULTRA_BALL@flag:orre_part2",
+        "HYPER_POTION@flag:orre_part2",
+        "REVIVE@flag:orre_part2",
+        "HP_UP@flag:orre_part2",
+        "PROTEIN@flag:orre_part2",
+        "IRON@flag:orre_part2",
+        "CARBOS@flag:orre_part2",
+        "CALCIUM@flag:orre_part2",
+        "ZINC@flag:orre_part2",
+        "POKE_SNACK@flag:orre_part2$300"
+      ],
       "area_type": "town",
       "route_name": "Phenac City",
       "region": "ORRE",
@@ -409,7 +456,7 @@
           {
             "name": "Teacher Holen",
             "class": "COLOSSEUM",
-            "sprite": "orre_chaser_m.png",
+            "sprite": "orre_g5_teacher.png",
             "team": [
               366,
               255,
@@ -429,7 +476,7 @@
           {
             "name": "Teacher Glais",
             "class": "COLOSSEUM",
-            "sprite": "acetrainer_m.png",
+            "sprite": "orre_g5_teacher.png",
             "is_boss_battle": true,
             "team": [
               120,
@@ -665,6 +712,27 @@
       "next_area": "ORRE_DESERT"
     },
     "PYRITE_TOWN": {
+      "mart_stock": [
+        "SUPER_POTION",
+        "HYPER_POTION",
+        "FULL_HEAL",
+        "REVIVE",
+        "ANTIDOTE",
+        "AWAKENING",
+        "BURN_HEAL",
+        "ICE_HEAL",
+        "PARALYZE_HEAL",
+        "GUARD_SPEC@flag:orre_part2",
+        "DIRE_HIT@flag:orre_part2",
+        "X_ATTACK@flag:orre_part2",
+        "X_DEFENSE@flag:orre_part2",
+        "X_SPEED@flag:orre_part2",
+        "X_ACCURACY@flag:orre_part2",
+        "X_SP_ATK@flag:orre_part2",
+        "POKE_BALLS@flag:got_snag_machine",
+        "GREAT_BALL@flag:got_snag_machine",
+        "POKE_SNACK@flag:xd_exol_beaten$300"
+      ],
       "area_type": "town",
       "route_name": "Pyrite Town",
       "region": "ORRE",
@@ -932,7 +1000,8 @@
           "badge_reward": "PYRITE",
           "rewards": {
             "balls": 5,
-            "TM064": 1
+            "TM064": 1,
+            "TM175": 1
           },
           "dialogue": {
             "intro": [
@@ -3206,6 +3275,30 @@
       "next_area": "PYRITE_TOWN"
     },
     "AGATE_VILLAGE": {
+      "mart_stock": [
+        "POTION",
+        "SUPER_POTION",
+        "HYPER_POTION",
+        "FULL_HEAL",
+        "REVIVE",
+        "ANTIDOTE",
+        "AWAKENING",
+        "BURN_HEAL",
+        "ICE_HEAL",
+        "PARALYZE_HEAL",
+        "HP_UP",
+        "PROTEIN",
+        "IRON",
+        "CARBOS",
+        "CALCIUM",
+        "ZINC",
+        "JOY_SCENT",
+        "EXCITE_SCENT",
+        "VIVID_SCENT$1200",
+        "POKE_BALLS@flag:got_snag_machine",
+        "GREAT_BALL@flag:got_snag_machine",
+        "POKE_SNACK@flag:xd_exol_beaten$300"
+      ],
       "gym": {
         "trainers": [],
         "leader": {
@@ -9573,7 +9666,7 @@
         {
           "name": "Mt. Battle Master Battlus",
           "class": "MT_BTLMASTER",
-          "sprite": "orre_mt_battle_master.png",
+          "sprite": "orre_g5_battlus.png",
           "team": [
             356,
             381,
@@ -10102,6 +10195,47 @@
           }
         },
         {
+          "text": "MT. BATTLE PRIZE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "condition": [
+            "mt_battle_battlus"
+          ],
+          "flag_condition": "not xd_mtb_starter",
+          "event": {
+            "lines": [
+              "Reception: All one hundred trainers beaten! You've conquered Mt. Battle!",
+              "Reception: That earns you a prize - a Pokemon from far-off Johto. Which one?"
+            ],
+            "choose": {
+              "flag": "xd_mtb_starter",
+              "ask": "WHICH POKEMON?",
+              "pokemon": true,
+              "level": 5,
+              "choices": [
+                {
+                  "text": "CHIKORITA",
+                  "value": "152"
+                },
+                {
+                  "text": "CYNDAQUIL",
+                  "value": "155"
+                },
+                {
+                  "text": "TOTODILE",
+                  "value": "158"
+                }
+              ],
+              "cancel": [
+                "Reception: Take your time. The prize will wait."
+              ],
+              "full": [
+                "Reception: Your party is full! Make room, then come back."
+              ]
+            }
+          }
+        },
+        {
           "text": "MT. BATTLE MASTER",
           "action": "EVENT",
           "color": "GOLD",
@@ -10167,6 +10301,29 @@
       ]
     },
     "THE_UNDER": {
+      "mart_stock": [
+        "FULL_HEAL",
+        "FULL_RESTORE",
+        "HYPER_POTION",
+        "MAX_POTION",
+        "REVIVE",
+        "TM272",
+        "TM143",
+        "TM163",
+        "TM075",
+        "TM007",
+        "TM236",
+        "TM166",
+        "TM074",
+        "TM141",
+        "ENERGY_ROOT",
+        "ENERGY_POWDER",
+        "REVIVAL_HERB",
+        "HEAL_POWDER",
+        "FRESH_WATER",
+        "SODA_POP",
+        "LEMONADE"
+      ],
       "area_type": "dungeon",
       "route_name": "The Under",
       "region": "ORRE",
@@ -11172,7 +11329,7 @@
         "leader": {
           "name": "Under Colosseum Champion Carben",
           "class": "GYM_LEADER",
-          "sprite": "acetrainer_m.png",
+          "sprite": "orre_cool_trainer_m.png",
           "is_boss_battle": true,
           "team": [
             241,
@@ -12206,6 +12363,28 @@
       "next_area": "THE_UNDER"
     },
     "GATEON_PORT": {
+      "mart_stock": [
+        "POTION",
+        "ANTIDOTE",
+        "AWAKENING",
+        "BURN_HEAL",
+        "ICE_HEAL",
+        "PARALYZE_HEAL",
+        "ENERGY_ROOT",
+        "ENERGY_POWDER",
+        "REVIVAL_HERB",
+        "HEAL_POWDER",
+        "POKE_BALLS@flag:xd_exol_beaten",
+        "GREAT_BALL@flag:xd_exol_beaten",
+        "SUPER_POTION@flag:xd_exol_beaten",
+        "FULL_HEAL@flag:xd_exol_beaten",
+        "REVIVE@flag:xd_exol_beaten",
+        "POKE_SNACK@flag:xd_exol_beaten$300",
+        "ULTRA_BALL@flag:xd_gorigan_beaten",
+        "HYPER_POTION@flag:xd_gorigan_beaten",
+        "MAX_POTION@flag:xd_gorigan_beaten",
+        "FULL_RESTORE@flag:xd_gorigan_beaten"
+      ],
       "gym": {
         "trainers": [],
         "leader": {
@@ -14799,7 +14978,7 @@
             "battle": {
               "name": "Cipher Cmdr Exol",
               "class": "CIPHER_CMDR",
-              "sprite": "orre_cipher_peon.png",
+              "sprite": "orre_g5_exol.png",
               "team": [
                 294,
                 203,
@@ -15710,7 +15889,7 @@
                 "battle": {
                   "name": "Pregymleader Justy",
                   "class": "PREGYMLEADER",
-                  "sprite": "orre_justy.png",
+                  "sprite": "orre_g5_justy.png",
                   "team": [
                     331,
                     28,
@@ -15775,7 +15954,7 @@
                 "battle": {
                   "name": "Pregymleader Justy",
                   "class": "PREGYMLEADER",
-                  "sprite": "orre_justy.png",
+                  "sprite": "orre_g5_justy.png",
                   "team": [
                     27,
                     331,
@@ -17191,7 +17370,7 @@
         "leader": {
           "name": "Pre Gym Leader Justy",
           "class": "GYM_LEADER",
-          "sprite": "orre_justy.png",
+          "sprite": "orre_g5_justy.png",
           "is_boss_battle": true,
           "team": [
             27,
@@ -18945,6 +19124,20 @@
       ]
     },
     "REALGAM_TOWER": {
+      "mart_stock": [
+        "HYPER_POTION@flag:orre_part2",
+        "FULL_HEAL@flag:orre_part2",
+        "REVIVE@flag:orre_part2",
+        "TM272@flag:orre_part2",
+        "TM143@flag:orre_part2",
+        "TM163@flag:orre_part2",
+        "TM075@flag:orre_part2",
+        "TM007@flag:orre_part2",
+        "TM236@flag:orre_part2",
+        "TM166@flag:orre_part2",
+        "TM074@flag:orre_part2",
+        "TM141@flag:orre_part2"
+      ],
       "gym_when": [
         {
           "flags": [
@@ -18958,7 +19151,7 @@
           {
             "name": "Elite Four Justy",
             "class": "ELITE_FOUR",
-            "sprite": "orre_justy.png",
+            "sprite": "orre_g5_justy.png",
             "is_boss_battle": true,
             "team": [
               207,
@@ -25326,7 +25519,7 @@
     {"id": "orre_s2", "type": "SIDE", "title": "Mt. Battle", "description": "Vander waits at the very top of Mt. Battle, past Battlus in Area 10.", "condition": {"required_region": "ORRE", "flag": ["beat_orre_champion", "mt_battle_battlus"], "flag_not": "mt_battle_master_beaten"}, "region": "ORRE", "completed_flag": "mt_battle_master_beaten", "target": "MT_BATTLE", "reward": "Battle practice"},
     {"id": "orre_s2a", "type": "SIDE", "title": "Mt. Battle's 100", "description": "Mt. Battle, near Agate Village: ten areas, ten Trainers in each, and Battlus at the top. Resting at the top of an area lets you start from the next one.", "condition": {"required_region": "ORRE", "flag": "orre_time_flute", "flag_not": "mt_battle_battlus"}, "region": "ORRE", "completed_flag": "mt_battle_battlus", "target": "MT_BATTLE", "reward": "Battle practice"},
     {"id": "orre_s3", "type": "SIDE", "title": "The Wishing Star", "description": "Cipher's files mention a wishing star near Agate's Relic Stone. Look in the Relic Forest.", "condition": {"required_region": "ORRE", "flag": "orre_part2", "flag_not": "orre_jirachi_caught"}, "region": "ORRE", "completed_flag": "orre_jirachi_caught", "target": "RELIC_FOREST", "reward": "Jirachi"},
-    {"id": "orre_s4", "type": "SIDE", "title": "Ho-Oh's Blessing", "description": "Every kind of Shadow Pokemon, its heart opened at least once. Then a rainbow Pokemon may come to the Relic Forest.", "condition": {"required_region": "ORRE", "flag": "orre_all_purified", "flag_not": "orre_ho_oh_caught"}, "region": "ORRE", "completed_flag": "orre_ho_oh_caught", "target": "RELIC_FOREST", "reward": "Ho-Oh"},
+    {"id": "orre_s4", "type": "SIDE", "title": "Ho-Oh's Blessing", "description": "All 48 of Colosseum's Shadow Pokemon snagged, each kind's heart opened at least once. Then a rainbow Pokemon may come to the Relic Forest.", "condition": {"required_region": "ORRE", "flag": "orre_all_purified", "flag_not": "orre_ho_oh_caught"}, "region": "ORRE", "completed_flag": "orre_ho_oh_caught", "target": "RELIC_FOREST", "reward": "Ho-Oh"},
     {"id": "orre_s6", "type": "SIDE", "title": "Eagun's Challenge", "description": "Eagun wants a word with you outside the Pokemon HQ Lab.", "condition": {"required_region": "ORRE", "flag": "xd_greevil_beaten", "flag_not": "xd_eagun_lab"}, "region": "ORRE", "completed_flag": "xd_eagun_lab", "target": "POKEMON_HQ_LAB"},
     {"id": "orre_s6b", "type": "SIDE", "title": "The Orre Colosseum", "description": "Seven rounds of four battles at the Orre Colosseum, healed between battles. Each round's winner gets a TM.", "condition": {"required_region": "ORRE", "flag": "xd_eagun_lab", "flag_not": "xd_colo_all"}, "region": "ORRE", "completed_flag": "xd_colo_all", "target": "ORRE_COLOSSEUM", "reward": "TM Dragon Claw"},
     {"id": "orre_s6c", "type": "SIDE", "title": "XD001's Heart", "description": "XD001's heart is shut tight. Fill all nine sets of the HQ Lab's Purify Chamber at Max Tempo - four in each ring, each strong against the next - then put XD001 in.", "condition": {"required_region": "ORRE", "flag": "snagged_shadow_lugia", "flag_not": "xd_lugia_purified"}, "region": "ORRE", "completed_flag": "xd_lugia_purified", "target": "POKEMON_HQ_LAB"},
@@ -25363,33 +25556,55 @@
       "starter_text": "orre_partners_join",
       "partners_join": true,
       "dex_list": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
         12,
         15,
         17,
+        18,
         20,
         21,
+        22,
         24,
         27,
+        28,
         37,
+        38,
         41,
+        42,
         46,
+        47,
         49,
         51,
         52,
+        53,
         55,
         57,
         58,
+        59,
         62,
         70,
+        71,
         78,
         82,
         83,
         85,
         86,
+        87,
         88,
+        89,
         90,
+        91,
         97,
         100,
+        101,
         103,
         105,
         106,
@@ -25417,22 +25632,29 @@
         146,
         149,
         153,
+        154,
         156,
+        157,
         159,
+        160,
         162,
         164,
         165,
         166,
         167,
         168,
+        169,
         175,
         176,
         177,
+        178,
         179,
         180,
+        181,
         185,
         187,
         188,
+        189,
         190,
         192,
         193,
@@ -25459,16 +25681,19 @@
         220,
         221,
         223,
+        224,
         225,
         226,
         227,
         228,
         229,
         231,
+        232,
         234,
         235,
         237,
         241,
+        242,
         243,
         244,
         245,
@@ -25476,40 +25701,62 @@
         249,
         250,
         261,
+        262,
         273,
+        274,
+        275,
         277,
         280,
+        281,
+        282,
         283,
+        284,
         285,
+        286,
         296,
+        297,
         299,
         301,
         302,
         303,
         304,
+        305,
+        306,
         307,
+        308,
         310,
         315,
         316,
+        317,
         318,
+        319,
         322,
+        323,
         328,
         329,
+        330,
         333,
         334,
         335,
         337,
         338,
         343,
+        344,
         354,
         355,
+        356,
         357,
         359,
         361,
+        362,
         363,
+        364,
+        365,
         373,
         376,
-        385
+        385,
+        438,
+        446
       ]
     }
   },

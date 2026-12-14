@@ -46,6 +46,10 @@ def car_today():
     return next(((name, lines) for days, name, lines in CARS if d in days), CARS[0][1:])
 
 
+def car_key(name):
+    return "_".join(w for w in name.lower().replace("-", "").split() if w not in ("a", "an", "the"))
+
+
 def hyperspeed():
     return _today().day in (8, 18, 28)
 
@@ -97,6 +101,7 @@ def event(state, ev, lines, show):
     label = lambda k: "Poke Ball" if k == "balls" else forms.item_label(k)
     if ev.get("turntable"):
         name, said = car_today()
+        f["b2_car_" + car_key("the Hyperspeed Train" if hyperspeed() else name)] = True   # (Black 2's Rail Enthusiast Medal: every car seen, 12-13)
         show(list(lines or []) + (["Unfortunately, no train has come here today.", "...Ah, but I can almost see it!"] + said
                                   if hyperspeed() else [f"See the train on the turntable? That's {name}!"] + said))
         return

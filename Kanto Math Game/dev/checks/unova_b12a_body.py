@@ -26,7 +26,7 @@ tmaps = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 prog = json.load(open("assets/data/unova_area_data.json", encoding="utf-8"))
 SP = prog["STORY_PROGRESSION"]
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
-BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState", "GymBattleState", "BattleState")
+BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState", "TripleBattleState", "RotationBattleState", "GymBattleState", "BattleState")
 
 print("1) the places and how they join")
 sky, pw, pwo = tmaps["SKYARROW_BRIDGE"], tmaps["PINWHEEL_FOREST"], tmaps["PINWHEEL_FOREST_OUTSIDE"]

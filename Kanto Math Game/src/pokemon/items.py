@@ -84,6 +84,11 @@ BATTLE = {
     "RED_FLUTE": {"cure_vol": "infatuated", "keep": True, "price": 200, "text": "A red glass flute. In battle, its tune snaps a Pokemon out of infatuation."},
 }
 FIELD = {
+    # (Orre's colognes, Colosseum + XD: a scent a Shadow Pokemon enjoys opens its heart a little - src/world/shadow.py
+    #  COLOGNES; sold in Agate, Jordan's canon-gap cards 12-13)
+    "JOY_SCENT": {"price": 600, "text": "A cologne. A Shadow Pokemon that smells it opens its heart a little."},
+    "EXCITE_SCENT": {"price": 800, "text": "A cologne. A Shadow Pokemon that smells it opens its heart some more."},
+    "VIVID_SCENT": {"price": 1000, "text": "A cologne. A Shadow Pokemon that smells it opens its heart a lot."},
     # (Hisui, 12-02: what Legends: Arceus crafts, sold in Jubilife and the camps instead - Jordan, crafting is out; requests
     #  ask for them. No effect of their own here.)
     "MUSHROOM_CAKE": {"price": 300, "text": "A cake of mushrooms. Hisui's Pokemon love its smell."},
@@ -961,6 +966,13 @@ STORY_TEXT = {
     "SHOWBOAT_PASS": "A pass for the Pokemon Showboat, docked at Kinnow. Board as often as you like.",   # (Orange 5.7, 11-17)
     "SCUBA_GEAR": "Diving gear from Nurse Joy. Where the sea is deep, you can go underwater.",   # (Orange 5.7: Route 58, 11-17)
     "WHIRLPULLER": "A gadget that pulls a whirlpool apart, so you can cross it. A gift on Trovita Island.",   # (Orange 5.7, 11-17)
+    # (Orange 5.7's story items, Jordan 12-13: in the Bag as key items; the story still runs on their flags - src/world/orange_items.py)
+    "SALVEYO_WEED": "A rare herb a Poliwag brought up from Salveyo Island's river. Brewed as tea, it cures a fever.",
+    "FIRE_SPHERE": "The Treasure of Fire Island. It belongs on the shrine's altar on Shamouti Island.",
+    "LIGHTNING_SPHERE": "The Treasure of Lightning Island. It belongs on the shrine's altar on Shamouti Island.",
+    "ICE_SPHERE": "The Treasure of Ice Island. It belongs on the shrine's altar on Shamouti Island.",
+    "MYSTICTICKET": "A ticket from Tracey for the ferry from Hamlin Island to a newly found island.",
+    "WINNERS_TROPHY": "The Orange League's Winner's Trophy, for beating Drake at the Pummelo Stadium.",
     "SECRET_KEY": "A key for the locked Gym door.",
     "STORAGE_KEY": "A key to the ship's storage room.",
     "SUITE_KEY": "The key to a lakeside suite at Valor Lakefront. Its owner must be looking for it.",   # (Sinnoh S4, 11-24)

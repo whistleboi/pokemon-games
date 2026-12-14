@@ -25,6 +25,8 @@ class BagState(GameState):
         super().__init__(game)
         self.previous_state = previous_state
         self.context = context
+        from src.world import orange_items   # (Orange 5.7's story items follow their flags into the Bag, 12-13)
+        orange_items.sync(game.story_manager)
         self.evo_items_map = self.game.loader.evolution_map.get("EVOLUTION_ITEMS", {})
         self.evo_keys = sorted(set(self.evo_items_map) | itemlib.APPLES)   # (Applin's apples: pokemon_levels.json, Paldea 12-07)
 
@@ -309,6 +311,22 @@ class BagState(GameState):
         if item_key == "MIROR_RADAR" and self.context != "battle":   # (where Miror B. is today: src/world/miror_radar.py)
             from src.world import miror_radar
             self.game.show_dialogue(miror_radar.radar_lines(self.game))
+            return
+        if item_key in ("JOY_SCENT", "EXCITE_SCENT", "VIVID_SCENT") and self.context != "battle":   # (Orre's colognes: a Shadow Pokemon's heart opens a little)
+            def _scent(slot_index, item=item_key):
+                story = self.game.story_manager
+                party = story.player_team
+                mon = party[slot_index] if slot_index < len(party) else None
+                from src.world import shadow
+                if mon is None or not getattr(mon, "shadow", None) or story.chamber_only(mon):
+                    self._back_to_bag(["It won't have any effect."])
+                    return
+                story.inventory[item] = story.inventory.get(item, 0) - 1
+                if story.inventory[item] <= 0:
+                    story.inventory.pop(item, None)
+                self._back_to_bag(shadow.cologne(self.game, mon, item))
+            self.game.change_state(PokemonPartyMenuState(
+                self.game, previous_state=self, context="use_item", on_select=_scent))
             return
         if item_key == "TIME_FLUTE" and self.context != "battle":  # (Orre: Vander's flute purifies one Shadow Pokemon at once, a single use)
             self.game.change_state(PokemonPartyMenuState(
