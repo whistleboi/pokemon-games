@@ -917,3 +917,28 @@ Still to verify:
   - The call plays when you arrive on the Academy's grounds (an "enter" scene), not only by the front door: coming back by flying there plays it too.
   - She no longer stands at the stairs after Starfall Street ("See you around" is gone: she runs off, as in Scarlet).
 
+## F12 batch 4 (12-14, paldea-2): the rest of F12's list, as in Scarlet
+- Closed, already done in part 3:
+  - "The Ruchbah gathering": the five bosses walking out to Penny in the schoolyard. Bulbapedia lists no Ruchbah-only scene.
+  - "Clive's machines": the base's drink machines, built in batch 8.
+- Closed, nothing to build: Grandma's house. Bulbapedia's Mossui Town page says Kieran and Carmine's house "cannot be explored" in Scarlet. Its scenes stay at the door (the festival clothes, Grandpa's tale).
+- The dorm returns (IGN's Victory Road and Starfall Street ends):
+  - After Nemona's battle in Mesagoza's plaza you walk back to the Academy together and land in your dorm room (paldea_nemona_dorm). Nemona's last line now says "back to the Academy".
+  - After the bosses' gathering you're back in your dorm room, and the Director's call sends you to his office (paldea_star_dorm).
+  - Both are told in a line and land you by the bed; the walk back isn't shown.
+- The Scarlet Book (Violet Book) is a key item (Bulbapedia's Scarlet Book page):
+  - Arven gives it at Station No. 2's lock.
+  - It goes into the time machine at the pedestal (taken from the Bag).
+  - Not built: the Indigo Disk's second copy from Sada (after Terapagos), and the copy on the Academy's reception shelf.
+- Station No. 4 (IGN: through the underground, and wrecked, so nothing guards it):
+  - Coming up to its door in the Depths, the four of you see it wrecked (a scene: pd_zero_st4_seen). The Journal has a step for it.
+  - The station looks like the others: no wrecked model.
+  - Not built: every station's warp panel (Scarlet's warp to the Zero Gate and the other stations) and the stations' journals.
+- The Loyal Three Monument breaking (Bulbapedia's Loyalty Plaza page; the words our own):
+  - After Kieran's battle, he strikes the fencepost (a purple mist) and hands back the mask before running home.
+  - The monument rumbles, the screen shakes, a pillar of purple light, and the Loyal Three stand on its stones.
+  - Carmine runs up, and they race off east towards Kitakami Hall.
+  - Ours: the monument's spot (two tiles above Kieran's), the pillar told in a line (no light effect drawn), and the broken monument isn't drawn (no rubble picture). Its repair after the story (the caretaker's Hurray! emote) is not built.
+- Still on the list:
+  - Booster Energy: needs Protosynthesis and Quark Drive in battle (abilities.json has them; the battle doesn't use them). Scarlet has one in the Zero Lab's hall (IGN), and wild Paradox Pokemon hold it (5%). Asked of region/systems through 12. Paldea.
+  - The schoolyard at night: night_tint draws outdoors only (tint_for returns None in a room) and game_clock.py has no part-of-day rules in this base yet. Asked of region/systems: a rule that can name rooms.
