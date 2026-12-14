@@ -3045685,24 +3045685,8 @@
    "_buildings_in_picture": true
   },
   "people": [
-   {
-    "text": "Charizard",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "Raaargh!"
-     ]
-    }
-   },
-   {
-    "text": "Squirtle",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "Squirtle!"
-     ]
-    }
-   },
+   "CHARIZARD",
+   "SQUIRTLE",
    {
     "text": "Man",
     "action": "EVENT",
@@ -3045721,24 +3045705,8 @@
      ]
     }
    },
-   {
-    "text": "Kingler",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "Cookie, cookie!"
-     ]
-    }
-   },
-   {
-    "text": "Bulbasaur",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "Bulba!"
-     ]
-    }
-   },
+   "KINGLER",
+   "BULBASAUR",
    {
     "text": "Krabby",
     "action": "EVENT",
@@ -3045748,15 +3045716,7 @@
      ]
     }
    },
-   {
-    "text": "Tauros",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "Moooooh!"
-     ]
-    }
-   },
+   "TAUROS",
    {
     "text": "Oddish",
     "action": "EVENT",
@@ -3045830,6 +3045790,30 @@
     "m": "face",
     "d": "d"
    },
+   "22,16": {
+    "m": "wander",
+    "d": "udlr",
+    "r": [
+     1,
+     1
+    ]
+   },
+   "6,12": {
+    "m": "wander",
+    "d": "udlr",
+    "r": [
+     1,
+     1
+    ]
+   },
+   "17,8": {
+    "m": "wander",
+    "d": "udlr",
+    "r": [
+     1,
+     1
+    ]
+   },
    "24,10": {
     "m": "wander",
     "d": "udlr",
@@ -3045859,30 +3045843,6 @@
     ]
    },
    "13,12": {
-    "m": "wander",
-    "d": "udlr",
-    "r": [
-     1,
-     1
-    ]
-   },
-   "22,16": {
-    "m": "wander",
-    "d": "udlr",
-    "r": [
-     1,
-     1
-    ]
-   },
-   "6,12": {
-    "m": "wander",
-    "d": "udlr",
-    "r": [
-     1,
-     1
-    ]
-   },
-   "17,8": {
     "m": "wander",
     "d": "udlr",
     "r": [
@@ -3046205,15 +3046165,7 @@
      "_buildings_in_picture": true
     },
     "people": [
-     {
-      "text": "Muk",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Muuuuuuk!"
-       ]
-      }
-     }
+     "MUK"
     ],
     "moves": {
      "2,10": {
