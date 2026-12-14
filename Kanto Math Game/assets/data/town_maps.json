@@ -190298,8 +190298,11 @@
       "text": "Lottery clerk",
       "action": "EVENT",
       "event": {
+       "world": "lottery",
+       "who": "Clerk",
+       "day_key": "loto_day_sinnoh",
        "lines": [
-        "This is the Lottery Corner! Match your Pokemon's ID number to win. Come back once it's open!"
+        "Clerk: Welcome to the Loto-ID Center! Shall I check today's number against your Pokemon's ID numbers?"
        ]
       }
      },
@@ -227952,12 +227955,14 @@
       "text": "Reporter",
       "action": "EVENT",
       "event": {
+       "world": "news_press",
        "lines": [
-        "Sinnoh's newspaper is small, but people love it. We print it right here!"
+        "This is the Pokemon News Press. I'm the editor!"
        ]
       }
      }
-    ]
+    ],
+    "title": "Pokemon News Press"
    },
    "house_0401": {
     "theme": "room",
@@ -275563,16 +275568,16 @@
     "theme": "room",
     "art": [
      "cccccccccccccccccccccc",
-     "cccccccccccccccccccccc",
+     "ccccccccNccNcccccccccc",
+     "cNN...N....N..N.N.NNNc",
      "c....................c",
-     "c....................c",
-     "c....................c",
-     "c....................c",
-     "c....................c",
-     "c....................c",
-     "c....................c",
-     "c....................c",
-     "c..........v.........c",
+     "c......N.............c",
+     "c.N.....NNN..........c",
+     "c................N...c",
+     "c...........N..N.....c",
+     "c.N................N.c",
+     "c....NN.....N........c",
+     "cN.........v........Nc",
      "cccccccccccccccccccccc"
     ],
     "exits": {
@@ -275699,7 +275704,859 @@
        1
       ]
      }
-    }
+    },
+    "people": [
+     {
+      "text": "Masterpiece",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "MASTERPIECE"
+      },
+      "condition": [
+       "world:villa:has:MASTERPIECE"
+      ]
+     },
+     {
+      "text": "Wall Clock",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "WALL_CLOCK"
+      },
+      "condition": [
+       "world:villa:has:WALL_CLOCK"
+      ]
+     },
+     {
+      "text": "Houseplant",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "HOUSEPLANT"
+      },
+      "condition": [
+       "world:villa:has:HOUSEPLANT"
+      ]
+     },
+     {
+      "text": "Pokemon Bust",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "POKEMON_BUST"
+      },
+      "condition": [
+       "world:villa:has:POKEMON_BUST"
+      ]
+     },
+     {
+      "text": "Pokemon Bust    ",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "POKEMON_BUST_SILVER"
+      },
+      "condition": [
+       "world:villa:has:POKEMON_BUST_SILVER"
+      ]
+     },
+     {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "TV"
+      },
+      "condition": [
+       "world:villa:has:TV"
+      ]
+     },
+     {
+      "text": "Audio System",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "AUDIO_SYSTEM"
+      },
+      "condition": [
+       "world:villa:has:AUDIO_SYSTEM"
+      ]
+     },
+     {
+      "text": "Bookshelf",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "BOOKSHELF"
+      },
+      "condition": [
+       "world:villa:has:BOOKSHELF"
+      ]
+     },
+     {
+      "text": "Music Box",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "MUSIC_BOX"
+      },
+      "condition": [
+       "world:villa:has:MUSIC_BOX"
+      ]
+     },
+     {
+      "text": "Rack",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "RACK"
+      },
+      "condition": [
+       "world:villa:has:RACK"
+      ]
+     },
+     {
+      "text": "Houseplant ",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "HOUSEPLANT"
+      },
+      "condition": [
+       "world:villa:has:HOUSEPLANT"
+      ]
+     },
+     {
+      "text": "Chandelier",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "CHANDELIER"
+      },
+      "condition": [
+       "world:villa:has:CHANDELIER"
+      ]
+     },
+     {
+      "text": "Piano",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "PIANO"
+      },
+      "condition": [
+       "world:villa:has:PIANO"
+      ]
+     },
+     {
+      "any": [
+       {
+        "text": "Volkner ",
+        "action": "EVENT",
+        "condition": [
+         "world:villa:visitor:FLINT_VOLKNER"
+        ],
+        "event": {
+         "world": "villa",
+         "visitor": "FLINT_VOLKNER"
+        }
+       },
+       {
+        "text": "Candice ",
+        "action": "EVENT",
+        "condition": [
+         "world:villa:visitor:MAYLENE_CANDICE"
+        ],
+        "event": {
+         "world": "villa",
+         "visitor": "MAYLENE_CANDICE"
+        }
+       }
+      ]
+     },
+     {
+      "any": [
+       {
+        "text": "Barry",
+        "action": "EVENT",
+        "condition": [
+         "world:villa:visitor:RIVAL"
+        ],
+        "event": {
+         "world": "villa",
+         "visitor": "RIVAL"
+        }
+       },
+       {
+        "text": "Dawn",
+        "action": "EVENT",
+        "condition": [
+         "world:villa:visitor:COUNTERPART"
+        ],
+        "event": {
+         "world": "villa",
+         "visitor": "COUNTERPART"
+        }
+       },
+       {
+        "text": "Prof. Rowan",
+        "action": "EVENT",
+        "condition": [
+         "world:villa:visitor:ROWAN"
+        ],
+        "event": {
+         "world": "villa",
+         "visitor": "ROWAN"
+        }
+       },
+       {
+        "text": "Mom",
+        "action": "EVENT",
+        "condition": [
+         "world:villa:visitor:MOM"
+        ],
+        "event": {
+         "world": "villa",
+         "visitor": "MOM"
+        }
+       },
+       {
+        "text": "Roark",
+        "action": "EVENT",
+        "condition": [
+         "world:villa:visitor:ROARK"
+        ],
+        "event": {
+         "world": "villa",
+         "visitor": "ROARK"
+        }
+       },
+       {
+        "text": "Gardenia",
+        "action": "EVENT",
+        "condition": [
+         "world:villa:visitor:GARDENIA"
+        ],
+        "event": {
+         "world": "villa",
+         "visitor": "GARDENIA"
+        }
+       },
+       {
+        "text": "Fantina",
+        "action": "EVENT",
+        "condition": [
+         "world:villa:visitor:FANTINA"
+        ],
+        "event": {
+         "world": "villa",
+         "visitor": "FANTINA"
+        }
+       },
+       {
+        "text": "Maylene",
+        "action": "EVENT",
+        "condition": [
+         "world:villa:visitor:MAYLENE"
+        ],
+        "event": {
+         "world": "villa",
+         "visitor": "MAYLENE"
+        }
+       },
+       {
+        "text": "Crasher Wake",
+        "action": "EVENT",
+        "condition": [
+         "world:villa:visitor:CRASHER_WAKE"
+        ],
+        "event": {
+         "world": "villa",
+         "visitor": "CRASHER_WAKE"
+        }
+       },
+       {
+        "text": "Byron",
+        "action": "EVENT",
+        "condition": [
+         "world:villa:visitor:BYRON"
+        ],
+        "event": {
+         "world": "villa",
+         "visitor": "BYRON"
+        }
+       },
+       {
+        "text": "Candice",
+        "action": "EVENT",
+        "condition": [
+         "world:villa:visitor:CANDICE"
+        ],
+        "event": {
+         "world": "villa",
+         "visitor": "CANDICE"
+        }
+       },
+       {
+        "text": "Volkner",
+        "action": "EVENT",
+        "condition": [
+         "world:villa:visitor:VOLKNER"
+        ],
+        "event": {
+         "world": "villa",
+         "visitor": "VOLKNER"
+        }
+       },
+       {
+        "text": "Cynthia",
+        "action": "EVENT",
+        "condition": [
+         "world:villa:visitor:CYNTHIA"
+        ],
+        "event": {
+         "world": "villa",
+         "visitor": "CYNTHIA"
+        }
+       },
+       {
+        "text": "Flint",
+        "action": "EVENT",
+        "condition": [
+         "world:villa:visitor:FLINT_VOLKNER"
+        ],
+        "event": {
+         "world": "villa",
+         "visitor": "FLINT_VOLKNER"
+        }
+       },
+       {
+        "text": "Maylene ",
+        "action": "EVENT",
+        "condition": [
+         "world:villa:visitor:MAYLENE_CANDICE"
+        ],
+        "event": {
+         "world": "villa",
+         "visitor": "MAYLENE_CANDICE"
+        }
+       }
+      ]
+     },
+     {
+      "text": "Villa owner",
+      "action": "EVENT",
+      "condition": [
+       "world:villa:unowned"
+      ],
+      "event": {
+       "world": "villa",
+       "owner": true
+      }
+     },
+     {
+      "text": "Night Table",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "NIGHT_TABLE"
+      },
+      "condition": [
+       "world:villa:has:NIGHT_TABLE"
+      ]
+     },
+     {
+      "text": "Table",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "catalog": true
+      }
+     },
+     {
+      "text": "Big Sofa",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "BIG_SOFA"
+      },
+      "condition": [
+       "world:villa:has:BIG_SOFA"
+      ]
+     },
+     {
+      "text": "PC Desk",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "PC_DESK"
+      },
+      "condition": [
+       "world:villa:has:PC_DESK"
+      ]
+     },
+     {
+      "text": "Bed",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "BED"
+      },
+      "condition": [
+       "world:villa:has:BED"
+      ]
+     },
+     {
+      "text": "Guest Set",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "GUEST_SET"
+      },
+      "condition": [
+       "world:villa:has:GUEST_SET"
+      ]
+     },
+     {
+      "text": "Tea Set",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "TEA_SET"
+      },
+      "condition": [
+       "world:villa:has:TEA_SET"
+      ]
+     },
+     {
+      "text": "Small Sofa",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "SMALL_SOFA"
+      },
+      "condition": [
+       "world:villa:has:SMALL_SOFA"
+      ]
+     },
+     {
+      "text": "Houseplant  ",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "HOUSEPLANT"
+      },
+      "condition": [
+       "world:villa:has:HOUSEPLANT"
+      ]
+     },
+     {
+      "text": "Houseplant   ",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "HOUSEPLANT"
+      },
+      "condition": [
+       "world:villa:has:HOUSEPLANT"
+      ]
+     }
+    ],
+    "barred": [
+     {
+      "tiles": [
+       [
+        11,
+        4
+       ],
+       [
+        12,
+        4
+       ],
+       [
+        13,
+        4
+       ],
+       [
+        11,
+        5
+       ],
+       [
+        12,
+        5
+       ],
+       [
+        13,
+        5
+       ],
+       [
+        11,
+        6
+       ],
+       [
+        12,
+        6
+       ],
+       [
+        13,
+        6
+       ],
+       [
+        11,
+        7
+       ],
+       [
+        13,
+        7
+       ]
+      ],
+      "flag": "villa_never",
+      "look": "unseen",
+      "lines": [
+       "A curved table. The furniture catalog lies open on it."
+      ]
+     },
+     {
+      "tiles": [
+       [
+        14,
+        4
+       ],
+       [
+        15,
+        4
+       ],
+       [
+        14,
+        5
+       ],
+       [
+        15,
+        5
+       ],
+       [
+        14,
+        6
+       ],
+       [
+        15,
+        6
+       ],
+       [
+        14,
+        7
+       ]
+      ],
+      "flag": "villa_never",
+      "look": "unseen",
+      "lines": [
+       "A big, soft sofa. It's hard not to sit down."
+      ],
+      "when": {
+       "condition": [
+        "world:villa:has:BIG_SOFA"
+       ]
+      }
+     },
+     {
+      "tiles": [
+       [
+        11,
+        8
+       ],
+       [
+        12,
+        8
+       ],
+       [
+        13,
+        8
+       ],
+       [
+        11,
+        9
+       ],
+       [
+        13,
+        9
+       ]
+      ],
+      "flag": "villa_never",
+      "look": "unseen",
+      "lines": [
+       "A smaller sofa, just as soft as the big one."
+      ],
+      "when": {
+       "condition": [
+        "world:villa:has:SMALL_SOFA"
+       ]
+      }
+     },
+     {
+      "tiles": [
+       [
+        18,
+        5
+       ],
+       [
+        19,
+        5
+       ],
+       [
+        20,
+        5
+       ],
+       [
+        18,
+        6
+       ],
+       [
+        19,
+        6
+       ],
+       [
+        20,
+        6
+       ],
+       [
+        18,
+        7
+       ],
+       [
+        19,
+        7
+       ],
+       [
+        20,
+        7
+       ],
+       [
+        18,
+        8
+       ],
+       [
+        20,
+        8
+       ]
+      ],
+      "flag": "villa_never",
+      "look": "unseen",
+      "lines": [
+       "A bed with a canopy. It looks perfect for a long nap."
+      ],
+      "when": {
+       "condition": [
+        "world:villa:has:BED"
+       ]
+      }
+     },
+     {
+      "tiles": [
+       [
+        17,
+        5
+       ]
+      ],
+      "flag": "villa_never",
+      "look": "unseen",
+      "lines": [
+       "A little table by the bed, with a lamp on it."
+      ],
+      "when": {
+       "condition": [
+        "world:villa:has:NIGHT_TABLE"
+       ]
+      }
+     },
+     {
+      "tiles": [
+       [
+        12,
+        2
+       ]
+      ],
+      "flag": "villa_never",
+      "look": "unseen",
+      "lines": [
+       "A brand-new TV. Nothing good is on right now."
+      ],
+      "when": {
+       "condition": [
+        "world:villa:has:TV"
+       ]
+      }
+     },
+     {
+      "tiles": [
+       [
+        13,
+        2
+       ],
+       [
+        15,
+        2
+       ]
+      ],
+      "flag": "villa_never",
+      "look": "unseen",
+      "lines": [
+       "Soft, breezy music plays from the speakers."
+      ],
+      "when": {
+       "condition": [
+        "world:villa:has:AUDIO_SYSTEM"
+       ]
+      }
+     },
+     {
+      "tiles": [
+       [
+        17,
+        2
+       ]
+      ],
+      "flag": "villa_never",
+      "look": "unseen",
+      "lines": [
+       "Prof. Rowan's old books fill the shelves."
+      ],
+      "when": {
+       "condition": [
+        "world:villa:has:BOOKSHELF"
+       ]
+      }
+     },
+     {
+      "tiles": [
+       [
+        18,
+        2
+       ]
+      ],
+      "flag": "villa_never",
+      "look": "unseen",
+      "lines": [
+       "A lovely rack, with nothing on it yet."
+      ],
+      "when": {
+       "condition": [
+        "world:villa:has:RACK"
+       ]
+      }
+     },
+     {
+      "tiles": [
+       [
+        1,
+        6
+       ],
+       [
+        2,
+        6
+       ],
+       [
+        1,
+        7
+       ],
+       [
+        2,
+        7
+       ],
+       [
+        1,
+        8
+       ]
+      ],
+      "flag": "villa_never",
+      "look": "unseen",
+      "lines": [
+       "A thin, stylish PC on a neat desk."
+      ],
+      "when": {
+       "condition": [
+        "world:villa:has:PC_DESK"
+       ]
+      }
+     },
+     {
+      "tiles": [
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        1,
+        5
+       ]
+      ],
+      "flag": "villa_never",
+      "look": "unseen",
+      "lines": [
+       "You play a few notes. The Champion's theme rings out!"
+      ],
+      "when": {
+       "condition": [
+        "world:villa:has:PIANO"
+       ]
+      }
+     },
+     {
+      "tiles": [
+       [
+        4,
+        8
+       ],
+       [
+        5,
+        8
+       ],
+       [
+        6,
+        8
+       ],
+       [
+        7,
+        8
+       ],
+       [
+        4,
+        9
+       ],
+       [
+        6,
+        9
+       ],
+       [
+        7,
+        9
+       ]
+      ],
+      "flag": "villa_never",
+      "look": "unseen",
+      "lines": [
+       "Comfy chairs around a round table, ready for guests."
+      ],
+      "when": {
+       "condition": [
+        "world:villa:has:GUEST_SET"
+       ]
+      }
+     }
+    ],
+    "title": "Villa"
    },
    "house_0301": {
     "theme": "room",
@@ -313182,7 +314039,7 @@
      "ccccccccccc",
      "ccccccccccc",
      "c.....mmmmc",
-     "c.........c",
+     "c...N.....c",
      "c..mm.....c",
      "c..mm.....c",
      "c.........c",
@@ -313338,7 +314195,16 @@
       ]
      }
     },
-    "title": "House"
+    "title": "House",
+    "people": [
+     {
+      "text": "Fisherman",
+      "action": "EVENT",
+      "event": {
+       "world": "size_judge"
+      }
+     }
+    ]
    },
    "house_0101": {
     "theme": "room",
