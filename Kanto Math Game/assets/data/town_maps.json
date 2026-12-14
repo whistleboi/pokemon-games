@@ -351676,7 +351676,7 @@
       ],
       "cast": [
        {
-        "sheet": "pt_middleman2.png",
+        "sheet": "g5_orre_teacher.png",
         "from": [
          3,
          3
@@ -351707,7 +351707,7 @@
       ],
       "cast": [
        {
-        "sheet": "pt_middleman2.png",
+        "sheet": "g5_orre_teacher.png",
         "from": [
          3,
          3
@@ -360043,7 +360043,7 @@
           {
            "name": "Cooltrainer Carben",
            "class": "COOLTRAINER",
-           "sprite": "orre_cool_trainer_f.png",
+           "sprite": "orre_cool_trainer_m.png",
            "team": [
             241,
             326,
@@ -360395,7 +360395,7 @@
       ],
       "cast": [
        {
-        "sheet": "orre_c_justy.png",
+        "sheet": "g5_orre_justy.png",
         "from": [
          5,
          3
@@ -363157,7 +363157,7 @@
       ],
       "cast": [
        {
-        "sheet": "orre_c_justy.png",
+        "sheet": "g5_orre_justy.png",
         "from": [
          13,
          1
@@ -376292,7 +376292,7 @@
       ],
       "cast": [
        {
-        "sheet": "orre_trainer_ace_trainer.png",
+        "sheet": "orre_trainer_cooltrainer_m.png",
         "from": [
          5,
          3
