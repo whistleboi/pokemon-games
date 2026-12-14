@@ -2803901,7 +2803901,7 @@
      "ccccccccccccccccc...c...................................N..............c...ccccccccccccccccc",
      "ccccccccccccccccc...c..................................................c...ccccccccccccccccc",
      "cccccccccccccccccc..cc.......cccc.........c......c.........cccc.......cc..cccccccccccccccccc",
-     "cccccccccccccccccc...ccccccccc..cccccccccc.cc.!.c.cccccccccc..ccccccccc...cccccccccccccccccc",
+     "cccccccccccccccccc...ccccccccc..cccccccccc.cc.!.c.Nccccccccc..ccccccccc...cccccccccccccccccc",
      "ccccccccccccccccccc......................................................ccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccvccccccccccccccccccccccccccccccccccccccccccccc"
     ],
@@ -2804070,6 +2804070,48 @@
        "_look": "sheet:b2_c79.png",
        "condition": [
         "pd_mochi_berry"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Bookshelf",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(A copy of the Scarlet Book, on the shelf by the doors.)",
+         "(The Great Crater of Paldea: the survey team sets out in fine weather. Clouds hide the crater's floor, where a treasure is said to sleep.)",
+         "(Area Zero: plants, land and Pokemon unlike any seen outside. Strange symbols are carved into the ground where the team rests.)",
+         "(Ledges spiral down the crater's walls. Legends say gems or wondrous fruit wait in the depths, with a guardian.)",
+         "(Monsters of Area Zero: huge, savage beasts in the lower strata. A photo shows one like a Donphan - but far bigger, with great tusks.)",
+         "(Herba Mystica: herbs that fill you with strength. Wild Pokemon ate the ones the team planted, and grew huge - Titans.)",
+         "(At the very bottom: a cave of shining crystal, so bright it hurts the eyes. Perhaps that light is the guardian.)"
+        ]
+       },
+       "_look": "unseen",
+       "no_tag": true,
+       "condition": [
+        "world:paldea_story:scarlet"
+       ]
+      },
+      {
+       "text": "Bookshelf",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(A copy of the Violet Book, on the shelf by the doors.)",
+         "(The Great Crater of Paldea: the survey team sets out in fine weather. Clouds hide the crater's floor, where a treasure is said to sleep.)",
+         "(Area Zero: plants, land and Pokemon unlike any seen outside. Strange symbols are carved into the ground where the team rests.)",
+         "(Ledges spiral down the crater's walls. Legends say gems or wondrous fruit wait in the depths, with a guardian.)",
+         "(Monsters of Area Zero: strange, metallic beasts in the lower strata. A photo shows one like a Donphan - but made of iron, with treads.)",
+         "(Herba Mystica: herbs that fill you with strength. Wild Pokemon ate the ones the team planted, and grew huge - Titans.)",
+         "(At the very bottom: a cave of shining crystal, so bright it hurts the eyes. Perhaps that light is the guardian.)"
+        ]
+       },
+       "_look": "unseen",
+       "no_tag": true,
+       "condition": [
+        "world:paldea_story:violet"
        ]
       }
      ]
@@ -2805200,6 +2805242,41 @@
      {
       "trigger": "enter",
       "condition": [
+       "pd_nemona_dorm",
+       "not:pd_nemona_dorm_talk"
+      ],
+      "flag": "pd_nemona_dorm_talk",
+      "cast": [
+       {
+        "sheet": "pd_nemona.png",
+        "from": [
+         10,
+         10
+        ],
+        "to": [
+         10,
+         10
+        ],
+        "lines": [
+         "Nemona: Best. Battle. EVER! We're both Champions now - so from here on, we're rivals for real!",
+         "Nemona: Get some rest, okay? I'll come find you for a rematch!"
+        ],
+        "leave": [
+         11,
+         10
+        ]
+       },
+       {
+        "you": [],
+        "lines": [
+         "(You flop onto the bed. Victory Road is done - you're a Champion!)"
+        ]
+       }
+      ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
        "pd_professor",
        "not:pd_rested"
       ],
@@ -2805323,12 +2805400,45 @@
        "action": "EVENT",
        "event": {
         "lines": [
+         "Arven: Hey - is that the book? Another copy... Funny. I used to read mine every night, looking for my parent in it.",
+         "Arven: Now I just read it for the sandwiches they ate on the expedition. Keep that one safe, okay?"
+        ],
+        "flag": "pd_ud_book_arven"
+       },
+       "_look": "sheet:pd_arven.png",
+       "condition": [
+        "pd_arven_cafe",
+        "pd_ud_book_swap",
+        "not:pd_ud_book_arven",
+        {
+         "any": [
+          "has_item:SCARLET_BOOK",
+          "has_item:VIOLET_BOOK"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Arven",
+       "action": "EVENT",
+       "event": {
+        "lines": [
          "Arven: The Titans' lairs are on your map now. Let's find that Herba Mystica."
         ]
        },
        "_look": "sheet:pd_arven.png",
        "condition": [
-        "pd_arven_cafe"
+        "pd_arven_cafe",
+        {
+         "any": [
+          "not:pd_ud_book_swap",
+          "pd_ud_book_arven",
+          [
+           "not:has_item:SCARLET_BOOK",
+           "not:has_item:VIOLET_BOOK"
+          ]
+         ]
+        }
        ]
       }
      ]
@@ -2964518,11 +2964628,11 @@
      "cccccccccc........cccccccccc",
      "ccc..cccccc......cccccc..ccc",
      "ccc...cc.cc......cccc....ccc",
-     "cc....cc.cc.ccccc.cccc....cc",
+     "cc....cc.cc.NcccN.cccc....cc",
      "cc....c.......N....N......cc",
      "ccc..c................c..ccc",
      "cccccc................cccccc",
-     "cccccccc.............ccccccc",
+     "cccccccc......N......ccccccc",
      "cccccccc.............ccccccc",
      "ccccccccc..........ccccccccc",
      "ccccccc.c..........ccccccccc",
@@ -2964558,6 +2964668,32 @@
     "people": [
      [
       {
+       "text": "Journal",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(A journal.) The crystals here are tied to a being whose shell is made of hexagonal plates. I call what they do \"Terastallizing.\""
+        ]
+       },
+       "_look": "unseen",
+       "no_tag": true
+      }
+     ],
+     [
+      {
+       "text": "Journal",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(A journal.) My prototype Tera Orb won us funding, and a lab in the lighthouse near Cabo Poco. One day I'll come back down to the crater."
+        ]
+       },
+       "_look": "unseen",
+       "no_tag": true
+      }
+     ],
+     [
+      {
        "text": "Terminal",
        "action": "EVENT",
        "_look": "unseen",
@@ -2964581,6 +2964717,71 @@
       "action": "HEAL",
       "_look": "unseen",
       "no_tag": true
+     },
+     {
+      "text": "Warp panel",
+      "action": "EVENT",
+      "_look": "unseen",
+      "no_tag": true,
+      "event": {
+       "lines": [
+        "(A warp panel. Where to?)"
+       ],
+       "ask": "WARP TO?",
+       "travel_choices": [
+        {
+         "text": "Zero Gate",
+         "to": "PALDEA_WEST_THREE",
+         "land_floor": [
+          "zero_gate",
+          20,
+          16
+         ],
+         "requires": [
+          "pd_zero_gate"
+         ]
+        },
+        {
+         "text": "Research Station No. 2",
+         "to": "PALDEA_AREA_ZERO_LOWER",
+         "land_floor": [
+          "station2",
+          14,
+          13
+         ],
+         "requires": [
+          "pd_zero_lock2"
+         ]
+        },
+        {
+         "text": "Research Station No. 3",
+         "to": "PALDEA_AREA_ZERO_LOWER",
+         "land_floor": [
+          "station3",
+          14,
+          13
+         ],
+         "requires": [
+          "pd_zero_lock3"
+         ]
+        },
+        {
+         "text": "Research Station No. 4",
+         "to": "PALDEA_AREA_ZERO_DEPTHS",
+         "land_floor": [
+          "station4",
+          14,
+          13
+         ],
+         "requires": [
+          "pd_zero_lock4"
+         ]
+        }
+       ],
+       "cancel": [
+        "(You step off the panel.)"
+       ]
+      }
      }
     ],
     "edge_to": {},
@@ -2965835,10 +2966036,10 @@
      "cccccccccccccccccc..cccccc..cccccccccccccccc",
      "cccccccccccc.ccccc..cccccc..ccccc.cccccccccc",
      "cccccccccccc..ccc............ccc..cccccccccc",
-     "ccccccccccc....cc..N.........cc....ccccccccc",
+     "ccccccccccc.N..cN..N.........cc....ccccccccc",
      "cccccccccccc..N...................cccccccccc",
      "ccccccccccccccc................ccccccccccccc",
-     "ccccccccccccccc................ccccccccccccc",
+     "cccccccccccccccN...............ccccccccccccc",
      "cccccccccccccccc..............cccccccccccccc",
      "ccccccccccccc.c................c.ccccccccccc",
      "cc...........c..c............c.............c",
@@ -2965879,6 +2966080,32 @@
     },
     "signs": [],
     "people": [
+     [
+      {
+       "text": "Journal",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(A journal.) The Tera Project goes on! We move into the Zero Lab this month - a smaller team, and the crystals make every experiment unstable."
+        ]
+       },
+       "_look": "unseen",
+       "no_tag": true
+      }
+     ],
+     [
+      {
+       "text": "Journal",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(A journal.) The crystals' power frightens our backers, but if we can harness it... paradise is ours to make."
+        ]
+       },
+       "_look": "unseen",
+       "no_tag": true
+      }
+     ],
      {
       "text": "Bed",
       "action": "HEAL",
@@ -2965934,7 +2966161,72 @@
        ],
        "no_tag": true
       }
-     ]
+     ],
+     {
+      "text": "Warp panel",
+      "action": "EVENT",
+      "_look": "unseen",
+      "no_tag": true,
+      "event": {
+       "lines": [
+        "(A warp panel. Where to?)"
+       ],
+       "ask": "WARP TO?",
+       "travel_choices": [
+        {
+         "text": "Zero Gate",
+         "to": "PALDEA_WEST_THREE",
+         "land_floor": [
+          "zero_gate",
+          20,
+          16
+         ],
+         "requires": [
+          "pd_zero_gate"
+         ]
+        },
+        {
+         "text": "Research Station No. 1",
+         "to": "PALDEA_AREA_ZERO_UPPER",
+         "land_floor": [
+          "station1",
+          14,
+          13
+         ],
+         "requires": [
+          "pd_zero_lock1"
+         ]
+        },
+        {
+         "text": "Research Station No. 3",
+         "to": "PALDEA_AREA_ZERO_LOWER",
+         "land_floor": [
+          "station3",
+          14,
+          13
+         ],
+         "requires": [
+          "pd_zero_lock3"
+         ]
+        },
+        {
+         "text": "Research Station No. 4",
+         "to": "PALDEA_AREA_ZERO_DEPTHS",
+         "land_floor": [
+          "station4",
+          14,
+          13
+         ],
+         "requires": [
+          "pd_zero_lock4"
+         ]
+        }
+       ],
+       "cancel": [
+        "(You step off the panel.)"
+       ]
+      }
+     }
     ],
     "edge_to": {},
     "theme": "room",
@@ -2965952,10 +2966244,10 @@
      "cccccccccccccccccc..cccccc..cccccccccccccccc",
      "cccccccccccc.ccccc..cccccc..ccccc.cccccccccc",
      "cccccccccccc..ccc............ccc..cccccccccc",
-     "ccccccccccc....cc..N.........cc....ccccccccc",
+     "ccccccccccc.N..cN..N.........cc....ccccccccc",
      "cccccccccccc..N...................cccccccccc",
      "ccccccccccccccc................ccccccccccccc",
-     "ccccccccccccccc................ccccccccccccc",
+     "cccccccccccccccN...............ccccccccccccc",
      "cccccccccccccccc..............cccccccccccccc",
      "ccccccccccccc.c................c.ccccccccccc",
      "cc...........c..c............c.............c",
@@ -2965996,6 +2966288,66 @@
     },
     "signs": [],
     "people": [
+     [
+      {
+       "text": "Journal",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(A journal.) The time machine works - a Pokemon from the ancient past! I've named it Koraidon. What a gift."
+        ]
+       },
+       "_look": "unseen",
+       "no_tag": true,
+       "condition": [
+        "world:paldea_story:scarlet"
+       ]
+      },
+      {
+       "text": "Journal",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(A journal.) The time machine works - a Pokemon from the far future! I've named it Miraidon. What a gift."
+        ]
+       },
+       "_look": "unseen",
+       "no_tag": true,
+       "condition": [
+        "world:paldea_story:violet"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Journal",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(A journal.) More ancient Pokemon come through each day. The paradise in the book is almost real - the three of us, happy, forever."
+        ]
+       },
+       "_look": "unseen",
+       "no_tag": true,
+       "condition": [
+        "world:paldea_story:scarlet"
+       ]
+      },
+      {
+       "text": "Journal",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(A journal.) More future Pokemon come through each day. The paradise in the book is almost real - the three of us, happy, forever."
+        ]
+       },
+       "_look": "unseen",
+       "no_tag": true,
+       "condition": [
+        "world:paldea_story:violet"
+       ]
+      }
+     ],
      {
       "text": "Bed",
       "action": "HEAL",
@@ -2966021,7 +2966373,72 @@
        ],
        "no_tag": true
       }
-     ]
+     ],
+     {
+      "text": "Warp panel",
+      "action": "EVENT",
+      "_look": "unseen",
+      "no_tag": true,
+      "event": {
+       "lines": [
+        "(A warp panel. Where to?)"
+       ],
+       "ask": "WARP TO?",
+       "travel_choices": [
+        {
+         "text": "Zero Gate",
+         "to": "PALDEA_WEST_THREE",
+         "land_floor": [
+          "zero_gate",
+          20,
+          16
+         ],
+         "requires": [
+          "pd_zero_gate"
+         ]
+        },
+        {
+         "text": "Research Station No. 1",
+         "to": "PALDEA_AREA_ZERO_UPPER",
+         "land_floor": [
+          "station1",
+          14,
+          13
+         ],
+         "requires": [
+          "pd_zero_lock1"
+         ]
+        },
+        {
+         "text": "Research Station No. 2",
+         "to": "PALDEA_AREA_ZERO_LOWER",
+         "land_floor": [
+          "station2",
+          14,
+          13
+         ],
+         "requires": [
+          "pd_zero_lock2"
+         ]
+        },
+        {
+         "text": "Research Station No. 4",
+         "to": "PALDEA_AREA_ZERO_DEPTHS",
+         "land_floor": [
+          "station4",
+          14,
+          13
+         ],
+         "requires": [
+          "pd_zero_lock4"
+         ]
+        }
+       ],
+       "cancel": [
+        "(You step off the panel.)"
+       ]
+      }
+     }
     ],
     "edge_to": {},
     "theme": "room",
@@ -2967990,11 +2968407,11 @@
      "cccccccccc........cccccccccc",
      "ccc..cccc.c......cccccc.cccc",
      "ccc..............ccccc...ccc",
-     "cc....cc...c.cccc.cccc....cc",
+     "cc....cc...cNcccN.cccc....cc",
      "cc....c...cc.ccN...N......cc",
      "ccc..c....c.......cc..c..ccc",
      "cccccc...c.......c.cc.cccccc",
-     "ccccc....c...........ccccccc",
+     "ccccc....c....N......ccccccc",
      "ccccc....c........c....ccccc",
      "cccccc....c.......c...cccccc",
      "cccccc....c.......c...cccccc",
@@ -2968030,6 +2968447,66 @@
     "people": [
      [
       {
+       "text": "Journal",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(A journal, its pages torn.) Not enough hands, not enough time. He left not long after the boy was born. If only there were two of me."
+        ]
+       },
+       "_look": "unseen",
+       "no_tag": true,
+       "condition": [
+        "world:paldea_story:scarlet"
+       ]
+      },
+      {
+       "text": "Journal",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(A journal, its pages torn.) Not enough hands, not enough time. She left not long after the boy was born. If only there were two of me."
+        ]
+       },
+       "_look": "unseen",
+       "no_tag": true,
+       "condition": [
+        "world:paldea_story:violet"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Journal",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(A journal, its pages torn.) My new assistant is as sharp as I am. Work has doubled. A second Koraidon came through the machine - this one is aggressive."
+        ]
+       },
+       "_look": "unseen",
+       "no_tag": true,
+       "condition": [
+        "world:paldea_story:scarlet"
+       ]
+      },
+      {
+       "text": "Journal",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(A journal, its pages torn.) My new assistant is as sharp as I am. Work has doubled. A second Miraidon came through the machine - this one is aggressive."
+        ]
+       },
+       "_look": "unseen",
+       "no_tag": true,
+       "condition": [
+        "world:paldea_story:violet"
+       ]
+      }
+     ],
+     [
+      {
        "text": "Terminal",
        "action": "EVENT",
        "_look": "unseen",
@@ -2968053,6 +2968530,71 @@
       "action": "HEAL",
       "_look": "unseen",
       "no_tag": true
+     },
+     {
+      "text": "Warp panel",
+      "action": "EVENT",
+      "_look": "unseen",
+      "no_tag": true,
+      "event": {
+       "lines": [
+        "(A warp panel. Where to?)"
+       ],
+       "ask": "WARP TO?",
+       "travel_choices": [
+        {
+         "text": "Zero Gate",
+         "to": "PALDEA_WEST_THREE",
+         "land_floor": [
+          "zero_gate",
+          20,
+          16
+         ],
+         "requires": [
+          "pd_zero_gate"
+         ]
+        },
+        {
+         "text": "Research Station No. 1",
+         "to": "PALDEA_AREA_ZERO_UPPER",
+         "land_floor": [
+          "station1",
+          14,
+          13
+         ],
+         "requires": [
+          "pd_zero_lock1"
+         ]
+        },
+        {
+         "text": "Research Station No. 2",
+         "to": "PALDEA_AREA_ZERO_LOWER",
+         "land_floor": [
+          "station2",
+          14,
+          13
+         ],
+         "requires": [
+          "pd_zero_lock2"
+         ]
+        },
+        {
+         "text": "Research Station No. 3",
+         "to": "PALDEA_AREA_ZERO_LOWER",
+         "land_floor": [
+          "station3",
+          14,
+          13
+         ],
+         "requires": [
+          "pd_zero_lock3"
+         ]
+        }
+       ],
+       "cancel": [
+        "(You step off the panel.)"
+       ]
+      }
      }
     ],
     "edge_to": {},
@@ -3006009,8 +3006551,20 @@
      },
      "_look": "sheet:b2_c79.png",
      "condition": [
-      "pd_kt_caretaker"
+      "pd_kt_caretaker",
+      "not:pd_kt_ogerpon"
      ]
+    },
+    {
+     "text": "Caretaker",
+     "action": "EVENT",
+     "_look": "sheet:b2_c79.png",
+     "condition": [
+      "pd_kt_ogerpon"
+     ],
+     "event": {
+      "world": "kitakami_drive"
+     }
     }
    ],
    {
@@ -3009975,11 +3010529,11 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccc.....cc...cc..cc........ccccc........cccccccc...cc..cccccccccccccccccccccccccccccccccccccc..............cccccccc........ccccccccN.cccc.....cccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccc.ccccccccccccccccccccccccc......Nccccc.....cc.................cccc..........ccccc......c...cccccccccccccccccccccccccccccccccccc.............ccccccccc........ccccccccc..cccccccc.cccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccc..cc..cccccccccccccccccc.........cccc.cc.......................cc..............c....c.......cccccccccccccccccccccccccccccccccc............cccccccccc........cccccccccc...ccccc...ccc...cccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccc..........cccc.c.....N......................................cc........cccccccccccccccccccccccccccccccc............ccccccccccc....Nccccccccccc.....ccccccc.cc....cccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccc..........cccc.c............................................cc........cccccccccccccccccccccccccccccccc............ccccccccccc....Nccccccccccc.....ccccccc.cc....cccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccc.............ccc.....N..N..N..................c...........................cccccccccccccccccccccccccccccc...........cccccccccccc.....ccccccccccc......ccccccc........c.ccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccc......cccccccc....................................N................c...........................ccccccccccccccccccccccccccccc..........cccccccccccc....cccccccccccc........ccc............c.ccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccc......cccc........................c.....N.........ccc..........................................cccccccccccccccccccccccccccc.........ccccccccc.......cccccccccccc..........ccc.c.N........c.ccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccc.....ccccc...................................N..N.ccccccc......................................c.ccccccccccccccccccccccccccccccc...cccccccccc.....cccccccccccccc......cc..ccc.c..........c.ccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc.....ccccc...................................N....ccccccc......................................c.ccccccccccccccccccccccccccccccc...cccccccccc.....cccccccccccccc......cc..ccc.c..........c.ccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc.....cccccc.........................................Ncccccc.....................................c...cccccccccccccccccccccc....ccccccccccccccc.....cccccccccccccc...........cccccc.........c.ccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc.....cccccc.............................N...........cccccc..................................ccc.c.....ccccccccc.cccccccccc../.......ccccccccc....cccccccccccccc............ccccccc........./ccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc.....cccccc.........................c..........!........ccc...................................cc.c......cccccc...cccc..cc..cc/c..cccccccccccc.....ccccccccccc...............cccccccc......../ccccccccccccccccccccc",
@@ -3009989,7 +3010543,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccc....ccccc............................c...cc........cc.....................................cc.....c...................................ccc....................^cccccccccccccccc^^..ccccccc......ccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc.....cccc.............................ccc.ccc...............................................c.....c...................................cccc..................^ccccccccccccccccccc^...cccccc.....ccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc.......cc.............................ccc..cc...............................................c.....c..................................N.cccc.................^cccccccccccccccccccc^...Ncccc.....ccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccc...ccc................................c..........................................................c..................................ccccccc.................^ccccccccccccccccccccc^...cccc....cccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc...ccc................................c.............................................N..N.........c..................................ccccccc.................^ccccccccccccccccccccc^...cccc....cccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccc...cccccc..............................c.cc......................................................c..................................ccccccccc................ccccccccccccccccccccccc^..ccccc..ccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccc..cccccc...............................c........................................................c...................................ccccccccc..............c.cccccccccccccccccccccccc^..ccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccc...............................c.cc....................................................c.....................................cccccccc...............cccccccccccccccccccccccccc^..ccccc.cc.ccccccccccccccccccc",
@@ -3010236,6 +3010790,36 @@
     }
    },
    {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_kt_apple_hills_37",
+    "event": {
+     "lines": [
+      "You found Super Potion!"
+     ],
+     "gift_item": {
+      "SUPER_POTION": 1
+     },
+     "flag": "pd_kt_apple_hills_37"
+    }
+   },
+   {
+    "text": "Villager",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Villager: Mochi... mochi..."
+     ]
+    },
+    "_look": "sheet:b2_c64.png",
+    "condition": [
+     "pd_mochi_friends",
+     "not:pd_mochi_pecharunt"
+    ]
+   },
+   {
     "text": "Pecharunt",
     "action": "EVENT",
     "color": "RED",
@@ -3010276,132 +3010860,6 @@
      }
     }
    },
-   {
-    "text": "Item ball",
-    "action": "EVENT",
-    "no_tag": true,
-    "_look": "sheet:b2_item_ball.png",
-    "flag_condition": "not pd_kt_apple_hills_37",
-    "event": {
-     "lines": [
-      "You found Super Potion!"
-     ],
-     "gift_item": {
-      "SUPER_POTION": 1
-     },
-     "flag": "pd_kt_apple_hills_37"
-    }
-   },
-   {
-    "text": "Villager",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "Villager: Mochi... mochi..."
-     ]
-    },
-    "_look": "sheet:b2_c64.png",
-    "condition": [
-     "pd_mochi_friends",
-     "not:pd_mochi_pecharunt"
-    ]
-   },
-   [
-    {
-     "text": "Kieran",
-     "action": "EVENT",
-     "_look": "sheet:g5_kieran.png",
-     "event": {
-      "flag": "pd_kt_kieran4",
-      "heal": true,
-      "battle": {
-       "name": "Kieran",
-       "class": "PKMN_TRAINER",
-       "sprite": "kieran.png",
-       "team": [
-        193,
-        207,
-        845,
-        1011,
-        61
-       ],
-       "levels": [
-        26,
-        25,
-        25,
-        26,
-        28
-       ],
-       "is_boss_battle": true,
-       "rewards": {
-        "balls": 6
-       },
-       "dialogue": {
-        "player_won": [
-         "Kieran: ...Why? Why is it always you?",
-         "(Kieran slams his fist into the monument's stone fencepost. A faint purple mist seeps out of it...)"
-        ],
-        "player_lost": [
-         "Kieran: The mask stays with me."
-        ]
-       }
-      }
-     },
-     "_from_event": "kitakami_kieran_4",
-     "condition": [
-      "pd_kt_kieran4_on",
-      "not:pd_kt_kieran4",
-      "not:beat_paldea_champion"
-     ]
-    },
-    {
-     "text": "Kieran",
-     "action": "EVENT",
-     "_look": "sheet:g5_kieran.png",
-     "event": {
-      "flag": "pd_kt_kieran4",
-      "heal": true,
-      "battle": {
-       "name": "Kieran",
-       "class": "PKMN_TRAINER",
-       "sprite": "kieran.png",
-       "team": [
-        469,
-        207,
-        845,
-        1011,
-        62
-       ],
-       "levels": [
-        68,
-        66,
-        65,
-        69,
-        71
-       ],
-       "is_boss_battle": true,
-       "rewards": {
-        "balls": 6
-       },
-       "dialogue": {
-        "player_won": [
-         "Kieran: ...Why? Why is it always you?",
-         "(Kieran slams his fist into the monument's stone fencepost. A faint purple mist seeps out of it...)"
-        ],
-        "player_lost": [
-         "Kieran: The mask stays with me."
-        ]
-       }
-      }
-     },
-     "_from_event": "kitakami_kieran_4_strong",
-     "condition": [
-      "pd_kt_kieran4_on",
-      "not:pd_kt_kieran4",
-      "beat_paldea_champion"
-     ]
-    }
-   ],
    {
     "text": "Villager",
     "action": "EVENT",
@@ -3010550,119 +3011008,6 @@
      ]
     }
    ],
-   [
-    {
-     "text": "Carmine",
-     "action": "EVENT",
-     "_look": "sheet:g5_carmine.png",
-     "event": {
-      "flag": "pd_kt_carmine4",
-      "heal": true,
-      "battle": {
-       "name": "Carmine",
-       "class": "PKMN_TRAINER",
-       "sprite": "carmine.png",
-       "team": [
-        262,
-        877,
-        542,
-        38,
-        1013
-       ],
-       "levels": [
-        33,
-        33,
-        34,
-        34,
-        35
-       ],
-       "is_boss_battle": true,
-       "rewards": {
-        "balls": 6
-       },
-       "dialogue": {
-        "player_won": [
-         "Carmine: Ha... you two really are something. Look after Ogerpon, OK?",
-         "Carmine: Come on - back to Mossui. Everyone's waiting."
-        ],
-        "player_lost": [
-         "Carmine: Kitakami's toughest wins again!"
-        ]
-       }
-      }
-     },
-     "_from_event": "kitakami_carmine_4",
-     "condition": [
-      "pd_kt_masks",
-      "party_has:1017",
-      "not:pd_kt_carmine4",
-      "not:beat_paldea_champion"
-     ]
-    },
-    {
-     "text": "Carmine",
-     "action": "EVENT",
-     "_look": "sheet:g5_carmine.png",
-     "event": {
-      "flag": "pd_kt_carmine4",
-      "heal": true,
-      "battle": {
-       "name": "Carmine",
-       "class": "PKMN_TRAINER",
-       "sprite": "carmine.png",
-       "team": [
-        262,
-        877,
-        542,
-        38,
-        1013
-       ],
-       "levels": [
-        70,
-        71,
-        72,
-        72,
-        74
-       ],
-       "is_boss_battle": true,
-       "rewards": {
-        "balls": 6
-       },
-       "dialogue": {
-        "player_won": [
-         "Carmine: Ha... you two really are something. Look after Ogerpon, OK?",
-         "Carmine: Come on - back to Mossui. Everyone's waiting."
-        ],
-        "player_lost": [
-         "Carmine: Kitakami's toughest wins again!"
-        ]
-       }
-      }
-     },
-     "_from_event": "kitakami_carmine_4_strong",
-     "condition": [
-      "pd_kt_masks",
-      "party_has:1017",
-      "not:pd_kt_carmine4",
-      "beat_paldea_champion"
-     ]
-    },
-    {
-     "text": "Carmine",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "Carmine: Bring Ogerpon along - I want to battle the both of you!"
-      ]
-     },
-     "_look": "sheet:g5_carmine.png",
-     "condition": [
-      "pd_kt_masks",
-      "not:party_has:1017",
-      "not:pd_kt_carmine4"
-     ]
-    }
-   ],
    {
     "text": "Villager",
     "action": "EVENT",
@@ -3010783,6 +3011128,215 @@
      "flag": "pd_kt_apple_hills_3"
     }
    },
+   [
+    {
+     "text": "Carmine",
+     "action": "EVENT",
+     "_look": "sheet:g5_carmine.png",
+     "event": {
+      "flag": "pd_kt_carmine4",
+      "heal": true,
+      "battle": {
+       "name": "Carmine",
+       "class": "PKMN_TRAINER",
+       "sprite": "carmine.png",
+       "team": [
+        262,
+        877,
+        542,
+        38,
+        1013
+       ],
+       "levels": [
+        33,
+        33,
+        34,
+        34,
+        35
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 6
+       },
+       "dialogue": {
+        "player_won": [
+         "Carmine: Ha... you two really are something. Look after Ogerpon, OK?",
+         "Carmine: Come on - back to Mossui. Everyone's waiting."
+        ],
+        "player_lost": [
+         "Carmine: Kitakami's toughest wins again!"
+        ]
+       }
+      }
+     },
+     "_from_event": "kitakami_carmine_4",
+     "condition": [
+      "pd_kt_masks",
+      "party_has:1017",
+      "not:pd_kt_carmine4",
+      "not:beat_paldea_champion"
+     ]
+    },
+    {
+     "text": "Carmine",
+     "action": "EVENT",
+     "_look": "sheet:g5_carmine.png",
+     "event": {
+      "flag": "pd_kt_carmine4",
+      "heal": true,
+      "battle": {
+       "name": "Carmine",
+       "class": "PKMN_TRAINER",
+       "sprite": "carmine.png",
+       "team": [
+        262,
+        877,
+        542,
+        38,
+        1013
+       ],
+       "levels": [
+        70,
+        71,
+        72,
+        72,
+        74
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 6
+       },
+       "dialogue": {
+        "player_won": [
+         "Carmine: Ha... you two really are something. Look after Ogerpon, OK?",
+         "Carmine: Come on - back to Mossui. Everyone's waiting."
+        ],
+        "player_lost": [
+         "Carmine: Kitakami's toughest wins again!"
+        ]
+       }
+      }
+     },
+     "_from_event": "kitakami_carmine_4_strong",
+     "condition": [
+      "pd_kt_masks",
+      "party_has:1017",
+      "not:pd_kt_carmine4",
+      "beat_paldea_champion"
+     ]
+    },
+    {
+     "text": "Carmine",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Carmine: Bring Ogerpon along - I want to battle the both of you!"
+      ]
+     },
+     "_look": "sheet:g5_carmine.png",
+     "condition": [
+      "pd_kt_masks",
+      "not:party_has:1017",
+      "not:pd_kt_carmine4"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Kieran",
+     "action": "EVENT",
+     "_look": "sheet:g5_kieran.png",
+     "event": {
+      "flag": "pd_kt_kieran4",
+      "heal": true,
+      "battle": {
+       "name": "Kieran",
+       "class": "PKMN_TRAINER",
+       "sprite": "kieran.png",
+       "team": [
+        193,
+        207,
+        845,
+        1011,
+        61
+       ],
+       "levels": [
+        26,
+        25,
+        25,
+        26,
+        28
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 6
+       },
+       "dialogue": {
+        "player_won": [
+         "Kieran: ...Why? Why is it always you?",
+         "(Kieran slams his fist into the monument's stone fencepost. A faint purple mist seeps out of it...)"
+        ],
+        "player_lost": [
+         "Kieran: The mask stays with me."
+        ]
+       }
+      }
+     },
+     "_from_event": "kitakami_kieran_4",
+     "condition": [
+      "pd_kt_kieran4_on",
+      "not:pd_kt_kieran4",
+      "not:beat_paldea_champion"
+     ]
+    },
+    {
+     "text": "Kieran",
+     "action": "EVENT",
+     "_look": "sheet:g5_kieran.png",
+     "event": {
+      "flag": "pd_kt_kieran4",
+      "heal": true,
+      "battle": {
+       "name": "Kieran",
+       "class": "PKMN_TRAINER",
+       "sprite": "kieran.png",
+       "team": [
+        469,
+        207,
+        845,
+        1011,
+        62
+       ],
+       "levels": [
+        68,
+        66,
+        65,
+        69,
+        71
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 6
+       },
+       "dialogue": {
+        "player_won": [
+         "Kieran: ...Why? Why is it always you?",
+         "(Kieran slams his fist into the monument's stone fencepost. A faint purple mist seeps out of it...)"
+        ],
+        "player_lost": [
+         "Kieran: The mask stays with me."
+        ]
+       }
+      }
+     },
+     "_from_event": "kitakami_kieran_4_strong",
+     "condition": [
+      "pd_kt_kieran4_on",
+      "not:pd_kt_kieran4",
+      "beat_paldea_champion"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -3012238,14 +3012792,238 @@
     }
    }
   },
+  "barred": [
+   {
+    "tiles": [
+     [
+      131,
+      41
+     ],
+     [
+      132,
+      41
+     ],
+     [
+      133,
+      41
+     ],
+     [
+      131,
+      42
+     ],
+     [
+      132,
+      42
+     ],
+     [
+      133,
+      42
+     ],
+     [
+      131,
+      43
+     ],
+     [
+      132,
+      43
+     ],
+     [
+      133,
+      43
+     ],
+     [
+      131,
+      44
+     ],
+     [
+      132,
+      44
+     ],
+     [
+      133,
+      44
+     ],
+     [
+      131,
+      45
+     ],
+     [
+      132,
+      45
+     ],
+     [
+      133,
+      45
+     ]
+    ],
+    "look": "prop:sv_loyal_monument",
+    "flag": "pd_kt_monument_broken",
+    "on_bump": {
+     "lines": [
+      "(The Loyal Three Monument. Statues of Okidogi, Munkidori and Fezandipiti stand over their resting place.)"
+     ]
+    }
+   },
+   {
+    "tiles": [
+     [
+      131,
+      41
+     ],
+     [
+      132,
+      41
+     ],
+     [
+      133,
+      41
+     ],
+     [
+      131,
+      42
+     ],
+     [
+      132,
+      42
+     ],
+     [
+      133,
+      42
+     ],
+     [
+      131,
+      43
+     ],
+     [
+      132,
+      43
+     ],
+     [
+      133,
+      43
+     ],
+     [
+      131,
+      44
+     ],
+     [
+      132,
+      44
+     ],
+     [
+      133,
+      44
+     ],
+     [
+      131,
+      45
+     ],
+     [
+      132,
+      45
+     ],
+     [
+      133,
+      45
+     ]
+    ],
+    "look": "prop:sv_loyal_rubble",
+    "when": {
+     "condition": [
+      "pd_kt_monument_broken"
+     ]
+    },
+    "flag": "pd_kt_monument_fixed",
+    "on_bump": {
+     "lines": [
+      "(All that's left of the Loyal Three Monument is broken stone.)"
+     ]
+    }
+   },
+   {
+    "tiles": [
+     [
+      131,
+      41
+     ],
+     [
+      132,
+      41
+     ],
+     [
+      133,
+      41
+     ],
+     [
+      131,
+      42
+     ],
+     [
+      132,
+      42
+     ],
+     [
+      133,
+      42
+     ],
+     [
+      131,
+      43
+     ],
+     [
+      132,
+      43
+     ],
+     [
+      133,
+      43
+     ],
+     [
+      131,
+      44
+     ],
+     [
+      132,
+      44
+     ],
+     [
+      133,
+      44
+     ],
+     [
+      131,
+      45
+     ],
+     [
+      132,
+      45
+     ],
+     [
+      133,
+      45
+     ]
+    ],
+    "look": "prop:sv_loyal_monument",
+    "when": {
+     "condition": [
+      "pd_kt_monument_fixed"
+     ]
+    },
+    "on_bump": {
+     "lines": [
+      "(The Loyal Three Monument, rebuilt - every scratch and mark just as it was.)"
+     ]
+    }
+   }
+  ],
   "scenes": [
    {
     "trigger": {
      "zone": [
-      85,
-      28,
-      99,
-      42
+      120,
+      36,
+      132,
+      48
      ]
     },
     "condition": [
@@ -3012256,16 +3013034,29 @@
     "flag": "pd_kt_kieran4_on",
     "cast": [
      {
+      "you": [
+       [
+        126,
+        42
+       ]
+      ],
+      "face": "r"
+     },
+     {
       "sheet": "sheet:g5_kieran.png",
       "from": [
-       92,
-       29
+       130,
+       42
       ],
-      "to": "player",
+      "to": [
+       130,
+       42
+      ],
       "lines": [
        "Kieran: Don't come any closer. Ogerpon was supposed to be MY friend.",
        "Kieran: If I beat you, the mask stays with me!"
       ],
+      "face": "l",
       "stay": true,
       "then": "event:kitakami_kieran_4"
      }
@@ -3012274,10 +3013065,10 @@
    {
     "trigger": {
      "zone": [
-      85,
-      28,
-      99,
-      42
+      120,
+      36,
+      132,
+      48
      ]
     },
     "condition": [
@@ -3012288,16 +3013079,29 @@
     "flag": "pd_kt_kieran4_on",
     "cast": [
      {
+      "you": [
+       [
+        126,
+        42
+       ]
+      ],
+      "face": "r"
+     },
+     {
       "sheet": "sheet:g5_kieran.png",
       "from": [
-       92,
-       29
+       130,
+       42
       ],
-      "to": "player",
+      "to": [
+       130,
+       42
+      ],
       "lines": [
        "Kieran: Don't come any closer. Ogerpon was supposed to be MY friend.",
        "Kieran: If I beat you, the mask stays with me!"
       ],
+      "face": "l",
       "stay": true,
       "then": "event:kitakami_kieran_4_strong"
      }
@@ -3012306,10 +3013110,10 @@
    {
     "trigger": {
      "zone": [
-      83,
-      26,
-      101,
-      44
+      117,
+      33,
+      135,
+      51
      ]
     },
     "condition": [
@@ -3012319,47 +3013123,58 @@
     "flag": "pd_kt_loyal_wake",
     "cast": [
      {
+      "you": [
+       [
+        132,
+        47
+       ]
+      ],
+      "face": "u"
+     },
+     {
       "sheet": "sheet:g5_kieran.png",
       "from": [
-       92,
-       29
+       130,
+       42
       ],
-      "to": "player",
+      "to": [
+       133,
+       47
+      ],
+      "face": "l",
       "lines": [
+       "(Kieran slams his fist into one of the monument's stone fenceposts. A faint purple mist seeps out of it...)",
        "Kieran: ...Here. Take the stupid mask. I don't want it anymore."
       ],
       "leave": [
-       92,
-       43
+       118,
+       47
       ]
      },
      {
       "you": [],
       "face": "u",
-      "look": [
-       92,
-       27
-      ],
       "shake": 1600,
       "lines": [
        "(A low rumble comes from the Loyal Three Monument...)",
        "(The ground shakes harder and harder -)",
        "(- and a pillar of purple light bursts from the monument, straight up into the sky!)"
-      ]
+      ],
+      "set_flag": "pd_kt_monument_broken"
      },
      {
       "sheet": "mon:1014",
       "from": [
-       91,
-       27
+       132,
+       42
       ],
       "path": [
        [
-        91,
-        27
+        132,
+        42
        ]
       ],
-      "face": "d",
+      "face": "l",
       "stay": true,
       "cry": 1014,
       "lines": [
@@ -3012369,16 +3013184,16 @@
      {
       "sheet": "mon:1015",
       "from": [
-       92,
-       26
+       132,
+       43
       ],
       "path": [
        [
-        92,
-        26
+        132,
+        43
        ]
       ],
-      "face": "d",
+      "face": "l",
       "stay": true,
       "cry": 1015,
       "lines": [
@@ -3012389,16 +3013204,16 @@
      {
       "sheet": "mon:1016",
       "from": [
-       93,
-       27
+       132,
+       44
       ],
       "path": [
        [
-        93,
-        27
+        132,
+        44
        ]
       ],
-      "face": "d",
+      "face": "l",
       "stay": true,
       "cry": 1016,
       "lines": [
@@ -3012409,10 +3013224,14 @@
      {
       "sheet": "sheet:g5_carmine.png",
       "from": [
-       92,
-       45
+       122,
+       47
       ],
-      "to": "player",
+      "to": [
+       131,
+       47
+      ],
+      "face": "u",
       "stay": true,
       "lines": [
        "Carmine: What was that light?! ...No way. The Loyal Three? They're ALIVE?!",
@@ -3012420,24 +3013239,14 @@
       ]
      },
      {
-      "as": 2,
+      "as": 3,
       "lines": [
        "(The Loyal Three mutter among themselves... then turn and race off towards Kitakami Hall!)"
       ],
       "leave_path": [
        [
-        122,
-        27
-       ]
-      ]
-     },
-     {
-      "as": 3,
-      "concurrent": true,
-      "leave_path": [
-       [
-        122,
-        27
+        162,
+        43
        ]
       ]
      },
@@ -3012446,21 +3013255,79 @@
       "concurrent": true,
       "leave_path": [
        [
-        122,
-        27
+        162,
+        43
        ]
       ]
      },
      {
       "as": 5,
+      "concurrent": true,
+      "leave_path": [
+       [
+        162,
+        43
+       ]
+      ]
+     },
+     {
+      "as": 6,
       "lines": [
        "Carmine: Kitakami Hall... Grandpa's there! Come on - we've got to warn the caretaker!"
       ],
       "leave_path": [
        [
-        92,
-        49
+        118,
+        47
        ]
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      120,
+      36,
+      132,
+      48
+     ]
+    },
+    "condition": [
+     "pd_kt_monument_fixed",
+     "not:pd_kt_monument_seen"
+    ],
+    "flag": "pd_kt_monument_seen",
+    "cast": [
+     {
+      "you": [
+       [
+        132,
+        47
+       ]
+      ],
+      "face": "u"
+     },
+     {
+      "sheet": "sheet:b2_c79.png",
+      "from": [
+       135,
+       47
+      ],
+      "to": [
+       133,
+       47
+      ],
+      "face": "u",
+      "lines": [
+       "Caretaker: Ohhh... would you just look! Thanks to the \"We Love Loyalty Plaza\" drive, the old monument's reborn!",
+       "Caretaker: They copied every scratch and mark - you'd never know it isn't the very same stone!",
+       "Caretaker: Just what the village needed... to bring in more tourists for their photos! Hurray! Hurray!",
+       "Caretaker: Hmm... perhaps my next goal should be a stylish cafe at Loyalty Plaza..."
+      ],
+      "leave": [
+       146,
+       47
       ]
      }
     ]
@@ -3012514,11 +3013381,11 @@
       "sheet": "mon:1025",
       "from": [
        92,
-       28
+       29
       ],
       "to": [
        92,
-       28
+       29
       ],
       "lines": [
        "(Pecharunt floats above the Loyal Three's statues, giggling.)",
@@ -3049125,7 +3049992,6 @@
         ],
         "lines": [
          "Briar: You're up! I've been writing all night - here, the first copy of my book. The Hidden Treasure of Area Zero, by Briar!",
-         "(You received Briar's book!)",
          "Briar: And news from the Terarium: Pokemon glowing with Stellar energy have turned up in the biomes!",
          "Briar: Oh, and someone was asking for you at the front gate. A man in a coat... I didn't catch his name."
         ]
@@ -3049142,7 +3050008,12 @@
         ],
         "lines": [
          "Carmine: Kieran's sleeping it off. He said to say... thanks. Sort of."
-        ]
+        ],
+        "event": {
+         "gift_item": {
+          "BRIARS_BOOK": 1
+         }
+        }
        }
       ]
      }
@@ -3076788,7 +3077659,7 @@
    "cccccc....ccccccc......ccc.cccc.......cccccccccccccc.............c.....................cc...................ccc....c.........cc.ccccccccccccccccccccccccoccccccccoo.....oooooc....c.cc......................cc",
    "cccccc...cccccccc......ccc..ccc.......ccccccccccccc................................................c.cc.cc...cc.c....c..ccc..c...cccccccccccccccccccccccocc....cooo.....oooooc....c.cc.c....................cc",
    "cccccc.ccccccccc..<.cc.cc...ccc.......ccccccccccccc..................................................c..cccc..cccc.ccccc.c.......cccccccccccccccccccccccooc.cc.cooo......ooooccccc...c.c....................cc",
-   "cccccc.ccccccccccccccc.c....cccc.......ccccccccccccc/...................................................ccccc..ccccccccc.........cccccccccccccccccccccccooccc...co.......oooooc.......cc.......<............cc",
+   "cccccc.ccccccccccccccc.c....cccc.......ccccccccccccc/...................................................ccccc..ccccccccc.........cccccccccccccccccccccccooccc...co.N.....oooooc.......cc.......<............cc",
    "cccccc....cccccccccccc......c..........ccccccccccccc.c.................................................ccccc...ccc..ccccc........cccccccccccccccccccccccoccccc..co.......ooooc......c.c........./........c..cc",
    "cccccc......ccccccccc.......c...c.......ccccccccccc.<c...............................................ccccccccc.ccc.ccccc..........ccccccccccccccccccccccoccccc..co........oooc....c./.......cccc............cc",
    "cccccc......ccccccc........c...<........ccccccccccc..ccc..................c............................ccccccc.cc..cccc...........ccccccccccccccccccccccoccccc..co........cooc....Nc..........cc..c.........cc",
@@ -3077052,6 +3077923,86 @@
      "flag": "pd_ud_lower_3"
     }
    },
+   [
+    {
+     "text": "Professor",
+     "action": "EVENT",
+     "_look": "sheet:pd_sada.png",
+     "condition": [
+      "pd_ud_done",
+      "has_item:BRIARS_BOOK",
+      "not:pd_ud_book_swap",
+      "world:paldea_story:scarlet"
+     ],
+     "event": {
+      "lines": [
+       "Professor: ...You came back. That book - Briar's? May I read it? I'd like to know what she found down here.",
+       "Professor: In return, take this. Another copy of the book that started it all - the one my double treasured.",
+       "(You handed over BRIAR'S BOOK.)"
+      ],
+      "take_item": {
+       "BRIARS_BOOK": 1
+      },
+      "gift_item": {
+       "SCARLET_BOOK": 1
+      },
+      "flag": "pd_ud_book_swap"
+     }
+    },
+    {
+     "text": "Professor",
+     "action": "EVENT",
+     "_look": "sheet:pd_turo.png",
+     "condition": [
+      "pd_ud_done",
+      "has_item:BRIARS_BOOK",
+      "not:pd_ud_book_swap",
+      "world:paldea_story:violet"
+     ],
+     "event": {
+      "lines": [
+       "Professor: ...You came back. That book - Briar's? May I read it? I'd like to know what she found down here.",
+       "Professor: In return, take this. Another copy of the book that started it all - the one my double treasured.",
+       "(You handed over BRIAR'S BOOK.)"
+      ],
+      "take_item": {
+       "BRIARS_BOOK": 1
+      },
+      "gift_item": {
+       "VIOLET_BOOK": 1
+      },
+      "flag": "pd_ud_book_swap"
+     }
+    },
+    {
+     "text": "Professor",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Professor: Briar writes the way the old explorers did... with wonder. Thank you."
+      ]
+     },
+     "_look": "sheet:pd_sada.png",
+     "condition": [
+      "pd_ud_book_swap",
+      "world:paldea_story:scarlet"
+     ]
+    },
+    {
+     "text": "Professor",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Professor: Briar writes the way the old explorers did... with wonder. Thank you."
+      ]
+     },
+     "_look": "sheet:pd_turo.png",
+     "condition": [
+      "pd_ud_book_swap",
+      "world:paldea_story:violet"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
