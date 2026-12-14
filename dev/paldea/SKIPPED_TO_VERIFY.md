@@ -884,4 +884,14 @@ Still to verify:
 - The five Team Star flashbacks are in our own words, after Scarlet's. They play when you talk to the boss after their base, not by themselves straight after the Starmobile. The bully is the Kalos schoolboy sheet. Verify the wording and the timing against Scarlet at the final pass.
 - The Way Home credits are our own short roll: a card per story, the people of each, you, your friends and your team walking along the bottom. They are not Scarlet's staff roll. Jordan chose this 12-13.
 - Rika and Poppy meet you near Alfornada Gym's door. In our game Tulip's badge is given at her court outside, so the scene waits until you come back by the door.
-- Still to do in F12: the Ruchbah gathering, Clive's machines, the Ryme concert, the lab scenes, the dorm return, the schoolyard night, the Scarlet Book and Booster Energy items, Station 4, Kitakami's festival, Grandma's house, the shrine breaking, the style cards, the Journal markers.
+- (Part 2 below takes some of these.)
+
+## F12 part 2 (12-14, paldea-2): Arven's and Grandpa's memories, the festival, Ryme's crowd, the style cards
+- Rika and Poppy now walk you a few steps out from Alfornada Gym's door and stand on the path in front of it, in view while they speak.
+- Arven's memory plays at the lighthouse before his battle. It is in our own words: the lab, Maschiff, a screen with the Professor's message. Maschiff is drawn by its party icon, because assets/graphics/dungeon/followers/942.png is another Pokemon (for Sprites).
+- Grandpa's true tale is a flashback now: Ogerpon, the man of the mountain and the Loyal Three, in our own words. The man is the Kalos hiker sheet.
+- The Mask Festival: three stall keepers (candy apples, masks, noodles) and eight wandering villagers at Kitakami Hall, from the festival's start till you go home to sleep. Black 2 townsfolk sheets; their places are ours. The lanterns and the festival's music (mask_festival) are still not in.
+- Ryme's concert: eight fans before her stage, bouncing, from her test's end till her battle is over, and the lights-down lines as you walk up. The fans' places and sheets are ours. Scarlet's concert is a staged show with lights.
+- The Teal Style Card (from Grandma, with the festival clothes) and the Indigo Style Card (from Cyrano, with the uniform) are key items now. Wearing outfits is not in our game.
+- Mabosstiff in the Titan dens is 943 now (it was 942, Maschiff).
+- Still to do in F12: the Ruchbah gathering and Clive's machines (what Scarlet shows there is to be checked), the dorm return, the schoolyard night (the night tint is outdoors only and the schoolyard is a room: needs region/systems), the Scarlet Book (where Scarlet gives it is to be checked), the Booster Energy (needs Protosynthesis and Quark Drive in battle first), Station 4, Grandma's house (no room in the file), the shrine breaking, the Journal markers.
