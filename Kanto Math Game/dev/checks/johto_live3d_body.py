@@ -250,11 +250,19 @@ while _time.time() - _t0 < 2.6:
     _n = (getattr(t, "_live_key", None) or (0, 0, ""))[2].split("/")[-1]
     if not _seen or _seen[-1] != _n:
         _seen.append(_n)
+        if _n == "T24GYM0101_w3.png":   # (half way: the switch half turned, the pipe on its way up)
+            pygame.image.save(g.screen, "dev/checks/out/johto_cianwood_switch.png")
     _time.sleep(0.02)
 check(story.story_flags.get("cianwood_gym_waterfall_off") and str(_k0).endswith("T24GYM0101.png")
       and _seen == ["T24GYM0101_w%d.png" % k for k in range(1, 6)] + ["T24GYM0101_off.png"],
       f"...the waterfall stops and the live scene plays the pipe rising, then rests stopped ({_k0} -> {_seen})")
 check(all(live3d.scene_of(g, "ss_ground/T24GYM0101_w%d.png" % k, None, True) is not None for k in range(1, 6)), "...its five in-between scenes are there")
+import numpy as _np   # (#150, 12-14: the switch spins one turn on its axle as the winch goes - SoulSilver's a/1/0/6 #150 - back at rest after)
+_s0 = _np.load("assets/3d/johto/T24GYM0101.npz"); _s3 = _np.load("assets/3d/johto/T24GYM0101_w3.npz"); _sf = _np.load("assets/3d/johto/T24GYM0101_off.npz")
+_spin = [k for k in _s0.files if k.startswith("v") and k in _s3.files and _s0[k].shape == _s3[k].shape and len(_s0[k]) < 200
+         and _np.abs(_s0[k][:, :3].mean(0) - _s3[k][:, :3].mean(0)).max() < 0.05 and _np.abs(_s0[k][:, :3] - _s3[k][:, :3]).max() > 0.5]
+check(len(_spin) == 1 and any(_sf[k].shape == _s0[_spin[0]].shape and _np.allclose(_sf[k], _s0[_spin[0]]) for k in _sf.files if k.startswith("v")),
+      f"...and the switch turns as it goes: half round in the middle scene, about its own middle, at rest again once stopped ({_spin})")
 g.walk_town_room = None
 t = town("CIANWOOD_CITY", "gym")
 check(t._live() and t._live_key[2].endswith("T24GYM0101_off.png") and not getattr(t, "_pic_play", None), "...come back later: stopped at once, nothing played again")
