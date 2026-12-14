@@ -419,6 +419,7 @@ APRICORN_BALL = {"RED_APRICORN": "LEVEL_BALL", "BLU_APRICORN": "LURE_BALL", "YLW
                  "PNK_APRICORN": "LOVE_BALL", "WHT_APRICORN": "FAST_BALL", "BLK_APRICORN": "HEAVY_BALL"}
 APRICORNS = {k: {"price": 40, "text": f"A {k.split('_')[0].title().replace('Blu', 'Blue').replace('Ylw', 'Yellow').replace('Grn', 'Green').replace('Pnk', 'Pink').replace('Wht', 'White').replace('Blk', 'Black')} Apricorn. Kurt in Azalea Town makes it into a {APRICORN_BALL[k].replace('_', ' ').title()}."}
              for k in APRICORN_BALL}
+APRICORNS["POWDER_JAR"] = {"text": "A jar for Berry Powder, made with the Berry crusher upstairs in Pokemon Centers. Cerulean's Berry Powder man trades it for medicine."}
 APRICORNS["EXPN_CARD"] = {"text": "A card for the Pokegear radio: it picks up Kanto's stations, the Poke Flute channel too. From Lavender's Radio Tower."}
 APRICORNS["RADIO_CARD"] = {"text": "A card for the Pokegear: it lets you listen to the radio. Won in Goldenrod's Radio Tower quiz."}
 APRICORNS["POKEGEAR"] = {"text": "Mom's gift: a phone (and, with its cards, a Town Map and a radio). Open it from the MENU."}
@@ -994,6 +995,7 @@ STORY_TEXT = {
     "SUITE_KEY": "The key to a lakeside suite at Valor Lakefront. Its owner must be looking for it.",   # (Sinnoh S4, 11-24)
     "OLD_CHARM": "A charm from Cynthia's grandmother, carved from a Pokemon's fang. It must be taken to the Elder in Celestic Town.",   # (Sinnoh, 11-24)
     "WORKS_KEY": "A key that opens the Valley Windworks. Team Galactic's grunts were carrying it.",   # (Sinnoh, 11-24)
+    "SEAL_CASE": "A case for Seals. Stick them on a Pokemon's Ball Capsule, and they burst out as it's sent into battle.",   # (HGSS, Moomoo Farm's twin; 12-14)
     "BERRY_POTS": "Four little pots for growing Berries wherever you go. Water them with the Squirt Bottle.",   # (HGSS, Floria; 12-13)
     "SPRAYDUCK": "A watering can shaped like a Psyduck. It waters the soil where Berries are planted.",   # (Sinnoh, Platinum's Floaroma flower shop; 11-24)
     "RM_1_KEY": "A key to cabin 1.", "RM_2_KEY": "A key to cabin 2.", "RM_4_KEY": "A key to cabin 4.", "RM_6_KEY": "A key to cabin 6.",
@@ -1141,3 +1143,13 @@ def _mega_forms(game):
             cache = {}
         game._mega_forms_cache = cache
     return cache
+
+# (Sinnoh G11, 12-14: Ramanas Park's shards and slates, Brilliant Diamond / Shining Pearl's; src/world/ramanas.py)
+STORY_TEXT.update({
+    "MYSTERIOUS_SHARD_S": "A small, strange shard. The clerk at Ramanas Park trades a slate for three of them.",
+    "MYSTERIOUS_SHARD_L": "A large, strange shard. The clerk at Ramanas Park trades a slate for one.",
+    **{b: "A rare Berry, seldom seen in Sinnoh." for b in ("CUSTAP_BERRY", "ENIGMA_BERRY", "MICLE_BERRY", "JABOCA_BERRY", "ROWAP_BERRY")
+       if b not in BERRY_TEXT},
+    **{f"{k}_SLATE": f"An old stone slate. Set on the pedestal in Ramanas Park's {k.title()} Room, it calls a legendary Pokemon."
+       for k in ("DISCOVERY", "KANTO", "JOHTO", "SOUL", "RAINBOW", "SQUALL", "OCEANIC", "TECTONIC", "STRATOSPHERIC", "GENOME", "DISTORTION")},
+})

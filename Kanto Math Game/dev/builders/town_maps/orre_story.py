@@ -416,7 +416,8 @@ EIN_FILE_C = {"text": "Ein File C", "action": "EVENT", "flag_condition": "not or
                         "gift_item": {"EIN_FILE_C": 1}}}
 BELUH = {"text": "Beluh", "action": "EVENT", "event": {"stages": [
     # (G5, 12-13 - Colosseum's Small Tablet: Beluh hunts for it, Eagun sends you to Senilor, she has it when you're back)
-    {"requires": ["orre_beat_skrub"], "flag": "orre_beluh_search",
+    {"requires": ["orre_beat_skrub", "not:orre_part2"], "flag": "orre_beluh_search",   # (Colosseum's: not five years on - 12-14,
+                                                                                    #  orre_b8b: it came before XD's Lucky Egg ask)
      "lines": ["Beluh: You saved my husband! Thank you, both of you.",
                "Beluh: Now where did I put it... There's an old stone tablet that tells how the Relic Stone opens hearts.",
                "Beluh: Senilor knows the old stories best. His house is just down the hill. Ask him while I look!"]},

@@ -2938,6 +2938,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             self.partner_from, self.partner = self.partner, _follow_gap.next_partner(self, before)  # it steps where you were (Hisui: 2 back)
             self._ctrail_from = list(self._ctrail); self._ctrail = [before] + self._ctrail[:3]   # (companions: a step behind each other)
             self.steps += 1
+            from src.world import scenery as _scenery
+            _scenery.stepped(self)   # (into tall grass: its leaves fly up, 12-14)
             from src.world import vs_seeker as _vs
             _vs.step(self.game.story_manager)   # (the VS Seeker charges as you walk)
             from src.world import shadow as _shadow, purify_chamber as _chamber
@@ -3428,7 +3430,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         story = self.game.story_manager
         flag = f"hidden_{self.area_key}_{self.run.index}_{t[0]}_{t[1]}"
         if not item or daily_hidden.found(story, flag):
-            return False
+            from src.world import shard_finds   # (Ramanas Park's shards till the Underground exists: take out with shard_finds.py)
+            return bool(item) and shard_finds.find(self, story, self.area_key, flag)
         item = daily_hidden.today(story, m["hidden"], flag, item)
         from src.world import hisui_rides
         _dig = str(story.get_current_region()).upper() == hisui_rides.REGION
@@ -6123,6 +6126,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 if not os.path.exists(full):
                     return None
                 img = pygame.image.load(full).convert_alpha()
+                if spec.get("px"):   # ("px": the picture's pixels a tile, drawn true to size - Platinum's Villa furniture, 12-14)
+                    k = TILE / float(spec["px"])
+                    return pygame.transform.scale(img, (round(img.get_width() * k), round(img.get_height() * k)))
                 h = TILE * 2 if img.get_height() > img.get_width() * 1.2 else TILE + 14
                 return pygame.transform.smoothscale(img, (round(img.get_width() * h / img.get_height()), h))
             got = self._sprite(("pic", spec["pic"]), _make)
@@ -6793,6 +6799,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         else:
             me = self._player_img()
         me = self._snow(me)   # (deep snow: you sink in it, src/dungeon/snow.py)
+        from src.world import scenery as _scenery
+        me = _scenery.grass_hide(self, me)   # (in tall grass: your legs hidden, 12-14)
         drawn = []  # (bottom, image, rect): the lower one in front
         surfing = self._on_surf() or (self.anim > 0 and self._on_surf(self.anim_from))
         _mine = len(drawn)   # (from here: you and your Pokemon, drawn again over the top layer while you're up on a bridge)
@@ -6896,6 +6904,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 _o = _gv.spin_point((rect.centerx, rect.centery), _tc, -_gdeg)
                 _ups.append((_b, _up, _up.get_rect(center=(round(_o[0]), round(_o[1])))))
             drawn[:] = _ups
+        _scenery.draw(self, screen, at)   # (the leaves you threw up stepping into the grass: under you, your hidden legs show them)
         for _b, img, rect in sorted(drawn + _extra, key=lambda t: t[0]):
             if _shadow is not None and id(rect) in _feet:
                 screen.blit(_shadow, _shadow.get_rect(center=_feet[id(rect)]))

@@ -65,7 +65,7 @@ def check(key, m):
         xs = [x for x, _y in cells]
         ys = [y for _x, y in cells]
         box = [(x, y) for y in range(min(ys), max(ys) + 1) for x in range(min(xs), max(xs) + 1)]
-        assert all(art[y][x] in (ch, "D") for x, y in box), f"{key}: building {ch} isn't a rectangle"
+        assert all(art[y][x] in (ch, "D", "N") for x, y in box), f"{key}: building {ch} isn't a rectangle"   # (N: someone stood on its face - Route 209's Hallowed Tower stone, 12-14)
         assert ch in m.get("buildings", {}), f"{key}: building {ch} has no kind"
     assert sum(r.count("N") for r in art) == len(m.get("people", [])), f"{key}: N count vs people"
     assert sum(r.count("!") for r in art) == len(m.get("signs", [])), f"{key}: sign count vs signs"
@@ -213,7 +213,7 @@ def main():
         parts += [(f"{key}__{r}", room) for r, room in (m.get("rooms") or {}).items()]  # (the rooms inside a town's buildings: each a map of its own)
         for d, r in (m.get("inside") or {}).items():
             x, y = (int(v) for v in d.split(","))
-            assert m["art"][y][x] == "D" and r in m["rooms"], f"{key}: inside {d} -> {r}: no door there, or no such room"
+            assert m["art"][y][x] in "D1" and r in m["rooms"], f"{key}: inside {d} -> {r}: no door there, or no such room"   # (1: a route's room door, dungeon.with_rooms - Route 228's Regi ruins, 12-14)
         for name, part in parts:  # (a map of floors: each floor its own)
             check(name, part)
             reachable(name, part)
