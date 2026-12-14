@@ -1389,6 +1389,38 @@
    611
   ]
  },
+ "276": {
+  "b2_id": 276,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   23,
+   23
+  ],
+  "name": "Team Plasma Grunt",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "plasma_grunt.png",
+  "team": [
+   505,
+   559
+  ]
+ },
+ "278": {
+  "b2_id": 278,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   24
+  ],
+  "name": "Team Plasma Grunt",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "plasma_grunt.png",
+  "team": [
+   568
+  ]
+ },
  "287": {
   "b2_id": 287,
   "class": "TRAINER",
@@ -1513,6 +1545,74 @@
    551
   ]
  },
+ "298": {
+  "b2_id": 298,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   26,
+   26,
+   26
+  ],
+  "name": "Team Plasma Grunt",
+  "rewards": {
+   "balls": 4
+  },
+  "sprite": "plasma_grunt.png",
+  "team": [
+   551,
+   505,
+   559
+  ]
+ },
+ "299": {
+  "b2_id": 299,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   28
+  ],
+  "name": "Team Plasma Grunt",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "plasma_grunt.png",
+  "team": [
+   559
+  ]
+ },
+ "300": {
+  "b2_id": 300,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   27,
+   27
+  ],
+  "name": "Team Plasma Grunt",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "plasma_grunt.png",
+  "team": [
+   505,
+   551
+  ]
+ },
+ "301": {
+  "b2_id": 301,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   27,
+   27
+  ],
+  "name": "Team Plasma Grunt",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "plasma_grunt.png",
+  "team": [
+   551,
+   505
+  ]
+ },
  "302": {
   "b2_id": 302,
   "class": "TEAM_PLASMA",
@@ -1575,6 +1675,38 @@
   "sprite": "plasma_grunt.png",
   "team": [
    509
+  ]
+ },
+ "310": {
+  "b2_id": 310,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   27,
+   27
+  ],
+  "name": "Team Plasma Grunt",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "plasma_grunt.png",
+  "team": [
+   568,
+   510
+  ]
+ },
+ "311": {
+  "b2_id": 311,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   28
+  ],
+  "name": "Team Plasma Grunt",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "plasma_grunt.png",
+  "team": [
+   510
   ]
  },
  "312": {
@@ -1906,6 +2038,28 @@
    498
   ]
  },
+ "506": {
+  "b2_id": 506,
+  "battle_options": {
+   "triple": true
+  },
+  "class": "MOTORCYCLIST",
+  "levels": [
+   27,
+   27,
+   27
+  ],
+  "name": "Motorcyclist Charles",
+  "rewards": {
+   "balls": 4
+  },
+  "sprite": "b2_motorcyclist.png",
+  "team": [
+   550,
+   552,
+   523
+  ]
+ },
  "507": {
   "b2_id": 507,
   "class": "TRAINER",
@@ -1972,7 +2126,7 @@
  "513": {
   "b2_id": 513,
   "battle_options": {
-   "double": true
+   "rotation": true
   },
   "class": "ACE_TRAINER",
   "levels": [
@@ -1994,7 +2148,7 @@
  "514": {
   "b2_id": 514,
   "battle_options": {
-   "double": true
+   "triple": true
   },
   "class": "ACE_TRAINER",
   "levels": [
@@ -2091,6 +2245,28 @@
    186
   ]
  },
+ "529": {
+  "b2_id": 529,
+  "battle_options": {
+   "triple": true
+  },
+  "class": "SCHOOL_KID",
+  "levels": [
+   65,
+   65,
+   65
+  ],
+  "name": "School Kid Shaye",
+  "rewards": {
+   "balls": 4
+  },
+  "sprite": "b2_school_kid_m.png",
+  "team": [
+   579,
+   563,
+   560
+  ]
+ },
  "53": {
   "b2_id": 53,
   "class": "TRAINER",
@@ -2104,6 +2280,28 @@
   "sprite": "trainer.png",
   "team": [
    498
+  ]
+ },
+ "530": {
+  "b2_id": 530,
+  "battle_options": {
+   "triple": true
+  },
+  "class": "NURSERY_AIDE",
+  "levels": [
+   65,
+   65,
+   65
+  ],
+  "name": "Nursery Aide Briana",
+  "rewards": {
+   "balls": 4
+  },
+  "sprite": "b2_nursery_aide.png",
+  "team": [
+   584,
+   573,
+   609
   ]
  },
  "539": {
@@ -3105,7 +3303,7 @@
  "604": {
   "b2_id": 604,
   "battle_options": {
-   "double": true
+   "triple": true
   },
   "class": "ACE_TRAINER",
   "levels": [
@@ -3127,7 +3325,7 @@
  "605": {
   "b2_id": 605,
   "battle_options": {
-   "double": true
+   "rotation": true
   },
   "class": "ACE_TRAINER",
   "levels": [
@@ -3159,6 +3357,40 @@
   "sprite": "trainer.png",
   "team": [
    498
+  ]
+ },
+ "610": {
+  "b2_id": 610,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   24
+  ],
+  "name": "Team Plasma Grunt",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "plasma_grunt.png",
+  "team": [
+   510
+  ]
+ },
+ "611": {
+  "b2_id": 611,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   26,
+   26,
+   26
+  ],
+  "name": "Team Plasma Grunt",
+  "rewards": {
+   "balls": 4
+  },
+  "sprite": "plasma_grunt.png",
+  "team": [
+   568,
+   568,
+   568
   ]
  },
  "612": {
@@ -3393,6 +3625,23 @@
   "team": [
    582,
    532
+  ]
+ },
+ "81": {
+  "b2_id": 81,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   23,
+   23
+  ],
+  "name": "Team Plasma Grunt",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "plasma_grunt.png",
+  "team": [
+   551,
+   505
   ]
  },
  "86": {

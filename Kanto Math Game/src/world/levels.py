@@ -396,8 +396,10 @@ def obey_level(story):
     return 100 if badges >= 8 else 20 + 10 * badges
 
 
-def set_wild(game, pokemon, area_key):
-    """A wild Pokemon's level: legendaries per legendary_encounter_level, the rest suit the area."""
+def set_wild(game, pokemon, area_key, kind=None):
+    """A wild Pokemon's level: legendaries per legendary_encounter_level, the rest suit the area. kind: how it was met
+    ("land", "surf", "old" / "good" / "super" rod, "smash"; None: surf on a water tile, else land) for the area's own
+    game's slot levels ("wild_levels" {"kinds": ...}: FireRed's, Jordan 12-13)."""
     if pokemon and is_legendary(pokemon.id):
         pokemon.level = legendary_encounter_level(game, area_key)
         pokemon.current_hp = pokemon.get_max_hp()
@@ -409,8 +411,36 @@ def set_wild(game, pokemon, area_key):
         own = _species_levels(game, area_key, pokemon.id)
         if own:   # (one Pokemon's own band there, on land or on the water: Valencia Park's Valencia Gyarados, Jordan 11-24/29)
             pokemon.level = random.randint(*own)
+        slot = slot_level(game, area_key, pokemon.id, kind)
+        if slot:
+            pokemon.level = slot
         pokemon.current_hp = pokemon.get_max_hp()
     return pokemon
+
+
+def slot_level(game, area_key, pid, kind=None, rng=None):
+    """A level from one of the area's own game's slots this Pokemon has for the way it was met (by the slots' odds),
+    else None. The area's "wild_levels" {"kinds": {kind: {"<id>": [[lo, hi, odds], ...]}}} (kwild_levels.py)."""
+    try:
+        area = game.loader.area_data.get("STORY_PROGRESSION", {}).get(area_key) or {}
+        kinds = (area.get("wild_levels") or {}).get("kinds")
+        if not kinds:
+            return None
+        if kind is None:
+            from src.dungeon import core
+            kind = "surf" if core.CURRENT_TILE in (core.SURF, getattr(core, "WATER", None)) else "land"
+        bands = (kinds.get(kind) or {}).get(str(pid))
+        if not bands:
+            return None
+        rng = rng or random
+        roll = rng.uniform(0, sum(b[2] for b in bands))
+        for lo, hi, w in bands:
+            roll -= w
+            if roll <= 0:
+                break
+        return rng.randint(int(lo), int(max(lo, hi)))
+    except Exception:
+        return None
 
 
 def _game_levels(game, area_key):

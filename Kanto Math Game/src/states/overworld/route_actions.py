@@ -215,7 +215,7 @@ class RouteActions:
         self.show_dialogue(lines or ["..."], callback=self.show_progression_menu)
 
     def visit_weather_director(self):
-        """After Rayquaza calms the skies, the Weather Institute hands over the Weather Dial."""
+        """Once the Cave of Origin is cleared (Primal Groudon or Kyogre calmed: seasons.DIAL_UNLOCK_FLAG), the Weather Institute hands over the Weather Dial."""
         self.is_progression_paused = True
         self.hide_menu_buttons()
         story = self.game.story_manager
@@ -281,6 +281,10 @@ class RouteActions:
             lines = self.game.assets.get_text("director_radio_intro")
             inv["SILVER_WING"] = 1
             if self.game.assets.heal_sfx: self.game.assets.heal_sfx.play()
+        if inv.get("CLEAR_BELL", 0) <= 0:   # (Crystal's Clear Bell, 12-13: the Bell Tower's Suicune comes to its ring)
+            inv["CLEAR_BELL"] = 1
+            lines = list(lines) + ["Director: And this, too. It's the Clear Bell, an old treasure of the station.",
+                                   "Director: They say its ring carries to the Bell Tower... and that Suicune answers it."]
         path = os.path.join(self.game.assets.sprites_dir, "png", "director.png")
         if os.path.exists(path):
             img = pygame.image.load(path).convert_alpha()
@@ -437,12 +441,37 @@ class RouteActions:
                 return _swarms.adjust(self.game, data[key], area, rod.lower())
         return {}
 
+    def _feebas_bite(self, area):
+        """Emerald's Feebas tiles (12-13): on a route with "feebas_tiles" ({"one_in": n, "chance": %}) about one water tile
+        in n is a Feebas tile, picked by your Trainer ID; casting into one, any rod, Feebas bites `chance`% of the time.
+        Feebas lives nowhere else (out of every rod table). The route map leaves the water you cast into in
+        game.fish_spot = (area_key, floor index, (x, y))."""
+        rule = (area or {}).get("feebas_tiles")
+        story = self.game.story_manager
+        spot = getattr(self.game, "fish_spot", None)
+        if not rule or not spot or spot[0] != story.current_area_key:
+            return None
+        import zlib
+        x, y = spot[2]
+        if zlib.crc32(f"{story.trainer_id}:{spot[1]}:{x}:{y}".encode()) % int(rule.get("one_in", 70)):
+            return None
+        if random.random() * 100 >= rule.get("chance", 50):
+            return None
+        pokemon = Pokemon(self.game.loader.fetch_specific(349), self.game.assets, size_mult=3.125)
+        levels.set_wild(self.game, pokemon, story.current_area_key)
+        pokemon.level = levels.wild_level(self.game, story.current_area_key)
+        pokemon.current_hp = pokemon.get_max_hp()
+        return pokemon
+
     def _fish_bite(self):
         """What bites here on your best rod: a wild Pokemon at its level, or None (nothing lives in this water).
         Shared by the routes and the walked towns (fishing from a town's shore, 11-17)."""
         from src.world import wild_tables as _wt   # (the place's own game's fishing slots: B2W2 has one rod, the Super Rod;
         _area = (self.game.loader.area_data.get("STORY_PROGRESSION", {}) or {}).get(self.game.story_manager.current_area_key) or {}
         _kind = "fish_ripple" if getattr(self, "_fish_ripple", False) and _wt.has(_area, "fish_ripple") else "fish"   # (rippling water)
+        _feebas = RouteActions._feebas_bite(self, _area)   # (as a plain function: the walked towns call _fish_bite with their own self)
+        if _feebas is not None:
+            return _feebas
         if _wt.has(_area, _kind):   #  its own levels, whatever rod you hold; 11-20)
             pid, lv = _wt.pick(_area, _kind)
             pokemon = Pokemon(self.game.loader.fetch_specific(pid), self.game.assets, size_mult=3.125)
@@ -468,10 +497,14 @@ class RouteActions:
         # below the level it evolves at.
         area_key = self.game.story_manager.current_area_key
         level = max(levels.wild_level(self.game, area_key), {"OLD_ROD": 5, "GOOD_ROD": 10, "SUPER_ROD": 15}[rod])
-        pid = evolution.suited_to_level(self.game, int(p_id_str), level)
+        _rod_kind = rod.split("_")[0].lower()   # ("old" / "good" / "super")
+        own = levels.slot_level(self.game, area_key, int(p_id_str), _rod_kind)   # (the place's own game's level for that rod's slot:
+        if own:                                                                  #  FireRed's, Jordan 12-13)
+            level = own
+        pid = int(p_id_str) if own else evolution.suited_to_level(self.game, int(p_id_str), level)
         raw = self.game.loader.fetch_specific(pid)
         pokemon = Pokemon(raw, self.game.assets, size_mult=3.125)
-        levels.set_wild(self.game, pokemon, area_key)
+        levels.set_wild(self.game, pokemon, area_key, kind=_rod_kind)
         if not levels.is_legendary(pokemon.id):
             pokemon.level = level
             pokemon.current_hp = pokemon.get_max_hp()

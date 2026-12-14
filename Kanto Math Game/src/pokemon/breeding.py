@@ -209,11 +209,32 @@ def daycare(story):
     return story._store().setdefault("daycare", {"mons": [], "steps": 0, "egg": False})
 
 
+SOLO_TRAVELS_PER_LEVEL = 2   # (the one-Pokemon Day Care: a level for every two trips you make)
+SOLO_FEE = 100               # (FireRed: $100, and $100 more for each level it grew)
+
+
+def daycare_solo(story):
+    """FireRed's Route 5 Day Care (Jordan 12-13): one Pokemon, no Eggs; it grows while you travel.
+    {"mons": [one Pokemon or none], "steps": trips since it was left}."""
+    return story._store().setdefault("daycare_solo", {"mons": [], "steps": 0})
+
+
+def solo_levels(story):
+    """How many levels the Pokemon left at the one-Pokemon Day Care has grown (to Lv 100 at most)."""
+    dc = daycare_solo(story)
+    if not dc["mons"]:
+        return 0
+    return max(0, min(100 - int(getattr(dc["mons"][0], "level", 1)), int(dc["steps"]) // SOLO_TRAVELS_PER_LEVEL))
+
+
 def on_travel(game, rng=random):
     """A trip to another area: the Day Care counts towards an Egg, Eggs in the party towards
     hatching. Returns (party index of an Egg ready to hatch or None, lines to show)."""
     story = game.story_manager
     lines = []
+    solo = daycare_solo(story)
+    if solo["mons"]:
+        solo["steps"] += 1
     dc = daycare(story)
     mons = dc["mons"]
     if str(story.get_current_region() or "").upper() in EXP_REGIONS:
@@ -236,4 +257,6 @@ def on_travel(game, rng=random):
                 ready = i
     if ready is not None:   # (Eggs hatched, all told: the Battle Tree's IV judge looks once you've hatched 21)
         story.story_flags["eggs_hatched"] = int(story.story_flags.get("eggs_hatched", 0) or 0) + 1
+        from src.world import feats as _feats
+        _feats.note(story, "eggs")   # (Black 2's Egg Medals, 12-13)
     return ready, lines

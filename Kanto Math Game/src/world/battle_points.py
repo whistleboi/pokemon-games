@@ -64,6 +64,9 @@ def add_bp(story, n):
     """Win (or spend, n < 0) Battle Points. Returns how many were added."""
     before = bp(story)
     story.story_flags[BP_FLAG] = max(0, min(MAX_BP, before + int(n)))
+    if int(n) > 0:
+        from src.world import feats as _feats
+        _feats.note(story, "bp", int(n))   # (Black 2's BP Wealthy Medal: BP earned, 12-13)
     return bp(story) - before
 
 

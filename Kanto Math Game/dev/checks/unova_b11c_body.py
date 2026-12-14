@@ -26,7 +26,7 @@ tmaps = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 prog = json.load(open("assets/data/unova_area_data.json", encoding="utf-8"))
 SP = prog["STORY_PROGRESSION"]
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
-BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState", "GymBattleState", "BattleState")
+BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState", "TripleBattleState", "RotationBattleState", "GymBattleState", "BattleState")
 F1, ROOM, F2, THRONE = 1, 2, 3, 4
 
 print("1) the places")

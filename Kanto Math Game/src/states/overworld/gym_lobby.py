@@ -130,6 +130,8 @@ class GymLobbyState(GameState):
 
             self.gauntlet = self.trainers + [self.leader]
             self.rematch = game.story_manager.is_region_champion(self.region)
+            if self.rematch and self.region == "KANTO" and not game.story_manager.story_flags.get("unlocked_national_dex"):
+                self.rematch = False   # (FireRed: the League's round-2 teams wait for the National Dex - Jordan 12-13)
             mode_text = "Rematch" if self.rematch else "League Challenge"
             if league_redo.league_open(game.story_manager, self.region):  # all 8 badges won again
                 self.redo, self.rematch, mode_text = True, False, "League Redo"
@@ -336,7 +338,8 @@ class GymLobbyState(GameState):
             rival_char = kr.get("character") or getattr(self.game, "rival_character", "blue")
             trainer_sprite = rival_image(self.game, rival_char) or self.game.assets.get_trainer_image("rival.png")
             starter_id = self.game.story_manager.rival_starter_id("KANTO", 1)
-            rematch = bool(self.game.story_manager.story_flags.get("beat_champion"))
+            rematch = bool(self.game.story_manager.story_flags.get("beat_champion")
+                           and self.game.story_manager.story_flags.get("unlocked_national_dex"))
             table = self.FRLG_CHAMPION_REMATCH if rematch else self.FRLG_CHAMPION
             team, team_levels = table.get(self.FRLG_RIVAL_LINE.get(starter_id, 4))
             t_data.update({"name": rival_name, "class": "CHAMPION", "team": list(team),
@@ -409,6 +412,8 @@ class GymLobbyState(GameState):
                 t_data["levels"] = list(rm["levels"])
                 if rm.get("movesets"):  # the rematch team's own canon moves
                     t_data["movesets"] = rm["movesets"]
+                if rm.get("mega"):  # the rematch's own Mega (ORAS's Elite Four Mega Evolve only in round 2, 12-13)
+                    t_data["mega"] = rm["mega"]
             elif not self.next_opponent.get("rematch_ace"):   # (a set rematch ace, Orre's Realgam, is fitted below instead)
                 rematch_boost = levels.canon_league_boost(self.game)
 

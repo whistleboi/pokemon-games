@@ -21,7 +21,8 @@ learnset.
 import json
 import os
 
-WEATHER_MOVES = {"RAIN-DANCE": "RAIN", "SUNNY-DAY": "SUN", "SANDSTORM": "SAND", "HAIL": "SNOW", "SNOWSCAPE": "SNOW"}
+WEATHER_MOVES = {"RAIN-DANCE": "RAIN", "SUNNY-DAY": "SUN", "SANDSTORM": "SAND", "HAIL": "SNOW", "SNOWSCAPE": "SNOW",
+                 "SHADOW-SKY": "SHADOW_SKY"}   # (XD's Shadow Sky: Orre canon gaps G3, 12-13)
 STATUSES = ("burn", "paralysis", "poison", "sleep", "freeze", "toxic")  # toxic = badly poisoned (Toxic)
 STATUS_LABEL = {"burn": "BRN", "paralysis": "PAR", "poison": "PSN", "sleep": "SLP", "freeze": "FRZ", "toxic": "TOX"}
 POWDER_MOVES = {"SLEEP-POWDER", "STUN-SPORE", "POISON-POWDER", "SPORE", "COTTON-SPORE", "RAGE-POWDER",
@@ -49,7 +50,7 @@ def weight_power(game, name, user, target):
     return 120 if ratio >= 5 else 100 if ratio >= 4 else 80 if ratio >= 3 else 60 if ratio >= 2 else 40
 # Fixed damage: "level" = user's level, "half" = half the target's HP, a number = that much HP.
 FIXED_DAMAGE = {"SEISMIC-TOSS": "level", "NIGHT-SHADE": "level", "DRAGON-RAGE": 40, "SONIC-BOOM": 20,
-                "SUPER-FANG": "half", "RUINATION": "half", "NATURES-MADNESS": "half"}
+                "SUPER-FANG": "half", "RUINATION": "half", "NATURES-MADNESS": "half", "SHADOW-HALF": "half"}
 # Charge on the first turn, hit on the second (Solar Beam skips the charge in sun).
 TWO_TURN = {"SOLAR-BEAM": "{n} took in sunlight!", "SOLAR-BLADE": "{n} took in sunlight!",
             "RAZOR-WIND": "{n} whipped up a whirlwind!", "SKULL-BASH": "{n} tucked in its head!",
@@ -66,7 +67,7 @@ SEMI_INVULNERABLE = {"FLY": _SKY, "BOUNCE": _SKY, "SKY-DROP": _SKY, "DIG": {"EAR
                      "DIVE": {"SURF": 2, "WHIRLPOOL": 2}, "PHANTOM-FORCE": {}, "SHADOW-FORCE": {}}
 # Must rest a turn after hitting.
 RECHARGE = {"HYPER-BEAM", "GIGA-IMPACT", "BLAST-BURN", "HYDRO-CANNON", "FRENZY-PLANT", "ROCK-WRECKER",
-            "ROAR-OF-TIME", "PRISMATIC-LASER", "METEOR-ASSAULT", "ETERNABEAM"}
+            "ROAR-OF-TIME", "PRISMATIC-LASER", "METEOR-ASSAULT", "ETERNABEAM", "SHADOW-HALF"}
 # What our PokeAPI copy leaves out for some moves (most of them Scarlet/Violet's, which it has no effect data for),
 # filled in as the games have them (11-17). Applied when the table loads.
 _DROP_SELF = {"category_meta": "damage-raise", "stat_chance": 100}
@@ -207,6 +208,11 @@ def ensure_moves(game, poke):
     if not getattr(poke, "moves", None):
         preset = getattr(poke, "preset_moves", None)
         poke.moves = preset_moves(game, poke, preset) if preset else default_moves(game, poke)
+        if not getattr(poke, "shadow", None):   # (a trainer's Shadow Pokemon: its disc's Shadow moves first, then its own -
+            from src.world import shadow         #  Orre canon gaps G3, 12-13; a snagged one keeps its record's)
+            sm = shadow.shadow_moves(game, poke)
+            if sm:
+                poke.moves = sm + [m for m in poke.moves if m not in shadow.SHADOW_MOVES][:MAX_MOVES - len(sm)]
     return poke.moves
 
 

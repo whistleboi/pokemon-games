@@ -717,6 +717,9 @@ def region_opening_state(game, region):
         game.walk_town_room = (cfg.get("start_area"), room[0])
     arrive = lambda: AreaTransitionState(game, cfg.get("start_area"),
                                          initial_message=text if isinstance(text, list) else [text])
+    from src.states import orange_start as _os
+    if _os.needs_choice(game, region):  # (Orange 12-13, Jordan: start at home in Pallet - Oak, Pikachu, the blimp - or on Valencia)
+        return _os.OrangeStartState(game, arrive)
     if hoenn.needs_choice(story):  # Omega Ruby or Alpha Sapphire comes first
         from src.states.hoenn import HoennVersionState
         return HoennVersionState(game, arrive)
@@ -1685,6 +1688,8 @@ class SaveState(GameState):
             btn.set_visibility(False)
 
     def save_to_slot(self, slot_index, save_name, back=True):
+        from src.world import feats as _feats
+        _feats.note(self.game.story_manager, "saves")   # (Black 2's saving Medals, 12-13)
         self.game.update_save_data()
         self.game.data.data["save_name"] = save_name
         self.game.data.data["save_area"] = (

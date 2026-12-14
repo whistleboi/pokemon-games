@@ -325,6 +325,12 @@ class CityState(TownMenu, TownStory, KantoTown, JohtoTown, GameState):
 
     def _open_shop(self):
         from src.states.systems import PokeMartState
+        from src.world import mom_savings   # (HGSS: the deliveryman with Mom's parcels waits at any Poke Mart)
+        parcel = mom_savings.deliver(self.game.story_manager)
+        if parcel:
+            self.game.data.save()
+            self.show_message(parcel, callback=lambda: self.game.change_state(PokeMartState(self.game, self)))
+            return
         self.game.change_state(PokeMartState(self.game, self))
 
     def visit_euskine(self):
@@ -339,8 +345,8 @@ class CityState(TownMenu, TownStory, KantoTown, JohtoTown, GameState):
         if not self.npc_sprite:
             self.npc_sprite = self.game.assets.get_trainer_image("supernerd.png")
 
-        # Check if Suicune was defeated (default boss victory flag for Burned Tower)
-        if self.game.story_manager.story_flags.get("BURNED_TOWER_boss_defeated"):
+        # Check if Suicune was beaten (the Bell Tower's, Crystal: 12-13)
+        if self.game.story_manager.story_flags.get("bell_tower_suicune_defeated"):
             msg = self.game.assets.get_text("eusine_suicune_defeated")
         else:
             msg = self.game.assets.get_text("euskine_intro")

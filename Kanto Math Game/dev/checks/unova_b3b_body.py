@@ -223,6 +223,37 @@ _k = vs[0]["dream"]
 check(story.special_condition("ja_visitor:0:%s" % _k) and not story.special_condition("ja_visitor:0:%s" % ("dojo" if _k != "dojo" else "cafe")),
       "a visitor looks the part of their dream (the spot's look follows today's dream)")
 
+print("7b) Join Avenue's Raffle Shop and Beauty Salon, as Black 2's (12-13)")
+g.change_state(t); settle(2)
+d["lots"][1] = {"kind": "raffle", "owner": "Kirk", "pop": 0}
+bag0 = dict(story.inventory)
+said.clear(); common._run_story_event(t, {"join_avenue": "shop", "lot": 1}, lambda c: True, lambda l: t.show_message(l)); settle(30)
+got = [k for k in story.inventory if story.inventory.get(k, 0) > bag0.get(k, 0)]
+check(len(got) == 1 and got[0] in [i for i, _w in ja.RAFFLE] and type(g.current_state).__name__ != "PokeMartState",
+      f"the Raffle Shop: a free draw, a prize from Black 2's list, nothing for sale ({got})")
+said.clear(); common._run_story_event(t, {"join_avenue": "shop", "lot": 1}, lambda c: True, lambda l: t.show_message(l)); settle(30)
+check("tomorrow" in heard(), "...once a day")
+import random as _r
+_c = __import__("collections").Counter(ja.raffle_draw(1, _r.Random(i)) for i in range(3000))
+_c10 = __import__("collections").Counter(ja.raffle_draw(10, _r.Random(i)) for i in range(3000))
+check(_c["BERRY_JUICE"] > 1800 and _c10["BERRY_JUICE"] < 600 and _c10["FULL_HEAL"] > 900, "a better prize the higher the shop's rank")
+g.change_state(t); settle(2)
+d["lots"][2] = {"kind": "salon", "owner": "Rosa", "pop": 0}
+mon = story.player_team[0]; mon.friendship = 100; mon.evs = {"SPEED": 120}
+money = story.money = 50000
+said.clear(); common._run_story_event(t, {"join_avenue": "shop", "lot": 2}, lambda c: True, lambda l: t.show_message(l)); settle(30)
+cur = g.current_state
+names = [c[0].split("  ")[0] for c in getattr(cur, "choices", [])]
+check(type(cur).__name__ == "PickListState" and "Brushing" in names and "Royal Cut" not in names, f"the Beauty Salon's services at rank 1 ({names})")
+slow = next((v for _l, v in cur.choices if v[0] == "Slow Makeup"), None)
+cur.pick(slow); settle(5); cur = g.current_state
+cur.pick(mon); settle(10)
+check(mon.friendship == 110 and mon.evs.get("SPEED") == 70 and story.money == money - 4000,
+      f"Slow Makeup: friendship up, Speed's effort values down 50, $4,000 ({mon.friendship}, {mon.evs}, {story.money})")
+mon.friendship = 255
+check(not ja.groom(mon, ja.SALON[0]) and mon.friendship == 255, "a Pokemon at full friendship is turned away")
+g.change_state(t); settle(2)
+
 print("8) Route 4's vending machine, the birds, the Dowsing MCHN's screen")
 t = walk_route("UNOVA_ROUTE_4", (14, 53))
 use(t, "Vending machine")

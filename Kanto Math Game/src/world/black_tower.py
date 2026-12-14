@@ -308,6 +308,9 @@ def after_battle(game, info, won):
     """battle.py's facility hook: None (back to the map), or a function that goes on itself."""
     t, n = str(info.get("t")).upper(), int(info.get("n", 1))
     story = game.story_manager
+    if won:
+        from src.world import feats as _feats
+        _feats.note(story, "tower_wins")   # (Black 2's tower Medals: Trainers beaten, 12-13)
     if not won:
         _clear_area(story, t, n)
         return lambda: _to_lobby(game, ["You lost in Area %d of %s." % (n, NAMES.get(t, "the tower")),
@@ -328,6 +331,14 @@ def _done(story, t, n):
     from src.world import unova_city
     if "Benga" in str(data()[t][str(n)]["boss"].get("name")) and n == 10:
         story.story_flags["b2_bt_benga"] = True
+    if n >= 2:   # (Black 2's Undefeated and Pinpoint Medals: every Trainer in the Area beaten; cleared in few battles)
+        trainers = [p_ for p_ in layout(t, n)["people"] if p_[4] == "trainer"]
+        beaten = sum(1 for p_ in trainers if story.story_flags.get(_flag(t, n, *p_[:4])))
+        hard = "hard" if n >= 6 else "easy"
+        if trainers and beaten >= len(trainers):
+            story.story_flags["b2_bt_undefeated_" + hard] = True
+        if beaten + 1 <= (6 if n >= 6 else 4):
+            story.story_flags["b2_bt_pinpoint_" + hard] = True
     tw = unova_city.tower(story, t)
     first = n > tw.get("cleared", 0)
     tw["cleared"] = max(tw.get("cleared", 0), n)

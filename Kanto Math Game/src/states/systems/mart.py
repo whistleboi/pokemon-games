@@ -73,20 +73,34 @@ class PokeMartState(GameState):
                 if not e.get("condition") or flags.get(e["condition"])]
 
     def _stock_items(self):
-        if self.stock is not None:   # ("ITEM@3": on the shelf from 3 of the region's badges; "ITEM@post": once its League is
+        own = None
+        if self.stock is None:   # (a town's own shelf, its game's - "mart_stock" in its area: Orre's Marts, Jordan's
+            own = self.game.story_manager.get_current_area_data().get("mart_stock")   #  canon-gap cards 12-13)
+        if self.stock is not None or own:   # ("ITEM@3": on the shelf from 3 of the region's badges; "ITEM@post": once its League is
             story = self.game.story_manager   #  beaten - Paldea's Delibird Presents and Chansey Supply, 12-07)
             region = story.get_current_region()
             have = len(story.badges.get(region, []))
             champ = story.is_region_champion(region)
             out = []
             self._stock_price = {}   # ("ITEM$3000": its own price on this shelf, the game's - Paldea's shops)
-            for e in self.stock:
+            for e in (self.stock if self.stock is not None else own):
                 e, _, cost = str(e).partition("$")
                 item, _, need = e.partition("@")
-                if not need or (champ if need == "post" else (champ or have >= int(need))):
+                if need.startswith(("flag:", "!flag:")):   # ("ITEM@flag:x": once story flag x is set; "@!flag:x": until it is -
+                    on = bool(story.story_flags.get(need.split(":", 1)[1]))   #  Two Island's stall growing with the story, FireRed 12-13)
+                    ok = (not on) if need.startswith("!") else on
+                else:
+                    ok = not need or (champ if need == "post" else (champ or have >= int(need)))
+                if ok:
                     out.append(item)
                     if cost:
                         self._stock_price[item] = int(cost)
+            if own:   # (and the game's own rule: TMs by badges on every Mart, Jordan 11-03)
+                from src.pokemon import tms
+                out += [t for t in tms.mart_stock(self.game, 8 if champ else have) if t not in out]
+                from src.states.overworld import is_league   # (the League's own extras, as on every shelf)
+                if is_league(story.get_current_area_data().get("gym")):
+                    out += [i for i in ("REVIVE", "RARE_CANDY", "FULL_RESTORE", "MAX_POTION") if i not in out]
             return out
         area = self.game.story_manager.current_area_key
         items = self._town_stock()
