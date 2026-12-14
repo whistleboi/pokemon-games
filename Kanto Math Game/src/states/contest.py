@@ -305,8 +305,9 @@ class ContestState(GameState):
             lo, hi = self.region_dex()
         allowed = self._stages_for_rank()
         # Legendaries (catch rate 3 or less) don't enter contests.
+        from src.pokemon.balance import is_legendary   # (and the legendary list: Rayquaza's catch rate is 45 - 12-14)
         everyday = [pid for pid in range(lo, hi + 1)
-                    if (movesets.get(str(pid), {}).get("capture_rate") or 45) > 3] or list(range(lo, hi + 1))
+                    if (movesets.get(str(pid), {}).get("capture_rate") or 45) > 3 and not is_legendary(pid)] or list(range(lo, hi + 1))
         in_region = [pid for pid in everyday if self._evo_stage(pid) in allowed] or everyday
         candidates = [pid for pid in in_region
                       if set(movesets.get(str(pid), {}).get("types", [])) & set(wanted_types)] or in_region
