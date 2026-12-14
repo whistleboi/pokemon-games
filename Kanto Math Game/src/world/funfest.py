@@ -1056,6 +1056,9 @@ def cgear(bag, back_to_bag):
         opts.append((f"Use {POWER_BY_KEY[key][2]}", "use:" + key))
     if active(story):
         opts.append(("Give up the mission", "quit"))
+    from src.world import dream_radar as _dr
+    if _dr.can_open(game):   # (12-13: the Dream Radar, beside the game as on the 3DS)
+        opts.append(("Pokemon Dream Radar", "radar"))
     on = power(story, (story.story_flags.get("pp_on") or {}).get("kind", ""))
     head = []
     if active(story):
@@ -1081,6 +1084,8 @@ def cgear(bag, back_to_bag):
         elif v == "quit":
             give_up(story)
             back_to_bag(["You gave up the mission."])
+        elif v == "radar":
+            _dr.open_radar(bag, bag, back_to_bag)
         else:
             back_to_bag(use(story, v[4:]))
     _pick(bag, "C-GEAR", opts, chose)
