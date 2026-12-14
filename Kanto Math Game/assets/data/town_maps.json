@@ -104535,7 +104535,6 @@
   ],
   "rooms": {
    "center": {
-    "title": "Pokémon Center",
     "theme": "room",
     "art": [
      "ccccccccccccccccc",
@@ -104677,6 +104676,7 @@
     "people": [
      "POKEMON CENTER"
     ],
+    "title": "Pokémon Center",
     "overheads": [
      {
       "kind": "picture",
@@ -104694,7 +104694,6 @@
     ]
    },
    "center_2": {
-    "title": "Pokémon Center 2F",
     "theme": "room",
     "art": [
      "ccccccccccccccccc",
@@ -104836,6 +104835,7 @@
       }
      }
     ],
+    "title": "Pokémon Center 2F",
     "overheads": [
      {
       "kind": "picture",
@@ -104853,7 +104853,6 @@
     ]
    },
    "mart": {
-    "title": "Poké Mart",
     "theme": "room",
     "art": [
      "cccccccccccccc",
@@ -104861,12 +104860,12 @@
      "cccccccccccccc",
      "ccccmmmmcccccc",
      "cmmmmmmm....zc",
-     "cccc.........c",
+     "ccNm.........c",
      "cccm.........c",
-     "ccNm..mm.mm.mc",
+     "ccNm..mmNmm.mc",
      "cccc..mm.mm.mc",
      "c............c",
-     "c.......mm...c",
+     "c......Nmm...c",
      "cc......mm..cc",
      "cz..v.......zc",
      "cccccccccccccc"
@@ -105058,8 +105057,42 @@
      "_signs_in_picture": true
     },
     "people": [
-     "POKE MART"
+     {
+      "text": "Ball clerk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! Over here we have special Poke Balls."
+       ],
+       "stock": [
+        "NET_BALL",
+        "DUSK_BALL"
+       ]
+      }
+     },
+     "POKE MART",
+     {
+      "text": "Shopper",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Some Trainers count on a Pokemon's natural potential alone.",
+        "But items and medicine can help a Pokemon grow stronger too!"
+       ]
+      }
+     },
+     {
+      "text": "Hiker",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Climbing mountains and raising Pokemon have a lot in common. It all comes down to potential!",
+        "I don't lean on items. Potential and training, that's my way!"
+       ]
+      }
+     }
     ],
+    "title": "Poké Mart",
     "overheads": [
      {
       "kind": "picture",
@@ -111709,7 +111742,7 @@
      "cccccccccc...c...c...cccccccccc",
      "ccccjjcjjcc.cmc.cmc.cmccjcccccc",
      "ccccjjmjj.............m..jccccc",
-     "ccccc.....................ccccc",
+     "ccccc..................N..ccccc",
      "ccccc.....................ccccc",
      "cmmmm.......j.....j...y.y.mmmmc",
      "cmmmm.N...............y.y.mmmmc",
@@ -111965,6 +111998,17 @@
      }
     ],
     "people": [
+     {
+      "text": "Judge",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "They call me the Judge. It isn't my real name, heh. I just have a knack: I can see how much potential a Pokemon has.",
+        "Let me take a look at the first Pokemon on your team..."
+       ],
+       "judge": true
+      }
+     },
      "Tower attendant",
      {
       "text": "Frontier fan",
