@@ -1564076,6 +1564076,54 @@
       "call": [
        "You step into the elevator... down, down into the mine!"
       ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "w1_cs_plasma",
+       "not:w1_drift_release",
+       "not:past_badge_quake"
+      ],
+      "flag": "w1_drift_release",
+      "cast": [
+       {
+        "sheet": "w1_c89.png",
+        "from": [
+         9,
+         9
+        ],
+        "face": "u",
+        "stay": true,
+        "lines": [
+         "Clay: ...Fine. Ya want 'em, take 'em. I ain't happy about it."
+        ]
+       },
+       {
+        "sheet": "w1_c100.png",
+        "from": [
+         9,
+         4
+        ],
+        "face": "d",
+        "stay": true,
+        "lines": [
+         "Ghetsis: Thank you, Gym Leader. Team Plasma will remember your kindness.",
+         "Ghetsis: Come, my friends. We have work to do."
+        ]
+       },
+       {
+        "as": 0,
+        "lines": [
+         "Clay: Hmph. Ghetsis did Driftveil a good turn once - I owed him. Debt's paid now.",
+         "Clay: Sorry, kid. Ya caught 'em fair and square. Now go on down the elevator - I'll be waitin'!"
+        ]
+       }
+      ],
+      "event": {
+       "lines": [
+        "Ghetsis and Team Plasma left Driftveil."
+       ]
+      }
      }
     ],
     "title": "Driftveil Gym"
@@ -1573021,9 +1573069,9 @@
      "ccccccccccccccccccccc",
      "ccccccccccccccccccccc",
      "ccccccccccccccccccccc",
-     "ccN....cccccccccccccc",
-     "c...N...ccccccccccccc",
-     "c.......ccccccccccccc",
+     "ccNNNN.cccccccccccccc",
+     "c..NNN..ccccccccccccc",
+     "c..NNN..ccccccccccccc",
      "c.......ccccccccccccc",
      "c.......ccccccccccccc",
      "c.......ccccccccccccc",
@@ -1573638,31 +1573686,412 @@
       "_look": "sheet:w1_item_ball.png"
      },
      {
-      "text": "Zinzolin",
+      "text": "Plasma Grunt 0",
       "action": "EVENT",
-      "_look": "sheet:w1_c192.png",
-      "condition": [
-       "w1_looker_met",
-       "not:w1_sage_zinzolin"
-      ],
       "event": {
        "lines": [
-        "Zinzolin: So, you returned? You're an odd Trainer. All right - I've time to satisfy your curiosity.",
-        "Zinzolin: Ghetsis gave me the sensation of being truly alive. Right now I'm shivering. I'm suffering, but I'm alive.",
-        "Zinzolin: Pokemon and people live by relying on one another... is it necessary to separate them? I have much to think about. Here, take this.",
-        "Looker: Indeed! I am an officer of the International Police, and I demand to hear all you know about Team Plasma!",
-        "Zinzolin: It's too cold in here. Give me time to think, and I'll tell you what I know. Take me with you.",
-        "Looker: Accept my thanks! The rest of the Seven Sages are still at large - their thoughts, their hopes, these I must know! Until we meet again!",
-        "Looker went off with Zinzolin."
-       ],
-       "gift_item": {
-        "TM289": 1
+        "Plasma Grunt: We're guarding Lord Zinzolin! Go away!"
+       ]
+      },
+      "condition": [
+       "not:w1_cs_plasma"
+      ],
+      "_look": "sheet:w1_c98.png"
+     },
+     {
+      "text": "Plasma Grunt 1",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Plasma Grunt: We're guarding Lord Zinzolin! Go away!"
+       ]
+      },
+      "condition": [
+       "not:w1_cs_plasma"
+      ],
+      "_look": "sheet:w1_c98.png"
+     },
+     {
+      "text": "Plasma Grunt 5",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Plasma Grunt: We're guarding Lord Zinzolin! Go away!"
+       ]
+      },
+      "condition": [
+       "not:w1_cs_plasma"
+      ],
+      "_look": "sheet:w1_c98.png"
+     },
+     {
+      "text": "Plasma Grunt 6",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Plasma Grunt: We're guarding Lord Zinzolin! Go away!"
+       ]
+      },
+      "condition": [
+       "not:w1_cs_plasma"
+      ],
+      "_look": "sheet:w1_c99.png"
+     },
+     [
+      {
+       "text": "Zinzolin story",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Zinzolin: Brr... Leave me be. I'm trying to stay warm."
+        ]
        },
-       "flag": "w1_sage_zinzolin"
+       "condition": [
+        "not:w1_cs_plasma"
+       ],
+       "_look": "sheet:w1_c192.png"
+      },
+      {
+       "text": "Zinzolin",
+       "action": "EVENT",
+       "_look": "sheet:w1_c192.png",
+       "condition": [
+        "w1_cs_plasma",
+        "w1_looker_met",
+        "not:w1_sage_zinzolin"
+       ],
+       "event": {
+        "lines": [
+         "Zinzolin: So, you returned? You're an odd Trainer. All right - I've time to satisfy your curiosity.",
+         "Zinzolin: Ghetsis gave me the sensation of being truly alive. Right now I'm shivering. I'm suffering, but I'm alive.",
+         "Zinzolin: Pokemon and people live by relying on one another... is it necessary to separate them? I have much to think about. Here, take this.",
+         "Looker: Indeed! I am an officer of the International Police, and I demand to hear all you know about Team Plasma!",
+         "Zinzolin: It's too cold in here. Give me time to think, and I'll tell you what I know. Take me with you.",
+         "Looker: Accept my thanks! The rest of the Seven Sages are still at large - their thoughts, their hopes, these I must know! Until we meet again!",
+         "Looker went off with Zinzolin."
+        ],
+        "gift_item": {
+         "TM289": 1
+        },
+        "flag": "w1_sage_zinzolin"
+       }
       }
+     ],
+     {
+      "text": "Plasma Grunt 7",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Plasma Grunt: We're guarding Lord Zinzolin! Go away!"
+       ]
+      },
+      "condition": [
+       "not:w1_cs_plasma"
+      ],
+      "_look": "sheet:w1_c99.png"
+     },
+     {
+      "text": "Plasma Grunt 8",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Plasma Grunt: We're guarding Lord Zinzolin! Go away!"
+       ]
+      },
+      "condition": [
+       "not:w1_cs_plasma"
+      ],
+      "_look": "sheet:w1_c98.png"
+     },
+     {
+      "text": "Plasma Grunt 9",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Plasma Grunt: We're guarding Lord Zinzolin! Go away!"
+       ]
+      },
+      "condition": [
+       "not:w1_cs_plasma"
+      ],
+      "_look": "sheet:w1_c98.png"
+     },
+     {
+      "text": "Plasma Grunt 10",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Plasma Grunt: We're guarding Lord Zinzolin! Go away!"
+       ]
+      },
+      "condition": [
+       "not:w1_cs_plasma"
+      ],
+      "_look": "sheet:w1_c99.png"
      }
     ],
-    "title": "Cold Storage (the container)"
+    "title": "Cold Storage (the container)",
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "not:w1_cs_plasma",
+       "not:w1_cs_1"
+      ],
+      "flag": "w1_cs_met",
+      "cast": [
+       {
+        "person": "Zinzolin story",
+        "face": "d",
+        "lines": [
+         "Zinzolin: Ohh, so cold... Who are you? Ah, the Trainer who keeps meddling with Team Plasma.",
+         "Zinzolin: I am Zinzolin, one of the Seven Sages. Can't you see we're busy keeping warm?"
+        ]
+       },
+       {
+        "sheet": "w1_c7.png",
+        "from": [
+         3,
+         17
+        ],
+        "to": "player",
+        "stay": true,
+        "lines": [
+         "Cheren: {player_name}! Clay said Team Plasma ran in here. So this is where they're hiding.",
+         "Cheren: There are eight of them. Four each - let's go!"
+        ]
+       },
+       {
+        "as": 0,
+        "lines": [
+         "Zinzolin: Grunts! Protect me! And keep me warm while you're at it!"
+        ]
+       }
+      ],
+      "event": {
+       "flag": "w1_cs_1",
+       "battle": {
+        "class": "TEAM_PLASMA",
+        "levels": [
+         23,
+         23
+        ],
+        "name": "Team Plasma Grunt",
+        "rewards": {
+         "balls": 3
+        },
+        "sprite": "plasma_grunt.png",
+        "team": [
+         551,
+         505
+        ],
+        "dialogue": {
+         "player_won": [
+          "Plasma Grunt: Ugh... Team Plasma will not forget this!"
+         ]
+        }
+       }
+      }
+     },
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        20,
+        23
+       ]
+      },
+      "condition": [
+       "not:w1_cs_plasma",
+       "w1_cs_1",
+       "not:w1_cs_2"
+      ],
+      "flag": "w1_cs_2_met",
+      "cast": [
+       {
+        "person": "Plasma Grunt 6",
+        "face": "d",
+        "lines": [
+         "Plasma Grunt: Our Pokemon are freezing, and so are we! Let's warm up with a battle!"
+        ]
+       }
+      ],
+      "event": {
+       "flag": "w1_cs_2",
+       "battle": {
+        "class": "TEAM_PLASMA",
+        "levels": [
+         23,
+         23
+        ],
+        "name": "Team Plasma Grunt",
+        "rewards": {
+         "balls": 3
+        },
+        "sprite": "plasma_grunt.png",
+        "team": [
+         505,
+         559
+        ],
+        "dialogue": {
+         "player_won": [
+          "Plasma Grunt: Ugh... Team Plasma will not forget this!"
+         ]
+        }
+       }
+      }
+     },
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        20,
+        23
+       ]
+      },
+      "condition": [
+       "not:w1_cs_plasma",
+       "w1_cs_2",
+       "not:w1_cs_3"
+      ],
+      "flag": "w1_cs_3_met",
+      "cast": [
+       {
+        "person": "Plasma Grunt 8",
+        "face": "d",
+        "lines": [
+         "Plasma Grunt: You think a kid can stop Team Plasma? Think again!"
+        ]
+       }
+      ],
+      "event": {
+       "flag": "w1_cs_3",
+       "battle": {
+        "class": "TEAM_PLASMA",
+        "levels": [
+         24
+        ],
+        "name": "Team Plasma Grunt",
+        "rewards": {
+         "balls": 2
+        },
+        "sprite": "plasma_grunt.png",
+        "team": [
+         568
+        ],
+        "dialogue": {
+         "player_won": [
+          "Plasma Grunt: Ugh... Team Plasma will not forget this!"
+         ]
+        }
+       }
+      }
+     },
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        20,
+        23
+       ]
+      },
+      "condition": [
+       "not:w1_cs_plasma",
+       "w1_cs_3",
+       "not:w1_cs_4"
+      ],
+      "flag": "w1_cs_4_met",
+      "cast": [
+       {
+        "person": "Plasma Grunt 10",
+        "face": "d",
+        "lines": [
+         "Plasma Grunt: I'm the last one you'll get past! Probably!"
+        ]
+       }
+      ],
+      "event": {
+       "flag": "w1_cs_4",
+       "battle": {
+        "class": "TEAM_PLASMA",
+        "levels": [
+         24
+        ],
+        "name": "Team Plasma Grunt",
+        "rewards": {
+         "balls": 2
+        },
+        "sprite": "plasma_grunt.png",
+        "team": [
+         510
+        ],
+        "dialogue": {
+         "player_won": [
+          "Plasma Grunt: Ugh... Team Plasma will not forget this!"
+         ]
+        }
+       }
+      }
+     },
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        20,
+        23
+       ]
+      },
+      "condition": [
+       "not:w1_cs_plasma",
+       "w1_cs_4"
+      ],
+      "flag": "w1_cs_clay",
+      "cast": [
+       {
+        "sheet": "w1_c7.png",
+        "from": [
+         3,
+         17
+        ],
+        "to": "player",
+        "stay": true,
+        "lines": [
+         "Cheren: That's my four, too. That makes all eight!"
+        ]
+       },
+       {
+        "sheet": "w1_c89.png",
+        "from": [
+         5,
+         17
+        ],
+        "to": "player",
+        "stay": true,
+        "lines": [
+         "Clay: Well, well! Lookit that - you two cleaned out the whole lot of 'em!",
+         "Clay: Boys! Haul these Team Plasma folks outta my Cold Storage!",
+         "Clay: Thanks for the hand, squirts. Now come on over to my Gym - I got a battle to give ya!"
+        ]
+       },
+       {
+        "as": 0,
+        "lines": [
+         "Cheren: {player_name}, I'll see you at the Gym. I'm going to get stronger, too."
+        ]
+       }
+      ],
+      "event": {
+       "flag": "w1_cs_plasma",
+       "lines": [
+        "The Workers led Zinzolin and the Grunts away."
+       ]
+      }
+     }
+    ]
    }
   },
   "inside": {
@@ -1584315,7 +1584744,35 @@
     18,
     1
    ]
-  }
+  },
+  "scenes": [
+   {
+    "trigger": "enter",
+    "condition": [
+     "not:w1_cc_web"
+    ],
+    "flag": "w1_cc_web",
+    "cast": [
+     {
+      "sheet": "w1_c89.png",
+      "from": [
+       7,
+       29
+      ],
+      "to": "player",
+      "lines": [
+       "Clay: Hold it! There's a Galvantula web over the cave. Ya'll get all tangled up.",
+       "Clay: Krokorok, clear it out! ...There ya go. Chargestone's open.",
+       "Clay: Keep an eye out for Team Plasma in there, ya hear?"
+      ],
+      "leave": [
+       7,
+       31
+      ]
+     }
+    ]
+   }
+  ]
  },
  "PAST_CHARGESTONE_CAVE": {
   "art": [
@@ -1590117,6 +1590574,68 @@
      "N: ...I'll be waiting further in. Let's see what kind of dream you have.",
      "N and the Shadow Triad vanished."
     ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      10,
+      11,
+      20,
+      14
+     ]
+    },
+    "condition": [
+     "w1_cc_lucky_egg",
+     "not:w1_cc_klink"
+    ],
+    "flag": "w1_cc_klink",
+    "cast": [
+     {
+      "sheet": "w1_juniper.png",
+      "from": [
+       18,
+       20
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Professor Juniper: There you are! Did you see them? The Klink here cling to the floating stones.",
+       "Professor Juniper: Two Klink mesh together and turn, and that's how they live. Maybe the cave's electricity is what keeps them turning!"
+      ]
+     },
+     {
+      "sheet": "w1_c134.png",
+      "from": [
+       18,
+       21
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Bianca: And I'm the professor's bodyguard! Not that I've had much guarding to do..."
+      ]
+     },
+     {
+      "as": 0,
+      "lines": [
+       "Professor Juniper: Keep going, {player_name}. We'll stay and watch the Klink a while longer."
+      ],
+      "leave": [
+       18,
+       21
+      ]
+     },
+     {
+      "as": 1,
+      "lines": [
+       "Bianca: Good luck down there!"
+      ],
+      "leave": [
+       18,
+       21
+      ]
+     }
+    ]
    }
   ]
  },
@@ -1590126,24 +1590645,24 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc........ccccccccccc",
+   "ccccccccccccccccccccccccccccccc...N....ccccccccccc",
    "ccccccccccccccccccccccccccccccc........^cccccccccc",
    "ccccccccccccccccccccccccccccccc........ccccccccccc",
    "cccccccccccccccccccccccccccc...........ccccccccccc",
    "cccccccccccccccccccccccccccv...........ccccccccccc",
-   "cccccccccccccccccccccccccccc...........ccccccccccc",
+   "cccccccccccccccccccccccccccc...N.......ccccccccccc",
    "ccccccccccccccccccccccccccccc.cccc.....ccccccccccc",
    "ccccccccccccccccccccccccccccc.cccc___ccccccccccccc",
-   "ccccccccccccccccccccccccccccc.cccc.........ccccccc",
+   "ccccccccccccccccccccccccccccc.cccc........Nccccccc",
    "ccccccccccccccccccccccccccccc.cccc.........ccccccc",
    "ccccccccccccccccccccccccccc................ccccccc",
-   "ccccccccccccccccccccccccccc....ccccccc.....ccccccc",
+   "ccccccccccccccccccccccccccc....ccccccc.N...ccccccc",
    "ccccccccccccccccccccccccccc.cccccccccccccc.ccccccc",
    "ccccccccccccccccccccc.......cccccccccccccc.ccccccc",
    "ccccccccccccccccccccc.......cccccccccccccc.ccccccc",
    "ccccccccccccccccccccc...cccccccccccccccccc.ccccccc",
    "ccccccccccccccccccccc...ccccccccccc........ccccccc",
-   "ccccccccccccccccccccc.N.ccccccccccc........ccccccc",
+   "ccccccccccccccccccccc.N.ccccccccccc....N...ccccccc",
    "ccccccccccccccccccccc...ccccccccccc..ccccccccccccc",
    "ccccccccccccccccccccccccccccccccccc..ccccccccccccc",
    "ccccccccccccccccccccccccccccccccccc..ccccccccccccc",
@@ -1590151,11 +1590670,11 @@
    "ccccccccccccccccccccccccccccccccccc..ccccccccccccc",
    "ccccccccccccccccccccccccccccccccccc..ccccccccccccc",
    "ccccccccccccccccccccccccccccccccccc..ccccccccccccc",
-   "cccccccccccccccccccccccccccccccccc...ccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccN..ccccccccccccc",
    "cccccccccccccccccccccccccccccccccc...ccccccccccccc",
    "cccccccccccccccccccccccccccccccccc...ccccccccccccc",
    "cccccccccccccccccccccccccccccccccc.....ccccccccccc",
-   "cccccccccccccccccccccccccccccccccc.....ccccccccccc",
+   "cccccccccccccccccccccccccccccccccc....Nccccccccccc",
    "cccccccccccccccccccccccccccccccccc..............cc",
    "ccccccccccccccccccccccccccccN...................cc",
    "cccccccccccccccccccccccccccc........cccccccccc..cc",
@@ -1590174,7 +1590693,7 @@
    "ccccccccccccccccc.ccccccccccc....ccccccc.......ccc",
    "ccccccccccccccccc.ccccccccccc....ccccccc.......^cc",
    "ccccccccccccccccc.ccccccccccc...cccccccc.......ccc",
-   "ccccccccccccccccc..cccccc.......cccccccc...ccccccc",
+   "ccccccccccccccccc..cccccc.NN....cccccccc...ccccccc",
    "ccccccccccccccccc..cccccc.......cccccccc...ccccccc",
    "ccccccccccccccccc..cccccc.......cccccccc...ccccccc",
    "ccccccccccccccccc...............cccccccc...ccccccc",
@@ -1593548,6 +1594067,146 @@
   "signs": [],
   "people": [
    {
+    "text": "Plasma Grunt 7",
+    "action": "EVENT",
+    "_look": "sheet:w1_c98.png",
+    "condition": [
+     "not:w1_cc_grunt_7"
+    ],
+    "event": {
+     "lines": [
+      "Plasma Grunt: Lord N told us to test you. You won't pass Team Plasma!"
+     ],
+     "flag": "w1_cc_grunt_7",
+     "battle": {
+      "class": "TEAM_PLASMA",
+      "levels": [
+       27,
+       27
+      ],
+      "name": "Team Plasma Grunt",
+      "rewards": {
+       "balls": 3
+      },
+      "sprite": "plasma_grunt.png",
+      "team": [
+       551,
+       505
+      ],
+      "dialogue": {
+       "player_won": [
+        "Plasma Grunt: Ugh... Team Plasma will not forget this!"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "text": "Plasma Grunt 11",
+    "action": "EVENT",
+    "_look": "sheet:w1_c99.png",
+    "condition": [
+     "not:w1_cc_grunt_11"
+    ],
+    "event": {
+     "lines": [
+      "Plasma Grunt: Lord N told us to test you. You won't pass Team Plasma!"
+     ],
+     "flag": "w1_cc_grunt_11",
+     "battle": {
+      "class": "TEAM_PLASMA",
+      "levels": [
+       28
+      ],
+      "name": "Team Plasma Grunt",
+      "rewards": {
+       "balls": 2
+      },
+      "sprite": "plasma_grunt.png",
+      "team": [
+       510
+      ],
+      "dialogue": {
+       "player_won": [
+        "Plasma Grunt: Ugh... Team Plasma will not forget this!"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "text": "Plasma Grunt 10",
+    "action": "EVENT",
+    "_look": "sheet:w1_c99.png",
+    "condition": [
+     "not:w1_cc_grunt_10"
+    ],
+    "event": {
+     "lines": [
+      "Plasma Grunt: Lord N told us to test you. You won't pass Team Plasma!"
+     ],
+     "flag": "w1_cc_grunt_10",
+     "battle": {
+      "class": "TEAM_PLASMA",
+      "levels": [
+       26,
+       26,
+       26
+      ],
+      "name": "Team Plasma Grunt",
+      "rewards": {
+       "balls": 4
+      },
+      "sprite": "plasma_grunt.png",
+      "team": [
+       568,
+       568,
+       568
+      ],
+      "dialogue": {
+       "player_won": [
+        "Plasma Grunt: Ugh... Team Plasma will not forget this!"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "text": "Plasma Grunt 6",
+    "action": "EVENT",
+    "_look": "sheet:w1_c98.png",
+    "condition": [
+     "not:w1_cc_grunt_6"
+    ],
+    "event": {
+     "lines": [
+      "Plasma Grunt: Lord N told us to test you. You won't pass Team Plasma!"
+     ],
+     "flag": "w1_cc_grunt_6",
+     "battle": {
+      "class": "TEAM_PLASMA",
+      "levels": [
+       27,
+       27
+      ],
+      "name": "Team Plasma Grunt",
+      "rewards": {
+       "balls": 3
+      },
+      "sprite": "plasma_grunt.png",
+      "team": [
+       505,
+       551
+      ],
+      "dialogue": {
+       "player_won": [
+        "Plasma Grunt: Ugh... Team Plasma will not forget this!"
+       ]
+      }
+     }
+    }
+   },
+   {
     "text": "Poke Ball by the blue rocks",
     "action": "EVENT",
     "flag_condition": "not w1_cc_thunder_stone",
@@ -1593563,6 +1594222,111 @@
     "_look": "sheet:w1_item_ball.png"
    },
    {
+    "text": "Plasma Grunt 3",
+    "action": "EVENT",
+    "_look": "sheet:w1_c99.png",
+    "condition": [
+     "not:w1_cc_grunt_3"
+    ],
+    "event": {
+     "lines": [
+      "Plasma Grunt: Lord N told us to test you. You won't pass Team Plasma!"
+     ],
+     "flag": "w1_cc_grunt_3",
+     "battle": {
+      "class": "TEAM_PLASMA",
+      "levels": [
+       27,
+       27
+      ],
+      "name": "Team Plasma Grunt",
+      "rewards": {
+       "balls": 3
+      },
+      "sprite": "plasma_grunt.png",
+      "team": [
+       568,
+       510
+      ],
+      "dialogue": {
+       "player_won": [
+        "Plasma Grunt: Ugh... Team Plasma will not forget this!"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "text": "Plasma Grunt 5",
+    "action": "EVENT",
+    "_look": "sheet:w1_c98.png",
+    "condition": [
+     "not:w1_cc_grunt_5"
+    ],
+    "event": {
+     "lines": [
+      "Plasma Grunt: Lord N told us to test you. You won't pass Team Plasma!"
+     ],
+     "flag": "w1_cc_grunt_5",
+     "battle": {
+      "class": "TEAM_PLASMA",
+      "levels": [
+       28
+      ],
+      "name": "Team Plasma Grunt",
+      "rewards": {
+       "balls": 2
+      },
+      "sprite": "plasma_grunt.png",
+      "team": [
+       559
+      ],
+      "dialogue": {
+       "player_won": [
+        "Plasma Grunt: Ugh... Team Plasma will not forget this!"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "text": "Plasma Grunt 4",
+    "action": "EVENT",
+    "_look": "sheet:w1_c98.png",
+    "condition": [
+     "not:w1_cc_grunt_4"
+    ],
+    "event": {
+     "lines": [
+      "Plasma Grunt: Lord N told us to test you. You won't pass Team Plasma!"
+     ],
+     "flag": "w1_cc_grunt_4",
+     "battle": {
+      "class": "TEAM_PLASMA",
+      "levels": [
+       26,
+       26,
+       26
+      ],
+      "name": "Team Plasma Grunt",
+      "rewards": {
+       "balls": 4
+      },
+      "sprite": "plasma_grunt.png",
+      "team": [
+       551,
+       505,
+       559
+      ],
+      "dialogue": {
+       "player_won": [
+        "Plasma Grunt: Ugh... Team Plasma will not forget this!"
+       ]
+      }
+     }
+    }
+   },
+   {
     "text": "Poke Ball on the east ledge",
     "action": "EVENT",
     "flag_condition": "not w1_cc_timer_ball",
@@ -1593576,6 +1594340,42 @@
      "flag": "w1_cc_timer_ball"
     },
     "_look": "sheet:w1_item_ball.png"
+   },
+   {
+    "text": "Nugget brother 1",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "I'm the older brother! We came here to look for Nuggets, and we found plenty. Here, have one!",
+      "{player_name} received a Nugget!"
+     ],
+     "gift_item": {
+      "NUGGET": 1
+     },
+     "flag": "w1_cc_nugget_1",
+     "done": [
+      "Nuggets sell for a lot at the shop. Or keep it for luck!"
+     ]
+    },
+    "_look": "sheet:w1_c24.png"
+   },
+   {
+    "text": "Nugget brother 2",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "And I'm the younger brother! We came here to look for Nuggets, and we found plenty. Here, have one!",
+      "{player_name} received a Nugget!"
+     ],
+     "gift_item": {
+      "NUGGET": 1
+     },
+     "flag": "w1_cc_nugget_2",
+     "done": [
+      "Nuggets sell for a lot at the shop. Or keep it for luck!"
+     ]
+    },
+    "_look": "sheet:w1_c24.png"
    }
   ],
   "trainer_spots": [
@@ -1617158,7 +1617958,90 @@
    "PAST_TWIST_MOUNTAIN": [
     "past_badge_jet"
    ]
-  }
+  },
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      8,
+      11,
+      24,
+      30
+     ]
+    },
+    "condition": [
+     "w1_tm_cheren",
+     "not:w1_tm_alder"
+    ],
+    "flag": "w1_tm_alder_met",
+    "cast": [
+     {
+      "sheet": "w1_c97.png",
+      "from": [
+       14,
+       12
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Alder: Ho! What a battle! I was watching from up on the cliff.",
+       "Alder: Cheren, you want to be strong. But what will you do with that strength once you have it? That's what matters."
+      ]
+     },
+     {
+      "sheet": "w1_c7.png",
+      "from": [
+       16,
+       22
+      ],
+      "face": "u",
+      "stay": true,
+      "lines": [
+       "Cheren: What I'll do with it...? I... I'll have to think about that."
+      ]
+     },
+     {
+      "as": 0,
+      "lines": [
+       "Alder: Good! Think hard. Here - a little something for the both of you. Surf lets your Pokemon carry you over water.",
+       "Alder: Now, I'm off south. Look after your Pokemon!"
+      ]
+     }
+    ],
+    "event": {
+     "flag": "w1_tm_alder",
+     "lines": [
+      "Alder gave you and Cheren HM03 Surf!"
+     ]
+    }
+   },
+   {
+    "trigger": {
+     "zone": [
+      8,
+      11,
+      24,
+      30
+     ]
+    },
+    "condition": [
+     "w1_tm_alder",
+     "not:w1_tm_alder_surf",
+     "not:has_item:HM_SURF"
+    ],
+    "flag": "w1_tm_alder_surf_met",
+    "cast": [],
+    "event": {
+     "flag": "w1_tm_alder_surf",
+     "gift_item": {
+      "HM_SURF": 1
+     },
+     "lines": [
+      "{player_name} received HM03 Surf!"
+     ]
+    }
+   }
+  ]
  },
  "PAST_TWIST_MOUNTAIN": {
   "art": [
@@ -1621567,7 +1622450,51 @@
     11
    ]
   },
-  "split": true
+  "split": true,
+  "scenes": [
+   {
+    "trigger": "enter",
+    "condition": [
+     "not:w1_tw_clay"
+    ],
+    "flag": "w1_tw_clay",
+    "cast": [
+     {
+      "sheet": "w1_c89.png",
+      "from": [
+       4,
+       47
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Clay: Well, if it ain't the squirt! I'm checkin' up on the mines.",
+       "Clay: Ain't seen hide nor hair of Team Plasma lately, and I got no idea where their hideout is. Makes me itchy.",
+       "Clay: Watch yourself in here. Twist Mountain's a maze."
+      ],
+      "leave": [
+       3,
+       52
+      ]
+     },
+     {
+      "sheet": "w1_c7.png",
+      "from": [
+       4,
+       49
+      ],
+      "to": "player",
+      "lines": [
+       "Cheren: I'll go on ahead. If Team Plasma's in here, I want to find them first."
+      ],
+      "leave": [
+       7,
+       5
+      ]
+     }
+    ]
+   }
+  ]
  },
  "PAST_TWIST_MOUNTAIN_MIDDLE": {
   "art": [
@@ -1641411,7 +1642338,86 @@
     35
    ]
   },
-  "split": true
+  "split": true,
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      52,
+      13,
+      52,
+      15
+     ]
+    },
+    "condition": [
+     "not:w1_tw_grunts"
+    ],
+    "flag": "w1_tw_grunts",
+    "cast": [
+     {
+      "sheet": "w1_c7.png",
+      "from": [
+       54,
+       14
+      ],
+      "face": "r",
+      "stay": true,
+      "lines": [
+       "Cheren: Where's your base? What is Team Plasma planning?!"
+      ]
+     },
+     {
+      "sheet": "w1_c98.png",
+      "from": [
+       56,
+       14
+      ],
+      "face": "l",
+      "stay": true,
+      "lines": [
+       "Plasma Grunt: Like I'd tell a kid like you!"
+      ]
+     },
+     {
+      "sheet": "w1_c98.png",
+      "from": [
+       61,
+       14
+      ],
+      "to": [
+       57,
+       14
+      ],
+      "stay": true,
+      "lines": [
+       "Plasma Grunt: Hey! \"That item\" has been found! We're heading to the tower!"
+      ]
+     },
+     {
+      "as": 1,
+      "lines": [
+       "Plasma Grunt: Got it! See ya, kid!"
+      ]
+     },
+     {
+      "as": 0,
+      "face": "l",
+      "lines": [
+       "Cheren: They vanished in a flash... The tower? {player_name}, we have to hurry to Icirrus!"
+      ],
+      "leave": [
+       61,
+       14
+      ]
+     }
+    ],
+    "event": {
+     "lines": [
+      "The Grunts disappeared in a flash of light!"
+     ]
+    }
+   }
+  ]
  },
  "PAST_ICIRRUS_CITY": {
   "art": [
