@@ -353,4 +353,192 @@ check(_legs == 6 and story.current_area_key == "DEWFORD_TOWN" and tuple(getattr(
 shot("scene_briney_dewford")
 story.story_flags.clear(); story.story_flags.update(_keep)
 
+
+
+def _sc(st):
+    return st._scenes() if hasattr(st, "_scenes") and hasattr(st, "run") else None
+
+
+def _play(until, n=4000, on=None):
+    """Play the walked map till until() (talk clicked through, what's said noted); on(st) each frame."""
+    for _ in range(n):
+        st = g.current_state
+        if on:
+            on(st)
+        talking = getattr(st, "npc_active", False) or (getattr(st, "dialogue_box", None) is not None and st.dialogue_box.visible)
+        if talking:
+            _note(st)
+            if getattr(st, "npc_active", False):
+                st.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=(640, 600))])
+            else:
+                st.dialogue_box.advance()
+        st.update(); st.draw()
+        sc_ = _sc(st)
+        if until() and not talking and (sc_ is None or not sc_.busy()):
+            return True
+    return False
+
+
+print("j) G11 bundle 3: Rusturf - Mr. Briney comes for Peeko (ORAS zone 75 script 3)")
+_keep = dict(story.story_flags)
+story.story_flags.update({"rusturf_rescued": True, "rusturf_grunt_met": True, "rusturf_west_reached": True})
+story.story_flags.pop("rusturf_briney_thanks", None)
+story.player_team = [mk(258)]
+g.walk_town_pos, g.walk_town_room, g.walk_town_exit = ("HOENN_RUSTURF_TUNNEL", (15, 5), (-1, 0)), None, None
+story.current_area_key, story.last_area_key = "HOENN_RUSTURF_TUNNEL", "HOENN_ROUTE_116"
+p = _PS(g); g.states["play"] = p; g.change_state(p); frames(2)
+said.clear(); _seen = set()
+
+
+def _who(st):
+    sc_ = _sc(st)
+    if sc_ is not None:
+        for a_ in sc_.actors:
+            _seen.add(str(a_["sheet"]))
+        if "em_21.png" in _seen and len(said) >= 2 and "rus" not in _seen:
+            _seen.add("rus"); shot("scene_rusturf_briney")
+
+
+_ok = _play(lambda: story.story_flags.get("rusturf_briney_thanks"), on=_who)
+check(_ok and "em_21.png" in _seen and "mon:278" in _seen and any("Briney" in l for l in said) and any("Peeko" in l for l in said),
+      f"Mr. Briney hurries in, runs to Peeko, thanks you and takes Peeko home ({len(said)} lines)")
+sc_ = _sc(g.current_state)
+check(sc_ is not None and not sc_.actors and g.current_state.run.floor.walkable(14, 4),
+      "they walk off west together: nobody left standing, Peeko's spot is clear")
+shot("scene_rusturf_after")
+story.story_flags.clear(); story.story_flags.update(_keep)
+
+print("k) G11 bundle 3: the Lati@s flight - Route 118 to Southern Island with Steven (ORAS zones 45 and 214)")
+from src.states.battle import TrainerIntroState as _TIS, TrainerBattleState as _TBS  # noqa: E402
+
+
+def _beat(st):
+    """A trainer battle the check stands in for: won, then back to the map."""
+    b = st
+    for _ in range(3):
+        if isinstance(b, _TIS) and getattr(b, "next_state", None) is not None:
+            b = b.next_state
+            g.change_state(b); frames(1)
+    b = g.current_state
+    b.player_won = True
+    b.exit_battle()
+
+
+_keep = dict(story.story_flags); _inv = dict(story.inventory); _team = list(story.player_team)
+for k in ("got_mega_bracelet", "hoenn_eon_flight", "hoenn_eon_island_landed", "southern_island_grunt_met",
+          "southern_island_grunt_beaten", "hoenn_eon_met"):
+    story.story_flags.pop(k, None)
+story.story_flags["hoenn_version"] = "OMEGA_RUBY"
+story.badges["HOENN"] = ["STONE_BADGE", "KNUCKLE_BADGE", "DYNAMO_BADGE", "HEAT_BADGE", "BALANCE_BADGE"]
+story.player_team = [mk(258)]; story.player_team[0].level = 40
+g.walk_town_pos = g.walk_town_room = g.walk_town_exit = None
+g.arrive_floor = ("HOENN_ROUTE_118", 0, [40, 7])
+story.current_area_key, story.last_area_key = "HOENN_ROUTE_118", "MAUVILLE_CITY"
+p = _PS(g); g.states["play"] = p; g.change_state(p); frames(2)
+said.clear(); _fl = {"legs": 0, "shot": False}
+
+
+def _fly(st):
+    if isinstance(st, _ATS) and getattr(st, "scene", None):
+        _fl["legs"] = max(_fl["legs"], len(st.scene))
+        if not _fl["shot"] and st.ride_t > 150:
+            _fl["shot"] = True; shot("scene_eon_flight")
+    sc_ = _sc(st)
+    if sc_ is not None and story.current_area_key == "HOENN_SOUTHERN_ISLAND" and len(sc_.actors) >= 3 and "beach" not in _fl:
+        _fl["beach"] = True; shot("scene_eon_beach")
+
+
+_ok = _play(lambda: story.story_flags.get("hoenn_eon_island_landed") and story.current_area_key == "HOENN_SOUTHERN_ISLAND", 6000, on=_fly)
+check(_ok and _fl["legs"] == 3 and any("Southern Island" in l for l in said),
+      f"Steven on Route 118 takes you: Latios and Latias carry you over the sea to Southern Island ({_fl['legs']} legs, {story.current_area_key})")
+check(any("dream" in l for l in said) and getattr(g.current_state, "floor_i", 0) == 0,
+      "on the beach the Eon Pokemon fly off, and Steven feels something odd")
+story.defeated_trainers.pop("HOENN_SOUTHERN_ISLAND", None)   # (the save's own beaten grunt: a new visit)
+g.arrive_floor = ("HOENN_SOUTHERN_ISLAND", 1, [13, 16])
+p = _PS(g); g.states["play"] = p; g.change_state(p); frames(2)
+_fought = []
+
+
+def _grunt(st):
+    if isinstance(st, (_TIS, _TBS)):
+        _fought.append(1); _beat(st)
+
+
+_play(lambda: story.story_flags.get("hoenn_eon_met") or story.current_area_key == "HOENN_ROUTE_118", 6000,
+      on=lambda st: (_grunt(st), _fly(st), (not _fl.get("eon") and any("drifts" in l for l in said)
+                                              and (_fl.update(eon=True), shot("scene_eon_gift")))))
+_play(lambda: story.current_area_key == "HOENN_ROUTE_118" and hasattr(g.current_state, "run"), 4000)
+check(_fought and story.story_flags.get("southern_island_grunt_beaten"), "in the island's heart the grunt is waiting: beaten")
+check(story.story_flags.get("got_mega_bracelet") and any(x and x.id == 381 and x.level == 30 for x in story.player_team + list(story.pc_pokemon.values() if isinstance(story.pc_pokemon, dict) else story.pc_pokemon or []))
+      and story.inventory.get("LATIOSITE") and story.inventory.get("MEGA_BRACELET"),
+      "Latios (Omega Ruby) comes down to you: Lv 30, its Latiosite and Steven's Mega Bracelet")
+check(story.current_area_key == "HOENN_ROUTE_118" and tuple(g.current_state.run.player) == (44, 7),
+      f"and back over the sea to Route 118 ({story.current_area_key} {getattr(getattr(g.current_state, 'run', None), 'player', None)})")
+shot("scene_eon_back")
+story.story_flags.clear(); story.story_flags.update(_keep); story.inventory.clear(); story.inventory.update(_inv); story.player_team = _team
+
+print("l) G11 bundle 3: the Primal awakening in the Seafloor Cavern (ORAS zone 111 script 2)")
+_keep = dict(story.story_flags)
+for k in ("seafloor_orb_raised", "seafloor_awakening_seen"):
+    story.story_flags.pop(k, None)
+story.story_flags.update({"hoenn_version": "OMEGA_RUBY", "seafloor_cavern_cleared": True})
+g.walk_town_pos = g.walk_town_room = g.walk_town_exit = None
+g.arrive_floor = ("HOENN_SEAFLOOR_CAVERN", 9, [10, 41])
+story.current_area_key, story.last_area_key = "HOENN_SEAFLOOR_CAVERN", "HOENN_ROUTE_128"
+p = _PS(g); g.states["play"] = p; g.change_state(p); frames(2)
+said.clear(); _aw = {}
+
+
+def _wake(st):
+    sc_ = _sc(st)
+    if sc_ is None:
+        return
+    looks = {str(a_["sheet"]) for a_ in sc_.actors}
+    if "primal_groudon.png" in looks and "primal" not in _aw:
+        _aw["primal"] = True; shot("scene_primal_awake")
+    if "em_195.png" in looks and "em_196.png" in looks and "both" not in _aw:
+        _aw["both"] = True; shot("scene_primal_leaders")
+
+
+_ok = _play(lambda: story.story_flags.get("seafloor_awakening_seen"), 6000, on=_wake)
+check(_ok and story.story_flags.get("seafloor_orb_raised") and any("Red Orb" in l for l in said),
+      "Maxie (Omega Ruby), beaten, walks up to sleeping Groudon and raises the Red Orb")
+check(_aw.get("primal") and any("Primal Groudon has awoken" in l for l in said),
+      "Primal Groudon wakes with a roar and bursts away to the surface")
+check(_aw.get("both") and any("Archie" in l for l in said) and any("Sootopolis" in l for l in said),
+      "Archie runs in with word of the weather, everyone flees, and Groudon heads for Sootopolis")
+shot("scene_primal_after")
+story.story_flags.clear(); story.story_flags.update(_keep)
+
+print("m) G11 bundle 3: the Museum's and the Space Center's leaders walk up once their people are beaten")
+for _area, _beaten, _done, _start, _who in (
+        ("HOENN_OCEANIC_MUSEUM", ["museum_grunt_1_beaten", "museum_grunt_2_beaten"], "oceanic_museum_cleared", [3, 8], "Maxie"),
+        ("HOENN_SPACE_CENTER", ["space_center_admin_beaten", "badge_mind_earned"], "space_center_cleared", None, "Maxie")):
+    _keep = dict(story.story_flags)
+    for k in (_done, "museum_leader_met", "space_center_leader_met"):
+        story.story_flags.pop(k, None)
+    story.story_flags.update({f: True for f in _beaten}); story.story_flags["hoenn_version"] = "OMEGA_RUBY"
+    story.defeated_trainers.pop(_area, None)
+    _f = MAPS[_area]["floors"][1]
+    _st = _start or next([x, y] for y, r in enumerate(_f["art"]) for x, c in enumerate(r) if c == "." and 2 < x)
+    g.walk_town_pos = g.walk_town_room = g.walk_town_exit = None
+    g.arrive_floor = (_area, 1, list(_st))
+    story.current_area_key, story.last_area_key = _area, None
+    p = _PS(g); g.states["play"] = p; g.change_state(p); frames(2)
+    said.clear(); _met = []
+    _sh = []
+
+    def _lead(st):
+        if isinstance(st, (_TIS, _TBS)):
+            _met.append(st)
+        elif not _sh and any(_who in l for l in said):
+            _sh.append(1); shot("scene_leader_" + _area.lower())
+    _play(lambda: _met, 3000, on=_lead)
+    _b = _met[0] if _met else None
+    _b = _b.next_state if isinstance(_b, _TIS) and getattr(_b, "next_state", None) else _b
+    check(_met and any(_who in l for l in said), f"{_area}: {_who} walks up, says his piece, and the battle starts ({said[:1]}, {type(_b).__name__})")
+    if _met:
+        g.change_state(p); frames(1)
+    story.story_flags.clear(); story.story_flags.update(_keep)
+
 print(f"\n##### {fails} failures")

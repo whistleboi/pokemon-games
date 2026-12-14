@@ -123231,18 +123231,216 @@
     "flag": "rusturf_briney_thanks",
     "cast": [
      {
+      "emote": true,
+      "wait": 8,
+      "sheet": "mon:278",
+      "from": [
+       14,
+       4
+      ],
+      "stay": true
+     },
+     {
+      "path": [
+       [
+        13,
+        5
+       ]
+      ],
+      "look": [
+       14,
+       4
+      ],
+      "as": 0,
+      "stay": true
+     },
+     {
+      "face": "d",
+      "you_by": []
+     },
+     {
+      "path": [
+       [
+        9,
+        5
+       ]
+      ],
       "sheet": "em_21.png",
       "from": [
-       4,
-       10
+       7,
+       5
       ],
-      "to": "player",
-      "leave": "back",
+      "stay": true
+     },
+     {
+      "path": [],
+      "as": 3,
+      "stay": true
+     },
+     {
       "lines": [
-       "Mr. Briney: Peeko! Oh, my dear Peeko, you're safe!",
-       "Mr. Briney: Thank you, young one! I'm Mr. Briney. If you ever need to cross the sea, come to my cottage by Petalburg Woods!"
-      ]
+       "Mr. Briney: Peeko! Oh, Peeko, you're safe and sound!"
+      ],
+      "as": 3,
+      "stay": true
+     },
+     {
+      "lines": [
+       "Mr. Briney: You saved my Peeko from those rascals! I'm Mr. Briney - and you must be {player_name}."
+      ],
+      "wait": 8,
+      "as": 3,
+      "stay": true
+     },
+     {
+      "lines": [
+       "Mr. Briney: Thank you, truly. If you ever need to cross the sea, come to my cottage by Petalburg Woods!",
+       "Mr. Briney: Come along, Peeko. Home we go!"
+      ],
+      "wait": 8,
+      "as": 3,
+      "stay": true
+     },
+     {
+      "face": "l",
+      "cry": 278,
+      "as": 0,
+      "stay": true
+     },
+     {
+      "lines": [
+       "Peeko: Pii pihyoh!"
+      ],
+      "as": 0,
+      "stay": true
+     },
+     {
+      "path": [
+       [
+        11,
+        5
+       ],
+       [
+        10,
+        5
+       ],
+       [
+        9,
+        5
+       ],
+       [
+        8,
+        5
+       ],
+       [
+        7,
+        5
+       ],
+       [
+        6,
+        5
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        4,
+        6
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        4,
+        8
+       ],
+       [
+        4,
+        9
+       ]
+      ],
+      "as": 3,
+      "stay": true
+     },
+     {
+      "path": [
+       [
+        12,
+        5
+       ],
+       [
+        11,
+        5
+       ],
+       [
+        10,
+        5
+       ],
+       [
+        9,
+        5
+       ],
+       [
+        8,
+        5
+       ],
+       [
+        7,
+        5
+       ],
+       [
+        6,
+        5
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        4,
+        6
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        4,
+        8
+       ],
+       [
+        4,
+        9
+       ]
+      ],
+      "as": 0,
+      "stay": true,
+      "concurrent": true
+     },
+     {
+      "face": "l",
+      "you_by": []
+     },
+     {
+      "as": 3
+     },
+     {
+      "as": 0
      }
+    ],
+    "oras": [
+     75,
+     3
     ]
    },
    {
@@ -160569,8 +160767,8 @@
      {
       "trigger": {
        "zone": [
-        10,
-        34,
+        3,
+        30,
         24,
         44
        ]
@@ -160579,7 +160777,12 @@
        "seafloor_cavern_cleared",
        "not:seafloor_awakening_seen"
       ],
-      "flag": "seafloor_awakening_seen",
+      "flag_condition": "not seafloor_orb_raised",
+      "flag": "seafloor_orb_raised",
+      "oras": [
+       111,
+       2
+      ],
       "cast": [
        {
         "sheet": "@leader",
@@ -160587,22 +160790,200 @@
          9,
          42
         ],
-        "to": [
-         15,
-         39
+        "path": [
+         [
+          10,
+          42
+         ],
+         [
+          13,
+          42
+         ],
+         [
+          16,
+          42
+         ]
         ],
-        "leave": [
-         5,
-         4
+        "face": "u",
+        "look": [
+         17,
+         38
         ],
+        "stay": true,
         "lines": [
-         "{leader}: At last... the {orb} will wake it!",
-         "{leader} held up the {orb}. It began to shine...",
-         "{legend} awoke! With a roar, it burst out of the cavern and up through the sea!",
-         "The sky outside is changing... {legend} is heading for Sootopolis City!"
+         "{leader}: You beat me... but it changes nothing now.",
+         "{leader}: Behold - the super-ancient {legend}, asleep beneath the sea since the world was young."
+        ]
+       },
+       {
+        "as": 0,
+        "wait": 20,
+        "lines": [
+         "{leader}: {legend}! Take the power of the {orb}, and become what you once were!"
+        ]
+       },
+       {
+        "as": 0,
+        "fade": 40,
+        "lines": [
+         "The {orb} blazes with light!"
         ]
        }
       ]
+     },
+     {
+      "trigger": {
+       "zone": [
+        3,
+        30,
+        24,
+        44
+       ]
+      },
+      "condition": [
+       "seafloor_orb_raised",
+       "not:seafloor_awakening_seen"
+      ],
+      "flag": "seafloor_awakening_seen",
+      "shake": true,
+      "oras": [
+       111,
+       2
+      ],
+      "cast": [
+       {
+        "sheet": "@legend_primal",
+        "from": [
+         17,
+         38
+        ],
+        "stay": true,
+        "lines": [
+         "Primal {legend} has awoken! Its roar shakes the whole cavern!"
+        ]
+       },
+       {
+        "sheet": "@leader",
+        "from": [
+         16,
+         42
+        ],
+        "face": "u",
+        "stay": true,
+        "lines": [
+         "{leader}: Yes... YES! At last, the world we dreamed of begins today!"
+        ]
+       },
+       {
+        "as": 0,
+        "path": [
+         [
+          17,
+          37
+         ],
+         [
+          17,
+          36
+         ],
+         [
+          17,
+          35
+         ]
+        ]
+       },
+       {
+        "as": 0
+       },
+       {
+        "as": 1,
+        "lines": [
+         "{legend} burst up through the rock toward the surface!"
+        ]
+       },
+       {
+        "sheet": "@other_leader",
+        "from": [
+         5,
+         38
+        ],
+        "path": [
+         [
+          6,
+          40
+         ],
+         [
+          8,
+          41
+         ],
+         [
+          10,
+          42
+         ],
+         [
+          14,
+          42
+         ]
+        ],
+        "stay": true,
+        "emote": true,
+        "lines": [
+         "{other_leader}: You fool! My people up top say the weather has gone wild - far worse than anything we planned!",
+         "{leader}: That... can't be. {legend} was meant to answer to us..."
+        ]
+       },
+       {
+        "as": 4,
+        "lines": [
+         "{other_leader}: Primal {legend} answers to nobody! Everyone out of here, now - you too, kid!"
+        ]
+       },
+       {
+        "as": 1,
+        "path": [
+         [
+          13,
+          42
+         ],
+         [
+          10,
+          42
+         ],
+         [
+          8,
+          41
+         ]
+        ]
+       },
+       {
+        "as": 4,
+        "path": [
+         [
+          10,
+          42
+         ],
+         [
+          7,
+          41
+         ],
+         [
+          6,
+          40
+         ]
+        ],
+        "concurrent": true
+       },
+       {
+        "as": 1
+       },
+       {
+        "as": 4
+       }
+      ],
+      "event": {
+       "lines": [
+        "The sky above Hoenn is changing... {legend} is heading for Sootopolis City!"
+       ]
+      }
      }
     ],
     "barred": [
@@ -160618,7 +160999,8 @@
       "when": {
        "condition": [
         "hoenn_version:OMEGA_RUBY",
-        "not:seafloor_awakening_seen"
+        "not:seafloor_awakening_seen",
+        "not:seafloor_orb_raised"
        ]
       },
       "lines": [
@@ -160637,7 +161019,8 @@
       "when": {
        "condition": [
         "not:hoenn_version:OMEGA_RUBY",
-        "not:seafloor_awakening_seen"
+        "not:seafloor_awakening_seen",
+        "not:seafloor_orb_raised"
        ]
       },
       "lines": [
@@ -164096,6 +164479,31 @@
        10
       ]
      }
+    ],
+    "scenes": [
+     {
+      "who": "trainer:Magma Leader Maxie",
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        60,
+        60
+       ]
+      },
+      "condition": [
+       "space_center_admin_beaten",
+       "not:space_center_cleared"
+      ],
+      "flag": "space_center_leader_met",
+      "approach": true,
+      "lines": [
+       "{leader}: Enough. You and Steven have meddled for the last time.",
+       "{leader}: The rocket fuel is {team}'s now. Come - both of you, together, if you dare!"
+      ],
+      "then": "talk",
+      "after": "stay"
+     }
     ]
    }
   ],
@@ -166476,6 +166884,32 @@
        9
       ]
      }
+    ],
+    "scenes": [
+     {
+      "who": "trainer:Aqua Leader Archie",
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        60,
+        60
+       ]
+      },
+      "condition": [
+       "museum_grunt_1_beaten",
+       "museum_grunt_2_beaten",
+       "not:oceanic_museum_cleared"
+      ],
+      "flag": "museum_leader_met",
+      "approach": true,
+      "lines": [
+       "{leader}: So you're the kid my people keep losing to.",
+       "{leader}: {team} needs Captain Stern's submarine. If you want to stop us, you'll have to beat me!"
+      ],
+      "then": "talk",
+      "after": "stay"
+     }
     ]
    }
   ],
@@ -168669,6 +169103,118 @@
        30
       ]
      }
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "hoenn_eon_flight",
+       "not:got_mega_bracelet"
+      ],
+      "flag": "hoenn_eon_island_landed",
+      "oras": [
+       214,
+       2
+      ],
+      "cast": [
+       {
+        "sheet": "em_134.png",
+        "from": [
+         15,
+         21
+        ],
+        "face": "l",
+        "stay": true,
+        "lines": [
+         "Steven: Here we are - Southern Island. Thank you, both of you."
+        ]
+       },
+       {
+        "sheet": "@eon",
+        "from": [
+         13,
+         21
+        ],
+        "face": "r",
+        "stay": true,
+        "emote": true
+       },
+       {
+        "sheet": "@other_eon",
+        "from": [
+         16,
+         21
+        ],
+        "face": "l",
+        "stay": true
+       },
+       {
+        "as": 1,
+        "path": [
+         [
+          13,
+          20
+         ],
+         [
+          12,
+          20
+         ]
+        ]
+       },
+       {
+        "as": 2,
+        "path": [
+         [
+          16,
+          20
+         ],
+         [
+          16,
+          19
+         ]
+        ],
+        "concurrent": true
+       },
+       {
+        "as": 1
+       },
+       {
+        "as": 2
+       },
+       {
+        "as": 0,
+        "face": "u",
+        "lines": [
+         "Steven: Strange... It isn't fear, exactly. More like walking through a dream.",
+         "Steven: Something is waiting for us in the middle of the island. Let's go and see."
+        ]
+       },
+       {
+        "as": 0,
+        "path": [
+         [
+          15,
+          20
+         ],
+         [
+          15,
+          19
+         ],
+         [
+          15,
+          18
+         ],
+         [
+          15,
+          17
+         ]
+        ]
+       },
+       {
+        "as": 0
+       }
+      ]
+     }
     ]
    },
    {
@@ -168754,13 +169300,118 @@
     ],
     "trainer_spots": [
      "Team Grunt (Southern Island)"
+    ],
+    "scenes": [
+     {
+      "who": "trainer:Team Grunt (Southern Island)",
+      "trigger": {
+       "zone": [
+        8,
+        6,
+        19,
+        17
+       ]
+      },
+      "condition": [
+       "hoenn_eon_flight",
+       "not:southern_island_grunt_beaten"
+      ],
+      "flag": "southern_island_grunt_met",
+      "approach": true,
+      "lines": [
+       "Grunt: Hah! The boss wants the Pokémon of this island, and nobody's stopping me!"
+      ],
+      "then": "talk",
+      "after": "leave",
+      "exit": [
+       14,
+       17
+      ]
+     },
+     {
+      "trigger": {
+       "zone": [
+        8,
+        6,
+        19,
+        17
+       ]
+      },
+      "condition": [
+       "southern_island_grunt_beaten",
+       "not:got_mega_bracelet"
+      ],
+      "flag": "hoenn_eon_met",
+      "oras": [
+       214,
+       3
+      ],
+      "cast": [
+       {
+        "sheet": "em_134.png",
+        "from": [
+         14,
+         17
+        ],
+        "to": "player",
+        "stay": true,
+        "lines": [
+         "Steven: Well battled. They won't trouble this island again."
+        ]
+       },
+       {
+        "sheet": "@eon",
+        "from": [
+         13,
+         7
+        ],
+        "to": "player",
+        "emote": true,
+        "stay": true,
+        "lines": [
+         "{eon} drifts down from the treetops and looks at you for a long moment...",
+         "Steven: It has chosen you, {player_name}. I think it has been waiting for you all along."
+        ],
+        "event": {
+         "world": "hoenn",
+         "eon_gift": true,
+         "lines": [
+          "{eon} wants to come with you!"
+         ]
+        }
+       },
+       {
+        "as": 1
+       },
+       {
+        "as": 0,
+        "lines": [
+         "Steven: Shall we head back? My partner will carry us both."
+        ]
+       }
+      ],
+      "event": {
+       "lines": [],
+       "ride": "hoenn_eon_flight_back",
+       "travel": "HOENN_ROUTE_118",
+       "land_floor": [
+        0,
+        44,
+        7
+       ]
+      }
+     }
     ]
    }
   ],
   "floor_names": [
    "Southern Island",
    "The clearing"
-  ]
+  ],
+  "figure_floors": {
+   "Team Grunt (Southern Island)": 1,
+   "SEEK THE EON POKEMON": 1
+  }
  },
  "HOENN_MIRAGE_ISLAND": {
   "art": [

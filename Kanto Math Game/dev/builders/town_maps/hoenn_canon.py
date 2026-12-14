@@ -1017,6 +1017,120 @@ def _oras_scenes(maps):
                     "Wally: I'm moving to Verdanturf Town, where the air is cleaner. I'd like a Pok\u00e9mon to keep me company...",
                     "Wally: But I've never caught one before.",
                     "Norman: Then borrow my Zigzagoon and this Pok\u00e9 Ball. {player_name}, go with Wally to Route 102!"]
+    m = maps.get("HOENN_RUSTURF_TUNNEL")
+    if m:
+        # Rusturf (zone 75, script 3; G11 bundle 3): the grunt beaten, Mr. Briney hurries in from the west, runs to Peeko,
+        # thanks you, and the two head home together. The tunnel's three ways out fit ORAS's onto ours (west, south, east).
+        f = _oc.fit([((14, 20), (4, 10)), ((39, 34), (18, 20)), ((59, 27), (29, 16))])
+        words = {5: ["Mr. Briney: Peeko! Oh, Peeko, you're safe and sound!"],
+                 6: ["Mr. Briney: You saved my Peeko from those rascals! I'm Mr. Briney - and you must be {player_name}."],
+                 8: ["Mr. Briney: Thank you, truly. If you ever need to cross the sea, come to my cottage by Petalburg Woods!",
+                     "Mr. Briney: Come along, Peeko. Home we go!"],
+                 9: ["Peeko: Pii pihyoh!"]}
+        cast = _oc.cast(75, 3, f, {11: "em_21.png", 0: "mon:278"}, words, start={0: (14, 4)})
+        first = next(i for i, c in enumerate(cast) if c.get("sheet"))
+        cast = cast[first:]      # (the grunt's own words come first in ORAS's script: ours has its own grunt scene)
+        for c in cast:
+            if "as" in c:
+                c["as"] -= first
+            if c.get("as") == 3 and c.get("path") == [[13, 5]]:   # (ORAS's finer tiles put him and Peeko on one of ours)
+                c["path"] = [[12, 5]]
+            if c.get("as") == 3 and (c.get("path") or [[0]])[0] == [12, 5]:
+                c["path"] = c["path"][1:]
+            if c.get("path") and len(c["path"]) >= 4:   # (ORAS walks them off the screen west; ours on to the west way out)
+                x = c["path"][-1][0]
+                c["path"] = c["path"] + [[i, 5] for i in range(x - 1, 3, -1)] + [[4, j] for j in range(6, 10)]
+        for sc in m.get("scenes") or []:
+            if sc.get("flag") == "rusturf_briney_thanks":
+                sc["cast"] = cast
+                sc["oras"] = [75, 3]
+    # Two leaders who only stood at their spots (G11 bundle 3, the story figures): as ORAS has them, they come to you once
+    # their people are beaten - the Museum's upstairs (zone 274 script 1) and the Space Center's top floor (zone 333).
+    for key, fl, who, beaten, done, flag, lines in (
+            ("HOENN_OCEANIC_MUSEUM", 1, "Aqua Leader Archie", ["museum_grunt_1_beaten", "museum_grunt_2_beaten"], "oceanic_museum_cleared",
+             "museum_leader_met", ["{leader}: So you're the kid my people keep losing to.",
+                                   "{leader}: {team} needs Captain Stern's submarine. If you want to stop us, you'll have to beat me!"]),
+            ("HOENN_SPACE_CENTER", 1, "Magma Leader Maxie", ["space_center_admin_beaten"], "space_center_cleared",
+             "space_center_leader_met", ["{leader}: Enough. You and Steven have meddled for the last time.",
+                                         "{leader}: The rocket fuel is {team}'s now. Come - both of you, together, if you dare!"])):
+        mm = maps.get(key)
+        if mm and len(mm.get("floors") or []) > fl:
+            mm["floors"][fl].setdefault("scenes", []).insert(0, {
+                "who": "trainer:" + who, "trigger": {"zone": [0, 0, 60, 60]}, "condition": beaten + ["not:" + done],
+                "flag": flag, "approach": True, "lines": lines, "then": "talk", "after": "stay"})
+    m = maps.get("HOENN_SEAFLOOR_CAVERN")
+    if m and len(m.get("floors") or []) >= 10:
+        # The Primal awakening (G11 bundle 3; ORAS zone 111 / 110, script 2): the leader, beaten, walks up to the sleeping
+        # super-ancient Pokemon and raises the Orb - the cavern goes white - and (a second scene, so the sleeping one is
+        # gone from its spot) Primal Groudon / Kyogre wakes with a roar and bursts away; the other team's leader runs in
+        # with word of the weather up top, and everyone flees. Our cavern's own layout: placed by hand.
+        f9 = m["floors"][9]
+        for bar in f9.get("barred") or []:
+            w = bar.get("when") or {}
+            if "not:seafloor_awakening_seen" in (w.get("condition") or []):
+                w["condition"] = list(w["condition"]) + ["not:seafloor_orb_raised"]
+        f9["scenes"] = [sc for sc in f9.get("scenes") or [] if sc.get("flag") != "seafloor_awakening_seen"] + [
+            {"trigger": {"zone": [3, 30, 24, 44]}, "condition": ["seafloor_cavern_cleared", "not:seafloor_awakening_seen"],
+             "flag_condition": "not seafloor_orb_raised", "flag": "seafloor_orb_raised", "oras": [111, 2], "cast": [
+                {"sheet": "@leader", "from": [9, 42], "path": [[10, 42], [13, 42], [16, 42]], "face": "u", "look": [17, 38],
+                 "stay": True, "lines": ["{leader}: You beat me... but it changes nothing now.",
+                                         "{leader}: Behold - the super-ancient {legend}, asleep beneath the sea since the world was young."]},
+                {"as": 0, "wait": 20, "lines": ["{leader}: {legend}! Take the power of the {orb}, and become what you once were!"]},
+                {"as": 0, "fade": 40, "lines": ["The {orb} blazes with light!"]}]},
+            {"trigger": {"zone": [3, 30, 24, 44]}, "condition": ["seafloor_orb_raised", "not:seafloor_awakening_seen"],
+             "flag": "seafloor_awakening_seen", "shake": True, "oras": [111, 2], "cast": [
+                {"sheet": "@legend_primal", "from": [17, 38], "stay": True,
+                 "lines": ["Primal {legend} has awoken! Its roar shakes the whole cavern!"]},
+                {"sheet": "@leader", "from": [16, 42], "face": "u", "stay": True,
+                 "lines": ["{leader}: Yes... YES! At last, the world we dreamed of begins today!"]},
+                {"as": 0, "path": [[17, 37], [17, 36], [17, 35]]}, {"as": 0},
+                {"as": 1, "lines": ["{legend} burst up through the rock toward the surface!"]},
+                {"sheet": "@other_leader", "from": [5, 38], "path": [[6, 40], [8, 41], [10, 42], [14, 42]], "stay": True, "emote": True,
+                 "lines": ["{other_leader}: You fool! My people up top say the weather has gone wild - far worse than anything we planned!",
+                           "{leader}: That... can't be. {legend} was meant to answer to us..."]},
+                {"as": 4, "lines": ["{other_leader}: Primal {legend} answers to nobody! Everyone out of here, now - you too, kid!"]},
+                {"as": 1, "path": [[13, 42], [10, 42], [8, 41]]}, {"as": 4, "path": [[10, 42], [7, 41], [6, 40]], "concurrent": True},
+                {"as": 1}, {"as": 4}],
+             "event": {"lines": ["The sky above Hoenn is changing... {legend} is heading for Sootopolis City!"]}}]
+    m = maps.get("HOENN_SOUTHERN_ISLAND")
+    if m and len(m.get("floors") or []) >= 2:
+        # The Lati@s flight (G11 bundle 3; ORAS zone 45 script 3 -> zone 214 script 2): Steven on Route 118 (hoenn_area_data
+        # "MEET STEVEN": the ride "hoenn_eon_flight" over Emerald's own maps), the landing on the beach and the Eon Pokemon
+        # flying off, Steven's uneasy feeling, then in the island's heart the grunt (ORAS: a multi battle with Steven; ours:
+        # the grunt alone), and this story's Eon comes down to you (hoenn.event "eon_gift"), and home the way you came.
+        beach, heart = m["floors"][0], m["floors"][1]
+        m.setdefault("figure_floors", {}).update({"Team Grunt (Southern Island)": 1, "SEEK THE EON POKEMON": 1})   # (the grunt
+        #  stood on the beach floor: a map of floors names nobody's floor, and the default is the first)
+        beach.setdefault("scenes", []).insert(0, {
+            "trigger": "enter", "condition": ["hoenn_eon_flight", "not:got_mega_bracelet"], "flag": "hoenn_eon_island_landed",
+            "oras": [214, 2], "cast": [
+                {"sheet": "em_134.png", "from": [15, 21], "face": "l", "stay": True, "lines": [
+                    "Steven: Here we are - Southern Island. Thank you, both of you."]},
+                {"sheet": "@eon", "from": [13, 21], "face": "r", "stay": True, "emote": True},
+                {"sheet": "@other_eon", "from": [16, 21], "face": "l", "stay": True},
+                {"as": 1, "path": [[13, 20], [12, 20]]}, {"as": 2, "path": [[16, 20], [16, 19]], "concurrent": True},
+                {"as": 1}, {"as": 2},
+                {"as": 0, "face": "u", "lines": [
+                    "Steven: Strange... It isn't fear, exactly. More like walking through a dream.",
+                    "Steven: Something is waiting for us in the middle of the island. Let's go and see."]},
+                {"as": 0, "path": [[15, 20], [15, 19], [15, 18], [15, 17]]}, {"as": 0}]})
+        heart.setdefault("scenes", []).insert(0, {
+            "who": "trainer:Team Grunt (Southern Island)", "trigger": {"zone": [8, 6, 19, 17]},
+            "condition": ["hoenn_eon_flight", "not:southern_island_grunt_beaten"], "flag": "southern_island_grunt_met",
+            "approach": True, "lines": ["Grunt: Hah! The boss wants the Pok\u00e9mon of this island, and nobody's stopping me!"],
+            "then": "talk", "after": "leave", "exit": [14, 17]})   # (off by the path back to the beach)
+        heart["scenes"].insert(1, {
+            "trigger": {"zone": [8, 6, 19, 17]}, "condition": ["southern_island_grunt_beaten", "not:got_mega_bracelet"],
+            "flag": "hoenn_eon_met", "oras": [214, 3], "cast": [
+                {"sheet": "em_134.png", "from": [14, 17], "to": "player", "stay": True, "lines": [
+                    "Steven: Well battled. They won't trouble this island again."]},
+                {"sheet": "@eon", "from": [13, 7], "to": "player", "emote": True, "stay": True, "lines": [
+                    "{eon} drifts down from the treetops and looks at you for a long moment...",
+                    "Steven: It has chosen you, {player_name}. I think it has been waiting for you all along."],
+                 "event": {"world": "hoenn", "eon_gift": True, "lines": ["{eon} wants to come with you!"]}},
+                {"as": 1},
+                {"as": 0, "lines": ["Steven: Shall we head back? My partner will carry us both."]}],
+            "event": {"lines": [], "ride": "hoenn_eon_flight_back", "travel": "HOENN_ROUTE_118", "land_floor": [0, 44, 7]}})
 
 
 def apply(maps):

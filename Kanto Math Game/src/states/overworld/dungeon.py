@@ -403,6 +403,13 @@ def scene_sheet(game, token):
         except Exception:
             aqua = False
         return ("em_205.png" if aqua else "em_206.png") if token.endswith("asleep") else ("em_197.png" if aqua else "em_198.png")
+    if token in ("@eon", "@other_eon"):  # (this story's Eon Pokemon, or the other: Latios in Omega Ruby, Latias in Alpha Sapphire - G11)
+        try:
+            from src.world import hoenn as _h
+            v = _h.info(story) or _h.VERSIONS["OMEGA_RUBY"]
+        except Exception:
+            return "mon:381"
+        return "mon:%d" % v["eon_id" if token == "@eon" else "other_eon_id"]
     if token in ("@leader", "@other_leader"):  # (this version's villain leader, or the other team's: Emerald's Maxie and Archie)
         try:
             from src.world import hoenn as _h
