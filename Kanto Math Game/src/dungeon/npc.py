@@ -354,6 +354,7 @@ class Scenes:
         self.actors = []        # the cast on the map now: {"m": Motion, "sheet": file}
         self.departing = []     # (someone walking off after their scene: you can move again; gone at the edge or out of view)
         self.you_emote = 0      # (frames a "!" shows over you: a cast "you" step's "emote")
+        self.fade_left = self.fade_n = 0   # (a cast step's "fade": n frames to black, then n back; the host darkens the view)
 
     def busy(self):
         return self.playing is not None
@@ -501,12 +502,22 @@ class Scenes:
                 free = lambda t, a=a: h.npc_passable(t, a["m"]) or t == a["goal"]
             a["m"].tick(free)
         if st["ci"] >= len(cast):
+            self.fade_left = 0
             for k in st.pop("kept", []):   # (the ones who stayed on go now)
                 if k in self.actors:
                     self.actors.remove(k)
             return True
         spec = cast[st["ci"]]
         ph = st["phase"]
+        if self.fade_left > 0:
+            self.fade_left -= 1
+        if ph == "spawn" and spec.get("fade") and st.get("faded") != st["ci"]:   # (ORAS's fades, G10: dark first, the step at the darkest)
+            if not st.get("fading"):
+                st["fading"], self.fade_n = True, 2 * max(1, int(spec["fade"]))
+                self.fade_left = self.fade_n
+            if self.fade_left > self.fade_n // 2:
+                return False
+            st["faded"], st["fading"] = st["ci"], False
         if ph == "spawn" and "you_by" in spec and "look" in spec and hasattr(h, "npc_look"):
             h.npc_look(spec["look"] if isinstance(spec["look"], (list, tuple)) else None)
         if ph == "spawn" and "you" in spec and "look" in spec and hasattr(h, "npc_look"):

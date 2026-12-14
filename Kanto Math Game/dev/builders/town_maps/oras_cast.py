@@ -15,13 +15,26 @@ x * 0.75, y * 0.67). A step's tile is rounded onto ours.
       zone    the zone's number (str or int) in hoenn_oras_scenes.json
       script  the script's number
       fit     fit([(oras x, y), (our x, y)], ...) for the zone
-      who     {ORAS person number: our walking sheet ("b2_mom.png"), or "person:<an option's text>" someone of the map}
+      who     {ORAS person number: our walking sheet ("b2_mom.png"), or "person:<an option's text>" someone of the map};
+              anyone not in it is drawn by their model: looks() (hoenn_oras_looks.json, G10 part 2)
       words   {ORAS line number: [our lines]}: what is said there (a line with no words here is left out)
       pick    {"gender": 0 / 1, "<label>": True ...}: which way a branch goes (else straight on: an "if" not taken, a
               switch's first case); our player's house is always Littleroot's west one, as a boy's is in ORAS
       start   {ORAS person: our tile}: where they come on, when ours is not where ORAS puts them (out of our own door)
 Steps not played on our maps: flags and vars (the scene's own "flag" stands for them), the camera's height and angle (the
-view moves to the tile it looks at), ORAS's music and sounds (the scene's "music" is ours), fades (a pause).
+view moves to the tile it looks at), ORAS's music and sounds (the scene's "music" is ours). A fade is the cast's "fade":
+the view goes dark and comes back, the step happening at the darkest.
+
+hoenn_oras_looks.json (kanto_handoff/hoenn_rom_tools/h_g10_looks.py): ORAS model number -> our sheet. Its people carry a
+model and no name; Emerald's carry a graphics id (our em_<n>.png). Trainers by name (a trainer's script is 3000 + its
+number; Emerald's trainer of that name has the sheet), Pokemon by the cry in their script ("mon:<species>"), people of a
+town paired by its doors with Emerald's map, and the story's cast from their own lines (Mom, Birch, Steven, Wally, the
+Elite Four, Leaders, the admins, Zinnia). Models with no sure sign are left out: give them in "who".
+
+hoenn_oras_places.json (h_g10_places.py, G10 part 3): every ORAS zone with where it is on our maps - "ours" (["KEY"],
+["KEY:room"], ["KEY#floor"]) or, by its name alone, "town"; "doors" ([[ORAS x, y], [our x, y]]...) when the doors fitted
+(zone_fit(zone) makes the fit); "sure" false for a guess; "scenes": its scripts that do more than talk. places_of(key)
+lists the zones of one of our places (G11 works through them).
 """
 import json
 import os
@@ -41,6 +54,42 @@ def data():
         with open(os.path.join(HERE, "hoenn_oras_scenes.json"), encoding="utf-8") as f:
             _DATA = json.load(f)
     return _DATA
+
+
+_LOOKS = None
+
+
+def looks():
+    """{ORAS model number (str): our sheet}."""
+    global _LOOKS
+    if _LOOKS is None:
+        with open(os.path.join(HERE, "hoenn_oras_looks.json"), encoding="utf-8") as f:
+            _LOOKS = json.load(f)
+    return _LOOKS
+
+
+_PLACES = None
+
+
+def places():
+    """[{zone, emerald, ours, town?, doors?, sure, how, scenes}] (hoenn_oras_places.json)."""
+    global _PLACES
+    if _PLACES is None:
+        with open(os.path.join(HERE, "hoenn_oras_places.json"), encoding="utf-8") as f:
+            _PLACES = json.load(f)
+    return _PLACES
+
+
+def places_of(key):
+    """The ORAS zones on one of our places ("LITTLEROOT_TOWN", "LITTLEROOT_TOWN:home", or a whole town with its rooms)."""
+    return [p for p in places() if key in p["ours"] or any(o.split(":")[0].split("#")[0] == key for o in p["ours"])
+            or p.get("town") == key]
+
+
+def zone_fit(zone):
+    """The fit of a zone's tiles onto ours by its doors (None when the doors gave none)."""
+    p = next((p for p in places() if p["zone"] == int(zone)), None)
+    return fit([tuple(map(tuple, d)) for d in p["doors"]]) if p and p.get("doors") else None
 
 
 def fit(pairs):
@@ -91,6 +140,11 @@ def steps_of(zone, script, pick=None):
 def cast(zone, script, fitted, who, words, pick=None, start=None):
     z = data()[str(zone)]
     home = {p["i"]: (p["x"], p["y"]) for p in z["people"]}
+    model = {p["i"]: str(p["model"]) for p in z["people"]}
+    who = dict(who or {})
+    for p, mo in model.items():           # (anyone not given: their model's sheet)
+        if p not in who and mo in looks():
+            who[p] = looks()[mo]
     pos = {}                  # (an ORAS person's tile now, ORAS's own tiles)
     entry_of = {}             # (ORAS person -> index of their cast entry, for "as")
     out = []
@@ -123,7 +177,10 @@ def cast(zone, script, fitted, who, words, pick=None, start=None):
         entry_of.setdefault(p, len(out) - 1)
         return e
 
+    last_mover = None         # (moves back to back, nothing between: ORAS starts them together - "concurrent")
     for x in steps_of(zone, script, pick):
+        if not ("move" in x and x.get("steps")) and not any(k in x for k in ("native", "label", "set_flag", "clear_flag", "set_var")):
+            last_mover = None
         if "say" in x:
             lines = words.get(x["say"]) or words.get(str(x["say"]))
             if not lines:
@@ -168,8 +225,13 @@ def cast(zone, script, fitted, who, words, pick=None, start=None):
             else:
                 if path:
                     more["path"] = path
-                if more and entry(p, **more) is not None and p != YOU:
-                    speaker[0] = p
+                if more:
+                    e = entry(p, **more)
+                    if e is not None:
+                        speaker[0] = p
+                        if last_mover is not None and last_mover != p:
+                            e["concurrent"] = True
+                        last_mover = p
         elif "walk_to" in x:
             p = x["walk_to"]
             if p == YOU:
@@ -195,7 +257,7 @@ def cast(zone, script, fitted, who, words, pick=None, start=None):
         elif "wait" in x:
             pend["wait"] = pend.get("wait", 0) + int(x["wait"] or 0)
         elif "fade" in x:
-            pend["wait"] = pend.get("wait", 0) + int(x.get("frames") or 0)
+            pend["fade"] = max(pend.get("fade", 0), int(x.get("frames") or 0))
         elif "cry" in x:
             pend["cry"] = x["cry"]
     for p in list(entry_of):            # (anyone still on when it ends: they go where they stand)

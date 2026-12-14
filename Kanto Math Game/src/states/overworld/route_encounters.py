@@ -72,6 +72,8 @@ class RouteEncounters:
         region = story.get_current_region()
         if not ev or story.starter_on_route(region) != story.current_area_key:
             return False
+        if ev.get("scene_flag") and not story.story_flags.get(ev["scene_flag"]) and hasattr(self, "run"):
+            return False   # (the map's own scene plays first - ORAS's Birch chased round the grass, G11 - then this)
         if not story.story_flags.get(f"received_starter_{region.lower()}"):
             from src.states.menus import StarterSelectionState
             cfg = story.get_region_start(region)

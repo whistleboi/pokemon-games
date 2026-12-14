@@ -115915,11 +115915,12 @@
         6
        ]
       ],
-      "wait": 60,
+      "fade": 30,
       "look": [
        11,
        7
-      ]
+      ],
+      "wait": 30
      },
      {
       "path": [
@@ -115981,7 +115982,8 @@
      },
      {
       "face": "l",
-      "wait": 38,
+      "wait": 8,
+      "fade": 30,
       "look": [
        14,
        5
@@ -116723,6 +116725,301 @@
   "scenes": [
    {
     "trigger": "enter",
+    "condition": "not:received_starter_hoenn",
+    "flag": "hoenn_birch_chased",
+    "cast": [
+     {
+      "cry": 261,
+      "you_by": [],
+      "lines": [
+       "Help! Somebody, help me!"
+      ]
+     },
+     {
+      "emote": true,
+      "you_by": [],
+      "wait": 8
+     },
+     {
+      "face": "r",
+      "path": [
+       [
+        7,
+        15
+       ],
+       [
+        8,
+        15
+       ],
+       [
+        9,
+        15
+       ],
+       [
+        9,
+        14
+       ],
+       [
+        9,
+        13
+       ],
+       [
+        9,
+        12
+       ],
+       [
+        9,
+        11
+       ],
+       [
+        10,
+        11
+       ],
+       [
+        11,
+        11
+       ],
+       [
+        12,
+        12
+       ],
+       [
+        11,
+        13
+       ],
+       [
+        10,
+        13
+       ],
+       [
+        9,
+        12
+       ],
+       [
+        10,
+        11
+       ],
+       [
+        11,
+        11
+       ],
+       [
+        12,
+        12
+       ],
+       [
+        11,
+        13
+       ],
+       [
+        10,
+        13
+       ],
+       [
+        9,
+        12
+       ],
+       [
+        10,
+        11
+       ],
+       [
+        11,
+        11
+       ],
+       [
+        12,
+        12
+       ],
+       [
+        11,
+        13
+       ],
+       [
+        10,
+        13
+       ],
+       [
+        9,
+        13
+       ]
+      ],
+      "fade": 15,
+      "look": [
+       10,
+       16
+      ],
+      "wait": 15,
+      "sheet": "em_64.png",
+      "from": [
+       6,
+       15
+      ],
+      "stay": true
+     },
+     {
+      "path": [
+       [
+        6,
+        15
+       ],
+       [
+        7,
+        15
+       ],
+       [
+        8,
+        15
+       ],
+       [
+        9,
+        15
+       ],
+       [
+        9,
+        14
+       ],
+       [
+        9,
+        13
+       ],
+       [
+        9,
+        12
+       ],
+       [
+        9,
+        11
+       ],
+       [
+        10,
+        11
+       ],
+       [
+        11,
+        11
+       ],
+       [
+        12,
+        12
+       ],
+       [
+        11,
+        13
+       ],
+       [
+        10,
+        13
+       ],
+       [
+        9,
+        12
+       ],
+       [
+        10,
+        11
+       ],
+       [
+        11,
+        11
+       ],
+       [
+        12,
+        12
+       ],
+       [
+        11,
+        13
+       ],
+       [
+        10,
+        13
+       ],
+       [
+        9,
+        12
+       ],
+       [
+        10,
+        11
+       ],
+       [
+        11,
+        11
+       ],
+       [
+        12,
+        12
+       ],
+       [
+        11,
+        13
+       ],
+       [
+        10,
+        13
+       ]
+      ],
+      "sheet": "mon:261",
+      "from": [
+       5,
+       15
+      ],
+      "stay": true,
+      "concurrent": true
+     },
+     {
+      "you": [
+       [
+        11,
+        15
+       ]
+      ],
+      "cry": 261,
+      "fade": 15,
+      "look": [
+       10,
+       14
+      ],
+      "wait": 15
+     },
+     {
+      "face": "u",
+      "you_by": [],
+      "cry": 261
+     },
+     {
+      "as": 3
+     },
+     {
+      "as": 2
+     },
+     {
+      "lines": [
+       "Professor Birch: You there! Please, help me! In my bag - grab a Poké Ball!"
+      ],
+      "look": [
+       10,
+       15
+      ],
+      "sheet": "em_64.png",
+      "from": [
+       9,
+       13
+      ],
+      "stay": true
+     },
+     {
+      "as": 8
+     }
+    ],
+    "oras": [
+     23,
+     1
+    ]
+   },
+   {
+    "trigger": "enter",
     "condition": "received_pokedex_hoenn",
     "flag": "hoenn_rival_101_tips",
     "cast": [
@@ -116769,7 +117066,10 @@
     },
     "lines": [
      "Professor Birch: Help! Please help me!"
-    ]
+    ],
+    "when": {
+     "flag_condition": "hoenn_birch_chased"
+    }
    },
    {
     "tiles": [
@@ -116785,7 +117085,10 @@
     },
     "lines": [
      "A wild POOCHYENA!"
-    ]
+    ],
+    "when": {
+     "flag_condition": "hoenn_birch_chased"
+    }
    },
    {
     "tiles": [
@@ -116800,7 +117103,10 @@
     },
     "lines": [
      "A bag, dropped in the grass."
-    ]
+    ],
+    "when": {
+     "flag_condition": "hoenn_birch_chased"
+    }
    }
   ],
   "overheads": [

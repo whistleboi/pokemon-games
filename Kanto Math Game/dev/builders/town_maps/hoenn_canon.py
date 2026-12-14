@@ -926,9 +926,9 @@ def _oras_scenes(maps):
     m = maps.get("LITTLEROOT_TOWN")
     if m:
         # Littleroot (zone 6, script 12): Mom stops you at the edge of town after your first Pokemon, walks up, has her
-        # say, then runs back home (ORAS shows off the Running Shoes here). Doors: your house, the rival's, the Lab.
-        f = _oc.fit([((94, 171), (5, 8)), ((106, 171), (14, 8)), ((96, 183), (7, 16))])
-        cast = _oc.cast(6, 12, f, {6: "b2_mom.png"}, {
+        # say, then runs back home (ORAS shows off the Running Shoes here). Its tiles onto ours by its doors (part 3).
+        f = _oc.zone_fit(6)
+        cast = _oc.cast(6, 12, f, None, {
             1: ["Mom: {player_name}! Wait a moment!"],
             2: ["Mom: {player_name}! Did you meet the Professor? And you've got a Pok\u00e9mon of your own!"],
             5: ["Mom: I'm so proud of you. Just don't push yourself too hard. Come home whenever you need a rest!"],
@@ -937,6 +937,22 @@ def _oras_scenes(maps):
             if sc.get("flag") == "hoenn_mom_sendoff":
                 sc["cast"] = cast
                 sc["oras"] = [6, 12]
+    m = maps.get("HOENN_ROUTE_101")
+    if m:
+        # Route 101 (zone 23, script 1; G11 part 1): Birch cries for help, the screen fades in on him running rings in the
+        # grass with a Poochyena at his heels, you run up, it rounds on you, he begs you to take a Pokemon from his bag -
+        # then the bag and the battle as ever (hoenn_area_data's starter_event, "scene_flag"). The route has no doors to fit
+        # by: its chase ring is set on our grass by hand (Birch's last stand, ORAS 95,147 = ours 9,13, where he stays).
+        f = lambda t: (int(round(9 + (t[0] - 95) * 0.6)), int(round(13 + (t[1] - 147) * 0.6)))
+        cast = _oc.cast(23, 1, f, {4: "em_64.png"}, {      # (4: ORAS's Birch at a stand, a model of its own)
+            0: ["Help! Somebody, help me!"],
+            1: ["Professor Birch: You there! Please, help me! In my bag - grab a Pok\u00e9 Ball!"],
+        }, start={5: (6, 15), 2: (5, 15)})
+        m.setdefault("scenes", []).insert(0, {"trigger": "enter", "condition": "not:received_starter_hoenn",
+                                              "flag": "hoenn_birch_chased", "cast": cast, "oras": [23, 1]})
+        for bar in m.get("barred") or []:      # (Birch and the Poochyena stand where the chase left them; the bag too)
+            if bar.get("look") in ("sheet:em_64.png", "mon:261", "ow:em:bag"):
+                bar["when"] = {"flag_condition": "hoenn_birch_chased"}
 
 
 def apply(maps):
