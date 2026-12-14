@@ -717,6 +717,8 @@ for _key in [k for k, v in _tm.items() if v.get("rooms") and _area.get(k, {}).ge
     _m = _tm[_key]
     _bad = []
     for _d, _name in _m["inside"].items():
+        if _m["rooms"].get(_name, {}).get("theme") == "cave":
+            continue   # (a cave mouth, walked by the route walker: the Regi ruins - sinnoh_gaps G4)
         _door = tuple(int(v) for v in _d.split(","))
         t = town(_key, _area[_key]["travel_options"][0]["target_area"] if _area[_key].get("travel_options") else _key)
         if not t._open((_door[0], _door[1] + 1)) or _door in getattr(t, "barred", {}):

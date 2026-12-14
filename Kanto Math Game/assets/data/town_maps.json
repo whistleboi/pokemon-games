@@ -316125,7 +316125,7 @@
    "ccccccsssscc7cccssssssssss|ssccc",
    "ccccccssXscc7cccssssssssss|ssccc",
    "ccccccssssccssccccccccc7cc|ccccc",
-   "ccccccssssccssccc.ccccc7cc|cckkc",
+   "ccccccssssccssccc1ccccc7cc|cckkc",
    "cccsssssssccsssssssssssscc|cckkc",
    "cccsssssssccccccsskssssscc|cckkc",
    "cccsssssssccccccsssssssscc|cckkc",
@@ -317017,13 +317017,115 @@
       10
      ]
     }
+   },
+   "regi_ruins": {
+    "theme": "cave",
+    "art": [
+     "ccccccccccccccc",
+     "cccccccNccccccc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc.....v.....cc"
+    ],
+    "exits": {
+     "v": "OUT:17,19"
+    },
+    "buildings": {},
+    "roofs": {
+     "_look": {
+      "floor": [
+       150,
+       120,
+       90
+      ],
+      "wall": [
+       96,
+       74,
+       58
+      ]
+     },
+     "_picture": {
+      "f": "pt_ground/D35R0106.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_models": true,
+     "_objects": [
+      {
+       "k": "pt:61_470",
+       "at": [
+        7.5,
+        1.0
+       ]
+      }
+     ]
+    },
+    "title": "Rock Peak Ruins",
+    "step_events": {
+     "7,7": {
+      "world": "regi_ruins",
+      "ruin": "ROCK",
+      "dot": 0
+     },
+     "5,9": {
+      "world": "regi_ruins",
+      "ruin": "ROCK",
+      "dot": 1
+     },
+     "9,9": {
+      "world": "regi_ruins",
+      "ruin": "ROCK",
+      "dot": 2
+     },
+     "5,5": {
+      "world": "regi_ruins",
+      "ruin": "ROCK",
+      "dot": 3
+     },
+     "9,5": {
+      "world": "regi_ruins",
+      "ruin": "ROCK",
+      "dot": 4
+     },
+     "5,7": {
+      "world": "regi_ruins",
+      "ruin": "ROCK",
+      "dot": 5
+     },
+     "9,7": {
+      "world": "regi_ruins",
+      "ruin": "ROCK",
+      "dot": 6
+     }
+    },
+    "people": [
+     {
+      "text": "Ancient statue",
+      "action": "EVENT",
+      "event": {
+       "world": "regi_ruins",
+       "ruin": "ROCK"
+      }
+     }
+    ]
    }
   },
   "inside": {
    "21,35": "house_0201",
    "7,65": "house_0301",
    "5,9": "gate_226",
-   "5,10": "gate_226"
+   "5,10": "gate_226",
+   "17,19": "regi_ruins"
   },
   "berry_soil": [
    [
@@ -330967,7 +331069,7 @@
     "art": [
      "ccccccccccccccccccc",
      "ccccccccccccccccccc",
-     "ccccccccccccccc.ccc",
+     "ccccccccccccccc1ccc",
      "cc............r.rcc",
      "ccn..............cc",
      "cc...............cc",
@@ -331010,6 +331112,9 @@
     },
     "hidden": {
      "14,3": "YELLOW_SHARD"
+    },
+    "inside": {
+     "15,2": "regi_ruins"
     }
    }
   ],
@@ -331058,7 +331163,110 @@
   "fog": "defog",
   "fog_floors": [
    8
-  ]
+  ],
+  "rooms": {
+   "regi_ruins": {
+    "theme": "cave",
+    "art": [
+     "ccccccccccccccc",
+     "cccccccNccccccc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc.....v.....cc"
+    ],
+    "exits": {
+     "v": "OUT:15,2"
+    },
+    "buildings": {},
+    "roofs": {
+     "_look": {
+      "floor": [
+       150,
+       170,
+       190
+      ],
+      "wall": [
+       82,
+       98,
+       120
+      ]
+     },
+     "_picture": {
+      "f": "pt_ground/D35R0104.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_models": true,
+     "_objects": [
+      {
+       "k": "pt:61_470",
+       "at": [
+        7.5,
+        1.0
+       ]
+      }
+     ]
+    },
+    "title": "Iceberg Ruins",
+    "step_events": {
+     "7,9": {
+      "world": "regi_ruins",
+      "ruin": "ICE",
+      "dot": 0
+     },
+     "7,7": {
+      "world": "regi_ruins",
+      "ruin": "ICE",
+      "dot": 1
+     },
+     "7,5": {
+      "world": "regi_ruins",
+      "ruin": "ICE",
+      "dot": 2
+     },
+     "5,7": {
+      "world": "regi_ruins",
+      "ruin": "ICE",
+      "dot": 3
+     },
+     "3,7": {
+      "world": "regi_ruins",
+      "ruin": "ICE",
+      "dot": 4
+     },
+     "9,7": {
+      "world": "regi_ruins",
+      "ruin": "ICE",
+      "dot": 5
+     },
+     "11,7": {
+      "world": "regi_ruins",
+      "ruin": "ICE",
+      "dot": 6
+     }
+    },
+    "people": [
+     {
+      "text": "Ancient statue",
+      "action": "EVENT",
+      "event": {
+       "world": "regi_ruins",
+       "ruin": "ICE"
+      }
+     }
+    ]
+   }
+  }
  },
  "SPEAR_PILLAR": {
   "floors": [
@@ -342317,7 +342525,7 @@
    {
     "art": [
      "ccccccccccccccccccc",
-     "cccccccccccccc.cccc",
+     "cccccccccccccc1cccc",
      "cc...............cc",
      "cc...............cc",
      "cc....ccccccc....cc",
@@ -342387,7 +342595,10 @@
     },
     "people": [
      "SHINY STONE"
-    ]
+    ],
+    "inside": {
+     "14,1": "regi_ruins"
+    }
    },
    {
     "art": [
@@ -342871,6 +343082,109 @@
   },
   "buildings": {
    "A": "house"
+  },
+  "rooms": {
+   "regi_ruins": {
+    "theme": "cave",
+    "art": [
+     "ccccccccccccccc",
+     "cccccccNccccccc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc.....v.....cc"
+    ],
+    "exits": {
+     "v": "OUT:14,1"
+    },
+    "buildings": {},
+    "roofs": {
+     "_look": {
+      "floor": [
+       120,
+       120,
+       130
+      ],
+      "wall": [
+       80,
+       80,
+       92
+      ]
+     },
+     "_picture": {
+      "f": "pt_ground/D35R0102.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_models": true,
+     "_objects": [
+      {
+       "k": "pt:61_470",
+       "at": [
+        7.5,
+        1.0
+       ]
+      }
+     ]
+    },
+    "title": "Iron Ruins",
+    "step_events": {
+     "7,7": {
+      "world": "regi_ruins",
+      "ruin": "STEEL",
+      "dot": 0
+     },
+     "5,5": {
+      "world": "regi_ruins",
+      "ruin": "STEEL",
+      "dot": 1
+     },
+     "9,5": {
+      "world": "regi_ruins",
+      "ruin": "STEEL",
+      "dot": 2
+     },
+     "4,7": {
+      "world": "regi_ruins",
+      "ruin": "STEEL",
+      "dot": 3
+     },
+     "10,7": {
+      "world": "regi_ruins",
+      "ruin": "STEEL",
+      "dot": 4
+     },
+     "5,9": {
+      "world": "regi_ruins",
+      "ruin": "STEEL",
+      "dot": 5
+     },
+     "9,9": {
+      "world": "regi_ruins",
+      "ruin": "STEEL",
+      "dot": 6
+     }
+    },
+    "people": [
+     {
+      "text": "Ancient statue",
+      "action": "EVENT",
+      "event": {
+       "world": "regi_ruins",
+       "ruin": "STEEL"
+      }
+     }
+    ]
+   }
   }
  },
  "SNOWPOINT_TEMPLE": {

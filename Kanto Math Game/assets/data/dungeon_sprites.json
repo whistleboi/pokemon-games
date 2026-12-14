@@ -76,6 +76,11 @@
     ]
   },
   "figures": {
+    "IRON_ISLAND:Ancient statue": {"draw": "none"},
+    "MT_CORONET_BASE:Ancient statue": {"draw": "none"},
+    "SINNOH_ROUTE_228:Ancient statue": {"draw": "none"},
+    "FULLMOON_ISLAND:Find Cresselia": {"pokemon": 488, "face": false},
+    "LAKE_VERITY:Mesprit's Lair": {"pokemon": 481, "face": false},
     "CELESTIC_TOWN:Clerk": {"sheet": "pt_oldman1.png"},
     "CELESTIC_TOWN:Shop": {"sheet": "pt_oldwoman2.png"},
     "SINNOH_POKEMON_LEAGUE:Clerk": {"sheet": "pt_shopm1.png"},

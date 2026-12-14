@@ -1591,7 +1591,7 @@
             {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
             {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
             {"text": "Confront Galactic at the Lake", "action": "NPC", "target": "galactic_lake_verity", "condition": "galactic_lake_valor_cleared", "color": "GOLD", "flag_condition": "not galactic_lake_verity_cleared"},
-            {"text": "Mesprit's Lair", "action": "BOSS", "condition": ["boss_not_defeated", "spear_pillar_resolved"], "color": "GOLD"},
+            {"text": "Mesprit's Lair", "action": "EVENT", "condition": ["boss_not_defeated", "spear_pillar_resolved", "not:sinnoh_mesprit_roaming"], "color": "GOLD", "event": {"world": "roamers", "flee": 481, "lines": ["Mesprit is floating quietly in the middle of the cavern.", "It looked at you... and vanished in a flash!"]}},
             {"text": "Verity Lakefront", "action": "EXIT", "target_area": "VERITY_LAKEFRONT", "condition": "can_exit", "color": "RED"},
             {"text": "TM141", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_tm141_lake_verity_d27r0102_25_54", "event": {"lines": ["A TM (Fire-Blast), lying among the rocks."], "gift_item": {"TM141": 1}, "flag": "got_tm141_lake_verity_d27r0102_25_54"}}
         ],
@@ -2959,7 +2959,7 @@
         "route_menu": [
             {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
             {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
-            {"text": "Find Cresselia", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD"},
+            {"text": "Find Cresselia", "action": "EVENT", "condition": ["boss_not_defeated", "not:sinnoh_cresselia_roaming"], "color": "GOLD", "event": {"world": "roamers", "flee": 488, "lines": ["A Pokemon shimmering like the moon is resting in the clearing.", "It noticed you... and soared away!", "It left something on the ground."]}},
             {"text": "Canalave City", "action": "EXIT", "target_area": "CANALAVE_CITY", "condition": "can_exit", "color": "RED"},
             {"text": "LUNAR WING", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_lunar_wing_fullmoon_island_d15r0101_16_15", "event": {"lines": ["A Lunar Wing, lying among the rocks."], "gift_item": {"LUNAR_WING": 1}, "flag": "got_lunar_wing_fullmoon_island_d15r0101_16_15"}}
         ],

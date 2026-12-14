@@ -2964,6 +2964,12 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             from src.world import funfest as _ff
             self.run.pp_encounter = _ff.encounter_mult(self.game.story_manager)   # (an Encounter Pass Power)
             _ff.on_step(self)   # (a Funfest Mission: its sparkles, its people, its timer - Black 2, 12-13)
+            _tread = ((self._here_art() or {}).get("step_events") or {}).get("%d,%d" % tuple(self.run.player))
+            if isinstance(_tread, dict) and _tread.get("world"):   # (a tile that does something as you step on it - a floor's "step_events"
+                _said = __import__("importlib").import_module("src.world." + str(_tread["world"])).on_step(self, _tread)   # {"x,y": {"world": module, ...}}: module.on_step(state, ev) -> lines or None; the Regi ruins' dots, Platinum 12-14)
+                if _said:
+                    self.say(_said)
+                    return
             if self._step_limit():   # (a place you can only stay so long in: B2W2's Abyssal Ruins, 11-29)
                 return
             from src.world import poke_radar as _radar
