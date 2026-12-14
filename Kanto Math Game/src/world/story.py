@@ -1683,7 +1683,9 @@ class StoryManager:
                     "bag": st["bag"],
                     "daycare": {"mons": [self._pokemon_record(p) for p in st.get("daycare", {}).get("mons", [])],
                                 "steps": st.get("daycare", {}).get("steps", 0),
-                                "egg": st.get("daycare", {}).get("egg", False)}}
+                                "egg": st.get("daycare", {}).get("egg", False)},
+                    "daycare_solo": {"mons": [self._pokemon_record(p) for p in st.get("daycare_solo", {}).get("mons", [])],
+                                     "steps": st.get("daycare_solo", {}).get("steps", 0)}}
                 for k, st in self.region_stores.items()},
             "linked_regions": sorted(self.linked_regions),
             "active_store": self.active_store,
@@ -1913,6 +1915,9 @@ class StoryManager:
             self.region_stores[key]["daycare"] = {
                 "mons": [self._load_pokemon(r, loader) for r in dc.get("mons", []) if r],
                 "steps": int(dc.get("steps", 0)), "egg": bool(dc.get("egg", False))}
+            solo = st.get("daycare_solo") or {}   # (FireRed's Route 5 Day Care: one Pokemon, no Eggs - Jordan 12-13)
+            self.region_stores[key]["daycare_solo"] = {
+                "mons": [self._load_pokemon(r, loader) for r in solo.get("mons", []) if r], "steps": int(solo.get("steps", 0))}
         # Saves from before Poke Balls moved into the Bag: the one count goes to the Bag in use,
         # every other region's Bag gets the starting few.
         current = self.active_store

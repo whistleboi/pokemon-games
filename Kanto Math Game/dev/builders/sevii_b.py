@@ -75,13 +75,8 @@ S.wild("ROCKET_WAREHOUSE", "Rocket Warehouse", 57, "indoor", {},
        [trainer("Rocket Grunt", "ROCKET_GRUNT", "rocket_grunt_m.png", [110, 42, 24]),
         trainer("Rocket Grunt", "ROCKET_GRUNT", "rocket_grunt_f.png", [89, 20, 53]),
         trainer("Scientist Gideon", "SCIENTIST", "scientist.png", [82, 101, 137])],
-       extra=[event("UNLOCK THE DOORS", {
-                  "puzzle": "security", "lines": ["The doors open, one by one. The Admin's office is ahead!"],
-                  "puzzle_fail": ["The door pads reset. Try the codes again!"],
-                  "flag": "warehouse_doors_open"},
-                  flag_condition="not warehouse_doors_open"),
-              event("CONFRONT THE ADMIN", {
-                  "requires": ["warehouse_doors_open"],
+       extra=[event("CONFRONT THE ADMIN", {   # (12-13, Jordan: the extra number lock is gone)
+                  "requires": ["no_trainers"],
                   "lines": ["Admin: So you're the one ruining our plans on every island.",
                             "With the Ruby and Sapphire we'd force any Pokemon to evolve! Prepare yourself!"],
                   "battle": battle("Rocket Admin Archer", "ROCKET_ADMIN", "archer.png", [229, 110, 42, 24, 112],
@@ -89,7 +84,7 @@ S.wild("ROCKET_WAREHOUSE", "Rocket Warehouse", 57, "indoor", {},
                                    balls=15),
                   "flag": "sevii_warehouse_cleared"},
                   # (Jordan, 11-04: beat the Rocket trainers before the Admin)
-                  condition=["warehouse_doors_open", "no_trainers"], flag_condition="not sevii_warehouse_cleared"),
+                  condition=["no_trainers"], flag_condition="not sevii_warehouse_cleared"),
               event("RECOVER THE GEMS", {
                   "requires": ["sevii_warehouse_cleared"],
                   "lines": ["On the Admin's desk sit two glowing gems: the Ruby and the Sapphire!",

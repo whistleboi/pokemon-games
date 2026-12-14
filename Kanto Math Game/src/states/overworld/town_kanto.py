@@ -47,64 +47,6 @@ class KantoTown:
 
         self.npc_dialogue = ClassicDialogueBox(Utils.get_full_dialogue_rect(self.game), msgs, self.game.assets.fonts["med"], callback=self.end_npc_interaction)
 
-    def visit_silph_employee(self):
-        self.clear_hover_menu()
-        self.npc_active = True
-        self.current_npc = "silph_employee"
-        self.npc_slide_offset = 400
-        self.action_menu.set_visibility(False)
-        self.npc_sprite = self.game.assets.get_trainer_image("supernerd.png")
-
-        story = self.game.story_manager
-        # The Up-Grade isn't given in Kanto any more: it's sold only at the Veilstone Department Store
-        # in Sinnoh (Jordan, 10-23). The employee points the way.
-        if story.story_flags.get("silph_co_cleared") and "JOHTO" in story.visited_regions():
-            msg = ["You saved us! Silph's UP-GRADE, a part that makes Porygon even better, is made in Sinnoh now.",
-                   "You can buy one at the Veilstone Department Store there."]
-        elif story.story_flags.get("silph_co_cleared"):
-            msg = ["You saved us!", "Team Rocket is gone, but I fear they already have what they need for their 'Ultimate' project."]
-        else:
-            msg = [
-                "They're everywhere... the black suits... the red 'R'...",
-                "Please, if you're a trainer, stop them before they take the prototype!",
-                "They're on the upper floors... it's coming for us all..."
-            ]
-
-        self.npc_dialogue = ClassicDialogueBox(Utils.get_full_dialogue_rect(self.game), msg, self.game.assets.fonts["med"], callback=self.end_npc_interaction)
-
-    def visit_silph_president(self):
-        story = self.game.story_manager
-        if story.story_flags.get("received_silph_reward"):
-            self.show_message(["President: Silph Co. is back in business, thanks to you!",
-                               "Take good care of that Porygon. It was our proudest invention."])
-            return
-
-        raw = self.game.loader.fetch_specific(137)
-        porygon = Pokemon(raw, self.game.assets, size_mult=2.5).max_ivs()  # a gift: perfect IVs
-        msgs = ["President: You saved Silph Co. from Team Rocket!",
-                "Team Rocket wanted our newest inventions. Instead, I want YOU to have them.",
-                "Please take our MASTER BALL. It catches any Pokémon without fail!",
-                "And this is PORYGON, the world's first digital Pokémon, built right here at Silph!"]
-        if len(story.player_team) < 6:
-            story.player_team.append(porygon)
-            msgs.append("PORYGON joined your team!")
-        else:
-            slot = next((i for i, p in enumerate(story.pc_pokemon) if p is None), None)
-            if slot is None:
-                story.pc_pokemon.append(porygon)
-            else:
-                story.pc_pokemon[slot] = porygon
-            msgs.append("PORYGON was sent to BILL'S PC!")
-        self.game.data.add_pokemon(porygon)
-        story.inventory["MASTER_BALL"] = story.inventory.get("MASTER_BALL", 0) + 1
-        msgs.append("You received the MASTER BALL!")
-        story.story_flags["received_silph_reward"] = True
-        if self.game.assets.heal_sfx:
-            self.game.assets.heal_sfx.play()
-        self.show_message(msgs)
-        self.npc_sprite = self.game.assets.get_trainer_image("gentleman.png")
-        self.npc_slide_offset = 400
-
     def start_rocket_gauntlet(self):
         self.clear_hover_menu()
         area_key = self.game.story_manager.current_area_key

@@ -2389,7 +2389,11 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if not pool:
             return None
         pid = int(Utils.weighted_random_choice(pool))
-        raw = self.game.loader._fetch_raw(id_pool=[pid], area_data=self.area_data)
+        fetch_area = self.area_data
+        _fw = (self.area_data.get("floor_alt_forms") or {}).get(str(core.CURRENT_FLOOR))
+        if _fw:   # (a floor's own forms: each Tanoby chamber's Unown letters, FireRed's - Jordan 12-13)
+            fetch_area = dict(self.area_data, alt_forms={"enabled": True, "weights": _fw})
+        raw = self.game.loader._fetch_raw(id_pool=[pid], area_data=fetch_area)
         if not raw or raw.get("id", 0) == 0:
             return None
         p = Pokemon(raw, self.game.assets, size_mult=3.125)

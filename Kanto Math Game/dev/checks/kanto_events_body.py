@@ -393,6 +393,91 @@ story.current_area_key = "TWO_ISLAND"
 check(_ph(story) == [], "Two Island's Joyful Game Corner has no prize list of its own (FireRed: its games give Berries), not Celadon's")
 story.inventory.clear(); story.inventory.update(_inv0)
 
+print("G1) Jordan's 12-13 canon gaps: the quick fixes")
+_kcc = story.kanto_caught_count
+story.story_flags.pop("got_diploma_kanto", None); story.inventory.pop("DIPLOMA", None)
+story.kanto_caught_count = lambda: 149
+_w1 = meet(town("CELADON_CITY", "KANTO_ROUTE_7", room="mansion_3"), "Game designer") or []
+_none = not story.inventory.get("DIPLOMA")
+story.kanto_caught_count = lambda: 150
+_w2 = meet(town("CELADON_CITY", "KANTO_ROUTE_7", room="mansion_3"), "Game designer") or []
+story.kanto_caught_count = _kcc
+check(_none and story.inventory.get("DIPLOMA") == 1, f"the Celadon Mansion's game designer: a Diploma for 150 kinds caught, not before ({_w1[-1:]}, {_w2[-1:]})")
+for _f in ("pplant_electrode_1", "pplant_electrode_2"):
+    story.story_flags.pop(_f, None)
+ace()
+_pp = route("POWER_PLANT", "KANTO_ROUTE_10")
+_w = meet(_pp, "ITEM BALL") or []
+check(story.story_flags.get("pplant_electrode_1") and any("Electrode" in str(l) for l in _w),
+      f"the Power Plant: an item ball that's really an Electrode (FireRed's) ({_w[:1]})")
+_hy = next(o for o in g.loader.area_data["STORY_PROGRESSION"]["BERRY_FOREST"]["route_menu"] if o.get("text") == "FIND LOSTELLE")["boss"]
+check(_hy["id"] == 97 and _hy["level"] == 30 and not _hy.get("no_catch"), "Berry Forest's Hypno: Lv 30, and it can be caught (FireRed)")
+from src.pokemon import tutors as _tut
+team(6, level=50)
+story.player_team[0].friendship = 100
+_cb_ev = next(o for o in g.loader.area_data["STORY_PROGRESSION"]["CAPE_BRINK"]["route_menu"] if o.get("text") == "VISIT THE MOVE TUTOR")
+_lead = ["teach"] if _tut.tutor_event_tms(g, _cb_ev["event"]) else []
+_w1 = meet(route("CAPE_BRINK", "TWO_ISLAND"), "VISIT THE MOVE TUTOR", picks=_lead + ["BLAST-BURN", True, True]) or []
+_not_yet = "BLAST-BURN" not in _mv.move_pool(g, story.player_team[0])
+story.player_team[0].friendship = 255
+_w2 = meet(route("CAPE_BRINK", "TWO_ISLAND"), "VISIT THE MOVE TUTOR", picks=_lead + ["BLAST-BURN", True, True]) or []
+check(_not_yet and "BLAST-BURN" in _mv.move_pool(g, story.player_team[0]),
+      f"Cape Brink: Blast Burn only for a Charizard at full friendship, and you pick the move ({_w1[-1:]}, {_w2[-1:]})")
+_tr = route("TANOBY_RUINS", "SEVEN_ISLAND", floor=2)
+import random as _rnd
+_forms = set()
+for _i in range(150):
+    _p = _tr._wild_for_pool(_rnd.Random(_i))
+    if _p is not None and _p.id == 201:
+        _forms.add(getattr(_p, "form", None) or "a")
+check(_forms and _forms <= {"c", "d", "h", "u", "o"}, f"Tanoby's Liptoo Chamber: only its own Unown letters, C D H U O (FireRed) {sorted(_forms)}")
+from src.states.daycare import DaycareState as _DCS
+from src.pokemon import breeding as _br
+_br.daycare_solo(story)["mons"].clear()
+team(25, 7, level=20)
+story.money = 5000
+_dc = _DCS(g, g.current_state, solo=True); g.change_state(_dc)
+_dc.leave(1)
+_left = len(_br.daycare_solo(story)["mons"]) == 1 and len(story.player_team) == 1
+_br.daycare_solo(story)["steps"] = 6
+_dc.take_back(0)
+_back = next((p for p in story.player_team if p.id == 7), None)
+check(_left and _back is not None and _back.level == 23 and story.money == 5000 - 400 and not _br.daycare_solo(story)["mons"],
+      f"Route 5's Day Care: one Pokemon, it grows while you travel (3 levels in 6 trips), $100 + $100 a level (Lv {_back and _back.level}, ${story.money})")
+check(next(o for o in g.loader.area_data["STORY_PROGRESSION"]["KANTO_ROUTE_5"]["route_menu"] if o.get("action") == "DAYCARE").get("solo"),
+      "...Route 5's is the one-Pokemon Day Care; Four Island's keeps the pair and the Eggs")
+check(not any(o.get("text") == "DIG IN THE SAND" for o in g.loader.area_data["STORY_PROGRESSION"]["TREASURE_BEACH"]["route_menu"])
+      and not any(o.get("text") == "UNLOCK THE DOORS" for o in g.loader.area_data["STORY_PROGRESSION"]["ROCKET_WAREHOUSE"]["route_menu"]),
+      "removed (Jordan 12-13): Treasure Beach's sand dig and the Warehouse's extra number lock")
+_pres = next(o for o in g.loader.area_data["STORY_PROGRESSION"]["SILPH_CITY"]["route_menu"] if o.get("text") == "VISIT THE PRESIDENT")["event"]
+check(not _pres.get("gift_pokemon") and _pres.get("gift_item") == {"MASTER_BALL": 1}, "the Silph president gives the Master Ball only (Porygon stays a Game Corner prize)")
+
+print("G2) Marts and the Game Corner, FireRed's own (Jordan 12-13)")
+from src.states.systems import PokeMartState as _PMS
+import pygame as _pg
+# (the clerks themselves - Viridian's four, Celadon 2F's TM clerk - are walked up to in the items suite)
+_two = next(o for o in g.loader.area_data["STORY_PROGRESSION"]["TWO_ISLAND"]["explore_options"] if o.get("action") == "SHOP")["stock"]
+_stages = []
+for _fl in ((), ("rescued_lostelle",), ("rescued_lostelle", "beat_champion"), ("rescued_lostelle", "beat_champion", "network_machine_fixed")):
+    for _f in ("rescued_lostelle", "beat_champion", "network_machine_fixed"):
+        story.story_flags.pop(_f, None)
+    story.story_flags.update({_f: True for _f in _fl})
+    _stages.append(_PMS(g, g.current_state, stock=_two)._shop_items())
+check(_stages[0] == ["GREAT_BALL", "FRESH_WATER"] and "ULTRA_BALL" in _stages[1] and "SODA_POP" in _stages[1] and "LEMONADE" not in _stages[1]
+      and "MOOMOO_MILK" in _stages[2] and "GREAT_BALL" not in _stages[3] and {"TIMER_BALL", "REPEAT_BALL", "LAVA_COOKIE"} <= set(_stages[3]),
+      f"Two Island's stall grows: Lostelle home, the Hall of Fame, the Ruby and Sapphire found ({[len(x) for x in _stages]})")
+story.current_area_key = "CELADON_CITY"
+from src.states.game_corner import PrizeCounterState as _PCS
+_pc = _PCS(g, g.current_state); g.change_state(_pc); frames(2)
+_have = {p[1] for p in _pc.list}
+check({127, 123, 137, "TM135", "TM126", "TM125", "TM114", "TM265", "SMOKE_BALL", "YELLOW_FLUTE"} <= _have and "RARE_CANDY" not in _have
+      and all(r.bottom < g.height - 86 for r, _ in _pc.cards), f"Celadon's Prize Corner: FireRed's Pokemon + Pinsir, its 5 TMs and held items, all on screen ({len(_have)})")
+add_coins = __import__("src.states.game_corner", fromlist=["add_coins"]).add_coins
+add_coins(story, 4000 - __import__("src.states.game_corner", fromlist=["coins"]).coins(story))
+_pc.buy(next(p for p in _pc.list if p[1] == "TM126"))
+check(story.inventory.get("TM126") and "Thunderbolt" in _pc.message.title(), f"...a TM prize goes in the Bag ({_pc.message})")
+_pc.draw(); _pg.image.save(g.screen, "dev/checks/out/kanto_prize_counter.png") if __import__("os").path.isdir("dev/checks/out") else None
+
 story.story_flags.clear(); story.story_flags.update(_flags0)
 story.inventory.clear(); story.inventory.update(_inv0)
 story.player_team, story.money = _team0, _money0

@@ -83,7 +83,12 @@ class PokeMartState(GameState):
             for e in self.stock:
                 e, _, cost = str(e).partition("$")
                 item, _, need = e.partition("@")
-                if not need or (champ if need == "post" else (champ or have >= int(need))):
+                if need.startswith(("flag:", "!flag:")):   # ("ITEM@flag:x": once story flag x is set; "@!flag:x": until it is -
+                    on = bool(story.story_flags.get(need.split(":", 1)[1]))   #  Two Island's stall growing with the story, FireRed 12-13)
+                    ok = (not on) if need.startswith("!") else on
+                else:
+                    ok = not need or (champ if need == "post" else (champ or have >= int(need)))
+                if ok:
                     out.append(item)
                     if cost:
                         self._stock_price[item] = int(cost)

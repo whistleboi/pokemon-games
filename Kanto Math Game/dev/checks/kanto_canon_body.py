@@ -63,6 +63,9 @@ def open_map(key):
     return g.current_state
 
 
+# (Jordan 12-06, k_batch27/28: Kindle Road's Swimmers Abigail and Garrett swim in the water and Bond Bridge's Tubers Amira
+#  and Alexis float beside the bridge, a step or three from FireRed's tiles on the sand and the bridge; FireRed trainer ids)
+IN_THE_WATER = {548, 550, 519, 559}
 _seen = 0
 for key in K.ORDER:
     maps = K.fr_maps(key)
@@ -74,7 +77,8 @@ for key in K.ORDER:
     except Exception as e:   # (a map that can't be opened this way is the map suites' business, not this one's)
         print(f"   ..  {key}: not opened here ({type(e).__name__})")
         continue
-    tr = {(m.x, m.y) for m in movers if m.kind == "trainer"} | {(m.x, m.y) for m in movers if m.kind == "figure" and isinstance(m.payload, dict)
+    _at = lambda m: tuple(m.motion.home) if getattr(m, "motion", None) is not None else (m.x, m.y)   # (12-13: where they stand, not where a wander took them)
+    tr = {_at(m) for m in movers if m.kind == "trainer"} | {_at(m) for m in movers if m.kind == "figure" and isinstance(m.payload, dict)
                                                                 and ((m.payload.get("event") or {}).get("battle") or any(st.get("battle") for st in (m.payload.get("event") or {}).get("stages") or []))}   # (11-17: a story battle standing on a FireRed trainer's tile: the Warehouse's last Admin)
     fig = {(m.x, m.y) for m in movers if m.kind == "figure"}
     best = None
@@ -92,7 +96,7 @@ for key in K.ORDER:
         continue   # (nothing of FireRed's first-floor map stands here: the data check above already lists what is missing)
     _seen += 1
     hit, nm, groups, balls = best
-    off_t = sorted(t[0] for t in groups.values() if not any(q in tr for q in t))
+    off_t = sorted(t[0] for i, t in groups.items() if not any(q in tr for q in t) and i not in IN_THE_WATER)
     off_b = sorted((x, y, it) for x, y, it in balls if (x, y) not in fig)
     check(not off_t, f"{key}: FireRed's {len(groups)} trainers of map {nm} stand on their own tiles (none at {off_t})")
     check(not off_b, f"{key}: FireRed's {len(balls)} item balls of map {nm} lie on their own tiles (none at {off_b})")

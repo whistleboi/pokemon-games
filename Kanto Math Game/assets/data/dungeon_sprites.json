@@ -14960,6 +14960,12 @@
     "POWER_PLANT:ELIXIR": {
       "item": "POKE_BALL"
     },
+    "POWER_PLANT:ITEM BALL": {
+      "item": "POKE_BALL"
+    },
+    "POWER_PLANT:ITEM BALL ": {
+      "item": "POKE_BALL"
+    },
     "POWER_PLANT:TM25": {
       "item": "POKE_BALL"
     },
