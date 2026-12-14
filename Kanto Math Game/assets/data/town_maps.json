@@ -2797964,7 +2797964,7 @@
        "dialogue": {
         "player_won": [
          "Nemona: That was... the best battle of my whole life. You're amazing!",
-         "Nemona: We're real rivals now. Let's head back to the dorms - I'm wiped out!"
+         "Nemona: We're real rivals now. Let's head back to the Academy - I'm wiped out!"
         ],
         "player_lost": [
          "Nemona: Ha! But that was close. Rematch - right now? Heal up first!"
@@ -2798857,6 +2798857,23 @@
       ]
      }
     ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      24,
+      30,
+      36,
+      42
+     ]
+    },
+    "condition": [
+     "pd_nemona_champ",
+     "not:pd_nemona_dorm"
+    ],
+    "flag": "pd_nemona_dorm_on",
+    "cast": [],
+    "then": "event:paldea_nemona_dorm"
    }
   ],
   "hidden": {},
@@ -2806105,7 +2806122,8 @@
          ]
         ]
        }
-      ]
+      ],
+      "then": "event:paldea_star_dorm"
      },
      {
       "trigger": {
@@ -2806361,7 +2806379,8 @@
          ]
         ]
        }
-      ]
+      ],
+      "then": "event:paldea_star_dorm"
      }
     ]
    },
@@ -2965878,7 +2965897,10 @@
          "Arven: ...This is the Scarlet Book. The one from my childhood. Professor Sada's notes are in it.",
          "Arven: Ancient Pokemon, brought here from the past. Here - you should carry it.",
          "Professor: Station No. 3 is to the east, near the cloud layer."
-        ]
+        ],
+        "gift_item": {
+         "SCARLET_BOOK": 1
+        }
        },
        "_from_event": "paldea_zero_lock2",
        "condition": [
@@ -2965899,7 +2965921,10 @@
          "Arven: ...This is the Violet Book. The one from my childhood. Professor Turo's notes are in it.",
          "Arven: Future Pokemon, brought here from what's to come. Here - you should carry it.",
          "Professor: Station No. 3 is to the east, near the cloud layer."
-        ]
+        ],
+        "gift_item": {
+         "VIOLET_BOOK": 1
+        }
        },
        "_from_event": "paldea_zero_lock2_v",
        "condition": [
@@ -2968102,6 +2968127,28 @@
    {
     "trigger": {
      "zone": [
+      245,
+      61,
+      257,
+      73
+     ]
+    },
+    "condition": [
+     "pd_zero_lock3",
+     "not:pd_zero_st4_seen"
+    ],
+    "flag": "pd_zero_st4_seen",
+    "cast": [],
+    "call": [
+     "(Research Station No. 4. Its walls are scored and its windows smashed - something tore through here.)",
+     "Nemona: Whoa... what happened to this place?",
+     "Penny: Paradox Pokemon, I bet. The Professor's notes said they get rough down here.",
+     "Arven: Whatever did it is long gone. The lock's inside - let's go."
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
       145,
       164,
       155,
@@ -2968567,6 +2968614,9 @@
        "event": {
         "flag": "pd_ai_sada",
         "heal": true,
+        "take_item": {
+         "SCARLET_BOOK": 1
+        },
         "lines": [
          "You placed the Scarlet Book on the pedestal. The machine began to shut down -",
          "Professor: ...Warning. Protection protocol engaged. I must defend the machine. I'm sorry.",
@@ -2968621,6 +2968671,9 @@
        "event": {
         "flag": "pd_ai_sada",
         "heal": true,
+        "take_item": {
+         "VIOLET_BOOK": 1
+        },
         "lines": [
          "You placed the Violet Book on the pedestal. The machine began to shut down -",
          "Professor: ...Warning. Protection protocol engaged. I must defend the machine. I'm sorry.",
@@ -3010286,8 +3010339,7 @@
        "dialogue": {
         "player_won": [
          "Kieran: ...Why? Why is it always you?",
-         "(Kieran drops the mask and runs. Behind the plaza, the statues of the Loyal Three crack open...)",
-         "(Okidogi, Munkidori and Fezandipiti - alive! They smash their own shrine and race off towards Kitakami Hall.)"
+         "(Kieran slams his fist into the monument's stone fencepost. A faint purple mist seeps out of it...)"
         ],
         "player_lost": [
          "Kieran: The mask stays with me."
@@ -3010334,8 +3010386,7 @@
        "dialogue": {
         "player_won": [
          "Kieran: ...Why? Why is it always you?",
-         "(Kieran drops the mask and runs. Behind the plaza, the statues of the Loyal Three crack open...)",
-         "(Okidogi, Munkidori and Fezandipiti - alive! They smash their own shrine and race off towards Kitakami Hall.)"
+         "(Kieran slams his fist into the monument's stone fencepost. A faint purple mist seeps out of it...)"
         ],
         "player_lost": [
          "Kieran: The mask stays with me."
@@ -3012249,6 +3012300,168 @@
       ],
       "stay": true,
       "then": "event:kitakami_kieran_4_strong"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      83,
+      26,
+      101,
+      44
+     ]
+    },
+    "condition": [
+     "pd_kt_kieran4",
+     "not:pd_kt_loyal_wake"
+    ],
+    "flag": "pd_kt_loyal_wake",
+    "cast": [
+     {
+      "sheet": "sheet:g5_kieran.png",
+      "from": [
+       92,
+       29
+      ],
+      "to": "player",
+      "lines": [
+       "Kieran: ...Here. Take the stupid mask. I don't want it anymore."
+      ],
+      "leave": [
+       92,
+       43
+      ]
+     },
+     {
+      "you": [],
+      "face": "u",
+      "look": [
+       92,
+       27
+      ],
+      "shake": 1600,
+      "lines": [
+       "(A low rumble comes from the Loyal Three Monument...)",
+       "(The ground shakes harder and harder -)",
+       "(- and a pillar of purple light bursts from the monument, straight up into the sky!)"
+      ]
+     },
+     {
+      "sheet": "mon:1014",
+      "from": [
+       91,
+       27
+      ],
+      "path": [
+       [
+        91,
+        27
+       ]
+      ],
+      "face": "d",
+      "stay": true,
+      "cry": 1014,
+      "lines": [
+       "(Okidogi stands on the broken stones!)"
+      ]
+     },
+     {
+      "sheet": "mon:1015",
+      "from": [
+       92,
+       26
+      ],
+      "path": [
+       [
+        92,
+        26
+       ]
+      ],
+      "face": "d",
+      "stay": true,
+      "cry": 1015,
+      "lines": [
+       "(Munkidori stands on the broken stones!)"
+      ],
+      "concurrent": true
+     },
+     {
+      "sheet": "mon:1016",
+      "from": [
+       93,
+       27
+      ],
+      "path": [
+       [
+        93,
+        27
+       ]
+      ],
+      "face": "d",
+      "stay": true,
+      "cry": 1016,
+      "lines": [
+       "(Fezandipiti stands on the broken stones!)"
+      ],
+      "concurrent": true
+     },
+     {
+      "sheet": "sheet:g5_carmine.png",
+      "from": [
+       92,
+       45
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Carmine: What was that light?! ...No way. The Loyal Three? They're ALIVE?!",
+       "Carmine: H-hey! What do you want?"
+      ]
+     },
+     {
+      "as": 2,
+      "lines": [
+       "(The Loyal Three mutter among themselves... then turn and race off towards Kitakami Hall!)"
+      ],
+      "leave_path": [
+       [
+        122,
+        27
+       ]
+      ]
+     },
+     {
+      "as": 3,
+      "concurrent": true,
+      "leave_path": [
+       [
+        122,
+        27
+       ]
+      ]
+     },
+     {
+      "as": 4,
+      "concurrent": true,
+      "leave_path": [
+       [
+        122,
+        27
+       ]
+      ]
+     },
+     {
+      "as": 5,
+      "lines": [
+       "Carmine: Kitakami Hall... Grandpa's there! Come on - we've got to warn the caretaker!"
+      ],
+      "leave_path": [
+       [
+        92,
+        49
+       ]
+      ]
      }
     ]
    },
