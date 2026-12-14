@@ -288,6 +288,32 @@ check(len(_mk) == 2 and all(isinstance(p, tuple) for _, p in _mk) and _vi >= 0, 
 story.story_flags.pop("roamers", None); story.story_flags.pop("johto_beasts_fled", None)
 
 
+print("10b) ...and in Kanto (Jordan 12-13, with the Kanto lane): once you're Johto's Champion, the same two roam Kanto's land routes")
+johto(badges=8)
+story.story_flags.pop("roamers", None); story.story_flags["johto_beasts_fled"] = True
+_ch = story.champion_flag("JOHTO"); story.story_flags.pop(_ch, None)
+_l = _ro.loose(story)
+check(set(_ro.ROUTES["KANTO"]) == {f"KANTO_ROUTE_{n}" for n in list(range(1, 19)) + ["10_SOUTH", 21, 22, 23, 24, 25]},
+      "Kanto's walked land routes, not the sea routes 19 and 20")
+_ro.on_arrive(story, "KANTO_ROUTE_1")
+check(all(e["area"].startswith("JOHTO_") for e in _l.values()) and _ro.here(story, "KANTO_ROUTE_1") == [] and _ro.markers(story, "KANTO") == [],
+      "before the Johto title: going to Kanto, they stay in Johto")
+story.story_flags[_ch] = True
+_ro.on_arrive(story, "KANTO_ROUTE_2")
+check(all(e["area"] in _ro.ROUTES["KANTO"] for e in _l.values()), f"Johto's Champion in Kanto: they come along to Kanto's routes ({[e['area'] for e in _l.values()]})")
+_was = dict((k, e["area"]) for k, e in _l.items()); _ro.on_arrive(story, "KANTO_ROUTE_3")
+check(all(_l[k]["area"] in _ro.NEXT[_was[k]] for k in _l), "then they hop to a neighbouring Kanto route as you travel, as in Johto")
+_l[243]["area"] = "KANTO_ROUTE_3"
+check([p for p, _e in _ro.here(story, "KANTO_ROUTE_3")] == [243] and len(_ro.markers(story, "KANTO")) == 2 and _ro.markers(story, "JOHTO") == [],
+      "on its Kanto route it can turn up; Kanto's Town Map shows them (Johto's doesn't)")
+story.story_flags["roamers"]["_last"] = None
+_ro.on_arrive(story, "VIOLET_CITY")
+check(all(e["area"] in _ro.ROUTES["JOHTO"] for e in _l.values()), "back in Johto, they roam Johto again")
+story.story_flags["roamers"]["243"]["caught"] = True
+story.story_flags["roamers"]["_last"] = None; _ro.on_arrive(story, "KANTO_ROUTE_1")
+check(set(_ro.loose(story)) == {244}, "a caught one is gone, in Kanto too")
+story.story_flags.pop("roamers", None); story.story_flags.pop(_ch, None)
+
 print("11) Dragon's Den after the title (HGSS): Silver training, then Lance and Clair - you and Silver against them, a double")
 from src.states.battle_double import DoubleBattleState as _DBS
 johto(badges=8)
