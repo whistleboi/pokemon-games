@@ -312,7 +312,8 @@ class WalkTownState(TownWalkUps, CityState):
         # what stands in the way till you have the move for it, as on the routes: small trees (Cut), cracked rocks (Rock Smash), muddy slopes (the Bicycle)
         _inv = self.game.story_manager.inventory
         from src.world.hms import usable as _usable
-        self._cleared = "".join(c for c, item in (("2", "HM_CUT"), ("0", "HM_ROCK_SMASH"), ("7", "BICYCLE")) if _usable(self.game.story_manager, item))
+        self._cleared = "".join(c for c, item in (("2", "HM_CUT"), ("0", "HM_ROCK_SMASH")) if _usable(self.game.story_manager, item)) \
+            + ("7" if __import__("src.world.bikes", fromlist=["can"]).can(self.game.story_manager, "slope") else "")   # (Hoenn: the Mach Bike, G5b)
         # (a map with "smash_wild": its cracked rocks stay till you break each one by walking into it, and some hide a wild
         #  Pokemon - HGSS's Cianwood, as the routes' dungeon._smash; Johto 11-24)
         self._smash_map = bool(m.get("smash_wild")) and "0" in self._cleared

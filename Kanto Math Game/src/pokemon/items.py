@@ -928,6 +928,8 @@ STORY_TEXT = {
     "METEORITE": "A strange rock that fell from space.",
     "NATIONAL_DEX": "The National Pokedex: it now lists Pokemon from every region.",
     "BICYCLE": "A folding bike: get around faster.",
+    "MACH_BIKE": "Rydel's fast bike: it climbs muddy slopes and races over cracked floors.",
+    "ACRO_BIKE": "Rydel's trick bike: wheelies and bunny hops across stones and along narrow rails.",
     "BIKE_VOUCHER": "Trade it in at the bike shop for a free Bicycle.",
     "COIN_CASE": "A case for Game Corner coins.",
     "CONTEST_PASS": "Lets you enter Pokemon Contests.",

@@ -962,6 +962,10 @@ def g17():
     s_ = talk(v, "Bike Shop", choose="Bike") or []
     if not story.inventory.get("BICYCLE") and getattr(g.current_state, "hover_menu_active", False):
         pick(g.current_state, "Mach") or pick(g.current_state, "Acro") or pick(g.current_state, "Bike"); play(lambda: _settled(), 600)
+    for _ in range(60):   # (G5b: Rydel's pick list - the Mach Bike or the Acro Bike)
+        if type(g.current_state).__name__ == "PickListState":
+            g.current_state.pick("MACH_BIKE"); play(lambda: _settled(), 600); break
+        frames(1)
     side(gid, "giver", story.inventory.get("BICYCLE", 0) >= 1 or story.inventory.get("MACH_BIKE", 0) >= 1 or story.inventory.get("ACRO_BIKE", 0) >= 1,
          f"Rydel's Bike Shop in Mauville hands over a Bike (Bicycle: {story.inventory.get('BICYCLE', 0)}) {s_[-1:]}", "event")
 

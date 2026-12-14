@@ -8,6 +8,7 @@
 #   4. after the title: the League rematch (ORAS's rematch teams; ORAS has no Gym Leader rematches)
 #   4b. G3 (12-13): trainers' own moves / held items / levels, ORAS's rematch teams, Match Call, Emerald's Leader rematches
 #   4c. G5 (12-13): Emerald's ash and fog, the Soot Sack and the Glass Workshop's flutes for ash
+#   4d. G5b (12-14): Rydel's Mach and Acro Bikes, his swap, what each rides over
 #   5. Emerald's own music (assets/audio/music/hoenn, kanto_handoff/hoenn_rom_tools/hmusic.py; Dev Map clean-hoenn-music):
 #      each place's theme, its rooms', the battles
 #        bash dev/checks/run.sh hoenn_played
@@ -376,6 +377,61 @@ check(_ok5 and story.inventory.get("BLUE_FLUTE") and _ash.ash(story) == 10 and "
       f"...then his flutes for ash: a Blue Flute for 250; a Yellow (500) waits for more ({_m1} / {_m2})")
 g.change_state(r5)
 story.inventory.pop("BLUE_FLUTE", None)
+
+print("\n4d) G5b: Rydel's Mach and Acro Bikes (Emerald): pick one, swap any time; slopes and cracked floors for the Mach, stones and rails for the Acro")
+from src.world import bikes as _bk
+from src.states.systems.pick_list import PickListState as _PLS5
+_inv5 = {k: story.inventory.pop(k) for k in ("BICYCLE", "MACH_BIKE", "ACRO_BIKE") if k in story.inventory}
+_fl5 = story.story_flags.pop("got_bike_hoenn", None)
+
+
+def _rydel(value):
+    """Talk to Rydel (his story event, as his map figure runs it), wait out his words, pick value (None: back out)."""
+    v = route("HOENN_ROUTE_110", "MAUVILLE_CITY")   # (any walked map: his words go on its dialogue box)
+    said = []
+    _rse5(v, {"world": "bikes"}, lambda c: True, lambda ls: said.extend(ls))
+    for _ in range(40):
+        s = g.current_state
+        if isinstance(s, _PLS5):
+            rows = [val for _l, val in s.choices] if hasattr(s, "choices") else []
+            s.pick(value)
+            return rows, said
+        box = getattr(s, "dialogue_box", None)
+        if box is not None and getattr(box, "visible", False) and getattr(box, "callback", None):
+            cb, box.callback = box.callback, None
+            cb()
+            continue
+        frames(1)
+    return None, said
+
+
+_rows5, _s5 = _rydel("ACRO_BIKE")
+check(_rows5 == ["MACH_BIKE", "ACRO_BIKE"] and story.inventory.get("ACRO_BIKE") and not story.inventory.get("BICYCLE")
+      and story.story_flags.get("got_bike_hoenn"), f"Rydel lets you pick the Mach Bike or the Acro Bike ({_rows5}; {_s5[-2:-1]})")
+check(not _bk.can(story, "slope") and _bk.can(story, "stones") and not _bk.can(story, "crack"),
+      "the Acro Bike hops the stones and rails, but not up muddy slopes or over cracked floors")
+_r5 = route("HOENN_JAGGED_PASS", "LAVARIDGE_TOWN")
+_up5 = not any(str(v).startswith("stones:") for v in _r5.run.floor.decor.values())
+_rows5b, _s5b = _rydel("MACH_BIKE")
+check(_rows5b == ["MACH_BIKE"] and story.inventory.get("MACH_BIKE") and not story.inventory.get("ACRO_BIKE"),
+      f"back at Rydel's, he swaps it for the other ({_rows5b}; {_s5b[-1:]})")
+_r5 = route("HOENN_JAGGED_PASS", "LAVARIDGE_TOWN")
+_up5m = not any(str(v).startswith("stones:") for v in _r5.run.floor.decor.values())
+check(_up5 and not _up5m, f"Jagged Pass's bumpy slope up from Lavaridge: the Acro Bike hops it, the Mach Bike can't ({_up5}, {_up5m})")
+_r5 = route("HOENN_ROUTE_111", "MAUVILLE_CITY")
+check(_bk.can(story, "slope") and _bk.can(story, "crack") and not _bk.can(story, "stones")
+      and not any(str(v).startswith("slope:") for v in _r5.run.floor.decor.values()),
+      "the Mach Bike climbs the muddy slopes (Route 111's) and races over Sky Pillar's cracked floors")
+_r5 = route("HOENN_SAFARI_ZONE", "HOENN_ROUTE_121")
+_w5 = _bk.blocked_words(story, "stones")
+check(any(str(v).startswith("stones:") for v in _r5.run.floor.decor.values()) and _w5 and "ACRO BIKE" in _w5[0] and "Rydel" in _w5[1],
+      f"the Safari Zone's rails wait for the Acro Bike; the wrong bike says which one would do, and that Rydel swaps ({_w5[:1]})")
+for k in ("BICYCLE", "MACH_BIKE", "ACRO_BIKE"):
+    story.inventory.pop(k, None)
+story.inventory.update(_inv5)
+if _fl5 is not None:
+    story.story_flags["got_bike_hoenn"] = _fl5
+g.change_state(_r5)
 
 print("\n5) Emerald's own music (assets/audio/music/hoenn, hoenn_rom_tools/hmusic.py): each place's theme, its rooms', the battles")
 _mt = json.load(open("assets/audio/music/hoenn/music.json", encoding="utf-8"))
