@@ -282,7 +282,7 @@ unova_b11b	34	2026-11-25
 unova_b11c	14	2026-11-25
 unova_b12a	43	2026-11-25
 unova_b12b	14	2026-11-25
-unova_b12c	306	2026-12-13
+unova_b12c	173	2026-12-13
 unova_b13	214	2026-12-13
 unova_b2	69	2026-12-13
 unova_b3a	68	2026-11-24
@@ -340,3 +340,5 @@ paldea_ways	32	2026-12-12
 paldea_rides	41	2026-12-12
 paldea_snacks	21	2026-12-12
 sinnoh_gaps	20	2026-12-13
+unova_b12d	45	2026-12-13
+unova_b12e	88	2026-12-13
