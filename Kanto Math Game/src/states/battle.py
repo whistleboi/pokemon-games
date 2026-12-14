@@ -4183,9 +4183,12 @@ class WildBattleState(TrainerBattleState):
     def catch_yes(self):
         """Throw the chosen ball: the games' catch formula decides (src/pokemon/catching.py). A
         knocked-out Pokemon counts as having 1 HP left."""
+        story = self.game.story_manager
+        _over = catching.blocked(self.game, self.opponent_pokemon)   # (a region's catch-level cap, S11 12-14: no ball is used)
+        if _over:
+            return self._catch_blocked(_over)
         self.phase = "CATCH_ANIMATION"
         self.catch_phase = "THROWN"
-        story = self.game.story_manager
         ball = catching.selected(story)
         catching.use(story, ball)
         self._thrown_ball = ball
@@ -4193,7 +4196,7 @@ class WildBattleState(TrainerBattleState):
         terrain = self.game.loader.area_data.get("STORY_PROGRESSION", {}).get(
             story.current_area_key, {}).get("battle_type", "")
         kw = dict(hp=max(1, self.opponent_hp), max_hp=self.opp_max_hp, turn=max(1, self.turn_count),
-                  fishing=getattr(self, "fishing", False), terrain=terrain)
+                  fishing=getattr(self, "fishing", False), terrain=terrain, **catching.battle_hooks(self))
         if getattr(self, "_mid_battle_throw", False):  # from the Bag mid-battle: the plain odds
             self._catch_result = catching.throw(self.game, foe, ball, **kw)
         else:  # the catch window: bosses are a sure catch, other fails are halved
@@ -4231,6 +4234,15 @@ class WildBattleState(TrainerBattleState):
         self.ball_pos = list(self.ball_start)
         self.catch_t = 0
         self.ball_angle = 0
+
+    def _catch_blocked(self, line):
+        """Over the catch cap: the ball stays in the Bag. Mid-battle, back to the menu; at the catch window, it's a win."""
+        self.phase = "MESSAGE"
+        if getattr(self, "_mid_battle_throw", False):
+            self._mid_battle_throw = False
+            self.show_message([line], callback=self.return_to_menu)
+        else:
+            self.show_message([line], callback=self.catch_no)
 
     def _sure_catch(self):
         """Legendaries, mythicals and boss Pokemon are a sure catch at the catch window (Jordan)."""
