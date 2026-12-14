@@ -876,7 +876,9 @@ _r104 = next(o for o in _find(_json.load(open("assets/data/hoenn_area_data.json"
 _r113 = next(o for o in _find(_json.load(open("assets/data/hoenn_area_data.json", encoding="utf-8")), "HOENN_ROUTE_113")["route_menu"] if o.get("door") == "glass")
 check("flower" in _tm2["HOENN_ROUTE_104"]["buildings"].values() and _r104.get("target") == "pretty_petal",
       "Route 104: the Pretty Petal Flower Shop's door (the Wailmer Pail, a Berry a day)")
-check("glass" in _tm2["HOENN_ROUTE_113"]["buildings"].values() and len(_r113.get("stock", [])) == 5, "Route 113: the Glass Workshop sells the five flutes")
+from src.world import ash as _ash113
+check("glass" in _tm2["HOENN_ROUTE_113"]["buildings"].values() and (_r113.get("event") or {}).get("world") == "ash" and len(_ash113.PRICES) == 5,
+      "Route 113: the Glass Workshop blows the five flutes for ash (G5: the Soot Sack, src/world/ash.py)")
 from src.states.berry_patch import blocks_from as _blocks
 check(_blocks(["SPELON_BERRY", "PECHA_BERRY"]) == {"RED_POKEBLOCK": 2, "PINK_POKEBLOCK": 1}, "Pokeblock Kit: a Spelon makes two red Pokeblocks, a Pecha one pink")
 story.inventory.clear(); story.inventory.update(_inv0)
@@ -1151,8 +1153,8 @@ from src.pokemon import items as _it
 _vp = Pokemon(g.loader.fetch_specific(258), g.assets); _vp.level = 50
 _a0 = _vp.stat_value("ATTACK")
 _r = [_it.use_vitamin(_vp, "PROTEIN")[0] for _ in range(11)]
-check(_r[:10] == [True] * 10 and not _r[10] and _vp.ev("ATTACK") == 100 and _vp.stat_value("ATTACK") - _a0 in (12, 13),
-      f"Vitamins: each adds effort to its stat, ten at most; a Lv 50 Pokemon's Attack up 12 or 13 ({_a0} -> {_vp.stat_value('ATTACK')})")
+check(_r[:10] == [True] * 10 and not _r[10] and _vp.ev("ATTACK") == 100 and _vp.stat_value("ATTACK") - _a0 in (11, 12, 13, 14),
+      f"Vitamins: each adds effort to its stat, ten at most; a Lv 50 Pokemon's Attack up 11-14, its nature's 10% either way ({_a0} -> {_vp.stat_value('ATTACK')})")
 from src.states.systems.mart import PokeMartState as _PM
 _m = _PM.__new__(_PM); _m.game = g
 story.inventory.update({"BIG_PEARL": 1, "NUGGET": 1})

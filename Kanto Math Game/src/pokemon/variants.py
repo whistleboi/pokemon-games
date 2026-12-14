@@ -97,6 +97,9 @@ def for_new(game, mon, area_key=None, rng=random, wild=True):
     if getattr(mon, "_born", False):   # (picked already, as it was put on the map: not a second time as the battle starts)
         return mon
     mon._born = True
+    if wild:   # (the lead's Synchronize / Cute Charm, 12-13: src/pokemon/field_abilities.py)
+        from src.pokemon import field_abilities
+        field_abilities.wild_traits(game, mon, rng)
     if sid in ALL or (getattr(mon, "form", "normal") or "normal") != "normal":
         return mon
     from src.pokemon import natures

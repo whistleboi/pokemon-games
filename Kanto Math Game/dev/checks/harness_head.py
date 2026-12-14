@@ -17,6 +17,8 @@ from src.states.systems import PokeMartState, BagState
 g = gm.Game()
 g.intro_scenes = False   # (the professor's opening talk is played by its own check, not every suite's new game)
 g.quick_scenes = True    # (long timed scenes, the Hall of Fame, run fast-forwarded in the checks)
+g.always_bite = True     # (12-13: every cast bites in the checks - a cast can come up empty in the game, 25 / 50 / 75 in 100;
+#                          field_abilities tests the odds)
 g.weather_fx = False     # (12-02: the day's rain / snow / sun drawn over the map is off in the checks - by the real date it made
 #                          pixel-exact map checks flaky (sinnoh_maps' Cycling Road); weather_snow turns it on)
 g.start_new_game(); g.player_name, g.player_character = "ASH", "red"

@@ -76,6 +76,49 @@
     ]
   },
   "figures": {
+    "CELESTIC_TOWN:Clerk": {"sheet": "pt_oldman1.png"},
+    "CELESTIC_TOWN:Shop": {"sheet": "pt_oldwoman2.png"},
+    "SINNOH_POKEMON_LEAGUE:Clerk": {"sheet": "pt_shopm1.png"},
+    "SUNYSHORE_CITY:Clerk": {"sheet": "pt_shopm1.png"},
+    "CANALAVE_CITY:Clerk": {"sheet": "pt_shopm1.png"},
+    "SNOWPOINT_CITY:Clerk": {"sheet": "pt_shopm1.png"},
+    "PASTORIA_CITY:Clerk": {"sheet": "pt_shopm1.png"},
+    "SOLACEON_TOWN:Clerk": {"sheet": "pt_shopm1.png"},
+    "HEARTHOME_CITY:Clerk": {"sheet": "pt_shopm1.png"},
+    "ETERNA_CITY:Clerk": {"sheet": "pt_shopm1.png"},
+    "FLOAROMA_TOWN:Clerk": {"sheet": "pt_shopm1.png"},
+    "OREBURGH_CITY:Clerk": {"sheet": "pt_shopm1.png"},
+    "JUBILIFE_CITY:Clerk": {"sheet": "pt_shopm1.png"},
+    "REALGAM_TOWER:DOJO MASTER": {
+      "sheet": "orre_trainer_blackbelt.png"
+    },
+    "REALGAM_TOWER:Student": {
+      "sheet": "orre_trainer_blackbelt.png"
+    },
+    "REALGAM_TOWER:HITMONLEE BALL": {
+      "sheet": "orre_object_ball.png"
+    },
+    "REALGAM_TOWER:HITMONCHAN BALL": {
+      "sheet": "orre_object_ball.png"
+    },
+    "REALGAM_TOWER:HITMONTOP BALL": {
+      "sheet": "orre_object_ball.png"
+    },
+    "REALGAM_TOWER:Move Maniac's brother": {
+      "sheet": "orre_npc_06.png"
+    },
+    "REALGAM_TOWER:Move Deleter": {
+      "sheet": "orre_trainer_engineer.png"
+    },
+    "REALGAM_TOWER:Name Rater": {
+      "sheet": "orre_npc_10.png"
+    },
+    "REALGAM_TOWER:Egg Move Tutor": {
+      "sheet": "orre_npc_27.png"
+    },
+    "REALGAM_TOWER:TV": {
+      "sheet": "orre_signs.png"
+    },
     "VALENCIA_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
     "TANGELO_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
     "MIKAN_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
@@ -7374,6 +7417,16 @@
     "TEAM_GALACTIC_HQ:Galactic machine": {"pic": "graphics/dungeon/effects/pt_blank.png"},
     "TEAM_GALACTIC_HQ:Cyrus": {"sheet": "pt_gingaboss.png"},
     "TEAM_GALACTIC_HQ:Commander Saturn": {"sheet": "pt_gkanbu2.png"},
+    "AGATE_VILLAGE:SHINY CHARIZARD": {
+      "pokemon": 6,
+      "shiny": true
+    },
+    "AGATE_VILLAGE:MIRACLE SEED": {
+      "item": "MIRACLE_SEED"
+    },
+    "AGATE_VILLAGE:BELLOSSOM": {
+      "pokemon": 182
+    },
     "AGATE_VILLAGE:Name Rater": {
       "sheet": "orre_npc_10.png"
     },
@@ -8108,6 +8161,9 @@
     },
     "OLIVINE_CITY:Ball clerk": {
       "sheet": "hg_shopm1.png"
+    },
+    "OLIVINE_CITY:Sabrina": {
+      "sheet": "hg_gsleader10.png"
     },
     "BLACKTHORN_CITY:Repel fighter": {
       "sheet": "hg_gsfighter.png"

@@ -1,4 +1,4 @@
-# Every species in one playthrough: Hoenn's Safari Zone, Togepi Egg, DexNav, Birch's other starters (split from canon_species 11-23).
+# Every species in one playthrough: Hoenn's Safari Zone, Togepi Egg, DexNav (G4: search levels, chains; ORAS's levels), Birch's other starters (split from canon_species 11-23).
 #   bash dev/checks/run.sh canon_species_hoenn
 exec(open("dev/checks/canon_species_lib.py", encoding="utf-8").read())
 
@@ -22,29 +22,40 @@ _run_story_event(st, lady["event"], ok, lambda ls: None)
 check(first and not_yet and len(story.player_team) == 3 and story.player_team[-1].id == 175,
       "Lavaridge's Egg lady: Wynaut's Egg first, Togepi's once Sootopolis's crisis is over (ORAS)")
 
-print("6) Hoenn's DexNav: hidden Pokemon (ORAS's), Gen 1-3 after Groudon/Kyogre, later ones once you're Champion (11-19)")
-from src.world import dexnav as _dn
+print("6) Hoenn's DexNav (ORAS, G4 12-13): hidden Pokemon from the start, search levels, chains, sneaking; ORAS's wild levels")
+from src.world import dexnav as _dn, levels as _lv
 story.enter_region("HOENN")
 story.inventory["POKE_NAV"] = 1
+story.story_flags.pop("dexnav", None)
 for f in ("cave_of_origin_cleared", "beat_hoenn_champion"):
     story.story_flags.pop(f, None)
-check(_dn.pool(g, "HOENN_SAFARI_ZONE") == {} and _dn.pool(g, "HOENN_ROUTE_101") == {}, "nothing hidden before Groudon/Kyogre")
+_b0 = list(story.badges.get("HOENN") or [])
+story.badges["HOENN"] = []
+check(set(_dn.pool(g, "HOENN_ROUTE_101")) == {"261", "263", "265"} and _dn.pool(g, "HOENN_ROUTE_124", "surf", mobile=True) == {},
+      f"from the start: Route 101's own Pokemon hide in its grass ({sorted(_dn.pool(g, 'HOENN_ROUTE_101'))}); none on the water yet")
+story.badges["HOENN"] = ["STONE", "KNUCKLE", "DYNAMO", "HEAT", "BALANCE"]
+check(set(_dn.pool(g, "HOENN_ROUTE_124", "surf", mobile=True)) == {"72", "73", "279"},
+      "with the Balance Badge: on the water and caves' floors too (Route 124: Tentacool, Tentacruel, Pelipper)")
 story.story_flags["cave_of_origin_cleared"] = True
 sz_pool, r101 = _dn.pool(g, "HOENN_SAFARI_ZONE"), _dn.pool(g, "HOENN_ROUTE_101")
-check(set(sz_pool) == {"14", "17"} and r101 == {}, f"after it: the Gen 1-3 ones (Safari: Kakuna, Pidgeotto), not yet Buneary or Route 101's Unova Pokemon ({sorted(sz_pool)})")
+check({"14", "17"} <= set(sz_pool) and not {"506", "540", "570"} & set(r101) and "427" not in sz_pool,
+      f"after Groudon/Kyogre: the Gen 1-3 DexNav-only ones (Safari: Kakuna, Pidgeotto), not yet Buneary or the Unova ones")
 story.story_flags["beat_hoenn_champion"] = True
 check("427" in _dn.pool(g, "HOENN_SAFARI_ZONE") and {"506", "540", "570"} <= set(_dn.pool(g, "HOENN_ROUTE_101"))
-      and "594" in _dn.pool(g, "HOENN_ROUTE_124", "surf"), "as Champion: the later ones too (Buneary; Lillipup, Sewaddle, Zorua; Alomomola surfing)")
+      and "594" in _dn.pool(g, "HOENN_ROUTE_124", "surf", mobile=True), "as Champion: the later ones too (Buneary; Lillipup, Sewaddle, Zorua; Alomomola surfing)")
 _all = set()
 for _k, _a in _P.items():
     for _f in ("dexnav_pool_percentages", "dexnav_surf_pool_percentages"):
         if isinstance(_a, dict) and _a.get(_f):
             _all |= set(_AD[_a[_f]])
 check(len(_all) >= 57 and {"133", "443", "610", "633", "707"} <= _all, f"ORAS's hidden species, all placed ({len(_all)}: Eevee, Gible, Axew, Deino, Klefki...)")
-st = open_route("HOENN_ROUTE_101", "LITTLEROOT_TOWN")
-grass = [(x, y) for y in range(st.run.floor.h) for x in range(st.run.floor.w) if st.run.floor.tile(x, y) == _core.GRASS and st.run.floor.walkable(x, y)]
-st.run.player = grass[len(grass) // 2]
-st.run.floor.movers = [m for m in st.run.floor.movers if m.kind != "wild"]
+for f in ("cave_of_origin_cleared", "beat_hoenn_champion"):
+    story.story_flags.pop(f, None)
+# ORAS's levels, slot by slot (h_g4_wild_levels.py)
+_l = [_lv.slot_level(g, "HOENN_ROUTE_101", 261, "land") for _ in range(20)] + [_lv.slot_level(g, "HOENN_ROUTE_102", 129, "old") for _ in range(40)]
+_wl = sum(1 for _a in _P.values() if isinstance(_a, dict) and (_a.get("wild_levels") or {}).get("kinds"))
+check(set(_l[:20]) == {2} and set(_l[20:]) <= {10, 15} and _wl >= 60 and _P["HOENN_ROUTE_124"].get("floor_levels") == {"1": [25, 35]},
+      f"ORAS's own levels: Route 101's Poochyena Lv 2, Route 102's Old Rod Magikarp Lv 10 / 15, Route 124's seabed 25-35 ({_wl} areas)")
 
 
 class _Always:
@@ -60,19 +71,74 @@ class _Always:
     def choices(a, weights=None):
         return [a[0]]
 
+    @staticmethod
+    def randrange(n):
+        return 0
 
+    @staticmethod
+    def shuffle(s):
+        return None
+
+
+class _Never(_Always):
+    @staticmethod
+    def random():
+        return 0.99
+
+    @staticmethod
+    def randrange(n):
+        return n - 1
+
+
+# search levels: what a hidden Pokemon may bring (ORAS's table)
+p0, i0 = _dn.make(g, "HOENN_ROUTE_101", 263, 1, rng=_Never)
+check(p0 and not i0.get("egg_move") and not i0.get("hidden_ability") and i0["stars"] == 0 and not p0.is_shiny and p0.level == 2,
+      f"Search Level 0, no luck: a plain Zigzagoon, Lv {getattr(p0, 'level', None)} (ORAS's)")
+_dn.seen(g, 263, 120)
+p1, i1 = _dn.make(g, "HOENN_ROUTE_101", 263, 1, rng=_Always)
+check(_dn.search_level(story, 263) == 120 and i1.get("egg_move") and p1.preset_moves == [i1["egg_move"]] and i1.get("hidden_ability")
+      and p1.ability_slot == 2 and i1["stars"] == 3 and sum(1 for v in p1.ivs.values() if v == 31) >= 5 and p1.is_shiny and i1["boost"]
+      and p1.level == 12, f"Search Level 120, every roll: egg move first ({i1.get('egg_move')}), Hidden Ability, 3 stars, shiny, boosted to Lv {p1.level}")
+check("Hidden Ability!" in _dn.details(g, p1, i1) and "***!" in _dn.details(g, p1, i1), f"...and the DexNav says so as you near it ({_dn.details(g, p1, i1)})")
+p5, i5 = _dn.make(g, "HOENN_ROUTE_101", 263, 5, rng=_Never)
+p25, i25 = _dn.make(g, "HOENN_ROUTE_101", 263, 25, rng=_Never)
+check(i5["boost"] and p5.level == 2 + 1 + 10 and not i25["boost"] is False and p25.level == 2 + 5 + 10,
+      f"a chain: +1 level every five, the boost every fifth (+10): 5th Lv {p5.level}, 25th Lv {p25.level}")
+# on the map: it hides, you sneak up, the chain grows
+st = open_route("HOENN_ROUTE_101", "LITTLEROOT_TOWN")
+grass = [(x, y) for y in range(st.run.floor.h) for x in range(st.run.floor.w) if st.run.floor.tile(x, y) == _core.GRASS and st.run.floor.walkable(x, y)]
+st.run.player = grass[len(grass) // 2]
+st.run.floor.movers = [m for m in st.run.floor.movers if m.kind != "wild"]
+story.story_flags.pop("dexnav", None)
 st._dexnav = None
 _dn.on_step(st, _Always)
 spot = (st._dexnav or {}).get("spot")
 st.run.player = spot if spot else st.run.player
 met = _dn.on_step(st) if spot else False
-check(spot and met and st.encounter is not None and st.encounter.payload.id in (506, 540, 570),
+check(spot and met and st.encounter is not None and st.encounter.payload.id in (261, 263, 265) and st.encounter.payload._dexnav,
       f"on Route 101: a tail in the grass nearby {spot}; creep onto it and the hidden Pokemon is there ({getattr(getattr(st.encounter, 'payload', None), 'name', None)})")
+_dn.ended(g, st.encounter.payload, "won")
+_c1 = _dn.chain(story)
 st.encounter = None
+st._dexnav = None
+_dn.on_step(st, _Always)
+spot = (st._dexnav or {}).get("spot")
+import src.states.overworld.dungeon as _dgm
+_run0 = _dgm.running
+_dgm.running = lambda: True
+st.run.player = (spot[0] + 2, spot[1] + 1) if spot else st.run.player
+_dn.on_step(st)
+_dgm.running = _run0
+check(_c1 == 1 and spot and not st._dexnav.get("spot") and _dn.chain(story) == 0,
+      "beaten: the chain is 1; the next one, run at it (Shift) within 4 tiles and it flees - the chain breaks")
 story.inventory.pop("POKE_NAV", None)
 st._dexnav = None
 _dn.on_step(st, _Always)
 check(not (st._dexnav or {}).get("spot"), "...and nothing without the DexNav")
+story.badges["HOENN"] = _b0
+story.story_flags.pop("dexnav", None)
+for f in ("cave_of_origin_cleared", "beat_hoenn_champion"):   # (as the section before G4 left them)
+    story.story_flags[f] = True
 
 print("7) Professor Birch's other starters on Route 101 (ORAS), one from each region")
 bi = next(p for p in _TM["HOENN_ROUTE_101"]["people"] if isinstance(p, dict) and p.get("text") == "Professor Birch")

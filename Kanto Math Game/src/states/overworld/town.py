@@ -291,12 +291,14 @@ class CityState(TownMenu, TownStory, KantoTown, JohtoTown, GameState):
         self.game.change_state(PoffinHouseState(self.game, self))
 
     def visit_berry_shop(self):
-        """Floaroma's flower shop: a Berry Pouch on the first visit, then berries for sale."""
+        """Floaroma's flower shop: a Berry Pouch on the first visit, then berries and Mulch for sale."""
         from src.pokemon.poffin import BASIC_BERRIES, BERRIES
         from src.states.systems import PokeMartState
         story = self.game.story_manager
         stock = BASIC_BERRIES + ([b for b in BERRIES if len(BERRIES[b]) == 2 and max(BERRIES[b].values()) == 10]
                                  if len(story.badges.get("SINNOH", [])) >= 3 else [])
+        from src.world import berries as _berries   # (Platinum's Pick a Peck of Colors sells the four Mulches, 200 each: G3 12-13)
+        stock = stock + [m for m in _berries.MULCHES if m not in stock]
 
         def open_stand():
             self.end_npc_interaction()

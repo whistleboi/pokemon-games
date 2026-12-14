@@ -155,7 +155,8 @@
       "route_menu": [
         {"text": "Route 131", "action": "EXIT", "target_area": "HOENN_ROUTE_131", "condition": "can_exit"}, {"text": "Route 129", "action": "EXIT", "target_area": "HOENN_ROUTE_129", "condition": "can_exit"}
       ],
-      "next_area": "HOENN_ROUTE_131"
+      "next_area": "HOENN_ROUTE_131",
+      "wild_levels": {"kinds": {"land": {"49": [[36, 36, 5.0], [37, 37, 5.0], [38, 38, 5.0]], "523": [[36, 36, 5.0], [37, 37, 5.0], [38, 38, 5.0]], "178": [[36, 36, 5.62], [37, 37, 5.5], [38, 38, 5.12]], "555": [[36, 36, 3.12], [37, 37, 3.0], [38, 38, 2.62]], "556": [[36, 36, 0.62], [37, 37, 0.5], [38, 38, 0.12]], "53": [[36, 36, 0.62], [37, 37, 0.5], [38, 38, 0.12]], "114": [[36, 36, 0.62], [37, 37, 0.5], [38, 38, 0.12]], "531": [[36, 36, 3.75], [37, 37, 3.75], [38, 38, 3.75]], "517": [[36, 36, 2.5], [37, 37, 2.5], [38, 38, 2.5]], "132": [[36, 36, 1.87], [37, 37, 1.75], [38, 38, 1.37]], "636": [[36, 36, 1.87], [37, 37, 1.75], [38, 38, 1.37]], "432": [[36, 36, 2.5], [37, 37, 2.5], [38, 38, 2.5]], "137": [[36, 36, 1.87], [37, 37, 1.75], [38, 38, 1.37]]}, "smash": {"75": [[35, 35, 50.0], [36, 36, 30.0], [37, 37, 4.0], [38, 38, 1.0]], "688": [[37, 37, 15.0]]}}}
     },
     "HOENN_MIRAGE_MOUNTAIN": {
       "area_type": "dungeon",
@@ -176,7 +177,8 @@
         {"text": "BLUE SHARD 7", "action": "EVENT", "found": true, "condition": "mirage_spot_mountain_6", "flag_condition": "not got_mirage_mountain_6", "event": {"lines": ["Something was lying among the stones... It's Blue Shard!"], "gift_item": {"BLUE_SHARD": 1}, "flag": "got_mirage_mountain_6"}},
         {"text": "MAX REVIVE 8", "action": "EVENT", "found": true, "condition": "mirage_spot_mountain_7", "flag_condition": "not got_mirage_mountain_7", "event": {"lines": ["Something was lying among the stones... It's Max Revive!"], "gift_item": {"MAX_REVIVE": 1}, "flag": "got_mirage_mountain_7"}}
       ],
-      "next_area": "HOENN_SOARING_IN_THE_SKY"
+      "next_area": "HOENN_SOARING_IN_THE_SKY",
+      "wild_levels": {"kinds": {"land": {"205": [[36, 36, 5.0], [37, 37, 5.0], [38, 38, 5.0]], "232": [[36, 36, 5.0], [37, 37, 5.0], [38, 38, 5.0]], "402": [[36, 36, 5.0], [37, 37, 5.0], [38, 38, 5.0]], "234": [[36, 36, 0.62], [37, 37, 0.5], [38, 38, 0.12]], "627": [[36, 36, 0.62], [37, 37, 0.5], [38, 38, 0.12]], "629": [[36, 36, 0.62], [37, 37, 0.5], [38, 38, 0.12]], "203": [[36, 36, 0.62], [37, 37, 0.5], [38, 38, 0.12]], "555": [[36, 36, 2.5], [37, 37, 2.5], [38, 38, 2.5]], "240": [[36, 36, 1.87], [37, 37, 1.75], [38, 38, 1.37]], "523": [[36, 36, 2.5], [37, 37, 2.5], [38, 38, 2.5]], "239": [[36, 36, 1.87], [37, 37, 1.75], [38, 38, 1.37]], "178": [[36, 36, 2.5], [37, 37, 2.5], [38, 38, 2.5]], "517": [[36, 36, 1.25], [37, 37, 1.25], [38, 38, 1.25]], "137": [[36, 36, 0.62], [37, 37, 0.5], [38, 38, 0.12]], "531": [[36, 36, 2.5], [37, 37, 2.5], [38, 38, 2.5]], "440": [[36, 36, 1.25], [37, 37, 1.25], [38, 38, 1.25]], "114": [[36, 36, 0.62], [37, 37, 0.5], [38, 38, 0.12]]}, "smash": {"75": [[35, 35, 50.0], [36, 36, 30.0], [37, 37, 4.0], [38, 38, 1.0]], "558": [[37, 37, 15.0]]}}}
     },
     "HOENN_MIRAGE_FOREST": {
       "area_type": "dungeon",
@@ -196,7 +198,8 @@
         {"text": "GREEN SHARD 7", "action": "EVENT", "found": true, "condition": "mirage_spot_forest_6", "flag_condition": "not got_mirage_forest_6", "event": {"lines": ["Something was tucked under the roots... It's Green Shard!"], "gift_item": {"GREEN_SHARD": 1}, "flag": "got_mirage_forest_6"}},
         {"text": "IRON 8", "action": "EVENT", "found": true, "condition": "mirage_spot_forest_7", "flag_condition": "not got_mirage_forest_7", "event": {"lines": ["Something was tucked under the roots... It's Iron!"], "gift_item": {"IRON": 1}, "flag": "got_mirage_forest_7"}}
       ],
-      "next_area": "HOENN_SOARING_IN_THE_SKY"
+      "next_area": "HOENN_SOARING_IN_THE_SKY",
+      "wild_levels": {"kinds": {"land": {"114": [[36, 36, 5.0], [37, 37, 5.0], [38, 38, 5.0]], "431": [[36, 36, 1.25], [37, 37, 1.25], [38, 38, 1.25]], "191": [[36, 36, 8.12], [37, 37, 8.0], [38, 38, 7.62]], "572": [[36, 36, 0.62], [37, 37, 0.5], [38, 38, 0.12]], "432": [[36, 36, 3.75], [37, 37, 3.75], [38, 38, 3.75]], "37": [[36, 36, 0.62], [37, 37, 0.5], [38, 38, 0.12]], "548": [[36, 36, 1.87], [37, 37, 1.75], [38, 38, 1.37]], "421": [[36, 36, 0.62], [37, 37, 0.5], [38, 38, 0.12]], "531": [[36, 36, 4.37], [37, 37, 4.25], [38, 38, 3.87]], "205": [[36, 36, 2.5], [37, 37, 2.5], [38, 38, 2.5]], "440": [[36, 36, 1.87], [37, 37, 1.75], [38, 38, 1.37]], "402": [[36, 36, 2.5], [37, 37, 2.5], [38, 38, 2.5]], "636": [[36, 36, 1.87], [37, 37, 1.75], [38, 38, 1.37]]}, "smash": {"75": [[33, 33, 50.0], [34, 34, 30.0], [35, 35, 15.0], [36, 36, 5.0]]}}}
     },
     "HOENN_MIRAGE_ISLANDS": {"area_type": "dungeon", "route_name": "Mirage Island", "region": "HOENN", "battle_type": "grass", "wild_pool_percentages": "HOENN_MIRAGE_ISLAND_PERCENTAGES", "min_rounds": 0, "trainer_pool": [], "route_menu": [{"text": "SEEK ARTICUNO", "condition": "mirage_here_mirage_articuno", "action": "BOSS", "flag_condition": "not mirage_articuno", "boss": {"id": 144, "level": 50, "name": "Articuno", "victory_flag": "mirage_articuno", "lines": ["A powerful presence fills the air... Articuno appears!"]}}, {"text": "SEEK ZAPDOS", "condition": "mirage_here_mirage_zapdos", "action": "BOSS", "flag_condition": "not mirage_zapdos", "boss": {"id": 145, "level": 50, "name": "Zapdos", "victory_flag": "mirage_zapdos", "lines": ["A powerful presence fills the air... Zapdos appears!"]}}, {"text": "SEEK MOLTRES", "condition": "mirage_here_mirage_moltres", "action": "BOSS", "flag_condition": "not mirage_moltres", "boss": {"id": 146, "level": 50, "name": "Moltres", "victory_flag": "mirage_moltres", "lines": ["A powerful presence fills the air... Moltres appears!"]}}, {"text": "SEEK MEWTWO", "condition": "mirage_here_mirage_mewtwo", "action": "BOSS", "flag_condition": "not mirage_mewtwo", "boss": {"id": 150, "level": 70, "name": "Mewtwo", "victory_flag": "mirage_mewtwo", "lines": ["A powerful presence fills the air... Mewtwo appears!"]}}, {"text": "SEEK CELEBI", "condition": "mirage_here_mirage_celebi", "action": "BOSS", "flag_condition": "not mirage_celebi", "boss": {"id": 251, "level": 30, "name": "Celebi", "victory_flag": "mirage_celebi", "lines": ["A powerful presence fills the air... Celebi appears!"]}}, {"text": "SOAR AWAY", "action": "EVENT", "event": {"lines": ["{eon} is ready to fly!"], "travel": "HOENN_SOARING_IN_THE_SKY"}}, {"text": "HIDDEN ITEM", "action": "EVENT", "found": true, "condition": "mirage_daily_ready", "event": {"lines": ["Something was hidden in the sand..."], "gift_daily": "island"}}, {"text": "BIG PEARL 2", "action": "EVENT", "found": true, "condition": "mirage_spot_island_1", "flag_condition": "not got_mirage_island_1", "event": {"lines": ["Something was half-buried in the sand... It's Big Pearl!"], "gift_item": {"BIG_PEARL": 1}, "flag": "got_mirage_island_1"}}, {"text": "STAR PIECE 3", "action": "EVENT", "found": true, "condition": "mirage_spot_island_2", "flag_condition": "not got_mirage_island_2", "event": {"lines": ["Something was half-buried in the sand... It's Star Piece!"], "gift_item": {"STAR_PIECE": 1}, "flag": "got_mirage_island_2"}}, {"text": "TM093 5", "action": "EVENT", "found": true, "condition": "mirage_spot_island_4", "flag_condition": "not got_mirage_island_4", "event": {"lines": ["Something was half-buried in the sand... It's TM093!"], "gift_item": {"TM093": 1}, "flag": "got_mirage_island_4"}}, {"text": "TM103 6", "action": "EVENT", "found": true, "condition": "mirage_spot_island_5", "flag_condition": "not got_mirage_island_5", "event": {"lines": ["Something was half-buried in the sand... It's TM103!"], "gift_item": {"TM103": 1}, "flag": "got_mirage_island_5"}}, {"text": "RARE CANDY 7", "action": "EVENT", "found": true, "condition": "mirage_spot_island_6", "flag_condition": "not got_mirage_island_6", "event": {"lines": ["Something was half-buried in the sand... It's Rare Candy!"], "gift_item": {"RARE_CANDY": 1}, "flag": "got_mirage_island_6"}}, {"text": "TM247 8", "action": "EVENT", "found": true, "condition": "mirage_spot_island_7", "flag_condition": "not got_mirage_island_7", "event": {"lines": ["Something was half-buried in the sand... It's TM247!"], "gift_item": {"TM247": 1}, "flag": "got_mirage_island_7"}}], "next_area": "HOENN_SOARING_IN_THE_SKY"},
     "HOENN_MIRAGE_CAVE": {
@@ -216,7 +219,8 @@
         {"text": "FULL HEAL 7", "action": "EVENT", "found": true, "condition": "mirage_spot_cave_6", "flag_condition": "not got_mirage_cave_6", "event": {"lines": ["Something was wedged in the rock... It's Full Heal!"], "gift_item": {"FULL_HEAL": 1}, "flag": "got_mirage_cave_6"}},
         {"text": "BIG PEARL 8", "action": "EVENT", "found": true, "condition": "mirage_spot_cave_7", "flag_condition": "not got_mirage_cave_7", "event": {"lines": ["Something was wedged in the rock... It's Big Pearl!"], "gift_item": {"BIG_PEARL": 1}, "flag": "got_mirage_cave_7"}}
       ],
-      "next_area": "HOENN_SOARING_IN_THE_SKY"
+      "next_area": "HOENN_SOARING_IN_THE_SKY",
+      "wild_levels": {"kinds": {"land": {"599": [[36, 36, 6.25], [37, 37, 6.25], [38, 38, 6.25]], "602": [[36, 36, 11.87], [37, 37, 11.75], [38, 38, 11.37]], "530": [[36, 36, 2.5], [37, 37, 2.5], [38, 38, 2.5]], "95": [[36, 36, 2.49], [37, 37, 2.25], [38, 38, 1.49]], "563": [[36, 36, 3.12], [37, 37, 3.0], [38, 38, 2.62]], "79": [[36, 36, 2.49], [37, 37, 2.25], [38, 38, 1.49]], "132": [[36, 36, 1.87], [37, 37, 1.75], [38, 38, 1.37]]}, "smash": {"75": [[35, 35, 50.0], [36, 36, 30.0], [37, 37, 4.0], [38, 38, 1.0]], "525": [[37, 37, 15.0]]}}}
     },
     "HOENN_SOARING_IN_THE_SKY": {
       "area_type": "wild_route",
@@ -397,7 +401,8 @@
           "condition": "can_exit"
         }
       ],
-      "next_area": "HOENN_ROUTE_134"
+      "next_area": "HOENN_ROUTE_134",
+      "wild_levels": {"kinds": {"surf": {"72": [[20, 20, 50.0], [25, 25, 15.0]], "41": [[20, 20, 30.0]], "42": [[25, 25, 4.0], [30, 30, 1.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "72": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "72": [[25, 25, 35.0]], "320": [[25, 25, 5.0]]}, "super": {"320": [[35, 35, 60.0]], "116": [[30, 30, 35.0], [40, 40, 5.0]]}}}
     },
     "HOENN_DESERT_RUINS": {"area_type": "dungeon", "route_name": "Desert Ruins", "region": "HOENN", "battle_type": "cave", "wild_pool_percentages": "NO_WILD_INDOORS_PERCENTAGES", "min_rounds": 1, "trainer_pool": [], "route_menu": [{"text": "CHALLENGE REGIROCK", "action": "BOSS", "not_on_map": true, "condition": ["regirock_door_open", "not:defeated_regirock"], "boss": {"id": 377, "level": 40, "name": "Regirock", "victory_flag": "defeated_regirock"}}, {"text": "ROUTE 111", "action": "EXIT", "target_area": "HOENN_ROUTE_111", "condition": "can_exit"}], "next_area": "HOENN_ROUTE_111"},
     "HOENN_ISLAND_CAVE": {"area_type": "dungeon", "route_name": "Island Cave", "region": "HOENN", "battle_type": "cave", "wild_pool_percentages": "NO_WILD_INDOORS_PERCENTAGES", "min_rounds": 1, "trainer_pool": [], "route_menu": [{"text": "CHALLENGE REGICE", "action": "BOSS", "not_on_map": true, "condition": ["regice_door_open", "not:defeated_regice"], "boss": {"id": 378, "level": 40, "name": "Regice", "victory_flag": "defeated_regice"}}, {"text": "AWAKEN REGIGIGAS", "action": "BOSS", "flag_condition": "not island_cave_regigigas", "boss": {"id": 486, "name": "Regigigas", "victory_flag": "island_cave_regigigas", "lines": ["Regirock, Regice and Registeel react... Regigigas awakens!"]}, "condition": ["party_has:377", "party_has:378", "party_has:379"], "not_on_map": true}, {"text": "ROUTE 105", "action": "EXIT", "target_area": "HOENN_ROUTE_105", "condition": "can_exit"}], "next_area": "HOENN_ROUTE_105"},
@@ -515,7 +520,8 @@
       "next_area": "HOENN_ROUTE_120",
       "horde_pool_percentages": "HOENN_SCORCHED_SLAB_HORDE_PERCENTAGES",
       "horde_rate": 0.1,
-      "horde_levels": [14, 14]
+      "horde_levels": [14, 14],
+      "wild_levels": {"kinds": {"land": {"42": [[26, 26, 20.0], [27, 27, 30.0], [28, 28, 30.0], [29, 29, 20.0]]}, "surf": {"41": [[20, 20, 50.0]], "42": [[25, 25, 45.0], [30, 30, 5.0]]}, "old": {"129": [[10, 10, 62.5], [15, 15, 2.5]], "118": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "118": [[25, 25, 35.0]], "339": [[25, 25, 5.0]]}, "super": {"339": [[30, 30, 35.0], [35, 35, 60.0], [40, 40, 5.0]]}}}
     },
     "HOENN_ALTERING_CAVE": {
       "area_type": "dungeon",
@@ -657,7 +663,8 @@
         {"text": "Battle Matt", "action": "EVENT", "color": "GOLD", "flag_condition": "not delta_matt_petalburg", "event": {"lines": ["Matt: The meteor... we have to know what's coming. Battle me!"], "flag": "delta_matt_petalburg", "battle": {"name": "Aqua Admin Matt", "class": "TEAM_AQUA", "sprite": "em_tp_10.png", "team": [319], "levels": [53], "is_boss_battle": true, "rewards": {"balls": 10}, "dialogue": {"player_won": ["Aqua Admin Matt: Well fought!"]}}}, "condition": ["beat_hoenn_champion", "delta_started"]}
       ],
       "next_area": "HOENN_ROUTE_104",
-      "on_enter_event": {"type": "event", "event": "norman_wally", "condition": "received_pokedex_hoenn", "flag_check": "helped_wally"}
+      "on_enter_event": {"type": "event", "event": "norman_wally", "condition": "received_pokedex_hoenn", "flag_check": "helped_wally"},
+      "wild_levels": {"kinds": {"surf": {"183": [[15, 15, 50.0]], "184": [[20, 20, 30.0], [25, 25, 1.0]], "283": [[15, 15, 15.0]], "284": [[25, 25, 4.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "118": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "118": [[25, 25, 35.0]], "341": [[25, 25, 5.0]]}, "super": {"341": [[30, 30, 35.0], [35, 35, 60.0], [40, 40, 5.0]]}}}
     },
     "RUSTBORO_CITY": {"mart_stock": ["POKE_BALLS", "GREAT_BALL@1", "ULTRA_BALL@3", "POTION", "SUPER_POTION@1", "HYPER_POTION@2", "MAX_POTION@4", "FULL_RESTORE@5", "REVIVE@2", "ANTIDOTE", "PARALYZE_HEAL@1", "AWAKENING@1", "BURN_HEAL@1", "ICE_HEAL@1", "FULL_HEAL@3", "ESCAPE_ROPE@2", "REPEL@1", "SUPER_REPEL@2", "MAX_REPEL@3", "REPEAT_BALL", "TIMER_BALL", "NET_BALL", "WEATHER_ROCKS"], 
       "area_type": "town",
@@ -699,7 +706,8 @@
         { "text": "Gym", "action": "GYM" }
       ],
       "next_area": "HOENN_GRANITE_CAVE",
-      "on_enter_event": null
+      "on_enter_event": null,
+      "wild_levels": {"kinds": {"surf": {"72": [[20, 20, 50.0], [25, 25, 15.0]], "278": [[20, 20, 30.0]], "279": [[25, 25, 4.0], [30, 30, 1.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "72": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "72": [[25, 25, 35.0]], "320": [[25, 25, 5.0]]}, "super": {"320": [[30, 30, 35.0], [35, 35, 60.0], [40, 40, 5.0]]}}}
     },
     "SLATEPORT_CITY": {"mart_stock": ["POKE_BALLS", "GREAT_BALL@1", "ULTRA_BALL@3", "POTION", "SUPER_POTION@1", "HYPER_POTION@2", "MAX_POTION@4", "FULL_RESTORE@5", "REVIVE@2", "ANTIDOTE", "PARALYZE_HEAL@1", "AWAKENING@1", "BURN_HEAL@1", "ICE_HEAL@1", "FULL_HEAL@3", "ESCAPE_ROPE@2", "REPEL@1", "SUPER_REPEL@2", "MAX_REPEL@3", "X_SPEED", "X_ATTACK", "X_DEFENSE", "GUARD_SPEC", "DIRE_HIT", "X_ACCURACY", "X_SP_ATK", "X_SP_DEF", "WEATHER_ROCKS"], "surf_pool_percentages": "SLATEPORT_CITY_SURF_PERCENTAGES", 
       "area_type": "town",
@@ -742,7 +750,8 @@
         },
         "condition": "has_stone_badge",
         "flag_check": "slateport_grunt_defeated"
-      }
+      },
+      "wild_levels": {"kinds": {"surf": {"72": [[20, 20, 50.0], [25, 25, 15.0]], "278": [[20, 20, 30.0]], "279": [[25, 25, 4.0], [30, 30, 1.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "72": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "72": [[25, 25, 35.0]], "320": [[25, 25, 5.0]]}, "super": {"320": [[30, 30, 35.0], [35, 35, 60.0], [40, 40, 5.0]]}}}
     },
     "MAUVILLE_CITY": {"mart_stock": ["POKE_BALLS", "GREAT_BALL@1", "ULTRA_BALL@3", "POTION", "SUPER_POTION@1", "HYPER_POTION@2", "MAX_POTION@4", "FULL_RESTORE@5", "REVIVE@2", "ANTIDOTE", "PARALYZE_HEAL@1", "AWAKENING@1", "BURN_HEAL@1", "ICE_HEAL@1", "FULL_HEAL@3", "ESCAPE_ROPE@2", "REPEL@1", "SUPER_REPEL@2", "MAX_REPEL@3", "TM:VENOSHOCK", "TM:AERIAL-ACE", "TM:FACADE", "TM:LOW-SWEEP", "TM:CHARGE-BEAM", "TM:BULLDOZE", "TM:DRAGON-TAIL", "TM:POWER-UP-PUNCH", "WEATHER_ROCKS"], 
       "area_type": "town",
@@ -827,7 +836,8 @@
         {"text": "Hot Springs", "door": "center", "action": "EVENT", "event": {"lines": ["You went out back to the hot springs. Ahh... Your Pokémon are fully refreshed!"], "heal": true, "place": [9, 1]}}
       ],
       "next_area": "HOENN_JAGGED_PASS",
-      "on_enter_event": null
+      "on_enter_event": null,
+      "map_fx": [{"fx": "FOG", "rooms": ["gym", "gym_2"]}]
     },
     "FORTREE_CITY_UPPER": {"area_type": "town", "route_name": "Fortree Treetops", "region": "HOENN", "has_gym": false, "trainer_encounter_rate": 0, "travel_options": [{"text": "Down to the ground", "target_area": "FORTREE_CITY"}], "explore_options": [
         {"text": "The coin game", "door": "hiddenpower", "action": "EVENT", "color": "GOLD", "flag_condition": "not got_tm104_hidden_power", "event": {"lines": ["Old woman: You've won three in a row! Here, a TM: Hidden Power. Its type depends on who uses it."], "puzzle": "coins", "puzzle_fail": ["Old woman: Ohoho! Not this time. Try again!"], "gift_item": {"TM272": 1}, "flag": "got_tm104_hidden_power"}},
@@ -883,7 +893,8 @@
       "next_area": "HOENN_ROUTE_121",
       "on_enter_event": null,
       "department_store": true,
-      "rock_smash_pool_percentages": "LILYCOVE_CITY_ROCK_SMASH_PERCENTAGES"
+      "rock_smash_pool_percentages": "LILYCOVE_CITY_ROCK_SMASH_PERCENTAGES",
+      "wild_levels": {"kinds": {"surf": {"72": [[20, 20, 50.0], [25, 25, 15.0]], "278": [[20, 20, 30.0]], "279": [[25, 25, 4.0], [30, 30, 1.0]]}, "smash": {"75": [[28, 28, 50.0], [29, 29, 30.0], [30, 30, 15.0], [31, 31, 5.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "72": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "72": [[25, 25, 35.0]], "320": [[25, 25, 5.0]]}, "super": {"320": [[30, 30, 35.0], [35, 35, 60.0]], "120": [[40, 40, 5.0]]}}}
     },
     "MOSSDEEP_CITY": {"mart_stock": ["POKE_BALLS", "GREAT_BALL@1", "ULTRA_BALL@3", "POTION", "SUPER_POTION@1", "HYPER_POTION@2", "MAX_POTION@4", "FULL_RESTORE@5", "REVIVE@2", "ANTIDOTE", "PARALYZE_HEAL@1", "AWAKENING@1", "BURN_HEAL@1", "ICE_HEAL@1", "FULL_HEAL@3", "ESCAPE_ROPE@2", "REPEL@1", "SUPER_REPEL@2", "MAX_REPEL@3", "WEATHER_ROCKS"], "surf_pool_percentages": "MOSSDEEP_CITY_SURF_PERCENTAGES", 
       "area_type": "town",
@@ -907,7 +918,8 @@
         {"text": "Battle Matt", "action": "EVENT", "color": "GOLD", "flag_condition": "not delta_matt_mossdeep", "event": {"lines": ["Matt: The meteor... we have to know what's coming. Battle me!"], "flag": "delta_matt_mossdeep", "battle": {"name": "Aqua Admin Matt", "class": "TEAM_AQUA", "sprite": "em_tp_10.png", "team": [319], "levels": [55], "is_boss_battle": true, "rewards": {"balls": 10}, "dialogue": {"player_won": ["Aqua Admin Matt: Well fought!"]}}}, "condition": ["beat_hoenn_champion", "h4_rustboro_city_delta_grunt_1", "h4_rustboro_city_delta_grunt_2", "h4_rustboro_city_delta_grunt_3"]}
       ],
       "next_area": "HOENN_ROUTE_124",
-      "on_enter_event": null
+      "on_enter_event": null,
+      "wild_levels": {"kinds": {"surf": {"72": [[25, 25, 50.0]], "279": [[25, 25, 30.0], [30, 30, 4.0], [35, 35, 1.0]], "73": [[30, 30, 15.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "72": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "72": [[25, 25, 35.0]], "320": [[25, 25, 5.0]]}, "super": {"320": [[25, 25, 60.0], [30, 30, 35.0], [40, 40, 5.0]]}}}
     },
     "SOOTOPOLIS_CITY": {"mart_stock": ["POKE_BALLS", "GREAT_BALL@1", "ULTRA_BALL@3", "POTION", "SUPER_POTION@1", "HYPER_POTION@2", "MAX_POTION@4", "FULL_RESTORE@5", "REVIVE@2", "ANTIDOTE", "PARALYZE_HEAL@1", "AWAKENING@1", "BURN_HEAL@1", "ICE_HEAL@1", "FULL_HEAL@3", "ESCAPE_ROPE@2", "REPEL@1", "SUPER_REPEL@2", "MAX_REPEL@3", "WEATHER_ROCKS"], "surf_pool_percentages": "SOOTOPOLIS_CITY_SURF_PERCENTAGES", 
       "area_type": "town",
@@ -927,7 +939,8 @@
         {"text": "Steven", "action": "EVENT", "condition": "cave_of_origin_cleared", "flag_condition": "not got_eon_flute_hoenn", "event": {"lines": ["Steven: It's over. Hoenn is safe, thanks to you.", "Steven: Your {eon} has been waiting to fly with you. This flute calls it down from the sky.", "Play the Eon Flute outside and {eon} will fly you high over Hoenn!"], "gift_item": {"EON_FLUTE": 1}, "flag": "got_eon_flute_hoenn"}}
       ],
       "next_area": "HOENN_CAVE_OF_ORIGIN",
-      "on_enter_event": null
+      "on_enter_event": null,
+      "wild_levels": {"kinds": {"surf": {"129": [[25, 25, 30.0], [30, 30, 50.0], [35, 35, 20.0]]}, "old": {"129": [[5, 5, 35.0], [10, 10, 60.0], [15, 15, 5.0]]}, "good": {"129": [[25, 25, 100.0]]}, "super": {"129": [[30, 30, 35.0], [35, 35, 60.0]], "130": [[40, 40, 5.0]]}}}
     },
     "PACIFIDLOG_TOWN": {"surf_pool_percentages": "PACIFIDLOG_TOWN_SURF_PERCENTAGES", 
       "area_type": "town",
@@ -941,7 +954,8 @@
       ],
       "explore_options": [{"text": "A Glinting Stone: Kangaskhanite", "action": "EVENT", "color": "GOLD", "flag_condition": "not got_kangaskhanite", "event": {"lines": ["Something glints on the ground... It's a Mega Stone!", "You found the KANGASKHANITE!"], "gift_item": {"KANGASKHANITE": 1}, "flag": "got_kangaskhanite"}}, {"text": "Heal", "action": "HEAL"}],
       "next_area": "HOENN_ROUTE_131",
-      "on_enter_event": null
+      "on_enter_event": null,
+      "wild_levels": {"kinds": {"surf": {"72": [[25, 25, 50.0]], "279": [[25, 25, 30.0], [30, 30, 4.0], [35, 35, 1.0]], "73": [[30, 30, 15.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "72": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "72": [[25, 25, 35.0]], "320": [[25, 25, 5.0]]}, "super": {"320": [[30, 30, 35.0], [35, 35, 60.0], [40, 40, 5.0]]}}}
     },
     "EVER_GRANDE_CITY": {
       "area_type": "town",
@@ -959,7 +973,8 @@
       ],
       "explore_options": [{"text": "A Glinting Stone: Metagrossite", "action": "EVENT", "color": "GOLD", "condition": "delta_episode_cleared", "flag_condition": "not got_metagrossite", "event": {"lines": ["Something glints on the floor... It's a Mega Stone!", "You found the METAGROSSITE!"], "gift_item": {"METAGROSSITE": 1}, "flag": "got_metagrossite"}}, {"text": "A Glinting Stone: Mewtwonite Y", "action": "EVENT", "color": "GOLD", "flag_condition": "not got_mewtwonite_y", "event": {"lines": ["Something glints on the ground... It's a Mega Stone!", "You found the MEWTWONITE Y!"], "gift_item": {"MEWTWONITE_Y": 1}, "flag": "got_mewtwonite_y"}}, {"text": "Heal", "action": "HEAL"}, {"text": "CHALLENGE LEAGUE", "door": "league", "action": "GYM"}],
       "next_area": "HOENN_VICTORY_ROAD",
-      "on_enter_event": null
+      "on_enter_event": null,
+      "wild_levels": {"kinds": {"surf": {"72": [[25, 25, 50.0]], "279": [[25, 25, 30.0], [30, 30, 4.0], [35, 35, 1.0]], "73": [[30, 30, 15.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "72": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "370": [[25, 25, 35.0]], "320": [[25, 25, 5.0]]}, "super": {"370": [[35, 35, 60.0]], "320": [[30, 30, 35.0]], "222": [[40, 40, 5.0]]}}}
     },
     "HOENN_ROUTE_101": { "dexnav_pool_percentages": "HOENN_ROUTE_101_DEXNAV_PERCENTAGES",
       "area_type": "wild_route",
@@ -978,7 +993,8 @@
         "starter_event": {"walk_up": {"look": "sheet:em_64.png", "flag": "hoenn_birch_walked_up", "lines": ["Professor Birch hurries over and picks up his bag.", "Professor Birch: Whew... you saved me! I'm Birch, the Pokemon Professor.", "Professor Birch: Let's head back to my lab in Littleroot Town!"]}, "lines": ["Help! Somebody, help me!", "A man is running in circles... a wild POOCHYENA is chasing him!", "Professor Birch: You there! Please help me!"], "boss": {"id": 261, "name": "Poochyena", "level": 2, "exact_level": true, "no_catch": true, "victory_flag": "hoenn_birch_rescued", "lines": ["The wild POOCHYENA turns to face you!"], "won": ["The POOCHYENA ran off into the tall grass!"]}, "return_to": "LITTLEROOT_TOWN", "return_until": "hoenn_birch_thanked"},
         "horde_pool_percentages": "HOENN_ROUTE_101_HORDE_PERCENTAGES",
         "horde_rate": 0.1,
-        "horde_levels": [2, 2]
+        "horde_levels": [2, 2],
+        "wild_levels": {"kinds": {"land": {"265": [[2, 2, 40.0]], "263": [[2, 2, 40.0]], "261": [[2, 2, 20.0]]}, "dexnav": {"506": [[2, 2, 60.0]], "570": [[2, 2, 35.0]], "540": [[2, 2, 5.0]]}}}
     },
     "HOENN_ROUTE_102": { "dexnav_pool_percentages": "HOENN_ROUTE_102_DEXNAV_PERCENTAGES",
       "area_type": "wild_route",
@@ -1012,7 +1028,8 @@
       "region": "HOENN",
       "horde_pool_percentages": "HOENN_ROUTE_102_HORDE_PERCENTAGES",
       "horde_rate": 0.1,
-      "horde_levels": [2, 2]
+      "horde_levels": [2, 2],
+      "wild_levels": {"kinds": {"land": {"263": [[2, 2, 10.0], [3, 3, 20.0]], "265": [[2, 2, 10.0], [3, 3, 20.0]], "261": [[2, 2, 10.0], [3, 3, 10.0]], "273": [[2, 2, 10.0], [3, 3, 5.0]], "280": [[3, 3, 4.0]], "283": [[3, 3, 1.0]]}, "surf": {"183": [[15, 15, 50.0]], "184": [[20, 20, 30.0], [25, 25, 1.0]], "283": [[20, 20, 15.0]], "284": [[25, 25, 4.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "118": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "118": [[25, 25, 35.0]], "341": [[25, 25, 5.0]]}, "super": {"341": [[30, 30, 35.0], [35, 35, 60.0], [40, 40, 5.0]]}, "dexnav": {"506": [[3, 3, 60.0]], "574": [[3, 3, 35.0]], "535": [[3, 3, 5.0]]}}}
     },
     "HOENN_ROUTE_103": { "dexnav_pool_percentages": "HOENN_ROUTE_103_DEXNAV_PERCENTAGES",
       "area_type": "wild_route",
@@ -1059,7 +1076,8 @@
       "region": "HOENN",
       "horde_pool_percentages": "HOENN_ROUTE_103_HORDE_PERCENTAGES",
       "horde_rate": 0.1,
-      "horde_levels": [2, 2]
+      "horde_levels": [2, 2],
+      "wild_levels": {"kinds": {"land": {"263": [[2, 2, 20.0], [3, 3, 20.0]], "261": [[2, 2, 20.0], [3, 3, 20.0]], "278": [[2, 2, 10.0], [3, 3, 10.0]]}, "surf": {"72": [[20, 20, 50.0], [25, 25, 15.0]], "278": [[20, 20, 30.0]], "279": [[25, 25, 4.0], [30, 30, 1.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "72": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "72": [[25, 25, 35.0]], "320": [[25, 25, 5.0]]}, "super": {"320": [[30, 30, 35.0], [35, 35, 60.0], [40, 40, 5.0]]}, "dexnav": {"506": [[3, 3, 60.0]], "441": [[3, 3, 35.0]], "422": [[3, 3, 5.0]]}}}
     },
     "HOENN_ROUTE_104": { "dexnav_pool_percentages": "HOENN_ROUTE_104_DEXNAV_PERCENTAGES",
       "area_type": "wild_route",
@@ -1107,7 +1125,8 @@
       "region": "HOENN",
       "horde_pool_percentages": "HOENN_ROUTE_104_HORDE_PERCENTAGES",
       "horde_rate": 0.1,
-      "horde_levels": [2, 3]
+      "horde_levels": [2, 3],
+      "wild_levels": {"kinds": {"land": {"263": [[2, 2, 5.0], [3, 3, 5.0], [4, 4, 10.0], [5, 5, 10.0], [6, 6, 5.0], [7, 7, 5.0]], "265": [[2, 2, 5.0], [3, 3, 5.0], [4, 4, 10.0], [5, 5, 10.0], [6, 6, 5.0], [7, 7, 5.0]], "276": [[3, 3, 2.0], [5, 5, 5.5], [7, 7, 2.5]], "278": [[3, 3, 5.0], [5, 5, 4.5], [7, 7, 0.5]]}, "surf": {"278": [[15, 15, 50.0], [20, 20, 45.0]], "279": [[25, 25, 5.0]]}, "old": {"129": [[5, 5, 35.0], [10, 10, 60.0], [15, 15, 5.0]]}, "good": {"129": [[25, 25, 100.0]]}, "super": {"129": [[30, 30, 35.0], [35, 35, 60.0], [40, 40, 5.0]]}, "dexnav": {"519": [[5, 5, 30.0], [7, 7, 30.0]], "540": [[5, 5, 2.5], [7, 7, 17.5]], "441": [[5, 5, 17.5], [7, 7, 2.5]]}}}
     },
     "HOENN_ROUTE_105": { "dexnav_surf_pool_percentages": "HOENN_ROUTE_105_DEXNAV_SURF_PERCENTAGES",
       "area_type": "wild_route",
@@ -1153,7 +1172,8 @@
       ],
       "next_area": "HOENN_ROUTE_106",
       "region": "HOENN",
-      "wild_tables": {"ALL": {"surf": [[72, 0, 50, 20, 20], [278, 0, 30, 20, 20], [72, 0, 15, 25, 25], [279, 0, 4, 25, 25], [279, 0, 1, 30, 30]]}}
+      "wild_tables": {"ALL": {"surf": [[72, 0, 50, 20, 20], [278, 0, 30, 20, 20], [72, 0, 15, 25, 25], [279, 0, 4, 25, 25], [279, 0, 1, 30, 30]]}},
+      "wild_levels": {"kinds": {"surf": {"72": [[20, 20, 50.0], [25, 25, 15.0]], "278": [[20, 20, 30.0]], "279": [[25, 25, 4.0], [30, 30, 1.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "72": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "72": [[25, 25, 35.0]], "320": [[25, 25, 5.0]]}, "super": {"320": [[30, 30, 35.0], [35, 35, 60.0], [40, 40, 5.0]]}, "dexnav": {"592": [[25, 25, 60.0]], "690": [[25, 25, 35.0]], "98": [[25, 25, 5.0]]}}}
     },
     "HOENN_ROUTE_106": { "dexnav_surf_pool_percentages": "HOENN_ROUTE_106_DEXNAV_SURF_PERCENTAGES",
       "area_type": "wild_route",
@@ -1204,7 +1224,8 @@
       ],
       "next_area": "DEWFORD_TOWN",
       "region": "HOENN",
-      "wild_tables": {"ALL": {"surf": [[72, 0, 50, 20, 20], [278, 0, 30, 20, 20], [72, 0, 15, 25, 25], [279, 0, 4, 25, 25], [279, 0, 1, 30, 30]]}}
+      "wild_tables": {"ALL": {"surf": [[72, 0, 50, 20, 20], [278, 0, 30, 20, 20], [72, 0, 15, 25, 25], [279, 0, 4, 25, 25], [279, 0, 1, 30, 30]]}},
+      "wild_levels": {"kinds": {"surf": {"72": [[20, 20, 50.0], [25, 25, 15.0]], "278": [[20, 20, 30.0]], "279": [[25, 25, 4.0], [30, 30, 1.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "72": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "72": [[25, 25, 35.0]], "320": [[25, 25, 5.0]]}, "super": {"320": [[30, 30, 35.0], [35, 35, 60.0], [40, 40, 5.0]]}, "dexnav": {"592": [[25, 25, 60.0]], "690": [[25, 25, 35.0]], "98": [[25, 25, 5.0]]}}}
     },
     "HOENN_ROUTE_107": { "dexnav_surf_pool_percentages": "HOENN_ROUTE_107_DEXNAV_SURF_PERCENTAGES",
       "area_type": "wild_route",
@@ -1249,7 +1270,8 @@
       ],
       "next_area": "HOENN_ROUTE_108",
       "region": "HOENN",
-      "wild_tables": {"ALL": {"surf": [[72, 0, 50, 20, 20], [278, 0, 30, 20, 20], [72, 0, 15, 25, 25], [279, 0, 4, 25, 25], [279, 0, 1, 30, 30]], "grass": [[170, 0, 10, 25, 25], [170, 0, 10, 25, 25], [170, 0, 10, 25, 25], [170, 0, 10, 25, 25], [170, 0, 10, 25, 25], [366, 0, 10, 30, 30], [366, 0, 10, 30, 30], [366, 0, 10, 30, 30], [171, 0, 10, 30, 30], [171, 0, 5, 30, 30], [369, 0, 4, 30, 30], [369, 0, 1, 35, 35]]}}
+      "wild_tables": {"ALL": {"surf": [[72, 0, 50, 20, 20], [278, 0, 30, 20, 20], [72, 0, 15, 25, 25], [279, 0, 4, 25, 25], [279, 0, 1, 30, 30]], "grass": [[170, 0, 10, 25, 25], [170, 0, 10, 25, 25], [170, 0, 10, 25, 25], [170, 0, 10, 25, 25], [170, 0, 10, 25, 25], [366, 0, 10, 30, 30], [366, 0, 10, 30, 30], [366, 0, 10, 30, 30], [171, 0, 10, 30, 30], [171, 0, 5, 30, 30], [369, 0, 4, 30, 30], [369, 0, 1, 35, 35]]}},
+      "wild_levels": {"kinds": {"surf": {"72": [[20, 20, 50.0], [25, 25, 15.0]], "278": [[20, 20, 30.0]], "279": [[25, 25, 4.0], [30, 30, 1.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "72": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "72": [[25, 25, 35.0]], "320": [[25, 25, 5.0]]}, "super": {"320": [[30, 30, 35.0], [35, 35, 60.0], [40, 40, 5.0]]}, "dexnav": {"592": [[25, 25, 60.0]], "690": [[25, 25, 35.0]], "98": [[25, 25, 5.0]]}}}
     },
     "HOENN_ROUTE_108": { "dexnav_surf_pool_percentages": "HOENN_ROUTE_108_DEXNAV_SURF_PERCENTAGES",
       "area_type": "wild_route",
@@ -1288,7 +1310,8 @@
       ],
       "next_area": "HOENN_ROUTE_109",
       "region": "HOENN",
-      "wild_tables": {"ALL": {"surf": [[72, 0, 50, 20, 20], [278, 0, 30, 20, 20], [72, 0, 15, 25, 25], [279, 0, 4, 25, 25], [279, 0, 1, 30, 30]]}}
+      "wild_tables": {"ALL": {"surf": [[72, 0, 50, 20, 20], [278, 0, 30, 20, 20], [72, 0, 15, 25, 25], [279, 0, 4, 25, 25], [279, 0, 1, 30, 30]]}},
+      "wild_levels": {"kinds": {"surf": {"72": [[20, 20, 50.0], [25, 25, 15.0]], "278": [[20, 20, 30.0]], "279": [[25, 25, 4.0], [30, 30, 1.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "72": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "72": [[25, 25, 35.0]], "320": [[25, 25, 5.0]]}, "super": {"320": [[30, 30, 35.0], [35, 35, 60.0], [40, 40, 5.0]]}, "dexnav": {"592": [[25, 25, 60.0]], "690": [[25, 25, 35.0]], "98": [[25, 25, 5.0]]}}}
     },
     "HOENN_ROUTE_109": { "dexnav_surf_pool_percentages": "HOENN_ROUTE_109_DEXNAV_SURF_PERCENTAGES",
       "area_type": "wild_route",
@@ -1335,7 +1358,8 @@
       ],
       "next_area": "SLATEPORT_CITY",
       "region": "HOENN",
-      "wild_tables": {"ALL": {"surf": [[72, 0, 50, 20, 20], [278, 0, 30, 20, 20], [72, 0, 15, 25, 25], [279, 0, 4, 25, 25], [279, 0, 1, 30, 30]]}}
+      "wild_tables": {"ALL": {"surf": [[72, 0, 50, 20, 20], [278, 0, 30, 20, 20], [72, 0, 15, 25, 25], [279, 0, 4, 25, 25], [279, 0, 1, 30, 30]]}},
+      "wild_levels": {"kinds": {"surf": {"72": [[20, 20, 50.0], [25, 25, 15.0]], "278": [[20, 20, 30.0]], "279": [[25, 25, 4.0], [30, 30, 1.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "72": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "72": [[25, 25, 35.0]], "320": [[25, 25, 5.0]]}, "super": {"320": [[30, 30, 35.0], [35, 35, 60.0], [40, 40, 5.0]]}, "dexnav": {"592": [[25, 25, 60.0]], "690": [[25, 25, 35.0]], "98": [[25, 25, 5.0]]}}}
     },
     "HOENN_ROUTE_110": { "dexnav_pool_percentages": "HOENN_ROUTE_110_DEXNAV_PERCENTAGES",
       "area_type": "wild_route",
@@ -1361,7 +1385,8 @@
       "horde_pool_percentages": "HOENN_ROUTE_110_HORDE_PERCENTAGES",
       "horde_rate": 0.1,
       "horde_levels": [6, 6],
-      "surf_pool_percentages": "HOENN_ROUTE_110_SURF_PERCENTAGES"
+      "surf_pool_percentages": "HOENN_ROUTE_110_SURF_PERCENTAGES",
+      "wild_levels": {"kinds": {"land": {"309": [[10, 10, 10.0], [11, 11, 10.0], [12, 12, 10.0], [13, 13, 10.0]], "263": [[13, 13, 10.0]], "316": [[13, 13, 10.0]], "43": [[13, 13, 10.0]], "278": [[13, 13, 10.0]], "312": [[11, 11, 10.0], [12, 12, 5.0], [13, 13, 1.0]], "100": [[13, 13, 4.0]]}, "surf": {"72": [[20, 20, 50.0], [25, 25, 15.0]], "278": [[20, 20, 30.0]], "279": [[25, 25, 4.0], [30, 30, 1.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "72": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "72": [[25, 25, 35.0]], "320": [[25, 25, 5.0]]}, "super": {"320": [[30, 30, 35.0], [35, 35, 60.0], [40, 40, 5.0]]}, "dexnav": {"568": [[13, 13, 60.0]], "441": [[13, 13, 35.0]], "422": [[13, 13, 5.0]]}}}
     },
     "HOENN_TRICK_HOUSE": {
       "area_type": "dungeon",
@@ -1530,7 +1555,8 @@
       "weather": "SAND", "weather_zone": [[8, 37, 39, 61], [15, 62, 39, 104]],
       "horde_pool_percentages": "HOENN_ROUTE_111_HORDE_PERCENTAGES",
       "horde_rate": 0.1,
-      "horde_levels": [11, 11]
+      "horde_levels": [11, 11],
+      "wild_levels": {"kinds": {"land": {"27": [[20, 20, 10.0], [21, 21, 10.0], [22, 22, 10.0], [23, 23, 10.0]], "328": [[20, 20, 10.0], [22, 22, 10.0]], "331": [[21, 21, 10.0], [23, 23, 10.0]], "343": [[21, 21, 10.0], [23, 23, 10.0]]}, "dexnav": {"551": [[23, 23, 60.0]], "557": [[23, 23, 35.0]], "443": [[23, 23, 5.0]]}, "surf": {"183": [[15, 15, 50.0]], "184": [[20, 20, 30.0], [25, 25, 1.0]], "283": [[20, 20, 15.0]], "284": [[25, 25, 4.0]]}, "smash": {"74": [[13, 13, 50.0], [14, 14, 30.0], [15, 15, 15.0], [16, 16, 5.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "118": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "118": [[25, 25, 35.0]], "339": [[25, 25, 5.0]]}, "super": {"339": [[30, 30, 35.0], [35, 35, 60.0], [40, 40, 5.0]]}}}
     },
     "HOENN_ROUTE_112": { "dexnav_pool_percentages": "HOENN_ROUTE_112_DEXNAV_PERCENTAGES",
       "area_type": "wild_route",
@@ -1576,7 +1602,8 @@
       "region": "HOENN",
       "horde_pool_percentages": "HOENN_ROUTE_112_HORDE_PERCENTAGES",
       "horde_rate": 0.1,
-      "horde_levels": [8, 8]
+      "horde_levels": [8, 8],
+      "wild_levels": {"kinds": {"land": {"322": [[13, 13, 5.0], [14, 14, 15.0], [15, 15, 20.0], [16, 16, 15.0], [17, 17, 7.5]], "66": [[13, 13, 5.0], [14, 14, 10.0], [15, 15, 10.0], [16, 16, 10.0], [17, 17, 2.5]]}, "dexnav": {"77": [[16, 16, 30.0], [17, 17, 30.0]], "538": [[16, 16, 17.5], [17, 17, 17.5]], "236": [[16, 16, 2.5], [17, 17, 2.5]]}}}
     },
     "HOENN_ROUTE_113": { "dexnav_pool_percentages": "HOENN_ROUTE_113_DEXNAV_PERCENTAGES",
       "area_type": "wild_route",
@@ -1617,7 +1644,7 @@
         }
       ],
       "route_menu": [
-        {"text": "GLASS WORKSHOP", "door": "glass", "action": "SHOP", "stock": ["BLUE_FLUTE", "YELLOW_FLUTE", "RED_FLUTE", "BLACK_FLUTE", "WHITE_FLUTE"]},
+        {"text": "GLASS WORKSHOP", "door": "glass", "action": "EVENT", "event": {"world": "ash", "op": "workshop"}},
         { "text": "BATTLE TRAINER", "action": "TRAINER", "condition": "can_battle" },
         { "text": "FALLARBOR TOWN", "action": "EXIT", "target_area": "FALLARBOR_TOWN", "condition": "can_exit" },
         { "text": "ROUTE 111", "action": "EXIT", "target_area": "HOENN_ROUTE_111", "condition": "can_exit" }
@@ -1626,7 +1653,9 @@
       "region": "HOENN",
       "horde_pool_percentages": "HOENN_ROUTE_113_HORDE_PERCENTAGES",
       "horde_rate": 0.1,
-      "horde_levels": [9, 9]
+      "horde_levels": [9, 9],
+      "wild_levels": {"kinds": {"land": {"327": [[15, 15, 10.0], [16, 16, 20.0], [17, 17, 20.0], [18, 18, 10.0]], "27": [[15, 15, 10.0], [16, 16, 10.0], [17, 17, 10.0], [18, 18, 5.0]], "227": [[16, 16, 4.0], [18, 18, 1.0]]}, "dexnav": {"559": [[18, 18, 60.0]], "707": [[18, 18, 35.0]], "626": [[18, 18, 5.0]]}}},
+      "map_fx": [{"fx": "ASH", "floors": [0], "zone": [[19, 0, 84, 40]]}]
     },
     "HOENN_ROUTE_114": { "dexnav_pool_percentages": "HOENN_ROUTE_114_DEXNAV_PERCENTAGES",
       "area_type": "wild_route",
@@ -1666,7 +1695,8 @@
       "region": "HOENN",
       "horde_pool_percentages": "HOENN_ROUTE_114_HORDE_PERCENTAGES",
       "horde_rate": 0.1,
-      "horde_levels": [9, 9]
+      "horde_levels": [9, 9],
+      "wild_levels": {"kinds": {"land": {"333": [[16, 16, 10.0], [17, 17, 10.0], [18, 18, 10.0], [19, 19, 10.0]], "274": [[16, 16, 10.0], [17, 17, 10.0], [18, 18, 10.0], [19, 19, 10.0]], "335": [[17, 17, 10.0], [19, 19, 9.0]], "283": [[19, 19, 1.0]]}, "surf": {"183": [[15, 15, 50.0]], "184": [[20, 20, 30.0], [25, 25, 1.0]], "283": [[20, 20, 15.0]], "284": [[25, 25, 4.0]]}, "smash": {"74": [[5, 5, 5.0], [10, 10, 30.0], [15, 15, 50.0], [20, 20, 15.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "118": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "118": [[25, 25, 35.0]], "339": [[25, 25, 5.0]]}, "super": {"339": [[30, 30, 35.0], [35, 35, 60.0], [40, 40, 5.0]]}, "dexnav": {"451": [[19, 19, 60.0]], "200": [[19, 19, 35.0]], "535": [[19, 19, 5.0]]}}}
     },
     "HOENN_ROUTE_115": { "dexnav_pool_percentages": "HOENN_ROUTE_115_DEXNAV_PERCENTAGES",
       "area_type": "wild_route",
@@ -1707,7 +1737,8 @@
       "region": "HOENN",
       "horde_pool_percentages": "HOENN_ROUTE_115_HORDE_PERCENTAGES",
       "horde_rate": 0.1,
-      "horde_levels": [10, 10]
+      "horde_levels": [10, 10],
+      "wild_levels": {"kinds": {"land": {"333": [[17, 17, 10.0], [18, 18, 10.0], [19, 19, 10.0], [20, 20, 10.0]], "276": [[17, 17, 10.0], [18, 18, 10.0], [19, 19, 10.0], [20, 20, 10.0]], "278": [[20, 20, 10.0]], "39": [[18, 18, 9.0], [20, 20, 1.0]]}, "surf": {"72": [[20, 20, 50.0], [25, 25, 15.0]], "278": [[20, 20, 30.0]], "279": [[25, 25, 4.0], [30, 30, 1.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "72": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "72": [[25, 25, 35.0]], "320": [[25, 25, 5.0]]}, "super": {"320": [[30, 30, 35.0], [35, 35, 60.0], [40, 40, 5.0]]}, "dexnav": {"519": [[20, 20, 60.0]], "200": [[20, 20, 35.0]], "35": [[20, 20, 5.0]]}}}
     },
     "HOENN_ROUTE_116": { "dexnav_pool_percentages": "HOENN_ROUTE_116_DEXNAV_PERCENTAGES",
       "area_type": "wild_route",
@@ -1754,7 +1785,8 @@
       "region": "HOENN",
       "horde_pool_percentages": "HOENN_ROUTE_116_HORDE_PERCENTAGES",
       "horde_rate": 0.1,
-      "horde_levels": [4, 4]
+      "horde_levels": [4, 4],
+      "wild_levels": {"kinds": {"land": {"263": [[6, 6, 10.0], [7, 7, 10.0], [8, 8, 10.0]], "293": [[5, 5, 10.0], [6, 6, 10.0], [7, 7, 10.0]], "290": [[6, 6, 10.0], [8, 8, 10.0]], "276": [[6, 6, 10.0], [8, 8, 5.0]], "300": [[8, 8, 5.0]]}, "dexnav": {"519": [[8, 8, 60.0]], "595": [[8, 8, 35.0]], "133": [[8, 8, 5.0]]}}}
     },
     "HOENN_ROUTE_117": { "dexnav_pool_percentages": "HOENN_ROUTE_117_DEXNAV_PERCENTAGES",
       "area_type": "wild_route",
@@ -1804,7 +1836,8 @@
       "region": "HOENN",
       "horde_pool_percentages": "HOENN_ROUTE_117_HORDE_PERCENTAGES",
       "horde_rate": 0.1,
-      "horde_levels": [7, 7]
+      "horde_levels": [7, 7],
+      "wild_levels": {"kinds": {"land": {"263": [[12, 12, 10.0], [13, 13, 10.0], [14, 14, 10.0]], "315": [[12, 12, 10.0], [14, 14, 10.0]], "314": [[11, 11, 10.0], [13, 13, 10.0]], "43": [[14, 14, 10.0]], "183": [[11, 11, 10.0], [13, 13, 5.0]], "313": [[14, 14, 4.0]], "283": [[14, 14, 1.0]]}, "surf": {"183": [[15, 15, 50.0]], "184": [[20, 20, 30.0], [25, 25, 1.0]], "283": [[20, 20, 15.0]], "284": [[25, 25, 4.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "118": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "118": [[25, 25, 35.0]], "341": [[25, 25, 5.0]]}, "super": {"341": [[30, 30, 35.0], [35, 35, 60.0]], "342": [[40, 40, 5.0]]}, "dexnav": {"19": [[14, 14, 60.0]], "585": [[14, 14, 35.0]], "535": [[14, 14, 5.0]]}}}
     },
     "HOENN_ROUTE_118": { "dexnav_pool_percentages": "HOENN_ROUTE_118_DEXNAV_PERCENTAGES",
       "area_type": "wild_route",
@@ -1843,7 +1876,8 @@
         {"text": "ROUTE 123", "action": "EXIT", "target_area": "HOENN_ROUTE_123", "condition": "can_exit"}
       ],
       "next_area": "HOENN_ROUTE_119",
-      "region": "HOENN"
+      "region": "HOENN",
+      "wild_levels": {"kinds": {"land": {"264": [[21, 21, 20.0], [22, 22, 20.0], [23, 23, 30.0], [24, 24, 10.0]], "309": [[21, 21, 20.0], [22, 22, 20.0], [23, 23, 10.0], [24, 24, 30.0]], "278": [[22, 22, 10.0], [24, 24, 5.0]], "352": [[24, 24, 10.0]], "279": [[22, 22, 10.0], [24, 24, 5.0]]}, "surf": {"72": [[20, 20, 50.0], [25, 25, 15.0]], "278": [[20, 20, 30.0]], "279": [[25, 25, 4.0], [30, 30, 1.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "72": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "72": [[25, 25, 35.0]], "318": [[25, 25, 5.0]]}, "super": {"318": [[30, 30, 35.0], [35, 35, 60.0]], "319": [[40, 40, 5.0]]}, "dexnav": {"20": [[24, 24, 60.0]], "404": [[24, 24, 35.0]], "190": [[24, 24, 5.0]]}}}
     },
     "HOENN_ROUTE_119": {
       "area_type": "wild_route",
@@ -1894,7 +1928,8 @@
         "on_enter_event": null,
         "horde_pool_percentages": "HOENN_ROUTE_119_HORDE_PERCENTAGES",
         "horde_rate": 0.1,
-        "horde_levels": [12, 12]
+        "horde_levels": [12, 12],
+        "wild_levels": {"kinds": {"land": {"264": [[22, 22, 10.0], [23, 23, 10.0], [24, 24, 10.0], [25, 25, 10.0]], "44": [[22, 22, 10.0], [23, 23, 10.0], [24, 24, 10.0], [25, 25, 10.0]], "357": [[23, 23, 10.0], [25, 25, 5.0]], "352": [[25, 25, 5.0]]}, "surf": {"72": [[20, 20, 50.0], [25, 25, 15.0]], "278": [[20, 20, 30.0]], "279": [[25, 25, 4.0], [30, 30, 1.0]]}, "old": {"129": [[10, 10, 60.0]], "72": [[5, 5, 35.0]], "349": [[15, 15, 5.0]]}, "good": {"129": [[25, 25, 60.0]], "318": [[25, 25, 35.0]], "349": [[25, 25, 5.0]]}, "super": {"318": [[35, 35, 60.0]], "319": [[40, 40, 35.0]], "349": [[35, 35, 5.0]]}}}
     },
     "HOENN_ROUTE_120": {
       "area_type": "wild_route",
@@ -1948,7 +1983,8 @@
       "weather": "RAIN",
       "horde_pool_percentages": "HOENN_ROUTE_120_HORDE_PERCENTAGES",
       "horde_rate": 0.1,
-      "horde_levels": [13, 13]
+      "horde_levels": [13, 13],
+      "wild_levels": {"kinds": {"land": {"264": [[24, 24, 10.0], [25, 25, 10.0], [26, 26, 10.0], [27, 27, 10.0]], "44": [[24, 24, 10.0], [25, 25, 10.0], [26, 26, 10.0], [27, 27, 10.0]], "357": [[27, 27, 10.0]], "359": [[27, 27, 5.0]], "352": [[27, 27, 5.0]]}, "surf": {"184": [[20, 20, 50.0], [25, 25, 15.0], [30, 30, 1.0]], "283": [[20, 20, 30.0]], "284": [[25, 25, 4.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "72": [[5, 5, 17.5]], "118": [[5, 5, 17.5]]}, "good": {"129": [[25, 25, 60.0]], "72": [[25, 25, 17.5]], "339": [[25, 25, 5.0]], "118": [[25, 25, 17.5]]}, "super": {"339": [[30, 30, 35.0], [35, 35, 60.0], [40, 40, 5.0]]}}}
     },
     "HOENN_ROUTE_121": { "dexnav_pool_percentages": "HOENN_ROUTE_121_DEXNAV_PERCENTAGES",
       "area_type": "wild_route",
@@ -1987,7 +2023,8 @@
         { "text": "ROUTE 122", "action": "EXIT", "target_area": "HOENN_ROUTE_122", "condition": "can_exit" }
       ],
       "next_area": "LILYCOVE_CITY",
-      "region": "HOENN"
+      "region": "HOENN",
+      "wild_levels": {"kinds": {"land": {"264": [[28, 28, 20.0], [29, 29, 20.0], [30, 30, 20.0]], "353": [[27, 27, 20.0], [28, 28, 20.0], [29, 29, 20.0]], "44": [[28, 28, 20.0], [29, 29, 20.0], [30, 30, 20.0]], "279": [[30, 30, 10.0]], "352": [[30, 30, 10.0]]}, "dexnav": {"605": [[30, 30, 60.0]], "97": [[30, 30, 35.0]], "190": [[30, 30, 5.0]]}}}
     },
     "HOENN_ROUTE_122": { "dexnav_surf_pool_percentages": "HOENN_ROUTE_122_DEXNAV_SURF_PERCENTAGES",
       "area_type": "wild_route",
@@ -2005,7 +2042,8 @@
         { "text": "MT. PYRE", "action": "TRAVEL", "target_area": "HOENN_MT_PYRE", "condition": "can_exit" }
       ],
       "next_area": "HOENN_MT_PYRE",
-      "region": "HOENN"
+      "region": "HOENN",
+      "wild_levels": {"kinds": {"surf": {"72": [[20, 20, 50.0], [25, 25, 15.0]], "278": [[20, 20, 30.0]], "279": [[25, 25, 4.0], [30, 30, 1.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "72": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "72": [[25, 25, 35.0]], "320": [[25, 25, 5.0]]}, "super": {"320": [[30, 30, 35.0], [35, 35, 60.0], [40, 40, 5.0]]}, "dexnav": {"592": [[25, 25, 60.0]], "456": [[25, 25, 35.0]], "594": [[25, 25, 5.0]]}}}
     },
     "HOENN_ROUTE_123": {
       "area_type": "wild_route",
@@ -2045,7 +2083,8 @@
       "region": "HOENN",
       "horde_pool_percentages": "HOENN_ROUTE_123_HORDE_PERCENTAGES",
       "horde_rate": 0.1,
-      "horde_levels": [15, 15]
+      "horde_levels": [15, 15],
+      "wild_levels": {"kinds": {"land": {"264": [[29, 29, 10.0], [30, 30, 10.0], [31, 31, 10.0]], "353": [[28, 28, 10.0], [29, 29, 10.0], [30, 30, 10.0]], "44": [[29, 29, 10.0], [30, 30, 10.0], [31, 31, 10.0]], "279": [[31, 31, 5.0]], "352": [[31, 31, 5.0]]}, "surf": {"183": [[20, 20, 50.0]], "283": [[20, 20, 30.0]], "184": [[25, 25, 15.0], [30, 30, 1.0]], "284": [[25, 25, 4.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "118": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "118": [[25, 25, 35.0]], "341": [[25, 25, 5.0]]}, "super": {"341": [[30, 30, 35.0], [35, 35, 60.0]], "342": [[40, 40, 5.0]]}}}
     },
     "HOENN_ROUTE_124": { "dexnav_surf_pool_percentages": "HOENN_ROUTE_124_DEXNAV_SURF_PERCENTAGES",
       "area_type": "wild_route",
@@ -2085,7 +2124,9 @@
         {"text": "ROUTE 125", "action": "EXIT", "target": "HOENN_ROUTE_125", "condition": ["can_exit", "has_item:HM_SURF"]}
       ],
       "next_area": "MOSSDEEP_CITY",
-      "region": "HOENN"
+      "region": "HOENN",
+      "wild_levels": {"kinds": {"surf": {"72": [[25, 25, 50.0]], "279": [[25, 25, 30.0], [30, 30, 4.0], [35, 35, 1.0]], "73": [[30, 30, 15.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "72": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "72": [[25, 25, 35.0]], "320": [[25, 25, 5.0]]}, "super": {"320": [[30, 30, 35.0], [35, 35, 60.0], [40, 40, 5.0]]}, "dexnav": {"592": [[30, 30, 60.0]], "456": [[30, 30, 35.0]], "594": [[30, 30, 5.0]]}}},
+      "floor_levels": {"1": [25, 35]}
     },
     "HOENN_ROUTE_125": { "dexnav_surf_pool_percentages": "HOENN_ROUTE_125_DEXNAV_SURF_PERCENTAGES",
       "area_type": "wild_route",
@@ -2117,7 +2158,8 @@
         {"text": "ROUTE 124", "action": "EXIT", "target": "HOENN_ROUTE_124", "condition": ["can_exit", "has_item:HM_SURF"]}
       ],
       "next_area": "MOSSDEEP_CITY",
-      "region": "HOENN"
+      "region": "HOENN",
+      "wild_levels": {"kinds": {"surf": {"72": [[25, 25, 50.0]], "279": [[25, 25, 30.0], [30, 30, 4.0], [35, 35, 1.0]], "73": [[30, 30, 15.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "72": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "72": [[25, 25, 35.0]], "320": [[25, 25, 5.0]]}, "super": {"320": [[30, 30, 35.0], [35, 35, 60.0], [40, 40, 5.0]]}, "dexnav": {"592": [[30, 30, 60.0]], "456": [[30, 30, 35.0]], "86": [[30, 30, 5.0]]}}}
     },
     "HOENN_ROUTE_126": { "dexnav_surf_pool_percentages": "HOENN_ROUTE_126_DEXNAV_SURF_PERCENTAGES",
       "area_type": "wild_route",
@@ -2156,7 +2198,9 @@
         {"text": "ROUTE 127", "action": "EXIT", "target_area": "HOENN_ROUTE_127", "condition": "can_exit"}
       ],
       "next_area": "SOOTOPOLIS_CITY",
-      "region": "HOENN"
+      "region": "HOENN",
+      "wild_levels": {"kinds": {"surf": {"72": [[25, 25, 50.0]], "279": [[25, 25, 30.0], [30, 30, 4.0], [35, 35, 1.0]], "73": [[30, 30, 15.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "72": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "72": [[25, 25, 35.0]], "320": [[25, 25, 5.0]]}, "super": {"320": [[30, 30, 35.0], [35, 35, 60.0], [40, 40, 5.0]]}, "dexnav": {"592": [[30, 30, 60.0]], "456": [[30, 30, 35.0]], "594": [[30, 30, 5.0]]}}},
+      "floor_levels": {"1": [25, 35]}
     },
     "HOENN_ROUTE_127": { "dexnav_surf_pool_percentages": "HOENN_ROUTE_127_DEXNAV_SURF_PERCENTAGES",
       "area_type": "wild_route",
@@ -2189,7 +2233,8 @@
         {"text": "MOSSDEEP CITY", "action": "EXIT", "target": "MOSSDEEP_CITY", "condition": ["can_exit", "has_item:HM_SURF"]}
       ],
       "next_area": "HOENN_ROUTE_128",
-      "region": "HOENN"
+      "region": "HOENN",
+      "wild_levels": {"kinds": {"surf": {"72": [[25, 25, 50.0]], "279": [[25, 25, 30.0], [30, 30, 4.0], [35, 35, 1.0]], "73": [[30, 30, 15.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "72": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "72": [[25, 25, 35.0]], "320": [[25, 25, 5.0]]}, "super": {"320": [[30, 30, 35.0], [35, 35, 60.0], [40, 40, 5.0]]}, "dexnav": {"592": [[30, 30, 60.0]], "456": [[30, 30, 35.0]], "594": [[30, 30, 5.0]]}}}
     },
     "HOENN_ROUTE_128": { "dexnav_surf_pool_percentages": "HOENN_ROUTE_128_DEXNAV_SURF_PERCENTAGES",
       "area_type": "wild_route",
@@ -2233,7 +2278,9 @@
         }
       ],
       "next_area": "EVER_GRANDE_CITY",
-      "region": "HOENN"
+      "region": "HOENN",
+      "wild_levels": {"kinds": {"surf": {"72": [[25, 25, 50.0]], "279": [[25, 25, 30.0], [30, 30, 4.0], [35, 35, 1.0]], "73": [[30, 30, 15.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "72": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "370": [[25, 25, 35.0]], "320": [[25, 25, 5.0]]}, "super": {"370": [[35, 35, 60.0]], "320": [[30, 30, 35.0]], "222": [[40, 40, 5.0]]}, "dexnav": {"592": [[30, 30, 60.0]], "456": [[30, 30, 35.0]], "594": [[30, 30, 5.0]]}}},
+      "floor_levels": {"1": [25, 35]}
     },
     "HOENN_ROUTE_129": { "dexnav_surf_pool_percentages": "HOENN_ROUTE_129_DEXNAV_SURF_PERCENTAGES",
       "area_type": "wild_route",
@@ -2263,7 +2310,9 @@
         {"text": "ROUTE 130", "action": "EXIT", "target_area": "HOENN_ROUTE_130", "condition": "can_exit"}
       ],
       "next_area": "HOENN_ROUTE_130",
-      "region": "HOENN"
+      "region": "HOENN",
+      "wild_levels": {"kinds": {"surf": {"72": [[25, 25, 50.0]], "279": [[25, 25, 30.0], [30, 30, 4.0], [35, 35, 1.0]], "73": [[30, 30, 15.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "72": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "72": [[25, 25, 35.0]], "320": [[25, 25, 5.0]]}, "super": {"320": [[30, 30, 35.0], [35, 35, 60.0], [40, 40, 5.0]]}, "dexnav": {"592": [[30, 30, 60.0]], "456": [[30, 30, 35.0]], "594": [[30, 30, 5.0]]}}},
+      "floor_levels": {"1": [25, 35]}
     },
     "HOENN_ROUTE_130": { "dexnav_surf_pool_percentages": "HOENN_ROUTE_130_DEXNAV_SURF_PERCENTAGES",
       "mirage": {"area": "HOENN_MIRAGE_ISLAND"}, "area_type": "wild_route",
@@ -2301,7 +2350,9 @@
         {"text": "ROUTE 131", "action": "EXIT", "target_area": "HOENN_ROUTE_131", "condition": "can_exit"}
       ],
       "next_area": "HOENN_ROUTE_131",
-      "region": "HOENN"
+      "region": "HOENN",
+      "wild_levels": {"kinds": {"surf": {"72": [[25, 25, 50.0]], "279": [[25, 25, 30.0], [30, 30, 4.0], [35, 35, 1.0]], "73": [[30, 30, 15.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "72": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "72": [[25, 25, 35.0]], "320": [[25, 25, 5.0]]}, "super": {"320": [[35, 35, 60.0]], "116": [[30, 30, 35.0]], "117": [[40, 40, 5.0]]}, "dexnav": {"592": [[30, 30, 60.0]], "456": [[30, 30, 35.0]], "594": [[30, 30, 5.0]]}}},
+      "floor_levels": {"1": [25, 35]}
     },
     "HOENN_ROUTE_131": { "dexnav_surf_pool_percentages": "HOENN_ROUTE_131_DEXNAV_SURF_PERCENTAGES",
       "area_type": "wild_route",
@@ -2339,7 +2390,8 @@
         {"text": "PACIFIDLOG TOWN", "action": "EXIT", "target_area": "PACIFIDLOG_TOWN", "condition": "can_exit"}
       ],
       "next_area": "PACIFIDLOG_TOWN",
-      "region": "HOENN"
+      "region": "HOENN",
+      "wild_levels": {"kinds": {"surf": {"72": [[25, 25, 50.0]], "279": [[25, 25, 30.0], [30, 30, 4.0], [35, 35, 1.0]], "73": [[30, 30, 15.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "72": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "72": [[25, 25, 35.0]], "320": [[25, 25, 5.0]]}, "super": {"320": [[35, 35, 60.0]], "116": [[30, 30, 35.0]], "117": [[40, 40, 5.0]]}, "dexnav": {"592": [[30, 30, 60.0]], "456": [[30, 30, 35.0]], "594": [[30, 30, 5.0]]}}}
     },
     "HOENN_ROUTE_132": { "dexnav_surf_pool_percentages": "HOENN_ROUTE_132_DEXNAV_SURF_PERCENTAGES",
       "area_type": "wild_route",
@@ -2364,7 +2416,8 @@
         { "text": "ROUTE 133", "action": "EXIT", "target_area": "HOENN_ROUTE_133", "condition": "can_exit" }
       ],
       "next_area": "HOENN_ROUTE_133",
-      "region": "HOENN"
+      "region": "HOENN",
+      "wild_levels": {"kinds": {"surf": {"72": [[25, 25, 50.0]], "279": [[25, 25, 30.0], [30, 30, 4.0], [35, 35, 1.0]], "73": [[30, 30, 15.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "72": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "72": [[25, 25, 35.0]], "320": [[25, 25, 5.0]]}, "super": {"320": [[35, 35, 60.0]], "116": [[30, 30, 35.0]], "117": [[40, 40, 5.0]]}, "dexnav": {"592": [[30, 30, 60.0]], "456": [[30, 30, 35.0]], "594": [[30, 30, 5.0]]}}}
     },
     "HOENN_ROUTE_133": { "dexnav_surf_pool_percentages": "HOENN_ROUTE_133_DEXNAV_SURF_PERCENTAGES",
       "area_type": "wild_route",
@@ -2405,7 +2458,8 @@
         { "text": "ROUTE 134", "action": "EXIT", "target_area": "HOENN_ROUTE_134", "condition": "can_exit" }
       ],
       "next_area": "HOENN_ROUTE_134",
-      "region": "HOENN"
+      "region": "HOENN",
+      "wild_levels": {"kinds": {"surf": {"72": [[25, 25, 50.0]], "279": [[25, 25, 30.0], [30, 30, 4.0], [35, 35, 1.0]], "73": [[30, 30, 15.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "72": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "72": [[25, 25, 35.0]], "320": [[25, 25, 5.0]]}, "super": {"320": [[35, 35, 60.0]], "116": [[30, 30, 35.0]], "117": [[40, 40, 5.0]]}, "dexnav": {"592": [[30, 30, 60.0]], "456": [[30, 30, 35.0]], "594": [[30, 30, 5.0]]}}}
     },
     "HOENN_ROUTE_134": { "dexnav_surf_pool_percentages": "HOENN_ROUTE_134_DEXNAV_SURF_PERCENTAGES",
       "area_type": "wild_route",
@@ -2438,7 +2492,8 @@
         {"text": "Sealed Chamber", "action": "EXIT", "target_area": "HOENN_SEALED_CHAMBER", "condition": ["can_exit", "beat_hoenn_champion", "has_item:HM_DIVE"]}
       ],
       "next_area": "SLATEPORT_CITY",
-      "region": "HOENN"
+      "region": "HOENN",
+      "wild_levels": {"kinds": {"surf": {"72": [[20, 20, 50.0], [25, 25, 15.0]], "278": [[20, 20, 30.0]], "279": [[25, 25, 4.0], [30, 30, 1.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "72": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "72": [[25, 25, 35.0]], "320": [[25, 25, 5.0]]}, "super": {"320": [[35, 35, 60.0]], "116": [[30, 30, 35.0]], "117": [[40, 40, 5.0]]}, "dexnav": {"592": [[30, 30, 60.0]], "456": [[30, 30, 35.0]], "594": [[30, 30, 5.0]]}}}
     },
     "HOENN_PETALBURG_WOODS": { "dexnav_pool_percentages": "HOENN_PETALBURG_WOODS_DEXNAV_PERCENTAGES",
       "area_type": "dungeon",
@@ -2459,7 +2514,8 @@
       "region": "HOENN",
       "horde_pool_percentages": "HOENN_PETALBURG_WOODS_HORDE_PERCENTAGES",
       "horde_rate": 0.1,
-      "horde_levels": [3, 3]
+      "horde_levels": [3, 3],
+      "wild_levels": {"kinds": {"land": {"263": [[4, 4, 10.0], [5, 5, 10.0], [6, 6, 10.0]], "265": [[4, 4, 10.0], [5, 5, 10.0], [6, 6, 10.0]], "266": [[6, 6, 10.0]], "268": [[6, 6, 10.0]], "285": [[5, 5, 10.0]], "276": [[5, 5, 5.0]], "287": [[5, 5, 5.0]]}, "dexnav": {"546": [[6, 6, 60.0]], "46": [[6, 6, 35.0]], "708": [[6, 6, 5.0]]}}}
     },
     "HOENN_RUSTURF_TUNNEL": {
       "area_type": "dungeon",
@@ -2482,7 +2538,9 @@
       "region": "HOENN",
       "horde_pool_percentages": "HOENN_RUSTURF_TUNNEL_HORDE_PERCENTAGES",
       "horde_rate": 0.1,
-      "horde_levels": [5, 5]
+      "horde_levels": [5, 5],
+      "wild_levels": {"kinds": {"land": {"293": [[7, 7, 20.0], [8, 8, 30.0], [9, 9, 30.0], [10, 10, 20.0]]}, "smash": {"74": [[14, 14, 50.0], [15, 15, 30.0], [16, 16, 15.0], [17, 17, 5.0]]}}},
+      "map_fx": [{"fx": "FOG", "floors": [0]}]
     },
     "HOENN_GRANITE_CAVE": { "dexnav_pool_percentages": "HOENN_GRANITE_CAVE_DEXNAV_PERCENTAGES",
       "area_type": "dungeon",
@@ -2505,7 +2563,8 @@
       "region": "HOENN",
       "horde_pool_percentages": "HOENN_GRANITE_CAVE_HORDE_PERCENTAGES",
       "horde_rate": 0.1,
-      "horde_levels": [6, 6]
+      "horde_levels": [6, 6],
+      "wild_levels": {"kinds": {"land": {"41": [[9, 9, 3.33], [10, 10, 9.99], [11, 11, 9.99], [12, 12, 9.99]], "296": [[9, 9, 3.33], [10, 10, 6.66], [11, 11, 3.33], [12, 12, 6.66]], "63": [[10, 10, 9.99], [12, 12, 8.33]], "74": [[10, 10, 1.33], [12, 12, 0.33]], "304": [[10, 10, 6.66], [11, 11, 6.66], [12, 12, 6.66]], "303": [[10, 10, 3.33], [12, 12, 3.33]]}, "dexnav": {"532": [[12, 12, 60.0]], "610": [[12, 12, 35.01]], "95": [[12, 12, 5.01]]}, "smash": {"74": [[10, 10, 50.0], [11, 11, 30.0], [12, 12, 4.0]], "299": [[10, 10, 15.0], [12, 12, 1.0]]}}}
     },
     "HOENN_METEOR_FALLS": { "dexnav_pool_percentages": "HOENN_METEOR_FALLS_DEXNAV_PERCENTAGES",
       "area_type": "dungeon",
@@ -2532,7 +2591,8 @@
       "region": "HOENN",
       "horde_pool_percentages": "HOENN_METEOR_FALLS_HORDE_PERCENTAGES",
       "horde_rate": 0.1,
-      "horde_levels": [9, 20]
+      "horde_levels": [9, 20],
+      "wild_levels": {"kinds": {"land": {"41": [[16, 16, 5.0], [17, 17, 5.0], [18, 18, 5.0], [19, 19, 3.75]], "338": [[16, 16, 2.5], [17, 17, 2.5], [18, 18, 1.0], [19, 19, 0.25], [37, 37, 7.5], [38, 38, 7.5], [39, 39, 3.0], [40, 40, 0.75]], "42": [[37, 37, 12.5], [38, 38, 12.5], [39, 39, 12.5], [40, 40, 10.0]], "371": [[37, 37, 2.5], [38, 38, 2.5], [39, 39, 2.5], [40, 40, 1.25]]}, "surf": {"41": [[15, 15, 12.5], [20, 20, 7.5]], "338": [[20, 20, 3.75], [25, 25, 0.25], [30, 30, 11.25], [35, 35, 3.0], [40, 40, 0.75]], "42": [[25, 25, 1.0], [30, 30, 37.5], [35, 35, 22.5]]}, "old": {"129": [[5, 5, 3.75], [10, 10, 60.0], [15, 15, 1.25]], "118": [[5, 5, 8.75], [10, 10, 26.25]]}, "good": {"129": [[25, 25, 15.0], [30, 30, 45.0]], "118": [[25, 25, 8.75], [30, 30, 26.25]], "339": [[25, 25, 1.25], [30, 30, 3.75]]}, "super": {"339": [[30, 30, 53.75], [35, 35, 41.25], [40, 40, 1.25]], "340": [[40, 40, 3.75]]}, "dexnav": {"633": [[19, 19, 15.0], [40, 40, 45.0]], "621": [[19, 19, 8.75], [40, 40, 26.25]], "35": [[19, 19, 1.25], [40, 40, 3.75]]}}}
     },
     "HOENN_JAGGED_PASS": { "dexnav_pool_percentages": "HOENN_JAGGED_PASS_DEXNAV_PERCENTAGES",
       "area_type": "wild_route",
@@ -2577,7 +2637,8 @@
       "region": "HOENN",
       "horde_pool_percentages": "HOENN_JAGGED_PASS_HORDE_PERCENTAGES",
       "horde_rate": 0.1,
-      "horde_levels": [10, 10]
+      "horde_levels": [10, 10],
+      "wild_levels": {"kinds": {"land": {"322": [[18, 18, 10.0], [19, 19, 10.0], [20, 20, 10.0], [21, 21, 10.0]], "66": [[18, 18, 10.0], [19, 19, 10.0], [20, 20, 10.0], [21, 21, 10.0]], "325": [[18, 18, 10.0], [19, 19, 5.0], [20, 20, 4.0], [21, 21, 1.0]]}, "dexnav": {"77": [[21, 21, 60.0]], "56": [[21, 21, 35.0]], "236": [[21, 21, 5.0]]}}}
     },
     "HOENN_FIERY_PATH": { "dexnav_pool_percentages": "HOENN_FIERY_PATH_DEXNAV_PERCENTAGES",
       "area_type": "dungeon",
@@ -2611,7 +2672,8 @@
       "region": "HOENN",
       "horde_pool_percentages": "HOENN_FIERY_PATH_HORDE_PERCENTAGES",
       "horde_rate": 0.1,
-      "horde_levels": [8, 8]
+      "horde_levels": [8, 8],
+      "wild_levels": {"kinds": {"land": {"322": [[13, 13, 10.0], [14, 14, 10.0], [15, 15, 10.0], [16, 16, 10.0]], "109": [[14, 14, 10.0], [15, 15, 10.0], [16, 16, 10.0]], "218": [[15, 15, 10.0]], "324": [[15, 15, 10.0]], "66": [[15, 15, 5.0]], "88": [[15, 15, 5.0]]}, "dexnav": {"524": [[15, 15, 60.0]], "50": [[15, 15, 35.0]], "236": [[15, 15, 5.0]]}}}
     },
     "HOENN_MT_CHIMNEY": {
       "area_type": "dungeon",
@@ -2631,7 +2693,8 @@
         { "text": "CABLE CAR", "door": "cablecar", "action": "EXIT", "target_area": "HOENN_ROUTE_112", "condition": "can_exit" }
       ],
       "next_area": "HOENN_JAGGED_PASS",
-      "region": "HOENN"
+      "region": "HOENN",
+      "map_fx": [{"fx": "ASH", "floors": [0]}]
     },
     "HOENN_NEW_MAUVILLE": {
       "area_type": "dungeon",
@@ -2648,7 +2711,8 @@
       "region": "HOENN",
       "horde_pool_percentages": "HOENN_NEW_MAUVILLE_HORDE_PERCENTAGES",
       "horde_rate": 0.1,
-      "horde_levels": [12, 12]
+      "horde_levels": [12, 12],
+      "wild_levels": {"kinds": {"land": {"81": [[22, 22, 10.0], [23, 23, 10.0], [24, 24, 10.0], [25, 25, 20.0]], "100": [[22, 22, 10.0], [23, 23, 10.0], [24, 24, 10.0], [25, 25, 20.0]]}}}
     },
     "HOENN_WEATHER_INSTITUTE": {
       "area_type": "dungeon",
@@ -2739,7 +2803,8 @@
         { "text": "ROUTE 108", "action": "EXIT", "target_area": "HOENN_ROUTE_108", "condition": "can_exit" }
       ],
       "next_area": "HOENN_ROUTE_108",
-      "region": "HOENN"
+      "region": "HOENN",
+      "wild_levels": {"kinds": {"surf": {"72": [[15, 15, 72.5], [20, 20, 18.0], [25, 25, 0.75]], "278": [[15, 15, 7.5], [20, 20, 1.0]], "279": [[25, 25, 0.25]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "72": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "72": [[25, 25, 35.0]], "320": [[25, 25, 5.0]]}, "super": {"320": [[30, 30, 35.0], [35, 35, 60.0], [40, 40, 5.0]]}}}
     },
     "HOENN_SAFARI_ZONE": { "dexnav_pool_percentages": "HOENN_SAFARI_ZONE_DEXNAV_PERCENTAGES",
       "zones": [{"key": "area_1", "name": "Area 1"}, {"key": "area_2", "name": "Area 2"}, {"key": "area_3", "name": "Area 3"}, {"key": "area_4", "name": "Area 4"}, {"key": "area_5", "name": "Area 5"}, {"key": "area_6", "name": "Area 6"}],
@@ -2763,7 +2828,8 @@
       ],
       "next_area": "HOENN_ROUTE_121",
       "safari_game": {"balls": 30, "steps": 500},
-      "region": "HOENN"
+      "region": "HOENN",
+      "wild_levels": {"kinds": {"land": {"54": [[27, 27, 20.0], [29, 29, 20.0]], "84": [[28, 28, 20.0], [29, 29, 20.0], [30, 30, 20.0]], "44": [[28, 28, 20.0], [29, 29, 20.0], [30, 30, 20.0]], "111": [[28, 28, 2.5], [30, 30, 2.5]], "214": [[28, 28, 2.5], [30, 30, 2.5]], "232": [[28, 28, 2.5], [30, 30, 2.5]], "127": [[28, 28, 2.5], [30, 30, 2.5]], "178": [[28, 28, 2.5], [30, 30, 2.5]], "202": [[28, 28, 2.5], [30, 30, 2.5]], "25": [[28, 28, 2.5], [30, 30, 2.5]], "203": [[28, 28, 2.5], [30, 30, 2.5]]}, "surf": {"54": [[20, 20, 80.0], [25, 25, 15.0], [30, 30, 5.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "118": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 65.0]], "118": [[25, 25, 35.0]]}, "super": {"119": [[30, 30, 35.0], [35, 35, 60.0], [40, 40, 5.0]]}, "dexnav": {"14": [[30, 30, 60.0]], "17": [[30, 30, 20.0]], "427": [[30, 30, 20.0]]}}}
     },
     "HOENN_SHOAL_CAVE": { "dexnav_pool_percentages": "HOENN_SHOAL_CAVE_DEXNAV_PERCENTAGES", "cleared_flag": "shoal_cave_cleared",
       "area_type": "dungeon",
@@ -2797,7 +2863,8 @@
       "region": "HOENN",
       "horde_pool_percentages": "HOENN_SHOAL_CAVE_HORDE_PERCENTAGES",
       "horde_rate": 0.1,
-      "horde_levels": [17, 17]
+      "horde_levels": [17, 17],
+      "wild_levels": {"kinds": {"land": {"42": [[31, 31, 10.01], [32, 32, 9.29], [33, 33, 9.15], [34, 34, 8.72]], "363": [[31, 31, 18.59]], "364": [[32, 32, 18.59], [33, 33, 10.01], [34, 34, 7.11]], "361": [[31, 31, 1.43], [32, 32, 1.43], [33, 33, 1.43], [34, 34, 4.27]]}, "dexnav": {"613": [[34, 34, 60.0]], "225": [[34, 34, 34.98]], "87": [[34, 34, 4.98]]}, "smash": {"75": [[31, 31, 50.0], [32, 32, 30.0], [33, 33, 15.0], [34, 34, 5.0]]}, "surf": {"72": [[25, 25, 50.0]], "42": [[25, 25, 30.0], [30, 30, 4.0], [35, 35, 1.0]], "73": [[30, 30, 15.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "72": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "72": [[25, 25, 35.0]], "320": [[25, 25, 5.0]]}, "super": {"320": [[30, 30, 35.0], [35, 35, 60.0], [40, 40, 5.0]]}}}
     },
     "HOENN_SEAFLOOR_CAVERN": {
       "area_type": "dungeon",
@@ -2824,7 +2891,9 @@
       "crisis_weather_area": true,
       "horde_pool_percentages": "HOENN_SEAFLOOR_CAVERN_HORDE_PERCENTAGES",
       "horde_rate": 0.1,
-      "horde_levels": [18, 18]
+      "horde_levels": [18, 18],
+      "wild_levels": {"kinds": {"surf": {"42": [[25, 25, 36.67], [30, 30, 3.99], [35, 35, 0.99]], "73": [[25, 25, 33.34], [30, 30, 20.0], [35, 35, 5.0]]}, "old": {"129": [[5, 5, 1.67], [10, 10, 63.34]], "72": [[5, 5, 23.34], [10, 10, 11.67]]}, "good": {"129": [[25, 25, 40.0], [30, 30, 20.0]], "72": [[25, 25, 23.34], [30, 30, 11.67]], "320": [[25, 25, 3.34], [30, 30, 1.67]]}, "super": {"320": [[30, 30, 43.34], [35, 35, 51.67], [40, 40, 5.01]]}, "land": {"42": [[33, 33, 20.0], [34, 34, 30.0], [35, 35, 30.0], [36, 36, 20.0]]}, "smash": {"75": [[33, 33, 50.01], [34, 34, 30.0], [35, 35, 15.0], [36, 36, 4.98]]}}},
+      "map_fx": [{"fx": "FOG", "floors": [9]}]
     },
     "HOENN_CAVE_OF_ORIGIN": {
       "area_type": "dungeon",
@@ -2845,7 +2914,8 @@
       "crisis_weather_area": true,
       "horde_pool_percentages": "HOENN_CAVE_OF_ORIGIN_HORDE_PERCENTAGES",
       "horde_rate": 0.1,
-      "horde_levels": [18, 18]
+      "horde_levels": [18, 18],
+      "wild_levels": {"kinds": {"land": {"42": [[33, 33, 10.02], [34, 34, 20.04], [35, 35, 20.04], [36, 36, 19.02]], "303": [[33, 33, 10.02], [34, 34, 10.02], [35, 35, 10.02], [36, 36, 1.02]]}}}
     },
     "HOENN_SKY_PILLAR": {
       "area_type": "dungeon",
@@ -2878,7 +2948,8 @@
       "region": "HOENN",
       "horde_pool_percentages": "HOENN_SKY_PILLAR_HORDE_PERCENTAGES",
       "horde_rate": 0.1,
-      "horde_levels": [23, 23]
+      "horde_levels": [23, 23],
+      "wild_levels": {"kinds": {"land": {"42": [[44, 44, 10.0], [45, 45, 10.0], [46, 46, 10.0]], "344": [[44, 44, 10.0], [45, 45, 10.0], [46, 46, 10.0]], "168": [[44, 44, 10.0], [45, 45, 10.0], [46, 46, 10.0]], "303": [[44, 44, 5.0], [45, 45, 4.0], [46, 46, 1.0]]}}}
     },
     "HOENN_MT_PYRE": { "dexnav_pool_percentages": "HOENN_MT_PYRE_DEXNAV_PERCENTAGES",
       "area_type": "dungeon",
@@ -2898,7 +2969,9 @@
       "region": "HOENN",
       "horde_pool_percentages": "HOENN_MT_PYRE_HORDE_PERCENTAGES",
       "horde_rate": 0.1,
-      "horde_levels": [15, 15]
+      "horde_levels": [15, 15],
+      "wild_levels": {"kinds": {"land": {"353": [[28, 28, 10.01], [29, 29, 15.73], [30, 30, 15.73], [31, 31, 12.85]], "355": [[28, 28, 5.72], [29, 29, 5.72], [30, 30, 5.72], [31, 31, 2.84]], "307": [[28, 28, 4.29], [29, 29, 4.29], [30, 30, 4.29], [31, 31, 4.29]], "37": [[29, 29, 4.29], [31, 31, 2.13]], "278": [[30, 30, 0.71]], "358": [[30, 30, 1.42]]}, "dexnav": {"605": [[31, 31, 60.0]], "436": [[31, 31, 35.01]], "58": [[31, 31, 5.01]]}}},
+      "map_fx": [{"fx": "FOG", "floors": [1]}]
     },
     "HOENN_VICTORY_ROAD": {
       "area_type": "dungeon",
@@ -2921,7 +2994,8 @@
       "region": "HOENN",
       "horde_pool_percentages": "HOENN_VICTORY_ROAD_HORDE_PERCENTAGES",
       "horde_rate": 0.1,
-      "horde_levels": [20, 20]
+      "horde_levels": [20, 20],
+      "wild_levels": {"kinds": {"land": {"42": [[37, 37, 9.99], [39, 39, 9.99]], "297": [[38, 38, 9.99], [40, 40, 4.98]], "303": [[40, 40, 9.99]], "305": [[37, 37, 9.99], [39, 39, 9.99]], "294": [[37, 37, 9.99], [39, 39, 9.99]], "308": [[38, 38, 9.99], [40, 40, 5.01]]}, "surf": {"72": [[25, 25, 37.5]], "42": [[25, 25, 12.5], [30, 30, 30.0], [35, 35, 3.75], [40, 40, 5.0]], "73": [[35, 35, 11.25]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "72": [[5, 5, 26.25]], "118": [[5, 5, 8.75]]}, "good": {"129": [[25, 25, 60.0]], "370": [[25, 25, 26.25]], "320": [[25, 25, 3.75]], "118": [[25, 25, 8.75]], "339": [[25, 25, 1.25]]}, "super": {"370": [[35, 35, 45.0]], "320": [[30, 30, 26.25], [40, 40, 3.75]], "339": [[30, 30, 8.75], [35, 35, 15.0], [40, 40, 1.25]]}}}
     },
     "HOENN_OCEANIC_MUSEUM": {
       "area_type": "dungeon",
@@ -3027,13 +3101,14 @@
         {"text": "LILYCOVE CITY", "action": "EXIT", "target_area": "LILYCOVE_CITY", "condition": "can_exit"}
       ],
       "next_area": "LILYCOVE_CITY",
-      "surf_pool_percentages": "HOENN_TEAM_HIDEOUT_SURF_PERCENTAGES"
+      "surf_pool_percentages": "HOENN_TEAM_HIDEOUT_SURF_PERCENTAGES",
+      "wild_levels": {"kinds": {"surf": {"72": [[20, 20, 80.0], [25, 25, 19.0], [30, 30, 1.0]]}, "old": {"129": [[10, 10, 60.0], [15, 15, 5.0]], "72": [[5, 5, 35.0]]}, "good": {"129": [[25, 25, 60.0]], "72": [[25, 25, 35.0]], "320": [[25, 25, 5.0]]}, "super": {"320": [[30, 30, 35.0], [35, 35, 60.0]], "120": [[40, 40, 5.0]]}}}
     },
         "HOENN_SOUTHERN_ISLAND": {"area_type": "dungeon", "route_name": "Southern Island", "region": "HOENN", "battle_type": "field", "min_rounds": 0, "trainer_pool": [{"name": "Team Magma Grunt", "spot_name": "Team Grunt (Southern Island)", "class": "ROCKET", "sprite": "magma_grunt.png", "team": [323, 109], "levels": [31, 29], "rewards": {"balls": 3}, "villain": "grunt", "team_by_version": {"OMEGA_RUBY": [323, 109], "ALPHA_SAPPHIRE": [319, 88]}}], "route_menu": [
         {"text": "Sailor", "action": "EVENT", "event": {"lines": ["Sailor: Ready to head back? Off we go to Slateport!"], "travel": "SLATEPORT_CITY"}},
 {"text": "SEEK THE EON POKEMON", "action": "BOSS", "condition": "not:southern_island_eon_caught", "boss": {"legend": "other_eon", "id": 380, "level": 30, "name": "Latias", "victory_flag": "southern_island_eon_caught"}}], "next_area": "SLATEPORT_CITY"},
-        "HOENN_MARINE_CAVE": {"area_type": "dungeon", "route_name": "Marine Cave", "region": "HOENN", "battle_type": "cave", "min_rounds": 0, "trainer_pool": [], "route_menu": [{"text": "SEEK KYOGRE", "action": "BOSS", "not_on_map": true, "condition": "not:counterpart_legend_caught", "boss": {"id": 382, "name": "Kyogre", "victory_flag": "counterpart_legend_caught", "lines": ["The cave trembles... Kyogre awakens!"]}}, {"text": "ROUTE 127", "action": "EXIT", "target": "HOENN_ROUTE_127", "condition": "can_exit"}], "next_area": "HOENN_ROUTE_127"},
-        "HOENN_TERRA_CAVE": {"area_type": "dungeon", "route_name": "Terra Cave", "region": "HOENN", "battle_type": "cave", "min_rounds": 0, "trainer_pool": [], "route_menu": [{"text": "SEEK GROUDON", "action": "BOSS", "not_on_map": true, "condition": "not:counterpart_legend_caught", "boss": {"id": 383, "name": "Groudon", "victory_flag": "counterpart_legend_caught", "lines": ["The cave trembles... Groudon awakens!"]}}, {"text": "ROUTE 114", "action": "EXIT", "target": "HOENN_ROUTE_114", "condition": "can_exit"}], "next_area": "HOENN_ROUTE_114"},
+        "HOENN_MARINE_CAVE": {"area_type": "dungeon", "route_name": "Marine Cave", "region": "HOENN", "battle_type": "cave", "min_rounds": 0, "trainer_pool": [], "route_menu": [{"text": "SEEK KYOGRE", "action": "BOSS", "not_on_map": true, "condition": "not:counterpart_legend_caught", "boss": {"id": 382, "name": "Kyogre", "victory_flag": "counterpart_legend_caught", "lines": ["The cave trembles... Kyogre awakens!"]}}, {"text": "ROUTE 127", "action": "EXIT", "target": "HOENN_ROUTE_127", "condition": "can_exit"}], "next_area": "HOENN_ROUTE_127", "map_fx": [{"fx": "FOG", "floors": [1]}]},
+        "HOENN_TERRA_CAVE": {"area_type": "dungeon", "route_name": "Terra Cave", "region": "HOENN", "battle_type": "cave", "min_rounds": 0, "trainer_pool": [], "route_menu": [{"text": "SEEK GROUDON", "action": "BOSS", "not_on_map": true, "condition": "not:counterpart_legend_caught", "boss": {"id": 383, "name": "Groudon", "victory_flag": "counterpart_legend_caught", "lines": ["The cave trembles... Groudon awakens!"]}}, {"text": "ROUTE 114", "action": "EXIT", "target": "HOENN_ROUTE_114", "condition": "can_exit"}], "next_area": "HOENN_ROUTE_114", "map_fx": [{"fx": "FOG", "floors": [1]}]},
         "HOENN_CRESCENT_ISLE": {"area_type": "dungeon", "route_name": "Crescent Isle", "region": "HOENN", "battle_type": "cave", "min_rounds": 0, "trainer_pool": [], "route_menu": [{"text": "SEEK CRESSELIA", "condition": "mirage_here_mirage_cresselia", "action": "BOSS", "flag_condition": "not mirage_cresselia", "boss": {"id": 488, "level": 50, "name": "Cresselia", "victory_flag": "mirage_cresselia", "lines": ["A powerful presence fills the air... Cresselia appears!"]}}, {"text": "SOAR AWAY", "action": "EVENT", "event": {"lines": ["{eon} is ready to fly!"], "travel": "HOENN_SOARING_IN_THE_SKY"}}, {"text": "HIDDEN ITEM", "action": "EVENT", "found": true, "condition": "mirage_daily_ready", "event": {"lines": ["Something was hidden in the sand..."], "gift_daily": "crescent"}}], "next_area": "HOENN_SOARING_IN_THE_SKY"},
         "HOENN_FABLED_CAVE": {"area_type": "dungeon", "route_name": "Fabled Cave", "region": "HOENN", "battle_type": "cave", "min_rounds": 0, "trainer_pool": [], "route_menu": [{"text": "SEEK RESHIRAM", "condition": "mirage_here_mirage_reshiram", "action": "BOSS", "flag_condition": "not mirage_reshiram", "boss": {"id": 643, "level": 50, "name": "Reshiram", "victory_flag": "mirage_reshiram", "lines": ["A powerful presence fills the air... Reshiram appears!"]}}, {"text": "SEEK ZEKROM", "condition": "mirage_here_mirage_zekrom", "action": "BOSS", "flag_condition": "not mirage_zekrom", "boss": {"id": 644, "name": "Zekrom", "victory_flag": "mirage_zekrom", "lines": ["A powerful presence fills the air... Zekrom appears!"]}}, {"text": "SOAR AWAY", "action": "EVENT", "event": {"lines": ["{eon} is ready to fly!"], "travel": "HOENN_SOARING_IN_THE_SKY"}}], "next_area": "HOENN_SOARING_IN_THE_SKY"},
         "HOENN_GNARLED_DEN": {"area_type": "dungeon", "route_name": "Gnarled Den", "region": "HOENN", "battle_type": "cave", "min_rounds": 0, "trainer_pool": [], "route_menu": [{"text": "SEEK KYUREM", "condition": "mirage_here_mirage_kyurem", "action": "BOSS", "flag_condition": "not mirage_kyurem", "boss": {"id": 646, "level": 50, "name": "Kyurem", "victory_flag": "mirage_kyurem", "lines": ["A powerful presence fills the air... Kyurem appears!"]}}, {"text": "SOAR AWAY", "action": "EVENT", "event": {"lines": ["{eon} is ready to fly!"], "travel": "HOENN_SOARING_IN_THE_SKY"}}], "next_area": "HOENN_SOARING_IN_THE_SKY"},

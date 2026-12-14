@@ -213,7 +213,8 @@ def _fog_here(fog, m, x, y):
 def _pp_enc(town):
     """An Encounter Pass Power working (Black 2's C-Gear, src/world/funfest.py): more or fewer wild Pokemon."""
     from src.world import funfest
-    return funfest.encounter_mult(town.game.story_manager)
+    from src.pokemon import field_abilities   # (the lead's Stench / Arena Trap and the like, 12-13)
+    return funfest.encounter_mult(town.game.story_manager) * field_abilities.rate_mult(town.game, getattr(town, "area_key", None))
 
 
 class WalkTownState(TownWalkUps, CityState):
@@ -744,6 +745,32 @@ class WalkTownState(TownWalkUps, CityState):
             return False
         x, y = self.player
         return not (0 <= y < self.h and 0 <= x < self.w and self.rows[y][x] == "o")
+
+    def _town_soil(self, t):
+        """A town's own soft soil (town map "berry_soil" [[x, y, first Berry]...], outdoors only; Platinum's patches in
+        Floaroma, Solaceon, Pastoria, Eterna, the Fight Area and the Resort Area - Sinnoh G3, 12-13): the routes' soil
+        (dungeon._soil_patch, src/world/berries.py) - pick, water, plant. Returns True when t was a patch."""
+        if getattr(self, "room", None) or not getattr(self, "town_map", None):
+            return False
+        first = next((b for x, y, b in self.town_map.get("berry_soil") or [] if (int(x), int(y)) == tuple(t)), None)
+        if first is None:
+            return False
+        from src.world import berries
+        story = self.game.story_manager
+        lines, empty = berries.touch(story, self.area_key, tuple(t), first)
+        if not empty:
+            self.show_message(lines)
+            return True
+        if not berries.plantable(story):
+            self.show_message(lines + ["You could plant a Berry here, if you had one."])
+            return True
+
+        def ask():
+            from src.states.berry_patch import PlantBerryState
+            self.end_npc_interaction()
+            self.game.change_state(PlantBerryState(self.game, self, lambda b: self.show_message(berries.plant(story, self.area_key, tuple(t), b))))
+        self.show_message(lines + ["Plant a Berry here?"], ask)
+        return True
 
     def _trash_can(self, t):
         """A room's "trashcans" {"cans": [[x, y]...] in rows of "cols", "first": flag, "open": flag} (FireRed's Vermilion
@@ -1360,6 +1387,9 @@ class WalkTownState(TownWalkUps, CityState):
         if roster.world.occupied(self.game, to):
             self.walk_goal = None  # (a friend or their Pokemon is standing there)
             return
+        if self._town_soil(to):   # (soft soil in a town: walk into it to pick, water or plant - Sinnoh G3, 12-13)
+            self.walk_goal = None
+            return
         if self._trash_can(to):   # (Vermilion Gym's trash cans: search one by walking into it)
             self.walk_goal = None
             return
@@ -1790,7 +1820,8 @@ class WalkTownState(TownWalkUps, CityState):
         if rows[to[1]][to[0]] != "o" or rows[y0][x0] != "o" or random.random() >= self.SURF_RATE * _pp_enc(self):
             return False
         mon = self._surf_mon()
-        if mon is None:
+        from src.pokemon import field_abilities as _fab
+        if mon is None or _fab.scared_off(self.game, mon):   # (the lead's Intimidate / Keen Eye: a weak one swims off, 12-13)
             return False
         self.walk_goal = None
         self.anim = 0
@@ -1873,7 +1904,7 @@ class WalkTownState(TownWalkUps, CityState):
         if not isinstance(pool, dict) or not pool or random.random() >= self.SMASH_WILD:
             self.flash("Your Pokemon used Rock Smash! The rock crumbled away.", 90)
             return False
-        raw = self.game.loader.fetch_specific(int(Utils.weighted_random_choice(pool)))
+        raw = self.game.loader.fetch_specific(int(__import__("src.pokemon.field_abilities", fromlist=["pick"]).pick(self.game, pool)))
         if not raw:
             self.flash("Your Pokemon used Rock Smash! The rock crumbled away.", 90)
             return False
@@ -1907,7 +1938,7 @@ class WalkTownState(TownWalkUps, CityState):
         pool = self.game.loader.area_data.get(wild.get("pool"))
         if not isinstance(pool, dict) or not pool or random.random() >= float(wild.get("rate", 0.08)):
             return False
-        pid, form = int(Utils.weighted_random_choice(pool)), "normal"
+        pid, form = int(__import__("src.pokemon.field_abilities", fromlist=["pick"]).pick(self.game, pool)), "normal"
         if pid == 201:   # (which Unown: one of the letters the solved puzzles have called)
             from src.world import alph
             form = alph.pick(self.game.story_manager, ((self.area_data or {}).get("alt_forms") or {}).get("weights")) or "normal"
@@ -1945,7 +1976,7 @@ class WalkTownState(TownWalkUps, CityState):
             pool = patch.get("pool")
         if not isinstance(pool, dict) or not pool or (getattr(self, "grid", None) or self.rows)[to[1]][to[0]] != '"' or random.random() >= self.GRASS_RATE * _pp_enc(self):
             return False
-        raw = self.game.loader.fetch_specific(int(Utils.weighted_random_choice(pool)))
+        raw = self.game.loader.fetch_specific(int(__import__("src.pokemon.field_abilities", fromlist=["pick"]).pick(self.game, pool)))
         if not raw:
             return False
         mon = Pokemon(raw, self.game.assets, size_mult=3.125)
@@ -1953,6 +1984,9 @@ class WalkTownState(TownWalkUps, CityState):
         if patch and patch.get("levels"):
             mon.level = random.randint(int(patch["levels"][0]), int(patch["levels"][-1]))
             mon.current_hp = mon.get_max_hp()
+        from src.pokemon import field_abilities as _fab
+        if _fab.scared_off(self.game, mon):   # (the lead's Intimidate / Keen Eye: a weak one runs off, 12-13)
+            return False
         self.walk_goal = None
         self.anim = 0
         self._remember()
@@ -1974,7 +2008,7 @@ class WalkTownState(TownWalkUps, CityState):
         pool = seasons.adjust_pool(self.game, regional_forms.extend_pool(self.game, pool), self.area_key)
         if not pool:
             return None
-        raw = self.game.loader.fetch_specific(int(Utils.weighted_random_choice(pool)))
+        raw = self.game.loader.fetch_specific(int(__import__("src.pokemon.field_abilities", fromlist=["pick"]).pick(self.game, pool)))
         if not raw:
             return None
         mon = Pokemon(raw, self.game.assets, size_mult=3.125)
@@ -2159,7 +2193,10 @@ class WalkTownState(TownWalkUps, CityState):
                     self.step(*(_tc.screen_way(KEYS, KEYS[e.key]) if self._live() else KEYS[e.key]), by_key=True)
                 elif e.key in (pygame.K_SPACE, pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_f):
                     t = self._facing_tile()
-                    if t in self.signs:
+                    _pk = __import__("src.world.pika_talk", fromlist=["at"]).at(self, t)
+                    if _pk is not None:   # (Yellow: turn round to the rowdy Pikachu and it shows how it feels; Kanto G7)
+                        __import__("src.world.pika_talk", fromlist=["speak"]).speak(self, _pk)
+                    elif t in self.signs:
                         self._read(t)
                     elif t in self._people():
                         self._talk(t)
@@ -2200,7 +2237,12 @@ class WalkTownState(TownWalkUps, CityState):
                 self.tap_mark = [goal, bool(self._open(goal)) or goal in self.doors or goal in self.signs or goal in self._people(), 12]
                 if goal == self.player:
                     continue
-                if abs(goal[0] - self.player[0]) + abs(goal[1] - self.player[1]) == 1:
+                if abs(goal[0] - self.player[0]) + abs(goal[1] - self.player[1]) == 1 and not self._busy() \
+                        and __import__("src.world.pika_talk", fromlist=["at"]).at(self, goal) is not None:
+                    self.walk_goal = None   # (a tap on the rowdy Pikachu beside you: turn to it and it answers - Yellow, Kanto G7)
+                    self.facing = (goal[0] - self.player[0], goal[1] - self.player[1])
+                    __import__("src.world.pika_talk", fromlist=["speak"]).speak(self, __import__("src.world.pika_talk", fromlist=["at"]).at(self, goal))
+                elif abs(goal[0] - self.player[0]) + abs(goal[1] - self.player[1]) == 1:
                     self.walk_goal = None
                     self.step(goal[0] - self.player[0], goal[1] - self.player[1])
                     if self.player != goal and self.anim == 0 and not self._busy() and self._fish_spot() == goal \
@@ -2638,6 +2680,10 @@ class WalkTownState(TownWalkUps, CityState):
     def _draw_story_weather(self, screen, view):
         """Weather the story brings to a town, drawn over it outdoors (the area's "story_weather" with "show": "snow": Orange
         5.7's storm over Shamouti during the spheres story; src/world/seasons.py story_weather): a grey sky and falling snow."""
+        from src.world import seasons, weather_fx as _wfx
+        _fx = _wfx.map_fx(self.game, self.area_key, room=getattr(self, "room", None) or None, pos=tuple(getattr(self, "player", ()) or ()))
+        if _fx:   # (the place's own look: Emerald's fog in Lavaridge Gym's steam - G5)
+            _wfx.draw_fx(screen, view, _fx)
         from src.world import seasons
         w = seasons.story_weather(self.game, self.area_key)
         if getattr(self, "room", None):
@@ -2702,6 +2748,8 @@ class WalkTownState(TownWalkUps, CityState):
             theme.draw_panel(screen, self.hover_bg_rect, radius=12, tab=False)
         if self.npc_active and self.npc_dialogue:
             self.npc_dialogue.draw(screen)
+        if getattr(self, "_pika_face", None):   # (Yellow's Pikachu: its face over its words, gone with them - src/world/pika_talk.py)
+            __import__("src.world.pika_talk", fromlist=["draw_face"]).draw_face(self, screen)
         self.game.ui_manager.draw(screen)
 
     def _draw_world(self, screen, view, fonts):
@@ -3351,8 +3399,7 @@ class WalkTownState(TownWalkUps, CityState):
             self._draw_gates(screen, *self._origin())
         if getattr(self, "dark", None):
             self._draw_dark(screen, view, centre, at)
-        if self.room is None:
-            self._draw_story_weather(screen, view)
+        self._draw_story_weather(screen, view)   # (outdoors the weather; in a room only its own look - G5's fog)
         if not self._busy():
             self._draw_guide(screen, at)
 

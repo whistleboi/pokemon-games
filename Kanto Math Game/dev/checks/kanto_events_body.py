@@ -633,6 +633,84 @@ _lp._now = _dt.datetime.now
 story.badges.clear(); story.badges.update(_bd)
 story.story_flags.pop(story.champion_flag("KANTO"), None); story.story_flags.pop("move_offer_kanto", None)
 
+print("G7) Yellow's talk-to Pikachu (Jordan 12-13): turn round to the rowdy Pikachu and it shows how it feels")
+from src.world import pika_talk as _pt
+from src.pokemon import rowdy as _rowdy
+_pk = _rowdy.make(g); _pk.level = 30; _pk.heal_full()
+story.player_team = [_pk]
+
+
+def _turn_and_talk(st, key=True, hold=False):
+    """Take a step, turn back to whoever follows, and press the action key (or tap it). What was said."""
+    said.clear()
+    _dun = hasattr(st, "run")
+    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        here = st.run.player if _dun else st.player
+        st.step(dx, dy); play(n=60)
+        now = st.run.player if _dun else st.player
+        if now != here:
+            break
+    for _ in range(30):
+        st.update()
+        if not st.anim:
+            break
+    me = st.run.player if _dun else st.player
+    behind = tuple(st.partner)
+    st.facing = (behind[0] - me[0], behind[1] - me[1])
+    if key:
+        st.handle_events([pygame.event.Event(pygame.KEYDOWN, key=pygame.K_SPACE, mod=0, unicode=" ", scancode=0)])
+    else:
+        r = st._view(); ts = getattr(st, "tile_px", None)
+        pos = next(((x, y) for x in range(r.left, r.right, 4) for y in range(r.top, r.bottom, 4) if st._tile_at((x, y)) == behind), None)
+        if pos is not None:
+            st.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=pos)])
+    if hold:
+        return None, behind, me
+    play(n=200)
+    return list(said), behind, me
+
+
+for _f, _want in ((10, "turned away"), (80, "isn't sure"), (150, "happy to be walking"), (220, "beaming"), (255, "loves you")):
+    _pk.friendship = _f
+    check(any(_want in l for l in _pt.lines(_pk)), f"friendship {_f}: {_pt.mood(_pk)} ({_pt.lines(_pk)[-1]})")
+_pk.friendship = 255; _pk.status = "sleep"
+check(_pt.mood(_pk) == "asleep", "asleep comes before how much it likes you")
+_pk.status = None; _pk.current_hp = 1
+check(_pt.mood(_pk) == "hurt", "badly hurt: tired")
+_pk.heal_full(); _pk.friendship = 255
+_v = town("PEWTER_CITY", "KANTO_ROUTE_2")
+_w, _b, _me = _turn_and_talk(_v)
+check(any("loves you" in str(l) for l in _w) and _v.player == _me and tuple(_v.partner) == _b,
+      f"in town: face Pikachu, press the action key, it hugs you; nobody moved ({_w[-1:]})")
+for _m in _pt.MOODS:
+    check(_pt.face(_m) is not None and _pt.face(_m).get_size() == (_pt.FACE_PX, _pt.FACE_PX), f"G7b: a face for '{_m}' (PMD's Pikachu portraits)")
+_turn_and_talk(_v, hold=True)
+_v.update(); _v.draw()
+pygame.image.save(g.screen, "dev/checks/out/kanto_pika_face_town.png")
+check(getattr(_v, "_pika_face", None) and _v._pika_face[0] == "adoring", f"G7b: its face shows over its words: {getattr(_v, '_pika_face', None)} (dev/checks/out/kanto_pika_face_town.png)")
+play(n=200); _v.draw()
+check(not getattr(_v, "_pika_face", None), "...and is gone once the words are closed")
+_v.show_message(["Someone else talking."]); _v.draw()
+check(not getattr(_v, "_pika_face", None), "...not on anyone else's words")
+play(n=50)
+_pk.friendship = 20
+_w, _b, _me = _turn_and_talk(_v, key=False)
+check(any("turned away" in str(l) for l in _w) and _v.player == _me, f"...a tap on it does the same; a low friendship and it huffs ({_w[-1:]})")
+_pk.friendship = 160
+_r = place("KANTO_ROUTE_2", "PEWTER_CITY")
+_r.run.floor.movers = [m for m in _r.run.floor.movers if m.kind != "wild"]; _r.encounter_free = 999
+_turn_and_talk(_r, hold=True)
+_r.update(); _r.draw()
+pygame.image.save(g.screen, "dev/checks/out/kanto_pika_face_route.png")
+_rf = getattr(_r, "_pika_face", None)
+said.clear(); play(n=200); _w = list(said)
+check(any("happy to be walking" in str(l) for l in _w) and _rf and _rf[0] == "content" and not getattr(_r, "_pika_face", None),
+      f"on a route the same, its face too, gone after ({_w[-1:]}; dev/checks/out/kanto_pika_face_route.png)")
+story.player_team = [mk(25)]; story.player_team[0].level = 30; story.player_team[0].heal_full()
+_v = town("PEWTER_CITY", "KANTO_ROUTE_2")
+_w, _b, _me = _turn_and_talk(_v)
+check(not any("Pikachu:" in str(l) for l in _w), "...a Pikachu of your own (not Yellow's) doesn't: only the rowdy one")
+
 story.story_flags.clear(); story.story_flags.update(_flags0)
 story.inventory.clear(); story.inventory.update(_inv0)
 story.player_team, story.money = _team0, _money0
