@@ -49,7 +49,7 @@ def talk(st, label):
     return True
 
 
-BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState")
+BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState", "TripleBattleState", "RotationBattleState")
 
 
 def win(b):

@@ -354,16 +354,32 @@ class JohtoTown:
         self.action_menu.set_visibility(False)
         self.npc_sprite = self.game.assets.get_trainer_image("lass.png")
 
-        if self.game.story_manager.has_badge("PLAIN"):
-            if self.game.story_manager.inventory.get("SQUIRT_BOTTLE", 0) == 0:
+        story = self.game.story_manager
+        then = self.end_npc_interaction
+        if story.has_badge("PLAIN"):
+            if story.inventory.get("SQUIRT_BOTTLE", 0) == 0:
                 msg = self.game.assets.get_text("flower_shop_reward")
-                self.game.story_manager.inventory["SQUIRT_BOTTLE"] = 1
+                story.inventory["SQUIRT_BOTTLE"] = 1
+            elif story.inventory.get("BERRY_POTS", 0) > 0:   # (HGSS: once you have the Berry Pots, she sells Mulch - 12-13)
+                msg = ["Lalala... Drink up, my lovelies!", "Mulch! Who wants Mulch? Berries love it!"]
+                then = self._mulch_shop
+            elif story.story_flags.get("defeated_sudowoodo"):   # (a save from before Floria gave the Pots, 12-13)
+                story.inventory["BERRY_POTS"] = 1
+                msg = ["Floria told me all about you and that wiggly tree! She left these here for you.",
+                       "You received the BERRY POTS!", "Grow Berries in them anywhere, and water them with the Squirt Bottle!"]
             else:
                 msg = ["The Squirt Bottle should help you clear the path on Route 36!"]
         else:
             msg = self.game.assets.get_text("flower_shop_intro")
 
-        self.npc_dialogue = ClassicDialogueBox(Utils.get_full_dialogue_rect(self.game), msg, self.game.assets.fonts["med"], callback=self.end_npc_interaction)
+        self.npc_dialogue = ClassicDialogueBox(Utils.get_full_dialogue_rect(self.game), msg, self.game.assets.fonts["med"], callback=then)
+
+    def _mulch_shop(self):
+        """The Flower Shop's Mulch counter (HGSS: after the Berry Pots)."""
+        from src.states.systems import PokeMartState
+        from src.world import berries
+        self.end_npc_interaction()
+        self.game.change_state(PokeMartState(self.game, self, stock=list(berries.MULCHES)))
 
     def visit_lighthouse_jasmine(self):
         self.clear_hover_menu()

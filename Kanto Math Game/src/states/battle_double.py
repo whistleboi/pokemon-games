@@ -438,6 +438,10 @@ class DoubleBattleState(TrainerBattleState):
 
     def _pick_target(self, mon):
         self._clear_target_buttons()
+        if self.__dict__.pop("_snag_choosing", False):   # (which Shadow Pokemon to snag: battle_shadow.throw_from_bag)
+            self.phase = "MENU"
+            self.throw_from_bag(target=mon)
+            return
         self._pending_target = mon
         self.phase = "MENU"
         self.start_math_phase()
@@ -445,6 +449,9 @@ class DoubleBattleState(TrainerBattleState):
     def _target_back(self):
         self._clear_target_buttons()
         self.phase = "MENU"
+        if self.__dict__.pop("_snag_choosing", False):   # (no snag after all: back to the menu, the ball kept)
+            self.return_to_menu()
+            return
         self.open_move_menu()
 
     def resolve_turn(self, player_was_correct):
@@ -789,6 +796,8 @@ class DoubleBattleState(TrainerBattleState):
                     continue
                 self._d_down.add(id(mon))
                 self._d_faint_queue.append(mon)
+                if self.battle_options.get("first_ko"):   # (Luana's rule: the first side to lose one loses - Orange 12-13)
+                    self.__dict__.setdefault("_first_ko", set()).add(side)
                 self._mv()["fainted_turn"][side] = self.turn_count
                 lines.append(f"{self._label(mon)} fainted!")
                 act = self._act_of.get(id(mon))
@@ -809,7 +818,16 @@ class DoubleBattleState(TrainerBattleState):
         return lines
 
     def _end_check(self):
-        """Out of Pokemon on either side: the battle's over (True)."""
+        """Out of Pokemon on either side: the battle's over (True). Luana's "first_ko": one knockout ends it (both
+        sides at once: yours counts first)."""
+        ko = self.__dict__.get("_first_ko")
+        if ko:
+            if "player" in ko:
+                self.trigger_outro(win=False)
+            else:
+                self.show_trainer, self.trainer_slide_offset = True, 0
+                self.trigger_outro(win=True)
+            return True
         if not any(p is not None and p.current_hp > 0 for p in self.game.story_manager.player_team):
             self.trigger_outro(win=False)
             return True

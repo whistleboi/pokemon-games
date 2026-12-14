@@ -25,6 +25,8 @@ class BagState(GameState):
         super().__init__(game)
         self.previous_state = previous_state
         self.context = context
+        from src.world import orange_items   # (Orange 5.7's story items follow their flags into the Bag, 12-13)
+        orange_items.sync(game.story_manager)
         self.evo_items_map = self.game.loader.evolution_map.get("EVOLUTION_ITEMS", {})
         self.evo_keys = sorted(set(self.evo_items_map) | itemlib.APPLES)   # (Applin's apples: pokemon_levels.json, Paldea 12-07)
 
@@ -75,7 +77,7 @@ class BagState(GameState):
     MEDICINE = tuple(itemlib.MEDICINE) + tuple(k for k in pplib.PP_ITEMS if not k.endswith("_BERRY"))
     BATTLE_ITEMS = ("DAMP_ROCK", "HEAT_ROCK", "SMOOTH_ROCK", "ICY_ROCK") + tuple(itemlib.BATTLE)
     # Usable from the Bag (anything else says there's no use for it right now).
-    USABLE_KEYS = ("TOWN_MAP", "JOHTO_MAP", "UNOWN_REPORT", "POFFIN_CASE", "BERRY_POUCH", "WEATHER_DIAL", "POKEBLOCK_KIT", "WAILMER_PAIL", "EON_FLUTE", "DOWSING_MACHINE")
+    USABLE_KEYS = ("TOWN_MAP", "JOHTO_MAP", "UNOWN_REPORT", "POFFIN_CASE", "BERRY_POUCH", "WEATHER_DIAL", "POKEBLOCK_KIT", "WAILMER_PAIL", "EON_FLUTE", "DOWSING_MACHINE", "BERRY_POTS")
     USABLE_MEDICINE = ("POTION", "FULL_HEAL", "REVIVE", "RARE_CANDY")
     # Key items the games keep in the Items pocket (held / stones / fossils).
     ITEM_POCKET_KEYS = ("ITE", "_FOSSIL", "OLD_AMBER", "_ORB", "_DRIVE", "ROCKY_HELMET", "SOOTHE_BELL", "AMULET_COIN")
@@ -310,6 +312,22 @@ class BagState(GameState):
             from src.world import miror_radar
             self.game.show_dialogue(miror_radar.radar_lines(self.game))
             return
+        if item_key in ("JOY_SCENT", "EXCITE_SCENT", "VIVID_SCENT") and self.context != "battle":   # (Orre's colognes: a Shadow Pokemon's heart opens a little)
+            def _scent(slot_index, item=item_key):
+                story = self.game.story_manager
+                party = story.player_team
+                mon = party[slot_index] if slot_index < len(party) else None
+                from src.world import shadow
+                if mon is None or not getattr(mon, "shadow", None) or story.chamber_only(mon):
+                    self._back_to_bag(["It won't have any effect."])
+                    return
+                story.inventory[item] = story.inventory.get(item, 0) - 1
+                if story.inventory[item] <= 0:
+                    story.inventory.pop(item, None)
+                self._back_to_bag(shadow.cologne(self.game, mon, item))
+            self.game.change_state(PokemonPartyMenuState(
+                self.game, previous_state=self, context="use_item", on_select=_scent))
+            return
         if item_key == "TIME_FLUTE" and self.context != "battle":  # (Orre: Vander's flute purifies one Shadow Pokemon at once, a single use)
             self.game.change_state(PokemonPartyMenuState(
                 self.game, previous_state=self, context="use_item", on_select=self.on_pokemon_select_time_flute))
@@ -492,6 +510,11 @@ class BagState(GameState):
             flags["dowsing_on"] = not flags.get("dowsing_on")
             self._back_to_bag(["The Dowsing MCHN is on! Its rods swing toward buried items nearby."] if flags["dowsing_on"]
                               else ["The Dowsing MCHN is off."])
+            return
+
+        if item_key == "BERRY_POTS" and self.context != "battle":   # (HGSS: four pots to grow Berries anywhere, 12-13)
+            from src.world import berry_pots
+            berry_pots.open_pots(self.game, self)
             return
 
         if item_key == "WAILMER_PAIL":
@@ -1149,6 +1172,10 @@ class BagState(GameState):
                 return
             self.game.change_state(walk)
             walk.use_radar()
+            return
+        if "cgear" in data:  # the C-Gear (Black 2): the Entralink, Pass Powers, a Funfest Mission (src/world/funfest.py)
+            from src.world import funfest
+            funfest.cgear(self, self._back_to_bag)
             return
         if "medals" in data:  # the Medal Box (B2W2's Medal Rally): the Medals you have
             from src.world import medals

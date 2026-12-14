@@ -390,8 +390,8 @@
             "trainer_pool": [],
             "area_boss": {"id": 383, "name": "Groudon", "victory_flag": "JOHTO_EMBEDDED_TOWER_boss_defeated"},
             "route_menu": [
-                {"text": "Embedded Tower", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD"},
-                {"text": "AWAKEN KYOGRE", "action": "BOSS", "color": "GOLD", "flag_condition": "not embedded_kyogre_defeated", "boss": {"id": 382, "name": "Kyogre", "victory_flag": "embedded_kyogre_defeated", "lines": ["A powerful presence fills the air... Kyogre appears!"]}, "condition": ["beat_johto_champion"]},
+                {"text": "Embedded Tower", "action": "BOSS", "condition": ["boss_not_defeated", "has_item:RED_ORB"], "color": "GOLD"},
+                {"text": "AWAKEN KYOGRE", "action": "BOSS", "color": "GOLD", "flag_condition": "not embedded_kyogre_defeated", "boss": {"id": 382, "name": "Kyogre", "victory_flag": "embedded_kyogre_defeated", "lines": ["The Blue Orb glows... Kyogre rises from the water!"]}, "condition": ["has_item:BLUE_ORB"]},
                 {"text": "CALL RAYQUAZA", "action": "BOSS", "color": "GOLD", "flag_condition": "not embedded_rayquaza_defeated", "boss": {"id": 384, "name": "Rayquaza", "victory_flag": "embedded_rayquaza_defeated", "lines": ["The Jade Orb glows... Rayquaza descends from the sky!"]}, "condition": ["JOHTO_EMBEDDED_TOWER_boss_defeated", "embedded_kyogre_defeated"]},
                 {"text": "Cliff Cave", "action": "EXIT", "target_area": "JOHTO_CLIFF_CAVE", "condition": "can_exit", "color": "RED"},
                 {"text": "Route 47", "action": "EXIT", "target_area": "JOHTO_ROUTE_47", "condition": "can_exit", "color": "RED"}
@@ -860,7 +860,7 @@
 
                 {"action": "EVENT", "event": {"lines": ["I keep losing, and my Pokemon keep fainting... Maybe that's why they don't like me much."]}, "text": "Man   ", "door": "friendship"},
 
-                {"action": "EVENT", "event": {"name_rater": true, "lines": ["Hello, hello! I'm the official Name Rater. Every Pokemon deserves a name to be proud of!", "Which of your Pokemon shall I rate?"]}, "text": "Name Rater", "door": "namerater"},
+                {"action": "EVENT", "event": {"name_rater": true, "lines": ["Name Rater: Hello, hello! I'm the official Name Rater!", "Name Rater: Shall I rate your Pokemon's nicknames?"], "rater": {"pick": ["Name Rater: {name}, hm? A decent nickname!", "Name Rater: Still, I could think of a nicer one. What shall it be?"], "done": ["Name Rater: Splendid! From now on it shall be called {name}!", "Name Rater: A finer name than before, don't you think?"], "same": ["Name Rater: Splendid! From now on it shall be called {name}!", "Name Rater: It looks just the same? Nonsense, it's far superior!"], "cancel": ["Name Rater: I see. Come back if you change your mind."], "egg": ["Name Rater: Now, now. That's only an Egg!"], "traded": ["Name Rater: {name}? A flawless nickname already!", "Name Rater: Look after {name} well!"]}}, "text": "Name Rater", "door": "namerater"},
 
                 {"text": "Gate guard", "action": "EVENT", "door": "gate", "color": "GOLD", "flag_condition": "not got_kenya", "event": {"lines": ["Could you do me a favour? My friend's on Route 31, dozing by the pond. Please take him my Spearow, Kenya. She's carrying a letter for him!"], "gift_pokemon": 21, "flag": "got_kenya"}},
 
@@ -1414,6 +1414,7 @@
 
                 {"text": "Talk to Mr. Pokemon", "action": "NPC", "target": "mr_pokemon"},
 
+                {"text": "Mr. Pokemon's Orbs", "action": "EVENT", "color": "GOLD", "condition": "defeated_red", "flag_condition": "not got_johto_orbs", "event": {"lines": ["Mr. Pokemon: Ah, it's you! I heard you've been to Kanto and back, and even met Professor Oak's old pupil up on Mt. Silver.", "Mr. Pokemon: Then you're the one to have these. I dug them up long ago: a Red Orb and a Blue Orb.", "Mr. Pokemon: They're said to be tied to the tower on Route 47. Groudon and Kyogre... take them there and see what happens!"], "gift_item": {"RED_ORB": 1, "BLUE_ORB": 1}, "flag": "got_johto_orbs", "done": ["Mr. Pokemon: The Orbs... the Embedded Tower on Route 47. I'd love to hear what you find there!"]}},
                 {"text": "Show the Red Scale", "action": "EVENT", "color": "GOLD", "event": {"requires": ["has_item:RED_SCALE"], "lines": ["Mr. Pokemon: Hm? What's that? A red scale!", "Is it from a Gyarados? How fascinating! Would you trade it for this?", "Here, a set of vitamins! They make a Pokemon stronger."], "take_item": {"RED_SCALE": 1}, "gift_item": {"HP_UP": 1, "PROTEIN": 1, "IRON": 1, "CALCIUM": 1, "ZINC": 1, "CARBOS": 1}, "flag": "traded_red_scale"}, "condition": "has_item:RED_SCALE", "flag_condition": "not traded_red_scale"}
 
             ],
@@ -1720,7 +1721,7 @@
             "route_menu": [
                 {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
                 {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
-                {"text": "Waterfall Cave", "action": "NPC", "target": "giovanni", "condition": "has_8_johto_badges", "color": "GOLD", "is_boss_battle": true},
+                {"text": "Giovanni", "action": "EVENT", "condition": "celebi_past_tohjo", "color": "GOLD", "event": {"world": "celebi_trip", "step": "giovanni"}},
                 {"text": "Route 27", "action": "EXIT", "target_area": "KANTO_ROUTE_27", "condition": "can_exit", "color": "RED"},
                 {"text": "Route 26", "action": "EXIT", "target_area": "KANTO_ROUTE_26", "condition": ["can_exit", "has_item:HM_WATERFALL"], "color": "RED"},
                 {"text": "BLACK FLUTE", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_black_flute_tohjo_falls_d45r0101_23_12", "event": {"lines": ["A Black Flute, lying among the rocks."], "gift_item": {"BLACK_FLUTE": 1}, "flag": "got_black_flute_tohjo_falls_d45r0101_23_12"}}
@@ -1731,6 +1732,16 @@
             "day_pool_percentages": "JOHTO_TOHJO_FALLS_DAY_PERCENTAGES",
             "night_pool_percentages": "JOHTO_TOHJO_FALLS_NIGHT_PERCENTAGES",
             "surf_pool_percentages": "JOHTO_TOHJO_FALLS_SURF_PERCENTAGES"
+        },
+
+        "JOHTO_PAST_ROUTE_22": {
+            "region": "JOHTO",
+            "area_type": "dungeon",
+            "route_name": "Route 22 (three years ago)",
+            "battle_type": "field",
+            "min_rounds": 0,
+            "trainer_pool": [],
+            "route_menu": []
         },
 
         "JOHTO_ROUTE_29": {
@@ -3412,7 +3423,6 @@
         
                 {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"},
         
-                {"text": "ENCOUNTER SUICUNE", "action": "BOSS", "condition": "boss_available", "flag_condition": "johto_beasts_fled", "color": "CYAN", "before_trainers": true},
         
                 {"text": "THE BLACK FOG", "action": "BOSS", "color": "PURPLE", "flag_condition": "not black_fog_banished_burned_tower", "boss": {"id": 10501, "name": "Black Fog", "level": 26, "no_catch": true, "victory_flag": "black_fog_banished_burned_tower", "lines": ["The air turns ice-cold. A black fog pours across the floor...", "Two huge eyes open in the dark. A giant Haunter rises: the Black Fog!", "Long ago people worshipped it as a god. It feeds on dreams. Don't let it get yours!"], "won": ["The Black Fog is too proud to ever be caught.", "It Self-Destructs in a burst of black mist... and is gone.", "But a cold whisper lingers: it will rise again in another haunted place."], "rewards": {"balls": 10, "RARE_CANDY": 3}}},
         
@@ -3449,7 +3459,7 @@
             "min_rounds": 2,
         
         
-            "area_boss": {"id": 250, "level": 60, "name": "Ho-Oh", "victory_flag": "caught_ho_oh"},
+            "area_boss": {"id": 250, "level": 70, "name": "Ho-Oh", "victory_flag": "caught_ho_oh"},
         
             "trainer_pool": [],
         
@@ -3462,6 +3472,8 @@
                 {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"},
         
                 {"text": "CHALLENGE HO-OH", "action": "BOSS", "condition": ["boss_available", "has_rainbow_wing"], "color": "GOLD"},
+
+                {"text": "Suicune", "action": "BOSS", "color": "CYAN", "condition": ["wise_trio_beaten", "has_item:CLEAR_BELL"], "flag_condition": "not bell_tower_suicune_defeated", "boss": {"id": 245, "name": "Suicune", "level": 40, "victory_flag": "bell_tower_suicune_defeated", "lines": ["The Clear Bell rings out across the tower...", "Suicune leaps down from the rafters, drawn by its sound!"]}},
         
                 {"text": "TALK TO SAGE LI", "action": "NPC", "target": "sage_li", "condition": "no_trainers", "color": "GOLD"},
         
@@ -3674,7 +3686,7 @@
             "min_rounds": 4,
         
         
-            "area_boss": {"id": 249, "level": 60, "name": "Lugia", "victory_flag": "caught_lugia"},
+            "area_boss": {"id": 249, "level": 45, "name": "Lugia", "victory_flag": "caught_lugia"},
         
             "trainer_pool": [],
         

@@ -52,14 +52,15 @@ check(all(itemlib.holdable(k) for k in NEW[25:]), "the battle items can be held"
 
 print("2) Mints, Bottle Cap, Ability Capsule")
 p = _mon(25)
+p.nature = "HARDY"   # (12-13: every Pokemon has a nature - an even one here, so the Mint's effect shows alone)
 atk, spa, spe = p.stat_value("ATTACK"), p.stat_value("SPATK"), p.stat_value("SPEED")
 ok, line = itemlib.use_more(g, p, "ADAMANT_MINT")
 check(ok and p.stat_value("ATTACK") == int(atk * 1.1) and p.stat_value("SPATK") == int(spa * 0.9) and p.stat_value("SPEED") == spe,
       f"Adamant Mint: Attack x1.1, Sp. Atk x0.9 ({atk}->{p.stat_value('ATTACK')}, {spa}->{p.stat_value('SPATK')}) {line!r}")
 check(not itemlib.use_more(g, p, "ADAMANT_MINT")[0], "the same Mint again: no effect")
 ok, _ = itemlib.use_more(g, p, "SERIOUS_MINT")
-check(ok and p.stat_value("ATTACK") == atk and not p.mint, "Serious Mint: back to normal")
-check(not itemlib.use_more(g, p, "SERIOUS_MINT")[0], "Serious Mint with no nature: no effect")
+check(ok and p.stat_value("ATTACK") == atk and p.mint == "SERIOUS", "Serious Mint: back to even stats")
+check(not itemlib.use_more(g, p, "SERIOUS_MINT")[0], "Serious Mint on even stats: no effect")
 p.mint = "TIMID"
 from src.pokemon import data as _pdata
 check("mint" in str(open("src/world/story.py", encoding="utf-8").read()), "the nature is saved with the Pokemon")

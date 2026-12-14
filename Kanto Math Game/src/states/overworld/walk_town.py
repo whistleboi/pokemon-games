@@ -210,6 +210,12 @@ def _fog_here(fog, m, x, y):
     return fog if any(r == yi and a <= xi <= b for r, a, b in runs) else None
 
 
+def _pp_enc(town):
+    """An Encounter Pass Power working (Black 2's C-Gear, src/world/funfest.py): more or fewer wild Pokemon."""
+    from src.world import funfest
+    return funfest.encounter_mult(town.game.story_manager)
+
+
 class WalkTownState(TownWalkUps, CityState):
     is_walked = True   # (CityState skips the menu's town picture for it)
     HONEY_PACK = dn.DungeonState.HONEY_PACK
@@ -1479,6 +1485,11 @@ class WalkTownState(TownWalkUps, CityState):
         _worn = _meals.on_step(self.game)
         if _worn:
             self.flash(_worn, 150)
+        from src.world import funfest as _ff
+        _ffl = _ff.on_town_step(self)   # (a Funfest Mission's timer runs out in town too, 12-13)
+        if _ffl:
+            self.show_message(_ffl)
+            return
         _party = any(p is not None and not getattr(p, "is_egg", False) for p in (self.game.story_manager.player_team or []))
         if to not in self.exits and _party and (self._surf_wild(to) or self._grass_wild(to) or self._room_wild(to)):   # (no Pokemon yet: no
             #  wild battle - Alola's Hau'oli Outskirts has town grass before Kukui's starter; the battle screen had nothing to send
@@ -1629,6 +1640,8 @@ class WalkTownState(TownWalkUps, CityState):
 
     def _read_plain(self, spot):
         from src.states.overworld.common import _fill_names
+        if str((self.signs[spot] or [""])[0]).upper().startswith("TRAINER TIPS"):   # (Black 2's signboard Medals, 12-13)
+            self.game.story_manager.story_flags["tips_read_%s_%s" % (self.area_key, spot)] = True
         self.show_message([_fill_names(self.game, line) for line in self.signs[spot]])
 
     def _get_callback_for_option(self, opt_data):
@@ -1763,7 +1776,7 @@ class WalkTownState(TownWalkUps, CityState):
             return False
         rows = self.rows
         x0, y0 = self.anim_from
-        if rows[to[1]][to[0]] != "o" or rows[y0][x0] != "o" or random.random() >= self.SURF_RATE:
+        if rows[to[1]][to[0]] != "o" or rows[y0][x0] != "o" or random.random() >= self.SURF_RATE * _pp_enc(self):
             return False
         mon = self._surf_mon()
         if mon is None:
@@ -1854,7 +1867,7 @@ class WalkTownState(TownWalkUps, CityState):
             self.flash("Your Pokemon used Rock Smash! The rock crumbled away.", 90)
             return False
         mon = Pokemon(raw, self.game.assets, size_mult=3.125)
-        levels.set_wild(self.game, mon, self.area_key)
+        levels.set_wild(self.game, mon, self.area_key, kind="smash")
         self.game.data.mark_seen(mon.id)
         _feats.note(self.game.story_manager, "finds")
         _feats.note(self.game.story_manager, "smash")
@@ -1919,13 +1932,13 @@ class WalkTownState(TownWalkUps, CityState):
                       if list(to) in p.get("tiles", [])), None)   #  "wild_patches" [{"tiles", "pool", "levels"}] - the Hau'oli Outskirts'
         if patch:                                                  #  beach grass, USUM; Alola batch 19, 12-01)
             pool = patch.get("pool")
-        if not isinstance(pool, dict) or not pool or (getattr(self, "grid", None) or self.rows)[to[1]][to[0]] != '"' or random.random() >= self.GRASS_RATE:
+        if not isinstance(pool, dict) or not pool or (getattr(self, "grid", None) or self.rows)[to[1]][to[0]] != '"' or random.random() >= self.GRASS_RATE * _pp_enc(self):
             return False
         raw = self.game.loader.fetch_specific(int(Utils.weighted_random_choice(pool)))
         if not raw:
             return False
         mon = Pokemon(raw, self.game.assets, size_mult=3.125)
-        levels.set_wild(self.game, mon, self.area_key)
+        levels.set_wild(self.game, mon, self.area_key, kind="land")
         if patch and patch.get("levels"):
             mon.level = random.randint(int(patch["levels"][0]), int(patch["levels"][-1]))
             mon.current_hp = mon.get_max_hp()
@@ -1954,7 +1967,7 @@ class WalkTownState(TownWalkUps, CityState):
         if not raw:
             return None
         mon = Pokemon(raw, self.game.assets, size_mult=3.125)
-        levels.set_wild(self.game, mon, level_key)
+        levels.set_wild(self.game, mon, level_key, kind="surf")
         return mon
 
     def _fishing_pool(self, rod):
@@ -2143,6 +2156,9 @@ class WalkTownState(TownWalkUps, CityState):
                         self._enter(t)
                     elif self._fish_spot() == t:
                         self.fish_here()
+                    elif __import__("src.world.honey_trees", fromlist=["ahead"]).ahead(self):   # (a Honey Tree: Route 205's north one, on Eterna's map)
+                        from src.world import honey_trees as _ht
+                        _ht.slather(self, _ht.ahead(self))
                 elif e.key == pygame.K_p:
                     self._open_party()
                 elif e.key == pygame.K_c and self._live():   # (the camera a quarter round: Hisui, Paldea - third_cam.swing)
@@ -2635,6 +2651,8 @@ class WalkTownState(TownWalkUps, CityState):
             night_tint.overlay(screen, view, night_tint.of_state(self))
         dn.draw_frame(screen, view)
         self._draw_hud(screen, fonts)
+        from src.world import funfest as _ff
+        _ff.hud(self.game, screen)   # (a Funfest Mission's name, score and time)
         if self.mode == "SWARM" and getattr(self, "_wu_at", None):   # (the swarm's battle over the map)
             self._draw_swarm(screen, lambda x, y: self._wu_at((x, y)))
         if self.hover_menu_active and self.hover_bg_rect:

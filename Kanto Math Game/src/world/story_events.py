@@ -975,11 +975,18 @@ EVENTS = {
         "gift_item": {"POTION": 5}, "flag": "got_oak_potions",
         "done": ["Professor Oak: Keep a Potion handy, and don't be afraid to rest at a Pokémon Center!"]},
     # ---------------- Sinnoh (Brilliant Diamond / Shining Pearl) ----------------
-    "professor_rowan": {
-        "lines": ["Professor Rowan: Hm. So you're the one who met me at Lake Verity.",
-                  "Your Pokemon looks happy with you. Then take this Pokedex.",
-                  "Record every Pokemon you meet. Sinnoh is wider than you think."],
-        "flag": "received_pokedex_sinnoh",
+    "professor_rowan": {"stages": [   # (12-13, Jordan: the Azure Flute from Rowan once the National Dex is unlocked and
+        #  Dialga, Palkia and Giratina are caught - it opens the stair to the Hall of Origin, Spear Pillar's summit)
+        {"lines": ["Professor Rowan: Hm. So you're the one who met me at Lake Verity.",
+                   "Your Pokemon looks happy with you. Then take this Pokedex.",
+                   "Record every Pokemon you meet. Sinnoh is wider than you think."],
+         "flag": "received_pokedex_sinnoh"},
+        {"ready": ["unlocked_national_dex", "caught_range:483-484", "caught_range:487-487"],
+         "lines": ["Professor Rowan: Dialga, Palkia and Giratina... all three, with you. Remarkable.",
+                   "There is one more legend. The myths say it shaped the universe, and that a flute calls it.",
+                   "This came to me from a colleague's dig - an ancient flute, blue as the sky. Take it.",
+                   "Play it at the top of Spear Pillar. Whatever answers... I would hear of it."],
+         "gift_item": {"AZURE_FLUTE": 1}, "flag": "sinnoh_azure_flute"}],
         "done": ["Professor Rowan: Fill that Pokedex! Every page is a lesson."]},
     "rowan_assistant": {
         "lines": ["Dawn: The Professor asked me to show you how to catch Pokemon.",
@@ -1001,8 +1008,6 @@ EVENTS = {
         "done": ["Rad Rickshaw: How's that Bicycle treating you?"]},
     "amity_square": {"lines": ["Amity Square: small Pokemon can walk alongside their trainers here.",
                                "Your partner sniffs around happily. It found nothing... this time."]},
-    "day_care": {"lines": ["Day Care Lady: We raise Pokemon for trainers on the go.",
-                           "Come back when you have a Pokemon you'd like us to look after!"]},
     "celestic_elder": {"lines": ["sinnoh_celestic_elder"]},
     # BDSP: after the Mine Badge, Rowan meets you and your rival here; then Lake Valor explodes.
     "canalave_library": {
@@ -1152,17 +1157,12 @@ EVENTS = {
                                 "player_lost": ["unova_cheren_rival_lost"]}}},
 
     # ---------------- Johto (HeartGold / SoulSilver) ----------------
-    "giovanni": {
-        "lines": ["A man in a dark suit stands behind the waterfall...",
-                  "Giovanni: So, the one who keeps getting in Team Rocket's way.",
-                  "I have returned to rebuild. Let me see if you are worth my time."],
-        "requires": ["has_8_johto_badges"], "flag": "defeated_giovanni_johto",
-        "done": ["The cave behind the waterfall is quiet now."],
-        "battle": {"name": "Giovanni", "class": "BOSS", "sprite": "leader_giovanni.png", "is_boss_battle": True,
-                   "team": [51, 31, 34, 112], "level": 45,
-                   "dialogue": {"player_won": ["Giovanni: ...Team Rocket is finished. For now.",
-                                               "Giovanni vanished into the mist of the falls."]}}},
+    # ("giovanni", the old Tohjo Falls menu battle, left 12-13: Celebi's time trip (celebi_trip_*) took over, as in HGSS)
     # ("dragon_elder", the old menu button's Elder, left 11-19: the Dragon Shrine's walked Elder took over in Johto N13)
+    # Celebi's time trip (HGSS; Jordan 12-13): the shrine, Route 22 three years ago, Tohjo Falls' hidden room - src/world/celebi_trip.py
+    "celebi_trip_go": {"world": "celebi_trip", "step": "go"},
+    "celebi_trip_falls": {"world": "celebi_trip", "step": "falls"},
+    "celebi_trip_giovanni": {"world": "celebi_trip", "step": "giovanni"},
 
     # ---------------- Hoenn (Omega Ruby / Alpha Sapphire) ----------------
     # The opening (dev/builders/build_hoenn_story.py): Birch isn't at his lab until he's been saved

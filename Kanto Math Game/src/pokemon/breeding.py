@@ -27,6 +27,10 @@ REGIONAL_ONLY = {862: "galarian", 863: "galarian", 864: "galarian", 865: "galari
                  867: "galarian", 903: "hisuian", 904: "hisuian", 980: "paldean"}
 # The Orange Islands' colour variants: an Egg keeps the colour if either parent has it (Jordan, 11-24).
 COLOUR_FORMS = ("pinkan", "valencia")
+# Day Cares where the Pokemon left there grow (Gen 4: 1 Exp. a step; here a quarter of a level a trip), and the fee to
+# take one back is $100 plus $100 a level it gained (Sinnoh G1, 12-13: Jordan's canon-gap answers; other regions can join).
+EXP_REGIONS = {"SINNOH"}
+EXP_PER_TRIP = 0.25
 
 
 # ---------------------------------------------------------------- gender
@@ -136,13 +140,23 @@ def make_egg(game, a, b, rng=random):
     for stat in rng.sample(list(Pokemon.IV_KEYS), 5 if knot else 3):
         egg.ivs[stat] = rng.choice((a, b)).ivs.get(stat, egg.ivs[stat])
     egg.floor_ivs()
+    from src.pokemon import natures   # (12-13: its nature from its own genes - or, as in the games, an Everstone
+    stone = [x for x in (a, b) if getattr(x, "held_item", None) == "EVERSTONE" or getattr(x, "everstone", False)]
+    egg.nature = natures.of(stone[0] if len(stone) == 1 else rng.choice(stone)) if stone else natures.roll(pid, egg.ivs)
     if ablib.is_hidden(game, mother) and rng.random() < 0.6:
         egg.ability_slot = ablib.HIDDEN_SLOT
     elif egg.ability_slot == ablib.HIDDEN_SLOT:
         egg.ability_slot = rng.randint(0, 1)
     egg.gender = roll_gender(game, pid, rng)
     egg.caught_region = game.story_manager.get_current_region()
+    # (12-13) its egg moves: those either parent knows (Gen 6 on), after its level-1 moves - src/pokemon/wild_items.py
+    from src.pokemon import wild_items, moves as movelib
+    inherited = wild_items.inherited(game, egg, (a, b))
     egg.moves, egg.move_pool = [], []
+    if inherited:
+        start = [m for m in movelib.default_moves(game, egg) if m not in inherited]
+        egg.moves = (start + inherited)[-movelib.MAX_MOVES:]
+        egg.move_pool = start + inherited
     make_unhatched(game, egg)
     return egg
 
@@ -205,13 +219,44 @@ def daycare(story):
     return story._store().setdefault("daycare", {"mons": [], "steps": 0, "egg": False})
 
 
+SOLO_TRAVELS_PER_LEVEL = 2   # (the one-Pokemon Day Care: a level for every two trips you make)
+SOLO_FEE = 100               # (FireRed: $100, and $100 more for each level it grew)
+
+
+def daycare_solo(story):
+    """FireRed's Route 5 Day Care (Jordan 12-13): one Pokemon, no Eggs; it grows while you travel.
+    {"mons": [one Pokemon or none], "steps": trips since it was left}."""
+    return story._store().setdefault("daycare_solo", {"mons": [], "steps": 0})
+
+
+def solo_levels(story):
+    """How many levels the Pokemon left at the one-Pokemon Day Care has grown (to Lv 100 at most)."""
+    dc = daycare_solo(story)
+    if not dc["mons"]:
+        return 0
+    return max(0, min(100 - int(getattr(dc["mons"][0], "level", 1)), int(dc["steps"]) // SOLO_TRAVELS_PER_LEVEL))
+
+
+def _ff_hatch(story):
+    """A Hatching Pass Power working (Black 2's C-Gear): Eggs come along faster."""
+    from src.world import funfest
+    return funfest.mult(story, "hatching")
+
+
 def on_travel(game, rng=random):
     """A trip to another area: the Day Care counts towards an Egg, Eggs in the party towards
     hatching. Returns (party index of an Egg ready to hatch or None, lines to show)."""
     story = game.story_manager
     lines = []
+    solo = daycare_solo(story)
+    if solo["mons"]:
+        solo["steps"] += 1
     dc = daycare(story)
     mons = dc["mons"]
+    if str(story.get_current_region() or "").upper() in EXP_REGIONS:
+        for m in mons:
+            if getattr(m, "level", 100) < 100:
+                m.gain_xp(max(1, int(m.xp_to_next * EXP_PER_TRIP)))
     if len(mons) == 2 and not dc["egg"] and compatible(game, *mons)[0]:
         dc["steps"] += 1
         need = max(1, EGG_TRAVELS * 2 // 3) if story.inventory.get("OVAL_CHARM", 0) > 0 else EGG_TRAVELS   # (the Oval Charm: Eggs
@@ -223,9 +268,15 @@ def on_travel(game, rng=random):
     ready = None
     for i, p in enumerate(team):
         if p is not None and getattr(p, "is_egg", False):
-            p.egg_steps = getattr(p, "egg_steps", 0) + (2 if helpers else 1)
+            _hm = _ff_hatch(story)   # (a Hatching Pass Power, 12-13: whole trips, rounded by chance)
+            _go = (2 if helpers else 1)
+            p.egg_steps = getattr(p, "egg_steps", 0) + (int(_go * _hm + rng.random()) if _hm != 1.0 else _go)
             if p.egg_steps >= HATCH_TRAVELS and ready is None:
                 ready = i
     if ready is not None:   # (Eggs hatched, all told: the Battle Tree's IV judge looks once you've hatched 21)
         story.story_flags["eggs_hatched"] = int(story.story_flags.get("eggs_hatched", 0) or 0) + 1
+        from src.world import feats as _feats
+        _feats.note(story, "eggs")   # (Black 2's Egg Medals, 12-13)
+        if getattr(story, "game", None) is not None:
+            __import__("src.world.funfest", fromlist=["note"]).note(story.game, "egg")   # (Take a Walk with Eggs!)
     return ready, lines

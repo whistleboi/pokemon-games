@@ -191,7 +191,7 @@ class TownMenu:
             return self._open_shop
         if action == "DAYCARE":
             from src.states.daycare import DaycareState
-            return lambda: self.game.change_state(DaycareState(self.game, self))
+            return lambda: self.game.change_state(DaycareState(self.game, self, solo=bool((opt_data or {}).get("solo"))))
         if action == "GAMECORNER":
             from src.states.overworld import dungeon
             # (walk in, Jordan 11-05; Celadon only: Goldenrod's counter walked you into Celadon's floor and out to Celadon, 11-22)
@@ -249,10 +249,6 @@ class TownMenu:
                 return lambda t=target: self.visit_stoneman(t)
             if target == "mr_fuji":
                 return self.visit_mr_fuji
-            if target == "silph_employee":
-                return self.visit_silph_employee
-            if target == "silph_president":
-                return self.visit_silph_president
             if target == "professor_elm":
                 return self.visit_prof_elm
             if target == "dojo":

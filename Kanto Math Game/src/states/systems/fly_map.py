@@ -60,6 +60,8 @@ def fly_land(game, key):
             game.arrive_floor = (key, 0, [x, y + 1])
     from src.vfx import area_changes   # (Fly's fade, as this region's game: Jordan 11-24)
     area_changes.note_leave(game, game.story_manager.current_area_key, kind="fly")
+    from src.world import feats as _feats
+    _feats.note(game.story_manager, "fly")   # (Black 2's Ace Pilot Medal, 12-13)
     game.change_state(AreaTransitionState(game, key))
 
 

@@ -76,6 +76,53 @@
     ]
   },
   "figures": {
+    "VALENCIA_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "TANGELO_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "MIKAN_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "MANDARIN_NORTH:Trade attendant ": {"sheet": "oi_65.png"},
+    "SUNBURST_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "KINNOW_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "NAVEL_ISLAND:Trader ": {"sheet": "oi_27.png"},
+    "NAVEL_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "MORO_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "ORANGE_ROUTE_60:DIVE BALL": {"item": "POKE_BALL"},
+    "ORANGE_ROUTE_60:TM114": {"item": "POKE_BALL"},
+    "ORANGE_ROUTE_60:LINKING CORD": {"item": "POKE_BALL"},
+    "MURCOTT_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "MANDARIN_SOUTH:Trade attendant ": {"sheet": "oi_65.png"},
+    "YAMBERA:Trader ": {"sheet": "oi_51.png"},
+    "YAMBERA:Trade attendant ": {"sheet": "oi_65.png"},
+    "TROVITOPOLIS:Trade attendant ": {"sheet": "oi_65.png"},
+    "TROVITA_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "SHAMOUTI_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "ASCORBIA_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "BUTWAL_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "KUMQUAT_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "PUMMELO_ISLAND:Stadium guard  ": {"sheet": "oi_69.png"},
+    "PUMMELO_ISLAND:Stadium guard   ": {"sheet": "oi_69.png"},
+    "PUMMELO_ISLAND:Receptionist": {"sheet": "oi_65.png"},
+    "PUMMELO_ISLAND:Pummelo Pete": {"sheet": "oi_pete.png"},
+    "PUMMELO_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "TARROCO_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "HAMLIN_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "ORANGE_PALLET:CHARIZARD": {"sheet": "oi_116.png"},
+    "ORANGE_PALLET:SQUIRTLE": {"sheet": "oi_172.png"},
+    "ORANGE_PALLET:Man": {"sheet": "oi_23.png"},
+    "ORANGE_PALLET:Doduo": {"sheet": "oi_120.png"},
+    "ORANGE_PALLET:KINGLER": {"sheet": "oi_132.png"},
+    "ORANGE_PALLET:BULBASAUR": {"sheet": "oi_114.png"},
+    "ORANGE_PALLET:Krabby": {"sheet": "oi_133.png"},
+    "ORANGE_PALLET:TAUROS": {"sheet": "oi_174.png"},
+    "ORANGE_PALLET:Oddish": {"sheet": "oi_153.png"},
+    "ORANGE_PALLET:Woman": {"sheet": "oi_27.png"},
+    "ORANGE_PALLET:Fisherman": {"sheet": "oi_18.png"},
+    "ORANGE_PALLET:Mr. Mime": {"sheet": "oi_145.png"},
+    "ORANGE_PALLET:Mom": {"sheet": "oi_88.png"},
+    "ORANGE_PALLET:Daisy": {"sheet": "oi_76.png"},
+    "ORANGE_PALLET:Neighbour": {"sheet": "oi_19.png"},
+    "ORANGE_PALLET:MUK": {"sheet": "oi_147.png"},
+    "ORANGE_PALLET:PIKACHU": {"sheet": "oi_156.png"},
+    "ORANGE_PALLET:Professor Oak": {"sheet": "oi_71.png"},
     "APPLE_HILLS:Billy": {"sheet": "g5_billy.png"},
     "APPLE_HILLS:Carmine": {"sheet": "g5_carmine.png"},
     "APPLE_HILLS:Item ball": {"sheet": "b2_item_ball.png"},
@@ -7083,6 +7130,9 @@
     "WHITE_FOREST:Worker Wiley": {"sheet": "b2_c155.png"},
     "PAST_UNOVA_ROUTE_14:Backpacker in the gate": {"sheet": "w1_c18.png"},
     "PAST_UNOVA_ROUTE_14:Gate guard": {"sheet": "w1_c76.png"},
+    "KAMINKO_HOUSE:RARE CANDIES": {
+      "item": "RARE_CANDY"
+    },
     "KAMINKO_HOUSE:The Robo Kyogre": {
       "pokemon": 382,
       "form": "robo"
@@ -7315,6 +7365,18 @@
     "TEAM_GALACTIC_HQ:Galactic machine": {"pic": "graphics/dungeon/effects/pt_blank.png"},
     "TEAM_GALACTIC_HQ:Cyrus": {"sheet": "pt_gingaboss.png"},
     "TEAM_GALACTIC_HQ:Commander Saturn": {"sheet": "pt_gkanbu2.png"},
+    "AGATE_VILLAGE:POTIONS": {
+      "item": "POTION"
+    },
+    "AGATE_VILLAGE:POKE BALLS": {
+      "item": "POKE_BALLS"
+    },
+    "AGATE_VILLAGE:ETHER": {
+      "item": "ETHER"
+    },
+    "AGATE_VILLAGE:EXP. SHARE": {
+      "item": "EXP_SHARE"
+    },
     "AGATE_VILLAGE:Move Tutor": {"sheet": "orre_npc_06.png"},
     "ORRE_BATTLE_FRONTIER:Ace Trainer": {
       "sheet": "orre_trainer_ace_trainer.png"
@@ -7356,6 +7418,21 @@
     "ORRE_NEW_ISLAND:BLASTOISE CLONE": {"pokemon": 9},
     "ORRE_NEW_ISLAND:CHARIZARD CLONE": {"pokemon": 6},
     "ORRE_NEW_ISLAND:VENUSAUR CLONE": {"pokemon": 3},
+    "REALGAM_TOWER:Battle Bingo": {
+      "sheet": "orre_npc_15.png"
+    },
+    "REALGAM_TOWER:WANDERER MIROR B.": {
+      "sheet": "orre_trainer_miror_b.png"
+    },
+    "REALGAM_TOWER:CARBOS": {
+      "item": "CARBOS"
+    },
+    "REALGAM_TOWER:ULTRA BALL": {
+      "item": "ULTRA_BALL"
+    },
+    "REALGAM_TOWER:PROTEIN": {
+      "item": "PROTEIN"
+    },
     "REALGAM_TOWER:Mr. Fuji": {
       "sheet": "orre_npc_18.png"
     },
@@ -7391,7 +7468,40 @@
     },
     "ORRE_LAKE_OF_RAGE:RED GYARADOS": {"pokemon": 130},
     "AGATE_VILLAGE:GYM LEADERS BLAINE & ERIKA": {"sheet": "orre_trainer_leader_erika.png"},
+    "PYRITE_TOWN:WANDERER MIROR B.": {
+      "sheet": "orre_trainer_miror_b.png"
+    },
+    "PYRITE_TOWN:Pyrite Colosseum desk": {
+      "sheet": "orre_npc_15.png"
+    },
+    "PYRITE_TOWN:HYPER POTION": {
+      "item": "HYPER_POTION"
+    },
+    "PYRITE_TOWN:PARLYZ HEAL": {
+      "item": "PARALYZE_HEAL"
+    },
+    "PYRITE_TOWN:FOCUS BAND": {
+      "item": "FOCUS_BAND"
+    },
+    "PYRITE_TOWN:GREAT BALLS": {
+      "item": "GREAT_BALL"
+    },
     "PYRITE_TOWN:GYM LEADER DUKING": {"sheet": "orre_npc_duking.png"},
+    "PHENAC_CITY:WATER STONE": {
+      "item": "WATER_STONE"
+    },
+    "PHENAC_CITY:TM WATER PULSE": {
+      "item": "TM135"
+    },
+    "PHENAC_CITY:PP UP": {
+      "item": "PP_UP"
+    },
+    "PHENAC_CITY:ULTRA BALLS": {
+      "item": "ULTRA_BALL"
+    },
+    "PHENAC_CITY:HYPER POTIONS": {
+      "item": "HYPER_POTION"
+    },
     "PHENAC_CITY:GYM LEADER MISTY": {"sheet": "orre_trainer_leader_misty.png"},
     "XD_CITADARK_ISLE:GYM LEADER DRAKE (REMATCH)": {
       "sheet": "orre_trainer_leader_drake.png"
@@ -7434,6 +7544,12 @@
     "LAKE_VALOR:Confront Saturn at the Lake": {"sheet": "pt_gkanbu2.png"},
     "LAKE_VERITY:Confront Galactic at the Lake": {"sheet": "pt_gkanbu1.png"},
     "REALGAM_TOWER:GYM LEADER BIRCH": {"sheet": "orre_trainer_leader_birch.png"},
+    "XD_CIPHER_KEY_LAIR:TM EARTHQUAKE": {
+      "item": "TM149"
+    },
+    "XD_CIPHER_KEY_LAIR:HYPER POTION": {
+      "item": "HYPER_POTION"
+    },
     "XD_CIPHER_KEY_LAIR:GYM LEADER NORMAN": {"sheet": "orre_trainer_leader_norman.png"},
     "XD_CITADARK_ISLE:GYM LEADER DRAKE": {"sheet": "orre_trainer_leader_drake.png"},
     "SINNOH_ROUTE_208:Berry Master": {"sheet": "pt_oldman2.png"},
@@ -7662,8 +7778,44 @@
     "AGATE_VILLAGE:Blaine": {
       "sheet": "orre_trainer_leader_blaine.png"
     },
+    "SNAGEM_HIDEOUT:RARE CANDIES": {
+      "item": "RARE_CANDY"
+    },
+    "SNAGEM_HIDEOUT:MAX ETHERS": {
+      "item": "MAX_ETHER"
+    },
+    "SNAGEM_HIDEOUT:MAX REVIVES": {
+      "item": "MAX_REVIVE"
+    },
+    "SNAGEM_HIDEOUT:MAX ELIXIR": {
+      "item": "MAX_ELIXIR"
+    },
+    "SNAGEM_HIDEOUT:PP UPS": {
+      "item": "PP_UP"
+    },
+    "SNAGEM_HIDEOUT:ELIXIR": {
+      "item": "ELIXIR"
+    },
+    "SNAGEM_HIDEOUT:MAX POTIONS": {
+      "item": "MAX_POTION"
+    },
     "SNAGEM_HIDEOUT:GYM LEADER PRYCE": {
       "sheet": "orre_trainer_leader_pryce.png"
+    },
+    "GATEON_PORT:SUPER POTION": {
+      "item": "SUPER_POTION"
+    },
+    "GATEON_PORT:AWAKENING": {
+      "item": "AWAKENING"
+    },
+    "GATEON_PORT:POTION": {
+      "item": "POTION"
+    },
+    "GATEON_PORT:PARLYZ HEAL": {
+      "item": "PARALYZE_HEAL"
+    },
+    "GATEON_PORT:POKE BALLS": {
+      "item": "POKE_BALLS"
     },
     "GATEON_PORT:Old man": {
       "sheet": "orre_npc_10.png"
@@ -8002,7 +8154,7 @@
     "SAFARI_ZONE_GATE:Link desk": {
       "sheet": "hg_pcwoman2.png"
     },
-    "TOHJO_FALLS:Waterfall Cave": {
+    "TOHJO_FALLS:Giovanni": {
       "sheet": "hg_sakaki.png"
     },
     "VIOLET_CITY:Wi-Fi Club": {
@@ -9303,6 +9455,18 @@
     "SNAGEM_HIDEOUT:FULL HEALS": {
       "item": "FULL_HEAL"
     },
+    "SS_LIBRA:YELLOW FLUTE": {
+      "item": "YELLOW_FLUTE"
+    },
+    "SS_LIBRA:TM FLAMETHROWER": {
+      "item": "TM125"
+    },
+    "SS_LIBRA:LUXURY BALL": {
+      "item": "LUXURY_BALL"
+    },
+    "SS_LIBRA:LEFTOVERS": {
+      "item": "LEFTOVERS"
+    },
     "SS_LIBRA:FIRE STONE": {
       "item": "FIRE_STONE"
     },
@@ -9384,6 +9548,12 @@
     "KAMINKO_HOUSE:CHOBIN AGAIN": {
       "sheet": "orre_trainer_scientist.png"
     },
+    "POKEMON_HQ_LAB:POTIONS": {
+      "item": "POTION"
+    },
+    "POKEMON_HQ_LAB:ANTIDOTES": {
+      "item": "ANTIDOTE"
+    },
     "POKEMON_HQ_LAB:Spy Naps": {
       "sheet": "orre_trainer_cipher_grunt.png"
     },
@@ -9429,6 +9599,18 @@
     "PYRITE_TOWN:Battle CD 40": {
       "item": "BATTLE_CD_40"
     },
+    "XD_CIPHER_LAB:Hexagon Brothers": {
+      "sheet": "orre_trainer_cipher_redsix.png"
+    },
+    "XD_CIPHER_LAB:FULL HEAL": {
+      "item": "FULL_HEAL"
+    },
+    "XD_CIPHER_LAB:SUPER POTION": {
+      "item": "SUPER_POTION"
+    },
+    "XD_CIPHER_LAB:POKE BALLS": {
+      "item": "POKE_BALLS"
+    },
     "XD_CIPHER_LAB:BATTLE CD 42": {
       "item": "BATTLE_CD_42"
     },
@@ -9471,6 +9653,24 @@
     "PYRITE_TOWN:Miror B. Peon Ferma": {
       "sheet": "orre_trainer_cipher_grunt.png"
     },
+    "THE_UNDER:MAX POTIONS": {
+      "item": "MAX_POTION"
+    },
+    "THE_UNDER:TIMER BALLS": {
+      "item": "TIMER_BALL"
+    },
+    "THE_UNDER:TM ATTRACT": {
+      "item": "TM240"
+    },
+    "THE_UNDER:BLACKGLASSES": {
+      "item": "BLACK_GLASSES"
+    },
+    "THE_UNDER:HYPER POTIONS": {
+      "item": "HYPER_POTION"
+    },
+    "THE_UNDER:AMULET COIN": {
+      "item": "AMULET_COIN"
+    },
     "THE_UNDER:CIPHER PEON KLOAK": {
       "sheet": "orre_trainer_cipher_grunt.png"
     },
@@ -9479,6 +9679,18 @@
     },
     "THE_UNDER:EIN FILE F": {
       "item": "EIN_FILE_F"
+    },
+    "PYRITE_BUILDING:Hunter Doken (again)": {
+      "sheet": "orre_trainer_hunter_m.png"
+    },
+    "PYRITE_BUILDING:REVIVE": {
+      "item": "REVIVE"
+    },
+    "PYRITE_BUILDING:HP UP": {
+      "item": "HP_UP"
+    },
+    "PYRITE_BUILDING:ETHER": {
+      "item": "ETHER"
     },
     "PYRITE_BUILDING:CHASER KAI AT THE LIFT": {
       "sheet": "orre_trainer_chaser_m.png"
@@ -9519,6 +9731,15 @@
     "THE_UNDER:SUBWAY TRAIN BACK": {
       "sheet": "orre_door_lift.png"
     },
+    "SHADOW_PKMN_LAB:TM EARTHQUAKE": {
+      "item": "TM149"
+    },
+    "SHADOW_PKMN_LAB:HP UP": {
+      "item": "HP_UP"
+    },
+    "SHADOW_PKMN_LAB:ELIXIR": {
+      "item": "ELIXIR"
+    },
     "SHADOW_PKMN_LAB:REVIVES": {
       "item": "REVIVE"
     },
@@ -9542,6 +9763,15 @@
     },
     "SHADOW_PKMN_LAB:FULL RESTORE": {
       "item": "FULL_RESTORE"
+    },
+    "MT_BATTLE:FULL HEAL": {
+      "item": "FULL_HEAL"
+    },
+    "MT_BATTLE:TM STEEL WING": {
+      "item": "TM239"
+    },
+    "MT_BATTLE:MT. BATTLE PRIZE": {
+      "sheet": "orre_npc_15.png"
     },
     "MT_BATTLE:MT. BATTLE RECEPTION": {
       "sheet": "orre_npc_15.png"
@@ -9641,6 +9871,15 @@
     },
     "PYRITE_CAVE:Ein File P": {
       "item": "EIN_FILE_P"
+    },
+    "RELIC_CAVE:SUPER POTION": {
+      "item": "SUPER_POTION"
+    },
+    "RELIC_CAVE:POKE BALL": {
+      "item": "POKE_BALLS"
+    },
+    "RELIC_CAVE:BURN HEALS": {
+      "item": "BURN_HEAL"
     },
     "RELIC_CAVE:Eagun": {
       "sheet": "orre_npc_eagun2.png"
@@ -14958,6 +15197,12 @@
       "sheet": "fr_136.png"
     },
     "POWER_PLANT:ELIXIR": {
+      "item": "POKE_BALL"
+    },
+    "POWER_PLANT:ITEM BALL": {
+      "item": "POKE_BALL"
+    },
+    "POWER_PLANT:ITEM BALL ": {
       "item": "POKE_BALL"
     },
     "POWER_PLANT:TM25": {

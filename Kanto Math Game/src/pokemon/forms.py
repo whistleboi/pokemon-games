@@ -347,11 +347,12 @@ def mark_trainer_team(team, trainer_info):
     for p, item in [pi for key in ("team_items", "held") for pi in zip(team, (trainer_info or {}).get(key) or [])]:
         if p and item:
             p.held_item = item
-    # Natures and effort values by team slot ("team_natures": ["ADAMANT", ...] - a Mint's way, items.NATURE_STATS; "team_evs":
+    # Natures and effort values by team slot ("team_natures": ["ADAMANT", ...] - src/pokemon/natures.py; "team_evs":
     # [{"ATTACK": 252, ...}, ...]): X's Battle Maison sets (kalos_maison.json, 12-11)
     for p, nat in zip(team, (trainer_info or {}).get("team_natures") or []):
         if p and nat:
-            p.mint = nat
+            from src.pokemon import natures as _natures
+            _natures.set_nature(p, nat)
     for p, evs in zip(team, (trainer_info or {}).get("team_evs") or []):
         if p and evs:
             p.evs = dict(evs)

@@ -25,7 +25,7 @@ tmaps = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 prog = json.load(open("assets/data/unova_area_data.json", encoding="utf-8"))
 SP = prog["STORY_PROGRESSION"]
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
-BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState", "GymBattleState", "BattleState")
+BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState", "TripleBattleState", "RotationBattleState", "GymBattleState", "BattleState")
 
 print("1) the places and how they join")
 tl, r8, moor, ic, dt = (tmaps[k] for k in ("TUBELINE_BRIDGE", "UNOVA_ROUTE_8", "MOOR_OF_ICIRRUS", "ICIRRUS_CITY", "DRAGONSPIRAL_TOWER"))
@@ -54,12 +54,13 @@ for i, label in enumerate(("Shadow Triad", "Shadow Triad ", "Shadow Triad  ")):
     st = g.current_state if isinstance(g.current_state, CityState) else town("ICIRRUS_CITY", (58, 35))
     talk(st, label)
     cur = until(BATTLES, 800)
-    got.append((type(cur).__name__, team_of(cur)[:1]))
+    got.append((type(getattr(cur, "next_state", None) or cur).__name__, team_of(cur)[:1]))
     if type(cur).__name__ in BATTLES:
         win(cur)
     settle(300)
-check([t for _n, t in got] == [[(625, 65)], [(625, 65)], [(354, 67)]] and all(flags.get("b2_triad_%d" % i) for i in (1, 2, 3)),
-      f"three battles in turn: single, then the triple and rotation as doubles ({got})")
+check([t for _n, t in got] == [[(625, 65)], [(625, 65)], [(354, 67)]] and all(flags.get("b2_triad_%d" % i) for i in (1, 2, 3))
+      and [n for n, _t in got][1:] == ["TripleBattleState", "RotationBattleState"],
+      f"three battles in turn: single, then a Triple and a Rotation Battle, as Black 2 (12-13; {got})")
 
 print("3) Tubeline Bridge")
 tms = story.inventory.get("TM038", 0)

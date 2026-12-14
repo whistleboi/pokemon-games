@@ -99,14 +99,31 @@ if type(ms).__name__ == "MusicalState":
     ms._click(("done",))
     check(ms.stage == "show" and len(ms.performers) == 4, "on stage: you and three others")
     right = 0
+    for p_ in ms.performers[1:]:   # (the rivals: no appeals of their own this time; then one, to steal)
+        p_.plan = []
+    ms.performers[1].worn["arm0"] = 76; ms.performers[1].plan = []
+    appealed = stolen = 0
     for _ in range(4000):
         ms.show_t += 50
         ms.update()
         if ms.math_ui is not None:
             ms._answer(ms.options.index(ms.answer)); right += 1
         ms.draw()
+        if 3000 <= ms.show_t < 3050:
+            check(len(ms.appeal_btns) == 1, "a Prop in an arm: an APPEAL button in the dance")
+            ms.stage_t = -10 ** 6   # (past the stage's first moment, when taps are ignored)
+            ms.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=ms.appeal_btns[0].center)])
+            appealed = ms.appeal is not None and ms.appeal[0] == 0 and ms.light[0] == 0
+            ms.draw(); pygame.image.save(g.screen, "dev/checks/out/unovab4c_appeal.png")
+        if 10000 <= ms.show_t < 10050:
+            ms._appeal(0)
+        if 10500 <= ms.show_t < 10550:
+            stolen = ms._appeal(1) and ms.appeal[0] == 1
         if ms.stage != "show":
             break
+    check(appealed, "your appeal: the spotlight on your Pokemon")
+    check(stolen and ms.performers[0].applause >= 1 and ms.performers[1].applause >= 1,
+          f"applause for an appeal nobody stole; a rival's appeal steals yours ({ms.performers[0].applause}, {ms.performers[1].applause})")
     check(right == 3 and ms.performers[0].spot == 3, f"three spotlight questions, each right answer a spotlight ({right})")
     check(ms.stage == "photo" and ms.photo is not None, "the curtain falls: the photo")
     ms._next()
@@ -123,8 +140,11 @@ st = town("NIMBASA_CITY", (8, 12), "musical", (0, -1))
 ps = people(st)
 check("Fan 1" in ps and "Fan %d" % (nfans + 1) not in ps, "the waiting fans stand in the lobby")
 before = set(M.props(g))
+letter = (flags.get("b2_musical_fan_letters") or [""])[0]
 talk(st, "Fan 1")
 check(len(set(M.props(g)) - before) == 1, "a fan gives you a Prop")
+check(letter and letter in heard() and str(mon.display_name) in letter and flags.get("b2_fan_letters") == [letter],
+      f"...with a fan letter about your Pokemon's show, kept ({letter})")
 talk(st, "Theater owner")
 check(24 in M.props(g) and flags.get("b2_musical_cake"), "the owner's Toy Cake after the first show (Jordan's call)")
 talk(st, "Rival stylist")

@@ -583,9 +583,13 @@ class VoltorbFlipState(_Machine):
 # Each Game Corner's prizes (FireRed/LeafGreen's Celadon; HeartGold/SoulSilver's Goldenrod...):
 # ("POKEMON", species id, coins) or ("ITEM", item key, coins).
 PRIZES = {
-    "CELADON_CITY": [("POKEMON", 63, 180), ("POKEMON", 35, 500), ("POKEMON", 147, 2800), ("POKEMON", 123, 5500),
-                     ("POKEMON", 137, 6500),  # Porygon, as in FireRed / LeafGreen
-                     ("ITEM", "RARE_CANDY", 500), ("ITEM", "NUGGET", 1000)],
+    # FireRed's three windows (Jordan 12-13): its Pokemon plus LeafGreen's Pinsir, its five TMs, its held items
+    "CELADON_CITY": [("POKEMON", 63, 180), ("POKEMON", 35, 500), ("POKEMON", 127, 2500), ("POKEMON", 147, 2800),
+                     ("POKEMON", 123, 5500), ("POKEMON", 137, 9999),
+                     ("ITEM", "TM135", 4000), ("ITEM", "TM265", 3500), ("ITEM", "TM126", 4000),   # Ice Beam, Iron Tail, Thunderbolt,
+                     ("ITEM", "TM114", 4500), ("ITEM", "TM125", 4000),                           #  Shadow Ball, Flamethrower
+                     ("ITEM", "SMOKE_BALL", 800), ("ITEM", "MIRACLE_SEED", 1000), ("ITEM", "CHARCOAL", 1000),
+                     ("ITEM", "MYSTIC_WATER", 1000), ("ITEM", "YELLOW_FLUTE", 1600)],
     "GOLDENROD_CITY": [("POKEMON", 63, 200), ("POKEMON", 23, 700), ("POKEMON", 147, 2100),
                        ("POKEMON", 137, 6500), ("ITEM", "UPGRADE", 4000),   # (Jordan 11-16: Porygon and its Up-Grade, so Porygon2 is in Johto's first run)
                        ("ITEM", "EVERSTONE", 300), ("ITEM", "RARE_CANDY", 500), ("ITEM", "AMULET_COIN", 2000)],
@@ -616,12 +620,12 @@ class PrizeCounterState(GameState):
         self.btn_back = CommandButton((16, 14, 140, 56), "BACK", f["button"], self.leave, bg_color=theme.BACK,
                                       autosize=False)
         self.cards = []
-        cols = 4
-        w, h = 280, 200
-        x0 = (game.width - (cols * w + (cols - 1) * 20)) // 2
+        self.compact = len(self.list) > 8   # (Celadon's three FireRed windows: 16 prizes on one screen, 12-13)
+        cols, (w, h), gap = (6, (196, 156), 10) if self.compact else (4, (280, 200), 20)
+        x0 = (game.width - (cols * w + (cols - 1) * gap)) // 2
         for i, prize in enumerate(self.list):
             r, c = divmod(i, cols)
-            self.cards.append((pygame.Rect(x0 + c * (w + 20), 110 + r * (h + 20), w, h), prize))
+            self.cards.append((pygame.Rect(x0 + c * (w + gap), 104 + r * (h + gap), w, h), prize))
 
     def leave(self):
         self.game.change_state(self.previous_state)
@@ -631,6 +635,9 @@ class PrizeCounterState(GameState):
         if kind == "POKEMON":
             from src.minigames.base import species_name
             return species_name(self.game, what)
+        from src.pokemon import tms
+        if tms.is_tm(what):   # (Celadon's TMs, FireRed 12-13)
+            return tms.label(self.game, what)
         return str(what).replace("_", " ").title()
 
     def _image(self, prize):
@@ -638,6 +645,11 @@ class PrizeCounterState(GameState):
         if kind == "POKEMON":
             from src.minigames.base import icon
             return icon(self.game, what, 110)
+        from src.pokemon import tms
+        if tms.is_tm(what):
+            img = self.game.assets.get_item_image(what)
+            if img is not None:
+                return pygame.transform.smoothscale(img, (80, 80))
         from src.minigames.base import item
         return item(self.game, str(what).lower().replace("_", "-"), 80)
 
@@ -679,9 +691,13 @@ class PrizeCounterState(GameState):
         for rect, prize in self.cards:
             theme.card(screen, rect, hover=rect.collidepoint(mouse), accent=(196, 70, 140))
             img = self._image(prize)
-            screen.blit(img, img.get_rect(center=(rect.centerx, rect.y + 70)))
-            theme.shadow_text(screen, self._name(prize), f["label"], rect.centerx, rect.y + 140, align="center")
-            theme.shadow_text(screen, f"{prize[2]:,} coins", f["caption"], rect.centerx, rect.y + 176,
+            ys = (56, 106, 132) if self.compact else (70, 140, 176)
+            if self.compact and img.get_height() > 84:
+                img = pygame.transform.smoothscale(img, (img.get_width() * 84 // img.get_height(), 84))
+            screen.blit(img, img.get_rect(center=(rect.centerx, rect.y + ys[0])))
+            theme.shadow_text(screen, self._name(prize), f["caption" if self.compact else "label"], rect.centerx,
+                              rect.y + ys[1], align="center")
+            theme.shadow_text(screen, f"{prize[2]:,} coins", f["caption"], rect.centerx, rect.y + ys[2],
                               color=(176, 60, 120), align="center")
         bar = pygame.Rect(16, self.game.height - 86, self.game.width - 32, 78)
         theme.draw_textbox(screen, bar)

@@ -228,6 +228,30 @@ class RegionMapState(GameState):
         theme.card(screen, rect, selected=color != WHITE, accent=color, radius=10)
         theme.shadow_text(screen, text, font, rect.centerx, rect.centery, align="center")
 
+    def _draw_roamers(self, screen):
+        """Where the roaming legends are now (HGSS's Pokegear map: Raikou, Entei; src/world/roamers.py)."""
+        if not self.view or not self._region_map():
+            return
+        from src.world import roamers
+        size = max(56, int(self.scale * 30))
+        for pid, (x, y) in roamers.markers(self.game.story_manager, self.view):
+            key = f"_roam_{pid}_{size}"
+            if key not in _IMAGES:
+                try:
+                    img = pygame.image.load(os.path.join(self.game.assets.assets_dir, "graphics", "sprites", "icons", f"{pid}.png")).convert_alpha()
+                    if img.get_width() >= 2 * img.get_height():   # (a two-frame icon sheet: the first frame)
+                        img = img.subsurface((0, 0, img.get_width() // 2, img.get_height())).copy()
+                    _IMAGES[key] = pygame.transform.scale(img, (size, size * img.get_height() // max(1, img.get_width())))
+                except (pygame.error, FileNotFoundError):
+                    _IMAGES[key] = None
+            sx = self.map_rect.x + (x - self.origin[0]) * self.scale
+            sy = self.map_rect.y + (y - self.origin[1]) * self.scale
+            pygame.draw.circle(screen, GOLD, (int(sx), int(sy)), size // 4 + 2, 3)
+            if _IMAGES[key] is not None:
+                screen.blit(_IMAGES[key], _IMAGES[key].get_rect(center=(int(sx), int(sy))))
+            else:
+                pygame.draw.circle(screen, GOLD, (int(sx), int(sy)), size // 3)
+
     def draw(self):
         screen = self.game.screen
         fonts = self.game.assets.fonts
@@ -256,6 +280,7 @@ class RegionMapState(GameState):
                 pygame.draw.rect(screen, WHITE, rect, 3, border_radius=3)
             if key == self.selected:
                 pygame.draw.rect(screen, GREEN, rect.inflate(16, 16), 4, border_radius=6)
+        self._draw_roamers(screen)
         for key, (x, y) in self.towns():  # you are here (blinks)
             if key == here and (self.frame // 15) % 2 == 0:
                 pygame.draw.circle(screen, RED, (x, y), size // 2 + 4)
