@@ -827,6 +827,46 @@ _sb.draw(_surf, _pk, pygame.Rect(150, 150, 100, 100))
 check(pygame.transform.average_color(_surf)[:3] != (0, 0, 0), "as it comes out of its Ball, its Seals burst out round it")
 
 
+print("23) the Spiky-eared Pichu (12-14, HGSS; form 2060): a Pichu leading at Ilex's shrine; she joins at Lv 30 and never evolves")
+from src.world import spiky_pichu as _sp
+johto(badges=8)
+for _f in (_sp.GOT, _sp.SEEN, "celebi_trip_started"):
+    story.story_flags.pop(_f, None)
+story.story_flags["celebi_trip_done"] = story.story_flags["celebi_trip_home"] = True
+_pc = mk(172); _pc.level = 20; _pc.heal_full()
+story.player_team = [_pc]
+il = route("ILEX_FOREST", "AZALEA_TOWN")
+il.run.player = (16, 59); frames(2)
+for _k in range(2):
+    il.step(0, -1); frames(20)
+said.clear()
+play(until=lambda: story.story_flags.get(_sp.GOT), n=8000)
+play()
+_j = " ".join(said)
+_sk = next((p for p in story.player_team if p and int(p.id) == 2060), None)
+check(_sk is not None and "spiky" in _j.lower() and "old friends" in _j,
+      f"with a Pichu leading, stepping up to the shrine: the Spiky-eared Pichu comes out, an old man comes by, and she joins ({said[:2]})")
+check(_sk is not None and _sk.level == 30 and _sk.gender == "F" and str(_sk.nature).upper() == "NAUGHTY" and not _sk.is_shiny
+      and [str(m).upper() for m in _sk.moves] == _sp.MOVES and "SPIKY" in _sk.name.upper(),
+      f"...SoulSilver's own: Lv 30, female, Naughty, Helping Hand / Volt Tackle / Swagger / Pain Split, never Shiny "
+      f"({_sk and (_sk.name, _sk.level, _sk.gender, _sk.nature, _sk.moves)})")
+from src.pokemon import evolution as _ev
+_sk.level = 100; _sk.friendship = 255
+check(_ev.evolution_options(g, _sk) == [] and _ev.evolution_options(g, _pc) != [], "...and she never evolves (a plain Pichu still does)")
+_sk.level = 30
+from src.states.overworld.dungeon import follower_names as _fn
+import os as _os
+check(all(_os.path.exists(f"assets/graphics/sprites/pokemon/{d}2060.png") for d in ("", "back/", "shiny/", "shiny/back/"))
+      and "2060" in _fn(g, _sk) and _os.path.exists("assets/graphics/dungeon/followers/2060.png"),
+      f"her own battle pictures and walking sheet, SoulSilver's ({_fn(g, _sk)[:3]})")
+story.player_team = [_pc] + [mk(16) for _ in range(5)]
+story.story_flags.pop(_sp.GOT, None); story.story_flags[_sp.SEEN] = True; said.clear()
+_sp.event(g.current_state, {}, [], lambda ls: said.extend(ls))
+check(not story.story_flags.get(_sp.GOT) and not story.story_flags.get(_sp.SEEN) and "Pokemon Center" in " ".join(said),
+      "a full team: the old man asks you to make room at a Center and come back (the scene plays again)")
+story.story_flags[_sp.GOT] = True
+
+
 # (pictures to look at: the Bell Tower's Suicune, Ilex's Farfetch'd)
 johto(badges=8, flags=("wise_trio_beaten",), items=("CLEAR_BELL",))
 story.story_flags.pop("bell_tower_suicune_defeated", None)

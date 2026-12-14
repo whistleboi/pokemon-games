@@ -158,6 +158,7 @@ hoenn_gates            hoenn    story,gates
 hoenn_looks            hoenn    look
 hoenn_maps             hoenn    maps
 hoenn_played           hoenn    story
+hoenn_rules            hoenn    battle
 hoenn_playthrough      hoenn    long,playthrough
 hoenn_start            hoenn    story,start
 hoenn_soaring          hoenn    world

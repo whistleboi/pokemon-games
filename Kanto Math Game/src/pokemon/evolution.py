@@ -203,6 +203,8 @@ def evolution_options(game, poke):
     """[(entry_name, target_id, rule)] for everything this Pokemon can evolve into."""
     if getattr(poke, "special", None) == "rowdy_pikachu":
         return []   # (Yellow's partner Pikachu refuses to evolve, stones included: src/pokemon/rowdy.py)
+    if int(getattr(poke, "id", 0) or 0) == 2060:
+        return []   # (the Spiky-eared Pichu never evolves, as HGSS: src/world/spiky_pichu.py)
     if base_id(poke) == ROCKRUFF or int(getattr(poke, "id", 0) or 0) == 7006:
         return _rockruff_options(game, poke)
     evo_map = game.loader.evolution_map

@@ -90,6 +90,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         self.current_opponent_idx = 0
         self.opponent_pokemon = self.opponent_team[0] if self.opponent_team else None
 
+        __import__("src.world.frontier_rules", fromlist=["pick"]).rental_apply(self, self.opponent_team)   # (the Battle Factory: your rentals stand in for your team)
         self.player_pokemon = self.game.story_manager.player_team[0] if self.game.story_manager.player_team else None
 
         # Regions keep their own party, PC and Bag (StoryManager regional storage), so the party
@@ -362,6 +363,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         """FIGHT: pick one of the four moves, then answer the math question to use it."""
         if self.phase != "MENU":
             return
+        if self.battle_options.get("palace"):   # (the Battle Palace: your Pokemon picks its own move - src/world/frontier_rules.py)
+            return __import__("src.world.frontier_rules", fromlist=["pick"]).fight(self)
         self.phase = "MOVE_SELECT"
         self.action_menu.set_visibility(False)
         self.dialogue_box.set_visibility(False)
@@ -640,6 +643,9 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
     def _ai_choose(self, attacker, defender):
         """Opponents pick the move that does the most damage (power x type x STAB x weather x
         accuracy); now and then they use a status or weather move instead, if it would work."""
+        _own = __import__("src.world.frontier_rules", fromlist=["pick"]).ai_choose(self, attacker)   # (the Battle Palace: the Nature picks)
+        if _own:
+            return _own
         chart = TypeAdvantage(self.game.loader.area_data.get("TYPE_CHART", {}))
         scored = []
         for name in self._battle_moves(attacker):
@@ -1819,6 +1825,9 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         theirs = movelib.info(self.game, self._forced_move(self.opponent_pokemon)
                               or self._ai_choose(self.opponent_pokemon, self.player_pokemon))
         self._foe_next_move = theirs["name"]
+        if self.battle_options.get("arena"):   # (the Battle Arena's Mind: the moves picked - src/world/frontier_rules.py)
+            for _m, _n in ((self.player_pokemon, mine["name"]), (self.opponent_pokemon, theirs["name"])):
+                __import__("src.world.frontier_rules", fromlist=["pick"]).note_choice(self, _m, _n)
         mine, theirs = self.max_order(self.player_pokemon, mine), self.max_order(self.opponent_pokemon, theirs)   # (Max Guard +4; Max Moves 0)
         self._form_msgs.extend(self.mv_turn_start({id(self.player_pokemon): mine["name"],
                                                    id(self.opponent_pokemon): theirs["name"]}))  # (Focus Punch...)
@@ -2091,6 +2100,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             elif self._hp(attacker) > 0:
                 self._adjust_hp(attacker, -self._hp(attacker))
         self._exploding = None
+        if self.battle_options.get("arena"):   # (the Battle Arena's Skill: how the move went)
+            __import__("src.world.frontier_rules", fromlist=["pick"]).note_used(self, attacker, name, lines)
         self.mv_end_move(attacker, defender, name, getattr(self, "_mv_last_d", None) or {}, dmg, lines)
         self._medal_move(attacker, name, lines)
         return dmg, lines, eff
@@ -2994,6 +3005,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             __import__("src.world.funfest", fromlist=["battle_over"]).battle_over(self, "won" if self.player_won and not lost else "lost")
             __import__("src.world.dexnav", fromlist=["ended"]).ended(self.game, self.opponent_pokemon, "won" if self.player_won and not lost else "lost")
         self._sky_restore()
+        __import__("src.world.frontier_rules", fromlist=["pick"]).rental_restore(self)   # (the Battle Factory: your own team back)
         self._level_cap_restore()
         _after = getattr(self, "after_battle", None)   # (a battle's own reckoning once it's over: Inver's rewards, Batch 15)
         if callable(_after):
@@ -3747,6 +3759,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                 elif not self._turn_end_done and self.player_hp > 0 and self.opponent_hp > 0:
                     self._turn_end_done = True
                     weather_msgs = self._weather_end_of_turn() + self.effects_end_of_turn() + self.dynamax_end_of_turn()
+                    if self.battle_options.get("arena") or self.battle_options.get("palace"):   # (the Frontier's rules: the
+                        weather_msgs = weather_msgs + __import__("src.world.frontier_rules", fromlist=["pick"]).turn_end(self)                            #  judges, a style change)
                     if weather_msgs:
                         self.dialogue_box.reset(weather_msgs)
                         self.dialogue_box.set_visibility(True)
