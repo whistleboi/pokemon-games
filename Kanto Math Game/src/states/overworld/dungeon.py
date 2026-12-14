@@ -3360,6 +3360,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
     def _floor_loot(self, loot):
         def roll(rng):  # (asked as each floor is made)
+            if list(loot.get("per_floor") or []) == [0, 0]:   # (a place with nothing lying about - the Trainer Tower and Hill, the
+                return []                                     #  Trick House: not even the late-game Max Revive; 12-14)
             items = core.roll_loot(rng, loot)
             from src.states.overworld.route_encounters import _story_badges
             if _story_badges(self.game) >= self.MAX_REVIVE_BADGES and rng.random() < 0.2:

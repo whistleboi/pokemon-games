@@ -39906,6 +39906,120 @@
     },
     "ETERNA_FOREST:Pokemon Ranger": {
       "sheet": "g5_hoenn_ranger_f.png"
+    },
+    "HOENN_TRAINER_HILL:Receptionist": {
+      "sheet": "em_85.png"
+    },
+    "HOENN_TRAINER_HILL:Nurse": {
+      "sheet": "em_58.png"
+    },
+    "HOENN_TRAINER_HILL:Clerk": {
+      "sheet": "em_83.png"
+    },
+    "HOENN_TRAINER_HILL:Time Board fan": {
+      "sheet": "em_14.png"
+    },
+    "HOENN_TRAINER_HILL:Eager Trainer": {
+      "sheet": "em_33.png"
+    },
+    "HOENN_TRAINER_HILL:Owner": {
+      "sheet": "em_48.png"
+    },
+    "HOENN_TRAINER_HILL:Hex Maniac Alaina": {
+      "sheet": "em_40.png"
+    },
+    "HOENN_TRAINER_HILL:Triathlete Alfonso": {
+      "sheet": "em_51.png"
+    },
+    "HOENN_TRAINER_HILL:Black Belt Theodore": {
+      "sheet": "em_44.png"
+    },
+    "HOENN_TRAINER_HILL:Pokémon Breeder Jayden": {
+      "sheet": "em_20.png"
+    },
+    "HOENN_TRAINER_HILL:Pokémon Breeder Salvadore": {
+      "sheet": "em_65.png"
+    },
+    "HOENN_TRAINER_HILL:Pokémon Breeder Veronica": {
+      "sheet": "em_20.png"
+    },
+    "HOENN_TRAINER_HILL:Psychic Keenan": {
+      "sheet": "em_37.png"
+    },
+    "HOENN_TRAINER_HILL:Aroma Lady Kristina": {
+      "sheet": "em_20.png"
+    },
+    "HOENN_TRAINER_HILL:Gentleman Terrance": {
+      "sheet": "em_48.png"
+    },
+    "HOENN_TRAINER_HILL:Lady Elizabeth": {
+      "sheet": "em_20.png"
+    },
+    "HOENN_TRAINER_HILL:Parasol Lady Annabell": {
+      "sheet": "em_34.png"
+    },
+    "HOENN_TRAINER_HILL:Collector Coleman": {
+      "sheet": "em_39.png"
+    },
+    "HOENN_TRAINER_HILL:Rich Boy Enrique": {
+      "sheet": "em_15.png"
+    },
+    "HOENN_TRAINER_HILL:Lady Colleen": {
+      "sheet": "em_20.png"
+    },
+    "HOENN_TRAINER_HILL:Poké Fan Kimberly": {
+      "sheet": "em_18.png"
+    },
+    "HOENN_TRAINER_HILL:Poké Fan Francisco": {
+      "sheet": "em_25.png"
+    },
+    "HOENN_TRAINER_HILL:Pokémon Ranger Meredith": {
+      "sheet": "em_32.png"
+    },
+    "HOENN_TRAINER_HILL:Kindler Bernard": {
+      "sheet": "em_66.png"
+    },
+    "HOENN_TRAINER_HILL:Ruin Maniac Abraham": {
+      "sheet": "em_55.png"
+    },
+    "HOENN_TRAINER_HILL:Tuber Luc": {
+      "sheet": "em_53.png"
+    },
+    "HOENN_TRAINER_HILL:Youngster Breyden": {
+      "sheet": "em_35.png"
+    },
+    "HOENN_TRAINER_HILL:Tuber Aniya": {
+      "sheet": "em_54.png"
+    },
+    "HOENN_TRAINER_HILL:Bird Keeper Dane": {
+      "sheet": "em_66.png"
+    },
+    "HOENN_TRAINER_HILL:Triathlete Stephanie": {
+      "sheet": "em_43.png"
+    },
+    "HOENN_TRAINER_HILL:Cooltrainer Alfred": {
+      "sheet": "em_33.png"
+    },
+    "HOENN_TRAINER_HILL:Psychic Edie": {
+      "sheet": "em_47.png"
+    },
+    "HOENN_TRAINER_HILL:Cooltrainer Roderick": {
+      "sheet": "em_33.png"
+    },
+    "HOENN_TRAINER_HILL:Cooltrainer Alicia": {
+      "sheet": "em_34.png"
+    },
+    "HOENN_TRAINER_HILL:Expert Terrence": {
+      "sheet": "em_21.png"
+    },
+    "HOENN_TRAINER_HILL:Expert Carlotta": {
+      "sheet": "em_22.png"
+    },
+    "HOENN_TRAINER_HILL:Pokémon Ranger Nora": {
+      "sheet": "em_32.png"
+    },
+    "HOENN_TRAINER_HILL:Pokémon Ranger Gav": {
+      "sheet": "em_31.png"
     }
   },
   "townsperson": "NPC 17.png",

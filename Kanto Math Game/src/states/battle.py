@@ -1957,8 +1957,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         """XP for the KO, as in the games: the Gen 7 formula with the foe's base XP yield and the
         level gap, 1.5x from trainers, 1.2x with strong affection, then growth.XP_BOOST for fast
         leveling, shared out by _xp_shares. Returns messages."""
-        if self.battle_options.get("level_cap"):   # (a level-capped battle gives no Exp.: Black 2's Battle Subway)
-            return []
+        if self.battle_options.get("level_cap") or self.battle_options.get("no_xp"):   # (a level-capped battle gives no Exp.: Black 2's
+            return []                                                                   #  Battle Subway; "no_xp": Emerald's Trainer Hill)
         foe = self.opponent_pokemon
         foe_level = int(foe.__dict__.get("_exp_level") or self._level(foe))   # (Easy Mode: Exp. as at its Normal level - key_mode.py)
         trainer = self.trainer_class != "WILD"
@@ -2881,7 +2881,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                         if _b == hms._norm(self.badge_reward):
                             msgs.append(f"With it, {hms.item_name(_hm)[3:]} can be used outside of battle!")
 
-            money_reward = self._calc_money_reward()
+            money_reward = 0 if self.battle_options.get("no_prize") else self._calc_money_reward()   # ("no_prize": the Trainer Hill)
             if self.game.story_manager.inventory.get("AMULET_COIN", 0) > 0:
                 money_reward *= 2
             if money_reward > 0:

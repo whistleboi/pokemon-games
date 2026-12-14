@@ -306,7 +306,10 @@ class RouteEncounters:
         forms.mark_trainer_team(opponent_team, trainer_info)
         is_boss = bool(trainer_info.get("is_boss_battle") or trainer_info.get("villain") == "leader"
                        or trainer_class in ("ROCKET_LEADER", "RIVAL"))
-        if trainer_info.get("levels") and not levels.postgame_trainers(self.game, area_key):
+        if trainer_info.get("party_level"):   # (every Pokemon at your party's highest level: Emerald's Trainer Hill, Hoenn G6c 12-14)
+            _top = max([int(p.level) for p in self.game.story_manager.player_team if p and not getattr(p, "is_egg", False)] or [5])
+            levels.set_team(opponent_team, [_top] * len(opponent_team), exact=True)
+        elif trainer_info.get("levels") and not levels.postgame_trainers(self.game, area_key):
             # a story trainer's levels from the games (a rival), lifted if the team has outgrown them
             levels.set_team(opponent_team, levels.follow_team(self.game, trainer_info["levels"]), exact=True)
         else:
@@ -337,6 +340,8 @@ class RouteEncounters:
             #  both see you at once battle you together, Platinum's way: dungeon._pair_for, Sinnoh G3 12-13)
         )
         battle_state.frontier = frontier
+        if trainer_info.get("facility"):   # (a region's facility Trainer met on its map: its module's after_battle - the Trainer Hill)
+            battle_state.facility = dict(trainer_info["facility"])
 
         battle_state.play_state_data = {
             "balls_left": self.balls_left,
@@ -852,6 +857,11 @@ class RouteEncounters:
         def go():
             self.hide_menu_buttons()
             self.trigger_trainer_battle(info=info, frontier=fac)
+        if frontier._is_dome(fac):   # (the Battle Dome: the opponent's card, then your two of three - frontier_rules.py)
+            from src.world import frontier_rules
+            _card = lambda: frontier_rules.dome_counter(self, self.game, fac, info, go)
+            (self.say if hasattr(self, "say") else self.show_dialogue)(frontier.intro_lines(self.game, fac), _card)
+            return
         (self.say if hasattr(self, "say") else self.show_dialogue)(frontier.intro_lines(self.game, fac), go)
 
     def action_battle_wild(self):
