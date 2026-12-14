@@ -115992,7 +115992,7 @@
     "title": "Your house",
     "signs": [
      [
-      "The TV's on. A cooking show... Mom's favourite."
+      "It's a TV."
      ]
     ],
     "sign_events": {
@@ -116000,10 +116000,8 @@
       "text": "TV",
       "action": "EVENT",
       "event": {
-       "swarm_news": "HOENN",
-       "lines": [
-        "The TV's on. A cooking show... Mom's favourite."
-       ]
+       "world": "hoenn_tv",
+       "tv": "LITTLEROOT_TOWN:home"
       }
      }
     }
@@ -116011,7 +116009,7 @@
    "home_2": {
     "art": [
      "ccccccccc",
-     "c!c!c!cnc",
+     "c!c!!!cnc",
      ".........",
      ".........",
      ".........",
@@ -116042,6 +116040,9 @@
       "A game console. There's no time for games now!"
      ],
      [
+      "It's a TV."
+     ],
+     [
       "The wall clock. Mom set it to the right time for you."
      ]
     ],
@@ -116060,7 +116061,17 @@
      }
     ],
     "theme": "room",
-    "title": "Your room"
+    "title": "Your room",
+    "sign_events": {
+     "4,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "LITTLEROOT_TOWN:home_2"
+      }
+     }
+    }
    },
    "rival": {
     "art": [
@@ -116068,7 +116079,7 @@
      "ccccccccccc",
      "cc<c..ccccc",
      "...........",
-     "......ccc..",
+     "......!cc..",
      "...........",
      "......cc...",
      "......ccN..",
@@ -116127,12 +116138,27 @@
      }
     ],
     "theme": "room",
-    "title": "{rival_name}'s house"
+    "title": "{rival_name}'s house",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "6,4": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "LITTLEROOT_TOWN:rival"
+      }
+     }
+    }
    },
    "rival_2": {
     "art": [
      "ccccccccc",
-     "cnccc!c!c",
+     "cncc!!c!c",
      ".........",
      ".........",
      "...N.....",
@@ -116177,6 +116203,9 @@
     ],
     "signs": [
      [
+      "It's a TV."
+     ],
+     [
       "A game console. It looks well used."
      ],
      [
@@ -116204,7 +116233,17 @@
      }
     ],
     "theme": "room",
-    "title": "{rival_name}'s room"
+    "title": "{rival_name}'s room",
+    "sign_events": {
+     "4,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "LITTLEROOT_TOWN:rival_2"
+      }
+     }
+    }
    },
    "lab": {
     "art": [
@@ -118784,7 +118823,7 @@
    "wally_home": {
     "art": [
      "ccccccccccc",
-     "ccccccccccc",
+     "cc!cccccccc",
      "...........",
      "...........",
      "...N.cc....",
@@ -118867,7 +118906,22 @@
      }
     ],
     "theme": "room",
-    "title": "Wally's house"
+    "title": "Wally's house",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "2,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "PETALBURG_CITY:wally_home"
+      }
+     }
+    }
    },
    "dreamer_house": {
     "art": [
@@ -121458,7 +121512,7 @@
    "trade_house": {
     "art": [
      "ccccccccccccc",
-     "ccccccccccccc",
+     "ccc!ccccccccc",
      "c........N..c",
      ".............",
      "...cccN......",
@@ -121542,7 +121596,22 @@
      }
     ],
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "3,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "RUSTBORO_CITY:trade_house"
+      }
+     }
+    }
    },
    "cut_house": {
     "art": [
@@ -121633,7 +121702,7 @@
    "school_house": {
     "art": [
      "cccccccccccc",
-     "cccccccccccc",
+     "cccccccc!ccc",
      "............",
      "............",
      "....Ncc.....",
@@ -121702,7 +121771,22 @@
      }
     ],
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "8,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "RUSTBORO_CITY:school_house"
+      }
+     }
+    }
    },
    "flats": {
     "art": [
@@ -121939,7 +122023,7 @@
    "nickname_house": {
     "art": [
      "cccccccccccc",
-     "cccccccccccc",
+     "cccccccc!ccc",
      "............",
      "............",
      "....Ncc.....",
@@ -122021,7 +122105,22 @@
      }
     ],
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "8,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "RUSTBORO_CITY:nickname_house"
+      }
+     }
+    }
    }
   },
   "split": true
@@ -123086,7 +123185,7 @@
    "island_house": {
     "art": [
      "cccccccccc",
-     "cccccccccc",
+     "ccccc!cccc",
      "....N.....",
      "...NccN...",
      "....cc....",
@@ -123153,12 +123252,27 @@
      }
     },
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "5,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "DEWFORD_TOWN:island_house"
+      }
+     }
+    }
    },
    "hall": {
     "art": [
      "ccccccccccccccccc",
-     "ccccccccccccccccc",
+     "ccccccccc!ccccccc",
      ".....N....c..cc..",
      ".........Nc.NccN.",
      "..cccN....c......",
@@ -123340,7 +123454,22 @@
      }
     ],
     "theme": "room",
-    "title": "Dewford Hall"
+    "title": "Dewford Hall",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "9,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "DEWFORD_TOWN:hall"
+      }
+     }
+    }
    },
    "pier_house": {
     "art": [
@@ -126326,7 +126455,7 @@
    "nature_house": {
     "art": [
      "ccccccccccc",
-     "ccccccccccc",
+     "cc!cccccccc",
      "...........",
      "...........",
      "....NccN...",
@@ -126394,7 +126523,22 @@
      }
     ],
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "2,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "SLATEPORT_CITY:nature_house"
+      }
+     }
+    }
    },
    "tent": {
     "art": [
@@ -128502,7 +128646,7 @@
    "rock_smash_house": {
     "art": [
      "ccccccccccc",
-     "ccccccccccc",
+     "cc!cccccccc",
      "...........",
      "...........",
      "....Ncc....",
@@ -128558,7 +128702,22 @@
      }
     ],
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "2,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "MAUVILLE_CITY:rock_smash_house"
+      }
+     }
+    }
    },
    "game_corner": {
     "art": [
@@ -130015,7 +130174,7 @@
    "friend_house": {
     "art": [
      "ccccccccccc",
-     "ccccccccccc",
+     "cc!cccccccc",
      "...........",
      "...........",
      "...NNcc....",
@@ -130083,7 +130242,22 @@
      }
     ],
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "2,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "VERDANTURF_TOWN:friend_house"
+      }
+     }
+    }
    },
    "league_house": {
     "art": [
@@ -131213,7 +131387,7 @@
    "rest_house": {
     "art": [
      "cccccccccc",
-     "cccccccccc",
+     "ccccc!cccc",
      "..........",
      "....ccN...",
      "....cc....",
@@ -131256,7 +131430,22 @@
      }
     },
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "5,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "HOENN_ROUTE_111:rest_house"
+      }
+     }
+    }
    }
   },
   "inside": {
@@ -132715,7 +132904,7 @@
    "reminder_house": {
     "art": [
      "ccccccccccc",
-     "ccccccccccc",
+     "cc!cccccccc",
      "...........",
      "...........",
      "....Ncc....",
@@ -132762,7 +132951,22 @@
      }
     ],
     "theme": "room",
-    "title": "Move Reminder's house"
+    "title": "Move Reminder's house",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "2,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "FALLARBOR_TOWN:reminder_house"
+      }
+     }
+    }
    },
    "tent": {
     "art": [
@@ -133206,7 +133410,7 @@
    "fossil_house": {
     "art": [
      "cccccccccc",
-     "cccc<ccccc",
+     "cccc<cccc!",
      "...N...cc.",
      ".....cc...",
      ".cc.......",
@@ -133254,7 +133458,22 @@
      }
     ],
     "theme": "room",
-    "title": "Fossil Maniac's house"
+    "title": "Fossil Maniac's house",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "9,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "HOENN_ROUTE_114:fossil_house"
+      }
+     }
+    }
    },
    "fossil_tunnel": {
     "art": [
@@ -135957,7 +136176,7 @@
    "egg_house": {
     "art": [
      "cccccccccc",
-     "cccccccccc",
+     "ccccc!cccc",
      "..........",
      "..N.cc....",
      "....cc..N.",
@@ -136032,7 +136251,22 @@
      }
     },
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "5,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "LAVARIDGE_TOWN:egg_house"
+      }
+     }
+    }
    }
   },
   "hidden": {
@@ -138208,7 +138442,7 @@
    "hidden_power_house": {
     "art": [
      "cccccccc",
-     "cccccccc",
+     "cccccc!c",
      ".cccc...",
      "..Ncc.N.",
      "........",
@@ -138273,7 +138507,22 @@
      }
     ],
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "6,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "FORTREE_CITY_UPPER:hidden_power_house"
+      }
+     }
+    }
    },
    "dex_house": {
     "art": [
@@ -138353,7 +138602,7 @@
    "wingull_house": {
     "art": [
      "cccccccc",
-     "cccccccc",
+     "cccccc!c",
      ".cccc...",
      ".NNcc...",
      "......N.",
@@ -138428,7 +138677,22 @@
      }
     ],
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "6,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "FORTREE_CITY_UPPER:wingull_house"
+      }
+     }
+    }
    },
    "nature_house": {
     "art": [
@@ -141779,7 +142043,7 @@
    "motel": {
     "art": [
      "cccccccccccc",
-     "cc<ccccccccc",
+     "cc<ccccccc!c",
      "............",
      "..........N.",
      "..cc....cc..",
@@ -141837,7 +142101,22 @@
      }
     ],
     "theme": "room",
-    "title": "Cove Lily Motel"
+    "title": "Cove Lily Motel",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "10,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "LILYCOVE_CITY:motel"
+      }
+     }
+    }
    },
    "motel_2": {
     "art": [
@@ -141996,7 +142275,7 @@
    "pokeblock_house": {
     "art": [
      "ccccccccccc",
-     "ccccccccccc",
+     "cc!cccccccc",
      "...........",
      "..N........",
      ".N.N.ccN...",
@@ -142131,12 +142410,27 @@
      }
     ],
     "theme": "room",
-    "title": "Pokéblock Master's house"
+    "title": "Pokéblock Master's house",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "2,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "LILYCOVE_CITY:pokeblock_house"
+      }
+     }
+    }
    },
    "move_deleter": {
     "art": [
      "ccccccccccc",
-     "ccccccccccc",
+     "cc!cccccccc",
      "...........",
      "...........",
      "....Ncc....",
@@ -142193,12 +142487,27 @@
      }
     ],
     "theme": "room",
-    "title": "Move Deleter's house"
+    "title": "Move Deleter's house",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "2,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "LILYCOVE_CITY:move_deleter"
+      }
+     }
+    }
    },
    "fan_club": {
     "art": [
      "cccccccccccc",
-     "cccccccccccc",
+     "cccccccc!ccc",
      "............",
      "....cccc....",
      "....cccc....",
@@ -142364,7 +142673,22 @@
      }
     ],
     "theme": "room",
-    "title": "Pokémon Trainer Fan Club"
+    "title": "Pokémon Trainer Fan Club",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "8,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "LILYCOVE_CITY:fan_club"
+      }
+     }
+    }
    },
    "house_kecleon": {
     "art": [
@@ -144994,7 +145318,7 @@
    "berry_master": {
     "art": [
      "ccccccccccc",
-     "ccccccccccc",
+     "cc!cccccccc",
      "...........",
      "...........",
      "....NccN...",
@@ -145046,7 +145370,22 @@
      }
     ],
     "theme": "room",
-    "title": "Berry Master's house"
+    "title": "Berry Master's house",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "2,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "HOENN_ROUTE_123:berry_master"
+      }
+     }
+    }
    }
   },
   "inside": {
@@ -146587,7 +146926,7 @@
    "block_house": {
     "art": [
      "ccccccccccc",
-     "ccccccccccc",
+     "cc!cccccccc",
      "...........",
      "...N.......",
      ".....ccN...",
@@ -146660,7 +146999,22 @@
      }
     ],
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "2,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "MOSSDEEP_CITY:block_house"
+      }
+     }
+    }
    },
    "wingull_house": {
     "art": [
@@ -147054,7 +147408,7 @@
    "rod_house": {
     "art": [
      "ccccccccccc",
-     "ccccccccccc",
+     "cc!cccccccc",
      "...........",
      "...........",
      "....Ncc....",
@@ -147123,7 +147477,22 @@
      }
     ],
     "theme": "room",
-    "title": "Fisherman's house"
+    "title": "Fisherman's house",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "2,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "MOSSDEEP_CITY:rod_house"
+      }
+     }
+    }
    },
    "steven": {
     "art": [
@@ -153755,7 +154124,7 @@
    "friend_house": {
     "art": [
      "cccccccccc",
-     "cccccccccc",
+     "ccccccc!cc",
      "..........",
      "c.........",
      "c...cc....",
@@ -153842,7 +154211,22 @@
      }
     ],
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "7,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "PACIFIDLOG_TOWN:friend_house"
+      }
+     }
+    }
    },
    "trade_house": {
     "art": [
@@ -153932,7 +154316,7 @@
    "sky_house": {
     "art": [
      "cccccccccc",
-     "cccccccccc",
+     "ccccccc!cc",
      "..........",
      "c.........",
      "c..Ncc.N..",
@@ -154022,7 +154406,22 @@
      }
     ],
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "7,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "PACIFIDLOG_TOWN:sky_house"
+      }
+     }
+    }
    },
    "mirage_house": {
     "art": [
@@ -154870,7 +155269,7 @@
    "brick_house": {
     "art": [
      "cccccccc",
-     "cccccccc",
+     "ccccccc!",
      "........",
      "..Ncc...",
      "..Ncc...",
@@ -154930,7 +155329,22 @@
      }
     },
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "7,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "SOOTOPOLIS_CITY:brick_house"
+      }
+     }
+    }
    },
    "orb_house": {
     "art": [
@@ -155042,7 +155456,7 @@
    "ruin_house": {
     "art": [
      "cccccccc",
-     "cccccccc",
+     "ccccccc!",
      ".....N..",
      "..Ncc...",
      "..Ncc...",
@@ -155108,7 +155522,22 @@
      }
     },
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "7,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "SOOTOPOLIS_CITY:ruin_house"
+      }
+     }
+    }
    },
    "lab_house": {
     "art": [
@@ -155227,7 +155656,7 @@
    "crater_house": {
     "art": [
      "cccccccc",
-     "cccccccc",
+     "ccccccc!",
      "........",
      "...ccN..",
      ".N.cc...",
@@ -155284,7 +155713,22 @@
      }
     },
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "7,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "SOOTOPOLIS_CITY:crater_house"
+      }
+     }
+    }
    },
    "size_house": {
     "art": [
@@ -155375,7 +155819,7 @@
    "old_trainer": {
     "art": [
      "ccccccccccc",
-     "ccmcmcccccc",
+     "ccmcmcc!ccc",
      "..ccc......",
      ".........N.",
      "......Ncc..",
@@ -155447,7 +155891,22 @@
      }
     ],
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "7,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "SOOTOPOLIS_CITY:old_trainer"
+      }
+     }
+    }
    },
    "gym": {
     "art": [
@@ -168420,7 +168879,7 @@
     "art": [
      "ccccccccc",
      "ccccccccc",
-     "ccccccccc",
+     "cccc!cccc",
      ".........",
      "..N......",
      ".........",
@@ -168454,13 +168913,28 @@
      }
     },
     "theme": "room",
-    "title": "Battle Frontier Lounge"
+    "title": "Battle Frontier Lounge",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "4,2": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "HOENN_BATTLE_FRONTIER:lounge_trade"
+      }
+     }
+    }
    },
    "lounge_tutors": {
     "art": [
      "ccccccccc",
      "ccccccccc",
-     "ccccccccc",
+     "cccc!cccc",
      ".........",
      ".........",
      "..N...N..",
@@ -168499,13 +168973,28 @@
      }
     },
     "theme": "room",
-    "title": "Battle Frontier Lounge"
+    "title": "Battle Frontier Lounge",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "4,2": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "HOENN_BATTLE_FRONTIER:lounge_tutors"
+      }
+     }
+    }
    },
    "lounge_bet": {
     "art": [
      "ccccccccc",
      "ccccccccc",
-     "ccccccccc",
+     "cccc!cccc",
      ".........",
      ".........",
      ".........",
@@ -168539,13 +169028,28 @@
      }
     },
     "theme": "room",
-    "title": "Battle Frontier Lounge"
+    "title": "Battle Frontier Lounge",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "4,2": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "HOENN_BATTLE_FRONTIER:lounge_bet"
+      }
+     }
+    }
    },
    "lounge_breeder": {
     "art": [
      "ccccccccc",
      "ccccccccc",
-     "ccccccccc",
+     "cccc!cccc",
      ".........",
      ".........",
      ".........",
@@ -168579,13 +169083,28 @@
      }
     },
     "theme": "room",
-    "title": "Battle Frontier Lounge"
+    "title": "Battle Frontier Lounge",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "4,2": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "HOENN_BATTLE_FRONTIER:lounge_breeder"
+      }
+     }
+    }
    },
    "lounge_whisper": {
     "art": [
      "ccccccccc",
      "ccccccccc",
-     "ccccccccc",
+     "cccc!cccc",
      ".........",
      ".........",
      "....N....",
@@ -168623,12 +169142,27 @@
      }
     },
     "theme": "room",
-    "title": "Battle Frontier Lounge"
+    "title": "Battle Frontier Lounge",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "4,2": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "HOENN_BATTLE_FRONTIER:lounge_whisper"
+      }
+     }
+    }
    },
    "lounge_news": {
     "art": [
      "ccccccccccccc",
-     "ccccccccccccc",
+     "cccccc!cccccc",
      ".ccccc.ccccc.",
      ".............",
      "......c.N....",
@@ -168675,7 +169209,22 @@
      }
     ],
     "theme": "room",
-    "title": "Battle Frontier Lounge"
+    "title": "Battle Frontier Lounge",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "6,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "HOENN_BATTLE_FRONTIER:lounge_news"
+      }
+     }
+    }
    },
    "maison": {
     "art": [

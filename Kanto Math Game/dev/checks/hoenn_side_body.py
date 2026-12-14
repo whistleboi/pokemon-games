@@ -234,4 +234,36 @@ _m.current_hp = 0
 _ro.after_battle(g, _m)
 check(story.story_flags.get("southern_island_eon_caught") and 380 not in _ro.loose(story, "HOENN"), "...knocked out: gone till the next Hall of Fame, the island's step done")
 
+print("f) Emerald's TV shows: every TV in Hoenn's houses")
+from src.world import hoenn_tv as _tv, swarms as _sw
+_tvs = [(k, rk) for k, v in MAPS.items() for rk, r in (v.get("rooms") or {}).items() if isinstance(r, dict)
+        for e in (r.get("sign_events") or {}).values() if isinstance(e, dict) and (e.get("event") or {}).get("world") == "hoenn_tv"]
+check(len(_tvs) == 38 and ("LITTLEROOT_TOWN", "home") in _tvs and ("SOOTOPOLIS_CITY", "old_trainer") in _tvs,
+      f"...38 TVs, Emerald's own: your house's to Sootopolis ({len(_tvs)})")
+_old_today = _sw.today
+_sw.today = lambda story, region, day=None: None
+story.story_flags["mauville_hipster_words"] = ["SLICK"]
+story.story_flags["mauville_bard_song"] = ["OCEAN", "SKY", "BIKE", "RAIN", "WIN", "SMILE"]
+story.story_flags["frontier_tower_best"] = 7
+story.player_team[0].nickname = "SPARKY"
+_seen = {tuple(_tv.show_for(g, f"{a}:{r}", day=d))[0].split("!")[0] for a, r in _tvs for d in range(7)}
+check(len(_seen) >= 5 and any("NAME RATER" in x for x in _seen) and any("BRAVO" in x for x in _seen), f"...a different show by house and day ({sorted(_seen)})")
+check(_tv.show_for(g, "x", day=1) == _tv.show_for(g, "x", day=1), "...the same TV shows the same thing all day")
+check(any("SLICK" in s for d in range(40) for s in _tv.show_for(g, "x", day=d)), "...Dewford Trends: the Hipster's word")
+check(any("Ocean Sky" in s for d in range(40) for s in _tv.show_for(g, "x", day=d)), "...the Bard's Hit Parade: your song")
+_sw.today = lambda story, region, day=None: ("HOENN_ROUTE_102", 273) if region == "HOENN" else None
+_n = _tv.show_for(g, "LITTLEROOT_TOWN:home")
+check(_n[0].startswith("BREAKING NEWS!") and "Seedot" in _n[0], f"...an outbreak on: every TV breaks in with it ({_n[0][:70]})")
+_sw.today = _old_today
+t = town("LITTLEROOT_TOWN", "OLDALE_TOWN", "home")
+said.clear()
+t.player = t.anim_from = (4, 5); t.anim = 0; t.walk_goal = None
+t.step(0, -1)
+frames(3)
+shot("side_f_tv")
+play()
+w = list(said)
+check(any(("POKEMON TODAY" in s or "NAME RATER" in s or "FAN CLUB" in s or "BRAVO" in s or "DEWFORD" in s or "HIT PARADE" in s or "MASTERS" in s) for s in w),
+      f"...in your house: press the TV and the show is on ({w[:1]})")
+
 print(f"\n##### {fails} failures")
