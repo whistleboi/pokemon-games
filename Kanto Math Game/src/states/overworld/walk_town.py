@@ -2197,7 +2197,7 @@ class WalkTownState(TownWalkUps, CityState):
                     t = self._facing_tile()
                     _pk = __import__("src.world.pika_talk", fromlist=["at"]).at(self, t)
                     if _pk is not None:   # (Yellow: turn round to the rowdy Pikachu and it shows how it feels; Kanto G7)
-                        self.show_message(__import__("src.world.pika_talk", fromlist=["lines"]).lines(_pk))
+                        __import__("src.world.pika_talk", fromlist=["speak"]).speak(self, _pk)
                     elif t in self.signs:
                         self._read(t)
                     elif t in self._people():
@@ -2243,8 +2243,7 @@ class WalkTownState(TownWalkUps, CityState):
                         and __import__("src.world.pika_talk", fromlist=["at"]).at(self, goal) is not None:
                     self.walk_goal = None   # (a tap on the rowdy Pikachu beside you: turn to it and it answers - Yellow, Kanto G7)
                     self.facing = (goal[0] - self.player[0], goal[1] - self.player[1])
-                    self.show_message(__import__("src.world.pika_talk", fromlist=["lines"]).lines(
-                        __import__("src.world.pika_talk", fromlist=["at"]).at(self, goal)))
+                    __import__("src.world.pika_talk", fromlist=["speak"]).speak(self, __import__("src.world.pika_talk", fromlist=["at"]).at(self, goal))
                 elif abs(goal[0] - self.player[0]) + abs(goal[1] - self.player[1]) == 1:
                     self.walk_goal = None
                     self.step(goal[0] - self.player[0], goal[1] - self.player[1])
@@ -2683,6 +2682,10 @@ class WalkTownState(TownWalkUps, CityState):
     def _draw_story_weather(self, screen, view):
         """Weather the story brings to a town, drawn over it outdoors (the area's "story_weather" with "show": "snow": Orange
         5.7's storm over Shamouti during the spheres story; src/world/seasons.py story_weather): a grey sky and falling snow."""
+        from src.world import seasons, weather_fx as _wfx
+        _fx = _wfx.map_fx(self.game, self.area_key, room=getattr(self, "room", None) or None, pos=tuple(getattr(self, "player", ()) or ()))
+        if _fx:   # (the place's own look: Emerald's fog in Lavaridge Gym's steam - G5)
+            _wfx.draw_fx(screen, view, _fx)
         from src.world import seasons
         w = seasons.story_weather(self.game, self.area_key)
         if getattr(self, "room", None):
@@ -2747,6 +2750,8 @@ class WalkTownState(TownWalkUps, CityState):
             theme.draw_panel(screen, self.hover_bg_rect, radius=12, tab=False)
         if self.npc_active and self.npc_dialogue:
             self.npc_dialogue.draw(screen)
+        if getattr(self, "_pika_face", None):   # (Yellow's Pikachu: its face over its words, gone with them - src/world/pika_talk.py)
+            __import__("src.world.pika_talk", fromlist=["draw_face"]).draw_face(self, screen)
         self.game.ui_manager.draw(screen)
 
     def _draw_world(self, screen, view, fonts):
@@ -3402,8 +3407,7 @@ class WalkTownState(TownWalkUps, CityState):
             self._draw_gates(screen, *self._origin())
         if getattr(self, "dark", None):
             self._draw_dark(screen, view, centre, at)
-        if self.room is None:
-            self._draw_story_weather(screen, view)
+        self._draw_story_weather(screen, view)   # (outdoors the weather; in a room only its own look - G5's fog)
         if not self._busy():
             self._draw_guide(screen, at)
 
