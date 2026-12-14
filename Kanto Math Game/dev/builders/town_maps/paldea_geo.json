@@ -15354,7 +15354,18 @@
    0,
    0
   ],
-  "doors": [],
+  "doors": [
+   {
+    "x": 157,
+    "y": 402,
+    "id": "a_w09_nushi_door",
+    "to": "OPEN_SKY_DEN",
+    "arrive": [
+     13,
+     28
+    ]
+   }
+  ],
   "warps": [],
   "people": [
    {
@@ -19372,7 +19383,18 @@
    0,
    0
   ],
-  "doors": [],
+  "doors": [
+   {
+    "x": 498,
+    "y": 200,
+    "id": "a_w14_nushi_door",
+    "to": "ORTHWORM_DEN",
+    "arrive": [
+     13,
+     28
+    ]
+   }
+  ],
   "warps": [],
   "people": [
    {
@@ -59381,6 +59403,172 @@
    "111111111111111111111111111111111111111111111111111111111111111111111",
    "111111111111111111111111111111111111111111111111111111111111111111111",
    "111111111111111111111111111111111111111111111111111111111111111111111"
+  ]
+ },
+ "OPEN_SKY_DEN": {
+  "name": "OPEN_SKY_DEN",
+  "area": "a_w09_nushi",
+  "zone": "a_w09_nushi",
+  "origin": [
+   -13.0,
+   -16.0
+  ],
+  "w": 27,
+  "h": 32,
+  "tile_m": 1.0,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc",
+   "cccccccccccc..ccccccccccccc",
+   "cccccccccc.......cccccccccc",
+   "ccccccccc.....c.....ccccccc",
+   "cccccccc.......cc.ccccccccc",
+   "cccccc...........c.cccccccc",
+   "ccc..................cccccc",
+   "ccc...................ccccc",
+   "cc.................c..ccccc",
+   "cc.....................cccc",
+   "cc......................ccc",
+   "cc......................ccc",
+   "ccc.....................ccc",
+   "ccc.....................ccc",
+   "ccc....................cccc",
+   "ccc...................ccccc",
+   "cccc..................ccccc",
+   "ccccc................cccccc",
+   "ccccc...............ccccccc",
+   "ccccccc............cccccccc",
+   "cccccccccc......ccccccccccc",
+   "ccccccccccc....cccccccccccc",
+   "ccccccccccc....cccccccccccc",
+   "ccccccccccc....cccccccccccc",
+   "ccccccccccc....cccccccccccc",
+   "ccccccccccc....cccccccccccc",
+   "ccccccccccc....cccccccccccc",
+   "ccccccccccc....cccccccccccc",
+   "ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc"
+  ],
+  "scene": "P_TITAN_DEN",
+  "scene_at": [
+   0,
+   0
+  ],
+  "doors": [
+   {
+    "x": 13,
+    "y": 29,
+    "id": "a_w09_nushi_entrance",
+    "to": "WEST_ONE_NORTH",
+    "arrive": [
+     157,
+     403
+    ]
+   }
+  ],
+  "warps": [],
+  "people": [],
+  "trainers": [],
+  "points": [],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "file_gates": [],
+  "edges": {},
+  "patches": {},
+  "gates": [],
+  "grid_stats": {
+   "open": 336
+  },
+  "bgm": "SET_STATE_WEST_MOUNTAIN",
+  "entry": [
+   13,
+   29
+  ]
+ },
+ "ORTHWORM_DEN": {
+  "name": "ORTHWORM_DEN",
+  "area": "a_w14_nushi",
+  "zone": "a_w14_nushi",
+  "origin": [
+   -13.0,
+   -16.0
+  ],
+  "w": 27,
+  "h": 32,
+  "tile_m": 1.0,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc",
+   "cccccccccccc..ccccccccccccc",
+   "cccccccccc.......cccccccccc",
+   "ccccccccc.....c.....ccccccc",
+   "cccccccc.......cc.ccccccccc",
+   "cccccc...........c.cccccccc",
+   "ccc..................cccccc",
+   "ccc...................ccccc",
+   "cc.................c..ccccc",
+   "cc.....................cccc",
+   "cc......................ccc",
+   "cc......................ccc",
+   "ccc.....................ccc",
+   "ccc.....................ccc",
+   "ccc....................cccc",
+   "ccc...................ccccc",
+   "cccc..................ccccc",
+   "ccccc................cccccc",
+   "ccccc...............ccccccc",
+   "ccccccc............cccccccc",
+   "cccccccccc......ccccccccccc",
+   "ccccccccccc....cccccccccccc",
+   "ccccccccccc....cccccccccccc",
+   "ccccccccccc....cccccccccccc",
+   "ccccccccccc....cccccccccccc",
+   "ccccccccccc....cccccccccccc",
+   "ccccccccccc....cccccccccccc",
+   "ccccccccccc....cccccccccccc",
+   "ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc"
+  ],
+  "scene": "P_TITAN_DEN",
+  "scene_at": [
+   0,
+   0
+  ],
+  "doors": [
+   {
+    "x": 13,
+    "y": 29,
+    "id": "a_w14_nushi_entrance",
+    "to": "EAST_THREE",
+    "arrive": [
+     498,
+     201
+    ]
+   }
+  ],
+  "warps": [],
+  "people": [],
+  "trainers": [],
+  "points": [],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "file_gates": [],
+  "edges": {},
+  "patches": {},
+  "gates": [],
+  "grid_stats": {
+   "open": 336
+  },
+  "bgm": "SET_STATE_EAST_MOUNTAIN",
+  "entry": [
+   13,
+   29
   ]
  }
 }
