@@ -91,12 +91,20 @@ class PokeMartState(GameState):
                     ok = (not on) if need.startswith("!") else on
                 else:
                     ok = not need or (champ if need == "post" else (champ or have >= int(need)))
+                if ok and item == "WEATHER_ROCKS":   # (the Weather Dial's rocks for this region's weathers: our own system, 12-13)
+                    out += [r for r in self._regional_weather_rocks() if r not in out]
+                    continue
+                if ok and item.startswith("TM:"):   # ("TM:MOVE": the TM teaching it, whatever its number in our list - Hoenn G2)
+                    from src.pokemon import tms
+                    item = tms.key_for_move(self.game, item[3:])
+                    ok = bool(item)
                 if ok:
                     out.append(item)
                     if cost:
                         self._stock_price[item] = int(cost)
-            if own:   # (and the game's own rule: TMs by badges on every Mart, Jordan 11-03)
-                from src.pokemon import tms
+            from src.pokemon import tms
+            if own and region not in tms.REAL_TM_REGIONS:   # (and the game's own rule: TMs by badges on every Mart, Jordan 11-03;
+                #  not where the maps carry the game's own TMs - Hoenn sells only ORAS's, on its own shelves: gap cards 12-13)
                 out += [t for t in tms.mart_stock(self.game, 8 if champ else have) if t not in out]
                 from src.states.overworld import is_league   # (the League's own extras, as on every shelf)
                 if is_league(story.get_current_area_data().get("gym")):
@@ -127,7 +135,8 @@ class PokeMartState(GameState):
         if badges >= 2:
             items.append("EVERSTONE")
         from src.pokemon import tms, zpower
-        items += tms.mart_stock(self.game, badges)  # the TMs for this many badges (Jordan, 11-03)
+        if story.get_current_region() not in tms.REAL_TM_REGIONS:   # (Hoenn: only its game's TM shelves, gap cards 12-13)
+            items += tms.mart_stock(self.game, badges)  # the TMs for this many badges (Jordan, 11-03)
         items += zpower.mart_stock(story)  # Alola's Z-Crystals, Paldea's Tera Shards
         from src.states.overworld import is_league
         if is_league(story.get_current_area_data().get("gym")):

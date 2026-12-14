@@ -314,10 +314,12 @@
         {"text": "Magma Grunt", "action": "EVENT", "event": {"lines": ["Magma Grunt: You saw us, huh. Team Magma and Team Aqua... it wasn't meant to be.", "Magma Grunt: I'm making a fresh start. Please take my Camerupt. It deserves a better Trainer."], "gift_pokemon": 323, "gift_level": 30, "gift_item": {"PASSHO_BERRY": 1}, "requires": ["party_room"], "fail": ["Magma Grunt: Make some room in your party first."], "flag": "got_camerupt_frontier", "done": ["Magma Grunt: Look after Camerupt for me."]}},
         {"text": "Aqua Grunt", "action": "EVENT", "event": {"lines": ["Aqua Grunt: We've called it off. No hard feelings, though!", "Aqua Grunt: My Sharpedo wants to see the world. Will you take it with you?"], "gift_pokemon": 319, "gift_level": 30, "gift_item": {"WACAN_BERRY": 1}, "requires": ["party_room"], "fail": ["Aqua Grunt: Make some room in your party first."], "flag": "got_sharpedo_frontier", "done": ["Aqua Grunt: Sharpedo's in good hands. I can tell."]}},
         {"text": "Whismur show", "action": "EVENT", "event": {"lines": ["Showman: Welcome to the famous Whismur show! Watch them dance, then guess which one holds the Big Mushroom!", "Showman: ...You guessed right! The Big Mushroom is yours!"], "daily_gift": {"key": "frontier_whismur_day", "items": ["BIG_MUSHROOM"], "wait": ["Showman: The Whismur are resting. Come back tomorrow for another show!"]}}},
-        {"text": "Tutor Thunder Punch", "action": "EVENT", "event": {"lines": ["Move Tutor: Thunder Punch, for 8 Battle Points. Win them at the Frontier!"], "tutor": {"move": "THUNDER-PUNCH", "bp": 8}}},
-        {"text": "Tutor Fire Punch", "action": "EVENT", "event": {"lines": ["Move Tutor: Fire Punch, for 8 BP. A hot deal!"], "tutor": {"move": "FIRE-PUNCH", "bp": 8}}},
-        {"text": "Tutor Ice Punch", "action": "EVENT", "event": {"lines": ["Move Tutor: An Ice Punch, coming right up! That's 8 BP."], "tutor": {"move": "ICE-PUNCH", "bp": 8}}},
-        {"text": "Tutor Superpower", "action": "EVENT", "event": {"lines": ["Move Tutor: Superpower! Hits hard, and it's 16 BP."], "tutor": {"move": "SUPERPOWER", "bp": 16}}},
+        {"text": "Resort tutor: quick moves", "action": "EVENT", "event": {"lines": ["Move Tutor: Quick, handy moves for Battle Points. Pick one!"], "tutor": {"move": "BIND", "choices": ["BIND", "SNORE", "WATER-PULSE", "SHOCK-WAVE", "BUG-BITE", "COVET", "LOW-KICK", "SIGNAL-BEAM", "GIGA-DRAIN", "THUNDER-PUNCH", "FIRE-PUNCH", "ICE-PUNCH", "DRAIN-PUNCH", "KNOCK-OFF", "SUPER-FANG", "DUAL-CHOP", "ENDEAVOR"], "bp_costs": {"BIND": 4, "SNORE": 4, "WATER-PULSE": 4, "SHOCK-WAVE": 4, "BUG-BITE": 4, "COVET": 4, "LOW-KICK": 8, "SIGNAL-BEAM": 8, "GIGA-DRAIN": 8, "THUNDER-PUNCH": 8, "FIRE-PUNCH": 8, "ICE-PUNCH": 8, "DRAIN-PUNCH": 8, "KNOCK-OFF": 12, "SUPER-FANG": 12, "DUAL-CHOP": 12, "ENDEAVOR": 16}}}},
+        {"text": "Resort tutor: power moves", "action": "EVENT", "event": {"lines": ["Move Tutor: Big hitters, every one. Pay in Battle Points!"], "tutor": {"move": "UPROAR", "choices": ["UPROAR", "IRON-TAIL", "BOUNCE", "DRILL-RUN", "IRON-HEAD", "ZEN-HEADBUTT", "AQUA-TAIL", "DRAGON-PULSE", "SEED-BOMB", "HEAT-WAVE", "LAST-RESORT", "HYPER-VOICE", "FOUL-PLAY", "EARTH-POWER", "OUTRAGE", "SUPERPOWER", "GUNK-SHOT", "SKY-ATTACK", "FOCUS-PUNCH"], "bp_costs": {"UPROAR": 8, "IRON-TAIL": 8, "BOUNCE": 8, "DRILL-RUN": 8, "IRON-HEAD": 8, "ZEN-HEADBUTT": 8, "AQUA-TAIL": 12, "DRAGON-PULSE": 12, "SEED-BOMB": 12, "HEAT-WAVE": 12, "LAST-RESORT": 12, "HYPER-VOICE": 12, "FOUL-PLAY": 12, "EARTH-POWER": 12, "OUTRAGE": 16, "SUPERPOWER": 16, "GUNK-SHOT": 16, "SKY-ATTACK": 16, "FOCUS-PUNCH": 16}}}},
+        {"text": "Resort tutor: tricky moves", "action": "EVENT", "event": {"lines": ["Move Tutor: Clever moves for clever Trainers. Which one?"], "tutor": {"move": "BLOCK", "choices": ["BLOCK", "SKILL-SWAP", "SYNTHESIS", "ROLE-PLAY", "PAIN-SPLIT", "GASTRO-ACID", "WORRY-SEED", "SPITE", "AFTER-YOU", "HELPING-HAND", "TRICK", "RECYCLE", "SNATCH", "MAGIC-COAT", "MAGNET-RISE", "IRON-DEFENSE"], "bp_costs": {"BLOCK": 8, "SKILL-SWAP": 8, "SYNTHESIS": 8, "ROLE-PLAY": 8, "PAIN-SPLIT": 8, "GASTRO-ACID": 8, "WORRY-SEED": 8, "SPITE": 8, "AFTER-YOU": 8, "HELPING-HAND": 8, "TRICK": 8, "RECYCLE": 8, "SNATCH": 8, "MAGIC-COAT": 8, "MAGNET-RISE": 8, "IRON-DEFENSE": 8}}}},
+        {"text": "Resort tutor: field moves", "action": "EVENT", "event": {"lines": ["Move Tutor: Change the whole battlefield! Choose a move."], "tutor": {"move": "HEAL-BELL", "choices": ["HEAL-BELL", "TAILWIND", "MAGIC-ROOM", "WONDER-ROOM", "STEALTH-ROCK", "GRAVITY", "ELECTROWEB", "ICY-WIND"], "bp_costs": {"HEAL-BELL": 8, "TAILWIND": 8, "MAGIC-ROOM": 8, "WONDER-ROOM": 8, "STEALTH-ROCK": 8, "GRAVITY": 8, "ELECTROWEB": 8, "ICY-WIND": 12}}}},
+        {"text": "Maison prizes (stats)", "action": "BP_SHOP", "shop": "oras_stats"},
+        {"text": "Maison prizes (held items)", "action": "BP_SHOP", "shop": "oras_battle"},
         {"text": "Bike fan", "action": "EVENT", "event": {"lines": ["Triathlete: Is that a Bike from Rydel's Cycles? I've been thinking of buying one myself!"]}},
         {"text": "Nurse", "action": "CENTER"},
         {"text": "Clerk", "action": "SHOP", "stock": ["ULTRA_BALL", "HYPER_POTION", "MAX_POTION", "FULL_RESTORE", "FULL_HEAL", "REVIVE", "MAX_REPEL", "X_ATTACK"]},
@@ -613,7 +615,7 @@
       "next_area": "HOENN_ROUTE_101",
       "on_enter_event": {"type": "event", "event": "hoenn_birch_lab", "condition": ["hoenn_birch_rescued", "not:hoenn_birch_thanked"]}
     },
-    "OLDALE_TOWN": {
+    "OLDALE_TOWN": {"mart_stock": ["POKE_BALLS", "GREAT_BALL@1", "ULTRA_BALL@3", "POTION", "SUPER_POTION@1", "HYPER_POTION@2", "MAX_POTION@4", "FULL_RESTORE@5", "REVIVE@2", "ANTIDOTE", "PARALYZE_HEAL@1", "AWAKENING@1", "BURN_HEAL@1", "ICE_HEAL@1", "FULL_HEAL@3", "ESCAPE_ROPE@2", "REPEL@1", "SUPER_REPEL@2", "MAX_REPEL@3", "WEATHER_ROCKS"], 
       "area_type": "town",
       "route_name": "Oldale Town",
       "region": "HOENN",
@@ -633,7 +635,7 @@
       "next_area": "HOENN_ROUTE_102",
       "on_enter_event": null
     },
-    "PETALBURG_CITY": {"surf_pool_percentages": "PETALBURG_CITY_SURF_PERCENTAGES", 
+    "PETALBURG_CITY": {"mart_stock": ["POKE_BALLS", "GREAT_BALL@1", "ULTRA_BALL@3", "POTION", "SUPER_POTION@1", "HYPER_POTION@2", "MAX_POTION@4", "FULL_RESTORE@5", "REVIVE@2", "ANTIDOTE", "PARALYZE_HEAL@1", "AWAKENING@1", "BURN_HEAL@1", "ICE_HEAL@1", "FULL_HEAL@3", "ESCAPE_ROPE@2", "REPEL@1", "SUPER_REPEL@2", "MAX_REPEL@3", "WEATHER_ROCKS"], "surf_pool_percentages": "PETALBURG_CITY_SURF_PERCENTAGES", 
       "area_type": "town",
       "route_name": "Petalburg City",
       "region": "HOENN",
@@ -655,7 +657,7 @@
       "next_area": "HOENN_ROUTE_104",
       "on_enter_event": {"type": "event", "event": "norman_wally", "condition": "received_pokedex_hoenn", "flag_check": "helped_wally"}
     },
-    "RUSTBORO_CITY": {
+    "RUSTBORO_CITY": {"mart_stock": ["POKE_BALLS", "GREAT_BALL@1", "ULTRA_BALL@3", "POTION", "SUPER_POTION@1", "HYPER_POTION@2", "MAX_POTION@4", "FULL_RESTORE@5", "REVIVE@2", "ANTIDOTE", "PARALYZE_HEAL@1", "AWAKENING@1", "BURN_HEAL@1", "ICE_HEAL@1", "FULL_HEAL@3", "ESCAPE_ROPE@2", "REPEL@1", "SUPER_REPEL@2", "MAX_REPEL@3", "REPEAT_BALL", "TIMER_BALL", "NET_BALL", "WEATHER_ROCKS"], 
       "area_type": "town",
       "route_name": "Rustboro City",
       "region": "HOENN",
@@ -697,7 +699,7 @@
       "next_area": "HOENN_GRANITE_CAVE",
       "on_enter_event": null
     },
-    "SLATEPORT_CITY": {"surf_pool_percentages": "SLATEPORT_CITY_SURF_PERCENTAGES", 
+    "SLATEPORT_CITY": {"mart_stock": ["POKE_BALLS", "GREAT_BALL@1", "ULTRA_BALL@3", "POTION", "SUPER_POTION@1", "HYPER_POTION@2", "MAX_POTION@4", "FULL_RESTORE@5", "REVIVE@2", "ANTIDOTE", "PARALYZE_HEAL@1", "AWAKENING@1", "BURN_HEAL@1", "ICE_HEAL@1", "FULL_HEAL@3", "ESCAPE_ROPE@2", "REPEL@1", "SUPER_REPEL@2", "MAX_REPEL@3", "X_SPEED", "X_ATTACK", "X_DEFENSE", "GUARD_SPEC", "DIRE_HIT", "X_ACCURACY", "X_SP_ATK", "X_SP_DEF", "WEATHER_ROCKS"], "surf_pool_percentages": "SLATEPORT_CITY_SURF_PERCENTAGES", 
       "area_type": "town",
       "route_name": "Slateport City",
       "region": "HOENN",
@@ -717,7 +719,7 @@
         {"text": "Heal", "action": "HEAL"},
         {"text": "Shop", "action": "SHOP"},
         {"text": "Contest Hall", "door": "contest", "action": "NPC", "target": "contest_hall"},
-        {"text": "Market", "door": "market", "action": "NPC", "target": "slateport_market"},
+        {"text": "Market", "door": "market", "action": "SHOP", "stock": ["TM:HONE-CLAWS", "TM:THUNDER-WAVE", "TM:STRUGGLE-BUG", "TM:CONFIDE", "SEA_INCENSE", "LAX_INCENSE", "ROSE_INCENSE", "PURE_INCENSE", "ROCK_INCENSE", "ODD_INCENSE", "LUCK_INCENSE", "FULL_INCENSE", "WAVE_INCENSE", "PROTEIN", "IRON", "CALCIUM", "ZINC", "CARBOS", "HP_UP"]},
         {"text": "Talk to Stern", "door": "shipyard", "action": "NPC", "target": "captain_stern"},
         {"text": "GIVE SCANNER: DEEPSEATOOTH", "door": "shipyard", "action": "EVENT", "color": "GOLD", "condition": "has_item:SCANNER", "flag_condition": "not stern_scanner_traded", "event": {"lines": ["Captain Stern: That's a Scanner! You found it on the old ship? Thank you!", "Captain Stern: Please, take this DeepSeaTooth for your trouble."], "take_item": {"SCANNER": 1}, "gift_item": {"DEEP_SEA_TOOTH": 1}, "flag": "stern_scanner_traded"}},
         {"text": "GIVE SCANNER: DEEPSEASCALE", "door": "shipyard", "action": "EVENT", "color": "GOLD", "condition": "has_item:SCANNER", "flag_condition": "not stern_scanner_traded", "event": {"lines": ["Captain Stern: That's a Scanner! You found it on the old ship? Thank you!", "Captain Stern: Please, take this DeepSeaScale for your trouble."], "take_item": {"SCANNER": 1}, "gift_item": {"DEEP_SEA_SCALE": 1}, "flag": "stern_scanner_traded"}},
@@ -740,7 +742,7 @@
         "flag_check": "slateport_grunt_defeated"
       }
     },
-    "MAUVILLE_CITY": {
+    "MAUVILLE_CITY": {"mart_stock": ["POKE_BALLS", "GREAT_BALL@1", "ULTRA_BALL@3", "POTION", "SUPER_POTION@1", "HYPER_POTION@2", "MAX_POTION@4", "FULL_RESTORE@5", "REVIVE@2", "ANTIDOTE", "PARALYZE_HEAL@1", "AWAKENING@1", "BURN_HEAL@1", "ICE_HEAL@1", "FULL_HEAL@3", "ESCAPE_ROPE@2", "REPEL@1", "SUPER_REPEL@2", "MAX_REPEL@3", "TM:VENOSHOCK", "TM:AERIAL-ACE", "TM:FACADE", "TM:LOW-SWEEP", "TM:CHARGE-BEAM", "TM:BULLDOZE", "TM:DRAGON-TAIL", "TM:POWER-UP-PUNCH", "WEATHER_ROCKS"], 
       "area_type": "town",
       "route_name": "Mauville City",
       "region": "HOENN",
@@ -764,7 +766,7 @@
       "next_area": "HOENN_ROUTE_111",
       "on_enter_event": {"type": "event", "event": "wally_mauville", "condition": "helped_wally", "flag_check": "defeated_wally_mauville"}
     },
-    "VERDANTURF_TOWN": {
+    "VERDANTURF_TOWN": {"mart_stock": ["POKE_BALLS", "GREAT_BALL@1", "ULTRA_BALL@3", "POTION", "SUPER_POTION@1", "HYPER_POTION@2", "MAX_POTION@4", "FULL_RESTORE@5", "REVIVE@2", "ANTIDOTE", "PARALYZE_HEAL@1", "AWAKENING@1", "BURN_HEAL@1", "ICE_HEAL@1", "FULL_HEAL@3", "ESCAPE_ROPE@2", "REPEL@1", "SUPER_REPEL@2", "MAX_REPEL@3", "HEAL_BALL", "NEST_BALL", "LUXURY_BALL", "WEATHER_ROCKS"], 
       "area_type": "town",
       "route_name": "Verdanturf Town",
       "region": "HOENN",
@@ -782,7 +784,7 @@
       "next_area": "HOENN_ROUTE_117",
       "on_enter_event": null
     },
-    "FALLARBOR_TOWN": {
+    "FALLARBOR_TOWN": {"mart_stock": ["POKE_BALLS", "GREAT_BALL@1", "ULTRA_BALL@3", "POTION", "SUPER_POTION@1", "HYPER_POTION@2", "MAX_POTION@4", "FULL_RESTORE@5", "REVIVE@2", "ANTIDOTE", "PARALYZE_HEAL@1", "AWAKENING@1", "BURN_HEAL@1", "ICE_HEAL@1", "FULL_HEAL@3", "ESCAPE_ROPE@2", "REPEL@1", "SUPER_REPEL@2", "MAX_REPEL@3", "QUICK_BALL", "DUSK_BALL", "DIVE_BALL", "WEATHER_ROCKS"], 
       "area_type": "town",
       "route_name": "Fallarbor Town",
       "region": "HOENN",
@@ -803,7 +805,7 @@
       "next_area": "HOENN_METEOR_FALLS",
       "on_enter_event": null
     },
-    "LAVARIDGE_TOWN": {
+    "LAVARIDGE_TOWN": {"mart_stock": ["POKE_BALLS", "GREAT_BALL@1", "ULTRA_BALL@3", "POTION", "SUPER_POTION@1", "HYPER_POTION@2", "MAX_POTION@4", "FULL_RESTORE@5", "REVIVE@2", "ANTIDOTE", "PARALYZE_HEAL@1", "AWAKENING@1", "BURN_HEAL@1", "ICE_HEAL@1", "FULL_HEAL@3", "ESCAPE_ROPE@2", "REPEL@1", "SUPER_REPEL@2", "MAX_REPEL@3", "WEATHER_ROCKS"], 
       "area_type": "town",
       "route_name": "Lavaridge Town",
       "region": "HOENN",
@@ -831,7 +833,7 @@
         {"text": "Little girl", "door": "spinda", "action": "EVENT", "color": "GOLD", "flag_condition": "not fortree_skitty_trade", "event": {"requires": ["party_has:327"], "fail": ["Little girl: I really want a Spinda! You can find them on Route 113. I'd trade my Skitty for one!"], "lines": ["Little girl: A Spinda! Will you trade it for my Skitty? Yay, thank you!"], "trade": {"want": 327, "give": 300, "item": "MAGOST_BERRY"}, "flag": "fortree_skitty_trade"}},
         {"text": "Wingull's trainer", "door": "wingull", "action": "EVENT", "color": "BLUE", "event": {"requires": ["mossdeep_wingull_letter"], "fail": ["Breeder: My Wingull carries letters all the way to Mossdeep and back. It's off on an errand now!"], "lines": ["Breeder: Oh! My Wingull just flew in from Mossdeep with a letter. You met the girl there?", "Breeder: It found this on the way. A Mental Herb! Please, take it as thanks."], "gift_item": {"MENTAL_HERB": 1}, "flag": "got_mental_herb_fortree", "done": ["Breeder: Wingull and that girl in Mossdeep keep the letters flying. Isn't it sweet?"]}},
         {"text": "Aarune", "door": "guild", "action": "EVENT", "color": "GOLD", "event": {"lines": ["Aarune: Welcome to the Secret Base Guild! I've set up here. Fancy a battle?"], "battle": {"name": "Secret Base Expert Aarune", "class": "PKMN_TRAINER", "sprite": "ranger_m.png", "team": [330], "levels": [23], "rewards": {"balls": 3}, "dialogue": {"player_won": ["Aarune: Hah! You're the real deal. One day I'll show you the perfect Super-Secret Base!"]}}, "flag": "beat_aarune_fortree", "done": ["Aarune: Come back once the Guild's all set up!"]}}]},
-    "FORTREE_CITY": {
+    "FORTREE_CITY": {"mart_stock": ["POKE_BALLS", "GREAT_BALL@1", "ULTRA_BALL@3", "POTION", "SUPER_POTION@1", "HYPER_POTION@2", "MAX_POTION@4", "FULL_RESTORE@5", "REVIVE@2", "ANTIDOTE", "PARALYZE_HEAL@1", "AWAKENING@1", "BURN_HEAL@1", "ICE_HEAL@1", "FULL_HEAL@3", "ESCAPE_ROPE@2", "REPEL@1", "SUPER_REPEL@2", "MAX_REPEL@3", "WEATHER_ROCKS"], 
       "area_type": "town",
       "route_name": "Fortree City",
       "region": "HOENN",
@@ -881,7 +883,7 @@
       "department_store": true,
       "rock_smash_pool_percentages": "LILYCOVE_CITY_ROCK_SMASH_PERCENTAGES"
     },
-    "MOSSDEEP_CITY": {"surf_pool_percentages": "MOSSDEEP_CITY_SURF_PERCENTAGES", 
+    "MOSSDEEP_CITY": {"mart_stock": ["POKE_BALLS", "GREAT_BALL@1", "ULTRA_BALL@3", "POTION", "SUPER_POTION@1", "HYPER_POTION@2", "MAX_POTION@4", "FULL_RESTORE@5", "REVIVE@2", "ANTIDOTE", "PARALYZE_HEAL@1", "AWAKENING@1", "BURN_HEAL@1", "ICE_HEAL@1", "FULL_HEAL@3", "ESCAPE_ROPE@2", "REPEL@1", "SUPER_REPEL@2", "MAX_REPEL@3", "WEATHER_ROCKS"], "surf_pool_percentages": "MOSSDEEP_CITY_SURF_PERCENTAGES", 
       "area_type": "town",
       "route_name": "Mossdeep City",
       "region": "HOENN",
@@ -905,7 +907,7 @@
       "next_area": "HOENN_ROUTE_124",
       "on_enter_event": null
     },
-    "SOOTOPOLIS_CITY": {"surf_pool_percentages": "SOOTOPOLIS_CITY_SURF_PERCENTAGES", 
+    "SOOTOPOLIS_CITY": {"mart_stock": ["POKE_BALLS", "GREAT_BALL@1", "ULTRA_BALL@3", "POTION", "SUPER_POTION@1", "HYPER_POTION@2", "MAX_POTION@4", "FULL_RESTORE@5", "REVIVE@2", "ANTIDOTE", "PARALYZE_HEAL@1", "AWAKENING@1", "BURN_HEAL@1", "ICE_HEAL@1", "FULL_HEAL@3", "ESCAPE_ROPE@2", "REPEL@1", "SUPER_REPEL@2", "MAX_REPEL@3", "WEATHER_ROCKS"], "surf_pool_percentages": "SOOTOPOLIS_CITY_SURF_PERCENTAGES", 
       "area_type": "town",
       "route_name": "Sootopolis City",
       "region": "HOENN",

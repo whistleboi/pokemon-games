@@ -166,7 +166,8 @@ TREE_STYLES = ("field", "forest", "snow")  # where HEADBUTT works (a wall is a t
 # The route's buttons that are figures on the map (walk into one: its button's action).
 FIGURE_ACTIONS = ("BOSS", "EVENT", "NPC", "HOENN_EVENT", "DAYCARE", "BERRY", "CAMP", "REST", "WEATHER_DIRECTOR", "CENTER",
                   "SNAG", "MAX_RAID", "DIVE", "GAME_CORNER", "BUG_CONTEST",
-                  "FRONTIER")   # (FRONTIER: a Battle Frontier attendant, src/world/frontier.py)
+                  "FRONTIER", "BP_SHOP")   # (FRONTIER: a Battle Frontier attendant, src/world/frontier.py; BP_SHOP: a prize counter's
+#                                               clerk standing in a route map's room - the Maison's two in Hoenn's Frontier, G2 12-13)
 DECOR_C = {"slot": ((200, 60, 70), (250, 230, 120)), "counter": ((150, 100, 60), (204, 156, 100)),
            "poster": ((60, 60, 80), (236, 226, 200))}
 FACING_ROW = {(0, 1): 0, (-1, 0): 1, (1, 0): 2, (0, -1): 3}  # a sheet's rows: down, left, right, up
