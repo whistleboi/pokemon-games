@@ -687191,7 +687191,7 @@
       "flag": "b2_charles",
       "battle": {
        "battle_options": {
-        "double": true
+        "rotation": true
        },
        "class": "MOTORCYCLIST",
        "levels": [
@@ -687233,7 +687233,7 @@
       "flag": "b2_charles",
       "battle": {
        "battle_options": {
-        "double": true
+        "triple": true
        },
        "class": "MOTORCYCLIST",
        "levels": [
@@ -701586,7 +701586,7 @@
       "daily": true,
       "battle": {
        "battle_options": {
-        "double": true
+        "triple": true
        },
        "class": "MOTORCYCLIST",
        "levels": [
@@ -701631,7 +701631,7 @@
       "daily": true,
       "battle": {
        "battle_options": {
-        "double": true
+        "rotation": true
        },
        "class": "MOTORCYCLIST",
        "levels": [
@@ -978856,7 +978856,7 @@
        ],
        "battle": {
         "battle_options": {
-         "double": true
+         "rotation": true
         },
         "class": "VETERAN",
         "levels": [
@@ -978896,7 +978896,7 @@
        ],
        "battle": {
         "battle_options": {
-         "double": true
+         "triple": true
         },
         "class": "VETERAN",
         "levels": [
@@ -991266,7 +991266,7 @@
           ],
           "battle": {
            "battle_options": {
-            "double": true
+            "rotation": true
            },
            "class": "VETERAN",
            "levels": [
@@ -991306,7 +991306,7 @@
           ],
           "battle": {
            "battle_options": {
-            "double": true
+            "triple": true
            },
            "class": "VETERAN",
            "levels": [
@@ -1003809,7 +1003809,7 @@
           ],
           "battle": {
            "battle_options": {
-            "double": true
+            "rotation": true
            },
            "class": "VETERAN",
            "levels": [
@@ -1003849,7 +1003849,7 @@
           ],
           "battle": {
            "battle_options": {
-            "double": true
+            "triple": true
            },
            "class": "VETERAN",
            "levels": [
@@ -1016125,7 +1016125,7 @@
           ],
           "battle": {
            "battle_options": {
-            "double": true
+            "rotation": true
            },
            "class": "VETERAN",
            "levels": [
@@ -1016165,7 +1016165,7 @@
           ],
           "battle": {
            "battle_options": {
-            "double": true
+            "triple": true
            },
            "class": "VETERAN",
            "levels": [
@@ -1563719,7 +1563719,7 @@
      "cc.cccc.....cmmcccccc",
      "cc..c.N.....mNNcccccc",
      "cc..ccc.....cm.cccccc",
-     "cc..ccc.....c....cccc",
+     "cc.Nccc.....c....cccc",
      "cc..ccc.....cc..ccccc",
      "ccNcccc.....ccccccccc",
      "ccccccc.....ccccccccc",
@@ -1564331,6 +1564331,45 @@
        ]
       },
       "_look": "sheet:w1_c23.png"
+     },
+     {
+      "text": "Motorcyclist Charles",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Motorcyclist Charles: I'm a heartbreaker... My name... Charles. How about a Triple Battle?"
+       ],
+       "battle": {
+        "battle_options": {
+         "triple": true
+        },
+        "class": "MOTORCYCLIST",
+        "levels": [
+         27,
+         27,
+         27
+        ],
+        "name": "Motorcyclist Charles",
+        "rewards": {
+         "balls": 4
+        },
+        "sprite": "b2_motorcyclist.png",
+        "team": [
+         550,
+         552,
+         523
+        ],
+        "dialogue": {
+         "player_won": [
+          "Motorcyclist Charles: Schooled when I meant to teach! Riding my bike, becoming the wind..."
+         ]
+        }
+       },
+       "flag": "w1_drift_charles",
+       "done": [
+        "Motorcyclist Charles: Schooled when I meant to teach! Riding my bike, becoming the wind..."
+       ]
+      }
      },
      {
       "text": "Poke Ball by the stalls",
@@ -1723070,7 +1723109,7 @@
      "c.......cccc",
      "c..........c",
      "c.c.....c..c",
-     "c....N.....c",
+     "c....N.N...c",
      "c..........c",
      "c.c.....c..c",
      "c..........c",
@@ -1723306,36 +1723345,15 @@
     },
     "people": [
      {
-      "text": "Ace Trainers Eileen & Lou",
+      "text": "Ace Trainer Eileen",
       "action": "EVENT",
       "event": {
        "lines": [
-        "Ace Trainer Eileen: Welcome to the Rotation Battle House! Lou and I battle together - ready?"
+        "Ace Trainer Eileen: Welcome to the Rotation Battle House! A Rotation Battle - ready?"
        ],
        "battle": {
         "battle_options": {
-         "double": true,
-         "second_trainer": {
-          "battle_options": {
-           "double": true
-          },
-          "class": "ACE_TRAINER",
-          "levels": [
-           39,
-           39,
-           39
-          ],
-          "name": "Ace Trainer Lou",
-          "rewards": {
-           "balls": 4
-          },
-          "sprite": "b2_ace_trainer_m.png",
-          "team": [
-           514,
-           516,
-           512
-          ]
-         }
+         "rotation": true
         },
         "class": "ACE_TRAINER",
         "levels": [
@@ -1723355,13 +1723373,52 @@
         ],
         "dialogue": {
          "player_won": [
-          "Ace Trainer Lou: Well spun! Come see us upstairs, too."
+          "Ace Trainer Eileen: Well spun! Lou battles the other way."
          ]
         }
        },
        "flag": "w1_rotation_1f",
        "done": [
-        "Ace Trainer Lou: Well spun! Come see us upstairs, too."
+        "Ace Trainer Eileen: Well spun! Lou battles the other way."
+       ]
+      }
+     },
+     {
+      "text": "Ace Trainer Lou",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Ace Trainer Lou: Eileen spins; I go three at once. A Triple Battle!"
+       ],
+       "battle": {
+        "battle_options": {
+         "triple": true
+        },
+        "class": "ACE_TRAINER",
+        "levels": [
+         39,
+         39,
+         39
+        ],
+        "name": "Ace Trainer Lou",
+        "rewards": {
+         "balls": 4
+        },
+        "sprite": "b2_ace_trainer_m.png",
+        "team": [
+         514,
+         516,
+         512
+        ],
+        "dialogue": {
+         "player_won": [
+          "Ace Trainer Lou: Three wasn't enough! Come see us upstairs, too."
+         ]
+        }
+       },
+       "flag": "w1_rotation_1f_lou",
+       "done": [
+        "Ace Trainer Lou: Three wasn't enough! Come see us upstairs, too."
        ]
       }
      }
@@ -1723378,7 +1723435,7 @@
      ".cccc......cc.",
      ".cccc......cc.",
      ".cccc......cc.",
-     ".cc...N....cc.",
+     ".cc...N.N..cc.",
      ".cc..ccc...cc.",
      ".cc..ccc...cc.",
      ".c........ccc.",
@@ -1723693,36 +1723750,15 @@
     },
     "people": [
      {
-      "text": "Ace Trainers Eileen & Lou ",
+      "text": "Ace Trainer Eileen ",
       "action": "EVENT",
       "event": {
        "lines": [
-        "Ace Trainer Lou: Upstairs we use our other team. Let's go!"
+        "Ace Trainer Eileen: Upstairs we swap. A Triple Battle this time!"
        ],
        "battle": {
         "battle_options": {
-         "double": true,
-         "second_trainer": {
-          "battle_options": {
-           "double": true
-          },
-          "class": "ACE_TRAINER",
-          "levels": [
-           39,
-           39,
-           39
-          ],
-          "name": "Ace Trainer Lou",
-          "rewards": {
-           "balls": 4
-          },
-          "sprite": "b2_ace_trainer_m.png",
-          "team": [
-           619,
-           605,
-           624
-          ]
-         }
+         "triple": true
         },
         "class": "ACE_TRAINER",
         "levels": [
@@ -1723742,13 +1723778,52 @@
         ],
         "dialogue": {
          "player_won": [
-          "Ace Trainer Eileen: You've mastered the rotation!"
+          "Ace Trainer Eileen: You've mastered both!"
          ]
         }
        },
        "flag": "w1_rotation_2f",
        "done": [
-        "Ace Trainer Eileen: You've mastered the rotation!"
+        "Ace Trainer Eileen: You've mastered both!"
+       ]
+      }
+     },
+     {
+      "text": "Ace Trainer Lou ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Ace Trainer Lou: And I spin the wheel. Let's go!"
+       ],
+       "battle": {
+        "battle_options": {
+         "rotation": true
+        },
+        "class": "ACE_TRAINER",
+        "levels": [
+         39,
+         39,
+         39
+        ],
+        "name": "Ace Trainer Lou",
+        "rewards": {
+         "balls": 4
+        },
+        "sprite": "b2_ace_trainer_m.png",
+        "team": [
+         619,
+         605,
+         624
+        ],
+        "dialogue": {
+         "player_won": [
+          "Ace Trainer Lou: You've mastered the rotation!"
+         ]
+        }
+       },
+       "flag": "w1_rotation_2f_lou",
+       "done": [
+        "Ace Trainer Lou: You've mastered the rotation!"
        ]
       }
      }
@@ -1876356,7 +1876431,7 @@
      "cc.c.....N..cc",
      "c.Nm........cc",
      "cc.c.....N..cc",
-     "cc..........cc",
+     "cc...N....N.cc",
      "cc.N........cc",
      "cccccvvvcccccc"
     ],
@@ -1876688,6 +1876763,84 @@
        ]
       },
       "_look": "sheet:w1_c23.png"
+     },
+     {
+      "text": "School Kid Shaye",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "School Kid Shaye: Three Pokemon at once - a Triple Battle!"
+       ],
+       "battle": {
+        "battle_options": {
+         "triple": true
+        },
+        "class": "SCHOOL_KID",
+        "levels": [
+         65,
+         65,
+         65
+        ],
+        "name": "School Kid Shaye",
+        "rewards": {
+         "balls": 4
+        },
+        "sprite": "b2_school_kid_m.png",
+        "team": [
+         579,
+         563,
+         560
+        ],
+        "dialogue": {
+         "player_won": [
+          "School Kid Shaye: I'll study harder on all three!"
+         ]
+        }
+       },
+       "flag": "w1_wf_shaye",
+       "done": [
+        "School Kid Shaye: I'll study harder on all three!"
+       ]
+      }
+     },
+     {
+      "text": "Nursery Aide Briana",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Nursery Aide Briana: My little ones play in threes. A Triple Battle!"
+       ],
+       "battle": {
+        "battle_options": {
+         "triple": true
+        },
+        "class": "NURSERY_AIDE",
+        "levels": [
+         65,
+         65,
+         65
+        ],
+        "name": "Nursery Aide Briana",
+        "rewards": {
+         "balls": 4
+        },
+        "sprite": "b2_nursery_aide.png",
+        "team": [
+         584,
+         573,
+         609
+        ],
+        "dialogue": {
+         "player_won": [
+          "Nursery Aide Briana: You raise them well!"
+         ]
+        }
+       },
+       "flag": "w1_wf_briana",
+       "done": [
+        "Nursery Aide Briana: You raise them well!"
+       ]
+      }
      },
      {
       "text": "Boy in the house",
@@ -1992955,7 +1993108,7 @@
      ],
      "battle": {
       "battle_options": {
-       "double": true
+       "rotation": true
       },
       "class": "TEAM_PLASMA",
       "levels": [
@@ -1993011,7 +1993164,7 @@
      ],
      "battle": {
       "battle_options": {
-       "double": true
+       "triple": true
       },
       "class": "TEAM_PLASMA",
       "levels": [
@@ -2004138,7 +2004291,7 @@
         ],
         "battle": {
          "battle_options": {
-          "double": true
+          "rotation": true
          },
          "class": "TEAM_PLASMA",
          "levels": [
@@ -2004194,7 +2004347,7 @@
         ],
         "battle": {
          "battle_options": {
-          "double": true
+          "triple": true
          },
          "class": "TEAM_PLASMA",
          "levels": [
@@ -2389090,7 +2389243,7 @@
          ]
         },
         "battle_options": {
-         "double": true
+         "rotation": true
         }
        },
        "flag": "w1bc_market_johnny",
@@ -2389250,7 +2389403,7 @@
          ]
         },
         "battle_options": {
-         "double": true
+         "rotation": true
         }
        },
        "flag": "w1bc_market_kiyo",

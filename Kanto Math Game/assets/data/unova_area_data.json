@@ -2437,7 +2437,7 @@
           },
           "b2_id": 726,
           "battle_options": {
-            "double": true
+            "triple": true
           }
         },
         {
@@ -2459,7 +2459,7 @@
           },
           "b2_id": 729,
           "battle_options": {
-            "double": true
+            "triple": true
           }
         },
         {
@@ -5706,7 +5706,7 @@
           },
           "b2_id": 523,
           "battle_options": {
-            "double": true
+            "rotation": true
           },
           "when_flags": [
             "unova_version:BLACK_2"
@@ -5771,7 +5771,7 @@
           },
           "b2_id": 524,
           "battle_options": {
-            "double": true
+            "triple": true
           },
           "when_flags": [
             "unova_version:BLACK_2"
@@ -5874,7 +5874,7 @@
           },
           "b2_id": 524,
           "battle_options": {
-            "double": true
+            "triple": true
           },
           "when_flags": [
             "unova_version:WHITE_2"
@@ -5919,7 +5919,7 @@
           },
           "b2_id": 523,
           "battle_options": {
-            "double": true
+            "rotation": true
           },
           "when_flags": [
             "unova_version:WHITE_2"
@@ -18002,7 +18002,7 @@
           },
           "b2_id": 607,
           "battle_options": {
-            "double": true
+            "rotation": true
           }
         },
         {
@@ -18024,7 +18024,7 @@
           },
           "b2_id": 606,
           "battle_options": {
-            "double": true
+            "triple": true
           }
         }
       ],
@@ -34537,7 +34537,7 @@
             ]
           },
           "battle_options": {
-            "double": true
+            "triple": true
           }
         },
         {
@@ -35331,7 +35331,7 @@
             ]
           },
           "battle_options": {
-            "double": true
+            "rotation": true
           }
         },
         {
@@ -44007,7 +44007,8 @@
         ]
       },
       "surf_pool_percentages": "WELLSPRING_CAVE_B1F_SURF_PERCENTAGES",
-      "phenomena": "dust"
+      "phenomena": "dust",
+      "wild_world": "ns_pokemon"
     },
     "PAST_WELLSPRING_CAVE": {
       "area_type": "dungeon",
@@ -44829,7 +44830,8 @@
         ]
       },
       "surf_pool_percentages": "WELLSPRING_CAVE_SURF_PERCENTAGES",
-      "phenomena": "dust"
+      "phenomena": "dust",
+      "wild_world": "ns_pokemon"
     },
     "PAST_PINWHEEL_FOREST_OUTSIDE": {
       "area_type": "dungeon",
@@ -45692,7 +45694,8 @@
           54,
           57
         ]
-      }
+      },
+      "wild_world": "ns_pokemon"
     },
     "PAST_PINWHEEL_FOREST": {
       "area_type": "dungeon",
@@ -47213,7 +47216,8 @@
           57
         ]
       },
-      "surf_pool_percentages": "PINWHEEL_FOREST_SURF_PERCENTAGES"
+      "surf_pool_percentages": "PINWHEEL_FOREST_SURF_PERCENTAGES",
+      "wild_world": "ns_pokemon"
     },
     "LOSTLORN_FOREST": {
       "area_type": "dungeon",
@@ -48934,7 +48938,8 @@
           18,
           21
         ]
-      }
+      },
+      "wild_world": "ns_pokemon"
     },
     "DESERT_RESORT_ENTRANCE": {
       "area_type": "wild_route",
@@ -49344,7 +49349,7 @@
           },
           "b2_id": 546,
           "battle_options": {
-            "double": true
+            "triple": true
           }
         },
         {
@@ -49579,7 +49584,8 @@
           28
         ]
       },
-      "phenomena": "dust"
+      "phenomena": "dust",
+      "wild_world": "ns_pokemon"
     },
     "CHARGESTONE_CAVE_ENTRANCE": {
       "area_type": "wild_route",
@@ -49835,7 +49841,8 @@
         ]
       },
       "phenomena": "dust",
-      "level": 29
+      "level": 29,
+      "wild_world": "ns_pokemon"
     },
     "CHARGESTONE_CAVE_B2F": {
       "area_type": "dungeon",
@@ -49881,7 +49888,7 @@
           },
           "b2_id": 545,
           "battle_options": {
-            "double": true
+            "rotation": true
           }
         },
         {
@@ -50101,7 +50108,8 @@
         ]
       },
       "phenomena": "dust",
-      "level": 29
+      "level": 29,
+      "wild_world": "ns_pokemon"
     },
     "MISTRALTON_CAVE": {
       "area_type": "dungeon",
@@ -61151,7 +61159,8 @@
           56,
           59
         ]
-      }
+      },
+      "wild_world": "ns_pokemon"
     },
     "PAST_UNOVA_ROUTE_3": {
       "area_type": "wild_route",
@@ -61774,7 +61783,7 @@
           },
           "b2_id": 394,
           "battle_options": {
-            "double": true
+            "rotation": true
           }
         },
         {
@@ -61910,7 +61919,7 @@
           },
           "b2_id": 393,
           "battle_options": {
-            "double": true
+            "triple": true
           }
         },
         {
@@ -63374,7 +63383,7 @@
           },
           "b2_id": 339,
           "battle_options": {
-            "double": true
+            "rotation": true
           },
           "when_flags": [
             "unova_version:BLACK_2"
@@ -63399,7 +63408,7 @@
           },
           "b2_id": 340,
           "battle_options": {
-            "double": true
+            "triple": true
           },
           "when_flags": [
             "unova_version:WHITE_2"
@@ -66187,7 +66196,7 @@
           },
           "b2_id": 269,
           "battle_options": {
-            "double": true
+            "triple": true
           }
         },
         {
@@ -66323,7 +66332,7 @@
           },
           "b2_id": 270,
           "battle_options": {
-            "double": true
+            "rotation": true
           }
         }
       ],
@@ -67466,7 +67475,7 @@
             ]
           },
           "battle_options": {
-            "double": true
+            "triple": true
           }
         },
         {
@@ -67515,7 +67524,7 @@
             ]
           },
           "battle_options": {
-            "double": true
+            "rotation": true
           }
         }
       ],
@@ -69913,7 +69922,7 @@
           },
           "b2_id": 294,
           "battle_options": {
-            "double": true
+            "rotation": true
           }
         },
         {
@@ -70005,7 +70014,7 @@
           },
           "b2_id": 295,
           "battle_options": {
-            "double": true
+            "triple": true
           }
         },
         {
@@ -70582,7 +70591,7 @@
           },
           "b2_id": 279,
           "battle_options": {
-            "double": true
+            "rotation": true
           }
         },
         {
@@ -70604,7 +70613,7 @@
           },
           "b2_id": 280,
           "battle_options": {
-            "double": true
+            "triple": true
           }
         },
         {
@@ -72351,7 +72360,7 @@
             ]
           },
           "battle_options": {
-            "double": true
+            "triple": true
           }
         },
         {
@@ -72454,7 +72463,7 @@
             ]
           },
           "battle_options": {
-            "double": true
+            "rotation": true
           }
         },
         {

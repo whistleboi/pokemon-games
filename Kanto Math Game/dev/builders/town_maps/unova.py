@@ -12161,8 +12161,8 @@ _r13["edge_to"].update({"%d,0" % x: [x - 32, 30] for x in range(46, 50)})
 
 def _triad(n, label, tid, double, flag, after):
     b = _b2(tid, dialogue={"player_won": ["Shadow Triad: ...We have seen your strength."]})
-    if double:
-        b["battle_options"] = {"double": True}
+    if not double:   # (12-13: 688 / 689 keep the file's own triple / rotation battle)
+        b.pop("battle_options", None)
     return {"text": label, "action": "EVENT", "_look": "sheet:b2_c182.png",
             "condition": ["beat_unova_champion"] + (["%s" % after] if after else []) + ["not:" + flag], "event": {
                 "lines": ["Shadow Triad: You are the one who defeated Lord Ghetsis. Show us that strength once more."],
@@ -12926,12 +12926,31 @@ CANON_W1_PEOPLE = {
                             ["Clerk Isaac: That doesn't add up..."])),
         (20, 23, _w1_battle("Worker Felix", 201, "w1_gym_felix", ["Worker Felix: Clay's at the bottom. You have to get past me!"],
                             ["Worker Felix: Go on down, then."]))],
-    ("PAST_OPELUCID_CITY", "house_ne"): [(5, 8, _w1_battle("Ace Trainers Eileen & Lou", 513, "w1_rotation_1f", [
-        "Ace Trainer Eileen: Welcome to the Rotation Battle House! Lou and I battle together - ready?"],
-        ["Ace Trainer Lou: Well spun! Come see us upstairs, too."], second=514))],
-    ("PAST_OPELUCID_CITY", "house_ne_2f"): [(6, 7, _w1_battle("Ace Trainers Eileen & Lou ", 604, "w1_rotation_2f", [
-        "Ace Trainer Lou: Upstairs we use our other team. Let's go!"], ["Ace Trainer Eileen: You've mastered the rotation!"],
-        second=605))],
+    # (12-13, Jordan: triple and rotation as the game has them - Eileen and Lou each battle you alone, White's own kinds:
+    #  downstairs Eileen's Rotation (513) and Lou's Triple (514), upstairs Eileen's Triple (604) and Lou's Rotation (605))
+    ("PAST_OPELUCID_CITY", "house_ne"): [
+        (5, 8, _w1_battle("Ace Trainer Eileen", 513, "w1_rotation_1f", [
+            "Ace Trainer Eileen: Welcome to the Rotation Battle House! A Rotation Battle - ready?"],
+            ["Ace Trainer Eileen: Well spun! Lou battles the other way."])),
+        (7, 8, _w1_battle("Ace Trainer Lou", 514, "w1_rotation_1f_lou", [
+            "Ace Trainer Lou: Eileen spins; I go three at once. A Triple Battle!"],
+            ["Ace Trainer Lou: Three wasn't enough! Come see us upstairs, too."]))],
+    ("PAST_OPELUCID_CITY", "house_ne_2f"): [
+        (6, 7, _w1_battle("Ace Trainer Eileen ", 604, "w1_rotation_2f", [
+            "Ace Trainer Eileen: Upstairs we swap. A Triple Battle this time!"], ["Ace Trainer Eileen: You've mastered both!"])),
+        (8, 7, _w1_battle("Ace Trainer Lou ", 605, "w1_rotation_2f_lou", [
+            "Ace Trainer Lou: And I spin the wheel. Let's go!"], ["Ace Trainer Lou: You've mastered the rotation!"]))],
+    # (12-13: White's Triple Battle trainers - Charles on the Driftveil market's west side; Shaye and Briana in White
+    #  Forest's Mayor's house - Bulbapedia's Driftveil City / White Forest pages, White's teams 506, 529, 530)
+    ("PAST_DRIFTVEIL_CITY", "market"): [(3, 14, _w1_battle("Motorcyclist Charles", 506, "w1_drift_charles", [
+        "Motorcyclist Charles: I'm a heartbreaker... My name... Charles. How about a Triple Battle?"],
+        ["Motorcyclist Charles: Schooled when I meant to teach! Riding my bike, becoming the wind..."]))],
+    ("PAST_WHITE_FOREST", "house"): [
+        (5, 7, _w1_battle("School Kid Shaye", 529, "w1_wf_shaye", ["School Kid Shaye: Three Pokemon at once - a Triple Battle!"],
+                          ["School Kid Shaye: I'll study harder on all three!"])),
+        (10, 7, _w1_battle("Nursery Aide Briana", 530, "w1_wf_briana", ["Nursery Aide Briana: My little ones play in threes. "
+                                                                         "A Triple Battle!"],
+                           ["Nursery Aide Briana: You raise them well!"]))],
     ("PAST_DRAGONSPIRAL_TOWER", "f4"): [(x, y, _w1_battle("Team Plasma Grunt" + " " * k, tid, "w1_dt4_%d" % tid, _GRUNT[0], _GRUNT[1],
                                                          cond=["not:w1_dt_reshiram", "not:w1_dt4_%d" % tid]))
                                         for k, (x, y, tid) in enumerate(((6, 8, 302), (0, 17, 312), (18, 21, 303), (6, 24, 304),
@@ -13290,12 +13309,12 @@ _BC_RES = [   # (name, class, picture, [(species, level)...]) - Black's resident
     ("Backpacker Herman", "BACKPACKER", "b2_backpacker_m.png", [(474, 30)])]
 
 
-def _bc_battle(name, cls, pic, team, lines, double=False, tag="w1bc_win_"):
+def _bc_battle(name, cls, pic, team, lines, double=False, tag="w1bc_win_", style=None):
     first = name.split(" ")[-1]
     b = {"name": name, "class": cls, "sprite": pic, "team": [sp for sp, _l in team], "levels": [lv for _s, lv in team],
          "rewards": {"balls": 3}, "dialogue": {"player_won": ["%s: You're tough! Black City suits you." % first]}}
-    if double:
-        b["battle_options"] = {"double": True}
+    if double or style:   # (style: "rotation" - the Market's two, as Black's; 12-13)
+        b["battle_options"] = {style or "double": True}
     return {"text": name, "action": "EVENT", "event": {
         "lines": lines, "battle": b, "flag": tag + first.lower(),
         "done": ["%s: Strength is worth something here, and you've got plenty!" % first]}}
@@ -13325,9 +13344,9 @@ _PBC_HOUSE = room(2, {0: _say("Man", "Making money's fine! Just make it the hone
 _PBC_HOUSE["title"] = "House"
 _PBC_MARKET = room(5, {
     0: _bc_battle("Roughneck Johnny", "ROUGHNECK", "b2_roughneck.png", [(576, 65), (553, 65), (596, 65)],
-                  ["Johnny: The Market's for winners. Show me you're one!"], double=True, tag="w1bc_market_"),
+                  ["Johnny: The Market's for winners. Show me you're one!"], style="rotation", tag="w1bc_market_"),
     1: _bc_battle("Backpacker Kiyo", "BACKPACKER", "b2_backpacker_m.png", [(614, 65), (530, 65), (631, 65)],
-                  ["Kiyo: I came to Black City to trade up. Let's see what you're worth!"], double=True, tag="w1bc_market_"),
+                  ["Kiyo: I came to Black City to trade up. Let's see what you're worth!"], style="rotation", tag="w1bc_market_"),
     2: {"text": "Market clerk", "action": "EVENT", "event": {
         "lines": ["Welcome to the Black City Market! The rarest goods, for those who can pay!"], "stock": _BC_GOODS}},
     3: {"text": "Man at the back", "action": "EVENT", "event": {
