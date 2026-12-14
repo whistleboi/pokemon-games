@@ -1522,6 +1522,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             self._award_battle_xp()
 
     def on_flee_complete(self):
+        __import__("src.world.funfest", fromlist=["battle_over"]).battle_over(self, "fled")   # (a Funfest Mission's count, 12-13)
         if getattr(self.opponent_pokemon, "tera_row", None):   # (a Tera Raid won: its rewards first)
             from src.world import paldea_raids
             if paldea_raids.pay(self, self.on_flee_complete):
@@ -1921,10 +1922,12 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                     self.player_max_hp = p.get_max_hp()
                     self.player_hp = p.current_hp
         from src.world import meals as _meals
+        from src.world import funfest as _ffx
         for p in earners:
             my_level = self._level(p)
             gained = max(1, int(growth.battle_xp(base_yield, foe_level, my_level, trainer=trainer)
-                                * affection.xp_mult(p) * xp_held_mult(p) * share_of[id(p)] * _meals.exp_mult(self.game)))   # (a Lucky Egg's holder: half again; an Exp. Point Power meal, 12-07)
+                                * affection.xp_mult(p) * xp_held_mult(p) * share_of[id(p)] * _meals.exp_mult(self.game)
+                                * _ffx.exp_mult(self.game.story_manager)))   # (an Exp. Point Pass Power, 12-13)   # (a Lucky Egg's holder: half again; an Exp. Point Power meal, 12-07)
             if my_level >= cap:
                 if p is lead and my_level < 100:  # (Lv 100 is as high as it goes: no warning)
                     messages.append(f"{p.display_name.upper()} can't grow past Lv {cap} until you beat the next Gym!")
@@ -2777,7 +2780,9 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         own = paldea_prizes.prize(self.game.story_manager, self.trainer_name, self.trainer_class, top)
         if own is not None:
             return own
-        return rate * top
+        from src.world import funfest as _ffx   # (a Prize Money Pass Power, 12-13)
+        _pm = _ffx.power(self.game.story_manager, "prize")
+        return int(rate * top * _pm) if _pm else rate * top
 
     def _calc_candy_reward(self):
         total = sum(len(b) for b in self.game.story_manager.badges.values())
@@ -2913,6 +2918,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             for p in (getattr(self, "_sky_saved", None) or [])))
 
     def exit_battle(self, lost=False):
+        if not self.is_trainer_battle:   # (a wild one beaten or lost: a Funfest Mission's count, 12-13)
+            __import__("src.world.funfest", fromlist=["battle_over"]).battle_over(self, "won" if self.player_won and not lost else "lost")
         self._sky_restore()
         self._level_cap_restore()
         _after = getattr(self, "after_battle", None)   # (a battle's own reckoning once it's over: Inver's rewards, Batch 15)
@@ -4199,6 +4206,7 @@ class WildBattleState(TrainerBattleState):
             self.show_message(lines + ["You're out of Poke Balls!"], callback=self.catch_no)
 
     def _on_catch_exit(self):
+        __import__("src.world.funfest", fromlist=["battle_over"]).battle_over(self, "caught")   # (a Funfest Mission's count, 12-13)
         if getattr(self.opponent_pokemon, "tera_row", None):   # (a Tera Raid won: its rewards first)
             from src.world import paldea_raids
             if paldea_raids.pay(self, self._on_catch_exit):

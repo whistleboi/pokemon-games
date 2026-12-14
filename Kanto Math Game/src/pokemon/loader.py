@@ -310,6 +310,8 @@ class PokemonLoader:
             if self.game.story_manager.story_flags.get("pd_outbreaks"):   # (Paldea's mass outbreaks: F9 12-12)
                 from src.world import paldea_outbreaks
                 times = paldea_outbreaks.shiny_times(self.game, p_id)
+            if (__import__("src.world.funfest", fromlist=["power"]).power(self.game.story_manager, "lucky") or 0) >= 3:
+                times += 1   # (a Lucky Pass Power Lv. 3 or S: one more shiny roll, 12-13)
             is_shiny = random.random() < shiny_odds * times
 
             img_bytes = b""

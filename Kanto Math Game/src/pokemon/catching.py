@@ -204,6 +204,7 @@ def throw(game, target, ball, hp=None, max_hp=None, turn=1, fishing=False, terra
     a *= bonus
     from src.world import meals as _meals   # (a Catching Power meal: Paldea's restaurants, 12-07)
     a *= _meals.catch_mult(game)
+    a *= __import__("src.world.funfest", fromlist=["mult"]).mult(game.story_manager, "capture")   # (a Capture Pass Power, 12-13)
     if a >= 255:
         return True, 3, False
     a = max(1.0, a)
@@ -243,6 +244,7 @@ def chance(game, target, ball, hp=None, max_hp=None, turn=1, fishing=False, terr
          / (3 * max_hp)) * STATUS_BONUS.get(getattr(target, "status", None), 1.0) * bonus
     from src.world import meals as _meals
     a *= _meals.catch_mult(game)
+    a *= __import__("src.world.funfest", fromlist=["mult"]).mult(game.story_manager, "capture")   # (a Capture Pass Power, 12-13)
     if level < 13:
         a *= (36 - 2 * level) / 10
     if a >= 255:

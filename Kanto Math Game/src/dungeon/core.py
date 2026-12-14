@@ -1063,9 +1063,12 @@ class Run:
                 events.append(("ambush", m))
         _radio = getattr(self, "radio", None)   # (the Pokegear radio: the March brings more wild Pokemon, faster; the Lullaby fewer)
         _turns = max(1, self.RESPAWN_TURNS // 2) if _radio == "more" else self.RESPAWN_TURNS
+        _ppe = getattr(self, "pp_encounter", 1.0) or 1.0   # (an Encounter Pass Power: Black 2's C-Gear, src/world/funfest.py, 12-13)
+        _turns = max(1, int(round(_turns / _ppe)))
         if self.recipe.get("respawn", True) and self.turn % _turns == 0 and not self._indoors(self.index):  # (Hyperspace: none)
             most = (self.recipe.get("wild") or [4, 6])[-1]
             most = most + 2 if _radio == "more" else max(1, most // 2) if _radio == "fewer" else most
+            most = max(1, int(round(most * min(_ppe, 1.5)))) if _ppe != 1.0 else most
             if sum(1 for m in f.movers if m.kind == "wild") < most:
                 count = len(f.movers)
                 self._spawn_wild(f, far=True)

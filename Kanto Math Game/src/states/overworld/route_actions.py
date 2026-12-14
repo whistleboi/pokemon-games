@@ -437,6 +437,7 @@ class RouteActions:
             pokemon = Pokemon(self.game.loader.fetch_specific(pid), self.game.assets, size_mult=3.125)
             pokemon.level = lv
             pokemon.current_hp = pokemon.get_max_hp()
+            __import__("src.world.funfest", fromlist=["meet"]).meet(self.game, "fish")   # (the Fishing Competition, 12-13)
             return pokemon
         inv = self.game.story_manager.inventory
         rod = next((r for r in ("SUPER_ROD", "GOOD_ROD") if inv.get(r, 0) > 0), "OLD_ROD")
@@ -457,6 +458,7 @@ class RouteActions:
         if not levels.is_legendary(pokemon.id):
             pokemon.level = level
             pokemon.current_hp = pokemon.get_max_hp()
+        __import__("src.world.funfest", fromlist=["meet"]).meet(self.game, "fish")   # (the Fishing Competition, 12-13)
         return pokemon
 
     def action_fish(self):

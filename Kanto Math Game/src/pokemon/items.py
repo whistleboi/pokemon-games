@@ -99,6 +99,7 @@ FIELD = {
     # (11-18: src/world/vs_seeker.py) not sold: given at Vermilion / Route 207, else after a region's 2nd badge
     "POKE_RADAR": {"radar": True, "keep": True, "price": 0, "text": "Use it in tall grass: patches nearby shake, and rare Pokemon may jump out. Keep meeting the same kind to build a chain. It charges as you walk."},
     "VS_SEEKER": {"seeker": True, "keep": True, "price": 0, "text": "Use it out on a route: trainers you've beaten today may want a rematch. It recharges as you walk."},
+    "C_GEAR": {"cgear": True, "keep": True, "price": 0, "text": "Black 2's C-Gear: off to the Entralink from routes and towns, your Pass Powers, a Funfest Mission's progress."},   # (12-13: src/world/funfest.py)
     "MEDAL_BOX": {"medals": True, "keep": True, "price": 0, "text": "A box for the Medals Mr. Medal gives you. Open it to see them."},   # (B2W2's Medal Rally, starter set: src/world/medals.py; 11-20)
 }
 BALL_PRICES = {"POKE_BALLS": 1000, "GREAT_BALL": 600, "ULTRA_BALL": 800, "PREMIER_BALL": 20, "NET_BALL": 1000,
@@ -364,6 +365,11 @@ def xp_held_mult(pokemon):
 
 def friend_gain(pokemon, n):
     """Raise a Pokemon's friendship by n (half again with a Soothe Bell, as in the games), up to 255."""
+    if n > 0:   # (a Befriending Pass Power working: Black 2's C-Gear, src/world/funfest.py, 12-13)
+        from src.ui import theme as _th
+        if getattr(_th, "GAME", None) is not None:
+            from src.world import funfest as _ff
+            n += int(_ff.power(_th.GAME.story_manager, "befriending") or 0)
     if getattr(pokemon, "held_item", None) == "SOOTHE_BELL":
         n = max(n + 1, n * 3 // 2)
     pokemon.friendship = min(255, int(getattr(pokemon, "friendship", 70) or 70) + n)
@@ -846,6 +852,7 @@ ORIGIN_ITEMS = {"ADAMANT_CRYSTAL": 483, "LUSTROUS_GLOBE": 484, "GRISEOUS_CORE": 
 
 # Story and key items: what each is for (the Bag shows it). Kept short, in our own words.
 STORY_TEXT = {
+    "PASS_ORB": "A mysterious orb the Entree gives for a Funfest Mission cleared. Spend Pass Orbs at the Entree on Pass Powers.",   # (12-13)
     # (Hisui, hisui-2 12-02: Legends: Arceus's story items, in our words)
     "AZELF_FANG": "A fang Azelf left behind at Lake Valor's cavern. Proof you passed its trial.",
     "MESPRIT_PLUME": "A plume Mesprit left behind at Lake Verity's cavern. Proof you passed its trial.",

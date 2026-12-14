@@ -1150,6 +1150,10 @@ class BagState(GameState):
             self.game.change_state(walk)
             walk.use_radar()
             return
+        if "cgear" in data:  # the C-Gear (Black 2): the Entralink, Pass Powers, a Funfest Mission (src/world/funfest.py)
+            from src.world import funfest
+            funfest.cgear(self, self._back_to_bag)
+            return
         if "medals" in data:  # the Medal Box (B2W2's Medal Rally): the Medals you have
             from src.world import medals
             self._back_to_bag(medals.summary(story))

@@ -205,6 +205,12 @@ def daycare(story):
     return story._store().setdefault("daycare", {"mons": [], "steps": 0, "egg": False})
 
 
+def _ff_hatch(story):
+    """A Hatching Pass Power working (Black 2's C-Gear): Eggs come along faster."""
+    from src.world import funfest
+    return funfest.mult(story, "hatching")
+
+
 def on_travel(game, rng=random):
     """A trip to another area: the Day Care counts towards an Egg, Eggs in the party towards
     hatching. Returns (party index of an Egg ready to hatch or None, lines to show)."""
@@ -223,11 +229,15 @@ def on_travel(game, rng=random):
     ready = None
     for i, p in enumerate(team):
         if p is not None and getattr(p, "is_egg", False):
-            p.egg_steps = getattr(p, "egg_steps", 0) + (2 if helpers else 1)
+            _hm = _ff_hatch(story)   # (a Hatching Pass Power, 12-13: whole trips, rounded by chance)
+            _go = (2 if helpers else 1)
+            p.egg_steps = getattr(p, "egg_steps", 0) + (int(_go * _hm + rng.random()) if _hm != 1.0 else _go)
             if p.egg_steps >= HATCH_TRAVELS and ready is None:
                 ready = i
     if ready is not None:   # (Eggs hatched, all told: the Battle Tree's IV judge looks once you've hatched 21)
         story.story_flags["eggs_hatched"] = int(story.story_flags.get("eggs_hatched", 0) or 0) + 1
         from src.world import feats as _feats
         _feats.note(story, "eggs")   # (Black 2's Egg Medals, 12-13)
+        if getattr(story, "game", None) is not None:
+            __import__("src.world.funfest", fromlist=["note"]).note(story.game, "egg")   # (Take a Walk with Eggs!)
     return ready, lines

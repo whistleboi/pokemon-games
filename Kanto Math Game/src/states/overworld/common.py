@@ -479,6 +479,8 @@ def _run_story_event(state, key, check, show):
         from src.world import join_avenue
         join_avenue.event(state, ev, lines, show)
         return
+    if ev.get("ff_note"):   # (something a Funfest Mission counts: Celestial Tower's bell rung, 12-13)
+        __import__("src.world.funfest", fromlist=["note"]).note(game, ev["ff_note"])
     if ev.get("world"):   # (a region's own mechanic: src/world/<world>.py event(state, ev, lines, show); Unova's Hidden Grottoes, 11-23)
         import importlib
         mod = importlib.import_module("src.world." + str(ev["world"]))

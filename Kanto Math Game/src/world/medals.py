@@ -383,6 +383,30 @@ MEDALS += [
     ("supreme", "Supreme Challenger", "Collect every Challenge Medal.",
      lambda s: _all(s, ["medal_champ_" + t.lower() for t in TYPES] + ["medal_champ_one"])),
 ]
+
+
+def _ff_complete(story):
+    from src.world import funfest
+    return funfest.complete(story)[0]
+
+
+# ---- Funfest Missions and Pass Powers (12-13, Jordan's gap card 5: src/world/funfest.py). Left out: the 10 / 30 People
+# Funfest Medals (link play only).
+MEDALS += [
+    ("pp_1", "Pass Power Beginner", "Use a Pass Power.", _fn("pp_used", 1)),
+    ("pp_10", "Pass Power Intermediate", "Use 10 Pass Powers.", _fn("pp_used", 10)),
+    ("pp_50", "Pass Power Advanced", "Use 50 Pass Powers.", _fn("pp_used", 50)),
+    ("pp_100", "Pass Power Master", "Use 100 Pass Powers.", _fn("pp_used", 100)),
+    ("ff_host_10", "Mission Host Lv. 1", "Host 10 Funfest Missions.", _fn("ff_hosted", 10)),
+    ("ff_host_50", "Mission Host Lv. 2", "Host 50 Funfest Missions.", _fn("ff_hosted", 50)),
+    ("ff_join_1", "Mission Participant Lv. 1", "Join a visiting adventurer's Funfest Mission.", _fn("ff_joined", 1)),
+    ("ff_join_10", "Mission Participant Lv. 2", "Join 10 visiting adventurers' Funfest Missions.", _fn("ff_joined", 10)),
+    ("ff_clear_30", "Mission Achiever Lv. 1", "Clear 30 Funfest Missions.", _fn("ff_cleared", 30)),
+    ("ff_clear_100", "Mission Achiever Lv. 2", "Clear 100 Funfest Missions.", _fn("ff_cleared", 100)),
+    ("ff_complete", "Funfest Complete", "Clear every Funfest Mission of your version.", _ff_complete),
+    ("ff_score_100", "Scored 100", "Score 100 in Funfest Missions, all told.", _fn("ff_total", 100)),
+    ("ff_score_1000", "Scored 1,000", "Score 1,000 in Funfest Missions, all told.", _fn("ff_total", 1000)),
+]
 ENTERTAINMENT = ([k for k, *_r in MEDALS if k.startswith(("musical_", "guide_", "ja_shop_", "films_", "film_"))]
                  + ["props_all", "followers_10", "ferris", "box_100", "memory_1"])
 MEDALS += [

@@ -143,6 +143,7 @@ def on_step(ds):
         return False
     m = Mover("wild", t[0], t[1], p)
     ds.run.floor.movers.append(m)
+    __import__("src.world.funfest", fromlist=["meet"]).meet(ds.game, "rustle")   # (a Funfest Mission's count, 12-13)
     ds._meet_wild(m)
     return True
 

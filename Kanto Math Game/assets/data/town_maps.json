@@ -879592,7 +879592,8 @@
       "{player_name} rang the bell...",
       "The sound of the bell reverberates through the area..."
      ],
-     "flag": "b2_celestial_bell"
+     "flag": "b2_celestial_bell",
+     "ff_note": "bell"
     }
    }
   }
@@ -1317991,22 +1317992,46 @@
       },
       "_look": "sheet:b2_c104.png"
      },
-     {
-      "text": "Lab aide at the C-Gear terminal",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Your C-Gear can link you to the Entralink, a mysterious island where adventurers are linked. Want to go?",
-        "Your C-Gear hums... The Entralink unfolds around you!"
-       ],
-       "travel": "ENTRALINK",
-       "land_floor": [
-        0,
-        32,
-        42
+     [
+      {
+       "text": "Lab aide at the C-Gear terminal",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "You came from Aspertia? Then take this C-Gear! It links you to the Entralink, a mysterious island where adventurers are linked."
+        ],
+        "gift_item": {
+         "C_GEAR": 1
+        },
+        "flag": "b2_cgear_given",
+        "done": [
+         "Use the C-Gear in your Bag on a route or in a town of Unova, and you'll be on the Entralink in no time!"
+        ]
+       },
+       "condition": [
+        "not:b2_cgear_given"
        ]
+      },
+      {
+       "text": "Lab aide at the C-Gear terminal",
+       "action": "EVENT",
+       "condition": [
+        "b2_cgear_given"
+       ],
+       "event": {
+        "lines": [
+         "Your C-Gear can link you to the Entralink, a mysterious island where adventurers are linked. Want to go?",
+         "Your C-Gear hums... The Entralink unfolds around you!"
+        ],
+        "travel": "ENTRALINK",
+        "land_floor": [
+         0,
+         32,
+         42
+        ]
+       }
       }
-     },
+     ],
      {
       "text": "Pokemon by the desk",
       "action": "EVENT",
@@ -2379121,7 +2379146,7 @@
    "cccccccccccc.....cc.........ccc.ccc.........cc.....ccocccccccccc",
    "cccccccccocc.....cc..........cc.cc..........cc.....ccocccccccccc",
    "cccccccccoccc....cc..........N..............cc....cccocccccccccc",
-   "cccccccccoccc....cc.........................cc....cccocccccccccc",
+   "cccccccccoccc....cc.................N.......cc....cccocccccccccc",
    "cccccccccoooc....cccc.....................cccc....cooocccccccccc",
    "ccccccccccccccc..cccc.....................cccc....cocccccccccccc",
    "ccccccccccccccc..cccccccc.............cccccccc..cccocccccccccccc",
@@ -2383294,6 +2383319,8 @@
     "text": "Guide by the Entree",
     "action": "EVENT",
     "event": {
+     "world": "funfest",
+     "funfest": "entree",
      "lines": [
       "The Entree gathers wishes from people. These wishes resonate with each other and turn into Pass Powers, which help adventurers.",
       "It seems that the more adventurers you gather, the more power you bring to the Entralink."
@@ -2383334,6 +2383361,18 @@
      ]
     },
     "_look": "sheet:b2_c28.png"
+   },
+   {
+    "text": "Visiting adventurer",
+    "action": "EVENT",
+    "_look": "sheet:b2_c49.png",
+    "event": {
+     "world": "funfest",
+     "funfest": "visitor",
+     "lines": [
+      "Hi! I'm visiting from another Unova. Want to join one of my missions?"
+     ]
+    }
    },
    {
     "text": "Guide by the way home",
