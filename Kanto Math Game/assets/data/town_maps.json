@@ -204886,25 +204886,55 @@
     },
     "people": [
      "Flower Shop",
-     {
-      "text": "Florist",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Trainer, please water Berries using this Sprayduck watering can.",
-        "You received the Sprayduck!",
-        "Use it to water the soil where you've planted Berries. Water the plants while they are growing, too."
+     [
+      {
+       "text": "Florist",
+       "action": "EVENT",
+       "condition": [
+        "party_has:492",
+        "got_sprayduck_floaroma",
+        "not:sinnoh_gracidea"
        ],
-       "gift_item": {
-        "SPRAYDUCK": 1
-       },
-       "flag": "got_sprayduck_floaroma",
-       "done": [
-        "A single Berry grows into a plant that makes several Berries. Help us spread more Berries everywhere!"
-       ]
+       "color": "GOLD",
+       "event": {
+        "lines": [
+         "Oh! Is that a Shaymin? It's so happy here among the flowers...",
+         "Shaymin and Gracidea flowers go together. Please, take this one with you!",
+         "Use it in the daytime and Shaymin might show you a different form."
+        ],
+        "gift_item": {
+         "GRACIDEA": 1
+        },
+        "flag": "sinnoh_gracidea"
+       }
       },
-      "color": "GOLD"
-     }
+      {
+       "text": "Florist",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Trainer, please water Berries using this Sprayduck watering can.",
+         "You received the Sprayduck!",
+         "Use it to water the soil where you've planted Berries. Water the plants while they are growing, too."
+        ],
+        "gift_item": {
+         "SPRAYDUCK": 1
+        },
+        "flag": "got_sprayduck_floaroma",
+        "done": [
+         "A single Berry grows into a plant that makes several Berries. Help us spread more Berries everywhere!"
+        ]
+       },
+       "color": "GOLD",
+       "condition": {
+        "any": [
+         "not:party_has:492",
+         "not:got_sprayduck_floaroma",
+         "sinnoh_gracidea"
+        ]
+       }
+      }
+     ]
     ]
    },
    "house_0201": {
@@ -205075,7 +205105,8 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Some Pokemon only come out when sweet Honey draws them in."
+        "See a sweet-smelling tree on the routes? Slather Honey on it, and a Pokemon comes for it at once!",
+        "Some trees draw Combee or Burmy... and some, they say, a hungry Munchlax."
        ]
       }
      },
@@ -205084,7 +205115,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Pokemon can smell Honey from very far away."
+        "Pokemon can smell Honey from very far away. Buy some at the meadow and try it on a tree!"
        ]
       }
      }
@@ -206500,7 +206531,14 @@
   },
   "inside": {
    "39,45": "house_0102"
-  }
+  },
+  "honey_trees": [
+   [
+    36,
+    44,
+    20
+   ]
+  ]
  },
  "ETERNA_CITY": {
   "art": [
@@ -212643,6 +212681,13 @@
      ]
     }
    }
+  ],
+  "honey_trees": [
+   [
+    26,
+    11,
+    1
+   ]
   ]
  },
  "HEARTHOME_CITY": {
@@ -218780,15 +218825,35 @@
      }
     },
     "people": [
-     {
-      "text": "Box maker",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Oh, a Trainer! You use the Pokemon Boxes? I built them! Love meeting users!"
-       ]
+     [
+      {
+       "text": "Bebe",
+       "action": "EVENT",
+       "condition": "not:sinnoh_bebe_eevee",
+       "color": "GOLD",
+       "event": {
+        "lines": [
+         "Hiya! You're a Trainer, so you use the Pokemon Boxes! I love meeting the people who use them!",
+         "I'm Bebe - I look after the Box system. My buddy Bill made it, and I tinker with it.",
+         "Say, would you like a Pokemon? It's an Eevee. A good friend sent it to me from Johto."
+        ],
+        "gift_pokemon": 133,
+        "gift_level": 20,
+        "flag": "sinnoh_bebe_eevee"
+       }
+      },
+      {
+       "text": "Bebe",
+       "action": "EVENT",
+       "condition": "sinnoh_bebe_eevee",
+       "event": {
+        "lines": [
+         "Bebe: Eevee can evolve in so many ways. Show me how it grows!",
+         "Bebe: And if your Boxes ever act up, you know who to call."
+        ]
+       }
       }
-     }
+     ]
     ]
    },
    "house_0101": {
@@ -224214,7 +224279,19 @@
     "action": "EVENT",
     "event": {
      "lines": [
-      "Eggs turn up at Day Cares far away in Johto, too."
+      "I picked up this Egg at a Day Care far away in Johto, but I'm always on the move.",
+      "You look like you'd take good care of it. Here - it's yours!"
+     ],
+     "requires": [
+      "party_room"
+     ],
+     "fail": [
+      "I've got an Egg for you, but your party's full. Make some room first!"
+     ],
+     "gift_egg": 440,
+     "flag": "sinnoh_happiny_egg",
+     "done": [
+      "Eggs turn up at Day Cares far away in Johto, too. Has yours hatched yet?"
      ]
     }
    }
@@ -232965,7 +233042,7 @@
      "ccccccccccc",
      "c.....mmmmc",
      "c...N.....c",
-     "c..mm.....c",
+     "c..mmN....c",
      "c..mm.....c",
      "c.........c",
      "c...v.....c",
@@ -233129,7 +233206,35 @@
         "Spiky things on that Galactic building... I don't get their idea of style."
        ]
       }
-     }
+     },
+     [
+      {
+       "text": "Porygon man",
+       "action": "EVENT",
+       "condition": "not:sinnoh_porygon",
+       "color": "GOLD",
+       "event": {
+        "lines": [
+         "You're a Trainer, aren't you? There's a Pokemon I'd like someone to look after.",
+         "It's a Porygon. I found it near Team Galactic's building. I'm no Trainer - will you take it?"
+        ],
+        "gift_pokemon": 137,
+        "gift_level": 25,
+        "flag": "sinnoh_porygon"
+       }
+      },
+      {
+       "text": "Porygon man",
+       "action": "EVENT",
+       "condition": "sinnoh_porygon",
+       "event": {
+        "lines": [
+         "That Galactic building keeps me up at night. Like a robot that's about to start moving...",
+         "Is Porygon well? I'm glad it's with someone who can look after it."
+        ]
+       }
+      }
+     ]
     ]
    },
    "dept_2f": {
@@ -273607,6 +273712,13 @@
     82,
     "ORAN_BERRY"
    ]
+  ],
+  "honey_trees": [
+   [
+    20,
+    75,
+    0
+   ]
   ]
  },
  "VALLEY_WINDWORKS": {
@@ -273631,7 +273743,7 @@
      "<oooTHH\"\"\"\"\"\"\"\"\"\"====EEccccccccc",
      "TTTT\"\"\"\"\"\"\"\"\"\"\"\"\".==...ccccccccc",
      "TTTT\"\"\"\"\"\"\"\"\"\"\"\"!......ccccccccc",
-     "TTTT\"\"\"\"\"\"\"\"\"\"\"\".N.FFFNccccccccc",
+     "TTTT\"\"\"\"\"\"\"\"\"\"\"\"...FFFNccccccccc",
      "TTTT...\"\"\"\"\"\"\"\"\".=.FFFfccccccccc",
      "<==================FFF.ccccccccc",
      "<==================.ff.ccccccccc",
@@ -273861,17 +273973,18 @@
     "people": [
      "TM126",
      "ELECTIRIZER",
-     {
-      "text": "Drifloon",
-      "action": "EVENT",
-      "condition": "weekday:fri",
-      "event": {
-       "lines": [
-        "DRIFLOON: Floooon!"
-       ]
-      }
-     },
      "POTION"
+    ],
+    "honey_trees": [
+     [
+      21,
+      14,
+      17
+     ]
+    ],
+    "boss_spot": [
+     17,
+     18
     ]
    },
    {
@@ -275302,6 +275415,13 @@
       11,
       18,
       "KELPSY_BERRY"
+     ]
+    ],
+    "honey_trees": [
+     [
+      25,
+      19,
+      19
      ]
     ]
    },
@@ -281092,6 +281212,13 @@
     115,
     "BLUK_BERRY"
    ]
+  ],
+  "honey_trees": [
+   [
+    21,
+    71,
+    2
+   ]
   ]
  },
  "SINNOH_ROUTE_207": {
@@ -281249,6 +281376,13 @@
     5,
     2,
     "CHERI_BERRY"
+   ]
+  ],
+  "honey_trees": [
+   [
+    22,
+    4,
+    3
    ]
   ]
  },
@@ -282035,7 +282169,14 @@
   "inside": {
    "53,12": "house_0101"
   },
-  "rock_climb": true
+  "rock_climb": true,
+  "honey_trees": [
+   [
+    44,
+    26,
+    4
+   ]
+  ]
  },
  "SINNOH_ROUTE_209": {
   "art": [
@@ -283632,6 +283773,13 @@
     19,
     40,
     "RAZZ_BERRY"
+   ]
+  ],
+  "honey_trees": [
+   [
+    39,
+    36,
+    5
    ]
   ]
  },
@@ -285599,6 +285747,18 @@
     83,
     "WIKI_BERRY"
    ]
+  ],
+  "honey_trees": [
+   [
+    89,
+    96,
+    6
+   ],
+   [
+    89,
+    15,
+    7
+   ]
   ]
  },
  "SINNOH_ROUTE_211": {
@@ -285733,6 +285893,13 @@
     22,
     12,
     "PECHA_BERRY"
+   ]
+  ],
+  "honey_trees": [
+   [
+    81,
+    17,
+    8
    ]
   ]
  },
@@ -290011,6 +290178,18 @@
     81,
     "BLUK_BERRY"
    ]
+  ],
+  "honey_trees": [
+   [
+    87,
+    108,
+    9
+   ],
+   [
+    1,
+    11,
+    10
+   ]
   ]
  },
  "TROPHY_GARDEN": {
@@ -292634,6 +292813,13 @@
     19,
     8,
     "RAWST_BERRY"
+   ]
+  ],
+  "honey_trees": [
+   [
+    6,
+    24,
+    11
    ]
   ]
  },
@@ -297273,6 +297459,13 @@
     20,
     "DURIN_BERRY"
    ]
+  ],
+  "honey_trees": [
+   [
+    15,
+    81,
+    12
+   ]
   ]
  },
  "SENDOFF_SPRING": {
@@ -298879,6 +299072,13 @@
     85,
     17,
     "NANAB_BERRY"
+   ]
+  ],
+  "honey_trees": [
+   [
+    14,
+    3,
+    13
    ]
   ]
  },
@@ -304834,7 +305034,14 @@
    "58,23": "gate_jubilife",
    "5,18": "gate_canalave",
    "5,19": "gate_canalave"
-  }
+  },
+  "honey_trees": [
+   [
+    21,
+    16,
+    14
+   ]
+  ]
  },
  "SINNOH_ROUTE_219": {
   "art": [
@@ -307120,6 +307327,13 @@
     22,
     "PECHA_BERRY"
    ]
+  ],
+  "honey_trees": [
+   [
+    50,
+    14,
+    15
+   ]
   ]
  },
  "SINNOH_ROUTE_222": {
@@ -308484,6 +308698,13 @@
     27,
     4,
     "MAGO_BERRY"
+   ]
+  ],
+  "honey_trees": [
+   [
+    89,
+    11,
+    16
    ]
   ]
  },
@@ -347300,6 +347521,13 @@
     41,
     42,
     "RAWST_BERRY"
+   ]
+  ],
+  "honey_trees": [
+   [
+    9,
+    27,
+    18
    ]
   ]
  },

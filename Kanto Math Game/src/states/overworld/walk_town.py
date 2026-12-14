@@ -2143,6 +2143,9 @@ class WalkTownState(TownWalkUps, CityState):
                         self._enter(t)
                     elif self._fish_spot() == t:
                         self.fish_here()
+                    elif __import__("src.world.honey_trees", fromlist=["ahead"]).ahead(self):   # (a Honey Tree: Route 205's north one, on Eterna's map)
+                        from src.world import honey_trees as _ht
+                        _ht.slather(self, _ht.ahead(self))
                 elif e.key == pygame.K_p:
                     self._open_party()
                 elif e.key == pygame.K_c and self._live():   # (the camera a quarter round: Hisui, Paldea - third_cam.swing)

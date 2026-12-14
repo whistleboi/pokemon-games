@@ -97,6 +97,7 @@ class DaycareState(GameState):
             self._say("You can't leave your last Pokémon! Keep at least one with you.")
             return
         self.story.heal_for_pc(mon)
+        mon.dc_level = mon.level   # (its level when left: the fee to take it back, where Day Care Pokemon grow)
         team.remove(mon)
         self.dc["mons"].append(mon)
         self.dc["steps"] = 0
@@ -114,10 +115,19 @@ class DaycareState(GameState):
         if len(self.story.player_team) >= 6:
             self._say("Your party is full! Make room first.")
             return
+        fee = 0
+        if str(self.story.get_current_region() or "").upper() in breeding.EXP_REGIONS:
+            grew = max(0, mons[i].level - int(getattr(mons[i], "dc_level", mons[i].level) or mons[i].level))
+            fee = 100 + 100 * grew
+            if getattr(self.story, "money", 0) < fee:
+                self._say(f"{mons[i].display_name} grew by {grew} level(s). That will be ${fee} - you don't have enough.")
+                return
+            self.story.money -= fee
         mon = mons.pop(i)
+        mon.__dict__.pop("dc_level", None)
         self.story.player_team.append(mon)
         self.dc["steps"] = 0
-        self._say(f"You took back {mon.display_name}.")
+        self._say(f"You took back {mon.display_name}." + (f" (Lv {mon.level}, ${fee} paid.)" if fee else ""))
 
     def collect_egg(self):
         mons = self.dc["mons"]
