@@ -76,6 +76,11 @@
     ]
   },
   "figures": {
+    "MAUVILLE_CITY:Bard": {"sheet": "em_66.png"},
+    "MAUVILLE_CITY:Hipster": {"sheet": "em_189.png"},
+    "MAUVILLE_CITY:Trader": {"sheet": "em_190.png"},
+    "MAUVILLE_CITY:Storyteller": {"sheet": "em_190.png"},
+    "MAUVILLE_CITY:Giddy": {"sheet": "em_189.png"},
     "FALLARBOR_TOWN:Meteorite": {"item": "METEORITE"},
     "HOENN_TRAINER_HILL:Receptionist": {"sheet": "em_85.png"},
     "HOENN_BATTLE_PYRAMID:Pyramid Trainer 1-1": {"sheet": "em_40.png"},

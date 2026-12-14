@@ -154,4 +154,45 @@ for tile, frm in (((2, 6), (2, 5)), ((14, 7), (13, 7)), ((18, 7), (17, 7))):
 check(_seen.get((2, 6), ("",))[0] == "EmeraldSlotsState" and _seen.get((14, 7)) == ("RouletteState", 1) and _seen.get((18, 7)) == ("RouletteState", 3),
       f"...walk up: a slot machine, the 1-coin table, the 3-coin table ({_seen})")
 
+print("c) Mauville's Emerald townsfolk: the man in the Pokemon Center")
+from src.world import mauville_man as _mm
+import datetime as _dt
+_c = MAPS["MAUVILLE_CITY"]["rooms"]["center"]
+_spot = [(x, y) for y, row in enumerate(_c["art"]) for x, ch in enumerate(row) if ch == "N"].index((2, 3))
+_men = _c["people"][_spot]
+check(_c["art"][3][2] == "N" and isinstance(_men, list) and [m["text"] for m in _men] == ["Bard", "Hipster", "Trader", "Storyteller", "Giddy"],
+      f"...at Emerald's spot (2,3): the Bard, Hipster, Trader, Storyteller and Giddy ({[m.get('text') for m in _men] if isinstance(_men, list) else _men})")
+_days = {_mm.WHO[d % 5] for d in range(_dt.date.today().toordinal(), _dt.date.today().toordinal() + 5)}
+check(_days == set(_mm.WHO) and story.special_condition(f"world:mauville_man:{_mm.today()}") and
+      not story.special_condition(f"world:mauville_man:{[w for w in _mm.WHO if w != _mm.today()][0]}"),
+      f"...one a day, all five in turn (today: {_mm.today()})")
+t = town("MAUVILLE_CITY", "HOENN_ROUTE_110", "center")
+_here = [o.get("text") for o in t._people().values() if isinstance(o, dict)]
+check(_mm.today().title() in _here and sum(n in _here for n in ("Bard", "Hipster", "Trader", "Storyteller", "Giddy")) == 1,
+      f"...walk in: today's one stands there ({[n for n in _here if n in ('Bard', 'Hipster', 'Trader', 'Storyteller', 'Giddy')]})")
+w = meet(t, _mm.today().title(), picks=[True] * 8)
+shot("side_c_mauville_man")
+check(w is not None and any(_mm.today().title() + ":" in s for s in w), f"...and talks ({w and w[:2]})")
+_got = []
+class _S:
+    game = g
+_mm.event(_S(), {"who": "bard"}, [], _got.extend)
+check(any("Bard:" in s and "\u266a" in s for s in _got), f"...the Bard sings his song ({_got[1:2]})")
+story.story_flags[_mm.DRAFT_FLAG] = []
+for i, wd in enumerate(["OCEAN", "SKY", "BIKE", "RAIN", "WIN", "SMILE"]):
+    _got = []
+    _mm.event(_S(), {"bard_word": wd}, [], _got.extend)
+check(story.story_flags.get(_mm.SONG_FLAG) == ["OCEAN", "SKY", "BIKE", "RAIN", "WIN", "SMILE"] and any("Ocean Sky" in s for s in _got),
+      f"...write him six new words: he sings them from now on ({_got[1:2]})")
+story.story_flags.pop(_mm.WORDS_FLAG, None)
+_got = []; _mm.event(_S(), {"who": "hipster"}, [], _got.extend)
+check(len(story.story_flags.get(_mm.WORDS_FLAG) or []) == 1 and any("learned the word" in s for s in _got), f"...the Hipster teaches a word ({_got[-1:]})")
+story.story_flags.pop(_mm.TALE_FLAG, None)
+_got = []; _mm.event(_S(), {"who": "storyteller"}, [], _got.extend)
+check(any("Storyteller:" in s for s in _got) and story.story_flags.get(_mm.TALE_FLAG) is not None, f"...the Storyteller tells of your records ({_got[1:2]})")
+_got = []; _mm.event(_S(), {"who": "trader"}, [], _got.extend)
+check(any("decorations" in s for s in _got), "...the Trader: decorations for Secret Bases, none here")
+_got = []; _mm.event(_S(), {"giddy_answer": True}, [], _got.extend)
+check(any("Giddy:" in s for s in _got), "...the Giddy chatters")
+
 print(f"\n##### {fails} failures")

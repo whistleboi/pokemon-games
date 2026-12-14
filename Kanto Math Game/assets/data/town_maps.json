@@ -127727,7 +127727,7 @@
      "cccccccccccccc",
      "cccccccccccccc",
      "....cccNcc....",
-     "....cccmcc....",
+     "..N.cccmcc....",
      "...........N..",
      "..............",
      "c<......N..cc.",
@@ -127752,6 +127752,63 @@
     },
     "people": [
      "Heal",
+     [
+      {
+       "text": "Bard",
+       "action": "EVENT",
+       "condition": [
+        "world:mauville_man:bard"
+       ],
+       "event": {
+        "world": "mauville_man",
+        "who": "bard"
+       }
+      },
+      {
+       "text": "Hipster",
+       "action": "EVENT",
+       "condition": [
+        "world:mauville_man:hipster"
+       ],
+       "event": {
+        "world": "mauville_man",
+        "who": "hipster"
+       }
+      },
+      {
+       "text": "Trader",
+       "action": "EVENT",
+       "condition": [
+        "world:mauville_man:trader"
+       ],
+       "event": {
+        "world": "mauville_man",
+        "who": "trader"
+       }
+      },
+      {
+       "text": "Storyteller",
+       "action": "EVENT",
+       "condition": [
+        "world:mauville_man:storyteller"
+       ],
+       "event": {
+        "world": "mauville_man",
+        "who": "storyteller"
+       }
+      },
+      {
+       "text": "Giddy",
+       "action": "EVENT",
+       "condition": [
+        "world:mauville_man:giddy"
+       ],
+       "event": {
+        "world": "mauville_man",
+        "who": "giddy"
+       }
+      }
+     ],
      {
       "text": "Ace Trainer",
       "action": "EVENT",
