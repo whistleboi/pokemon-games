@@ -310,12 +310,6 @@ _rec = _sh.to_record(_arb)
 _arb2 = _mk(9306)
 _sh.from_record(_arb2, _rec)
 check(_arb2.shadow["smoves"] == ["SHADOW-RUSH", "SHADOW-HALF"], "its Shadow moves are saved with it")
-_arb.shadow["hyper"] = True
-_orig = _sh.random.random
-_sh.random.random = lambda: 0.0
-_over = {_sh.hyper_override(_arb) for _ in range(30)}
-_sh.random.random = _orig
-check(_over <= {"SHADOW-RUSH", "SHADOW-HALF"} and _over, f"in Hyper Mode it lashes out with one of its own Shadow moves ({_over})")
 _sh.purified(_arb)
 check(not set(_arb.moves) & set(_sh.SHADOW_MOVES), f"purified, every Shadow move is gone ({_arb.moves})")
 
@@ -604,5 +598,96 @@ for _f in ("xd_bonsly_fled", "xd_le_analyzer"):
     _st5.story_flags[_f] = True
 _subs = [m[1] for m in _pda.mail(g)]
 check("A novel!" in _subs and "Chobin!" in _subs, "Acri's e-mail (the ringtone that scared Bonsly), Kaminko's about Chobin")
+
+print("G6) Hyper Mode (Colosseum's Shadows) and Reverse Mode (XD's), as the games")
+from src.pokemon import natures as _nat
+from src.states.battle_shadow import ShadowBattle as _SB
+
+
+class _Rng:
+    def __init__(self, *v):
+        self.v = list(v)
+
+    def random(self):
+        return self.v.pop(0) if self.v else 0.99
+
+    def choice(self, xs):
+        return list(xs)[0]
+
+
+check(set(_sh.NATURE_GROUP) == set(_nat.NATURES) and all(abs(sum(w) - 100) < 1 for w in _sh.HYPER_ACTS.values()),
+      "every one of the 25 natures has its Hyper Mode group; each group's odds add to 100%")
+_col = _mk(9348)
+_sh.make_shadow(g, _col)
+_col.nature = "ADAMANT"
+_xdm = _mk(9441)
+_sh.make_shadow(g, _xdm)
+check(_sh.mode_of(g, _col) == "hyper" and _sh.mode_of(g, _xdm) == "reverse", "Colosseum's Shadows go into Hyper Mode, XD's into Reverse Mode")
+check(abs(_sh.hyper_enter_chance(_col) - 0.30) < 1e-9 and not _sh.try_hyper(g, _col, "TACKLE", _Rng(0.0))
+      and not _sh.try_hyper(g, _xdm, "SHADOW-RUSH", _Rng(0.0)) and _sh.try_hyper(g, _col, "SHADOW-RUSH", _Rng(0.1)) and _sh.in_mode(_col),
+      "Hyper Mode: only on a Shadow Rush order, by nature and bars (Adamant, full gauge: 30%)")
+_xdm.shadow["gauge"] = _xdm.shadow["max"]
+_c0 = _sh.reverse_chance(g, _xdm)
+_xdm.shadow["gauge"] = 1
+_c4 = _sh.reverse_chance(g, _xdm)
+_xdm.shadow["gauge"] = _xdm.shadow["max"]
+check(_c0 == 0 and abs(_c4 - 0.30) < 1e-9, f"Reverse Mode: Makuhita never at a full gauge, 30% once nearly open ({_c0}, {_c4})")
+check(_sh.item_blocked(g, _col, "POTION") and not _sh.item_blocked(g, _col, "JOY_SCENT") and not _sh.item_blocked(g, _xdm, "POTION"),
+      "no items but Scents in Hyper / Reverse Mode")
+_rec = _sh.to_record(_col)
+_col2 = _mk(9348)
+_sh.from_record(_col2, _rec)
+check(_col2.shadow["hyper"], "Hyper Mode lasts after the battle (saved with it)")
+_g0 = _col.shadow["gauge"]
+_said = _sh.call(g, _col)
+check(not _sh.in_mode(_col) and 224 <= _g0 - _col.shadow["gauge"] <= 225 and any("trainer's call" in x for x in _said),
+      f"CALL brings it round and opens its heart by its nature's amount (Adamant 225: {_g0 - _col.shadow['gauge']})")
+
+
+class _FB(_SB):
+    def __init__(self):
+        self.game, self.chosen_move, self.hp = g, None, {}
+
+    def _label(self, m):
+        return m.display_name.upper()
+
+    def _hp(self, m):
+        return self.hp.get(id(m), m.current_hp)
+
+    def _max_hp(self, m):
+        return m.get_max_hp()
+
+    def _adjust_hp(self, m, d, floor=0):
+        self.hp[id(m)] = self._hp(m) + d
+
+    def stat_mult(self, m, s):
+        return 1
+
+    def _level(self, m):
+        return m.level
+
+
+_fb = _FB()
+_fb.chosen_move = "SHADOW-RUSH"
+_stop, _l = _fb._shadow_before_move(_col, _Rng(0.1))
+_in = _sh.in_mode(_col)
+_stop2, _l2 = _fb._shadow_before_move(_col, _Rng(0.5))
+_rush = _fb._hyper_rush is _col
+_fb.chosen_move = "TACKLE"
+_stop3, _l3 = _fb._shadow_before_move(_col, _Rng(0.5, 0.45))   # (Adamant: 20 move, 10 trainer, 10 player, then 10 hit self)
+_hp3 = _fb._hp(_col)
+check(_stop and _in and any("HYPER MODE" in x for x in _l) and not _stop2 and _rush and _stop3 and "It attacked itself!" in _l3
+      and _hp3 < _col.current_hp, f"in battle: going in takes the turn; Shadow Rush goes ahead (90% crit); other orders may be ignored ({_l3})")
+_col.shadow["hyper"] = False
+_fb.hp = {}
+_fb._shadow_acted = {id(_xdm)}
+_ent = _fb._shadow_end_of_turn(_xdm, _Rng(0.0))
+_xdm.shadow["gauge"] = 1
+_fb._shadow_acted = {id(_xdm)}
+_ent2 = _fb._shadow_end_of_turn(_xdm, _Rng(0.0))
+_chip = _fb._shadow_end_of_turn(_xdm, _Rng(0.0))
+_lost = _xdm.current_hp - _fb._hp(_xdm)
+check(not _ent and _ent2 and _chip and abs(_lost - _xdm.get_max_hp() // 16) <= 1,
+      f"Reverse Mode: after a move (none at a full gauge), then a sixteenth of its HP each turn's end ({_lost})")
 
 print(f"##### {fails} failures")

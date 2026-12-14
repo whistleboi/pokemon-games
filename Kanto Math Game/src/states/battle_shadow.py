@@ -38,20 +38,80 @@ class ShadowBattle:
         return True
 
     def _shadow_turn(self):
-        """Your Pokemon's action is in: a Shadow one may go into Hyper Mode and ignore you."""
+        """Your Pokemon's action is in: note it took part (its heart opens after the battle)."""
         mon = self.player_pokemon
         fought = self.__dict__.setdefault("_shadow_fought", [])
         if mon is not None and all(m is not mon for m in fought):
             fought.append(mon)
-        if not getattr(mon, "shadow", None):
-            return
-        lines = shadow.maybe_hyper(self.game, mon)
-        over = shadow.hyper_override(mon)
-        if over and over != getattr(self, "chosen_move", None):
-            self.chosen_move = over
-            lines.append(f"{mon.display_name.upper()} is in Hyper Mode! It ignored your order!")
-        if lines:
-            self._form_msgs.extend(lines)
+
+    def _shadow_before_move(self, mon, rng=random):
+        """Orre G6, about to move: Hyper Mode (Colosseum's Shadows) - going in on a Shadow Rush order, coming to its senses
+        (1/256), ignoring orders by its nature; Reverse Mode (XD's) is noted for the turn's end. (stopped, lines)"""
+        s = getattr(mon, "shadow", None)
+        self._hyper_rush = None
+        if not s:
+            return False, []
+        acted = self.__dict__.setdefault("_shadow_acted", set())
+        label = self._label(mon)
+        if shadow.mode_of(self.game, mon) == "reverse":
+            acted.add(id(mon))
+            return False, []
+        ordered = getattr(self, "chosen_move", None)
+        if not s.get("hyper"):
+            went = shadow.try_hyper(self.game, mon, ordered, rng)
+            return (True, went) if went else (False, [])
+        if rng.random() < shadow.HYPER_CALM:
+            s["hyper"] = False
+            return False, [f"{label} came to its senses."]
+        if ordered == shadow.SHADOW_RUSH:
+            self._hyper_rush = mon
+            return False, []
+        act = shadow.hyper_act(mon, rng)
+        hyper = [f"{label} is in HYPER MODE!"]
+        if act == "obey":
+            return False, []
+        if act == "move":
+            pick = rng.choice([m for m in mon.moves if m] or [ordered])
+            self.chosen_move = pick
+            return False, [f"{label} selfishly used {pick.replace('-', ' ')} without orders!"]
+        if act == "trainer":
+            return True, [f"{label} ignored orders and attacked the opposing trainer!"]
+        if act == "player":
+            return True, [f"Unbelievable! {label} ignored orders and attacked {self.game.player_name}!"]
+        if act == "self":
+            atk = mon.stat_value("ATTACK") * self.stat_mult(mon, "ATTACK")
+            dfn = mon.stat_value("DEFENSE") * self.stat_mult(mon, "DEFENSE")
+            dmg = max(1, int(((2 * self._level(mon) / 5 + 2) * 40 * atk / max(1, dfn)) / 50 + 2))
+            self._adjust_hp(mon, -dmg)
+            return True, hyper + ["It attacked itself!"]
+        if act == "item":   # (a held Berry or herb it would use: not built - it fumbles, as when it can't)
+            held = self.held(mon) if hasattr(self, "held") else None
+            return True, [f"{label} tried to use its item without permission!",
+                          "But it didn't know how!" if held else "But it's not holding anything!"]
+        if act == "switch":   # (the swap itself isn't built: the game's failure line)
+            return True, [f"{label} tried to return to its BALL without permission!", "But it doesn't know how!"]
+        return True, hyper + ["It's too confused to do anything!"]
+
+    def _shadow_end_of_turn(self, mon, rng=random):
+        """Orre G6, the turn's end: a fainted one leaves its mode; Reverse Mode's chip, then maybe going into it. Lines."""
+        s = getattr(mon, "shadow", None)
+        if not s:
+            return []
+        acted = self.__dict__.setdefault("_shadow_acted", set())
+        if self._hp(mon) <= 0:
+            s["hyper"] = False
+            acted.discard(id(mon))
+            return []
+        if shadow.mode_of(self.game, mon) != "reverse":
+            return []
+        out = []
+        if s.get("hyper"):
+            self._adjust_hp(mon, -shadow.reverse_chip(mon, self._max_hp(mon), rng))
+            out.append(f"{self._label(mon)} is hurt by its REVERSE MODE!")
+        elif id(mon) in acted:
+            out += shadow.try_reverse(self.game, mon, rng)
+        acted.discard(id(mon))
+        return out
 
     def _shadow_after(self):
         """A won battle: the Shadow Pokemon that fought open their hearts a little (lines to add)."""
@@ -59,6 +119,9 @@ class ShadowBattle:
         for m in list(getattr(self, "opponent_team", None) or []):
             if m is not None and shadow.is_shadow(self.game, m):
                 miror_radar.miss(self.game, m)
+        for m in self.game.story_manager.player_team:   # (fainted: out of Hyper / Reverse Mode - G6)
+            if m is not None and getattr(m, "shadow", None) and m.current_hp <= 0:
+                m.shadow["hyper"] = False
         return shadow.after_battle(self.game, self.game.story_manager.player_team, self.__dict__.get("_shadow_fought", []))
 
     # ------------------------------------------------------------ snagging

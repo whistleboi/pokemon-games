@@ -236,6 +236,11 @@ class MoveEffects:
     def before_move(self, mon):
         """Confusion and infatuation can stop a move. Returns (stopped, lines)."""
         v, label, lines = self.vol(mon), self._label(mon), []
+        if hasattr(self, "_shadow_before_move"):   # (Orre G6: Hyper Mode - going in, and ignoring orders)
+            stop, said = self._shadow_before_move(mon)
+            if stop:
+                return True, said
+            lines += said
         lines += self.held_mental_herb(mon)  # (a Mental Herb: used up, it frees the mind of all of them)
         loafing = self.ability_loafs(mon)  # Truant
         if loafing:
