@@ -2057,7 +2057,7 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
     "paldea_arven_lab": {"flag": "path_of_legends_complete", "heal": True,   # (the lighthouse lab: his parent's message, then the battle)
                          "lines": ["Arven: Thanks for coming. This lighthouse was my hideout when I was little."],
                          "scene": "flashback", "title": "Memories... Arven",   # (F12 12-13: his memory, then the battle)
-                         "cast": ["sheet:pd_arven.png", "icon:942"],   # (Maschiff's party icon: followers/942.png is another Pokemon)
+                         "cast": ["sheet:pd_arven.png", "mon:942"],   # (Maschiff: its following sheet, facing you)
                          "beats": [[-1, "The lab under the lighthouse, years ago. A boy and a puppy, and a screen that never switched off."],
                                    [0, "Arven: Mum's busy again. ...It's fine. You're here, right, Maschiff?"],
                                    [1, "(Maschiff barked and pressed against his leg.)"],
@@ -2070,32 +2070,45 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
         "dialogue": {"player_won": ["Arven: Ha... we lost, buddy. But we fought like ourselves again.",
                                     "Arven: Here - one of my special sandwiches. You've earned it. Thanks, for real."],
                      "player_lost": ["Arven: We did it, Mabosstiff! ...Come back anytime for another round."]}}},
-    "paldea_clavell": {"flag": "pd_clive", "heal": True,   # (Clive at the Academy's doors: Clavell, saying he's Cassiopeia)
-                       "lines": ["Clive: Hold it right there! ...Ahem. The game is up.",
-                                 "(He pulls off the wig and glasses - it's Director Clavell!)",
-                                 "Clavell: Yes, I've been watching you as Clive. And I'm the one behind Team Star. Cassiopeia - that's me!",
-                                 "Clavell: If you want the truth, you'll have to beat it out of me."], "battle": {
-        "name": "Director Clavell", "class": "BOSS", "sprite": "clavell.png", "team": [765, 460, 855, 591, 130, 911],
-        "levels": [60, 60, 60, 60, 60, 61],
-        "team_choice": {"906": [765, 460, 855, 591, 130, 911], "909": [765, 460, 855, 229, 591, 914], "912": [765, 460, 855, 130, 229, 908]},   # (Serebii's three teams, F3 12-10: Houndoom / Gyarados by starter)
-        "is_boss_battle": True, "rewards": {"balls": 5},
-        "dialogue": {"player_won": ["Clavell: Wonderful! ...And I must confess. I am not Cassiopeia.",
-                                    "Clavell: The real one wants to meet you - in the schoolyard, tonight."],
-                     "player_lost": ["Clavell: Not quite! Come back when you're ready."]}}},
+    "paldea_clavell": {"flag": "pd_clive",   # (Clive at the Academy's doors, all five squads beaten: Cassiopeia's message - F12 12-14,
+                       "lines": ["Clive: You did it - all five squad bosses! Operation Starfall's nearly done.",   #  Bulbapedia's Penny page)
+                                 "Clive: Cassiopeia just messaged me. The big boss wants to meet you - here, in the schoolyard, after dark.",
+                                 "Clive: I'll be there too. I want to see how this ends."]},
     "paldea_penny": {"flag": "pd_penny", "heal": True,   # (the schoolyard at night: Cassiopeia is Penny)
                      "lines": ["Penny: ...It's me. I'm Cassiopeia. I made Team Star, and I started Operation Starfall.",
                                "Penny: I wanted the bullies gone and my friends safe. Then I asked you to tear it all down.",
-                               "Penny: So let's finish it. My Eevee family and me - full power."], "battle": {
+                               "Penny: Clive, record this for the bosses, okay? ...So let's finish it. My Eevee family and me - full power."], "battle": {
         "name": "Penny", "class": "BOSS", "sprite": "penny.png", "team": [197, 136, 134, 135, 470, 700],
         "levels": [62, 62, 62, 62, 62, 63], "tera": [None, None, None, None, None, "FAIRY"], "is_boss_battle": True,
         "rewards": {"balls": 10},
         "dialogue": {"player_won": ["Penny: ...Yeah. You win. Operation Starfall's over.",
-                                    "Clavell: Then let's talk it all through in my office - all of Team Star together."],
+                                    "Penny: Team Star's reign is over. ...Good. That's what I wanted."],
                      "player_lost": ["Penny: Not good enough. Come back and finish it."]}}},
-    "paldea_star_office": {"flag": "pd_star_office",   # (the Director's office: the squad bosses back together, Penny forgiven)
-                           "lines": ["Clavell: Team Star won't be expelled. The bullies are gone, and so is the old staff who ignored them.",
-                                     "Penny: Thanks... all of you. I'll start coming to class again. Maybe.",
-                                     "Clavell: And you - thank you. Operation Starfall is complete."]},
+    "paldea_star_office": {"flag": "pd_star_office", "heal": True,   # (the Director's office: his thanks, a battle, then Penny owns up)
+                           "lines": ["Clavell: Thank you. Without you, I'd never have learned what Team Star went through.",
+                                     "Clavell: Allow me to thank you properly - as a Trainer!"],
+                           "battle": {
+        "name": "Director Clavell", "class": "BOSS", "sprite": "clavell.png", "team": [765, 460, 855, 591, 130, 911],
+        "levels": [60, 60, 60, 60, 60, 61],
+        "team_choice": {"906": [765, 460, 855, 591, 130, 911], "909": [765, 460, 855, 229, 591, 914], "912": [765, 460, 855, 130, 229, 908]},   # (Serebii's three teams, F3 12-10: Houndoom / Gyarados by starter)
+        "is_boss_battle": True, "rewards": {"balls": 5},
+        "dialogue": {"player_won": ["Clavell: Splendid! Thank you - for Team Star, and for letting an old man help.",
+                                    "(Penny comes in.)",
+                                    "Penny: Um... about the LP you got for each base. I took it from the League's system. I hacked it.",
+                                    "Penny: So punish me more than the others. That's only fair.",
+                                    "Clavell: ...I'll talk it over with Chairwoman Geeta. For now, thank you both. Operation Starfall is complete."],
+                     "player_lost": ["Clavell: Not quite! Come back when you're ready."]}}},
+    "paldea_star_memory": {"flag": "pd_star_memory",   # (F12 12-14: after Penny's battle, as in Scarlet - her last call with the bosses)
+                           "scene": "flashback", "title": "A year and a half ago...",
+                           "cast": ["sheet:pd_penny.png", "sheet:g5_giacomo.png", "sheet:g5_mela.png", "sheet:g5_atticus.png",
+                                    "sheet:g5_ortega.png", "sheet:g5_eri.png"],
+                           "beats": [[-1, "Late at night, after the bullies had gone. The squad bosses on a call with their big boss."],
+                                     [1, "Giacomo: Boss, you can't take all the blame yourself!"],
+                                     [2, "Mela: We stood up to them together. We'll answer for it together."],
+                                     [0, "Penny: It's fine. If it's only me, you all get to stay at school."],
+                                     [4, "Ortega: But... we'll see you again, right?"],
+                                     [0, "Penny: Thanks for being my friends. You're my greatest treasure. ...Hasta la vistar."],
+                                     [-1, "She'd been standing just outside their door. The next day, she left for Galar."]]},
     "paldea_penny_tm": {"flag": "starfall_street_complete",   # (the school stairs: Penny pays you back)
                         "lines": ["Penny: Hey. I... wanted to say thanks properly. Here. It's a strong one.",
                                   "Penny: If you ever need a hand - with anything - just ask. I owe you."],

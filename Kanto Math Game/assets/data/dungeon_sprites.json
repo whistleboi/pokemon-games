@@ -3621,7 +3621,8 @@
       "pokemon": 1024
     },
     "PALDEA_ACADEMY:Clive": {
-      "sheet": "pd_clavell_violet.png"
+      "sheet": "pd_clive_violet.png",
+      "own": true
     },
     "AETHER_PARADISE:Aether Branch Chief Faba": {
       "sheet": "al_faba.png"
