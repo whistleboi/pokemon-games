@@ -2734,7 +2734,7 @@ check(not _fr.brain_next(g, "tower"), "the second challenge: 9 wins is not yet t
 story.story_flags["frontier_tower_wins"] = 10
 _t = _fr.next_trainer(g, "tower")
 check(_t["team"] == [243, 381, 143] and _t["is_boss_battle"], f"10 wins: Anabel's Gold team ({_t['team']})")
-# ---- the Battle Maison (11-14, Jordan: in Emerald's Battle Tent at the Frontier, run like ORAS's Maison, 5 then 10 wins)
+# ---- the Battle Maison (11-14, Jordan: in Emerald's Battle Tent at the Frontier, run like ORAS's Maison; G6 12-14: every format)
 _bfm = _tm2["HOENN_BATTLE_FRONTIER"] if "_tm2" in globals() else json.load(open("assets/data/town_maps.json", encoding="utf-8"))["HOENN_BATTLE_FRONTIER"]
 check(_bfm["inside"].get("79,52") == "maison" and {"maison", "maison_hall", "maison_battle"} <= set(_bfm["rooms"])
       and _bfm["roofs"]["_picture"]["f"] == "em_ground/26_104_maison.png",
@@ -2751,19 +2751,64 @@ if {"maison", "maison_hall", "maison_battle"} <= set(_mi):
     while len(st.run.floors) <= _mi["maison"]:
         st.run.enter_floor(len(st.run.floors))
     st.run.enter_floor(_mi["maison"]); frames(1)
-    story.story_flags["frontier_maison_wins"] = 0
-    _figs, _b = _streak_battle("maison")
-    check(_figs and _b is not None and getattr(_b, "frontier", None) == "maison", f"the Maison attendant starts a streak ({_b and _b.trainer_name})")
+    # (G6, 12-14: ORAS's five formats - Kalos's Maison code as Hoenn's own streaks, "hmaison...", X's rules: 20 to the Chatelaine)
+    def _maison_battle(key, value, pick=None):
+        """Talk to the lobby's counter for this format (its figure on the map), through the words and lists: its battle."""
+        st_ = g.current_state
+        figs = [m for m in st_.run.floor.movers if getattr(m, "kind", "") == "figure" and ((m.payload or {}).get("event") or {}).get(key) == value]
+        if not figs:
+            return None, None
+        st_._get_route_callback(figs[0].payload)()
+        for _ in range(400):
+            cur = g.current_state
+            if isinstance(cur, _TIS):
+                return figs, cur.next_state
+            if type(cur).__name__ in ("DoubleBattleState", "TagBattleState", "TripleBattleState", "RotationBattleState", "TrainerBattleState"):
+                return figs, cur
+            if type(cur).__name__ == "PickListState":
+                vals = [v for _l, v in cur.choices]
+                cur.pick(pick if pick in vals else vals[0]); continue
+            tap(cur); frames(1)
+        return figs, None
+    story.story_flags["frontier_hmaison_wins"] = 0
+    _figs, _b = _maison_battle("maison", "hmaison")
+    _lv = [p.level for p in _b.opponent_team] if _b else None
+    check(_figs and _b is not None and getattr(_b, "frontier", None) == "hmaison" and _lv and set(_lv) == {50},
+          f"the Maison attendant starts a streak of Single Battles, everyone at Lv 50 ({_b and _b.trainer_name} {_lv})")
     if _b:
         _end(_b, True)
-    story.story_flags["frontier_maison_wins"] = 5
-    _figs, _b = _streak_battle("maison")
-    _nita = (_b.trainer_name, [p.id for p in _b.opponent_team]) if _b else None
+    story.story_flags["frontier_hmaison_wins"] = 19
+    _figs, _b = _maison_battle("maison", "hmaison")
+    _nita = (_b.trainer_name, sorted(p.id for p in _b.opponent_team)) if _b else None
     if _b:
         _end(_b, True)
-    check(_nita == ("Chatelaine Nita", [36, 282, 350]) and story.story_flags.get("frontier_maison_silver") and _fr.goal(g, "maison") == 10
-          and "maison" not in _fr.FRONTIER_SEVEN,
-          f"5 wins: Chatelaine Nita; beaten, the next run is 10 wins; the Maison isn't one of the seven Symbols ({_nita})")
+    check(_nita == ("Chatelaine Nita", [40, 326, 432]) and story.story_flags.get("frontier_hmaison_silver") and _fr.goal(g, "hmaison") == 20
+          and "hmaison" not in _fr.FRONTIER_SEVEN and not story.story_flags.get("frontier_kmaison_silver"),
+          f"the 20th: Chatelaine Nita (ORAS's team = X's); beaten, Super opens - a streak of Hoenn's own, not Kalos's ({_nita})")
+    _keep = list(story.player_team)
+    _one = next(p for p in story.player_team if p)
+    story.player_team = [_one] + [Pokemon(g.loader.fetch_specific(s), g.assets) for s in (258, 252, 255, 263, 280)]   # (six: the Triple counter wants three at least, as ORAS)
+    _kinds = {}
+    for _k, _v, _cls in (("maison", "hmaison2", "Double"), ("maison", "hmaison3", "Triple"), ("maison", "hmaison4", "Rotation")):
+        _figs, _b = _maison_battle(_k, _v, pick=_v)
+        _kinds[_v] = (type(_b).__name__ if _b else None, len(_b.opponent_team) if _b else 0)
+        if _b:
+            _end(_b, True)
+    check(_kinds.get("hmaison2", ("",))[0] and "Double" in _kinds["hmaison2"][0] and _kinds["hmaison3"][1] == 6 and "Triple" in _kinds["hmaison3"][0]
+          and _kinds["hmaison4"][1] == 4 and "Rotation" in _kinds["hmaison4"][0],
+          f"the Double, Triple and Rotation counters: their own battles (six a side in a Triple, four in a Rotation) ({_kinds})")
+    from src.world import kalos_story as _ks6
+    story.player_team = story.player_team[:2]   # (Multi Battles: exactly two of yours)
+    story.story_flags["hoenn_version"] = "OMEGA_RUBY"
+    _parts = list(_ks6.maison_partners(g, "hmaison_multi"))
+    _figs, _b = _maison_battle("maison_multi", "hmaison_multi", pick="Wally")
+    _ally = getattr(_b, "partner_info", None) or (getattr(_b, "battle_options", None) or {}).get("partner") if _b else None
+    if _b:
+        _end(_b, True)
+    story.player_team = _keep
+    check(len(_parts) == 4 and {"Wally", "Maxie", "Steven"} <= set(_parts) and _b is not None and getattr(_b, "frontier", None) == "hmaison_multi"
+          and story.story_flags.get("xy_maison_partner") == "Wally",
+          f"the Multi counter: ORAS's partners - your rival, Wally, Maxie (Omega Ruby), Steven - two Pokemon each ({_parts})")
 # ---- the Battle Resort's content, now at the Frontier (11-14, Jordan: "move oras content into the frontier ... then wally could be there")
 _spF = g.loader.area_data["STORY_PROGRESSION"]
 check("HOENN_BATTLE_RESORT" not in _spF and not any(o.get("target_area") == "HOENN_BATTLE_RESORT" for o in _spF["EVER_GRANDE_CITY"].get("travel_options", [])),
