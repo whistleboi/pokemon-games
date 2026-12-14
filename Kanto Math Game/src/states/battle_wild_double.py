@@ -16,9 +16,10 @@ from src.pokemon import catching
 
 class WildDoubleBattleState(DoubleBattleState):
     def __init__(self, game, wild_pair, area_name, partner=None, background_image=None):
-        opts = {"double": True, "heal_after": True}
-        if partner:
+        opts = {"double": True}
+        if partner:   # (a walking partner heals your team after, as Platinum's do; a dark-grass double or a horde doesn't - 12-14)
             opts["partner"] = dict(partner)
+            opts["heal_after"] = True
         super().__init__(game, [p for p in wild_pair if p is not None], trainer_class="WILD", battle_type="field",
                          area_name=area_name, background_image=background_image, options=opts)
         self.rewards = {"balls": 0}
@@ -100,11 +101,11 @@ class WildDoubleBattleState(DoubleBattleState):
 
     def _partner_heal_lines(self):
         """Your partner patches your team up after the battle (Platinum's partners do, every time)."""
+        if not self.partner_team:   # (no partner, no heal: a dark-grass double or a horde is any wild battle)
+            return []
         from src.states.overworld.area_transition import heal_team
         heal_team(self.game)
-        if self.partner_team:
-            return [f"{self.partner_name} healed your Pokemon."]
-        return []
+        return [f"{self.partner_name} healed your Pokemon."]
 
     def handle_run(self):
         if self.run_blocked():   # (Shadow Tag, Arena Trap: as in any wild battle)

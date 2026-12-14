@@ -450,12 +450,6 @@ class SosBattleState(ManyMixin, WildDoubleBattleState):
         self.phase = "MESSAGE"
         self.show_message(lines, callback=lambda: self._wild_end(won=True, caught=True))
 
-    def _partner_heal_lines(self):
-        """Healed after only with a walking partner (a plain S.O.S. battle is any wild battle)."""
-        if self.partner_team:
-            return super()._partner_heal_lines()
-        return []
-
     def handle_run(self):
         if self.run_blocked():
             return super().handle_run()
