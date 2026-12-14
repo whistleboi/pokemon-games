@@ -7371,6 +7371,12 @@
     "ORRE_NEW_ISLAND:BLASTOISE CLONE": {"pokemon": 9},
     "ORRE_NEW_ISLAND:CHARIZARD CLONE": {"pokemon": 6},
     "ORRE_NEW_ISLAND:VENUSAUR CLONE": {"pokemon": 3},
+    "REALGAM_TOWER:Battle Bingo": {
+      "sheet": "orre_npc_15.png"
+    },
+    "REALGAM_TOWER:WANDERER MIROR B.": {
+      "sheet": "orre_trainer_miror_b.png"
+    },
     "REALGAM_TOWER:CARBOS": {
       "item": "CARBOS"
     },
@@ -7415,6 +7421,12 @@
     },
     "ORRE_LAKE_OF_RAGE:RED GYARADOS": {"pokemon": 130},
     "AGATE_VILLAGE:GYM LEADERS BLAINE & ERIKA": {"sheet": "orre_trainer_leader_erika.png"},
+    "PYRITE_TOWN:WANDERER MIROR B.": {
+      "sheet": "orre_trainer_miror_b.png"
+    },
+    "PYRITE_TOWN:Pyrite Colosseum desk": {
+      "sheet": "orre_npc_15.png"
+    },
     "PYRITE_TOWN:HYPER POTION": {
       "item": "HYPER_POTION"
     },
@@ -9540,6 +9552,9 @@
     "PYRITE_TOWN:Battle CD 40": {
       "item": "BATTLE_CD_40"
     },
+    "XD_CIPHER_LAB:Hexagon Brothers": {
+      "sheet": "orre_trainer_cipher_redsix.png"
+    },
     "XD_CIPHER_LAB:FULL HEAL": {
       "item": "FULL_HEAL"
     },
@@ -9617,6 +9632,9 @@
     },
     "THE_UNDER:EIN FILE F": {
       "item": "EIN_FILE_F"
+    },
+    "PYRITE_BUILDING:Hunter Doken (again)": {
+      "sheet": "orre_trainer_hunter_m.png"
     },
     "PYRITE_BUILDING:REVIVE": {
       "item": "REVIVE"
