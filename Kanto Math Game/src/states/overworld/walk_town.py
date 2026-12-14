@@ -1663,7 +1663,8 @@ class WalkTownState(TownWalkUps, CityState):
         _feats.note(story, "heals")   # (a rest at a Center: Black 2's Pokemon Center Fan Medal, 11-25)
         if hasattr(self.game, "music"):
             self.game.music.jingle("pokemon_healed")
-        self.show_message(["Welcome to the Pokémon Center!", "We've restored your team to full health."])
+        from src.pokemon import pokerus as _pkrs   # (the nurse mentions Pokerus: 12-13)
+        self.show_message(["Welcome to the Pokémon Center!", "We've restored your team to full health."] + _pkrs.nurse_lines(story))
 
     def _talk(self, spot):
         home = self._home_at(spot)
@@ -2234,7 +2235,7 @@ class WalkTownState(TownWalkUps, CityState):
         if not self._busy() and getattr(self, "_phone_area", None) != self.area_key:   # (the phone: a call as you arrive; src/world/phone.py)
             self._phone_area = self.area_key
             from src.world import phone as _phone, vs_seeker as _vs
-            _lines = _phone.ring(self.game, self.area_key) or _vs.gift(self.game, self.area_key)   # (the VS Seeker: Vermilion, or a 2nd badge)
+            _lines = _phone.ring(self.game, self.area_key, town=True) or _vs.gift(self.game, self.area_key)   # (the VS Seeker: Vermilion, or a 2nd badge)
             if _lines:
                 self.show_message(_lines)
         if self.toast_timer > 0:

@@ -10036,6 +10036,8 @@
               "Mt. Battle staff: From now on, the lobby can send you straight to Area 2."
             ],
             "heal": true,
+            "world": "orre_coupons",
+            "area": 1,
             "also_flags": [
               "mt_battle_rest_1"
             ]
@@ -10052,6 +10054,8 @@
               "Mt. Battle staff: From now on, the lobby can send you straight to Area 3."
             ],
             "heal": true,
+            "world": "orre_coupons",
+            "area": 2,
             "also_flags": [
               "mt_battle_rest_2"
             ]
@@ -10068,6 +10072,8 @@
               "Mt. Battle staff: From now on, the lobby can send you straight to Area 4."
             ],
             "heal": true,
+            "world": "orre_coupons",
+            "area": 3,
             "also_flags": [
               "mt_battle_rest_3"
             ]
@@ -10084,6 +10090,8 @@
               "Mt. Battle staff: From now on, the lobby can send you straight to Area 5."
             ],
             "heal": true,
+            "world": "orre_coupons",
+            "area": 4,
             "also_flags": [
               "mt_battle_rest_4"
             ]
@@ -10100,6 +10108,8 @@
               "Mt. Battle staff: From now on, the lobby can send you straight to Area 6."
             ],
             "heal": true,
+            "world": "orre_coupons",
+            "area": 5,
             "also_flags": [
               "mt_battle_rest_5"
             ]
@@ -10116,6 +10126,8 @@
               "Mt. Battle staff: From now on, the lobby can send you straight to Area 7."
             ],
             "heal": true,
+            "world": "orre_coupons",
+            "area": 6,
             "also_flags": [
               "mt_battle_rest_6"
             ]
@@ -10132,6 +10144,8 @@
               "Mt. Battle staff: From now on, the lobby can send you straight to Area 8."
             ],
             "heal": true,
+            "world": "orre_coupons",
+            "area": 7,
             "also_flags": [
               "mt_battle_rest_7"
             ]
@@ -10148,6 +10162,8 @@
               "Mt. Battle staff: From now on, the lobby can send you straight to Area 9."
             ],
             "heal": true,
+            "world": "orre_coupons",
+            "area": 8,
             "also_flags": [
               "mt_battle_rest_8"
             ]
@@ -10164,6 +10180,8 @@
               "Mt. Battle staff: From now on, the lobby can send you straight to Area 10."
             ],
             "heal": true,
+            "world": "orre_coupons",
+            "area": 9,
             "also_flags": [
               "mt_battle_rest_9"
             ]
@@ -10189,6 +10207,7 @@
               "mt_battle_rest_7",
               "mt_battle_rest_8",
               "mt_battle_rest_9",
+              "mt_battle_rest_10",
               "mt_battle_battlus",
               "mt_battle_master_beaten"
             ]
@@ -12815,9 +12834,30 @@
                 "requires": [
                   "xd_le_c5"
                 ],
+                "flag": "xd_le_analyzer",
+                "gift_item": {
+                  "CRY_ANALYZER": 1
+                },
+                "lines": [
+                  "Dr. Kaminko: No more Voice Cases, I'm afraid. And worse - Chobin's been handing my old translators out in Gateon and Phenac!",
+                  "Dr. Kaminko: Take my Cry Analyzer. Point it at a silent Pokemon and it asks a quiz about it. Answer right and the translator drops off.",
+                  "Dr. Kaminko: Four in Gateon Port, four in Phenac City. Off you go!"
+                ]
+              },
+              {
+                "requires": [
+                  "xd_cq_1",
+                  "xd_cq_2",
+                  "xd_cq_3",
+                  "xd_cq_4",
+                  "xd_cq_5",
+                  "xd_cq_6",
+                  "xd_cq_7",
+                  "xd_cq_8"
+                ],
                 "flag": "xd_le_kaminko_done",
                 "lines": [
-                  "Dr. Kaminko: No more Voice Cases, I'm afraid. And for that Wobbuffet... no recording will do.",
+                  "Dr. Kaminko: All eight freed? Splendid! But the Analyzer won't work on Senilor's Wobbuffet either. No machine will.",
                   "Dr. Kaminko: It needs to hear its own trainer. Tell Senilor to speak to it himself!"
                 ]
               }
@@ -14397,13 +14437,11 @@
           "text": "BONSLY",
           "action": "EVENT",
           "color": "GOLD",
-          "flag_condition": "not xd_bonsly_found",
+          "flag_condition": "not xd_bonsly_fled",
           "event": {
-            "lines": [
-              "Something small is hiding behind the crates... a Bonsly! It must be the girl's lost Pokemon.",
-              "It hops into your arms. Take it back to her at ONBS."
-            ],
-            "flag": "xd_bonsly_found"
+            "world": "orre_bonsly",
+            "libra": true,
+            "lines": []
           }
         },
         {
@@ -15250,8 +15288,12 @@
           "event": {
             "lines": [
               "You hand Bonsly back to the girl. She hugs it tight.",
+              "Girl: Bonsly! You came back! Thank you! Here - this is my Bonsly Card. Show it at Battle Bingo!",
               "Her grandfather thanks you for finding it."
             ],
+            "gift_item": {
+              "BONSLY_CARD": 1
+            },
             "flag": "xd_bonsly_home"
           },
           "condition": "xd_bonsly_found"
@@ -25501,7 +25543,7 @@
     {"id": "orre_m11b", "type": "MAIN", "title": "Data for Nett", "description": "Professor Krane is home. Take his research data to Nett at the ONBS building in Pyrite Town.", "condition": {"required_region": "ORRE", "flag": "xd_lovrina_beaten", "flag_not": ["xd_nett_rom", "xd_exol_beaten"]}, "region": "ORRE", "completed_flag": "xd_nett_rom", "target": "PYRITE_TOWN", "steps": [{"area": "POKEMON_HQ_LAB", "at": [9, 6], "label": "Lily (Krane's data)", "done": "xd_krane_home", "room": "lab"}, {"area": "XD_ONBS", "at": [12, 5], "label": "Nett", "done": "xd_nett_rom", "floor": 3}]},
     {"id": "orre_m11c", "type": "SIDE", "title": "Duking's Poke Spots", "description": "Duking has found Poke Spots, where wild Pokemon appear. Meet him at the Rock Poke Spot off the Desert Trail, then the Oasis and the Cave - Miror B. was seen out there.", "condition": {"required_region": "ORRE", "flag": "xd_nett_rom", "flag_not": ["xd_miror_cave"]}, "region": "ORRE", "completed_flag": "xd_miror_cave", "target": "ORRE_POKE_SPOTS"},
     {"id": "orre_m12", "type": "MAIN", "title": "The ONBS Building", "description": "Nett's data shows it: Cipher took over Orre's TV station, the ONBS building in Pyrite Town. Commander Exol holds it now.", "condition": {"required_region": "ORRE", "flag": "xd_nett_rom", "flag_not": "xd_exol_beaten"}, "region": "ORRE", "completed_flag": "xd_exol_beaten", "target": "XD_ONBS"},
-    {"id": "orre_m12b", "type": "SIDE", "title": "The S.S. Libra", "description": "Cipher took the S.S. Libra, and a little girl's Bonsly was aboard. The ship lies in the deep sand: Gateon's Parts Shop may know how to cross it.", "condition": {"required_region": "ORRE", "flag": "xd_exol_beaten", "flag_not": ["xd_bonsly_found"]}, "region": "ORRE", "completed_flag": "xd_bonsly_found", "target": "SS_LIBRA"},
+    {"id": "orre_m12b", "type": "SIDE", "title": "The S.S. Libra", "description": "Cipher took the S.S. Libra, and a little girl's Bonsly was aboard. The ship lies in the deep sand: Gateon's Parts Shop may know how to cross it.", "condition": {"required_region": "ORRE", "flag": "xd_exol_beaten", "flag_not": ["xd_bonsly_fled"]}, "region": "ORRE", "completed_flag": "xd_bonsly_fled", "target": "SS_LIBRA"},
     {"id": "orre_m13", "type": "MAIN", "title": "Cipher's Phenac", "description": "Cipher is wearing Phenac's faces. Get the mayor's secretary some music, unmask the fake Justys, clear the Pre Gym, then face Cipher Admin Snattle at Phenac Stadium.", "condition": {"required_region": "ORRE", "flag": "xd_exol_beaten", "flag_not": "orre_snattle_phenac"}, "region": "ORRE", "completed_flag": "orre_snattle_phenac", "target": "PHENAC_CITY", "steps": [{"area": "PHENAC_CITY", "at": [7, 8], "label": "Music lover", "done": "xd_music_disc", "room": "house_ne"}, {"area": "PHENAC_CITY", "at": [10, 8], "label": "Mayor's secretary", "done": "xd_secretary", "room": "mayor"}, {"area": "PHENAC_CITY", "at": [2, 4], "label": "Cipher Peon Fenton", "done": "xd_fenton", "room": "mayor"}, {"area": "PHENAC_CITY", "at": [17, 46], "label": "'Justy' (Resix)", "done": "xd_impostor_resix"}, {"area": "PHENAC_CITY", "at": [19, 46], "label": "'Justy' (Blusix)", "done": "xd_impostor_blusix"}, {"area": "PHENAC_CITY", "at": [24, 45], "label": "'Justy' (Browsix)", "done": "xd_impostor_browsix"}, {"area": "PHENAC_CITY", "at": [29, 46], "label": "'Justy' (Yellosix)", "done": "xd_impostor_yellosix"}, {"area": "PHENAC_CITY", "at": [34, 46], "label": "'Justy' (Purpsix)", "done": "xd_impostor_purpsix"}, {"area": "PHENAC_CITY", "at": [39, 50], "label": "'Justy' (Greesix)", "done": "xd_impostor_greesix"}, {"area": "PRESTIGE_PRECEPT_CENTER", "at": [7, 4], "label": "Cipher Peon Fostin", "done": "xd_fostin", "floor": 0}, {"area": "PHENAC_CITY", "at": [26, 36], "label": "Cipher Peon Ertlig", "done": "xd_ertlig"}, {"area": "PHENAC_CITY", "at": [7, 5], "label": "Stadium desk", "done": "xd_stadium_in", "room": "gym"}, {"area": "PHENAC_CITY", "at": [12, 2], "label": "Snattle", "done": "orre_snattle_phenac", "room": "arena"}]},
     {"id": "orre_m13b", "type": "MAIN", "title": "Free Phenac's People", "description": "Snattle dropped the Pre Gym's Elevator Key. Free the townsfolk Cipher locked in its basement.", "condition": {"required_region": "ORRE", "flag": "orre_snattle_phenac", "flag_not": ["xd_pregym_freed", "beat_gonzap"]}, "region": "ORRE", "completed_flag": "xd_pregym_freed", "target": "PRESTIGE_PRECEPT_CENTER"},
     {"id": "orre_m14", "type": "MAIN", "title": "Phenac Stadium", "description": "Phenac Stadium's tournament is open to snaggers: four rounds, then the Gym Leader, Misty, with the Phenac Badge.", "condition": {"required_region": "ORRE", "flag": "got_snag_machine", "region_badges_less": 1}, "region": "ORRE", "completed_badge": "PHENAC", "target": "PHENAC_CITY", "reward": "Phenac Badge"},

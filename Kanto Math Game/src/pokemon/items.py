@@ -490,6 +490,9 @@ def gain_battle_evs(game, pokemon, species_id):
     """Add a knocked-out foe's effort points to a Pokemon. Returns {stat: gained}."""
     got = {}
     mult = 2 if getattr(pokemon, "held_item", None) == "MACHO_BRACE" else 1
+    from src.pokemon import pokerus   # (Pokerus, infected or cured: double again - 12-13)
+    if pokerus.doubles(pokemon):
+        mult *= 2
     evs = pokemon.__dict__.setdefault("evs", {})
     yields = ev_yield(game, species_id)
     power = POWER_ITEMS.get(getattr(pokemon, "held_item", None))
@@ -1037,6 +1040,8 @@ STORY_TEXT = {
     "D_DISK": "A disk Gonzap kept hidden. Slot it into the floating platform in The Under and it goes down - deep down.",
     "POKE_SNACK": "A crunchy treat wild Pokemon love. Leave some on a Poke Spot's tray and see who comes to eat.",
     "SMALL_TABLET": "A small stone tablet with old writing on it, found by Beluh. With it, Agate's Relic Stone can open a Shadow Pokemon's heart.",
+    "BONSLY_CARD": "The Bonsly Card from the girl at ONBS. Show it at Realgam Tower's Battle Bingo to play the Special card.",
+    "CRY_ANALYZER": "Dr. Kaminko's Cry Analyzer: pointed at a Pokemon stuck in a translator, it asks a quiz about it. Answer right to free it.",
     "VOICE_CASE": "Dr. Kaminko's Voice Case: a recorded cry that frees a Pokemon stuck in one of his Pokemon Translators.",
     "BATTLE_CD_01": "A Battle CD: a puzzle battle with a lent team. Play it on the Pokemon HQ Lab's Battle CD player.",
     "BATTLE_CD_02": "A Battle CD: a puzzle battle with a lent team. Play it on the Pokemon HQ Lab's Battle CD player.",

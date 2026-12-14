@@ -267,6 +267,7 @@ _ace.current_hp = _ace.get_max_hp()
 story.player_team = [_ace]
 _money = story.money
 st = walked("UNOVA_ROUTE_4", (43, 21))
+_rnd.seed(__import__("os").environ.get("B13_SEED", "neagle"))   # (12-13: a fixed draw - a crit used to end Neagle in one turn now and then)
 st.trigger_trainer_battle(specific_index=5)
 cur = until(("TrainerIntroState",) + BATTLES, 300)
 b = getattr(cur, "next_state", None) or cur
@@ -841,6 +842,94 @@ _got = {m[0] for m in _md.waiting(story)}
 check({"pp_1", "pp_10", "ff_host_10", "ff_join_1", "ff_clear_30", "ff_score_100"} <= _got
       and not {"pp_50", "ff_host_50", "ff_clear_100", "ff_score_1000", "ff_complete"} & _got, "the Funfest and Pass Power Medals")
 flags.clear(); flags.update(_saved); story.inventory.clear(); story.inventory.update(_inv); story.money = _money
+
+print("D) 12-13: Pokemon Dream Radar from the C-Gear (the app's own art, music and text; src/world/dream_radar.py)")
+import os, pygame
+from src.world import dream_radar as DRw
+from src.states.dream_radar import DreamRadarState
+_saved = {k: v for k, v in flags.items()}; _inv = dict(story.inventory)
+_team = list(story.player_team); _pc = list(story.pc_pokemon)
+flags.pop("dr", None)
+dr = DRw.state(story)
+check(DRw.extensions(dr) == ["basic"] and DRw.colors(dr) == ["pink"], "a new Radar: the Basic Extension, pink orbs only")
+dr["total"] = 400
+check(DRw.extensions(dr) == ["basic", "retrieval", "eureka_a"], "200 orbs: Retrieval; 400: Eureka Extension alpha (Tornadus)")
+check(DRw.code_match(["UP", "RIGHT", "DOWN", "LEFT", "X", "R", "L"]) == "special_a" and DRw.code_match(["UP", "X"]) is None,
+      "the Special Extension codes (Beldum's: up right down left X R L)")
+dr["clouds"], dr["cloud_t"] = 3, 0.0
+DRw.regen(dr, now=3 * DRw.REGEN_S + 10)
+check(dr["clouds"] == 6, f"Dream Clouds come back one per five minutes ({dr['clouds']})")
+check(all(os.path.exists("assets/graphics/dream_radar/mon_%d.png" % m) for m in DRw.NAMES)
+      and os.path.exists("assets/audio/music/dream_radar/field_a.ogg") and DRw.say("EVENT_01_010")[0].startswith("So you're the new"),
+      "the app's own pictures (26 Pokemon), music and Burnet's words")
+st = town("CASTELIA_CITY", (12, 11))
+pygame.mouse.get_pos = lambda: (g.width // 2, g.height // 2)
+g.change_state(DreamRadarState(g, st)); drs = g.current_state
+check(drs.mode == "talk" and "Burnet" in drs.pages[0], "first time: Burnet introduces herself")
+_DRS = os.environ.get("DR_SHOTS")
+
+
+def _drshot(name):
+    if _DRS:
+        drs.draw(); pygame.image.save(pygame.display.get_surface(), os.path.join(_DRS, name))
+
+
+_drshot("dr_title_talk.png")
+while drs.pages:
+    drs.handle_events([pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN)])
+_drshot("dr_title.png")
+dr["clouds"] = 10
+drs._start("basic")
+drs.pages = []; drs.mode = "zone"
+for _ in range(20):
+    drs.update(); drs.draw()
+_drshot("dr_zone.png")
+check(len(drs.clouds) == 10 and drs.mode == "zone", "Start Search: ten Dream Clouds round you")
+_c = next(c for c in drs.clouds if not c.inside)
+drs._burst(_c)
+_n = len(drs.orbs)
+for o in list(drs.orbs):
+    if o in drs.orbs:
+        drs._collect(o)
+check(_n >= 3 and drs.got["pink"] >= _n, f"the Beam bursts a cloud into Dream Orbs and collects them ({drs.got['pink']})")
+_sc = DRw.Cloud if hasattr(DRw, "Cloud") else None
+from src.states.dream_radar import Cloud as _Cl
+_mc = _Cl(drs.cam, 200, "storm", ("mon", 425)); drs.clouds.append(_mc)
+drs._burst(_mc); drs.pages = []; drs.mode = "battle"
+for _ in range(10):
+    drs.update(); drs.draw()
+_drshot("dr_battle.png")
+check(drs.mode == "battle" and drs.energy > 0, "a stormy cloud holding a Pokemon: the sphere battle")
+drs.target.gauge = 1.0; drs.update()
+check(drs.mode == "reveal" and dr["data"]["mons"] == [425], "the meter fills: Drifloon caught into the research data")
+_drshot("dr_reveal.png")
+drs.clouds, drs.orbs = [], []
+drs.reveal = (None, -99, ""); drs.update()
+check(drs.mode in ("result", "drop") and dr["total"] >= 400 + _n, f"every cloud done: the exploration's results ({dr['total']})")
+_ts = len(story.player_team) + len([p for p in story.pc_pokemon if p is not None])
+_got = DRw.send(g)
+_new = [p for p in list(story.player_team) + list(story.pc_pokemon) if p is not None and p not in _team and p not in _pc]
+from src.pokemon import abilities as _ab
+check(len(_new) == 1 and _new[0].id == 425 and _new[0].level == 40 and _new[0].ability_slot == _ab.HIDDEN_SLOT,
+      f"Send Research Data: Drifloon, Lv 40 (eight Badges), its Hidden Ability ({_got})")
+drs._start("eureka_a"); drs.pages = []; drs.mode = "zone"
+_lc = next(c for c in drs.clouds if c.inside and c.inside[0] == "legend")
+check(all(c.kind == "storm" for c in drs.clouds) and _lc.inside == ("legend", 641), "Eureka Extension alpha: stormy clouds, Tornadus inside one")
+drs._burst(_lc); drs.pages = []; drs.mode = "battle"
+for _ in range(10):
+    drs.update(); drs.draw()
+_drshot("dr_tornadus.png")
+check(drs.target.fly, "Tornadus flies free in its Therian Forme")
+drs.target.gauge = 1.0; drs.update()
+check(641 in dr["legends"] and DRw.colors(dr) == ["pink", "green"], "Tornadus caught: green Dream Orbs from now on")
+_team2 = list(story.player_team); _pc2 = list(story.pc_pokemon)
+DRw.send(g)
+_new = [p for p in list(story.player_team) + list(story.pc_pokemon) if p is not None and p not in _team2 and p not in _pc2]
+check(len(_new) == 1 and _new[0].id == 641 and str(getattr(_new[0], "form", "")) == "therian", "sent: Tornadus, Therian Forme")
+check(DRw.send(g) == ["There is no research data to send."] and 641 in dr["sent"], "each legend once")
+drs._leave()
+story.player_team[:] = _team; story.pc_pokemon[:] = _pc
+flags.clear(); flags.update(_saved); story.inventory.clear(); story.inventory.update(_inv)
 
 for f_ in fails:
     print("  -", f_)

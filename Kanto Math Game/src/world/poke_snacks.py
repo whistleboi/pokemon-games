@@ -46,8 +46,8 @@ def _choose(game, spot, rng):
     story = game.story_manager
     if rng.random() < MUNCHLAX_CHANCE:
         return {"id": MUNCHLAX, "kind": "munchlax", "rare": True}
-    if (story.story_flags.get("xd_bonsly_home") and not story.catch_counts.get(str(BONSLY))
-            and rng.random() < BONSLY_CHANCE):
+    if (story.story_flags.get("xd_bonsly_fled") and not story.story_flags.get("xd_bonsly_found")
+            and rng.random() < BONSLY_CHANCE):   # (G5b: run off the S.S. Libra, until you bring it in - src/world/orre_bonsly.py)
         return {"id": BONSLY, "kind": "bonsly", "rare": True}
     pool = _pool(game, spot)
     if not pool:
@@ -95,7 +95,7 @@ def walked(game, steps=1, rng=None):
 def visitor_mon(game, spot):
     """The spot's map: its visitor (once), else nobody."""
     v = trays(game.story_manager)[spot].get("visitor")
-    if not v or v.get("kind") == "munchlax":
+    if not v or v.get("kind") in ("munchlax", "bonsly"):   # (Bonsly: crept up on at the tray, no battle - G5b)
         return None
     from src.pokemon.data import Pokemon
     from src.world import levels
@@ -118,6 +118,7 @@ def tray_lines(game, spot):
     t = trays(game.story_manager)[spot]
     v = t["visitor"]
     who = "Nothing's eating." if not v else ("A Munchlax is gobbling the snacks!" if v["kind"] == "munchlax"
+                                             else "A Bonsly is nibbling the snacks!" if v["kind"] == "bonsly"
                                              else "Something's at the tray! Look around the spot.")
     return [f"The snack tray: {t['tray']} of {TRAY_MAX} Poke Snacks. {who}"]
 
@@ -136,6 +137,20 @@ def tray_event(state, ev, lines, show):
         story.add_item(ITEM, 10)
         said.append("A note on the tray: \"Leave some Poke Snacks here and see who comes to eat! Here's 10 to start. - Duking\"")
     v = t["visitor"]
+    if v and v.get("kind") == "bonsly":   # (G5b: XD's lost Bonsly - creep up slowly)
+        from src.world import orre_bonsly
+
+        def done(found):
+            t["visitor"], t["steps"] = None, 0
+            if found:
+                story.story_flags[orre_bonsly.FOUND] = True
+                _say_then(state, ["Gotcha! Bonsly squirms, then settles down in your arms.",
+                                  "Take it back to the girl at ONBS in Pyrite."], lambda: None)
+            else:
+                _say_then(state, ["Bonsly is gone. Maybe it'll come back for the snacks another time."], lambda: None)
+        _say_then(state, said + ["A Bonsly is nibbling the snacks! It must be the girl's lost Pokemon.", "Easy... slowly..."],
+                  lambda: orre_bonsly.approach(state, done))
+        return
     if v and v.get("kind") == "munchlax":
         t["tray"], t["visitor"], t["steps"] = 0, None, 0
         story.story_flags["munchlax_ate"] = True
