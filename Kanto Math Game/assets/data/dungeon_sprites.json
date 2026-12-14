@@ -76,6 +76,24 @@
     ]
   },
   "figures": {
+    "ORRE_BATTLE_FRONTIER:ARENA REFEREE (ENDLESS)": {
+      "sheet": "orre_npc_23.png"
+    },
+    "ORRE_BATTLE_FRONTIER:ENDLESS CHALLENGER": {
+      "sheet": "orre_trainer_cooltrainer_m.png"
+    },
+    "ORRE_BATTLE_FRONTIER:ARENA REFEREE (LITTLE CUP)": {
+      "sheet": "orre_npc_23.png"
+    },
+    "ORRE_BATTLE_FRONTIER:LITTLE CUP CHALLENGER": {
+      "sheet": "orre_trainer_cool_boy.png"
+    },
+    "ORRE_BATTLE_FRONTIER:ARENA REFEREE (2-ON-2)": {
+      "sheet": "orre_npc_23.png"
+    },
+    "ORRE_BATTLE_FRONTIER:2-ON-2 CHALLENGER": {
+      "sheet": "orre_trainer_cooltrainer_f.png"
+    },
     "ORRE_SHOPPING_MALL:Poke Mart": {
       "sheet": "orre_npc_08.png"
     },
