@@ -956,6 +956,7 @@ STORY_TEXT = {
     "SPRINKLOTAD": "A watering can shaped like a Lotad. Water the Berry plants on Route 7's Berry fields with it.",
     "SQUIRT_BOTTLE": "A watering can that wakes a strange tree.",
     "POKE_NAV": "Hoenn's handy gadget: a map and a phone in one.",
+    "SOOT_SACK": "A sack that gathers volcanic ash as you walk through ash-covered grass.",
     "TOWN_MAP": "A map of the region. Use it to see where you are.",
     "JOHTO_MAP": "A map of Johto. Use it to see where you are.",
     "CERULEAN_CAVE_MAP": "A map of the cave near Cerulean City.",

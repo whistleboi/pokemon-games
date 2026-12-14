@@ -2961,6 +2961,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             from src.world import poke_radar as _radar
             if _radar.on_step(self):   # (into a shaking patch: a wild Pokemon jumps out; Platinum's Poke Radar, 11-19)
                 return
+            __import__("src.world.ash", fromlist=["on_step"]).on_step(self)   # (Route 113's ash into the Soot Sack: Hoenn G5)
             from src.world import dexnav as _dexnav
             if _dexnav.on_step(self):   # (onto a hidden Pokemon's spot: ORAS's DexNav, Hoenn; 11-19)
                 return
@@ -6315,6 +6316,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         from src.world import weather_fx
         lay = (self.recipe.get("layout") or []) if isinstance(getattr(self, "recipe", None), dict) else []
         i = getattr(self.run, "index", 0)
+        _fx = weather_fx.map_fx(self.game, self.area_key, floor=i, pos=tuple(self.run.player))   # (the place's own: Emerald's ash, fog - G5)
+        if _fx:
+            weather_fx.draw_fx(screen, view, _fx)
         if i < len(lay) and isinstance(lay[i], dict) and lay[i].get("indoors"):
             return
         try:   # (where you stand, for a weather over only part of the route: seasons.in_weather_zone, 12-13)
