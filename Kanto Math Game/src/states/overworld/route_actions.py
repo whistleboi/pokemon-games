@@ -215,7 +215,7 @@ class RouteActions:
         self.show_dialogue(lines or ["..."], callback=self.show_progression_menu)
 
     def visit_weather_director(self):
-        """After Rayquaza calms the skies, the Weather Institute hands over the Weather Dial."""
+        """Once the Cave of Origin is cleared (Primal Groudon or Kyogre calmed: seasons.DIAL_UNLOCK_FLAG), the Weather Institute hands over the Weather Dial."""
         self.is_progression_paused = True
         self.hide_menu_buttons()
         story = self.game.story_manager
@@ -426,12 +426,37 @@ class RouteActions:
                 return _swarms.adjust(self.game, data[key], area, rod.lower())
         return {}
 
+    def _feebas_bite(self, area):
+        """Emerald's Feebas tiles (12-13): on a route with "feebas_tiles" ({"one_in": n, "chance": %}) about one water tile
+        in n is a Feebas tile, picked by your Trainer ID; casting into one, any rod, Feebas bites `chance`% of the time.
+        Feebas lives nowhere else (out of every rod table). The route map leaves the water you cast into in
+        game.fish_spot = (area_key, floor index, (x, y))."""
+        rule = (area or {}).get("feebas_tiles")
+        story = self.game.story_manager
+        spot = getattr(self.game, "fish_spot", None)
+        if not rule or not spot or spot[0] != story.current_area_key:
+            return None
+        import zlib
+        x, y = spot[2]
+        if zlib.crc32(f"{story.trainer_id}:{spot[1]}:{x}:{y}".encode()) % int(rule.get("one_in", 70)):
+            return None
+        if random.random() * 100 >= rule.get("chance", 50):
+            return None
+        pokemon = Pokemon(self.game.loader.fetch_specific(349), self.game.assets, size_mult=3.125)
+        levels.set_wild(self.game, pokemon, story.current_area_key)
+        pokemon.level = levels.wild_level(self.game, story.current_area_key)
+        pokemon.current_hp = pokemon.get_max_hp()
+        return pokemon
+
     def _fish_bite(self):
         """What bites here on your best rod: a wild Pokemon at its level, or None (nothing lives in this water).
         Shared by the routes and the walked towns (fishing from a town's shore, 11-17)."""
         from src.world import wild_tables as _wt   # (the place's own game's fishing slots: B2W2 has one rod, the Super Rod;
         _area = (self.game.loader.area_data.get("STORY_PROGRESSION", {}) or {}).get(self.game.story_manager.current_area_key) or {}
         _kind = "fish_ripple" if getattr(self, "_fish_ripple", False) and _wt.has(_area, "fish_ripple") else "fish"   # (rippling water)
+        _feebas = self._feebas_bite(_area)
+        if _feebas is not None:
+            return _feebas
         if _wt.has(_area, _kind):   #  its own levels, whatever rod you hold; 11-20)
             pid, lv = _wt.pick(_area, _kind)
             pokemon = Pokemon(self.game.loader.fetch_specific(pid), self.game.assets, size_mult=3.125)

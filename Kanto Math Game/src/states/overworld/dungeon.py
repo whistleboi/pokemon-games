@@ -2238,6 +2238,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             self.walk_goal = None
             from src.world import phenomena as _phen
             self._fish_ripple = _phen.is_ripple(self, self._beside("water"))   # (casting into rippling water: its own bites)
+            self.game.fish_spot = (self.area_key, self.run.index, tuple(self._beside("water")))   # (Route 119's Feebas tiles)
             if self._player_extra("fish"):   # (your own casting frames, Orange 5.7's Ash: face the water, cast, then the bite)
                 w = self._beside("water")
                 self.facing = (w[0] - self.run.player[0], w[1] - self.run.player[1])
@@ -6134,6 +6135,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         i = getattr(self.run, "index", 0)
         if i < len(lay) and isinstance(lay[i], dict) and lay[i].get("indoors"):
             return
+        try:   # (where you stand, for a weather over only part of the route: seasons.in_weather_zone, 12-13)
+            self.game.weather_spot = (self.area_key, i, tuple(self.run.player))
+        except Exception:
+            pass
         w = weather_fx.shown(self.game, self.area_key)
         if not w:
             return

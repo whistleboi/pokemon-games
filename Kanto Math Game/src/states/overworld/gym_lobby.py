@@ -409,6 +409,8 @@ class GymLobbyState(GameState):
                 t_data["levels"] = list(rm["levels"])
                 if rm.get("movesets"):  # the rematch team's own canon moves
                     t_data["movesets"] = rm["movesets"]
+                if rm.get("mega"):  # the rematch's own Mega (ORAS's Elite Four Mega Evolve only in round 2, 12-13)
+                    t_data["mega"] = rm["mega"]
             elif not self.next_opponent.get("rematch_ace"):   # (a set rematch ace, Orre's Realgam, is fitted below instead)
                 rematch_boost = levels.canon_league_boost(self.game)
 

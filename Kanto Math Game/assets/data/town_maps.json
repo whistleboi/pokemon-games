@@ -138639,116 +138639,10 @@
       "color": "GOLD",
       "event": {
        "lines": [
-        "Loto clerk: This is the Lottery Corner! One Loto Ticket a day.",
-        "Loto clerk: Let's compare today's number with your Pokémon's... We have a match!"
+        "Loto clerk: This is the Lottery Corner! One Loto Ticket a day."
        ],
-       "daily_gift": {
-        "key": "lilycove_loto_day",
-        "items": [
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "MOOMOO_MILK",
-         "RARE_CANDY",
-         "RARE_CANDY",
-         "RARE_CANDY",
-         "RARE_CANDY",
-         "RARE_CANDY",
-         "RARE_CANDY",
-         "RARE_CANDY",
-         "RARE_CANDY",
-         "RARE_CANDY",
-         "RARE_CANDY",
-         "RARE_CANDY",
-         "RARE_CANDY",
-         "RARE_CANDY",
-         "RARE_CANDY",
-         "RARE_CANDY",
-         "MASTER_BALL"
-        ],
-        "wait": [
-         "Loto clerk: You've drawn today's ticket already. Come back tomorrow!"
-        ]
+       "loto": {
+        "key": "lilycove_loto_day"
        }
       }
      },
@@ -154840,7 +154734,7 @@
      "...................",
      "...................",
      "cc...............cc",
-     "...............cc..",
+     "...N...........cc..",
      "...............cc..",
      "...cc..............",
      "ccccc....nn.......c"
@@ -154880,7 +154774,8 @@
         "Guard: Beyond here wait the Elite Four. Heal up before you go!"
        ]
       }
-     }
+     },
+     "A Glinting Stone: Metagrossite"
     ],
     "moves": {
      "3,2": {
@@ -160418,7 +160313,7 @@
        "flag_condition": "sealed_chamber_dug"
       },
       "lines": [
-       "Braille is carved into the wall. It reads: \"Dig here.\""
+       "Braille is carved into the wall: [[braille:DIG HERE]]", "It reads: \"Dig here.\""
       ],
       "open_with": {
        "condition": [
@@ -160426,7 +160321,7 @@
        ],
        "flag": "sealed_chamber_dug",
        "lines": [
-        "Braille is carved into the wall. It reads: \"Dig here.\"",
+        "Braille is carved into the wall: [[braille:DIG HERE]]", "It reads: \"Dig here.\"",
         "Your Pokémon used Dig! A way through the wall opened up!"
        ]
       }
@@ -160511,8 +160406,8 @@
        "flag_condition": "regi_trio_awakened"
       },
       "lines": [
-       "Braille is carved into the wall. It reads:",
-       "\"First comes Wailord. Last comes Relicanth.\""
+       "Braille is carved into the wall: [[braille:First comes Wailord. Last comes Relicanth.]]",
+       "It reads: \"First comes Wailord. Last comes Relicanth.\""
       ],
       "open_with": {
        "condition": [
@@ -160521,8 +160416,8 @@
        ],
        "flag": "regi_trio_awakened",
        "lines": [
-        "Braille is carved into the wall. It reads:",
-        "\"In this cave we have lived. We owe all to the Pokémon.\"",
+        "Braille is carved into the wall: [[braille:In this cave we have lived. We owe all to the Pokémon.]]",
+        "It reads: \"In this cave we have lived. We owe all to the Pokémon.\"",
         "There's a rumble far away... Something stirred in the Desert Ruins, the Island Cave and the Ancient Tomb!"
        ]
       }
@@ -160618,8 +160513,8 @@
        "flag_condition": "regirock_door_open"
       },
       "lines": [
-       "Braille is carved into the wall. It reads:",
-       "\"Go left, left, down, down. Then use Rock Smash.\""
+       "Braille is carved into the wall: [[braille:Go left, left, down, down. Then use Rock Smash.]]",
+       "It reads: \"Go left, left, down, down. Then use Rock Smash.\""
       ]
      },
      {
@@ -160759,8 +160654,8 @@
        "flag_condition": "regice_door_open"
       },
       "lines": [
-       "Braille is carved into the wall. It reads:",
-       "\"Keep close to the walls. Walk the whole way around once.\""
+       "Braille is carved into the wall: [[braille:Keep close to the walls. Walk the whole way around once.]]",
+       "It reads: \"Keep close to the walls. Walk the whole way around once.\""
       ]
      },
      {
@@ -160799,9 +160694,9 @@
       "face": "d",
       "when": {
        "condition": [
-        "defeated_regice",
-        "defeated_regirock",
-        "defeated_registeel"
+        "party_has:377",
+        "party_has:378",
+        "party_has:379"
        ],
        "flag_condition": "not island_cave_regigigas"
       },
@@ -161016,8 +160911,8 @@
        "flag_condition": "registeel_door_open"
       },
       "lines": [
-       "Braille is carved into the wall. It reads:",
-       "\"Those who carry on our will, shine a light in the middle.\""
+       "Braille is carved into the wall: [[braille:Those who carry on our will, shine a light in the middle.]]",
+       "It reads: \"Those who carry on our will, shine a light in the middle.\""
       ]
      },
      {
