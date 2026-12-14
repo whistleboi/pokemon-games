@@ -96,8 +96,8 @@ def event(state, ev, lines, show):
         return _rift(state, ev, show)
     if ev.get("restaurant"):
         return _restaurant_seat(state, ev["restaurant"], lines, show)
-    if ev.get("maison_multi"):
-        return _maison_multi(state)
+    if ev.get("maison_multi"):   # (true: Kalos's; "hmaison_multi": Hoenn's, with ORAS's partners - G6)
+        return _maison_multi(state, ev["maison_multi"] if isinstance(ev["maison_multi"], str) else MAISON_MULTI)
     if ev.get("maison_girl"):
         return show(maison_girl(state.game))
     if ev.get("maison"):
@@ -326,6 +326,34 @@ MAISON_PARTNERS = {
                               (699, "EXPERT_BELT", ["GIGA-IMPACT", "EARTHQUAKE", "STONE-EDGE", "FROST-BREATH"])]),
 }
 MAISON_PAIRS = {"Shauna": "Sylveon, Goodra", "Tierno": "Hawlucha, Talonflame", "Trevor": "Tyrantrum, Aurorus"}
+# Hoenn's Maison (G6, 12-14): ORAS's own partners, Bulbapedia's Battle Maison page - your rival (Brendan or May: the one
+# you're not), Wally, Maxie in Omega Ruby / Archie in Alpha Sapphire, and Steven; their Mega Stones held, as ORAS.
+_RIVAL_SETS = [(344, "LIGHT_CLAY", ["LIGHT-SCREEN", "REFLECT", "EARTH-POWER", "PSYCHIC"]),
+               (295, "ASSAULT_VEST", ["HYPER-VOICE", "FIRE-BLAST", "BLIZZARD", "SHADOW-BALL"])]
+MAISON_PARTNERS_HOENN = {
+    "Brendan": ("{rival_character}", _RIVAL_SETS), "May": ("{rival_character}", _RIVAL_SETS),   # (your rival's own picture)
+    "Wally": ("em_tp_70.png", [(475, "GALLADITE", ["PSYCHO-CUT", "CLOSE-COMBAT", "LEAF-BLADE", "SWORDS-DANCE"]),
+                            (462, "AIR_BALLOON", ["THUNDER-WAVE", "THUNDER", "REFLECT", "FLASH-CANNON"])]),
+    "Maxie": ("maxie.png", [(323, "CAMERUPTITE", ["EARTH-POWER", "FIRE-BLAST", "FLASH-CANNON", "YAWN"]),
+                            (169, "LIFE_ORB", ["CROSS-POISON", "BRAVE-BIRD", "SUPER-FANG", "ROOST"])]),
+    "Archie": ("archie.png", [(319, "SHARPEDONITE", ["CRUNCH", "AQUA-JET", "POISON-FANG", "WATERFALL"]),
+                              (169, "LIFE_ORB", ["CROSS-POISON", "BRAVE-BIRD", "SUPER-FANG", "ROOST"])]),
+    "Steven": ("steven.png", [(142, "FOCUS_SASH", ["ROCK-SLIDE", "ICE-FANG", "THUNDER-FANG", "FIRE-FANG"]),
+                              (376, "METAGROSSITE", ["METEOR-MASH", "BULLET-PUNCH", "ZEN-HEADBUTT", "HAMMER-ARM"])]),
+}
+MAISON_PAIRS.update({"Brendan": "Claydol, Exploud", "May": "Claydol, Exploud", "Wally": "Gallade, Magnezone",
+                     "Maxie": "Camerupt, Crobat", "Archie": "Sharpedo, Crobat", "Steven": "Aerodactyl, Metagross"})
+
+
+def maison_partners(game, fac=MAISON_MULTI):
+    """The Multi partners at this Maison: X's three in Kalos; in Hoenn ORAS's four (your rival, Wally, the version's
+    villain boss, Steven)."""
+    if not str(fac).startswith("hmaison"):
+        return MAISON_PARTNERS
+    rival = "Brendan" if str(getattr(game, "rival_character", "") or "").lower().startswith("brendan") else "May"
+    from src.world import hoenn as _hoenn
+    boss = "Archie" if _hoenn.version(game.story_manager) == "ALPHA_SAPPHIRE" else "Maxie"
+    return {k: MAISON_PARTNERS_HOENN[k] for k in (rival, "Wally", boss, "Steven")}
 CHATELAINES = {   # name: (sprite, Normal team, Super team)
     "Nita": ("sd_nita.png", [], [
         (641, "YACHE_BERRY", ["SUBSTITUTE", "DOUBLE-TEAM", "FOCUS-BLAST", "HURRICANE"]),
@@ -369,9 +397,10 @@ def _sets_info(name, cls, sprite, sets):
 def maison_partner(game):
     """Your Multi partner (picked at the counter): their trainer info, X's two Pokemon."""
     who = (game.story_manager.story_flags or {}).get(MAISON_PARTNER)
-    if who not in MAISON_PARTNERS:
+    table = dict(MAISON_PARTNERS, **MAISON_PARTNERS_HOENN)
+    if who not in table:
         return None
-    sprite, sets = MAISON_PARTNERS[who]
+    sprite, sets = table[who]
     return _sets_info(who, "PKMN_TRAINER", sprite, sets)
 
 
@@ -433,7 +462,7 @@ MAISON_GIRL_GIFTS = ((100, "LANSAT_BERRY", "xy_maison_lansat"), (200, "STARF_BER
 def maison_best(game):
     """The longest streak of wins in a row in any of the Maison's challenges, Normal or Super."""
     from src.world import frontier
-    return max(frontier.best(game, f) for f in frontier.KMAISON)
+    return max(frontier.best(game, f) for f in frontier.KMAISON if not f.startswith("hmaison"))   # (Kalos's own: Hoenn's girl is G6's)
 
 
 def maison_girl(game):
@@ -451,7 +480,7 @@ def maison_girl(game):
     return [f"Little girl: If you ever win {need} battles in a row here, I'll give you something special!"]
 
 
-def _maison_multi(state):
+def _maison_multi(state, multi=MAISON_MULTI):
     """{"world": "kalos_story", "maison_multi": true}: the Multi Battle receptionist - pick your partner, then the streak's
     next battle (healed first, no whiting out, BP for each win, two Chatelaines at the streak's end)."""
     from src.world import frontier
@@ -476,10 +505,10 @@ def _maison_multi(state):
             _say_then(game.current_state, [f"{who} will battle beside you."] + maison_multi_intro(game, fac),
                       lambda: game.change_state(intro))
 
-        rows = [(f"{who} ({MAISON_PAIRS[who]})", who) for who in MAISON_PARTNERS]
+        rows = [(f"{who} ({MAISON_PAIRS[who]})", who) for who in maison_partners(game, multi)]
         game.change_state(PickListState(game, state, "PICK YOUR PARTNER", rows, go))
 
-    _normal_or_super(state, MAISON_MULTI, partner)
+    _normal_or_super(state, multi, partner)
     return True
 
 
