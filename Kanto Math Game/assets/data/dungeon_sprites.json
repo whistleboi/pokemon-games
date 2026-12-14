@@ -76,6 +76,36 @@
     ]
   },
   "figures": {
+    "REALGAM_TOWER:DOJO MASTER": {
+      "sheet": "orre_trainer_blackbelt.png"
+    },
+    "REALGAM_TOWER:Student": {
+      "sheet": "orre_trainer_blackbelt.png"
+    },
+    "REALGAM_TOWER:HITMONLEE BALL": {
+      "sheet": "orre_object_ball.png"
+    },
+    "REALGAM_TOWER:HITMONCHAN BALL": {
+      "sheet": "orre_object_ball.png"
+    },
+    "REALGAM_TOWER:HITMONTOP BALL": {
+      "sheet": "orre_object_ball.png"
+    },
+    "REALGAM_TOWER:Move Maniac's brother": {
+      "sheet": "orre_npc_06.png"
+    },
+    "REALGAM_TOWER:Move Deleter": {
+      "sheet": "orre_trainer_engineer.png"
+    },
+    "REALGAM_TOWER:Name Rater": {
+      "sheet": "orre_npc_10.png"
+    },
+    "REALGAM_TOWER:Egg Move Tutor": {
+      "sheet": "orre_npc_27.png"
+    },
+    "REALGAM_TOWER:TV": {
+      "sheet": "orre_signs.png"
+    },
     "VALENCIA_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
     "TANGELO_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
     "MIKAN_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
@@ -7369,6 +7399,16 @@
     "TEAM_GALACTIC_HQ:Galactic machine": {"pic": "graphics/dungeon/effects/pt_blank.png"},
     "TEAM_GALACTIC_HQ:Cyrus": {"sheet": "pt_gingaboss.png"},
     "TEAM_GALACTIC_HQ:Commander Saturn": {"sheet": "pt_gkanbu2.png"},
+    "AGATE_VILLAGE:SHINY CHARIZARD": {
+      "pokemon": 6,
+      "shiny": true
+    },
+    "AGATE_VILLAGE:MIRACLE SEED": {
+      "item": "MIRACLE_SEED"
+    },
+    "AGATE_VILLAGE:BELLOSSOM": {
+      "pokemon": 182
+    },
     "AGATE_VILLAGE:Name Rater": {
       "sheet": "orre_npc_10.png"
     },
