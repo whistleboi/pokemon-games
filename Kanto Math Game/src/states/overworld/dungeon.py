@@ -4302,7 +4302,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 _f8 = __import__("src.world.third_cam", fromlist=["face8"]).face8(self)
                 _pk = __import__("src.world.pika_talk", fromlist=["at"]).at(self, (self.run.player[0] + _f8[0], self.run.player[1] + _f8[1]))
                 if _pk is not None:   # (Yellow: turn round to the rowdy Pikachu and it shows how it feels; Kanto G7)
-                    self.say(__import__("src.world.pika_talk", fromlist=["lines"]).lines(_pk))
+                    __import__("src.world.pika_talk", fromlist=["speak"]).speak(self, _pk)
                     return
                 _cw = self._companion_at((self.run.player[0] + _f8[0], self.run.player[1] + _f8[1]))
                 if _cw:
@@ -4353,7 +4353,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             elif abs(tx - px) + abs(ty - py) == 1 and __import__("src.world.pika_talk", fromlist=["at"]).at(self, (tx, ty)) is not None:
                 self.walk_goal = None   # (a tap on the rowdy Pikachu beside you: turn to it and it answers - Yellow, Kanto G7)
                 self.facing = (tx - px, ty - py)
-                self.say(__import__("src.world.pika_talk", fromlist=["lines"]).lines(__import__("src.world.pika_talk", fromlist=["at"]).at(self, (tx, ty))))
+                __import__("src.world.pika_talk", fromlist=["speak"]).speak(self, __import__("src.world.pika_talk", fromlist=["at"]).at(self, (tx, ty)))
             elif abs(tx - px) + abs(ty - py) == 1:
                 self.walk_goal = None
                 self.step(tx - px, ty - py)
@@ -6908,6 +6908,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             theme.shadow_text(screen, "!", fonts["button"], bubble.centerx, bubble.centery, color=(220, 60, 50), align="center")
         if self.dialogue_box.visible:
             self.dialogue_box.draw(screen)
+        if getattr(self, "_pika_face", None):   # (Yellow's Pikachu: its face over its words, gone with them - src/world/pika_talk.py)
+            __import__("src.world.pika_talk", fromlist=["draw_face"]).draw_face(self, screen)
         for b in self.hud_buttons:
             b.draw(screen)
 
