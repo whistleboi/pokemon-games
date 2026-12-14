@@ -1261,10 +1261,8 @@ EVENTS = {
                       "requires": ["oceanic_museum_cleared"], "fail": ["hoenn_museum_stern"],
                       "fail_flag": "slateport_saw_dock",  # (ORAS: once you've heard Stern is at the Museum, the Grunts' queue outside it goes in)
                       "take_item": {"DEVON_PARTS": 1}, "flag": "delivered_devon_parts"},
-    "bike_shop": {"lines": ["Rydel: Welcome to Rydel's Cycles! You came all the way from Littleroot?",
-                            "Then take a bike. Ride it everywhere and tell people about my shop!"],
-                  "gift_item": {"BICYCLE": 1}, "flag": "got_bike_hoenn",
-                  "done": ["Rydel: How's the bike? Treat it well!"]},
+    "bike_shop": {"world": "bikes", "flag": None},   # (Rydel: the Mach or Acro Bike, swapped any time - src/world/bikes.py, G5b; no
+                                                     #  flag here, so he still talks once you have one: bikes.give sets got_bike_hoenn)
     "wally_house": {"lines": ["Wally: I've been training with Ralts every day!",
                               "Someday I'll be strong enough to challenge you. Just watch!"]},
     "professor_cozmo": {"stages": [

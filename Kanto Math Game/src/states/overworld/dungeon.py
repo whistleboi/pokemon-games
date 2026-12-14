@@ -2733,7 +2733,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         """Where riding (dx, dy) onto the bike ramp at ramp lands you, or None (not a ramp that way, no Bicycle, or
         nowhere clear to land: someone or something there)."""
         f = self.run.floor
-        if str(f.decor.get(tuple(ramp), "")) != f"ramp:{dx},{dy}" or self.game.story_manager.inventory.get("BICYCLE", 0) <= 0:
+        if str(f.decor.get(tuple(ramp), "")) != f"ramp:{dx},{dy}" or not __import__("src.world.bikes", fromlist=["has"]).has(self.game.story_manager):
             return None
         from src.dungeon import art as _art
         k = _art.RAMP_JUMP[1 if self._ramp_far() else 0]
@@ -2745,7 +2745,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
     def _cycling(self, t=None):
         """Are you riding here (the map's "cycling": true, or [x0, y0, x1, y1]; with the Bicycle)?"""
         area = self._here_art().get("cycling")
-        if not area or self.game.story_manager.inventory.get("BICYCLE", 0) <= 0:
+        if not area or not __import__("src.world.bikes", fromlist=["has"]).has(self.game.story_manager):   # (any bike: Hoenn's Mach / Acro too, G5b)
             return False
         x, y = t or self.run.player
         return area is True or (area[0] <= x <= area[2] and area[1] <= y <= area[3])
@@ -2948,6 +2948,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             self.partner_from, self.partner = self.partner, _follow_gap.next_partner(self, before)  # it steps where you were (Hisui: 2 back)
             self._ctrail_from = list(self._ctrail); self._ctrail = [before] + self._ctrail[:3]   # (companions: a step behind each other)
             self.steps += 1
+            from src.world import scenery as _scenery
+            _scenery.stepped(self)   # (into tall grass: its leaves fly up, 12-14)
             from src.world import vs_seeker as _vs
             _vs.step(self.game.story_manager)   # (the VS Seeker charges as you walk)
             from src.world import shadow as _shadow, purify_chamber as _chamber
@@ -3381,7 +3383,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if f"{t[0]},{t[1]}" not in set(cr.get("tiles") or ()):
             self._on_crack = None
             return False
-        if self._cycling(t):
+        if self._cycling(t) and __import__("src.world.bikes", fromlist=["has"]).can(self.game.story_manager, "crack"):   # (Hoenn: only the Mach Bike is quick enough, G5b)
             self._on_crack = (self.run.index, tuple(t))   # (riding over it: it holds while you keep going)
             return False
         return self._fall_through(t)
@@ -3438,7 +3440,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         story = self.game.story_manager
         flag = f"hidden_{self.area_key}_{self.run.index}_{t[0]}_{t[1]}"
         if not item or daily_hidden.found(story, flag):
-            return False
+            from src.world import shard_finds   # (Ramanas Park's shards till the Underground exists: take out with shard_finds.py)
+            return bool(item) and shard_finds.find(self, story, self.area_key, flag)
         item = daily_hidden.today(story, m["hidden"], flag, item)
         from src.world import hisui_rides
         _dig = str(story.get_current_region()).upper() == hisui_rides.REGION
@@ -4654,10 +4657,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                                                    or __import__("src.world.hms", fromlist=["by_move"]).by_move(self.game.story_manager, "HM_CUT")):   # (Orre: by the move)
                 del f.decor[t]
                 f.tiles[t[1]][t[0]] = core.FLOOR  # (your Pokemon cuts it down)
-            elif str(what).startswith("slope:") and self.game.story_manager.inventory.get("BICYCLE", 0) > 0:
+            elif str(what).startswith("slope:") and __import__("src.world.bikes", fromlist=["has"]).can(self.game.story_manager, "slope"):   # (Hoenn: the Mach Bike)
                 del f.decor[t]
                 f.tiles[t[1]][t[0]] = core.FLOOR  # (you ride up it)
-            elif str(what).startswith("stones:") and self.game.story_manager.inventory.get("BICYCLE", 0) > 0:
+            elif str(what).startswith("stones:") and __import__("src.world.bikes", fromlist=["has"]).can(self.game.story_manager, "stones"):   # (Hoenn: the Acro Bike)
                 del f.decor[t]
                 f.tiles[t[1]][t[0]] = core.FLOOR  # (you hop across them on the Bicycle: the Jagged Pass's round stones)
                 self.__dict__.setdefault("_stones", set()).add(t)
@@ -5318,18 +5321,18 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             self.say(["A small tree is in the way.", "A Pokemon that knows Cut could cut it down."])
             return True
         if what.startswith("slope:"):
-            self.say(["A steep, muddy slope.", "You could ride up it on a Bicycle."])
+            self.say(__import__("src.world.bikes", fromlist=["has"]).blocked_words(self.game.story_manager, "slope") or ["A steep, muddy slope.", "You could ride up it on a Bicycle."])
             return True
         if what.startswith("ramp:"):
             way = "west" if what.startswith("ramp:-1") else "east" if what.startswith("ramp:1") else "on"
-            if self.game.story_manager.inventory.get("BICYCLE", 0) <= 0:
+            if not __import__("src.world.bikes", fromlist=["has"]).has(self.game.story_manager):
                 self.say(["A bike ramp, sloping up to the " + way + ".", "On a Bicycle, you could jump off it!"])
             else:
                 self.say(["A bike ramp, sloping up to the " + way + ".", "Ride at it heading " + way + ": a short hop in normal gear,",
                           "or hold Shift for top gear and a long jump."])
             return True
         if what.startswith("stones:"):
-            self.say(["Round stones, in a row.", "On a Bicycle, you could hop across them!"])
+            self.say(__import__("src.world.bikes", fromlist=["has"]).blocked_words(self.game.story_manager, "stones") or ["Round stones, in a row.", "On a Bicycle, you could hop across them!"])
             return True
         if what.startswith("crack:"):
             if m.get("smash_wild") and __import__("src.world.hms", fromlist=["field"]).field(self.game.story_manager, "HM_ROCK_SMASH"):
@@ -6133,6 +6136,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 if not os.path.exists(full):
                     return None
                 img = pygame.image.load(full).convert_alpha()
+                if spec.get("px"):   # ("px": the picture's pixels a tile, drawn true to size - Platinum's Villa furniture, 12-14)
+                    k = TILE / float(spec["px"])
+                    return pygame.transform.scale(img, (round(img.get_width() * k), round(img.get_height() * k)))
                 h = TILE * 2 if img.get_height() > img.get_width() * 1.2 else TILE + 14
                 return pygame.transform.smoothscale(img, (round(img.get_width() * h / img.get_height()), h))
             got = self._sprite(("pic", spec["pic"]), _make)
@@ -6803,6 +6809,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         else:
             me = self._player_img()
         me = self._snow(me)   # (deep snow: you sink in it, src/dungeon/snow.py)
+        from src.world import scenery as _scenery
+        me = _scenery.grass_hide(self, me)   # (in tall grass: your legs hidden, 12-14)
         drawn = []  # (bottom, image, rect): the lower one in front
         surfing = self._on_surf() or (self.anim > 0 and self._on_surf(self.anim_from))
         _mine = len(drawn)   # (from here: you and your Pokemon, drawn again over the top layer while you're up on a bridge)
@@ -6906,6 +6914,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 _o = _gv.spin_point((rect.centerx, rect.centery), _tc, -_gdeg)
                 _ups.append((_b, _up, _up.get_rect(center=(round(_o[0]), round(_o[1])))))
             drawn[:] = _ups
+        _scenery.draw(self, screen, at)   # (the leaves you threw up stepping into the grass: under you, your hidden legs show them)
         for _b, img, rect in sorted(drawn + _extra, key=lambda t: t[0]):
             if _shadow is not None and id(rect) in _feet:
                 screen.blit(_shadow, _shadow.get_rect(center=_feet[id(rect)]))
@@ -7417,7 +7426,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                                   ("crack", _hms.field(story, "HM_ROCK_SMASH") and not art.get("smash_wild")),
                                   ("climb", story.inventory.get("HM_ROCK_CLIMB", 0) > 0 or story.inventory.get("CLIMB_KIT", 0) > 0
                                    or _hms.usable(story, "HM_ROCK_CLIMB")),   # (a ride that climbs - Hisui's Sneasler, a story flag: the walk lets you, so the marker's reach does too; 12-03)
-                                  ("slope", story.inventory.get("BICYCLE", 0) > 0), ("stones", story.inventory.get("BICYCLE", 0) > 0)) if on}
+                                  ("slope", __import__("src.world.bikes", fromlist=["has"]).can(story, "slope")), ("stones", __import__("src.world.bikes", fromlist=["has"]).can(story, "stones"))) if on}
         # (what a floor drawn before you had the HM still shows, cleared the next time you stand on it: Icefall Cave's
         #  entrance falls, seen first without Waterfall; 11-17)
         press = [(plan_of(i).get("switch") or {}).get("flag") for i in range(len(floors))]   # (each floor's statue switch flag)
@@ -7556,7 +7565,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 at, (dx, dy) = nxt, d
             return (i, *at, tog)
 
-        bike = story.inventory.get("BICYCLE", 0) > 0
+        bike = __import__("src.world.bikes", fromlist=["has"]).has(story)
         from src.dungeon import art as _art
 
         def ramp_lands(i, x, y, tog):
