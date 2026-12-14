@@ -421,11 +421,14 @@ class SosBattleState(ManyMixin, WildDoubleBattleState):
         self._clear_target_buttons()
         mon, self._offered = self._offered, None
         story = self.game.story_manager
+        if catching.blocked(self.game, mon):   # (a region's catch-level cap, S11: the ball stays in the Bag)
+            self.phase = "D_RESOLVE"
+            return self._say([catching.blocked(self.game, mon)])
         ball = catching.selected(story)
         catching.use(story, ball)
         terrain = self.game.loader.area_data.get("STORY_PROGRESSION", {}).get(story.current_area_key, {}).get("battle_type", "")
         ok, shakes, crit = catching.window_throw(self.game, mon, ball, hp=1, max_hp=mon.get_max_hp(),
-                                                 turn=max(1, self.turn_count), terrain=terrain)
+                                                 turn=max(1, self.turn_count), terrain=terrain, **catching.battle_hooks(self))
         lines = [f"{self.game.player_name} threw a {catching.label(ball)}!"]
         self.phase = "D_RESOLVE"
         if not ok:

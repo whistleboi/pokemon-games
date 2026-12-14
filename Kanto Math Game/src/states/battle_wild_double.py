@@ -52,11 +52,14 @@ class WildDoubleBattleState(DoubleBattleState):
                               callback=self.return_to_menu)
             return
         foe = standing[0]
+        if catching.blocked(self.game, foe):   # (a region's catch-level cap, S11: the ball stays in the Bag)
+            self.show_message([catching.blocked(self.game, foe)], callback=self.return_to_menu)
+            return
         ball = catching.selected(story)
         catching.use(story, ball)
         terrain = self.game.loader.area_data.get("STORY_PROGRESSION", {}).get(story.current_area_key, {}).get("battle_type", "")
         success, shakes, critical = catching.throw(self.game, foe, ball, hp=max(1, foe.current_hp), max_hp=foe.get_max_hp(),
-                                                   turn=max(1, self.turn_count), terrain=terrain)
+                                                   turn=max(1, self.turn_count), terrain=terrain, **catching.battle_hooks(self))
         lines = [f"{self.game.player_name} threw a {catching.label(ball)}!"]
         if not success:
             self.show_message(lines + [self.BREAK_FREE[min(shakes, 3)]], callback=self.on_item_used)   # (the turn goes on)

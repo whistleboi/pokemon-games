@@ -92,6 +92,8 @@ day_parts              systems  world,quick     # (12-14: one game-wide day / ni
 battle_forms           systems  battle,quick    # (12-14: a foe's form change at set HP points - Zygarde 10% / 50% / Complete - and loss_ok battles)
 battle_many            systems  battle,quick    # (12-14 S10: N against one - a trainer's team at once, trainer + wild, a Totem beside its allies, S.O.S. helpers that join, raids with partners; src/states/battle_many.py)
 battle_styles          systems  battle,quick    # (12-14 S12: Agile / Strong on mastered moves, Legends: Arceus's action order, Frostbite / Drowsy - battle option "styles", src/states/battle_styles.py)
+battle_paradox         systems  battle,quick    # (12-14: Protosynthesis / Quark Drive and Booster Energy - src/states/battle_paradox.py; Paldea places the item)
+catch_hooks            systems  items,quick     # (12-14, S11: Hisui's flying / heavy balls, BALL_HOOKS, the sneak bonus, a region's catch-level cap - src/pokemon/catching.py)
 coop_map               main     maps,quick   # (12-12: the co-op guest's map and mini-map, an ordinary map and Paldea's West Province, 815 tiles wide; no second device)
 partners               systems  world
 walkup                 systems  world,wild

@@ -30,6 +30,7 @@ import random
 
 from src.pokemon import abilities as ablib
 from src.pokemon import forms
+from src.states import battle_paradox as paradox
 
 MOLD_BREAKERS = {"MOLDBREAKER", "TERAVOLT", "TURBOBLAZE"}
 WEATHER_SETTERS = {"DRIZZLE": "RAIN", "DROUGHT": "SUN", "SANDSTREAM": "SAND", "SNOWWARNING": "SNOW"}
@@ -85,7 +86,7 @@ IMPLEMENTED = (set(SURGE) | set(WEATHER_SETTERS) | set(PINCH) | set(ATE) | set(T
     "BEASTBOOST", "AFTERMATH", "STENCH", "SERENEGRACE", "SHIELDDUST", "ROCKHEAD", "SKILLLINK", "SPEEDBOOST",
     "MOODY", "RAINDISH", "ICEBODY", "POISONHEAL", "SHEDSKIN", "HYDRATION", "BADDREAMS", "TRUANT",
     "NATURALCURE", "REGENERATOR", "RUNAWAY", "SHADOWTAG", "ARENATRAP", "MOLDBREAKER", "SYNCHRONIZE",
-    "MAGICBOUNCE", "INNARDSOUT", "MEGASOL", "STALWART", "PIERCINGDRILL", "UNSEENFIST", "SPICYSPRAY", "SPECIALORDER", "EELEVATE", "INFILTRATOR", "PROTEAN"})
+    "MAGICBOUNCE", "INNARDSOUT", "PROTOSYNTHESIS", "QUARKDRIVE", "MEGASOL", "STALWART", "PIERCINGDRILL", "UNSEENFIST", "SPICYSPRAY", "SPECIALORDER", "EELEVATE", "INFILTRATOR", "PROTEAN"})
 
 
 class AbilityEffects:
@@ -180,6 +181,9 @@ class AbilityEffects:
             lines += [f"{label}'s {self.ab_name(mon)}!"] + self.set_terrain(SURGE[a], mon)
         elif a in ANNOUNCE:
             lines.append(ANNOUNCE[a].format(n=label))
+        elif a in paradox.ABILITIES:   # (Protosynthesis / Quark Drive: the sun, the terrain or Booster Energy - battle_paradox.py)
+            paradox.left_field(self, mon)
+            lines += paradox.update(self, mon)
         return lines
 
     def ability_on_switch_out(self, mon):
@@ -356,6 +360,8 @@ class AbilityEffects:
             mult *= 1.5
         if a == "DEFEATIST" and self._hp(attacker) * 2 <= self._max_hp(attacker):
             mult *= 0.5
+        if a in paradox.ABILITIES:
+            mult *= paradox.mult(self, attacker, "SPATK" if special else "ATTACK")
         return mult * self.held_attack_mult(attacker, special)  # (Choice Band / Specs, Light Ball...)
 
     def ability_defense_mult(self, attacker, defender, special):
@@ -364,6 +370,8 @@ class AbilityEffects:
             mult *= 2
         if not special and fa == "MARVELSCALE" and getattr(defender, "status", None):
             mult *= 1.5
+        if self.ab(defender) in paradox.ABILITIES:   # (not Mold Breaker-able: Bulbapedia)
+            mult *= paradox.mult(self, defender, "SPDEF" if special else "DEFENSE")
         return mult * self.held_defense_mult(defender, special)  # (Eviolite, Deep Sea Scale, Metal Powder)
 
     def ability_final_mult(self, attacker, defender, name, d, eff, crit, stab):
