@@ -446,6 +446,7 @@ F["snagged_shadow_dragonite"] = True
 print("10) The Lucky Egg quest")
 team_reset()
 F["xd_beluh_mail"] = True
+F["orre_part2"] = True   # (XD, five years on: Colosseum's Small Tablet search is over - 12-14)
 t = town("AGATE_VILLAGE", "ORRE_DESERT")
 check(bool(meet(t, "Beluh")) and F.get("xd_le_asked"), "Beluh asks you to look into the silent Pokemon")
 check(bool(meet(g.current_state, "Senilor")) and F.get("xd_le_senilor"), "Senilor: his Wobbuffet went silent after the translator")
@@ -467,6 +468,10 @@ s = meet(t, "Dr. Kaminko")
 check(F.get("xd_le_vc5") and any("Megg" in x for x in (s or [])), "Kaminko bins it; Megg's e-mail about her Shroomish")
 t = route("XD_ONBS", "PYRITE_TOWN")
 check(bool(meet(t, "Shroomish")) and F.get("xd_le_c5"), "Shroomish freed at ONBS's front desk")
+t = route("KAMINKO_HOUSE", "ORRE_DESERT")
+check(bool(meet(t, "Dr. Kaminko")) and F.get("xd_le_analyzer"), "Kaminko: no more Voice Cases - Chobin's Analyzer and the eight to free (G5)")
+for _i in range(1, 9):
+    F[f"xd_cq_{_i}"] = True
 t = route("KAMINKO_HOUSE", "ORRE_DESERT")
 check(bool(meet(t, "Dr. Kaminko")) and F.get("xd_le_kaminko_done"), "Kaminko: only its own trainer's voice will do")
 t = town("AGATE_VILLAGE", "ORRE_DESERT")
