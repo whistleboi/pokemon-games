@@ -334,14 +334,23 @@ walkable with its mission (feedback walkable Gyms), music, Journal chapter (Jour
 
 ## Canon gaps (12-14 audit: GALAR_GAPS_12-14.md; Jordan's picks: GAP_DECISIONS_1213.md "Galar (12-14 audit)")
 HELD: build nothing until the current regions finish and the hub sends "go" (memory rotation). Order: quick and one-batch
-items first, multi-batch last. Each batch: its own suite `galar_g<N>` (tell Checks first), lean checks, tip to the hub.
+items first, multi-batch last. Each batch: its own suite `galar_g<N>` (tell Checks first).
+How they run (Jordan 12-14 via the hub): shared engine pieces come from Systems first and Galar only hooks in (never
+change battle.py for them). Small batches are bundled: one tip and one full check run per bundle. Checks come in two
+levels: while building, only the new checks of the part in hand; the full Galar suites plus any shared suite whose code
+was touched run once, just before the tip. The hub runs the cross-region guard at each merge.
+Tips: A = G1 (all but the catch cap) + G2 + G3; B = G4 + G5 + G6; C = G7 + the badge catch cap (waits on Systems S11
+catch hooks); D = G8 + G9 + G10; then G11, G12, G13, G14 and G15 each their own tip (each of these may take two batches).
+Waits on Systems: C on S11 (catch hooks: marks on catch, the cap); G12's crystal raids and G14 on S10 (N-against-one,
+4-on-1 raids on the Max Lair's partner engine); G2's Team Yell cheers use S9's timed boosts if they land first (else the
+Opal quiz hook). S12 (Agile/Strong, Frostbite/Drowsy) is Hisui's, nothing of Galar's waits on it.
 Kept as is (Jordan 12-14): the Diglett hunt at 30 (canon 151), the Swords of Justice footprints at 20 (canon 50). Where
 Jordan ticked both full and light (marks, Dynamax, Alcremie) the full one is built. Still out: online raids, trades and
 Battle Stadium, Rotom Rally's board, the Boutique and the Hairdresser (shop rule).
 - [ ] G1. Quick fixes: Heavy-Duty Boots in Galar Mine (20,19) and the Absorb Bulb hidden on Route 5 (120,27) - both items
       exist now - and Stow-on-Side's Cracked Pot ball (32,52); the Fire tracksuit man's TM Acrobatics (Stow-on-Side) and Team Yell's TM Snarl grunt (moved off the
       Leader); the trial Slowpoke's +6 Speed (Isle trial 1); the Frosmoth trade's nickname; the badge catch-level cap (Lv
-      20 etc., as Shield: over the cap a wild Pokemon can't be caught); the Weald's second wild table after the title (Lv
+      20 etc., as Shield: over the cap a wild Pokemon can't be caught; built in tip C on S11); the Weald's second wild table after the title (Lv
       45-47; check first how "early" handles it).
 - [ ] G2. Small scenes and people: Team Yell's cheers in Eric's battles (mid-battle boosts on the Opal quiz's hook), the
       Champion Cup's opening walk-out, Sonia's crash outside Ballonlea's stadium, Bede vs Hop in the Wild Area, the
