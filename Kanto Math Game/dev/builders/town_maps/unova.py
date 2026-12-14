@@ -5087,7 +5087,7 @@ def _bell_roof(m):
 _bell_roof(CT_ROOF)
 CT_ROOF["sign_events"] = {"16,10": {"text": "The bell", "action": "EVENT", "event": {
     "lines": ["It's Celestial Tower's bell.", "{player_name} rang the bell...", "The sound of the bell reverberates through the area..."],
-    "flag": "b2_celestial_bell"}}}
+    "flag": "b2_celestial_bell", "ff_note": "bell"}}}   # (Ring the Bell..., a Funfest Mission: src/world/funfest.py)
 
 
 # ======================================================================================================== batch 7a (11-24)
@@ -13295,8 +13295,10 @@ MAPS["CHALLENGERS_CAVE"], MAPS["CHALLENGERS_CAVE_B1F"], MAPS["CHALLENGERS_CAVE_B
 N_CAVE["edge_to"]["2,2"] = [12, 17]   # (into Challenger's Cave, by its way out)
 
 # The Entralink (Black 2's zone 279): the island round the Entree, reached by the C-Gear. Here a lab aide in Nuvema links it
-# (as Juniper links the Memory Link); its own guide sends you back. Its people say Black 2's own lines (the zone's text);
-# Funfest Missions, Pass Powers and the Entree Forest's Game Sync dreams are online features, left out (ROADMAP_UNOVA).
+# (as Juniper links the Memory Link); its own guide sends you back. Its people say Black 2's own lines (the zone's text).
+# 12-13 (Jordan's gap card 5): Funfest Missions and Pass Powers, solo - the Entree (talk to the guide by it) and a visiting
+# adventurer from the other version (src/world/funfest.py); the C-Gear (the lab aide's gift) brings you here from the maps.
+# The Entree Forest's Game Sync dreams stay left out (online).
 _ENTRALINK_HOME = {"text": "Guide by the way home", "action": "EVENT", "event": {
     "lines": ["You can go back to your own world from here. Do you want to go back?", "Your C-Gear hums... You're back in Nuvema."],
     "travel": "NUVEMA_TOWN", "land": ["lab", 4, 9]}}
@@ -13312,17 +13314,24 @@ ENTRALINK = route(279, {
             "Missions test adventurers. Complete these missions and you'll receive helpful things like Pass Orbs and Pass Powers."),
     2: _say("Guide in the east", "Pass Powers are mysterious powers. You can register up to three of them in your C-Gear.",
             "The Entree grows little by little, as if it responds to people's wishes."),
-    5: _say("Guide by the Entree", "The Entree gathers wishes from people. These wishes resonate with each other and turn into Pass "
-            "Powers, which help adventurers.", "It seems that the more adventurers you gather, the more power you bring to the "
-            "Entralink."),
+    5: {"text": "Guide by the Entree", "action": "EVENT", "event": {"world": "funfest", "funfest": "entree", "lines": [
+        "The Entree gathers wishes from people. These wishes resonate with each other and turn into Pass Powers, which help "
+        "adventurers.", "It seems that the more adventurers you gather, the more power you bring to the Entralink."]}},
     4: _ENTRALINK_HOME},
     {0: ["The Entree. It gathers wishes from people, and grows little by little."]}, exits={}, title="Entralink")
 ENTRALINK["landings"] = [[32, 42]]   # (an island reached only by the C-Gear: you arrive by the guide home)
+_add_person(ENTRALINK, 36, 37, {"text": "Visiting adventurer", "action": "EVENT", "_look": "sheet:b2_c49.png", "event": {
+    "world": "funfest", "funfest": "visitor", "lines": ["Hi! I'm visiting from another Unova. Want to join one of my missions?"]}})
 MAPS["ENTRALINK"] = ENTRALINK
-_add_person(NUVEMA["rooms"]["lab"], 2, 8, {"text": "Lab aide at the C-Gear terminal", "action": "EVENT", "event": {
-    "lines": ["Your C-Gear can link you to the Entralink, a mysterious island where adventurers are linked. Want to go?",
-              "Your C-Gear hums... The Entralink unfolds around you!"],
-    "travel": "ENTRALINK", "land_floor": [0, 32, 42]}})
+_add_person(NUVEMA["rooms"]["lab"], 2, 8, [
+    _gift("Lab aide at the C-Gear terminal", ["You came from Aspertia? Then take this C-Gear! It links you to the Entralink, a "
+          "mysterious island where adventurers are linked."], "C_GEAR", "b2_cgear_given",
+          ["Use the C-Gear in your Bag on a route or in a town of Unova, and you'll be on the Entralink in no time!"],
+          condition=["not:b2_cgear_given"]),
+    {"text": "Lab aide at the C-Gear terminal", "action": "EVENT", "condition": ["b2_cgear_given"], "event": {
+        "lines": ["Your C-Gear can link you to the Entralink, a mysterious island where adventurers are linked. Want to go?",
+                  "Your C-Gear hums... The Entralink unfolds around you!"],
+        "travel": "ENTRALINK", "land_floor": [0, 32, 42]}}])
 
 
 # ======================================================================================================== unova-14 (12-01)
