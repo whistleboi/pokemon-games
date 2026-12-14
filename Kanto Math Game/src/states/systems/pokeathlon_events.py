@@ -119,6 +119,16 @@ class _Event:
     def score_text(self, ti):
         return str(self.points[ti])
 
+    def raw(self, ti=0):
+        """The event's own score (its record: seconds for the Hurdle Dash, else flags, blocks, points...)."""
+        return float(self.score_text(ti).split()[0])
+
+    def count(self, key, ti=0, n=1):
+        """(the Data Cards) Something your team did: a dash, a jump, a tackle, a switch, a fall..."""
+        if ti == 0:
+            tally = self.run.__dict__.setdefault("tally", {})
+            tally[key] = tally.get(key, 0) + n
+
 
 # ---------------------------------------------------------------- Hurdle Dash
 class HurdleDash(_Event):
@@ -149,6 +159,7 @@ class HurdleDash(_Event):
     def jump(self, r):
         if r["air"] <= 0 and r["stun"] <= 0 and r["time"] is None:
             r["air"], r["from"] = r["airtime"], r["x"]
+            self.count("jump", r["ti"])
 
     def mine(self, k):
         return self.r[k]
@@ -410,6 +421,7 @@ class RelayRun(_Event):
         t = self.tm[ti]
         if t["faint"] <= 0 and t["hand"] <= 0:
             t["dash"] = 1.0
+            self.count("dash", ti)
 
     def switch(self, ti=0):
         t = self.tm[ti]
@@ -417,6 +429,7 @@ class RelayRun(_Event):
             t["fat"][t["a"]] = 0.0
             t["a"] = (t["a"] + 1) % 3
             t["hand"] = 0.6
+            self.count("switch", ti)
 
     def tap(self, pos):
         if self.btn_switch.collidepoint(pos):
@@ -619,6 +632,7 @@ class BlockSmash(_Event):
         t = self.tm[ti]
         if self.ready(ti):
             t["a"], t["hand"], t["hits"] = (t["a"] + 1) % 3, 0.5, 0
+            self.count("switch", ti)
             if t["high"] > 0:
                 t["high"] = 0.0
                 t["tension"] = 0
@@ -911,8 +925,10 @@ class CirclePush(_Field, _Event):
         self.move(dt, self.speed_of)
         self.push(dt, 12)
         for m in self.b:
-            if not m["out"] and not self.STAGE.collidepoint(m["x"], m["y"]):   # (pushed off: back next round)
+            if not m["out"] and not self.STAGE.collidepoint(m["x"], m["y"]):   # (pushed off: back next round - a miss)
                 m["out"] = True
+                self.misses[m["ti"]][m["mi"]] = True
+                self.count("fall", m["ti"])
             if m["ti"] > 0 and not m["out"] and self.rng.random() < 0.01:
                 self._ai_target(m)
         if self.rt >= self.ROUNDS[self.rnd][0]:
@@ -1378,12 +1394,14 @@ class RingDrop(_Event):
             return
         v = 0.9 + 0.14 * self.st_of(t)["speed"]
         t["vu"], t["vv"] = du / d * v, dv / d * v
+        self.count("tackle", t["ti"])
         t["safe"] = 0.0
         t["face"] = _row(du, dv)
 
     def jump(self, t):
         if self.able(t):
             t["air"], t["safe"] = 0.55, 0.0
+            self.count("jump", t["ti"])
 
     def near_corner(self, t):
         cu, cv = self.CORNER[t["ti"]]
@@ -1393,6 +1411,7 @@ class RingDrop(_Event):
         if self.able(t) and self.near_corner(t):
             t["a"] = (t["a"] + 1) % 3
             self._spawn(t)
+            self.count("switch", t["ti"])
 
     def tap(self, pos):
         me = self.tm[0]
@@ -1503,6 +1522,7 @@ class RingDrop(_Event):
                 else:
                     t["score"] = max(0, t["score"] - 10)
                 self.misses[t["ti"]][t["a"]] = True
+                self.count("fall", t["ti"])
                 self.fx.append(("ring_puff", *self.at(min(1, max(0, t["u"])), min(1, max(0, t["v"]))), 0.5))
                 t["a"] = (t["a"] + 1) % 3
                 self._spawn(t)
@@ -1590,6 +1610,7 @@ class LampJump(_Event):
             return
         h = 140 + 45 * self.st[ti][mi]["jump"]       # (Jump: how high)
         m["vy"], m["air"], m["chain"] = -math.sqrt(2 * self.G * h), True, 0
+        self.count("jump", ti)
 
     def tap(self, pos):
         for mi, m in enumerate(self.f[0]["m"]):
@@ -1679,6 +1700,7 @@ class LampJump(_Event):
                             m["stun"] = 3.2 - 0.4 * self.st[ti][k]["stamina"]   # (Stamina: back sooner)
                             m["vy"] = max(m["vy"], 0.0)
                             self.misses[ti][k] = True
+                            self.count("impede", ti)
         if self.t >= self.length:
             self.points = [min(CAP, int(fl["score"] / 3.5)) for fl in self.f]
             self.done = True
@@ -1774,6 +1796,7 @@ class DiscCatch(_Field, _Event):
         if m["air"] <= 0 and m["jcd"] <= 0 and m["faint"] <= 0 and not m["out"]:
             m["air"] = 0.3 + 0.06 * self.st[m["ti"]][m["mi"]]["jump"]   # (Jump: how long it's up)
             m["jcd"] = m["air"] + 0.25
+            self.count("jump", m["ti"])
 
     def tap(self, pos):
         for k in range(3):
@@ -1839,6 +1862,7 @@ class DiscCatch(_Field, _Event):
             if not m["out"] and not self.PIER.collidepoint(m["x"], m["y"]):   # (in the water: back in a moment - a miss)
                 m["out"], m["back"] = True, 3.0
                 self.misses[m["ti"]][m["mi"]] = True
+                self.count("fall", m["ti"])
                 self.fx.append(("disc_splash", m["x"], m["y"], 0.5))
         keep = []
         for dk in self.discs:
@@ -1908,11 +1932,13 @@ EVENTS = {"hurdle": HurdleDash, "pennant": PennantCapture, "relay": RelayRun, "b
 
 # ---------------------------------------------------------------- a course
 class AthlonState(GameState):
-    def __init__(self, game, back, course, mons, rng=None):
+    def __init__(self, game, back, course, mons, rng=None, supreme=False):
         super().__init__(game)
         from src.world import pokeathlon as pa
-        self.pa, self.back, self.course, self.rng = pa, back, course, rng or random
-        rivals = pa.rival_teams(self.rng, course)
+        self.pa, self.back, self.course, self.rng, self.supreme = pa, back, course, rng or random, supreme
+        self.tally = {}                 # (the Data Cards' counts this course: dashes, jumps, switches, taps...)
+        self.event_raw = {}             # (your own score in each event: the event records)
+        rivals = pa.rival_teams(self.rng, course, supreme=supreme)
         self.teams = [{"name": getattr(game, "player_name", None) or "You", "mons": list(mons), "events": [], "misses": [False] * 3}] + \
                      [dict(r, events=[], misses=[False] * 3) for r in rivals]
         self.stars = [[pa.stars(m) for m in t["mons"]] for t in self.teams]
@@ -1946,6 +1972,14 @@ class AthlonState(GameState):
         for ti, t in enumerate(self.teams):
             t["events"].append(self.ev.points[ti])
             t["misses"] = [a or b for a, b in zip(t["misses"], self.ev.misses[ti])]
+        key = self.order[self.k]
+        self.event_raw[key] = self.ev.raw(0)
+        first = all(self.ev.points[0] > p for p in self.ev.points[1:])
+        self.tally["event_won" if first else "event_lost"] = self.tally.get("event_won" if first else "event_lost", 0) + 1
+        if first:
+            self.tally["won_" + key] = self.tally.get("won_" + key, 0) + 1
+        self.tally["fail"] = self.tally.get("fail", 0) + sum(self.ev.misses[0])
+        self.tally["time"] = self.tally.get("time", 0) + int(self.ev.t)
         self.phase = "score"
 
     def next(self):
@@ -1956,7 +1990,8 @@ class AthlonState(GameState):
             if self.k < len(self.order):
                 self.phase = "intro"
                 return
-            self.final = self.pa.finish(self.game, self.course, self.teams)
+            self.final = self.pa.finish(self.game, self.course, self.teams, supreme=self.supreme, tally=self.tally,
+                                        event_raw=self.event_raw)
             self.phase = "final"
             return
         if self.phase == "final":
@@ -1996,11 +2031,14 @@ class AthlonState(GameState):
                 if self.btn_back.rect.collidepoint(e.pos):
                     continue
                 if self.phase == "play":
+                    self.ev.count("order")
                     self.ev.tap(e.pos)
                 else:
                     self.next()
             elif e.type == pygame.KEYDOWN:
                 if self.phase == "play":
+                    if pygame.K_1 <= e.key <= pygame.K_3:
+                        self.ev.count("order")
                     self.ev.key(e.key)
                 elif e.key in (pygame.K_RETURN, pygame.K_SPACE, pygame.K_z):
                     self.next()
@@ -2032,7 +2070,8 @@ class AthlonState(GameState):
 
     def draw(self):
         screen, f = self.game.screen, self.game.assets.fonts
-        theme.menu_background(screen, ACCENT, f"{self.pa.STAT_NAMES[self.course].upper()} COURSE", f["button"], title_x=176)
+        theme.menu_background(screen, ACCENT, f"{self.pa.STAT_NAMES[self.course].upper()} COURSE" + (" - SUPREME CUP" if self.supreme else ""),
+                              f["button"], title_x=176)
         W = self.game.width
         if self.phase == "intro":
             name = self.pa.EVENT_NAMES[self.order[self.k]]

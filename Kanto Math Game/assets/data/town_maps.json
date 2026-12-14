@@ -99890,9 +99890,8 @@
     "text": "Juice stand clerk",
     "action": "EVENT",
     "event": {
-     "lines": [
-      "Welcome to the Aprijuice stand! ...Sorry, the juicer's still on its way. Come back another day!"
-     ]
+     "world": "pokeathlon",
+     "part": "stand"
     }
    },
    {
@@ -99908,10 +99907,8 @@
     "text": "Jogger",
     "action": "EVENT",
     "event": {
-     "lines": [
-      "It's no good at battles, but nothing beats it at running, thanks to our walk every morning!",
-      "My goal is a thousand dashes! What's yours? Having a goal makes everything more fun."
-     ]
+     "world": "pokeathlon",
+     "part": "jogger"
     }
    },
    {

@@ -1089,7 +1089,7 @@ story.player_team = [mk(25), mk(155), mk(16), mk(187)]
 dome = route("POKEATHLON_DOME", "NATIONAL_PARK")
 _pa.event(dome, _door["event"], [], lambda ls: said.extend(ls))
 _pl = g.current_state
-check([r[1] for r in _pl.choices] == ["speed", "power", "skill", "stamina", "jump"], "...after: the reception's five courses")
+check([r[1] for r in _pl.choices][:5] == ["speed", "power", "skill", "stamina", "jump"], "...after: the reception's five courses")
 _pl.pick("speed")
 for _k in (0, 1, 2):
     g.current_state.pick(_k)
@@ -1135,9 +1135,9 @@ _run.stars[1:] = [[{s: 1 for s in _pa.STATS}] * 3 for _ in range(3)]
 _place, _ln = _run.play_all()
 _run.draw(); _pg.image.save(g.screen, "dev/checks/out/athlon_final.png")
 _ch = _run.teams[0]["bonus"]["challenge"]
-check(_place == 1 and story.story_flags.get("athlon_points") == 100 and "speed" in story.story_flags["athlon_medals"].get("25", [])
+check(_place == 1 and story.story_flags.get("athlon_points") == 100 + _run.teams[0]["total"] and "speed" in story.story_flags["athlon_medals"].get("25", [])
       and _ch == 75 - _pa.team_stars(story.player_team[:3]),
-      f"a win: 100 Athlete Points and a Speed Medal for each species; the Challenge bonus = 75 - the team's stars ({_ln[:2]}, {_ch})")
+      f"a win: the score + 100 Athlete Points, and a Speed Medal for each species; the Challenge bonus = 75 - the team's stars ({_ln[:2]}, {_ch})")
 check(story.story_flags["athlon_records"]["speed"] == _run.teams[0]["total"], "...and the course record")
 
 # (pictures to look at: the Bell Tower's Suicune, Ilex's Farfetch'd)
@@ -1319,6 +1319,7 @@ g.current_state.pick("stamina")
 for _k in (0, 1, 2):
     g.current_state.pick(_k)
 _run = g.current_state
+_run.stars = [[{s: _pa.species_stars(m.id)[s][0] for s in _pa.STATS} for m in t["mons"]] for t in _run.teams]   # (the species' usual stars: the day's would make it change)
 check(isinstance(_run, _pe.AthlonState) and _run.order == ["ring", "relay", "block"] and
       {t["leader"] for t in _run.teams[1:]} <= {_pa.rivals()["teams"][k]["name"] for k in range(15, 20)},
       f"the reception runs the Stamina Course: Ring Drop, Relay Run, Block Smash, against its own teams ({[t['name'] for t in _run.teams[1:]]})")
@@ -1469,4 +1470,149 @@ _place, _ln = _run.play_all()
 check(story.story_flags["athlon_records"]["jump"] == _run.teams[0]["total"] and len(_run.teams[0]["events"]) == 3,
       f"the whole Jump Course to the end: place {_place}, the course record ({_ln[:4]})")
 
+print("32) the Pokeathlon Dome's counters (12-14, HGSS: SoulSilver's own shop lists and Data Cards; Bulbapedia's Aprijuice and star rules)")
+import random as _r32
+import datetime as _dt32
+from src.world import pokeathlon as _pa
+from src.world import pokeathlon_dome as _dm
+from src.states.systems import pokeathlon_events as _pe
+johto(badges=3)
+_f = story.story_flags
+for _k in [k for k in _f if k.startswith("athlon_") or k == "apriblender"]:
+    _f.pop(_k, None)
+_f.pop("unlocked_national_dex", None)
+_sd = _dm.data()
+check(all(len(d["always"]) == 6 and len(d["national_dex"]) == 6 for d in _sd["shop"].values()) and
+      _sd["shop"]["monday"]["always"][0] == ["RED_APRICORN", 200] and ["KINGS_ROCK", 3000] in _sd["shop"]["sunday"]["always"] and
+      ["THUNDER_STONE", 2500] in _sd["shop"]["thursday"]["always"],
+      "the Athlete Shop's week from the file: six prizes a day, six more with the National Pokedex (Monday: Red Apricorn, 200)")
+check([len(s) for s in _sd["cards"]] == [6, 6, 6, 6, 3] and _sd["cards"][4][2] == [27, 9999] and
+      _sd["vending"] == [["FRESH_WATER", 200, 50], ["SODA_POP", 300, 80], ["LEMONADE", 350, 100]],
+      "...the 27 Data Cards in five sets (Card 27: 9,999 points), the vending machine's money and point prices")
+# the stars: Bulbapedia's formula
+check([_pa.to_stars(v) for v in (14, 15, 39, 40, 80, 120, -15, -40)] == [0, 1, 1, 2, 3, 4, -1, -2], "stars from the day's score: Bulbapedia's table")
+_jf = _pa.juice_factor({"flav": [30, 10, 0, 0, 0], "mild": 0})
+check(_jf["power"] == 55 and _jf["stamina"] == 15 and _jf["speed"] == -40 and _jf["skill"] == 0,
+      f"an Aprijuice: strongest x1.5 + 10, next x1.5, the weakest minus the two ({_jf})")
+check(_pa.juice_factor({"flav": [30, 10, 0, 0, 0], "mild": 255})["speed"] == -4, "...a mild one (255) takes only a tenth off")
+# the Apriblender
+_f["apriblender"] = None; _f.pop("apriblender")
+story.inventory["APRICORN_BOX"] = 1
+_b = _dm.blender(story)
+_b["mixing"], _b["steps"] = ["RED_APRICORN"] * 5, 0
+check(_dm.on_travel(g) == [] and _b["mixing"], "the Apriblender: five Red Apricorns in, still mixing after one trip")
+for _i in range(3):
+    _ln = _dm.on_travel(g)
+check(_ln and _b["flav"] == [20, 0, 0, 0, 0] and _b["uses"] == 3, f"...100 steps on (four trips): spicy 20, for three Pokemon ({_b})")
+_j = {"flav": [0] * 5, "mild": 50}
+_dm.mix(_j, "BLK_APRICORN", _r32.Random(1)); _dm.mix(_j, "WHT_APRICORN")
+check(_j["flav"] == [0, 0, 0, 0, 0], f"...a Black Apricorn: +2 to every flavour; a White one -2 to all ({_j})")
+_j = {"flav": [20, 20, 0, 0, 0], "mild": 50}
+_dm.mix(_j, "BLU_APRICORN")
+check(_j["flav"][2] == 4 and _j["mild"] == 40, f"...raising a flavour that isn't one of the two strongest: 10 less mild ({_j})")
+_j = {"flav": [63, 37, 0, 0, 0], "mild": 0}
+_dm.mix(_j, "BLU_APRICORN")
+check(sum(_j["flav"]) == 100 and _j["flav"][2] == 4 and _j["flav"][0] == 59, f"...past 100: the strongest flavour not raised is cut back ({_j})")
+_pk = mk(25); _pk.nature = "BASHFUL"; _pk.__dict__.pop("aprijuice", None)
+_day = _dt32.date(2026, 12, 14)
+_before = _pa.stars(_pk, _day)
+_lines = _dm.feed(story, _pk)
+_after = _pa.stars(_pk, _day)
+check(_pk.__dict__["aprijuice"]["flav"][0] == 20 and _b["uses"] == 2 and _after["power"] >= _before["power"],
+      f"...a Pikachu drinks it, two left: its Power goes up ({_before['power']} -> {_after['power']} stars)")
+_with = _pa.score_of(_pk, "power", _day)
+_jj = _pk.__dict__.pop("aprijuice")
+_without = _pa.score_of(_pk, "power", _day)
+_pk.__dict__["aprijuice"] = _jj
+check(_with - _without == 40, f"...exactly floor(20 x 1.5) + 10 more on Power ({_without} -> {_with})")
+# Athlete Points from the score; the Supreme Cup's 300
+_teams = [{"name": "You", "mons": [mk(25)] * 3, "events": [100, 100, 100], "misses": [False] * 3},
+          {"name": "A", "mons": [mk(25)] * 3, "events": [10, 10, 10], "misses": [True] * 3}]
+_f["athlon_points"] = 0
+_place, _ln = _pa.finish(g, "speed", [dict(t) for t in _teams])
+_tot = 300 + _pa.challenge_bonus([mk(25)] * 3) + 30
+check(_place == 1 and _f["athlon_points"] == _tot + 100, f"your score becomes Athlete Points, +100 for a win ({_f['athlon_points']})")
+_place, _ln = _pa.finish(g, "speed", [dict(t) for t in _teams], supreme=True)
+check(_f["athlon_points"] == 2 * _tot + 400, "...+300 in the Supreme Cup")
+_lose = [dict(_teams[1], name="You"), dict(_teams[0], name="A")]
+_p0 = _f["athlon_points"]
+_place, _ln = _pa.finish(g, "speed", _lose)
+check(_place == 2 and _f["athlon_points"] == _p0 + _lose[0]["total"] and _f["athlon_losses"] == 1, "...and even last place's score counts")
+# the Athlete Shop
+_f["athlon_points"] = 5000
+_mon = _dt32.date(2026, 12, 14)
+from src.states.systems import pokedex as _pdx
+_real_nd = _pdx.has_national_dex
+_pdx.has_national_dex = lambda st: bool(st.story_flags.get("unlocked_national_dex"))   # (the test save has two regional Pokedexes)
+check(len(_dm.todays_prizes(story, _mon)) == 6 and _dm.todays_prizes(story, _mon)[0] == ("RED_APRICORN", 200), "the Athlete Shop on a Monday: its six")
+_red = story.inventory.get("RED_APRICORN", 0)
+_ln1 = _dm.buy_prize(story, 0, _mon); _ln2 = _dm.buy_prize(story, 0, _mon)
+check(story.inventory["RED_APRICORN"] == _red + 1 and _f["athlon_points"] == 4800 and "sold out" in _ln2[0],
+      "...a prize for its points, once a day")
+_dm.buy_prize(story, 0, _mon + _dt32.timedelta(days=7))
+check(story.inventory["RED_APRICORN"] == _red + 2, "...and again next Monday")
+_f["unlocked_national_dex"] = True
+check(len(_dm.todays_prizes(story, _mon)) == 12 and _dm.todays_prizes(story, _mon)[7] == ("KINGS_ROCK", 3000), "...twelve with the National Pokedex")
+_f.pop("unlocked_national_dex", None)
+_pdx.has_national_dex = _real_nd
+# the vending machine
+_money = story.money = 1000
+_ln = _dm.buy_drink(story, 1, False); _ln2 = _dm.buy_drink(story, 2, True)
+check(story.money == 700 and _f["athlon_points"] == 4500 and "Clang" in _ln[0], "the vending machine: Soda Pop for $300, Lemonade for 100 points")
+# Data Cards
+_f["athlon_points"] = 20000
+_left, _why = _dm.card_on_sale(story, _mon)
+for _c, _p in _left:
+    _dm.buy_card(story, _c, _mon)
+_l2, _w2 = _dm.card_on_sale(story, _mon)
+_l3, _w3 = _dm.card_on_sale(story, _mon + _dt32.timedelta(days=1))
+check([c for c, _p in _left] == [1, 2, 3, 4, 5, 6] and _f["athlon_points"] == 20000 - 4000 and _w2 == "later" and
+      [c for c, _p in _l3] == [7, 8, 9, 10, 11, 12], "Data Cards: the first six; then sold out till tomorrow, when the next six come")
+_f["athlon_tally"] = {"dash": 1000, "jump": 12, "time": 3725}
+check(_dm.card_value(story, 3) == "1000" and _dm.card_value(story, 1) == str(_f.get("athlon_wins", 0)) and _dm.card_value(story, 27) == "1:02:05",
+      "...the monitor: what each card counts")
+# the jogger
+_rc = story.inventory.get("RARE_CANDY", 0)
+said.clear()
+_dm.jogger(type("S", (), {"game": g})(), lambda ls: said.extend(ls))
+check(story.inventory["RARE_CANDY"] == _rc + 3 and _f.get("athlon_jogger_candy"), "the jogger outside: 1,000 dashes, three Rare Candies")
+# the Supreme Cup
+_pdx.has_national_dex = lambda st: bool(st.story_flags.get("unlocked_national_dex"))
+check(not _pa.supreme_open(story), "the Supreme Cup: shut before the National Pokedex and the ten records")
+_f["unlocked_national_dex"] = True
+_f["athlon_event_best"] = {k: (v - 1 if k == "hurdle" else v + 1) for k, v in _pa.FIRST_RECORDS.items()}
+_f["athlon_event_best"]["goal"] = 3
+check(not _pa.supreme_open(story) and len(_pa.records_beaten(story)) == 9, "...a record tied isn't beaten")
+_f["athlon_event_best"]["goal"] = 4
+check(_pa.supreme_open(story), "...open with all ten beaten")
+_pdx.has_national_dex = _real_nd
+story.player_team = [mk(123), mk(25), mk(166), mk(22)]
+_run = _pe.AthlonState(g, route("POKEATHLON_DOME", "NATIONAL_PARK"), "jump", story.player_team[:3], rng=_r32.Random(3), supreme=True)
+_rv = _pa.rivals()
+_sup = {_rv["teams"][_rv["courses"]["jump"] * _rv["per_course"] + _rv["supreme"] + k]["name"] for k in range(_rv["per_course"])}
+check({t["leader"] for t in _run.teams[1:]} <= _sup, f"...its own harder teams ({[t['name'] for t in _run.teams[1:]]})")
+_f["athlon_tally"] = {}
+_place, _ln = _run.play_all()
+_t = _f["athlon_tally"]
+check(_t.get("jump", 0) > 0 and _t.get("time", 0) >= 120 and _t.get("event_won", 0) + _t.get("event_lost", 0) == 3 and
+      set(_f["athlon_event_best"]) >= {"lamp", "disc", "hurdle"},
+      f"a course counts for the Data Cards: jumps, time, events won and lost ({_t})")
+# the stand and the reception
+story.inventory["APRICORN_BOX"] = 0
+_f.pop("apriblender", None)
+said.clear()
+_dm.stand(type("S", (), {"game": g})(), lambda ls: said.extend(ls))
+check("apriblender" not in _f and any("carry" in l for l in said), "the Aprijuice stand: no Apricorn Box, no Apriblender")
+story.inventory["APRICORN_BOX"] = 1
+said.clear()
+_dm.stand(type("S", (), {"game": g})(), lambda ls: said.extend(ls))
+check("apriblender" in _f and any("Apriblender" in l for l in said), "...with it: the Apriblender")
+dome = route("POKEATHLON_DOME", "NATIONAL_PARK")
+_door = next(o for o in g.loader.area_data["STORY_PROGRESSION"]["POKEATHLON_DOME"]["explore_options"] if o.get("door") == "dome")
+_pa.event(dome, _door["event"], [], lambda ls: None)
+_rows = [v for _l, v in getattr(g.current_state, "choices", [])]
+g.current_state.pick("shop")
+check({"shop", "vending", "cards", "monitor"} <= set(_rows) and "ATHLETE SHOP" in str(getattr(g.current_state, "title", "")),
+      f"the reception: the courses, the Athlete Shop, the vending machine, the Data Cards and the monitor ({getattr(g.current_state, 'title', '')})")
+frames(2); pygame.image.save(g.screen, "dev/checks/out/athlon_shop.png")
 print(f"##### {fails} failures")
