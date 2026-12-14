@@ -76,6 +76,159 @@
     ]
   },
   "figures": {
+    "ORRE_SAFARI_ZONE:SCEPTILITE": {
+      "item": "SCEPTILITE"
+    },
+    "ORRE_SAFARI_ZONE:HOUSE SELLER": {
+      "sheet": "orre_npc_07.png"
+    },
+    "ORRE_SAFARI_ZONE:EVOLUTION SHOP": {
+      "sheet": "orre_npc_15.png"
+    },
+    "ORRE_SAFARI_ZONE:TRADE HELPER": {
+      "sheet": "orre_npc_06.png"
+    },
+    "ORRE_SAFARI_ZONE:MOLTRES": {
+      "sheet": "orre_pokemon_moltres.png"
+    },
+    "ORRE_SAFARI_ZONE:CAMERUPTITE": {
+      "item": "CAMERUPTITE"
+    },
+    "ORRE_SAFARI_ZONE:ZAPDOS": {
+      "sheet": "orre_pokemon_zapdos.png"
+    },
+    "ORRE_SAFARI_ZONE:REGIELEKI": {
+      "sheet": "orre_pokemon_regieleki.png"
+    },
+    "ORRE_SAFARI_ZONE:RESEARCH NOTES": {
+      "draw": "none"
+    },
+    "ORRE_SAFARI_ZONE:LATIAS": {
+      "sheet": "orre_pokemon_latias.png"
+    },
+    "ORRE_SAFARI_ZONE:LATIOS": {
+      "sheet": "orre_pokemon_latios.png"
+    },
+    "ORRE_SAFARI_ZONE:REGIDRAGO": {
+      "sheet": "orre_pokemon_regidrago.png"
+    },
+    "ORRE_SAFARI_ZONE:SUDOWOODO": {
+      "sheet": "orre_pokemon_sudowoodo.png"
+    },
+    "ORRE_SAFARI_ZONE:OTHER SUDOWOODO": {
+      "sheet": "orre_pokemon_sudowoodo.png"
+    },
+    "ORRE_SAFARI_ZONE:LATIASITE": {
+      "item": "LATIASITE"
+    },
+    "ORRE_SAFARI_ZONE:LATIOSITE": {
+      "item": "LATIOSITE"
+    },
+    "ORRE_SAFARI_ZONE:ARTICUNO": {
+      "sheet": "orre_pokemon_articuno.png"
+    },
+    "ORRE_SAFARI_ZONE:KING'S ROCK": {
+      "item": "KINGS_ROCK"
+    },
+    "ORRE_SAFARI_ZONE:DEEP SEA TOOTH": {
+      "item": "DEEP_SEA_TOOTH"
+    },
+    "ORRE_SAFARI_ZONE:DEEP SEA SCALE": {
+      "item": "DEEP_SEA_SCALE"
+    },
+    "ORRE_SAFARI_ZONE:REGICE": {
+      "sheet": "orre_pokemon_regice.png"
+    },
+    "ORRE_SAFARI_ZONE:REGIROCK": {
+      "sheet": "orre_pokemon_regirock.png"
+    },
+    "ORRE_SAFARI_ZONE:STEELIXITE": {
+      "item": "STEELIXITE"
+    },
+    "ORRE_SAFARI_ZONE:AERODACTYL": {
+      "sheet": "orre_pokemon_fossil_aero.png"
+    },
+    "ORRE_SAFARI_ZONE:REGISTEEL": {
+      "sheet": "orre_pokemon_registeel.png"
+    },
+    "ORRE_SAFARI_ZONE:AGGRONITE": {
+      "item": "AGGRONITE"
+    },
+    "ORRE_SAFARI_ZONE:METAGROSSITE": {
+      "item": "METAGROSSITE"
+    },
+    "ORRE_SAFARI_ZONE:AREA 2 SIGN": {
+      "draw": "none"
+    },
+    "ORRE_SAFARI_ZONE:RUIN SIGN": {
+      "draw": "none"
+    },
+    "ORRE_SAFARI_ZONE:PINSIRITE": {
+      "item": "PINSIRITE"
+    },
+    "ORRE_SAFARI_ZONE:WAILMER FISHERMAN": {
+      "sheet": "orre_trainer_fisherman.png"
+    },
+    "ORRE_SAFARI_ZONE:AREA 3 SIGN": {
+      "draw": "none"
+    },
+    "ORRE_SAFARI_ZONE:SEAFOAM CAVE SIGN": {
+      "draw": "none"
+    },
+    "ORRE_SAFARI_ZONE:ICE CAVE SIGN": {
+      "draw": "none"
+    },
+    "ORRE_SAFARI_ZONE:ROCK CAVE SIGN": {
+      "draw": "none"
+    },
+    "ORRE_SAFARI_ZONE:SWAMPERTITE": {
+      "item": "SWAMPERTITE"
+    },
+    "ORRE_SAFARI_ZONE:MAGIKARP SELLER": {
+      "sheet": "orre_trainer_fisherman.png"
+    },
+    "ORRE_SAFARI_ZONE:RUIN 1F SIGN": {
+      "draw": "none"
+    },
+    "ORRE_SAFARI_ZONE:RUIN 2F SIGN": {
+      "draw": "none"
+    },
+    "ORRE_SAFARI_ZONE:RUIN 3F SIGN": {
+      "draw": "none"
+    },
+    "ORRE_SAFARI_ZONE:JIRACHI": {
+      "sheet": "orre_pokemon_jirachi.png"
+    },
+    "ORRE_SAFARI_ZONE:RUIN B1F SIGN": {
+      "draw": "none"
+    },
+    "ORRE_SAFARI_ZONE:LICK TUTOR": {
+      "sheet": "orre_trainer_burglar.png"
+    },
+    "ORRE_SAFARI_ZONE:LICKITUNG": {
+      "sheet": "orre_pokemon_19.png"
+    },
+    "ORRE_SAFARI_ZONE:SAFARI GUIDE": {
+      "draw": "none"
+    },
+    "ORRE_SAFARI_ZONE:AREA 1 SIGN": {
+      "draw": "none"
+    },
+    "ORRE_SAFARI_ZONE:SAFARI BALL SHOP": {
+      "sheet": "orre_npc_15.png"
+    },
+    "ORRE_SAFARI_ZONE:BABY SELLER": {
+      "sheet": "orre_npc_04.png"
+    },
+    "ORRE_SAFARI_ZONE:SMEARGLE SELLER": {
+      "sheet": "orre_npc_06.png"
+    },
+    "ORRE_SAFARI_GATE:Safari Desk": {
+      "sheet": "orre_npc_07.png"
+    },
+    "ORRE_SAFARI_GATE:Safari Visitor": {
+      "sheet": "orre_npc_06.png"
+    },
     "ORRE_BATTLE_FRONTIER:ARENA REFEREE (ENDLESS)": {
       "sheet": "orre_npc_23.png"
     },
