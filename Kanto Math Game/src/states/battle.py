@@ -1342,6 +1342,9 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         return _noble.menu_buttons(self)
 
     def _open_bag(self):
+        if getattr(self, "battle_options", {}).get("no_bag"):   # (a "no_bag" battle: no items - the fan game's Kaizo House, Orre G7b 12-14)
+            self.show_message(["Items can't be used in this battle!"], callback=self.return_to_menu)
+            return
         from src.states.systems import BagState
         self.game.change_state(BagState(self.game, self, context="battle"))
 

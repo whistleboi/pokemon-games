@@ -233628,8 +233628,8 @@
      "ccccccccccc",
      "ccccccccccc",
      "cmcccmmc..c",
-     "c.ccccmc..c",
-     "c.cccccc..c",
+     "c.ccNcmc..c",
+     "c.ccmccc..c",
      "c.........c",
      "c.N....N..c",
      "c...v.....c",
@@ -233730,6 +233730,10 @@
      }
     },
     "people": [
+     {
+      "text": "Prize clerk",
+      "action": "PRIZES"
+     },
      {
       "text": "Hidden Power man",
       "action": "EVENT",
@@ -316244,7 +316248,7 @@
    "ccccccsssscc7cccssssssssss|ssccc",
    "ccccccssXscc7cccssssssssss|ssccc",
    "ccccccssssccssccccccccc7cc|ccccc",
-   "ccccccssssccssccc.ccccc7cc|cckkc",
+   "ccccccssssccssccc1ccccc7cc|cckkc",
    "cccsssssssccsssssssssssscc|cckkc",
    "cccsssssssccccccsskssssscc|cckkc",
    "cccsssssssccccccsssssssscc|cckkc",
@@ -317136,13 +317140,115 @@
       10
      ]
     }
+   },
+   "regi_ruins": {
+    "theme": "cave",
+    "art": [
+     "ccccccccccccccc",
+     "cccccccNccccccc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc.....v.....cc"
+    ],
+    "exits": {
+     "v": "OUT:17,19"
+    },
+    "buildings": {},
+    "roofs": {
+     "_look": {
+      "floor": [
+       150,
+       120,
+       90
+      ],
+      "wall": [
+       96,
+       74,
+       58
+      ]
+     },
+     "_picture": {
+      "f": "pt_ground/D35R0106.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_models": true,
+     "_objects": [
+      {
+       "k": "pt:61_470",
+       "at": [
+        7.5,
+        1.0
+       ]
+      }
+     ]
+    },
+    "title": "Rock Peak Ruins",
+    "step_events": {
+     "7,7": {
+      "world": "regi_ruins",
+      "ruin": "ROCK",
+      "dot": 0
+     },
+     "5,9": {
+      "world": "regi_ruins",
+      "ruin": "ROCK",
+      "dot": 1
+     },
+     "9,9": {
+      "world": "regi_ruins",
+      "ruin": "ROCK",
+      "dot": 2
+     },
+     "5,5": {
+      "world": "regi_ruins",
+      "ruin": "ROCK",
+      "dot": 3
+     },
+     "9,5": {
+      "world": "regi_ruins",
+      "ruin": "ROCK",
+      "dot": 4
+     },
+     "5,7": {
+      "world": "regi_ruins",
+      "ruin": "ROCK",
+      "dot": 5
+     },
+     "9,7": {
+      "world": "regi_ruins",
+      "ruin": "ROCK",
+      "dot": 6
+     }
+    },
+    "people": [
+     {
+      "text": "Ancient statue",
+      "action": "EVENT",
+      "event": {
+       "world": "regi_ruins",
+       "ruin": "ROCK"
+      }
+     }
+    ]
    }
   },
   "inside": {
    "21,35": "house_0201",
    "7,65": "house_0301",
    "5,9": "gate_226",
-   "5,10": "gate_226"
+   "5,10": "gate_226",
+   "17,19": "regi_ruins"
   },
   "berry_soil": [
    [
@@ -331086,7 +331192,7 @@
     "art": [
      "ccccccccccccccccccc",
      "ccccccccccccccccccc",
-     "ccccccccccccccc.ccc",
+     "ccccccccccccccc1ccc",
      "cc............r.rcc",
      "ccn..............cc",
      "cc...............cc",
@@ -331129,6 +331235,9 @@
     },
     "hidden": {
      "14,3": "YELLOW_SHARD"
+    },
+    "inside": {
+     "15,2": "regi_ruins"
     }
    }
   ],
@@ -331177,7 +331286,110 @@
   "fog": "defog",
   "fog_floors": [
    8
-  ]
+  ],
+  "rooms": {
+   "regi_ruins": {
+    "theme": "cave",
+    "art": [
+     "ccccccccccccccc",
+     "cccccccNccccccc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc.....v.....cc"
+    ],
+    "exits": {
+     "v": "OUT:15,2"
+    },
+    "buildings": {},
+    "roofs": {
+     "_look": {
+      "floor": [
+       150,
+       170,
+       190
+      ],
+      "wall": [
+       82,
+       98,
+       120
+      ]
+     },
+     "_picture": {
+      "f": "pt_ground/D35R0104.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_models": true,
+     "_objects": [
+      {
+       "k": "pt:61_470",
+       "at": [
+        7.5,
+        1.0
+       ]
+      }
+     ]
+    },
+    "title": "Iceberg Ruins",
+    "step_events": {
+     "7,9": {
+      "world": "regi_ruins",
+      "ruin": "ICE",
+      "dot": 0
+     },
+     "7,7": {
+      "world": "regi_ruins",
+      "ruin": "ICE",
+      "dot": 1
+     },
+     "7,5": {
+      "world": "regi_ruins",
+      "ruin": "ICE",
+      "dot": 2
+     },
+     "5,7": {
+      "world": "regi_ruins",
+      "ruin": "ICE",
+      "dot": 3
+     },
+     "3,7": {
+      "world": "regi_ruins",
+      "ruin": "ICE",
+      "dot": 4
+     },
+     "9,7": {
+      "world": "regi_ruins",
+      "ruin": "ICE",
+      "dot": 5
+     },
+     "11,7": {
+      "world": "regi_ruins",
+      "ruin": "ICE",
+      "dot": 6
+     }
+    },
+    "people": [
+     {
+      "text": "Ancient statue",
+      "action": "EVENT",
+      "event": {
+       "world": "regi_ruins",
+       "ruin": "ICE"
+      }
+     }
+    ]
+   }
+  }
  },
  "SPEAR_PILLAR": {
   "floors": [
@@ -342436,7 +342648,7 @@
    {
     "art": [
      "ccccccccccccccccccc",
-     "cccccccccccccc.cccc",
+     "cccccccccccccc1cccc",
      "cc...............cc",
      "cc...............cc",
      "cc....ccccccc....cc",
@@ -342506,7 +342718,10 @@
     },
     "people": [
      "SHINY STONE"
-    ]
+    ],
+    "inside": {
+     "14,1": "regi_ruins"
+    }
    },
    {
     "art": [
@@ -342990,6 +343205,109 @@
   },
   "buildings": {
    "A": "house"
+  },
+  "rooms": {
+   "regi_ruins": {
+    "theme": "cave",
+    "art": [
+     "ccccccccccccccc",
+     "cccccccNccccccc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc.....v.....cc"
+    ],
+    "exits": {
+     "v": "OUT:14,1"
+    },
+    "buildings": {},
+    "roofs": {
+     "_look": {
+      "floor": [
+       120,
+       120,
+       130
+      ],
+      "wall": [
+       80,
+       80,
+       92
+      ]
+     },
+     "_picture": {
+      "f": "pt_ground/D35R0102.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_models": true,
+     "_objects": [
+      {
+       "k": "pt:61_470",
+       "at": [
+        7.5,
+        1.0
+       ]
+      }
+     ]
+    },
+    "title": "Iron Ruins",
+    "step_events": {
+     "7,7": {
+      "world": "regi_ruins",
+      "ruin": "STEEL",
+      "dot": 0
+     },
+     "5,5": {
+      "world": "regi_ruins",
+      "ruin": "STEEL",
+      "dot": 1
+     },
+     "9,5": {
+      "world": "regi_ruins",
+      "ruin": "STEEL",
+      "dot": 2
+     },
+     "4,7": {
+      "world": "regi_ruins",
+      "ruin": "STEEL",
+      "dot": 3
+     },
+     "10,7": {
+      "world": "regi_ruins",
+      "ruin": "STEEL",
+      "dot": 4
+     },
+     "5,9": {
+      "world": "regi_ruins",
+      "ruin": "STEEL",
+      "dot": 5
+     },
+     "9,9": {
+      "world": "regi_ruins",
+      "ruin": "STEEL",
+      "dot": 6
+     }
+    },
+    "people": [
+     {
+      "text": "Ancient statue",
+      "action": "EVENT",
+      "event": {
+       "world": "regi_ruins",
+       "ruin": "STEEL"
+      }
+     }
+    ]
+   }
   }
  },
  "SNOWPOINT_TEMPLE": {
@@ -372771,7 +373089,7 @@
      "ccc..ccccccccccccccccccccccccccc",
      "ccc..ccccccccccccccccccccccccccc",
      "ccc..ccccccccccccccccccccccccccc",
-     "ccc..cccccccccccccc1cccccccccccc",
+     "ccc..cccccccccccccc1cccccc1ccccc",
      "ccc..cccccccccc..c.......c....cc",
      "ccc..ccccccccc................cc",
      "ccc..ccccccccc................cc",
@@ -372800,6 +373118,11 @@
       2,
       4,
       8
+     ],
+     "26,5": [
+      4,
+      7,
+      11
      ],
      "19,5": [
       3,
@@ -373007,13 +373330,868 @@
       ]
      }
     ]
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "ccccccc1cccccccc",
+     "c..............c",
+     "c..............c",
+     "c......Ncc.....c",
+     "c.......cc.....c",
+     "c..............c",
+     "cc............cc",
+     "c..............c",
+     "c..............c",
+     "c..............c",
+     "ccccccc11ccccccc",
+     "cccccccccccccccc"
+    ],
+    "exits": {},
+    "links": {
+     "7,11": [
+      0,
+      26,
+      5
+     ],
+     "8,11": [
+      0,
+      26,
+      5
+     ],
+     "7,1": [
+      5,
+      0,
+      15
+     ]
+    },
+    "parts": true,
+    "people": [
+     {
+      "text": "KAIZO FIELD MOVES",
+      "action": "EVENT",
+      "color": "GOLD",
+      "event": {
+       "lines": [
+        "This is the Kaizo House. Six rooms, six trainers, and not one of them plays fair.",
+        "Every trainer fights you as you walk in - two at a time, at your best Pokemon's level and then some. No Bag.",
+        "Lose once and you start over from the first room. Watch your step, too: some floors bite.",
+        "You'll need these to get through. Want one taught?"
+       ],
+       "tutor": {
+        "choices": [
+         "CUT",
+         "STRENGTH",
+         "SURF",
+         "WATERFALL",
+         "ROCK-SMASH",
+         "DIVE"
+        ]
+       }
+      }
+     }
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/4.png",
+      "at": [
+       2,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/4.png",
+      "at": [
+       2,
+       0
+      ],
+      "size": [
+       16,
+       13
+      ]
+     }
+    ],
+    "scenes": [
+     {
+      "who": "KAIZO FIELD MOVES",
+      "trigger": "enter",
+      "every": true,
+      "condition": [
+       "world:orre_kaizo:prize"
+      ],
+      "lines": [
+       "You beat all six rooms of the Kaizo House?! Nobody's done that in years!",
+       "Here - it's yours. It's been waiting for someone like you."
+      ],
+      "event": {
+       "world": "orre_kaizo",
+       "kaizo": "prize"
+      }
+     }
+    ]
+   },
+   {
+    "art": [
+     "cccccccccccccccccccc",
+     "cccccccccccccccccc1c",
+     "....................",
+     "......cccc2ccccccccc",
+     "ccccccc....c..c.c...",
+     "..c.....cc.c..c.c.c.",
+     "..c.c.ccc..c..c.c.c.",
+     "c.c.c.c...cc..c.c.c.",
+     "..ccccc1ccc...c.c.c.",
+     "...c......1.c.c.c.c.",
+     ".c.c.ccc.cc.c.c.c.c.",
+     ".c.c.c.c.cc.c.c.c.c.",
+     ".c.c1c.c....c.....c.",
+     "N..ccc.cccccccccccc.",
+     "....................",
+     "11cccccccccccccccccc",
+     "cccccccccccccccccccc"
+    ],
+    "exits": {},
+    "links": {
+     "10,9": [
+      5,
+      0,
+      15
+     ],
+     "1,15": [
+      4,
+      7,
+      1
+     ],
+     "7,8": [
+      5,
+      0,
+      15
+     ],
+     "0,15": [
+      4,
+      7,
+      1
+     ],
+     "4,12": [
+      5,
+      7,
+      8
+     ],
+     "18,1": [
+      6,
+      0,
+      15
+     ]
+    },
+    "parts": true,
+    "people": [
+     {
+      "text": "CHANNELER LIZ",
+      "action": "EVENT",
+      "event": {
+       "world": "orre_kaizo",
+       "kaizo": "room",
+       "room": 1
+      }
+     }
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/5.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/5.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       20,
+       17
+      ]
+     }
+    ],
+    "scenes": [
+     {
+      "who": "CHANNELER LIZ",
+      "trigger": "enter",
+      "every": true,
+      "condition": [
+       "world:orre_kaizo:room1"
+      ],
+      "event": {
+       "world": "orre_kaizo",
+       "kaizo": "room",
+       "room": 1
+      }
+     },
+     {
+      "trigger": {
+       "zone": [
+        16,
+        12,
+        16,
+        12
+       ]
+      },
+      "cast": [],
+      "every": true,
+      "condition": [
+       "world:orre_kaizo:trap:regirock"
+      ],
+      "event": {
+       "world": "orre_kaizo",
+       "kaizo": "trap",
+       "trap": "regirock"
+      }
+     },
+     {
+      "trigger": {
+       "zone": [
+        4,
+        14,
+        4,
+        14
+       ]
+      },
+      "cast": [],
+      "every": true,
+      "condition": [
+       "world:orre_kaizo:trap:registeel"
+      ],
+      "event": {
+       "world": "orre_kaizo",
+       "kaizo": "trap",
+       "trap": "registeel"
+      }
+     }
+    ]
+   },
+   {
+    "art": [
+     "cccccccccccccccccccc",
+     "cccccccccccccccccc1c",
+     "cc...c..c..c........",
+     "cc...c..c..c........",
+     "....................",
+     ".....c..c..c..c.....",
+     ".c..cc..cccccccccc..",
+     ".ccccc........cccc..",
+     ".....c........c.....",
+     ".....c........c.....",
+     "ccc..cccc..cccc..ccc",
+     "cccccccccbbcccc..ccc",
+     "..............c.....",
+     "N.............c.....",
+     "..............c.....",
+     "11cccccccccccccccccc",
+     "cccccccccccccccccccc"
+    ],
+    "exits": {},
+    "links": {
+     "18,1": [
+      7,
+      0,
+      14
+     ],
+     "1,15": [
+      5,
+      18,
+      1
+     ],
+     "0,15": [
+      5,
+      18,
+      1
+     ]
+    },
+    "parts": true,
+    "people": [
+     {
+      "text": "POKEMANIAC GLAZ",
+      "action": "EVENT",
+      "event": {
+       "world": "orre_kaizo",
+       "kaizo": "room",
+       "room": 2
+      }
+     }
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/6.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/6.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       20,
+       17
+      ]
+     }
+    ],
+    "scenes": [
+     {
+      "who": "POKEMANIAC GLAZ",
+      "trigger": "enter",
+      "every": true,
+      "condition": [
+       "world:orre_kaizo:room2"
+      ],
+      "event": {
+       "world": "orre_kaizo",
+       "kaizo": "room",
+       "room": 2
+      }
+     },
+     {
+      "trigger": {
+       "zone": [
+        6,
+        6,
+        7,
+        6
+       ]
+      },
+      "cast": [],
+      "every": true,
+      "condition": [
+       "world:orre_kaizo:trap:regieleki"
+      ],
+      "event": {
+       "world": "orre_kaizo",
+       "kaizo": "trap",
+       "trap": "regieleki"
+      }
+     }
+    ]
+   },
+   {
+    "art": [
+     "cccccccccccccccccccc",
+     "cccccccccccccccccc1c",
+     "....................",
+     "....................",
+     "....................",
+     "....................",
+     "cccccccccc.ccccccccc",
+     "oooooooooooooooooooo",
+     "oooooooooooooooooooo",
+     "cccccccccc.ccccccccc",
+     "....................",
+     "....................",
+     "N...................",
+     "....................",
+     "11cccccccccccccccccc",
+     "cccccccccccccccccccc"
+    ],
+    "exits": {},
+    "links": {
+     "18,1": [
+      8,
+      0,
+      14
+     ],
+     "0,14": [
+      6,
+      18,
+      1
+     ],
+     "1,14": [
+      6,
+      18,
+      1
+     ]
+    },
+    "parts": true,
+    "people": [
+     {
+      "text": "FISHERMAN HIDEZ",
+      "action": "EVENT",
+      "event": {
+       "world": "orre_kaizo",
+       "kaizo": "room",
+       "room": 3
+      }
+     }
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/7.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/7.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       20,
+       16
+      ]
+     }
+    ],
+    "scenes": [
+     {
+      "who": "FISHERMAN HIDEZ",
+      "trigger": "enter",
+      "every": true,
+      "condition": [
+       "world:orre_kaizo:room3"
+      ],
+      "event": {
+       "world": "orre_kaizo",
+       "kaizo": "room",
+       "room": 3
+      }
+     },
+     {
+      "trigger": {
+       "zone": [
+        10,
+        7,
+        10,
+        7
+       ]
+      },
+      "cast": [],
+      "every": true,
+      "condition": [
+       "world:orre_kaizo:trap:wailord"
+      ],
+      "event": {
+       "world": "orre_kaizo",
+       "kaizo": "trap",
+       "trap": "wailord"
+      }
+     }
+    ]
+   },
+   {
+    "art": [
+     "cccccccccccccccccccc",
+     "cccccccccooccccccc1c",
+     "cccccccccoo.........",
+     "cccccccccoo.........",
+     "cccccccccoo.........",
+     "cccccccccoo.........",
+     "cccccccccoo.........",
+     "cccccccccooccccccccc",
+     "ccccccccc$$ccccccccc",
+     ".....cccc$$ccccccccc",
+     ".....ccccooccccccccc",
+     ".....ccccooccccccccc",
+     "N...oooooooccccccccc",
+     "....oocccccccccccccc",
+     "11cccccccccccccccccc",
+     "cccccccccccccccccccc"
+    ],
+    "exits": {},
+    "links": {
+     "18,1": [
+      9,
+      0,
+      15
+     ],
+     "0,14": [
+      7,
+      18,
+      1
+     ],
+     "1,14": [
+      7,
+      18,
+      1
+     ]
+    },
+    "parts": true,
+    "people": [
+     {
+      "text": "HIKER MANNI",
+      "action": "EVENT",
+      "event": {
+       "world": "orre_kaizo",
+       "kaizo": "room",
+       "room": 4
+      }
+     }
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/8.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/8.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       20,
+       16
+      ]
+     }
+    ],
+    "scenes": [
+     {
+      "who": "HIKER MANNI",
+      "trigger": "enter",
+      "every": true,
+      "condition": [
+       "world:orre_kaizo:room4"
+      ],
+      "event": {
+       "world": "orre_kaizo",
+       "kaizo": "room",
+       "room": 4
+      }
+     },
+     {
+      "trigger": {
+       "zone": [
+        7,
+        12,
+        7,
+        12
+       ]
+      },
+      "cast": [],
+      "every": true,
+      "condition": [
+       "world:orre_kaizo:trap:tentacruel"
+      ],
+      "event": {
+       "world": "orre_kaizo",
+       "kaizo": "trap",
+       "trap": "tentacruel"
+      }
+     }
+    ]
+   },
+   {
+    "art": [
+     "cccccccccccccccccccc",
+     "cccccccccccccccccc1c",
+     "....................",
+     "......cccc0ccccccccc",
+     "ccccccc....c..c.c...",
+     "..c.....cc.c..c.c.c.",
+     "..c.c.ccc..c..c.c.c.",
+     "c.c.c.c...cc..c.c.c.",
+     "..ccccc.ccc...c.c.c.",
+     "...c........c.c.c.c.",
+     ".c.c.ccc.cc.c.c.c.c.",
+     ".c.c.c.c.cc.c.c.c.c.",
+     ".c.c.c.c....c.....c.",
+     "N..ccc.cccccccccccc.",
+     "....................",
+     "11cccccccccccccccccc",
+     "cccccccccccccccccccc"
+    ],
+    "exits": {},
+    "links": {
+     "1,15": [
+      8,
+      18,
+      1
+     ],
+     "0,15": [
+      8,
+      18,
+      1
+     ],
+     "18,1": [
+      10,
+      0,
+      15
+     ]
+    },
+    "parts": true,
+    "people": [
+     {
+      "text": "PSYCHIC TEL",
+      "action": "EVENT",
+      "event": {
+       "world": "orre_kaizo",
+       "kaizo": "room",
+       "room": 5
+      }
+     }
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/9.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/9.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       20,
+       17
+      ]
+     }
+    ],
+    "scenes": [
+     {
+      "who": "PSYCHIC TEL",
+      "trigger": "enter",
+      "every": true,
+      "condition": [
+       "world:orre_kaizo:room5"
+      ],
+      "event": {
+       "world": "orre_kaizo",
+       "kaizo": "room",
+       "room": 5
+      }
+     },
+     {
+      "trigger": {
+       "zone": [
+        7,
+        9,
+        7,
+        9
+       ]
+      },
+      "cast": [],
+      "every": true,
+      "condition": [
+       "world:orre_kaizo:trap:kangaskhan"
+      ],
+      "event": {
+       "world": "orre_kaizo",
+       "kaizo": "trap",
+       "trap": "kangaskhan"
+      }
+     }
+    ]
+   },
+   {
+    "art": [
+     "cccccccccccccccccccc",
+     "cccccccccccccccccc1c",
+     "..................NN",
+     "...cccccccccccccccc.",
+     "...c::............c.",
+     "...c::............c.",
+     "...cccccccccccc...c.",
+     "..............c...c.",
+     "..............c...c.",
+     "ccccccccccc...c...c.",
+     "c.......::c...c...c.",
+     "c.......::c...c...c.",
+     "....ccccccc.::c...c.",
+     "....c.......::c.::c.",
+     "....ccccccccccc.::cc",
+     "11cccccccccccccccccc",
+     "cccccccccccccccccccc"
+    ],
+    "exits": {},
+    "links": {
+     "1,15": [
+      9,
+      18,
+      1
+     ],
+     "18,1": [
+      4,
+      7,
+      1
+     ],
+     "0,15": [
+      9,
+      18,
+      1
+     ]
+    },
+    "parts": true,
+    "people": [
+     {
+      "text": "COOLTRAINER CHAZ",
+      "action": "EVENT",
+      "event": {
+       "world": "orre_kaizo",
+       "kaizo": "room",
+       "room": 6
+      },
+      "condition": [
+       "world:orre_kaizo:room6"
+      ]
+     },
+     {
+      "text": "Cooltrainer Chaz",
+      "action": "EVENT",
+      "condition": [
+       "orre_kaizo_6"
+      ],
+      "event": {
+       "lines": [
+        "Chaz: You beat the Kaizo House. Go back to the start - someone there wants to see you."
+       ]
+      }
+     }
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/10.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/10.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       20,
+       17
+      ]
+     }
+    ],
+    "dive": 11,
+    "scenes": []
+   },
+   {
+    "art": [
+     "cccccccccccccccccccc",
+     "c.................cc",
+     "cccccccccccc.......c",
+     "cccccccccccc.......c",
+     "c...::....cc.......c",
+     "c...::....cc.......c",
+     "c.........cc.......c",
+     "c.........cc.......c",
+     "c.........cc.......c",
+     "c.........cc.......c",
+     "c.......::cc.......c",
+     "c.......::cc.......c",
+     "c.........cc::.....c",
+     "c.........cc::..::.c",
+     "c.........cc....::.c",
+     "c.........cc.......c",
+     "c.........cc.......c",
+     "c.........cc.......c",
+     "c.........cccccccccc",
+     "cccccccccccccccccccc"
+    ],
+    "exits": {},
+    "links": {},
+    "parts": true,
+    "people": [],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/11.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/11.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       20,
+       20
+      ]
+     }
+    ],
+    "surface": 10
    }
   ],
   "floor_names": [
    "Battle Frontier",
    "Pokemon Center",
    "BP Exchange",
-   "Battle Tower"
+   "Battle Tower",
+   "Kaizo House",
+   "Kaizo Room 1",
+   "Kaizo Room 2",
+   "Kaizo Room 3",
+   "Kaizo Room 4",
+   "Kaizo Room 5",
+   "Kaizo Room 6",
+   "Kaizo Room 6 (underwater)"
   ],
   "figure_floors": {
    "Ace Trainer": 0,
@@ -373027,7 +374205,14 @@
    "LITTLE CUP CHALLENGE": 3,
    "LITTLE CUP SELLER": 3,
    "MOVE TUTOR (TOWER)": 3,
-   "RECORD BOARD": 3
+   "RECORD BOARD": 3,
+   "KAIZO FIELD MOVES": 4,
+   "CHANNELER LIZ": 5,
+   "POKEMANIAC GLAZ": 6,
+   "FISHERMAN HIDEZ": 7,
+   "HIKER MANNI": 8,
+   "PSYCHIC TEL": 9,
+   "COOLTRAINER CHAZ": 10
   },
   "theme": "tunnel"
  },
@@ -2785227,7 +2786412,37 @@
         "flag": "path_of_legends_complete",
         "heal": true,
         "lines": [
-         "Arven: Thanks for coming. This lighthouse was my hideout when I was little.",
+         "Arven: Thanks for coming. This lighthouse was my hideout when I was little."
+        ],
+        "scene": "flashback",
+        "title": "Memories... Arven",
+        "cast": [
+         "sheet:pd_arven.png",
+         "icon:942"
+        ],
+        "beats": [
+         [
+          -1,
+          "The lab under the lighthouse, years ago. A boy and a puppy, and a screen that never switched off."
+         ],
+         [
+          0,
+          "Arven: Mum's busy again. ...It's fine. You're here, right, Maschiff?"
+         ],
+         [
+          1,
+          "(Maschiff barked and pressed against his leg.)"
+         ],
+         [
+          -1,
+          "A message blinked on the screen: the Professor, too busy for supper. Again."
+         ],
+         [
+          0,
+          "Arven: Then I'll make the sandwiches. Good ones. ...Someone has to."
+         ]
+        ],
+        "after": [
          "Arven: Mabosstiff's all better now, because of you. So... battle me. Him and me, full strength."
         ],
         "battle": {
@@ -2837940,7 +2839155,7 @@
         "(Mabosstiff wags its tail.)"
        ]
       },
-      "_look": "mon:942",
+      "_look": "mon:943",
       "no_tag": true,
       "condition": [
        "pd_bombirdier"
@@ -2873482,7 +2874697,7 @@
         "(Mabosstiff wags its tail.)"
        ]
       },
-      "_look": "mon:942",
+      "_look": "mon:943",
       "no_tag": true,
       "condition": [
        "pd_orthworm"
@@ -2894068,10 +2895283,10 @@
    "ccccccccccccccccccccccccccccccccccccc.........................ccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccc........................cccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccc.........N..............cccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccc......................ccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccc.....................cccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccc..................ccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccc................cccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccc.......N......N.......ccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccc.........N..N........cccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc....N........N....ccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccc.....N....N.....cccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccc/..............ccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc..........cccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccc",
@@ -2894517,7 +2895732,127 @@
       "pd_ryme_3"
      ]
     }
-   ]
+   ],
+   {
+    "text": "Fan",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Fan: RYME! RYME! RYME!"
+     ]
+    },
+    "_look": "sheet:b2_c11.png",
+    "no_tag": true,
+    "condition": [
+     "pd_ryme_3",
+     "not:pd_ryme"
+    ]
+   },
+   {
+    "text": "Fan",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Fan: RYME! RYME! RYME!"
+     ]
+    },
+    "_look": "sheet:b2_c12.png",
+    "no_tag": true,
+    "condition": [
+     "pd_ryme_3",
+     "not:pd_ryme"
+    ]
+   },
+   {
+    "text": "Fan",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Fan: RYME! RYME! RYME!"
+     ]
+    },
+    "_look": "sheet:b2_c20.png",
+    "no_tag": true,
+    "condition": [
+     "pd_ryme_3",
+     "not:pd_ryme"
+    ]
+   },
+   {
+    "text": "Fan",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Fan: RYME! RYME! RYME!"
+     ]
+    },
+    "_look": "sheet:b2_c21.png",
+    "no_tag": true,
+    "condition": [
+     "pd_ryme_3",
+     "not:pd_ryme"
+    ]
+   },
+   {
+    "text": "Fan",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Fan: RYME! RYME! RYME!"
+     ]
+    },
+    "_look": "sheet:b2_c30.png",
+    "no_tag": true,
+    "condition": [
+     "pd_ryme_3",
+     "not:pd_ryme"
+    ]
+   },
+   {
+    "text": "Fan",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Fan: RYME! RYME! RYME!"
+     ]
+    },
+    "_look": "sheet:b2_c60.png",
+    "no_tag": true,
+    "condition": [
+     "pd_ryme_3",
+     "not:pd_ryme"
+    ]
+   },
+   {
+    "text": "Fan",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Fan: RYME! RYME! RYME!"
+     ]
+    },
+    "_look": "sheet:b2_c31.png",
+    "no_tag": true,
+    "condition": [
+     "pd_ryme_3",
+     "not:pd_ryme"
+    ]
+   },
+   {
+    "text": "Fan",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Fan: RYME! RYME! RYME!"
+     ]
+    },
+    "_look": "sheet:b2_c22.png",
+    "no_tag": true,
+    "condition": [
+     "pd_ryme_3",
+     "not:pd_ryme"
+    ]
+   }
   ],
   "edge_to": {
    "13,1": [
@@ -2895493,8 +2896828,62 @@
      },
      "_from_event": "paldea_ryme_sledge"
     }
+   },
+   {
+    "trigger": {
+     "zone": [
+      45,
+      78,
+      51,
+      84
+     ]
+    },
+    "condition": [
+     "pd_ryme_3",
+     "not:pd_ryme"
+    ],
+    "flag": "pd_ryme_lights",
+    "cast": [],
+    "call": [
+     "(The lights drop. The crowd roars. Ryme steps up to the mic...)",
+     "Ryme: Montenevera! You ready for a show?!"
+    ]
    }
   ],
+  "moves": {
+   "45,82": {
+    "m": "march",
+    "d": "u"
+   },
+   "47,83": {
+    "m": "march",
+    "d": "u"
+   },
+   "50,83": {
+    "m": "march",
+    "d": "u"
+   },
+   "52,82": {
+    "m": "march",
+    "d": "u"
+   },
+   "44,84": {
+    "m": "march",
+    "d": "u"
+   },
+   "46,85": {
+    "m": "march",
+    "d": "u"
+   },
+   "51,85": {
+    "m": "march",
+    "d": "u"
+   },
+   "53,84": {
+    "m": "march",
+    "d": "u"
+   }
+  },
   "rock_climb": true
  },
  "PALDEA_DALIZAPA": {
@@ -2915512,9 +2916901,9 @@
     "trigger": {
      "zone": [
       131,
-      36,
+      41,
       137,
-      42
+      47
      ]
     },
     "condition": [
@@ -2915524,48 +2916913,73 @@
     "flag": "pd_rika_poppy",
     "cast": [
      {
+      "you": [
+       [
+        134,
+        45
+       ]
+      ],
+      "face": "u"
+     },
+     {
       "sheet": "pd_rika.png",
       "from": [
-       139,
+       140,
        43
       ],
-      "to": "player",
+      "path": [
+       [
+        135,
+        43
+       ]
+      ],
+      "face": "d",
+      "stay": true,
       "lines": [
        "Rika: Well, well. You're the one who just walked off with Tulip's Badge?",
        "Rika: I'm Rika - Elite Four, and the one who interviews challengers at the League."
-      ],
-      "stay": true
+      ]
      },
      {
       "sheet": "pd_poppy.png",
       "from": [
-       129,
+       128,
        43
       ],
-      "to": "player",
+      "path": [
+       [
+        133,
+        43
+       ]
+      ],
+      "face": "d",
+      "stay": true,
       "lines": [
        "Poppy: Poppy's Elite Four too! Poppy's gonna battle you, so get real strong, 'kay?"
-      ],
-      "stay": true
-     },
-     {
-      "as": 0,
-      "lines": [
-       "Rika: One Badge left. Then we'll see you at the League - don't keep us waiting."
-      ],
-      "leave": [
-       139,
-       43
       ]
      },
      {
       "as": 1,
       "lines": [
+       "Rika: One Badge left. Then we'll see you at the League - don't keep us waiting."
+      ],
+      "leave_path": [
+       [
+        140,
+        43
+       ]
+      ]
+     },
+     {
+      "as": 2,
+      "lines": [
        "Poppy: Bye-bye!"
       ],
-      "leave": [
-       129,
-       43
+      "leave_path": [
+       [
+        128,
+        43
+       ]
       ]
      }
     ]
@@ -2998119,7 +2999533,10 @@
        "(Kieran and Carmine's house. Their grandma dresses you in Kitakami's festival clothes - and hands you the Teal Style Card.)",
        "Carmine: Lookin' good! Now - masks. They're in the shack out back. Come on!"
       ],
-      "flag": "pd_kt_garb"
+      "flag": "pd_kt_garb",
+      "gift_item": {
+       "TEAL_STYLE_CARD": 1
+      }
      }
     },
     {
@@ -2998133,10 +2999550,41 @@
      ],
      "event": {
       "lines": [
-       "Grandpa: Ah, our guest. Sit down - there's something about the Loyal Three you ought to hear.",
-       "Grandpa: The ogre never stole anything. It was the Loyal Three who stole its mask - the Teal Mask's partners -",
-       "Grandpa: ...and the ogre's friend, a man of the mountain, was struck down by them. The ogre fought only to save him.",
-       "Grandpa: The ogre was Ogerpon. The story we tell at the festival is backwards - the Loyal Three were the villains.",
+       "Grandpa: Ah, our guest. Sit down - there's something about the Loyal Three you ought to hear."
+      ],
+      "scene": "flashback",
+      "title": "Long ago, in Kitakami...",
+      "cast": [
+       "mon:1017",
+       "sheet:kx_hiker.png",
+       "mon:1014",
+       "mon:1015",
+       "mon:1016"
+      ],
+      "beats": [
+       [
+        -1,
+        "Long ago, an ogre and a man of the mountain lived quietly together, far from the village."
+       ],
+       [
+        0,
+        "(The little ogre wore a teal mask the man had carved for it.)"
+       ],
+       [
+        2,
+        "(Three Pokemon came down from the hills - they wanted the masks for themselves.)"
+       ],
+       [
+        -1,
+        "They stole the ogre's masks and struck down its friend. The ogre fought them only to win him back."
+       ],
+       [
+        -1,
+        "But the village saw the ogre fighting - and called the three thieves heroes."
+       ]
+      ],
+      "after": [
+       "Grandpa: The ogre never stole anything. The ogre was Ogerpon. The story we tell at the festival is backwards.",
        "Grandpa: ...That child you met last night, with the mask? Perhaps you've met the 'ogre' already.",
        "(Kieran's waiting by the shop. The last signpost is at Paradise Barrens.)"
       ],
@@ -3000701,18 +3002149,18 @@
    "ccccccc/ccccc/cc.c....................................c......c..cccc.....c...cc........c...cccccc",
    "ccccccc....c..cc.c....c.....N.........................c......c..///..........cc.......c....cccccc",
    "cccccccc......c..c..........................cc..............c...cNc........................cccccc",
-   "ccccccccccc...c..c.......c..............N..N....c.........cc....ccc.......................ccccccc",
-   "ccccccccccccccc..c.......................................cc....cccc.................c....cccccccc",
-   "cccccccccccccc...c......Nccc.............................cc....cccc..........cc......c..ccccccccc",
+   "ccccccccccc...c..c.......c.....N........N..N....c.........cc....ccc.......................ccccccc",
+   "ccccccccccccccc..c...................N...................cc....cccc.................c....cccccccc",
+   "cccccccccccccc...c......NcccN...........N................cc....cccc..........cc......c..ccccccccc",
    "cccccccccccccc...c...N..cccccccc........................c.....ccccc..........c.......c..ccccccccc",
    "cccccccccccccc...c......ccc.cccc..!.....N.........c.cc..c....ccccccc................c...ccccccccc",
    "ccccccccccccccc..c......ccc.cccc.....N.........ccc.......ccccccccc.............N....c...ccccccccc",
-   "ccccccccccccccc<./.......cc.cccc...........cc.c.........ccccccccccc...............c.c...ccccccccc",
-   "cccccccccccccccc<.c.....ccc...............cc.........cccccccccccccc...............c..c.cccccccccc",
-   "cccccccccccccccc..c......cc............cccccc.......ccccccccccccccc................c...cccccccccc",
-   "ccccccccccccccccc.cc...........c.cc.ccc...ccccccccccccccccccccccccc................c...cccccccccc",
-   "ccccccccccccccccccccc.........c..........cccccccccccccccccccccccccc................c..ccccccccccc",
-   "ccccccccccccccccccccccc......cc.........ccccccccccccccccccccccccccc................c..ccccccccccc",
+   "ccccccccccccccc<./.......cc.cccc.......N...cc.c.........ccccccccccc...............c.c...ccccccccc",
+   "cccccccccccccccc<.c.....cccN..N...........cc.........cccccccccccccc...............c..c.cccccccccc",
+   "cccccccccccccccc..c......cc.........N..cccccc.......ccccccccccccccc................c...cccccccccc",
+   "ccccccccccccccccc.cc...........cNcc.ccc...ccccccccccccccccccccccccc................c...cccccccccc",
+   "ccccccccccccccccccccc........Nc..........cccccccccccccccccccccccccc................c..ccccccccccc",
+   "ccccccccccccccccccccccc......cc...N.....ccccccccccccccccccccccccccc................c..ccccccccccc",
    "cccccccccccccccccccc...cccccc......ccccccccccccccccccccccccccccccc..................c..cccccccccc",
    "ccccccccccccccccccccc...........cccccccccccccccccccccccccccccccccc..................c..cccccccccc",
    "cccccccccccccccccccccc.........cccccccccccccccccccccccccccccccccc...................c..cccccccccc",
@@ -3000912,6 +3002360,20 @@
      "flag": "pd_kt_kitakami_hall_1"
     }
    },
+   {
+    "text": "Villager",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Villager: Have you tried Ogre Oustin'? My little one won't stop playing."
+     ]
+    },
+    "_look": "sheet:b2_c22.png",
+    "condition": [
+     "pd_kt_fest_on",
+     "not:pd_kt_festival"
+    ]
+   },
    [
     {
      "text": "Kieran",
@@ -3000985,6 +3002447,20 @@
       "Stall keeper: Ogre Oustin'! Gather the Berries, mind the ogre. Fancy a round?"
      ]
     }
+   },
+   {
+    "text": "Villager",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Villager: My grandson made his mask himself. It looks more like a Snorlax..."
+     ]
+    },
+    "_look": "sheet:b2_c12.png",
+    "condition": [
+     "pd_kt_fest_on",
+     "not:pd_kt_festival"
+    ]
    },
    [
     {
@@ -3001092,6 +3002568,34 @@
      ]
     }
    ],
+   {
+    "text": "Mask stall",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Stall keeper: Every mask here's an ogre's face. Wear one tonight and the Loyal Three'll keep you safe!"
+     ]
+    },
+    "_look": "sheet:b2_c40.png",
+    "condition": [
+     "pd_kt_fest_on",
+     "not:pd_kt_festival"
+    ]
+   },
+   {
+    "text": "Villager",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Villager: Kitakami only fills up like this once a year."
+     ]
+    },
+    "_look": "sheet:b2_c30.png",
+    "condition": [
+     "pd_kt_fest_on",
+     "not:pd_kt_festival"
+    ]
+   },
    {
     "text": "Grandpa",
     "action": "EVENT",
@@ -3001207,6 +3002711,104 @@
      },
      "flag": "pd_kt_kitakami_hall_4"
     }
+   },
+   {
+    "text": "Villager",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Villager: The candy apples sell out first. Hurry!"
+     ]
+    },
+    "_look": "sheet:b2_c21.png",
+    "condition": [
+     "pd_kt_fest_on",
+     "not:pd_kt_festival"
+    ]
+   },
+   {
+    "text": "Villager",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Villager: To the Loyal Three! ...Though I've never seen them myself."
+     ]
+    },
+    "_look": "sheet:b2_c20.png",
+    "condition": [
+     "pd_kt_fest_on",
+     "not:pd_kt_festival"
+    ]
+   },
+   {
+    "text": "Candy apple stall",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Stall keeper: Candy apples! Kitakami's own, dipped fresh. Mind they don't stick to your mask!"
+     ]
+    },
+    "_look": "sheet:b2_c29.png",
+    "condition": [
+     "pd_kt_fest_on",
+     "not:pd_kt_festival"
+    ]
+   },
+   {
+    "text": "Yakisoba stall",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Stall keeper: Hot noodles! Nothing better on a festival night."
+     ]
+    },
+    "_look": "sheet:b2_c50.png",
+    "condition": [
+     "pd_kt_fest_on",
+     "not:pd_kt_festival"
+    ]
+   },
+   {
+    "text": "Villager",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Villager: The drums start at sundown. Every year the same - and every year I cry."
+     ]
+    },
+    "_look": "sheet:b2_c11.png",
+    "condition": [
+     "pd_kt_fest_on",
+     "not:pd_kt_festival"
+    ]
+   },
+   {
+    "text": "Villager",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Villager: Visitors from Paldea? Welcome, welcome!"
+     ]
+    },
+    "_look": "sheet:b2_c60.png",
+    "condition": [
+     "pd_kt_fest_on",
+     "not:pd_kt_festival"
+    ]
+   },
+   {
+    "text": "Villager",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Villager: Look at the lanterns... it's beautiful tonight."
+     ]
+    },
+    "_look": "sheet:b2_c31.png",
+    "condition": [
+     "pd_kt_fest_on",
+     "not:pd_kt_festival"
+    ]
    },
    {
     "text": "Item ball",
@@ -3001443,7 +3003045,65 @@
      }
     ]
    }
-  ]
+  ],
+  "moves": {
+   "32,52": {
+    "m": "wander",
+    "r": [
+     1,
+     1
+    ]
+   },
+   "37,44": {
+    "m": "wander",
+    "r": [
+     1,
+     1
+    ]
+   },
+   "27,50": {
+    "m": "wander",
+    "r": [
+     1,
+     1
+    ]
+   },
+   "39,49": {
+    "m": "wander",
+    "r": [
+     1,
+     1
+    ]
+   },
+   "31,43": {
+    "m": "wander",
+    "r": [
+     1,
+     1
+    ]
+   },
+   "40,45": {
+    "m": "wander",
+    "r": [
+     1,
+     1
+    ]
+   },
+   "34,54": {
+    "m": "wander",
+    "r": [
+     1,
+     1
+    ]
+   },
+   "29,53": {
+    "m": "wander",
+    "r": [
+     1,
+     1
+    ]
+   }
+  }
  },
  "KITAKAMI": {
   "art": [
@@ -3043055,14 +3044715,32 @@
       {
        "text": "Director Cyrano",
        "action": "EVENT",
+       "_look": "sheet:g5_cyrano.png",
+       "condition": [
+        "pd_bb_lacey1",
+        "not:pd_bb_card"
+       ],
        "event": {
         "lines": [
          "Cyrano: Here's your Blueberry uniform and student card. Head down the escalators to the Terarium, yeah?"
+        ],
+        "gift_item": {
+         "INDIGO_STYLE_CARD": 1
+        },
+        "flag": "pd_bb_card"
+       }
+      },
+      {
+       "text": "Director Cyrano",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Cyrano: The Terarium's down the escalators. Off you go, yeah?"
         ]
        },
        "_look": "sheet:g5_cyrano.png",
        "condition": [
-        "pd_bb_lacey1",
+        "pd_bb_card",
         "not:pd_bb_terarium"
        ]
       }
