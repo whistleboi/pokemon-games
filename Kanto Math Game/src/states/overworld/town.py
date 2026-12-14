@@ -357,6 +357,12 @@ class CityState(TownMenu, TownStory, KantoTown, JohtoTown, GameState):
             from src.states.hoenn import HoennVersionState
             self.game.change_state(HoennVersionState(self.game, lambda: CityState(self.game)))
             return
+        from src.world import sinnoh_version as _sv
+        if _sv.needs_choice(self.game.story_manager) and _sv.came_from_elsewhere(self.game):   # (Platinum's story shown, the first
+            #  time you come to Sinnoh from another region: Jordan 12-13; a new Sinnoh game shows it in its opening)
+            from src.states.sinnoh import SinnohVersionState
+            self.game.change_state(SinnohVersionState(self.game, lambda: CityState(self.game)))
+            return
         from src.world import unova_version as _uv
         if _uv.needs_choice(self.game.story_manager):   # (Black 2 or White 2, the first time you're in Unova: Jordan 11-20)
             from src.states.unova import UnovaVersionState

@@ -1375,7 +1375,7 @@
         "region": "SINNOH",
         "backgrounds": {"pokecenter": "hearthome_center.png", "pokemart": "hearthome_mart.png", "gym": "battle_gym_hearthome.png"},
         "has_gym": true,
-        "gym": {"requirements": {"badges": 4, "fail_text": "Fantina is at the Contest Hall, admiring performances. She'll return to the gym once you've proven yourself with four badges."}, "trainers": [{"name": "Youngster Donny", "class": "YOUNGSTER", "sprite": "pt_youngster.png", "team": [92, 425], "levels": [20, 22], "rewards": {"balls": 2}}, {"name": "Lass Molly", "class": "LASS", "sprite": "pt_lass.png", "team": [200], "levels": [23], "rewards": {"balls": 2}}, {"name": "School Kid Mackenzie", "class": "SCHOOL_KID", "sprite": "pt_school_kid_f.png", "team": [425, 425], "levels": [21, 21], "rewards": {"balls": 2}}, {"name": "Ace Trainer Allen", "class": "ACE_TRAINER", "sprite": "pt_ace_trainer_m.png", "team": [92, 92, 93], "levels": [21, 22, 24], "rewards": {"balls": 2}}, {"name": "School Kid Chance", "class": "SCHOOL_KID", "sprite": "pt_school_kid_m.png", "team": [92], "levels": [23], "rewards": {"balls": 2}}, {"name": "Ace Trainer Catherine", "class": "ACE_TRAINER", "sprite": "pt_ace_trainer_f.png", "team": [93, 200], "levels": [23, 24], "rewards": {"balls": 2}}], "leader": {"name": "Fantina", "class": "GYM_LEADER", "is_boss_battle": true, "sprite": "fantina.png", "team": [426, 94, 429], "levels": [32, 34, 36], "badge_reward": "RELIC", "victory_flag": "sinnoh_beat_fantina", "dialogue": {"intro": ["Ohohoho! I am Fantina, ze Gym Leader!", "I shall defeat you! Oui, certainement!"], "player_won": ["Mon Dieu! You are fantastique! Take ze Relic Badge!"], "player_lost": ["Ohohoho! Magnifique! You could not beat me!"]}, "rewards": {"balls": 10, "RARE_CANDY": 2, "TM061": 1}, "movesets": {"426": ["PSYCHIC", "SILVER-WIND", "OMINOUS-WIND", "BATON-PASS"], "94": ["FOCUS-BLAST", "THUNDER", "SHADOW-BALL", "PSYCHIC"], "429": ["SHADOW-BALL", "THUNDERBOLT", "PSYCHIC", "MAGICAL-LEAF"]}}},
+        "gym": {"requirements": {"badges": 2, "fail_text": "Fantina only accepts challengers with 2 Sinnoh Badges."}, "trainers": [{"name": "Youngster Donny", "class": "YOUNGSTER", "sprite": "pt_youngster.png", "team": [92, 425], "levels": [20, 22], "rewards": {"balls": 2}}, {"name": "Lass Molly", "class": "LASS", "sprite": "pt_lass.png", "team": [200], "levels": [23], "rewards": {"balls": 2}}, {"name": "School Kid Mackenzie", "class": "SCHOOL_KID", "sprite": "pt_school_kid_f.png", "team": [425, 425], "levels": [21, 21], "rewards": {"balls": 2}}, {"name": "Ace Trainer Allen", "class": "ACE_TRAINER", "sprite": "pt_ace_trainer_m.png", "team": [92, 92, 93], "levels": [21, 22, 24], "rewards": {"balls": 2}}, {"name": "School Kid Chance", "class": "SCHOOL_KID", "sprite": "pt_school_kid_m.png", "team": [92], "levels": [23], "rewards": {"balls": 2}}, {"name": "Ace Trainer Catherine", "class": "ACE_TRAINER", "sprite": "pt_ace_trainer_f.png", "team": [93, 200], "levels": [23, 24], "rewards": {"balls": 2}}], "leader": {"name": "Fantina", "class": "GYM_LEADER", "is_boss_battle": true, "sprite": "fantina.png", "team": [355, 93, 429], "levels": [24, 24, 26], "badge_reward": "RELIC", "victory_flag": "sinnoh_beat_fantina", "dialogue": {"intro": ["Ohohoho! I am Fantina, ze Gym Leader!", "I shall defeat you! Oui, certainement!"], "player_won": ["Mon Dieu! You are fantastique! Take ze Relic Badge!"], "player_lost": ["Ohohoho! Magnifique! You could not beat me!"]}, "rewards": {"balls": 10, "RARE_CANDY": 2, "TM061": 1}, "movesets": {"355": ["WILL-O-WISP", "FUTURE-SIGHT", "SHADOW-SNEAK", "PURSUIT"], "93": ["HYPNOSIS", "DREAM-EATER", "SHADOW-CLAW", "SUCKER-PUNCH"], "429": ["PSYBEAM", "MAGICAL-LEAF", "SHADOW-BALL", "CONFUSE-RAY"]}}},
         "travel_options": [
             {"text": "Route 208", "target_area": "SINNOH_ROUTE_208"},
             {"text": "Route 209", "target_area": "SINNOH_ROUTE_209"},
@@ -1421,7 +1421,7 @@
         "region": "SINNOH",
         "backgrounds": {"pokecenter": "veilstone_center.png", "pokemart": "veilstone_mart.png", "gym": "battle_gym_veilstone.png"},
         "has_gym": true,
-        "gym": {"trainers": [{"name": "Black Belt Colby", "class": "BLACK_BELT", "sprite": "pt_black_belt.png", "team": [67, 67, 67], "levels": [23, 25, 27], "rewards": {"balls": 2}, "dialogue": {"intro": ["Maylene trains us hard. Feel it!"], "player_won": ["Ow. You hit hard too."]}}, {"name": "Black Belt Darren", "class": "BLACK_BELT", "sprite": "pt_black_belt.png", "team": [66, 307, 67], "levels": [25, 25, 25], "rewards": {"balls": 2}, "dialogue": {"intro": ["Fists ready! Let's go!"], "player_won": ["My fists need more practice."]}}, {"name": "Black Belt Jeffery", "class": "BLACK_BELT", "sprite": "pt_black_belt.png", "team": [214], "levels": [28], "rewards": {"balls": 2}, "dialogue": {"intro": ["Heracross is the strongest bug. Fact!"], "player_won": ["Okay, maybe not the strongest."]}}, {"name": "Black Belt Rafael", "class": "BLACK_BELT", "sprite": "pt_black_belt.png", "team": [453, 67], "levels": [26, 26], "rewards": {"balls": 2}, "dialogue": {"intro": ["Every punch counts in this Gym!"], "player_won": ["Your punches counted more."]}}], "leader": {"name": "Maylene", "class": "GYM_LEADER", "is_boss_battle": true, "sprite": "maylene.png", "team": [307, 67, 448], "levels": [27, 27, 30], "badge_reward": "COBBLE", "dialogue": {"intro": ["I'm Maylene. I may not look it, but I'm the Gym Leader here.", "I'll give you everything I have!"], "player_won": ["You've proven your strength. Take the Cobble Badge."], "player_lost": ["My Fighting spirit was stronger!"]}, "rewards": {"balls": 10, "RARE_CANDY": 2, "TM073": 1}, "movesets": {"307": ["DRAIN-PUNCH", "CONFUSION", "FAKE-OUT", "ROCK-TOMB"], "67": ["KARATE-CHOP", "STRENGTH", "FOCUS-ENERGY", "ROCK-TOMB"], "448": ["DRAIN-PUNCH", "METAL-CLAW", "BONE-RUSH", "FORCE-PALM"]}}, "requirements": {"badges": 2, "fail_text": "Maylene is only accepting challengers with 2 Sinnoh Badges."}},
+        "gym": {"trainers": [{"name": "Black Belt Colby", "class": "BLACK_BELT", "sprite": "pt_black_belt.png", "team": [67, 67, 67], "levels": [23, 25, 27], "rewards": {"balls": 2}, "dialogue": {"intro": ["Maylene trains us hard. Feel it!"], "player_won": ["Ow. You hit hard too."]}}, {"name": "Black Belt Darren", "class": "BLACK_BELT", "sprite": "pt_black_belt.png", "team": [66, 307, 67], "levels": [25, 25, 25], "rewards": {"balls": 2}, "dialogue": {"intro": ["Fists ready! Let's go!"], "player_won": ["My fists need more practice."]}}, {"name": "Black Belt Jeffery", "class": "BLACK_BELT", "sprite": "pt_black_belt.png", "team": [214], "levels": [28], "rewards": {"balls": 2}, "dialogue": {"intro": ["Heracross is the strongest bug. Fact!"], "player_won": ["Okay, maybe not the strongest."]}}, {"name": "Black Belt Rafael", "class": "BLACK_BELT", "sprite": "pt_black_belt.png", "team": [453, 67], "levels": [26, 26], "rewards": {"balls": 2}, "dialogue": {"intro": ["Every punch counts in this Gym!"], "player_won": ["Your punches counted more."]}}], "leader": {"name": "Maylene", "class": "GYM_LEADER", "is_boss_battle": true, "sprite": "maylene.png", "team": [307, 67, 448], "levels": [28, 29, 32], "badge_reward": "COBBLE", "dialogue": {"intro": ["I'm Maylene. I may not look it, but I'm the Gym Leader here.", "I'll give you everything I have!"], "player_won": ["You've proven your strength. Take the Cobble Badge."], "player_lost": ["My Fighting spirit was stronger!"]}, "rewards": {"balls": 10, "RARE_CANDY": 2, "TM073": 1}, "movesets": {"307": ["DRAIN-PUNCH", "CONFUSION", "FAKE-OUT", "ROCK-TOMB"], "67": ["KARATE-CHOP", "STRENGTH", "FOCUS-ENERGY", "ROCK-TOMB"], "448": ["DRAIN-PUNCH", "METAL-CLAW", "BONE-RUSH", "FORCE-PALM"]}}, "requirements": {"badges": 3, "fail_text": "Maylene is only accepting challengers with 3 Sinnoh Badges."}},
         "travel_options": [
             {"text": "Route 214", "target_area": "SINNOH_ROUTE_214"},
             {"text": "Route 215", "target_area": "SINNOH_ROUTE_215"},
@@ -1452,7 +1452,7 @@
         "region": "SINNOH",
         "backgrounds": {"pokecenter": "pastoria_center.png", "pokemart": "pastoria_mart.png", "gym": "battle_gym_pastoria.png"},
         "has_gym": true,
-        "gym": {"trainers": [{"name": "Tuber Jacky", "class": "TUBER", "sprite": "pt_tuber_m.png", "team": [400], "levels": [32], "rewards": {"balls": 2}, "dialogue": {"intro": ["Splash! Water battles are the best!"], "player_won": ["I'm soaked from losing."]}}, {"name": "Sailor Damian", "class": "SAILOR", "sprite": "pt_sailor.png", "team": [278, 279], "levels": [31, 31], "rewards": {"balls": 2}, "dialogue": {"intro": ["A sailor fears no wave!"], "player_won": ["That wave got me."]}}, {"name": "Tuber Caitlyn", "class": "TUBER", "sprite": "pt_tuber_f.png", "team": [298, 183, 184], "levels": [27, 29, 31], "rewards": {"balls": 2}, "dialogue": {"intro": ["My Marill family will float you away!"], "player_won": ["We sank..."]}}, {"name": "Sailor Samson", "class": "SAILOR", "sprite": "pt_sailor.png", "team": [278, 422, 55], "levels": [29, 30, 31], "rewards": {"balls": 2}, "dialogue": {"intro": ["Crasher Wake taught me everything!"], "player_won": ["He'll have to teach me more."]}}, {"name": "Fisherman Erick", "class": "FISHERMAN", "sprite": "pt_fisherman.png", "team": [118, 119, 130], "levels": [28, 31, 31], "rewards": {"balls": 2}, "dialogue": {"intro": ["My Gyarados is my best catch ever!"], "player_won": ["The one that got away... was the win."]}}, {"name": "Fisherman Walter", "class": "FISHERMAN", "sprite": "pt_fisherman.png", "team": [340], "levels": [33], "rewards": {"balls": 2}, "dialogue": {"intro": ["Whiscash and I fish in the Great Marsh."], "player_won": ["Back to fishing, I guess."]}}], "leader": {"name": "Crasher Wake", "class": "GYM_LEADER", "is_boss_battle": true, "sprite": "crasher_wake.png", "team": [130, 195, 419], "levels": [27, 27, 30], "badge_reward": "FEN", "dialogue": {"intro": ["I'm Crasher Wake! The Torrential Masked Master!", "Feel the power of the waves!"], "player_won": ["You're strong — as strong as a raging current! Fen Badge is yours!"], "player_lost": ["The wave has crashed! You're swept away!"]}, "rewards": {"balls": 10, "RARE_CANDY": 2, "TM246": 1}, "movesets": {"130": ["BRINE", "WATERFALL", "BITE", "TWISTER"], "195": ["WATER-PULSE", "MUD-SHOT", "ROCK-TOMB", "YAWN"], "419": ["BRINE", "CRUNCH", "ICE-FANG", "AQUA-JET"]}}, "requirements": {"badges": 3, "fail_text": "Crasher Wake is only accepting challengers with 3 Sinnoh Badges."}},
+        "gym": {"trainers": [{"name": "Tuber Jacky", "class": "TUBER", "sprite": "pt_tuber_m.png", "team": [400], "levels": [32], "rewards": {"balls": 2}, "dialogue": {"intro": ["Splash! Water battles are the best!"], "player_won": ["I'm soaked from losing."]}}, {"name": "Sailor Damian", "class": "SAILOR", "sprite": "pt_sailor.png", "team": [278, 279], "levels": [31, 31], "rewards": {"balls": 2}, "dialogue": {"intro": ["A sailor fears no wave!"], "player_won": ["That wave got me."]}}, {"name": "Tuber Caitlyn", "class": "TUBER", "sprite": "pt_tuber_f.png", "team": [298, 183, 184], "levels": [27, 29, 31], "rewards": {"balls": 2}, "dialogue": {"intro": ["My Marill family will float you away!"], "player_won": ["We sank..."]}}, {"name": "Sailor Samson", "class": "SAILOR", "sprite": "pt_sailor.png", "team": [278, 422, 55], "levels": [29, 30, 31], "rewards": {"balls": 2}, "dialogue": {"intro": ["Crasher Wake taught me everything!"], "player_won": ["He'll have to teach me more."]}}, {"name": "Fisherman Erick", "class": "FISHERMAN", "sprite": "pt_fisherman.png", "team": [118, 119, 130], "levels": [28, 31, 31], "rewards": {"balls": 2}, "dialogue": {"intro": ["My Gyarados is my best catch ever!"], "player_won": ["The one that got away... was the win."]}}, {"name": "Fisherman Walter", "class": "FISHERMAN", "sprite": "pt_fisherman.png", "team": [340], "levels": [33], "rewards": {"balls": 2}, "dialogue": {"intro": ["Whiscash and I fish in the Great Marsh."], "player_won": ["Back to fishing, I guess."]}}], "leader": {"name": "Crasher Wake", "class": "GYM_LEADER", "is_boss_battle": true, "sprite": "crasher_wake.png", "team": [130, 195, 419], "levels": [33, 34, 37], "badge_reward": "FEN", "dialogue": {"intro": ["I'm Crasher Wake! The Torrential Masked Master!", "Feel the power of the waves!"], "player_won": ["You're strong — as strong as a raging current! Fen Badge is yours!"], "player_lost": ["The wave has crashed! You're swept away!"]}, "rewards": {"balls": 10, "RARE_CANDY": 2, "TM246": 1}, "movesets": {"130": ["BRINE", "WATERFALL", "BITE", "TWISTER"], "195": ["WATER-PULSE", "MUD-SHOT", "ROCK-TOMB", "YAWN"], "419": ["BRINE", "CRUNCH", "ICE-FANG", "AQUA-JET"]}}, "requirements": {"badges": 4, "fail_text": "Crasher Wake is only accepting challengers with 4 Sinnoh Badges."}},
         "travel_options": [
             {"text": "Route 212", "target_area": "SINNOH_ROUTE_212"},
             {"text": "Route 213", "target_area": "SINNOH_ROUTE_213"},
@@ -1806,7 +1806,7 @@
             {"text": "Battle Mars and Jupiter", "action": "NPC", "target": "spear_pillar_commanders", "flag_condition": "not spear_pillar_commanders", "color": "GOLD"},
             {"text": "Confront Cyrus", "action": "NPC", "target": "cyrus_spear_pillar", "flag_condition": "not spear_pillar_resolved", "color": "GOLD"},
             {"text": "Encounter Dialga", "action": "BOSS", "condition": ["spear_pillar_resolved", "boss_not_defeated"], "color": "GOLD"},
-            {"text": "HALL OF ORIGIN", "target_area": "HALL_OF_ORIGIN", "action": "EXIT", "color": "GOLD", "condition": ["SPEAR_PILLAR_boss_defeated", "beat_sinnoh_champion"]},
+            {"text": "HALL OF ORIGIN", "target_area": "HALL_OF_ORIGIN", "action": "EXIT", "color": "GOLD", "condition": ["SPEAR_PILLAR_boss_defeated", "beat_sinnoh_champion", "has_azure_flute"]},
             {"text": "SPATIAL RIFT", "target_area": "SPEAR_PILLAR_RIFT", "action": "EXIT", "color": "GOLD", "condition": "SPEAR_PILLAR_boss_defeated"},
             {"text": "Mt. Coronet", "action": "EXIT", "target_area": "MT_CORONET_BASE", "condition": "can_exit", "color": "RED"},
             {"text": "Distortion World", "action": "EXIT", "target_area": "DISTORTION_WORLD", "condition": ["can_exit", "spear_pillar_resolved"], "color": "RED"}
@@ -3339,26 +3339,39 @@
     {
       "id": "sinnoh_m5b",
       "type": "MAIN",
-      "title": "On to Veilstone",
-      "description": "The Hearthome Gym Leader is away. Travel east: Route 209, Solaceon Town, Routes 210 and 215, to Veilstone City.",
+      "title": "Relic Badge",
+      "description": "Fantina leads the Hearthome City Gym. Ghost types: Ghost and Dark moves hit hard.",
       "condition": {
         "required_region": "SINNOH",
         "badges_min": 2,
         "badges_less": 3,
-        "visited": "HEARTHOME_CITY",
+        "visited": "HEARTHOME_CITY"
+      },
+      "target": "HEARTHOME_CITY",
+      "reward": "Relic Badge"
+    },
+    {
+      "id": "sinnoh_m5c",
+      "type": "MAIN",
+      "title": "On to Veilstone",
+      "description": "Travel east: Route 209, Solaceon Town, Routes 210 and 215, to Veilstone City.",
+      "condition": {
+        "required_region": "SINNOH",
+        "badges_min": 3,
+        "badges_less": 4,
         "visited_not": "VEILSTONE_CITY"
       },
       "target": "VEILSTONE_CITY"
     },
     {
-      "id": "sinnoh_m5c",
+      "id": "sinnoh_m5d",
       "type": "MAIN",
       "title": "Cobble Badge",
       "description": "Maylene leads the Veilstone City Gym. Fighting types: Flying and Psychic moves hit hard.",
       "condition": {
         "required_region": "SINNOH",
-        "badges_min": 2,
-        "badges_less": 3,
+        "badges_min": 3,
+        "badges_less": 4,
         "visited": "VEILSTONE_CITY"
       },
       "target": "VEILSTONE_CITY",
@@ -3371,15 +3384,31 @@
       "description": "Team Galactic grunts took Dawn's Pokedex. She's waiting in front of the warehouses, and Looker is ready to look inside.",
       "condition": {
         "required_region": "SINNOH",
-        "badges_min": 3,
-        "badges_less": 4,
+        "badges_min": 4,
+        "badges_less": 5,
         "flag_not": "galactic_warehouse_cleared"
       },
       "target": "VEILSTONE_CITY",
       "completed_flag": "galactic_warehouse_cleared",
       "steps": [
-        {"area": "VEILSTONE_CITY", "at": [24, 20], "label": "Dawn", "done": "sinnoh_warehouse_guards_beaten"},
-        {"area": "GALACTIC_WAREHOUSE", "at": [12, 7], "label": "Looker", "done": "galactic_warehouse_cleared"}
+        {
+          "area": "VEILSTONE_CITY",
+          "at": [
+            24,
+            20
+          ],
+          "label": "Dawn",
+          "done": "sinnoh_warehouse_guards_beaten"
+        },
+        {
+          "area": "GALACTIC_WAREHOUSE",
+          "at": [
+            12,
+            7
+          ],
+          "label": "Looker",
+          "done": "galactic_warehouse_cleared"
+        }
       ]
     },
     {
@@ -3389,8 +3418,8 @@
       "description": "Head south from Veilstone on Route 214, past Lake Valor, then west on Route 213 to Pastoria City.",
       "condition": {
         "required_region": "SINNOH",
-        "badges_min": 3,
-        "badges_less": 4,
+        "badges_min": 4,
+        "badges_less": 5,
         "flag": "galactic_warehouse_cleared",
         "visited_not": "PASTORIA_CITY"
       },
@@ -3403,30 +3432,64 @@
       "description": "Crasher Wake leads the Pastoria City Gym. Water types: Grass and Electric moves hit hard.",
       "condition": {
         "required_region": "SINNOH",
-        "badges_min": 3,
-        "badges_less": 4,
+        "badges_min": 4,
+        "badges_less": 5,
         "visited": "PASTORIA_CITY"
       },
       "target": "PASTORIA_CITY",
-      "steps": [{"area": "PASTORIA_CITY", "at": [13, 28], "label": "Barry", "done": "defeated_rival_pastoria"}],
+      "steps": [
+        {
+          "area": "PASTORIA_CITY",
+          "at": [
+            13,
+            28
+          ],
+          "label": "Barry",
+          "done": "defeated_rival_pastoria"
+        }
+      ],
       "reward": "Fen Badge"
     },
     {
       "id": "sinnoh_m7",
       "type": "MAIN",
       "title": "The Old Charm",
-      "description": "Cynthia is at Valor Lakefront, east of Pastoria, with something for the Psyduck on Route 210. Then carry her Old Charm north, through Solaceon and the fog of Route 210, to Celestic Town.",
+      "description": "Cynthia is at Valor Lakefront, east of Pastoria, with something for the Psyduck on Route 210. Then carry her Old Charm north, through Solaceon and the fog of Route 210, to Celestic Town. Cynthia's grandmother will have something for you there.",
       "condition": {
         "required_region": "SINNOH",
-        "badges_min": 4,
-        "flag_not": "delivered_old_charm"
+        "badges_min": 5,
+        "flag_not": "got_hm_surf_celestic"
       },
       "target": "CELESTIC_TOWN",
-      "completed_flag": "delivered_old_charm",
+      "completed_flag": "got_hm_surf_celestic",
       "steps": [
-        {"area": "PASTORIA_CITY", "at": [13, 28], "label": "Gym", "done": "sinnoh_pastoria_bomb_warned"},
-        {"area": "PASTORIA_CITY", "at": [34, 10], "label": "Observatory Gate", "done": "sinnoh_pastoria_bomb"},
-        {"area": "VALOR_LAKEFRONT", "at": [36, 54], "label": "Galactic Grunt", "done": "sinnoh_valor_grunt_beaten"},
+        {
+          "area": "PASTORIA_CITY",
+          "at": [
+            13,
+            28
+          ],
+          "label": "Gym",
+          "done": "sinnoh_pastoria_bomb_warned"
+        },
+        {
+          "area": "PASTORIA_CITY",
+          "at": [
+            34,
+            10
+          ],
+          "label": "Observatory Gate",
+          "done": "sinnoh_pastoria_bomb"
+        },
+        {
+          "area": "VALOR_LAKEFRONT",
+          "at": [
+            36,
+            54
+          ],
+          "label": "Galactic Grunt",
+          "done": "sinnoh_valor_grunt_beaten"
+        },
         {
           "area": "VALOR_LAKEFRONT",
           "at": [
@@ -3436,25 +3499,34 @@
           "label": "Cynthia",
           "done": "sinnoh_secretpotion"
         },
-        {"area": "SINNOH_ROUTE_210", "at": [81, 71], "label": "Cynthia", "done": "got_old_charm_r210"},
-        {"area": "CELESTIC_TOWN", "at": [15, 10], "label": "Galactic Grunt", "done": "delivered_old_charm"}
-      ]
-    },
-    {
-      "id": "sinnoh_m8",
-      "type": "MAIN",
-      "title": "Relic Badge",
-      "description": "Fantina is back at the Hearthome City Gym. Ghost types: Ghost and Dark moves hit hard.",
-      "condition": {
-        "required_region": "SINNOH",
-        "badges_min": 4,
-        "badges_less": 5,
-        "flag": "delivered_old_charm"
-      },
-      "target": "HEARTHOME_CITY",
-      "reward": "Relic Badge",
-      "steps": [
-        {"area": "CELESTIC_TOWN", "room": "ruins", "at": [8, 2], "label": "Elder", "done": "got_hm_surf_celestic"}
+        {
+          "area": "SINNOH_ROUTE_210",
+          "at": [
+            81,
+            71
+          ],
+          "label": "Cynthia",
+          "done": "got_old_charm_r210"
+        },
+        {
+          "area": "CELESTIC_TOWN",
+          "at": [
+            15,
+            10
+          ],
+          "label": "Galactic Grunt",
+          "done": "delivered_old_charm"
+        },
+        {
+          "area": "CELESTIC_TOWN",
+          "room": "ruins",
+          "at": [
+            8,
+            2
+          ],
+          "label": "Elder",
+          "done": "got_hm_surf_celestic"
+        }
       ]
     },
     {
@@ -3466,7 +3538,8 @@
         "required_region": "SINNOH",
         "badges_min": 5,
         "badges_less": 6,
-        "visited_not": "CANALAVE_CITY"
+        "visited_not": "CANALAVE_CITY",
+        "flag": "got_hm_surf_celestic"
       },
       "target": "CANALAVE_CITY"
     },
