@@ -45022,7 +45022,7 @@
      "ccccccccccccccc",
      "ccccccccccccccc",
      "ccccccc.ccccccc",
-     "cccccc.N.cccccc",
+     "cccccc...cccccc",
      "cccc.......cccc",
      "ccccc.c.c.ccccc",
      "ccccc.....ccccc",
@@ -45051,11 +45051,143 @@
      "_signs_in_picture": true,
      "_buildings_in_picture": true
     },
-    "people": [
-     "OPEN THE CHAMBERS"
-    ],
+    "people": [],
     "theme": "room",
-    "title": "Tanoby Key"
+    "title": "Tanoby Key",
+    "boxes": [
+     [
+      6,
+      6
+     ],
+     [
+      7,
+      6
+     ],
+     [
+      8,
+      6
+     ],
+     [
+      6,
+      9
+     ],
+     [
+      8,
+      9
+     ],
+     [
+      6,
+      10
+     ],
+     [
+      8,
+      10
+     ]
+    ],
+    "box_look": "img:graphics/tiles/fr/ow_rock.png",
+    "box_strength": true,
+    "boxes_fresh": true,
+    "box_switches": [
+     {
+      "on": [
+       7,
+       2
+      ],
+      "flag": "tanoby_key_1",
+      "lines": [
+       "Click! The boulder settled onto the switch."
+      ]
+     },
+     {
+      "on": [
+       4,
+       4
+      ],
+      "flag": "tanoby_key_2",
+      "lines": [
+       "Click! The boulder settled onto the switch."
+      ]
+     },
+     {
+      "on": [
+       10,
+       4
+      ],
+      "flag": "tanoby_key_3",
+      "lines": [
+       "Click! The boulder settled onto the switch."
+      ]
+     },
+     {
+      "on": [
+       5,
+       6
+      ],
+      "flag": "tanoby_key_4",
+      "lines": [
+       "Click! The boulder settled onto the switch."
+      ]
+     },
+     {
+      "on": [
+       9,
+       6
+      ],
+      "flag": "tanoby_key_5",
+      "lines": [
+       "Click! The boulder settled onto the switch."
+      ]
+     },
+     {
+      "on": [
+       5,
+       8
+      ],
+      "flag": "tanoby_key_6",
+      "lines": [
+       "Click! The boulder settled onto the switch."
+      ]
+     },
+     {
+      "on": [
+       9,
+       8
+      ],
+      "flag": "tanoby_key_7",
+      "lines": [
+       "Click! The boulder settled onto the switch."
+      ]
+     }
+    ],
+    "scenes": [
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        14,
+        15
+       ]
+      },
+      "condition": [
+       "tanoby_key_1",
+       "tanoby_key_2",
+       "tanoby_key_3",
+       "tanoby_key_4",
+       "tanoby_key_5",
+       "tanoby_key_6",
+       "tanoby_key_7",
+       "not:tanoby_chambers_open"
+      ],
+      "flag": "tanoby_chambers_open",
+      "cast": [],
+      "shake": 900,
+      "call": [
+       "A deep rumble echoes up through the canyon...",
+       "Somewhere in the Tanoby Ruins, the chamber doors have opened!"
+      ]
+     }
+    ]
    },
    "house": {
     "art": [
@@ -45861,7 +45993,7 @@
      "cccccc................ccccccc",
      "ccccccc..............cccccccc",
      "cccccccc.............cccccccc",
-     "cccccccc.....N......ccccccccc",
+     "cccccccc............ccccccccc",
      "cccccccc.....N......ccccccccc",
      "cccccccc.........cccccccccccc",
      "ccccccccc...11...cccccccccccc",
@@ -45886,7 +46018,6 @@
      "_buildings_in_picture": true
     },
     "people": [
-     "FOLLOW THE PINK SHADOW",
      "CHALLENGE MEW"
     ],
     "links": {
@@ -45916,8 +46047,7 @@
    "The forest"
   ],
   "figure_floors": {
-   "CHALLENGE MEW": 1,
-   "FOLLOW THE PINK SHADOW": 1
+   "CHALLENGE MEW": 1
   }
  },
  "THREE_ISLE_PORT": {
@@ -160802,7 +160932,8 @@
        "flag_condition": "sealed_chamber_dug"
       },
       "lines": [
-       "Braille is carved into the wall: [[braille:DIG HERE]]", "It reads: \"Dig here.\""
+       "Braille is carved into the wall: [[braille:DIG HERE]]",
+       "It reads: \"Dig here.\""
       ],
       "open_with": {
        "condition": [
@@ -160810,7 +160941,8 @@
        ],
        "flag": "sealed_chamber_dug",
        "lines": [
-        "Braille is carved into the wall: [[braille:DIG HERE]]", "It reads: \"Dig here.\"",
+        "Braille is carved into the wall: [[braille:DIG HERE]]",
+        "It reads: \"Dig here.\"",
         "Your Pokémon used Dig! A way through the wall opened up!"
        ]
       }

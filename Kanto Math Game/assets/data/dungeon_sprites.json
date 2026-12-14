@@ -8586,9 +8586,6 @@
     "ROCKET_WAREHOUSE:UNLOCK THE DOORS": {
       "pic": "graphics/dungeon/characters/fr_prop_pc.png"
     },
-    "SEVAULT_CANYON:OPEN THE CHAMBERS": {
-      "pic": "graphics/dungeon/characters/fr_prop_pc.png"
-    },
     "POWER_PLANT:Trader": {
       "sheet": "fr_22.png"
     },
@@ -17661,7 +17658,7 @@
     },
     "BIRTH_ISLAND:SAIL HOME": {
       "sheet": "fr_62.png"
-    },
+    }, "BIRTH_ISLAND:SEEK DEOXYS": {"pic": "graphics/tiles/fr/ow_deoxys_triangle.png"},
     "VALENCIA_ISLAND:Old Rod fisherman": {
       "sheet": "oi_57.png"
     },
