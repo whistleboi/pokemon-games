@@ -125253,7 +125253,7 @@
      ".N....N.......",
      ".....cccc.....",
      ".....cccc.....",
-     "...........N..",
+     "........N..N..",
      "..............",
      "c.....nn.....c"
     ],
@@ -125318,6 +125318,21 @@
        "flag": "slateport_fan_club_scarves",
        "done": [
         "Fan Club chairman: A scarf suits a well-loved Pokémon. Wear them with pride!"
+       ]
+      }
+     },
+     {
+      "text": "Swagger tutor",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Man: My Azumarill and I strut about all day. It's called Swagger! Want your Pokémon to learn it?"
+       ],
+       "tutor": {
+        "move": "SWAGGER"
+       },
+       "fail": [
+        "Hmm... none of your Pokémon can learn Swagger from me."
        ]
       }
      },
@@ -126611,7 +126626,7 @@
    "ccccccccccccc.......ccccccccc.cccccccccc",
    "ccccccccAcccc.......ccBcccccc.cccccCcccc",
    "c......cDc...........cDccc.......ccDcccc",
-   "c..........!......N..............!.....c",
+   "c.........N!......N..............!.....c",
    "<........N...N.....!.N................N>",
    "<......................................>",
    "<..............................N.......>",
@@ -126655,6 +126670,21 @@
    "_buildings_in_picture": true
   },
   "people": [
+   {
+    "text": "Rollout tutor",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Man: Roll and roll and roll some more - each turn it hits harder! Shall I teach your Pokémon Rollout?"
+     ],
+     "tutor": {
+      "move": "ROLLOUT"
+     },
+     "fail": [
+      "Hmm... none of your Pokémon can learn Rollout from me."
+     ]
+    }
+   },
    {
     "text": "Shopper",
     "action": "EVENT",
@@ -128779,7 +128809,7 @@
      "cccccccccccccc",
      "....cccNcc..N.",
      "....cccmcc....",
-     "..............",
+     "............N.",
      "....N.........",
      "c<........Ncc.",
      "...........cc.",
@@ -128809,6 +128839,21 @@
       "event": {
        "lines": [
         "People come to Verdanturf for the clean air. The wind keeps the volcano's ash away."
+       ]
+      }
+     },
+     {
+      "text": "Fury Cutter tutor",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Boy: Slash, slash, slash! Fury Cutter gets stronger every time it hits. Want to learn it?"
+       ],
+       "tutor": {
+        "move": "FURY-CUTTER"
+       },
+       "fail": [
+        "Hmm... none of your Pokémon can learn Fury Cutter from me."
        ]
       }
      },
@@ -131542,7 +131587,7 @@
     "art": [
      "ccccccccccc",
      "ccccccccccc",
-     "ccm....N...",
+     "ccm.N..N...",
      "cNm..N....c",
      "cmc...cc..c",
      "......cc..c",
@@ -131565,6 +131610,21 @@
      "_buildings_in_picture": true
     },
     "people": [
+     {
+      "text": "Metronome tutor",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Girl: Wag a finger and anything can happen! I'll teach your Pokémon Metronome."
+       ],
+       "tutor": {
+        "move": "METRONOME"
+       },
+       "fail": [
+        "Hmm... none of your Pokémon can learn Metronome from me."
+       ]
+      }
+     },
      {
       "text": "Little girl",
       "action": "EVENT",
@@ -134883,8 +134943,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Ah, young one! I copy the way the old folks of this town talk. Wise, is it not?"
-       ]
+        "Ah, young one! I copy the way the old folks of this town talk. Wise, is it not?",
+        "Boy: Copying is my art! Shall I teach your Pokémon to Mimic, as I do?"
+       ],
+       "tutor": {
+        "move": "MIMIC"
+       }
       }
      },
      {
@@ -135251,7 +135315,7 @@
    "cccccAcccccccccccccccccccccccccccccccccc",
    ".ccccDccccnccccccccccccccnccccccnccccccc",
    "<.......cc.cccccccccccccc.cccccc.cccc..>",
-   "<..........cccccccccccccc.cccccc.......>",
+   "<........N.cccccccccccccc.cccccc.......>",
    "<.....!....cccccccccccccc..ccccc.......>",
    "<....N..N..ccccccc.cccBcc.!cccccN......>",
    "c..........ccccccc...cDc...cccc....ccccc",
@@ -135286,6 +135350,21 @@
    "_buildings_in_picture": true
   },
   "people": [
+   {
+    "text": "Sleep Talk tutor",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Old man: Zzz... Hm? Even asleep I can fight. It's Sleep Talk! Let me teach your Pokémon."
+     ],
+     "tutor": {
+      "move": "SLEEP-TALK"
+     },
+     "fail": [
+      "Hmm... none of your Pokémon can learn Sleep Talk from me."
+     ]
+    }
+   },
    "Boy",
    {
     "text": "Kind local",
@@ -139562,6 +139641,7 @@
        "SUPER_POTION",
        "HYPER_POTION",
        "MAX_POTION",
+       "FULL_RESTORE",
        "REVIVE",
        "ANTIDOTE",
        "PARALYZE_HEAL",
@@ -139811,20 +139891,23 @@
       "text": "Attack TM clerk",
       "action": "SHOP",
       "stock": [
-       "TM141",
-       "TM166",
-       "TM143",
-       "TM163"
+       "TM:FIRE-BLAST",
+       "TM:THUNDER",
+       "TM:BLIZZARD",
+       "TM:FOCUS-BLAST",
+       "TM:STONE-EDGE",
+       "TM:HYPER-BEAM",
+       "TM:GIGA-IMPACT"
       ]
      },
      {
       "text": "Defence TM clerk",
       "action": "SHOP",
       "stock": [
-       "TM007",
-       "TM236",
-       "TM074",
-       "TM075"
+       "TM:PROTECT",
+       "TM:SAFEGUARD",
+       "TM:REFLECT",
+       "TM:LIGHT-SCREEN"
       ]
      }
     ],
@@ -140079,8 +140162,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Looking out from up here, I wish there were two of me, to see twice as much!"
-       ]
+        "Looking out from up here, I wish there were two of me, to see twice as much!",
+        "Girl: A copy of yourself to take the hits... That's Substitute! Shall I teach it to your Pokémon?"
+       ],
+       "tutor": {
+        "move": "SUBSTITUTE"
+       }
       }
      }
     ],
@@ -144713,7 +144800,7 @@
    "<=======...........N..ccc..cccc.............N.....ccccc...........cDcc..ccccccco",
    "<.======.....................cc...................cccccc...............cccccccco",
    "<..=cc==.....................ccc..cccccccccc.........cccc..cccccc....c.ccccccooo",
-   "<..=====..oooo...............ccc..cccccccccc..........ccc..ccccccc..ccccccccoooo",
+   "<..=====.Noooo...............ccc..cccccccccc..........ccc..ccccccc..ccccccccoooo",
    "<..=====..ooooooo..............N...ccccccccc.................Nccccccccccccccoooo",
    "<o..===..oooooooooooooo.............ccccccccc.N.................cccccccccccooooo",
    "<oo.....oooooooooooooooooooo.......cccccccc.cc..ccc................ccccccccooooo",
@@ -144840,6 +144927,21 @@
     }
    },
    "Woman",
+   {
+    "text": "Dynamic Punch tutor",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Black Belt: Hiyah! I punch the sea when the Gym gets me down. It's DynamicPunch! Want it for your Pokémon?"
+     ],
+     "tutor": {
+      "move": "DYNAMIC-PUNCH"
+     },
+     "fail": [
+      "Hmm... none of your Pokémon can learn Dynamic Punch from me."
+     ]
+    }
+   },
    {
     "text": "Wave watcher",
     "action": "EVENT",
@@ -153418,7 +153520,7 @@
     "art": [
      "cccccccccccccc",
      "cccccccccccccc",
-     "....cccNcc....",
+     "..N.cccNcc....",
      "..N.cccmcc....",
      "............N.",
      "..............",
@@ -153443,6 +153545,21 @@
      "_buildings_in_picture": true
     },
     "people": [
+     {
+      "text": "Double-Edge tutor",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Girl: Give it everything, even if it hurts you too! That's Double-Edge. Shall I teach it?"
+       ],
+       "tutor": {
+        "move": "DOUBLE-EDGE"
+       },
+       "fail": [
+        "Hmm... none of your Pokémon can learn Double Edge from me."
+       ]
+      }
+     },
      "Heal",
      {
       "text": "Smitten girl",
@@ -154208,7 +154325,7 @@
      "ccccccccccc",
      "ccmcmcccccc",
      "..ccc......",
-     "...........",
+     ".........N.",
      "......Ncc..",
      ".......cc..",
      "...........",
@@ -154230,6 +154347,23 @@
      "_buildings_in_picture": true
     },
     "people": [
+     {
+      "text": "Draco Meteor tutor",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Old woman: Only a Dragon-type that trusts you completely can call down Draco Meteor.",
+        "Old woman: Show me such a Pokémon and I'll teach it."
+       ],
+       "tutor": {
+        "move": "DRACO-METEOR",
+        "min_friend": 220
+       },
+       "fail": [
+        "Old woman: None of your Pokémon is a Dragon-type that trusts you fully... Come back when one does."
+       ]
+      }
+     },
      {
       "text": "Retired Trainer",
       "action": "EVENT",
@@ -166108,9 +166242,9 @@
     }
    },
    "Whismur show",
-   "Tutor Thunder Punch",
-   "Tutor Fire Punch",
-   "Tutor Ice Punch",
+   "Resort tutor: quick moves",
+   "Resort tutor: power moves",
+   "Resort tutor: tricky moves",
    {
     "text": "Old-timer",
     "action": "EVENT",
@@ -166123,7 +166257,7 @@
    "Berry lover",
    "Little girl",
    "Bike fan",
-   "Tutor Superpower",
+   "Resort tutor: field moves",
    "Magma Grunt",
    "Aqua Grunt",
    "Wally",
@@ -167496,7 +167630,7 @@
      "ccccccccccccc",
      "cccccc1cccccc",
      "c.cc.....cccc",
-     "c.cN......ccc",
+     "c.cN.N..N.ccc",
      "c.mmmm.mmmmcc",
      "..mmmm.mmmm..",
      ".............",
@@ -167517,6 +167651,8 @@
     },
     "people": [
      "Maison attendant",
+     "Maison prizes (stats)",
+     "Maison prizes (held items)",
      "Maison fan",
      "Streak hopeful",
      "Maison regular",

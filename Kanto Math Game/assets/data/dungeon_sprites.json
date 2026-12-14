@@ -13474,20 +13474,26 @@
     "HOENN_BATTLE_FRONTIER:Whismur show": {
       "sheet": "em_24.png"
     },
-    "HOENN_BATTLE_FRONTIER:Tutor Thunder Punch": {
+    "HOENN_BATTLE_FRONTIER:Resort tutor: quick moves": {
       "sheet": "em_21.png"
     },
-    "HOENN_BATTLE_FRONTIER:Tutor Fire Punch": {
+    "HOENN_BATTLE_FRONTIER:Resort tutor: power moves": {
       "sheet": "em_48.png"
     },
-    "HOENN_BATTLE_FRONTIER:Tutor Ice Punch": {
+    "HOENN_BATTLE_FRONTIER:Resort tutor: tricky moves": {
       "sheet": "em_26.png"
     },
-    "HOENN_BATTLE_FRONTIER:Tutor Superpower": {
+    "HOENN_BATTLE_FRONTIER:Resort tutor: field moves": {
       "sheet": "em_15.png"
     },
     "HOENN_BATTLE_FRONTIER:Bike fan": {
       "sheet": "em_37.png"
+    },
+    "HOENN_BATTLE_FRONTIER:Maison prizes (stats)": {
+      "sheet": "em_85.png"
+    },
+    "HOENN_BATTLE_FRONTIER:Maison prizes (held items)": {
+      "sheet": "em_85.png"
     },
     "HOENN_BATTLE_FRONTIER:Maison attendant": {
       "sheet": "em_85.png"
