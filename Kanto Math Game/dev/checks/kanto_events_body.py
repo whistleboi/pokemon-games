@@ -372,22 +372,64 @@ _t = town("CELADON_CITY", "KANTO_ROUTE_7", room="mansion_roof")
 meet(_t, "EEVEE")
 check(story.story_flags.get("got_eevee_celadon_roof") and any(getattr(p, "id", None) == 133 for p in story.player_team),
       "the Poke Ball out on Celadon Mansion's roof is an Eevee (Lv 25)")
-story.story_flags["got_ss_ticket_bill"] = True
-story.story_flags.pop("received_bill_eevee_evolved", None)
+print("\n== G4 (12-13): Bill's Cell Separator, three Eevee in one run, the Dojo's pick")
+for _f in ("got_ss_ticket_bill", "bill_in_pod", "bill_separated", "received_bill_eevee_1", "received_bill_eevee_evolved"):
+    story.story_flags.pop(_f, None)
+story.inventory.pop("SS_TICKET", None)
+_b = place("BILLS_HOUSE", "KANTO_ROUTE_25")
+check({o.get("text") for o in _b._people().values()} == {"Talk to Bill"} and (5, 5) in _b.signs, "Bill's house before the ticket: only the Pokemon-Bill, and his PC to use")
+said.clear(); _b._read((5, 5)); play()
+check(not story.story_flags.get("bill_separated") and not story.inventory.get("SS_TICKET"), "...the PC does nothing till Bill has asked for help")
+_w = meet(_b, "Talk to Bill", n=1500) or []
+play(n=1500, until=lambda: not _b.scenes.busy())
+check(story.story_flags.get("bill_in_pod") and any("stuck together" in str(l) for l in said) and "Talk to Bill" not in {o.get("text") for o in _b._people().values()},
+      f"talking to the Pokemon: Bill explains and walks into the Teleporter ({said[-1:]})")
+said.clear(); _b.player = _b.anim_from = (5, 6); _b.facing = (0, -1); _b._read((5, 5))
+play(n=3000, until=lambda: story.story_flags.get("bill_separated") and not _b.scenes.busy())
+play()
+check(story.story_flags.get("got_ss_ticket_bill") and story.inventory.get("SS_TICKET") == 1 and any("Cell Separation" in str(l) for l in said) and any("old self" in str(l) for l in said),
+      f"the Cell Separation System: Bill walks out of the pod and gives the S.S. Ticket ({said[-2:]})")
+_b = place("BILLS_HOUSE", "KANTO_ROUTE_25")
+check({o.get("text") for o in _b._people().values()} == {"Bill"}, "...after that Bill himself stands by his machine")
+team(25, level=30)
+_w = meet(_b, "Bill") or []
+check(not story.story_flags.get("received_bill_eevee_1") and not any(p.id == 133 for p in story.player_team) and any("evolved Eevee" in str(l) for l in _w),
+      f"Bill with no evolved Eevee: he asks to see one, no gift yet ({_w[-1:]})")
 team(25, 134, level=30)
-_b = place("BILLS_HOUSE", "KANTO_ROUTE_25")
 _w = meet(_b, "Bill") or []
-check(not story.story_flags.get("received_bill_eevee_evolved") and not any(p.id == 133 for p in story.player_team) and any("two evolved Eevee" in str(l) for l in _w),
-      f"Bill with one evolved Eevee: he asks to see two, no gift yet ({_w[-1:]})")
-team(134, 135, level=30)
-_b = place("BILLS_HOUSE", "KANTO_ROUTE_25")
-_w = meet(_b, "Bill") or []
-check(story.story_flags.get("received_bill_eevee_evolved") and any(p.id == 133 for p in story.player_team),
-      f"...with Vaporeon and Jolteon he gives you an Eevee ({_w[-2:]})")
+check(story.story_flags.get("received_bill_eevee_1") and not story.story_flags.get("received_bill_eevee_evolved") and any(p.id == 133 for p in story.player_team),
+      f"...show him Vaporeon and he gives you an Eevee ({_w[-1:]})")
 _n = len(story.player_team)
-_b = place("BILLS_HOUSE", "KANTO_ROUTE_25")
+_w = meet(_b, "Bill") or []
+check(len(story.player_team) == _n and any("two evolved Eevee" in str(l) for l in _w), f"...with one evolved still, no more: he wants to see two ({_w[-1:]})")
+team(134, 135, level=30)
+_w = meet(_b, "Bill") or []
+check(story.story_flags.get("received_bill_eevee_evolved") and any(p.id == 133 for p in story.player_team), f"...Vaporeon and Jolteon: his last Eevee, the run's third with Celadon's ({_w[-1:]})")
+_n = len(story.player_team)
 meet(_b, "Bill")
-check(len(story.player_team) == _n, "...once only")
+check(len(story.player_team) == _n, "...and no more after that")
+story.story_flags.pop("received_bill_eevee_1", None); story.story_flags["received_bill_eevee_evolved"] = True
+team(134, 135, level=30); _n = len(story.player_team); meet(_b, "Bill")
+check(len(story.player_team) == _n, "an old save that had Bill's one Eevee gets no more")
+for _f in ("dojo_master_beaten", "dojo_gift_1", "dojo_gift_1_id", "dojo_gift_2"):
+    story.story_flags.pop(_f, None)
+_bd = {k: list(v) for k, v in story.badges.items()}
+for _k in list(story.badges): story.badges[_k] = [b for b in story.badges[_k] if "MARSH" not in str(b).upper()]
+team(25, level=30)
+_t = town("SAFFRON_CITY", "KANTO_ROUTE_5")
+_t.visit_dojo(); play()
+check(not story.story_flags.get("dojo_gift_1") and len(story.player_team) == 1, "the Dojo before its Master is beaten: no prize")
+story.story_flags["dojo_master_beaten"] = True
+_t.visit_dojo(); said.clear(); play(picks=[107])
+check(story.story_flags.get("dojo_gift_1_id") == 107 and any(p.id == 107 for p in story.player_team) and not any(p.id == 106 for p in story.player_team)
+      and next(p for p in story.player_team if p.id == 107).level == 25, f"...beat the Karate Master and pick: Hitmonchan, Lv 25 ({said[-1:]})")
+_n = len(story.player_team)
+_t.visit_dojo(); play()
+check(len(story.player_team) == _n and not story.story_flags.get("dojo_gift_2"), "...the other one waits for the Marsh Badge")
+story.badges.setdefault("KANTO", []).append("MARSH")
+_t.visit_dojo(); play()
+check(story.story_flags.get("dojo_gift_2") and any(p.id == 106 for p in story.player_team), "...beat Sabrina and Hitmonlee is yours too")
+story.badges.clear(); story.badges.update(_bd)
 from src.states.game_corner import prizes_here as _ph
 story.current_area_key = "TWO_ISLAND"
 check(_ph(story) == [], "Two Island's Joyful Game Corner has no prize list of its own (FireRed: its games give Berries), not Celadon's")
