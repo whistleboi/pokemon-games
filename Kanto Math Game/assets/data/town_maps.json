@@ -45022,7 +45022,7 @@
      "ccccccccccccccc",
      "ccccccccccccccc",
      "ccccccc.ccccccc",
-     "cccccc.N.cccccc",
+     "cccccc...cccccc",
      "cccc.......cccc",
      "ccccc.c.c.ccccc",
      "ccccc.....ccccc",
@@ -45051,11 +45051,143 @@
      "_signs_in_picture": true,
      "_buildings_in_picture": true
     },
-    "people": [
-     "OPEN THE CHAMBERS"
-    ],
+    "people": [],
     "theme": "room",
-    "title": "Tanoby Key"
+    "title": "Tanoby Key",
+    "boxes": [
+     [
+      6,
+      6
+     ],
+     [
+      7,
+      6
+     ],
+     [
+      8,
+      6
+     ],
+     [
+      6,
+      9
+     ],
+     [
+      8,
+      9
+     ],
+     [
+      6,
+      10
+     ],
+     [
+      8,
+      10
+     ]
+    ],
+    "box_look": "img:graphics/tiles/fr/ow_rock.png",
+    "box_strength": true,
+    "boxes_fresh": true,
+    "box_switches": [
+     {
+      "on": [
+       7,
+       2
+      ],
+      "flag": "tanoby_key_1",
+      "lines": [
+       "Click! The boulder settled onto the switch."
+      ]
+     },
+     {
+      "on": [
+       4,
+       4
+      ],
+      "flag": "tanoby_key_2",
+      "lines": [
+       "Click! The boulder settled onto the switch."
+      ]
+     },
+     {
+      "on": [
+       10,
+       4
+      ],
+      "flag": "tanoby_key_3",
+      "lines": [
+       "Click! The boulder settled onto the switch."
+      ]
+     },
+     {
+      "on": [
+       5,
+       6
+      ],
+      "flag": "tanoby_key_4",
+      "lines": [
+       "Click! The boulder settled onto the switch."
+      ]
+     },
+     {
+      "on": [
+       9,
+       6
+      ],
+      "flag": "tanoby_key_5",
+      "lines": [
+       "Click! The boulder settled onto the switch."
+      ]
+     },
+     {
+      "on": [
+       5,
+       8
+      ],
+      "flag": "tanoby_key_6",
+      "lines": [
+       "Click! The boulder settled onto the switch."
+      ]
+     },
+     {
+      "on": [
+       9,
+       8
+      ],
+      "flag": "tanoby_key_7",
+      "lines": [
+       "Click! The boulder settled onto the switch."
+      ]
+     }
+    ],
+    "scenes": [
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        14,
+        15
+       ]
+      },
+      "condition": [
+       "tanoby_key_1",
+       "tanoby_key_2",
+       "tanoby_key_3",
+       "tanoby_key_4",
+       "tanoby_key_5",
+       "tanoby_key_6",
+       "tanoby_key_7",
+       "not:tanoby_chambers_open"
+      ],
+      "flag": "tanoby_chambers_open",
+      "cast": [],
+      "shake": 900,
+      "call": [
+       "A deep rumble echoes up through the canyon...",
+       "Somewhere in the Tanoby Ruins, the chamber doors have opened!"
+      ]
+     }
+    ]
    },
    "house": {
     "art": [
@@ -45861,7 +45993,7 @@
      "cccccc................ccccccc",
      "ccccccc..............cccccccc",
      "cccccccc.............cccccccc",
-     "cccccccc.....N......ccccccccc",
+     "cccccccc............ccccccccc",
      "cccccccc.....N......ccccccccc",
      "cccccccc.........cccccccccccc",
      "ccccccccc...11...cccccccccccc",
@@ -45886,7 +46018,6 @@
      "_buildings_in_picture": true
     },
     "people": [
-     "FOLLOW THE PINK SHADOW",
      "CHALLENGE MEW"
     ],
     "links": {
@@ -45916,8 +46047,7 @@
    "The forest"
   ],
   "figure_floors": {
-   "CHALLENGE MEW": 1,
-   "FOLLOW THE PINK SHADOW": 1
+   "CHALLENGE MEW": 1
   }
  },
  "THREE_ISLE_PORT": {
@@ -125123,7 +125253,7 @@
      ".N....N.......",
      ".....cccc.....",
      ".....cccc.....",
-     "...........N..",
+     "........N..N..",
      "..............",
      "c.....nn.....c"
     ],
@@ -125188,6 +125318,21 @@
        "flag": "slateport_fan_club_scarves",
        "done": [
         "Fan Club chairman: A scarf suits a well-loved Pokémon. Wear them with pride!"
+       ]
+      }
+     },
+     {
+      "text": "Swagger tutor",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Man: My Azumarill and I strut about all day. It's called Swagger! Want your Pokémon to learn it?"
+       ],
+       "tutor": {
+        "move": "SWAGGER"
+       },
+       "fail": [
+        "Hmm... none of your Pokémon can learn Swagger from me."
        ]
       }
      },
@@ -126481,7 +126626,7 @@
    "ccccccccccccc.......ccccccccc.cccccccccc",
    "ccccccccAcccc.......ccBcccccc.cccccCcccc",
    "c......cDc...........cDccc.......ccDcccc",
-   "c..........!......N..............!.....c",
+   "c.........N!......N..............!.....c",
    "<........N...N.....!.N................N>",
    "<......................................>",
    "<..............................N.......>",
@@ -126525,6 +126670,21 @@
    "_buildings_in_picture": true
   },
   "people": [
+   {
+    "text": "Rollout tutor",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Man: Roll and roll and roll some more - each turn it hits harder! Shall I teach your Pokémon Rollout?"
+     ],
+     "tutor": {
+      "move": "ROLLOUT"
+     },
+     "fail": [
+      "Hmm... none of your Pokémon can learn Rollout from me."
+     ]
+    }
+   },
    {
     "text": "Shopper",
     "action": "EVENT",
@@ -128649,7 +128809,7 @@
      "cccccccccccccc",
      "....cccNcc..N.",
      "....cccmcc....",
-     "..............",
+     "............N.",
      "....N.........",
      "c<........Ncc.",
      "...........cc.",
@@ -128679,6 +128839,21 @@
       "event": {
        "lines": [
         "People come to Verdanturf for the clean air. The wind keeps the volcano's ash away."
+       ]
+      }
+     },
+     {
+      "text": "Fury Cutter tutor",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Boy: Slash, slash, slash! Fury Cutter gets stronger every time it hits. Want to learn it?"
+       ],
+       "tutor": {
+        "move": "FURY-CUTTER"
+       },
+       "fail": [
+        "Hmm... none of your Pokémon can learn Fury Cutter from me."
        ]
       }
      },
@@ -131412,7 +131587,7 @@
     "art": [
      "ccccccccccc",
      "ccccccccccc",
-     "ccm....N...",
+     "ccm.N..N...",
      "cNm..N....c",
      "cmc...cc..c",
      "......cc..c",
@@ -131435,6 +131610,21 @@
      "_buildings_in_picture": true
     },
     "people": [
+     {
+      "text": "Metronome tutor",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Girl: Wag a finger and anything can happen! I'll teach your Pokémon Metronome."
+       ],
+       "tutor": {
+        "move": "METRONOME"
+       },
+       "fail": [
+        "Hmm... none of your Pokémon can learn Metronome from me."
+       ]
+      }
+     },
      {
       "text": "Little girl",
       "action": "EVENT",
@@ -134753,8 +134943,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Ah, young one! I copy the way the old folks of this town talk. Wise, is it not?"
-       ]
+        "Ah, young one! I copy the way the old folks of this town talk. Wise, is it not?",
+        "Boy: Copying is my art! Shall I teach your Pokémon to Mimic, as I do?"
+       ],
+       "tutor": {
+        "move": "MIMIC"
+       }
       }
      },
      {
@@ -135121,7 +135315,7 @@
    "cccccAcccccccccccccccccccccccccccccccccc",
    ".ccccDccccnccccccccccccccnccccccnccccccc",
    "<.......cc.cccccccccccccc.cccccc.cccc..>",
-   "<..........cccccccccccccc.cccccc.......>",
+   "<........N.cccccccccccccc.cccccc.......>",
    "<.....!....cccccccccccccc..ccccc.......>",
    "<....N..N..ccccccc.cccBcc.!cccccN......>",
    "c..........ccccccc...cDc...cccc....ccccc",
@@ -135156,6 +135350,21 @@
    "_buildings_in_picture": true
   },
   "people": [
+   {
+    "text": "Sleep Talk tutor",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Old man: Zzz... Hm? Even asleep I can fight. It's Sleep Talk! Let me teach your Pokémon."
+     ],
+     "tutor": {
+      "move": "SLEEP-TALK"
+     },
+     "fail": [
+      "Hmm... none of your Pokémon can learn Sleep Talk from me."
+     ]
+    }
+   },
    "Boy",
    {
     "text": "Kind local",
@@ -139432,6 +139641,7 @@
        "SUPER_POTION",
        "HYPER_POTION",
        "MAX_POTION",
+       "FULL_RESTORE",
        "REVIVE",
        "ANTIDOTE",
        "PARALYZE_HEAL",
@@ -139681,20 +139891,23 @@
       "text": "Attack TM clerk",
       "action": "SHOP",
       "stock": [
-       "TM141",
-       "TM166",
-       "TM143",
-       "TM163"
+       "TM:FIRE-BLAST",
+       "TM:THUNDER",
+       "TM:BLIZZARD",
+       "TM:FOCUS-BLAST",
+       "TM:STONE-EDGE",
+       "TM:HYPER-BEAM",
+       "TM:GIGA-IMPACT"
       ]
      },
      {
       "text": "Defence TM clerk",
       "action": "SHOP",
       "stock": [
-       "TM007",
-       "TM236",
-       "TM074",
-       "TM075"
+       "TM:PROTECT",
+       "TM:SAFEGUARD",
+       "TM:REFLECT",
+       "TM:LIGHT-SCREEN"
       ]
      }
     ],
@@ -139949,8 +140162,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Looking out from up here, I wish there were two of me, to see twice as much!"
-       ]
+        "Looking out from up here, I wish there were two of me, to see twice as much!",
+        "Girl: A copy of yourself to take the hits... That's Substitute! Shall I teach it to your Pokémon?"
+       ],
+       "tutor": {
+        "move": "SUBSTITUTE"
+       }
       }
      }
     ],
@@ -144583,7 +144800,7 @@
    "<=======...........N..ccc..cccc.............N.....ccccc...........cDcc..ccccccco",
    "<.======.....................cc...................cccccc...............cccccccco",
    "<..=cc==.....................ccc..cccccccccc.........cccc..cccccc....c.ccccccooo",
-   "<..=====..oooo...............ccc..cccccccccc..........ccc..ccccccc..ccccccccoooo",
+   "<..=====.Noooo...............ccc..cccccccccc..........ccc..ccccccc..ccccccccoooo",
    "<..=====..ooooooo..............N...ccccccccc.................Nccccccccccccccoooo",
    "<o..===..oooooooooooooo.............ccccccccc.N.................cccccccccccooooo",
    "<oo.....oooooooooooooooooooo.......cccccccc.cc..ccc................ccccccccooooo",
@@ -144710,6 +144927,21 @@
     }
    },
    "Woman",
+   {
+    "text": "Dynamic Punch tutor",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Black Belt: Hiyah! I punch the sea when the Gym gets me down. It's DynamicPunch! Want it for your Pokémon?"
+     ],
+     "tutor": {
+      "move": "DYNAMIC-PUNCH"
+     },
+     "fail": [
+      "Hmm... none of your Pokémon can learn Dynamic Punch from me."
+     ]
+    }
+   },
    {
     "text": "Wave watcher",
     "action": "EVENT",
@@ -153288,7 +153520,7 @@
     "art": [
      "cccccccccccccc",
      "cccccccccccccc",
-     "....cccNcc....",
+     "..N.cccNcc....",
      "..N.cccmcc....",
      "............N.",
      "..............",
@@ -153313,6 +153545,21 @@
      "_buildings_in_picture": true
     },
     "people": [
+     {
+      "text": "Double-Edge tutor",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Girl: Give it everything, even if it hurts you too! That's Double-Edge. Shall I teach it?"
+       ],
+       "tutor": {
+        "move": "DOUBLE-EDGE"
+       },
+       "fail": [
+        "Hmm... none of your Pokémon can learn Double Edge from me."
+       ]
+      }
+     },
      "Heal",
      {
       "text": "Smitten girl",
@@ -154078,7 +154325,7 @@
      "ccccccccccc",
      "ccmcmcccccc",
      "..ccc......",
-     "...........",
+     ".........N.",
      "......Ncc..",
      ".......cc..",
      "...........",
@@ -154100,6 +154347,23 @@
      "_buildings_in_picture": true
     },
     "people": [
+     {
+      "text": "Draco Meteor tutor",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Old woman: Only a Dragon-type that trusts you completely can call down Draco Meteor.",
+        "Old woman: Show me such a Pokémon and I'll teach it."
+       ],
+       "tutor": {
+        "move": "DRACO-METEOR",
+        "min_friend": 220
+       },
+       "fail": [
+        "Old woman: None of your Pokémon is a Dragon-type that trusts you fully... Come back when one does."
+       ]
+      }
+     },
      {
       "text": "Retired Trainer",
       "action": "EVENT",
@@ -165978,9 +166242,9 @@
     }
    },
    "Whismur show",
-   "Tutor Thunder Punch",
-   "Tutor Fire Punch",
-   "Tutor Ice Punch",
+   "Resort tutor: quick moves",
+   "Resort tutor: power moves",
+   "Resort tutor: tricky moves",
    {
     "text": "Old-timer",
     "action": "EVENT",
@@ -165993,7 +166257,7 @@
    "Berry lover",
    "Little girl",
    "Bike fan",
-   "Tutor Superpower",
+   "Resort tutor: field moves",
    "Magma Grunt",
    "Aqua Grunt",
    "Wally",
@@ -167366,7 +167630,7 @@
      "ccccccccccccc",
      "cccccc1cccccc",
      "c.cc.....cccc",
-     "c.cN......ccc",
+     "c.cN.N..N.ccc",
      "c.mmmm.mmmmcc",
      "..mmmm.mmmm..",
      ".............",
@@ -167387,6 +167651,8 @@
     },
     "people": [
      "Maison attendant",
+     "Maison prizes (stats)",
+     "Maison prizes (held items)",
      "Maison fan",
      "Streak hopeful",
      "Maison regular",
@@ -179867,7 +180133,7 @@
      "cmmmmmmmmcmmmcmm.mmmmc",
      "c........c...cm......c",
      "c.mmm................c",
-     "c......N............mc",
+     "c......N.N..........mc",
      "c.............m....mmc",
      "ccc........ccccccccccc",
      "cmm........mmccccccccc",
@@ -180431,6 +180697,34 @@
     },
     "people": [
      "Visit Professor Rowan",
+     {
+      "text": "Professor Oak",
+      "action": "EVENT",
+      "condition": [
+       "beat_sinnoh_champion",
+       "not:sinnoh_oak_national"
+      ],
+      "event": {
+       "requires": [
+        "dex_seen:SINNOH"
+       ],
+       "fail": [
+        "Professor Oak: Ah, the new Champion! I'm Oak - Rowan and I go back a long way.",
+        "Professor Oak: Rowan tells me you're filling in the Sinnoh Pokedex. See every Pokemon in it, and I'll have something for you!"
+       ],
+       "lines": [
+        "Professor Oak: Well, well! You've seen every Pokemon in the Sinnoh Pokedex. Splendid work!",
+        "Professor Rowan: Hm. I told you, Oak. This one is the real thing.",
+        "Professor Oak: Then let me upgrade that Pokedex of yours. It's a National Pokedex now - it can record Pokemon from all over the world!",
+        "Your Pokedex was upgraded to the NATIONAL DEX!",
+        "Professor Oak: Pokemon from far-off lands have been turning up in Sinnoh lately. Go and find them! I'll be at the Pal Park gate on Route 221."
+       ],
+       "flag": "sinnoh_oak_national",
+       "also_flags": [
+        "unlocked_national_dex"
+       ]
+      }
+     },
      {
       "text": "Lab aide",
       "action": "EVENT",
@@ -246821,29 +247115,63 @@
        }
       }
      },
-     {
-      "text": "Elder",
-      "action": "EVENT",
-      "condition": [
-       "delivered_old_charm"
-      ],
-      "event": {
-       "lines": [
-        "Elder: Such a strange, strange man. The time and space of Sinnoh are filled with the memories of countless people and Pokemon.",
-        "Elder: This is a wonderful world. What need is there to change it?",
-        "Elder: Oh, yes. I found something useful. It belonged to my granddaughter, but she doesn't use it. You should take this.",
-        "You received HM03 Surf!",
-        "Elder: If a Pokemon learns Surf, it can carry you across water and the sea. That's my thanks for your help."
+     [
+      {
+       "text": "Elder",
+       "action": "EVENT",
+       "condition": [
+        "got_hm_surf_celestic",
+        "beat_sinnoh_champion",
+        "has_item:ADAMANT_ORB",
+        "has_item:LUSTROUS_ORB",
+        "not:sinnoh_elder_orbs"
        ],
-       "gift_item": {
-        "HM_SURF": 1
-       },
-       "flag": "got_hm_surf_celestic",
-       "done": [
-        "Elder: That cave painting is preserved because we value the memories it represents: people and Pokemon, long ago."
-       ]
+       "event": {
+        "lines": [
+         "Elder: Oh my... Those two Orbs you carry. The Adamant Orb and the Lustrous Orb.",
+         "Elder: The old tales say that people long ago met with Dialga and Palkia by holding these very Orbs.",
+         "Elder: The beings of time and space... If you take the Orbs to the Spear Pillar, perhaps they will answer you, too.",
+         "Elder: Go carefully, dear. And do tell Cynthia about it - she'll be green with envy!"
+        ],
+        "flag": "sinnoh_elder_orbs",
+        "done": [
+         "Elder: The Spear Pillar is where time and space meet. Take the Orbs with you."
+        ]
+       }
+      },
+      {
+       "text": "Elder",
+       "action": "EVENT",
+       "condition": [
+        "delivered_old_charm",
+        {
+         "any": [
+          "not:got_hm_surf_celestic",
+          "not:beat_sinnoh_champion",
+          "not:has_item:ADAMANT_ORB",
+          "not:has_item:LUSTROUS_ORB",
+          "sinnoh_elder_orbs"
+         ]
+        }
+       ],
+       "event": {
+        "lines": [
+         "Elder: Such a strange, strange man. The time and space of Sinnoh are filled with the memories of countless people and Pokemon.",
+         "Elder: This is a wonderful world. What need is there to change it?",
+         "Elder: Oh, yes. I found something useful. It belonged to my granddaughter, but she doesn't use it. You should take this.",
+         "You received HM03 Surf!",
+         "Elder: If a Pokemon learns Surf, it can carry you across water and the sea. That's my thanks for your help."
+        ],
+        "gift_item": {
+         "HM_SURF": 1
+        },
+        "flag": "got_hm_surf_celestic",
+        "done": [
+         "Elder: That cave painting is preserved because we value the memories it represents: people and Pokemon, long ago."
+        ]
+       }
       }
-     }
+     ]
     ],
     "title": "Celestic Ruins"
    }
@@ -310831,7 +311159,7 @@
      "ccccccccccccccccc",
      "ccccccccccccccccc",
      "c..N............c",
-     "c...............c",
+     "c........N......c",
      "c...............c",
      "cccccccvcccccc..c",
      "cz..mc.......c..c",
@@ -311143,6 +311471,19 @@
       "event": {
        "lines": [
         "People come here to see rare Pokemon from far away. So exciting!"
+       ]
+      }
+     },
+     {
+      "text": "Professor Oak",
+      "action": "EVENT",
+      "condition": [
+       "sinnoh_oak_national"
+      ],
+      "event": {
+       "lines": [
+        "Professor Oak: Ah, there you are! Pokemon from Kanto, Johto and even farther have been seen around Sinnoh since you got the National Pokedex.",
+        "Professor Oak: Keep at it! A Pokedex is a life's work - I should know."
        ]
       }
      },
@@ -354925,7 +355266,7 @@
      "ccccccccccccccc",
      "c.c.ccccccc.c.c",
      "c.N.ccccccc.c.c",
-     "c...ccccccc...c",
+     "c...ccccccc.N.c",
      "c......N......c",
      "c....N.N.N....c",
      "c..c.......N..c",
@@ -354942,6 +355283,21 @@
      {
       "text": "Healing machine",
       "action": "HEAL"
+     },
+     {
+      "text": "Teacher",
+      "action": "EVENT",
+      "condition": "has_pyrite_badge",
+      "event": {
+       "flag": "xd_strategy_memo",
+       "lines": [
+        "Teacher: You're a trainer with a P*DA? Let me add a Strategy Memo to it.",
+        "Teacher: It notes every Pokemon you've seen: its types and what it's weak to. It keeps itself up to date."
+       ],
+       "done": [
+        "Teacher: Check your P*DA's MEMO before a big battle!"
+       ]
+      }
      },
      {
       "any": [
@@ -359975,8 +360331,14 @@
       "text": "Hotel clerk",
       "action": "EVENT",
       "event": {
+       "pay": 100,
+       "heal": true,
+       "fail": [
+        "Hotel clerk: A night's rest is $100. Do come back!"
+       ],
        "lines": [
-        "Welcome to the Pyrite Hotel. Every room is booked, I'm afraid."
+        "Hotel clerk: Welcome to the Pyrite Hotel. A night's rest is $100.",
+        "You and your Pokemon had a good night's rest!"
        ]
       }
      }
@@ -361216,9 +361578,23 @@
          "requires": [
           "orre_beat_skrub"
          ],
-         "flag": "orre_beluh_tablet",
+         "flag": "orre_beluh_search",
          "lines": [
           "Beluh: You saved my husband! Thank you, both of you.",
+          "Beluh: Now where did I put it... There's an old stone tablet that tells how the Relic Stone opens hearts.",
+          "Beluh: Senilor knows the old stories best. His house is just down the hill. Ask him while I look!"
+         ]
+        },
+        {
+         "requires": [
+          "orre_senilor_celebi"
+         ],
+         "flag": "orre_beluh_tablet",
+         "gift_item": {
+          "SMALL_TABLET": 1
+         },
+         "lines": [
+          "Beluh: Found it! This is the Small Tablet. Take it with you.",
           "Beluh: The Relic Stone can open a Shadow Pokemon's heart, once its gauge is empty. Take your Pokemon there.",
           "Beluh: And there was an e-mail for you, Rui... Something about Mt. Battle being attacked!"
          ]
@@ -361341,7 +361717,7 @@
      "c.cc..ccc....N.c",
      "c............c.c",
      "cc..N...c......c",
-     "c.....N........c",
+     "c.....N..N.....c",
      "cc.............c",
      "cc............cc",
      "ccccccccvccccccc",
@@ -361405,6 +361781,16 @@
          "Combusken is silent. A small machine is stuck to it."
         ]
        }
+      }
+     },
+     {
+      "text": "Name Rater",
+      "action": "EVENT",
+      "event": {
+       "name_rater": true,
+       "lines": [
+        "Name Rater: Welcome to Agate! I'm the village's Name Rater. Shall I look at your Pokemon's nicknames?"
+       ]
       }
      }
     ],
@@ -361487,6 +361873,39 @@
       "action": "EVENT",
       "event": {
        "stages": [
+        {
+         "requires": [
+          "orre_beluh_search"
+         ],
+         "flag": "orre_senilor_celebi",
+         "lines": [
+          "Senilor: The Relic Stone? Long ago a Pokemon called Celebi came to Agate, a guardian of the forest.",
+          "Senilor: The stone keeps a little of its power. Hearts that were shut can open there, so the story goes.",
+          "Senilor: Beluh's tablet tells it better than I can. Go on - she'll have found it by now."
+         ]
+        },
+        {
+         "requires": [
+          "orre_senilor_celebi",
+          "orre_all_purified"
+         ],
+         "flag": "orre_agate_celebi",
+         "gift_pokemon": 251,
+         "gift_level": 10,
+         "gift_moves": {
+          "if": "orre_senilor_celebi",
+          "moves": [
+           "CONFUSION",
+           "RECOVER",
+           "HEAL-BELL",
+           "SAFEGUARD"
+          ]
+         },
+         "lines": [
+          "Senilor: Every Shadow Pokemon from those dark days, purified? Then Celebi was right to trust Agate.",
+          "Senilor: It came back to the Relic Stone last night. It wants to go with you, {player_name}."
+         ]
+        },
         {
          "requires": [
           "xd_le_asked"
@@ -375788,7 +376207,7 @@
      ".ccccccc.c.Nc...ccccc.",
      "....N.................",
      "...........N..........",
-     "c....................c",
+     "c.........N..........c",
      "......................",
      ".....cc........cc.....",
      "c....cc........ccN...c",
@@ -375814,6 +376233,21 @@
      "MT. BATTLE RECEPTION",
      "MT. BATTLE NURSE",
      "MT. BATTLE PRIZE",
+     {
+      "text": "Vander",
+      "action": "EVENT",
+      "condition": [
+       "xd_krane_taken",
+       "not:xd_lovrina_beaten"
+      ],
+      "event": {
+       "lines": [
+        "Vander: You're after Cipher? Then listen. I passed the old Shadow Pokemon Lab the other night - the one that was shut.",
+        "Vander: There were thugs going in and out, and lights on inside. Abandoned, my foot.",
+        "Vander: If you go, be careful. That place was never any good."
+       ]
+      }
+     },
      "START OVER FROM AREA 1"
     ],
     "trainer_spots": [],
@@ -380257,7 +380691,7 @@
      "c........N.c.N.....c.......c",
      "c....N.N...c.......c...X...c",
      "cccccc.cccccccccc.cccc.ccccc",
-     "c.............N...........Xc",
+     "c....N........N...........Xc",
      "c...........N..............c",
      "ccccccc.ccccccccc.cccccccccc",
      "c1...............N.........c",
@@ -380278,6 +380712,13 @@
      "FULL RESTORE",
      "SHADOW POKEMON LAB: EIN",
      "CIPHER PEON SKRUB",
+     {
+      "text": "DNA Analyzer",
+      "action": "EVENT",
+      "event": {
+       "world": "orre_dna"
+      }
+     },
      {
       "text": "Coloured Cipher Peon",
       "action": "EVENT",
@@ -380516,14 +380957,12 @@
       ],
       "until": {
        "condition": [
-        "orre_dna_1",
-        "orre_dna_2",
-        "orre_dna_3"
+        "orre_dna_lock"
        ]
       },
       "lines": [
-       "The analyzer's door is shut.",
-       "It asks for a password: three Pokemon. The DNA samples hold the answer."
+       "The door to Ein's room is locked.",
+       "The DNA Analyzer beside it asks for a password: three Pokemon."
       ],
       "look": "barrier"
      }
@@ -2828976,7 +2829415,7 @@
    "ccccccccccuooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccc........cccccc....c........................cccccccccccccccccccccccccccccccccccccccccccccc....ccc...........................cc.............ccccccccccc...c........ccccccccccccccc...................ccccccccccccccccccc......cccccccc..............................................................................ccccccccccccc.........ccccccccccccccccccccccccccccccccccc.c.cccccccccccc......................................................ccccccccccc.......cccc..........c........cccccccccccccccccc...............ccccc....c.............................cccccccccc.............................ccccccccc...............................ccc.............cccccccccccccccccccccccccccc..................................ccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccuoooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccc.c......ccccc....c........................ccccccccccccccccccccccccccccccccccccccccccccc.....ccc............................cc.............ccccccccccc..cc.......cccccccccccccc...................ccccccccccccccccccccc....cccccccccc...........c...............................................................cccccccccccccccc.c...c...cccccccccccccccccccccccccccccccccccccccc........c......................................................cccccccccc..........c............c........ccccccccccccccccc...............ccccc....c.............................ccccccccc................................cccccc..............................ccc.............ccccccccccccccccccccccccccccc...................................ccccccccccccccccccccccccccccccccccccccc",
    "cccccccccoooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccc......ccccccc...cc........................cccccccccccccccccccccccccccccccccccccccccc........ccc..............................c.............cccccccccc...c........ccccccccccccc..................ccccccccccccccccccccccc...ccccccccccc.........................................................................cccccccccccccccccccccc.......cccccccccccccccccccc..ccccccccccccc...cccccccc......................................c..............ccccccccc...........c..............c........ccccccccccccccc.................cccc....c...........N........ccc.....cccccccc....................................................................ccc....cccccccccccccccccccccccccccccccccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccc...ccccccc.....c.........................cccccccccccccccccccccccccccccccccccccccc...........ccc..............................c............cccccccccc....c.......ccccccccccccc..................cccccccccccccccccccccccccccccccccc.cccc......................................................................ccccccccccccccccccccccc.......ccccccccccccccccc.c.....cccccccc...................................................................ccccccccc..........cc..............c.........cccccccccccccc.................cccc....c.................ccc....cccc.ccccc...............................N....................................cc......cccccccccccccccccccccccccccccccccccccccch............hccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccc...ccccccc.....c.........................cccccccccccccccccccccccccccccccccccccccZD..........ccc..............................c............cccccccccc....c.......ccccccccccccc..................cccccccccccccccccccccccccccccccccc.cccc......................................................................ccccccccccccccccccccccc.......ccccccccccccccccc.c.....cccccccc...................................................................ccccccccc..........cc..............c.........cccccccccccccc.................cccc....c.................ccc....cccc.ccccc...............................N....................................cc......cccccccccccccccccccccccccccccccccccccccch............hccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccc....c.........................ccccccccccccccccccccccccccccccccccccccccc...........ccc...............................c............ccccccccc.....c......ccccccccccccc.................ccccccccccccccccccccccccccccccc.....ccccccc...................................................................ccccccccccccccccccccccc......cccccccccc...............ccccc..N..................................................................ccccccccc..........cc................c........cccccccccccccc.................ccccc...c...............cc............cccc...................................................................cc......ccccccccccccccccccccccccccccccccccccccccccchhh.........hccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccuoooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccc....cc.........................cccccccccccccccccccccccccccccccccccccccc............ccc................................c...........cccccccccc....cc.....ccc..cccccccc................ccccccccccccccccccccccccccccc........ccccccc...................................................../ccccc.......ccccccccccccccccccccccccccc..cccccccc...................ccccc...................................................................cccccccccc.........cc..................c.......cccccccccccccc...cN............cccc.c..c..............cc.....ccc...ccccc..................................................ccc......................ccccccccccccccccccccccccccccccccccccccccccccccchhh.....hcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccuooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccc....cc........ccccccccc..........cccccccccccccccccccccccccccccccccccccc........c....ccc............N....................c..........cccccccccc...c.c.....ccc...ccccccccccc...........cccccccccccccccccc.cccccccccc..........cccccc...................................................cc/...ccc....ccccccccccccccccccccccccccccccccccccc.....................ccccc.................................................................ccccccccccc.........cc....................c.......ccccccccccccc.................ccc..c...c............c......cccccccccccc...............................................ccc........................ccccccccccccccccccccccccccccccccccccccccccccccccccchhh..hcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2829098,6 +2829537,7 @@
    "u": "PALDEA_WEST_SEA_2"
   },
   "buildings": {
+   "Z": "den",
    "A": "shrine"
   },
   "roofs": {
@@ -2831064,6 +2831504,20 @@
      "condition": [
       "pd_bombirdier_1",
       "not:pd_bombirdier"
+     ]
+    },
+    {
+     "text": "Arven",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Arven: Its den's right there in the rock. Come on in - picnic time!"
+      ]
+     },
+     "_look": "sheet:pd_arven.png",
+     "condition": [
+      "pd_bombirdier",
+      "not:pd_bombirdier_den"
      ]
     },
     {
@@ -2833926,6 +2834380,279 @@
     ]
    }
   ],
+  "inside": {
+   "157,402": "den",
+   "90,429": "shrine_sw"
+  },
+  "rooms": {
+   "den": {
+    "art": [
+     "ccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccc",
+     "cccccccccccc..ccccccccccccc",
+     "cccccccccc.......cccccccccc",
+     "ccccccccc.....c.....ccccccc",
+     "cccccccc.......cc.ccccccccc",
+     "cccccc...........c.cccccccc",
+     "ccc..................cccccc",
+     "ccc...................ccccc",
+     "cc.................c..ccccc",
+     "cc.....................cccc",
+     "cc......................ccc",
+     "cc......................ccc",
+     "ccc..........N..........ccc",
+     "ccc.............N.......ccc",
+     "ccc....................cccc",
+     "ccc...................ccccc",
+     "cccc..................ccccc",
+     "ccccc................cccccc",
+     "ccccc...............ccccccc",
+     "ccccccc............cccccccc",
+     "cccccccccc......ccccccccccc",
+     "ccccccccccc....cccccccccccc",
+     "ccccccccccc....cccccccccccc",
+     "ccccccccccc....cccccccccccc",
+     "ccccccccccc....cccccccccccc",
+     "ccccccccccc....cccccccccccc",
+     "ccccccccccc....cccccccccccc",
+     "ccccccccccc..v.cccccccccccc",
+     "ccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:157,402"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sv_ground/P_TITAN_DEN.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     {
+      "text": "Arven",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Arven: Mabosstiff's getting its strength back, bit by bit. Let's head out when you're ready."
+       ]
+      },
+      "_look": "sheet:pd_arven.png",
+      "condition": [
+       "pd_bombirdier_den"
+      ]
+     },
+     {
+      "text": "Mabosstiff",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "(Mabosstiff wags its tail.)"
+       ]
+      },
+      "_look": "mon:942",
+      "no_tag": true,
+      "condition": [
+       "pd_bombirdier"
+      ]
+     }
+    ],
+    "edge_to": {},
+    "theme": "room",
+    "land": {
+     "157,402": [
+      157,
+      402
+     ]
+    },
+    "title": "Bombirdier's den",
+    "scenes": [
+     {
+      "trigger": {
+       "zone": [
+        11,
+        25,
+        15,
+        29
+       ]
+      },
+      "condition": [
+       "pd_bombirdier",
+       "not:pd_bombirdier_den"
+      ],
+      "flag": "pd_bombirdier_den",
+      "cast": [
+       {
+        "sheet": "pd_arven.png",
+        "from": [
+         13,
+         14
+        ],
+        "to": [
+         13,
+         14
+        ],
+        "lines": [
+         "Arven: This is where Bombirdier was hiding the Herba Mystica.",
+         "Arven: Perfect spot for a picnic. Hang on - sandwich coming right up!",
+         "(Arven slices bread, piles on the Herba Mystica and passes the sandwich to Mabosstiff.)",
+         "Arven: There you go, buddy. Eat up.",
+         "(Mabosstiff munches it down. Its eyes are a little brighter.)",
+         "Arven: ...Thanks. Really. I couldn't have got this far on my own."
+        ],
+        "stay": true
+       }
+      ]
+     }
+    ]
+   },
+   "shrine_sw": {
+    "art": [
+     "ccccccccccc",
+     "ccccccccccc",
+     "cccc.N.cccc",
+     "ccc.....ccc",
+     "cc.......cc",
+     "cc.......cc",
+     "cc.......cc",
+     "ccc.....ccc",
+     "cccc...cccc",
+     "cccccvccccc"
+    ],
+    "exits": {
+     "v": "OUT:90,429"
+    },
+    "buildings": {},
+    "people": [
+     [
+      {
+       "text": "Chien-Pao",
+       "action": "EVENT",
+       "color": "RED",
+       "_look": "mon:1002",
+       "condition": [
+        {
+         "any": [
+          "not:pd_ruin_chienpao",
+          "legend_back:pd_ruin_chienpao"
+         ]
+        }
+       ],
+       "event": {
+        "world": "walked_legend",
+        "lines": [
+         "(The sealed door creaks open... Chien-Pao comes out, its eyes burning!)"
+        ],
+        "legend": {
+         "id": 1002,
+         "name": "Chien-Pao",
+         "level": 60,
+         "victory_flag": "pd_ruin_chienpao"
+        }
+       }
+      },
+      {
+       "text": "Shrine",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The Icerend Shrine is quiet. Its door stands open.)"
+        ]
+       },
+       "_look": "unseen",
+       "no_tag": true,
+       "condition": [
+        "pd_ruin_chienpao",
+        "not:legend_back:pd_ruin_chienpao"
+       ]
+      }
+     ]
+    ],
+    "theme": "cave",
+    "title": "Icerend Shrine",
+    "scenes": [
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        10,
+        9
+       ]
+      },
+      "condition": [
+       "pd_ruin_wochien",
+       "pd_ruin_chienpao",
+       "pd_ruin_tinglu",
+       "pd_ruin_chiyu",
+       "not:legend_rematch_pd_ruin_wochien",
+       "not:legend_rematch_pd_ruin_chienpao",
+       "not:legend_rematch_pd_ruin_tinglu",
+       "not:legend_rematch_pd_ruin_chiyu",
+       "not:pd_ruin_legends_caught"
+      ],
+      "flag": "pd_ruin_legends_caught",
+      "cast": [],
+      "call": [
+       "(Wo-Chien, Chien-Pao, Ting-Lu and Chi-Yu: all four Treasures of Ruin are with you now.)"
+      ]
+     }
+    ]
+   }
+  },
+  "barred": [
+   {
+    "tiles": [
+     [
+      157,
+      402
+     ]
+    ],
+    "until": {
+     "condition": [
+      "pd_bombirdier"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "(A cave mouth. Bombirdier is still about - deal with the Titan first.)"
+    ]
+   },
+   {
+    "tiles": [
+     [
+      90,
+      429
+     ]
+    ],
+    "until": {
+     "condition": [
+      "pd_stake_sw0",
+      "pd_stake_sw1",
+      "pd_stake_sw2",
+      "pd_stake_sw3",
+      "pd_stake_sw4",
+      "pd_stake_sw5",
+      "pd_stake_sw6",
+      "pd_stake_sw7"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "(A door sealed with four heavy chains. Eight yellow stakes nearby hold them fast.)"
+    ]
+   }
+  ],
   "moves": {
    "102,426": {
     "m": "face",
@@ -2834093,132 +2834820,8 @@
    "87,336": "ENERGY_ROOT"
   },
   "rock_climb": true,
-  "inside": {
-   "90,429": "shrine_sw"
-  },
   "labels": {
    "shrine": "ICEREND SHRINE"
-  },
-  "barred": [
-   {
-    "tiles": [
-     [
-      90,
-      429
-     ]
-    ],
-    "until": {
-     "condition": [
-      "pd_stake_sw0",
-      "pd_stake_sw1",
-      "pd_stake_sw2",
-      "pd_stake_sw3",
-      "pd_stake_sw4",
-      "pd_stake_sw5",
-      "pd_stake_sw6",
-      "pd_stake_sw7"
-     ]
-    },
-    "look": "unseen",
-    "lines": [
-     "(A door sealed with four heavy chains. Eight yellow stakes nearby hold them fast.)"
-    ]
-   }
-  ],
-  "rooms": {
-   "shrine_sw": {
-    "art": [
-     "ccccccccccc",
-     "ccccccccccc",
-     "cccc.N.cccc",
-     "ccc.....ccc",
-     "cc.......cc",
-     "cc.......cc",
-     "cc.......cc",
-     "ccc.....ccc",
-     "cccc...cccc",
-     "cccccvccccc"
-    ],
-    "exits": {
-     "v": "OUT:90,429"
-    },
-    "buildings": {},
-    "people": [
-     [
-      {
-       "text": "Chien-Pao",
-       "action": "EVENT",
-       "color": "RED",
-       "_look": "mon:1002",
-       "condition": [
-        {
-         "any": [
-          "not:pd_ruin_chienpao",
-          "legend_back:pd_ruin_chienpao"
-         ]
-        }
-       ],
-       "event": {
-        "world": "walked_legend",
-        "lines": [
-         "(The sealed door creaks open... Chien-Pao comes out, its eyes burning!)"
-        ],
-        "legend": {
-         "id": 1002,
-         "name": "Chien-Pao",
-         "level": 60,
-         "victory_flag": "pd_ruin_chienpao"
-        }
-       }
-      },
-      {
-       "text": "Shrine",
-       "action": "EVENT",
-       "event": {
-        "lines": [
-         "(The Icerend Shrine is quiet. Its door stands open.)"
-        ]
-       },
-       "_look": "unseen",
-       "no_tag": true,
-       "condition": [
-        "pd_ruin_chienpao",
-        "not:legend_back:pd_ruin_chienpao"
-       ]
-      }
-     ]
-    ],
-    "theme": "cave",
-    "title": "Icerend Shrine",
-    "scenes": [
-     {
-      "trigger": {
-       "zone": [
-        0,
-        0,
-        10,
-        9
-       ]
-      },
-      "condition": [
-       "pd_ruin_wochien",
-       "pd_ruin_chienpao",
-       "pd_ruin_tinglu",
-       "pd_ruin_chiyu",
-       "not:legend_rematch_pd_ruin_wochien",
-       "not:legend_rematch_pd_ruin_chienpao",
-       "not:legend_rematch_pd_ruin_tinglu",
-       "not:legend_rematch_pd_ruin_chiyu",
-       "not:pd_ruin_legends_caught"
-      ],
-      "flag": "pd_ruin_legends_caught",
-      "cast": [],
-      "call": [
-       "(Wo-Chien, Chien-Pao, Ting-Lu and Chi-Yu: all four Treasures of Ruin are with you now.)"
-      ]
-     }
-    ]
-   }
   }
  },
  "PALDEA_WEST_ONE_SOUTH": {
@@ -2861349,7 +2861952,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^^...c.....................................................c......................cccc................./..........cc.....c..ccc..........................................................................................cc...................................c.......................................................................cc...............c..ccccccccccccccccccccccc.................................ccccc...................ccccccc..............ccc..................................cc.......cc..............................cc.................ccccccccc.....................cc.....................cc.......cc....cc......ccc....ccccccoooooooooooooooooooooooooooooc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^^......c...........................................................................ccccc................c..........cc.......ccc............................................................................................cc........................................................................................................................cccccccccccccccccc......cccccccc...........................cccccc.........................ccccc.......cc....cc..................................ccc......cc............ccccc..............cc...N............ccccccccc......................cc..............................cc...c........cc....ccccccoooooooooooooooooooooooooooooc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........c.........................................................................cccccc................c..........ccc.....ccc..............................................................................................cc..................................c....................................................................ccccccccc.....ccccccccccccccc...............cccccccc......................ccccc..............................ccccc.ccccc...ccc...........ccccccccccccc...........ccc....cc.............cc..ccccccccccccc...c................ccccccccc...N...................cc..............................c...cc.......ccc.cccccccooooooooooooooooooooooooooooocc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^^cc........cc.......................................................................cc...ccc..............cc...........cc...ccc.................................................................................................cc.................................c..................................................................cccc......ccccccccccccc.......c....................cccc....................cccc......................................ccccccccccc.........cccccccccccccc.............ccc...cc............cc.............ccc...cc................cccccccc........................cc.............................cc...........ccc..ccccccoooooooooooooooooooooooooooowcc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^^cc........cc.......................................................................cc...ccc..............cc...........cc...ccc.................................................................................................cc.................................c..................................................................cccc......ccccccccccccc......DZ....................cccc....................cccc......................................ccccccccccc.........cccccccccccccc.............ccc...cc............cc.............ccc...cc................cccccccc........................cc.............................cc...........ccc..ccccccoooooooooooooooooooooooooooowcc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^^...c.........c..........c..................................................................ccc.............c............cc.cccc...................................................................................................cc.......................................................N.......N..................................cc..........ccc.....c...........N....................cccc..................cccc...........................................................ccc.ccccccccc...c...........ccc..c.............c................cc..cc........cccccc..cccccccc........................................................c............cccNccccccoooooooooooooooooooooooooooowcc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^^.....c.........c.........ccc..................................................................cccc...........c.............cccc......................................................................................................cc................................c...............................................................cc..........cc..........................................ccc................ccc............................................................ccc..ccccccccc................cc..c.............c................cc...cccccccccc........cccccc.........................................................c............ccccccccccoooooooooooooooooooooooooooowcc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........c.......cc.........cc....................................................................cccc..........c............cccc........................................................................................................cc...............................c..............................................................cc...........c............................................ccc..cccc........ccc.............................................................cc...c...ccccc...c............cc..c.............c.................c...ccccccc.............N............................................................c..........cccccccccccooooooooooooooooooooooooooooowcc",
@@ -2861622,7 +2862225,9 @@
    "i": "PALDEA_EAST_ONE",
    "w": "PALDEA_EAST_SEA_2"
   },
-  "buildings": {},
+  "buildings": {
+   "Z": "den"
+  },
   "roofs": {
    "_picture": {
     "f": "sv_ground/P_EAST_THREE.png",
@@ -2863328,6 +2863933,20 @@
      "condition": [
       "pd_orthworm_1",
       "not:pd_orthworm"
+     ]
+    },
+    {
+     "text": "Arven",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Arven: Its den's just behind me. Come on in - picnic time!"
+      ]
+     },
+     "_look": "sheet:pd_arven.png",
+     "condition": [
+      "pd_orthworm",
+      "not:pd_orthworm_den"
      ]
     },
     {
@@ -2869275,6 +2869894,161 @@
       ],
       "leave": "back"
      }
+    ]
+   }
+  ],
+  "inside": {
+   "498,200": "den"
+  },
+  "rooms": {
+   "den": {
+    "art": [
+     "ccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccc",
+     "cccccccccccc..ccccccccccccc",
+     "cccccccccc.......cccccccccc",
+     "ccccccccc.....c.....ccccccc",
+     "cccccccc.......cc.ccccccccc",
+     "cccccc...........c.cccccccc",
+     "ccc..................cccccc",
+     "ccc...................ccccc",
+     "cc.................c..ccccc",
+     "cc.....................cccc",
+     "cc......................ccc",
+     "cc......................ccc",
+     "ccc..........N..........ccc",
+     "ccc.............N.......ccc",
+     "ccc....................cccc",
+     "ccc...................ccccc",
+     "cccc..................ccccc",
+     "ccccc................cccccc",
+     "ccccc...............ccccccc",
+     "ccccccc............cccccccc",
+     "cccccccccc......ccccccccccc",
+     "ccccccccccc....cccccccccccc",
+     "ccccccccccc....cccccccccccc",
+     "ccccccccccc....cccccccccccc",
+     "ccccccccccc....cccccccccccc",
+     "ccccccccccc....cccccccccccc",
+     "ccccccccccc....cccccccccccc",
+     "ccccccccccc..v.cccccccccccc",
+     "ccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:498,200"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sv_ground/P_TITAN_DEN.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     {
+      "text": "Arven",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Arven: Mabosstiff's getting its strength back, bit by bit. Let's head out when you're ready."
+       ]
+      },
+      "_look": "sheet:pd_arven.png",
+      "condition": [
+       "pd_orthworm_den"
+      ]
+     },
+     {
+      "text": "Mabosstiff",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "(Mabosstiff wags its tail.)"
+       ]
+      },
+      "_look": "mon:942",
+      "no_tag": true,
+      "condition": [
+       "pd_orthworm"
+      ]
+     }
+    ],
+    "edge_to": {},
+    "theme": "room",
+    "land": {
+     "498,200": [
+      498,
+      200
+     ]
+    },
+    "title": "Orthworm's den",
+    "scenes": [
+     {
+      "trigger": {
+       "zone": [
+        11,
+        25,
+        15,
+        29
+       ]
+      },
+      "condition": [
+       "pd_orthworm",
+       "not:pd_orthworm_den"
+      ],
+      "flag": "pd_orthworm_den",
+      "cast": [
+       {
+        "sheet": "pd_arven.png",
+        "from": [
+         13,
+         14
+        ],
+        "to": [
+         13,
+         14
+        ],
+        "lines": [
+         "Arven: This is where Orthworm was hiding the Herba Mystica.",
+         "Arven: Perfect spot for a picnic. Hang on - sandwich coming right up!",
+         "(Arven slices bread, piles on the Herba Mystica and passes the sandwich to Mabosstiff.)",
+         "Arven: There you go, buddy. Eat up.",
+         "(Mabosstiff munches it down. Its eyes are a little brighter.)",
+         "Arven: ...Thanks. Really. I couldn't have got this far on my own."
+        ],
+        "stay": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "barred": [
+   {
+    "tiles": [
+     [
+      498,
+      200
+     ]
+    ],
+    "until": {
+     "condition": [
+      "pd_orthworm"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "(A cave mouth. Orthworm is still about - deal with the Titan first.)"
     ]
    }
   ],
