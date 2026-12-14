@@ -161,6 +161,7 @@ field_moves	14	2026-12-13
 wild_items	17	2026-12-13
 pokerus	24	2026-12-13
 super_training	24	2026-12-13
+field_abilities	47	2026-12-13
 orange_canon	0	2026-11-24
 orange_events	45	2026-12-06
 orange_forms	38	2026-12-06
@@ -344,3 +345,4 @@ paldea_snacks	21	2026-12-12
 sinnoh_gaps	20	2026-12-13
 unova_b12d	45	2026-12-13
 unova_b12e	88	2026-12-13
+unova_b12f	10	2026-12-14

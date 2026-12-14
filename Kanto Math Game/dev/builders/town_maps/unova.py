@@ -10583,6 +10583,65 @@ def _icirrus_puzzle(gym):
     gym["slide_turns"], gym["flips"], gym["leaps"] = turns, flips, leaps
 
 
+OPE_PUZZLE = {   # (12-14: the dragons' puzzle fitted to our room - kanto_handoff/unova_map_tools notes, Opelucid)
+    "art": {
+        'c': '25,5 30,5 25,6 26,6 28,6 29,6 30,6 52,21 53,21 30,26 30,33 30,35 29,38 30,38 31,38 32,38 28,39 25,40 26,40 27,40 39,40 41,40 42,41 30,42 31,42 24,43 24,44 24,45',
+        '|': '27,7 27,8 54,11 39,12 53,12 54,13 54,14 54,15 54,16 54,17 54,18 54,19 54,20 54,21 40,22 15,29 40,33 40,34 40,35 40,38 40,39',
+        ';': '24,17 30,17 42,20 24,27 25,41 26,41 27,41 28,41 29,41 34,41',
+        '(': '44,22 49,22 29,27 34,27 14,29',
+        ')': '25,27 5,29 10,29',
+        '.': '42,39 44,41',
+    },
+    "necks": [
+        ([[0, 0]], '12,45 12,46 12,47 12,48 12,49'),
+        ([[0, 0], [0, 1]], '12,41 12,42 12,43 12,44'),
+        ([[0, 2]], '13,39 14,39 15,39 16,39 17,39 18,39 19,39 20,39 21,39 22,39'),
+        ([[0, 3]], '2,39 3,39 4,39 5,39 6,39 7,39 8,39 9,39 10,39 11,39'),
+        ([[1, 0]], '42,2 42,3 42,4 42,5 42,6'),
+        ([[1, 0], [1, 1]], '42,7 42,8 42,9 42,10'),
+        ([[1, 2]], '32,12 33,12 34,12 35,12 36,12 37,12 38,12 40,12 41,12'),
+        ([[1, 3]], '43,12 44,12 45,12 46,12 47,12 48,12 49,12 50,12 51,12 52,12'),
+        ([[2, 0]], '27,9 27,10 27,11'),
+        ([[2, 0], [2, 1]], '27,12 27,13 27,14 27,15'),
+        ([[2, 2]], '17,17 18,17 19,17 20,17 21,17 22,17 23,17 25,17 26,17'),
+        ([[2, 3]], '28,17 29,17 31,17 32,17 33,17 34,17 35,17 36,17 37,17'),
+    ],
+}
+OPE_ARMS = {(18, 29): (0, "a"), (6, 29): (0, "b"), (36, 22): (1, "a"), (48, 22): (1, "b"), (21, 27): (2, "a"),
+            (33, 27): (2, "b")}   # (the hands: dragon 0 the west statue, 1 the east, 2 the middle; each turns one arm)
+OPE_START = ((0, 1), (1, 1), (1, 0))   # (the arms as White starts them: west neck right, east neck down, middle neck left)
+OPE_POSE = {0: (0, 0), 1: (1, 1), 2: (1, 0), 3: (0, 1)}   # (up, down - Bulbapedia's dead end, left, right: by the two arms)
+
+
+def _opelucid_puzzle(gym):
+    """Iris's Gym as White plays it, by best fit (12-14, Jordan: "Build it by best fit"). White's three dragon statues turn
+    their heads when you step on their hands (the zone's six switches, overlay 46), and you walk along their necks; White
+    works the floor out from the posed 3D statue, so here each neck's tiles are bars that lift while the statue's pose
+    lays its neck there, and the levels White keeps apart by height are walls, ledges and bridges in the room's art
+    (OPE_PUZZLE["art"]). Fitted against Bulbapedia's route (Part 11): the east statue's two hands, then the middle
+    statue's, lead up to Iris; every trainer is reachable and no pose leaves you stuck. Not White's: the hall's two stair
+    tiles by Kim are wall, and the east statue's body runs a tile further north under the walkway."""
+    art = [list(r) for r in gym["art"]]
+    for ch, tiles in OPE_PUZZLE["art"].items():
+        for t in tiles.split():
+            x, y = map(int, t.split(","))
+            if art[y][x] not in "Nv":
+                art[y][x] = ch
+    gym["art"] = ["".join(r) for r in art]
+    def flag(k, arm):
+        return "w1_ope_arm_%d%s" % (k, arm)
+    def pose_is(k, p):   # (the flags that leave statue k in pose p: each arm turned from where White starts it)
+        want = OPE_POSE[p]
+        return [(flag(k, arm) if want[i] != OPE_START[k][i] else "not:" + flag(k, arm)) for i, arm in enumerate("ab")]
+    say = ["The dragon statue's neck doesn't reach this way. Its hands turn its head..."]
+    bars = [{"tiles": [list(map(int, t.split(","))) for t in tiles.split()], "look": "unseen", "lines": say,
+             "until_any": [{"condition": pose_is(k, p)} for k, p in poses]}
+            for poses, tiles in OPE_PUZZLE["necks"]]
+    gym["barred"] = gym.get("barred", []) + bars
+    gym["flips"] = {"%d,%d" % t: {"flag": flag(k, arm), "lines": ["Click! The dragon statue turned its head!"]}
+                    for t, (k, arm) in OPE_ARMS.items()}
+
+
 def _past_freeze():
     out = {}
     battles = {n: {"text": name, "action": "EVENT", "condition": ["not:w1_gym_" + flag], "event": {
@@ -10905,6 +10964,7 @@ def _past_dragon():
                        _say("Drayden ", "Drayden: That Legend Badge is proof of our battle. The Pokemon League awaits you.",
                             condition=["past_badge_legend", "unova_version:WHITE_2"], _look="sheet:w1_c180.png")])])
     gym["title"] = "Opelucid Gym"
+    _opelucid_puzzle(gym)
     rooms = {
         "gym": gym,
         "center": _past_center(122, (41, 44), 3, {0: {"text": "Shop", "action": "SHOP"}}),

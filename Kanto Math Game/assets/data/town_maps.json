@@ -1731123,47 +1731123,47 @@
      "ccccccccccccccccccccccccc......ccccccccccc.cccccccccc.ccccccccc",
      "ccccccccccccccccccccccccc..N...ccccccccccc.cccccccccc.ccccccccc",
      "ccccccccccccccccccccccccc......ccccccccccc.cccccccccc.ccccccccc",
-     "ccccccccccccccccccccc..........ccccccccccc.cccccccccc.ccccccccc",
-     "ccccccccccccccccccccc..........ccccccccccc.cccccccccc.ccccccccc",
-     "ccccccccc.........................cccccccc.cccccccccc.ccccccccc",
-     "ccccccccc.cccccccccc....................cc.cccccccccc.ccccccccc",
+     "ccccccccccccccccccccc....c....cccccccccccc.cccccccccc.ccccccccc",
+     "ccccccccccccccccccccc....cc.cccccccccccccc.cccccccccc.ccccccccc",
+     "ccccccccc..................|......cccccccc.cccccccccc.ccccccccc",
+     "ccccccccc.cccccccccc.......|............cc.cccccccccc.ccccccccc",
      "ccccccccc..cccccccccN....cc.ccc...ccccc.cc.cccccccccc.ccccccccc",
      "cccccccccc...ccccccccccc.cc.ccccccccccc.cc.cccccccccc.ccccccccc",
-     "ccccccccccc...cccccccccc.cc.cc..ccccccc.cc.cccccccccc..cccccccc",
-     "ccccccccccccc..ccccccccc.cc.cc.........................cccccccc",
-     "cccccccccccccc...ccccccc.cc.cc..ccccccc.cc.cccccccccc..cccccccc",
-     "ccccccccccccccc..ccccccc.cc.cc.cccccccc.cc.ccccccccc...cccccccc",
-     "cccccccccccccccc..cccccc.cc.cc.cccccccc.cc.ccccccccc...cccccccc",
-     "ccccccccccccccc..ccccccc.cc.cc.ccccccc..cc.ccccccccc...cccccccc",
-     "ccccccccccccc...........................cc.cccccccccc..cccccccc",
-     "ccccccccccc......ccccccc.cc.cc.....ccc..cc.cccccccccc..cccccccc",
-     "cccccccc....ccc.cccccccc.cc.cc.....ccccccc.cccccccccN..cccccccc",
-     "ccccccc...ccccc.cccccccc.cc.cc....Nccccc...............cccccccc",
-     "ccccccc.ccccccc.cccccccc.cc.cc.....ccccc.c.ccccccccc...cccccccc",
-     "ccc(ccc.c.ccccc.cccccccc.cc.cc.........................cccccccc",
+     "ccccccccccc...cccccccccc.cc.cc..ccccccc.cc.cccccccccc.|cccccccc",
+     "ccccccccccccc..ccccccccc.cc.cc.........|.............|.cccccccc",
+     "cccccccccccccc...ccccccc.cc.cc..ccccccc.cc.cccccccccc.|cccccccc",
+     "ccccccccccccccc..ccccccc.cc.cc.cccccccc.cc.ccccccccc..|cccccccc",
+     "cccccccccccccccc..cccccc.cc.cc.cccccccc.cc.ccccccccc..|cccccccc",
+     "ccccccccccccccc..ccccccc.cc.cc.ccccccc..cc.ccccccccc..|cccccccc",
+     "ccccccccccccc...........;.....;.........cc.cccccccccc.|cccccccc",
+     "ccccccccccc......ccccccc.cc.cc.....ccc..cc.cccccccccc.|cccccccc",
+     "cccccccc....ccc.cccccccc.cc.cc.....ccccccc.cccccccccN.|cccccccc",
+     "ccccccc...ccccc.cccccccc.cc.cc....Nccccc..;...........|cccccccc",
+     "ccccccc.ccccccc.cccccccc.cc.cc.....ccccc.c.ccccccccccc|cccccccc",
+     "ccc(ccc.c.ccccc.cccccccc.cc.cc..........|...(....(.....cccccccc",
      "ccccccc.ccccccc.cccccccc.cc.cc.ccccccccc.c.ccccccccc...cccccccc",
      "ccccccc.ccccccc.cccccccc.cc.cc.ccccccccc.c.cccccccccN..cccccccc",
      "....ccc....cccc.cccccccc.cc.cc.ccccccccc.c...ccccccccc.cccccccc",
-     "....cccc.....cc.cccccccc.cc.cc.ccccccccc.cc....ccccccc.cccccccc",
-     "...Nccccccc..cc..........................cccc...cccccc.cccccccc",
+     "....cccc.....cc.cccccccc.cc.cccccccccccc.cc....ccccccc.cccccccc",
+     "...Nccccccc..cc.........;)...(....(......cccc...cccccc.cccccccc",
      "....cccccccc.cc.cccccccc.cc.cc.cccccccccccccccc.cccccc.cccccccc",
-     ".........................cc.cc...........c.c.......c...cccccccc",
+     ".....)....)...(|.........cc.cc...........c.c.......c...cccccccc",
      ".ccccccccccc.cc.ccccccccccc...cccccccccc.cccccc.ccccccccccccccc",
      ".ccccccccccc.cc.cccccccccccc....cccccccc.ccccc..ccccccccccccccc",
      ".ccccccccccc.cc.cccccccccccccc...ccccccc.ccc...cccccccccccccccc",
-     ".ccccccccccc.cc.cccccccccccccc.c.ccccccc......ccccccccccccccccc",
-     ".ccccccccccc.cc..................cccccc...ccccccccccccccccccccc",
-     ".ccccccccccc.ccccccccccccccccc.c.ccccc...cccccccccccccccccccccc",
+     ".ccccccccccc.cc.cccccccccccccccc.ccccccc|.....ccccccccccccccccc",
+     ".ccccccccccc.cc..................cccccc.|.ccccccccccccccccccccc",
+     ".ccccccccccc.ccccccccccccccccccc.ccccc..|cccccccccccccccccccccc",
      ".ccccccccccc.ccccccccccccccccccc.ccccc.c.cccccccccccccccccccccc",
      ".ccccccccccc.cccccccccccccccccc.Nccccc.c.cccccccccccccccccccccc",
-     "..cccccccccc.cccccccccc.........mccccc...cccccccccccccccccccccc",
-     "..........................N........ccc....ccccccccccccccccccccc",
-     "..cccccccccc.cccccccccc.......cccc.cccc.....ccccccccccccccccccc",
-     "cccccccccccc.cccccccccc..................N..ccccccccccccccccccc",
-     "cccccccccccc.cccccccccc.c.......cc.cccc...cc..ccccccccccccccccc",
-     "cccccccccccc.cccccccccc.......cccc.cccccccc...c.ccccccccccccccc",
-     "cccccccccccc.ccccccccccc......cccc............ccccccccccccccccc",
-     "cccccccccccc.ccccccccccc......ccccccccccccc.ccc.ccccccccccccccc",
+     "..cccccccccc.cccccccccc......ccccccccc..|cccccccccccccccccccccc",
+     "..........................N.c......ccc..|..cccccccccccccccccccc",
+     "..cccccccccc.cccccccccc..ccc..cccc.ccccc.c..ccccccccccccccccccc",
+     "cccccccccccc.cccccccccc..;;;;;....;......Nc..cccccccccccccccccc",
+     "cccccccccccc.cccccccccc.c.....cccc.cccc...cc..ccccccccccccccccc",
+     "cccccccccccc.cccccccccc.c.....cccc.cccccccc...c.ccccccccccccccc",
+     "cccccccccccc.cccccccccccc.....cccc............ccccccccccccccccc",
+     "cccccccccccc.cccccccccccc.....ccccccccccccc.ccc.ccccccccccccccc",
      "cccccccccccc.cccccccccccc.....ccccccccccccccccccccccccccccccccc",
      "cccccccccccc.cccccccccccc......cccccccccccccccccccccccccccccccc",
      "cccccccccccc.cccccccccccc...N..cccccccccccccccccccccccccccccccc",
@@ -1735767,7 +1735767,585 @@
       "_look": "sheet:w1_c187.png"
      }
     ],
-    "title": "Opelucid Gym"
+    "title": "Opelucid Gym",
+    "barred": [
+     {
+      "tiles": [
+       [
+        12,
+        45
+       ],
+       [
+        12,
+        46
+       ],
+       [
+        12,
+        47
+       ],
+       [
+        12,
+        48
+       ],
+       [
+        12,
+        49
+       ]
+      ],
+      "look": "unseen",
+      "lines": [
+       "The dragon statue's neck doesn't reach this way. Its hands turn its head..."
+      ],
+      "until_any": [
+       {
+        "condition": [
+         "not:w1_ope_arm_0a",
+         "w1_ope_arm_0b"
+        ]
+       }
+      ]
+     },
+     {
+      "tiles": [
+       [
+        12,
+        41
+       ],
+       [
+        12,
+        42
+       ],
+       [
+        12,
+        43
+       ],
+       [
+        12,
+        44
+       ]
+      ],
+      "look": "unseen",
+      "lines": [
+       "The dragon statue's neck doesn't reach this way. Its hands turn its head..."
+      ],
+      "until_any": [
+       {
+        "condition": [
+         "not:w1_ope_arm_0a",
+         "w1_ope_arm_0b"
+        ]
+       },
+       {
+        "condition": [
+         "w1_ope_arm_0a",
+         "not:w1_ope_arm_0b"
+        ]
+       }
+      ]
+     },
+     {
+      "tiles": [
+       [
+        13,
+        39
+       ],
+       [
+        14,
+        39
+       ],
+       [
+        15,
+        39
+       ],
+       [
+        16,
+        39
+       ],
+       [
+        17,
+        39
+       ],
+       [
+        18,
+        39
+       ],
+       [
+        19,
+        39
+       ],
+       [
+        20,
+        39
+       ],
+       [
+        21,
+        39
+       ],
+       [
+        22,
+        39
+       ]
+      ],
+      "look": "unseen",
+      "lines": [
+       "The dragon statue's neck doesn't reach this way. Its hands turn its head..."
+      ],
+      "until_any": [
+       {
+        "condition": [
+         "w1_ope_arm_0a",
+         "w1_ope_arm_0b"
+        ]
+       }
+      ]
+     },
+     {
+      "tiles": [
+       [
+        2,
+        39
+       ],
+       [
+        3,
+        39
+       ],
+       [
+        4,
+        39
+       ],
+       [
+        5,
+        39
+       ],
+       [
+        6,
+        39
+       ],
+       [
+        7,
+        39
+       ],
+       [
+        8,
+        39
+       ],
+       [
+        9,
+        39
+       ],
+       [
+        10,
+        39
+       ],
+       [
+        11,
+        39
+       ]
+      ],
+      "look": "unseen",
+      "lines": [
+       "The dragon statue's neck doesn't reach this way. Its hands turn its head..."
+      ],
+      "until_any": [
+       {
+        "condition": [
+         "not:w1_ope_arm_0a",
+         "not:w1_ope_arm_0b"
+        ]
+       }
+      ]
+     },
+     {
+      "tiles": [
+       [
+        42,
+        2
+       ],
+       [
+        42,
+        3
+       ],
+       [
+        42,
+        4
+       ],
+       [
+        42,
+        5
+       ],
+       [
+        42,
+        6
+       ]
+      ],
+      "look": "unseen",
+      "lines": [
+       "The dragon statue's neck doesn't reach this way. Its hands turn its head..."
+      ],
+      "until_any": [
+       {
+        "condition": [
+         "w1_ope_arm_1a",
+         "w1_ope_arm_1b"
+        ]
+       }
+      ]
+     },
+     {
+      "tiles": [
+       [
+        42,
+        7
+       ],
+       [
+        42,
+        8
+       ],
+       [
+        42,
+        9
+       ],
+       [
+        42,
+        10
+       ]
+      ],
+      "look": "unseen",
+      "lines": [
+       "The dragon statue's neck doesn't reach this way. Its hands turn its head..."
+      ],
+      "until_any": [
+       {
+        "condition": [
+         "w1_ope_arm_1a",
+         "w1_ope_arm_1b"
+        ]
+       },
+       {
+        "condition": [
+         "not:w1_ope_arm_1a",
+         "not:w1_ope_arm_1b"
+        ]
+       }
+      ]
+     },
+     {
+      "tiles": [
+       [
+        32,
+        12
+       ],
+       [
+        33,
+        12
+       ],
+       [
+        34,
+        12
+       ],
+       [
+        35,
+        12
+       ],
+       [
+        36,
+        12
+       ],
+       [
+        37,
+        12
+       ],
+       [
+        38,
+        12
+       ],
+       [
+        40,
+        12
+       ],
+       [
+        41,
+        12
+       ]
+      ],
+      "look": "unseen",
+      "lines": [
+       "The dragon statue's neck doesn't reach this way. Its hands turn its head..."
+      ],
+      "until_any": [
+       {
+        "condition": [
+         "not:w1_ope_arm_1a",
+         "w1_ope_arm_1b"
+        ]
+       }
+      ]
+     },
+     {
+      "tiles": [
+       [
+        43,
+        12
+       ],
+       [
+        44,
+        12
+       ],
+       [
+        45,
+        12
+       ],
+       [
+        46,
+        12
+       ],
+       [
+        47,
+        12
+       ],
+       [
+        48,
+        12
+       ],
+       [
+        49,
+        12
+       ],
+       [
+        50,
+        12
+       ],
+       [
+        51,
+        12
+       ],
+       [
+        52,
+        12
+       ]
+      ],
+      "look": "unseen",
+      "lines": [
+       "The dragon statue's neck doesn't reach this way. Its hands turn its head..."
+      ],
+      "until_any": [
+       {
+        "condition": [
+         "w1_ope_arm_1a",
+         "not:w1_ope_arm_1b"
+        ]
+       }
+      ]
+     },
+     {
+      "tiles": [
+       [
+        27,
+        9
+       ],
+       [
+        27,
+        10
+       ],
+       [
+        27,
+        11
+       ]
+      ],
+      "look": "unseen",
+      "lines": [
+       "The dragon statue's neck doesn't reach this way. Its hands turn its head..."
+      ],
+      "until_any": [
+       {
+        "condition": [
+         "w1_ope_arm_2a",
+         "not:w1_ope_arm_2b"
+        ]
+       }
+      ]
+     },
+     {
+      "tiles": [
+       [
+        27,
+        12
+       ],
+       [
+        27,
+        13
+       ],
+       [
+        27,
+        14
+       ],
+       [
+        27,
+        15
+       ]
+      ],
+      "look": "unseen",
+      "lines": [
+       "The dragon statue's neck doesn't reach this way. Its hands turn its head..."
+      ],
+      "until_any": [
+       {
+        "condition": [
+         "w1_ope_arm_2a",
+         "not:w1_ope_arm_2b"
+        ]
+       },
+       {
+        "condition": [
+         "not:w1_ope_arm_2a",
+         "w1_ope_arm_2b"
+        ]
+       }
+      ]
+     },
+     {
+      "tiles": [
+       [
+        17,
+        17
+       ],
+       [
+        18,
+        17
+       ],
+       [
+        19,
+        17
+       ],
+       [
+        20,
+        17
+       ],
+       [
+        21,
+        17
+       ],
+       [
+        22,
+        17
+       ],
+       [
+        23,
+        17
+       ],
+       [
+        25,
+        17
+       ],
+       [
+        26,
+        17
+       ]
+      ],
+      "look": "unseen",
+      "lines": [
+       "The dragon statue's neck doesn't reach this way. Its hands turn its head..."
+      ],
+      "until_any": [
+       {
+        "condition": [
+         "not:w1_ope_arm_2a",
+         "not:w1_ope_arm_2b"
+        ]
+       }
+      ]
+     },
+     {
+      "tiles": [
+       [
+        28,
+        17
+       ],
+       [
+        29,
+        17
+       ],
+       [
+        31,
+        17
+       ],
+       [
+        32,
+        17
+       ],
+       [
+        33,
+        17
+       ],
+       [
+        34,
+        17
+       ],
+       [
+        35,
+        17
+       ],
+       [
+        36,
+        17
+       ],
+       [
+        37,
+        17
+       ]
+      ],
+      "look": "unseen",
+      "lines": [
+       "The dragon statue's neck doesn't reach this way. Its hands turn its head..."
+      ],
+      "until_any": [
+       {
+        "condition": [
+         "w1_ope_arm_2a",
+         "w1_ope_arm_2b"
+        ]
+       }
+      ]
+     }
+    ],
+    "flips": {
+     "18,29": {
+      "flag": "w1_ope_arm_0a",
+      "lines": [
+       "Click! The dragon statue turned its head!"
+      ]
+     },
+     "6,29": {
+      "flag": "w1_ope_arm_0b",
+      "lines": [
+       "Click! The dragon statue turned its head!"
+      ]
+     },
+     "36,22": {
+      "flag": "w1_ope_arm_1a",
+      "lines": [
+       "Click! The dragon statue turned its head!"
+      ]
+     },
+     "48,22": {
+      "flag": "w1_ope_arm_1b",
+      "lines": [
+       "Click! The dragon statue turned its head!"
+      ]
+     },
+     "21,27": {
+      "flag": "w1_ope_arm_2a",
+      "lines": [
+       "Click! The dragon statue turned its head!"
+      ]
+     },
+     "33,27": {
+      "flag": "w1_ope_arm_2b",
+      "lines": [
+       "Click! The dragon statue turned its head!"
+      ]
+     }
+    }
    },
    "center": {
     "theme": "room",
@@ -1744541,47 +1745119,47 @@
         "ccccccccccccccccccccccccc......ccccccccccc.cccccccccc.ccccccccc",
         "ccccccccccccccccccccccccc..N...ccccccccccc.cccccccccc.ccccccccc",
         "ccccccccccccccccccccccccc......ccccccccccc.cccccccccc.ccccccccc",
-        "ccccccccccccccccccccc..........ccccccccccc.cccccccccc.ccccccccc",
-        "ccccccccccccccccccccc..........ccccccccccc.cccccccccc.ccccccccc",
-        "ccccccccc.........................cccccccc.cccccccccc.ccccccccc",
-        "ccccccccc.cccccccccc....................cc.cccccccccc.ccccccccc",
+        "ccccccccccccccccccccc....c....cccccccccccc.cccccccccc.ccccccccc",
+        "ccccccccccccccccccccc....cc.cccccccccccccc.cccccccccc.ccccccccc",
+        "ccccccccc..................|......cccccccc.cccccccccc.ccccccccc",
+        "ccccccccc.cccccccccc.......|............cc.cccccccccc.ccccccccc",
         "ccccccccc..cccccccccN....cc.ccc...ccccc.cc.cccccccccc.ccccccccc",
         "cccccccccc...ccccccccccc.cc.ccccccccccc.cc.cccccccccc.ccccccccc",
-        "ccccccccccc...cccccccccc.cc.cc..ccccccc.cc.cccccccccc..cccccccc",
-        "ccccccccccccc..ccccccccc.cc.cc.........................cccccccc",
-        "cccccccccccccc...ccccccc.cc.cc..ccccccc.cc.cccccccccc..cccccccc",
-        "ccccccccccccccc..ccccccc.cc.cc.cccccccc.cc.ccccccccc...cccccccc",
-        "cccccccccccccccc..cccccc.cc.cc.cccccccc.cc.ccccccccc...cccccccc",
-        "ccccccccccccccc..ccccccc.cc.cc.ccccccc..cc.ccccccccc...cccccccc",
-        "ccccccccccccc...........................cc.cccccccccc..cccccccc",
-        "ccccccccccc......ccccccc.cc.cc.....ccc..cc.cccccccccc..cccccccc",
-        "cccccccc....ccc.cccccccc.cc.cc.....ccccccc.cccccccccN..cccccccc",
-        "ccccccc...ccccc.cccccccc.cc.cc....Nccccc...............cccccccc",
-        "ccccccc.ccccccc.cccccccc.cc.cc.....ccccc.c.ccccccccc...cccccccc",
-        "ccc(ccc.c.ccccc.cccccccc.cc.cc.........................cccccccc",
+        "ccccccccccc...cccccccccc.cc.cc..ccccccc.cc.cccccccccc.|cccccccc",
+        "ccccccccccccc..ccccccccc.cc.cc.........|.............|.cccccccc",
+        "cccccccccccccc...ccccccc.cc.cc..ccccccc.cc.cccccccccc.|cccccccc",
+        "ccccccccccccccc..ccccccc.cc.cc.cccccccc.cc.ccccccccc..|cccccccc",
+        "cccccccccccccccc..cccccc.cc.cc.cccccccc.cc.ccccccccc..|cccccccc",
+        "ccccccccccccccc..ccccccc.cc.cc.ccccccc..cc.ccccccccc..|cccccccc",
+        "ccccccccccccc...........;.....;.........cc.cccccccccc.|cccccccc",
+        "ccccccccccc......ccccccc.cc.cc.....ccc..cc.cccccccccc.|cccccccc",
+        "cccccccc....ccc.cccccccc.cc.cc.....ccccccc.cccccccccN.|cccccccc",
+        "ccccccc...ccccc.cccccccc.cc.cc....Nccccc..;...........|cccccccc",
+        "ccccccc.ccccccc.cccccccc.cc.cc.....ccccc.c.ccccccccccc|cccccccc",
+        "ccc(ccc.c.ccccc.cccccccc.cc.cc..........|...(....(.....cccccccc",
         "ccccccc.ccccccc.cccccccc.cc.cc.ccccccccc.c.ccccccccc...cccccccc",
         "ccccccc.ccccccc.cccccccc.cc.cc.ccccccccc.c.cccccccccN..cccccccc",
         "....ccc....cccc.cccccccc.cc.cc.ccccccccc.c...ccccccccc.cccccccc",
-        "....cccc.....cc.cccccccc.cc.cc.ccccccccc.cc....ccccccc.cccccccc",
-        "...Nccccccc..cc..........................cccc...cccccc.cccccccc",
+        "....cccc.....cc.cccccccc.cc.cccccccccccc.cc....ccccccc.cccccccc",
+        "...Nccccccc..cc.........;)...(....(......cccc...cccccc.cccccccc",
         "....cccccccc.cc.cccccccc.cc.cc.cccccccccccccccc.cccccc.cccccccc",
-        ".........................cc.cc...........c.c.......c...cccccccc",
+        ".....)....)...(|.........cc.cc...........c.c.......c...cccccccc",
         ".ccccccccccc.cc.ccccccccccc...cccccccccc.cccccc.ccccccccccccccc",
         ".ccccccccccc.cc.cccccccccccc....cccccccc.ccccc..ccccccccccccccc",
         ".ccccccccccc.cc.cccccccccccccc...ccccccc.ccc...cccccccccccccccc",
-        ".ccccccccccc.cc.cccccccccccccc.c.ccccccc......ccccccccccccccccc",
-        ".ccccccccccc.cc..................cccccc...ccccccccccccccccccccc",
-        ".ccccccccccc.ccccccccccccccccc.c.ccccc...cccccccccccccccccccccc",
+        ".ccccccccccc.cc.cccccccccccccccc.ccccccc|.....ccccccccccccccccc",
+        ".ccccccccccc.cc..................cccccc.|.ccccccccccccccccccccc",
+        ".ccccccccccc.ccccccccccccccccccc.ccccc..|cccccccccccccccccccccc",
         ".ccccccccccc.ccccccccccccccccccc.ccccc.c.cccccccccccccccccccccc",
         ".ccccccccccc.cccccccccccccccccc.Nccccc.c.cccccccccccccccccccccc",
-        "..cccccccccc.cccccccccc.........mccccc...cccccccccccccccccccccc",
-        "..........................N........ccc....ccccccccccccccccccccc",
-        "..cccccccccc.cccccccccc.......cccc.cccc.....ccccccccccccccccccc",
-        "cccccccccccc.cccccccccc..................N..ccccccccccccccccccc",
-        "cccccccccccc.cccccccccc.c.......cc.cccc...cc..ccccccccccccccccc",
-        "cccccccccccc.cccccccccc.......cccc.cccccccc...c.ccccccccccccccc",
-        "cccccccccccc.ccccccccccc......cccc............ccccccccccccccccc",
-        "cccccccccccc.ccccccccccc......ccccccccccccc.ccc.ccccccccccccccc",
+        "..cccccccccc.cccccccccc......ccccccccc..|cccccccccccccccccccccc",
+        "..........................N.c......ccc..|..cccccccccccccccccccc",
+        "..cccccccccc.cccccccccc..ccc..cccc.ccccc.c..ccccccccccccccccccc",
+        "cccccccccccc.cccccccccc..;;;;;....;......Nc..cccccccccccccccccc",
+        "cccccccccccc.cccccccccc.c.....cccc.cccc...cc..ccccccccccccccccc",
+        "cccccccccccc.cccccccccc.c.....cccc.cccccccc...c.ccccccccccccccc",
+        "cccccccccccc.cccccccccccc.....cccc............ccccccccccccccccc",
+        "cccccccccccc.cccccccccccc.....ccccccccccccc.ccc.ccccccccccccccc",
         "cccccccccccc.cccccccccccc.....ccccccccccccccccccccccccccccccccc",
         "cccccccccccc.cccccccccccc......cccccccccccccccccccccccccccccccc",
         "cccccccccccc.cccccccccccc...N..cccccccccccccccccccccccccccccccc",
@@ -1749185,7 +1749763,585 @@
          "_look": "sheet:w1_c187.png"
         }
        ],
-       "title": "Opelucid Gym"
+       "title": "Opelucid Gym",
+       "barred": [
+        {
+         "tiles": [
+          [
+           12,
+           45
+          ],
+          [
+           12,
+           46
+          ],
+          [
+           12,
+           47
+          ],
+          [
+           12,
+           48
+          ],
+          [
+           12,
+           49
+          ]
+         ],
+         "look": "unseen",
+         "lines": [
+          "The dragon statue's neck doesn't reach this way. Its hands turn its head..."
+         ],
+         "until_any": [
+          {
+           "condition": [
+            "not:w1_ope_arm_0a",
+            "w1_ope_arm_0b"
+           ]
+          }
+         ]
+        },
+        {
+         "tiles": [
+          [
+           12,
+           41
+          ],
+          [
+           12,
+           42
+          ],
+          [
+           12,
+           43
+          ],
+          [
+           12,
+           44
+          ]
+         ],
+         "look": "unseen",
+         "lines": [
+          "The dragon statue's neck doesn't reach this way. Its hands turn its head..."
+         ],
+         "until_any": [
+          {
+           "condition": [
+            "not:w1_ope_arm_0a",
+            "w1_ope_arm_0b"
+           ]
+          },
+          {
+           "condition": [
+            "w1_ope_arm_0a",
+            "not:w1_ope_arm_0b"
+           ]
+          }
+         ]
+        },
+        {
+         "tiles": [
+          [
+           13,
+           39
+          ],
+          [
+           14,
+           39
+          ],
+          [
+           15,
+           39
+          ],
+          [
+           16,
+           39
+          ],
+          [
+           17,
+           39
+          ],
+          [
+           18,
+           39
+          ],
+          [
+           19,
+           39
+          ],
+          [
+           20,
+           39
+          ],
+          [
+           21,
+           39
+          ],
+          [
+           22,
+           39
+          ]
+         ],
+         "look": "unseen",
+         "lines": [
+          "The dragon statue's neck doesn't reach this way. Its hands turn its head..."
+         ],
+         "until_any": [
+          {
+           "condition": [
+            "w1_ope_arm_0a",
+            "w1_ope_arm_0b"
+           ]
+          }
+         ]
+        },
+        {
+         "tiles": [
+          [
+           2,
+           39
+          ],
+          [
+           3,
+           39
+          ],
+          [
+           4,
+           39
+          ],
+          [
+           5,
+           39
+          ],
+          [
+           6,
+           39
+          ],
+          [
+           7,
+           39
+          ],
+          [
+           8,
+           39
+          ],
+          [
+           9,
+           39
+          ],
+          [
+           10,
+           39
+          ],
+          [
+           11,
+           39
+          ]
+         ],
+         "look": "unseen",
+         "lines": [
+          "The dragon statue's neck doesn't reach this way. Its hands turn its head..."
+         ],
+         "until_any": [
+          {
+           "condition": [
+            "not:w1_ope_arm_0a",
+            "not:w1_ope_arm_0b"
+           ]
+          }
+         ]
+        },
+        {
+         "tiles": [
+          [
+           42,
+           2
+          ],
+          [
+           42,
+           3
+          ],
+          [
+           42,
+           4
+          ],
+          [
+           42,
+           5
+          ],
+          [
+           42,
+           6
+          ]
+         ],
+         "look": "unseen",
+         "lines": [
+          "The dragon statue's neck doesn't reach this way. Its hands turn its head..."
+         ],
+         "until_any": [
+          {
+           "condition": [
+            "w1_ope_arm_1a",
+            "w1_ope_arm_1b"
+           ]
+          }
+         ]
+        },
+        {
+         "tiles": [
+          [
+           42,
+           7
+          ],
+          [
+           42,
+           8
+          ],
+          [
+           42,
+           9
+          ],
+          [
+           42,
+           10
+          ]
+         ],
+         "look": "unseen",
+         "lines": [
+          "The dragon statue's neck doesn't reach this way. Its hands turn its head..."
+         ],
+         "until_any": [
+          {
+           "condition": [
+            "w1_ope_arm_1a",
+            "w1_ope_arm_1b"
+           ]
+          },
+          {
+           "condition": [
+            "not:w1_ope_arm_1a",
+            "not:w1_ope_arm_1b"
+           ]
+          }
+         ]
+        },
+        {
+         "tiles": [
+          [
+           32,
+           12
+          ],
+          [
+           33,
+           12
+          ],
+          [
+           34,
+           12
+          ],
+          [
+           35,
+           12
+          ],
+          [
+           36,
+           12
+          ],
+          [
+           37,
+           12
+          ],
+          [
+           38,
+           12
+          ],
+          [
+           40,
+           12
+          ],
+          [
+           41,
+           12
+          ]
+         ],
+         "look": "unseen",
+         "lines": [
+          "The dragon statue's neck doesn't reach this way. Its hands turn its head..."
+         ],
+         "until_any": [
+          {
+           "condition": [
+            "not:w1_ope_arm_1a",
+            "w1_ope_arm_1b"
+           ]
+          }
+         ]
+        },
+        {
+         "tiles": [
+          [
+           43,
+           12
+          ],
+          [
+           44,
+           12
+          ],
+          [
+           45,
+           12
+          ],
+          [
+           46,
+           12
+          ],
+          [
+           47,
+           12
+          ],
+          [
+           48,
+           12
+          ],
+          [
+           49,
+           12
+          ],
+          [
+           50,
+           12
+          ],
+          [
+           51,
+           12
+          ],
+          [
+           52,
+           12
+          ]
+         ],
+         "look": "unseen",
+         "lines": [
+          "The dragon statue's neck doesn't reach this way. Its hands turn its head..."
+         ],
+         "until_any": [
+          {
+           "condition": [
+            "w1_ope_arm_1a",
+            "not:w1_ope_arm_1b"
+           ]
+          }
+         ]
+        },
+        {
+         "tiles": [
+          [
+           27,
+           9
+          ],
+          [
+           27,
+           10
+          ],
+          [
+           27,
+           11
+          ]
+         ],
+         "look": "unseen",
+         "lines": [
+          "The dragon statue's neck doesn't reach this way. Its hands turn its head..."
+         ],
+         "until_any": [
+          {
+           "condition": [
+            "w1_ope_arm_2a",
+            "not:w1_ope_arm_2b"
+           ]
+          }
+         ]
+        },
+        {
+         "tiles": [
+          [
+           27,
+           12
+          ],
+          [
+           27,
+           13
+          ],
+          [
+           27,
+           14
+          ],
+          [
+           27,
+           15
+          ]
+         ],
+         "look": "unseen",
+         "lines": [
+          "The dragon statue's neck doesn't reach this way. Its hands turn its head..."
+         ],
+         "until_any": [
+          {
+           "condition": [
+            "w1_ope_arm_2a",
+            "not:w1_ope_arm_2b"
+           ]
+          },
+          {
+           "condition": [
+            "not:w1_ope_arm_2a",
+            "w1_ope_arm_2b"
+           ]
+          }
+         ]
+        },
+        {
+         "tiles": [
+          [
+           17,
+           17
+          ],
+          [
+           18,
+           17
+          ],
+          [
+           19,
+           17
+          ],
+          [
+           20,
+           17
+          ],
+          [
+           21,
+           17
+          ],
+          [
+           22,
+           17
+          ],
+          [
+           23,
+           17
+          ],
+          [
+           25,
+           17
+          ],
+          [
+           26,
+           17
+          ]
+         ],
+         "look": "unseen",
+         "lines": [
+          "The dragon statue's neck doesn't reach this way. Its hands turn its head..."
+         ],
+         "until_any": [
+          {
+           "condition": [
+            "not:w1_ope_arm_2a",
+            "not:w1_ope_arm_2b"
+           ]
+          }
+         ]
+        },
+        {
+         "tiles": [
+          [
+           28,
+           17
+          ],
+          [
+           29,
+           17
+          ],
+          [
+           31,
+           17
+          ],
+          [
+           32,
+           17
+          ],
+          [
+           33,
+           17
+          ],
+          [
+           34,
+           17
+          ],
+          [
+           35,
+           17
+          ],
+          [
+           36,
+           17
+          ],
+          [
+           37,
+           17
+          ]
+         ],
+         "look": "unseen",
+         "lines": [
+          "The dragon statue's neck doesn't reach this way. Its hands turn its head..."
+         ],
+         "until_any": [
+          {
+           "condition": [
+            "w1_ope_arm_2a",
+            "w1_ope_arm_2b"
+           ]
+          }
+         ]
+        }
+       ],
+       "flips": {
+        "18,29": {
+         "flag": "w1_ope_arm_0a",
+         "lines": [
+          "Click! The dragon statue turned its head!"
+         ]
+        },
+        "6,29": {
+         "flag": "w1_ope_arm_0b",
+         "lines": [
+          "Click! The dragon statue turned its head!"
+         ]
+        },
+        "36,22": {
+         "flag": "w1_ope_arm_1a",
+         "lines": [
+          "Click! The dragon statue turned its head!"
+         ]
+        },
+        "48,22": {
+         "flag": "w1_ope_arm_1b",
+         "lines": [
+          "Click! The dragon statue turned its head!"
+         ]
+        },
+        "21,27": {
+         "flag": "w1_ope_arm_2a",
+         "lines": [
+          "Click! The dragon statue turned its head!"
+         ]
+        },
+        "33,27": {
+         "flag": "w1_ope_arm_2b",
+         "lines": [
+          "Click! The dragon statue turned its head!"
+         ]
+        }
+       }
       },
       "center": {
        "theme": "room",
