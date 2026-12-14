@@ -62,6 +62,12 @@ def entries_for(state):
     if not any(p is not None and not getattr(p, "is_egg", False) for p in game.story_manager.player_team):
         amie_open = None
 
+    def training_open():   # (12-13: Super Training, as on X / Y's lower screen - src/states/super_training.py)
+        from src.states.super_training import SuperTrainingState
+        game.change_state(SuperTrainingState(game, game.current_state))
+    if amie_open is None:
+        training_open = None
+
     def coop():
         from src.states.coop_lobby import CoopState
         game.change_state(CoopState(game, state, "host"))
@@ -71,6 +77,7 @@ def entries_for(state):
            ("FLY", by_name.get("FLY"), theme.RUN), ("NAV", by_name.get("NAV"), theme.POKEMON),
            ("PHONE", phone_open, theme.FIGHT), ("RADIO", radio_open, theme.RUN),
            ("STATS", lambda: game.change_state(StatsState(game, game.current_state)), theme.MEGA), ("AMIE", amie_open, theme.FIGHT),
+           ("TRAINING", training_open, theme.POKEMON),
            ("SAVE", by_name.get("SAVE"), theme.POKEMON), ("LOAD", by_name.get("LOAD"), theme.BAG), ("CO-OP", coop, theme.MEGA),
            ("OPTIONS", by_name.get("OPTIONS"), theme.BACK), ("QUIT", "quit", theme.FIGHT)]
     return [e for e in out if e[1]]

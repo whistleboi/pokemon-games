@@ -376,22 +376,87 @@ art = gy["art"]
 check(gy.get("slide_ice") and sum(r.count("%") for r in art) > 400, "the Gym's floor is White's ice, slid across")
 H, W = len(art), len(art[0])
 standing = {(x, y) for y, r in enumerate(art) for x, ch in enumerate(r) if ch in "NX"}
-def _free(x, y):
-    return 0 <= x < W and 0 <= y < H and art[y][x] not in "cm" and (x, y) not in standing
-door = next((x, y) for y, r in enumerate(art) for x, ch in enumerate(r) if ch == "v")
-seen, todo = set(), [door]
-while todo:
-    x, y = todo.pop()
-    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-        nx, ny = x + dx, y + dy
-        if not _free(nx, ny):
+_WAYS = {"u": (0, -1), "d": (0, 1), "l": (-1, 0), "r": (1, 0)}
+_INV = {v: k for k, v in _WAYS.items()}
+_cflags = sorted({f["flag"] for f in gy.get("flips", {}).values()})
+_flip_at = {tuple(int(v) for v in k.split(",")): _cflags.index(f["flag"]) for k, f in gy.get("flips", {}).items()}
+_fl = {(tuple(s["at"]), w): (tuple(v[:2]), s["when"]["flag_condition"]) for s in gy.get("slide_turns", []) for w, v in (s.get("fling") or {}).items()}
+check(len(_cflags) == 3 and len(_fl) == 8 and len({v[0] for v in _fl.values()}) == 8 and all(art[v[0][1]][v[0][0]] == "." for v in _fl.values())
+      and len(gy.get("leaps", {})) == 13,
+      f"White's puzzle: 3 curves and their switches, 8 rides off the curves each to its own blue tile, 12 ramp tiles and the chute "
+      f"({len(_cflags)}, {len(_fl)}, {len(gy.get('leaps', {}))})")
+def _on(st_, cond):
+    return (not st_[_cflags.index(cond[4:])]) if cond.startswith("not ") else st_[_cflags.index(cond)]
+def _bars(st_):
+    out = set()
+    for b in gy.get("barred", []):
+        if (b.get("flag") in _cflags and st_[_cflags.index(b["flag"])]) or (b.get("when") and not _on(st_, b["when"]["flag_condition"])):
             continue
-        while art[ny][nx] == "%" and _free(nx + dx, ny + dy):
-            nx, ny = nx + dx, ny + dy
-        if (nx, ny) not in seen:
-            seen.add((nx, ny)); todo.append((nx, ny))
-unreached = [p for p in standing if not any((p[0] + a, p[1] + b) in seen for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))]
-check(not unreached, f"every trainer and Brycen are reached by sliding from the door ({len(standing)} people, missed {unreached[:4]})")
+        out |= {tuple(t) for t in b["tiles"]}
+    return out
+def _move(p, d, st_, rides):
+    bl, cur, moved = _bars(st_), p, False
+    for _ in range(300):
+        if moved and art[cur[1]][cur[0]] == "%" and rides:
+            ride = _fl.get((cur, _INV[d]))
+            if ride and _on(st_, ride[1]):
+                return ride[0], st_
+        nxt = (cur[0] + d[0], cur[1] + d[1])
+        lp = gy["leaps"].get("%d,%d,%s" % (nxt[0], nxt[1], _INV[d]))
+        if lp:
+            cur, moved = tuple(lp[:2]), True
+            d = _WAYS[lp[2]] if len(lp) > 2 else d
+            if art[cur[1]][cur[0]] != "%":
+                break
+            continue
+        if not (0 <= nxt[0] < W and 0 <= nxt[1] < H and art[nxt[1]][nxt[0]] in ".%v" and nxt not in standing and nxt not in bl):
+            break
+        cur, moved = nxt, True
+        if cur in _flip_at:
+            st_ = tuple(not v if i == _flip_at[cur] else v for i, v in enumerate(st_))
+            bl = _bars(st_)
+        if art[cur[1]][cur[0]] != "%":
+            break
+    return (cur, st_) if moved else None
+def _reach(rides):
+    door = next((x, y) for y, r in enumerate(art) for x, ch in enumerate(r) if ch == "v")
+    s0 = ((door[0], door[1] - 2), (False,) * len(_cflags))
+    seen_, todo_ = {s0}, [s0]
+    while todo_:
+        p, st_ = todo_.pop()
+        for d in _WAYS.values():
+            r_ = _move(p, d, st_, rides)
+            if r_ and r_ not in seen_:
+                seen_.add(r_); todo_.append(r_)
+    at_ = {p for p, _ in seen_}
+    return [q for q in standing if not any((q[0] + a, q[1] + b) in at_ for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))]
+unreached = _reach(True)
+check(not unreached and (17, 14) in _reach(False),
+      f"every trainer and Brycen are reached from the door - slides, switches, rides and ramps; without the rides Brycen isn't "
+      f"({len(standing)} people, missed {unreached[:4]})")
+for k_ in ("grant", "miriam", "kendrew", "mikiko", "chandra", "thomas"):
+    flags["w1_gym_" + k_] = True
+for f_ in _cflags:
+    flags[f_] = False
+t = town("PAST_ICIRRUS_CITY", (17, 61), "gym", face=(0, -1))
+def _go(dx, dy, n=160):
+    t.anim = 0
+    t._step_tile(dx, dy); settle(n)
+    return tuple(t.player)
+_r1 = (_go(0, -1, 40), _go(0, -1))
+_r2 = _go(1, 0)
+_go(1, 0, 40)
+for _ in range(5):
+    _go(0, -1, 40)
+_sw = (tuple(t.player), flags.get("w1_icirrus_curve_0"), (19, 54) in t.barred and (17, 54) not in t.barred)
+_go(-1, 0, 40)
+_r4 = _go(-1, 0)
+for _ in range(6):
+    _go(1, 0, 40)
+_r5 = _go(1, 0)
+check(_r1 == ((17, 60), (11, 58)) and _r2 == (22, 58) and _sw == ((23, 53), True, True) and _r4 == (22, 47) and _r5 == (46, 47),
+      f"in the Gym as Bulbapedia's walkthrough: up off the door, the curve sends you to the blue tile {_r1}; right to Grant {_r2}; "
+      f"the switch turns the curve {_sw}; off it again to the northeast {_r4}; over the jump {_r5}")
 flags.pop("past_badge_freeze", None); story.inventory.pop("TM284", None)
 st = town("PAST_ICIRRUS_CITY", (17, 15), "gym", face=(0, -1))
 talk(st, "Brycen")
