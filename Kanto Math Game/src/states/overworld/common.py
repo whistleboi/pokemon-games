@@ -452,6 +452,30 @@ def _run_story_event(state, key, check, show):
                       and all(check(c) for c in st.get("ready", st.get("requires", [])))), None)   #  its "requires" then say "not yet")
         ev = stage or ev.get("then") or {"lines": ev.get("done") or ["..."]}   # ("then": an event of its own once every stage
                                                                                #  is done - Greevil's rematch, XD; 11-21)
+    if ev.get("scene") in ("flashback", "credits"):   # (Paldea F12, 12-13: a memory in sepia, or the Way Home's credits -
+        from src.states import story_scene as _ss      #  src/states/story_scene.py; its lines first, then the scene, then the
+        _ss_kind = ev["scene"]                          #  rest of the event: "after" lines, flag, gift, travel, battle)
+
+        def _ss_after():
+            if hasattr(state, "is_resuming"):
+                state.is_resuming = True
+            game.change_state(state)
+            _run_story_event(state, dict(ev, scene=None, lines=ev.get("after") or []), check, show)
+
+        def _ss_go():
+            if _ss_kind == "credits":
+                game.change_state(_ss.CreditsState(game, ev.get("region") or story.get_current_region(), _ss_after))
+            else:
+                game.change_state(_ss.FlashbackState(game, state, _fill_names(game, ev.get("title") or "Memories..."),
+                                                     ev.get("cast"), [[b[0], _fill_names(game, b[1])] for b in ev.get("beats") or []],
+                                                     _ss_after))
+        _ss_show = getattr(state, "show_message", None) or getattr(state, "show_dialogue", None)
+        _ss_lines = _resolve_lines(game, ev.get("lines") or [])   # (here, before a battle's or a gift's own handling)
+        if _ss_lines and _ss_show:
+            _ss_show(_ss_lines, callback=_ss_go)
+        else:
+            _ss_go()
+        return
     if ev.get("walk_partner"):   # (Platinum's walking partners: they walk with you from here; src/world/walk_partners.py)
         from src.world import walk_partners as _wp
         said = _wp.join(story, ev["walk_partner"])
@@ -685,29 +709,6 @@ def _run_story_event(state, key, check, show):
         show_then = lines or ["..."]
         state_show = getattr(state, "show_message", None) or getattr(state, "show_dialogue")
         state_show(show_then, callback=lambda: game.change_state(WallyCatchState(game, after)))
-        return
-    if ev.get("scene") in ("flashback", "credits"):   # (Paldea F12, 12-13: a memory in sepia, or the Way Home's credits -
-        from src.states import story_scene as _ss      #  src/states/story_scene.py; its lines first, then the scene, then the
-        _ss_kind = ev["scene"]                          #  rest of the event: "after" lines, flag, gift, travel, battle)
-
-        def _ss_after():
-            if hasattr(state, "is_resuming"):
-                state.is_resuming = True
-            game.change_state(state)
-            _run_story_event(state, dict(ev, scene=None, lines=ev.get("after") or []), check, show)
-
-        def _ss_go():
-            if _ss_kind == "credits":
-                game.change_state(_ss.CreditsState(game, ev.get("region") or story.get_current_region(), _ss_after))
-            else:
-                game.change_state(_ss.FlashbackState(game, state, _fill_names(game, ev.get("title") or "Memories..."),
-                                                     ev.get("cast"), [[b[0], _fill_names(game, b[1])] for b in ev.get("beats") or []],
-                                                     _ss_after))
-        _ss_show = getattr(state, "show_message", None) or getattr(state, "show_dialogue", None)
-        if lines and _ss_show:
-            _ss_show(lines, callback=_ss_go)
-        else:
-            _ss_go()
         return
     if ev.get("gift_daily"):   # (a Mirage spot's hidden item: today's, once a day: src/world/soaring.py)
         from src.world import soaring as _soar
