@@ -160724,7 +160724,8 @@
        "flag_condition": "sealed_chamber_dug"
       },
       "lines": [
-       "Braille is carved into the wall: [[braille:DIG HERE]]", "It reads: \"Dig here.\""
+       "Braille is carved into the wall: [[braille:DIG HERE]]",
+       "It reads: \"Dig here.\""
       ],
       "open_with": {
        "condition": [
@@ -160732,7 +160733,8 @@
        ],
        "flag": "sealed_chamber_dug",
        "lines": [
-        "Braille is carved into the wall: [[braille:DIG HERE]]", "It reads: \"Dig here.\"",
+        "Braille is carved into the wall: [[braille:DIG HERE]]",
+        "It reads: \"Dig here.\"",
         "Your Pokémon used Dig! A way through the wall opened up!"
        ]
       }
@@ -351374,7 +351376,7 @@
      "ccccccccccccccc",
      "c.c.ccccccc.c.c",
      "c.N.ccccccc.c.c",
-     "c...ccccccc...c",
+     "c...ccccccc.N.c",
      "c......N......c",
      "c....N.N.N....c",
      "c..c.......N..c",
@@ -351391,6 +351393,21 @@
      {
       "text": "Healing machine",
       "action": "HEAL"
+     },
+     {
+      "text": "Teacher",
+      "action": "EVENT",
+      "condition": "has_pyrite_badge",
+      "event": {
+       "flag": "xd_strategy_memo",
+       "lines": [
+        "Teacher: You're a trainer with a P*DA? Let me add a Strategy Memo to it.",
+        "Teacher: It notes every Pokemon you've seen: its types and what it's weak to. It keeps itself up to date."
+       ],
+       "done": [
+        "Teacher: Check your P*DA's MEMO before a big battle!"
+       ]
+      }
      },
      {
       "any": [
@@ -356424,8 +356441,14 @@
       "text": "Hotel clerk",
       "action": "EVENT",
       "event": {
+       "pay": 100,
+       "heal": true,
+       "fail": [
+        "Hotel clerk: A night's rest is $100. Do come back!"
+       ],
        "lines": [
-        "Welcome to the Pyrite Hotel. Every room is booked, I'm afraid."
+        "Hotel clerk: Welcome to the Pyrite Hotel. A night's rest is $100.",
+        "You and your Pokemon had a good night's rest!"
        ]
       }
      }
@@ -357665,9 +357688,23 @@
          "requires": [
           "orre_beat_skrub"
          ],
-         "flag": "orre_beluh_tablet",
+         "flag": "orre_beluh_search",
          "lines": [
           "Beluh: You saved my husband! Thank you, both of you.",
+          "Beluh: Now where did I put it... There's an old stone tablet that tells how the Relic Stone opens hearts.",
+          "Beluh: Senilor knows the old stories best. His house is just down the hill. Ask him while I look!"
+         ]
+        },
+        {
+         "requires": [
+          "orre_senilor_celebi"
+         ],
+         "flag": "orre_beluh_tablet",
+         "gift_item": {
+          "SMALL_TABLET": 1
+         },
+         "lines": [
+          "Beluh: Found it! This is the Small Tablet. Take it with you.",
           "Beluh: The Relic Stone can open a Shadow Pokemon's heart, once its gauge is empty. Take your Pokemon there.",
           "Beluh: And there was an e-mail for you, Rui... Something about Mt. Battle being attacked!"
          ]
@@ -357790,7 +357827,7 @@
      "c.cc..ccc....N.c",
      "c............c.c",
      "cc..N...c......c",
-     "c.....N........c",
+     "c.....N..N.....c",
      "cc.............c",
      "cc............cc",
      "ccccccccvccccccc",
@@ -357854,6 +357891,16 @@
          "Combusken is silent. A small machine is stuck to it."
         ]
        }
+      }
+     },
+     {
+      "text": "Name Rater",
+      "action": "EVENT",
+      "event": {
+       "name_rater": true,
+       "lines": [
+        "Name Rater: Welcome to Agate! I'm the village's Name Rater. Shall I look at your Pokemon's nicknames?"
+       ]
       }
      }
     ],
@@ -357936,6 +357983,39 @@
       "action": "EVENT",
       "event": {
        "stages": [
+        {
+         "requires": [
+          "orre_beluh_search"
+         ],
+         "flag": "orre_senilor_celebi",
+         "lines": [
+          "Senilor: The Relic Stone? Long ago a Pokemon called Celebi came to Agate, a guardian of the forest.",
+          "Senilor: The stone keeps a little of its power. Hearts that were shut can open there, so the story goes.",
+          "Senilor: Beluh's tablet tells it better than I can. Go on - she'll have found it by now."
+         ]
+        },
+        {
+         "requires": [
+          "orre_senilor_celebi",
+          "orre_all_purified"
+         ],
+         "flag": "orre_agate_celebi",
+         "gift_pokemon": 251,
+         "gift_level": 10,
+         "gift_moves": {
+          "if": "orre_senilor_celebi",
+          "moves": [
+           "CONFUSION",
+           "RECOVER",
+           "HEAL-BELL",
+           "SAFEGUARD"
+          ]
+         },
+         "lines": [
+          "Senilor: Every Shadow Pokemon from those dark days, purified? Then Celebi was right to trust Agate.",
+          "Senilor: It came back to the Relic Stone last night. It wants to go with you, {player_name}."
+         ]
+        },
         {
          "requires": [
           "xd_le_asked"
@@ -372237,7 +372317,7 @@
      ".ccccccc.c.Nc...ccccc.",
      "....N.................",
      "...........N..........",
-     "c....................c",
+     "c.........N..........c",
      "......................",
      ".....cc........cc.....",
      "c....cc........ccN...c",
@@ -372263,6 +372343,21 @@
      "MT. BATTLE RECEPTION",
      "MT. BATTLE NURSE",
      "MT. BATTLE PRIZE",
+     {
+      "text": "Vander",
+      "action": "EVENT",
+      "condition": [
+       "xd_krane_taken",
+       "not:xd_lovrina_beaten"
+      ],
+      "event": {
+       "lines": [
+        "Vander: You're after Cipher? Then listen. I passed the old Shadow Pokemon Lab the other night - the one that was shut.",
+        "Vander: There were thugs going in and out, and lights on inside. Abandoned, my foot.",
+        "Vander: If you go, be careful. That place was never any good."
+       ]
+      }
+     },
      "START OVER FROM AREA 1"
     ],
     "trainer_spots": [],
@@ -376706,7 +376801,7 @@
      "c........N.c.N.....c.......c",
      "c....N.N...c.......c...X...c",
      "cccccc.cccccccccc.cccc.ccccc",
-     "c.............N...........Xc",
+     "c....N........N...........Xc",
      "c...........N..............c",
      "ccccccc.ccccccccc.cccccccccc",
      "c1...............N.........c",
@@ -376727,6 +376822,13 @@
      "FULL RESTORE",
      "SHADOW POKEMON LAB: EIN",
      "CIPHER PEON SKRUB",
+     {
+      "text": "DNA Analyzer",
+      "action": "EVENT",
+      "event": {
+       "world": "orre_dna"
+      }
+     },
      {
       "text": "Coloured Cipher Peon",
       "action": "EVENT",
@@ -376965,14 +377067,12 @@
       ],
       "until": {
        "condition": [
-        "orre_dna_1",
-        "orre_dna_2",
-        "orre_dna_3"
+        "orre_dna_lock"
        ]
       },
       "lines": [
-       "The analyzer's door is shut.",
-       "It asks for a password: three Pokemon. The DNA samples hold the answer."
+       "The door to Ein's room is locked.",
+       "The DNA Analyzer beside it asks for a password: three Pokemon."
       ],
       "look": "barrier"
      }
