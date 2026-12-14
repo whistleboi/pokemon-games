@@ -216981,7 +216981,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Treats raise your Pokemon's condition, and the Judges look at that first!"
+        "Poffins raise your Pokemon's condition. The Judges look at that first!"
        ]
       }
      },
@@ -216990,7 +216990,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "A Contest has two parts: the Judges size up your Pokemon's condition, then it makes five appeals! Dohoho!"
+        "In Acting, pick a move and a Judge. Pick a Judge nobody else picked for the most hearts! Dohoho!"
        ]
       }
      },
@@ -217895,7 +217895,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "The first round is condition. Feed your Pokemon treats that suit the contest!"
+        "The Visual round is condition. Feed your Pokemon Poffins that suit the contest!"
        ]
       }
      },
@@ -217904,7 +217904,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Five appeals in the second round. Use the same move twice in a row and the Judges get bored!"
+        "Four performances in Acting. Most moves can't be used two turns running!"
        ]
       }
      },
@@ -217913,7 +217913,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Answer the Judges' sums quickly and your appeal shines even brighter."
+        "Fill a Judge's five Voltage stars and you get a big bonus. Dexter gives the most!"
        ]
       }
      },

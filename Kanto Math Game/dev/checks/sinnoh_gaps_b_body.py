@@ -231,6 +231,95 @@ _ug4._count_talk(story, "t0")
 check(_n5 == 2 and _ug4.talks(story) == 3 and not _ug4.condition(story, "talks:32") and (story.story_flags.__setitem__(_ug4.TALKS, 32) or _ug4.condition(story, "talks:32")),
       "talking with a vendor counts toward Spiritomb's 32 Underground talks - each vendor once a day (Platinum's are other players; ours)")
 
+# ---- G8-1, Platinum's Super Contest (12-14): Hearthome's hall, the Acting round, ranks and ribbons
+import random as _rnd8
+from src.world import super_contest as _sc
+from src.pokemon.contest import ribbon_label as _rl8
+_d8 = _sc.data()
+check(len(_d8["moves"]) == 467 and {v[1] for v in _d8["moves"].values()} <= set(_d8["effects"])
+      and _d8["moves"]["POUND"] == ["TOUGH", "BASIC"] and _sc.move_info("ICE-BEAM")[:3] == ("BEAUTY", "FIRST_PERFORMANCE_ADVANTAGE", 2)
+      and _sc.move_info("QUICK-ATTACK")[1] == "FIRST_NEXT_TURN" and _sc.move_info("TERA-BLAST", "NORMAL")[:3] == ("CUTE", "BASIC", 3),
+      "every Platinum move has its own Super Contest category and effect, from the game's move table (467); newer moves go by type")
+
+
+def _e8(i, moves, cond=0):
+    return _sc.Entry(f"P{i}", None, moves, cond, i == 0)
+
+
+_es = [_e8(i, ["POUND", "CUT"]) for i in range(4)]
+_c8 = _sc.Contest("COOL", "NORMAL", _es, _rnd8.Random(3))
+_c8.visual_round()
+_, _h8 = _c8.play_turn([(_es[0], "POUND", 0, True), (_es[1], "POUND", 0, True), (_es[2], "POUND", 0, True), (_es[3], "POUND", 1, True)])
+check([_h8[e] for e in _es] == [4, 4, 4, 6] and _es[3].acting == 60 and _c8.voltage == [0, 0, 0] and _c8.order[-1] is _es[3],
+      f"Acting: 3 hearts for a basic move, +3 from a Judge picked alone, +1 each for three; 10 points a heart; the best goes last ({[_h8[e] for e in _es]})")
+_es = [_e8(i, ["CUT", "AQUA-TAIL", "QUICK-ATTACK", "DOUBLE-KICK"]) for i in range(4)]
+_c8 = _sc.Contest("COOL", "NORMAL", _es, _rnd8.Random(3))
+_c8.visual_round()
+_c8.voltage = [0, 3, 2]
+_l8, _h8 = _c8.play_turn([(_es[0], "CUT", 1, True), (_es[1], "CUT", 1, True), (_es[2], "AQUA-TAIL", 2, True), (_es[3], "QUICK-ATTACK", 0, False)])
+check(_h8[_es[1]] == 3 + 8 + 2 and _c8.voltage == [0, 0, 1] and _h8[_es[3]] == 3 and "Dexter is thrilled! +8!" in _l8
+      and any("nervous" in x for x in _l8),
+      f"Voltage: a Cool move in a Cool contest raises it; Dexter's fifth star gives +8 and starts over; a Cute move lowers it; a wrong answer flops ({_c8.voltage}, {[_h8[e] for e in _es]})")
+_es = [_e8(i, ["CUT", "QUICK-ATTACK", "DOUBLE-KICK"]) for i in range(4)]
+_c8 = _sc.Contest("COOL", "NORMAL", _es, _rnd8.Random(3))
+_c8.visual_round()
+_c8.play_turn([(_es[0], "CUT", 0, True), (_es[1], "CUT", 1, True), (_es[2], "DOUBLE-KICK", 2, True), (_es[3], "QUICK-ATTACK", 2, True)])
+_u1 = (_es[0].usable("CUT"), _es[2].usable("DOUBLE-KICK"))
+_c8.play_turn([(e, m, j, True) for e, m, j in zip(_c8.order, ["QUICK-ATTACK", "CUT", "DOUBLE-KICK", "CUT"], [0, 1, 2, 0])])
+check(_c8.order and _u1 == (False, True) and _c8.turn == 2 and (_es[2].last_move != "DOUBLE-KICK" or not _es[2].usable("DOUBLE-KICK")),
+      "a move can't be used two turns running - one with the 'twice in a row' effect may, but not a third time")
+_es = [_e8(i, ["CUT", "QUICK-ATTACK"]) for i in range(4)]
+_c8 = _sc.Contest("COOL", "NORMAL", _es, _rnd8.Random(3))
+_c8.visual_round()
+_c8.play_turn([(_es[0], "CUT", 0, True), (_es[1], "CUT", 0, True), (_es[2], "CUT", 0, True), (_es[3], "QUICK-ATTACK", 1, True)])
+check(_c8.order[0] is _es[3], "Quick Attack's effect puts its Pokemon first next turn")
+_es = [_e8(i, ["CUT", "POUND"], cond) for i, cond in enumerate((200, 100, 50, 0))]
+_c8 = _sc.Contest("COOL", "NORMAL", _es, _rnd8.Random(3))
+_c8.visual_round()
+_es[0].acting, _es[1].acting, _es[2].acting = 150, 200, 50
+_r8 = _c8.results()
+check(_c8.order[-1] is _es[0] and _r8[0][0] is _es[0] and _r8[0][1:] == (33, 25, 58) and max(r[2] for r in _r8) == 33,
+      f"results: each round scaled so its best scores 33, then added ({[r[1:] for r in _r8]})")
+story.story_flags.clear(); story.story_flags["sc_won_COOL_NORMAL"] = True
+check(_sc.rank_open(story, "COOL", "GREAT") and not _sc.rank_open(story, "COOL", "ULTRA") and not _sc.rank_open(story, "CUTE", "GREAT")
+      and _rl8("SC_COOL_NORMAL") == "Cool Ribbon" and _rl8("SC_BEAUTY_MASTER") == "Beauty Ribbon Master",
+      "ranks Normal, Great, Ultra, Master: winning one opens the next in that category; Platinum's ribbon names")
+# The hall in Hearthome, and a whole contest played on the screen.
+p = route("HEARTHOME_CITY", "ROUTE_212_NORTH", {})
+from src.states.overworld.town import CityState as _City8
+_City8.visit_contest_hall(p)
+_hall = g.current_state
+_mon8 = mk(392); _mon8.level = 50
+from src.pokemon import moves as _mv8
+_m8 = list(_mv8.ensure_moves(g, _mon8))
+from src.states.super_contest import SuperContestState as _SCS
+_st = _SCS(g, _hall, _mon8, _m8, "COOL", "NORMAL", _rnd8.Random(5))
+g.change_state(_st)
+_seen8, _guard = [], 0
+while g.current_state is _st and _guard < 200:
+    _guard += 1
+    _st.update(); _st.draw()
+    if _st.phase == "MOVE" and not _st.dialogue_box.visible:
+        _st.pick_move(next(m for m in _st.player.moves if _st.player.usable(m)))
+        _st.pick_judge(_guard % 3)
+        _seen8.append(_st.phase)
+        _st.math_ui.set_visibility(False)
+        _st.player_pick(True)
+    else:
+        _cb = _st.dialogue_box.callback; _st.dialogue_box.callback = None
+        _seen8.append(_st.phase)
+        _cb()
+_won8 = bool(story.story_flags.get("sc_won_COOL_NORMAL"))
+_rib8 = "SC_COOL_NORMAL" in _mon8.ribbons
+if not _won8:
+    _rw8 = _st.rewards()
+    _won8 = _rib8 = "SC_COOL_NORMAL" in _mon8.ribbons and any("Great Rank Cool is now open" in x for x in _rw8)
+check(type(_hall).__name__ == "SuperContestHallState" and _c8 and _st.contest.turn == 4 and "MATH" in _seen8
+      and type(g.current_state).__name__ == "SuperContestHallState" and _won8 == _rib8 and len(_mon8.ribbons) <= 1,
+      f"Hearthome's Contest Hall is the Super Contest: a whole Normal contest plays - 4 Acting turns, each a move, a Judge and a sum; a win gives the ribbon ({_st.player.acting} pts, won {bool(_won8)}; {type(_hall).__name__}, {type(g.current_state).__name__}, {_st.contest.turn}, {sorted(set(_seen8))}, {_mon8.ribbons})")
+_hc = _TMJ["HEARTHOME_CITY"]["rooms"]["contest"]["people"]
+check(not any("five appeals" in str(x) for x in _hc), "the hall's people talk about Platinum's rounds, not the old five appeals")
+
 story.story_flags.clear(); story.story_flags.update(_sv)
 g.walk_towns = False
 print(f"##### {fails} failures")
