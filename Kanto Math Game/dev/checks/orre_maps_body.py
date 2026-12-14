@@ -131,7 +131,8 @@ story.story_flags.pop("got_snag_machine", None)
 # ---- people: at the fan game's own spots, with the fan game's own sheets
 t = town("PHENAC_CITY", "ORRE_DESERT")
 _texts = [(o.get("text") if "any" not in o else "/".join(x.get("text") for x in o["any"])) for o in t.people.values()]
-_missing = [k for k in _texts if not any((_sp["figures"].get(f"PHENAC_CITY:{k}") or {}).get(w) for w in ("sheet", "pic", "item"))]   # (the sack: a picture; an item ball)
+_missing = [k for k in _texts if not any((_sp["figures"].get(f"PHENAC_CITY:{k}") or {}).get(w) for w in ("sheet", "pic", "item", "pokemon"))]   # (the sack: a picture; an item ball;
+                                                                                         #  G5b's Cry Analyzer Pokemon: follower sprites)
 _files = [v["sheet"] for k, v in _sp["figures"].items() if k.startswith("PHENAC_CITY:") and "sheet" in v]   # (the sack is a picture: "pic")
 check(not _missing and all(os.path.exists(char_sheet("assets", f)) for f in _files),
       f"every person in Phenac and its rooms has the fan game's own sheet ({len(_files)} sheets; without one: {_missing})")
@@ -300,7 +301,7 @@ def _bars(area, came, floor):
 for _area, _came, _fl, _flags in (("SHADOW_PKMN_LAB", "THE_UNDER", 0, ["orre_maingate_key"]),
                                    ("SHADOW_PKMN_LAB", "THE_UNDER", 1, ["orre_lab_shutter", "orre_card_key"]),   # (batch 4: the Shutter Switch too)
                                    ("SHADOW_PKMN_LAB", "THE_UNDER", 2, ["orre_down_st_key"]),
-                                   ("SHADOW_PKMN_LAB", "THE_UNDER", 3, ["orre_dna_1", "orre_dna_2", "orre_dna_3"]),
+                                   ("SHADOW_PKMN_LAB", "THE_UNDER", 3, ["orre_dna_1", "orre_dna_2", "orre_dna_3", "orre_dna_lock"]),   # (G5: the lock)
                                    ("XD_CIPHER_LAB", "GATEON_PORT", 2, ["xd_id_card"]),
                                    ("THE_UNDER", "PYRITE_TOWN", 0, ["orre_f_disk", "orre_r_disk"]),   # (batch 4: F forward, R right)
                                    ("THE_UNDER", "PYRITE_TOWN", 12, ["orre_subway_bomb"])):   # (batch 4: the far station's blown door)
@@ -387,9 +388,19 @@ for _ in range(60):
     if g.current_state is not t:
         break
     t.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=(640, 600))]); frames(t)
+_card = type(g.current_state).__name__
+for _ in range(400):   # (G5: the animated FIVE YEARS LATER card - tap through it)
+    _st = g.current_state
+    if type(_st).__name__ != "TimeCardState":
+        break
+    _st.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=(640, 600))]); _st.update(); _st.draw()
+for _ in range(60):
+    if g.current_state is not t:
+        break
+    t.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=(640, 600))]); frames(t)
 _st = g.current_state
 _tap_through(_st, 800)
-check(story.story_flags.get("orre_part2") and story.current_area_key == "POKEMON_HQ_LAB" and isinstance(_st, _WTS),
+check(_card == "TimeCardState" and story.story_flags.get("orre_part2") and story.current_area_key == "POKEMON_HQ_LAB" and isinstance(_st, _WTS),
       f"the time skip: Evice beaten -> five years later, you arrive at the HQ Lab ({story.current_area_key}, {type(_st).__name__})")
 t = town("PHENAC_CITY", "POKEMON_HQ_LAB")
 check("GATEON_PORT" in [o.get("target_area") for o in t._door_options("cycle")], "Part 2: Gateon Port by bike after the skip")
@@ -875,6 +886,7 @@ check(_dcm.shadow["gauge"] < 100, f"11-24: a Shadow Pokemon at the Day Care open
 # that spot's pool you've snagged before - Rock = Colosseum's, Oasis = XD's early ones, Cave = XD's late ones
 from src.world import orre_farm as _farm
 _pools = {k: [e["name"] for e in _farm.pool(g, k)] for k in ("rock", "oasis", "cave")}
+_pflags = {k: [e["flag"] for e in _farm.pool(g, k)] for k in ("rock", "oasis", "cave")}
 _pf = {k: story.story_flags.get(k) for k in ("orre_part2", "snagged_shadow_makuhita", "snagged_shadow_zangoose")}
 for _k in _pf:
     story.story_flags.pop(_k, None)
@@ -897,7 +909,7 @@ for _k, _v in _pf.items():
         story.story_flags[_k] = _v
 check(not _off and not _none and _on and "CIPHER STRAGGLER" in _figs and type(g.current_state).__name__ == "TrainerIntroState"
       and not _cave_off and _team == [9406] and "Shadow Makuhita" in _pools["rock"] and "Shadow Zangoose" in _pools["cave"] and _pools["oasis"]
-      and not set(_pools["rock"]) & set(_pools["oasis"]) and not set(_pools["oasis"]) & set(_pools["cave"]),
+      and not set(_pflags["rock"]) & set(_pflags["oasis"]) and not set(_pflags["oasis"]) & set(_pflags["cave"]),   # (by snag flag: G5 gave XD its own Makuhita)
       f"13a: Poke Spot farming - the straggler from Part 2 once a spot Shadow is snagged ({_off}, {_none}, {_on}, {_figs}); "
       f"pools {[(k, len(v)) for k, v in _pools.items()]}, his team {_team}")
 

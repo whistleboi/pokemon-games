@@ -20,7 +20,7 @@ orre = {k: a for k, a in prog.items() if isinstance(a, dict) and str(a.get("regi
 print("1) all 131 Shadow Pokemon, once each")
 fm = data.get("FORM_MAP", {})
 ids = [fm.get(str(s["id"]), {}).get("id", s["id"]) for a in orre.values() for s in a.get("shadow_pool") or []]
-check(len(ids) == 134 and len(set(ids)) == 134, f"{len(ids)} shadows (131 + 3 Kanto starters), {len(set(ids))} species")
+check(len(ids) == 135 and len(set(ids)) == 134, f"{len(ids)} shadows (131 + 3 Kanto starters + XD's own Makuhita, G5), {len(set(ids))} species")
 
 
 def find(name):
@@ -405,10 +405,11 @@ _bb._clear(g, _r, 3, 0)
 check(_r["lines"] == 1 and _r["mons"][0][2] == 3, f"a full row is a line, +1 EP to who finished it ({_r})")
 _r["done"] = list(range(16))
 _r["lines"] = 10
-_m0, _inv0 = _st4.money, _st4.inventory.get("ETHER", 0)
+from src.world import orre_coupons as _oc
+_m0, _inv0 = _oc.coupons(_st4), _st4.inventory.get("ETHER", 0)
 _bb.payout(g, _r)
-check(_st4.money > _m0 and _st4.inventory.get("ETHER", 0) == _inv0 + 2 and _st4.story_flags.get("bingo_card_1")
-      and _bb.KEY not in _st4.story_flags, "a cleared card pays, gives its item once, and ends")
+check(200 <= _oc.coupons(_st4) - _m0 <= 400 and _st4.inventory.get("ETHER", 0) == _inv0 + 2 and _st4.story_flags.get("bingo_card_1")
+      and _bb.KEY not in _st4.story_flags, f"a cleared Novice card pays Poke Coupons (+{_oc.coupons(_st4) - _m0}), gives its item once, and ends")
 for _i in range(3):
     _st4.story_flags[f"bingo_card_{_i + 1}"] = True
 check(_bb.is_open(_st4, 3) and not _bb.is_open(_st4, 6), "every Novice card cleared opens Regular, not Expert")
@@ -436,5 +437,172 @@ _d4.throw_from_bag()
 check(_d4.phase == "TARGET_SELECT" and _d4.__dict__.get("_snag_choosing"), f"two Shadows out in a double: you pick which to snag ({_d4.phase})")
 _d4._target_back()
 check(_d4.phase != "TARGET_SELECT" and not _d4.__dict__.get("_snag_choosing"), "BACK: no snag, back to the menu")
+
+print("G5) Canon gaps, batch 5: polish (Jordan's cards 12-13)")
+_tm5 = _j4.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_hc = _ev(_tm5["PYRITE_TOWN"]["rooms"]["hotel"], "Hotel clerk")
+check(bool(_hc) and _hc["event"].get("pay") == 100 and _hc["event"].get("heal"), "the Pyrite Hotel: a night's rest for $100")
+_nr = _ev(_tm5["AGATE_VILLAGE"]["rooms"]["house_west"], "Name Rater")
+check(bool(_nr) and _nr["event"].get("name_rater"), "Agate's Name Rater")
+from src.world import battle_cd as _bcd
+
+
+class _FakeB:
+    battle_cd = "01"
+    turn_count = 1
+
+
+_fb = _FakeB()
+_ok1 = not _bcd.times_up(g, _fb)
+_fb.turn_count = 2
+check(_ok1 and _bcd.times_up(g, _fb) and not _bcd.times_up(g, type("B", (), {"battle_cd": "02", "turn_count": 99})()),
+      "a Battle CD stops as its turn limit passes (CD 01: 2 turns; CD 02: no limit)")
+_mk9 = data["SHADOW_DATA"].get("9441") or {}
+check(fm.get("9441", {}).get("id") == 296 and _mk9.get("game") == "xd" and _mk9.get("moves") == ["SHADOW-BLITZ", "SHADOW-SHED"]
+      and any(s.get("id") == 9441 and s.get("flag") == "snagged_shadow_makuhita_xd" for s in prog["XD_ONBS"]["shadow_pool"])
+      and "9441" in _j4.dumps([t for t in prog["XD_ONBS"]["trainer_pool"] if t.get("name") == "Cipher Peon Torkin"]),
+      "XD's Shadow Makuhita: its own form, disc moves and snag flag (Peon Torkin)")
+from src.states.systems import pda as _pda
+_st5 = g.story_manager
+_st5.story_flags.pop(_pda.MEMO_FLAG, None)
+_t0 = [k for k, _ in _pda.tabs(g)]
+_st5.story_flags[_pda.MEMO_FLAG] = True
+g.data.data.setdefault("seen_pokemon", [])
+for _sp in (1, 446):
+    if _sp not in g.data.data["seen_pokemon"]:
+        g.data.data["seen_pokemon"].append(_sp)
+_memo = _pda.rows(g, "memo")
+check("memo" not in _t0 and "memo" in [k for k, _ in _pda.tabs(g)] and any("BULBASAUR" in r[0] and "FIRE" in r[1] for r in _memo),
+      f"the Strategy Memo tab: once given, every seen Orre species with its weaknesses ({_memo[:2]})")
+from src.states.time_card import TimeCardState as _TCS
+_done5 = []
+_tc = _TCS(g, "FIVE YEARS LATER", lambda: _done5.append(1), years=5, subtitle="Orre")
+for _k in range(400):
+    _tc.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=(640, 600))])
+    _tc.update(); _tc.draw()
+    if _done5:
+        break
+from src.world import orre_skip as _osk
+check(_done5 == [1] and _osk.CARD[0] == "FIVE YEARS LATER" and "FIVE YEARS LATER" not in _osk.LINES + _osk.AFTER,
+      "the time skip: an animated FIVE YEARS LATER card, tapped through")
+
+print("G5a) the Small Tablet, Agate's Celebi, the Strategy Memo's teacher, the DNA lock, Vander's tip, the games' mails")
+_ag = _tm5["AGATE_VILLAGE"]["rooms"]
+_bel = (_ev(_ag["elder"], "Beluh") or {}).get("event", {}).get("stages") or []
+_sen = (_ev(_ag["house_centre"], "Senilor") or {}).get("event", {}).get("stages") or []
+check(len(_bel) >= 2 and _bel[0].get("flag") == "orre_beluh_search" and _bel[1].get("requires") == ["orre_senilor_celebi"]
+      and _bel[1].get("gift_item") == {"SMALL_TABLET": 1} and _sen and _sen[0].get("flag") == "orre_senilor_celebi"
+      and "tablet" in str(_itl.describe("SMALL_TABLET") or "").lower(),
+      "the Small Tablet: Beluh looks, Senilor tells of Celebi, Beluh gives it")
+_cel = next((s for s in _sen if s.get("gift_pokemon") == 251), {})
+check(_cel.get("gift_level") == 10 and "orre_all_purified" in _cel.get("requires", [])
+      and _cel.get("gift_moves", {}).get("moves") == ["CONFUSION", "RECOVER", "HEAL-BELL", "SAFEGUARD"],
+      "Agate's Celebi (the bonus disc's): Lv 10, its four moves, once Colosseum's 48 are purified")
+_tch = _ev(_tm5["PHENAC_CITY"]["rooms"]["gym"], "Teacher")
+check(bool(_tch) and _tch["event"].get("flag") == _pda.MEMO_FLAG, "the Pre Gym's teacher gives the Strategy Memo")
+_lab3 = _tm5["SHADOW_PKMN_LAB"]["floors"][3]
+_dna = _ev(_lab3, "DNA Analyzer")
+check(bool(_dna) and _lab3["barred"][0]["until"] == {"condition": ["orre_dna_lock"]}, "Ein's door waits on the DNA lock, the analyzer beside it")
+from src.world import orre_dna as _od
+_st5.story_flags.pop(_od.SET, None)
+_a5 = _od.answer(_st5)
+check(len(set(_a5)) == 3 and set(_a5) <= set(_od.NINE) and _od.answer(_st5) == _a5 and _od.check_entry(_st5, _a5)
+      and not _od.check_entry(_st5, list(reversed(_a5))), f"the password: three of the game's nine, kept per save, in order ({_a5})")
+check(any(isinstance(p, dict) and p.get("text") == "Vander" for p in _tm5["MT_BATTLE"]["floors"][1].get("people") or []),
+      "Vander's tip in Mt. Battle's lobby, while Krane is held")
+for _f in ("orre_beluh_tablet", "orre_got_jail_key", "xd_pregym_freed", "xd_hordel", "visited_SNAGEM_HIDEOUT", "orre_part2"):
+    _st5.story_flags[_f] = True
+_subs = [m[1] for m in _pda.mail(g)]
+check(all(s in _subs for s in ("Mt. Battle is under attack!", "Caught them", "The Pre Gym's open", "Someone's waiting",
+                                "Snagem is back", "Realgam Colosseum")), f"the games' own mails arrive ({len(_subs)} now)")
+
+print("G5b) Poke Coupons and Mt. Battle's prize corner, the Cry Analyzer's quizzes, Bonsly's slow approach, flavour scenes")
+from src.world import orre_coupons as _oc, orre_cry as _cq, orre_bonsly as _bon
+for _f in (_oc.FLAG, _oc.TOTAL, "orre_part2", *[f for _n, _r, f in _oc.RANKS]):
+    _st5.story_flags.pop(_f, None)
+_l1 = _oc.area_pay(g, 1)
+_c1 = _oc.coupons(_st5)
+_st5.story_flags["orre_part2"] = True
+_inv = _st5.inventory.get("MACHO_BRACE", 0)
+_oc.area_pay(g, 1)
+check(_c1 == 100 and _oc.coupons(_st5) == 300 and _st5.inventory.get("MACHO_BRACE", 0) == _inv + 1,
+      f"Mt. Battle Area 1: Colosseum's 100 coupons in Part 1; XD's 200 and a Macho Brace in Part 2 ({_c1}, {_oc.coupons(_st5)})")
+_sp = _j4.load(open("assets/data/orre_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]["MT_BATTLE"]["route_menu"]
+_rests = [o["event"] for o in _sp if str(o.get("text", "")).startswith("REST POINT")]
+_fl = _tm5["MT_BATTLE"]["floors"]
+check(len(_rests) == 9 and all(e.get("world") == "orre_coupons" and e.get("area") == i + 1 for i, e in enumerate(_rests))
+      and (_ev(_fl[20], "Mt. Battle staff") or {}).get("event", {}).get("area") == 10 and _ev(_fl[1], "Prize corner"),
+      "each break room's staff pays its Area (Area 10 at the top); the prize corner in the lobby")
+_xd = dict(_oc.stock(g))
+_st5.story_flags.pop("orre_part2")
+_col = dict(_oc.stock(g))
+check("SHELL_BELL" in _xd and "LEFTOVERS" not in _xd and "LEFTOVERS" in _col and "SHELL_BELL" not in _col
+      and _col.get("CHOICE_BAND") == 10000 and _xd.get("CHOICE_BAND") == 8000 and len(_col) == 18 and len(_xd) == 18,
+      f"the prize corner: Colosseum's list and prices in Part 1, XD's in Part 2 ({len(_col)}, {len(_xd)})")
+_oc.add(_st5, 9700)
+_m = _oc.buy(g, "CHOICE_BAND", 10000)
+check(_st5.inventory.get("CHOICE_BAND") and _oc.coupons(_st5) == 0 and _oc.total(_st5) == 10000,
+      f"buying spends coupons, not the total earned ({_m})")
+_party0 = len([p for p in list(_st5.player_team) + list(_st5.pc_pokemon) if p])
+_pp0 = _st5.inventory.get("PP_MAX", 0)
+_said = _oc.rank_gifts(g)
+_pika = [p for p in list(_st5.player_team) + list(_st5.pc_pokemon) if p and p.id == 25 and p.level == 10]
+check(_oc.rank(_st5) == "SILVER" and _st5.inventory.get("PP_MAX", 0) == _pp0 + 1 and _pika
+      and _pika[-1].held_item == "LIGHT_BALL" and _pika[-1].moves == ["THUNDER-SHOCK", "GROWL", "TAIL-WHIP", "THUNDER-WAVE"]
+      and not _oc.rank_gifts(g), f"Bronze's PP Max and Silver's bonus-disc Pikachu, once each ({_said})")
+from src.states.game_corner import CouponShopState as _CSS
+_cs = _CSS(g, g.current_state)
+check(_cs._wallet().endswith("COUPONS") and _cs.list, "the prize corner's screen counts coupons")
+
+_cpl = []
+for _a in ("GATEON_PORT", "PHENAC_CITY"):
+    for _room in [_tm5[_a]] + list(_tm5[_a]["rooms"].values()):
+        _cpl += [p["event"]["quiz"] for p in _room.get("people") or [] if isinstance(p, dict) and p.get("event", {}).get("world") == "orre_cry"]
+check(sorted(_cpl) == list(range(1, 9)), f"the Cry Analyzer's eight: four in Gateon, four in Phenac ({sorted(_cpl)})")
+for _f in _cq.FLAGS:
+    _st5.story_flags.pop(_f, None)
+check(not _cq.answer(_st5, 1, "Leaf Stone") and _cq.answer(_st5, 1, "Sun Stone") and _cq.freed(_st5, 1) and not _cq.all_freed(_st5)
+      and all(q[3] in q[2] for q in _cq.QUIZZES.values()), "a quiz: wrong answer buzzes, right one frees it; every answer is a choice")
+_km = [o for o in _j4.load(open("assets/data/orre_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]["KAMINKO_HOUSE"]["route_menu"]
+       if "xd_le_analyzer" in str(o)][0]["event"]["stages"]
+check(_km[-2]["flag"] == "xd_le_analyzer" and _km[-2].get("gift_item") == {"CRY_ANALYZER": 1}
+      and _km[-1]["requires"] == _cq.FLAGS and _km[-1]["flag"] == "xd_le_kaminko_done",
+      "Kaminko gives the Cry Analyzer after Shroomish; his Wobbuffet advice waits on all eight")
+
+check(_bon.step(5, "tiptoe", True) == (4, False) and _bon.step(5, "step", False) == (3, False) and _bon.step(5, "step", True)[1],
+      "Bonsly: tiptoe is always safe; a step only while its back is turned")
+from src.world import poke_snacks as _ps
+for _f in ("xd_bonsly_fled", "xd_bonsly_found"):
+    _st5.story_flags.pop(_f, None)
+
+
+class _R5:
+    def __init__(self, v):
+        self.v = list(v)
+
+    def random(self):
+        return self.v.pop(0) if self.v else 0.99
+
+
+_v0 = _ps._choose(g, "ORRE_POKE_SPOTS", _R5([0.5, 0.1, 0.5]))
+_st5.story_flags["xd_bonsly_fled"] = True
+_v1 = _ps._choose(g, "ORRE_POKE_SPOTS", _R5([0.5, 0.1]))
+check((not _v0 or _v0["kind"] != "bonsly") and _v1 and _v1["kind"] == "bonsly",
+      "Bonsly comes to a Poke Spot only after it ran off the Libra")
+_ps.trays(_st5)["ORRE_POKE_SPOTS"]["visitor"] = {"id": 438, "kind": "bonsly", "rare": True}
+check(_ps.visitor_mon(g, "ORRE_POKE_SPOTS") is None, "Bonsly at a spot is crept up on at the tray, not battled")
+_ps.trays(_st5)["ORRE_POKE_SPOTS"]["visitor"] = None
+_on = _j4.load(open("assets/data/orre_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
+_girl = next(o for o in _on["XD_ONBS"]["route_menu"] if o.get("text") == "BONSLY'S GIRL")
+_lib = next(o for o in _on["SS_LIBRA"]["route_menu"] if o.get("text") == "BONSLY")
+check(_girl["event"].get("gift_item") == {"BONSLY_CARD": 1} and _lib["event"].get("world") == "orre_bonsly",
+      "the Libra's Bonsly runs (orre_bonsly); the girl gives the Bonsly Card")
+_scn = {s.get("flag") for a in ("PHENAC_CITY", "PYRITE_TOWN") for s in _tm5[a].get("scenes") or []}
+check({"orre_nascour_door", "xd_deep_sand", "xd_pyrite_chase", "xd_pyrite_folly"} <= _scn,
+      "the flavour scenes: Nascour at the Mayor's door, the deep sand, Pyrite's camera chase, the officer and Folly & Trudly")
+for _f in ("xd_bonsly_fled", "xd_le_analyzer"):
+    _st5.story_flags[_f] = True
+_subs = [m[1] for m in _pda.mail(g)]
+check("A novel!" in _subs and "Chobin!" in _subs, "Acri's e-mail (the ringtone that scared Bonsly), Kaminko's about Chobin")
 
 print(f"##### {fails} failures")

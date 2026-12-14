@@ -1508,6 +1508,12 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         if lines:
             self.show_message(lines, callback=self.return_to_menu)
             return
+        if getattr(self, "battle_cd", None) is not None:   # (a Battle CD's turn limit: time's up as it passes - Orre G5, XD)
+            from src.world import battle_cd
+            if battle_cd.times_up(self.game, self):
+                self.trigger_outro(False)
+                self.dialogue_box.reset(f"Time's up! The turn limit has passed.")
+                return
         self.phase = "MENU"
         self.action_menu.set_visibility(True)
         self.dialogue_box.set_visibility(False)

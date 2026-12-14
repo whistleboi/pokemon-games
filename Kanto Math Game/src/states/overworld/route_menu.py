@@ -495,7 +495,9 @@ class RouteMenu:
             return not self._check_route_condition("boss_defeated", trainers_left, item)
         if condition == "boss_available_with_flute":
             # (FRLG: a Snorlax on Route 12 and another on Route 16; this area's own)
-            return (self.game.story_manager.inventory.get("POKE_FLUTE", 0) > 0
+            # (or the radio's Poke Flute channel, with the EXPN Card - HGSS; Kanto G6, 12-13)
+            return ((self.game.story_manager.inventory.get("POKE_FLUTE", 0) > 0
+                     or __import__("src.world.radio", fromlist=["flute_playing"]).flute_playing(self.game.story_manager))
                     and not self._check_route_condition("boss_defeated", trainers_left, item))
         if condition == "snorlax_defeated":
             return self.game.story_manager.snorlax_awake()

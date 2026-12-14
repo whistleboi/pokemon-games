@@ -48,6 +48,12 @@ SWAP.update({"al_%s.png" % w: "g5_alola_%s.png" % w for w in ("acerola", "mina",
 SWAP.update({"kx_%s.png" % w: "g5_kalos_%s.png" % w for w in (
     "breeder_m", "waitress", "ramos", "breeder_f", "backpacker", "ranger_m", "ranger_f", "swimmer_f", "furisode_1",
     "valerie", "clemont", "grant", "swimmer_m")})
+# Kalos's X / Y people in the Black 2 style (Jordan 12-13): TOBALCR's sheets for Taiga's they wore
+# (dev/builders/import_kalos_tobalcr_sheets.py; kxz_ size - the Z-A cast's own kxz_ sheets are already tobalcr's).
+SWAP.update({"kx_%s.png" % w: "kxz_xy_%s.png" % w for w in (
+    "wulfric", "az", "gurkinn", "olympia", "bryony", "celosia", "aliana", "mable", "lysandre", "xerosic", "flare_f",
+    "drasna", "malva", "siebold", "wikstrom", "diantha", "dexio", "sina", "emma", "viola", "calem", "serena",
+    "shauna", "tierno", "trevor")})
 
 
 def swapped(name):
