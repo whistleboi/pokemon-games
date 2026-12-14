@@ -2109,27 +2109,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -4144,27 +4141,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -4635,27 +4629,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -6196,27 +6187,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -6778,12 +6766,10 @@
     },
     "people": [
      {
-      "text": "Berry grinder",
+      "text": "Berry Powder man",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I grind Berries into powder. Doesn't it smell wonderful in here?"
-       ]
+       "world": "berry_powder"
       }
      }
     ],
@@ -8954,27 +8940,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -12700,27 +12683,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -13603,27 +13583,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -20445,27 +20422,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -25042,27 +25016,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -29044,27 +29015,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -29264,10 +29232,10 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
   ],
   "exits": {
-   "A": "SILPH_CITY",
    "J": "KANTO_ROUTE_7",
    "K": "KANTO_ROUTE_5",
    "L": "KANTO_ROUTE_8",
+   "A": "SILPH_CITY",
    "M": "KANTO_ROUTE_6"
   },
   "buildings": {
@@ -29554,10 +29522,6 @@
      0
     ]
    },
-   "33,31": {
-    "m": "face",
-    "d": "d"
-   },
    "30,39": {
     "m": "wander",
     "d": "lr",
@@ -29613,6 +29577,10 @@
      1,
      0
     ]
+   },
+   "33,31": {
+    "m": "face",
+    "d": "d"
    }
   },
   "rooms": {
@@ -29774,6 +29742,9 @@
       ]
      }
     },
+    "hidden": {
+     "2,1": "NUGGET"
+    },
     "overheads": [
      {
       "kind": "picture",
@@ -29789,10 +29760,7 @@
      }
     ],
     "theme": "room",
-    "title": "Copycat's Room",
-    "hidden": {
-     "2,1": "NUGGET"
-    }
+    "title": "Copycat's Room"
    },
    "dojo": {
     "art": [
@@ -30886,27 +30854,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -36205,27 +36170,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -38506,27 +38468,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -39391,27 +39350,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -40495,27 +40451,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -41732,27 +41685,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -43496,27 +43446,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -44944,27 +44891,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
