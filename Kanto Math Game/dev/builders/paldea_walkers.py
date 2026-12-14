@@ -392,78 +392,6 @@ def skin_to(fr, tones, where=lambda x, y, dy: True):
     recolour(fr, {k: tones[v] for k, v in ACE_SKIN.items()}, where)
 
 
-def kitakami_tough_m():
-    """Kitakami's tough, the man (tr1300_scarym's plain set, Jordan 12-13: Ace Trainer body): Black 2's Ace Trainer
-    (b2_c30, his own round head kept, Jordan 12-13 "top head too blocky" for a borrowed one), dark skin, the hair black
-    with a yellow headband round it; black tee with a gold chain, black shorts over bare shins, red trainers."""
-    im = sheet("b2_c30")
-    HAIR = dict(zip(sorted(ACE_HAIR, key=sum), [c(14, 14, 18), c(30, 28, 34), c(48, 46, 56), c(70, 68, 80)]))
-    BAND, BANDD = c(236, 200, 44), c(186, 146, 20)
-    body = {(74, 74, 74): c(28, 28, 34), (115, 115, 115): c(52, 52, 60), (230, 148, 0): c(40, 40, 46),
-            (172, 98, 0): c(28, 28, 34), (255, 189, 57): c(62, 62, 70), (123, 41, 24): c(28, 28, 34)}
-    for fr in frames(im):
-        if fr.r == 2:
-            continue
-        top = fr.top
-        for x in range(32):          # (the headband: the hair's row six under the crown, all the way round)
-            p = fr.get(x, top + 6)[:3]
-            if p in ACE_HAIR:
-                fr.set(x, top + 6, BANDD if p == (49, 57, 90) else BAND)
-        recolour(fr, HAIR)
-        recolour(fr, {(74, 74, 74): DARK_SKIN["mid"], (115, 115, 115): DARK_SKIN["light"]}, lambda x, y, dy: y == fr.bottom - 2)
-        recolour(fr, {(230, 148, 0): c(206, 44, 44), (172, 98, 0): c(150, 30, 30)}, lambda x, y, dy: y >= fr.bottom - 1)
-        recolour(fr, {(230, 148, 0): c(222, 182, 40), (255, 189, 57): c(250, 220, 90)}, lambda x, y, dy: dy == 15)
-        recolour(fr, body, lambda x, y, dy: dy >= 15)
-        skin_to(fr, DARK_SKIN)
-    mirror_side(im)
-    reoutline(im)
-    return im
-
-
-def kitakami_tough_f():
-    """Kitakami's tough, the woman (tr1310_scaryf's plain set; Ace Trainer body): her twintails off for one high
-    ponytail, dark skin, dark-blond hair; white coat with teal trim open over a grey crop top, denim shorts over bare
-    legs, white trainers."""
-    im = sheet("b2_c31")
-    HAIR = dict(zip(sorted(ACE_HAIR, key=sum), [c(84, 60, 30), c(140, 104, 50), c(178, 140, 70), c(210, 176, 100)]))
-    body = {(74, 74, 74): c(196, 198, 210), (115, 115, 115): c(240, 240, 246), (230, 148, 0): c(112, 112, 122),
-            (172, 98, 0): c(80, 80, 90), (255, 189, 57): c(150, 150, 160), (123, 41, 24): c(180, 98, 65)}
-    legsmap = {(74, 74, 74): c(62, 88, 136), (115, 115, 115): c(96, 128, 178)}
-    PT = [" ## ", "#ab#", "#ba#", "#ab#", " #b#", "  # "]          # (the ponytail, seen from the side, behind the head)
-    for fr in frames(im):
-        if fr.r == 2:
-            continue
-        top = fr.top
-        hx = (min(x for x in range(32) if fr.opaque(x, top + 6)), max(x for x in range(32) if fr.opaque(x, top + 6)))
-        # the twintails go: hair outside the head's own width, below the crown
-        erase(fr, lambda x, y, p: p[:3] in ACE_HAIR and (x < 8 or x > 23) and y > top + 6)
-        erase(fr, lambda x, y, p: p[:3] in ACE_HAIR and y > top + 14)
-        erase(fr, lambda x, y, p: p[:3] in ((230, 148, 0), (255, 189, 57), (172, 98, 0)) and y <= top + 14)   # (her ties)
-        if fr.r == 1:
-            erase(fr, lambda x, y, p: p[:3] in ACE_HAIR and x > 20 and y > top + 8)
-        recolour(fr, legsmap, lambda x, y, dy: dy >= 21)
-        recolour(fr, {(230, 148, 0): c(240, 240, 246), (172, 98, 0): c(196, 198, 210)}, lambda x, y, dy: y >= fr.bottom - 1)
-        recolour(fr, body, lambda x, y, dy: dy >= 15)
-        skin_to(fr, DARK_SKIN)
-        recolour(fr, HAIR)
-        # the ponytail tied high at the back of the crown
-        hp = {"a": c(178, 140, 70), "b": c(140, 104, 50)}
-        if fr.r == 1:
-            for j, row in enumerate(PT):
-                for i, ch in enumerate(row):
-                    if ch != " " and not fr.opaque(hx[1] - 1 + i, top - 1 + j) or ch == "#" and False:
-                        fr.set(hx[1] - 1 + i, top - 1 + j, K if ch == "#" else hp[ch])
-        elif fr.r in (0, 3):
-            for j, row in enumerate(["#ab#", "#ba#", " ## "] if fr.r == 0 else [" ## ", "#ab#", "#ba#", "#ab#", "#ba#"]):
-                for i, ch in enumerate(row):
-                    xx, yy = 14 + i, top - 2 + j if fr.r == 0 else top - 1 + j
-                    if ch != " " and (fr.r == 3 or not fr.opaque(xx, yy)):
-                        fr.set(xx, yy, K if ch == "#" else hp[ch])
-    mirror_side(im)
-    reoutline(im)
-    return im
-
-
 def drayton():
     """Drayton (tr1050_bbsenior; Jordan 12-13: Ace Trainer body): Black 2's Ace Trainer, his hair white and swept up in
     three rounded spikes (triangles grown from the crown, outlined after) with a purple streak at the front; black
@@ -853,7 +781,7 @@ def kieran_champion():
     return im
 
 
-PEOPLE = {"crispin": crispin, "amarys": amarys, "lacey": lacey, "miriam": miriam, "gym_staff": gym_staff, "kieran_champion": kieran_champion, "billy": billy, "onare": onare, "snacksworth": snacksworth, "kitakami_tough_m": kitakami_tough_m, "kitakami_tough_f": kitakami_tough_f, "drayton": drayton, "hideko": hideko, "yukito": yukito, "ogre_clan_f": ogre_clan_f, "ogre_clan_m": ogre_clan_m}
+PEOPLE = {"crispin": crispin, "amarys": amarys, "lacey": lacey, "miriam": miriam, "gym_staff": gym_staff, "kieran_champion": kieran_champion, "billy": billy, "onare": onare, "snacksworth": snacksworth, "drayton": drayton, "hideko": hideko, "yukito": yukito, "ogre_clan_f": ogre_clan_f, "ogre_clan_m": ogre_clan_m}
 
 
 def main(argv):
