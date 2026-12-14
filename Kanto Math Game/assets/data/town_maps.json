@@ -132574,7 +132574,7 @@
    "cozmo_house": {
     "art": [
      "cccccccccc",
-     "cccccccccc",
+     "cNcccccccc",
      "........cc",
      "..........",
      "..cc..N...",
@@ -132599,6 +132599,13 @@
      "_buildings_in_picture": true
     },
     "people": [
+     {
+      "text": "Meteorite",
+      "action": "EVENT",
+      "event": {
+       "world": "meteorite"
+      }
+     },
      [
       "Professor Cozmo",
       "Talk to Cozmo"

@@ -76,6 +76,7 @@
     ]
   },
   "figures": {
+    "FALLARBOR_TOWN:Meteorite": {"item": "METEORITE"},
     "HOENN_TRAINER_HILL:Receptionist": {"sheet": "em_85.png"},
     "HOENN_BATTLE_PYRAMID:Pyramid Trainer 1-1": {"sheet": "em_40.png"},
     "HOENN_BATTLE_PYRAMID:Pyramid Trainer 1-2": {"sheet": "em_21.png"},
