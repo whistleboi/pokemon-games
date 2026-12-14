@@ -14,6 +14,7 @@ g.walk_towns = True
 said = []
 story.story_flags["hoenn_version"] = "OMEGA_RUBY"
 SHOTS = os.environ.get("SIDE_SHOTS")   # (a folder: screenshots saved there, to look at)
+DATA = g.loader.area_data["STORY_PROGRESSION"]
 MAPS = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 
 exec(open("dev/checks/events_lib.py", encoding="utf-8").read())
@@ -194,5 +195,43 @@ _got = []; _mm.event(_S(), {"who": "trader"}, [], _got.extend)
 check(any("decorations" in s for s in _got), "...the Trader: decorations for Secret Bases, none here")
 _got = []; _mm.event(_S(), {"giddy_answer": True}, [], _got.extend)
 check(any("Giddy:" in s for s in _got), "...the Giddy chatters")
+
+print("e) Emerald's roaming Lati@s: met on Southern Island, it flees and roams Hoenn")
+from src.world import roamers as _ro
+import random as _rnd2
+for _k in ("hoenn_latias_roaming", "hoenn_latios_roaming", "southern_island_eon_caught"):
+    story.story_flags.pop(_k, None)
+_ro._state(story).pop("380", None); _ro._state(story).pop("381", None)
+_opt = next(o for o in DATA["HOENN_SOUTHERN_ISLAND"]["route_menu"] if isinstance(o, dict) and o.get("text") == "SEEK THE EON POKEMON")
+check(_opt.get("action") == "EVENT" and _opt["event"].get("flee") == "other_eon", f"...Southern Island: the Eon Pokemon is met, not fought ({_opt.get('action')})")
+story.story_flags["hoenn_version"] = "OMEGA_RUBY"
+_got = []
+class _S2:
+    game = g
+_ro.event(_S2(), {"flee": "other_eon", "lines": ["An Eon Pokemon!"]}, ["An Eon Pokemon!"], _got.extend)
+_l = _ro.loose(story, "HOENN")
+check(list(_l) == [380] and _l[380]["area"].startswith("HOENN_ROUTE_") and any("roaming Hoenn" in s for s in _got),
+      f"...Omega Ruby: Latias flees and roams Hoenn ({_got[-2:]}, {_l.get(380, {}).get('area')})")
+check(story.story_flags.get("hoenn_latias_roaming") is True, "...and the island's option is gone (its flag set)")
+_a = _l[380]["area"]
+_ro.on_arrive(story, "HOENN_ROUTE_101" if _a != "HOENN_ROUTE_101" else "HOENN_ROUTE_102")
+_b = _ro.loose(story, "HOENN")[380]["area"]
+check(_b in _ro.NEXT[_a], f"...as you go, it moves on to a route next to its own ({_a} -> {_b})")
+from src.states.region_map import RegionMapState as _RMS
+_rm = _RMS(g, g.current_state); g.change_state(_rm)
+for _ in range(3):
+    frames(1)
+shot("side_e_townmap")
+check(_ro.markers(story, "HOENN") and _ro.markers(story, "HOENN")[0][0] == 380, f"...the Town Map shows it ({_ro.markers(story, 'HOENN')})")
+_m = None
+for _ in range(40):
+    _m = _ro.roll(g, _b, _rnd2.Random(_)) or _m
+    _ro.loose(story, "HOENN")[380].pop("_seen", None)
+    if _m:
+        break
+check(_m is not None and _m.id == 380 and _m.level == 40, f"...it turns up on its route, Lv 40 as in Emerald ({_m and (_m.id, _m.level)})")
+_m.current_hp = 0
+_ro.after_battle(g, _m)
+check(story.story_flags.get("southern_island_eon_caught") and 380 not in _ro.loose(story, "HOENN"), "...knocked out: gone till the next Hall of Fame, the island's step done")
 
 print(f"\n##### {fails} failures")
