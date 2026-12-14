@@ -1161,6 +1161,7 @@ EVENTS = {
     # ("dragon_elder", the old menu button's Elder, left 11-19: the Dragon Shrine's walked Elder took over in Johto N13)
     # Celebi's time trip (HGSS; Jordan 12-13): the shrine, Route 22 three years ago, Tohjo Falls' hidden room - src/world/celebi_trip.py
     "celebi_trip_go": {"world": "celebi_trip", "step": "go"},
+    "spiky_pichu_join": {"world": "spiky_pichu"},   # (12-14: the Spiky-eared Pichu at Ilex's shrine - src/world/spiky_pichu.py)
     "celebi_trip_falls": {"world": "celebi_trip", "step": "falls"},
     "celebi_trip_giovanni": {"world": "celebi_trip", "step": "giovanni"},
 

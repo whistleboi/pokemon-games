@@ -67,6 +67,7 @@
     "2056": { "id": 128, "form": "paldean", "name": "Paldean Tauros - Blaze", "types": ["FIRE", "FIGHTING"] },
     "2057": { "id": 128, "form": "paldean", "name": "Paldean Tauros - Combat", "types": ["FIGHTING"] },
     "2058": { "id": 194, "form": "paldean", "name": "Paldean Wooper", "types": ["POISON", "GROUND"] },
+    "2060": { "id": 172, "form": "spiky", "name": "Spiky-eared Pichu", "types": ["ELECTRIC"] },
     "3025": { "id": 201, "form": "normal", "name": "NOWN", "types": ["PSYCHIC"] }
   },
 
@@ -491,7 +492,7 @@
                 {"text": "Visit Elm's Lab", "action": "NPC", "target": "professor_elm"},
                 {"text": "Talk to Nice Lady", "action": "NPC", "target": "silver_mom", "door": "rival"},
                 {"action": "EVENT", "event": {"lines": ["My husband practically lives at the lab, buried in his research.", "Our boy keeps hoping you'll come by and show him your Pokemon!"]}, "text": "Elm's wife", "door": "elmhouse"},
-                {"action": "EVENT", "color": "GOLD", "event": {"lines": ["Elm's aide: You're off to see Mr. Pokemon? Then you'll want these, in case your Pokemon gets hurt."], "gift_item": {"POTION": 5}, "flag": "got_potions_elm_aide", "done": ["Elm's aide: Use a Potion when your Pokemon is hurt. Good luck out there!"], "requires": ["received_starter_johto"], "fail": ["Elm's aide: The Professor's been waiting for you all morning!"]}, "text": "Elm's aide", "door": "lab"}
+                {"action": "EVENT", "color": "GOLD", "event": {"world": "pokewalker", "aide": true, "requires": ["received_starter_johto"], "fail": ["Elm's aide: The Professor's been waiting for you all morning!"]}, "text": "Elm's aide", "door": "lab"}
             ],
             "next_area": "JOHTO_ROUTE_29",
             "prof_elm_dialogue": "profile_elm",
@@ -969,7 +970,7 @@
             "has_gym": false,
             "min_rounds": 0,
             "trainer_pool": [
-                {"name": "Lass Krise", "class": "LASS", "sprite": "ss_lass.png", "team": [43, 104], "rewards": {"balls": 2}},
+                {"name": "Lass Krise", "class": "LASS", "sprite": "ss_lass.png", "team": [43, 104], "rewards": {"balls": 2}, "phone": {"tiers": [{"team": [43, 104], "levels": [21, 31]}, {"team": [44, 105], "levels": [32, 38]}, {"team": [45, 105], "levels": [53, 54]}], "call": ["Hi, it's Krise! My Oddish and Cubone want a rematch. Come to the National Park!"]}},
                 {"name": "School Kid Jack", "class": "SCHOOL_KID", "sprite": "ss_school_kid.png", "team": [43, 100], "rewards": {"balls": 2}, "phone": {"tiers": [{"team": [44, 100], "levels": [29, 17]}, {"team": [45, 101], "levels": [38, 31]}, {"team": [101, 45, 59], "levels": [43, 52, 52]}], "call": ["It's Jack! I've been studying the type chart. Battle me at the National Park!"]}},
                 {"name": "Pokefan William", "class": "POKEFAN", "sprite": "ss_pokefan_m.png", "team": [26], "rewards": {"balls": 2}},
                 {"name": "Pokefan Beverly", "class": "POKEFAN", "sprite": "ss_pokefan_f.png", "team": [209], "rewards": {"balls": 2}, "phone": {"tiers": [{"team": [209], "levels": [31], "gift": {"NUGGET": 1}}, {"team": [210], "levels": [43]}, {"team": [210], "levels": [53]}], "call": ["Hello, it's Beverly! My Snubbull got a gift for you. Come to the National Park!"]}}
@@ -1433,7 +1434,7 @@
 
             "trainer_pool": [
 
-                {"name": "Gentleman Alfred", "class": "GENTLEMAN", "sprite": "ss_gentleman.png", "team": [164], "rewards": {"balls": 2}},
+                {"name": "Gentleman Alfred", "class": "GENTLEMAN", "sprite": "ss_gentleman.png", "team": [164], "rewards": {"balls": 2}, "phone": {"tiers": [{"team": [164], "levels": [36]}, {"team": [164], "levels": [42]}, {"team": [164], "levels": [58]}], "call": ["Good day, it's Alfred. My Noctowl and I would be delighted to battle you again at the Lighthouse."]}},
 
                 {"name": "Sailor Huey", "class": "SAILOR", "sprite": "ss_sailor.png", "team": [60, 61], "rewards": {"balls": 2}, "phone": {"tiers": [{"team": [61, 61], "levels": [34, 36]}, {"team": [61, 62], "levels": [38, 41]}, {"team": [186, 62], "levels": [48, 52]}], "call": ["Ahoy, it's Huey! My Pokemon and I are ready. Come to the Lighthouse!"]}},
 
@@ -2108,7 +2109,7 @@
         
             "trainer_pool": [
         
-                {"name": "Youngster Ian", "class": "YOUNGSTER", "sprite": "ss_youngster.png", "team": [56, 50], "rewards": {"balls": 2}},
+                {"name": "Youngster Ian", "class": "YOUNGSTER", "sprite": "ss_youngster.png", "team": [56, 50], "rewards": {"balls": 2}, "phone": {"tiers": [{"team": [56, 51], "levels": [27, 33], "gift": {"CHERI_BERRY": 1}}, {"team": [57, 51], "levels": [38, 40], "gift": {"CHESTO_BERRY": 1, "PECHA_BERRY": 1}}, {"team": [57, 51], "levels": [47, 58], "gift": {"RAWST_BERRY": 1}}], "call": ["It's Ian! My Mankey's been training like crazy. Come battle me on Route 34!"]}},
         
                 {"name": "Picnicker Gina", "class": "PICNIKER", "sprite": "ss_picnicker.png", "team": [187, 187, 1], "rewards": {"balls": 2}, "phone": {"tiers": [{"team": [187, 187, 2], "levels": [24, 24, 32]}, {"team": [188, 188, 2], "levels": [26, 26, 44], "gift": {"LEAF_STONE": 1}}, {"team": [188, 189, 3], "levels": [30, 36, 55]}], "call": ["Hi, it's Gina! My Pokemon grew so much. Battle me on Route 34? I have something for you, too!"]}},
         
@@ -2190,7 +2191,7 @@
         
                 {"name": "Bug Catcher Arnie", "class": "BUG_CATCHER", "sprite": "ss_bug_catcher.png", "team": [48], "rewards": {"balls": 2}, "phone": {"tiers": [{"team": [48], "levels": [36]}, {"team": [49], "levels": [43]}, {"team": [290, 49], "levels": [45, 56]}], "call": ["Arnie here! I caught a really neat bug on Route 35. Come see how strong my team's gotten!"]}},
         
-                {"name": "Firebreather Walt", "class": "FIREBREATHER", "sprite": "ss_firebreather.png", "team": [126, 126], "rewards": {"balls": 2}},
+                {"name": "Firebreather Walt", "class": "FIREBREATHER", "sprite": "ss_firebreather.png", "team": [126, 126], "rewards": {"balls": 2}, "phone": {"tiers": [{"team": [126, 126], "levels": [25, 32]}, {"team": [126, 126], "levels": [34, 37]}, {"team": [240, 126, 467], "levels": [26, 49, 58]}], "call": ["Walt here! My Magmar's flames are hotter than ever. Rematch on Route 35?"]}},
         
                 {"name": "Policeman Dirk", "class": "POLICEMAN", "sprite": "ss_policeman.png", "team": [58, 58], "rewards": {"balls": 2}},
         

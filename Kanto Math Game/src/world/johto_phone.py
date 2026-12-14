@@ -24,7 +24,10 @@ SCHEDULE = {
     "Pokemaniac Brent": ("mon", "morning"), "Bird Keeper Vance": ("wed", "night"), "Fisherman Wilton": ("thu", "morning"),
     "Blackbelt Kenji": ("sat", "day"), "Hiker Parry": ("fri", "day"), "Picnicker Erin": ("sat", "night"),
     "Ace Trainer Jamie": ("fri", "day"), "Ace Trainer Gaven": ("thu", "morning"), "Ace Trainer Reena": ("sun", "morning"),
-    "Bird Keeper Jose": ("sat", "night"), "Pokefan Beverly": (None, None), "Pokefan Derek": (None, None)}
+    "Bird Keeper Jose": ("sat", "night"), "Pokefan Beverly": (None, None), "Pokefan Derek": (None, None),
+    # (12-14: the last four, Bulbapedia's Pokegear page)
+    "Youngster Ian": ("sat", "morning"), "Firebreather Walt": ("mon", "day"), "Lass Krise": ("sun", "morning"),
+    "Gentleman Alfred": ("tue", "day")}
 
 # (trainer: what they ring to give - one, picked each time)
 GIFTS = {"Bug Catcher Wade": ["ORAN_BERRY", "PECHA_BERRY", "SITRUS_BERRY"], "Picnicker Gina": ["LEAF_STONE"],

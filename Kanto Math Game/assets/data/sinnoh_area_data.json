@@ -2824,7 +2824,6 @@
             {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
             {"text": "FISH", "action": "FISH", "condition": "can_fish", "color": "ORANGE"},
             {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "can_battle", "color": "GREEN"},
-            {"text": "SEA TEMPLE", "target_area": "SEA_TEMPLE", "action": "EXIT", "color": "GOLD", "condition": "beat_sinnoh_champion"},
             {"text": "Sunyshore City", "action": "EXIT", "target_area": "SUNYSHORE_CITY", "condition": "can_exit", "color": "RED"},
             {"text": "TM050", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_tm050_sinnoh_route_223_w223_8_76", "event": {"lines": ["A TM (Rain-Dance), lying in the grass."], "gift_item": {"TM050": 1}, "flag": "got_tm050_sinnoh_route_223_w223_8_76"}},
             {"text": "ULTRA BALL", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_ultra_ball_sinnoh_route_223_w223_18_41", "event": {"lines": ["An Ultra Ball, dropped by the path."], "gift_item": {"ULTRA_BALL": 1}, "flag": "got_ultra_ball_sinnoh_route_223_w223_18_41"}},
@@ -2990,21 +2989,6 @@
         "next_area": "SINNOH_ROUTE_224",
         "day_pool_percentages": "SINNOH_FLOWER_PARADISE_DAY_PERCENTAGES",
         "night_pool_percentages": "SINNOH_FLOWER_PARADISE_NIGHT_PERCENTAGES"
-    },
-    "SEA_TEMPLE": {
-      "area_type": "dungeon",
-      "route_name": "Sea Temple",
-      "region": "SINNOH",
-      "battle_type": "ocean",
-      "backgrounds": { "main": "sea_temple.png" },
-      "min_rounds": 0,
-      "trainer_pool": [],
-      "route_menu": [
-        { "text": "Meet Manaphy", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD" },
-        { "text": "Route 223", "action": "EXIT", "target_area": "SINNOH_ROUTE_223", "condition": "can_exit", "color": "RED" }
-      ],
-      "area_boss": { "id": 490, "name": "Manaphy", "victory_flag": "SEA_TEMPLE_boss_defeated" },
-      "next_area": "SINNOH_ROUTE_223"
     }
   },
   "JOURNAL_MISSIONS": [

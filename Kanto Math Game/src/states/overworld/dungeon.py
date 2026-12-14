@@ -2868,6 +2868,11 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                     if self.run.floor.walkable(self.run.player[0] + s[0], self.run.player[1] + s[1]):
                         return self.step(*s)
                 return
+        if getattr(self, "_ug_trap", None):   # (the Underground: a trap has you - held, or your steps turned; Sinnoh G7 part 4)
+            _tstep = __import__("src.world.traps", fromlist=["intercept"]).intercept(self, dx, dy)
+            if _tstep is None:
+                return
+            dx, dy = _tstep
         if self.sliding and (dx, dy) != self.sliding:  # (no turning on the ice)
             return
         from src.coop import roster
@@ -2972,12 +2977,17 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 self._itemfinder(self.run.player)
             self._copy_step(dx, dy)
             self._chase_step()
+            if __import__("src.world.underground", fromlist=["on_step"]).on_step(self):   # (onto a buried trap: Sinnoh G7 part 4)
+                return
+            __import__("src.world.accessories", fromlist=["on_step"]).on_step(self)   # (Amity Square: your lead picks up Accessories - Sinnoh G8-2)
             self._note_area()
             self._contest_tick()
             from src.world import meals as _meals   # (a meal's power wears down a step at a time, 12-07)
             _worn = _meals.on_step(self.game)
             if _worn:
                 self.say([_worn])
+            from src.world import pokewalker as _pw   # (a Pokemon on a Pokewalker Stroll walks with you, 12-14)
+            _pw.on_step(self.game)
             if getattr(self, "safari", None) and self.safari["steps"] > 0:
                 self.safari["steps"] -= 1
             from src.world import funfest as _ff
@@ -3351,6 +3361,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
     def _floor_loot(self, loot):
         def roll(rng):  # (asked as each floor is made)
+            if list(loot.get("per_floor") or []) == [0, 0]:   # (a place with nothing lying about - the Trainer Tower and Hill, the
+                return []                                     #  Trick House: not even the late-game Max Revive; 12-14)
             items = core.roll_loot(rng, loot)
             from src.states.overworld.route_encounters import _story_badges
             if _story_badges(self.game) >= self.MAX_REVIVE_BADGES and rng.random() < 0.2:

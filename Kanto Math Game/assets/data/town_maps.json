@@ -63368,6 +63368,58 @@
     "then": "event:celebi_trip_go"
    },
    {
+    "trigger": {
+     "zone": [
+      15,
+      56,
+      17,
+      57
+     ]
+    },
+    "condition": [
+     "party_first:172",
+     "not:johto_spiky_pichu"
+    ],
+    "flag": "spiky_pichu_seen",
+    "cast": [
+     {
+      "sheet": "mon:2060",
+      "from": [
+       16,
+       55
+      ],
+      "to": [
+       16,
+       55
+      ],
+      "face": "d",
+      "shake": 400,
+      "lines": [
+       "It's a Pichu...! One of its ears is spiky!",
+       "Spiky-eared Pichu: Zapzap chu!",
+       "The two Pichu are playing together happily!"
+      ]
+     },
+     {
+      "sheet": "hg_gsoldman1.png",
+      "from": [
+       16,
+       62
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Old man: Hey, hey! You should not tamper with that shrine! People are said to disappear.",
+       "Old man: Kids and Pokemon sometimes vanish around this shrine. They say a Pokemon that wanders across time does it.",
+       "Old man: Well, well... This must be the Pichu that has lived in this forest for some time. When I first saw it, it looked lonely. It is full of energy today.",
+       "Old man: I see. It seems these old friends finally meet again after a long time.",
+       "It wants to join your party. Let it join you!"
+      ]
+     }
+    ],
+    "then": "event:spiky_pichu_join"
+   },
+   {
     "trigger": "enter",
     "condition": [
      "celebi_trip_done",
@@ -124842,7 +124894,8 @@
    "4,26": "fanclub",
    "28,12": "harbor",
    "26,38": "shipyard",
-   "21,44": "nature_house"
+   "21,44": "nature_house",
+   "10,12": "tent"
   },
   "edge_to": {
    "16,0": [
@@ -126342,6 +126395,112 @@
     ],
     "theme": "room",
     "title": "House"
+   },
+   "tent": {
+    "art": [
+     "ccccccccccccc",
+     "cccccc.cccccc",
+     "c.cc.....cccc",
+     "c.c.......ccc",
+     "c.cccc.cccccc",
+     ".NccccNcccc..",
+     ".............",
+     "...N.........",
+     "cN.........Nc",
+     "cc....nn...cc"
+    ],
+    "exits": {
+     "n": "OUT:10,12"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/9_2.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Unlucky camper",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "None of the rentals felt like MY Pokemon. I tried to complain, but nobody would listen!"
+       ]
+      }
+     },
+     {
+      "text": "Slateport Tent guide",
+      "action": "FRONTIER",
+      "facility": "tent_slateport"
+     },
+     {
+      "text": "Bug skeptic",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I don't like Bug Pokemon much... but maybe I'll rent one for a change. Who knows, I might start to like them!"
+       ]
+      }
+     },
+     "door:contest",
+     {
+      "text": "Picky renter",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I wish they had a bigger choice of rentals..."
+       ]
+      }
+     }
+    ],
+    "moves": {
+     "6,5": {
+      "m": "face",
+      "d": "d"
+     },
+     "1,5": {
+      "m": "wander",
+      "d": "udlr",
+      "r": [
+       1,
+       1
+      ]
+     },
+     "3,7": {
+      "m": "face",
+      "d": "u"
+     },
+     "1,8": {
+      "m": "look",
+      "d": "udlr"
+     },
+     "11,8": {
+      "m": "face",
+      "d": "l"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/9_2.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       13,
+       10
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Battle Tent Slateport Site"
    }
   }
  },
@@ -129280,7 +129439,8 @@
    "16,3": "center",
    "10,14": "wally_house",
    "1,14": "friend_house",
-   "17,15": "league_house"
+   "17,15": "league_house",
+   "3,7": "tent"
   },
   "edge_to": {
    "19,8": [
@@ -129941,6 +130101,129 @@
     ],
     "theme": "room",
     "title": "House"
+   },
+   "tent": {
+    "art": [
+     "ccccccccccccc",
+     "cccccc.cccccc",
+     "c.cc.....cccc",
+     "c.c.......ccc",
+     "c.cccc.cccccc",
+     "N.ccccNcccc..",
+     "............N",
+     ".........N...",
+     "cNN.........c",
+     "cc....nn...cc"
+    ],
+    "exits": {
+     "n": "OUT:3,7"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/6_0.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     "door:contest",
+     {
+      "text": "Verdanturf Tent guide",
+      "action": "FRONTIER",
+      "facility": "tent_verdanturf"
+     },
+     {
+      "text": "Scott",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "A Battle Tent's a great place to meet tough Trainers. Whatever the rules, a strong Trainer shines!"
+       ]
+      }
+     },
+     {
+      "text": "Move advisor",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Teach your Pokemon a move that heals or protects. Here they choose for themselves, and it helps!"
+       ]
+      }
+     },
+     {
+      "text": "Nature fan",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "A Pokemon won't want to use a move that doesn't suit it, however strong. Its Nature decides!"
+       ]
+      }
+     },
+     {
+      "text": "Little brother",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "My big sister is gentle, usually. But when she's angry, watch out! A gentle Pokemon must be the same!"
+       ]
+      }
+     }
+    ],
+    "moves": {
+     "6,5": {
+      "m": "face",
+      "d": "d"
+     },
+     "0,5": {
+      "m": "wander",
+      "d": "udlr",
+      "r": [
+       1,
+       1
+      ]
+     },
+     "9,7": {
+      "m": "wander",
+      "d": "udlr",
+      "r": [
+       1,
+       1
+      ]
+     },
+     "1,8": {
+      "m": "face",
+      "d": "r"
+     },
+     "12,6": {
+      "m": "face",
+      "d": "l"
+     },
+     "2,8": {
+      "m": "face",
+      "d": "l"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/6_0.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       13,
+       10
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Battle Tent Verdanturf Site"
    }
   },
   "hidden": {
@@ -130095,7 +130378,8 @@
    "<": "HOENN_ROUTE_113",
    "^": "HOENN_ROUTE_112",
    "n": "HOENN_DESERT_RUINS",
-   ">": "HOENN_MIRAGE_TOWER"
+   ">": "HOENN_MIRAGE_TOWER",
+   "C": "HOENN_TRAINER_HILL"
   },
   "buildings": {
    "A": "house",
@@ -131807,7 +132091,8 @@
    "15,15": "mart",
    "14,7": "center",
    "6,17": "cozmo_house",
-   "1,6": "reminder_house"
+   "1,6": "reminder_house",
+   "8,7": "tent"
   },
   "edge_to": {
    "0,7": [
@@ -132414,6 +132699,116 @@
     ],
     "theme": "room",
     "title": "Move Reminder's house"
+   },
+   "tent": {
+    "art": [
+     "ccccccccccccc",
+     "cccccc.cccccc",
+     "c.cc.....cccc",
+     "c.c.......ccc",
+     "c.cccc.cccccc",
+     ".NccccNcccc..",
+     "............N",
+     "N............",
+     "c...........c",
+     "cc....nn..Ncc"
+    ],
+    "exits": {
+     "n": "OUT:8,7"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/5_1.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     "door:contest",
+     {
+      "text": "Fallarbor Tent guide",
+      "action": "FRONTIER",
+      "facility": "tent_fallarbor"
+     },
+     {
+      "text": "Sneaky kid",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Hehehe. They'll think I'm just a kid and go easy on me. Then I'll grab the win!"
+       ]
+      }
+     },
+     {
+      "text": "Scott",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The people around here are easygoing. But a Tent like this still draws some tough Trainers!"
+       ]
+      }
+     },
+     {
+      "text": "Arena fan",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Every Battle Tent has its own rules. Fallarbor's is my favorite: three turns, then the judges decide!"
+       ]
+      }
+     }
+    ],
+    "moves": {
+     "6,5": {
+      "m": "face",
+      "d": "d"
+     },
+     "1,5": {
+      "m": "wander",
+      "d": "lr",
+      "r": [
+       1,
+       0
+      ]
+     },
+     "12,6": {
+      "m": "wander",
+      "d": "ud",
+      "r": [
+       0,
+       1
+      ]
+     },
+     "10,9": {
+      "m": "face",
+      "d": "d"
+     },
+     "0,7": {
+      "m": "face",
+      "d": "r"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/5_1.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       13,
+       10
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Battle Tent Fallarbor Site"
    }
   },
   "hidden": {
@@ -182414,7 +182809,7 @@
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTieeeeeeiiiiiTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTieeeeeekkkkiTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTieeeNeekkkkiTTTTTTTTT",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTiiiiiiiiiiiiiiiiiiieeeeeeAAAAiTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTiiiiiiiiiiiiiiiiiiieeeeNeAAAAiTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTiiiiiiiiiiiiiiiiiiileeeelAAAAiTTTTTTTTT",
    "TTTTTTTiiiiiiiiiiiiiiiiiiikkeeeeCCCCCCCCCeeeeeee!eAAAAiTTTTTTTTT",
    "TTTTTTTiiiiiiiiiiiiiiiiiiikkeeeeCCCCCCCCCeeeaaaaaeAAAAiTTTTTTTTT",
@@ -184239,6 +184634,23 @@
   },
   "people": [
    "Repel Team Galactic",
+   {
+    "text": "Jubilife TV man",
+    "action": "EVENT",
+    "condition": [
+     "galactic_jubilife_cleared",
+     "not:sc_case_given"
+    ],
+    "event": {
+     "world": "accessories",
+     "fashion_case": true,
+     "flag": "sc_case_given",
+     "lines": [
+      "TV man: What a battle! I'm from Jubilife TV, and that was smashing!",
+      "TV man: Please take this Fashion Case. Dress up your Pokemon for Contests!"
+     ]
+    }
+   },
    {
     "text": "Clown  ",
     "action": "EVENT",
@@ -190478,7 +190890,7 @@
      "c......^cccccc<.....zc",
      "c.......cccccc.......c",
      "c....................c",
-     "c..N.................c",
+     "c..N........N........c",
      "c....................c",
      "cccc..cccccccccccccccc",
      "cccc..cccccccccccccccc",
@@ -190918,6 +191330,20 @@
       "event": {
        "lines": [
         "The fitting room is at the back. Get a dreamy photo when you're done!"
+       ]
+      }
+     },
+     {
+      "text": "TV producer",
+      "action": "EVENT",
+      "color": "GOLD",
+      "condition": "not:sc_mask_jubilife",
+      "event": {
+       "world": "accessories",
+       "mask": "jubilife",
+       "flag": "sc_mask_jubilife",
+       "lines": [
+        "Producer: Your Pokemon has star power! A gift for a future star!"
        ]
       }
      },
@@ -205993,7 +206419,7 @@
      "ccccccccccccccccc",
      "czzzz......mcmmmc",
      "ccccc.......ccN.c",
-     "czzzz.......cc..c",
+     "czzzz.......cc.Nc",
      "c......cmcc.....c",
      "c......cccz.....c",
      "c.............N.c",
@@ -206368,6 +206794,17 @@
     },
     "people": [
      "Flower Shop",
+     {
+      "text": "Accessory clerk",
+      "action": "EVENT",
+      "event": {
+       "world": "accessories",
+       "flower": true,
+       "lines": [
+        "Clerk: Hello! Would you like to trade Berries for Accessories?"
+       ]
+      }
+     },
      [
       {
        "text": "Florist",
@@ -217067,7 +217504,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Treats raise your Pokemon's condition, and the Judges look at that first!"
+        "Poffins raise your Pokemon's condition. The Judges look at that first!"
        ]
       }
      },
@@ -217076,7 +217513,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "A Contest has two parts: the Judges size up your Pokemon's condition, then it makes five appeals! Dohoho!"
+        "In Acting, pick a move and a Judge. Pick a Judge nobody else picked for the most hearts! Dohoho!"
        ]
       }
      },
@@ -217981,7 +218418,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "The first round is condition. Feed your Pokemon treats that suit the contest!"
+        "The Visual round is condition. Feed your Pokemon Poffins that suit the contest!"
        ]
       }
      },
@@ -217990,7 +218427,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Five appeals in the second round. Use the same move twice in a row and the Judges get bored!"
+        "Four performances in Acting. Most moves can't be used two turns running!"
        ]
       }
      },
@@ -217999,7 +218436,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Answer the Judges' sums quickly and your appeal shines even brighter."
+        "Fill a Judge's five Voltage stars and you get a big bonus. Dexter gives the most!"
        ]
       }
      },
@@ -224844,7 +225281,7 @@
      "ccc......c..cccc..cccccc....................ccc...c...cc.......c",
      "ccc......c..c..c..cccccc....................ccc...cc.ccc.......c",
      "ccc......c..c..c..cc..c........c............ccc........c.......c",
-     "ccc......c..cccc..ccc.........cccc..........cccNN......c.......c",
+     "ccc......c..cccc..ccc.........cccc..........cccNN....N.c.......c",
      "ccc......c...c....ccc.........cccc..........ccc........c.......c",
      "ccc......c........cc........................ccc...c..c.ccccccccc",
      "ccc......c......NN..........................ccccccc..ccccccccccc",
@@ -224983,6 +225420,17 @@
       "event": {
        "lines": [
         "Clefairy is holding something shiny in its hands..."
+       ]
+      }
+     },
+     {
+      "text": "Amity man",
+      "action": "EVENT",
+      "event": {
+       "world": "accessories",
+       "amity_man": true,
+       "lines": [
+        "Man: My Pokemon and I walk here every day. It finds all sorts!"
        ]
       }
      },
@@ -230772,7 +231220,7 @@
      "c......>cccc^..mNccc.c",
      "c.N....cccccc..ccccc.c",
      "c....................c",
-     "cc..N............N..cc",
+     "cc..N.N..........N..cc",
      "cz........v.........zc",
      "cccccccccccccccccccccc"
     ],
@@ -230880,6 +231328,19 @@
        "flag": "got_honey_veilstone_dept",
        "done": [
         "Spread Honey on a tree, then come back later. Who knows what you'll find!"
+       ]
+      }
+     },
+     {
+      "text": "Mask maker",
+      "action": "EVENT",
+      "condition": "not:sc_mask_veilstone",
+      "event": {
+       "world": "accessories",
+       "mask": "veilstone",
+       "flag": "sc_mask_veilstone",
+       "lines": [
+        "Mask maker: I made an Accessory based on a Trainer's Pokemon. Want one?"
        ]
       }
      },
@@ -233797,7 +234258,7 @@
      "c..N..mmmmc",
      "c.........c",
      "c..mm.....c",
-     "c..mm..N..c",
+     "c..mmN.N..c",
      "c.........c",
      "c...v.....c",
      "ccccccccccc"
@@ -233958,6 +234419,17 @@
       "event": {
        "lines": [
         "My sister's boyfriend is the Scarf Guy in Pastoria. Their Pokemon carry Mail back and forth."
+       ]
+      }
+     },
+     {
+      "text": "Massage Girl",
+      "action": "EVENT",
+      "event": {
+       "world": "accessories",
+       "massage": true,
+       "lines": [
+        "Massage Girl: Your Pokemon looks a little tired. A massage?"
        ]
       }
      },
@@ -238569,7 +239041,7 @@
    "TTTTTTTTTTTTTTTTTTTTTTTBBBBff...N..............N......TTTTTT....",
    "TTTTTTTTTTTTTTTTTTTTTTTBDBBff.jjTT....................TTTTTT....",
    "TTTTTTTTTTTTTTTT...fff.....ff................ffKCCC.TTTTTTTTTTTT",
-   "TTTTTTTTTTTTTTTT.fffff......ff...............ffKCCC.TTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTT.fffff.N....ff...............ffKCCC.TTTTTTTTTTTT",
    "TTTTTTTTTTTTTTTT.ff............N......N....TTTTTCCC...TTTTTTTTTT",
    "TTTTTTTTTTTTTTTT...................ff......TTTTTDCC...TTTTTTTTTT",
    "TTTTTTTTTTTTTTTT..................ff................ffTTTTTTTTTT",
@@ -245521,6 +245993,19 @@
     "event": {
      "lines": [
       "I came to see the Great Marsh. My hotel is by the lake."
+     ]
+    }
+   },
+   {
+    "text": "Parasol Lady",
+    "action": "EVENT",
+    "condition": "not:sc_mask_pastoria",
+    "event": {
+     "world": "accessories",
+     "mask": "pastoria",
+     "flag": "sc_mask_pastoria",
+     "lines": [
+      "Parasol Lady: That partner of yours is lovely. Here, a mask to match a friend of it!"
      ]
     }
    },
@@ -282650,14 +283135,14 @@
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTccff....................ffTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTccff..===.....=========.ffTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc...=====...===========..<TTT",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc....===.....=========...<TTT",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc....\"\"\"\"........ff....ffTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc....===.....========N...<TTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc....\"\"\"\"........ff...NffTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc....\"\"\"\"........ff....ffTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc..\"\"\"\"TTTTTT\"\"\"\"cccccccccccc",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc..\"\"\"\"TTTTTT\"\"\"\"cccccccccccc",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc..\"\"N\"TTTTTT\"\"\"\"cccTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc..\"\"\"\"TTTTTT\"\"\"\"cccTTTTTTTTT",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc..\"\"\"\"TTTTTT\"\"\"\"ccccccccccTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc..\"\"\"\"TTTTTT\"\"\"NccccccccccTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc..\"\"\"\"TTTTTT\"\"\"\"ccccccccccTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc..\"\"\"\"\"\"\"\"\"\"\"\"\"\"........cccc",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc..\"\"\"\"\"\"\"\"\"\"\"\"\"\"...==...cccc",
@@ -282667,29 +283152,29 @@
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcccccccccccccccccccccccc....cc",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc....cc",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc....cc",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc\"\"\"\"cc",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTccN\"\"\"cc",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc\"\"\"\"cc",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTccccccccccccccccccccccccccccccccccccTTTTTTcccc\"\"\"\"cc",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTccccccccccccccccccccccccccccccccccccTTTTTTcccc\"\"\"\"cc",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTcc............TTTTTTTT\"\"\"\"\"\"\"\"....ccccTTcccc\"\"\"\"\"\"cc",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTcc.N..........TTTTTTTT\"\"\"\"\"\"\"\"....ccccTTcccc\"\"\"\"\"\"cc",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTcc.N....N.....TTTTTTTT\"\"\"\"\"\"\"\"....ccccTTcccc\"\"\"\"\"\"cc",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTcc....\"\"\"\"........TTTT\"\"\"\"\"\"\"\"......cccccc..\"\"\"\"\"\"cc",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTcc....\"\"\"\"....==..TTTT\"\"\"\"\"\"\"\"......cccccc..\"\"\"\"\"\"cc",
-   "cccccccccccccccccccccccccccc....cccc\"\"..===.TTTTTT\"\"\"\"................\"\"\"\"\"\"cc",
-   "cccccccccccccccccccccccccccc....cccc\"\"..===.TTTTTT\"\"\"\"................\"\"\"\"\"\"cc",
+   "cccccccccccccccccccccccccccc...Ncccc\"\"..===.TTTTTT\"\"\"\"............N...\"\"\"\"\"\"cc",
+   "cccccccccccccccccccccccccccc....cccc\"\"..===.TTTTTT\"\"\"\"............N...\"\"\"\"\"\"cc",
    "cc\"\"\"\"\"\"\"\"\"\"\"\"\".........2.......cccccc..===.TTTTTT\"\"....TTTTTT..\"\"TTTTTT\"\"\"\"cc",
    "cc\"\"\".\"\"\"\"\"\"\"\"\".........2...===.cccccc..===.TTTTTT\"\"....TTTTTT..\"\"TTTTTT\"\"\"\"cc",
    "cc\"\".N.\"TTTTTTTT..\"\"TTTT....==..ccTTcc..===.TTTTTT\"\"..TTTTTTTT..\"\"TTTTTTTT..cc",
    "cc\"\"\".\"\"TTTTTTTT..\"\"TTTT.X..X...ccTTccX.===XTTTTTT\"\"..TTTTTTTTX.\"XTTTTTTTT..cc",
-   "cc\"\"\"\"\"\"......TT..\"\"TTTTTT..ccccccTTcc..===.TTTTTT\"\"..TTTTTTTT..\"\"TTTTTTTT..cc",
-   "cc\"\"\"\"\"\"......TT..\"\"TTTTTT..ccccccTTcc..===.TTTTTT\"\"..TTTTTTTT..\"\"TTTTTTTT..cc",
-   "cc\"\"\"\"\"\"\"\"\"\"......\"\"TTTT....ccTTTTTTcc..===.TTTTTT\"\"\"\"TTTTTTTT..\"\"TTTTTT\"\"\"\"cc",
+   "cc\"\"\"\"\"\"......TT..\"\"TTTTTT..ccccccTTcc..===NTTTTTT\"\"..TTTTTTTT..\"\"TTTTTTTT..cc",
+   "cc\"\"\"\"\"\"......TT..\"\"TTTTTTNNccccccTTcc..===.TTTTTT\"\"..TTTTTTTT..\"\"TTTTTTTT..cc",
+   "cc\"\"\"\"\"\"\"\"\"\"......\"\"TTTT.N..ccTTTTTTcc..===.TTTTTT\"\"\"\"TTTTTTTT..\"\"TTTTTT\"\"\"\"cc",
    "cc\"\"\"\"\"\"\"\"\"\"\"\"....\"\"TTTT....ccTTTTTTcc..===.TTTTTT\"\"\"\"TTTTTTTT..\"\"TTTTTT\"\"\"\"cc",
    "cccccccccccc\"\"......\"\"\"\"....ccTTTTTTcc..===.TTTTTT\"\"\"\"\"\"..\"\"\"\"..!......\"\"\"\"\"cc",
    "cccccccccccc\"\"......\"\"\"\"....ccTTTTTTcc..===.TTTTTT\"\"\"\"\"\"..\"\"\"\".........\"\"\"\"\"cc",
    "TTTTTTTTTTcc\"\"..TTTT\"\"\"\"....ccTTTTTTcc\"\".=..TTTTTT\"\"\"\"\"\"...........\"\"\"\"\"\"\"\"\"cc",
    "TTTTTTTTTTcc\"\"..TTTT\"\"\"\"....ccTTTTTTcc\"\"\"\"..TTTTTT\"\"\"\"\"\"...........\"\"\"\"\"\"\"\"\"cc",
-   "cccccccccccc\"\"..TTTT\"\"\"\"\"\"\"\"ccTTTTTTcc\"\"\"\"\"\"\"\"\"\"TT\"\"\"\"TTTTTTTT\"\"..TTTTTTTT..cc",
+   "cccccccccccc\"\"..TTTT\"\"\"\"\"\"\"\"ccTTTTTTcc\"\"\"\"\"\"\"\"\"\"TT\"\"\"NTTTTTTTT\"\"..TTTTTTTT..cc",
    "cccccccccccc....TTTT\"\"\"\"\"\"\"\"ccTTTTTTcc\"\"\"\"\"\"\"\"\"\"TT\"\"\"\"TTTTTTTT\"\"..TTTTTTTT..cc",
    "ccTTTTTTTT......TTTT\"\"\"\"ccccccTTTTTTcc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"TTTTTTTT\"\"..TTTTTTTT..cc",
    "ccTTTTTTTT......TTTT\"\"\"\"ccccccTTTTTTcc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"TTTTTTTT\"\"..TTTTTTTT..cc",
@@ -282697,7 +283182,7 @@
    "cc\"N\"\"\"\"\"\"......TTTT\"\"\"\"ccTTTTTTTTTTcc\"\"\"\"\"\"\"\"\"\"\"\"\"\"TTTTTTTTTT\"\"..TTTTTTTT\"\"cc",
    "cc\"\"\"\"\"\"\"\".......!..\"\"\"\"ccTTTTTTTTTTcc\"\"\"\"\"\"\"\"\"\"......TTTTTTTT\"\"..TTTTTTN\"\"\"cc",
    "cc\"\"\"\"\"\"\"\".....sNss.\"\"\"\"ccTTTTTTTTTTcc\"\"\"\"\"\"\"\"\"......XTTTTTTTT\"\"..TTTTTT\"\"\"\"cc",
-   "ccccccccccccTT.ssss.TTccccTTTTTTTTTTcc\"\"\"\"\"\"\"\"\"...........\"\"\"\"\"\"....\"\"\"\"\"\"\"\"cc",
+   "ccccccccccccTT.ssssNTTccccTTTTTTTTTTcc\"\"\"\"\"\"\"\"\"...........\"\"\"\"\"\"....\"\"\"\"\"\"\"\"cc",
    "ccccccccccccTT......TTccccTTTTTTTTTTccN\"\"\"\"\"..............\"\"\"\"\"\"....\"\"\"\"\"\"\"\"cc",
    "TTTTTTTTTTccTTTTnnTTTTccTTTTTTTTTTTTcccccccccccccccc................\"\"\"\"\"\"\"\"cc",
    "TTTTTTTTTTccTTTTTTTTTTccTTTTTTTTTTTTcccccccccccccccc.X..............\"\"\"\"\"\"\"\"cc",
@@ -286526,8 +287011,269 @@
   ],
   "people": [
    "ETHER",
+   {
+    "text": "Galactic Grunt",
+    "action": "EVENT",
+    "condition": [
+     "sinnoh_egg_chase",
+     "sinnoh_egg_parasect",
+     "sinnoh_egg_g1",
+     "sinnoh_egg_g2",
+     "sinnoh_egg_g3",
+     "sinnoh_egg_g4",
+     "sinnoh_egg_g5",
+     "sinnoh_egg_g6",
+     "sinnoh_egg_g7",
+     "not:sinnoh_egg_last"
+    ],
+    "event": {
+     "lines": [
+      "Grunt: You got past all of them? Then I'll stop you myself. This Egg is mine!"
+     ],
+     "flag": "sinnoh_egg_last",
+     "battle": {
+      "class": "GALACTIC_GRUNT",
+      "sprite": "pt_galactic_grunt_m.png",
+      "name": "Galactic Grunt",
+      "rewards": {
+       "balls": 3
+      },
+      "team": [
+       3,
+       123,
+       123
+      ],
+      "levels": [
+       53,
+       51,
+       51
+      ],
+      "dialogue": {
+       "player_won": [
+        "Grunt: No! Fine, take the Egg! Team Galactic is finished anyway..."
+       ]
+      }
+     }
+    }
+   },
+   {
+    "text": "Pokemon Ranger",
+    "action": "EVENT",
+    "condition": [
+     "sinnoh_egg_last",
+     "not:sinnoh_got_manaphy_egg"
+    ],
+    "event": {
+     "stages": [
+      {
+       "lines": [
+        "Ranger: You got the Egg back! Thank you so much!",
+        "Ranger: You know, I think it would be happiest with you. Please take it!"
+       ],
+       "requires": [
+        "party_room"
+       ],
+       "fail": [
+        "Ranger: Your party is full. Make room, and the Egg is yours!"
+       ],
+       "gift_egg": 490,
+       "flag": "sinnoh_got_manaphy_egg",
+       "done": [
+        "Ranger: Take good care of that Egg. I'm sure it'll hatch soon!"
+       ]
+      }
+     ]
+    }
+   },
    "GREEN SHARD",
+   {
+    "text": "Galactic Grunt",
+    "action": "EVENT",
+    "condition": [
+     "sinnoh_egg_chase",
+     "not:sinnoh_egg_g7"
+    ],
+    "event": {
+     "lines": [
+      "Grunt: This is the last stop for you!"
+     ],
+     "flag": "sinnoh_egg_g7",
+     "battle": {
+      "class": "GALACTIC_GRUNT",
+      "sprite": "pt_galactic_grunt_m.png",
+      "name": "Galactic Grunt",
+      "rewards": {
+       "balls": 3
+      },
+      "team": [
+       42,
+       454
+      ],
+      "levels": [
+       50,
+       50
+      ],
+      "dialogue": {
+       "player_won": [
+        "Grunt: The boss is just ahead... Boss, run!"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "text": "Galactic Grunt",
+    "action": "EVENT",
+    "condition": [
+     "sinnoh_egg_chase",
+     "not:sinnoh_egg_g6"
+    ],
+    "event": {
+     "lines": [
+      "Grunt: Our boss is nearly out of the forest. You're too late!"
+     ],
+     "flag": "sinnoh_egg_g6",
+     "battle": {
+      "class": "GALACTIC_GRUNT",
+      "sprite": "pt_galactic_grunt_m.png",
+      "name": "Galactic Grunt",
+      "rewards": {
+       "balls": 3
+      },
+      "team": [
+       186,
+       277
+      ],
+      "levels": [
+       50,
+       50
+      ],
+      "dialogue": {
+       "player_won": [
+        "Grunt: How are you this strong?"
+       ]
+      }
+     }
+    }
+   },
    "PARALYZE HEAL",
+   [
+    {
+     "text": "Berry collector",
+     "action": "EVENT",
+     "condition": "not:sc_got_big_tree",
+     "event": {
+      "world": "accessories",
+      "give": "Big Tree",
+      "flag": "sc_got_big_tree",
+      "lines": [
+       "Collector: Oh, are you collecting Accessories? I've got something for you."
+      ]
+     }
+    },
+    {
+     "text": "Berry collector",
+     "action": "EVENT",
+     "condition": "sc_got_big_tree",
+     "event": {
+      "lines": [
+       "Collector: I trade Berries for Accessories in Floaroma Town. What to wear, what to wear..."
+      ]
+     }
+    }
+   ],
+   {
+    "text": "Galactic Grunt",
+    "action": "EVENT",
+    "condition": [
+     "sinnoh_egg_chase",
+     "not:sinnoh_egg_g2"
+    ],
+    "event": {
+     "lines": [
+      "Grunt: Team Galactic's gone, but we still need money! That Egg will sell for plenty."
+     ],
+     "flag": "sinnoh_egg_g2",
+     "battle": {
+      "class": "GALACTIC_GRUNT",
+      "sprite": "pt_galactic_grunt_m.png",
+      "name": "Galactic Grunt",
+      "rewards": {
+       "balls": 3
+      },
+      "team": [
+       42,
+       434
+      ],
+      "levels": [
+       48,
+       49
+      ],
+      "dialogue": {
+       "player_won": [
+        "Grunt: Ugh... The others will stop you."
+       ]
+      }
+     }
+    }
+   },
+   {
+    "text": "Galactic Grunt",
+    "action": "EVENT",
+    "condition": [
+     "sinnoh_egg_chase",
+     "not:sinnoh_egg_g5"
+    ],
+    "event": {
+     "lines": [
+      "Grunt: My Parasect has been digging all morning. It'll jump out on you!"
+     ],
+     "flag": "sinnoh_egg_g5",
+     "battle": {
+      "class": "GALACTIC_GRUNT",
+      "sprite": "pt_galactic_grunt_m.png",
+      "name": "Galactic Grunt",
+      "rewards": {
+       "balls": 3
+      },
+      "team": [
+       75,
+       47
+      ],
+      "levels": [
+       49,
+       50
+      ],
+      "dialogue": {
+       "player_won": [
+        "Grunt: Parasect, now! Out of the ground!"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "text": "Parasect",
+    "action": "EVENT",
+    "_look": "mon:47",
+    "no_tag": true,
+    "condition": [
+     "sinnoh_egg_chase",
+     "sinnoh_egg_g5",
+     "not:sinnoh_egg_parasect"
+    ],
+    "event": {
+     "world": "galar_story",
+     "wild_fixed": [
+      47,
+      50
+     ],
+     "flag": "sinnoh_egg_parasect",
+     "lines": [
+      "The ground shook... A Parasect burst out of it!"
+     ]
+    }
+   },
    {
     "text": "Mossy rock",
     "action": "EVENT",
@@ -286536,6 +287282,141 @@
      "lines": [
       "A rock covered in moss. It feels cool to the touch."
      ]
+    }
+   },
+   {
+    "text": "Galactic Grunt",
+    "action": "EVENT",
+    "condition": [
+     "sinnoh_egg_chase",
+     "not:sinnoh_egg_g3"
+    ],
+    "event": {
+     "lines": [
+      "Grunt: You again? The Champion? Don't look at me like that!"
+     ],
+     "flag": "sinnoh_egg_g3",
+     "battle": {
+      "class": "GALACTIC_GRUNT",
+      "sprite": "pt_galactic_grunt_m.png",
+      "name": "Galactic Grunt",
+      "rewards": {
+       "balls": 3
+      },
+      "team": [
+       277,
+       47
+      ],
+      "levels": [
+       49,
+       48
+      ],
+      "dialogue": {
+       "player_won": [
+        "Grunt: I knew I should've stayed home..."
+       ]
+      }
+     }
+    }
+   },
+   {
+    "text": "Graveler",
+    "action": "EVENT",
+    "_look": "mon:75",
+    "no_tag": true,
+    "condition": [
+     "sinnoh_egg_chase",
+     "not:sinnoh_egg_g1"
+    ],
+    "event": {
+     "lines": [
+      "A Graveler is sitting in the way. Its Trainer must be close by."
+     ]
+    }
+   },
+   {
+    "text": "Graveler",
+    "action": "EVENT",
+    "_look": "mon:75",
+    "no_tag": true,
+    "condition": [
+     "sinnoh_egg_chase",
+     "not:sinnoh_egg_g1"
+    ],
+    "event": {
+     "lines": [
+      "A Graveler is sitting in the way. Its Trainer must be close by."
+     ]
+    }
+   },
+   {
+    "text": "Galactic Grunt",
+    "action": "EVENT",
+    "condition": [
+     "sinnoh_egg_chase",
+     "not:sinnoh_egg_g1"
+    ],
+    "event": {
+     "lines": [
+      "Grunt: My Graveler are sitting on the path. Nobody gets through to the boss!"
+     ],
+     "flag": "sinnoh_egg_g1",
+     "battle": {
+      "class": "GALACTIC_GRUNT",
+      "sprite": "pt_galactic_grunt_m.png",
+      "name": "Galactic Grunt",
+      "rewards": {
+       "balls": 3
+      },
+      "team": [
+       186,
+       75
+      ],
+      "levels": [
+       48,
+       48
+      ],
+      "dialogue": {
+       "player_won": [
+        "Grunt: Fine, fine! Graveler, roll away..."
+       ]
+      }
+     }
+    }
+   },
+   {
+    "text": "Galactic Grunt",
+    "action": "EVENT",
+    "condition": [
+     "sinnoh_egg_chase",
+     "not:sinnoh_egg_g4"
+    ],
+    "event": {
+     "lines": [
+      "Grunt: The Egg's long gone, kid. Give up!"
+     ],
+     "flag": "sinnoh_egg_g4",
+     "battle": {
+      "class": "GALACTIC_GRUNT",
+      "sprite": "pt_galactic_grunt_m.png",
+      "name": "Galactic Grunt",
+      "rewards": {
+       "balls": 3
+      },
+      "team": [
+       454,
+       435
+      ],
+      "levels": [
+       49,
+       49
+      ],
+      "dialogue": {
+       "player_won": [
+        "Grunt: Go on, then. You'll never catch them."
+       ]
+      }
+     }
     }
    },
    {
@@ -286550,6 +287431,23 @@
    "ANTIDOTE",
    "POTION",
    "Cheryl",
+   {
+    "text": "Pokemon Ranger",
+    "action": "EVENT",
+    "condition": [
+     "beat_sinnoh_champion",
+     "not:sinnoh_egg_chase"
+    ],
+    "event": {
+     "lines": [
+      "Ranger: Oh, it's the Champion! Please, I need help!",
+      "Ranger: I was carrying a precious Egg - Manaphy's, from the sea - to a safe new home.",
+      "Ranger: Some of Team Galactic's leftovers grabbed it and ran deeper into the forest!",
+      "Ranger: They'll be heading for the Eterna side. Please get it back!"
+     ],
+     "flag": "sinnoh_egg_chase"
+    }
+   },
    "NET BALL"
   ],
   "hidden": {
@@ -287056,24 +287954,43 @@
        ]
       }
      },
-     {
-      "text": "Gardener girl",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Through Mt. Coronet, you'll reach Hearthome City. You should dress your Pokemon up for Contests!",
-        "Oh, and take this. Berries love it.",
-        "You received a Damp Mulch!"
-       ],
-       "gift_item": {
-        "DAMP_MULCH": 1
+     [
+      {
+       "text": "Gardener girl",
+       "action": "EVENT",
+       "condition": "not:sc_got_flag",
+       "event": {
+        "world": "accessories",
+        "give": "Flag",
+        "flag": "sc_got_flag",
+        "lines": [
+         "Gardener girl: What's a Bicycle without one of these? A Flag! It's a Pokemon Accessory.",
+         "Through Mt. Coronet, you'll reach Hearthome City. You should dress your Pokemon up for Contests!",
+         "Oh, and take this. Berries love it.",
+         "You received a Damp Mulch!"
+        ]
+       }
+      },
+      {
+       "text": "Gardener girl",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Through Mt. Coronet, you'll reach Hearthome City. You should dress your Pokemon up for Contests!",
+         "Oh, and take this. Berries love it.",
+         "You received a Damp Mulch!"
+        ],
+        "gift_item": {
+         "DAMP_MULCH": 1
+        },
+        "flag": "got_damp_mulch_r206_gate",
+        "done": [
+         "Damp Mulch keeps the soil wet, so your Berries stay moist longer."
+        ]
        },
-       "flag": "got_damp_mulch_r206_gate",
-       "done": [
-        "Damp Mulch keeps the soil wet, so your Berries stay moist longer."
-       ]
+       "condition": "sc_got_flag"
       }
-     }
+     ]
     ],
     "title": "Cycling Road Gate",
     "land": {
@@ -363829,6 +364746,10 @@
        ]
       ],
       "stay": true,
+      "look": [
+       30,
+       81
+      ],
       "lines": [
        "Girl: Stop following me! No pictures!"
       ]
@@ -3078382,7 +3079303,7 @@
    "cccccccccc............cccccccccccccccc.....ccccccccccccccccccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....ccccccccccccccccccccc.ccccccccccccccccccccccccccccccc.cccccccccccccccccccccc.....cccccccccc.....ccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccc.cccccccccccccccc.....cccccccccc.....cccccccccccccccc.ccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccc.....cccccccccc.....ccccccccccccccccccccccccccc.....cccccc",
    "cccccccccc............cccccccccccccccc.....cccccccccc......................................................................................................................................................................................................................cccccccccc.....cccccccccccc....................................................................................cccccccccccc.....cccccccccc......................................................cccccccccc.....cccccc",
    "cccccccccc............cccccccccccccccc.....cccccccccc......................................................................................................................................................................................................................cccccccccc.....cccccccccccc....................................................................................cccccccccccc.....cccccccccc......................................................cccccccccc.....cccccc",
-   "cccccccccc............cccccccccccccccc.....cccccccccc......................................................................................................................................................................................................................cccccccccc.....cccccccccccc....................................................................................cccccccccccc.....cccccccccc......................................................cccccccccc.....cccccc",
+   "cccccccccc............cccccccccccccccc.....cccccccccc...................................................................................................................................................................................N..................................cccccccccc.....cccccccccccc....................................................................................cccccccccccc.....cccccccccc......................................................cccccccccc.....cccccc",
    "ccccccccccccccc.cccccccccccccccccccccc.....cccccccccc......................................................................................................................................................................................................................cccccccccc.....cccccccccccc....................................................................................cccccccccccc.....cccccccccc......................................................cccccccccc.....cccccc",
    "ccccccccccccccc.cccccccccccccccccccccc.....cccccccccc......................................................................................................................................................................................................................cccccccccc.....cccccccccccc....................................................................................cccccccccccc.....cccccccccc......................................................cccccccccc.....cccccc",
    "cccccccccccccccccccccccccccccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccccccccccccccccccccccccccccccccccc.....cccccccccc.....cccccccccccccccccccccccccccccccccccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccc",
@@ -3078446,7 +3079367,7 @@
    "cccccccccc............cccccccccccccccc.....ccccccccccccccccccccccccccccccc.ccccccccccccccccccccccccccc.....cccccccccc.....ccccccccccccccccccccccccccc.cccccccccccccccc.....ccccccccccccccccccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc.ccccccccccccccccccccccccc.cccccccccccccccccccccc.....ccccccccccccccccccccc",
    "cccccccccc............cccccccccccccccc....................................................cccccccccccc.....cccccccccc.....cccccccccccc....................................................cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc......................cccccccccc.....cccccccccccc....................................................................................cccccccccccc....................................................................................cccccc",
    "cccccccccc............cccccccccccccccc....................................................cccccccccccc.....cccccccccc.....cccccccccccc....................................................cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc......................cccccccccc.....cccccccccccc....................................................................................cccccccccccc....................................................................................cccccc",
-   "cccccccccc............cccccccccccccccc....................................................cccccccccccc.....cccccccccc.....cccccccccccc....................................................cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc......................cccccccccc.....cccccccccccc....................................................................................cccccccccccc....................................................................................cccccc",
+   "cccccccccc............cccccccccccccccc....................................................cccccccccccc.....cccccccccc.....cccccccccccc....................................................cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc......................cccccccccc.....cccccccccccc..................................N.................................................cccccccccccc....................................................................................cccccc",
    "ccccccccccccccc.cccccccccccccccccccccc....................................................cccccccccccc.....cccccccccc.....cccccccccccc....................................................cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc......................cccccccccc.....cccccccccccc....................................................................................cccccccccccc....................................................................................cccccc",
    "ccccccccccccccc.cccccccccccccccccccccc....................................................cccccccccccc.....cccccccccc.....cccccccccccc....................................................cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc......................cccccccccc.....cccccccccccc....................................................................................cccccccccccc....................................................................................cccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccc.....cccccc",
@@ -3078510,7 +3079431,7 @@
    "cccccccccc............ccccccccccccccccccccccccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....ccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....ccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....ccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccc.....ccccccccccccccccccccc",
    "cccccccccc............cccccccccccccccc.....................................cccccccccc......................cccccccccc.....................................cccccccccccc.....................................................................................................cccccccccc......................cccccccccc.....cccccccccccc....................................................................................cccccccccccc.....cccccccccc.....................................cccccc",
    "cccccccccc............cccccccccccccccc.....................................cccccccccc......................cccccccccc.....................................cccccccccccc.....................................................................................................cccccccccc......................cccccccccc.....cccccccccccc....................................................................................cccccccccccc.....cccccccccc.....................................cccccc",
-   "cccccccccc............cccccccccccccccc.....................................cccccccccc......................cccccccccc.....................................cccccccccccc.....................................................................................................cccccccccc......................cccccccccc.....cccccccccccc....................................................................................cccccccccccc.....cccccccccc.....................................cccccc",
+   "cccccccccc............cccccccccccccccc.....................................cccccccccc......................cccccccccc.....................................cccccccccccc..................................................................N..................................cccccccccc......................cccccccccc.....cccccccccccc....................................................................................cccccccccccc.....cccccccccc.....................................cccccc",
    "ccccccccccccccc.cccccccccccccccccccccc.....................................cccccccccc......................cccccccccc.....................................cccccccccccc.....................................................................................................cccccccccc......................cccccccccc.....cccccccccccc....................................................................................cccccccccccc.....cccccccccc.....................................cccccc",
    "ccccccccccccccc.cccccccccccccccccccccc.....................................cccccccccc......................cccccccccc.....................................cccccccccccc.....................................................................................................cccccccccc......................cccccccccc.....cccccccccccc....................................................................................cccccccccccc.....cccccccccc.....................................cccccc",
    "cccccccccccccccccccccccccccccccccccccc.....cccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccc.....cccccccccccccccccccccccccccccccccccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccccccccccccccccccccccccccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccc",
@@ -3078540,7 +3079461,7 @@
    "cccccccccc............ccccccccccccccccccccccccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccc.....ccccccccccccccccccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....ccccccccccccccccccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....ccccccccccccccccccccccccccc.....cccccc",
    "cccccccccc............ccccccccccccccccccccccccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccc.....ccccccccccccccccccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....ccccccccccccccccccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....ccccccccccccccccccccccccccc.....cccccc",
    "cccccccccc............ccccccccccccccccccccccccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccc.....ccccccccccccccccccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....ccccccccccccccccccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....ccccccccccccccccccccccccccc.....cccccc",
-   "cccccccccc............cccccccccccccccc....................................................................................................................cccccccccccc....................................................cccccccccccc.....cccccccccc.....cccccccccccc....................cccccccccccc.....cccccccccc.....cccccccccccc.....................................cccccccccc......................cccccccccc......................cccccccccc.....................................cccccc",
+   "cccccccccc............cccccccccccccccc....................................................................................................................cccccccccccc....................................................cccccccccccc.....cccccccccc.....cccccccccccc.................N..cccccccccccc.....cccccccccc.....cccccccccccc.....................................cccccccccc......................cccccccccc......................cccccccccc.....................................cccccc",
    "cccccccccc............cccccccccccccccc....................................................................................................................cccccccccccc....................................................cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....................................cccccccccc......................cccccccccc......................cccccccccc.....................................cccccc",
    "cccccccccc............cccccccccccccccc....................................................................................................................cccccccccccc....................................................cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....................................cccccccccc......................cccccccccc......................cccccccccc.....................................cccccc",
    "ccccccccccccccc.cccccccccccccccccccccc....................................................................................................................cccccccccccc....................................................cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....................................cccccccccc......................cccccccccc......................cccccccccc.....................................cccccc",
@@ -3078593,7 +3079514,7 @@
    "cccccccccccccccccccccccccccccccccccccc.....................................cccccccccc......................cccccccccc......................cccccccccc.....................................cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc....................................................cccccccccccc....................................................................................................................cccccc",
    "cccccccccccccccccccccccccccccccccccccc.....................................cccccccccc......................cccccccccc......................cccccccccc.....................................cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc....................................................cccccccccccc....................................................................................................................cccccc",
    "cccccccccccccccccccccccccccccccccccccc.....................................cccccccccc......................cccccccccc......................cccccccccc.....................................cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc....................................................cccccccccccc....................................................................................................................cccccc",
-   "cccccccccccccccccccccccccccccccccccccc.....................................cccccccccc......................cccccccccc......................cccccccccc.....................................cccccccccccc.....cccccccccc.....cccccccccccc....................cccccccccccc.....cccccccccc.....cccccccccccc....................................................cccccccccccc....................................................................................................................cccccc",
+   "cccccccccccccccccccccccccccccccccccccc.....................................cccccccccc......................cccccccccc......................cccccccccc.....................................cccccccccccc.....cccccccccc.....cccccccccccc..N.................cccccccccccc.....cccccccccc.....cccccccccccc....................................................cccccccccccc....................................................................................................................cccccc",
    "cccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....ccccccccccccccccccccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....ccccccccccccccccccccccccccc.....cccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....ccccccccccccccccccccc",
    "cccccccccc............cccccccccccccccc.....ccccccccccccccccccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....ccccccccccccccccccccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....ccccccccccccccccccccccccccc.....cccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....ccccccccccccccccccccc",
    "cccccccccc............cccccccccccccccc.....ccccccccccccccccccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....ccccccccccccccccccccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....ccccccccccccccccccccccccccc.....cccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....ccccccccccccccccccccc",
@@ -3078623,7 +3079544,7 @@
    "cccccccccccccccccccccccccccccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccccccccccccccccccccccccccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccccccccccccccccccccccccccccccccccc.....cccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccc.....cccccc",
    "cccccccccccccccccccccccccccccccccccccc.....................................cccccccccc.....cccccccccccc....................................................................................cccccccccccc.....cccccccccc......................cccccccccc.....................................................................................................cccccccccccc.....................................cccccccccc......................cccccccccc.....................................cccccc",
    "cccccccccccccccccccccccccccccccccccccc.....................................cccccccccc.....cccccccccccc....................................................................................cccccccccccc.....cccccccccc......................cccccccccc.....................................................................................................cccccccccccc.....................................cccccccccc......................cccccccccc.....................................cccccc",
-   "cccccccccccccccccccccccccccccccccccccc.....................................cccccccccc.....cccccccccccc....................................................................................cccccccccccc.....cccccccccc......................cccccccccc.....................................................................................................cccccccccccc.....................................cccccccccc......................cccccccccc.....................................cccccc",
+   "cccccccccccccccccccccccccccccccccccccc.....................................cccccccccc.....cccccccccccc....................................................................................cccccccccccc.....cccccccccc......................cccccccccc..................................N..................................................................cccccccccccc.....................................cccccccccc......................cccccccccc.....................................cccccc",
    "cccccccccccccccccccccccccccccccccccccc.....................................cccccccccc.....cccccccccccc....................................................................................cccccccccccc.....cccccccccc......................cccccccccc.....................................................................................................cccccccccccc.....................................cccccccccc......................cccccccccc.....................................cccccc",
    "cccccccccccccccccccccccccccccccccccccc.....................................cccccccccc.....cccccccccccc....................................................................................cccccccccccc.....cccccccccc......................cccccccccc.....................................................................................................cccccccccccc.....................................cccccccccc......................cccccccccc.....................................cccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....ccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....ccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....ccccccccccccccccccccc",
@@ -3078687,7 +3079608,7 @@
    "cccccccccccccccccccccccccccccccccccccc.....cccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccc....................................................................................cccccccccccc....................................................................................cccccccccccc.....cccccccccc......................cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc....................................................cccccccccccc.....cccccccccc.....cccccccccccc....................................................cccccc",
    "cccccccccccccccccccccccccccccccccccccc....................................................................................cccccccccccc....................................................................................cccccccccccc.....cccccccccc......................cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc....................................................cccccccccccc.....cccccccccc.....cccccccccccc....................................................cccccc",
-   "cccccccccccccccccccccccccccccccccccccc....................................................................................cccccccccccc....................................................................................cccccccccccc.....cccccccccc......................cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc....................................................cccccccccccc.....cccccccccc.....cccccccccccc....................................................cccccc",
+   "cccccccccccccccccccccccccccccccccccccc....................................................................................cccccccccccc.................................................N..................................cccccccccccc.....cccccccccc......................cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc....................................................cccccccccccc.....cccccccccc.....cccccccccccc....................................................cccccc",
    "cccccccccccccccccccccccccccccccccccccc....................................................................................cccccccccccc....................................................................................cccccccccccc.....cccccccccc......................cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc....................................................cccccccccccc.....cccccccccc.....cccccccccccc....................................................cccccc",
    "cccccccccccccccccccccccccccccccccccccc....................................................................................cccccccccccc....................................................................................cccccccccccc.....cccccccccc......................cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc....................................................cccccccccccc.....cccccccccc.....cccccccccccc....................................................cccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccc.cccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....ccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc.....cccccccccccc.....cccccccccc.....ccccccccccccccccccccccccccc.....cccccccccccccccc.ccccccccccccccccccccccccccc.....cccccccccc.....ccccccccccccccccccccccccccc.ccccccccccccccccccccccccccccccc.....cccccc",
@@ -3078751,7 +3079672,7 @@
    "cccccccccccccccccccccccccccccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccccccccccccccccccccccccccccccccccc.....cccccccccc.....cccccccccccccccccccccccccccccccccccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccc",
    "cccccccccccccccccccccccccccccccccccccc.....cccccccccc......................................................cccccccccc.....cccccccccccc....................................................................................cccccccccccc.....cccccccccc......................................................................................................................................................................................................................cccccccccc.....cccccc",
    "cccccccccccccccccccccccccccccccccccccc.....cccccccccc......................................................cccccccccc.....cccccccccccc....................................................................................cccccccccccc.....cccccccccc......................................................................................................................................................................................................................cccccccccc.....cccccc",
-   "cccccccccccccccccccccccccccccccccccccc.....cccccccccc......................................................cccccccccc.....cccccccccccc....................................................................................cccccccccccc.....cccccccccc......................................................................................................................................................................................................................cccccccccc.....cccccc",
+   "cccccccccccccccccccccccccccccccccccccc.....cccccccccc......................................................cccccccccc.....cccccccccccc....................................................................................cccccccccccc.....cccccccccc..................................N...................................................................................................................................................................................cccccccccc.....cccccc",
    "cccccccccccccccccccccccccccccccccccccc.....cccccccccc......................................................cccccccccc.....cccccccccccc....................................................................................cccccccccccc.....cccccccccc......................................................................................................................................................................................................................cccccccccc.....cccccc",
    "cccccccccccccccccccccccccccccccccccccc.....cccccccccc......................................................cccccccccc.....cccccccccccc....................................................................................cccccccccccc.....cccccccccc......................................................................................................................................................................................................................cccccccccc.....cccccc",
    "cccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccc.....cccccccccc.....ccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccc.cccccccccccccccc.....cccccccccc.....cccccccccccccccc.ccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccc.....cccccccccc.....ccccccccccccccccccccc.ccccccccccccccccccccccccccccccc.cccccccccccccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....cccccccccccc.....cccccccccc.....ccccccccccccccccccccccccccc.....cccccc",
@@ -3078798,6 +3079719,70 @@
     }
    },
    {
+    "text": "Trap vendor",
+    "action": "EVENT",
+    "event": {
+     "world": "underground",
+     "trap_vendor": 0
+    }
+   },
+   {
+    "text": "Trap vendor",
+    "action": "EVENT",
+    "event": {
+     "world": "underground",
+     "trap_vendor": 1
+    }
+   },
+   {
+    "text": "Trap vendor",
+    "action": "EVENT",
+    "event": {
+     "world": "underground",
+     "trap_vendor": 2
+    }
+   },
+   {
+    "text": "Trap vendor",
+    "action": "EVENT",
+    "event": {
+     "world": "underground",
+     "trap_vendor": 7
+    }
+   },
+   {
+    "text": "Trap vendor",
+    "action": "EVENT",
+    "event": {
+     "world": "underground",
+     "trap_vendor": 3
+    }
+   },
+   {
+    "text": "Trap vendor",
+    "action": "EVENT",
+    "event": {
+     "world": "underground",
+     "trap_vendor": 4
+    }
+   },
+   {
+    "text": "Trap vendor",
+    "action": "EVENT",
+    "event": {
+     "world": "underground",
+     "trap_vendor": 6
+    }
+   },
+   {
+    "text": "Trap vendor",
+    "action": "EVENT",
+    "event": {
+     "world": "underground",
+     "trap_vendor": 5
+    }
+   },
+   {
     "text": "Treasure vendor",
     "action": "EVENT",
     "event": {
@@ -3078830,6 +3079815,38 @@
    [
     40,
     73
+   ],
+   [
+    232,
+    88
+   ],
+   [
+    328,
+    152
+   ],
+   [
+    232,
+    216
+   ],
+   [
+    232,
+    299
+   ],
+   [
+    279,
+    329
+   ],
+   [
+    279,
+    457
+   ],
+   [
+    183,
+    393
+   ],
+   [
+    279,
+    246
    ]
   ],
   "roofs": {
@@ -3078841,6 +3079858,4733 @@
     ]
    },
    "_models": true
+  }
+ },
+ "ORRE_SAFARI_GATE": {
+  "art": [
+   "cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc",
+   "cccccccccccccADAcccccccccccccc",
+   "ccccccccc...!.......cccccccccc",
+   "ccccccccccc.......cccccccccccc",
+   "ccccccccccccc...cccccccccccccc",
+   "ccccccccccccc...cccccccccccccc",
+   "cccccccccccccBDBcccccccccccccc",
+   "cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc"
+  ],
+  "exits": {},
+  "buildings": {
+   "A": "gate",
+   "B": "cycle"
+  },
+  "people": [],
+  "signs": [
+   [
+    "SAFARI ZONE",
+    "Catch with Safari Balls. All eight badges needed."
+   ]
+  ],
+  "roofs": {
+   "_picture": {
+    "f": "orre_ground/14.png",
+    "at": [
+     0,
+     0
+    ]
+   },
+   "_signs_in_picture": true,
+   "_buildings_in_picture": true
+  },
+  "rooms": {
+   "gate": {
+    "theme": "room",
+    "art": [
+     "ccccccc",
+     "cc.cccc",
+     "c...ccc",
+     "c...mNc",
+     "c...ccc",
+     "c...ccc",
+     "cN..ccc",
+     "c...ccc",
+     "ccvcccc",
+     "ccccccc"
+    ],
+    "exits": {
+     "v": "OUT:14,14"
+    },
+    "buildings": {},
+    "people": [
+     "Safari Desk",
+     "Safari Visitor"
+    ],
+    "signs": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/203.png",
+      "at": [
+       2,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/203.png",
+      "at": [
+       2,
+       0
+      ],
+      "size": [
+       7,
+       10
+      ]
+     }
+    ]
+   }
+  },
+  "inside": {
+   "14,14": "gate"
+  },
+  "overheads": [
+   {
+    "kind": "picture",
+    "f": "orre_top/14.png",
+    "at": [
+     0,
+     0
+    ],
+    "size": [
+     30,
+     25
+    ]
+   }
+  ]
+ },
+ "ORRE_SAFARI_ZONE": {
+  "floors": [
+   {
+    "art": [
+     "ccccccccccccccccccccc111111111ccccccccccccccccccccc",
+     "ccccccccccccccccccccc.........ccccccccccccccccccccc",
+     "ccccccccccccccccccccc.........ccccccccccccccccccccc",
+     "ccccccccccccccccccccc.........ccccccccccccccccccccc",
+     "ccccccccccccccccccccc.........ccccccccccccccccccccc",
+     "ccccccccccccccccccccc.........ccccccccccccccccccccc",
+     "ccccccccc.............c................NN.ccccccccc",
+     "ccccccccc.............c...................ccccccccc",
+     "ccccccccc.............c...................ccccccccc",
+     "ccccccccc.................................ccccccccc",
+     "ccccccccc.................................ccccccccc",
+     "ccccccccc.............c...................ccccccccc",
+     "ccccccccc.............c...................ccccccccc",
+     "ccccccccc.................................ccccccccc",
+     "ccccccccc............................cccccccccccccc",
+     "ccccccccc.............ccccc...............ccccccccc",
+     "1.....................cccccNcc....................1",
+     "1.....................cc1cc..c....................1",
+     "1.................................................1",
+     "ccccccccccccccc...........................ccccccccc",
+     "ccccccccc.................................ccccccccc",
+     "ccccccccc.................................ccccccccc",
+     "ccccccccc...................N.............ccccccccc",
+     "ccccccccc.................................ccccccccc",
+     "ccccccccc.................................ccccccccc",
+     "ccccccccc.................................ccccccccc",
+     "ccccccccc.................................ccccccccc",
+     "ccccccccccccccccccccc.........ccccccccccccccccccccc",
+     "cccccccccccccccccccccccccvccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "ORRE_SAFARI_GATE"
+    },
+    "links": {
+     "24,17": [
+      1,
+      6,
+      10
+     ],
+     "0,16": [
+      2,
+      46,
+      16
+     ],
+     "0,17": [
+      2,
+      46,
+      17
+     ],
+     "0,18": [
+      2,
+      46,
+      18
+     ],
+     "50,16": [
+      3,
+      0,
+      16
+     ],
+     "50,17": [
+      3,
+      0,
+      17
+     ],
+     "50,18": [
+      3,
+      0,
+      18
+     ],
+     "21,0": [
+      16,
+      15,
+      33
+     ],
+     "22,0": [
+      16,
+      16,
+      33
+     ],
+     "23,0": [
+      16,
+      17,
+      33
+     ],
+     "24,0": [
+      16,
+      18,
+      33
+     ],
+     "25,0": [
+      16,
+      19,
+      33
+     ],
+     "26,0": [
+      16,
+      20,
+      33
+     ],
+     "27,0": [
+      16,
+      21,
+      33
+     ],
+     "28,0": [
+      16,
+      22,
+      33
+     ],
+     "29,0": [
+      16,
+      23,
+      33
+     ]
+    },
+    "parts": true,
+    "people": [
+     "LICK TUTOR",
+     "LICKITUNG",
+     "SAFARI GUIDE",
+     "AREA 1 SIGN"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/204.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/204.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       51,
+       30
+      ]
+     }
+    ],
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        23,
+        0,
+        10,
+        11,
+        14
+       ],
+       [
+        163,
+        0,
+        10,
+        11,
+        14
+       ],
+       [
+        56,
+        0,
+        10,
+        12,
+        15
+       ],
+       [
+        52,
+        0,
+        10,
+        12,
+        15
+       ],
+       [
+        29,
+        0,
+        10,
+        12,
+        15
+       ],
+       [
+        32,
+        0,
+        10,
+        12,
+        15
+       ],
+       [
+        43,
+        0,
+        10,
+        12,
+        15
+       ],
+       [
+        16,
+        0,
+        10,
+        11,
+        14
+       ],
+       [
+        261,
+        0,
+        10,
+        11,
+        14
+       ],
+       [
+        19,
+        0,
+        10,
+        11,
+        14
+       ],
+       [
+        161,
+        0,
+        10,
+        11,
+        14
+       ],
+       [
+        21,
+        0,
+        10,
+        11,
+        14
+       ],
+       [
+        276,
+        0,
+        10,
+        11,
+        14
+       ],
+       [
+        263,
+        0,
+        10,
+        11,
+        14
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "c..c...N....cc",
+     "c...........cc",
+     ".............c",
+     "N..........Ncc",
+     "c............c",
+     ".............c",
+     ".............c",
+     "c...........cc",
+     "cccccc1ccccccc",
+     "cccccccccccccc"
+    ],
+    "exits": {},
+    "links": {
+     "6,10": [
+      0,
+      24,
+      17
+     ]
+    },
+    "parts": true,
+    "people": [
+     "SAFARI BALL SHOP",
+     "SMEARGLE SELLER",
+     "BABY SELLER"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/205.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/205.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       14,
+       12
+      ]
+     }
+    ],
+    "indoors": true
+   },
+   {
+    "art": [
+     "ccccccccccccccccc111111cccccccccccccccccccccccc",
+     "ccccccccccccccccc......cccccccccccccccccccccccc",
+     "ccccccccccccccccc......cccccccccccccccccccccccc",
+     "ccccccccccccccccc......cccccccccccccccccccccccc",
+     "ccccccccccccccccc......cccccccccccccccccccccccc",
+     "ccccccccccccccccc......cccccccccccccccccccccccc",
+     "ccccccccccc........................cccccccccccc",
+     "cccccccccc.........................cccccccccccc",
+     "ccccccccc..ccccccc....................ccccccccc",
+     "c.ccccccc..ccccccc.............cccccccccccccccc",
+     "c.ccccccc..c.....c...ccccccc...cccccccccccccccc",
+     "c.ccccccc..c.....c...ccccccc...c.....cccccccccc",
+     "c.ccc1ccc............c.....c...c.....cccccccccc",
+     "c...N................c.....c..........ccccccccc",
+     "c............................Nv.......ccccccccc",
+     "ccccc.................................ccccccccc",
+     "ccccc.........................................1",
+     "ccccc.........................................1",
+     "ccccc...................ccccccc...............1",
+     "ccccc..ccccccc..........ccccccc.......ccccccccc",
+     "ccccc..ccccccc..........c.....c.......ccccccccc",
+     "ccccc..c.....c..........c.....c.......ccccccccc",
+     "ccccc..c.....c........................ccccccccc",
+     "ccccc.................................ccccccccc",
+     "ccccc.................................ccccccccc",
+     "cccccN.............................cccccccccccc",
+     "ccccc..............................cccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "ORRE_SAFARI_GATE"
+    },
+    "links": {
+     "5,12": [
+      5,
+      6,
+      9
+     ],
+     "46,16": [
+      0,
+      0,
+      16
+     ],
+     "46,17": [
+      0,
+      0,
+      17
+     ],
+     "46,18": [
+      0,
+      0,
+      18
+     ],
+     "17,0": [
+      14,
+      13,
+      33
+     ],
+     "18,0": [
+      14,
+      14,
+      33
+     ],
+     "19,0": [
+      14,
+      15,
+      33
+     ],
+     "20,0": [
+      14,
+      16,
+      33
+     ],
+     "21,0": [
+      14,
+      17,
+      33
+     ],
+     "22,0": [
+      14,
+      18,
+      33
+     ]
+    },
+    "parts": true,
+    "people": [
+     "RUIN SIGN",
+     "AREA 2 SIGN",
+     "PINSIRITE"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/206.png",
+      "at": [
+       4,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/206.png",
+      "at": [
+       4,
+       0
+      ],
+      "size": [
+       47,
+       28
+      ]
+     }
+    ],
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        10,
+        0,
+        10,
+        11,
+        14
+       ],
+       [
+        314,
+        0,
+        10,
+        12,
+        15
+       ],
+       [
+        165,
+        0,
+        10,
+        11,
+        14
+       ],
+       [
+        290,
+        0,
+        10,
+        12,
+        15
+       ],
+       [
+        25,
+        0,
+        10,
+        11,
+        14
+       ],
+       [
+        204,
+        0,
+        10,
+        12,
+        15
+       ],
+       [
+        127,
+        0,
+        10,
+        12,
+        15
+       ],
+       [
+        123,
+        0,
+        10,
+        12,
+        15
+       ],
+       [
+        285,
+        0,
+        10,
+        12,
+        15
+       ],
+       [
+        167,
+        0,
+        10,
+        11,
+        14
+       ],
+       [
+        48,
+        0,
+        10,
+        11,
+        14
+       ],
+       [
+        313,
+        0,
+        10,
+        12,
+        15
+       ],
+       [
+        13,
+        0,
+        10,
+        11,
+        14
+       ],
+       [
+        265,
+        0,
+        10,
+        11,
+        14
+       ],
+       [
+        193,
+        0,
+        10,
+        12,
+        15
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccc.ccccc.cccccccccccccccccccccccccccc",
+     "cccccccccc.ccccc.cccccccccccccccccccccccccccc",
+     "cccccccccc.ccccc.cccccccccccccccccccccccccccc",
+     "cccccccccc.......cccccccccccccccccccccccccccc",
+     "ccccccccccccc1ccccccccccc1ccccccccccccccccccc",
+     "ccccccccccccN...ccccccccN...ccccccccccccccccc",
+     "ccccccccc.................................Ncc",
+     "ccccccccc..................................1c",
+     "ccccccccc..oooooooooooooooooooooooooooooo.ccc",
+     "ccccccccc..oooooooooooooooooooooooooooooooccc",
+     "ccccccccc..oooooooooooooooooooooooooooooooccc",
+     "ccccccccc..oooooooooooooooooooooooooooooooccc",
+     "ccccccccc..oooooooooooooooooooooooooooooooccc",
+     "ccccccccc..oooooooooooooooooooooooooooooooccc",
+     "ccccccccc..oooooooooooooooooooooooooooooooccc",
+     "ccccccccc..oooooooooooooooooooooooooooooooccc",
+     "1..........oooooooooooooooooooooooooooooooccc",
+     "1..........oooooooooooooooooooocccccooooooccc",
+     "1..........oooooooooooooooooooocccccooooooccc",
+     "ccccccccc...ooooooooooooooooooocc1ccooooooccc",
+     "ccccccccc..........oooooooooN.......ooooooccc",
+     "ccccccccc......................Nv...ooooooccc",
+     "cccccccccNooooooooooooooooooooooooooooooooccc",
+     "cccccccccoooooooooooooooooooooooooooooooooccc",
+     "cccccccccoooooooooooooooooooooooooooooooooccc",
+     "cccccccccoooooooooooooooooooooooooooooooooccc",
+     "cccccccccoooooooooooooooooooooooooooooooooccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "ORRE_SAFARI_GATE"
+    },
+    "links": {
+     "28,20": [
+      3,
+      28,
+      20
+     ],
+     "13,4": [
+      10,
+      11,
+      19
+     ],
+     "33,19": [
+      4,
+      6,
+      10
+     ],
+     "43,7": [
+      11,
+      1,
+      8
+     ],
+     "25,4": [
+      9,
+      11,
+      19
+     ],
+     "0,16": [
+      0,
+      50,
+      16
+     ],
+     "0,17": [
+      0,
+      50,
+      17
+     ],
+     "0,18": [
+      0,
+      50,
+      18
+     ]
+    },
+    "parts": true,
+    "people": [
+     "ICE CAVE SIGN",
+     "SEAFOAM CAVE SIGN",
+     "ROCK CAVE SIGN",
+     "WAILMER FISHERMAN",
+     "AREA 3 SIGN",
+     "SWAMPERTITE"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/207.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/207.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       45,
+       28
+      ]
+     }
+    ],
+    "wild_tables": {
+     "ALL": {
+      "surf": [
+       [
+        339,
+        0,
+        10,
+        14,
+        19
+       ],
+       [
+        318,
+        0,
+        10,
+        14,
+        19
+       ],
+       [
+        170,
+        0,
+        10,
+        14,
+        19
+       ],
+       [
+        147,
+        0,
+        10,
+        14,
+        19
+       ],
+       [
+        349,
+        0,
+        10,
+        14,
+        19
+       ],
+       [
+        118,
+        0,
+        10,
+        14,
+        19
+       ],
+       [
+        116,
+        0,
+        10,
+        14,
+        19
+       ],
+       [
+        370,
+        0,
+        10,
+        14,
+        19
+       ],
+       [
+        226,
+        0,
+        10,
+        14,
+        19
+       ],
+       [
+        211,
+        0,
+        10,
+        14,
+        19
+       ],
+       [
+        369,
+        0,
+        10,
+        14,
+        19
+       ],
+       [
+        223,
+        0,
+        10,
+        14,
+        19
+       ],
+       [
+        283,
+        0,
+        10,
+        14,
+        19
+       ],
+       [
+        72,
+        0,
+        10,
+        14,
+        19
+       ],
+       [
+        320,
+        0,
+        10,
+        14,
+        19
+       ],
+       [
+        278,
+        0,
+        10,
+        14,
+        19
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "c..c........cc",
+     "c...........cc",
+     ".............c",
+     "N...........cc",
+     "c............c",
+     ".............c",
+     ".............c",
+     "c...........cc",
+     "cccccc1ccccccc",
+     "cccccccccccccc"
+    ],
+    "exits": {},
+    "links": {
+     "6,10": [
+      3,
+      33,
+      19
+     ]
+    },
+    "parts": true,
+    "people": [
+     "MAGIKARP SELLER"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/208.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/208.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       14,
+       12
+      ]
+     }
+    ],
+    "indoors": true
+   },
+   {
+    "art": [
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "........vN..cc",
+     "...........ccc",
+     "c1.........1cc",
+     "cc.........ccc",
+     ".............c",
+     ".............c",
+     ".............c",
+     "cccccc1ccccccc",
+     "cccccccccccccc"
+    ],
+    "exits": {
+     "v": "ORRE_SAFARI_GATE"
+    },
+    "links": {
+     "6,9": [
+      2,
+      5,
+      12
+     ],
+     "11,4": [
+      6,
+      11,
+      3
+     ],
+     "1,4": [
+      8,
+      1,
+      4
+     ]
+    },
+    "parts": true,
+    "people": [
+     "RUIN 1F SIGN"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/214.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/214.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       14,
+       11
+      ]
+     }
+    ],
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        351,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        132,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        352,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        108,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        327,
+        0,
+        10,
+        14,
+        16
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cc......vN...c",
+     "c1.........1cc",
+     "cc.........ccc",
+     ".............c",
+     ".............c",
+     ".............c",
+     ".............c",
+     "cccccccccccccc"
+    ],
+    "exits": {
+     "v": "ORRE_SAFARI_GATE"
+    },
+    "links": {
+     "1,3": [
+      7,
+      1,
+      3
+     ],
+     "11,3": [
+      5,
+      11,
+      4
+     ]
+    },
+    "parts": true,
+    "people": [
+     "RUIN 2F SIGN"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/215.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/215.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       14,
+       10
+      ]
+     }
+    ],
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        359,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        228,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        198,
+        0,
+        10,
+        14,
+        16
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "...Nv........c",
+     "c1...........c",
+     "cc...........c",
+     "..........N..c",
+     ".............c",
+     ".............c",
+     ".............c",
+     "cccccccccccccc"
+    ],
+    "exits": {
+     "v": "ORRE_SAFARI_GATE"
+    },
+    "links": {
+     "1,3": [
+      6,
+      1,
+      3
+     ]
+    },
+    "parts": true,
+    "people": [
+     "RUIN 3F SIGN",
+     "JIRACHI"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/216.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/216.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       14,
+       10
+      ]
+     }
+    ],
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        63,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        358,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        96,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        203,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        122,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        177,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        280,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        325,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        202,
+        0,
+        10,
+        14,
+        16
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "c..Nv........c",
+     "cc...........c",
+     "c1...........c",
+     "cc...........c",
+     ".............c",
+     ".............c",
+     ".............c",
+     "cccccccccccccc"
+    ],
+    "exits": {
+     "v": "ORRE_SAFARI_GATE"
+    },
+    "links": {
+     "1,4": [
+      5,
+      1,
+      4
+     ]
+    },
+    "parts": true,
+    "people": [
+     "RUIN B1F SIGN"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/217.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/217.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       14,
+       10
+      ]
+     }
+    ],
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        201,
+        0,
+        10,
+        10,
+        10
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "ccccc..cc......ccccc",
+     "cccc....c......ccccc",
+     "cccc....c..N...ccccc",
+     "cccc....c......cNNNc",
+     "cc......ccc.cccc...c",
+     "c..................c",
+     "c..................c",
+     "c..................c",
+     "cc.................c",
+     "ccccccccc..cc......c",
+     "ccccccccc...cccccccc",
+     "ccccccccc....ccccccc",
+     "ccccccccc....ccccccc",
+     "cccccccccc..vccccccc",
+     "cccccccccc..cccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "ccccccccccc1cccccccc",
+     "cccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "ORRE_SAFARI_GATE"
+    },
+    "links": {
+     "11,19": [
+      3,
+      25,
+      4
+     ]
+    },
+    "parts": true,
+    "people": [
+     "ARTICUNO",
+     "KING'S ROCK",
+     "DEEP SEA TOOTH",
+     "DEEP SEA SCALE"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/209.png",
+      "at": [
+       7,
+       4
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/209.png",
+      "at": [
+       7,
+       4
+      ],
+      "size": [
+       20,
+       21
+      ]
+     }
+    ],
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        366,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        341,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        98,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        270,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        183,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        60,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        54,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        90,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        79,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        120,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        194,
+        0,
+        10,
+        14,
+        16
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "ccccc..ccccccccccccc",
+     "cccc....c......ccccc",
+     "cccc....c..N...ccccc",
+     "cccc....c......c...c",
+     "cc......ccc.cccc...c",
+     "c..................c",
+     "c................c.c",
+     "c..................c",
+     "cc.................c",
+     "ccccccccc..cc......c",
+     "ccccccccc...cccccccc",
+     "ccccccccc....ccccccc",
+     "ccccccccc....ccccccc",
+     "cccccccccc..vccccccc",
+     "cccccccccc..cccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "ccccccccccc1cccccccc",
+     "cccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "ORRE_SAFARI_GATE"
+    },
+    "links": {
+     "11,19": [
+      3,
+      13,
+      4
+     ]
+    },
+    "parts": true,
+    "people": [
+     "REGICE"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/210.png",
+      "at": [
+       7,
+       4
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/210.png",
+      "at": [
+       7,
+       4
+      ],
+      "size": [
+       20,
+       21
+      ]
+     }
+    ],
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        225,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        124,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        86,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        215,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        361,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        363,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        220,
+        0,
+        10,
+        14,
+        16
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "art": [
+     "ccccccccccccccccccccc",
+     "ccccccccccccccccccccc",
+     "cccccc..cc......ccccc",
+     "ccccc....c......ccccc",
+     "ccccc....c..N...ccccc",
+     "ccccc....c......c..Nc",
+     "ccc......ccc.cccc...c",
+     "cccv................c",
+     "c1..................c",
+     "cc.................1c",
+     "ccc.................c",
+     "cccccccccc..cc......c",
+     "cccccccccc...cccccccc",
+     "cccccccccc....ccccccc",
+     "cccccccccc....ccccccc",
+     "ccccccccccc...ccccccc",
+     "ccccccccccc..1ccccccc",
+     "ccccccccccc...ccccccc",
+     "ccccccccccc...ccccccc",
+     "ccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "ORRE_SAFARI_GATE"
+    },
+    "links": {
+     "19,9": [
+      12,
+      18,
+      9
+     ],
+     "13,16": [
+      13,
+      12,
+      16
+     ],
+     "1,8": [
+      3,
+      43,
+      7
+     ]
+    },
+    "parts": true,
+    "people": [
+     "REGIROCK",
+     "STEELIXITE"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/211.png",
+      "at": [
+       6,
+       4
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/211.png",
+      "at": [
+       6,
+       4
+      ],
+      "size": [
+       21,
+       20
+      ]
+     }
+    ],
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        35,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        104,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        50,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        206,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        39,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        246,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        66,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        46,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        231,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        111,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        27,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        213,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        216,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        41,
+        0,
+        10,
+        14,
+        16
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "ccccc..c....c.c.cccc",
+     "cccc.N.c....c.c.cccc",
+     "cccc...c........cccc",
+     "cccc..c............c",
+     "cc....c............c",
+     "c...............vc.c",
+     "c..................c",
+     "c.................1c",
+     "cc.................c",
+     "ccccccccc..cc......c",
+     "cccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "ORRE_SAFARI_GATE"
+    },
+    "links": {
+     "18,9": [
+      11,
+      19,
+      9
+     ]
+    },
+    "parts": true,
+    "people": [
+     "AERODACTYL"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/212.png",
+      "at": [
+       7,
+       4
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/212.png",
+      "at": [
+       7,
+       4
+      ],
+      "size": [
+       20,
+       13
+      ]
+     }
+    ],
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        304,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        343,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        374,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        337,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        296,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        303,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        307,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        338,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        328,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        293,
+        0,
+        10,
+        14,
+        16
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "ccccc..c.......Ncccc",
+     "cccc............cccc",
+     "cccc......N.....cccc",
+     "cccc...............c",
+     "ccN................c",
+     "c..................c",
+     "c..................c",
+     "c..................c",
+     "cc.................c",
+     "ccccccccc..cc......c",
+     "ccccccccc...cccccccc",
+     "ccccccccc..vcccccccc",
+     "ccccccccc....ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc..1ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "ORRE_SAFARI_GATE"
+    },
+    "links": {
+     "12,16": [
+      11,
+      13,
+      16
+     ]
+    },
+    "parts": true,
+    "people": [
+     "METAGROSSITE",
+     "REGISTEEL",
+     "AGGRONITE"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/213.png",
+      "at": [
+       7,
+       4
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/213.png",
+      "at": [
+       7,
+       4
+      ],
+      "size": [
+       20,
+       20
+      ]
+     }
+    ],
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        222,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        355,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        92,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        74,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        200,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        299,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        95,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        302,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        353,
+        0,
+        10,
+        14,
+        16
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "art": [
+     "ccccccccccccc111111cccccccccccccccc",
+     "ccccccccccccc......cccccccccccccccc",
+     "ccccccccccccc......cccccccccccccccc",
+     "ccccccccccccc......cccccccccccccccc",
+     "ccccccccccccc......cccccccccccccccc",
+     "ccccccccccccc......cccccccccccccccc",
+     "c...ccc.......................ccccc",
+     "c...Nc.........................cccc",
+     "c................................cc",
+     "c.................................c",
+     "c.................................c",
+     "c.................................c",
+     "c.................................c",
+     "c.................................c",
+     "c.................................c",
+     "c..............ccccc..............c",
+     "c..............ccccc..............c",
+     "c..............cc1cc..............c",
+     "c.................................c",
+     "c.................................c",
+     "c.................................c",
+     "c.................................c",
+     "c.................................c",
+     "c.................................c",
+     "c.................................c",
+     "cc..........vc.................cccc",
+     "c..............................cccc",
+     "c..............................cccc",
+     "ccccccccccccc......cccccccccccccccc",
+     "ccccccccccccc......cccccccccccccccc",
+     "ccccccccccccc......cccccccccccccccc",
+     "ccccccccccccc......cccccccccccccccc",
+     "ccccccccccccc......cccccccccccccccc",
+     "ccccccccccccc111111cccccccccccccccc"
+    ],
+    "exits": {
+     "v": "ORRE_SAFARI_GATE"
+    },
+    "links": {
+     "17,17": [
+      15,
+      6,
+      10
+     ],
+     "13,33": [
+      2,
+      17,
+      0
+     ],
+     "14,33": [
+      2,
+      18,
+      0
+     ],
+     "15,33": [
+      2,
+      19,
+      0
+     ],
+     "16,33": [
+      2,
+      20,
+      0
+     ],
+     "17,33": [
+      2,
+      21,
+      0
+     ],
+     "18,33": [
+      2,
+      22,
+      0
+     ],
+     "13,0": [
+      18,
+      13,
+      31
+     ],
+     "14,0": [
+      18,
+      14,
+      31
+     ],
+     "15,0": [
+      18,
+      15,
+      31
+     ],
+     "16,0": [
+      18,
+      16,
+      31
+     ],
+     "17,0": [
+      18,
+      17,
+      31
+     ],
+     "18,0": [
+      18,
+      18,
+      31
+     ]
+    },
+    "parts": true,
+    "people": [
+     "SCEPTILITE"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/218.png",
+      "at": [
+       8,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/218.png",
+      "at": [
+       8,
+       0
+      ],
+      "size": [
+       35,
+       34
+      ]
+     }
+    ],
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        69,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        331,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        102,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        187,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        315,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        273,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        191,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        114,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        357,
+        0,
+        10,
+        14,
+        16
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "c..c........cc",
+     "c.....NN....cc",
+     ".............c",
+     "c..........Ncc",
+     "c............c",
+     ".............c",
+     ".............c",
+     "c...........cc",
+     "cccccc1ccccccc",
+     "cccccccccccccc"
+    ],
+    "exits": {},
+    "links": {
+     "6,10": [
+      14,
+      17,
+      17
+     ]
+    },
+    "parts": true,
+    "people": [
+     "TRADE HELPER",
+     "EVOLUTION SHOP",
+     "HOUSE SELLER"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/233.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/233.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       14,
+       12
+      ]
+     }
+    ],
+    "indoors": true
+   },
+   {
+    "art": [
+     "cccccccccccc111111cc1cc1cc1ccccccccccccccccc",
+     "ccccccccccc.......cccccccccccccccccccccccccc",
+     "cccccccccc........ccccccccccc..ccccccccccccc",
+     "ccccc.............ccccccccccc..ccccccccccccc",
+     "ccccc..............cccccccccc..ccccccccccccc",
+     "cccccc.............ccccccccc...ccccccccccccc",
+     "ccc.cccccccccc.....ccccccccc......cccccccccc",
+     "ccc..ccccccccc.....ccccccccc......cccccccccc",
+     "ccc..cc.....cc......ccccccc.......cccccccccc",
+     "ccc..cc.....cc......ccc1ccc.......cccccccccc",
+     "ccc..cc.....cc.......................ccccccc",
+     "ccc..cc.....cc..............cccccccccccccccc",
+     "ccc.........................cccccccccccccccc",
+     "ccc.........................cc.....ccccccccc",
+     "ccc.........................cc.....ccccccccc",
+     "ccc.........................cc.....cc..ccccc",
+     "ccc........ccccccccc........cc.....cc..ccccc",
+     "ccc........ccccccccc...................ccccc",
+     "ccc........cc.....cc...................ccccc",
+     "ccc........cc.....cc...................ccccc",
+     "c..........cc.....ccv..................ccccc",
+     "c..........cc.....ccc..................ccccc",
+     "c......................................ccccc",
+     "c.........................................cc",
+     "c..........................................c",
+     "ccc.................................cccccccc",
+     "ccc.................................cccccccc",
+     "ccccccccccccccc.........cccccccccccccccccccc",
+     "ccccccccccccccc.........cccccccccccccccccccc",
+     "ccccccccccccccc.........cccccccccccccccccccc",
+     "ccccccccccccccc.........cccccccccccccccccccc",
+     "ccccccccccccccc.........cccccccccccccccccccc",
+     "ccccccccccccccc.........cccccccccccccccccccc",
+     "ccccccccccccccc111111111cccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "ORRE_SAFARI_GATE"
+    },
+    "links": {
+     "23,9": [
+      17,
+      11,
+      19
+     ],
+     "15,33": [
+      0,
+      21,
+      0
+     ],
+     "16,33": [
+      0,
+      22,
+      0
+     ],
+     "17,33": [
+      0,
+      23,
+      0
+     ],
+     "18,33": [
+      0,
+      24,
+      0
+     ],
+     "19,33": [
+      0,
+      25,
+      0
+     ],
+     "20,33": [
+      0,
+      26,
+      0
+     ],
+     "21,33": [
+      0,
+      27,
+      0
+     ],
+     "22,33": [
+      0,
+      28,
+      0
+     ],
+     "23,33": [
+      0,
+      29,
+      0
+     ],
+     "12,0": [
+      20,
+      11,
+      29
+     ],
+     "13,0": [
+      20,
+      12,
+      29
+     ],
+     "14,0": [
+      20,
+      13,
+      29
+     ],
+     "15,0": [
+      20,
+      14,
+      29
+     ],
+     "16,0": [
+      20,
+      15,
+      29
+     ],
+     "17,0": [
+      20,
+      16,
+      29
+     ],
+     "20,0": [
+      20,
+      19,
+      29
+     ],
+     "23,0": [
+      20,
+      22,
+      29
+     ],
+     "26,0": [
+      20,
+      25,
+      29
+     ]
+    },
+    "parts": true,
+    "people": [],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/219.png",
+      "at": [
+       6,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/219.png",
+      "at": [
+       6,
+       0
+      ],
+      "size": [
+       44,
+       34
+      ]
+     }
+    ],
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        58,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        77,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        37,
+        0,
+        10,
+        14,
+        16
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "ccccc.Nc........cccc",
+     "cccc............cccc",
+     "cccc......N.....cccc",
+     "cccc...............c",
+     "cc.................c",
+     "c..................c",
+     "c..................c",
+     "c..................c",
+     "cc.................c",
+     "ccccccccc..cc......c",
+     "ccccccccc...cccccccc",
+     "ccccccccc....ccccccc",
+     "ccccccccc....ccccccc",
+     "cccccccccc..vccccccc",
+     "cccccccccc..cccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "ccccccccccc1cccccccc",
+     "cccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "ORRE_SAFARI_GATE"
+    },
+    "links": {
+     "11,19": [
+      16,
+      23,
+      9
+     ]
+    },
+    "parts": true,
+    "people": [
+     "CAMERUPTITE",
+     "MOLTRES"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/220.png",
+      "at": [
+       7,
+       4
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/220.png",
+      "at": [
+       7,
+       4
+      ],
+      "size": [
+       20,
+       21
+      ]
+     }
+    ],
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        88,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        316,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        109,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        126,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        322,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        336,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        218,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        324,
+        0,
+        10,
+        14,
+        16
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "art": [
+     "ccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccc...cccccccccccccc",
+     "cccccccccccccccccc.c.cccccccccccccc",
+     "c...cccccccc1ccccc............ccccc",
+     "c....c.........................cccc",
+     "c................................cc",
+     "c.................................c",
+     "c.................................c",
+     "c.................................c",
+     "c.................................c",
+     "c.................................c",
+     "c.................................c",
+     "c.................................c",
+     "c.................................c",
+     "c.................................c",
+     "c.................................c",
+     "c.................................c",
+     "c.................................c",
+     "c.................................c",
+     "c.................................c",
+     "c.................................c",
+     "c.................................c",
+     "cc..........vc.................cccc",
+     "c..............................cccc",
+     "c..............................cccc",
+     "ccccccccccccc......cccccccccccccccc",
+     "ccccccccccccc......cccccccccccccccc",
+     "ccccccccccccc......cccccccccccccccc",
+     "ccccccccccccc......cccccccccccccccc",
+     "ccccccccccccc......cccccccccccccccc",
+     "ccccccccccccc111111cccccccccccccccc"
+    ],
+    "exits": {
+     "v": "ORRE_SAFARI_GATE"
+    },
+    "links": {
+     "12,4": [
+      19,
+      12,
+      14
+     ],
+     "13,31": [
+      14,
+      13,
+      0
+     ],
+     "14,31": [
+      14,
+      14,
+      0
+     ],
+     "15,31": [
+      14,
+      15,
+      0
+     ],
+     "16,31": [
+      14,
+      16,
+      0
+     ],
+     "17,31": [
+      14,
+      17,
+      0
+     ],
+     "18,31": [
+      14,
+      18,
+      0
+     ]
+    },
+    "parts": true,
+    "people": [],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/221.png",
+      "at": [
+       8,
+       2
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/221.png",
+      "at": [
+       8,
+       2
+      ],
+      "size": [
+       35,
+       32
+      ]
+     }
+    ],
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        190,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        113,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        241,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        300,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        287,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        235,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        209,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        234,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        128,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        335,
+        0,
+        10,
+        14,
+        16
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "art": [
+     "ccccccccccccccccccccccc",
+     "ccccccccccccccccccccccc",
+     "cccccccccc..ccccccccccc",
+     "ccccccccNc.cccccccccccc",
+     "cccc........cccc.cccccc",
+     "cccc........N......N..c",
+     "ccc...................c",
+     "cc....................c",
+     "cc....................c",
+     "c.....................c",
+     "c.....................c",
+     "c.............cv......c",
+     "c.....................c",
+     "c.....................c",
+     "cccccccccccc1cccccccccc",
+     "ccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "ORRE_SAFARI_GATE"
+    },
+    "links": {
+     "12,14": [
+      18,
+      12,
+      4
+     ]
+    },
+    "parts": true,
+    "people": [
+     "RESEARCH NOTES",
+     "ZAPDOS",
+     "REGIELEKI"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/222.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/222.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       23,
+       16
+      ]
+     }
+    ],
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        125,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        309,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        81,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        179,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        312,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        311,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        100,
+        0,
+        10,
+        14,
+        16
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccc.N..ccccccccccccccc",
+     "c..........N..c....c..N..........c",
+     "c.cc........cccc..cccc........cc.c",
+     "c.cc........cc......cc........cc.c",
+     "c................................c",
+     "c...............cc...............c",
+     "c...............cc...............c",
+     "c..............N..N..............c",
+     "c................................c",
+     "c................................c",
+     "c................................c",
+     "c................................c",
+     "c................................c",
+     "c................................c",
+     "c................................c",
+     "c.................v..............c",
+     "c.cc........cc....c.cc........cc.c",
+     "c.cc........cc......cc........cc.c",
+     "c............c......c............c",
+     "ccccccccccccccc....ccccccccccccccc",
+     "ccccccccccccccc....ccccccccccccccc",
+     "ccccccccccccccc....ccccccccccccccc",
+     "ccccccccccccccc....ccccccccccccccc",
+     "ccccccccccccccc....ccccccccccccccc",
+     "ccccccccccccccc....ccccccccccccccc",
+     "ccccccccccccccc....ccccccccccccccc",
+     "ccccccccccc....NN..ccccccccccccccc",
+     "ccccccccccc111111cc1cc1cc1cccccccc"
+    ],
+    "exits": {
+     "v": "ORRE_SAFARI_GATE"
+    },
+    "links": {
+     "11,29": [
+      16,
+      12,
+      0
+     ],
+     "12,29": [
+      16,
+      13,
+      0
+     ],
+     "13,29": [
+      16,
+      14,
+      0
+     ],
+     "14,29": [
+      16,
+      15,
+      0
+     ],
+     "15,29": [
+      16,
+      16,
+      0
+     ],
+     "16,29": [
+      16,
+      17,
+      0
+     ],
+     "19,29": [
+      16,
+      20,
+      0
+     ],
+     "22,29": [
+      16,
+      23,
+      0
+     ],
+     "25,29": [
+      16,
+      26,
+      0
+     ]
+    },
+    "parts": true,
+    "people": [
+     "REGIDRAGO",
+     "LATIASITE",
+     "LATIOSITE",
+     "LATIAS",
+     "LATIOS",
+     "OTHER SUDOWOODO",
+     "SUDOWOODO"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/223.png",
+      "at": [
+       7,
+       4
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/223.png",
+      "at": [
+       7,
+       4
+      ],
+      "size": [
+       34,
+       30
+      ]
+     }
+    ],
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        371,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        84,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        83,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        207,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        227,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        333,
+        0,
+        10,
+        14,
+        16
+       ]
+      ]
+     }
+    }
+   }
+  ],
+  "floor_names": [
+   "Area 1",
+   "Safari Shop",
+   "Area 2",
+   "Area 3",
+   "Magikarp Shop",
+   "Pokemon Ruin",
+   "Pokemon Ruin 2F",
+   "Pokemon Ruin 3F",
+   "Pokemon Ruin B1F",
+   "Seafoam Cave",
+   "Ice Cave",
+   "Rock Cave",
+   "Rock Cave 2F",
+   "Rock Cave B1F",
+   "Area 4",
+   "Safari House",
+   "Area 5",
+   "Lava Cave",
+   "Area 6",
+   "Factory",
+   "Area 7"
+  ],
+  "figure_floors": {
+   "LICK TUTOR": 0,
+   "LICKITUNG": 0,
+   "SAFARI GUIDE": 0,
+   "AREA 1 SIGN": 0,
+   "SAFARI BALL SHOP": 1,
+   "BABY SELLER": 1,
+   "SMEARGLE SELLER": 1,
+   "AREA 2 SIGN": 2,
+   "RUIN SIGN": 2,
+   "PINSIRITE": 2,
+   "WAILMER FISHERMAN": 3,
+   "AREA 3 SIGN": 3,
+   "SEAFOAM CAVE SIGN": 3,
+   "ICE CAVE SIGN": 3,
+   "ROCK CAVE SIGN": 3,
+   "SWAMPERTITE": 3,
+   "MAGIKARP SELLER": 4,
+   "RUIN 1F SIGN": 5,
+   "RUIN 2F SIGN": 6,
+   "RUIN 3F SIGN": 7,
+   "JIRACHI": 7,
+   "RUIN B1F SIGN": 8,
+   "ARTICUNO": 9,
+   "KING'S ROCK": 9,
+   "DEEP SEA TOOTH": 9,
+   "DEEP SEA SCALE": 9,
+   "REGICE": 10,
+   "REGIROCK": 11,
+   "STEELIXITE": 11,
+   "AERODACTYL": 12,
+   "REGISTEEL": 13,
+   "AGGRONITE": 13,
+   "METAGROSSITE": 13,
+   "SCEPTILITE": 14,
+   "HOUSE SELLER": 15,
+   "EVOLUTION SHOP": 15,
+   "TRADE HELPER": 15,
+   "MOLTRES": 17,
+   "CAMERUPTITE": 17,
+   "ZAPDOS": 19,
+   "REGIELEKI": 19,
+   "RESEARCH NOTES": 19,
+   "LATIAS": 20,
+   "LATIOS": 20,
+   "REGIDRAGO": 20,
+   "SUDOWOODO": 20,
+   "OTHER SUDOWOODO": 20,
+   "LATIASITE": 20,
+   "LATIOSITE": 20
+  },
+  "theme": "tunnel"
+ },
+ "HOENN_TRAINER_HILL": {
+  "floors": [
+   {
+    "art": [
+     "ccccccccccccccccccc",
+     "ccccccccc1ccccccccc",
+     "ccccccc.....ccccccc",
+     "ccccccc.....ccccccc",
+     "ccccccccc.ccccccccc",
+     "ccccccccc.ccccccccc",
+     "ccccccccc.mNccccccc",
+     "ccccccccc.ccccccccc",
+     "ccccccccc.ccccccccc",
+     "ccccNcccc.ccccNcccc",
+     "ccccmcccc..cccmcccc",
+     "...................",
+     "...................",
+     "...................",
+     ".....N.............",
+     ".ccc..........Nccc.",
+     ".........nn........"
+    ],
+    "exits": {
+     "n": "HOENN_ROUTE_111"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/26_60.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Receptionist",
+      "action": "EVENT",
+      "event": {
+       "world": "trainer_hill",
+       "th": "desk"
+      }
+     },
+     {
+      "text": "Nurse",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! We'll restore your Pokémon to full health.",
+        "Your Pokémon are fighting fit. Good luck on the Hill!"
+       ],
+       "heal": true
+      }
+     },
+     {
+      "text": "Clerk",
+      "action": "EVENT",
+      "event": {
+       "world": "trainer_hill",
+       "th": "mart"
+      }
+     },
+     {
+      "text": "Time Board fan",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "See the Time Board? My friends and I race to see who reaches the roof fastest."
+       ]
+      }
+     },
+     {
+      "text": "Eager Trainer",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Strong Trainers come here from all over. I'll beat every one in my way!"
+       ]
+      }
+     }
+    ],
+    "links": {
+     "9,1": [
+      1,
+      2,
+      1
+     ]
+    },
+    "moves": {
+     "11,6": {
+      "m": "face",
+      "d": "l"
+     },
+     "4,9": {
+      "m": "face",
+      "d": "d"
+     },
+     "14,9": {
+      "m": "face",
+      "d": "d"
+     },
+     "5,14": {
+      "m": "wander",
+      "d": "udlr",
+      "r": [
+       1,
+       1
+      ]
+     },
+     "14,15": {
+      "m": "wander",
+      "d": "udlr",
+      "r": [
+       1,
+       1
+      ]
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/26_60.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       19,
+       17
+      ]
+     }
+    ]
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     "..cccccccccX.c.c",
+     ".....c.......X.c",
+     "c.___c.___c.cc.c",
+     "c....c....c..c.c",
+     "cc.___c__.c__c.c",
+     "......c...c....c",
+     ".c__c__..c___ccc",
+     "....c..c.c.....c",
+     ".c__c__c.__c__.c",
+     "....c..c...c...c",
+     ".cccc__c__cc.ccc",
+     ".c.....c.......c",
+     ".c__c..c__c__..c",
+     "....c.........cc",
+     "cccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/200_61.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Hex Maniac Alaina",
+     "Triathlete Alfonso"
+    ],
+    "links": {
+     "2,1": [
+      0,
+      9,
+      1
+     ],
+     "12,1": [
+      2,
+      2,
+      1
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/200_61.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "11,6": {
+      "m": "face",
+      "d": "d",
+      "s": 1
+     },
+     "13,7": {
+      "m": "face",
+      "d": "l",
+      "s": 2
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     ".ccc..ccccccc.cc",
+     ".c..%%%.....c.cc",
+     ".c..%%%.....c.cc",
+     ".c.c%%%cccc.c.cc",
+     ".c.c..ccc...c.cc",
+     ".c.c...cc.ccc.cc",
+     ".c.c...cc...c.cc",
+     ".c.c...cccc.c.cc",
+     ".c.c...cc...c.cc",
+     ".c.c...cc.ccc.cc",
+     ".c.cX.........cc",
+     ".c.c.......ccccc",
+     "...c.......ccccc",
+     "...c.....X.ccccc",
+     "cccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/200_62.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Black Belt Theodore",
+     "Pokémon Breeder Jayden"
+    ],
+    "links": {
+     "2,1": [
+      1,
+      12,
+      1
+     ],
+     "12,1": [
+      3,
+      2,
+      1
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/200_62.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "4,16": {
+      "m": "face",
+      "d": "r",
+      "s": 5
+     },
+     "9,19": {
+      "m": "face",
+      "d": "u",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     ".ccccc....cccc.c",
+     ".c...X...X...c.c",
+     ".c...........c.c",
+     ".c46563663366c.c",
+     ".c.......c...c.c",
+     ".c64444633565c.c",
+     ".c..c........c.c",
+     ".c65336633363c.c",
+     ".c.......c...c.c",
+     ".c63644666546c.c",
+     ".c....c......c.c",
+     ".c65463363363c.c",
+     ".c.......c...c.c",
+     ".4463364665363.c",
+     ".3...........3.c"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/200_63.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Pokémon Breeder Salvadore",
+     "Pokémon Breeder Veronica"
+    ],
+    "links": {
+     "2,1": [
+      2,
+      12,
+      1
+     ],
+     "12,1": [
+      4,
+      2,
+      1
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/200_63.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "5,7": {
+      "m": "face",
+      "d": "r",
+      "s": 3
+     },
+     "9,7": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     "%%%%%ccccc.....c",
+     "c%%%%c...c.....c",
+     "c%%%%c...ccc.ccc",
+     "c%%%%c.X.c%%%%%c",
+     "c%c%%c...c%%%%%c",
+     "%%%%%c....%%%%%c",
+     "%%%%%%%...%%%%%c",
+     "c%%%%c....%%%%%c",
+     "c%%%%c...cc..c%c",
+     "%%%%%c.X.c%%%c%c",
+     "%%%c%c...c%.%.%c",
+     "c%%%%c...c%.c.%c",
+     "c%%%%c...c%.c.%c",
+     "c%%%%ccccc%%%%%c",
+     "cccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/200_64.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Psychic Keenan",
+     "Aroma Lady Kristina"
+    ],
+    "links": {
+     "2,1": [
+      3,
+      12,
+      1
+     ],
+     "12,1": [
+      17,
+      9,
+      5
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/200_64.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "7,9": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     },
+     "7,15": {
+      "m": "face",
+      "d": "u",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     "566666344444566c",
+     "5.46663546333.6c",
+     "56.666354644.56c",
+     "566.4635444.656c",
+     "566633354446656c",
+     "5666.......6656c",
+     "5666.......6656c",
+     "5636.X...X.6656c",
+     "5666.......6656c",
+     "5666.......6656c",
+     "536444653333656c",
+     "556.6666666.656c",
+     "55.446663333.56c",
+     "5.44664444444.6c",
+     "533333333333333c"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/201_61.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Gentleman Terrance",
+     "Lady Elizabeth"
+    ],
+    "links": {
+     "2,1": [
+      0,
+      9,
+      1
+     ],
+     "12,1": [
+      6,
+      2,
+      1
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/201_61.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "5,13": {
+      "m": "face",
+      "d": "r",
+      "s": 3
+     },
+     "9,13": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     "....55...55....c",
+     "...5..5.5..3...c",
+     "..5.........3..c",
+     ".3...........3.c",
+     ".3...........3.c",
+     ".3...........3.c",
+     ".3...........3.c",
+     ".3.X.......X.3.c",
+     "..3.........3..c",
+     "...3.......3...c",
+     "....3.....3....c",
+     ".....6...3.....c",
+     "......6.3......c",
+     ".......5.......c",
+     "cccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/201_62.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Parasol Lady Annabell",
+     "Collector Coleman"
+    ],
+    "links": {
+     "2,1": [
+      5,
+      12,
+      1
+     ],
+     "12,1": [
+      7,
+      2,
+      1
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/201_62.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "3,13": {
+      "m": "face",
+      "d": "r",
+      "s": 7
+     },
+     "11,13": {
+      "m": "face",
+      "d": "l",
+      "s": 7
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     "......cccX....Xc",
+     "%___________%__c",
+     "%.%%%%%%%%%.%%%c",
+     "%___________%__c",
+     "%%%.%%%%%.%%%%%c",
+     "%___________%__c",
+     "%%.%%%%.%%%%%%%c",
+     "%___________%__c",
+     "%%%%%.%%%%.%%%%c",
+     "%___________%__c",
+     "%%%%%%%%%.%%.%%c",
+     "%___________%__c",
+     "%%%%.%%%%%%%%%%c",
+     "%___________%__c",
+     "%...........%..c"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/201_63.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Rich Boy Enrique",
+     "Lady Colleen"
+    ],
+    "links": {
+     "2,1": [
+      6,
+      12,
+      1
+     ],
+     "12,1": [
+      8,
+      2,
+      1
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/201_63.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "9,6": {
+      "m": "face",
+      "d": "r",
+      "s": 4
+     },
+     "14,6": {
+      "m": "face",
+      "d": "l",
+      "s": 4
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     ".5.6.6.6.3.....c",
+     "4.c.4.c.6.X...Xc",
+     ".5.3.3.3.3.....c",
+     "c.6.c.5.c.5.3.6c",
+     ".5.6.5.4.4.3.3.c",
+     "5.c.4.c.6.c.6.cc",
+     ".3.3.6.5.3.6.3.c",
+     "c.6.c.3.c.3.c.3c",
+     ".5.6.6.3.4.6.4.c",
+     "5.c.4.c.4.c.3.cc",
+     ".3.3.4.3.3.6.5.c",
+     "c.5.c.6.c.3.c.3c",
+     ".5.3.3.4.5.6.5.c",
+     "5.c.5.c.5.c.4.cc",
+     "cccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/201_64.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Poké Fan Kimberly",
+     "Poké Fan Francisco"
+    ],
+    "links": {
+     "2,1": [
+      7,
+      12,
+      1
+     ],
+     "12,1": [
+      17,
+      9,
+      5
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/201_64.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "10,7": {
+      "m": "face",
+      "d": "r",
+      "s": 3
+     },
+     "14,7": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     ".c.cccc........c",
+     ".c.c....cccccccc",
+     ".c.cX..Xc.....cc",
+     ".c.c......ccc.cc",
+     ".c.cccccccc.c.cc",
+     "cc........c.c.cc",
+     ".c.cccccccc.c.cc",
+     ".c.c........c..c",
+     ".c.c.ccccccccc.c",
+     "...c.........c.c",
+     ".ccccccccccc.c.c",
+     "...........c.c.c",
+     ".ccccccccccc.c.c",
+     "...............c",
+     "cccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/202_61.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Pokémon Ranger Meredith",
+     "Kindler Bernard"
+    ],
+    "links": {
+     "2,1": [
+      0,
+      9,
+      1
+     ],
+     "12,1": [
+      10,
+      2,
+      1
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/202_61.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "4,8": {
+      "m": "face",
+      "d": "r",
+      "s": 2
+     },
+     "7,8": {
+      "m": "face",
+      "d": "l",
+      "s": 2
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     ".....ccccc.....c",
+     "c...c.c.c.c....c",
+     "......c.....c..c",
+     ".c.c.ccc.c.c.ccc",
+     "c.c...c.c......c",
+     "........cX...X.c",
+     ".c.ccc.cccc.cc.c",
+     "..c...c.c.....cc",
+     "........c...c..c",
+     "cc.ccc.ccc.c.c.c",
+     "..c.....c.c....c",
+     "....c.c.c......c",
+     ".ccccc.c.c.ccc.c",
+     "............c..c",
+     "cccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/202_62.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Ruin Maniac Abraham",
+     "Tuber Luc"
+    ],
+    "links": {
+     "2,1": [
+      9,
+      12,
+      1
+     ],
+     "12,1": [
+      11,
+      2,
+      1
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/202_62.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "9,11": {
+      "m": "face",
+      "d": "r",
+      "s": 3
+     },
+     "13,11": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     ".cccccccccccc.cc",
+     ".c............cc",
+     ".c.ccccccccccccc",
+     ".c............cc",
+     ".cccccccccccc.cc",
+     ".c............cc",
+     ".cccccc.cccccccc",
+     ".ccccc...ccccccc",
+     ".cccccX.Xccccccc",
+     ".ccccc...ccccccc",
+     ".cccccc.cccccccc",
+     ".c.............c",
+     ".ccccccccccccc.c",
+     "...............c",
+     "cccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/202_63.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Youngster Breyden",
+     "Tuber Aniya"
+    ],
+    "links": {
+     "2,1": [
+      10,
+      12,
+      1
+     ],
+     "12,1": [
+      12,
+      2,
+      1
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/202_63.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "6,14": {
+      "m": "face",
+      "d": "r",
+      "s": 1
+     },
+     "8,14": {
+      "m": "face",
+      "d": "l",
+      "s": 1
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     "......ccccccc..c",
+     "cccc....Xc.....c",
+     ".........c.....c",
+     ".ccccccc.c.ccccc",
+     ".c...c.....X...c",
+     ".c...c.c.c.....c",
+     ".c.c.c.c.cccc..c",
+     ".c.c.c.c.c.....c",
+     ".c.c.c.c.c.ccccc",
+     ".c.c.c.c.c.....c",
+     ".c.c.c.c.c.....c",
+     ".c.c.c.c.ccccc.c",
+     "...c...c.......c",
+     "...c...c.......c",
+     "cccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/202_64.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Bird Keeper Dane",
+     "Triathlete Stephanie"
+    ],
+    "links": {
+     "2,1": [
+      11,
+      12,
+      1
+     ],
+     "12,1": [
+      17,
+      9,
+      5
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/202_64.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "8,7": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     },
+     "11,10": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     "......c........c",
+     "..ccccc.ccccc..c",
+     "..ccccc.ccccc..c",
+     "5.ccccc.ccccc.6c",
+     ".6c.........c6.c",
+     "..cc.......cc..c",
+     "..c.X.....X.c..c",
+     "..cc.......cc..c",
+     ".6c.........c6.c",
+     "5.cc.......cc.6c",
+     "..cc.......cc..c",
+     "..cccc...cccc..c",
+     "...............c",
+     "...............c",
+     "cccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/203_61.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Cooltrainer Alfred",
+     "Psychic Edie"
+    ],
+    "links": {
+     "2,1": [
+      0,
+      9,
+      1
+     ],
+     "12,1": [
+      14,
+      2,
+      1
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/203_61.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "4,12": {
+      "m": "face",
+      "d": "r",
+      "s": 5
+     },
+     "10,12": {
+      "m": "face",
+      "d": "l",
+      "s": 5
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     ".ccccccccccccc.c",
+     ".c.............c",
+     ".c.ccccccccccccc",
+     ".c.............c",
+     ".ccccccccccccc.c",
+     ".c.............c",
+     ".c.ccccccccccccc",
+     ".c.............c",
+     ".ccccccccccccc.c",
+     ".......X.......c",
+     "...............c",
+     "...............c",
+     "...............c",
+     ".......X.......c",
+     "cccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/203_62.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Cooltrainer Roderick",
+     "Cooltrainer Alicia"
+    ],
+    "links": {
+     "2,1": [
+      13,
+      12,
+      1
+     ],
+     "12,1": [
+      15,
+      2,
+      1
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/203_62.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "7,15": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     },
+     "7,19": {
+      "m": "face",
+      "d": "u",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     "......c........c",
+     "....ccc.ccc....c",
+     "...cccc.cccc...c",
+     "..ccccc.ccccc..c",
+     "..ccccc.ccccc..c",
+     ".ccccccX.ccccc.c",
+     ".cccc.....cccc.c",
+     "......c.c.cccc.c",
+     ".cccc.....cccc.c",
+     ".ccccccX.ccccc.c",
+     "..ccccc..cccc..c",
+     "..ccccc.ccccc..c",
+     "...cccc.cccc...c",
+     "....ccc.ccc....c",
+     "......c........c"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/203_63.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Expert Terrence",
+     "Expert Carlotta"
+    ],
+    "links": {
+     "2,1": [
+      14,
+      12,
+      1
+     ],
+     "12,1": [
+      16,
+      2,
+      1
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/203_63.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "7,11": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     },
+     "7,15": {
+      "m": "face",
+      "d": "u",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     ".......c.......c",
+     ".......c.......c",
+     ".....cc.cc.....c",
+     "....c.....c....c",
+     "...cccc.cccc...c",
+     "..c.c..X..c.c..c",
+     "..c.........c..c",
+     "...............c",
+     "..c.........c..c",
+     "..c.c..X..c.c..c",
+     "...cccc.cccc...c",
+     "....c.....c....c",
+     ".....cc.cc.....c",
+     ".......c.......c",
+     ".......c.......c"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/203_64.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Pokémon Ranger Nora",
+     "Pokémon Ranger Gav"
+    ],
+    "links": {
+     "2,1": [
+      15,
+      12,
+      1
+     ],
+     "12,1": [
+      17,
+      9,
+      5
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/203_64.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "7,11": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     },
+     "7,15": {
+      "m": "face",
+      "d": "u",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc",
+     "ccccccc.c1ccccc1c.ccccccc",
+     "ccccccc....ccc....ccccccc",
+     "ccccccc.....N.....ccccccc",
+     "ccccccc...........ccccccc",
+     "ccccccc...........ccccccc",
+     "ccccccc...........ccccccc",
+     "ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/26_65.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Owner",
+      "action": "EVENT",
+      "event": {
+       "world": "trainer_hill",
+       "th": "owner"
+      }
+     }
+    ],
+    "links": {
+     "9,5": [
+      4,
+      12,
+      1
+     ],
+     "15,5": [
+      0,
+      9,
+      6
+     ]
+    },
+    "moves": {
+     "12,7": {
+      "m": "face",
+      "d": "d"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/26_65.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       25,
+       16
+      ]
+     }
+    ]
+   }
+  ],
+  "floor_names": [
+   "Lobby",
+   "Normal 1F",
+   "Normal 2F",
+   "Normal 3F",
+   "Normal 4F",
+   "Variety 1F",
+   "Variety 2F",
+   "Variety 3F",
+   "Variety 4F",
+   "Unique 1F",
+   "Unique 2F",
+   "Unique 3F",
+   "Unique 4F",
+   "Expert 1F",
+   "Expert 2F",
+   "Expert 3F",
+   "Expert 4F",
+   "Rooftop"
+  ],
+  "warp_world": "trainer_hill",
+  "theme": "indoor",
+  "figure_floors": {
+   "Hex Maniac Alaina": 1,
+   "Triathlete Alfonso": 1,
+   "Black Belt Theodore": 2,
+   "Pokémon Breeder Jayden": 2,
+   "Pokémon Breeder Salvadore": 3,
+   "Pokémon Breeder Veronica": 3,
+   "Psychic Keenan": 4,
+   "Aroma Lady Kristina": 4,
+   "Gentleman Terrance": 5,
+   "Lady Elizabeth": 5,
+   "Parasol Lady Annabell": 6,
+   "Collector Coleman": 6,
+   "Rich Boy Enrique": 7,
+   "Lady Colleen": 7,
+   "Poké Fan Kimberly": 8,
+   "Poké Fan Francisco": 8,
+   "Pokémon Ranger Meredith": 9,
+   "Kindler Bernard": 9,
+   "Ruin Maniac Abraham": 10,
+   "Tuber Luc": 10,
+   "Youngster Breyden": 11,
+   "Tuber Aniya": 11,
+   "Bird Keeper Dane": 12,
+   "Triathlete Stephanie": 12,
+   "Cooltrainer Alfred": 13,
+   "Psychic Edie": 13,
+   "Cooltrainer Roderick": 14,
+   "Cooltrainer Alicia": 14,
+   "Expert Terrence": 15,
+   "Expert Carlotta": 15,
+   "Pokémon Ranger Nora": 16,
+   "Pokémon Ranger Gav": 16
   }
  }
 }

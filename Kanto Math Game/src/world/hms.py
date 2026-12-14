@@ -138,6 +138,8 @@ def field(story, item):
     """Can it be used on the map here: usable() in a FIELD_STRICT region, else just carried."""
     if item == "HM_ROCK_SMASH" and story.inventory.get("PICKAXE", 0) > 0:   # (Orange 5.7's Pickaxe breaks the same rocks, 11-17)
         return True
+    if item == "HM_SURF" and story.story_flags.get("surf_lent_" + str(getattr(story, "current_area_key", "") or "")):
+        return True   # (someone there lends you a ride on the water: Orre's Safari Zone, its fisherman's Wailmer - Safari S2, 12-14)
     if item in FIELD_BY_MOVE.get(str(story.get_current_region()).upper(), {}) and any(
             p and FIELD_BY_MOVE[str(story.get_current_region()).upper()][item] in [str(m).upper().replace("-", "_") for m in (getattr(p, "moves", None) or [])]
             for p in (story.player_team or [])):

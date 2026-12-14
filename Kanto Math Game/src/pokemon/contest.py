@@ -75,6 +75,10 @@ SPECIAL_RIBBONS = {"GORGEOUS": "Gorgeous Ribbon", "ROYAL": "Royal Ribbon", "GORG
 def ribbon_label(ribbon):
     if str(ribbon) in SPECIAL_RIBBONS:
         return SPECIAL_RIBBONS[str(ribbon)]
+    if str(ribbon).startswith("SC_"):   # (Sinnoh's Super Contest ribbons, G8: src/world/super_contest.py)
+        from src.world.super_contest import ribbon_name
+        _, category, rank = str(ribbon).split("_", 2)
+        return ribbon_name(category, rank)
     if "_" not in str(ribbon):
         return f"{str(ribbon).title()} Ribbon"
     category, rank = ribbon.split("_", 1)

@@ -77,7 +77,7 @@ class BagState(GameState):
     MEDICINE = tuple(itemlib.MEDICINE) + tuple(k for k in pplib.PP_ITEMS if not k.endswith("_BERRY"))
     BATTLE_ITEMS = ("DAMP_ROCK", "HEAT_ROCK", "SMOOTH_ROCK", "ICY_ROCK") + tuple(itemlib.BATTLE)
     # Usable from the Bag (anything else says there's no use for it right now).
-    USABLE_KEYS = ("TOWN_MAP", "JOHTO_MAP", "UNOWN_REPORT", "POFFIN_CASE", "BERRY_POUCH", "WEATHER_DIAL", "POKEBLOCK_KIT", "WAILMER_PAIL", "EON_FLUTE", "DOWSING_MACHINE", "BERRY_POTS", "SEAL_CASE")
+    USABLE_KEYS = ("TOWN_MAP", "JOHTO_MAP", "UNOWN_REPORT", "POFFIN_CASE", "BERRY_POUCH", "WEATHER_DIAL", "POKEBLOCK_KIT", "WAILMER_PAIL", "EON_FLUTE", "DOWSING_MACHINE", "BERRY_POTS", "SEAL_CASE", "POKEWALKER")
     USABLE_MEDICINE = ("POTION", "FULL_HEAL", "REVIVE", "RARE_CANDY")
     # Key items the games keep in the Items pocket (held / stones / fossils).
     ITEM_POCKET_KEYS = ("ITE", "_FOSSIL", "OLD_AMBER", "_ORB", "_DRIVE", "ROCKY_HELMET", "SOOTHE_BELL", "AMULET_COIN")
@@ -515,6 +515,11 @@ class BagState(GameState):
         if item_key == "SEAL_CASE" and self.context != "battle":   # (HGSS / DP: Seals on Ball Capsules - src/states/systems/ball_capsules.py, 12-14)
             from src.states.systems.ball_capsules import open_capsules
             open_capsules(self.game, self)
+            return
+
+        if item_key == "POKEWALKER" and self.context != "battle":   # (HGSS: a Pokemon on a Stroll, your steps - src/world/pokewalker.py, 12-14)
+            from src.world import pokewalker
+            pokewalker.open_walker(self.game, self)
             return
 
         if item_key == "BERRY_POTS" and self.context != "battle":   # (HGSS: four pots to grow Berries anywhere, 12-13)

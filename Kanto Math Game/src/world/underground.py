@@ -155,6 +155,30 @@ def draw(ds, screen, at):
             s = pygame.Surface((r.w, r.h), pygame.SRCALPHA)
             pygame.draw.circle(s, (255, 240, 160, a), (r.w // 2, r.h // 2 + r.h // 4), max(3, r.w // 5), 2)
             screen.blit(s, r.topleft)
+    pg = getattr(ds, "_ug_ping", None)   # (the radar's pulse: sparkles for a moment - part 5)
+    if pg and ms - pg[0] < PING_MS:
+        fade = 1.0 - (ms - pg[0]) / PING_MS
+        col = {"trap": (255, 255, 255), "sphere": (255, 210, 80), "wall": (255, 245, 150)}
+        for (x, y), what in pg[1]:
+            r = at(x, y)
+            if r.right < 0 or r.bottom < 0 or r.x > sw or r.y > sh:
+                continue
+            rad = max(4, int(r.w * 0.3))
+            s = pygame.Surface((rad * 4, rad * 4), pygame.SRCALPHA)
+            c = col[what] + (int(255 * fade),)
+            pygame.draw.line(s, c, (0, rad * 2), (rad * 4, rad * 2), 3)
+            pygame.draw.line(s, c, (rad * 2, 0), (rad * 2, rad * 4), 3)
+            pygame.draw.circle(s, c, (rad * 2, rad * 2), max(2, rad // 2))
+            screen.blit(s, s.get_rect(center=r.center))
+    from src.world import traps   # (your own traps: a small red cross where each is set, part 4)
+    for k, _kind in traps.placed(ds.game.story_manager):
+        x, y = (int(v) for v in k.split(","))
+        r = at(x, y)
+        if r.right < 0 or r.bottom < 0 or r.x > sw or r.y > sh:
+            continue
+        d = max(3, r.w // 6)
+        pygame.draw.line(screen, (200, 60, 60), (r.centerx - d, r.centery - d), (r.centerx + d, r.centery + d), 3)
+        pygame.draw.line(screen, (200, 60, 60), (r.centerx - d, r.centery + d), (r.centerx + d, r.centery - d), 3)
 
 
 # ---- G7 part 2 (12-14): the Explorer Kit. As in Platinum, use it anywhere outdoors in Sinnoh (from the Bag) and you go
@@ -310,29 +334,108 @@ def act(ds):
     px, py = ds.run.player
     t = (px + ds.facing[0], py + ds.facing[1])
     art = _map(ds)["art"]
+    radar = ("RADAR", lambda: ping(ds))   # (nothing to do ahead: the touch radar's pulse - part 5)
     if not (0 <= t[1] < len(art) and 0 <= t[0] < len(art[t[1]])) or art[t[1]][t[0]] != "." or not ds.run.floor.walkable(*t):
-        return None
+        return radar
+    from src.world import traps
+    kind, sph = hidden_at(ds, t)
+    if kind:   # (one of the day's buried traps, found: dig it up - before a sphere on the same spot, as Bulbapedia says)
+        def dig_trap():
+            if traps.dig_up(story, t):
+                traps.bag(story).append(kind)
+                ds.say([f"You dug up a {traps.name(kind)}!"])
+            else:
+                ds.say(["Your trap case is full. (You can carry 40.)"])
+        return "DIG UP", dig_trap
+    if sph:
+        def dig_sphere():
+            if spheres.add(story, *sph):
+                spheres.floor_taken(story).append([t[0], t[1]])
+                ds.say([f"You dug up a {spheres.name(*sph)}!"])
+            else:
+                ds.say(["Your sphere case is full. (You can carry 40.)"])
+        return "DIG UP", dig_sphere
+    if traps.mine_at(story, t):   # (your own trap there: take it back up - part 4)
+        return "TAKE TRAP", lambda: ds.say(traps.take_back(story, t) or ["There's nothing there."])
     if f"{t[0]},{t[1]}" in spheres.buried(story):
         return "DIG UP", lambda: ds.say(spheres.dig_up(story, t) or ["There's nothing buried here."])
-    if spheres.pouch(story):
+    if spheres.pouch(story) or traps.bag(story):
         return "BURY", lambda: _bury_pick(ds, t)
-    return None
+    return radar
+
+
+def _hidden(ds):
+    """The day's buried traps and floor spheres still in the ground: ({t: kind}, {t: [colour, size]})."""
+    from src.world import spheres, traps
+    art = _map(ds)["art"]
+    lab, size = _nets(art)
+    ok = lambda p: size.get(lab.get(p), 0) >= 1000
+    story = ds.game.story_manager
+    gone_t = {tuple(v) for v in traps.sprung(story)}
+    gone_s = {tuple(v) for v in spheres.floor_taken(story)}
+    return ({t: k for t, k in traps.spawned(UG, art, ok).items() if t not in gone_t},
+            {t: v for t, v in spheres.floor(UG, art, ok).items() if t not in gone_s})
+
+
+def hidden_at(ds, t):
+    tr, sp = _hidden(ds)
+    return tr.get(tuple(t)), sp.get(tuple(t))
+
+
+PING_R, PING_MAX, PING_MS = 5, 10, 2500
+
+
+def ping(ds):
+    """The touch radar (Bulbapedia): a pulse shows what's within about 5 tiles - white on the floor for a trap, gold for a
+    sphere, yellow in the walls for a dig spot - at most 10 sparkles, nearest first."""
+    import pygame
+    px, py = ds.run.player
+    tr, sp = _hidden(ds)
+    near = lambda t: (t[0] - px) ** 2 + (t[1] - py) ** 2 <= PING_R * PING_R
+    hits = [(t, "trap") for t in tr if near(t)] + [(t, "sphere") for t in sp if near(t)] + [(t, "wall") for t in open_spots(ds) if near(t)]
+    hits.sort(key=lambda h: (h[0][0] - px) ** 2 + (h[0][1] - py) ** 2)
+    ds._ug_ping = (pygame.time.get_ticks(), hits[:PING_MAX])
+    ds.flash(f"The radar pinged: {len(hits[:PING_MAX])} thing{'s' if len(hits[:PING_MAX]) != 1 else ''} nearby." if hits else "The radar pinged: nothing nearby.", 90)
 
 
 def _bury_pick(ds, t):
     from src.world import spheres
     from src.states.systems.pick_list import PickListState
     story = ds.game.story_manager
-    rows = [(spheres.name(c, s), i) for i, (c, s) in enumerate(spheres.pouch(story))]
+    from src.world import traps
+    rows = [(spheres.name(c, s), ("sphere", i)) for i, (c, s) in enumerate(spheres.pouch(story))]
+    rows += [(f"Set: {traps.name(k)}", ("trap", i)) for i, k in enumerate(traps.bag(story))]   # (a trap of yours: set it there - part 4)
 
-    def picked(i):
-        if i is not None:
-            ds.say(spheres.bury(story, t, i))
-    ds.game.change_state(PickListState(ds.game, ds, "BURY WHICH SPHERE?", rows, picked))
+    def picked(v):
+        if v is not None:
+            ds.say(spheres.bury(story, t, v[1]) if v[0] == "sphere" else traps.set_trap(story, t, v[1]))
+    ds.game.change_state(PickListState(ds.game, ds, "BURY WHAT?", rows, picked))
+
+
+def on_step(ds):
+    """Onto one of the day's buried traps (not your own): it springs, once a day (part 4, src/world/traps.py)."""
+    m = _map(ds)
+    if not m or getattr(ds.run, "index", 0) != 0:
+        return False
+    from src.world import traps
+    art = m["art"]
+    lab, size = _nets(art)
+    t = tuple(ds.run.player)
+    kind = traps.spawned(UG, art, lambda p: size.get(lab.get(p), 0) >= 1000).get(t)
+    done = traps.sprung(ds.game.story_manager)
+    if not kind or [t[0], t[1]] in done:
+        return False
+    done.append([t[0], t[1]])
+    ds.walk_goal = None
+    ds.say(traps.spring(ds, kind))
+    return True
 
 
 def event(state_, ev, lines, show):
-    """A treasure vendor ({"vendor": n}): a treasure from your Bag for a sphere."""
+    """A treasure vendor ({"vendor": n}): a treasure from your Bag for a sphere; a trap vendor ({"trap_vendor": n}): traps."""
+    _count_talk(state_.game.story_manager, ("p%d" % int(ev["trap_vendor"])) if ev.get("trap_vendor") is not None else ("t%d" % int(ev.get("vendor") or 0)))
+    if ev.get("trap_vendor") is not None:
+        return _trap_vendor(state_, int(ev["trap_vendor"]), show)
     from src.world import spheres
     from src.pokemon import forms
     from src.states.overworld.common import _say_then
@@ -352,6 +455,52 @@ def event(state_, ev, lines, show):
         if item:
             show(spheres.sell(story, item, n))
     _say_then(state_, head, lambda: game.change_state(PickListState(game, state_, "TRADE WHICH TREASURE?", rows, picked)))
+
+
+TALKED = "ug_talked_today"
+
+
+def _count_talk(story, who):
+    """Platinum counts talks with other players toward Spiritomb's 32 (Bulbapedia); alone there are none, so here each
+    vendor counts once a day - ours (part 5)."""
+    import datetime as _d
+    t = story.story_flags.get(TALKED)
+    today = _d.date.today().toordinal()
+    if not isinstance(t, dict) or t.get("day") != today:
+        t = story.story_flags[TALKED] = {"day": today, "who": []}
+    if who not in t["who"]:
+        t["who"].append(who)
+        talked(story)
+
+
+def _trap_vendor(state_, n, show):
+    """A trap vendor: BUY one of today's four traps with a sphere, or SELL one of yours for a sphere (part 4)."""
+    from src.world import spheres, traps
+    from src.states.overworld.common import _say_then
+    from src.states.systems.pick_list import PickListState
+    game, story = state_.game, state_.game.story_manager
+    head = ["Vendor: Traps! Want to trip up your friends? Today's stock changes every day."]
+
+    def pay(row):
+        kind, colour, size = row
+        can = traps.payers(story, colour, size)
+        if not can:
+            show([f"Vendor: The {traps.name(kind)} costs a {colour.title()} Sphere of {size} or bigger. You haven't one."])
+            return
+        game.change_state(PickListState(game, state_, "PAY WITH WHICH SPHERE?", [(spheres.name(*s), i) for i, s in can],
+                                        lambda i: i is not None and show(traps.buy(story, kind, i))))
+
+    def chose(what):
+        if what == "BUY":
+            rows = [(f"{traps.name(k)}: {c.title()} Sphere {s}+", [k, c, s]) for k, c, s in traps.stock(n)]
+            game.change_state(PickListState(game, state_, "BUY WHICH TRAP?", rows, lambda r: r and pay(r)))
+        elif what == "SELL":
+            rows = [(f"{traps.name(k)}: {spheres.name(*traps.sell_price(k))}", i) for i, k in enumerate(traps.bag(story))]
+            if not rows:
+                show(["Vendor: You've no traps to sell me."])
+                return
+            game.change_state(PickListState(game, state_, "SELL WHICH TRAP?", rows, lambda i: i is not None and show(traps.sell(story, i))))
+    _say_then(state_, head, lambda: game.change_state(PickListState(game, state_, "TRAP VENDOR", [("Buy", "BUY"), ("Sell", "SELL")], chose)))
 
 
 def _near_buried(story, key, art):

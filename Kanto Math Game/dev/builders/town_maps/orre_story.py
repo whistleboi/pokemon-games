@@ -1755,8 +1755,8 @@ NASCOUR_DOOR = {"trigger": {"zone": [8, 30, 13, 33]}, "condition": [OLD_SAVE, "n
                                     "???: ...A trainer, here? How quaint. The Mayor is a busy man. Don't keep him long."]},
                          {"as": 0, "lines": ["He walks past without another look."], "leave_path": [[11, 38]]}]}
 PYRITE_CHASE = {"trigger": "enter", "condition": ["orre_part2", "not:xd_pyrite_chase"], "flag": "xd_pyrite_chase",
-                "cast": [{"sheet": "orre_npc_cute_hair_girl.png", "from": [30, 78], "path": [[30, 84]], "stay": True,
-                          "lines": ["Girl: Stop following me! No pictures!"]},
+                "cast": [{"sheet": "orre_npc_cute_hair_girl.png", "from": [30, 78], "path": [[30, 84]], "stay": True, "look": [30, 81],
+                          "lines": ["Girl: Stop following me! No pictures!"]},   # ("look": XD Part 2's bike lands mid-town - the view pans south to them)
                          {"sheet": "orre_trainer_engineer.png", "from": [31, 76], "path": [[31, 83]], "stay": True, "concurrent": True,
                           "lines": ["Man with a camera: Just one shot! Hold still!"]},
                          {"as": 0, "lines": [], "leave_path": [[30, 86]]},
@@ -1891,6 +1891,74 @@ def _kaizo_room(n, who):
     return {"text": who, "action": "EVENT", "event": {"world": "orre_kaizo", "kaizo": "room", "room": n}}
 
 
+# Safari S1 (12-14): each Safari area's own wild Pokemon, the fan game's encounter table as it is ([species, form, chance, lo,
+# hi]; src/world/wild_tables.py). Floor: its ORRE_SAFARI_ZONE floor (towns.py). Kangaskid (Area 6) is the fan game's own
+# made-up Pokemon and is left out when that area comes.
+SAFARI_WILD = {
+    0: {"grass": [[23, 0, 10, 11, 14], [163, 0, 10, 11, 14], [56, 0, 10, 12, 15], [52, 0, 10, 12, 15], [29, 0, 10, 12, 15],
+                  [32, 0, 10, 12, 15], [43, 0, 10, 12, 15], [16, 0, 10, 11, 14], [261, 0, 10, 11, 14], [19, 0, 10, 11, 14],
+                  [161, 0, 10, 11, 14], [21, 0, 10, 11, 14], [276, 0, 10, 11, 14], [263, 0, 10, 11, 14]]},   # Area 1 (204)
+    # (Safari S2, 12-14)
+    2: {"grass": [[10, 0, 10, 11, 14], [314, 0, 10, 12, 15], [165, 0, 10, 11, 14], [290, 0, 10, 12, 15], [25, 0, 10, 11, 14],
+                  [204, 0, 10, 12, 15], [127, 0, 10, 12, 15], [123, 0, 10, 12, 15], [285, 0, 10, 12, 15], [167, 0, 10, 11, 14],
+                  [48, 0, 10, 11, 14], [313, 0, 10, 12, 15], [13, 0, 10, 11, 14], [265, 0, 10, 11, 14], [193, 0, 10, 12, 15]]},   # Area 2 (206)
+    3: {"surf": [[339, 0, 10, 14, 19], [318, 0, 10, 14, 19], [170, 0, 10, 14, 19], [147, 0, 10, 14, 19], [349, 0, 10, 14, 19],
+                 [118, 0, 10, 14, 19], [116, 0, 10, 14, 19], [370, 0, 10, 14, 19], [226, 0, 10, 14, 19], [211, 0, 10, 14, 19],
+                 [369, 0, 10, 14, 19], [223, 0, 10, 14, 19], [283, 0, 10, 14, 19], [72, 0, 10, 14, 19], [320, 0, 10, 14, 19],
+                 [278, 0, 10, 14, 19]]},   # Area 3 (207): its lake only
+    5: {"grass": [[351, 0, 10, 14, 16], [132, 0, 10, 14, 16], [352, 0, 10, 14, 16], [108, 0, 10, 14, 16], [327, 0, 10, 14, 16]]},   # Ruin (214)
+    6: {"grass": [[359, 0, 10, 14, 16], [228, 0, 10, 14, 16], [198, 0, 10, 14, 16]]},   # Ruin 2F (215)
+    7: {"grass": [[63, 0, 10, 14, 16], [358, 0, 10, 14, 16], [96, 0, 10, 14, 16], [203, 0, 10, 14, 16], [122, 0, 10, 14, 16],
+                  [177, 0, 10, 14, 16], [280, 0, 10, 14, 16], [325, 0, 10, 14, 16], [202, 0, 10, 14, 16]]},   # Ruin 3F (216)
+    8: {"grass": [[201, 0, 10, 10, 10]]},   # Ruin B1F (217): Unown
+    # (Safari S3, 12-14: the caves off Area 3; Seafoam Cave's Turban left out, made up)
+    9: {"grass": [[366, 0, 10, 14, 16], [341, 0, 10, 14, 16], [98, 0, 10, 14, 16], [270, 0, 10, 14, 16], [183, 0, 10, 14, 16], [60, 0, 10, 14, 16], [54, 0, 10, 14, 16], [90, 0, 10, 14, 16], [79, 0, 10, 14, 16], [120, 0, 10, 14, 16], [194, 0, 10, 14, 16]]},   # Seafoam Cave (209)
+    10: {"grass": [[225, 0, 10, 14, 16], [124, 0, 10, 14, 16], [86, 0, 10, 14, 16], [215, 0, 10, 14, 16], [361, 0, 10, 14, 16], [363, 0, 10, 14, 16], [220, 0, 10, 14, 16]]},   # Ice Cave (210)
+    11: {"grass": [[35, 0, 10, 14, 16], [104, 0, 10, 14, 16], [50, 0, 10, 14, 16], [206, 0, 10, 14, 16], [39, 0, 10, 14, 16], [246, 0, 10, 14, 16], [66, 0, 10, 14, 16], [46, 0, 10, 14, 16], [231, 0, 10, 14, 16], [111, 0, 10, 14, 16], [27, 0, 10, 14, 16], [213, 0, 10, 14, 16], [216, 0, 10, 14, 16], [41, 0, 10, 14, 16]]},   # Rock Cave (211)
+    12: {"grass": [[304, 0, 10, 14, 16], [343, 0, 10, 14, 16], [374, 0, 10, 14, 16], [337, 0, 10, 14, 16], [296, 0, 10, 14, 16], [303, 0, 10, 14, 16], [307, 0, 10, 14, 16], [338, 0, 10, 14, 16], [328, 0, 10, 14, 16], [293, 0, 10, 14, 16]]},   # Rock Cave 2F (212)
+    13: {"grass": [[222, 0, 10, 14, 16], [355, 0, 10, 14, 16], [92, 0, 10, 14, 16], [74, 0, 10, 14, 16], [200, 0, 10, 14, 16], [299, 0, 10, 14, 16], [95, 0, 10, 14, 16], [302, 0, 10, 14, 16], [353, 0, 10, 14, 16]]},   # Rock Cave B1F (213)
+    # (Safari S4, 12-14; Area 6's Kangaskid left out, made up)
+    14: {"grass": [[69, 0, 10, 14, 16], [331, 0, 10, 14, 16], [102, 0, 10, 14, 16], [187, 0, 10, 14, 16], [315, 0, 10, 14, 16], [273, 0, 10, 14, 16], [191, 0, 10, 14, 16], [114, 0, 10, 14, 16], [357, 0, 10, 14, 16]]},   # Area 4 (218)
+    16: {"grass": [[58, 0, 10, 14, 16], [77, 0, 10, 14, 16], [37, 0, 10, 14, 16]]},   # Area 5 (219)
+    17: {"grass": [[88, 0, 10, 14, 16], [316, 0, 10, 14, 16], [109, 0, 10, 14, 16], [126, 0, 10, 14, 16], [322, 0, 10, 14, 16], [336, 0, 10, 14, 16], [218, 0, 10, 14, 16], [324, 0, 10, 14, 16]]},   # Lava Cave (220)
+    18: {"grass": [[190, 0, 10, 14, 16], [113, 0, 10, 14, 16], [241, 0, 10, 14, 16], [300, 0, 10, 14, 16], [287, 0, 10, 14, 16], [235, 0, 10, 14, 16], [209, 0, 10, 14, 16], [234, 0, 10, 14, 16], [128, 0, 10, 14, 16], [335, 0, 10, 14, 16]]},   # Area 6 (221)
+    19: {"grass": [[125, 0, 10, 14, 16], [309, 0, 10, 14, 16], [81, 0, 10, 14, 16], [179, 0, 10, 14, 16], [312, 0, 10, 14, 16], [311, 0, 10, 14, 16], [100, 0, 10, 14, 16]]},   # Factory (222)
+    20: {"grass": [[371, 0, 10, 14, 16], [84, 0, 10, 14, 16], [83, 0, 10, 14, 16], [207, 0, 10, 14, 16], [227, 0, 10, 14, 16], [333, 0, 10, 14, 16]]},   # Area 7 (223)
+}
+SAFARI_ROOMS = (1, 4, 15)   # (+ S4: the Safari House)
+# (Area 3's lake in the fan game's own coordinates: its water tiles, terrain tag 7 - the same list as towns.py's "open" 3)
+SAFARI_LAKE = ([(x, y) for y, x0, x1 in ((8, 11, 40),) + tuple((y, 11, 41) for y in range(9, 17)) + ((22, 10, 41),)
+                + tuple((y, 9, 41) for y in range(23, 27)) for x in range(x0, x1 + 1)]
+               + [(x, y) for y in (17, 18) for x in list(range(11, 31)) + list(range(36, 42))]
+               + [(x, 19) for x in list(range(12, 31)) + list(range(36, 42))]
+               + [(x, 20) for x in list(range(19, 28)) + list(range(36, 42))] + [(x, 21) for x in range(36, 42)])   # (the Safari Shop, the Magikarp Shop: rooms - nothing wild, no loose items)
+
+
+def _safari(maps):
+    """Safari S1 (12-14): the Safari Zone's areas each with their own wild Pokemon; its shop is a room (nothing wild, no
+    loose items)."""
+    m = maps.get("ORRE_SAFARI_ZONE")
+    if not m:
+        return
+    for i, f in enumerate(m.get("floors", [])):
+        if i in SAFARI_WILD:
+            f["wild_tables"] = {"ALL": SAFARI_WILD[i]}
+    for i in SAFARI_ROOMS:
+        if i < len(m.get("floors", [])):
+            m["floors"][i]["indoors"] = True
+    fl = m.get("floors", [])
+    if len(fl) > 3:   # (S2: Area 3's lake, crossed on the fisherman's Wailmer - the fan game's water tiles, towns.py "open" 3)
+        a1 = (fl[0].get("links") or {}).get("50,16")   # (Area 1's east edge -> Area 3's west edge, fan (0, 16): the crop's corner)
+        if a1 and a1[0] == 3:
+            x0, y0 = -int(a1[1]), 16 - int(a1[2])
+            art = [list(r) for r in fl[3]["art"]]
+            for x, y in SAFARI_LAKE:
+                ax, ay = x - x0, y - y0
+                if 0 <= ay < len(art) and 0 <= ax < len(art[ay]) and art[ay][ax] == ".":
+                    art[ay][ax] = "o"
+            fl[3]["art"] = ["".join(r) for r in art]
+
+
 def _g7d(maps):
     """Canon gaps G7d (12-14): the Battle Tower's three arenas (towns.py ORRE_BATTLE_FRONTIER floors 12-14, the desks'
     "arena" events: src/world/orre_frontier.py). The Frontier's buildings and arenas are rooms: no loose items lying about
@@ -1978,6 +2046,7 @@ def apply(maps):
     _g7a(maps)
     _g7b(maps)
     _g7d(maps)
+    _safari(maps)
     _tournament(maps)   # (last: after every place has its people)
     _rematch_spots(maps)
     # Story rework L1 (Jordan 11-24): every town battle at Kanto's level caps for its stage (orre_levels.py; the disc

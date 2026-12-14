@@ -292,6 +292,24 @@ for _z, _what in (("R45", "Route 45's falls"), ("T25", "Goldenrod's fountain and
 _sc = live3d.Scene(os.path.join("assets", "3d", "johto", "T21PC0101.npz"))
 check(not _sc.__dict__.get("_anim"), "...a place with none (Cherrygrove's Center) has no moving parts")
 
+print("4d) props whose joints move, as SoulSilver plays them (12-14; j_anims.joint_frames: windmills, signs, the yacht, the engine)")
+for _z, _what in (("T20", "New Bark's windmill turns"), ("T21", "Cherrygrove's shop sign swings"), ("T26", "Olivine's signs swing and its yacht rocks"),
+                  ("P01R0307", "the S.S. Aqua's engine runs"), ("D15R0101", "Sprout Tower's pillar sways")):
+    _p = os.path.join("assets", "3d", "johto", _z + ".npz")
+    _d = _np.load(_p)
+    _ids = [k[2:] for k in _d.files if k.startswith("tm")]
+    _sc = live3d.Scene(_p)
+    _c = _d["v" + _ids[0]][:3, :3].mean(0) if _ids else _np.zeros(3)
+    _cam = live3d.follow(float(_c[0]), float(_c[1]), float(_c[2]), 35.0, 6.0, 0.0, 40.0)
+    _a = pygame.surfarray.array3d(_sc.render((240, 180), dict(_cam, t=0.0))).astype(int)
+    _changed = max(int((_np.abs(pygame.surfarray.array3d(_sc.render((240, 180), dict(_cam, t=_k / 30 + 1e-3))).astype(int) - _a).sum(2) > 12).sum())
+                   for _k in (5, 15, 30, 60))
+    _still = all(_np.isfinite(_d["tm" + i]).all() and abs(_np.linalg.det(_d["tm" + i][0, :9].reshape(3, 3).astype(float))) > 0.2 for i in _ids)
+    check(len(_ids) and _still and _changed > 20, f"{_what} ({len(_ids)} jointed parts in {_z}; {_changed} pixels change in a moment)")
+    if _z == "T20":
+        for _k in (0, 4):
+            pygame.image.save(_sc.render((480, 360), dict(_cam, t=_k / 30)), f"dev/checks/out/johto_props_windmill{_k}.png")
+
 print("5) the checks-only switch off: New Bark still loads and draws (its flat picture is gone, Jordan 11-24: 3D only)")
 g.live3d = False
 t = town("NEW_BARK_TOWN"); t.draw()
