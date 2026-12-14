@@ -1413,7 +1413,7 @@ class WalkTownState(TownWalkUps, CityState):
                 return self.flash("The gate won't turn that way.", 80)
         if self._game_machine(to):   # (a Game Corner's machines: walk up to one and play, 11-22; before the level edge, the
             self.walk_goal = None      #  machine's top stands higher than the floor)
-            return self._play_machine()
+            return self._play_machine(to)
         if self._level_edge(tuple(self.player), tuple(to)):   # (a drop between two levels: no stepping off it, as in Black 2)
             self.walk_goal = None
             return
@@ -1712,13 +1712,13 @@ class WalkTownState(TownWalkUps, CityState):
             down += 1
         return up + down + 1 >= 3
 
-    def _play_machine(self):
+    def _play_machine(self, tile=None):
         """A Game Corner machine: Voltorb Flip, HeartGold and SoulSilver's game (Celadon's walk-in floor has its slots;
         Veilstone's are Platinum's Clefairy slots: game_corner.MACHINES)."""
         if self.game.story_manager.inventory.get("COIN_CASE", 0) <= 0:
             return self.show_message(["The machine needs coins. You'll want a Coin Case to hold them."])
         from src.states.game_corner import machine_state
-        self.game.change_state(machine_state(self.game, self))
+        self.game.change_state(machine_state(self.game, self, tile=tile))   # (the tile: Mauville's roulette tables, 12-14)
 
     def _read_plain(self, spot):
         from src.states.overworld.common import _fill_names

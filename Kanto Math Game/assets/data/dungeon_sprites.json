@@ -40132,6 +40132,24 @@
     },
     "JUBILIFE_CITY:Jubilife TV man": {
       "sheet": "pt_cameraman.png"
+    },
+    "MAUVILLE_CITY:Bard": {
+      "sheet": "em_66.png"
+    },
+    "MAUVILLE_CITY:Hipster": {
+      "sheet": "em_189.png"
+    },
+    "MAUVILLE_CITY:Trader": {
+      "sheet": "em_190.png"
+    },
+    "MAUVILLE_CITY:Storyteller": {
+      "sheet": "em_190.png"
+    },
+    "MAUVILLE_CITY:Giddy": {
+      "sheet": "em_189.png"
+    },
+    "FALLARBOR_TOWN:Meteorite": {
+      "item": "METEORITE"
     }
   },
   "townsperson": "NPC 17.png",
