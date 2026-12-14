@@ -375027,7 +375027,8 @@
        11
       ]
      }
-    ]
+    ],
+    "indoors": true
    },
    {
     "art": [
@@ -375080,7 +375081,8 @@
        10
       ]
      }
-    ]
+    ],
+    "indoors": true
    },
    {
     "art": [
@@ -375143,7 +375145,8 @@
        15
       ]
      }
-    ]
+    ],
+    "indoors": true
    },
    {
     "art": [
@@ -375991,6 +375994,171 @@
      }
     ],
     "surface": 10
+   },
+   {
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     ".ccccccccc.c",
+     ".....c.....c",
+     "c..c...c..cc",
+     "N..........c",
+     "1.........Nc",
+     "...........c",
+     "c..c...c..cc",
+     ".....c.....c",
+     "cccccccccccc"
+    ],
+    "exits": {},
+    "links": {
+     "0,6": [
+      3,
+      18,
+      4
+     ]
+    },
+    "parts": true,
+    "people": [
+     "ARENA REFEREE (ENDLESS)",
+     "ENDLESS CHALLENGER"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/12.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/12.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       12,
+       11
+      ]
+     }
+    ],
+    "indoors": true
+   },
+   {
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     ".ccccccccc.c",
+     ".....c.....c",
+     "c..c...c..cc",
+     "N..........c",
+     "1.........Nc",
+     "...........c",
+     "c..c...c..cc",
+     ".....c.....c",
+     "cccccccccccc"
+    ],
+    "exits": {},
+    "links": {
+     "0,6": [
+      3,
+      25,
+      4
+     ]
+    },
+    "parts": true,
+    "people": [
+     "ARENA REFEREE (LITTLE CUP)",
+     "LITTLE CUP CHALLENGER"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/13.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/13.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       12,
+       11
+      ]
+     }
+    ],
+    "indoors": true
+   },
+   {
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     ".ccccccccc.c",
+     ".....c.....c",
+     "c..c...c..cc",
+     "N..........c",
+     "1.........Nc",
+     "...........c",
+     "c..c...c..cc",
+     ".....c.....c",
+     "cccccccccccc"
+    ],
+    "exits": {},
+    "links": {
+     "0,6": [
+      3,
+      11,
+      4
+     ]
+    },
+    "parts": true,
+    "people": [
+     "ARENA REFEREE (2-ON-2)",
+     "2-ON-2 CHALLENGER"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/243.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/243.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       12,
+       11
+      ]
+     }
+    ],
+    "indoors": true
    }
   ],
   "floor_names": [
@@ -376005,7 +376173,10 @@
    "Kaizo Room 4",
    "Kaizo Room 5",
    "Kaizo Room 6",
-   "Kaizo Room 6 (underwater)"
+   "Kaizo Room 6 (underwater)",
+   "Infinity Arena",
+   "Little Cup Arena",
+   "2-on-2 Arena"
   ],
   "figure_floors": {
    "Ace Trainer": 0,
@@ -376026,7 +376197,13 @@
    "FISHERMAN HIDEZ": 7,
    "HIKER MANNI": 8,
    "PSYCHIC TEL": 9,
-   "COOLTRAINER CHAZ": 10
+   "COOLTRAINER CHAZ": 10,
+   "ARENA REFEREE (ENDLESS)": 12,
+   "ENDLESS CHALLENGER": 12,
+   "ARENA REFEREE (LITTLE CUP)": 13,
+   "LITTLE CUP CHALLENGER": 13,
+   "ARENA REFEREE (2-ON-2)": 14,
+   "2-ON-2 CHALLENGER": 14
   },
   "theme": "tunnel"
  },
