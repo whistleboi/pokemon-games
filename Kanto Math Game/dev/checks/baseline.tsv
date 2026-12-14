@@ -50,7 +50,7 @@ dungeon	108	2026-11-24
 dungeon_johto	171	2026-11-24
 dungeon_kanto	70	2026-12-09
 eight_ways	15	2026-12-06
-events	113	2026-12-13
+events	111	2026-12-13
 exp_mode	8	2026-11-24
 faces	8	2026-11-24
 flyrule	10	2026-11-24
@@ -185,7 +185,7 @@ orre_gates	425	2026-11-29
 orre_maps	141	2026-11-24
 orre_pilot	48	2026-11-24
 orre_r6	22	2026-11-29
-orre_recheck	89	2026-12-13
+orre_recheck	102	2026-12-13
 orre_shadow_parity	20	2026-11-24
 orre_shadows	13	2026-11-24
 orre_story	71	2026-11-24

@@ -382,7 +382,7 @@ def settle(limit=9000):
             if isinstance(st, TrainerBattleState):
                 _win(st)
                 continue
-            if type(st).__name__ in ("HallOfFameState", "IntroSpeechState"):   # (11-19: the Hall of Fame / the opening talk - tap on, as a player does)
+            if type(st).__name__ in ("HallOfFameState", "IntroSpeechState", "TimeCardState"):   # (11-19: the Hall of Fame / the opening talk / G5 the five-years card - tap on)
                 if not STATE.get("hof_seen") and type(st).__name__ == "HallOfFameState":
                     STATE["hof_seen"] = True
                     _say("[Hall of Fame: the team shown, Mom's call]")
