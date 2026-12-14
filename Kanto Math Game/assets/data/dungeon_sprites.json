@@ -3624,6 +3624,7 @@
       "sheet": "pd_clive_violet.png",
       "own": true
     },
+    "UNDERDEPTHS_LOWER:Professor": {"sheet": "pd_turo.png", "own": true},
     "AETHER_PARADISE:Aether Branch Chief Faba": {
       "sheet": "al_faba.png"
     },

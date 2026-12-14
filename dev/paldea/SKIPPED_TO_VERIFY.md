@@ -929,16 +929,37 @@ Still to verify:
 - The Scarlet Book (Violet Book) is a key item (Bulbapedia's Scarlet Book page):
   - Arven gives it at Station No. 2's lock.
   - It goes into the time machine at the pedestal (taken from the Bag).
-  - Not built: the Indigo Disk's second copy from Sada (after Terapagos), and the copy on the Academy's reception shelf.
+  - (Built in batch 5: the second copy from the Professor, and the Entrance Hall shelf.)
 - Station No. 4 (IGN: through the underground, and wrecked, so nothing guards it):
   - Coming up to its door in the Depths, the four of you see it wrecked (a scene: pd_zero_st4_seen). The Journal has a step for it.
   - The station looks like the others: no wrecked model.
-  - Not built: every station's warp panel (Scarlet's warp to the Zero Gate and the other stations) and the stations' journals.
+  - (Built in batch 5: the warp panels and journals.)
 - The Loyal Three Monument breaking (Bulbapedia's Loyalty Plaza page; the words our own):
   - After Kieran's battle, he strikes the fencepost (a purple mist) and hands back the mask before running home.
   - The monument rumbles, the screen shakes, a pillar of purple light, and the Loyal Three stand on its stones.
   - Carmine runs up, and they race off east towards Kitakami Hall.
-  - Ours: the monument's spot (two tiles above Kieran's), the pillar told in a line (no light effect drawn), and the broken monument isn't drawn (no rubble picture). Its repair after the story (the caretaker's Hurray! emote) is not built.
+  - (Batch 5: the monument placed from the file, its rubble drawn, and its repair built.)
 - Still on the list:
   - Booster Energy: needs Protosynthesis and Quark Drive in battle (abilities.json has them; the battle doesn't use them). Scarlet has one in the Zero Lab's hall (IGN), and wild Paradox Pokemon hold it (5%). Asked of region/systems through 12. Paldea.
   - The schoolyard at night: night_tint draws outdoors only (tint_for returns None in a room) and game_clock.py has no part-of-day rules in this base yet. Asked of region/systems: a rule that can name rooms.
+
+## F12 batch 5 (12-14, paldea-2): the rest of F12, as in Scarlet
+- The Loyal Three Monument (12. Paldea's look at batch 4's pictures: the camera faced a bare cliff):
+  - Placed from Scarlet's file now: the monument is the plaza's own model (objects_un_dlc1_slplaza01, at 938.4, -593.5 m), and Kieran and Carmine stand where the file puts them. The old spot came from the orienteering signpost, 40 tiles west.
+  - The monument is drawn whole, as rubble after the Loyal Three wake, and whole again once rebuilt. These are three bars with the model's parts: assets/3d/unova/prop_sv_loyal_monument.npz (parts 0-5) and prop_sv_loyal_rubble.npz (parts 6-10), made by monument_props.py in the scratchpad from the file's model.
+  - Broken in the scene itself, when the ground shakes (a cast "set_flag": pd_kt_monument_broken; a small addition to src/dungeon/npc.py).
+  - The repair (Bulbapedia's Caretaker and Loyalty Plaza pages): once Ogerpon is caught, the caretaker at Kitakami Hall runs the "We Love Loyalty Plaza" drive. You give $10,000 or $100,000 at a time, with a Pretty Feather per $10,000. At $1,000,000 it is rebuilt, and the caretaker waits at the plaza to show you (src/world/kitakami_drive.py).
+  - To verify: Scarlet's Hurray! emote and the Flashy Festival Jinbei aren't given (no emotes or clothes here); the caretaker just says "Hurray!". The pillar of light is told in a line.
+  - To verify: Mochi Mayhem's scenes at the plaza still use the old signpost spot (M_PLAZA = K_SIGN_1), 40 tiles west of the monument.
+- Nemona in the dorm (12. Paldea's look): after Victory Road she's in your room at the door for her lines ("rivals for real"), then leaves; you flop onto the bed.
+- Area Zero's research stations (Bulbapedia's Area Zero and "Area Zero journals" pages; the journals' words our own, shortened):
+  - Each station's warp panel (the hex pad in the middle of the floor): to the Zero Gate, or to any station whose lock you've opened. You land on the pad's south side. travel_choices' "land_floor" may now name a room (common.py and dungeon.py: a room becomes a floor of a route map).
+  - Two journals on each station's desk, either side of the terminal: the Professor's diary. Stations 3 and 4 differ by version (Koraidon or Miraidon; "that man" or "that woman").
+  - To verify: the Zero Lab's own note (the Poke Ball lock system) isn't placed. Station No. 4 still has no wrecked model.
+- The second book copies (Bulbapedia's Scarlet Book page):
+  - Briar's book is a key item now (BRIARS_BOOK), given in Classroom 1-4.
+  - The AI Professor waits by the big pool in the lower Underdepths, trades you the second Scarlet Book (Violet Book) for Briar's book, and stays to read it.
+  - With it in your Bag, Arven in the Cafeteria has a short talk about it. Bulbapedia says only "at Naranja Academy"; the Cafeteria is our pick, where he first meets you.
+  - The Entrance Hall's copy is on the shelf just right of the front doors: its pages are Bulbapedia's chapters, shortened and in our own words.
+  - To verify: the Professor's spot (open floor on the big pool's east shore, near the way to the crystal chamber) is ours. Scarlet's Crystal Pool is a cave lake; check its picture.
+- F12 is then complete, apart from the two Systems waits below (both still on the list: Booster Energy, and the schoolyard at night).

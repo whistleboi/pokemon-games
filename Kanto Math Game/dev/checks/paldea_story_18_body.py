@@ -166,6 +166,23 @@ for _ in range(6):
         break
 check(flags.get("pd_zero_st4_seen") and "tore through" in heard().lower(), f"Station No. 4 wrecked: your friends see it {said[:2]}")
 station(4, ZD, None, 0, 0, "")
+said.clear()   # (F12 12-14, as in Scarlet: each station's journals on the desk, and its warp panel - to any station unlocked)
+st = town(ZD, (16, 6), room="station4"); settle(20)
+_jk = next((k for k, o in st.people.items() if k == (16, 5)), None)
+if _jk:
+    st._talk(_jk); settle(100)
+check(_jk and "aggressive" in heard().lower(), f"Station No. 4's journal: the second {MINE['book'].split()[0]} Paradox {said[-1:]}")
+st = town(ZD, (14, 10), room="station4"); settle(20)
+_pk = (14, 9) if (14, 9) in st.people else None
+if _pk:
+    st._talk(_pk); settle(100)
+check(_pk and picks("@Research Station No. 1"), "the warp panel: to Research Station No. 1")
+settle(300)
+_cur = g.current_state
+_fl = ((getattr(_cur, "recipe", None) or {}).get("art") or {}).get("room_floors") or {}   # (a route's rooms are floors of it)
+_at = (getattr(_cur, "area_key", None), getattr(getattr(_cur, "run", None), "index", None), getattr(getattr(_cur, "run", None), "player", None))
+check(_at[0] == ZU and _fl.get("station1") is not None and _at[1] == _fl["station1"] and tuple(_at[2]) == (14, 13),
+      f"warped to Station No. 1, by its pad ({_at}, {_fl})")
 lap("Station 4")
 
 print("63) the Zero Lab's door: the Paradox Pokemon; into the lab")

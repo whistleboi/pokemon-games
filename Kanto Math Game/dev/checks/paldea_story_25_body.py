@@ -111,6 +111,35 @@ check(flags.get("pd_kt_carmine4"), "Carmine beaten")
 st = town(MT, open_tile(MT)); settle(250)
 check(flags.get("pd_kt_done"), f"the crowd at the Community Center: The Teal Mask's end {said[-2:]}")
 lap("Carmine + end")
+
+print("91b) the \"We Love Loyalty Plaza\" drive (F12 12-14): the caretaker collects, the monument is rebuilt")
+_keep = (story.money, story.inventory.get("PRETTY_WING", 0), {f: flags.get(f) for f in ("pd_kt_drive", "pd_kt_drive_met",
+         "pd_kt_monument_fixed", "pd_kt_monument_seen")})
+_rub = [b for b in _tm[AH].get("barred") or [] if str(b.get("look", "")).endswith("loyal_rubble")]
+check(len(_rub) == 1 and _rub[0].get("when") == {"condition": ["pd_kt_monument_broken"]} and flags.get("pd_kt_monument_broken"),
+      "the monument lies in rubble after the Loyal Three wake")
+story.money = 1500000
+check(talk_to("KITAKAMI_HALL", "Caretaker") and picks(100000) and flags.get("pd_kt_drive") == 100000
+      and story.inventory.get("PRETTY_WING", 0) == _keep[1] + 10, f"the caretaker's drive: $100,000 given, 10 Pretty Feathers {said[-2:]}")
+for _ in range(9):
+    settle(100); talk_to("KITAKAMI_HALL", "Caretaker"); picks(100000)
+settle(200)
+check(flags.get("pd_kt_monument_fixed") and story.money == 500000 and "contractor" in heard().lower(),
+      f"$1,000,000 reached: the monument rebuilt {said[-2:]}")
+said.clear()
+st = town(AH, zone_tile(AH, "pd_kt_monument_fixed")); settle(1)
+for _ in range(8):
+    settle(150)
+    if flags.get("pd_kt_monument_seen") and not _busy(g.current_state):
+        break
+check(flags.get("pd_kt_monument_seen") and "hurray" in heard().lower(), f"the caretaker at the rebuilt monument {said[-2:]}")
+story.money, story.inventory["PRETTY_WING"] = _keep[0], _keep[1]
+for _f, _v in _keep[2].items():   # (the save goes on as it was: the drive is the player's own to give to)
+    if _v is None:
+        flags.pop(_f, None)
+    else:
+        flags[_f] = _v
+lap("the drive")
 gs_write_save(25)
 if not GS_MAKING:
     print(f"##### {len(fails)} failures")
