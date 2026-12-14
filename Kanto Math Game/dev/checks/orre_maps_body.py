@@ -1625,5 +1625,25 @@ g.change_state(d)
 check(all(_p1.values()) and len(_p1) == 7, f"P1: Pyrite's stronger teams after Dakim - the Building's and Cave's trainers, same "
       f"spots, the disc's second sets {_p1}")
 
+# ---- W1 (12-14): the Poke Spots' wild Pokemon at XD's own levels (Jordan: "XD's own") - each snack visitor at its band
+from src.world import poke_snacks as _psn
+_W1 = {"ORRE_POKE_SPOTS": {27: (10, 23), 207: (10, 20), 328: (10, 20)},
+       "OASIS_POKE_SPOT": {187: (10, 20), 231: (10, 20), 283: (10, 20)},
+       "CAVE_POKE_SPOT": {41: (10, 21), 304: (10, 21), 194: (10, 21)}}
+_w1 = {}
+for _spot, _bands in _W1.items():
+    for _pid, (_lo, _hi) in _bands.items():
+        _lv = set()
+        for _ in range(60):
+            _psn.trays(story)[_spot]["visitor"] = {"id": _pid, "kind": "wild"}
+            _m = _psn.visitor_mon(g, _spot)
+            _lv.add(_m.level if _m is not None and _m.id == _pid else -1)
+        _w1[f"{_spot} {_pid}"] = (min(_lv), max(_lv))
+    _psn.trays(story)[_spot]["visitor"] = None
+_bad = {k: v for k, v in _w1.items() if not (_W1[k.split()[0]][int(k.split()[1])][0] <= v[0] and
+                                              v[1] <= _W1[k.split()[0]][int(k.split()[1])][1] and v[1] - v[0] >= 5)}
+check(not _bad and len(_w1) == 9, f"W1: the Poke Spots' snack visitors at XD's own levels (Rock 10-23 / 10-20, Oasis 10-20, "
+      f"Cave 10-21) {_bad or _w1}")
+
 g.walk_towns = False
 print(f"##### {fails} failures")
