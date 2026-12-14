@@ -84,8 +84,10 @@ check(pay is not None and _fr.RULE_OF.get("sfactory") == "factory" and _fr.RULE_
       "Sinnoh's Factory battles by the Factory's rules (Johto's keeps its own)")
 seen, intro = run_counter(t, pay)
 _room = seen.pop(0) if seen and seen[0][0] == "WHICH BATTLES?" else None
-check(_room is not None and [r.split(" -")[0] for r in _room[1]] == ["Single Battles", "Double Battles"],
-      f"the Factory attendant asks: Single or Double Battles (G9-6) ({_room})")
+_lvl = seen.pop(0) if seen and seen[0][0] == "WHICH LEVEL?" else None
+check(_room is not None and _room[1] == ["Single Battles", "Double Battles"] and _lvl is not None
+      and [r.split(" -")[0] for r in _lvl[1]] == ["Level 50", "Open Level"],
+      f"the Factory attendant asks: Single or Double Battles (G9-6), then Level 50 or Open Level (leftovers d) ({_room}, {_lvl})")
 rent = story.story_flags.get("frontier_sfactory_rentals") or []
 check(len(seen) == 3 and len(seen[0][1]) == 6 and len(seen[2][1]) == 4 and len(rent) == 3,
       f"choose 3 of the 6 rentals offered ({rent})")
@@ -361,16 +363,16 @@ _room2 = []
 
 def _fd_pick(cur):
     rows = [c[1] if isinstance(c, tuple) else c for c in cur.choices]
-    want = _room2.pop(0) if _room2 and cur.title == "WHICH BATTLES?" else None
+    want = _room2.pop(0) if _room2 and cur.title in ("WHICH BATTLES?", "WHICH LEVEL?") else None
     return want if want in rows else rows[0]
 
 
-_room2[:] = ["sfactory_double"]
+_room2[:] = ["double", "sfactory_double"]
 t, pay = attendant("sfactory")
 seen, intro = run_counter(t, pay, _fd_pick)
 b = intro.next_state if intro else None
 _dr = story.story_flags.get("frontier_sfactory_double_rentals") or []
-check([s[0] for s in seen][:4] == ["WHICH BATTLES?", "RENTAL 1 OF 3", "RENTAL 2 OF 3", "RENTAL 3 OF 3"] and len(seen[1][1]) == 6 and len(_dr) == 3,
+check([s[0] for s in seen][:5] == ["WHICH BATTLES?", "WHICH LEVEL?", "RENTAL 1 OF 3", "RENTAL 2 OF 3", "RENTAL 3 OF 3"] and len(seen[2][1]) == 6 and len(_dr) == 3,
       f"Double Battles: choose 3 of the 6 rentals offered ({_dr})")
 check(b is not None and "Double" in type(b).__name__ and [p.id for p in story.player_team if p] == _dr
       and len([p for p in b.opponent_team if p]) == 3 and {p.level for p in story.player_team if p} | {p.level for p in b.opponent_team} == {50}
@@ -381,15 +383,40 @@ if b:
 check([p.id for p in story.player_team] == _own and _fr.wins(g, "sfactory_double") == 1 and _fr.goal(g, "sfactory_double") > 10 ** 6
       and story.story_flags.get("frontier_sfactory_double_swap"),
       "a win: your own team back, the Double streak at 1 (endless - Thorton battles in the Singles only), a swap offered next time")
-_room2[:] = ["sfactory_double"]
+_room2[:] = ["double", "sfactory_double"]
 seen, intro = run_counter(t, pay, _fd_pick)
 b = intro.next_state if intro else None
-check([s[0] for s in seen][:2] == ["WHICH BATTLES?", "TAKE WHICH? (CANCEL: KEEP YOURS)"] and b is not None,
+check([s[0] for s in seen][:3] == ["WHICH BATTLES?", "WHICH LEVEL?", "TAKE WHICH? (CANCEL: KEEP YOURS)"] and b is not None,
       f"the next Double battle: the swap, as in the Singles ({[s[0] for s in seen]})")
 if b:
     b.player_won = False; b.continue_after_starter_loss(); frames(1); tap(g.current_state)
 check(_fr.wins(g, "sfactory_double") == 0 and not story.story_flags.get("frontier_sfactory_double_rentals") and [p.id for p in story.player_team] == _own,
       "a loss: the streak over, the rentals handed back")
+for _k in [k for k in story.story_flags if k.startswith("frontier_sfactory")]:
+    story.story_flags.pop(_k)
+
+print("Leftovers (d): the Factory's Open Level - Lv 100, its own streaks, Thorton in the Open singles")
+for _p in story.player_team:
+    _p.heal_full()
+for _kind, _fac in (("single", "sfactory_open"), ("double", "sfactory_double_open")):
+    _room2[:] = [_kind, _fac]
+    t, pay = attendant("sfactory")
+    seen, intro = run_counter(t, pay, _fd_pick)
+    b = intro.next_state if intro else None
+    _or = story.story_flags.get(f"frontier_{_fac}_rentals") or []
+    _lvs = ({p.level for p in story.player_team if p} | {p.level for p in b.opponent_team if p}) if b else set()
+    check(b is not None and len(_or) == 3 and [p.id for p in story.player_team if p] == _or and _lvs == {100}
+          and ("Double" in type(b).__name__) == (_kind == "double") and not story.story_flags.get("frontier_sfactory_rentals"),
+          f"{_fr.NAMES[_fac]}: three rentals, every Pokemon Lv 100, its own streak ({_lvs}, {type(b).__name__ if b else None})")
+    if b:
+        b.player_won = True; b.exit_battle(); frames(1); tap(g.current_state)
+    check([p.id for p in story.player_team] == _own and _fr.wins(g, _fac) == 1 and _fr.wins(g, "sfactory") == 0
+          and (_fr.goal(g, _fac) > 10 ** 6) == (_kind == "double"),
+          f"{_fr.NAMES[_fac]}: a win counts there only ({_fr.wins(g, _fac)}; Thorton {'never' if _kind == 'double' else 'at ' + str(_fr.goal(g, _fac))})")
+story.story_flags["frontier_sfactory_open_wins"] = _fr.goal(g, "sfactory_open")
+_th = _fr.next_trainer(g, "sfactory_open")
+check("Thorton" in _th["name"] and set(_th.get("levels") or []) == {100} and (_th.get("battle_options") or {}).get("flat_level") == 100,
+      f"the Open Level's Thorton battles at Lv 100 ({_th['name']}, {_th.get('levels')})")
 for _k in [k for k in story.story_flags if k.startswith("frontier_sfactory")]:
     story.story_flags.pop(_k)
 

@@ -70,12 +70,15 @@ def next_trainer(game, fac):
         info = _trainer(game, fac, 4)
         info["double"] = True
         return info
-    if fac == "sfactory_double":   # (G9-6: the Factory's Double Battles - rentals, Lv 50, the beaten team kept for a swap)
-        from src.world import frontier, frontier_rules
+    if fac in ("sfactory_double", "sfactory_double_open"):   # (G9-6: the Factory's Double Battles - rentals, Lv 50 (the Open
+        from src.world import frontier, frontier_rules         #  Level: Lv 100, its strongest sets), the beaten team kept for a swap)
+        lv = frontier.SINNOH_FACTORY_OPEN if fac.endswith("_open") else FACTORY_LEVEL
         info = _trainer(game, fac, 3)
+        if fac.endswith("_open"):
+            info["team"] = frontier._team(game, frontier._groups(game, fac), 3, fac=fac)
         info["double"] = True
-        info["levels"] = [FACTORY_LEVEL] * 3
-        info["battle_options"] = dict(frontier.RULES["factory"], double=True, flat_level=FACTORY_LEVEL,
+        info["levels"] = [lv] * 3
+        info["battle_options"] = dict(frontier.RULES["factory"], double=True, flat_level=lv,
                                       rental=frontier_rules.rentals(game, fac))
         _f(game)[f"frontier_{fac}_foe_next"] = list(info["team"])
         return info
@@ -94,20 +97,29 @@ def rule_problem(game, fac):
 
 # ---------------------------------------------------------------- the Factory's attendant (G9-6): Single or Double
 def factory_counter(state, game, then, rest):
-    """Single (the streak to Thorton: rest() - the usual rental counter) or Double Battles (their own streak)."""
+    """Single (the streak to Thorton: rest() - the usual rental counter) or Double Battles (their own streak), then Level 50
+    or Open Level (Lv 100, its own streak - leftovers (d), 12-14), as Platinum's attendant asks."""
     from src.states.systems.pick_list import PickListState
     from src.world import frontier
 
-    def chose(fac):
+    def row(fac, label):
+        w = frontier.wins(game, fac)
+        return (f"{label}{f' - {w} win streak' if w else ''}", fac)
+
+    def level(fac):
         if fac is None:
             return
         if fac == "sfactory":
             return rest() or then()
-        return state.action_frontier({"facility": "sfactory_double"})
-    rows = []
-    for fac, label in (("sfactory", "Single Battles"), ("sfactory_double", "Double Battles")):
-        w = frontier.wins(game, fac)
-        rows.append((f"{label}{f' - {w} win streak' if w else ''}", fac))
+        return state.action_frontier({"facility": fac})
+
+    def chose(kind):
+        if kind is None:
+            return
+        base = "sfactory" if kind == "single" else "sfactory_double"
+        game.change_state(PickListState(game, game.current_state, "WHICH LEVEL?",
+                                        [row(base, "Level 50"), row(base + "_open", "Open Level - Lv 100")], level))
+    rows = [("Single Battles", "single"), ("Double Battles", "double")]
     game.change_state(PickListState(game, game.current_state, "WHICH BATTLES?", rows, chose))
     return True
 

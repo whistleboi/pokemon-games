@@ -935,7 +935,7 @@ _rule_problem_before_stower = rule_problem
 
 
 def next_trainer(game, fac):
-    if fac in ("stower_double", "stower_multi", "sfactory_double"):
+    if fac in ("stower_double", "stower_multi", "sfactory_double", "sfactory_double_open"):
         from src.world import frontier_tower
         return frontier_tower.next_trainer(game, fac)
     return _next_trainer_before_stower(game, fac)
@@ -946,3 +946,36 @@ def rule_problem(game, fac):
         from src.world import frontier_tower
         return frontier_tower.rule_problem(game, fac)
     return _rule_problem_before_stower(game, fac)
+
+
+# Sinnoh G9 leftovers (d), 12-14: the Factory's Open Level, as Platinum's (Bulbapedia, Battle Factory (Generation IV)) - Single
+# and Double Battles both have a Level 50 and an Open Level challenge, each its own streak; in the Open Level every rental and
+# every foe is Lv 100 and the sets run three rounds ahead. Thorton waits in the Open singles too; the Open doubles are endless,
+# as the Lv 50 ones. (Platinum's other facilities have no Open Level: the Tower, Castle and Arcade are Lv 50, the Hall by Rank.)
+SINNOH_FACTORY_OPEN = 100
+ENDLESS["sfactory_double_open"] = (3, SINNOH_FACTORY_OPEN, True)
+NAMES.update({"sfactory_open": "Battle Factory's Open Level", "sfactory_double_open": "Battle Factory's Open Level Double Battles"})
+GEN4.update({"sfactory_open", "sfactory_double_open"})
+RULE_OF.update({"sfactory_open": "factory", "sfactory_double_open": "factory"})
+BRAINS["sfactory_open"] = BRAINS["sfactory"]
+_next_trainer_before_sfactory_open = next_trainer
+_groups_before_sfactory_open = _groups
+
+
+def _groups(game, fac):
+    if fac == "sfactory_open":   # (three rounds ahead of the Lv 50 room: its strongest sets from the start)
+        return [2, 3] if wins(game, fac) < 2 and not _flags(game).get(f"frontier_{fac}_silver") else [3]
+    if fac == "sfactory_double_open":
+        return [3]
+    return _groups_before_sfactory_open(game, fac)
+
+
+def next_trainer(game, fac):
+    if fac == "sfactory_double_open":
+        from src.world import frontier_tower
+        return frontier_tower.next_trainer(game, fac)
+    info = _next_trainer_before_sfactory_open(game, fac)
+    if fac == "sfactory_open":
+        info["battle_options"] = dict(info.get("battle_options") or {}, flat_level=SINNOH_FACTORY_OPEN)
+        info["levels"] = [SINNOH_FACTORY_OPEN] * len(info.get("team") or [])
+    return info
