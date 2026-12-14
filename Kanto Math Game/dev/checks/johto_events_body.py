@@ -635,6 +635,28 @@ check(callable(_go) and not story.story_flags.get("celebi_trip_started") and not
 story.story_flags[_ct.DONE] = True
 
 
+print("17) the Frontier (12-13, HGSS): the Judge in the Battle Tower lobby; Frontier Access's second clerk sells Net and Dusk Balls")
+johto(badges=16, flags=("beat_johto_champion",))
+_jl = team(149)[0]
+_jl.ivs = {"HP": 31, "ATTACK": 31, "DEFENSE": 31, "SPATK": 31, "SPDEF": 31, "SPEED": 31}
+bf = route("JOHTO_BATTLE_FRONTIER", "FRONTIER_ACCESS")
+w = meet(bf, "Judge")
+_j = " ".join(said)
+check("call me the Judge" in _j and "outstanding" in _j and "can't be beat" in _j,
+      f"the Judge stands in the Battle Tower lobby (SoulSilver's spot) and rates your lead's potential from its IVs ({said[-2:]})")
+fa = route("FRONTIER_ACCESS", "JOHTO_ROUTE_40")
+for _i in range(fa.run.n_floors):   # (the Mart is a room of the place: its clerks stand behind the counter, you talk across it)
+    if any(isinstance(m.payload, dict) and m.payload.get("text") == "Ball clerk" for m in fa.run.made(_i).movers):
+        fa.run.enter_floor(_i); frames(2); break
+_ck = next(m for m in fa.run.floor.movers if isinstance(m.payload, dict) and m.payload.get("text") == "Ball clerk")
+fa.run.player = (_ck.x + 2, _ck.y); fa.anim = 0; said.clear(); fa.step(-1, 0)
+play(until=lambda: type(g.current_state).__name__ == "PokeMartState", n=400)
+_mt = g.current_state
+check(type(_mt).__name__ == "PokeMartState" and list(getattr(_mt, "stock", None) or getattr(_mt, "items", None) or []) == ["NET_BALL", "DUSK_BALL"],
+      f"Frontier Access's Mart: the second clerk sells Net and Dusk Balls, as SoulSilver ({type(_mt).__name__})")
+g.change_state(fa); frames(2)
+
+
 # (pictures to look at: the Bell Tower's Suicune, Ilex's Farfetch'd)
 johto(badges=8, flags=("wise_trio_beaten",), items=("CLEAR_BELL",))
 story.story_flags.pop("bell_tower_suicune_defeated", None)

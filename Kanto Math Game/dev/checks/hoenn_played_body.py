@@ -6,6 +6,7 @@
 #   2. every Gym: walked into, its Leader's game won, then the Leader fought turn by turn: the badge and the Leader's own TM
 #   3. the Elite Four and Steven, room by room
 #   4. after the title: the League rematch (ORAS's rematch teams; ORAS has no Gym Leader rematches)
+#   4b. G3 (12-13): trainers' own moves / held items / levels, ORAS's rematch teams, Match Call, Emerald's Leader rematches
 #   5. Emerald's own music (assets/audio/music/hoenn, kanto_handoff/hoenn_rom_tools/hmusic.py; Dev Map clean-hoenn-music):
 #      each place's theme, its rooms', the battles
 #        bash dev/checks/run.sh hoenn_played
@@ -252,6 +253,82 @@ _match = [bool(w) and r[2] == w.get("team") and r[1] == [max(70, int(x)) for x i
 check(len(_rm) == 5 and all(_match) and not any(str(r[0]).endswith("(UNFINISHED)") for r in _rm),
       f"the League rematch: all five fought again with ORAS's rematch teams, every Pokemon at least Lv 70 (Jordan's League rematch rule) "
       f"({[(r[0], r[1]) for r in _rm]}; as the data: {_match})")
+
+# ================================================================================ 4b. G3: trainers as Omega Ruby has them
+# (12-13, Jordan's cards; kanto_handoff/hoenn_rom_tools/h_g3_trainers.py from the Omega Ruby file: set moves and held items,
+#  levels for every trainer, ORAS's rematch teams, Emerald's Leader rematches; Match Call on the PokeNav, src/world/phone.py)
+print("\n4b) G3: trainers' own moves and held items, levels, ORAS's rematch teams, Emerald's Leader rematches, Match Call")
+from src.pokemon import forms as _forms
+from src.world import phone as _phone, vs_seeker as _vsk
+_rox = _area["RUSTBORO_CITY"]["gym"]["leader"]
+_rt = [Pokemon(g.loader.fetch_specific(i), g.assets) for i in _rox["team"]]
+_forms.mark_trainer_team(_rt, _rox)
+check([getattr(p, "preset_moves", None) for p in _rt] == [["TACKLE", "DEFENSE-CURL", "ROCK-TOMB"], ["TACKLE", "HARDEN", "ROCK-TOMB"]],
+      f"Roxanne's Geodude and Nosepass have Omega Ruby's own moves ({[getattr(p, 'preset_moves', None) for p in _rt]})")
+_mig = next(t for t in _area["HOENN_ROUTE_103"]["trainer_pool"] if "Miguel" in str(t.get("name")))
+_mt = [Pokemon(g.loader.fetch_specific(i), g.assets) for i in _mig["team"]]
+_forms.mark_trainer_team(_mt, _mig)
+check([getattr(p, "held_item", None) for p in _mt] == ["ORAN_BERRY"], f"Poke Fan Miguel's Skitty holds its Oran Berry ({[getattr(p, 'held_item', None) for p in _mt]})")
+_nolv = [(k, t.get("name")) for k, a in _area.items() if isinstance(a, dict) and str(a.get("region", "")).upper() == "HOENN"
+         for t in a.get("trainer_pool") or [] if isinstance(t, dict) and t.get("team") and not t.get("levels")
+         and not t.get("levels_by_version") and not t.get("team_by_version")]
+check(len(_nolv) <= 1, f"every Hoenn trainer has set levels (was 41 on the area's level; left: {_nolv})")
+_sid = _area["EVER_GRANDE_CITY"]["gym"]["trainers"][0]["rematch"]
+check(_sid["team"][0] == 560 and _sid.get("movesets", {}).get("560"), f"Sidney's second round: ORAS's Scrafty, with its moves ({_sid['team']})")
+_amy = next(t for t in _area["HOENN_ROUTE_103"]["trainer_pool"] if "Amy & Liv" in str(t.get("name")))
+_ar = _amy.get("rematch") or {}
+check(_ar.get("source") == "ORAS" and [max(x["levels"]) for x in _ar.get("tiers", [])] == [26, 33, 40, 50]
+      and [x.get("unlock") for x in _ar["tiers"]] == ["badge:HEAT", "badge:FEATHER", "badge:MIND", "beat_hoenn_champion"],
+      f"Twins Amy & Liv: ORAS's four rematch teams (Lv 26/33/40/50), each from a badge on ({[x.get('unlock') for x in _ar.get('tiers', [])]})")
+_nrm = sum(1 for a in _area.values() if isinstance(a, dict) for t in a.get("trainer_pool") or []
+           if isinstance(t, dict) and (t.get("rematch") or {}).get("source") == "ORAS")
+check(_nrm >= 39, f"ORAS's rematch teams in place of Emerald's ({_nrm} trainers)")
+# Match Call: a rematch trainer beaten with the PokeNav asks for your number; once a team is ready it calls; met again, it
+# battles with that team and its own moves
+_ai = _area["HOENN_ROUTE_103"]["trainer_pool"].index(_amy)
+story.inventory["POKE_NAV"] = 1
+story.story_flags.pop("phone_contacts", None)
+story.mark_trainer_defeated("HOENN_ROUTE_103", _ai)
+_reg = _phone.register_after_win(g, "HOENN_ROUTE_103", _amy)
+check(_reg and "Match Call" in _reg[-1], f"beaten with the PokeNav, Amy & Liv register in Match Call ({_reg})")
+_calls = [c for c in _phone.STORY_CALLS if c[0] == "HOENN"]
+for _c in _calls:   # (rung already as the maps were walked above, with the PokeNav: again, in order)
+    story.story_flags.pop(_c[2], None)
+_first = _phone.ring(g, "HOENN_ROUTE_103")
+check(_first and "Match Call" in _first[0] and _first[1].startswith("Mom:") and len(_calls) >= 4,
+      f"Hoenn's story calls ring on the PokeNav, Mom's first ({_first[1:2]}; {len(_calls)} calls)")
+for _c in _calls:
+    story.story_flags[_c[2]] = True
+_ring = _phone.ring(g, "HOENN_ROUTE_103")
+check(_ring and "Match Call" in _ring[0] and "Amy" in " ".join(_ring), f"...and call when a team is ready (after the title: {_ring[:2]})")
+_ri = _phone.rematch_info(g, "HOENN_ROUTE_103", _ai, _amy)
+check(_ri.get("levels") == _ar["tiers"][-1]["levels"] and _ri.get("team") == _ar["tiers"][-1]["team"],
+      f"...met again, they battle with their best ready team ({_ri.get('team')} Lv {_ri.get('levels')})")
+_lc = _phone.ring(g, "HOENN_ROUTE_103")
+check(_lc and "Gym" in " ".join(_lc), f"...and the Gym Leaders call for their rematches ({_lc[1:2]})")
+# Emerald's Leader rematch: Roxanne in her room, a double battle with her first rematch team, then her second next time
+_rr = _rox["rematch"]
+check(_rr.get("source") == "Emerald" and len(_rr["tiers"]) == 4 and all(t.get("double") for t in _rr["tiers"]),
+      f"Roxanne has Emerald's four rematch teams, double battles ({[max(t['levels']) for t in _rr['tiers']]})")
+for _n in range(2):
+    story.player_team = [ace() for _ in range(6)]
+    FOUGHT.clear()
+    try:
+        st = open_map("RUSTBORO_CITY", "HOENN_ROUTE_104")
+        _rooms = [r for r in (st.town_map.get("rooms") or {}) if r.startswith("gym")]
+        st._go(_rooms[-1] if _rooms else "gym", "")
+        frames(2)
+        g.transitioning = False
+        st.start_gym_battle()
+        drive()
+    except Exception as ex:
+        import traceback
+        check(False, f"Roxanne's rematch {_n + 1}: crashed: {type(ex).__name__}: {ex} @ {traceback.extract_tb(ex.__traceback__)[-1].lineno}")
+        break
+    _f = next((f for f in FOUGHT if str(f[0]).startswith("Roxanne")), None)
+    check(_f and _f[2] == _rr["tiers"][_n]["team"] and story.story_flags.get(f"leader_rematch_won_RUSTBORO_CITY_{_n}"),
+          f"Roxanne's rematch {_n + 1}: Emerald's team {_rr['tiers'][_n]['team']} fought and beaten ({_f})")
+    g.gym_room_return = None
 
 print("\n5) Emerald's own music (assets/audio/music/hoenn, hoenn_rom_tools/hmusic.py): each place's theme, its rooms', the battles")
 _mt = json.load(open("assets/audio/music/hoenn/music.json", encoding="utf-8"))
