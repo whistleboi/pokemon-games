@@ -469,7 +469,7 @@ class RouteActions:
         from src.world import wild_tables as _wt   # (the place's own game's fishing slots: B2W2 has one rod, the Super Rod;
         _area = (self.game.loader.area_data.get("STORY_PROGRESSION", {}) or {}).get(self.game.story_manager.current_area_key) or {}
         _kind = "fish_ripple" if getattr(self, "_fish_ripple", False) and _wt.has(_area, "fish_ripple") else "fish"   # (rippling water)
-        _feebas = self._feebas_bite(_area)
+        _feebas = RouteActions._feebas_bite(self, _area)   # (as a plain function: the walked towns call _fish_bite with their own self)
         if _feebas is not None:
             return _feebas
         if _wt.has(_area, _kind):   #  its own levels, whatever rod you hold; 11-20)
