@@ -37,6 +37,9 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
     def __new__(cls, *args, **kwargs):
         # A double battle (options {"double": True}) is its own class, so every caller that builds a trainer battle from
         # data gets one by the flag alone (Luana now; Twins and tag battles later).
+        if cls is TrainerBattleState and (kwargs.get("options") or {}).get("many") not in (None, False):   # (several foes out at once: S10, battle_many.py; {} is on)
+            from src.states.battle_many import ManyTrainerBattleState
+            return super().__new__(ManyTrainerBattleState)
         if cls is TrainerBattleState and (kwargs.get("options") or {}).get("rotation"):   # (a wheel of three: Kalos's Maison)
             from src.states.battle_rotation import RotationBattleState
             return super().__new__(RotationBattleState)
@@ -3864,6 +3867,17 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
 
 # [REF-0025: Wild Battle Core]
 class WildBattleState(TrainerBattleState):
+    def __new__(cls, game=None, pokemon=None, area_name=None, background_image=None, is_boss_battle=False, *args, **kwargs):
+        # (S10, 12-14) an area whose data asks for S.O.S. helpers that join at once ("sos": {"join": true}): the many-foe
+        # battle (src/states/battle_many.py). Off unless an area says so; never a boss's or a legend's.
+        if cls is WildBattleState and game is not None and pokemon is not None and not is_boss_battle:
+            from src.states import battle_many
+            from src.pokemon import balance as _bal
+            sos = battle_many.sos_options(game, area_name)
+            if sos and not _bal.is_legendary(pokemon.id):
+                return battle_many.SosBattleState(game, pokemon, area_name, background_image=background_image, options={"sos": sos})
+        return super().__new__(cls)
+
     def __init__(self, game, pokemon, area_name, background_image=None, is_boss_battle=False):
         from src.pokemon import variants   # (met in the wild: its born form - a female Oinkologne, a Droopy Tatsugiri... F6 12-12)
         pokemon = variants.for_new(game, pokemon, area_name)

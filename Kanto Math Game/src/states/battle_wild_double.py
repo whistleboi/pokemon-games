@@ -35,9 +35,17 @@ class WildDoubleBattleState(DoubleBattleState):
             self.show_message(lines, callback=self.return_to_menu)
 
     # ---- catching
-    def throw_from_bag(self):
+    PICK_TO_THROW = False   # (True: with two out, you pick which one - an S.O.S. battle's, battle_many.py)
+
+    def throw_from_bag(self, target=None):
         story = self.game.story_manager
         standing = self.battlers("opponent")
+        if target is None and len(standing) > 1 and self.PICK_TO_THROW:
+            self._snag_choosing = True   # (the double battle's target buttons; BACK keeps the ball)
+            self._open_target_select(standing)
+            return
+        if target is not None:
+            standing = [target]
         if len(standing) != 1:
             self.show_message(["It's no good! You can't aim a ball when there are two wild Pokemon!"],
                               callback=self.return_to_menu)
