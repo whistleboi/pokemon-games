@@ -2937,6 +2937,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             self.partner_from, self.partner = self.partner, _follow_gap.next_partner(self, before)  # it steps where you were (Hisui: 2 back)
             self._ctrail_from = list(self._ctrail); self._ctrail = [before] + self._ctrail[:3]   # (companions: a step behind each other)
             self.steps += 1
+            from src.world import scenery as _scenery
+            _scenery.stepped(self)   # (into tall grass: its leaves fly up, 12-14)
             from src.world import vs_seeker as _vs
             _vs.step(self.game.story_manager)   # (the VS Seeker charges as you walk)
             from src.world import shadow as _shadow, purify_chamber as _chamber
@@ -6747,6 +6749,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         else:
             me = self._player_img()
         me = self._snow(me)   # (deep snow: you sink in it, src/dungeon/snow.py)
+        from src.world import scenery as _scenery
+        me = _scenery.grass_hide(self, me)   # (in tall grass: your legs hidden, 12-14)
         drawn = []  # (bottom, image, rect): the lower one in front
         surfing = self._on_surf() or (self.anim > 0 and self._on_surf(self.anim_from))
         _mine = len(drawn)   # (from here: you and your Pokemon, drawn again over the top layer while you're up on a bridge)
@@ -6850,6 +6854,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 _o = _gv.spin_point((rect.centerx, rect.centery), _tc, -_gdeg)
                 _ups.append((_b, _up, _up.get_rect(center=(round(_o[0]), round(_o[1])))))
             drawn[:] = _ups
+        _scenery.draw(self, screen, at)   # (the leaves you threw up stepping into the grass: under you, your hidden legs show them)
         for _b, img, rect in sorted(drawn + _extra, key=lambda t: t[0]):
             if _shadow is not None and id(rect) in _feet:
                 screen.blit(_shadow, _shadow.get_rect(center=_feet[id(rect)]))
