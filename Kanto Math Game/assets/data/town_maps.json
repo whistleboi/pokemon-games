@@ -1653516,46 +1653516,46 @@
      "cccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccc.............ccccccccccccccccccccccccccccccccccccccccc",
-     "cccccc..................ccccccccccccccccccccccccccccccccccccccccc",
-     "ccccc...ccc.............ccccccccccccccccccccccccccccccccccccccccc",
-     "cccc...cccccccccccccc%ccccccccccccccccccccccccccccccccccccccccccc",
-     "cccc.ccccc%%%%%%%%%%%%%%ccccccccccccccccccccccccccccccccccccccccc",
-     "ccc..ccccc%%%%%%%%%....%ccccccccccccccccccccccccccccccccccccccccc",
-     "ccc..cccc%%%%%%%%...%%%%ccccccccccccccccccccccccccccccccccccccccc",
-     "ccc.ccccc%%%%%%%%..%%%%%.%ccccccccccccccccccccccccccccccccccccccc",
-     "ccc.ccccc%%%%......c%c%%.%ccccccccccccccccccccccccccccccccccccccc",
-     "cc..ccccc%%%%N.c%..%%%%%.%ccccccccccccccccccccccccccccccccccccccc",
-     "cc..ccccc%%%%..c%..%%%%..%ccccccccccccccccccccccccccccccccccccccc",
-     "cc..ccccc%%%%..%%........%ccccccccccccccccccccccccccccccccccccccc",
-     "cc.cccccc%%......%......%%ccccccccccccccccccccccccccccccccccccccc",
-     "cc.cccccc%........%....%%%ccccccccccccccccccccccccccccccccccccccc",
-     "c..cccccc%.%%%%%..%%%%%%%%ccccccccccccccccccccc%%%%%%%%%%%%%cc%cc",
-     "c..cccccc%.%%%.%..%ccccccccccccccccccccccccccccc%%%%%%%%%%%%%%%cc",
-     "c..cccccc%.%%c.%..%cc..N.......%%%%%.............%%%%%%%%%c%%%%cc",
-     "c..cccccc%.%c..c..%..............................%%%cccNc%%c%%%cc",
-     "c..cccccc%%%%%%%..ccc..........%%%%%.............%%%c....%%%%%%cc",
-     "c.ccccccc%%%.....%ccc...cccccccccccccccccccccccc.%%%%%.%%%%%%%%cc",
-     "c.ccccccc%%%%%%%%%%%%%%%ccccccccccccccccccccccc%..%%%%.%%%c.cc%cc",
-     "c.ccccccc...%%%%%%%%c%%%ccccccccccccccccccccccc%%..%c..%%%%%..%cc",
-     "c.ccccccc...ccccccccccccccccccccccccccccccccccc%%......%%%%%c.%cc",
-     "c.ccccccc...cccccccccccccccccccccccccccccccccc%%%%%%%%%%......%cc",
-     "c..cccccc...cccccccccccccccccccccccccccccccccc%%%%%%%c%..%%%%%%cc",
-     "c..cccccc...cc%%%%%%%%%ccccccccccccccccccccccccc%%%%%c%..%%%%%%cc",
-     "c..cccccc...cc%%%%%%...............%%%%%.......N%%%%%c%..%%%%%%cc",
-     "c..cccccc...cc%%%%...%..........................%%%%%c%%..%%cc%cc",
-     "cc.cccccc...cc%%%%..%%.N...........%%%%%........%%%%%c%%%....c%cc",
-     "cc.cccccc...cc%%%%.%%%ccccccccccccccccccccccccc%%%%%c%%%%%c..c%cc",
-     "cc..cccccc%ccc%%%%.%%%ccccccccccccccccccccccccc%%%%%%%%%%%%%%%%cc",
-     "cc..ccccc%%%%c%%%%..%%ccccccccccccccccccccccccccccccccccccccccccc",
-     "cc..ccccc%%%%%%%%%.......cccccccccccccccccccccccccccccccccccccccc",
-     "ccc.ccccc%%%......%%%%c..cccccccccccccccccccccccccccccccccccccccc",
-     "ccc.ccccc%%..%%%..%%%%c..cccccccccccccccccccccccccccccccccccccccc",
-     "ccc..cccc%%.%%%%%.%%%%c..cccccccccccccccccccccccccccccccccccccccc",
-     "ccc..cccc%%.%%%%%.%%%%cN.cccccccccccccccccccccccccccccccccccccccc",
-     "cccc..ccc%c.%%%%%.%%%%...cccccccccccccccccccccccccccccccccccccccc",
-     "cccc...cc%%.%%%%%.%%%%ccccccccccccccccccccccccccccccccccccccccccc",
-     "ccccc.....%%%%%cc.cc%%ccccccccccccccccccccccccccccccccccccccccccc",
-     "ccccccccc.........N.%%.cccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc...............ccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccc.............ccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccc%ccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccc%%%%%%%%%%%%%%ccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccc%%%%%%%%%%%.%%ccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc%%%%%%%%%%%%%%%ccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc%%%%%%%%%%%%%%%%%ccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc%%%%....%.c%c%%.%ccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc%%%%N.c%%%%%%%%%%ccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc%%%%..c%%%%%%%%%%ccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc%%%%%%%%%%%%%.%%%ccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc%%%%%%%%%%%%%%%%%ccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc%%%.%%%%%%%%%%%%%ccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc%%%%%%%%%%%%%%%%%ccccccccccccccccccccc%%%%%%%%%%%%%cc%cc",
+     "ccccccccc%%%%%.%%%%ccccccccccccccccccccccccccccc%%%%%%%%%%%%%%%cc",
+     "ccccccccc%.%%c.%%%%cc..N..c%%%%%%%%%%%%%c........%%%%%%%%%c%%%%cc",
+     "ccccccccc%c%c..c.%%.......c%%%%%%%%%%%%%c........%%%cccNc%%c%%%cc",
+     "ccccccccc%%%%%%%%%ccc.....c%%%%%%%%%%%%%c........%%%c....%%%%%%cc",
+     "ccccccccc%%%c.%%%%ccc...cccccccccccccccccccccccc%%%%%%%%%%%%%%%cc",
+     "ccccccccc%%%%%%%%%%%%%%%ccccccccccccccccccccccc%%%%%%%%%%%c.cc%cc",
+     "ccccccccc...%%%%%%%%c%%%ccccccccccccccccccccccc%%%%%c%%%%%%%..%cc",
+     "ccccccccc...ccccccccccccccccccccccccccccccccccc%%%%%%%%%%%%%c.%cc",
+     "ccccccccc...cccccccccccccccccccccccccccccccccc%%%%%%%%%%%%%%..%cc",
+     "ccccccccc...cccccccccccccccccccccccccccccccccc%%%%%%%c%%%%%%%%%cc",
+     "ccccccccc...cc%%%%%%%%%ccccccccccccccccccccccccc%%%%%c%%%%%%%%%cc",
+     "ccccccccc...cc%%%%%%%%........c%%%%%%%%%%%%%c..N%%%%%c%%%%%%%%%cc",
+     "ccccccccc...cc%%%%%%%%........c%%%%%%%%%%%%%c...%%%%%c%%%%%%cc%cc",
+     "ccccccccc...cc%%%%%%%%.N......c%%%%%%%%%%%%%c...%%%%%c%%%%%..c%cc",
+     "ccccccccc...cc%%%%%%%%ccccccccccccccccccccccccc%%%%%c%%%%%c..c%cc",
+     "cccccccccc%ccc%%%%%%%%ccccccccccccccccccccccccc%%%%%%%%%%%%%%%%cc",
+     "ccccccccc%%%%c%%%%%%%%ccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc%%%%%%%%%%%%%...cccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc%%%%%%%%%%%%%c..cccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc%%%%%%%%%%%%%c..cccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc%%%%%%%%%%%%%c..cccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc%%%%%%%%%%%%%cN.cccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc%c.%%%%%%%%%%...cccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc%%c%%%%%%%%%%ccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc%%%%%%cc.cc%%ccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc%%%%%%...N.%%.cccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccc%%%%%%.....%%%cccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccvvvcccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -1658285,7 +1658285,324 @@
      }
     ],
     "slide_ice": true,
-    "title": "Icirrus Gym"
+    "title": "Icirrus Gym",
+    "barred": [
+     {
+      "tiles": [
+       [
+        18,
+        54
+       ],
+       [
+        18,
+        55
+       ],
+       [
+        17,
+        54
+       ]
+      ],
+      "flag": "w1_icirrus_curve_0",
+      "look": "prop:w1_114_curve0_0",
+      "lines": [
+       "A curved ice rail. The gears under the ice turn it when its switch is pressed."
+      ]
+     },
+     {
+      "tiles": [
+       [
+        18,
+        54
+       ],
+       [
+        19,
+        54
+       ],
+       [
+        18,
+        53
+       ]
+      ],
+      "when": {
+       "flag_condition": "w1_icirrus_curve_0"
+      },
+      "look": "prop:w1_114_curve0_1",
+      "lines": [
+       "A curved ice rail. The gears under the ice turn it when its switch is pressed."
+      ]
+     },
+     {
+      "tiles": [
+       [
+        55,
+        43
+       ],
+       [
+        55,
+        44
+       ],
+       [
+        56,
+        43
+       ]
+      ],
+      "flag": "w1_icirrus_curve_1",
+      "look": "prop:w1_114_curve1_0",
+      "lines": [
+       "A curved ice rail. The gears under the ice turn it when its switch is pressed."
+      ]
+     },
+     {
+      "tiles": [
+       [
+        55,
+        43
+       ],
+       [
+        55,
+        42
+       ],
+       [
+        54,
+        43
+       ]
+      ],
+      "when": {
+       "flag_condition": "w1_icirrus_curve_1"
+      },
+      "look": "prop:w1_114_curve1_1",
+      "lines": [
+       "A curved ice rail. The gears under the ice turn it when its switch is pressed."
+      ]
+     },
+     {
+      "tiles": [
+       [
+        17,
+        33
+       ],
+       [
+        16,
+        33
+       ],
+       [
+        17,
+        34
+       ]
+      ],
+      "flag": "w1_icirrus_curve_2",
+      "look": "prop:w1_114_curve2_0",
+      "lines": [
+       "A curved ice rail. The gears under the ice turn it when its switch is pressed."
+      ]
+     },
+     {
+      "tiles": [
+       [
+        17,
+        33
+       ],
+       [
+        17,
+        32
+       ],
+       [
+        18,
+        33
+       ]
+      ],
+      "when": {
+       "flag_condition": "w1_icirrus_curve_2"
+      },
+      "look": "prop:w1_114_curve2_1",
+      "lines": [
+       "A curved ice rail. The gears under the ice turn it when its switch is pressed."
+      ]
+     }
+    ],
+    "slide_turns": [
+     {
+      "at": [
+       17,
+       55
+      ],
+      "fling": {
+       "u": [
+        11,
+        58,
+        "l"
+       ]
+      },
+      "when": {
+       "flag_condition": "not w1_icirrus_curve_0"
+      }
+     },
+     {
+      "at": [
+       19,
+       53
+      ],
+      "fling": {
+       "l": [
+        22,
+        47,
+        "u"
+       ]
+      },
+      "when": {
+       "flag_condition": "w1_icirrus_curve_0"
+      }
+     },
+     {
+      "at": [
+       56,
+       44
+      ],
+      "fling": {
+       "l": [
+        59,
+        49,
+        "d"
+       ]
+      },
+      "when": {
+       "flag_condition": "not w1_icirrus_curve_1"
+      }
+     },
+     {
+      "at": [
+       54,
+       42
+      ],
+      "fling": {
+       "d": [
+        48,
+        39,
+        "l"
+       ]
+      },
+      "when": {
+       "flag_condition": "w1_icirrus_curve_1"
+      }
+     },
+     {
+      "at": [
+       16,
+       34
+      ],
+      "fling": {
+       "u": [
+        10,
+        37,
+        "l"
+       ],
+       "r": [
+        13,
+        40,
+        "d"
+       ]
+      },
+      "when": {
+       "flag_condition": "not w1_icirrus_curve_2"
+      }
+     },
+     {
+      "at": [
+       18,
+       32
+      ],
+      "fling": {
+       "l": [
+        21,
+        26,
+        "u"
+       ],
+       "d": [
+        24,
+        29,
+        "r"
+       ]
+      },
+      "when": {
+       "flag_condition": "w1_icirrus_curve_2"
+      }
+     }
+    ],
+    "flips": {
+     "23,53": {
+      "flag": "w1_icirrus_curve_0",
+      "lines": [
+       "Click! The gears turned the ice rail round!"
+      ]
+     },
+     "59,41": {
+      "flag": "w1_icirrus_curve_1",
+      "lines": [
+       "Click! The gears turned the ice rail round!"
+      ]
+     },
+     "15,29": {
+      "flag": "w1_icirrus_curve_2",
+      "lines": [
+       "Click! The gears turned the ice rail round!"
+      ]
+     }
+    },
+    "leaps": {
+     "9,22,l": [
+      9,
+      61,
+      "r"
+     ],
+     "25,37,r": [
+      42,
+      37
+     ],
+     "41,37,l": [
+      24,
+      37
+     ],
+     "25,38,r": [
+      42,
+      38
+     ],
+     "41,38,l": [
+      24,
+      38
+     ],
+     "25,39,r": [
+      42,
+      39
+     ],
+     "41,39,l": [
+      24,
+      39
+     ],
+     "29,47,r": [
+      46,
+      47
+     ],
+     "45,47,l": [
+      28,
+      47
+     ],
+     "29,48,r": [
+      46,
+      48
+     ],
+     "45,48,l": [
+      28,
+      48
+     ],
+     "29,49,r": [
+      46,
+      49
+     ],
+     "45,49,l": [
+      28,
+      49
+     ]
+    }
    },
    "center": {
     "theme": "room",
@@ -1664869,46 +1665186,46 @@
         "cccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccc",
         "cccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccc",
         "ccccccccccc.............ccccccccccccccccccccccccccccccccccccccccc",
-        "cccccc..................ccccccccccccccccccccccccccccccccccccccccc",
-        "ccccc...ccc.............ccccccccccccccccccccccccccccccccccccccccc",
-        "cccc...cccccccccccccc%ccccccccccccccccccccccccccccccccccccccccccc",
-        "cccc.ccccc%%%%%%%%%%%%%%ccccccccccccccccccccccccccccccccccccccccc",
-        "ccc..ccccc%%%%%%%%%....%ccccccccccccccccccccccccccccccccccccccccc",
-        "ccc..cccc%%%%%%%%...%%%%ccccccccccccccccccccccccccccccccccccccccc",
-        "ccc.ccccc%%%%%%%%..%%%%%.%ccccccccccccccccccccccccccccccccccccccc",
-        "ccc.ccccc%%%%......c%c%%.%ccccccccccccccccccccccccccccccccccccccc",
-        "cc..ccccc%%%%N.c%..%%%%%.%ccccccccccccccccccccccccccccccccccccccc",
-        "cc..ccccc%%%%..c%..%%%%..%ccccccccccccccccccccccccccccccccccccccc",
-        "cc..ccccc%%%%..%%........%ccccccccccccccccccccccccccccccccccccccc",
-        "cc.cccccc%%......%......%%ccccccccccccccccccccccccccccccccccccccc",
-        "cc.cccccc%........%....%%%ccccccccccccccccccccccccccccccccccccccc",
-        "c..cccccc%.%%%%%..%%%%%%%%ccccccccccccccccccccc%%%%%%%%%%%%%cc%cc",
-        "c..cccccc%.%%%.%..%ccccccccccccccccccccccccccccc%%%%%%%%%%%%%%%cc",
-        "c..cccccc%.%%c.%..%cc..N.......%%%%%.............%%%%%%%%%c%%%%cc",
-        "c..cccccc%.%c..c..%..............................%%%cccNc%%c%%%cc",
-        "c..cccccc%%%%%%%..ccc..........%%%%%.............%%%c....%%%%%%cc",
-        "c.ccccccc%%%.....%ccc...cccccccccccccccccccccccc.%%%%%.%%%%%%%%cc",
-        "c.ccccccc%%%%%%%%%%%%%%%ccccccccccccccccccccccc%..%%%%.%%%c.cc%cc",
-        "c.ccccccc...%%%%%%%%c%%%ccccccccccccccccccccccc%%..%c..%%%%%..%cc",
-        "c.ccccccc...ccccccccccccccccccccccccccccccccccc%%......%%%%%c.%cc",
-        "c.ccccccc...cccccccccccccccccccccccccccccccccc%%%%%%%%%%......%cc",
-        "c..cccccc...cccccccccccccccccccccccccccccccccc%%%%%%%c%..%%%%%%cc",
-        "c..cccccc...cc%%%%%%%%%ccccccccccccccccccccccccc%%%%%c%..%%%%%%cc",
-        "c..cccccc...cc%%%%%%...............%%%%%.......N%%%%%c%..%%%%%%cc",
-        "c..cccccc...cc%%%%...%..........................%%%%%c%%..%%cc%cc",
-        "cc.cccccc...cc%%%%..%%.N...........%%%%%........%%%%%c%%%....c%cc",
-        "cc.cccccc...cc%%%%.%%%ccccccccccccccccccccccccc%%%%%c%%%%%c..c%cc",
-        "cc..cccccc%ccc%%%%.%%%ccccccccccccccccccccccccc%%%%%%%%%%%%%%%%cc",
-        "cc..ccccc%%%%c%%%%..%%ccccccccccccccccccccccccccccccccccccccccccc",
-        "cc..ccccc%%%%%%%%%.......cccccccccccccccccccccccccccccccccccccccc",
-        "ccc.ccccc%%%......%%%%c..cccccccccccccccccccccccccccccccccccccccc",
-        "ccc.ccccc%%..%%%..%%%%c..cccccccccccccccccccccccccccccccccccccccc",
-        "ccc..cccc%%.%%%%%.%%%%c..cccccccccccccccccccccccccccccccccccccccc",
-        "ccc..cccc%%.%%%%%.%%%%cN.cccccccccccccccccccccccccccccccccccccccc",
-        "cccc..ccc%c.%%%%%.%%%%...cccccccccccccccccccccccccccccccccccccccc",
-        "cccc...cc%%.%%%%%.%%%%ccccccccccccccccccccccccccccccccccccccccccc",
-        "ccccc.....%%%%%cc.cc%%ccccccccccccccccccccccccccccccccccccccccccc",
-        "ccccccccc.........N.%%.cccccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc...............ccccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccccc.............ccccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccccccccccccccc%ccccccccccccccccccccccccccccccccccccccccccc",
+        "cccccccccc%%%%%%%%%%%%%%ccccccccccccccccccccccccccccccccccccccccc",
+        "cccccccccc%%%%%%%%%%%.%%ccccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc%%%%%%%%%%%%%%%ccccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc%%%%%%%%%%%%%%%%%ccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc%%%%....%.c%c%%.%ccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc%%%%N.c%%%%%%%%%%ccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc%%%%..c%%%%%%%%%%ccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc%%%%%%%%%%%%%.%%%ccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc%%%%%%%%%%%%%%%%%ccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc%%%.%%%%%%%%%%%%%ccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc%%%%%%%%%%%%%%%%%ccccccccccccccccccccc%%%%%%%%%%%%%cc%cc",
+        "ccccccccc%%%%%.%%%%ccccccccccccccccccccccccccccc%%%%%%%%%%%%%%%cc",
+        "ccccccccc%.%%c.%%%%cc..N..c%%%%%%%%%%%%%c........%%%%%%%%%c%%%%cc",
+        "ccccccccc%c%c..c.%%.......c%%%%%%%%%%%%%c........%%%cccNc%%c%%%cc",
+        "ccccccccc%%%%%%%%%ccc.....c%%%%%%%%%%%%%c........%%%c....%%%%%%cc",
+        "ccccccccc%%%c.%%%%ccc...cccccccccccccccccccccccc%%%%%%%%%%%%%%%cc",
+        "ccccccccc%%%%%%%%%%%%%%%ccccccccccccccccccccccc%%%%%%%%%%%c.cc%cc",
+        "ccccccccc...%%%%%%%%c%%%ccccccccccccccccccccccc%%%%%c%%%%%%%..%cc",
+        "ccccccccc...ccccccccccccccccccccccccccccccccccc%%%%%%%%%%%%%c.%cc",
+        "ccccccccc...cccccccccccccccccccccccccccccccccc%%%%%%%%%%%%%%..%cc",
+        "ccccccccc...cccccccccccccccccccccccccccccccccc%%%%%%%c%%%%%%%%%cc",
+        "ccccccccc...cc%%%%%%%%%ccccccccccccccccccccccccc%%%%%c%%%%%%%%%cc",
+        "ccccccccc...cc%%%%%%%%........c%%%%%%%%%%%%%c..N%%%%%c%%%%%%%%%cc",
+        "ccccccccc...cc%%%%%%%%........c%%%%%%%%%%%%%c...%%%%%c%%%%%%cc%cc",
+        "ccccccccc...cc%%%%%%%%.N......c%%%%%%%%%%%%%c...%%%%%c%%%%%..c%cc",
+        "ccccccccc...cc%%%%%%%%ccccccccccccccccccccccccc%%%%%c%%%%%c..c%cc",
+        "cccccccccc%ccc%%%%%%%%ccccccccccccccccccccccccc%%%%%%%%%%%%%%%%cc",
+        "ccccccccc%%%%c%%%%%%%%ccccccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc%%%%%%%%%%%%%...cccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc%%%%%%%%%%%%%c..cccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc%%%%%%%%%%%%%c..cccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc%%%%%%%%%%%%%c..cccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc%%%%%%%%%%%%%cN.cccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc%c.%%%%%%%%%%...cccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc%%c%%%%%%%%%%ccccccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc%%%%%%cc.cc%%ccccccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc%%%%%%...N.%%.cccccccccccccccccccccccccccccccccccccccccc",
         "ccccccccc%%%%%%.....%%%cccccccccccccccccccccccccccccccccccccccccc",
         "ccccccccccccccccvvvcccccccccccccccccccccccccccccccccccccccccccccc",
         "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -1669638,7 +1669955,324 @@
         }
        ],
        "slide_ice": true,
-       "title": "Icirrus Gym"
+       "title": "Icirrus Gym",
+       "barred": [
+        {
+         "tiles": [
+          [
+           18,
+           54
+          ],
+          [
+           18,
+           55
+          ],
+          [
+           17,
+           54
+          ]
+         ],
+         "flag": "w1_icirrus_curve_0",
+         "look": "prop:w1_114_curve0_0",
+         "lines": [
+          "A curved ice rail. The gears under the ice turn it when its switch is pressed."
+         ]
+        },
+        {
+         "tiles": [
+          [
+           18,
+           54
+          ],
+          [
+           19,
+           54
+          ],
+          [
+           18,
+           53
+          ]
+         ],
+         "when": {
+          "flag_condition": "w1_icirrus_curve_0"
+         },
+         "look": "prop:w1_114_curve0_1",
+         "lines": [
+          "A curved ice rail. The gears under the ice turn it when its switch is pressed."
+         ]
+        },
+        {
+         "tiles": [
+          [
+           55,
+           43
+          ],
+          [
+           55,
+           44
+          ],
+          [
+           56,
+           43
+          ]
+         ],
+         "flag": "w1_icirrus_curve_1",
+         "look": "prop:w1_114_curve1_0",
+         "lines": [
+          "A curved ice rail. The gears under the ice turn it when its switch is pressed."
+         ]
+        },
+        {
+         "tiles": [
+          [
+           55,
+           43
+          ],
+          [
+           55,
+           42
+          ],
+          [
+           54,
+           43
+          ]
+         ],
+         "when": {
+          "flag_condition": "w1_icirrus_curve_1"
+         },
+         "look": "prop:w1_114_curve1_1",
+         "lines": [
+          "A curved ice rail. The gears under the ice turn it when its switch is pressed."
+         ]
+        },
+        {
+         "tiles": [
+          [
+           17,
+           33
+          ],
+          [
+           16,
+           33
+          ],
+          [
+           17,
+           34
+          ]
+         ],
+         "flag": "w1_icirrus_curve_2",
+         "look": "prop:w1_114_curve2_0",
+         "lines": [
+          "A curved ice rail. The gears under the ice turn it when its switch is pressed."
+         ]
+        },
+        {
+         "tiles": [
+          [
+           17,
+           33
+          ],
+          [
+           17,
+           32
+          ],
+          [
+           18,
+           33
+          ]
+         ],
+         "when": {
+          "flag_condition": "w1_icirrus_curve_2"
+         },
+         "look": "prop:w1_114_curve2_1",
+         "lines": [
+          "A curved ice rail. The gears under the ice turn it when its switch is pressed."
+         ]
+        }
+       ],
+       "slide_turns": [
+        {
+         "at": [
+          17,
+          55
+         ],
+         "fling": {
+          "u": [
+           11,
+           58,
+           "l"
+          ]
+         },
+         "when": {
+          "flag_condition": "not w1_icirrus_curve_0"
+         }
+        },
+        {
+         "at": [
+          19,
+          53
+         ],
+         "fling": {
+          "l": [
+           22,
+           47,
+           "u"
+          ]
+         },
+         "when": {
+          "flag_condition": "w1_icirrus_curve_0"
+         }
+        },
+        {
+         "at": [
+          56,
+          44
+         ],
+         "fling": {
+          "l": [
+           59,
+           49,
+           "d"
+          ]
+         },
+         "when": {
+          "flag_condition": "not w1_icirrus_curve_1"
+         }
+        },
+        {
+         "at": [
+          54,
+          42
+         ],
+         "fling": {
+          "d": [
+           48,
+           39,
+           "l"
+          ]
+         },
+         "when": {
+          "flag_condition": "w1_icirrus_curve_1"
+         }
+        },
+        {
+         "at": [
+          16,
+          34
+         ],
+         "fling": {
+          "u": [
+           10,
+           37,
+           "l"
+          ],
+          "r": [
+           13,
+           40,
+           "d"
+          ]
+         },
+         "when": {
+          "flag_condition": "not w1_icirrus_curve_2"
+         }
+        },
+        {
+         "at": [
+          18,
+          32
+         ],
+         "fling": {
+          "l": [
+           21,
+           26,
+           "u"
+          ],
+          "d": [
+           24,
+           29,
+           "r"
+          ]
+         },
+         "when": {
+          "flag_condition": "w1_icirrus_curve_2"
+         }
+        }
+       ],
+       "flips": {
+        "23,53": {
+         "flag": "w1_icirrus_curve_0",
+         "lines": [
+          "Click! The gears turned the ice rail round!"
+         ]
+        },
+        "59,41": {
+         "flag": "w1_icirrus_curve_1",
+         "lines": [
+          "Click! The gears turned the ice rail round!"
+         ]
+        },
+        "15,29": {
+         "flag": "w1_icirrus_curve_2",
+         "lines": [
+          "Click! The gears turned the ice rail round!"
+         ]
+        }
+       },
+       "leaps": {
+        "9,22,l": [
+         9,
+         61,
+         "r"
+        ],
+        "25,37,r": [
+         42,
+         37
+        ],
+        "41,37,l": [
+         24,
+         37
+        ],
+        "25,38,r": [
+         42,
+         38
+        ],
+        "41,38,l": [
+         24,
+         38
+        ],
+        "25,39,r": [
+         42,
+         39
+        ],
+        "41,39,l": [
+         24,
+         39
+        ],
+        "29,47,r": [
+         46,
+         47
+        ],
+        "45,47,l": [
+         28,
+         47
+        ],
+        "29,48,r": [
+         46,
+         48
+        ],
+        "45,48,l": [
+         28,
+         48
+        ],
+        "29,49,r": [
+         46,
+         49
+        ],
+        "45,49,l": [
+         28,
+         49
+        ]
+       }
       },
       "center": {
        "theme": "room",
@@ -2818208,13 +2818842,43 @@
      ],
      "event": {
       "lines": [
-       "Giacomo: Hey. You did good in there. Go on - someone's calling you.",
-       "(Your phone buzzes.) Cassiopeia: Well done. Here's 5,000 LP for your trouble."
+       "Giacomo: Hey. You did good in there. Go on - someone's calling you."
       ],
       "gift_item": {
        "lp": 5000
       },
-      "flag": "pd_segin_lp"
+      "flag": "pd_segin_lp",
+      "scene": "flashback",
+      "title": "Memories... Giacomo",
+      "cast": [
+       "sheet:g5_giacomo.png",
+       "sheet:kx_schoolboy.png"
+      ],
+      "beats": [
+       [
+        1,
+        "Student: Sitting alone again? Too quiet to even talk back, huh."
+       ],
+       [
+        0,
+        "Giacomo: ..."
+       ],
+       [
+        -1,
+        "Every day was the same. Then a letter came, signed only \"the boss\"."
+       ],
+       [
+        0,
+        "Giacomo: \"Stand together, and no one can push you around.\" ...Fine. Then I'll make the music for it."
+       ],
+       [
+        -1,
+        "That was how Team Star began: kids who had been pushed aside, and a beat to march to."
+       ]
+      ],
+      "after": [
+       "(Your phone buzzes.) Cassiopeia: Well done. Here's 5,000 LP for your trouble."
+      ]
      }
     },
     {
@@ -2846851,13 +2847515,39 @@
      ],
      "event": {
       "lines": [
-       "Mela: Your phone's going off. Better answer it.",
-       "(Your phone buzzes.) Cassiopeia: Well done. Here's 6,000 LP for your trouble."
+       "Mela: Your phone's going off. Better answer it."
       ],
       "gift_item": {
        "lp": 6000
       },
-      "flag": "pd_schedar_lp"
+      "flag": "pd_schedar_lp",
+      "scene": "flashback",
+      "title": "Memories... Mela",
+      "cast": [
+       "sheet:g5_mela.png",
+       "sheet:kx_schoolboy.png"
+      ],
+      "beats": [
+       [
+        1,
+        "Student: Out of the way. Nobody wants you here."
+       ],
+       [
+        0,
+        "Mela: Say that again. Go on - I dare you."
+       ],
+       [
+        -1,
+        "Mela never backed down, even when it was her the teachers blamed."
+       ],
+       [
+        0,
+        "Mela: Then the boss said I didn't have to fight alone. So I got a crew - and we fought loud."
+       ]
+      ],
+      "after": [
+       "(Your phone buzzes.) Cassiopeia: Well done. Here's 6,000 LP for your trouble."
+      ]
      }
     },
     {
@@ -2876844,17 +2877534,43 @@
      ],
      "event": {
       "lines": [
-       "Youssef: Atticus... thank you. Team Star drove the bullies out. You helped us when no one else would.",
+       "Youssef: Atticus... thank you. Team Star drove the bullies out. You helped us when no one else would."
+      ],
+      "gift_item": {
+       "lp": 7000
+      },
+      "flag": "pd_navi_lp",
+      "scene": "flashback",
+      "title": "Memories... Atticus",
+      "cast": [
+       "sheet:g5_atticus.png",
+       "sheet:kx_schoolboy.png"
+      ],
+      "beats": [
+       [
+        1,
+        "Student: Writing poems again? How sad can you get?"
+       ],
+       [
+        0,
+        "Atticus: Words are a blade as well, for one who learns to wield them."
+       ],
+       [
+        -1,
+        "The jeers drove him from class after class - until the boss's letter found him."
+       ],
+       [
+        0,
+        "Atticus: A family of the cast-out, bound by a code. I swore myself to it that very day."
+       ]
+      ],
+      "after": [
        "Atticus: Our boss, who formed Team Star, has vanished. We guard the bases till they return - though none of us has met them.",
        "(Your phone buzzes.) Cassiopeia: Well done. Here's 7,000 LP for your trouble.",
        "Cassiopeia: Operation Starfall's real goal is Team Star's boss. Take down every base, and they'll show themselves.",
        "Penny: Um... h-hi. Cassiopeia asked me to bring you some supplies. ...Wah! Your Pokemon popped out!",
        "Penny: Taking down the boss matters to me too. ...Bye."
-      ],
-      "gift_item": {
-       "lp": 7000
-      },
-      "flag": "pd_navi_lp"
+      ]
      }
     },
     {
@@ -2912870,6 +2913586,70 @@
    }
   },
   "hidden": {},
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      131,
+      36,
+      137,
+      42
+     ]
+    },
+    "condition": [
+     "pd_tulip",
+     "not:pd_rika_poppy"
+    ],
+    "flag": "pd_rika_poppy",
+    "cast": [
+     {
+      "sheet": "pd_rika.png",
+      "from": [
+       139,
+       43
+      ],
+      "to": "player",
+      "lines": [
+       "Rika: Well, well. You're the one who just walked off with Tulip's Badge?",
+       "Rika: I'm Rika - Elite Four, and the one who interviews challengers at the League."
+      ],
+      "stay": true
+     },
+     {
+      "sheet": "pd_poppy.png",
+      "from": [
+       129,
+       43
+      ],
+      "to": "player",
+      "lines": [
+       "Poppy: Poppy's Elite Four too! Poppy's gonna battle you, so get real strong, 'kay?"
+      ],
+      "stay": true
+     },
+     {
+      "as": 0,
+      "lines": [
+       "Rika: One Badge left. Then we'll see you at the League - don't keep us waiting."
+      ],
+      "leave": [
+       139,
+       43
+      ]
+     },
+     {
+      "as": 1,
+      "lines": [
+       "Poppy: Bye-bye!"
+      ],
+      "leave": [
+       129,
+       43
+      ]
+     }
+    ]
+   }
+  ],
   "rock_climb": true
  },
  "PALDEA_RUCHBAH_BASE": {
@@ -2913220,13 +2914000,39 @@
      ],
      "event": {
       "lines": [
-       "Ortega: Ugh, your phone. Just answer it already.",
-       "(Your phone buzzes.) Cassiopeia: Well done. Here's 10,000 LP for your trouble."
+       "Ortega: Ugh, your phone. Just answer it already."
       ],
       "gift_item": {
        "lp": 10000
       },
-      "flag": "pd_ruchbah_lp"
+      "flag": "pd_ruchbah_lp",
+      "scene": "flashback",
+      "title": "Memories... Ortega",
+      "cast": [
+       "sheet:g5_ortega.png",
+       "sheet:kx_schoolboy.png"
+      ],
+      "beats": [
+       [
+        1,
+        "Student: Spoiled rich kid. Bet your dad pays people to be your friends."
+       ],
+       [
+        0,
+        "Ortega: I don't NEED friends! ...I don't."
+       ],
+       [
+        -1,
+        "No one at the Academy would sit with him. Then the boss asked him to build something."
+       ],
+       [
+        0,
+        "Ortega: Engines. Wheels. A Revavroom on every one. The Starmobiles were my idea - and the team loved them."
+       ]
+      ],
+      "after": [
+       "(Your phone buzzes.) Cassiopeia: Well done. Here's 10,000 LP for your trouble."
+      ]
      }
     },
     {
@@ -2914467,13 +2915273,43 @@
      ],
      "event": {
       "lines": [
-       "Eri: Someone's calling you. Go on.",
-       "(Your phone buzzes.) Cassiopeia: Well done. Here's 20,000 LP for your trouble."
+       "Eri: Someone's calling you. Go on."
       ],
       "gift_item": {
        "lp": 20000
       },
-      "flag": "pd_caph_lp"
+      "flag": "pd_caph_lp",
+      "scene": "flashback",
+      "title": "Memories... Eri",
+      "cast": [
+       "sheet:g5_eri.png",
+       "sheet:kx_schoolboy.png"
+      ],
+      "beats": [
+       [
+        1,
+        "Student: And who's going to stop us? You?"
+       ],
+       [
+        0,
+        "Eri: Yes. Me."
+       ],
+       [
+        -1,
+        "Eri stood between the bullies and the others, every single time."
+       ],
+       [
+        0,
+        "Eri: The boss gave us a name to stand under. I made sure we could keep standing."
+       ],
+       [
+        -1,
+        "And when the boss went away, Eri kept the promise anyway."
+       ]
+      ],
+      "after": [
+       "(Your phone buzzes.) Cassiopeia: Well done. Here's 20,000 LP for your trouble."
+      ]
      }
     },
     {
@@ -2960762,6 +2961598,8 @@
         "Arven: ...It's over. Let's go home. The long way - together."
        ],
        "flag": "pd_zero_home",
+       "scene": "credits",
+       "region": "PALDEA",
        "travel": "PALDEA_ACADEMY",
        "land": [
         "director",

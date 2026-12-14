@@ -100,7 +100,7 @@ picks(None); settle(20)
 _k = bbc.quests(story)["active"][1]["kind"]
 bbc.swap(story, 1)
 check(bbc.quests(story)["active"][1]["kind"] != _k, "a quest can be swapped for another")
-check("9,1" in (_tm[PLAZA]["rooms"]["club"].get("sign_events") or {}), "the Club Room's quest board")
+check("15,14" in (_tm[PLAZA]["rooms"]["club"].get("sign_events") or {}), "the Club Room's quest board")   # (on the carpet since F13 tip 1)
 
 print("106) the TM seller: The Indigo Disk's TMs for BP")
 st = town(PLAZA, _club, room="club"); settle(30)
