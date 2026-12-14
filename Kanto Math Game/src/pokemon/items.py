@@ -1143,3 +1143,13 @@ def _mega_forms(game):
             cache = {}
         game._mega_forms_cache = cache
     return cache
+
+# (Sinnoh G11, 12-14: Ramanas Park's shards and slates, Brilliant Diamond / Shining Pearl's; src/world/ramanas.py)
+STORY_TEXT.update({
+    "MYSTERIOUS_SHARD_S": "A small, strange shard. The clerk at Ramanas Park trades a slate for three of them.",
+    "MYSTERIOUS_SHARD_L": "A large, strange shard. The clerk at Ramanas Park trades a slate for one.",
+    **{b: "A rare Berry, seldom seen in Sinnoh." for b in ("CUSTAP_BERRY", "ENIGMA_BERRY", "MICLE_BERRY", "JABOCA_BERRY", "ROWAP_BERRY")
+       if b not in BERRY_TEXT},
+    **{f"{k}_SLATE": f"An old stone slate. Set on the pedestal in Ramanas Park's {k.title()} Room, it calls a legendary Pokemon."
+       for k in ("DISCOVERY", "KANTO", "JOHTO", "SOUL", "RAINBOW", "SQUALL", "OCEANIC", "TECTONIC", "STRATOSPHERIC", "GENOME", "DISTORTION")},
+})
