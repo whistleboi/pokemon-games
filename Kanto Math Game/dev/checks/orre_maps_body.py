@@ -1479,5 +1479,109 @@ story.badges = _badges0
 check(all(_s3.values()) and len(_s3) == 10, f"Safari S3: the caves off Area 3 - in and out, each one's own Pokemon, the King's "
       f"Rocks and Mega Stones, Articuno, Regice, Regirock, Aerodactyl and Registeel, warp tiles to the gate {_s3} {_got} {_bt}")
 
+# ---- Safari S4 (12-14): Areas 4-7 north of Areas 1 and 2, edge to edge; the Safari House (its Pokemon seller, its evolution
+#      items, the trade helper's Linking Cord); the Lava Cave's Moltres; the Factory's Zapdos and Regieleki; Area 7's Latias,
+#      Latios, Regidrago and two Sudowoodo; the Mega Stones; each area's own Pokemon; warp tiles to the gate
+_s4 = {}
+_badges0 = dict(story.badges)
+story.badges = dict(story.badges, ORRE=["PHENAC", "PYRITE", "AGATE", "SNAGEM", "GATEON", "KEY_LAIR", "REALGAM", "CITADARK"])
+for _f in ("moltres", "zapdos", "regieleki", "latias", "latios", "regidrago", "sudowoodo_1", "sudowoodo_2"):
+    story.story_flags.pop(f"orre_safari_{_f}_done", None)
+for _it in ("SCEPTILITE", "CAMERUPTITE", "LATIASITE", "LATIOSITE", "LINKING_CORD"):
+    story.inventory.pop(_it, None)
+    story.story_flags.pop(f"orre_safari_{_it.lower()}", None)
+story.money = 20000
+_tm4 = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))["ORRE_SAFARI_ZONE"]["floors"]
+g.arrive_floor = (_osf.ZONE, 0, [25, 2])
+story.current_area_key, story.last_area_key = _osf.ZONE, "ORRE_SAFARI_GATE"
+d = _PS(g); g.change_state(d); frames(d, 3)
+_til1(lambda s: s is d and not d.dialogue_box.visible, 80)
+
+
+def _north(fl, to):   # (step north off floor fl's top edge, where it joins floor `to`)
+    k = next(k for k, t in _tm4[fl]["links"].items() if t[0] == to and k.endswith(",0"))
+    x = int(k.split(",")[0])
+    _at(fl, (x, 1)); _go(0, -1)
+    return d.run.index == to
+
+
+def _south(fl, to):
+    k = next(k for k, t in _tm4[fl]["links"].items() if t[0] == to and int(k.split(",")[1]) == len(_tm4[fl]["art"]) - 1)
+    x, y = (int(v) for v in k.split(","))
+    _at(fl, (x, y - 1)); _go(0, 1)
+    return d.run.index == to
+
+
+_s4["area 1 north to Area 5"] = _north(0, 16)
+frames(d, 2)
+pygame.image.save(g.screen, f"{S}/s4_area5.png")
+_s4["area 5 back south"] = _south(16, 0)
+_s4["area 5 north to Area 7"] = _north(16, 20)
+_s4["area 2 north to Area 4"] = _north(2, 14)
+_s4["area 4 north to Area 6"] = _north(14, 18)
+_s4["area 6 back south"] = _south(18, 14)
+_ok = True
+for _fi, _key in ((14, 4), (16, 5), (17, "lava"), (18, 6), (19, "factory"), (20, 7)):
+    _tb = (_tm4[_fi].get("wild_tables") or {}).get("ALL", {}).get("grass", [])
+    _ok = _ok and {r[0] for r in _tb} == set(_osf.AREAS[_key][1]) and None not in {r[0] for r in _tb}
+_s4["areas' own Pokemon"] = _ok
+_s4["warp tiles to the gate"] = all("v" in "".join(_tm4[i]["art"]) for i in (14, 16, 17, 18, 19, 20))
+# the Safari House, through Area 4's door
+_hd = next(tuple(int(v) for v in k.split(",")) for k, t in _tm4[14]["links"].items() if t[0] == 15)
+_at(14, (_hd[0], _hd[1] + 1)); _go(0, -1)
+_s4["into the Safari House"] = d.run.index == 15
+frames(d, 2)
+pygame.image.save(g.screen, f"{S}/s4_house.png")
+_hs = next(m for m in d.run.floor.movers if isinstance(m.payload, dict) and m.payload.get("text") == "HOUSE SELLER")
+d._use_figure(_hs)
+_pl = _til1(lambda s: isinstance(s, _PLS1))
+if _pl is not None:
+    _pl.pick(461)
+_til1(lambda s: s is d and not d.dialogue_box.visible, 200)
+_s4["Weavile for $3,000"] = story.money == 17000 and any(p and p.id == 461 for p in list(story.player_team) + list(story.pc_pokemon))
+from src.states.systems import PokeMartState as _PMS4
+d._use_figure(next(m for m in d.run.floor.movers if isinstance(m.payload, dict) and m.payload.get("text") == "EVOLUTION SHOP"))
+_em = _til1(lambda s: isinstance(s, _PMS4))
+_s4["evolution items"] = _em is not None and {"REAPER_CLOTH", "PROTECTOR", "BLACK_AUGURITE"} <= set(_em._stock_items()) and _em._price("MAGMARIZER") == 2000
+g.change_state(d); frames(d, 2)
+_th = next(m for m in d.run.floor.movers if isinstance(m.payload, dict) and m.payload.get("text") == "TRADE HELPER")
+d._use_figure(_th)
+_til1(lambda s: s is d and not d.dialogue_box.visible, 200)
+_s4["linking cord"] = story.inventory.get("LINKING_CORD", 0) == 1
+d._use_figure(_th)
+_til1(lambda s: s is d and not d.dialogue_box.visible, 200)
+_s4["only one at a time"] = story.inventory.get("LINKING_CORD", 0) == 1
+# the Mega Stones
+_got4 = {}
+for _fi, _it in ((14, "SCEPTILITE"), (17, "CAMERUPTITE"), (20, "LATIASITE"), (20, "LATIOSITE")):
+    _at(_fi, (10, 10))
+    _ib = next((m for m in d.run.floor.movers if isinstance(m.payload, dict) and m.payload.get("text") == _it), None)
+    if _ib is not None:
+        d._use_figure(_ib)
+        _til1(lambda s: s is d and not d.dialogue_box.visible, 200)
+    _got4[_it] = story.inventory.get(_it, 0) == 1
+_s4["mega stones"] = all(_got4.values())
+# the battles
+_bt4 = {}
+for _fi, _txt, _pid in ((17, "MOLTRES", 146), (19, "ZAPDOS", 145), (19, "REGIELEKI", 894), (20, "LATIAS", 380), (20, "LATIOS", 381),
+                        (20, "REGIDRAGO", 895), (20, "SUDOWOODO", 185), (20, "OTHER SUDOWOODO", 185)):
+    _at(_fi, (10, 10))
+    if _txt == "ZAPDOS":
+        pygame.image.save(g.screen, f"{S}/s4_factory.png")
+    if _txt == "LATIAS":
+        _at(_fi, (23, 15)); frames(d, 2)
+        pygame.image.save(g.screen, f"{S}/s4_area7.png")
+    _lg = next((m for m in d.run.floor.movers if isinstance(m.payload, dict) and m.payload.get("text") == _txt), None)
+    if _lg is not None:
+        d._use_figure(_lg)
+    _b = _til1(lambda s: "Battle" in type(s).__name__, 300)
+    _bt4[_txt] = _b is not None and any(getattr(p, "id", None) == _pid for p in (getattr(_b, "opponent_team", None) or []))
+    g.change_state(d); frames(d, 2)
+_s4["legendary battles"] = all(_bt4.values())
+story.badges = _badges0
+check(all(_s4.values()) and len(_s4) == 15, f"Safari S4: Areas 4-7 edge to edge, the Safari House's seller, evolution items "
+      f"and Linking Cord, the Mega Stones, Moltres, Zapdos, Regieleki, Latias, Latios, Regidrago and the Sudowoodo, warp "
+      f"tiles to the gate {_s4} {_got4} {_bt4}")
+
 g.walk_towns = False
 print(f"##### {fails} failures")

@@ -9,6 +9,7 @@ Game itself is the shared one (the area's "safari_game": 30 Safari Balls, 500 st
     {"world": "orre_safari", "area": n}                an area's own sign: its Pokemon (n: 1-3, or "ruin1".."ruinb1")
     {"world": "orre_safari", "sell": "babies" | "smeargle" | "magikarp"}   the sellers, $3,000 each, the fan game's sets (the
                                                       Magikarp man sells his shiny one once)
+    {"world": "orre_safari", "cord": true}            the Safari House's trade helper (S4): a Linking Cord when you have none
     {"world": "orre_safari", "lend_surf": true}       Area 3's fisherman (S2): his Wailmer carries you on the lake - Surf
                                                       here without a Pokemon of your own that knows it (src/world/hms.py)
 Moves the game doesn't know are left out of a set (its own level-up moves stay)."""
@@ -33,7 +34,14 @@ AREAS = {1: ("Area 1", [23, 163, 56, 52, 29, 32, 43, 16, 261, 19, 161, 21, 276, 
          "ice": ("Ice Cave", [225, 124, 86, 215, 361, 363, 220]),
          "rock1": ("Rock Cave", [35, 104, 50, 206, 39, 246, 66, 46, 231, 111, 27, 213, 216, 41]),
          "rock2": ("Rock Cave 2F", [304, 343, 374, 337, 296, 303, 307, 338, 328, 293]),
-         "rockb1": ("Rock Cave B1F", [222, 355, 92, 74, 200, 299, 95, 302, 353])}
+         "rockb1": ("Rock Cave B1F", [222, 355, 92, 74, 200, 299, 95, 302, 353]),
+         # (S4: Areas 4-7, the Lava Cave, the Factory; Area 6's Kangaskid left out, made up)
+         4: ("Area 4", [69, 331, 102, 187, 315, 273, 191, 114, 357]),
+         5: ("Area 5", [58, 77, 37]),
+         6: ("Area 6", [190, 113, 241, 300, 287, 235, 209, 234, 128, 335]),
+         7: ("Area 7", [371, 84, 83, 207, 227, 333]),
+         "lava": ("Lava Cave", [88, 316, 109, 126, 322, 336, 218, 324]),
+         "factory": ("Factory", [125, 309, 81, 179, 312, 311, 100])}
 LENT_SURF = "surf_lent_" + ZONE   # (src/world/hms.py field(): Surf here, the fisherman's Wailmer)
 MAGIKARP_SOLD = "orre_safari_magikarp_sold"
 
@@ -42,8 +50,9 @@ SETS = {
     "babies": [(pid, 5, [], None) for pid in (172, 173, 174, 175, 236, 238, 239, 240, 298, 360, 433, 458, 446, 439, 440, 406)],
     "smeargle": [(235, 100, ["SPORE", "FALSE-SWIPE", "THUNDER-WAVE", "MEAN-LOOK"], "ADAMANT")],
     "magikarp": [(129, 10, ["DRAGON-RAGE", "SACRED-FIRE"], "ADAMANT")],   # (shiny; one only)
+    "house": [(461, 40, [], None), (424, 40, [], None), (472, 40, [], None)],   # (S4: the Safari House - Weavile, Ambipom, Gliscor)
 }
-WHO = {"babies": "Baby Seller", "smeargle": "Smeargle Seller", "magikarp": "Magikarp Seller"}
+WHO = {"babies": "Baby Seller", "smeargle": "Smeargle Seller", "magikarp": "Magikarp Seller", "house": "Pokemon Seller"}
 
 
 def condition(story, arg):
@@ -172,6 +181,13 @@ def event(state, ev, lines, show):
         return _area(state, ev["area"], lines, show)
     if ev.get("sell"):
         return _sell(state, ev["sell"], lines, show)
+    if ev.get("cord"):   # (S4: the Safari House's trade helper - the fan game's "trade it back"; here trades go through a Linking Cord)
+        story = state.game.story_manager
+        if story.inventory.get("LINKING_CORD", 0) > 0:
+            return show(["Trade Helper: Pokemon that evolve by trading? Use your Linking Cord on one."])
+        story.inventory["LINKING_CORD"] = 1
+        return show(["Trade Helper: Some Pokemon only evolve by trading. Use this Linking Cord - it works the same way!",
+                     "You got a Linking Cord."])
     if ev.get("lend_surf"):
         state.game.story_manager.story_flags[LENT_SURF] = True
         return show(list(lines or []) + ["Fisherman: Hop on! My Wailmer will carry you anywhere on the lake."])

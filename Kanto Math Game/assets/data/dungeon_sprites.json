@@ -76,8 +76,56 @@
     ]
   },
   "figures": {
+    "ORRE_SAFARI_ZONE:SCEPTILITE": {
+      "item": "SCEPTILITE"
+    },
+    "ORRE_SAFARI_ZONE:HOUSE SELLER": {
+      "sheet": "orre_npc_07.png"
+    },
+    "ORRE_SAFARI_ZONE:EVOLUTION SHOP": {
+      "sheet": "orre_npc_15.png"
+    },
+    "ORRE_SAFARI_ZONE:TRADE HELPER": {
+      "sheet": "orre_npc_06.png"
+    },
+    "ORRE_SAFARI_ZONE:MOLTRES": {
+      "sheet": "orre_pokemon_moltres.png"
+    },
+    "ORRE_SAFARI_ZONE:CAMERUPTITE": {
+      "item": "CAMERUPTITE"
+    },
+    "ORRE_SAFARI_ZONE:ZAPDOS": {
+      "sheet": "orre_pokemon_zapdos.png"
+    },
+    "ORRE_SAFARI_ZONE:REGIELEKI": {
+      "sheet": "orre_pokemon_regieleki.png"
+    },
+    "ORRE_SAFARI_ZONE:RESEARCH NOTES": {
+      "draw": "none"
+    },
+    "ORRE_SAFARI_ZONE:LATIAS": {
+      "sheet": "orre_pokemon_latias.png"
+    },
+    "ORRE_SAFARI_ZONE:LATIOS": {
+      "sheet": "orre_pokemon_latios.png"
+    },
+    "ORRE_SAFARI_ZONE:REGIDRAGO": {
+      "sheet": "orre_pokemon_regidrago.png"
+    },
+    "ORRE_SAFARI_ZONE:SUDOWOODO": {
+      "sheet": "orre_pokemon_sudowoodo.png"
+    },
+    "ORRE_SAFARI_ZONE:OTHER SUDOWOODO": {
+      "sheet": "orre_pokemon_sudowoodo.png"
+    },
+    "ORRE_SAFARI_ZONE:LATIASITE": {
+      "item": "LATIASITE"
+    },
+    "ORRE_SAFARI_ZONE:LATIOSITE": {
+      "item": "LATIOSITE"
+    },
     "ORRE_SAFARI_ZONE:ARTICUNO": {
-      "sheet": "orre_pokemon_08.png"
+      "sheet": "orre_pokemon_articuno.png"
     },
     "ORRE_SAFARI_ZONE:KING'S ROCK": {
       "item": "KINGS_ROCK"
