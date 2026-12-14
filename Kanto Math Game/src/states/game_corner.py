@@ -1014,17 +1014,33 @@ class PlatinumSlotsState(_Machine):
 
 # A Game Corner's walked-up machines and its SLOTS by town: Veilstone's are Platinum's Clefairy slots; elsewhere the
 # HeartGold/SoulSilver look (Voltorb Flip at a machine, Essentials' slots on the counter menu).
-MACHINES = {"VEILSTONE_CITY": "PlatinumSlotsState"}
+# "module:function" - the town's own machines by the tile walked up to (Mauville: Emerald's slots and roulette, 12-14).
+MACHINES = {"VEILSTONE_CITY": "PlatinumSlotsState", "MAUVILLE_CITY": "src.states.game_corner_emerald:machine"}
 
 
-def machine_state(game, previous_state, background=None):
+def _town_machine(game, previous_state, background, tile):
+    spec = MACHINES.get(game.story_manager.current_area_key, "")
+    if ":" not in spec:
+        return None
+    import importlib
+    mod, fn = spec.split(":")
+    return getattr(importlib.import_module(mod), fn)(game, previous_state, background, tile)
+
+
+def machine_state(game, previous_state, background=None, tile=None):
     """The screen for a Game Corner machine walked up to in this town."""
+    own = _town_machine(game, previous_state, background, tile)
+    if own is not None:
+        return own
     cls = globals().get(MACHINES.get(game.story_manager.current_area_key, ""), VoltorbFlipState)
     return cls(game, previous_state, background=background)
 
 
 def slots_state(game, previous_state, background=None):
     """The counter menu's SLOTS in this town."""
+    own = _town_machine(game, previous_state, background, None)
+    if own is not None:
+        return own
     cls = globals().get(MACHINES.get(game.story_manager.current_area_key, ""), SlotsState)
     return cls(game, previous_state, background=background)
 
@@ -1043,8 +1059,10 @@ PRIZES = {
     "GOLDENROD_CITY": [("POKEMON", 63, 200), ("POKEMON", 23, 700), ("POKEMON", 147, 2100),
                        ("POKEMON", 137, 6500), ("ITEM", "UPGRADE", 4000),   # (Jordan 11-16: Porygon and its Up-Grade, so Porygon2 is in Johto's first run)
                        ("ITEM", "EVERSTONE", 300), ("ITEM", "RARE_CANDY", 500), ("ITEM", "AMULET_COIN", 2000)],
-    "MAUVILLE_CITY": [("ITEM", "RARE_CANDY", 500), ("ITEM", "NUGGET", 1000), ("ITEM", "METAL_COAT", 1500),
-                      ("ITEM", "KINGS_ROCK", 1500)],
+    # Emerald's two prize windows (Bulbapedia): Double Team, Psychic, Flamethrower, Thunderbolt, Ice Beam (its three
+    # starter dolls are decorations, left out with the Secret Bases)
+    "MAUVILLE_CITY": [("ITEM", "TM275", 1500), ("ITEM", "TM120", 3500), ("ITEM", "TM125", 4000),
+                      ("ITEM", "TM126", 4000), ("ITEM", "TM135", 4000)],
     "HOENN_BATTLE_FRONTIER": [("ITEM", "RARE_CANDY", 500), ("ITEM", "PP_UP", 800), ("ITEM", "NUGGET", 1000),   # (the Battle Tower's
                               ("ITEM", "KINGS_ROCK", 1500), ("ITEM", "LEFTOVERS", 4000)],  #  secret floor, 11-15)
     "TWO_ISLAND": [],   # FireRed's Joyful Game Corner has no prize counter: its games give Berries (src/world/joyful_games.py)

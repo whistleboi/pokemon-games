@@ -788,6 +788,7 @@ def after_battle(game, fac, won):
 
 
 RULE_OF = {}   # (a facility that battles by another's rules: the Battle Tents, below)
+RULE_OF["jfactory"] = "factory"   # (HGSS's Battle Factory: rentals, six to choose three, a swap after each win - Johto, 12-14)
 _intro_before_rules = intro_lines
 
 
@@ -980,3 +981,199 @@ def intro_lines(game, fac):
                 f"Win your {nth} tournament in a row and Dome Ace Tucker will be waiting for you in its final.",
                 "Your team will be healed before every round. Here's your first opponent!"]
     return [f"{w} win{'s' if w != 1 else ''} in a row. Your team has been healed. On to {fr.ROUND_NAMES[w % fr.ROUNDS_DOME]}!"]
+
+
+# ---------------------------------------------------------------- the Battle Pike's rooms (Hoenn G8b, 12-14)
+# Emerald's rules (src/world/frontier_rules.py, the Pike part): seven rooms a pass, three paths before each, eight events;
+# the streak counts passes; Lucy in the last room after 2 passes in a row (Silver), then 10 (Gold).
+RULE_WORDS["pike"] = ("In the Battle Pike, a pass is seven rooms - choose one of three paths before each. A room may hold a "
+                      "battle, a wild Pokemon, someone who heals you... or something worse. Your Pokemon are not healed "
+                      "between rooms. You enter your first three.")
+_goal_before_pike, _brain_before_pike, _next_before_pike = goal, brain_next, next_trainer
+_after_before_pike, _problem_before_pike, _intro_before_pike = after_battle, rule_problem, intro_lines
+
+
+def _is_pike(fac):
+    return RULE_OF.get(fac, fac) == "pike" and fac not in TENTS
+
+
+def goal(game, fac):
+    if _is_pike(fac):
+        from src.world import frontier_rules as fr
+        return fr.PIKE_AGAIN if _flags(game).get(f"frontier_{fac}_silver") else fr.PIKE_FIRST
+    return _goal_before_pike(game, fac)
+
+
+def brain_next(game, fac):
+    if _is_pike(fac):   # (Lucy: the last room of the pass after enough passes in a row)
+        from src.world import frontier_rules as fr
+        return wins(game, fac) >= goal(game, fac) and fr.pike_room(game, fac) == fr.PIKE_ROOMS - 1
+    return _brain_before_pike(game, fac)
+
+
+def rule_problem(game, fac):
+    if _is_pike(fac):
+        from src.world import frontier_rules as fr
+        if len(fr.dome_team(game)) < 3:
+            return ["The Battle Pike takes three Pokemon - you enter your first three. Bring three, then come back."]
+        if all(p.current_hp <= 0 for p in fr.three(game)):
+            return ["Your Pokemon can't battle. Your challenge is over."]
+        return None
+    return _problem_before_pike(game, fac)
+
+
+def next_trainer(game, fac):
+    if _is_pike(fac):
+        from src.world import frontier_rules as fr
+        return fr.pike_trainer(game, fac, "brain" if brain_next(game, fac) else "single")
+    return _next_before_pike(game, fac)
+
+
+def after_battle(game, fac, won):
+    if not _is_pike(fac):
+        return _after_before_pike(game, fac, won)
+    from src.world import frontier_rules as fr
+    brain = brain_next(game, fac)
+    lines = fr.pike_after(game, fac, won)
+    if lines is not None:
+        return lines
+    out = list(_after_before_pike(game, fac, won) or [])   # (Lucy beaten: the Symbol; lost: the streak over)
+    _flags(game)[f"frontier_{fac}_room"] = 0
+    _flags(game).pop(f"frontier_{fac}_on", None)
+    if not won:
+        import re as _re
+        out = [_re.sub(r" win(s?)\b", lambda m: " passes" if m.group(1) else " pass", l) if l.startswith("Your streak ended") else l for l in out]
+    return [l for l in out if not l.startswith("Next time it's")] + (
+        ["Next time, Lucy waits after ten passes in a row - with her real team."] if won and brain and _flags(game).get(f"frontier_{fac}_gold") is None else [])
+
+
+def intro_lines(game, fac):
+    if not _is_pike(fac):
+        return _intro_before_pike(game, fac)
+    from src.world import frontier_rules as fr
+    if wins(game, fac) == 0 and fr.pike_room(game, fac) == 0:
+        return ["Welcome to the Battle Pike!", RULE_WORDS["pike"],
+                f"Make it through {goal(game, fac)} passes in a row and the Pike Queen will be waiting for you."]
+    return []
+
+# ---------------------------------------------------------------- Emerald's Battle Pyramid (Hoenn G8c, 12-14)
+# Walked: src/world/battle_pyramid.py. Its wins are rounds cleared in a row; Brandon waits at the peak of the third round
+# (Silver), then the tenth (Gold).
+_goal_before_pyramid = goal
+
+
+def goal(game, fac):
+    if fac == "pyramid":
+        return 9 if _flags(game).get("frontier_pyramid_silver") else 2
+    return _goal_before_pyramid(game, fac)
+
+
+# ---------------------------------------------------------------- Sinnoh's Battle Factory (Platinum; Sinnoh G9-1, 12-14)
+# Bulbapedia's Battle Factory (Generation IV) page: rental Pokemon only - six offered, keep three, and after each win you may
+# swap one for one of the beaten Trainer's (Hoenn's counter, frontier_rules.py: the same rules as Emerald's). Platinum's
+# Level 50 room: every Pokemon in the battle at Lv 50, Factory Head Thorton too. (Its Open Level room and Double/Multi
+# rooms: later G9 batches.)
+SINNOH_FACTORY_LEVEL = 50
+RULE_OF["sfactory"] = "factory"
+_next_trainer_before_sfactory = next_trainer
+
+
+def next_trainer(game, fac):
+    info = _next_trainer_before_sfactory(game, fac)
+    if fac == "sfactory":
+        info["battle_options"] = dict(info.get("battle_options") or {}, flat_level=SINNOH_FACTORY_LEVEL)
+        info["levels"] = [SINNOH_FACTORY_LEVEL] * len(info.get("team") or [])
+    if fac == "shall":   # (Sinnoh G9-2: the Battle Hall - one Pokemon, a type picked each battle; src/world/frontier_hall.py)
+        from src.world import frontier_hall
+        info = frontier_hall.next_trainer(game, info)
+    if fac == "scastle":   # (Sinnoh G9-3: the Battle Castle - Castle Points, no healing between battles; frontier_castle.py)
+        from src.world import frontier_castle
+        info = frontier_castle.next_trainer(game, info)
+    if fac == "sarcade":   # (Sinnoh G9-4: the Battle Arcade - the game board's event; src/world/frontier_arcade.py)
+        from src.world import frontier_arcade
+        info = frontier_arcade.next_trainer(game, info)
+    return info
+
+
+# ---------------------------------------------------------------- Sinnoh's Battle Hall (Platinum; Sinnoh G9-2, 12-14)
+RULE_OF["shall"] = "hall"
+RULE_OF["scastle"] = "castle"   # (Sinnoh G9-3)
+RULE_OF["sarcade"] = "arcade"   # (Sinnoh G9-4)
+_after_before_shall = after_battle
+
+
+def after_battle(game, fac, won):
+    lines = _after_before_shall(game, fac, won)
+    if fac == "shall":
+        from src.world import frontier_hall
+        lines = frontier_hall.after_battle(game, won) + list(lines)
+    if fac == "scastle":
+        from src.world import frontier_castle
+        lines = frontier_castle.after_battle(game, won) + list(lines)
+    if fac == "sarcade":
+        from src.world import frontier_arcade
+        lines = frontier_arcade.after_battle(game, won) + list(lines)
+    return lines
+
+
+# Sinnoh G9-5 (12-14): the Battle Tower's Double and Multi Battle Rooms, as Platinum's - no Palmer there (he battles in the
+# Single room only), so endless streaks, the best kept, BP for each win; Platinum's own Trainers, and in the Multi room one
+# of the five Stat Trainers beside you (src/world/frontier_tower.py; the attendant asks which room).
+ENDLESS.update({"stower_double": (4, None, True), "stower_multi": (2, None, True)})
+NAMES.update({"stower_double": "Battle Tower's Double Battle Room", "stower_multi": "Battle Tower's Multi Battle Room"})
+GEN4.update({"stower_double", "stower_multi"})
+# (G9-6: the Factory's Double Battles, as Platinum's - three rentals of six, two out at a time, Lv 50; no Thorton there,
+#  he battles in the singles only: an endless streak like the Tower's Double room. The Factory's own rules: RULE_OF.)
+ENDLESS["sfactory_double"] = (3, 50, True)
+NAMES["sfactory_double"] = "Battle Factory's Double Battles"
+GEN4.add("sfactory_double")
+RULE_OF["sfactory_double"] = "factory"
+_next_trainer_before_stower = next_trainer
+_rule_problem_before_stower = rule_problem
+
+
+def next_trainer(game, fac):
+    if fac in ("stower_double", "stower_multi", "sfactory_double", "sfactory_double_open"):
+        from src.world import frontier_tower
+        return frontier_tower.next_trainer(game, fac)
+    return _next_trainer_before_stower(game, fac)
+
+
+def rule_problem(game, fac):
+    if fac in ("stower_double", "stower_multi"):
+        from src.world import frontier_tower
+        return frontier_tower.rule_problem(game, fac)
+    return _rule_problem_before_stower(game, fac)
+
+
+# Sinnoh G9 leftovers (d), 12-14: the Factory's Open Level, as Platinum's (Bulbapedia, Battle Factory (Generation IV)) - Single
+# and Double Battles both have a Level 50 and an Open Level challenge, each its own streak; in the Open Level every rental and
+# every foe is Lv 100 and the sets run three rounds ahead. Thorton waits in the Open singles too; the Open doubles are endless,
+# as the Lv 50 ones. (Platinum's other facilities have no Open Level: the Tower, Castle and Arcade are Lv 50, the Hall by Rank.)
+SINNOH_FACTORY_OPEN = 100
+ENDLESS["sfactory_double_open"] = (3, SINNOH_FACTORY_OPEN, True)
+NAMES.update({"sfactory_open": "Battle Factory's Open Level", "sfactory_double_open": "Battle Factory's Open Level Double Battles"})
+GEN4.update({"sfactory_open", "sfactory_double_open"})
+RULE_OF.update({"sfactory_open": "factory", "sfactory_double_open": "factory"})
+BRAINS["sfactory_open"] = BRAINS["sfactory"]
+_next_trainer_before_sfactory_open = next_trainer
+_groups_before_sfactory_open = _groups
+
+
+def _groups(game, fac):
+    if fac == "sfactory_open":   # (three rounds ahead of the Lv 50 room: its strongest sets from the start)
+        return [2, 3] if wins(game, fac) < 2 and not _flags(game).get(f"frontier_{fac}_silver") else [3]
+    if fac == "sfactory_double_open":
+        return [3]
+    return _groups_before_sfactory_open(game, fac)
+
+
+def next_trainer(game, fac):
+    if fac == "sfactory_double_open":
+        from src.world import frontier_tower
+        return frontier_tower.next_trainer(game, fac)
+    info = _next_trainer_before_sfactory_open(game, fac)
+    if fac == "sfactory_open":
+        info["battle_options"] = dict(info.get("battle_options") or {}, flat_level=SINNOH_FACTORY_OPEN)
+        info["levels"] = [SINNOH_FACTORY_OPEN] * len(info.get("team") or [])
+    return info

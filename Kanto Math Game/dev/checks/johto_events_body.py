@@ -943,6 +943,203 @@ check(not story.story_flags.get("pokewalker", {}).get("mon") and story.story_fla
 check(_pw.next_course(story) is None, "...one course a Stroll, and the next needs its watts (Beautiful Beach: 200)")
 
 
+print("25) the Safari Zone's objects and day counts (12-14, SoulSilver's a/2/3/0): points x the days' multiplier bring Pokemon")
+import datetime as _dt
+from src.world import johto_safari as _js
+from src.states.systems import safari_objects as _so
+johto(badges=8)
+for _f in ("jsafari_objects", "jsafari_days", "jsafari_stamp", "jsafari_obj_since", "unlocked_national_dex"):
+    story.story_flags.pop(_f, None)
+story.story_flags["safari_layout"] = 0
+check(_js.objects_open(story) == [], "no objects before the National Pokedex")
+story.story_flags["unlocked_national_dex"] = True
+story.play_seconds = 1000.0
+_o1 = _js.objects_open(story)
+story.play_seconds = 1000.0 + 3 * 3600
+_o2 = _js.objects_open(story)
+story.play_seconds = 1000.0 + 20 * 3600
+check(len(_o1) == 6 and _o1[0] == "SHRUBBERY" and len(_o2) == 12 and len(_js.objects_open(story)) == 24,
+      f"...then six objects, six more every 3 hours played, all 24 ({len(_o1)}, {len(_o2)}, {len(_js.objects_open(story))})")
+check(_js.layout(story) == ["plains", "swamp", "meadow", "wetland", "peak", "forest"], "layout 1's six areas (the receptionist's first)")
+_day = _dt.date(2026, 12, 1)
+story.story_flags.pop("jsafari_stamp", None)
+_js.tick(story, _day)
+_js.tick(story, _day + _dt.timedelta(days=12))
+check(_js.days(story, "peak") == 12 and _js.days(story, "desert") == 0 and _js.multiplier(story, "peak", "plains") == 2
+      and _js.multiplier(story, "peak", "forest") == 1,
+      f"each midnight ages the areas in the layout only; Plains objects count x2 from 10 days, Forest from 20 ({_js.days(story, 'peak')} days)")
+check(_js.place(story, "peak", "SHRUBBERY", 5) == 5 and _js.points(story, "peak")["plains"] == 10 and _js.place(story, "peak", "TREE", 40) == 25
+      and _js.total_placed(story, "peak") == 30, "placing: 5 Shrubbery = 10 Plains points at x2; 30 objects an area at most")
+_js.place(story, "peak", "TREE", -25)
+_noon = 12
+_sl = _js.slots(story, "peak", "grass", _noon)
+check(_sl[0] == (264, 46) and _sl[1][0] != 335, f"Peak: 10 Plains points bring Linoone (slot 0, Lv 46), not yet Zangoose (12) ({_sl[:2]})")
+story.story_flags["jsafari_days"]["peak"] = 110
+_js.place(story, "peak", "SHRUBBERY", 2)
+_js.place(story, "peak", "TREE", 14)
+_p = _js.points(story, "peak")
+check(_p["forest"] == 56 and _p["plains"] == 28 and (288, 47) in _js.slots(story, "peak", "grass", _noon),
+      f"after 110 days (x4 each): 14 Trees + 7 Shrubbery = Forest 56 + Plains 28 - Vigoroth, as Bulbapedia's Peak table ({_p})")
+_js.place(story, "peak", "PUDDLE", 10)
+_sf = _js.slots(story, "peak", "surf", _noon)
+check(_sf[0] == (195, 25), f"...and its water: 10 Puddles (x3 Waterside at 110 days) bring Quagsire ({_sf[:2]})")
+saf = route("JOHTO_SAFARI_ZONE", "SAFARI_ZONE_GATE")
+story.story_flags["zone_JOHTO_SAFARI_ZONE"] = "peak"
+_pool = saf._get_wild_pool(saf.area_data)
+check(_pool.get("288") and _pool.get("264") and sum(_pool.values()) == 100, f"in the Safari's Peak the grass has them now ({_pool})")
+from src.world import levels as _lv
+_m = mk(288)
+_lv._set_wild(g, _m, "JOHTO_SAFARI_ZONE", "land")
+check(_m.level == 47, f"...at the game's own level (Vigoroth Lv {_m.level})")
+check(_js.pool(g, "OLD_ROD") and sum(_js.pool(g, "SUPER_ROD").values()) == 100, "the rods fish the area's own slots")
+story.story_flags["zone_JOHTO_SAFARI_ZONE"] = "plains"
+check(not _js.pool(g, "grass").get("288"), "...and another area keeps its own (no Vigoroth in the Plains)")
+_ad = g.loader.area_data["STORY_PROGRESSION"]["SAFARI_ZONE_GATE"]
+_rc = next(o for o in _ad["explore_options"] if o.get("text") == "Safari receptionist")
+said.clear()
+_js.event(saf, _rc["event"], [], lambda ls: said.extend(ls))
+_pl = g.current_state
+check([r[1] for r in getattr(_pl, "choices", [])] == ["area", "objects"], "the receptionist: AREA SETUP or OBJECT SETUP, with the National Dex")
+_pl.pick("objects")
+_os = g.current_state
+check(isinstance(_os, _so.SafariObjectsState) and _os.areas[_os.sel] == "plains", "OBJECT SETUP opens on the layout's first area")
+_os.sel = _os.areas.index("peak")
+_n0 = _js.placed(story, "peak").get("RED_FLOWER", 0)
+_rows = {k: (mi, pl) for mi, pl, _r, k in _os.object_rects()}
+_os.tap(_rows["RED_FLOWER"][1].center)
+_os.draw()
+check(_js.placed(story, "peak").get("RED_FLOWER", 0) == _n0 or _js.total_placed(story, "peak") == 30,
+      "a tap on + with the area full does nothing (30 at most)")
+_js.place(story, "peak", "PUDDLE", -10)
+_os.tap(_rows["RED_FLOWER"][1].center)
+check(_js.placed(story, "peak").get("RED_FLOWER", 0) == _n0 + 1, "...with room, + puts one in")
+import pygame as _pg
+_os.draw(); _pg.image.save(g.screen, "dev/checks/out/jsafari_objects.png")
+_os.leave()
+story.story_flags.pop("unlocked_national_dex", None)
+_js.event(saf, _rc["event"], [], lambda ls: said.extend(ls))
+_seen = []
+play(until=lambda: type(g.current_state).__name__ == "PickListState" and _seen.append(len(g.current_state.choices)) is None)
+check(_seen[:1] == [12],
+      "...before the National Dex, straight to the Area Setup (12 layouts)")
+
+
+print("26) the Battle Factory with rentals (12-14, HGSS; the shared frontier_rules): six to choose three, a swap after a win")
+from src.world import frontier as _fr2, frontier_rules as _fru
+johto(badges=8)
+for _k in [k for k in story.story_flags if k.startswith("frontier_jfactory")]:
+    story.story_flags.pop(_k, None)
+_own = list(story.player_team)
+check(_fr2.RULE_OF.get("jfactory") == "factory" and any("rentals" in l for l in _fr2.intro_lines(g, "jfactory")),
+      "Johto's Factory battles by the Factory's rules, and the attendant says so before the first battle")
+_went = []
+check(_fru.counter(g.current_state, g, "jfactory", lambda: _went.append(1)), "...the counter asks before a new streak")
+play(picks=[True, True, True])
+_rent = _fru.rentals(g, "jfactory")
+check(len(_rent) == 3 and len(set(_rent)) == 3 and _went == [1], f"...three rentals chosen from six, then on to the battle ({_rent})")
+_info = _fr2.next_trainer(g, "jfactory")
+check(_info["battle_options"].get("rental") == _rent and _info["battle_options"].get("no_bag") and story.player_team == _own,
+      "...the battle gets the rentals (no Bag), and your own team waits at the counter")
+story.story_flags["frontier_jfactory_wins"] = 1
+_fr2.after_battle(g, "jfactory", True)
+_foe = _info["team"][0]
+_went.clear()
+check(_fru.counter(g.current_state, g, "jfactory", lambda: _went.append(1)), "...after a win, the counter offers a swap")
+play(picks=[_foe, 0])
+check(_fru.rentals(g, "jfactory")[0] == _foe and _went == [1], f"...one of the beaten team swapped in ({_fru.rentals(g, 'jfactory')})")
+_ln = _fr2.after_battle(g, "jfactory", False)
+check(not _fru.rentals(g, "jfactory") and any("returned" in l for l in _ln), "...a loss ends the streak: the rentals go back")
+
+
+print("27) the Pokeathlon's Speed Course (12-14, HGSS: SoulSilver's own stars, teams and event art; Bulbapedia's rules)")
+import datetime as _dt27
+import random as _r27
+from src.world import pokeathlon as _pa
+from src.states.systems import pokeathlon_events as _pe
+johto(badges=2)
+for _k in [k for k in story.story_flags if k.startswith("athlon_")]:
+    story.story_flags.pop(_k, None)
+check(len(_pa.data()["stats"]) == 493 and _pa.species_stars(25)["speed"] == (3, 4, 1) and _pa.species_stars(250)["jump"] == (5, 5, 5),
+      "every Gen 1-4 Pokemon's stars from SoulSilver's file (Pikachu's Speed: 3, at most 4, at least 1; Ho-Oh's Jump always 5)")
+_pk = mk(25); _pk.nature = "HARDY"
+_days = {_pa.stars(_pk, _dt27.date(2026, 12, d))["speed"] for d in range(1, 29)}
+_pows = {_pa.stars(_pk, _dt27.date(2026, 12, d))["power"] for d in range(1, 29)}
+check(_days <= {1, 2, 3, 4} and _pows <= {1, 2, 3, 4} and len(_days | _pows) > 2, f"...a Hardy one moves by the day, within its least and most ({_days}, {_pows})")
+_hoh = mk(250); _hoh.nature = "BRAVE"
+check({_pa.stars(_hoh, _dt27.date(2026, 12, d))["jump"] for d in range(1, 29)} == {5}, "...and never below its least (Ho-Oh's Jump)")
+_rv = _pa.rivals()["teams"]
+check(len(_rv) == 100 and _rv[0]["mons"] == [25, 216, 37] and _rv[0]["name"] == "Susie",
+      "the other teams from the file: 100 (Susie's Pikachu, Teddiursa, Vulpix first)")
+_seen = set()
+for _s in range(40):
+    for _t in _pa.rival_teams(_r27.Random(_s), "speed"):
+        _seen.add(_t["leader"])
+check(_seen == {_rv[k]["name"] for k in range(5)} and all(_t["name"].startswith("Team ") for _t in _pa.rival_teams(_r27.Random(1), "jump")),
+      f"...the Speed Course draws three of its own five ({sorted(_seen)})")
+import os as _os27
+_need = ["hurdle_lane1", "hurdle_hurdle", "hurdle_hurdle_down", "pennant_field", "pennant_flag", "relay_track", "relay_switch", "ready"]
+check(all(_os27.path.isfile(_os27.path.join(_pe.ART_DIR, n + ".png")) for n in _need), "the events' own pictures, from the file")
+dome = route("POKEATHLON_DOME", "NATIONAL_PARK")
+_door = next(o for o in g.loader.area_data["STORY_PROGRESSION"]["POKEATHLON_DOME"]["explore_options"] if o.get("door") == "dome")
+said.clear()
+_pa.event(dome, _door["event"], [], lambda ls: said.extend(ls))
+check(any("UNDER CONSTRUCTION" in l for l in said), "before Whitney the Dome is shut")
+johto(badges=3)
+story.player_team = [mk(25), mk(155), mk(16), mk(187)]
+dome = route("POKEATHLON_DOME", "NATIONAL_PARK")
+_pa.event(dome, _door["event"], [], lambda ls: said.extend(ls))
+_pl = g.current_state
+check([r[1] for r in _pl.choices] == ["speed", "power", "skill", "stamina", "jump"], "...after: the reception's five courses")
+_pl.pick("speed")
+for _k in (0, 1, 2):
+    g.current_state.pick(_k)
+_run = g.current_state
+check(isinstance(_run, _pe.AthlonState) and [m.id for m in _run.teams[0]["mons"]] == [25, 155, 16] and len(_run.teams) == 4,
+      "...the Speed Course with three of yours, against three other teams")
+import pygame as _pg
+_run.draw(); _pg.image.save(g.screen, "dev/checks/out/athlon_intro.png")
+_run.next()
+for _i in range(240):
+    _run.ev.autoplay(); _run.ev.step(1 / 30)
+_run.draw(); _pg.image.save(g.screen, "dev/checks/out/athlon_hurdle.png")
+_hd = _pe.HurdleDash(_run, _r27.Random(4))
+while not _hd.done:
+    _hd.step(1 / 30)
+check(all(_hd.misses[0]) and _hd.points[0] < 100, f"Hurdle Dash: never jumping breaks hurdles (a miss each) and costs time ({_hd.points[0]} points)")
+_hd = _pe.HurdleDash(_run, _r27.Random(4))
+while not _hd.done:
+    _hd.autoplay(); _hd.step(1 / 30)
+check(not any(_hd.misses[0]) and _hd.points[0] > 100 and max(r["boost"] for r in _hd.r[:3]) == 4,
+      f"...jumping just before each hurdle: no misses, full boost ({_hd.points[0]} points; the others {_hd.points[1:]})")
+_pc = _pe.PennantCapture(_run, _r27.Random(5))
+for _i in range(600):
+    _pc.autoplay(); _pc.step(1 / 30)
+_run.ev = _pc; _run.draw(); _pg.image.save(g.screen, "dev/checks/out/athlon_pennant.png")
+while not _pc.done:
+    _pc.autoplay(); _pc.step(1 / 30)
+check(_pc.got >= 15 and _pc.points[0] == min(200, _pc.got * 3) and all(_pc.points[1:]), f"Pennant Capture: flags back to the start, 3 points each ({_pc.got} flags)")
+_rr = _pe.RelayRun(_run, _r27.Random(6))
+while not _rr.done:
+    _rr.dash(); _rr.step(1 / 30)
+check(any(_rr.misses[0]), "Relay Run: dashing without a switch tires it out - it faints (a miss)")
+_rr = _pe.RelayRun(_run, _r27.Random(6))
+for _i in range(900):
+    _rr.autoplay(); _rr.step(1 / 30)
+_run.ev = _rr; _run.draw(); _pg.image.save(g.screen, "dev/checks/out/athlon_relay.png")
+while not _rr.done:
+    _rr.autoplay(); _rr.step(1 / 30)
+check(not any(_rr.misses[0]) and 9 <= _rr.tm[0]["laps"] and _rr.points[0] == min(200, int(_rr.tm[0]["laps"] * 10)),
+      f"...switching before it tires: no misses, {_rr.tm[0]['laps']:.1f} laps")
+_run = _pe.AthlonState(g, dome, "speed", story.player_team[:3], rng=_r27.Random(7))
+_run.stars[1:] = [[{s: 1 for s in _pa.STATS}] * 3 for _ in range(3)]
+_place, _ln = _run.play_all()
+_run.draw(); _pg.image.save(g.screen, "dev/checks/out/athlon_final.png")
+_ch = _run.teams[0]["bonus"]["challenge"]
+check(_place == 1 and story.story_flags.get("athlon_points") == 100 and "speed" in story.story_flags["athlon_medals"].get("25", [])
+      and _ch == 75 - _pa.team_stars(story.player_team[:3]),
+      f"a win: 100 Athlete Points and a Speed Medal for each species; the Challenge bonus = 75 - the team's stars ({_ln[:2]}, {_ch})")
+check(story.story_flags["athlon_records"]["speed"] == _run.teams[0]["total"], "...and the course record")
+
 # (pictures to look at: the Bell Tower's Suicune, Ilex's Farfetch'd)
 johto(badges=8, flags=("wise_trio_beaten",), items=("CLEAR_BELL",))
 story.story_flags.pop("bell_tower_suicune_defeated", None)
@@ -952,5 +1149,90 @@ check(len(_su) == 1 and (_su[0].x, _su[0].y) == (12, 6), f"Suicune stands in the
 bt.run.player = (12, 9); frames(30); pygame.image.save(g.screen, "dev/checks/out/johto_bell_suicune.png")
 story.story_flags.pop("ilex_farfetchd_1", None); story.story_flags.pop("ilex_farfetchd_2", None)
 il = route("ILEX_FOREST", "AZALEA_TOWN"); il.run.player = (25, 65); frames(30); pygame.image.save(g.screen, "dev/checks/out/johto_ilex_farfetchd.png")
+
+print("28) the Pokeathlon's Power Course (12-14, HGSS: SoulSilver's own art; Bulbapedia's rules)")
+import random as _r28
+import os as _os28
+import pygame as _pg
+from src.world import pokeathlon as _pa
+from src.states.systems import pokeathlon_events as _pe
+johto(badges=3)
+for _k in [k for k in story.story_flags if k.startswith("athlon_")]:
+    story.story_flags.pop(_k, None)
+story.player_team = [mk(68), mk(208), mk(143), mk(25)]   # (Machamp, Steelix, Snorlax)
+_need = ["block_dojo", "block_block", "block_fist", "circle_stage", "circle_water", "circle_digit5", "goal_field", "goal_ball", "goal_net"]
+check(all(_os28.path.isfile(_os28.path.join(_pe.ART_DIR, n + ".png")) for n in _need), "the Power events' own pictures, from the file")
+dome = route("POKEATHLON_DOME", "NATIONAL_PARK")
+_door = next(o for o in g.loader.area_data["STORY_PROGRESSION"]["POKEATHLON_DOME"]["explore_options"] if o.get("door") == "dome")
+said.clear()
+_pa.event(dome, _door["event"], [], lambda ls: said.extend(ls))
+_pl = g.current_state
+_pl.pick("power")
+for _k in (0, 1, 2):
+    g.current_state.pick(_k)
+_run = g.current_state
+check(isinstance(_run, _pe.AthlonState) and _run.order == ["block", "circle", "goal"] and
+      {t["leader"] for t in _run.teams[1:]} <= {_pa.rivals()["teams"][k]["name"] for k in range(5, 10)},
+      f"the reception runs the Power Course, against three of its own five teams ({[t['name'] for t in _run.teams[1:]]})")
+_run.next()
+# Block Smash
+_bs = _pe.BlockSmash(_run, _r28.Random(1))
+for _i in range(300):
+    _bs.hit(0); _bs.step(1 / 30)
+check(any(_bs.misses[0]), "Block Smash: hitting on and on without a switch tires it out - it faints (a miss)")
+_bs = _pe.BlockSmash(_run, _r28.Random(1))
+for _i in range(450):
+    _bs.autoplay(); _bs.step(1 / 30)
+    if _i == 200:
+        _bs.hit(0, crack=True); _bs.hit(0, crack=True); _bs.hit(0, crack=True)
+    if _i == 240:
+        _run.ev = _bs; _run.draw(); _pg.image.save(g.screen, "dev/checks/out/athlon_block.png")
+while not _bs.done:
+    _bs.autoplay(); _bs.step(1 / 30)
+_low = _pe.BlockSmash(_run, _r28.Random(1)); _low.st = [[{s: 1 for s in _pa.STATS}] * 3] * 4
+check(_bs.done and _bs.points[0] == min(200, _bs.tm[0]["blocks"]) and _bs.tm[0]["blocks"] > 30 and _low.need(0) == 6 and _pe.BlockSmash(_run, _r28.Random(9)).need(0) == 2,
+      f"...Power decides the hits a block takes (six at one star; two for Machamp); switching in time: {_bs.tm[0]['blocks']} blocks, the others {[t['blocks'] for t in _bs.tm[1:]]}")
+_bs2 = _pe.BlockSmash(_run, _r28.Random(2))
+for _i in range(6):
+    _bs2.hit(0, crack=True)
+check(_bs2.tm[0]["high"] > 0 and _bs2.tm[0]["blocks"] == 18, "...six cracks in a row: High Tension (three blocks a crack)")
+# Circle Push
+_cp = _pe.CirclePush(_run, _r28.Random(3))
+check([len(r[1]) for r in _cp.ROUNDS] == [1, 2, 2, 3, 3, 3] and sum(max(r[1]) * 3 for r in _cp.ROUNDS) == 66,
+      "Circle Push: six rounds, 1; 2,3; 2,3; 2,3,5; 3,5,5; 3,5,5 (a perfect 66)")
+for _i in range(int(20 / (1 / 30))):
+    _cp.autoplay(); _cp.step(1 / 30)
+_run.ev = _cp; _run.draw(); _pg.image.save(g.screen, "dev/checks/out/athlon_circle.png")
+while not _cp.done:
+    _cp.autoplay(); _cp.step(1 / 30)
+check(_cp.got[0] >= 25 and all(_cp.got[1:]) and _cp.points[0] == min(200, _cp.got[0] * 3), f"...heading for the best circles scores ({_cp.got}, points {_cp.points})")
+_cp = _pe.CirclePush(_run, _r28.Random(3))
+_m = _cp.mine(0); _m["tx"], _m["ty"] = _cp.STAGE.x - 80, _m["y"]
+for _i in range(120):
+    _cp.step(1 / 30)
+check(_m["out"], "...walking off the stage: out till the round ends")
+# Goal Roll
+_gr = _pe.GoalRoll(_run, _r28.Random(4))
+_b = _gr.balls[0]; _b["x"], _b["y"] = _gr.at(20, 20); _b["last"] = (0, 0)
+_gr.step(1 / 30)
+check(_gr.got[0] == 0 and _gr.got.count(0) == 4, "Goal Roll: into your own goal scores nothing")
+_gr.got = [0, 2, 0, 0]
+_b = _gr.balls[0]; _b["x"], _b["y"] = _gr.at(250, 6); _b["last"] = (0, 1); _b["gold"] = True
+_gr.step(1 / 30)
+check(_gr.got[:2] == [2, 1], "...into another's: a gold ball 2 for the last to touch it, one less for that goal's team")
+_gr = _pe.GoalRoll(_run, _r28.Random(5))
+for _i in range(int(70 / (1 / 30))):
+    _gr.autoplay(); _gr.step(1 / 30)
+_run.ev = _gr; _run.draw(); _pg.image.save(g.screen, "dev/checks/out/athlon_goal.png")
+while not _gr.done:
+    _gr.autoplay(); _gr.step(1 / 30)
+_beat = sum(1 for k in (1, 2, 3) if _gr.got[0] > _gr.got[k])
+check(len(_gr.balls) == 2 and sum(_gr.got) > 0 and _gr.points[0] == min(200, 60 + 5 * _gr.got[0] + (0, 10, 20, 40)[_beat]),
+      f"...Second wind brings a second ball; 60 + 5 a goal + the beat bonus ({_gr.got}, points {_gr.points})")
+_run = _pe.AthlonState(g, dome, "power", story.player_team[:3], rng=_r28.Random(7))
+_place, _ln = _run.play_all()
+_run.draw(); _pg.image.save(g.screen, "dev/checks/out/athlon_power_final.png")
+check(_place in (1, 2, 3, 4) and story.story_flags["athlon_records"]["power"] == _run.teams[0]["total"],
+      f"the whole Power Course to the end: place {_place}, the course record ({_ln[:4]})")
 
 print(f"##### {fails} failures")

@@ -76,6 +76,207 @@
     ]
   },
   "figures": {
+    "HOENN_TRAINER_HILL:Receptionist": {
+      "sheet": "em_85.png"
+    },
+    "HOENN_BATTLE_PYRAMID:Pyramid Trainer 1-1": {
+      "sheet": "em_40.png"
+    },
+    "HOENN_BATTLE_PYRAMID:Pyramid Trainer 1-2": {
+      "sheet": "em_21.png"
+    },
+    "HOENN_BATTLE_PYRAMID:Pyramid Trainer 1-3": {
+      "sheet": "em_31.png"
+    },
+    "HOENN_BATTLE_PYRAMID:Pyramid Trainer 2-1": {
+      "sheet": "em_34.png"
+    },
+    "HOENN_BATTLE_PYRAMID:Pyramid Trainer 2-2": {
+      "sheet": "em_55.png"
+    },
+    "HOENN_BATTLE_PYRAMID:Pyramid Trainer 2-3": {
+      "sheet": "em_66.png"
+    },
+    "HOENN_BATTLE_PYRAMID:Pyramid Trainer 3-1": {
+      "sheet": "em_20.png"
+    },
+    "HOENN_BATTLE_PYRAMID:Pyramid Trainer 3-2": {
+      "sheet": "em_44.png"
+    },
+    "HOENN_BATTLE_PYRAMID:Pyramid Trainer 3-3": {
+      "sheet": "em_33.png"
+    },
+    "HOENN_BATTLE_PYRAMID:Pyramid Trainer 3-4": {
+      "sheet": "em_32.png"
+    },
+    "HOENN_BATTLE_PYRAMID:Pyramid Trainer 4-1": {
+      "sheet": "em_21.png"
+    },
+    "HOENN_BATTLE_PYRAMID:Pyramid Trainer 4-2": {
+      "sheet": "em_31.png"
+    },
+    "HOENN_BATTLE_PYRAMID:Pyramid Trainer 4-3": {
+      "sheet": "em_48.png"
+    },
+    "HOENN_BATTLE_PYRAMID:Pyramid Trainer 4-4": {
+      "sheet": "em_40.png"
+    },
+    "HOENN_BATTLE_PYRAMID:Pyramid Trainer 5-1": {
+      "sheet": "em_55.png"
+    },
+    "HOENN_BATTLE_PYRAMID:Pyramid Trainer 5-2": {
+      "sheet": "em_66.png"
+    },
+    "HOENN_BATTLE_PYRAMID:Pyramid Trainer 5-3": {
+      "sheet": "em_37.png"
+    },
+    "HOENN_BATTLE_PYRAMID:Pyramid Trainer 5-4": {
+      "sheet": "em_34.png"
+    },
+    "HOENN_BATTLE_PYRAMID:Pyramid Trainer 6-1": {
+      "sheet": "em_44.png"
+    },
+    "HOENN_BATTLE_PYRAMID:Pyramid Trainer 6-2": {
+      "sheet": "em_33.png"
+    },
+    "HOENN_BATTLE_PYRAMID:Pyramid Trainer 6-3": {
+      "sheet": "em_32.png"
+    },
+    "HOENN_BATTLE_PYRAMID:Pyramid Trainer 6-4": {
+      "sheet": "em_20.png"
+    },
+    "HOENN_BATTLE_PYRAMID:Pyramid Trainer 6-5": {
+      "sheet": "em_44.png"
+    },
+    "HOENN_BATTLE_PYRAMID:Pyramid Trainer 7-1": {
+      "sheet": "em_31.png"
+    },
+    "HOENN_BATTLE_PYRAMID:Pyramid Trainer 7-2": {
+      "sheet": "em_48.png"
+    },
+    "HOENN_BATTLE_PYRAMID:Pyramid Trainer 7-3": {
+      "sheet": "em_40.png"
+    },
+    "HOENN_BATTLE_PYRAMID:Pyramid Trainer 7-4": {
+      "sheet": "em_21.png"
+    },
+    "HOENN_BATTLE_PYRAMID:Pyramid Trainer 7-5": {
+      "sheet": "em_31.png"
+    },
+    "HOENN_BATTLE_PYRAMID:Attendant": {
+      "sheet": "em_85.png"
+    },
+    "HOENN_TRAINER_HILL:Nurse": {
+      "sheet": "em_58.png"
+    },
+    "HOENN_TRAINER_HILL:Clerk": {
+      "sheet": "em_83.png"
+    },
+    "HOENN_TRAINER_HILL:Time Board fan": {
+      "sheet": "em_14.png"
+    },
+    "HOENN_TRAINER_HILL:Eager Trainer": {
+      "sheet": "em_33.png"
+    },
+    "HOENN_TRAINER_HILL:Owner": {
+      "sheet": "em_48.png"
+    },
+    "HOENN_TRAINER_HILL:Hex Maniac Alaina": {
+      "sheet": "em_40.png"
+    },
+    "HOENN_TRAINER_HILL:Triathlete Alfonso": {
+      "sheet": "em_51.png"
+    },
+    "HOENN_TRAINER_HILL:Black Belt Theodore": {
+      "sheet": "em_44.png"
+    },
+    "HOENN_TRAINER_HILL:Pokémon Breeder Jayden": {
+      "sheet": "em_20.png"
+    },
+    "HOENN_TRAINER_HILL:Pokémon Breeder Salvadore": {
+      "sheet": "em_65.png"
+    },
+    "HOENN_TRAINER_HILL:Pokémon Breeder Veronica": {
+      "sheet": "em_20.png"
+    },
+    "HOENN_TRAINER_HILL:Psychic Keenan": {
+      "sheet": "em_37.png"
+    },
+    "HOENN_TRAINER_HILL:Aroma Lady Kristina": {
+      "sheet": "em_20.png"
+    },
+    "HOENN_TRAINER_HILL:Gentleman Terrance": {
+      "sheet": "em_48.png"
+    },
+    "HOENN_TRAINER_HILL:Lady Elizabeth": {
+      "sheet": "em_20.png"
+    },
+    "HOENN_TRAINER_HILL:Parasol Lady Annabell": {
+      "sheet": "em_34.png"
+    },
+    "HOENN_TRAINER_HILL:Collector Coleman": {
+      "sheet": "em_39.png"
+    },
+    "HOENN_TRAINER_HILL:Rich Boy Enrique": {
+      "sheet": "em_15.png"
+    },
+    "HOENN_TRAINER_HILL:Lady Colleen": {
+      "sheet": "em_20.png"
+    },
+    "HOENN_TRAINER_HILL:Poké Fan Kimberly": {
+      "sheet": "em_18.png"
+    },
+    "HOENN_TRAINER_HILL:Poké Fan Francisco": {
+      "sheet": "em_25.png"
+    },
+    "HOENN_TRAINER_HILL:Pokémon Ranger Meredith": {
+      "sheet": "em_32.png"
+    },
+    "HOENN_TRAINER_HILL:Kindler Bernard": {
+      "sheet": "em_66.png"
+    },
+    "HOENN_TRAINER_HILL:Ruin Maniac Abraham": {
+      "sheet": "em_55.png"
+    },
+    "HOENN_TRAINER_HILL:Tuber Luc": {
+      "sheet": "em_53.png"
+    },
+    "HOENN_TRAINER_HILL:Youngster Breyden": {
+      "sheet": "em_35.png"
+    },
+    "HOENN_TRAINER_HILL:Tuber Aniya": {
+      "sheet": "em_54.png"
+    },
+    "HOENN_TRAINER_HILL:Bird Keeper Dane": {
+      "sheet": "em_66.png"
+    },
+    "HOENN_TRAINER_HILL:Triathlete Stephanie": {
+      "sheet": "em_43.png"
+    },
+    "HOENN_TRAINER_HILL:Cooltrainer Alfred": {
+      "sheet": "em_33.png"
+    },
+    "HOENN_TRAINER_HILL:Psychic Edie": {
+      "sheet": "em_47.png"
+    },
+    "HOENN_TRAINER_HILL:Cooltrainer Roderick": {
+      "sheet": "em_33.png"
+    },
+    "HOENN_TRAINER_HILL:Cooltrainer Alicia": {
+      "sheet": "em_34.png"
+    },
+    "HOENN_TRAINER_HILL:Expert Terrence": {
+      "sheet": "em_21.png"
+    },
+    "HOENN_TRAINER_HILL:Expert Carlotta": {
+      "sheet": "em_22.png"
+    },
+    "HOENN_TRAINER_HILL:Pokémon Ranger Nora": {
+      "sheet": "em_32.png"
+    },
+    "HOENN_TRAINER_HILL:Pokémon Ranger Gav": {
+      "sheet": "em_31.png"
+    },
     "ORRE_SAFARI_ZONE:SCEPTILITE": {
       "item": "SCEPTILITE"
     },
@@ -101,6 +302,9 @@
       "sheet": "orre_pokemon_regieleki.png"
     },
     "ORRE_SAFARI_ZONE:RESEARCH NOTES": {
+      "draw": "none"
+    },
+    "ORRE_SAFARI_ZONE:SEABED CANDIES": {
       "draw": "none"
     },
     "ORRE_SAFARI_ZONE:LATIAS": {
@@ -39908,120 +40112,6 @@
     "ETERNA_FOREST:Pokemon Ranger": {
       "sheet": "g5_hoenn_ranger_f.png"
     },
-    "HOENN_TRAINER_HILL:Receptionist": {
-      "sheet": "em_85.png"
-    },
-    "HOENN_TRAINER_HILL:Nurse": {
-      "sheet": "em_58.png"
-    },
-    "HOENN_TRAINER_HILL:Clerk": {
-      "sheet": "em_83.png"
-    },
-    "HOENN_TRAINER_HILL:Time Board fan": {
-      "sheet": "em_14.png"
-    },
-    "HOENN_TRAINER_HILL:Eager Trainer": {
-      "sheet": "em_33.png"
-    },
-    "HOENN_TRAINER_HILL:Owner": {
-      "sheet": "em_48.png"
-    },
-    "HOENN_TRAINER_HILL:Hex Maniac Alaina": {
-      "sheet": "em_40.png"
-    },
-    "HOENN_TRAINER_HILL:Triathlete Alfonso": {
-      "sheet": "em_51.png"
-    },
-    "HOENN_TRAINER_HILL:Black Belt Theodore": {
-      "sheet": "em_44.png"
-    },
-    "HOENN_TRAINER_HILL:Pokémon Breeder Jayden": {
-      "sheet": "em_20.png"
-    },
-    "HOENN_TRAINER_HILL:Pokémon Breeder Salvadore": {
-      "sheet": "em_65.png"
-    },
-    "HOENN_TRAINER_HILL:Pokémon Breeder Veronica": {
-      "sheet": "em_20.png"
-    },
-    "HOENN_TRAINER_HILL:Psychic Keenan": {
-      "sheet": "em_37.png"
-    },
-    "HOENN_TRAINER_HILL:Aroma Lady Kristina": {
-      "sheet": "em_20.png"
-    },
-    "HOENN_TRAINER_HILL:Gentleman Terrance": {
-      "sheet": "em_48.png"
-    },
-    "HOENN_TRAINER_HILL:Lady Elizabeth": {
-      "sheet": "em_20.png"
-    },
-    "HOENN_TRAINER_HILL:Parasol Lady Annabell": {
-      "sheet": "em_34.png"
-    },
-    "HOENN_TRAINER_HILL:Collector Coleman": {
-      "sheet": "em_39.png"
-    },
-    "HOENN_TRAINER_HILL:Rich Boy Enrique": {
-      "sheet": "em_15.png"
-    },
-    "HOENN_TRAINER_HILL:Lady Colleen": {
-      "sheet": "em_20.png"
-    },
-    "HOENN_TRAINER_HILL:Poké Fan Kimberly": {
-      "sheet": "em_18.png"
-    },
-    "HOENN_TRAINER_HILL:Poké Fan Francisco": {
-      "sheet": "em_25.png"
-    },
-    "HOENN_TRAINER_HILL:Pokémon Ranger Meredith": {
-      "sheet": "em_32.png"
-    },
-    "HOENN_TRAINER_HILL:Kindler Bernard": {
-      "sheet": "em_66.png"
-    },
-    "HOENN_TRAINER_HILL:Ruin Maniac Abraham": {
-      "sheet": "em_55.png"
-    },
-    "HOENN_TRAINER_HILL:Tuber Luc": {
-      "sheet": "em_53.png"
-    },
-    "HOENN_TRAINER_HILL:Youngster Breyden": {
-      "sheet": "em_35.png"
-    },
-    "HOENN_TRAINER_HILL:Tuber Aniya": {
-      "sheet": "em_54.png"
-    },
-    "HOENN_TRAINER_HILL:Bird Keeper Dane": {
-      "sheet": "em_66.png"
-    },
-    "HOENN_TRAINER_HILL:Triathlete Stephanie": {
-      "sheet": "em_43.png"
-    },
-    "HOENN_TRAINER_HILL:Cooltrainer Alfred": {
-      "sheet": "em_33.png"
-    },
-    "HOENN_TRAINER_HILL:Psychic Edie": {
-      "sheet": "em_47.png"
-    },
-    "HOENN_TRAINER_HILL:Cooltrainer Roderick": {
-      "sheet": "em_33.png"
-    },
-    "HOENN_TRAINER_HILL:Cooltrainer Alicia": {
-      "sheet": "em_34.png"
-    },
-    "HOENN_TRAINER_HILL:Expert Terrence": {
-      "sheet": "em_21.png"
-    },
-    "HOENN_TRAINER_HILL:Expert Carlotta": {
-      "sheet": "em_22.png"
-    },
-    "HOENN_TRAINER_HILL:Pokémon Ranger Nora": {
-      "sheet": "em_32.png"
-    },
-    "HOENN_TRAINER_HILL:Pokémon Ranger Gav": {
-      "sheet": "em_31.png"
-    },
     "HEARTHOME_CITY:Amity man": {
       "sheet": "pt_man2.png"
     },
@@ -40042,6 +40132,24 @@
     },
     "JUBILIFE_CITY:Jubilife TV man": {
       "sheet": "pt_cameraman.png"
+    },
+    "MAUVILLE_CITY:Bard": {
+      "sheet": "em_66.png"
+    },
+    "MAUVILLE_CITY:Hipster": {
+      "sheet": "em_189.png"
+    },
+    "MAUVILLE_CITY:Trader": {
+      "sheet": "em_190.png"
+    },
+    "MAUVILLE_CITY:Storyteller": {
+      "sheet": "em_190.png"
+    },
+    "MAUVILLE_CITY:Giddy": {
+      "sheet": "em_189.png"
+    },
+    "FALLARBOR_TOWN:Meteorite": {
+      "item": "METEORITE"
     }
   },
   "townsperson": "NPC 17.png",

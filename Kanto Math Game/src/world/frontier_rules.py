@@ -260,6 +260,12 @@ def rental_apply(b, foes):
         b._rental_saved = story.player_team
         story.player_team = [story.player_team[i] for i in opts["team_only"] if 0 <= i < len(story.player_team)]
         return
+    if __import__("src.world.frontier_hall", fromlist=["apply"]).apply(b):   # (Sinnoh's Battle Hall: your one entered Pokemon)
+        return
+    if __import__("src.world.frontier_castle", fromlist=["apply"]).apply(b):   # (Sinnoh's Battle Castle: your three, rented items)
+        return
+    if __import__("src.world.frontier_arcade", fromlist=["apply"]).apply(b):   # (Sinnoh's Battle Arcade: your three, the board's event)
+        return
     if not ids and not flat:
         return
     story = b.game.story_manager
@@ -275,6 +281,8 @@ def rental_apply(b, foes):
 
 
 def rental_restore(b):
+    __import__("src.world.frontier_castle", fromlist=["restore"]).restore(b)   # (the Battle Castle: your own held items back)
+    __import__("src.world.frontier_arcade", fromlist=["restore"]).restore(b)   # (the Battle Arcade: items and levels back)
     if getattr(b, "_rental_saved", None) is not None:
         b.game.story_manager.player_team = b._rental_saved
         b._rental_saved = None
@@ -285,6 +293,22 @@ def counter(state, game, fac, then):
     Returns True when it's asking (then() goes on to the battle), False when there's nothing to ask."""
     from src.states.systems.pick_list import PickListState
     from src.states.overworld.common import _say_then
+    if fac == "stower":   # (Sinnoh's Battle Tower: which room - Single, Double or Multi; src/world/frontier_tower.py)
+        return __import__("src.world.frontier_tower", fromlist=["counter"]).counter(state, game, then)
+    if fac == "sarcade":   # (Sinnoh's Battle Arcade: the game board before each battle - src/world/frontier_arcade.py)
+        return __import__("src.world.frontier_arcade", fromlist=["counter"]).counter(state, game, then)
+    if fac == "scastle":   # (Sinnoh's Battle Castle: Castle Points, rentals, a look at the foe - src/world/frontier_castle.py)
+        return __import__("src.world.frontier_castle", fromlist=["counter"]).counter(state, game, then)
+    if fac == "shall":   # (Sinnoh's Battle Hall: enter one Pokemon, then pick a type - src/world/frontier_hall.py)
+        return __import__("src.world.frontier_hall", fromlist=["counter"]).counter(state, game, then)
+    if fac == "sfactory" and not rentals(game, fac) and not getattr(state, "_factory_room", False):   # (Sinnoh's Factory:
+        def rest():                                                                     #  Single or Double Battles, G9-6)
+            state._factory_room = True
+            try:
+                return counter(state, game, fac, then)
+            finally:
+                state._factory_room = False
+        return __import__("src.world.frontier_tower", fromlist=["factory_counter"]).factory_counter(state, game, then, rest)
     flags = _f(game)
     if not rentals(game, fac):
         from src.world import frontier
@@ -687,3 +711,248 @@ def dome_counter(state, game, fac, info, then):
         info.setdefault("battle_options", {})["team_only"] = list(chosen)
         then()
     _say_then(state, dome_card(game, fac, info), ask)
+
+
+# ---------------------------------------------------------------- the Pike
+# The Battle Pike (Hoenn G8b, 12-14; Bulbapedia's Battle Pike page, Emerald's rules): a pass is seven rooms, and before each
+# you choose one of three paths. Each room holds one of eight events, each as likely (those that can't happen left out):
+# a Trainer (three Pokemon); two Trainers with one each, a Double Battle (not with two of yours down); a tougher Trainer who
+# heals your team if you win; a wild Pokemon in a long corridor; nobody (small talk); a Gentleman whose Timid Kirlia or
+# Dusclops gives one, two or all three of yours a status (by pass: 1-5, 6-10, later; Emerald's odds and immunities); a
+# Gentleman who heals one or two; the receptionist who heals all three. No healing otherwise - not even between battles.
+# The lady by the paths names one and hints at it (Emerald's four hints, each one of two events; the other paths can't be
+# either). You enter your first three Pokemon. Pike Queen Lucy waits in the last room once you've made it through two
+# passes in a row (Silver), then ten (Gold) - "From every path I sense a dreadful presence...".
+PIKE_ROOMS, PIKE_FIRST, PIKE_AGAIN = 7, 2, 10
+PIKE_EVENTS = ("single", "double", "hard", "wild", "none", "status", "heal_some", "heal_all")
+PIKE_HINTS = (("For some odd reason, I felt a wave of nostalgia coming from it...", ("status", "heal_some")),
+              ("Is it... A Trainer? I sense the presence of people...", ("single", "heal_all")),
+              ("It seems to have the distinct aroma of Pokemon wafting around it...", ("wild", "hard")),
+              ("I seem to have heard something... It may have been whispering...", ("none", "double")))
+PIKE_BRAIN_HINT = "From every path I sense a dreadful presence..."
+PATHS = ("left", "middle", "right")
+# (the Gentleman's status: Emerald's odds, the move, the types and Abilities it can't touch)
+PIKE_STATUS = (("toxic", 35, "TOXIC", {"POISON", "STEEL"}, {"IMMUNITY"}, "was badly poisoned"),
+               ("freeze", 25, "ICE-BEAM", {"ICE"}, {"MAGMAARMOR"}, "was frozen solid"),
+               ("paralysis", 20, "THUNDER-WAVE", {"GROUND", "ELECTRIC"}, {"LIMBER"}, "was paralyzed"),
+               ("sleep", 10, "HYPNOSIS", set(), {"INSOMNIA", "VITALSPIRIT"}, "fell asleep"),
+               ("burn", 10, "WILL-O-WISP", {"FIRE"}, {"WATERVEIL"}, "was burned"))
+# (its wild Pokemon, Emerald's Lv 50 sets: Seviper and Milotic 26% each, Dusclops 48% - the first 280 rooms' third)
+PIKE_WILD = ((336, 26, ["TOXIC", "GLARE", "SLUDGE-BOMB", "BODY-SLAM"]), (350, 26, ["TOXIC", "HYPNOSIS", "BODY-SLAM", "SURF"]),
+             (356, 48, ["WILL-O-WISP", "MEAN-LOOK", "TOXIC", "SHADOW-PUNCH"]))
+# (Lucy's own sets, Bulbapedia: Silver, then Gold - species, item, moves, Nature, EVs)
+LUCY = (
+    [(336, "QUICK_CLAW", ["SWAGGER", "CRUNCH", "POISON-FANG", "GIGA-DRAIN"], "BRAVE", {"HP": 252, "DEFENSE": 252, "SPATK": 6}),
+     (213, "CHESTO_BERRY", ["TOXIC", "SANDSTORM", "PROTECT", "REST"], "BOLD", {"HP": 252, "SPATK": 106, "SPDEF": 252}),
+     (350, "LEFTOVERS", ["ICE-BEAM", "MIRROR-COAT", "SURF", "RECOVER"], "MODEST", {"HP": 152, "DEFENSE": 100, "SPATK": 152, "SPDEF": 106})],
+    [(336, "FOCUS_BAND", ["SWAGGER", "CRUNCH", "SLUDGE-BOMB", "GIGA-DRAIN"], "BOLD", {"HP": 252, "SPATK": 252, "SPDEF": 6}),
+     (208, "BRIGHT_POWDER", ["EARTHQUAKE", "ROCK-SLIDE", "EXPLOSION", "SCREECH"], "BRAVE", {"HP": 252, "SPATK": 6, "SPDEF": 252}),
+     (130, "CHESTO_BERRY", ["DRAGON-DANCE", "RETURN", "REST", "ROAR"], "ADAMANT", {"HP": 252, "ATTACK": 6, "SPDEF": 252})])
+PIKE_TALK = ("Hello! I'm just taking a rest here. The Pike is a long way through - keep going!",
+             "This room is quiet, isn't it? Lucky you. On you go!",
+             "Oh, a challenger! Nothing happens in this room. Good luck in the next one!")
+
+
+def pike_room(game, fac):
+    return int(_f(game).get(f"frontier_{fac}_room", 0) or 0)
+
+
+def three(game):
+    """The three you entered (your first three), as Pokemon."""
+    team = game.story_manager.player_team
+    return [team[i] for i in dome_team(game)]
+
+
+def _pike_ok(game, kind):
+    mons = three(game)
+    if kind == "double":
+        return sum(1 for p in mons if p.current_hp <= 0) < 2
+    if kind == "status":
+        return any(p.current_hp > 0 and not getattr(p, "status", None) for p in mons)
+    if kind in ("heal_some", "heal_all"):
+        return any(p.current_hp < p.get_max_hp() or getattr(p, "status", None) for p in mons)
+    return True
+
+
+def pike_doors(game, rng=random):
+    """The three paths' events and the lady's hint: (events, hinted path, hint words)."""
+    ok = [k for k in PIKE_EVENTS if _pike_ok(game, k)]
+    hints = [h for h in PIKE_HINTS if any(k in ok for k in h[1])]
+    words, pair = rng.choice(hints)
+    at = rng.randrange(3)
+    doors = [rng.choice([k for k in ok if k not in pair] or ok) for _ in range(3)]
+    doors[at] = rng.choice([k for k in pair if k in ok])
+    return doors, at, words
+
+
+def _passes(game, fac):
+    from src.world import frontier
+    return frontier.wins(game, fac)
+
+
+def _status_count(game, fac):
+    n = _passes(game, fac) + 1   # (the pass you're on)
+    return 1 if n <= 5 else 2 if n <= 10 else 3
+
+
+def pike_status(game, fac, rng=random):
+    """The Gentleman's Kirlia or Dusclops: a status on some of your three. Returns the lines."""
+    from src.pokemon import abilities
+    who = rng.choice(("KIRLIA", "DUSCLOPS"))
+    kind, _w, move, types, abil, words = rng.choices(PIKE_STATUS, weights=[s[1] for s in PIKE_STATUS])[0]
+    pool = [p for p in three(game) if p.current_hp > 0 and not getattr(p, "status", None)]
+    rng.shuffle(pool)
+    lines = [f"Gentleman: My {who.title()} is so very Timid... Oh dear! It used {move.replace('-', ' ').title()}!"]
+    for p in pool[:_status_count(game, fac)]:
+        if set(str(t).upper() for t in (p.types or [])) & types or abilities.ability(game, p) in abil:
+            lines.append(f"It doesn't affect {p.display_name}...")
+            continue
+        p.status = kind
+        if kind == "sleep":
+            p.sleep_turns = rng.randint(1, 3)
+        lines.append(f"{p.display_name} {words}!")
+    lines.append("Gentleman: I'm terribly sorry! It's just so Timid...")
+    return lines
+
+
+def pike_heal(game, some, rng=random):
+    mons = [p for p in three(game) if p.current_hp < p.get_max_hp() or getattr(p, "status", None)]
+    if some:
+        mons = sorted(mons, key=lambda p: p.current_hp / max(1, p.get_max_hp()))[:rng.choice((1, 2))]
+        lines = ["Gentleman: Your Pokemon look worn out. Allow me to restore them."]
+    else:
+        mons = three(game)
+        lines = ["Receptionist: Welcome! I'll restore your Pokemon to full health."]
+    for p in mons:
+        p.heal_full()
+    return lines + [f"{', '.join(p.display_name for p in mons)} {'was' if len(mons) == 1 else 'were'} fully restored!"]
+
+
+def pike_wild(game, fac, rng=random):
+    """The corridor's wild Pokemon (Emerald's, a few levels under the Trainers': 46 to their 50)."""
+    from src.pokemon.data import Pokemon
+    pid, _w, moves = rng.choices(PIKE_WILD, weights=[w[1] for w in PIKE_WILD])[0]
+    p = Pokemon(_raw(game, pid), game.assets, size_mult=3.125)
+    p.level = max(5, _lv(game) - 4)
+    p.current_hp = p.get_max_hp()
+    p.preset_moves, p.moves = list(moves), []
+    return p
+
+
+def pike_advance(game, fac):
+    """A room cleared: the next; the seventh: a pass made (Battle Points). Returns lines."""
+    from src.world import frontier
+    from src.world import battle_points as _bp
+    flags = _f(game)
+    r = pike_room(game, fac) + 1
+    if r < PIKE_ROOMS:
+        flags[f"frontier_{fac}_room"] = r
+        return [f"Room {r} of {PIKE_ROOMS} cleared!"]
+    flags[f"frontier_{fac}_room"] = 0
+    w = frontier.wins(game, fac) + 1
+    flags[f"frontier_{fac}_wins"] = w
+    flags[f"frontier_{fac}_best"] = max(int(flags.get(f"frontier_{fac}_best", 0) or 0), w)
+    got = _bp.add_bp(game.story_manager, _bp.WIN_BP)
+    return [f"You made it through the Battle Pike! Passes in a row: {w}.", f"You earned {got} BP! You have {_bp.bp(game.story_manager)} BP."]
+
+
+def pike_counter(state, game, fac, battle, wild):
+    """At the Pike: the room's three paths, then what's in the one you pick. battle(info) / wild(pokemon) start a fight."""
+    from src.world import frontier
+    from src.states.systems.pick_list import PickListState
+    from src.states.overworld.common import _say_then
+    flags = _f(game)
+    if pike_room(game, fac) == 0 and not flags.get(f"frontier_{fac}_on"):   # (a new pass: a challenge starts healed)
+        flags[f"frontier_{fac}_on"] = True
+        if frontier.wins(game, fac) == 0:
+            for p in three(game):
+                p.heal_full()
+    brain = frontier.brain_next(game, fac)
+    if brain:
+        doors, at, words = ["brain"] * 3, random.randrange(3), PIKE_BRAIN_HINT
+    else:
+        doors, at, words = pike_doors(game)
+    room = pike_room(game, fac) + 1
+    said = [f"Room {room} of {PIKE_ROOMS}{f', pass {frontier.wins(game, fac) + 1}' if room == 1 else ''}. Choose one of three paths!",
+            f"Lady: The {PATHS[at]} path... {words}"]
+
+    def go(i):
+        if i is None:   # (backing away: still in front of the paths)
+            return
+        kind = doors[i]
+        flags[f"frontier_{fac}_pending"] = kind
+        if kind in ("single", "hard", "double", "brain"):
+            info = pike_trainer(game, fac, kind)
+            lead = {"single": "A Trainer walks up to you!", "hard": "A tough-looking Trainer blocks the way! Win, and your team will be healed.",
+                    "double": "Two Trainers team up against you - a Double Battle!",
+                    "brain": "Lucy: ...I am the Pike Queen. Show me your luck."}[kind]
+            return _say_then(game.current_state, [lead], lambda: battle(info))
+        if kind == "wild":
+            flags.pop(f"frontier_{fac}_pending", None)
+            done = pike_advance(game, fac)   # (the room counts once you're in the corridor: running away is fine)
+            done = [l for l in done if not l.startswith("Room ")]
+            return _say_then(game.current_state, ["A long corridor... Wild Pokemon live here!"] + done, lambda: wild(pike_wild(game, fac)))
+        flags.pop(f"frontier_{fac}_pending", None)
+        lines = (pike_status(game, fac) if kind == "status" else pike_heal(game, kind == "heal_some") if kind.startswith("heal")
+                 else [random.choice(PIKE_TALK)])
+        _say_then(game.current_state, lines + pike_advance(game, fac), lambda: None)
+    _say_then(state, said, lambda: game.change_state(PickListState(game, state, "WHICH PATH?",
+                                                                    [(f"The {p} path", i) for i, p in enumerate(PATHS)], go)))
+
+
+def pike_trainer(game, fac, kind):
+    """The room's Trainer(s): a plain one, a tougher one (stronger Pokemon), two with one each, or Lucy."""
+    from src.world import frontier
+    opts = {"team_only": dome_team(game), "no_bag": True}
+    if kind == "brain":
+        title, sprite, _s, _g, _sym = frontier.BRAINS[fac]
+        sets = LUCY[1 if _f(game).get(f"frontier_{fac}_silver") else 0]
+        return {"name": title, "class": "FRONTIER_BRAIN", "sprite": sprite, "is_boss_battle": True, "rewards": {"balls": 5},
+                "team": [s[0] for s in sets], "held": [s[1] for s in sets], "team_moves": [list(s[2]) for s in sets],
+                "team_natures": [s[3] for s in sets], "team_evs": [dict(s[4]) for s in sets], "battle_options": opts}
+    info = frontier.next_plain(game, fac)
+    info["team"] = list(info["team"])[:3]
+    if kind == "hard":   # (a "somewhat tough Trainer": the strongest group's Pokemon)
+        info["team"] = frontier._team(game, [3], 3, fac=fac)
+    if kind == "double":   # (two Trainers, one Pokemon each)
+        t2 = frontier.next_plain(game, fac)
+        info["team"] = info["team"][:1]
+        opts = dict(opts, double=True, second_trainer={"name": t2["name"], "class": t2["class"], "sprite": t2["sprite"],
+                                                       "team": list(t2["team"])[:1]})
+    info["battle_options"] = opts
+    return info
+
+
+def pike_after(game, fac, won):
+    """A Pike battle's end (frontier.after_battle): the next room, healed after a tough Trainer; a loss ends it."""
+    flags = _f(game)
+    kind = flags.pop(f"frontier_{fac}_pending", None)
+    if not won:
+        flags[f"frontier_{fac}_room"] = 0
+        flags.pop(f"frontier_{fac}_on", None)
+        return None   # (frontier's own: the streak over)
+    if kind == "brain":
+        return None   # (frontier's own: the Symbol - frontier.after_battle starts the Pike afresh after)
+    lines = []
+    if kind == "hard":
+        for p in three(game):
+            p.heal_full()
+        lines.append("Your team was fully healed as a reward!")
+    if kind in ("single", "double", "hard"):
+        lines += pike_advance(game, fac)
+    return lines
+
+
+def pike_wild_battle(state, fac, mon):
+    """The corridor's wild Pokemon: a wild battle you can't catch it in (no Bag), your three only; running is fine."""
+    from src.states.battle import WildBattleState
+    game = state.game
+    bg = state._get_battle_background_for_area() if hasattr(state, "_get_battle_background_for_area") else None
+    b = WildBattleState(game, mon, game.story_manager.current_area_key, background_image=bg)
+    b.frontier, b.no_catch = fac, True
+    b.battle_options = dict(getattr(b, "battle_options", None) or {}, no_bag=True, team_only=dome_team(game))
+    rental_apply(b, [mon])
+    _f(game)[f"frontier_{fac}_pending"] = "wild"
+    if hasattr(state, "hide_menu_buttons"):
+        state.hide_menu_buttons()
+    game.change_state(b)

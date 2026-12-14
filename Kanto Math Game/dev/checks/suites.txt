@@ -158,6 +158,8 @@ canon_species_hoenn    hoenn    dex
 hoenn_canon            hoenn    report
 hoenn_gates            hoenn    story,gates
 hoenn_hill             hoenn    world
+hoenn_pyramid          hoenn    world
+hoenn_side             hoenn    world
 hoenn_looks            hoenn    look
 hoenn_maps             hoenn    maps
 hoenn_played           hoenn    story
@@ -174,6 +176,7 @@ sinnoh_maps            sinnoh   maps
 sinnoh_maps_b          sinnoh   maps
 sinnoh_gaps            sinnoh   maps,world
 sinnoh_gaps_b          sinnoh   maps,world
+sinnoh_gaps_c          sinnoh   maps,world
 sinnoh_gates           sinnoh   story,gates
 sinnoh_live3d          sinnoh   live3d
 sinnoh_played          sinnoh   story

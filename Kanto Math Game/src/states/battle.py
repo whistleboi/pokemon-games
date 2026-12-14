@@ -930,6 +930,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         weather = seasons.area_weather(self.game, self.game.story_manager.current_area_key)
         if weather in self.WEATHER_ROCKS:
             self.set_weather(weather)
+        __import__("src.world.frontier_arcade", fromlist=["field_start"]).field_start(self)   # (Sinnoh's Battle Arcade: the board's weather / Trick Room)
         self._weather_announced = False
 
     FIELDS = {"rock": ("weather", "SAND"), "water": ("weather", "RAIN"), "ice": ("weather", "SNOW"),
@@ -1588,6 +1589,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             if paldea_raids.pay(self, self.on_flee_complete):
                 return
         self._level_cap_restore()
+        __import__("src.world.frontier_rules", fromlist=["pick"]).rental_restore(self)   # (ran from the Battle Pike's wild Pokemon: your whole team back)
         self._settle_xp()
         pygame.event.clear()
 

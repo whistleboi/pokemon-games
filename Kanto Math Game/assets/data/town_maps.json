@@ -99787,11 +99787,11 @@
   "signs": [
    [
     "Pokeathlon Dome",
-    "Under construction. Opening soon!"
+    "Pokemon athletes, come compete! Open to Trainers who've beaten Goldenrod's Gym."
    ],
    [
     "Pokeathlon Dome",
-    "The race track: Pokemon run here once the Dome opens."
+    "The practice track: Pokemon warm up here before the Pokeathlon."
    ]
   ],
   "overheads": [
@@ -99819,7 +99819,7 @@
     "action": "EVENT",
     "event": {
      "lines": [
-      "They looked tired yesterday, but today they're in great shape! We'll win for sure once the Dome opens!"
+      "They looked tired yesterday, but today they're in great shape! We'll win for sure today!"
      ]
     }
    },
@@ -99891,7 +99891,7 @@
     "action": "EVENT",
     "event": {
      "lines": [
-      "Welcome to the Aprijuice stand! ...Sorry, we open when the Dome does. It's still being built!"
+      "Welcome to the Aprijuice stand! ...Sorry, the juicer's still on its way. Come back another day!"
      ]
     }
    },
@@ -115992,7 +115992,7 @@
     "title": "Your house",
     "signs": [
      [
-      "The TV's on. A cooking show... Mom's favourite."
+      "It's a TV."
      ]
     ],
     "sign_events": {
@@ -116000,10 +116000,8 @@
       "text": "TV",
       "action": "EVENT",
       "event": {
-       "swarm_news": "HOENN",
-       "lines": [
-        "The TV's on. A cooking show... Mom's favourite."
-       ]
+       "world": "hoenn_tv",
+       "tv": "LITTLEROOT_TOWN:home"
       }
      }
     }
@@ -116011,7 +116009,7 @@
    "home_2": {
     "art": [
      "ccccccccc",
-     "c!c!c!cnc",
+     "c!c!!!cnc",
      ".........",
      ".........",
      ".........",
@@ -116042,6 +116040,9 @@
       "A game console. There's no time for games now!"
      ],
      [
+      "It's a TV."
+     ],
+     [
       "The wall clock. Mom set it to the right time for you."
      ]
     ],
@@ -116060,7 +116061,17 @@
      }
     ],
     "theme": "room",
-    "title": "Your room"
+    "title": "Your room",
+    "sign_events": {
+     "4,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "LITTLEROOT_TOWN:home_2"
+      }
+     }
+    }
    },
    "rival": {
     "art": [
@@ -116068,7 +116079,7 @@
      "ccccccccccc",
      "cc<c..ccccc",
      "...........",
-     "......ccc..",
+     "......!cc..",
      "...........",
      "......cc...",
      "......ccN..",
@@ -116127,12 +116138,27 @@
      }
     ],
     "theme": "room",
-    "title": "{rival_name}'s house"
+    "title": "{rival_name}'s house",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "6,4": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "LITTLEROOT_TOWN:rival"
+      }
+     }
+    }
    },
    "rival_2": {
     "art": [
      "ccccccccc",
-     "cnccc!c!c",
+     "cncc!!c!c",
      ".........",
      ".........",
      "...N.....",
@@ -116177,6 +116203,9 @@
     ],
     "signs": [
      [
+      "It's a TV."
+     ],
+     [
       "A game console. It looks well used."
      ],
      [
@@ -116204,7 +116233,17 @@
      }
     ],
     "theme": "room",
-    "title": "{rival_name}'s room"
+    "title": "{rival_name}'s room",
+    "sign_events": {
+     "4,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "LITTLEROOT_TOWN:rival_2"
+      }
+     }
+    }
    },
    "lab": {
     "art": [
@@ -118784,7 +118823,7 @@
    "wally_home": {
     "art": [
      "ccccccccccc",
-     "ccccccccccc",
+     "cc!cccccccc",
      "...........",
      "...........",
      "...N.cc....",
@@ -118867,7 +118906,22 @@
      }
     ],
     "theme": "room",
-    "title": "Wally's house"
+    "title": "Wally's house",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "2,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "PETALBURG_CITY:wally_home"
+      }
+     }
+    }
    },
    "dreamer_house": {
     "art": [
@@ -121458,7 +121512,7 @@
    "trade_house": {
     "art": [
      "ccccccccccccc",
-     "ccccccccccccc",
+     "ccc!ccccccccc",
      "c........N..c",
      ".............",
      "...cccN......",
@@ -121542,7 +121596,22 @@
      }
     ],
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "3,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "RUSTBORO_CITY:trade_house"
+      }
+     }
+    }
    },
    "cut_house": {
     "art": [
@@ -121633,7 +121702,7 @@
    "school_house": {
     "art": [
      "cccccccccccc",
-     "cccccccccccc",
+     "cccccccc!ccc",
      "............",
      "............",
      "....Ncc.....",
@@ -121702,7 +121771,22 @@
      }
     ],
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "8,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "RUSTBORO_CITY:school_house"
+      }
+     }
+    }
    },
    "flats": {
     "art": [
@@ -121939,7 +122023,7 @@
    "nickname_house": {
     "art": [
      "cccccccccccc",
-     "cccccccccccc",
+     "cccccccc!ccc",
      "............",
      "............",
      "....Ncc.....",
@@ -122021,7 +122105,22 @@
      }
     ],
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "8,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "RUSTBORO_CITY:nickname_house"
+      }
+     }
+    }
    }
   },
   "split": true
@@ -123086,7 +123185,7 @@
    "island_house": {
     "art": [
      "cccccccccc",
-     "cccccccccc",
+     "ccccc!cccc",
      "....N.....",
      "...NccN...",
      "....cc....",
@@ -123153,12 +123252,27 @@
      }
     },
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "5,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "DEWFORD_TOWN:island_house"
+      }
+     }
+    }
    },
    "hall": {
     "art": [
      "ccccccccccccccccc",
-     "ccccccccccccccccc",
+     "ccccccccc!ccccccc",
      ".....N....c..cc..",
      ".........Nc.NccN.",
      "..cccN....c......",
@@ -123340,7 +123454,22 @@
      }
     ],
     "theme": "room",
-    "title": "Dewford Hall"
+    "title": "Dewford Hall",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "9,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "DEWFORD_TOWN:hall"
+      }
+     }
+    }
    },
    "pier_house": {
     "art": [
@@ -126326,7 +126455,7 @@
    "nature_house": {
     "art": [
      "ccccccccccc",
-     "ccccccccccc",
+     "cc!cccccccc",
      "...........",
      "...........",
      "....NccN...",
@@ -126394,7 +126523,22 @@
      }
     ],
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "2,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "SLATEPORT_CITY:nature_house"
+      }
+     }
+    }
    },
    "tent": {
     "art": [
@@ -127727,7 +127871,7 @@
      "cccccccccccccc",
      "cccccccccccccc",
      "....cccNcc....",
-     "....cccmcc....",
+     "..N.cccmcc....",
      "...........N..",
      "..............",
      "c<......N..cc.",
@@ -127752,6 +127896,63 @@
     },
     "people": [
      "Heal",
+     [
+      {
+       "text": "Bard",
+       "action": "EVENT",
+       "condition": [
+        "world:mauville_man:bard"
+       ],
+       "event": {
+        "world": "mauville_man",
+        "who": "bard"
+       }
+      },
+      {
+       "text": "Hipster",
+       "action": "EVENT",
+       "condition": [
+        "world:mauville_man:hipster"
+       ],
+       "event": {
+        "world": "mauville_man",
+        "who": "hipster"
+       }
+      },
+      {
+       "text": "Trader",
+       "action": "EVENT",
+       "condition": [
+        "world:mauville_man:trader"
+       ],
+       "event": {
+        "world": "mauville_man",
+        "who": "trader"
+       }
+      },
+      {
+       "text": "Storyteller",
+       "action": "EVENT",
+       "condition": [
+        "world:mauville_man:storyteller"
+       ],
+       "event": {
+        "world": "mauville_man",
+        "who": "storyteller"
+       }
+      },
+      {
+       "text": "Giddy",
+       "action": "EVENT",
+       "condition": [
+        "world:mauville_man:giddy"
+       ],
+       "event": {
+        "world": "mauville_man",
+        "who": "giddy"
+       }
+      }
+     ],
      {
       "text": "Ace Trainer",
       "action": "EVENT",
@@ -128445,7 +128646,7 @@
    "rock_smash_house": {
     "art": [
      "ccccccccccc",
-     "ccccccccccc",
+     "cc!cccccccc",
      "...........",
      "...........",
      "....Ncc....",
@@ -128501,7 +128702,22 @@
      }
     ],
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "2,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "MAUVILLE_CITY:rock_smash_house"
+      }
+     }
+    }
    },
    "game_corner": {
     "art": [
@@ -129958,7 +130174,7 @@
    "friend_house": {
     "art": [
      "ccccccccccc",
-     "ccccccccccc",
+     "cc!cccccccc",
      "...........",
      "...........",
      "...NNcc....",
@@ -130026,7 +130242,22 @@
      }
     ],
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "2,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "VERDANTURF_TOWN:friend_house"
+      }
+     }
+    }
    },
    "league_house": {
     "art": [
@@ -131156,7 +131387,7 @@
    "rest_house": {
     "art": [
      "cccccccccc",
-     "cccccccccc",
+     "ccccc!cccc",
      "..........",
      "....ccN...",
      "....cc....",
@@ -131199,7 +131430,22 @@
      }
     },
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "5,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "HOENN_ROUTE_111:rest_house"
+      }
+     }
+    }
    }
   },
   "inside": {
@@ -132574,7 +132820,7 @@
    "cozmo_house": {
     "art": [
      "cccccccccc",
-     "cccccccccc",
+     "cNcccccccc",
      "........cc",
      "..........",
      "..cc..N...",
@@ -132599,6 +132845,13 @@
      "_buildings_in_picture": true
     },
     "people": [
+     {
+      "text": "Meteorite",
+      "action": "EVENT",
+      "event": {
+       "world": "meteorite"
+      }
+     },
      [
       "Professor Cozmo",
       "Talk to Cozmo"
@@ -132651,7 +132904,7 @@
    "reminder_house": {
     "art": [
      "ccccccccccc",
-     "ccccccccccc",
+     "cc!cccccccc",
      "...........",
      "...........",
      "....Ncc....",
@@ -132698,7 +132951,22 @@
      }
     ],
     "theme": "room",
-    "title": "Move Reminder's house"
+    "title": "Move Reminder's house",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "2,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "FALLARBOR_TOWN:reminder_house"
+      }
+     }
+    }
    },
    "tent": {
     "art": [
@@ -133142,7 +133410,7 @@
    "fossil_house": {
     "art": [
      "cccccccccc",
-     "cccc<ccccc",
+     "cccc<cccc!",
      "...N...cc.",
      ".....cc...",
      ".cc.......",
@@ -133190,7 +133458,22 @@
      }
     ],
     "theme": "room",
-    "title": "Fossil Maniac's house"
+    "title": "Fossil Maniac's house",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "9,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "HOENN_ROUTE_114:fossil_house"
+      }
+     }
+    }
    },
    "fossil_tunnel": {
     "art": [
@@ -135893,7 +136176,7 @@
    "egg_house": {
     "art": [
      "cccccccccc",
-     "cccccccccc",
+     "ccccc!cccc",
      "..........",
      "..N.cc....",
      "....cc..N.",
@@ -135968,7 +136251,22 @@
      }
     },
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "5,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "LAVARIDGE_TOWN:egg_house"
+      }
+     }
+    }
    }
   },
   "hidden": {
@@ -138144,7 +138442,7 @@
    "hidden_power_house": {
     "art": [
      "cccccccc",
-     "cccccccc",
+     "cccccc!c",
      ".cccc...",
      "..Ncc.N.",
      "........",
@@ -138209,7 +138507,22 @@
      }
     ],
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "6,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "FORTREE_CITY_UPPER:hidden_power_house"
+      }
+     }
+    }
    },
    "dex_house": {
     "art": [
@@ -138289,7 +138602,7 @@
    "wingull_house": {
     "art": [
      "cccccccc",
-     "cccccccc",
+     "cccccc!c",
      ".cccc...",
      ".NNcc...",
      "......N.",
@@ -138364,7 +138677,22 @@
      }
     ],
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "6,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "FORTREE_CITY_UPPER:wingull_house"
+      }
+     }
+    }
    },
    "nature_house": {
     "art": [
@@ -141715,7 +142043,7 @@
    "motel": {
     "art": [
      "cccccccccccc",
-     "cc<ccccccccc",
+     "cc<ccccccc!c",
      "............",
      "..........N.",
      "..cc....cc..",
@@ -141773,7 +142101,22 @@
      }
     ],
     "theme": "room",
-    "title": "Cove Lily Motel"
+    "title": "Cove Lily Motel",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "10,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "LILYCOVE_CITY:motel"
+      }
+     }
+    }
    },
    "motel_2": {
     "art": [
@@ -141932,7 +142275,7 @@
    "pokeblock_house": {
     "art": [
      "ccccccccccc",
-     "ccccccccccc",
+     "cc!cccccccc",
      "...........",
      "..N........",
      ".N.N.ccN...",
@@ -142067,12 +142410,27 @@
      }
     ],
     "theme": "room",
-    "title": "Pokéblock Master's house"
+    "title": "Pokéblock Master's house",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "2,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "LILYCOVE_CITY:pokeblock_house"
+      }
+     }
+    }
    },
    "move_deleter": {
     "art": [
      "ccccccccccc",
-     "ccccccccccc",
+     "cc!cccccccc",
      "...........",
      "...........",
      "....Ncc....",
@@ -142129,12 +142487,27 @@
      }
     ],
     "theme": "room",
-    "title": "Move Deleter's house"
+    "title": "Move Deleter's house",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "2,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "LILYCOVE_CITY:move_deleter"
+      }
+     }
+    }
    },
    "fan_club": {
     "art": [
      "cccccccccccc",
-     "cccccccccccc",
+     "cccccccc!ccc",
      "............",
      "....cccc....",
      "....cccc....",
@@ -142300,7 +142673,22 @@
      }
     ],
     "theme": "room",
-    "title": "Pokémon Trainer Fan Club"
+    "title": "Pokémon Trainer Fan Club",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "8,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "LILYCOVE_CITY:fan_club"
+      }
+     }
+    }
    },
    "house_kecleon": {
     "art": [
@@ -144930,7 +145318,7 @@
    "berry_master": {
     "art": [
      "ccccccccccc",
-     "ccccccccccc",
+     "cc!cccccccc",
      "...........",
      "...........",
      "....NccN...",
@@ -144982,7 +145370,22 @@
      }
     ],
     "theme": "room",
-    "title": "Berry Master's house"
+    "title": "Berry Master's house",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "2,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "HOENN_ROUTE_123:berry_master"
+      }
+     }
+    }
    }
   },
   "inside": {
@@ -146523,7 +146926,7 @@
    "block_house": {
     "art": [
      "ccccccccccc",
-     "ccccccccccc",
+     "cc!cccccccc",
      "...........",
      "...N.......",
      ".....ccN...",
@@ -146596,7 +146999,22 @@
      }
     ],
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "2,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "MOSSDEEP_CITY:block_house"
+      }
+     }
+    }
    },
    "wingull_house": {
     "art": [
@@ -146990,7 +147408,7 @@
    "rod_house": {
     "art": [
      "ccccccccccc",
-     "ccccccccccc",
+     "cc!cccccccc",
      "...........",
      "...........",
      "....Ncc....",
@@ -147059,7 +147477,22 @@
      }
     ],
     "theme": "room",
-    "title": "Fisherman's house"
+    "title": "Fisherman's house",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "2,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "MOSSDEEP_CITY:rod_house"
+      }
+     }
+    }
    },
    "steven": {
     "art": [
@@ -153691,7 +154124,7 @@
    "friend_house": {
     "art": [
      "cccccccccc",
-     "cccccccccc",
+     "ccccccc!cc",
      "..........",
      "c.........",
      "c...cc....",
@@ -153778,7 +154211,22 @@
      }
     ],
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "7,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "PACIFIDLOG_TOWN:friend_house"
+      }
+     }
+    }
    },
    "trade_house": {
     "art": [
@@ -153868,7 +154316,7 @@
    "sky_house": {
     "art": [
      "cccccccccc",
-     "cccccccccc",
+     "ccccccc!cc",
      "..........",
      "c.........",
      "c..Ncc.N..",
@@ -153958,7 +154406,22 @@
      }
     ],
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "7,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "PACIFIDLOG_TOWN:sky_house"
+      }
+     }
+    }
    },
    "mirage_house": {
     "art": [
@@ -154806,7 +155269,7 @@
    "brick_house": {
     "art": [
      "cccccccc",
-     "cccccccc",
+     "ccccccc!",
      "........",
      "..Ncc...",
      "..Ncc...",
@@ -154866,7 +155329,22 @@
      }
     },
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "7,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "SOOTOPOLIS_CITY:brick_house"
+      }
+     }
+    }
    },
    "orb_house": {
     "art": [
@@ -154978,7 +155456,7 @@
    "ruin_house": {
     "art": [
      "cccccccc",
-     "cccccccc",
+     "ccccccc!",
      ".....N..",
      "..Ncc...",
      "..Ncc...",
@@ -155044,7 +155522,22 @@
      }
     },
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "7,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "SOOTOPOLIS_CITY:ruin_house"
+      }
+     }
+    }
    },
    "lab_house": {
     "art": [
@@ -155163,7 +155656,7 @@
    "crater_house": {
     "art": [
      "cccccccc",
-     "cccccccc",
+     "ccccccc!",
      "........",
      "...ccN..",
      ".N.cc...",
@@ -155220,7 +155713,22 @@
      }
     },
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "7,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "SOOTOPOLIS_CITY:crater_house"
+      }
+     }
+    }
    },
    "size_house": {
     "art": [
@@ -155311,7 +155819,7 @@
    "old_trainer": {
     "art": [
      "ccccccccccc",
-     "ccmcmcccccc",
+     "ccmcmcc!ccc",
      "..ccc......",
      ".........N.",
      "......Ncc..",
@@ -155383,7 +155891,22 @@
      }
     ],
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "7,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "SOOTOPOLIS_CITY:old_trainer"
+      }
+     }
+    }
    },
    "gym": {
     "art": [
@@ -168356,7 +168879,7 @@
     "art": [
      "ccccccccc",
      "ccccccccc",
-     "ccccccccc",
+     "cccc!cccc",
      ".........",
      "..N......",
      ".........",
@@ -168390,13 +168913,28 @@
      }
     },
     "theme": "room",
-    "title": "Battle Frontier Lounge"
+    "title": "Battle Frontier Lounge",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "4,2": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "HOENN_BATTLE_FRONTIER:lounge_trade"
+      }
+     }
+    }
    },
    "lounge_tutors": {
     "art": [
      "ccccccccc",
      "ccccccccc",
-     "ccccccccc",
+     "cccc!cccc",
      ".........",
      ".........",
      "..N...N..",
@@ -168435,13 +168973,28 @@
      }
     },
     "theme": "room",
-    "title": "Battle Frontier Lounge"
+    "title": "Battle Frontier Lounge",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "4,2": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "HOENN_BATTLE_FRONTIER:lounge_tutors"
+      }
+     }
+    }
    },
    "lounge_bet": {
     "art": [
      "ccccccccc",
      "ccccccccc",
-     "ccccccccc",
+     "cccc!cccc",
      ".........",
      ".........",
      ".........",
@@ -168475,13 +169028,28 @@
      }
     },
     "theme": "room",
-    "title": "Battle Frontier Lounge"
+    "title": "Battle Frontier Lounge",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "4,2": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "HOENN_BATTLE_FRONTIER:lounge_bet"
+      }
+     }
+    }
    },
    "lounge_breeder": {
     "art": [
      "ccccccccc",
      "ccccccccc",
-     "ccccccccc",
+     "cccc!cccc",
      ".........",
      ".........",
      ".........",
@@ -168515,13 +169083,28 @@
      }
     },
     "theme": "room",
-    "title": "Battle Frontier Lounge"
+    "title": "Battle Frontier Lounge",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "4,2": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "HOENN_BATTLE_FRONTIER:lounge_breeder"
+      }
+     }
+    }
    },
    "lounge_whisper": {
     "art": [
      "ccccccccc",
      "ccccccccc",
-     "ccccccccc",
+     "cccc!cccc",
      ".........",
      ".........",
      "....N....",
@@ -168559,12 +169142,27 @@
      }
     },
     "theme": "room",
-    "title": "Battle Frontier Lounge"
+    "title": "Battle Frontier Lounge",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "4,2": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "HOENN_BATTLE_FRONTIER:lounge_whisper"
+      }
+     }
+    }
    },
    "lounge_news": {
     "art": [
      "ccccccccccccc",
-     "ccccccccccccc",
+     "cccccc!cccccc",
      ".ccccc.ccccc.",
      ".............",
      "......c.N....",
@@ -168611,7 +169209,22 @@
      }
     ],
     "theme": "room",
-    "title": "Battle Frontier Lounge"
+    "title": "Battle Frontier Lounge",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "6,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "HOENN_BATTLE_FRONTIER:lounge_news"
+      }
+     }
+    }
    },
    "maison": {
     "art": [
@@ -173144,7 +173757,7 @@
   "art": [
    "~~~~~~~~~~~~~~~~~~~~~~",
    "~~~~~~~ssssssss~~~~~~~",
-   "~~~~~ss..........ss~~~",
+   "~~~~~ss.....N....ss~~~",
    "~~~~s...N.N.N.N.N..s~~",
    "~~~s...............s~~",
    "~~s...0..\"\"\"\"..r...s~~",
@@ -173164,6 +173777,7 @@
   "exits": {},
   "buildings": {},
   "people": [
+   "SEEK HOOPA",
    "SEEK ARTICUNO",
    "SEEK ZAPDOS",
    "SEEK MOLTRES",
@@ -357199,7 +357813,7 @@
          130
         ],
         "levels": [
-         42,
+         45,
          54,
          54,
          54,
@@ -362655,10 +363269,10 @@
          68
         ],
         "levels": [
-         42,
-         50,
-         49,
-         50
+         45,
+         51,
+         51,
+         51
         ],
         "team_moves": [
          [
@@ -362711,10 +363325,10 @@
            68
           ],
           "levels": [
-           49,
-           50,
-           49,
-           50
+           51,
+           51,
+           51,
+           51
           ],
           "team_moves": [
            [
@@ -371427,12 +372041,12 @@
             282
            ],
            "levels": [
-            51,
-            51,
-            51,
-            51,
-            51,
-            51
+            52,
+            52,
+            52,
+            52,
+            52,
+            52
            ],
            "team_moves": [
             [
@@ -371499,12 +372113,12 @@
             235
            ],
            "levels": [
-            51,
-            51,
-            51,
-            51,
-            51,
-            51
+            52,
+            52,
+            52,
+            52,
+            52,
+            52
            ],
            "team_moves": [
             [
@@ -371568,12 +372182,12 @@
             12
            ],
            "levels": [
-            51,
-            51,
-            51,
-            51,
-            51,
-            51
+            52,
+            52,
+            52,
+            52,
+            52,
+            52
            ],
            "team_moves": [
             [
@@ -371598,7 +372212,7 @@
              "CONFUSE-RAY",
              "ICE-PUNCH",
              "FIRE-PUNCH",
-             "SNORE"
+             "PSYCHIC"
             ],
             [
              "THUNDER-WAVE",
@@ -371640,12 +372254,12 @@
             154
            ],
            "levels": [
-            51,
-            51,
-            51,
-            51,
-            51,
-            51
+            52,
+            52,
+            52,
+            52,
+            52,
+            52
            ],
            "team_moves": [
             [
@@ -371719,19 +372333,19 @@
             51
            ],
            "levels": [
-            51,
-            51,
-            51,
-            51,
-            51,
-            51
+            52,
+            52,
+            52,
+            52,
+            52,
+            52
            ],
            "team_moves": [
             [
              "CRUNCH",
              "PROTECT",
-             "SANDSTORM",
-             "THRASH"
+             "HYPER-BEAM",
+             "SANDSTORM"
             ],
             [
              "AERIAL-ACE",
@@ -371791,12 +372405,12 @@
             131
            ],
            "levels": [
-            51,
-            51,
-            51,
-            51,
-            51,
-            51
+            52,
+            52,
+            52,
+            52,
+            52,
+            52
            ],
            "team_moves": [
             [
@@ -371827,7 +372441,7 @@
              "BRICK-BREAK",
              "ENDURE",
              "GUILLOTINE",
-             "SUBMISSION"
+             "SUPERPOWER"
             ],
             [
              "ICE-BEAM",
@@ -371863,12 +372477,12 @@
             78
            ],
            "levels": [
-            51,
-            51,
-            51,
-            51,
-            51,
-            51
+            52,
+            52,
+            52,
+            52,
+            52,
+            52
            ],
            "team_moves": [
             [
@@ -371932,12 +372546,12 @@
             378
            ],
            "levels": [
-            51,
-            51,
-            51,
-            51,
-            51,
-            51
+            52,
+            52,
+            52,
+            52,
+            52,
+            52
            ],
            "team_moves": [
             [
@@ -372011,12 +372625,12 @@
             31
            ],
            "levels": [
-            51,
-            51,
-            51,
-            51,
-            51,
-            51
+            52,
+            52,
+            52,
+            52,
+            52,
+            52
            ],
            "team_moves": [
             [
@@ -372083,12 +372697,12 @@
             348
            ],
            "levels": [
-            51,
-            51,
-            51,
-            51,
-            51,
-            51
+            52,
+            52,
+            52,
+            52,
+            52,
+            52
            ],
            "team_moves": [
             [
@@ -372113,7 +372727,7 @@
              "LOVELY-KISS",
              "ICE-BEAM",
              "DREAM-EATER",
-             "MEAN-LOOK"
+             "PERISH-SONG"
             ],
             [
              "ICE-BEAM",
@@ -372155,12 +372769,12 @@
             57
            ],
            "levels": [
-            51,
-            51,
-            51,
-            51,
-            51,
-            51
+            52,
+            52,
+            52,
+            52,
+            52,
+            52
            ],
            "team_moves": [
             [
@@ -372227,12 +372841,12 @@
             130
            ],
            "levels": [
-            52,
-            52,
-            52,
-            52,
-            52,
-            52
+            53,
+            53,
+            53,
+            53,
+            53,
+            53
            ],
            "team_moves": [
             [
@@ -372306,12 +372920,12 @@
             133
            ],
            "levels": [
-            52,
-            52,
-            52,
-            52,
-            52,
-            52
+            53,
+            53,
+            53,
+            53,
+            53,
+            53
            ],
            "team_moves": [
             [
@@ -372378,12 +372992,12 @@
             344
            ],
            "levels": [
-            52,
-            52,
-            52,
-            52,
-            52,
-            52
+            53,
+            53,
+            53,
+            53,
+            53,
+            53
            ],
            "team_moves": [
             [
@@ -372450,12 +373064,12 @@
             214
            ],
            "levels": [
-            52,
-            52,
-            52,
-            52,
-            52,
-            52
+            53,
+            53,
+            53,
+            53,
+            53,
+            53
            ],
            "team_moves": [
             [
@@ -372521,12 +373135,12 @@
             291
            ],
            "levels": [
-            52,
-            52,
-            52,
-            52,
-            52,
-            52
+            53,
+            53,
+            53,
+            53,
+            53,
+            53
            ],
            "team_moves": [
             [
@@ -372543,9 +373157,9 @@
             ],
             [
              "RETURN",
+             "RAIN-DANCE",
              "SAFEGUARD",
-             "SLAM",
-             "AGILITY"
+             "SLAM"
             ],
             [
              "ANCIENT-POWER",
@@ -372599,12 +373213,12 @@
             106
            ],
            "levels": [
-            52,
-            52,
-            52,
-            52,
-            52,
-            52
+            53,
+            53,
+            53,
+            53,
+            53,
+            53
            ],
            "team_moves": [
             [
@@ -372672,12 +373286,12 @@
             169
            ],
            "levels": [
-            52,
-            52,
-            52,
-            52,
-            52,
-            52
+            53,
+            53,
+            53,
+            53,
+            53,
+            53
            ],
            "team_moves": [
             [
@@ -372745,12 +373359,12 @@
             45
            ],
            "levels": [
-            52,
-            52,
-            52,
-            52,
-            52,
-            52
+            53,
+            53,
+            53,
+            53,
+            53,
+            53
            ],
            "team_moves": [
             [
@@ -373111,12 +373725,12 @@
             121
            ],
            "levels": [
-            53,
-            53,
-            53,
-            53,
-            53,
-            53
+            54,
+            54,
+            54,
+            54,
+            54,
+            54
            ],
            "team_moves": [
             [
@@ -373189,12 +373803,12 @@
             214
            ],
            "levels": [
-            53,
-            53,
-            53,
-            53,
-            53,
-            53
+            54,
+            54,
+            54,
+            54,
+            54,
+            54
            ],
            "team_moves": [
             [
@@ -373261,12 +373875,12 @@
             245
            ],
            "levels": [
-            53,
-            53,
-            53,
-            53,
-            53,
-            53
+            54,
+            54,
+            54,
+            54,
+            54,
+            54
            ],
            "team_moves": [
             [
@@ -373333,12 +373947,12 @@
             131
            ],
            "levels": [
-            53,
-            53,
-            53,
-            53,
-            53,
-            53
+            54,
+            54,
+            54,
+            54,
+            54,
+            54
            ],
            "team_moves": [
             [
@@ -377894,10 +378508,10 @@
            111
           ],
           "levels": [
-           51,
-           50,
-           50,
-           50
+           52,
+           52,
+           52,
+           52
           ],
           "team_moves": [
            [
@@ -377966,10 +378580,10 @@
            277
           ],
           "levels": [
-           50,
-           50,
-           51,
-           51
+           52,
+           52,
+           52,
+           52
           ],
           "team_moves": [
            [
@@ -378118,10 +378732,10 @@
            284
           ],
           "levels": [
-           42,
-           49,
+           46,
            51,
-           49
+           52,
+           51
           ],
           "team_moves": [
            [
@@ -378134,7 +378748,7 @@
             "REFLECT",
             "LIGHT-SCREEN",
             "SPIKES",
-            "IRON-DEFENSE"
+            "DOUBLE-EDGE"
            ],
            [
             "SILVER-WIND",
@@ -378193,10 +378807,10 @@
            202
           ],
           "levels": [
-           45,
-           50,
-           50,
-           51
+           48,
+           51,
+           52,
+           52
           ],
           "team_moves": [
            [
@@ -378273,9 +378887,9 @@
            314
           ],
           "levels": [
-           45,
-           51,
-           51
+           48,
+           52,
+           52
           ],
           "team_moves": [
            [
@@ -378341,10 +378955,10 @@
            303
           ],
           "levels": [
-           47,
-           50,
-           51,
-           51
+           49,
+           52,
+           52,
+           52
           ],
           "team_moves": [
            [
@@ -378415,10 +379029,10 @@
            55
           ],
           "levels": [
-           47,
-           51,
-           50,
-           50
+           49,
+           52,
+           52,
+           52
           ],
           "team_moves": [
            [
@@ -378504,10 +379118,10 @@
            64
           ],
           "levels": [
-           50,
+           52,
+           52,
            51,
-           49,
-           50
+           52
           ],
           "team_moves": [
            [
@@ -378575,10 +379189,10 @@
            327
           ],
           "levels": [
+           52,
+           52,
            51,
-           51,
-           49,
-           49
+           51
           ],
           "team_moves": [
            [
@@ -378601,9 +379215,9 @@
            ],
            [
             "PSYBEAM",
+            "FLAIL",
             "DOUBLE-EDGE",
-            "PSYCH-UP",
-            "UPROAR"
+            "PSYCH-UP"
            ]
           ],
           "double": true,
@@ -378650,10 +379264,10 @@
            180
           ],
           "levels": [
-           46,
            49,
-           50,
-           51
+           51,
+           52,
+           52
           ],
           "team_moves": [
            [
@@ -378759,10 +379373,10 @@
            264
           ],
           "levels": [
-           49,
-           49,
-           50,
-           51
+           51,
+           51,
+           51,
+           52
           ],
           "team_moves": [
            [
@@ -378781,7 +379395,7 @@
             "SLASH",
             "SWIFT",
             "SAND-TOMB",
-            "DIG"
+            "SWORDS-DANCE"
            ],
            [
             "FLAIL",
@@ -378832,10 +379446,10 @@
           319
          ],
          "levels": [
-          42,
-          51,
-          51,
-          50
+          45,
+          52,
+          52,
+          52
          ],
          "team_moves": [
           [
@@ -378854,13 +379468,13 @@
            "SHADOW-BALL",
            "BOUNCE",
            "PSYCH-UP",
-           "SNORE"
+           "PSYCHIC"
           ],
           [
            "WATERFALL",
            "BITE",
            "TORMENT",
-           "AGILITY"
+           "TAKE-DOWN"
           ]
          ],
          "double": true,
@@ -378887,10 +379501,10 @@
           286
          ],
          "levels": [
-          42,
-          51,
-          51,
-          50
+          45,
+          52,
+          52,
+          52
          ],
          "team_moves": [
           [
@@ -378909,7 +379523,7 @@
            "SHADOW-BALL",
            "BOUNCE",
            "PSYCH-UP",
-           "SNORE"
+           "PSYCHIC"
           ],
           [
            "GIGA-DRAIN",
@@ -378942,10 +379556,10 @@
           323
          ],
          "levels": [
-          42,
-          51,
-          51,
-          50
+          45,
+          52,
+          52,
+          52
          ],
          "team_moves": [
           [
@@ -378964,7 +379578,7 @@
            "SHADOW-BALL",
            "BOUNCE",
            "PSYCH-UP",
-           "SNORE"
+           "PSYCHIC"
           ],
           [
            "FLAMETHROWER",
@@ -379014,10 +379628,10 @@
            121
           ],
           "levels": [
+           52,
            51,
-           49,
-           50,
-           49
+           51,
+           51
           ],
           "team_moves": [
            [
@@ -379174,9 +379788,9 @@
            189
           ],
           "levels": [
-           47,
            50,
-           51
+           51,
+           52
           ],
           "team_moves": [
            [
@@ -379241,9 +379855,9 @@
            362
           ],
           "levels": [
-           47,
-           51,
-           50
+           49,
+           52,
+           52
           ],
           "team_moves": [
            [
@@ -379313,9 +379927,9 @@
            205
           ],
           "levels": [
-           47,
-           51,
-           50
+           49,
+           52,
+           52
           ],
           "team_moves": [
            [
@@ -379380,12 +379994,12 @@
            210
           ],
           "levels": [
-           45,
-           52,
-           52,
-           52,
-           52,
-           52
+           48,
+           53,
+           53,
+           53,
+           53,
+           53
           ],
           "team_moves": [
            [
@@ -379462,12 +380076,12 @@
              210
             ],
             "levels": [
-             52,
-             52,
-             52,
-             52,
-             52,
-             52
+             53,
+             53,
+             53,
+             53,
+             53,
+             53
             ],
             "team_moves": [
              [
@@ -379556,10 +380170,10 @@
            9381
           ],
           "levels": [
-           50,
+           52,
+           52,
            51,
-           49,
-           47
+           50
           ],
           "team_moves": [
            [
@@ -379631,10 +380245,10 @@
            235
           ],
           "levels": [
-           49,
            51,
-           51,
-           51
+           52,
+           52,
+           52
           ],
           "team_moves": [
            [
@@ -379714,10 +380328,10 @@
            294
           ],
           "levels": [
-           47,
-           50,
            49,
-           51
+           52,
+           51,
+           52
           ],
           "team_moves": [
            [
@@ -379735,8 +380349,8 @@
            [
             "ROCK-SMASH",
             "DIG",
-            "FLAIL",
-            "BUBBLE-BEAM"
+            "RECOVER",
+            "FLAIL"
            ],
            [
             "SWAGGER",
@@ -385530,8 +386144,8 @@
            321
           ],
           "levels": [
-           51,
-           51
+           52,
+           52
           ],
           "team_moves": [
            [
@@ -386547,10 +387161,10 @@
           319
          ],
          "levels": [
-          42,
+          45,
+          53,
           52,
-          51,
-          51
+          52
          ],
          "team_moves": [
           [
@@ -386602,10 +387216,10 @@
           286
          ],
          "levels": [
-          42,
+          45,
+          53,
           52,
-          51,
-          51
+          52
          ],
          "team_moves": [
           [
@@ -386657,10 +387271,10 @@
           323
          ],
          "levels": [
-          42,
+          45,
+          53,
           52,
-          51,
-          51
+          52
          ],
          "team_moves": [
           [
@@ -389383,9 +389997,9 @@
             357
            ],
            "levels": [
-            51,
-            51,
-            51
+            52,
+            52,
+            52
            ],
            "team_moves": [
             [
@@ -389423,9 +390037,9 @@
             297
            ],
            "levels": [
-            51,
-            51,
-            51
+            52,
+            52,
+            52
            ],
            "team_moves": [
             [
@@ -389464,10 +390078,10 @@
             166
            ],
            "levels": [
-            51,
-            51,
-            51,
-            51
+            52,
+            52,
+            52,
+            52
            ],
            "team_moves": [
             [
@@ -389513,11 +390127,11 @@
             295
            ],
            "levels": [
-            42,
-            51,
-            51,
+            45,
             52,
-            51
+            52,
+            53,
+            52
            ],
            "team_moves": [
             [
@@ -389579,11 +390193,11 @@
               295
              ],
              "levels": [
+              53,
               52,
-              51,
-              51,
               52,
-              51
+              53,
+              52
              ],
              "team_moves": [
               [
@@ -389642,9 +390256,9 @@
             189
            ],
            "levels": [
-            52,
-            52,
-            52
+            53,
+            53,
+            53
            ],
            "team_moves": [
             [
@@ -389682,9 +390296,9 @@
             225
            ],
            "levels": [
-            52,
-            52,
-            52
+            53,
+            53,
+            53
            ],
            "team_moves": [
             [
@@ -389723,10 +390337,10 @@
             264
            ],
            "levels": [
-            52,
-            52,
-            52,
-            52
+            53,
+            53,
+            53,
+            53
            ],
            "team_moves": [
             [
@@ -389772,10 +390386,10 @@
             260
            ],
            "levels": [
-            43,
-            52,
-            52,
-            52,
+            46,
+            53,
+            53,
+            53,
             53
            ],
            "team_moves": [
@@ -389832,9 +390446,9 @@
              ],
              "levels": [
               53,
-              52,
-              52,
-              52,
+              53,
+              53,
+              53,
               53
              ],
              "team_moves": [
@@ -389896,7 +390510,7 @@
            "levels": [
             53,
             53,
-            53
+            54
            ],
            "team_moves": [
             [
@@ -389935,10 +390549,10 @@
             320
            ],
            "levels": [
-            52,
-            52,
             53,
-            53
+            53,
+            53,
+            54
            ],
            "team_moves": [
             [
@@ -389982,9 +390596,9 @@
             301
            ],
            "levels": [
-            53,
-            53,
-            53
+            54,
+            54,
+            54
            ],
            "team_moves": [
             [
@@ -390024,11 +390638,11 @@
             242
            ],
            "levels": [
-            43,
+            47,
             53,
-            53,
-            53,
-            53
+            54,
+            54,
+            54
            ],
            "team_moves": [
             [
@@ -390047,7 +390661,7 @@
              "ATTRACT",
              "LEECH-SEED",
              "GIGA-DRAIN",
-             "BODY-SLAM"
+             "SAFEGUARD"
             ],
             [
              "ATTRACT",
@@ -390083,11 +390697,11 @@
               242
              ],
              "levels": [
+              54,
               53,
-              53,
-              53,
-              53,
-              53
+              54,
+              54,
+              54
              ],
              "team_moves": [
               [
@@ -390106,7 +390720,7 @@
                "ATTRACT",
                "LEECH-SEED",
                "GIGA-DRAIN",
-               "BODY-SLAM"
+               "SAFEGUARD"
               ],
               [
                "ATTRACT",
@@ -390147,10 +390761,10 @@
             313
            ],
            "levels": [
-            53,
-            53,
             54,
-            53
+            54,
+            54,
+            54
            ],
            "team_moves": [
             [
@@ -390195,10 +390809,10 @@
             305
            ],
            "levels": [
-            53,
             54,
             54,
-            53
+            54,
+            54
            ],
            "team_moves": [
             [
@@ -390242,8 +390856,8 @@
             259
            ],
            "levels": [
-            53,
-            53,
+            54,
+            54,
             54
            ],
            "team_moves": [
@@ -390284,8 +390898,8 @@
             169
            ],
            "levels": [
-            44,
-            53,
+            47,
+            54,
             54,
             54,
             54
@@ -390344,7 +390958,7 @@
              ],
              "levels": [
               54,
-              53,
+              54,
               54,
               54,
               54
@@ -390537,10 +391151,10 @@
             230
            ],
            "levels": [
-            45,
+            48,
             54,
             55,
-            53,
+            54,
             54,
             55
            ],
@@ -390604,7 +391218,7 @@
              "levels": [
               54,
               55,
-              53,
+              54,
               54,
               55
              ],
@@ -3082501,7 +3083115,7 @@
      "ccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccc...cccccccccccccc",
-     "cccccccccccccccccc.c.cccccccccccccc",
+     "cccccccccccccccccc.:.cccccccccccccc",
      "c...cccccccc1ccccc............ccccc",
      "c....c.........................cccc",
      "c................................cc",
@@ -3082674,7 +3083288,24 @@
        ]
       ]
      }
-    }
+    },
+    "dive": 21,
+    "dive_links": [
+     {
+      "up": [
+       19,
+       3,
+       19,
+       3
+      ],
+      "down": [
+       3,
+       4,
+       3,
+       4
+      ]
+     }
+    ]
    },
    {
     "art": [
@@ -3082960,6 +3083591,51 @@
       ]
      }
     }
+   },
+   {
+    "art": [
+     "ccccccc",
+     "ccccccc",
+     "c.....c",
+     "c.....c",
+     "c..:.Nc",
+     "cc....c",
+     "ccccccc"
+    ],
+    "exits": {},
+    "links": {},
+    "parts": true,
+    "people": [
+     "SEABED CANDIES"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/29.png",
+      "at": [
+       24,
+       1
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/29.png",
+      "at": [
+       24,
+       1
+      ],
+      "size": [
+       7,
+       7
+      ]
+     }
+    ],
+    "surface": 18,
+    "indoors": true
    }
   ],
   "floor_names": [
@@ -3082983,7 +3083659,8 @@
    "Lava Cave",
    "Area 6",
    "Factory",
-   "Area 7"
+   "Area 7",
+   "Under Water"
   ],
   "figure_floors": {
    "LICK TUTOR": 0,
@@ -3083034,7 +3083711,8 @@
    "SUDOWOODO": 20,
    "OTHER SUDOWOODO": 20,
    "LATIASITE": 20,
-   "LATIOSITE": 20
+   "LATIOSITE": 20,
+   "SEABED CANDIES": 21
   },
   "theme": "tunnel"
  },
@@ -3084585,6 +3085263,771 @@
    "Expert Carlotta": 15,
    "Pokémon Ranger Nora": 16,
    "Pokémon Ranger Gav": 16
+  }
+ },
+ "HOENN_BATTLE_PYRAMID": {
+  "floors": [
+   {
+    "art": [
+     "................ccc.ccc1..ccccc.",
+     ".cc........X..c.................",
+     "..c..c...ccc..c.................",
+     "..c..c...c....c..cc.ccccc.....c.",
+     "..c..c...c....c.........c.....c.",
+     "..c..c...c..ccc.........c.......",
+     ".....cc..c..............c.......",
+     "................ccccccc.ccc.cc..",
+     "..c.......c.....................",
+     "..c..c.c.cc..c...........c.cc.c.",
+     ".cc..c.c.c..cc...........c....c.",
+     ".......c.................c......",
+     ".....c...c.....c..............c.",
+     "cccccc.ccc..c.cc.........c....c.",
+     ".......cc..cc.c..........c.cc.c.",
+     ".......c...c....................",
+     "....ccc..c.c.c.c..ccccc......cc.",
+     "..................X.......cc....",
+     ".cc.ccc.c.c.c.c.c......c.Xc..c..",
+     "................c......cccc..ccc",
+     "ccc.ccc..c.c.c.cc......c.......c",
+     "................c......c..c.....",
+     "ccc.....c.c.c.c.c......c.cc.....",
+     "..................cccc......cc..",
+     "...........c...c........c...c...",
+     ".c.......c...c...cccccc.c.c.c.c.",
+     ".c....c....c...c.c......c.c.c.c.",
+     ".c....c..c...c...c..........c.c.",
+     "ccc........c...c................",
+     "......c..c...c...c......c.c.c.c.",
+     ".cccccc....c...c.c......c.c.c.c.",
+     ".c.......c...c............c...c."
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/220_0.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Pyramid Trainer 1-3",
+     "Pyramid Trainer 1-2",
+     "Pyramid Trainer 1-1"
+    ],
+    "links": {
+     "23,0": [
+      1,
+      4,
+      20
+     ]
+    },
+    "moves": {
+     "25,18": {
+      "m": "face",
+      "d": "u",
+      "s": 3
+     },
+     "18,17": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     },
+     "11,1": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     ".............cc...ccccc.........",
+     ".cccccc...cc.....X.......cc.....",
+     ".c........c..c............c..c..",
+     ".c......ccc..cccc.....c...c..c..",
+     "...............cc.....c...c..c..",
+     ".c........c.....c.........c..c..",
+     ".c.......cc.....c.........1..cc.",
+     "............cc..ccc.cc..........",
+     "....ccc.c...c...................",
+     "........c.c.c.c..c............c.",
+     ".cc.ccc.c.c.c.c..c....c..ccc..c.",
+     "............c.c..c....c..c....c.",
+     "ccc.ccc.........ccc......c....c.",
+     ".......Xc.c.c.c.......c..c..ccc.",
+     "ccc.....c.c.c.c..cccccc..c......",
+     "..........c...c..c..............",
+     "..........c.....ccc.ccc.........",
+     "..........c..c.c.........c.cc.c.",
+     ".........cc..c.c.........c....c.",
+     "...............c.cc.cccc.c......",
+     ".............c................c.",
+     "........cccccc.c.........c....c.",
+     "...............c.........c.cc.c.",
+     "...............cccccccc.........",
+     "..c........c...c.c.c.c.c..ccccc.",
+     ".cc..c..Xc...c..................",
+     ".c..cc.....c...cc.c.c.c.c......c",
+     ".........c...c..........c......c",
+     ".c.....c...c...c.c.c.c.cc......c",
+     "cc..c.cc.c...c..........c......c",
+     "c..cc.c....c...cc.c.c.c.c......c",
+     "...c.....c...c............cccc.."
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/220_1.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Pyramid Trainer 2-2",
+     "Pyramid Trainer 2-3",
+     "Pyramid Trainer 2-1"
+    ],
+    "links": {
+     "26,6": [
+      2,
+      12,
+      4
+     ]
+    },
+    "moves": {
+     "8,25": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     },
+     "17,1": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     },
+     "7,13": {
+      "m": "face",
+      "d": "r",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "ccc.ccc...........ccccc...ccccc.",
+     "..................X.............",
+     "........................c......c",
+     ".cc.cccc........c.....c.c......c",
+     "................c.....c.c......c",
+     "................c.......c......c",
+     "................c.......c......c",
+     "ccccccc.........ccc.cc....cccc..",
+     "........c...c....c.c.c.c....ccc.",
+     ".c......c.c.c.c..........X......",
+     ".c....c.c.c.c.c.c.c.c.c..cc.ccc.",
+     ".c....c.....c.c.................",
+     "ccc..............c.c.c.cccc.ccc.",
+     "......c.c.c.c.c.................",
+     ".cccccc.c.c.c.c.c.c.c.c.ccc.....",
+     ".c........c...c.................",
+     "..c.X........................cc.",
+     ".cc..c...cccccc.......c...cc....",
+     ".c..cc...c.......ccc..c...c..c..",
+     ".........c.......c....c.ccc..ccc",
+     ".c.....c.........c....c........c",
+     "cc..c.cc.c.......c..ccc...c.....",
+     "c..cc.c..c.......c.......cc.....",
+     "1..c........................cc..",
+     "...........c...c..c.............",
+     ".cc......c...c....c..c.c.c.cc.c.",
+     "..c..c.....c...c.cc..c.c.c...Xc.",
+     "..c..c...c...c.........c.c......",
+     "..c..c.....c...c.....c........c.",
+     "..c..c...c...c..cccccc.c.c....c.",
+     ".....cc....c...c.......c.c.cc.c.",
+     ".........c...c.........c........"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/220_2.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Pyramid Trainer 3-2",
+     "Pyramid Trainer 3-1",
+     "Pyramid Trainer 3-3",
+     "Pyramid Trainer 3-4"
+    ],
+    "links": {
+     "0,23": [
+      3,
+      4,
+      20
+     ]
+    },
+    "moves": {
+     "25,9": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     },
+     "18,1": {
+      "m": "face",
+      "d": "r",
+      "s": 3
+     },
+     "4,16": {
+      "m": "face",
+      "d": "u",
+      "s": 3
+     },
+     "29,26": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "..........ccccc..c.c.c.cccc.ccc.",
+     "......c.........................",
+     ".ccc..c.........c.c.c.c.........",
+     ".c....c.c.....c..........cc.cccc",
+     ".c....c.c.....c..c.c.c.c........",
+     ".c..ccc.c.......................",
+     ".c......c.......c.c.c.c.........",
+     "........ccc.cc..........ccccccc.",
+     "c...c.......ccc.................",
+     "c.c.c.c..........cc.............",
+     "c.c.c.c..cc.ccc...c..c..........",
+     "....c.c..........Xc..c..........",
+     "........ccc.ccc...c..c..........",
+     "c.c.c.c...........c..c..........",
+     "c.c.c.c.ccc.......1..ccX........",
+     "..c...c.........................",
+     "..c..................cc...c.....",
+     "..c..c.c.c.cc.c...cc.....cc..c..",
+     ".cc..c.c.c....cX..c..c...c..cc..",
+     ".......c.c......ccc..ccc........",
+     ".....c........c........c.c.....c",
+     "cccccc.c.c....c...c.....cc..c.cc",
+     ".......c.c.cc.c..cc.....c..cc.c.",
+     ".......c............cc.....c....",
+     "...................c...c..ccccc.",
+     ".cccccc..c.......c...c..........",
+     ".c.......c....c...Xc...cc......c",
+     ".c.......c....c..c...c..c......c",
+     "........ccc........c...cc......c",
+     ".c............c..c...c..c......c",
+     ".c.......cccccc....c...cc......c",
+     ".........c.......c...c....cccc.."
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/220_3.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Pyramid Trainer 4-3",
+     "Pyramid Trainer 4-4",
+     "Pyramid Trainer 4-1",
+     "Pyramid Trainer 4-2"
+    ],
+    "links": {
+     "18,14": [
+      4,
+      4,
+      4
+     ]
+    },
+    "moves": {
+     "15,18": {
+      "m": "face",
+      "d": "r",
+      "s": 3
+     },
+     "18,26": {
+      "m": "face",
+      "d": "u",
+      "s": 3
+     },
+     "17,11": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     },
+     "23,14": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "..c.............................",
+     "..c..c.c.cc...........c.........",
+     ".cc..c.c..c..c...ccc..c.........",
+     ".......c..c..c...c....c.........",
+     ".....c....c.Xc...c....c....1....",
+     "cccccc.c..c..c...c..ccc.........",
+     ".......c.....cc..c..............",
+     ".......c........................",
+     "..c..................cc.....ccc.",
+     ".cc..c...c.cc.c...cc............",
+     ".c..cc...c....c...c..c...cc.ccc.",
+     ".........c......ccc..ccc........",
+     ".c.....c......c........cccc.ccc.",
+     "cc..c.cc.c....c...c.............",
+     "c..cc.cX.c.cc.c..cc.....ccc.....",
+     "...c............X...cc..........",
+     "..ccccc....c...c..ccccc.c...c.X.",
+     ".........c...c..........c.c.c.c.",
+     "...........c...cc......cc.c.c.c.",
+     "c.....c..c...c..c......c....c.c.",
+     "c.....c....c...cc......c........",
+     "c........c...c..c......cc.c.c.c.",
+     "c..........c...cc......cc.c.c.c.",
+     "ccc.cc...c...c....cccc....c...c.",
+     ".........c.c.c.cccc.ccc.........",
+     ".cccccc..................c......",
+     ".c......c.c.c.c..........c....c.",
+     ".c...............cc.cccc.c....c.",
+     ".........c.c.c.c........ccc.....",
+     ".c............................c.",
+     ".c......c.c.c.c..........cccccc.",
+     "................ccccccc..c......"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/220_4.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Pyramid Trainer 5-1",
+     "Pyramid Trainer 5-4",
+     "Pyramid Trainer 5-3",
+     "Pyramid Trainer 5-2"
+    ],
+    "links": {
+     "27,4": [
+      5,
+      4,
+      12
+     ]
+    },
+    "moves": {
+     "12,4": {
+      "m": "face",
+      "d": "u",
+      "s": 3
+     },
+     "30,16": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     },
+     "16,15": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     },
+     "7,14": {
+      "m": "face",
+      "d": "r",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     ".............cc....c...c........",
+     ".cccccc...cc.....c...c...c.cc.c.",
+     ".c........c..c.....c...c.c....c.",
+     ".c......ccc..ccc.c...c...c......",
+     "...............c...c...c......c.",
+     ".c........cX.....c...c...c....c.",
+     ".c.......cc........c...c.c.cc.c.",
+     "............cc...c...c..........",
+     "..ccccc.c...c.....c......c.c.c.c",
+     "........c.c.c.c..cc..c..........",
+     "........c.c.c.c..c..cc..c.c.c.c.",
+     "c.....c.....c.c............1....",
+     "c.....c.X........c.....c.c.c.c.c",
+     "c.......c.c.c.c.cc..c.cc........",
+     "c.......c.c.c.c.c..cc.c.c.c.c.c.",
+     "ccc.cc....c...c....c............",
+     "............ccc...........c.....",
+     ".c...............cc.......c..c.c",
+     ".c....c..cc.cccX..c..c...cc..c.c",
+     ".c....c...........c..c.........c",
+     "ccc.....ccc.ccc...c..c.......c..",
+     "......c...........c..c..cccccc.c",
+     ".cccccc.ccc..........cc........c",
+     ".c.............................c",
+     "..ccccc.ccc.ccc.................",
+     "..............................c.",
+     "c......c.................ccc..c.",
+     "c......c.cc.cccc.........c....c.",
+     "c......c.................c....c.",
+     "c......c.................c..ccc.",
+     "c..X...c.....X...........c......",
+     "..cccc..ccccccc................."
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/220_5.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Pyramid Trainer 6-5",
+     "Pyramid Trainer 6-2",
+     "Pyramid Trainer 6-4",
+     "Pyramid Trainer 6-1",
+     "Pyramid Trainer 6-3"
+    ],
+    "links": {
+     "27,11": [
+      6,
+      12,
+      28
+     ]
+    },
+    "moves": {
+     "3,30": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     },
+     "8,12": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     },
+     "13,30": {
+      "m": "face",
+      "d": "r",
+      "s": 3
+     },
+     "15,18": {
+      "m": "face",
+      "d": "u",
+      "s": 3
+     },
+     "11,5": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "..c........c...cc...c...ccc.ccc.",
+     ".cc..c...c...c..c.c.c.c.........",
+     ".c..cc.....c...cc.c.c.c.........",
+     ".........c...c......c.c..cc.cccc",
+     ".c.....c...c...c................",
+     "cc..c.cc.c...c..c.c.c.c.........",
+     "c..cc.c....c...cc.c.c.c.........",
+     "...c.....c...c....c...c.ccccccc.",
+     "............ccc....X.....c.c.c.c",
+     ".c...............cc.............",
+     ".c....c..cc.ccc...c..c..c.c.c.c.",
+     ".c....c...........c..c..........",
+     "ccc.....ccc.ccc...c..c...cXc.c.c",
+     "......c...........c..c..........",
+     ".cccccc.ccc..........cc.c.c.c.c.",
+     ".cX.............................",
+     "..ccccc...ccccc.........1.c.....",
+     "..........................c..c.c",
+     "c......c.................cc..c.c",
+     "c......cc.....c................c",
+     "c......cc.....c..........X...c..",
+     "c......cc...............cccccc.c",
+     "c......cc......................c",
+     "..cccc..ccc.cc.................c",
+     ".............................cc.",
+     ".cccccc..c.cc.c.......c...cc....",
+     ".c.......c....c..ccc..c...c..c..",
+     ".c.......c.......c....c.cccX.ccc",
+     "..............c..c....c........c",
+     ".c.......c....c..c..ccc...c.....",
+     ".c.......c.cc.c..c.......cc.....",
+     "............................cc.."
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/220_6.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Pyramid Trainer 7-5",
+     "Pyramid Trainer 7-4",
+     "Pyramid Trainer 7-2",
+     "Pyramid Trainer 7-3",
+     "Pyramid Trainer 7-1"
+    ],
+    "links": {
+     "24,16": [
+      7,
+      17,
+      17
+     ]
+    },
+    "moves": {
+     "27,27": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     },
+     "2,15": {
+      "m": "face",
+      "d": "r",
+      "s": 3
+     },
+     "25,20": {
+      "m": "face",
+      "d": "u",
+      "s": 3
+     },
+     "26,12": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     },
+     "19,8": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "..................................",
+     "..................................",
+     ".ccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccc...ccccccccccccccc",
+     "cccccccccccccc.......ccccccccccccc",
+     "cccccccccccc...........ccccccccccc",
+     "cccccccccc......c.c......ccccccccc",
+     "cccccccc.........N.........ccccccc",
+     "cccccccc......ccc.ccc......ccccccc",
+     "cccccccc...................ccccccc",
+     "cccccccc....ccccc.ccccc....ccccccc",
+     "cccccccc...................ccccccc",
+     "cccccccc..ccccccc.ccccccc..ccccccc",
+     "cccccccc...................ccccccc",
+     "cccccccccccccccccccccccccccccccccc",
+     "cccccccc...................ccccccc",
+     "cccccccccccccccccccccccccccccccccc",
+     "cccccc.......................ccccc",
+     "cccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/26_27_full.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Attendant",
+      "action": "EVENT",
+      "event": {
+       "world": "battle_pyramid",
+       "bp": "top"
+      }
+     }
+    ],
+    "moves": {
+     "17,11": {
+      "m": "face",
+      "d": "d"
+     }
+    },
+    "landings": [
+     [
+      17,
+      17
+     ]
+    ]
+   }
+  ],
+  "floor_names": [
+   "Floor 1",
+   "Floor 2",
+   "Floor 3",
+   "Floor 4",
+   "Floor 5",
+   "Floor 6",
+   "Floor 7",
+   "The Peak"
+  ],
+  "warp_world": "battle_pyramid",
+  "theme": "indoor",
+  "dark": {
+   "radius": [
+    2
+   ],
+   "radius_flag": "pyr_light"
+  },
+  "loot_world": "battle_pyramid",
+  "pyramid": {
+   "arrive": [
+    [
+     12,
+     20
+    ],
+    [
+     4,
+     20
+    ],
+    [
+     12,
+     4
+    ],
+    [
+     4,
+     20
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     12,
+     28
+    ]
+   ],
+   "exits": [
+    [
+     23,
+     0
+    ],
+    [
+     26,
+     6
+    ],
+    [
+     0,
+     23
+    ],
+    [
+     18,
+     14
+    ],
+    [
+     27,
+     4
+    ],
+    [
+     27,
+     11
+    ],
+    [
+     24,
+     16
+    ]
+   ]
+  },
+  "figure_floors": {
+   "Pyramid Trainer 1-3": 0,
+   "Pyramid Trainer 1-2": 0,
+   "Pyramid Trainer 1-1": 0,
+   "Pyramid Trainer 2-2": 1,
+   "Pyramid Trainer 2-3": 1,
+   "Pyramid Trainer 2-1": 1,
+   "Pyramid Trainer 3-2": 2,
+   "Pyramid Trainer 3-1": 2,
+   "Pyramid Trainer 3-3": 2,
+   "Pyramid Trainer 3-4": 2,
+   "Pyramid Trainer 4-3": 3,
+   "Pyramid Trainer 4-4": 3,
+   "Pyramid Trainer 4-1": 3,
+   "Pyramid Trainer 4-2": 3,
+   "Pyramid Trainer 5-1": 4,
+   "Pyramid Trainer 5-4": 4,
+   "Pyramid Trainer 5-3": 4,
+   "Pyramid Trainer 5-2": 4,
+   "Pyramid Trainer 6-5": 5,
+   "Pyramid Trainer 6-2": 5,
+   "Pyramid Trainer 6-4": 5,
+   "Pyramid Trainer 6-1": 5,
+   "Pyramid Trainer 6-3": 5,
+   "Pyramid Trainer 7-5": 6,
+   "Pyramid Trainer 7-4": 6,
+   "Pyramid Trainer 7-2": 6,
+   "Pyramid Trainer 7-3": 6,
+   "Pyramid Trainer 7-1": 6
   }
  }
 }
