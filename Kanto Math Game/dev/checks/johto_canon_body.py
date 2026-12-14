@@ -261,8 +261,13 @@ play2(lambda: story.story_flags.get("johto_lyra_after") and not g.current_state.
 check(any("show your mom" in x for x in said), f"Lyra waits outside: show your mom ({said[:1]})")
 story.current_area_key = "NEW_BARK_TOWN"
 t.visit_mom()
-play2(lambda: not g.current_state.npc_active, 400)
+play2(lambda: type(g.current_state).__name__ == "PickListState" or not g.current_state.npc_active, 400)
+_ask = g.current_state
+if type(_ask).__name__ == "PickListState":   # (HGSS: then she offers to save your money - src/world/mom_savings.py, 12-13)
+    _ask.pick("yes")
+    play2(lambda: not getattr(g.current_state, "npc_active", True) and not getattr(getattr(g.current_state, "dialogue_box", None), "visible", False), 400)
 check(story.inventory.get("POKEGEAR") == 1, "Mom gives you the Pokegear")
+check(type(_ask).__name__ == "PickListState" and story.story_flags.get("mom_saving"), "...and offers to save some of your prize money (yes)")
 # Route 29: Lyra's catching lesson
 _b = story.balls_left
 r29 = open_map("JOHTO_ROUTE_29", "NEW_BARK_TOWN")

@@ -527,6 +527,68 @@ check(_lo.id_no(story, _tr) != story.trainer_id % 100000 and _lo.id_no(story, _t
 _dt.date = _real_date
 
 
+print("15) the Berry Pots (12-13, HGSS): Floria's gift after Sudowoodo, Mulch at the Flower Shop, four pots on the shared Berry engine")
+from src.world import berries as _be, berry_pots as _bp
+johto(badges=3, flags=("defeated_sudowoodo",), items=("SQUIRT_BOTTLE",))
+for _k in ("BERRY_POTS", "ORAN_BERRY", "PECHA_BERRY") + tuple(_be.MULCHES):
+    story.inventory.pop(_k, None)
+story.story_flags.pop("got_floria_berries", None)
+story.story_flags["berry_patches"] = {}
+r36 = route("JOHTO_ROUTE_36", "VIOLET_CITY")
+w = meet(r36, "Floria")
+check(story.inventory.get("BERRY_POTS") == 1 and story.inventory.get("ORAN_BERRY") == 3 and story.inventory.get("PECHA_BERRY") == 3,
+      f"Floria, after the odd tree: the Berry Pots, 3 Oran and 3 Pecha Berries (SoulSilver's script) ({(w or [''])[:1]})")
+from src.states.systems.bag import BagState as _Bag
+check("BERRY_POTS" in _Bag.USABLE_KEYS and "BERRY_POTS" in g.loader.area_data["GAME_CONFIG"]["KEY_ITEMS"], "a key item you use from the Bag")
+gr = town("GOLDENROD_CITY", "JOHTO_ROUTE_34")
+gr.visit_flower_shop(); play(until=lambda: type(g.current_state).__name__ == "PokeMartState", n=400)
+_mt = g.current_state
+check(type(_mt).__name__ == "PokeMartState" and set(getattr(_mt, "stock", None) or getattr(_mt, "items", None) or []) >= set(_be.MULCHES),
+      f"the Flower Shop sells Mulch once you have the Pots ({type(_mt).__name__})")
+g.change_state(gr); frames(2)
+_T = [1_000_000.0]
+_be.clock = lambda: _T[0]
+story.inventory["GROWTH_MULCH"] = 1
+_bp.open_pots(g, gr); play(picks=[0, "GROWTH_MULCH"], until=lambda: type(g.current_state).__name__ == "PlantBerryState", n=200)
+_pb = g.current_state
+check(type(_pb).__name__ == "PlantBerryState", f"pick an empty pot: Mulch first, then which Berry ({type(_pb).__name__})")
+if type(_pb).__name__ == "PlantBerryState":
+    _pb.chose("ORAN_BERRY"); play()
+_rec = story.story_flags["berry_patches"].get("BERRY_POTS:0,0") or {}
+check(_rec.get("berry") == "ORAN_BERRY" and _rec.get("mulch") == "GROWTH_MULCH" and not story.inventory.get("GROWTH_MULCH")
+      and story.inventory.get("ORAN_BERRY") == 2, "planted in pot 1 with Growth Mulch")
+check(_be._stage_hours(_rec) == 3.0, f"Growth Mulch: an Oran grows in 75% of its time ({_be._stage_hours(_rec)} h a stage, not 4)")
+_bp.open_pots(g, gr); play(picks=[0])
+_box = [l for e in g.ui_manager.elements for l in (getattr(e, "text_lines", None) or getattr(e, "lines", None) or []) if isinstance(l, str)]
+check(0 in (story.story_flags["berry_patches"]["BERRY_POTS:0,0"].get("water") or []) and any("Squirt Bottle" in l for l in _box),
+      f"water it with the Squirt Bottle ({[l for l in _box if 'Squirt' in l][:1]})")
+check("1. ORAN: PLANTED, DAMP" == _be.pot_label(story, 0), f"the pots' list says how each is doing ({_be.pot_label(story, 0)})")
+for _st in (1, 2, 3):
+    _T[0] = 1_000_000.0 + _st * 3 * 3600 + 60
+    _bp.open_pots(g, gr); play(picks=[0])
+_T[0] = 1_000_000.0 + 12 * 3600 + 60
+_o0 = story.inventory.get("ORAN_BERRY", 0)
+said.clear(); _bp.open_pots(g, gr); play(picks=[0])
+check(story.inventory.get("ORAN_BERRY", 0) - _o0 == 5 and _be.pot_label(story, 0) == "1. EMPTY",
+      f"watered every stage: the most Berries, 5 Orans, and the pot's empty again ({said[1:2]})")
+story.story_flags["berry_patches"]["BERRY_POTS:1,0"] = {"berry": "PECHA_BERRY", "t": 0.0, "water": [], "regrows": 0}
+_be.settle(story, 1, now=3 * 3600 * 4 * 2 + 10)
+_r1 = story.story_flags["berry_patches"]["BERRY_POTS:1,0"]
+check(_r1.get("regrows") == 1 and _r1.get("berry") == "PECHA_BERRY", "left ripe as long again as it took to grow: the Berries drop and it regrows")
+_be.settle(story, 1, now=3 * 3600 * 4 * 2 * 20)
+check(_be.stage(story.story_flags["berry_patches"]["BERRY_POTS:1,0"]) is None, "after 9 regrowths the plant is spent (Gen IV)")
+story.story_flags["berry_patches"]["BERRY_POTS:2,0"] = {"berry": "PECHA_BERRY", "t": 0.0, "water": [], "regrows": 0, "mulch": "STABLE_MULCH"}
+_be.settle(story, 2, now=3 * 3600 * 4 * 2 + 10)
+check(story.story_flags["berry_patches"]["BERRY_POTS:2,0"].get("regrows") == 0, "Stable Mulch: ripe Berries hang on half as long again")
+story.story_flags["berry_patches"]["BERRY_POTS:3,0"] = {"berry": "PECHA_BERRY", "t": 0.0, "water": [], "regrows": 9, "mulch": "GOOEY_MULCH"}
+_be.settle(story, 3, now=3 * 3600 * 4 * 2 + 10)
+check(story.story_flags["berry_patches"]["BERRY_POTS:3,0"].get("regrows") == 10, "Gooey Mulch: it regrows half as many times again (13)")
+_dm = {"berry": "ORAN_BERRY", "t": 0.0, "water": [0, 2], "mulch": "DAMP_MULCH"}
+check(_be.harvest_size(_dm) == _be.GROWTH["ORAN_BERRY"][3] and _be._stage_hours(_dm) == 6.0, "Damp Mulch: slower, but one watering lasts two stages")
+import time as _time
+_be.clock = _time.time
+
+
 # (pictures to look at: the Bell Tower's Suicune, Ilex's Farfetch'd)
 johto(badges=8, flags=("wise_trio_beaten",), items=("CLEAR_BELL",))
 story.story_flags.pop("bell_tower_suicune_defeated", None)
