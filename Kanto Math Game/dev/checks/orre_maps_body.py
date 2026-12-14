@@ -1583,5 +1583,47 @@ check(all(_s4.values()) and len(_s4) == 15, f"Safari S4: Areas 4-7 edge to edge,
       f"and Linking Cord, the Mega Stones, Moltres, Zapdos, Regieleki, Latias, Latios, Regidrago and the Sudowoodo, warp "
       f"tiles to the gate {_s4} {_got4} {_bt4}")
 
+# ---- P1 (12-14): Pyrite's stronger teams after Dakim - the Pyrite Building's and Pyrite Cave's trainers stand on their own
+#      spots with their first teams; once Dakim is beaten at Mt. Battle, the disc's stronger set stands there instead
+_p1 = {}
+_dk0 = story.story_flags.get("orre_dakim_mt_battle")
+_P1A = g.loader.area_data["STORY_PROGRESSION"]
+
+
+def _pyrite(area, fl, after):
+    if after:
+        story.story_flags["orre_dakim_mt_battle"] = True
+    else:
+        story.story_flags.pop("orre_dakim_mt_battle", None)
+    for _i in range(len(_P1A[area]["trainer_pool"])):
+        story.defeated_trainers.get(area, set()).discard(_i)
+    g.arrive_floor = None
+    story.current_area_key = area
+    dd = _PS(g); g.change_state(dd); frames(dd, 3)
+    _til1(lambda s: s is dd and not dd.dialogue_box.visible, 80)
+    dd.run.jump_floor(fl, dd.run.floor.start); frames(dd, 2)
+    return dd, {(m.payload[1] or {}).get("name"): (m.payload[1] or {}) for m in dd.run.floor.movers if m.kind == "trainer"}
+
+
+for _area, _fl, _who in (("PYRITE_BUILDING", 1, "Chaser Kai"), ("PYRITE_CAVE", 0, "Rider Twan")):
+    _d0, _before = _pyrite(_area, _fl, False)
+    _d1, _after = _pyrite(_area, _fl, True)
+    _b, _a = _before.get(_who) or {}, _after.get(_who) or {}
+    _p1[f"{_area}: same people"] = set(_before) == set(_after) and len(_before) >= 3
+    _p1[f"{_area}: {_who} stronger"] = (bool(_b) and bool(_a) and max(_a.get("levels", [0])) > max(_b.get("levels", [99]))
+                                        and "orre_dakim_mt_battle" in (_a.get("when_flags") or []))
+    _p1[f"{_area}: every one stronger"] = all(max((_after.get(n) or {}).get("levels", [0])) >= max((_before.get(n) or {}).get("levels", [99]))
+                                             for n in _before)
+pygame.image.save(g.screen, f"{S}/p1_cave_after.png")
+_p1["no Shadow in the stronger sets"] = all(p < 9000 for t in _P1A["PYRITE_CAVE"]["trainer_pool"] + _P1A["PYRITE_BUILDING"]["trainer_pool"]
+                                            if "orre_dakim_mt_battle" in (t.get("when_flags") or []) for p in t["team"])
+if _dk0:
+    story.story_flags["orre_dakim_mt_battle"] = _dk0
+else:
+    story.story_flags.pop("orre_dakim_mt_battle", None)
+g.change_state(d)
+check(all(_p1.values()) and len(_p1) == 7, f"P1: Pyrite's stronger teams after Dakim - the Building's and Cave's trainers, same "
+      f"spots, the disc's second sets {_p1}")
+
 g.walk_towns = False
 print(f"##### {fails} failures")
