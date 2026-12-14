@@ -2054,8 +2054,15 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
                                     "Nemona: We're real rivals now. Let's head back to the dorms - I'm wiped out!"],
                      "player_lost": ["Nemona: Ha! But that was close. Rematch - right now? Heal up first!"]}}},
     "paldea_arven_lab": {"flag": "path_of_legends_complete", "heal": True,   # (the lighthouse lab: his parent's message, then the battle)
-                         "lines": ["Arven: Thanks for coming. This lighthouse was my hideout when I was little.",
-                                   "Arven: Mabosstiff's all better now, because of you. So... battle me. Him and me, full strength."], "battle": {
+                         "lines": ["Arven: Thanks for coming. This lighthouse was my hideout when I was little."],
+                         "scene": "flashback", "title": "Memories... Arven",   # (F12 12-13: his memory, then the battle)
+                         "cast": ["sheet:pd_arven.png", "icon:942"],   # (Maschiff's party icon: followers/942.png is another Pokemon)
+                         "beats": [[-1, "The lab under the lighthouse, years ago. A boy and a puppy, and a screen that never switched off."],
+                                   [0, "Arven: Mum's busy again. ...It's fine. You're here, right, Maschiff?"],
+                                   [1, "(Maschiff barked and pressed against his leg.)"],
+                                   [-1, "A message blinked on the screen: the Professor, too busy for supper. Again."],
+                                   [0, "Arven: Then I'll make the sandwiches. Good ones. ...Someone has to."]],
+                         "after": ["Arven: Mabosstiff's all better now, because of you. So... battle me. Him and me, full strength."], "battle": {
         "name": "Arven", "class": "PKMN_TRAINER", "sprite": "arven.png", "team": [820, 949, 934, 952, 91, 943],
         "levels": [58, 61, 62, 60, 59, 63], "tera": [None, None, None, None, None, "DARK"], "is_boss_battle": True,
         "rewards": {"balls": 5},

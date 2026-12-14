@@ -948,7 +948,7 @@ _mach = [(x, y) for x in (7, 8, 12, 13) for y in range(4, 9) if t._game_machine(
 story.inventory["COIN_CASE"] = 1
 t.player = t.anim_from = (6, 6); t.anim = 0; t.walk_goal = None; t.step(1, 0)
 frames(t, 3)
-_play = "Voltorb" in type(g.current_state).__name__
+_play = type(g.current_state).__name__ == "PlatinumSlotsState"   # (Platinum's Clefairy slots: Sinnoh G5, 12-14)
 check(len(_mach) == 20 and _play, f"Veilstone Game Corner: its 20 slot machine tiles are machines you walk up to and play ({len(_mach)}, {_play}, {type(g.current_state).__name__})")
 story.inventory.clear(); story.inventory.update(_iv)
 

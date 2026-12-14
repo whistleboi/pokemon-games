@@ -711,6 +711,102 @@ _v = town("PEWTER_CITY", "KANTO_ROUTE_2")
 _w, _b, _me = _turn_and_talk(_v)
 check(not any("Pikachu:" in str(l) for l in _w), "...a Pikachu of your own (not Yellow's) doesn't: only the rowdy one")
 
+print("G8) The shared Safari screen (Jordan 12-13): Ball / Bait / Rock / Run, and it may flee - FireRed's rules")
+import random as _rnd
+from src.states import battle_safari as _bs
+
+
+class _Never(_rnd.Random):   # (it never flees)
+    def random(self):
+        return 0.999
+
+
+class _Always(_rnd.Random):   # (it always flees)
+    def random(self):
+        return 0.0
+
+
+_ch = mk(113); _ch.level = 25; _ch.heal_full()
+_f = _bs.SafariFight(g, _ch, {"balls": 30}, _Never(1))
+check(_f.base_catch == 30 * 100 // 1275 and _f.base_flee == 125 * 100 // 1275 and abs(_f.flee_chance() - 0.45) < 1e-9,
+      f"Chansey: FireRed's catch factor and flee rate 125 (45% a turn) ({_f.base_catch}, {_f.base_flee})")
+_nd = mk(29); _nd.level = 22
+check(_bs.SafariFight(g, _nd, {"balls": 30}).base_flee == 3 and _bs.SafariFight(g, mk(203), {"balls": 30}).base_flee == _bs.OTHER_FLEE,
+      "Nidoran F's flee rate 50 (15% a turn); a Pokemon FireRed's table leaves out, Emerald's 3")
+_w = _f.rock()
+check(_f.catch == min(20, _f.base_catch * 2) and _f.flee == min(20, _f.base_flee * 2) and _f.angry >= 2 and "angry" in _w[-1],
+      f"a Rock: it's angry, easier to catch and quicker to run ({_f.catch}, {_f.flee}, {_w})")
+_w = _f.bait()
+check(_f.angry == 0 and _f.eating >= 2 and _f.catch == max(3, min(20, _f.base_catch * 2) // 2) and "eating" in _w[-1],
+      f"Bait: it calms and eats; harder to catch, stays longer ({_f.catch}, {_f.flee})")
+for _ in range(8):
+    _w = _f._its_turn()
+check(_f.eating == 0 and _f.catch == _f.base_catch and _f.flee == _f.base_flee and "watching carefully" in _w[-1],
+      f"...it finishes eating and watches carefully again ({_w})")
+_f2 = _bs.SafariFight(g, _ch, {"balls": 30}, _Always(1))
+check(_f2.rock()[-1].endswith("fled!") and _f2.result == "fled", "after your turn it may flee")
+_sf = {"balls": 1}
+_f3 = _bs.SafariFight(g, _ch, _sf, _Never(1))
+_w, _got = _f3.ball(False)
+check(_got is None and _sf["balls"] == 0 and _f3.result == "out" and "missed" in _w[0].lower(),
+      f"a wrong answer: the Safari Ball misses; the last one gone, the game's over ({_w})")
+
+
+def _tap_safari(st, n=40):
+    for _ in range(n):
+        if st.mode != "TEXT":
+            return
+        st.handle_events([pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN, mod=0, unicode="\r")])
+
+
+team(25)
+_sz = route("SAFARI_ZONE", "FUCHSIA_CITY")
+_balls0 = _sz.safari["balls"]
+_x, _y = _sz.run.player
+_wm = _sz._make_wild(_rnd.Random(3), (_x, _y - 1)); _wm = _wm and core.Mover("wild", _x, _y - 1, payload=_wm)
+_wm_ok = _wm is not None
+if _wm_ok:
+    _wm.payload.is_shiny = True   # (a shiny is caught even on a wrong answer, as on the map: a sure catch for the check)
+    _sz.run.floor.movers.append(_wm)
+    _sz._meet_wild(_wm)
+_ss = g.current_state
+check(_wm_ok and isinstance(_ss, _bs.SafariState) and _ss.back is _sz, f"Safari Zone: meeting a wild Pokemon opens the Safari screen ({type(_ss).__name__})")
+if isinstance(_ss, _bs.SafariState):
+    _ss.fight.rng = _Never(1)
+    _tap_safari(_ss)
+    _ss.draw()
+    pygame.image.save(g.screen, "dev/checks/out/kanto_safari_screen.png")
+    check(_ss.mode == "MENU" and [c[0] for c in _ss.COMMANDS] == ["BALL", "BAIT", "ROCK", "RUN"],
+          "...FireRed's four: BALL, BAIT, ROCK, RUN (dev/checks/out/kanto_safari_screen.png)")
+    _ss.pick(2); _tap_safari(_ss)
+    check(_ss.mode == "MENU" and _ss.fight.angry, "...throw a Rock: it's angry")
+    _ss.pick(0)
+    _ss.draw()
+    pygame.image.save(g.screen, "dev/checks/out/kanto_safari_math.png")
+    check(_ss.mode == "MATH", "...BALL: a sum first")
+    _pr, _right, _opts = _ss.problem
+    _ss.answer(next(i for i, o in enumerate(_opts) if o != _right))
+    _team_n = len(story.player_team) + len(getattr(story, "pc_box", []) or [])
+    for _ in range(80):
+        if g.current_state is not _ss:
+            break
+        _ss.update(); _tap_safari(_ss)
+    said.clear(); play(n=200)
+    _gotit = any(m is _wm.payload for m in story.player_team)
+    check(g.current_state is _sz and _gotit and _wm not in _sz.run.floor.movers and _sz.safari["balls"] == _balls0 - 1,
+          f"...thrown and caught: back on the map, it's yours, one Safari Ball spent ({_sz.safari}, {said[-2:]})")
+_wm2 = _sz._make_wild(_rnd.Random(5), (_x, _y - 1)); _wm2 = _wm2 and core.Mover("wild", _x, _y - 1, payload=_wm2)
+if _wm2 is not None:
+    _sz.run.floor.movers.append(_wm2)
+    _sz._meet_wild(_wm2)
+    _ss = g.current_state
+    if isinstance(_ss, _bs.SafariState):
+        _ss.fight.rng = _Never(1)
+        _tap_safari(_ss); _ss.pick(3); _tap_safari(_ss)
+    check(g.current_state is _sz and _wm2 not in _sz.run.floor.movers and _sz.safari["balls"] == _balls0 - 1,
+          "...RUN: back on the map, it's gone, no ball spent")
+check(not _sz.__class__._safari_screen.__get__(_sz)() or story.get_current_region() == "KANTO", "the screen is Kanto's own Safari (others switch it on in their data)")
+
 story.story_flags.clear(); story.story_flags.update(_flags0)
 story.inventory.clear(); story.inventory.update(_inv0)
 story.player_team, story.money = _team0, _money0

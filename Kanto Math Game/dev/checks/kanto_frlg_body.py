@@ -345,7 +345,7 @@ check(t.room == "center", "...its Center is the shared room")
 t._go(None, "OUT:22,19")
 enter(t, (31, 21))
 # (11-14: FireRed's Picnicker Diana and Swimmer Luis stand in it too, talk to battle)
-check(t.room == "gym" and t.people.get((8, 6), {}).get("action") == "GYM" and len([o for o in t.people.values() if o.get("_partner_of") is None]) == 5   # (11-24: not counting Misty's partner Pokemon, src/world/partners.py)
+check(t.room == "gym" and t.people.get((8, 6), {}).get("action") == "GYM" and len([o for o in t.people.values() if o.get("_partner_of") is None and o.get("text") != "Rocket Grunt"]) == 5   # (11-24: not counting Misty's partner Pokemon, src/world/partners.py; nor the Machine Part Rocket, there during that HGSS errand - G6)
       and {o.get("text") for o in t.people.values()} >= {"Gym Guide", "Search the Gym's Pool", "Picnicker Diana", "Swimmer Luis"},
       f"...its Gym: FireRed's room, Misty, the guide, her two trainers and the poolside spot ({t.room})")
 t.draw(); t._go(None, "OUT:31,21")
