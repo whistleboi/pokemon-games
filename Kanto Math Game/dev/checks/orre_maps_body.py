@@ -913,5 +913,76 @@ check(not _off and not _none and _on and "CIPHER STRAGGLER" in _figs and type(g.
       f"13a: Poke Spot farming - the straggler from Part 2 once a spot Shadow is snagged ({_off}, {_none}, {_on}, {_figs}); "
       f"pools {[(k, len(v)) for k, v in _pools.items()]}, his team {_team}")
 
+# ---- G7a (12-13): the fan game's shut doors open - Agate's Poppy Field (a Bellossom stands in for its own flower Pokemon) and
+#      the Gym's Charizard cave; Realgam's Fighting Dojo (punch tutor, the three Hitmon) and the move people's house
+_TMJ = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+
+
+def _room_by_door(area, came, room):
+    t = town(area, came)
+    _door = next(tuple(int(v) for v in d.split(",")) for d, n in _TMJ[area]["inside"].items() if n == room)
+    _ok = walk_to(t, _door)
+    frames(t, 2)
+    if _ok and t.room == room:
+        pygame.image.save(g.screen, f"{S}/g7a_{area.lower()}_{room}.png")
+    return t, _ok and t.room == room
+
+
+def _talk_to(t, text):
+    spot = next((s for s, o in t._people().items() if o.get("text") == text), None)
+    if spot is None:
+        return False
+    t._talk(spot)
+    frames(t, 2)
+    return True
+
+
+_g7 = {}
+t, _g7["poppy in"] = _room_by_door("AGATE_VILLAGE", "PHENAC_CITY", "poppy")
+for _f in ("orre_poppy_bloom", "orre_poppy_seed"):
+    story.story_flags.pop(_f, None)
+_g7["bellossom"] = _talk_to(t, "BELLOSSOM")
+for _ in range(300):   # (its line first, then the battle)
+    _b = g.current_state
+    if getattr(_b, "opponent_pokemon", None) is not None:
+        break
+    _box = getattr(_b, "dialogue_box", None)
+    if getattr(_b, "npc_active", False):
+        _b.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=(640, 600))])
+    elif _box is not None and getattr(_box, "visible", False):
+        _box.advance()
+    frames(_b)
+_g7["boss is Bellossom"] = getattr(getattr(_b, "opponent_pokemon", None), "id", None) == 182
+t, _ok = _room_by_door("AGATE_VILLAGE", "PHENAC_CITY", "poppy")
+story.story_flags["orre_poppy_bloom"] = True
+_s0 = story.inventory.get("MIRACLE_SEED", 0)
+_g7["seed after"] = "MIRACLE SEED" in [o.get("text") for o in t._people().values()] and _talk_to(t, "MIRACLE SEED")
+_tap_through(t)
+_g7["seed got"] = story.inventory.get("MIRACLE_SEED", 0) == _s0 + 1
+_g7["way back"] = any(str(v).startswith("OUT:66,7") for v in t.exits.values())
+t = town("AGATE_VILLAGE", "PHENAC_CITY")
+t._go("gym_2", "")
+frames(t, 2)
+_mouth = next((k for k, v in t.exits.items() if v == "ROOM:zard_cave"), None)
+_g7["cave from the Gym"] = _mouth is not None and walk_to(t, _mouth) and t.room == "zard_cave"
+frames(t, 2)
+pygame.image.save(g.screen, f"{S}/g7a_agate_village_zard_cave.png")
+_g7["charizard"] = "SHINY CHARIZARD" in [o.get("text") for o in t._people().values()]
+t, _g7["dojo in"] = _room_by_door("REALGAM_TOWER", "PHENAC_CITY", "dojo")
+for _n in ("hitmonlee", "hitmonchan", "hitmontop"):
+    story.story_flags.pop(f"orre_dojo_{_n}", None)
+for _n in ("HITMONLEE", "HITMONCHAN", "HITMONTOP"):
+    _talk_to(t, f"{_n} BALL"); _tap_through(t)
+_now = {p_.id for p_ in list(story.player_team) + list(story.pc_pokemon or []) if p_}
+_g7["three Hitmon"] = {106, 107, 237} <= _now and not [o for o in t._people().values() if o.get("text", "").endswith(" BALL")]
+_dm = next((o for o in t._people().values() if o.get("text") == "DOJO MASTER"), {})
+_g7["punch tutor"] = (_dm.get("event") or {}).get("tutor", {}).get("choices", [])[:1] == ["ICE-PUNCH"]
+t, _g7["move house in"] = _room_by_door("REALGAM_TOWER", "PHENAC_CITY", "relearner")
+_rp = {o.get("text"): o.get("event") or {} for o in t._people().values()}
+_g7["move people"] = (_rp.get("Move Deleter", {}).get("quips") == "move_deleter" and _rp.get("Move Maniac's brother", {}).get("quips")
+                      == "move_reminder" and _rp.get("Name Rater", {}).get("name_rater") and "Egg Move Tutor" in _rp and "TV" in _rp)
+check(all(_g7.values()), f"G7a: the shut doors open - Poppy Field (Bellossom, then its Miracle Seed), the Gym's Charizard cave, "
+      f"Realgam's Dojo (punch tutor, the three Hitmon) and the move people's house {_g7}")
+
 g.walk_towns = False
 print(f"##### {fails} failures")

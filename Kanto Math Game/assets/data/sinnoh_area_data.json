@@ -1407,6 +1407,7 @@
         "explore_options": [
             {"text": "Pokémon Day Care", "action": "DAYCARE", "door": "daycare"},
             {"text": "Heal", "action": "HEAL"},
+            {"text": "Shop", "action": "SHOP"},
             {"text": "Day Care Center", "action": "EVENT", "door": "daycare", "event": {"lines": ["Leave two Pokemon with the lady at the counter, and they'll grow while you travel.", "If they get along, sometimes an Egg turns up. Nobody knows where it comes from!"]}},
             {"text": "Solaceon Ruins", "action": "TRAVEL", "target_area": "SOLACEON_RUINS"},
             {"text": "PP UP", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_pp_up_solaceon_town_t04_40_22", "event": {"lines": ["A Pp Up, lying by the path."], "gift_item": {"PP_UP": 1}, "flag": "got_pp_up_solaceon_town_t04_40_22"}},
@@ -1483,6 +1484,7 @@
         ],
         "explore_options": [
             {"text": "Heal", "action": "HEAL"},
+            {"text": "Shop", "action": "SHOP"},
             {"text": "Talk to Elder", "action": "NPC", "target": "celestic_elder", "door": "elder"},
             {"text": "DRAGON FANG", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_dragon_fang_celestic_town_t05_21_21", "event": {"lines": ["A Dragon Fang, lying by the path."], "gift_item": {"DRAGON_FANG": 1}, "flag": "got_dragon_fang_celestic_town_t05_21_21"}}
         ],

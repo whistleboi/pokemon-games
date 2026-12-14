@@ -1085,6 +1085,12 @@ class BagState(GameState):
         if slot_index >= len(party):
             return
         p, item = party[slot_index], self.selected_item
+        if self.context == "battle":   # (Orre G6: a Shadow Pokemon in Hyper / Reverse Mode takes no item but a Scent)
+            from src.world import shadow
+            no = shadow.item_blocked(self.game, p, item)
+            if no:
+                self._back_to_bag([no])
+                return
         vol_cure = itemlib.MEDICINE.get(item, {}).get("cure_vol")
         battle = self.previous_state if self.context == "battle" else None
         if vol_cure and battle is not None and p is battle.player_pokemon and battle.vol(p).get(vol_cure):

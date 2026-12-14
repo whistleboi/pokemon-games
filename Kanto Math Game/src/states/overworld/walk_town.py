@@ -354,6 +354,13 @@ class WalkTownState(TownWalkUps, CityState):
         self._edge_to = m.get("edge_to") or {}  # (out by this edge tile: in at its partner on the next map, Emerald's own connection)
         self.slide_ice = m.get("slide_ice")  # (its "%" floor is ice you slide across till something stops you; a "smash" bar you slide into breaks: Snowpoint Gym's snowballs, Platinum)
         self._slide = None
+        # (12-13, Pokemon White's Icirrus Gym: "flips" {"x,y": {"flag", "lines"}} - step on it and its flag flips (a switch
+        #  turning a curve); "slide_turns" [{"at", "turn": {way in: way out}, "fling": {way in: [x, y, way]}, "when"}] - a
+        #  slide on that tile turns, or bounces you through the air to x, y (a curve's pocket: White's rides); "leaps" {"x,y,way": [x, y(, way on)]} - onto that ramp going that way and you're flung to x, y (over a
+        #  ravine), then slide on that way, or the way given)
+        self.flips = dict(m.get("flips") or {})
+        self.slide_turns = list(m.get("slide_turns") or [])
+        self.leaps = dict(m.get("leaps") or {})
         self.thin_ice = m.get("thin_ice")  # (Sootopolis Gym's: crack every tile of a section and its stairs open; twice, and you fall)
         self.gardens = m.get("gardens")  # (a number garden: step on beds whose numbers make the target - Orre's Agate Gym, src/world/number_garden.py)
         self.gusts = m.get("gusts")  # (timed wind that blows you back: Mistralton Gym's wind tunnel, src/world/gusts.py)
@@ -737,6 +744,32 @@ class WalkTownState(TownWalkUps, CityState):
             return False
         x, y = self.player
         return not (0 <= y < self.h and 0 <= x < self.w and self.rows[y][x] == "o")
+
+    def _town_soil(self, t):
+        """A town's own soft soil (town map "berry_soil" [[x, y, first Berry]...], outdoors only; Platinum's patches in
+        Floaroma, Solaceon, Pastoria, Eterna, the Fight Area and the Resort Area - Sinnoh G3, 12-13): the routes' soil
+        (dungeon._soil_patch, src/world/berries.py) - pick, water, plant. Returns True when t was a patch."""
+        if getattr(self, "room", None) or not getattr(self, "town_map", None):
+            return False
+        first = next((b for x, y, b in self.town_map.get("berry_soil") or [] if (int(x), int(y)) == tuple(t)), None)
+        if first is None:
+            return False
+        from src.world import berries
+        story = self.game.story_manager
+        lines, empty = berries.touch(story, self.area_key, tuple(t), first)
+        if not empty:
+            self.show_message(lines)
+            return True
+        if not berries.plantable(story):
+            self.show_message(lines + ["You could plant a Berry here, if you had one."])
+            return True
+
+        def ask():
+            from src.states.berry_patch import PlantBerryState
+            self.end_npc_interaction()
+            self.game.change_state(PlantBerryState(self.game, self, lambda b: self.show_message(berries.plant(story, self.area_key, tuple(t), b))))
+        self.show_message(lines + ["Plant a Berry here?"], ask)
+        return True
 
     def _trash_can(self, t):
         """A room's "trashcans" {"cans": [[x, y]...] in rows of "cols", "first": flag, "open": flag} (FireRed's Vermilion
@@ -1332,6 +1365,9 @@ class WalkTownState(TownWalkUps, CityState):
         _coc = getattr(self, "cocoons", None) and self.cocoons.get("%d,%d,%s" % (to[0], to[1], {(0, -1): "u", (0, 1): "d", (-1, 0): "l", (1, 0): "r"}.get((dx, dy), "")))
         if _coc and (len(_coc) < 5 or not _coc[4] or self._check_menu_condition(_coc[4])):
             return self._cocoon_ride(_coc)
+        _lp = getattr(self, "leaps", None) and self.leaps.get("%d,%d,%s" % (to[0], to[1], {(0, -1): "u", (0, 1): "d", (-1, 0): "l", (1, 0): "r"}.get((dx, dy), "")))
+        if _lp:   # (a ramp, taken its way: flung over to the far side - Icirrus Gym's ravines, White)
+            return self._leap(tuple(_lp[:2]), {"u": (0, -1), "d": (0, 1), "l": (-1, 0), "r": (1, 0)}.get(_lp[2] if len(_lp) > 2 else "", (dx, dy)))
         if getattr(self, "turnstiles", None):
             arm = self._gate_edges().get(frozenset((tuple(self.player), tuple(to))))
             if arm is not None and not self._turn_gate(arm, (dx, dy)):
@@ -1349,6 +1385,9 @@ class WalkTownState(TownWalkUps, CityState):
             return self.flash("Your team fainted: stay close to a friend.")
         if roster.world.occupied(self.game, to):
             self.walk_goal = None  # (a friend or their Pokemon is standing there)
+            return
+        if self._town_soil(to):   # (soft soil in a town: walk into it to pick, water or plant - Sinnoh G3, 12-13)
+            self.walk_goal = None
             return
         if self._trash_can(to):   # (Vermilion Gym's trash cans: search one by walking into it)
             self.walk_goal = None
@@ -2497,6 +2536,17 @@ class WalkTownState(TownWalkUps, CityState):
         """One more tile of a slide on ice (a room's "slide_ice"): on that way till a wall, a person or plain floor stops you. A bar
         with "smash" (its flag) in the way is crushed by your slide and you carry on: Snowpoint Gym's snowballs, Platinum (11-24)."""
         d, self._slide = self._slide, None
+        _ways = {"u": (0, -1), "d": (0, 1), "l": (-1, 0), "r": (1, 0)}
+        for _st in getattr(self, "slide_turns", None) or ():   # (a curve's pocket: into one arm, out the way it opens)
+            if tuple(_st["at"]) == tuple(self.player) and (not _st.get("when") or self._shown(_st["when"])):
+                _fl = (_st.get("fling") or {}).get({v: k for k, v in _ways.items()}.get(tuple(d)))
+                if _fl:   # (bounced off the curve's rail, through the air to its blue tile: Icirrus Gym, White)
+                    return self._leap(tuple(_fl[:2]), _ways[_fl[2]])
+                _out = (_st.get("turn") or {}).get({v: k for k, v in _ways.items()}.get(tuple(d)))
+                if _out:
+                    d = _ways[_out]
+                    self.facing = d
+                break
         nxt = (self.player[0] + d[0], self.player[1] + d[1])
         bar = (getattr(self, "barred", None) or {}).get(nxt)
         if bar and bar.get("smash"):
@@ -2508,7 +2558,28 @@ class WalkTownState(TownWalkUps, CityState):
             self.walk_goal = None
             self._step_tile(*d)
 
+    def _leap(self, to, d):
+        """Off a ramp: through the air to `to`, then on sliding that way if it's ice (Icirrus Gym, Pokemon White)."""
+        from src.world import paldea_rides as _prd
+        self.walk_goal = None
+        self.facing = d
+        self.anim_from = self.player
+        self.anim = _prd.take_off(self, tuple(self.player), tuple(to), "leap", self._live_height if self._live() else None)
+        self.partner_from, self.partner = self.partner, tuple(to)
+        self.player = tuple(to)
+        self._remember()
+        grid = getattr(self, "grid", None)
+        self._slide = d if getattr(self, "slide_ice", None) and grid and grid[to[1]][to[0]] == "%" else None
+
     def _step_switch(self, t):
+        fl = (getattr(self, "flips", None) or {}).get("%d,%d" % tuple(t))
+        if fl:   # (a switch: its flag flips, and what stands by that flag moves - Icirrus Gym's curves)
+            flags = self.game.story_manager.story_flags
+            flags[fl["flag"]] = not flags.get(fl["flag"])
+            self.barred = {tuple(tl): bar for bar in getattr(self, "_bar_list", []) if not self._bar_met(bar) and self._bar_here(bar) for tl in bar.get("tiles", [])}
+            self.barred.update(self._rot_bars())
+            self.flash((fl.get("lines") or ["Click!"])[0], 90)
+            return
         rot = getattr(self, "rotators", None)
         if rot and "%d,%d" % tuple(t) in rot.get("switches", {}):  # (a coloured switch: that colour's blocks go round one corner)
             colour = rot["switches"]["%d,%d" % tuple(t)]

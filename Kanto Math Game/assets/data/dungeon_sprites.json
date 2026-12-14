@@ -76,6 +76,49 @@
     ]
   },
   "figures": {
+    "CELESTIC_TOWN:Clerk": {"sheet": "pt_oldman1.png"},
+    "CELESTIC_TOWN:Shop": {"sheet": "pt_oldwoman2.png"},
+    "SINNOH_POKEMON_LEAGUE:Clerk": {"sheet": "pt_shopm1.png"},
+    "SUNYSHORE_CITY:Clerk": {"sheet": "pt_shopm1.png"},
+    "CANALAVE_CITY:Clerk": {"sheet": "pt_shopm1.png"},
+    "SNOWPOINT_CITY:Clerk": {"sheet": "pt_shopm1.png"},
+    "PASTORIA_CITY:Clerk": {"sheet": "pt_shopm1.png"},
+    "SOLACEON_TOWN:Clerk": {"sheet": "pt_shopm1.png"},
+    "HEARTHOME_CITY:Clerk": {"sheet": "pt_shopm1.png"},
+    "ETERNA_CITY:Clerk": {"sheet": "pt_shopm1.png"},
+    "FLOAROMA_TOWN:Clerk": {"sheet": "pt_shopm1.png"},
+    "OREBURGH_CITY:Clerk": {"sheet": "pt_shopm1.png"},
+    "JUBILIFE_CITY:Clerk": {"sheet": "pt_shopm1.png"},
+    "REALGAM_TOWER:DOJO MASTER": {
+      "sheet": "orre_trainer_blackbelt.png"
+    },
+    "REALGAM_TOWER:Student": {
+      "sheet": "orre_trainer_blackbelt.png"
+    },
+    "REALGAM_TOWER:HITMONLEE BALL": {
+      "sheet": "orre_object_ball.png"
+    },
+    "REALGAM_TOWER:HITMONCHAN BALL": {
+      "sheet": "orre_object_ball.png"
+    },
+    "REALGAM_TOWER:HITMONTOP BALL": {
+      "sheet": "orre_object_ball.png"
+    },
+    "REALGAM_TOWER:Move Maniac's brother": {
+      "sheet": "orre_npc_06.png"
+    },
+    "REALGAM_TOWER:Move Deleter": {
+      "sheet": "orre_trainer_engineer.png"
+    },
+    "REALGAM_TOWER:Name Rater": {
+      "sheet": "orre_npc_10.png"
+    },
+    "REALGAM_TOWER:Egg Move Tutor": {
+      "sheet": "orre_npc_27.png"
+    },
+    "REALGAM_TOWER:TV": {
+      "sheet": "orre_signs.png"
+    },
     "VALENCIA_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
     "TANGELO_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
     "MIKAN_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
@@ -7369,6 +7412,16 @@
     "TEAM_GALACTIC_HQ:Galactic machine": {"pic": "graphics/dungeon/effects/pt_blank.png"},
     "TEAM_GALACTIC_HQ:Cyrus": {"sheet": "pt_gingaboss.png"},
     "TEAM_GALACTIC_HQ:Commander Saturn": {"sheet": "pt_gkanbu2.png"},
+    "AGATE_VILLAGE:SHINY CHARIZARD": {
+      "pokemon": 6,
+      "shiny": true
+    },
+    "AGATE_VILLAGE:MIRACLE SEED": {
+      "item": "MIRACLE_SEED"
+    },
+    "AGATE_VILLAGE:BELLOSSOM": {
+      "pokemon": 182
+    },
     "AGATE_VILLAGE:Name Rater": {
       "sheet": "orre_npc_10.png"
     },
@@ -8057,6 +8110,63 @@
       "sheet": "hg_mount.png"
     },
     "FRONTIER_ACCESS:Ball clerk": {
+      "sheet": "hg_shopm1.png"
+    },
+    "CHERRYGROVE_CITY:Ball buyer": {
+      "sheet": "hg_gsman3.png"
+    },
+    "CHERRYGROVE_CITY:Poisoned boy": {
+      "sheet": "hg_gsboy1.png"
+    },
+    "CHERRYGROVE_CITY:Ball clerk": {
+      "sheet": "hg_shopm1.png"
+    },
+    "VIOLET_CITY:Kind granny": {
+      "sheet": "hg_gsoldwoman1.png"
+    },
+    "VIOLET_CITY:Item shopper": {
+      "sheet": "hg_gsman3.png"
+    },
+    "VIOLET_CITY:Ball clerk": {
+      "sheet": "hg_shopm1.png"
+    },
+    "AZALEA_TOWN:Badge fan": {
+      "sheet": "hg_gsman3.png"
+    },
+    "AZALEA_TOWN:Ball boy": {
+      "sheet": "hg_gsbabyboy1.png"
+    },
+    "AZALEA_TOWN:Ball clerk": {
+      "sheet": "hg_shopm1.png"
+    },
+    "ECRUTEAK_CITY:Eevee owner": {
+      "sheet": "hg_gsman1.png"
+    },
+    "ECRUTEAK_CITY:Revive granny": {
+      "sheet": "hg_gsoldwoman1.png"
+    },
+    "ECRUTEAK_CITY:Ball clerk": {
+      "sheet": "hg_shopm1.png"
+    },
+    "OLIVINE_CITY:Surf lass": {
+      "sheet": "hg_gsgirl3.png"
+    },
+    "OLIVINE_CITY:Butterfree girl": {
+      "sheet": "hg_gsgirl1.png"
+    },
+    "OLIVINE_CITY:Ball clerk": {
+      "sheet": "hg_shopm1.png"
+    },
+    "OLIVINE_CITY:Sabrina": {
+      "sheet": "hg_gsleader10.png"
+    },
+    "BLACKTHORN_CITY:Repel fighter": {
+      "sheet": "hg_gsfighter.png"
+    },
+    "BLACKTHORN_CITY:Revive shopper": {
+      "sheet": "hg_gsman3.png"
+    },
+    "BLACKTHORN_CITY:Ball clerk": {
       "sheet": "hg_shopm1.png"
     },
     "JOHTO_BATTLE_FRONTIER:Frontier fan": {
@@ -15909,7 +16019,7 @@
       "sheet": "hg_pcwoman1.png"
     },
     "CHERRYGROVE_CITY:Shop": {
-      "sheet": "hg_gsman3.png"
+      "sheet": "hg_shopm1.png"
     },
     "CHERRYGROVE_CITY:Guide Gent": {
       "sheet": "hg_gsoldman1.png"
@@ -15957,7 +16067,7 @@
       "sheet": "hg_gsboy1.png"
     },
     "VIOLET_CITY:Shop": {
-      "sheet": "hg_gsoldwoman1.png"
+      "sheet": "hg_shopm1.png"
     },
     "JOHTO_ROUTE_32:POKEMON CENTER": {
       "sheet": "hg_pcwoman1.png"
@@ -15981,7 +16091,7 @@
       "sheet": "hg_gsboy1.png"
     },
     "AZALEA_TOWN:Shop": {
-      "sheet": "hg_gsman3.png"
+      "sheet": "hg_shopm1.png"
     },
     "AZALEA_TOWN:Visit Kurt": {
       "sheet": "hg_gantetsu.png"
@@ -16377,7 +16487,7 @@
       "sheet": "hg_pcwoman1.png"
     },
     "ECRUTEAK_CITY:Shop": {
-      "sheet": "hg_gsman1.png"
+      "sheet": "hg_shopm1.png"
     },
     "ECRUTEAK_CITY:Gym": {
       "sheet": "hg_gsleader4.png"
@@ -16884,7 +16994,7 @@
       "sheet": "hg_gsgirl1.png"
     },
     "BLACKTHORN_CITY:Shop": {
-      "sheet": "hg_gsfighter.png"
+      "sheet": "hg_shopm1.png"
     },
     "BLACKTHORN_CITY:Heal": {
       "sheet": "hg_pcwoman1.png"
