@@ -906,6 +906,14 @@ Still to verify:
   - After her battle: her memory of the last call before she left for Galar (a flashback), then Clive unmasks as Director Clavell, then the five squad bosses walk out to her ("Hasta la vistar, Cassiopeia! And hello, Penny!"), and Clavell makes them run the Star Training Centers.
   - Clavell's battle (Serebii's three teams, unchanged) is in his office now, then Penny owns up to hacking the LP. Scarlet's first Clavell battle is at the Academy, after Penny's.
   - The bosses' and Clive's places in the schoolyard are ours. The schoolyard is a room, so it is not dark (no night tint in rooms: region/systems).
-  - Penny's later call to meet at the school stairs, and her "Hasta la vistar" story there, are not played; the stairs give TM169 as before.
+  - Penny's later call and the school stairs: played since the F12 fixes below.
 - "The Ruchbah gathering" in the F plan was most likely this gathering of the bosses (no Ruchbah-only scene is listed on Bulbapedia). "Clive's machines" (the base's drink machines) were built in batch 8.
+
+## F12 fixes (12-14, paldea-2, from 12. Paldea's look at part 3's pictures)
+- Clive at the doors: walking up to them (rows 61-66 under him) you are stopped two tiles below him, a free tile between, and he speaks from there. Before, you talked to him from the tile under him and covered all but his hair. Talking to him from the side still works.
+- The reveal: the picture already drew Clavell's own sheet (white hair) at "pulls off his wig and glasses"; the brown-haired one with glasses is Clive's. Unchanged; new pictures attached to the tip.
+- Name tags (and the Journal marker) are not drawn on the map behind a flashback (walk_town no_tags, set by story_scene while it draws the backdrop). Darkness and weather still are.
+- Penny's call and the school stairs, as in Scarlet (Bulbapedia's Penny page; the words our own): after the office, the next time you're on the Academy's grounds outside she calls to meet at the bottom of the school stairs. Walking down to her (rows 102-110) you stop two tiles under her; she tells how "Hasta la vistar" began, says it, and runs up the stairs. TM169 is still ours: she leaves it on the step (Scarlet gives nothing there).
+  - The call plays when you arrive on the Academy's grounds (an "enter" scene), not only by the front door: coming back by flying there plays it too.
+  - She no longer stands at the stairs after Starfall Street ("See you around" is gone: she runs off, as in Scarlet).
 
