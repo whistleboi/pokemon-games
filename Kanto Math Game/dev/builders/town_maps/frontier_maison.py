@@ -28,7 +28,7 @@ TENT = (1, 3, 5, 5)      # (the tent in Verdanturf's picture: x, y, w, h in tile
 LOBBY = ["ccccccccccccc",
          "cccccc1cccccc",
          "c.cc.....cccc",
-         "c.cN......ccc",
+         "c.cN.N..N.ccc",   # (ORAS's two prize attendants beside the desk, 5,3 and 8,3: gap cards G2, 12-13)
          "c.mmmm.mmmmcc",
          "..mmmm.mmmm..",
          ".............",
@@ -134,7 +134,8 @@ def apply(maps):
     m["overheads"] = [dict(o, f=t) if o.get("f") == "em_top/26_104.png" else o for o in m.get("overheads") or []]
     rooms = m.setdefault("rooms", {})
     rooms["maison"] = _room(LOBBY, "9_2", "Battle Maison",
-                            ["Maison attendant", "Maison fan", "Streak hopeful", "Maison regular", "Maison spectator"],
+                            ["Maison attendant", "Maison prizes (stats)", "Maison prizes (held items)", "Maison fan", "Streak hopeful",
+                             "Maison regular", "Maison spectator"],
                             {"n": f"OUT:{DOOR[0]},{DOOR[1]}"}, {"6,1": ["maison_hall", 2, 6]},
                             {"3,3": {"m": "face", "d": "d"}, "3,7": {"m": "wander", "d": "lr", "r": [1, 0]},
                              "9,7": {"m": "look", "d": "udlr"}, "1,8": {"m": "face", "d": "r"}, "11,8": {"m": "face", "d": "l"}})
@@ -150,8 +151,8 @@ def apply(maps):
 # who stands where (each near the tile given: the nearest open one with open floor all round it)
 RESORT_PEOPLE = [("Wally", (82, 53)), ("Looker", (100, 57)), ("Custodian", (112, 35)), ("GENGARITE", (114, 35)),
                  ("Berry lover", (58, 47)), ("Little girl", (62, 47)), ("Magma Grunt", (66, 54)), ("Aqua Grunt", (69, 54)),
-                 ("Whismur show", (37, 45)), ("Tutor Thunder Punch", (8, 46)), ("Tutor Fire Punch", (10, 46)),
-                 ("Tutor Ice Punch", (12, 46)), ("Tutor Superpower", (14, 46)), ("Bike fan", (96, 48))]
+                 ("Whismur show", (37, 45)), ("Resort tutor: quick moves", (8, 46)), ("Resort tutor: power moves", (10, 46)),
+                 ("Resort tutor: tricky moves", (12, 46)), ("Resort tutor: field moves", (14, 46)), ("Bike fan", (96, 48))]
 MASTERS = [("Fairy Tale Girl Josephine", (100, 41)), ("Rich Boy Antoin", (113, 41)), ("Aroma Lady Carnation", (11, 41)),
            ("Poke Maniac Kelvin", (27, 47)), ("Bug Maniac Felix", (31, 47))]
 HIDDEN = {(24, 66): "MAX_ETHER", (93, 34): "BIG_PEARL", (117, 33): "FULL_RESTORE"}

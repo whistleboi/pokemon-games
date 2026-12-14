@@ -48,6 +48,18 @@ SHOPS = {
         ("TM:TOXIC", 32), ("TM:PROTECT", 32), ("TM:REST", 32), ("TM:RETURN", 32), ("TM:AERIAL-ACE", 40), ("TM:BRICK-BREAK", 40),
         ("TM:CALM-MIND", 48), ("TM:BULK-UP", 48), ("TM:DRAGON-CLAW", 48), ("TM:SHADOW-BALL", 64), ("TM:ICE-BEAM", 64),
         ("TM:THUNDERBOLT", 64), ("TM:FLAMETHROWER", 64), ("TM:PSYCHIC", 64), ("TM:EARTHQUAKE", 80)]),
+    # Omega Ruby / Alpha Sapphire's Battle Maison (the Battle Resort's): its two attendants, beside Emerald's corner in Hoenn's
+    # Frontier (Jordan's gap cards 12-13; Bulbapedia's Battle Maison, read 12-13)
+    "oras_stats": ("Battle Maison exchange (stats)", [(k, 2) for k, _ in VITAMINS] + POWERS + [
+        ("PROTECTOR", 32), ("WHIPPED_DREAM", 32), ("SACHET", 32), ("ELECTIRIZER", 32), ("UPGRADE", 32), ("DUBIOUS_DISC", 32),
+        ("MAGMARIZER", 32), ("REAPER_CLOTH", 32), ("RARE_CANDY", 48), ("ABILITY_CAPSULE", 200)]),
+    "oras_battle": ("Battle Maison exchange (held items)", [
+        ("TOXIC_ORB", 16), ("FLAME_ORB", 16), ("WHITE_HERB", 32), ("POWER_HERB", 32), ("ABSORB_BULB", 32), ("LUMINOUS_MOSS", 32),
+        ("CELL_BATTERY", 32), ("SNOWBALL", 32), ("RED_CARD", 32), ("EJECT_BUTTON", 32), ("WEAKNESS_POLICY", 32), ("RING_TARGET", 32),
+        ("WISE_GLASSES", 48), ("CHOICE_SPECS", 48), ("SCOPE_LENS", 48), ("ZOOM_LENS", 48), ("WIDE_LENS", 48), ("MUSCLE_BAND", 48),
+        ("FOCUS_BAND", 48), ("CHOICE_BAND", 48), ("CHOICE_SCARF", 48), ("ASSAULT_VEST", 48), ("FOCUS_SASH", 48), ("EXPERT_BELT", 48),
+        ("RAZOR_CLAW", 48), ("RAZOR_FANG", 48), ("BRIGHT_POWDER", 48), ("LIFE_ORB", 48), ("IRON_BALL", 48), ("AIR_BALLOON", 48),
+        ("BINDING_BAND", 48), ("SAFETY_GOGGLES", 48)]),
     "b2w2_tms": ("Exchange Service Corner (TMs)", [
         ("TM:PROTECT", 6), ("TM:SAFEGUARD", 6), ("TM:DOUBLE-TEAM", 6), ("TM:INCINERATE", 6), ("TM:BRICK-BREAK", 12),
         ("TM:FROST-BREATH", 12), ("TM:U-TURN", 12), ("TM:HIDDEN-POWER", 18), ("TM:SMACK-DOWN", 18), ("TM:ROUND", 18),
