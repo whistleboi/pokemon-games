@@ -67587,12 +67587,16 @@
     "flag_condition": "defeated_sudowoodo",
     "event": {
      "lines": [
-      "I'm Floria from the Flower Shop! When I watered that wiggly tree, it jumped right up!",
-      "Here, take these Berries for helping!"
+      "Floria: That was such fun! I want you to have these, for putting on a show!",
+      "You received the BERRY POTS!",
+      "Floria: With Berry Pots you can grow any Berry, from anywhere, no fuss! Use them from your Bag.",
+      "Floria: And Berry Pots are no good without Berries, so here are some too!",
+      "Floria: Plant them, and water them with your Squirt Bottle now and then. They'll grow up strong! Well, back to Goldenrod for me!"
      ],
      "gift_item": {
-      "ORAN_BERRY": 1,
-      "PECHA_BERRY": 1
+      "BERRY_POTS": 1,
+      "ORAN_BERRY": 3,
+      "PECHA_BERRY": 3
      },
      "flag": "got_floria_berries",
      "done": [

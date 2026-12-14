@@ -10,6 +10,11 @@ How it works (Emerald / ORAS):
   takes its own hours a stage (Essentials' berry plant data, from Pokemon Journeys V18's PBS/berryplants.txt);
 - with the Wailmer Pail (Route 104's Pretty Petal flower shop), water it once in each stage: each watering raises
   the harvest from the kind's least toward its most.
+The Berry Pots (HGSS: Floria's gift on Route 36, Jordan 12-13): four portable pots, the same planting with HGSS's
+extras - water with the Squirt Bottle; Mulch spread before planting (the Goldenrod Flower Shop's, Gen IV effects):
+Growth (grows in 75% of the time), Damp (150% of the time, but stays damp: one watering lasts two stages), Stable
+(ripe Berries hang on 150% as long), Gooey (the plant regrows 150% as many times). Left ripe, a pot's Berries drop
+after as long again as they took to grow, and the plant regrows from them (Gen IV: up to 9 times) - then it's spent.
 State: story_flags["berry_patches"] {"AREA:x,y": {"berry": key or None, "t": planted (seconds), "water": [stages]}};
 a patch with no record is still its first, ripe tree."""
 import time
@@ -32,6 +37,18 @@ STAGE_WORDS = {0: "{a} was planted here.", 1: "{a} has sprouted.", 2: "The {b} p
                3: "The {b} plant is in bloom!"}
 
 clock = time.time  # (the checks wind it on)
+
+POT_AREA, POTS = "BERRY_POTS", 4
+MULCHES = {"GROWTH_MULCH": "grows faster", "DAMP_MULCH": "stays damp, grows slower", "STABLE_MULCH": "Berries hang on longer",
+           "GOOEY_MULCH": "regrows more often"}
+REGROWS = 9
+CANS = (("WAILMER_PAIL", "Wailmer Pail"), ("SPRAYDUCK", "Sprayduck"), ("SQUIRT_BOTTLE", "Squirt Bottle"))
+
+
+def _stage_hours(rec):
+    h = GROWTH.get(rec.get("berry"), (3, 0, 2, 5))[0]
+    m = rec.get("mulch")
+    return h * (0.75 if m == "GROWTH_MULCH" else 1.5 if m == "DAMP_MULCH" else 1)
 
 
 def name(berry):
@@ -62,7 +79,7 @@ def stage(rec, now=None):
         return None
     if rec.get("t") is None:
         return RIPE
-    hours = GROWTH.get(rec["berry"], (3, 0, 2, 5))[0]
+    hours = _stage_hours(rec)
     return min(RIPE, int(((now if now is not None else clock()) - rec["t"]) // (hours * 3600)))
 
 
@@ -70,17 +87,25 @@ def harvest_size(rec):
     lo, hi = GROWTH.get(rec.get("berry"), (3, 0, 2, 5))[2:]
     if rec.get("t") is None:  # (the tree it starts with)
         return lo + 1
-    return lo + round((hi - lo) * len(set(rec.get("water") or [])) / 4)
+    wet = set(rec.get("water") or [])
+    if rec.get("mulch") == "DAMP_MULCH":   # (one watering lasts into the next stage)
+        wet |= {w + 1 for w in wet}
+    return lo + round((hi - lo) * len(wet & {0, 1, 2, 3}) / 4)
 
 
 def watered(rec, now=None):
     st = stage(rec, now)
-    return st is not None and st < RIPE and st in (rec.get("water") or [])
+    wet = set(rec.get("water") or [])
+    if rec.get("mulch") == "DAMP_MULCH":
+        wet |= {w + 1 for w in wet}
+    return st is not None and st < RIPE and st in wet
 
 
 def touch(story, area, xy, first):
     """Walk up to a patch: (lines, wants_planting). Picks ripe Berries, or waters (with the Wailmer Pail)."""
     key = f"{area}:{xy[0]},{xy[1]}"
+    if area == POT_AREA:
+        settle(story, xy[0])
     rec = dict(record(story, area, xy, first))
     st = stage(rec)
     inv = story.inventory
@@ -96,9 +121,9 @@ def touch(story, area, xy, first):
         return [f"It's {a(b)} tree!", f"You picked {n} {plural(b, n)}!",
                 "The soil is soft and empty again."], False
     lines = [STAGE_WORDS[st].format(b=b, a=a(b).capitalize())]
-    can = "Wailmer Pail" if inv.get("WAILMER_PAIL", 0) > 0 else "Sprayduck" if inv.get("SPRAYDUCK", 0) > 0 else None   # (Sinnoh's: Platinum's Floaroma flower shop, 11-24)
-    if can:
-        if st in (rec.get("water") or []):
+    can = next((n for k, n in CANS if inv.get(k, 0) > 0), None)   # (Sinnoh's Sprayduck: Platinum's Floaroma flower shop, 11-24;
+    if can:                                                          #  Johto's Squirt Bottle for the Berry Pots, 12-13)
+        if watered(rec):
             lines.append("The soil is still damp.")
         else:
             rec["water"] = list(rec.get("water") or []) + [st]
@@ -109,18 +134,61 @@ def touch(story, area, xy, first):
     return lines, False
 
 
-def plant(story, area, xy, berry):
+def plant(story, area, xy, berry, mulch=None):
     inv = story.inventory
     if inv.get(berry, 0) <= 0:
         return [f"You don't have {a(name(berry))}."]
     inv[berry] -= 1
     if inv[berry] <= 0:
         del inv[berry]
-    _all(story)[f"{area}:{xy[0]},{xy[1]}"] = {"berry": berry, "t": clock(), "water": []}
+    rec = {"berry": berry, "t": clock(), "water": []}
+    said = []
+    if mulch and inv.get(mulch, 0) > 0:
+        inv[mulch] -= 1
+        if inv[mulch] <= 0:
+            del inv[mulch]
+        rec["mulch"] = mulch
+        said.append(f"You spread the {mulch.replace('_', ' ').title()} on the soil.")
+    if area == POT_AREA:
+        rec["regrows"] = 0
+    _all(story)[f"{area}:{xy[0]},{xy[1]}"] = rec
     from src.world import feats as _feats
     _feats.note(story, "berries")   # (a Feat: Berries planted)
-    hours = GROWTH.get(berry, (3,))[0] * 4
-    return [f"You planted {a(name(berry))} in the soft soil.", f"It should bear Berries in about {hours} hours."]
+    hours = round(_stage_hours(rec) * 4)
+    return said + [f"You planted {a(name(berry))} in the {'pot' if area == POT_AREA else 'soft soil'}.",
+                   f"It should bear Berries in about {hours} hours."]
+
+
+# ---- the Berry Pots (HGSS) ---------------------------------------------------------------------------------------------
+
+def settle(story, i, now=None):
+    """A pot left ripe too long: its Berries drop and it regrows from them (Gen IV), till it's spent. The pot's record."""
+    key = f"{POT_AREA}:{i},0"
+    rec = _all(story).get(key)
+    now = now if now is not None else clock()
+    while rec and rec.get("berry") and rec.get("t") is not None:
+        grow = _stage_hours(rec) * 3600 * RIPE
+        hang = grow * (1.5 if rec.get("mulch") == "STABLE_MULCH" else 1)
+        fall = rec["t"] + grow + hang
+        if now < fall:
+            break
+        limit = int(REGROWS * (1.5 if rec.get("mulch") == "GOOEY_MULCH" else 1))
+        if int(rec.get("regrows", 0)) >= limit:
+            rec = {"berry": None, "t": None, "water": []}
+        else:
+            rec = dict(rec, t=fall, water=[], regrows=int(rec.get("regrows", 0)) + 1)
+        _all(story)[key] = rec
+    return rec
+
+
+def pot_label(story, i):
+    rec = settle(story, i) or {"berry": None}
+    st = stage(rec)
+    if st is None:
+        return f"{i + 1}. EMPTY"
+    words = ("PLANTED", "SPROUT", "GROWING", "BLOOM", "RIPE!")[st]
+    wet = "" if st == RIPE else (", DAMP" if watered(rec) else ", DRY")
+    return f"{i + 1}. {name(rec['berry']).upper()[:-6]}: {words}{wet}"
 
 
 def plantable(story):

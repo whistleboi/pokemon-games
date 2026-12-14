@@ -188,6 +188,11 @@ HELD = {"RUSTED_SWORD": {"text": "A worn old sword from the forest. Held by Zaci
         "SOOTHE_BELL": {"price": 100, "text": "Held: its holder grows friendly with you faster."},   # (HGSS: the National Park, 11-15)
         "LEFTOVERS": {"price": 4000, "text": "Held: its holder gets back a little HP at the end of every turn."},   # (the S.S. Tidal's hidden one, Emerald)
         # (11-16: the rest of the held items the regions hand out, each with its games' effect: src/states/battle_items.py)
+        # (Gen IV Mulch, HGSS's Goldenrod Flower Shop: spread on a Berry Pot before planting - src/world/berries.py)
+        "GROWTH_MULCH": {"price": 200, "text": "Spread it before planting: the Berry grows faster, but the soil dries out sooner."},
+        "DAMP_MULCH": {"price": 200, "text": "Spread it before planting: the soil stays damp longer, but the Berry grows slower."},
+        "STABLE_MULCH": {"price": 200, "text": "Spread it before planting: ripe Berries stay on the plant longer."},
+        "GOOEY_MULCH": {"price": 200, "text": "Spread it before planting: the plant grows back more times after its Berries drop."},
         "SILK_SCARF": {"price": 1000, "text": "Give it to a Pokemon to hold: its Normal-type moves hit harder."},
         "SPELL_TAG": {"price": 1000, "text": "Give it to a Pokemon to hold: its Ghost-type moves hit harder."},
         "SILVER_POWDER": {"price": 1000, "text": "Give it to a Pokemon to hold: its Bug-type moves hit harder."},
@@ -961,6 +966,7 @@ STORY_TEXT = {
     "SUITE_KEY": "The key to a lakeside suite at Valor Lakefront. Its owner must be looking for it.",   # (Sinnoh S4, 11-24)
     "OLD_CHARM": "A charm from Cynthia's grandmother, carved from a Pokemon's fang. It must be taken to the Elder in Celestic Town.",   # (Sinnoh, 11-24)
     "WORKS_KEY": "A key that opens the Valley Windworks. Team Galactic's grunts were carrying it.",   # (Sinnoh, 11-24)
+    "BERRY_POTS": "Four little pots for growing Berries wherever you go. Water them with the Squirt Bottle.",   # (HGSS, Floria; 12-13)
     "SPRAYDUCK": "A watering can shaped like a Psyduck. It waters the soil where Berries are planted.",   # (Sinnoh, Platinum's Floaroma flower shop; 11-24)
     "RM_1_KEY": "A key to cabin 1.", "RM_2_KEY": "A key to cabin 2.", "RM_4_KEY": "A key to cabin 4.", "RM_6_KEY": "A key to cabin 6.",
     "MACHINE_PART": "A part stolen from the Power Plant.",
