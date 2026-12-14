@@ -62,7 +62,37 @@ check(LK.get("280") == "b2_mom.png" and LK.get("179") == "em_64.png" and LK.get(
       "the story's own: Mom, Birch, Steven, Zinnia")
 check("122" not in LK and "123" not in LK, "townsfolk with no sure sign are left out (a scene names them itself)")
 
-print("c) fitted to our map, as our scene's cast")
+print("c) every place: ORAS's zones on our maps (part 3)")
+PL = oc.places()
+_TM = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+def _exists(o):
+    k, room, fl = o.split("#")[0].split(":")[0], (o.split(":")[1] if ":" in o else None), (int(o.split("#")[1]) if "#" in o else None)
+    m = _TM.get(k)
+    return bool(m) and (room is None or room in (m.get("rooms") or {})) and (fl is None or fl < len(m.get("floors") or []))
+_zs = [p["zone"] for p in PL]
+check(len(PL) >= 400 and len(_zs) == len(set(_zs)) and all(_exists(o) for p in PL for o in p["ours"]),
+      f"{len(PL)} of ORAS's zones placed, each once, every one on a place we have ({sum(bool(p['ours']) for p in PL)} on a room or floor of ours)")
+_towns = ["LITTLEROOT_TOWN", "OLDALE_TOWN", "PETALBURG_CITY", "RUSTBORO_CITY", "DEWFORD_TOWN", "SLATEPORT_CITY", "MAUVILLE_CITY",
+          "VERDANTURF_TOWN", "FALLARBOR_TOWN", "LAVARIDGE_TOWN", "FORTREE_CITY", "LILYCOVE_CITY", "MOSSDEEP_CITY", "SOOTOPOLIS_CITY",
+          "PACIFIDLOG_TOWN", "EVER_GRANDE_CITY"]
+check(all(any(t in p["ours"] and p["how"] == "name" and p["sure"] for p in PL) for t in _towns)   # (Fortree: its ground and its tree-houses, one zone)
+      and all(any(p["ours"] and p["ours"][0].split("#")[0] == "HOENN_ROUTE_%d" % r and p["how"] == "name" for p in PL) for r in range(101, 135)),
+      "every town and route by its name (a route of floors on its first: Route 110 under the Cycling Road, the sea routes' surface)")
+_by = {p["zone"]: p for p in PL}
+check([_by[z]["ours"] for z in (223, 224, 225, 226, 227)] == [["LITTLEROOT_TOWN:home"], ["LITTLEROOT_TOWN:home_2"], ["LITTLEROOT_TOWN:rival"],
+      ["LITTLEROOT_TOWN:rival_2"], ["LITTLEROOT_TOWN:lab"]] and all(_by[z]["sure"] for z in (223, 224, 225, 226, 227)),
+      "through the doors: your house and upstairs, the rival's and upstairs, the Lab")
+check(_by[286]["ours"] == ["RUSTBORO_CITY:devon"] and _by[287]["ours"] == ["RUSTBORO_CITY:devon_2"] and _by[312]["ours"] == ["LILYCOVE_CITY:museum"]
+      and _by[445].get("town") == "MAUVILLE_CITY" and not _by[445]["ours"] and not _by[445]["sure"],
+      "Devon's floors, Lilycove's museum; ORAS's own Mauville (one covered town) left to its name, not a guess at a room")
+_f = oc.zone_fit(6)
+check(_f is not None and [_f(t) for t in ((94, 171), (106, 171), (96, 183), (99, 164))] == [(5, 8), (14, 8), (7, 16), (9, 3)],
+      "Littleroot's tiles onto ours by its own doors, found by themselves")
+_lr = {p["zone"] for p in oc.places_of("LITTLEROOT_TOWN")}
+check({6, 223, 224, 225, 226, 227} <= _lr and all(set(p["scenes"]) <= {int(k) for k in D[str(p["zone"])]["scripts"]} for p in PL if p["scenes"]),
+      f"a place's ORAS scenes, for G11 (Littleroot and its rooms: {sum(len(p['scenes']) for p in oc.places_of('LITTLEROOT_TOWN'))})")
+
+print("d) fitted to our map, as our scene's cast")
 f = oc.fit([((94, 171), (5, 8)), ((106, 171), (14, 8)), ((96, 183), (7, 16))])
 check(f((94, 171)) == (5, 8) and f((106, 171)) == (14, 8) and f((96, 183)) == (7, 16) and f((99, 164)) == (9, 3),
       f"ORAS's tiles onto ours by the doors (its edge-of-town trigger, 99,164: ours {f((99, 164))}, in our scene's zone)")
@@ -79,7 +109,7 @@ check(all(c.get("as", mom_i) == mom_i for c in cast) and any(c.get("emote") for 
 check(any(c.get("fade") == 30 for c in cast) and not any("sheet" in c and c is not cast[mom_i] for c in cast),
       "...her sheet from the models' table, and ORAS's fade before she comes out")
 
-print("d) played on the map")
+print("e) played on the map")
 from src.states.overworld import CityState as _CS  # noqa: E402
 from src.states.overworld.walk_town import WalkTownState as _WTS  # noqa: E402
 g.dungeon_routes = True

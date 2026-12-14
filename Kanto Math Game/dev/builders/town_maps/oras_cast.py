@@ -30,6 +30,11 @@ model and no name; Emerald's carry a graphics id (our em_<n>.png). Trainers by n
 number; Emerald's trainer of that name has the sheet), Pokemon by the cry in their script ("mon:<species>"), people of a
 town paired by its doors with Emerald's map, and the story's cast from their own lines (Mom, Birch, Steven, Wally, the
 Elite Four, Leaders, the admins, Zinnia). Models with no sure sign are left out: give them in "who".
+
+hoenn_oras_places.json (h_g10_places.py, G10 part 3): every ORAS zone with where it is on our maps - "ours" (["KEY"],
+["KEY:room"], ["KEY#floor"]) or, by its name alone, "town"; "doors" ([[ORAS x, y], [our x, y]]...) when the doors fitted
+(zone_fit(zone) makes the fit); "sure" false for a guess; "scenes": its scripts that do more than talk. places_of(key)
+lists the zones of one of our places (G11 works through them).
 """
 import json
 import os
@@ -61,6 +66,30 @@ def looks():
         with open(os.path.join(HERE, "hoenn_oras_looks.json"), encoding="utf-8") as f:
             _LOOKS = json.load(f)
     return _LOOKS
+
+
+_PLACES = None
+
+
+def places():
+    """[{zone, emerald, ours, town?, doors?, sure, how, scenes}] (hoenn_oras_places.json)."""
+    global _PLACES
+    if _PLACES is None:
+        with open(os.path.join(HERE, "hoenn_oras_places.json"), encoding="utf-8") as f:
+            _PLACES = json.load(f)
+    return _PLACES
+
+
+def places_of(key):
+    """The ORAS zones on one of our places ("LITTLEROOT_TOWN", "LITTLEROOT_TOWN:home", or a whole town with its rooms)."""
+    return [p for p in places() if key in p["ours"] or any(o.split(":")[0].split("#")[0] == key for o in p["ours"])
+            or p.get("town") == key]
+
+
+def zone_fit(zone):
+    """The fit of a zone's tiles onto ours by its doors (None when the doors gave none)."""
+    p = next((p for p in places() if p["zone"] == int(zone)), None)
+    return fit([tuple(map(tuple, d)) for d in p["doors"]]) if p and p.get("doors") else None
 
 
 def fit(pairs):
