@@ -831,8 +831,15 @@ HORDEL = {"text": "Researcher Hordel", "action": "EVENT", "condition": "xd_pregy
      "gift_shadow": {"id": 9357, "level": 55},
      "lines": ["Hordel: You're {player_name}? I worked for Cipher... until I saw what they do. I ran, and took this one with me.",
                "Hordel: A Togepi from their factory. Its heart is shut. Please - open it.",
-               "Hordel: And one more thing: Team Snagem is back in their old hideout, out in the desert. I'll mark it on your map."]}],
-    "done": ["Hordel: Take good care of that Togepi."]}}
+               "Hordel: And one more thing: Team Snagem is back in their old hideout, out in the desert. I'll mark it on your map."]},
+    # (12-13, Jordan's canon-gap cards: XD's Elekid - show Hordel the Togepi with its heart opened; the disc's four moves)
+    {"requires": ["xd_hordel", "purified_line_175", "not:xd_hordel_elekid"], "flag": "xd_hordel_elekid",
+     "gift_pokemon": 239, "gift_level": 42,
+     "gift_moves": {"if": "xd_hordel", "moves": ["ICE-PUNCH", "FIRE-PUNCH", "THUNDER-PUNCH", "CROSS-CHOP"]},
+     "lines": ["Hordel: Togepi... its heart is open! You really did it.",
+               "Hordel: Cipher had this one too. It was never made a Shadow - I want it with someone like you.",
+               "Hordel: An Elekid. It knows some punches. Take it!"]}],
+    "done": ["Hordel: Take good care of them both."]}}
 MIROR_OUTSKIRT = {"text": "Wanderer Miror B.", "action": "EVENT", "condition": "xd_pregym_freed", "flag_condition": "not xd_miror_outskirt",
                   "event": {"flag": "xd_miror_outskirt", "lines": ["Folly: Miror B.! It's that kid again!",
                                                                     "Miror B.: The snagger! Let's see if you can keep up with THIS rhythm!"],
@@ -1203,8 +1210,10 @@ def _deep_rounds():
 DEEP_DESK = {"text": "Deep Colosseum desk", "action": "EVENT", "event": {
     "xd_colosseum": {"rounds": _deep_rounds(), "cleared": "col_deep_cleared", "open": "col_gonzap_post", "all_flag": "col_deep_all",
                      "name": "the Deep Colosseum",
-                     "prizes": [[None, None], ["SKILL-SWAP", None], [None, None], ["DRAGON-CLAW", None], [None, "Deep King's Equal"]],
-                     "money": [12000, 20936, 15000, 18118, 25000]},
+                     # (12-13 canon gaps: rounds 1 and 3 give Colosseum's TM12 Taunt and TM44 Rest; rounds 1/3/5 pay the
+                     #  disc's money, not our round numbers)
+                     "prizes": [["TAUNT", None], ["SKILL-SWAP", None], ["REST", None], ["DRAGON-CLAW", None], [None, "Deep King's Equal"]],
+                     "money": [20448, 20936, 22148, 18118, 9984]},
     "lines": ["A cloaked figure: Welcome to the Deep Colosseum. Five rounds. The Deep King waits at the bottom of them."]}}
 
 FEIN = {"text": "Shady man", "action": "EVENT", "condition": "col_fein_due", "event": {"stages": [
@@ -1462,6 +1471,49 @@ def _rematch_spots(maps):
             _set_people(r, {_free_spot(r, near): text})
 
 
+# ------------------------------------------------------------------ Canon gaps, G1 (Jordan's cards 12-13)
+# Item balls placed by the canon-gap batches: area -> [(floor, text, item, count, condition, where)]; each is an inline
+# option (its look: dungeon_sprites.json "AREA:TEXT" {"item"}, written by orre_rom_tools/ofigures.py).
+GAP_BALLS = {
+    # (Colosseum's own Snagem Hideout loot, for the post-game raid - XD's set stays for Part 2; col_treasure.json)
+    "SNAGEM_HIDEOUT": [(0, "MAX POTIONS", "MAX_POTION", 3, "col_cail_post", "under a bunk"),
+                       (0, "ELIXIR", "ELIXIR", 1, "col_cail_post", "in a crate"),
+                       (1, "PP UPS", "PP_UP", 3, "col_cail_post", "in Gonzap's old stash"),
+                       (1, "MAX ELIXIR", "MAX_ELIXIR", 1, "col_cail_post", "behind the bars"),
+                       (1, "MAX REVIVES", "MAX_REVIVE", 2, "col_cail_post", "in a locker"),
+                       (2, "MAX ETHERS", "MAX_ETHER", 2, "col_cail_post", "on a shelf"),
+                       (2, "RARE CANDIES", "RARE_CANDY", 3, "col_cail_post", "in a sack")],
+}
+
+
+def _ball(text, item, n, cond, where, flag):
+    return {"text": text, "action": "EVENT", "color": "GOLD", "condition": cond, "flag_condition": f"not {flag}",
+            "event": {"flag": flag, "gift_item": {item: n}, "lines": [f"Something {where}..."]}}
+
+
+def _gap_balls(maps):
+    for area, balls in GAP_BALLS.items():
+        if area not in maps:
+            continue
+        for fi, text, item, n, cond, where in balls:
+            f = maps[area]["floors"][fi]
+            if repr(text) in str([p if isinstance(p, str) else p.get("text") if isinstance(p, dict) else p
+                            for p in f.get("people", [])]):
+                continue
+            flag = f"gap_{area.lower()}_{item.lower()}"
+            _set_people(f, {_free_spot(f): _ball(text, item, n, cond, where, flag)})
+
+
+def _g1(maps):
+    """Canon gaps G1 (12-13): Colosseum's Snagem loot; XD's Mt. Battle prize (the Johto starters) by the reception."""
+    _gap_balls(maps)
+    if "MT_BATTLE" in maps:
+        lobby = maps["MT_BATTLE"]["floors"][1]
+        if "MT. BATTLE PRIZE" not in lobby["people"]:
+            rec = next(s for s, p in _people_at(lobby).items() if p == "MT. BATTLE RECEPTION")
+            _set_people(lobby, {_free_spot(lobby, near=rec): "MT. BATTLE PRIZE"})
+
+
 def apply(maps):
     if "OUTSKIRT_STAND" in maps:
         _outskirt(maps)
@@ -1485,6 +1537,7 @@ def apply(maps):
     if "PHENAC_CITY" in maps:
         _phenac(maps)
         _past_guard(maps["PHENAC_CITY"])
+    _g1(maps)
     _tournament(maps)   # (last: after every place has its people)
     _rematch_spots(maps)
     # Story rework L1 (Jordan 11-24): every town battle at Kanto's level caps for its stage (orre_levels.py; the disc

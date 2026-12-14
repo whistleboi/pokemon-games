@@ -114,6 +114,15 @@ check(story.special_condition("orre_all_purified"), "every line purified once: H
 story.story_flags[pool[0]["flag"]] = False
 check(not story.special_condition("orre_all_purified"), "one not snagged: no Ho-Oh yet")
 story.story_flags[pool[0]["flag"]] = True
+_sd = g.loader.area_data.get("SHADOW_DATA", {})
+_xd = [s_ for s_ in pool if (_sd.get(str(s_["id"])) or {}).get("game") != "col"]
+for s_ in _xd:
+    story.story_flags[s_["flag"]] = False
+check(len([s_ for s_ in pool if (_sd.get(str(s_["id"])) or {}).get("game") == "col"]) == 48
+      and story.special_condition("orre_all_purified"),
+      f"Ho-Oh counts Colosseum's 48 only (Jordan 12-13): {len(_xd)} XD / own Shadows unsnagged, Ho-Oh still comes")
+for s_ in _xd:
+    story.story_flags[s_["flag"]] = True
 
 print("5) Shadow evolution and keeping Shadow Pokemon (Jordan, 10-27; not in the games)")
 from src.pokemon import evolution
@@ -192,5 +201,30 @@ check(not _plain, f"every trainer standing in a walked Orre town has their own s
 check(_tor.get("orre_xd_researcher.png") == "b2_c73.png" and _tor.get("orre_xd_worker.png") == "b2_c67.png"
       and _tor.get("orre_matron.png") == "pt_oldwoman1.png" and _tor.get("orre_roller_boy_kaib.png") == "pt_boy1.png",
       "basic classes with no Orre sheet walk on Black 2's or Gen 4's (Researcher, Worker, Matron, Roller Boy...)")
+
+print("G1) Canon gaps, batch 1 (Jordan's cards 12-13)")
+_ad = g.loader.area_data
+_dl = set(_ad["REGION_START"]["ORRE"]["dex_list"])
+check({1, 4, 7, 438, 446, 3, 6, 9, 185} <= _dl, "Orre's Pokedex: Munchlax, Bonsly, the Kanto Shadow trio and their evolutions")
+_tm = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_mtb = _ad["STORY_PROGRESSION"]["MT_BATTLE"]["route_menu"]
+_prize = next((o for o in _mtb if o["text"] == "MT. BATTLE PRIZE"), {})
+check(_prize.get("condition") == ["mt_battle_battlus"]
+      and [c["value"] for c in _prize["event"]["choose"]["choices"]] == ["152", "155", "158"]
+      and "MT. BATTLE PRIZE" in _tm["MT_BATTLE"]["floors"][1]["people"],
+      "Mt. Battle's prize after the 100th: Chikorita, Cyndaquil or Totodile, by the reception")
+_hord = [st for st in _json.dumps(_tm["OUTSKIRT_STAND"]).split('"requires"') if "xd_hordel_elekid" in st]
+check(_hord and "purified_line_175" in _hord[0] and '"gift_pokemon": 239' in _hord[0],
+      "Hordel gives XD's Elekid once his Togepi's heart is open")
+_pg = _ad["STORY_PROGRESSION"]["PYRITE_TOWN"]["gym"]["leader"]["rewards"]
+check(_pg.get("TM175") and _pg.get("TM064"), "Pyrite Colosseum: Colosseum's TM Toxic as well as Duking's own TM")
+_deep = _json.dumps(_tm)
+check('["TAUNT", null], ["SKILL-SWAP", null], ["REST", null]' in _deep and "20448" in _deep,
+      "Deep Colosseum: Taunt and Rest TMs and the disc's money")
+_sn = _json.dumps(_tm["SNAGEM_HIDEOUT"])
+_figs = _json.load(open("assets/data/dungeon_sprites.json", encoding="utf-8"))["figures"]
+check(all(t in _sn and _figs.get(f"SNAGEM_HIDEOUT:{t}", {}).get("item") for t in
+          ("MAX POTIONS", "ELIXIR", "PP UPS", "MAX ELIXIR", "MAX REVIVES", "MAX ETHERS", "RARE CANDIES")),
+      "Snagem Hideout: Colosseum's own loot for the post-game raid, each drawn as its item")
 
 print(f"##### {fails} failures")

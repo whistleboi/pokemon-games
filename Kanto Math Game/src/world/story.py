@@ -447,7 +447,10 @@ class StoryManager:
             # Shadow line purified at least once (Jordan, 10-27: keeping Shadow Pokemon doesn't block it)
             prog = self.game.loader.area_data.get("STORY_PROGRESSION", {})
             fm = self.game.loader.area_data.get("FORM_MAP", {})
-            pool = [s for a in prog.values() if isinstance(a, dict) for s in a.get("shadow_pool") or []]
+            sd = self.game.loader.area_data.get("SHADOW_DATA", {})
+            # (12-13, Jordan: Colosseum's 48 only, as in Colosseum - XD's Shadows and Jordan's own don't count)
+            pool = [s for a in prog.values() if isinstance(a, dict) for s in a.get("shadow_pool") or []
+                    if (sd.get(str(s.get("id"))) or {}).get("game") == "col"]
             lines = {int((fm.get(str(s["id"])) or {}).get("id", 0)) for s in pool}
             return bool(pool) and all(self.story_flags.get(s.get("flag")) for s in pool) and all(
                 self.story_flags.get(f"purified_line_{b}") for b in lines)

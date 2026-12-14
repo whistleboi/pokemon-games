@@ -47,7 +47,7 @@ check("ORRE" in pick.regions, f"a new-game region: {pick.regions}")
 cfg = story.get_region_start("ORRE")
 check(cfg.get("starters") == [196, 197] and cfg.get("start_area") == "OUTSKIRT_STAND" and not cfg.get("travel_only"),
       "start at the Outskirt Stand with Espeon or Umbreon")
-check(all(p <= 386 for p in cfg["dex_list"]), "Gen 3 or earlier")
+check(all(p <= 386 or p in (438, 446) for p in cfg["dex_list"]), "Gen 3 or earlier (and XD's Bonsly and Munchlax)")
 check(25 <= len(ORRE) <= 45, f"{len(ORRE)} Orre areas")   # (story rework S6, 11-24: Marine Cave, Fuji's legend spots, the Frontier)
 bad = [(k, o.get("target_area")) for k in ORRE for o in prog[k].get("travel_options", []) + prog[k].get("route_menu", [])
        if o.get("target_area") and o["target_area"] not in prog]

@@ -348954,10 +348954,34 @@
           "Hordel: A Togepi from their factory. Its heart is shut. Please - open it.",
           "Hordel: And one more thing: Team Snagem is back in their old hideout, out in the desert. I'll mark it on your map."
          ]
+        },
+        {
+         "requires": [
+          "xd_hordel",
+          "purified_line_175",
+          "not:xd_hordel_elekid"
+         ],
+         "flag": "xd_hordel_elekid",
+         "gift_pokemon": 239,
+         "gift_level": 42,
+         "gift_moves": {
+          "if": "xd_hordel",
+          "moves": [
+           "ICE-PUNCH",
+           "FIRE-PUNCH",
+           "THUNDER-PUNCH",
+           "CROSS-CHOP"
+          ]
+         },
+         "lines": [
+          "Hordel: Togepi... its heart is open! You really did it.",
+          "Hordel: Cipher had this one too. It was never made a Shadow - I want it with someone like you.",
+          "Hordel: An Elekid. It knows some punches. Take it!"
+         ]
         }
        ],
        "done": [
-        "Hordel: Take good care of that Togepi."
+        "Hordel: Take good care of them both."
        ]
       }
      },
@@ -365764,8 +365788,8 @@
      "c..cc..........c",
      "c..cc.....1cc..c",
      "c..........cc..c",
-     "c.cc.....cccc.cc",
-     "c..........ccccc",
+     "c.cc....Ncccc.cc",
+     "c.....N....ccccc",
      "cccccc..cccccccc",
      "ccc....X...ccccc",
      "ccc.N..N...ccccc",
@@ -365794,6 +365818,38 @@
     },
     "parts": true,
     "people": [
+     {
+      "text": "MAX POTIONS",
+      "action": "EVENT",
+      "color": "GOLD",
+      "condition": "col_cail_post",
+      "flag_condition": "not gap_snagem_hideout_max_potion",
+      "event": {
+       "flag": "gap_snagem_hideout_max_potion",
+       "gift_item": {
+        "MAX_POTION": 3
+       },
+       "lines": [
+        "Something under a bunk..."
+       ]
+      }
+     },
+     {
+      "text": "ELIXIR",
+      "action": "EVENT",
+      "color": "GOLD",
+      "condition": "col_cail_post",
+      "flag_condition": "not gap_snagem_hideout_elixir",
+      "event": {
+       "flag": "gap_snagem_hideout_elixir",
+       "gift_item": {
+        "ELIXIR": 1
+       },
+       "lines": [
+        "Something in a crate..."
+       ]
+      }
+     },
      {
       "text": "Team Snagem Niver",
       "action": "EVENT",
@@ -365983,11 +366039,11 @@
      "c.............c",
      "ccccccccccccXcc",
      "c...........N.c",
-     "cN.N...N.N.N..c",
+     "cN.N.N.N.N.N..c",
      "c.............c",
      "ccNcccccccccccc",
      "cc...........cc",
-     "c.......N.N.NXc",
+     "c...N.N.N.N.NXc",
      "c.............c",
      "ccccccccccccXcc",
      "ccccc.c..c.N..c",
@@ -366389,6 +366445,22 @@
      "SNAG SHADOW POKEMON",
      "PP UP",
      {
+      "text": "PP UPS",
+      "action": "EVENT",
+      "color": "GOLD",
+      "condition": "col_cail_post",
+      "flag_condition": "not gap_snagem_hideout_pp_up",
+      "event": {
+       "flag": "gap_snagem_hideout_pp_up",
+       "gift_item": {
+        "PP_UP": 3
+       },
+       "lines": [
+        "Something in Gonzap's old stash..."
+       ]
+      }
+     },
+     {
       "text": "Team Snagem Rions",
       "action": "EVENT",
       "event": {
@@ -366611,6 +366683,38 @@
       }
      },
      "SNAG AGAIN",
+     {
+      "text": "MAX REVIVES",
+      "action": "EVENT",
+      "color": "GOLD",
+      "condition": "col_cail_post",
+      "flag_condition": "not gap_snagem_hideout_max_revive",
+      "event": {
+       "flag": "gap_snagem_hideout_max_revive",
+       "gift_item": {
+        "MAX_REVIVE": 2
+       },
+       "lines": [
+        "Something in a locker..."
+       ]
+      }
+     },
+     {
+      "text": "MAX ELIXIR",
+      "action": "EVENT",
+      "color": "GOLD",
+      "condition": "col_cail_post",
+      "flag_condition": "not gap_snagem_hideout_max_elixir",
+      "event": {
+       "flag": "gap_snagem_hideout_max_elixir",
+       "gift_item": {
+        "MAX_ELIXIR": 1
+       },
+       "lines": [
+        "Something behind the bars..."
+       ]
+      }
+     },
      {
       "text": "Team Snagem Crudo",
       "action": "EVENT",
@@ -366991,11 +367095,11 @@
      "ccccccccccccccc..ccccccc",
      "ccccccccccccccc..ccccccc",
      "c.....c.....ccc..ccccccc",
-     "c.....N..c..ccc..ccccccc",
+     "c.....N.Nc..ccc..ccccccc",
      "cc........c.ccc..ccccccc",
      "c.........N.ccc..ccccccc",
      "c..c...........N.ccccccc",
-     "c.......c........ccccccc",
+     "c.......c..N.....ccccccc",
      "c...c.......cccccccccccc",
      "c......c...ccccccccccccc",
      "c...........cccccccccccc",
@@ -367545,6 +367649,22 @@
        ]
       }
      },
+     {
+      "text": "MAX ETHERS",
+      "action": "EVENT",
+      "color": "GOLD",
+      "condition": "col_cail_post",
+      "flag_condition": "not gap_snagem_hideout_max_ether",
+      "event": {
+       "flag": "gap_snagem_hideout_max_ether",
+       "gift_item": {
+        "MAX_ETHER": 2
+       },
+       "lines": [
+        "Something on a shelf..."
+       ]
+      }
+     },
      "FULL HEALS",
      {
       "text": "Rider Nelis",
@@ -367617,6 +367737,22 @@
        ],
        "done": [
         "Nelis: ..."
+       ]
+      }
+     },
+     {
+      "text": "RARE CANDIES",
+      "action": "EVENT",
+      "color": "GOLD",
+      "condition": "col_cail_post",
+      "flag_condition": "not gap_snagem_hideout_rare_candy",
+      "event": {
+       "flag": "gap_snagem_hideout_rare_candy",
+       "gift_item": {
+        "RARE_CANDY": 3
+       },
+       "lines": [
+        "Something in a sack..."
        ]
       }
      }
@@ -369767,7 +369903,7 @@
      "cccccccc.c..c...cccccc",
      ".ccccccc.c.Nc...ccccc.",
      "....N.................",
-     "......................",
+     "...........N..........",
      "c....................c",
      "......................",
      ".....cc........cc.....",
@@ -369793,6 +369929,7 @@
     "people": [
      "MT. BATTLE RECEPTION",
      "MT. BATTLE NURSE",
+     "MT. BATTLE PRIZE",
      "START OVER FROM AREA 1"
     ],
     "trainer_spots": [],
@@ -377748,7 +377885,7 @@
         "name": "the Deep Colosseum",
         "prizes": [
          [
-          null,
+          "TAUNT",
           null
          ],
          [
@@ -377756,7 +377893,7 @@
           null
          ],
          [
-          null,
+          "REST",
           null
          ],
          [
@@ -377769,11 +377906,11 @@
          ]
         ],
         "money": [
-         12000,
+         20448,
          20936,
-         15000,
+         22148,
          18118,
-         25000
+         9984
         ]
        },
        "lines": [

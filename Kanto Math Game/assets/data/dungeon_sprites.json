@@ -7662,6 +7662,27 @@
     "AGATE_VILLAGE:Blaine": {
       "sheet": "orre_trainer_leader_blaine.png"
     },
+    "SNAGEM_HIDEOUT:RARE CANDIES": {
+      "item": "RARE_CANDY"
+    },
+    "SNAGEM_HIDEOUT:MAX ETHERS": {
+      "item": "MAX_ETHER"
+    },
+    "SNAGEM_HIDEOUT:MAX REVIVES": {
+      "item": "MAX_REVIVE"
+    },
+    "SNAGEM_HIDEOUT:MAX ELIXIR": {
+      "item": "MAX_ELIXIR"
+    },
+    "SNAGEM_HIDEOUT:PP UPS": {
+      "item": "PP_UP"
+    },
+    "SNAGEM_HIDEOUT:ELIXIR": {
+      "item": "ELIXIR"
+    },
+    "SNAGEM_HIDEOUT:MAX POTIONS": {
+      "item": "MAX_POTION"
+    },
     "SNAGEM_HIDEOUT:GYM LEADER PRYCE": {
       "sheet": "orre_trainer_leader_pryce.png"
     },
@@ -9542,6 +9563,9 @@
     },
     "SHADOW_PKMN_LAB:FULL RESTORE": {
       "item": "FULL_RESTORE"
+    },
+    "MT_BATTLE:MT. BATTLE PRIZE": {
+      "sheet": "orre_npc_15.png"
     },
     "MT_BATTLE:MT. BATTLE RECEPTION": {
       "sheet": "orre_npc_15.png"
