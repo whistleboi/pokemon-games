@@ -414,11 +414,16 @@ QUICK_CLAW ={"text": "Quick Claw", "action": "EVENT", "flag_condition": "not orr
 EIN_FILE_C = {"text": "Ein File C", "action": "EVENT", "flag_condition": "not orre_ein_file_c", "condition": "orre_beat_skrub",
               "event": {"flag": "orre_ein_file_c", "lines": ["Skrub dropped something by the Relic Stone... You found EIN FILE C!"],
                         "gift_item": {"EIN_FILE_C": 1}}}
-BELUH = {"text": "Beluh", "action": "EVENT", "event": {"stages": [{
-    "requires": ["orre_beat_skrub"], "flag": "orre_beluh_tablet",
-    "lines": ["Beluh: You saved my husband! Thank you, both of you.",
-              "Beluh: The Relic Stone can open a Shadow Pokemon's heart, once its gauge is empty. Take your Pokemon there.",
-              "Beluh: And there was an e-mail for you, Rui... Something about Mt. Battle being attacked!"]},
+BELUH = {"text": "Beluh", "action": "EVENT", "event": {"stages": [
+    # (G5, 12-13 - Colosseum's Small Tablet: Beluh hunts for it, Eagun sends you to Senilor, she has it when you're back)
+    {"requires": ["orre_beat_skrub"], "flag": "orre_beluh_search",
+     "lines": ["Beluh: You saved my husband! Thank you, both of you.",
+               "Beluh: Now where did I put it... There's an old stone tablet that tells how the Relic Stone opens hearts.",
+               "Beluh: Senilor knows the old stories best. His house is just down the hill. Ask him while I look!"]},
+    {"requires": ["orre_senilor_celebi"], "flag": "orre_beluh_tablet", "gift_item": {"SMALL_TABLET": 1},
+     "lines": ["Beluh: Found it! This is the Small Tablet. Take it with you.",
+               "Beluh: The Relic Stone can open a Shadow Pokemon's heart, once its gauge is empty. Take your Pokemon there.",
+               "Beluh: And there was an e-mail for you, Rui... Something about Mt. Battle being attacked!"]},
     {"requires": ["xd_beluh_mail"], "flag": "xd_le_asked",   # (XD's Lucky Egg quest, batch 8b: after Orre Colosseum round 1)
      "lines": ["Beluh: {player_name}, thank you for coming. Some of the village's Pokemon have stopped making any sound at all.",
                "Beluh: Senilor's Wobbuffet was the first. His house is just down the hill, between ours and the Mart.",
@@ -1008,6 +1013,16 @@ MIROR_LAST = {"text": "Wanderer Miror B.", "action": "EVENT", "condition": "xd_m
     "done": ["The harbour wall is empty. The wind smells of the sea."]}}
 
 SENILOR = {"text": "Senilor", "action": "EVENT", "event": {"stages": [
+    # (G5, 12-13 - Colosseum: Senilor's tale of Celebi and the Relic Stone, part of the Small Tablet step)
+    {"requires": ["orre_beluh_search"], "flag": "orre_senilor_celebi",
+     "lines": ["Senilor: The Relic Stone? Long ago a Pokemon called Celebi came to Agate, a guardian of the forest.",
+               "Senilor: The stone keeps a little of its power. Hearts that were shut can open there, so the story goes.",
+               "Senilor: Beluh's tablet tells it better than I can. Go on - she'll have found it by now."]},
+    # (G5, 12-13 - the Japanese bonus disc's "Agate Celebi": every one of Colosseum's 48 Shadow Pokemon purified)
+    {"requires": ["orre_senilor_celebi", "orre_all_purified"], "flag": "orre_agate_celebi", "gift_pokemon": 251,
+     "gift_level": 10, "gift_moves": {"if": "orre_senilor_celebi", "moves": ["CONFUSION", "RECOVER", "HEAL-BELL", "SAFEGUARD"]},
+     "lines": ["Senilor: Every Shadow Pokemon from those dark days, purified? Then Celebi was right to trust Agate.",
+               "Senilor: It came back to the Relic Stone last night. It wants to go with you, {player_name}."]},
     {"requires": ["xd_le_asked"], "flag": "xd_le_senilor",
      "lines": ["Senilor: Beluh sent you? Bless her. It's my Wobbuffet - it hasn't made a sound in days.",
                "Senilor: My son put a little machine on it, a 'Pokemon Translator'. An old man at the Pokemon Center gave it to us.",
@@ -1662,6 +1677,129 @@ def _g4_people(maps):
             _set_people(f, {_ball_spot(f): HEXAGON_AGAIN})
 
 
+# G5 polish (Jordan's cards 12-13): the Pyrite Hotel's paid rest, Agate's Name Rater
+HOTEL_CLERK = {"text": "Hotel clerk", "action": "EVENT", "event": {
+    "pay": 100, "heal": True, "fail": ["Hotel clerk: A night's rest is $100. Do come back!"],
+    "lines": ["Hotel clerk: Welcome to the Pyrite Hotel. A night's rest is $100.", "You and your Pokemon had a good night's rest!"]}}
+STRATEGY_TEACHER = {"text": "Teacher", "action": "EVENT", "condition": "has_pyrite_badge", "event": {   # (G5, 12-13:
+    "flag": "xd_strategy_memo",   # Colosseum's Strategy Memo, from the teacher at the Pre Gym's whiteboard - the P*DA's MEMO tab)
+    "lines": ["Teacher: You're a trainer with a P*DA? Let me add a Strategy Memo to it.",
+              "Teacher: It notes every Pokemon you've seen: its types and what it's weak to. It keeps itself up to date."],
+    "done": ["Teacher: Check your P*DA's MEMO before a big battle!"]}}
+DNA_ANALYZER = {"text": "DNA Analyzer", "action": "EVENT", "event": {"world": "orre_dna"}}   # (G5: src/world/orre_dna.py)
+VANDER_TIP = {"text": "Vander", "action": "EVENT", "condition": ["xd_krane_taken", "not:xd_lovrina_beaten"],   # (G5: XD's
+    "event": {"lines": [                                                                                   #  Vander tip)
+        "Vander: You're after Cipher? Then listen. I passed the old Shadow Pokemon Lab the other night - the one that was shut.",
+        "Vander: There were thugs going in and out, and lights on inside. Abandoned, my foot.",
+        "Vander: If you go, be careful. That place was never any good."]}}
+NAME_RATER = {"text": "Name Rater", "action": "EVENT", "event": {"name_rater": True, "lines": [
+    "Name Rater: Welcome to Agate! I'm the village's Name Rater. Shall I look at your Pokemon's nicknames?"]}}
+
+
+def _g5(maps):
+    if "PYRITE_TOWN" in maps:
+        h = maps["PYRITE_TOWN"]["rooms"]["hotel"]
+        at = next((s for s, p in _people_at(h).items() if isinstance(p, dict) and p.get("text") == "Hotel clerk"), None)
+        if at:
+            _set_people(h, {at: HOTEL_CLERK})
+    if "SHADOW_PKMN_LAB" in maps:   # (Colosseum's DNA lock: the three samples' Pokemon entered at the analyzer, not told)
+        f = maps["SHADOW_PKMN_LAB"]["floors"][3]
+        for bar in f.get("barred") or []:
+            if "orre_dna_3" in str(bar.get("until")):
+                bar["until"] = {"condition": ["orre_dna_lock"]}
+                bar["lines"] = ["The door to Ein's room is locked.", "The DNA Analyzer beside it asks for a password: three Pokemon."]
+        if "orre_dna" not in str(f.get("people")):
+            _set_people(f, {(5, 5): DNA_ANALYZER})   # (by the locked door at (6, 4); _free_spot finds no room here)
+    if "MT_BATTLE" in maps:
+        f = maps["MT_BATTLE"]["floors"][1]
+        if "xd_krane_taken" not in str(f.get("people")):
+            _set_people(f, {_ball_spot(f): VANDER_TIP})
+    if "PHENAC_CITY" in maps:
+        r = maps["PHENAC_CITY"]["rooms"]["gym"]
+        if "xd_strategy_memo" not in str(r.get("people")):
+            _set_people(r, {_free_spot(r, (12, 4)): STRATEGY_TEACHER})
+    if "AGATE_VILLAGE" in maps:
+        r = maps["AGATE_VILLAGE"]["rooms"]["house_west"]
+        if "Name Rater" not in str(r.get("people")):
+            _set_people(r, {_free_spot(r, (9, 6)): NAME_RATER})
+
+
+PRIZE_CORNER = {"text": "Prize corner", "action": "EVENT", "event": {"world": "orre_coupons", "lines": []}}   # (G5b: Poke Coupons)
+AREA10_STAFF = {"text": "Mt. Battle staff", "action": "EVENT", "condition": ["mt_battle_battlus"], "event": {
+    "world": "orre_coupons", "area": 10, "also_flags": ["mt_battle_rest_10"], "lines": [
+        "Mt. Battle staff: All ten areas! Rest here a while.", "Your Pokemon are fully healed!"]}}
+
+
+def _cry(n):
+    """A Pokemon with one of Chobin's translators: the Cry Analyzer's quiz n (src/world/orre_cry.py)."""
+    name = ("Oddish", "Magnemite", "Krabby", "Krabby", "Castform", "Azumarill", "Linoone", "Seedot")[n - 1]   # (orre_cry.QUIZZES)
+    return {"text": name, "action": "EVENT", "condition": "xd_le_c5", "event": {"world": "orre_cry", "quiz": n, "lines": []}}
+
+
+# (G5b: where the Cry Analyzer page puts them - Gateon: Oddish in the west house, Magnemite at the water below the lighthouse,
+#  two Krabby by the Krabby Club's stage; Phenac: Castform by the fountain, Azumarill to its west, Linoone east of the Pre Gym's
+#  path, Seedot below the Pre Gym)
+CRY_SPOTS = {("GATEON_PORT", "house_west"): {(4, 6): 1}, ("GATEON_PORT", None): {(34, 15): 2},
+             ("GATEON_PORT", "krabby"): {(20, 4): 3, (22, 4): 4},
+             ("PHENAC_CITY", None): {(30, 33): 5, (20, 32): 6, (27, 27): 7, (22, 24): 8}}
+
+
+# (G5b flavour scenes, the walkthroughs' own: Colosseum's grey-haired man leaving the Mayor's house - Nascour, named later; XD's
+#  Pyrite: a girl running out of town from a man with a camera; an officer who knows Folly and Trudly from five years back;
+#  Phenac's east gate: the scooter sinks in the deep sand on the way to the S.S. Libra)
+NASCOUR_DOOR = {"trigger": {"zone": [8, 30, 13, 33]}, "condition": [OLD_SAVE, "not:orre_met_mayor", "not:orre_nascour_door"],
+                "flag": "orre_nascour_door",
+                "cast": [{"sheet": "orre_z_nascour.png", "from": [11, 29], "path": [[11, 31]], "stay": True,
+                          "lines": ["The Mayor's door opens. A tall man with long grey hair steps out.",
+                                    "???: ...A trainer, here? How quaint. The Mayor is a busy man. Don't keep him long."]},
+                         {"as": 0, "lines": ["He walks past without another look."], "leave_path": [[11, 38]]}]}
+PYRITE_CHASE = {"trigger": "enter", "condition": ["orre_part2", "not:xd_pyrite_chase"], "flag": "xd_pyrite_chase",
+                "cast": [{"sheet": "orre_npc_cute_hair_girl.png", "from": [30, 78], "path": [[30, 84]], "stay": True,
+                          "lines": ["Girl: Stop following me! No pictures!"]},
+                         {"sheet": "orre_trainer_engineer.png", "from": [31, 76], "path": [[31, 83]], "stay": True, "concurrent": True,
+                          "lines": ["Man with a camera: Just one shot! Hold still!"]},
+                         {"as": 0, "lines": [], "leave_path": [[30, 86]]},
+                         {"as": 1, "lines": ["The man runs after her, camera clicking. What was that about?"], "leave_path": [[31, 86]]}]}
+PYRITE_FOLLY = {"trigger": {"zone": [25, 76, 36, 80]}, "condition": ["orre_part2", "xd_pyrite_chase", "not:xd_pyrite_folly"],
+                "flag": "xd_pyrite_folly",
+                "cast": [{"sheet": "orre_npc_01.png", "from": [27, 77], "path": [[28, 78]], "stay": True,
+                          "lines": ["Officer: Hold it, you two! I know those faces. Folly and Trudly - Miror B.'s errand boys!"]},
+                         {"sheet": "orre_folly.png", "from": [31, 78], "path": [[30, 78]], "stay": True, "concurrent": True,
+                          "lines": ["Folly: That was five years ago! We're honest now! Mostly!"]},
+                         {"sheet": "orre_trainer_burglar.png", "from": [32, 79], "path": [[31, 79]], "stay": True, "concurrent": True,
+                          "lines": ["Trudly: Run for it!"]},
+                         {"as": 1, "lines": [], "leave_path": [[33, 78], [35, 76]]},
+                         {"as": 2, "lines": [], "leave_path": [[34, 79], [35, 76]], "concurrent": True},
+                         {"as": 0, "lines": ["Officer: Hmph. Those two are up to something. They always are."]}]}
+DEEP_SAND = {"trigger": {"zone": [42, 30, 44, 32]}, "condition": ["xd_exol_beaten", "not:xd_scooter_sand", "not:xd_deep_sand"],
+             "flag": "xd_deep_sand",
+             "cast": [{"sheet": "orre_wes_bike.png", "from": [44, 31], "path": [[43, 31]], "stay": True,
+                       "lines": ["You rev the scooter east, toward the wreck of the S.S. Libra...",
+                                 "...and the tires sink into the deep sand! It won't budge. You push it all the way back to Phenac."]},
+                      {"as": 0, "lines": ["Gate lady: The deep sand? No ordinary scooter can cross that. You'd need something special."],
+                       "leave_path": [[44, 31]]}]}
+
+
+def _g5b(maps):
+    """Canon gaps G5b (12-13): Poke Coupons - the lobby's prize corner, Area 10's pay at the top; the Cry Analyzer's eight."""
+    for (area, room), spots in CRY_SPOTS.items():
+        if area in maps:
+            m = maps[area]["rooms"][room] if room else maps[area]
+            if "orre_cry" not in str(m.get("people")):
+                _set_people(m, {at: _cry(n) for at, n in spots.items()})
+    for area, scenes in (("PHENAC_CITY", [NASCOUR_DOOR, DEEP_SAND]), ("PYRITE_TOWN", [PYRITE_CHASE, PYRITE_FOLLY])):
+        if area in maps:
+            m = maps[area]
+            have = {s.get("flag") for s in m.get("scenes") or []}
+            m["scenes"] = list(m.get("scenes") or []) + [s for s in scenes if s["flag"] not in have]
+    if "MT_BATTLE" in maps:
+        fl = maps["MT_BATTLE"]["floors"]
+        if "orre_coupons" not in str(fl[1].get("people")):
+            _set_people(fl[1], {_ball_spot(fl[1]): PRIZE_CORNER})
+        if "orre_coupons" not in str(fl[20].get("people")):
+            _set_people(fl[20], {_ball_spot(fl[20]): AREA10_STAFF})
+
+
 def _g1(maps):
     """Canon gaps G1 (12-13): Colosseum's Snagem loot; XD's Mt. Battle prize (the Johto starters) by the reception."""
     _gap_balls(maps)
@@ -1698,6 +1836,8 @@ def apply(maps):
     _g1(maps)
     _bingo(maps)
     _g4_people(maps)
+    _g5(maps)
+    _g5b(maps)
     _tournament(maps)   # (last: after every place has its people)
     _rematch_spots(maps)
     # Story rework L1 (Jordan 11-24): every town battle at Kanto's level caps for its stage (orre_levels.py; the disc

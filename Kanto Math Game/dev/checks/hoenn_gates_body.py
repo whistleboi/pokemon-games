@@ -258,6 +258,10 @@ def at(step, also=False, flags=(), items=(), badges=None, drop=()):
                 story.inventory[i] = 1
         nb = b
     story.story_flags["hoenn_version"] = "OMEGA_RUBY"
+    from src.world import phone as _ph   # (the PokeNav's story calls as rung: a jump to a story point rings none, G3 12-13)
+    for _c in _ph.STORY_CALLS:
+        if _c[0] == "HOENN":
+            story.story_flags[_c[2]] = True
     for f in flags:
         story.story_flags[f] = True
     for i in items:

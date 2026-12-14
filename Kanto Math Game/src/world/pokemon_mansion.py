@@ -1,7 +1,7 @@
 """Route 212's Pokemon Mansion (Sinnoh, 11-29; Jordan: "Build both next", questions/SINNOH.md Q8), as Platinum's
 (pret/pokeplatinum res/field/maps/pokemon_mansion*, src/overlay006/trophy_garden_daily_encounters.c):
 
-Mr. Backlot's Trophy Garden: once a day, talking to him adds a new Pokemon to his garden - one of Platinum's sixteen
+Mr. Backlot's Trophy Garden: once you have the National Pokedex (Platinum's; 12-13), once a day, talking to him adds a new Pokemon to his garden - one of Platinum's sixteen
 (arc/encdata_ex.narc member 8), never one of the two already there; the newest takes the first slot, the one before it the
 second (TrophyGarden_AddNewMon / ShiftSlotsForNewMon). In the garden's grass the two are in Platinum's two 10% slots: each
 is a tenth of the garden's encounters (adjust(), called with today's swarm in route_encounters.py). Before any talk:
@@ -94,6 +94,9 @@ def event(state, ev, lines, show):
     game = state.game
     story = game.story_manager
     if ev.get("backlot"):
+        if not story.story_flags.get("unlocked_national_dex"):   # (Platinum: his daily Pokemon start with the National
+            return show(["Backlot: Hello, hello! Welcome to my opulent mansion!",   #  Pokedex - Sinnoh G2, 12-13)
+                         "Backlot: My pride and joy is the Trophy Garden out back! Wonderful Pokemon will come to it one day, I'm sure of it!"])
         if story.story_flags.get(DAY) == _today() and slots(story):
             return show(["Backlot: ...It's true, I tell you! No fibs ever leave these lips!",
                          f"Backlot: There really are cute {_name(game, slots(story)[0])} in my Trophy Garden! Honest truth!"])

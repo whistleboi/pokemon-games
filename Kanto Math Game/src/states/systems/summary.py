@@ -358,6 +358,9 @@ class PokemonDetailState(GameState):
                     ("Status", self.STATUS_TEXT.get(getattr(p, "status", None) or "", "Healthy").title())]
             from src.pokemon import natures   # (12-13: its nature, and the Mint it took)
             rows.insert(5, ("Nature", natures.label(p)))
+            from src.pokemon import pokerus   # (12-13)
+            if pokerus.label(p):
+                rows.append(("Pokerus", pokerus.label(p)))
             region = getattr(p, "caught_region", None)
             if region:
                 rows.append(("Met in", str(region).title()))

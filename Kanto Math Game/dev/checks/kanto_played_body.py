@@ -337,8 +337,9 @@ def battle_drive(limit=12000):
     return g.current_state
 
 
-def fight_figure(area, came, text, floors=24):
-    """Into area from came, find the figure named text on any floor, walk into it, and fight what it starts."""
+def fight_figure(area, came, text, floors=24, ready=None):
+    """Into area from came, find the figure named text on any floor, walk into it, and fight what it starts.
+    ready(state): set up first (Birth Island's triangle at its last spot: sevii_maps plays the chase itself)."""
     story.current_area_key, story.last_area_key = area, came
     g.change_state(PlayState(g)); r = settle()
     if not is_dun(r):
@@ -365,6 +366,8 @@ def fight_figure(area, came, text, floors=24):
         return None, f"{text}: nowhere to stand beside it ({found.x}, {found.y})"
     r.run.player = (n[0], n[1]); r.anim = 0; r.anim_from = r.partner = r.partner_from = r.run.player
     r.encounter_free = 999
+    if ready:
+        ready(r)
     FOUGHT.clear()
     r.step(n[2], n[3])
     battle_drive()
@@ -381,10 +384,49 @@ for _area, _came, _text, _flag, _extra in (("CERULEAN_CAVE", "CERULEAN_CITY", "C
         _it = next(o for o in AREAS[_area]["route_menu"] if o.get("text") == _text)
         _flag = ((_it.get("boss") or AREAS[_area].get("area_boss") or {}).get("victory_flag") or f"{_area}_boss_defeated")   # (route_encounters._boss_flag_for's rule)
     story.story_flags.pop(_flag, None)
-    _at, _why = fight_figure(_area, _came, _text)
+    _at, _why = fight_figure(_area, _came, _text, ready=(lambda r: setattr(r, "_deoxys_level", 10)) if _area == "BIRTH_ISLAND" else None)
     _won = bool(FOUGHT) and not FOUGHT[0][0].endswith("(UNFINISHED)")
     check(_at and _won and story.story_flags.get(_flag),
           f"{_area}: {_text} - walked into and fought turn by turn ({_why or _at}; {FOUGHT[:1]}; {_flag}: {story.story_flags.get(_flag)})")
+
+# (G9 12-13: Johto's Raikou and Entei roam Kanto's walked routes once you're Johto's Champion - Johto's roamers.py)
+from src.world import roamers as _ro
+post_title()
+_rch = story.champion_flag("JOHTO")
+_rkeep = {k: story.story_flags.get(k) for k in ("roamers", "johto_beasts_fled", _rch)}
+story.story_flags.pop("roamers", None); story.story_flags["johto_beasts_fled"] = True
+_rl = _ro.loose(story)
+for _e in _rl.values():
+    _e["area"] = "JOHTO_ROUTE_29"
+story.current_area_key, story.last_area_key = "KANTO_ROUTE_1", "PALLET_TOWN"
+g.change_state(PlayState(g)); _rr = settle()
+
+
+class _R0:
+    def random(self):
+        return 0.0
+    def choice(self, seq):
+        return seq[0]
+    def randint(self, a, b):
+        return a
+    def uniform(self, a, b):
+        return a
+
+
+_ro.on_arrive(story, "KANTO_ROUTE_1")
+check(is_dun(_rr) and all(e["area"].startswith("JOHTO_") for e in _rl.values()) and _ro.roll(g, "KANTO_ROUTE_1", _R0()) is None,
+      "Kanto before Johto's title: Raikou and Entei stay in Johto")
+story.story_flags[_rch] = True
+story.story_flags["roamers"]["_last"] = None; _ro.on_arrive(story, "KANTO_ROUTE_1")
+_rl[243]["area"] = "KANTO_ROUTE_1"; _rl[243].pop("_seen", None)
+_rm = _rr._make_wild(_R0()) if is_dun(_rr) else None
+check(all(e["area"] in _ro.ROUTES["KANTO"] for e in _rl.values()) and _rm is not None and getattr(_rm, "roamer", None) == 243 and _rm.level == 40,
+      f"...Johto's Champion: they roam Kanto, and Route 1's grass can be Raikou, Lv 40 ({getattr(_rm, 'id', None)}, {getattr(_rm, 'level', None)})")
+for _k, _v in _rkeep.items():
+    if _v is None:
+        story.story_flags.pop(_k, None)
+    else:
+        story.story_flags[_k] = _v
 
 # Lorelei at home: after Icefall Cave and the title, a battle just for fun
 post_title()

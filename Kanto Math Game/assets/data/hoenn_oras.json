@@ -523,7 +523,7 @@
      },
      "oras": true
     },
-    { "rematch": {"source": "Emerald", "tiers": [{"team": [302, 325], "levels": [31, 31]}, {"team": [325, 302], "levels": [35, 35]}, {"team": [325, 302], "levels": [40, 40]}, {"team": [355, 302, 326], "levels": [42, 42, 42]}], "needs": {"badges": 5}},
+    { "rematch": {"source": "ORAS", "tiers": [{"team": [302], "levels": [41], "unlock": "badge:MIND"}, {"team": [302, 354, 200], "levels": [41, 42, 43], "unlock": "badge:MIND"}, {"team": [302, 354, 429], "levels": [47, 48, 49], "unlock": "beat_hoenn_champion"}]},
      "name": "Hex Maniac Valerie",
      "class": "PSYCHIC",
      "sprite": "em_tp_14.png",
@@ -566,7 +566,8 @@
      "rewards": {
       "balls": 3
      },
-     "oras": true
+     "oras": true,
+     "rematch": {"source": "ORAS", "tiers": [{"team": [40], "levels": [40], "unlock": "badge:MIND"}, {"team": [40, 35], "levels": [42, 42], "unlock": "badge:MIND"}, {"team": [40, 36], "levels": [48, 48], "unlock": "badge:RAIN"}]}
     },
     {
      "name": "Young Couple Dez & Luke",
@@ -1009,7 +1010,7 @@
       "balls": 3
      },
      "oras": true,
-     "rematch": {"source": "Emerald", "tiers": [{"team": [262], "levels": [27]}, {"team": [277, 262], "levels": [28, 30]}, {"team": [277, 264, 262], "levels": [31, 29, 33]}, {"team": [277, 264, 262], "levels": [34, 32, 36]}], "needs": {"badges": 5}}
+     "rematch": {"source": "ORAS", "tiers": [{"team": [263], "levels": [12], "unlock": "badge:STONE"}]}
     },
     {
      "name": "Bug Catcher Rick",
@@ -1024,7 +1025,8 @@
      "rewards": {
       "balls": 3
      },
-     "oras": true
+     "oras": true,
+     "movesets": {"265": ["TACKLE", "STRING-SHOT"]}
     },
     {
      "name": "Lass Tiana",
@@ -1120,7 +1122,7 @@
      },
      "oras": true
     },
-    { "rematch": {"source": "Emerald", "tiers": [{"team": [311, 312], "levels": [27, 27]}, {"team": [311, 312], "levels": [30, 30]}, {"team": [311, 312], "levels": [33, 33], "team_moves": [["SPARK", "CHARGE", "FAKE-TEARS", "HELPING-HAND"], ["SPARK", "CHARGE", "CHARM", "HELPING-HAND"]]}, {"team": [311, 312], "levels": [36, 36], "team_moves": [["THUNDER", "CHARGE", "FAKE-TEARS", "HELPING-HAND"], ["THUNDER", "CHARGE", "CHARM", "HELPING-HAND"]]}], "needs": {"badges": 5}},
+    { "rematch": {"source": "ORAS", "tiers": [{"team": [311, 312], "levels": [26, 26], "unlock": "badge:HEAT"}, {"team": [311, 312], "levels": [33, 33], "unlock": "badge:FEATHER"}, {"team": [311, 312], "levels": [40, 40], "unlock": "badge:MIND"}, {"team": [311, 312], "levels": [50, 50], "unlock": "beat_hoenn_champion"}]},
      "name": "Twins Amy & Liv",
      "class": "TWINS",
      "sprite": "em_tp_67.png",
@@ -1140,7 +1142,7 @@
       "double": true
      }
     },
-    { "rematch": {"source": "Emerald", "tiers": [{"team": [300], "levels": [29]}, {"team": [300], "levels": [32]}, {"team": [301], "levels": [35]}, {"team": [301], "levels": [38]}], "needs": {"badges": 5}},
+    { "rematch": {"source": "ORAS", "tiers": [{"team": [300], "levels": [27], "team_items": ["ORAN_BERRY"], "unlock": "badge:HEAT"}, {"team": [300], "levels": [29], "team_items": ["ORAN_BERRY"], "unlock": "badge:HEAT"}, {"team": [300], "levels": [34], "team_items": ["ORAN_BERRY"], "unlock": "badge:FEATHER"}, {"team": [301], "levels": [51], "team_items": ["SITRUS_BERRY"], "unlock": "beat_hoenn_champion"}]},
      "name": "Poké Fan Miguel",
      "class": "POKEFAN",
      "sprite": "em_tp_51.png",
@@ -1153,7 +1155,8 @@
      "rewards": {
       "balls": 3
      },
-     "oras": true
+     "oras": true,
+     "held_items": {"300": "ORAN_BERRY"}
     }
    ],
    "set_teams": {
@@ -1238,7 +1241,7 @@
      },
      "oras": true
     },
-    { "rematch": {"source": "Emerald", "tiers": [{"team": [271, 285], "levels": [26, 26]}, {"team": [271, 286], "levels": [29, 29]}, {"team": [271, 286], "levels": [32, 32]}, {"team": [277, 271, 286], "levels": [34, 34, 34]}], "needs": {"badges": 5}},
+    { "rematch": {"source": "ORAS", "tiers": [{"team": [270, 285], "levels": [9, 11], "unlock": "badge:STONE"}]},
      "name": "Lass Haley",
      "class": "LASS",
      "sprite": "em_tp_77.png",
@@ -1879,7 +1882,8 @@
      "rewards": {
       "balls": 3
      },
-     "oras": true
+     "oras": true,
+     "held_items": {"311": "ORAN_BERRY", "312": "ORAN_BERRY"}
     },
     {
      "name": "Youngster Timmy",
@@ -1913,7 +1917,8 @@
      "rewards": {
       "balls": 3
      },
-     "oras": true
+     "oras": true,
+     "movesets": {"63": ["HIDDEN-POWER"]}
     },
     {
      "name": "Fisherman Dale",
@@ -2155,7 +2160,8 @@
      "oras": true,
      "battle_options": {
       "double": true
-     }
+     },
+     "rematch": {"source": "ORAS", "tiers": [{"team": [82, 294], "levels": [29, 29], "unlock": "badge:HEAT"}, {"team": [82, 295], "levels": [45, 45], "unlock": "badge:MIND"}]}
     },
     {
      "name": "Camper Travis",
@@ -2219,7 +2225,7 @@
      },
      "oras": true
     },
-    { "rematch": {"source": "Emerald", "tiers": [{"team": [278, 322, 315], "levels": [26, 26, 26]}, {"team": [279, 322, 315], "levels": [29, 29, 29]}, {"team": [279, 322, 315], "levels": [32, 32, 32]}, {"team": [279, 323, 315], "levels": [34, 34, 34]}], "needs": {"badges": 5}},
+    { "rematch": {"source": "ORAS", "tiers": [{"team": [279, 322, 315], "levels": [26, 26, 26], "unlock": "badge:HEAT"}, {"team": [279, 323, 407], "levels": [44, 44, 44], "unlock": "badge:MIND"}]},
      "name": "Ace Trainer Brooke",
      "class": "COOLTRAINER",
      "sprite": "em_tp_20.png",
@@ -2251,7 +2257,8 @@
      "rewards": {
       "balls": 3
      },
-     "oras": true
+     "oras": true,
+     "movesets": {"28": ["DIG", "FURY-CUTTER", "FURY-SWIPES", "SAND-TOMB"]}
     },
     {
      "name": "Picnicker Heidi",
@@ -2266,7 +2273,8 @@
      "rewards": {
       "balls": 3
      },
-     "oras": true
+     "oras": true,
+     "movesets": {"28": ["DIG", "FURY-CUTTER", "FURY-SWIPES", "SAND-TOMB"]}
     },
     {
      "name": "Camper Drew",
@@ -2298,7 +2306,7 @@
      },
      "oras": true
     },
-    { "rematch": {"source": "Emerald", "tiers": [{"team": [28], "levels": [27], "team_moves": [["DIG", "SLASH", "SAND-ATTACK", "POISON-STING"]]}, {"team": [28], "levels": [30], "team_moves": [["DIG", "SLASH", "SAND-ATTACK", "POISON-STING"]]}, {"team": [28], "levels": [33], "team_moves": [["DIG", "SLASH", "SAND-ATTACK", "POISON-STING"]]}, {"team": [28], "levels": [36], "team_moves": [["DIG", "SLASH", "SAND-ATTACK", "POISON-STING"]]}], "needs": {"badges": 5}},
+    { "rematch": {"source": "ORAS", "tiers": [{"team": [343, 28], "levels": [27, 27], "team_moves": [["ANCIENT-POWER", "POWER-TRICK", "PSYBEAM", "MUD-SLAP"], ["DIG", "CRUSH-CLAW", "SAND-TOMB", "POISON-STING"]], "unlock": "badge:HEAT"}, {"team": [343, 28], "levels": [32, 32], "team_moves": [["ANCIENT-POWER", "POWER-TRICK", "PSYBEAM", "MUD-SLAP"], ["DIG", "CRUSH-CLAW", "SAND-TOMB", "POISON-STING"]], "unlock": "badge:BALANCE"}, {"team": [28, 344], "levels": [39, 39], "unlock": "badge:MIND"}, {"team": [28, 697, 699, 344, 142], "levels": [46, 46, 46, 46, 46], "unlock": "badge:MIND"}]},
      "name": "Ruin Maniac Dusty",
      "class": "RUIN_MANIAC",
      "sprite": "em_tp_16.png",
@@ -2313,7 +2321,8 @@
      "rewards": {
       "balls": 3
      },
-     "oras": true
+     "oras": true,
+     "movesets": {"343": ["ANCIENT-POWER", "POWER-TRICK", "PSYBEAM", "MUD-SLAP"], "28": ["DIG", "CRUSH-CLAW", "SAND-TOMB", "POISON-STING"]}
     },
     {
      "name": "Black Belt Daisuke",
@@ -2675,7 +2684,7 @@
      },
      "oras": true
     },
-    { "rematch": {"source": "Emerald", "tiers": [{"team": [109, 109, 109, 109], "levels": [24, 24, 24, 26], "team_moves": [["POISON-GAS", "TACKLE", "SLUDGE", "SELF-DESTRUCT"], ["POISON-GAS", "TACKLE", "SLUDGE"], ["POISON-GAS", "TACKLE", "SLUDGE", "SELF-DESTRUCT"], ["TACKLE", "SLUDGE"]]}, {"team": [109, 109, 109, 109], "levels": [27, 27, 27, 29], "team_moves": [["POISON-GAS", "TACKLE", "SLUDGE", "SELF-DESTRUCT"], ["POISON-GAS", "TACKLE", "SLUDGE", "SELF-DESTRUCT"], ["POISON-GAS", "TACKLE", "SLUDGE"], ["TACKLE", "SLUDGE"]]}, {"team": [109, 109, 109, 109], "levels": [30, 30, 30, 32], "team_moves": [["POISON-GAS", "TACKLE", "SLUDGE"], ["POISON-GAS", "TACKLE", "SLUDGE"], ["POISON-GAS", "TACKLE", "SLUDGE"], ["TACKLE", "SLUDGE"]]}, {"team": [109, 109, 109, 110], "levels": [33, 33, 33, 35], "team_moves": [["POISON-GAS", "TACKLE", "SLUDGE"], ["POISON-GAS", "TACKLE", "SLUDGE"], ["POISON-GAS", "TACKLE", "SLUDGE"], ["DESTINY-BOND", "TACKLE", "SLUDGE"]]}], "needs": {"badges": 5}},
+    { "rematch": {"source": "ORAS", "tiers": [{"team": [109, 109, 109], "levels": [29, 30, 31], "team_moves": [["POISON-GAS", "TACKLE", "SMOG", "SELF-DESTRUCT"], ["POISON-GAS", "TACKLE", "SMOG"], ["POISON-GAS", "TACKLE", "SMOG"]], "unlock": "badge:BALANCE"}]},
      "name": "Ninja Boy Lao",
      "class": "NINJA_BOY",
      "sprite": "em_tp_63.png",
@@ -2692,7 +2701,8 @@
      "rewards": {
       "balls": 3
      },
-     "oras": true
+     "oras": true,
+     "team_moves": [["POISON-GAS", "TACKLE", "SMOG", "SELF-DESTRUCT"], ["POISON-GAS", "TACKLE", "SMOG"], ["POISON-GAS", "TACKLE", "SMOG"]]
     },
     {
      "name": "Youngster Dillion",
@@ -2880,7 +2890,7 @@
      },
      "oras": true
     },
-    { "rematch": {"source": "Emerald", "tiers": [{"team": [218, 278], "levels": [26, 26]}, {"team": [218, 279], "levels": [29, 29]}, {"team": [218, 279], "levels": [32, 32]}, {"team": [219, 279], "levels": [35, 35]}], "needs": {"badges": 5}},
+    { "rematch": {"source": "ORAS", "tiers": [{"team": [218, 279], "levels": [31, 33], "unlock": "badge:FEATHER"}]},
      "name": "Kindler Bernie",
      "class": "KINDLER",
      "sprite": "em_tp_28.png",
@@ -3586,7 +3596,7 @@
   },
   "HOENN_ROUTE_118": {
    "add_trainers": [
-    { "rematch": {"source": "Emerald", "tiers": [{"team": [285, 315], "levels": [26, 26]}, {"team": [285, 44, 315], "levels": [28, 28, 28]}, {"team": [285, 44, 315], "levels": [31, 31, 31]}, {"team": [286, 44, 315], "levels": [34, 34, 34]}], "needs": {"badges": 5}},
+    { "rematch": {"source": "ORAS", "tiers": [{"team": [44, 315], "levels": [25, 25], "unlock": "badge:HEAT"}, {"team": [44, 315], "levels": [32, 32], "unlock": "badge:BALANCE"}, {"team": [191, 315, 182], "levels": [42, 42, 42], "unlock": "badge:MIND"}, {"team": [182, 192, 407], "levels": [48, 48, 48], "unlock": "badge:RAIN"}]},
      "name": "Aroma Lady Rose",
      "class": "BEAUTY",
      "sprite": "em_tp_15.png",
@@ -3863,9 +3873,10 @@
      "oras": true,
      "battle_options": {
       "double": true
-     }
+     },
+     "rematch": {"source": "ORAS", "tiers": [{"team": [64, 67], "levels": [35, 35], "unlock": "badge:FEATHER"}, {"team": [64, 67], "levels": [42, 42], "unlock": "badge:MIND"}, {"team": [65, 68], "levels": [46, 46], "unlock": "badge:MIND"}, {"team": [65, 68], "levels": [53, 53], "unlock": "beat_hoenn_champion"}]}
     },
-    { "rematch": {"source": "Emerald", "tiers": [{"team": [286], "levels": [31]}, {"team": [286], "levels": [34]}, {"team": [286], "levels": [37]}, {"team": [352, 286], "levels": [39, 39]}], "needs": {"badges": 5}},
+    { "rematch": {"source": "ORAS", "tiers": [{"team": [336, 288], "levels": [33, 33], "unlock": "badge:FEATHER"}, {"team": [336, 289], "levels": [40, 40], "unlock": "badge:MIND"}, {"team": [336, 289], "levels": [44, 44], "unlock": "badge:MIND"}, {"team": [336, 521, 289], "levels": [49, 49, 49], "unlock": "beat_hoenn_champion"}]},
      "name": "Pokémon Ranger Jackson",
      "class": "COOLTRAINER",
      "sprite": "em_tp_74.png",
@@ -4279,7 +4290,8 @@
      "rewards": {
       "balls": 3
      },
-     "oras": true
+     "oras": true,
+     "rematch": {"source": "ORAS", "tiers": [{"team": [284, 127], "levels": [39, 39], "unlock": "badge:MIND"}, {"team": [284, 127], "levels": [43, 43], "unlock": "badge:MIND"}, {"team": [284, 402, 127, 416], "levels": [47, 47, 47, 47], "unlock": "badge:MIND"}]}
     },
     {
      "name": "Street Thug Gomez",
@@ -4294,7 +4306,8 @@
      "rewards": {
       "balls": 3
      },
-     "oras": true
+     "oras": true,
+     "rematch": {"source": "ORAS", "tiers": [{"team": [332], "levels": [41], "unlock": "badge:MIND"}, {"team": [198, 332], "levels": [43, 43], "unlock": "badge:MIND"}, {"team": [229, 332, 430], "levels": [48, 48, 48], "unlock": "badge:RAIN"}]}
     },
     {
      "name": "Delinquent Sharlene",
@@ -4309,7 +4322,8 @@
      "rewards": {
       "balls": 3
      },
-     "oras": true
+     "oras": true,
+     "rematch": {"source": "ORAS", "tiers": [{"team": [319], "levels": [41], "unlock": "badge:MIND"}, {"team": [319, 215], "levels": [43, 43], "unlock": "badge:MIND"}, {"team": [319, 461], "levels": [49, 49], "unlock": "beat_hoenn_champion"}]}
     },
     {
      "name": "Ninja Boy Keigo",
@@ -4651,7 +4665,8 @@
      "oras": true,
      "battle_options": {
       "double": true
-     }
+     },
+     "movesets": {"327": ["HYPNOSIS", "PSYBEAM", "DIZZY-PUNCH", "TEETER-DANCE"], "289": ["CHIP-AWAY", "YAWN", "SLACK-OFF", "FEINT-ATTACK"]}
     },
     {
      "name": "Poké Fan Vanessa",
@@ -4666,7 +4681,8 @@
      "rewards": {
       "balls": 3
      },
-     "oras": true
+     "oras": true,
+     "held_items": {"25": "ORAN_BERRY"}
     }
    ],
    "route_menu": [
@@ -5309,7 +5325,8 @@
      "oras": true,
      "battle_options": {
       "double": true
-     }
+     },
+     "rematch": {"source": "ORAS", "tiers": [{"team": [279, 340], "levels": [41, 39], "unlock": "badge:MIND"}, {"team": [279, 340], "levels": [45, 44], "unlock": "badge:MIND"}, {"team": [279, 340], "levels": [51, 50], "unlock": "beat_hoenn_champion"}]}
     },
     {
      "name": "Swimmer ♂ Spencer",
@@ -5371,7 +5388,8 @@
      "rewards": {
       "balls": 3
      },
-     "oras": true
+     "oras": true,
+     "rematch": {"source": "ORAS", "tiers": [{"team": [117], "levels": [45], "unlock": "badge:MIND"}, {"team": [98, 230], "levels": [49, 49], "unlock": "beat_hoenn_champion"}]}
     },
     {
      "name": "Free Diver Rischel",
@@ -5403,7 +5421,8 @@
      "rewards": {
       "balls": 3
      },
-     "oras": true
+     "oras": true,
+     "rematch": {"source": "ORAS", "tiers": [{"team": [367, 368], "levels": [43, 43], "unlock": "badge:MIND"}, {"team": [367, 368, 91], "levels": [48, 48, 48], "unlock": "badge:RAIN"}]}
     }
    ],
    "route_menu": [
@@ -7633,7 +7652,8 @@
      "oras": true,
      "battle_options": {
       "double": true
-     }
+     },
+     "rematch": {"source": "ORAS", "tiers": [{"team": [348, 346], "levels": [56, 56], "unlock": "beat_hoenn_champion"}]}
     },
     {
      "name": "Expert Theodore",

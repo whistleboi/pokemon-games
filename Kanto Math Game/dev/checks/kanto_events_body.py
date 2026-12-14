@@ -548,6 +548,91 @@ core.CURRENT_TILE = None   # (not on the water)
 _ver = _lvls("VIRIDIAN_FOREST", 10, None)
 check(_ver <= {3, 4, 5}, f"...with no kind given, land on land: Viridian Forest's Caterpie Lv 3-5 ({sorted(_ver)})")
 
+print("G6) HGSS's errands in Kanto (Jordan 12-13): the Machine Part chase, Misty's date, the EXPN Card's Poke Flute, the Leaders' numbers")
+from src.world import leader_phone as _lp, radio as _rad, phone as _ph
+for _f in ("heard_machine_part", "machine_part_grunt_fled", "machine_part_grunt_beaten", "got_machine_part", "power_plant_fixed", "misty_date_done",
+           "lavender_radio_visited", "radio_station") + tuple(f"kanto_phone_{w}" for w in _lp.LEADERS):
+    story.story_flags.pop(_f, None)
+for _i in ("MACHINE_PART", "EXPN_CARD", "TM023", "POKE_FLUTE", "POKEGEAR", "RADIO_CARD"):
+    story.inventory.pop(_i, None)
+_bd = {k: list(v) for k, v in story.badges.items()}
+story.badges["KANTO"] = ["BOULDER", "CASCADE", "THUNDER", "RAINBOW", "SOUL", "MARSH", "VOLCANO", "EARTH"]
+ace()
+_t = town("CERULEAN_CITY", "KANTO_ROUTE_4", room="gym")
+check("Rocket Grunt" not in {o.get("text") for o in _t._people().values()}, "the Cerulean Gym before the Power Plant's trouble: no Rocket")
+story.story_flags["heard_machine_part"] = True
+said.clear()
+_t = town("CERULEAN_CITY", "KANTO_ROUTE_4", room="gym")
+_t.player = _t.anim_from = (8, 16); _t.anim = 0
+play(n=3000, until=lambda: story.story_flags.get("machine_part_grunt_fled") and not _t.scenes.busy())
+play()
+check(story.story_flags.get("machine_part_grunt_fled") and any("Bump" in str(l) for l in said), f"...after the manager's word: a Rocket bumps into you in the Gym and runs off ({said[:2]})")
+_w = meet(town("CERULEAN_CITY", "KANTO_ROUTE_4", room="gym"), "Search the Gym's Pool") or []
+check(not story.inventory.get("MACHINE_PART"), "...the pool has nothing yet: he hasn't owned up")
+_r = place("KANTO_ROUTE_24", "CERULEAN_CITY")
+_w = meet(_r, "Rocket Grunt ") or []
+check(story.story_flags.get("machine_part_grunt_beaten") and any("inflatable tube" in str(l) for l in said),
+      f"Route 24: he's hiding by Nugget Bridge; beat his Golbat and he says where he hid it ({said[-2:]})")
+_gr = next((o for o in json.load(open("assets/data/town_maps.json", encoding="utf-8"))["KANTO_ROUTE_24"]["people"] if isinstance(o, dict) and o.get("text") == "Rocket Grunt "), {})
+check(_gr.get("event", {}).get("battle", {}).get("team") == [42] and _gr["event"]["battle"]["levels"] == [39], "...HGSS's own Grunt: Golbat, Lv 39")
+_w = meet(town("CERULEAN_CITY", "KANTO_ROUTE_4", room="gym"), "Search the Gym's Pool") or []
+check(story.inventory.get("MACHINE_PART") == 1, f"...and there it is, by the pool ({_w[-1:]})")
+_pp = place("POWER_PLANT", "KANTO_ROUTE_10")
+_w = meet(_pp, "RETURN THE MACHINE PART") or []
+check(story.story_flags.get("power_plant_fixed") and story.inventory.get("TM023") and not story.inventory.get("MACHINE_PART"),
+      f"the manager: the generator runs, and HGSS's thanks, TM Charge Beam ({_w[-1:]})")
+_lav = next(o for o in g.loader.area_data["STORY_PROGRESSION"]["LAVENDER_TOWN"]["explore_options"] if o.get("text") == "Radio Tower")
+check(_lav["event"]["gift_item"].get("EXPN_CARD") == 1 and _lav.get("condition") == "power_plant_fixed", "Lavender's Radio Tower, back on air: the EXPN Card")
+story.inventory.update({"POKEGEAR": 1, "RADIO_CARD": 1})
+story.current_area_key = "KANTO_ROUTE_12"
+check("flute" not in [k for k, _n in _rad.channels(g)], "...without it, no Poke Flute channel in Kanto")
+story.inventory["EXPN_CARD"] = 1
+_rad.tune(g, "flute")
+check(_rad.flute_playing(story), "...with it, the Poke Flute channel plays")
+story.story_flags.pop("KANTO_ROUTE_12_boss_defeated", None)
+_r = place("KANTO_ROUTE_12", "LAVENDER_TOWN")
+check(_r._check_route_condition("boss_available_with_flute", False), "...and beside Route 12's Snorlax it wakes it, no Poke Flute in the Bag (HGSS)")
+story.story_flags["radio_station"] = "talk"
+check(not _r._check_route_condition("boss_available_with_flute", False), "...another station doesn't")
+story.inventory.pop("POKEGEAR", None)
+_r = place("KANTO_ROUTE_25", "KANTO_ROUTE_24")
+_w = meet(_r, "Misty") or []
+play(n=2000, until=lambda: story.story_flags.get("misty_date_done"))
+check(story.story_flags.get("misty_date_done") and any("Pests" in str(l) for l in said) and not story.story_flags.get("kanto_phone_MISTY"),
+      f"Route 25: Misty's date at the cape, cut short; no phone yet, so no number ({said[-1:]})")
+story.story_flags.pop("misty_date_done", None); story.story_flags[story.champion_flag("KANTO")] = True; story.inventory["POKEGEAR"] = 1
+story.story_flags["move_offer_kanto"] = True   # (the new Champion's call from Mom and the move picker: not this part)
+_r = place("KANTO_ROUTE_25", "KANTO_ROUTE_24")
+_w = meet(_r, "Misty") or []
+play(n=2000, until=lambda: story.story_flags.get("kanto_phone_MISTY"))
+check(story.story_flags.get("kanto_phone_MISTY") and any("Wednesday" in str(l) for l in said), f"...with a phone and the title, she gives her number: Wednesday mornings ({said[-2:]})")
+_spots = (("BROCK", "Brock", "DIGGLETT_CAVE", "KANTO_ROUTE_2"), ("ERIKA", "Erika", "CELADON_CITY", "KANTO_ROUTE_7"),
+          ("KOGA", "Koga", "KANTO_ROUTE_22", "VIRIDIAN_CITY"), ("BLAINE", "Blaine", "CINNABAR_ISLAND", "KANTO_ROUTE_21"))
+for _who, _nm, _area, _came in _spots:
+    _w = meet(place(_area, _came), _nm) or []
+    check(story.story_flags.get(f"kanto_phone_{_who}") and any("registered" in str(l) for l in said), f"{_nm} at HGSS's spot ({_area}): the number ({said[-2:]})")
+_w = meet(place("KANTO_ROUTE_10", "LAVENDER_TOWN"), "Lt. Surge")
+check(_w is None and not story.story_flags.get("kanto_phone_SURGE"), "Lt. Surge by the Power Plant waits for a Pikachu in your party (HGSS)")
+story.player_team.append(mk(25))
+_w = meet(place("KANTO_ROUTE_10", "LAVENDER_TOWN"), "Lt. Surge") or []
+check(story.story_flags.get("kanto_phone_SURGE"), f"...bring one and he gives his number ({said[-2:]})")
+_w = meet(town("PALLET_TOWN", "KANTO_ROUTE_1", room="rival"), "Daisy") or []
+check(story.story_flags.get("kanto_phone_RIVAL") and any("Sunday nights" in str(l) for l in said), f"Daisy: her brother's number ({said[-2:]})")
+_n = len(story.story_flags)
+meet(place("DIGGLETT_CAVE", "KANTO_ROUTE_2"), "Brock")
+check(_w is not None and "Brock" not in str(said), "...once in your phone, they don't stand there again")
+_bk = [n for n, _wh, _l in _ph.book(g)]
+check({"Brock", "Misty", "Lt. Surge", "Erika", "Koga", "Blaine"} <= set(_bk), f"the phone book lists them ({_bk})")
+import datetime as _dt
+_lp._now = lambda: _dt.datetime(2026, 12, 12, 22, 0)   # (a Saturday night: Brock's)
+story.story_flags["roamers"] = {"_last": None}
+_rg = _ph.ring(g, "PEWTER_CITY")
+check(any("Brock" in str(l) for l in _rg) and any("Pewter Gym" in str(l) for l in _rg), f"on Saturday night Brock rings for your battle ({_rg[-1:]})")
+check(not any("Brock" in str(l) for l in _ph.ring(g, "PEWTER_CITY")), "...once that day")
+_lp._now = _dt.datetime.now
+story.badges.clear(); story.badges.update(_bd)
+story.story_flags.pop(story.champion_flag("KANTO"), None); story.story_flags.pop("move_offer_kanto", None)
+
 story.story_flags.clear(); story.story_flags.update(_flags0)
 story.inventory.clear(); story.inventory.update(_inv0)
 story.player_team, story.money = _team0, _money0

@@ -439,5 +439,103 @@ check(not _bad, f"Sinnoh's story trainers know only moves the game has (Byron's 
 _sol = [o for o in _SP["SOLACEON_TOWN"].get("explore_options", []) if o.get("action") == "DAYCARE" or o.get("target") == "day_care"]
 check(len(_sol) == 1, "Solaceon: one Day Care service; the second person in it talks about Eggs")
 
+# ---- 12-13 rods (Jordan: "Canon gate gift") and G2's post-game (Dialga and Palkia Lv 70 with the Orbs and Cynthia's
+#      grandmother; Oak's National Dex at Rowan's lab, then at the Pal Park gate; the Trophy Garden waits for it)
+_SAD = __import__("json").load(open("assets/data/sinnoh_area_data.json", encoding="utf-8"))
+_SP = _SAD["STORY_PROGRESSION"]
+_TMJ = __import__("json").load(open("assets/data/town_maps.json", encoding="utf-8"))
+import inspect as _insp
+from src.world import story as _story_mod
+_src = _insp.getsource(_story_mod)
+_sinnoh_gifts = _src[_src.index('"SINNOH": ['):_src.index('"UNOVA": [', _src.index('"SINNOH": ['))]
+_j218 = next(o for o in _SP["JUBILIFE_CITY"]["travel_options"] if o.get("target_area") == "SINNOH_ROUTE_218")
+_gate = _TMJ["SINNOH_ROUTE_218"]["rooms"]["gate_jubilife"]
+_rodman = [p for p in _gate["people"] if isinstance(p, dict) and (p.get("event") or {}).get("gift_item") == {"OLD_ROD": 1}]
+check("ROD" not in _sinnoh_gifts and not _j218.get("condition") and _rodman and _gate["exits"].get("n") == "JUBILIFE_CITY",
+      "Rods as Platinum: no badge rods; Route 218's Jubilife gate (its Old Rod fisherman) opens from Jubilife without Surf")
+_post = ["beat_sinnoh_champion", "sinnoh_elder_orbs", "has_item:ADAMANT_ORB", "has_item:LUSTROUS_ORB"]
+_dl, _pk = _SP["SPEAR_PILLAR"]["area_boss"], _SP["SPEAR_PILLAR_RIFT"]["area_boss"]
+_enc = next(o for o in _SP["SPEAR_PILLAR"]["route_menu"] if o.get("text") == "Encounter Dialga")
+_rift = next(o for o in _SP["SPEAR_PILLAR"]["route_menu"] if o.get("target_area") == "SPEAR_PILLAR_RIFT")
+check(_dl["level"] == _pk["level"] == 70 and _dl["condition"] == _post and _pk["condition"] == _post
+      and set(_post) <= set(_enc["condition"]) and _rift["condition"] == _post and "ROAR-OF-TIME" in _dl["moves"] and "SPACIAL-REND" in _pk["moves"],
+      "Spear Pillar: Dialga and Palkia (Lv 70, Platinum's moves) only after the Champion, with both Orbs and the Elder's word")
+_ruins = _TMJ["CELESTIC_TOWN"]["rooms"]["ruins"]["people"]
+_elder = next(p for p in _ruins if isinstance(p, list) and any(o.get("text") == "Elder" for o in p))
+_sv, _iv = dict(story.story_flags), dict(story.inventory)
+story.story_flags.update({"delivered_old_charm": True, "defeated_cyrus_celestic": True, "got_hm_surf_celestic": True})
+_seen = lambda: [i for i, o in enumerate(_elder) if _cc(o["condition"])]
+_a = _seen(); story.story_flags["beat_sinnoh_champion"] = True; _b = _seen()
+story.inventory.update({"ADAMANT_ORB": 1, "LUSTROUS_ORB": 1}); _c = _seen()
+story.story_flags["sinnoh_elder_orbs"] = True; _d = _seen()
+story.story_flags.clear(); story.story_flags.update(_sv); story.inventory.clear(); story.inventory.update(_iv)
+check(_a == [1] and _b == [1] and _c == [0] and _d == [1] and _elder[0]["event"]["flag"] == "sinnoh_elder_orbs",
+      f"Celestic Ruins: the Elder tells of the Orbs only to a Champion carrying both ({_a} {_b} {_c} {_d})")
+_lab = _TMJ["SANDGEM_TOWN"]["rooms"]["lab"]["people"]
+_oak = next(p for p in _lab if isinstance(p, dict) and p.get("text") == "Professor Oak")
+_gate221 = _TMJ["SINNOH_ROUTE_221"]["rooms"]["house_0101"]["people"]
+_oak2 = next(p for p in _gate221 if isinstance(p, dict) and p.get("text") == "Professor Oak")
+_figs = __import__("json").load(open("assets/data/dungeon_sprites.json", encoding="utf-8"))["figures"]
+check(_oak["event"]["requires"] == ["dex_seen:SINNOH"] and "unlocked_national_dex" in _oak["event"]["also_flags"]
+      and _oak["condition"][0] == "beat_sinnoh_champion" and _oak2["condition"] == ["sinnoh_oak_national"]
+      and _figs.get("SANDGEM_TOWN:Professor Oak", {}).get("sheet") == "pt_ookido.png",
+      "Sandgem: after the Hall of Fame, Oak upgrades to the National Dex once all of Sinnoh's Pokedex is seen; then he's at the Pal Park gate")
+from src.world import pokemon_mansion as _pmn
+_sv = dict(story.story_flags)
+for _k in (_pmn.SLOTS, _pmn.DAY, "unlocked_national_dex"):
+    story.story_flags.pop(_k, None)
+_said = []
+_pmn.event(_St() if False else type("S", (), {"game": g})(), {"world": "pokemon_mansion", "backlot": True}, [], lambda ls: _said.append(ls))
+_none = list(_pmn.slots(story))
+story.story_flags["unlocked_national_dex"] = True
+_pmn.event(type("S", (), {"game": g})(), {"world": "pokemon_mansion", "backlot": True}, [], lambda ls: _said.append(ls))
+_one = list(_pmn.slots(story))
+story.story_flags.clear(); story.story_flags.update(_sv)
+check(_none == [] and len(_one) == 1, "Trophy Garden: Mr. Backlot's Pokemon of the day only once you have the National Dex")
+
+# ---- 12-13 G3 (part 1): Platinum's weather by place - five by the date (sYearlyWeather), Route 228's sandstorm; the Great
+#      Marsh's Pokemon of the day (a tenth of each area's grass, Platinum's two lists) and the Observatory's binoculars
+import datetime as _dt
+from src.world import seasons as _sea, yearly_weather as _yw, great_marsh as _gm
+_ws = getattr(g, "weather_spot", None)
+_D = _dt.date(2026, 12, 31)   # (Dec 31: Route 212 south thunderstorm, 213 rain, 216 blizzard, Acuity and Snowpoint snow)
+g.weather_spot = ("SINNOH_ROUTE_212", 0, (20, 110)); _south = _sea.area_weather(g, "SINNOH_ROUTE_212", _D)
+g.weather_spot = ("SINNOH_ROUTE_212", 0, (20, 20)); _north = _sea.area_weather(g, "SINNOH_ROUTE_212", _D)
+g.weather_spot = _ws
+_w = {k: _sea.area_weather(g, k, _D) for k in ("SINNOH_ROUTE_213", "SINNOH_ROUTE_216", "LAKE_ACUITY", "SNOWPOINT_CITY", "SINNOH_ROUTE_228", "SINNOH_ROUTE_215", "SINNOH_ROUTE_217")}
+_clear213 = _sea.area_weather(g, "SINNOH_ROUTE_213", _dt.date(2026, 12, 13))
+check(_south == "RAIN" and _north is None and _w == {"SINNOH_ROUTE_213": "RAIN", "SINNOH_ROUTE_216": "SNOW", "LAKE_ACUITY": "SNOW",
+      "SNOWPOINT_CITY": "SNOW", "SINNOH_ROUTE_228": "SAND", "SINNOH_ROUTE_215": "RAIN", "SINNOH_ROUTE_217": "SNOW"} and _clear213 is None
+      and all(len(v) == 366 for v in _yw.YEARLY.values()) and _yw.letter("SNOWPOINT_CITY", _dt.date(2025, 3, 15)) == "A",
+      f"Weather as Platinum: five places by the date (Route 212's south half only), Route 228's sandstorm ({_south} {_north} {_w} {_clear213})")
+_SAD2 = __import__("json").load(open("assets/data/sinnoh_area_data.json", encoding="utf-8"))
+_zp = {i: _SAD2["SINNOH_GREAT_MARSH_AREA_%d_PERCENTAGES" % i] for i in range(1, 7)}
+_sv = dict(story.story_flags)
+story.story_flags.pop("unlocked_national_dex", None)
+_pre = {_gm.daily(story, n, _D) for n in range(6)} | {_gm.daily(story, 0, _D + _dt.timedelta(days=k)) for k in range(60)}
+_adj = _gm.adjust(g, _zp[1], "GREAT_MARSH", "area_1", _D)
+_sp1 = str(_gm.daily(story, 0, _D))
+story.story_flags["unlocked_national_dex"] = True
+_post = {_gm.daily(story, n, _D + _dt.timedelta(days=k)) for n in range(6) for k in range(30)}
+_seen = _gm.look(g, __import__("random").Random(5), _D)
+story.story_flags.clear(); story.story_flags.update(_sv)
+check(all(sum(v.values()) == 100 and not set(v) - {"194", "400", "357", "195", "193", "114"} for v in _zp.values())
+      and _pre <= set(_gm.BEFORE) and {115, 352, 452} & _post and _post <= set(_gm.AFTER)
+      and sum(_adj.values()) == 100 and _adj.get(_sp1, 0) >= 10 and len(_seen) == _gm.LOOKS,
+      f"Great Marsh: each area's Pokemon of the day (a tenth of its grass) from Platinum's list, the wider one after the National Dex ({_sp1}, {sorted(_post)})")
+_obs = _TMJ["PASTORIA_CITY"]["rooms"]["observatory"]
+_bin = [b for b in _obs.get("barred") or [] if b.get("binoculars")]
+check(_bin and _bin[0]["tiles"] == [[2, 3], [6, 3], [10, 3]] and _bin[0]["on_bump"]["event"] == {"world": "great_marsh", "binoculars": True},
+      "Pastoria's Observatory: its three binoculars look over the Great Marsh")
+_t = town("PASTORIA_CITY", "SINNOH_ROUTE_212")
+_said = []
+_t.show_message = lambda ls, *a_, **k_: _said.append(list(ls))
+_t._go("observatory", None)
+_t.player = [2, 4]
+_t._step_tile(0, -1)
+check(getattr(_t, "room", None) == "observatory" and _said and _said[-1][0] == "You looked through the binoculars..." and len(_said[-1]) == _gm.LOOKS + 2,
+      f"...walk into one and you see today's marsh ({_said[-1][:3] if _said else None})")
+
+
 g.walk_towns = False
 print(f"##### {fails} failures")

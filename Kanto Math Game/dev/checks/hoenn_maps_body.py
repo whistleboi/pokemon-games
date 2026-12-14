@@ -1141,7 +1141,7 @@ check(type(_cs).__name__ == "PokeMartState" and "GREAT_BALL" in (_cs.stock or []
       f"Lilycove: 2F's clerk across the counter sells his own shelf (Poke Balls, medicine) ({type(_cs).__name__})")
 g.change_state(st)
 _shelves = {o.get("text"): o.get("stock") for r in _tm2["LILYCOVE_CITY"]["rooms"].values() for o in r.get("people", []) if isinstance(o, dict) and o.get("stock")}
-check(_shelves.get("Attack TM clerk") == [_htm("TM141"), _htm("TM166"), _htm("TM143"), _htm("TM163")] and "X_ATTACK" in _shelves.get("Battle clerk", [])
+check(_shelves.get("Attack TM clerk", [])[:3] == ["TM:FIRE-BLAST", "TM:THUNDER", "TM:BLIZZARD"] and "X_ATTACK" in _shelves.get("Battle clerk", [])
       and "CALCIUM" in _shelves.get("Vitamin clerk", [])
       and "LEMONADE" in _shelves.get("Rooftop stand", []) and "RED_POKEBLOCK" in _shelves.get("Contest clerk", []),
       f"Lilycove: each counter of the store sells its own kind of thing (2F travel and Trainer goods, 3F X items, 4F TMs, 5F Pokeblocks, rooftop drinks)")
@@ -1163,7 +1163,7 @@ _tmd = _tmsm.table(g)
 check([_tmd[k]["move"] for k in (_htm("TM141"), _htm("TM166"), _htm("TM143"))] == ["FIRE-BLAST", "THUNDER", "BLIZZARD"]
       and {_htm("TM141"), _htm("TM166"), _htm("TM143")} <= set(_tmsm.mart_stock(g, 8)) | _tmsm.owned(story)
       and _tmd[_htm("TM284")]["move"] == "FROST-BREATH",
-      "TMs: Fire Blast, Thunder, Blizzard at Lilycove's TM Corner (and every Mart by the League, 11-17); Frost Breath found in Shoal Cave")
+      "TMs: Fire Blast, Thunder, Blizzard at Lilycove's TM Corner; Frost Breath found in Shoal Cave")
 st._go("dept", "ROOM:dept_2"); frames(2)
 _loto = next(o for o in st.people.values() if isinstance(o, dict) and o.get("text") == "Loto clerk")
 _lp = ("MOOMOO_MILK", "PP_UP", "PP_MAX", "RARE_CANDY", "MASTER_BALL")   # (ORAS's draw, 12-13: the ticket's last digits
@@ -1950,6 +1950,9 @@ def _solve22(use_switches):
                 _seen.add((_n, _nf, _np)); _todo.append((_n, _nf, _np))
     return False
 check(_solve22(True) and not _solve22(False), "Mauville Gym: Wattson can only be reached by flipping the barriers with the switches")
+from src.world import phone as _ph22   # (no PokeNav call as you arrive: its text box would hold the step, G3 12-13)
+for _c in _ph22.STORY_CALLS:
+    story.story_flags[_c[2]] = True
 st = open_map("MAUVILLE_CITY", "HOENN_ROUTE_110")
 st._go("gym", ""); frames(2)
 _before = (4, 7) in st.barred
@@ -3606,5 +3609,53 @@ _tr = _fopts["Skitty fan"]["event"]["trade"]
 check(_tr == {"want": 300, "give": 52, "nickname": "MEOWOW"}, f"Frontier lounge: Isis trades her Meowth MEOWOW for a Skitty, as Emerald's ({_tr})")
 story.story_flags.clear(); story.story_flags.update(_f15); story.inventory.clear(); story.inventory.update(_i15)
 
+
+print("G2) ORAS's shops, the Maison's prizes and the tutors (gap cards 12-13)")
+from src.states.systems.mart import PokeMartState as _PM2
+from src.pokemon import tms as _tmsg
+_tmJ = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_badges0 = list(story.badges.get("HOENN", []))
+def _shelf(area, stock=None, badges=0):
+    story.current_area_key = area
+    story.badges["HOENN"] = ["B%d" % i for i in range(badges)]
+    _s = _PM2.__new__(_PM2); _s.game = g; _s.stock = stock; _s.tutor_sale = False
+    return _s._shop_items()
+_tmk = lambda mv: _tmsg.key_for_move(g, mv)
+_old = _shelf("OLDALE_TOWN")
+_mau8 = _shelf("MAUVILLE_CITY", badges=8)
+check("POKE_BALLS" in _old and "GREAT_BALL" not in _old and not any(_tmsg.is_tm(i) for i in _old)
+      and "GREAT_BALL" in _shelf("OLDALE_TOWN", badges=1) and "FULL_RESTORE" in _shelf("PETALBURG_CITY", badges=5),
+      f"Marts: ORAS's counter grows with your badges (Great Balls at 1, Full Restores at 5); no TMs on an ordinary Hoenn shelf ({_old})")
+check([i for i in _mau8 if _tmsg.is_tm(i)] == [_tmk(m) for m in ("VENOSHOCK", "AERIAL-ACE", "FACADE", "LOW-SWEEP", "CHARGE-BEAM", "BULLDOZE", "DRAGON-TAIL", "POWER-UP-PUNCH")],
+      f"Mauville's Mart: ORAS's eight TMs upstairs, and only those ({[i for i in _mau8 if _tmsg.is_tm(i)]})")
+check({"REPEAT_BALL", "TIMER_BALL", "NET_BALL"} <= set(_shelf("RUSTBORO_CITY")) and {"HEAL_BALL", "NEST_BALL", "LUXURY_BALL"} <= set(_shelf("VERDANTURF_TOWN"))
+      and {"QUICK_BALL", "DUSK_BALL", "DIVE_BALL"} <= set(_shelf("FALLARBOR_TOWN")) and "X_SP_DEF" in _shelf("SLATEPORT_CITY"),
+      "Marts: each town's second counter (Rustboro, Verdanturf, Fallarbor's balls; Slateport's X items)")
+_mkt = next(o for o in _area["SLATEPORT_CITY"]["explore_options"] if o.get("text") == "Market")
+_ms = _shelf("SLATEPORT_CITY", stock=_mkt["stock"])
+check(_mkt.get("action") == "SHOP" and _tmk("HONE-CLAWS") in _ms and "WAVE_INCENSE" in _ms and "HP_UP" in _ms,
+      f"Slateport Market: the TM, Incense and Energy Guru stalls ({len(_ms)} things)")
+_ak = next(o["stock"] for o in _tmJ["LILYCOVE_CITY"]["rooms"]["dept_4"]["people"] if isinstance(o, dict) and o.get("text") == "Attack TM clerk")
+check(_shelf("LILYCOVE_CITY", stock=_ak) == [_tmk(m) for m in ("FIRE-BLAST", "THUNDER", "BLIZZARD", "FOCUS-BLAST", "STONE-EDGE", "HYPER-BEAM", "GIGA-IMPACT")],
+      "Lilycove 4F: ORAS's seven attacking TMs")
+_bs, _bb = _bpl.stock(g, "oras_stats"), _bpl.stock(g, "oras_battle")
+check(len(_bs) == 22 and len(_bb) == 32 and dict(_bs).get("ABILITY_CAPSULE") == 200 and dict(_bb).get("ASSAULT_VEST") == 48,
+      f"the Maison's two prize counters at ORAS's prices ({len(_bs)} + {len(_bb)})")
+_mai = _tmJ["HOENN_BATTLE_FRONTIER"]["rooms"]["maison"]["people"]
+check("Maison prizes (stats)" in _mai and "Maison prizes (held items)" in _mai, "the Maison's lobby: its two prize attendants")
+def _tutor_at(key, room, move):
+    m = _tmJ[key]["rooms"][room] if room else _tmJ[key]
+    return any(isinstance(o, dict) and ((o.get("event") or {}).get("tutor") or {}).get("move") == move for o in m.get("people") or [])
+_where = {"SWAGGER": ("SLATEPORT_CITY", "fanclub"), "ROLLOUT": ("MAUVILLE_CITY", None), "FURY-CUTTER": ("VERDANTURF_TOWN", "center"),
+          "METRONOME": ("FALLARBOR_TOWN", "mart"), "MIMIC": ("LAVARIDGE_TOWN", "egg_house"), "SLEEP-TALK": ("FORTREE_CITY", None),
+          "SUBSTITUTE": ("LILYCOVE_CITY", "dept_roof"), "DYNAMIC-PUNCH": ("MOSSDEEP_CITY", None), "DOUBLE-EDGE": ("SOOTOPOLIS_CITY", "center"),
+          "DRACO-METEOR": ("SOOTOPOLIS_CITY", "old_trainer")}
+check(all(_tutor_at(k, r, mv) for mv, (k, r) in _where.items()),
+      f"Emerald's nine field tutors and ORAS's Draco Meteor tutor, each where their game has them ({[mv for mv, (k, r) in _where.items() if not _tutor_at(k, r, mv)]})")
+from src.pokemon import tutors as _tuts
+g.__dict__.pop("_tutor_cache", None)
+check(_tmk("SUBSTITUTE") in _tuts.tutor_tms(g, "HOENN") and _tmk("SUBSTITUTE") not in _shelf("LILYCOVE_CITY", stock=["TM:SUBSTITUTE"]),
+      "a tutor's TM is sold by the tutor, not the shops (Substitute)")
+story.badges["HOENN"] = _badges0
 story.story_flags.clear(); story.story_flags.update(_saved)
 print(f"##### {len(fails)} failures")

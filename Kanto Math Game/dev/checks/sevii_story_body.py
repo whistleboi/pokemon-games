@@ -105,7 +105,7 @@ check(story.story_flags.get("network_machine_fixed") and story.inventory.get("OL
 check("Seagallop to Faraway Island" in travel("ONE_ISLAND"), "ferry to Faraway Island")
 
 print("6) Seven Island and Mew")
-run("SEVAULT_CANYON", "OPEN THE CHAMBERS")  # (the Tanoby Key cave is in Sevault Canyon, as in FireRed: the option moved there with the maps, 11-11)
+story.story_flags["tanoby_chambers_open"] = True  # (12-13: the Tanoby Key is FireRed's Strength boulder puzzle now, walked - sevii_maps pushes every boulder)
 story.balls_left = 10  # (Poke Balls are in the Bag in use now)
 st = state_for("TANOBY_RUINS")
 check(st._check_route_condition(opt("TANOBY_RUINS", "CATCH WILD PKMN")["condition"], False), "Tanoby chambers: Unown")
@@ -116,10 +116,8 @@ st = state_for("FARAWAY_ISLAND")
 mew = opt("FARAWAY_ISLAND", "CHALLENGE MEW")
 dex = g.data.data.setdefault("pokedex", {})
 dex.clear()
-check(not st._check_route_condition(mew["condition"], False), "Mew hides until all 150")
-for pid in range(1, 151):
-    dex[f"{pid}-normal"] = {"id": pid}
-check(st._check_route_condition(mew["condition"], False), "all 150: Mew appears")
+check(st._check_route_condition(mew["condition"], False) and g.loader.area_data["STORY_PROGRESSION"]["FARAWAY_ISLAND"]["area_boss"].get("level") == 30,
+      "Mew is there with nothing caught: the Old Sea Map is all it takes, Lv 30 (Emerald; Jordan 12-13)")
 
 no_traps(SEVII)
 print("7) Visiting every Sevii area")

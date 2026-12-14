@@ -8,7 +8,8 @@ Radio Tower's quiz). Channels, as HGSS has them (our words):
   Lucky Channel      today's Loto Ticket number, for Felicity's Lottery Corner on the Radio Tower's 1F (src/world/lottery.py)
   Hoenn Sound /      after the National Pokedex: two Hoenn or Sinnoh Pokemon join an area's wild Pokemon while it plays
   Sinnoh Sound       (HGSS's own radio species for each place: the area's "radio_sounds", from the game file)
-  Poke Flute         in Kanto: the Poke Flute's tune (it wakes a sleeping Pokemon in the games)
+  Poke Flute         in Kanto, with the EXPN Card (Lavender's Radio Tower, once the Power Plant runs again): the Poke
+                     Flute's tune; played beside a sleeping Snorlax it wakes it, as in HGSS (flute_playing; Kanto G6)
   ?????              in the Ruins of Alph: the Unown's strange signal
   Team Rocket        during the Radio Tower takeover: their broadcast
 The Lucky Channel came in 12-13 (Jordan: "build it like canon"; it was left out 11-15). The tuned station: story_flags["radio_station"]."""
@@ -43,7 +44,7 @@ def channels(game):
            ("lucky", "LUCKY CHANNEL")]
     if story.story_flags.get("unlocked_national_dex"):
         out += [("hoenn", "HOENN SOUND"), ("sinnoh", "SINNOH SOUND")]
-    if region == "KANTO":
+    if region == "KANTO" and story.inventory.get("EXPN_CARD", 0) > 0:
         out.append(("flute", "POKE FLUTE"))
     if area == "RUINS_OF_ALPH":
         out.append(("unown", "?????"))
@@ -110,6 +111,12 @@ def _talk(game):
     name = str((game.loader.fetch_specific(sp) or {}).get("name", "a Pokemon")).title()
     return ["Mary: It's Pokemon Talk with Professor Oak!", f"Prof. Oak: Today's Pokemon is {name}. You can find it on {where}!",
             "Mary: Thanks, Professor! See you next time!"]
+
+
+def flute_playing(story):
+    """The Poke Flute channel is on (Kanto, with the EXPN Card): it wakes a sleeping Snorlax as the flute does (HGSS)."""
+    return (story.story_flags.get("radio_station") == "flute" and has_radio(story)
+            and story.inventory.get("EXPN_CARD", 0) > 0)
 
 
 def encounter_effect(story):
