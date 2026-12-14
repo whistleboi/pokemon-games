@@ -2985,6 +2985,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             _worn = _meals.on_step(self.game)
             if _worn:
                 self.say([_worn])
+            from src.world import pokewalker as _pw   # (a Pokemon on a Pokewalker Stroll walks with you, 12-14)
+            _pw.on_step(self.game)
             if getattr(self, "safari", None) and self.safari["steps"] > 0:
                 self.safari["steps"] -= 1
             from src.world import funfest as _ff

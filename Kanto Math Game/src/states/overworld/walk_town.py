@@ -1528,6 +1528,8 @@ class WalkTownState(TownWalkUps, CityState):
         _worn = _meals.on_step(self.game)
         if _worn:
             self.flash(_worn, 150)
+        from src.world import pokewalker as _pw   # (a Pokemon on a Pokewalker Stroll walks with you, 12-14)
+        _pw.on_step(self.game)
         from src.world import funfest as _ff
         _ffl = _ff.on_town_step(self)   # (a Funfest Mission's timer runs out in town too, 12-13)
         if _ffl:
