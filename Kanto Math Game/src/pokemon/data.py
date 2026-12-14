@@ -93,6 +93,11 @@ class Pokemon:
         # Individual values (0-31) like the games; they make each Pokemon's stats a little different.
         self.ivs = {k: random.randint(0, 31) for k in self.IV_KEYS}
         self.floor_ivs()
+        # Its nature (12-13, src/pokemon/natures.py): one of the games' 25, from its species and genes - nothing more
+        # drawn from random. A Mint (self.mint) changes how its stats grow, not the nature itself.
+        from src.pokemon import natures as _natures
+        self.nature = _natures.roll(self.id, self.ivs)
+        self.mint = None
         self.status = None        # burn, paralysis, poison, sleep or freeze
         self.sleep_turns = 0
         self.moves = []           # up to four move names (filled from its learnset when needed)
@@ -328,10 +333,9 @@ class Pokemon:
         """The actual stat at a level, as in the games: floor((2 x Base + IV + EV/4) x Lv / 100) + 5."""
         lv = self.level if level is None else level
         value = int((2 * self.get_stat(stat_name) + self.iv(stat_name) + self.ev(stat_name) // 4) * lv / 100) + 5
-        if getattr(self, "mint", None):   # (a Mint's nature, Paldea 12-07: items.NATURE_STATS)
-            from src.pokemon import items as _items
-            value = int(value * _items.nature_mult(self, self.IV_ALIASES.get(stat_name.upper(), stat_name.upper())))
-        return value
+        from src.pokemon import natures as _natures   # (its nature, or the Mint it took: x1.1 / x0.9 - natures.py)
+        m = _natures.mult(self, self.IV_ALIASES.get(stat_name.upper(), stat_name.upper()))
+        return int(value * m) if m != 1.0 else value
 
     def cure_status(self):
         """Clear burn/paralysis/poison/sleep/freeze (Pokemon Center, whiteout, Full Heal)."""
