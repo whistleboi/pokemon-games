@@ -11,6 +11,7 @@ your hands and lap. Where you sit and what is over you: SEATS, per ride and per 
 Which ride, by what you're doing (active()):
 - Hisui: on the water Basculegion (hi_ride_basculegion); in the wild areas the land ride the Celestica Flute picked
   (src/world/hisui_rides.current: Wyrdeer till you pick, Ursaluna, Sneasler, or on foot); towns on foot.
+- Orange: on the water Lapras, once it joins you (Jordan 12-13: no HM Surf there).
 - Alola: on the water Lapras (the Lapras Paddle), or Sharpedo while you run (al_ride_sharpedo); on the routes Tauros
   while you run (al_ride_tauros); Mudsdale on Route 12's rough ground (al_ride_mudsdale, the map's "ride_ground").
 - Paldea: Koraidon / Miraidon (src/world/paldea_rides.py; DarkusShadow's riding poses, 12-12): out in the wild while you run,
@@ -212,6 +213,8 @@ def active(state):
             return name + "_water"
         outdoors = _area(state).get("area_type") == "wild_route" and str(_area(state).get("battle_type") or "") != "cave"
         return name if paldea_rides.air(state) or (outdoors and _running()) else None
+    if region == "ORANGE":   # (12-13, Jordan's card: Lapras carries you over the sea, as in 5.7 and the anime)
+        return "lapras" if water and _flag(story, "orange_got_lapras") else None
     if region == "ALOLA":
         if water:
             if _running() and _flag(story, "al_ride_sharpedo"):
