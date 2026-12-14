@@ -1588,6 +1588,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             if paldea_raids.pay(self, self.on_flee_complete):
                 return
         self._level_cap_restore()
+        __import__("src.world.frontier_rules", fromlist=["pick"]).rental_restore(self)   # (ran from the Battle Pike's wild Pokemon: your whole team back)
         self._settle_xp()
         pygame.event.clear()
 

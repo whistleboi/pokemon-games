@@ -240,6 +240,11 @@ class RouteEncounters:
             trainer_idx = available[0]
 
         trainer_info = _cast_trainer(self.game, trainer_pool[trainer_idx])
+        _fw = (trainer_info.get("facility") or {}).get("world") if isinstance(trainer_info.get("facility"), dict) else None
+        if _fw:   # (a facility Trainer whose team its module makes when you meet them: trainer_info - the Battle Pyramid's)
+            _fm = __import__("importlib").import_module("src.world." + str(_fw))
+            if hasattr(_fm, "trainer_info"):
+                trainer_info = _fm.trainer_info(self.game, trainer_info)
         if not info:   # (a registered phone trainer met again: its stronger team from the games; src/world/phone.py)
             from src.world import phone as _phone
             trainer_info = _phone.rematch_info(self.game, self.game.story_manager.current_area_key, trainer_idx, trainer_info)
@@ -837,6 +842,9 @@ class RouteEncounters:
         """A Battle Frontier facility's attendant: the streak's next battle (src/world/frontier.py)."""
         from src.world import frontier
         fac = item.get("facility")
+        if fac == "pyramid":   # (Emerald's Battle Pyramid: walked, its own module - Hoenn G8c)
+            from src.world import battle_pyramid
+            return battle_pyramid.start(self)
         problem = frontier.rule_problem(self.game, fac)   # (a facility's entry rule: Orre's 2-on-2, Little Cup)
         if problem:
             (self.say if hasattr(self, "say") else self.show_dialogue)(problem, lambda: None)
@@ -851,6 +859,13 @@ class RouteEncounters:
                     self._factory_asked = False
             if frontier_rules.counter(self, self.game, fac, _on):
                 return
+        if frontier._is_pike(fac):   # (the Battle Pike: three paths, a room's event; no healing in between - frontier_rules.py)
+            from src.world import frontier_rules
+            say = self.say if hasattr(self, "say") else self.show_dialogue
+            fight = lambda info: (self.hide_menu_buttons(), self.trigger_trainer_battle(info=info, frontier=fac))
+            room = lambda: frontier_rules.pike_counter(self, self.game, fac, fight, lambda mon: frontier_rules.pike_wild_battle(self, fac, mon))
+            intro = frontier.intro_lines(self.game, fac)
+            return say(intro, room) if intro else room()
         frontier.heal(self.game)
         info = frontier.next_trainer(self.game, fac)
 
