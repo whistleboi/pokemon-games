@@ -42,7 +42,7 @@ class JournalState(GameState):
         self.btn_back = CommandButton((16, 14, 140, 56), "BACK", f["button"], self.go_back, bg_color=theme.BACK,
                                       autosize=False)
         from src.states.systems import pda
-        tabs = [(t, t) for t in TABS] + [(k, label) for k, label in pda.TABS if k != "journal"]
+        tabs = [(t, t) for t in TABS] + [(k, label) for k, label in pda.tabs(game) if k != "journal"]
         x = game.width - 24
         for key, label in reversed(tabs):
             w = max(120, f["label"].size(label)[0] + 30)

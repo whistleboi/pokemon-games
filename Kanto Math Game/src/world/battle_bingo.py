@@ -9,7 +9,7 @@ cleared by knocking its Pokemon out in a single battle, or with a Master Ball (a
 joins with 2 EP. A lost battle keeps its EP spent and the panel stays. Each line of four (rows, columns, diagonals: ten)
 gives the Pokemon that finished it 1 EP. The card ends when nobody has EP, every panel is cleared, or you stop.
 
-Pay (money, for XD's Poke Coupons): the tier's rate per line, a full card's bonus for EP and Master Balls left, and the
+Pay (Poke Coupons, src/world/orre_coupons.py; G5b): the tier's rate per line, a full card's bonus for EP and Master Balls left, and the
 card's item the first time it's cleared. Novice cards are open at first; Regular once every Novice card is cleared, Expert
 after Regular, Extra after Expert; the Special Bonsly Card once Bonsly is home (xd_bonsly_home). Not built: 1-Panel Mode.
 
@@ -20,8 +20,9 @@ KEY = "_bingo"
 COST = 500
 BINGO_LEVEL = 30
 MB, EP1, EP2 = "MB", "EP1", "EP2"
-TIERS = {"NOVICE": (40, "ETHER", 2), "REGULAR": (90, "MAX_ETHER", 1), "EXPERT": (180, "ELIXIR", 1),
-         "EXTRA": (500, "MAX_ELIXIR", 1), "SPECIAL": (90, "MAX_REVIVE", 1)}   # (per line; first clear's item, how many)
+TIERS = {"NOVICE": (20, "ETHER", 2), "REGULAR": (40, "MAX_ETHER", 1), "EXPERT": (80, "ELIXIR", 1),
+         "EXTRA": (200, "MAX_ELIXIR", 1), "SPECIAL": (40, "MAX_REVIVE", 1)}   # (coupons per line, ten lines = the page's low band;
+                                                                              #  first clear's item, how many)
 ORDER = ("NOVICE", "REGULAR", "EXPERT", "EXTRA")
 
 
@@ -180,8 +181,9 @@ def payout(game, r):
             story.add_item(item, n)
             from src.pokemon import forms
             out.append(f"{getattr(game, 'player_name', 'You')} received {n} {forms.item_label(item).upper()}{'S' if n > 1 else ''}!")
-    story.money += pay
-    out.append(f"You earned ${pay}.")
+    from src.world import orre_coupons
+    orre_coupons.add(story, pay)
+    out.append(f"You earned {pay:,} Poke Coupons.")
     story.story_flags.pop(KEY, None)
     return out
 

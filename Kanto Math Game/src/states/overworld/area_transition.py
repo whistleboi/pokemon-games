@@ -243,7 +243,8 @@ class AreaTransitionState(GameState):
             if self.game.story_manager.autosave:
                 autosave(self.game)
             # A trip: the Day Care counts towards an Egg, Eggs in the party towards hatching (11-03).
-            from src.pokemon import breeding
+            from src.pokemon import breeding, pokerus
+            pokerus.tick(self.game)   # (the party's Pokerus: cured once its days are up - 12-13)
             ready, news = breeding.on_travel(self.game)
             if ready is not None:
                 from src.states.systems import EvolutionState

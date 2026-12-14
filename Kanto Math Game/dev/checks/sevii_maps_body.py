@@ -187,7 +187,7 @@ check(_opt["event"]["gift_item"] == {"HM_ROCK_SMASH": 1}, "...the Ember Spa's ol
 # buildings on routes (the engine's rooms-on-routes): in at the door you stand in the room, its person is there to talk to,
 # no wild Pokemon indoors, out by the mat you stand below the door
 for _a, _came, _door, _who in (("KINDLE_ROAD", "ONE_ISLAND", (15, 58), "EMBER SPA"), ("CAPE_BRINK", "TWO_ISLAND", (12, 16), "VISIT THE MOVE TUTOR"),
-                               ("RESORT_GORGEOUS", "WATER_LABYRINTH", (39, 8), "SELPHY'S VILLA"), ("SEVAULT_CANYON", "CANYON_ENTRANCE", (7, 17), "OPEN THE CHAMBERS")):
+                               ("RESORT_GORGEOUS", "WATER_LABYRINTH", (39, 8), "SELPHY'S VILLA")):
     for _k in ("got_rock_smash_sevii", "visited_resort_gorgeous", "tanoby_chambers_open"):
         story.story_flags.pop(_k, None)
     story.story_flags["rescued_selphy"] = story.story_flags["selphy_home"] = True   # (11-17: Lady Selphy is in her villa once she's home from the Lost Cave, FireRed)
@@ -205,6 +205,125 @@ for _a, _came, _door, _who in (("KINDLE_ROAD", "ONE_ISLAND", (15, 58), "EMBER SP
           and _door in reach(f, tuple(p.run.player)),
           f"{_a}: through the door at {_door} you stand in its room (floor {_j}); {_who} is there to walk up to, no wild Pokemon indoors ({len(_wild)}); its mat leads back out below the door ({_back})")
     p.run.jump_floor(_j, (_x, _y)); p.draw(); p.run.jump_floor(0, (_door[0], _door[1] + 1))
+# (G4/G5 12-13, Jordan: the Tanoby Key is FireRed's Strength puzzle - seven boulders onto seven switches, no number lock)
+for _k in ["tanoby_chambers_open"] + [f"tanoby_key_{i}" for i in range(1, 8)]:
+    story.story_flags.pop(_k, None)
+story.inventory["HM_STRENGTH"] = 1
+_tk_badges = {k: list(v) for k, v in story.badges.items()}
+story.badges.setdefault("KANTO", []).append("RAINBOW")   # (Strength on the map: FireRed's Rainbow Badge)
+p = route("SEVAULT_CANYON", "CANYON_ENTRANCE")
+_v = str(p.run.floor.exits.get((7, 17), ""))
+_j = int(_v.split(":")[1]) if _v.startswith("WARP:") else 0
+p.run.jump_floor(_j, (7, 13)); frames(p, 2)
+f = p.run.floor
+_bx = sorted(t for t, v in f.decor.items() if str(v).startswith("box:"))
+check(_j >= 1 and _bx == sorted([(6, 6), (7, 6), (8, 6), (6, 9), (8, 9), (6, 10), (8, 10)]) and not [m for m in f.movers if m.kind == "figure"],
+      f"the Tanoby Key: FireRed's room with its seven Strength boulders, no number-lock person ({_bx})")
+
+
+def _tk_say(n=200):
+    for _ in range(n):
+        st = g.current_state
+        if getattr(st, "dialogue_box", None) is not None and st.dialogue_box.visible:
+            st.dialogue_box.advance()
+        st.update(); st.draw()
+
+
+_tk_bad = []
+def _tk_push(b, d, times=1):
+    for _ in range(times):
+        f = p.run.floor
+        stand = (b[0] - d[0], b[1] - d[1])
+        if stand not in reach(f, tuple(p.run.player)):
+            _tk_bad.append((b, d, tuple(p.run.player)))
+        p.run.player = stand; p.anim = 0; p.walk_goal = None
+        p.step(*d); _tk_say(40)
+        b = (b[0] + d[0], b[1] + d[1])
+
+
+U, Dn, L, R = (0, -1), (0, 1), (-1, 0), (1, 0)
+_tk_push((7, 6), U, 3)                    # (the middle one up to (7,3): the way round to the right opens)
+_tk_push((8, 6), L)                       # (from (9,6): the right one back into the middle)
+_tk_push((7, 6), U, 2); _tk_push((7, 4), L, 3)   # (up, then along to the far-left switch)
+_tk_push((6, 6), R); _tk_push((7, 6), U, 2); _tk_push((7, 4), R, 3)   # (the left one round to the far-right switch)
+_tk_push((7, 3), U)                       # (the top switch)
+_tk_push((6, 10), L); _tk_push((6, 9), U, 3); _tk_push((6, 6), L)   # (the lower boulders: onto the middle switches...)
+_tk_push((8, 10), R); _tk_push((8, 9), U, 3); _tk_push((8, 6), R)
+_tk_push((5, 10), U, 2); _tk_push((9, 10), U, 2)   # (...and the two below them)
+check(all(story.story_flags.get(f"tanoby_key_{i}") for i in range(1, 8)) and not _tk_bad,
+      f"...with Strength, every boulder can be pushed onto a switch, each from a tile you can walk to ({_tk_bad[:2]})")
+p.run.player = (7, 9); p.anim = 0; p.step(0, 1); _tk_say(400)
+check(story.story_flags.get("tanoby_chambers_open"), "...all seven down: a rumble, and the Tanoby chambers open")
+p.draw(); pygame.image.save(g.screen, "dev/checks/out/sevii_tanoby_key.png")
+story.inventory.pop("HM_STRENGTH", None)
+p = route("SEVAULT_CANYON", "SEVEN_ISLAND")
+p.run.jump_floor(_j, (7, 13)); frames(p, 2)
+check(sorted(t for t, v in p.run.floor.decor.items() if str(v).startswith("box:")) == _bx,
+      "...come back into the canyon and the boulders are back where they began (FireRed: a stuck one is never for good)")
+p.run.player = (7, 12); p.anim = 0; p.step(0, -1)
+p.run.player = (6, 7); p.anim = 0; p.step(0, -1); _tk_say(60)
+check(p.run.floor.decor.get((6, 6), "").startswith("box:"), "...and without Strength a boulder won't move")
+for _k in [f"tanoby_key_{i}" for i in range(1, 8)]:
+    story.story_flags.pop(_k, None)
+story.badges.clear(); story.badges.update(_tk_badges)
+
+# (G5 12-13, Jordan: Birth Island's triangle, FireRed's - catch it ten times within its steps, then Deoxys, Lv 30)
+from collections import deque as _dq
+from src.world import deoxys_triangle as _dt
+
+
+def _bi_say(n=60):
+    for _ in range(n):
+        st = g.current_state
+        if getattr(st, "dialogue_box", None) is not None and st.dialogue_box.visible:
+            st.dialogue_box.advance()
+        st.update(); st.draw()
+
+
+def _bi_walk(p, goal):
+    f = p.run.floor; start = tuple(p.run.player)
+    prev = {start: None}; q = _dq([start])
+    while q:
+        c = q.popleft()
+        if c == goal:
+            break
+        for d in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            n = (c[0] + d[0], c[1] + d[1])
+            if n not in prev and f.walkable(*n) and f.mover_at(*n) is None:
+                prev[n] = c; q.append(n)
+    path, c = [], goal
+    while c and c != start:
+        path.append(c); c = prev.get(c)
+    for t in reversed(path):
+        cur = tuple(p.run.player); p.step(t[0] - cur[0], t[1] - cur[1])
+        for _ in range(12):
+            p.update()
+    return tuple(p.run.player) == goal
+
+
+story.story_flags.pop("birth_island_deoxys", None)
+p = route("BIRTH_ISLAND", "ONE_ISLAND"); p.run.jump_floor(0, (15, 18)); frames(p, 3)
+_bt = lambda: next((m for m in p.run.floor.movers if m.kind == "figure" and (m.payload or {}).get("text") == "SEEK DEOXYS"), None)
+check(_bt() is not None and (_bt().x, _bt().y) == (15, 12), "Birth Island: FireRed's triangle in the middle of the island (15, 12)")
+_stand = [(15, 13), (12, 14), (15, 9), (19, 13), (13, 11), (17, 11), (15, 13), (12, 14), (18, 14), (15, 14), (15, 11)]
+_bi_log, _bb = [], None
+for _i, _s in enumerate(_stand):
+    _m = _bt(); _t = (_m.x, _m.y); _s0 = p.steps
+    _ok = _bi_walk(p, _s)
+    p.step(_t[0] - _s[0], _t[1] - _s[1]); _bi_say()
+    _bi_log.append((_t, p.steps - _s0, _ok, _dt.level(p)))
+    if type(g.current_state).__name__ != "DungeonState":
+        _bb = getattr(g.current_state, "opponent_pokemon", None)
+        break
+check([l[0] for l in _bi_log] == _dt.SPOTS and all(l[2] for l in _bi_log) and [l[3] for l in _bi_log[:-1]] == list(range(1, 11)),
+      f"...touch it and it turns up at FireRed's next spot, ten times, each within its steps ({[(l[0], l[1]) for l in _bi_log]})")
+check(_bb is not None and (_bb.id, _bb.level) == (386, 30), f"...at its last spot, Deoxys: Lv 30 ({getattr(_bb, 'id', None)}, {getattr(_bb, 'level', None)})")
+p = route("BIRTH_ISLAND", "ONE_ISLAND"); p.run.jump_floor(0, (15, 18)); frames(p, 3)
+_bi_walk(p, (15, 13)); p.step(0, -1); _bi_say()
+_bi_walk(p, (15, 9)); _bi_walk(p, (12, 14)); p.step(-1, 0); _bi_say()   # (the long way round: too many steps)
+check(_dt.level(p) == 0 and (_bt().x, _bt().y) == (15, 12), f"...take too many steps and it's back where it began ({(_bt().x, _bt().y)})")
+p.draw(); pygame.image.save(g.screen, "dev/checks/out/sevii_birth_triangle.png")
+
 # the harbours: inside, the sailor on the pier offers the boats the door used to
 for _a, _d in (("ONE_ISLAND", (12, 18)), ("TWO_ISLAND", (10, 8)), ("THREE_ISLAND", (12, 53)), ("FOUR_ISLAND", (10, 28)), ("FIVE_ISLAND", (12, 14)), ("SIX_ISLAND", (11, 23)), ("SEVEN_ISLAND", (64, 53))):
     t = town(_a, "NOWHERE")
@@ -298,6 +417,26 @@ _mew = [t for k, t in f1.spots.items() if "MEW" in k.upper() or "PINK" in k.uppe
 check((22, 7) in _got0 and (23, 7) in _got0 and (3, 33) in _got0 and (f1.w, f1.h) == (29, 26) and len(_mew) >= 1
       and all(any((t[0] + dx, t[1] + dy) in _got1 for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))) for t in _mew),
       f"Faraway Island: from the pier {p.run.player} you can walk up to the forest's way in (22-23, 7) and round to the sign; inside, to Mew at {_mew}")
+# (G5 12-13, Jordan: the Old Sea Map is all it takes - no 150 rule; Emerald's Mew, Lv 30, darting away from you in the grass)
+_fw = {k: story.story_flags.pop(k, None) for k in ("caught_mew", "FARAWAY_ISLAND_boss_defeated")}
+_dex = dict(g.data.data.setdefault("pokedex", {})); g.data.data["pokedex"].clear()
+_fp = route("FARAWAY_ISLAND", "ONE_ISLAND"); _fp.run.enter_floor(1); frames(_fp, 3)
+_fm = [m for m in _fp.run.floor.movers if m.kind == "figure" and (m.payload or {}).get("text") == "CHALLENGE MEW"]
+_ff = [(m.payload or {}).get("text") for m in _fp.run.floor.movers if m.kind == "figure"]
+_fb = None
+if _fm:
+    _fp.run.player = (_fm[0].x, _fm[0].y + 2); _fp.anim = 0
+    for _i in range(6):
+        _fp.step(0, -1); frames(_fp, 20)
+        if type(g.current_state).__name__ != "DungeonState":
+            _fb = getattr(g.current_state, "opponent_pokemon", None)
+            break
+check(_ff == ["CHALLENGE MEW"] and _fm and (MAPS["FARAWAY_ISLAND"]["floors"][1]["moves"].get("13,17") or {}).get("v") == "opposite" and _fb is not None
+      and (_fb.id, _fb.level) == (151, 30), f"...Mew is there with nothing caught (no 150 rule): walk into it and it's Mew, Lv 30 ({_ff}, {(getattr(_fb, 'id', None), getattr(_fb, 'level', None))})")
+g.change_state(_fp); g.data.data["pokedex"].update(_dex)
+for _k, _v in _fw.items():
+    if _v is not None:
+        story.story_flags[_k] = _v
 _land, _todo = {tuple(p.run.player)}, [tuple(p.run.player)]
 while _todo:  # (the same walk without Surf: the ponds are in the way)
     _x, _y = _todo.pop()

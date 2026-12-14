@@ -757,6 +757,13 @@ class BPShopState(PrizeCounterState):
         from src.world import battle_points as bpl
         self.message = bpl.buy(self.game, prize[1], prize[2])
 
+    def _wallet(self):
+        from src.world import battle_points as bpl
+        return f"{bpl.bp(self.story):,} BP"
+
+    def _price(self, cost):
+        return f"{cost} BP"
+
     def start(self):
         self.game.ui_manager.elements.clear()
         for b in (self.btn_back, self.btn_prev, self.btn_next):
@@ -768,7 +775,7 @@ class BPShopState(PrizeCounterState):
         accent = (70, 130, 196)
         theme.menu_background(screen, accent, self.title, self.game.assets.fonts["button"], title_x=176)
         f = self.game.assets.fonts
-        Utils.draw_text_outline(screen, f"{bpl.bp(self.story):,} BP", f["button"], (255, 255, 255),
+        Utils.draw_text_outline(screen, self._wallet(), f["button"], (255, 255, 255),
                                 self.game.width - 24, theme.HEADER_H // 2 - 4, align="right")
         mouse = pygame.mouse.get_pos()
         for rect, prize in self.cards:
@@ -776,7 +783,7 @@ class BPShopState(PrizeCounterState):
             img = self._image(prize)
             screen.blit(img, img.get_rect(center=(rect.centerx, rect.y + 44)))
             theme.shadow_text(screen, self._name(prize), f["caption"], rect.centerx, rect.y + 86, align="center")
-            theme.shadow_text(screen, f"{prize[2]} BP", f["caption"], rect.centerx, rect.y + 112, color=(50, 100, 170), align="center")
+            theme.shadow_text(screen, self._price(prize[2]), f["caption"], rect.centerx, rect.y + 112, color=(50, 100, 170), align="center")
         pages = max(1, (len(self.list) + self.PER_PAGE - 1) // self.PER_PAGE)
         if pages > 1:
             theme.shadow_text(screen, f"Page {self.page + 1} of {pages}", f["caption"], self.game.width // 2,
@@ -785,6 +792,26 @@ class BPShopState(PrizeCounterState):
         theme.draw_textbox(screen, bar)
         theme.shadow_text(screen, self.message, f["s_med"], bar.x + 32, bar.centery - f["s_med"].get_height() // 2)
         self.game.ui_manager.draw(screen)
+
+
+class CouponShopState(BPShopState):
+    """Mt. Battle's prize corner: items and TMs for Poke Coupons (src/world/orre_coupons.py; Orre G5b, 12-13)."""
+
+    def __init__(self, game, previous_state):
+        from src.world import orre_coupons as oc
+        super().__init__(game, previous_state, items=oc.stock(game), title="Mt. Battle Prize Corner")
+        self.message = "What would you like? Prizes are paid for in Poke Coupons."
+
+    def buy(self, prize):
+        from src.world import orre_coupons as oc
+        self.message = oc.buy(self.game, prize[1], prize[2])
+
+    def _wallet(self):
+        from src.world import orre_coupons as oc
+        return f"{oc.coupons(self.story):,} COUPONS"
+
+    def _price(self, cost):
+        return f"{cost:,} coupons"
 
 
 # ------------------------------------------------------------------------------------------ Scratch-Off

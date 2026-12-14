@@ -1255,8 +1255,7 @@ EVENTS = {
         "Somewhere far off, the rift core glows. Reach it before your time runs out - about ten minutes. The clock waits while you battle.",
         "A Rainbow donut of the rift's own taste buys you more time. Mind the tears in the streets!",
         "Reach the core for Rare Candy, and keep the star berries you find: they open the deeper rifts."]},
-    "slateport_market": {"lines": ["The Slateport Market is busy. Merchants call out their best deals.",
-                                   "Use the Shop to buy what you need."]},
+    # ("slateport_market", the old menu text, left 12-13: Hoenn G2's walkable ORAS market stalls took over)
     "captain_stern": {"lines": ["Captain Stern: Those are the Devon Parts? Wonderful!",
                                 "With these we can finish the submarine and explore the sea floor."],
                       "requires": ["oceanic_museum_cleared"], "fail": ["hoenn_museum_stern"],
