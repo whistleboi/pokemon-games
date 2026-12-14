@@ -1030,6 +1030,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                 out.append(self.STATUS_HELP[st])
         for mon in (self.player_pokemon, self.opponent_pokemon):   # (held Leftovers: a sixteenth of its HP back, while it's standing and hurt)
             out += self.held_end_of_turn(mon)
+            if hasattr(self, "_shadow_end_of_turn"):   # (Orre G6: Reverse Mode's chip, and going into it)
+                out += self._shadow_end_of_turn(mon)
         return out + self.held_after_action()  # (a berry, if the damage put it in a pinch)
 
     STATUS_HELP = {"burn": "A burn takes 1/16 of its HP at the end of every turn and weakens its physical moves.",
@@ -1179,6 +1181,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             crit = random.random() < base
         if self.vol(attacker).get("laser_focus"):
             crit = True
+        if not crit and getattr(self, "_hyper_rush", None) is attacker and random.random() < 0.9:
+            crit = True   # (Orre G6: Shadow Rush in Hyper Mode - a second 90% chance to crit, Colosseum)
         if no_crit or self.side(defender).get("lucky_chant"):
             crit = False
         # Stat stages (a critical hit ignores the attacker's drops and the defender's boosts).

@@ -136,6 +136,10 @@ def reachable(key, m):
                     if 0 <= land[0] < w and 0 <= land[1] < h and land not in seen and art[land[1]][land[0]] in OPEN:
                         seen.add(land)
                         todo.append(land)
+            lp = (m.get("leaps") or {}).get("%d,%d,%s" % (n[0], n[1], {(1, 0): "r", (-1, 0): "l", (0, 1): "d", (0, -1): "u"}[(dx, dy)]))
+            if lp and tuple(lp[:2]) not in seen:   # (a ramp taken its way: flung to its landing - Icirrus Gym, White 12-13)
+                seen.add(tuple(lp[:2]))
+                todo.append(tuple(lp[:2]))
             if 0 <= n[0] < w and 0 <= n[1] < h and n not in seen and (art[n[1]][n[0]] in OPEN or art[n[1]][n[0]] in "_()$027?'/"):  # (a ledge: crossed one way, near enough here; a waterfall: climbed with Waterfall; a crate: pushed aside; a Rock Climb wall)
                 seen.add(n)
                 todo.append(n)
