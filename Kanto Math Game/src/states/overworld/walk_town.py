@@ -2190,7 +2190,7 @@ class WalkTownState(TownWalkUps, CityState):
                     t = self._facing_tile()
                     _pk = __import__("src.world.pika_talk", fromlist=["at"]).at(self, t)
                     if _pk is not None:   # (Yellow: turn round to the rowdy Pikachu and it shows how it feels; Kanto G7)
-                        self.show_message(__import__("src.world.pika_talk", fromlist=["lines"]).lines(_pk))
+                        __import__("src.world.pika_talk", fromlist=["speak"]).speak(self, _pk)
                     elif t in self.signs:
                         self._read(t)
                     elif t in self._people():
@@ -2236,8 +2236,7 @@ class WalkTownState(TownWalkUps, CityState):
                         and __import__("src.world.pika_talk", fromlist=["at"]).at(self, goal) is not None:
                     self.walk_goal = None   # (a tap on the rowdy Pikachu beside you: turn to it and it answers - Yellow, Kanto G7)
                     self.facing = (goal[0] - self.player[0], goal[1] - self.player[1])
-                    self.show_message(__import__("src.world.pika_talk", fromlist=["lines"]).lines(
-                        __import__("src.world.pika_talk", fromlist=["at"]).at(self, goal)))
+                    __import__("src.world.pika_talk", fromlist=["speak"]).speak(self, __import__("src.world.pika_talk", fromlist=["at"]).at(self, goal))
                 elif abs(goal[0] - self.player[0]) + abs(goal[1] - self.player[1]) == 1:
                     self.walk_goal = None
                     self.step(goal[0] - self.player[0], goal[1] - self.player[1])
@@ -2740,6 +2739,8 @@ class WalkTownState(TownWalkUps, CityState):
             theme.draw_panel(screen, self.hover_bg_rect, radius=12, tab=False)
         if self.npc_active and self.npc_dialogue:
             self.npc_dialogue.draw(screen)
+        if getattr(self, "_pika_face", None):   # (Yellow's Pikachu: its face over its words, gone with them - src/world/pika_talk.py)
+            __import__("src.world.pika_talk", fromlist=["draw_face"]).draw_face(self, screen)
         self.game.ui_manager.draw(screen)
 
     def _draw_world(self, screen, view, fonts):
