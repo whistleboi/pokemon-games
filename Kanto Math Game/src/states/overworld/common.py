@@ -108,6 +108,49 @@ def _primo_quiz(state, lines, show):
     say(_resolve_lines(game, lines + [f"Primo: Quiz time! {q}"]), callback=lambda: state._create_hover_menu(opts, None))
 
 
+LOTO_PRIZES = {1: "MOOMOO_MILK", 2: "PP_UP", 3: "PP_MAX", 4: "RARE_CANDY", 5: "MASTER_BALL"}   # (ORAS's, by matching digits)
+
+
+def loto_ids(story):
+    """Every ID number among your Pokemon, party and boxes: a traded one's own ("ot_id"), else yours."""
+    mons = [p for p in list(story.player_team or []) + list(getattr(story, "pc_pokemon", None) or []) if p is not None]
+    return {int(getattr(p, "ot_id", None) or story.trainer_id) % 100000 for p in mons}
+
+
+def loto_match(ticket, ids):
+    """How many last digits of the ticket the best of these ID numbers matches (0-5)."""
+    best = 0
+    for i in ids:
+        n = 0
+        while n < 5 and (ticket // 10 ** n) % 10 == (i // 10 ** n) % 10:
+            n += 1
+        best = max(best, n)
+    return best
+
+
+def _loto_draw(game, spec):
+    """The Lottery Corner's draw (ORAS, Lilycove 1F): a ticket a day, its number against your Pokemon's ID numbers -
+    1 digit Moomoo Milk, 2 PP Up, 3 PP Max, 4 Rare Candy, all 5 the Master Ball. spec: {"key": the day's record}."""
+    import datetime as _dt
+    import random as _rnd
+    story = game.story_manager
+    key = (spec if isinstance(spec, dict) else {}).get("key", "loto_day")
+    today = _dt.date.today().isoformat()
+    if story.story_flags.get(key) == today:
+        return ["Loto clerk: You've drawn today's ticket already. Come back tomorrow!"]
+    story.story_flags[key] = today
+    ticket = _rnd.randint(0, 99999)
+    n = loto_match(ticket, loto_ids(story))
+    lines = [f"Loto clerk: Today's ticket is number {ticket:05d}! Let's see if it matches your Pokémon's ID numbers..."]
+    if not n:
+        return lines + ["Loto clerk: Oh, no digits match today. Please try again tomorrow!"]
+    item = LOTO_PRIZES[n]
+    story.inventory[item] = story.inventory.get(item, 0) + 1
+    from src.pokemon import forms as _forms
+    return lines + [f"Loto clerk: The last {n} digit{'s' if n > 1 else ''} match! Here's your prize!",
+                    f"{game.player_name} received the {_forms.item_label(item).upper()}!"]
+
+
 def _memories(game):
     """The lines the Memory Girl reads from your first Pokemon: where you met, the battles it won with you, the catches
     it was there for, its Contest ribbons (what our game keeps of a Pokemon's journey)."""
@@ -419,7 +462,7 @@ def _run_story_event(state, key, check, show):
         return
     if ev.get("name_rater"):   # (rename a Pokemon you caught: src/states/systems/name_rater.py, 11-18)
         from src.states.systems.name_rater import start as _rate
-        _rate(state, _resolve_lines(game, ev.get("lines") or []), show)
+        _rate(state, _resolve_lines(game, ev.get("lines") or []), show, own=ev.get("rater"))
         return
     if ev.get("quips"):   # (the out-of-work Move Reminder / Move Deleter: a different grumble each time; src/world/quips.py)
         from src.world import quips
@@ -770,6 +813,14 @@ def _run_story_event(state, key, check, show):
         game.data.mark_seen(new.id)
         game.data.add_pokemon(new)
         lines.append(f"{old.display_name} was traded for {new.display_name}!")
+    if ev.get("into_room"):   # (someone shows you into a room of this town: [room, x, y] - a Center 2F's link attendant, Orange 12-13)
+        from src.states.overworld import AreaTransitionState
+        _r, _x, _y = ev["into_room"]
+        _say_then(state, _resolve_lines(game, list(lines)), lambda: (
+            setattr(game, "walk_town_room", (story.current_area_key, _r)),
+            setattr(game, "walk_town_pos", (story.current_area_key, (int(_x), int(_y)), (0, -1))),
+            game.change_state(AreaTransitionState(game, story.current_area_key))))
+        return
     if isinstance(ev.get("elevator"), dict):  # (any store's lift: {"area", "floors": [[label, room], ...], "lift_at": [x, y]}:
         from src.states.systems.pick_list import PickListState   # Trovito Dept. Store's panel, Orange 5.7, 11-17)
         from src.states.overworld import AreaTransitionState
@@ -1044,17 +1095,33 @@ def _run_story_event(state, key, check, show):
         from src.pokemon import forms as _forms
         lines.append(f"{game.player_name} traded a POKE BALL for the {_forms.item_label(give).upper()}!")
     if ev.get("swap"):  # a trade of items (Route 124's Treasure Hunter: a Shard for its evolution stone), as often as you like
-        have = next((k for k in ev["swap"] if story.inventory.get(k, 0) > 0), None)
-        if have is None:
+        owned = [k for k in ev["swap"] if story.inventory.get(k, 0) > 0]   # (a list: several items for one - Violet's Shard
+        if not owned:                                                       #  trader, three Berries a Shard, HGSS; 12-13)
             show(_resolve_lines(game, ev.get("fail") or ["You don't have anything they want."]))
             return
-        give = ev["swap"][have]
-        story.inventory[have] -= 1
-        if story.inventory[have] <= 0:
-            story.inventory.pop(have, None)
-        story.inventory[give] = story.inventory.get(give, 0) + 1
         from src.pokemon import forms as _forms
-        lines.append(f"{game.player_name} traded the {_forms.item_label(have).upper()} for the {_forms.item_label(give).upper()}!")
+
+        def trade(have, head):
+            if have is None:
+                show(_resolve_lines(game, ev.get("cancel") or ["Come back any time!"]))
+                return
+            give = ev["swap"][have]
+            gives = list(give) if isinstance(give, (list, tuple)) else [give]
+            story.inventory[have] -= 1
+            if story.inventory[have] <= 0:
+                story.inventory.pop(have, None)
+            for it in gives:
+                story.inventory[it] = story.inventory.get(it, 0) + 1
+            got = ", ".join(_forms.item_label(it).upper() for it in gives)
+            show(head + [f"{game.player_name} traded the {_forms.item_label(have).upper()} for the {got}!"])
+        if len(owned) > 1 and ev.get("swap_pick"):   # (more than one kind to trade: which one? - the game's own menu)
+            from src.states.systems.pick_list import PickListState
+            head = list(lines)
+            game.change_state(PickListState(game, state, str(ev.get("swap_pick")), [(_forms.item_label(k).upper(), k) for k in owned],
+                                            lambda k: trade(k, head)))
+            return
+        trade(owned[0], lines)
+        return
     if ev.get("judge"):  # the Judge (ORAS's Battle Resort, now at the Frontier): your first Pokemon's potential, from its IVs
         lines += judge_lines(game)
     if ev.get("medal_rally"):  # Mr. Medal at a Pokemon Center: the Medals you've earned (B2W2; src/world/medals.py)
@@ -1090,6 +1157,8 @@ def _run_story_event(state, key, check, show):
         story.story_flags[dg["key"]] = {"day": today, "n": rec["n"] + 1}
         from src.pokemon import forms as _forms
         lines.append(f"{game.player_name} received the {_forms.item_label(item).upper()}!")
+    if ev.get("loto"):   # (the Lottery Corner, ORAS 12-13: one ticket a day; its last digits against your Pokemon's ID numbers)
+        lines += _loto_draw(game, ev["loto"])
     if ev.get("place") and hasattr(state, "player") and not hasattr(state, "run"):  # (in town: you stand there after: Lavaridge's hot springs)
         state.player = tuple(ev["place"])
         state.anim = 0

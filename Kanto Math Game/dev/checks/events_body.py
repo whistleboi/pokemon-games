@@ -101,6 +101,10 @@ for key, ev in story_events.EVENTS.items():
     if not area:
         continue
     flag = ev.get("flag")
+    if ev.get("stages"):   # (12-13: one person through the story - Rowan's Pokedex, then the Azure Flute: start from the
+        for _st in ev["stages"]:   #  first stage, so its lines, its flag and no repeat gift are checked as before)
+            story.story_flags.pop(_st.get("flag") or "", None)
+        flag = ev["stages"][0].get("flag")
     if flag:
         story.story_flags.pop(flag, None)
     team_before = len(story.player_team) + sum(1 for p in story.pc_pokemon if p)

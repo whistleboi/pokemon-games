@@ -975,11 +975,18 @@ EVENTS = {
         "gift_item": {"POTION": 5}, "flag": "got_oak_potions",
         "done": ["Professor Oak: Keep a Potion handy, and don't be afraid to rest at a Pokémon Center!"]},
     # ---------------- Sinnoh (Brilliant Diamond / Shining Pearl) ----------------
-    "professor_rowan": {
-        "lines": ["Professor Rowan: Hm. So you're the one who met me at Lake Verity.",
-                  "Your Pokemon looks happy with you. Then take this Pokedex.",
-                  "Record every Pokemon you meet. Sinnoh is wider than you think."],
-        "flag": "received_pokedex_sinnoh",
+    "professor_rowan": {"stages": [   # (12-13, Jordan: the Azure Flute from Rowan once the National Dex is unlocked and
+        #  Dialga, Palkia and Giratina are caught - it opens the stair to the Hall of Origin, Spear Pillar's summit)
+        {"lines": ["Professor Rowan: Hm. So you're the one who met me at Lake Verity.",
+                   "Your Pokemon looks happy with you. Then take this Pokedex.",
+                   "Record every Pokemon you meet. Sinnoh is wider than you think."],
+         "flag": "received_pokedex_sinnoh"},
+        {"ready": ["unlocked_national_dex", "caught_range:483-484", "caught_range:487-487"],
+         "lines": ["Professor Rowan: Dialga, Palkia and Giratina... all three, with you. Remarkable.",
+                   "There is one more legend. The myths say it shaped the universe, and that a flute calls it.",
+                   "This came to me from a colleague's dig - an ancient flute, blue as the sky. Take it.",
+                   "Play it at the top of Spear Pillar. Whatever answers... I would hear of it."],
+         "gift_item": {"AZURE_FLUTE": 1}, "flag": "sinnoh_azure_flute"}],
         "done": ["Professor Rowan: Fill that Pokedex! Every page is a lesson."]},
     "rowan_assistant": {
         "lines": ["Dawn: The Professor asked me to show you how to catch Pokemon.",
@@ -1311,7 +1318,7 @@ EVENTS.update({
                                     "Bryony: Let's take this one on two versus one. We must improve our chances of winning.",
                                     "{rival_name}: Sorry I'm late! Can you help me fight them, neighbour?"],
                           "done": ["Celosia: Enough already!"], "battle": {
-        "name": "Team Flare Celosia", "class": "FLARE_ADMIN", "sprite": "flare_admin.png", "team": [310], "levels": [41],
+        "name": "Team Flare Celosia", "class": "FLARE_ADMIN", "sprite": "da_celosia.png", "team": [310], "levels": [41],
         "movesets": {"310": ["SPARK", "THUNDER-FANG", "BITE", "ODOR-SLEUTH"]}, "rewards": {"balls": 6}, "is_boss_battle": True,
         "battle_options": {"double": True,
                            "partner": {"name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}", "team": [678, 359, 655],

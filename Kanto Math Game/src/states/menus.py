@@ -717,9 +717,16 @@ def region_opening_state(game, region):
         game.walk_town_room = (cfg.get("start_area"), room[0])
     arrive = lambda: AreaTransitionState(game, cfg.get("start_area"),
                                          initial_message=text if isinstance(text, list) else [text])
+    from src.states import orange_start as _os
+    if _os.needs_choice(game, region):  # (Orange 12-13, Jordan: start at home in Pallet - Oak, Pikachu, the blimp - or on Valencia)
+        return _os.OrangeStartState(game, arrive)
     if hoenn.needs_choice(story):  # Omega Ruby or Alpha Sapphire comes first
         from src.states.hoenn import HoennVersionState
         return HoennVersionState(game, arrive)
+    from src.world import sinnoh_version as _sv
+    if _sv.needs_choice(story):  # Platinum's story, shown (Jordan 12-13: the three covers, Platinum lit, OK)
+        from src.states.sinnoh import SinnohVersionState
+        return SinnohVersionState(game, arrive)
     from src.world import unova_version as _uv
     if _uv.needs_choice(story):  # Black 2 or White 2 comes first (Jordan 11-20: "like in Hoenn")
         from src.states.unova import UnovaVersionState

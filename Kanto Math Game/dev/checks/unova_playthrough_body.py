@@ -1007,6 +1007,8 @@ def marker(st):
             st._npc_tick()
     st._guide_key = None
     st._step_key = None
+    st.__dict__.pop("_guide_hits", None)   # (and its last answers by key: on the same tile in the same second it gave back the
+    #                                        marker from before a lily pad's ride began - Humilau Gym's pad 7, 12-13)
     try:
         return st._guide_spot()
     except Exception:

@@ -18,7 +18,7 @@ class JournalState(GameState):
     """A list at the left (the tab's arcs and chapters, errands or feats), the row picked in full at the right (its
     page, GUIDE ME), the mission being guided in the bar at the bottom."""
 
-    ROWS = 7  # list rows on show
+    ROWS = 11  # list rows on show (the P*DA's: 7)
 
     def __init__(self, game, previous_state, tab=None):
         super().__init__(game)
@@ -30,28 +30,27 @@ class JournalState(GameState):
 
         f = game.assets.fonts
         H = theme.HEADER_H
-        self.btn_back = CommandButton((16, 14, 140, 56), "BACK", f["button"], self.go_back, bg_color=theme.BACK,
-                                      autosize=False)
         self.tab_buttons = {}
         # Orre: the book is the P*DA (its look, plus MAIL / SNAG LIST / MONITOR: src/states/systems/pda.py; Orre batch 8d)
         self.pda = str(game.story_manager.get_current_region() or "").upper() == "ORRE"
         self.pda_scroll = 0
-        if self.pda:
-            from src.states.systems import pda
-            tabs = [(t, t) for t in TABS] + [(k, label) for k, label in pda.TABS if k != "journal"]
-            x = game.width - 24
-            for key, label in reversed(tabs):
-                w = max(120, f["label"].size(label)[0] + 30)
-                x -= w
-                self.tab_buttons[key] = CommandButton((x, 18, w - 8, 48), label, f["label"], (lambda k=key: self.set_tab(k)),
-                                                      bg_color=pda.ACCENT, autosize=False)
-                x -= 4
-            self.tab_buttons = dict(reversed(list(self.tab_buttons.items())))   # (left to right)
-        else:
-            for i, name in enumerate(TABS):
-                x = game.width - 24 - (len(TABS) - i) * 158
-                self.tab_buttons[name] = CommandButton((x, 14, 150, 56), name, f["button"], lambda n=name: self.set_tab(n),
-                                                       bg_color=theme.TAB_OFF, autosize=False)
+        if not self.pda:   # the leather notebook (Jordan's pick of the mockups, 12-13: src/ui/book.py)
+            self._book_layout(game)
+            self._build_rows()
+            return
+        self.ROWS = 7
+        self.btn_back = CommandButton((16, 14, 140, 56), "BACK", f["button"], self.go_back, bg_color=theme.BACK,
+                                      autosize=False)
+        from src.states.systems import pda
+        tabs = [(t, t) for t in TABS] + [(k, label) for k, label in pda.TABS if k != "journal"]
+        x = game.width - 24
+        for key, label in reversed(tabs):
+            w = max(120, f["label"].size(label)[0] + 30)
+            x -= w
+            self.tab_buttons[key] = CommandButton((x, 18, w - 8, 48), label, f["label"], (lambda k=key: self.set_tab(k)),
+                                                  bg_color=pda.ACCENT, autosize=False)
+            x -= 4
+        self.tab_buttons = dict(reversed(list(self.tab_buttons.items())))   # (left to right)
         self.bar_rect = pygame.Rect(16, game.height - 86, game.width - 32, 78)
         top = H + 16
         self.list_rect = pygame.Rect(24, top, 470, self.bar_rect.top - 12 - top)
@@ -67,6 +66,26 @@ class JournalState(GameState):
                                        self.toggle_guide, bg_color=theme.RUN, autosize=False)
         self.guide_buttons = [self.btn_guide]
         self._build_rows()
+
+    def _book_layout(self, game):
+        from src.ui import book
+        self.book_rect = pygame.Rect(60, 30, 1060, 612)
+        self.list_rect = pygame.Rect(90, 52, 490, 568)     # the left page
+        self.detail_rect = pygame.Rect(600, 52, 490, 568)  # the right page
+        self.bar_rect = pygame.Rect(150, 664, 940, 44)     # the note along the bottom
+        self.cover = book.COVERS.get(str(game.story_manager.get_current_region() or "").upper(), book.COVERS["KANTO"])
+        self.btn_back = book.CloseButton(pygame.Rect(game.width - 136, 12, 124, 44), game, self.go_back)
+        for i, name in enumerate(TABS):
+            self.tab_buttons[name] = book.TabButton(pygame.Rect(1120, 96 + i * 76, 150, 62), name, game,
+                                                    lambda n=name: self.set_tab(n), book.TABS[name])
+        lp, d = self.list_rect, self.detail_rect
+        self.btn_up = book.PageButton(pygame.Rect(lp.x + 34, lp.bottom - 58, 130, 44), "Earlier", game,
+                                      lambda: self.scroll(-self.ROWS + 1), book.MUTED, -1)
+        self.btn_down = book.PageButton(pygame.Rect(lp.right - 40 - 130, lp.bottom - 58, 130, 44), "Later", game,
+                                        lambda: self.scroll(self.ROWS - 1), book.MUTED, 1)
+        self.btn_guide = book.SealButton(pygame.Rect(d.right - 40 - 118, d.bottom - 22 - 118, 118, 118), game,
+                                         self.toggle_guide)
+        self.guide_buttons = [self.btn_guide]
 
     # ------------------------------------------------------------------ rows
     def _build_rows(self):
@@ -119,7 +138,7 @@ class JournalState(GameState):
                 b.bg_color = theme.BAG if name == self.tab else pda.ACCENT
         else:
             for name, b in self.tab_buttons.items():
-                b.bg_color = theme.ACCENT["journal"] if name == self.tab else theme.TAB_OFF
+                b.on = name == self.tab
 
     def set_tab(self, name):
         self.tab = "STORY" if name == "journal" else name   # ("journal": the P*DA's old first tab)
@@ -132,6 +151,8 @@ class JournalState(GameState):
 
     def row_rect(self, k):
         r = self.list_rect
+        if not self.pda:   # a line of the left page
+            return pygame.Rect(r.x + 34, r.y + 82 + k * 38, r.w - 34, 38)
         h = (r.h - 12 - 64 - (self.ROWS - 1) * 8) // self.ROWS
         return pygame.Rect(r.x + 12, r.y + 12 + k * (h + 8), r.w - 24, h)
 
@@ -233,6 +254,11 @@ class JournalState(GameState):
         return prog.get(area, {}).get("route_name") if area else None
 
     def draw(self):
+        if self.pda:
+            return self._draw_classic()
+        return self._draw_book()
+
+    def _draw_classic(self):
         from src.ui.dialogue import wrap_text
         from src.ui.slot_list import fit
         from src.world import guide, feats
@@ -406,4 +432,261 @@ class JournalState(GameState):
                               f["caption"], d.x + 260, y + 6, color=(110, 116, 136))
             y += 40
             if y > d.bottom - 40:
+                break
+
+    # ------------------------------------------------------------------ the notebook (src/ui/book.py)
+    def _draw_book(self):
+        from src.ui import book
+        from src.ui.dialogue import wrap_text
+        from src.ui.slot_list import fit
+        from src.world import guide, feats
+        g, screen = self.game, self.game.screen
+        tracked = guide.tracked_mission(g)
+        mouse = pygame.mouse.get_pos()
+        tab_c = book.TABS[self.tab]
+        book.desk(screen)
+        book.cover(screen, self.book_rect, self.cover)
+        lp, d = self.list_rect, self.detail_rect
+        book.page(screen, lp, True)
+        book.page(screen, d, False)
+        gut = pygame.Rect(lp.right, lp.y, d.x - lp.right, lp.h)
+        for i in range(gut.w):
+            t = abs(i - gut.w / 2) / (gut.w / 2)
+            pygame.draw.line(screen, book.mix(book.PARCH, (201, 180, 138), t), (gut.x + i, gut.y), (gut.x + i, gut.bottom - 1))
+        book.ribbon(screen, gut.x + 2, self.book_rect.y - 20, 16, self.book_rect.h + 12, tab_c)
+
+        # The left page: the tab's list.
+        region = str(g.story_manager.get_current_region() or "").title()
+        title = {"STORY": "Story", "SIDE": "Errands", "FEATS": "Feats"}[self.tab]
+        hf, cf = book.hand(g, 23), book.caps(g, 16)
+        text_c = book.mix(tab_c, (0, 0, 0), 0.35)
+        book.text(screen, f"{region} \u00b7 {title}" if region else title, book.caps(g, 30), lp.x + 40, lp.y + 22, text_c)
+        if self.tab == "STORY":
+            note = f"{sum(1 for r in self.rows if r['kind'] == 'arc')} arcs"
+        elif self.tab == "SIDE":
+            n_open = sum(1 for r in self.rows if not r["done"])
+            note = f"{n_open} open \u00b7 {len(self.rows) - n_open} done"
+        else:
+            note = f"{sum(sum(1 for t in r['tiers'] if t[2]) for r in self.rows)} medals"
+        book.text(screen, note, book.hand(g, 19), lp.right - 34, lp.y + 34, book.MUTED, align="right")
+        pygame.draw.line(screen, book.BRASS, (lp.x + 40, lp.y + 66), (lp.right - 34, lp.y + 66), 2)
+        book.ruled(screen, lp.x + 40, lp.right - 20, lp.y + 82, lp.y + 82 + self.ROWS * 38, 38)
+        if not self.rows:
+            empty = {"STORY": "No story yet.", "SIDE": "No errands yet.", "FEATS": "No feats here."}[self.tab]
+            book.text(screen, empty, hf, lp.x + 44, lp.y + 90, book.FADED)
+        for k in range(self.ROWS):
+            i = self.scroll_idx + k
+            if i >= len(self.rows):
+                break
+            row, r = self.rows[i], self.row_rect(k)
+            kind, done = row["kind"], row["done"]
+            picked = i == self.selected
+            if picked or r.collidepoint(mouse):
+                hl = pygame.Surface((r.w, r.h - 4), pygame.SRCALPHA)
+                hl.fill((*(book.GOLD if kind == "chapter" or self.tab == "STORY" else tab_c), 80 if picked else 34))
+                screen.blit(hl, (r.x, r.y + 1))
+            cy = r.centery
+            x = r.x + 6
+            colour = book.FADED if done else book.INK
+            if kind == "chapter":
+                x += 34
+                st = row["chapter"]["state"]
+                book.dot(screen, x + 9, cy, "done" if done else ("now" if st == "now" else "later"))
+                colour = book.FADED if done else (book.FADED if st == "later" else book.INK)
+            elif kind == "feat":
+                nxt = row["next"]
+                got = len(row["tiers"]) if nxt is None else nxt
+                if got:
+                    book.medal(screen, x + 9, cy, 10, MEDALS[min(got - 1, 4)], True)
+                else:
+                    book.medal(screen, x + 9, cy, 9, book.FADED, False, dashed=True)
+                colour = book.INK
+            else:
+                book.box(screen, x, cy - 9, done, book.FADED if done else (text_c if kind == "arc" else book.INK))
+            x += 30
+            if kind == "arc":
+                lab = book.text(screen, f"Arc {row['n']}", cf, x, cy - cf.get_height() // 2, colour if done else text_c)
+                x = lab.right + 10
+            right = r.right - 40
+            if kind == "feat":
+                nxt = row["next"]
+                count = "done" if nxt is None else f"{min(row['value'], row['tiers'][nxt][0]):,} / {row['tiers'][nxt][0]:,}"
+                right = book.text(screen, count, book.hand(g, 20), r.right - 38, cy - 12, (94, 74, 46), align="right").x - 12
+            elif kind == "side" and tracked and row["mission"] and tracked.get("id") == row["mission"]["id"]:
+                self._clip(screen, r.right - 46, cy)
+                right = r.right - 60
+            elif kind == "chapter" and row["chapter"]["state"] == "now":
+                right = book.text(screen, "now", cf, r.right - 40, cy - cf.get_height() // 2, text_c, align="right").x - 12
+            f = book.hand(g, 25 if kind == "arc" and not done else 23)
+            words = fit(f, "? ? ?" if row["title"] == "???" else row["title"], right - x)
+            tr = book.text(screen, words, f, x, cy - f.get_height() // 2 - 1, colour)
+            if done and kind in ("chapter", "side"):
+                book.strike(screen, tr, book.FADED)
+        if len(self.rows) > self.ROWS:
+            first, last = self.scroll_idx + 1, min(len(self.rows), self.scroll_idx + self.ROWS)
+            book.text(screen, f"{first}-{last} of {len(self.rows)}", book.hand(g, 19), lp.centerx + 6,
+                      lp.bottom - 48, book.MUTED, align="center")
+        self.btn_up.set_visibility(self.scroll_idx > 0)
+        self.btn_down.set_visibility(self.scroll_idx + self.ROWS < len(self.rows))
+
+        # The right page: the row picked.
+        row = self._row()
+        if row and row["kind"] == "feat":
+            self._book_feat(screen, d, row)
+        elif row and row["kind"] == "side":
+            self._book_side(screen, d, row, tracked)
+        elif row:
+            self._book_story(screen, d, row)
+        else:
+            book.text(screen, "Explore to find more!", book.hand(g, 30), d.centerx, d.centery - 20, book.FADED,
+                      align="center")
+
+        # The note along the bottom: who's being guided.
+        if tracked:
+            book.strip(screen, self.bar_rect, "Guiding:", tracked["text"], g, book.TABS["STORY"])
+        else:
+            book.strip(screen, self.bar_rect, None, "Pick a chapter or errand, then GUIDE ME to follow it.", g,
+                       book.FADED)
+        g.ui_manager.draw(screen)
+
+    def _clip(self, screen, x, cy):
+        """A paperclip: the errand being guided."""
+        c = (92, 102, 112)
+        pygame.draw.line(screen, c, (x, cy + 10), (x, cy - 8), 2)
+        pygame.draw.arc(screen, c, (x, cy - 14, 8, 10), 0, 3.15, 2)
+        pygame.draw.line(screen, c, (x + 8, cy - 9), (x + 8, cy + 8), 2)
+        pygame.draw.arc(screen, c, (x - 3, cy + 3, 14, 12), 3.14, 6.29, 2)
+
+    def _book_body(self, screen, rect, words, f, lines, colour=None):
+        from src.ui import book
+        from src.ui.dialogue import wrap_text
+        lh = f.get_linesize() + 6
+        book.ruled(screen, rect.x, rect.right, rect.y, rect.y + lines * lh, lh)
+        y = rect.y
+        for line in wrap_text(words, f, rect.w)[:lines]:
+            book.text(screen, line, f, rect.x, y + lh - f.get_linesize() - 4, colour or book.INK)
+            y += lh
+        return rect.y + lines * lh
+
+    def _book_story(self, screen, d, row):
+        from src.ui import book
+        from src.ui.dialogue import wrap_text
+        g = self.game
+        m, ch = row["mission"], row.get("chapter")
+        hidden = ch is not None and ch["state"] == "later"
+        if row["kind"] == "chapter":
+            top = f"Arc {row['arc_n']} \u00b7 Chapter {row['n']}"
+            head = "? ? ?" if hidden else ch["title"]
+            body = "This part of the story hasn't happened yet..." if hidden else ch.get("say") or ""
+            status = {"done": "Done", "now": "Now", "open": "Open"}.get(ch["state"], "Later")
+        else:
+            arc = row["arc"]
+            top, head = f"Arc {row['n']}", row["title"]
+            if arc["state"] == "done":   # a finished arc: its chapters, as a short "previously..."
+                body = "Previously: " + "  /  ".join(c["title"] for c in arc["chapters"])
+                status = "Done"
+            else:
+                now = next((c for c in arc["chapters"] if c["state"] == "now"), None)
+                body = (now or {}).get("say") or ""
+                status = "Now"
+        x, w = d.x + 36, d.w - 76
+        book.text(screen, top, book.caps(g, 18), x, d.y + 28, book.MUTED)
+        book.stamp(screen, d.right - 86, d.y + 40, status, g,
+                   book.DONE if status == "Done" else (book.TABS["STORY"] if status == "Now" else book.FADED))
+        hf = book.hand(g, 40)
+        y = d.y + 64
+        for line in wrap_text(head, hf, w)[:2]:
+            book.text(screen, line, hf, x, y)
+            y += 44
+        y = self._book_body(screen, pygame.Rect(x, y + 8, w, 0), body, book.hand(g, 23), 5) + 14
+        where = None if hidden or not m else self._where(m, ch)
+        if where and status != "Done":
+            box = pygame.Rect(x, y, w, 58)
+            tint = pygame.Surface(box.size, pygame.SRCALPHA)
+            tint.fill((*book.GOLD, 46))
+            screen.blit(tint, box)
+            book.dashed_rect(screen, box, book.BRASS)
+            book.pin(screen, box.x + 24, box.centery, book.TABS["STORY"])
+            book.text(screen, "Where", book.caps(g, 15), box.x + 48, box.y + 6, book.MUTED)
+            book.text(screen, where, book.hand(g, 24), box.x + 48, box.y + 24)
+
+    def _book_side(self, screen, d, row, tracked):
+        from src.ui import book
+        from src.ui.dialogue import wrap_text
+        g = self.game
+        m = row["mission"]
+        c = pygame.Rect(d.x + 44, d.y + 40, d.w - 88, 236)
+        book.card(screen, c, book.TABS["SIDE"])
+        cf = book.caps(g, 16)
+        chip = pygame.Rect(c.x + 24, c.y + 22, cf.size("Side")[0] + 22, 26)
+        pygame.draw.rect(screen, book.TABS["SIDE"], chip, border_radius=13)
+        book.text(screen, "Side", cf, chip.centerx, chip.centery - cf.get_height() // 2, (255, 255, 255), align="center")
+        status = "Done" if m["status"] == "COMPLETED" else ("Guiding" if tracked and tracked.get("id") == m["id"] else "")
+        if status:
+            book.text(screen, status, cf, chip.right + 12, chip.centery - cf.get_height() // 2, book.MUTED)
+        hf = book.hand(g, 36)
+        y = c.y + 70
+        for line in wrap_text(row["title"], hf, c.w - 48)[:1]:
+            book.text(screen, line, hf, c.x + 24, y)
+        y += 46
+        bf = book.hand(g, 22)
+        for line in wrap_text(m.get("desc", ""), bf, c.w - 48)[:4]:
+            book.text(screen, line, bf, c.x + 24, y)
+            y += 28
+        y = c.bottom + 24
+        where = self._where(m) if m["status"] == "ACTIVE" else None
+        if where:
+            book.pin(screen, d.x + 56, y + 20, book.TABS["SIDE"])
+            book.text(screen, "Where", book.caps(g, 15), d.x + 78, y, book.MUTED)
+            book.text(screen, where, book.hand(g, 24), d.x + 78, y + 16)
+            y += 60
+        reward = m.get("reward")
+        if reward and reward != "None":
+            from src.ui.slot_list import fit
+            f = book.hand(g, 23)
+            words = fit(f, str(reward).replace("_", " ").title() if str(reward).isupper() else str(reward), 260)
+            book.tag(screen, pygame.Rect(d.x + 44, y, max(150, f.size(words)[0] + 50), 54), "Reward", words, g)
+
+    def _book_feat(self, screen, d, row):
+        from src.ui import book
+        from src.ui.dialogue import wrap_text
+        from src.world import feats
+        g = self.game
+        feat = row["feat"]
+        x, w = d.x + 36, d.w - 76
+        book.text(screen, "Feat", book.caps(g, 18), x, d.y + 28, book.MUTED)
+        hf = book.hand(g, 40)
+        book.text(screen, row["title"], hf, x, d.y + 52)
+        y = d.y + 104
+        bf = book.hand(g, 22)
+        for line in wrap_text(feat.get("desc", ""), bf, w)[:2]:
+            book.text(screen, line, bf, x, y)
+            y += 28
+        y += 10
+        nxt = row["next"]
+        goal = row["tiers"][nxt if nxt is not None else -1][0]
+        bar = pygame.Rect(x, y + 4, w - 130, 16)
+        pygame.draw.rect(screen, (226, 211, 176), bar, border_radius=8)
+        share = 1 if nxt is None else max(0.0, min(1.0, row["value"] / max(1, goal)))
+        if share > 0:
+            pygame.draw.rect(screen, book.DONE, (bar.x, bar.y, max(16, int(bar.w * share)), bar.h), border_radius=8)
+        book.text(screen, "done" if nxt is None else f"{min(row['value'], goal):,} / {goal:,}", book.hand(g, 22),
+                  d.right - 40, y - 2, align="right")
+        y += 40
+        tf, rf = book.hand(g, 21), book.hand(g, 19)
+        for i, (goal_i, reward, paid) in enumerate(row["tiers"]):
+            got = paid or row["value"] >= goal_i
+            col = MEDALS[min(i, 4)]
+            book.medal(screen, x + 18, y + 18, 17, col if got else book.mix(col, (120, 100, 80), 0.35), got,
+                       dashed=not got)
+            if got:
+                pygame.draw.lines(screen, (255, 246, 224), False, [(x + 10, y + 18), (x + 16, y + 24), (x + 26, y + 12)], 3)
+            name = f"{feats.TIER_NAMES[min(i, 4)]} \u00b7 {goal_i:,}"
+            book.text(screen, name, tf, x + 48, y + 6, book.FADED if paid else book.INK)
+            words = feats.reward_words(g, reward)
+            rr = book.text(screen, words, rf, x + 190, y + 8, book.FADED if paid else book.MUTED)
+            if paid:
+                book.strike(screen, rr, book.FADED)
+            y += 46
+            if y > d.bottom - 60:
                 break

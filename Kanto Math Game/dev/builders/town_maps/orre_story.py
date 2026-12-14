@@ -831,8 +831,15 @@ HORDEL = {"text": "Researcher Hordel", "action": "EVENT", "condition": "xd_pregy
      "gift_shadow": {"id": 9357, "level": 55},
      "lines": ["Hordel: You're {player_name}? I worked for Cipher... until I saw what they do. I ran, and took this one with me.",
                "Hordel: A Togepi from their factory. Its heart is shut. Please - open it.",
-               "Hordel: And one more thing: Team Snagem is back in their old hideout, out in the desert. I'll mark it on your map."]}],
-    "done": ["Hordel: Take good care of that Togepi."]}}
+               "Hordel: And one more thing: Team Snagem is back in their old hideout, out in the desert. I'll mark it on your map."]},
+    # (12-13, Jordan's canon-gap cards: XD's Elekid - show Hordel the Togepi with its heart opened; the disc's four moves)
+    {"requires": ["xd_hordel", "purified_line_175", "not:xd_hordel_elekid"], "flag": "xd_hordel_elekid",
+     "gift_pokemon": 239, "gift_level": 42,
+     "gift_moves": {"if": "xd_hordel", "moves": ["ICE-PUNCH", "FIRE-PUNCH", "THUNDER-PUNCH", "CROSS-CHOP"]},
+     "lines": ["Hordel: Togepi... its heart is open! You really did it.",
+               "Hordel: Cipher had this one too. It was never made a Shadow - I want it with someone like you.",
+               "Hordel: An Elekid. It knows some punches. Take it!"]}],
+    "done": ["Hordel: Take good care of them both."]}}
 MIROR_OUTSKIRT = {"text": "Wanderer Miror B.", "action": "EVENT", "condition": "xd_pregym_freed", "flag_condition": "not xd_miror_outskirt",
                   "event": {"flag": "xd_miror_outskirt", "lines": ["Folly: Miror B.! It's that kid again!",
                                                                     "Miror B.: The snagger! Let's see if you can keep up with THIS rhythm!"],
@@ -1203,8 +1210,10 @@ def _deep_rounds():
 DEEP_DESK = {"text": "Deep Colosseum desk", "action": "EVENT", "event": {
     "xd_colosseum": {"rounds": _deep_rounds(), "cleared": "col_deep_cleared", "open": "col_gonzap_post", "all_flag": "col_deep_all",
                      "name": "the Deep Colosseum",
-                     "prizes": [[None, None], ["SKILL-SWAP", None], [None, None], ["DRAGON-CLAW", None], [None, "Deep King's Equal"]],
-                     "money": [12000, 20936, 15000, 18118, 25000]},
+                     # (12-13 canon gaps: rounds 1 and 3 give Colosseum's TM12 Taunt and TM44 Rest; rounds 1/3/5 pay the
+                     #  disc's money, not our round numbers)
+                     "prizes": [["TAUNT", None], ["SKILL-SWAP", None], ["REST", None], ["DRAGON-CLAW", None], [None, "Deep King's Equal"]],
+                     "money": [20448, 20936, 22148, 18118, 9984]},
     "lines": ["A cloaked figure: Welcome to the Deep Colosseum. Five rounds. The Deep King waits at the bottom of them."]}}
 
 FEIN = {"text": "Shady man", "action": "EVENT", "condition": "col_fein_due", "event": {"stages": [
@@ -1462,6 +1471,142 @@ def _rematch_spots(maps):
             _set_people(r, {_free_spot(r, near): text})
 
 
+# ------------------------------------------------------------------ Canon gaps, G1 (Jordan's cards 12-13)
+# Item balls placed by the canon-gap batches: area -> [(floor, text, item, count, condition, where)]; each is an inline
+# option (its look: dungeon_sprites.json "AREA:TEXT" {"item"}, written by orre_rom_tools/ofigures.py).
+GAP_BALLS = {
+    # (Colosseum's own Snagem Hideout loot, for the post-game raid - XD's set stays for Part 2; col_treasure.json)
+    "SNAGEM_HIDEOUT": [(0, "MAX POTIONS", "MAX_POTION", 3, "col_cail_post", "under a bunk"),
+                       (0, "ELIXIR", "ELIXIR", 1, "col_cail_post", "in a crate"),
+                       (1, "PP UPS", "PP_UP", 3, "col_cail_post", "in Gonzap's old stash"),
+                       (1, "MAX ELIXIR", "MAX_ELIXIR", 1, "col_cail_post", "behind the bars"),
+                       (1, "MAX REVIVES", "MAX_REVIVE", 2, "col_cail_post", "in a locker"),
+                       (2, "MAX ETHERS", "MAX_ETHER", 2, "col_cail_post", "on a shelf"),
+                       (2, "RARE CANDIES", "RARE_CANDY", 3, "col_cail_post", "in a sack")],
+    # G2 (12-13): every disc item ball we didn't have (orre_rom_tools/oitems.py -> out/item_gaps.json). Where: a floor
+    # number, "out" (a town's own map) or a town room; XD's balls in Part 1 towns wait for Part 2 (orre_part2).
+    "AGATE_VILLAGE": [("out", "EXP. SHARE", "EXP_SHARE", 1, None, "by a fence"),
+                      ("out", "ETHER", "ETHER", 1, "orre_part2", "under a bench"),
+                      ("out", "POKE BALLS", "POKE_BALLS", 1, "orre_part2", "in the grass"),
+                      ("out", "POTIONS", "POTION", 3, "orre_part2", "by a tree")],
+    "RELIC_CAVE": [(0, "BURN HEALS", "BURN_HEAL", 2, "orre_part2", "between the rocks"),
+                   (1, "POKE BALL", "POKE_BALLS", 1, "orre_part2", "in a hollow"),
+                   (1, "SUPER POTION", "SUPER_POTION", 1, "orre_part2", "by the wall")],
+    "MT_BATTLE": [(2, "TM STEEL WING", "TM239", 1, None, "on a ledge"),
+                  (0, "FULL HEAL", "FULL_HEAL", 1, "orre_part2", "by the path")],
+    "SHADOW_PKMN_LAB": [(1, "ELIXIR", "ELIXIR", 1, None, "on a lab bench"),
+                        (2, "HP UP", "HP_UP", 1, None, "in a cabinet"),
+                        (3, "TM EARTHQUAKE", "TM149", 1, None, "on a desk")],
+    "THE_UNDER": [(0, "AMULET COIN", "AMULET_COIN", 1, None, "in a corner"),
+                  (0, "HYPER POTIONS", "HYPER_POTION", 3, None, "behind a crate"),
+                  (5, "BLACKGLASSES", "BLACK_GLASSES", 1, None, "on a shelf"),
+                  (8, "TM ATTRACT", "TM240", 1, None, "under a table"),
+                  (10, "TIMER BALLS", "TIMER_BALL", 2, None, "on the stairs"),
+                  (11, "MAX POTIONS", "MAX_POTION", 2, None, "by a pillar")],
+    "GATEON_PORT": [("out", "POKE BALLS", "POKE_BALLS", 3, "orre_part2", "by the pier"),
+                    ("lighthouse", "PARLYZ HEAL", "PARALYZE_HEAL", 1, None, "by the stairs"),
+                    ("lighthouse", "POTION", "POTION", 1, None, "in a crate"),
+                    ("lighthouse_3f", "AWAKENING", "AWAKENING", 1, None, "by the window"),
+                    ("krabby_2f", "SUPER POTION", "SUPER_POTION", 1, None, "under a table")],
+    "KAMINKO_HOUSE": [(3, "RARE CANDIES", "RARE_CANDY", 2, None, "in a box of parts")],
+    "PHENAC_CITY": [("out", "HYPER POTIONS", "HYPER_POTION", 2, "orre_part2", "by the fountain"),
+                    ("out", "ULTRA BALLS", "ULTRA_BALL", 3, "orre_part2", "by the canal"),
+                    ("gym", "PP UP", "PP_UP", 1, "orre_part2", "behind the counter"),
+                    ("gym", "TM WATER PULSE", "TM135", 1, "orre_part2", "by the pool"),
+                    ("gym", "WATER STONE", "WATER_STONE", 1, "orre_part2", "in the fountain")],
+    "POKEMON_HQ_LAB": [("out", "ANTIDOTES", "ANTIDOTE", 2, None, "by the gate"),
+                       ("lab", "POTIONS", "POTION", 3, None, "on a shelf")],
+    "PYRITE_TOWN": [("out", "GREAT BALLS", "GREAT_BALL", 2, "orre_part2", "behind a barrel"),
+                    ("hotel", "GREAT BALLS", "GREAT_BALL", 2, "orre_part2", "under a bed"),
+                    ("hotel", "FOCUS BAND", "FOCUS_BAND", 1, "orre_part2", "in a drawer"),
+                    ("hotel", "PARLYZ HEAL", "PARALYZE_HEAL", 1, "orre_part2", "on a table"),
+                    ("sheriff", "HYPER POTION", "HYPER_POTION", 1, "orre_part2", "on the desk")],
+    "PYRITE_BUILDING": [(0, "ETHER", "ETHER", 1, "orre_part2", "on a desk"),
+                        (1, "HP UP", "HP_UP", 1, "orre_part2", "in a cabinet"),
+                        (1, "REVIVE", "REVIVE", 1, "orre_part2", "by a plant")],
+    "REALGAM_TOWER": [("out", "PROTEIN", "PROTEIN", 1, None, "by a pillar"),
+                      ("realgam", "ULTRA BALL", "ULTRA_BALL", 1, None, "by the stairs"),
+                      ("realgam", "CARBOS", "CARBOS", 1, None, "under a seat")],
+    "SS_LIBRA": [(4, "LEFTOVERS", "LEFTOVERS", 1, None, "in a crate"),
+                 (4, "LUXURY BALL", "LUXURY_BALL", 1, None, "under a tarp"),
+                 (5, "TM FLAMETHROWER", "TM125", 1, None, "in a cabin"),
+                 (5, "YELLOW FLUTE", "YELLOW_FLUTE", 1, None, "in the sand")],
+    "XD_CIPHER_KEY_LAIR": [(0, "HYPER POTION", "HYPER_POTION", 1, None, "by a crate"),
+                           (2, "HYPER POTION", "HYPER_POTION", 1, None, "in a box room"),
+                           (3, "TM EARTHQUAKE", "TM149", 1, None, "by the controls")],
+    "XD_CIPHER_LAB": [(1, "POKE BALLS", "POKE_BALLS", 3, None, "in the garage"),
+                      (1, "SUPER POTION", "SUPER_POTION", 1, None, "on a workbench"),
+                      (2, "ETHER", "ETHER", 1, None, "on a lab bench"),
+                      (2, "FULL HEAL", "FULL_HEAL", 1, None, "in a cabinet"),
+                      (2, "GREAT BALL", "GREAT_BALL", 1, None, "by a machine")],
+}
+
+
+def _ball(text, item, n, cond, where, flag):
+    b = {"text": text, "action": "EVENT", "color": "GOLD", "flag_condition": f"not {flag}",
+         "event": {"flag": flag, "gift_item": {item: n}, "lines": [f"Something {where}..."]}}
+    if cond:
+        b["condition"] = cond
+    return b
+
+
+def _ball_place(m, place):
+    """The map a ball lies on: a floor number, "out" (the town's own map) or a town room."""
+    if isinstance(place, int):
+        return m["floors"][place]
+    return m if place == "out" else m["rooms"][place]
+
+
+def _gap_balls(maps):
+    for area, balls in GAP_BALLS.items():
+        if area not in maps:
+            continue
+        seen = set()
+        for place, text, item, n, cond, where in balls:
+            flag = f"gap_{area.lower()}_{item.lower()}"
+            while flag in seen:   # (two of an item in one place: _2, _3...)
+                flag = flag + "_2" if not flag[-2:-1] == "_" else flag[:-1] + str(int(flag[-1]) + 1)
+            seen.add(flag)
+            f = _ball_place(maps[area], place)
+            if flag in str(f.get("people", [])):
+                continue
+            _set_people(f, {_ball_spot(f): _ball(text, item, n, cond, where, flag)})
+
+
+def _ball_spot(m):
+    """Where a ball can lie: _free_spot's open middle if there is one, else any floor tile with open ground on at least
+    three sides, away from the ways out and from people (small rooms, narrow cave floors)."""
+    try:
+        return _free_spot(m)
+    except ValueError:
+        pass
+    art = m["art"]
+    taken = set(_people_at(m))
+    ways = {(x, y) for y, r in enumerate(art) for x, c in enumerate(r) if c in (m.get("exits") or {}) or c.isdigit()}
+    ok = []
+    for y in range(1, len(art) - 1):
+        for x in range(1, len(art[0]) - 1):
+            if art[y][x] != "." or (x, y) in taken:
+                continue
+            if sum(art[y + dy][x + dx] == "." for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))) < 3:
+                continue
+            if any(abs(x - a) + abs(y - c) < 3 for a, c in ways) or any(abs(x - a) + abs(y - c) < 2 for a, c in taken):
+                continue
+            ok.append((y, x))
+    y, x = ok[len(ok) // 2]
+    return (x, y)
+
+
+def _g1(maps):
+    """Canon gaps G1 (12-13): Colosseum's Snagem loot; XD's Mt. Battle prize (the Johto starters) by the reception."""
+    _gap_balls(maps)
+    if "MT_BATTLE" in maps:
+        lobby = maps["MT_BATTLE"]["floors"][1]
+        if "MT. BATTLE PRIZE" not in lobby["people"]:
+            rec = next(s for s, p in _people_at(lobby).items() if p == "MT. BATTLE RECEPTION")
+            _set_people(lobby, {_free_spot(lobby, near=rec): "MT. BATTLE PRIZE"})
+
+
 def apply(maps):
     if "OUTSKIRT_STAND" in maps:
         _outskirt(maps)
@@ -1485,6 +1630,7 @@ def apply(maps):
     if "PHENAC_CITY" in maps:
         _phenac(maps)
         _past_guard(maps["PHENAC_CITY"])
+    _g1(maps)
     _tournament(maps)   # (last: after every place has its people)
     _rematch_spots(maps)
     # Story rework L1 (Jordan 11-24): every town battle at Kanto's level caps for its stage (orre_levels.py; the disc

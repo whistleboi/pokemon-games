@@ -424,6 +424,20 @@ _lvls = [lv for _n, lv in _rm if lv]
 check(len(_lvls) == 5 and all(min(lv) >= 70 for lv in _lvls) and all(max(lv) <= 75 for lv in _lvls[:4]) and not any(str(n).endswith("(UNFINISHED)") for n, _l in _rm),
       f"the League rematch: all five fought again, every Pokemon at least Lv 70 and not raised to your Lv 100s ({_rm})")
 
+# FireRed: the League's round-2 teams wait for the National Pokedex; a Champion without it meets the first teams again (Jordan 12-13)
+post_title()
+story.story_flags.pop("unlocked_national_dex", None)
+story.story_flags["gym_progress_INDIGO_PLATEAU"] = 5
+for _i in range(1, 5):
+    story.story_flags[f"league_won_INDIGO_PLATEAU_{_i}"] = True
+story.player_team = [ace(), ace()]
+v = walk_town("INDIGO_PLATEAU", "KANTO_ROUTE_23")
+v._go("league_lorelei", ""); settle(); v = g.current_state
+FOUGHT.clear()
+talk_to(v, people(v)["Lorelei"])
+_r1 = FOUGHT[0] if FOUGHT else ("Lorelei", None)
+check(_r1[1] and max(_r1[1]) < 70, f"...before the National Pokedex the Champion meets Lorelei's first team again, not round 2 ({_r1})")
+
 # Red: Johto's title is taken as won (its flags set: not played here, Jordan 11-23); Route 28 to Mt. Silver, then the summit
 post_title(flags=["beat_johto_champion", "beat_johto_elite_four", "visited_SILVER_LEAGUE_PLATEAU"])
 story.badges["JOHTO"] = ["ZEPHYR", "HIVE", "PLAIN", "FOG", "STORMBADGE", "MINERAL", "GLACIER", "RISING"]   # (the game's own names: town_menu has_8_johto_badges)

@@ -1867,7 +1867,7 @@ class WalkTownState(TownWalkUps, CityState):
             self.flash("Your Pokemon used Rock Smash! The rock crumbled away.", 90)
             return False
         mon = Pokemon(raw, self.game.assets, size_mult=3.125)
-        levels.set_wild(self.game, mon, self.area_key)
+        levels.set_wild(self.game, mon, self.area_key, kind="smash")
         self.game.data.mark_seen(mon.id)
         _feats.note(self.game.story_manager, "finds")
         _feats.note(self.game.story_manager, "smash")
@@ -1938,7 +1938,7 @@ class WalkTownState(TownWalkUps, CityState):
         if not raw:
             return False
         mon = Pokemon(raw, self.game.assets, size_mult=3.125)
-        levels.set_wild(self.game, mon, self.area_key)
+        levels.set_wild(self.game, mon, self.area_key, kind="land")
         if patch and patch.get("levels"):
             mon.level = random.randint(int(patch["levels"][0]), int(patch["levels"][-1]))
             mon.current_hp = mon.get_max_hp()
@@ -1967,7 +1967,7 @@ class WalkTownState(TownWalkUps, CityState):
         if not raw:
             return None
         mon = Pokemon(raw, self.game.assets, size_mult=3.125)
-        levels.set_wild(self.game, mon, level_key)
+        levels.set_wild(self.game, mon, level_key, kind="surf")
         return mon
 
     def _fishing_pool(self, rod):
@@ -2156,6 +2156,9 @@ class WalkTownState(TownWalkUps, CityState):
                         self._enter(t)
                     elif self._fish_spot() == t:
                         self.fish_here()
+                    elif __import__("src.world.honey_trees", fromlist=["ahead"]).ahead(self):   # (a Honey Tree: Route 205's north one, on Eterna's map)
+                        from src.world import honey_trees as _ht
+                        _ht.slather(self, _ht.ahead(self))
                 elif e.key == pygame.K_p:
                     self._open_party()
                 elif e.key == pygame.K_c and self._live():   # (the camera a quarter round: Hisui, Paldea - third_cam.swing)

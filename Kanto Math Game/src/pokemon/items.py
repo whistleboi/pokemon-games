@@ -57,6 +57,12 @@ MEDICINE = {
     "ASPEAR_BERRY": {"cure": ["freeze"], "berry": True, "text": "A Berry. Thaws out a frozen Pokemon."},
     "LUM_BERRY": {"cure": "all", "berry": True, "text": "A Berry. Cures any status condition."},
     "PERSIM_BERRY": {"cure_vol": "confused", "berry": True, "text": "A Berry. Held, it snaps its holder out of confusion."},
+    # (the five Gen IV "confusion" Berries: held, an eighth of HP back at half HP; Violet's Shard trader, HGSS - 12-13)
+    "FIGY_BERRY": {"berry": True, "text": "A Berry. Held, it restores a little HP when its holder is at half HP."},
+    "WIKI_BERRY": {"berry": True, "text": "A Berry. Held, it restores a little HP when its holder is at half HP."},
+    "MAGO_BERRY": {"berry": True, "text": "A Berry. Held, it restores a little HP when its holder is at half HP."},
+    "AGUAV_BERRY": {"berry": True, "text": "A Berry. Held, it restores a little HP when its holder is at half HP."},
+    "IAPAPA_BERRY": {"berry": True, "text": "A Berry. Held, it restores a little HP when its holder is at half HP."},
     # Route 113's Glass Workshop flutes (blown from volcanic ash; sold there): played again and again ("keep")
     "BLUE_FLUTE": {"cure": ["sleep"], "keep": True, "price": 100, "text": "A blue glass flute. Its tune wakes a sleeping Pokemon."},
 }
@@ -78,6 +84,11 @@ BATTLE = {
     "RED_FLUTE": {"cure_vol": "infatuated", "keep": True, "price": 200, "text": "A red glass flute. In battle, its tune snaps a Pokemon out of infatuation."},
 }
 FIELD = {
+    # (Orre's colognes, Colosseum + XD: a scent a Shadow Pokemon enjoys opens its heart a little - src/world/shadow.py
+    #  COLOGNES; sold in Agate, Jordan's canon-gap cards 12-13)
+    "JOY_SCENT": {"price": 600, "text": "A cologne. A Shadow Pokemon that smells it opens its heart a little."},
+    "EXCITE_SCENT": {"price": 800, "text": "A cologne. A Shadow Pokemon that smells it opens its heart some more."},
+    "VIVID_SCENT": {"price": 1000, "text": "A cologne. A Shadow Pokemon that smells it opens its heart a lot."},
     # (Hisui, 12-02: what Legends: Arceus crafts, sold in Jubilife and the camps instead - Jordan, crafting is out; requests
     #  ask for them. No effect of their own here.)
     "MUSHROOM_CAKE": {"price": 300, "text": "A cake of mushrooms. Hisui's Pokemon love its smell."},
@@ -183,6 +194,11 @@ HELD = {"RUSTED_SWORD": {"text": "A worn old sword from the forest. Held by Zaci
         "SOOTHE_BELL": {"price": 100, "text": "Held: its holder grows friendly with you faster."},   # (HGSS: the National Park, 11-15)
         "LEFTOVERS": {"price": 4000, "text": "Held: its holder gets back a little HP at the end of every turn."},   # (the S.S. Tidal's hidden one, Emerald)
         # (11-16: the rest of the held items the regions hand out, each with its games' effect: src/states/battle_items.py)
+        # (Gen IV Mulch, HGSS's Goldenrod Flower Shop: spread on a Berry Pot before planting - src/world/berries.py)
+        "GROWTH_MULCH": {"price": 200, "text": "Spread it before planting: the Berry grows faster, but the soil dries out sooner."},
+        "DAMP_MULCH": {"price": 200, "text": "Spread it before planting: the soil stays damp longer, but the Berry grows slower."},
+        "STABLE_MULCH": {"price": 200, "text": "Spread it before planting: ripe Berries stay on the plant longer."},
+        "GOOEY_MULCH": {"price": 200, "text": "Spread it before planting: the plant grows back more times after its Berries drop."},
         "SILK_SCARF": {"price": 1000, "text": "Give it to a Pokemon to hold: its Normal-type moves hit harder."},
         "SPELL_TAG": {"price": 1000, "text": "Give it to a Pokemon to hold: its Ghost-type moves hit harder."},
         "SILVER_POWDER": {"price": 1000, "text": "Give it to a Pokemon to hold: its Bug-type moves hit harder."},
@@ -595,8 +611,9 @@ from src.pokemon.pp import PP_ITEMS   # (the PP items - PP Up, PP Max, Ether, Ma
 #  pp.py; named here too, so every item table is in this module: a region's check for an item finds them, Unova 11-23)
 
 
-# (12-07: Paldea's shops - items used on a Pokemon, and Applin's apples. Our game has no natures, so a Mint gives its
-#  holder the nature it names: that stat x1.1, the other x0.9 (src/pokemon/data.py stat_value); the Serious Mint takes it off.)
+# (12-07: Paldea's shops - items used on a Pokemon, and Applin's apples. 12-13: every Pokemon has a nature now
+#  (src/pokemon/natures.py); a Mint leaves it but makes its stats grow as the Mint's nature's would - that stat x1.1,
+#  the other x0.9 (data.py stat_value) - and the Serious Mint makes them even.)
 NATURE_STATS = {"LONELY": ("ATTACK", "DEFENSE"), "ADAMANT": ("ATTACK", "SPATK"), "NAUGHTY": ("ATTACK", "SPDEF"),
                 "BRAVE": ("ATTACK", "SPEED"), "BOLD": ("DEFENSE", "ATTACK"), "IMPISH": ("DEFENSE", "SPATK"),
                 "LAX": ("DEFENSE", "SPDEF"), "RELAXED": ("DEFENSE", "SPEED"), "MODEST": ("SPATK", "ATTACK"),
@@ -608,7 +625,7 @@ MINTS = {f"{n}_MINT": n for n in NATURE_STATS}
 _STAT_LABEL = {"HP": "HP", "ATTACK": "Attack", "DEFENSE": "Defense", "SPATK": "Sp. Atk", "SPDEF": "Sp. Def", "SPEED": "Speed"}
 MORE_ITEMS = {**{k: {"price": 20000, "text": (f"Its scent gives a Pokemon a {n.title()} nature: more "
                                                f"{_STAT_LABEL[s[0]]}, less {_STAT_LABEL[s[1]]}." if s else
-                                               "Its scent clears a Pokemon's Mint nature, so no stat is raised or lowered.")}
+                                               "Its scent makes a Pokemon's stats grow evenly: none raised or lowered.")}
                  for k, n in MINTS.items() for s in [NATURE_STATS[n]]},
               "BOTTLE_CAP": {"price": 20000, "text": "A shiny cap. It raises a Pokemon's weakest gene (IV) all the way."},
               # (12-10 Paldea final pass: the Ace Tournament's prize and a Terarium ball; also the Battle Tree's 50-win prize (Alola) - every gene to the top)
@@ -624,23 +641,22 @@ APPLES = {"SWEET_APPLE", "TART_APPLE", "SYRUPY_APPLE", "METAL_ALLOY"}   # (evolu
 
 
 def nature_mult(pokemon, stat):
-    """1.1, 0.9 or 1.0: a Mint's nature on this stat."""
-    pair = NATURE_STATS.get(getattr(pokemon, "mint", None) or "")
-    if not pair:
-        return 1.0
-    return 1.1 if stat == pair[0] else 0.9 if stat == pair[1] else 1.0
+    """1.1, 0.9 or 1.0 on this stat: its nature's, or the Mint's it took (src/pokemon/natures.py)."""
+    from src.pokemon import natures
+    return natures.mult(pokemon, stat)
 
 
 def use_more(game, pokemon, item):
     """(worked, line): a Mint or a Bottle Cap on a Pokemon (the Ability Capsule: use_ability_item)."""
     who = getattr(pokemon, "display_name", "It")
-    if item in MINTS:
-        nature = None if MINTS[item] == "SERIOUS" else MINTS[item]
-        if (getattr(pokemon, "mint", None) or None) == nature:
+    if item in MINTS:   # (its nature stays; its stats grow as the Mint's nature's - no effect if they already do)
+        from src.pokemon import natures
+        nature = MINTS[item]
+        if natures.effect(pokemon) == natures.stats_of(nature):
             return False, "It won't have any effect."
         pokemon.mint = nature
-        return True, (f"{who} took in the scent. It now has a {nature.title()} nature!" if nature
-                      else f"{who} took in the scent. Its stats are back to normal!")
+        return True, (f"{who} took in the scent. Its stats will grow as a {nature.title()} nature's!" if natures.stats_of(nature)
+                      else f"{who} took in the scent. Its stats will grow evenly!")
     if item == "GOLD_BOTTLE_CAP":   # (every IV at once: the Battle Tree's 50-win prize in Ultra Sun / Ultra Moon)
         ivs = pokemon.__dict__.get("ivs") or {k: 15 for k in ("HP", "ATTACK", "DEFENSE", "SPATK", "SPDEF", "SPEED")}
         if all(v >= 31 for v in ivs.values()):
@@ -947,6 +963,7 @@ STORY_TEXT = {
     "WAILMER_DOLL": "A big, cuddly Wailmer doll.",
     "GLASS_ORNAMENT": "A pretty glass ornament.",
     "GS_BALL": "A mysterious Poke Ball. Kurt in Azalea Town wants to see it.",
+    "CLEAR_BELL": "A bell that rings with a clear tone. Suicune comes to its sound in the Bell Tower.",
     "RED_SCALE": "A red scale from the Lake of Rage's Gyarados.",
     "SECRET_POTION": "A medicine that cures a sick Pokemon. The lighthouse's Ampharos needs it.",
     "TEA": "A cup of tea for the thirsty guards.",
@@ -956,11 +973,19 @@ STORY_TEXT = {
     "SHOWBOAT_PASS": "A pass for the Pokemon Showboat, docked at Kinnow. Board as often as you like.",   # (Orange 5.7, 11-17)
     "SCUBA_GEAR": "Diving gear from Nurse Joy. Where the sea is deep, you can go underwater.",   # (Orange 5.7: Route 58, 11-17)
     "WHIRLPULLER": "A gadget that pulls a whirlpool apart, so you can cross it. A gift on Trovita Island.",   # (Orange 5.7, 11-17)
+    # (Orange 5.7's story items, Jordan 12-13: in the Bag as key items; the story still runs on their flags - src/world/orange_items.py)
+    "SALVEYO_WEED": "A rare herb a Poliwag brought up from Salveyo Island's river. Brewed as tea, it cures a fever.",
+    "FIRE_SPHERE": "The Treasure of Fire Island. It belongs on the shrine's altar on Shamouti Island.",
+    "LIGHTNING_SPHERE": "The Treasure of Lightning Island. It belongs on the shrine's altar on Shamouti Island.",
+    "ICE_SPHERE": "The Treasure of Ice Island. It belongs on the shrine's altar on Shamouti Island.",
+    "MYSTICTICKET": "A ticket from Tracey for the ferry from Hamlin Island to a newly found island.",
+    "WINNERS_TROPHY": "The Orange League's Winner's Trophy, for beating Drake at the Pummelo Stadium.",
     "SECRET_KEY": "A key for the locked Gym door.",
     "STORAGE_KEY": "A key to the ship's storage room.",
     "SUITE_KEY": "The key to a lakeside suite at Valor Lakefront. Its owner must be looking for it.",   # (Sinnoh S4, 11-24)
     "OLD_CHARM": "A charm from Cynthia's grandmother, carved from a Pokemon's fang. It must be taken to the Elder in Celestic Town.",   # (Sinnoh, 11-24)
     "WORKS_KEY": "A key that opens the Valley Windworks. Team Galactic's grunts were carrying it.",   # (Sinnoh, 11-24)
+    "BERRY_POTS": "Four little pots for growing Berries wherever you go. Water them with the Squirt Bottle.",   # (HGSS, Floria; 12-13)
     "SPRAYDUCK": "A watering can shaped like a Psyduck. It waters the soil where Berries are planted.",   # (Sinnoh, Platinum's Floaroma flower shop; 11-24)
     "RM_1_KEY": "A key to cabin 1.", "RM_2_KEY": "A key to cabin 2.", "RM_4_KEY": "A key to cabin 4.", "RM_6_KEY": "A key to cabin 6.",
     "MACHINE_PART": "A part stolen from the Power Plant.",
