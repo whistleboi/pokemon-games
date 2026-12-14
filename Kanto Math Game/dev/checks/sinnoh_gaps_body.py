@@ -268,5 +268,55 @@ _hl = " ".join(l for p in _TMJ["FLOAROMA_TOWN"]["rooms"]["house_0201"]["people"]
 check(_gr == [0, 1] and "tree" in _hl, f"Floaroma: the florist's Gracidea only with Shaymin along ({_gr}); the Honey house tells of the trees")
 story.story_flags.clear(); story.story_flags.update(_sv); story.inventory.clear(); story.inventory.update(_iv); story.player_team = _team
 
+# ---- G2 (12-13): the version screen - Platinum's story shown (src/world/sinnoh_version.py, src/states/sinnoh.py)
+from src.world import sinnoh_version as _svn
+from src.states.sinnoh import SinnohVersionState as _SVS
+_fl = {}
+class _S2:
+    story_flags = _fl
+    badges = {}
+    def get_current_region(self): return "SINNOH"
+_ask = _svn.needs_choice(_S2())
+_fl["received_starter_sinnoh"] = True
+_old = not _svn.needs_choice(_S2()) and _fl.get("sinnoh_version") == "PLATINUM"
+_after = []
+_sv = dict(story.story_flags)
+story.story_flags.pop("sinnoh_version", None)
+_st = _SVS(g, lambda: _after.append(1) or g.current_state)
+g.change_state(_st); frames(_st, 3)
+_lines = list(getattr(_st.dialogue_box, "lines", None) or getattr(_st.dialogue_box, "messages", None) or [])
+for _ in range(60):
+    if _st.dialogue_box.visible:
+        _st.dialogue_box.advance()
+    _st.update(); _st.draw()
+_btns = [b for b in (getattr(_st, "buttons", None) or []) if getattr(b, "text", None) == "OK"]
+_btns and _btns[0].callback()
+check(_ask and _old and [c[0] for c in _svn.COVERS if c[2]] == ["POKEMON PLATINUM"] and len(_svn.COVERS) == 3
+      and len(_btns) == 1 and _after and story.story_flags.get("sinnoh_version") == "PLATINUM",
+      f"Sinnoh's version screen: three covers, Platinum lit, one line, OK - then on (asked {_ask}, old save {_old}, OK {len(_btns)}, {_lines})")
+story.story_flags.clear(); story.story_flags.update(_sv)
+
+_lk = story.last_area_key
+story.last_area_key = "PALLET_TOWN"; _from_kanto = _svn.came_from_elsewhere(g)
+story.last_area_key = "SINNOH_ROUTE_201"; _from_here = _svn.came_from_elsewhere(g)
+story.last_area_key = _lk
+check(_from_kanto and not _from_here, "in a town, the screen comes only on arriving from another region (a new game shows it in its opening)")
+
+# ---- G2 (12-13): Platinum's Gym order - Fantina 3rd (her Platinum team), Maylene 4th, Wake 5th; the Journal in that order
+from src.world import levels as _lv
+_G = {k: _SP[k]["gym"] for k in ("HEARTHOME_CITY", "VEILSTONE_CITY", "PASTORIA_CITY")}
+check(_lv.GYM_ORDER["SINNOH"][:5] == ["OREBURGH_CITY", "ETERNA_CITY", "HEARTHOME_CITY", "VEILSTONE_CITY", "PASTORIA_CITY"]
+      and [_G[k]["requirements"]["badges"] for k in _G] == [2, 3, 4]
+      and (_G["HEARTHOME_CITY"]["leader"]["team"], _G["HEARTHOME_CITY"]["leader"]["levels"]) == ([355, 93, 429], [24, 24, 26])
+      and _G["VEILSTONE_CITY"]["leader"]["levels"] == [28, 29, 32] and _G["PASTORIA_CITY"]["leader"]["levels"] == [33, 34, 37]
+      and _lv.GYM_ACE["SINNOH"][2:5] == [26, 32, 37],
+      f"Platinum's Gym order: Fantina 3rd (Duskull, Haunter, Mismagius 24-26), Maylene 4th, Wake 5th ({[_G[k]['requirements'] for k in _G]})")
+_Q = {q["id"]: q for v in _SAD.values() if isinstance(v, list) for q in v if isinstance(q, dict) and str(q.get("id", "")).startswith("sinnoh_m")}
+_band = lambda m: (_Q[m]["condition"].get("badges_min"), _Q[m]["condition"].get("badges_less"))
+check(_Q["sinnoh_m5b"]["reward"] == "Relic Badge" and _band("sinnoh_m5b") == (2, 3) and _Q["sinnoh_m5d"]["reward"] == "Cobble Badge"
+      and _band("sinnoh_m5d") == (3, 4) and _band("sinnoh_m6c") == (4, 5) and "sinnoh_m8" not in _Q
+      and _Q["sinnoh_m7"]["completed_flag"] == "got_hm_surf_celestic" and _Q["sinnoh_m9"]["condition"].get("flag") == "got_hm_surf_celestic",
+      "the Journal in Platinum's order: Relic at Hearthome, then Veilstone's Cobble, Pastoria's Fen, the Old Charm and Surf, Canalave")
+
 g.walk_towns = False
 print(f"##### {fails} failures")

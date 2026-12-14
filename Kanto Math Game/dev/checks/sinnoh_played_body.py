@@ -7,6 +7,7 @@
 #   2. every Gym: walked into, then its Leader fought turn by turn: the badge and the Leader's own TM
 #   3. the Elite Four and Cynthia room by room, and 4. the League rematch with Platinum's rematch teams (S6c's walked League)
 #        bash dev/checks/run.sh sinnoh_played
+from src.world import sinnoh_version as _svn_skip; _svn_skip.needs_choice = lambda story: False   # (12-13: past the version screen - sinnoh_start and sinnoh_gaps click through it)
 import json, os, copy
 _src = open("dev/checks/sinnoh_playthrough_body.py", encoding="utf-8").read()
 _src = _src.replace('OUT = os.path.join(S, "sinnoh_playthrough")', 'OUT = os.path.join(S, "sinnoh_played")')   # (its own folder)
@@ -104,8 +105,8 @@ def tm_moves():
 
 # (Platinum's order of the eight)
 GYMS = [("OREBURGH_CITY", "OREBURGH_GATE", "COAL"), ("ETERNA_CITY", "ETERNA_FOREST", "FOREST"),
-        ("VEILSTONE_CITY", "SINNOH_ROUTE_215", "COBBLE"), ("PASTORIA_CITY", "SINNOH_ROUTE_212", "FEN"),
-        ("HEARTHOME_CITY", "SINNOH_ROUTE_209", "RELIC"), ("CANALAVE_CITY", "SINNOH_ROUTE_218", "MINE"),
+        ("HEARTHOME_CITY", "SINNOH_ROUTE_209", "RELIC"), ("VEILSTONE_CITY", "SINNOH_ROUTE_215", "COBBLE"),   # (Platinum's order, 12-13)
+        ("PASTORIA_CITY", "SINNOH_ROUTE_212", "FEN"), ("CANALAVE_CITY", "SINNOH_ROUTE_218", "MINE"),
         ("SNOWPOINT_CITY", "SINNOH_ROUTE_217", "ICICLE"), ("SUNYSHORE_CITY", "SINNOH_ROUTE_222", "BEACON")]
 
 
