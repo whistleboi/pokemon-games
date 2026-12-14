@@ -1093,7 +1093,8 @@ check(_none is None and _lab == "BURY" and "buried" in _l1[0] and _merged[:2] ==
       and not _sph.buried(story),
       f"BURY a sphere on a tunnel tile; one of its colour merges in (10 and 4 -> 11), another colour can't; buried, it grows (Red: 3-6 a day) and the walls near it glint; DIG UP for the grown sphere ({_merged}, {_grown}, {_said3})")
 _tmu = _tm["GRAND_UNDERGROUND"]
-_vend = [(x, y) for y, row in enumerate(_uart) for x, c in enumerate(row) if c == "N"]
+_ug2_tv = set(__import__("src.world.traps", fromlist=["TRAP_VENDORS"]).TRAP_VENDORS)
+_vend = [(x, y) for y, row in enumerate(_uart) for x, c in enumerate(row) if c == "N" and (x, y) not in _ug2_tv]   # (the trap vendors: part 4, sinnoh_gaps_b)
 _pp = [p for p in _tmu.get("people") or [] if (p.get("event") or {}).get("vendor") is not None]
 story.inventory["FIRE_STONE"] = 2
 _off = _sph.offer("FIRE_STONE", 1)

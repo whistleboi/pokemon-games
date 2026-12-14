@@ -95,6 +95,98 @@ _m223 = [o.get("text") for o in _SAD["STORY_PROGRESSION"]["SINNOH_ROUTE_223"]["r
 check("SEA TEMPLE" not in _m223 and "SEA_TEMPLE" not in _SAD["STORY_PROGRESSION"] and "SEA_TEMPLE" not in g.loader.area_data["STORY_PROGRESSION"],
       "Route 223's SEA TEMPLE button and the Manaphy battle are gone (the Egg comes from the forest now)")
 
+# ---- G7 part 4 (12-14): traps, as Platinum's (src/world/traps.py) - the 8 trap vendors, setting your own, the day's buried ones
+from src.world import traps as _trp, spheres as _sph4, underground as _ug4
+_ua = _TMJ["GRAND_UNDERGROUND"]["art"]
+_tv = [p for p in _TMJ["GRAND_UNDERGROUND"]["people"] if (p.get("event") or {}).get("trap_vendor") is not None]
+_tvs = sorted((x, y) for y, row in enumerate(_ua) for x, c in enumerate(row) if c == "N")
+_st = [_trp.stock(i) for i in range(8)]
+_ok_stock = all(len({k for k, _c, _s in st}) == 4 and all(_trp.PRICES[k][0] == c and _trp.PRICES[k][1] <= s < _trp.PRICES[k][2] for k, c, s in st)
+                for st in _st) and _st == [_trp.stock(i) for i in range(8)] and _trp.stock(0, 1) != _trp.stock(0, 2)
+check(len(_tv) == 8 and {p["event"]["trap_vendor"] for p in _tv} == set(range(8)) and set(_trp.TRAP_VENDORS) <= set(_tvs) and _ok_stock,
+      f"eight trap vendors at Platinum's spots; each sells 4 traps a day (the Digger Drill's slot left out with the bases), priced in trap_prices.c's colour and size ({_st[0]})")
+r = route("GRAND_UNDERGROUND", "ETERNA_CITY", {})
+story.story_flags[_sph4.POUCH] = [["BLUE", 2], ["BLUE", 20], ["RED", 30], ["PRISM", 15]]
+_k, _c, _s = next(o for o in _st[0])
+_pay = _trp.payers(story, _c, _s)
+_b1 = _trp.buy(story, _k, _pay[0][0]) if _pay else None
+_left = len(_sph4.pouch(story))
+_trp.bag(story).append("HURL_UP")
+_sl = _trp.sell(story, len(_trp.bag(story)) - 1)
+check(_pay and _b1 and _trp.bag(story) == [_k] and _left == 3 and ["BLUE", 6] in _sph4.pouch(story),
+      f"buy a trap with a big enough sphere of its colour; sell one back for a sphere of its colour, half its price ({_b1}, {_sl})")
+_px, _py = r.run.player
+r.facing = next((dx, dy) for dx, dy in ((0, -1), (1, 0), (-1, 0), (0, 1)) if _ua[_py + dy][_px + dx] == ".")
+_t4 = (_px + r.facing[0], _py + r.facing[1])
+_lab = _ug4.act(r)[0]
+_set = _trp.set_trap(story, _t4, 0)
+_lab2 = _ug4.act(r)[0]
+_tb = _ug4.act(r)[1]
+_said4 = []
+r.say = lambda lines, then=None: _said4.extend(lines)
+_tb()
+_back = list(_trp.bag(story))
+for i in range(17):
+    _trp.bag(story).append("SMOKE")
+    _trp.set_trap(story, (i, 0), len(_trp.bag(story)) - 1)
+check(_lab == "BURY" and "set" in _set[0] and _lab2 == "TAKE TRAP" and _back == [_k] and not _trp.mine_at(story, _t4)
+      and len(_trp.placed(story)) == 16 and _trp.placed(story)[0][0] == "1,0",
+      f"BURY sets a trap of yours on the tile ahead; TAKE TRAP picks it back up; 16 set at most, the first one pushed out ({_set}, {_said4})")
+del r.say
+story.story_flags[_trp.PLACED] = []
+
+
+def _go(p, dx, dy):
+    for _ in range(30):
+        if p._ready():
+            break
+        p.update(); p.draw()
+    p.step(dx, dy)
+
+
+_lab, _size = _ug4._nets(_ua)
+_sp = _trp.spawned(_ug4.UG, _ua, lambda t: _size.get(_lab.get(t), 0) >= 1000)
+_tr = next(((t, k) for t, k in sorted(_sp.items()) for dx, dy in ((1, 0),) if _ua[t[1]][t[0] - 1] == "."), None)
+_trp.sprung(story).clear()
+_said4 = []
+r.say = lambda lines, then=None: _said4.extend(lines)
+r._ug_trap = None
+r.run.player = (_tr[0][0] - 1, _tr[0][1])
+_go(r, 1, 0)
+_first = (list(_said4), r.run.player)
+r._ug_trap = None
+r.run.player = (_tr[0][0] - 1, _tr[0][1])
+_said4.clear()
+_go(r, 1, 0)
+check(len(_sp) == 24 and all(_size[_lab[t]] >= 1000 for t in _sp) and _tr and _first[0] and _trp.name(_tr[1]) in _first[0][0]
+      and not _said4 and [_tr[0][0], _tr[0][1]] in _trp.sprung(story),
+      f"each day 24 traps lie buried in the tunnels; step on one and it springs, once ({_tr}, {_first[0][:1]})")
+# the effects: a move trap slides you up to 27 tiles (to the wall), a hurl trap 45; a hole holds you 8 steps; reverse turns them
+_x0 = r.run.player
+_trp.spring(r, "MOVE_RIGHT")
+_mv = r.run.player[0] - _x0[0]
+_wall = not r.run.floor.walkable(r.run.player[0] + 1, r.run.player[1])
+r.run.player = _x0
+_trp.spring(r, "HURL_RIGHT")
+_hl = r.run.player[0] - _x0[0]
+r.run.player = _x0
+_trp.spring(r, "HOLE")
+_held = []
+r.flash = lambda text, frames=90: None
+for _ in range(9):
+    _p0 = r.run.player
+    _go(r, -1, 0) if r.run.floor.walkable(_p0[0] - 1, _p0[1]) else _go(r, 1, 0)
+    _held.append(r.run.player != _p0)
+_trp.spring(r, "REVERSE")
+_p0 = r.run.player
+_d = (-1, 0) if r.run.floor.walkable(_p0[0] + 1, _p0[1]) else (1, 0)
+_go(r, *_d)
+_rev = (r.run.player[0] - _p0[0]) == -_d[0]
+del r.say, r.flash
+r._ug_trap = None
+check(0 < _mv <= 27 and (_mv == 27 or _wall) and _mv <= _hl <= 45 and _held == [False] * 8 + [True] and _rev,
+      f"a Move Trap slides you up to 27 steps (stopped by a wall), a Hurl Trap 45; a Hole Trap holds you 8 steps; a Reverse Trap turns your steps round ({_mv}, {_hl}, {_held})")
+
 story.story_flags.clear(); story.story_flags.update(_sv)
 g.walk_towns = False
 print(f"##### {fails} failures")
