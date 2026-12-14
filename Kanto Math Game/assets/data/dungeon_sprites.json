@@ -8026,6 +8026,18 @@
     "JOHTO_BATTLE_FRONTIER:Tower attendant": {
       "sheet": "hg_bfsm.png"
     },
+    "JOHTO_BATTLE_FRONTIER:Judge": {
+      "sheet": "hg_gsassistantm.png"
+    },
+    "FRONTIER_ACCESS:Shopper": {
+      "sheet": "hg_gsdsboy.png"
+    },
+    "FRONTIER_ACCESS:Hiker": {
+      "sheet": "hg_mount.png"
+    },
+    "FRONTIER_ACCESS:Ball clerk": {
+      "sheet": "hg_shopm1.png"
+    },
     "JOHTO_BATTLE_FRONTIER:Frontier fan": {
       "sheet": "hg_gsassistantm.png"
     },
