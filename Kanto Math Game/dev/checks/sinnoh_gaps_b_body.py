@@ -285,9 +285,10 @@ check(_sc.rank_open(story, "COOL", "GREAT") and not _sc.rank_open(story, "COOL",
       and _rl8("SC_COOL_NORMAL") == "Cool Ribbon" and _rl8("SC_BEAUTY_MASTER") == "Beauty Ribbon Master",
       "ranks Normal, Great, Ultra, Master: winning one opens the next in that category; Platinum's ribbon names")
 # The hall in Hearthome, and a whole contest played on the screen.
-p = route("HEARTHOME_CITY", "ROUTE_212_NORTH", {})
+story.story_flags.clear(); story.story_flags["received_starter_sinnoh"] = True
+story.current_area_key = "HEARTHOME_CITY"   # (no map needed: the hall only needs the region)
 from src.states.overworld.town import CityState as _City8
-_City8.visit_contest_hall(p)
+_City8.visit_contest_hall(type("_P8", (), {"game": g})())
 _hall = g.current_state
 _mon8 = mk(392); _mon8.level = 50
 from src.pokemon import moves as _mv8
@@ -298,7 +299,9 @@ g.change_state(_st)
 _seen8, _guard = [], 0
 while g.current_state is _st and _guard < 200:
     _guard += 1
-    _st.update(); _st.draw()
+    _st.update()
+    if _guard < 3:
+        _st.draw()
     if _st.phase == "MOVE" and not _st.dialogue_box.visible:
         _st.pick_move(next(m for m in _st.player.moves if _st.player.usable(m)))
         _st.pick_judge(_guard % 3)
