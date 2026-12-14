@@ -93,7 +93,7 @@ def on_step(ds, rng=None):
         st.update(spot=None, kind=None, quiet=0)
     if st["spot"] is None:
         st["quiet"] += 1
-        _xp = __import__("src.world.funfest", fromlist=["power"]).power(ds.game.story_manager, "exploring")   # (Exploring Power)
+        _xp = __import__("src.world.boosts", fromlist=["value"]).value(ds.game.story_manager, "exploring")   # (an Exploring boost: src/world/boosts.py)
         if st["quiet"] >= (START_AFTER // 2 if (_xp or 0) >= 0.2 else START_AFTER) and rng.random() < CHANCE + (_xp or 0):
             spot, kind = _start(ds, rng)
             if spot:

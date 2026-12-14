@@ -2011,7 +2011,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             my_level = self._level(p)
             gained = max(1, int(growth.battle_xp(base_yield, foe_level, my_level, trainer=trainer)
                                 * affection.xp_mult(p) * xp_held_mult(p) * share_of[id(p)] * _meals.exp_mult(self.game)
-                                * _ffx.exp_mult(self.game.story_manager)))   # (an Exp. Point Pass Power, 12-13)   # (a Lucky Egg's holder: half again; an Exp. Point Power meal, 12-07)
+                                * __import__("src.world.boosts", fromlist=["mult"]).mult(self.game.story_manager, "exp")))   # (an Exp. Point boost: src/world/boosts.py)   # (a Lucky Egg's holder: half again; an Exp. Point Power meal, 12-07)
             if my_level >= cap:
                 if p is lead and my_level < 100:  # (Lv 100 is as high as it goes: no warning)
                     messages.append(f"{p.display_name.upper()} can't grow past Lv {cap} until you beat the next Gym!")
@@ -2870,8 +2870,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         own = paldea_prizes.prize(self.game.story_manager, self.trainer_name, self.trainer_class, top)
         if own is not None:
             return own
-        from src.world import funfest as _ffx   # (a Prize Money Pass Power, 12-13)
-        _pm = _ffx.power(self.game.story_manager, "prize")
+        from src.world import boosts as _bst   # (a Prize Money boost: a Pass Power, an O-Power... src/world/boosts.py)
+        _pm = _bst.value(self.game.story_manager, "prize")
         return int(rate * top * _pm) if _pm else rate * top
 
     def _calc_candy_reward(self):

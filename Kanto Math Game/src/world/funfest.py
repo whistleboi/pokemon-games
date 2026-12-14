@@ -898,50 +898,31 @@ def use(story, key):
     _k, kind, label, _o, _b, _w, mins, val = POWER_BY_KEY[key]
     f = story.story_flags
     f["pp_used"] = int(f.get("pp_used", 0)) + 1
-    lead = next((p for p in story.player_team if p and not getattr(p, "is_egg", False)), None)
-    if kind == "hp":
-        if lead is not None:
-            lead.current_hp = min(lead.get_max_hp(), lead.current_hp + int(val))
-        return [f"{label}! Your lead Pokemon's HP was restored."]
-    if kind == "pp":
-        if lead is not None:
-            for mv in getattr(lead, "moves", []) or []:
-                if isinstance(mv, dict) and "pp" in mv and "max_pp" in mv:
-                    mv["pp"] = min(mv["max_pp"], mv["pp"] + int(val))
-                elif hasattr(mv, "pp") and hasattr(mv, "max_pp"):
-                    mv.pp = min(mv.max_pp, mv.pp + int(val))
-            pp = getattr(lead, "pp", None)
-            if isinstance(pp, dict):
-                full = getattr(lead, "max_pp", None) or {}
-                for k in list(pp):
-                    pp[k] = min(int(full.get(k, pp[k] + val)) if isinstance(full, dict) else pp[k] + val, pp[k] + int(val))
-        return [f"{label}! Your lead Pokemon's PP was restored."]
-    f["pp_on"] = {"kind": kind, "val": val, "until": _now() + mins * 60, "label": label}
-    return [f"{label} is working! It lasts {mins} minutes."]
+    from src.world import boosts   # (12-14: Pass Powers are one source of the game-wide boosts, src/world/boosts.py - one at a
+    return boosts.start(story, kind, minutes=mins, value=val, label=label, source="pass_power", stored_kind=kind)   # time, as the C-Gear)
 
 
 def power(story, kind):
-    """The value of a Pass Power of this kind working now, else None."""
-    on = story.story_flags.get("pp_on")
-    if not isinstance(on, dict) or on.get("kind") != kind:
-        return None
-    if _now() >= float(on.get("until", 0)):
-        story.story_flags.pop("pp_on", None)
-        return None
-    return on["val"]
+    """The value of a Pass Power of this kind working now, else None (the C-Gear's own; every source: src/world/boosts.py)."""
+    from src.world import boosts
+    on = boosts._entries(story, "pass_power")
+    return on[0][1]["val"] if on and on[0][1].get("kind") == kind else None
 
 
 def mult(story, kind, default=1.0):
-    v = power(story, kind)
-    return default if v is None else v
+    """This kind's boost now, from any source (src/world/boosts.py)."""
+    from src.world import boosts
+    return boosts.mult(story, kind, default)
 
 
 def encounter_mult(story):
-    return mult(story, "encounter_up", None) or mult(story, "encounter_down", 1.0)
+    from src.world import boosts
+    return boosts.encounter_mult(story)
 
 
 def exp_mult(story):
-    return mult(story, "exp_up", None) or mult(story, "exp_down", 1.0)
+    from src.world import boosts
+    return boosts.mult(story, "exp")
 
 
 # ---------------------------------------------------------------- the Entree and the C-Gear

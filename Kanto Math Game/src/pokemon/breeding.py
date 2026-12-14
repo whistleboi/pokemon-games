@@ -239,8 +239,8 @@ def solo_levels(story):
 
 def _ff_hatch(story):
     """A Hatching Pass Power working (Black 2's C-Gear): Eggs come along faster."""
-    from src.world import funfest
-    return funfest.mult(story, "hatching")
+    from src.world import boosts   # (any source's: src/world/boosts.py)
+    return boosts.mult(story, "hatching")
 
 
 def on_travel(game, rng=random):

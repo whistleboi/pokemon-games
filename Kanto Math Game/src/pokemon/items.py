@@ -385,8 +385,8 @@ def friend_gain(pokemon, n):
     if n > 0:   # (a Befriending Pass Power working: Black 2's C-Gear, src/world/funfest.py, 12-13)
         from src.ui import theme as _th
         if getattr(_th, "GAME", None) is not None:
-            from src.world import funfest as _ff
-            n += int(_ff.power(_th.GAME.story_manager, "befriending") or 0)
+            from src.world import boosts as _bst   # (any source's: src/world/boosts.py)
+            n += int(_bst.add(_th.GAME.story_manager, "befriending"))
     if getattr(pokemon, "held_item", None) == "SOOTHE_BELL":
         n = max(n + 1, n * 3 // 2)
     pokemon.friendship = min(255, int(getattr(pokemon, "friendship", 70) or 70) + n)
