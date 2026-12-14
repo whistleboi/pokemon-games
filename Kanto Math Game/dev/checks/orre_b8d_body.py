@@ -186,7 +186,7 @@ n0 = story.inventory.get("POKE_SNACK", 0)
 PS.trainer_reward(g, _R([0.1]))
 check(story.inventory.get("POKE_SNACK", 0) == n0 + 1, "an Orre trainer beaten can leave a Poke Snack")
 # Bonsly after the Libra
-F["xd_bonsly_home"] = True
+F["xd_bonsly_fled"] = True   # (G5b: once it's run off the Libra, until you bring it in)
 v = PS._choose(g, "ORRE_POKE_SPOTS", _R([0.5, 0.1]))
 check(v and v["kind"] == "bonsly", "after the S.S. Libra, Bonsly can come")
 

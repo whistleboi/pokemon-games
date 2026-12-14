@@ -1036,6 +1036,8 @@ STORY_TEXT = {
     "D_DISK": "A disk Gonzap kept hidden. Slot it into the floating platform in The Under and it goes down - deep down.",
     "POKE_SNACK": "A crunchy treat wild Pokemon love. Leave some on a Poke Spot's tray and see who comes to eat.",
     "SMALL_TABLET": "A small stone tablet with old writing on it, found by Beluh. With it, Agate's Relic Stone can open a Shadow Pokemon's heart.",
+    "BONSLY_CARD": "The Bonsly Card from the girl at ONBS. Show it at Realgam Tower's Battle Bingo to play the Special card.",
+    "CRY_ANALYZER": "Dr. Kaminko's Cry Analyzer: pointed at a Pokemon stuck in a translator, it asks a quiz about it. Answer right to free it.",
     "VOICE_CASE": "Dr. Kaminko's Voice Case: a recorded cry that frees a Pokemon stuck in one of his Pokemon Translators.",
     "BATTLE_CD_01": "A Battle CD: a puzzle battle with a lent team. Play it on the Pokemon HQ Lab's Battle CD player.",
     "BATTLE_CD_02": "A Battle CD: a puzzle battle with a lent team. Play it on the Pokemon HQ Lab's Battle CD player.",
