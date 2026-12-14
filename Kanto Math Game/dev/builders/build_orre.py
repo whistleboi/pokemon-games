@@ -8,6 +8,13 @@ import os
 import re
 import sys
 
+# (Retired, 12-14: Orre's first build. Since then the batches, the story rework and the canon gaps have changed its data in
+#  place - SHADOW_DATA / FORM_MAP in assets/data/orre_area_data.json are the live Shadow list (132 forms with XD's own
+#  Makuhita, 9441). Run again, this would write the old data back over all of that, and src/core/game.py too.)
+if "--from-scratch" not in sys.argv:
+    sys.exit("build_orre.py is retired (12-14): Orre's data is edited in place now. Pass --from-scratch only to rebuild Orre "
+             "from nothing, knowing it undoes every later batch.")
+
 sys.path.insert(0, sys.argv[1])
 from sublib import Sub, event, trainer, battle, boss  # noqa: E402
 from textjson import TextJSON  # noqa: E402

@@ -194,6 +194,9 @@ class BattleRenderer:
                 if shown:
                     screen.blit(img, rect)
                     self._shadow_fog(screen, player_pokemon, rect)
+                    if getattr(player_pokemon, "capsule", None):   # (its Ball Capsule's Seals burst out as it comes out: HGSS / DP, 12-14)
+                        from src.vfx import seal_burst
+                        seal_burst.draw(screen, player_pokemon, rect)
 
         if is_trainer_battle and trainer_img:
             screen.blit(trainer_img, trainer_img.get_rect(center=(w * 0.78 + trainer_x_offset, h * 0.26)))

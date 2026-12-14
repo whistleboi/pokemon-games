@@ -313,7 +313,8 @@ class WalkTownState(TownWalkUps, CityState):
         # what stands in the way till you have the move for it, as on the routes: small trees (Cut), cracked rocks (Rock Smash), muddy slopes (the Bicycle)
         _inv = self.game.story_manager.inventory
         from src.world.hms import usable as _usable
-        self._cleared = "".join(c for c, item in (("2", "HM_CUT"), ("0", "HM_ROCK_SMASH"), ("7", "BICYCLE")) if _usable(self.game.story_manager, item))
+        self._cleared = "".join(c for c, item in (("2", "HM_CUT"), ("0", "HM_ROCK_SMASH")) if _usable(self.game.story_manager, item)) \
+            + ("7" if __import__("src.world.bikes", fromlist=["can"]).can(self.game.story_manager, "slope") else "")   # (Hoenn: the Mach Bike, G5b)
         # (a map with "smash_wild": its cracked rocks stay till you break each one by walking into it, and some hide a wild
         #  Pokemon - HGSS's Cianwood, as the routes' dungeon._smash; Johto 11-24)
         self._smash_map = bool(m.get("smash_wild")) and "0" in self._cleared
@@ -1504,6 +1505,8 @@ class WalkTownState(TownWalkUps, CityState):
             self._note_level(self.player, to)   # (which floor you're on, where the game has two: _stack_level)
         self.player = to
         self.steps += 1
+        from src.world import scenery as _scenery
+        _scenery.stepped(self)   # (into tall grass: its leaves fly up, 12-14)
         from src.world import vs_seeker as _vs
         _vs.step(self.game.story_manager)
         from src.world import shadow as _shadow, purify_chamber as _chamber
@@ -2825,6 +2828,8 @@ class WalkTownState(TownWalkUps, CityState):
         k = 1 - self.anim / STEP if self.anim > 0 else 1
         lead = self.follower()
         me = self._snow(self._player_img())   # (deep snow: you sink in it, src/dungeon/snow.py)
+        from src.world import scenery as _scenery
+        me = _scenery.grass_hide(self, me)   # (in tall grass: your legs hidden, 12-14)
         _pose = self._ride_pose() if getattr(self, "_ride", None) else None
         if _pose:   # (the cocoon ride: you shrink into one cocoon and grow out of the other; your Pokemon rides in your Ball)
             lead = None
@@ -2883,6 +2888,7 @@ class WalkTownState(TownWalkUps, CityState):
             from src.dungeon import camera3d as _c3
             _shadow = _c3.shadow(TILE)
         _all = drawn + (c3.buildings_drawn(ox, oy, view) if c3 else [])   # (the buildings in depth order with everyone: you walk behind them)
+        _scenery.draw(self, screen, lambda x, y: at((x, y)))   # (the leaves you threw up stepping into the grass: under you)
         for _b, img, rect in sorted(_all, key=lambda t: t[0]):
             if _shadow is not None and id(rect) in feet:
                 screen.blit(_shadow, _shadow.get_rect(center=feet[id(rect)]))
@@ -3234,6 +3240,8 @@ class WalkTownState(TownWalkUps, CityState):
         self.facing = self._live_me_face()
         try:
             me = self._snow(self._player_img())   # (deep snow: you sink in it, src/dungeon/snow.py)
+            from src.world import scenery as _scenery
+            me = _scenery.grass_hide(self, me)   # (in tall grass: your legs hidden, 12-14)
         finally:
             self.facing = _face
         mfx, mfy = self._live_feet()
@@ -3246,6 +3254,7 @@ class WalkTownState(TownWalkUps, CityState):
                 me = dn.same_kind(pygame.transform.smoothscale(me, (max(1, int(me.get_width() * pose[2])), max(1, int(me.get_height() * pose[2])))), me)
                 mfx, mfy = mfx + pose[0], mfy + pose[1]
         put(me, mfx, mfy)
+        __import__("src.world.scenery", fromlist=["live_sprites"]).live_sprites(self, sprites, h, sc, cam)   # (leaves flying up from the grass, 12-14)
         if lead and self.partner != self.player:
             k = 1 - self.anim / STEP if self.anim > 0 else 1
             if getattr(self, "_air", None):   # (in the air on Paldea's ride)

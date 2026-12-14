@@ -33,7 +33,26 @@ def hof_entries(story):
     return sum(1 for r in (story.story_flags.get("hall_of_fame_records") or []) if str(r.get("region")).upper() == "SINNOH")
 
 
+_SEEN = {}
+
+
+def wins(story):
+    """Battleground battles won (the Villa's Guest Set wants 50; Sinnoh G6, 12-14). A win leaves its day's flag
+    "battleground_<who>@<date>", forgotten the next time that trainer is met: each is kept here first, in "battleground_won"."""
+    f = story.story_flags
+    sig = (len(f), next(reversed(f), None))   # (a new flag is the newest: nothing new since the last look, asked every frame)
+    if _SEEN.get(id(f)) == sig:
+        return len(f.get("battleground_won") or [])
+    won = set(f.get("battleground_won") or [])
+    new = {k for k, v in f.items() if k.startswith("battleground_") and "@" in k and v} - won
+    if new:
+        f["battleground_won"] = sorted(won | new)
+    _SEEN[id(f)] = (len(f), next(reversed(f), None))
+    return len(won | new)
+
+
 def condition(story, arg):
+    wins(story)   # (seen whenever who stands here today is asked: before a win's flag can be forgotten)
     if arg == "weekend":
         return _today().weekday() >= 5
     if arg == "weekday":
