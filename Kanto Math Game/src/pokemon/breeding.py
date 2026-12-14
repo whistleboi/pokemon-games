@@ -149,7 +149,14 @@ def make_egg(game, a, b, rng=random):
         egg.ability_slot = rng.randint(0, 1)
     egg.gender = roll_gender(game, pid, rng)
     egg.caught_region = game.story_manager.get_current_region()
+    # (12-13) its egg moves: those either parent knows (Gen 6 on), after its level-1 moves - src/pokemon/wild_items.py
+    from src.pokemon import wild_items, moves as movelib
+    inherited = wild_items.inherited(game, egg, (a, b))
     egg.moves, egg.move_pool = [], []
+    if inherited:
+        start = [m for m in movelib.default_moves(game, egg) if m not in inherited]
+        egg.moves = (start + inherited)[-movelib.MAX_MOVES:]
+        egg.move_pool = start + inherited
     make_unhatched(game, egg)
     return egg
 
