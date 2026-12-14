@@ -1029,7 +1029,7 @@ for _town, _came, _doors in (
     t = town(_town, _came)
     for _d, _room, _size, _n in _doors:
         enter(t, _d)
-        _said = [o.get("event", {}).get("lines") for o in t.people.values() if isinstance(o, dict)]
+        _said = [o.get("event", {}).get("lines") or o.get("event", {}).get("world") for o in t.people.values() if isinstance(o, dict)]   # (or a world module that speaks: Cerulean's Berry Powder man, G10)
         check(t.room == _room and (t.w, t.h) == _size and len(t.people) in (_n if isinstance(_n, tuple) else (_n,)) and all(_said) and set(t.exits.values()) <= {"OUT:%d,%d" % q for q, r, _s, _c in _doors if r == _room},
               f"{_town} door {_d}: FireRed's room {_size[0]} x {_size[1]} ({t.room}), {len(t.people)} people with something to say, in by the mat {tuple(t.player)}")
         _near = [q for q in t.people if any(t._open((q[0] + a, q[1] + b)) or t._open((q[0] + 2 * a, q[1] + 2 * b)) for a, b in ((0, 1), (0, -1), (1, 0), (-1, 0)))]
