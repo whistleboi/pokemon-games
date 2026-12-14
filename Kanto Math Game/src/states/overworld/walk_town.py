@@ -213,7 +213,8 @@ def _fog_here(fog, m, x, y):
 def _pp_enc(town):
     """An Encounter Pass Power working (Black 2's C-Gear, src/world/funfest.py): more or fewer wild Pokemon."""
     from src.world import funfest
-    return funfest.encounter_mult(town.game.story_manager)
+    from src.pokemon import field_abilities   # (the lead's Stench / Arena Trap and the like, 12-13)
+    return funfest.encounter_mult(town.game.story_manager) * field_abilities.rate_mult(town.game, getattr(town, "area_key", None))
 
 
 class WalkTownState(TownWalkUps, CityState):
@@ -1780,7 +1781,8 @@ class WalkTownState(TownWalkUps, CityState):
         if rows[to[1]][to[0]] != "o" or rows[y0][x0] != "o" or random.random() >= self.SURF_RATE * _pp_enc(self):
             return False
         mon = self._surf_mon()
-        if mon is None:
+        from src.pokemon import field_abilities as _fab
+        if mon is None or _fab.scared_off(self.game, mon):   # (the lead's Intimidate / Keen Eye: a weak one swims off, 12-13)
             return False
         self.walk_goal = None
         self.anim = 0
@@ -1863,7 +1865,7 @@ class WalkTownState(TownWalkUps, CityState):
         if not isinstance(pool, dict) or not pool or random.random() >= self.SMASH_WILD:
             self.flash("Your Pokemon used Rock Smash! The rock crumbled away.", 90)
             return False
-        raw = self.game.loader.fetch_specific(int(Utils.weighted_random_choice(pool)))
+        raw = self.game.loader.fetch_specific(int(__import__("src.pokemon.field_abilities", fromlist=["pick"]).pick(self.game, pool)))
         if not raw:
             self.flash("Your Pokemon used Rock Smash! The rock crumbled away.", 90)
             return False
@@ -1897,7 +1899,7 @@ class WalkTownState(TownWalkUps, CityState):
         pool = self.game.loader.area_data.get(wild.get("pool"))
         if not isinstance(pool, dict) or not pool or random.random() >= float(wild.get("rate", 0.08)):
             return False
-        pid, form = int(Utils.weighted_random_choice(pool)), "normal"
+        pid, form = int(__import__("src.pokemon.field_abilities", fromlist=["pick"]).pick(self.game, pool)), "normal"
         if pid == 201:   # (which Unown: one of the letters the solved puzzles have called)
             from src.world import alph
             form = alph.pick(self.game.story_manager, ((self.area_data or {}).get("alt_forms") or {}).get("weights")) or "normal"
@@ -1935,7 +1937,7 @@ class WalkTownState(TownWalkUps, CityState):
             pool = patch.get("pool")
         if not isinstance(pool, dict) or not pool or (getattr(self, "grid", None) or self.rows)[to[1]][to[0]] != '"' or random.random() >= self.GRASS_RATE * _pp_enc(self):
             return False
-        raw = self.game.loader.fetch_specific(int(Utils.weighted_random_choice(pool)))
+        raw = self.game.loader.fetch_specific(int(__import__("src.pokemon.field_abilities", fromlist=["pick"]).pick(self.game, pool)))
         if not raw:
             return False
         mon = Pokemon(raw, self.game.assets, size_mult=3.125)
@@ -1943,6 +1945,9 @@ class WalkTownState(TownWalkUps, CityState):
         if patch and patch.get("levels"):
             mon.level = random.randint(int(patch["levels"][0]), int(patch["levels"][-1]))
             mon.current_hp = mon.get_max_hp()
+        from src.pokemon import field_abilities as _fab
+        if _fab.scared_off(self.game, mon):   # (the lead's Intimidate / Keen Eye: a weak one runs off, 12-13)
+            return False
         self.walk_goal = None
         self.anim = 0
         self._remember()
@@ -1964,7 +1969,7 @@ class WalkTownState(TownWalkUps, CityState):
         pool = seasons.adjust_pool(self.game, regional_forms.extend_pool(self.game, pool), self.area_key)
         if not pool:
             return None
-        raw = self.game.loader.fetch_specific(int(Utils.weighted_random_choice(pool)))
+        raw = self.game.loader.fetch_specific(int(__import__("src.pokemon.field_abilities", fromlist=["pick"]).pick(self.game, pool)))
         if not raw:
             return None
         mon = Pokemon(raw, self.game.assets, size_mult=3.125)

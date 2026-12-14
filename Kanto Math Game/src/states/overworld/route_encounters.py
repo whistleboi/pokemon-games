@@ -415,7 +415,7 @@ class RouteEncounters:
             return None
         p_list = []
         for _ in range(3):
-            p_id = int(Utils.weighted_random_choice(wild_pool_pct))
+            p_id = int(__import__("src.pokemon.field_abilities", fromlist=["pick"]).pick(self.game, wild_pool_pct))
             p_list.append(self.game.loader._fetch_raw(id_pool=[p_id], area_data=self.area_data))
         mons = [Pokemon(p, self.game.assets, size_mult=3.125) if p["id"] != 0 else None for p in p_list]
         for p in mons:
@@ -854,7 +854,7 @@ class RouteEncounters:
 
         # By the pool's own odds (it used to pick evenly among the four rarest, so a 1% Galarian
         # Zigzagoon came up more often than Hoenn's 43% Zigzagoon).
-        chosen_id = int(Utils.weighted_random_choice(wild_pool_pct))
+        chosen_id = int(__import__("src.pokemon.field_abilities", fromlist=["pick"]).pick(self.game, wild_pool_pct))
 
         self.rounds_completed += 1
 

@@ -2366,6 +2366,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             from src.world import meals as _meals   # (an Encounter Power meal: its type turns up more; Paldea, 12-07)
             mon = _meals.pick(self.game, lambda: self._wild_for_pool(rng))
             from src.pokemon import variants as _variants   # (its born form on the map too: an East Sea Shellos, 12-12)
+            from src.pokemon import field_abilities as _fab   # (the lead's Intimidate / Keen Eye: fewer weak ones about, 12-13)
+            if mon is not None and _fab.scared_off(self.game, mon, rng):
+                return None
             return _variants.for_new(self.game, mon, self.area_key) if mon is not None else None
         finally:
             if keep is not None:
@@ -2403,7 +2406,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             pool = _swarms.adjust(self.game, pool, self.area_key, "surf")
         if not pool:
             return None
-        pid = int(Utils.weighted_random_choice(pool))
+        pid = int(__import__("src.pokemon.field_abilities", fromlist=["pick"]).pick(self.game, pool))   # (the lead's Static / Magnet Pull and the like, 12-13)
         fetch_area = self.area_data
         _fw = (self.area_data.get("floor_alt_forms") or {}).get(str(core.CURRENT_FLOOR))
         if _fw:   # (a floor's own forms: each Tanoby chamber's Unown letters, FireRed's - Jordan 12-13)
@@ -2954,7 +2957,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             if getattr(self, "safari", None) and self.safari["steps"] > 0:
                 self.safari["steps"] -= 1
             from src.world import funfest as _ff
-            self.run.pp_encounter = _ff.encounter_mult(self.game.story_manager)   # (an Encounter Pass Power)
+            from src.pokemon import field_abilities as _fab   # (and the lead's Stench / Arena Trap and the like, 12-13)
+            self.run.pp_encounter = _ff.encounter_mult(self.game.story_manager) * _fab.rate_mult(self.game, self.area_key)   # (an Encounter Pass Power)
             _ff.on_step(self)   # (a Funfest Mission: its sparkles, its people, its timer - Black 2, 12-13)
             if self._step_limit():   # (a place you can only stay so long in: B2W2's Abyssal Ruins, 11-29)
                 return
