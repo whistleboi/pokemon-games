@@ -11277,6 +11277,15 @@
     "RUSTBORO_CITY:Berry fan": {
       "sheet": "em_38.png"
     },
+    "SLATEPORT_CITY:Swagger tutor": {"sheet": "em_19.png"},
+    "MAUVILLE_CITY:Rollout tutor": {"sheet": "em_23.png"},
+    "VERDANTURF_TOWN:Fury Cutter tutor": {"sheet": "em_9.png"},
+    "FALLARBOR_TOWN:Metronome tutor": {"sheet": "em_10.png"},
+    "FORTREE_CITY:Sleep Talk tutor": {"sheet": "em_29.png"},
+    "MOSSDEEP_CITY:Dynamic Punch tutor": {"sheet": "em_44.png"},
+    "SOOTOPOLIS_CITY:Double-Edge tutor": {"sheet": "em_14.png"},
+    "SOOTOPOLIS_CITY:Draco Meteor tutor": {"sheet": "em_30.png"},
+    "EVER_GRANDE_CITY:A Glinting Stone: Metagrossite": {"sheet": "b2_item_ball.png"},
     "SLATEPORT_CITY:Fan Club chairman": {
       "sheet": "em_48.png"
     },
