@@ -2918,6 +2918,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 self.flash(_said[-1], 150)                                  #  never called before)
             from src.world import feats as _feats
             _feats.note(self.game.story_manager, "steps")   # (a Feat: steps walked)
+            _ride = bool(self._cycling())
+            if _ride and not self.__dict__.get("_was_riding"):
+                _feats.note(self.game.story_manager, "bike")   # (Black 2's cycling Medals: each time you get riding, 12-13)
+            self._was_riding = _ride
             self._lap_step()
             if not self._hidden_item(self.run.player):
                 self._cracked_floor(self.run.player) or self._thin_ice(self.run.player)
@@ -5076,6 +5080,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                     self.say(sw.get("lines") or ["Your Pokemon used Strength!", "The boulder rolled onto the floor switch!",
                                                  "Click! Somewhere, a rock barrier sank into the ground."])
                 elif any(tuple(b) == tuple(t) for b, _h, _l in self._drops(self.run.index)):
+                    from src.world import feats as _feats
+                    _feats.note(story, "boulders")   # (Black 2's Hustle Muscle Medal: boulders dropped, 12-13)
                     self.say(["Your Pokemon used Strength!", "The boulder dropped through the hole!", "It landed on the floor below."])
                 else:
                     self.say(["Your Pokemon used Strength!", "The boulder slid out of the way!"])

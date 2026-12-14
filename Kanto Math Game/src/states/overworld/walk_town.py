@@ -1629,6 +1629,8 @@ class WalkTownState(TownWalkUps, CityState):
 
     def _read_plain(self, spot):
         from src.states.overworld.common import _fill_names
+        if str((self.signs[spot] or [""])[0]).upper().startswith("TRAINER TIPS"):   # (Black 2's signboard Medals, 12-13)
+            self.game.story_manager.story_flags["tips_read_%s_%s" % (self.area_key, spot)] = True
         self.show_message([_fill_names(self.game, line) for line in self.signs[spot]])
 
     def _get_callback_for_option(self, opt_data):

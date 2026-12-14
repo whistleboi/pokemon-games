@@ -504,6 +504,8 @@ def after_battle(game, info, won):
                                               "Your Pokemon were healed."])
     f.pop("b2_pwt_run", None)
     f["b2_pwt_won_" + run["key"]] = wins(game, run["key"]) + 1
+    if run["key"] == "type" and run.get("kind"):
+        f["b2_pwt_type_" + str(run["kind"]).lower()] = True   # (Black 2's All Types Champ Medal: every Type Expert, 12-13)
     got = bp.add_bp(game.story_manager, t["bp"][0 if run["style"] == "single" else 1])
     said = [f"Announcer: And the winner of the {t['name']} is... {game.player_name}!",
             f"You earned {got} BP! You have {bp.bp(game.story_manager)} BP."]

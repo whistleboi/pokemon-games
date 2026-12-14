@@ -104,6 +104,8 @@ class DaycareState(GameState):
         self.story.heal_for_pc(mon)
         team.remove(mon)
         self.dc["mons"].append(mon)
+        from src.world import feats as _feats
+        _feats.note(self.story, "daycare")   # (Black 2's Day-Care Faithful Medal, 12-13)
         self.dc["steps"] = 0
         if self.solo:
             self._say(f"We'll raise {mon.display_name}. Come back for it any time!")

@@ -249,4 +249,6 @@ def on_travel(game, rng=random):
                 ready = i
     if ready is not None:   # (Eggs hatched, all told: the Battle Tree's IV judge looks once you've hatched 21)
         story.story_flags["eggs_hatched"] = int(story.story_flags.get("eggs_hatched", 0) or 0) + 1
+        from src.world import feats as _feats
+        _feats.note(story, "eggs")   # (Black 2's Egg Medals, 12-13)
     return ready, lines

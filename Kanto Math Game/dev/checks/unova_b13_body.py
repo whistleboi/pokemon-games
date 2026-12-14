@@ -650,6 +650,57 @@ check([(p.id, p.level) for p in _b.opponent_team] == [(109, 16), (544, 18)], "No
 story.badges["UNOVA"] = _hadb
 if _hof: flags["beat_unova_champion"] = _hof
 
+print("Medals: Black 2's Medal Rally, wherever our game keeps count (12-13)")
+from src.world import medals as _md, feats as _ft
+story.current_area_key = "VIRBANK_CITY"
+_keys = [m[0] for m in _md.MEDALS]
+check(len(_keys) == len(set(_keys)) and len(_keys) >= 200 and len({m[1] for m in _md.MEDALS}) == len(_keys),
+      f"{len(_keys)} Medals, every key and name its own")
+_saved = {k: v for k, v in flags.items()}; _fc = dict((story.__dict__.get("feat_counts") or {}).get("UNOVA") or {})
+story.inventory["MEDAL_BOX"] = 1
+_b = _roxie()
+_n0 = _ft.__dict__ and int((story.feat_counts.get("UNOVA") or {}).get("battles", 0))
+_b.start()
+check(int(story.feat_counts["UNOVA"].get("battles", 0)) == _n0, "a battle counts once, however often start() runs")
+_me = story.player_team[0]
+_b._medal_move(_me, "SPLASH", ["But nothing happened!"])
+_b._medal_move(_me, "TACKLE", ["It's super effective!"])
+_b._medal_move(_me, "TACKLE", ["It doesn't affect the foe's Gastly..."])
+_b._medal_move(_b.opponent_team[0], "SPLASH", [])
+_c = story.feat_counts["UNOVA"]
+check((_c.get("splash"), _c.get("supereff"), _c.get("noeffect")) == (1, 1, 1), "Splash, a super-effective hit, a move with no effect: yours only")
+_md.note_exp(story, 600000); _md.note_exp(story, 500000)
+check(flags.get("b2_exp_million"), "Exp. Millionaire: 1,000,000 Exp. in a day")
+for kind, n in (("saves", 10), ("bike", 30), ("fly", 20), ("eggs", 10), ("battles", 100), ("subway_runs", 10), ("bp", 100),
+                ("cruises", 10), ("tower_wins", 20), ("ja_guided", 10), ("ja_shops", 5), ("daycare", 100), ("fossils", 1)):
+    _ft.note(story, kind, n)
+for k in ("b2_sub_single_boss", "b2_pwt_won_driftveil", "b2_tube_wailord", "b2_ar_4f", "pokestar_shot_brycen_man", "unova_past"):
+    flags[k] = True if not k.startswith("b2_pwt") else 1
+for i in range(5):
+    flags["tips_read_X_%d" % i] = True
+from src.world import anville as _av
+for c in _av.CARS:
+    flags["b2_car_" + _av.car_key(c[1])] = True
+_got = {m[0] for m in _md.waiting(story)}
+_want = {"save_10", "bike_30", "fly_20", "egg_10", "battle_100", "subway_10", "bp_100", "cruise_10", "tower_win_20", "guide_10",
+         "ja_shop_5", "daycare_100", "fossil", "sub_single", "pwt_driftveil", "wailord", "ruins", "tips_5", "rail",
+         "exp_million", "splash", "supereff_100", "memory_1"}
+check(_want - {"supereff_100"} <= _got and "supereff_100" not in _got and "save_20" not in _got,
+      f"counted as you play: each earns its Medal, not the next tier ({sorted(_want - _got)})")
+from src.world import black_tower as _bt
+_L = _bt.layout("BLACK", 3)
+for p_ in _L["people"]:
+    if p_[4] == "trainer":
+        flags[_bt._flag("BLACK", 3, *p_[:4])] = True
+_bt._done(story, "BLACK", 3)
+check(flags.get("b2_bt_undefeated_easy") and not flags.get("b2_bt_pinpoint_easy"), "the Black Tower: every Trainer in Area 3 beaten: Undefeated: Easy")
+_bt._clear_area(story, "BLACK", 4)
+_bt._done(story, "BLACK", 4)
+check(flags.get("b2_bt_pinpoint_easy"), "Area 4 cleared on the boss alone: Pinpoint: Easy")
+_ml = _md.hand_out(story)
+check(flags.get("medal_rail") and flags.get("medal_tips_5") and any("Rail Enthusiast" in x for x in _ml), "Mr. Medal hands them over")
+flags.clear(); flags.update(_saved); story.feat_counts["UNOVA"] = _fc
+
 for f_ in fails:
     print("  -", f_)
 print(f"##### {len(fails)} failures")
