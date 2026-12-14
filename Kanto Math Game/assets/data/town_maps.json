@@ -160802,7 +160802,8 @@
        "flag_condition": "sealed_chamber_dug"
       },
       "lines": [
-       "Braille is carved into the wall: [[braille:DIG HERE]]", "It reads: \"Dig here.\""
+       "Braille is carved into the wall: [[braille:DIG HERE]]",
+       "It reads: \"Dig here.\""
       ],
       "open_with": {
        "condition": [
@@ -160810,7 +160811,8 @@
        ],
        "flag": "sealed_chamber_dug",
        "lines": [
-        "Braille is carved into the wall: [[braille:DIG HERE]]", "It reads: \"Dig here.\"",
+        "Braille is carved into the wall: [[braille:DIG HERE]]",
+        "It reads: \"Dig here.\"",
         "Your Pokémon used Dig! A way through the wall opened up!"
        ]
       }
@@ -424149,7 +424151,7 @@
      "cccc.....cccc",
      "cccc..N..cccc",
      "ccc.......ccc",
-     ".............",
+     "..N.......N..",
      "....!...!....",
      ".............",
      ".............",
@@ -424178,8 +424180,39 @@
     "people": [
      [
       "Stadium guard",
-      "Stadium guard "
+      "Stadium guard ",
+      "Stadium guard  ",
+      "Stadium guard   "
      ],
+     {
+      "text": "Receptionist",
+      "action": "EVENT",
+      "event": {
+       "world": "orange_cup",
+       "desk": true,
+       "lines": []
+      },
+      "_look": "oi_65.png"
+     },
+     {
+      "text": "Pummelo Pete",
+      "action": "EVENT",
+      "event": {
+       "stages": [
+        {
+         "flag": "orange_pete_met",
+         "lines": [
+          "Pummelo Pete: Hey hey! I'm Pummelo Pete, the Orange League's number one fan!",
+          "Pummelo Pete: Win the whole bracket and I'll give you a prize. Win your first one of the day and it's a special one!"
+         ]
+        }
+       ],
+       "done": [
+        "Pummelo Pete: Go, go, GO! Win it and I've got a prize with your name on it!"
+       ]
+      },
+      "_look": "oi_pete.png"
+     },
      {
       "text": "Fan",
       "action": "EVENT",
@@ -424271,6 +424304,31 @@
       "call": [
        "Guard: Excuse me. Only trainers with all four Orange Crew badges may go beyond this point.",
        "Guard: And Champion Drake isn't in the Stadium just now. He's somewhere else on Pummelo Island."
+      ]
+     },
+     {
+      "trigger": {
+       "zone": [
+        4,
+        7,
+        8,
+        7
+       ]
+      },
+      "condition": [
+       "orange_drake_met",
+       "not:orange_cup_won",
+       "not:beat_orange_champion"
+      ],
+      "every": true,
+      "cast": [],
+      "push": [
+       0,
+       1
+      ],
+      "call": [
+       "Guard: Champion Drake only faces the winner of the Orange League.",
+       "Guard: Sign up at the desk on the left. Win three battles in a row and this door is yours!"
       ]
      }
     ],
