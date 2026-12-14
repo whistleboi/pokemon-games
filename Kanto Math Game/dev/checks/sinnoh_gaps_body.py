@@ -318,5 +318,35 @@ check(_Q["sinnoh_m5b"]["reward"] == "Relic Badge" and _band("sinnoh_m5b") == (2,
       and _Q["sinnoh_m7"]["completed_flag"] == "got_hm_surf_celestic" and _Q["sinnoh_m9"]["condition"].get("flag") == "got_hm_surf_celestic",
       "the Journal in Platinum's order: Relic at Hearthome, then Veilstone's Cobble, Pastoria's Fen, the Old Charm and Surf, Canalave")
 
+# ---- G1 (12-13): Arceus gated by the Azure Flute - Rowan gives it once the National Dex is unlocked and Dialga, Palkia and
+#      Giratina are caught (story_events "professor_rowan" stage 2; sinnoh_map_tools/s_g1_arceus.py bars the summit's stair)
+_sv, _iv, _team = dict(story.story_flags), dict(story.inventory), list(story.player_team)
+_dex = g.data.data.setdefault("pokedex", {})
+_dex0 = dict(_dex)
+story.story_flags.update({"received_pokedex_sinnoh": True, "unlocked_national_dex": True})
+story.inventory.pop("AZURE_FLUTE", None)
+_fl = []
+for _have in ((483, 484), (483, 484, 487)):
+    for _pid in (483, 484, 487):
+        _dex.pop(str(_pid), None)
+    for _pid in _have:
+        _dex[str(_pid)] = {"id": _pid, "caught": True}
+    story.player_team = [mk(387)]
+    t = town("SANDGEM_TOWN", "SINNOH_ROUTE_201")
+    if getattr(t, "room", None):
+        t._go(None, "ROOM:" + t.room); frames(t, 3)
+    t._go("lab", "OUT:0,0"); frames(t, 3)
+    _talk_to(t, "Visit Professor Rowan")
+    _drive(t, 600, lambda: story.inventory.get("AZURE_FLUTE", 0) > 0)
+    _fl.append(story.inventory.get("AZURE_FLUTE", 0))
+_sp = _TMJ["SPEAR_PILLAR"]["floors"][3]
+_bar = [b for b in _sp.get("barred") or [] if b.get("item") == "AZURE_FLUTE"]
+_ex = next(o for o in _SP["SPEAR_PILLAR"]["route_menu"] + _SP["SPEAR_PILLAR"].get("explore_options", []) if o.get("target_area") == "HALL_OF_ORIGIN")
+check(_fl == [0, 1] and _bar and {tuple(t) for t in _bar[0]["tiles"]} == {(x, y) for y, r in enumerate(_sp["art"]) for x, c in enumerate(r) if c == "^"}
+      and "has_azure_flute" in _ex["condition"],
+      f"Arceus: Rowan's Azure Flute only with Dialga, Palkia and Giratina caught ({_fl}); the summit's stair to the Hall of Origin waits for it")
+_dex.clear(); _dex.update(_dex0)
+story.story_flags.clear(); story.story_flags.update(_sv); story.inventory.clear(); story.inventory.update(_iv); story.player_team = _team
+
 g.walk_towns = False
 print(f"##### {fails} failures")

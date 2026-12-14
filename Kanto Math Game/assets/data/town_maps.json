@@ -326524,6 +326524,28 @@
       "lines": [
        "Cyrus stands before the altar. A strange pressure holds you back."
       ]
+     },
+     {
+      "look": "unseen",
+      "item": "AZURE_FLUTE",
+      "lines": [
+       "The summit is still. Something waits above, but there is no way up.",
+       "An old tale says a flute's song once called a stair down from the sky..."
+      ],
+      "tiles": [
+       [
+        9,
+        10
+       ],
+       [
+        10,
+        10
+       ],
+       [
+        11,
+        10
+       ]
+      ]
      }
     ]
    }
