@@ -84,6 +84,11 @@ BATTLE = {
     "RED_FLUTE": {"cure_vol": "infatuated", "keep": True, "price": 200, "text": "A red glass flute. In battle, its tune snaps a Pokemon out of infatuation."},
 }
 FIELD = {
+    # (Orre's colognes, Colosseum + XD: a scent a Shadow Pokemon enjoys opens its heart a little - src/world/shadow.py
+    #  COLOGNES; sold in Agate, Jordan's canon-gap cards 12-13)
+    "JOY_SCENT": {"price": 600, "text": "A cologne. A Shadow Pokemon that smells it opens its heart a little."},
+    "EXCITE_SCENT": {"price": 800, "text": "A cologne. A Shadow Pokemon that smells it opens its heart some more."},
+    "VIVID_SCENT": {"price": 1000, "text": "A cologne. A Shadow Pokemon that smells it opens its heart a lot."},
     # (Hisui, 12-02: what Legends: Arceus crafts, sold in Jubilife and the camps instead - Jordan, crafting is out; requests
     #  ask for them. No effect of their own here.)
     "MUSHROOM_CAKE": {"price": 300, "text": "A cake of mushrooms. Hisui's Pokemon love its smell."},

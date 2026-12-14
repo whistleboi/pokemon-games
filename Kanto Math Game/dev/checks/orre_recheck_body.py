@@ -114,6 +114,15 @@ check(story.special_condition("orre_all_purified"), "every line purified once: H
 story.story_flags[pool[0]["flag"]] = False
 check(not story.special_condition("orre_all_purified"), "one not snagged: no Ho-Oh yet")
 story.story_flags[pool[0]["flag"]] = True
+_sd = g.loader.area_data.get("SHADOW_DATA", {})
+_xd = [s_ for s_ in pool if (_sd.get(str(s_["id"])) or {}).get("game") != "col"]
+for s_ in _xd:
+    story.story_flags[s_["flag"]] = False
+check(len([s_ for s_ in pool if (_sd.get(str(s_["id"])) or {}).get("game") == "col"]) == 48
+      and story.special_condition("orre_all_purified"),
+      f"Ho-Oh counts Colosseum's 48 only (Jordan 12-13): {len(_xd)} XD / own Shadows unsnagged, Ho-Oh still comes")
+for s_ in _xd:
+    story.story_flags[s_["flag"]] = True
 
 print("5) Shadow evolution and keeping Shadow Pokemon (Jordan, 10-27; not in the games)")
 from src.pokemon import evolution
@@ -193,4 +202,76 @@ check(_tor.get("orre_xd_researcher.png") == "b2_c73.png" and _tor.get("orre_xd_w
       and _tor.get("orre_matron.png") == "pt_oldwoman1.png" and _tor.get("orre_roller_boy_kaib.png") == "pt_boy1.png",
       "basic classes with no Orre sheet walk on Black 2's or Gen 4's (Researcher, Worker, Matron, Roller Boy...)")
 
+print("G1) Canon gaps, batch 1 (Jordan's cards 12-13)")
+_ad = g.loader.area_data
+_dl = set(_ad["REGION_START"]["ORRE"]["dex_list"])
+check({1, 4, 7, 438, 446, 3, 6, 9, 185} <= _dl, "Orre's Pokedex: Munchlax, Bonsly, the Kanto Shadow trio and their evolutions")
+_tm = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_mtb = _ad["STORY_PROGRESSION"]["MT_BATTLE"]["route_menu"]
+_prize = next((o for o in _mtb if o["text"] == "MT. BATTLE PRIZE"), {})
+check(_prize.get("condition") == ["mt_battle_battlus"]
+      and [c["value"] for c in _prize["event"]["choose"]["choices"]] == ["152", "155", "158"]
+      and "MT. BATTLE PRIZE" in _tm["MT_BATTLE"]["floors"][1]["people"],
+      "Mt. Battle's prize after the 100th: Chikorita, Cyndaquil or Totodile, by the reception")
+_hord = [st for st in _json.dumps(_tm["OUTSKIRT_STAND"]).split('"requires"') if "xd_hordel_elekid" in st]
+check(_hord and "purified_line_175" in _hord[0] and '"gift_pokemon": 239' in _hord[0],
+      "Hordel gives XD's Elekid once his Togepi's heart is open")
+_pg = _ad["STORY_PROGRESSION"]["PYRITE_TOWN"]["gym"]["leader"]["rewards"]
+check(_pg.get("TM175") and _pg.get("TM064"), "Pyrite Colosseum: Colosseum's TM Toxic as well as Duking's own TM")
+_deep = _json.dumps(_tm)
+check('["TAUNT", null], ["SKILL-SWAP", null], ["REST", null]' in _deep and "20448" in _deep,
+      "Deep Colosseum: Taunt and Rest TMs and the disc's money")
+_sn = _json.dumps(_tm["SNAGEM_HIDEOUT"])
+_figs = _json.load(open("assets/data/dungeon_sprites.json", encoding="utf-8"))["figures"]
+check(all(t in _sn and _figs.get(f"SNAGEM_HIDEOUT:{t}", {}).get("item") for t in
+          ("MAX POTIONS", "ELIXIR", "PP UPS", "MAX ELIXIR", "MAX REVIVES", "MAX ETHERS", "RARE CANDIES")),
+      "Snagem Hideout: Colosseum's own loot for the post-game raid, each drawn as its item")
+
+print("G2) Canon gaps, batch 2: disc item balls, colognes (Jordan's cards 12-13)")
+import sys as _sys
+_sys.path.insert(0, "dev/builders")
+from town_maps.orre_story import GAP_BALLS as _GB, _ball_place as _bp
+_miss = []
+for _a, _bs in _GB.items():
+    for _pl, _t, _it, _n, _c, _w in _bs:
+        _where = _bp(_tm[_a], _pl)
+        if not any(isinstance(_p, dict) and _p.get("text") == _t and _p["event"]["gift_item"] == {_it: _n}
+                   for _p in _where.get("people", [])) or _figs.get(f"{_a}:{_t}", {}).get("item") != _it:
+            _miss.append((_a, _pl, _t))
+check(sum(len(v) for v in _GB.values()) >= 59 and not _miss,
+      f"every disc item ball we lacked is on its map, drawn as its item ({sum(len(v) for v in _GB.values())}; missing {_miss[:4]})")
+from src.pokemon import items as _itl
+check(all(_itl.price(k) for k in ("JOY_SCENT", "EXCITE_SCENT", "VIVID_SCENT")), "the three colognes are items with prices")
+from src.world import shadow as _sh
+_mon = Pokemon(g.loader.fetch_specific(9348), g.assets, size_mult=2.5)
+_sh.make_shadow(g, _mon)
+_g0 = _mon.shadow["gauge"]
+_said = _sh.cologne(g, _mon, "VIVID_SCENT")
+check(_mon.shadow["gauge"] < _g0 and _said, f"a Vivid Scent opens a Shadow Pokemon's heart ({_g0} -> {_mon.shadow['gauge']})")
+
+from src.pokemon import tms as _tmsl
+_shops = {k: data["STORY_PROGRESSION"][k].get("mart_stock") for k in
+          ("OUTSKIRT_STAND", "PHENAC_CITY", "PYRITE_TOWN", "AGATE_VILLAGE", "THE_UNDER", "GATEON_PORT", "REALGAM_TOWER")}
+_bad = [(k, e) for k, v in _shops.items() for e in (v or [])
+        if not ("$" in e or _itl.price(e.partition("@")[0]) or _tmsl.is_tm(e.partition("@")[0]))]
+check(all(_shops.values()) and not _bad, f"every Orre Mart has its game's own shelf, every item priced (bad {_bad[:4]})")
+check(all(any(e.startswith(c) for e in _shops["AGATE_VILLAGE"]) for c in ("JOY_SCENT", "EXCITE_SCENT", "VIVID_SCENT"))
+      and not any("SCENT" in e for k, v in _shops.items() if k != "AGATE_VILLAGE" for e in v),
+      "the colognes are sold in Agate's Mart only, as in both games")
+check(not any(e.split("@")[0].endswith("BALL") or e.startswith("POKE_BALLS") for e in _shops["THE_UNDER"])
+      and all("@" in e for e in _shops["REALGAM_TOWER"]),
+      "The Under sells no Poke Balls; Realgam's Mart dome opens in Part 2 (XD's)")
+from src.states.systems import PokeMartState as _PM
+_st = g.story_manager
+_st.current_area_key = "AGATE_VILLAGE"
+_st.story_flags.pop("orre_part2", None); _st.story_flags["got_snag_machine"] = True
+_ag = _PM(g, g.current_state)._shop_items()
+_st.current_area_key = "GATEON_PORT"
+_st.story_flags.pop("xd_exol_beaten", None)
+_ga = _PM(g, g.current_state)._shop_items()
+_st.story_flags["xd_exol_beaten"] = True
+_ga2 = _PM(g, g.current_state)._shop_items()
+_st.story_flags.pop("xd_exol_beaten", None)
+check("VIVID_SCENT" in _ag and "POKE_BALLS" in _ag and "POKE_BALLS" not in _ga and "POKE_BALLS" in _ga2
+      and "ENERGY_ROOT" in _ga, f"the shelves open in game: Agate {len(_ag)}, Gateon {len(_ga)} -> {len(_ga2)} after ONBS")
 print(f"##### {fails} failures")

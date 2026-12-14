@@ -312,6 +312,22 @@ class BagState(GameState):
             from src.world import miror_radar
             self.game.show_dialogue(miror_radar.radar_lines(self.game))
             return
+        if item_key in ("JOY_SCENT", "EXCITE_SCENT", "VIVID_SCENT") and self.context != "battle":   # (Orre's colognes: a Shadow Pokemon's heart opens a little)
+            def _scent(slot_index, item=item_key):
+                story = self.game.story_manager
+                party = story.player_team
+                mon = party[slot_index] if slot_index < len(party) else None
+                from src.world import shadow
+                if mon is None or not getattr(mon, "shadow", None) or story.chamber_only(mon):
+                    self._back_to_bag(["It won't have any effect."])
+                    return
+                story.inventory[item] = story.inventory.get(item, 0) - 1
+                if story.inventory[item] <= 0:
+                    story.inventory.pop(item, None)
+                self._back_to_bag(shadow.cologne(self.game, mon, item))
+            self.game.change_state(PokemonPartyMenuState(
+                self.game, previous_state=self, context="use_item", on_select=_scent))
+            return
         if item_key == "TIME_FLUTE" and self.context != "battle":  # (Orre: Vander's flute purifies one Shadow Pokemon at once, a single use)
             self.game.change_state(PokemonPartyMenuState(
                 self.game, previous_state=self, context="use_item", on_select=self.on_pokemon_select_time_flute))

@@ -349244,10 +349244,34 @@
           "Hordel: A Togepi from their factory. Its heart is shut. Please - open it.",
           "Hordel: And one more thing: Team Snagem is back in their old hideout, out in the desert. I'll mark it on your map."
          ]
+        },
+        {
+         "requires": [
+          "xd_hordel",
+          "purified_line_175",
+          "not:xd_hordel_elekid"
+         ],
+         "flag": "xd_hordel_elekid",
+         "gift_pokemon": 239,
+         "gift_level": 42,
+         "gift_moves": {
+          "if": "xd_hordel",
+          "moves": [
+           "ICE-PUNCH",
+           "FIRE-PUNCH",
+           "THUNDER-PUNCH",
+           "CROSS-CHOP"
+          ]
+         },
+         "lines": [
+          "Hordel: Togepi... its heart is open! You really did it.",
+          "Hordel: Cipher had this one too. It was never made a Shadow - I want it with someone like you.",
+          "Hordel: An Elekid. It knows some punches. Take it!"
+         ]
         }
        ],
        "done": [
-        "Hordel: Take good care of that Togepi."
+        "Hordel: Take good care of them both."
        ]
       }
      },
@@ -349430,7 +349454,7 @@
    "cccccccc....N..........cccccc..............Ncccccccc",
    "cccccccc......c........!EDDE.........c......cccccccc",
    "cccccccc..N...cc....................cc......cccccccc",
-   "cccccccc.......cc..................cc.......cccccccc",
+   "cccccccc.......cc........N..N......cc.......cccccccc",
    "cccccccc......c.cc........N.......cc.c......cccccccc",
    "cccccccc.........cccccccc..cccccccc.....NN..cccccccc",
    "cccccccc.....c.cccccccccc..cccccccccc.......cccccccc",
@@ -349700,6 +349724,38 @@
       "Feeling lost? A Pokemon Center always knows the way home."
      ]
     }
+   },
+   {
+    "text": "HYPER POTIONS",
+    "action": "EVENT",
+    "color": "GOLD",
+    "flag_condition": "not gap_phenac_city_hyper_potion",
+    "event": {
+     "flag": "gap_phenac_city_hyper_potion",
+     "gift_item": {
+      "HYPER_POTION": 2
+     },
+     "lines": [
+      "Something by the fountain..."
+     ]
+    },
+    "condition": "orre_part2"
+   },
+   {
+    "text": "ULTRA BALLS",
+    "action": "EVENT",
+    "color": "GOLD",
+    "flag_condition": "not gap_phenac_city_ultra_ball",
+    "event": {
+     "flag": "gap_phenac_city_ultra_ball",
+     "gift_item": {
+      "ULTRA_BALL": 3
+     },
+     "lines": [
+      "Something by the canal..."
+     ]
+    },
+    "condition": "orre_part2"
    },
    {
     "text": "Cipher Peon Ertlig",
@@ -351054,8 +351110,8 @@
      "c.N.ccccccc.c.c",
      "c...ccccccc...c",
      "c......N......c",
-     "c.............c",
-     "c..c......N...c",
+     "c....N.N.N....c",
+     "c..c.......N..c",
      "cc...c...c...cc",
      "cc...c...c...cc",
      "cccccccvccccccc",
@@ -351117,6 +351173,54 @@
         }
        }
       ]
+     },
+     {
+      "text": "TM WATER PULSE",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_phenac_city_tm135",
+      "event": {
+       "flag": "gap_phenac_city_tm135",
+       "gift_item": {
+        "TM135": 1
+       },
+       "lines": [
+        "Something by the pool..."
+       ]
+      },
+      "condition": "orre_part2"
+     },
+     {
+      "text": "PP UP",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_phenac_city_pp_up",
+      "event": {
+       "flag": "gap_phenac_city_pp_up",
+       "gift_item": {
+        "PP_UP": 1
+       },
+       "lines": [
+        "Something behind the counter..."
+       ]
+      },
+      "condition": "orre_part2"
+     },
+     {
+      "text": "WATER STONE",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_phenac_city_water_stone",
+      "event": {
+       "flag": "gap_phenac_city_water_stone",
+       "gift_item": {
+        "WATER_STONE": 1
+       },
+       "lines": [
+        "Something in the fountain..."
+       ]
+      },
+      "condition": "orre_part2"
      },
      "GYM LEADER MISTY"
     ],
@@ -352559,7 +352663,7 @@
    "ccccccccccccccccccc............N......cccccccc",
    "ccccccccccccccccccc........cccc.......cccccccc",
    "ccccccccccccccccccc.......cccccc......cccccccc",
-   "cccccccccccccccc.N........ccccccc.cccccccccccc",
+   "cccccccccccccccc.N.....N..ccccccc.cccccccccccc",
    "cccccccccccccccN....N.....cccccccccccccccccccc",
    "cccccccccccccccN..N...N.N.cccccccccccccccccccc",
    "ccccccccccccccc.N..N.....ccccccccccccccccccccc",
@@ -352909,6 +353013,22 @@
       "Chaser Emok: Okay, okay, you can walk through."
      ]
     }
+   },
+   {
+    "text": "GREAT BALLS",
+    "action": "EVENT",
+    "color": "GOLD",
+    "flag_condition": "not gap_pyrite_town_great_ball",
+    "event": {
+     "flag": "gap_pyrite_town_great_ball",
+     "gift_item": {
+      "GREAT_BALL": 2
+     },
+     "lines": [
+      "Something behind a barrel..."
+     ]
+    },
+    "condition": "orre_part2"
    },
    {
     "text": "Chaser Calda",
@@ -354345,7 +354465,7 @@
      "c..................ccccccccccccccccc",
      "cc.................c......c........c",
      "cc.................c..........N..N.c",
-     "c..................................c",
+     "c................N.................c",
      "cc.................c...............c",
      "cc................cc.......ccc.....c",
      "cccccccccvcccccccccc.......ccc.....c",
@@ -354434,6 +354554,22 @@
         "Reath: Zzz... Miror B.... more music... zzz..."
        ]
       }
+     },
+     {
+      "text": "HYPER POTION",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_pyrite_town_hyper_potion",
+      "event": {
+       "flag": "gap_pyrite_town_hyper_potion",
+       "gift_item": {
+        "HYPER_POTION": 1
+       },
+       "lines": [
+        "Something on the desk..."
+       ]
+      },
+      "condition": "orre_part2"
      },
      {
       "text": "Miror B. Peon Ferma",
@@ -354788,9 +354924,9 @@
      "ccc..cc.............cc..ccc",
      "ccc...c.............c...ccc",
      "c.....c....ccccc....c.....c",
-     "c.....c....ccccc....c.....c",
+     "c.....c..N.ccccc....c.....c",
      "c..........ccccc..........c",
-     "c.....c....ccccc....c.....c",
+     "c.....c..N.ccccc.N..c.....c",
      "c.c...c....ccccc....c...c.c",
      "cc...cc.............cc...cc",
      "cccccccccc.ccccc.cccccccccc",
@@ -354812,6 +354948,54 @@
     },
     "buildings": {},
     "people": [
+     {
+      "text": "PARLYZ HEAL",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_pyrite_town_paralyze_heal",
+      "event": {
+       "flag": "gap_pyrite_town_paralyze_heal",
+       "gift_item": {
+        "PARALYZE_HEAL": 1
+       },
+       "lines": [
+        "Something on a table..."
+       ]
+      },
+      "condition": "orre_part2"
+     },
+     {
+      "text": "GREAT BALLS",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_pyrite_town_great_ball_2",
+      "event": {
+       "flag": "gap_pyrite_town_great_ball_2",
+       "gift_item": {
+        "GREAT_BALL": 2
+       },
+       "lines": [
+        "Something under a bed..."
+       ]
+      },
+      "condition": "orre_part2"
+     },
+     {
+      "text": "FOCUS BAND",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_pyrite_town_focus_band",
+      "event": {
+       "flag": "gap_pyrite_town_focus_band",
+       "gift_item": {
+        "FOCUS_BAND": 1
+       },
+       "lines": [
+        "Something in a drawer..."
+       ]
+      },
+      "condition": "orre_part2"
+     },
      {
       "text": "Hotel clerk",
       "action": "EVENT",
@@ -355135,14 +355319,14 @@
    "cccccccc.......ccccc......N.....ccccccccccccccccccccccccc..N.......cc....cccccccccccc",
    "cccccccc.......cGDGcc..c........cccHDHccccccccccccccccccc................cccccccccccc",
    "cccccccc...N........c..c........cc...........cc........cc...N.........N..cccccccccccc",
-   "cccccccc............c..ccccccccccc...N.......cc..ccccc.cc..........cc..cccccccccccccc",
-   "cccccccc............c..ccccccccccc.......cccccc..ccccc.ccccc.......cc..cccccccccccccc",
+   "cccccccc............c..ccccccccccc...N..N....cc..ccccc.cc..........cc..cccccccccccccc",
+   "cccccccc............c..ccccccccccc.....N.cccccc..ccccc.ccccc.......cc..cccccccccccccc",
    "ccccccccccccccccccc..............c.......cccccc..cIDIc.cccc.......Ncc.ccccccccccccccc",
-   "cccccccccccccccccccc.............c.ccccccc.............ccc.........cc.ccccccccccccccc",
+   "cccccccccccccccccccc.............c.ccccccc.....N.......ccc.........cc.ccccccccccccccc",
    "cccccccccccccccccccc.............c.ccccccc.........................cccccccccccccccccc",
    "cccccccccccccccccccc...c...c.....c.ccccccc.cccc.............ccccccccccccccccccccccccc",
    "ccccccccccccccccccccN..c...c.....c............c........cc..cccccccccccccccccccccccccc",
-   "cccccccccccccccccccc...c..cc.....c......c..............cc.ccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc...c..cc.....c......c.N............cc.ccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccc...c.....c.cccc.c...ccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccc...c................ccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccc...c........N.......ccccccccccccccccccccccccccccccccccccccccc",
@@ -355653,6 +355837,37 @@
     }
    },
    {
+    "text": "EXP. SHARE",
+    "action": "EVENT",
+    "color": "GOLD",
+    "flag_condition": "not gap_agate_village_exp_share",
+    "event": {
+     "flag": "gap_agate_village_exp_share",
+     "gift_item": {
+      "EXP_SHARE": 1
+     },
+     "lines": [
+      "Something by a fence..."
+     ]
+    }
+   },
+   {
+    "text": "ETHER",
+    "action": "EVENT",
+    "color": "GOLD",
+    "flag_condition": "not gap_agate_village_ether",
+    "event": {
+     "flag": "gap_agate_village_ether",
+     "gift_item": {
+      "ETHER": 1
+     },
+     "lines": [
+      "Something under a bench..."
+     ]
+    },
+    "condition": "orre_part2"
+   },
+   {
     "text": "Slowpoke",
     "action": "EVENT",
     "event": {
@@ -355662,6 +355877,22 @@
     }
    },
    {
+    "text": "POTIONS",
+    "action": "EVENT",
+    "color": "GOLD",
+    "flag_condition": "not gap_agate_village_potion",
+    "event": {
+     "flag": "gap_agate_village_potion",
+     "gift_item": {
+      "POTION": 3
+     },
+     "lines": [
+      "Something by a tree..."
+     ]
+    },
+    "condition": "orre_part2"
+   },
+   {
     "text": "Kid",
     "action": "EVENT",
     "event": {
@@ -355669,6 +355900,22 @@
       "My dad's Pokemon are so cool!"
      ]
     }
+   },
+   {
+    "text": "POKE BALLS",
+    "action": "EVENT",
+    "color": "GOLD",
+    "flag_condition": "not gap_agate_village_poke_ball",
+    "event": {
+     "flag": "gap_agate_village_poke_ball",
+     "gift_item": {
+      "POKE_BALL": 1
+     },
+     "lines": [
+      "Something in the grass..."
+     ]
+    },
+    "condition": "orre_part2"
    },
    {
     "text": "Bodybuilder Dosk",
@@ -356610,7 +356857,7 @@
    "cccccccc..ccccccc..cccccccccccc..ccccccccccccc..ccccCDCccc.....cccccccccccc",
    "cccccccc..ccccccc..cccccccccccc...cccccccccccc..ccccc.ccccc....cccccccccccc",
    "ccccccccc..cccccc..cccccccccccc...cccccccccccc..ccccc.ccccc....cccccccccccc",
-   "ccccccccc..cccccc..cccccccccccc...DEcccccccccc..ccccc.ccccc....cccccccccccc",
+   "ccccccccc..cccccc..cccccccccccc.N.DEcccccccccc..ccccc.ccccc....cccccccccccc",
    "ccccccccc..cccccc..ccccccccccccc..cccccccccccc..cccc...cccc..cccccccccccccc",
    "ccccccccc..cccc....ccccccccccccccccccccccccccc.....N.........cccccccccccccc",
    "ccccccccc..cccc....ccccccccccccccccccccccccccc...N...........cccccccccccccc",
@@ -356810,6 +357057,22 @@
     }
    },
    "door:harbor",
+   {
+    "text": "POKE BALLS",
+    "action": "EVENT",
+    "color": "GOLD",
+    "flag_condition": "not gap_gateon_port_poke_ball",
+    "event": {
+     "flag": "gap_gateon_port_poke_ball",
+     "gift_item": {
+      "POKE_BALL": 3
+     },
+     "lines": [
+      "Something by the pier..."
+     ]
+    },
+    "condition": "orre_part2"
+   },
    "The Cipher Rumor",
    {
     "text": "Navigator Berk",
@@ -357174,7 +357437,7 @@
      "ccc......c",
      "cc^......c",
      "ccc......c",
-     "c........c",
+     "c....N...c",
      "c........c",
      "c.....cccc",
      "c.....cccc",
@@ -357184,7 +357447,23 @@
      "^": "ROOM:krabby"
     },
     "buildings": {},
-    "people": [],
+    "people": [
+     {
+      "text": "SUPER POTION",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_gateon_port_super_potion",
+      "event": {
+       "flag": "gap_gateon_port_super_potion",
+       "gift_item": {
+        "SUPER_POTION": 1
+       },
+       "lines": [
+        "Something under a table..."
+       ]
+      }
+     }
+    ],
     "signs": [],
     "roofs": {
      "_picture": {
@@ -357593,9 +357872,9 @@
      "ccccc..........ccc",
      "cccc..........N^cc",
      "ccc............ccc",
+     "cc.......N.......c",
      "cc...............c",
-     "cc...............c",
-     "c................c",
+     "c........N.......c",
      "cc..............cc",
      "cc..............cc",
      "c......N!.!......c",
@@ -357643,6 +357922,36 @@
          ]
         }
        }
+      }
+     },
+     {
+      "text": "POTION",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_gateon_port_potion",
+      "event": {
+       "flag": "gap_gateon_port_potion",
+       "gift_item": {
+        "POTION": 1
+       },
+       "lines": [
+        "Something in a crate..."
+       ]
+      }
+     },
+     {
+      "text": "PARLYZ HEAL",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_gateon_port_paralyze_heal",
+      "event": {
+       "flag": "gap_gateon_port_paralyze_heal",
+       "gift_item": {
+        "PARALYZE_HEAL": 1
+       },
+       "lines": [
+        "Something by the stairs..."
+       ]
       }
      },
      {
@@ -357787,7 +358096,7 @@
      "ccccc.........N^cc",
      "cc.............ccc",
      "c................c",
-     "cc..............cc",
+     "cc.......N......cc",
      "cc..............cc",
      "c................c",
      "ccc..............c",
@@ -357835,6 +358144,21 @@
          ]
         }
        }
+      }
+     },
+     {
+      "text": "AWAKENING",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_gateon_port_awakening",
+      "event": {
+       "flag": "gap_gateon_port_awakening",
+       "gift_item": {
+        "AWAKENING": 1
+       },
+       "lines": [
+        "Something by the window..."
+       ]
       }
      }
     ],
@@ -358816,7 +359140,7 @@
    "ccccccccccc..........................................ccccccccccccccccc",
    "ccccccccccc..........................................ccccccccccccccccc",
    "ccccccccccc..........................................ccccccccccccccccc",
-   "ccccccccccc..........................................ccccccccccccccccc",
+   "ccccccccccc........................N.................ccccccccccccccccc",
    "ccccccccccc................................ccccc.....ccccccccccccccccc",
    "ccccccccccc.....ccccc..............cccc....ccccc.....ccccccccccccccccc",
    "ccccccccccc.....ccccc....cccc......cccc....ccccc.....ccccccccccccccccc",
@@ -358879,6 +359203,21 @@
     "event": {
      "lines": [
       "Cubone taps its bone."
+     ]
+    }
+   },
+   {
+    "text": "PROTEIN",
+    "action": "EVENT",
+    "color": "GOLD",
+    "flag_condition": "not gap_realgam_tower_protein",
+    "event": {
+     "flag": "gap_realgam_tower_protein",
+     "gift_item": {
+      "PROTEIN": 1
+     },
+     "lines": [
+      "Something by a pillar..."
      ]
     }
    }
@@ -359001,7 +359340,7 @@
      ".c...c.c.c...c.c.c...c.c",
      ".c..cc.c.cc.cc.c.cc.cc.c",
      "..c.......c.......c....c",
-     ".......................c",
+     "............N.N........c",
      "....N.....N.....N......c",
      ".......................c",
      "cccccccvcccccccccccccccc",
@@ -359015,6 +359354,36 @@
     },
     "buildings": {},
     "people": [
+     {
+      "text": "ULTRA BALL",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_realgam_tower_ultra_ball",
+      "event": {
+       "flag": "gap_realgam_tower_ultra_ball",
+       "gift_item": {
+        "ULTRA_BALL": 1
+       },
+       "lines": [
+        "Something by the stairs..."
+       ]
+      }
+     },
+     {
+      "text": "CARBOS",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_realgam_tower_carbos",
+      "event": {
+       "flag": "gap_realgam_tower_carbos",
+       "gift_item": {
+        "CARBOS": 1
+       },
+       "lines": [
+        "Something under a seat..."
+       ]
+      }
+     },
      {
       "text": "Hunter Aline",
       "action": "EVENT",
@@ -363272,7 +363641,7 @@
    "cccccccccADAcccccccc",
    "ccccccccc...cccccccc",
    "ccccccccc.N.cccccccc",
-   "ccccccccc...cccccccc",
+   "ccccccccc..Ncccccccc",
    "cccccccccN..cccccccc",
    "cccccccccBDBcccccccc",
    "cccccccccccccccccccc",
@@ -363331,6 +363700,21 @@
        ]
       }
      }
+    }
+   },
+   {
+    "text": "ANTIDOTES",
+    "action": "EVENT",
+    "color": "GOLD",
+    "flag_condition": "not gap_pokemon_hq_lab_antidote",
+    "event": {
+     "flag": "gap_pokemon_hq_lab_antidote",
+     "gift_item": {
+      "ANTIDOTE": 2
+     },
+     "lines": [
+      "Something by the gate..."
+     ]
     }
    },
    {
@@ -363446,7 +363830,7 @@
      "ccc...N....^cc",
      ".cc........^cc",
      "...N.....N...c",
-     ".............c",
+     ".......N.....c",
      "ccccc...cccccc",
      ".............c",
      "....N...N..N.c",
@@ -363557,6 +363941,21 @@
        ],
        "done": [
         "Lily: The Professor's working day and night on the Purify Chamber."
+       ]
+      }
+     },
+     {
+      "text": "POTIONS",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_pokemon_hq_lab_potion",
+      "event": {
+       "flag": "gap_pokemon_hq_lab_potion",
+       "gift_item": {
+        "POTION": 3
+       },
+       "lines": [
+        "Something on a shelf..."
        ]
       }
      },
@@ -364706,7 +365105,7 @@
      "ccc.Ncccc.........cc",
      "ccccccc..........ccc",
      "cccc.cc..........ccc",
-     "cccc..NN....X...cccc",
+     "cccc..NN..N.X...cccc",
      "cccc............cccc",
      "cccc...........ccccc",
      "cccc..X.......cccccc",
@@ -364744,7 +365143,23 @@
      "Ultra Balls",
      "Silk Scarf",
      "SNAG AGAIN",
-     "SNAG SHADOW POKEMON"
+     "SNAG SHADOW POKEMON",
+     {
+      "text": "BURN HEALS",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_relic_cave_burn_heal",
+      "event": {
+       "flag": "gap_relic_cave_burn_heal",
+       "gift_item": {
+        "BURN_HEAL": 2
+       },
+       "lines": [
+        "Something between the rocks..."
+       ]
+      },
+      "condition": "orre_part2"
+     }
     ],
     "trainer_spots": [
      "Fun Old Man Cron",
@@ -364789,8 +365204,8 @@
      "....ccccccccc.......",
      "....cc....ccc.......",
      "....cc......c.......",
-     "....c.......c.......",
-     "....1.......c.......",
+     "....c....N..c.......",
+     "....1.....N.c.......",
      "....c.......c.......",
      "....cc.....cc.......",
      "....ccc...ccc.......",
@@ -364808,7 +365223,40 @@
      ]
     },
     "parts": true,
-    "people": [],
+    "people": [
+     {
+      "text": "SUPER POTION",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_relic_cave_super_potion",
+      "event": {
+       "flag": "gap_relic_cave_super_potion",
+       "gift_item": {
+        "SUPER_POTION": 1
+       },
+       "lines": [
+        "Something by the wall..."
+       ]
+      },
+      "condition": "orre_part2"
+     },
+     {
+      "text": "POKE BALL",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_relic_cave_poke_ball",
+      "event": {
+       "flag": "gap_relic_cave_poke_ball",
+       "gift_item": {
+        "POKE_BALL": 1
+       },
+       "lines": [
+        "Something in a hollow..."
+       ]
+      },
+      "condition": "orre_part2"
+     }
+    ],
     "trainer_spots": [],
     "roofs": {
      "_picture": {
@@ -365858,7 +366306,7 @@
      "c..ccc..............................................cc",
      "c..ccc..........c...................c...............cc",
      "c...X...........c...................c................c",
-     "c...............c...................ccc..........ccccc",
+     "c...............c..........N........ccc..........ccccc",
      "cc..............c...................ccc............ccc",
      "cccccccc.ccccccccccccccccccccc.c.ccccccccccccccccccccc",
      "cccccccc.ccccccccccccccccccccccccccccccccccccccccccccc",
@@ -365889,6 +366337,22 @@
     "people": [
      "Great Balls",
      "Hunter Doken",
+     {
+      "text": "ETHER",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_pyrite_building_ether",
+      "event": {
+       "flag": "gap_pyrite_building_ether",
+       "gift_item": {
+        "ETHER": 1
+       },
+       "lines": [
+        "Something on a desk..."
+       ]
+      },
+      "condition": "orre_part2"
+     },
      "CHASER KAI AT THE LIFT",
      "Ein File H",
      "Revive"
@@ -365949,8 +366413,8 @@
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccc.ccc.ccc.ccc..ccccccc.ccc....c1c.cc...cccccccNcccc",
      "c.ccc.ccc.ccc.ccc..Xccccc.......N.....c.c....cccc...ccc",
-     "c.ccc.ccc.ccc.ccc.....c...............c..X...X.......cc",
-     "c..X...........................NXX...........X.N.....Xc",
+     "c.ccc.ccc.ccc.ccc.....c...N...........c..X...X.......cc",
+     "c..X.......................N...NXX...........X.N.....Xc",
      "c.........N.........N.c...............c.............ccc",
      "c.....................ccc.............c.............ccc",
      "c.....................ccc.............ccc.............c",
@@ -365969,6 +366433,38 @@
     "people": [
      "Miror B. Peon Reath",
      "SNAG SHADOW POKEMON",
+     {
+      "text": "REVIVE",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_pyrite_building_revive",
+      "event": {
+       "flag": "gap_pyrite_building_revive",
+       "gift_item": {
+        "REVIVE": 1
+       },
+       "lines": [
+        "Something by a plant..."
+       ]
+      },
+      "condition": "orre_part2"
+     },
+     {
+      "text": "HP UP",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_pyrite_building_hp_up",
+      "event": {
+       "flag": "gap_pyrite_building_hp_up",
+       "gift_item": {
+        "HP_UP": 1
+       },
+       "lines": [
+        "Something in a cabinet..."
+       ]
+      },
+      "condition": "orre_part2"
+     },
      "SNAG AGAIN",
      "Miror B. Peon Ferma",
      "Ein File S",
@@ -366054,8 +366550,8 @@
      "c..cc..........c",
      "c..cc.....1cc..c",
      "c..........cc..c",
-     "c.cc.....cccc.cc",
-     "c..........ccccc",
+     "c.cc....Ncccc.cc",
+     "c.....N....ccccc",
      "cccccc..cccccccc",
      "ccc....X...ccccc",
      "ccc.N..N...ccccc",
@@ -366084,6 +366580,38 @@
     },
     "parts": true,
     "people": [
+     {
+      "text": "MAX POTIONS",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_snagem_hideout_max_potion",
+      "event": {
+       "flag": "gap_snagem_hideout_max_potion",
+       "gift_item": {
+        "MAX_POTION": 3
+       },
+       "lines": [
+        "Something under a bunk..."
+       ]
+      },
+      "condition": "col_cail_post"
+     },
+     {
+      "text": "ELIXIR",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_snagem_hideout_elixir",
+      "event": {
+       "flag": "gap_snagem_hideout_elixir",
+       "gift_item": {
+        "ELIXIR": 1
+       },
+       "lines": [
+        "Something in a crate..."
+       ]
+      },
+      "condition": "col_cail_post"
+     },
      {
       "text": "Team Snagem Niver",
       "action": "EVENT",
@@ -366273,11 +366801,11 @@
      "c.............c",
      "ccccccccccccXcc",
      "c...........N.c",
-     "cN.N...N.N.N..c",
+     "cN.N.N.N.N.N..c",
      "c.............c",
      "ccNcccccccccccc",
      "cc...........cc",
-     "c.......N.N.NXc",
+     "c...N.N.N.N.NXc",
      "c.............c",
      "ccccccccccccXcc",
      "ccccc.c..c.N..c",
@@ -366679,6 +367207,22 @@
      "SNAG SHADOW POKEMON",
      "PP UP",
      {
+      "text": "PP UPS",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_snagem_hideout_pp_up",
+      "event": {
+       "flag": "gap_snagem_hideout_pp_up",
+       "gift_item": {
+        "PP_UP": 3
+       },
+       "lines": [
+        "Something in Gonzap's old stash..."
+       ]
+      },
+      "condition": "col_cail_post"
+     },
+     {
       "text": "Team Snagem Rions",
       "action": "EVENT",
       "event": {
@@ -366901,6 +367445,38 @@
       }
      },
      "SNAG AGAIN",
+     {
+      "text": "MAX REVIVES",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_snagem_hideout_max_revive",
+      "event": {
+       "flag": "gap_snagem_hideout_max_revive",
+       "gift_item": {
+        "MAX_REVIVE": 2
+       },
+       "lines": [
+        "Something in a locker..."
+       ]
+      },
+      "condition": "col_cail_post"
+     },
+     {
+      "text": "MAX ELIXIR",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_snagem_hideout_max_elixir",
+      "event": {
+       "flag": "gap_snagem_hideout_max_elixir",
+       "gift_item": {
+        "MAX_ELIXIR": 1
+       },
+       "lines": [
+        "Something behind the bars..."
+       ]
+      },
+      "condition": "col_cail_post"
+     },
      {
       "text": "Team Snagem Crudo",
       "action": "EVENT",
@@ -367281,11 +367857,11 @@
      "ccccccccccccccc..ccccccc",
      "ccccccccccccccc..ccccccc",
      "c.....c.....ccc..ccccccc",
-     "c.....N..c..ccc..ccccccc",
+     "c.....N.Nc..ccc..ccccccc",
      "cc........c.ccc..ccccccc",
      "c.........N.ccc..ccccccc",
      "c..c...........N.ccccccc",
-     "c.......c........ccccccc",
+     "c.......c..N.....ccccccc",
      "c...c.......cccccccccccc",
      "c......c...ccccccccccccc",
      "c...........cccccccccccc",
@@ -367835,6 +368411,22 @@
        ]
       }
      },
+     {
+      "text": "MAX ETHERS",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_snagem_hideout_max_ether",
+      "event": {
+       "flag": "gap_snagem_hideout_max_ether",
+       "gift_item": {
+        "MAX_ETHER": 2
+       },
+       "lines": [
+        "Something on a shelf..."
+       ]
+      },
+      "condition": "col_cail_post"
+     },
      "FULL HEALS",
      {
       "text": "Rider Nelis",
@@ -367909,6 +368501,22 @@
         "Nelis: ..."
        ]
       }
+     },
+     {
+      "text": "RARE CANDIES",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_snagem_hideout_rare_candy",
+      "event": {
+       "flag": "gap_snagem_hideout_rare_candy",
+       "gift_item": {
+        "RARE_CANDY": 3
+       },
+       "lines": [
+        "Something in a sack..."
+       ]
+      },
+      "condition": "col_cail_post"
      }
     ],
     "trainer_spots": [],
@@ -367988,7 +368596,7 @@
      "cccc...cccc",
      "cccc...cccc",
      "cccc...cccc",
-     "cccc...cccc",
+     "cccc.N.cccc",
      "c..c......c",
      "c.........c",
      "c.........c",
@@ -368023,6 +368631,21 @@
     "people": [
      "SNAG SHADOW POKEMON",
      "SNAG AGAIN",
+     {
+      "text": "HYPER POTION",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_xd_cipher_key_lair_hyper_potion",
+      "event": {
+       "flag": "gap_xd_cipher_key_lair_hyper_potion",
+       "gift_item": {
+        "HYPER_POTION": 1
+       },
+       "lines": [
+        "Something by a crate..."
+       ]
+      }
+     },
      "TEAM SNAGEM BIDEN",
      "THUG ZOOK"
     ],
@@ -368172,7 +368795,7 @@
      "c...X....ccccccc.............N.c",
      "c.N......ccccccc......X........c",
      "c.....X..c..c..c...............c",
-     "c..............................c",
+     "c................N.............c",
      "c1.......c..c..c...............c",
      "cccc.ccccccccccc...............c",
      "cc......cccccccc...........ccccc",
@@ -368202,6 +368825,21 @@
      "SYSTEM LEVER",
      "CRATE PANEL",
      "CRATE RESET PANEL",
+     {
+      "text": "HYPER POTION",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_xd_cipher_key_lair_hyper_potion_2",
+      "event": {
+       "flag": "gap_xd_cipher_key_lair_hyper_potion_2",
+       "gift_item": {
+        "HYPER_POTION": 1
+       },
+       "lines": [
+        "Something in a box room..."
+       ]
+      }
+     },
      "HP UP",
      "MAX REVIVE"
     ],
@@ -368294,7 +368932,7 @@
      "c1.....c........c......c",
      "c......c..X.....c..N...c",
      "c..X...c........c..X...c",
-     "c......................c",
+     "c...........N..........c",
      "c......c........c......c",
      "c......ccc.cccccc......c",
      "c...N..c........c....1.c",
@@ -368316,6 +368954,21 @@
     "parts": true,
     "people": [
      "CONTROL PANEL",
+     {
+      "text": "TM EARTHQUAKE",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_xd_cipher_key_lair_tm149",
+      "event": {
+       "flag": "gap_xd_cipher_key_lair_tm149",
+       "gift_item": {
+        "TM149": 1
+       },
+       "lines": [
+        "Something by the controls..."
+       ]
+      }
+     },
      "CIPHER PEON SMARTON"
     ],
     "trainer_spots": [
@@ -369991,7 +370644,7 @@
      "c...............c",
      "c...............c",
      "ccccccc...ccccccc",
-     "ccccccc...ccccccc",
+     "ccccccc.N.ccccccc",
      "ccccccc...ccccccc",
      "ccccccc...ccccccc",
      "ccccccc...ccccccc",
@@ -370021,7 +370674,24 @@
      ]
     },
     "parts": true,
-    "people": [],
+    "people": [
+     {
+      "text": "FULL HEAL",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_mt_battle_full_heal",
+      "event": {
+       "flag": "gap_mt_battle_full_heal",
+       "gift_item": {
+        "FULL_HEAL": 1
+       },
+       "lines": [
+        "Something by the path..."
+       ]
+      },
+      "condition": "orre_part2"
+     }
+    ],
     "trainer_spots": [],
     "roofs": {
      "_picture": {
@@ -370057,7 +370727,7 @@
      "cccccccc.c..c...cccccc",
      ".ccccccc.c.Nc...ccccc.",
      "....N.................",
-     "......................",
+     "...........N..........",
      "c....................c",
      "......................",
      ".....cc........cc.....",
@@ -370083,6 +370753,7 @@
     "people": [
      "MT. BATTLE RECEPTION",
      "MT. BATTLE NURSE",
+     "MT. BATTLE PRIZE",
      "START OVER FROM AREA 1"
     ],
     "trainer_spots": [],
@@ -370172,7 +370843,7 @@
      "ccccccccccc...cc",
      "cccccccccc..X..c",
      "cccccccccc.....c",
-     "cccccccccc.....c",
+     "cccccccccc.N...c",
      "ccccccccccc...cc",
      "cccccccccccc.ccc",
      "cccccccccccc.ccc",
@@ -370260,7 +370931,22 @@
      "DAKIM ATTACKS MT. BATTLE",
      "SNAG SHADOW POKEMON",
      "SNAG AGAIN",
-     "F-DISK"
+     "F-DISK",
+     {
+      "text": "TM STEEL WING",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_mt_battle_tm239",
+      "event": {
+       "flag": "gap_mt_battle_tm239",
+       "gift_item": {
+        "TM239": 1
+       },
+       "lines": [
+        "Something on a ledge..."
+       ]
+      }
+     }
     ],
     "trainer_spots": [
      "Area 1 Trainer 10",
@@ -372886,7 +373572,7 @@
      "cccccccccc..ccccccccc.........c",
      "cccccccccc..ccccccc1c.........c",
      "cccc.....c........<...........c",
-     "cccc.c..................Ncccc.c",
+     "cccc.c.......N.N........Ncccc.c",
      "cc1c.....................cccc.c",
      "c.....ccc.........cccc...cccN.c",
      "c.......................Ncccc.c",
@@ -372970,6 +373656,36 @@
     "parts": true,
     "people": [
      "FLOATING PLATFORM",
+     {
+      "text": "HYPER POTIONS",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_the_under_hyper_potion",
+      "event": {
+       "flag": "gap_the_under_hyper_potion",
+       "gift_item": {
+        "HYPER_POTION": 3
+       },
+       "lines": [
+        "Something behind a crate..."
+       ]
+      }
+     },
+     {
+      "text": "AMULET COIN",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_the_under_amulet_coin",
+      "event": {
+       "flag": "gap_the_under_amulet_coin",
+       "gift_item": {
+        "AMULET_COIN": 1
+       },
+       "lines": [
+        "Something in a corner..."
+       ]
+      }
+     },
      "CIPHER PEON KLOAK",
      "SILVA",
      "CIPHER PEON DAGUR",
@@ -373390,7 +374106,7 @@
      "c.................ccc",
      "c......N............c",
      "c.............cc....c",
-     "cccc..........c...c.c",
+     "cccc......N...c...c.c",
      "cccc..........ccccc.c",
      "c...................c",
      "c...................c",
@@ -373413,7 +374129,22 @@
     },
     "parts": true,
     "people": [
-     "BOY WITH A PART"
+     "BOY WITH A PART",
+     {
+      "text": "BLACKGLASSES",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_the_under_black_glasses",
+      "event": {
+       "flag": "gap_the_under_black_glasses",
+       "gift_item": {
+        "BLACK_GLASSES": 1
+       },
+       "lines": [
+        "Something on a shelf..."
+       ]
+      }
+     }
     ],
     "trainer_spots": [],
     "roofs": {
@@ -373621,7 +374352,7 @@
      "cc..ccc..cc",
      "c.N.N.....c",
      "c.....N.1cc",
-     "c.c.....1cc",
+     "c.c..N..1cc",
      "c.cc......c",
      "ccccc....cc",
      "cccccc1cccc",
@@ -373649,7 +374380,22 @@
     "people": [
      "MEGG",
      "NETT",
-     "BITT"
+     "BITT",
+     {
+      "text": "TM ATTRACT",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_the_under_tm240",
+      "event": {
+       "flag": "gap_the_under_tm240",
+       "gift_item": {
+        "TM240": 1
+       },
+       "lines": [
+        "Something under a table..."
+       ]
+      }
+     }
     ],
     "trainer_spots": [],
     "roofs": {
@@ -373741,7 +374487,7 @@
      "ccccccccccccc...c",
      "ccccccccccccc...c",
      "c...............c",
-     "c...X...........c",
+     "c...X...N.......c",
      "c...............c",
      "c...ccccccccccccc",
      "c...ccccccccccccc",
@@ -373770,6 +374516,21 @@
     },
     "parts": true,
     "people": [
+     {
+      "text": "TIMER BALLS",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_the_under_timer_ball",
+      "event": {
+       "flag": "gap_the_under_timer_ball",
+       "gift_item": {
+        "TIMER_BALL": 2
+       },
+       "lines": [
+        "Something on the stairs..."
+       ]
+      }
+     },
      "ULTRA BALLS"
     ],
     "trainer_spots": [
@@ -373812,7 +374573,7 @@
      "c........N............c",
      "c.....................c",
      "c.N...................c",
-     "c.....................c",
+     "c..........N..........c",
      "c...N.................c",
      "cccccccccccccccccccc..c",
      "cccccccccccccccccccc..c",
@@ -373834,6 +374595,21 @@
     "people": [
      "MAN IN DARK GLASSES",
      "SUBWAY KEY",
+     {
+      "text": "MAX POTIONS",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_the_under_max_potion",
+      "event": {
+       "flag": "gap_the_under_max_potion",
+       "gift_item": {
+        "MAX_POTION": 2
+       },
+       "lines": [
+        "Something by a pillar..."
+       ]
+      }
+     },
      "SUBWAY TRAIN"
     ],
     "trainer_spots": [],
@@ -374207,7 +374983,7 @@
      "c.....c........N.c.......N.c",
      "c.....c....X.....c....NN...c",
      "c.ccccccc.cccccccccc.c.ccccc",
-     "c......c...N.............X.c",
+     "c......c...N.........N...X.c",
      "c......c...................c",
      "cccccc.cccccc.cccccc.ccccccc",
      "c..........................c",
@@ -374234,7 +375010,22 @@
      "SHUTTER SWITCH",
      "SNAG SHADOW POKEMON",
      "SNAG AGAIN",
-     "DNA SAMPLE (1)"
+     "DNA SAMPLE (1)",
+     {
+      "text": "ELIXIR",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_shadow_pkmn_lab_elixir",
+      "event": {
+       "flag": "gap_shadow_pkmn_lab_elixir",
+       "gift_item": {
+        "ELIXIR": 1
+       },
+       "lines": [
+        "Something on a lab bench..."
+       ]
+      }
+     }
     ],
     "trainer_spots": [
      "Researcher Myron",
@@ -374309,7 +375100,7 @@
      "c..........c...X....c...X..c",
      "ccccc.cccccccccc.cccccc.cccc",
      "c......N...................c",
-     "c.....X....................c",
+     "c.....X.N..................c",
      "ccc.ccccccc.ccccccc.cccccc.c",
      "c.......c..........c.......c",
      "c...X...c.....X....c......1c",
@@ -374332,7 +375123,22 @@
     "people": [
      "DNA SAMPLE (2)",
      "ELIXIRS",
-     "DOWN ST. KEY"
+     "DOWN ST. KEY",
+     {
+      "text": "HP UP",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_shadow_pkmn_lab_hp_up",
+      "event": {
+       "flag": "gap_shadow_pkmn_lab_hp_up",
+       "gift_item": {
+        "HP_UP": 1
+       },
+       "lines": [
+        "Something in a cabinet..."
+       ]
+      }
+     }
     ],
     "trainer_spots": [
      "Researcher Coren",
@@ -374392,7 +375198,7 @@
      "c....N.N...c.......c...X...c",
      "cccccc.cccccccccc.cccc.ccccc",
      "c.............N...........Xc",
-     "c..........................c",
+     "c...........N..............c",
      "ccccccc.ccccccccc.cccccccccc",
      "c1...............N.........c",
      "c.....X....................c",
@@ -374593,6 +375399,21 @@
        ]
       }
      },
+     {
+      "text": "TM EARTHQUAKE",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_shadow_pkmn_lab_tm149",
+      "event": {
+       "flag": "gap_shadow_pkmn_lab_tm149",
+       "gift_item": {
+        "TM149": 1
+       },
+       "lines": [
+        "Something on a desk..."
+       ]
+      }
+     },
      "DNA SAMPLE (3)"
     ],
     "trainer_spots": [
@@ -374763,7 +375584,7 @@
      "c.....c........N.c.........c",
      "c.....c....X.....c....NN...c",
      "c.ccccccc.cccccccccc.c.ccccc",
-     "c......c.................X.c",
+     "c......c.....N.......N...X.c",
      "c......c...................c",
      "cccccc.cccccc.cccccc.ccccccc",
      "c.............N............c",
@@ -374788,6 +375609,36 @@
      "REVIVE",
      "SNAG SHADOW POKEMON",
      "SNAG AGAIN",
+     {
+      "text": "SUPER POTION",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_xd_cipher_lab_super_potion",
+      "event": {
+       "flag": "gap_xd_cipher_lab_super_potion",
+       "gift_item": {
+        "SUPER_POTION": 1
+       },
+       "lines": [
+        "Something on a workbench..."
+       ]
+      }
+     },
+     {
+      "text": "POKE BALLS",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_xd_cipher_lab_poke_ball",
+      "event": {
+       "flag": "gap_xd_cipher_lab_poke_ball",
+       "gift_item": {
+        "POKE_BALL": 3
+       },
+       "lines": [
+        "Something in the garage..."
+       ]
+      }
+     },
      "ETHER"
     ],
     "trainer_spots": [
@@ -374829,8 +375680,8 @@
      "c1.........c.....N..c..N...c",
      "c..........c...X....c...X..c",
      "ccccc.cccccccccc.cccccc.cccc",
-     "c......N...................c",
-     "c.....X....................c",
+     "c......N.................N.c",
+     "c..N..X.N..................c",
      "ccc.ccccccc.ccccccc.cccccc.c",
      "c.......c..........c.......c",
      "c...X...c.....X....c..X...1c",
@@ -374853,7 +375704,52 @@
     "people": [
      "SUPER POTIONS",
      "GREAT BALL",
-     "ID CARD"
+     "ID CARD",
+     {
+      "text": "GREAT BALL",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_xd_cipher_lab_great_ball",
+      "event": {
+       "flag": "gap_xd_cipher_lab_great_ball",
+       "gift_item": {
+        "GREAT_BALL": 1
+       },
+       "lines": [
+        "Something by a machine..."
+       ]
+      }
+     },
+     {
+      "text": "ETHER",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_xd_cipher_lab_ether",
+      "event": {
+       "flag": "gap_xd_cipher_lab_ether",
+       "gift_item": {
+        "ETHER": 1
+       },
+       "lines": [
+        "Something on a lab bench..."
+       ]
+      }
+     },
+     {
+      "text": "FULL HEAL",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_xd_cipher_lab_full_heal",
+      "event": {
+       "flag": "gap_xd_cipher_lab_full_heal",
+       "gift_item": {
+        "FULL_HEAL": 1
+       },
+       "lines": [
+        "Something in a cabinet..."
+       ]
+      }
+     }
     ],
     "trainer_spots": [
      "Cipher Peon Nexir",
@@ -375633,8 +376529,8 @@
      "ccccccccccccccccccccc",
      "c1.........c.......1c",
      "c..........?........c",
-     "c......?...c........c",
-     "c..........c....?...c",
+     "c......?.N.c........c",
+     "c..........c.N..?...c",
      "cccc?ccccccc........c",
      "c........N..?.......c",
      "c...................c",
@@ -375655,6 +376551,36 @@
     },
     "parts": true,
     "people": [
+     {
+      "text": "LEFTOVERS",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_ss_libra_leftovers",
+      "event": {
+       "flag": "gap_ss_libra_leftovers",
+       "gift_item": {
+        "LEFTOVERS": 1
+       },
+       "lines": [
+        "Something in a crate..."
+       ]
+      }
+     },
+     {
+      "text": "LUXURY BALL",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_ss_libra_luxury_ball",
+      "event": {
+       "flag": "gap_ss_libra_luxury_ball",
+       "gift_item": {
+        "LUXURY_BALL": 1
+       },
+       "lines": [
+        "Something under a tarp..."
+       ]
+      }
+     },
      "MAX ETHER"
     ],
     "trainer_spots": [],
@@ -375689,7 +376615,7 @@
      "cccccccccccccccccccccc",
      "cccccccccccccccccccccc",
      "c1.......N.c.........c",
-     "c..........?...N.....c",
+     "c.......N..?.N.N.....c",
      "c..........c.........c",
      "c..........c.........c",
      "cccccccccccccccccccccc"
@@ -375705,6 +376631,36 @@
     "parts": true,
     "people": [
      "BONSLY",
+     {
+      "text": "YELLOW FLUTE",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_ss_libra_yellow_flute",
+      "event": {
+       "flag": "gap_ss_libra_yellow_flute",
+       "gift_item": {
+        "YELLOW_FLUTE": 1
+       },
+       "lines": [
+        "Something in the sand..."
+       ]
+      }
+     },
+     {
+      "text": "TM FLAMETHROWER",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_ss_libra_tm125",
+      "event": {
+       "flag": "gap_ss_libra_tm125",
+       "gift_item": {
+        "TM125": 1
+       },
+       "lines": [
+        "Something in a cabin..."
+       ]
+      }
+     },
      "FIRE STONE"
     ],
     "trainer_spots": [],
@@ -376002,7 +376958,7 @@
      "c..............c...c",
      "c..................c",
      "c..................c",
-     "ccc.....N..........c",
+     "ccc.....N.N........c",
      "c..................c",
      "c................ccc",
      "c......N.........1cc",
@@ -376020,6 +376976,21 @@
     "parts": true,
     "people": [
      "Jovi",
+     {
+      "text": "RARE CANDIES",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not gap_kaminko_house_rare_candy",
+      "event": {
+       "flag": "gap_kaminko_house_rare_candy",
+       "gift_item": {
+        "RARE_CANDY": 2
+       },
+       "lines": [
+        "Something in a box of parts..."
+       ]
+      }
+     },
      "BATTLE CD 23"
     ],
     "trainer_spots": [],
@@ -378038,7 +379009,7 @@
         "name": "the Deep Colosseum",
         "prizes": [
          [
-          null,
+          "TAUNT",
           null
          ],
          [
@@ -378046,7 +379017,7 @@
           null
          ],
          [
-          null,
+          "REST",
           null
          ],
          [
@@ -378059,11 +379030,11 @@
          ]
         ],
         "money": [
-         12000,
+         20448,
          20936,
-         15000,
+         22148,
          18118,
-         25000
+         9984
         ]
        },
        "lines": [
