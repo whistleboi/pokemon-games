@@ -12,7 +12,7 @@ Pokemon itself.
 
 The courses (Bulbapedia): Speed (Hurdle Dash, Pennant Capture, Relay Run), Power (Block Smash, Circle Push, Goal Roll), Skill
 (Snow Throw, Goal Roll, Pennant Capture), Stamina (Ring Drop, Relay Run, Block Smash), Jump (Lamp Jump, Disc Catch, Hurdle
-Dash). Built one course a batch: BUILT lists those open. The events: src/states/systems/pokeathlon_events.py.
+Dash). Built one course a batch: BUILT lists those open (Speed, Power). The events: src/states/systems/pokeathlon_events.py.
 Bonuses: Challenge (75 - the team's stars, as the species have them), No-Miss (10 a Pokemon with no miss all course).
 State: story flags "athlon_points", "athlon_medals" {species: [courses]}, "athlon_records" {course: best}, "athlon_wins"."""
 import datetime
@@ -24,7 +24,7 @@ STATS = ("speed", "power", "skill", "stamina", "jump")
 STAT_NAMES = {"speed": "Speed", "power": "Power", "skill": "Skill", "stamina": "Stamina", "jump": "Jump"}
 COURSES = {"speed": ["hurdle", "pennant", "relay"], "power": ["block", "circle", "goal"], "skill": ["snow", "goal", "pennant"],
            "stamina": ["ring", "relay", "block"], "jump": ["lamp", "disc", "hurdle"]}
-BUILT = ("speed",)
+BUILT = ("speed", "power")
 EVENT_NAMES = {"hurdle": "Hurdle Dash", "pennant": "Pennant Capture", "relay": "Relay Run", "block": "Block Smash",
                "circle": "Circle Push", "goal": "Goal Roll", "snow": "Snow Throw", "ring": "Ring Drop", "lamp": "Lamp Jump",
                "disc": "Disc Catch"}
@@ -161,7 +161,7 @@ def event(state, ev, lines, show):
         if c is None:
             return show(["Come back any time! Points: " + str(int(story.story_flags.get("athlon_points", 0)))])
         if c not in BUILT:
-            return show([f"The {STAT_NAMES[c]} Course isn't running yet. Try the Speed Course!"])
+            return show([f"The {STAT_NAMES[c]} Course isn't running yet. Try the {' or '.join(STAT_NAMES[b] for b in BUILT)} Course!"])
         team = [p for p in story.player_team if p is not None and not p.__dict__.get("is_egg")]
         if len(team) < 3:
             return show(["You need three Pokemon to enter the Pokeathlon!"])
