@@ -755,6 +755,32 @@ check(_rl("LEGEND") == "Legend Ribbon" and all(p.ribbons == ["LEGEND"] for p in 
 story.story_flags.pop("defeated_red", None)
 
 
+print("21) Johto's phone on its days (12-14, HGSS): trainers ring on their own day; gift-givers ring once a week, then hand it over on their route")
+from src.world import phone as _ph2, johto_phone as _jp
+import datetime as _dtm
+johto(badges=8)
+story.inventory["POKEGEAR"] = 1
+story.story_flags["phone_contacts"] = {"JOHTO_ROUTE_34|Picnicker Gina": -1}
+for _k in [k for k in story.story_flags if str(k).startswith(("phone_gift", "phone_swarm"))]:
+    story.story_flags.pop(_k, None)
+story.current_area_key = "VIOLET_CITY"
+_jp._NOW = _dtm.datetime(2026, 11, 23, 14, 0)   # (a Monday: not Gina's day)
+_c0 = _ph2.ring(g, "VIOLET_CITY")
+_jp._NOW = _dtm.datetime(2026, 11, 29, 14, 0)   # (Sunday afternoon: hers)
+_c1 = _ph2.ring(g, "VIOLET_CITY")
+check(not any("Gina" in str(l) for l in _c0) and any("Leaf Stone" in str(l) for l in _c1), f"Gina rings on Sunday, not Monday, about a Leaf Stone ({_c1[1:2]})")
+check(not any("Leaf Stone" in str(l) for l in _ph2.ring(g, "VIOLET_CITY")), "...once a week")
+_n0 = story.inventory.get("LEAF_STONE", 0)
+_c2 = _ph2.ring(g, "JOHTO_ROUTE_34")
+check(story.inventory.get("LEAF_STONE", 0) == _n0 + 1 and any("received" in str(l) for l in _c2), f"...and on Route 34 she hands it over ({_c2[-1:]})")
+_bk = dict((n, l) for n, w, l in _ph2.book(g))
+_jp._NOW = _dtm.datetime(2026, 11, 26, 14, 0)   # (a Thursday)
+_bk2 = dict((n, l) for n, w, l in _ph2.book(g))
+check("Sunday afternoon" in _bk2.get("Picnicker Gina", ""), f"calling her on another day: she names her day ({_bk2.get('Picnicker Gina')})")
+_jp._NOW = None
+story.story_flags.pop("phone_contacts", None)
+
+
 # (pictures to look at: the Bell Tower's Suicune, Ilex's Farfetch'd)
 johto(badges=8, flags=("wise_trio_beaten",), items=("CLEAR_BELL",))
 story.story_flags.pop("bell_tower_suicune_defeated", None)
