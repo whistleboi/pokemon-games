@@ -984,5 +984,65 @@ _g7["move people"] = (_rp.get("Move Deleter", {}).get("quips") == "move_deleter"
 check(all(_g7.values()), f"G7a: the shut doors open - Poppy Field (Bellossom, then its Miracle Seed), the Gym's Charizard cave, "
       f"Realgam's Dojo (punch tutor, the three Hitmon) and the move people's house {_g7}")
 
+# ---- G7b (12-14): the fan game's Kaizo House behind the Battle Frontier's door - six rooms, each trainer at your best
+#      level + 1 (doubles, no Bag), a loss starts the run over, the field moves to get across (by the move: Orre has no HMs),
+#      Room 6's Dive puzzle, Chaz stepping aside, hidden Lv 100 traps and the Lv 100 Shedinja (src/world/orre_kaizo.py)
+from src.world import orre_kaizo as _K
+from src.dungeon import core as _core
+g.dungeon_routes = True
+_g7b = {}
+story.story_flags["beat_orre_champion"] = True
+_bf = _TMJ["ORRE_BATTLE_FRONTIER"]["floors"]
+_g7b["door"] = len(_bf) == 12 and _bf[0]["links"].get("26,5", [None])[0] == 4 and _bf[10].get("dive") == 11
+_mud = next(p_ for p_ in story.player_team if p_)
+_ti = _K.team_info(story, 1)
+_g7b["scaled"] = set(_ti["levels"]) <= {min(100, _K.top_level(story) + 1), 5} and _ti["double"] and _ti["no_bag"]
+for _i in range(1, 7):
+    story.story_flags[_K.FLAG % _i] = True
+story.story_flags.pop(_K.FLAG % 3, None); story.story_flags[_K.PENDING] = 3
+_g7b["loss resets"] = _K.condition(story, "room1") and not any(story.story_flags.get(_K.FLAG % _i) for _i in range(1, 7))
+r = route("ORRE_BATTLE_FRONTIER", "REALGAM_TOWER")
+
+
+def _kz(fi, spot):
+    r.run.jump_floor(fi, spot); r._scene_key = None
+    r._clear_boulders()
+    return r.run.floor
+
+
+_mv0 = list(_mud.moves)
+_mud.moves = ["TACKLE"]
+_shut = _kz(5, (10, 4)).tiles[3][10] == _core.WALL and _kz(8, (3, 12)).tiles[8][9] == _core.WALL
+_mud.moves = ["CUT", "SURF", "WATERFALL", "DIVE"]
+_g7b["field moves"] = _shut and _kz(5, (10, 4)).tiles[3][10] == _core.FLOOR and _kz(8, (3, 12)).tiles[8][9] == _core.SURF
+for _i in range(1, 7):
+    story.story_flags[_K.FLAG % _i] = True
+_kz(10, (8, 10)); frames(r, 30); r.dive_here()
+_under = r.run.index
+r.run.player = (4, 4); r.surface_here()
+_g7b["dive"] = (_under, r.run.index, tuple(r.run.player)) == (11, 10, (4, 4))
+r._sync_figures()   # (as after his battle: the figures are placed when the map loads, with Room 6 not yet won)
+_g7b["chaz aside"] = not r.run.floor.mover_at(18, 2) and bool(r.run.floor.mover_at(19, 2))
+for _n in _K.TRAPS:
+    story.story_flags.pop(_K.trap_flag(_n), None)
+_kz(5, (16, 11)); frames(r, 20)
+r.run.player = (16, 12)
+for _ in range(400):
+    _b = g.current_state
+    if type(_b).__name__ == "WildBattleState":
+        break
+    _box = getattr(_b, "dialogue_box", None)
+    if _box is not None and getattr(_box, "visible", False):
+        _box.advance()
+    frames(_b)
+_g7b["trap"] = getattr(getattr(g.current_state, "opponent_pokemon", None), "id", None) == 377 and g.current_state.opponent_pokemon.level == 100
+story.story_flags.pop(_K.PRIZE, None)
+_n0 = len([p_ for p_ in list(story.player_team) + list(story.pc_pokemon or []) if p_ and p_.id == 292])
+_K._prize(r, {}, [], lambda lines: None)
+_g7b["shedinja"] = len([p_ for p_ in list(story.player_team) + list(story.pc_pokemon or []) if p_ and p_.id == 292 and p_.level == 100]) == _n0 + 1
+_mud.moves = _mv0
+check(all(_g7b.values()), f"G7b: the Kaizo House - its door from the Frontier, trainers at your level + 1 (doubles, no Bag), a loss "
+      f"starts it over, field moves by the move, Room 6's Dive, Chaz steps aside, a hidden Regirock, the Shedinja {_g7b}")
+
 g.walk_towns = False
 print(f"##### {fails} failures")
