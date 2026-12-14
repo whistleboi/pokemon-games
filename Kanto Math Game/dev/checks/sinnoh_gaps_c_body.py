@@ -80,8 +80,8 @@ print("G9-1: the Battle Factory - rentals, Lv 50, a swap after each win")
 for _k in [k for k in story.story_flags if k.startswith("frontier_sfactory")]:
     story.story_flags.pop(_k)
 t, pay = attendant("sfactory")
-check(pay is not None and _fr.RULE_OF.get("sfactory") == "factory" and _fr.RULE_OF.get("jfactory") is None,
-      "Sinnoh's Factory battles by the Factory's rules (Johto's keeps its own)")
+check(pay is not None and _fr.RULE_OF.get("sfactory") == "factory",
+      "Sinnoh\'s Factory battles by the Factory\'s rules (Johto\'s uses them too since dbbee1b72)")
 seen, intro = run_counter(t, pay)
 _room = seen.pop(0) if seen and seen[0][0] == "WHICH BATTLES?" else None
 _lvl = seen.pop(0) if seen and seen[0][0] == "WHICH LEVEL?" else None
