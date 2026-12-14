@@ -326,11 +326,15 @@ class RouteActions:
         self.pending_wild_encounters = 3
         self.trigger_wild_encounter()
 
-    def action_headbutt(self):
+    def action_headbutt(self, pool=None, levels=None, line=None):
+        """A Pokemon out of a tree: the area's Headbutt table, or pool's ({species: weight}: a honey tree's, Sinnoh 12-13,
+        at levels (lo, hi))."""
         self.is_progression_paused = False
         self.hide_menu_buttons()
 
         self.rounds_completed += 1
+        if pool:
+            return self._tree_battle(dict(pool), levels)
 
         pool_name = self.area_data.get("tree_pool")
         if isinstance(pool_name, list):
@@ -348,13 +352,20 @@ class RouteActions:
 
         tree_pool_pct = seasons.adjust_pool(self.game, regional_forms.extend_pool(self.game, tree_pool_pct),
                                             self.game.story_manager.current_area_key)
+        return self._tree_battle(tree_pool_pct)
+
+    def _tree_battle(self, tree_pool_pct, band=None):
         p_id_str = Utils.weighted_random_choice(tree_pool_pct)
         raw = self.game.loader.fetch_specific(int(p_id_str))
         pokemon = Pokemon(raw, self.game.assets, size_mult=3.125)
         levels.set_wild(self.game, pokemon, self.game.story_manager.current_area_key)
-        from src.world import feats as _feats
-        _feats.note(self.game.story_manager, "finds")   # (a Feat: Pokemon found by Headbutt / Rock Smash)
-        _feats.note(self.game.story_manager, "headbutt")   # (Johto counts its Headbutt trees on their own)
+        if band:   # (a honey tree's own levels)
+            pokemon.level = random.randint(*band)
+            pokemon.current_hp = pokemon.get_max_hp()
+        if not band:   # (a honey tree's Pokemon isn't a Headbutt find)
+            from src.world import feats as _feats
+            _feats.note(self.game.story_manager, "finds")   # (a Feat: Pokemon found by Headbutt / Rock Smash)
+            _feats.note(self.game.story_manager, "headbutt")   # (Johto counts its Headbutt trees on their own)
 
         from src.states.battle import WildBattleState
         battle_state = WildBattleState(
@@ -469,6 +480,13 @@ class RouteActions:
             return pokemon
         inv = self.game.story_manager.inventory
         rod = next((r for r in ("SUPER_ROD", "GOOD_ROD") if inv.get(r, 0) > 0), "OLD_ROD")
+        from src.world import feebas as _feebas   # (Feebas's four tiles a day: Mt. Coronet's lake, Sinnoh 12-13)
+        _fb = _feebas.bite(self, rod)
+        if _fb:
+            pokemon = Pokemon(self.game.loader.fetch_specific(_fb[0]), self.game.assets, size_mult=3.125)
+            pokemon.level = _fb[1]
+            pokemon.current_hp = pokemon.get_max_hp()
+            return pokemon
         fishing_pool_pct = self._fishing_pool(rod)
         if not fishing_pool_pct:
             return None

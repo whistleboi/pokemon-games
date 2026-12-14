@@ -27,6 +27,10 @@ REGIONAL_ONLY = {862: "galarian", 863: "galarian", 864: "galarian", 865: "galari
                  867: "galarian", 903: "hisuian", 904: "hisuian", 980: "paldean"}
 # The Orange Islands' colour variants: an Egg keeps the colour if either parent has it (Jordan, 11-24).
 COLOUR_FORMS = ("pinkan", "valencia")
+# Day Cares where the Pokemon left there grow (Gen 4: 1 Exp. a step; here a quarter of a level a trip), and the fee to
+# take one back is $100 plus $100 a level it gained (Sinnoh G1, 12-13: Jordan's canon-gap answers; other regions can join).
+EXP_REGIONS = {"SINNOH"}
+EXP_PER_TRIP = 0.25
 
 
 # ---------------------------------------------------------------- gender
@@ -233,6 +237,10 @@ def on_travel(game, rng=random):
         solo["steps"] += 1
     dc = daycare(story)
     mons = dc["mons"]
+    if str(story.get_current_region() or "").upper() in EXP_REGIONS:
+        for m in mons:
+            if getattr(m, "level", 100) < 100:
+                m.gain_xp(max(1, int(m.xp_to_next * EXP_PER_TRIP)))
     if len(mons) == 2 and not dc["egg"] and compatible(game, *mons)[0]:
         dc["steps"] += 1
         need = max(1, EGG_TRAVELS * 2 // 3) if story.inventory.get("OVAL_CHARM", 0) > 0 else EGG_TRAVELS   # (the Oval Charm: Eggs

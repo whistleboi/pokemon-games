@@ -1778,6 +1778,7 @@ class StoryManager:
             "nickname": getattr(p, "nickname", None), "traded": bool(getattr(p, "traded", False)),   # (the Name Rater, 11-18)
             "shadow": dict(p.shadow) if getattr(p, "shadow", None) else None,   # (Orre's Heart Gauge: src/world/shadow.py)
             "fused_with": getattr(p, "fused_with", None),   # (Necrozma fused: its partner - src/pokemon/fusion.py)
+            "dc_level": getattr(p, "dc_level", None),   # (its level when left at a Day Care where Pokemon grow: the fee, breeding.EXP_REGIONS)
         }
 
     TEMPORARY_FORMS = ("mega", "mega_x", "mega_y", "mega_z", "primal")
@@ -1826,6 +1827,8 @@ class StoryManager:
         pokemon.condition.update(p_data.get("condition", {}))
         pokemon.sheen = p_data.get("sheen", 0)
         pokemon.ribbons = list(p_data.get("ribbons", []))
+        if p_data.get("dc_level"):
+            pokemon.dc_level = p_data["dc_level"]
         pokemon.evs = dict(p_data.get("evs") or {})
         if "stage" in p_data:
             pokemon.stage = p_data["stage"]

@@ -535,7 +535,7 @@ def with_rooms(m):
     floors = [dict(f) for f in m["floors"]] if m.get("floors") else [
         {k: m[k] for k in ("art", "exits", "signs", "people", "trainer_spots", "links", "overheads", "parts", "boss_spot", "inside", "stops",
                            "barred", "moves", "scenes", "berry_soil", "sign_scenes", "edge_to", "dive", "dive_links", "surface", "pool", "hidden", "cycling", "downhill", "heights", "snow_depth", "tram", "gravity", "warps", "hooks", "platforms", "exit_order", "belts", "ride_ledges",
-                           "boxes", "box_look", "box_switches", "box_when", "box_unless", "box_strength") if k in m}]   # (and its crates: Katy's olive course, Paldea 12-07)   # (the map's own floor keeps everything of its own: who's in the way, how people move)
+                           "boxes", "box_look", "box_switches", "box_when", "box_unless", "box_strength", "honey_trees") if k in m}]   # (and its crates: Katy's olive course, Paldea 12-07)   # (the map's own floor keeps everything of its own: who's in the way, how people move)
     n0 = len(floors)
     names = list(m.get("floor_names") or [""] * n0)
     where, doors = {}, {}
@@ -1636,6 +1636,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if not spot and art.get("floors") and hasattr(self, "run") and self.run.index < len(art["floors"]):
             spot = art["floors"][self.run.index].get("boss_spot")   # (a boss on one floor of a place of floors: the Pokemon Tower's ghost on 6F)
         boss = self.area_data.get("area_boss") or {}
+        story = self.game.story_manager
+        if boss.get("until_caught") and story.story_flags.get(boss.get("victory_flag")) and not story.caught_in_range(boss["id"], boss["id"]) \
+                and boss.get("condition") and not self._check_route_condition(boss["condition"], False):
+            story.story_flags.pop(boss["victory_flag"], None)   # (beaten, not caught: back next time it's due - Platinum's Friday Drifloon, 12-13)
         if not spot or not boss or self.game.story_manager.story_flags.get(boss.get("victory_flag")):
             return None
         if boss.get("condition") and not self._check_route_condition(boss["condition"], False):
@@ -2143,6 +2147,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return "CHECK", self.flip_statue
         if self._beside("water") and self._menu_item("FISH"):
             return "FISH", self.fish_here
+        from src.world import honey_trees as _honey   # (Sinnoh's 21 Honey Trees, 12-13)
+        _ht = _honey.ahead(self)
+        if _ht:
+            return "HONEY", lambda: _honey.slather(self, _ht)
         if self._beside("tree") and self._menu_item("HEADBUTT"):
             return "HEADBUTT", self.headbutt_here
         _over = self._ride_fly()   # (Paldea, after The Indigo Disk: over what's in the way, on your ride; 12-12)
@@ -2297,6 +2305,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             from src.world import phenomena as _phen
             self._fish_ripple = _phen.is_ripple(self, self._beside("water"))   # (casting into rippling water: its own bites)
             self.game.fish_spot = (self.area_key, self.run.index, tuple(self._beside("water")))   # (Route 119's Feebas tiles)
+            self._fish_at = self._beside("water")   # (the tile cast at: Feebas's daily tiles, src/world/feebas.py)
             if self._player_extra("fish"):   # (your own casting frames, Orange 5.7's Ash: face the water, cast, then the bite)
                 w = self._beside("water")
                 self.facing = (w[0] - self.run.player[0], w[1] - self.run.player[1])
