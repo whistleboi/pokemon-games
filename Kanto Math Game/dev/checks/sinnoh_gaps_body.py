@@ -636,5 +636,85 @@ else:
     check(False, "Route 205 has two trainers for the pair check")
 r.mode = "MAP"; r.pending = None; r._pair = None
 
+# ---- G4 (12-14): the Regi ruins (src/world/regi_ruins.py; sinnoh_map_tools/s_g4_regi_ruins.py) and the roaming Mesprit and Cresselia
+from src.world import regi_ruins as _rr, roamers as _ro
+_sv, _iv, _team = dict(story.story_flags), dict(story.inventory), list(story.player_team)
+_REGI = {"SINNOH_ROUTE_228": ("SINNOH_ROUTE_229", (17, 19), 377), "MT_CORONET_BASE": ("SINNOH_ROUTE_207", (15, 2), 378),
+         "IRON_ISLAND": ("CANALAVE_CITY", (14, 1), 379)}
+for _K, (_came, (_dx, _dy), _pid) in _REGI.items():
+    _rm = _TMJ[_K]["rooms"]["regi_ruins"]
+    _dots = sorted(tuple(int(v) for v in k.split(",")) for k in _rm["step_events"])
+    story.story_flags["beat_sinnoh_champion"] = True
+    r = route(_K, _came)
+    _fl = r.recipe["art"]
+    _rf = _fl["room_floors"]["regi_ruins"]
+    _host = next(i for i, f in enumerate(_fl["floors"]) if (f.get("links") or {}).get(f"{_dx},{_dy}", [None])[0] == _rf)
+    r.run.enter_floor(_host)
+    r.run.player = (_dx, _dy + 1); r.walk_goal = None
+    r.step(0, -1); frames(r, 30)
+    _inside = r.run.index == _rf
+    r.run.player = (7, 3); frames(r, 3)
+    pygame.image.save(pygame.display.get_surface(), f"{S}/sinnoh_g4_{_K.lower()}.png")
+    _said = []
+    r.say = lambda lines, then=None, _s=_said: _s.extend(lines)
+    for _d in _dots:   # (onto each dot from the tile below it)
+        r.run.player = (_d[0], _d[1] + 1); r.walk_goal = None; r.mode = "MAP"
+        r.step(0, -1); frames(r, 12)
+    _ruin = next(k for k, v in _rr.RUINS.items() if v["species"] == _pid)
+    _woke = "Something changed in the air..." in _said and r._regi_visit.get(_ruin + "!")
+    del r.say
+    _st = next((m for m in r.run.floor.movers if m.kind == "figure" and isinstance(m.payload, dict) and m.payload.get("text") == "Ancient statue"), None)
+    _lines = []
+    _sh = lambda lines: _lines.extend(lines)
+    story.player_team = [mk(387)]
+    _rr.event(r, {"ruin": _ruin}, [], _sh)   # (no Regigigas with you: it only speaks)
+    _quiet = any("speak out" in l for l in _lines) and r._regi_visit.get(_ruin + "!")
+    story.player_team = [mk(387), mk(486)]
+    for _p in story.player_team:
+        _p.level = 50; _p.current_hp = _p.get_max_hp()
+    _rr.event(r, {"ruin": _ruin}, [], _sh)
+    _drive(r, 600, done=lambda: isinstance(g.current_state, _WBS))
+    _b = g.current_state
+    _fight = isinstance(_b, _WBS) and int(_b.opponent_pokemon.id) == _pid and _b.opponent_pokemon.level == 30
+    check(_inside and len(_dots) == 7 and bool(_woke) and _st is not None and bool(_quiet) and _fight,
+          f"{_rm['title']}: in from {_K}'s door; Platinum's seven dots wake the statue once you're Champion; it brings out its Regi only with Regigigas (Lv 30) ({_inside}, {len(_dots)}, {bool(_woke)}, {_st is not None}, {bool(_quiet)}, {_fight})")
+    g.change_state(r)
+story.story_flags.clear(); story.story_flags.update(_sv)
+story.player_team = [mk(387)]
+r = route("SINNOH_ROUTE_228", "SINNOH_ROUTE_229")
+_lines = []
+_rr.event(r, {"ruin": "ROCK"}, [], lambda l: _lines.extend(l))
+check(any("strange power" in l for l in _lines), f"Before the Hall of Fame the statue only gives off a strange power ({_lines})")
+
+story.story_flags.pop("roamers", None)
+_lv = next(o for o in _SAD["STORY_PROGRESSION"]["LAKE_VERITY"]["route_menu"] if o.get("text") == "Mesprit's Lair")
+_fm = next(o for o in _SAD["STORY_PROGRESSION"]["FULLMOON_ISLAND"]["route_menu"] if o.get("text") == "Find Cresselia")
+_out = []
+_ro.event(r, _lv["event"], _lv["event"]["lines"], lambda l: _out.extend(l))
+_ro.event(r, _fm["event"], _fm["event"]["lines"], lambda l: _out.extend(l))
+_loose = _ro.loose(story, "SINNOH")
+_on = all(e["area"] in _ro.ROUTES["SINNOH"] for e in _loose.values())
+_m = _loose.get(481)
+_was = _m["area"]
+_ro.on_arrive(story, "SINNOH_ROUTE_210")
+_moved = _m["area"] in _ro.NEXT[_was]
+_mk = dict(_ro.markers(story, "SINNOH"))
+
+
+class _Rng:
+    def random(self):
+        return 0.0
+
+
+_mon = _ro.roll(g, _m["area"], _Rng())
+_rolled = _mon is not None and int(_mon.id) == 481 and _mon.level == 50
+story.player_team = [mk(387), _mon]   # (caught: done where you met it - the Lake Guardians quest)
+_ro.after_battle(g, _mon)
+_done = story.story_flags.get("LAKE_VERITY_boss_defeated") and 481 not in _ro.loose(story, "SINNOH") and 488 in _ro.loose(story, "SINNOH")
+check(sorted(_loose) == [481, 488] and _on and _moved and set(_mk) == {481, 488} and _rolled and bool(_done)
+      and any("roaming Sinnoh" in l for l in _out) and _lv["condition"][-1] == "not:sinnoh_mesprit_roaming",
+      f"Mesprit (Verity Cavern) and Cresselia (Fullmoon Island) flee when met and roam Sinnoh's routes at Lv 50: moving on as you go, on the Town Map, caught counts as done ({sorted(_loose)}, {_on}, {_moved}, {sorted(_mk)}, {_rolled}, {bool(_done)})")
+story.story_flags.clear(); story.story_flags.update(_sv); story.inventory.clear(); story.inventory.update(_iv); story.player_team = _team
+
 g.walk_towns = False
 print(f"##### {fails} failures")
