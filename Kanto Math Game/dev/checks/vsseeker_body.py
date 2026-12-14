@@ -128,7 +128,8 @@ _em = next((a_, i_, t_) for a_, a in _hp.items() if isinstance(a, dict) and stor
            and sum(1 for x in t_["rematch"]["tiers"] if x) >= 2)
 _ea, _ei, _et = _em
 _n_em = sum(1 for a_, a in _hp.items() if isinstance(a, dict) for t_ in (a.get("trainer_pool") or []) if isinstance(t_, dict) and (t_.get("rematch") or {}).get("source") == "Emerald")
-check(_n_em >= 50, f"{_n_em} Hoenn trainers carry Emerald's stages")
+_n_or = sum(1 for a_, a in _hp.items() if isinstance(a, dict) for t_ in (a.get("trainer_pool") or []) if isinstance(t_, dict) and (t_.get("rematch") or {}).get("source") == "ORAS")
+check(_n_em + _n_or >= 60, f"{_n_em} Hoenn trainers carry Emerald's stages, {_n_or} ORAS's (G3 12-13: ORAS's where it has them)")
 story.badges["HOENN"] = ["STONE", "KNUCKLE", "DYNAMO", "HEAT"]
 check(not vs_seeker._has_rematch(story, _ea, _et), f"{_et['name']}: no rematch with 4 badges")
 story.badges["HOENN"].append("BALANCE")

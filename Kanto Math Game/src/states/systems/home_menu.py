@@ -56,6 +56,12 @@ def entries_for(state):
     if not _radio.has_radio(game.story_manager):
         radio_open = None
 
+    def amie_open():   # (12-13: Pokemon-Amie from the MENU in every region, as on X / Y's and ORAS's lower screen)
+        from src.states.amie import AmieState
+        game.change_state(AmieState(game, game.current_state))
+    if not any(p is not None and not getattr(p, "is_egg", False) for p in game.story_manager.player_team):
+        amie_open = None
+
     def coop():
         from src.states.coop_lobby import CoopState
         game.change_state(CoopState(game, state, "host"))
@@ -64,7 +70,7 @@ def entries_for(state):
            ("JOURNAL", by_name.get("JOURNAL"), theme.RUN), ("BADGES", by_name.get("BADGES"), theme.BAG), ("PC", by_name.get("PC"), theme.POKEMON),
            ("FLY", by_name.get("FLY"), theme.RUN), ("NAV", by_name.get("NAV"), theme.POKEMON),
            ("PHONE", phone_open, theme.FIGHT), ("RADIO", radio_open, theme.RUN),
-           ("STATS", lambda: game.change_state(StatsState(game, game.current_state)), theme.MEGA),
+           ("STATS", lambda: game.change_state(StatsState(game, game.current_state)), theme.MEGA), ("AMIE", amie_open, theme.FIGHT),
            ("SAVE", by_name.get("SAVE"), theme.POKEMON), ("LOAD", by_name.get("LOAD"), theme.BAG), ("CO-OP", coop, theme.MEGA),
            ("OPTIONS", by_name.get("OPTIONS"), theme.BACK), ("QUIT", "quit", theme.FIGHT)]
     return [e for e in out if e[1]]

@@ -959,6 +959,7 @@
     "SINNOH_ROUTE_228": {
         "surf_pool_percentages": "SINNOH_ROUTE_228_SURF_PERCENTAGES",
         "area_type": "wild_route",
+        "weather": "SAND",
         "route_name": "Route 228",
         "region": "SINNOH",
         "battle_type": "sand",
@@ -1514,6 +1515,7 @@
     },
     "SNOWPOINT_CITY": {
         "area_type": "town",
+        "weather_yearly": "SNOWPOINT_CITY",
         "route_name": "Snowpoint City",
         "region": "SINNOH",
         "backgrounds": {"pokecenter": "snowpoint_center.png", "pokemart": "snowpoint_mart.png", "gym": "battle_gym_snowpoint.png"},
@@ -1640,7 +1642,7 @@
             {"text": "TM143", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_tm143_lake_acuity_d29r0102_38_8", "event": {"lines": ["A TM (Blizzard), lying among the rocks."], "gift_item": {"TM143": 1}, "flag": "got_tm143_lake_acuity_d29r0102_38_8"}}
         ],
         "area_boss": {"id": 480, "level": 50, "name": "Uxie", "victory_flag": "LAKE_ACUITY_boss_defeated"},
-        "weather": "SNOW",
+        "weather_yearly": "ACUITY_LAKEFRONT",
         "trainer_pool": [],
         "night_pool_percentages": "SINNOH_LAKE_ACUITY_NIGHT_PERCENTAGES",
         "wild_levels": {"land": [34, 36]}
@@ -2528,7 +2530,8 @@
             {"text": "TM087", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_tm286_sinnoh_route_212_r212ar0103_21_3", "event": {"lines": ["A TM, on the shelf. It's Swagger!"], "gift_item": {"TM286": 1}, "flag": "got_tm286_sinnoh_route_212_r212ar0103_21_3"}}
         ],
         "next_area": "PASTORIA_CITY",
-        "weather": "RAIN",
+        "weather_yearly": "ROUTE_212_SOUTH",
+        "weather_zone": [[0, 96, 127, 127]],
         "berry_trees": ["ASPEAR_BERRY", "BLUK_BERRY", "NANAB_BERRY", "PECHA_BERRY", "PINAP_BERRY", "SITRUS_BERRY"],
         "day_pool_percentages": "SINNOH_ROUTE_212_DAY_PERCENTAGES",
         "night_pool_percentages": "SINNOH_ROUTE_212_NIGHT_PERCENTAGES",
@@ -2538,6 +2541,7 @@
     "SINNOH_ROUTE_213": {
         "surf_pool_percentages": "SINNOH_ROUTE_213_SURF_PERCENTAGES",
         "area_type": "wild_route",
+        "weather_yearly": "ROUTE_213",
         "route_name": "Route 213",
         "region": "SINNOH",
         "battle_type": "field",
@@ -2688,7 +2692,7 @@
             {"text": "REVIVE", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_revive_sinnoh_route_216_r216_43_27", "event": {"lines": ["A Revive, lying in the grass."], "gift_item": {"REVIVE": 1}, "flag": "got_revive_sinnoh_route_216_r216_43_27"}}
         ],
         "next_area": "SINNOH_ROUTE_217",
-        "weather": "SNOW",
+        "weather_yearly": "ROUTE_216",
         "night_pool_percentages": "SINNOH_ROUTE_216_NIGHT_PERCENTAGES",
         "wild_levels": {"land": [32, 34]}
     },
@@ -4069,12 +4073,12 @@
   "SINNOH_SNOWPOINT_TEMPLE_PERCENTAGES": {"42": 80, "215": 10, "124": 8, "238": 2},
   "SINNOH_SOLACEON_RUINS_PERCENTAGES": {"201": 100},
   "SINNOH_GREAT_MARSH_PERCENTAGES": {"194": 33, "400": 27, "193": 12, "114": 12, "195": 10, "357": 7, "298": 2, "399": 2, "55": 1, "315": 1, "397": 1, "451": 1, "453": 1, "455": 1, "46": 1, "102": 1, "115": 1, "285": 1, "316": 1, "452": 1, "454": 1},
-  "SINNOH_GREAT_MARSH_AREA_1_PERCENTAGES": {"194": 40, "400": 20, "357": 20, "195": 10, "193": 5, "114": 5, "298": 2, "399": 2, "55": 1, "315": 1, "397": 1, "451": 1, "453": 1, "455": 1, "46": 1, "102": 1, "115": 1, "285": 1, "316": 1, "452": 1, "454": 1},
-  "SINNOH_GREAT_MARSH_AREA_2_PERCENTAGES": {"194": 40, "400": 20, "357": 20, "195": 10, "193": 5, "114": 5, "298": 2, "399": 2, "55": 1, "315": 1, "397": 1, "451": 1, "453": 1, "455": 1, "46": 1, "102": 1, "115": 1, "285": 1, "316": 1, "452": 1, "454": 1},
-  "SINNOH_GREAT_MARSH_AREA_3_PERCENTAGES": {"194": 30, "400": 30, "114": 25, "195": 10, "193": 5, "298": 2, "399": 2, "55": 1, "315": 1, "397": 1, "451": 1, "453": 1, "455": 1, "46": 1, "102": 1, "115": 1, "285": 1, "316": 1, "452": 1, "454": 1},
-  "SINNOH_GREAT_MARSH_AREA_4_PERCENTAGES": {"194": 30, "400": 30, "114": 25, "195": 10, "193": 5, "298": 2, "399": 2, "55": 1, "315": 1, "397": 1, "451": 1, "453": 1, "455": 1, "46": 1, "102": 1, "115": 1, "285": 1, "316": 1, "452": 1, "454": 1},
-  "SINNOH_GREAT_MARSH_AREA_5_PERCENTAGES": {"194": 30, "400": 30, "193": 25, "195": 10, "114": 5, "55": 1, "315": 1, "397": 1, "451": 1, "453": 1, "455": 1, "46": 1, "102": 1, "115": 1, "285": 1, "316": 1, "452": 1, "454": 1},
-  "SINNOH_GREAT_MARSH_AREA_6_PERCENTAGES": {"194": 30, "400": 30, "193": 25, "195": 10, "114": 5, "298": 2, "399": 2, "55": 1, "315": 1, "397": 1, "451": 1, "453": 1, "455": 1, "46": 1, "102": 1, "115": 1, "285": 1, "316": 1, "452": 1, "454": 1},
+  "SINNOH_GREAT_MARSH_AREA_1_PERCENTAGES": {"194": 40, "400": 20, "357": 20, "195": 10, "193": 5, "114": 5},
+  "SINNOH_GREAT_MARSH_AREA_2_PERCENTAGES": {"194": 40, "400": 20, "357": 20, "195": 10, "193": 5, "114": 5},
+  "SINNOH_GREAT_MARSH_AREA_3_PERCENTAGES": {"194": 30, "400": 30, "114": 25, "195": 10, "193": 5},
+  "SINNOH_GREAT_MARSH_AREA_4_PERCENTAGES": {"194": 30, "400": 30, "114": 25, "195": 10, "193": 5},
+  "SINNOH_GREAT_MARSH_AREA_5_PERCENTAGES": {"194": 30, "400": 30, "193": 25, "195": 10, "114": 5},
+  "SINNOH_GREAT_MARSH_AREA_6_PERCENTAGES": {"194": 30, "400": 30, "193": 25, "195": 10, "114": 5},
   "SINNOH_VICTORY_ROAD_PERCENTAGES": {"75": 22, "419": 22, "95": 12, "208": 10, "184": 10, "42": 5, "444": 5, "82": 5, "111": 3, "112": 2, "87": 2},
   "SINNOH_LAKE_VERITY_PERCENTAGES": {"396": 50, "399": 50},
   "SINNOH_LAKE_VALOR_PERCENTAGES": {"397": 35, "400": 35, "55": 15, "54": 15},

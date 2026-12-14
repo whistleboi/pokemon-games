@@ -419,6 +419,7 @@ APRICORN_BALL = {"RED_APRICORN": "LEVEL_BALL", "BLU_APRICORN": "LURE_BALL", "YLW
                  "PNK_APRICORN": "LOVE_BALL", "WHT_APRICORN": "FAST_BALL", "BLK_APRICORN": "HEAVY_BALL"}
 APRICORNS = {k: {"price": 40, "text": f"A {k.split('_')[0].title().replace('Blu', 'Blue').replace('Ylw', 'Yellow').replace('Grn', 'Green').replace('Pnk', 'Pink').replace('Wht', 'White').replace('Blk', 'Black')} Apricorn. Kurt in Azalea Town makes it into a {APRICORN_BALL[k].replace('_', ' ').title()}."}
              for k in APRICORN_BALL}
+APRICORNS["EXPN_CARD"] = {"text": "A card for the Pokegear radio: it picks up Kanto's stations, the Poke Flute channel too. From Lavender's Radio Tower."}
 APRICORNS["RADIO_CARD"] = {"text": "A card for the Pokegear: it lets you listen to the radio. Won in Goldenrod's Radio Tower quiz."}
 APRICORNS["POKEGEAR"] = {"text": "Mom's gift: a phone (and, with its cards, a Town Map and a radio). Open it from the MENU."}
 APRICORNS["MAP_CARD"] = {"text": "A card for the Pokegear: it loads the Town Map. A gift from Cherrygrove's Guide Gent."}
@@ -489,6 +490,9 @@ def gain_battle_evs(game, pokemon, species_id):
     """Add a knocked-out foe's effort points to a Pokemon. Returns {stat: gained}."""
     got = {}
     mult = 2 if getattr(pokemon, "held_item", None) == "MACHO_BRACE" else 1
+    from src.pokemon import pokerus   # (Pokerus, infected or cured: double again - 12-13)
+    if pokerus.doubles(pokemon):
+        mult *= 2
     evs = pokemon.__dict__.setdefault("evs", {})
     yields = ev_yield(game, species_id)
     power = POWER_ITEMS.get(getattr(pokemon, "held_item", None))
