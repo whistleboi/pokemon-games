@@ -6337,6 +6337,23 @@
               "...and some of the Balls began to move on their own. The tests were stopped."
             ]
           }
+        },
+        {
+          "text": "SEABED CANDIES",
+          "action": "EVENT",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_seabed_candies",
+          "event": {
+            "lines": [
+              "Something is half-buried in the sand of the seabed...",
+              "You found 5 RARE CANDIES!"
+            ],
+            "flag": "orre_safari_seabed_candies",
+            "gift_item": {
+              "RARE_CANDY": 5
+            }
+          },
+          "found": true
         }
       ],
       "travel_options": [],

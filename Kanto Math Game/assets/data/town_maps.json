@@ -3081851,7 +3081851,7 @@
      "ccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccc...cccccccccccccc",
-     "cccccccccccccccccc.c.cccccccccccccc",
+     "cccccccccccccccccc.:.cccccccccccccc",
      "c...cccccccc1ccccc............ccccc",
      "c....c.........................cccc",
      "c................................cc",
@@ -3082024,7 +3082024,24 @@
        ]
       ]
      }
-    }
+    },
+    "dive": 21,
+    "dive_links": [
+     {
+      "up": [
+       19,
+       3,
+       19,
+       3
+      ],
+      "down": [
+       3,
+       4,
+       3,
+       4
+      ]
+     }
+    ]
    },
    {
     "art": [
@@ -3082310,6 +3082327,51 @@
       ]
      }
     }
+   },
+   {
+    "art": [
+     "ccccccc",
+     "ccccccc",
+     "c.....c",
+     "c.....c",
+     "c..:.Nc",
+     "cc....c",
+     "ccccccc"
+    ],
+    "exits": {},
+    "links": {},
+    "parts": true,
+    "people": [
+     "SEABED CANDIES"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/29.png",
+      "at": [
+       24,
+       1
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/29.png",
+      "at": [
+       24,
+       1
+      ],
+      "size": [
+       7,
+       7
+      ]
+     }
+    ],
+    "surface": 18,
+    "indoors": true
    }
   ],
   "floor_names": [
@@ -3082333,7 +3082395,8 @@
    "Lava Cave",
    "Area 6",
    "Factory",
-   "Area 7"
+   "Area 7",
+   "Under Water"
   ],
   "figure_floors": {
    "LICK TUTOR": 0,
@@ -3082384,7 +3082447,8 @@
    "SUDOWOODO": 20,
    "OTHER SUDOWOODO": 20,
    "LATIASITE": 20,
-   "LATIOSITE": 20
+   "LATIOSITE": 20,
+   "SEABED CANDIES": 21
   },
   "theme": "tunnel"
  }
