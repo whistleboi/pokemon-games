@@ -2108,4 +2108,66 @@ if "ORANGE_PALLET" in _tm:
           "...Ivy welcomes you and Pikachu, no second partner (her prologue scene first), and the Journal's Valencia step waits till you land")
     story.story_flags.clear(); story.story_flags.update(_keep_f); story.player_team[:] = _keep_t; story.current_area_key = _keep_a
 
+# ---------------------------------------------------------------- 40. the Orange League bracket (Jordan's cards, 12-13)
+# Galar's Champion tournaments' shape (src/world/orange_cup.py): the stadium desk signs you up once Drake has met you; you
+# and seven drawn from Orange's own people (at least three Leaders / rival / Prima), three six-on-six rounds, a loss ends
+# the run; the first win opens Drake's arena; Pummelo Pete gives the day's Star Piece + Rare Candy, then draws from his list.
+from src.world import orange_cup as _oc
+_cup = _oc.data(g)["trainers"]
+_names = {t["name"] for t in _cup}
+check(len(_cup) == 15 and all(len(t["team"]) == 6 for t in _cup)
+      and all(46 <= p["level"] < 50 for t in _cup for p in t["team"])
+      and {t["name"] for t in _cup if t["special"]} == {"Cissy", "Danny", "Rudy", "Luana", "{rival_name}", "Prima"}
+      and {"Misty", "Tracey", "Ash", "Professor Ivy", "Brock", "Tad", "Marina", "Kay", "Jessie & James"} <= _names
+      and all(os.path.exists(os.path.join(g.assets.assets_dir, "graphics", "sprites", "trainers", t["sprite"]))
+              for t in _cup if "{" not in t["sprite"]),
+      "Orange League: fifteen of Orange's own people, six Pokemon each, Lv 46-49 (below Drake's 50), each with a picture")
+_draws = [_oc.draw(g) for _ in range(300)]
+check(all(len(d) == 3 and len(set(d)) == 3 and set(d) <= _names for d in _draws) and len({d[0] for d in _draws}) >= 10,
+      "...each draw gives three different opponents from the group, and the draws vary")
+_keep_f = dict(story.story_flags); _keep_t = list(story.player_team); _keep_m = story.money; _keep_i = dict(story.inventory)
+_said = []
+story.story_flags.pop("orange_drake_met", None)
+_oc.event(type("S", (), {"game": g})(), {"desk": True}, [], _said.append)
+_shut = bool(_said) and "Orange Crew badges" in _said[-1][0]
+story.story_flags["orange_drake_met"] = True
+story.player_team[:] = _keep_t[:1]
+_said = []
+_oc.event(type("S", (), {"game": g})(), {"desk": True}, [], _said.append)
+check(_shut and _said and "six" in _said[-1][0], f"...the desk: shut before Drake has met you, and six-on-six only ({_said})")
+while len(story.player_team) < 6:
+    story.player_team.append(_keep_t[0])
+_oc.begin(g)
+_run = story.story_flags.get("orange_cup_run")
+_st = g.current_state
+_b = getattr(_st, "next_state", None) or _st
+check(_run and _run["round"] == 1 and getattr(_b, "facility", None) == {"world": "orange_cup"} and type(_st).__name__ == "TrainerIntroState",
+      f"...signing up starts round one's battle ({type(_st).__name__}, {_run and _run['opponents']})")
+_go = _oc.after_battle(g, {}, True)
+check(callable(_go) and story.story_flags["orange_cup_run"]["round"] == 2, "...a win goes on to the semifinal")
+story.story_flags["orange_cup_run"] = dict(story.story_flags["orange_cup_run"], round=3)
+story.story_flags.pop("orange_cup_won", None); story.story_flags.pop("orange_cup_day", None)
+_m0, _sp0, _rc0 = story.money, story.inventory.get("STAR_PIECE", 0), story.inventory.get("RARE_CANDY", 0)
+_end = _oc.after_battle(g, {}, True)
+_first = (story.story_flags.get("orange_cup_won") and "orange_cup_run" not in story.story_flags and story.money > _m0
+          and story.inventory.get("STAR_PIECE", 0) == _sp0 + 1 and story.inventory.get("RARE_CANDY", 0) == _rc0 + 1 and callable(_end))
+story.story_flags["orange_cup_run"] = {"round": 3, "opponents": _run["opponents"]}
+_inv0 = dict(story.inventory)
+_oc.after_battle(g, {}, True)
+_again = sum(story.inventory.values()) > sum(_inv0.values()) and story.inventory.get("STAR_PIECE", 0) == _inv0.get("STAR_PIECE", 0)
+story.story_flags["orange_cup_run"] = {"round": 2, "opponents": _run["opponents"]}
+_lost = _oc.after_battle(g, {}, False)
+check(_first and _again and callable(_lost) and "orange_cup_run" not in story.story_flags and story.story_flags.get("orange_cup_wins") == 2,
+      "...the final won: the bracket's won, prize money, Pete's Star Piece + Rare Candy; a second win that day draws from his list; a loss ends the run")
+_room = _tm["PUMMELO_ISLAND"]["rooms"]["stadium"]
+_pp = {p.get("text"): p for p in _room.get("people") or [] if isinstance(p, dict)}
+_gate = [s for s in _room.get("scenes") or [] if "not:orange_cup_won" in (s.get("condition") or [])]
+_ms = next(m for m in g.loader.area_data["JOURNAL_MISSIONS"] if m["id"] == "orange_m15a")
+check(_pp.get("Receptionist", {}).get("event", {}).get("world") == "orange_cup" and _pp.get("Pummelo Pete", {}).get("_look") == "oi_pete.png"
+      and _gate and "not:beat_orange_champion" in _gate[0]["condition"] and _gate[0].get("push") == [0, 1]
+      and [s.get("done") for s in _ms["steps"]][2:] == ["orange_cup_won", "beat_orange_champion"],
+      "...the stadium: the desk and Pummelo Pete, the guard stops you till you've won it (a Champion from before passes), and the Journal says so")
+story.story_flags.clear(); story.story_flags.update(_keep_f); story.player_team[:] = _keep_t
+story.money = _keep_m; story.inventory.clear(); story.inventory.update(_keep_i)
+
 print(f"##### {len(fails)} failures")

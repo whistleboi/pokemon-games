@@ -1034,7 +1034,7 @@ if _got:
     check(_ev and _ev[-1].level == 25, f"......an Eevee, Lv25 as in FireRed ({[(p.id, p.level) for p in _ev]})")
     story.player_team[:] = [p for p in story.player_team if not (p and p.id == 133 and p is _ev[-1])]
 _pp = _room_of(ce, "dept_2")
-check(_pp.get("Dept. Store") == (1, 6), "...the Dept. Store's shop at its 2F counter")
+check(_pp.get("Dept. Store") == (1, 8) and _pp.get("TM clerk") == (1, 6), "...the Dept. Store's shop at its 2F counter, the TM clerk beside it (FireRed's two clerks)")
 _pp = _room_of(ce, "prize")
 check(_pp.get("Prize Corner") == (4, 2), "...the Prize Corner's clerk")
 
