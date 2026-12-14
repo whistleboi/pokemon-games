@@ -31,8 +31,9 @@ def _data(game):
 
 
 def is_night(now=None):
-    hour = (now or __import__("src.world.game_clock", fromlist=["now"]).now()).hour   # (the game's clock)
-    return hour < 6 or hour >= 20
+    """The games' night, 8 PM-6 AM, by the game's clock (src/world/game_clock.py)."""
+    from src.world import game_clock
+    return game_clock.is_night(now)
 
 
 def base_id(poke):

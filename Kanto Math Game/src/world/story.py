@@ -421,10 +421,8 @@ class StoryManager:
             today = random.Random(f"{_g}@{datetime.date.today().isoformat()}").sample(range(int(of)), int(pick))
             return int(i) in today
         if condition.startswith("time:"):  # (the real clock: "time:night" 8pm-6am, "time:day" otherwise - Platinum's night patrol on Routes 212 and 222, 11-19)
-            import datetime
-            hour = __import__("src.world.game_clock", fromlist=["now"]).now().hour   # (the game's clock)
-            night = hour < 6 or hour >= 20
-            return night if condition.split(":", 1)[1].strip().lower() == "night" else not night
+            from src.world import game_clock   # (the game's clock; 12-14: any part of the day too - "time:morning", "time:evening,night")
+            return game_clock.time_condition(condition.split(":", 1)[1])
         if condition.startswith("caught_kanto:"):  # (kinds of Kanto Pokemon caught: Route 2's aide wants ten before HM Flash, FireRed)
             return self.kanto_caught_count() >= int(condition.split(":", 1)[1])
         if condition.startswith("party_has:"):

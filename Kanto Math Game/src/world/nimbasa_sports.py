@@ -13,7 +13,6 @@
 Events: {"enter": "stadium" | "court"} (the lobby's warp panel), {"leave": arena} (a field's), {"athlete": key},
 {"visitor": id}. Conditions: "open:<arena>", "game:<arena>", "sport:<arena>:<sport>", "tier:<n>" (at least),
 "athlete:<key>", "visitor:<arena>:<slot>:<id>"."""
-import datetime
 import json
 import os
 import random
@@ -39,7 +38,7 @@ def data(game=None):
 
 def now():
     """The real clock (a test may set NOW)."""
-    return NOW or datetime.datetime.now()
+    return NOW or __import__("src.world.game_clock", fromlist=["now"]).now()   # (the game's clock)
 
 
 NOW = None

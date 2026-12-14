@@ -354,8 +354,7 @@ def held_pointer():
 
 def high_tide(now=None):
     """Shoal Cave's tide (the games: in from 3:00 to 9:00 and from 15:00 to 21:00, real time)."""
-    import datetime as _dt
-    h = (now or _dt.datetime.now()).hour
+    h = (now or __import__("src.world.game_clock", fromlist=["now"]).now()).hour   # (the game's clock)
     return 3 <= h < 9 or 15 <= h < 21
 
 

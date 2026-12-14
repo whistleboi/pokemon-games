@@ -41,3 +41,93 @@ def shift_hours():
 
 def now():
     return datetime.datetime.now() + datetime.timedelta(hours=shift_hours())
+
+
+# ---- The parts of the day (12-14, Jordan via the hub: one game-wide day / night that every region hooks into).
+# One clock, now() above; these name its hours. Every region asks here - music, wild Pokemon, battle backgrounds,
+# evolutions, story "time:" conditions, the phones, map tints - and keeps its own content (which tracks, which tables).
+# The hours are the ones each of those used before, so nothing a player sees changed when they were folded in here:
+#   late_night  0:00-3:59  (part of the night; Hisui's late-night music key)
+#   morning     4:00-9:59  (HeartGold / SoulSilver's morning: Johto's morning tables, the phones)
+#   day        10:00-16:59
+#   evening    17:00-19:59 (the evening battle backgrounds and EVE music, the Gym Leaders' phone times)
+#   night      20:00-23:59
+# and "dark" (is_night): 20:00-5:59, the games' night for wild Pokemon, evolutions, the Dusk Ball, Shaymin and story
+# "time:night" - it overlaps the first two hours of the morning, as it always has here.
+PARTS = (("late_night", 0, 4), ("morning", 4, 10), ("day", 10, 17), ("evening", 17, 20), ("night", 20, 24))
+NAMES = tuple(p[0] for p in PARTS)
+
+
+def _hour(t=None):
+    if isinstance(t, int):
+        return t % 24
+    return (t or now()).hour
+
+
+def part(t=None):
+    """The part of the day now (or at t: a datetime or an hour): late_night, morning, day, evening or night."""
+    h = _hour(t)
+    return next(n for n, a, b in PARTS if a <= h < b)
+
+
+def is_night(t=None):
+    """The games' night, 20:00-5:59: wild Pokemon's night tables, night evolutions, the Dusk Ball, story time:night."""
+    h = _hour(t)
+    return h < 6 or h >= 20
+
+
+def battle_tag(t=None):
+    """The battle backgrounds' and music's time: "night" (20:00-5:59), "eve" (17:00-19:59) or "" (day)."""
+    h = _hour(t)
+    return "night" if h < 6 or h >= 20 else "eve" if h >= 17 else ""
+
+
+def three(t=None):
+    """HeartGold / SoulSilver's three times: morning 4:00-9:59, day 10:00-19:59, night 20:00-3:59 (Johto's phone)."""
+    h = _hour(t)
+    return "morning" if 4 <= h < 10 else "day" if 10 <= h < 20 else "night"
+
+
+def four(t=None):
+    """Four times, the late night folded into the night: morning, day, evening, night (the Gym Leaders' phone)."""
+    p = part(t)
+    return "night" if p == "late_night" else p
+
+
+def music_pick(variants, tag=None, t=None):
+    """A place's track by the time of day, from its {KEY: track} variants. The plain keys as always - NIGHT, EVE (else
+    DAY), DAY by battle_tag - and before them the part's own key where the region gave one: MORNING (4:00-9:59),
+    LATE_NIGHT (0:00-3:59), EVENING. tag: battle_tag() already worked out (the music's own source)."""
+    tag = battle_tag(t) if tag is None else tag
+    p = part(t)
+    own = {"morning": ("MORNING",) if tag in ("", "night") else (),
+           "late_night": ("LATE_NIGHT",) if tag == "night" else (),
+           "evening": ("EVENING",) if tag == "eve" else ()}.get(p, ())
+    plain = {"night": ("NIGHT",), "eve": ("EVE", "DAY")}.get(tag, ("DAY",))
+    for k in own + plain:
+        if variants.get(k):
+            return variants[k]
+    return None
+
+
+def wild_pool_keys(area_data, t=None):
+    """The area's wild-Pokemon tables to try now, in order: its morning table in the morning (4:00-9:59, Johto's),
+    its night or day table (night 20:00-5:59), then its plain one. Keys of area_data, not yet looked up."""
+    h = _hour(t)
+    out = []
+    if 4 <= h < 10 and area_data.get("morning_pool_percentages"):
+        out.append(area_data["morning_pool_percentages"])
+    k = area_data.get("night_pool_percentages" if is_night(h) else "day_pool_percentages")
+    if k:
+        out.append(k)
+    return out
+
+
+def time_condition(value, t=None):
+    """A story condition "time:<value>": night / day (dark or not, as always), or any part's name, or several
+    joined by commas ("time:evening,night")."""
+    want = [v.strip().lower() for v in str(value).split(",") if v.strip()]
+    for v in want:
+        if v == "night" and is_night(t) or v == "day" and not is_night(t) or v in NAMES and v not in ("night", "day") and part(t) == v:
+            return True
+    return False
