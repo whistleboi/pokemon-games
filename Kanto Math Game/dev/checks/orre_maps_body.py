@@ -1645,5 +1645,37 @@ _bad = {k: v for k, v in _w1.items() if not (_W1[k.split()[0]][int(k.split()[1])
 check(not _bad and len(_w1) == 9, f"W1: the Poke Spots' snack visitors at XD's own levels (Rock 10-23 / 10-20, Oasis 10-20, "
       f"Cave 10-21) {_bad or _w1}")
 
+# ---- AG (12-14, Jordan: "consistent progressive leveling" - Colosseum's after-game opens after Greevil, Lv 48-55): Nett's
+#      tip (col_post_nett) and Fein wait for Greevil, not Part 2; the chain's battles sit between Part 2 and the League
+import sys as _sys
+_sys.path.insert(0, "dev/builders/town_maps")
+import orre_levels as _OL
+from src.world import col_post as _cp
+_SPa = g.loader.area_data["STORY_PROGRESSION"]
+_tip = [st for a in _SPa.values() if isinstance(a, dict) for o in a.get("route_menu") or [] + (a.get("explore_options") or [])
+        if isinstance(o.get("event"), dict) for st in o["event"].get("stages") or [] if st.get("flag") == "col_post_nett"]
+_fl0 = dict(story.story_flags)
+_pool0 = _cp._col_pool
+_cp._col_pool = lambda _g: []   # (every Colosseum Shadow snagged: only Greevil decides)
+story.story_flags = {"orre_part2": True}
+_f1 = _cp.fein_due(g)
+story.story_flags = {"orre_part2": True, "xd_greevil_beaten": True}
+_f2 = _cp.fein_due(g)
+story.story_flags = _fl0
+_cp._col_pool = _pool0
+_agl = []
+_TMa = __import__("json").load(open("assets/data/town_maps.json", encoding="utf-8"))
+for _src in (_SPa, _TMa):
+    for _a, _v in _src.items():
+        if not (isinstance(_SPa.get(_a), dict) and _SPa[_a].get("region") == "ORRE"):
+            continue
+        for _b, _g, _w in _OL.battles(_v, _a):
+            if _OL.group(_a, _g, _w) == "ag":
+                _agl += _b.get("levels") or [_b.get("level")]
+check(len(_tip) == 1 and "xd_greevil_beaten" in _tip[0].get("requires", []) and "orre_part2" not in _tip[0].get("requires", [])
+      and _f1 is False and _f2 is True and _agl and 45 <= min(_agl) and max(_agl) <= 55 and len(_agl) > 300,
+      f"AG: Colosseum's after-game opens after Greevil - Nett's tip and Fein wait for him; {len(_agl)} Pokemon at Lv "
+      f"{min(_agl) if _agl else '?'}-{max(_agl) if _agl else '?'} (Part 2 tops at 48, the Elite Four 54-60)")
+
 g.walk_towns = False
 print(f"##### {fails} failures")

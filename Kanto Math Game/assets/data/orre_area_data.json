@@ -13044,7 +13044,7 @@
               },
               {
                 "requires": [
-                  "orre_part2",
+                  "xd_greevil_beaten",
                   "not:col_post_nett"
                 ],
                 "flag": "col_post_nett",
