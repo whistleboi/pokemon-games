@@ -145,6 +145,8 @@ check(phone.register_after_win(g, "JOHTO_ROUTE_30", joey) == [], "Phone: no Poke
 story.inventory["POKEGEAR"] = 1
 lines = phone.register_after_win(g, "JOHTO_ROUTE_30", joey)
 check(lines and "JOHTO_ROUTE_30|Youngster Joey" in phone.contacts(story), f"...with the Pokegear, Joey asks for your number ({lines[:1]})")
+from src.world import johto_phone as _jp
+_jp._NOW = __import__("datetime").datetime(2026, 11, 23, 14, 0)   # (Joey's day: Monday afternoon, HGSS - 12-14)
 story.mark_trainer_defeated("JOHTO_ROUTE_30", joey_i)
 story.badges["JOHTO"] = ["ZEPHYR"]
 check(phone.ring(g, "VIOLET_CITY") == [] and phone.rematch_info(g, "JOHTO_ROUTE_30", joey_i, joey) is joey, "...with one Badge his next team isn't ready: no call, his old team")
@@ -154,6 +156,7 @@ re = phone.rematch_info(g, "JOHTO_ROUTE_30", joey_i, joey)
 check(call and "Joey" in " ".join(call) and re.get("team") == [20] and re.get("levels") == [34],
       f"...later his Raticate (lv 34, SoulSilver's rematch) is ready: he calls, and you meet that team ({re.get('team')}, {re.get('levels')})")
 check(phone.ring(g, "VIOLET_CITY") == [], "...one call a team")
+_jp._NOW = None
 # (11-19, the re-audit: every SoulSilver phone trainer; a gift on a team you skipped by waiting still comes - Vance's Carbos)
 _phones = {t["name"] for a in _area.values() for t in (a.get("trainer_pool") or []) if isinstance(t, dict) and t.get("phone")}
 check(len(_phones) >= 26 and {"Bird Keeper Vance", "Hiker Parry", "Picnicker Erin", "Fisherman Wilton", "Pokefan Beverly"} <= _phones,
