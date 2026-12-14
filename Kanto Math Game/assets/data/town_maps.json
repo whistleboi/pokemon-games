@@ -355615,11 +355615,11 @@
     "text": "POKE BALLS",
     "action": "EVENT",
     "color": "GOLD",
-    "flag_condition": "not gap_agate_village_poke_ball",
+    "flag_condition": "not gap_agate_village_poke_balls",
     "event": {
-     "flag": "gap_agate_village_poke_ball",
+     "flag": "gap_agate_village_poke_balls",
      "gift_item": {
-      "POKE_BALL": 1
+      "POKE_BALLS": 1
      },
      "lines": [
       "Something in the grass..."
@@ -356771,11 +356771,11 @@
     "text": "POKE BALLS",
     "action": "EVENT",
     "color": "GOLD",
-    "flag_condition": "not gap_gateon_port_poke_ball",
+    "flag_condition": "not gap_gateon_port_poke_balls",
     "event": {
-     "flag": "gap_gateon_port_poke_ball",
+     "flag": "gap_gateon_port_poke_balls",
      "gift_item": {
-      "POKE_BALL": 3
+      "POKE_BALLS": 3
      },
      "lines": [
       "Something by the pier..."
@@ -364954,11 +364954,11 @@
       "text": "POKE BALL",
       "action": "EVENT",
       "color": "GOLD",
-      "flag_condition": "not gap_relic_cave_poke_ball",
+      "flag_condition": "not gap_relic_cave_poke_balls",
       "event": {
-       "flag": "gap_relic_cave_poke_ball",
+       "flag": "gap_relic_cave_poke_balls",
        "gift_item": {
-        "POKE_BALL": 1
+        "POKE_BALLS": 1
        },
        "lines": [
         "Something in a hollow..."
@@ -375338,11 +375338,11 @@
       "text": "POKE BALLS",
       "action": "EVENT",
       "color": "GOLD",
-      "flag_condition": "not gap_xd_cipher_lab_poke_ball",
+      "flag_condition": "not gap_xd_cipher_lab_poke_balls",
       "event": {
-       "flag": "gap_xd_cipher_lab_poke_ball",
+       "flag": "gap_xd_cipher_lab_poke_balls",
        "gift_item": {
-        "POKE_BALL": 3
+        "POKE_BALLS": 3
        },
        "lines": [
         "Something in the garage..."
