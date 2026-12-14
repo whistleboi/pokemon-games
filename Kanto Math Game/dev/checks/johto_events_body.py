@@ -657,6 +657,30 @@ check(type(_mt).__name__ == "PokeMartState" and list(getattr(_mt, "stock", None)
 g.change_state(fa); frames(2)
 
 
+print("18) every Johto Mart's second clerk and its shoppers (12-13, HGSS): each town's special Balls")
+johto(badges=8, flags=("defeated_rival_cherrygrove", "defeated_rival_azalea"))   # (Silver waits at their entrances otherwise)
+story.story_flags.pop("beat_johto_champion", None)
+_want = {"CHERRYGROVE_CITY": ["HEAL_BALL"], "VIOLET_CITY": ["HEAL_BALL", "NET_BALL"], "AZALEA_TOWN": ["HEAL_BALL", "NET_BALL"],
+         "ECRUTEAK_CITY": ["HEAL_BALL", "NET_BALL"], "OLIVINE_CITY": ["HEAL_BALL", "NET_BALL"], "BLACKTHORN_CITY": ["NET_BALL", "DUSK_BALL"]}
+_got = {}
+for _tk, _stock in _want.items():
+    _t = town(_tk, None, room="mart")
+    play(n=300)   # (a Feat or a call on arrival: tapped through first)
+    _ppl = {o.get("text"): s for s, o in _t._people().items()}
+    _sp = _ppl.get("Ball clerk")
+    if _sp is None:
+        _got[_tk] = ("no clerk", sorted(_ppl)); continue
+    _t.player = _t.anim_from = (_sp[0] + 2, _sp[1]); _t.anim = 0; _t.walk_goal = None
+    said.clear(); _t.step(-1, 0)
+    play(until=lambda: type(g.current_state).__name__ == "PokeMartState", n=400)
+    _m = g.current_state
+    _got[_tk] = (list(getattr(_m, "stock", None) or getattr(_m, "items", None) or []), len(_ppl))
+    if _tk == "VIOLET_CITY":
+        g.change_state(_t); frames(10); pygame.image.save(g.screen, "dev/checks/out/johto_violet_mart.png")
+check(all(_got[k][0] == v and _got[k][1] == 4 for k, v in _want.items()),
+      f"talk across each Mart's counter: SoulSilver's second clerk sells the town's special Balls; two shoppers stand there too ({_got})")
+
+
 # (pictures to look at: the Bell Tower's Suicune, Ilex's Farfetch'd)
 johto(badges=8, flags=("wise_trio_beaten",), items=("CLEAR_BELL",))
 story.story_flags.pop("bell_tower_suicune_defeated", None)
