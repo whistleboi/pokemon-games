@@ -478,6 +478,34 @@ _pc.buy(next(p for p in _pc.list if p[1] == "TM126"))
 check(story.inventory.get("TM126") and "Thunderbolt" in _pc.message.title(), f"...a TM prize goes in the Bag ({_pc.message})")
 _pc.draw(); _pg.image.save(g.screen, "dev/checks/out/kanto_prize_counter.png") if __import__("os").path.isdir("dev/checks/out") else None
 
+print("G3) FireRed's own wild levels, slot by slot, and Sevii's Rock Smash (Jordan 12-13)")
+from src.world import levels as _lv
+from src.pokemon.data import Pokemon as _Pk
+import random as _rnd
+def _lvls(area, pid, kind, n=300):
+    out = set()
+    for _ in range(n):
+        _m = _Pk(g.loader.fetch_specific(pid), g.assets)
+        _lv.set_wild(g, _m, area, kind=kind)
+        out.add(_m.level)
+    return out
+_r1 = _lvls("KANTO_ROUTE_1", 16, "land")
+check(_r1 <= {2, 3, 4, 5} and len(_r1) >= 3, f"Route 1's Pidgey at FireRed's Lv 2-5 ({sorted(_r1)})")
+_pt = _lvls("PALLET_TOWN", 72, "surf")
+check(_pt <= set(range(5, 41)) and min(_pt) < 11 and max(_pt) > 20, f"Pallet Town's surfing Tentacool across FireRed's five slots, Lv 5-40 ({min(_pt)}-{max(_pt)})")
+_old = _lvls("PALLET_TOWN", 129, "old")
+check(_old <= set(range(5, 11)), f"...the Old Rod's Magikarp Lv 5-10 ({sorted(_old)})")
+_sev = g.loader.area_data["STORY_PROGRESSION"]
+_ks = g.loader.area_data.get(_sev["KINDLE_ROAD"].get("rock_smash_pool_percentages") or "") or {}
+_kg = _lvls("KINDLE_ROAD", 74, "smash")
+check(set(_ks) == {"74", "75"} and _ks["74"] > _ks["75"] and _kg <= set(range(5, 31)) and min(_kg) < 15,
+      f"Kindle Road's Rock Smash: FireRed's Geodude and Graveler, at its levels ({_ks}, Geodude {sorted(_kg)})")
+check(set(g.loader.area_data.get(_sev["MT_EMBER"].get("rock_smash_pool_percentages") or "") or {}) >= {"74", "218"},
+      "Mt. Ember's rocks hide Geodude and Slugma")
+core.CURRENT_TILE = None   # (not on the water)
+_ver = _lvls("VIRIDIAN_FOREST", 10, None)
+check(_ver <= {3, 4, 5}, f"...with no kind given, land on land: Viridian Forest's Caterpie Lv 3-5 ({sorted(_ver)})")
+
 story.story_flags.clear(); story.story_flags.update(_flags0)
 story.inventory.clear(); story.inventory.update(_inv0)
 story.player_team, story.money = _team0, _money0

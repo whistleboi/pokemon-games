@@ -2407,7 +2407,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if not raw or raw.get("id", 0) == 0:
             return None
         p = Pokemon(raw, self.game.assets, size_mult=3.125)
-        levels.set_wild(self.game, p, self.area_key)
+        levels.set_wild(self.game, p, self.area_key, kind="smash" if kind == "smash" else None)
         return p
 
     def _dark_tiles(self):
