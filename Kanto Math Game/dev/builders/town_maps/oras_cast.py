@@ -177,7 +177,10 @@ def cast(zone, script, fitted, who, words, pick=None, start=None):
         entry_of.setdefault(p, len(out) - 1)
         return e
 
+    last_mover = None         # (moves back to back, nothing between: ORAS starts them together - "concurrent")
     for x in steps_of(zone, script, pick):
+        if not ("move" in x and x.get("steps")) and not any(k in x for k in ("native", "label", "set_flag", "clear_flag", "set_var")):
+            last_mover = None
         if "say" in x:
             lines = words.get(x["say"]) or words.get(str(x["say"]))
             if not lines:
@@ -222,8 +225,13 @@ def cast(zone, script, fitted, who, words, pick=None, start=None):
             else:
                 if path:
                     more["path"] = path
-                if more and entry(p, **more) is not None and p != YOU:
-                    speaker[0] = p
+                if more:
+                    e = entry(p, **more)
+                    if e is not None:
+                        speaker[0] = p
+                        if last_mover is not None and last_mover != p:
+                            e["concurrent"] = True
+                        last_mover = p
         elif "walk_to" in x:
             p = x["walk_to"]
             if p == YOU:

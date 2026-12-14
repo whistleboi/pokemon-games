@@ -937,6 +937,22 @@ def _oras_scenes(maps):
             if sc.get("flag") == "hoenn_mom_sendoff":
                 sc["cast"] = cast
                 sc["oras"] = [6, 12]
+    m = maps.get("HOENN_ROUTE_101")
+    if m:
+        # Route 101 (zone 23, script 1; G11 part 1): Birch cries for help, the screen fades in on him running rings in the
+        # grass with a Poochyena at his heels, you run up, it rounds on you, he begs you to take a Pokemon from his bag -
+        # then the bag and the battle as ever (hoenn_area_data's starter_event, "scene_flag"). The route has no doors to fit
+        # by: its chase ring is set on our grass by hand (Birch's last stand, ORAS 95,147 = ours 9,13, where he stays).
+        f = lambda t: (int(round(9 + (t[0] - 95) * 0.6)), int(round(13 + (t[1] - 147) * 0.6)))
+        cast = _oc.cast(23, 1, f, {4: "em_64.png"}, {      # (4: ORAS's Birch at a stand, a model of its own)
+            0: ["Help! Somebody, help me!"],
+            1: ["Professor Birch: You there! Please, help me! In my bag - grab a Pok\u00e9 Ball!"],
+        }, start={5: (6, 15), 2: (5, 15)})
+        m.setdefault("scenes", []).insert(0, {"trigger": "enter", "condition": "not:received_starter_hoenn",
+                                              "flag": "hoenn_birch_chased", "cast": cast, "oras": [23, 1]})
+        for bar in m.get("barred") or []:      # (Birch and the Poochyena stand where the chase left them; the bag too)
+            if bar.get("look") in ("sheet:em_64.png", "mon:261", "ow:em:bag"):
+                bar["when"] = {"flag_condition": "hoenn_birch_chased"}
 
 
 def apply(maps):

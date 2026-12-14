@@ -163,4 +163,54 @@ check((10, 8) in mom_at and mom_at[0] in ((5, 9), (6, 9)) and mom_at[-1] == (5, 
 check(len([s for s in said if "Mom" in s]) >= 3 and story.story_flags.get("hoenn_mom_sendoff") and not t._scene_lock,
       f"her three lines, then the scene is over and you can walk ({len(said)} lines)")
 
+print("f) G11 part 1: Route 101, Birch chased round the grass (zone 23, script 1)")
+R1 = MAPS["HOENN_ROUTE_101"]
+ch = R1["scenes"][0]
+_bi = next(i for i, c in enumerate(ch["cast"]) if c.get("sheet") == "em_64.png")
+_pi = next(i for i, c in enumerate(ch["cast"]) if c.get("sheet") == "mon:261")
+check(ch.get("oras") == [23, 1] and ch["flag"] == "hoenn_birch_chased" and ch["cast"][_pi].get("concurrent")
+      and len(ch["cast"][_bi]["path"]) >= 20 and ch["cast"][_bi]["path"][-1] == [9, 13],
+      "ORAS's chase: Birch runs rings in the grass with the Poochyena at his heels, together, and ends where he stands")
+check(all((b.get("when") or {}).get("flag_condition") == "hoenn_birch_chased" for b in R1["barred"]
+          if b.get("look") in ("sheet:em_64.png", "mon:261", "ow:em:bag")),
+      "Birch, the Poochyena and the bag stand there once the chase has played")
+from src.states.menus import StarterSelectionState as _SSS  # noqa: E402
+_keep = dict(story.story_flags); _team = list(story.player_team)
+for k in ("received_starter_hoenn", "hoenn_birch_rescued", "hoenn_birch_walked_up", "hoenn_birch_thanked", "hoenn_birch_chased", "received_pokedex_hoenn"):
+    story.story_flags.pop(k, None)
+story.player_team = []
+from src.states.overworld import PlayState as _PS  # noqa: E402
+story.current_area_key, story.last_area_key = "HOENN_ROUTE_101", "LITTLEROOT_TOWN"
+p = _PS(g); g.states["play"] = p; g.change_state(p)
+said.clear()
+_bpos, _ppos, _bag, _shots = [], [], False, set()
+for _ in range(6000):
+    st = g.current_state
+    if isinstance(st, _SSS):
+        _bag = True
+        break
+    sc_ = st._scenes() if hasattr(st, "_scenes") and hasattr(st, "run") else None
+    if sc_ is not None:
+        for a in sc_.actors:
+            (_bpos if a["sheet"] == "em_64.png" else _ppos if a["sheet"] == "mon:261" else []).append(tuple(a["m"].pos))
+        if sc_.fade_left and "fade" not in _shots and abs(sc_.fade_left - sc_.fade_n // 2) <= 2:
+            _shots.add("fade"); shot("scene_r101_fade")
+        if len(_bpos) == 60 and "run" not in _shots:
+            _shots.add("run"); shot("scene_r101_chase")
+    if getattr(st, "dialogue_box", None) is not None and st.dialogue_box.visible:
+        _note(st)
+        if "talk" not in _shots and any("Birch" in s_ for s_ in said):
+            _shots.add("talk"); shot("scene_r101_birch")
+        st.dialogue_box.advance()
+    st.update(); st.draw()
+check(len(set(_bpos)) >= 8 and len(set(_ppos)) >= 8, f"both run round on the map ({len(set(_bpos))} and {len(set(_ppos))} tiles)")
+check(any("Help" in s_ for s_ in said) and any("Birch" in s_ for s_ in said) and story.story_flags.get("hoenn_birch_chased"),
+      f"a cry for help from off the screen, then Birch begs you to use his bag ({said[:2]})")
+_bb = {t: b_.get("look") for t, b_ in getattr(p, "_bars", {}).items()}
+if SHOTS:
+    p.draw(); pygame.image.save(g.screen, os.path.join(SHOTS, "scene_r101_after.png"))
+check(_bag and _bb.get((9, 13)) == "sheet:em_64.png" and _bb.get((10, 13)) == "mon:261",
+      "then his bag opens: the starter pick, as before - Birch and the Poochyena standing where the chase left them")
+story.story_flags.clear(); story.story_flags.update(_keep); story.player_team = _team
+
 print(f"\n##### {fails} failures")

@@ -373,14 +373,11 @@ STEP_WAIT = 12
 _saved = dict(story.story_flags)
 
 # Route 101: Birch chased by a Poochyena; after the battle he walks up and you go to the lab
-for k in ("received_starter_hoenn", "hoenn_birch_rescued", "hoenn_birch_walked_up", "hoenn_birch_thanked"):
+for k in ("received_starter_hoenn", "hoenn_birch_rescued", "hoenn_birch_walked_up", "hoenn_birch_thanked", "hoenn_birch_chased"):
     story.story_flags.pop(k, None)
 _team = list(story.player_team); story.player_team = []
 story.current_area_key, story.last_area_key = "HOENN_ROUTE_101", "LITTLEROOT_TOWN"
 p = PlayState(g); g.states["play"] = p; g.change_state(p); frames(2)   # (not tapped through: the opening's lines are still up)
-_bars = {t: b.get("look") for t, b in getattr(p, "_bars", {}).items()}
-check(_bars.get((9, 13)) == "sheet:em_64.png" and _bars.get((10, 13)) == "mon:261" and _bars.get((7, 14)) == "ow:em:bag",
-      f"Route 101: Birch, the Poochyena and his bag stand where Emerald has them {_bars}")
 
 
 def adv(n, stop):
@@ -394,7 +391,10 @@ def adv(n, stop):
     return False
 
 
-_s1 = adv(400, lambda s: isinstance(s, _SSS))
+_s1 = adv(3000, lambda s: isinstance(s, _SSS))   # (ORAS's chase round the grass first: G11 part 1, hoenn_scenes)
+_bars = {t: b.get("look") for t, b in getattr(p, "_bars", {}).items()}
+check(_bars.get((9, 13)) == "sheet:em_64.png" and _bars.get((10, 13)) == "mon:261" and _bars.get((7, 14)) == "ow:em:bag",
+      f"Route 101: after the chase, Birch, the Poochyena and his bag stand where Emerald has them {_bars}")
 if _s1:
     g.current_state.load_starters(); g.current_state.selected_idx = 0; g.current_state.complete_selection()
 _s2 = adv(400, lambda s: "Battle" in type(s).__name__)
