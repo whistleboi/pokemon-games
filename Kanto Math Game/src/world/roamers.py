@@ -15,12 +15,22 @@ Kanto too (Jordan 12-13, with the Kanto lane): the same two - no others - roam K
 once you are Johto's Champion (and they are loose and uncaught). Going from one region to the other, each one comes
 along to a random route of the region you are in; back in Johto they roam Johto again.
 
+Sinnoh too (Platinum, Sinnoh G4 12-14): Mesprit, once you meet it in Verity Cavern after the Spear Pillar, and Cresselia,
+once you meet it on Fullmoon Island, flee and roam Sinnoh's land routes (201-218, 221, 222) at Lv 50 - each let loose by its
+own flag (meeting it: event {"world": "roamers", "flee": species}). Caught or knocked out, each counts as done where you met
+it (its old boss flag: the Lake Guardians quest, the Fullmoon Island step).
+
 State: story_flags["roamers"] {"243": {"area": key, "hp": int or None, "status": str or None, "ko_hof": count or None}}.
 """
 import random
 
 # region: (the flag that lets them loose, [(species, level)])
-ROAMERS = {"JOHTO": ("johto_beasts_fled", [(243, 40), (244, 40)])}
+ROAMERS = {"JOHTO": ("johto_beasts_fled", [(243, 40), (244, 40)]),
+           # (Sinnoh's two have a flag each - (species, level, the flag that lets it loose); None: no flag for the region)
+           "SINNOH": (None, [(481, 50, "sinnoh_mesprit_roaming"), (488, 50, "sinnoh_cresselia_roaming")])}
+# Meeting a Sinnoh roamer: its lines, its flag, and the flag it sets when caught or knocked out (where it was met).
+FLEE = {481: ("MESPRIT", "sinnoh_mesprit_roaming", "LAKE_VERITY_boss_defeated"),
+        488: ("CRESSELIA", "sinnoh_cresselia_roaming", "FULLMOON_ISLAND_boss_defeated")}
 
 # The routes they roam (HGSS: Johto's land routes 29-39, 42-46) and which are next to which (joined directly or through
 # one town, cave or forest between them).
@@ -54,8 +64,16 @@ for _grp in _KANTO_TOWNS + _KANTO_LINKS:
         KANTO_NEXT.setdefault(f"KANTO_ROUTE_{_a}", set()).update(f"KANTO_ROUTE_{_b}" for _b in _grp if _b != _a)
 KANTO_NEXT = {k: sorted(v) for k, v in KANTO_NEXT.items()}
 NEXT.update(KANTO_NEXT)
-ROUTES = {"JOHTO": [k for k in NEXT if k.startswith("JOHTO_")], "KANTO": sorted(KANTO_NEXT)}
-FIELDS = {"JOHTO": "JOHTO", "KANTO": "JOHTO"}   # (where they may roam: the region whose roamers they are)
+# Sinnoh's land routes as Platinum's roamers use them, joined directly or through the town, cave or lakefront between them.
+_SN = {201: [202, 221], 202: [201, 203, 204, 218, 221], 203: [202, 204, 207, 218], 204: [202, 203, 205, 218], 205: [204, 206, 211],
+       206: [205, 207, 211], 207: [203, 206, 208, 211, 216], 208: [207, 209, 211, 212, 216], 209: [208, 210, 212],
+       210: [209, 211, 215], 211: [205, 206, 207, 208, 210, 216], 212: [208, 209, 213], 213: [212, 214, 222],
+       214: [213, 215, 222], 215: [210, 214], 216: [207, 208, 211, 217], 217: [216], 218: [202, 203, 204], 221: [201, 202],
+       222: [213, 214]}
+SINNOH_NEXT = {f"SINNOH_ROUTE_{k}": [f"SINNOH_ROUTE_{v}" for v in vs] for k, vs in _SN.items()}
+NEXT.update(SINNOH_NEXT)
+ROUTES = {"JOHTO": [k for k in NEXT if k.startswith("JOHTO_")], "KANTO": sorted(KANTO_NEXT), "SINNOH": sorted(SINNOH_NEXT)}
+FIELDS = {"JOHTO": "JOHTO", "KANTO": "JOHTO", "SINNOH": "SINNOH"}   # (where they may roam: the region whose roamers they are)
 
 
 def field_open(story, field):
@@ -82,6 +100,12 @@ KANTO_AT = {"1": (102, 206), "2": (106, 115), "3": (170, 52), "4": (260, 48), "5
             "13": (360, 225), "14": (335, 245), "15": (310, 258), "16": (215, 128), "17": (215, 200), "18": (250, 258),
             "21": (102, 268), "22": (65, 174), "23": (29, 105), "24": (322, 25), "25": (380, 15)}
 MAP_AT.update({f"KANTO_ROUTE_{k}": v for k, v in KANTO_AT.items()})
+# Sinnoh's (its map's own pixels, map_points.json "SINNOH"): between the towns each route joins.
+SINNOH_AT = {201: (112, 250), 202: (118, 230), 203: (136, 214), 204: (118, 195), 205: (146, 156), 206: (165, 175),
+             207: (174, 204), 208: (205, 190), 209: (240, 182), 210: (238, 154), 211: (196, 136), 212: (240, 213),
+             213: (300, 240), 214: (300, 195), 215: (273, 163), 216: (200, 90), 217: (184, 70), 218: (96, 209),
+             221: (140, 270), 222: (335, 225)}
+MAP_AT.update({f"SINNOH_ROUTE_{k}": v for k, v in SINNOH_AT.items()})
 
 CHANCE = 0.25   # (ours: a Pokemon appearing on its route is it, once a visit)
 
@@ -102,11 +126,13 @@ def _owned(story, pid):
 def loose(story, region="JOHTO"):
     """The roamers of a region out now: {species: entry}. Starts them (each on a random route) the first time."""
     spec = ROAMERS.get(region)
-    if not spec or not story.story_flags.get(spec[0]):
+    if not spec or (spec[0] and not story.story_flags.get(spec[0])):
         return {}
     st = _state(story)
     out = {}
-    for pid, level in spec[1]:
+    for pid, level, *own in spec[1]:
+        if own and not story.story_flags.get(own[0]):   # (a Sinnoh roamer: loose once you've met it)
+            continue
         e = st.get(str(pid))
         if e is None:
             e = st[str(pid)] = {"area": random.choice(ROUTES[region]), "hp": None, "status": None, "ko_hof": None, "level": level}
@@ -193,16 +219,21 @@ def after_battle(game, mon):
     if pid is None:
         return
     story = game.story_manager
-    region = next((r for r, spec in ROAMERS.items() if any(p == pid for p, _ in spec[1])), None)
+    region = next((r for r, spec in ROAMERS.items() if any(p == pid for p, *_ in spec[1])), None)
     e = _state(story).get(str(pid))
     if e is None or region is None:
         return
+    done = (FLEE.get(int(pid)) or (None, None, None))[2]
     if _owned(story, pid):
         e["caught"] = True
+        if done:
+            story.story_flags[done] = True   # (Platinum's two: done where you met them)
         return
     hp = int(getattr(mon, "current_hp", 0) or 0)
     if hp <= 0:
         e.update(ko_hof=_hof_count(story, region), hp=None, status=None)
+        if done:
+            story.story_flags[done] = True
         return
     e.update(hp=hp, status=getattr(mon, "status", None) or None)
     e["area"] = random.choice(ROUTES[field_of(e["area"]) or region])   # (it runs off anywhere in the region it's in)
@@ -231,3 +262,19 @@ def markers(story, region):
     if not owner or not field_open(story, region):
         return []
     return [(pid, MAP_AT[e["area"]]) for pid, e in loose(story, owner).items() if e["area"] in MAP_AT and field_of(e["area"]) == region]
+
+
+def event(state_, ev, lines, show):
+    """Meeting a Sinnoh roamer where it lives (Platinum): it flees, and roams Sinnoh's routes from now on.
+    Event {"world": "roamers", "flee": species}."""
+    pid = int(ev.get("flee") or 0)
+    name, flag, _done = FLEE.get(pid, (None, None, None))
+    if not flag:
+        show(list(lines or []) or ["..."])
+        return
+    story = state_.game.story_manager
+    story.story_flags[flag] = True
+    e = loose(story, "SINNOH").get(pid)
+    if e is not None:
+        e["area"] = random.choice(ROUTES["SINNOH"])   # (it flees somewhere in Sinnoh)
+    show(list(lines or []) + [f"{name} fled!", f"{name} is now roaming Sinnoh!"])

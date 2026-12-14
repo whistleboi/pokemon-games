@@ -1672,11 +1672,12 @@ class WalkTownState(TownWalkUps, CityState):
         return up + down + 1 >= 3
 
     def _play_machine(self):
-        """A Game Corner machine: Voltorb Flip, HeartGold and SoulSilver's game (Celadon's walk-in floor has its slots)."""
+        """A Game Corner machine: Voltorb Flip, HeartGold and SoulSilver's game (Celadon's walk-in floor has its slots;
+        Veilstone's are Platinum's Clefairy slots: game_corner.MACHINES)."""
         if self.game.story_manager.inventory.get("COIN_CASE", 0) <= 0:
             return self.show_message(["The machine needs coins. You'll want a Coin Case to hold them."])
-        from src.states.game_corner import VoltorbFlipState
-        self.game.change_state(VoltorbFlipState(self.game, self))
+        from src.states.game_corner import machine_state
+        self.game.change_state(machine_state(self.game, self))
 
     def _read_plain(self, spot):
         from src.states.overworld.common import _fill_names
