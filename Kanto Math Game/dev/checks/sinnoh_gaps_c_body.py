@@ -145,4 +145,62 @@ check(_ar["name"] == "Hall Matron Argenta" and len(_ar["team"]) == 1 and _ar["le
       f"Hall Matron Argenta: one Pokemon of your Pokemon's base-stat band, at your level ({_ar['team']}, Lv {_ar['levels']})")
 story.story_flags.pop("frontier_shall_wins", None)
 
+print("G9-3: the Battle Castle - Castle Points, no healing between battles, rentals, a look at the foe")
+from src.world import frontier_castle as _cas
+for _k in [k for k in story.story_flags if k.startswith("frontier_scastle")]:
+    story.story_flags.pop(_k)
+story.player_team[0].held_item = "LEFTOVERS"
+_plan = []
+
+
+def _castle_pick(cur):
+    rows = [c[1] if isinstance(c, tuple) else c for c in cur.choices]
+    want = _plan.pop(0) if _plan and cur.title.split(" -")[0] in ("BATTLE CASTLE", "RENT WHICH ITEM?", "WHICH POKEMON?", "RANK UP WHICH?") else None
+    return want if want in rows else rows[0]
+
+
+_plan[:] = ["see", "up", "rent", "SITRUS_BERRY", 0, "go"]
+t, pay = attendant("scastle")
+seen, intro = run_counter(t, pay, _castle_pick)
+b = intro.next_state if intro else None
+_titles = [s[0] for s in seen]
+check(_titles[:3] == ["ENTER POKEMON 1 OF 3", "ENTER POKEMON 2 OF 3", "ENTER POKEMON 3 OF 3"] and _titles[3] == "BATTLE CASTLE - 10 CP"
+      and _cas.cp(g) == 1 and b is not None,
+      f"enter three; Darach's 10 CP; a look at the foe (1), foes +5 levels (3), a Sitrus Berry (5): 1 CP left ({_titles[3:]})")
+_mine = [p for p in story.player_team if p]
+check(b is not None and [p.id for p in _mine] == _own and {p.level for p in _mine} == {50}
+      and [p.held_item for p in _mine] == ["SITRUS_BERRY", None, None] and {p.level for p in b.opponent_team} == {55}
+      and b.battle_options.get("no_bag"),
+      f"the battle: your three at Lv 50, holding only what you rented; the foes Lv 55 ({[p.held_item for p in _mine]})")
+if b:
+    _m = b.game.story_manager.player_team
+    _m[0].current_hp = _m[0].get_max_hp(); _m[1].current_hp = (_m[1].get_max_hp() * 3) // 4; _m[2].current_hp = 0
+    b.player_won = True; b.exit_battle(); frames(1); tap(g.current_state)
+_t = story.player_team
+check(_cas.cp(g) == 1 + 43 and _t[0].held_item == "LEFTOVERS" and _t[2].current_hp == 1 and 0 < _t[1].current_hp < _t[1].get_max_hp()
+      and _cas.rentals(g).get("392") == "SITRUS_BERRY",
+      f"a win: Platinum's CP (7 + 6 + 1 for the three, 8 for few PP, 21 for the stronger foes = 43); no healing - the fainted one "
+      f"gets up with 1 HP; your own held items back, the rental kept ({_cas.cp(g)} CP)")
+_plan[:] = ["HP", 2, "rank", "recovery", "go"]
+seen, intro = run_counter(g.current_state, pay, _castle_pick)
+check([s[0] for s in seen][:2] == ["BATTLE CASTLE - 44 CP", "WHICH POKEMON?"] and _t[2].current_hp == _t[2].get_max_hp()
+      and _cas.cp(g) == 34 and _cas.ranks(g)["recovery"] == 1,
+      f"the next battle: restore a Pokemon's HP for 10 CP; Recovery Rank 2 costs 100 - not yet ({_cas.cp(g)} CP)")
+b = intro.next_state if intro else None
+if b:
+    b.player_won = False; b.continue_after_starter_loss(); frames(1); tap(g.current_state)
+check(_cas.cp(g) == 0 and not story.story_flags.get("frontier_scastle_items") and _fr.wins(g, "scastle") == 0,
+      "a loss: Castle Points, Ranks and rentals are gone")
+story.story_flags["frontier_scastle_cp"] = 300
+check(_cas.rank_up(g, "item") and _cas.rank_up(g, "item") and not _cas.rank_up(g, "item") and _cas.cp(g) == 50
+      and _cas.rank_up(g, "info") and _cas.cp(g) == 0,
+      "Rank ups at Platinum's prices: Item 100 then 150, Info 50")
+_cas.reset(g)
+story.story_flags["frontier_scastle_wins"] = _fr.goal(g, "scastle")
+_dr = _fr.next_trainer(g, "scastle")
+check(_dr["name"] == "Castle Valet Darach" and _dr["levels"] == [50] * len(_dr["team"]) and _dr["battle_options"].get("level_cap") == 50,
+      f"Castle Valet Darach at the end of the streak, at Lv 50 ({_dr['team']})")
+story.story_flags.pop("frontier_scastle_wins", None)
+story.player_team[0].held_item = None
+
 print(f"##### {fails} failures")

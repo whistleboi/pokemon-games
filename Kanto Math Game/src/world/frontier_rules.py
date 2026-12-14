@@ -257,6 +257,8 @@ def rental_apply(b, foes):
     b._rental_saved = None
     if __import__("src.world.frontier_hall", fromlist=["apply"]).apply(b):   # (Sinnoh's Battle Hall: your one entered Pokemon)
         return
+    if __import__("src.world.frontier_castle", fromlist=["apply"]).apply(b):   # (Sinnoh's Battle Castle: your three, rented items)
+        return
     if not ids and not flat:
         return
     story = b.game.story_manager
@@ -272,6 +274,7 @@ def rental_apply(b, foes):
 
 
 def rental_restore(b):
+    __import__("src.world.frontier_castle", fromlist=["restore"]).restore(b)   # (the Battle Castle: your own held items back)
     if getattr(b, "_rental_saved", None) is not None:
         b.game.story_manager.player_team = b._rental_saved
         b._rental_saved = None
@@ -282,6 +285,8 @@ def counter(state, game, fac, then):
     Returns True when it's asking (then() goes on to the battle), False when there's nothing to ask."""
     from src.states.systems.pick_list import PickListState
     from src.states.overworld.common import _say_then
+    if fac == "scastle":   # (Sinnoh's Battle Castle: Castle Points, rentals, a look at the foe - src/world/frontier_castle.py)
+        return __import__("src.world.frontier_castle", fromlist=["counter"]).counter(state, game, then)
     if fac == "shall":   # (Sinnoh's Battle Hall: enter one Pokemon, then pick a type - src/world/frontier_hall.py)
         return __import__("src.world.frontier_hall", fromlist=["counter"]).counter(state, game, then)
     flags = _f(game)

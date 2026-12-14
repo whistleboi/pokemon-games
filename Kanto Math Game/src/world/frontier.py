@@ -888,11 +888,15 @@ def next_trainer(game, fac):
     if fac == "shall":   # (Sinnoh G9-2: the Battle Hall - one Pokemon, a type picked each battle; src/world/frontier_hall.py)
         from src.world import frontier_hall
         info = frontier_hall.next_trainer(game, info)
+    if fac == "scastle":   # (Sinnoh G9-3: the Battle Castle - Castle Points, no healing between battles; frontier_castle.py)
+        from src.world import frontier_castle
+        info = frontier_castle.next_trainer(game, info)
     return info
 
 
 # ---------------------------------------------------------------- Sinnoh's Battle Hall (Platinum; Sinnoh G9-2, 12-14)
 RULE_OF["shall"] = "hall"
+RULE_OF["scastle"] = "castle"   # (Sinnoh G9-3)
 _after_before_shall = after_battle
 
 
@@ -901,4 +905,7 @@ def after_battle(game, fac, won):
     if fac == "shall":
         from src.world import frontier_hall
         lines = frontier_hall.after_battle(game, won) + list(lines)
+    if fac == "scastle":
+        from src.world import frontier_castle
+        lines = frontier_castle.after_battle(game, won) + list(lines)
     return lines
