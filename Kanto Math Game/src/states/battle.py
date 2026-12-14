@@ -509,6 +509,10 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             if self.starter_battle:
                 text = lines + ["Your partner is worn out, but that was a great first battle!",
                                 "Your team was healed. Time to set off on your journey!"]
+            elif self.battle_options.get("loss_ok"):   # (a battle you may lose and the story goes on: Z-A's partner battle, 12-14)
+                text = lines + ["Player is out of usable Pok\u00e9mon!"] + (
+                    [] if isinstance(self.battle_options["loss_ok"], dict) and self.battle_options["loss_ok"].get("heal") is False
+                    else ["Your team was healed."])
             elif getattr(self, "frontier", None) or getattr(self, "facility", None) or self._sky_soft_loss():  # (a Battle Frontier streak, a facility's battle, a Sky Battle with others still able: it ends, no whiting out)
                 text = lines + ["Player is out of usable Pokémon!"]
             else:
@@ -1755,12 +1759,27 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                                     self.exit_battle()
                                 elif self._sky_soft_loss():   # (a Sky Battle lost with others still able: back where you stood, X)
                                     self.exit_battle(lost=True)
+                                elif self.battle_options.get("loss_ok"):   # (losing is fine: no white-out, the story goes on - 12-14)
+                                    self.continue_after_loss_ok()
                                 elif self.starter_battle or getattr(self, "frontier", None) or getattr(self, "xd_colo", None) or getattr(self, "facility", None):
                                     self.continue_after_starter_loss()  # (healed, back where you were)
                                 else:
 
                                     self.perform_battle_black_out()
             return
+
+    def continue_after_loss_ok(self):
+        """A battle you may lose (battle option "loss_ok"; {"heal": false} to leave the team as it is): no white-out, back
+        where you were and the story goes on - the battle's after_battle(battle, False) and its lose flag as any loss."""
+        opt = self.battle_options.get("loss_ok")
+        if not (isinstance(opt, dict) and opt.get("heal") is False):
+            for p in self.game.story_manager.player_team:
+                if p is None:
+                    continue
+                p.heal_full()
+                if hasattr(p, "revert_transform"):
+                    p.revert_transform()
+        self.exit_battle(lost=True)
 
     def continue_after_starter_loss(self):
         """Losing the starter rival battle heals the team and continues the story as if it were won (no prize money)."""
@@ -3761,6 +3780,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                 elif not self._turn_end_done and self.player_hp > 0 and self.opponent_hp > 0:
                     self._turn_end_done = True
                     weather_msgs = self._weather_end_of_turn() + self.effects_end_of_turn() + self.dynamax_end_of_turn()
+                    weather_msgs = weather_msgs + __import__("src.states.battle_hp_forms", fromlist=["end_of_turn"]).end_of_turn(self)   # (a form change at set HP points: Zygarde's, 12-14)
                     if self.battle_options.get("arena") or self.battle_options.get("palace"):   # (the Frontier's rules: the
                         weather_msgs = weather_msgs + __import__("src.world.frontier_rules", fromlist=["pick"]).turn_end(self)                            #  judges, a style change)
                     if weather_msgs:
