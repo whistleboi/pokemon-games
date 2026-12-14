@@ -10523,7 +10523,7 @@ PAST_S["mist"]["edge_to"] = {"%d,32" % x: [x - 32, 62] for x in range(51, 56)}
 
 # ---- 12c, part 10 (11-25): two years ago, Icirrus City (113: White's own town, its Route 8 corner walled; 114 Brycen's
 # Gym - White's ice: export_rmxp ICE {0x18} marks the file's ice tiles "%", slid across as Snowpoint's (slide_ice); its
-# spinners and switches aren't built, and every trainer and Brycen are reached by the slides alone (unova_b12c checks it);
+# curves, switches and ramps from White's own file (12-13, below: icirrus_gym.json) - unova_b12c slides it through;
 # White's team for Brycen (Black 2 has no Gym for him); the Freeze Badge a keepsake and TM284 Frost Breath, his game's TM;
 # 115 the Center, 116-118 houses, 117 Aha's quiz, 119 the Fan Club) and Dragonspiral Tower (205-213, Black 2's ways up;
 # BW's Plasma raid, Cheren and Brycen's stand and N on the top floor are story for a later part). Twist Mountain's north
@@ -10534,6 +10534,53 @@ OUTSIDE_W1.update({114: 113, 115: 113, 116: 113, 117: 113, 118: 113, 119: 113, 2
 
 GEO_W1["206"] = dict(GEO_W1["206"], rows=list(GEO["206"]["rows"]))   # (the grounds: White's import walls off its upper
 #  floor where its people stand; Black 2's walk grid for the same tower)
+
+
+ICIRRUS_GYM = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "icirrus_gym.json"), encoding="utf-8"))
+
+
+def _icirrus_puzzle(gym):
+    """Brycen's Gym as White plays it (12-13; kanto_handoff/unova_map_tools/icirrus_gym.py -> icirrus_gym.json, from the
+    walk data, the zone's events and scripts, and overlay 45). Its floor from White's walk data (ice, floor, wall: the
+    ravines and the way down from Brycen are no longer walked across). Three curves: gears under the ice turning a curved
+    rail - its corner and two arms stop you; each switch flips its curve half round (bars by the curve's flag, drawn as
+    White's own models: props prop_w1_114_curve<k>_<state>). Off one of White's eight check tiles toward a curve in the
+    right state, the slide into its pocket bounces you off the rail through the air to a blue tile ("rides"). Ramps fling
+    you over the ravines, and from Brycen's floor down the chute to the door."""
+    G = ICIRRUS_GYM
+    art = [list(r) for r in gym["art"]]
+    for y, row in enumerate(G["rows"]):
+        for x, ch in enumerate(row):
+            if art[y][x] not in "Nv":
+                art[y][x] = {"#": "c", "~": "%", "^": ".", ".": "."}[ch]
+    gym["art"] = ["".join(r) for r in art]
+    ways = {"u": (0, -1), "d": (0, 1), "l": (-1, 0), "r": (1, 0)}
+    bars, turns, flips = [], [], {}
+    for c in G["curves"]:
+        f = "w1_icirrus_curve_%d" % c["k"]
+        say = ["A curved ice rail. The gears under the ice turn it when its switch is pressed."]
+        bars.append({"tiles": c["tiles"][0], "flag": f, "look": "prop:w1_114_curve%d_0" % c["k"], "lines": say})
+        bars.append({"tiles": c["tiles"][1], "when": {"flag_condition": f}, "look": "prop:w1_114_curve%d_1" % c["k"], "lines": say})
+        for state in (0, 1):   # (one pocket a state; the middle curve's takes two rides, one from each open side)
+            rs = [r for r in G["rides"] if r["curve"] == c["k"] and r["state"] == state]
+            if rs:
+                turns.append({"at": rs[0]["pocket"], "fling": {r["way"]: r["to"] + [r["out"]] for r in rs},
+                              "when": {"flag_condition": f if state else "not " + f}})
+        flips["%d,%d" % tuple(c["switch"])] = {"flag": f, "lines": ["Click! The gears turned the ice rail round!"]}
+    rows = G["rows"]
+    leaps = {}
+    for x, y in G["ramps"]:
+        for w, (dx, dy) in ways.items():
+            if not (0 <= x + dx < 64 and 0 <= y + dy < 64) or rows[y + dy][x + dx] != "#":
+                continue
+            far = next(((x + dx * k, y + dy * k) for k in range(2, 30) if 0 <= x + dx * k < 64 and 0 <= y + dy * k < 64
+                        and rows[y + dy * k][x + dx * k] == "^"), None)
+            if far:   # (over the ravine: past the ramp on the far side)
+                leaps["%d,%d,%s" % (x, y, w)] = [far[0] + dx, far[1] + dy]
+            elif (x, y) == (9, 22) and w == "l":   # (Brycen's floor: down White's chute to the ice by the door, slid on east)
+                leaps["9,22,l"] = [9, 61, "r"]
+    gym["barred"] = gym.get("barred", []) + bars
+    gym["slide_turns"], gym["flips"], gym["leaps"] = turns, flips, leaps
 
 
 def _past_freeze():
@@ -10564,6 +10611,7 @@ def _past_freeze():
         {}, (11, 7))
     gym["slide_ice"] = True
     gym["title"] = "Icirrus Gym"
+    _icirrus_puzzle(gym)
     rooms = {
         "gym": gym,
         "center": _past_center(115, (24, 35), 0, {

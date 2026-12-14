@@ -96,7 +96,7 @@ items	50	2026-12-13
 items_pp	83	2026-11-24
 johto_alph	26	2026-11-24
 johto_canon	315	2026-12-13
-johto_events	115	2026-12-13
+johto_events	116	2026-12-13
 johto_gates	62	2026-11-24
 johto_live3d	127	2026-12-07
 johto_live3d_depth	7	2026-12-01
@@ -188,7 +188,7 @@ orre_gates	425	2026-11-29
 orre_maps	141	2026-11-24
 orre_pilot	48	2026-11-24
 orre_r6	22	2026-11-29
-orre_recheck	117	2026-12-13
+orre_recheck	125	2026-12-13
 orre_shadow_parity	20	2026-11-24
 orre_shadows	13	2026-11-24
 orre_story	71	2026-11-24
@@ -285,7 +285,7 @@ unova_b11b	34	2026-11-25
 unova_b11c	14	2026-11-25
 unova_b12a	43	2026-11-25
 unova_b12b	14	2026-11-25
-unova_b12c	304	2026-12-13
+unova_b12c	306	2026-12-13
 unova_b13	214	2026-12-13
 unova_b2	69	2026-12-13
 unova_b3a	68	2026-11-24

@@ -2919,10 +2919,66 @@ _add(DEEP, 50, 40, [
     _ev("Miraidon", "mon:1008", "paldea_zero_miraidon", ["pd_ai_sada", "not:pd_zero_koraidon", "world:paldea_story:violet"])])
 _add(DEEP, 50, 30, {"text": "Arven", "action": "EVENT", "_look": ARVEN, "condition": ["pd_zero_koraidon", "not:pd_zero_home"],
                     "event": {"lines": ["Arven: ...It's over. Let's go home. The long way - together."], "flag": "pd_zero_home",
+                              "scene": "credits", "region": "PALDEA",   # (F12 12-13, Jordan: a short animated roll first)
                               "travel": "PALDEA_ACADEMY", "land": ["director", 7, 14]}})
 # the ending: the Director's office after the credits - the region done (beat_paldea_champion: Mum's call, a new region)
 _add(OFFICE, 9, 6, [_ev("Director Clavell", "sheet:" + sh, "paldea_way_home_end", ["pd_zero_home", "not:beat_paldea_champion", c])
                     for sh, c in CLAVELL])
+
+# ---- F12 (paldea-2 12-13): story scenes animated (Jordan's cards 12-13: the flashbacks on their own sepia screen,
+# src/states/story_scene.py). Each Team Star boss, talked to after their base, remembers how it began - their first line,
+# the memory, then the rest (Cassiopeia's call and the LP). Words our own, after Scarlet's flashbacks: each boss bullied,
+# then a letter from "the boss" (Cassiopeia - Penny), Team Star formed. Rika and Poppy meet you outside Alfornada's Gym
+# once Tulip's badge is yours (IGN's Alfornada Gym page: "When you go to leave the Alfornada Gym, Rika will appear with Poppy").
+BULLY = "sheet:kx_schoolboy.png"
+F12_MEMORIES = {
+    "pd_segin_lp": (SB, "Memories... Giacomo", ["sheet:g5_giacomo.png", BULLY], [
+        [1, "Student: Sitting alone again? Too quiet to even talk back, huh."],
+        [0, "Giacomo: ..."],
+        [-1, "Every day was the same. Then a letter came, signed only \"the boss\"."],
+        [0, "Giacomo: \"Stand together, and no one can push you around.\" ...Fine. Then I'll make the music for it."],
+        [-1, "That was how Team Star began: kids who had been pushed aside, and a beat to march to."]]),
+    "pd_schedar_lp": (SC, "Memories... Mela", ["sheet:g5_mela.png", BULLY], [
+        [1, "Student: Out of the way. Nobody wants you here."],
+        [0, "Mela: Say that again. Go on - I dare you."],
+        [-1, "Mela never backed down, even when it was her the teachers blamed."],
+        [0, "Mela: Then the boss said I didn't have to fight alone. So I got a crew - and we fought loud."]]),
+    "pd_navi_lp": (NB, "Memories... Atticus", ["sheet:g5_atticus.png", BULLY], [
+        [1, "Student: Writing poems again? How sad can you get?"],
+        [0, "Atticus: Words are a blade as well, for one who learns to wield them."],
+        [-1, "The jeers drove him from class after class - until the boss's letter found him."],
+        [0, "Atticus: A family of the cast-out, bound by a code. I swore myself to it that very day."]]),
+    "pd_ruchbah_lp": (RB, "Memories... Ortega", ["sheet:g5_ortega.png", BULLY], [
+        [1, "Student: Spoiled rich kid. Bet your dad pays people to be your friends."],
+        [0, "Ortega: I don't NEED friends! ...I don't."],
+        [-1, "No one at the Academy would sit with him. Then the boss asked him to build something."],
+        [0, "Ortega: Engines. Wheels. A Revavroom on every one. The Starmobiles were my idea - and the team loved them."]]),
+    "pd_caph_lp": (CB, "Memories... Eri", ["sheet:g5_eri.png", BULLY], [
+        [1, "Student: And who's going to stop us? You?"],
+        [0, "Eri: Yes. Me."],
+        [-1, "Eri stood between the bullies and the others, every single time."],
+        [0, "Eri: The boss gave us a name to stand under. I made sure we could keep standing."],
+        [-1, "And when the boss went away, Eri kept the promise anyway."]])}
+for _flag, (_m, _title, _mcast, _beats) in F12_MEMORIES.items():
+    _hit = [o for opts in _m["people"] for o in (opts if isinstance(opts, list) else [opts])
+            if isinstance(o, dict) and isinstance(o.get("event"), dict) and o["event"].get("flag") == _flag]
+    assert len(_hit) == 1, _flag
+    _e = _hit[0]["event"]
+    _e.update({"scene": "flashback", "title": _title, "cast": _mcast, "beats": _beats, "after": _e["lines"][1:]})
+    _e["lines"] = _e["lines"][:1]
+_RP = _spot(AF, _TULIP_DOOR[0], _TULIP_DOOR[1] + 3)
+AF.setdefault("scenes", []).append({
+    "trigger": {"zone": _zone(AF, _TULIP_DOOR[0], _TULIP_DOOR[1] + 1, 3)}, "condition": ["pd_tulip", "not:pd_rika_poppy"],
+    "flag": "pd_rika_poppy",
+    "cast": [_RIKA_IN := _cast(AF, RIKA[6:], (_RP[0] + 5, _RP[1]), [
+                 "Rika: Well, well. You're the one who just walked off with Tulip's Badge?",
+                 "Rika: I'm Rika - Elite Four, and the one who interviews challengers at the League."], stay=True),
+             _POPPY_IN := _cast(AF, POPPY[6:], (_RP[0] - 5, _RP[1]), [
+                 "Poppy: Poppy's Elite Four too! Poppy's gonna battle you, so get real strong, 'kay?"], stay=True),
+             {"as": 0, "lines": ["Rika: One Badge left. Then we'll see you at the League - don't keep us waiting."],
+              "leave": list(_RIKA_IN["from"])},
+             {"as": 1, "lines": ["Poppy: Bye-bye!"], "leave": list(_POPPY_IN["from"])}]})
+
 
 # ---- Batch 11 (paldea-2 12-09, paldea2/batch11): the post-game, as in Scarlet (Jordan 12-09). Geeta's Gym Inspections:
 # each Leader on their own court again once Paldea's done (story events "paldea_insp_*", Scarlet's gym_<type>_leader_02
