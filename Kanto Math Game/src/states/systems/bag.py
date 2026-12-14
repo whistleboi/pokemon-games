@@ -1171,6 +1171,12 @@ class BagState(GameState):
             self.game.change_state(walk)
             walk.use_scent("HONEY" if item == "HONEY" else item)  # (the White Flute: played, not used up)
             return
+        if "explorer" in data:  # the Explorer Kit (Platinum): down into the Underground below you, or back up (src/world/underground.py)
+            from src.world import underground
+            lines = underground.use_kit(self.game, self.previous_state)
+            if lines:
+                self._back_to_bag(lines)
+            return
         if "radar" in data:  # the Poke Radar (Platinum): on a route's map, in tall grass, the grass nearby shakes
             walk = getattr(self.game, "dungeon_state", None)
             if walk is None or getattr(walk, "area_key", None) != story.current_area_key or not hasattr(walk, "run"):

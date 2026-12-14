@@ -937,9 +937,9 @@ for _ in range(6):
 pygame.image.save(pygame.display.get_surface(), f"{S}/sinnoh_g7_underground.png")
 _sp = _ug.spots("GRAND_UNDERGROUND", _art)
 _sp2 = _ug.spots("GRAND_UNDERGROUND", _art, _ug._day() + 1)
-check(len(_art) == 480 and abs(_at[0] - 245) <= 2 and abs(_at[1] - 352) <= 2 and 60 <= len(_sp) <= 240 and _sp != _sp2
+check(len(_art) == 480 and abs(_at[0] - 155) <= 2 and abs(_at[1] - 265) <= 2 and 60 <= len(_sp) <= 240 and _sp != _sp2
       and all(_art[y][x] == "c" for x, y in _sp),
-      f"the Grand Underground: Platinum's 480 x 480 tunnels, in from Eterna by the ladder at Eterna's spot; glints in the walls, new each day ({len(_art)}, {_at}, {len(_sp)})")
+      f"the Grand Underground: Platinum's 480 x 480 tunnels, in from Eterna by the ladder under Eterna; glints in the walls, new each day ({len(_art)}, {_at}, {len(_sp)})")
 _t = min(_sp, key=lambda t: abs(t[0] - _at[0]) + abs(t[1] - _at[1]))
 _stand = next((_t[0] + dx, _t[1] + dy) for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0)) if _art[_t[1] + dy][_t[0] + dx] == ".")
 r.run.player = r.anim_from = _stand; r.walk_goal = None; r.mode = "MAP"
@@ -992,6 +992,67 @@ check(_rocks >= 30 and _cnt == {2, 3, 4} and "ARMOR_FOSSIL" in _names and "SKULL
 _ug.draw(r, pygame.display.get_surface(), lambda x, y: pygame.Rect(x * 10, y * 10, 10, 10))
 del r.say
 story.story_flags.clear(); story.story_flags.update(_sv); story.inventory.clear(); story.inventory.update(_iv)
+
+# ---- G7 part 2 (12-14): no wild Pokemon in the tunnels (as Platinum); the Explorer Kit outdoors -> the Underground right
+# below you (src/world/underground.py: half scale, Platinum's six networks), and back up where you went down
+from src.world import underground as _ug2
+from src.pokemon import items as _items
+_u = _prog["GRAND_UNDERGROUND"]
+check(not _u.get("wild_pool_percentages") and not any(o.get("action") in ("CATCH", "BATTLE") for o in _u.get("route_menu") or [])
+      and "GRAND_UNDERGROUND_PERCENTAGES" not in _SAD,
+      "no wild Pokemon in the Underground, as in Platinum (Houndoom still comes from Houndour)")
+_uart = _tm["GRAND_UNDERGROUND"]["art"]
+
+
+def _net(t):
+    """The tunnels joined to t: a frozenset of tiles."""
+    got, q = {t}, [t]
+    while q:
+        x, y = q.pop()
+        for n in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if n not in got and 0 <= n[1] < 480 and 0 <= n[0] < 480 and _uart[n[1]][n[0]] in ".^":
+                got.add(n); q.append(n)
+    return got
+
+
+_lad = next((x, y) for y, row in enumerate(_uart) for x, c in enumerate(row) if c == "^")
+_sw0 = _ug2._floor_near(_uart, _ug2.below("JUBILIFE_CITY", 32, 32))
+_mid, _sw = _net(_lad), _net(_sw0)
+_ne = _net(_ug2._floor_near(_uart, _ug2.below("FIGHT_AREA", 32, 16)))
+_c = _net(_ug2._floor_near(_uart, _ug2.below("CELESTIC_TOWN", 16, 16)))
+check(_ug2.below("ETERNA_CITY", 54, 18) == (155, 265) == _lad and len(_mid) > 20000 and _mid.isdisjoint(_sw) and _sw.isdisjoint(_ne)
+      and len(_c) < 2000 and all(_ug2.home(_uart, k, len(_tm[k]["art"][0]), len(_tm[k]["art"])) == _ug2._nets(_uart)[0][_sw0] for k in ("TWINLEAF_TOWN", "CANALAVE_CITY", "SINNOH_ROUTE_221"))
+      and _ug2.home(_uart, "SUNYSHORE_CITY", len(_tm["SUNYSHORE_CITY"]["art"][0]), len(_tm["SUNYSHORE_CITY"]["art"])) not in (_ug2._nets(_uart)[0][_lad], _ug2._nets(_uart)[0][_sw0]),
+      f"under Sinnoh at half scale: Eterna's gate under Eterna; Jubilife/Twinleaf/Canalave/Route 221 south-west, the Fight Area north-east, Celestic its own small network ({len(_mid)}, {len(_sw)}, {len(_ne)}, {len(_c)})")
+story.inventory["EXPLORER_KIT"] = 1
+story.story_flags.pop(_ug2.RETURN, None)
+t = town("JUBILIFE_CITY", "SINNOH_ROUTE_202")
+_spot = next((x, y) for y in range(30, 50) for x in range(20, 44) if t._open((x, y)))
+t.player = t.anim_from = _spot
+_ok = _ug2.use_kit(g, t) is None
+_drive(g.current_state, 300, lambda: isinstance(g.current_state, DungeonState) and g.current_state.area_key == "GRAND_UNDERGROUND")
+_d = g.current_state
+_down = tuple(_d.run.player) if isinstance(_d, DungeonState) else None
+frames(_d, 4)
+pygame.image.save(pygame.display.get_surface(), f"{S}/sinnoh_g7_kit_down.png")
+_ok2 = _ug2.use_kit(g, _d) is None
+_drive(g.current_state, 300, lambda: type(g.current_state).__name__ == "WalkTownState" and story.current_area_key == "JUBILIFE_CITY")
+_t2 = g.current_state
+check(_ok and _down in _sw and abs(_down[0] - (128 + _spot[0]) // 2) + abs(_down[1] - (736 + _spot[1]) // 2) <= 6
+      and _ok2 and story.current_area_key == "JUBILIFE_CITY" and tuple(getattr(_t2, "player", ())) == _spot,
+      f"the Explorer Kit in Jubilife: down into the south-west tunnels right below; used again, back up on the same spot ({_spot}, {_down}, {getattr(_t2, 'player', None)})")
+r = route("SINNOH_ROUTE_205", "ETERNA_CITY")
+_rp = tuple(r.run.player)
+_ok = _ug2.use_kit(g, r) is None
+_drive(g.current_state, 300, lambda: isinstance(g.current_state, DungeonState) and g.current_state.area_key == "GRAND_UNDERGROUND")
+_ok2 = _ug2.use_kit(g, g.current_state) is None
+_drive(g.current_state, 300, lambda: isinstance(g.current_state, DungeonState) and g.current_state.area_key == "SINNOH_ROUTE_205")
+_back = tuple(g.current_state.run.player) if isinstance(g.current_state, DungeonState) else None
+_cave = route("WAYWARD_CAVE", "SINNOH_ROUTE_206")
+_no = _ug2.use_kit(g, _cave)
+check(_ok and _ok2 and _back == _rp and _no and "outside" in _no[0] and _items.FIELD["EXPLORER_KIT"].get("explorer"),
+      f"...and from a route's map (Route 205), back to the same tile; not in a cave ({_rp}, {_back}, {_no})")
+story.inventory.pop("EXPLORER_KIT", None); story.story_flags.pop(_ug2.RETURN, None)
 
 g.walk_towns = False
 print(f"##### {fails} failures")

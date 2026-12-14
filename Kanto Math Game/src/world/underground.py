@@ -133,3 +133,143 @@ def draw(ds, screen, at):
         pygame.draw.line(s, (255, 245, 180, a), (rad * 2, 0), (rad * 2, rad * 4), 2)
         pygame.draw.circle(s, (255, 255, 255, a), (rad * 2, rad * 2), max(1, rad // 2))
         screen.blit(s, s.get_rect(center=r.center))
+
+
+# ---- G7 part 2 (12-14): the Explorer Kit. As in Platinum, use it anywhere outdoors in Sinnoh (from the Bag) and you go
+# down into the Underground straight below you: it lies under Sinnoh at half scale (a map's spot (x, y) is Platinum's world
+# tile ORIGINS[map] + (x, y); halve it for the Underground's tile), so Jubilife comes out in the south-west tunnels, the
+# Fight Area in the north-east ones and Celestic in the small middle one - Platinum's six networks, which aren't joined.
+# Use the Kit again down there and you come back up where you went down (story_flags "ug_return"). Eterna's Underground
+# Man's gate still leads to the ladder under it. ORIGINS: sinnoh_map_tools caches (each map's zone origin + its picture's
+# offset), matrix 0 maps only - caves, rooms and the islands off the main map have none (Platinum: outdoors only).
+UG, RETURN = "GRAND_UNDERGROUND", "ug_return"
+ORIGINS = {"ACUITY_LAKEFRONT": (298, 210), "CANALAVE_CITY": (32, 704), "CELESTIC_TOWN": (448, 512),
+           "ETERNA_CITY": (256, 512), "ETERNA_FOREST_OUTSKIRTS": (212, 530), "FIGHT_AREA": (608, 416),
+           "FLOAROMA_TOWN": (160, 638), "FLOWER_PARADISE": (896, 192), "HEARTHOME_CITY": (448, 672),
+           "JUBILIFE_CITY": (128, 736), "OREBURGH_CITY": (256, 736), "PASTORIA_CITY": (576, 800),
+           "RESORT_AREA": (800, 448), "SANDGEM_TOWN": (160, 832), "SENDOFF_SPRING": (736, 704),
+           "SINNOH_POKEMON_LEAGUE": (832, 544), "SINNOH_ROUTE_201": (96, 840), "SINNOH_ROUTE_202": (160, 800),
+           "SINNOH_ROUTE_203": (192, 742), "SINNOH_ROUTE_204": (160, 672), "SINNOH_ROUTE_205": (192, 576),
+           "SINNOH_ROUTE_206": (288, 576), "SINNOH_ROUTE_207": (288, 704), "SINNOH_ROUTE_208": (388, 704),
+           "SINNOH_ROUTE_209": (512, 672), "SINNOH_ROUTE_210": (480, 512), "SINNOH_ROUTE_211": (352, 512),
+           "SINNOH_ROUTE_212": (448, 736), "SINNOH_ROUTE_213": (640, 800), "SINNOH_ROUTE_214": (709, 640),
+           "SINNOH_ROUTE_215": (576, 576), "SINNOH_ROUTE_216": (288, 384), "SINNOH_ROUTE_217": (288, 256),
+           "SINNOH_ROUTE_218": (64, 736), "SINNOH_ROUTE_219": (160, 864), "SINNOH_ROUTE_220": (160, 896),
+           "SINNOH_ROUTE_221": (224, 896), "SINNOH_ROUTE_222": (736, 768), "SINNOH_ROUTE_223": (832, 608),
+           "SINNOH_ROUTE_224": (864, 480), "SINNOH_ROUTE_225": (608, 320), "SINNOH_ROUTE_226": (672, 320),
+           "SINNOH_ROUTE_227": (736, 256), "SINNOH_ROUTE_228": (768, 321), "SINNOH_ROUTE_229": (768, 416),
+           "SINNOH_ROUTE_230": (672, 416), "SNOWPOINT_CITY": (352, 192), "SOLACEON_TOWN": (544, 640),
+           "SUNYSHORE_CITY": (832, 736), "SURVIVAL_AREA": (640, 321), "TWINLEAF_TOWN": (96, 864),
+           "VALOR_LAKEFRONT": (683, 736), "VEILSTONE_CITY": (672, 576), "VERITY_LAKEFRONT": (74, 841)}
+
+
+def below(area, x, y):
+    """The Underground's tile under (x, y) of an outdoor Sinnoh map, or None."""
+    o = ORIGINS.get(area)
+    return None if o is None else ((o[0] + x) // 2, (o[1] + y) // 2)
+
+
+_NETS = {}
+
+
+def _nets(art):
+    """Each tunnel tile's network: {(x, y): network number}, the numbers ordered by size (worked out once)."""
+    key = id(art)
+    if key not in _NETS:
+        lab, n = {}, 0
+        for y, row in enumerate(art):
+            for x, c in enumerate(row):
+                if c in ".^" and (x, y) not in lab:
+                    n += 1
+                    lab[(x, y)], q = n, [(x, y)]
+                    while q:
+                        a, b = q.pop()
+                        for p in ((a + 1, b), (a - 1, b), (a, b + 1), (a, b - 1)):
+                            if p not in lab and 0 <= p[1] < len(art) and 0 <= p[0] < len(art[p[1]]) and art[p[1]][p[0]] in ".^":
+                                lab[p] = n
+                                q.append(p)
+        size = {}
+        for v in lab.values():
+            size[v] = size.get(v, 0) + 1
+        _NETS.clear()
+        _NETS[key] = (lab, size)
+    return _NETS[key]
+
+
+def _floor_near(art, t, reach=60, net=None):
+    """The tunnel tile nearest t, in network net if given (none within reach: None); never in a secret base's room (Platinum's 146-tile pockets: no way in till bases come)."""
+    lab, size = _nets(art)
+    tx, ty = t
+    for r in range(reach + 1):
+        best = None
+        for y in range(max(0, ty - r), min(len(art), ty + r + 1)):
+            row = art[y]
+            for x in (range(max(0, tx - r), min(len(row), tx + r + 1)) if abs(y - ty) == r else
+                      [v for v in (tx - r, tx + r) if 0 <= v < len(row)]):
+                n = lab.get((x, y))
+                if row[x] == "." and n and size[n] >= 1000 and (net is None or n == net) \
+                        and (best is None or (x - tx) ** 2 + (y - ty) ** 2 < (best[0] - tx) ** 2 + (best[1] - ty) ** 2):
+                    best = (x, y)
+        if best:
+            return best
+    return None
+
+
+def home(art, area, w, h):
+    """The network under a map: the one below its middle (a map's edges can lie over another network's tunnels)."""
+    t = below(area, w // 2, h // 2)
+    at = _floor_near(art, t) if t else None
+    return _nets(art)[0].get(at) if at else None
+
+
+def _travel(game, area, lines):
+    from src.states.overworld import AreaTransitionState
+    game.change_state(AreaTransitionState(game, area, initial_message=lines or None))
+
+
+def go_down(game, area, x, y, face=(0, 1), kind="map"):
+    """Down from (x, y) on an outdoor map into the Underground beneath it. False if there's none below."""
+    from src.states.overworld.walk_town import custom
+    maps = custom(game)
+    art, here = (maps.get(UG) or {}).get("art"), (maps.get(area) or {}).get("art") or [""]
+    t = below(area, x, y)
+    at = _floor_near(art, t, 90, home(art, area, len(here[0]), len(here))) if art and t else None
+    if not at:
+        return False
+    game.story_manager.story_flags[RETURN] = {"area": area, "x": int(x), "y": int(y), "face": list(face), "kind": kind}
+    game.walk_town_pos = game.walk_town_room = None
+    game.arrive_floor = (UG, 0, [at[0], at[1]])
+    _travel(game, UG, [f"{game.player_name} went into the Underground!"])
+    return True
+
+
+def go_up(game):
+    """Back up to where you went down (none kept: Eterna's Underground Man's gate)."""
+    back = game.story_manager.story_flags.pop(RETURN, None)
+    game.arrive_floor = game.walk_town_room = game.walk_town_pos = None
+    if isinstance(back, dict) and back.get("area"):
+        area, at = back["area"], (int(back["x"]), int(back["y"]))
+        if back.get("kind") == "town":
+            game.walk_town_pos = (area, at, tuple(back.get("face") or (0, 1)))
+        else:
+            game.arrive_floor = (area, 0, [at[0], at[1]])
+    else:
+        area = "ETERNA_CITY"
+    _travel(game, area, [f"{game.player_name} came back up!"])
+
+
+def use_kit(game, prev):
+    """The Explorer Kit from the Bag: [lines] when it can't be used here, else None (on your way down or up)."""
+    story = game.story_manager
+    area = story.current_area_key
+    if area == UG:
+        go_up(game)
+        return None
+    walk = getattr(game, "dungeon_state", None)
+    if walk is not None and getattr(walk, "area_key", None) == area and hasattr(walk, "run"):
+        if walk.run.index == 0 and go_down(game, area, *walk.run.player, face=tuple(getattr(walk, "facing", (0, 1)))):
+            return None
+    elif hasattr(prev, "player") and hasattr(prev, "town_map") and not getattr(prev, "room", None):
+        if go_down(game, area, *prev.player, face=tuple(getattr(prev, "facing", (0, 1))), kind="town"):
+            return None
+    return ["You can't use that here. Use it outside, in Sinnoh."]
