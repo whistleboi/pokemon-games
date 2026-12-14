@@ -26,7 +26,7 @@ check(all({s: m[:3] for s, m in EVENTS[k]["battle"]["movesets"].items()} == EVEN
           for k in _want if k.endswith("_2")), "the same moves in both rounds")
 
 print("2) Clavell: Serebii's three teams, by the starter you and Nemona didn't pick")
-_tc = EVENTS["paldea_clavell"]["battle"]["team_choice"]
+_tc = EVENTS["paldea_star_office"]["battle"]["team_choice"]   # (his office since F12 12-14: Scarlet's first Clavell battle, after Penny's)
 check(_tc == {"906": [765, 460, 855, 591, 130, 911], "909": [765, 460, 855, 229, 591, 914], "912": [765, 460, 855, 130, 229, 908]},
       f"Skeledirge with Gyarados, Quaquaval with Houndoom, Meowscarada with both {_tc}")
 
