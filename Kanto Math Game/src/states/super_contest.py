@@ -29,6 +29,12 @@ class SuperContestHallState(GameState):
         self.category = None
         self.pending_lines = self._welcome_lines() if result is None else result
 
+    def _outfit(self):
+        """Platinum: Johanna gives a dress or a tuxedo before your first contest (by who you play)."""
+        from src.world.unova_story import FEMALE
+        self.story.story_flags["sc_outfit"] = True
+        return "dress" if str(getattr(self.game, "player_character", "")).lower() in FEMALE else "tuxedo"
+
     def _welcome_lines(self):
         flags = self.story.story_flags
         if not flags.get("sc_welcome"):
@@ -39,6 +45,7 @@ class SuperContestHallState(GameState):
                     "You put the Glitter Powder in the Fashion Case!" if got and acc.has_case(self.story)
                     else "You got a Glitter Powder! (A Fashion Case from Jubilife TV will hold it.)",
                     "Johanna: Welcome to the Super Contest!",
+                    f"Johanna: Every Coordinator dresses up for the stage. Here, a {self._outfit()} - it's yours!",
                     "Johanna: First the Visual round - condition and dress-up. Then the Acting round.",
                     "In Acting, pick a move and a Judge. A move that suits the contest raises that Judge's Voltage.",
                     "Fill the fifth star for a big bonus! And a Judge nobody else picked gives more hearts.",
@@ -150,6 +157,7 @@ class SuperContestState(GameState):
         self.phase = "INTRO"
         self.player = sc.Entry(game.player_name or "YOU", mon, moves, sc.condition_score(mon, category), True)
         rivals = sc.make_rivals(game, category, rank, rng)
+        self.guests = sc.add_guests(game, category, rank, rivals, rng)
         self.contest = sc.Contest(category, rank, [self.player] + rivals, rng)
         self.icons = {}
         for e in self.contest.entries:
@@ -169,6 +177,9 @@ class SuperContestState(GameState):
         lines = [f"The {self.rank.title()} Rank {self.category.title()} Super Contest begins!"]
         for e in self.contest.entries:
             lines.append(f"{'And you' if e.is_player else e.name}: {e.mon_name()}!")
+        if self.guests:
+            lines.append("Special guest" + ("s" if len(self.guests) > 1 else "") + " today: "
+                         + " and ".join(f"{e.name} with {e.mon.nickname}" for e in self.guests) + "!")
         lines.append(f"Visual round! The dress-up theme is... The {self.contest.theme}!")
         if acc.has_case(self.story) and acc.owned(self.story):
             lines.append(f"Dress up your Pokemon with up to {sc.slots(self.rank)} Accessories!")

@@ -502,6 +502,33 @@ _st9.draw()
 check(_g1 == [1] and _st9.my_grades == [2, 0] and _st9.measure_got[_riv] == 4 and _st9.phase == "DANCE_SCORE",
       f"on the stage: a wrong sum before you lead leaves your steps Good; copying, the right castanet on the beat is Excellent and the wrong one a Miss ({_g1}, {_st9.my_grades})")
 
+# ---- G8-4, Master Rank guests, Johanna's outfit, and the Ribbon Case (12-14)
+story.story_flags.pop("beat_sinnoh_champion", None)
+_rv = [None, None, None]
+_none = _sc.add_guests(g, "COOL", "MASTER", list(_rv), _rnd8.Random(1))
+story.story_flags["beat_sinnoh_champion"] = True
+_rv11 = list(_rv); _gs = _sc.add_guests(g, "COOL", "MASTER", _rv11, _rnd8.Random(1))
+_cute = {e.name for s in range(30) for e in _sc.add_guests(g, "CUTE", "MASTER", [None] * 3, _rnd8.Random(s))}
+_smart = {e.name for s in range(30) for e in _sc.add_guests(g, "SMART", "MASTER", [None] * 3, _rnd8.Random(s))}
+check(_none == [] and _sc.add_guests(g, "COOL", "ULTRA", [None] * 3, _rnd8.Random(1)) == [] and len(_gs) == 1
+      and _gs[0].name in ("Fantina", "Johanna") and _rv11[0] is _gs[0] and _gs[0].mon.nickname in ("Loony", "Jumpy")
+      and _cute == {"Johanna", "Jasmine", "Nurse Casey"} and _smart == {"Fantina", "Jasmine", "Reporter Kristin"},
+      f"after Sinnoh's Hall of Fame, every Master contest has Fantina, Johanna or Jasmine (by category), and Kristin or Casey may come too ({sorted(_cute)}, {sorted(_smart)})")
+_gst = _SCS(g, _hall, _mon9, list(_mv8.ensure_moves(g, _mon9)), "COOL", "MASTER", _rnd8.Random(2))
+g.player_character = "dawn"; _o1 = _hall._outfit()
+g.player_character = "red"; _o2 = _hall._outfit()
+check(any(e.name in ("Fantina", "Johanna") and e.mon.nickname for e in _gst.contest.entries)
+      and _o1 == "dress" and _o2 == "tuxedo" and story.story_flags.get("sc_outfit"),
+      f"the guests play in the contest with their own Pokemon; Johanna gives a dress or a tuxedo before your first contest ({_o1}, {_o2})")
+story.story_flags.pop("beat_sinnoh_champion", None)
+from src.states.contest import RibbonCaseState as _RCS
+_mon9.ribbons = ["SC_COOL_NORMAL", "SC_COOL_GREAT"]
+story.player_team = [_mon9]
+_rc = _RCS(g, None)
+_v1 = _rc.super_view; _rc.draw(); _rc.flip_page(); _v2 = _rc.super_view; _rc.draw()
+check(_v1 and not _v2 and _rc.btn_page.text == "SUPER CONTEST",
+      "the Ribbon Case has a page for Super Contest ribbons (Normal, Great, Ultra, Master), open first when a Pokemon has one")
+
 story.story_flags.clear(); story.story_flags.update(_sv)
 g.walk_towns = False
 print(f"##### {fails} failures")

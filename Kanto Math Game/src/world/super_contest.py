@@ -468,5 +468,46 @@ def make_rivals(game, category, rank, rng=None, names=None):
     return out
 
 
+# Platinum's Master Rank guests, once you're in Sinnoh's Hall of Fame (G8-4): one of Fantina, Johanna and Jasmine is in
+# every Master contest of a category she enters; Kristin and Casey can come too (OURS: half the time each).
+GUESTS = [
+    {"name": "Fantina", "nick": "Loony", "species": 426, "cats": ("COOL", "BEAUTY", "SMART", "TOUGH"), "big": True,
+     "moves": ["FOCUS-ENERGY", "OMINOUS-WIND", "CONSTRICT", "EXPLOSION"]},
+    {"name": "Johanna", "nick": "Jumpy", "species": 115, "cats": ("COOL", "CUTE", "TOUGH"), "big": True,
+     "moves": ["FAKE-OUT", "ENDURE", "REVERSAL", "DIZZY-PUNCH"]},
+    {"name": "Jasmine", "nick": "Rusty", "species": 208, "cats": ("BEAUTY", "CUTE", "SMART", "TOUGH"), "big": True,
+     "moves": ["SCREECH", "FIRE-FANG", "STONE-EDGE", "MUD-SPORT"]},
+    {"name": "Reporter Kristin", "nick": "Jolt", "species": 82, "cats": ("BEAUTY", "SMART"), "big": False,
+     "moves": ["SUPERSONIC", "GYRO-BALL", "METAL-SOUND", "MAGNET-RISE"]},
+    {"name": "Nurse Casey", "nick": "Pinky", "species": 113, "cats": ("CUTE", "TOUGH"), "big": False,
+     "moves": ["DOUBLE-EDGE", "MINIMIZE", "HEALING-WISH", "FLING"]},
+]
+GUEST_FLAG = "beat_sinnoh_champion"
+
+
+def guests_for(story, category, rank, rng):
+    """The guests in this contest (GUESTS rows)."""
+    if rank != "MASTER" or not story.story_flags.get(GUEST_FLAG):
+        return []
+    big = [g for g in GUESTS if g["big"] and category in g["cats"]]
+    out = [rng.choice(big)] if big else []
+    return out + [g for g in GUESTS if not g["big"] and category in g["cats"] and rng.random() < 0.5]
+
+
+def add_guests(game, category, rank, rivals, rng=None):
+    """Swap rivals for the guests (their own Pokemon, nicknames and moves). Returns the guest Entries."""
+    from src.pokemon.data import Pokemon
+    rng = rng or random.Random()
+    out = []
+    for k, gst in enumerate(guests_for(game.story_manager, category, rank, rng)[:len(rivals)]):
+        mon = Pokemon(game.loader.fetch_specific(gst["species"]), game.assets, size_mult=3.0)
+        mon.nickname = gst["nick"]
+        e = Entry(gst["name"], mon, list(gst["moves"]), RIVAL_CONDITION[rank][1])
+        e.guest = True
+        rivals[k] = e
+        out.append(e)
+    return out
+
+
 COORDINATORS = ["Coordinator Ivy", "Coordinator Ren", "Lady Mia", "Pokefan Jo", "Idol Mae", "Artist Paz",
                 "Gentleman Lu", "Socialite Vi", "Coordinator Sol", "Beauty Ana", "Ace Rin", "Lass Kai"]
