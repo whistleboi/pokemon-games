@@ -1051,6 +1051,81 @@ _ln = _fr2.after_battle(g, "jfactory", False)
 check(not _fru.rentals(g, "jfactory") and any("returned" in l for l in _ln), "...a loss ends the streak: the rentals go back")
 
 
+print("27) the Pokeathlon's Speed Course (12-14, HGSS; Bulbapedia's pages): the Dome after Whitney, stars, three events, medals")
+import datetime as _dt27
+import random as _r27
+from src.world import pokeathlon as _pa
+from src.states.systems import pokeathlon_events as _pe
+johto(badges=2)
+for _k in [k for k in story.story_flags if k.startswith("athlon_")]:
+    story.story_flags.pop(_k, None)
+check(len(_pa.data()["stats"]) >= 490 and _pa.species_stars(25)["speed"] == (3, 4), "every Gen 1-4 Pokemon's stars (Pikachu: Speed 3, at most 4)")
+_pk = mk(25); _pk.nature = "HARDY"
+_days = {_pa.stars(_pk, _dt27.date(2026, 12, d))["speed"] for d in range(1, 29)}
+_pows = {_pa.stars(_pk, _dt27.date(2026, 12, d))["power"] for d in range(1, 29)}
+check(_days <= {2, 3} and _pows <= {3, 4} and len(_days | _pows) > 2, f"...a Hardy one: Speed 2-3, Power 3-4 by the day ({_days}, {_pows})")
+dome = route("POKEATHLON_DOME", "NATIONAL_PARK")
+_door = next(o for o in g.loader.area_data["STORY_PROGRESSION"]["POKEATHLON_DOME"]["explore_options"] if o.get("door") == "dome")
+said.clear()
+_pa.event(dome, _door["event"], [], lambda ls: said.extend(ls))
+check(any("UNDER CONSTRUCTION" in l for l in said), "before Whitney the Dome is shut")
+johto(badges=3)
+story.player_team = [mk(25), mk(155), mk(16), mk(187)]
+dome = route("POKEATHLON_DOME", "NATIONAL_PARK")
+_pa.event(dome, _door["event"], [], lambda ls: said.extend(ls))
+_pl = g.current_state
+check([r[1] for r in _pl.choices] == ["speed", "power", "skill", "stamina", "jump"], "...after: the reception's five courses")
+_pl.pick("speed")
+for _k in (0, 1, 2):
+    g.current_state.pick(_k)
+_run = g.current_state
+check(isinstance(_run, _pe.AthlonState) and [m.id for m in _run.teams[0]["mons"]] == [25, 155, 16] and len(_run.teams) == 4,
+      "...the Speed Course with three of yours, against three other teams")
+import pygame as _pg
+_run.draw(); _pg.image.save(g.screen, "dev/checks/out/athlon_intro.png")
+_run.next()
+for _i in range(240):
+    _run.ev.autoplay(); _run.ev.step(1 / 30)
+_run.draw(); _pg.image.save(g.screen, "dev/checks/out/athlon_hurdle.png")
+_hd = _pe.HurdleDash(_run, _r27.Random(4))
+while not _hd.done:
+    _hd.step(1 / 30)
+check(all(_hd.misses[0]) and _hd.points[0] < 100, f"Hurdle Dash: never jumping breaks hurdles (a miss each) and costs time ({_hd.points[0]} points)")
+_hd = _pe.HurdleDash(_run, _r27.Random(4))
+while not _hd.done:
+    _hd.autoplay(); _hd.step(1 / 30)
+check(not any(_hd.misses[0]) and _hd.points[0] > 100 and max(r["boost"] for r in _hd.r[:3]) == 4,
+      f"...jumping just before each hurdle: no misses, full boost ({_hd.points[0]} points; the others {_hd.points[1:]})")
+_pc = _pe.PennantCapture(_run, _r27.Random(5))
+for _i in range(600):
+    _pc.autoplay(); _pc.step(1 / 30)
+_run.ev = _pc; _run.draw(); _pg.image.save(g.screen, "dev/checks/out/athlon_pennant.png")
+while not _pc.done:
+    _pc.autoplay(); _pc.step(1 / 30)
+check(_pc.got >= 15 and _pc.points[0] == min(200, _pc.got * 3) and all(_pc.points[1:]), f"Pennant Capture: flags back to the start, 3 points each ({_pc.got} flags)")
+_rr = _pe.RelayRun(_run, _r27.Random(6))
+while not _rr.done:
+    _rr.dash(); _rr.step(1 / 30)
+check(any(_rr.misses[0]), "Relay Run: dashing without a switch tires it out - it faints (a miss)")
+_rr = _pe.RelayRun(_run, _r27.Random(6))
+for _i in range(900):
+    _rr.autoplay(); _rr.step(1 / 30)
+_run.ev = _rr; _run.draw(); _pg.image.save(g.screen, "dev/checks/out/athlon_relay.png")
+while not _rr.done:
+    _rr.autoplay(); _rr.step(1 / 30)
+check(not any(_rr.misses[0]) and 9 <= _rr.tm[0]["laps"] and _rr.points[0] == min(200, int(_rr.tm[0]["laps"] * 10)),
+      f"...switching before it tires: no misses, {_rr.tm[0]['laps']:.1f} laps")
+_run = _pe.AthlonState(g, dome, "speed", story.player_team[:3], rng=_r27.Random(7))
+_run.stars[1:] = [[{s: 1 for s in _pa.STATS}] * 3 for _ in range(3)]
+_place, _ln = _run.play_all()
+_run.draw(); _pg.image.save(g.screen, "dev/checks/out/athlon_final.png")
+_ch = _run.teams[0]["bonus"]["challenge"]
+check(_place == 1 and story.story_flags.get("athlon_points") == 100 and "speed" in story.story_flags["athlon_medals"].get("25", [])
+      and _ch == 75 - _pa.team_stars(story.player_team[:3]),
+      f"a win: 100 Athlete Points and a Speed Medal for each species; the Challenge bonus = 75 - the team's stars ({_ln[:2]}, {_ch})")
+check(story.story_flags["athlon_records"]["speed"] == _run.teams[0]["total"], "...and the course record")
+
+
 # (pictures to look at: the Bell Tower's Suicune, Ilex's Farfetch'd)
 johto(badges=8, flags=("wise_trio_beaten",), items=("CLEAR_BELL",))
 story.story_flags.pop("bell_tower_suicune_defeated", None)

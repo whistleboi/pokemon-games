@@ -99787,11 +99787,11 @@
   "signs": [
    [
     "Pokeathlon Dome",
-    "Under construction. Opening soon!"
+    "Pokemon athletes, come compete! Open to Trainers who've beaten Goldenrod's Gym."
    ],
    [
     "Pokeathlon Dome",
-    "The race track: Pokemon run here once the Dome opens."
+    "The practice track: Pokemon warm up here before the Pokeathlon."
    ]
   ],
   "overheads": [
@@ -99819,7 +99819,7 @@
     "action": "EVENT",
     "event": {
      "lines": [
-      "They looked tired yesterday, but today they're in great shape! We'll win for sure once the Dome opens!"
+      "They looked tired yesterday, but today they're in great shape! We'll win for sure today!"
      ]
     }
    },
@@ -99891,7 +99891,7 @@
     "action": "EVENT",
     "event": {
      "lines": [
-      "Welcome to the Aprijuice stand! ...Sorry, we open when the Dome does. It's still being built!"
+      "Welcome to the Aprijuice stand! ...Sorry, the juicer's still on its way. Come back another day!"
      ]
     }
    },

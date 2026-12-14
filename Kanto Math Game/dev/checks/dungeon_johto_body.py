@@ -849,8 +849,8 @@ check(abs(_lg2.player[0] - _lg_door[0]) <= 1 and _lg2.player[1] <= _lg_door[1] +
 g.walk_town_pos = None
 story.current_area_key, story.last_area_key = "POKEATHLON_DOME", "NATIONAL_PARK"
 _pd = _CS(g); g.change_state(_pd); _tap_through(_pd)
-check(isinstance(_pd, _WTS) and set(_pd.exits.values()) == {"NATIONAL_PARK"} and "dome" in _pd.doors.values() and len(_pd._door_options("dome")) == 1 and "CONSTRUCTION" in str(_pd._door_options("dome")[0]) and _pd.player[1] >= 40,
-      f"the Pokeathlon Dome: its plaza, in from the National Park's north gatehouse {_pd.player}; the Dome's door says it's under construction")
+check(isinstance(_pd, _WTS) and set(_pd.exits.values()) == {"NATIONAL_PARK"} and "dome" in _pd.doors.values() and len(_pd._door_options("dome")) == 1 and "pokeathlon" in str(_pd._door_options("dome")[0]) and _pd.player[1] >= 40,
+      f"the Pokeathlon Dome: its plaza, in from the National Park's north gatehouse {_pd.player}; the Dome's door is the Pokeathlon's reception (12-14)")
 g.walk_town_pos = None  # (Hoenn's places: dev/checks/hoenn_maps_body.py; the old checks: kanto_handoff/hoenn_rom_tools/old_hoenn_checks.py)
 
 

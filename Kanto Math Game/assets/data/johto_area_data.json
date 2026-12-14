@@ -2225,7 +2225,7 @@
         
                 {"action": "EVENT", "event": {"lines": ["I hear Bug-type lovers come from all over for the Bug-Catching Contest in the National Park!"]}, "text": "Youngster", "door": "gate"},
         
-                {"action": "EVENT", "event": {"lines": ["Tap, tap, ding, ding! We're building the Pokeathlon Dome up ahead. It's not ready yet, sorry!"]}, "text": "Workman", "door": "gate"},
+                {"action": "EVENT", "event": {"lines": ["The Pokeathlon Dome is just up ahead! Trainers who've beaten Goldenrod's Gym can enter."]}, "text": "Workman", "door": "gate"},
         
                 {"text": "Contest helper", "action": "BUG_CONTEST", "color": "GOLD", "door": "gate"}
         
@@ -4276,7 +4276,7 @@
                 {"text": "National Park", "target_area": "NATIONAL_PARK"}
             ],
             "explore_options": [
-                {"text": "Pokéathlon Dome", "action": "EVENT", "door": "dome", "event": {"lines": ["A sign on the door: UNDER CONSTRUCTION.", "The Pokéathlon Dome isn't open yet. Come back another day!"]}}
+                {"text": "Pokéathlon Dome", "action": "EVENT", "door": "dome", "event": {"world": "pokeathlon"}}
             ],
             "trainer_pool": [],
             "on_enter_event": null
