@@ -1151,8 +1151,8 @@ from src.pokemon import items as _it
 _vp = Pokemon(g.loader.fetch_specific(258), g.assets); _vp.level = 50
 _a0 = _vp.stat_value("ATTACK")
 _r = [_it.use_vitamin(_vp, "PROTEIN")[0] for _ in range(11)]
-check(_r[:10] == [True] * 10 and not _r[10] and _vp.ev("ATTACK") == 100 and _vp.stat_value("ATTACK") - _a0 in (12, 13),
-      f"Vitamins: each adds effort to its stat, ten at most; a Lv 50 Pokemon's Attack up 12 or 13 ({_a0} -> {_vp.stat_value('ATTACK')})")
+check(_r[:10] == [True] * 10 and not _r[10] and _vp.ev("ATTACK") == 100 and _vp.stat_value("ATTACK") - _a0 in (11, 12, 13, 14),
+      f"Vitamins: each adds effort to its stat, ten at most; a Lv 50 Pokemon's Attack up 11-14, its nature's 10% either way ({_a0} -> {_vp.stat_value('ATTACK')})")
 from src.states.systems.mart import PokeMartState as _PM
 _m = _PM.__new__(_PM); _m.game = g
 story.inventory.update({"BIG_PEARL": 1, "NUGGET": 1})

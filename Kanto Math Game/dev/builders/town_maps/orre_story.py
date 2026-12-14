@@ -1800,6 +1800,65 @@ def _g5b(maps):
             _set_people(fl[20], {_ball_spot(fl[20]): AREA10_STAFF})
 
 
+# ------------------------------------------------------------------ G7a: the fan game's shut doors (12-13)
+POPPY_BOSS = {"text": "BELLOSSOM", "action": "EVENT", "color": "GOLD", "flag_condition": "not orre_poppy_bloom",
+              "event": {"world": "walked_legend", "lines": ["Petals swirl over the poppies... a Bellossom dances out, and it won't let you pass!"],
+                        "legend": {"id": 182, "name": "Bellossom", "level": 40, "victory_flag": "orre_poppy_bloom", "mint": "MODEST",
+                                   "moves": ["PETAL-DANCE", "SLEEP-POWDER", "MAGICAL-LEAF", "SWEET-SCENT"]}}}   # (the fan game's
+#   own flower Pokemon, Modest, max IVs, at your best one's level (40 at least): a Bellossom stands in, Lv 40, Modest)
+POPPY_SEED = {"text": "MIRACLE SEED", "action": "EVENT", "color": "GOLD", "condition": ["orre_poppy_bloom", "not:orre_poppy_seed"],
+              "event": {"flag": "orre_poppy_seed", "gift_item": {"MIRACLE_SEED": 1},
+                        "lines": ["Where the Bellossom danced, something lies among the poppies... a MIRACLE SEED!"]}}
+SHINY_CHARIZARD = {"text": "SHINY CHARIZARD", "action": "EVENT", "event": {"lines": [
+    "A Charizard rests in the little cave behind the Gym. Its scales shine black and gold.",
+    "Charizard: Zard! ...It snorts a puff of smoke and goes back to sleep."]}}
+DOJO_MASTER = {"text": "DOJO MASTER", "action": "EVENT", "color": "GOLD", "event": {
+    "lines": ["Dojo Master: Welcome, fighter. I teach punches - the strongest there are.",
+              "Dojo Master: Learn one now, or take it home on a TM."],
+    "tutor": {"choices": ["ICE-PUNCH", "THUNDER-PUNCH", "FIRE-PUNCH", "DRAIN-PUNCH", "SHADOW-PUNCH", "DYNAMIC-PUNCH",
+                          "METEOR-MASH"]}}}
+
+
+def _dojo_ball(name, pid):
+    return {"text": f"{name.upper()} BALL", "action": "EVENT", "color": "GOLD", "flag_condition": f"not orre_dojo_{name.lower()}",
+            "event": {"flag": f"orre_dojo_{name.lower()}", "gift_pokemon": pid, "gift_level": 20,
+                      "lines": [f"A Poke Ball on the dojo's shelf. The master nods: take it. {name} joined your team!"]}}
+
+
+MOVE_BROTHER = {"text": "Move Maniac's brother", "action": "EVENT", "event": {
+    "quips": "move_reminder", "quip_as": "Move Maniac's brother",
+    "lines": ["Move Maniac's brother: I know every move a Pokemon learns as it grows. Want one remembered?"]}}
+MOVE_DELETER = {"text": "Move Deleter", "action": "EVENT", "event": {
+    "quips": "move_deleter", "lines": ["Move Deleter: Uh... oh, yes, I'm the Move Deleter. I make Pokemon forget moves."]}}
+REALGAM_RATER = {"text": "Name Rater", "action": "EVENT", "event": {"name_rater": True, "lines": [
+    "Name Rater: Hello, hello! I'm the official Name Rater. Want me to rate your Pokemon's nicknames?"]}}
+G7A_PEOPLE = {
+    ("AGATE_VILLAGE", "poppy"): [POPPY_BOSS, POPPY_SEED],
+    ("AGATE_VILLAGE", "zard_cave"): [SHINY_CHARIZARD],
+    ("REALGAM_TOWER", "dojo"): [DOJO_MASTER, _dojo_ball("Hitmonlee", 106), _dojo_ball("Hitmonchan", 107),
+                                _dojo_ball("Hitmontop", 237)],
+    ("REALGAM_TOWER", "relearner"): [MOVE_BROTHER, MOVE_DELETER, REALGAM_RATER],
+}
+
+
+def _g7a(maps):
+    """Canon gaps G7a (12-13): the fan game's shut doors open - Agate's Poppy Field and the Gym's Charizard cave, Realgam's
+    Fighting Dojo and the move people's house. ogen puts their people as option texts (towns.py); here they get their options."""
+    for (area, room), opts in G7A_PEOPLE.items():
+        m = (maps.get(area) or {}).get("rooms", {}).get(room)
+        if not m:
+            continue
+        by = {o["text"]: o for o in opts}
+        out = []
+        for who in m.get("people", []):
+            if isinstance(who, str) and who in by:
+                who = by[who]
+            elif isinstance(who, list) and all(isinstance(w, str) for w in who) and who and who[0] in by:
+                who = [by.get(w, w) for w in who]
+            out.append(who)
+        m["people"] = out
+
+
 def _g1(maps):
     """Canon gaps G1 (12-13): Colosseum's Snagem loot; XD's Mt. Battle prize (the Johto starters) by the reception."""
     _gap_balls(maps)
@@ -1838,6 +1897,7 @@ def apply(maps):
     _g4_people(maps)
     _g5(maps)
     _g5b(maps)
+    _g7a(maps)
     _tournament(maps)   # (last: after every place has its people)
     _rematch_spots(maps)
     # Story rework L1 (Jordan 11-24): every town battle at Kanto's level caps for its stage (orre_levels.py; the disc

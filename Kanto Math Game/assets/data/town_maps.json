@@ -6367,7 +6367,7 @@
      {
       "text": "Rocket Grunt",
       "action": "EVENT",
-      "_look": "fr_60.png",
+      "_look": "fr_49.png",
       "condition": [
        "heard_machine_part",
        "not:machine_part_grunt_fled"
@@ -6925,7 +6925,7 @@
    {
     "text": "Rocket Grunt ",
     "action": "EVENT",
-    "_look": "fr_60.png",
+    "_look": "fr_49.png",
     "condition": [
      "machine_part_grunt_fled",
      "not:machine_part_grunt_beaten"
@@ -81512,7 +81512,7 @@
      "cccccccccc...ccccccccccccccc",
      "cccccccccc...cccccmmmm<mmmmc",
      "cccccccccc................cc",
-     "cccccccccc................cc",
+     "cccccccccc...N............cc",
      "cccccccccc................cc",
      "cccccccccc................cc",
      "cccccccccccccccccccccccccccc",
@@ -81984,6 +81984,21 @@
      "_signs_in_picture": true
     },
     "parts": true,
+    "people": [
+     {
+      "text": "Sabrina",
+      "action": "EVENT",
+      "_look": "fr_85.png",
+      "condition": "world:leader_phone:can:SABRINA",
+      "event": {
+       "world": "leader_phone",
+       "who": "SABRINA",
+       "lines": [
+        "Sabrina: The sea air clears the mind..."
+       ]
+      }
+     }
+    ],
     "overheads": [
      {
       "kind": "picture",
@@ -188148,7 +188163,7 @@
      "cccccccccccc",
      "ccmmmz.N..cc",
      "ccccc......c",
-     "cccNm..mm.mc",
+     "ccNNm..mm.mc",
      "ccccc..mm.mc",
      "c.......N..c",
      "c..........c",
@@ -188462,6 +188477,18 @@
       "event": {
        "lines": [
         "Always pack Potions! If your whole team faints, it's lights out for you too."
+       ]
+      }
+     },
+     {
+      "text": "Clerk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! This counter has this shop's special items."
+       ],
+       "stock": [
+        "HEAL_BALL"
        ]
       }
      },
@@ -197529,7 +197556,7 @@
      "cccccccccccc",
      "ccmmmz....cc",
      "ccccc......c",
-     "cccNm..mm.mc",
+     "ccNNm..mm.mc",
      "ccccc.Nmm.mc",
      "c..........c",
      "c..........c",
@@ -197837,6 +197864,19 @@
      }
     },
     "people": [
+     {
+      "text": "Clerk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! This counter has this shop's special items."
+       ],
+       "stock": [
+        "HEAL_BALL",
+        "NET_BALL"
+       ]
+      }
+     },
      "Shop",
      {
       "text": "Shopper",
@@ -204483,7 +204523,7 @@
      "cccccccccccc",
      "ccmmmz....cc",
      "ccccc......c",
-     "cccNm..mm.mc",
+     "ccNNm..mm.mc",
      "ccccc..mmNmc",
      "c..........c",
      "c.....N....c",
@@ -204791,6 +204831,19 @@
      }
     },
     "people": [
+     {
+      "text": "Clerk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! This counter has this shop's special items."
+       ],
+       "stock": [
+        "HEAL_BALL",
+        "NET_BALL"
+       ]
+      }
+     },
      "Shop",
      {
       "text": "Shopper ",
@@ -209557,7 +209610,7 @@
      "cccccccccccc",
      "ccmmmz..N.cc",
      "ccccc......c",
-     "cccNm..mm.mc",
+     "ccNNm..mm.mc",
      "ccccc..mm.mc",
      "c..........c",
      "c.....N....c",
@@ -209871,6 +209924,20 @@
       "event": {
        "lines": [
         "More Badges, more Mart items. I have zero. Gardenia's too strong!"
+       ]
+      }
+     },
+     {
+      "text": "Clerk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! This counter has this shop's special items."
+       ],
+       "stock": [
+        "HEAL_BALL",
+        "NET_BALL",
+        "NEST_BALL"
        ]
       }
      },
@@ -213979,6 +214046,28 @@
     26,
     11,
     1
+   ]
+  ],
+  "berry_soil": [
+   [
+    21,
+    7,
+    "ORAN_BERRY"
+   ],
+   [
+    22,
+    7,
+    "CHERI_BERRY"
+   ],
+   [
+    23,
+    7,
+    "PECHA_BERRY"
+   ],
+   [
+    24,
+    7,
+    "RAWST_BERRY"
    ]
   ]
  },
@@ -219520,7 +219609,7 @@
      "cccccccccccc",
      "ccmmmz..N.cc",
      "ccccc......c",
-     "cccNm..mm.mc",
+     "ccNNm..mm.mc",
      "ccccc..mm.mc",
      "c..........c",
      "c....N.....c",
@@ -219834,6 +219923,20 @@
       "event": {
        "lines": [
         "Amity Square has Accessories you can't buy in any Mart."
+       ]
+      }
+     },
+     {
+      "text": "Clerk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! This counter has this shop's special items."
+       ],
+       "stock": [
+        "HEAL_BALL",
+        "NET_BALL",
+        "NEST_BALL"
        ]
       }
      },
@@ -228229,7 +228332,7 @@
      "cccccccccccc",
      "ccmmmz....cc",
      "ccccc......c",
-     "ccccm..mm.mc",
+     "ccNNm..mm.mc",
      "ccccc..mm.mc",
      "c.......N..c",
      "c..........c",
@@ -228543,6 +228646,21 @@
     },
     "people": [
      {
+      "text": "Clerk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! This counter has this shop's special items."
+       ],
+       "stock": [
+        "NET_BALL",
+        "NEST_BALL",
+        "DUSK_BALL"
+       ]
+      }
+     },
+     "Shop",
+     {
       "text": "Shopper",
       "action": "EVENT",
       "event": {
@@ -228633,6 +228751,28 @@
     }
    },
    "PP UP"
+  ],
+  "berry_soil": [
+   [
+    21,
+    23,
+    "FIGY_BERRY"
+   ],
+   [
+    22,
+    23,
+    "NANAB_BERRY"
+   ],
+   [
+    23,
+    23,
+    "PERSIM_BERRY"
+   ],
+   [
+    24,
+    23,
+    "FIGY_BERRY"
+   ]
   ]
  },
  "VEILSTONE_CITY": {
@@ -242709,7 +242849,7 @@
      "cccccccccccc",
      "ccmcmz....cc",
      "ccccc......c",
-     "cccNm..mm.mc",
+     "ccNNm..mm.mc",
      "ccccc..mm.mc",
      "c.......N..c",
      "c..........c",
@@ -243029,6 +243169,20 @@
      }
     },
     "people": [
+     {
+      "text": "Clerk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! This counter has this shop's special items."
+       ],
+       "stock": [
+        "NEST_BALL",
+        "DUSK_BALL",
+        "QUICK_BALL"
+       ]
+      }
+     },
      "Shop",
      {
       "text": "Shopper ",
@@ -245606,6 +245760,28 @@
      "{rival_name}: What's the matter?! Why aren't you gone already?! Go after that Galactic goon!"
     ]
    }
+  ],
+  "berry_soil": [
+   [
+    32,
+    28,
+    "NANAB_BERRY"
+   ],
+   [
+    33,
+    28,
+    "PERSIM_BERRY"
+   ],
+   [
+    34,
+    28,
+    "NANAB_BERRY"
+   ],
+   [
+    35,
+    28,
+    "PERSIM_BERRY"
+   ]
   ]
  },
  "CELESTIC_TOWN": {
@@ -247157,8 +247333,8 @@
      "ccccccccccc",
      "ccccccccccc",
      "cmcccc..mmc",
-     "cmcccc....c",
-     "cccccc....c",
+     "cmNcNc....c",
+     "ccmcmc....c",
      "c......N..c",
      "c.........c",
      "c...v.....c",
@@ -247339,6 +247515,21 @@
      }
     },
     "people": [
+     {
+      "text": "Clerk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! This counter has this shop's special items."
+       ],
+       "stock": [
+        "DUSK_BALL",
+        "QUICK_BALL",
+        "TIMER_BALL"
+       ]
+      }
+     },
+     "Shop",
      {
       "any": [
        {
@@ -250051,7 +250242,7 @@
      "cccccccccccc",
      "ccmmmz....cc",
      "ccccc......c",
-     "cccNm..mm.mc",
+     "ccNNm..mm.mc",
      "ccccc..mm.mc",
      "c..........c",
      "c..........c",
@@ -250359,6 +250550,20 @@
      }
     },
     "people": [
+     {
+      "text": "Clerk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! This counter has this shop's special items."
+       ],
+       "stock": [
+        "QUICK_BALL",
+        "TIMER_BALL",
+        "REPEAT_BALL"
+       ]
+      }
+     },
      "Shop"
     ]
    },
@@ -254780,7 +254985,7 @@
      "cccccccccccc",
      "ccmmmz....cc",
      "ccccc......c",
-     "cccNm..mm.mc",
+     "ccNNm..mm.mc",
      "ccccc..mm.mc",
      "c..........c",
      "c........N.c",
@@ -255088,6 +255293,20 @@
      }
     },
     "people": [
+     {
+      "text": "Clerk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! This counter has this shop's special items."
+       ],
+       "stock": [
+        "DUSK_BALL",
+        "QUICK_BALL",
+        "TIMER_BALL"
+       ]
+      }
+     },
      "Shop",
      {
       "text": "Shopper ",
@@ -258018,7 +258237,7 @@
      "cccccccccccc",
      "ccmmmz....cc",
      "ccccc......c",
-     "cccNm..mm.mc",
+     "ccNNm..mm.mc",
      "ccccc..mm.mc",
      "c.......N..c",
      "c.....N....c",
@@ -258326,6 +258545,18 @@
      }
     },
     "people": [
+     {
+      "text": "Clerk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! This counter has this shop's special items."
+       ],
+       "stock": [
+        "LUXURY_BALL"
+       ]
+      }
+     },
      "Shop",
      {
       "text": "Shopper ",
@@ -263185,7 +263416,7 @@
      "cczmmcmmNcmcm..cc",
      "c....cmmmcmc....c",
      "c.N..zccmccz....c",
-     "c..N............c",
+     "c.NN............c",
      "c...............c",
      "c........N......c",
      "ccc...........ccc",
@@ -263557,6 +263788,25 @@
       "event": {
        "lines": [
         "Keep your eyes on the League. That's what gets you through Victory Road."
+       ]
+      }
+     },
+     {
+      "text": "Clerk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! This counter has this shop's special items."
+       ],
+       "stock": [
+        "HEAL_BALL",
+        "NET_BALL",
+        "NEST_BALL",
+        "DUSK_BALL",
+        "QUICK_BALL",
+        "TIMER_BALL",
+        "REPEAT_BALL",
+        "LUXURY_BALL"
        ]
       }
      },
@@ -268197,6 +268447,28 @@
     "then": "talk",
     "after": "leave"
    }
+  ],
+  "berry_soil": [
+   [
+    31,
+    13,
+    "ORAN_BERRY"
+   ],
+   [
+    32,
+    13,
+    "CHERI_BERRY"
+   ],
+   [
+    33,
+    13,
+    "PECHA_BERRY"
+   ],
+   [
+    34,
+    13,
+    "RAWST_BERRY"
+   ]
   ]
  },
  "SURVIVAL_AREA": {
@@ -277425,7 +277697,29 @@
    "10,7": "house_0301",
    "24,5": "house_0101",
    "2,24": "center_0101"
-  }
+  },
+  "berry_soil": [
+   [
+    16,
+    21,
+    "ORAN_BERRY"
+   ],
+   [
+    17,
+    21,
+    "CHERI_BERRY"
+   ],
+   [
+    27,
+    21,
+    "PECHA_BERRY"
+   ],
+   [
+    28,
+    21,
+    "RAWST_BERRY"
+   ]
+  ]
  },
  "SINNOH_ROUTE_205": {
   "art": [
@@ -361449,7 +361743,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccADAccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccc...ccccc..........ccc.....N.......ccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccc..ccccc.cccccccc.cc..ccccccccccc.ccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccc..ccccc.ccc.........cccccccccccc.ccccccccccc",
@@ -361460,19 +361754,19 @@
    "ccccccccccccccccccccccccccccccccccc.........c.cc..c...ccccccccccccccccccc.ccccccccccc",
    "ccccccccccccccccccccccccccccccccccc..ccccc..c.........ccccccccccccccccccc.ccccccccccc",
    "ccccccccccccccc........ccccccccc....ccccccc.c....ccc..ccccccccccccccccccc.ccccccccccc",
-   "ccccccccccccccc........cccccADAc....ccccccc.ccc..ccc..ccccccccccccccccccc.ccccccccccc",
+   "ccccccccccccccc........cccccBDBc....ccccccc.ccc..ccc..ccccccccccccccccccc.ccccccccccc",
    "cccccccc.....cc...ccccccccccc.......ccccccc.ccc..ccc....ccccccccccccc.....ccccccccccc",
-   "cccccccc..c..cc...cccccccccc.......cccBDBcc.............ccccccccccccccccccccccccccccc",
-   "cccccccc..ccccc...ccCDCccc..............................cEDEccccccccccccccccccccccccc",
-   "cccccccc..FDFcc........c........ccccccccccccccccccccN........cc....ccc.c.cccccccccccc",
+   "cccccccc..c..cc...cccccccccc.......cccCDCcc.............ccccccccccccccccccccccccccccc",
+   "cccccccc..ccccc...ccEDEccc..............................cFDFccccccccccccccccccccccccc",
+   "cccccccc..GDGcc........c........ccccccccccccccccccccN........cc....ccc.c.cccccccccccc",
    "cccccccc....ccc.................cccccccccccccccccccc.........cc....cc.N...ccccccccccc",
    "cccccccc.....ccccccc............cccccccccccccccccccc...cccc..cc..N.cc.....ccccccccccc",
    "cccccccc.......ccccc......N.....ccccccccccccccccccccccccc..N.......cc....cccccccccccc",
-   "cccccccc.......cGDGcc..c........cccHDHccccccccccccccccccc................cccccccccccc",
+   "cccccccc.......cHDHcc..c........cccIDIccccccccccccccccccc................cccccccccccc",
    "cccccccc...N........c..c........cc...........cc........cc...N.........N..cccccccccccc",
    "cccccccc............c..ccccccccccc...N..N....cc..ccccc.cc..........cc..cccccccccccccc",
    "cccccccc............c..ccccccccccc.....N.cccccc..ccccc.ccccc.......cc..cccccccccccccc",
-   "ccccccccccccccccccc..............c.......cccccc..cIDIc.cccc.......Ncc.ccccccccccccccc",
+   "ccccccccccccccccccc..............c.......cccccc..cJDJc.cccc.......Ncc.ccccccccccccccc",
    "cccccccccccccccccccc.............c.ccccccc.....N.......ccc.........cc.ccccccccccccccc",
    "cccccccccccccccccccc.............c.ccccccc.........................cccccccccccccccccc",
    "cccccccccccccccccccc...c...c.....c.ccccccc.cccc.............ccccccccccccccccccccccccc",
@@ -361490,7 +361784,7 @@
    "cccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccJDJcccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccKDKcccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -361505,15 +361799,16 @@
   ],
   "exits": {},
   "buildings": {
-   "A": "daycare",
-   "B": "elder",
-   "C": "mart",
-   "E": "house",
-   "F": "gym",
-   "G": "house",
-   "H": "relic",
-   "I": "center",
-   "J": "cycle"
+   "A": "poppy",
+   "B": "daycare",
+   "C": "elder",
+   "E": "mart",
+   "F": "house",
+   "G": "gym",
+   "H": "house",
+   "I": "relic",
+   "J": "center",
+   "K": "cycle"
   },
   "people": [
    {
@@ -362933,8 +363228,8 @@
      "cccccc.........c..ccccc",
      "cccccc...c.....c...cccc",
      "cccc..c.....NN......ccc",
-     "ccc.................ccc",
-     "c^.........N........ccc",
+     "ccc.................^cc",
+     "c<.........N........ccc",
      "ccc...................c",
      "cc....c..c.....c..ccc.c",
      "cc.ccc........c.ccccccc",
@@ -362943,7 +363238,8 @@
      "ccccccccccccccccccccccc"
     ],
     "exits": {
-     "^": "ROOM:gym"
+     "^": "ROOM:zard_cave",
+     "<": "ROOM:gym"
     },
     "buildings": {},
     "people": [
@@ -362986,9 +363282,168 @@
       ]
      }
     ]
+   },
+   "poppy": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccc.............ccccccccc",
+     "cccccccccccccccc.cccccccccccccccccc",
+     "ccccccccccc.cc..N..cccccccccccccccc",
+     "ccccccccc...............ccccccccccc",
+     "ccccccccc...............ccccccccccc",
+     "ccccccccc...............ccccccccccc",
+     "ccccccccc................cccccccccc",
+     "ccccccccc................cccccccccc",
+     "ccccccccc................ccccc.....",
+     "ccccccccc................ccccc.....",
+     "ccccccccc................ccccc.....",
+     "cccccccccccccc.....cc.cccccccc.....",
+     "cccccccccccccc.....ccccccccccc.....",
+     "...............cvc..ccc............",
+     "...................................",
+     "...................................",
+     "...................................",
+     "...................................",
+     "..................................."
+    ],
+    "exits": {
+     "v": "OUT:66,7"
+    },
+    "buildings": {},
+    "people": [
+     [
+      {
+       "text": "BELLOSSOM",
+       "action": "EVENT",
+       "color": "GOLD",
+       "flag_condition": "not orre_poppy_bloom",
+       "event": {
+        "world": "walked_legend",
+        "lines": [
+         "Petals swirl over the poppies... a Bellossom dances out, and it won't let you pass!"
+        ],
+        "legend": {
+         "id": 182,
+         "name": "Bellossom",
+         "level": 40,
+         "victory_flag": "orre_poppy_bloom",
+         "mint": "MODEST",
+         "moves": [
+          "PETAL-DANCE",
+          "SLEEP-POWDER",
+          "MAGICAL-LEAF",
+          "SWEET-SCENT"
+         ]
+        }
+       }
+      },
+      {
+       "text": "MIRACLE SEED",
+       "action": "EVENT",
+       "color": "GOLD",
+       "condition": [
+        "orre_poppy_bloom",
+        "not:orre_poppy_seed"
+       ],
+       "event": {
+        "flag": "orre_poppy_seed",
+        "gift_item": {
+         "MIRACLE_SEED": 1
+        },
+        "lines": [
+         "Where the Bellossom danced, something lies among the poppies... a MIRACLE SEED!"
+        ]
+       }
+      }
+     ]
+    ],
+    "signs": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/24.png",
+      "at": [
+       0,
+       4
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/24.png",
+      "at": [
+       0,
+       4
+      ],
+      "size": [
+       35,
+       21
+      ]
+     }
+    ]
+   },
+   "zard_cave": {
+    "theme": "room",
+    "art": [
+     "ccccccccccc",
+     "ccccccccccc",
+     "ccc......cc",
+     "cc....N..cc",
+     "c^........c",
+     "cc........c",
+     "cc.......cc",
+     "ccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:gym_2"
+    },
+    "buildings": {},
+    "people": [
+     {
+      "text": "SHINY CHARIZARD",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "A Charizard rests in the little cave behind the Gym. Its scales shine black and gold.",
+        "Charizard: Zard! ...It snorts a puff of smoke and goes back to sleep."
+       ]
+      }
+     }
+    ],
+    "signs": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/145.png",
+      "at": [
+       4,
+       3
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/145.png",
+      "at": [
+       4,
+       3
+      ],
+      "size": [
+       11,
+       8
+      ]
+     }
+    ]
    }
   },
   "inside": {
+   "66,7": "poppy",
    "29,18": "daycare",
    "39,20": "elder",
    "21,21": "mart",
@@ -365417,10 +365872,10 @@
   "exits": {},
   "buildings": {
    "A": "realgam",
-   "B": "house",
+   "B": "dojo",
    "C": "fuji",
    "E": "lab",
-   "F": "house",
+   "F": "relearner",
    "G": "house",
    "H": "mart",
    "I": "center",
@@ -366656,8 +367111,8 @@
             [
              "SIGNAL-BEAM",
              "SEISMIC-TOSS",
-             "SHADOW-BALL",
-             "DOUBLE-EDGE"
+             "DYNAMIC-PUNCH",
+             "SHADOW-BALL"
             ]
            ],
            "double": true,
@@ -367397,12 +367852,233 @@
       ]
      }
     ]
+   },
+   "dojo": {
+    "theme": "room",
+    "art": [
+     "cccccccccccc",
+     "...c.c.c...c",
+     "...c.N.cNNNc",
+     "...c...c...c",
+     "...c...c...c",
+     "...c...c...c",
+     "...N.......c",
+     "...........c",
+     "...........c",
+     "...........c",
+     "cccccvcccccc",
+     "cccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:45,13"
+    },
+    "buildings": {},
+    "people": [
+     {
+      "text": "DOJO MASTER",
+      "action": "EVENT",
+      "color": "GOLD",
+      "event": {
+       "lines": [
+        "Dojo Master: Welcome, fighter. I teach punches - the strongest there are.",
+        "Dojo Master: Learn one now, or take it home on a TM."
+       ],
+       "tutor": {
+        "choices": [
+         "ICE-PUNCH",
+         "THUNDER-PUNCH",
+         "FIRE-PUNCH",
+         "DRAIN-PUNCH",
+         "SHADOW-PUNCH",
+         "DYNAMIC-PUNCH",
+         "METEOR-MASH"
+        ]
+       }
+      }
+     },
+     {
+      "text": "HITMONLEE BALL",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not orre_dojo_hitmonlee",
+      "event": {
+       "flag": "orre_dojo_hitmonlee",
+       "gift_pokemon": 106,
+       "gift_level": 20,
+       "lines": [
+        "A Poke Ball on the dojo's shelf. The master nods: take it. Hitmonlee joined your team!"
+       ]
+      }
+     },
+     {
+      "text": "HITMONCHAN BALL",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not orre_dojo_hitmonchan",
+      "event": {
+       "flag": "orre_dojo_hitmonchan",
+       "gift_pokemon": 107,
+       "gift_level": 20,
+       "lines": [
+        "A Poke Ball on the dojo's shelf. The master nods: take it. Hitmonchan joined your team!"
+       ]
+      }
+     },
+     {
+      "text": "HITMONTOP BALL",
+      "action": "EVENT",
+      "color": "GOLD",
+      "flag_condition": "not orre_dojo_hitmontop",
+      "event": {
+       "flag": "orre_dojo_hitmontop",
+       "gift_pokemon": 237,
+       "gift_level": 20,
+       "lines": [
+        "A Poke Ball on the dojo's shelf. The master nods: take it. Hitmontop joined your team!"
+       ]
+      }
+     },
+     {
+      "text": "Student",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "My master trains every single day, rain or shine. Punch after punch."
+       ]
+      }
+     }
+    ],
+    "signs": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/178.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/178.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       12,
+       12
+      ]
+     }
+    ]
+   },
+   "relearner": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccc",
+     "cccccNcccccccc",
+     ".............c",
+     ".............c",
+     ".....NccN....c",
+     ".....NccN....c",
+     ".............c",
+     ".............c",
+     "c...........cc",
+     "cccvcccccccccc",
+     "cccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:18,29"
+    },
+    "buildings": {},
+    "people": [
+     {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "A battle between two Trainers in Kanto is on. The crowd is going wild!"
+       ]
+      }
+     },
+     {
+      "text": "Egg Move Tutor",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Egg Move Tutor: I know every move a Pokemon can get from its parents. Breed them at a Day Care and see!"
+       ]
+      }
+     },
+     {
+      "text": "Move Deleter",
+      "action": "EVENT",
+      "event": {
+       "quips": "move_deleter",
+       "lines": [
+        "Move Deleter: Uh... oh, yes, I'm the Move Deleter. I make Pokemon forget moves."
+       ]
+      }
+     },
+     {
+      "text": "Move Maniac's brother",
+      "action": "EVENT",
+      "event": {
+       "quips": "move_reminder",
+       "quip_as": "Move Maniac's brother",
+       "lines": [
+        "Move Maniac's brother: I know every move a Pokemon learns as it grows. Want one remembered?"
+       ]
+      }
+     },
+     {
+      "text": "Name Rater",
+      "action": "EVENT",
+      "event": {
+       "name_rater": true,
+       "lines": [
+        "Name Rater: Hello, hello! I'm the official Name Rater. Want me to rate your Pokemon's nicknames?"
+       ]
+      }
+     }
+    ],
+    "signs": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/186.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/186.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       14,
+       11
+      ]
+     }
+    ]
    }
   },
   "inside": {
    "31,7": "realgam",
+   "45,13": "dojo",
    "18,21": "fuji",
    "38,21": "lab",
+   "18,29": "relearner",
    "26,29": "house_small",
    "37,29": "mart",
    "45,29": "center"
