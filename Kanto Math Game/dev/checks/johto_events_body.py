@@ -148,16 +148,16 @@ w = fight_trainer(r, "Karate King Kiyo")
 check(any(p.id == 236 for p in story.player_team) or any(p.id == 236 for p in (story.pc_boxes[0] if getattr(story, "pc_boxes", None) else [])),
       f"Kiyo beaten: a Tyrogue joins ({[p.id for p in story.player_team]}; {w and w[-1:]})")
 
-print("7) The legends, met where they wait (agreed: Ho-Oh / Lugia Lv 60, their wings and bell)")
+print("7) The legends, met where they wait (SoulSilver's levels since 12-13: Lugia 45, Ho-Oh 70; their wings and bell)")
 for area, came, who, flags_, items_, day, flag in (
         ("UNION_CAVE", "JOHTO_ROUTE_33", "CHALLENGE LAPRAS", (), (), "fri", None),
         ("ILEX_FOREST", "AZALEA_TOWN", "CHALLENGE CELEBI", ("kurt_examined_gs_ball",), ("GS_BALL",), None, None),
         ("BELL_TOWER", "BELLCHIME_TRAIL", "CHALLENGE HO-OH", ("got_rainbow_wing",), ("RAINBOW_WING",), None, None),
         ("WHIRL_ISLANDS", "JOHTO_ROUTE_41", "CHALLENGE LUGIA", ("got_silver_wing", "got_tidal_bell"), ("SILVER_WING", "TIDAL_BELL"), None, None),
         ("MT_SILVER", "MT_SILVER_CITY", "SEEK MOLTRES", ("beat_johto_champion",), (), None, "mt_silver_moltres_defeated"),
-        ("BURNED_TOWER", "ECRUTEAK_CITY", "ENCOUNTER SUICUNE", ("johto_beasts_fled",), (), None, None),
-        ("JOHTO_EMBEDDED_TOWER", "JOHTO_ROUTE_47", "Embedded Tower", (), ("HM_ROCK_CLIMB",), None, None),   # (SoulSilver's Groudon)
-        ("JOHTO_EMBEDDED_TOWER", "JOHTO_ROUTE_47", "AWAKEN KYOGRE", ("beat_johto_champion", "JOHTO_EMBEDDED_TOWER_boss_defeated"), ("HM_ROCK_CLIMB",), None, "embedded_kyogre_defeated"),   # (the other version's, after the title)
+        ("BELL_TOWER", "BELLCHIME_TRAIL", "Suicune", ("wise_trio_beaten",), ("CLEAR_BELL",), None, "bell_tower_suicune_defeated"),   # (Crystal's Clear Bell, 12-13)
+        ("JOHTO_EMBEDDED_TOWER", "JOHTO_ROUTE_47", "Embedded Tower", (), ("HM_ROCK_CLIMB", "RED_ORB"), None, None),   # (SoulSilver's Groudon)
+        ("JOHTO_EMBEDDED_TOWER", "JOHTO_ROUTE_47", "AWAKEN KYOGRE", ("beat_johto_champion", "JOHTO_EMBEDDED_TOWER_boss_defeated"), ("HM_ROCK_CLIMB", "BLUE_ORB"), None, "embedded_kyogre_defeated"),   # (the other version's, after the title)
         ("JOHTO_EMBEDDED_TOWER", "JOHTO_ROUTE_47", "CALL RAYQUAZA", ("beat_johto_champion", "JOHTO_EMBEDDED_TOWER_boss_defeated", "embedded_kyogre_defeated"), ("HM_ROCK_CLIMB",), None, "embedded_rayquaza_defeated")):
     johto(badges=8, flags=flags_, items=items_)
     if day:
@@ -211,11 +211,18 @@ menu = g.current_state
 check(type(menu).__name__ == "PokemonPartyMenuState", f"his words, then the party list ({type(menu).__name__})")
 if type(menu).__name__ == "PokemonPartyMenuState":
     menu.on_select(0)
-    box = g.current_state
+    for _ in range(300):   # (his words on the name it has now, then the box)
+        box = g.current_state
+        if type(box).__name__ == "NameRaterState":
+            break
+        if getattr(box, "npc_active", False):
+            box.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=(640, 600))])
+        box.update(); box.draw()
     check(type(box).__name__ == "NameRaterState", f"a Pokemon picked: the name box ({type(box).__name__})")
     if type(box).__name__ == "NameRaterState":
-        box.text = "Blaze"; box.confirm()
+        said.clear(); box.text = "Blaze"; box.confirm(); play()
         check(story.player_team[0].nickname == "Blaze", f"renamed: {story.player_team[0].nickname}")
+        check(any("shall be called BLAZE" in l for l in said), f"in his own words, SoulSilver's ({[l for l in said if 'called' in l][:1]})")
 
 
 print("10) Raikou and Entei roam Johto's walked routes (HGSS, 12-13): they move as you travel, turn up on their route, run")
@@ -318,5 +325,104 @@ _rv = [p for p in _tm["DRAGONS_DEN"]["floors"][1]["people"] if isinstance(p, dic
 check(_rv["condition"][0] == "johto_den_double_done", "afterwards Silver trains there on Tuesdays and Thursdays (not before)")
 for _f in ("johto_den_double_done", "johto_den_double_seen", "beat_johto_champion"):
     story.story_flags.pop(_f, None)
+
+
+print("12) quick fixes (12-13): Violet's Shard trader, Rock Smash items, Ilex's Farfetch'd chase")
+johto(badges=2)
+vio = place("VIOLET_CITY", "JOHTO_ROUTE_31")
+_st = [h for h, o in vio.people.items() if isinstance(o, dict) and o.get("text") == "Shard trader"]
+check(_st == [(52, 48)], f"the Shard trader stands where SoulSilver has him (52, 48) ({_st})")
+for _k in ("RED_SHARD", "BLUE_SHARD", "YELLOW_SHARD", "GREEN_SHARD", "CHERI_BERRY", "PECHA_BERRY", "LEPPA_BERRY", "RAWST_BERRY", "LUM_BERRY", "AGUAV_BERRY"):
+    story.inventory.pop(_k, None)
+story.inventory["GREEN_SHARD"] = 1
+said.clear(); vio._talk(_st[0]); play()
+check(story.inventory.get("GREEN_SHARD", 0) == 0 and all(story.inventory.get(b, 0) == 1 for b in ("RAWST_BERRY", "LUM_BERRY", "AGUAV_BERRY")),
+      f"a Green Shard for Berry set D: Rawst, Lum, Aguav ({[l for l in said if 'traded' in l]})")
+story.inventory["RED_SHARD"] = 1; story.inventory["BLUE_SHARD"] = 1
+said.clear(); vio._talk(_st[0]); play(picks=["BLUE_SHARD"])
+check(story.inventory.get("BLUE_SHARD", 0) == 0 and story.inventory.get("RED_SHARD") == 1 and story.inventory.get("WIKI_BERRY", 0) >= 1,
+      "two kinds of Shard: you pick which (Blue: Oran, Chesto, Wiki)")
+from src.states.overworld.dungeon import DungeonState as _DS
+import random as _r
+check(set(i for i, _w in _DS.SMASH_ITEMS["DARK_CAVE"]) >= {"RED_SHARD", "BLUE_SHARD", "YELLOW_SHARD", "GREEN_SHARD", "MAX_ETHER", "REVIVE", "STAR_PIECE"},
+      "Dark Cave's rocks hide SoulSilver's items, the four Shards among them")
+dc = route("DARK_CAVE", "JOHTO_ROUTE_31")
+_got = []
+for _i in range(40):
+    _got += dc._smash_item(_r.Random(_i))
+check(any("SHARD" in l for l in _got), f"smashing rocks turns up Shards ({len(_got)} of 40 rocks held something)")
+
+story.story_flags["slowpoke_well_cleared"] = True
+for _f in ("ilex_farfetchd_1", "ilex_farfetchd_2", "ilex_chase_hint", "ilex_twig_hint"):
+    story.story_flags.pop(_f, None)
+il = route("ILEX_FOREST", "AZALEA_TOWN")
+_ff = [m for m in il.run.floor.movers if isinstance(m.payload, dict) and m.payload.get("chase") and m.payload.get("text") == "Farfetch'd"][0]
+_mo = il._motion(_ff)
+check((_ff.x, _ff.y) == (25, 62) and tuple(_mo.facing) == (0, -1), "the first Farfetch'd waits at (25, 62), looking north")
+il.run.player = (25, 61); il.facing = (0, 1)   # (in front of it, face to face)
+said.clear(); il._use_figure(_ff); play(); frames(200)
+check((_ff.x, _ff.y) != (25, 62) and not story.story_flags.get("ilex_farfetchd_1") and any("from behind" in l for l in said),
+      f"walk up in front of it and it runs off to another corner ({(_ff.x, _ff.y)}): 'catch it from behind'")
+_at = (_ff.x, _ff.y)
+_tw = [t for t in _ff.payload["chase"]["twigs"]]
+_tx, _ty = min(((x, y) for x, y, w, h in _tw), key=lambda t: abs(t[0] - _at[0]) + abs(t[1] - _at[1]))
+il.run.player = (_tx, _ty); said.clear(); il._chase_step(); play()
+_face = tuple(_il_mo.facing) if (_il_mo := il._motion(_ff)) else None
+check(_face == tuple(il._motion(_ff).facing) and any("twig" in l.lower() for l in said + [str(getattr(il, "flash_text", ""))]),
+      f"a twig snaps: it turns to the noise ({_face})")
+_bx, _by = _at[0] - _face[0], _at[1] - _face[1]   # (the tile behind it)
+il.run.player = (_bx, _by); il.facing = _face
+said.clear(); il._use_figure(_ff); play()
+check(story.story_flags.get("ilex_farfetchd_1") and any("crept up" in l for l in said), "come up behind it and you catch it")
+
+
+print("13) more quick fixes (12-13): Mr. Pokemon's Orbs, the Embedded Tower, the Clear Bell, music, legend levels, the gate traveller")
+P = g.loader.area_data["STORY_PROGRESSION"]
+johto(badges=8)
+for _f in ("got_johto_orbs", "defeated_red"):
+    story.story_flags.pop(_f, None)
+for _k in ("RED_ORB", "BLUE_ORB", "CLEAR_BELL"):
+    story.inventory.pop(_k, None)
+_orb = next(o for o in P["MR_POKEMONS_HOUSE"]["explore_options"] if o.get("text") == "Mr. Pokemon's Orbs")
+check(_orb["condition"] == "defeated_red" and _orb["event"]["gift_item"] == {"RED_ORB": 1, "BLUE_ORB": 1},
+      "Mr. Pokemon gives the Red and Blue Orbs once you've beaten Red (SoulSilver: after Oak's Kanto Pokemon, which comes then)")
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+check(["Talk to Mr. Pokemon", "Mr. Pokemon's Orbs"] in _tm["MR_POKEMONS_HOUSE"]["people"], "...when you talk to him")
+_et = {o.get("text"): o for o in P["JOHTO_EMBEDDED_TOWER"]["route_menu"]}
+check("has_item:RED_ORB" in _et["Embedded Tower"]["condition"] and "has_item:BLUE_ORB" in _et["AWAKEN KYOGRE"]["condition"],
+      "the Embedded Tower: Groudon comes for the Red Orb, Kyogre for the Blue")
+from src.pokemon import items as _items
+check("CLEAR_BELL" in _items.STORY_TEXT and "CLEAR_BELL" in g.loader.area_data["GAME_CONFIG"]["KEY_ITEMS"], "the Clear Bell is a key item")
+_sb = {o.get("text"): o for o in P["BELL_TOWER"]["route_menu"]}
+check(_sb["Suicune"]["boss"]["level"] == 40 and "has_item:CLEAR_BELL" in _sb["Suicune"]["condition"]
+      and not any(o.get("text") == "ENCOUNTER SUICUNE" for o in P["BURNED_TOWER"]["route_menu"]),
+      "Suicune waits on the Bell Tower's first floor for the Clear Bell (Lv 40, Crystal), not in the Burned Tower")
+check(P["BELL_TOWER"]["area_boss"]["level"] == 70 and P["WHIRL_ISLANDS"]["area_boss"]["level"] == 45,
+      "SoulSilver's levels: Lugia (its own legend) Lv 45, Ho-Oh Lv 70")
+_mu = json.load(open("assets/audio/music/johto/music.json", encoding="utf-8"))
+check(_mu["kinds"].get("rival") == "vs_rival" and _mu["legends"].get("245") == "vs_suicune" and _mu["legends"].get("249") == "vs_lugia"
+      and _mu["trainer_classes"].get("ELITE_FOUR") == "vs_gymreader" and _mu["eyes"].get("KIMONO_GIRL") == "eye_maiko"
+      and all(os.path.isfile(f"assets/audio/music/johto/{t}.ogg") for t in ("vs_rival", "vs_suicune", "vs_entei", "vs_raikou", "vs_houou", "vs_lugia", "eye_maiko")),
+      "SoulSilver's own battle music: the rival's, the legends', the Elite Four's, the Kimono Girls' meeting")
+
+class _B:
+    trainer_class, trainer_name, victory_flag = "RIVAL", "{rival_name}", ""
+_mz = g.music if hasattr(g, "music") else None
+if _mz is not None:
+    story.current_area_key = "JOHTO_ROUTE_29"
+    check(_mz._region_own(_B(), "trainers") == "johto/vs_rival", f"a rival battle in Johto plays it ({_mz._region_own(_B(), 'trainers')})")
+_tr = _tm["CLIFF_EDGE_GATE"]["floors"][0]["people"][0]["any"]
+check([o["text"] for o in _tr] == ["Traveller"] * 3, "the Cliff Edge Gate traveller, where SoulSilver has her, with her own lines")
+
+
+# (pictures to look at: the Bell Tower's Suicune, Ilex's Farfetch'd)
+johto(badges=8, flags=("wise_trio_beaten",), items=("CLEAR_BELL",))
+story.story_flags.pop("bell_tower_suicune_defeated", None)
+bt = route("BELL_TOWER", "BELLCHIME_TRAIL")
+_su = [m for m in bt.run.floor.movers if isinstance(m.payload, dict) and m.payload.get("text") == "Suicune"]
+check(len(_su) == 1 and (_su[0].x, _su[0].y) == (12, 6), f"Suicune stands in the Bell Tower ({[(m.x, m.y) for m in _su]})")
+bt.run.player = (12, 9); frames(30); pygame.image.save(g.screen, "dev/checks/out/johto_bell_suicune.png")
+story.story_flags.pop("ilex_farfetchd_1", None); story.story_flags.pop("ilex_farfetchd_2", None)
+il = route("ILEX_FOREST", "AZALEA_TOWN"); il.run.player = (25, 65); frames(30); pygame.image.save(g.screen, "dev/checks/out/johto_ilex_farfetchd.png")
 
 print(f"##### {fails} failures")

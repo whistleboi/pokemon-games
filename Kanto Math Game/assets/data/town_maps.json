@@ -55525,7 +55525,7 @@
    "TTTTTTTTTTTTTTTTTT====TTTTTTTTTTTTTTTTTT=eeeee=CCCCCTT..=eeeeee>",
    "TTTTTTTTTTTTTTTTTT====TTTTTTTTTTTTTTTTTT=eeeee=CCCCCTT..=eeeeee>",
    "TTTTTTTTTTTTTTTTTT====TTTTTTTTTTTTTTTTTT=eeeee=CCDCCTT..=eeeee==",
-   "TTTTTTTTTTTTTTTTTT.==.TTTTTTTTTTTTTTTTTT=eeeee========j=jeeee===",
+   "TTTTTTTTTTTTTTTTTT.==.TTTTTTTTTTTTTTTTTT=eeeee======N=j=jeeee===",
    "TTTTTTTTTTTTTTTTTT....TTTTTTTTTTTTTTTTTT=eeeeeeeeeeeeeeeeeeee=TT",
    "TTTTTTTTTTTTTTTTTT........TTTTTTTT.HHHH==eeeeeeeeeeeeeeeeeeee=TT",
    "TTTTTTTTTTTTTTTTTT......N.TTTTTTTT=HHHH==eeeNeeeeeeeeeeeeeeee=TT",
@@ -55768,6 +55768,41 @@
     "event": {
      "lines": [
       "We take care of the old buildings in Violet. Even the Mart and the Pokemon Center are painted to fit in."
+     ]
+    }
+   },
+   {
+    "text": "Shard trader",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Shard for Berries! Shard for Berries! Bring me a Shard and I'll give you three Berries for it."
+     ],
+     "swap": {
+      "RED_SHARD": [
+       "CHERI_BERRY",
+       "PECHA_BERRY",
+       "LEPPA_BERRY"
+      ],
+      "BLUE_SHARD": [
+       "ORAN_BERRY",
+       "CHESTO_BERRY",
+       "WIKI_BERRY"
+      ],
+      "YELLOW_SHARD": [
+       "ASPEAR_BERRY",
+       "SITRUS_BERRY",
+       "IAPAPA_BERRY"
+      ],
+      "GREEN_SHARD": [
+       "RAWST_BERRY",
+       "LUM_BERRY",
+       "AGUAV_BERRY"
+      ]
+     },
+     "swap_pick": "WHICH SHARD?",
+     "fail": [
+      "Shard for Berries! Red, blue, yellow or green, any Shard will do. Come back when you've found one!"
      ]
     }
    },
@@ -62688,6 +62723,16 @@
    "53,48": "TINY_MUSHROOM",
    "42,17": "TINY_MUSHROOM"
   },
+  "moves": {
+   "25,62": {
+    "m": "face",
+    "d": "u"
+   },
+   "41,54": {
+    "m": "face",
+    "d": "l"
+   }
+  },
   "people": [
    "ANTIDOTE",
    "X ATTACK",
@@ -62716,9 +62761,57 @@
     "text": "Farfetch'd ",
     "action": "EVENT",
     "flag_condition": "not ilex_farfetchd_2",
+    "chase": {
+     "corners": [
+      [
+       41,
+       54
+      ],
+      [
+       49,
+       54
+      ],
+      [
+       41,
+       64
+      ],
+      [
+       49,
+       64
+      ]
+     ],
+     "twigs": [
+      [
+       50,
+       49,
+       2,
+       2
+      ],
+      [
+       52,
+       53,
+       2,
+       2
+      ],
+      [
+       46,
+       64,
+       2,
+       2
+      ],
+      [
+       45,
+       53,
+       2,
+       2
+      ]
+     ]
+    },
     "event": {
      "lines": [
-      "FARFETCH'D: Kwaa! It turns tail and heads back to the charcoal maker."
+      "FARFETCH'D: Kwaa!",
+      "You crept up behind it and caught it before it noticed!",
+      "It heads back to the charcoal maker."
      ],
      "flag": "ilex_farfetchd_2"
     }
@@ -62727,9 +62820,45 @@
     "text": "Farfetch'd",
     "action": "EVENT",
     "flag_condition": "not ilex_farfetchd_1",
+    "chase": {
+     "corners": [
+      [
+       25,
+       52
+      ],
+      [
+       32,
+       52
+      ],
+      [
+       25,
+       62
+      ],
+      [
+       32,
+       62
+      ]
+     ],
+     "twigs": [
+      [
+       25,
+       66,
+       2,
+       2
+      ],
+      [
+       28,
+       63,
+       2,
+       2
+      ]
+     ]
+    },
     "event": {
      "lines": [
-      "FARFETCH'D: Kwaa! It hops off toward the charcoal maker, waving its leek."
+      "FARFETCH'D: Kwaa!",
+      "You crept up behind it and caught it before it noticed!",
+      "It heads back to the charcoal maker, waving its leek."
      ],
      "flag": "ilex_farfetchd_1"
     }
@@ -100576,7 +100705,7 @@
      "cc....1................cc",
      "ccc..N1...............ccc",
      "ccc......N.....N.N....ccc",
-     "ccc...................ccc",
+     "ccc.........N.........ccc",
      "cccc...ccccccccccc...cccc",
      "ccjj...ccccccccccc...jjcc",
      "ccc....ccccccccccc....ccc",
@@ -100645,7 +100774,8 @@
         "Sage Masa: Sage Li keeps the Rainbow Wing. Only the one who holds it may climb."
        ]
       }
-     }
+     },
+     "Suicune"
     ],
     "barred": [
      {
@@ -102247,24 +102377,37 @@
      {
       "any": [
        {
-        "text": "Safari desk",
+        "text": "Traveller",
         "action": "EVENT",
         "flag_condition": "not ampharos_cured",
         "event": {
          "lines": [
-          "Welcome, welcome, to the Safari Zone desk! It's coming soon - so soon, so soon!",
-          "Wild Pokemon, wide-open spaces, the ride of a lifetime! Oh, I can hardly wait!"
+          "Did you know? They're building a Safari Zone just around the corner!",
+          "They say you'll see all kinds of wild Pokemon there, and you can catch as many as you like.",
+          "I'm so looking forward to it. Hurry up and finish it already!"
          ]
         }
        },
        {
-        "text": "Safari desk",
+        "text": "Traveller",
         "action": "EVENT",
-        "flag_condition": "ampharos_cured",
+        "condition": "ampharos_cured",
+        "flag_condition": "not visited_JOHTO_SAFARI_ZONE",
         "event": {
          "lines": [
-          "The Safari Zone is open at last! Down to Route 47, then up Route 48 to its gate.",
-          "Wild Pokemon, wide-open spaces - go, go, go!"
+          "Did you know? There's a Safari Zone just around the corner! It's really fun!",
+          "All kinds of wild Pokemon, and you can catch as many as you like.",
+          "It's just over there: down Route 47 and up Route 48. Why don't you drop by?"
+         ]
+        }
+       },
+       {
+        "text": "Traveller",
+        "action": "EVENT",
+        "flag_condition": "visited_JOHTO_SAFARI_ZONE",
+        "event": {
+         "lines": [
+          "See? The Safari Zone was fun, wasn't it? No need to say anything. Your face says it all!"
          ]
         }
        }
@@ -103929,7 +104072,10 @@
    "_signs_in_picture": true
   },
   "people": [
-   "Talk to Mr. Pokemon",
+   [
+    "Talk to Mr. Pokemon",
+    "Mr. Pokemon's Orbs"
+   ],
    "Show the Red Scale"
   ],
   "overheads": [

@@ -339,8 +339,8 @@ class CityState(TownMenu, TownStory, KantoTown, JohtoTown, GameState):
         if not self.npc_sprite:
             self.npc_sprite = self.game.assets.get_trainer_image("supernerd.png")
 
-        # Check if Suicune was defeated (default boss victory flag for Burned Tower)
-        if self.game.story_manager.story_flags.get("BURNED_TOWER_boss_defeated"):
+        # Check if Suicune was beaten (the Bell Tower's, Crystal: 12-13)
+        if self.game.story_manager.story_flags.get("bell_tower_suicune_defeated"):
             msg = self.game.assets.get_text("eusine_suicune_defeated")
         else:
             msg = self.game.assets.get_text("euskine_intro")

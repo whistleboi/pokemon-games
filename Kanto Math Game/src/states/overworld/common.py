@@ -419,7 +419,7 @@ def _run_story_event(state, key, check, show):
         return
     if ev.get("name_rater"):   # (rename a Pokemon you caught: src/states/systems/name_rater.py, 11-18)
         from src.states.systems.name_rater import start as _rate
-        _rate(state, _resolve_lines(game, ev.get("lines") or []), show)
+        _rate(state, _resolve_lines(game, ev.get("lines") or []), show, own=ev.get("rater"))
         return
     if ev.get("quips"):   # (the out-of-work Move Reminder / Move Deleter: a different grumble each time; src/world/quips.py)
         from src.world import quips
@@ -1042,17 +1042,33 @@ def _run_story_event(state, key, check, show):
         from src.pokemon import forms as _forms
         lines.append(f"{game.player_name} traded a POKE BALL for the {_forms.item_label(give).upper()}!")
     if ev.get("swap"):  # a trade of items (Route 124's Treasure Hunter: a Shard for its evolution stone), as often as you like
-        have = next((k for k in ev["swap"] if story.inventory.get(k, 0) > 0), None)
-        if have is None:
+        owned = [k for k in ev["swap"] if story.inventory.get(k, 0) > 0]   # (a list: several items for one - Violet's Shard
+        if not owned:                                                       #  trader, three Berries a Shard, HGSS; 12-13)
             show(_resolve_lines(game, ev.get("fail") or ["You don't have anything they want."]))
             return
-        give = ev["swap"][have]
-        story.inventory[have] -= 1
-        if story.inventory[have] <= 0:
-            story.inventory.pop(have, None)
-        story.inventory[give] = story.inventory.get(give, 0) + 1
         from src.pokemon import forms as _forms
-        lines.append(f"{game.player_name} traded the {_forms.item_label(have).upper()} for the {_forms.item_label(give).upper()}!")
+
+        def trade(have, head):
+            if have is None:
+                show(_resolve_lines(game, ev.get("cancel") or ["Come back any time!"]))
+                return
+            give = ev["swap"][have]
+            gives = list(give) if isinstance(give, (list, tuple)) else [give]
+            story.inventory[have] -= 1
+            if story.inventory[have] <= 0:
+                story.inventory.pop(have, None)
+            for it in gives:
+                story.inventory[it] = story.inventory.get(it, 0) + 1
+            got = ", ".join(_forms.item_label(it).upper() for it in gives)
+            show(head + [f"{game.player_name} traded the {_forms.item_label(have).upper()} for the {got}!"])
+        if len(owned) > 1 and ev.get("swap_pick"):   # (more than one kind to trade: which one? - the game's own menu)
+            from src.states.systems.pick_list import PickListState
+            head = list(lines)
+            game.change_state(PickListState(game, state, str(ev.get("swap_pick")), [(_forms.item_label(k).upper(), k) for k in owned],
+                                            lambda k: trade(k, head)))
+            return
+        trade(owned[0], lines)
+        return
     if ev.get("judge"):  # the Judge (ORAS's Battle Resort, now at the Frontier): your first Pokemon's potential, from its IVs
         lines += judge_lines(game)
     if ev.get("medal_rally"):  # Mr. Medal at a Pokemon Center: the Medals you've earned (B2W2; src/world/medals.py)

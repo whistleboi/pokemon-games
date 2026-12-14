@@ -12,9 +12,15 @@ from src.utils import Utils
 MAX_LEN = 12
 
 
-def start(state, intro_lines, show):
-    """From a town's event: its lines, then the party list; a pick opens the name box."""
+def start(state, intro_lines, show, own=None):
+    """From a town's event: its lines, then the party list; a pick opens the name box. own: the event's "rater" - a
+    region's own words for him (HGSS's Goldenrod Name Rater, 12-13): "pick" (after you choose, before the box), "egg",
+    "traded", "cancel", "done", "same" (lists; {name} the Pokemon's name now, {old} its name before)."""
     game = state.game
+    own = own or {}
+
+    def say(key, fallback, **names):
+        return [line.replace("{name}", names.get("name", "")).replace("{old}", names.get("old", "")) for line in own[key]] if own.get(key) else fallback
     from src.states.systems import PokemonPartyMenuState
 
     def chosen(idx):
@@ -24,15 +30,20 @@ def start(state, intro_lines, show):
             return
         game.change_state(state)
         if getattr(p, "is_egg", False):
-            return show(["Name Rater: An Egg? Let's wait until it hatches before we give it a name!"])
+            return show(say("egg", ["Name Rater: An Egg? Let's wait until it hatches before we give it a name!"]))
         if getattr(p, "traded", False):
-            return show([f"Name Rater: {p.display_name.upper()}... a fine name its first Trainer gave it.",
-                         "Name Rater: It came to you in a trade, so I'd better not change it. That's only polite!"])
-        game.change_state(NameRaterState(game, state, p, show))
+            return show(say("traded", [f"Name Rater: {p.display_name.upper()}... a fine name its first Trainer gave it.",
+                                       "Name Rater: It came to you in a trade, so I'd better not change it. That's only polite!"],
+                            name=p.display_name.upper()))
+        box = NameRaterState(game, state, p, show, own=own)
+        if own.get("pick") and hasattr(state, "show_message"):
+            state.show_message(say("pick", [], name=p.display_name.upper()), callback=lambda: game.change_state(box))
+        else:
+            game.change_state(box)
 
     def cancel():
         game.change_state(state)
-        show(["Name Rater: Come back any time. A good name is worth the wait!"])
+        show(say("cancel", ["Name Rater: Come back any time. A good name is worth the wait!"]))
 
     def pick():
         menu = PokemonPartyMenuState(game, previous_state=state, context="rename", on_select=chosen, on_cancel=cancel)
@@ -54,9 +65,10 @@ class NameRaterState(GameState):
     def text_input_rect(self):   # (a phone's keyboard opens on a tap: src/core/android.py)
         return self.box
 
-    def __init__(self, game, previous_state, pokemon, show):
+    def __init__(self, game, previous_state, pokemon, show, own=None):
         super().__init__(game)
         self.previous_state, self.pokemon, self.show = previous_state, pokemon, show
+        self.own = own or {}
         self.text = pokemon.nickname or ""
         w, h = game.width, game.height
         self.box = pygame.Rect(w // 2 - 260, int(h * 0.52), 520, 70)
@@ -93,7 +105,11 @@ class NameRaterState(GameState):
         old = p.display_name
         p.nickname = name if name and name.upper() != p.species_name.upper() else None
         self._close()
-        if p.nickname:
+        new = p.display_name
+        own = self.own.get("same" if new.upper() == old.upper() else "done")
+        if own:   # (the region's own words: HGSS's)
+            self.show([line.replace("{name}", new.upper()).replace("{old}", old.upper()) for line in own])
+        elif p.nickname:
             self.show([f"Name Rater: {p.nickname.upper()}! What a name! Far better than {old.upper()}, if you ask me.",
                        f"{p.species_name.upper()} is now called {p.nickname.upper()}."])
         else:
@@ -101,7 +117,7 @@ class NameRaterState(GameState):
 
     def cancel(self):
         self._close()
-        self.show(["Name Rater: Hmm, keeping its name? That's fine too. It suits it!"])
+        self.show(list(self.own.get("cancel") or ["Name Rater: Hmm, keeping its name? That's fine too. It suits it!"]))
 
     def _close(self):
         self.stop()
