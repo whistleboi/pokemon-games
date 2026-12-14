@@ -32,7 +32,7 @@ def _today(story):
 
 
 def _now(story):
-    return getattr(story, "_cruise_now", None) or datetime.datetime.now()
+    return getattr(story, "_cruise_now", None) or __import__("src.world.game_clock", fromlist=["now"]).now()   # (the game's clock)
 
 
 def boarding_open(story):

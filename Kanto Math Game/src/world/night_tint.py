@@ -9,6 +9,10 @@ you are outdoors on it (never in its rooms):
     fog) by it, and leaves lamp glows and window panes at full brightness, so they read as lit;
   - flat: the map's frame gets a multiply overlay of the same colour (overlay()).
 Flag not set, map not listed, or in a room: nothing changes. The region's story sets and clears the flag.
+
+By the clock (12-14, the game-wide day / night, src/world/game_clock.py): a rule or map entry may name parts of the day
+instead of, or as well as, a flag - "parts": ["evening", "night", "late_night"] - and tints the map then (with a flag
+too: only while both hold). No region's rules use it yet; each region chooses its own maps and colours.
 """
 import json
 import os
@@ -41,16 +45,29 @@ def _colour(rule):
     return tuple(float(k) for k in t[:3]) if t and len(t) >= 3 else NIGHT
 
 
+def _holds(rule, flags):
+    """The rule is on now: its flag set and / or the clock in one of its parts (it needs at least one of the two)."""
+    flag, parts = rule.get("flag"), rule.get("parts")
+    if not flag and not parts:
+        return False
+    if flag and not flags.get(flag):
+        return False
+    if parts:
+        from src.world import game_clock
+        return game_clock.part() in parts
+    return True
+
+
 def tint_for(game, area, town_map=None, room=None):
     """(r, g, b) multipliers if this map is at night now, else None."""
     if room:
         return None
     flags = _flags(game)
     own = (town_map or {}).get("night_tint") if isinstance(town_map, dict) else None
-    if isinstance(own, dict) and own.get("flag") and flags.get(own["flag"]):
+    if isinstance(own, dict) and _holds(own, flags):
         return _colour(own)
     for r in rules(game):
-        if area in (r.get("maps") or ()) and r.get("flag") and flags.get(r["flag"]):
+        if area in (r.get("maps") or ()) and _holds(r, flags):
             return _colour(r)
     return None
 
