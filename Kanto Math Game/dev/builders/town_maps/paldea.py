@@ -1671,6 +1671,8 @@ for _i, (_rx, _ry) in enumerate(((152, 446), (151, 431))):   # (in the gully tha
                  for _bx in (-2, 2)]})
 _add(WN, *ARVEN_SKY, [
     _ev("Arven", ARVEN, "paldea_bombirdier_2", ["pd_bombirdier_1", "not:pd_bombirdier"]),
+    _say("Arven", "Arven: Its den's right there in the rock. Come on in - picnic time!", _look=ARVEN,
+         condition=["pd_bombirdier", "not:pd_bombirdier_den"]),   # (F13 tip 4: the den, its picnic)
     _say("Arven", "Arven: Two Herba Mystica down. Mabosstiff's getting stronger every day - thanks.", _look=ARVEN,
          condition=["pd_bombirdier"])])
 
@@ -1823,8 +1825,38 @@ E3.setdefault("scenes", []).extend([
 ])
 _add(E3, *ARVEN_STEEL, [
     _ev("Arven", ARVEN, "paldea_orthworm_2", ["pd_orthworm_1", "not:pd_orthworm"]),
+    _say("Arven", "Arven: Its den's just behind me. Come on in - picnic time!", _look=ARVEN,
+         condition=["pd_orthworm", "not:pd_orthworm_den"]),   # (F13 tip 4: the den, its picnic)
     _say("Arven", "Arven: Three Herba Mystica. Mabosstiff's tail is wagging again!", _look=ARVEN,
          condition=["pd_orthworm"])])
+# ---- F13 tip 4 (12-13): the Titans' dens. Every a_wNN_nushi room in Scarlet is the one shared cave, a_com_nushi01, with
+# its picnic set: Arven makes the Herba Mystica sandwich for Mabosstiff there after each Titan. Its mouth is the file's
+# ground_un_nushi_entrance01 - on the cliff by Bombirdier's nest and at Orthworm's second fight (paldea_import ROOMS).
+# Shut till the Titan's beaten; the first time in, the picnic.
+_DEN_LET = {id(WN): iter("ZYW"), id(E3): iter("ZYW")}   # (building letters clear of the maps' own)
+for _key, _m, _out, _beat, _herb in (
+        ("OPEN_SKY_DEN", WN, "WEST_ONE_NORTH", "pd_bombirdier", "Bombirdier"),
+        ("ORTHWORM_DEN", E3, "EAST_THREE", "pd_orthworm", "Orthworm")):
+    _d = _door_of(_out, _key)
+    _door(_m, *_d, "den", "den", _DEN_LET[id(_m)])
+    _r = _room(_key)
+    _r["title"] = "%s's den" % _herb
+    _m.setdefault("rooms", {})["den"] = _r
+    _m.setdefault("barred", []).append({"tiles": [list(_d)], "until": {"condition": [_beat]}, "look": "unseen",
+                                        "lines": ["(A cave mouth. %s is still about - deal with the Titan first.)" % _herb]})
+    _ex, _ey = GEO[_key]["entry"]
+    _r.setdefault("scenes", []).append(
+        {"trigger": {"zone": _zone(_r, _ex, _ey - 2, 2)}, "condition": [_beat, "not:%s_den" % _beat], "flag": "%s_den" % _beat,
+         "cast": [_here(_r, "pd_arven.png", (13, 14),
+                        ["Arven: This is where %s was hiding the Herba Mystica." % _herb,
+                         "Arven: Perfect spot for a picnic. Hang on - sandwich coming right up!",
+                         "(Arven slices bread, piles on the Herba Mystica and passes the sandwich to Mabosstiff.)",
+                         "Arven: There you go, buddy. Eat up.",
+                         "(Mabosstiff munches it down. Its eyes are a little brighter.)",
+                         "Arven: ...Thanks. Really. I couldn't have got this far on my own."], stay=True)]})
+    _add(_r, 16, 15, _say("Mabosstiff", "(Mabosstiff wags its tail.)", _look="mon:942", no_tag=True, condition=[_beat]))
+    _add(_r, 13, 14, _say("Arven", "Arven: Mabosstiff's getting its strength back, bit by bit. Let's head out when you're ready.",
+                          _look=ARVEN, condition=["%s_den" % _beat]))
 # ---- Batch 5 story (12-07): Kofu's Gym Test, the Navi base, the Quaking Earth Titan. Spots: Scarlet's file (paldea2/batch5/
 # batch5_spots.json, world metres -> each map's tiles). Kofu runs off to Porto Marinada's auction without his wallet; the
 # lobby asks you to take it to him. At the market he has his Gym Trainer battle you, then gives you $50,000 to win the
