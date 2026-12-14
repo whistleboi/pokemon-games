@@ -14,3 +14,30 @@ SP_CODE = ["src/world/paldea_story.py", "src/world/paldea_version.py"]
 SP_RIVAL = ("Nemona", "nemona")
 SP_SHOT = "paldea"
 exec(open("dev/checks/story_parts_lib.py", encoding="utf-8").read())
+_sp_settle = settle
+
+
+def settle(n=60):   # (F12 12-13: the story-scene screens, src/states/story_scene.py - a flashback tapped through line by line,
+    _sp_settle(n)   #  its words kept in said; the credits skipped to their end - then the rest of the event settles as before)
+    for _ in range(600):
+        st = g.current_state
+        nm = type(st).__name__
+        if nm == "FlashbackState":
+            if st.stage == "talk":
+                ln = st._line()
+                if not said or said[-1] != ln:
+                    said.append(ln)
+                st.line_t = -10 ** 7
+            elif st.stage == "out":
+                st.stage_t = -10 ** 7
+            if _ % 7 == 0:
+                st.draw()
+            st._tap(); st.update()
+        elif nm == "CreditsState":
+            st.draw(); st.skip += 10 ** 7; st.update()
+        else:
+            break
+    else:
+        return
+    if _:
+        _sp_settle(n)
