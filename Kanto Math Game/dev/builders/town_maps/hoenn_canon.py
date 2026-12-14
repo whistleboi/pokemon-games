@@ -348,18 +348,41 @@ def _museum_queue(maps):
             bar.append(b)
 
 
-def _home_tv(maps):
-    """Dev Map clean-hoenn-main-swarm-tv: the TV in your house (Emerald's, at 4,4 in the picture) tells today's mass outbreak
-    once there is one (swarms.SWARMS["HOENN"], after the Hall of Fame); otherwise it's just the TV."""
-    m = maps.get("LITTLEROOT_TOWN")
-    room = ((m or {}).get("rooms") or {}).get("home")
-    if not room or "!" in "".join(room["art"]):
-        return
-    row = room["art"][4]
-    room["art"][4] = row[:4] + "!" + row[5:]
-    room["signs"] = [["The TV's on. A cooking show... Mom's favourite."]]
-    room["sign_events"] = {"4,4": {"text": "TV", "action": "EVENT",
-                                   "event": {"swarm_news": "HOENN", "lines": ["The TV's on. A cooking show... Mom's favourite."]}}}
+# Every TV in Hoenn's houses: Emerald's own (behaviour 0x86 in the game file, kanto_handoff/hoenn_rom_tools em/*.json),
+# (area, room, x, y) in our rooms. Not built here: Emerald maps 18_0 and 2_1
+# and three Frontier lounges (26_45, 26_47, 26_52).
+TVS = [("LITTLEROOT_TOWN", "home", 4, 4), ("LITTLEROOT_TOWN", "home_2", 4, 1), ("LITTLEROOT_TOWN", "rival", 6, 4),
+       ("LITTLEROOT_TOWN", "rival_2", 4, 1), ("PETALBURG_CITY", "wally_home", 2, 1), ("RUSTBORO_CITY", "trade_house", 3, 1),
+       ("RUSTBORO_CITY", "school_house", 8, 1), ("RUSTBORO_CITY", "nickname_house", 8, 1), ("DEWFORD_TOWN", "island_house", 5, 1),
+       ("DEWFORD_TOWN", "hall", 9, 1), ("SLATEPORT_CITY", "nature_house", 2, 1), ("MAUVILLE_CITY", "rock_smash_house", 2, 1),
+       ("VERDANTURF_TOWN", "friend_house", 2, 1), ("HOENN_ROUTE_111", "rest_house", 5, 1), ("FALLARBOR_TOWN", "reminder_house", 2, 1),
+       ("HOENN_ROUTE_114", "fossil_house", 9, 1), ("LAVARIDGE_TOWN", "egg_house", 5, 1),
+       ("FORTREE_CITY_UPPER", "hidden_power_house", 6, 1), ("FORTREE_CITY_UPPER", "wingull_house", 6, 1),
+       ("LILYCOVE_CITY", "motel", 10, 1), ("LILYCOVE_CITY", "pokeblock_house", 2, 1), ("LILYCOVE_CITY", "move_deleter", 2, 1),
+       ("LILYCOVE_CITY", "fan_club", 8, 1), ("HOENN_ROUTE_123", "berry_master", 2, 1), ("MOSSDEEP_CITY", "block_house", 2, 1),
+       ("MOSSDEEP_CITY", "rod_house", 2, 1), ("PACIFIDLOG_TOWN", "friend_house", 7, 1), ("PACIFIDLOG_TOWN", "sky_house", 7, 1),
+       ("SOOTOPOLIS_CITY", "brick_house", 7, 1), ("SOOTOPOLIS_CITY", "ruin_house", 7, 1), ("SOOTOPOLIS_CITY", "crater_house", 7, 1),
+       ("SOOTOPOLIS_CITY", "old_trainer", 7, 1), ("HOENN_BATTLE_FRONTIER", "lounge_trade", 4, 2),
+       ("HOENN_BATTLE_FRONTIER", "lounge_tutors", 4, 2), ("HOENN_BATTLE_FRONTIER", "lounge_bet", 4, 2),
+       ("HOENN_BATTLE_FRONTIER", "lounge_breeder", 4, 2), ("HOENN_BATTLE_FRONTIER", "lounge_whisper", 4, 2),
+       ("HOENN_BATTLE_FRONTIER", "lounge_news", 6, 1)]
+TV_LINE = "It's a TV."
+
+
+def _tvs(maps):
+    """Hoenn G13e (12-14): every TV shows Emerald's TV shows (src/world/hoenn_tv.py) - the outbreak news first while there
+    is one (Dev Map clean-hoenn-main-swarm-tv: once only your house's TV). Each TV becomes a sign ('!', its line in reading
+    order) that runs the show."""
+    for area, rk, x, y in TVS:
+        room = (((maps.get(area) or {}).get("rooms") or {}).get(rk))
+        if not room or room["art"][y][x] != "c":
+            continue
+        room["art"][y] = room["art"][y][:x] + "!" + room["art"][y][x + 1:]
+        spots = [(cx, cy) for cy, row in enumerate(room["art"]) for cx, c in enumerate(row) if c == "!"]
+        signs = room.setdefault("signs", [])
+        signs.insert(spots.index((x, y)), [TV_LINE])
+        room.setdefault("sign_events", {})[f"{x},{y}"] = {"text": "TV", "action": "EVENT",
+                                                         "event": {"world": "hoenn_tv", "tv": f"{area}:{rk}"}}
 
 
 def _emerald_paths(maps):
@@ -804,7 +827,7 @@ def _seabeds(maps):
 def apply(maps):
     _slateport_sub(maps)
     _museum_queue(maps)
-    _home_tv(maps)
+    _tvs(maps)
     _emerald_paths(maps)
     _lavaridge_pads(maps)
     _slateport_dock(maps)

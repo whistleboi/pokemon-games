@@ -166,8 +166,12 @@ class FlashbackState(GameState):
     def _backdrop(self, screen):
         if self._under is None:
             try:
-                if self.back is not None:
-                    self.back.draw()
+                if self.back is not None:   # (the map behind with no name tags: a tag over the memory shows through the veil)
+                    self.back.no_tags = True
+                    try:
+                        self.back.draw()
+                    finally:
+                        self.back.no_tags = False
                 self._under = _sepia(screen.copy())
             except Exception:
                 self._under = False
@@ -177,7 +181,7 @@ class FlashbackState(GameState):
         else:
             screen.fill((150, 110, 66))
         veil = pygame.Surface((w, h), pygame.SRCALPHA)
-        veil.fill(SEPIA + (150,))   # (the map pushed back: its own words and cards faint)
+        veil.fill(SEPIA + (215,))   # (the map pushed far back: its people, tags and cards only a faint shape - 12-14, the map's own Arven read as part of the memory at 150)
         screen.blit(veil, (0, 0))
         for k in range(6):   # (the vignette: darker toward the edges)
             pygame.draw.rect(screen, (40, 22, 6), (k * 10, k * 10, w - k * 20, h - k * 20), 10)

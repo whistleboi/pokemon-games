@@ -2842,6 +2842,7 @@ for _f in _fr.BRAINS:
     story.story_flags[f"frontier_{_f}_silver"] = True
 story.story_flags.pop("frontier_pike_silver")
 story.story_flags["frontier_pike_wins"] = 5
+story.story_flags["frontier_pike_room"] = 6; story.story_flags["frontier_pike_pending"] = "brain"   # (G8b: Lucy waits in the last room)
 check(_fr.after_battle(g, "pike", True) and story.story_flags.get("hoenn_battle_frontier_cleared"),
       "all seven Silver Symbols: the Battle Frontier mission is done")
 story.story_flags.clear(); story.story_flags.update(_saved_bf)

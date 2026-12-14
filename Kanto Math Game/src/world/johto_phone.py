@@ -44,8 +44,8 @@ def now():
 
 def time_of_day(t=None):
     """SoulSilver's three times: morning 4:00-9:59, day 10:00-19:59, night the rest."""
-    h = (t or now()).hour
-    return "morning" if 4 <= h < 10 else "day" if 10 <= h < 20 else "night"
+    from src.world import game_clock
+    return game_clock.three(t or now())
 
 
 def today():

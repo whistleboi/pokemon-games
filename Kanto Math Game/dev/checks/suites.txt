@@ -64,6 +64,7 @@ kitakami_games         systems  battle,world,quick   # (12-09: Ogerpon's one fig
 night_tint             systems  world,live3d,quick   # (12-10: a story night over outdoor maps - src/world/night_tint.py; Paldea's Mochi night in Kitakami)
 cam_drag               systems  world,live3d,quick   # (12-10: middle mouse turns / tips the live 3D camera where it turns - third_cam.mouse; Hisui, Paldea, Galar)
 ds3d                   systems  world,live3d
+ds3d_b                 systems  world,live3d    # (12-14: ds3d's second half - every Unova place live in 3D, Unova's seasons)
 drayden_gym            systems  world,live3d,unova
 celestial_tower        systems  world,live3d,unova
 weather_snow           systems  world,walk
@@ -87,6 +88,7 @@ super_training         systems  battle,quick    # (12-13: Super Training - regim
 field_abilities        systems  battle,quick    # (12-13: field abilities batch 1 - encounter rate, type pullers, Synchronize, Cute Charm, Hustle, Intimidate, Compound Eyes, Pickup, Honey Gather)
 scenery                systems  world,quick     # (12-14: animated scenery - tall grass hides your legs, leaves fly up; a wake as you surf, puddles splash, glints on the sea)
 area_memory            systems  world           # (12-14: memory over a 64-area walk - each area's map let go of as you leave it, src/core/area_memory.py)
+day_parts              systems  world,quick     # (12-14: one game-wide day / night - src/world/game_clock.py's parts of the day, every reader folded in unchanged)
 coop_map               main     maps,quick   # (12-12: the co-op guest's map and mini-map, an ordinary map and Paldea's West Province, 815 tiles wide; no second device)
 partners               systems  world
 walkup                 systems  world,wild
@@ -155,6 +157,10 @@ orange_forms           orange   forms
 canon_species_hoenn    hoenn    dex
 hoenn_canon            hoenn    report
 hoenn_gates            hoenn    story,gates
+hoenn_hill             hoenn    world
+hoenn_pyramid          hoenn    world
+hoenn_side             hoenn    world
+hoenn_contest          hoenn    world
 hoenn_looks            hoenn    look
 hoenn_maps             hoenn    maps
 hoenn_played           hoenn    story
@@ -171,6 +177,7 @@ sinnoh_maps            sinnoh   maps
 sinnoh_maps_b          sinnoh   maps
 sinnoh_gaps            sinnoh   maps,world
 sinnoh_gaps_b          sinnoh   maps,world
+sinnoh_gaps_c          sinnoh   maps,world
 sinnoh_gates           sinnoh   story,gates
 sinnoh_live3d          sinnoh   live3d
 sinnoh_played          sinnoh   story

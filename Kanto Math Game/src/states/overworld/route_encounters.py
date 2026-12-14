@@ -240,6 +240,11 @@ class RouteEncounters:
             trainer_idx = available[0]
 
         trainer_info = _cast_trainer(self.game, trainer_pool[trainer_idx])
+        _fw = (trainer_info.get("facility") or {}).get("world") if isinstance(trainer_info.get("facility"), dict) else None
+        if _fw:   # (a facility Trainer whose team its module makes when you meet them: trainer_info - the Battle Pyramid's)
+            _fm = __import__("importlib").import_module("src.world." + str(_fw))
+            if hasattr(_fm, "trainer_info"):
+                trainer_info = _fm.trainer_info(self.game, trainer_info)
         if not info:   # (a registered phone trainer met again: its stronger team from the games; src/world/phone.py)
             from src.world import phone as _phone
             trainer_info = _phone.rematch_info(self.game, self.game.story_manager.current_area_key, trainer_idx, trainer_info)
@@ -306,7 +311,10 @@ class RouteEncounters:
         forms.mark_trainer_team(opponent_team, trainer_info)
         is_boss = bool(trainer_info.get("is_boss_battle") or trainer_info.get("villain") == "leader"
                        or trainer_class in ("ROCKET_LEADER", "RIVAL"))
-        if trainer_info.get("levels") and not levels.postgame_trainers(self.game, area_key):
+        if trainer_info.get("party_level"):   # (every Pokemon at your party's highest level: Emerald's Trainer Hill, Hoenn G6c 12-14)
+            _top = max([int(p.level) for p in self.game.story_manager.player_team if p and not getattr(p, "is_egg", False)] or [5])
+            levels.set_team(opponent_team, [_top] * len(opponent_team), exact=True)
+        elif trainer_info.get("levels") and not levels.postgame_trainers(self.game, area_key):
             # a story trainer's levels from the games (a rival), lifted if the team has outgrown them
             levels.set_team(opponent_team, levels.follow_team(self.game, trainer_info["levels"]), exact=True)
         else:
@@ -337,6 +345,8 @@ class RouteEncounters:
             #  both see you at once battle you together, Platinum's way: dungeon._pair_for, Sinnoh G3 12-13)
         )
         battle_state.frontier = frontier
+        if trainer_info.get("facility"):   # (a region's facility Trainer met on its map: its module's after_battle - the Trainer Hill)
+            battle_state.facility = dict(trainer_info["facility"])
 
         battle_state.play_state_data = {
             "balls_left": self.balls_left,
@@ -391,21 +401,9 @@ class RouteEncounters:
         zone_key = zone and (area_data.get("zone_pools") or {}).get(zone.get("key"))
         if zone_key and pools.get(named(zone_key)):
             return pools[named(zone_key)]
-        hour = __import__("src.world.game_clock", fromlist=["now"]).now().hour   # (the game's clock: Ultra Moon's side 12 hours off)
-        is_night = hour < 6 or hour >= 20
-        morning_key = area_data.get("morning_pool_percentages")   # (HGSS's morning, 4:00 to 9:59: Johto, 11-15)
-        if morning_key and 4 <= hour < 10:
-            pool = pools.get(named(morning_key), {})
-            if pool:
-                return pool
-        night_key = area_data.get("night_pool_percentages")
-        day_key = area_data.get("day_pool_percentages")
-        if is_night and night_key:
-            pool = pools.get(named(night_key), {})
-            if pool:
-                return pool
-        if not is_night and day_key:
-            pool = pools.get(named(day_key), {})
+        from src.world import game_clock   # (the game's clock: Ultra Moon's side 12 hours off; HGSS's morning 4:00-9:59, Johto 11-15)
+        for key in game_clock.wild_pool_keys(area_data):
+            pool = pools.get(named(key), {})
             if pool:
                 return pool
         base_key = area_data.get("wild_pool_percentages")
@@ -834,11 +832,14 @@ class RouteEncounters:
         """A Battle Frontier facility's attendant: the streak's next battle (src/world/frontier.py)."""
         from src.world import frontier
         fac = item.get("facility")
+        if fac == "pyramid":   # (Emerald's Battle Pyramid: walked, its own module - Hoenn G8c)
+            from src.world import battle_pyramid
+            return battle_pyramid.start(self)
         problem = frontier.rule_problem(self.game, fac)   # (a facility's entry rule: Orre's 2-on-2, Little Cup)
         if problem:
             (self.say if hasattr(self, "say") else self.show_dialogue)(problem, lambda: None)
             return
-        if frontier.RULE_OF.get(fac, fac) == "factory" and not getattr(self, "_factory_asked", False):   # (the Factory's rentals:
+        if frontier.RULE_OF.get(fac, fac) in ("factory", "hall", "castle", "arcade", "stower") and not getattr(self, "_factory_asked", False):   # (the Factory's rentals:
             from src.world import frontier_rules                                                          #  chosen, or one swapped)
             def _on():
                 self._factory_asked = True
@@ -848,12 +849,25 @@ class RouteEncounters:
                     self._factory_asked = False
             if frontier_rules.counter(self, self.game, fac, _on):
                 return
-        frontier.heal(self.game)
+        if frontier._is_pike(fac):   # (the Battle Pike: three paths, a room's event; no healing in between - frontier_rules.py)
+            from src.world import frontier_rules
+            say = self.say if hasattr(self, "say") else self.show_dialogue
+            fight = lambda info: (self.hide_menu_buttons(), self.trigger_trainer_battle(info=info, frontier=fac))
+            room = lambda: frontier_rules.pike_counter(self, self.game, fac, fight, lambda mon: frontier_rules.pike_wild_battle(self, fac, mon))
+            intro = frontier.intro_lines(self.game, fac)
+            return say(intro, room) if intro else room()
+        if frontier.RULE_OF.get(fac, fac) != "castle":   # (the Battle Castle heals only for Castle Points)
+            frontier.heal(self.game)
         info = frontier.next_trainer(self.game, fac)
 
         def go():
             self.hide_menu_buttons()
             self.trigger_trainer_battle(info=info, frontier=fac)
+        if frontier._is_dome(fac):   # (the Battle Dome: the opponent's card, then your two of three - frontier_rules.py)
+            from src.world import frontier_rules
+            _card = lambda: frontier_rules.dome_counter(self, self.game, fac, info, go)
+            (self.say if hasattr(self, "say") else self.show_dialogue)(frontier.intro_lines(self.game, fac), _card)
+            return
         (self.say if hasattr(self, "say") else self.show_dialogue)(frontier.intro_lines(self.game, fac), go)
 
     def action_battle_wild(self):

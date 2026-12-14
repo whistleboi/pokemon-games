@@ -70,7 +70,7 @@ _known = _MV
 print("1) The disc's trainers in our data")
 bad = sorted({mv for b in TR.values() for ms in b.get("team_moves", []) for mv in ms if mv not in _known})
 check(not bad, f"every move one the game knows ({bad})")
-pc = [t["name"] for t in g.loader.area_data["STORY_PROGRESSION"]["PYRITE_CAVE"]["trainer_pool"]]
+pc = [t["name"] for t in g.loader.area_data["STORY_PROGRESSION"]["PYRITE_CAVE"]["trainer_pool"] if not t.get("when_flags")]   # (P1: the after-Dakim twins stand on the same spots)
 check(len(pc) == 13 and "Rider Sosh" in pc and "Hunter Zalo" in pc and "Cipher Peon Sema" in pc, f"Pyrite Cave's 13 ({pc})")
 rc = [t["name"] for t in g.loader.area_data["STORY_PROGRESSION"]["RELIC_CAVE"]["trainer_pool"]]
 check(rc[:3] == ["Cipher Peon Doven", "Cipher Peon Silton", "Cipher Peon Kass"], f"the Relic Cave's three peons ({rc})")   # (then XD's four on the climb, R3b 11-29)

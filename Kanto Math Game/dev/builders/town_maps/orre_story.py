@@ -1755,8 +1755,8 @@ NASCOUR_DOOR = {"trigger": {"zone": [8, 30, 13, 33]}, "condition": [OLD_SAVE, "n
                                     "???: ...A trainer, here? How quaint. The Mayor is a busy man. Don't keep him long."]},
                          {"as": 0, "lines": ["He walks past without another look."], "leave_path": [[11, 38]]}]}
 PYRITE_CHASE = {"trigger": "enter", "condition": ["orre_part2", "not:xd_pyrite_chase"], "flag": "xd_pyrite_chase",
-                "cast": [{"sheet": "orre_npc_cute_hair_girl.png", "from": [30, 78], "path": [[30, 84]], "stay": True,
-                          "lines": ["Girl: Stop following me! No pictures!"]},
+                "cast": [{"sheet": "orre_npc_cute_hair_girl.png", "from": [30, 78], "path": [[30, 84]], "stay": True, "look": [30, 81],
+                          "lines": ["Girl: Stop following me! No pictures!"]},   # ("look": XD Part 2's bike lands mid-town - the view pans south to them)
                          {"sheet": "orre_trainer_engineer.png", "from": [31, 76], "path": [[31, 83]], "stay": True, "concurrent": True,
                           "lines": ["Man with a camera: Just one shot! Hold still!"]},
                          {"as": 0, "lines": [], "leave_path": [[30, 86]]},
@@ -1957,6 +1957,22 @@ def _safari(maps):
                 if 0 <= ay < len(art) and 0 <= ax < len(art[ay]) and art[ay][ax] == ".":
                     art[ay][ax] = "o"
             fl[3]["art"] = ["".join(r) for r in art]
+    if len(fl) > 21:   # (Under Water, 12-14: Area 6's deep pool, fan (27, 5), Dive down to the seabed's own (27, 5) - Essentials'
+        #               dive map keeps the spot; each floor is cropped, so the spot is found from what's on it)
+        a6 = min(((int(k.split(",")[0]), int(k.split(",")[1])) for k, v in (fl[18].get("links") or {}).items() if v[0] == 14),
+                 default=None)   # (Area 6's south edge to Area 4, fan (21, 33): the smallest)
+        sea = next(((x, y) for y, r in enumerate(fl[21]["art"]) for x, c in enumerate(r) if c == "N"), None)   # (the candies, fan (29, 5))
+        if a6 and sea:
+            up = (a6[0] + 27 - 21, a6[1] + 5 - 33)
+            down = (sea[0] + 27 - 29, sea[1])
+            for f, (x, y) in ((fl[18], up), (fl[21], down)):
+                art = [list(r) for r in f["art"]]
+                if art[y][x] in ".c":
+                    art[y][x] = ":"
+                f["art"] = ["".join(r) for r in art]
+            fl[18]["dive"], fl[21]["surface"] = 21, 18
+            fl[18]["dive_links"] = [{"up": [up[0], up[1], up[0], up[1]], "down": [down[0], down[1], down[0], down[1]]}]
+            fl[21]["indoors"] = True   # (nothing wild down there, and no loose items: only its own hidden candies)
 
 
 def _g7d(maps):

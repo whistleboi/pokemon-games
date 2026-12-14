@@ -200,6 +200,10 @@ class ContestHallState(GameState):
         def picked(index):
             team = self.story.player_team
             if index < len(team):
+                if self.region == "HOENN":   # (Hoenn: Omega Ruby / Alpha Sapphire's Contest Spectacular - G9, 12-14)
+                    from src.states.spectacular import SpectacularState
+                    self.game.change_state(SpectacularState(self.game, self, team[index], category, rank))
+                    return
                 self.game.change_state(ContestState(self.game, self, team[index], category, rank))
 
         def cancel():
@@ -633,7 +637,7 @@ class ContestState(GameState):
             draw_heart(screen, rect.x + 108, rect.y + 80, 24)
             theme.shadow_text(screen, str(c.hearts), small, rect.x + 142, rect.y + 74, color=(214, 70, 110))
             if c.last_gain:
-                theme.shadow_text(screen, f"+{c.last_gain}", small, rect.x + 108, rect.y + 112, color=(170, 120, 20))
+                theme.shadow_text(screen, f"{c.last_gain:+d}", small, rect.x + 108, rect.y + 112, color=(170, 120, 20))
 
         # Crowd meter and turn counter.
         meter_y = 210
@@ -720,6 +724,20 @@ class RibbonCaseState(GameState):
         self.case_rect = pygame.Rect(self.list_rect.right + 16, top, game.width - 24 - self.list_rect.right - 16,
                                      self.list_rect.h)
         self.icons = self._load_icons()
+        # Sinnoh's Super Contest ribbons (SC_<CAT>_<RANK>, Normal/Great/Ultra/Master) on their own page (G8-4, 12-14)
+        self.super_view = any(str(r).startswith("SC_") for p in self.mons for r in (getattr(p, "ribbons", []) or []))
+        self.btn_page = CommandButton((game.width - 316, 14, 300, 56), "", f["button"], self.flip_page,
+                                      bg_color=(170, 40, 70), autosize=False)
+        self._page_label()
+
+    def _page_label(self):
+        self.btn_page.text = "CONTEST" if self.super_view else "SUPER CONTEST"
+        if hasattr(self.btn_page, "set_text"):
+            self.btn_page.set_text(self.btn_page.text)
+
+    def flip_page(self):
+        self.super_view = not self.super_view
+        self._page_label()
 
     def _load_icons(self):
         """{(category, rank): (earned icon, faint icon)} from the ribbon sheet, or {}."""
@@ -747,6 +765,7 @@ class RibbonCaseState(GameState):
     def start(self):
         self.game.ui_manager.elements.clear()
         self.game.ui_manager.add_element(self.btn_back)
+        self.game.ui_manager.add_element(self.btn_page)
 
     def row_rect(self, i):
         r = self.list_rect
@@ -818,22 +837,25 @@ class RibbonCaseState(GameState):
             return
         mon = self.mons[min(self.selected, len(self.mons) - 1)]
         won = set(getattr(mon, "ribbons", []) or [])
-        Utils.draw_text_outline(screen, f"{mon.display_name.upper()}'s RIBBONS", f["button"], (250, 230, 190),
-                                case.centerx, case.y + 34, outline_color=(40, 10, 20), thickness=3)
+        from src.world import super_contest as _sc
+        ranks = _sc.RANKS if self.super_view else RANKS
+        rid = _sc.ribbon_id if self.super_view else ribbon_id
+        Utils.draw_text_outline(screen, f"{mon.display_name.upper()}'s {'SUPER CONTEST ' if self.super_view else ''}RIBBONS",
+                                f["button"], (250, 230, 190), case.centerx, case.y + 34, outline_color=(40, 10, 20), thickness=3)
         left = case.x + 150
-        col_w = (case.right - 30 - left) // len(RANKS)
+        col_w = (case.right - 30 - left) // len(ranks)
         row_h = (case.bottom - 30 - (case.y + 80)) // len(CATEGORIES)
-        for j, rank in enumerate(RANKS):
+        for j, rank in enumerate(ranks):
             Utils.draw_text_outline(screen, rank.title(), f["label"], (230, 210, 170), left + j * col_w + col_w // 2,
                                     case.y + 72, outline_color=(40, 10, 20), thickness=2)
         for i, cat in enumerate(CATEGORIES):
             y = case.y + 92 + i * row_h + row_h // 2 - 10
             Utils.draw_text_outline(screen, cat.title(), f["label"], CATEGORY_COLOR[cat], case.x + 30, y,
                                     align="left", outline_color=(30, 8, 16), thickness=3)
-            for j, rank in enumerate(RANKS):
-                earned = ribbon_id(cat, rank) in won
+            for j, rank in enumerate(ranks):
+                earned = rid(cat, rank) in won
                 pos = (left + j * col_w + col_w // 2, y - 6)
-                if (cat, rank) in self.icons:
+                if (cat, rank) in self.icons and not self.super_view:
                     icon = self.icons[(cat, rank)][0 if earned else 1]
                     screen.blit(icon, icon.get_rect(center=(pos[0], pos[1] + 10)))
                 else:

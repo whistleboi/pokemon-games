@@ -354,8 +354,7 @@ def held_pointer():
 
 def high_tide(now=None):
     """Shoal Cave's tide (the games: in from 3:00 to 9:00 and from 15:00 to 21:00, real time)."""
-    import datetime as _dt
-    h = (now or _dt.datetime.now()).hour
+    h = (now or __import__("src.world.game_clock", fromlist=["now"]).now()).hour   # (the game's clock)
     return 3 <= h < 9 or 15 <= h < 21
 
 
@@ -862,6 +861,12 @@ def recipe_for(game, area_key):
             if isinstance(mine.get("dark"), dict):   # (a map's "dark" {"radius": [r]}: black but a small light round you, as
                 recipe["dark_radius"] = int((mine["dark"].get("radius") or [2])[0])   #  the towns' dark rooms; Mistralton Cave, Unova 11-24)
                 recipe["fog"] = False
+                _rf = mine["dark"].get("radius_flag")   # (light that grows: a story flag adds to the radius, "lit" lights it all -
+                _lit = game.story_manager.story_flags.get(_rf) if _rf else None   #  the Battle Pyramid, each Trainer beaten; Hoenn G8c)
+                if _lit == "lit":
+                    recipe["dark"], recipe["dark_radius"] = False, None
+                elif _lit:
+                    recipe["dark_radius"] += int(_lit)
         return recipe
     real = real_maps(game).get(area_key)
     if real and os.path.isfile(os.path.join(game.assets.assets_dir or "", "walk_routes", f"{area_key}.png")):
@@ -2981,6 +2986,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             self._chase_step()
             if __import__("src.world.underground", fromlist=["on_step"]).on_step(self):   # (onto a buried trap: Sinnoh G7 part 4)
                 return
+            __import__("src.world.accessories", fromlist=["on_step"]).on_step(self)   # (Amity Square: your lead picks up Accessories - Sinnoh G8-2)
             self._note_area()
             self._contest_tick()
             from src.world import meals as _meals   # (a meal's power wears down a step at a time, 12-07)
@@ -3361,7 +3367,12 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
     MAX_REVIVE_BADGES = 6  # (late in a region's story a Max Revive can lie on a floor; trainers never give one)
 
     def _floor_loot(self, loot):
+        _lw = (self.recipe.get("art") or {}).get("loot_world") if isinstance(self.recipe.get("art"), dict) else None
+        if _lw:   # (a place whose items its region module picks: loot(game, rng) - the Battle Pyramid's, by round and floor)
+            return lambda rng: __import__("importlib").import_module("src.world." + str(_lw)).loot(self.game, rng)
         def roll(rng):  # (asked as each floor is made)
+            if list(loot.get("per_floor") or []) == [0, 0]:   # (a place with nothing lying about - the Trainer Tower and Hill, the
+                return []                                     #  Trick House: not even the late-game Max Revive; 12-14)
             items = core.roll_loot(rng, loot)
             from src.states.overworld.route_encounters import _story_badges
             if _story_badges(self.game) >= self.MAX_REVIVE_BADGES and rng.random() < 0.2:
@@ -3698,6 +3709,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         battle = WildBattleState(self.game, mover.payload, self.area_key,
                                  background_image=self._get_battle_background_for_area())
         battle.play_state_data = self._play_data()
+        if self.area_data.get("wild_world"):   # (the region module's own rules for the battle: wild_battle(state, battle) -
+            _wm = __import__("importlib").import_module("src.world." + self.area_data["wild_world"])   # the Battle Pyramid's)
+            if hasattr(_wm, "wild_battle"):
+                _wm.wild_battle(self, battle)
         if getattr(mover.payload, "catch_flag", None):   # (one of a kind: set only if it's caught - N's Pokemon, 12-13)
             battle.catch_flag = mover.payload.catch_flag
         if self._ow_on():  # Options > BATTLE STYLE: OVERWORLD: fought here on the map
@@ -6449,8 +6464,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if not w:
             return
         _l = self._dl_live()
-        if _l and getattr(_l[0], "indoor", False):
-            return
+        if _l and getattr(_l[0], "indoor", False) and not (weather_fx.seasons_area(self.game, self.area_key).get("weather_floors")):
+            return   # (a cave's scene: no weather - but for its open floors with their own: Mt. Coronet's snowy mountainsides)
         weather_fx.draw(screen, view, w)
 
     CATCH_TINT = (8, 12, 24, 150)   # (how dark the map is under the catch screen)
@@ -6624,6 +6639,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 c = r.center
                 pygame.draw.circle(screen, (250, 220, 110) if lit else (190, 196, 220), c, max(3, r.w // 4))
                 pygame.draw.circle(screen, (70, 74, 92), (c[0] + max(2, r.w // 8), c[1] - 1), max(3, r.w // 4))   # (a crescent moon)
+        if any(isinstance(_e, dict) and _e.get("world") == "regi_ruins" for _e in (self._here_art().get("step_events") or {}).values()):
+            __import__("src.world.regi_ruins", fromlist=["draw_dots"]).draw_dots(self, screen, lambda x, y: at(x, y) if (x, y) in f.seen and x0 <= x < x1 and y0 <= y < y1 else None)
         for (x, y), what in f.decor.items():  # boulders (Strength and the slide puzzle push them aside)
             if str(what).startswith("soil:") and (x, y) in f.seen and x0 <= x < x1 and y0 <= y < y1:  # (soft soil and its Berry tree)
                 from src.world import berries as _berries

@@ -888,10 +888,32 @@ Still to verify:
 
 ## F12 part 2 (12-14, paldea-2): Arven's and Grandpa's memories, the festival, Ryme's crowd, the style cards
 - Rika and Poppy now walk you a few steps out from Alfornada Gym's door and stand on the path in front of it, in view while they speak.
-- Arven's memory plays at the lighthouse before his battle. It is in our own words: the lab, Maschiff, a screen with the Professor's message. Maschiff is drawn by its party icon, because assets/graphics/dungeon/followers/942.png is another Pokemon (for Sprites).
+- Arven's memory plays at the lighthouse before his battle. It is in our own words: the lab, Maschiff, a screen with the Professor's message. Maschiff is drawn from its following sheet (followers/942.png; 12-14: Sprites checked it is Maschiff - my note that it was another Pokemon was wrong).
 - Grandpa's true tale is a flashback now: Ogerpon, the man of the mountain and the Loyal Three, in our own words. The man is the Kalos hiker sheet.
 - The Mask Festival: three stall keepers (candy apples, masks, noodles) and eight wandering villagers at Kitakami Hall, from the festival's start till you go home to sleep. Black 2 townsfolk sheets; their places are ours. The lanterns and the festival's music (mask_festival) are still not in.
 - Ryme's concert: eight fans before her stage, bouncing, from her test's end till her battle is over, and the lights-down lines as you walk up. The fans' places and sheets are ours. Scarlet's concert is a staged show with lights.
 - The Teal Style Card (from Grandma, with the festival clothes) and the Indigo Style Card (from Cyrano, with the uniform) are key items now. Wearing outfits is not in our game.
 - Mabosstiff in the Titan dens is 943 now (it was 942, Maschiff).
-- Still to do in F12: the Ruchbah gathering and Clive's machines (what Scarlet shows there is to be checked), the dorm return, the schoolyard night (the night tint is outdoors only and the schoolyard is a room: needs region/systems), the Scarlet Book (where Scarlet gives it is to be checked), the Booster Energy (needs Protosynthesis and Quark Drive in battle first), Station 4, Grandma's house (no room in the file), the shrine breaking, the Journal markers.
+- Still to do in F12 (part 3 below takes the Starfall ending): the Ruchbah gathering and Clive's machines (what Scarlet shows there is to be checked), the dorm return, the schoolyard night (the night tint is outdoors only and the schoolyard is a room: needs region/systems), the Scarlet Book (where Scarlet gives it is to be checked), the Booster Energy (needs Protosynthesis and Quark Drive in battle first), Station 4, Grandma's house (no room in the file), the shrine breaking, the Journal markers.
+
+## F12 part 3 (12-14, paldea-2): fixes, and Starfall Street's ending as in Scarlet
+- Rika and Poppy walk on together now (the scene's "concurrent"), on their own tiles either side of the path. Before, Poppy only came on after Rika's lines.
+- Flashbacks: the map behind is darker (veil 150 -> 215), so its own people and name tags no longer read as part of the memory.
+- The Journal card after Tulip says Glaseado Gym, which is right (the eighth Gym); checked from part 11's and part 15's saves.
+- Starfall Street's ending follows Bulbapedia's Penny and Clavell pages; the words are our own:
+  - Clive at the Academy's doors (Clive's own sheet) only sends you to the schoolyard after dark. Before, he unmasked there and battled you, saying he was Cassiopeia, which Scarlet never does.
+  - Penny asks Clive to record her battle for the bosses.
+  - After her battle: her memory of the last call before she left for Galar (a flashback), then Clive unmasks as Director Clavell, then the five squad bosses walk out to her ("Hasta la vistar, Cassiopeia! And hello, Penny!"), and Clavell makes them run the Star Training Centers.
+  - Clavell's battle (Serebii's three teams, unchanged) is in his office now, then Penny owns up to hacking the LP. Scarlet's first Clavell battle is at the Academy, after Penny's.
+  - The bosses' and Clive's places in the schoolyard are ours. The schoolyard is a room, so it is not dark (no night tint in rooms: region/systems).
+  - Penny's later call and the school stairs: played since the F12 fixes below.
+- "The Ruchbah gathering" in the F plan was most likely this gathering of the bosses (no Ruchbah-only scene is listed on Bulbapedia). "Clive's machines" (the base's drink machines) were built in batch 8.
+
+## F12 fixes (12-14, paldea-2, from 12. Paldea's look at part 3's pictures)
+- Clive at the doors: walking up to them (rows 61-66 under him) you are stopped two tiles below him, a free tile between, and he speaks from there. Before, you talked to him from the tile under him and covered all but his hair. Talking to him from the side still works.
+- The reveal: the picture already drew Clavell's own sheet (white hair) at "pulls off his wig and glasses"; the brown-haired one with glasses is Clive's. Unchanged; new pictures attached to the tip.
+- Name tags (and the Journal marker) are not drawn on the map behind a flashback (walk_town no_tags, set by story_scene while it draws the backdrop). Darkness and weather still are.
+- Penny's call and the school stairs, as in Scarlet (Bulbapedia's Penny page; the words our own): after the office, the next time you're on the Academy's grounds outside she calls to meet at the bottom of the school stairs. Walking down to her (rows 102-110) you stop two tiles under her; she tells how "Hasta la vistar" began, says it, and runs up the stairs. TM169 is still ours: she leaves it on the step (Scarlet gives nothing there).
+  - The call plays when you arrive on the Academy's grounds (an "enter" scene), not only by the front door: coming back by flying there plays it too.
+  - She no longer stands at the stairs after Starfall Street ("See you around" is gone: she runs off, as in Scarlet).
+

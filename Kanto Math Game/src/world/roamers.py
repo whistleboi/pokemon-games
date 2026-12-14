@@ -20,6 +20,11 @@ once you meet it on Fullmoon Island, flee and roam Sinnoh's land routes (201-218
 own flag (meeting it: event {"world": "roamers", "flee": species}). Caught or knocked out, each counts as done where you met
 it (its old boss flag: the Lake Guardians quest, the Fullmoon Island step).
 
+Hoenn too (Emerald, Hoenn G13 12-14): the Eon Pokemon you weren't given - Latias in Omega Ruby, Latios in Alpha
+Sapphire - flees when you meet it on Southern Island and roams Hoenn's routes, land and sea (101-134), at Lv 40 as in
+Emerald; caught or knocked out, Southern Island's step is done (southern_island_eon_caught). Event {"world": "roamers",
+"flee": "other_eon"} (this story's other Eon Pokemon).
+
 State: story_flags["roamers"] {"243": {"area": key, "hp": int or None, "status": str or None, "ko_hof": count or None}}.
 """
 import random
@@ -27,10 +32,13 @@ import random
 # region: (the flag that lets them loose, [(species, level)])
 ROAMERS = {"JOHTO": ("johto_beasts_fled", [(243, 40), (244, 40)]),
            # (Sinnoh's two have a flag each - (species, level, the flag that lets it loose); None: no flag for the region)
-           "SINNOH": (None, [(481, 50, "sinnoh_mesprit_roaming"), (488, 50, "sinnoh_cresselia_roaming")])}
+           "SINNOH": (None, [(481, 50, "sinnoh_mesprit_roaming"), (488, 50, "sinnoh_cresselia_roaming")]),
+           "HOENN": (None, [(380, 40, "hoenn_latias_roaming"), (381, 40, "hoenn_latios_roaming")])}
 # Meeting a Sinnoh roamer: its lines, its flag, and the flag it sets when caught or knocked out (where it was met).
 FLEE = {481: ("MESPRIT", "sinnoh_mesprit_roaming", "LAKE_VERITY_boss_defeated"),
-        488: ("CRESSELIA", "sinnoh_cresselia_roaming", "FULLMOON_ISLAND_boss_defeated")}
+        488: ("CRESSELIA", "sinnoh_cresselia_roaming", "FULLMOON_ISLAND_boss_defeated"),
+        380: ("LATIAS", "hoenn_latias_roaming", "southern_island_eon_caught"),
+        381: ("LATIOS", "hoenn_latios_roaming", "southern_island_eon_caught")}
 
 # The routes they roam (HGSS: Johto's land routes 29-39, 42-46) and which are next to which (joined directly or through
 # one town, cave or forest between them).
@@ -72,8 +80,19 @@ _SN = {201: [202, 221], 202: [201, 203, 204, 218, 221], 203: [202, 204, 207, 218
        222: [213, 214]}
 SINNOH_NEXT = {f"SINNOH_ROUTE_{k}": [f"SINNOH_ROUTE_{v}" for v in vs] for k, vs in _SN.items()}
 NEXT.update(SINNOH_NEXT)
-ROUTES = {"JOHTO": [k for k in NEXT if k.startswith("JOHTO_")], "KANTO": sorted(KANTO_NEXT), "SINNOH": sorted(SINNOH_NEXT)}
-FIELDS = {"JOHTO": "JOHTO", "KANTO": "JOHTO", "SINNOH": "SINNOH"}   # (where they may roam: the region whose roamers they are)
+# Hoenn's routes, land and sea, and which are next to which (Emerald's map: joined directly or through one town)
+_HN = {101: [102, 103], 102: [101, 103, 104], 103: [101, 102, 110], 104: [102, 105, 115, 116], 105: [104, 106],
+       106: [105, 107], 107: [106, 108], 108: [107, 109], 109: [108, 110, 134], 110: [103, 109, 134, 111, 117, 118],
+       111: [110, 117, 118, 112, 113], 112: [111], 113: [111, 114], 114: [113, 115], 115: [114, 104, 116],
+       116: [104, 115, 117], 117: [116, 110, 111, 118], 118: [110, 111, 117, 119, 123], 119: [118, 120], 120: [119, 121],
+       121: [120, 122, 123, 124], 122: [121], 123: [118, 121], 124: [121, 125, 126, 127], 125: [124, 127], 126: [124, 127],
+       127: [124, 125, 126, 128], 128: [127, 129], 129: [128, 130], 130: [129, 131], 131: [130, 132], 132: [131, 133],
+       133: [132, 134], 134: [133, 109, 110]}
+HOENN_NEXT = {f"HOENN_ROUTE_{k}": [f"HOENN_ROUTE_{v}" for v in vs] for k, vs in _HN.items()}
+NEXT.update(HOENN_NEXT)
+ROUTES = {"JOHTO": [k for k in NEXT if k.startswith("JOHTO_")], "KANTO": sorted(KANTO_NEXT), "SINNOH": sorted(SINNOH_NEXT),
+          "HOENN": sorted(HOENN_NEXT)}
+FIELDS = {"JOHTO": "JOHTO", "KANTO": "JOHTO", "SINNOH": "SINNOH", "HOENN": "HOENN"}   # (where they may roam: the region whose roamers they are)
 
 
 def field_open(story, field):
@@ -106,6 +125,14 @@ SINNOH_AT = {201: (112, 250), 202: (118, 230), 203: (136, 214), 204: (118, 195),
              213: (300, 240), 214: (300, 195), 215: (273, 163), 216: (200, 90), 217: (184, 70), 218: (96, 209),
              221: (140, 270), 222: (335, 225)}
 MAP_AT.update({f"SINNOH_ROUTE_{k}": v for k, v in SINNOH_AT.items()})
+# Hoenn's (map_points.json "HOENN"): between the towns each route joins, out to sea for the water routes.
+HOENN_AT = {101: (107, 211), 102: (90, 194), 103: (115, 170), 104: (60, 160), 105: (45, 215), 106: (55, 260), 107: (110, 272),
+            108: (135, 265), 109: (150, 248), 110: (165, 181), 111: (163, 100), 112: (140, 85), 113: (125, 40), 114: (70, 60),
+            115: (45, 85), 116: (80, 125), 117: (135, 139), 118: (200, 140), 119: (220, 95), 120: (250, 60), 121: (280, 95),
+            122: (290, 125), 123: (240, 140), 124: (360, 110), 125: (420, 110), 126: (355, 190), 127: (400, 165),
+            128: (420, 190), 129: (390, 215), 130: (360, 220), 131: (325, 214), 132: (260, 214), 133: (225, 220),
+            134: (195, 225)}
+MAP_AT.update({f"HOENN_ROUTE_{k}": v for k, v in HOENN_AT.items()})
 
 CHANCE = 0.25   # (ours: a Pokemon appearing on its route is it, once a visit)
 
@@ -265,16 +292,21 @@ def markers(story, region):
 
 
 def event(state_, ev, lines, show):
-    """Meeting a Sinnoh roamer where it lives (Platinum): it flees, and roams Sinnoh's routes from now on.
-    Event {"world": "roamers", "flee": species}."""
-    pid = int(ev.get("flee") or 0)
+    """Meeting a roamer where it lives (Platinum's two; Hoenn's other Eon Pokemon): it flees, and roams the region's
+    routes from now on. Event {"world": "roamers", "flee": species | "other_eon"}."""
+    story = state_.game.story_manager
+    pid = ev.get("flee")
+    if pid == "other_eon":   # (Hoenn: the Eon Pokemon of the other story)
+        from src.world import hoenn as _hoenn
+        pid = (_hoenn.info(story) or {}).get("other_eon_id", 380)
+    pid = int(pid or 0)
     name, flag, _done = FLEE.get(pid, (None, None, None))
     if not flag:
         show(list(lines or []) or ["..."])
         return
-    story = state_.game.story_manager
+    region = next(r for r, spec in ROAMERS.items() if any(p == pid for p, *_ in spec[1]))
     story.story_flags[flag] = True
-    e = loose(story, "SINNOH").get(pid)
+    e = loose(story, region).get(pid)
     if e is not None:
-        e["area"] = random.choice(ROUTES["SINNOH"])   # (it flees somewhere in Sinnoh)
-    show(list(lines or []) + [f"{name} fled!", f"{name} is now roaming Sinnoh!"])
+        e["area"] = random.choice(ROUTES[region])   # (it flees somewhere in the region)
+    show(list(lines or []) + [f"{name} fled!", f"{name} is now roaming {region.title()}!"])

@@ -115989,7 +115989,7 @@
     "title": "Your house",
     "signs": [
      [
-      "The TV's on. A cooking show... Mom's favourite."
+      "It's a TV."
      ]
     ],
     "sign_events": {
@@ -115997,10 +115997,8 @@
       "text": "TV",
       "action": "EVENT",
       "event": {
-       "swarm_news": "HOENN",
-       "lines": [
-        "The TV's on. A cooking show... Mom's favourite."
-       ]
+       "world": "hoenn_tv",
+       "tv": "LITTLEROOT_TOWN:home"
       }
      }
     }
@@ -116008,7 +116006,7 @@
    "home_2": {
     "art": [
      "ccccccccc",
-     "c!c!c!cnc",
+     "c!c!!!cnc",
      ".........",
      ".........",
      ".........",
@@ -116039,6 +116037,9 @@
       "A game console. There's no time for games now!"
      ],
      [
+      "It's a TV."
+     ],
+     [
       "The wall clock. Mom set it to the right time for you."
      ]
     ],
@@ -116057,7 +116058,17 @@
      }
     ],
     "theme": "room",
-    "title": "Your room"
+    "title": "Your room",
+    "sign_events": {
+     "4,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "LITTLEROOT_TOWN:home_2"
+      }
+     }
+    }
    },
    "rival": {
     "art": [
@@ -116065,7 +116076,7 @@
      "ccccccccccc",
      "cc<c..ccccc",
      "...........",
-     "......ccc..",
+     "......!cc..",
      "...........",
      "......cc...",
      "......ccN..",
@@ -116124,12 +116135,27 @@
      }
     ],
     "theme": "room",
-    "title": "{rival_name}'s house"
+    "title": "{rival_name}'s house",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "6,4": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "LITTLEROOT_TOWN:rival"
+      }
+     }
+    }
    },
    "rival_2": {
     "art": [
      "ccccccccc",
-     "cnccc!c!c",
+     "cncc!!c!c",
      ".........",
      ".........",
      "...N.....",
@@ -116174,6 +116200,9 @@
     ],
     "signs": [
      [
+      "It's a TV."
+     ],
+     [
       "A game console. It looks well used."
      ],
      [
@@ -116201,7 +116230,17 @@
      }
     ],
     "theme": "room",
-    "title": "{rival_name}'s room"
+    "title": "{rival_name}'s room",
+    "sign_events": {
+     "4,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "LITTLEROOT_TOWN:rival_2"
+      }
+     }
+    }
    },
    "lab": {
     "art": [
@@ -118781,7 +118820,7 @@
    "wally_home": {
     "art": [
      "ccccccccccc",
-     "ccccccccccc",
+     "cc!cccccccc",
      "...........",
      "...........",
      "...N.cc....",
@@ -118864,7 +118903,22 @@
      }
     ],
     "theme": "room",
-    "title": "Wally's house"
+    "title": "Wally's house",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "2,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "PETALBURG_CITY:wally_home"
+      }
+     }
+    }
    },
    "dreamer_house": {
     "art": [
@@ -121455,7 +121509,7 @@
    "trade_house": {
     "art": [
      "ccccccccccccc",
-     "ccccccccccccc",
+     "ccc!ccccccccc",
      "c........N..c",
      ".............",
      "...cccN......",
@@ -121539,7 +121593,22 @@
      }
     ],
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "3,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "RUSTBORO_CITY:trade_house"
+      }
+     }
+    }
    },
    "cut_house": {
     "art": [
@@ -121630,7 +121699,7 @@
    "school_house": {
     "art": [
      "cccccccccccc",
-     "cccccccccccc",
+     "cccccccc!ccc",
      "............",
      "............",
      "....Ncc.....",
@@ -121699,7 +121768,22 @@
      }
     ],
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "8,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "RUSTBORO_CITY:school_house"
+      }
+     }
+    }
    },
    "flats": {
     "art": [
@@ -121936,7 +122020,7 @@
    "nickname_house": {
     "art": [
      "cccccccccccc",
-     "cccccccccccc",
+     "cccccccc!ccc",
      "............",
      "............",
      "....Ncc.....",
@@ -122018,7 +122102,22 @@
      }
     ],
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "8,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "RUSTBORO_CITY:nickname_house"
+      }
+     }
+    }
    }
   },
   "split": true
@@ -123083,7 +123182,7 @@
    "island_house": {
     "art": [
      "cccccccccc",
-     "cccccccccc",
+     "ccccc!cccc",
      "....N.....",
      "...NccN...",
      "....cc....",
@@ -123150,12 +123249,27 @@
      }
     },
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "5,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "DEWFORD_TOWN:island_house"
+      }
+     }
+    }
    },
    "hall": {
     "art": [
      "ccccccccccccccccc",
-     "ccccccccccccccccc",
+     "ccccccccc!ccccccc",
      ".....N....c..cc..",
      ".........Nc.NccN.",
      "..cccN....c......",
@@ -123337,7 +123451,22 @@
      }
     ],
     "theme": "room",
-    "title": "Dewford Hall"
+    "title": "Dewford Hall",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "9,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "DEWFORD_TOWN:hall"
+      }
+     }
+    }
    },
    "pier_house": {
     "art": [
@@ -126323,7 +126452,7 @@
    "nature_house": {
     "art": [
      "ccccccccccc",
-     "ccccccccccc",
+     "cc!cccccccc",
      "...........",
      "...........",
      "....NccN...",
@@ -126391,7 +126520,22 @@
      }
     ],
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "2,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "SLATEPORT_CITY:nature_house"
+      }
+     }
+    }
    },
    "tent": {
     "art": [
@@ -127724,7 +127868,7 @@
      "cccccccccccccc",
      "cccccccccccccc",
      "....cccNcc....",
-     "....cccmcc....",
+     "..N.cccmcc....",
      "...........N..",
      "..............",
      "c<......N..cc.",
@@ -127749,6 +127893,63 @@
     },
     "people": [
      "Heal",
+     [
+      {
+       "text": "Bard",
+       "action": "EVENT",
+       "condition": [
+        "world:mauville_man:bard"
+       ],
+       "event": {
+        "world": "mauville_man",
+        "who": "bard"
+       }
+      },
+      {
+       "text": "Hipster",
+       "action": "EVENT",
+       "condition": [
+        "world:mauville_man:hipster"
+       ],
+       "event": {
+        "world": "mauville_man",
+        "who": "hipster"
+       }
+      },
+      {
+       "text": "Trader",
+       "action": "EVENT",
+       "condition": [
+        "world:mauville_man:trader"
+       ],
+       "event": {
+        "world": "mauville_man",
+        "who": "trader"
+       }
+      },
+      {
+       "text": "Storyteller",
+       "action": "EVENT",
+       "condition": [
+        "world:mauville_man:storyteller"
+       ],
+       "event": {
+        "world": "mauville_man",
+        "who": "storyteller"
+       }
+      },
+      {
+       "text": "Giddy",
+       "action": "EVENT",
+       "condition": [
+        "world:mauville_man:giddy"
+       ],
+       "event": {
+        "world": "mauville_man",
+        "who": "giddy"
+       }
+      }
+     ],
      {
       "text": "Ace Trainer",
       "action": "EVENT",
@@ -128442,7 +128643,7 @@
    "rock_smash_house": {
     "art": [
      "ccccccccccc",
-     "ccccccccccc",
+     "cc!cccccccc",
      "...........",
      "...........",
      "....Ncc....",
@@ -128498,7 +128699,22 @@
      }
     ],
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "2,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "MAUVILLE_CITY:rock_smash_house"
+      }
+     }
+    }
    },
    "game_corner": {
     "art": [
@@ -129955,7 +130171,7 @@
    "friend_house": {
     "art": [
      "ccccccccccc",
-     "ccccccccccc",
+     "cc!cccccccc",
      "...........",
      "...........",
      "...NNcc....",
@@ -130023,7 +130239,22 @@
      }
     ],
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "2,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "VERDANTURF_TOWN:friend_house"
+      }
+     }
+    }
    },
    "league_house": {
     "art": [
@@ -130375,7 +130606,8 @@
    "<": "HOENN_ROUTE_113",
    "^": "HOENN_ROUTE_112",
    "n": "HOENN_DESERT_RUINS",
-   ">": "HOENN_MIRAGE_TOWER"
+   ">": "HOENN_MIRAGE_TOWER",
+   "C": "HOENN_TRAINER_HILL"
   },
   "buildings": {
    "A": "house",
@@ -131152,7 +131384,7 @@
    "rest_house": {
     "art": [
      "cccccccccc",
-     "cccccccccc",
+     "ccccc!cccc",
      "..........",
      "....ccN...",
      "....cc....",
@@ -131195,7 +131427,22 @@
      }
     },
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "5,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "HOENN_ROUTE_111:rest_house"
+      }
+     }
+    }
    }
   },
   "inside": {
@@ -132570,7 +132817,7 @@
    "cozmo_house": {
     "art": [
      "cccccccccc",
-     "cccccccccc",
+     "cNcccccccc",
      "........cc",
      "..........",
      "..cc..N...",
@@ -132595,6 +132842,13 @@
      "_buildings_in_picture": true
     },
     "people": [
+     {
+      "text": "Meteorite",
+      "action": "EVENT",
+      "event": {
+       "world": "meteorite"
+      }
+     },
      [
       "Professor Cozmo",
       "Talk to Cozmo"
@@ -132647,7 +132901,7 @@
    "reminder_house": {
     "art": [
      "ccccccccccc",
-     "ccccccccccc",
+     "cc!cccccccc",
      "...........",
      "...........",
      "....Ncc....",
@@ -132694,7 +132948,22 @@
      }
     ],
     "theme": "room",
-    "title": "Move Reminder's house"
+    "title": "Move Reminder's house",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "2,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "FALLARBOR_TOWN:reminder_house"
+      }
+     }
+    }
    },
    "tent": {
     "art": [
@@ -133138,7 +133407,7 @@
    "fossil_house": {
     "art": [
      "cccccccccc",
-     "cccc<ccccc",
+     "cccc<cccc!",
      "...N...cc.",
      ".....cc...",
      ".cc.......",
@@ -133186,7 +133455,22 @@
      }
     ],
     "theme": "room",
-    "title": "Fossil Maniac's house"
+    "title": "Fossil Maniac's house",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "9,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "HOENN_ROUTE_114:fossil_house"
+      }
+     }
+    }
    },
    "fossil_tunnel": {
     "art": [
@@ -135889,7 +136173,7 @@
    "egg_house": {
     "art": [
      "cccccccccc",
-     "cccccccccc",
+     "ccccc!cccc",
      "..........",
      "..N.cc....",
      "....cc..N.",
@@ -135964,7 +136248,22 @@
      }
     },
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "5,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "LAVARIDGE_TOWN:egg_house"
+      }
+     }
+    }
    }
   },
   "hidden": {
@@ -138140,7 +138439,7 @@
    "hidden_power_house": {
     "art": [
      "cccccccc",
-     "cccccccc",
+     "cccccc!c",
      ".cccc...",
      "..Ncc.N.",
      "........",
@@ -138205,7 +138504,22 @@
      }
     ],
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "6,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "FORTREE_CITY_UPPER:hidden_power_house"
+      }
+     }
+    }
    },
    "dex_house": {
     "art": [
@@ -138285,7 +138599,7 @@
    "wingull_house": {
     "art": [
      "cccccccc",
-     "cccccccc",
+     "cccccc!c",
      ".cccc...",
      ".NNcc...",
      "......N.",
@@ -138360,7 +138674,22 @@
      }
     ],
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "6,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "FORTREE_CITY_UPPER:wingull_house"
+      }
+     }
+    }
    },
    "nature_house": {
     "art": [
@@ -141711,7 +142040,7 @@
    "motel": {
     "art": [
      "cccccccccccc",
-     "cc<ccccccccc",
+     "cc<ccccccc!c",
      "............",
      "..........N.",
      "..cc....cc..",
@@ -141769,7 +142098,22 @@
      }
     ],
     "theme": "room",
-    "title": "Cove Lily Motel"
+    "title": "Cove Lily Motel",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "10,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "LILYCOVE_CITY:motel"
+      }
+     }
+    }
    },
    "motel_2": {
     "art": [
@@ -141928,7 +142272,7 @@
    "pokeblock_house": {
     "art": [
      "ccccccccccc",
-     "ccccccccccc",
+     "cc!cccccccc",
      "...........",
      "..N........",
      ".N.N.ccN...",
@@ -142063,12 +142407,27 @@
      }
     ],
     "theme": "room",
-    "title": "Pokéblock Master's house"
+    "title": "Pokéblock Master's house",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "2,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "LILYCOVE_CITY:pokeblock_house"
+      }
+     }
+    }
    },
    "move_deleter": {
     "art": [
      "ccccccccccc",
-     "ccccccccccc",
+     "cc!cccccccc",
      "...........",
      "...........",
      "....Ncc....",
@@ -142125,12 +142484,27 @@
      }
     ],
     "theme": "room",
-    "title": "Move Deleter's house"
+    "title": "Move Deleter's house",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "2,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "LILYCOVE_CITY:move_deleter"
+      }
+     }
+    }
    },
    "fan_club": {
     "art": [
      "cccccccccccc",
-     "cccccccccccc",
+     "cccccccc!ccc",
      "............",
      "....cccc....",
      "....cccc....",
@@ -142296,7 +142670,22 @@
      }
     ],
     "theme": "room",
-    "title": "Pokémon Trainer Fan Club"
+    "title": "Pokémon Trainer Fan Club",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "8,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "LILYCOVE_CITY:fan_club"
+      }
+     }
+    }
    },
    "house_kecleon": {
     "art": [
@@ -144926,7 +145315,7 @@
    "berry_master": {
     "art": [
      "ccccccccccc",
-     "ccccccccccc",
+     "cc!cccccccc",
      "...........",
      "...........",
      "....NccN...",
@@ -144978,7 +145367,22 @@
      }
     ],
     "theme": "room",
-    "title": "Berry Master's house"
+    "title": "Berry Master's house",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "2,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "HOENN_ROUTE_123:berry_master"
+      }
+     }
+    }
    }
   },
   "inside": {
@@ -146519,7 +146923,7 @@
    "block_house": {
     "art": [
      "ccccccccccc",
-     "ccccccccccc",
+     "cc!cccccccc",
      "...........",
      "...N.......",
      ".....ccN...",
@@ -146592,7 +146996,22 @@
      }
     ],
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "2,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "MOSSDEEP_CITY:block_house"
+      }
+     }
+    }
    },
    "wingull_house": {
     "art": [
@@ -146986,7 +147405,7 @@
    "rod_house": {
     "art": [
      "ccccccccccc",
-     "ccccccccccc",
+     "cc!cccccccc",
      "...........",
      "...........",
      "....Ncc....",
@@ -147055,7 +147474,22 @@
      }
     ],
     "theme": "room",
-    "title": "Fisherman's house"
+    "title": "Fisherman's house",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "2,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "MOSSDEEP_CITY:rod_house"
+      }
+     }
+    }
    },
    "steven": {
     "art": [
@@ -153687,7 +154121,7 @@
    "friend_house": {
     "art": [
      "cccccccccc",
-     "cccccccccc",
+     "ccccccc!cc",
      "..........",
      "c.........",
      "c...cc....",
@@ -153774,7 +154208,22 @@
      }
     ],
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "7,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "PACIFIDLOG_TOWN:friend_house"
+      }
+     }
+    }
    },
    "trade_house": {
     "art": [
@@ -153864,7 +154313,7 @@
    "sky_house": {
     "art": [
      "cccccccccc",
-     "cccccccccc",
+     "ccccccc!cc",
      "..........",
      "c.........",
      "c..Ncc.N..",
@@ -153954,7 +154403,22 @@
      }
     ],
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "7,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "PACIFIDLOG_TOWN:sky_house"
+      }
+     }
+    }
    },
    "mirage_house": {
     "art": [
@@ -154802,7 +155266,7 @@
    "brick_house": {
     "art": [
      "cccccccc",
-     "cccccccc",
+     "ccccccc!",
      "........",
      "..Ncc...",
      "..Ncc...",
@@ -154862,7 +155326,22 @@
      }
     },
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "7,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "SOOTOPOLIS_CITY:brick_house"
+      }
+     }
+    }
    },
    "orb_house": {
     "art": [
@@ -154974,7 +155453,7 @@
    "ruin_house": {
     "art": [
      "cccccccc",
-     "cccccccc",
+     "ccccccc!",
      ".....N..",
      "..Ncc...",
      "..Ncc...",
@@ -155040,7 +155519,22 @@
      }
     },
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "7,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "SOOTOPOLIS_CITY:ruin_house"
+      }
+     }
+    }
    },
    "lab_house": {
     "art": [
@@ -155159,7 +155653,7 @@
    "crater_house": {
     "art": [
      "cccccccc",
-     "cccccccc",
+     "ccccccc!",
      "........",
      "...ccN..",
      ".N.cc...",
@@ -155216,7 +155710,22 @@
      }
     },
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "7,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "SOOTOPOLIS_CITY:crater_house"
+      }
+     }
+    }
    },
    "size_house": {
     "art": [
@@ -155307,7 +155816,7 @@
    "old_trainer": {
     "art": [
      "ccccccccccc",
-     "ccmcmcccccc",
+     "ccmcmcc!ccc",
      "..ccc......",
      ".........N.",
      "......Ncc..",
@@ -155379,7 +155888,22 @@
      }
     ],
     "theme": "room",
-    "title": "House"
+    "title": "House",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "7,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "SOOTOPOLIS_CITY:old_trainer"
+      }
+     }
+    }
    },
    "gym": {
     "art": [
@@ -168352,7 +168876,7 @@
     "art": [
      "ccccccccc",
      "ccccccccc",
-     "ccccccccc",
+     "cccc!cccc",
      ".........",
      "..N......",
      ".........",
@@ -168386,13 +168910,28 @@
      }
     },
     "theme": "room",
-    "title": "Battle Frontier Lounge"
+    "title": "Battle Frontier Lounge",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "4,2": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "HOENN_BATTLE_FRONTIER:lounge_trade"
+      }
+     }
+    }
    },
    "lounge_tutors": {
     "art": [
      "ccccccccc",
      "ccccccccc",
-     "ccccccccc",
+     "cccc!cccc",
      ".........",
      ".........",
      "..N...N..",
@@ -168431,13 +168970,28 @@
      }
     },
     "theme": "room",
-    "title": "Battle Frontier Lounge"
+    "title": "Battle Frontier Lounge",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "4,2": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "HOENN_BATTLE_FRONTIER:lounge_tutors"
+      }
+     }
+    }
    },
    "lounge_bet": {
     "art": [
      "ccccccccc",
      "ccccccccc",
-     "ccccccccc",
+     "cccc!cccc",
      ".........",
      ".........",
      ".........",
@@ -168471,13 +169025,28 @@
      }
     },
     "theme": "room",
-    "title": "Battle Frontier Lounge"
+    "title": "Battle Frontier Lounge",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "4,2": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "HOENN_BATTLE_FRONTIER:lounge_bet"
+      }
+     }
+    }
    },
    "lounge_breeder": {
     "art": [
      "ccccccccc",
      "ccccccccc",
-     "ccccccccc",
+     "cccc!cccc",
      ".........",
      ".........",
      ".........",
@@ -168511,13 +169080,28 @@
      }
     },
     "theme": "room",
-    "title": "Battle Frontier Lounge"
+    "title": "Battle Frontier Lounge",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "4,2": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "HOENN_BATTLE_FRONTIER:lounge_breeder"
+      }
+     }
+    }
    },
    "lounge_whisper": {
     "art": [
      "ccccccccc",
      "ccccccccc",
-     "ccccccccc",
+     "cccc!cccc",
      ".........",
      ".........",
      "....N....",
@@ -168555,12 +169139,27 @@
      }
     },
     "theme": "room",
-    "title": "Battle Frontier Lounge"
+    "title": "Battle Frontier Lounge",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "4,2": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "HOENN_BATTLE_FRONTIER:lounge_whisper"
+      }
+     }
+    }
    },
    "lounge_news": {
     "art": [
      "ccccccccccccc",
-     "ccccccccccccc",
+     "cccccc!cccccc",
      ".ccccc.ccccc.",
      ".............",
      "......c.N....",
@@ -168607,7 +169206,22 @@
      }
     ],
     "theme": "room",
-    "title": "Battle Frontier Lounge"
+    "title": "Battle Frontier Lounge",
+    "signs": [
+     [
+      "It's a TV."
+     ]
+    ],
+    "sign_events": {
+     "6,1": {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "hoenn_tv",
+       "tv": "HOENN_BATTLE_FRONTIER:lounge_news"
+      }
+     }
+    }
    },
    "maison": {
     "art": [
@@ -173140,7 +173754,7 @@
   "art": [
    "~~~~~~~~~~~~~~~~~~~~~~",
    "~~~~~~~ssssssss~~~~~~~",
-   "~~~~~ss..........ss~~~",
+   "~~~~~ss.....N....ss~~~",
    "~~~~s...N.N.N.N.N..s~~",
    "~~~s...............s~~",
    "~~s...0..\"\"\"\"..r...s~~",
@@ -173160,6 +173774,7 @@
   "exits": {},
   "buildings": {},
   "people": [
+   "SEEK HOOPA",
    "SEEK ARTICUNO",
    "SEEK ZAPDOS",
    "SEEK MOLTRES",
@@ -182805,7 +183420,7 @@
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTieeeeeeiiiiiTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTieeeeeekkkkiTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTieeeNeekkkkiTTTTTTTTT",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTiiiiiiiiiiiiiiiiiiieeeeeeAAAAiTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTiiiiiiiiiiiiiiiiiiieeeeNeAAAAiTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTiiiiiiiiiiiiiiiiiiileeeelAAAAiTTTTTTTTT",
    "TTTTTTTiiiiiiiiiiiiiiiiiiikkeeeeCCCCCCCCCeeeeeee!eAAAAiTTTTTTTTT",
    "TTTTTTTiiiiiiiiiiiiiiiiiiikkeeeeCCCCCCCCCeeeaaaaaeAAAAiTTTTTTTTT",
@@ -184630,6 +185245,23 @@
   },
   "people": [
    "Repel Team Galactic",
+   {
+    "text": "Jubilife TV man",
+    "action": "EVENT",
+    "condition": [
+     "galactic_jubilife_cleared",
+     "not:sc_case_given"
+    ],
+    "event": {
+     "world": "accessories",
+     "fashion_case": true,
+     "flag": "sc_case_given",
+     "lines": [
+      "TV man: What a battle! I'm from Jubilife TV, and that was smashing!",
+      "TV man: Please take this Fashion Case. Dress up your Pokemon for Contests!"
+     ]
+    }
+   },
    {
     "text": "Clown  ",
     "action": "EVENT",
@@ -190869,7 +191501,7 @@
      "c......^cccccc<.....zc",
      "c.......cccccc.......c",
      "c....................c",
-     "c..N.................c",
+     "c..N........N........c",
      "c....................c",
      "cccc..cccccccccccccccc",
      "cccc..cccccccccccccccc",
@@ -191309,6 +191941,20 @@
       "event": {
        "lines": [
         "The fitting room is at the back. Get a dreamy photo when you're done!"
+       ]
+      }
+     },
+     {
+      "text": "TV producer",
+      "action": "EVENT",
+      "color": "GOLD",
+      "condition": "not:sc_mask_jubilife",
+      "event": {
+       "world": "accessories",
+       "mask": "jubilife",
+       "flag": "sc_mask_jubilife",
+       "lines": [
+        "Producer: Your Pokemon has star power! A gift for a future star!"
        ]
       }
      },
@@ -206384,7 +207030,7 @@
      "ccccccccccccccccc",
      "czzzz......mcmmmc",
      "ccccc.......ccN.c",
-     "czzzz.......cc..c",
+     "czzzz.......cc.Nc",
      "c......cmcc.....c",
      "c......cccz.....c",
      "c.............N.c",
@@ -206759,6 +207405,17 @@
     },
     "people": [
      "Flower Shop",
+     {
+      "text": "Accessory clerk",
+      "action": "EVENT",
+      "event": {
+       "world": "accessories",
+       "flower": true,
+       "lines": [
+        "Clerk: Hello! Would you like to trade Berries for Accessories?"
+       ]
+      }
+     },
      [
       {
        "text": "Florist",
@@ -217458,7 +218115,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Treats raise your Pokemon's condition, and the Judges look at that first!"
+        "Poffins raise your Pokemon's condition. The Judges look at that first!"
        ]
       }
      },
@@ -217467,7 +218124,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "A Contest has two parts: the Judges size up your Pokemon's condition, then it makes five appeals! Dohoho!"
+        "In Acting, pick a move and a Judge. Pick a Judge nobody else picked for the most hearts! Dohoho!"
        ]
       }
      },
@@ -218372,7 +219029,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "The first round is condition. Feed your Pokemon treats that suit the contest!"
+        "The Visual round is condition. Feed your Pokemon Poffins that suit the contest!"
        ]
       }
      },
@@ -218381,7 +219038,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Five appeals in the second round. Use the same move twice in a row and the Judges get bored!"
+        "Four performances in Acting. Most moves can't be used two turns running!"
        ]
       }
      },
@@ -218390,7 +219047,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Answer the Judges' sums quickly and your appeal shines even brighter."
+        "Fill a Judge's five Voltage stars and you get a big bonus. Dexter gives the most!"
        ]
       }
      },
@@ -225235,7 +225892,7 @@
      "ccc......c..cccc..cccccc....................ccc...c...cc.......c",
      "ccc......c..c..c..cccccc....................ccc...cc.ccc.......c",
      "ccc......c..c..c..cc..c........c............ccc........c.......c",
-     "ccc......c..cccc..ccc.........cccc..........cccNN......c.......c",
+     "ccc......c..cccc..ccc.........cccc..........cccNN....N.c.......c",
      "ccc......c...c....ccc.........cccc..........ccc........c.......c",
      "ccc......c........cc........................ccc...c..c.ccccccccc",
      "ccc......c......NN..........................ccccccc..ccccccccccc",
@@ -225374,6 +226031,17 @@
       "event": {
        "lines": [
         "Clefairy is holding something shiny in its hands..."
+       ]
+      }
+     },
+     {
+      "text": "Amity man",
+      "action": "EVENT",
+      "event": {
+       "world": "accessories",
+       "amity_man": true,
+       "lines": [
+        "Man: My Pokemon and I walk here every day. It finds all sorts!"
        ]
       }
      },
@@ -231163,7 +231831,7 @@
      "c......>cccc^..mNccc.c",
      "c.N....cccccc..ccccc.c",
      "c....................c",
-     "cc..N............N..cc",
+     "cc..N.N..........N..cc",
      "cz........v.........zc",
      "cccccccccccccccccccccc"
     ],
@@ -231271,6 +231939,19 @@
        "flag": "got_honey_veilstone_dept",
        "done": [
         "Spread Honey on a tree, then come back later. Who knows what you'll find!"
+       ]
+      }
+     },
+     {
+      "text": "Mask maker",
+      "action": "EVENT",
+      "condition": "not:sc_mask_veilstone",
+      "event": {
+       "world": "accessories",
+       "mask": "veilstone",
+       "flag": "sc_mask_veilstone",
+       "lines": [
+        "Mask maker: I made an Accessory based on a Trainer's Pokemon. Want one?"
        ]
       }
      },
@@ -234188,7 +234869,7 @@
      "c..N..mmmmc",
      "c.........c",
      "c..mm.....c",
-     "c..mm..N..c",
+     "c..mmN.N..c",
      "c.........c",
      "c...v.....c",
      "ccccccccccc"
@@ -234349,6 +235030,17 @@
       "event": {
        "lines": [
         "My sister's boyfriend is the Scarf Guy in Pastoria. Their Pokemon carry Mail back and forth."
+       ]
+      }
+     },
+     {
+      "text": "Massage Girl",
+      "action": "EVENT",
+      "event": {
+       "world": "accessories",
+       "massage": true,
+       "lines": [
+        "Massage Girl: Your Pokemon looks a little tired. A massage?"
        ]
       }
      },
@@ -238960,7 +239652,7 @@
    "TTTTTTTTTTTTTTTTTTTTTTTBBBBff...N..............N......TTTTTT....",
    "TTTTTTTTTTTTTTTTTTTTTTTBDBBff.jjTT....................TTTTTT....",
    "TTTTTTTTTTTTTTTT...fff.....ff................ffKCCC.TTTTTTTTTTTT",
-   "TTTTTTTTTTTTTTTT.fffff......ff...............ffKCCC.TTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTT.fffff.N....ff...............ffKCCC.TTTTTTTTTTTT",
    "TTTTTTTTTTTTTTTT.ff............N......N....TTTTTCCC...TTTTTTTTTT",
    "TTTTTTTTTTTTTTTT...................ff......TTTTTDCC...TTTTTTTTTT",
    "TTTTTTTTTTTTTTTT..................ff................ffTTTTTTTTTT",
@@ -245912,6 +246604,19 @@
     "event": {
      "lines": [
       "I came to see the Great Marsh. My hotel is by the lake."
+     ]
+    }
+   },
+   {
+    "text": "Parasol Lady",
+    "action": "EVENT",
+    "condition": "not:sc_mask_pastoria",
+    "event": {
+     "world": "accessories",
+     "mask": "pastoria",
+     "flag": "sc_mask_pastoria",
+     "lines": [
+      "Parasol Lady: That partner of yours is lovely. Here, a mask to match a friend of it!"
      ]
     }
    },
@@ -283063,7 +283768,7 @@
    "TTTTTTTTTTTTTTTTTTTTTTTTTTccccccccccccccccccccccccccccccccccccTTTTTTcccc\"\"\"\"cc",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTccccccccccccccccccccccccccccccccccccTTTTTTcccc\"\"\"\"cc",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTcc............TTTTTTTT\"\"\"\"\"\"\"\"....ccccTTcccc\"\"\"\"\"\"cc",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTcc.N..........TTTTTTTT\"\"\"\"\"\"\"\"....ccccTTcccc\"\"\"\"\"\"cc",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTcc.N....N.....TTTTTTTT\"\"\"\"\"\"\"\"....ccccTTcccc\"\"\"\"\"\"cc",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTcc....\"\"\"\"........TTTT\"\"\"\"\"\"\"\"......cccccc..\"\"\"\"\"\"cc",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTcc....\"\"\"\"....==..TTTT\"\"\"\"\"\"\"\"......cccccc..\"\"\"\"\"\"cc",
    "cccccccccccccccccccccccccccc...Ncccc\"\"..===.TTTTTT\"\"\"\"............N...\"\"\"\"\"\"cc",
@@ -287063,6 +287768,31 @@
     }
    },
    "PARALYZE HEAL",
+   [
+    {
+     "text": "Berry collector",
+     "action": "EVENT",
+     "condition": "not:sc_got_big_tree",
+     "event": {
+      "world": "accessories",
+      "give": "Big Tree",
+      "flag": "sc_got_big_tree",
+      "lines": [
+       "Collector: Oh, are you collecting Accessories? I've got something for you."
+      ]
+     }
+    },
+    {
+     "text": "Berry collector",
+     "action": "EVENT",
+     "condition": "sc_got_big_tree",
+     "event": {
+      "lines": [
+       "Collector: I trade Berries for Accessories in Floaroma Town. What to wear, what to wear..."
+      ]
+     }
+    }
+   ],
    {
     "text": "Galactic Grunt",
     "action": "EVENT",
@@ -287835,24 +288565,43 @@
        ]
       }
      },
-     {
-      "text": "Gardener girl",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Through Mt. Coronet, you'll reach Hearthome City. You should dress your Pokemon up for Contests!",
-        "Oh, and take this. Berries love it.",
-        "You received a Damp Mulch!"
-       ],
-       "gift_item": {
-        "DAMP_MULCH": 1
+     [
+      {
+       "text": "Gardener girl",
+       "action": "EVENT",
+       "condition": "not:sc_got_flag",
+       "event": {
+        "world": "accessories",
+        "give": "Flag",
+        "flag": "sc_got_flag",
+        "lines": [
+         "Gardener girl: What's a Bicycle without one of these? A Flag! It's a Pokemon Accessory.",
+         "Through Mt. Coronet, you'll reach Hearthome City. You should dress your Pokemon up for Contests!",
+         "Oh, and take this. Berries love it.",
+         "You received a Damp Mulch!"
+        ]
+       }
+      },
+      {
+       "text": "Gardener girl",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Through Mt. Coronet, you'll reach Hearthome City. You should dress your Pokemon up for Contests!",
+         "Oh, and take this. Berries love it.",
+         "You received a Damp Mulch!"
+        ],
+        "gift_item": {
+         "DAMP_MULCH": 1
+        },
+        "flag": "got_damp_mulch_r206_gate",
+        "done": [
+         "Damp Mulch keeps the soil wet, so your Berries stay moist longer."
+        ]
        },
-       "flag": "got_damp_mulch_r206_gate",
-       "done": [
-        "Damp Mulch keeps the soil wet, so your Berries stay moist longer."
-       ]
+       "condition": "sc_got_flag"
       }
-     }
+     ]
     ],
     "title": "Cycling Road Gate",
     "land": {
@@ -357061,7 +357810,7 @@
          130
         ],
         "levels": [
-         42,
+         45,
          54,
          54,
          54,
@@ -362517,10 +363266,10 @@
          68
         ],
         "levels": [
-         42,
-         50,
-         49,
-         50
+         45,
+         51,
+         51,
+         51
         ],
         "team_moves": [
          [
@@ -362573,10 +363322,10 @@
            68
           ],
           "levels": [
-           49,
-           50,
-           49,
-           50
+           51,
+           51,
+           51,
+           51
           ],
           "team_moves": [
            [
@@ -364608,6 +365357,10 @@
        ]
       ],
       "stay": true,
+      "look": [
+       30,
+       81
+      ],
       "lines": [
        "Girl: Stop following me! No pictures!"
       ]
@@ -371285,12 +372038,12 @@
             282
            ],
            "levels": [
-            51,
-            51,
-            51,
-            51,
-            51,
-            51
+            52,
+            52,
+            52,
+            52,
+            52,
+            52
            ],
            "team_moves": [
             [
@@ -371357,12 +372110,12 @@
             235
            ],
            "levels": [
-            51,
-            51,
-            51,
-            51,
-            51,
-            51
+            52,
+            52,
+            52,
+            52,
+            52,
+            52
            ],
            "team_moves": [
             [
@@ -371426,12 +372179,12 @@
             12
            ],
            "levels": [
-            51,
-            51,
-            51,
-            51,
-            51,
-            51
+            52,
+            52,
+            52,
+            52,
+            52,
+            52
            ],
            "team_moves": [
             [
@@ -371456,7 +372209,7 @@
              "CONFUSE-RAY",
              "ICE-PUNCH",
              "FIRE-PUNCH",
-             "SNORE"
+             "PSYCHIC"
             ],
             [
              "THUNDER-WAVE",
@@ -371498,12 +372251,12 @@
             154
            ],
            "levels": [
-            51,
-            51,
-            51,
-            51,
-            51,
-            51
+            52,
+            52,
+            52,
+            52,
+            52,
+            52
            ],
            "team_moves": [
             [
@@ -371577,19 +372330,19 @@
             51
            ],
            "levels": [
-            51,
-            51,
-            51,
-            51,
-            51,
-            51
+            52,
+            52,
+            52,
+            52,
+            52,
+            52
            ],
            "team_moves": [
             [
              "CRUNCH",
              "PROTECT",
-             "SANDSTORM",
-             "THRASH"
+             "HYPER-BEAM",
+             "SANDSTORM"
             ],
             [
              "AERIAL-ACE",
@@ -371649,12 +372402,12 @@
             131
            ],
            "levels": [
-            51,
-            51,
-            51,
-            51,
-            51,
-            51
+            52,
+            52,
+            52,
+            52,
+            52,
+            52
            ],
            "team_moves": [
             [
@@ -371685,7 +372438,7 @@
              "BRICK-BREAK",
              "ENDURE",
              "GUILLOTINE",
-             "SUBMISSION"
+             "SUPERPOWER"
             ],
             [
              "ICE-BEAM",
@@ -371721,12 +372474,12 @@
             78
            ],
            "levels": [
-            51,
-            51,
-            51,
-            51,
-            51,
-            51
+            52,
+            52,
+            52,
+            52,
+            52,
+            52
            ],
            "team_moves": [
             [
@@ -371790,12 +372543,12 @@
             378
            ],
            "levels": [
-            51,
-            51,
-            51,
-            51,
-            51,
-            51
+            52,
+            52,
+            52,
+            52,
+            52,
+            52
            ],
            "team_moves": [
             [
@@ -371869,12 +372622,12 @@
             31
            ],
            "levels": [
-            51,
-            51,
-            51,
-            51,
-            51,
-            51
+            52,
+            52,
+            52,
+            52,
+            52,
+            52
            ],
            "team_moves": [
             [
@@ -371941,12 +372694,12 @@
             348
            ],
            "levels": [
-            51,
-            51,
-            51,
-            51,
-            51,
-            51
+            52,
+            52,
+            52,
+            52,
+            52,
+            52
            ],
            "team_moves": [
             [
@@ -371971,7 +372724,7 @@
              "LOVELY-KISS",
              "ICE-BEAM",
              "DREAM-EATER",
-             "MEAN-LOOK"
+             "PERISH-SONG"
             ],
             [
              "ICE-BEAM",
@@ -372013,12 +372766,12 @@
             57
            ],
            "levels": [
-            51,
-            51,
-            51,
-            51,
-            51,
-            51
+            52,
+            52,
+            52,
+            52,
+            52,
+            52
            ],
            "team_moves": [
             [
@@ -372085,12 +372838,12 @@
             130
            ],
            "levels": [
-            52,
-            52,
-            52,
-            52,
-            52,
-            52
+            53,
+            53,
+            53,
+            53,
+            53,
+            53
            ],
            "team_moves": [
             [
@@ -372164,12 +372917,12 @@
             133
            ],
            "levels": [
-            52,
-            52,
-            52,
-            52,
-            52,
-            52
+            53,
+            53,
+            53,
+            53,
+            53,
+            53
            ],
            "team_moves": [
             [
@@ -372236,12 +372989,12 @@
             344
            ],
            "levels": [
-            52,
-            52,
-            52,
-            52,
-            52,
-            52
+            53,
+            53,
+            53,
+            53,
+            53,
+            53
            ],
            "team_moves": [
             [
@@ -372308,12 +373061,12 @@
             214
            ],
            "levels": [
-            52,
-            52,
-            52,
-            52,
-            52,
-            52
+            53,
+            53,
+            53,
+            53,
+            53,
+            53
            ],
            "team_moves": [
             [
@@ -372379,12 +373132,12 @@
             291
            ],
            "levels": [
-            52,
-            52,
-            52,
-            52,
-            52,
-            52
+            53,
+            53,
+            53,
+            53,
+            53,
+            53
            ],
            "team_moves": [
             [
@@ -372401,9 +373154,9 @@
             ],
             [
              "RETURN",
+             "RAIN-DANCE",
              "SAFEGUARD",
-             "SLAM",
-             "AGILITY"
+             "SLAM"
             ],
             [
              "ANCIENT-POWER",
@@ -372457,12 +373210,12 @@
             106
            ],
            "levels": [
-            52,
-            52,
-            52,
-            52,
-            52,
-            52
+            53,
+            53,
+            53,
+            53,
+            53,
+            53
            ],
            "team_moves": [
             [
@@ -372530,12 +373283,12 @@
             169
            ],
            "levels": [
-            52,
-            52,
-            52,
-            52,
-            52,
-            52
+            53,
+            53,
+            53,
+            53,
+            53,
+            53
            ],
            "team_moves": [
             [
@@ -372603,12 +373356,12 @@
             45
            ],
            "levels": [
-            52,
-            52,
-            52,
-            52,
-            52,
-            52
+            53,
+            53,
+            53,
+            53,
+            53,
+            53
            ],
            "team_moves": [
             [
@@ -372969,12 +373722,12 @@
             121
            ],
            "levels": [
-            53,
-            53,
-            53,
-            53,
-            53,
-            53
+            54,
+            54,
+            54,
+            54,
+            54,
+            54
            ],
            "team_moves": [
             [
@@ -373047,12 +373800,12 @@
             214
            ],
            "levels": [
-            53,
-            53,
-            53,
-            53,
-            53,
-            53
+            54,
+            54,
+            54,
+            54,
+            54,
+            54
            ],
            "team_moves": [
             [
@@ -373119,12 +373872,12 @@
             245
            ],
            "levels": [
-            53,
-            53,
-            53,
-            53,
-            53,
-            53
+            54,
+            54,
+            54,
+            54,
+            54,
+            54
            ],
            "team_moves": [
             [
@@ -373191,12 +373944,12 @@
             131
            ],
            "levels": [
-            53,
-            53,
-            53,
-            53,
-            53,
-            53
+            54,
+            54,
+            54,
+            54,
+            54,
+            54
            ],
            "team_moves": [
             [
@@ -377752,10 +378505,10 @@
            111
           ],
           "levels": [
-           51,
-           50,
-           50,
-           50
+           52,
+           52,
+           52,
+           52
           ],
           "team_moves": [
            [
@@ -377824,10 +378577,10 @@
            277
           ],
           "levels": [
-           50,
-           50,
-           51,
-           51
+           52,
+           52,
+           52,
+           52
           ],
           "team_moves": [
            [
@@ -377976,10 +378729,10 @@
            284
           ],
           "levels": [
-           42,
-           49,
+           46,
            51,
-           49
+           52,
+           51
           ],
           "team_moves": [
            [
@@ -377992,7 +378745,7 @@
             "REFLECT",
             "LIGHT-SCREEN",
             "SPIKES",
-            "IRON-DEFENSE"
+            "DOUBLE-EDGE"
            ],
            [
             "SILVER-WIND",
@@ -378051,10 +378804,10 @@
            202
           ],
           "levels": [
-           45,
-           50,
-           50,
-           51
+           48,
+           51,
+           52,
+           52
           ],
           "team_moves": [
            [
@@ -378131,9 +378884,9 @@
            314
           ],
           "levels": [
-           45,
-           51,
-           51
+           48,
+           52,
+           52
           ],
           "team_moves": [
            [
@@ -378199,10 +378952,10 @@
            303
           ],
           "levels": [
-           47,
-           50,
-           51,
-           51
+           49,
+           52,
+           52,
+           52
           ],
           "team_moves": [
            [
@@ -378273,10 +379026,10 @@
            55
           ],
           "levels": [
-           47,
-           51,
-           50,
-           50
+           49,
+           52,
+           52,
+           52
           ],
           "team_moves": [
            [
@@ -378362,10 +379115,10 @@
            64
           ],
           "levels": [
-           50,
+           52,
+           52,
            51,
-           49,
-           50
+           52
           ],
           "team_moves": [
            [
@@ -378433,10 +379186,10 @@
            327
           ],
           "levels": [
+           52,
+           52,
            51,
-           51,
-           49,
-           49
+           51
           ],
           "team_moves": [
            [
@@ -378459,9 +379212,9 @@
            ],
            [
             "PSYBEAM",
+            "FLAIL",
             "DOUBLE-EDGE",
-            "PSYCH-UP",
-            "UPROAR"
+            "PSYCH-UP"
            ]
           ],
           "double": true,
@@ -378508,10 +379261,10 @@
            180
           ],
           "levels": [
-           46,
            49,
-           50,
-           51
+           51,
+           52,
+           52
           ],
           "team_moves": [
            [
@@ -378617,10 +379370,10 @@
            264
           ],
           "levels": [
-           49,
-           49,
-           50,
-           51
+           51,
+           51,
+           51,
+           52
           ],
           "team_moves": [
            [
@@ -378639,7 +379392,7 @@
             "SLASH",
             "SWIFT",
             "SAND-TOMB",
-            "DIG"
+            "SWORDS-DANCE"
            ],
            [
             "FLAIL",
@@ -378690,10 +379443,10 @@
           319
          ],
          "levels": [
-          42,
-          51,
-          51,
-          50
+          45,
+          52,
+          52,
+          52
          ],
          "team_moves": [
           [
@@ -378712,13 +379465,13 @@
            "SHADOW-BALL",
            "BOUNCE",
            "PSYCH-UP",
-           "SNORE"
+           "PSYCHIC"
           ],
           [
            "WATERFALL",
            "BITE",
            "TORMENT",
-           "AGILITY"
+           "TAKE-DOWN"
           ]
          ],
          "double": true,
@@ -378745,10 +379498,10 @@
           286
          ],
          "levels": [
-          42,
-          51,
-          51,
-          50
+          45,
+          52,
+          52,
+          52
          ],
          "team_moves": [
           [
@@ -378767,7 +379520,7 @@
            "SHADOW-BALL",
            "BOUNCE",
            "PSYCH-UP",
-           "SNORE"
+           "PSYCHIC"
           ],
           [
            "GIGA-DRAIN",
@@ -378800,10 +379553,10 @@
           323
          ],
          "levels": [
-          42,
-          51,
-          51,
-          50
+          45,
+          52,
+          52,
+          52
          ],
          "team_moves": [
           [
@@ -378822,7 +379575,7 @@
            "SHADOW-BALL",
            "BOUNCE",
            "PSYCH-UP",
-           "SNORE"
+           "PSYCHIC"
           ],
           [
            "FLAMETHROWER",
@@ -378872,10 +379625,10 @@
            121
           ],
           "levels": [
+           52,
            51,
-           49,
-           50,
-           49
+           51,
+           51
           ],
           "team_moves": [
            [
@@ -379032,9 +379785,9 @@
            189
           ],
           "levels": [
-           47,
            50,
-           51
+           51,
+           52
           ],
           "team_moves": [
            [
@@ -379099,9 +379852,9 @@
            362
           ],
           "levels": [
-           47,
-           51,
-           50
+           49,
+           52,
+           52
           ],
           "team_moves": [
            [
@@ -379171,9 +379924,9 @@
            205
           ],
           "levels": [
-           47,
-           51,
-           50
+           49,
+           52,
+           52
           ],
           "team_moves": [
            [
@@ -379238,12 +379991,12 @@
            210
           ],
           "levels": [
-           45,
-           52,
-           52,
-           52,
-           52,
-           52
+           48,
+           53,
+           53,
+           53,
+           53,
+           53
           ],
           "team_moves": [
            [
@@ -379320,12 +380073,12 @@
              210
             ],
             "levels": [
-             52,
-             52,
-             52,
-             52,
-             52,
-             52
+             53,
+             53,
+             53,
+             53,
+             53,
+             53
             ],
             "team_moves": [
              [
@@ -379414,10 +380167,10 @@
            9381
           ],
           "levels": [
-           50,
+           52,
+           52,
            51,
-           49,
-           47
+           50
           ],
           "team_moves": [
            [
@@ -379489,10 +380242,10 @@
            235
           ],
           "levels": [
-           49,
            51,
-           51,
-           51
+           52,
+           52,
+           52
           ],
           "team_moves": [
            [
@@ -379572,10 +380325,10 @@
            294
           ],
           "levels": [
-           47,
-           50,
            49,
-           51
+           52,
+           51,
+           52
           ],
           "team_moves": [
            [
@@ -379593,8 +380346,8 @@
            [
             "ROCK-SMASH",
             "DIG",
-            "FLAIL",
-            "BUBBLE-BEAM"
+            "RECOVER",
+            "FLAIL"
            ],
            [
             "SWAGGER",
@@ -385388,8 +386141,8 @@
            321
           ],
           "levels": [
-           51,
-           51
+           52,
+           52
           ],
           "team_moves": [
            [
@@ -386405,10 +387158,10 @@
           319
          ],
          "levels": [
-          42,
+          45,
+          53,
           52,
-          51,
-          51
+          52
          ],
          "team_moves": [
           [
@@ -386460,10 +387213,10 @@
           286
          ],
          "levels": [
-          42,
+          45,
+          53,
           52,
-          51,
-          51
+          52
          ],
          "team_moves": [
           [
@@ -386515,10 +387268,10 @@
           323
          ],
          "levels": [
-          42,
+          45,
+          53,
           52,
-          51,
-          51
+          52
          ],
          "team_moves": [
           [
@@ -389241,9 +389994,9 @@
             357
            ],
            "levels": [
-            51,
-            51,
-            51
+            52,
+            52,
+            52
            ],
            "team_moves": [
             [
@@ -389281,9 +390034,9 @@
             297
            ],
            "levels": [
-            51,
-            51,
-            51
+            52,
+            52,
+            52
            ],
            "team_moves": [
             [
@@ -389322,10 +390075,10 @@
             166
            ],
            "levels": [
-            51,
-            51,
-            51,
-            51
+            52,
+            52,
+            52,
+            52
            ],
            "team_moves": [
             [
@@ -389371,11 +390124,11 @@
             295
            ],
            "levels": [
-            42,
-            51,
-            51,
+            45,
             52,
-            51
+            52,
+            53,
+            52
            ],
            "team_moves": [
             [
@@ -389437,11 +390190,11 @@
               295
              ],
              "levels": [
+              53,
               52,
-              51,
-              51,
               52,
-              51
+              53,
+              52
              ],
              "team_moves": [
               [
@@ -389500,9 +390253,9 @@
             189
            ],
            "levels": [
-            52,
-            52,
-            52
+            53,
+            53,
+            53
            ],
            "team_moves": [
             [
@@ -389540,9 +390293,9 @@
             225
            ],
            "levels": [
-            52,
-            52,
-            52
+            53,
+            53,
+            53
            ],
            "team_moves": [
             [
@@ -389581,10 +390334,10 @@
             264
            ],
            "levels": [
-            52,
-            52,
-            52,
-            52
+            53,
+            53,
+            53,
+            53
            ],
            "team_moves": [
             [
@@ -389630,10 +390383,10 @@
             260
            ],
            "levels": [
-            43,
-            52,
-            52,
-            52,
+            46,
+            53,
+            53,
+            53,
             53
            ],
            "team_moves": [
@@ -389690,9 +390443,9 @@
              ],
              "levels": [
               53,
-              52,
-              52,
-              52,
+              53,
+              53,
+              53,
               53
              ],
              "team_moves": [
@@ -389754,7 +390507,7 @@
            "levels": [
             53,
             53,
-            53
+            54
            ],
            "team_moves": [
             [
@@ -389793,10 +390546,10 @@
             320
            ],
            "levels": [
-            52,
-            52,
             53,
-            53
+            53,
+            53,
+            54
            ],
            "team_moves": [
             [
@@ -389840,9 +390593,9 @@
             301
            ],
            "levels": [
-            53,
-            53,
-            53
+            54,
+            54,
+            54
            ],
            "team_moves": [
             [
@@ -389882,11 +390635,11 @@
             242
            ],
            "levels": [
-            43,
+            47,
             53,
-            53,
-            53,
-            53
+            54,
+            54,
+            54
            ],
            "team_moves": [
             [
@@ -389905,7 +390658,7 @@
              "ATTRACT",
              "LEECH-SEED",
              "GIGA-DRAIN",
-             "BODY-SLAM"
+             "SAFEGUARD"
             ],
             [
              "ATTRACT",
@@ -389941,11 +390694,11 @@
               242
              ],
              "levels": [
+              54,
               53,
-              53,
-              53,
-              53,
-              53
+              54,
+              54,
+              54
              ],
              "team_moves": [
               [
@@ -389964,7 +390717,7 @@
                "ATTRACT",
                "LEECH-SEED",
                "GIGA-DRAIN",
-               "BODY-SLAM"
+               "SAFEGUARD"
               ],
               [
                "ATTRACT",
@@ -390005,10 +390758,10 @@
             313
            ],
            "levels": [
-            53,
-            53,
             54,
-            53
+            54,
+            54,
+            54
            ],
            "team_moves": [
             [
@@ -390053,10 +390806,10 @@
             305
            ],
            "levels": [
-            53,
             54,
             54,
-            53
+            54,
+            54
            ],
            "team_moves": [
             [
@@ -390100,8 +390853,8 @@
             259
            ],
            "levels": [
-            53,
-            53,
+            54,
+            54,
             54
            ],
            "team_moves": [
@@ -390142,8 +390895,8 @@
             169
            ],
            "levels": [
-            44,
-            53,
+            47,
+            54,
             54,
             54,
             54
@@ -390202,7 +390955,7 @@
              ],
              "levels": [
               54,
-              53,
+              54,
               54,
               54,
               54
@@ -390395,10 +391148,10 @@
             230
            ],
            "levels": [
-            45,
+            48,
             54,
             55,
-            53,
+            54,
             54,
             55
            ],
@@ -390462,7 +391215,7 @@
              "levels": [
               54,
               55,
-              53,
+              54,
               54,
               55
              ],
@@ -2789239,7 +2789992,7 @@
         "title": "Memories... Arven",
         "cast": [
          "sheet:pd_arven.png",
-         "icon:942"
+         "mon:942"
         ],
         "beats": [
          [
@@ -2803299,78 +2804052,16 @@
    },
    [
     {
-     "text": "Director Clavell",
+     "text": "Clive",
      "action": "EVENT",
-     "_look": "sheet:pd_clavell_scarlet.png",
+     "_look": "sheet:pd_clive_scarlet.png",
      "event": {
       "flag": "pd_clive",
-      "heal": true,
       "lines": [
-       "Clive: Hold it right there! ...Ahem. The game is up.",
-       "(He pulls off the wig and glasses - it's Director Clavell!)",
-       "Clavell: Yes, I've been watching you as Clive. And I'm the one behind Team Star. Cassiopeia - that's me!",
-       "Clavell: If you want the truth, you'll have to beat it out of me."
-      ],
-      "battle": {
-       "name": "Director Clavell",
-       "class": "BOSS",
-       "sprite": "clavell.png",
-       "team": [
-        765,
-        460,
-        855,
-        591,
-        130,
-        911
-       ],
-       "levels": [
-        60,
-        60,
-        60,
-        60,
-        60,
-        61
-       ],
-       "team_choice": {
-        "906": [
-         765,
-         460,
-         855,
-         591,
-         130,
-         911
-        ],
-        "909": [
-         765,
-         460,
-         855,
-         229,
-         591,
-         914
-        ],
-        "912": [
-         765,
-         460,
-         855,
-         130,
-         229,
-         908
-        ]
-       },
-       "is_boss_battle": true,
-       "rewards": {
-        "balls": 5
-       },
-       "dialogue": {
-        "player_won": [
-         "Clavell: Wonderful! ...And I must confess. I am not Cassiopeia.",
-         "Clavell: The real one wants to meet you - in the schoolyard, tonight."
-        ],
-        "player_lost": [
-         "Clavell: Not quite! Come back when you're ready."
-        ]
-       }
-      }
+       "Clive: You did it - all five squad bosses! Operation Starfall's nearly done.",
+       "Clive: Cassiopeia just messaged me. The big boss wants to meet you - here, in the schoolyard, after dark.",
+       "Clive: I'll be there too. I want to see how this ends."
+      ]
      },
      "_from_event": "paldea_clavell",
      "condition": [
@@ -2803384,78 +2804075,16 @@
      ]
     },
     {
-     "text": "Director Clavell",
+     "text": "Clive",
      "action": "EVENT",
-     "_look": "sheet:pd_clavell_violet.png",
+     "_look": "sheet:pd_clive_violet.png",
      "event": {
       "flag": "pd_clive",
-      "heal": true,
       "lines": [
-       "Clive: Hold it right there! ...Ahem. The game is up.",
-       "(He pulls off the wig and glasses - it's Director Clavell!)",
-       "Clavell: Yes, I've been watching you as Clive. And I'm the one behind Team Star. Cassiopeia - that's me!",
-       "Clavell: If you want the truth, you'll have to beat it out of me."
-      ],
-      "battle": {
-       "name": "Director Clavell",
-       "class": "BOSS",
-       "sprite": "clavell.png",
-       "team": [
-        765,
-        460,
-        855,
-        591,
-        130,
-        911
-       ],
-       "levels": [
-        60,
-        60,
-        60,
-        60,
-        60,
-        61
-       ],
-       "team_choice": {
-        "906": [
-         765,
-         460,
-         855,
-         591,
-         130,
-         911
-        ],
-        "909": [
-         765,
-         460,
-         855,
-         229,
-         591,
-         914
-        ],
-        "912": [
-         765,
-         460,
-         855,
-         130,
-         229,
-         908
-        ]
-       },
-       "is_boss_battle": true,
-       "rewards": {
-        "balls": 5
-       },
-       "dialogue": {
-        "player_won": [
-         "Clavell: Wonderful! ...And I must confess. I am not Cassiopeia.",
-         "Clavell: The real one wants to meet you - in the schoolyard, tonight."
-        ],
-        "player_lost": [
-         "Clavell: Not quite! Come back when you're ready."
-        ]
-       }
-      }
+       "Clive: You did it - all five squad bosses! Operation Starfall's nearly done.",
+       "Clive: Cassiopeia just messaged me. The big boss wants to meet you - here, in the schoolyard, after dark.",
+       "Clive: I'll be there too. I want to see how this ends."
+      ]
      },
      "_from_event": "paldea_clavell",
      "condition": [
@@ -2803469,14 +2804098,14 @@
      ]
     },
     {
-     "text": "Director Clavell",
+     "text": "Clive",
      "action": "EVENT",
      "event": {
       "lines": [
-       "Clavell: The real Cassiopeia is waiting in the schoolyard. Go!"
+       "Clive: The schoolyard, after dark. Cassiopeia's waiting!"
       ]
      },
-     "_look": "sheet:pd_clavell_scarlet.png",
+     "_look": "sheet:pd_clive_scarlet.png",
      "condition": [
       "pd_clive",
       "not:pd_penny",
@@ -2803484,14 +2804113,14 @@
      ]
     },
     {
-     "text": "Director Clavell",
+     "text": "Clive",
      "action": "EVENT",
      "event": {
       "lines": [
-       "Clavell: The real Cassiopeia is waiting in the schoolyard. Go!"
+       "Clive: The schoolyard, after dark. Cassiopeia's waiting!"
       ]
      },
-     "_look": "sheet:pd_clavell_violet.png",
+     "_look": "sheet:pd_clive_violet.png",
      "condition": [
       "pd_clive",
       "not:pd_penny",
@@ -2803499,41 +2804128,20 @@
      ]
     }
    ],
-   [
-    {
-     "text": "Penny",
-     "action": "EVENT",
-     "_look": "sheet:pd_penny.png",
-     "event": {
-      "flag": "starfall_street_complete",
-      "lines": [
-       "Penny: Hey. I... wanted to say thanks properly. Here. It's a strong one.",
-       "Penny: If you ever need a hand - with anything - just ask. I owe you."
-      ],
-      "gift_item": {
-       "TM169": 1
-      }
-     },
-     "_from_event": "paldea_penny_tm",
-     "condition": [
-      "pd_star_office",
-      "not:starfall_street_complete"
+   {
+    "text": "Penny",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Penny: ...Over here. Come down a bit?"
      ]
     },
-    {
-     "text": "Penny",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "Penny: See you around, okay?"
-      ]
-     },
-     "_look": "sheet:pd_penny.png",
-     "condition": [
-      "starfall_street_complete"
-     ]
-    }
-   ],
+    "_look": "sheet:pd_penny.png",
+    "condition": [
+     "pd_penny_call",
+     "not:starfall_street_complete"
+    ]
+   },
    [
     {
      "text": "Penny",
@@ -2804609,15 +2805217,78 @@
        "_look": "sheet:pd_clavell_scarlet.png",
        "event": {
         "flag": "pd_star_office",
+        "heal": true,
         "lines": [
-         "Clavell: Team Star won't be expelled. The bullies are gone, and so is the old staff who ignored them.",
-         "Penny: Thanks... all of you. I'll start coming to class again. Maybe.",
-         "Clavell: And you - thank you. Operation Starfall is complete."
-        ]
+         "Clavell: Thank you. Without you, I'd never have learned what Team Star went through.",
+         "Clavell: Allow me to thank you properly - as a Trainer!"
+        ],
+        "battle": {
+         "name": "Director Clavell",
+         "class": "BOSS",
+         "sprite": "clavell.png",
+         "team": [
+          765,
+          460,
+          855,
+          591,
+          130,
+          911
+         ],
+         "levels": [
+          60,
+          60,
+          60,
+          60,
+          60,
+          61
+         ],
+         "team_choice": {
+          "906": [
+           765,
+           460,
+           855,
+           591,
+           130,
+           911
+          ],
+          "909": [
+           765,
+           460,
+           855,
+           229,
+           591,
+           914
+          ],
+          "912": [
+           765,
+           460,
+           855,
+           130,
+           229,
+           908
+          ]
+         },
+         "is_boss_battle": true,
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Clavell: Splendid! Thank you - for Team Star, and for letting an old man help.",
+           "(Penny comes in.)",
+           "Penny: Um... about the LP you got for each base. I took it from the League's system. I hacked it.",
+           "Penny: So punish me more than the others. That's only fair.",
+           "Clavell: ...I'll talk it over with Chairwoman Geeta. For now, thank you both. Operation Starfall is complete."
+          ],
+          "player_lost": [
+           "Clavell: Not quite! Come back when you're ready."
+          ]
+         }
+        }
        },
        "_from_event": "paldea_star_office",
        "condition": [
-        "pd_penny",
+        "pd_star_gather",
         "not:pd_star_office",
         "world:paldea_story:scarlet"
        ]
@@ -2804628,15 +2805299,78 @@
        "_look": "sheet:pd_clavell_violet.png",
        "event": {
         "flag": "pd_star_office",
+        "heal": true,
         "lines": [
-         "Clavell: Team Star won't be expelled. The bullies are gone, and so is the old staff who ignored them.",
-         "Penny: Thanks... all of you. I'll start coming to class again. Maybe.",
-         "Clavell: And you - thank you. Operation Starfall is complete."
-        ]
+         "Clavell: Thank you. Without you, I'd never have learned what Team Star went through.",
+         "Clavell: Allow me to thank you properly - as a Trainer!"
+        ],
+        "battle": {
+         "name": "Director Clavell",
+         "class": "BOSS",
+         "sprite": "clavell.png",
+         "team": [
+          765,
+          460,
+          855,
+          591,
+          130,
+          911
+         ],
+         "levels": [
+          60,
+          60,
+          60,
+          60,
+          60,
+          61
+         ],
+         "team_choice": {
+          "906": [
+           765,
+           460,
+           855,
+           591,
+           130,
+           911
+          ],
+          "909": [
+           765,
+           460,
+           855,
+           229,
+           591,
+           914
+          ],
+          "912": [
+           765,
+           460,
+           855,
+           130,
+           229,
+           908
+          ]
+         },
+         "is_boss_battle": true,
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Clavell: Splendid! Thank you - for Team Star, and for letting an old man help.",
+           "(Penny comes in.)",
+           "Penny: Um... about the LP you got for each base. I took it from the League's system. I hacked it.",
+           "Penny: So punish me more than the others. That's only fair.",
+           "Clavell: ...I'll talk it over with Chairwoman Geeta. For now, thank you both. Operation Starfall is complete."
+          ],
+          "player_lost": [
+           "Clavell: Not quite! Come back when you're ready."
+          ]
+         }
+        }
        },
        "_from_event": "paldea_star_office",
        "condition": [
-        "pd_penny",
+        "pd_star_gather",
         "not:pd_star_office",
         "world:paldea_story:violet"
        ]
@@ -2805586,7 +2806320,7 @@
         "lines": [
          "Penny: ...It's me. I'm Cassiopeia. I made Team Star, and I started Operation Starfall.",
          "Penny: I wanted the bullies gone and my friends safe. Then I asked you to tear it all down.",
-         "Penny: So let's finish it. My Eevee family and me - full power."
+         "Penny: Clive, record this for the bosses, okay? ...So let's finish it. My Eevee family and me - full power."
         ],
         "battle": {
          "name": "Penny",
@@ -2805623,7 +2806357,7 @@
          "dialogue": {
           "player_won": [
            "Penny: ...Yeah. You win. Operation Starfall's over.",
-           "Clavell: Then let's talk it all through in my office - all of Team Star together."
+           "Penny: Team Star's reign is over. ...Good. That's what I wanted."
           ],
           "player_lost": [
            "Penny: Not good enough. Come back and finish it."
@@ -2805642,7 +2806376,7 @@
        "action": "EVENT",
        "event": {
         "lines": [
-         "Penny: The Director wants all of us in his office."
+         "Penny: The Director wants you in his office."
         ]
        },
        "_look": "sheet:pd_penny.png",
@@ -2805727,6 +2806461,518 @@
        "(Ding-dong! \"Would {player_name} please come to the Director's Office? Thank you.\")"
       ],
       "cast": []
+     },
+     {
+      "trigger": {
+       "zone": [
+        56,
+        51,
+        62,
+        57
+       ]
+      },
+      "condition": [
+       "pd_penny",
+       "not:pd_star_gather",
+       "world:paldea_story:scarlet"
+      ],
+      "flag": "pd_star_gather",
+      "cast": [
+       {
+        "person": "Penny",
+        "path": [
+         [
+          59,
+          52
+         ]
+        ],
+        "face": "d",
+        "lines": [
+         "Penny: ...Clive? You can come out now."
+        ]
+       },
+       {
+        "sheet": "pd_clive_scarlet.png",
+        "from": [
+         67,
+         51
+        ],
+        "path": [
+         [
+          61,
+          51
+         ]
+        ],
+        "face": "d",
+        "stay": true,
+        "lines": [
+         "Clive: Got the whole battle on my phone, Penny. The bosses will see every second."
+        ]
+       },
+       {
+        "as": 0,
+        "face": "d",
+        "lines": [
+         "Penny: ...Good. There's something I never told them. About the night I left."
+        ],
+        "then": "event:paldea_star_memory"
+       },
+       {
+        "as": 1,
+        "lines": [
+         "Clive: Your friends mean the world to you, don't they?",
+         "Penny: They're my greatest treasure. ...Why?"
+        ],
+        "leave_path": [
+         [
+          61,
+          51
+         ]
+        ]
+       },
+       {
+        "sheet": "pd_clavell_scarlet.png",
+        "from": [
+         61,
+         51
+        ],
+        "path": [
+         [
+          61,
+          51
+         ]
+        ],
+        "face": "d",
+        "stay": true,
+        "lines": [
+         "(Clive pulls off his wig and glasses. It's Director Clavell!)",
+         "Clavell: Forgive the disguise. Students talk to Clive in a way they'd never talk to a director.",
+         "Clavell: And I asked a few more students to come out tonight."
+        ]
+       },
+       {
+        "sheet": "g5_giacomo.png",
+        "from": [
+         55,
+         40
+        ],
+        "path": [
+         [
+          55,
+          49
+         ]
+        ],
+        "face": "d",
+        "stay": true,
+        "lines": [
+         "Giacomo: Boss! We saw the whole battle!"
+        ]
+       },
+       {
+        "sheet": "g5_mela.png",
+        "from": [
+         57,
+         39
+        ],
+        "path": [
+         [
+          57,
+          48
+         ]
+        ],
+        "face": "d",
+        "stay": true,
+        "lines": [
+         "Mela: You could've just called us, you know."
+        ],
+        "concurrent": true
+       },
+       {
+        "sheet": "g5_atticus.png",
+        "from": [
+         59,
+         39
+        ],
+        "path": [
+         [
+          59,
+          48
+         ]
+        ],
+        "face": "d",
+        "stay": true,
+        "lines": [
+         "Atticus: Our lost star, found at last..."
+        ],
+        "concurrent": true
+       },
+       {
+        "sheet": "g5_ortega.png",
+        "from": [
+         61,
+         39
+        ],
+        "path": [
+         [
+          61,
+          48
+         ]
+        ],
+        "face": "d",
+        "stay": true,
+        "lines": [
+         "Ortega: You're Penny?! For real?!"
+        ],
+        "concurrent": true
+       },
+       {
+        "sheet": "g5_eri.png",
+        "from": [
+         63,
+         40
+        ],
+        "path": [
+         [
+          63,
+          49
+         ]
+        ],
+        "face": "d",
+        "stay": true,
+        "lines": [
+         "Eri: We never stopped waiting for you."
+        ],
+        "concurrent": true
+       },
+       {
+        "as": 0,
+        "face": "u",
+        "lines": [
+         "Penny: Giacomo... Mela... Atticus... Ortega... Eri..."
+        ]
+       },
+       {
+        "as": 5,
+        "lines": [
+         "Team Star: Hasta la vistar, Cassiopeia! And hello, Penny!"
+        ]
+       },
+       {
+        "as": 4,
+        "lines": [
+         "Clavell: I'm sorry I never saw the bullying. Team Star needn't disband - but rules were broken.",
+         "Clavell: So, as your punishment: you'll all run your old bases as Star Training Centers.",
+         "Clavell: Now, off you go. And you - come to my office, please."
+        ],
+        "leave_path": [
+         [
+          69,
+          51
+         ]
+        ]
+       },
+       {
+        "as": 5,
+        "leave_path": [
+         [
+          55,
+          40
+         ]
+        ]
+       },
+       {
+        "as": 6,
+        "leave_path": [
+         [
+          57,
+          39
+         ]
+        ]
+       },
+       {
+        "as": 7,
+        "leave_path": [
+         [
+          59,
+          39
+         ]
+        ]
+       },
+       {
+        "as": 8,
+        "leave_path": [
+         [
+          61,
+          39
+         ]
+        ]
+       },
+       {
+        "as": 9,
+        "leave_path": [
+         [
+          63,
+          40
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "trigger": {
+       "zone": [
+        56,
+        51,
+        62,
+        57
+       ]
+      },
+      "condition": [
+       "pd_penny",
+       "not:pd_star_gather",
+       "world:paldea_story:violet"
+      ],
+      "flag": "pd_star_gather",
+      "cast": [
+       {
+        "person": "Penny",
+        "path": [
+         [
+          59,
+          52
+         ]
+        ],
+        "face": "d",
+        "lines": [
+         "Penny: ...Clive? You can come out now."
+        ]
+       },
+       {
+        "sheet": "pd_clive_violet.png",
+        "from": [
+         67,
+         51
+        ],
+        "path": [
+         [
+          61,
+          51
+         ]
+        ],
+        "face": "d",
+        "stay": true,
+        "lines": [
+         "Clive: Got the whole battle on my phone, Penny. The bosses will see every second."
+        ]
+       },
+       {
+        "as": 0,
+        "face": "d",
+        "lines": [
+         "Penny: ...Good. There's something I never told them. About the night I left."
+        ],
+        "then": "event:paldea_star_memory"
+       },
+       {
+        "as": 1,
+        "lines": [
+         "Clive: Your friends mean the world to you, don't they?",
+         "Penny: They're my greatest treasure. ...Why?"
+        ],
+        "leave_path": [
+         [
+          61,
+          51
+         ]
+        ]
+       },
+       {
+        "sheet": "pd_clavell_violet.png",
+        "from": [
+         61,
+         51
+        ],
+        "path": [
+         [
+          61,
+          51
+         ]
+        ],
+        "face": "d",
+        "stay": true,
+        "lines": [
+         "(Clive pulls off his wig and glasses. It's Director Clavell!)",
+         "Clavell: Forgive the disguise. Students talk to Clive in a way they'd never talk to a director.",
+         "Clavell: And I asked a few more students to come out tonight."
+        ]
+       },
+       {
+        "sheet": "g5_giacomo.png",
+        "from": [
+         55,
+         40
+        ],
+        "path": [
+         [
+          55,
+          49
+         ]
+        ],
+        "face": "d",
+        "stay": true,
+        "lines": [
+         "Giacomo: Boss! We saw the whole battle!"
+        ]
+       },
+       {
+        "sheet": "g5_mela.png",
+        "from": [
+         57,
+         39
+        ],
+        "path": [
+         [
+          57,
+          48
+         ]
+        ],
+        "face": "d",
+        "stay": true,
+        "lines": [
+         "Mela: You could've just called us, you know."
+        ],
+        "concurrent": true
+       },
+       {
+        "sheet": "g5_atticus.png",
+        "from": [
+         59,
+         39
+        ],
+        "path": [
+         [
+          59,
+          48
+         ]
+        ],
+        "face": "d",
+        "stay": true,
+        "lines": [
+         "Atticus: Our lost star, found at last..."
+        ],
+        "concurrent": true
+       },
+       {
+        "sheet": "g5_ortega.png",
+        "from": [
+         61,
+         39
+        ],
+        "path": [
+         [
+          61,
+          48
+         ]
+        ],
+        "face": "d",
+        "stay": true,
+        "lines": [
+         "Ortega: You're Penny?! For real?!"
+        ],
+        "concurrent": true
+       },
+       {
+        "sheet": "g5_eri.png",
+        "from": [
+         63,
+         40
+        ],
+        "path": [
+         [
+          63,
+          49
+         ]
+        ],
+        "face": "d",
+        "stay": true,
+        "lines": [
+         "Eri: We never stopped waiting for you."
+        ],
+        "concurrent": true
+       },
+       {
+        "as": 0,
+        "face": "u",
+        "lines": [
+         "Penny: Giacomo... Mela... Atticus... Ortega... Eri..."
+        ]
+       },
+       {
+        "as": 5,
+        "lines": [
+         "Team Star: Hasta la vistar, Cassiopeia! And hello, Penny!"
+        ]
+       },
+       {
+        "as": 4,
+        "lines": [
+         "Clavell: I'm sorry I never saw the bullying. Team Star needn't disband - but rules were broken.",
+         "Clavell: So, as your punishment: you'll all run your old bases as Star Training Centers.",
+         "Clavell: Now, off you go. And you - come to my office, please."
+        ],
+        "leave_path": [
+         [
+          69,
+          51
+         ]
+        ]
+       },
+       {
+        "as": 5,
+        "leave_path": [
+         [
+          55,
+          40
+         ]
+        ]
+       },
+       {
+        "as": 6,
+        "leave_path": [
+         [
+          57,
+          39
+         ]
+        ]
+       },
+       {
+        "as": 7,
+        "leave_path": [
+         [
+          59,
+          39
+         ]
+        ]
+       },
+       {
+        "as": 8,
+        "leave_path": [
+         [
+          61,
+          39
+         ]
+        ]
+       },
+       {
+        "as": 9,
+        "leave_path": [
+         [
+          63,
+          40
+         ]
+        ]
+       }
+      ]
      }
     ]
    },
@@ -2806075,6 +2807321,165 @@
       ]
      }
     ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      44,
+      61,
+      50,
+      66
+     ]
+    },
+    "condition": [
+     "pd_giacomo",
+     "pd_mela",
+     "pd_atticus",
+     "pd_ortega",
+     "pd_eri",
+     "not:pd_clive",
+     "world:paldea_story:scarlet"
+    ],
+    "flag": "pd_clive_met",
+    "cast": [
+     {
+      "you": [
+       [
+        47,
+        62
+       ]
+      ],
+      "face": "u"
+     },
+     {
+      "person": "Clive",
+      "path": [
+       [
+        47,
+        60
+       ]
+      ],
+      "face": "d"
+     }
+    ],
+    "then": "event:paldea_clavell"
+   },
+   {
+    "trigger": {
+     "zone": [
+      44,
+      61,
+      50,
+      66
+     ]
+    },
+    "condition": [
+     "pd_giacomo",
+     "pd_mela",
+     "pd_atticus",
+     "pd_ortega",
+     "pd_eri",
+     "not:pd_clive",
+     "world:paldea_story:violet"
+    ],
+    "flag": "pd_clive_met",
+    "cast": [
+     {
+      "you": [
+       [
+        47,
+        62
+       ]
+      ],
+      "face": "u"
+     },
+     {
+      "person": "Clive",
+      "path": [
+       [
+        47,
+        60
+       ]
+      ],
+      "face": "d"
+     }
+    ],
+    "then": "event:paldea_clavell"
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "pd_star_office",
+     "not:pd_penny_call"
+    ],
+    "flag": "pd_penny_call",
+    "cast": [],
+    "call": [
+     "(Your phone rings. It's Penny.)",
+     "Penny: Um... hi. It's me. Got a minute? Meet me at the bottom of the school stairs - where we first met.",
+     "(The call ends.)"
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      45,
+      102,
+      49,
+      110
+     ]
+    },
+    "condition": [
+     "pd_penny_call",
+     "not:starfall_street_complete"
+    ],
+    "flag": "pd_penny_stairs",
+    "cast": [
+     {
+      "you": [
+       [
+        45,
+        102
+       ]
+      ],
+      "face": "u"
+     },
+     {
+      "person": "Penny",
+      "path": [
+       [
+        45,
+        100
+       ]
+      ],
+      "face": "d",
+      "lines": [
+       "Penny: You came. ...Hey, want to know where 'Hasta la vistar' came from?",
+       "Penny: The night we started Team Star, we wanted a goodbye nobody else had.",
+       "Penny: Someone stuck 'star' on the end of 'hasta la vista', and we laughed so hard we kept it.",
+       "Penny: Thanks - for all of it. I mean it. ...Hasta la vistar!"
+      ]
+     },
+     {
+      "as": 1,
+      "path": [
+       [
+        45,
+        93
+       ],
+       [
+        47,
+        93
+       ],
+       [
+        47,
+        86
+       ]
+      ],
+      "gone": true
+     }
+    ],
+    "then": "event:paldea_penny_tm"
    }
   ],
   "hidden": {}
@@ -2919775,6 +2921180,7 @@
       ],
       "face": "d",
       "stay": true,
+      "concurrent": true,
       "lines": [
        "Poppy: Poppy's Elite Four too! Poppy's gonna battle you, so get real strong, 'kay?"
       ]
@@ -3081844,7 +3083250,7 @@
      "ccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccc...cccccccccccccc",
-     "cccccccccccccccccc.c.cccccccccccccc",
+     "cccccccccccccccccc.:.cccccccccccccc",
      "c...cccccccc1ccccc............ccccc",
      "c....c.........................cccc",
      "c................................cc",
@@ -3082017,7 +3083423,24 @@
        ]
       ]
      }
-    }
+    },
+    "dive": 21,
+    "dive_links": [
+     {
+      "up": [
+       19,
+       3,
+       19,
+       3
+      ],
+      "down": [
+       3,
+       4,
+       3,
+       4
+      ]
+     }
+    ]
    },
    {
     "art": [
@@ -3082303,6 +3083726,51 @@
       ]
      }
     }
+   },
+   {
+    "art": [
+     "ccccccc",
+     "ccccccc",
+     "c.....c",
+     "c.....c",
+     "c..:.Nc",
+     "cc....c",
+     "ccccccc"
+    ],
+    "exits": {},
+    "links": {},
+    "parts": true,
+    "people": [
+     "SEABED CANDIES"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/29.png",
+      "at": [
+       24,
+       1
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/29.png",
+      "at": [
+       24,
+       1
+      ],
+      "size": [
+       7,
+       7
+      ]
+     }
+    ],
+    "surface": 18,
+    "indoors": true
    }
   ],
   "floor_names": [
@@ -3082326,7 +3083794,8 @@
    "Lava Cave",
    "Area 6",
    "Factory",
-   "Area 7"
+   "Area 7",
+   "Under Water"
   ],
   "figure_floors": {
    "LICK TUTOR": 0,
@@ -3082377,8 +3083846,2323 @@
    "SUDOWOODO": 20,
    "OTHER SUDOWOODO": 20,
    "LATIASITE": 20,
-   "LATIOSITE": 20
+   "LATIOSITE": 20,
+   "SEABED CANDIES": 21
   },
   "theme": "tunnel"
+ },
+ "HOENN_TRAINER_HILL": {
+  "floors": [
+   {
+    "art": [
+     "ccccccccccccccccccc",
+     "ccccccccc1ccccccccc",
+     "ccccccc.....ccccccc",
+     "ccccccc.....ccccccc",
+     "ccccccccc.ccccccccc",
+     "ccccccccc.ccccccccc",
+     "ccccccccc.mNccccccc",
+     "ccccccccc.ccccccccc",
+     "ccccccccc.ccccccccc",
+     "ccccNcccc.ccccNcccc",
+     "ccccmcccc..cccmcccc",
+     "...................",
+     "...................",
+     "...................",
+     ".....N.............",
+     ".ccc..........Nccc.",
+     ".........nn........"
+    ],
+    "exits": {
+     "n": "HOENN_ROUTE_111"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/26_60.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Receptionist",
+      "action": "EVENT",
+      "event": {
+       "world": "trainer_hill",
+       "th": "desk"
+      }
+     },
+     {
+      "text": "Nurse",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! We'll restore your Pokémon to full health.",
+        "Your Pokémon are fighting fit. Good luck on the Hill!"
+       ],
+       "heal": true
+      }
+     },
+     {
+      "text": "Clerk",
+      "action": "EVENT",
+      "event": {
+       "world": "trainer_hill",
+       "th": "mart"
+      }
+     },
+     {
+      "text": "Time Board fan",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "See the Time Board? My friends and I race to see who reaches the roof fastest."
+       ]
+      }
+     },
+     {
+      "text": "Eager Trainer",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Strong Trainers come here from all over. I'll beat every one in my way!"
+       ]
+      }
+     }
+    ],
+    "links": {
+     "9,1": [
+      1,
+      2,
+      1
+     ]
+    },
+    "moves": {
+     "11,6": {
+      "m": "face",
+      "d": "l"
+     },
+     "4,9": {
+      "m": "face",
+      "d": "d"
+     },
+     "14,9": {
+      "m": "face",
+      "d": "d"
+     },
+     "5,14": {
+      "m": "wander",
+      "d": "udlr",
+      "r": [
+       1,
+       1
+      ]
+     },
+     "14,15": {
+      "m": "wander",
+      "d": "udlr",
+      "r": [
+       1,
+       1
+      ]
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/26_60.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       19,
+       17
+      ]
+     }
+    ]
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     "..cccccccccX.c.c",
+     ".....c.......X.c",
+     "c.___c.___c.cc.c",
+     "c....c....c..c.c",
+     "cc.___c__.c__c.c",
+     "......c...c....c",
+     ".c__c__..c___ccc",
+     "....c..c.c.....c",
+     ".c__c__c.__c__.c",
+     "....c..c...c...c",
+     ".cccc__c__cc.ccc",
+     ".c.....c.......c",
+     ".c__c..c__c__..c",
+     "....c.........cc",
+     "cccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/200_61.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Hex Maniac Alaina",
+     "Triathlete Alfonso"
+    ],
+    "links": {
+     "2,1": [
+      0,
+      9,
+      1
+     ],
+     "12,1": [
+      2,
+      2,
+      1
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/200_61.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "11,6": {
+      "m": "face",
+      "d": "d",
+      "s": 1
+     },
+     "13,7": {
+      "m": "face",
+      "d": "l",
+      "s": 2
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     ".ccc..ccccccc.cc",
+     ".c..%%%.....c.cc",
+     ".c..%%%.....c.cc",
+     ".c.c%%%cccc.c.cc",
+     ".c.c..ccc...c.cc",
+     ".c.c...cc.ccc.cc",
+     ".c.c...cc...c.cc",
+     ".c.c...cccc.c.cc",
+     ".c.c...cc...c.cc",
+     ".c.c...cc.ccc.cc",
+     ".c.cX.........cc",
+     ".c.c.......ccccc",
+     "...c.......ccccc",
+     "...c.....X.ccccc",
+     "cccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/200_62.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Black Belt Theodore",
+     "Pokémon Breeder Jayden"
+    ],
+    "links": {
+     "2,1": [
+      1,
+      12,
+      1
+     ],
+     "12,1": [
+      3,
+      2,
+      1
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/200_62.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "4,16": {
+      "m": "face",
+      "d": "r",
+      "s": 5
+     },
+     "9,19": {
+      "m": "face",
+      "d": "u",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     ".ccccc....cccc.c",
+     ".c...X...X...c.c",
+     ".c...........c.c",
+     ".c46563663366c.c",
+     ".c.......c...c.c",
+     ".c64444633565c.c",
+     ".c..c........c.c",
+     ".c65336633363c.c",
+     ".c.......c...c.c",
+     ".c63644666546c.c",
+     ".c....c......c.c",
+     ".c65463363363c.c",
+     ".c.......c...c.c",
+     ".4463364665363.c",
+     ".3...........3.c"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/200_63.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Pokémon Breeder Salvadore",
+     "Pokémon Breeder Veronica"
+    ],
+    "links": {
+     "2,1": [
+      2,
+      12,
+      1
+     ],
+     "12,1": [
+      4,
+      2,
+      1
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/200_63.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "5,7": {
+      "m": "face",
+      "d": "r",
+      "s": 3
+     },
+     "9,7": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     "%%%%%ccccc.....c",
+     "c%%%%c...c.....c",
+     "c%%%%c...ccc.ccc",
+     "c%%%%c.X.c%%%%%c",
+     "c%c%%c...c%%%%%c",
+     "%%%%%c....%%%%%c",
+     "%%%%%%%...%%%%%c",
+     "c%%%%c....%%%%%c",
+     "c%%%%c...cc..c%c",
+     "%%%%%c.X.c%%%c%c",
+     "%%%c%c...c%.%.%c",
+     "c%%%%c...c%.c.%c",
+     "c%%%%c...c%.c.%c",
+     "c%%%%ccccc%%%%%c",
+     "cccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/200_64.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Psychic Keenan",
+     "Aroma Lady Kristina"
+    ],
+    "links": {
+     "2,1": [
+      3,
+      12,
+      1
+     ],
+     "12,1": [
+      17,
+      9,
+      5
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/200_64.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "7,9": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     },
+     "7,15": {
+      "m": "face",
+      "d": "u",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     "566666344444566c",
+     "5.46663546333.6c",
+     "56.666354644.56c",
+     "566.4635444.656c",
+     "566633354446656c",
+     "5666.......6656c",
+     "5666.......6656c",
+     "5636.X...X.6656c",
+     "5666.......6656c",
+     "5666.......6656c",
+     "536444653333656c",
+     "556.6666666.656c",
+     "55.446663333.56c",
+     "5.44664444444.6c",
+     "533333333333333c"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/201_61.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Gentleman Terrance",
+     "Lady Elizabeth"
+    ],
+    "links": {
+     "2,1": [
+      0,
+      9,
+      1
+     ],
+     "12,1": [
+      6,
+      2,
+      1
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/201_61.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "5,13": {
+      "m": "face",
+      "d": "r",
+      "s": 3
+     },
+     "9,13": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     "....55...55....c",
+     "...5..5.5..3...c",
+     "..5.........3..c",
+     ".3...........3.c",
+     ".3...........3.c",
+     ".3...........3.c",
+     ".3...........3.c",
+     ".3.X.......X.3.c",
+     "..3.........3..c",
+     "...3.......3...c",
+     "....3.....3....c",
+     ".....6...3.....c",
+     "......6.3......c",
+     ".......5.......c",
+     "cccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/201_62.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Parasol Lady Annabell",
+     "Collector Coleman"
+    ],
+    "links": {
+     "2,1": [
+      5,
+      12,
+      1
+     ],
+     "12,1": [
+      7,
+      2,
+      1
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/201_62.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "3,13": {
+      "m": "face",
+      "d": "r",
+      "s": 7
+     },
+     "11,13": {
+      "m": "face",
+      "d": "l",
+      "s": 7
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     "......cccX....Xc",
+     "%___________%__c",
+     "%.%%%%%%%%%.%%%c",
+     "%___________%__c",
+     "%%%.%%%%%.%%%%%c",
+     "%___________%__c",
+     "%%.%%%%.%%%%%%%c",
+     "%___________%__c",
+     "%%%%%.%%%%.%%%%c",
+     "%___________%__c",
+     "%%%%%%%%%.%%.%%c",
+     "%___________%__c",
+     "%%%%.%%%%%%%%%%c",
+     "%___________%__c",
+     "%...........%..c"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/201_63.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Rich Boy Enrique",
+     "Lady Colleen"
+    ],
+    "links": {
+     "2,1": [
+      6,
+      12,
+      1
+     ],
+     "12,1": [
+      8,
+      2,
+      1
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/201_63.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "9,6": {
+      "m": "face",
+      "d": "r",
+      "s": 4
+     },
+     "14,6": {
+      "m": "face",
+      "d": "l",
+      "s": 4
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     ".5.6.6.6.3.....c",
+     "4.c.4.c.6.X...Xc",
+     ".5.3.3.3.3.....c",
+     "c.6.c.5.c.5.3.6c",
+     ".5.6.5.4.4.3.3.c",
+     "5.c.4.c.6.c.6.cc",
+     ".3.3.6.5.3.6.3.c",
+     "c.6.c.3.c.3.c.3c",
+     ".5.6.6.3.4.6.4.c",
+     "5.c.4.c.4.c.3.cc",
+     ".3.3.4.3.3.6.5.c",
+     "c.5.c.6.c.3.c.3c",
+     ".5.3.3.4.5.6.5.c",
+     "5.c.5.c.5.c.4.cc",
+     "cccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/201_64.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Poké Fan Kimberly",
+     "Poké Fan Francisco"
+    ],
+    "links": {
+     "2,1": [
+      7,
+      12,
+      1
+     ],
+     "12,1": [
+      17,
+      9,
+      5
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/201_64.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "10,7": {
+      "m": "face",
+      "d": "r",
+      "s": 3
+     },
+     "14,7": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     ".c.cccc........c",
+     ".c.c....cccccccc",
+     ".c.cX..Xc.....cc",
+     ".c.c......ccc.cc",
+     ".c.cccccccc.c.cc",
+     "cc........c.c.cc",
+     ".c.cccccccc.c.cc",
+     ".c.c........c..c",
+     ".c.c.ccccccccc.c",
+     "...c.........c.c",
+     ".ccccccccccc.c.c",
+     "...........c.c.c",
+     ".ccccccccccc.c.c",
+     "...............c",
+     "cccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/202_61.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Pokémon Ranger Meredith",
+     "Kindler Bernard"
+    ],
+    "links": {
+     "2,1": [
+      0,
+      9,
+      1
+     ],
+     "12,1": [
+      10,
+      2,
+      1
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/202_61.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "4,8": {
+      "m": "face",
+      "d": "r",
+      "s": 2
+     },
+     "7,8": {
+      "m": "face",
+      "d": "l",
+      "s": 2
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     ".....ccccc.....c",
+     "c...c.c.c.c....c",
+     "......c.....c..c",
+     ".c.c.ccc.c.c.ccc",
+     "c.c...c.c......c",
+     "........cX...X.c",
+     ".c.ccc.cccc.cc.c",
+     "..c...c.c.....cc",
+     "........c...c..c",
+     "cc.ccc.ccc.c.c.c",
+     "..c.....c.c....c",
+     "....c.c.c......c",
+     ".ccccc.c.c.ccc.c",
+     "............c..c",
+     "cccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/202_62.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Ruin Maniac Abraham",
+     "Tuber Luc"
+    ],
+    "links": {
+     "2,1": [
+      9,
+      12,
+      1
+     ],
+     "12,1": [
+      11,
+      2,
+      1
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/202_62.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "9,11": {
+      "m": "face",
+      "d": "r",
+      "s": 3
+     },
+     "13,11": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     ".cccccccccccc.cc",
+     ".c............cc",
+     ".c.ccccccccccccc",
+     ".c............cc",
+     ".cccccccccccc.cc",
+     ".c............cc",
+     ".cccccc.cccccccc",
+     ".ccccc...ccccccc",
+     ".cccccX.Xccccccc",
+     ".ccccc...ccccccc",
+     ".cccccc.cccccccc",
+     ".c.............c",
+     ".ccccccccccccc.c",
+     "...............c",
+     "cccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/202_63.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Youngster Breyden",
+     "Tuber Aniya"
+    ],
+    "links": {
+     "2,1": [
+      10,
+      12,
+      1
+     ],
+     "12,1": [
+      12,
+      2,
+      1
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/202_63.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "6,14": {
+      "m": "face",
+      "d": "r",
+      "s": 1
+     },
+     "8,14": {
+      "m": "face",
+      "d": "l",
+      "s": 1
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     "......ccccccc..c",
+     "cccc....Xc.....c",
+     ".........c.....c",
+     ".ccccccc.c.ccccc",
+     ".c...c.....X...c",
+     ".c...c.c.c.....c",
+     ".c.c.c.c.cccc..c",
+     ".c.c.c.c.c.....c",
+     ".c.c.c.c.c.ccccc",
+     ".c.c.c.c.c.....c",
+     ".c.c.c.c.c.....c",
+     ".c.c.c.c.ccccc.c",
+     "...c...c.......c",
+     "...c...c.......c",
+     "cccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/202_64.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Bird Keeper Dane",
+     "Triathlete Stephanie"
+    ],
+    "links": {
+     "2,1": [
+      11,
+      12,
+      1
+     ],
+     "12,1": [
+      17,
+      9,
+      5
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/202_64.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "8,7": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     },
+     "11,10": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     "......c........c",
+     "..ccccc.ccccc..c",
+     "..ccccc.ccccc..c",
+     "5.ccccc.ccccc.6c",
+     ".6c.........c6.c",
+     "..cc.......cc..c",
+     "..c.X.....X.c..c",
+     "..cc.......cc..c",
+     ".6c.........c6.c",
+     "5.cc.......cc.6c",
+     "..cc.......cc..c",
+     "..cccc...cccc..c",
+     "...............c",
+     "...............c",
+     "cccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/203_61.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Cooltrainer Alfred",
+     "Psychic Edie"
+    ],
+    "links": {
+     "2,1": [
+      0,
+      9,
+      1
+     ],
+     "12,1": [
+      14,
+      2,
+      1
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/203_61.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "4,12": {
+      "m": "face",
+      "d": "r",
+      "s": 5
+     },
+     "10,12": {
+      "m": "face",
+      "d": "l",
+      "s": 5
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     ".ccccccccccccc.c",
+     ".c.............c",
+     ".c.ccccccccccccc",
+     ".c.............c",
+     ".ccccccccccccc.c",
+     ".c.............c",
+     ".c.ccccccccccccc",
+     ".c.............c",
+     ".ccccccccccccc.c",
+     ".......X.......c",
+     "...............c",
+     "...............c",
+     "...............c",
+     ".......X.......c",
+     "cccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/203_62.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Cooltrainer Roderick",
+     "Cooltrainer Alicia"
+    ],
+    "links": {
+     "2,1": [
+      13,
+      12,
+      1
+     ],
+     "12,1": [
+      15,
+      2,
+      1
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/203_62.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "7,15": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     },
+     "7,19": {
+      "m": "face",
+      "d": "u",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     "......c........c",
+     "....ccc.ccc....c",
+     "...cccc.cccc...c",
+     "..ccccc.ccccc..c",
+     "..ccccc.ccccc..c",
+     ".ccccccX.ccccc.c",
+     ".cccc.....cccc.c",
+     "......c.c.cccc.c",
+     ".cccc.....cccc.c",
+     ".ccccccX.ccccc.c",
+     "..ccccc..cccc..c",
+     "..ccccc.ccccc..c",
+     "...cccc.cccc...c",
+     "....ccc.ccc....c",
+     "......c........c"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/203_63.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Expert Terrence",
+     "Expert Carlotta"
+    ],
+    "links": {
+     "2,1": [
+      14,
+      12,
+      1
+     ],
+     "12,1": [
+      16,
+      2,
+      1
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/203_63.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "7,11": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     },
+     "7,15": {
+      "m": "face",
+      "d": "u",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     ".......c.......c",
+     ".......c.......c",
+     ".....cc.cc.....c",
+     "....c.....c....c",
+     "...cccc.cccc...c",
+     "..c.c..X..c.c..c",
+     "..c.........c..c",
+     "...............c",
+     "..c.........c..c",
+     "..c.c..X..c.c..c",
+     "...cccc.cccc...c",
+     "....c.....c....c",
+     ".....cc.cc.....c",
+     ".......c.......c",
+     ".......c.......c"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/203_64.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Pokémon Ranger Nora",
+     "Pokémon Ranger Gav"
+    ],
+    "links": {
+     "2,1": [
+      15,
+      12,
+      1
+     ],
+     "12,1": [
+      17,
+      9,
+      5
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/203_64.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "7,11": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     },
+     "7,15": {
+      "m": "face",
+      "d": "u",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc",
+     "ccccccc.c1ccccc1c.ccccccc",
+     "ccccccc....ccc....ccccccc",
+     "ccccccc.....N.....ccccccc",
+     "ccccccc...........ccccccc",
+     "ccccccc...........ccccccc",
+     "ccccccc...........ccccccc",
+     "ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/26_65.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Owner",
+      "action": "EVENT",
+      "event": {
+       "world": "trainer_hill",
+       "th": "owner"
+      }
+     }
+    ],
+    "links": {
+     "9,5": [
+      4,
+      12,
+      1
+     ],
+     "15,5": [
+      0,
+      9,
+      6
+     ]
+    },
+    "moves": {
+     "12,7": {
+      "m": "face",
+      "d": "d"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/26_65.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       25,
+       16
+      ]
+     }
+    ]
+   }
+  ],
+  "floor_names": [
+   "Lobby",
+   "Normal 1F",
+   "Normal 2F",
+   "Normal 3F",
+   "Normal 4F",
+   "Variety 1F",
+   "Variety 2F",
+   "Variety 3F",
+   "Variety 4F",
+   "Unique 1F",
+   "Unique 2F",
+   "Unique 3F",
+   "Unique 4F",
+   "Expert 1F",
+   "Expert 2F",
+   "Expert 3F",
+   "Expert 4F",
+   "Rooftop"
+  ],
+  "warp_world": "trainer_hill",
+  "theme": "indoor",
+  "figure_floors": {
+   "Hex Maniac Alaina": 1,
+   "Triathlete Alfonso": 1,
+   "Black Belt Theodore": 2,
+   "Pokémon Breeder Jayden": 2,
+   "Pokémon Breeder Salvadore": 3,
+   "Pokémon Breeder Veronica": 3,
+   "Psychic Keenan": 4,
+   "Aroma Lady Kristina": 4,
+   "Gentleman Terrance": 5,
+   "Lady Elizabeth": 5,
+   "Parasol Lady Annabell": 6,
+   "Collector Coleman": 6,
+   "Rich Boy Enrique": 7,
+   "Lady Colleen": 7,
+   "Poké Fan Kimberly": 8,
+   "Poké Fan Francisco": 8,
+   "Pokémon Ranger Meredith": 9,
+   "Kindler Bernard": 9,
+   "Ruin Maniac Abraham": 10,
+   "Tuber Luc": 10,
+   "Youngster Breyden": 11,
+   "Tuber Aniya": 11,
+   "Bird Keeper Dane": 12,
+   "Triathlete Stephanie": 12,
+   "Cooltrainer Alfred": 13,
+   "Psychic Edie": 13,
+   "Cooltrainer Roderick": 14,
+   "Cooltrainer Alicia": 14,
+   "Expert Terrence": 15,
+   "Expert Carlotta": 15,
+   "Pokémon Ranger Nora": 16,
+   "Pokémon Ranger Gav": 16
+  }
+ },
+ "HOENN_BATTLE_PYRAMID": {
+  "floors": [
+   {
+    "art": [
+     "................ccc.ccc1..ccccc.",
+     ".cc........X..c.................",
+     "..c..c...ccc..c.................",
+     "..c..c...c....c..cc.ccccc.....c.",
+     "..c..c...c....c.........c.....c.",
+     "..c..c...c..ccc.........c.......",
+     ".....cc..c..............c.......",
+     "................ccccccc.ccc.cc..",
+     "..c.......c.....................",
+     "..c..c.c.cc..c...........c.cc.c.",
+     ".cc..c.c.c..cc...........c....c.",
+     ".......c.................c......",
+     ".....c...c.....c..............c.",
+     "cccccc.ccc..c.cc.........c....c.",
+     ".......cc..cc.c..........c.cc.c.",
+     ".......c...c....................",
+     "....ccc..c.c.c.c..ccccc......cc.",
+     "..................X.......cc....",
+     ".cc.ccc.c.c.c.c.c......c.Xc..c..",
+     "................c......cccc..ccc",
+     "ccc.ccc..c.c.c.cc......c.......c",
+     "................c......c..c.....",
+     "ccc.....c.c.c.c.c......c.cc.....",
+     "..................cccc......cc..",
+     "...........c...c........c...c...",
+     ".c.......c...c...cccccc.c.c.c.c.",
+     ".c....c....c...c.c......c.c.c.c.",
+     ".c....c..c...c...c..........c.c.",
+     "ccc........c...c................",
+     "......c..c...c...c......c.c.c.c.",
+     ".cccccc....c...c.c......c.c.c.c.",
+     ".c.......c...c............c...c."
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/220_0.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Pyramid Trainer 1-3",
+     "Pyramid Trainer 1-2",
+     "Pyramid Trainer 1-1"
+    ],
+    "links": {
+     "23,0": [
+      1,
+      4,
+      20
+     ]
+    },
+    "moves": {
+     "25,18": {
+      "m": "face",
+      "d": "u",
+      "s": 3
+     },
+     "18,17": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     },
+     "11,1": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     ".............cc...ccccc.........",
+     ".cccccc...cc.....X.......cc.....",
+     ".c........c..c............c..c..",
+     ".c......ccc..cccc.....c...c..c..",
+     "...............cc.....c...c..c..",
+     ".c........c.....c.........c..c..",
+     ".c.......cc.....c.........1..cc.",
+     "............cc..ccc.cc..........",
+     "....ccc.c...c...................",
+     "........c.c.c.c..c............c.",
+     ".cc.ccc.c.c.c.c..c....c..ccc..c.",
+     "............c.c..c....c..c....c.",
+     "ccc.ccc.........ccc......c....c.",
+     ".......Xc.c.c.c.......c..c..ccc.",
+     "ccc.....c.c.c.c..cccccc..c......",
+     "..........c...c..c..............",
+     "..........c.....ccc.ccc.........",
+     "..........c..c.c.........c.cc.c.",
+     ".........cc..c.c.........c....c.",
+     "...............c.cc.cccc.c......",
+     ".............c................c.",
+     "........cccccc.c.........c....c.",
+     "...............c.........c.cc.c.",
+     "...............cccccccc.........",
+     "..c........c...c.c.c.c.c..ccccc.",
+     ".cc..c..Xc...c..................",
+     ".c..cc.....c...cc.c.c.c.c......c",
+     ".........c...c..........c......c",
+     ".c.....c...c...c.c.c.c.cc......c",
+     "cc..c.cc.c...c..........c......c",
+     "c..cc.c....c...cc.c.c.c.c......c",
+     "...c.....c...c............cccc.."
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/220_1.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Pyramid Trainer 2-2",
+     "Pyramid Trainer 2-3",
+     "Pyramid Trainer 2-1"
+    ],
+    "links": {
+     "26,6": [
+      2,
+      12,
+      4
+     ]
+    },
+    "moves": {
+     "8,25": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     },
+     "17,1": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     },
+     "7,13": {
+      "m": "face",
+      "d": "r",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "ccc.ccc...........ccccc...ccccc.",
+     "..................X.............",
+     "........................c......c",
+     ".cc.cccc........c.....c.c......c",
+     "................c.....c.c......c",
+     "................c.......c......c",
+     "................c.......c......c",
+     "ccccccc.........ccc.cc....cccc..",
+     "........c...c....c.c.c.c....ccc.",
+     ".c......c.c.c.c..........X......",
+     ".c....c.c.c.c.c.c.c.c.c..cc.ccc.",
+     ".c....c.....c.c.................",
+     "ccc..............c.c.c.cccc.ccc.",
+     "......c.c.c.c.c.................",
+     ".cccccc.c.c.c.c.c.c.c.c.ccc.....",
+     ".c........c...c.................",
+     "..c.X........................cc.",
+     ".cc..c...cccccc.......c...cc....",
+     ".c..cc...c.......ccc..c...c..c..",
+     ".........c.......c....c.ccc..ccc",
+     ".c.....c.........c....c........c",
+     "cc..c.cc.c.......c..ccc...c.....",
+     "c..cc.c..c.......c.......cc.....",
+     "1..c........................cc..",
+     "...........c...c..c.............",
+     ".cc......c...c....c..c.c.c.cc.c.",
+     "..c..c.....c...c.cc..c.c.c...Xc.",
+     "..c..c...c...c.........c.c......",
+     "..c..c.....c...c.....c........c.",
+     "..c..c...c...c..cccccc.c.c....c.",
+     ".....cc....c...c.......c.c.cc.c.",
+     ".........c...c.........c........"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/220_2.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Pyramid Trainer 3-2",
+     "Pyramid Trainer 3-1",
+     "Pyramid Trainer 3-3",
+     "Pyramid Trainer 3-4"
+    ],
+    "links": {
+     "0,23": [
+      3,
+      4,
+      20
+     ]
+    },
+    "moves": {
+     "25,9": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     },
+     "18,1": {
+      "m": "face",
+      "d": "r",
+      "s": 3
+     },
+     "4,16": {
+      "m": "face",
+      "d": "u",
+      "s": 3
+     },
+     "29,26": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "..........ccccc..c.c.c.cccc.ccc.",
+     "......c.........................",
+     ".ccc..c.........c.c.c.c.........",
+     ".c....c.c.....c..........cc.cccc",
+     ".c....c.c.....c..c.c.c.c........",
+     ".c..ccc.c.......................",
+     ".c......c.......c.c.c.c.........",
+     "........ccc.cc..........ccccccc.",
+     "c...c.......ccc.................",
+     "c.c.c.c..........cc.............",
+     "c.c.c.c..cc.ccc...c..c..........",
+     "....c.c..........Xc..c..........",
+     "........ccc.ccc...c..c..........",
+     "c.c.c.c...........c..c..........",
+     "c.c.c.c.ccc.......1..ccX........",
+     "..c...c.........................",
+     "..c..................cc...c.....",
+     "..c..c.c.c.cc.c...cc.....cc..c..",
+     ".cc..c.c.c....cX..c..c...c..cc..",
+     ".......c.c......ccc..ccc........",
+     ".....c........c........c.c.....c",
+     "cccccc.c.c....c...c.....cc..c.cc",
+     ".......c.c.cc.c..cc.....c..cc.c.",
+     ".......c............cc.....c....",
+     "...................c...c..ccccc.",
+     ".cccccc..c.......c...c..........",
+     ".c.......c....c...Xc...cc......c",
+     ".c.......c....c..c...c..c......c",
+     "........ccc........c...cc......c",
+     ".c............c..c...c..c......c",
+     ".c.......cccccc....c...cc......c",
+     ".........c.......c...c....cccc.."
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/220_3.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Pyramid Trainer 4-3",
+     "Pyramid Trainer 4-4",
+     "Pyramid Trainer 4-1",
+     "Pyramid Trainer 4-2"
+    ],
+    "links": {
+     "18,14": [
+      4,
+      4,
+      4
+     ]
+    },
+    "moves": {
+     "15,18": {
+      "m": "face",
+      "d": "r",
+      "s": 3
+     },
+     "18,26": {
+      "m": "face",
+      "d": "u",
+      "s": 3
+     },
+     "17,11": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     },
+     "23,14": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "..c.............................",
+     "..c..c.c.cc...........c.........",
+     ".cc..c.c..c..c...ccc..c.........",
+     ".......c..c..c...c....c.........",
+     ".....c....c.Xc...c....c....1....",
+     "cccccc.c..c..c...c..ccc.........",
+     ".......c.....cc..c..............",
+     ".......c........................",
+     "..c..................cc.....ccc.",
+     ".cc..c...c.cc.c...cc............",
+     ".c..cc...c....c...c..c...cc.ccc.",
+     ".........c......ccc..ccc........",
+     ".c.....c......c........cccc.ccc.",
+     "cc..c.cc.c....c...c.............",
+     "c..cc.cX.c.cc.c..cc.....ccc.....",
+     "...c............X...cc..........",
+     "..ccccc....c...c..ccccc.c...c.X.",
+     ".........c...c..........c.c.c.c.",
+     "...........c...cc......cc.c.c.c.",
+     "c.....c..c...c..c......c....c.c.",
+     "c.....c....c...cc......c........",
+     "c........c...c..c......cc.c.c.c.",
+     "c..........c...cc......cc.c.c.c.",
+     "ccc.cc...c...c....cccc....c...c.",
+     ".........c.c.c.cccc.ccc.........",
+     ".cccccc..................c......",
+     ".c......c.c.c.c..........c....c.",
+     ".c...............cc.cccc.c....c.",
+     ".........c.c.c.c........ccc.....",
+     ".c............................c.",
+     ".c......c.c.c.c..........cccccc.",
+     "................ccccccc..c......"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/220_4.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Pyramid Trainer 5-1",
+     "Pyramid Trainer 5-4",
+     "Pyramid Trainer 5-3",
+     "Pyramid Trainer 5-2"
+    ],
+    "links": {
+     "27,4": [
+      5,
+      4,
+      12
+     ]
+    },
+    "moves": {
+     "12,4": {
+      "m": "face",
+      "d": "u",
+      "s": 3
+     },
+     "30,16": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     },
+     "16,15": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     },
+     "7,14": {
+      "m": "face",
+      "d": "r",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     ".............cc....c...c........",
+     ".cccccc...cc.....c...c...c.cc.c.",
+     ".c........c..c.....c...c.c....c.",
+     ".c......ccc..ccc.c...c...c......",
+     "...............c...c...c......c.",
+     ".c........cX.....c...c...c....c.",
+     ".c.......cc........c...c.c.cc.c.",
+     "............cc...c...c..........",
+     "..ccccc.c...c.....c......c.c.c.c",
+     "........c.c.c.c..cc..c..........",
+     "........c.c.c.c..c..cc..c.c.c.c.",
+     "c.....c.....c.c............1....",
+     "c.....c.X........c.....c.c.c.c.c",
+     "c.......c.c.c.c.cc..c.cc........",
+     "c.......c.c.c.c.c..cc.c.c.c.c.c.",
+     "ccc.cc....c...c....c............",
+     "............ccc...........c.....",
+     ".c...............cc.......c..c.c",
+     ".c....c..cc.cccX..c..c...cc..c.c",
+     ".c....c...........c..c.........c",
+     "ccc.....ccc.ccc...c..c.......c..",
+     "......c...........c..c..cccccc.c",
+     ".cccccc.ccc..........cc........c",
+     ".c.............................c",
+     "..ccccc.ccc.ccc.................",
+     "..............................c.",
+     "c......c.................ccc..c.",
+     "c......c.cc.cccc.........c....c.",
+     "c......c.................c....c.",
+     "c......c.................c..ccc.",
+     "c..X...c.....X...........c......",
+     "..cccc..ccccccc................."
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/220_5.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Pyramid Trainer 6-5",
+     "Pyramid Trainer 6-2",
+     "Pyramid Trainer 6-4",
+     "Pyramid Trainer 6-1",
+     "Pyramid Trainer 6-3"
+    ],
+    "links": {
+     "27,11": [
+      6,
+      12,
+      28
+     ]
+    },
+    "moves": {
+     "3,30": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     },
+     "8,12": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     },
+     "13,30": {
+      "m": "face",
+      "d": "r",
+      "s": 3
+     },
+     "15,18": {
+      "m": "face",
+      "d": "u",
+      "s": 3
+     },
+     "11,5": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "..c........c...cc...c...ccc.ccc.",
+     ".cc..c...c...c..c.c.c.c.........",
+     ".c..cc.....c...cc.c.c.c.........",
+     ".........c...c......c.c..cc.cccc",
+     ".c.....c...c...c................",
+     "cc..c.cc.c...c..c.c.c.c.........",
+     "c..cc.c....c...cc.c.c.c.........",
+     "...c.....c...c....c...c.ccccccc.",
+     "............ccc....X.....c.c.c.c",
+     ".c...............cc.............",
+     ".c....c..cc.ccc...c..c..c.c.c.c.",
+     ".c....c...........c..c..........",
+     "ccc.....ccc.ccc...c..c...cXc.c.c",
+     "......c...........c..c..........",
+     ".cccccc.ccc..........cc.c.c.c.c.",
+     ".cX.............................",
+     "..ccccc...ccccc.........1.c.....",
+     "..........................c..c.c",
+     "c......c.................cc..c.c",
+     "c......cc.....c................c",
+     "c......cc.....c..........X...c..",
+     "c......cc...............cccccc.c",
+     "c......cc......................c",
+     "..cccc..ccc.cc.................c",
+     ".............................cc.",
+     ".cccccc..c.cc.c.......c...cc....",
+     ".c.......c....c..ccc..c...c..c..",
+     ".c.......c.......c....c.cccX.ccc",
+     "..............c..c....c........c",
+     ".c.......c....c..c..ccc...c.....",
+     ".c.......c.cc.c..c.......cc.....",
+     "............................cc.."
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/220_6.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Pyramid Trainer 7-5",
+     "Pyramid Trainer 7-4",
+     "Pyramid Trainer 7-2",
+     "Pyramid Trainer 7-3",
+     "Pyramid Trainer 7-1"
+    ],
+    "links": {
+     "24,16": [
+      7,
+      17,
+      17
+     ]
+    },
+    "moves": {
+     "27,27": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     },
+     "2,15": {
+      "m": "face",
+      "d": "r",
+      "s": 3
+     },
+     "25,20": {
+      "m": "face",
+      "d": "u",
+      "s": 3
+     },
+     "26,12": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     },
+     "19,8": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "..................................",
+     "..................................",
+     ".ccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccc...ccccccccccccccc",
+     "cccccccccccccc.......ccccccccccccc",
+     "cccccccccccc...........ccccccccccc",
+     "cccccccccc......c.c......ccccccccc",
+     "cccccccc.........N.........ccccccc",
+     "cccccccc......ccc.ccc......ccccccc",
+     "cccccccc...................ccccccc",
+     "cccccccc....ccccc.ccccc....ccccccc",
+     "cccccccc...................ccccccc",
+     "cccccccc..ccccccc.ccccccc..ccccccc",
+     "cccccccc...................ccccccc",
+     "cccccccccccccccccccccccccccccccccc",
+     "cccccccc...................ccccccc",
+     "cccccccccccccccccccccccccccccccccc",
+     "cccccc.......................ccccc",
+     "cccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/26_27_full.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Attendant",
+      "action": "EVENT",
+      "event": {
+       "world": "battle_pyramid",
+       "bp": "top"
+      }
+     }
+    ],
+    "moves": {
+     "17,11": {
+      "m": "face",
+      "d": "d"
+     }
+    },
+    "landings": [
+     [
+      17,
+      17
+     ]
+    ]
+   }
+  ],
+  "floor_names": [
+   "Floor 1",
+   "Floor 2",
+   "Floor 3",
+   "Floor 4",
+   "Floor 5",
+   "Floor 6",
+   "Floor 7",
+   "The Peak"
+  ],
+  "warp_world": "battle_pyramid",
+  "theme": "indoor",
+  "dark": {
+   "radius": [
+    2
+   ],
+   "radius_flag": "pyr_light"
+  },
+  "loot_world": "battle_pyramid",
+  "pyramid": {
+   "arrive": [
+    [
+     12,
+     20
+    ],
+    [
+     4,
+     20
+    ],
+    [
+     12,
+     4
+    ],
+    [
+     4,
+     20
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     12,
+     28
+    ]
+   ],
+   "exits": [
+    [
+     23,
+     0
+    ],
+    [
+     26,
+     6
+    ],
+    [
+     0,
+     23
+    ],
+    [
+     18,
+     14
+    ],
+    [
+     27,
+     4
+    ],
+    [
+     27,
+     11
+    ],
+    [
+     24,
+     16
+    ]
+   ]
+  },
+  "figure_floors": {
+   "Pyramid Trainer 1-3": 0,
+   "Pyramid Trainer 1-2": 0,
+   "Pyramid Trainer 1-1": 0,
+   "Pyramid Trainer 2-2": 1,
+   "Pyramid Trainer 2-3": 1,
+   "Pyramid Trainer 2-1": 1,
+   "Pyramid Trainer 3-2": 2,
+   "Pyramid Trainer 3-1": 2,
+   "Pyramid Trainer 3-3": 2,
+   "Pyramid Trainer 3-4": 2,
+   "Pyramid Trainer 4-3": 3,
+   "Pyramid Trainer 4-4": 3,
+   "Pyramid Trainer 4-1": 3,
+   "Pyramid Trainer 4-2": 3,
+   "Pyramid Trainer 5-1": 4,
+   "Pyramid Trainer 5-4": 4,
+   "Pyramid Trainer 5-3": 4,
+   "Pyramid Trainer 5-2": 4,
+   "Pyramid Trainer 6-5": 5,
+   "Pyramid Trainer 6-2": 5,
+   "Pyramid Trainer 6-4": 5,
+   "Pyramid Trainer 6-1": 5,
+   "Pyramid Trainer 6-3": 5,
+   "Pyramid Trainer 7-5": 6,
+   "Pyramid Trainer 7-4": 6,
+   "Pyramid Trainer 7-2": 6,
+   "Pyramid Trainer 7-3": 6,
+   "Pyramid Trainer 7-1": 6
+  }
  }
 }
