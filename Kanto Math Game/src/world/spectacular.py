@@ -334,13 +334,14 @@ FAN_LINES = ["You were wonderful up there!", "I'm your biggest fan! Please take 
 def after_contest(story, area, rank):
     """A contest ended: its fans gather in this town's lobby (the last contest's only)."""
     story.story_flags[FANS_FLAG] = {"area": area, "rank": rank, "n": FANS[rank]}
+    story.story_flags[ENTERED] = True
 
 
 def condition(story, arg):
     if arg == "fans":
         f = story.story_flags.get(FANS_FLAG)
         return isinstance(f, dict) and f.get("n", 0) > 0 and f.get("area") == getattr(story, "current_area_key", None)
-    return False
+    return cosplay_condition(story, arg)
 
 
 def fan_gifts(rank, n, rng=None):
@@ -358,6 +359,9 @@ def event(state_, ev, lines, show):
         state_._go(ev["lobby"], "ROOM:tent")
         show(list(lines or []))
         return
+    if ev.get("cosplay") or ev.get("costume"):
+        costume_event(state_, ev, show)
+        return
     if ev.get("fans"):
         f = story.story_flags.get(FANS_FLAG) or {}
         gifts = fan_gifts(f.get("rank", "NORMAL"), int(f.get("n", 0)))
@@ -370,3 +374,165 @@ def event(state_, ev, lines, show):
         show(out)
         return
     show(list(lines or ["..."]))
+
+
+# ---- the stars (G9 part 3, 12-14): Bulbapedia "Pokemon Contest" (Notable contestants), "Lisia", "Cosplay Pikachu" -----
+# Chaz and Macherie may enter Super Rank and up; Wallace and his Milotic sometimes enter Master Rank Beauty after the Hall of
+# Fame; Lisia and Ali (Mega Altaria: the only rival who Mega Evolves) sometimes enter Master Rank once you've won all five
+# Master Rank contests. Their moves are the games'. How often they turn up is ours (one time in three).
+STAR_CHANCE = 1 / 3
+LISIA_ALI = {"COOL": ["AERIAL-ACE", "DRAGON-DANCE", "OUTRAGE", "TAILWIND"],
+             "BEAUTY": ["DAZZLING-GLEAM", "DRACO-METEOR", "ROUND", "MIST"],
+             "CUTE": ["ATTRACT", "DISARMING-VOICE", "GROWL", "HONE-CLAWS"],
+             "SMART": ["DREAM-EATER", "NATURAL-GIFT", "POWER-SWAP", "SING"],
+             "TOUGH": ["AERIAL-ACE", "EARTHQUAKE", "GIGA-IMPACT", "TAKE-DOWN"]}
+CHAZ_MACHERIE = {"SUPER": ["ATTRACT", "BRICK-BREAK", "BULK-UP", "LOW-SWEEP"],
+                 "HYPER": ["ATTRACT", "RETURN", "ROUND", "SUNNY-DAY"]}
+WALLACE_MILOTIC = ["AQUA-RING", "AQUA-TAIL", "BLIZZARD", "ROUND"]
+
+
+def all_master(story):
+    return all(story.story_flags.get(f"contest_won_{c}_MASTER") for c in CONDITIONS)
+
+
+def hoenn_champion(story):
+    f = story.story_flags
+    return any(isinstance(r, dict) and str(r.get("region", "")).upper() == "HOENN" for r in f.get("hall_of_fame_records") or []) \
+        or bool(f.get("hoenn_champion") or f.get("hall_of_fame_HOENN"))
+
+
+def stars_for(story, contest, rank, rng):
+    """[(coordinator, species, nickname, gender, held, moves)] who join this contest."""
+    out = []
+    if rank == "MASTER" and all_master(story) and rng.random() < STAR_CHANCE:
+        out.append(("Lisia", 334, "ALI", "M", "ALTARIANITE", LISIA_ALI[contest]))
+    if rank == "MASTER" and contest == "BEAUTY" and hoenn_champion(story) and rng.random() < STAR_CHANCE:
+        out.append(("Wallace", 350, None, "M", None, WALLACE_MILOTIC))
+    if rank in ("SUPER", "HYPER", "MASTER") and rng.random() < STAR_CHANCE:
+        out.append(("Chaz", 67, "MACHERIE", "F", None, CHAZ_MACHERIE["SUPER" if rank == "SUPER" else "HYPER"]))
+    return out[:3]
+
+
+def lisia_lines(story, rank, won, beat_lisia):
+    """Lisia in the dressing room (ORAS): your first win at each rank, all five Master Ranks, and beating her."""
+    f, out = story.story_flags, []
+    if not won:
+        return out
+    talk = {"NORMAL": "Your first win! I knew I was right to scout you. The audience will remember you!",
+            "SUPER": "Super Rank, done! You and your Pokemon really shine together.",
+            "HYPER": "Hyper Rank! The crowd was cheering your name. Only Master Rank is left!",
+            "MASTER": "Master Rank... you did it! You're a real Contest star now!"}
+    if not f.get(f"lisia_won_{rank}"):
+        f[f"lisia_won_{rank}"] = True
+        out.append("LISIA: " + talk[rank])
+    if rank == "MASTER" and all_master(story) and not f.get("lisia_all_master"):
+        f["lisia_all_master"] = True
+        out += ["LISIA: All five Master Ranks! Uncle Wallace would be so proud.",
+                "LISIA: You know what? Ali and I might enter a Master Rank contest ourselves. See you on stage!"]
+    if beat_lisia and not f.get("lisia_beaten"):
+        f["lisia_beaten"] = True
+        out += ["LISIA: You beat Ali and me! Contests aren't about rivals... but that was the best show I've been in!",
+                "LISIA: Thank you. Let's keep showing everyone there's more to Pokemon than battling!"]
+    return out
+
+
+# Cosplay Pikachu (ORAS): after your first contest a Pikachu lover in the lobby gives you hers - Rock Star (boy) or Pop
+# Star (girl), Lv 20, Lightning Rod, never Shiny, its conditions raised. A Pokemon Breeder in any hall changes its costume
+# (each with its own move; taking one off forgets that move) - ours stands in the lobby (our halls have no green room).
+COSPLAY = 25
+COSTUMES = {"rock_star": ("Pikachu Rock Star", "METEOR-MASH"), "belle": ("Pikachu Belle", "ICICLE-CRASH"),
+            "pop_star": ("Pikachu Pop Star", "DRAINING-KISS"), "phd": ("Pikachu, Ph.D.", "ELECTRIC-TERRAIN"),
+            "libre": ("Pikachu Libre", "FLYING-PRESS"), "cosplay": ("Cosplay Pikachu", None)}
+COSPLAY_GOT = "cosplay_pikachu_got"
+ENTERED = "spectacular_entered"
+COSPLAY_CONDITION = 30   # ("equally elevated": how much is ours)
+
+
+def is_cosplay(p):
+    if p is None:
+        return False
+    from src.pokemon.evolution import base_id   # (a form's id is its own number, 2260-2265; its species is Pikachu)
+    return base_id(p) == COSPLAY and str(getattr(p, "form", "")) in COSTUMES
+
+
+def _cosplay_slot(story):
+    return next((i for i, p in enumerate(story.player_team) if p and not getattr(p, "is_egg", False) and is_cosplay(p)), None)
+
+
+def give_cosplay(game):
+    from src.world import story_events as _se
+    from src.world.unova_story import female
+    story = game.story_manager
+    form = "pop_star" if female(story) else "rock_star"
+    sid = next(int(k) for k, m in game.loader.area_data["FORM_MAP"].items() if m.get("id") == COSPLAY and m.get("form") == form)
+    said = _se.gift_pokemon(game, sid, level=20, ability="hidden", no_shiny=True)
+    mon = (story.player_team[-1] if story.player_team and is_cosplay(story.player_team[-1])
+           else next((p for p in reversed(story.pc_pokemon) if p is not None), None))
+    if mon is not None:
+        mon.gender = "F"
+        mon.moves = ["QUICK-ATTACK", "ELECTRO-BALL", "THUNDER-WAVE", COSTUMES[form][1]]
+        cond = getattr(mon, "condition", None)
+        if isinstance(cond, dict):
+            for c in CONDITIONS:
+                cond[c] = max(int(cond.get(c, 0)), COSPLAY_CONDITION)
+    story.story_flags[COSPLAY_GOT] = True
+    return said
+
+
+def change_costume(game, slot, to):
+    """Rebuild the Cosplay Pikachu in party slot `slot` in costume `to`: the old costume's move goes, the new one's comes."""
+    story = game.story_manager
+    p = story.player_team[slot]
+    old = str(getattr(p, "form", "cosplay"))
+    moves = [m for m in (getattr(p, "moves", None) or []) if m != COSTUMES.get(old, (0, None))[1]]
+    rec = story._pokemon_record(p)
+    rec["form"] = to
+    sid = next((int(k) for k, m in game.loader.area_data["FORM_MAP"].items() if m.get("id") == COSPLAY and m.get("form") == to), None)
+    if sid:   # (each costume is its own number: the record must name the new one)
+        rec["id"] = sid
+    new = story._load_pokemon(rec, game.loader)
+    move = COSTUMES[to][1]
+    if move and move not in moves:
+        moves = (moves + [move]) if len(moves) < 4 else moves[:3] + [move]
+    new.moves = moves or ["THUNDER-SHOCK"]
+    story.player_team[slot] = new
+    return new
+
+
+def costume_event(state_, ev, show):
+    game, story = state_.game, state_.game.story_manager
+    if ev.get("cosplay") == "gift":
+        if story.story_flags.get(COSPLAY_GOT):
+            show(["Pikachu lover: Is my Pikachu happy with you? I'm sure it is!"])
+            return
+        said = give_cosplay(game)
+        show(["Pikachu lover: Oh! Your outfit is just like my Pikachu's costume!",
+              "Pikachu lover: You were wonderful out there. Would you take my Pikachu with you? It loves the stage!",
+              said])
+        return
+    slot = _cosplay_slot(story)
+    if slot is None:
+        show(["Breeder: I dress up Cosplay Pikachu for the stage. Come back with one in your team!"])
+        return
+    if ev.get("costume") in COSTUMES:
+        p = change_costume(game, slot, ev["costume"])
+        name, move = COSTUMES[ev["costume"]]
+        show([f"Breeder: Ta-da! It's {name}!"] + ([f"{p.display_name} learned {move.replace('-', ' ').title()}!"] if move else []))
+        return
+    now = str(getattr(story.player_team[slot], "form", ""))
+    opts = [{"text": name, "action": "EVENT", "event": {"world": "spectacular", "costume": k}}
+            for k, (name, _) in COSTUMES.items() if k != now]
+    say = getattr(state_, "show_message", None)
+    if say is None or not hasattr(state_, "_create_hover_menu"):
+        show(["Breeder: Which costume would Pikachu like?"])
+        return
+    say(["Breeder: What a cute Pikachu! Which costume would it like to wear?"],
+        callback=lambda: state_._create_hover_menu(opts, None))
+
+
+def cosplay_condition(story, arg):
+    if arg == "cosplay_gift":
+        return bool(story.story_flags.get(ENTERED)) and not story.story_flags.get(COSPLAY_GOT)
+    if arg == "cosplay_owner":
+        return bool(story.story_flags.get(COSPLAY_GOT))
+    return False

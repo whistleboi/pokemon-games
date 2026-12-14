@@ -408,6 +408,7 @@ HALL_FOLK = {
                        "26,5": ("Professor's helper", "Prof. Cozmo says even meteorites look pretty under the stage lights.")},
 }
 HALL_FAN = (13, 10)
+HALL_COSPLAY = (5, 10)
 
 
 def _contest_halls(maps):
@@ -459,6 +460,12 @@ def _contest_halls(maps):
         room = (((maps.get(key) or {}).get("rooms") or {}).get("contest_lobby"))
         if room:
             _F._put(room, "N", "people", [[HALL_FAN[0], HALL_FAN[1], dict(fan)]])
+            # (G9 part 3: Cosplay Pikachu - its giver after your first contest, then the Breeder who changes its costume)
+            _F._put(room, "N", "people", [[HALL_COSPLAY[0], HALL_COSPLAY[1], [
+                {"text": "Pikachu lover", "action": "EVENT", "event": {"world": "spectacular", "cosplay": "gift", "lines": []},
+                 "condition": ["world:spectacular:cosplay_gift"]},
+                {"text": "Costume Breeder", "action": "EVENT", "event": {"world": "spectacular", "cosplay": "change", "lines": []},
+                 "condition": ["world:spectacular:cosplay_owner"]}]]])
 
 
 

@@ -1237,7 +1237,7 @@ check(any("memories" in x for x in said) and any(story.player_team[0].display_na
       f"Lilycove: the Memory Girl outside the Center reads your first Pokemon's memories ({said[:2]})")
 _lin = _tm2["LILYCOVE_CITY"].get("inside", {})
 _nod = sorted("%d,%d" % t for t in st.doors if "%d,%d" % t not in _lin)
-_inroom = {q.get("text") if isinstance(q, dict) else q for r in _tm2["LILYCOVE_CITY"]["rooms"].values() for q in r.get("people", [])}
+_inroom = {q.get("text") if isinstance(q, dict) else q for r in _tm2["LILYCOVE_CITY"]["rooms"].values() for q0 in r.get("people", []) for q in (q0 if isinstance(q0, list) else [q0])}
 _kept = all(o.get("text") in _inroom or "door:" + k in _inroom for t, k in st.doors.items() if "%d,%d" % t in _lin for o in st._door_options(k))
 check(not _nod and _kept, f"Lilycove: every door leads inside, and whoever ran its menu is in there (nurse, Contest counter, harbour sailor) ({_nod})")
 st.player, st.anim = (36, 7), 0
@@ -1397,7 +1397,7 @@ check(story.inventory.get("FIRE_STONE") == 1 and story.inventory.get("RED_SHARD"
 st = open_map("MOSSDEEP_CITY", "HOENN_ROUTE_124")
 st.scenes.entered = True
 _m = _tm13["MOSSDEEP_CITY"]
-_inroom = {q.get("text") if isinstance(q, dict) else q for r in _m["rooms"].values() for q in r.get("people", [])}
+_inroom = {q.get("text") if isinstance(q, dict) else q for r in _m["rooms"].values() for q0 in r.get("people", []) for q in (q0 if isinstance(q0, list) else [q0])}
 _nod = sorted(k for k, v in st.doors.items() if "%d,%d" % k not in (_m.get("inside") or {}) and v != "gym")
 check(not _nod and {"Heal", "Shop", "Steven's House"} <= _inroom,
       f"Mossdeep: every door but the Gym's leads inside; the nurse, the clerk and Steven's note are in there ({_nod})")

@@ -185,4 +185,71 @@ for _r in sp.RANKS:
     _bad += [c.pokemon.id for c in _st.contestants if not c.is_player and __import__("src.pokemon.balance", fromlist=["x"]).is_legendary(c.pokemon.id)]
 check(not _bad, f"no legendary Pokemon enters a contest (Rayquaza's catch rate is 45) ({_bad})")
 
+
+print("f) the stars: Lisia, Chaz, Wallace (ORAS)")
+import random as _rand
+class _Zero(_rand.Random):
+    def random(self):
+        return 0.0
+check(sp.stars_for(story, "COOL", "NORMAL", _Zero()) == [], "nobody special in Normal Rank")
+check([x[0] for x in sp.stars_for(story, "COOL", "SUPER", _Zero())] == ["Chaz"], "Chaz and Macherie may enter Super Rank and up")
+for _c in sp.CONDITIONS:
+    story.story_flags[f"contest_won_{_c}_MASTER"] = True
+story.story_flags["hall_of_fame_records"] = [{"region": "HOENN"}]
+_st3 = sp.stars_for(story, "BEAUTY", "MASTER", _Zero())
+check([x[0] for x in _st3] == ["Lisia", "Wallace", "Chaz"] and _st3[0][5] == ["DAZZLING-GLEAM", "DRACO-METEOR", "ROUND", "MIST"]
+      and _st3[1][5] == ["AQUA-RING", "AQUA-TAIL", "BLIZZARD", "ROUND"] and _st3[2][5][1] == "RETURN",
+      f"Master Rank Beauty after all five Master wins and the Hall of Fame: Lisia, Wallace and Chaz, with the games' moves ({[x[:3] for x in _st3]})")
+check([x[0] for x in sp.stars_for(story, "TOUGH", "MASTER", _Zero())] == ["Lisia", "Chaz"], "Wallace only enters Beauty")
+_old = sp.STAR_CHANCE
+sp.STAR_CHANCE = 1.0
+_h = _CH(g, g.current_state)
+_s = _SS(g, _h, mon, "BEAUTY", "MASTER")
+sp.STAR_CHANCE = _old
+_by = {c.name: e for c, e in _s.entries.items()}
+check({"Lisia", "Wallace", "Chaz"} <= set(_by) and _by["Lisia"].mon == "ALI" and _by["Lisia"].mega and not _by["Wallace"].mega
+      and _by["Chaz"].mon == "MACHERIE" and _by["Lisia"].moves == sp.LISIA_ALI["BEAUTY"],
+      f"...on stage: Ali holds his Altarianite and Mega Evolves at a Spectacular Talent; Macherie, Milotic ({ {k: (e.mon, e.mega) for k, e in _by.items()} })")
+for _k in [k for k in story.story_flags if k.startswith("lisia_")]:
+    story.story_flags.pop(_k)
+_l1 = sp.lisia_lines(story, "NORMAL", True, False)
+_l2 = sp.lisia_lines(story, "NORMAL", True, False)
+_l3 = sp.lisia_lines(story, "MASTER", True, True)
+check(_l1 and not _l2 and any("All five Master" in x for x in _l3) and any("You beat Ali" in x for x in _l3),
+      f"Lisia talks after your first win at each rank, all five Master Ranks, and beating her ({len(_l1)}, {len(_l2)}, {len(_l3)})")
+
+print("g) Cosplay Pikachu (ORAS)")
+from src.pokemon import evolution as _evo
+story.story_flags.pop(sp.COSPLAY_GOT, None)
+story.story_flags.pop(sp.ENTERED, None)
+story.player_team = [mk(25)]
+t = town("LILYCOVE_CITY", "HOENN_ROUTE_121", "contest_lobby")
+check(not any(o.get("text") in ("Pikachu lover", "Costume Breeder") for o in t._people().values()), "...nobody before your first contest")
+story.story_flags[sp.ENTERED] = True
+t._go("contest_lobby", ""); frames(2)
+w = meet(t, "Pikachu lover")
+_p = story.player_team[-1]
+check(sp.is_cosplay(_p) and _p.form in ("rock_star", "pop_star") and _p.level == 20 and not _p.is_shiny and _p.gender == "F"
+      and _p.moves[:3] == ["QUICK-ATTACK", "ELECTRO-BALL", "THUNDER-WAVE"] and min(_p.condition.get(c, 0) for c in sp.CONDITIONS) >= sp.COSPLAY_CONDITION,
+      f"after your first contest a Pikachu lover gives you Cosplay Pikachu: Lv 20, female, never Shiny, conditions raised ({_p.form}, {_p.level}, {_p.moves}, {w and w[-1:]})")
+check(_evo.evolution_options(g, _p) == [], "...it never evolves")
+t._go("contest_lobby", ""); frames(2)
+check(any(o.get("text") == "Costume Breeder" for o in t._people().values()), "...and then the Breeder who changes costumes stands there")
+frames(2)
+shot("contest_cosplay_breeder")
+said.clear()
+sp.event(t, {"costume": "libre"}, [], lambda x: said.extend(x))
+_p = story.player_team[-1]
+check(_p.form == "libre" and "FLYING-PRESS" in _p.moves and "METEOR-MASH" not in _p.moves and "DRAINING-KISS" not in _p.moves and _p.level == 20,
+      f"...Pikachu Libre: the old costume's move goes, Flying Press comes ({_p.form}, {_p.moves}, {said[:1]})")
+sp.event(t, {"costume": "cosplay"}, [], lambda x: None)
+_p = story.player_team[-1]
+check(_p.form == "cosplay" and "FLYING-PRESS" not in _p.moves, f"...no costume: Flying Press goes too ({_p.moves})")
+t._go("contest_lobby", ""); frames(2)
+w = meet(t, "Costume Breeder")
+_menu = getattr(g.current_state, "hover_menu", None) or getattr(g.current_state, "_hover_menu", None)
+frames(2)
+shot("contest_costume_menu")
+check(w is not None and any("Which costume" in x for x in w), f"...talking to the Breeder: which costume? ({w and w[:1]})")
+
 print(f"\n##### {fails} failures")

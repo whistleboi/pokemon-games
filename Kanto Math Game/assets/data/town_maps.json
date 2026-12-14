@@ -126668,7 +126668,7 @@
      "........N......................",
      ".......................N.......",
      ".......................c...c...",
-     ".............N.................",
+     ".....N.......N.................",
      "..............nn..............."
     ],
     "exits": {
@@ -126733,6 +126733,32 @@
        ]
       }
      },
+     [
+      {
+       "text": "Pikachu lover",
+       "action": "EVENT",
+       "event": {
+        "world": "spectacular",
+        "cosplay": "gift",
+        "lines": []
+       },
+       "condition": [
+        "world:spectacular:cosplay_gift"
+       ]
+      },
+      {
+       "text": "Costume Breeder",
+       "action": "EVENT",
+       "event": {
+        "world": "spectacular",
+        "cosplay": "change",
+        "lines": []
+       },
+       "condition": [
+        "world:spectacular:cosplay_owner"
+       ]
+      }
+     ],
      {
       "text": "Fans",
       "action": "EVENT",
@@ -130629,7 +130655,7 @@
      "........N......................",
      ".......................N.......",
      ".......................c...c...",
-     ".............N.................",
+     ".....N.......N.................",
      "..............nn..............."
     ],
     "exits": {
@@ -130694,6 +130720,32 @@
        ]
       }
      },
+     [
+      {
+       "text": "Pikachu lover",
+       "action": "EVENT",
+       "event": {
+        "world": "spectacular",
+        "cosplay": "gift",
+        "lines": []
+       },
+       "condition": [
+        "world:spectacular:cosplay_gift"
+       ]
+      },
+      {
+       "text": "Costume Breeder",
+       "action": "EVENT",
+       "event": {
+        "world": "spectacular",
+        "cosplay": "change",
+        "lines": []
+       },
+       "condition": [
+        "world:spectacular:cosplay_owner"
+       ]
+      }
+     ],
      {
       "text": "Fans",
       "action": "EVENT",
@@ -133402,7 +133454,7 @@
      "........N......................",
      ".......................N.......",
      ".......................c...c...",
-     ".............N.................",
+     ".....N.......N.................",
      "..............nn..............."
     ],
     "exits": {
@@ -133467,6 +133519,32 @@
        ]
       }
      },
+     [
+      {
+       "text": "Pikachu lover",
+       "action": "EVENT",
+       "event": {
+        "world": "spectacular",
+        "cosplay": "gift",
+        "lines": []
+       },
+       "condition": [
+        "world:spectacular:cosplay_gift"
+       ]
+      },
+      {
+       "text": "Costume Breeder",
+       "action": "EVENT",
+       "event": {
+        "world": "spectacular",
+        "cosplay": "change",
+        "lines": []
+       },
+       "condition": [
+        "world:spectacular:cosplay_owner"
+       ]
+      }
+     ],
      {
       "text": "Fans",
       "action": "EVENT",
@@ -143365,7 +143443,7 @@
      "........N.................NNN..",
      "N.................N....N.......",
      "....N.................NcN.NcN..",
-     ".........N...N.................",
+     ".....N...N...N.................",
      "..............nn..............."
     ],
     "exits": {
@@ -143557,6 +143635,32 @@
        ]
       }
      },
+     [
+      {
+       "text": "Pikachu lover",
+       "action": "EVENT",
+       "event": {
+        "world": "spectacular",
+        "cosplay": "gift",
+        "lines": []
+       },
+       "condition": [
+        "world:spectacular:cosplay_gift"
+       ]
+      },
+      {
+       "text": "Costume Breeder",
+       "action": "EVENT",
+       "event": {
+        "world": "spectacular",
+        "cosplay": "change",
+        "lines": []
+       },
+       "condition": [
+        "world:spectacular:cosplay_owner"
+       ]
+      }
+     ],
      {
       "text": "Case girl",
       "action": "EVENT",

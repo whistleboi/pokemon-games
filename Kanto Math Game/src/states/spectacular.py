@@ -33,20 +33,40 @@ class SpectacularState(ContestState):
         mine = [str(m).upper() for m in ensure_moves(game, pokemon)][:4]
         self.moves = [(m, sp.move_info(m)[0]) for m in mine] or [("TACKLE", "TOUGH")]
         lo, hi = RIVAL_INTRO[rank]
+        self.star_moves = {}
+        self._add_stars()
         self.entries = {}
         for c in self.contestants:
             if c.is_player:
                 pts = sp.intro_points(getattr(pokemon, "condition", None) or {}, category,
                                       SCARVES.get(getattr(pokemon, "held_item", None)))
                 moves = [m for m, _ in self.moves]
+            elif c in self.star_moves:   # (Lisia, Chaz, Wallace: near the top of the rank, their own moves)
+                pts = self.rng.randint((lo + 2 * hi) // 3, hi)
+                moves = list(self.star_moves[c])
             else:
                 pts = self.rng.randint(lo, hi)
                 moves = self._rival_moveset(c.pokemon)
             c.condition = pts
             self.entries[c] = sp.Entry(c.name, c.pokemon.display_name.upper(), pts, moves,
-                                       mega=c.is_player and _mega(game, pokemon), is_player=c.is_player,
-                                       skill=(c.skill or (0.8, 0))[0])
+                                       mega=_mega(game, c.pokemon), is_player=c.is_player,
+                                       skill=0.95 if c in self.star_moves else (c.skill or (0.8, 0))[0])
         self.talent = sp.Talent(category, list(self.entries.values()), self.rng)
+
+    def _add_stars(self):
+        """Lisia, Chaz or Wallace take a rival's place when they enter (ORAS)."""
+        from src.pokemon.data import Pokemon
+        rivals = [c for c in self.contestants if not c.is_player]
+        for (who, pid, nick, gender, held, moves), old in zip(sp.stars_for(self.story, self.category, self.rank, self.rng), rivals):
+            mon = Pokemon(self.game.loader.fetch_specific(pid), self.game.assets, size_mult=3.0)
+            if nick:
+                mon.nickname = nick
+            mon.gender = gender
+            if held:
+                mon.held_item = held
+            star = Contestant(who, mon, old.condition, skill=(0.95, 0.9))
+            self.contestants[self.contestants.index(old)] = star
+            self.star_moves[star] = moves
 
     def _rival_moveset(self, mon):
         """Four moves from its learnset: up to two of the contest's condition, a combination if it has one."""
@@ -128,6 +148,8 @@ class SpectacularState(ContestState):
         self.outcome_lines = self._rewards(won) if won else [
             f"{self.player.pokemon.display_name.upper()} placed #{[by_entry[e] for e, _ in board].index(self.player) + 1}.",
             "Raise its condition with Pokeblocks, and look for moves that combine!"]
+        lisia = next((e for c, e in self.entries.items() if c.name == "Lisia"), None)
+        self.outcome_lines = self.outcome_lines + sp.lisia_lines(self.story, self.rank, won, won and lisia is not None)
         area = getattr(self.hall.previous_state, "area_key", None) or self.story.current_area_key
         sp.after_contest(self.story, area, self.rank)   # (fans wait in the lobby with gifts - G9 part 2)
         self.outcome_lines = self.outcome_lines + ["Your fans are waiting by the lobby's door!"]

@@ -68,7 +68,13 @@
     "3050": { "id": 381, "form": "mega", "name": "Mega Latios" },
     "3051": { "id": 382, "form": "primal", "name": "Primal Kyogre" },
     "3052": { "id": 383, "form": "primal", "name": "Primal Groudon" },
-    "3053": { "id": 384, "form": "mega", "name": "Mega Rayquaza" }
+    "3053": { "id": 384, "form": "mega", "name": "Mega Rayquaza" },
+    "2260": { "id": 25, "form": "rock_star", "name": "Pikachu Rock Star" },
+    "2261": { "id": 25, "form": "belle", "name": "Pikachu Belle" },
+    "2262": { "id": 25, "form": "pop_star", "name": "Pikachu Pop Star" },
+    "2263": { "id": 25, "form": "phd", "name": "Pikachu, Ph.D." },
+    "2264": { "id": 25, "form": "libre", "name": "Pikachu Libre" },
+    "2265": { "id": 25, "form": "cosplay", "name": "Cosplay Pikachu" }
   },
   "GAME_TEXT": {
     "hoenn_birch_intro": ["Professor Birch: Quick! My bag! There are Poke Balls in it!", "Professor Birch: Pick one, any one, and help me out here!"],
