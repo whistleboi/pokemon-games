@@ -659,7 +659,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                 score = 60 * acc if chart.get_multiplier(d["type"], defender.types) else 0
             elif name in movelib.WEATHER_MOVES:
                 w = movelib.WEATHER_MOVES[name]
-                helps = {"RAIN": "WATER", "SUN": "FIRE", "SAND": "ROCK", "SNOW": "ICE"}[w] in (attacker.types or [])
+                helps = ({"RAIN": "WATER", "SUN": "FIRE", "SAND": "ROCK", "SNOW": "ICE"}.get(w) in (attacker.types or [])
+                         or (w == "SHADOW_SKY" and bool(getattr(attacker, "shadow", None) or self._is_shadow_mon(attacker))))
                 score = 45 if (helps and self.weather != w and not self.weather_primal) else 0
             elif self._can_inflict(d.get("ailment"), defender):
                 score = 40 * acc
@@ -902,6 +903,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         "HARSH_SUN": ("The sunlight turned extremely harsh!", "The sunlight is extremely harsh.",
                       "The extremely harsh sunlight faded!"),
         "HEAVY_RAIN": ("A heavy rain began to fall!", "The heavy rain continues.", "The heavy rain has lifted!"),
+        "SHADOW_SKY": ("A shadowy aura filled the sky!", "The shadowy aura continues.", "The shadowy aura faded away!"),
         "STRONG_WINDS": ("Mysterious strong winds are protecting Flying-type Pokemon!",
                          "The mysterious strong winds blow on.", "The mysterious strong winds have dissipated!"),
     }
@@ -944,7 +946,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
 
     def set_weather(self, weather):
         self.weather = weather
-        has_rock = self.game.story_manager.inventory.get(self.WEATHER_ROCKS[weather], 0) > 0
+        has_rock = self.game.story_manager.inventory.get(self.WEATHER_ROCKS.get(weather), 0) > 0
         self.weather_turns = 8 if has_rock else 5
 
     def summon_weather(self, rock_item):
@@ -967,6 +969,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             return {"FIRE": 1.5, "WATER": 0.0}.get(attack_type, 1.0)
         if self.weather == "HEAVY_RAIN":
             return {"WATER": 1.5, "FIRE": 0.0}.get(attack_type, 1.0)
+        if self.weather == "SHADOW_SKY":   # (XD: Shadow moves grow stronger under the shadowy sky)
+            return 1.5 if attack_type == "SHADOW" else 1.0
         return 1.0
 
     def _weather_mult(self, attack_type, defender, attacker=None):
@@ -1056,11 +1060,15 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             self.weather = None
             return messages + self._status_chip()
         messages.append(self.WEATHER_TEXT[self.weather][1])
-        if self.weather == "SAND":
-            # Sand chip can knock a Pokemon out; _start_pending_faint handles it.
+        if self.weather in ("SAND", "SHADOW_SKY"):
+            # Sand chip can knock a Pokemon out; _start_pending_faint handles it. (The shadowy sky hurts every Pokemon
+            # that isn't a Shadow Pokemon instead: XD.)
             for side in ("player", "opponent"):
                 mon = self.player_pokemon if side == "player" else self.opponent_pokemon
-                if self.SAND_IMMUNE & set(mon.types or []) or self.ability_sand_proof(mon) or self.held_weather_proof(mon):
+                if self.weather == "SHADOW_SKY":
+                    if self._is_shadow_mon(mon) or self.held_weather_proof(mon):
+                        continue
+                elif self.SAND_IMMUNE & set(mon.types or []) or self.ability_sand_proof(mon) or self.held_weather_proof(mon):
                     continue
                 max_hp = self.player_max_hp if side == "player" else self.opp_max_hp
                 hp = self.player_hp if side == "player" else self.opponent_hp
@@ -1070,17 +1078,23 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                 if side == "player":
                     self.player_hp -= chip
                     self.player_pokemon.current_hp = self.player_hp
-                    messages.append(f"{mon.display_name.upper()} is buffeted by the sandstorm!")
+                    messages.append(f"{mon.display_name.upper()} is buffeted by the sandstorm!" if self.weather == "SAND"
+                                    else f"{mon.display_name.upper()} is hurt by the shadowy aura!")
                 else:
                     self.opponent_hp -= chip
                     self.opponent_pokemon.current_hp = self.opponent_hp
-                    messages.append(f"Foe {mon.display_name.upper()} is buffeted by the sandstorm!")
+                    messages.append(f"Foe {mon.display_name.upper()} is buffeted by the sandstorm!" if self.weather == "SAND"
+                                    else f"Foe {mon.display_name.upper()} is hurt by the shadowy aura!")
         return messages + self._status_chip()
 
     WEATHER_TINT = {"RAIN": (40, 70, 140, 50), "SUN": (255, 200, 60, 45),
                     "SAND": (190, 150, 80, 70), "SNOW": (220, 235, 255, 60),
                     "HARSH_SUN": (255, 110, 30, 80), "HEAVY_RAIN": (20, 40, 110, 90),
-                    "STRONG_WINDS": (120, 200, 150, 50)}
+                    "STRONG_WINDS": (120, 200, 150, 50), "SHADOW_SKY": (70, 20, 90, 80)}
+
+    def _is_shadow_mon(self, mon):
+        from src.world import shadow
+        return mon is not None and (bool(getattr(mon, "shadow", None)) or shadow.is_shadow(self.game, mon))
 
     def _draw_weather(self, screen):
         """Tint the battlefield, drift a few particles, and show the turns left."""
@@ -2193,6 +2207,10 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                 else self.absorb_with_substitute(defender, min(dmg, defender_hp), def_label)
             if name == "FINAL-GAMBIT":
                 self._adjust_hp(attacker, -self._hp(attacker))
+            if name == "SHADOW-HALF" and self.__dict__.get("_shadow_half_turn") != (id(attacker), self.turn_count):
+                self._shadow_half_turn = (id(attacker), self.turn_count)   # (XD: the user loses half too, once per use)
+                self._adjust_hp(attacker, -(self._hp(attacker) // 2))
+                sub_lines = sub_lines + [f"{att_label}'s HP was halved too!"]
             return dmg, lines + sub_lines, False
         if name == movelib.STRUGGLE:
             dmg = self._calculate_damage(attacker, defender, 50, 1.0, 1.0, category="PHYSICAL",

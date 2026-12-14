@@ -7322,7 +7322,7 @@
       "item": "POTION"
     },
     "AGATE_VILLAGE:POKE BALLS": {
-      "item": "POKE_BALL"
+      "item": "POKE_BALLS"
     },
     "AGATE_VILLAGE:ETHER": {
       "item": "ETHER"
@@ -7756,7 +7756,7 @@
       "item": "PARALYZE_HEAL"
     },
     "GATEON_PORT:POKE BALLS": {
-      "item": "POKE_BALL"
+      "item": "POKE_BALLS"
     },
     "GATEON_PORT:Old man": {
       "sheet": "orre_npc_10.png"
@@ -9547,7 +9547,7 @@
       "item": "SUPER_POTION"
     },
     "XD_CIPHER_LAB:POKE BALLS": {
-      "item": "POKE_BALL"
+      "item": "POKE_BALLS"
     },
     "XD_CIPHER_LAB:BATTLE CD 42": {
       "item": "BATTLE_CD_42"
@@ -9811,7 +9811,7 @@
       "item": "SUPER_POTION"
     },
     "RELIC_CAVE:POKE BALL": {
-      "item": "POKE_BALL"
+      "item": "POKE_BALLS"
     },
     "RELIC_CAVE:BURN HEALS": {
       "item": "BURN_HEAL"
