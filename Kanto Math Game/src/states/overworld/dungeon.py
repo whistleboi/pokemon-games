@@ -2969,6 +2969,12 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             from src.pokemon import field_abilities as _fab   # (and the lead's Stench / Arena Trap and the like, 12-13)
             self.run.pp_encounter = _ff.encounter_mult(self.game.story_manager) * _fab.rate_mult(self.game, self.area_key)   # (an Encounter Pass Power)
             _ff.on_step(self)   # (a Funfest Mission: its sparkles, its people, its timer - Black 2, 12-13)
+            _tread = ((self._here_art() or {}).get("step_events") or {}).get("%d,%d" % tuple(self.run.player))
+            if isinstance(_tread, dict) and _tread.get("world"):   # (a tile that does something as you step on it - a floor's "step_events"
+                _said = __import__("importlib").import_module("src.world." + str(_tread["world"])).on_step(self, _tread)   # {"x,y": {"world": module, ...}}: module.on_step(state, ev) -> lines or None; the Regi ruins' dots, Platinum 12-14)
+                if _said:
+                    self.say(_said)
+                    return
             if self._step_limit():   # (a place you can only stay so long in: B2W2's Abyssal Ruins, 11-29)
                 return
             from src.world import poke_radar as _radar
@@ -3482,6 +3488,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if self.swarm_call(mover):   # (today's swarm here: it calls two friends over, and they battle you on the map)
             return
         self.walk_goal = None
+        if getattr(self, "safari", None) and not self.contest and self._safari_screen():   # (the shared Safari screen, Ball / Bait / Rock / Run)
+            self._safari_meet(mover)
+            return
         self.encounter = mover
         self.choice = 0 if self._can_catch() else 1
         p = mover.payload
@@ -3489,6 +3498,37 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if p.cry:
             p.cry.play()
         self.mode = "CHOICE"
+
+    def _safari_screen(self):
+        """The Safari screen is on for Kanto's Safari Zone, and for any Safari Game area whose "safari_game" says
+        "screen": true (Johto's and Hoenn's, when their lanes switch it on)."""
+        sg = self.area_data.get("safari_game")
+        return (isinstance(sg, dict) and bool(sg.get("screen"))) or self.game.story_manager.get_current_region() == "KANTO"
+
+    def _safari_meet(self, mover):
+        """A Safari Pokemon met on the map: FireRed's Safari battle on its own screen (src/states/battle_safari.py, shared
+        with Johto's and Hoenn's Safaris - Kanto G8, 12-14). Caught: kept as any catch here; else it's gone from the map."""
+        from src.states import battle_safari
+        self.encounter = mover
+        self.mode = "MAP"
+
+        def done(result, mon):
+            if result == "caught":
+                self._thrown_ball, self.throw_result = "SAFARI_BALL", "caught"
+                self._resolve_throw()
+                return
+            from src.world import dexnav as _dexnav
+            _dexnav.ended(self.game, mon, "fled")
+            if mover in self.run.floor.movers:
+                self.run.remove(mover)
+            if getattr(mon, "snack_visitor", None):
+                from src.world import poke_snacks as _snacks
+                _snacks.visitor_gone(self.game, mon.snack_visitor)
+            self.encounter = None
+
+        pygame.event.clear()
+        battle_safari.start(self.game, self, mover.payload, self.safari, done,
+                            background=self._get_battle_background_for_area())
 
     def _pick(self, which):
         if which == 0:
