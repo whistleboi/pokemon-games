@@ -681,6 +681,27 @@ check(all(_got[k][0] == v and _got[k][1] == 4 for k, v in _want.items()),
       f"talk across each Mart's counter: SoulSilver's second clerk sells the town's special Balls; two shoppers stand there too ({_got})")
 
 
+print("19) Sabrina on Olivine's dock, by the S.S. Aqua (12-13, HGSS): with Kanto's title and a phone, she gives her number")
+from src.world import leader_phone as _lp
+johto(badges=8)
+_kb0 = list(story.badges.get("KANTO", []))
+story.badges["KANTO"] = ["BOULDER", "CASCADE", "THUNDER", "RAINBOW", "SOUL", "MARSH", "VOLCANO", "EARTH"]
+story.inventory["POKEGEAR"] = 1
+story.story_flags.pop("kanto_phone_SABRINA", None)
+_ol = town("OLIVINE_CITY", None, room="harbor_2")
+check("Sabrina" not in [o.get("text") for o in _ol._people().values()], "before Kanto's title she isn't there")
+story.story_flags[story.champion_flag("KANTO")] = True
+_ol = town("OLIVINE_CITY", None, room="harbor_2")
+_sb = [s for s, o in _ol._people().items() if o.get("text") == "Sabrina"]
+w = meet(_ol, "Sabrina")
+check(_sb == [(13, 26)] and story.story_flags.get("kanto_phone_SABRINA") and any("Sunday" in str(l) for l in said),
+      f"after it, Sabrina waits on the dock where SoulSilver has her ({_sb}) and gives her number: Sundays around noon ({said[-2:]})")
+_ol = town("OLIVINE_CITY", None, room="harbor_2")
+check("Sabrina" not in [o.get("text") for o in _ol._people().values()], "...once she's in your phone, she's gone from the dock")
+story.story_flags.pop(story.champion_flag("KANTO"), None); story.story_flags.pop("kanto_phone_SABRINA", None)
+story.badges["KANTO"] = _kb0
+
+
 # (pictures to look at: the Bell Tower's Suicune, Ilex's Farfetch'd)
 johto(badges=8, flags=("wise_trio_beaten",), items=("CLEAR_BELL",))
 story.story_flags.pop("bell_tower_suicune_defeated", None)
