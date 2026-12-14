@@ -1,4 +1,5 @@
 {
+  "RIDE_SCENES": {"hoenn_briney_dewford": {"legs": [{"picture": ["graphics/tiles/em_ground/0_19.png", "graphics/tiles/em_top/0_19.png"], "sprite": "graphics/tiles/em/ow_boat_d.png", "from": [12, 54], "to": [12, 81], "frames": 110}, {"picture": ["graphics/tiles/em_ground/0_20.png", "graphics/tiles/em_top/0_20.png"], "sprite": "graphics/tiles/em/ow_boat_d.png", "from": [21, -2], "to": [21, 81], "frames": 190}, {"picture": ["graphics/tiles/em_ground/0_21.png", "graphics/tiles/em_top/0_21.png"], "sprite": "graphics/tiles/em/ow_boat_d.png", "from": [21, -2], "to": [21, 8], "frames": 45}, {"picture": ["graphics/tiles/em_ground/0_21.png", "graphics/tiles/em_top/0_21.png"], "sprite": "graphics/tiles/em/ow_boat_r.png", "from": [21, 8], "to": [72, 8], "frames": 150}, {"picture": ["graphics/tiles/em_ground/0_21.png", "graphics/tiles/em_top/0_21.png"], "sprite": "graphics/tiles/em/ow_boat_d.png", "from": [72, 8], "to": [72, 21], "frames": 50}, {"picture": ["graphics/tiles/em_ground/0_11.png", "graphics/tiles/em_top/0_11.png"], "sprite": "graphics/tiles/em/ow_boat_d.png", "from": [12, -2], "to": [12, 8], "frames": 50}]}, "hoenn_briney_104": {"legs": [{"picture": ["graphics/tiles/em_ground/0_11.png", "graphics/tiles/em_top/0_11.png"], "sprite": "graphics/tiles/em/ow_boat_u.png", "from": [12, 8], "to": [12, -2], "frames": 50}, {"picture": ["graphics/tiles/em_ground/0_21.png", "graphics/tiles/em_top/0_21.png"], "sprite": "graphics/tiles/em/ow_boat_u.png", "from": [72, 21], "to": [72, 8], "frames": 50}, {"picture": ["graphics/tiles/em_ground/0_21.png", "graphics/tiles/em_top/0_21.png"], "sprite": "graphics/tiles/em/ow_boat_l.png", "from": [72, 8], "to": [21, 8], "frames": 150}, {"picture": ["graphics/tiles/em_ground/0_21.png", "graphics/tiles/em_top/0_21.png"], "sprite": "graphics/tiles/em/ow_boat_u.png", "from": [21, 8], "to": [21, -2], "frames": 45}, {"picture": ["graphics/tiles/em_ground/0_20.png", "graphics/tiles/em_top/0_20.png"], "sprite": "graphics/tiles/em/ow_boat_u.png", "from": [21, 81], "to": [21, -2], "frames": 190}, {"picture": ["graphics/tiles/em_ground/0_19.png", "graphics/tiles/em_top/0_19.png"], "sprite": "graphics/tiles/em/ow_boat_u.png", "from": [12, 81], "to": [12, 54], "frames": 110}]}, "hoenn_briney_slateport": {"legs": [{"picture": ["graphics/tiles/em_ground/0_11.png", "graphics/tiles/em_top/0_11.png"], "sprite": "graphics/tiles/em/ow_boat_r.png", "from": [13, 9], "to": [21, 9], "frames": 40}, {"picture": ["graphics/tiles/em_ground/h6_0_22.png", "graphics/tiles/em_top/0_22.png"], "sprite": "graphics/tiles/em/ow_boat_r.png", "from": [-2, 9], "to": [61, 9], "frames": 150}, {"picture": ["graphics/tiles/em_ground/0_23.png", "graphics/tiles/em_top/0_23.png"], "sprite": "graphics/tiles/em/ow_boat_r.png", "from": [-2, 8], "to": [61, 8], "frames": 150}, {"picture": ["graphics/tiles/em_ground/0_24.png", "graphics/tiles/em_top/0_24.png"], "sprite": "graphics/tiles/em/ow_boat_r.png", "from": [-2, 48], "to": [20, 48], "frames": 70}, {"picture": ["graphics/tiles/em_ground/0_24.png", "graphics/tiles/em_top/0_24.png"], "sprite": "graphics/tiles/em/ow_boat_u.png", "from": [20, 48], "to": [20, 26], "frames": 70}]}, "hoenn_briney_slateport_back": {"legs": [{"picture": ["graphics/tiles/em_ground/0_24.png", "graphics/tiles/em_top/0_24.png"], "sprite": "graphics/tiles/em/ow_boat_d.png", "from": [20, 26], "to": [20, 48], "frames": 70}, {"picture": ["graphics/tiles/em_ground/0_24.png", "graphics/tiles/em_top/0_24.png"], "sprite": "graphics/tiles/em/ow_boat_l.png", "from": [20, 48], "to": [-2, 48], "frames": 70}, {"picture": ["graphics/tiles/em_ground/0_23.png", "graphics/tiles/em_top/0_23.png"], "sprite": "graphics/tiles/em/ow_boat_l.png", "from": [61, 8], "to": [-2, 8], "frames": 150}, {"picture": ["graphics/tiles/em_ground/h6_0_22.png", "graphics/tiles/em_top/0_22.png"], "sprite": "graphics/tiles/em/ow_boat_l.png", "from": [61, 9], "to": [-2, 9], "frames": 150}, {"picture": ["graphics/tiles/em_ground/0_11.png", "graphics/tiles/em_top/0_11.png"], "sprite": "graphics/tiles/em/ow_boat_l.png", "from": [21, 9], "to": [13, 9], "frames": 40}]}},
   "PACIFIDLOG_TOWN_SURF_PERCENTAGES": {"72": 50, "279": 35, "73": 15},
   "SOOTOPOLIS_CITY_SURF_PERCENTAGES": {"129": 100},
   "MOSSDEEP_CITY_SURF_PERCENTAGES": {"72": 50, "279": 35, "73": 15},
@@ -68,7 +69,13 @@
     "3050": { "id": 381, "form": "mega", "name": "Mega Latios" },
     "3051": { "id": 382, "form": "primal", "name": "Primal Kyogre" },
     "3052": { "id": 383, "form": "primal", "name": "Primal Groudon" },
-    "3053": { "id": 384, "form": "mega", "name": "Mega Rayquaza" }
+    "3053": { "id": 384, "form": "mega", "name": "Mega Rayquaza" },
+    "2260": { "id": 25, "form": "rock_star", "name": "Pikachu Rock Star" },
+    "2261": { "id": 25, "form": "belle", "name": "Pikachu Belle" },
+    "2262": { "id": 25, "form": "pop_star", "name": "Pikachu Pop Star" },
+    "2263": { "id": 25, "form": "phd", "name": "Pikachu, Ph.D." },
+    "2264": { "id": 25, "form": "libre", "name": "Pikachu Libre" },
+    "2265": { "id": 25, "form": "cosplay", "name": "Cosplay Pikachu" }
   },
   "GAME_TEXT": {
     "hoenn_birch_intro": ["Professor Birch: Quick! My bag! There are Poke Balls in it!", "Professor Birch: Pick one, any one, and help me out here!"],
@@ -82,9 +89,7 @@
     "hoenn_elite_four": ["Congratulations! You've reached the Pokémon League!"],
     "hoenn_legendary_awakening": ["The ground shakes... {legend} has awakened!"],
     "hoenn_newgame_intro": [
-      "The moving truck rumbles to a stop in Littleroot Town.",
-      "Mom: Here we are, {player_name}! Our new home in the Hoenn region!",
-      "Mom: Professor Birch lives just next door. Why don't you go say hello?"
+      "The moving truck rumbles to a stop. Its back door slides open..."
     ],
     "hoenn_mom_newstart_1": [
       "Mom: The movers finally left! Most of the boxes are still packed, though.",
@@ -792,8 +797,8 @@
       "travel_options": [
         {"text": "Route 106", "target_area": "HOENN_ROUTE_106"},
         {"text": "Route 107", "target_area": "HOENN_ROUTE_107", "condition": "has_item:HM_SURF"},
-        {"text": "Boat to Slateport", "door": "harbor", "target_area": "SLATEPORT_CITY", "condition": ["met_steven"]},
-        {"text": "Boat to Route 104", "door": "harbor", "target_area": "HOENN_ROUTE_104"}
+        {"text": "Boat to Slateport", "door": "harbor", "target_area": "SLATEPORT_CITY", "ride": "hoenn_briney_slateport", "condition": ["met_steven"]},
+        {"text": "Boat to Route 104", "door": "harbor", "target_area": "HOENN_ROUTE_104", "ride": "hoenn_briney_104"}
       ],
       "explore_options": [
         { "text": "Heal", "action": "HEAL" },
@@ -814,7 +819,7 @@
         {"text": "Route 110", "target_area": "HOENN_ROUTE_110", "condition": "oceanic_museum_cleared"},
         {"text": "Oceanic Museum", "door": "museum", "target_area": "HOENN_OCEANIC_MUSEUM"},
         {"text": "Route 134", "target_area": "HOENN_ROUTE_134", "condition": "has_item:HM_SURF"},
-        {"text": "Boat to Dewford", "door": "harbor", "target_area": "DEWFORD_TOWN", "condition": "has_knuckle_badge"},
+        {"text": "Boat to Dewford", "door": "harbor", "target_area": "DEWFORD_TOWN", "ride": "hoenn_briney_slateport_back", "condition": "has_knuckle_badge"},
         {"text": "S.S. Tidal", "door": "harbor", "target_area": "HOENN_SS_TIDAL", "condition": "beat_hoenn_champion"},
         {"text": "Southern Island", "door": "harbor", "target_area": "HOENN_SOUTHERN_ISLAND", "item_condition": "EON_TICKET", "message": "The ship sails south across the sea to Southern Island."}
       ],
@@ -1084,7 +1089,7 @@
       ],
       "next_area": "OLDALE_TOWN",
       "region": "HOENN",
-        "starter_event": {"walk_up": {"look": "sheet:em_64.png", "flag": "hoenn_birch_walked_up", "lines": ["Professor Birch hurries over and picks up his bag.", "Professor Birch: Whew... you saved me! I'm Birch, the Pokemon Professor.", "Professor Birch: Let's head back to my lab in Littleroot Town!"]}, "lines": ["Help! Somebody, help me!", "A man is running in circles... a wild POOCHYENA is chasing him!", "Professor Birch: You there! Please help me!"], "boss": {"id": 261, "name": "Poochyena", "level": 2, "exact_level": true, "no_catch": true, "victory_flag": "hoenn_birch_rescued", "lines": ["The wild POOCHYENA turns to face you!"], "won": ["The POOCHYENA ran off into the tall grass!"]}, "return_to": "LITTLEROOT_TOWN", "return_until": "hoenn_birch_thanked"},
+        "starter_event": {"walk_up": {"look": "sheet:em_64.png", "flag": "hoenn_birch_walked_up", "lines": ["Professor Birch hurries over and picks up his bag.", "Professor Birch: Whew... you saved me! I'm Birch, the Pokemon Professor.", "Professor Birch: Let's head back to my lab in Littleroot Town!"]}, "scene_flag": "hoenn_birch_chased", "lines": ["You open the Professor's bag. Three Pok\u00e9 Balls!"], "boss": {"id": 261, "name": "Poochyena", "level": 2, "exact_level": true, "no_catch": true, "victory_flag": "hoenn_birch_rescued", "lines": ["The wild POOCHYENA turns to face you!"], "won": ["The POOCHYENA ran off into the tall grass!"]}, "return_to": "LITTLEROOT_TOWN", "return_until": "hoenn_birch_thanked"},
         "horde_pool_percentages": "HOENN_ROUTE_101_HORDE_PERCENTAGES",
         "horde_rate": 0.1,
         "horde_levels": [2, 2],
@@ -3804,7 +3809,7 @@
       "professor": "Professor Birch",
       "intro_text": "hoenn_birch_intro",
       "starter_text": "hoenn_birch_starter",
-      "newgame_text": "hoenn_newgame_intro",
+      "newgame_text": "hoenn_newgame_intro", "start_pos": [3, 10],
       "dex_range": [252, 386],
       "mom_newstart_text": ["hoenn_mom_newstart_1", "hoenn_mom_newstart_2", "hoenn_mom_newstart_3"],
       "mom_home_text": ["hoenn_mom_home_1", "hoenn_mom_home_2", "hoenn_mom_home_3"],

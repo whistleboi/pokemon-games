@@ -91,6 +91,8 @@ area_memory            systems  world           # (12-14: memory over a 64-area 
 day_parts              systems  world,quick     # (12-14: one game-wide day / night - src/world/game_clock.py's parts of the day, every reader folded in unchanged)
 battle_forms           systems  battle,quick    # (12-14: a foe's form change at set HP points - Zygarde 10% / 50% / Complete - and loss_ok battles)
 boosts                 systems  world,quick     # (12-14: timed boosts game-wide - Pass Powers, O-Powers, Roto Loto - src/world/boosts.py)
+battle_many            systems  battle,quick    # (12-14 S10: N against one - a trainer's team at once, trainer + wild, a Totem beside its allies, S.O.S. helpers that join, raids with partners; src/states/battle_many.py)
+battle_styles          systems  battle,quick    # (12-14 S12: Agile / Strong on mastered moves, Legends: Arceus's action order, Frostbite / Drowsy - battle option "styles", src/states/battle_styles.py)
 coop_map               main     maps,quick   # (12-12: the co-op guest's map and mini-map, an ordinary map and Paldea's West Province, 815 tiles wide; no second device)
 partners               systems  world
 walkup                 systems  world,wild
@@ -163,6 +165,7 @@ hoenn_hill             hoenn    world
 hoenn_pyramid          hoenn    world
 hoenn_side             hoenn    world
 hoenn_contest          hoenn    world
+hoenn_scenes           hoenn    world
 hoenn_looks            hoenn    look
 hoenn_maps             hoenn    maps
 hoenn_played           hoenn    story

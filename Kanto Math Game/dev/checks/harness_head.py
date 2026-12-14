@@ -1,5 +1,18 @@
 import os, sys
 S = sys.argv[1]
+import atexit as _atexit_mem
+def _peak_mem_note():   # (Checks 12-14: the suite's peak memory, for run.sh / run_par.sh's "MB" and out/timings.tsv - so the
+    try:                #  heavy ones can be found and trimmed; Windows' peak working set, else the peak resident size)
+        import psutil
+        _mi = psutil.Process().memory_info()
+        _mb = getattr(_mi, "peak_wset", 0) // 2**20
+        if not _mb:
+            import resource
+            _mb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024
+        print(f"(peak memory: {_mb} MB)", flush=True)
+    except Exception:
+        pass
+_atexit_mem.register(_peak_mem_note)
 os.environ["SDL_VIDEODRIVER"] = "dummy"; os.environ["SDL_AUDIODRIVER"] = "dummy"
 sys.path.insert(0, os.getcwd())
 import pygame
@@ -74,3 +87,32 @@ story.region_stores[story.LINKED] = _store
 import src.world.ambush as _ambush_mod
 _ambush_mod._checks_tick = _ambush_mod.tick
 _ambush_mod.tick = lambda ds, rng=None: None
+
+# Memory (Checks 12-14, the hub's ask): a walked map's flat picture (_floor_surf) is 30-120 MB, and a suite that keeps each
+# place's state in a variable of its own (_r29 = kanto(...)) kept every one - dungeon_johto peaked past 4 GB. When a new
+# walked map opens, the ones you left let theirs go; the game makes it again if one is drawn later (_floor_stale). And the
+# states left behind sit in reference cycles: a collection once memory has grown 400 MB since the last (as dungeon_kanto did).
+import weakref as _wr_mem, gc as _gc_mem
+def _rss_mem():
+    try:
+        import psutil
+        return psutil.Process().memory_info().rss // 2**20
+    except Exception:
+        return None
+_gc_floor = [None]
+from src.states.overworld.dungeon import DungeonState as _DS_mem
+_ds_left = _wr_mem.WeakSet()
+_ds_init0 = _DS_mem.__init__
+def _ds_init_mem(self, *a, **k):
+    for _o in list(_ds_left):
+        if _o is not g.current_state and _o.__dict__.get("_floor_surf") is not None:
+            _o._floor_surf = None
+            _o.__dict__.pop("_floor_chunk", None)
+    _m = _rss_mem()
+    if _m is not None and (_gc_floor[0] is None or _m > _gc_floor[0] + 400):
+        _gc_mem.collect()
+        _gc_floor[0] = _rss_mem()
+    _ds_init0(self, *a, **k)
+    _ds_left.add(self)
+if not os.environ.get("CHECKS_NO_MEMTRIM"):   # (CHECKS_NO_MEMTRIM=1: without it, to compare)
+    _DS_mem.__init__ = _ds_init_mem

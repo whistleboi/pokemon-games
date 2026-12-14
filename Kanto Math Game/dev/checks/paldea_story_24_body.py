@@ -48,7 +48,16 @@ check(talk_to(MT, "Kieran's house") and flags.get("pd_kt_stolen"), f"Kieran's ru
 st = town(AH, zone_tile(AH, "pd_kt_kieran4_on")); settle(60)
 fight([(469, 68), (207, 66), (845, 65), (1011, 69), (62, 71)], "Kieran at Loyalty Plaza (Yanmega, Gligar, Cramorant, Dipplin, Poliwrath - Lv 65-71)")
 settle(300)
-check(flags.get("pd_kt_kieran4"), "Kieran beaten: the statues crack, the Loyal Three alive (his after-battle lines)")
+check(flags.get("pd_kt_kieran4"), "Kieran beaten")
+said.clear()   # (F12 12-14, as in Scarlet: the Loyal Three Monument breaks in a pillar of purple light, and they run off)
+st = town(AH, zone_tile(AH, "pd_kt_kieran4")); settle(1)   # (back on the map where you beat him: after win() the map isn't up)
+for _ in range(12):
+    settle(200)
+    if flags.get("pd_kt_loyal_wake") and not _busy(g.current_state):
+        break
+_h = heard().lower()
+check(flags.get("pd_kt_loyal_wake") and "pillar of purple light" in _h and "kitakami hall" in _h and "mask" in _h,
+      f"the monument breaks: the Loyal Three wake and race off, Carmine sees them {said[:2]} {said[-1:]}")
 
 print("87) The caretaker at Kitakami Hall; Munkidori at the Dreaded Den")
 check(talk_to(KH, "Caretaker") and flags.get("pd_kt_caretaker"), f"the caretaker: they've gone for the den {said[-2:]}")

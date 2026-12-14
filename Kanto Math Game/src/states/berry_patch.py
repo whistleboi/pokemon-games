@@ -1,9 +1,8 @@
 """Berry screens (Jordan, 11-12: the berry patches): choosing a Berry to plant in soft soil (src/world/berries.py), and
 the Pokeblock Kit (ORAS: Lisia's gift with the Contest Pass), which turns Berries into Pokeblocks.
 
-The Kit: pick up to four different Berries; each makes a Pokeblock of its strongest flavor's color (Spicy red for
-Cool, Dry blue for Beauty, Sweet pink for Cute, Bitter green for Smart, Sour yellow for Tough), two from a Berry with
-a strong flavor (20 or more)."""
+The Kit: two to four different Berries make that many Pokeblocks, as Omega Ruby / Alpha Sapphire (blocks_from, Hoenn
+G9 part 4): the colour used most, Rainbow from four colours, "+" more often from rarer Berries."""
 import pygame
 
 from src.states.poffin import _MenuState, _button_row
@@ -17,15 +16,60 @@ MAX_KIT_BERRIES = 4
 PER_PAGE = 8
 
 
-def blocks_from(berries):
-    """{pokeblock: count} from these Berries."""
+# Omega Ruby / Alpha Sapphire's Kit (Hoenn G9 part 4, 12-14; Bulbapedia "Pokeblock"): two to four Berries make that many
+# Pokeblocks, of the colour used most (one of them at random on a tie), or Rainbow from four colours; a rarer Berry makes
+# "+" blocks more often. Each Berry's colour and rarity is the page's table; the chances for each rarity are ours (the
+# page has none).
+ORAS_BERRY = {   # rarity: {colour: Berries}
+    "very_low": {"RED": "CHERI FIGY LEPPA RAZZ", "BLUE": "BLUK CHESTO ORAN WIKI", "PINK": "MAGO NANAB PECHA PERSIM",
+                 "GREEN": "AGUAV RAWST WEPEAR", "YELLOW": "ASPEAR IAPAPA PINAP"},
+    "low": {"RED": "POMEG TAMATO", "BLUE": "BELUE CORNN KELPSY PAMTRE", "PINK": "MAGOST QUALOT SPELON",
+            "GREEN": "DURIN HONDEW LUM RABUTA WATMEL", "YELLOW": "GREPA NOMEL SITRUS"},
+    "medium": {"RED": "CHOPLE HABAN OCCA PAYAPA ROSELI", "BLUE": "COBA PASSHO YACHE", "PINK": "COLBUR KASIB",
+               "GREEN": "BABIRI KEBIA RINDO TANGA", "YELLOW": "CHARTI CHILAN SHUCA WACAN"},
+    "medium_high": {"BLUE": "APICOT GANLON", "PINK": "KEE PETAYA", "GREEN": "SALAC", "YELLOW": "LIECHI MARANGA"},
+    "high": {"RED": "CUSTAP", "BLUE": "ROWAP", "GREEN": "MICLE", "YELLOW": "ENIGMA JABOCA"},
+    "sure": {"PINK": "LANSAT", "GREEN": "STARF"},
+}
+PLUS_CHANCE = {"very_low": 0.05, "low": 0.12, "medium": 0.25, "medium_high": 0.4, "high": 0.6, "sure": 1.0}
+_COLOUR_BLOCK = {"RED": "RED_POKEBLOCK", "BLUE": "BLUE_POKEBLOCK", "PINK": "PINK_POKEBLOCK", "GREEN": "GREEN_POKEBLOCK",
+                 "YELLOW": "YELLOW_POKEBLOCK"}
+_FLAVOR_COLOUR = {"SPICY": "RED", "DRY": "BLUE", "SWEET": "PINK", "BITTER": "GREEN", "SOUR": "YELLOW"}
+MIN_KIT_BERRIES = 2
+
+
+def berry_colour(b):
+    """(colour, rarity) of a Berry in ORAS (a Berry not on the page: its strongest flavour's colour, very low)."""
+    name = str(b).replace("_BERRY", "")
+    for tier, cols in ORAS_BERRY.items():
+        for col, names in cols.items():
+            if name in names.split():
+                return col, tier
+    fl = BERRIES.get(b) or {"SPICY": 1}
+    return _FLAVOR_COLOUR[max(fl, key=fl.get)], "very_low"
+
+
+def blocks_from(berries, rng=None):
+    """{pokeblock: count} from these Berries (ORAS's Kit)."""
+    import random as _random
+    rng = rng or _random.Random()
+    berries = [b for b in berries if b in BERRIES]
+    if not berries:
+        return {}
+    info = [berry_colour(b) for b in berries]
+    counts = {}
+    for col, _ in info:
+        counts[col] = counts.get(col, 0) + 1
+    if len(counts) >= 4:
+        block = "RAINBOW_POKEBLOCK"
+    else:
+        top = max(counts.values())
+        block = _COLOUR_BLOCK[rng.choice(sorted(c for c, n in counts.items() if n == top))]
+    plus = max(PLUS_CHANCE[t] for _, t in info)
     out = {}
-    for b in berries:
-        fl = BERRIES.get(b) or {}
-        if not fl:
-            continue
-        top = max(fl, key=fl.get)
-        out[BLOCK_OF[top]] = out.get(BLOCK_OF[top], 0) + (2 if fl[top] >= 20 else 1)
+    for _ in berries:
+        k = block + ("_PLUS" if rng.random() < plus else "")
+        out[k] = out.get(k, 0) + 1
     return out
 
 
@@ -105,7 +149,7 @@ class PokeblockKitState(_BerryPick):
 
     def show(self):
         self.dialogue_box.set_visibility(False)
-        controls = [("MAKE!", self.make, GREEN if self.selected else GRAY, None), ("BACK", self.back, RED, None)]
+        controls = [("MAKE!", self.make, GREEN if len(self.selected) >= MIN_KIT_BERRIES else GRAY, None), ("BACK", self.back, RED, None)]
         if len(self.owned()) > PER_PAGE:
             controls.insert(1, ("MORE BERRIES", self.next_page, (90, 90, 140), None))
         self.set_buttons(self.berry_buttons(self.selected) + _button_row(self.game, controls, self.box_rect.top - 76, width=200, height=56))
@@ -118,7 +162,9 @@ class PokeblockKitState(_BerryPick):
         self.show()
 
     def make(self):
-        if not self.selected:
+        if len(self.selected) < MIN_KIT_BERRIES:   # (ORAS: two to four Berries)
+            if self.selected:
+                self.say(["Put in at least two Berries!"], self.show)
             return
         inv = self.story.inventory
         for b in self.selected:
@@ -130,7 +176,7 @@ class PokeblockKitState(_BerryPick):
             inv[k] = inv.get(k, 0) + n
         names = ", ".join(berry_name(b) for b in self.selected)
         self.selected = []
-        lines = [f"Into the Kit: {names}."] + [f"You made {n} {k.replace('_', ' ').title().replace('Pokeblock', 'Pokéblock')}{'s' if n > 1 else ''}!"
+        lines = [f"Into the Kit: {names}."] + [f"You made {n} {k.replace('_', ' ').title().replace('Pokeblock', 'Pokéblock').replace(' Plus', ' +')}{'s' if n > 1 else ''}!"
                                                for k, n in made.items()]
         self.game.data.save()
         self.say(lines, self.show if self.owned() else self.back)

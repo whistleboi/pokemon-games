@@ -1924,6 +1924,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             sc.tick()
             if not sc.busy():  # (a scene just ended: whoever it held and whose story step is done leaves: the beaten rival)
                 self._sync_figures()
+                self._clear_boulders()   # (whoever stands "when" the scene's flag is set: in their places now - G11)
+                _se = self.area_data.get("starter_event") or {}
+                if _se.get("scene_flag") and self.game.story_manager.story_flags.get(_se["scene_flag"]):
+                    self.route_starter_event()   # (the scene before the starter: now the bag - Route 101, G11)
         elif self._ready() and not self.walk_goal:
             sc.check()
 
@@ -2013,8 +2017,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             shown.append(1)
             self.npc_say(lines, then)
         _run_story_event(self, key, lambda c: self._check_route_condition(c, False), show)
-        if not shown:  # (a battle or a scene of its own began instead: the scene carries on once you're back)
-            then()
+        _ev = key if isinstance(key, dict) else {}
+        if not shown and _ev.get("scene") != "wally_catch":  # (a battle or a scene of its own began instead: the scene carries on once you're back;
+            then()                                          #  Wally's catch says its "after" lines once back, and goes on from those - G11)
 
     def _actor_img(self, sheet, facing, frame, native=False):
         """A scene's walker: a person's walking sheet, or a Pokemon ("mon:<species>": its following sprite). native: drawn
@@ -4671,7 +4676,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                     if str(f.decor.get(t, "")).startswith(kind + ":"):
                         del f.decor[t]
                         f.tiles[t[1]][t[0]] = core.FLOOR
-                elif t not in f.decor or (f.decor[t] == "building" and bar.get("look")):  # (or on the picture's own solid ground: the legend asleep in its pool)
+                elif t not in f.decor or (bar.get("look") and (f.decor[t] == "building" or (bar.get("when") and str(f.decor[t]).startswith("ledge:")))):  # (or on the picture's own solid ground: the legend asleep in its pool; one who turns up after a scene, on a ledge's tile: Birch, G11)
                     f.decor[t] = f"{kind}:{t[0]},{t[1]}"
                     f.tiles[t[1]][t[0]] = core.WALL
         for t, what in core.marked_decor(f.decor):   # (only "kind:x,y" entries are looked at: not a whole-area map's every wall, 12-07)
@@ -6809,6 +6814,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             img = self._actor_img(a["sheet"], a["m"].facing, a["m"].frame(), native=bool(a.get("native")))
             if img is not None:
                 screen.blit(img, img.get_rect(midbottom=(ar.centerx, ar.bottom - 2)))
+            if a["m"].emote > 0:   # (a scene's "!": ORAS's surprised people, G10)
+                emotes.append(ar)
+        if hasattr(self, "run") and getattr(self._scenes(), "you_emote", 0) > 0:   # (your own "!" in a scene)
+            emotes.append(at(*self.run.player))
         for er in emotes:  # (someone has noticed you: a "!" over them)
             theme.shadow_text(screen, "!", fonts["label"], er.centerx - 4, er.y - 34, color=(230, 60, 50))
         # you, your trainer, with your lead Pokemon a step behind
@@ -7032,6 +7041,12 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
     def _draw_rest(self, screen, view, fonts, at):
         """Over the map: its frame, the HUD, the encounter, the dialogue."""
+        _sc = getattr(self, "_scene_run", None)
+        if _sc is not None and getattr(_sc, "fade_left", 0) > 0 and _sc.fade_n:   # (a scene's fade: to black and back, G10)
+            half = _sc.fade_n / 2.0
+            _dark = pygame.Surface(view.size)
+            _dark.set_alpha(int(255 * max(0.0, 1.0 - abs(_sc.fade_left - half) / half)))
+            screen.blit(_dark, view.topleft)
         draw_frame(screen, view)
         self._draw_hud(screen)
         if self._slope_on():

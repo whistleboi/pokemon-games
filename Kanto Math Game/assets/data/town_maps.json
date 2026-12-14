@@ -99890,9 +99890,8 @@
     "text": "Juice stand clerk",
     "action": "EVENT",
     "event": {
-     "lines": [
-      "Welcome to the Aprijuice stand! ...Sorry, the juicer's still on its way. Come back another day!"
-     ]
+     "world": "pokeathlon",
+     "part": "stand"
     }
    },
    {
@@ -99908,10 +99907,8 @@
     "text": "Jogger",
     "action": "EVENT",
     "event": {
-     "lines": [
-      "It's no good at battles, but nothing beats it at running, thanks to our walk every morning!",
-      "My goal is a thousand dashes! What's yours? Having a goal makes everything more fun."
-     ]
+     "world": "pokeathlon",
+     "part": "jogger"
     }
    },
    {
@@ -115885,6 +115882,46 @@
   },
   "scenes": [
    {
+    "trigger": "enter",
+    "condition": [
+     "not:received_starter_hoenn",
+     "not:hoenn_birch_chased"
+    ],
+    "flag": "hoenn_truck_intro",
+    "oras": [
+     5,
+     1
+    ],
+    "cast": [
+     {
+      "you_by": [
+       [
+        1,
+        0
+       ]
+      ],
+      "face": "r"
+     },
+     {
+      "sheet": "b2_mom.png",
+      "from": [
+       5,
+       9
+      ],
+      "to": "player",
+      "leave": [
+       5,
+       9
+      ],
+      "lines": [
+       "Mom: {player_name}, we're here! This is Littleroot Town, our new home in Hoenn.",
+       "Mom: The movers' Pokémon are bringing in the boxes, so it's a mess inside for now.",
+       "Mom: Professor Birch lives right here in town. Why don't you go and say hello?"
+      ]
+     }
+    ]
+   },
+   {
     "trigger": {
      "zone": [
       8,
@@ -115897,18 +115934,120 @@
     "flag": "hoenn_mom_sendoff",
     "cast": [
      {
+      "you_by": [],
+      "lines": [
+       "Mom: {player_name}! Wait a moment!"
+      ]
+     },
+     {
+      "emote": true,
+      "you_by": [],
+      "wait": 8
+     },
+     {
+      "face": "d",
+      "you_by": []
+     },
+     {
+      "you": [
+       [
+        10,
+        6
+       ]
+      ],
+      "fade": 30,
+      "look": [
+       11,
+       7
+      ],
+      "wait": 30
+     },
+     {
+      "path": [
+       [
+        10,
+        8
+       ]
+      ],
       "sheet": "b2_mom.png",
       "from": [
        5,
        9
       ],
-      "to": "player",
-      "leave": "back",
+      "stay": true
+     },
+     {
       "lines": [
-       "Mom: {player_name}! Did you meet the Professor? And you've got a Pokémon of your own!",
+       "Mom: {player_name}! Did you meet the Professor? And you've got a Pokémon of your own!"
+      ],
+      "look": [
+       11,
+       6
+      ],
+      "wait": 8,
+      "as": 4,
+      "stay": true
+     },
+     {
+      "lines": [
        "Mom: I'm so proud of you. Just don't push yourself too hard. Come home whenever you need a rest!"
-      ]
+      ],
+      "wait": 8,
+      "as": 4,
+      "stay": true
+     },
+     {
+      "face": "d",
+      "as": 4,
+      "stay": true
+     },
+     {
+      "path": [
+       [
+        10,
+        9
+       ]
+      ],
+      "look": [
+       11,
+       8
+      ],
+      "as": 4,
+      "stay": true
+     },
+     {
+      "face": "u",
+      "as": 4,
+      "stay": true
+     },
+     {
+      "face": "l",
+      "wait": 8,
+      "fade": 30,
+      "look": [
+       14,
+       5
+      ],
+      "as": 4,
+      "stay": true
+     },
+     {
+      "path": [
+       [
+        5,
+        9
+       ]
+      ],
+      "as": 4,
+      "stay": true
+     },
+     {
+      "as": 4
      }
+    ],
+    "oras": [
+     6,
+     12
     ]
    }
   ],
@@ -116372,7 +116511,51 @@
    "5,8": "home",
    "14,8": "rival",
    "7,16": "lab"
-  }
+  },
+  "barred": [
+   {
+    "tiles": [
+     [
+      2,
+      10
+     ]
+    ],
+    "look": "ow:em:truck",
+    "until": {
+     "flag_condition": "hoenn_birch_chased"
+    },
+    "lines": [
+     "The moving truck. The movers are still unloading boxes."
+    ]
+   },
+   {
+    "tiles": [
+     [
+      1,
+      9
+     ],
+     [
+      2,
+      9
+     ],
+     [
+      3,
+      9
+     ],
+     [
+      1,
+      10
+     ]
+    ],
+    "look": "unseen",
+    "until": {
+     "flag_condition": "hoenn_birch_chased"
+    },
+    "lines": [
+     "The moving truck."
+    ]
+   }
+  ]
  },
  "HOENN_ROUTE_101": {
   "art": [
@@ -116626,6 +116809,301 @@
   "scenes": [
    {
     "trigger": "enter",
+    "condition": "not:received_starter_hoenn",
+    "flag": "hoenn_birch_chased",
+    "cast": [
+     {
+      "cry": 261,
+      "you_by": [],
+      "lines": [
+       "Help! Somebody, help me!"
+      ]
+     },
+     {
+      "emote": true,
+      "you_by": [],
+      "wait": 8
+     },
+     {
+      "face": "r",
+      "path": [
+       [
+        7,
+        15
+       ],
+       [
+        8,
+        15
+       ],
+       [
+        9,
+        15
+       ],
+       [
+        9,
+        14
+       ],
+       [
+        9,
+        13
+       ],
+       [
+        9,
+        12
+       ],
+       [
+        9,
+        11
+       ],
+       [
+        10,
+        11
+       ],
+       [
+        11,
+        11
+       ],
+       [
+        12,
+        12
+       ],
+       [
+        11,
+        13
+       ],
+       [
+        10,
+        13
+       ],
+       [
+        9,
+        12
+       ],
+       [
+        10,
+        11
+       ],
+       [
+        11,
+        11
+       ],
+       [
+        12,
+        12
+       ],
+       [
+        11,
+        13
+       ],
+       [
+        10,
+        13
+       ],
+       [
+        9,
+        12
+       ],
+       [
+        10,
+        11
+       ],
+       [
+        11,
+        11
+       ],
+       [
+        12,
+        12
+       ],
+       [
+        11,
+        13
+       ],
+       [
+        10,
+        13
+       ],
+       [
+        9,
+        13
+       ]
+      ],
+      "fade": 15,
+      "look": [
+       10,
+       16
+      ],
+      "wait": 15,
+      "sheet": "em_64.png",
+      "from": [
+       6,
+       15
+      ],
+      "stay": true
+     },
+     {
+      "path": [
+       [
+        6,
+        15
+       ],
+       [
+        7,
+        15
+       ],
+       [
+        8,
+        15
+       ],
+       [
+        9,
+        15
+       ],
+       [
+        9,
+        14
+       ],
+       [
+        9,
+        13
+       ],
+       [
+        9,
+        12
+       ],
+       [
+        9,
+        11
+       ],
+       [
+        10,
+        11
+       ],
+       [
+        11,
+        11
+       ],
+       [
+        12,
+        12
+       ],
+       [
+        11,
+        13
+       ],
+       [
+        10,
+        13
+       ],
+       [
+        9,
+        12
+       ],
+       [
+        10,
+        11
+       ],
+       [
+        11,
+        11
+       ],
+       [
+        12,
+        12
+       ],
+       [
+        11,
+        13
+       ],
+       [
+        10,
+        13
+       ],
+       [
+        9,
+        12
+       ],
+       [
+        10,
+        11
+       ],
+       [
+        11,
+        11
+       ],
+       [
+        12,
+        12
+       ],
+       [
+        11,
+        13
+       ],
+       [
+        10,
+        13
+       ]
+      ],
+      "sheet": "mon:261",
+      "from": [
+       5,
+       15
+      ],
+      "stay": true,
+      "concurrent": true
+     },
+     {
+      "you": [
+       [
+        11,
+        15
+       ]
+      ],
+      "cry": 261,
+      "fade": 15,
+      "look": [
+       10,
+       14
+      ],
+      "wait": 15
+     },
+     {
+      "face": "u",
+      "you_by": [],
+      "cry": 261
+     },
+     {
+      "as": 3
+     },
+     {
+      "as": 2
+     },
+     {
+      "lines": [
+       "Professor Birch: You there! Please, help me! This Poochyena won't leave me be! In my bag - grab a Poké Ball!"
+      ],
+      "look": [
+       10,
+       15
+      ],
+      "sheet": "em_64.png",
+      "from": [
+       9,
+       13
+      ],
+      "stay": true
+     },
+     {
+      "as": 8
+     }
+    ],
+    "oras": [
+     23,
+     1
+    ]
+   },
+   {
+    "trigger": "enter",
     "condition": "received_pokedex_hoenn",
     "flag": "hoenn_rival_101_tips",
     "cast": [
@@ -116672,7 +117150,10 @@
     },
     "lines": [
      "Professor Birch: Help! Please help me!"
-    ]
+    ],
+    "when": {
+     "flag_condition": "hoenn_birch_chased"
+    }
    },
    {
     "tiles": [
@@ -116688,7 +117169,10 @@
     },
     "lines": [
      "A wild POOCHYENA!"
-    ]
+    ],
+    "when": {
+     "flag_condition": "hoenn_birch_chased"
+    }
    },
    {
     "tiles": [
@@ -116703,7 +117187,10 @@
     },
     "lines": [
      "A bag, dropped in the grass."
-    ]
+    ],
+    "when": {
+     "flag_condition": "hoenn_birch_chased"
+    }
    }
   ],
   "overheads": [
@@ -117305,6 +117792,194 @@
   },
   "scenes": [
    {
+    "trigger": "enter",
+    "condition": "hoenn_wally_lesson",
+    "flag_condition": "not helped_wally",
+    "flag": "hoenn_wally_caught",
+    "cast": [
+     {
+      "path": [
+       [
+        8,
+        8
+       ]
+      ],
+      "look": [
+       8,
+       8
+      ],
+      "sheet": "em_135.png",
+      "from": [
+       2,
+       8
+      ],
+      "stay": true
+     },
+     {
+      "you": [
+       [
+        7,
+        8
+       ]
+      ]
+     },
+     {
+      "face": "l",
+      "wait": 45,
+      "as": 0,
+      "stay": true
+     },
+     {
+      "lines": [
+       "Wally: So this is where wild Pokémon live... The grass is taller than I thought."
+      ],
+      "as": 0,
+      "stay": true
+     },
+     {
+      "path": [
+       [
+        8,
+        6
+       ]
+      ],
+      "as": 0,
+      "stay": true
+     },
+     {
+      "face": "u",
+      "you_by": []
+     },
+     {
+      "face": "d",
+      "as": 0,
+      "stay": true
+     },
+     {
+      "lines": [
+       "Wally: I'll go in a little way. Zigzagoon, stay close to me, okay?"
+      ],
+      "as": 0,
+      "stay": true
+     },
+     {
+      "face": "l",
+      "as": 0,
+      "stay": true
+     },
+     {
+      "emote": true,
+      "wait": 8,
+      "as": 0,
+      "stay": true
+     },
+     {
+      "face": "l",
+      "as": 0,
+      "stay": true
+     },
+     {
+      "lines": [
+       "Wally: Th-the grass moved! There's a Pokémon in there!"
+      ],
+      "as": 0,
+      "stay": true
+     },
+     {
+      "lines": [
+       "Wally: Here I go!"
+      ],
+      "look": [
+       8,
+       8
+      ],
+      "wait": 15,
+      "as": 0,
+      "stay": true,
+      "event": {
+       "lines": [
+        "Wally creeps into the tall grass with Zigzagoon at his side..."
+       ],
+       "scene": "wally_catch",
+       "after": [
+        "Wally: It's in the Ball... it's really in there!"
+       ]
+      }
+     },
+     {
+      "path": [
+       [
+        8,
+        8
+       ]
+      ],
+      "as": 0,
+      "stay": true
+     },
+     {
+      "face": "r",
+      "you_by": []
+     },
+     {
+      "face": "l",
+      "as": 0,
+      "stay": true
+     },
+     {
+      "lines": [
+       "Wally: I caught a Ralts! Me! Thank you for staying with me, {player_name}.",
+       "Wally: Let's go back and show your dad!"
+      ],
+      "as": 0,
+      "stay": true
+     },
+     {
+      "path": [
+       [
+        1,
+        9
+       ]
+      ],
+      "as": 0,
+      "stay": true
+     },
+     {
+      "face": "l",
+      "you_by": []
+     },
+     {
+      "you": [
+       [
+        2,
+        8
+       ]
+      ]
+     },
+     {
+      "as": 0
+     }
+    ],
+    "oras": [
+     24,
+     6
+    ],
+    "event": {
+     "lines": [
+      "Norman: Wally, you caught a Pokémon on your own. Well done!",
+      "Wally: I'll take good care of Ralts. Thank you both! I'm off to Verdanturf now.",
+      "Norman: {player_name}, I'm a Gym Leader. Earn four badges, then come and challenge me.",
+      "Norman: Start with Roxanne in Rustboro City, past Route 104 and Petalburg Woods."
+     ],
+     "flag": "helped_wally",
+     "travel": "PETALBURG_CITY",
+     "land": [
+      "gym",
+      4,
+      4
+     ]
+    }
+   },
+   {
     "trigger": {
      "zone": [
       1,
@@ -117761,9 +118436,13 @@
     "approach": true,
     "lines": [
      "Norman: {player_name}? You came all this way on your own? And with a Pokémon, too!",
-     "Norman: Come inside the Gym. Let's talk."
+     "Norman: Come inside the Gym. Let's talk.",
+     "A thin boy comes up behind your dad. Wally: Um... excuse me. I'm Wally.",
+     "Wally: I'm moving to Verdanturf Town, where the air is cleaner. I'd like a Pokémon to keep me company...",
+     "Wally: But I've never caught one before.",
+     "Norman: Then borrow my Zigzagoon and this Poké Ball. {player_name}, go with Wally to Route 102!"
     ],
-    "then": "event:norman_wally",
+    "then": "event:norman_wally_walk",
     "after": "home"
    }
   ],
@@ -119452,7 +120131,33 @@
     "text": "Mr. Briney",
     "action": "EVENT",
     "event": {
-     "lines": [
+     "stages": [
+      {
+       "ready": [
+        "met_mr_stone"
+       ],
+       "lines": [
+        "Mr. Briney: Ahoy, {player_name}! Peeko and the sea are calling. Shall we sail?"
+       ],
+       "ask": "SAIL TO?",
+       "cancel": [
+        "Mr. Briney: Whenever you're ready. Peeko and I will wait right here."
+       ],
+       "travel_choices": [
+        {
+         "text": "Dewford Town",
+         "to": "DEWFORD_TOWN",
+         "land": [
+          null,
+          11,
+          9
+         ],
+         "ride": "hoenn_briney_dewford"
+        }
+       ]
+      }
+     ],
+     "done": [
       "Ahoy! Peeko and I will sail you across the sea... once Mr. Stone sends you our way."
      ]
     }
@@ -126592,7 +127297,17 @@
        ]
       }
      },
-     "door:contest",
+     {
+      "text": "Contest Hall guide",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "lobby": "contest_lobby",
+       "lines": [
+        "The Contest Hall is right through here. Good luck on stage!"
+       ]
+      }
+     },
      {
       "text": "Picky renter",
       "action": "EVENT",
@@ -126645,6 +127360,221 @@
     ],
     "theme": "room",
     "title": "Battle Tent Slateport Site"
+   },
+   "contest_lobby": {
+    "art": [
+     "ccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccc",
+     "...........mccNNccc............",
+     "...........cmmmmmmc............",
+     "...N...........................",
+     ".......................!..N!...",
+     "...............................",
+     "........N......................",
+     ".......................N.......",
+     ".......................!...!...",
+     ".....N.......N.................",
+     "..............nn..............."
+    ],
+    "exits": {
+     "n": "OUT:10,12"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/13_4.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Prize desk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Congratulations to every winner! Your prizes are handed out here after each Contest."
+       ]
+      }
+     },
+     "door:contest",
+     {
+      "text": "Sailor fan",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I sail back to Slateport for every Contest. The sea air makes the Water types sparkle!"
+       ]
+      }
+     },
+     {
+      "text": "Shy entrant",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Normal Rank first... then Super, Hyper and Master. One win at a time!"
+       ]
+      }
+     },
+     {
+      "text": "Market shopper",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I bought a scarf at the market for my Pokemon. If it matches the Contest, the audience loves it!"
+       ]
+      }
+     },
+     {
+      "text": "Combo coach",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Some moves follow others well. Use the right one next turn and the audience gives you three more hearts!"
+       ]
+      }
+     },
+     [
+      {
+       "text": "Pikachu lover",
+       "action": "EVENT",
+       "event": {
+        "world": "spectacular",
+        "cosplay": "gift",
+        "lines": []
+       },
+       "condition": [
+        "world:spectacular:cosplay_gift"
+       ]
+      },
+      {
+       "text": "Costume Breeder",
+       "action": "EVENT",
+       "event": {
+        "world": "spectacular",
+        "cosplay": "change",
+        "lines": []
+       },
+       "condition": [
+        "world:spectacular:cosplay_owner"
+       ]
+      }
+     ],
+     {
+      "text": "Fans",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "fans": true,
+       "lines": []
+      },
+      "condition": [
+       "world:spectacular:fans"
+      ]
+     }
+    ],
+    "moves": {
+     "14,2": {
+      "m": "face",
+      "d": "d"
+     },
+     "15,2": {
+      "m": "face",
+      "d": "d"
+     },
+     "3,4": {
+      "m": "wander",
+      "d": "udlr",
+      "r": [
+       1,
+       1
+      ]
+     },
+     "26,5": {
+      "m": "face",
+      "d": "r"
+     },
+     "8,7": {
+      "m": "wander",
+      "d": "ud",
+      "r": [
+       0,
+       1
+      ]
+     },
+     "23,8": {
+      "m": "face",
+      "d": "d"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/13_4.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       31,
+       12
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Contest Hall",
+    "signs": [
+     [
+      "A Berry Blender. Blend Berries with the people here!"
+     ],
+     [
+      "A Berry Blender. Blend Berries with the people here!"
+     ],
+     [
+      "A Berry Blender. Blend Berries with the people here!"
+     ],
+     [
+      "A Berry Blender. Blend Berries with the people here!"
+     ]
+    ],
+    "sign_events": {
+     "23,5": {
+      "text": "Berry Blender",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "blender": true
+      }
+     },
+     "27,5": {
+      "text": "Berry Blender",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "blender": true
+      }
+     },
+     "23,9": {
+      "text": "Berry Blender",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "blender": true
+      }
+     },
+     "27,9": {
+      "text": "Berry Blender",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "blender": true
+      }
+     }
+    }
    }
   }
  },
@@ -130362,7 +131292,17 @@
      "_buildings_in_picture": true
     },
     "people": [
-     "door:contest",
+     {
+      "text": "Contest Hall guide",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "lobby": "contest_lobby",
+       "lines": [
+        "The Contest Hall is right through here. Good luck on stage!"
+       ]
+      }
+     },
      {
       "text": "Verdanturf Tent guide",
       "action": "FRONTIER",
@@ -130455,6 +131395,221 @@
     ],
     "theme": "room",
     "title": "Battle Tent Verdanturf Site"
+   },
+   "contest_lobby": {
+    "art": [
+     "ccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccc",
+     "...........mccNNccc............",
+     "...........cmmmmmmc............",
+     "...N...........................",
+     ".......................!..N!...",
+     "...............................",
+     "........N......................",
+     ".......................N.......",
+     ".......................!...!...",
+     ".....N.......N.................",
+     "..............nn..............."
+    ],
+    "exits": {
+     "n": "OUT:3,7"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/13_4.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Prize desk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Congratulations to every winner! Your prizes are handed out here after each Contest."
+       ]
+      }
+     },
+     "door:contest",
+     {
+      "text": "Wind lover",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The wind here is so gentle. My Pokemon's coat stays beautiful all day."
+       ]
+      }
+     },
+     {
+      "text": "Quiet grandpa",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I come to watch the young ones. Every Contest is a little festival."
+       ]
+      }
+     },
+     {
+      "text": "Repeat watcher",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Using the same move twice in a row? The audience gets bored and you lose a heart!"
+       ]
+      }
+     },
+     {
+      "text": "Mega dreamer",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "When the audience is wildly excited, a Pokemon holding its Mega Stone Mega Evolves on stage!"
+       ]
+      }
+     },
+     [
+      {
+       "text": "Pikachu lover",
+       "action": "EVENT",
+       "event": {
+        "world": "spectacular",
+        "cosplay": "gift",
+        "lines": []
+       },
+       "condition": [
+        "world:spectacular:cosplay_gift"
+       ]
+      },
+      {
+       "text": "Costume Breeder",
+       "action": "EVENT",
+       "event": {
+        "world": "spectacular",
+        "cosplay": "change",
+        "lines": []
+       },
+       "condition": [
+        "world:spectacular:cosplay_owner"
+       ]
+      }
+     ],
+     {
+      "text": "Fans",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "fans": true,
+       "lines": []
+      },
+      "condition": [
+       "world:spectacular:fans"
+      ]
+     }
+    ],
+    "moves": {
+     "14,2": {
+      "m": "face",
+      "d": "d"
+     },
+     "15,2": {
+      "m": "face",
+      "d": "d"
+     },
+     "3,4": {
+      "m": "wander",
+      "d": "udlr",
+      "r": [
+       1,
+       1
+      ]
+     },
+     "26,5": {
+      "m": "face",
+      "d": "r"
+     },
+     "8,7": {
+      "m": "wander",
+      "d": "ud",
+      "r": [
+       0,
+       1
+      ]
+     },
+     "23,8": {
+      "m": "face",
+      "d": "d"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/13_4.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       31,
+       12
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Contest Hall",
+    "signs": [
+     [
+      "A Berry Blender. Blend Berries with the people here!"
+     ],
+     [
+      "A Berry Blender. Blend Berries with the people here!"
+     ],
+     [
+      "A Berry Blender. Blend Berries with the people here!"
+     ],
+     [
+      "A Berry Blender. Blend Berries with the people here!"
+     ]
+    ],
+    "sign_events": {
+     "23,5": {
+      "text": "Berry Blender",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "blender": true
+      }
+     },
+     "27,5": {
+      "text": "Berry Blender",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "blender": true
+      }
+     },
+     "23,9": {
+      "text": "Berry Blender",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "blender": true
+      }
+     },
+     "27,9": {
+      "text": "Berry Blender",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "blender": true
+      }
+     }
+    }
    }
   },
   "hidden": {
@@ -132997,7 +134152,17 @@
      "_buildings_in_picture": true
     },
     "people": [
-     "door:contest",
+     {
+      "text": "Contest Hall guide",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "lobby": "contest_lobby",
+       "lines": [
+        "The Contest Hall is right through here. Good luck on stage!"
+       ]
+      }
+     },
      {
       "text": "Fallarbor Tent guide",
       "action": "FRONTIER",
@@ -133077,6 +134242,221 @@
     ],
     "theme": "room",
     "title": "Battle Tent Fallarbor Site"
+   },
+   "contest_lobby": {
+    "art": [
+     "ccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccc",
+     "...........mccNNccc............",
+     "...........cmmmmmmc............",
+     "...N...........................",
+     ".......................!..N!...",
+     "...............................",
+     "........N......................",
+     ".......................N.......",
+     ".......................!...!...",
+     ".....N.......N.................",
+     "..............nn..............."
+    ],
+    "exits": {
+     "n": "OUT:8,7"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/13_4.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Prize desk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Congratulations to every winner! Your prizes are handed out here after each Contest."
+       ]
+      }
+     },
+     "door:contest",
+     {
+      "text": "Ash-dusted girl",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The volcanic ash got on my Pokemon's fur... a little grooming and it's Contest-ready!"
+       ]
+      }
+     },
+     {
+      "text": "Professor's helper",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Prof. Cozmo says even meteorites look pretty under the stage lights."
+       ]
+      }
+     },
+     {
+      "text": "Startle survivor",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Some moves startle the Pokemon that went before them. Going last can be scary!"
+       ]
+      }
+     },
+     {
+      "text": "Order thinker",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The best appeal last turn goes first next turn. Some moves change the order, too."
+       ]
+      }
+     },
+     [
+      {
+       "text": "Pikachu lover",
+       "action": "EVENT",
+       "event": {
+        "world": "spectacular",
+        "cosplay": "gift",
+        "lines": []
+       },
+       "condition": [
+        "world:spectacular:cosplay_gift"
+       ]
+      },
+      {
+       "text": "Costume Breeder",
+       "action": "EVENT",
+       "event": {
+        "world": "spectacular",
+        "cosplay": "change",
+        "lines": []
+       },
+       "condition": [
+        "world:spectacular:cosplay_owner"
+       ]
+      }
+     ],
+     {
+      "text": "Fans",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "fans": true,
+       "lines": []
+      },
+      "condition": [
+       "world:spectacular:fans"
+      ]
+     }
+    ],
+    "moves": {
+     "14,2": {
+      "m": "face",
+      "d": "d"
+     },
+     "15,2": {
+      "m": "face",
+      "d": "d"
+     },
+     "3,4": {
+      "m": "wander",
+      "d": "udlr",
+      "r": [
+       1,
+       1
+      ]
+     },
+     "26,5": {
+      "m": "face",
+      "d": "r"
+     },
+     "8,7": {
+      "m": "wander",
+      "d": "ud",
+      "r": [
+       0,
+       1
+      ]
+     },
+     "23,8": {
+      "m": "face",
+      "d": "d"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/13_4.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       31,
+       12
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Contest Hall",
+    "signs": [
+     [
+      "A Berry Blender. Blend Berries with the people here!"
+     ],
+     [
+      "A Berry Blender. Blend Berries with the people here!"
+     ],
+     [
+      "A Berry Blender. Blend Berries with the people here!"
+     ],
+     [
+      "A Berry Blender. Blend Berries with the people here!"
+     ]
+    ],
+    "sign_events": {
+     "23,5": {
+      "text": "Berry Blender",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "blender": true
+      }
+     },
+     "27,5": {
+      "text": "Berry Blender",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "blender": true
+      }
+     },
+     "23,9": {
+      "text": "Berry Blender",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "blender": true
+      }
+     },
+     "27,9": {
+      "text": "Berry Blender",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "blender": true
+      }
+     }
+    }
    }
   },
   "hidden": {
@@ -142907,12 +144287,12 @@
      "...........mccNNccc............",
      "...........cmmmmmmc.......NNN..",
      "...N...........................",
-     ".......................c..Nc...",
+     ".......................!..N!...",
      ".....N.........................",
      "........N.................NNN..",
      "N.................N....N.......",
-     "....N.................NcN.NcN..",
-     ".........N.....................",
+     "....N.................N!N.N!N..",
+     ".....N...N...N.................",
      "..............nn..............."
     ],
     "exits": {
@@ -143104,6 +144484,32 @@
        ]
       }
      },
+     [
+      {
+       "text": "Pikachu lover",
+       "action": "EVENT",
+       "event": {
+        "world": "spectacular",
+        "cosplay": "gift",
+        "lines": []
+       },
+       "condition": [
+        "world:spectacular:cosplay_gift"
+       ]
+      },
+      {
+       "text": "Costume Breeder",
+       "action": "EVENT",
+       "event": {
+        "world": "spectacular",
+        "cosplay": "change",
+        "lines": []
+       },
+       "condition": [
+        "world:spectacular:cosplay_owner"
+       ]
+      }
+     ],
      {
       "text": "Case girl",
       "action": "EVENT",
@@ -143112,6 +144518,18 @@
         "The lady at the counter gave me a case for my Pokéblocks! Yippee!"
        ]
       }
+     },
+     {
+      "text": "Fans",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "fans": true,
+       "lines": []
+      },
+      "condition": [
+       "world:spectacular:fans"
+      ]
      }
     ],
     "moves": {
@@ -143235,7 +144653,55 @@
      }
     ],
     "theme": "room",
-    "title": "Contest Hall"
+    "title": "Contest Hall",
+    "signs": [
+     [
+      "A Berry Blender. Blend Berries with the people here!"
+     ],
+     [
+      "A Berry Blender. Blend Berries with the people here!"
+     ],
+     [
+      "A Berry Blender. Blend Berries with the people here!"
+     ],
+     [
+      "A Berry Blender. Blend Berries with the people here!"
+     ]
+    ],
+    "sign_events": {
+     "23,5": {
+      "text": "Berry Blender",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "blender": true
+      }
+     },
+     "27,5": {
+      "text": "Berry Blender",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "blender": true
+      }
+     },
+     "23,9": {
+      "text": "Berry Blender",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "blender": true
+      }
+     },
+     "27,9": {
+      "text": "Berry Blender",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "blender": true
+      }
+     }
+    }
    },
    "contest_hall": {
     "art": [
@@ -2798578,7 +2800044,7 @@
        "dialogue": {
         "player_won": [
          "Nemona: That was... the best battle of my whole life. You're amazing!",
-         "Nemona: We're real rivals now. Let's head back to the dorms - I'm wiped out!"
+         "Nemona: We're real rivals now. Let's head back to the Academy - I'm wiped out!"
         ],
         "player_lost": [
          "Nemona: Ha! But that was close. Rematch - right now? Heal up first!"
@@ -2799471,6 +2800937,23 @@
       ]
      }
     ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      24,
+      30,
+      36,
+      42
+     ]
+    },
+    "condition": [
+     "pd_nemona_champ",
+     "not:pd_nemona_dorm"
+    ],
+    "flag": "pd_nemona_dorm_on",
+    "cast": [],
+    "then": "event:paldea_nemona_dorm"
    }
   ],
   "hidden": {},
@@ -2806719,7 +2808202,8 @@
          ]
         ]
        }
-      ]
+      ],
+      "then": "event:paldea_star_dorm"
      },
      {
       "trigger": {
@@ -2806975,7 +2808459,8 @@
          ]
         ]
        }
-      ]
+      ],
+      "then": "event:paldea_star_dorm"
      }
     ]
    },
@@ -2966492,7 +2967977,10 @@
          "Arven: ...This is the Scarlet Book. The one from my childhood. Professor Sada's notes are in it.",
          "Arven: Ancient Pokemon, brought here from the past. Here - you should carry it.",
          "Professor: Station No. 3 is to the east, near the cloud layer."
-        ]
+        ],
+        "gift_item": {
+         "SCARLET_BOOK": 1
+        }
        },
        "_from_event": "paldea_zero_lock2",
        "condition": [
@@ -2966513,7 +2968001,10 @@
          "Arven: ...This is the Violet Book. The one from my childhood. Professor Turo's notes are in it.",
          "Arven: Future Pokemon, brought here from what's to come. Here - you should carry it.",
          "Professor: Station No. 3 is to the east, near the cloud layer."
-        ]
+        ],
+        "gift_item": {
+         "VIOLET_BOOK": 1
+        }
        },
        "_from_event": "paldea_zero_lock2_v",
        "condition": [
@@ -2968716,6 +2970207,28 @@
    {
     "trigger": {
      "zone": [
+      245,
+      61,
+      257,
+      73
+     ]
+    },
+    "condition": [
+     "pd_zero_lock3",
+     "not:pd_zero_st4_seen"
+    ],
+    "flag": "pd_zero_st4_seen",
+    "cast": [],
+    "call": [
+     "(Research Station No. 4. Its walls are scored and its windows smashed - something tore through here.)",
+     "Nemona: Whoa... what happened to this place?",
+     "Penny: Paradox Pokemon, I bet. The Professor's notes said they get rough down here.",
+     "Arven: Whatever did it is long gone. The lock's inside - let's go."
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
       145,
       164,
       155,
@@ -2969181,6 +2970694,9 @@
        "event": {
         "flag": "pd_ai_sada",
         "heal": true,
+        "take_item": {
+         "SCARLET_BOOK": 1
+        },
         "lines": [
          "You placed the Scarlet Book on the pedestal. The machine began to shut down -",
          "Professor: ...Warning. Protection protocol engaged. I must defend the machine. I'm sorry.",
@@ -2969235,6 +2970751,9 @@
        "event": {
         "flag": "pd_ai_sada",
         "heal": true,
+        "take_item": {
+         "VIOLET_BOOK": 1
+        },
         "lines": [
          "You placed the Violet Book on the pedestal. The machine began to shut down -",
          "Professor: ...Warning. Protection protocol engaged. I must defend the machine. I'm sorry.",
@@ -3010900,8 +3012419,7 @@
        "dialogue": {
         "player_won": [
          "Kieran: ...Why? Why is it always you?",
-         "(Kieran drops the mask and runs. Behind the plaza, the statues of the Loyal Three crack open...)",
-         "(Okidogi, Munkidori and Fezandipiti - alive! They smash their own shrine and race off towards Kitakami Hall.)"
+         "(Kieran slams his fist into the monument's stone fencepost. A faint purple mist seeps out of it...)"
         ],
         "player_lost": [
          "Kieran: The mask stays with me."
@@ -3010948,8 +3012466,7 @@
        "dialogue": {
         "player_won": [
          "Kieran: ...Why? Why is it always you?",
-         "(Kieran drops the mask and runs. Behind the plaza, the statues of the Loyal Three crack open...)",
-         "(Okidogi, Munkidori and Fezandipiti - alive! They smash their own shrine and race off towards Kitakami Hall.)"
+         "(Kieran slams his fist into the monument's stone fencepost. A faint purple mist seeps out of it...)"
         ],
         "player_lost": [
          "Kieran: The mask stays with me."
@@ -3012863,6 +3014380,168 @@
       ],
       "stay": true,
       "then": "event:kitakami_kieran_4_strong"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      83,
+      26,
+      101,
+      44
+     ]
+    },
+    "condition": [
+     "pd_kt_kieran4",
+     "not:pd_kt_loyal_wake"
+    ],
+    "flag": "pd_kt_loyal_wake",
+    "cast": [
+     {
+      "sheet": "sheet:g5_kieran.png",
+      "from": [
+       92,
+       29
+      ],
+      "to": "player",
+      "lines": [
+       "Kieran: ...Here. Take the stupid mask. I don't want it anymore."
+      ],
+      "leave": [
+       92,
+       43
+      ]
+     },
+     {
+      "you": [],
+      "face": "u",
+      "look": [
+       92,
+       27
+      ],
+      "shake": 1600,
+      "lines": [
+       "(A low rumble comes from the Loyal Three Monument...)",
+       "(The ground shakes harder and harder -)",
+       "(- and a pillar of purple light bursts from the monument, straight up into the sky!)"
+      ]
+     },
+     {
+      "sheet": "mon:1014",
+      "from": [
+       91,
+       27
+      ],
+      "path": [
+       [
+        91,
+        27
+       ]
+      ],
+      "face": "d",
+      "stay": true,
+      "cry": 1014,
+      "lines": [
+       "(Okidogi stands on the broken stones!)"
+      ]
+     },
+     {
+      "sheet": "mon:1015",
+      "from": [
+       92,
+       26
+      ],
+      "path": [
+       [
+        92,
+        26
+       ]
+      ],
+      "face": "d",
+      "stay": true,
+      "cry": 1015,
+      "lines": [
+       "(Munkidori stands on the broken stones!)"
+      ],
+      "concurrent": true
+     },
+     {
+      "sheet": "mon:1016",
+      "from": [
+       93,
+       27
+      ],
+      "path": [
+       [
+        93,
+        27
+       ]
+      ],
+      "face": "d",
+      "stay": true,
+      "cry": 1016,
+      "lines": [
+       "(Fezandipiti stands on the broken stones!)"
+      ],
+      "concurrent": true
+     },
+     {
+      "sheet": "sheet:g5_carmine.png",
+      "from": [
+       92,
+       45
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Carmine: What was that light?! ...No way. The Loyal Three? They're ALIVE?!",
+       "Carmine: H-hey! What do you want?"
+      ]
+     },
+     {
+      "as": 2,
+      "lines": [
+       "(The Loyal Three mutter among themselves... then turn and race off towards Kitakami Hall!)"
+      ],
+      "leave_path": [
+       [
+        122,
+        27
+       ]
+      ]
+     },
+     {
+      "as": 3,
+      "concurrent": true,
+      "leave_path": [
+       [
+        122,
+        27
+       ]
+      ]
+     },
+     {
+      "as": 4,
+      "concurrent": true,
+      "leave_path": [
+       [
+        122,
+        27
+       ]
+      ]
+     },
+     {
+      "as": 5,
+      "lines": [
+       "Carmine: Kitakami Hall... Grandpa's there! Come on - we've got to warn the caretaker!"
+      ],
+      "leave_path": [
+       [
+        92,
+        49
+       ]
+      ]
      }
     ]
    },

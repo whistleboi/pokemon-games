@@ -592,6 +592,8 @@ def _run_story_event(state, key, check, show):
         story.money -= cost
         lines.append(f"{getattr(game, 'player_name', 'You')} paid ${cost}.")
     if ev.get("battle"):
+        for item, qty in (ev.get("take_item") or {}).items():   # (handed over before the fight: Paldea's book on the Zero Lab's
+            story.inventory[item] = max(0, story.inventory.get(item, 0) - qty)   #  pedestal, F12 12-14; it stays there if you lose)
         from src.world import col_post   # ("if_snagged": the team without the Shadow once it's snagged - Colosseum's second chance)
         t_info = dict(col_post.second_chance(game, ev["battle"]), _intro_lines=lines or None)
         if ev.get("quiz") and not story.story_flags.get(ev.get("quiz_flag") or "quiz_done"):   # (questions first, then the battle:
@@ -1408,6 +1410,8 @@ def _run_story_event(state, key, check, show):
         _ok = [o for o in ev["travel_choices"] if all(check(c) for c in o.get("requires", []))]
         can = [(o["text"], "@" + o["text"] if o.get("land_floor") else o["to"]) for o in _ok]   # ("land_floor": [floor, x, y] - Mt. Battle's
         lands = {"@" + o["text"]: (o["to"], o["land_floor"]) for o in _ok if o.get("land_floor")}   #  reception, back up to an area you reached)
+        _rides = {o["to"]: o["ride"] for o in _ok if o.get("ride")}   # ("ride": a ride scene on the way; "land": [room or None, x, y]
+        _lands_at = {o["to"]: o["land"] for o in _ok if o.get("land")}   #  in a walked town - Mr. Briney's boat, Hoenn G11)
         if not can:
             show(lines or ["..."])
             return
@@ -1419,7 +1423,11 @@ def _run_story_event(state, key, check, show):
             if to in lands:
                 to, _land = lands[to]
                 game.arrive_floor = (to, int(_land[0]), [int(_land[1]), int(_land[2])])
-            game.change_state(AreaTransitionState(game, to))
+            if to in _lands_at:
+                _room, _lx, _ly = _lands_at[to]
+                game.walk_town_pos = (to, (int(_lx), int(_ly)), (0, -1))
+                game.walk_town_room = (to, _room) if _room else None
+            game.change_state(AreaTransitionState(game, to, ride=_rides.get(to) or False))
         _say_then(state, lines, lambda: game.change_state(PickListState(game, state, ev.get("ask") or "WHERE TO?", can, go)))
         return
     if ev.get("travel"):  # (and off you go: Fallarbor's rival takes you back to Mauville)

@@ -120,6 +120,12 @@ if type(cur).__name__ in BATTLES:
     win(cur)
 no_evolve()
 check(flags.get("pd_nemona_champ"), f"Nemona beaten {said[-2:]}")
+for _ in range(12):   # (F12 12-14, as in Scarlet: then back to your dorm room)
+    settle(150)
+    if flags.get("pd_nemona_dorm") and not _busy(g.current_state):
+        break
+check(flags.get("pd_nemona_dorm") and (getattr(g, "walk_town_room", None) or (None, None))[1] == "dorm" and "dorm" in heard().lower(),
+      f"after Nemona's battle: back to your dorm room {getattr(g, 'walk_town_room', None)} {said[-1:]}")
 shot("p43_champion")
 lap("the Champion")
 
@@ -168,6 +174,8 @@ _h = heard().lower()
 check(flags.get("pd_star_memory") and "galar" in _h, f"her memory: the last call before Galar {said[:3]}")
 check(flags.get("pd_star_gather") and "director clavell" in _h and "hello, penny" in _h and "star training" in _h,
       f"Clive is Clavell; the five bosses; the Star Training Centers {said[-4:]}")
+check(flags.get("pd_star_dorm") and (getattr(g, "walk_town_room", None) or (None, None))[1] == "dorm" and "director's office" in _h,
+      f"then back to your dorm room, and the Director's call {getattr(g, 'walk_town_room', None)} {said[-1:]}")
 k = talk_event(AC, "paldea_star_office", room="director", at=(7, 14))
 settle(100)
 cur = until(BATTLES, 900)
