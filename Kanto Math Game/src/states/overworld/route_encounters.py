@@ -851,7 +851,7 @@ class RouteEncounters:
         if problem:
             (self.say if hasattr(self, "say") else self.show_dialogue)(problem, lambda: None)
             return
-        if frontier.RULE_OF.get(fac, fac) == "factory" and not getattr(self, "_factory_asked", False):   # (the Factory's rentals:
+        if frontier.RULE_OF.get(fac, fac) in ("factory", "hall", "castle", "arcade", "stower") and not getattr(self, "_factory_asked", False):   # (the Factory's rentals:
             from src.world import frontier_rules                                                          #  chosen, or one swapped)
             def _on():
                 self._factory_asked = True
@@ -868,7 +868,8 @@ class RouteEncounters:
             room = lambda: frontier_rules.pike_counter(self, self.game, fac, fight, lambda mon: frontier_rules.pike_wild_battle(self, fac, mon))
             intro = frontier.intro_lines(self.game, fac)
             return say(intro, room) if intro else room()
-        frontier.heal(self.game)
+        if frontier.RULE_OF.get(fac, fac) != "castle":   # (the Battle Castle heals only for Castle Points)
+            frontier.heal(self.game)
         info = frontier.next_trainer(self.game, fac)
 
         def go():

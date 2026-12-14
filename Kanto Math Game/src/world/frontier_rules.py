@@ -260,6 +260,12 @@ def rental_apply(b, foes):
         b._rental_saved = story.player_team
         story.player_team = [story.player_team[i] for i in opts["team_only"] if 0 <= i < len(story.player_team)]
         return
+    if __import__("src.world.frontier_hall", fromlist=["apply"]).apply(b):   # (Sinnoh's Battle Hall: your one entered Pokemon)
+        return
+    if __import__("src.world.frontier_castle", fromlist=["apply"]).apply(b):   # (Sinnoh's Battle Castle: your three, rented items)
+        return
+    if __import__("src.world.frontier_arcade", fromlist=["apply"]).apply(b):   # (Sinnoh's Battle Arcade: your three, the board's event)
+        return
     if not ids and not flat:
         return
     story = b.game.story_manager
@@ -275,6 +281,8 @@ def rental_apply(b, foes):
 
 
 def rental_restore(b):
+    __import__("src.world.frontier_castle", fromlist=["restore"]).restore(b)   # (the Battle Castle: your own held items back)
+    __import__("src.world.frontier_arcade", fromlist=["restore"]).restore(b)   # (the Battle Arcade: items and levels back)
     if getattr(b, "_rental_saved", None) is not None:
         b.game.story_manager.player_team = b._rental_saved
         b._rental_saved = None
@@ -285,6 +293,22 @@ def counter(state, game, fac, then):
     Returns True when it's asking (then() goes on to the battle), False when there's nothing to ask."""
     from src.states.systems.pick_list import PickListState
     from src.states.overworld.common import _say_then
+    if fac == "stower":   # (Sinnoh's Battle Tower: which room - Single, Double or Multi; src/world/frontier_tower.py)
+        return __import__("src.world.frontier_tower", fromlist=["counter"]).counter(state, game, then)
+    if fac == "sarcade":   # (Sinnoh's Battle Arcade: the game board before each battle - src/world/frontier_arcade.py)
+        return __import__("src.world.frontier_arcade", fromlist=["counter"]).counter(state, game, then)
+    if fac == "scastle":   # (Sinnoh's Battle Castle: Castle Points, rentals, a look at the foe - src/world/frontier_castle.py)
+        return __import__("src.world.frontier_castle", fromlist=["counter"]).counter(state, game, then)
+    if fac == "shall":   # (Sinnoh's Battle Hall: enter one Pokemon, then pick a type - src/world/frontier_hall.py)
+        return __import__("src.world.frontier_hall", fromlist=["counter"]).counter(state, game, then)
+    if fac == "sfactory" and not rentals(game, fac) and not getattr(state, "_factory_room", False):   # (Sinnoh's Factory:
+        def rest():                                                                     #  Single or Double Battles, G9-6)
+            state._factory_room = True
+            try:
+                return counter(state, game, fac, then)
+            finally:
+                state._factory_room = False
+        return __import__("src.world.frontier_tower", fromlist=["factory_counter"]).factory_counter(state, game, then, rest)
     flags = _f(game)
     if not rentals(game, fac):
         from src.world import frontier

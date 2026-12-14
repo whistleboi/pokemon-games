@@ -6465,8 +6465,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if not w:
             return
         _l = self._dl_live()
-        if _l and getattr(_l[0], "indoor", False):
-            return
+        if _l and getattr(_l[0], "indoor", False) and not (weather_fx.seasons_area(self.game, self.area_key).get("weather_floors")):
+            return   # (a cave's scene: no weather - but for its open floors with their own: Mt. Coronet's snowy mountainsides)
         weather_fx.draw(screen, view, w)
 
     CATCH_TINT = (8, 12, 24, 150)   # (how dark the map is under the catch screen)
@@ -6640,6 +6640,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 c = r.center
                 pygame.draw.circle(screen, (250, 220, 110) if lit else (190, 196, 220), c, max(3, r.w // 4))
                 pygame.draw.circle(screen, (70, 74, 92), (c[0] + max(2, r.w // 8), c[1] - 1), max(3, r.w // 4))   # (a crescent moon)
+        if any(isinstance(_e, dict) and _e.get("world") == "regi_ruins" for _e in (self._here_art().get("step_events") or {}).values()):
+            __import__("src.world.regi_ruins", fromlist=["draw_dots"]).draw_dots(self, screen, lambda x, y: at(x, y) if (x, y) in f.seen and x0 <= x < x1 and y0 <= y < y1 else None)
         for (x, y), what in f.decor.items():  # boulders (Strength and the slide puzzle push them aside)
             if str(what).startswith("soil:") and (x, y) in f.seen and x0 <= x < x1 and y0 <= y < y1:  # (soft soil and its Berry tree)
                 from src.world import berries as _berries

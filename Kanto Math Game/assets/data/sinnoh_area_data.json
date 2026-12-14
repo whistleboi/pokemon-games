@@ -981,6 +981,7 @@
         "wild_levels": {"land": [23, 54]}
     },
     "SINNOH_ROUTE_227": {
+        "map_fx": [{"fx": "ASH", "floors": [0]}],
         "surf_pool_percentages": "SINNOH_ROUTE_227_SURF_PERCENTAGES",
         "area_type": "wild_route",
         "route_name": "Route 227",
@@ -1736,6 +1737,7 @@
         "wild_levels": {"land": [12, 16]}
     },
     "MT_CORONET_BASE": {
+        "weather_floors": {"3": "SNOW", "5": "SNOW"},
         "surf_pool_percentages": "MT_CORONET_BASE_SURF_PERCENTAGES",
         "area_type": "dungeon",
         "route_name": "Mt. Coronet",
@@ -2882,6 +2884,7 @@
         "surf_pool_percentages": "TURNBACK_CAVE_SURF_PERCENTAGES"
     },
     "STARK_MOUNTAIN": {
+        "map_fx": [{"fx": "ASH", "floors": [0]}],
         "area_type": "dungeon",
         "route_name": "Stark Mountain",
         "region": "SINNOH",
