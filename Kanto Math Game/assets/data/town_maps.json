@@ -115882,6 +115882,46 @@
   },
   "scenes": [
    {
+    "trigger": "enter",
+    "condition": [
+     "not:received_starter_hoenn",
+     "not:hoenn_birch_chased"
+    ],
+    "flag": "hoenn_truck_intro",
+    "oras": [
+     5,
+     1
+    ],
+    "cast": [
+     {
+      "you_by": [
+       [
+        1,
+        0
+       ]
+      ],
+      "face": "r"
+     },
+     {
+      "sheet": "b2_mom.png",
+      "from": [
+       5,
+       9
+      ],
+      "to": "player",
+      "leave": [
+       5,
+       9
+      ],
+      "lines": [
+       "Mom: {player_name}, we're here! This is Littleroot Town, our new home in Hoenn.",
+       "Mom: The movers' Pokémon are bringing in the boxes, so it's a mess inside for now.",
+       "Mom: Professor Birch lives right here in town. Why don't you go and say hello?"
+      ]
+     }
+    ]
+   },
+   {
     "trigger": {
      "zone": [
       8,
@@ -116471,7 +116511,51 @@
    "5,8": "home",
    "14,8": "rival",
    "7,16": "lab"
-  }
+  },
+  "barred": [
+   {
+    "tiles": [
+     [
+      2,
+      10
+     ]
+    ],
+    "look": "ow:em:truck",
+    "until": {
+     "flag_condition": "hoenn_birch_chased"
+    },
+    "lines": [
+     "The moving truck. The movers are still unloading boxes."
+    ]
+   },
+   {
+    "tiles": [
+     [
+      1,
+      9
+     ],
+     [
+      2,
+      9
+     ],
+     [
+      3,
+      9
+     ],
+     [
+      1,
+      10
+     ]
+    ],
+    "look": "unseen",
+    "until": {
+     "flag_condition": "hoenn_birch_chased"
+    },
+    "lines": [
+     "The moving truck."
+    ]
+   }
+  ]
  },
  "HOENN_ROUTE_101": {
   "art": [
@@ -116996,7 +117080,7 @@
      },
      {
       "lines": [
-       "Professor Birch: You there! Please, help me! In my bag - grab a Poké Ball!"
+       "Professor Birch: You there! Please, help me! This Poochyena won't leave me be! In my bag - grab a Poké Ball!"
       ],
       "look": [
        10,
@@ -117708,6 +117792,194 @@
   },
   "scenes": [
    {
+    "trigger": "enter",
+    "condition": "hoenn_wally_lesson",
+    "flag_condition": "not helped_wally",
+    "flag": "hoenn_wally_caught",
+    "cast": [
+     {
+      "path": [
+       [
+        8,
+        8
+       ]
+      ],
+      "look": [
+       8,
+       8
+      ],
+      "sheet": "em_135.png",
+      "from": [
+       2,
+       8
+      ],
+      "stay": true
+     },
+     {
+      "you": [
+       [
+        7,
+        8
+       ]
+      ]
+     },
+     {
+      "face": "l",
+      "wait": 45,
+      "as": 0,
+      "stay": true
+     },
+     {
+      "lines": [
+       "Wally: So this is where wild Pokémon live... The grass is taller than I thought."
+      ],
+      "as": 0,
+      "stay": true
+     },
+     {
+      "path": [
+       [
+        8,
+        6
+       ]
+      ],
+      "as": 0,
+      "stay": true
+     },
+     {
+      "face": "u",
+      "you_by": []
+     },
+     {
+      "face": "d",
+      "as": 0,
+      "stay": true
+     },
+     {
+      "lines": [
+       "Wally: I'll go in a little way. Zigzagoon, stay close to me, okay?"
+      ],
+      "as": 0,
+      "stay": true
+     },
+     {
+      "face": "l",
+      "as": 0,
+      "stay": true
+     },
+     {
+      "emote": true,
+      "wait": 8,
+      "as": 0,
+      "stay": true
+     },
+     {
+      "face": "l",
+      "as": 0,
+      "stay": true
+     },
+     {
+      "lines": [
+       "Wally: Th-the grass moved! There's a Pokémon in there!"
+      ],
+      "as": 0,
+      "stay": true
+     },
+     {
+      "lines": [
+       "Wally: Here I go!"
+      ],
+      "look": [
+       8,
+       8
+      ],
+      "wait": 15,
+      "as": 0,
+      "stay": true,
+      "event": {
+       "lines": [
+        "Wally creeps into the tall grass with Zigzagoon at his side..."
+       ],
+       "scene": "wally_catch",
+       "after": [
+        "Wally: It's in the Ball... it's really in there!"
+       ]
+      }
+     },
+     {
+      "path": [
+       [
+        8,
+        8
+       ]
+      ],
+      "as": 0,
+      "stay": true
+     },
+     {
+      "face": "r",
+      "you_by": []
+     },
+     {
+      "face": "l",
+      "as": 0,
+      "stay": true
+     },
+     {
+      "lines": [
+       "Wally: I caught a Ralts! Me! Thank you for staying with me, {player_name}.",
+       "Wally: Let's go back and show your dad!"
+      ],
+      "as": 0,
+      "stay": true
+     },
+     {
+      "path": [
+       [
+        1,
+        9
+       ]
+      ],
+      "as": 0,
+      "stay": true
+     },
+     {
+      "face": "l",
+      "you_by": []
+     },
+     {
+      "you": [
+       [
+        2,
+        8
+       ]
+      ]
+     },
+     {
+      "as": 0
+     }
+    ],
+    "oras": [
+     24,
+     6
+    ],
+    "event": {
+     "lines": [
+      "Norman: Wally, you caught a Pokémon on your own. Well done!",
+      "Wally: I'll take good care of Ralts. Thank you both! I'm off to Verdanturf now.",
+      "Norman: {player_name}, I'm a Gym Leader. Earn four badges, then come and challenge me.",
+      "Norman: Start with Roxanne in Rustboro City, past Route 104 and Petalburg Woods."
+     ],
+     "flag": "helped_wally",
+     "travel": "PETALBURG_CITY",
+     "land": [
+      "gym",
+      4,
+      4
+     ]
+    }
+   },
+   {
     "trigger": {
      "zone": [
       1,
@@ -118164,9 +118436,13 @@
     "approach": true,
     "lines": [
      "Norman: {player_name}? You came all this way on your own? And with a Pokémon, too!",
-     "Norman: Come inside the Gym. Let's talk."
+     "Norman: Come inside the Gym. Let's talk.",
+     "A thin boy comes up behind your dad. Wally: Um... excuse me. I'm Wally.",
+     "Wally: I'm moving to Verdanturf Town, where the air is cleaner. I'd like a Pokémon to keep me company...",
+     "Wally: But I've never caught one before.",
+     "Norman: Then borrow my Zigzagoon and this Poké Ball. {player_name}, go with Wally to Route 102!"
     ],
-    "then": "event:norman_wally",
+    "then": "event:norman_wally_walk",
     "after": "home"
    }
   ],
@@ -119855,7 +120131,33 @@
     "text": "Mr. Briney",
     "action": "EVENT",
     "event": {
-     "lines": [
+     "stages": [
+      {
+       "ready": [
+        "met_mr_stone"
+       ],
+       "lines": [
+        "Mr. Briney: Ahoy, {player_name}! Peeko and the sea are calling. Shall we sail?"
+       ],
+       "ask": "SAIL TO?",
+       "cancel": [
+        "Mr. Briney: Whenever you're ready. Peeko and I will wait right here."
+       ],
+       "travel_choices": [
+        {
+         "text": "Dewford Town",
+         "to": "DEWFORD_TOWN",
+         "land": [
+          null,
+          11,
+          9
+         ],
+         "ride": "hoenn_briney_dewford"
+        }
+       ]
+      }
+     ],
+     "done": [
       "Ahoy! Peeko and I will sail you across the sea... once Mr. Stone sends you our way."
      ]
     }

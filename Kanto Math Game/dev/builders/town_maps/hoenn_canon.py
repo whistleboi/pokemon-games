@@ -937,6 +937,23 @@ def _oras_scenes(maps):
             if sc.get("flag") == "hoenn_mom_sendoff":
                 sc["cast"] = cast
                 sc["oras"] = [6, 12]
+    if m:
+        # The truck (G11 part 3; ORAS zone 5, scripts 1/3: you step east out of the moving truck's back, then Mom, zone 6
+        # script 13, greets you outside and goes in). The truck is Emerald's own (object 94, read from the game by
+        # hoenn_rom_tools/em_obj.py) at Emerald's own spot by your house, (2,10); you start at its open back (REGION_START
+        # "start_pos"), and it stays till you've been out to Route 101.
+        gone = {"flag_condition": "hoenn_birch_chased"}
+        m.setdefault("barred", []).extend([
+            {"tiles": [[2, 10]], "look": "ow:em:truck", "until": gone, "lines": ["The moving truck. The movers are still unloading boxes."]},
+            {"tiles": [[1, 9], [2, 9], [3, 9], [1, 10]], "look": "unseen", "until": gone, "lines": ["The moving truck."]}])
+        m.setdefault("scenes", []).insert(0, {
+            "trigger": "enter", "condition": ["not:received_starter_hoenn", "not:hoenn_birch_chased"], "flag": "hoenn_truck_intro",
+            "oras": [5, 1], "cast": [
+                {"you_by": [[1, 0]], "face": "r"},
+                {"sheet": "b2_mom.png", "from": [5, 9], "to": "player", "leave": [5, 9], "lines": [
+                    "Mom: {player_name}, we're here! This is Littleroot Town, our new home in Hoenn.",
+                    "Mom: The movers' Pok\u00e9mon are bringing in the boxes, so it's a mess inside for now.",
+                    "Mom: Professor Birch lives right here in town. Why don't you go and say hello?"]}]})
     m = maps.get("HOENN_ROUTE_101")
     if m:
         # Route 101 (zone 23, script 1; G11 part 1): Birch cries for help, the screen fades in on him running rings in the
@@ -946,13 +963,60 @@ def _oras_scenes(maps):
         f = lambda t: (int(round(9 + (t[0] - 95) * 0.6)), int(round(13 + (t[1] - 147) * 0.6)))
         cast = _oc.cast(23, 1, f, {4: "em_64.png"}, {      # (4: ORAS's Birch at a stand, a model of its own)
             0: ["Help! Somebody, help me!"],
-            1: ["Professor Birch: You there! Please, help me! In my bag - grab a Pok\u00e9 Ball!"],
+            1: ["Professor Birch: You there! Please, help me! This Poochyena won't leave me be! In my bag - grab a Pok\u00e9 Ball!"],
         }, start={5: (6, 15), 2: (5, 15)})
         m.setdefault("scenes", []).insert(0, {"trigger": "enter", "condition": "not:received_starter_hoenn",
                                               "flag": "hoenn_birch_chased", "cast": cast, "oras": [23, 1]})
         for bar in m.get("barred") or []:      # (Birch and the Poochyena stand where the chase left them; the bag too)
             if bar.get("look") in ("sheet:em_64.png", "mon:261", "ow:em:bag"):
                 bar["when"] = {"flag_condition": "hoenn_birch_chased"}
+    m = maps.get("HOENN_ROUTE_102")
+    if m:
+        # Wally's lesson, walked (zone 24, script 6; G11 part 2): Norman sends you both out (story event norman_wally ->
+        # here); Wally comes up from Petalburg, you go to the grass together, he steps in, something stirs, the catch
+        # (the catching screen, WallyCatchState), back out, his thanks, and you both head back to the Gym. ORAS's west
+        # end of the route onto our west grass by hand (no doors): its 130,133 (the grass) = ours 8,6.
+        f = lambda t: (int(round(1 + (t[0] - 120) * 0.7)), int(round(8 + (t[1] - 136) * 0.7)))
+        words = {
+            0: ["Wally: So this is where wild Pok\u00e9mon live... The grass is taller than I thought."],
+            1: ["Wally: I'll go in a little way. Zigzagoon, stay close to me, okay?"],
+            2: ["Wally: Th-the grass moved! There's a Pok\u00e9mon in there!"],
+            3: ["Wally: Here I go!"],
+            4: ["Wally: I caught a Ralts! Me! Thank you for staying with me, {player_name}.",
+                "Wally: Let's go back and show your dad!"],
+        }
+        cast = _oc.cast(24, 6, f, {2: "em_135.png"}, words)
+        for c in cast:
+            if c.get("lines") == words[3]:
+                c["event"] = {"lines": ["Wally creeps into the tall grass with Zigzagoon at his side..."], "scene": "wally_catch",
+                              "after": ["Wally: It's in the Ball... it's really in there!"]}
+        m.setdefault("scenes", []).insert(0, {
+            "trigger": "enter", "condition": "hoenn_wally_lesson", "flag_condition": "not helped_wally",
+            "flag": "hoenn_wally_caught", "cast": cast, "oras": [24, 6],
+            "event": {"lines": ["Norman: Wally, you caught a Pok\u00e9mon on your own. Well done!",
+                                "Wally: I'll take good care of Ralts. Thank you both! I'm off to Verdanturf now.",
+                                "Norman: {player_name}, I'm a Gym Leader. Earn four badges, then come and challenge me.",
+                                "Norman: Start with Roxanne in Rustboro City, past Route 104 and Petalburg Woods."],
+                      "flag": "helped_wally", "travel": "PETALBURG_CITY", "land": ["gym", 4, 4]}})
+        for p in (maps.get("HOENN_ROUTE_104") or {}).get("people") or []:
+            if isinstance(p, dict) and p.get("text") == "Mr. Briney":
+                # Mr. Briney's boat (G11 part 3; ORAS zone 27 script 11: will you sail? then off, the boat over the sea): once
+                # Mr. Stone has sent you, he asks, and the boat crosses Emerald's own sea map by map (hoenn_area_data
+                # RIDE_SCENES "hoenn_briney_dewford") to Dewford's pier.
+                p["event"] = {"stages": [{"ready": ["met_mr_stone"],
+                                          "lines": ["Mr. Briney: Ahoy, {player_name}! Peeko and the sea are calling. Shall we sail?"],
+                                          "ask": "SAIL TO?", "cancel": ["Mr. Briney: Whenever you're ready. Peeko and I will wait right here."],
+                                          "travel_choices": [{"text": "Dewford Town", "to": "DEWFORD_TOWN", "land": [None, 11, 9],
+                                                              "ride": "hoenn_briney_dewford"}]}],
+                              "done": p["event"]["lines"]}
+        for sc in (maps.get("PETALBURG_CITY") or {}).get("scenes") or []:   # (Dad's welcome: then off with Wally, walked)
+            if sc.get("then") == "event:norman_wally":
+                sc["then"] = "event:norman_wally_walk"
+                sc["lines"] = list(sc.get("lines") or []) + [
+                    "A thin boy comes up behind your dad. Wally: Um... excuse me. I'm Wally.",
+                    "Wally: I'm moving to Verdanturf Town, where the air is cleaner. I'd like a Pok\u00e9mon to keep me company...",
+                    "Wally: But I've never caught one before.",
+                    "Norman: Then borrow my Zigzagoon and this Pok\u00e9 Ball. {player_name}, go with Wally to Route 102!"]
 
 
 def apply(maps):

@@ -668,19 +668,19 @@ def g01():
     team = list(story.player_team); story.player_team = []
     story.current_area_key, story.last_area_key = "HOENN_ROUTE_101", "LITTLEROOT_TOWN"
     p = PlayState(g); g.states["play"] = p; g.change_state(p); frames(2)
-    bars = {t: b.get("look") for t, b in getattr(p, "_bars", {}).items()}
-    shut = [t for t in ((9, 13), (10, 13), (7, 14)) if not p.run.floor.walkable(*t)]
-    side(gid, "before", len(shut) == 3 and {(9, 13), (10, 13), (7, 14)} <= set(bars),
-         f"no Pokemon yet: Birch, the Poochyena and the bag stand on Emerald's tiles and can't be walked through (shut: {shut})")
-    got = False
-    for _ in range(600):
+    got, bars, shut = False, {}, []
+    for _ in range(3000):   # (ORAS's chase round the grass plays first: G11, hoenn_scenes f)
         s = g.current_state
         if isinstance(s, _SSS):
+            bars = {t: b.get("look") for t, b in getattr(p, "_bars", {}).items()}
+            shut = [t for t in ((9, 13), (10, 13), (7, 14)) if not p.run.floor.walkable(*t)]
             s.load_starters(); s.selected_idx = 0; s.complete_selection(); got = True
             break
         if getattr(s, "dialogue_box", None) is not None and s.dialogue_box.visible:
             s.dialogue_box.advance()
         s.update(); s.draw()
+    side(gid, "before", len(shut) == 3 and {(9, 13), (10, 13), (7, 14)} <= set(bars),
+         f"no Pokemon yet: after the chase, Birch, the Poochyena and the bag stand on Emerald's tiles and can't be walked through (shut: {shut})")
     play(lambda: _is_battle(g.current_state), 600)
     if _is_battle(g.current_state):
         _win(g.current_state)

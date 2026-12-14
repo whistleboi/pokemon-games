@@ -715,6 +715,9 @@ def region_opening_state(game, region):
     if room and _wt.available(game, cfg.get("start_area")):
         game.walk_town_pos = (cfg.get("start_area"), (room[1], room[2]), (0, 1))
         game.walk_town_room = (cfg.get("start_area"), room[0])
+    elif cfg.get("start_pos") and _wt.available(game, cfg.get("start_area")):   # ([x, y]: outside, at that spot - the back
+        game.walk_town_pos = (cfg.get("start_area"), tuple(cfg["start_pos"]), (1, 0))   #  of Hoenn's moving truck, G11)
+        game.walk_town_room = None
     arrive = lambda: AreaTransitionState(game, cfg.get("start_area"),
                                          initial_message=text if isinstance(text, list) else [text])
     from src.states import orange_start as _os

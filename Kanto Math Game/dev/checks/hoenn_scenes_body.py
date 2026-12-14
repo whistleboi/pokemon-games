@@ -213,4 +213,144 @@ check(_bag and _bb.get((9, 13)) == "sheet:em_64.png" and _bb.get((10, 13)) == "m
       "then his bag opens: the starter pick, as before - Birch and the Poochyena standing where the chase left them")
 story.story_flags.clear(); story.story_flags.update(_keep); story.player_team = _team
 
+print("g) G11 part 2: Wally's lesson, walked (zone 24, script 6)")
+from src.states.hoenn import WallyCatchState as _WCS  # noqa: E402
+R2 = MAPS["HOENN_ROUTE_102"]["scenes"][0]
+_w = R2["cast"]
+check(R2.get("oras") == [24, 6] and _w[0].get("sheet") == "em_135.png" and any(c.get("emote") for c in _w)
+      and any((c.get("event") or {}).get("scene") == "wally_catch" for c in _w)
+      and (R2.get("event") or {}).get("travel") == "PETALBURG_CITY" and R2["event"].get("flag") == "helped_wally",
+      "Route 102's lesson: Wally walks to the grass with you, the '!', the catch, then back to the Gym")
+check(any(s_.get("then") == "event:norman_wally_walk" for s_ in MAPS["PETALBURG_CITY"]["scenes"]),
+      "Dad's welcome in the walked town sends you off to Route 102 (the menu town keeps the catching screen)")
+_keep = dict(story.story_flags)
+for k in ("helped_wally", "hoenn_wally_lesson", "hoenn_wally_caught", "petalburg_center_tour"):
+    story.story_flags.pop(k, None)
+story.story_flags.update({"received_pokedex_hoenn": True, "hoenn_birch_thanked": True})
+story.player_team = [mk(258)]
+g.walk_town_pos = g.walk_town_exit = g.walk_town_room = None
+story.current_area_key, story.last_area_key = "PETALBURG_CITY", "HOENN_ROUTE_102"
+g.change_state(_CS(g))
+said.clear()
+_seen, _wpos, _shots = [], set(), set()
+for _ in range(9000):
+    st = g.current_state
+    _n = type(st).__name__
+    if not _seen or _seen[-1] != _n:
+        _seen.append(_n)
+    if isinstance(st, _WCS):
+        if "catch" not in _shots:
+            _shots.add("catch"); st.update(); shot("scene_wally_catch")
+        st.wait = 999
+    sc_ = st._scenes() if hasattr(st, "_scenes") and hasattr(st, "run") else None
+    if sc_ is not None and story.current_area_key == "HOENN_ROUTE_102":
+        for a in sc_.actors:
+            if a["sheet"] == "em_135.png":
+                _wpos.add(tuple(a["m"].pos))
+                if a["m"].pos == (8, 6) and "grass" not in _shots:
+                    _shots.add("grass"); shot("scene_wally_grass")
+    talking = getattr(st, "npc_active", False) or (getattr(st, "dialogue_box", None) is not None and st.dialogue_box.visible)
+    if talking:
+        _note(st)
+        if getattr(st, "npc_active", False):
+            st.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=(640, 600))])
+        else:
+            st.dialogue_box.advance()
+    st.update(); st.draw()
+    if story.story_flags.get("helped_wally") and story.current_area_key == "PETALBURG_CITY" and not talking \
+            and getattr(g.current_state, "room", None) == "gym" and any("Rustboro" in l for l in said):
+        break
+check("WallyCatchState" in _seen and (8, 6) in _wpos and len(_wpos) >= 3,
+      f"on Route 102 Wally walks into the grass and catches his Ralts ({len(_wpos)} spots; {' > '.join(_seen[:8])})")
+check(story.story_flags.get("helped_wally") and story.current_area_key == "PETALBURG_CITY" and getattr(g.current_state, "room", None) == "gym",
+      f"then you're both back in the Gym, the lesson done (in {story.current_area_key}, {getattr(g.current_state, 'room', None)})")
+check(any("Rustboro" in l for l in said) and any("Ralts" in l for l in said), f"Norman sends you to Rustboro ({len(said)} lines)")
+shot("scene_wally_gym")
+story.story_flags.clear(); story.story_flags.update(_keep)
+
+print("h) G11 part 3: the moving truck (ORAS zone 5 -> Littleroot)")
+LR = MAPS["LITTLEROOT_TOWN"]
+_cfg = story.get_region_start("HOENN")
+_tr = next((b_ for b_ in LR.get("barred") or [] if b_.get("look") == "ow:em:truck"), None)
+check(_tr and _tr["tiles"] == [[2, 10]] and os.path.exists("assets/graphics/tiles/em/ow_truck.png") and _cfg.get("start_pos") == [3, 10],
+      "Emerald's own truck (object 94) parked by your house, and a new game starts at its open back")
+_keep = dict(story.story_flags)
+for k in list(story.story_flags):
+    if "hoenn" in k:
+        story.story_flags.pop(k, None)
+story.story_flags["hoenn_version"] = "OMEGA_RUBY"
+story.player_team = []
+g.walk_town_pos, g.walk_town_room, g.walk_town_exit = ("LITTLEROOT_TOWN", (3, 10), (1, 0)), None, None
+story.current_area_key, story.last_area_key = "LITTLEROOT_TOWN", None
+t = _CS(g); g.change_state(t)
+said.clear(); _start = tuple(g.current_state.player); _mom = False
+for _ in range(3000):
+    st = g.current_state
+    sc_ = getattr(st, "scenes", None)
+    if sc_ is not None and any("mom" in str(a["sheet"]) for a in sc_.actors):
+        _mom = True
+    talking = getattr(st, "npc_active", False) or (getattr(st, "dialogue_box", None) is not None and st.dialogue_box.visible)
+    if talking:
+        _note(st)
+        if "truck" not in said[-1:] and _mom:
+            shot("scene_truck_mom")
+        if getattr(st, "npc_active", False):
+            st.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=(640, 600))])
+        else:
+            st.dialogue_box.advance()
+    st.update(); st.draw()
+    if story.story_flags.get("hoenn_truck_intro") and not talking and sc_ is not None and not sc_.busy():
+        break
+check(_start == (3, 10) and tuple(g.current_state.player) == (4, 10), f"you step out of the truck's back ({_start} -> {g.current_state.player})")
+check(_mom and any("Littleroot" in l for l in said) and story.story_flags.get("hoenn_truck_intro"),
+      f"Mom comes out to meet you, says her piece and goes in ({len(said)} lines)")
+shot("scene_truck_after")
+story.story_flags.clear(); story.story_flags.update(_keep)
+
+print("i) G11 part 3: Mr. Briney's boat over the sea (ORAS zone 27 script 11)")
+from src.states.systems.pick_list import PickListState as _PLS  # noqa: E402
+from src.states.overworld.area_transition import AreaTransitionState as _ATS  # noqa: E402
+_rs = g.loader.area_data.get("RIDE_SCENES") or {}
+check(all(k in _rs for k in ("hoenn_briney_dewford", "hoenn_briney_104", "hoenn_briney_slateport", "hoenn_briney_slateport_back"))
+      and "oi_blimp" in _rs and len(_rs["hoenn_briney_dewford"]["legs"]) == 6,
+      "Briney's four trips sail over Emerald's own sea maps (Orange's rides still there)")
+_dew = g.loader.area_data["STORY_PROGRESSION"]["DEWFORD_TOWN"]["travel_options"]
+check({o.get("ride") for o in _dew if o.get("door") == "harbor"} == {"hoenn_briney_slateport", "hoenn_briney_104"},
+      "Dewford's harbour boats sail too")
+_keep = dict(story.story_flags)
+story.story_flags.update({"met_mr_stone": True, "received_pokedex_hoenn": True})
+story.player_team = [mk(258)]
+story.current_area_key, story.last_area_key = "HOENN_ROUTE_104", "PETALBURG_CITY"
+p = _PS(g); g.states["play"] = p; g.change_state(p); frames(3)
+_br = next((m_ for m_ in p.run.floor.movers if m_.kind == "figure" and isinstance(m_.payload, dict) and m_.payload.get("text") == "Mr. Briney"), None)
+said.clear(); _legs, _ride_shot, _picked = 0, False, False
+if _br is not None:
+    p._use_figure(_br)
+for _ in range(4000):
+    st = g.current_state
+    if isinstance(st, _PLS):
+        _picked = [c[0] for c in st.choices]
+        st.pick("DEWFORD_TOWN")
+        continue
+    if isinstance(st, _ATS) and getattr(st, "scene", None):
+        _legs = max(_legs, len(st.scene))
+        if not _ride_shot and getattr(st, "timer", 0) < 500:
+            _ride_shot = True; st.draw(); shot("scene_briney_sea")
+    talking = getattr(st, "npc_active", False) or (getattr(st, "dialogue_box", None) is not None and st.dialogue_box.visible)
+    if talking:
+        _note(st)
+        if getattr(st, "npc_active", False):
+            st.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=(640, 600))])
+        else:
+            st.dialogue_box.advance()
+    st.update(); st.draw()
+    if story.current_area_key == "DEWFORD_TOWN" and hasattr(g.current_state, "player") and not isinstance(g.current_state, _ATS):
+        break
+check(_br is not None and _picked == ["Dewford Town"] and any("sail" in l for l in said),
+      f"Mr. Briney asks if you'll sail, and where ({_picked})")
+check(_legs == 6 and story.current_area_key == "DEWFORD_TOWN" and tuple(getattr(g.current_state, "player", ())) == (11, 9),
+      f"the boat crosses the sea and sets you down on Dewford's pier ({_legs} legs, {story.current_area_key} {getattr(g.current_state, 'player', None)})")
+shot("scene_briney_dewford")
+story.story_flags.clear(); story.story_flags.update(_keep)
+
 print(f"\n##### {fails} failures")

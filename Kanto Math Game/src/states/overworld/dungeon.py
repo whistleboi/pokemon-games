@@ -2017,8 +2017,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             shown.append(1)
             self.npc_say(lines, then)
         _run_story_event(self, key, lambda c: self._check_route_condition(c, False), show)
-        if not shown:  # (a battle or a scene of its own began instead: the scene carries on once you're back)
-            then()
+        _ev = key if isinstance(key, dict) else {}
+        if not shown and _ev.get("scene") != "wally_catch":  # (a battle or a scene of its own began instead: the scene carries on once you're back;
+            then()                                          #  Wally's catch says its "after" lines once back, and goes on from those - G11)
 
     def _actor_img(self, sheet, facing, frame, native=False):
         """A scene's walker: a person's walking sheet, or a Pokemon ("mon:<species>": its following sprite). native: drawn
