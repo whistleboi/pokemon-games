@@ -2057,6 +2057,9 @@ if "ORANGE_PALLET" in _tm:
     check(story.story_flags.get("orange_pallet_prologue") and g.walk_town_room == ("ORANGE_PALLET", "home_2"),
           "...picking Pallet wakes you in your room upstairs")
     story.player_team[:] = []
+    _t0 = len(story.player_team)
+    _play_event("ORANGE_PALLET", "BULBASAUR")
+    _early = len(story.player_team) == _t0 and not story.story_flags.get("orange_ash_bulbasaur")
     _said = _play_event("ORANGE_PALLET", "Mom")
     _n = len(story.player_team)
     _play_event("ORANGE_PALLET", "Professor Oak")
@@ -2064,6 +2067,22 @@ if "ORANGE_PALLET" in _tm:
     check(len(story.player_team) == _n + 1 and _pk is not None and _pk.id == 25 and _pk.level == 10
           and story.story_flags.get("received_starter_orange") and story.story_flags.get("oak_gs_errand"),
           f"...Mom sends you to Oak; Oak gives the GS Ball errand and Pikachu Lv 10 ({getattr(_pk, 'id', None)}, {getattr(_pk, 'level', None)})")
+    # (Jordan 12-13: your old team in Oak's corral and lab, as 5.7 - each comes along once Pikachu is yours, Lv 10)
+    _ash = {"BULBASAUR": 1, "CHARIZARD": 6, "SQUIRTLE": 7, "KINGLER": 99, "TAUROS": 128, "MUK": 89}
+    _got = []
+    for _t, _id in _ash.items():
+        _n0 = len(story.player_team) + len(getattr(story, "pc_storage", None) or [])
+        _play_event("ORANGE_PALLET", _t)
+        _new = (story.player_team[-1] if story.player_team else None)
+        _got.append((_t, getattr(_new, "id", None), getattr(_new, "level", None), bool(story.story_flags.get(f"orange_ash_{_t.lower()}"))))
+    _figs = [p if isinstance(p, str) else p.get("text") for p in (_tm["ORANGE_PALLET"].get("people") or [])
+             + (_tm["ORANGE_PALLET"]["rooms"]["lab"].get("people") or [])]
+    _opts = {o["text"]: o for o in _area["ORANGE_PALLET"]["explore_options"]}
+    check(_early and all(t in _figs for t in _ash) and all(f for *_x, f in _got)
+          and all(_opts[t]["event"]["gift_pokemon"] == i and _opts[t]["event"]["gift_level"] == 10
+                  and _opts[t]["condition"] == f"not:orange_ash_{t.lower()}" for t, i in _ash.items())
+          and [(_i, _l) for _t, _i, _l, _f in _got][:5] == [(_ash[_t], 10) for _t in list(_ash)[:5]],
+          f"...your old team waits in Oak's corral and lab (5.7): before Pikachu each only calls out, then each comes along, Lv 10, once ({_got})")
     _play_event("ORANGE_PALLET", "Professor Oak")
     _stay = story.current_area_key
     _play_event("ORANGE_PALLET", "Mom")
