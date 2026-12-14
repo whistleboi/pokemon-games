@@ -1586,9 +1586,8 @@ class StoryManager:
                 ("RAIN_BADGE", "HOENN_CAVE_MAP"),
             ],
             "SINNOH": [
-                ("COAL_BADGE", "SINNOH_MAP"),
-                ("FOREST_BADGE", "OLD_ROD"),
-                ("FEN_BADGE", "SUPER_ROD"),
+                ("COAL_BADGE", "SINNOH_MAP"),   # (no rods: Platinum's fishermen give them - the Old Rod in Route 218's Jubilife gate,
+                                                #  the Good Rod on Route 209, the Super Rod in the Fight Area; Jordan 12-13)
                 ("RELIC_BADGE", "AMULET_COIN"),
                 ("MINE_BADGE", "EXPLORER_KIT"),
                 ("ICICLE_BADGE", "MEMBER_CARD"),
