@@ -168,8 +168,9 @@
       },
       {
         "id": "k_bill", "type": "MAIN", "text": "Bill's Sea Cottage", "target": "BILLS_HOUSE",
-        "desc": "North of Cerulean City, cross Nugget Bridge (Route 24): five trainers wait on it, and {rival_name} too. Then follow Route 25 east to Bill's Sea Cottage at the very end. Bill, the man who made the PC Storage System, needs your help, and he'll give you a ticket for the S.S. Anne.",
-        "condition": {"visited": "CERULEAN_CITY", "flag_not": "got_ss_ticket_bill"}, "completed_flag": "got_ss_ticket_bill"
+        "desc": "North of Cerulean City, cross Nugget Bridge (Route 24): five trainers wait on it, and {rival_name} too. Then follow Route 25 east to Bill's Sea Cottage at the very end. Bill, the man who made the PC Storage System, needs your help: an experiment has left him stuck as a Pokemon. Running the Cell Separation System on his PC sets him free, and he'll give you a ticket for the S.S. Anne.",
+        "condition": {"visited": "CERULEAN_CITY", "flag_not": "got_ss_ticket_bill"}, "completed_flag": "got_ss_ticket_bill",
+        "steps": [{"at": [10, 6], "label": "Bill?", "done": "bill_in_pod"}, {"at": [5, 5], "label": "PC", "done": "got_ss_ticket_bill"}]
       },
       {
         "id": "m6", "type": "MAIN", "text": "The Thunder Badge", "target": "VERMILLION_CITY", "completed_badge": "THUNDER", "desc": "Lt. Surge leads the Vermilion City Gym. His Electric-type Pokémon are lightning fast.",
@@ -289,7 +290,7 @@
         "condition": { "visited": "MT_MOON", "flag_not": ["took_dome_fossil", "took_helix_fossil", "received_museum_fossil"] }
       },
       {
-        "id": "s_bill_eevee", "type": "SIDE", "text": "Bill's Eevee", "desc": "Bill can't stop talking about Eevee and everything it can become. Show him two that have evolved, and he might part with one of his own.",
+        "id": "s_bill_eevee", "type": "SIDE", "text": "Bill's Eevee", "desc": "Bill can't stop talking about Eevee and everything it can become. Show him one you've evolved and he'll give you an Eevee of his own; show him two and he'll give you another.",
         "condition": { "flag": "got_ss_ticket_bill" }, "completed_flag": "received_bill_eevee_evolved", "target": "BILLS_HOUSE"
       },
       {
@@ -329,11 +330,11 @@
       },
       {"id": "s4", "type": "SIDE", "text": "The Lost Cave", "target": "LOST_CAVE", "desc": "Lady Selphy of Resort Gorgeous wandered into the Lost Cave, the maze of dark rooms north of the resort, and never came out. Find her and bring her home.", "condition": {"visited": "RESORT_GORGEOUS", "flag_not": "rescued_selphy"}, "completed_flag": "rescued_selphy"},
       {
-        "id": "s5", "type": "SIDE", "text": "Fighting Dojo", "desc": "The Fighting Dojo in Saffron rewards those who have proven their strength against Sabrina.",
-        "condition": { "badges_min": 6, "flag_not": "dojo_gift_1" }
+        "id": "s5", "type": "SIDE", "text": "Fighting Dojo", "desc": "Saffron's Fighting Dojo, next door to the Gym: beat its trainers and the Karate Master, and pick Hitmonlee or Hitmonchan as your prize.",
+        "condition": { "visited": "SAFFRON_CITY", "flag_not": "dojo_gift_1" }
       },
       {
-        "id": "s6", "type": "SIDE", "text": "The Master's Challenge", "desc": "The Dojo Master promised another gift if you defeat Koga in Fuchsia City.",
+        "id": "s6", "type": "SIDE", "text": "The Master's Challenge", "desc": "The Karate Master promised you the other fighter once you beat Sabrina, Saffron's Gym Leader.",
         "condition": { "flag": "dojo_gift_1", "flag_not": "dojo_gift_2" }
       },
       {

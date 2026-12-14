@@ -7243,7 +7243,7 @@
    "cccccccccccc..c",
    "cccccccccccc.cc",
    "..............c",
-   "....cc.N......c",
+   "....c!.N......c",
    "..........N...c",
    "c.............c",
    "c..............",
@@ -7270,13 +7270,22 @@
     "text": "Bill",
     "action": "NPC",
     "target": "bill",
-    "flag_condition": "got_ss_ticket_bill"
+    "flag_condition": "got_ss_ticket_bill",
+    "condition": {
+     "any": [
+      "bill_separated",
+      "not:bill_in_pod"
+     ]
+    }
    },
    {
     "text": "Talk to Bill",
     "action": "NPC",
     "target": "bill",
-    "flag_condition": "not got_ss_ticket_bill"
+    "flag_condition": "not got_ss_ticket_bill",
+    "condition": [
+     "not:bill_in_pod"
+    ]
    }
   ],
   "moves": {
@@ -7303,7 +7312,76 @@
      11
     ]
    }
-  ]
+  ],
+  "signs": [
+   [
+    "Bill's PC. The Cell Separation System is on the screen."
+   ]
+  ],
+  "scenes": [
+   {
+    "who": "Talk to Bill",
+    "trigger": "talk",
+    "condition": [
+     "not:got_ss_ticket_bill",
+     "not:bill_in_pod"
+    ],
+    "flag": "bill_in_pod",
+    "lines": [
+     "Hiya! I'm a Pokemon... No, wait! I'm a human! I'm Bill, the one who made the PC Storage System!",
+     "I was testing my Teleporter, and a Clefairy got into the pod with me. Now we're stuck together!",
+     "Will you help me? I'll step into the Teleporter. Then run the Cell Separation System on my PC, over there.",
+     "Thanks a million!"
+    ],
+    "after": "leave",
+    "exit": [
+     10,
+     4
+    ]
+   }
+  ],
+  "sign_scenes": {
+   "5,5": {
+    "condition": [
+     "bill_in_pod",
+     "not:got_ss_ticket_bill"
+    ],
+    "flag": "bill_separated",
+    "shake": 500,
+    "call": [
+     "You switched on the Cell Separation System!",
+     "The pods hum... a flash of light, and the far pod's door slides open!"
+    ],
+    "cast": [
+     {
+      "sheet": "fr_73.png",
+      "from": [
+       3,
+       4
+      ],
+      "to": "player",
+      "lines": [
+       "Bill: Yeehah! Back to my old self! Thanks for the help, pal.",
+       "Bill: Here, take this. Someone gave it to me, but I'll never use it."
+      ],
+      "event": {
+       "lines": [
+        "You received an S.S. TICKET! The S.S. Anne is docked in Vermilion City.",
+        "Bill: It's a ticket for the S.S. Anne. There's a party on board, full of Trainers. Have fun!"
+       ],
+       "gift_item": {
+        "SS_TICKET": 1
+       },
+       "flag": "got_ss_ticket_bill"
+      },
+      "leave": [
+       7,
+       6
+      ]
+     }
+    ]
+   }
+  }
  },
  "KANTO_ROUTE_5": {
   "art": [
@@ -62761,6 +62839,99 @@
     "d": "l"
    }
   },
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      15,
+      56,
+      17,
+      57
+     ]
+    },
+    "condition": [
+     "party_first:251",
+     "not:celebi_trip_done"
+    ],
+    "flag": "celebi_trip_started",
+    "cast": [
+     {
+      "sheet": "hg_heroine.png",
+      "from": [
+       16,
+       62
+      ],
+      "to": "player",
+      "lines": [
+       "Lyra: Hi, {player_name}! Have you heard the legend of this shrine? They say people vanish if they meddle with it..."
+      ]
+     },
+     {
+      "sheet": "mon:251",
+      "from": [
+       16,
+       55
+      ],
+      "to": [
+       16,
+       55
+      ],
+      "face": "d",
+      "shake": 600,
+      "lines": [
+       "Celebi glows... The air in the forest starts to shimmer!",
+       "Lyra: Wh-what's happening?!"
+      ]
+     }
+    ],
+    "then": "event:celebi_trip_go"
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "celebi_trip_done",
+     "not:celebi_trip_home"
+    ],
+    "flag": "celebi_trip_home",
+    "cast": [
+     {
+      "sheet": "hg_heroine.png",
+      "from": [
+       16,
+       58
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Lyra: Ugh... Traveling through time sure doesn't feel good."
+      ]
+     },
+     {
+      "sheet": "mon:183",
+      "from": [
+       16,
+       62
+      ],
+      "to": "player",
+      "lines": [
+       "Marill: Ma-rill!",
+       "Lyra: My Marill! It waited right here... So we really are back in our own time!"
+      ]
+     },
+     {
+      "as": 0,
+      "lines": [
+       "Lyra: What a strange day. But Team Rocket's plan fell apart and we got home. All's well that ends well!",
+       "Lyra: {player_name}, you never stop finding adventures! I'd better get going. See you!"
+      ],
+      "leave": [
+       16,
+       62
+      ]
+     }
+    ]
+   }
+  ],
   "people": [
    "ANTIDOTE",
    "X ATTACK",
@@ -103779,7 +103950,47 @@
      ]
     },
     "people": [
-     "Waterfall Cave"
+     "Giovanni"
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "celebi_past_tohjo"
+      ],
+      "flag": "celebi_tohjo_seen",
+      "cast": [
+       {
+        "sheet": "hg_heroine.png",
+        "from": [
+         5,
+         8
+        ],
+        "to": "player",
+        "stay": true,
+        "lines": [
+         "Lyra: Where are we now? A cave... behind a waterfall?"
+        ]
+       },
+       {
+        "person": "Giovanni",
+        "face": "u",
+        "lines": [
+         "Radio: ...This is the Radio Tower. Team Rocket declares its revival! Giovanni... can you hear us? We did it!",
+         "Giovanni: My old comrades are calling... We will not repeat the failure of three years ago.",
+         "Giovanni: Team Rocket will rise again, and I will rule the world!"
+        ]
+       },
+       {
+        "as": 0,
+        "lines": [
+         "Lyra: That's the man who was arguing with that boy!",
+         "Lyra: The radio's calling for him... Giovanni, their boss? But you already beat them, {player_name}!"
+        ]
+       }
+      ],
+      "then": "event:celebi_trip_giovanni"
+     }
     ],
     "roofs": {
      "_picture": {
@@ -103815,7 +104026,7 @@
    "Hidden room"
   ],
   "figure_floors": {
-   "Waterfall Cave": 1,
+   "Giovanni": 1,
    "BLACK FLUTE": 0
   }
  },
@@ -160724,7 +160935,8 @@
        "flag_condition": "sealed_chamber_dug"
       },
       "lines": [
-       "Braille is carved into the wall: [[braille:DIG HERE]]", "It reads: \"Dig here.\""
+       "Braille is carved into the wall: [[braille:DIG HERE]]",
+       "It reads: \"Dig here.\""
       ],
       "open_with": {
        "condition": [
@@ -160732,7 +160944,8 @@
        ],
        "flag": "sealed_chamber_dug",
        "lines": [
-        "Braille is carved into the wall: [[braille:DIG HERE]]", "It reads: \"Dig here.\"",
+        "Braille is carved into the wall: [[braille:DIG HERE]]",
+        "It reads: \"Dig here.\"",
         "Your Pokémon used Dig! A way through the wall opened up!"
        ]
       }
@@ -243717,10 +243930,7 @@
       "text": "Scarf man",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "Howdy, there! I give scarves to Pokemon that are worthy... for Contests, you understand.",
-        "Hmhm... Contests aren't held round here these days. Ah well! Maybe someday."
-       ]
+       "world": "pastoria"
       }
      },
      {
@@ -267036,12 +267246,7 @@
        "player_won": [
         "Flint: Now THAT was hot! You two burned right through us!",
         "Volkner: ...That's the most fun I've had in ages. Go on, the Frontier's yours.",
-        "Flint and Volkner headed off together, still arguing.",
-        "Palmer: Ha ha! What a battle! Barry, you were great out there!",
-        "Barry: D-Dad?! ...{player_name}, this is my dad, Palmer. He runs the Battle Tower. He's a Frontier Brain!",
-        "Palmer: Every place in the Frontier has its own rules. Try them all - I'll be waiting at the top!",
-        "Palmer went into the Battle Frontier.",
-        "Barry: My dad's the reason I became a Trainer. One day I'm going to beat him. You'll see!"
+        "Flint and Volkner headed off together, still arguing."
        ],
        "player_lost": [
         "Flint: Not hot enough yet! Come back when you're really fired up."
@@ -267105,6 +267310,41 @@
     "after": "stay"
    },
    {
+    "trigger": {
+     "zone": [
+      40,
+      8,
+      55,
+      14
+     ]
+    },
+    "condition": [
+     "fight_area_tag_won",
+     "not:fight_area_palmer_met"
+    ],
+    "flag": "fight_area_palmer_met",
+    "cast": [
+     {
+      "sheet": "pt_towerboss.png",
+      "from": [
+       45,
+       1
+      ],
+      "to": "player",
+      "lines": [
+       "Palmer: Ha ha! What a battle! Barry, you were great out there!",
+       "Barry: D-Dad?! ...{player_name}, this is my dad, Palmer. He runs the Battle Tower. He's a Frontier Brain!",
+       "Palmer: So you're {player_name}! Every place in the Frontier has its own rules. Try them all - I'll be waiting at the top!",
+       "Barry: My dad's the reason I became a Trainer. One day I'm going to beat him. You'll see!"
+      ],
+      "leave": [
+       45,
+       1
+      ]
+     }
+    ]
+   },
+   {
     "who": "Buck",
     "trigger": {
      "zone": [
@@ -267116,7 +267356,8 @@
     },
     "condition": [
      "fight_area_tag_won",
-     "not:fight_area_buck_met"
+     "not:fight_area_buck_met",
+     "fight_area_palmer_met"
     ],
     "flag": "fight_area_buck_met",
     "approach": true,
@@ -268755,848 +268996,11 @@
     "people": [
      [
       {
-       "text": "Riley",
-       "action": "EVENT",
-       "condition": [
-        "stark_charon_arrested",
-        "world:battleground:riley"
-       ],
-       "event": {
-        "lines": [
-         "Riley: Lucario sensed you coming. Let's battle!"
-        ],
-        "daily": true,
-        "flag": "battleground_riley",
-        "done": [
-         "Riley: Same time tomorrow? I'll be here if the day says so."
-        ],
-        "battle": {
-         "name": "Riley",
-         "class": "PKMN_TRAINER",
-         "sprite": "riley.png",
-         "team": [
-          359,
-          217,
-          376,
-          373,
-          448
-         ],
-         "levels": [
-          61,
-          61,
-          62,
-          63,
-          65
-         ],
-         "movesets": {
-          "359": [
-           "PSYCHO-CUT",
-           "NIGHT-SLASH",
-           "SWORDS-DANCE",
-           "QUICK-ATTACK"
-          ],
-          "217": [
-           "AVALANCHE",
-           "SLASH",
-           "AERIAL-ACE",
-           "SHADOW-CLAW"
-          ],
-          "376": [
-           "METEOR-MASH",
-           "ZEN-HEADBUTT",
-           "HAMMER-ARM",
-           "BULLET-PUNCH"
-          ],
-          "373": [
-           "DRAGON-CLAW",
-           "CRUNCH",
-           "FIRE-FANG",
-           "THUNDER-FANG"
-          ],
-          "448": [
-           "EXTREME-SPEED",
-           "CLOSE-COMBAT",
-           "BONE-RUSH",
-           "BLAZE-KICK"
-          ]
-         },
-         "rewards": {
-          "balls": 5
-         },
-         "dialogue": {
-          "player_won": [
-           "Riley: Your aura is strong."
-          ],
-          "player_lost": [
-           "Riley: Come back and try again tomorrow!"
-          ]
-         }
-        }
-       }
-      },
-      {
-       "text": "Marley",
-       "action": "EVENT",
-       "condition": [
-        "stark_charon_arrested",
-        "world:battleground:marley"
-       ],
-       "event": {
-        "lines": [
-         "Marley: ...You. Battle. Now."
-        ],
-        "daily": true,
-        "flag": "battleground_marley",
-        "done": [
-         "Marley: Same time tomorrow? I'll be here if the day says so."
-        ],
-        "battle": {
-         "name": "Marley",
-         "class": "PKMN_TRAINER",
-         "sprite": "marley.png",
-         "team": [
-          291,
-          101,
-          169,
-          461,
-          59
-         ],
-         "levels": [
-          61,
-          61,
-          62,
-          63,
-          65
-         ],
-         "movesets": {
-          "291": [
-           "X-SCISSOR",
-           "AERIAL-ACE",
-           "SWORDS-DANCE",
-           "SLASH"
-          ],
-          "101": [
-           "HYPER-BEAM",
-           "THUNDER",
-           "THUNDER-WAVE",
-           "DOUBLE-TEAM"
-          ],
-          "169": [
-           "AIR-SLASH",
-           "POISON-FANG",
-           "CONFUSE-RAY",
-           "DOUBLE-TEAM"
-          ],
-          "461": [
-           "ICE-SHARD",
-           "NIGHT-SLASH",
-           "ICE-PUNCH",
-           "AERIAL-ACE"
-          ],
-          "59": [
-           "EXTREME-SPEED",
-           "FLARE-BLITZ",
-           "CRUNCH",
-           "THUNDER-FANG"
-          ]
-         },
-         "rewards": {
-          "balls": 5
-         },
-         "dialogue": {
-          "player_won": [
-           "Marley: ...You're still strong."
-          ],
-          "player_lost": [
-           "Marley: Come back and try again tomorrow!"
-          ]
-         }
-        }
-       }
-      },
-      {
-       "text": "Mira",
-       "action": "EVENT",
-       "condition": [
-        "stark_charon_arrested",
-        "world:battleground:mira"
-       ],
-       "event": {
-        "lines": [
-         "Mira: Mira got strong! Now Mira wants to battle you!"
-        ],
-        "daily": true,
-        "flag": "battleground_mira",
-        "done": [
-         "Mira: Same time tomorrow? I'll be here if the day says so."
-        ],
-        "battle": {
-         "name": "Mira",
-         "class": "PKMN_TRAINER",
-         "sprite": "mira.png",
-         "team": [
-          474,
-          94,
-          462,
-          468,
-          65
-         ],
-         "levels": [
-          61,
-          61,
-          62,
-          63,
-          65
-         ],
-         "movesets": {
-          "474": [
-           "TRI-ATTACK",
-           "PSYCHIC",
-           "THUNDERBOLT",
-           "DARK-PULSE"
-          ],
-          "94": [
-           "SHADOW-BALL",
-           "PSYCHIC",
-           "SLUDGE-BOMB",
-           "ENERGY-BALL"
-          ],
-          "462": [
-           "THUNDER",
-           "FLASH-CANNON",
-           "THUNDER-WAVE",
-           "HYPER-BEAM"
-          ],
-          "468": [
-           "EXTREME-SPEED",
-           "AIR-SLASH",
-           "AURA-SPHERE",
-           "PSYCHIC"
-          ],
-          "65": [
-           "PSYCHIC",
-           "FOCUS-BLAST",
-           "CALM-MIND",
-           "HYPER-BEAM"
-          ]
-         },
-         "rewards": {
-          "balls": 5
-         },
-         "dialogue": {
-          "player_won": [
-           "Mira: Mira lost... Mira will train more!"
-          ],
-          "player_lost": [
-           "Mira: Come back and try again tomorrow!"
-          ]
-         }
-        }
-       }
-      },
-      {
-       "text": "Buck",
-       "action": "EVENT",
-       "condition": [
-        "stark_charon_arrested",
-        "world:battleground:buck"
-       ],
-       "event": {
-        "lines": [
-         "Buck: Yo! A real battle in my own place! This! Let's go!"
-        ],
-        "daily": true,
-        "flag": "battleground_buck",
-        "done": [
-         "Buck: Same time tomorrow? I'll be here if the day says so."
-        ],
-        "battle": {
-         "name": "Buck",
-         "class": "PKMN_TRAINER",
-         "sprite": "buck.png",
-         "team": [
-          213,
-          197,
-          324,
-          477,
-          344
-         ],
-         "levels": [
-          61,
-          62,
-          61,
-          63,
-          65
-         ],
-         "movesets": {
-          "213": [
-           "REST",
-           "TOXIC",
-           "PROTECT",
-           "SANDSTORM"
-          ],
-          "197": [
-           "DARK-PULSE",
-           "PSYCHIC",
-           "CONFUSE-RAY",
-           "DOUBLE-TEAM"
-          ],
-          "324": [
-           "EARTHQUAKE",
-           "WILL-O-WISP",
-           "ERUPTION",
-           "PROTECT"
-          ],
-          "477": [
-           "FIRE-PUNCH",
-           "ICE-PUNCH",
-           "THUNDER-PUNCH",
-           "SHADOW-BALL"
-          ],
-          "344": [
-           "EARTH-POWER",
-           "PSYCHIC",
-           "ANCIENT-POWER",
-           "CALM-MIND"
-          ]
-         },
-         "rewards": {
-          "balls": 5
-         },
-         "dialogue": {
-          "player_won": [
-           "Buck: Whoa, you're tough! This was great!"
-          ],
-          "player_lost": [
-           "Buck: Come back and try again tomorrow!"
-          ]
-         }
-        }
-       }
-      }
-     ],
-     [
-      {
-       "text": "Candice",
-       "action": "EVENT",
-       "condition": [
-        "stark_charon_arrested",
-        "world:battleground:candice"
-       ],
-       "event": {
-        "lines": [
-         "Candice: Focus! My Ice Pokemon are as cool as ever!"
-        ],
-        "daily": true,
-        "flag": "battleground_candice",
-        "done": [
-         "Candice: Same time tomorrow? I'll be here if the day says so."
-        ],
-        "battle": {
-         "name": "Candice",
-         "class": "GYM_LEADER",
-         "sprite": "candice.png",
-         "team": [
-          461,
-          473,
-          460,
-          478,
-          471
-         ],
-         "levels": [
-          62,
-          61,
-          61,
-          63,
-          65
-         ],
-         "movesets": {
-          "461": [
-           "AVALANCHE",
-           "SLASH",
-           "FEINT-ATTACK",
-           "TAUNT"
-          ],
-          "473": [
-           "AVALANCHE",
-           "ANCIENT-POWER",
-           "EARTHQUAKE",
-           "HAIL"
-          ],
-          "460": [
-           "AVALANCHE",
-           "WOOD-HAMMER",
-           "GRASS-WHISTLE",
-           "INGRAIN"
-          ],
-          "478": [
-           "BLIZZARD",
-           "CONFUSE-RAY",
-           "OMINOUS-WIND",
-           "HAIL"
-          ],
-          "471": [
-           "BLIZZARD",
-           "MIRROR-COAT",
-           "SHADOW-BALL",
-           "WATER-PULSE"
-          ]
-         },
-         "rewards": {
-          "balls": 5
-         },
-         "dialogue": {
-          "player_won": [
-           "Candice: You melted us. Focus, Candice..."
-          ],
-          "player_lost": [
-           "Candice: Come back and try again tomorrow!"
-          ]
-         }
-        }
-       }
-      },
-      {
-       "text": "Volkner",
-       "action": "EVENT",
-       "condition": [
-        "stark_charon_arrested",
-        "world:battleground:volkner"
-       ],
-       "event": {
-        "lines": [
-         "Volkner: ...You're here. Good. I wanted a real battle."
-        ],
-        "daily": true,
-        "flag": "battleground_volkner",
-        "done": [
-         "Volkner: Same time tomorrow? I'll be here if the day says so."
-        ],
-        "battle": {
-         "name": "Volkner",
-         "class": "GYM_LEADER",
-         "sprite": "volkner.png",
-         "team": [
-          135,
-          26,
-          405,
-          171,
-          466
-         ],
-         "levels": [
-          61,
-          61,
-          62,
-          63,
-          65
-         ],
-         "movesets": {
-          "135": [
-           "PIN-MISSILE",
-           "CHARGE-BEAM",
-           "DOUBLE-KICK",
-           "QUICK-ATTACK"
-          ],
-          "26": [
-           "CHARGE-BEAM",
-           "BRICK-BREAK",
-           "THUNDER-WAVE",
-           "LIGHT-SCREEN"
-          ],
-          "405": [
-           "ICE-FANG",
-           "THUNDER-FANG",
-           "CRUNCH",
-           "FIRE-FANG"
-          ],
-          "171": [
-           "DISCHARGE",
-           "SIGNAL-BEAM",
-           "SURF",
-           "ICE-BEAM"
-          ],
-          "466": [
-           "THUNDER-PUNCH",
-           "FIRE-PUNCH",
-           "BRICK-BREAK",
-           "GIGA-IMPACT"
-          ]
-         },
-         "rewards": {
-          "balls": 5
-         },
-         "dialogue": {
-          "player_won": [
-           "Volkner: ...That one I'll remember."
-          ],
-          "player_lost": [
-           "Volkner: Come back and try again tomorrow!"
-          ]
-         }
-        }
-       }
-      },
-      {
-       "text": "Cheryl",
-       "action": "EVENT",
-       "condition": [
-        "stark_charon_arrested",
-        "world:battleground:cheryl"
-       ],
-       "event": {
-        "lines": [
-         "Cheryl: This time I'm not walking beside you - I'm battling you!"
-        ],
-        "daily": true,
-        "flag": "battleground_cheryl",
-        "done": [
-         "Cheryl: Same time tomorrow? I'll be here if the day says so."
-        ],
-        "battle": {
-         "name": "Cheryl",
-         "class": "PKMN_TRAINER",
-         "sprite": "cheryl.png",
-         "team": [
-          202,
-          426,
-          297,
-          321,
-          242
-         ],
-         "levels": [
-          61,
-          61,
-          62,
-          63,
-          65
-         ],
-         "movesets": {
-          "202": [
-           "COUNTER",
-           "MIRROR-COAT",
-           "SAFEGUARD",
-           "ENCORE"
-          ],
-          "426": [
-           "TOXIC",
-           "OMINOUS-WIND",
-           "FLY",
-           "PROTECT"
-          ],
-          "297": [
-           "CLOSE-COMBAT",
-           "EARTHQUAKE",
-           "BULLET-PUNCH",
-           "STONE-EDGE"
-          ],
-          "321": [
-           "WATER-SPOUT",
-           "BRINE",
-           "EARTHQUAKE",
-           "AVALANCHE"
-          ],
-          "242": [
-           "SOFT-BOILED",
-           "COUNTER",
-           "PSYCHIC",
-           "TOXIC"
-          ]
-         },
-         "rewards": {
-          "balls": 5
-         },
-         "dialogue": {
-          "player_won": [
-           "Cheryl: Oh my. You were so strong!"
-          ],
-          "player_lost": [
-           "Cheryl: Come back and try again tomorrow!"
-          ]
-         }
-        }
-       }
-      }
-     ],
-     [
-      {
-       "text": "Crasher Wake",
-       "action": "EVENT",
-       "condition": [
-        "stark_charon_arrested",
-        "world:battleground:wake"
-       ],
-       "event": {
-        "lines": [
-         "Crasher Wake: Wahahah! Here comes a tidal wave!"
-        ],
-        "daily": true,
-        "flag": "battleground_wake",
-        "done": [
-         "Crasher Wake: Same time tomorrow? I'll be here if the day says so."
-        ],
-        "battle": {
-         "name": "Crasher Wake",
-         "class": "GYM_LEADER",
-         "sprite": "crasher_wake.png",
-         "team": [
-          319,
-          195,
-          130,
-          419,
-          272
-         ],
-         "levels": [
-          61,
-          61,
-          62,
-          63,
-          65
-         ],
-         "movesets": {
-          "319": [
-           "AQUA-JET",
-           "NIGHT-SLASH",
-           "SLASH",
-           "ENDURE"
-          ],
-          "195": [
-           "EARTHQUAKE",
-           "STONE-EDGE",
-           "YAWN",
-           "SURF"
-          ],
-          "130": [
-           "AQUA-TAIL",
-           "AVALANCHE",
-           "BITE",
-           "GIGA-IMPACT"
-          ],
-          "419": [
-           "BRINE",
-           "ICE-FANG",
-           "CRUNCH",
-           "AQUA-JET"
-          ],
-          "272": [
-           "SURF",
-           "ICE-BEAM",
-           "ENERGY-BALL",
-           "FOCUS-BLAST"
-          ]
-         },
-         "rewards": {
-          "balls": 5
-         },
-         "dialogue": {
-          "player_won": [
-           "Crasher Wake: Washed up! Wahahah!"
-          ],
-          "player_lost": [
-           "Crasher Wake: Come back and try again tomorrow!"
-          ]
-         }
-        }
-       }
-      },
-      {
-       "text": "Fantina",
-       "action": "EVENT",
-       "condition": [
-        "stark_charon_arrested",
-        "world:battleground:fantina"
-       ],
-       "event": {
-        "lines": [
-         "Fantina: My Ghost Pokemon want to dance with you again!"
-        ],
-        "daily": true,
-        "flag": "battleground_fantina",
-        "done": [
-         "Fantina: Same time tomorrow? I'll be here if the day says so."
-        ],
-        "battle": {
-         "name": "Fantina",
-         "class": "GYM_LEADER",
-         "sprite": "fantina.png",
-         "team": [
-          354,
-          426,
-          477,
-          429,
-          94
-         ],
-         "levels": [
-          61,
-          61,
-          62,
-          63,
-          65
-         ],
-         "movesets": {
-          "354": [
-           "SHADOW-CLAW",
-           "FEINT-ATTACK",
-           "THUNDERBOLT",
-           "WILL-O-WISP"
-          ],
-          "426": [
-           "OMINOUS-WIND",
-           "PSYCHIC",
-           "SILVER-WIND",
-           "BATON-PASS"
-          ],
-          "477": [
-           "ROCK-SLIDE",
-           "SHADOW-PUNCH",
-           "DOUBLE-TEAM",
-           "PROTECT"
-          ],
-          "429": [
-           "SHADOW-BALL",
-           "PSYCHIC",
-           "MAGICAL-LEAF",
-           "THUNDERBOLT"
-          ],
-          "94": [
-           "SHADOW-BALL",
-           "PSYCHIC",
-           "FOCUS-BLAST",
-           "THUNDER"
-          ]
-         },
-         "rewards": {
-          "balls": 5
-         },
-         "dialogue": {
-          "player_won": [
-           "Fantina: Magnifique! You are still the best."
-          ],
-          "player_lost": [
-           "Fantina: Come back and try again tomorrow!"
-          ]
-         }
-        }
-       }
-      },
-      {
-       "text": "Byron",
-       "action": "EVENT",
-       "condition": [
-        "stark_charon_arrested",
-        "world:battleground:byron"
-       ],
-       "event": {
-        "lines": [
-         "Byron: Steel never rusts, and neither do I! Bwahahah!"
-        ],
-        "daily": true,
-        "flag": "battleground_byron",
-        "done": [
-         "Byron: Same time tomorrow? I'll be here if the day says so."
-        ],
-        "battle": {
-         "name": "Byron",
-         "class": "GYM_LEADER",
-         "sprite": "byron.png",
-         "team": [
-          227,
-          208,
-          462,
-          411,
-          306
-         ],
-         "levels": [
-          61,
-          61,
-          62,
-          63,
-          65
-         ],
-         "movesets": {
-          "227": [
-           "NIGHT-SLASH",
-           "DRILL-PECK",
-           "ROCK-TOMB",
-           "STEALTH-ROCK"
-          ],
-          "208": [
-           "GYRO-BALL",
-           "ICE-FANG",
-           "DRAGON-BREATH",
-           "SANDSTORM"
-          ],
-          "462": [
-           "FLASH-CANNON",
-           "THUNDERBOLT",
-           "SUPERSONIC",
-           "THUNDER-WAVE"
-          ],
-          "411": [
-           "METAL-BURST",
-           "ANCIENT-POWER",
-           "IRON-DEFENSE",
-           "REST"
-          ],
-          "306": [
-           "METAL-BURST",
-           "STONE-EDGE",
-           "EARTHQUAKE",
-           "AVALANCHE"
-          ]
-         },
-         "rewards": {
-          "balls": 5
-         },
-         "dialogue": {
-          "player_won": [
-           "Byron: Bwahah... My steel bent this time."
-          ],
-          "player_lost": [
-           "Byron: Come back and try again tomorrow!"
-          ]
-         }
-        }
-       }
-      }
-     ],
-     {
-      "text": "Buck",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Buck: This place is only for the toughest Trainers. You're meant to come with a Gym Leader's word - but you're special!",
-        "Buck: Gym Leaders and strong Trainers come here to battle. Four of them each day - who shows up changes day by day.",
-        "Buck: Did Grandpa tell you about Stark Mountain yet? You should hear it!"
-       ],
-       "flag": "battleground_buck_talked",
-       "done": [
-        "Buck: Four tough Trainers a day, right here! Who'll it be tomorrow?"
-       ]
-      }
-     },
-     {
-      "text": "Buck's grandfather",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Grandfather: Welcome to the Battleground. Let me tell you about Stark Mountain.",
-        "Grandfather: When Sinnoh was made, the land was joined by fire. Stark Mountain is where that fire still burns.",
-        "Grandfather: Deep inside sleeps a Pokemon born of the magma. The Magma Stone keeps it at rest.",
-        "Grandfather: It's said that one who hears this legend and goes to the mountain may meet it... Heh heh."
-       ],
-       "flag": "battleground_heard_legend",
-       "done": [
-        "Grandfather: Welcome to the Battleground. Make yourself at home, as always."
-       ]
-      }
-     },
-     [
-      {
        "text": "Roark",
        "action": "EVENT",
        "condition": [
         "stark_charon_arrested",
-        "world:battleground:roark"
+        "world:battleground:3:roark"
        ],
        "event": {
         "lines": [
@@ -269676,7 +269080,7 @@
        "action": "EVENT",
        "condition": [
         "stark_charon_arrested",
-        "world:battleground:gardenia"
+        "world:battleground:3:gardenia"
        ],
        "event": {
         "lines": [
@@ -269756,7 +269160,7 @@
        "action": "EVENT",
        "condition": [
         "stark_charon_arrested",
-        "world:battleground:maylene"
+        "world:battleground:3:maylene"
        ],
        "event": {
         "lines": [
@@ -269826,6 +269230,3963 @@
           ],
           "player_lost": [
            "Maylene: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Crasher Wake",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:3:wake"
+       ],
+       "event": {
+        "lines": [
+         "Crasher Wake: Wahahah! Here comes a tidal wave!"
+        ],
+        "daily": true,
+        "flag": "battleground_wake",
+        "done": [
+         "Crasher Wake: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Crasher Wake",
+         "class": "GYM_LEADER",
+         "sprite": "crasher_wake.png",
+         "team": [
+          319,
+          195,
+          130,
+          419,
+          272
+         ],
+         "levels": [
+          61,
+          61,
+          62,
+          63,
+          65
+         ],
+         "movesets": {
+          "319": [
+           "AQUA-JET",
+           "NIGHT-SLASH",
+           "SLASH",
+           "ENDURE"
+          ],
+          "195": [
+           "EARTHQUAKE",
+           "STONE-EDGE",
+           "YAWN",
+           "SURF"
+          ],
+          "130": [
+           "AQUA-TAIL",
+           "AVALANCHE",
+           "BITE",
+           "GIGA-IMPACT"
+          ],
+          "419": [
+           "BRINE",
+           "ICE-FANG",
+           "CRUNCH",
+           "AQUA-JET"
+          ],
+          "272": [
+           "SURF",
+           "ICE-BEAM",
+           "ENERGY-BALL",
+           "FOCUS-BLAST"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Crasher Wake: Washed up! Wahahah!"
+          ],
+          "player_lost": [
+           "Crasher Wake: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Fantina",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:3:fantina"
+       ],
+       "event": {
+        "lines": [
+         "Fantina: My Ghost Pokemon want to dance with you again!"
+        ],
+        "daily": true,
+        "flag": "battleground_fantina",
+        "done": [
+         "Fantina: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Fantina",
+         "class": "GYM_LEADER",
+         "sprite": "fantina.png",
+         "team": [
+          354,
+          426,
+          477,
+          429,
+          94
+         ],
+         "levels": [
+          61,
+          61,
+          62,
+          63,
+          65
+         ],
+         "movesets": {
+          "354": [
+           "SHADOW-CLAW",
+           "FEINT-ATTACK",
+           "THUNDERBOLT",
+           "WILL-O-WISP"
+          ],
+          "426": [
+           "OMINOUS-WIND",
+           "PSYCHIC",
+           "SILVER-WIND",
+           "BATON-PASS"
+          ],
+          "477": [
+           "ROCK-SLIDE",
+           "SHADOW-PUNCH",
+           "DOUBLE-TEAM",
+           "PROTECT"
+          ],
+          "429": [
+           "SHADOW-BALL",
+           "PSYCHIC",
+           "MAGICAL-LEAF",
+           "THUNDERBOLT"
+          ],
+          "94": [
+           "SHADOW-BALL",
+           "PSYCHIC",
+           "FOCUS-BLAST",
+           "THUNDER"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Fantina: Magnifique! You are still the best."
+          ],
+          "player_lost": [
+           "Fantina: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Byron",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:3:byron"
+       ],
+       "event": {
+        "lines": [
+         "Byron: Steel never rusts, and neither do I! Bwahahah!"
+        ],
+        "daily": true,
+        "flag": "battleground_byron",
+        "done": [
+         "Byron: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Byron",
+         "class": "GYM_LEADER",
+         "sprite": "byron.png",
+         "team": [
+          227,
+          208,
+          462,
+          411,
+          306
+         ],
+         "levels": [
+          61,
+          61,
+          62,
+          63,
+          65
+         ],
+         "movesets": {
+          "227": [
+           "NIGHT-SLASH",
+           "DRILL-PECK",
+           "ROCK-TOMB",
+           "STEALTH-ROCK"
+          ],
+          "208": [
+           "GYRO-BALL",
+           "ICE-FANG",
+           "DRAGON-BREATH",
+           "SANDSTORM"
+          ],
+          "462": [
+           "FLASH-CANNON",
+           "THUNDERBOLT",
+           "SUPERSONIC",
+           "THUNDER-WAVE"
+          ],
+          "411": [
+           "METAL-BURST",
+           "ANCIENT-POWER",
+           "IRON-DEFENSE",
+           "REST"
+          ],
+          "306": [
+           "METAL-BURST",
+           "STONE-EDGE",
+           "EARTHQUAKE",
+           "AVALANCHE"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Byron: Bwahah... My steel bent this time."
+          ],
+          "player_lost": [
+           "Byron: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Candice",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:3:candice"
+       ],
+       "event": {
+        "lines": [
+         "Candice: Focus! My Ice Pokemon are as cool as ever!"
+        ],
+        "daily": true,
+        "flag": "battleground_candice",
+        "done": [
+         "Candice: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Candice",
+         "class": "GYM_LEADER",
+         "sprite": "candice.png",
+         "team": [
+          461,
+          473,
+          460,
+          478,
+          471
+         ],
+         "levels": [
+          62,
+          61,
+          61,
+          63,
+          65
+         ],
+         "movesets": {
+          "461": [
+           "AVALANCHE",
+           "SLASH",
+           "FEINT-ATTACK",
+           "TAUNT"
+          ],
+          "473": [
+           "AVALANCHE",
+           "ANCIENT-POWER",
+           "EARTHQUAKE",
+           "HAIL"
+          ],
+          "460": [
+           "AVALANCHE",
+           "WOOD-HAMMER",
+           "GRASS-WHISTLE",
+           "INGRAIN"
+          ],
+          "478": [
+           "BLIZZARD",
+           "CONFUSE-RAY",
+           "OMINOUS-WIND",
+           "HAIL"
+          ],
+          "471": [
+           "BLIZZARD",
+           "MIRROR-COAT",
+           "SHADOW-BALL",
+           "WATER-PULSE"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Candice: You melted us. Focus, Candice..."
+          ],
+          "player_lost": [
+           "Candice: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Volkner",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:3:volkner"
+       ],
+       "event": {
+        "lines": [
+         "Volkner: ...You're here. Good. I wanted a real battle."
+        ],
+        "daily": true,
+        "flag": "battleground_volkner",
+        "done": [
+         "Volkner: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Volkner",
+         "class": "GYM_LEADER",
+         "sprite": "volkner.png",
+         "team": [
+          135,
+          26,
+          405,
+          171,
+          466
+         ],
+         "levels": [
+          61,
+          61,
+          62,
+          63,
+          65
+         ],
+         "movesets": {
+          "135": [
+           "PIN-MISSILE",
+           "CHARGE-BEAM",
+           "DOUBLE-KICK",
+           "QUICK-ATTACK"
+          ],
+          "26": [
+           "CHARGE-BEAM",
+           "BRICK-BREAK",
+           "THUNDER-WAVE",
+           "LIGHT-SCREEN"
+          ],
+          "405": [
+           "ICE-FANG",
+           "THUNDER-FANG",
+           "CRUNCH",
+           "FIRE-FANG"
+          ],
+          "171": [
+           "DISCHARGE",
+           "SIGNAL-BEAM",
+           "SURF",
+           "ICE-BEAM"
+          ],
+          "466": [
+           "THUNDER-PUNCH",
+           "FIRE-PUNCH",
+           "BRICK-BREAK",
+           "GIGA-IMPACT"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Volkner: ...That one I'll remember."
+          ],
+          "player_lost": [
+           "Volkner: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Cheryl",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:3:cheryl"
+       ],
+       "event": {
+        "lines": [
+         "Cheryl: This time I'm not walking beside you - I'm battling you!"
+        ],
+        "daily": true,
+        "flag": "battleground_cheryl",
+        "done": [
+         "Cheryl: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Cheryl",
+         "class": "PKMN_TRAINER",
+         "sprite": "cheryl.png",
+         "team": [
+          202,
+          426,
+          297,
+          321,
+          242
+         ],
+         "levels": [
+          61,
+          61,
+          62,
+          63,
+          65
+         ],
+         "movesets": {
+          "202": [
+           "COUNTER",
+           "MIRROR-COAT",
+           "SAFEGUARD",
+           "ENCORE"
+          ],
+          "426": [
+           "TOXIC",
+           "OMINOUS-WIND",
+           "FLY",
+           "PROTECT"
+          ],
+          "297": [
+           "CLOSE-COMBAT",
+           "EARTHQUAKE",
+           "BULLET-PUNCH",
+           "STONE-EDGE"
+          ],
+          "321": [
+           "WATER-SPOUT",
+           "BRINE",
+           "EARTHQUAKE",
+           "AVALANCHE"
+          ],
+          "242": [
+           "SOFT-BOILED",
+           "COUNTER",
+           "PSYCHIC",
+           "TOXIC"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Cheryl: Oh my. You were so strong!"
+          ],
+          "player_lost": [
+           "Cheryl: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Riley",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:3:riley"
+       ],
+       "event": {
+        "lines": [
+         "Riley: Lucario sensed you coming. Let's battle!"
+        ],
+        "daily": true,
+        "flag": "battleground_riley",
+        "done": [
+         "Riley: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Riley",
+         "class": "PKMN_TRAINER",
+         "sprite": "riley.png",
+         "team": [
+          359,
+          217,
+          376,
+          373,
+          448
+         ],
+         "levels": [
+          61,
+          61,
+          62,
+          63,
+          65
+         ],
+         "movesets": {
+          "359": [
+           "PSYCHO-CUT",
+           "NIGHT-SLASH",
+           "SWORDS-DANCE",
+           "QUICK-ATTACK"
+          ],
+          "217": [
+           "AVALANCHE",
+           "SLASH",
+           "AERIAL-ACE",
+           "SHADOW-CLAW"
+          ],
+          "376": [
+           "METEOR-MASH",
+           "ZEN-HEADBUTT",
+           "HAMMER-ARM",
+           "BULLET-PUNCH"
+          ],
+          "373": [
+           "DRAGON-CLAW",
+           "CRUNCH",
+           "FIRE-FANG",
+           "THUNDER-FANG"
+          ],
+          "448": [
+           "EXTREME-SPEED",
+           "CLOSE-COMBAT",
+           "BONE-RUSH",
+           "BLAZE-KICK"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Riley: Your aura is strong."
+          ],
+          "player_lost": [
+           "Riley: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Marley",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:3:marley"
+       ],
+       "event": {
+        "lines": [
+         "Marley: ...You. Battle. Now."
+        ],
+        "daily": true,
+        "flag": "battleground_marley",
+        "done": [
+         "Marley: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Marley",
+         "class": "PKMN_TRAINER",
+         "sprite": "marley.png",
+         "team": [
+          291,
+          101,
+          169,
+          461,
+          59
+         ],
+         "levels": [
+          61,
+          61,
+          62,
+          63,
+          65
+         ],
+         "movesets": {
+          "291": [
+           "X-SCISSOR",
+           "AERIAL-ACE",
+           "SWORDS-DANCE",
+           "SLASH"
+          ],
+          "101": [
+           "HYPER-BEAM",
+           "THUNDER",
+           "THUNDER-WAVE",
+           "DOUBLE-TEAM"
+          ],
+          "169": [
+           "AIR-SLASH",
+           "POISON-FANG",
+           "CONFUSE-RAY",
+           "DOUBLE-TEAM"
+          ],
+          "461": [
+           "ICE-SHARD",
+           "NIGHT-SLASH",
+           "ICE-PUNCH",
+           "AERIAL-ACE"
+          ],
+          "59": [
+           "EXTREME-SPEED",
+           "FLARE-BLITZ",
+           "CRUNCH",
+           "THUNDER-FANG"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Marley: ...You're still strong."
+          ],
+          "player_lost": [
+           "Marley: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Mira",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:3:mira"
+       ],
+       "event": {
+        "lines": [
+         "Mira: Mira got strong! Now Mira wants to battle you!"
+        ],
+        "daily": true,
+        "flag": "battleground_mira",
+        "done": [
+         "Mira: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Mira",
+         "class": "PKMN_TRAINER",
+         "sprite": "mira.png",
+         "team": [
+          474,
+          94,
+          462,
+          468,
+          65
+         ],
+         "levels": [
+          61,
+          61,
+          62,
+          63,
+          65
+         ],
+         "movesets": {
+          "474": [
+           "TRI-ATTACK",
+           "PSYCHIC",
+           "THUNDERBOLT",
+           "DARK-PULSE"
+          ],
+          "94": [
+           "SHADOW-BALL",
+           "PSYCHIC",
+           "SLUDGE-BOMB",
+           "ENERGY-BALL"
+          ],
+          "462": [
+           "THUNDER",
+           "FLASH-CANNON",
+           "THUNDER-WAVE",
+           "HYPER-BEAM"
+          ],
+          "468": [
+           "EXTREME-SPEED",
+           "AIR-SLASH",
+           "AURA-SPHERE",
+           "PSYCHIC"
+          ],
+          "65": [
+           "PSYCHIC",
+           "FOCUS-BLAST",
+           "CALM-MIND",
+           "HYPER-BEAM"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Mira: Mira lost... Mira will train more!"
+          ],
+          "player_lost": [
+           "Mira: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Buck",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:3:buck"
+       ],
+       "event": {
+        "lines": [
+         "Buck: Yo! A real battle in my own place! This! Let's go!"
+        ],
+        "daily": true,
+        "flag": "battleground_buck",
+        "done": [
+         "Buck: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Buck",
+         "class": "PKMN_TRAINER",
+         "sprite": "buck.png",
+         "team": [
+          213,
+          197,
+          324,
+          477,
+          344
+         ],
+         "levels": [
+          61,
+          62,
+          61,
+          63,
+          65
+         ],
+         "movesets": {
+          "213": [
+           "REST",
+           "TOXIC",
+           "PROTECT",
+           "SANDSTORM"
+          ],
+          "197": [
+           "DARK-PULSE",
+           "PSYCHIC",
+           "CONFUSE-RAY",
+           "DOUBLE-TEAM"
+          ],
+          "324": [
+           "EARTHQUAKE",
+           "WILL-O-WISP",
+           "ERUPTION",
+           "PROTECT"
+          ],
+          "477": [
+           "FIRE-PUNCH",
+           "ICE-PUNCH",
+           "THUNDER-PUNCH",
+           "SHADOW-BALL"
+          ],
+          "344": [
+           "EARTH-POWER",
+           "PSYCHIC",
+           "ANCIENT-POWER",
+           "CALM-MIND"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Buck: Whoa, you're tough! This was great!"
+          ],
+          "player_lost": [
+           "Buck: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     [
+      {
+       "text": "Roark",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:2:roark"
+       ],
+       "event": {
+        "lines": [
+         "Roark: My rocks have only gotten harder. Let's see yours!"
+        ],
+        "daily": true,
+        "flag": "battleground_roark",
+        "done": [
+         "Roark: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Roark",
+         "class": "GYM_LEADER",
+         "sprite": "roark.png",
+         "team": [
+          142,
+          476,
+          76,
+          409,
+          248
+         ],
+         "levels": [
+          62,
+          61,
+          61,
+          63,
+          65
+         ],
+         "movesets": {
+          "142": [
+           "STONE-EDGE",
+           "AERIAL-ACE",
+           "EARTHQUAKE",
+           "DRAGON-CLAW"
+          ],
+          "476": [
+           "EARTH-POWER",
+           "STEALTH-ROCK",
+           "DISCHARGE",
+           "STONE-EDGE"
+          ],
+          "76": [
+           "STONE-EDGE",
+           "EARTHQUAKE",
+           "BRICK-BREAK",
+           "FLAMETHROWER"
+          ],
+          "409": [
+           "HEAD-SMASH",
+           "ZEN-HEADBUTT",
+           "AVALANCHE",
+           "EARTHQUAKE"
+          ],
+          "248": [
+           "STONE-EDGE",
+           "CRUNCH",
+           "AERIAL-ACE",
+           "FIRE-FANG"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Roark: Crushed... You really are the Champion."
+          ],
+          "player_lost": [
+           "Roark: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Gardenia",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:2:gardenia"
+       ],
+       "event": {
+        "lines": [
+         "Gardenia: My Grass Pokemon have been growing all this time!"
+        ],
+        "daily": true,
+        "flag": "battleground_gardenia",
+        "done": [
+         "Gardenia: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Gardenia",
+         "class": "GYM_LEADER",
+         "sprite": "gardenia.png",
+         "team": [
+          189,
+          421,
+          182,
+          389,
+          407
+         ],
+         "levels": [
+          61,
+          62,
+          61,
+          63,
+          65
+         ],
+         "movesets": {
+          "189": [
+           "SILVER-WIND",
+           "TOXIC",
+           "SUNNY-DAY",
+           "BOUNCE"
+          ],
+          "421": [
+           "SOLAR-BEAM",
+           "TOXIC",
+           "SUNNY-DAY",
+           "LEECH-SEED"
+          ],
+          "182": [
+           "DRAIN-PUNCH",
+           "GIGA-DRAIN",
+           "INGRAIN",
+           "SUNNY-DAY"
+          ],
+          "389": [
+           "WOOD-HAMMER",
+           "CRUNCH",
+           "EARTHQUAKE",
+           "STONE-EDGE"
+          ],
+          "407": [
+           "SHADOW-BALL",
+           "LEAF-STORM",
+           "SLUDGE-BOMB",
+           "HYPER-BEAM"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Gardenia: Wilted... but in a good way!"
+          ],
+          "player_lost": [
+           "Gardenia: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Maylene",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:2:maylene"
+       ],
+       "event": {
+        "lines": [
+         "Maylene: I've trained every day since our last battle. Ready?"
+        ],
+        "daily": true,
+        "flag": "battleground_maylene",
+        "done": [
+         "Maylene: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Maylene",
+         "class": "GYM_LEADER",
+         "sprite": "maylene.png",
+         "team": [
+          237,
+          308,
+          286,
+          68,
+          448
+         ],
+         "levels": [
+          62,
+          63,
+          62,
+          64,
+          66
+         ],
+         "movesets": {
+          "237": [
+           "TRIPLE-KICK",
+           "AERIAL-ACE",
+           "QUICK-ATTACK",
+           "FAKE-OUT"
+          ],
+          "308": [
+           "FIRE-PUNCH",
+           "ICE-PUNCH",
+           "THUNDER-PUNCH",
+           "HIGH-JUMP-KICK"
+          ],
+          "286": [
+           "STONE-EDGE",
+           "SPORE",
+           "MACH-PUNCH",
+           "SEED-BOMB"
+          ],
+          "68": [
+           "CROSS-CHOP",
+           "ROCK-CLIMB",
+           "EARTHQUAKE",
+           "STONE-EDGE"
+          ],
+          "448": [
+           "DRAIN-PUNCH",
+           "CLOSE-COMBAT",
+           "EXTREME-SPEED",
+           "BONE-RUSH"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Maylene: I still have so far to go..."
+          ],
+          "player_lost": [
+           "Maylene: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Crasher Wake",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:2:wake"
+       ],
+       "event": {
+        "lines": [
+         "Crasher Wake: Wahahah! Here comes a tidal wave!"
+        ],
+        "daily": true,
+        "flag": "battleground_wake",
+        "done": [
+         "Crasher Wake: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Crasher Wake",
+         "class": "GYM_LEADER",
+         "sprite": "crasher_wake.png",
+         "team": [
+          319,
+          195,
+          130,
+          419,
+          272
+         ],
+         "levels": [
+          61,
+          61,
+          62,
+          63,
+          65
+         ],
+         "movesets": {
+          "319": [
+           "AQUA-JET",
+           "NIGHT-SLASH",
+           "SLASH",
+           "ENDURE"
+          ],
+          "195": [
+           "EARTHQUAKE",
+           "STONE-EDGE",
+           "YAWN",
+           "SURF"
+          ],
+          "130": [
+           "AQUA-TAIL",
+           "AVALANCHE",
+           "BITE",
+           "GIGA-IMPACT"
+          ],
+          "419": [
+           "BRINE",
+           "ICE-FANG",
+           "CRUNCH",
+           "AQUA-JET"
+          ],
+          "272": [
+           "SURF",
+           "ICE-BEAM",
+           "ENERGY-BALL",
+           "FOCUS-BLAST"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Crasher Wake: Washed up! Wahahah!"
+          ],
+          "player_lost": [
+           "Crasher Wake: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Fantina",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:2:fantina"
+       ],
+       "event": {
+        "lines": [
+         "Fantina: My Ghost Pokemon want to dance with you again!"
+        ],
+        "daily": true,
+        "flag": "battleground_fantina",
+        "done": [
+         "Fantina: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Fantina",
+         "class": "GYM_LEADER",
+         "sprite": "fantina.png",
+         "team": [
+          354,
+          426,
+          477,
+          429,
+          94
+         ],
+         "levels": [
+          61,
+          61,
+          62,
+          63,
+          65
+         ],
+         "movesets": {
+          "354": [
+           "SHADOW-CLAW",
+           "FEINT-ATTACK",
+           "THUNDERBOLT",
+           "WILL-O-WISP"
+          ],
+          "426": [
+           "OMINOUS-WIND",
+           "PSYCHIC",
+           "SILVER-WIND",
+           "BATON-PASS"
+          ],
+          "477": [
+           "ROCK-SLIDE",
+           "SHADOW-PUNCH",
+           "DOUBLE-TEAM",
+           "PROTECT"
+          ],
+          "429": [
+           "SHADOW-BALL",
+           "PSYCHIC",
+           "MAGICAL-LEAF",
+           "THUNDERBOLT"
+          ],
+          "94": [
+           "SHADOW-BALL",
+           "PSYCHIC",
+           "FOCUS-BLAST",
+           "THUNDER"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Fantina: Magnifique! You are still the best."
+          ],
+          "player_lost": [
+           "Fantina: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Byron",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:2:byron"
+       ],
+       "event": {
+        "lines": [
+         "Byron: Steel never rusts, and neither do I! Bwahahah!"
+        ],
+        "daily": true,
+        "flag": "battleground_byron",
+        "done": [
+         "Byron: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Byron",
+         "class": "GYM_LEADER",
+         "sprite": "byron.png",
+         "team": [
+          227,
+          208,
+          462,
+          411,
+          306
+         ],
+         "levels": [
+          61,
+          61,
+          62,
+          63,
+          65
+         ],
+         "movesets": {
+          "227": [
+           "NIGHT-SLASH",
+           "DRILL-PECK",
+           "ROCK-TOMB",
+           "STEALTH-ROCK"
+          ],
+          "208": [
+           "GYRO-BALL",
+           "ICE-FANG",
+           "DRAGON-BREATH",
+           "SANDSTORM"
+          ],
+          "462": [
+           "FLASH-CANNON",
+           "THUNDERBOLT",
+           "SUPERSONIC",
+           "THUNDER-WAVE"
+          ],
+          "411": [
+           "METAL-BURST",
+           "ANCIENT-POWER",
+           "IRON-DEFENSE",
+           "REST"
+          ],
+          "306": [
+           "METAL-BURST",
+           "STONE-EDGE",
+           "EARTHQUAKE",
+           "AVALANCHE"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Byron: Bwahah... My steel bent this time."
+          ],
+          "player_lost": [
+           "Byron: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Candice",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:2:candice"
+       ],
+       "event": {
+        "lines": [
+         "Candice: Focus! My Ice Pokemon are as cool as ever!"
+        ],
+        "daily": true,
+        "flag": "battleground_candice",
+        "done": [
+         "Candice: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Candice",
+         "class": "GYM_LEADER",
+         "sprite": "candice.png",
+         "team": [
+          461,
+          473,
+          460,
+          478,
+          471
+         ],
+         "levels": [
+          62,
+          61,
+          61,
+          63,
+          65
+         ],
+         "movesets": {
+          "461": [
+           "AVALANCHE",
+           "SLASH",
+           "FEINT-ATTACK",
+           "TAUNT"
+          ],
+          "473": [
+           "AVALANCHE",
+           "ANCIENT-POWER",
+           "EARTHQUAKE",
+           "HAIL"
+          ],
+          "460": [
+           "AVALANCHE",
+           "WOOD-HAMMER",
+           "GRASS-WHISTLE",
+           "INGRAIN"
+          ],
+          "478": [
+           "BLIZZARD",
+           "CONFUSE-RAY",
+           "OMINOUS-WIND",
+           "HAIL"
+          ],
+          "471": [
+           "BLIZZARD",
+           "MIRROR-COAT",
+           "SHADOW-BALL",
+           "WATER-PULSE"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Candice: You melted us. Focus, Candice..."
+          ],
+          "player_lost": [
+           "Candice: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Volkner",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:2:volkner"
+       ],
+       "event": {
+        "lines": [
+         "Volkner: ...You're here. Good. I wanted a real battle."
+        ],
+        "daily": true,
+        "flag": "battleground_volkner",
+        "done": [
+         "Volkner: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Volkner",
+         "class": "GYM_LEADER",
+         "sprite": "volkner.png",
+         "team": [
+          135,
+          26,
+          405,
+          171,
+          466
+         ],
+         "levels": [
+          61,
+          61,
+          62,
+          63,
+          65
+         ],
+         "movesets": {
+          "135": [
+           "PIN-MISSILE",
+           "CHARGE-BEAM",
+           "DOUBLE-KICK",
+           "QUICK-ATTACK"
+          ],
+          "26": [
+           "CHARGE-BEAM",
+           "BRICK-BREAK",
+           "THUNDER-WAVE",
+           "LIGHT-SCREEN"
+          ],
+          "405": [
+           "ICE-FANG",
+           "THUNDER-FANG",
+           "CRUNCH",
+           "FIRE-FANG"
+          ],
+          "171": [
+           "DISCHARGE",
+           "SIGNAL-BEAM",
+           "SURF",
+           "ICE-BEAM"
+          ],
+          "466": [
+           "THUNDER-PUNCH",
+           "FIRE-PUNCH",
+           "BRICK-BREAK",
+           "GIGA-IMPACT"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Volkner: ...That one I'll remember."
+          ],
+          "player_lost": [
+           "Volkner: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Cheryl",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:2:cheryl"
+       ],
+       "event": {
+        "lines": [
+         "Cheryl: This time I'm not walking beside you - I'm battling you!"
+        ],
+        "daily": true,
+        "flag": "battleground_cheryl",
+        "done": [
+         "Cheryl: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Cheryl",
+         "class": "PKMN_TRAINER",
+         "sprite": "cheryl.png",
+         "team": [
+          202,
+          426,
+          297,
+          321,
+          242
+         ],
+         "levels": [
+          61,
+          61,
+          62,
+          63,
+          65
+         ],
+         "movesets": {
+          "202": [
+           "COUNTER",
+           "MIRROR-COAT",
+           "SAFEGUARD",
+           "ENCORE"
+          ],
+          "426": [
+           "TOXIC",
+           "OMINOUS-WIND",
+           "FLY",
+           "PROTECT"
+          ],
+          "297": [
+           "CLOSE-COMBAT",
+           "EARTHQUAKE",
+           "BULLET-PUNCH",
+           "STONE-EDGE"
+          ],
+          "321": [
+           "WATER-SPOUT",
+           "BRINE",
+           "EARTHQUAKE",
+           "AVALANCHE"
+          ],
+          "242": [
+           "SOFT-BOILED",
+           "COUNTER",
+           "PSYCHIC",
+           "TOXIC"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Cheryl: Oh my. You were so strong!"
+          ],
+          "player_lost": [
+           "Cheryl: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Riley",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:2:riley"
+       ],
+       "event": {
+        "lines": [
+         "Riley: Lucario sensed you coming. Let's battle!"
+        ],
+        "daily": true,
+        "flag": "battleground_riley",
+        "done": [
+         "Riley: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Riley",
+         "class": "PKMN_TRAINER",
+         "sprite": "riley.png",
+         "team": [
+          359,
+          217,
+          376,
+          373,
+          448
+         ],
+         "levels": [
+          61,
+          61,
+          62,
+          63,
+          65
+         ],
+         "movesets": {
+          "359": [
+           "PSYCHO-CUT",
+           "NIGHT-SLASH",
+           "SWORDS-DANCE",
+           "QUICK-ATTACK"
+          ],
+          "217": [
+           "AVALANCHE",
+           "SLASH",
+           "AERIAL-ACE",
+           "SHADOW-CLAW"
+          ],
+          "376": [
+           "METEOR-MASH",
+           "ZEN-HEADBUTT",
+           "HAMMER-ARM",
+           "BULLET-PUNCH"
+          ],
+          "373": [
+           "DRAGON-CLAW",
+           "CRUNCH",
+           "FIRE-FANG",
+           "THUNDER-FANG"
+          ],
+          "448": [
+           "EXTREME-SPEED",
+           "CLOSE-COMBAT",
+           "BONE-RUSH",
+           "BLAZE-KICK"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Riley: Your aura is strong."
+          ],
+          "player_lost": [
+           "Riley: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Marley",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:2:marley"
+       ],
+       "event": {
+        "lines": [
+         "Marley: ...You. Battle. Now."
+        ],
+        "daily": true,
+        "flag": "battleground_marley",
+        "done": [
+         "Marley: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Marley",
+         "class": "PKMN_TRAINER",
+         "sprite": "marley.png",
+         "team": [
+          291,
+          101,
+          169,
+          461,
+          59
+         ],
+         "levels": [
+          61,
+          61,
+          62,
+          63,
+          65
+         ],
+         "movesets": {
+          "291": [
+           "X-SCISSOR",
+           "AERIAL-ACE",
+           "SWORDS-DANCE",
+           "SLASH"
+          ],
+          "101": [
+           "HYPER-BEAM",
+           "THUNDER",
+           "THUNDER-WAVE",
+           "DOUBLE-TEAM"
+          ],
+          "169": [
+           "AIR-SLASH",
+           "POISON-FANG",
+           "CONFUSE-RAY",
+           "DOUBLE-TEAM"
+          ],
+          "461": [
+           "ICE-SHARD",
+           "NIGHT-SLASH",
+           "ICE-PUNCH",
+           "AERIAL-ACE"
+          ],
+          "59": [
+           "EXTREME-SPEED",
+           "FLARE-BLITZ",
+           "CRUNCH",
+           "THUNDER-FANG"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Marley: ...You're still strong."
+          ],
+          "player_lost": [
+           "Marley: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Mira",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:2:mira"
+       ],
+       "event": {
+        "lines": [
+         "Mira: Mira got strong! Now Mira wants to battle you!"
+        ],
+        "daily": true,
+        "flag": "battleground_mira",
+        "done": [
+         "Mira: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Mira",
+         "class": "PKMN_TRAINER",
+         "sprite": "mira.png",
+         "team": [
+          474,
+          94,
+          462,
+          468,
+          65
+         ],
+         "levels": [
+          61,
+          61,
+          62,
+          63,
+          65
+         ],
+         "movesets": {
+          "474": [
+           "TRI-ATTACK",
+           "PSYCHIC",
+           "THUNDERBOLT",
+           "DARK-PULSE"
+          ],
+          "94": [
+           "SHADOW-BALL",
+           "PSYCHIC",
+           "SLUDGE-BOMB",
+           "ENERGY-BALL"
+          ],
+          "462": [
+           "THUNDER",
+           "FLASH-CANNON",
+           "THUNDER-WAVE",
+           "HYPER-BEAM"
+          ],
+          "468": [
+           "EXTREME-SPEED",
+           "AIR-SLASH",
+           "AURA-SPHERE",
+           "PSYCHIC"
+          ],
+          "65": [
+           "PSYCHIC",
+           "FOCUS-BLAST",
+           "CALM-MIND",
+           "HYPER-BEAM"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Mira: Mira lost... Mira will train more!"
+          ],
+          "player_lost": [
+           "Mira: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Buck",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:2:buck"
+       ],
+       "event": {
+        "lines": [
+         "Buck: Yo! A real battle in my own place! This! Let's go!"
+        ],
+        "daily": true,
+        "flag": "battleground_buck",
+        "done": [
+         "Buck: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Buck",
+         "class": "PKMN_TRAINER",
+         "sprite": "buck.png",
+         "team": [
+          213,
+          197,
+          324,
+          477,
+          344
+         ],
+         "levels": [
+          61,
+          62,
+          61,
+          63,
+          65
+         ],
+         "movesets": {
+          "213": [
+           "REST",
+           "TOXIC",
+           "PROTECT",
+           "SANDSTORM"
+          ],
+          "197": [
+           "DARK-PULSE",
+           "PSYCHIC",
+           "CONFUSE-RAY",
+           "DOUBLE-TEAM"
+          ],
+          "324": [
+           "EARTHQUAKE",
+           "WILL-O-WISP",
+           "ERUPTION",
+           "PROTECT"
+          ],
+          "477": [
+           "FIRE-PUNCH",
+           "ICE-PUNCH",
+           "THUNDER-PUNCH",
+           "SHADOW-BALL"
+          ],
+          "344": [
+           "EARTH-POWER",
+           "PSYCHIC",
+           "ANCIENT-POWER",
+           "CALM-MIND"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Buck: Whoa, you're tough! This was great!"
+          ],
+          "player_lost": [
+           "Buck: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     [
+      {
+       "text": "Roark",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:1:roark"
+       ],
+       "event": {
+        "lines": [
+         "Roark: My rocks have only gotten harder. Let's see yours!"
+        ],
+        "daily": true,
+        "flag": "battleground_roark",
+        "done": [
+         "Roark: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Roark",
+         "class": "GYM_LEADER",
+         "sprite": "roark.png",
+         "team": [
+          142,
+          476,
+          76,
+          409,
+          248
+         ],
+         "levels": [
+          62,
+          61,
+          61,
+          63,
+          65
+         ],
+         "movesets": {
+          "142": [
+           "STONE-EDGE",
+           "AERIAL-ACE",
+           "EARTHQUAKE",
+           "DRAGON-CLAW"
+          ],
+          "476": [
+           "EARTH-POWER",
+           "STEALTH-ROCK",
+           "DISCHARGE",
+           "STONE-EDGE"
+          ],
+          "76": [
+           "STONE-EDGE",
+           "EARTHQUAKE",
+           "BRICK-BREAK",
+           "FLAMETHROWER"
+          ],
+          "409": [
+           "HEAD-SMASH",
+           "ZEN-HEADBUTT",
+           "AVALANCHE",
+           "EARTHQUAKE"
+          ],
+          "248": [
+           "STONE-EDGE",
+           "CRUNCH",
+           "AERIAL-ACE",
+           "FIRE-FANG"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Roark: Crushed... You really are the Champion."
+          ],
+          "player_lost": [
+           "Roark: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Gardenia",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:1:gardenia"
+       ],
+       "event": {
+        "lines": [
+         "Gardenia: My Grass Pokemon have been growing all this time!"
+        ],
+        "daily": true,
+        "flag": "battleground_gardenia",
+        "done": [
+         "Gardenia: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Gardenia",
+         "class": "GYM_LEADER",
+         "sprite": "gardenia.png",
+         "team": [
+          189,
+          421,
+          182,
+          389,
+          407
+         ],
+         "levels": [
+          61,
+          62,
+          61,
+          63,
+          65
+         ],
+         "movesets": {
+          "189": [
+           "SILVER-WIND",
+           "TOXIC",
+           "SUNNY-DAY",
+           "BOUNCE"
+          ],
+          "421": [
+           "SOLAR-BEAM",
+           "TOXIC",
+           "SUNNY-DAY",
+           "LEECH-SEED"
+          ],
+          "182": [
+           "DRAIN-PUNCH",
+           "GIGA-DRAIN",
+           "INGRAIN",
+           "SUNNY-DAY"
+          ],
+          "389": [
+           "WOOD-HAMMER",
+           "CRUNCH",
+           "EARTHQUAKE",
+           "STONE-EDGE"
+          ],
+          "407": [
+           "SHADOW-BALL",
+           "LEAF-STORM",
+           "SLUDGE-BOMB",
+           "HYPER-BEAM"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Gardenia: Wilted... but in a good way!"
+          ],
+          "player_lost": [
+           "Gardenia: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Maylene",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:1:maylene"
+       ],
+       "event": {
+        "lines": [
+         "Maylene: I've trained every day since our last battle. Ready?"
+        ],
+        "daily": true,
+        "flag": "battleground_maylene",
+        "done": [
+         "Maylene: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Maylene",
+         "class": "GYM_LEADER",
+         "sprite": "maylene.png",
+         "team": [
+          237,
+          308,
+          286,
+          68,
+          448
+         ],
+         "levels": [
+          62,
+          63,
+          62,
+          64,
+          66
+         ],
+         "movesets": {
+          "237": [
+           "TRIPLE-KICK",
+           "AERIAL-ACE",
+           "QUICK-ATTACK",
+           "FAKE-OUT"
+          ],
+          "308": [
+           "FIRE-PUNCH",
+           "ICE-PUNCH",
+           "THUNDER-PUNCH",
+           "HIGH-JUMP-KICK"
+          ],
+          "286": [
+           "STONE-EDGE",
+           "SPORE",
+           "MACH-PUNCH",
+           "SEED-BOMB"
+          ],
+          "68": [
+           "CROSS-CHOP",
+           "ROCK-CLIMB",
+           "EARTHQUAKE",
+           "STONE-EDGE"
+          ],
+          "448": [
+           "DRAIN-PUNCH",
+           "CLOSE-COMBAT",
+           "EXTREME-SPEED",
+           "BONE-RUSH"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Maylene: I still have so far to go..."
+          ],
+          "player_lost": [
+           "Maylene: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Crasher Wake",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:1:wake"
+       ],
+       "event": {
+        "lines": [
+         "Crasher Wake: Wahahah! Here comes a tidal wave!"
+        ],
+        "daily": true,
+        "flag": "battleground_wake",
+        "done": [
+         "Crasher Wake: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Crasher Wake",
+         "class": "GYM_LEADER",
+         "sprite": "crasher_wake.png",
+         "team": [
+          319,
+          195,
+          130,
+          419,
+          272
+         ],
+         "levels": [
+          61,
+          61,
+          62,
+          63,
+          65
+         ],
+         "movesets": {
+          "319": [
+           "AQUA-JET",
+           "NIGHT-SLASH",
+           "SLASH",
+           "ENDURE"
+          ],
+          "195": [
+           "EARTHQUAKE",
+           "STONE-EDGE",
+           "YAWN",
+           "SURF"
+          ],
+          "130": [
+           "AQUA-TAIL",
+           "AVALANCHE",
+           "BITE",
+           "GIGA-IMPACT"
+          ],
+          "419": [
+           "BRINE",
+           "ICE-FANG",
+           "CRUNCH",
+           "AQUA-JET"
+          ],
+          "272": [
+           "SURF",
+           "ICE-BEAM",
+           "ENERGY-BALL",
+           "FOCUS-BLAST"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Crasher Wake: Washed up! Wahahah!"
+          ],
+          "player_lost": [
+           "Crasher Wake: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Fantina",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:1:fantina"
+       ],
+       "event": {
+        "lines": [
+         "Fantina: My Ghost Pokemon want to dance with you again!"
+        ],
+        "daily": true,
+        "flag": "battleground_fantina",
+        "done": [
+         "Fantina: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Fantina",
+         "class": "GYM_LEADER",
+         "sprite": "fantina.png",
+         "team": [
+          354,
+          426,
+          477,
+          429,
+          94
+         ],
+         "levels": [
+          61,
+          61,
+          62,
+          63,
+          65
+         ],
+         "movesets": {
+          "354": [
+           "SHADOW-CLAW",
+           "FEINT-ATTACK",
+           "THUNDERBOLT",
+           "WILL-O-WISP"
+          ],
+          "426": [
+           "OMINOUS-WIND",
+           "PSYCHIC",
+           "SILVER-WIND",
+           "BATON-PASS"
+          ],
+          "477": [
+           "ROCK-SLIDE",
+           "SHADOW-PUNCH",
+           "DOUBLE-TEAM",
+           "PROTECT"
+          ],
+          "429": [
+           "SHADOW-BALL",
+           "PSYCHIC",
+           "MAGICAL-LEAF",
+           "THUNDERBOLT"
+          ],
+          "94": [
+           "SHADOW-BALL",
+           "PSYCHIC",
+           "FOCUS-BLAST",
+           "THUNDER"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Fantina: Magnifique! You are still the best."
+          ],
+          "player_lost": [
+           "Fantina: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Byron",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:1:byron"
+       ],
+       "event": {
+        "lines": [
+         "Byron: Steel never rusts, and neither do I! Bwahahah!"
+        ],
+        "daily": true,
+        "flag": "battleground_byron",
+        "done": [
+         "Byron: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Byron",
+         "class": "GYM_LEADER",
+         "sprite": "byron.png",
+         "team": [
+          227,
+          208,
+          462,
+          411,
+          306
+         ],
+         "levels": [
+          61,
+          61,
+          62,
+          63,
+          65
+         ],
+         "movesets": {
+          "227": [
+           "NIGHT-SLASH",
+           "DRILL-PECK",
+           "ROCK-TOMB",
+           "STEALTH-ROCK"
+          ],
+          "208": [
+           "GYRO-BALL",
+           "ICE-FANG",
+           "DRAGON-BREATH",
+           "SANDSTORM"
+          ],
+          "462": [
+           "FLASH-CANNON",
+           "THUNDERBOLT",
+           "SUPERSONIC",
+           "THUNDER-WAVE"
+          ],
+          "411": [
+           "METAL-BURST",
+           "ANCIENT-POWER",
+           "IRON-DEFENSE",
+           "REST"
+          ],
+          "306": [
+           "METAL-BURST",
+           "STONE-EDGE",
+           "EARTHQUAKE",
+           "AVALANCHE"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Byron: Bwahah... My steel bent this time."
+          ],
+          "player_lost": [
+           "Byron: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Candice",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:1:candice"
+       ],
+       "event": {
+        "lines": [
+         "Candice: Focus! My Ice Pokemon are as cool as ever!"
+        ],
+        "daily": true,
+        "flag": "battleground_candice",
+        "done": [
+         "Candice: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Candice",
+         "class": "GYM_LEADER",
+         "sprite": "candice.png",
+         "team": [
+          461,
+          473,
+          460,
+          478,
+          471
+         ],
+         "levels": [
+          62,
+          61,
+          61,
+          63,
+          65
+         ],
+         "movesets": {
+          "461": [
+           "AVALANCHE",
+           "SLASH",
+           "FEINT-ATTACK",
+           "TAUNT"
+          ],
+          "473": [
+           "AVALANCHE",
+           "ANCIENT-POWER",
+           "EARTHQUAKE",
+           "HAIL"
+          ],
+          "460": [
+           "AVALANCHE",
+           "WOOD-HAMMER",
+           "GRASS-WHISTLE",
+           "INGRAIN"
+          ],
+          "478": [
+           "BLIZZARD",
+           "CONFUSE-RAY",
+           "OMINOUS-WIND",
+           "HAIL"
+          ],
+          "471": [
+           "BLIZZARD",
+           "MIRROR-COAT",
+           "SHADOW-BALL",
+           "WATER-PULSE"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Candice: You melted us. Focus, Candice..."
+          ],
+          "player_lost": [
+           "Candice: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Volkner",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:1:volkner"
+       ],
+       "event": {
+        "lines": [
+         "Volkner: ...You're here. Good. I wanted a real battle."
+        ],
+        "daily": true,
+        "flag": "battleground_volkner",
+        "done": [
+         "Volkner: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Volkner",
+         "class": "GYM_LEADER",
+         "sprite": "volkner.png",
+         "team": [
+          135,
+          26,
+          405,
+          171,
+          466
+         ],
+         "levels": [
+          61,
+          61,
+          62,
+          63,
+          65
+         ],
+         "movesets": {
+          "135": [
+           "PIN-MISSILE",
+           "CHARGE-BEAM",
+           "DOUBLE-KICK",
+           "QUICK-ATTACK"
+          ],
+          "26": [
+           "CHARGE-BEAM",
+           "BRICK-BREAK",
+           "THUNDER-WAVE",
+           "LIGHT-SCREEN"
+          ],
+          "405": [
+           "ICE-FANG",
+           "THUNDER-FANG",
+           "CRUNCH",
+           "FIRE-FANG"
+          ],
+          "171": [
+           "DISCHARGE",
+           "SIGNAL-BEAM",
+           "SURF",
+           "ICE-BEAM"
+          ],
+          "466": [
+           "THUNDER-PUNCH",
+           "FIRE-PUNCH",
+           "BRICK-BREAK",
+           "GIGA-IMPACT"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Volkner: ...That one I'll remember."
+          ],
+          "player_lost": [
+           "Volkner: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Cheryl",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:1:cheryl"
+       ],
+       "event": {
+        "lines": [
+         "Cheryl: This time I'm not walking beside you - I'm battling you!"
+        ],
+        "daily": true,
+        "flag": "battleground_cheryl",
+        "done": [
+         "Cheryl: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Cheryl",
+         "class": "PKMN_TRAINER",
+         "sprite": "cheryl.png",
+         "team": [
+          202,
+          426,
+          297,
+          321,
+          242
+         ],
+         "levels": [
+          61,
+          61,
+          62,
+          63,
+          65
+         ],
+         "movesets": {
+          "202": [
+           "COUNTER",
+           "MIRROR-COAT",
+           "SAFEGUARD",
+           "ENCORE"
+          ],
+          "426": [
+           "TOXIC",
+           "OMINOUS-WIND",
+           "FLY",
+           "PROTECT"
+          ],
+          "297": [
+           "CLOSE-COMBAT",
+           "EARTHQUAKE",
+           "BULLET-PUNCH",
+           "STONE-EDGE"
+          ],
+          "321": [
+           "WATER-SPOUT",
+           "BRINE",
+           "EARTHQUAKE",
+           "AVALANCHE"
+          ],
+          "242": [
+           "SOFT-BOILED",
+           "COUNTER",
+           "PSYCHIC",
+           "TOXIC"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Cheryl: Oh my. You were so strong!"
+          ],
+          "player_lost": [
+           "Cheryl: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Riley",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:1:riley"
+       ],
+       "event": {
+        "lines": [
+         "Riley: Lucario sensed you coming. Let's battle!"
+        ],
+        "daily": true,
+        "flag": "battleground_riley",
+        "done": [
+         "Riley: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Riley",
+         "class": "PKMN_TRAINER",
+         "sprite": "riley.png",
+         "team": [
+          359,
+          217,
+          376,
+          373,
+          448
+         ],
+         "levels": [
+          61,
+          61,
+          62,
+          63,
+          65
+         ],
+         "movesets": {
+          "359": [
+           "PSYCHO-CUT",
+           "NIGHT-SLASH",
+           "SWORDS-DANCE",
+           "QUICK-ATTACK"
+          ],
+          "217": [
+           "AVALANCHE",
+           "SLASH",
+           "AERIAL-ACE",
+           "SHADOW-CLAW"
+          ],
+          "376": [
+           "METEOR-MASH",
+           "ZEN-HEADBUTT",
+           "HAMMER-ARM",
+           "BULLET-PUNCH"
+          ],
+          "373": [
+           "DRAGON-CLAW",
+           "CRUNCH",
+           "FIRE-FANG",
+           "THUNDER-FANG"
+          ],
+          "448": [
+           "EXTREME-SPEED",
+           "CLOSE-COMBAT",
+           "BONE-RUSH",
+           "BLAZE-KICK"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Riley: Your aura is strong."
+          ],
+          "player_lost": [
+           "Riley: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Marley",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:1:marley"
+       ],
+       "event": {
+        "lines": [
+         "Marley: ...You. Battle. Now."
+        ],
+        "daily": true,
+        "flag": "battleground_marley",
+        "done": [
+         "Marley: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Marley",
+         "class": "PKMN_TRAINER",
+         "sprite": "marley.png",
+         "team": [
+          291,
+          101,
+          169,
+          461,
+          59
+         ],
+         "levels": [
+          61,
+          61,
+          62,
+          63,
+          65
+         ],
+         "movesets": {
+          "291": [
+           "X-SCISSOR",
+           "AERIAL-ACE",
+           "SWORDS-DANCE",
+           "SLASH"
+          ],
+          "101": [
+           "HYPER-BEAM",
+           "THUNDER",
+           "THUNDER-WAVE",
+           "DOUBLE-TEAM"
+          ],
+          "169": [
+           "AIR-SLASH",
+           "POISON-FANG",
+           "CONFUSE-RAY",
+           "DOUBLE-TEAM"
+          ],
+          "461": [
+           "ICE-SHARD",
+           "NIGHT-SLASH",
+           "ICE-PUNCH",
+           "AERIAL-ACE"
+          ],
+          "59": [
+           "EXTREME-SPEED",
+           "FLARE-BLITZ",
+           "CRUNCH",
+           "THUNDER-FANG"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Marley: ...You're still strong."
+          ],
+          "player_lost": [
+           "Marley: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Mira",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:1:mira"
+       ],
+       "event": {
+        "lines": [
+         "Mira: Mira got strong! Now Mira wants to battle you!"
+        ],
+        "daily": true,
+        "flag": "battleground_mira",
+        "done": [
+         "Mira: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Mira",
+         "class": "PKMN_TRAINER",
+         "sprite": "mira.png",
+         "team": [
+          474,
+          94,
+          462,
+          468,
+          65
+         ],
+         "levels": [
+          61,
+          61,
+          62,
+          63,
+          65
+         ],
+         "movesets": {
+          "474": [
+           "TRI-ATTACK",
+           "PSYCHIC",
+           "THUNDERBOLT",
+           "DARK-PULSE"
+          ],
+          "94": [
+           "SHADOW-BALL",
+           "PSYCHIC",
+           "SLUDGE-BOMB",
+           "ENERGY-BALL"
+          ],
+          "462": [
+           "THUNDER",
+           "FLASH-CANNON",
+           "THUNDER-WAVE",
+           "HYPER-BEAM"
+          ],
+          "468": [
+           "EXTREME-SPEED",
+           "AIR-SLASH",
+           "AURA-SPHERE",
+           "PSYCHIC"
+          ],
+          "65": [
+           "PSYCHIC",
+           "FOCUS-BLAST",
+           "CALM-MIND",
+           "HYPER-BEAM"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Mira: Mira lost... Mira will train more!"
+          ],
+          "player_lost": [
+           "Mira: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Buck",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:1:buck"
+       ],
+       "event": {
+        "lines": [
+         "Buck: Yo! A real battle in my own place! This! Let's go!"
+        ],
+        "daily": true,
+        "flag": "battleground_buck",
+        "done": [
+         "Buck: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Buck",
+         "class": "PKMN_TRAINER",
+         "sprite": "buck.png",
+         "team": [
+          213,
+          197,
+          324,
+          477,
+          344
+         ],
+         "levels": [
+          61,
+          62,
+          61,
+          63,
+          65
+         ],
+         "movesets": {
+          "213": [
+           "REST",
+           "TOXIC",
+           "PROTECT",
+           "SANDSTORM"
+          ],
+          "197": [
+           "DARK-PULSE",
+           "PSYCHIC",
+           "CONFUSE-RAY",
+           "DOUBLE-TEAM"
+          ],
+          "324": [
+           "EARTHQUAKE",
+           "WILL-O-WISP",
+           "ERUPTION",
+           "PROTECT"
+          ],
+          "477": [
+           "FIRE-PUNCH",
+           "ICE-PUNCH",
+           "THUNDER-PUNCH",
+           "SHADOW-BALL"
+          ],
+          "344": [
+           "EARTH-POWER",
+           "PSYCHIC",
+           "ANCIENT-POWER",
+           "CALM-MIND"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Buck: Whoa, you're tough! This was great!"
+          ],
+          "player_lost": [
+           "Buck: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     {
+      "text": "Buck",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Buck: This place is only for the toughest Trainers. You're meant to come with a Gym Leader's word - but you're special!",
+        "Buck: Gym Leaders and strong Trainers come here to battle. Four of them each day - who shows up changes day by day.",
+        "Buck: Did Grandpa tell you about Stark Mountain yet? You should hear it!"
+       ],
+       "flag": "battleground_buck_talked",
+       "done": [
+        "Buck: Four tough Trainers a day, right here! Who'll it be tomorrow?"
+       ]
+      }
+     },
+     {
+      "text": "Buck's grandfather",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Grandfather: Welcome to the Battleground. Let me tell you about Stark Mountain.",
+        "Grandfather: When Sinnoh was made, the land was joined by fire. Stark Mountain is where that fire still burns.",
+        "Grandfather: Deep inside sleeps a Pokemon born of the magma. The Magma Stone keeps it at rest.",
+        "Grandfather: It's said that one who hears this legend and goes to the mountain may meet it... Heh heh."
+       ],
+       "flag": "battleground_heard_legend",
+       "done": [
+        "Grandfather: Welcome to the Battleground. Make yourself at home, as always."
+       ]
+      }
+     },
+     [
+      {
+       "text": "Roark",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:0:roark"
+       ],
+       "event": {
+        "lines": [
+         "Roark: My rocks have only gotten harder. Let's see yours!"
+        ],
+        "daily": true,
+        "flag": "battleground_roark",
+        "done": [
+         "Roark: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Roark",
+         "class": "GYM_LEADER",
+         "sprite": "roark.png",
+         "team": [
+          142,
+          476,
+          76,
+          409,
+          248
+         ],
+         "levels": [
+          62,
+          61,
+          61,
+          63,
+          65
+         ],
+         "movesets": {
+          "142": [
+           "STONE-EDGE",
+           "AERIAL-ACE",
+           "EARTHQUAKE",
+           "DRAGON-CLAW"
+          ],
+          "476": [
+           "EARTH-POWER",
+           "STEALTH-ROCK",
+           "DISCHARGE",
+           "STONE-EDGE"
+          ],
+          "76": [
+           "STONE-EDGE",
+           "EARTHQUAKE",
+           "BRICK-BREAK",
+           "FLAMETHROWER"
+          ],
+          "409": [
+           "HEAD-SMASH",
+           "ZEN-HEADBUTT",
+           "AVALANCHE",
+           "EARTHQUAKE"
+          ],
+          "248": [
+           "STONE-EDGE",
+           "CRUNCH",
+           "AERIAL-ACE",
+           "FIRE-FANG"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Roark: Crushed... You really are the Champion."
+          ],
+          "player_lost": [
+           "Roark: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Gardenia",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:0:gardenia"
+       ],
+       "event": {
+        "lines": [
+         "Gardenia: My Grass Pokemon have been growing all this time!"
+        ],
+        "daily": true,
+        "flag": "battleground_gardenia",
+        "done": [
+         "Gardenia: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Gardenia",
+         "class": "GYM_LEADER",
+         "sprite": "gardenia.png",
+         "team": [
+          189,
+          421,
+          182,
+          389,
+          407
+         ],
+         "levels": [
+          61,
+          62,
+          61,
+          63,
+          65
+         ],
+         "movesets": {
+          "189": [
+           "SILVER-WIND",
+           "TOXIC",
+           "SUNNY-DAY",
+           "BOUNCE"
+          ],
+          "421": [
+           "SOLAR-BEAM",
+           "TOXIC",
+           "SUNNY-DAY",
+           "LEECH-SEED"
+          ],
+          "182": [
+           "DRAIN-PUNCH",
+           "GIGA-DRAIN",
+           "INGRAIN",
+           "SUNNY-DAY"
+          ],
+          "389": [
+           "WOOD-HAMMER",
+           "CRUNCH",
+           "EARTHQUAKE",
+           "STONE-EDGE"
+          ],
+          "407": [
+           "SHADOW-BALL",
+           "LEAF-STORM",
+           "SLUDGE-BOMB",
+           "HYPER-BEAM"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Gardenia: Wilted... but in a good way!"
+          ],
+          "player_lost": [
+           "Gardenia: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Maylene",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:0:maylene"
+       ],
+       "event": {
+        "lines": [
+         "Maylene: I've trained every day since our last battle. Ready?"
+        ],
+        "daily": true,
+        "flag": "battleground_maylene",
+        "done": [
+         "Maylene: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Maylene",
+         "class": "GYM_LEADER",
+         "sprite": "maylene.png",
+         "team": [
+          237,
+          308,
+          286,
+          68,
+          448
+         ],
+         "levels": [
+          62,
+          63,
+          62,
+          64,
+          66
+         ],
+         "movesets": {
+          "237": [
+           "TRIPLE-KICK",
+           "AERIAL-ACE",
+           "QUICK-ATTACK",
+           "FAKE-OUT"
+          ],
+          "308": [
+           "FIRE-PUNCH",
+           "ICE-PUNCH",
+           "THUNDER-PUNCH",
+           "HIGH-JUMP-KICK"
+          ],
+          "286": [
+           "STONE-EDGE",
+           "SPORE",
+           "MACH-PUNCH",
+           "SEED-BOMB"
+          ],
+          "68": [
+           "CROSS-CHOP",
+           "ROCK-CLIMB",
+           "EARTHQUAKE",
+           "STONE-EDGE"
+          ],
+          "448": [
+           "DRAIN-PUNCH",
+           "CLOSE-COMBAT",
+           "EXTREME-SPEED",
+           "BONE-RUSH"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Maylene: I still have so far to go..."
+          ],
+          "player_lost": [
+           "Maylene: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Crasher Wake",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:0:wake"
+       ],
+       "event": {
+        "lines": [
+         "Crasher Wake: Wahahah! Here comes a tidal wave!"
+        ],
+        "daily": true,
+        "flag": "battleground_wake",
+        "done": [
+         "Crasher Wake: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Crasher Wake",
+         "class": "GYM_LEADER",
+         "sprite": "crasher_wake.png",
+         "team": [
+          319,
+          195,
+          130,
+          419,
+          272
+         ],
+         "levels": [
+          61,
+          61,
+          62,
+          63,
+          65
+         ],
+         "movesets": {
+          "319": [
+           "AQUA-JET",
+           "NIGHT-SLASH",
+           "SLASH",
+           "ENDURE"
+          ],
+          "195": [
+           "EARTHQUAKE",
+           "STONE-EDGE",
+           "YAWN",
+           "SURF"
+          ],
+          "130": [
+           "AQUA-TAIL",
+           "AVALANCHE",
+           "BITE",
+           "GIGA-IMPACT"
+          ],
+          "419": [
+           "BRINE",
+           "ICE-FANG",
+           "CRUNCH",
+           "AQUA-JET"
+          ],
+          "272": [
+           "SURF",
+           "ICE-BEAM",
+           "ENERGY-BALL",
+           "FOCUS-BLAST"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Crasher Wake: Washed up! Wahahah!"
+          ],
+          "player_lost": [
+           "Crasher Wake: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Fantina",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:0:fantina"
+       ],
+       "event": {
+        "lines": [
+         "Fantina: My Ghost Pokemon want to dance with you again!"
+        ],
+        "daily": true,
+        "flag": "battleground_fantina",
+        "done": [
+         "Fantina: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Fantina",
+         "class": "GYM_LEADER",
+         "sprite": "fantina.png",
+         "team": [
+          354,
+          426,
+          477,
+          429,
+          94
+         ],
+         "levels": [
+          61,
+          61,
+          62,
+          63,
+          65
+         ],
+         "movesets": {
+          "354": [
+           "SHADOW-CLAW",
+           "FEINT-ATTACK",
+           "THUNDERBOLT",
+           "WILL-O-WISP"
+          ],
+          "426": [
+           "OMINOUS-WIND",
+           "PSYCHIC",
+           "SILVER-WIND",
+           "BATON-PASS"
+          ],
+          "477": [
+           "ROCK-SLIDE",
+           "SHADOW-PUNCH",
+           "DOUBLE-TEAM",
+           "PROTECT"
+          ],
+          "429": [
+           "SHADOW-BALL",
+           "PSYCHIC",
+           "MAGICAL-LEAF",
+           "THUNDERBOLT"
+          ],
+          "94": [
+           "SHADOW-BALL",
+           "PSYCHIC",
+           "FOCUS-BLAST",
+           "THUNDER"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Fantina: Magnifique! You are still the best."
+          ],
+          "player_lost": [
+           "Fantina: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Byron",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:0:byron"
+       ],
+       "event": {
+        "lines": [
+         "Byron: Steel never rusts, and neither do I! Bwahahah!"
+        ],
+        "daily": true,
+        "flag": "battleground_byron",
+        "done": [
+         "Byron: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Byron",
+         "class": "GYM_LEADER",
+         "sprite": "byron.png",
+         "team": [
+          227,
+          208,
+          462,
+          411,
+          306
+         ],
+         "levels": [
+          61,
+          61,
+          62,
+          63,
+          65
+         ],
+         "movesets": {
+          "227": [
+           "NIGHT-SLASH",
+           "DRILL-PECK",
+           "ROCK-TOMB",
+           "STEALTH-ROCK"
+          ],
+          "208": [
+           "GYRO-BALL",
+           "ICE-FANG",
+           "DRAGON-BREATH",
+           "SANDSTORM"
+          ],
+          "462": [
+           "FLASH-CANNON",
+           "THUNDERBOLT",
+           "SUPERSONIC",
+           "THUNDER-WAVE"
+          ],
+          "411": [
+           "METAL-BURST",
+           "ANCIENT-POWER",
+           "IRON-DEFENSE",
+           "REST"
+          ],
+          "306": [
+           "METAL-BURST",
+           "STONE-EDGE",
+           "EARTHQUAKE",
+           "AVALANCHE"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Byron: Bwahah... My steel bent this time."
+          ],
+          "player_lost": [
+           "Byron: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Candice",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:0:candice"
+       ],
+       "event": {
+        "lines": [
+         "Candice: Focus! My Ice Pokemon are as cool as ever!"
+        ],
+        "daily": true,
+        "flag": "battleground_candice",
+        "done": [
+         "Candice: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Candice",
+         "class": "GYM_LEADER",
+         "sprite": "candice.png",
+         "team": [
+          461,
+          473,
+          460,
+          478,
+          471
+         ],
+         "levels": [
+          62,
+          61,
+          61,
+          63,
+          65
+         ],
+         "movesets": {
+          "461": [
+           "AVALANCHE",
+           "SLASH",
+           "FEINT-ATTACK",
+           "TAUNT"
+          ],
+          "473": [
+           "AVALANCHE",
+           "ANCIENT-POWER",
+           "EARTHQUAKE",
+           "HAIL"
+          ],
+          "460": [
+           "AVALANCHE",
+           "WOOD-HAMMER",
+           "GRASS-WHISTLE",
+           "INGRAIN"
+          ],
+          "478": [
+           "BLIZZARD",
+           "CONFUSE-RAY",
+           "OMINOUS-WIND",
+           "HAIL"
+          ],
+          "471": [
+           "BLIZZARD",
+           "MIRROR-COAT",
+           "SHADOW-BALL",
+           "WATER-PULSE"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Candice: You melted us. Focus, Candice..."
+          ],
+          "player_lost": [
+           "Candice: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Volkner",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:0:volkner"
+       ],
+       "event": {
+        "lines": [
+         "Volkner: ...You're here. Good. I wanted a real battle."
+        ],
+        "daily": true,
+        "flag": "battleground_volkner",
+        "done": [
+         "Volkner: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Volkner",
+         "class": "GYM_LEADER",
+         "sprite": "volkner.png",
+         "team": [
+          135,
+          26,
+          405,
+          171,
+          466
+         ],
+         "levels": [
+          61,
+          61,
+          62,
+          63,
+          65
+         ],
+         "movesets": {
+          "135": [
+           "PIN-MISSILE",
+           "CHARGE-BEAM",
+           "DOUBLE-KICK",
+           "QUICK-ATTACK"
+          ],
+          "26": [
+           "CHARGE-BEAM",
+           "BRICK-BREAK",
+           "THUNDER-WAVE",
+           "LIGHT-SCREEN"
+          ],
+          "405": [
+           "ICE-FANG",
+           "THUNDER-FANG",
+           "CRUNCH",
+           "FIRE-FANG"
+          ],
+          "171": [
+           "DISCHARGE",
+           "SIGNAL-BEAM",
+           "SURF",
+           "ICE-BEAM"
+          ],
+          "466": [
+           "THUNDER-PUNCH",
+           "FIRE-PUNCH",
+           "BRICK-BREAK",
+           "GIGA-IMPACT"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Volkner: ...That one I'll remember."
+          ],
+          "player_lost": [
+           "Volkner: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Cheryl",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:0:cheryl"
+       ],
+       "event": {
+        "lines": [
+         "Cheryl: This time I'm not walking beside you - I'm battling you!"
+        ],
+        "daily": true,
+        "flag": "battleground_cheryl",
+        "done": [
+         "Cheryl: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Cheryl",
+         "class": "PKMN_TRAINER",
+         "sprite": "cheryl.png",
+         "team": [
+          202,
+          426,
+          297,
+          321,
+          242
+         ],
+         "levels": [
+          61,
+          61,
+          62,
+          63,
+          65
+         ],
+         "movesets": {
+          "202": [
+           "COUNTER",
+           "MIRROR-COAT",
+           "SAFEGUARD",
+           "ENCORE"
+          ],
+          "426": [
+           "TOXIC",
+           "OMINOUS-WIND",
+           "FLY",
+           "PROTECT"
+          ],
+          "297": [
+           "CLOSE-COMBAT",
+           "EARTHQUAKE",
+           "BULLET-PUNCH",
+           "STONE-EDGE"
+          ],
+          "321": [
+           "WATER-SPOUT",
+           "BRINE",
+           "EARTHQUAKE",
+           "AVALANCHE"
+          ],
+          "242": [
+           "SOFT-BOILED",
+           "COUNTER",
+           "PSYCHIC",
+           "TOXIC"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Cheryl: Oh my. You were so strong!"
+          ],
+          "player_lost": [
+           "Cheryl: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Riley",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:0:riley"
+       ],
+       "event": {
+        "lines": [
+         "Riley: Lucario sensed you coming. Let's battle!"
+        ],
+        "daily": true,
+        "flag": "battleground_riley",
+        "done": [
+         "Riley: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Riley",
+         "class": "PKMN_TRAINER",
+         "sprite": "riley.png",
+         "team": [
+          359,
+          217,
+          376,
+          373,
+          448
+         ],
+         "levels": [
+          61,
+          61,
+          62,
+          63,
+          65
+         ],
+         "movesets": {
+          "359": [
+           "PSYCHO-CUT",
+           "NIGHT-SLASH",
+           "SWORDS-DANCE",
+           "QUICK-ATTACK"
+          ],
+          "217": [
+           "AVALANCHE",
+           "SLASH",
+           "AERIAL-ACE",
+           "SHADOW-CLAW"
+          ],
+          "376": [
+           "METEOR-MASH",
+           "ZEN-HEADBUTT",
+           "HAMMER-ARM",
+           "BULLET-PUNCH"
+          ],
+          "373": [
+           "DRAGON-CLAW",
+           "CRUNCH",
+           "FIRE-FANG",
+           "THUNDER-FANG"
+          ],
+          "448": [
+           "EXTREME-SPEED",
+           "CLOSE-COMBAT",
+           "BONE-RUSH",
+           "BLAZE-KICK"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Riley: Your aura is strong."
+          ],
+          "player_lost": [
+           "Riley: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Marley",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:0:marley"
+       ],
+       "event": {
+        "lines": [
+         "Marley: ...You. Battle. Now."
+        ],
+        "daily": true,
+        "flag": "battleground_marley",
+        "done": [
+         "Marley: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Marley",
+         "class": "PKMN_TRAINER",
+         "sprite": "marley.png",
+         "team": [
+          291,
+          101,
+          169,
+          461,
+          59
+         ],
+         "levels": [
+          61,
+          61,
+          62,
+          63,
+          65
+         ],
+         "movesets": {
+          "291": [
+           "X-SCISSOR",
+           "AERIAL-ACE",
+           "SWORDS-DANCE",
+           "SLASH"
+          ],
+          "101": [
+           "HYPER-BEAM",
+           "THUNDER",
+           "THUNDER-WAVE",
+           "DOUBLE-TEAM"
+          ],
+          "169": [
+           "AIR-SLASH",
+           "POISON-FANG",
+           "CONFUSE-RAY",
+           "DOUBLE-TEAM"
+          ],
+          "461": [
+           "ICE-SHARD",
+           "NIGHT-SLASH",
+           "ICE-PUNCH",
+           "AERIAL-ACE"
+          ],
+          "59": [
+           "EXTREME-SPEED",
+           "FLARE-BLITZ",
+           "CRUNCH",
+           "THUNDER-FANG"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Marley: ...You're still strong."
+          ],
+          "player_lost": [
+           "Marley: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Mira",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:0:mira"
+       ],
+       "event": {
+        "lines": [
+         "Mira: Mira got strong! Now Mira wants to battle you!"
+        ],
+        "daily": true,
+        "flag": "battleground_mira",
+        "done": [
+         "Mira: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Mira",
+         "class": "PKMN_TRAINER",
+         "sprite": "mira.png",
+         "team": [
+          474,
+          94,
+          462,
+          468,
+          65
+         ],
+         "levels": [
+          61,
+          61,
+          62,
+          63,
+          65
+         ],
+         "movesets": {
+          "474": [
+           "TRI-ATTACK",
+           "PSYCHIC",
+           "THUNDERBOLT",
+           "DARK-PULSE"
+          ],
+          "94": [
+           "SHADOW-BALL",
+           "PSYCHIC",
+           "SLUDGE-BOMB",
+           "ENERGY-BALL"
+          ],
+          "462": [
+           "THUNDER",
+           "FLASH-CANNON",
+           "THUNDER-WAVE",
+           "HYPER-BEAM"
+          ],
+          "468": [
+           "EXTREME-SPEED",
+           "AIR-SLASH",
+           "AURA-SPHERE",
+           "PSYCHIC"
+          ],
+          "65": [
+           "PSYCHIC",
+           "FOCUS-BLAST",
+           "CALM-MIND",
+           "HYPER-BEAM"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Mira: Mira lost... Mira will train more!"
+          ],
+          "player_lost": [
+           "Mira: Come back and try again tomorrow!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Buck",
+       "action": "EVENT",
+       "condition": [
+        "stark_charon_arrested",
+        "world:battleground:0:buck"
+       ],
+       "event": {
+        "lines": [
+         "Buck: Yo! A real battle in my own place! This! Let's go!"
+        ],
+        "daily": true,
+        "flag": "battleground_buck",
+        "done": [
+         "Buck: Same time tomorrow? I'll be here if the day says so."
+        ],
+        "battle": {
+         "name": "Buck",
+         "class": "PKMN_TRAINER",
+         "sprite": "buck.png",
+         "team": [
+          213,
+          197,
+          324,
+          477,
+          344
+         ],
+         "levels": [
+          61,
+          62,
+          61,
+          63,
+          65
+         ],
+         "movesets": {
+          "213": [
+           "REST",
+           "TOXIC",
+           "PROTECT",
+           "SANDSTORM"
+          ],
+          "197": [
+           "DARK-PULSE",
+           "PSYCHIC",
+           "CONFUSE-RAY",
+           "DOUBLE-TEAM"
+          ],
+          "324": [
+           "EARTHQUAKE",
+           "WILL-O-WISP",
+           "ERUPTION",
+           "PROTECT"
+          ],
+          "477": [
+           "FIRE-PUNCH",
+           "ICE-PUNCH",
+           "THUNDER-PUNCH",
+           "SHADOW-BALL"
+          ],
+          "344": [
+           "EARTH-POWER",
+           "PSYCHIC",
+           "ANCIENT-POWER",
+           "CALM-MIND"
+          ]
+         },
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Buck: Whoa, you're tough! This was great!"
+          ],
+          "player_lost": [
+           "Buck: Come back and try again tomorrow!"
           ]
          }
         }
@@ -270481,7 +273842,8 @@
      "action": "EVENT",
      "condition": [
       "stark_charon_arrested",
-      "world:battleground:weekend"
+      "world:battleground:weekend",
+      "world:battleground:hof_under20"
      ],
      "event": {
       "lines": [
@@ -270592,6 +273954,139 @@
          "METAL-CLAW",
          "DRILL-PECK",
          "SHADOW-CLAW"
+        ]
+       },
+       "rewards": {
+        "balls": 5
+       },
+       "dialogue": {
+        "player_won": [
+         "Barry: Argh! I'll beat you next weekend! I'll fine you if I don't!"
+        ],
+        "player_lost": [
+         "Barry: Yes! I won! Hey, don't go easy on me next time, OK?"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Barry",
+     "action": "EVENT",
+     "condition": [
+      "stark_charon_arrested",
+      "world:battleground:weekend",
+      "world:battleground:hof20"
+     ],
+     "event": {
+      "lines": [
+       "Barry: Hey! It's the weekend, so we battle! That's the rule - I just made it up! Ready?"
+      ],
+      "daily": true,
+      "flag": "battleground_barry",
+      "done": [
+       "Barry: We already battled today! Come back tomorrow - if it's still the weekend!"
+      ],
+      "battle": {
+       "name": "Barry",
+       "class": "PKMN_TRAINER",
+       "sprite": "barry.png",
+       "team": [
+        398,
+        419,
+        214,
+        78,
+        143,
+        389
+       ],
+       "team_choice": {
+        "393": [
+         398,
+         419,
+         214,
+         78,
+         143,
+         389
+        ],
+        "387": [
+         398,
+         419,
+         214,
+         407,
+         143,
+         392
+        ],
+        "390": [
+         398,
+         407,
+         214,
+         78,
+         143,
+         395
+        ]
+       },
+       "levels": [
+        71,
+        69,
+        71,
+        69,
+        73,
+        75
+       ],
+       "movesets": {
+        "398": [
+         "CLOSE-COMBAT",
+         "AERIAL-ACE",
+         "QUICK-ATTACK",
+         "U-TURN"
+        ],
+        "419": [
+         "AQUA-JET",
+         "CRUNCH",
+         "ICE-FANG",
+         "BRICK-BREAK"
+        ],
+        "214": [
+         "MEGAHORN",
+         "CLOSE-COMBAT",
+         "NIGHT-SLASH",
+         "ROCK-SLIDE"
+        ],
+        "78": [
+         "FIRE-BLAST",
+         "SUNNY-DAY",
+         "MEGAHORN",
+         "WILL-O-WISP"
+        ],
+        "143": [
+         "BODY-SLAM",
+         "CRUNCH",
+         "EARTHQUAKE",
+         "ZEN-HEADBUTT"
+        ],
+        "389": [
+         "LEAF-STORM",
+         "EARTHQUAKE",
+         "CRUNCH",
+         "STONE-EDGE"
+        ],
+        "407": [
+         "SLUDGE-BOMB",
+         "GIGA-DRAIN",
+         "SHADOW-BALL",
+         "GRASS-WHISTLE"
+        ],
+        "392": [
+         "FLARE-BLITZ",
+         "FOCUS-BLAST",
+         "SHADOW-CLAW",
+         "AERIAL-ACE"
+        ],
+        "395": [
+         "HYDRO-PUMP",
+         "METAL-CLAW",
+         "DRILL-PECK",
+         "ICE-BEAM"
         ]
        },
        "rewards": {
@@ -282528,7 +286023,7 @@
    "TTTT..\"\"\"\"\"\"\"\"\".TTTTTTTTTTrrTTTTrrTTTT....X..ccc......TTTTrrTTTT",
    "TTTT..\"\"\"\"\"\"\"\"\"\"TTTTTToooooo..TToooooooooo............===oooTTTT",
    "TTTT.\"\"\"\"\"\"\"\"\"\"\"TT..TToooooo..TToooooooooo...........=BB=oooTTTT",
-   "TTTT.\"\"\"\"\"\"\"\"\"\"\"TT....;;;;;;..TToooooooooo......N....=BB=oooTTTT",
+   "TTTT.\"\"\"\"\"\"\"\"\"\"\"TT....;;;;;;..TToooooooooo......N....=NB=oooTTTT",
    "TTTT.\"\"\"\"\"\"\"\"\"\"\"TT....;;;;;N..TToo....;;;;.......X...====oooTTTT",
    "TTTT.\"\"\"\"\"\"\"\"\"\"\"TTTT..ooooooX|oooo....;;;;..TTTTTTTT.=k==oooTTTT",
    "TTTT\"\"\"\"\"\"\"\"\"\"\"\"TTTToooooooo||oooo....oooo..TTTTTTTT..=k=oooTTTT",
@@ -284029,6 +287524,58 @@
      ]
     }
    },
+   [
+    {
+     "text": "Hallowed Tower",
+     "action": "EVENT",
+     "_look": "unseen",
+     "condition": [
+      "not:hallowed_keystone_set",
+      "not:has_item:ODD_KEYSTONE"
+     ],
+     "event": {
+      "lines": [
+       "A small tower of old stones, crumbling with age.",
+       "One stone near the top is missing. Something should fit there..."
+      ]
+     }
+    },
+    {
+     "text": "Hallowed Tower",
+     "action": "EVENT",
+     "_look": "unseen",
+     "condition": [
+      "not:hallowed_keystone_set",
+      "has_item:ODD_KEYSTONE"
+     ],
+     "event": {
+      "lines": [
+       "A small tower of old stones, crumbling with age.",
+       "One stone near the top is missing - the Odd Keystone would fit it.",
+       "You set the Odd Keystone in the tower.",
+       "...It feels as though something is listening."
+      ],
+      "take_item": {
+       "ODD_KEYSTONE": 1
+      },
+      "flag": "hallowed_keystone_set"
+     }
+    },
+    {
+     "text": "Hallowed Tower",
+     "action": "EVENT",
+     "_look": "unseen",
+     "condition": [
+      "hallowed_keystone_set"
+     ],
+     "event": {
+      "lines": [
+       "The Odd Keystone sits in the little tower.",
+       "It's quiet... as if it waits to hear many voices. People talk a lot down in the Underground."
+      ]
+     }
+    }
+   ],
    {
     "text": "Jogger",
     "action": "EVENT",
@@ -284087,6 +287634,10 @@
     36,
     5
    ]
+  ],
+  "boss_spot": [
+   54,
+   43
   ]
  },
  "SINNOH_ROUTE_210": {
@@ -353273,6 +356824,52 @@
          ]
         }
        }
+      },
+      {
+       "requires": [
+        "orre_sq_emok",
+        "orre_dakim_mt_battle"
+       ],
+       "flag": "orre_sq_emok_2",
+       "lines": [
+        "Chaser Emok: You beat Dakim at Mt. Battle? Then I've been training for nothing... Prove it!"
+       ],
+       "battle": {
+        "name": "Chaser Emok",
+        "class": "CHASER",
+        "sprite": "orre_chaser_m.png",
+        "team": [
+         316,
+         41
+        ],
+        "levels": [
+         21,
+         21
+        ],
+        "team_moves": [
+         [
+          "SLUDGE",
+          "YAWN",
+          "THIEF",
+          "ENCORE"
+         ],
+         [
+          "ASTONISH",
+          "LEECH-LIFE",
+          "THIEF",
+          "POISON-FANG"
+         ]
+        ],
+        "double": true,
+        "rewards": {
+         "balls": 0
+        },
+        "dialogue": {
+         "player_won": [
+          "Chaser Emok: Yeah. You're the real thing."
+         ]
+        }
+       }
       }
      ],
      "done": [
@@ -353347,6 +356944,65 @@
          ]
         }
        }
+      },
+      {
+       "requires": [
+        "orre_sq_calda",
+        "orre_dakim_mt_battle"
+       ],
+       "flag": "orre_sq_calda_2",
+       "lines": [
+        "Chaser Calda: You beat Dakim at Mt. Battle? Then I've been training for nothing... Prove it!"
+       ],
+       "battle": {
+        "name": "Chaser Calda",
+        "class": "CHASER",
+        "sprite": "orre_chaser_f.png",
+        "team": [
+         162,
+         276,
+         287
+        ],
+        "levels": [
+         21,
+         20,
+         15
+        ],
+        "team_moves": [
+         [
+          "DEFENSE-CURL",
+          "ROCK-SMASH",
+          "THIEF",
+          "FOLLOW-ME"
+         ],
+         [
+          "WING-ATTACK",
+          "FOCUS-ENERGY",
+          "QUICK-ATTACK",
+          "ENDEAVOR"
+         ],
+         [
+          "SLACK-OFF",
+          "HEADBUTT",
+          "ENCORE",
+          "YAWN"
+         ]
+        ],
+        "double": true,
+        "rewards": {
+         "balls": 0
+        },
+        "team_items": [
+         null,
+         "?",
+         null
+        ],
+        "dialogue": {
+         "player_won": [
+          "Chaser Calda: Yeah. You're the real thing."
+         ]
+        }
+       }
       }
      ],
      "done": [
@@ -353400,6 +357056,52 @@
          ]
         }
        }
+      },
+      {
+       "requires": [
+        "orre_sq_divel",
+        "orre_dakim_mt_battle"
+       ],
+       "flag": "orre_sq_divel_2",
+       "lines": [
+        "Bandana Guy Divel: You beat Dakim at Mt. Battle? Then I've been training for nothing... Prove it!"
+       ],
+       "battle": {
+        "name": "Bandana Guy Divel",
+        "class": "BANDANA_GUY",
+        "sprite": "orre_chaser_m.png",
+        "team": [
+         116,
+         54
+        ],
+        "levels": [
+         21,
+         21
+        ],
+        "team_moves": [
+         [
+          "WATERFALL",
+          "AGILITY",
+          "TWISTER",
+          "DRAGON-BREATH"
+         ],
+         [
+          "SURF",
+          "PSYBEAM",
+          "DISABLE",
+          "FURY-SWIPES"
+         ]
+        ],
+        "double": true,
+        "rewards": {
+         "balls": 0
+        },
+        "dialogue": {
+         "player_won": [
+          "Bandana Guy Divel: Yeah. You're the real thing."
+         ]
+        }
+       }
       }
      ],
      "done": [
@@ -353449,6 +357151,52 @@
         "dialogue": {
          "player_won": [
           "St.Performer Diogo: That's showbiz, I guess."
+         ]
+        }
+       }
+      },
+      {
+       "requires": [
+        "orre_sq_diogo",
+        "orre_dakim_mt_battle"
+       ],
+       "flag": "orre_sq_diogo_2",
+       "lines": [
+        "St.Performer Diogo: You beat Dakim at Mt. Battle? Then I've been training for nothing... Prove it!"
+       ],
+       "battle": {
+        "name": "St. Performer Diogo",
+        "class": "STPERFORMER",
+        "sprite": "orre_street_performer.png",
+        "team": [
+         25,
+         285
+        ],
+        "levels": [
+         21,
+         21
+        ],
+        "team_moves": [
+         [
+          "SHOCK-WAVE",
+          "THUNDER-WAVE",
+          "GROWL",
+          "QUICK-ATTACK"
+         ],
+         [
+          "MEGA-DRAIN",
+          "STUN-SPORE",
+          "TACKLE",
+          "POISON-POWDER"
+         ]
+        ],
+        "double": true,
+        "rewards": {
+         "balls": 0
+        },
+        "dialogue": {
+         "player_won": [
+          "St.Performer Diogo: Yeah. You're the real thing."
          ]
         }
        }
@@ -353559,6 +357307,59 @@
         "dialogue": {
          "player_won": [
           "Rider Leba: Huh. My prize didn't help much."
+         ]
+        }
+       }
+      },
+      {
+       "requires": [
+        "orre_sq_leba",
+        "orre_dakim_mt_battle"
+       ],
+       "flag": "orre_sq_leba_2",
+       "lines": [
+        "Rider Leba: You beat Dakim at Mt. Battle? Then I've been training for nothing... Prove it!"
+       ],
+       "battle": {
+        "name": "Rider Leba",
+        "class": "RIDER",
+        "sprite": "orre_rider.png",
+        "team": [
+         192,
+         43,
+         269
+        ],
+        "levels": [
+         21,
+         21,
+         21
+        ],
+        "team_moves": [
+         [
+          "RAZOR-LEAF",
+          "LEECH-SEED",
+          "MEGA-DRAIN"
+         ],
+         [
+          "SLEEP-POWDER",
+          "SWEET-SCENT",
+          "ACID",
+          "GIGA-DRAIN"
+         ],
+         [
+          "AERIAL-ACE",
+          "FLASH",
+          "GUST",
+          "MOONLIGHT"
+         ]
+        ],
+        "double": true,
+        "rewards": {
+         "balls": 0
+        },
+        "dialogue": {
+         "player_won": [
+          "Rider Leba: Yeah. You're the real thing."
          ]
         }
        }
@@ -353698,6 +357499,65 @@
          ]
         }
        }
+      },
+      {
+       "requires": [
+        "orre_sq_lon",
+        "orre_dakim_mt_battle"
+       ],
+       "flag": "orre_sq_lon_2",
+       "lines": [
+        "Roller Boy Lon: You beat Dakim at Mt. Battle? Then I've been training for nothing... Prove it!"
+       ],
+       "battle": {
+        "name": "Roller Boy Lon",
+        "class": "ROLLER_BOY",
+        "sprite": "orre_roller_boy_kaib.png",
+        "team": [
+         322,
+         183,
+         39,
+         333
+        ],
+        "levels": [
+         20,
+         21,
+         21,
+         21
+        ],
+        "team_moves": [
+         [
+          "GROWL",
+          "ROCK-SMASH",
+          "AMNESIA",
+          "FOCUS-ENERGY"
+         ],
+         [
+          "SLAM",
+          "BUBBLE-BEAM",
+          "BOUNCE"
+         ],
+         [
+          "SING",
+          "MIMIC",
+          "REST"
+         ],
+         [
+          "SING",
+          "TAKE-DOWN",
+          "DRAGON-BREATH"
+         ]
+        ],
+        "double": true,
+        "rewards": {
+         "balls": 0
+        },
+        "dialogue": {
+         "player_won": [
+          "Roller Boy Lon: Yeah. You're the real thing."
+         ]
+        }
+       }
       }
      ],
      "done": [
@@ -353754,6 +357614,58 @@
         "dialogue": {
          "player_won": [
           "Rider Nover: My Noctowl... it just kept attacking. Was that normal?"
+         ]
+        }
+       }
+      },
+      {
+       "requires": [
+        "orre_sq_nover",
+        "orre_dakim_mt_battle"
+       ],
+       "flag": "orre_sq_nover_2",
+       "lines": [
+        "Rider Nover: You beat Dakim at Mt. Battle? Then I've been training for nothing... Prove it!"
+       ],
+       "battle": {
+        "name": "Rider Nover",
+        "class": "RIDER",
+        "sprite": "orre_rider.png",
+        "team": [
+         84,
+         166,
+         278
+        ],
+        "levels": [
+         21,
+         21,
+         21
+        ],
+        "team_moves": [
+         [
+          "FLY",
+          "GROWL",
+          "FURY-ATTACK"
+         ],
+         [
+          "SWIFT",
+          "SAFEGUARD",
+          "MACH-PUNCH"
+         ],
+         [
+          "WATER-GUN",
+          "GROWL",
+          "WING-ATTACK",
+          "WATER-PULSE"
+         ]
+        ],
+        "double": true,
+        "rewards": {
+         "balls": 0
+        },
+        "dialogue": {
+         "player_won": [
+          "Rider Nover: Yeah. You're the real thing."
          ]
         }
        }
@@ -353818,6 +357730,59 @@
         "dialogue": {
          "player_won": [
           "Rider Vant: Ugh, you're tough."
+         ]
+        }
+       }
+      },
+      {
+       "requires": [
+        "orre_sq_vant",
+        "orre_dakim_mt_battle"
+       ],
+       "flag": "orre_sq_vant_2",
+       "lines": [
+        "Rider Vant: You beat Dakim at Mt. Battle? Then I've been training for nothing... Prove it!"
+       ],
+       "battle": {
+        "name": "Rider Vant",
+        "class": "RIDER",
+        "sprite": "orre_rider.png",
+        "team": [
+         353,
+         300,
+         264
+        ],
+        "levels": [
+         21,
+         21,
+         21
+        ],
+        "team_moves": [
+         [
+          "TAUNT",
+          "NIGHT-SHADE",
+          "WILL-O-WISP"
+         ],
+         [
+          "GROWL",
+          "TACKLE",
+          "FURY-SWIPES",
+          "ATTRACT"
+         ],
+         [
+          "TAIL-WHIP",
+          "ROCK-SMASH",
+          "FURY-SWIPES",
+          "HEADBUTT"
+         ]
+        ],
+        "double": true,
+        "rewards": {
+         "balls": 0
+        },
+        "dialogue": {
+         "player_won": [
+          "Rider Vant: Yeah. You're the real thing."
          ]
         }
        }
@@ -354401,7 +358366,7 @@
      "ccccc.ccc^ccccc",
      "c.ccc..N...cccc",
      "c.............c",
-     "c.............c",
+     "c.N.........N.c",
      "c.............c",
      "c.............c",
      "c.............c",
@@ -354422,6 +358387,750 @@
        "referee": true
       },
       "color": "GOLD"
+     },
+     {
+      "text": "Pyrite Colosseum desk",
+      "action": "EVENT",
+      "condition": "orre_part2",
+      "event": {
+       "xd_colosseum": {
+        "rounds": [
+         [
+          {
+           "name": "Chaser Resila",
+           "class": "CHASER",
+           "sprite": "orre_chaser_m.png",
+           "team": [
+            172,
+            172,
+            216,
+            238
+           ],
+           "levels": [
+            37,
+            37,
+            37,
+            37
+           ],
+           "team_moves": [
+            [
+             "SHOCK-WAVE",
+             "SWEET-KISS",
+             "CHARM",
+             "TAIL-WHIP"
+            ],
+            [
+             "SHOCK-WAVE",
+             "THUNDER-WAVE",
+             "LIGHT-SCREEN",
+             "CHARM"
+            ],
+            [
+             "FURY-SWIPES",
+             "METAL-CLAW",
+             "LICK",
+             "FAKE-TEARS"
+            ],
+            [
+             "POUND",
+             "POWDER-SNOW",
+             "ATTRACT",
+             "SWEET-KISS"
+            ]
+           ],
+           "double": true,
+           "rewards": {
+            "balls": 0
+           },
+           "fit": "+18 (disc ace 20)"
+          },
+          {
+           "name": "Sailor Monar",
+           "class": "SAILOR",
+           "sprite": "orre_sailor.png",
+           "team": [
+            152,
+            155,
+            158
+           ],
+           "levels": [
+            37,
+            37,
+            37
+           ],
+           "team_moves": [
+            [
+             "POISON-POWDER",
+             "RAZOR-LEAF",
+             "ATTRACT",
+             "BODY-SLAM"
+            ],
+            [
+             "QUICK-ATTACK",
+             "EMBER",
+             "SMOKESCREEN",
+             "LEER"
+            ],
+            [
+             "BITE",
+             "WATER-PULSE",
+             "LEER",
+             "THRASH"
+            ]
+           ],
+           "double": true,
+           "rewards": {
+            "balls": 0
+           },
+           "fit": "+18 (disc ace 20)"
+          },
+          {
+           "name": "Chaser Rafert",
+           "class": "CHASER",
+           "sprite": "orre_chaser_f.png",
+           "team": [
+            261,
+            276,
+            280,
+            355
+           ],
+           "levels": [
+            37,
+            37,
+            37,
+            37
+           ],
+           "team_moves": [
+            [
+             "COVET",
+             "SAND-ATTACK",
+             "YAWN",
+             "TAKE-DOWN"
+            ],
+            [
+             "DOUBLE-TEAM",
+             "WING-ATTACK",
+             "ATTRACT",
+             "ENDEAVOR"
+            ],
+            [
+             "WILL-O-WISP",
+             "ATTRACT",
+             "DREAM-EATER",
+             "PSYCHIC"
+            ],
+            [
+             "ASTONISH",
+             "PAIN-SPLIT",
+             "DISABLE",
+             "CONFUSE-RAY"
+            ]
+           ],
+           "double": true,
+           "rewards": {
+            "balls": 0
+           },
+           "fit": "+18 (disc ace 20)"
+          },
+          {
+           "name": "Chaser Jupex",
+           "class": "CHASER",
+           "sprite": "orre_chaser_m.png",
+           "team": [
+            311,
+            209,
+            312
+           ],
+           "levels": [
+            37,
+            37,
+            37
+           ],
+           "team_moves": [
+            [
+             "SHOCK-WAVE",
+             "HELPING-HAND",
+             "QUICK-ATTACK",
+             "THUNDER-WAVE"
+            ],
+            [
+             "WATER-PULSE",
+             "COUNTER",
+             "LICK",
+             "ROAR"
+            ],
+            [
+             "SPARK",
+             "HELPING-HAND",
+             "METRONOME",
+             "ATTRACT"
+            ]
+           ],
+           "double": true,
+           "rewards": {
+            "balls": 0
+           },
+           "fit": "+19 (disc ace 20)",
+           "is_boss_battle": true
+          }
+         ],
+         [
+          {
+           "name": "Hunter Haxer",
+           "class": "HUNTER",
+           "sprite": "orre_hunter_f.png",
+           "team": [
+            165,
+            179,
+            194
+           ],
+           "levels": [
+            37,
+            37,
+            37
+           ],
+           "team_moves": [
+            [
+             "LIGHT-SCREEN",
+             "REFLECT",
+             "SILVER-WIND",
+             "SWIFT"
+            ],
+            [
+             "LIGHT-SCREEN",
+             "REFLECT",
+             "THUNDER-SHOCK",
+             "FACADE"
+            ],
+            [
+             "ANCIENT-POWER",
+             "SAFEGUARD",
+             "MUD-SLAP",
+             "WATER-GUN"
+            ]
+           ],
+           "double": true,
+           "rewards": {
+            "balls": 0
+           },
+           "fit": "+19 (disc ace 20)"
+          },
+          {
+           "name": "Chaser Mestil",
+           "class": "CHASER",
+           "sprite": "orre_chaser_f.png",
+           "team": [
+            172,
+            173,
+            238,
+            175
+           ],
+           "levels": [
+            37,
+            37,
+            37,
+            37
+           ],
+           "team_moves": [
+            [
+             "SWEET-KISS",
+             "THUNDER-WAVE",
+             "THUNDER-SHOCK",
+             "CHARM"
+            ],
+            [
+             "SWEET-KISS",
+             "POUND",
+             "METRONOME",
+             "CHARM"
+            ],
+            [
+             "LICK",
+             "ATTRACT",
+             "SWEET-KISS",
+             "ICE-PUNCH"
+            ],
+            [
+             "SWEET-KISS",
+             "METRONOME",
+             "CHARM",
+             "SAFEGUARD"
+            ]
+           ],
+           "double": true,
+           "rewards": {
+            "balls": 0
+           },
+           "fit": "+19 (disc ace 20)"
+          },
+          {
+           "name": "Chaser Novil",
+           "class": "CHASER",
+           "sprite": "orre_chaser_m.png",
+           "team": [
+            273,
+            270,
+            351
+           ],
+           "levels": [
+            37,
+            37,
+            37
+           ],
+           "team_moves": [
+            [
+             "SUNNY-DAY",
+             "SYNTHESIS",
+             "HARDEN",
+             "EXPLOSION"
+            ],
+            [
+             "RAIN-DANCE",
+             "ASTONISH",
+             "MIST",
+             "GIGA-DRAIN"
+            ],
+            [
+             "POWDER-SNOW",
+             "WATER-GUN",
+             "EMBER",
+             "SWIFT"
+            ]
+           ],
+           "double": true,
+           "rewards": {
+            "balls": 0
+           },
+           "fit": "+19 (disc ace 20)"
+          },
+          {
+           "name": "Researcher Orill",
+           "class": "RESEARCHER",
+           "sprite": "orre_scientist.png",
+           "team": [
+            296,
+            81,
+            307
+           ],
+           "levels": [
+            37,
+            37,
+            37
+           ],
+           "team_moves": [
+            [
+             "SAND-ATTACK",
+             "TACKLE",
+             "FAKE-OUT",
+             "ENDURE"
+            ],
+            [
+             "THUNDER-SHOCK",
+             "SUPERSONIC",
+             "METAL-SOUND",
+             "SCREECH"
+            ],
+            [
+             "FAKE-OUT",
+             "CONFUSION",
+             "PSYCH-UP",
+             "HIGH-JUMP-KICK"
+            ]
+           ],
+           "double": true,
+           "rewards": {
+            "balls": 0
+           },
+           "fit": "+20 (disc ace 20)",
+           "is_boss_battle": true
+          }
+         ],
+         [
+          {
+           "name": "Hunter Nostal",
+           "class": "HUNTER",
+           "sprite": "orre_hunter_m.png",
+           "team": [
+            278,
+            111,
+            315
+           ],
+           "levels": [
+            37,
+            37,
+            37
+           ],
+           "team_moves": [
+            [
+             "WING-ATTACK",
+             "SHOCK-WAVE",
+             "WATER-PULSE",
+             "TWISTER"
+            ],
+            [
+             "THUNDER",
+             "FIRE-BLAST",
+             "BLIZZARD",
+             "PROTECT"
+            ],
+            [
+             "MEGA-DRAIN",
+             "STUN-SPORE",
+             "SWEET-SCENT",
+             "GROWTH"
+            ]
+           ],
+           "double": true,
+           "rewards": {
+            "balls": 0
+           },
+           "fit": "+20 (disc ace 20)"
+          },
+          {
+           "name": "Chaser Ostix",
+           "class": "CHASER",
+           "sprite": "orre_chaser_f.png",
+           "team": [
+            161,
+            300,
+            235
+           ],
+           "levels": [
+            37,
+            37,
+            37
+           ],
+           "team_moves": [
+            [
+             "THIEF",
+             "HELPING-HAND",
+             "PROTECT",
+             "AMNESIA"
+            ],
+            [
+             "COVET",
+             "HELPING-HAND",
+             "ENDURE",
+             "HEAL-BELL"
+            ],
+            [
+             "SKETCH"
+            ]
+           ],
+           "double": true,
+           "rewards": {
+            "balls": 0
+           },
+           "team_items": [
+            null,
+            "PERSIM_BERRY",
+            null
+           ],
+           "fit": "+20 (disc ace 20)"
+          },
+          {
+           "name": "Chaser Tarbil",
+           "class": "CHASER",
+           "sprite": "orre_chaser_f.png",
+           "team": [
+            328,
+            325,
+            327
+           ],
+           "levels": [
+            37,
+            37,
+            37
+           ],
+           "team_moves": [
+            [
+             "DIG",
+             "SWAGGER",
+             "BITE",
+             "SANDSTORM"
+            ],
+            [
+             "PSYCH-UP",
+             "SWAGGER",
+             "BOUNCE",
+             "SNORE"
+            ],
+            [
+             "PSYCH-UP",
+             "SWAGGER",
+             "TEETER-DANCE",
+             "BRICK-BREAK"
+            ]
+           ],
+           "double": true,
+           "rewards": {
+            "balls": 0
+           },
+           "fit": "+20 (disc ace 20)"
+          },
+          {
+           "name": "Sailor Tebu",
+           "class": "SAILOR",
+           "sprite": "orre_sailor.png",
+           "team": [
+            209,
+            234,
+            237
+           ],
+           "levels": [
+            37,
+            37,
+            37
+           ],
+           "team_moves": [
+            [
+             "ROAR",
+             "BITE",
+             "THIEF",
+             "ATTRACT"
+            ],
+            [
+             "SPITE",
+             "ASTONISH",
+             "SAND-ATTACK",
+             "ROAR"
+            ],
+            [
+             "ROCK-SMASH",
+             "RAPID-SPIN",
+             "DIG"
+            ]
+           ],
+           "double": true,
+           "rewards": {
+            "balls": 0
+           },
+           "fit": "+21 (disc ace 20)",
+           "is_boss_battle": true
+          }
+         ],
+         [
+          {
+           "name": "Chaser Sellis",
+           "class": "CHASER",
+           "sprite": "orre_chaser_f.png",
+           "team": [
+            276,
+            177,
+            255,
+            333
+           ],
+           "levels": [
+            37,
+            37,
+            37,
+            37
+           ],
+           "team_moves": [
+            [
+             "MUD-SLAP",
+             "PECK",
+             "REST",
+             "SNORE"
+            ],
+            [
+             "THUNDER-WAVE",
+             "SWIFT",
+             "FUTURE-SIGHT",
+             "PSYCHIC"
+            ],
+            [
+             "SEISMIC-TOSS",
+             "FIRE-SPIN",
+             "GROWL",
+             "SUNNY-DAY"
+            ],
+            [
+             "SING",
+             "FURY-ATTACK",
+             "DOUBLE-TEAM",
+             "TAKE-DOWN"
+            ]
+           ],
+           "double": true,
+           "rewards": {
+            "balls": 0
+           },
+           "fit": "+21 (disc ace 20)"
+          },
+          {
+           "name": "Sailor Mifis",
+           "class": "SAILOR",
+           "sprite": "orre_sailor.png",
+           "team": [
+            39,
+            183,
+            363
+           ],
+           "levels": [
+            37,
+            37,
+            37
+           ],
+           "team_moves": [
+            [
+             "DEFENSE-CURL",
+             "ROLLOUT"
+            ],
+            [
+             "DEFENSE-CURL",
+             "ROLLOUT"
+            ],
+            [
+             "DEFENSE-CURL",
+             "ROLLOUT",
+             "BODY-SLAM"
+            ]
+           ],
+           "double": true,
+           "rewards": {
+            "balls": 0
+           },
+           "fit": "+21 (disc ace 20)"
+          },
+          {
+           "name": "Hunter Tiruk",
+           "class": "HUNTER",
+           "sprite": "orre_hunter_f.png",
+           "team": [
+            316,
+            84,
+            190,
+            222
+           ],
+           "levels": [
+            37,
+            37,
+            37,
+            37
+           ],
+           "team_moves": [
+            [
+             "BULLET-SEED",
+             "POISON-GAS"
+            ],
+            [
+             "FURY-ATTACK",
+             "DRILL-PECK"
+            ],
+            [
+             "FURY-SWIPES",
+             "SCREECH",
+             "AGILITY"
+            ],
+            [
+             "ICICLE-SPEAR",
+             "LIGHT-SCREEN",
+             "FLAIL"
+            ]
+           ],
+           "double": true,
+           "rewards": {
+            "balls": 0
+           },
+           "fit": "+21 (disc ace 20)"
+          },
+          {
+           "name": "Researcher Foss",
+           "class": "RESEARCHER",
+           "sprite": "orre_scientist.png",
+           "team": [
+            371,
+            246,
+            318,
+            209
+           ],
+           "levels": [
+            38,
+            38,
+            38,
+            38
+           ],
+           "team_moves": [
+            [
+             "BITE",
+             "TWISTER",
+             "LEER",
+             "DRAGON-CLAW"
+            ],
+            [
+             "SANDSTORM",
+             "CURSE",
+             "BITE",
+             "ROCK-SMASH"
+            ],
+            [
+             "BITE",
+             "SCARY-FACE",
+             "FOCUS-ENERGY",
+             "AGILITY"
+            ],
+            [
+             "BITE",
+             "LICK",
+             "SCARY-FACE",
+             "BULK-UP"
+            ]
+           ],
+           "double": true,
+           "rewards": {
+            "balls": 0
+           },
+           "fit": "+22 (disc ace 20)",
+           "is_boss_battle": true
+          }
+         ]
+        ],
+        "cleared": "xd_pyrite_cleared",
+        "open": "orre_part2",
+        "all_flag": "xd_pyrite_all",
+        "name": "the Pyrite Colosseum",
+        "money": [
+         1500,
+         2000,
+         2500,
+         3000
+        ],
+        "prizes": [
+         [
+          "BRICK-BREAK",
+          null
+         ],
+         [
+          "TAUNT",
+          null
+         ],
+         [
+          "TORMENT",
+          null
+         ],
+         [
+          "ROAR",
+          null
+         ]
+        ]
+       },
+       "lines": [
+        "Clerk: Welcome to the Pyrite Colosseum challenge! Four rounds, four battles each - win a round for its TM."
+       ]
+      }
+     },
+     {
+      "text": "WANDERER MIROR B.",
+      "action": "EVENT",
+      "color": "GOLD",
+      "condition": "miror_b_here",
+      "event": {
+       "miror_b": true,
+       "lines": [
+        "A familiar tune... Miror B. is dancing in the Pyrite Colosseum, with Shadow Pokemon!"
+       ]
+      }
      }
     ],
     "signs": [],
@@ -359607,7 +364316,7 @@
      ".c..cc.c.cc.cc.c.cc.cc.c",
      "..c.......c.......c....c",
      "............N.N........c",
-     "....N.....N.....N......c",
+     "..N.N.....N.....N......c",
      ".......................c",
      "cccccccvcccccccccccccccc",
      "cccccccccccccccccccccccc"
@@ -359648,6 +364357,14 @@
        "lines": [
         "Something under a seat..."
        ]
+      }
+     },
+     {
+      "text": "Battle Bingo",
+      "action": "EVENT",
+      "condition": "orre_part2",
+      "event": {
+       "world": "battle_bingo"
       }
      },
      {
@@ -359919,7 +364636,7 @@
      "ccc.....ccc",
      "c.c.....c.c",
      "c.N.......c",
-     "c.........c",
+     "c.......N.c",
      "c.....N...c",
      "c...c.....c",
      "c.........c",
@@ -360746,6 +365463,18 @@
        },
        "lines": [
         "Clerk: Welcome to the Realgam Colosseum! Four rounds, four battles each. Every team here is Lv 47."
+       ]
+      }
+     },
+     {
+      "text": "WANDERER MIROR B.",
+      "action": "EVENT",
+      "color": "GOLD",
+      "condition": "miror_b_here",
+      "event": {
+       "miror_b": true,
+       "lines": [
+        "A familiar tune... Miror B. is dancing in the Realgam Colosseum, with Shadow Pokemon!"
        ]
       }
      },
@@ -366568,7 +371297,7 @@
      "cc.cccc....cccc.ccccccccc.cccccccc1cc.cccccccccccccccc",
      "cc..............ccccccccc...........c................c",
      "c...X...........c...................c...N............c",
-     "c..ccc..........c...N...............c............cc.cc",
+     "c..ccc..........c.N.N...............c............cc.cc",
      "c..ccc..............................................cc",
      "c..ccc..........c...................c...............cc",
      "c...X...........c...................c................c",
@@ -366602,6 +371331,71 @@
     "parts": true,
     "people": [
      "Great Balls",
+     {
+      "text": "Hunter Doken (again)",
+      "action": "EVENT",
+      "event": {
+       "stages": [
+        {
+         "flag": "orre_doken_2",
+         "lines": [
+          "Hunter Doken: Back again? I've been waiting. Let's settle it properly this time!"
+         ],
+         "battle": {
+          "name": "Hunter Doken",
+          "class": "HUNTER",
+          "sprite": "orre_hunter_m.png",
+          "team": [
+           341,
+           118,
+           264
+          ],
+          "levels": [
+           25,
+           26,
+           25
+          ],
+          "team_moves": [
+           [
+            "BUBBLE-BEAM",
+            "KNOCK-OFF",
+            "ROCK-SMASH",
+            "PROTECT"
+           ],
+           [
+            "WATERFALL",
+            "HORN-ATTACK",
+            "SUPERSONIC",
+            "AGILITY"
+           ],
+           [
+            "SLASH",
+            "SAND-ATTACK",
+            "REST",
+            "FURY-SWIPES"
+           ]
+          ],
+          "double": true,
+          "rewards": {
+           "balls": 0
+          },
+          "dialogue": {
+           "player_won": [
+            "Hunter Doken: ...Fine. You win. Again."
+           ]
+          }
+         }
+        }
+       ],
+       "done": [
+        "Hunter Doken: ...Fine. You win. Again."
+       ]
+      },
+      "condition": [
+       "orre_beat_doken",
+       "orre_dakim_mt_battle"
+      ]
+     },
      "Hunter Doken",
      {
       "text": "ETHER",
@@ -375850,7 +380644,7 @@
      "c.....c........N.c.........c",
      "c.....c....X.....c....NN...c",
      "c.ccccccc.cccccccccc.c.ccccc",
-     "c......c.....N.......N...X.c",
+     "c......c...N.N.......N...X.c",
      "c......c...................c",
      "cccccc.cccccc.cccccc.ccccccc",
      "c.............N............c",
@@ -375875,6 +380669,350 @@
      "REVIVE",
      "SNAG SHADOW POKEMON",
      "SNAG AGAIN",
+     {
+      "text": "Hexagon Brothers",
+      "action": "EVENT",
+      "condition": "xd_greevil_beaten",
+      "event": {
+       "stages": [
+        {
+         "flag": "xd_hexagon_resix_2",
+         "requires": [
+          "xd_greevil_beaten"
+         ],
+         "lines": [
+          "Resix: The Hexagon Brothers, together again! We've trained. No more Shadows - just us!"
+         ],
+         "battle": {
+          "name": "Cipher Peon Resix",
+          "class": "CIPHER_PEON",
+          "sprite": "orre_cipher_red.png",
+          "team": [
+           219,
+           323
+          ],
+          "levels": [
+           46,
+           46
+          ],
+          "team_moves": [
+           [
+            "OVERHEAT",
+            "BODY-SLAM",
+            "ROCK-SLIDE",
+            "LIGHT-SCREEN"
+           ],
+           [
+            "REST",
+            "SLEEP-TALK",
+            "ERUPTION",
+            "DIG"
+           ]
+          ],
+          "double": true,
+          "rewards": {
+           "balls": 0
+          },
+          "music": "orre/cipher_battle",
+          "dialogue": {
+           "player_won": [
+            "Resix: Our formation... broken again!"
+           ]
+          }
+         }
+        },
+        {
+         "flag": "xd_hexagon_blusix_2",
+         "requires": [
+          "xd_greevil_beaten"
+         ],
+         "lines": [
+          "Blusix: The Hexagon Brothers, together again! My turn!"
+         ],
+         "battle": {
+          "name": "Cipher Peon Blusix",
+          "class": "CIPHER_PEON",
+          "sprite": "orre_cipher_blue.png",
+          "team": [
+           117,
+           119,
+           376
+          ],
+          "levels": [
+           46,
+           46,
+           46
+          ],
+          "team_moves": [
+           [
+            "RAIN-DANCE",
+            "WATERFALL",
+            "ICE-BEAM",
+            "HYPER-BEAM"
+           ],
+           [
+            "RAIN-DANCE",
+            "WATERFALL",
+            "ICE-BEAM",
+            "HORN-DRILL"
+           ],
+           [
+            "PSYCHIC",
+            "EARTHQUAKE",
+            "SHADOW-BALL",
+            "SCARY-FACE"
+           ]
+          ],
+          "double": true,
+          "rewards": {
+           "balls": 0
+          },
+          "music": "orre/cipher_battle",
+          "dialogue": {
+           "player_won": [
+            "Blusix: Our formation... broken again!"
+           ]
+          }
+         }
+        },
+        {
+         "flag": "xd_hexagon_browsix_2",
+         "requires": [
+          "xd_greevil_beaten"
+         ],
+         "lines": [
+          "Browsix: The Hexagon Brothers, together again! My turn!"
+         ],
+         "battle": {
+          "name": "Cipher Peon Browsix",
+          "class": "CIPHER_PEON",
+          "sprite": "orre_cipher_brown.png",
+          "team": [
+           164,
+           289
+          ],
+          "levels": [
+           46,
+           46
+          ],
+          "team_moves": [
+           [
+            "PSYCHIC",
+            "AERIAL-ACE",
+            "SWIFT",
+            "REFLECT"
+           ],
+           [
+            "EARTHQUAKE",
+            "SHADOW-BALL",
+            "BRICK-BREAK",
+            "AERIAL-ACE"
+           ]
+          ],
+          "double": true,
+          "rewards": {
+           "balls": 0
+          },
+          "music": "orre/cipher_battle",
+          "dialogue": {
+           "player_won": [
+            "Browsix: Our formation... broken again!"
+           ]
+          }
+         }
+        },
+        {
+         "flag": "xd_hexagon_yellosix_2",
+         "requires": [
+          "xd_greevil_beaten"
+         ],
+         "lines": [
+          "Yellosix: The Hexagon Brothers, together again! My turn!"
+         ],
+         "battle": {
+          "name": "Cipher Peon Yellosix",
+          "class": "CIPHER_PEON",
+          "sprite": "orre_cipher_yellow.png",
+          "team": [
+           310,
+           171,
+           82
+          ],
+          "levels": [
+           46,
+           46,
+           46
+          ],
+          "team_moves": [
+           [
+            "RAIN-DANCE",
+            "SWIFT",
+            "THUNDER-WAVE",
+            "THUNDER"
+           ],
+           [
+            "CONFUSE-RAY",
+            "THUNDER",
+            "HYDRO-PUMP",
+            "THUNDER-WAVE"
+           ],
+           [
+            "SWIFT",
+            "THUNDER",
+            "THUNDER-WAVE",
+            "METAL-SOUND"
+           ]
+          ],
+          "double": true,
+          "rewards": {
+           "balls": 0
+          },
+          "music": "orre/cipher_battle",
+          "dialogue": {
+           "player_won": [
+            "Yellosix: Our formation... broken again!"
+           ]
+          }
+         }
+        },
+        {
+         "flag": "xd_hexagon_purpsix_2",
+         "requires": [
+          "xd_greevil_beaten"
+         ],
+         "lines": [
+          "Purpsix: The Hexagon Brothers, together again! My turn!"
+         ],
+         "battle": {
+          "name": "Cipher Peon Purpsix",
+          "class": "CIPHER_PEON",
+          "sprite": "orre_cipher_purple.png",
+          "team": [
+           110,
+           89,
+           73,
+           42
+          ],
+          "levels": [
+           46,
+           46,
+           46,
+           46
+          ],
+          "team_moves": [
+           [
+            "SHADOW-BALL",
+            "SWAGGER",
+            "TOXIC",
+            "SLUDGE-BOMB"
+           ],
+           [
+            "SLUDGE-BOMB",
+            "TOXIC",
+            "SWAGGER",
+            "MINIMIZE"
+           ],
+           [
+            "HYDRO-PUMP",
+            "SLUDGE-BOMB",
+            "GIGA-DRAIN",
+            "SURF"
+           ],
+           [
+            "BITE",
+            "SWAGGER",
+            "SLUDGE-BOMB",
+            "SHADOW-BALL"
+           ]
+          ],
+          "double": true,
+          "rewards": {
+           "balls": 0
+          },
+          "music": "orre/cipher_battle",
+          "dialogue": {
+           "player_won": [
+            "Purpsix: Our formation... broken again!"
+           ]
+          }
+         }
+        },
+        {
+         "flag": "xd_hexagon_greesix_2",
+         "requires": [
+          "xd_greevil_beaten"
+         ],
+         "lines": [
+          "Greesix: The Hexagon Brothers, together again! My turn!"
+         ],
+         "battle": {
+          "name": "Cipher Peon Greesix",
+          "class": "CIPHER_PEON",
+          "sprite": "orre_cipher_green.png",
+          "team": [
+           45,
+           332,
+           286,
+           271,
+           205
+          ],
+          "levels": [
+           46,
+           46,
+           46,
+           46,
+           46
+          ],
+          "team_moves": [
+           [
+            "SUNNY-DAY",
+            "SOLAR-BEAM",
+            "STUN-SPORE",
+            "SLUDGE-BOMB"
+           ],
+           [
+            "SUNNY-DAY",
+            "SOLAR-BEAM",
+            "PIN-MISSILE",
+            "SPIKES"
+           ],
+           [
+            "LEECH-SEED",
+            "SOLAR-BEAM",
+            "BRICK-BREAK",
+            "IRON-TAIL"
+           ],
+           [
+            "HYDRO-PUMP",
+            "UPROAR",
+            "THIEF",
+            "GIGA-DRAIN"
+           ],
+           [
+            "SPIKES",
+            "EXPLOSION",
+            "RAPID-SPIN",
+            "IRON-DEFENSE"
+           ]
+          ],
+          "double": true,
+          "rewards": {
+           "balls": 0
+          },
+          "music": "orre/cipher_battle",
+          "dialogue": {
+           "player_won": [
+            "Greesix: Our formation... broken again!"
+           ]
+          }
+         }
+        }
+       ],
+       "done": [
+        "Resix: The six of us lose to you every time. Hexagon Brothers... retreat!"
+       ]
+      }
+     },
      {
       "text": "SUPER POTION",
       "action": "EVENT",
@@ -419146,7 +424284,7 @@
      "cccc.....cccc",
      "cccc..N..cccc",
      "ccc.......ccc",
-     ".............",
+     "..N.......N..",
      "....!...!....",
      ".............",
      ".............",
@@ -419175,8 +424313,39 @@
     "people": [
      [
       "Stadium guard",
-      "Stadium guard "
+      "Stadium guard ",
+      "Stadium guard  ",
+      "Stadium guard   "
      ],
+     {
+      "text": "Receptionist",
+      "action": "EVENT",
+      "event": {
+       "world": "orange_cup",
+       "desk": true,
+       "lines": []
+      },
+      "_look": "oi_65.png"
+     },
+     {
+      "text": "Pummelo Pete",
+      "action": "EVENT",
+      "event": {
+       "stages": [
+        {
+         "flag": "orange_pete_met",
+         "lines": [
+          "Pummelo Pete: Hey hey! I'm Pummelo Pete, the Orange League's number one fan!",
+          "Pummelo Pete: Win the whole bracket and I'll give you a prize. Win your first one of the day and it's a special one!"
+         ]
+        }
+       ],
+       "done": [
+        "Pummelo Pete: Go, go, GO! Win it and I've got a prize with your name on it!"
+       ]
+      },
+      "_look": "oi_pete.png"
+     },
      {
       "text": "Fan",
       "action": "EVENT",
@@ -419268,6 +424437,31 @@
       "call": [
        "Guard: Excuse me. Only trainers with all four Orange Crew badges may go beyond this point.",
        "Guard: And Champion Drake isn't in the Stadium just now. He's somewhere else on Pummelo Island."
+      ]
+     },
+     {
+      "trigger": {
+       "zone": [
+        4,
+        7,
+        8,
+        7
+       ]
+      },
+      "condition": [
+       "orange_drake_met",
+       "not:orange_cup_won",
+       "not:beat_orange_champion"
+      ],
+      "every": true,
+      "cast": [],
+      "push": [
+       0,
+       1
+      ],
+      "call": [
+       "Guard: Champion Drake only faces the winner of the Orange League.",
+       "Guard: Sign up at the desk on the left. Win three battles in a row and this door is yours!"
       ]
      }
     ],
@@ -3064095,5 +3069289,206 @@
     "title": "Professor Oak's study"
    }
   }
+ },
+ "JOHTO_PAST_ROUTE_22": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc........cccccc",
+   "cccccccccccccccccccccccccccccccccc____.___cccccc",
+   "ccccccccAccccccccccccc....................cccccc",
+   "ccccccccDDccccc...........................cccccc",
+   "ccccc.......ccc.........................cc.....>",
+   "ccc...........c.............cccccc......cc.....>",
+   "ccc...........c_______oooooocccccc__..__cc.....>",
+   "ccc_______..__c.......oooooocccccc......cc.....>",
+   "ccc...........c.......oooooocccccc......cc....cc",
+   "ccc...........c.......oooooocccccc......cc....cc",
+   "cccc...!ccccccc.............cccccc......cc....cc",
+   "cccc........................cccccc......cc....cc",
+   "cccc........................cccccc............cc",
+   "cccc___________________________________.._____cc",
+   "cccc..........................................cc",
+   "cccc..........................................cc",
+   "cccc..........................................cc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "buildings": {
+   "A": "gate"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "fr_ground/3_41.png",
+    "at": [
+     0,
+     0
+    ]
+   },
+   "_signs_in_picture": true,
+   "_buildings_in_picture": true
+  },
+  "signs": [
+   [
+    "POKEMON LEAGUE - FRONT GATE",
+    "Only trainers with all 8 badges may pass. Keep at it!"
+   ]
+  ],
+  "scenes": [
+   {
+    "trigger": "enter",
+    "condition": [
+     "celebi_past_r22"
+    ],
+    "flag": "celebi_r22_seen",
+    "cast": [
+     {
+      "sheet": "hg_heroine.png",
+      "from": [
+       18,
+       14
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Lyra: Where are we...? Ilex Forest is gone! We've been sent somewhere else...",
+       "Lyra: And the radio just said a date from three years ago!",
+       "Lyra: Celebi... Grandpa told me Celebi can travel through time. It brought us back to the past!",
+       "Lyra: Someone's over there. Let's see who!"
+      ]
+     },
+     {
+      "sheet": "hg_gsrivel.png",
+      "from": [
+       9,
+       10
+      ],
+      "to": [
+       9,
+       10
+      ],
+      "face": "l",
+      "stay": true,
+      "look": [
+       8,
+       10
+      ],
+      "lines": [
+       "{rival_name}: You told me you were the best in the world! Are you just going to quit?"
+      ]
+     },
+     {
+      "sheet": "hg_sakaki.png",
+      "from": [
+       7,
+       10
+      ],
+      "to": [
+       7,
+       10
+      ],
+      "face": "r",
+      "stay": true,
+      "concurrent": true,
+      "lines": [
+       "Man: ... A man must accept defeat before he can move on. I will go on alone... for now.",
+       "Man: One day I will build a stronger organization."
+      ]
+     },
+     {
+      "as": 1,
+      "lines": [
+       "{rival_name}: Beaten by a child, after gathering so many! I don't understand you!",
+       "{rival_name}: I'll never be like you - a coward alone and a bully in a crowd. I'll get strong all by myself!"
+      ]
+     },
+     {
+      "as": 2,
+      "lines": [
+       "Man: Many working together make great power. That is an organization.",
+       "Man: I failed to use my people well... But one day you'll see me and my Team Rocket return.",
+       "Man: One day, you will understand."
+      ],
+      "leave_path": [
+       [
+        7,
+        11
+       ],
+       [
+        7,
+        13
+       ],
+       [
+        12,
+        14
+       ],
+       [
+        24,
+        14
+       ],
+       [
+        30,
+        14
+       ]
+      ]
+     },
+     {
+      "as": 1,
+      "lines": [
+       "{rival_name}: ...What are you staring at?"
+      ],
+      "leave_path": [
+       [
+        10,
+        11
+       ],
+       [
+        12,
+        14
+       ],
+       [
+        24,
+        14
+       ],
+       [
+        30,
+        14
+       ]
+      ],
+      "look": "you"
+     },
+     {
+      "as": 0,
+      "lines": [
+       "Lyra: How rude! But did you hear? The revival of Team Rocket... and a child beat them three years ago.",
+       "Lyra: So this really is the past! Oh no - it's happening again! Celebi's Time Travel!"
+      ]
+     }
+    ],
+    "then": "event:celebi_trip_falls"
+   }
+  ],
+  "overheads": [
+   {
+    "kind": "picture",
+    "f": "fr_top/3_41.png",
+    "at": [
+     0,
+     0
+    ],
+    "size": [
+     48,
+     24
+    ]
+   }
+  ],
+  "exits": {
+   ">": "ILEX_FOREST"
+  },
+  "people": [],
+  "title": "Route 22 - three years ago"
  }
 }

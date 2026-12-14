@@ -346,4 +346,95 @@ for _try in range(12):   # (80% accurate: a miss or two is the game's own)
     if not any("missed" in x for x in _ln):
         break
 check(_bt.vol(_me).get("no_escape") or any("escape" in x for x in _ln), f"Shadow Hold: the foe can't get away ({_ln})")
+print("G4) Canon gaps, batch 4: XD's Pyrite Colosseum, Battle Bingo, Miror B.'s spots, the double-battle snag (Jordan's cards 12-13)")
+import json as _j4
+_tm4 = _j4.load(open("assets/data/town_maps.json", encoding="utf-8"))
+
+
+def _ppl(room):
+    return [p if isinstance(p, str) else (p.get("text") if isinstance(p, dict) else "") for p in room.get("people") or []]
+
+
+def _ev(room, text):
+    return next((p for p in room.get("people") or [] if isinstance(p, dict) and p.get("text") == text), None)
+
+
+_arena = _tm4["PYRITE_TOWN"]["rooms"]["arena"]
+_desk = (_ev(_arena, "Pyrite Colosseum desk") or {}).get("event", {}).get("xd_colosseum") or {}
+check(len(_desk.get("rounds") or []) == 4 and all(len(r) == 4 for r in _desk["rounds"]) and _desk.get("open") == "orre_part2"
+      and [p[0] for p in _desk.get("prizes") or []] == ["BRICK-BREAK", "TAUNT", "TORMENT", "ROAR"],
+      f"Pyrite Colosseum: XD's four rounds of four, Part 2, its four TMs ({[len(r) for r in _desk.get('rounds') or []]})")
+_lab = _tm4["REALGAM_TOWER"]["rooms"]
+check("WANDERER MIROR B." in str(_ppl(_arena)).upper() and "WANDERER MIROR B." in str(_ppl(_lab["colosseum"])).upper(),
+      "Miror B. can turn up at Pyrite's Colosseum and Realgam's")
+from src.world import miror_radar as _mr
+check({"PYRITE_TOWN", "REALGAM_TOWER"} <= set(_mr.SPOTS) and all(s in _mr.SPOT_NAMES for s in _mr.SPOTS), "the radar knows both spots")
+_bd = _ev(_lab["realgam"], "Battle Bingo")
+check(bool(_bd) and _bd.get("condition") == "orre_part2" and _bd["event"].get("world") == "battle_bingo",
+      "Battle Bingo's desk in Realgam's lobby, Part 2")
+
+_sq = _tm4["PYRITE_TOWN"]
+_sq_ev = [p for p in _sq.get("people") or [] if isinstance(p, dict) and len((p.get("event") or {}).get("stages") or []) == 2
+          and "orre_dakim_mt_battle" in str(p["event"]["stages"][1].get("requires"))]
+check(len(_sq_ev) == 8, f"the duel square's eight have stronger teams after Dakim ({len(_sq_ev)})")
+_pb = [p for f in _tm4["PYRITE_BUILDING"]["floors"] for p in f.get("people") or [] if isinstance(p, dict) and p.get("text") == "Hunter Doken (again)"]
+check(len(_pb) == 1, "Hunter Doken's rematch in the Pyrite Building")
+_hx = [p for f in _tm4["XD_CIPHER_LAB"]["floors"] for p in f.get("people") or [] if isinstance(p, dict) and p.get("text") == "Hexagon Brothers"]
+check(len(_hx) == 1 and len(_hx[0]["event"]["stages"]) == 6 and _hx[0].get("condition") == "xd_greevil_beaten"
+      and not any(t >= 9000 for s in _hx[0]["event"]["stages"] for t in s["battle"]["team"]),
+      "the Hexagon Brothers' six rematches after Greevil, no Shadows")
+
+from src.world import battle_bingo as _bb
+check(len(_bb.CARDS) == 11 and all(len(c["panels"]) == 16 and sum(isinstance(p, str) for p in c["panels"]) == 3
+                                   and {p for p in c["panels"] if isinstance(p, str)} == {"MB", "EP1", "EP2"} for c in _bb.CARDS),
+      "Battle Bingo: 11 cards, each 13 Pokemon and three ? panels")
+check(all(_ml.info(g, p[1]) for c in _bb.CARDS for p in c["panels"] + [c["start"]] if isinstance(p, tuple)),
+      "every Bingo Pokemon's one move is in the game")
+_st4 = g.story_manager
+_st4.story_flags.pop(_bb.KEY, None)
+for _i in range(11):
+    _st4.story_flags.pop(f"bingo_card_{_i + 1}", None)
+_st4.story_flags.pop("xd_bonsly_home", None)
+check([_bb.is_open(_st4, i) for i in range(11)] == [True] * 3 + [False] * 8, "Novice cards open first")
+_r = _bb.new_run(_st4, 0)
+check(all(_bb.can_pick(_r, p) for p in range(16)), "the first panel can be any")
+_r["done"] = [0]
+check([p for p in range(16) if _bb.can_pick(_r, p)] == [1, 4], "then only next to a cleared one")
+_r["done"] = [0, 1, 2]
+_bb._clear(g, _r, 3, 0)
+check(_r["lines"] == 1 and _r["mons"][0][2] == 3, f"a full row is a line, +1 EP to who finished it ({_r})")
+_r["done"] = list(range(16))
+_r["lines"] = 10
+_m0, _inv0 = _st4.money, _st4.inventory.get("ETHER", 0)
+_bb.payout(g, _r)
+check(_st4.money > _m0 and _st4.inventory.get("ETHER", 0) == _inv0 + 2 and _st4.story_flags.get("bingo_card_1")
+      and _bb.KEY not in _st4.story_flags, "a cleared card pays, gives its item once, and ends")
+for _i in range(3):
+    _st4.story_flags[f"bingo_card_{_i + 1}"] = True
+check(_bb.is_open(_st4, 3) and not _bb.is_open(_st4, 6), "every Novice card cleared opens Regular, not Expert")
+_st4.story_flags["xd_bonsly_home"] = True
+check(_bb.is_open(_st4, 10), "the Bonsly card once Bonsly is home")
+_own = list(_st4.player_team)
+_r = _bb.new_run(_st4, 0)
+_intro = _bb.start_battle(g, _r, 2, 0)
+_b4 = _intro.next_state
+check(len(_st4.player_team) == 1 and _st4.player_team[0].moves == ["OUTRAGE"] and _b4.opponent_team[0].moves == ["SURF"],
+      f"a panel's battle: your one Bingo Pokemon against the panel's, one move each ({_b4.opponent_team[0].moves})")
+_r["mons"][0][2] = 1
+_said = _bb.after_battle(g, _b4, True)
+check(_st4.player_team == _own and 2 in _bb.run(_st4)["done"], f"after it: your own team back, the panel cleared ({_said})")
+_st4.story_flags.pop(_bb.KEY, None)
+
+from src.states.battle_double import DoubleBattleState as _DBS
+_st4.player_team = [_mk(196), _mk(197)]
+_st4.inventory["SNAG_MACHINE"] = 1
+_d4 = _DBS(g, [_mk(9331), _mk(9306)], trainer_class="CIPHER_PEON", trainer_name="Test", area_name="XD_CIPHER_LAB")
+g.change_state(_d4)
+_picked = []
+_d4.__dict__["throw_from_bag_real"] = _d4.throw_from_bag
+_d4.throw_from_bag()
+check(_d4.phase == "TARGET_SELECT" and _d4.__dict__.get("_snag_choosing"), f"two Shadows out in a double: you pick which to snag ({_d4.phase})")
+_d4._target_back()
+check(_d4.phase != "TARGET_SELECT" and not _d4.__dict__.get("_snag_choosing"), "BACK: no snag, back to the menu")
+
 print(f"##### {fails} failures")

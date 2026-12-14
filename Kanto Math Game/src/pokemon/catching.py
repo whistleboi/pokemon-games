@@ -260,6 +260,8 @@ def after_catch(game, pokemon, ball):
     if not pokemon or not ball:
         return
     pokemon.caught_ball = ball
+    from src.pokemon import wild_items   # (the item it held in the wild: kept, and the Bag gets its copy - 12-13)
+    wild_items.on_caught(game, pokemon)
     try:
         from src.world import feats as _feats
         story = game.story_manager

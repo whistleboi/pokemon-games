@@ -348,5 +348,96 @@ check(_fl == [0, 1] and _bar and {tuple(t) for t in _bar[0]["tiles"]} == {(x, y)
 _dex.clear(); _dex.update(_dex0)
 story.story_flags.clear(); story.story_flags.update(_sv); story.inventory.clear(); story.inventory.update(_iv); story.player_team = _team
 
+# ---- G1 rest (12-13): the Battleground as Platinum's (four of the thirteen each day, Barry's 20-entry team), Palmer's figure,
+#      Spiritomb's Hallowed Tower, Pastoria's scarf man, the Foppa trade in the Journal, Byron's Dragon Breath, Solaceon's Day Care
+import datetime as _dt
+from src.world import battleground as _bg, underground as _ug, pastoria as _pa
+_cc = town("SOLACEON_TOWN", "SINNOH_ROUTE_209")._check_menu_condition
+_days = [_bg.picks(_dt.date(2026, 1, 1) + _dt.timedelta(days=d)) for d in range(60)]
+check(all(len(set(p)) == 4 and set(p) <= set(_bg.ALL) for p in _days) and len(_bg.ALL) == 13
+      and len({k for p in _days for k in p}) == 13 and len({tuple(p) for p in _days}) > 30,
+      f"Battleground: four different trainers of the thirteen each day, all thirteen turning up ({len({tuple(p) for p in _days})} different days of 60)")
+_room = _TMJ["SURVIVAL_AREA"]["rooms"]["house_0101"]
+_lists = sorted((p for p in _room["people"] if isinstance(p, list)), key=lambda l: int(l[0]["condition"][1].split(":")[2]))
+_today = _bg.picks()
+check(len(_lists) == 4 and all(len(l) == 13 for l in _lists)
+      and all(sum(_cc(o["condition"][1]) for o in l) == 1 for l in _lists)
+      and [next(o["text"] for o in l if _cc(o["condition"][1])) for l in _lists]
+      == [{"roark": "Roark", "gardenia": "Gardenia", "maylene": "Maylene", "wake": "Crasher Wake", "fantina": "Fantina", "byron": "Byron",
+           "candice": "Candice", "volkner": "Volkner", "cheryl": "Cheryl", "riley": "Riley", "marley": "Marley", "mira": "Mira",
+           "buck": "Buck"}[k] for k in _today],
+      f"Battleground: its four spots each list all thirteen and show exactly today's draw ({_today})")
+_barry = next(p for p in _TMJ["SURVIVAL_AREA"]["people"] if isinstance(p, list) and any(o.get("text") == "Barry" for o in p))
+_fights = [o for o in _barry if o["event"].get("battle")]
+_sv = dict(story.story_flags)
+story.story_flags["hall_of_fame_records"] = [{"region": "SINNOH"}] * 19
+_w19 = [_cc(o["condition"][2]) for o in _fights]
+story.story_flags["hall_of_fame_records"] = [{"region": "SINNOH"}] * 20 + [{"region": "KANTO"}] * 5
+_w20 = [_cc(o["condition"][2]) for o in _fights]
+story.story_flags.clear(); story.story_flags.update(_sv)
+check(len(_fights) == 2 and _w19 == [True, False] and _w20 == [False, True]
+      and max(_fights[0]["event"]["battle"]["levels"]) == 65 and max(_fights[1]["event"]["battle"]["levels"]) == 75,
+      "Survival Area: Barry's weekend team (Lv 65 ace), his stronger one (Lv 75) from the 20th Sinnoh Hall of Fame entry")
+_fa = _TMJ["FIGHT_AREA"]
+_pal = [s for s in _fa["scenes"] if s.get("flag") == "fight_area_palmer_met"]
+_order = [s.get("flag") for s in _fa["scenes"]]
+_won = next(p for p in _fa["people"] if isinstance(p, dict) and p.get("text") == "Barry"
+            and "fight_area_tag_won" in str(p.get("condition")))["event"]["battle"]["dialogue"]["player_won"]
+check(len(_pal) == 1 and _pal[0]["cast"][0]["sheet"] == "pt_towerboss.png"
+      and __import__("os").path.exists("assets/graphics/dungeon/characters/sinnoh/pt_towerboss.png")
+      and _order.index("fight_area_palmer_met") < _order.index("fight_area_buck_met")
+      and not any(l.startswith("Palmer") for l in _won),
+      "Fight Area: Palmer walks out of the Frontier in his own figure after the Multi Battle, before Buck comes")
+_r209 = _TMJ["SINNOH_ROUTE_209"]
+_spots = [(x, y) for y, r in enumerate(_r209["art"]) for x, c in enumerate(r) if c == "N"]
+_tower = dict(zip(_spots, _r209["people"])).get((54, 42))
+_boss = _SP["SINNOH_ROUTE_209"].get("area_boss") or {}
+_sv, _iv = dict(story.story_flags), dict(story.inventory)
+story.inventory.pop("ODD_KEYSTONE", None)
+_shown = lambda: [i for i, o in enumerate(_tower) if all(_cc(c) for c in o["condition"])]
+_a = _shown(); story.inventory["ODD_KEYSTONE"] = 1; _b = _shown(); story.story_flags["hallowed_keystone_set"] = True; _c = _shown()
+_t0 = _cc("world:underground:talks:32"); _ug.talked(story, 32); _t32 = _cc("world:underground:talks:32")
+story.story_flags.clear(); story.story_flags.update(_sv); story.inventory.clear(); story.inventory.update(_iv)
+check(isinstance(_tower, list) and _a == [0] and _b == [1] and _c == [2] and _tower[1]["event"].get("take_item") == {"ODD_KEYSTONE": 1}
+      and _boss.get("id") == 442 and _boss.get("level") == 25 and "world:underground:talks:32" in _boss.get("condition", [])
+      and _r209.get("boss_spot") == [54, 43] and not _t0 and _t32,
+      "Route 209: the Hallowed Tower takes the Odd Keystone; Spiritomb (Lv 25) waits in front once 32 Underground talks are had")
+_trades = next(m for m in _SAD["JOURNAL_MISSIONS"] if m.get("id") == "sinnoh_s_trades")
+check(["SINNOH_ROUTE_226", "sinnoh_trade_foppa"] in _trades["targets"] and "sinnoh_trade_foppa" in _trades["completed_flag"],
+      "Journal: Trading Partners lists the Meister's Foppa trade on Route 226")
+
+class _St:
+    pass
+_st = _St(); _st.game = g
+_said = []
+_sv, _iv, _team = dict(story.story_flags), dict(story.inventory), list(story.player_team)
+_m = mk(417); _m.condition = {"COOL": 120, "BEAUTY": 210, "CUTE": 0, "SMART": 255, "TOUGH": 0}
+story.player_team = [_m]
+for _scarf in ("BLUE_SCARF", "GREEN_SCARF", "RED_SCARF"):
+    story.inventory.pop(_scarf, None)
+for _ in range(3):
+    _pa.event(_st, {"world": "pastoria"}, [], lambda ls: _said.append(list(ls)))
+_inv = {k: story.inventory.get(k, 0) for k in ("BLUE_SCARF", "GREEN_SCARF", "RED_SCARF")}
+story.story_flags.clear(); story.story_flags.update(_sv); story.inventory.clear(); story.inventory.update(_iv); story.player_team = _team
+check(_inv == {"BLUE_SCARF": 1, "GREEN_SCARF": 1, "RED_SCARF": 0} and "not quite worthy" in " ".join(_said[2]),
+      f"Pastoria's scarf man: a scarf for each condition at 200+ (Beauty, Smart), none for Cool at 120 ({_inv})")
+_known = set(__import__("json").load(open("assets/data/moves.json", encoding="utf-8-sig")))
+_bad = set()
+def _mv_walk(o):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if k == "movesets" and isinstance(v, dict):
+                _bad.update(mv for ms in v.values() for mv in (ms or []) if mv not in _known)
+            else:
+                _mv_walk(v)
+    elif isinstance(o, list):
+        for v in o:
+            _mv_walk(v)
+_mv_walk({k: v for k, v in _SP.items() if isinstance(v, dict) and str(v.get("region", "")).upper() == "SINNOH"})
+_bad = sorted(_bad)
+check(not _bad, f"Sinnoh's story trainers know only moves the game has (Byron's Steelix: Dragon Breath) {_bad[:5]}")
+_sol = [o for o in _SP["SOLACEON_TOWN"].get("explore_options", []) if o.get("action") == "DAYCARE" or o.get("target") == "day_care"]
+check(len(_sol) == 1, "Solaceon: one Day Care service; the second person in it talks about Eggs")
+
 g.walk_towns = False
 print(f"##### {fails} failures")
