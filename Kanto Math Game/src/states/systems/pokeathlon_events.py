@@ -29,6 +29,13 @@ RING DROP (60 s, the DS's arena): one Pokemon a team on the ring at once; tap wh
   to jump on whoever's near. A tackle that lands: 1 point, a jump 2, and 10 more if it sends them off the ring; off the ring by
   itself: 10 off. Power pushes, a tired one flies further; Stamina holds out, Jump jumps harder. SWITCH (or S) only at your
   corner. Off the ring or switched, the next comes in at the corner, untouchable a moment. Points: 1.5 a point.
+LAMP JUMP (60 s, the DS's forest): your three jump up into 29 lamps; tap one (or 1 / 2 / 3) to launch it, tap where it should
+  go (Skill: how far it moves about in the air). Each lamp touched puts it out and scores 1 more than the last in that jump (5
+  at most); every 8 s, 25 are lit again. Two of yours bumping: both stunned (a miss; Stamina: back sooner). Each team plays its
+  own field. Points: a point each 3.5.
+DISC CATCH (60 s, the DS's pier): all twelve on the pier; tap one of yours (or 1 / 2 / 3) to jump, tap where it goes. Discs fly
+  in from the far end, faster and more of them later on; one caught in a jump scores the band it's caught over: 1, 2, 3 or 5 the nearer the
+  front. Power shoves, off the pier into the water (a miss), back in 3 s. Points: 30 + 120 x score / (12.5 + score).
 Every event's points stop at 200. The other teams play by the same rules, by their own stars. Team colours as the DS: you
 red, then blue, green, yellow."""
 import math
@@ -776,8 +783,10 @@ class _Field:
                 m["fat"] = max(0.0, m["fat"] - 12 * dt)   # (standing still: it gets its breath back)
 
     def push(self, dt, k_fat):
-        """Two Pokemon too close push apart: the stronger (Power) moves the other more; pushing tires both."""
+        """Two Pokemon too close push apart: the stronger (Power) moves the other more; pushing tires (once a moment, however
+        many it's pushing)."""
         bs = [m for m in self.b if not m["out"]]
+        touched = []
         for i in range(len(bs)):
             for j in range(i + 1, len(bs)):
                 a, c = bs[i], bs[j]
@@ -797,11 +806,14 @@ class _Field:
                 c["x"] += dx / d * lap * wc
                 c["y"] += dy / d * lap * wc
                 for m in (a, c):
-                    s = self.st[m["ti"]][m["mi"]]
-                    m["fat"] += k_fat * (1.3 - 0.1 * s["stamina"]) * dt
-                    if m["fat"] >= 100 and m["faint"] <= 0:
-                        m["faint"], m["fat"] = 2.0, 60.0
-                        self.misses[m["ti"]][m["mi"]] = True
+                    if all(m is not t for t in touched):
+                        touched.append(m)
+        for m in touched:
+            s = self.st[m["ti"]][m["mi"]]
+            m["fat"] += k_fat * (1.3 - 0.1 * s["stamina"]) * dt
+            if m["fat"] >= 100 and m["faint"] <= 0:
+                m["faint"], m["fat"] = 2.0, 60.0
+                self.misses[m["ti"]][m["mi"]] = True
 
     def draw_bodies(self, screen, run, size, extra=None):
         for m in sorted(self.b, key=lambda m: m["y"]):
@@ -821,7 +833,7 @@ class CirclePush(_Field, _Event):
     name, help = "CIRCLE PUSH", "Tap one of yours (or 1, 2, 3), then where it should go. Stay in the circles, push the others out!"
     S, OX, OY = 2.6, 307, 96                        # (the stage picture's scale and place)
     ROUNDS = [(12.0, [1]), (11.0, [2, 3]), (10.0, [2, 3]), (9.0, [2, 3, 5]), (8.0, [3, 5, 5]), (7.0, [3, 5, 5])]
-    SIZE = {1: 120, 2: 76, 3: 62, 5: 46}           # (a circle's radius, by its points)
+    SIZE = {1: 146, 2: 83, 3: 62, 5: 42}           # (a circle's radius, by its points: its own picture's, scaled)
     length = sum(r[0] for r in ROUNDS)
 
     def at(self, x, y):
@@ -897,7 +909,7 @@ class CirclePush(_Field, _Event):
         self.rt += dt
         self.flash = [(x, y, p, w - dt) for x, y, p, w in self.flash if w > dt]
         self.move(dt, self.speed_of)
-        self.push(dt, 7)
+        self.push(dt, 12)
         for m in self.b:
             if not m["out"] and not self.STAGE.collidepoint(m["x"], m["y"]):   # (pushed off: back next round)
                 m["out"] = True
@@ -915,30 +927,43 @@ class CirclePush(_Field, _Event):
     def score_text(self, ti):
         return f"{self.got[ti]} points  -  {self.points[ti]}"
 
+    def _circle(self, p):
+        """The game's own circle for p points, see-through as the DS shows it (made once)."""
+        key = ("circle", p)
+        if key not in _ART:
+            img = art(f"circle_c{p}", self.S)
+            if img is not None:
+                img = img.copy()
+                img.set_alpha(150)
+            _ART[key] = img
+        return _ART[key]
+
     def draw(self, screen, f, run):
-        W = screen.get_width()
-        water = art("circle_water", 1.0)
-        if water is not None:
-            for x in range(0, W, water.get_width()):
-                for y in range(90, 720, water.get_height()):
-                    screen.blit(water, (x, y))
-        stage = art("circle_stage", self.S)
-        if stage is not None:
-            screen.blit(stage, (self.OX, self.OY))
+        for name in ("circle_stage", "circle_rim"):   # (the stage, its red rim on top)
+            img = art(name, self.S)
+            if img is not None:
+                screen.blit(img, (self.OX, self.OY))
         for x, y, r, p in self.circles:
-            pulse = 2 + int(self.t * 3) % 2
-            pygame.draw.circle(screen, (250, 120, 160), (int(x), int(y)), r, pulse + 1)
-            pygame.draw.circle(screen, (255, 230, 240), (int(x), int(y)), r - 6, 1)
-            _blit_c(screen, art(f"circle_digit{p}", 3.0), x, y - r + 4)
+            img = self._circle(p)
+            if img is not None:
+                screen.blit(img, img.get_rect(center=(int(x), int(y))))
+            else:
+                pygame.draw.circle(screen, (250, 120, 160), (int(x), int(y)), r, 3)
+            _blit_c(screen, art(f"circle_pt{p}", 2.4), x, y - r + 10)
 
         def extra(m, x, y):
             if m["faint"] > 0:
-                _blit_c(screen, art("circle_dizzy", 2.5), x, y - 50)
+                _blit_c(screen, art("ring_dizzy", 2.2), x, y - 50)
+            elif m["fat"] >= 60:
+                _blit_c(screen, art(f"circle_sweat{1 + int(self.t * 6) % 3}", 2.0), x, y - 48)
         self.draw_bodies(screen, run, 52, extra)
         for x, y, p, _w in self.flash:
-            _blit_c(screen, art("circle_star", 2.0), x, y)
+            _blit_c(screen, art("circle_sparkle", 2.0), x, y)
             _txt(screen, f"+{p}", f["button"], WHITE, x, y - 10)
-        _txt(screen, f"ROUND {min(self.rnd + 1, 6)} OF 6", f["label"], WHITE, 160, 130)
+        rd = art("circle_round", 3.0)
+        if rd is not None:
+            screen.blit(rd, (60, 116))
+        _blit_c(screen, art(f"circle_round{min(self.rnd + 1, 6)}", 3.0), 280, 164)
         for ti in range(4):
             y = 190 + ti * 80
             _blit_c(screen, art(f"circle_flag{ti + 1}", 3.0), 70, y + 24)
@@ -1533,8 +1558,352 @@ class RingDrop(_Event):
             screen.blit(sw, sw.get_rect(center=self.btn_switch.center))
 
 
+# ---------------------------------------------------------------- Lamp Jump
+class LampJump(_Event):
+    name, help = "LAMP JUMP", "Tap one of yours (or 1, 2, 3) to launch it; tap where it should go. Don't let two bump!"
+    length = 60.0
+    S, OX, OY = 1.6, 435, 100                      # (the forest pictures' scale and place: the statue's on top of the forest)
+    GROUND, G = 362.0, 600.0                       # (field pixels: where they stand; how fast they fall)
+    ROWS = [(40, [128])] + [(70 + 40 * k, [28 + 40 * j for j in range(6)] if k % 2 == 0 else [48 + 40 * j for j in range(5)])
+                            for k in range(5)]   # (29 lamps)
+
+    def __init__(self, run, rng):
+        super().__init__(run, rng)
+        self.LAMPS = [(x, y) for y, xs in self.ROWS for x in xs]
+        self.f = []                                # (every team its own field, as on the DS; yours is drawn)
+        for ti in range(4):
+            lit = set(self.rng.sample(range(len(self.LAMPS)), 25))
+            col = {k: self.rng.choice(("blue", "yellow")) for k in range(len(self.LAMPS))}
+            ms = [{"x": 64.0 + 64 * mi, "y": self.GROUND, "vy": 0.0, "tx": 64.0 + 64 * mi, "air": False, "chain": 0,
+                   "stun": 0.0, "cd": self.rng.uniform(0.2, 1.2)} for mi in range(3)]
+            self.f.append({"lit": lit, "col": col, "m": ms, "score": 0})
+        self.relit = 8.0
+        self.fx = []
+        self.sel = 0
+
+    def at(self, x, y):
+        return self.OX + x * self.S, self.OY + y * self.S
+
+    def launch(self, ti, mi):
+        m = self.f[ti]["m"][mi]
+        if m["air"] or m["stun"] > 0:
+            return
+        h = 140 + 45 * self.st[ti][mi]["jump"]       # (Jump: how high)
+        m["vy"], m["air"], m["chain"] = -math.sqrt(2 * self.G * h), True, 0
+
+    def tap(self, pos):
+        for mi, m in enumerate(self.f[0]["m"]):
+            x, y = self.at(m["x"], m["y"])
+            if math.hypot(pos[0] - x, pos[1] - y + 20) < 30:
+                self.sel = mi
+                return self.launch(0, mi)
+        fx = (pos[0] - self.OX) / self.S
+        if 0 <= fx <= 256:
+            self.f[0]["m"][self.sel]["tx"] = fx
+
+    def key(self, k):
+        if pygame.K_1 <= k <= pygame.K_3:
+            self.sel = k - pygame.K_1
+            self.launch(0, self.sel)
+
+    def autoplay(self):
+        self.auto = True
+
+    def _ai(self, ti, dt):
+        """Each to a column of lamps still lit, well apart from the other two; up when there and clear."""
+        fl = self.f[ti]
+        for mi, m in enumerate(fl["m"]):
+            if m["stun"] > 0:
+                continue
+            lit_x = [self.LAMPS[k][0] for k in fl["lit"]]
+            if m["air"]:
+                above = [x for x in lit_x if abs(x - m["x"]) < 60]
+                if above:
+                    m["tx"] = min(above, key=lambda x: abs(x - m["x"]))
+                continue
+            m["cd"] -= dt
+            others = [o["tx"] for j, o in enumerate(fl["m"]) if j != mi]
+            if m["cd"] <= 0:
+                cols = sorted(set(lit_x), key=lambda x: -sum(1 for y in lit_x if abs(y - x) < 30))
+                good = [x for x in cols if all(abs(x - o) > 50 for o in others)] or cols or [m["x"]]
+                m["tx"] = good[0] if self.rng.random() < 0.7 else self.rng.choice(good[:3])
+                m["cd"] = 99.0
+            near = any(abs(o["x"] - m["x"]) < 34 for j, o in enumerate(fl["m"]) if j != mi)
+            if abs(m["tx"] - m["x"]) < 6 and not near:
+                self.launch(ti, mi)
+                m["cd"] = self.rng.uniform(0.3, 1.0)
+
+    def step(self, dt):
+        super().step(dt)
+        self.fx = [(n, x, y, w - dt) for n, x, y, w in self.fx if w > dt]
+        self.relit -= dt
+        if self.relit <= 0:                       # (every 8 s: 25 of the 29 lit again)
+            self.relit = 8.0
+            for fl in self.f:
+                out = [k for k in range(len(self.LAMPS)) if k not in fl["lit"]]
+                self.rng.shuffle(out)
+                fl["lit"] |= set(out[:max(0, 25 - len(fl["lit"]))])
+        for ti, fl in enumerate(self.f):
+            if ti > 0 or getattr(self, "auto", False):
+                self._ai(ti, dt)
+            for mi, m in enumerate(fl["m"]):
+                if m["stun"] > 0:
+                    m["stun"] -= dt
+                sk = self.st[ti][mi]["skill"]
+                go = (30 + 14 * sk if m["air"] else 80) * dt   # (Skill: how far it can move about in the air)
+                if m["stun"] <= 0 or m["air"]:
+                    d = m["tx"] - m["x"]
+                    m["x"] += max(-go, min(go, d))
+                m["x"] = max(10.0, min(246.0, m["x"]))
+                if m["air"]:
+                    m["vy"] += self.G * dt
+                    m["y"] += m["vy"] * dt
+                    for k in list(fl["lit"]):
+                        lx, ly = self.LAMPS[k]
+                        if math.hypot(lx - m["x"], ly - (m["y"] - 14)) < 15:
+                            fl["lit"].discard(k)
+                            m["chain"] += 1
+                            fl["score"] += min(5, m["chain"])   # (1 + those already touched this jump, 5 at most)
+                            if ti == 0:
+                                self.fx.append((f"lamp_star{min(4, m['chain'])}", *self.at(lx, ly + 10), 0.4))
+                    if m["y"] >= self.GROUND:
+                        m["y"], m["vy"], m["air"] = self.GROUND, 0.0, False
+            ms = fl["m"]
+            for i in range(3):                        # (two of yours bumping: both stunned - a miss)
+                for j in range(i + 1, 3):
+                    a, b = ms[i], ms[j]
+                    if a["stun"] > 0 or b["stun"] > 0:
+                        continue
+                    if math.hypot(a["x"] - b["x"], a["y"] - b["y"]) < 26 and (a["air"] or b["air"]):
+                        for k, m in ((i, a), (j, b)):
+                            m["stun"] = 3.2 - 0.4 * self.st[ti][k]["stamina"]   # (Stamina: back sooner)
+                            m["vy"] = max(m["vy"], 0.0)
+                            self.misses[ti][k] = True
+        if self.t >= self.length:
+            self.points = [min(CAP, int(fl["score"] / 3.5)) for fl in self.f]
+            self.done = True
+
+    def score_text(self, ti):
+        return f"{self.f[ti]['score']} points  -  {self.points[ti]}"
+
+    def draw(self, screen, f, run):
+        top, forest = art("lamp_top", self.S), art("lamp_forest", self.S)
+        if top is not None:
+            screen.blit(top, self.at(0, 0))
+        if forest is not None:
+            screen.blit(forest, self.at(0, 192))
+        # the launch bars along the ground (drawn in code: the file has no screen of them)
+        bars = [(240, 80, 80), (240, 150, 60), (240, 220, 80), (110, 210, 90), (80, 170, 240), (170, 110, 230)]
+        x0, y0 = self.at(0, self.GROUND + 4)
+        w = 256 * self.S / 12
+        for k in range(12):
+            pygame.draw.rect(screen, bars[k % 6], (round(x0 + k * w), round(y0), math.ceil(w), round(14 * self.S)))
+        fl = self.f[0]
+        for k, (lx, ly) in enumerate(self.LAMPS):
+            img = art(f"lamp_lamp_{fl['col'][k]}" if k in fl["lit"] else "lamp_lamp_out", self.S * 1.3)
+            _blit_c(screen, img, *self.at(lx, ly + 6))
+        for mi, m in enumerate(fl["m"]):
+            x, y = self.at(m["x"], m["y"])
+            if not m["air"]:
+                pygame.draw.ellipse(screen, TEAM_COL[0], (x - 20, y - 6, 40, 12), 3)
+            if mi == self.sel:
+                pygame.draw.ellipse(screen, WHITE, (x - 24, y - 8, 48, 16), 2)
+            row = UP if m["air"] and m["vy"] < 0 else DOWN
+            _blit_c(screen, run.walker(0, mi, row, 46, moving=m["air"]), x, y + 4)
+            if m["stun"] > 0:
+                _blit_c(screen, art("lamp_dizzy", 2.0), x, y - 46)
+        for n, x, y, _w in self.fx:
+            _blit_c(screen, art(n, 2.0), x, y)
+        _txt(screen, "POINTS", f["label"], WHITE, 200, 130)
+        for ti in range(4):
+            y = 190 + ti * 80
+            _blit_c(screen, art(f"lamp_flag{ti + 1}", 3.0), 60, y + 24)
+            _txt(screen, run.teams[ti]["name"], f["label"], TEAM_COL[ti], 220, y - 4)
+            _txt(screen, str(self.f[ti]["score"]), f["button"], WHITE, 220, y + 26)
+        _txt(screen, "LAMPS LIT AGAIN", f["label"], WHITE, 1070, 200)
+        _txt(screen, f"{self.relit:.0f} s", f["button"], WHITE, 1070, 240)
+
+
+# ---------------------------------------------------------------- Disc Catch
+class DiscCatch(_Field, _Event):
+    name, help = "DISC CATCH", "Tap one of yours (or 1, 2, 3) to jump; tap where it goes. Catch discs late for more points!"
+    length = 60.0
+    S, OX, OY = 3.3, 240, 104                       # (the pier picture's scale and place)
+    R = 16
+
+    def at(self, x, y):
+        return self.OX + x * self.S, self.OY + y * self.S
+
+    def __init__(self, run, rng):
+        super().__init__(run, rng)
+        a, b = self.at(8, 6), self.at(234, 166)
+        self.PIER = pygame.Rect(round(a[0]), round(a[1]), round(b[0] - a[0]), round(b[1] - a[1]))   # (off this: the water)
+        spots = [[self.at(30 + 56 * ti + 18 * (mi % 2), 40 + 44 * mi) for mi in range(3)] for ti in range(4)]
+        self.bodies_init(spots)
+        for m in self.b:
+            m.update(air=0.0, jcd=0.0, back=0.0)
+        self.discs = []
+        self.next_disc = 1.0
+        self.got = [0, 0, 0, 0]
+        self.fx = []
+
+    def zone(self, x, y):
+        """Points for a catch here: the pier's stepped bands, 1 at the far end to 5 at the front."""
+        fx, fy = (x - self.OX) / self.S, (y - self.OY) / self.S
+        edge = 20 if abs(fx - 121) > 70 else 0      # (the bands step up at the sides)
+        if fy < 63 - edge:
+            return 1
+        if fy < 112 - edge:
+            return 2
+        if fy < 150 - edge / 2:
+            return 3
+        return 5
+
+    def _throw(self):
+        """A disc from the far end, over the pier towards the water at the front: slow at first, quicker and more later."""
+        k = self.t / self.length
+        x0 = self.rng.uniform(20, 222)
+        x1 = min(230.0, max(12.0, x0 + self.rng.uniform(-80, 80)))
+        sx, sy = self.at(x0, -10)
+        ex, ey = self.at(x1, 200)
+        v = (60 + 70 * k * self.rng.uniform(0.6, 1.2)) * self.S
+        d = math.hypot(ex - sx, ey - sy)
+        self.discs.append({"x": sx, "y": sy, "vx": (ex - sx) / d * v, "vy": (ey - sy) / d * v})
+
+    def jump(self, m):
+        if m["air"] <= 0 and m["jcd"] <= 0 and m["faint"] <= 0 and not m["out"]:
+            m["air"] = 0.3 + 0.06 * self.st[m["ti"]][m["mi"]]["jump"]   # (Jump: how long it's up)
+            m["jcd"] = m["air"] + 0.25
+
+    def tap(self, pos):
+        for k in range(3):
+            m = self.mine(k)
+            if not m["out"] and math.hypot(pos[0] - m["x"], pos[1] - m["y"] + 20) < 30:
+                self.sel = k
+                return self.jump(m)
+        self.pick_or_send(pos)
+
+    def key(self, k):
+        if pygame.K_1 <= k <= pygame.K_3:
+            self.sel = k - pygame.K_1
+            self.jump(self.mine(self.sel))
+
+    def speed_of(self, m):
+        v = 90 + 18 * self.st[m["ti"]][m["mi"]]["speed"]
+        return v * (0.4 if m["air"] > 0 else 1.0)
+
+    def autoplay(self):
+        self.auto = True
+
+    def _ai(self, m):
+        """Get under a disc's path - the nearest one it can reach, a little further along - and jump as it comes."""
+        best = None
+        for dk in self.discs:
+            for ahead in (0.5, 0.9, 1.3):
+                px, py = dk["x"] + dk["vx"] * ahead, dk["y"] + dk["vy"] * ahead
+                if not self.PIER.inflate(-30, -30).collidepoint(px, py):
+                    continue
+                need = math.hypot(px - m["x"], py - m["y"]) / self.speed_of(m)
+                if need < ahead:
+                    score = self.zone(px, py) - need
+                    if best is None or score > best[0]:
+                        best = (score, px, py)
+        if best:
+            m["tx"], m["ty"] = best[1], best[2]
+        for dk in self.discs:
+            if math.hypot(dk["x"] - m["x"], dk["y"] - (m["y"] - 20)) < 40 and self.rng.random() < 0.6:
+                self.jump(m)
+
+    def step(self, dt):
+        super().step(dt)
+        self.fx = [(n, x, y, w - dt) for n, x, y, w in self.fx if w > dt]
+        self.next_disc -= dt
+        if self.next_disc <= 0:                    # (later on, more at once)
+            for _ in range(1 + (self.rng.random() < self.t / self.length * 0.8)):
+                self._throw()
+            self.next_disc = self.rng.uniform(1.6, 2.6) - self.t / self.length
+        for m in self.b:
+            m["air"] = max(0.0, m["air"] - dt)
+            m["jcd"] = max(0.0, m["jcd"] - dt)
+            if m["out"]:
+                m["back"] -= dt
+                if m["back"] <= 0:                 # (back on the pier, at its own spot)
+                    m["out"] = False
+                    m["x"], m["y"] = m["home"]
+                    m["tx"], m["ty"] = m["home"]
+            elif m["ti"] > 0 or getattr(self, "auto", False):
+                self._ai(m)
+        self.move(dt, self.speed_of)
+        self.push(dt, 0)
+        for m in self.b:
+            if not m["out"] and not self.PIER.collidepoint(m["x"], m["y"]):   # (in the water: back in a moment - a miss)
+                m["out"], m["back"] = True, 3.0
+                self.misses[m["ti"]][m["mi"]] = True
+                self.fx.append(("disc_splash", m["x"], m["y"], 0.5))
+        keep = []
+        for dk in self.discs:
+            dk["x"] += dk["vx"] * dt
+            dk["y"] += dk["vy"] * dt
+            caught = None
+            for m in self.b:
+                if m["air"] > 0 and not m["out"] and math.hypot(dk["x"] - m["x"], dk["y"] - (m["y"] - 20)) < 30:
+                    caught = m
+                    break
+            if caught:
+                p = self.zone(caught["x"], caught["y"])   # (the band it's standing in)
+                self.got[caught["ti"]] += p
+                self.fx.append(("disc_stars", dk["x"], dk["y"], 0.4))
+                self.fx.append((f"+{p}", dk["x"], dk["y"] - 40, 0.6))
+            elif dk["y"] < self.PIER.bottom + 80:
+                keep.append(dk)
+        self.discs = keep
+        if self.t >= self.length:
+            self.points = [min(CAP, int(30 + 120 * g / (12.5 + g))) for g in self.got]
+            self.done = True
+
+    def score_text(self, ti):
+        return f"{self.got[ti]} points  -  {self.points[ti]}"
+
+    def draw(self, screen, f, run):
+        W = screen.get_width()
+        water = art("disc_water", 1.6)
+        if water is not None:
+            for x in range(0, W, water.get_width()):
+                for y in range(90, 720, water.get_height()):
+                    screen.blit(water, (x, y))
+        pier = art("disc_pier", self.S)
+        if pier is not None:
+            screen.blit(pier, (self.OX, self.OY))
+        for dk in self.discs:   # (its shadow on the pier, the disc above)
+            _blit_c(screen, art("disc_small_shadow", 2.0), dk["x"], dk["y"] + 56)
+        def extra(m, x, y):
+            if m["faint"] > 0:
+                _blit_c(screen, art("disc_dizzy", 2.5), x, y - 50)
+        lifted = []
+        for m in self.b:   # (up in the air while it jumps)
+            if m["air"] > 0:
+                lifted.append((m, m["y"]))
+                m["y"] -= 18
+        self.draw_bodies(screen, run, 48, extra)
+        for m, y in lifted:
+            m["y"] = y
+        for dk in self.discs:
+            _blit_c(screen, art("disc_disc", 2.2), dk["x"], dk["y"] + 10)
+        for n, x, y, _w in self.fx:
+            if n.startswith("+"):
+                _txt(screen, n, f["button"], WHITE, x, y)
+            else:
+                _blit_c(screen, art(n, 2.0), x, y)
+        for ti in range(4):
+            y = 190 + ti * 80
+            _blit_c(screen, art(f"disc_flag{ti + 1}", 3.0), 40, y + 24)
+            _txt(screen, run.teams[ti]["name"], f["label"], TEAM_COL[ti], 130, y - 4)
+            _txt(screen, str(self.got[ti]), f["button"], WHITE, 130, y + 26)
+
+
 EVENTS = {"hurdle": HurdleDash, "pennant": PennantCapture, "relay": RelayRun, "block": BlockSmash, "circle": CirclePush,
-          "goal": GoalRoll, "snow": SnowThrow, "ring": RingDrop}
+          "goal": GoalRoll, "snow": SnowThrow, "ring": RingDrop,
+          "lamp": LampJump, "disc": DiscCatch}
 
 
 # ---------------------------------------------------------------- a course
