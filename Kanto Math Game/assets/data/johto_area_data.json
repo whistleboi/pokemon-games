@@ -67,6 +67,7 @@
     "2056": { "id": 128, "form": "paldean", "name": "Paldean Tauros - Blaze", "types": ["FIRE", "FIGHTING"] },
     "2057": { "id": 128, "form": "paldean", "name": "Paldean Tauros - Combat", "types": ["FIGHTING"] },
     "2058": { "id": 194, "form": "paldean", "name": "Paldean Wooper", "types": ["POISON", "GROUND"] },
+    "2060": { "id": 172, "form": "spiky", "name": "Spiky-eared Pichu", "types": ["ELECTRIC"] },
     "3025": { "id": 201, "form": "normal", "name": "NOWN", "types": ["PSYCHIC"] }
   },
 
