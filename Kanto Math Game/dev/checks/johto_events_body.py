@@ -112,7 +112,7 @@ meet(t, "Kirk", picks=[True, True])
 sh = next((p for p in story.player_team if p.id == 213), None)
 check(won("got_shuckie") and sh is not None and getattr(sh, "held_item", None) == "BERRY_JUICE", f"Shuckie joins, holding Berry Juice ({sh and sh.held_item})")
 
-print("4) The Week Siblings: each on their own day, an item once (HGSS; no ribbons, agreed 11-15)")
+print("4) The Week Siblings: each on their own day, an item once (HGSS; their Ribbons: part 20)")
 for day, area, came, who in (("mon", "JOHTO_ROUTE_40", "OLIVINE_CITY", "Monica"), ("tue", "JOHTO_ROUTE_29", "NEW_BARK_TOWN", "Tuscany"),
                              ("wed", "LAKE_OF_RAGE", "JOHTO_ROUTE_43", "Wesley"), ("thu", "JOHTO_ROUTE_36", "VIOLET_CITY", "Arthur"),
                              ("fri", "JOHTO_ROUTE_32", "VIOLET_CITY", "Frieda"), ("sat", "BLACKTHORN_CITY", "JOHTO_ROUTE_45", "Santos"),
@@ -700,6 +700,59 @@ _ol = town("OLIVINE_CITY", None, room="harbor_2")
 check("Sabrina" not in [o.get("text") for o in _ol._people().values()], "...once she's in your phone, she's gone from the dock")
 story.story_flags.pop(story.champion_flag("KANTO"), None); story.story_flags.pop("kanto_phone_SABRINA", None)
 story.badges["KANTO"] = _kb0
+
+
+print("20) Johto's Ribbons (12-14, HGSS): the Week siblings' day Ribbons once you've met all seven, Blackthorn's Effort Ribbon, Red's Legend Ribbon")
+from src.world import johto_ribbons as _jr
+from src.pokemon.contest import ribbon_label as _rl
+johto(badges=8)
+team(25, 158, level=50)
+for _f in _jr.SIBLING_FLAGS:
+    story.story_flags.pop(_f, None)
+for _r in ("ALERT", "SHOCK"):
+    story.story_flags.pop(f"johto_ribbon_day_{_r}", None)
+on_day("mon")
+st = place("JOHTO_ROUTE_40", "OLIVINE_CITY")
+meet(st, "Monica", picks=[True])
+meet(place("JOHTO_ROUTE_40", "OLIVINE_CITY"), "Monica", picks=[True])
+_lead = story.player_team[0]
+check(story.story_flags.get("got_sharp_beak_johto_route_40") and not _lead.ribbons, f"before meeting all seven: Monica's gift, no Ribbon yet ({_lead.ribbons})")
+for _f in _jr.SIBLING_FLAGS:
+    story.story_flags[_f] = True
+said.clear()
+meet(place("JOHTO_ROUTE_40", "OLIVINE_CITY"), "Monica", picks=[True])
+check(_lead.ribbons == ["ALERT"] and any("put on the Alert Ribbon" in str(l) for l in said), f"all seven met: Monday's Monica puts the Alert Ribbon on the lead ({_lead.ribbons}, {said[-1:]})")
+story.player_team[0], story.player_team[1] = story.player_team[1], story.player_team[0]
+meet(place("JOHTO_ROUTE_40", "OLIVINE_CITY"), "Monica", picks=[True])
+check(not story.player_team[0].ribbons, f"...one a day: the next Pokemon gets none today ({story.player_team[0].ribbons})")
+on_day("tue")
+meet(place("JOHTO_ROUTE_29", "NEW_BARK_TOWN"), "Tuscany", picks=[True])
+check(story.player_team[0].ribbons == ["SHOCK"], f"...and Tuesday's Tuscany gives the Shock Ribbon ({story.player_team[0].ribbons})")
+_dt.date = _real_date
+print("   (Blackthorn's east house)")
+team(149, level=60)
+_lead = story.player_team[0]; _lead.ribbons = []
+_lead.evs = {"hp": 252, "attack": 252, "defense": 6, "special-attack": 0, "special-defense": 0, "speed": 0}
+said.clear()
+_bh = town("BLACKTHORN_CITY", None, room="dodriotrade")
+_el = [s for s, o in _bh._people().items() if o.get("text") == "Effort lady"]
+meet(_bh, "Effort lady")
+check(_el == [(8, 5)] and _lead.ribbons == ["EFFORT"], f"the woman where SoulSilver has her ({_el}) gives a lead at 510 effort points the Effort Ribbon ({_lead.ribbons})")
+_lead.ribbons = []; _lead.evs = {"hp": 252, "attack": 255, "speed": 2}
+said.clear()
+meet(town("BLACKTHORN_CITY", None, room="dodriotrade"), "Effort lady")
+check(not _lead.ribbons and any("almost there" in str(l) for l in said), f"...at 509 she says it's nearly there ({said[-1:]})")
+print("   (Red, Mt. Silver)")
+from src.states.overworld import common as _cm
+_red = next(o["event"] for o in g.loader.area_data["STORY_PROGRESSION"]["MT_SILVER"]["route_menu"] if (o.get("event") or {}).get("flag") == "defeated_red")
+team(25, 6, level=90)
+_it = _cm._start_event_battle(g, "MT_SILVER", _red["battle"], "defeated_red")
+_b = _it.next_state
+_b.player_won = True
+g.change_state(_b); _b.exit_battle()
+check(_rl("LEGEND") == "Legend Ribbon" and all(p.ribbons == ["LEGEND"] for p in story.player_team),
+      f"beating Red puts the Legend Ribbon on every Pokemon on the team ({[p.ribbons for p in story.player_team]})")
+story.story_flags.pop("defeated_red", None)
 
 
 # (pictures to look at: the Bell Tower's Suicune, Ilex's Farfetch'd)

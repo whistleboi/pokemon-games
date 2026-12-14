@@ -16940,6 +16940,15 @@
     "BLACKTHORN_CITY:Trader": {
       "sheet": "hg_gsgirl1.png"
     },
+    "RADIO_TOWER:Felicity": {
+      "sheet": "hg_gswoman6.png"
+    },
+    "VIOLET_CITY:Shard trader": {
+      "sheet": "hg_juggrer.png"
+    },
+    "BLACKTHORN_CITY:Effort lady": {
+      "sheet": "hg_gswoman1.png"
+    },
     "BLACKTHORN_CITY:Shop": {
       "sheet": "hg_shopm1.png"
     },

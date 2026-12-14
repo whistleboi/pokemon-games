@@ -443,7 +443,7 @@ check(_gate, "...the contest helper in the Route 35 gate signs you up for the Bu
 check("ss_ground/D22R0101" in __import__("json").dumps(_tm["BUG_CONTEST"]),
       "...the contest runs in the park itself (SoulSilver's picture of it)")
 _r37 = {p.get("text"): p for p in _ppl("JOHTO_ROUTE_37")}
-check(_r37.get("Sunny", {}).get("condition") == "weekday:sun" and (_r37["Sunny"].get("event") or {}).get("gift_item", {}).get("MAGNET"),
+check(_r37.get("Sunny", {}).get("condition") == "weekday:sun" and ((_r37["Sunny"].get("event") or {}).get("stages") or [_r37["Sunny"].get("event") or {}])[0].get("gift_item", {}).get("MAGNET"),
       "Route 37: Sunny, on Sundays, gives a Magnet")
 check(sum("APRICORN TREE" in t for t in _r37) == 3, "...and its three Apricorn trees (Red, Blue, Black)")
 _dw = [o for o in _area["ECRUTEAK_CITY"]["explore_options"] if o.get("door") == "dowsing" and (o.get("event") or {}).get("gift_item", {}).get("ITEMFINDER")]
@@ -531,7 +531,7 @@ check(_sh is not None and getattr(_sh, "held_item", None) == "BERRY_JUICE", "...
 story.player_team = _had_team
 check(any(sc.get("flag") == "johto_suicune_cianwood" for sc in _tm["CIANWOOD_CITY"].get("scenes", [])), "...Suicune by the north rocks, then gone across the sea")
 _r40 = {p.get("text"): p for p in _ppl("JOHTO_ROUTE_40")}
-check(_r40.get("Monica", {}).get("condition") == "weekday:mon" and (_r40["Monica"].get("event") or {}).get("gift_item", {}).get("SHARP_BEAK"),
+check(_r40.get("Monica", {}).get("condition") == "weekday:mon" and ((_r40["Monica"].get("event") or {}).get("stages") or [_r40["Monica"].get("event") or {}])[0].get("gift_item", {}).get("SHARP_BEAK"),
       "Route 40: Monica, on Mondays, gives a Sharp Beak")
 check("Swimmer Kirk" in _tm["JOHTO_ROUTE_41"].get("trainer_spots", []) and len(_tm["JOHTO_ROUTE_41"]["trainer_spots"]) == 11,
       "Route 41: SoulSilver's swimmers, and our own Swimmer Kirk still out on the water")
@@ -597,7 +597,7 @@ if "Bug Catcher Don" in _figs and "Venonat" in _figs:
           f"...a contestant's Pokemon follows, then rests at their side - never in front ({_was} -> {_to}; Venonat at {_fo.pos}, Don at {_lp} facing {_lf})")
 # ---- N11: Lake of Rage, Route 43 (HGSS)
 _lr = {p.get("text"): p for p in _ppl("LAKE_OF_RAGE")}
-check(_lr.get("Wesley", {}).get("condition") == "weekday:wed" and (_lr["Wesley"].get("event") or {}).get("gift_item", {}).get("BLACK_BELT"),
+check(_lr.get("Wesley", {}).get("condition") == "weekday:wed" and ((_lr["Wesley"].get("event") or {}).get("stages") or [_lr["Wesley"].get("event") or {}])[0].get("gift_item", {}).get("BLACK_BELT"),
       "Lake of Rage: Wesley, on Wednesdays, gives a Black Belt")
 check({"hiddenpower", "magikarphouse"} <= set(_tm["LAKE_OF_RAGE"].get("rooms", {})), "...the hermit's house (Hidden Power) and the Fishing Guru's are open")
 _r43 = {p.get("text"): p for p in _ppl("JOHTO_ROUTE_43")}
@@ -682,7 +682,7 @@ _hmw = [o for o in _area["ICE_PATH"]["route_menu"] if (o.get("event") or {}).get
 check(_hmw and _hms.HM_BY_BADGE["JOHTO"].get("RISING") is None and _hms.USE_BADGE["JOHTO"].get("HM_WATERFALL") == "RISING",
       "Ice Path: HM Waterfall lies in an icy corner (usable with the Rising Badge, no longer given by it)")
 _bt = {p.get("text"): p for p in _ppl("BLACKTHORN_CITY")}
-check(_bt.get("Santos", {}).get("condition") == "weekday:sat" and (_bt["Santos"].get("event") or {}).get("gift_item", {}).get("SOFT_SAND"),
+check(_bt.get("Santos", {}).get("condition") == "weekday:sat" and ((_bt["Santos"].get("event") or {}).get("stages") or [_bt["Santos"].get("event") or {}])[0].get("gift_item", {}).get("SOFT_SAND"),
       "Blackthorn: Santos, on Saturdays, gives Soft Sand")
 _bo = _area["BLACKTHORN_CITY"]["explore_options"]
 check(any((o.get("event") or {}).get("trade", {}).get("give") == 85 for o in _bo) and {"dratinihouse", "dodriotrade", "movehouse"} <= set(_tm["BLACKTHORN_CITY"].get("rooms", {})),

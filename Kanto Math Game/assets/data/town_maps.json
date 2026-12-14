@@ -54027,24 +54027,37 @@
     "action": "EVENT",
     "condition": "weekday:tue",
     "event": {
-     "lines": [
-      "I'm Tuscany, and Tuesday is my day! Have we met before? I don't think so.",
-      "Tuscany: You've got a Badge! Then this TwistedSpoon is for you.",
-      "A Pokemon holding it hits harder with Psychic-type moves."
+     "stages": [
+      {
+       "lines": [
+        "I'm Tuscany, and Tuesday is my day! Have we met before? I don't think so.",
+        "Tuscany: You've got a Badge! Then this TwistedSpoon is for you.",
+        "A Pokemon holding it hits harder with Psychic-type moves."
+       ],
+       "gift_item": {
+        "TWISTED_SPOON": 1
+       },
+       "flag": "got_twisted_spoon_johto_route_29",
+       "done": [
+        "Tuscany: Have you met my brothers and sisters? We each come out on our own day of the week."
+       ],
+       "requires": [
+        "has_badge:ZEPHYR"
+       ],
+       "fail": [
+        "Tuscany: You don't have a Gym Badge yet? Come back on a Tuesday once you've earned one!"
+       ],
+       "ready": []
+      }
      ],
-     "gift_item": {
-      "TWISTED_SPOON": 1
-     },
-     "flag": "got_twisted_spoon_johto_route_29",
-     "done": [
-      "Tuscany: Have you met my brothers and sisters? We each come out on our own day of the week."
-     ],
-     "requires": [
-      "has_badge:ZEPHYR"
-     ],
-     "fail": [
-      "Tuscany: You don't have a Gym Badge yet? Come back on a Tuesday once you've earned one!"
-     ]
+     "then": {
+      "world": "johto_ribbons",
+      "sibling": "SHOCK",
+      "who": "Tuscany",
+      "lines": [
+       "Tuscany: Have you met my brothers and sisters? We each come out on our own day of the week."
+      ]
+     }
     },
     "color": "GOLD"
    },
@@ -57848,18 +57861,31 @@
     "action": "EVENT",
     "condition": "weekday:fri",
     "event": {
-     "lines": [
-      "I'm Frieda! Friday is the day you'll find me here. Isn't today wonderful?",
-      "Frieda: Since we've met on my day, take this Poison Barb!",
-      "A Pokemon holding it hits harder with Poison-type moves."
+     "stages": [
+      {
+       "lines": [
+        "I'm Frieda! Friday is the day you'll find me here. Isn't today wonderful?",
+        "Frieda: Since we've met on my day, take this Poison Barb!",
+        "A Pokemon holding it hits harder with Poison-type moves."
+       ],
+       "gift_item": {
+        "POISON_BARB": 1
+       },
+       "flag": "got_poison_barb_johto_route_32",
+       "done": [
+        "Frieda: My brothers and sisters are out on their own days of the week. Say hi if you see them!"
+       ],
+       "ready": []
+      }
      ],
-     "gift_item": {
-      "POISON_BARB": 1
-     },
-     "flag": "got_poison_barb_johto_route_32",
-     "done": [
-      "Frieda: My brothers and sisters are out on their own days of the week. Say hi if you see them!"
-     ]
+     "then": {
+      "world": "johto_ribbons",
+      "sibling": "RELAX",
+      "who": "Frieda",
+      "lines": [
+       "Frieda: My brothers and sisters are out on their own days of the week. Say hi if you see them!"
+      ]
+     }
     },
     "color": "GOLD"
    },
@@ -68176,17 +68202,30 @@
     "action": "EVENT",
     "condition": "weekday:thu",
     "event": {
-     "lines": [
-      "I'm Arthur, and Thursday is my day! Pleased to meet you.",
-      "Arthur: Here, a Hard Stone. A Pokemon holding it hits harder with Rock-type moves."
+     "stages": [
+      {
+       "lines": [
+        "I'm Arthur, and Thursday is my day! Pleased to meet you.",
+        "Arthur: Here, a Hard Stone. A Pokemon holding it hits harder with Rock-type moves."
+       ],
+       "gift_item": {
+        "HARD_STONE": 1
+       },
+       "flag": "got_hard_stone_johto_route_36",
+       "done": [
+        "Arthur: My brothers and sisters each come out on their own day of the week. Have you met them all?"
+       ],
+       "ready": []
+      }
      ],
-     "gift_item": {
-      "HARD_STONE": 1
-     },
-     "flag": "got_hard_stone_johto_route_36",
-     "done": [
-      "Arthur: My brothers and sisters each come out on their own day of the week. Have you met them all?"
-     ]
+     "then": {
+      "world": "johto_ribbons",
+      "sibling": "CARELESS",
+      "who": "Arthur",
+      "lines": [
+       "Arthur: My brothers and sisters each come out on their own day of the week. Have you met them all?"
+      ]
+     }
     },
     "color": "GOLD"
    },
@@ -68379,17 +68418,30 @@
     "action": "EVENT",
     "condition": "weekday:sun",
     "event": {
-     "lines": [
-      "I'm Sunny, and it's Sunday, my day! My sisters and brothers each have a day of their own.",
-      "Sunny: Take a Magnet! A Pokemon holding it hits harder with Electric-type moves."
+     "stages": [
+      {
+       "lines": [
+        "I'm Sunny, and it's Sunday, my day! My sisters and brothers each have a day of their own.",
+        "Sunny: Take a Magnet! A Pokemon holding it hits harder with Electric-type moves."
+       ],
+       "gift_item": {
+        "MAGNET": 1
+       },
+       "flag": "got_magnet_johto_route_37",
+       "done": [
+        "Sunny: Have you met Monica? She's my big sister. Monday's her day!"
+       ],
+       "ready": []
+      }
      ],
-     "gift_item": {
-      "MAGNET": 1
-     },
-     "flag": "got_magnet_johto_route_37",
-     "done": [
-      "Sunny: Have you met Monica? She's my big sister. Monday's her day!"
-     ]
+     "then": {
+      "world": "johto_ribbons",
+      "sibling": "SMILE",
+      "who": "Sunny",
+      "lines": [
+       "Sunny: Have you met Monica? She's my big sister. Monday's her day!"
+      ]
+     }
     },
     "color": "GOLD"
    },
@@ -79075,7 +79127,7 @@
      "cc.......cccccc...c.1..cc",
      "cc........ccccc.....1..cc",
      "cc...cc.c.ccccc........cc",
-     "cc....cc..c.Nc....c....cc",
+     "cc....cc..c..c....c....cc",
      "cc.cccccc..b.....ccccc.cc",
      "cc.ccccccb.b....cccccc.cc",
      "cc.cccc.ccccccccc.cccc.cc",
@@ -79132,8 +79184,7 @@
         "..."
        ]
       }
-     },
-     "ENCOUNTER SUICUNE"
+     }
     ],
     "hidden": {
      "12,20": "REVIVE",
@@ -79194,7 +79245,6 @@
   ],
   "figure_floors": {
    "Firebreather Ned": 0,
-   "ENCOUNTER SUICUNE": 1,
    "ANTIDOTE": 0,
    "HYPER POTION": 0,
    "Firebreather Richard": 0,
@@ -82809,17 +82859,30 @@
     "action": "EVENT",
     "condition": "weekday:mon",
     "event": {
-     "lines": [
-      "Glad to meet you! I'm Monica, and Monday's my day!",
-      "Monica: Here, a Sharp Beak! A Pokemon holding it hits harder with Flying-type moves."
+     "stages": [
+      {
+       "lines": [
+        "Glad to meet you! I'm Monica, and Monday's my day!",
+        "Monica: Here, a Sharp Beak! A Pokemon holding it hits harder with Flying-type moves."
+       ],
+       "gift_item": {
+        "SHARP_BEAK": 1
+       },
+       "flag": "got_sharp_beak_johto_route_40",
+       "done": [
+        "Monica: My brothers and sisters are all over Johto, each on their own day. Have you met them all?"
+       ],
+       "ready": []
+      }
      ],
-     "gift_item": {
-      "SHARP_BEAK": 1
-     },
-     "flag": "got_sharp_beak_johto_route_40",
-     "done": [
-      "Monica: My brothers and sisters are all over Johto, each on their own day. Have you met them all?"
-     ]
+     "then": {
+      "world": "johto_ribbons",
+      "sibling": "ALERT",
+      "who": "Monica",
+      "lines": [
+       "Monica: My brothers and sisters are all over Johto, each on their own day. Have you met them all?"
+      ]
+     }
     },
     "color": "GOLD"
    },
@@ -89878,17 +89941,30 @@
     "action": "EVENT",
     "condition": "weekday:wed",
     "event": {
-     "lines": [
-      "Glad to meet you! I'm Wesley, and Wednesday's my day!",
-      "Wesley: Take this Black Belt! A Pokemon holding it hits harder with Fighting-type moves."
+     "stages": [
+      {
+       "lines": [
+        "Glad to meet you! I'm Wesley, and Wednesday's my day!",
+        "Wesley: Take this Black Belt! A Pokemon holding it hits harder with Fighting-type moves."
+       ],
+       "gift_item": {
+        "BLACK_BELT": 1
+       },
+       "flag": "got_black_belt_lake_of_rage",
+       "done": [
+        "Wesley: Have you met my brothers and sisters? Each of us comes out on our own day of the week."
+       ],
+       "ready": []
+      }
      ],
-     "gift_item": {
-      "BLACK_BELT": 1
-     },
-     "flag": "got_black_belt_lake_of_rage",
-     "done": [
-      "Wesley: Have you met my brothers and sisters? Each of us comes out on our own day of the week."
-     ]
+     "then": {
+      "world": "johto_ribbons",
+      "sibling": "DOWNCAST",
+      "who": "Wesley",
+      "lines": [
+       "Wesley: Have you met my brothers and sisters? Each of us comes out on our own day of the week."
+      ]
+     }
     },
     "color": "GOLD"
    },
@@ -92648,17 +92724,30 @@
     "action": "EVENT",
     "condition": "weekday:sat",
     "event": {
-     "lines": [
-      "...Saturday's my day... I'm Santos...",
-      "Santos: ...Here. Soft Sand. A Pokemon holding it hits harder with Ground-type moves..."
+     "stages": [
+      {
+       "lines": [
+        "...Saturday's my day... I'm Santos...",
+        "Santos: ...Here. Soft Sand. A Pokemon holding it hits harder with Ground-type moves..."
+       ],
+       "gift_item": {
+        "SOFT_SAND": 1
+       },
+       "flag": "got_soft_sand_blackthorn_city",
+       "done": [
+        "Santos: ...See you next Saturday..."
+       ],
+       "ready": []
+      }
      ],
-     "gift_item": {
-      "SOFT_SAND": 1
-     },
-     "flag": "got_soft_sand_blackthorn_city",
-     "done": [
-      "Santos: ...See you next Saturday..."
-     ]
+     "then": {
+      "world": "johto_ribbons",
+      "sibling": "SNOOZE",
+      "who": "Santos",
+      "lines": [
+       "Santos: ...See you next Saturday..."
+      ]
+     }
     },
     "color": "GOLD"
    },
@@ -95486,7 +95575,7 @@
      "ccccccccccc",
      "cmmm....mmc",
      "c.........c",
-     "c....Nmm..c",
+     "c....NmmN.c",
      "c.....mm..c",
      "c.........c",
      "c...v.....c",
@@ -95578,7 +95667,18 @@
      "_signs_in_picture": true
     },
     "people": [
-     "Trader"
+     "Trader",
+     {
+      "text": "Effort lady",
+      "action": "EVENT",
+      "event": {
+       "world": "johto_ribbons",
+       "effort": true,
+       "lines": [
+        "..."
+       ]
+      }
+     }
     ],
     "overheads": [
      {
