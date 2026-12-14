@@ -29,10 +29,10 @@ KINDS = {   # kind: (shop name, the dream, goods by shop rank: rank 1 first, eac
     "antique": ("Antique Shop", "I want to collect rare things and surprise everyone!",   # (goods: ANTIQUE below - these only for the old Mart list)
                 ["RED_SHARD", "BLUE_SHARD", "YELLOW_SHARD", "GREEN_SHARD", "FIRE_STONE", "WATER_STONE", "THUNDER_STONE",
                  "LEAF_STONE", "MOON_STONE", "SUN_STONE"]),
-    "raffle": ("Raffle Shop", "I want to run a raffle where anyone can win something great!",
+    "raffle": ("Raffle Shop", "I want to run a raffle where anyone can win something great!",   # (sells nothing: RAFFLE)
                ["POKE_BALLS", "GREAT_BALL", "NET_BALL", "DUSK_BALL", "QUICK_BALL", "TIMER_BALL", "HEAL_BALL", "ULTRA_BALL",
                 "REPEAT_BALL", "LUXURY_BALL"]),
-    "salon": ("Beauty Salon", "I want to groom Pokemon until they shine!",
+    "salon": ("Beauty Salon", "I want to groom Pokemon until they shine!",   # (sells nothing: SALON)
               ["SHOAL_SALT", "SHOAL_SHELL", "HEART_SCALE", "PEARL", "BIG_PEARL", "STARDUST", "STAR_PIECE", "NUGGET",
                "PEARL_STRING", "COMET_SHARD"]),
     "nursery": ("Nursery", "I want to look after Eggs and help them hatch!",
@@ -63,6 +63,59 @@ ANTIQUE = [(1, "Chunk C Rank", 500, _CHUNK), (3, "Chunk B Rank", 750, _CHUNK), (
            (3, "Jagged Rock", 300, _ROCK), (7, "Rugged Rock", 400, _ROCK), (8, "Rough Rock", 500, _ROCK), (10, "Polished Rock", 600, _ROCK),
            (1, "Super Big Box", 350, _BOX), (4, "Big Box", 450, _BOX), (7, "Ordinary Box", 650, _BOX), (10, "Small Box", 750, _BOX),
            (2, "Dirty Stone", 200, _STONE), (5, "Black Stone", 300, _STONE), (8, "Dingy Stone", 400, _STONE), (10, "Dusty Stone", 500, _STONE)]
+
+
+# The Raffle Shop (12-13, Jordan: as B2W2's - Bulbapedia's Join Avenue prize table): a free raffle once a day, its prize
+# drawn by the shop's rank (chances in %, ranks 1-10). It sells nothing.
+RAFFLE = [("MASTER_BALL", [0.0061, 0.0122, 0.0153, 0.0305, 0.061, 0.0916, 0.1221, 0.1526, 0.1831, 0.2136]),
+          ("RARE_CANDY", [0.15, 0.31, 0.61, 0.92, 1.22, 1.53, 2.29, 3.05, 3.81, 4.58]),
+          ("PP_MAX", [1.22, 1.37, 1.53, 1.68, 1.83, 2.44, 3.05, 3.66, 4.27, 4.88]),
+          ("PP_UP", [1.83, 2.14, 2.44, 2.75, 3.36, 3.97, 4.27, 4.58, 4.88, 5.19]),
+          ("MAX_REVIVE", [2.14, 2.44, 2.75, 3.05, 3.36, 3.66, 3.97, 4.27, 4.58, 5.49]),
+          ("MAX_ELIXIR", [2.44, 2.75, 3.05, 3.36, 3.66, 3.97, 4.27, 4.58, 4.88, 5.8]),
+          ("MAX_ETHER", [3.97, 4.27, 4.58, 4.88, 5.19, 5.49, 5.8, 6.1, 6.41, 6.71]),
+          ("ULTRA_BALL", [6.1, 7.63, 9.16, 10.68, 12.21, 13.73, 15.26, 16.78, 18.31, 19.84]),
+          ("FULL_HEAL", [9.16, 12.21, 15.26, 18.31, 21.36, 24.41, 27.47, 30.52, 33.57, 36.62]),
+          ("BERRY_JUICE", [72.99, 66.88, 60.62, 54.35, 47.75, 40.7, 33.5, 26.3, 19.1, 10.67])]
+
+
+def raffle_draw(rank_, rng=random):
+    """The day's prize at a shop of this rank."""
+    weights = [w[max(1, min(10, rank_)) - 1] for _i, w in RAFFLE]
+    return rng.choices([i for i, _w in RAFFLE], weights=weights)[0]
+
+
+# The Beauty Salon (12-13, as B2W2's - Bulbapedia's services table): grooming that raises a Pokemon's friendship, the
+# Makeups also lowering one stat's effort values (by 50, 100 or 255). (service, stat, EVs off, friendship, price, the
+# shop rank it needs for owner variation A, for B). The page's cut and Makeup 2 / 3 rows don't say which owners offer them:
+# both do here. A Pokemon at full friendship is turned away, as in the game. Owners C / D are A / B (the page has two).
+_STATS = [("Slender", "HP"), ("Calm", "ATTACK"), ("Gentle", "DEFENSE"), ("Mellow", "SPATK"), ("Warm", "SPDEF"), ("Slow", "SPEED")]
+SALON = ([("Brushing", None, 0, 10, 1000, 1, 1), ("Shampoo", None, 0, 20, 1500, 1, 1), ("Smile Cut", None, 0, 30, 2000, 1, 1),
+          ("Beauty Cut", None, 0, 40, 2500, 2, 2), ("Royal Cut", None, 0, 50, 3000, 2, 2)]
+         + [(f"{n} Makeup", st, 50, 10, 4000, a, b) for (n, st), a, b in zip(_STATS, (1, 3, 4, 5, 6, 7), (7, 6, 5, 4, 3, 1))]
+         + [(f"{n} Makeup 2", st, 100, 20, 8000, r, r) for (n, st), r in zip(_STATS, (9, 8, 8, 9, 8, 8))]
+         + [(f"{n} Makeup 3", st, 255, 30, 20000, 10, 10) for n, st in _STATS])
+
+
+def salon_menu(lot):
+    """The services this owner's salon offers at its rank."""
+    r, ab = shop_rank(lot), (0 if variant(lot) in "AC" else 1)
+    return [s for s in SALON if r >= s[5 + ab]]
+
+
+def groom(mon, service):
+    """A service on a Pokemon: friendship up (to 255), the Makeup's stat EVs down. False at full friendship (turned away)."""
+    if int(getattr(mon, "friendship", 0) or 0) >= 255:
+        return False
+    _n, stat, off, up = service[:4]
+    mon.friendship = min(255, int(getattr(mon, "friendship", 0) or 0) + up)
+    if stat:
+        evs = dict(getattr(mon, "evs", None) or {})
+        evs[stat] = max(0, int(evs.get(stat, 0) or 0) - off)
+        mon.evs = evs
+        if hasattr(mon, "recalc_stats"):
+            mon.recalc_stats()
+    return True
 
 
 def variant(lot):
@@ -280,6 +333,49 @@ def event(state, ev, lines, show):
             choices = [(f"{a[1]}  ${a[2]:,}", a) for a in antique_stock(lot)]
             _say_then(state, [f"{lot['owner']}: Welcome to my Antique Shop! (Shop rank {r}) Buy something, and I'll appraise it for you."],
                       lambda: game.change_state(PickListState(game, state, "ANTIQUE SHOP", choices, bought)))
+            return
+        if lot["kind"] == "raffle":   # (B2W2's: a free raffle once a day, its prize by the shop's rank)
+            today = _today().isoformat()
+            if lot.get("raffle_day") == today:
+                show([f"{lot['owner']}: You've had today's draw! Come back tomorrow for another try."])
+                return
+            lot["raffle_day"] = today
+            got = raffle_draw(r)
+            story.add_item(got)
+            from src.world import hms
+            show([f"{lot['owner']}: Welcome to my Raffle Shop! (Shop rank {r}) One free draw a day - here goes!",
+                  f"{lot['owner']}: And the prize is... a {hms.item_name(got)}!", f"You received the {hms.item_name(got)}!"]
+                 + _grow(story, d, lot, 1))
+            return
+        if lot["kind"] == "salon":   # (B2W2's: grooming for friendship; the Makeups lower a stat's effort values)
+            menu = salon_menu(lot)
+            team = [p for p in story.player_team if p is not None and not getattr(p, "is_egg", False)]
+
+            def served(svc, mon):
+                game.change_state(state)
+                if mon is None:
+                    show([f"{lot['owner']}: Come again!"])
+                    return
+                if story.money < svc[4]:
+                    show([f"{lot['owner']}: The {svc[0]} is ${svc[4]:,}... you've got ${story.money:,}."])
+                    return
+                if not groom(mon, svc):
+                    show([f"{lot['owner']}: {mon.name} already adores you! There's nothing more I could do."])
+                    return
+                story.money -= svc[4]
+                show([f"{lot['owner']}: A {svc[0]} for {mon.name}! ...There! Doesn't {mon.name} look happy?",
+                      f"You paid ${svc[4]:,}."] + _grow(story, d, lot, 1))
+
+            def chose(svc):
+                game.change_state(state)
+                if svc is None:
+                    show([f"{lot['owner']}: Come again!"])
+                    return
+                game.change_state(PickListState(game, state, "WHICH POKEMON?", [(p.name, p) for p in team],
+                                                lambda mon: served(svc, mon)))
+            choices = [(f"{s[0]}  ${s[4]:,}", s) for s in menu]
+            _say_then(state, [f"{lot['owner']}: Welcome to my Beauty Salon! (Shop rank {r}) Let me make your Pokemon shine."],
+                      lambda: game.change_state(PickListState(game, state, "BEAUTY SALON", choices, chose)))
             return
         goods = KINDS[lot["kind"]][2][:r]
         from src.pokemon import items as _items

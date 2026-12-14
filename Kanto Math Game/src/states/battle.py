@@ -1630,6 +1630,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         ))
 
     def start(self):
+        from src.world import key_mode   # (Unova's Challenge / Easy Mode, once a battle: Options > "Unova trainers", 12-13)
+        key_mode.apply(self)
         self.problem_str, self.correct_ans, self.options = self.game.states[
             "play"
         ].generate_math_set(self.game.states["play"].total_caught, num_options=4)
@@ -1890,7 +1892,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         if self.battle_options.get("level_cap"):   # (a level-capped battle gives no Exp.: Black 2's Battle Subway)
             return []
         foe = self.opponent_pokemon
-        foe_level = self._level(foe)
+        foe_level = int(foe.__dict__.get("_exp_level") or self._level(foe))   # (Easy Mode: Exp. as at its Normal level - key_mode.py)
         trainer = self.trainer_class != "WILD"
         shares = self._xp_shares()
         self._xp_participants = [self.player_pokemon] if self.player_pokemon is not None else []  # next foe

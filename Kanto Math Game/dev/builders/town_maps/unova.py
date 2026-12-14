@@ -10521,7 +10521,7 @@ PAST_S["mist"]["edge_to"] = {"%d,32" % x: [x - 32, 62] for x in range(51, 56)}
 # 115 the Center, 116-118 houses, 117 Aha's quiz, 119 the Fan Club) and Dragonspiral Tower (205-213, Black 2's ways up;
 # BW's Plasma raid, Cheren and Brycen's stand and N on the top floor are story for a later part). Twist Mountain's north
 # level now opens into Icirrus. Route 8 and the Moor two years ago: a later part.
-OUTSIDE_W1.update({114: 113, 115: 113, 116: 113, 117: 113, 119: 113, 206: 205,
+OUTSIDE_W1.update({114: 113, 115: 113, 116: 113, 117: 113, 118: 113, 119: 113, 206: 205,
                    207: -1, 208: -1, 209: -1, 210: -1, 211: -1, 212: -1, 213: -1})
 
 
@@ -10575,6 +10575,18 @@ def _past_freeze():
                 "gift_item": {"ANTIDOTE": 1}, "daily": True, "flag": "w1_icirrus_quiz",
                 "done": ["Aha: That's all for today's quiz! Come back tomorrow!"]}},
             0: _say("Wye", "Wye: I want to be on TV soon!"), 2: _say("Ditoh", "Ditoh: Gussssssssstle!")}, {}, (23, 7)),
+        "rocket": room(118, {   # (12-13: the ex-Rocket's house, BW's - the Grunt from the Power Plant (HGSS) and his family;
+            #  its door on the south side, reached when winter freezes the wetlands, as in BW)
+            0: _say("Former Rocket Grunt", "Former Rocket Grunt: Oh! Team Rocket I was, a long time ago! Team Rocket, all gone. "
+                    "Home to my region I came, to make a new Team Rocket, I swore it!", "Former Rocket Grunt: But now married I am. "
+                    "For Team Rocket no time I have. A happy family is the big hooray!"),
+            1: _say("Boy in the house", "My dad used to have a really cool job in a region far, far away!"),
+            2: {"text": "Woman in the house", "action": "EVENT", "event": {
+                "lines": ["Welcome! My sweetie's old coworker sends us so many souvenirs. Here, you can have one!",
+                          "You received a RageCandyBar!"],
+                "gift_item": {"RAGECANDYBAR": 1}, "flag": "w1_icirrus_ragecandybar",
+                "done": ["They say the RageCandyBar is my sweetie's old coworker's favourite. It brings us all together!"]}}},
+            {}, (50, 57)),
         "fan_club": room(119, {
             0: _say("Fan Club Chairman", "Welcome to the Pokemon Fan Club! Show me a Pokemon you've raised well, and I'll have "
                     "something for you!"),
@@ -10591,8 +10603,9 @@ def _past_freeze():
                  "If you walk in the wetlands, you might surprise wild Pokemon into popping out!"),
         },   # (the file's Rare Candy (8, 30) sits in the west houses' wall on our grid: left out)
         {}, {114: ("gym", "gym"), 115: ("center", "center"), 116: ("house", "house_c"), 117: ("house", "aha"),
-             119: ("house", "fan_club"), 202: ("gate", None, "PAST_TWIST_MOUNTAIN_NORTH")},   # (118, the ex-Rocket's house:
-        #  reached from the south edge, the Moor's side - with Route 8)
+             119: ("house", "fan_club"), 202: ("gate", None, "PAST_TWIST_MOUNTAIN_NORTH"),
+             **({118: ("house", "rocket")} if GEO["113"].get("seasons") is None else {})},   # (118, the ex-Rocket's house: its
+        #  door on the south side, reached over the frozen wetlands - winter's map only, as in BW; _with_seasons builds it)
         rooms, edges={"^": ("PAST_DRAGONSPIRAL_TOWER", [(x, 0) for x in range(17, 23)])},
         hidden={"34,63": "TINY_MUSHROOM", "37,63": "TINY_MUSHROOM", "39,63": "BIG_MUSHROOM", "13,30": "MAX_POTION",
                 "31,46": "MAX_REVIVE", "60,35": "ULTRA_BALL", "62,36": "TIMER_BALL"},

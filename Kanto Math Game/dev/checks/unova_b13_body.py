@@ -603,6 +603,53 @@ _ds._battle_wild(_Mv())
 _b = g.current_state
 check(getattr(_b, "catch_flag", None) == _m.catch_flag, "its battle sets its flag only if it's caught")
 
+print("Challenge Mode and Easy Mode (Black 2 / White 2's Key System, 12-13): Options > Unova trainers")
+from src.world import key_mode as _km
+from src.core import settings as _set
+from src.states.battle import TrainerBattleState as _TBS
+from src.states.systems.options import OptionsState as _Opt
+from src.pokemon.data import Pokemon as _Pk
+_o = _Opt(g, g.current_state, lambda *a: None); _o.tab = _o.tabs.index("GAMEPLAY")
+check(any(r[0] == "Unova trainers" and [k for k, _l in r[1]] == ["NORMAL", "CHALLENGE", "EASY"] for r in _o.rows()), "the option: Normal / Challenge / Easy")
+def _roxie(area="VIRBANK_CITY", cls="GYM_LEADER", name="Roxie"):
+    story.current_area_key = area
+    team = [_pk(i, l) for i, l in ((109, 16), (544, 18))]
+    b = _TBS(g, team, trainer_class=cls, trainer_name=name, area_name=area)
+    b.start()
+    return b
+def _pk(i, l):
+    p = _Pk(g.loader.fetch_specific(i), g.assets, size_mult=3.125); p.level = l; p.current_hp = p.get_max_hp(); return p
+_hadb = list(story.badges.get("UNOVA", [])); _hof = flags.pop("beat_unova_champion", None)
+story.badges["UNOVA"] = ["BASIC"]
+_set.put(g, "unova_key", "CHALLENGE")
+_b = _roxie()
+_t = [(p.id, p.level) for p in _b.opponent_team]
+check(_t == [(109, 17), (88, 17), (544, 19)], f"Challenge: Roxie brings her Challenge team (Koffing, Grimer, Whirlipede), a level up ({_t})")
+_w = _b.opponent_team[2]
+check(_w.get_max_hp() == _w.get_max_hp(level=18) and _w.stat_value("SPEED") == _w.stat_value("SPEED", level=18) and set(_w.ivs.values()) == {30},
+      "...its stats are the Normal level's, its IVs 30")
+_b2x = _roxie(cls="TRAINER", name="Youngster Tom")
+check([(p.id, p.level) for p in _b2x.opponent_team] == [(109, 17), (544, 19)], "an ordinary trainer: the same team, a level up")
+story.badges["UNOVA"] = ["BASIC", "TOXIC", "INSECT", "BOLT", "QUAKE", "JET"]
+check(_km.steps(story) == 4, "with more badges, more levels (up to 4 before the Hall of Fame)")
+flags["beat_unova_champion"] = True
+check(_km.steps(story) == 5, "...5 after it")
+flags.pop("beat_unova_champion", None); story.badges["UNOVA"] = ["BASIC"]
+_set.put(g, "unova_key", "EASY")
+_b = _roxie()
+_t = [(p.id, p.level) for p in _b.opponent_team]
+check(_t == [(109, 15), (544, 17)] and _b.opponent_team[1].__dict__.get("_exp_level") == 18,
+      f"Easy: her usual team a level down; Exp. as at its Normal level ({_t})")
+_b = _roxie(area="PAST_NACRENE_CITY")
+check([p.level for p in _b.opponent_team] == [16, 18], "not in the past (Black and White had no keys)")
+_b = _roxie(area="PWT")
+check([p.level for p in _b.opponent_team] == [16, 18], "not at the PWT (its own levels)")
+_set.put(g, "unova_key", "NORMAL")
+_b = _roxie()
+check([(p.id, p.level) for p in _b.opponent_team] == [(109, 16), (544, 18)], "Normal: as the game has it")
+story.badges["UNOVA"] = _hadb
+if _hof: flags["beat_unova_champion"] = _hof
+
 for f_ in fails:
     print("  -", f_)
 print(f"##### {len(fails)} failures")
