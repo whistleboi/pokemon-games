@@ -355,7 +355,7 @@ class RouteActions:
         return self._tree_battle(tree_pool_pct)
 
     def _tree_battle(self, tree_pool_pct, band=None):
-        p_id_str = Utils.weighted_random_choice(tree_pool_pct)
+        p_id_str = __import__("src.pokemon.field_abilities", fromlist=["pick"]).pick(self.game, tree_pool_pct)
         raw = self.game.loader.fetch_specific(int(p_id_str))
         pokemon = Pokemon(raw, self.game.assets, size_mult=3.125)
         levels.set_wild(self.game, pokemon, self.game.story_manager.current_area_key)
@@ -392,7 +392,7 @@ class RouteActions:
 
         dive_pool = seasons.adjust_pool(self.game, regional_forms.extend_pool(self.game, dive_pool),
                                         self.game.story_manager.current_area_key)
-        p_id_str = Utils.weighted_random_choice(dive_pool)
+        p_id_str = __import__("src.pokemon.field_abilities", fromlist=["pick"]).pick(self.game, dive_pool)
         raw = self.game.loader.fetch_specific(int(p_id_str))
         pokemon = Pokemon(raw, self.game.assets, size_mult=3.125)
         levels.set_wild(self.game, pokemon, self.game.story_manager.current_area_key)
@@ -472,6 +472,9 @@ class RouteActions:
         _feebas = RouteActions._feebas_bite(self, _area)   # (as a plain function: the walked towns call _fish_bite with their own self)
         if _feebas is not None:
             return _feebas
+        from src.pokemon import field_abilities as _fab   # (a cast can come up empty: 25 / 50 / 75 in 100 by rod, doubled by
+        if not _fab.bites(self.game):                    #  the lead's Suction Cups / Sticky Hold - HGSS, 12-13)
+            return None
         if _wt.has(_area, _kind):   #  its own levels, whatever rod you hold; 11-20)
             pid, lv = _wt.pick(_area, _kind)
             pokemon = Pokemon(self.game.loader.fetch_specific(pid), self.game.assets, size_mult=3.125)
@@ -493,7 +496,7 @@ class RouteActions:
             return None
         fishing_pool_pct = seasons.adjust_pool(self.game, regional_forms.extend_pool(self.game, fishing_pool_pct),
                                                self.game.story_manager.current_area_key)
-        p_id_str = Utils.weighted_random_choice(fishing_pool_pct)
+        p_id_str = __import__("src.pokemon.field_abilities", fromlist=["pick"]).pick(self.game, fishing_pool_pct)
         # Better rods reach bigger fish (Old Lv 5+, Good 10+, Super 15+), and nothing bites
         # below the level it evolves at.
         area_key = self.game.story_manager.current_area_key

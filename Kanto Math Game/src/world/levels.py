@@ -397,6 +397,22 @@ def obey_level(story):
 
 
 def set_wild(game, pokemon, area_key, kind=None):
+    """A wild Pokemon's level (see _set_wild); the lead's Hustle / Pressure / Vital Spirit: half the time the top of its
+    levels (the highest of several rolls, 12-13: src/pokemon/field_abilities.py)."""
+    _set_wild(game, pokemon, area_key, kind)
+    if pokemon and not is_legendary(pokemon.id):
+        from src.pokemon import field_abilities
+        if field_abilities.top_level(game):
+            best = pokemon.level
+            for _ in range(6):
+                _set_wild(game, pokemon, area_key, kind)
+                best = max(best, pokemon.level)
+            pokemon.level = best
+            pokemon.current_hp = pokemon.get_max_hp()
+    return pokemon
+
+
+def _set_wild(game, pokemon, area_key, kind=None):
     """A wild Pokemon's level: legendaries per legendary_encounter_level, the rest suit the area. kind: how it was met
     ("land", "surf", "old" / "good" / "super" rod, "smash"; None: surf on a water tile, else land) for the area's own
     game's slot levels ("wild_levels" {"kinds": ...}: FireRed's, Jordan 12-13)."""

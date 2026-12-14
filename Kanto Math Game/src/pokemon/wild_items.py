@@ -15,6 +15,7 @@ import os
 import zlib
 
 COMMON, UNCOMMON, RARE = 50, 5, 1   # (percent: Gen 3 on)
+BOOSTED = (60, 20, 5)   # (the lead has Compound Eyes or Super Luck: src/pokemon/field_abilities.py, 12-13)
 _DATA = None
 
 
@@ -44,7 +45,7 @@ def table(game, mon):
     return (_data().get("wild_items") or {}).get(_species(game, mon)) or {}
 
 
-def roll(game, mon):
+def roll(game, mon, boost=False):
     """The item a wild one of this species holds, or None (from its species and genes: nothing drawn from random)."""
     t = table(game, mon)
     if not t:
@@ -54,7 +55,8 @@ def roll(game, mon):
     ivs = getattr(mon, "ivs", None) or {}
     key = f"held:{getattr(mon, 'id', 0)}:" + ",".join(str(int(ivs.get(k, 15))) for k in sorted(ivs))
     n = zlib.crc32(key.encode()) % 100
-    for slot, share in (("common", COMMON), ("uncommon", UNCOMMON), ("rare", RARE)):
+    shares = BOOSTED if boost else (COMMON, UNCOMMON, RARE)
+    for slot, share in zip(("common", "uncommon", "rare"), shares):
         if n < share:
             return t.get(slot)
         n -= share
@@ -68,7 +70,8 @@ def give(game, mon):
     mon._wild_rolled = True
     if getattr(mon, "held_item", None):
         return mon
-    item = roll(game, mon)
+    from src.pokemon import field_abilities   # (the lead's Compound Eyes / Super Luck: more often, 12-13)
+    item = roll(game, mon, boost=field_abilities.item_boost(game))
     if item:
         mon.held_item = item
         mon._wild_held = item
