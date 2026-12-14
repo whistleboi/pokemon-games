@@ -1051,6 +1051,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             out += self.held_end_of_turn(mon)
             if hasattr(self, "_shadow_end_of_turn"):   # (Orre G6: Reverse Mode's chip, and going into it)
                 out += self._shadow_end_of_turn(mon)
+        from src.states import battle_paradox as _px   # (Protosynthesis / Quark Drive on or off as the sun / terrain comes and goes)
+        out += _px.end_of_turn(self, [m for m in (self.player_pokemon, self.opponent_pokemon) if m is not None])
         if self.battle_options.get("styles"):   # (S12: frostbite's 1/12; Drowsy and Frostbite wear off)
             from src.states import battle_styles as _bs
             if _bs.statuses(self):

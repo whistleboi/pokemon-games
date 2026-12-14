@@ -193,6 +193,9 @@ class MoveEffects:
             mult *= 2
         if a == "QUICKFEET" and getattr(mon, "status", None):
             mult *= 1.5
+        if a in ("PROTOSYNTHESIS", "QUARKDRIVE"):   # (its Speed the boosted stat: x1.5 - battle_paradox.py)
+            from src.states import battle_paradox
+            mult *= battle_paradox.mult(self, mon, "SPEED")
         if self.side(mon).get("swamp"):  # (Grass + Water Pledge, a doubles combination)
             mult *= 0.25
         return mult * self.held_speed_mult(mon)  # (Choice Scarf, Iron Ball, Macho Brace, Quick Powder)

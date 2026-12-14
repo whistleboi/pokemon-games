@@ -142,7 +142,8 @@ HELD_BOOSTS = {"SILK_SCARF": "NORMAL", "METAL_COAT": "STEEL", "SPELL_TAG": "GHOS
 FEWER_WILD = {"CLEANSE_TAG", "PURE_INCENSE"}
 DEFENCE_HELD = {"EVIOLITE"}  # (held by a Pokemon that can still evolve: its defences up by half. Route 123, 11-12)  # (held by your lead: fewer wild Pokemon on a map. Mt. Pyre's old woman, 11-12)
 HELD_BOOST = 1.2
-HELD = {"RUSTED_SWORD": {"text": "A worn old sword from the forest. Held by Zacian, it takes its Crowned Sword form in battle."},   # (Galar 12-07: CROWNED)
+HELD = {"BOOSTER_ENERGY": {"text": "Held by a Paradox Pokemon: turns on its Protosynthesis or Quark Drive once, without sun or Electric Terrain. Used up."},   # (12-14: battle_paradox.py; Paldea places them)
+        "RUSTED_SWORD": {"text": "A worn old sword from the forest. Held by Zacian, it takes its Crowned Sword form in battle."},   # (Galar 12-07: CROWNED)
         "RUSTED_SHIELD": {"text": "A worn old shield from the forest. Held by Zamazenta, it takes its Crowned Shield form in battle."},
         "MYSTIC_WATER": {"price": 1000, "text": "Give it to a Pokemon to hold: its Water-type moves hit harder."},
         "CHARCOAL": {"price": 1000, "text": "Give it to a Pokemon to hold: its Fire-type moves hit harder."},
@@ -310,7 +311,7 @@ HELD = {"RUSTED_SWORD": {"text": "A worn old sword from the forest. Held by Zaci
         "UTILITY_UMBRELLA": {"price": 15000, "text": "Held: rain and sun don't change its holder's moves, or the moves that hit it."},
         "MIRROR_HERB": {"price": 30000, "text": "Held: when a foe's stats rise, its holder copies them once. Used up."}}
 # Items that are used up when their effect happens (berries too): the holder's copy leaves the Bag.
-CONSUMED = {"POWER_HERB", "WHITE_HERB", "MENTAL_HERB", "WEAKNESS_POLICY", "BLUNDER_POLICY", "EJECT_PACK", "ROOM_SERVICE", "THROAT_SPRAY", "CELL_BATTERY", "ABSORB_BULB", "LUMINOUS_MOSS", "SNOWBALL", "MIRROR_HERB"}
+CONSUMED = {"BOOSTER_ENERGY", "POWER_HERB", "WHITE_HERB", "MENTAL_HERB", "WEAKNESS_POLICY", "BLUNDER_POLICY", "EJECT_PACK", "ROOM_SERVICE", "THROAT_SPRAY", "CELL_BATTERY", "ABSORB_BULB", "LUMINOUS_MOSS", "SNOWBALL", "MIRROR_HERB"}
 # Held berries (Gen 4 on): eaten in battle when their moment comes.
 PINCH_BERRIES = {"LIECHI_BERRY": "ATTACK", "GANLON_BERRY": "DEFENSE", "SALAC_BERRY": "SPEED", "PETAYA_BERRY": "SPATK",
                  "APICOT_BERRY": "SPDEF", "LANSAT_BERRY": "focus", "STARF_BERRY": "random"}
