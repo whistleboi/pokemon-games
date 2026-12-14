@@ -187,6 +187,50 @@ r._ug_trap = None
 check(0 < _mv <= 27 and (_mv == 27 or _wall) and _mv <= _hl <= 45 and _held == [False] * 8 + [True] and _rev,
       f"a Move Trap slides you up to 27 steps (stopped by a wall), a Hurl Trap 45; a Hole Trap holds you 8 steps; a Reverse Trap turns your steps round ({_mv}, {_hl}, {_held})")
 
+# ---- G7 part 5 (12-14): the touch radar, the day's floor spheres and traps dug up, vendor talks toward Spiritomb
+r = route("GRAND_UNDERGROUND", "ETERNA_CITY", {})
+r._ug_trap = None
+_tr5, _sp5 = _ug4._hidden(r)
+_ts = next(t for t in sorted(_sp5) if _ua[t[1] - 1][t[0]] == ".")
+_tt = next(t for t in sorted(_tr5) if _ua[t[1] - 1][t[0]] == "." and t not in _sp5)
+_said5 = []
+r.say = lambda lines, then=None: _said5.extend(lines)
+r.flash = lambda text, frames=90: _said5.append(text)
+r.run.player, r.facing = (_ts[0], _ts[1] - 1), (0, 1)
+_a1 = _ug4.act(r)
+_a1[1]()
+_got_s = _sp5[_ts] in _sph4.pouch(story) and not _ug4.hidden_at(r, _ts)[1]
+r.run.player = (_tt[0], _tt[1] - 1)
+_a2 = _ug4.act(r)
+_a2[1]()
+_got_t = _tr5[_tt] in _trp.bag(story) and not _ug4.hidden_at(r, _tt)[0]
+check(len(_sp5) == 16 and all(_size[_lab[t]] >= 1000 for t in _sp5) and _a1[0] == "DIG UP" and _got_s and _a2[0] == "DIG UP" and _got_t,
+      f"each day 16 spheres and 24 traps lie in the tunnel floors; face one and DIG UP takes it ({_said5[:2]})")
+_wt = next((x, y) for (x, y) in sorted(_lab) if _ua[y][x] == "." and _lab[(x, y)] == _lab[_tt] and _ua[y - 1][x] == "c")
+r.run.player, r.facing = _wt, (0, -1)
+_a3 = _ug4.act(r)
+_near5 = next(t for t in sorted(_tr5) if t != _tt)
+r.run.player = _near5
+_said5.clear()
+_ug4.ping(r)
+_hits = r._ug_ping[1]
+for _ in range(3):
+    r.update(); r.draw()
+check(_a3[0] == "RADAR" and (_near5, "trap") in _hits and len(_hits) <= 10 and all((t[0] - _near5[0]) ** 2 + (t[1] - _near5[1]) ** 2 <= 25 for t, _w in _hits)
+      and "pinged" in _said5[0],
+      f"RADAR when there's nothing to do ahead: a pulse shows what's within 5 tiles - traps, spheres, dig spots - at most 10 ({len(_hits)}, {_said5[:1]})")
+del r.say, r.flash
+story.story_flags.pop(_ug4.TALKS, None)
+story.story_flags.pop(_ug4.TALKED, None)
+_said5 = []
+for ev in ({"world": "underground", "vendor": 0}, {"world": "underground", "vendor": 0}, {"world": "underground", "trap_vendor": 3}):
+    _ug4._count_talk(story, ("p%d" % ev["trap_vendor"]) if "trap_vendor" in ev else ("t%d" % ev["vendor"]))
+_n5 = _ug4.talks(story)
+story.story_flags[_ug4.TALKED]["day"] = 0
+_ug4._count_talk(story, "t0")
+check(_n5 == 2 and _ug4.talks(story) == 3 and not _ug4.condition(story, "talks:32") and (story.story_flags.__setitem__(_ug4.TALKS, 32) or _ug4.condition(story, "talks:32")),
+      "talking with a vendor counts toward Spiritomb's 32 Underground talks - each vendor once a day (Platinum's are other players; ours)")
+
 story.story_flags.clear(); story.story_flags.update(_sv)
 g.walk_towns = False
 print(f"##### {fails} failures")

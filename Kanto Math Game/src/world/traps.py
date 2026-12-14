@@ -219,3 +219,12 @@ def intercept(ds, dx, dy):
     ds.walk_goal = None
     ds.flash("You got free!" if tr[1] <= 0 else f"{HELD[kind].split('!')[0]}! ({tr[1]} more)", 60)
     return None
+
+
+def dig_up(story, t):
+    """Dig up one of the day's buried traps you've found (Bulbapedia: "dug up, like the Spheres, by pressing the A
+    button"): into your case, unless it's full (then it stays buried)."""
+    if len(bag(story)) >= CARRY:
+        return None
+    sprung(story).append([t[0], t[1]])
+    return True

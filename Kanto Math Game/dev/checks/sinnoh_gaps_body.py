@@ -1088,7 +1088,7 @@ _said3 = []
 r.say = lambda lines, then=None: _said3.extend(lines)
 _ug2.act(r)[1]()
 del r.say
-check(_none is None and _lab == "BURY" and "buried" in _l1[0] and _merged[:2] == ["RED", 11] and "already" in _l3[0]
+check(_none and _none[0] in ("RADAR", "DIG UP") and _lab == "BURY" and "buried" in _l1[0] and _merged[:2] == ["RED", 11] and "already" in _l3[0]
       and 9 <= _grown <= 18 and _lab2 == "DIG UP" and _near and ["RED", 11 + _grown] in _sph.pouch(story) and ["BLUE", 7] in _sph.pouch(story)
       and not _sph.buried(story),
       f"BURY a sphere on a tunnel tile; one of its colour merges in (10 and 4 -> 11), another colour can't; buried, it grows (Red: 3-6 a day) and the walls near it glint; DIG UP for the grown sphere ({_merged}, {_grown}, {_said3})")
