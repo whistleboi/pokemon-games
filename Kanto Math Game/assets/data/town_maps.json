@@ -79864,8 +79864,10 @@
       {
        "action": "EVENT",
        "event": {
+        "world": "seals",
+        "case": true,
         "lines": [
-         "Thank you! Moomoo is totally healthy again!"
+         "Moomoo is totally healthy again! Have you stuck Seals on your Ball Capsules?"
         ]
        },
        "text": "Twin",
@@ -79888,6 +79890,8 @@
       {
        "action": "EVENT",
        "event": {
+        "world": "seals",
+        "twin_seals": true,
         "lines": [
          "Moomoo's all better! We sell her milk at the house. Don't forget to drop by!"
         ]

@@ -781,6 +781,52 @@ _jp._NOW = None
 story.story_flags.pop("phone_contacts", None)
 
 
+print("22) Seals and Ball Capsules (12-14, HGSS): Moomoo's twins give the Seal Case and Seals, Olivine's girl one to three a day; stuck on a capsule they burst out in battle")
+from src.world import seals as _se
+johto(badges=8, flags=("moomoo_healed",))
+team(25, 158, level=30)
+story.inventory.pop("SEAL_CASE", None); story.story_flags.pop("seals", None)
+for _f in ("johto_twin_seals", "johto_seal_girl_day"):
+    story.story_flags.pop(_f, None)
+said.clear()
+meet(town("JOHTO_ROUTE_39", None, room="barn"), "Twin ")
+check(not story.inventory.get("SEAL_CASE") and any("Seal Case" in str(l) for l in said), "the second twin has Seals but you've no Case yet: her sister has one")
+meet(town("JOHTO_ROUTE_39", None, room="barn"), "Twin")
+check(story.inventory.get("SEAL_CASE") == 1, "the twin gives the Seal Case once Moomoo is well")
+meet(town("JOHTO_ROUTE_39", None, room="barn"), "Twin ")
+check(sum(_se.case(story).values()) == 3, f"...and her sister gives three Seals ({_se.case(story)})")
+_n = sum(_se.case(story).values())
+meet(town("OLIVINE_CITY", None, room="islandhouse"), "Little girl")
+_n1 = sum(_se.case(story).values())
+meet(town("OLIVINE_CITY", None, room="islandhouse"), "Little girl")
+check(1 <= _n1 - _n <= 3 and sum(_se.case(story).values()) == _n1, f"Olivine's girl gives one to three Seals, once a day ({_n1 - _n})")
+print("   (the Ball Capsule screen, from the Seal Case in the Bag)")
+from src.states.systems.ball_capsules import BallCapsuleState, CAP_C
+_bc = BallCapsuleState(g, g.current_state); g.change_state(_bc)
+_r, _k = _bc._seal_rects()[0]
+_bc.tap(_r.center); _bc.tap((CAP_C[0] + 60, CAP_C[1] - 40))
+_bc._pick_mon(1); _bc.tap(_bc._seal_rects()[0][0].center); _bc.tap((CAP_C[0] - 80, CAP_C[1]))
+_pk = story.player_team[0]
+check(len(_pk.capsule) == 1 and _pk.capsule[0]["s"] == _k and len(story.player_team[1].capsule) == 1,
+      f"tap a Seal, tap the capsule: it's stuck on, out of the Case ({_pk.capsule})")
+_bc._pick_mon(0); _bc.draw(); frames(2); pygame.image.save(g.screen, "dev/checks/out/johto_ball_capsule.png")
+_left = dict(_se.case(story))
+_bc.tap((CAP_C[0] + 60 * 0.98, CAP_C[1] - 40 * 0.98))
+check(not _pk.capsule and sum(_se.case(story).values()) == sum(_left.values()) + 1, "tap it on the capsule: peeled off, back in the Case")
+_se.stick(story, _pk, _k if _se.case(story).get(_k) else next(iter(_se.case(story))), 0.5, -0.5)
+_rec = story._pokemon_record(_pk)
+_back = story._load_pokemon(_rec, g.loader)
+check(_back.capsule == _pk.capsule, f"the capsule is saved with the Pokemon ({_back.capsule})")
+print("   (in battle)")
+from src.vfx import seal_burst as _sb
+_sb.reset()
+_surf = pygame.Surface((400, 400)); _surf.fill((0, 0, 0))
+_sb.draw(_surf, _pk, pygame.Rect(150, 150, 100, 100))
+frames(8)
+_sb.draw(_surf, _pk, pygame.Rect(150, 150, 100, 100))
+check(pygame.transform.average_color(_surf)[:3] != (0, 0, 0), "as it comes out of its Ball, its Seals burst out round it")
+
+
 # (pictures to look at: the Bell Tower's Suicune, Ilex's Farfetch'd)
 johto(badges=8, flags=("wise_trio_beaten",), items=("CLEAR_BELL",))
 story.story_flags.pop("bell_tower_suicune_defeated", None)

@@ -990,6 +990,7 @@ STORY_TEXT = {
     "SUITE_KEY": "The key to a lakeside suite at Valor Lakefront. Its owner must be looking for it.",   # (Sinnoh S4, 11-24)
     "OLD_CHARM": "A charm from Cynthia's grandmother, carved from a Pokemon's fang. It must be taken to the Elder in Celestic Town.",   # (Sinnoh, 11-24)
     "WORKS_KEY": "A key that opens the Valley Windworks. Team Galactic's grunts were carrying it.",   # (Sinnoh, 11-24)
+    "SEAL_CASE": "A case for Seals. Stick them on a Pokemon's Ball Capsule, and they burst out as it's sent into battle.",   # (HGSS, Moomoo Farm's twin; 12-14)
     "BERRY_POTS": "Four little pots for growing Berries wherever you go. Water them with the Squirt Bottle.",   # (HGSS, Floria; 12-13)
     "SPRAYDUCK": "A watering can shaped like a Psyduck. It waters the soil where Berries are planted.",   # (Sinnoh, Platinum's Floaroma flower shop; 11-24)
     "RM_1_KEY": "A key to cabin 1.", "RM_2_KEY": "A key to cabin 2.", "RM_4_KEY": "A key to cabin 4.", "RM_6_KEY": "A key to cabin 6.",
