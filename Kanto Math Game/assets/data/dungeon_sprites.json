@@ -76,6 +76,39 @@
     ]
   },
   "figures": {
+    "ORRE_SAFARI_ZONE:ARTICUNO": {
+      "sheet": "orre_pokemon_08.png"
+    },
+    "ORRE_SAFARI_ZONE:KING'S ROCK": {
+      "item": "KINGS_ROCK"
+    },
+    "ORRE_SAFARI_ZONE:DEEP SEA TOOTH": {
+      "item": "DEEP_SEA_TOOTH"
+    },
+    "ORRE_SAFARI_ZONE:DEEP SEA SCALE": {
+      "item": "DEEP_SEA_SCALE"
+    },
+    "ORRE_SAFARI_ZONE:REGICE": {
+      "sheet": "orre_pokemon_regice.png"
+    },
+    "ORRE_SAFARI_ZONE:REGIROCK": {
+      "sheet": "orre_pokemon_regirock.png"
+    },
+    "ORRE_SAFARI_ZONE:STEELIXITE": {
+      "item": "STEELIXITE"
+    },
+    "ORRE_SAFARI_ZONE:AERODACTYL": {
+      "sheet": "orre_pokemon_fossil_aero.png"
+    },
+    "ORRE_SAFARI_ZONE:REGISTEEL": {
+      "sheet": "orre_pokemon_registeel.png"
+    },
+    "ORRE_SAFARI_ZONE:AGGRONITE": {
+      "item": "AGGRONITE"
+    },
+    "ORRE_SAFARI_ZONE:METAGROSSITE": {
+      "item": "METAGROSSITE"
+    },
     "ORRE_SAFARI_ZONE:AREA 2 SIGN": {
       "draw": "none"
     },

@@ -27,7 +27,13 @@ AREAS = {1: ("Area 1", [23, 163, 56, 52, 29, 32, 43, 16, 261, 19, 161, 21, 276, 
          "ruin1": ("Pokemon Ruin", [351, 132, 352, 108, 327]),
          "ruin2": ("Pokemon Ruin 2F", [359, 228, 198]),
          "ruin3": ("Pokemon Ruin 3F", [63, 358, 96, 203, 122, 177, 280, 325, 202]),
-         "ruinb1": ("Pokemon Ruin B1F", [201])}
+         "ruinb1": ("Pokemon Ruin B1F", [201]),
+         # (S3: the caves off Area 3)
+         "seafoam": ("Seafoam Cave", [366, 341, 98, 270, 183, 60, 54, 90, 79, 120, 194]),
+         "ice": ("Ice Cave", [225, 124, 86, 215, 361, 363, 220]),
+         "rock1": ("Rock Cave", [35, 104, 50, 206, 39, 246, 66, 46, 231, 111, 27, 213, 216, 41]),
+         "rock2": ("Rock Cave 2F", [304, 343, 374, 337, 296, 303, 307, 338, 328, 293]),
+         "rockb1": ("Rock Cave B1F", [222, 355, 92, 74, 200, 299, 95, 302, 353])}
 LENT_SURF = "surf_lent_" + ZONE   # (src/world/hms.py field(): Surf here, the fisherman's Wailmer)
 MAGIKARP_SOLD = "orre_safari_magikarp_sold"
 

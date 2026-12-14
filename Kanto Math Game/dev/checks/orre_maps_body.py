@@ -1407,5 +1407,77 @@ story.story_flags.pop(_osf.LENT_SURF, None)
 check(all(_s2.values()) and len(_s2) == 15, f"Safari S2: Areas 2 and 3 edge to edge with Area 1, the lake on the Wailmer, "
       f"the Magikarp Shop's one shiny Magikarp, the Pinsirite, the Ruin's floors and Jirachi, warp tiles to the gate {_s2}")
 
+# ---- Safari S3 (12-14): the caves off Area 3 - Seafoam Cave (Articuno), the Ice Cave (Regice), the Rock Cave's three floors
+#      (Regirock, Aerodactyl, Registeel); each cave's own Pokemon, its items, its warp tile to the gate; the Ice Cave's basement
+#      stays shut (Sami's made-up forms)
+_s3 = {}
+_badges0 = dict(story.badges)
+story.badges = dict(story.badges, ORRE=["PHENAC", "PYRITE", "AGATE", "SNAGEM", "GATEON", "KEY_LAIR", "REALGAM", "CITADARK"])
+for _f in ("articuno", "regice", "regirock", "aerodactyl", "registeel", "kings_rock", "steelixite", "aggronite", "metagrossite"):
+    story.story_flags.pop(f"orre_safari_{_f}" + ("_done" if _f in ("articuno", "regice", "regirock", "aerodactyl", "registeel") else ""), None)
+for _it in ("KINGS_ROCK", "STEELIXITE", "AGGRONITE", "METAGROSSITE"):
+    story.inventory.pop(_it, None)
+g.arrive_floor = (_osf.ZONE, 3, [25, 5])
+story.current_area_key, story.last_area_key = _osf.ZONE, "ORRE_SAFARI_GATE"
+d = _PS(g); g.change_state(d); frames(d, 3)
+_til1(lambda s: s is d and not d.dialogue_box.visible, 80)
+_tm3 = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))["ORRE_SAFARI_ZONE"]["floors"]
+
+
+def _door(fl, to):   # (the tile on floor fl that leads to floor `to`, and the one below it to step up from)
+    k = next(k for k, t in _tm3[fl]["links"].items() if t[0] == to)
+    return tuple(int(v) for v in k.split(","))
+
+
+def _into(fl, to, step=(0, -1)):
+    x, y = _door(fl, to)
+    _at(fl, (x - step[0], y - step[1])); _go(*step)
+    return d.run.index == to
+
+
+_s3["into Seafoam Cave"] = _into(3, 9)
+frames(d, 2)
+pygame.image.save(g.screen, f"{S}/s3_seafoam.png")
+_s3["back out to Area 3"] = _into(9, 3, (0, 1))
+_s3["into the Ice Cave"] = _into(3, 10)
+_s3["ice basement shut"] = not any(t[0] not in (3,) for t in _tm3[10]["links"].values())
+_s3["into the Rock Cave"] = _into(3, 11, (1, 0))
+_s3["up to 2F"] = _into(11, 12, (1, 0)) or d.run.index == 12
+_ok = True
+for _fi, _key in ((9, "seafoam"), (10, "ice"), (11, "rock1"), (12, "rock2"), (13, "rockb1")):
+    _tb = (_tm3[_fi].get("wild_tables") or {}).get("ALL", {}).get("grass", [])
+    _ok = _ok and {r[0] for r in _tb} == set(_osf.AREAS[_key][1]) and 0 not in {r[0] for r in _tb}
+_s3["caves' own Pokemon"] = _ok
+_s3["warp tiles to the gate"] = all("v" in "".join(_tm3[i]["art"]) for i in range(9, 14))
+# the items
+_got = {}
+for _fi, _txt, _it, _n in ((9, "KING'S ROCK", "KINGS_ROCK", 6), (11, "STEELIXITE", "STEELIXITE", 1), (13, "AGGRONITE", "AGGRONITE", 1),
+                           (13, "METAGROSSITE", "METAGROSSITE", 1)):
+    _at(_fi, (10, 10))
+    _ib = next((m for m in d.run.floor.movers if isinstance(m.payload, dict) and m.payload.get("text") == _txt), None)
+    if _ib is not None:
+        d._use_figure(_ib)
+        _til1(lambda s: s is d and not d.dialogue_box.visible, 200)
+    _got[_it] = story.inventory.get(_it, 0) == _n
+_s3["items"] = all(_got.values())
+# the five legendaries: each one's battle
+_bt = {}
+for _fi, _txt in ((9, "ARTICUNO"), (10, "REGICE"), (11, "REGIROCK"), (12, "AERODACTYL"), (13, "REGISTEEL")):
+    _at(_fi, (10, 10))
+    if _txt == "REGIROCK":
+        pygame.image.save(g.screen, f"{S}/s3_regirock.png")
+    _lg = next((m for m in d.run.floor.movers if isinstance(m.payload, dict) and m.payload.get("text") == _txt), None)
+    if _lg is not None:
+        d._use_figure(_lg)
+    _b = _til1(lambda s: "Battle" in type(s).__name__, 300)
+    _bt[_txt] = _b is not None and any(getattr(p, "id", None) == {"ARTICUNO": 144, "REGICE": 378, "REGIROCK": 377,
+                                                                  "AERODACTYL": 142, "REGISTEEL": 379}[_txt]
+                                       for p in (getattr(_b, "opponent_team", None) or []))
+    g.change_state(d); frames(d, 2)
+_s3["legendary battles"] = all(_bt.values())
+story.badges = _badges0
+check(all(_s3.values()) and len(_s3) == 10, f"Safari S3: the caves off Area 3 - in and out, each one's own Pokemon, the King's "
+      f"Rocks and Mega Stones, Articuno, Regice, Regirock, Aerodactyl and Registeel, warp tiles to the gate {_s3} {_got} {_bt}")
+
 g.walk_towns = False
 print(f"##### {fails} failures")

@@ -5,7 +5,7 @@
     "328": 10,
     "446": 2
   },
-  "ORRE_SAFARI_ZONE_PERCENTAGES": {"23": 7, "163": 7, "56": 7, "52": 7, "29": 7, "32": 7, "43": 7, "16": 7, "261": 7, "19": 7, "161": 7, "21": 7, "276": 7, "263": 7, "10": 7, "314": 7, "165": 7, "290": 7, "25": 7, "204": 7, "127": 7, "123": 7, "285": 7, "167": 7, "48": 7, "313": 7, "13": 7, "265": 7, "193": 7, "339": 7, "318": 7, "170": 7, "147": 7, "349": 7, "118": 7, "116": 7, "370": 7, "226": 7, "211": 7, "369": 7, "223": 7, "283": 7, "72": 7, "320": 7, "278": 7, "351": 7, "132": 7, "352": 7, "108": 7, "327": 7, "359": 7, "228": 7, "198": 7, "63": 7, "358": 7, "96": 7, "203": 7, "122": 7, "177": 7, "280": 7, "325": 7, "202": 7, "201": 7},
+  "ORRE_SAFARI_ZONE_PERCENTAGES": {"23": 7, "163": 7, "56": 7, "52": 7, "29": 7, "32": 7, "43": 7, "16": 7, "261": 7, "19": 7, "161": 7, "21": 7, "276": 7, "263": 7, "10": 7, "314": 7, "165": 7, "290": 7, "25": 7, "204": 7, "127": 7, "123": 7, "285": 7, "167": 7, "48": 7, "313": 7, "13": 7, "265": 7, "193": 7, "339": 7, "318": 7, "170": 7, "147": 7, "349": 7, "118": 7, "116": 7, "370": 7, "226": 7, "211": 7, "369": 7, "223": 7, "283": 7, "72": 7, "320": 7, "278": 7, "351": 7, "132": 7, "352": 7, "108": 7, "327": 7, "359": 7, "228": 7, "198": 7, "63": 7, "358": 7, "96": 7, "203": 7, "122": 7, "177": 7, "280": 7, "325": 7, "202": 7, "201": 7, "366": 7, "341": 7, "98": 7, "270": 7, "183": 7, "60": 7, "54": 7, "90": 7, "79": 7, "120": 7, "194": 7, "225": 7, "124": 7, "86": 7, "215": 7, "361": 7, "363": 7, "220": 7, "35": 7, "104": 7, "50": 7, "206": 7, "39": 7, "246": 7, "66": 7, "46": 7, "231": 7, "111": 7, "27": 7, "213": 7, "216": 7, "41": 7, "304": 7, "343": 7, "374": 7, "337": 7, "296": 7, "303": 7, "307": 7, "338": 7, "328": 7, "293": 7, "222": 7, "355": 7, "92": 7, "74": 7, "200": 7, "299": 7, "95": 7, "302": 7, "353": 7},
   "STORY_PROGRESSION": {
     "OUTSKIRT_STAND": {
       "mart_stock": [
@@ -4942,6 +4942,177 @@
               "Something small floats at the top of the ruin... Chi!"
             ]
           }
+        },
+        {
+          "text": "ARTICUNO",
+          "action": "BOSS",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_articuno_done",
+          "boss": {
+            "id": 144,
+            "name": "Articuno",
+            "level": 40,
+            "victory_flag": "orre_safari_articuno_done",
+            "lines": [
+              "An icy wind sweeps the cave... Articuno!"
+            ]
+          }
+        },
+        {
+          "text": "REGICE",
+          "action": "BOSS",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_regice_done",
+          "boss": {
+            "id": 378,
+            "name": "Regice",
+            "level": 40,
+            "victory_flag": "orre_safari_regice_done",
+            "lines": [
+              "Its body glows... Regice!"
+            ]
+          }
+        },
+        {
+          "text": "REGIROCK",
+          "action": "BOSS",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_regirock_done",
+          "boss": {
+            "id": 377,
+            "name": "Regirock",
+            "level": 40,
+            "victory_flag": "orre_safari_regirock_done",
+            "lines": [
+              "Its body glows... Regirock!"
+            ]
+          }
+        },
+        {
+          "text": "AERODACTYL",
+          "action": "BOSS",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_aerodactyl_done",
+          "boss": {
+            "id": 142,
+            "name": "Aerodactyl",
+            "level": 40,
+            "victory_flag": "orre_safari_aerodactyl_done",
+            "lines": [
+              "A shriek echoes off the rock... Aerodactyl!"
+            ]
+          }
+        },
+        {
+          "text": "REGISTEEL",
+          "action": "BOSS",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_registeel_done",
+          "boss": {
+            "id": 379,
+            "name": "Registeel",
+            "level": 40,
+            "victory_flag": "orre_safari_registeel_done",
+            "lines": [
+              "Its body glows... Registeel!"
+            ]
+          }
+        },
+        {
+          "text": "KING'S ROCK",
+          "action": "EVENT",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_kings_rock",
+          "event": {
+            "lines": [
+              "Six King's Rocks! You took them."
+            ],
+            "flag": "orre_safari_kings_rock",
+            "gift_item": {
+              "KINGS_ROCK": 6
+            }
+          },
+          "found": true
+        },
+        {
+          "text": "DEEP SEA TOOTH",
+          "action": "EVENT",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_deep_sea_tooth",
+          "event": {
+            "lines": [
+              "Six Deep Sea Tooths! You took them."
+            ],
+            "flag": "orre_safari_deep_sea_tooth",
+            "gift_item": {
+              "DEEP_SEA_TOOTH": 6
+            }
+          },
+          "found": true
+        },
+        {
+          "text": "DEEP SEA SCALE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_deep_sea_scale",
+          "event": {
+            "lines": [
+              "Six Deep Sea Scales! You took them."
+            ],
+            "flag": "orre_safari_deep_sea_scale",
+            "gift_item": {
+              "DEEP_SEA_SCALE": 6
+            }
+          },
+          "found": true
+        },
+        {
+          "text": "STEELIXITE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_steelixite",
+          "event": {
+            "lines": [
+              "A Steelixite! You took it."
+            ],
+            "flag": "orre_safari_steelixite",
+            "gift_item": {
+              "STEELIXITE": 1
+            }
+          },
+          "found": true
+        },
+        {
+          "text": "AGGRONITE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_aggronite",
+          "event": {
+            "lines": [
+              "A Aggronite! You took it."
+            ],
+            "flag": "orre_safari_aggronite",
+            "gift_item": {
+              "AGGRONITE": 1
+            }
+          },
+          "found": true
+        },
+        {
+          "text": "METAGROSSITE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_metagrossite",
+          "event": {
+            "lines": [
+              "A Metagrossite! You took it."
+            ],
+            "flag": "orre_safari_metagrossite",
+            "gift_item": {
+              "METAGROSSITE": 1
+            }
+          },
+          "found": true
         }
       ],
       "travel_options": [],
