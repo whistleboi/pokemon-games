@@ -18837,7 +18837,18 @@
      "_buildings_in_picture": true
     },
     "people": [
-     "Dept. Store",
+     {
+      "text": "TM clerk",
+      "action": "SHOP",
+      "stock": [
+       "TM172",
+       "TM163",
+       "TM055",
+       "TM058",
+       "TM292",
+       "TM240"
+      ]
+     },
      {
       "text": "Clerk ",
       "action": "EVENT",
@@ -18847,15 +18858,7 @@
        ]
       }
      },
-     {
-      "text": "Clerk",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Please come again!"
-       ]
-      }
-     },
+     "Dept. Store",
      {
       "text": "Lady",
       "action": "EVENT",
@@ -19758,8 +19761,23 @@
       "text": "Game designer",
       "action": "EVENT",
       "event": {
+       "requires": [
+        "caught_kanto:150"
+       ],
+       "fail": [
+        "I'm the game designer! Filling up your Pokédex is tough, but don't give up!",
+        "When you've caught 150 kinds, come show me. I'll have something for you!"
+       ],
        "lines": [
-        "I'm the game designer! Filling up your Pokédex is tough, but don't give up!"
+        "I'm the game designer! Wow! You've completed the Pokédex!",
+        "Congratulations! Here's your Diploma!"
+       ],
+       "gift_item": {
+        "DIPLOMA": 1
+       },
+       "flag": "got_diploma_kanto",
+       "done": [
+        "I'm the game designer! You completed the Pokédex. That's amazing!"
        ]
       }
      },
@@ -30862,7 +30880,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccc",
    "c...ccccc.c...ccccccc............cccccccccccccccc",
    "c......cc.c......cccc............ccccccccccccNccc",
-   "c.................ccc............ccc..ccccccc..cc",
+   "c.................ccc............cccN.ccccccc..cc",
    "c.................ccccc..cccccc..cc...cccccc...cc",
    "c.........cccc..ccccccc..cccccc..cccc.cccc.....cc",
    "cccc..cccccccc..ccccc......cccc..cccc..cc......cc",
@@ -30895,7 +30913,7 @@
    "ccc.....cccccc..cccccccccccccccccccc...cccccccccc",
    "cc.N...N.cccc......cccc.....ccccc...........ccccc",
    "c.........cc......cccc......ccccc.cc..ccc...ccN.c",
-   "c....v...Nc.....................c...............c",
+   "c....v...Nc...................N.c...............c",
    "ccccvcvcccccccccccccccccccccccccccccccccccccccccc"
   ],
   "exits": {
@@ -30915,6 +30933,7 @@
   },
   "people": [
    "THUNDER STONE",
+   "ITEM BALL",
    "CHALLENGE ZAPDOS",
    "ELIXIR",
    "TM007",
@@ -30922,7 +30941,8 @@
    "TALK TO THE MANAGER",
    "RETURN THE MACHINE PART",
    "TM166",
-   "Trader"
+   "Trader",
+   "ITEM BALL "
   ],
   "moves": {
    "5,11": {
@@ -36196,7 +36216,16 @@
    "_buildings_in_picture": true
   },
   "people": [
-   "DIG IN THE SAND"
+   {
+    "text": "Beachcomber",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "The sea currents wash all sorts of good things up on this beach.",
+      "That's why I come here so often. Keep your eyes peeled!"
+     ]
+    }
+   }
   ],
   "trainer_spots": [
    "Amara"
@@ -36210,16 +36239,6 @@
     8,
     19
    ]
-  },
-  "moves": {
-   "13,20": {
-    "m": "wander",
-    "d": "udlr",
-    "r": [
-     1,
-     1
-    ]
-   }
   },
   "hidden": {
    "8,20": "STARDUST",
@@ -36244,7 +36263,17 @@
      40
     ]
    }
-  ]
+  ],
+  "moves": {
+   "13,20": {
+    "m": "wander",
+    "d": "udlr",
+    "r": [
+     1,
+     1
+    ]
+   }
+  }
  },
  "KINDLE_ROAD": {
   "art": [
@@ -42745,7 +42774,7 @@
    "c.5..c444.4444..6..ccc66cc66c",
    "c.5.33333.33336c....cc..cc..c",
    "c.5ccccc.....5.3.333........c",
-   "c.5cc...3333333c.444..N.....c",
+   "c.5cc...3333333c.444........c",
    "c..c..cccccccccc....cc......c",
    "cc...cccN.........cccc..v...c",
    "ccccccccccccccccccccccccccccc"
@@ -42770,7 +42799,6 @@
    "CONFRONT THE ADMIN",
    "RECOVER THE GEMS",
    "PEARL",
-   "UNLOCK THE DOORS",
    "BIG PEARL"
   ],
   "signs": [

@@ -544,7 +544,7 @@ class RouteMenu:
             return lambda: self.game.change_state(GameCornerState(self.game, self))
         if action == "DAYCARE":
             from src.states.daycare import DaycareState
-            return lambda: self.game.change_state(DaycareState(self.game, self))
+            return lambda: self.game.change_state(DaycareState(self.game, self, solo=bool((item or {}).get("solo"))))
         if action == "CATCH":
             return self.action_search_pokemon
         if action == "TRAINER":

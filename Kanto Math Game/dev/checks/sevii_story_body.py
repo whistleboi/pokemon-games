@@ -69,9 +69,9 @@ check(st._check_route_condition(opt("BERRY_FOREST", "FIND LOSTELLE")["condition"
 zard = mk(6)
 zard.level = 50
 story.player_team = [zard]
-said = run("CAPE_BRINK", "VISIT THE MOVE TUTOR")
-from src.pokemon import moves as _ml
-check("BLAST-BURN" in _ml.move_pool(g, zard), f"tutor: {said[-1][-1] if said else said}")
+_cbt = opt("CAPE_BRINK", "VISIT THE MOVE TUTOR")["event"].get("tutor") or {}
+check(set(_cbt.get("choices") or []) == {"FRENZY-PLANT", "BLAST-BURN", "HYDRO-CANNON"} and _cbt.get("min_friend") == 255,
+      f"Cape Brink's tutor: the three ultimate moves, you pick, full friendship (FireRed; played in kanto_events) {_cbt}")
 
 print("5) Islands 4-7 and the gems")
 story.story_flags.update({"beat_champion": True, "unlocked_national_dex": True, "met_celio": True})
@@ -92,7 +92,7 @@ check(any((b.get("open_with") or {}).get("flag") == "dotted_hole_open" and "has_
 story.story_flags["dotted_hole_open"] = True   # (the walk itself is in sevii_maps)
 run("DOTTED_HOLE", "TAKE THE SAPPHIRE")
 check(_wh_open(), "Gideon steals it: warehouse open (Five Isle Meadow's way north)")
-run("ROCKET_WAREHOUSE", "UNLOCK THE DOORS")
+# (12-13, Jordan: the extra number lock is gone - the two passwords open the Warehouse, as FireRed)
 run("ROCKET_WAREHOUSE", "CONFRONT THE ADMIN")
 from src.world import levels
 _arch = lineup(battle_of(g.current_state))
