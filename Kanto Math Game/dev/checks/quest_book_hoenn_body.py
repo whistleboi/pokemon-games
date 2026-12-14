@@ -9,7 +9,9 @@ check(all(i in jmissions for i in hids), "every Hoenn chapter's mission exists")
 hmain = [m for m in jmissions if m.startswith("hoenn_") and jmissions[m]["type"] == "MAIN"]
 check(sorted(set(hmain) - set(hids)) == [], f"every Hoenn story mission is in the book (missing: {sorted(set(hmain) - set(hids))})")
 hk = [k for k, a in prog.items() if str(a.get("region", "")).upper() == "HOENN"]
-hused = set(re.findall(r"TM\d{3}", json.dumps([prog[k] for k in hk]) + json.dumps([tmaps[k] for k in hk if k in tmaps])))
+_htxt = json.dumps([prog[k] for k in hk]) + json.dumps([tmaps[k] for k in hk if k in tmaps])
+_bymove = {d.get("move"): k for k, d in tms.items()}   # (shelves may say "TM:MOVE" - Hoenn G2, 12-13)
+hused = set(re.findall(r"TM\d{3}", _htxt)) | {_bymove[m] for m in re.findall(r"\"TM:([A-Z0-9-]+)\"", _htxt) if m in _bymove}
 hgiven = [t[1]["tm"] for f in ft["HOENN"] for t in f["tiers"] if t[1].get("tm")]
 check(all(k in tms for k in hgiven) and len(hgiven) == len(set(hgiven)), "Hoenn Feat TMs: real, none twice")
 check(not (set(hgiven) & hused), f"no Hoenn Feat TM is also on Hoenn's maps / people ({sorted(set(hgiven) & hused)})")

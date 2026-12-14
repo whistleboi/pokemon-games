@@ -1683,23 +1683,6 @@
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
         {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "has_balls", "color": "GREEN"},
         {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"},
-        {
-          "text": "OPEN THE CHAMBERS",
-          "action": "EVENT",
-          "color": "GOLD",
-          "event": {
-            "puzzle": "tanoby",
-            "lines": [
-              "Unown of every shape swirl out of the seven chambers!"
-            ],
-            "puzzle_fail": [
-              "The chamber doors stay sealed."
-            ],
-            "flag": "tanoby_chambers_open"
-          },
-          "flag_condition": "not tanoby_chambers_open",
-          "door": "key"
-        },
         {"text": "Seven Island", "action": "EXIT", "target_area": "SEVEN_ISLAND", "condition": "can_exit", "color": "RED"},
         {"text": "Canyon Entrance", "action": "EXIT", "target_area": "CANYON_ENTRANCE", "condition": "can_exit", "color": "RED"},
         {"text": "TANOBY RUINS", "action": "EXIT", "target": "TANOBY_RUINS", "condition": "can_exit", "color": "RED"},
@@ -1743,33 +1726,17 @@
       "area_type": "wild_route",
       "route_name": "Faraway Island",
       "region": "KANTO",
-      "level": 60,
+      "level": 30,
       "subregion": "SEVII",
       "battle_type": "forest",
       "min_rounds": 0,
       "trainer_pool": [],
       "route_menu": [
         {
-          "text": "FOLLOW THE PINK SHADOW",
-          "action": "EVENT",
-          "color": "GOLD",
-          "event": {
-            "lines": [
-              "Tall grass sways on the uncharted island. Something pink giggles and darts away...",
-              "It only shows itself to a trainer who has caught all 150 other Kanto Pokemon.",
-              "Your Pokedex: {kanto_caught} of the 150 Kanto Pokemon. {kanto_missing} still to catch!"
-            ]
-          },
-          "condition": "not:caught_range:1-150"
-        },
-        {
           "text": "CHALLENGE MEW",
           "action": "BOSS",
           "color": "GOLD",
-          "condition": [
-            "boss_not_defeated",
-            "caught_range:1-150"
-          ]
+          "condition": ["boss_not_defeated"]
         },
         {
           "text": "Seagallop to One Island",
@@ -1782,13 +1749,13 @@
       "next_area": "ONE_ISLAND",
       "area_boss": {
         "id": 151,
-        "name": "Mew",
+        "name": "Mew", "level": 30,
         "victory_flag": "caught_mew"
       }
     },
         "THREE_ISLE_PORT": {"area_type": "wild_route", "route_name": "Three Isle Port", "region": "KANTO", "subregion": "SEVII", "level": 44, "battle_type": "field", "wild_pool_percentages": "THREE_ISLE_PORT_PERCENTAGES", "min_rounds": 1, "trainer_pool": [], "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "has_balls", "color": "GREEN"}, {"text": "Three Island", "action": "EXIT", "target_area": "THREE_ISLAND", "condition": "can_exit", "color": "RED"}, {"text": "PROSPECTOR", "action": "EVENT", "event": {"stages": [{"flag": "got_nugget_prospector", "gift_item": {"NUGGET": 1}, "lines": ["Prospector: Howdy! I'm digging for gold in this tunnel.", "Prospector: Look what I found! You have it, I've got plenty."]}, {"lines": ["Prospector: There's more gold in these walls, I just know it!"]}]}}], "next_area": "THREE_ISLAND"},
         "NAVEL_ROCK": {"border": true, "fly_island": true, "fly_group": "Faraway Islands", "boat_home": {"dock": "ONE_ISLAND", "HOENN": "LILYCOVE_CITY"}, "area_type": "dungeon", "route_name": "Navel Rock", "region": "KANTO", "battle_type": "cave", "min_rounds": 0, "trainer_pool": [], "route_menu": [{"text": "SEEK LUGIA", "action": "BOSS", "color": "GOLD", "flag_condition": "not navel_rock_lugia", "boss": {"id": 249, "level": 70, "name": "Lugia", "victory_flag": "navel_rock_lugia", "lines": ["A powerful presence fills the air... Lugia appears!"]}, "condition": []}, {"text": "SEEK HO-OH", "action": "BOSS", "color": "GOLD", "flag_condition": "not navel_rock_ho_oh", "boss": {"id": 250, "level": 70, "name": "Ho-Oh", "victory_flag": "navel_rock_ho_oh", "lines": ["A powerful presence fills the air... Ho-Oh appears!"]}, "condition": []}, {"text": "SEAGALLOP TO ONE ISLAND", "action": "EXIT", "target": "ONE_ISLAND", "condition": "can_exit", "color": "RED"}, {"text": "SAIL HOME", "action": "EVENT", "event": {"stages": [{"requires": ["playing_region:HOENN"], "lines": ["Sailor: All aboard! Back to Lilycove City."], "travel": "LILYCOVE_CITY"}, {"lines": ["Sailor: All aboard! Back to One Island."], "travel": "ONE_ISLAND"}]}}], "next_area": "ONE_ISLAND", "subregion": "SEVII", "level": 60},
-        "BIRTH_ISLAND": {"border": true, "fly_island": true, "fly_group": "Faraway Islands", "boat_home": {"dock": "ONE_ISLAND", "HOENN": "LILYCOVE_CITY"}, "area_type": "dungeon", "route_name": "Birth Island", "region": "KANTO", "battle_type": "cave", "min_rounds": 0, "trainer_pool": [], "route_menu": [{"text": "SEEK DEOXYS", "action": "BOSS", "color": "GOLD", "flag_condition": "not birth_island_deoxys", "boss": {"id": 386, "level": 30, "name": "Deoxys", "victory_flag": "birth_island_deoxys", "lines": ["A powerful presence fills the air... Deoxys appears!"]}, "condition": []}, {"text": "SEAGALLOP TO ONE ISLAND", "action": "EXIT", "target": "ONE_ISLAND", "condition": "can_exit", "color": "RED"}, {"text": "SAIL HOME", "action": "EVENT", "event": {"stages": [{"requires": ["playing_region:HOENN"], "lines": ["Sailor: All aboard! Back to Lilycove City."], "travel": "LILYCOVE_CITY"}, {"lines": ["Sailor: All aboard! Back to One Island."], "travel": "ONE_ISLAND"}]}}], "next_area": "ONE_ISLAND", "subregion": "SEVII", "level": 60}
+        "BIRTH_ISLAND": {"border": true, "fly_island": true, "fly_group": "Faraway Islands", "boat_home": {"dock": "ONE_ISLAND", "HOENN": "LILYCOVE_CITY"}, "area_type": "dungeon", "route_name": "Birth Island", "region": "KANTO", "battle_type": "cave", "min_rounds": 0, "trainer_pool": [], "route_menu": [{"text": "SEEK DEOXYS", "action": "EVENT", "color": "GOLD", "flag_condition": "not birth_island_deoxys", "event": {"world": "deoxys_triangle", "text": "SEEK DEOXYS", "boss": {"id": 386, "level": 30, "name": "Deoxys", "victory_flag": "birth_island_deoxys", "lines": ["The triangle shatters into light... and Deoxys appears!"]}}}, {"text": "SEAGALLOP TO ONE ISLAND", "action": "EXIT", "target": "ONE_ISLAND", "condition": "can_exit", "color": "RED"}, {"text": "SAIL HOME", "action": "EVENT", "event": {"stages": [{"requires": ["playing_region:HOENN"], "lines": ["Sailor: All aboard! Back to Lilycove City."], "travel": "LILYCOVE_CITY"}, {"lines": ["Sailor: All aboard! Back to One Island."], "travel": "ONE_ISLAND"}]}}], "next_area": "ONE_ISLAND", "subregion": "SEVII", "level": 60}
     },
   "JOURNAL_MISSIONS": [
     {
