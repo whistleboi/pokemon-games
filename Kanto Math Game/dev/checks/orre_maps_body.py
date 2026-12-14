@@ -984,5 +984,149 @@ _g7["move people"] = (_rp.get("Move Deleter", {}).get("quips") == "move_deleter"
 check(all(_g7.values()), f"G7a: the shut doors open - Poppy Field (Bellossom, then its Miracle Seed), the Gym's Charizard cave, "
       f"Realgam's Dojo (punch tutor, the three Hitmon) and the move people's house {_g7}")
 
+# ---- G7b (12-14): the fan game's Kaizo House behind the Battle Frontier's door - six rooms, each trainer at your best
+#      level + 1 (doubles, no Bag), a loss starts the run over, the field moves to get across (by the move: Orre has no HMs),
+#      Room 6's Dive puzzle, Chaz stepping aside, hidden Lv 100 traps and the Lv 100 Shedinja (src/world/orre_kaizo.py)
+from src.world import orre_kaizo as _K
+from src.dungeon import core as _core
+g.dungeon_routes = True
+_g7b = {}
+story.story_flags["beat_orre_champion"] = True
+_bf = _TMJ["ORRE_BATTLE_FRONTIER"]["floors"]
+_g7b["door"] = len(_bf) == 12 and _bf[0]["links"].get("26,5", [None])[0] == 4 and _bf[10].get("dive") == 11
+_mud = next(p_ for p_ in story.player_team if p_)
+_ti = _K.team_info(story, 1)
+_g7b["scaled"] = set(_ti["levels"]) <= {min(100, _K.top_level(story) + 1), 5} and _ti["double"] and _ti["no_bag"]
+for _i in range(1, 7):
+    story.story_flags[_K.FLAG % _i] = True
+story.story_flags.pop(_K.FLAG % 3, None); story.story_flags[_K.PENDING] = 3
+_g7b["loss resets"] = _K.condition(story, "room1") and not any(story.story_flags.get(_K.FLAG % _i) for _i in range(1, 7))
+r = route("ORRE_BATTLE_FRONTIER", "REALGAM_TOWER")
+
+
+def _kz(fi, spot):
+    r.run.jump_floor(fi, spot); r._scene_key = None
+    r._clear_boulders()
+    return r.run.floor
+
+
+_mv0 = list(_mud.moves)
+_mud.moves = ["TACKLE"]
+_shut = _kz(5, (10, 4)).tiles[3][10] == _core.WALL and _kz(8, (3, 12)).tiles[8][9] == _core.WALL
+_mud.moves = ["CUT", "SURF", "WATERFALL", "DIVE"]
+_g7b["field moves"] = _shut and _kz(5, (10, 4)).tiles[3][10] == _core.FLOOR and _kz(8, (3, 12)).tiles[8][9] == _core.SURF
+for _i in range(1, 7):
+    story.story_flags[_K.FLAG % _i] = True
+_kz(10, (8, 10)); frames(r, 30); r.dive_here()
+_under = r.run.index
+r.run.player = (4, 4); r.surface_here()
+_g7b["dive"] = (_under, r.run.index, tuple(r.run.player)) == (11, 10, (4, 4))
+r._sync_figures()   # (as after his battle: the figures are placed when the map loads, with Room 6 not yet won)
+_g7b["chaz aside"] = not r.run.floor.mover_at(18, 2) and bool(r.run.floor.mover_at(19, 2))
+for _n in _K.TRAPS:
+    story.story_flags.pop(_K.trap_flag(_n), None)
+_kz(5, (16, 11)); frames(r, 20)
+r.run.player = (16, 12)
+for _ in range(400):
+    _b = g.current_state
+    if type(_b).__name__ == "WildBattleState":
+        break
+    _box = getattr(_b, "dialogue_box", None)
+    if _box is not None and getattr(_box, "visible", False):
+        _box.advance()
+    frames(_b)
+_g7b["trap"] = getattr(getattr(g.current_state, "opponent_pokemon", None), "id", None) == 377 and g.current_state.opponent_pokemon.level == 100
+story.story_flags.pop(_K.PRIZE, None)
+_n0 = len([p_ for p_ in list(story.player_team) + list(story.pc_pokemon or []) if p_ and p_.id == 292])
+_K._prize(r, {}, [], lambda lines: None)
+_g7b["shedinja"] = len([p_ for p_ in list(story.player_team) + list(story.pc_pokemon or []) if p_ and p_.id == 292 and p_.level == 100]) == _n0 + 1
+_mud.moves = _mv0
+check(all(_g7b.values()), f"G7b: the Kaizo House - its door from the Frontier, trainers at your level + 1 (doubles, no Bag), a loss "
+      f"starts it over, field moves by the move, Room 6's Dive, Chaz steps aside, a hidden Regirock, the Shedinja {_g7b}")
+
+# ---- G7c (12-14): the fan game's Shopping Mall - by bike from Orre's towns; its lawn path, then the shop floor: ten shelves
+#      as sold there, the Pokemon sellers, the shiny-maker, the Mega Stone man, the tutor (src/world/orre_mall.py)
+from src.states.systems.pick_list import PickListState as _PLS
+from src.states.systems import PokeMartState as _PMS
+_TMJ = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_sp7 = g.loader.area_data["STORY_PROGRESSION"]
+_g7c = {}
+_g7c["bike in"] = all(any(o.get("target_area") == "ORRE_SHOPPING_MALL" and o.get("door") == "cycle" for o in _sp7[a]["travel_options"])
+                      for a in ("OUTSKIRT_STAND", "PHENAC_CITY", "PYRITE_TOWN", "AGATE_VILLAGE", "GATEON_PORT", "REALGAM_TOWER"))
+_g7c["bike out"] = {o["target_area"] for o in _sp7["ORRE_SHOPPING_MALL"]["travel_options"]} >= {"OUTSKIRT_STAND", "PHENAC_CITY"}
+t = town("ORRE_SHOPPING_MALL", "PHENAC_CITY")
+frames(t, 2)
+pygame.image.save(g.screen, f"{S}/g7c_mall_lawn.png")
+_door = next(tuple(int(v) for v in d.split(",")) for d, n in _TMJ["ORRE_SHOPPING_MALL"]["inside"].items() if n == "mall")
+_g7c["in"] = walk_to(t, _door) and t.room == "mall"
+frames(t, 2)
+pygame.image.save(g.screen, f"{S}/g7c_mall_floor.png")
+_who = {o.get("text") for o in t._people().values()}
+_g7c["sellers"] = {"Poke Mart", "TM Shop (attacks)", "TM Shop (support)", "Battle Items", "Training Goods", "Gem Shop", "Stone Shop",
+                   "Mega Stone Dealer", "Shiny Stylist", "Breeder", "Fossil Collector", "Move Tutor (Mall)"} <= _who
+
+
+def _til(cond, n=300):
+    for _ in range(n):
+        st = g.current_state
+        if cond(st):
+            return st
+        box = getattr(st, "dialogue_box", None)
+        if getattr(st, "npc_active", False):
+            st.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=(640, 600))])
+        elif box is not None and getattr(box, "visible", False):
+            box.advance()
+        st.update(); st.draw()
+    return None
+
+
+_tms = next(s for s, o in t._people().items() if o.get("text") == "TM Shop (attacks)")
+_g7c["across the counter"] = t.grid[_tms[1] + 1][_tms[0]] == "m" and walk_to(t, (_tms[0], _tms[1] + 2))
+t.anim = 0
+t.step(0, -1)   # (into the counter: talks to the clerk behind it, as in a Mart)
+_m = _til(lambda s: isinstance(s, _PMS))
+_g7c["tm shelf"] = _m is not None and "TM126" in (_m.stock or []) and len(_m.stock) == 19 and "TM094" not in _m.stock
+if _m is not None:
+    pygame.image.save(g.screen, f"{S}/g7c_mall_tms.png")
+    _m.exit_shop()
+_tap_through(t)
+story.money = 100000
+_n0 = len(story.player_team)
+_talk_to(t, "Breeder")
+_pl = _til(lambda s: isinstance(s, _PLS))
+if _pl is not None:
+    pygame.image.save(g.screen, f"{S}/g7c_mall_breeder.png")
+    _pl.pick(1)
+_new = story.player_team[-1] if len(story.player_team) > _n0 else None
+_g7c["bought Bulbasaur"] = (_new is not None and _new.id == 1 and int(_new.level) == 10 and _new.nature == "MODEST"
+                            and "LEECH-SEED" in _new.moves and story.money == 97000)
+_tap_through(t)
+_talk_to(t, "Shiny Stylist")
+_pl = _til(lambda s: isinstance(s, _PLS))
+if _pl is not None:
+    _pl.pick(len(story.player_team) - 1)
+_g7c["shiny"] = _new is not None and _new.is_shiny and story.money == 94000
+_tap_through(t)
+_talk_to(t, "Mega Stone Dealer")
+_pl = _til(lambda s: isinstance(s, _PLS))
+if _pl is not None:
+    _pl.pick(len(story.player_team) - 1)   # (the Bulbasaur: no Mega of its own)
+_g7c["no mega"] = story.money == 94000 and not any(k.endswith("ITE") for k, q in story.inventory.items() if q and k == "VENUSAURITE")
+_tap_through(t)
+_new.id = 3
+_talk_to(t, "Mega Stone Dealer")
+_pl = _til(lambda s: isinstance(s, _PLS))
+if _pl is not None:
+    _pl.pick(len(story.player_team) - 1)
+_pl = _til(lambda s: isinstance(s, _PLS) and any(v == "VENUSAURITE" for _l, v in s.choices))
+if _pl is not None:
+    _pl.pick("VENUSAURITE")
+_g7c["venusaurite"] = story.inventory.get("VENUSAURITE", 0) == 1 and story.money == 44000
+_tap_through(t)
+_mt = next((o for o in t._people().values() if o.get("text") == "Move Tutor (Mall)"), {})
+_g7c["tutor"] = (_mt.get("event") or {}).get("tutor", {}).get("choices", [])[:3] == ["GRASS-PLEDGE", "FIRE-PLEDGE", "WATER-PLEDGE"]
+check(all(_g7c.values()), f"G7c: the Shopping Mall - by bike from six towns; its path, the shop floor, the shelves, a starter "
+      f"for $3,000, the shiny-maker, the Mega Stone man (none for a Bulbasaur), the tutor {_g7c}")
+
 g.walk_towns = False
 print(f"##### {fails} failures")

@@ -1342,6 +1342,9 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         return _noble.menu_buttons(self)
 
     def _open_bag(self):
+        if getattr(self, "battle_options", {}).get("no_bag"):   # (a "no_bag" battle: no items - the fan game's Kaizo House, Orre G7b 12-14)
+            self.show_message(["Items can't be used in this battle!"], callback=self.return_to_menu)
+            return
         from src.states.systems import BagState
         self.game.change_state(BagState(self.game, self, context="battle"))
 
@@ -2897,6 +2900,10 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                     continue
                 if item.startswith(("POKEMON_", "EGG_")):
                     continue
+                if item.startswith("RIBBON_"):   # (a Ribbon for the whole team: Red's Legend Ribbon, HGSS; Johto 12-14)
+                    from src.pokemon.contest import ribbon_label
+                    msgs.append(f"{getattr(self.game, 'player_name', 'You')} put the {ribbon_label(item[7:])} on the team!")
+                    continue
 
                 if item in key_items and self.game.story_manager.inventory.get(item, 0) > 0:
                     msgs.append(f"You already have the {item.replace('_', ' ').title()}!")
@@ -2982,6 +2989,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
     def exit_battle(self, lost=False):
         from src.pokemon import pokerus as _pkrs   # (after any battle: Pokerus may pass to a party neighbour - 12-13)
         _pkrs.spread(self.game)
+        __import__("src.pokemon.field_abilities", fromlist=["after_battle"]).after_battle(self.game)   # (Pickup / Honey Gather, 12-13)
         if not self.is_trainer_battle:   # (a wild one beaten or lost: a Funfest Mission's count, 12-13)
             __import__("src.world.funfest", fromlist=["battle_over"]).battle_over(self, "won" if self.player_won and not lost else "lost")
             __import__("src.world.dexnav", fromlist=["ended"]).ended(self.game, self.opponent_pokemon, "won" if self.player_won and not lost else "lost")
@@ -3083,6 +3091,12 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                 if not lost:
                     from src.pokemon import breeding
                     breeding.gift_egg(self.game, int(item[4:]))
+                continue
+            if item.startswith("RIBBON_"):   # (a Ribbon on every Pokemon on the team, once each: "RIBBON_LEGEND" - beating Red on Mt.
+                if not lost and self.player_won:   #  Silver, as HGSS; src/pokemon/contest.py SPECIAL_RIBBONS names it. Johto 12-14)
+                    for p in self.game.story_manager.player_team:
+                        if p is not None and not getattr(p, "is_egg", False) and item[7:] not in (getattr(p, "ribbons", None) or []):
+                            p.ribbons.append(item[7:])
                 continue
 
             if item in key_items and self.game.story_manager.inventory.get(item, 0) > 0:
@@ -4281,6 +4295,9 @@ class WildBattleState(TrainerBattleState):
         self.catch_phase = "DECISION"
         self.phase = "MESSAGE"
         lines = [self.BREAK_FREE[min(shakes, 3)]]
+        _fetch = __import__("src.pokemon.field_abilities", fromlist=["ball_fetch"]).ball_fetch(self)   # (Ball Fetch, 12-13)
+        if _fetch:
+            lines.append(_fetch)
         story = self.game.story_manager
         if getattr(self, "_mid_battle_throw", False) and self.opponent_hp > 0:
             self._mid_battle_throw = False

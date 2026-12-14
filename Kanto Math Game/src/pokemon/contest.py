@@ -62,6 +62,7 @@ SPECIAL_RIBBONS = {"GORGEOUS": "Gorgeous Ribbon", "ROYAL": "Royal Ribbon", "GORG
                    "ALERT": "Alert Ribbon", "SHOCK": "Shock Ribbon", "DOWNCAST": "Downcast Ribbon", "CARELESS": "Careless Ribbon",
                    "RELAX": "Relax Ribbon", "SNOOZE": "Snooze Ribbon", "SMILE": "Smile Ribbon", "FOOTPRINT": "Footprint Ribbon",
                    "EFFORT": "Effort Ribbon",
+                   "LEGEND": "Legend Ribbon",   # (HGSS: every Pokemon on the team that beats Red on Mt. Silver; Johto 12-14)
                    # (Alola batch 19, Ultra Sun / Ultra Moon's: src/world/alola_ribbons.py)
                    "BEST_FRIENDS": "Best Friends Ribbon", "ALOLA_CHAMPION": "Alola Champion Ribbon",
                    "BATTLE_TREE_GREAT": "Battle Tree Great Ribbon", "BATTLE_TREE_MASTER": "Battle Tree Master Ribbon",

@@ -1104,7 +1104,7 @@
 
                 {"text": "Trader", "action": "EVENT", "door": "krabbytrade", "color": "GOLD", "event": {"lines": ["I'm looking for a Krabby! Would you trade one for my Voltorb, Billy? He's holding a Berry, too."], "trade": {"want": 98, "give": 100, "item": "CHERI_BERRY", "nickname": "Billy"}, "flag": "olivine_krabby_trade", "done": ["The Krabby you traded me is doing great! I hope Billy is too."]}},
 
-                {"action": "EVENT", "event": {"lines": ["Whenever I'm naughty, Daddy says he'll send me away!"]}, "text": "Little girl", "door": "islandhouse"},
+                {"action": "EVENT", "event": {"world": "seals", "daily": true, "lines": ["Whenever I'm naughty, Daddy says he'll send me away!"]}, "text": "Little girl", "door": "islandhouse"},
 
                 {"action": "EVENT", "event": {"lines": ["On the way to Cianwood there are four little islands. Naughty kids get sent there!"]}, "text": "Man", "door": "islandhouse"}
 
@@ -4190,7 +4190,7 @@
         
                 {"text": "SEEK MOLTRES", "action": "BOSS", "color": "GOLD", "flag_condition": "not mt_silver_moltres_defeated", "boss": {"id": 146, "level": 50, "name": "Moltres", "victory_flag": "mt_silver_moltres_defeated", "lines": ["Heat shimmers off the rocks... Moltres blazes down!"]}, "condition": ["beat_johto_champion"]},
         
-                {"text": "CHALLENGE RED", "action": "EVENT", "color": "GOLD", "flag_condition": "not defeated_red", "event": {"lines": ["At the summit, a silent Trainer stands in the snow.", "...", "......", "Red wants to battle!"], "flag": "defeated_red", "done": ["The summit is quiet. Red has gone.", "...But you get the feeling you'll meet again."], "battle": {"name": "Red", "class": "PKMN_TRAINER", "sprite": "ss_red.png", "team": [25, 196, 143, 3, 6, 9], "levels": [88, 84, 82, 84, 84, 84], "is_boss_battle": true, "rewards": {"balls": 30, "MASTER_BALL": 1}, "dialogue": {"player_won": ["......", "..."], "player_lost": ["......"]}}}},
+                {"text": "CHALLENGE RED", "action": "EVENT", "color": "GOLD", "flag_condition": "not defeated_red", "event": {"lines": ["At the summit, a silent Trainer stands in the snow.", "...", "......", "Red wants to battle!"], "flag": "defeated_red", "done": ["The summit is quiet. Red has gone.", "...But you get the feeling you'll meet again."], "battle": {"name": "Red", "class": "PKMN_TRAINER", "sprite": "ss_red.png", "team": [25, 196, 143, 3, 6, 9], "levels": [88, 84, 82, 84, 84, 84], "is_boss_battle": true, "rewards": {"balls": 30, "MASTER_BALL": 1, "RIBBON_LEGEND": 1}, "dialogue": {"player_won": ["......", "..."], "player_lost": ["......"]}}}},
         
                 {"text": "REAPER CLOTH", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_reaper_cloth_mt_silver_d41r0101_54_15", "event": {"lines": ["A Reaper Cloth, lying among the rocks."], "gift_item": {"REAPER_CLOTH": 1}, "flag": "got_reaper_cloth_mt_silver_d41r0101_54_15"}},
         

@@ -1,6 +1,10 @@
 """Every Shadow Pokemon in Colosseum and XD (Bulbapedia, List of Shadow Pokemon), one Shadow form
 per species: (form id, base species id, name, original level, Orre area, game, trainer).
-Colosseum ones live in the Colosseum areas; XD ones in the post-Cipher XD areas."""
+Colosseum ones live in the Colosseum areas; XD ones in the post-Cipher XD areas.
+
+(Out of date since the story rework, 12-14: only the retired build_orre.py reads this. The live list is SHADOW_DATA and
+FORM_MAP in assets/data/orre_area_data.json - areas, levels and teams moved by the rework, and XD's own Makuhita 9441 added
+in G5a; the suite orre_shadows checks that one.)"""
 SHADOW_LIST = [
     (9406, 296, 'Makuhita', 30, 'ORRE_DESERT', 'colosseum', 'Miror B. Peon Trudly'),
     (9348, 153, 'Bayleef', 30, 'THE_UNDER', 'colosseum', 'Cipher Peon Verde'),

@@ -145,6 +145,8 @@ check(phone.register_after_win(g, "JOHTO_ROUTE_30", joey) == [], "Phone: no Poke
 story.inventory["POKEGEAR"] = 1
 lines = phone.register_after_win(g, "JOHTO_ROUTE_30", joey)
 check(lines and "JOHTO_ROUTE_30|Youngster Joey" in phone.contacts(story), f"...with the Pokegear, Joey asks for your number ({lines[:1]})")
+from src.world import johto_phone as _jp
+_jp._NOW = __import__("datetime").datetime(2026, 11, 23, 14, 0)   # (Joey's day: Monday afternoon, HGSS - 12-14)
 story.mark_trainer_defeated("JOHTO_ROUTE_30", joey_i)
 story.badges["JOHTO"] = ["ZEPHYR"]
 check(phone.ring(g, "VIOLET_CITY") == [] and phone.rematch_info(g, "JOHTO_ROUTE_30", joey_i, joey) is joey, "...with one Badge his next team isn't ready: no call, his old team")
@@ -154,6 +156,7 @@ re = phone.rematch_info(g, "JOHTO_ROUTE_30", joey_i, joey)
 check(call and "Joey" in " ".join(call) and re.get("team") == [20] and re.get("levels") == [34],
       f"...later his Raticate (lv 34, SoulSilver's rematch) is ready: he calls, and you meet that team ({re.get('team')}, {re.get('levels')})")
 check(phone.ring(g, "VIOLET_CITY") == [], "...one call a team")
+_jp._NOW = None
 # (11-19, the re-audit: every SoulSilver phone trainer; a gift on a team you skipped by waiting still comes - Vance's Carbos)
 _phones = {t["name"] for a in _area.values() for t in (a.get("trainer_pool") or []) if isinstance(t, dict) and t.get("phone")}
 check(len(_phones) >= 26 and {"Bird Keeper Vance", "Hiker Parry", "Picnicker Erin", "Fisherman Wilton", "Pokefan Beverly"} <= _phones,
@@ -443,7 +446,7 @@ check(_gate, "...the contest helper in the Route 35 gate signs you up for the Bu
 check("ss_ground/D22R0101" in __import__("json").dumps(_tm["BUG_CONTEST"]),
       "...the contest runs in the park itself (SoulSilver's picture of it)")
 _r37 = {p.get("text"): p for p in _ppl("JOHTO_ROUTE_37")}
-check(_r37.get("Sunny", {}).get("condition") == "weekday:sun" and (_r37["Sunny"].get("event") or {}).get("gift_item", {}).get("MAGNET"),
+check(_r37.get("Sunny", {}).get("condition") == "weekday:sun" and ((_r37["Sunny"].get("event") or {}).get("stages") or [_r37["Sunny"].get("event") or {}])[0].get("gift_item", {}).get("MAGNET"),
       "Route 37: Sunny, on Sundays, gives a Magnet")
 check(sum("APRICORN TREE" in t for t in _r37) == 3, "...and its three Apricorn trees (Red, Blue, Black)")
 _dw = [o for o in _area["ECRUTEAK_CITY"]["explore_options"] if o.get("door") == "dowsing" and (o.get("event") or {}).get("gift_item", {}).get("ITEMFINDER")]
@@ -531,7 +534,7 @@ check(_sh is not None and getattr(_sh, "held_item", None) == "BERRY_JUICE", "...
 story.player_team = _had_team
 check(any(sc.get("flag") == "johto_suicune_cianwood" for sc in _tm["CIANWOOD_CITY"].get("scenes", [])), "...Suicune by the north rocks, then gone across the sea")
 _r40 = {p.get("text"): p for p in _ppl("JOHTO_ROUTE_40")}
-check(_r40.get("Monica", {}).get("condition") == "weekday:mon" and (_r40["Monica"].get("event") or {}).get("gift_item", {}).get("SHARP_BEAK"),
+check(_r40.get("Monica", {}).get("condition") == "weekday:mon" and ((_r40["Monica"].get("event") or {}).get("stages") or [_r40["Monica"].get("event") or {}])[0].get("gift_item", {}).get("SHARP_BEAK"),
       "Route 40: Monica, on Mondays, gives a Sharp Beak")
 check("Swimmer Kirk" in _tm["JOHTO_ROUTE_41"].get("trainer_spots", []) and len(_tm["JOHTO_ROUTE_41"]["trainer_spots"]) == 11,
       "Route 41: SoulSilver's swimmers, and our own Swimmer Kirk still out on the water")
@@ -597,7 +600,7 @@ if "Bug Catcher Don" in _figs and "Venonat" in _figs:
           f"...a contestant's Pokemon follows, then rests at their side - never in front ({_was} -> {_to}; Venonat at {_fo.pos}, Don at {_lp} facing {_lf})")
 # ---- N11: Lake of Rage, Route 43 (HGSS)
 _lr = {p.get("text"): p for p in _ppl("LAKE_OF_RAGE")}
-check(_lr.get("Wesley", {}).get("condition") == "weekday:wed" and (_lr["Wesley"].get("event") or {}).get("gift_item", {}).get("BLACK_BELT"),
+check(_lr.get("Wesley", {}).get("condition") == "weekday:wed" and ((_lr["Wesley"].get("event") or {}).get("stages") or [_lr["Wesley"].get("event") or {}])[0].get("gift_item", {}).get("BLACK_BELT"),
       "Lake of Rage: Wesley, on Wednesdays, gives a Black Belt")
 check({"hiddenpower", "magikarphouse"} <= set(_tm["LAKE_OF_RAGE"].get("rooms", {})), "...the hermit's house (Hidden Power) and the Fishing Guru's are open")
 _r43 = {p.get("text"): p for p in _ppl("JOHTO_ROUTE_43")}
@@ -682,7 +685,7 @@ _hmw = [o for o in _area["ICE_PATH"]["route_menu"] if (o.get("event") or {}).get
 check(_hmw and _hms.HM_BY_BADGE["JOHTO"].get("RISING") is None and _hms.USE_BADGE["JOHTO"].get("HM_WATERFALL") == "RISING",
       "Ice Path: HM Waterfall lies in an icy corner (usable with the Rising Badge, no longer given by it)")
 _bt = {p.get("text"): p for p in _ppl("BLACKTHORN_CITY")}
-check(_bt.get("Santos", {}).get("condition") == "weekday:sat" and (_bt["Santos"].get("event") or {}).get("gift_item", {}).get("SOFT_SAND"),
+check(_bt.get("Santos", {}).get("condition") == "weekday:sat" and ((_bt["Santos"].get("event") or {}).get("stages") or [_bt["Santos"].get("event") or {}])[0].get("gift_item", {}).get("SOFT_SAND"),
       "Blackthorn: Santos, on Saturdays, gives Soft Sand")
 _bo = _area["BLACKTHORN_CITY"]["explore_options"]
 check(any((o.get("event") or {}).get("trade", {}).get("give") == 85 for o in _bo) and {"dratinihouse", "dodriotrade", "movehouse"} <= set(_tm["BLACKTHORN_CITY"].get("rooms", {})),

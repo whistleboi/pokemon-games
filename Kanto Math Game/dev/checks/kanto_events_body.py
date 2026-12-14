@@ -640,7 +640,7 @@ _pk = _rowdy.make(g); _pk.level = 30; _pk.heal_full()
 story.player_team = [_pk]
 
 
-def _turn_and_talk(st, key=True):
+def _turn_and_talk(st, key=True, hold=False):
     """Take a step, turn back to whoever follows, and press the action key (or tap it). What was said."""
     said.clear()
     _dun = hasattr(st, "run")
@@ -664,6 +664,8 @@ def _turn_and_talk(st, key=True):
         pos = next(((x, y) for x in range(r.left, r.right, 4) for y in range(r.top, r.bottom, 4) if st._tile_at((x, y)) == behind), None)
         if pos is not None:
             st.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=pos)])
+    if hold:
+        return None, behind, me
     play(n=200)
     return list(said), behind, me
 
@@ -680,18 +682,227 @@ _v = town("PEWTER_CITY", "KANTO_ROUTE_2")
 _w, _b, _me = _turn_and_talk(_v)
 check(any("loves you" in str(l) for l in _w) and _v.player == _me and tuple(_v.partner) == _b,
       f"in town: face Pikachu, press the action key, it hugs you; nobody moved ({_w[-1:]})")
+for _m in _pt.MOODS:
+    check(_pt.face(_m) is not None and _pt.face(_m).get_size() == (_pt.FACE_PX, _pt.FACE_PX), f"G7b: a face for '{_m}' (PMD's Pikachu portraits)")
+_turn_and_talk(_v, hold=True)
+_v.update(); _v.draw()
+pygame.image.save(g.screen, "dev/checks/out/kanto_pika_face_town.png")
+check(getattr(_v, "_pika_face", None) and _v._pika_face[0] == "adoring", f"G7b: its face shows over its words: {getattr(_v, '_pika_face', None)} (dev/checks/out/kanto_pika_face_town.png)")
+play(n=200); _v.draw()
+check(not getattr(_v, "_pika_face", None), "...and is gone once the words are closed")
+_v.show_message(["Someone else talking."]); _v.draw()
+check(not getattr(_v, "_pika_face", None), "...not on anyone else's words")
+play(n=50)
 _pk.friendship = 20
 _w, _b, _me = _turn_and_talk(_v, key=False)
 check(any("turned away" in str(l) for l in _w) and _v.player == _me, f"...a tap on it does the same; a low friendship and it huffs ({_w[-1:]})")
 _pk.friendship = 160
 _r = place("KANTO_ROUTE_2", "PEWTER_CITY")
 _r.run.floor.movers = [m for m in _r.run.floor.movers if m.kind != "wild"]; _r.encounter_free = 999
-_w, _b, _me = _turn_and_talk(_r)
-check(any("happy to be walking" in str(l) for l in _w) and _r.run.player == _me, f"on a route the same ({_w[-1:]})")
+_turn_and_talk(_r, hold=True)
+_r.update(); _r.draw()
+pygame.image.save(g.screen, "dev/checks/out/kanto_pika_face_route.png")
+_rf = getattr(_r, "_pika_face", None)
+said.clear(); play(n=200); _w = list(said)
+check(any("happy to be walking" in str(l) for l in _w) and _rf and _rf[0] == "content" and not getattr(_r, "_pika_face", None),
+      f"on a route the same, its face too, gone after ({_w[-1:]}; dev/checks/out/kanto_pika_face_route.png)")
 story.player_team = [mk(25)]; story.player_team[0].level = 30; story.player_team[0].heal_full()
 _v = town("PEWTER_CITY", "KANTO_ROUTE_2")
 _w, _b, _me = _turn_and_talk(_v)
 check(not any("Pikachu:" in str(l) for l in _w), "...a Pikachu of your own (not Yellow's) doesn't: only the rowdy one")
+
+print("G8) The shared Safari screen (Jordan 12-13): Ball / Bait / Rock / Run, and it may flee - FireRed's rules")
+import random as _rnd
+from src.states import battle_safari as _bs
+
+
+class _Never(_rnd.Random):   # (it never flees)
+    def random(self):
+        return 0.999
+
+
+class _Always(_rnd.Random):   # (it always flees)
+    def random(self):
+        return 0.0
+
+
+_ch = mk(113); _ch.level = 25; _ch.heal_full()
+_f = _bs.SafariFight(g, _ch, {"balls": 30}, _Never(1))
+check(_f.base_catch == 30 * 100 // 1275 and _f.base_flee == 125 * 100 // 1275 and abs(_f.flee_chance() - 0.45) < 1e-9,
+      f"Chansey: FireRed's catch factor and flee rate 125 (45% a turn) ({_f.base_catch}, {_f.base_flee})")
+_nd = mk(29); _nd.level = 22
+check(_bs.SafariFight(g, _nd, {"balls": 30}).base_flee == 3 and _bs.SafariFight(g, mk(203), {"balls": 30}).base_flee == _bs.OTHER_FLEE,
+      "Nidoran F's flee rate 50 (15% a turn); a Pokemon FireRed's table leaves out, Emerald's 3")
+_w = _f.rock()
+check(_f.catch == min(20, _f.base_catch * 2) and _f.flee == min(20, _f.base_flee * 2) and _f.angry >= 2 and "angry" in _w[-1],
+      f"a Rock: it's angry, easier to catch and quicker to run ({_f.catch}, {_f.flee}, {_w})")
+_w = _f.bait()
+check(_f.angry == 0 and _f.eating >= 2 and _f.catch == max(3, min(20, _f.base_catch * 2) // 2) and "eating" in _w[-1],
+      f"Bait: it calms and eats; harder to catch, stays longer ({_f.catch}, {_f.flee})")
+for _ in range(8):
+    _w = _f._its_turn()
+check(_f.eating == 0 and _f.catch == _f.base_catch and _f.flee == _f.base_flee and "watching carefully" in _w[-1],
+      f"...it finishes eating and watches carefully again ({_w})")
+_f2 = _bs.SafariFight(g, _ch, {"balls": 30}, _Always(1))
+check(_f2.rock()[-1].endswith("fled!") and _f2.result == "fled", "after your turn it may flee")
+_sf = {"balls": 1}
+_f3 = _bs.SafariFight(g, _ch, _sf, _Never(1))
+_w, _got = _f3.ball(False)
+check(_got is None and _sf["balls"] == 0 and _f3.result == "out" and "missed" in _w[0].lower(),
+      f"a wrong answer: the Safari Ball misses; the last one gone, the game's over ({_w})")
+
+
+def _tap_safari(st, n=40):
+    for _ in range(n):
+        if st.mode != "TEXT":
+            return
+        st.handle_events([pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN, mod=0, unicode="\r")])
+
+
+team(25)
+_sz = route("SAFARI_ZONE", "FUCHSIA_CITY")
+_balls0 = _sz.safari["balls"]
+_x, _y = _sz.run.player
+_wm = _sz._make_wild(_rnd.Random(3), (_x, _y - 1)); _wm = _wm and core.Mover("wild", _x, _y - 1, payload=_wm)
+_wm_ok = _wm is not None
+if _wm_ok:
+    _wm.payload.is_shiny = True   # (a shiny is caught even on a wrong answer, as on the map: a sure catch for the check)
+    _sz.run.floor.movers.append(_wm)
+    _sz._meet_wild(_wm)
+_ss = g.current_state
+check(_wm_ok and isinstance(_ss, _bs.SafariState) and _ss.back is _sz, f"Safari Zone: meeting a wild Pokemon opens the Safari screen ({type(_ss).__name__})")
+if isinstance(_ss, _bs.SafariState):
+    _ss.fight.rng = _Never(1)
+    _tap_safari(_ss)
+    _ss.draw()
+    pygame.image.save(g.screen, "dev/checks/out/kanto_safari_screen.png")
+    check(_ss.mode == "MENU" and [c[0] for c in _ss.COMMANDS] == ["BALL", "BAIT", "ROCK", "RUN"],
+          "...FireRed's four: BALL, BAIT, ROCK, RUN (dev/checks/out/kanto_safari_screen.png)")
+    _ss.pick(2); _tap_safari(_ss)
+    check(_ss.mode == "MENU" and _ss.fight.angry, "...throw a Rock: it's angry")
+    _ss.pick(0)
+    _ss.draw()
+    pygame.image.save(g.screen, "dev/checks/out/kanto_safari_math.png")
+    check(_ss.mode == "MATH", "...BALL: a sum first")
+    _pr, _right, _opts = _ss.problem
+    _ss.answer(next(i for i, o in enumerate(_opts) if o != _right))
+    _team_n = len(story.player_team) + len(getattr(story, "pc_box", []) or [])
+    for _ in range(80):
+        if g.current_state is not _ss:
+            break
+        _ss.update(); _tap_safari(_ss)
+    said.clear(); play(n=200)
+    _gotit = any(m is _wm.payload for m in story.player_team)
+    check(g.current_state is _sz and _gotit and _wm not in _sz.run.floor.movers and _sz.safari["balls"] == _balls0 - 1,
+          f"...thrown and caught: back on the map, it's yours, one Safari Ball spent ({_sz.safari}, {said[-2:]})")
+_wm2 = _sz._make_wild(_rnd.Random(5), (_x, _y - 1)); _wm2 = _wm2 and core.Mover("wild", _x, _y - 1, payload=_wm2)
+if _wm2 is not None:
+    _sz.run.floor.movers.append(_wm2)
+    _sz._meet_wild(_wm2)
+    _ss = g.current_state
+    if isinstance(_ss, _bs.SafariState):
+        _ss.fight.rng = _Never(1)
+        _tap_safari(_ss); _ss.pick(3); _tap_safari(_ss)
+    check(g.current_state is _sz and _wm2 not in _sz.run.floor.movers and _sz.safari["balls"] == _balls0 - 1,
+          "...RUN: back on the map, it's gone, no ball spent")
+check(not _sz.__class__._safari_screen.__get__(_sz)() or story.get_current_region() == "KANTO", "the screen is Kanto's own Safari (others switch it on in their data)")
+
+print("G10) The Center 2F desks point at co-op; Berry Crush and Cerulean's Berry Powder man; the Fame Checker page")
+from src.world import berry_powder as _bp, fame_checker as _fc
+from src.states import berry_crush as _bc
+story.inventory.pop("POWDER_JAR", None); story.story_flags.pop("berry_powder", None); story.story_flags.pop("got_powder_jar", None)
+
+
+def _desk(st, who):
+    """Step up to the counter in front of who (behind it, as FireRed's 2F attendants) and talk across it."""
+    said.clear()
+    spot = next(s for s, o in st._people().items() if o.get("text") == who)
+    st.player = st.anim_from = (spot[0], spot[1] + 2); st.anim = 0; st.walk_goal = None
+    st.step(0, -1)
+    play(until=lambda: type(g.current_state).__name__ == "PickListState", n=400)
+    return g.current_state
+
+
+_c2 = town("CERULEAN_CITY", "KANTO_ROUTE_4", "center_2")
+_pl = _desk(_c2, "Trade attendant")
+check(type(_pl).__name__ == "PickListState" and [c[1] for c in _pl.choices] == ["open", None] and any("co-op session" in str(l) for l in said),
+      f"Center 2F: the Trade Center attendant points at co-op, and offers to open a session ({said[-1:]})")
+if type(_pl).__name__ == "PickListState":
+    _pl.pick("open"); frames(2)
+check(type(g.current_state).__name__ == "CoopState" and g.current_state.mode == "host", f"...yes: Options' co-op screen, to host ({type(g.current_state).__name__})")
+if type(g.current_state).__name__ == "CoopState":
+    g.change_state(g.current_state.back); frames(2)
+_c2 = town("CERULEAN_CITY", "KANTO_ROUTE_4", "center_2")
+said.clear()
+_spot = next(s for s, o in _c2._people().items() if o.get("text") == "Link attendant")
+_ev = _c2._people()[_spot]["event"]
+check(_ev == {"world": "coop_desk", "desk": "union"}, f"...the Union Room desk too ({_ev})")
+_rows = []
+
+
+def _grab(st):
+    _rows[:] = [c[1] for c in (getattr(st, "choices", None) or [])]
+
+
+_c2b = town("CERULEAN_CITY", "KANTO_ROUTE_4", "house_n")
+w = meet(_c2b, "Berry Powder man")
+check(story.inventory.get("POWDER_JAR") and _bp.amount(story) == 0 and any("POWDER JAR" in str(l) for l in said),
+      f"Cerulean's Berry Powder man: the Powder Jar, and his errand ({said[-2:]})")
+check(_bc.powder_for("ORAN_BERRY", [True] * _bc.PRESSES) == _bc.strength("ORAN_BERRY") * (_bc.PRESSES + 2) + 2 * _bc.PRESSES
+      and _bc.powder_for("CHERI_BERRY", [False, False]) == 2 * _bc.strength("CHERI_BERRY"),
+      "Berry Crush: powder for each right answer, more for quick ones and a finished crush")
+story.inventory["ORAN_BERRY"] = 2
+_c2 = town("CERULEAN_CITY", "KANTO_ROUTE_4", "center_2")
+_pl = _desk(_c2, "Link attendant")
+check(type(_pl).__name__ == "PickListState" and "crush" in [c[1] for c in _pl.choices] and "open" in [c[1] for c in _pl.choices],
+      f"...with the Powder Jar, the Union Room desk has the Berry crusher too ({[c[1] for c in getattr(_pl, 'choices', [])]})")
+if type(_pl).__name__ == "PickListState":
+    _pl.pick("crush"); frames(2)
+    _pl2 = g.current_state
+    check(type(_pl2).__name__ == "PickListState" and "ORAN_BERRY" in [c[1] for c in _pl2.choices], "...pick a Berry to crush")
+    if type(_pl2).__name__ == "PickListState":
+        _pl2.pick("ORAN_BERRY"); frames(2)
+_cr = g.current_state
+check(isinstance(_cr, _bc.BerryCrushState) and story.inventory.get("ORAN_BERRY") == 1, f"...the Berry goes in the crusher ({type(_cr).__name__})")
+if isinstance(_cr, _bc.BerryCrushState):
+    _cr.handle_events([pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN, mod=0, unicode="\r")])
+    for _k in range(_bc.PRESSES):
+        _pr, _right, _opts = _cr.problem
+        _cr.answer(_opts.index(_right))
+        if _k == 3:
+            _cr.update(); _cr.draw(); pygame.image.save(g.screen, "dev/checks/out/kanto_berry_crush.png")
+    _cr.update(); _cr.draw(); pygame.image.save(g.screen, "dev/checks/out/kanto_berry_crush_done.png")
+    _want = _cr.powder
+    for _k in range(30):
+        _cr.update()
+    _cr.close()
+    said.clear(); play(n=200)
+    check(g.current_state is _c2 and _want > 0 and _bp.amount(story) == _want and any("total amount" in str(l) for l in said),
+          f"...sums crush it: {_want} units of Berry Powder in the Jar ({said[-2:]})")
+story.story_flags["berry_powder"] = 120
+_c2b = town("CERULEAN_CITY", "KANTO_ROUTE_4", "house_n")
+story.inventory.pop("ENERGY_ROOT", None)
+w = meet(_c2b, "Berry Powder man", picks=[("ENERGY_ROOT", 80)])
+check(story.inventory.get("ENERGY_ROOT") == 1 and _bp.amount(story) == 40, f"...he swaps 80 units for an Energy Root, FireRed's price ({_bp.amount(story)}, {said[-2:]})")
+w = meet(_c2b, "Berry Powder man", picks=[("PP_UP", 3000)])
+check(not story.inventory.get("PP_UP") and _bp.amount(story) == 40 and any("enough" in str(l) for l in said), "...not enough powder: nothing")
+# the Fame Checker page
+from src.states.systems.journal import JournalState
+for _f in ("visited_PEWTER_CITY", "visited_CERULEAN_CITY"):
+    story.story_flags[_f] = True
+_bdg = {k: list(v) for k, v in story.badges.items()}
+story.badges.setdefault("KANTO", [])
+if not story.has_badge("BOULDER"):
+    story.badges["KANTO"].append("BOULDER")
+_fr = {r["key"]: r for r in _fc.rows(g)}
+check("BROCK" in _fr and [k for k, _t in _fr["BROCK"]["facts"]][:2] == [True, True] and "GIOVANNI" not in _fr,
+      f"Fame Checker: people you've met, their notes filled in as you go ({sorted(_fr)})")
+_js = JournalState(g, g.current_state, tab="FAME")
+check("FAME" in _js.tab_buttons and any(r["title"] == "Brock" for r in _js.rows), "...a FAME tab in the Journal, in Kanto")
+_js.selected = next(i for i, r in enumerate(_js.rows) if r["title"] == "Brock")
+g.change_state(_js); _js.draw(); pygame.image.save(g.screen, "dev/checks/out/kanto_fame_checker.png")
+_js.go_back(); frames(2)
+story.badges.clear(); story.badges.update(_bdg)
 
 story.story_flags.clear(); story.story_flags.update(_flags0)
 story.inventory.clear(); story.inventory.update(_inv0)

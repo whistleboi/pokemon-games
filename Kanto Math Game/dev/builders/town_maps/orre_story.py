@@ -416,7 +416,8 @@ EIN_FILE_C = {"text": "Ein File C", "action": "EVENT", "flag_condition": "not or
                         "gift_item": {"EIN_FILE_C": 1}}}
 BELUH = {"text": "Beluh", "action": "EVENT", "event": {"stages": [
     # (G5, 12-13 - Colosseum's Small Tablet: Beluh hunts for it, Eagun sends you to Senilor, she has it when you're back)
-    {"requires": ["orre_beat_skrub"], "flag": "orre_beluh_search",
+    {"requires": ["orre_beat_skrub", "not:orre_part2"], "flag": "orre_beluh_search",   # (Colosseum's: not five years on - 12-14,
+                                                                                    #  orre_b8b: it came before XD's Lucky Egg ask)
      "lines": ["Beluh: You saved my husband! Thank you, both of you.",
                "Beluh: Now where did I put it... There's an old stone tablet that tells how the Relic Stone opens hearts.",
                "Beluh: Senilor knows the old stories best. His house is just down the hill. Ask him while I look!"]},
@@ -1859,6 +1860,72 @@ def _g7a(maps):
         m["people"] = out
 
 
+# ---- G7b (12-14): the Kaizo House, the Battle Frontier's floors 4-11 (src/world/orre_kaizo.py has its battles) ----
+KAIZO_TUTOR = {"text": "KAIZO FIELD MOVES", "action": "EVENT", "color": "GOLD", "event": {
+    "lines": ["This is the Kaizo House. Six rooms, six trainers, and not one of them plays fair.",
+              "Every trainer fights you as you walk in - two at a time, at your best Pokemon's level and then some. No Bag.",
+              "Lose once and you start over from the first room. Watch your step, too: some floors bite.",
+              "You'll need these to get through. Want one taught?"],
+    "tutor": {"choices": ["CUT", "STRENGTH", "SURF", "WATERFALL", "ROCK-SMASH", "DIVE"]}}}
+KAIZO_TRAINERS = {5: (1, "CHANNELER LIZ"), 6: (2, "POKEMANIAC GLAZ"), 7: (3, "FISHERMAN HIDEZ"), 8: (4, "HIKER MANNI"),
+                  9: (5, "PSYCHIC TEL"), 10: (6, "COOLTRAINER CHAZ")}
+# (the fan's hidden touch events: floor, trap, the tiles you step on)
+KAIZO_TRAPS = [(5, "regirock", [16, 12, 16, 12]), (5, "registeel", [4, 14, 4, 14]), (6, "regieleki", [6, 6, 7, 6]),
+               (7, "wailord", [10, 7, 10, 7]), (8, "tentacruel", [7, 12, 7, 12]), (9, "kangaskhan", [7, 9, 7, 9])]
+# (the fan's terrain tags and field-move events, drawn: o Surf, $ waterfall, : Dive, 2 Cut, b Strength, 0 Rock Smash)
+KAIZO_TILES = {
+    5: {"2": [(10, 3)]},
+    6: {"b": [(9, 11), (10, 11)]},
+    7: {"o": [(x, y) for y in (7, 8) for x in range(20)]},
+    8: {"o": [(x, y) for x in (9, 10) for y in list(range(1, 8)) + [10, 11]] + [(x, 12) for x in range(4, 11)] + [(4, 13), (5, 13)],
+        "$": [(9, 8), (10, 8), (9, 9), (10, 9)]},
+    9: {"0": [(10, 3)]},
+    10: {":": [(4, 4), (5, 4), (4, 5), (5, 5), (8, 10), (9, 10), (8, 11), (9, 11), (12, 12), (13, 12), (12, 13), (13, 13),
+               (16, 13), (17, 13), (16, 14), (17, 14)]},
+    11: {":": [(4, 4), (5, 4), (4, 5), (5, 5), (8, 10), (9, 10), (8, 11), (9, 11), (12, 12), (13, 12), (12, 13), (13, 13),
+               (16, 13), (17, 13), (16, 14), (17, 14)]},
+}
+
+
+def _kaizo_room(n, who):
+    return {"text": who, "action": "EVENT", "event": {"world": "orre_kaizo", "kaizo": "room", "room": n}}
+
+
+def _g7b(maps):
+    """Canon gaps G7b (12-14): the fan game's Kaizo House behind the Battle Frontier's shut door. ogen draws its rooms
+    (towns.py ORRE_BATTLE_FRONTIER floors 4-11); here the water, the field-move obstacles, the Dive spots under Room 6, the
+    trainers who fight you as you come in, the hidden traps and the prize."""
+    m = maps.get("ORRE_BATTLE_FRONTIER")
+    if not m or len(m.get("floors", [])) < 12:
+        return
+    fl = m["floors"]
+    for i, marks in KAIZO_TILES.items():
+        art = [list(r) for r in fl[i]["art"]]
+        for ch, spots in marks.items():
+            for x, y in spots:
+                art[y][x] = ch
+        fl[i]["art"] = ["".join(r) for r in art]
+    fl[10]["dive"], fl[11]["surface"] = 11, 10   # (Room 6: dive at one dark patch, swim under, come up at another)
+    fl[4]["people"] = [KAIZO_TUTOR if p == "KAIZO FIELD MOVES" else p for p in fl[4]["people"]]
+    fl[4]["scenes"] = [{"who": "KAIZO FIELD MOVES", "trigger": "enter", "every": True, "condition": ["world:orre_kaizo:prize"],
+                        "lines": ["You beat all six rooms of the Kaizo House?! Nobody's done that in years!",
+                                  "Here - it's yours. It's been waiting for someone like you."],
+                        "event": {"world": "orre_kaizo", "kaizo": "prize"}}]
+    for i, (n, who) in KAIZO_TRAINERS.items():
+        fl[i]["people"] = [_kaizo_room(n, who) if p == who else p for p in fl[i]["people"]]
+        fl[i]["scenes"] = [] if n == 6 else [{"who": who, "trigger": "enter", "every": True, "condition": [f"world:orre_kaizo:room{n}"],
+                                              "event": {"world": "orre_kaizo", "kaizo": "room", "room": n}}]
+    # (Room 6: Chaz stands on the only way to the stairs and fights you when you talk to him - the fan's action-button
+    #  event; beaten, he steps aside to (19, 2))
+    _set_people(fl[10], {(18, 2): dict(_kaizo_room(6, "COOLTRAINER CHAZ"), condition=["world:orre_kaizo:room6"]),
+                         (19, 2): {"text": "Cooltrainer Chaz", "action": "EVENT", "condition": ["orre_kaizo_6"], "event": {
+                             "lines": ["Chaz: You beat the Kaizo House. Go back to the start - someone there wants to see you."]}}})
+    for i, name, zone in KAIZO_TRAPS:
+        fl[i]["scenes"].append({"trigger": {"zone": zone}, "cast": [], "every": True,
+                                "condition": [f"world:orre_kaizo:trap:{name}"],
+                                "event": {"world": "orre_kaizo", "kaizo": "trap", "trap": name}})
+
+
 def _g1(maps):
     """Canon gaps G1 (12-13): Colosseum's Snagem loot; XD's Mt. Battle prize (the Johto starters) by the reception."""
     _gap_balls(maps)
@@ -1898,6 +1965,7 @@ def apply(maps):
     _g5(maps)
     _g5b(maps)
     _g7a(maps)
+    _g7b(maps)
     _tournament(maps)   # (last: after every place has its people)
     _rematch_spots(maps)
     # Story rework L1 (Jordan 11-24): every town battle at Kanto's level caps for its stage (orre_levels.py; the disc

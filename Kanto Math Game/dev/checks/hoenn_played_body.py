@@ -7,6 +7,8 @@
 #   3. the Elite Four and Steven, room by room
 #   4. after the title: the League rematch (ORAS's rematch teams; ORAS has no Gym Leader rematches)
 #   4b. G3 (12-13): trainers' own moves / held items / levels, ORAS's rematch teams, Match Call, Emerald's Leader rematches
+#   4c. G5 (12-13): Emerald's ash and fog, the Soot Sack and the Glass Workshop's flutes for ash
+#   4d. G5b (12-14): Rydel's Mach and Acro Bikes, his swap, what each rides over
 #   5. Emerald's own music (assets/audio/music/hoenn, kanto_handoff/hoenn_rom_tools/hmusic.py; Dev Map clean-hoenn-music):
 #      each place's theme, its rooms', the battles
 #        bash dev/checks/run.sh hoenn_played
@@ -329,6 +331,107 @@ for _n in range(2):
     check(_f and _f[2] == _rr["tiers"][_n]["team"] and story.story_flags.get(f"leader_rematch_won_RUSTBORO_CITY_{_n}"),
           f"Roxanne's rematch {_n + 1}: Emerald's team {_rr['tiers'][_n]['team']} fought and beaten ({_f})")
     g.gym_room_return = None
+
+print("\n4c) G5: Emerald's ash and fog (its map headers); the Soot Sack and the Glass Workshop's flutes for ash")
+from src.world import weather_fx as _wfx, ash as _ash
+from src.dungeon import core as _core5
+from src.states.overworld.common import _run_story_event as _rse5
+g.weather_fx = True
+check(_wfx.map_fx(g, "HOENN_ROUTE_113", floor=0, pos=(40, 6)) == "ASH" and _wfx.map_fx(g, "HOENN_ROUTE_113", floor=0, pos=(5, 6)) is None
+      and _wfx.map_fx(g, "HOENN_MT_CHIMNEY", floor=0, pos=(3, 3)) == "ASH",
+      "ash falls on Route 113 between x 19 and 84 (its script's stretch) and on Mt. Chimney")
+check(_wfx.map_fx(g, "LAVARIDGE_TOWN", room="gym") == "FOG" and _wfx.map_fx(g, "LAVARIDGE_TOWN") is None
+      and _wfx.map_fx(g, "HOENN_MT_PYRE", floor=1) == "FOG" and _wfx.map_fx(g, "HOENN_MT_PYRE", floor=0) is None
+      and _wfx.map_fx(g, "HOENN_SEAFLOOR_CAVERN", floor=9) == "FOG" and _wfx.map_fx(g, "HOENN_RUSTURF_TUNNEL", floor=0) == "FOG",
+      "fog in Lavaridge Gym's steam, on Mt. Pyre's summit, in Seafloor Cavern's last chamber and Rusturf Tunnel (not outside them)")
+_drawn5 = {}
+for _fx5 in ("ASH", "FOG"):
+    _s5 = pygame.Surface((240, 160), pygame.SRCALPHA)
+    _wfx.draw_fx(_s5, _s5.get_rect(), _fx5, 1000)
+    _drawn5[_fx5] = len({tuple(_s5.get_at((x, y))) for x in range(0, 240, 6) for y in range(0, 160, 6)})
+check(all(n >= 2 for n in _drawn5.values()) and _s5.get_at((0, 0))[3] > 0,
+      f"both drawn over the map: a grey cast with falling flakes, a pale drifting mist (colours seen {_drawn5})")
+g.weather_fx = False
+story.inventory.pop("SOOT_SACK", None)
+story.story_flags.pop("soot_ash", None)
+r5 = route("HOENN_ROUTE_113", "FALLARBOR_TOWN")
+_ev5 = next(o for o in _area["HOENN_ROUTE_113"]["route_menu"] if isinstance(o, dict) and o.get("text") == "GLASS WORKSHOP")["event"]
+_said5 = []
+_rse5(r5, _ev5, lambda c: True, lambda ls: _said5.extend(ls))
+check(story.inventory.get("SOOT_SACK") and any("SOOT SACK" in l for l in _said5), f"the Glass Workshop's owner gives the Soot Sack ({_said5[2:3]})")
+_g5 = [(x, y) for y in range(r5.run.floor.h) for x in range(19, min(85, r5.run.floor.w))
+       if r5.run.floor.tile(x, y) == _core5.GRASS and r5.run.floor.walkable(x, y)]
+_out5 = [(x, y) for y in range(r5.run.floor.h) for x in range(0, 19) if r5.run.floor.tile(x, y) == _core5.GRASS]
+for _t in _g5[:3] + _g5[:1] + _out5[:2]:
+    r5.run.player = _t
+    _ash.on_step(r5)
+check(len(_g5) >= 3 and _ash.ash(story) == 3, f"walking the ash-covered grass fills it: 1 ash a patch, each once a visit, none outside the ash ({_ash.ash(story)})")
+story.story_flags["soot_ash"] = 260
+_rse5(r5, _ev5, lambda c: True, lambda ls: None)
+_cs5 = g.current_state
+_ok5 = type(_cs5).__name__ == "AshShopState"
+if _ok5:
+    _cs5.buy(_cs5.list[0]); _m1 = _cs5.message
+    _cs5.buy(_cs5.list[1]); _m2 = _cs5.message
+check(_ok5 and story.inventory.get("BLUE_FLUTE") and _ash.ash(story) == 10 and "need" in _m2.lower(),
+      f"...then his flutes for ash: a Blue Flute for 250; a Yellow (500) waits for more ({_m1} / {_m2})")
+g.change_state(r5)
+story.inventory.pop("BLUE_FLUTE", None)
+
+print("\n4d) G5b: Rydel's Mach and Acro Bikes (Emerald): pick one, swap any time; slopes and cracked floors for the Mach, stones and rails for the Acro")
+from src.world import bikes as _bk
+from src.states.systems.pick_list import PickListState as _PLS5
+_inv5 = {k: story.inventory.pop(k) for k in ("BICYCLE", "MACH_BIKE", "ACRO_BIKE") if k in story.inventory}
+_fl5 = story.story_flags.pop("got_bike_hoenn", None)
+
+
+def _rydel(value):
+    """Talk to Rydel (his story event, as his map figure runs it), wait out his words, pick value (None: back out)."""
+    v = route("HOENN_ROUTE_110", "MAUVILLE_CITY")   # (any walked map: his words go on its dialogue box)
+    said = []
+    _rse5(v, {"world": "bikes"}, lambda c: True, lambda ls: said.extend(ls))
+    for _ in range(40):
+        s = g.current_state
+        if isinstance(s, _PLS5):
+            rows = [val for _l, val in s.choices] if hasattr(s, "choices") else []
+            s.pick(value)
+            return rows, said
+        box = getattr(s, "dialogue_box", None)
+        if box is not None and getattr(box, "visible", False) and getattr(box, "callback", None):
+            cb, box.callback = box.callback, None
+            cb()
+            continue
+        frames(1)
+    return None, said
+
+
+_rows5, _s5 = _rydel("ACRO_BIKE")
+check(_rows5 == ["MACH_BIKE", "ACRO_BIKE"] and story.inventory.get("ACRO_BIKE") and not story.inventory.get("BICYCLE")
+      and story.story_flags.get("got_bike_hoenn"), f"Rydel lets you pick the Mach Bike or the Acro Bike ({_rows5}; {_s5[-2:-1]})")
+check(not _bk.can(story, "slope") and _bk.can(story, "stones") and not _bk.can(story, "crack"),
+      "the Acro Bike hops the stones and rails, but not up muddy slopes or over cracked floors")
+_r5 = route("HOENN_JAGGED_PASS", "LAVARIDGE_TOWN")
+_up5 = not any(str(v).startswith("stones:") for v in _r5.run.floor.decor.values())
+_rows5b, _s5b = _rydel("MACH_BIKE")
+check(_rows5b == ["MACH_BIKE"] and story.inventory.get("MACH_BIKE") and not story.inventory.get("ACRO_BIKE"),
+      f"back at Rydel's, he swaps it for the other ({_rows5b}; {_s5b[-1:]})")
+_r5 = route("HOENN_JAGGED_PASS", "LAVARIDGE_TOWN")
+_up5m = not any(str(v).startswith("stones:") for v in _r5.run.floor.decor.values())
+check(_up5 and not _up5m, f"Jagged Pass's bumpy slope up from Lavaridge: the Acro Bike hops it, the Mach Bike can't ({_up5}, {_up5m})")
+_r5 = route("HOENN_ROUTE_111", "MAUVILLE_CITY")
+check(_bk.can(story, "slope") and _bk.can(story, "crack") and not _bk.can(story, "stones")
+      and not any(str(v).startswith("slope:") for v in _r5.run.floor.decor.values()),
+      "the Mach Bike climbs the muddy slopes (Route 111's) and races over Sky Pillar's cracked floors")
+_r5 = route("HOENN_SAFARI_ZONE", "HOENN_ROUTE_121")
+_w5 = _bk.blocked_words(story, "stones")
+check(any(str(v).startswith("stones:") for v in _r5.run.floor.decor.values()) and _w5 and "ACRO BIKE" in _w5[0] and "Rydel" in _w5[1],
+      f"the Safari Zone's rails wait for the Acro Bike; the wrong bike says which one would do, and that Rydel swaps ({_w5[:1]})")
+for k in ("BICYCLE", "MACH_BIKE", "ACRO_BIKE"):
+    story.inventory.pop(k, None)
+story.inventory.update(_inv5)
+if _fl5 is not None:
+    story.story_flags["got_bike_hoenn"] = _fl5
+g.change_state(_r5)
 
 print("\n5) Emerald's own music (assets/audio/music/hoenn, hoenn_rom_tools/hmusic.py): each place's theme, its rooms', the battles")
 _mt = json.load(open("assets/audio/music/hoenn/music.json", encoding="utf-8"))

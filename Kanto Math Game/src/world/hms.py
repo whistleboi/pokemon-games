@@ -121,7 +121,10 @@ FIELD_STRICT = {"KANTO", "ORRE", "JOHTO", "HOENN", "SINNOH"}   # (Sinnoh 11-24, 
 # Field moves a region's game uses by the move alone, with no HM item (Orange Islands 5.7: Route L's swimmer teaches Waterfall
 # and a Pokemon that knows it climbs Butwal's falls; 11-18). {region: {our HM item: the move}}
 FIELD_BY_MOVE = {"ORANGE": {"HM_WATERFALL": "WATERFALL"},
-                 "UNOVA": {"HM_FLASH": "FLASH"}, "KALOS": {"HM_FLASH": "FLASH"}}   # (Gen 5-6: Flash is a TM; a Pokemon that knows it lights a dark cave)
+                 "UNOVA": {"HM_FLASH": "FLASH"}, "KALOS": {"HM_FLASH": "FLASH"},
+                 # (Orre has no HMs: the fan game's Kaizo House asks for the moves, taught at its door - G7b 12-14)
+                 "ORRE": {"HM_CUT": "CUT", "HM_STRENGTH": "STRENGTH", "HM_SURF": "SURF", "HM_WATERFALL": "WATERFALL",
+                          "HM_ROCK_SMASH": "ROCK_SMASH", "HM_DIVE": "DIVE"}}   # (Gen 5-6: Flash is a TM; a Pokemon that knows it lights a dark cave)
 
 
 def by_move(story, item):

@@ -75,7 +75,8 @@ class JournalState(GameState):
         self.bar_rect = pygame.Rect(150, 664, 940, 44)     # the note along the bottom
         self.cover = book.COVERS.get(str(game.story_manager.get_current_region() or "").upper(), book.COVERS["KANTO"])
         self.btn_back = book.CloseButton(pygame.Rect(game.width - 136, 12, 124, 44), game, self.go_back)
-        for i, name in enumerate(TABS):
+        from src.world import fame_checker   # (Kanto and Sevii: FireRed's Fame Checker as a fourth tab - Kanto G10, 12-14)
+        for i, name in enumerate(TABS + (("FAME",) if fame_checker.on(game) else ())):
             self.tab_buttons[name] = book.TabButton(pygame.Rect(1120, 96 + i * 76, 150, 62), name, game,
                                                     lambda n=name: self.set_tab(n), book.TABS[name])
         lp, d = self.list_rect, self.detail_rect
@@ -117,6 +118,10 @@ class JournalState(GameState):
                 rows.append({"kind": "side", "mission": m, "title": m["text"], "done": m["status"] != "ACTIVE"})
                 if tracked and tracked.get("id") == m["id"]:
                     pick = len(rows) - 1
+        elif self.tab == "FAME":   # (FireRed's Fame Checker: src/world/fame_checker.py)
+            from src.world import fame_checker
+            for p in fame_checker.rows(self.game):
+                rows.append({"kind": "fame", "mission": None, "person": p, "title": p["name"], "done": False})
         else:
             for r in feats.rows(story):
                 rows.append(dict(r, kind="feat", mission=None, title=r["feat"].get("name", r["feat"]["id"]),
@@ -457,7 +462,7 @@ class JournalState(GameState):
 
         # The left page: the tab's list.
         region = str(g.story_manager.get_current_region() or "").title()
-        title = {"STORY": "Story", "SIDE": "Errands", "FEATS": "Feats"}[self.tab]
+        title = {"STORY": "Story", "SIDE": "Errands", "FEATS": "Feats", "FAME": "Fame Checker"}[self.tab]
         hf, cf = book.hand(g, 23), book.caps(g, 16)
         text_c = book.mix(tab_c, (0, 0, 0), 0.35)
         book.text(screen, f"{region} \u00b7 {title}" if region else title, book.caps(g, 30), lp.x + 40, lp.y + 22, text_c)
@@ -466,13 +471,16 @@ class JournalState(GameState):
         elif self.tab == "SIDE":
             n_open = sum(1 for r in self.rows if not r["done"])
             note = f"{n_open} open \u00b7 {len(self.rows) - n_open} done"
+        elif self.tab == "FAME":
+            note = f"{sum(sum(1 for k, _t in r['person']['facts'] if k) for r in self.rows)} notes"
         else:
             note = f"{sum(sum(1 for t in r['tiers'] if t[2]) for r in self.rows)} medals"
         book.text(screen, note, book.hand(g, 19), lp.right - 34, lp.y + 34, book.MUTED, align="right")
         pygame.draw.line(screen, book.BRASS, (lp.x + 40, lp.y + 66), (lp.right - 34, lp.y + 66), 2)
         book.ruled(screen, lp.x + 40, lp.right - 20, lp.y + 82, lp.y + 82 + self.ROWS * 38, 38)
         if not self.rows:
-            empty = {"STORY": "No story yet.", "SIDE": "No errands yet.", "FEATS": "No feats here."}[self.tab]
+            empty = {"STORY": "No story yet.", "SIDE": "No errands yet.", "FEATS": "No feats here.",
+                     "FAME": "No one famous met yet."}[self.tab]
             book.text(screen, empty, hf, lp.x + 44, lp.y + 90, book.FADED)
         for k in range(self.ROWS):
             i = self.scroll_idx + k
@@ -493,6 +501,11 @@ class JournalState(GameState):
                 st = row["chapter"]["state"]
                 book.dot(screen, x + 9, cy, "done" if done else ("now" if st == "now" else "later"))
                 colour = book.FADED if done else (book.FADED if st == "later" else book.INK)
+            elif kind == "fame":   # (a star: all their notes in)
+                facts = row["person"]["facts"]
+                full = all(k for k, _t in facts)
+                book.medal(screen, x + 9, cy, 9, book.GOLD if full else book.FADED, full, dashed=not full)
+                colour = book.INK
             elif kind == "feat":
                 nxt = row["next"]
                 got = len(row["tiers"]) if nxt is None else nxt
@@ -531,7 +544,9 @@ class JournalState(GameState):
 
         # The right page: the row picked.
         row = self._row()
-        if row and row["kind"] == "feat":
+        if row and row["kind"] == "fame":
+            self._book_fame(screen, d, row)
+        elif row and row["kind"] == "feat":
             self._book_feat(screen, d, row)
         elif row and row["kind"] == "side":
             self._book_side(screen, d, row, tracked)
@@ -646,6 +661,25 @@ class JournalState(GameState):
             f = book.hand(g, 23)
             words = fit(f, str(reward).replace("_", " ").title() if str(reward).isupper() else str(reward), 260)
             book.tag(screen, pygame.Rect(d.x + 44, y, max(150, f.size(words)[0] + 50), 54), "Reward", words, g)
+
+    def _book_fame(self, screen, d, row):
+        """A famous person's notes (FireRed's Fame Checker): known ones written in, the rest still '? ? ?'."""
+        from src.ui import book
+        from src.ui.dialogue import wrap_text
+        g, p = self.game, row["person"]
+        x, w = d.x + 36, d.w - 76
+        book.text(screen, p["role"], book.caps(g, 18), x, d.y + 28, book.MUTED)
+        book.text(screen, p["name"], book.hand(g, 40), x, d.y + 52)
+        y = d.y + 112
+        bf = book.hand(g, 22)
+        for known, text in p["facts"]:
+            book.medal(screen, x + 8, y + 12, 7, book.GOLD if known else book.FADED, known, dashed=not known)
+            for line in (wrap_text(text, bf, w - 30) if known else ["? ? ?"])[:3]:
+                book.text(screen, line, bf, x + 28, y, book.INK if known else book.FADED)
+                y += 28
+            y += 14
+            if y > d.bottom - 40:
+                break
 
     def _book_feat(self, screen, d, row):
         from src.ui import book

@@ -79,6 +79,75 @@
     "ETERNA_FOREST:Galactic Grunt": {"sheet": "pt_gingam.png"},
     "ETERNA_FOREST:Pokemon Ranger": {"sheet": "g5_hoenn_ranger_f.png"},
     "GRAND_UNDERGROUND:Treasure vendor": {"sheet": "pt_explore.png"},
+    "ORRE_SHOPPING_MALL:Poke Mart": {
+      "sheet": "orre_npc_08.png"
+    },
+    "ORRE_SHOPPING_MALL:TM Shop (attacks)": {
+      "sheet": "orre_npc_19.png"
+    },
+    "ORRE_SHOPPING_MALL:TM Shop (support)": {
+      "sheet": "orre_npc_15.png"
+    },
+    "ORRE_SHOPPING_MALL:Battle Items": {
+      "sheet": "orre_npc_04.png"
+    },
+    "ORRE_SHOPPING_MALL:Training Goods": {
+      "sheet": "orre_npc_07.png"
+    },
+    "ORRE_SHOPPING_MALL:Gem Shop": {
+      "sheet": "orre_npc_19.png"
+    },
+    "ORRE_SHOPPING_MALL:Stone Shop": {
+      "sheet": "orre_npc_blonde.png"
+    },
+    "ORRE_SHOPPING_MALL:Mega Stone Dealer": {
+      "sheet": "orre_npc_18.png"
+    },
+    "ORRE_SHOPPING_MALL:Shiny Stylist": {
+      "sheet": "orre_npc_28.png"
+    },
+    "ORRE_SHOPPING_MALL:Breeder": {
+      "sheet": "orre_npc_06.png"
+    },
+    "ORRE_SHOPPING_MALL:Fossil Collector": {
+      "sheet": "orre_npc_24.png"
+    },
+    "ORRE_SHOPPING_MALL:Move Tutor (Mall)": {
+      "sheet": "orre_npc_pyrite_hotel.png"
+    },
+    "ORRE_SHOPPING_MALL:Card Dealer": {
+      "sheet": "orre_trainer_gentleman.png"
+    },
+    "ORRE_SHOPPING_MALL:Decorations": {
+      "sheet": "orre_trainer_engineer.png"
+    },
+    "ORRE_SHOPPING_MALL:Abra": {
+      "sheet": "orre_pokemon_abra_line.png"
+    },
+    "ORRE_BATTLE_FRONTIER:Cooltrainer Chaz": {
+      "sheet": "orre_trainer_cooltrainer_m.png"
+    },
+    "ORRE_BATTLE_FRONTIER:KAIZO FIELD MOVES": {
+      "sheet": "orre_npc_10.png"
+    },
+    "ORRE_BATTLE_FRONTIER:CHANNELER LIZ": {
+      "sheet": "orre_trainer_channeler.png"
+    },
+    "ORRE_BATTLE_FRONTIER:POKEMANIAC GLAZ": {
+      "sheet": "orre_trainer_pokemaniac.png"
+    },
+    "ORRE_BATTLE_FRONTIER:FISHERMAN HIDEZ": {
+      "sheet": "orre_trainer_fisherman.png"
+    },
+    "ORRE_BATTLE_FRONTIER:HIKER MANNI": {
+      "sheet": "orre_trainer_hiker.png"
+    },
+    "ORRE_BATTLE_FRONTIER:PSYCHIC TEL": {
+      "sheet": "orre_trainer_psychic_m.png"
+    },
+    "ORRE_BATTLE_FRONTIER:COOLTRAINER CHAZ": {
+      "sheet": "orre_trainer_cooltrainer_m.png"
+    },
     "SINNOH_ROUTE_221:Giratina statue": {"pokemon": 487},
     "SINNOH_ROUTE_221:Rayquaza statue": {"pokemon": 384},
     "SINNOH_ROUTE_221:Groudon statue": {"pokemon": 383},
@@ -717,7 +786,12 @@
     "PALDEA_EAST_THREE:League Rep": {"sheet": "b2_c79.png"},
     "PALDEA_EAST_THREE:Lidia": {"sheet": "b2_c297.png"},
     "PALDEA_EAST_THREE:Lorenzo": {"sheet": "@student_m2"},
-    "PALDEA_EAST_THREE:Mabosstiff": {"pokemon": 942},
+    "PALDEA_EAST_THREE:Mabosstiff": {"pokemon": 943},
+    "KITAKAMI_HALL:Candy apple stall": {"sheet": "b2_c29.png"},
+    "KITAKAMI_HALL:Mask stall": {"sheet": "b2_c40.png"},
+    "KITAKAMI_HALL:Villager": {"sheet": "b2_c31.png", "own": true},
+    "KITAKAMI_HALL:Yakisoba stall": {"sheet": "b2_c50.png"},
+    "PALDEA_MONTENEVERA:Fan": {"sheet": "b2_c22.png", "own": true},
     "PALDEA_EAST_THREE:Marta": {"sheet": "b2_c31.png"},
     "PALDEA_EAST_THREE:Old Chest": {"pokemon": 999},
     "PALDEA_EAST_THREE:Oliver": {"sheet": "b2_c67.png"},
@@ -1002,7 +1076,7 @@
     "PALDEA_WEST_ONE_NORTH:Jon": {"sheet": "b2_c46.png"},
     "PALDEA_WEST_ONE_NORTH:Kevin": {"sheet": "b2_c48.png"},
     "PALDEA_WEST_ONE_NORTH:League Rep": {"sheet": "b2_c79.png"},
-    "PALDEA_WEST_ONE_NORTH:Mabosstiff": {"pokemon": 942},
+    "PALDEA_WEST_ONE_NORTH:Mabosstiff": {"pokemon": 943},
     "PALDEA_WEST_ONE_NORTH:Mateo": {"sheet": "b2_c48.png"},
     "PALDEA_WEST_ONE_NORTH:Maya": {"sheet": "@student_f1"},
     "PALDEA_WEST_ONE_NORTH:Nuria": {"sheet": "@student_f2"},
@@ -11312,6 +11386,15 @@
     "RUSTBORO_CITY:Berry fan": {
       "sheet": "em_38.png"
     },
+    "SLATEPORT_CITY:Swagger tutor": {"sheet": "em_19.png"},
+    "MAUVILLE_CITY:Rollout tutor": {"sheet": "em_23.png"},
+    "VERDANTURF_TOWN:Fury Cutter tutor": {"sheet": "em_9.png"},
+    "FALLARBOR_TOWN:Metronome tutor": {"sheet": "em_10.png"},
+    "FORTREE_CITY:Sleep Talk tutor": {"sheet": "em_29.png"},
+    "MOSSDEEP_CITY:Dynamic Punch tutor": {"sheet": "em_44.png"},
+    "SOOTOPOLIS_CITY:Double-Edge tutor": {"sheet": "em_14.png"},
+    "SOOTOPOLIS_CITY:Draco Meteor tutor": {"sheet": "em_30.png"},
+    "EVER_GRANDE_CITY:A Glinting Stone: Metagrossite": {"sheet": "b2_item_ball.png"},
     "SLATEPORT_CITY:Fan Club chairman": {
       "sheet": "em_48.png"
     },
@@ -17062,6 +17145,15 @@
     },
     "BLACKTHORN_CITY:Trader": {
       "sheet": "hg_gsgirl1.png"
+    },
+    "RADIO_TOWER:Felicity": {
+      "sheet": "hg_gswoman6.png"
+    },
+    "VIOLET_CITY:Shard trader": {
+      "sheet": "hg_juggrer.png"
+    },
+    "BLACKTHORN_CITY:Effort lady": {
+      "sheet": "hg_gswoman1.png"
     },
     "BLACKTHORN_CITY:Shop": {
       "sheet": "hg_shopm1.png"

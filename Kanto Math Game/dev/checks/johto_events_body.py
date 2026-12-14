@@ -112,7 +112,7 @@ meet(t, "Kirk", picks=[True, True])
 sh = next((p for p in story.player_team if p.id == 213), None)
 check(won("got_shuckie") and sh is not None and getattr(sh, "held_item", None) == "BERRY_JUICE", f"Shuckie joins, holding Berry Juice ({sh and sh.held_item})")
 
-print("4) The Week Siblings: each on their own day, an item once (HGSS; no ribbons, agreed 11-15)")
+print("4) The Week Siblings: each on their own day, an item once (HGSS; their Ribbons: part 20)")
 for day, area, came, who in (("mon", "JOHTO_ROUTE_40", "OLIVINE_CITY", "Monica"), ("tue", "JOHTO_ROUTE_29", "NEW_BARK_TOWN", "Tuscany"),
                              ("wed", "LAKE_OF_RAGE", "JOHTO_ROUTE_43", "Wesley"), ("thu", "JOHTO_ROUTE_36", "VIOLET_CITY", "Arthur"),
                              ("fri", "JOHTO_ROUTE_32", "VIOLET_CITY", "Frieda"), ("sat", "BLACKTHORN_CITY", "JOHTO_ROUTE_45", "Santos"),
@@ -700,6 +700,131 @@ _ol = town("OLIVINE_CITY", None, room="harbor_2")
 check("Sabrina" not in [o.get("text") for o in _ol._people().values()], "...once she's in your phone, she's gone from the dock")
 story.story_flags.pop(story.champion_flag("KANTO"), None); story.story_flags.pop("kanto_phone_SABRINA", None)
 story.badges["KANTO"] = _kb0
+
+
+print("20) Johto's Ribbons (12-14, HGSS): the Week siblings' day Ribbons once you've met all seven, Blackthorn's Effort Ribbon, Red's Legend Ribbon")
+from src.world import johto_ribbons as _jr
+from src.pokemon.contest import ribbon_label as _rl
+johto(badges=8)
+team(25, 158, level=50)
+for _f in _jr.SIBLING_FLAGS:
+    story.story_flags.pop(_f, None)
+for _r in ("ALERT", "SHOCK"):
+    story.story_flags.pop(f"johto_ribbon_day_{_r}", None)
+on_day("mon")
+st = place("JOHTO_ROUTE_40", "OLIVINE_CITY")
+meet(st, "Monica", picks=[True])
+meet(place("JOHTO_ROUTE_40", "OLIVINE_CITY"), "Monica", picks=[True])
+_lead = story.player_team[0]
+check(story.story_flags.get("got_sharp_beak_johto_route_40") and not _lead.ribbons, f"before meeting all seven: Monica's gift, no Ribbon yet ({_lead.ribbons})")
+for _f in _jr.SIBLING_FLAGS:
+    story.story_flags[_f] = True
+said.clear()
+meet(place("JOHTO_ROUTE_40", "OLIVINE_CITY"), "Monica", picks=[True])
+check(_lead.ribbons == ["ALERT"] and any("put on the Alert Ribbon" in str(l) for l in said), f"all seven met: Monday's Monica puts the Alert Ribbon on the lead ({_lead.ribbons}, {said[-1:]})")
+story.player_team[0], story.player_team[1] = story.player_team[1], story.player_team[0]
+meet(place("JOHTO_ROUTE_40", "OLIVINE_CITY"), "Monica", picks=[True])
+check(not story.player_team[0].ribbons, f"...one a day: the next Pokemon gets none today ({story.player_team[0].ribbons})")
+on_day("tue")
+meet(place("JOHTO_ROUTE_29", "NEW_BARK_TOWN"), "Tuscany", picks=[True])
+check(story.player_team[0].ribbons == ["SHOCK"], f"...and Tuesday's Tuscany gives the Shock Ribbon ({story.player_team[0].ribbons})")
+_dt.date = _real_date
+print("   (Blackthorn's east house)")
+team(149, level=60)
+_lead = story.player_team[0]; _lead.ribbons = []
+_lead.evs = {"hp": 252, "attack": 252, "defense": 6, "special-attack": 0, "special-defense": 0, "speed": 0}
+said.clear()
+_bh = town("BLACKTHORN_CITY", None, room="dodriotrade")
+_el = [s for s, o in _bh._people().items() if o.get("text") == "Effort lady"]
+meet(_bh, "Effort lady")
+check(_el == [(8, 5)] and _lead.ribbons == ["EFFORT"], f"the woman where SoulSilver has her ({_el}) gives a lead at 510 effort points the Effort Ribbon ({_lead.ribbons})")
+_lead.ribbons = []; _lead.evs = {"hp": 252, "attack": 255, "speed": 2}
+said.clear()
+meet(town("BLACKTHORN_CITY", None, room="dodriotrade"), "Effort lady")
+check(not _lead.ribbons and any("almost there" in str(l) for l in said), f"...at 509 she says it's nearly there ({said[-1:]})")
+print("   (Red, Mt. Silver)")
+from src.states.overworld import common as _cm
+_red = next(o["event"] for o in g.loader.area_data["STORY_PROGRESSION"]["MT_SILVER"]["route_menu"] if (o.get("event") or {}).get("flag") == "defeated_red")
+team(25, 6, level=90)
+_it = _cm._start_event_battle(g, "MT_SILVER", _red["battle"], "defeated_red")
+_b = _it.next_state
+_b.player_won = True
+g.change_state(_b); _b.exit_battle()
+check(_rl("LEGEND") == "Legend Ribbon" and all(p.ribbons == ["LEGEND"] for p in story.player_team),
+      f"beating Red puts the Legend Ribbon on every Pokemon on the team ({[p.ribbons for p in story.player_team]})")
+story.story_flags.pop("defeated_red", None)
+
+
+print("21) Johto's phone on its days (12-14, HGSS): trainers ring on their own day; gift-givers ring once a week, then hand it over on their route")
+from src.world import phone as _ph2, johto_phone as _jp
+import datetime as _dtm
+johto(badges=8)
+story.inventory["POKEGEAR"] = 1
+story.story_flags["phone_contacts"] = {"JOHTO_ROUTE_34|Picnicker Gina": -1}
+for _k in [k for k in story.story_flags if str(k).startswith(("phone_gift", "phone_swarm"))]:
+    story.story_flags.pop(_k, None)
+story.current_area_key = "VIOLET_CITY"
+_jp._NOW = _dtm.datetime(2026, 11, 23, 14, 0)   # (a Monday: not Gina's day)
+_c0 = _ph2.ring(g, "VIOLET_CITY")
+_jp._NOW = _dtm.datetime(2026, 11, 29, 14, 0)   # (Sunday afternoon: hers)
+_c1 = _ph2.ring(g, "VIOLET_CITY")
+check(not any("Gina" in str(l) for l in _c0) and any("Leaf Stone" in str(l) for l in _c1), f"Gina rings on Sunday, not Monday, about a Leaf Stone ({_c1[1:2]})")
+check(not any("Leaf Stone" in str(l) for l in _ph2.ring(g, "VIOLET_CITY")), "...once a week")
+_n0 = story.inventory.get("LEAF_STONE", 0)
+_c2 = _ph2.ring(g, "JOHTO_ROUTE_34")
+check(story.inventory.get("LEAF_STONE", 0) == _n0 + 1 and any("received" in str(l) for l in _c2), f"...and on Route 34 she hands it over ({_c2[-1:]})")
+_bk = dict((n, l) for n, w, l in _ph2.book(g))
+_jp._NOW = _dtm.datetime(2026, 11, 26, 14, 0)   # (a Thursday)
+_bk2 = dict((n, l) for n, w, l in _ph2.book(g))
+check("Sunday afternoon" in _bk2.get("Picnicker Gina", ""), f"calling her on another day: she names her day ({_bk2.get('Picnicker Gina')})")
+_jp._NOW = None
+story.story_flags.pop("phone_contacts", None)
+
+
+print("22) Seals and Ball Capsules (12-14, HGSS): Moomoo's twins give the Seal Case and Seals, Olivine's girl one to three a day; stuck on a capsule they burst out in battle")
+from src.world import seals as _se
+johto(badges=8, flags=("moomoo_healed",))
+team(25, 158, level=30)
+story.inventory.pop("SEAL_CASE", None); story.story_flags.pop("seals", None)
+for _f in ("johto_twin_seals", "johto_seal_girl_day"):
+    story.story_flags.pop(_f, None)
+said.clear()
+meet(town("JOHTO_ROUTE_39", None, room="barn"), "Twin ")
+check(not story.inventory.get("SEAL_CASE") and any("Seal Case" in str(l) for l in said), "the second twin has Seals but you've no Case yet: her sister has one")
+meet(town("JOHTO_ROUTE_39", None, room="barn"), "Twin")
+check(story.inventory.get("SEAL_CASE") == 1, "the twin gives the Seal Case once Moomoo is well")
+meet(town("JOHTO_ROUTE_39", None, room="barn"), "Twin ")
+check(sum(_se.case(story).values()) == 3, f"...and her sister gives three Seals ({_se.case(story)})")
+_n = sum(_se.case(story).values())
+meet(town("OLIVINE_CITY", None, room="islandhouse"), "Little girl")
+_n1 = sum(_se.case(story).values())
+meet(town("OLIVINE_CITY", None, room="islandhouse"), "Little girl")
+check(1 <= _n1 - _n <= 3 and sum(_se.case(story).values()) == _n1, f"Olivine's girl gives one to three Seals, once a day ({_n1 - _n})")
+print("   (the Ball Capsule screen, from the Seal Case in the Bag)")
+from src.states.systems.ball_capsules import BallCapsuleState, CAP_C
+_bc = BallCapsuleState(g, g.current_state); g.change_state(_bc)
+_r, _k = _bc._seal_rects()[0]
+_bc.tap(_r.center); _bc.tap((CAP_C[0] + 60, CAP_C[1] - 40))
+_bc._pick_mon(1); _bc.tap(_bc._seal_rects()[0][0].center); _bc.tap((CAP_C[0] - 80, CAP_C[1]))
+_pk = story.player_team[0]
+check(len(_pk.capsule) == 1 and _pk.capsule[0]["s"] == _k and len(story.player_team[1].capsule) == 1,
+      f"tap a Seal, tap the capsule: it's stuck on, out of the Case ({_pk.capsule})")
+_bc._pick_mon(0); _bc.draw(); frames(2); pygame.image.save(g.screen, "dev/checks/out/johto_ball_capsule.png")
+_left = dict(_se.case(story))
+_bc.tap((CAP_C[0] + 60 * 0.98, CAP_C[1] - 40 * 0.98))
+check(not _pk.capsule and sum(_se.case(story).values()) == sum(_left.values()) + 1, "tap it on the capsule: peeled off, back in the Case")
+_se.stick(story, _pk, _k if _se.case(story).get(_k) else next(iter(_se.case(story))), 0.5, -0.5)
+_rec = story._pokemon_record(_pk)
+_back = story._load_pokemon(_rec, g.loader)
+check(_back.capsule == _pk.capsule, f"the capsule is saved with the Pokemon ({_back.capsule})")
+print("   (in battle)")
+from src.vfx import seal_burst as _sb
+_sb.reset()
+_surf = pygame.Surface((400, 400)); _surf.fill((0, 0, 0))
+_sb.draw(_surf, _pk, pygame.Rect(150, 150, 100, 100))
+frames(8)
+_sb.draw(_surf, _pk, pygame.Rect(150, 150, 100, 100))
+check(pygame.transform.average_color(_surf)[:3] != (0, 0, 0), "as it comes out of its Ball, its Seals burst out round it")
 
 
 # (pictures to look at: the Bell Tower's Suicune, Ilex's Farfetch'd)

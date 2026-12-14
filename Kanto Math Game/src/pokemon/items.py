@@ -420,6 +420,7 @@ APRICORN_BALL = {"RED_APRICORN": "LEVEL_BALL", "BLU_APRICORN": "LURE_BALL", "YLW
                  "PNK_APRICORN": "LOVE_BALL", "WHT_APRICORN": "FAST_BALL", "BLK_APRICORN": "HEAVY_BALL"}
 APRICORNS = {k: {"price": 40, "text": f"A {k.split('_')[0].title().replace('Blu', 'Blue').replace('Ylw', 'Yellow').replace('Grn', 'Green').replace('Pnk', 'Pink').replace('Wht', 'White').replace('Blk', 'Black')} Apricorn. Kurt in Azalea Town makes it into a {APRICORN_BALL[k].replace('_', ' ').title()}."}
              for k in APRICORN_BALL}
+APRICORNS["POWDER_JAR"] = {"text": "A jar for Berry Powder, made with the Berry crusher upstairs in Pokemon Centers. Cerulean's Berry Powder man trades it for medicine."}
 APRICORNS["EXPN_CARD"] = {"text": "A card for the Pokegear radio: it picks up Kanto's stations, the Poke Flute channel too. From Lavender's Radio Tower."}
 APRICORNS["RADIO_CARD"] = {"text": "A card for the Pokegear: it lets you listen to the radio. Won in Goldenrod's Radio Tower quiz."}
 APRICORNS["POKEGEAR"] = {"text": "Mom's gift: a phone (and, with its cards, a Town Map and a radio). Open it from the MENU."}
@@ -762,6 +763,8 @@ OTHER_TEXT = {
     "ROLLER_SKATES": "Wear them to glide around at speed. Kalos's paths are made for skating.",
     "PIKACHU_CAP": "A cap that belongs to a Pikachu in Pikachu Valley. It's looking for its owner.",
     "SPORTY_CAP": "The cap given to the first winner of the Academy Ace Tournament. Wear it with pride!",
+    "TEAL_STYLE_CARD": "Kitakami's festival clothes, from Kieran and Carmine's grandma. Proof you're the village's guest.",
+    "INDIGO_STYLE_CARD": "Blueberry Academy's uniform and student card, from Director Cyrano.",
     "ZYGARDE_CELL": "A Cell of Zygarde. Collect them in the Zygarde Cube to put Zygarde together.",
     "ZYGARDE_CUBE": "A case that stores Zygarde Cells and Cores, and teaches Zygarde new moves.",
     "UP_GRADE": "A clear little device. Give it to Porygon and it evolves into Porygon2.",
@@ -929,6 +932,8 @@ STORY_TEXT = {
     "METEORITE": "A strange rock that fell from space.",
     "NATIONAL_DEX": "The National Pokedex: it now lists Pokemon from every region.",
     "BICYCLE": "A folding bike: get around faster.",
+    "MACH_BIKE": "Rydel's fast bike: it climbs muddy slopes and races over cracked floors.",
+    "ACRO_BIKE": "Rydel's trick bike: wheelies and bunny hops across stones and along narrow rails.",
     "BIKE_VOUCHER": "Trade it in at the bike shop for a free Bicycle.",
     "COIN_CASE": "A case for Game Corner coins.",
     "CONTEST_PASS": "Lets you enter Pokemon Contests.",
@@ -957,6 +962,7 @@ STORY_TEXT = {
     "SPRINKLOTAD": "A watering can shaped like a Lotad. Water the Berry plants on Route 7's Berry fields with it.",
     "SQUIRT_BOTTLE": "A watering can that wakes a strange tree.",
     "POKE_NAV": "Hoenn's handy gadget: a map and a phone in one.",
+    "SOOT_SACK": "A sack that gathers volcanic ash as you walk through ash-covered grass.",
     "TOWN_MAP": "A map of the region. Use it to see where you are.",
     "JOHTO_MAP": "A map of Johto. Use it to see where you are.",
     "CERULEAN_CAVE_MAP": "A map of the cave near Cerulean City.",
@@ -990,6 +996,7 @@ STORY_TEXT = {
     "SUITE_KEY": "The key to a lakeside suite at Valor Lakefront. Its owner must be looking for it.",   # (Sinnoh S4, 11-24)
     "OLD_CHARM": "A charm from Cynthia's grandmother, carved from a Pokemon's fang. It must be taken to the Elder in Celestic Town.",   # (Sinnoh, 11-24)
     "WORKS_KEY": "A key that opens the Valley Windworks. Team Galactic's grunts were carrying it.",   # (Sinnoh, 11-24)
+    "SEAL_CASE": "A case for Seals. Stick them on a Pokemon's Ball Capsule, and they burst out as it's sent into battle.",   # (HGSS, Moomoo Farm's twin; 12-14)
     "BERRY_POTS": "Four little pots for growing Berries wherever you go. Water them with the Squirt Bottle.",   # (HGSS, Floria; 12-13)
     "SPRAYDUCK": "A watering can shaped like a Psyduck. It waters the soil where Berries are planted.",   # (Sinnoh, Platinum's Floaroma flower shop; 11-24)
     "RM_1_KEY": "A key to cabin 1.", "RM_2_KEY": "A key to cabin 2.", "RM_4_KEY": "A key to cabin 4.", "RM_6_KEY": "A key to cabin 6.",
