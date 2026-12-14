@@ -589,6 +589,52 @@ import time as _time
 _be.clock = _time.time
 
 
+print("16) Celebi's time trip (12-13, HGSS): Celebi leading at Ilex's shrine, Route 22 three years ago, Giovanni behind Tohjo Falls")
+from src.world import celebi_trip as _ct
+johto(badges=8, flags=("beat_johto_champion",))
+for _f in ("celebi_trip_started", "celebi_trip_done", "celebi_trip_home", "celebi_past_r22", "celebi_past_tohjo", "celebi_r22_seen", "celebi_tohjo_seen"):
+    story.story_flags.pop(_f, None)
+tj = route("TOHJO_FALLS", "KANTO_ROUTE_27", floor=1)
+check(not [m for m in tj.run.floor.movers if isinstance(m.payload, dict) and m.payload.get("text") == "Giovanni"],
+      "today the hidden room behind Tohjo Falls is empty: Giovanni is only there three years ago")
+_cel = mk(251); _cel.level = 100; _cel.moves = ["ICE-BEAM", "PSYCHIC"]; _cel.heal_full()
+story.player_team = [_cel]
+il = route("ILEX_FOREST", "AZALEA_TOWN")
+il.run.player = (16, 59); frames(2)
+for _k in range(2):
+    il.step(0, -1); frames(20)
+said.clear()
+play(until=lambda: story.current_area_key == _ct.PAST and g.current_state.__class__.__name__ == "DungeonState", n=6000)
+check(story.current_area_key == _ct.PAST and story.story_flags.get(_ct.R22) and any("legend of this shrine" in x for x in said),
+      f"with Celebi leading, stepping up to the shrine brings Lyra, and Celebi takes you both back in time ({story.current_area_key}; {said[:1]})")
+said.clear()
+_bt = []
+play(until=lambda: bool(_bt.append(g.current_state) or type(g.current_state).__name__ == "TrainerIntroState"), n=6000)
+_j = " ".join(said)
+check("you were the best in the world" in _j and "What are you staring at" in _j and "Time Travel" in _j,
+      f"Route 22, three years ago: the young Silver argues with Giovanni, both leave, and Celebi jumps again ({len(said)} lines)")
+_in = g.current_state
+_b = getattr(_in, "next_state", None)
+check(story.current_area_key == "TOHJO_FALLS" and "radio" in _j.lower() and _b is not None
+      and [p.id for p in _b.opponent_team] == [34, 115, 430, 31] and (_b.facility or {}).get("world") == "celebi_trip"
+      and "SHADOW-BALL" in [str(m).upper() for m in getattr(_b.opponent_team[2], "preset_moves", [])],
+      f"behind Tohjo Falls the radio calls Giovanni back; you battle him: SoulSilver's Nidoking, Kangaskhan, Honchkrow, Nidoqueen "
+      f"({story.current_area_key}; {[p.id for p in _b.opponent_team] if _b else None})")
+said.clear()
+play(until=lambda: story.story_flags.get("celebi_trip_home"), n=8000)
+play()
+_j = " ".join(said)
+check(story.story_flags.get(_ct.DONE) and story.current_area_key == "ILEX_FOREST" and not story.story_flags.get(_ct.TOHJO)
+      and "Where has Giovanni gone" in _j and "Marill" in _j,
+      f"beaten, Giovanni vanishes; Celebi takes you home to the shrine, where Lyra's Marill waited ({story.current_area_key}; {len(said)} lines; "
+      f"done {story.story_flags.get(_ct.DONE)}, past {story.story_flags.get(_ct.TOHJO)}, radio {'Where has Giovanni gone' in _j}, Marill {'Marill' in _j}; {said[-3:]})")
+story.story_flags[_ct.TOHJO] = True; story.story_flags["celebi_trip_started"] = True
+_go = _ct.after_battle(g, {"world": "celebi_trip"}, False)
+check(callable(_go) and not story.story_flags.get("celebi_trip_started") and not story.story_flags.get(_ct.TOHJO),
+      "lose to Giovanni and Celebi takes you home anyway; the trip can be made again (as SoulSilver)")
+story.story_flags[_ct.DONE] = True
+
+
 # (pictures to look at: the Bell Tower's Suicune, Ilex's Farfetch'd)
 johto(badges=8, flags=("wise_trio_beaten",), items=("CLEAR_BELL",))
 story.story_flags.pop("bell_tower_suicune_defeated", None)

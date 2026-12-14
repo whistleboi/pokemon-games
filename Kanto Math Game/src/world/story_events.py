@@ -1157,17 +1157,12 @@ EVENTS = {
                                 "player_lost": ["unova_cheren_rival_lost"]}}},
 
     # ---------------- Johto (HeartGold / SoulSilver) ----------------
-    "giovanni": {
-        "lines": ["A man in a dark suit stands behind the waterfall...",
-                  "Giovanni: So, the one who keeps getting in Team Rocket's way.",
-                  "I have returned to rebuild. Let me see if you are worth my time."],
-        "requires": ["has_8_johto_badges"], "flag": "defeated_giovanni_johto",
-        "done": ["The cave behind the waterfall is quiet now."],
-        "battle": {"name": "Giovanni", "class": "BOSS", "sprite": "leader_giovanni.png", "is_boss_battle": True,
-                   "team": [51, 31, 34, 112], "level": 45,
-                   "dialogue": {"player_won": ["Giovanni: ...Team Rocket is finished. For now.",
-                                               "Giovanni vanished into the mist of the falls."]}}},
+    # ("giovanni", the old Tohjo Falls menu battle, left 12-13: Celebi's time trip (celebi_trip_*) took over, as in HGSS)
     # ("dragon_elder", the old menu button's Elder, left 11-19: the Dragon Shrine's walked Elder took over in Johto N13)
+    # Celebi's time trip (HGSS; Jordan 12-13): the shrine, Route 22 three years ago, Tohjo Falls' hidden room - src/world/celebi_trip.py
+    "celebi_trip_go": {"world": "celebi_trip", "step": "go"},
+    "celebi_trip_falls": {"world": "celebi_trip", "step": "falls"},
+    "celebi_trip_giovanni": {"world": "celebi_trip", "step": "giovanni"},
 
     # ---------------- Hoenn (Omega Ruby / Alpha Sapphire) ----------------
     # The opening (dev/builders/build_hoenn_story.py): Birch isn't at his lab until he's been saved

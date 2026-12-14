@@ -148,7 +148,7 @@ class EvolutionState(GameState):
                         setattr(self.evolved_pokemon_obj, attr, getattr(self.pokemon, attr))
                 if evo_form == "normal":   # (its born form: a female Lechonk's Oinkologne, a 1-in-100 Dudunsparce, a hatched Tatsugiri - F6)
                     self.evolved_pokemon_obj = variants.for_new(self.game, self.evolved_pokemon_obj,
-                                                                self.game.story_manager.current_area_key)
+                                                                self.game.story_manager.current_area_key, wild=False)
 
         elif self.phase == "FLASH":
             if self.timer <= 0:

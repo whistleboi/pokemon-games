@@ -1539,6 +1539,22 @@ MAPS = {
         "overheads": [{"kind": "picture", "f": "ss_top/D36R0101.png", "at": [0, 0], "size": [64, 96], "px": 32}],
         "hidden": {"15,37": "ANTIDOTE", "36,26": "SUPER_POTION", "39,12": "FULL_HEAL", "33,14": "ETHER", "50,30": "TINY_MUSHROOM", "28,26": "REPEL", "10,32": "BIG_MUSHROOM", "53,48": "TINY_MUSHROOM", "42,17": "TINY_MUSHROOM"},
         "moves": {"25,62": {"m": "face", "d": "u"}, "41,54": {"m": "face", "d": "l"}},   # (the Farfetch'd chase, HGSS: they look this way at first)
+        "scenes": [   # (Celebi's time trip, HGSS; Jordan 12-13: with Celebi leading, step up to the shrine - src/world/celebi_trip.py)
+            {"trigger": {"zone": [15, 56, 17, 57]}, "condition": ["party_first:251", "not:celebi_trip_done"], "flag": "celebi_trip_started",
+             "cast": [{"sheet": "hg_heroine.png", "from": [16, 62], "to": "player",
+                       "lines": ["Lyra: Hi, {player_name}! Have you heard the legend of this shrine? They say people vanish if they meddle with it..."]},
+                      {"sheet": "mon:251", "from": [16, 55], "to": [16, 55], "face": "d", "shake": 600,
+                       "lines": ["Celebi glows... The air in the forest starts to shimmer!", "Lyra: Wh-what's happening?!"]}],
+             "then": "event:celebi_trip_go"},
+            {"trigger": "enter", "condition": ["celebi_trip_done", "not:celebi_trip_home"], "flag": "celebi_trip_home",
+             "cast": [{"sheet": "hg_heroine.png", "from": [16, 58], "to": "player", "stay": True,
+                       "lines": ["Lyra: Ugh... Traveling through time sure doesn't feel good."]},
+                      {"sheet": "mon:183", "from": [16, 62], "to": "player",
+                       "lines": ["Marill: Ma-rill!", "Lyra: My Marill! It waited right here... So we really are back in our own time!"]},
+                      {"as": 0, "lines": ["Lyra: What a strange day. But Team Rocket's plan fell apart and we got home. All's well that ends well!",
+                                          "Lyra: {player_name}, you never stop finding adventures! I'd better get going. See you!"],
+                       "leave": [16, 62]}]},
+        ],
         "people": ["ANTIDOTE", "X ATTACK", {"text": "Tree shaker", "action": "EVENT", "event": {"lines": ["I'm shaking trees with Headbutt. Sometimes a Pokemon falls out! Here, you try it with your Pokemon too."], "tutor": {"move": "HEADBUTT", "like": "HEADBUTT"}, "flag": "ilex_headbutt_tutor", "fail": ["Hmm, none of your Pokemon can learn Headbutt. Too bad!"], "done": ["Shake a tree with Headbutt and see what falls out!"]}}, "REVIVE", {"text": "Farfetch'd ", "action": "EVENT", "flag_condition": "not ilex_farfetchd_2", "chase": {"corners": [[41, 54], [49, 54], [41, 64], [49, 64]], "twigs": [[50, 49, 2, 2], [52, 53, 2, 2], [46, 64, 2, 2], [45, 53, 2, 2]]}, "event": {"lines": ["FARFETCH'D: Kwaa!", "You crept up behind it and caught it before it noticed!", "It heads back to the charcoal maker."], "flag": "ilex_farfetchd_2"}}, {"text": "Farfetch'd", "action": "EVENT", "flag_condition": "not ilex_farfetchd_1", "chase": {"corners": [[25, 52], [32, 52], [25, 62], [32, 62]], "twigs": [[25, 66, 2, 2], [28, 63, 2, 2]]}, "event": {"lines": ["FARFETCH'D: Kwaa!", "You crept up behind it and caught it before it noticed!", "It heads back to the charcoal maker, waving its leek."], "flag": "ilex_farfetchd_1"}}, {"text": "Charcoal apprentice", "action": "EVENT", "flag_condition": "not got_hm_cut_johto", "event": {"lines": ["Oh no... My boss's two Farfetch'd ran off, and they won't listen to me without a Badge. Could you find them in the forest?"]}}, "TM050", {"text": "Charcoal maker", "action": "EVENT", "event": {"lines": ["Have you seen our Farfetch'd? Without it we can't cut trees to make charcoal.", "Our Farfetch'd is back! You found it for us? Thank you, kid!", "Take this HM. It's Cut: it clears small trees out of your way.", "You'll need the Hive Badge from Azalea's Gym before your Pokemon will use it, though."], "gift_item": {"HM_CUT": 1}, "flag": "got_hm_cut_johto", "done": ["Teach Cut to a Pokemon and show the Hive Badge, and no small tree can stop you."], "requires": ["slowpoke_well_cleared", "ilex_farfetchd_1", "ilex_farfetchd_2"], "fail": ["Have you seen our two Farfetch'd? Without them we can't cut trees to make charcoal."]}, "color": "GOLD"}],
         "rooms": {"gate": {"title": "Gate", "theme": "room", "art": ["ccccccccccc", "ccccccccccc", "ccccccccccc", "ccccccccccc", "ccccccccccc", "ccccc^ccccc", "czz.N.N.zzc", "c.........c", "ccc.....ccc", "ccc.....ccc", "ccc.N...ccc", "ccc.....ccc", "ccc.....ccc", "ccc.....ccc", "c.........c", "czz..v..zzc", "ccccccccccc"], "exits": {"^": "JOHTO_ROUTE_34", "v": "OUT:12,17"}, "buildings": {}, "roofs": {"_things": {}, "_stairs": {"5,2": "foot"}, "_floor": [222, 206, 160], "_wall": [236, 232, 214], "_screen": True, "_picture": {"f": "ss_ground/R34R0201.png", "at": [0, 1], "px": 32}, "_buildings_in_picture": True, "_signs_in_picture": True}, "people": ["Girl", "Butterfree", "Woman"], "overheads": [{"kind": "picture", "f": "ss_top/R34R0201.png", "at": [0, 1], "size": [11, 17], "px": 32}]}},
         "inside": {"12,17": "gate", "13,17": "gate"},
@@ -6376,7 +6392,7 @@ MAPS = {
         "floor_names": ["Embedded Tower"],
         "figure_floors": {"Embedded Tower": 0, "AWAKEN KYOGRE": 0, "CALL RAYQUAZA": 0},
     },
-    # Tohjo Falls. From SoulSilver's own map data (zones D45R0101-02): the pool and the great waterfall between Route 27's two mouths (west 30,22; east 45,20), the hidden room behind the falls (27,11) where Giovanni waits by the radio (6,4; the game walks him in from outside the room).
+    # Tohjo Falls. From SoulSilver's own map data (zones D45R0101-02): the pool and the great waterfall between Route 27's two mouths (west 30,22; east 45,20), the hidden room behind the falls (27,11), where Giovanni waits by the radio only three years ago (5,3; Celebi's trip, src/world/celebi_trip.py).
     "TOHJO_FALLS": {
         "theme": "cave",
         "buildings": {},
@@ -6433,13 +6449,25 @@ MAPS = {
                 "parts": True,
                 "exits": {},
                 "links": {"5,9": [0, 10, 10]},
-                "people": ["Waterfall Cave"],
+                "people": ["Giovanni"],
+                "scenes": [   # (three years ago, Celebi's trip: the radio calls for its boss - HGSS's D45R0102)
+                    {"trigger": "enter", "condition": ["celebi_past_tohjo"], "flag": "celebi_tohjo_seen",
+                     "cast": [{"sheet": "hg_heroine.png", "from": [5, 8], "to": "player", "stay": True,
+                               "lines": ["Lyra: Where are we now? A cave... behind a waterfall?"]},
+                              {"person": "Giovanni", "face": "u",
+                               "lines": ["Radio: ...This is the Radio Tower. Team Rocket declares its revival! Giovanni... can you hear us? We did it!",
+                                         "Giovanni: My old comrades are calling... We will not repeat the failure of three years ago.",
+                                         "Giovanni: Team Rocket will rise again, and I will rule the world!"]},
+                              {"as": 0, "lines": ["Lyra: That's the man who was arguing with that boy!",
+                                                  "Lyra: The radio's calling for him... Giovanni, their boss? But you already beat them, {player_name}!"]}],
+                     "then": "event:celebi_trip_giovanni"},
+                ],
                 "roofs": {"_picture": {"f": "ss_ground/D45R0102.png", "at": [1, 1], "px": 32}, "_buildings_in_picture": True, "_signs_in_picture": True},
                 "overheads": [{"kind": "picture", "f": "ss_top/D45R0102.png", "at": [1, 1], "size": [11, 12], "px": 32}],
             },
         ],
         "floor_names": ["Tohjo Falls", "Hidden room"],
-        "figure_floors": {"Waterfall Cave": 1, "BLACK FLUTE": 0},
+        "figure_floors": {"Giovanni": 1, "BLACK FLUTE": 0},
     },
     # Ecruteak Dance Theater. From SoulSilver's own map data (zone T27R0501): the hall and its stage, the door south; the five Kimono Girls on the game's own stage spots.
     "ECRUTEAK_DANCE_THEATER": {
@@ -8572,3 +8600,52 @@ MAPS = {
         "figure_floors": {"{rival_name}": 2, "MAX ELIXIR": 0, "MAX REVIVE": 0, "FULL HEAL": 0, "POTION": 1, "TM149": 1, "HP UP": 1, "FULL RESTORE": 2, "ULTRA BALL": 2, "TM094": 2},
     },
 }
+
+
+# Route 22, three years ago (Celebi's time trip, HGSS; Jordan 12-13 - src/world/celebi_trip.py). Our own Route 22 (FireRed's
+# map, as Kanto's) seen in the past: the young Silver argues with Giovanni by the League gate, both leave, then Celebi takes
+# you on to Tohjo Falls. No wild Pokemon (the grass is drawn, not walked): you are only passing through.
+def _past_route_22():
+    import copy
+    try:
+        from .firered import KANTO as _FR
+    except (ImportError, KeyError):   # (this file exec'd on its own, as johto_played reads it: FireRed's maps by path)
+        import importlib.util as _iu
+        _spec = _iu.spec_from_file_location("_firered_maps", "dev/builders/town_maps/firered.py")
+        _mod = _iu.module_from_spec(_spec); _spec.loader.exec_module(_mod)
+        _FR = _mod.KANTO
+    m = copy.deepcopy(_FR["KANTO_ROUTE_22"])
+    m["art"] = [r.replace('"', ".").replace("N", ".") for r in m["art"]]   # (no rival in the past)
+    for k in ("exits", "edge_to", "moves", "people", "inside", "rooms"):
+        m.pop(k, None)
+    m["exits"], m["people"] = {">": "ILEX_FOREST"}, []   # (the gate stays shut: no room inside. The scene takes you on at once;
+    #  the east edge, should you ever stand here free, is Celebi taking you home)
+    m["title"] = "Route 22 - three years ago"
+    m["scenes"] = [
+        {"trigger": "enter", "condition": ["celebi_past_r22"], "flag": "celebi_r22_seen",
+         "cast": [{"sheet": "hg_heroine.png", "from": [18, 14], "to": "player", "stay": True,
+                   "lines": ["Lyra: Where are we...? Ilex Forest is gone! We've been sent somewhere else...",
+                             "Lyra: And the radio just said a date from three years ago!",
+                             "Lyra: Celebi... Grandpa told me Celebi can travel through time. It brought us back to the past!",
+                             "Lyra: Someone's over there. Let's see who!"]},
+                  {"sheet": "hg_gsrivel.png", "from": [9, 10], "to": [9, 10], "face": "l", "stay": True, "look": [8, 10],
+                   "lines": ["{rival_name}: You told me you were the best in the world! Are you just going to quit?"]},
+                  {"sheet": "hg_sakaki.png", "from": [7, 10], "to": [7, 10], "face": "r", "stay": True, "concurrent": True,
+                   "lines": ["Man: ... A man must accept defeat before he can move on. I will go on alone... for now.",
+                             "Man: One day I will build a stronger organization."]},
+                  {"as": 1, "lines": ["{rival_name}: Beaten by a child, after gathering so many! I don't understand you!",
+                                      "{rival_name}: I'll never be like you - a coward alone and a bully in a crowd. I'll get strong all by myself!"]},
+                  {"as": 2, "lines": ["Man: Many working together make great power. That is an organization.",
+                                      "Man: I failed to use my people well... But one day you'll see me and my Team Rocket return.",
+                                      "Man: One day, you will understand."],
+                   "leave_path": [[7, 11], [7, 13], [12, 14], [24, 14], [30, 14]]},
+                  {"as": 1, "lines": ["{rival_name}: ...What are you staring at?"],
+                   "leave_path": [[10, 11], [12, 14], [24, 14], [30, 14]], "look": "you"},
+                  {"as": 0, "lines": ["Lyra: How rude! But did you hear? The revival of Team Rocket... and a child beat them three years ago.",
+                                      "Lyra: So this really is the past! Oh no - it's happening again! Celebi's Time Travel!"]}],
+         "then": "event:celebi_trip_falls"},
+    ]
+    return m
+
+
+MAPS["JOHTO_PAST_ROUTE_22"] = _past_route_22()

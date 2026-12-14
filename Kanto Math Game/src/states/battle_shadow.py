@@ -62,16 +62,26 @@ class ShadowBattle:
         return shadow.after_battle(self.game, self.game.story_manager.player_team, self.__dict__.get("_shadow_fought", []))
 
     # ------------------------------------------------------------ snagging
-    def _snag_target(self):
+    def _snag_targets(self):
         foes = self.battlers("opponent") if getattr(self, "is_doubles", False) else [self.opponent_pokemon]
-        return next((m for m in foes if m is not None and m.current_hp > 0 and shadow.is_shadow(self.game, m)), None)
+        return [m for m in foes if m is not None and m.current_hp > 0 and shadow.is_shadow(self.game, m)]
 
-    def throw_from_bag(self):
+    def _snag_target(self):
+        return (self._snag_targets() or [None])[0]
+
+    def throw_from_bag(self, target=None):
         """A Ball from the Bag in a trainer battle: with the Snag Machine, at a Shadow Pokemon, it's a snag; anything
-        else the trainer blocks (the ball isn't lost)."""
+        else the trainer blocks (the ball isn't lost). Two Shadow Pokemon out in a double: you pick which (XD; Orre
+        canon gaps G4, 12-13) - the double battle's own target buttons, BACK to the menu."""
         story = self.game.story_manager
         ball = catching.selected(story)
-        target = self._snag_target()
+        shadows = self._snag_targets()
+        if target is None and len(shadows) > 1 and shadow.can_snag(self.game, shadows[0]) \
+                and hasattr(self, "_open_target_select"):
+            self._snag_choosing = True
+            self._open_target_select(shadows)
+            return
+        target = target or (shadows or [None])[0]
         if target is None or not shadow.can_snag(self.game, target):
             self.show_message(["The trainer blocked the Ball!", "Don't be a thief!"], callback=self.return_to_menu)
             return

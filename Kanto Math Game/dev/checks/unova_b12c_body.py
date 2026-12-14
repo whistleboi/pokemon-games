@@ -443,6 +443,26 @@ if type(cur).__name__ in ("TrainerIntroState", "TrainerBattleState", "GymBattleS
     win(cur)
 settle(300)
 check(flags.get("past_badge_legend") and story.inventory.get("TM044"), "the Legend Badge, a keepsake, and TM044 Dragon Tail")
+print("25b) 12-13: a White 2 player's past is Pokemon Black's: the futuristic Opelucid, Drayden leads the Gym")
+_sm = op.get("story_maps") or [{}]
+check(op["roofs"]["_picture"]["f"] == "w1_ground/120.png" and _sm[0].get("when") == ["not:unova_version:WHITE_2"]
+      and _sm[0]["map"]["roofs"]["_picture"]["f"] == "w1_ground/615.png", "Opelucid: Black's look (120) for White 2, White's (615) for Black 2")
+flags["unova_version"] = "WHITE_2"
+flags.pop("w1_ope_drayden_met", None); flags.pop("past_badge_legend", None); story.inventory.pop("TM044", None)
+st = town("PAST_OPELUCID_CITY", (4, 6), "drayden", face=(0, -1))
+talk(st, "Drayden"); settle(200)
+check(flags.get("w1_ope_drayden_met"), "White 2: meeting Drayden at his house")
+st = town("PAST_OPELUCID_CITY", (27, 4), "gym", face=(0, -1))
+check(not talk(st, "Iris"), "White 2: no Iris in the Gym")
+talk(st, "Drayden")
+cur = until(("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"), 800)
+t = team_of(cur)
+check(t == [(611, 41), (621, 41), (612, 43)], f"White 2: Drayden battles with Black's team ({t})")
+if type(cur).__name__ in ("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"):
+    win(cur)
+settle(300)
+check(flags.get("past_badge_legend") and story.inventory.get("TM044"), "White 2: Drayden's Legend Badge and TM044")
+flags["unova_version"] = "BLACK_2"
 
 print("26) Route 10's Badge Check Gates and Victory Road, two years ago")
 op, r10, vr = tmaps["PAST_OPELUCID_CITY"], tmaps["PAST_UNOVA_ROUTE_10"], tmaps["PAST_VICTORY_ROAD"]
@@ -1006,6 +1026,11 @@ check(all(v and v[0]["boss"]["id"] == 642 and v[0]["boss"].get("is_shiny") for v
 flags["past_badge_legend"] = True; flags.pop("w1_thundurus_free", None)
 st = town("PAST_UNOVA_ROUTE_7", (23, 33), None); settle(300)
 check(flags.get("w1_thundurus_free"), "Route 7's storm after the Legend Badge sets Thundurus loose")
+_alt = [c for k in _th for o in tmaps[k]["people"] for c in (o if isinstance(o, list) else [o])
+        if isinstance(c, dict) and c.get("action") == "BOSS" and c["boss"]["id"] == 641]
+check(len(_alt) == 5 and all("unova_version:WHITE_2" in c["condition"] for c in _alt)
+      and all("not:unova_version:WHITE_2" in v[0]["condition"] for v in _th.values()),
+      "Tornadus roams in Thundurus's place for a White 2 player (Pokemon Black's past)")
 _ld = _boss(tmaps["PAST_ABUNDANT_SHRINE"])
 check(_ld and _ld[0]["boss"]["id"] == 645 and "party_has:642" in _ld[0]["condition"] and _ld[0]["boss"].get("is_shiny"),
       "the Abundant Shrine: Landorus, Lv 70, shiny, when Thundurus is with you")
