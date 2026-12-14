@@ -1854,7 +1854,7 @@ for _key, _m, _out, _beat, _herb in (
                          "Arven: There you go, buddy. Eat up.",
                          "(Mabosstiff munches it down. Its eyes are a little brighter.)",
                          "Arven: ...Thanks. Really. I couldn't have got this far on my own."], stay=True)]})
-    _add(_r, 16, 15, _say("Mabosstiff", "(Mabosstiff wags its tail.)", _look="mon:942", no_tag=True, condition=[_beat]))
+    _add(_r, 16, 15, _say("Mabosstiff", "(Mabosstiff wags its tail.)", _look="mon:943", no_tag=True, condition=[_beat]))
     _add(_r, 13, 14, _say("Arven", "Arven: Mabosstiff's getting its strength back, bit by bit. Let's head out when you're ready.",
                           _look=ARVEN, condition=["%s_den" % _beat]))
 # ---- Batch 5 story (12-07): Kofu's Gym Test, the Navi base, the Quaking Earth Titan. Spots: Scarlet's file (paldea2/batch5/
@@ -2360,6 +2360,15 @@ for _r in (1, 2):   # (back to back, as in Scarlet: the next Gym Trainer steps u
         {"trigger": {"zone": _zone(MV, *_SLEDGE, 2)}, "condition": ["pd_ryme_%d" % _r, "not:pd_ryme_%d" % (_r + 1)],
          "flag": "pd_ryme_next_%d" % _r, "every": True, "cast": [],
          "event": json.loads(json.dumps(_RYME_STAGES[_r]))})
+for _dx, _dy, _look in ((-3, 4, "b2_c11"), (-1, 5, "b2_c20"), (2, 5, "b2_c21"), (4, 4, "b2_c12"),
+                        (-4, 6, "b2_c30"), (-2, 7, "b2_c31"), (3, 7, "b2_c22"), (5, 6, "b2_c60")):   # (F12 12-13)
+    _xy = _spot(MV, RYME_STAGE[0] + _dx, RYME_STAGE[1] + _dy)
+    _add(MV, *_xy, _say("Fan", "Fan: RYME! RYME! RYME!", _look="sheet:%s.png" % _look, no_tag=True, condition=["pd_ryme_3", "not:pd_ryme"]))
+    MV.setdefault("moves", {})["%d,%d" % _xy] = {"m": "march", "d": "u"}
+MV.setdefault("scenes", []).append({"trigger": {"zone": _zone(MV, RYME_STAGE[0], RYME_STAGE[1] + 3, 3)},
+                                    "condition": ["pd_ryme_3", "not:pd_ryme"], "flag": "pd_ryme_lights",
+                                    "cast": [], "call": ["(The lights drop. The crowd roars. Ryme steps up to the mic...)",
+                                                         "Ryme: Montenevera! You ready for a show?!"]})
 _add(MV, *RYME_STAGE, [
     _say("Ryme", "Ryme: Pass the test first, then we'll drop the beat.", _look=RYME, condition=["not:pd_ryme_3"]),
     _ev("Ryme", RYME, "paldea_ryme", ["pd_ryme_3", "not:pd_ryme"]),
@@ -2966,18 +2975,22 @@ for _flag, (_m, _title, _mcast, _beats) in F12_MEMORIES.items():
     _e = _hit[0]["event"]
     _e.update({"scene": "flashback", "title": _title, "cast": _mcast, "beats": _beats, "after": _e["lines"][1:]})
     _e["lines"] = _e["lines"][:1]
-_RP = _spot(AF, _TULIP_DOOR[0], _TULIP_DOOR[1] + 3)
+_RP = _spot(AF, _TULIP_DOOR[0], _TULIP_DOOR[1] + 7)   # (12-13: you're walked here, facing the door; they come to the steps
+_RIKA_AT = _spot(AF, _TULIP_DOOR[0] + 1, _TULIP_DOOR[1] + 5)   #  above you - in view over the words, not under them)
+_POPPY_AT = _spot(AF, _TULIP_DOOR[0] - 1, _TULIP_DOOR[1] + 5)
+_RIKA_FROM, _POPPY_FROM = _spot(AF, _RP[0] + 6, _RP[1] - 2), _spot(AF, _RP[0] - 6, _RP[1] - 2)
 AF.setdefault("scenes", []).append({
-    "trigger": {"zone": _zone(AF, _TULIP_DOOR[0], _TULIP_DOOR[1] + 1, 3)}, "condition": ["pd_tulip", "not:pd_rika_poppy"],
+    "trigger": {"zone": _zone(AF, _TULIP_DOOR[0], _TULIP_DOOR[1] + 6, 3)}, "condition": ["pd_tulip", "not:pd_rika_poppy"],
     "flag": "pd_rika_poppy",
-    "cast": [_RIKA_IN := _cast(AF, RIKA[6:], (_RP[0] + 5, _RP[1]), [
-                 "Rika: Well, well. You're the one who just walked off with Tulip's Badge?",
-                 "Rika: I'm Rika - Elite Four, and the one who interviews challengers at the League."], stay=True),
-             _POPPY_IN := _cast(AF, POPPY[6:], (_RP[0] - 5, _RP[1]), [
-                 "Poppy: Poppy's Elite Four too! Poppy's gonna battle you, so get real strong, 'kay?"], stay=True),
-             {"as": 0, "lines": ["Rika: One Badge left. Then we'll see you at the League - don't keep us waiting."],
-              "leave": list(_RIKA_IN["from"])},
-             {"as": 1, "lines": ["Poppy: Bye-bye!"], "leave": list(_POPPY_IN["from"])}]})
+    "cast": [{"you": [list(_RP)], "face": "u"},
+             {"sheet": RIKA[6:], "from": list(_RIKA_FROM), "path": [list(_RIKA_AT)], "face": "d", "stay": True,
+              "lines": ["Rika: Well, well. You're the one who just walked off with Tulip's Badge?",
+                        "Rika: I'm Rika - Elite Four, and the one who interviews challengers at the League."]},
+             {"sheet": POPPY[6:], "from": list(_POPPY_FROM), "path": [list(_POPPY_AT)], "face": "d", "stay": True,
+              "lines": ["Poppy: Poppy's Elite Four too! Poppy's gonna battle you, so get real strong, 'kay?"]},
+             {"as": 1, "lines": ["Rika: One Badge left. Then we'll see you at the League - don't keep us waiting."],
+              "leave_path": [list(_RIKA_FROM)]},
+             {"as": 2, "lines": ["Poppy: Bye-bye!"], "leave_path": [list(_POPPY_FROM)]}]})
 
 
 # ---- Batch 11 (paldea-2 12-09, paldea2/batch11): the post-game, as in Scarlet (Jordan 12-09). Geeta's Gym Inspections:
@@ -3704,12 +3717,17 @@ K_HOUSE_OPTS = [
     {"text": "Kieran's house", "action": "EVENT", "no_tag": True, "_look": "none", "condition": ["pd_kt_den", "not:pd_kt_garb"], "event": {
         "lines": ["(Kieran and Carmine's house. Their grandma dresses you in Kitakami's festival clothes - and hands you the Teal Style Card.)",
                   "Carmine: Lookin' good! Now - masks. They're in the shack out back. Come on!"],
-        "flag": "pd_kt_garb"}},
+        "flag": "pd_kt_garb", "gift_item": {"TEAL_STYLE_CARD": 1}}},   # (F12 12-13: the card in the Bag)
     {"text": "Kieran's house", "action": "EVENT", "no_tag": True, "_look": "none", "condition": ["pd_kt_festival", "not:pd_kt_truth"], "event": {
-        "lines": ["Grandpa: Ah, our guest. Sit down - there's something about the Loyal Three you ought to hear.",
-                  "Grandpa: The ogre never stole anything. It was the Loyal Three who stole its mask - the Teal Mask's partners -",
-                  "Grandpa: ...and the ogre's friend, a man of the mountain, was struck down by them. The ogre fought only to save him.",
-                  "Grandpa: The ogre was Ogerpon. The story we tell at the festival is backwards - the Loyal Three were the villains.",
+        "lines": ["Grandpa: Ah, our guest. Sit down - there's something about the Loyal Three you ought to hear."],
+        "scene": "flashback", "title": "Long ago, in Kitakami...",   # (F12 12-13: the true tale as a memory, Jordan's sepia screen)
+        "cast": ["mon:1017", "sheet:kx_hiker.png", "mon:1014", "mon:1015", "mon:1016"],
+        "beats": [[-1, "Long ago, an ogre and a man of the mountain lived quietly together, far from the village."],
+                  [0, "(The little ogre wore a teal mask the man had carved for it.)"],
+                  [2, "(Three Pokemon came down from the hills - they wanted the masks for themselves.)"],
+                  [-1, "They stole the ogre's masks and struck down its friend. The ogre fought them only to win him back."],
+                  [-1, "But the village saw the ogre fighting - and called the three thieves heroes."]],
+        "after": ["Grandpa: The ogre never stole anything. The ogre was Ogerpon. The story we tell at the festival is backwards.",
                   "Grandpa: ...That child you met last night, with the mask? Perhaps you've met the 'ogre' already.",
                   "(Kieran's waiting by the shop. The last signpost is at Paradise Barrens.)"],
         "flag": "pd_kt_truth"}}]   # (D1-D adds its stages; placed after them - one thing to do at a time, no pick menu)
@@ -3743,6 +3761,27 @@ _add(KH, *K_CHILD, {"text": "Masked child", "action": "EVENT", "_look": "mon:101
               "(...and it's gone, leaving its mask behind. A big teal mask, carved from wood.)",
               "Carmine: Whoa, what's that? A Teal Mask?! Nobody makes those... Where'd you even find it?"],
     "flag": "pd_kt_mask"}})
+# F12 (12-13): the Mask Festival's stalls and crowd at Kitakami Hall, from the festival's start till you go home to sleep
+# (pd_kt_fest_on -> pd_kt_festival). Ours: Scarlet's stalls are models round the plaza; here three keepers and a crowd that
+# wanders, Black 2 townsfolk sheets. The lanterns are still only in the scene's words (skip list).
+FEST_ON = ["pd_kt_fest_on", "not:pd_kt_festival"]
+for _dx, _dy, _who, _look, _line in (
+        (-4, 2, "Candy apple stall", "b2_c29", "Stall keeper: Candy apples! Kitakami's own, dipped fresh. Mind they don't stick to your mask!"),
+        (-6, -1, "Mask stall", "b2_c40", "Stall keeper: Every mask here's an ogre's face. Wear one tonight and the Loyal Three'll keep you safe!"),
+        (2, 4, "Yakisoba stall", "b2_c50", "Stall keeper: Hot noodles! Nothing better on a festival night.")):
+    _add(KH, K_SIGN_2[0] + _dx, K_SIGN_2[1] + _dy, _say(_who, _line, _look="sheet:%s.png" % _look, condition=FEST_ON))
+for _n, (_dx, _dy, _look, _line) in enumerate((
+        (-2, 5, "b2_c11", "Villager: The drums start at sundown. Every year the same - and every year I cry."),
+        (3, -3, "b2_c12", "Villager: My grandson made his mask himself. It looks more like a Snorlax..."),
+        (-7, 3, "b2_c20", "Villager: To the Loyal Three! ...Though I've never seen them myself."),
+        (5, 2, "b2_c21", "Villager: The candy apples sell out first. Hurry!"),
+        (-3, -4, "b2_c22", "Villager: Have you tried Ogre Oustin'? My little one won't stop playing."),
+        (6, -2, "b2_c30", "Villager: Kitakami only fills up like this once a year."),
+        (0, 7, "b2_c31", "Villager: Look at the lanterns... it's beautiful tonight."),
+        (-5, 7, "b2_c60", "Villager: Visitors from Paldea? Welcome, welcome!"))):
+    _xy = _spot(KH, K_SIGN_2[0] + _dx, K_SIGN_2[1] + _dy)
+    _add(KH, *_xy, _say("Villager", _line, _look="sheet:%s.png" % _look, condition=FEST_ON))
+    KH.setdefault("moves", {})["%d,%d" % _xy] = {"m": "wander", "r": [1, 1]}
 # Kieran by the shop the morning after: on to the third signpost (D1-D)
 _add(MT, _kpts["pos_talk_waza_1"][0] + 2, _kpts["pos_talk_waza_1"][1] + 3,
      _say("Kieran", "Kieran: The last signpost's at Paradise Barrens - past Wistful Fields, south-west of Loyalty Plaza.",
@@ -4305,8 +4344,11 @@ _add(BB_HALL, _LANDED[0] + 3, _LANDED[1] + 4, [
     _say("Lacey", "Lacey: The Terarium's down the escalators at the end of the hall. Our class is in the Coastal Biome - don't be late!",
          _look=LACEY, condition=["pd_bb_lacey1", "not:pd_bb_class1"])])
 _add(BB_HALL, _LANDED[0] - 2, _LANDED[1] + 1, [
-    _say("Director Cyrano", "Cyrano: Here's your Blueberry uniform and student card. Head down the escalators to the Terarium, yeah?",
-         _look=CYRANO, condition=["pd_bb_lacey1", "not:pd_bb_terarium"])])
+    {"text": "Director Cyrano", "action": "EVENT", "_look": CYRANO, "condition": ["pd_bb_lacey1", "not:pd_bb_card"], "event": {
+        "lines": ["Cyrano: Here's your Blueberry uniform and student card. Head down the escalators to the Terarium, yeah?"],
+        "gift_item": {"INDIGO_STYLE_CARD": 1}, "flag": "pd_bb_card"}},   # (F12 12-13: the card in the Bag)
+    _say("Director Cyrano", "Cyrano: The Terarium's down the escalators. Off you go, yeah?",
+         _look=CYRANO, condition=["pd_bb_card", "not:pd_bb_terarium"])])
 BB_DESK = _spot(BB_HALL, BB_HALL_LOBBY[0] - 8, BB_HALL_LOBBY[1] + 1)
 _add(BB_HALL, *BB_DESK, [
     {"text": "Front Desk", "action": "EVENT", "_look": CLERK, "condition": ["pd_bb_cafe", "not:pd_bb_registered"], "event": {
