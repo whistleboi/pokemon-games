@@ -378419,7 +378419,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "I'm sorry, the Union Room is closed for now."
+        "Welcome! Nobody's linked up in the Union Room today, but you're welcome to look around. This way!"
+       ],
+       "into_room": [
+        "center_2_union",
+        7,
+        10
        ]
       }
      },
@@ -378428,7 +378433,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "The Trade Center is closed. Please come back another time!"
+        "There's no one to trade with right now, but you can have a look at the Trade Center. Right this way!"
+       ],
+       "into_room": [
+        "center_2_trade",
+        5,
+        7
        ]
       }
      },
@@ -378851,6 +378861,28 @@
      {
       "who": "Professor Ivy",
       "trigger": "enter",
+      "condition": [
+       "orange_pallet_prologue",
+       "received_starter_orange",
+       "not:orange_lab_done"
+      ],
+      "flag": "orange_lab_done",
+      "lines": [
+       "Professor Ivy: Welcome to my lab! It's much nicer to talk in here than out on the sand.",
+       "Professor Ivy: I study how the Pokémon of these islands differ from the same kinds elsewhere. New colours, new sizes...",
+       "Professor Ivy: So Professor Oak sent you for the GS Ball! That's it on the table. I'm afraid I'm not done studying it yet.",
+       "Professor Ivy: Explore the islands with your Pikachu for a while, and I'll have it ready for you later.",
+       "Professor Ivy: Now, Brock and I are off to Valencia Park to watch the wild Vileplume. Come and join us!"
+      ],
+      "after": "leave",
+      "exit": [
+       6,
+       12
+      ]
+     },
+     {
+      "who": "Professor Ivy",
+      "trigger": "enter",
       "condition": "received_starter_orange",
       "flag": "orange_lab_done",
       "lines": [
@@ -379019,6 +379051,129 @@
     ],
     "theme": "room",
     "title": "Valencia Airport"
+   },
+   "center_2_union": {
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "cccccc.1.cccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_4.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "links": {
+     "7,11": [
+      "center_2",
+      5,
+      4
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_4.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       15,
+       12
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Union Room"
+   },
+   "center_2_trade": {
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "c..........c",
+     "c..........c",
+     "c....cc....c",
+     "c........N.c",
+     "c..........c",
+     "ccccc11ccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_1.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Trade attendant ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Nobody's waiting to trade today. Take a look around, though!"
+       ]
+      }
+     }
+    ],
+    "links": {
+     "5,8": [
+      "center_2",
+      9,
+      4
+     ],
+     "6,8": [
+      "center_2",
+      9,
+      4
+     ]
+    },
+    "moves": {
+     "9,6": {
+      "m": "face",
+      "d": "l"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_1.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       12,
+       9
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Trade Center"
    }
   }
  },
@@ -380354,7 +380509,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "I'm sorry, the Union Room is closed for now."
+        "Welcome! Nobody's linked up in the Union Room today, but you're welcome to look around. This way!"
+       ],
+       "into_room": [
+        "center_2_union",
+        7,
+        10
        ]
       }
      },
@@ -380363,7 +380523,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "The Trade Center is closed. Please come back another time!"
+        "There's no one to trade with right now, but you can have a look at the Trade Center. Right this way!"
+       ],
+       "into_room": [
+        "center_2_trade",
+        5,
+        7
        ]
       }
      },
@@ -380755,6 +380920,129 @@
     ],
     "theme": "room",
     "title": "House"
+   },
+   "center_2_union": {
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "cccccc.1.cccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_4.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "links": {
+     "7,11": [
+      "center_2",
+      5,
+      4
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_4.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       15,
+       12
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Union Room"
+   },
+   "center_2_trade": {
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "c..........c",
+     "c..........c",
+     "c....cc....c",
+     "c........N.c",
+     "c..........c",
+     "ccccc11ccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_1.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Trade attendant ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Nobody's waiting to trade today. Take a look around, though!"
+       ]
+      }
+     }
+    ],
+    "links": {
+     "5,8": [
+      "center_2",
+      9,
+      4
+     ],
+     "6,8": [
+      "center_2",
+      9,
+      4
+     ]
+    },
+    "moves": {
+     "9,6": {
+      "m": "face",
+      "d": "l"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_1.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       12,
+       9
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Trade Center"
    }
   },
   "wade": [
@@ -381951,7 +382239,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "I'm sorry, the Union Room is closed for now."
+        "Welcome! Nobody's linked up in the Union Room today, but you're welcome to look around. This way!"
+       ],
+       "into_room": [
+        "center_2_union",
+        7,
+        10
        ]
       }
      },
@@ -381960,7 +382253,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "The Trade Center is closed. Please come back another time!"
+        "There's no one to trade with right now, but you can have a look at the Trade Center. Right this way!"
+       ],
+       "into_room": [
+        "center_2_trade",
+        5,
+        7
        ]
       }
      },
@@ -382227,6 +382525,129 @@
     ],
     "theme": "room",
     "title": "House"
+   },
+   "center_2_union": {
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "cccccc.1.cccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_4.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "links": {
+     "7,11": [
+      "center_2",
+      5,
+      4
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_4.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       15,
+       12
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Union Room"
+   },
+   "center_2_trade": {
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "c..........c",
+     "c..........c",
+     "c....cc....c",
+     "c........N.c",
+     "c..........c",
+     "ccccc11ccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_1.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Trade attendant ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Nobody's waiting to trade today. Take a look around, though!"
+       ]
+      }
+     }
+    ],
+    "links": {
+     "5,8": [
+      "center_2",
+      9,
+      4
+     ],
+     "6,8": [
+      "center_2",
+      9,
+      4
+     ]
+    },
+    "moves": {
+     "9,6": {
+      "m": "face",
+      "d": "l"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_1.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       12,
+       9
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Trade Center"
    }
   }
  },
@@ -383121,7 +383542,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "I'm sorry, the Union Room is closed for now."
+        "Welcome! Nobody's linked up in the Union Room today, but you're welcome to look around. This way!"
+       ],
+       "into_room": [
+        "center_2_union",
+        7,
+        10
        ]
       }
      },
@@ -383130,7 +383556,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "The Trade Center is closed. Please come back another time!"
+        "There's no one to trade with right now, but you can have a look at the Trade Center. Right this way!"
+       ],
+       "into_room": [
+        "center_2_trade",
+        5,
+        7
        ]
       }
      },
@@ -383486,6 +383917,129 @@
     ],
     "theme": "room",
     "title": "House"
+   },
+   "center_2_union": {
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "cccccc.1.cccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_4.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "links": {
+     "7,11": [
+      "center_2",
+      5,
+      4
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_4.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       15,
+       12
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Union Room"
+   },
+   "center_2_trade": {
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "c..........c",
+     "c..........c",
+     "c....cc....c",
+     "c........N.c",
+     "c..........c",
+     "ccccc11ccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_1.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Trade attendant ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Nobody's waiting to trade today. Take a look around, though!"
+       ]
+      }
+     }
+    ],
+    "links": {
+     "5,8": [
+      "center_2",
+      9,
+      4
+     ],
+     "6,8": [
+      "center_2",
+      9,
+      4
+     ]
+    },
+    "moves": {
+     "9,6": {
+      "m": "face",
+      "d": "l"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_1.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       12,
+       9
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Trade Center"
    }
   }
  },
@@ -385092,7 +385646,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "I'm sorry, the Union Room is closed for now."
+        "Welcome! Nobody's linked up in the Union Room today, but you're welcome to look around. This way!"
+       ],
+       "into_room": [
+        "center_2_union",
+        7,
+        10
        ]
       }
      },
@@ -385101,7 +385660,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "The Trade Center is closed. Please come back another time!"
+        "There's no one to trade with right now, but you can have a look at the Trade Center. Right this way!"
+       ],
+       "into_room": [
+        "center_2_trade",
+        5,
+        7
        ]
       }
      },
@@ -385390,6 +385954,129 @@
     ],
     "theme": "room",
     "title": "House"
+   },
+   "center_2_union": {
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "cccccc.1.cccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_4.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "links": {
+     "7,11": [
+      "center_2",
+      5,
+      4
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_4.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       15,
+       12
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Union Room"
+   },
+   "center_2_trade": {
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "c..........c",
+     "c..........c",
+     "c....cc....c",
+     "c........N.c",
+     "c..........c",
+     "ccccc11ccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_1.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Trade attendant ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Nobody's waiting to trade today. Take a look around, though!"
+       ]
+      }
+     }
+    ],
+    "links": {
+     "5,8": [
+      "center_2",
+      9,
+      4
+     ],
+     "6,8": [
+      "center_2",
+      9,
+      4
+     ]
+    },
+    "moves": {
+     "9,6": {
+      "m": "face",
+      "d": "l"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_1.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       12,
+       9
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Trade Center"
    }
   }
  },
@@ -388847,7 +389534,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "I'm sorry, the Union Room is closed for now."
+        "Welcome! Nobody's linked up in the Union Room today, but you're welcome to look around. This way!"
+       ],
+       "into_room": [
+        "center_2_union",
+        7,
+        10
        ]
       }
      },
@@ -388856,7 +389548,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "The Trade Center is closed. Please come back another time!"
+        "There's no one to trade with right now, but you can have a look at the Trade Center. Right this way!"
+       ],
+       "into_room": [
+        "center_2_trade",
+        5,
+        7
        ]
       }
      },
@@ -389192,6 +389889,129 @@
     ],
     "theme": "room",
     "title": "House"
+   },
+   "center_2_union": {
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "cccccc.1.cccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_4.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "links": {
+     "7,11": [
+      "center_2",
+      5,
+      4
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_4.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       15,
+       12
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Union Room"
+   },
+   "center_2_trade": {
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "c..........c",
+     "c..........c",
+     "c....cc....c",
+     "c........N.c",
+     "c..........c",
+     "ccccc11ccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_1.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Trade attendant ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Nobody's waiting to trade today. Take a look around, though!"
+       ]
+      }
+     }
+    ],
+    "links": {
+     "5,8": [
+      "center_2",
+      9,
+      4
+     ],
+     "6,8": [
+      "center_2",
+      9,
+      4
+     ]
+    },
+    "moves": {
+     "9,6": {
+      "m": "face",
+      "d": "l"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_1.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       12,
+       9
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Trade Center"
    }
   }
  },
@@ -392328,7 +393148,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "I'm sorry, the Union Room is closed for now."
+        "Welcome! Nobody's linked up in the Union Room today, but you're welcome to look around. This way!"
+       ],
+       "into_room": [
+        "center_2_union",
+        7,
+        10
        ]
       }
      },
@@ -392337,7 +393162,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "The Trade Center is closed. Please come back another time!"
+        "There's no one to trade with right now, but you can have a look at the Trade Center. Right this way!"
+       ],
+       "into_room": [
+        "center_2_trade",
+        5,
+        7
        ]
       }
      },
@@ -392573,6 +393403,129 @@
     ],
     "theme": "room",
     "title": "House"
+   },
+   "center_2_union": {
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "cccccc.1.cccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_4.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "links": {
+     "7,11": [
+      "center_2",
+      5,
+      4
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_4.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       15,
+       12
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Union Room"
+   },
+   "center_2_trade": {
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "c..........c",
+     "c..........c",
+     "c....cc....c",
+     "c........N.c",
+     "c..........c",
+     "ccccc11ccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_1.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Trade attendant ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Nobody's waiting to trade today. Take a look around, though!"
+       ]
+      }
+     }
+    ],
+    "links": {
+     "5,8": [
+      "center_2",
+      9,
+      4
+     ],
+     "6,8": [
+      "center_2",
+      9,
+      4
+     ]
+    },
+    "moves": {
+     "9,6": {
+      "m": "face",
+      "d": "l"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_1.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       12,
+       9
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Trade Center"
    }
   }
  },
@@ -394578,7 +395531,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "I'm sorry, the Union Room is closed for now."
+        "Welcome! Nobody's linked up in the Union Room today, but you're welcome to look around. This way!"
+       ],
+       "into_room": [
+        "center_2_union",
+        7,
+        10
        ]
       }
      },
@@ -394587,7 +395545,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "The Trade Center is closed. Please come back another time!"
+        "There's no one to trade with right now, but you can have a look at the Trade Center. Right this way!"
+       ],
+       "into_room": [
+        "center_2_trade",
+        5,
+        7
        ]
       }
      },
@@ -395195,6 +396158,129 @@
     ],
     "theme": "room",
     "title": "Moro Island Museum"
+   },
+   "center_2_union": {
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "cccccc.1.cccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_4.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "links": {
+     "7,11": [
+      "center_2",
+      5,
+      4
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_4.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       15,
+       12
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Union Room"
+   },
+   "center_2_trade": {
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "c..........c",
+     "c..........c",
+     "c....cc....c",
+     "c........N.c",
+     "c..........c",
+     "ccccc11ccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_1.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Trade attendant ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Nobody's waiting to trade today. Take a look around, though!"
+       ]
+      }
+     }
+    ],
+    "links": {
+     "5,8": [
+      "center_2",
+      9,
+      4
+     ],
+     "6,8": [
+      "center_2",
+      9,
+      4
+     ]
+    },
+    "moves": {
+     "9,6": {
+      "m": "face",
+      "d": "l"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_1.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       12,
+       9
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Trade Center"
    }
   }
  },
@@ -397914,7 +399000,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "I'm sorry, the Union Room is closed for now."
+        "Welcome! Nobody's linked up in the Union Room today, but you're welcome to look around. This way!"
+       ],
+       "into_room": [
+        "center_2_union",
+        7,
+        10
        ]
       }
      },
@@ -397923,7 +399014,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "The Trade Center is closed. Please come back another time!"
+        "There's no one to trade with right now, but you can have a look at the Trade Center. Right this way!"
+       ],
+       "into_room": [
+        "center_2_trade",
+        5,
+        7
        ]
       }
      },
@@ -398081,6 +399177,129 @@
     ],
     "theme": "room",
     "title": "House"
+   },
+   "center_2_union": {
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "cccccc.1.cccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_4.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "links": {
+     "7,11": [
+      "center_2",
+      5,
+      4
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_4.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       15,
+       12
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Union Room"
+   },
+   "center_2_trade": {
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "c..........c",
+     "c..........c",
+     "c....cc....c",
+     "c........N.c",
+     "c..........c",
+     "ccccc11ccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_1.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Trade attendant ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Nobody's waiting to trade today. Take a look around, though!"
+       ]
+      }
+     }
+    ],
+    "links": {
+     "5,8": [
+      "center_2",
+      9,
+      4
+     ],
+     "6,8": [
+      "center_2",
+      9,
+      4
+     ]
+    },
+    "moves": {
+     "9,6": {
+      "m": "face",
+      "d": "l"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_1.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       12,
+       9
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Trade Center"
    }
   }
  },
@@ -399228,7 +400447,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "I'm sorry, the Union Room is closed for now."
+        "Welcome! Nobody's linked up in the Union Room today, but you're welcome to look around. This way!"
+       ],
+       "into_room": [
+        "center_2_union",
+        7,
+        10
        ]
       }
      },
@@ -399237,7 +400461,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "The Trade Center is closed. Please come back another time!"
+        "There's no one to trade with right now, but you can have a look at the Trade Center. Right this way!"
+       ],
+       "into_room": [
+        "center_2_trade",
+        5,
+        7
        ]
       }
      },
@@ -399660,6 +400889,129 @@
     ],
     "theme": "room",
     "title": "Prima's House"
+   },
+   "center_2_union": {
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "cccccc.1.cccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_4.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "links": {
+     "7,11": [
+      "center_2",
+      5,
+      4
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_4.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       15,
+       12
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Union Room"
+   },
+   "center_2_trade": {
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "c..........c",
+     "c..........c",
+     "c....cc....c",
+     "c........N.c",
+     "c..........c",
+     "ccccc11ccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_1.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Trade attendant ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Nobody's waiting to trade today. Take a look around, though!"
+       ]
+      }
+     }
+    ],
+    "links": {
+     "5,8": [
+      "center_2",
+      9,
+      4
+     ],
+     "6,8": [
+      "center_2",
+      9,
+      4
+     ]
+    },
+    "moves": {
+     "9,6": {
+      "m": "face",
+      "d": "l"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_1.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       12,
+       9
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Trade Center"
    }
   }
  },
@@ -400338,7 +401690,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "I'm sorry, the Union Room is closed for now."
+        "Welcome! Nobody's linked up in the Union Room today, but you're welcome to look around. This way!"
+       ],
+       "into_room": [
+        "center_2_union",
+        7,
+        10
        ]
       }
      },
@@ -400347,7 +401704,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "The Trade Center is closed. Please come back another time!"
+        "There's no one to trade with right now, but you can have a look at the Trade Center. Right this way!"
+       ],
+       "into_room": [
+        "center_2_trade",
+        5,
+        7
        ]
       }
      },
@@ -400587,6 +401949,129 @@
     ],
     "theme": "room",
     "title": "House"
+   },
+   "center_2_union": {
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "cccccc.1.cccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_4.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "links": {
+     "7,11": [
+      "center_2",
+      5,
+      4
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_4.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       15,
+       12
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Union Room"
+   },
+   "center_2_trade": {
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "c..........c",
+     "c..........c",
+     "c....cc....c",
+     "c........N.c",
+     "c..........c",
+     "ccccc11ccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_1.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Trade attendant ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Nobody's waiting to trade today. Take a look around, though!"
+       ]
+      }
+     }
+    ],
+    "links": {
+     "5,8": [
+      "center_2",
+      9,
+      4
+     ],
+     "6,8": [
+      "center_2",
+      9,
+      4
+     ]
+    },
+    "moves": {
+     "9,6": {
+      "m": "face",
+      "d": "l"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_1.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       12,
+       9
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Trade Center"
    }
   }
  },
@@ -401905,7 +403390,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "I'm sorry, the Union Room is closed for now."
+        "Welcome! Nobody's linked up in the Union Room today, but you're welcome to look around. This way!"
+       ],
+       "into_room": [
+        "center_2_union",
+        7,
+        10
        ]
       }
      },
@@ -401914,7 +403404,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "The Trade Center is closed. Please come back another time!"
+        "There's no one to trade with right now, but you can have a look at the Trade Center. Right this way!"
+       ],
+       "into_room": [
+        "center_2_trade",
+        5,
+        7
        ]
       }
      },
@@ -403091,6 +404586,129 @@
     ],
     "theme": "room",
     "title": "House"
+   },
+   "center_2_union": {
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "cccccc.1.cccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_4.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "links": {
+     "7,11": [
+      "center_2",
+      5,
+      4
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_4.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       15,
+       12
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Union Room"
+   },
+   "center_2_trade": {
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "c..........c",
+     "c..........c",
+     "c....cc....c",
+     "c........N.c",
+     "c..........c",
+     "ccccc11ccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_1.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Trade attendant ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Nobody's waiting to trade today. Take a look around, though!"
+       ]
+      }
+     }
+    ],
+    "links": {
+     "5,8": [
+      "center_2",
+      9,
+      4
+     ],
+     "6,8": [
+      "center_2",
+      9,
+      4
+     ]
+    },
+    "moves": {
+     "9,6": {
+      "m": "face",
+      "d": "l"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_1.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       12,
+       9
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Trade Center"
    }
   }
  },
@@ -404380,7 +405998,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "I'm sorry, the Union Room is closed for now."
+        "Welcome! Nobody's linked up in the Union Room today, but you're welcome to look around. This way!"
+       ],
+       "into_room": [
+        "center_2_union",
+        7,
+        10
        ]
       }
      },
@@ -404389,7 +406012,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "The Trade Center is closed. Please come back another time!"
+        "There's no one to trade with right now, but you can have a look at the Trade Center. Right this way!"
+       ],
+       "into_room": [
+        "center_2_trade",
+        5,
+        7
        ]
       }
      },
@@ -404539,6 +406167,129 @@
     ],
     "theme": "room",
     "title": "House"
+   },
+   "center_2_union": {
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "cccccc.1.cccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_4.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "links": {
+     "7,11": [
+      "center_2",
+      5,
+      4
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_4.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       15,
+       12
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Union Room"
+   },
+   "center_2_trade": {
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "c..........c",
+     "c..........c",
+     "c....cc....c",
+     "c........N.c",
+     "c..........c",
+     "ccccc11ccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_1.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Trade attendant ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Nobody's waiting to trade today. Take a look around, though!"
+       ]
+      }
+     }
+    ],
+    "links": {
+     "5,8": [
+      "center_2",
+      9,
+      4
+     ],
+     "6,8": [
+      "center_2",
+      9,
+      4
+     ]
+    },
+    "moves": {
+     "9,6": {
+      "m": "face",
+      "d": "l"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_1.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       12,
+       9
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Trade Center"
    }
   }
  },
@@ -407214,7 +408965,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "I'm sorry, the Union Room is closed for now."
+        "Welcome! Nobody's linked up in the Union Room today, but you're welcome to look around. This way!"
+       ],
+       "into_room": [
+        "center_2_union",
+        7,
+        10
        ]
       }
      },
@@ -407223,7 +408979,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "The Trade Center is closed. Please come back another time!"
+        "There's no one to trade with right now, but you can have a look at the Trade Center. Right this way!"
+       ],
+       "into_room": [
+        "center_2_trade",
+        5,
+        7
        ]
       }
      },
@@ -407678,6 +409439,129 @@
     ],
     "theme": "room",
     "title": "Festival House"
+   },
+   "center_2_union": {
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "cccccc.1.cccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_4.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "links": {
+     "7,11": [
+      "center_2",
+      5,
+      4
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_4.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       15,
+       12
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Union Room"
+   },
+   "center_2_trade": {
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "c..........c",
+     "c..........c",
+     "c....cc....c",
+     "c........N.c",
+     "c..........c",
+     "ccccc11ccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_1.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Trade attendant ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Nobody's waiting to trade today. Take a look around, though!"
+       ]
+      }
+     }
+    ],
+    "links": {
+     "5,8": [
+      "center_2",
+      9,
+      4
+     ],
+     "6,8": [
+      "center_2",
+      9,
+      4
+     ]
+    },
+    "moves": {
+     "9,6": {
+      "m": "face",
+      "d": "l"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_1.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       12,
+       9
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Trade Center"
    }
   },
   "story_maps": [
@@ -408881,7 +410765,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "I'm sorry, the Union Room is closed for now."
+        "Welcome! Nobody's linked up in the Union Room today, but you're welcome to look around. This way!"
+       ],
+       "into_room": [
+        "center_2_union",
+        7,
+        10
        ]
       }
      },
@@ -408890,7 +410779,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "The Trade Center is closed. Please come back another time!"
+        "There's no one to trade with right now, but you can have a look at the Trade Center. Right this way!"
+       ],
+       "into_room": [
+        "center_2_trade",
+        5,
+        7
        ]
       }
      },
@@ -409254,6 +411148,129 @@
     ],
     "theme": "room",
     "title": "Fire Station"
+   },
+   "center_2_union": {
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "cccccc.1.cccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_4.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "links": {
+     "7,11": [
+      "center_2",
+      5,
+      4
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_4.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       15,
+       12
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Union Room"
+   },
+   "center_2_trade": {
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "c..........c",
+     "c..........c",
+     "c....cc....c",
+     "c........N.c",
+     "c..........c",
+     "ccccc11ccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_1.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Trade attendant ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Nobody's waiting to trade today. Take a look around, though!"
+       ]
+      }
+     }
+    ],
+    "links": {
+     "5,8": [
+      "center_2",
+      9,
+      4
+     ],
+     "6,8": [
+      "center_2",
+      9,
+      4
+     ]
+    },
+    "moves": {
+     "9,6": {
+      "m": "face",
+      "d": "l"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_1.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       12,
+       9
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Trade Center"
    }
   }
  },
@@ -410680,7 +412697,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "I'm sorry, the Union Room is closed for now."
+        "Welcome! Nobody's linked up in the Union Room today, but you're welcome to look around. This way!"
+       ],
+       "into_room": [
+        "center_2_union",
+        7,
+        10
        ]
       }
      },
@@ -410689,7 +412711,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "The Trade Center is closed. Please come back another time!"
+        "There's no one to trade with right now, but you can have a look at the Trade Center. Right this way!"
+       ],
+       "into_room": [
+        "center_2_trade",
+        5,
+        7
        ]
       }
      },
@@ -410850,6 +412877,129 @@
     ],
     "theme": "room",
     "title": "House"
+   },
+   "center_2_union": {
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "cccccc.1.cccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_4.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "links": {
+     "7,11": [
+      "center_2",
+      5,
+      4
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_4.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       15,
+       12
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Union Room"
+   },
+   "center_2_trade": {
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "c..........c",
+     "c..........c",
+     "c....cc....c",
+     "c........N.c",
+     "c..........c",
+     "ccccc11ccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_1.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Trade attendant ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Nobody's waiting to trade today. Take a look around, though!"
+       ]
+      }
+     }
+    ],
+    "links": {
+     "5,8": [
+      "center_2",
+      9,
+      4
+     ],
+     "6,8": [
+      "center_2",
+      9,
+      4
+     ]
+    },
+    "moves": {
+     "9,6": {
+      "m": "face",
+      "d": "l"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_1.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       12,
+       9
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Trade Center"
    }
   }
  },
@@ -411400,7 +413550,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "I'm sorry, the Union Room is closed for now."
+        "Welcome! Nobody's linked up in the Union Room today, but you're welcome to look around. This way!"
+       ],
+       "into_room": [
+        "center_2_union",
+        7,
+        10
        ]
       }
      },
@@ -411409,7 +413564,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "The Trade Center is closed. Please come back another time!"
+        "There's no one to trade with right now, but you can have a look at the Trade Center. Right this way!"
+       ],
+       "into_room": [
+        "center_2_trade",
+        5,
+        7
        ]
       }
      },
@@ -412061,6 +414221,129 @@
     ],
     "theme": "room",
     "title": "Battle Arena"
+   },
+   "center_2_union": {
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "cccccc.1.cccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_4.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "links": {
+     "7,11": [
+      "center_2",
+      5,
+      4
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_4.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       15,
+       12
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Union Room"
+   },
+   "center_2_trade": {
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "c..........c",
+     "c..........c",
+     "c....cc....c",
+     "c........N.c",
+     "c..........c",
+     "ccccc11ccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_1.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Trade attendant ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Nobody's waiting to trade today. Take a look around, though!"
+       ]
+      }
+     }
+    ],
+    "links": {
+     "5,8": [
+      "center_2",
+      9,
+      4
+     ],
+     "6,8": [
+      "center_2",
+      9,
+      4
+     ]
+    },
+    "moves": {
+     "9,6": {
+      "m": "face",
+      "d": "l"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_1.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       12,
+       9
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Trade Center"
    }
   }
  },
@@ -414789,7 +417072,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "I'm sorry, the Union Room is closed for now."
+        "Welcome! Nobody's linked up in the Union Room today, but you're welcome to look around. This way!"
+       ],
+       "into_room": [
+        "center_2_union",
+        7,
+        10
        ]
       }
      },
@@ -414798,7 +417086,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "The Trade Center is closed. Please come back another time!"
+        "There's no one to trade with right now, but you can have a look at the Trade Center. Right this way!"
+       ],
+       "into_room": [
+        "center_2_trade",
+        5,
+        7
        ]
       }
      },
@@ -415764,6 +418057,129 @@
     ],
     "theme": "room",
     "title": "Pummelo Stadium Arena"
+   },
+   "center_2_union": {
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "cccccc.1.cccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_4.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "links": {
+     "7,11": [
+      "center_2",
+      5,
+      4
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_4.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       15,
+       12
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Union Room"
+   },
+   "center_2_trade": {
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "c..........c",
+     "c..........c",
+     "c....cc....c",
+     "c........N.c",
+     "c..........c",
+     "ccccc11ccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_1.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Trade attendant ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Nobody's waiting to trade today. Take a look around, though!"
+       ]
+      }
+     }
+    ],
+    "links": {
+     "5,8": [
+      "center_2",
+      9,
+      4
+     ],
+     "6,8": [
+      "center_2",
+      9,
+      4
+     ]
+    },
+    "moves": {
+     "9,6": {
+      "m": "face",
+      "d": "l"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_1.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       12,
+       9
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Trade Center"
    }
   }
  },
@@ -416498,7 +418914,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "I'm sorry, the Union Room is closed for now."
+        "Welcome! Nobody's linked up in the Union Room today, but you're welcome to look around. This way!"
+       ],
+       "into_room": [
+        "center_2_union",
+        7,
+        10
        ]
       }
      },
@@ -416507,7 +418928,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "The Trade Center is closed. Please come back another time!"
+        "There's no one to trade with right now, but you can have a look at the Trade Center. Right this way!"
+       ],
+       "into_room": [
+        "center_2_trade",
+        5,
+        7
        ]
       }
      },
@@ -416680,6 +419106,129 @@
     ],
     "theme": "room",
     "title": "House"
+   },
+   "center_2_union": {
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "cccccc.1.cccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_4.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "links": {
+     "7,11": [
+      "center_2",
+      5,
+      4
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_4.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       15,
+       12
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Union Room"
+   },
+   "center_2_trade": {
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "c..........c",
+     "c..........c",
+     "c....cc....c",
+     "c........N.c",
+     "c..........c",
+     "ccccc11ccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_1.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Trade attendant ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Nobody's waiting to trade today. Take a look around, though!"
+       ]
+      }
+     }
+    ],
+    "links": {
+     "5,8": [
+      "center_2",
+      9,
+      4
+     ],
+     "6,8": [
+      "center_2",
+      9,
+      4
+     ]
+    },
+    "moves": {
+     "9,6": {
+      "m": "face",
+      "d": "l"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_1.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       12,
+       9
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Trade Center"
    }
   }
  },
@@ -417570,7 +420119,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "I'm sorry, the Union Room is closed for now."
+        "Welcome! Nobody's linked up in the Union Room today, but you're welcome to look around. This way!"
+       ],
+       "into_room": [
+        "center_2_union",
+        7,
+        10
        ]
       }
      },
@@ -417579,7 +420133,12 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "The Trade Center is closed. Please come back another time!"
+        "There's no one to trade with right now, but you can have a look at the Trade Center. Right this way!"
+       ],
+       "into_room": [
+        "center_2_trade",
+        5,
+        7
        ]
       }
      },
@@ -417758,6 +420317,129 @@
     ],
     "theme": "room",
     "title": "Hamlin Harbor"
+   },
+   "center_2_union": {
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "cccccc.1.cccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_4.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "links": {
+     "7,11": [
+      "center_2",
+      5,
+      4
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_4.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       15,
+       12
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Union Room"
+   },
+   "center_2_trade": {
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "c..........c",
+     "c..........c",
+     "c....cc....c",
+     "c........N.c",
+     "c..........c",
+     "ccccc11ccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/0_1.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Trade attendant ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Nobody's waiting to trade today. Take a look around, though!"
+       ]
+      }
+     }
+    ],
+    "links": {
+     "5,8": [
+      "center_2",
+      9,
+      4
+     ],
+     "6,8": [
+      "center_2",
+      9,
+      4
+     ]
+    },
+    "moves": {
+     "9,6": {
+      "m": "face",
+      "d": "l"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/0_1.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       12,
+       9
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Trade Center"
    }
   }
  },
@@ -421121,7 +423803,7 @@
      "cccccccccccc\"\"\"c\"\".\"\"\".\"\"\"cccccccccccc",
      "cccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"cccccccccccc",
      "ccccccccccc\"\".\"\"\"\"\"\"\"\"c\"\"\"\"ccccccccccc",
-     "cccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".\"\"cccccccccc",
+     "cccccccccc\"\"\"\"\"\"\"\"\"\"N\"\"\"\".\"\"cccccccccc",
      "cccccccccc\"\"\"\"\"\"\"\"\".\"\"\"\"\"\"\"\"cccccccccc",
      "cccccccccc\"c\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"cccccccccc",
      "cccccccccc\"\"\".\"\"\"\"\"\"\"\"\"\"c\"\"\"cccccccccc",
@@ -421153,6 +423835,9 @@
      "_signs_in_picture": true,
      "_buildings_in_picture": true
     },
+    "people": [
+     "MEW"
+    ],
     "links": {
      "18,28": [
       0,
@@ -421165,6 +423850,89 @@
       5
      ]
     },
+    "moves": {
+     "20,17": {
+      "m": "face",
+      "d": "d"
+     }
+    },
+    "scenes": [
+     {
+      "trigger": {
+       "zone": [
+        17,
+        13,
+        17,
+        13
+       ]
+      },
+      "condition": [
+       "not:orange_mew_1"
+      ],
+      "flag": "orange_mew_1",
+      "cast": [],
+      "call": [
+       "A pink blur shoots past you! ...Mew?"
+      ]
+     },
+     {
+      "trigger": {
+       "zone": [
+        24,
+        22,
+        24,
+        22
+       ]
+      },
+      "condition": [
+       "orange_mew_1",
+       "not:orange_mew_2"
+      ],
+      "flag": "orange_mew_2",
+      "cast": [],
+      "call": [
+       "There it is again! Something giggles among the flowers."
+      ]
+     },
+     {
+      "trigger": {
+       "zone": [
+        12,
+        17,
+        12,
+        17
+       ]
+      },
+      "condition": [
+       "orange_mew_2",
+       "not:orange_mew_3"
+      ],
+      "flag": "orange_mew_3",
+      "cast": [],
+      "call": [
+       "A little pink Pokémon peeks out at you, then vanishes again."
+      ]
+     },
+     {
+      "trigger": {
+       "zone": [
+        20,
+        18,
+        20,
+        18
+       ]
+      },
+      "condition": [
+       "orange_mew_3",
+       "not:orange_mew_found"
+      ],
+      "flag": "orange_mew_found",
+      "cast": [],
+      "call": [
+       "Mew! It floats down right in front of you and stops. It wants to play... a battle!"
+      ]
+     }
+    ],
     "parts": true,
     "overheads": [
      {
@@ -421199,7 +423967,8 @@
    "MASTER BALL": 2,
    "MOON STONE": 2,
    "MEWTWO": 3,
-   "PP UP": 3
+   "PP UP": 3,
+   "MEW": 4
   }
  },
  "SHOWBOAT": {
@@ -3042851,6 +3045620,702 @@
   "theme": "cave",
   "labels": {
    "v": "CLIMB DOWN"
+  }
+ },
+ "ORANGE_PALLET": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccc..cccccc",
+   "cccccccccccccccccccccccccccccccccccccccc..cccccc",
+   "ccccoooooooooo..c.....cccccccccccccccccc..cccccc",
+   "ccccoooooooooo......N.cccccccccccccccccc..cccccc",
+   "ccoooooooooooo.N......ccccccccccccccccc....ccccc",
+   "ccoooooooooo...........ccccccccccccccccc....cccc",
+   "ccoooooooooo....c........cc.cccccccccccc....cccc",
+   "ccoooo~~~~~~cc......c.......cccccccccc...N..cccc",
+   "cc....cccccccc...N...........cccccccc.......cccc",
+   "cc.===cccccccc..............cccccc.cc......ccccc",
+   "cc=N=.=cccc==......cc...N..ccccccc........cccccc",
+   "cc=========....cccccc......ccccc..........cccccc",
+   "cc=.==N=.....N.ccccccc....cccccc........cccccccc",
+   "cc====.........ccccccc....ccccc.........cccccccc",
+   "cc..............cccc.....ccccccc......cccccccccc",
+   "cc......c.........!......ccccccc......c......ccc",
+   "cccc..................N..ccccccc......c......ccc",
+   "cccc....................ccccccc..c....c.cccccccc",
+   "ccccc......c....D.......ccccccc.......c.cccccccc",
+   "ccccccccccccccccFc...cc.ccccccc.......c.cccCcccc",
+   "cccccccccccccccccccccccccccccccc......c.cccDcccc",
+   "ccccccccccccccccccccccccccccccccc.....c......ccc",
+   "cccccccccccccccccccccccccccccccc......cccc...!cc",
+   "cccccccccccEcccccccccccccccccccc....c.........cc",
+   "cccccccccccDcccccccccccccccccccc................",
+   "cccccccccc...cccccccccccc......c................",
+   "cccccccccc...cccccccccccc......c...N.........ccc",
+   "cccccccccc...cccccccccccc.cccccc......cccccccccc",
+   "cccccccccc...!ccccccccccc.cccccc......c......ccc",
+   "cccccccccc.........cccccc.cccBcc.c....c......ccc",
+   "cccccccccc.........cccccc.cccDcc.....cc.cccccccc",
+   "cccccccccccccccc...c..ccc......c.....cc.cccccccc",
+   "cccccccccccccccc........cccc...!.....cc.cccAcccc",
+   "cccccccccc...N.........c.........!...cc.cccDcccc",
+   "cccccccccc............................c......ccc",
+   "ccccccccccc...........................cccc...!cc",
+   "ccccccccccccccc.....................c.........cc",
+   "ccccccccccccccccc.............................cc",
+   "ccccccccccccccccccccccccccccccccc............ccc",
+   "cccccccccccccccccccccccccccccccccc...........ccc"
+  ],
+  "exits": {},
+  "buildings": {
+   "A": "home",
+   "B": "house",
+   "C": "house_2",
+   "E": "lab",
+   "F": "lab"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "oi_ground/3_0.png",
+    "at": [
+     0,
+     0
+    ]
+   },
+   "_signs_in_picture": true,
+   "_buildings_in_picture": true
+  },
+  "people": [
+   {
+    "text": "Charizard",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Raaargh!"
+     ]
+    }
+   },
+   {
+    "text": "Squirtle",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Squirtle!"
+     ]
+    }
+   },
+   {
+    "text": "Man",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "It was great to see you compete at the Indigo League!"
+     ]
+    }
+   },
+   {
+    "text": "Doduo",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Do, do!"
+     ]
+    }
+   },
+   {
+    "text": "Kingler",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Cookie, cookie!"
+     ]
+    }
+   },
+   {
+    "text": "Bulbasaur",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Bulba!"
+     ]
+    }
+   },
+   {
+    "text": "Krabby",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Cookie, cookie!"
+     ]
+    }
+   },
+   {
+    "text": "Tauros",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Moooooh!"
+     ]
+    }
+   },
+   {
+    "text": "Oddish",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Odd, odd!"
+     ]
+    }
+   },
+   {
+    "text": "Woman",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Pallet Town is such a peaceful place to live in!"
+     ]
+    }
+   },
+   {
+    "text": "Fisherman",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Pallet Town is a place where a lot of young trainers' journeys start."
+     ]
+    }
+   }
+  ],
+  "signs": [
+   [
+    "OAK'S CORRAL"
+   ],
+   [
+    "JACK'S HOUSE"
+   ],
+   [
+    "PROFESSOR OAK'S POKéMON RESEARCH LAB"
+   ],
+   [
+    "GARY'S HOUSE"
+   ],
+   [
+    "PALLET TOWN",
+    "Shades of your journey await!"
+   ],
+   [
+    "YOUR HOUSE"
+   ]
+  ],
+  "inside": {
+   "43,33": "home",
+   "29,30": "house",
+   "43,20": "house_2",
+   "11,24": "lab",
+   "16,18": "lab"
+  },
+  "moves": {
+   "35,26": {
+    "m": "wander",
+    "d": "udlr",
+    "r": [
+     1,
+     1
+    ]
+   },
+   "41,7": {
+    "m": "look",
+    "d": "udlr"
+   },
+   "13,33": {
+    "m": "face",
+    "d": "d"
+   },
+   "24,10": {
+    "m": "wander",
+    "d": "udlr",
+    "r": [
+     1,
+     1
+    ]
+   },
+   "20,3": {
+    "m": "wander",
+    "d": "udlr",
+    "r": [
+     1,
+     1
+    ]
+   },
+   "15,4": {
+    "m": "look",
+    "d": "udlr"
+   },
+   "3,10": {
+    "m": "wander",
+    "d": "udlr",
+    "r": [
+     1,
+     1
+    ]
+   },
+   "13,12": {
+    "m": "wander",
+    "d": "udlr",
+    "r": [
+     1,
+     1
+    ]
+   },
+   "22,16": {
+    "m": "wander",
+    "d": "udlr",
+    "r": [
+     1,
+     1
+    ]
+   },
+   "6,12": {
+    "m": "wander",
+    "d": "udlr",
+    "r": [
+     1,
+     1
+    ]
+   },
+   "17,8": {
+    "m": "wander",
+    "d": "udlr",
+    "r": [
+     1,
+     1
+    ]
+   }
+  },
+  "title": "Pallet Town",
+  "landings": [
+   [
+    43,
+    34
+   ]
+  ],
+  "overheads": [
+   {
+    "kind": "picture",
+    "f": "oi_top/3_0.png",
+    "at": [
+     0,
+     0
+    ],
+    "size": [
+     48,
+     40
+    ]
+   }
+  ],
+  "rooms": {
+   "home": {
+    "art": [
+     "ccccccccccccc",
+     "ccccccccccccc",
+     "c.........ncc",
+     "c............",
+     "c.N...ccN....",
+     "c.....cc.....",
+     "c............",
+     "cc..........c",
+     "c......vv....",
+     "ccccccvcccccc"
+    ],
+    "exits": {
+     "v": "OUT:43,33",
+     "n": "ROOM:home_2"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/4_0.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Mr. Mime",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Mr. Mime! Mime, mime!"
+       ]
+      }
+     },
+     "Mom"
+    ],
+    "moves": {
+     "2,4": {
+      "m": "wander",
+      "d": "udlr",
+      "r": [
+       1,
+       1
+      ]
+     },
+     "8,4": {
+      "m": "face",
+      "d": "l"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/4_0.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       13,
+       10
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Your house"
+   },
+   "home_2": {
+    "art": [
+     "cccccccccccc",
+     "cccccc!cccc!",
+     "c!......cc>.",
+     "c...c...cc..",
+     "c...........",
+     "c...........",
+     "c.!!........",
+     "c...........",
+     "cccccccccccc"
+    ],
+    "exits": {
+     ">": "ROOM:home"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/4_1.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "signs": [
+     [
+      "An e-mail from Professor Oak: Come and see me at the lab when you're up!"
+     ],
+     [
+      "A poster of the Indigo League. You were there!"
+     ],
+     [
+      "An old game console. Not now - Professor Oak is waiting!"
+     ],
+     [
+      "It's a huge Snorlax doll."
+     ],
+     [
+      "It's a huge Snorlax doll."
+     ]
+    ],
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/4_1.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       12,
+       9
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Your room"
+   },
+   "house": {
+    "art": [
+     "ccccccccccccc",
+     "ccccccccccccc",
+     ".............",
+     ".............",
+     ".....Ncc.....",
+     "......cc.....",
+     ".............",
+     ".............",
+     "c.....vvv...c",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:29,30"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/4_2.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Daisy",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Hi! Gary's already off on a new adventure after the Indigo League. You're going somewhere too?"
+       ]
+      }
+     }
+    ],
+    "moves": {
+     "5,4": {
+      "m": "face",
+      "d": "r"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/4_2.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       13,
+       10
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Daisy's house"
+   },
+   "house_2": {
+    "art": [
+     "ccccccccccccc",
+     "ccccccccccccc",
+     ".............",
+     ".............",
+     "......cc.....",
+     "......ccN....",
+     ".............",
+     ".............",
+     "c......v....c",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:43,20"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/4_5.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Neighbour",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The blimp yard's up Route 1, north of town. They fly all the way to the Orange Islands!"
+       ]
+      }
+     }
+    ],
+    "moves": {
+     "8,5": {
+      "m": "face",
+      "d": "l"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/4_5.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       13,
+       10
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "House"
+   },
+   "lab": {
+    "art": [
+     "ccccccccccccc",
+     "ccccccccccc^c",
+     ".....ncccc...",
+     "........cc...",
+     "cccc.........",
+     ".............",
+     ".............",
+     "cccc.........",
+     "........cc...",
+     "........cc...",
+     "..N..........",
+     ".............",
+     "c.....v.....c",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:11,24",
+     "^": "OUT:16,18",
+     "n": "ROOM:study"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/4_3.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Muk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Muuuuuuk!"
+       ]
+      }
+     }
+    ],
+    "moves": {
+     "2,10": {
+      "m": "wander",
+      "d": "udlr",
+      "r": [
+       1,
+       1
+      ]
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/4_3.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       13,
+       14
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Professor Oak's Lab"
+   },
+   "study": {
+    "art": [
+     "ccccccccccccc",
+     "c!cc!cccccc!c",
+     "......ccn...c",
+     "......cc.....",
+     "cc.........cc",
+     "cc...ccc...cc",
+     "cc...ccc...cc",
+     "cc...NN....cc",
+     "cc.........cc",
+     ".............",
+     "....c...c....",
+     "ccccccccccccc",
+     "ccccccccccccc",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "n": "ROOM:lab"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "oi_ground/4_4.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     "PIKACHU",
+     "Professor Oak"
+    ],
+    "signs": [
+     [
+      "A chart: every type of Pokémon has its strengths and weaknesses."
+     ],
+     [
+      "There's an e-mail on the screen. It's from Professor Ivy... It's impolite to read other people's mail."
+     ],
+     [
+      "A note in Professor Oak's hand: Pikachu - Orange Islands?"
+     ]
+    ],
+    "moves": {
+     "6,7": {
+      "m": "face",
+      "d": "d"
+     },
+     "5,7": {
+      "m": "look",
+      "d": "udlr"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "oi_top/4_4.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       13,
+       14
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Professor Oak's study"
+   }
   }
  }
 }

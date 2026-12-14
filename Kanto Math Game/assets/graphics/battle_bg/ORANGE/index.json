@@ -130,6 +130,11 @@
    "leader": "leader.png"
   },
   "NEW_ISLAND": "indoor_2.png",
+  "ORANGE_PALLET": {
+   "water": "pond.png",
+   "trainer": "plain.png",
+   "wild": "plain.png"
+  },
   "ORANGE_ROUTE_49": {
    "trainer": "water.png",
    "water": "water.png",

@@ -92,7 +92,7 @@ for key in BUILT:
           f"{key}: opens on its 5.7 map ({w} x {h}, {'town' if is_town else 'route'}), in from {came}")
     check(all("oi_ground/" in json.dumps(f.get("roofs", {})) for f in _parts), f"{key}: drawn from 5.7's own picture (every floor)")
     for rname, room in (m.get("rooms") or {}).items():
-        outs = [v for v in room.get("exits", {}).values() if str(v).startswith(("OUT:", "ROOM:"))]
+        outs = [v for v in room.get("exits", {}).values() if str(v).startswith(("OUT:", "ROOM:"))] + [v[0] for v in (room.get("links") or {}).values() if v[0] in m["rooms"]]   # (12-13: a link room's door back to the Center 2F)
         _own = "oi_ground/" in json.dumps(room.get("roofs", {})) or (key, rname) in (("VALENCIA_ISLAND", "home"), ("VALENCIA_ISLAND", "home_2"))
         check(outs and _own, f"{key}@{rname}: 5.7's own room (Mom's home: Kanto's, 11-18), with its way out {outs}")
         st = open_map(key, came)
@@ -120,6 +120,8 @@ if "VALENCIA_ISLAND" in BUILT:
     story.starting_region = "ORANGE"
     st = region_opening_state(g, "ORANGE")
     check(st is not None, "a new Orange game opens on the walked map (starter_in_town)")
+    from src.states.orange_start import OrangeStartState as _OSS
+    _asked = isinstance(st, _OSS)   # (12-13: a new Orange game asks Pallet Town or Valencia first; here, Valencia)
     g.change_state(st)
     for _ in range(600):
         if isinstance(g.current_state, _WTS):
@@ -127,8 +129,11 @@ if "VALENCIA_ISLAND" in BUILT:
         c = g.current_state
         if getattr(c, "dialogue_box", None) is not None and getattr(c.dialogue_box, "visible", False):
             c.dialogue_box.advance()
+        elif isinstance(c, _OSS):
+            c.choose("VALENCIA ISLAND"); continue
         c.update(); _draw_some(c)
     t = g.current_state
+    check(_asked, "a new Orange game first asks where to start: Pallet Town (the prologue) or Valencia Island")
     check(isinstance(t, _WTS) and t.area_key == "VALENCIA_ISLAND" and t.room is None and tuple(t.player) == (24, 60),
           f"you start at Valencia's airport, where 5.7's blimp lands you ({getattr(t, 'area_key', None)}, {getattr(t, 'player', None)})")
     _ppl = t._people()
@@ -652,8 +657,8 @@ _ofile = json.load(open("assets/data/orange_area_data.json", encoding="utf-8"))
 _left = sorted({k for k, v in _ofile.items() if k.endswith("_PERCENTAGES") and isinstance(v, dict) and any(x.isdigit() and int(x) in _drop for x in v)})
 _ext = g.loader.area_data["REGION_START"]["ORANGE"]["dex_extra"]   # (11-19, Jordan: the hack's species back, the dex only what Orange gives)
 _back = [171, 176, 179, 180, 183, 191, 192, 211, 218, 219, 223, 226, 231, 232]
-check(len(_dl) == 192 and set(_back) <= set(_ext) <= set(_dl) and not {177, 178} & set(_dl) and len(_left) >= 8,
-      f"Orange dex (Jordan 11-23: everything Orange gives, odex.py): 192; the old hack's species back as extras and in their tables, Natu and Xatu not ({len(_dl)}; {_left[:4]})")
+check(len(_dl) == 193 and 151 in _dl and set(_back) <= set(_ext) <= set(_dl) and not {177, 178} & set(_dl) and len(_left) >= 8,
+      f"Orange dex (Jordan 11-23: everything Orange gives, odex.py): 193 with Mew (12-13); the old hack's species back as extras and in their tables, Natu and Xatu not ({len(_dl)}; {_left[:4]})")
 check(not {"MANDARIN_DESERT", "SUNRAY_CAVE"} & set(_ofile["STORY_PROGRESSION"]), "the menu-era Mandarin Desert and Sunray Cave are deleted")
 if "ORANGE_ROUTE_64" in BUILT:
     story.story_flags["orange_magnemite_saved"] = True
@@ -1129,10 +1134,19 @@ if "NEW_ISLAND" in BUILT:
     check(story.current_area_key == "NEW_ISLAND", f"...and Hamlin's ferry takes you to New Island, the ride scene on the way ({story.current_area_key})")
     st = open_map("NEW_ISLAND", "HAMLIN_ISLAND")
     _figs = [i.get("text") for i in st._figure_items()]
-    check("MEWTWO" in _figs and "MEW" not in _figs, f"New Island: Mewtwo in the lab's back room (5.7's Lv 60) ({[f for f in _figs if f and f.isupper()]})")
-    _ni = json.dumps(_area["NEW_ISLAND"]) + json.dumps(_tm["NEW_ISLAND"])
-    check('"id": 151' not in _ni and "MEW\"" not in _ni.replace("MEWTWO", ""),
-          "...and no Mew anywhere on New Island (Jordan 11-18, Q41: Mew = Kanto #150 only); the garden is still 5.7's")
+    check("MEWTWO" in _figs and "MEW" not in _figs, f"New Island: Mewtwo in the lab's back room (5.7's Lv 60); no Mew before the garden's chase ({[f for f in _figs if f and f.isupper()]})")
+    # (12-13, Jordan's card: Mew is back as 5.7 - its three dashes in the garden, then Mew at 20,17, Lv 60, catchable;
+    #  the 11-18 Q41 "Mew = Kanto #150 only" is dropped for Orange)
+    _mw = next(o for o in _area["NEW_ISLAND"]["route_menu"] if o.get("text") == "MEW")
+    _gd = _tm["NEW_ISLAND"]["floors"][4]
+    _gs = [s.get("flag") for s in _gd.get("scenes") or []]
+    story.story_flags["orange_mew_found"] = True
+    _figs2 = [i.get("text") for i in st._figure_items()]
+    story.story_flags.pop("orange_mew_found", None)
+    check(_mw["boss"]["id"] == 151 and _mw["boss"]["level"] == 60 and _mw["boss"].get("catchable") and _mw.get("flag_condition") == "orange_mew_found"
+          and _gs == ["orange_mew_1", "orange_mew_2", "orange_mew_3", "orange_mew_found"] and "MEW" in _figs2
+          and 151 in g.loader.area_data["REGION_START"]["ORANGE"]["dex_list"],
+          f"...Mew, as 5.7: it dashes past you three times in the garden, then waits at 20,17 to battle (Lv 60, catchable), on Orange's dex ({_gs})")
     story.story_flags.pop("shamouti_lugia_song", None)
 
 print("19) batch 24 (11-18): the Pokemon Showboat (the Pass, the play, Kay and her Raichu, the cabins)")
@@ -1973,5 +1987,106 @@ _ip = _pgz.image.load(os.path.join("assets", "graphics", "tiles", _sm["roofs"]["
 _c = _ip.get_at((25 * 16 + 8, 47 * 16 + 8))
 check(_sm["art"][47][25] == "." and _c.b > _c.r + 25 and _c.b > 200,
       f"Orange: the storm freezes the sea round Shamouti: its sea tiles are pale blue ice you walk on ({tuple(_c)[:3]})")
+
+# ---------------------------------------------------------------- 38. Lapras the surf ride, the Center's link rooms (Jordan's cards, 12-13)
+# Lapras carries you over the sea once it joins you on Tangelo, with no HM Surf (hms.RIDE_FLAGS, rides.py); the Center 2F's
+# Union Room and Trade Center are walkable, scenery only: the attendant shows you in, the door brings you back.
+from src.world import hms as _hm38, rides as _rd38
+_lp = next(o for o in _area["TANGELO_ISLAND"]["explore_options"] if o.get("text") == "Lapras")["event"]
+_inv_surf = story.inventory.pop("HM_SURF", None)
+story.story_flags.pop("orange_got_lapras", None)
+_no = _hm38.field(story, "HM_SURF")
+story.story_flags["orange_got_lapras"] = True
+_yes = _hm38.field(story, "HM_SURF")
+_st = open_map("ORANGE_ROUTE_56", "FAIRCHILD_ISLAND")
+_st.run.player = (9, 30); _st.anim = 0
+_ride = _rd38.active(_st)
+check(not (_lp.get("gift_item") or {}).get("HM_SURF") and _lp.get("gift_pokemon") == 131 and not _no and _yes and _ride == "lapras",
+      f"Orange: Lapras is the surf ride - no HM Surf from Tangelo; with Lapras you surf, riding it ({_no}, {_yes}, {_ride})")
+if _inv_surf:
+    story.inventory["HM_SURF"] = _inv_surf
+_lk = {k: [r for r in (v.get("rooms") or {}) if r.endswith(("_union", "_trade"))] for k, v in _tm.items()
+       if isinstance(v, dict) and str((_area.get(k) or {}).get("region")) == "ORANGE" and "center_2" in (v.get("rooms") or {})}
+_c2 = _tm["VALENCIA_ISLAND"]["rooms"]["center_2"]
+_att = [p for p in _c2.get("people", []) if isinstance(p, dict) and (p.get("event") or {}).get("into_room")]
+_un = _tm["VALENCIA_ISLAND"]["rooms"]["center_2_union"]
+check(_lk and all(len(v) == 2 for v in _lk.values()) and len(_att) == 2 and not [p for p in _un.get("people", []) if p]
+      and _un.get("links") == {"7,11": ["center_2", 5, 4]},
+      f"Orange: every Center 2F has its Union Room and Trade Center, empty, shown in by the attendants ({len(_lk)} Centers)")
+story.current_area_key, story.last_area_key = "VALENCIA_ISLAND", "VALENCIA_ISLAND"
+g.walk_town_room = ("VALENCIA_ISLAND", "center_2"); g.walk_town_pos = ("VALENCIA_ISLAND", (5, 4), (0, -1))
+_cs = _WTS(g); g.change_state(_cs); frames(3)
+_cs = g.current_state
+ow._run_story_event(_cs, _att[0]["event"], lambda c: True, lambda l: None)
+for _ in range(300):
+    _c = g.current_state
+    _db = getattr(_c, "dialogue_box", None)
+    if _db is not None and getattr(_db, "visible", False):
+        _db.advance()
+    elif getattr(_c, "npc_active", False):
+        tap(_c, 5)
+    frames(1)
+    if getattr(g.current_state, "room", None) == "center_2_union" and isinstance(g.current_state, _WTS):
+        break
+_in = (getattr(g.current_state, "room", None), tuple(getattr(g.current_state, "player", ())))
+_c = g.current_state
+for _ in range(120):
+    if getattr(_c, "room", None) != "center_2_union":
+        break
+    _c.step(0, 1); frames(4); _c = g.current_state
+_out = (getattr(g.current_state, "room", None), tuple(getattr(g.current_state, "player", ())))
+check(_in == ("center_2_union", (7, 10)) and _out == ("center_2", (5, 4)),
+      f"...the Link attendant shows you into the Union Room, and its door brings you back in front of the counter ({_in}, {_out})")
+
+# ---------------------------------------------------------------- 39. the Pallet prologue (Jordan's card, 12-13)
+# A new Orange game can start at home in Orange's own Pallet Town (5.7's 3.0 / 4.0-4.5): Mom, Oak's GS Ball errand and
+# Pikachu, Mom's goodbye, then the blimp to Valencia's airport - Ivy gives no second partner. Never Kanto's PALLET_TOWN.
+if "ORANGE_PALLET" in _tm:
+    from src.states import orange_start as _os39
+    from src.states.systems import fly_map as _fm39
+    _keep_f = dict(story.story_flags); _keep_t = list(story.player_team); _keep_a = story.current_area_key
+    for _f in [k for k in story.story_flags if k.startswith(("orange_", "received_starter_orange", "oak_gs_errand"))]:
+        story.story_flags.pop(_f, None)
+    _offer = _os39.needs_choice(g, "ORANGE")
+    _pm = _tm["ORANGE_PALLET"]
+    check(_offer and not _os39.needs_choice(g, "KANTO") and not (_pm.get("exits") or {})
+          and {"home", "home_2", "house", "house_2", "lab", "study"} <= set(_pm.get("rooms") or {})
+          and _area["ORANGE_PALLET"]["region"] == "ORANGE" and not _fm39.fly_ok(g, "ORANGE_PALLET"),
+          f"Orange: a new game offers Pallet Town or Valencia; Pallet is Orange's own (5.7's 3.0, six rooms), shut in, no Fly ({sorted(_pm.get('rooms') or {})})")
+    _ps = _os39.pallet_state(g)
+    check(story.story_flags.get("orange_pallet_prologue") and g.walk_town_room == ("ORANGE_PALLET", "home_2"),
+          "...picking Pallet wakes you in your room upstairs")
+    story.player_team[:] = []
+    _said = _play_event("ORANGE_PALLET", "Mom")
+    _n = len(story.player_team)
+    _play_event("ORANGE_PALLET", "Professor Oak")
+    _pk = story.player_team[-1] if story.player_team else None
+    check(len(story.player_team) == _n + 1 and _pk is not None and _pk.id == 25 and _pk.level == 10
+          and story.story_flags.get("received_starter_orange") and story.story_flags.get("oak_gs_errand"),
+          f"...Mom sends you to Oak; Oak gives the GS Ball errand and Pikachu Lv 10 ({getattr(_pk, 'id', None)}, {getattr(_pk, 'level', None)})")
+    _play_event("ORANGE_PALLET", "Professor Oak")
+    _stay = story.current_area_key
+    _play_event("ORANGE_PALLET", "Mom")
+    _play_event("ORANGE_PALLET", "Professor Oak", n=40)
+    for _ in range(1500):
+        if story.current_area_key == "VALENCIA_ISLAND" and isinstance(g.current_state, _WTS):
+            break
+        _c = g.current_state
+        _db = getattr(_c, "dialogue_box", None)
+        if _db is not None and getattr(_db, "visible", False):
+            _db.advance()
+        elif getattr(_c, "npc_active", False):
+            tap(_c, 5)
+        frames(1)
+    check(_stay == "ORANGE_PALLET" and story.current_area_key == "VALENCIA_ISLAND" and story.story_flags.get("orange_pallet_left")
+          and getattr(g.current_state, "room", "?") is None and tuple(getattr(g.current_state, "player", ())) == (24, 60),
+          f"...not before Mom's goodbye; then Oak's blimp sets you down in Valencia's airport ({_stay}, {story.current_area_key}, {getattr(g.current_state, 'player', None)})")
+    _lab = _tm["VALENCIA_ISLAND"]["rooms"]["lab"]["scenes"]
+    _ivy = next((s for s in _lab if "orange_pallet_prologue" in (s.get("condition") or [])), None)
+    _m0a = next(m for m in g.loader.area_data["JOURNAL_MISSIONS"] if m["id"] == "orange_m0a")
+    check(_ivy and _ivy.get("flag") == "orange_lab_done" and _lab.index(_ivy) < next(i for i, s in enumerate(_lab) if s.get("condition") == "received_starter_orange")
+          and _m0a["condition"].get("visited") == "VALENCIA_ISLAND",
+          "...Ivy welcomes you and Pikachu, no second partner (her prologue scene first), and the Journal's Valencia step waits till you land")
+    story.story_flags.clear(); story.story_flags.update(_keep_f); story.player_team[:] = _keep_t; story.current_area_key = _keep_a
 
 print(f"##### {len(fails)} failures")

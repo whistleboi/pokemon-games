@@ -768,6 +768,14 @@ def _run_story_event(state, key, check, show):
         game.data.mark_seen(new.id)
         game.data.add_pokemon(new)
         lines.append(f"{old.display_name} was traded for {new.display_name}!")
+    if ev.get("into_room"):   # (someone shows you into a room of this town: [room, x, y] - a Center 2F's link attendant, Orange 12-13)
+        from src.states.overworld import AreaTransitionState
+        _r, _x, _y = ev["into_room"]
+        _say_then(state, _resolve_lines(game, list(lines)), lambda: (
+            setattr(game, "walk_town_room", (story.current_area_key, _r)),
+            setattr(game, "walk_town_pos", (story.current_area_key, (int(_x), int(_y)), (0, -1))),
+            game.change_state(AreaTransitionState(game, story.current_area_key))))
+        return
     if isinstance(ev.get("elevator"), dict):  # (any store's lift: {"area", "floors": [[label, room], ...], "lift_at": [x, y]}:
         from src.states.systems.pick_list import PickListState   # Trovito Dept. Store's panel, Orange 5.7, 11-17)
         from src.states.overworld import AreaTransitionState
