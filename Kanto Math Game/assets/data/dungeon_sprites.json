@@ -76,6 +76,8 @@
     ]
   },
   "figures": {
+    "ETERNA_FOREST:Galactic Grunt": {"sheet": "pt_gingam.png"},
+    "ETERNA_FOREST:Pokemon Ranger": {"sheet": "g5_hoenn_ranger_f.png"},
     "GRAND_UNDERGROUND:Treasure vendor": {"sheet": "pt_explore.png"},
     "SINNOH_ROUTE_221:Giratina statue": {"pokemon": 487},
     "SINNOH_ROUTE_221:Rayquaza statue": {"pokemon": 384},

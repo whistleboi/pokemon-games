@@ -282516,14 +282516,14 @@
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTccff....................ffTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTccff..===.....=========.ffTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc...=====...===========..<TTT",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc....===.....=========...<TTT",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc....\"\"\"\"........ff....ffTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc....===.....========N...<TTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc....\"\"\"\"........ff...NffTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc....\"\"\"\"........ff....ffTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc..\"\"\"\"TTTTTT\"\"\"\"cccccccccccc",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc..\"\"\"\"TTTTTT\"\"\"\"cccccccccccc",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc..\"\"N\"TTTTTT\"\"\"\"cccTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc..\"\"\"\"TTTTTT\"\"\"\"cccTTTTTTTTT",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc..\"\"\"\"TTTTTT\"\"\"\"ccccccccccTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc..\"\"\"\"TTTTTT\"\"\"NccccccccccTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc..\"\"\"\"TTTTTT\"\"\"\"ccccccccccTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc..\"\"\"\"\"\"\"\"\"\"\"\"\"\"........cccc",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc..\"\"\"\"\"\"\"\"\"\"\"\"\"\"...==...cccc",
@@ -282533,7 +282533,7 @@
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcccccccccccccccccccccccc....cc",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc....cc",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc....cc",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc\"\"\"\"cc",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTccN\"\"\"cc",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcc\"\"\"\"cc",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTccccccccccccccccccccccccccccccccccccTTTTTTcccc\"\"\"\"cc",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTccccccccccccccccccccccccccccccccccccTTTTTTcccc\"\"\"\"cc",
@@ -282541,21 +282541,21 @@
    "TTTTTTTTTTTTTTTTTTTTTTTTTTcc.N..........TTTTTTTT\"\"\"\"\"\"\"\"....ccccTTcccc\"\"\"\"\"\"cc",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTcc....\"\"\"\"........TTTT\"\"\"\"\"\"\"\"......cccccc..\"\"\"\"\"\"cc",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTcc....\"\"\"\"....==..TTTT\"\"\"\"\"\"\"\"......cccccc..\"\"\"\"\"\"cc",
-   "cccccccccccccccccccccccccccc....cccc\"\"..===.TTTTTT\"\"\"\"................\"\"\"\"\"\"cc",
-   "cccccccccccccccccccccccccccc....cccc\"\"..===.TTTTTT\"\"\"\"................\"\"\"\"\"\"cc",
+   "cccccccccccccccccccccccccccc...Ncccc\"\"..===.TTTTTT\"\"\"\"............N...\"\"\"\"\"\"cc",
+   "cccccccccccccccccccccccccccc....cccc\"\"..===.TTTTTT\"\"\"\"............N...\"\"\"\"\"\"cc",
    "cc\"\"\"\"\"\"\"\"\"\"\"\"\".........2.......cccccc..===.TTTTTT\"\"....TTTTTT..\"\"TTTTTT\"\"\"\"cc",
    "cc\"\"\".\"\"\"\"\"\"\"\"\".........2...===.cccccc..===.TTTTTT\"\"....TTTTTT..\"\"TTTTTT\"\"\"\"cc",
    "cc\"\".N.\"TTTTTTTT..\"\"TTTT....==..ccTTcc..===.TTTTTT\"\"..TTTTTTTT..\"\"TTTTTTTT..cc",
    "cc\"\"\".\"\"TTTTTTTT..\"\"TTTT.X..X...ccTTccX.===XTTTTTT\"\"..TTTTTTTTX.\"XTTTTTTTT..cc",
-   "cc\"\"\"\"\"\"......TT..\"\"TTTTTT..ccccccTTcc..===.TTTTTT\"\"..TTTTTTTT..\"\"TTTTTTTT..cc",
-   "cc\"\"\"\"\"\"......TT..\"\"TTTTTT..ccccccTTcc..===.TTTTTT\"\"..TTTTTTTT..\"\"TTTTTTTT..cc",
-   "cc\"\"\"\"\"\"\"\"\"\"......\"\"TTTT....ccTTTTTTcc..===.TTTTTT\"\"\"\"TTTTTTTT..\"\"TTTTTT\"\"\"\"cc",
+   "cc\"\"\"\"\"\"......TT..\"\"TTTTTT..ccccccTTcc..===NTTTTTT\"\"..TTTTTTTT..\"\"TTTTTTTT..cc",
+   "cc\"\"\"\"\"\"......TT..\"\"TTTTTTNNccccccTTcc..===.TTTTTT\"\"..TTTTTTTT..\"\"TTTTTTTT..cc",
+   "cc\"\"\"\"\"\"\"\"\"\"......\"\"TTTT.N..ccTTTTTTcc..===.TTTTTT\"\"\"\"TTTTTTTT..\"\"TTTTTT\"\"\"\"cc",
    "cc\"\"\"\"\"\"\"\"\"\"\"\"....\"\"TTTT....ccTTTTTTcc..===.TTTTTT\"\"\"\"TTTTTTTT..\"\"TTTTTT\"\"\"\"cc",
    "cccccccccccc\"\"......\"\"\"\"....ccTTTTTTcc..===.TTTTTT\"\"\"\"\"\"..\"\"\"\"..!......\"\"\"\"\"cc",
    "cccccccccccc\"\"......\"\"\"\"....ccTTTTTTcc..===.TTTTTT\"\"\"\"\"\"..\"\"\"\".........\"\"\"\"\"cc",
    "TTTTTTTTTTcc\"\"..TTTT\"\"\"\"....ccTTTTTTcc\"\".=..TTTTTT\"\"\"\"\"\"...........\"\"\"\"\"\"\"\"\"cc",
    "TTTTTTTTTTcc\"\"..TTTT\"\"\"\"....ccTTTTTTcc\"\"\"\"..TTTTTT\"\"\"\"\"\"...........\"\"\"\"\"\"\"\"\"cc",
-   "cccccccccccc\"\"..TTTT\"\"\"\"\"\"\"\"ccTTTTTTcc\"\"\"\"\"\"\"\"\"\"TT\"\"\"\"TTTTTTTT\"\"..TTTTTTTT..cc",
+   "cccccccccccc\"\"..TTTT\"\"\"\"\"\"\"\"ccTTTTTTcc\"\"\"\"\"\"\"\"\"\"TT\"\"\"NTTTTTTTT\"\"..TTTTTTTT..cc",
    "cccccccccccc....TTTT\"\"\"\"\"\"\"\"ccTTTTTTcc\"\"\"\"\"\"\"\"\"\"TT\"\"\"\"TTTTTTTT\"\"..TTTTTTTT..cc",
    "ccTTTTTTTT......TTTT\"\"\"\"ccccccTTTTTTcc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"TTTTTTTT\"\"..TTTTTTTT..cc",
    "ccTTTTTTTT......TTTT\"\"\"\"ccccccTTTTTTcc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"TTTTTTTT\"\"..TTTTTTTT..cc",
@@ -282563,7 +282563,7 @@
    "cc\"N\"\"\"\"\"\"......TTTT\"\"\"\"ccTTTTTTTTTTcc\"\"\"\"\"\"\"\"\"\"\"\"\"\"TTTTTTTTTT\"\"..TTTTTTTT\"\"cc",
    "cc\"\"\"\"\"\"\"\".......!..\"\"\"\"ccTTTTTTTTTTcc\"\"\"\"\"\"\"\"\"\"......TTTTTTTT\"\"..TTTTTTN\"\"\"cc",
    "cc\"\"\"\"\"\"\"\".....sNss.\"\"\"\"ccTTTTTTTTTTcc\"\"\"\"\"\"\"\"\"......XTTTTTTTT\"\"..TTTTTT\"\"\"\"cc",
-   "ccccccccccccTT.ssss.TTccccTTTTTTTTTTcc\"\"\"\"\"\"\"\"\"...........\"\"\"\"\"\"....\"\"\"\"\"\"\"\"cc",
+   "ccccccccccccTT.ssssNTTccccTTTTTTTTTTcc\"\"\"\"\"\"\"\"\"...........\"\"\"\"\"\"....\"\"\"\"\"\"\"\"cc",
    "ccccccccccccTT......TTccccTTTTTTTTTTccN\"\"\"\"\"..............\"\"\"\"\"\"....\"\"\"\"\"\"\"\"cc",
    "TTTTTTTTTTccTTTTnnTTTTccTTTTTTTTTTTTcccccccccccccccc................\"\"\"\"\"\"\"\"cc",
    "TTTTTTTTTTccTTTTTTTTTTccTTTTTTTTTTTTcccccccccccccccc.X..............\"\"\"\"\"\"\"\"cc",
@@ -286392,8 +286392,244 @@
   ],
   "people": [
    "ETHER",
+   {
+    "text": "Galactic Grunt",
+    "action": "EVENT",
+    "condition": [
+     "sinnoh_egg_chase",
+     "sinnoh_egg_parasect",
+     "sinnoh_egg_g1",
+     "sinnoh_egg_g2",
+     "sinnoh_egg_g3",
+     "sinnoh_egg_g4",
+     "sinnoh_egg_g5",
+     "sinnoh_egg_g6",
+     "sinnoh_egg_g7",
+     "not:sinnoh_egg_last"
+    ],
+    "event": {
+     "lines": [
+      "Grunt: You got past all of them? Then I'll stop you myself. This Egg is mine!"
+     ],
+     "flag": "sinnoh_egg_last",
+     "battle": {
+      "class": "GALACTIC_GRUNT",
+      "sprite": "pt_galactic_grunt_m.png",
+      "name": "Galactic Grunt",
+      "rewards": {
+       "balls": 3
+      },
+      "team": [
+       3,
+       123,
+       123
+      ],
+      "levels": [
+       53,
+       51,
+       51
+      ],
+      "dialogue": {
+       "player_won": [
+        "Grunt: No! Fine, take the Egg! Team Galactic is finished anyway..."
+       ]
+      }
+     }
+    }
+   },
+   {
+    "text": "Pokemon Ranger",
+    "action": "EVENT",
+    "condition": [
+     "sinnoh_egg_last",
+     "not:sinnoh_got_manaphy_egg"
+    ],
+    "event": {
+     "stages": [
+      {
+       "lines": [
+        "Ranger: You got the Egg back! Thank you so much!",
+        "Ranger: You know, I think it would be happiest with you. Please take it!"
+       ],
+       "requires": [
+        "party_room"
+       ],
+       "fail": [
+        "Ranger: Your party is full. Make room, and the Egg is yours!"
+       ],
+       "gift_egg": 490,
+       "flag": "sinnoh_got_manaphy_egg",
+       "done": [
+        "Ranger: Take good care of that Egg. I'm sure it'll hatch soon!"
+       ]
+      }
+     ]
+    }
+   },
    "GREEN SHARD",
+   {
+    "text": "Galactic Grunt",
+    "action": "EVENT",
+    "condition": [
+     "sinnoh_egg_chase",
+     "not:sinnoh_egg_g7"
+    ],
+    "event": {
+     "lines": [
+      "Grunt: This is the last stop for you!"
+     ],
+     "flag": "sinnoh_egg_g7",
+     "battle": {
+      "class": "GALACTIC_GRUNT",
+      "sprite": "pt_galactic_grunt_m.png",
+      "name": "Galactic Grunt",
+      "rewards": {
+       "balls": 3
+      },
+      "team": [
+       42,
+       454
+      ],
+      "levels": [
+       50,
+       50
+      ],
+      "dialogue": {
+       "player_won": [
+        "Grunt: The boss is just ahead... Boss, run!"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "text": "Galactic Grunt",
+    "action": "EVENT",
+    "condition": [
+     "sinnoh_egg_chase",
+     "not:sinnoh_egg_g6"
+    ],
+    "event": {
+     "lines": [
+      "Grunt: Our boss is nearly out of the forest. You're too late!"
+     ],
+     "flag": "sinnoh_egg_g6",
+     "battle": {
+      "class": "GALACTIC_GRUNT",
+      "sprite": "pt_galactic_grunt_m.png",
+      "name": "Galactic Grunt",
+      "rewards": {
+       "balls": 3
+      },
+      "team": [
+       186,
+       277
+      ],
+      "levels": [
+       50,
+       50
+      ],
+      "dialogue": {
+       "player_won": [
+        "Grunt: How are you this strong?"
+       ]
+      }
+     }
+    }
+   },
    "PARALYZE HEAL",
+   {
+    "text": "Galactic Grunt",
+    "action": "EVENT",
+    "condition": [
+     "sinnoh_egg_chase",
+     "not:sinnoh_egg_g2"
+    ],
+    "event": {
+     "lines": [
+      "Grunt: Team Galactic's gone, but we still need money! That Egg will sell for plenty."
+     ],
+     "flag": "sinnoh_egg_g2",
+     "battle": {
+      "class": "GALACTIC_GRUNT",
+      "sprite": "pt_galactic_grunt_m.png",
+      "name": "Galactic Grunt",
+      "rewards": {
+       "balls": 3
+      },
+      "team": [
+       42,
+       434
+      ],
+      "levels": [
+       48,
+       49
+      ],
+      "dialogue": {
+       "player_won": [
+        "Grunt: Ugh... The others will stop you."
+       ]
+      }
+     }
+    }
+   },
+   {
+    "text": "Galactic Grunt",
+    "action": "EVENT",
+    "condition": [
+     "sinnoh_egg_chase",
+     "not:sinnoh_egg_g5"
+    ],
+    "event": {
+     "lines": [
+      "Grunt: My Parasect has been digging all morning. It'll jump out on you!"
+     ],
+     "flag": "sinnoh_egg_g5",
+     "battle": {
+      "class": "GALACTIC_GRUNT",
+      "sprite": "pt_galactic_grunt_m.png",
+      "name": "Galactic Grunt",
+      "rewards": {
+       "balls": 3
+      },
+      "team": [
+       75,
+       47
+      ],
+      "levels": [
+       49,
+       50
+      ],
+      "dialogue": {
+       "player_won": [
+        "Grunt: Parasect, now! Out of the ground!"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "text": "Parasect",
+    "action": "EVENT",
+    "_look": "mon:47",
+    "no_tag": true,
+    "condition": [
+     "sinnoh_egg_chase",
+     "sinnoh_egg_g5",
+     "not:sinnoh_egg_parasect"
+    ],
+    "event": {
+     "world": "galar_story",
+     "wild_fixed": [
+      47,
+      50
+     ],
+     "flag": "sinnoh_egg_parasect",
+     "lines": [
+      "The ground shook... A Parasect burst out of it!"
+     ]
+    }
+   },
    {
     "text": "Mossy rock",
     "action": "EVENT",
@@ -286402,6 +286638,141 @@
      "lines": [
       "A rock covered in moss. It feels cool to the touch."
      ]
+    }
+   },
+   {
+    "text": "Galactic Grunt",
+    "action": "EVENT",
+    "condition": [
+     "sinnoh_egg_chase",
+     "not:sinnoh_egg_g3"
+    ],
+    "event": {
+     "lines": [
+      "Grunt: You again? The Champion? Don't look at me like that!"
+     ],
+     "flag": "sinnoh_egg_g3",
+     "battle": {
+      "class": "GALACTIC_GRUNT",
+      "sprite": "pt_galactic_grunt_m.png",
+      "name": "Galactic Grunt",
+      "rewards": {
+       "balls": 3
+      },
+      "team": [
+       277,
+       47
+      ],
+      "levels": [
+       49,
+       48
+      ],
+      "dialogue": {
+       "player_won": [
+        "Grunt: I knew I should've stayed home..."
+       ]
+      }
+     }
+    }
+   },
+   {
+    "text": "Graveler",
+    "action": "EVENT",
+    "_look": "mon:75",
+    "no_tag": true,
+    "condition": [
+     "sinnoh_egg_chase",
+     "not:sinnoh_egg_g1"
+    ],
+    "event": {
+     "lines": [
+      "A Graveler is sitting in the way. Its Trainer must be close by."
+     ]
+    }
+   },
+   {
+    "text": "Graveler",
+    "action": "EVENT",
+    "_look": "mon:75",
+    "no_tag": true,
+    "condition": [
+     "sinnoh_egg_chase",
+     "not:sinnoh_egg_g1"
+    ],
+    "event": {
+     "lines": [
+      "A Graveler is sitting in the way. Its Trainer must be close by."
+     ]
+    }
+   },
+   {
+    "text": "Galactic Grunt",
+    "action": "EVENT",
+    "condition": [
+     "sinnoh_egg_chase",
+     "not:sinnoh_egg_g1"
+    ],
+    "event": {
+     "lines": [
+      "Grunt: My Graveler are sitting on the path. Nobody gets through to the boss!"
+     ],
+     "flag": "sinnoh_egg_g1",
+     "battle": {
+      "class": "GALACTIC_GRUNT",
+      "sprite": "pt_galactic_grunt_m.png",
+      "name": "Galactic Grunt",
+      "rewards": {
+       "balls": 3
+      },
+      "team": [
+       186,
+       75
+      ],
+      "levels": [
+       48,
+       48
+      ],
+      "dialogue": {
+       "player_won": [
+        "Grunt: Fine, fine! Graveler, roll away..."
+       ]
+      }
+     }
+    }
+   },
+   {
+    "text": "Galactic Grunt",
+    "action": "EVENT",
+    "condition": [
+     "sinnoh_egg_chase",
+     "not:sinnoh_egg_g4"
+    ],
+    "event": {
+     "lines": [
+      "Grunt: The Egg's long gone, kid. Give up!"
+     ],
+     "flag": "sinnoh_egg_g4",
+     "battle": {
+      "class": "GALACTIC_GRUNT",
+      "sprite": "pt_galactic_grunt_m.png",
+      "name": "Galactic Grunt",
+      "rewards": {
+       "balls": 3
+      },
+      "team": [
+       454,
+       435
+      ],
+      "levels": [
+       49,
+       49
+      ],
+      "dialogue": {
+       "player_won": [
+        "Grunt: Go on, then. You'll never catch them."
+       ]
+      }
+     }
     }
    },
    {
@@ -286416,6 +286787,23 @@
    "ANTIDOTE",
    "POTION",
    "Cheryl",
+   {
+    "text": "Pokemon Ranger",
+    "action": "EVENT",
+    "condition": [
+     "beat_sinnoh_champion",
+     "not:sinnoh_egg_chase"
+    ],
+    "event": {
+     "lines": [
+      "Ranger: Oh, it's the Champion! Please, I need help!",
+      "Ranger: I was carrying a precious Egg - Manaphy's, from the sea - to a safe new home.",
+      "Ranger: Some of Team Galactic's leftovers grabbed it and ran deeper into the forest!",
+      "Ranger: They'll be heading for the Eterna side. Please get it back!"
+     ],
+     "flag": "sinnoh_egg_chase"
+    }
+   },
    "NET BALL"
   ],
   "hidden": {
