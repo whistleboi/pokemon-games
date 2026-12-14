@@ -836,7 +836,8 @@
         {"text": "Hot Springs", "door": "center", "action": "EVENT", "event": {"lines": ["You went out back to the hot springs. Ahh... Your Pokémon are fully refreshed!"], "heal": true, "place": [9, 1]}}
       ],
       "next_area": "HOENN_JAGGED_PASS",
-      "on_enter_event": null
+      "on_enter_event": null,
+      "map_fx": [{"fx": "FOG", "rooms": ["gym", "gym_2"]}]
     },
     "FORTREE_CITY_UPPER": {"area_type": "town", "route_name": "Fortree Treetops", "region": "HOENN", "has_gym": false, "trainer_encounter_rate": 0, "travel_options": [{"text": "Down to the ground", "target_area": "FORTREE_CITY"}], "explore_options": [
         {"text": "The coin game", "door": "hiddenpower", "action": "EVENT", "color": "GOLD", "flag_condition": "not got_tm104_hidden_power", "event": {"lines": ["Old woman: You've won three in a row! Here, a TM: Hidden Power. Its type depends on who uses it."], "puzzle": "coins", "puzzle_fail": ["Old woman: Ohoho! Not this time. Try again!"], "gift_item": {"TM272": 1}, "flag": "got_tm104_hidden_power"}},
@@ -1643,7 +1644,7 @@
         }
       ],
       "route_menu": [
-        {"text": "GLASS WORKSHOP", "door": "glass", "action": "SHOP", "stock": ["BLUE_FLUTE", "YELLOW_FLUTE", "RED_FLUTE", "BLACK_FLUTE", "WHITE_FLUTE"]},
+        {"text": "GLASS WORKSHOP", "door": "glass", "action": "EVENT", "event": {"world": "ash", "op": "workshop"}},
         { "text": "BATTLE TRAINER", "action": "TRAINER", "condition": "can_battle" },
         { "text": "FALLARBOR TOWN", "action": "EXIT", "target_area": "FALLARBOR_TOWN", "condition": "can_exit" },
         { "text": "ROUTE 111", "action": "EXIT", "target_area": "HOENN_ROUTE_111", "condition": "can_exit" }
@@ -1653,7 +1654,8 @@
       "horde_pool_percentages": "HOENN_ROUTE_113_HORDE_PERCENTAGES",
       "horde_rate": 0.1,
       "horde_levels": [9, 9],
-      "wild_levels": {"kinds": {"land": {"327": [[15, 15, 10.0], [16, 16, 20.0], [17, 17, 20.0], [18, 18, 10.0]], "27": [[15, 15, 10.0], [16, 16, 10.0], [17, 17, 10.0], [18, 18, 5.0]], "227": [[16, 16, 4.0], [18, 18, 1.0]]}, "dexnav": {"559": [[18, 18, 60.0]], "707": [[18, 18, 35.0]], "626": [[18, 18, 5.0]]}}}
+      "wild_levels": {"kinds": {"land": {"327": [[15, 15, 10.0], [16, 16, 20.0], [17, 17, 20.0], [18, 18, 10.0]], "27": [[15, 15, 10.0], [16, 16, 10.0], [17, 17, 10.0], [18, 18, 5.0]], "227": [[16, 16, 4.0], [18, 18, 1.0]]}, "dexnav": {"559": [[18, 18, 60.0]], "707": [[18, 18, 35.0]], "626": [[18, 18, 5.0]]}}},
+      "map_fx": [{"fx": "ASH", "floors": [0], "zone": [[19, 0, 84, 40]]}]
     },
     "HOENN_ROUTE_114": { "dexnav_pool_percentages": "HOENN_ROUTE_114_DEXNAV_PERCENTAGES",
       "area_type": "wild_route",
@@ -2537,7 +2539,8 @@
       "horde_pool_percentages": "HOENN_RUSTURF_TUNNEL_HORDE_PERCENTAGES",
       "horde_rate": 0.1,
       "horde_levels": [5, 5],
-      "wild_levels": {"kinds": {"land": {"293": [[7, 7, 20.0], [8, 8, 30.0], [9, 9, 30.0], [10, 10, 20.0]]}, "smash": {"74": [[14, 14, 50.0], [15, 15, 30.0], [16, 16, 15.0], [17, 17, 5.0]]}}}
+      "wild_levels": {"kinds": {"land": {"293": [[7, 7, 20.0], [8, 8, 30.0], [9, 9, 30.0], [10, 10, 20.0]]}, "smash": {"74": [[14, 14, 50.0], [15, 15, 30.0], [16, 16, 15.0], [17, 17, 5.0]]}}},
+      "map_fx": [{"fx": "FOG", "floors": [0]}]
     },
     "HOENN_GRANITE_CAVE": { "dexnav_pool_percentages": "HOENN_GRANITE_CAVE_DEXNAV_PERCENTAGES",
       "area_type": "dungeon",
@@ -2690,7 +2693,8 @@
         { "text": "CABLE CAR", "door": "cablecar", "action": "EXIT", "target_area": "HOENN_ROUTE_112", "condition": "can_exit" }
       ],
       "next_area": "HOENN_JAGGED_PASS",
-      "region": "HOENN"
+      "region": "HOENN",
+      "map_fx": [{"fx": "ASH", "floors": [0]}]
     },
     "HOENN_NEW_MAUVILLE": {
       "area_type": "dungeon",
@@ -2888,7 +2892,8 @@
       "horde_pool_percentages": "HOENN_SEAFLOOR_CAVERN_HORDE_PERCENTAGES",
       "horde_rate": 0.1,
       "horde_levels": [18, 18],
-      "wild_levels": {"kinds": {"surf": {"42": [[25, 25, 36.67], [30, 30, 3.99], [35, 35, 0.99]], "73": [[25, 25, 33.34], [30, 30, 20.0], [35, 35, 5.0]]}, "old": {"129": [[5, 5, 1.67], [10, 10, 63.34]], "72": [[5, 5, 23.34], [10, 10, 11.67]]}, "good": {"129": [[25, 25, 40.0], [30, 30, 20.0]], "72": [[25, 25, 23.34], [30, 30, 11.67]], "320": [[25, 25, 3.34], [30, 30, 1.67]]}, "super": {"320": [[30, 30, 43.34], [35, 35, 51.67], [40, 40, 5.01]]}, "land": {"42": [[33, 33, 20.0], [34, 34, 30.0], [35, 35, 30.0], [36, 36, 20.0]]}, "smash": {"75": [[33, 33, 50.01], [34, 34, 30.0], [35, 35, 15.0], [36, 36, 4.98]]}}}
+      "wild_levels": {"kinds": {"surf": {"42": [[25, 25, 36.67], [30, 30, 3.99], [35, 35, 0.99]], "73": [[25, 25, 33.34], [30, 30, 20.0], [35, 35, 5.0]]}, "old": {"129": [[5, 5, 1.67], [10, 10, 63.34]], "72": [[5, 5, 23.34], [10, 10, 11.67]]}, "good": {"129": [[25, 25, 40.0], [30, 30, 20.0]], "72": [[25, 25, 23.34], [30, 30, 11.67]], "320": [[25, 25, 3.34], [30, 30, 1.67]]}, "super": {"320": [[30, 30, 43.34], [35, 35, 51.67], [40, 40, 5.01]]}, "land": {"42": [[33, 33, 20.0], [34, 34, 30.0], [35, 35, 30.0], [36, 36, 20.0]]}, "smash": {"75": [[33, 33, 50.01], [34, 34, 30.0], [35, 35, 15.0], [36, 36, 4.98]]}}},
+      "map_fx": [{"fx": "FOG", "floors": [9]}]
     },
     "HOENN_CAVE_OF_ORIGIN": {
       "area_type": "dungeon",
@@ -2965,7 +2970,8 @@
       "horde_pool_percentages": "HOENN_MT_PYRE_HORDE_PERCENTAGES",
       "horde_rate": 0.1,
       "horde_levels": [15, 15],
-      "wild_levels": {"kinds": {"land": {"353": [[28, 28, 10.01], [29, 29, 15.73], [30, 30, 15.73], [31, 31, 12.85]], "355": [[28, 28, 5.72], [29, 29, 5.72], [30, 30, 5.72], [31, 31, 2.84]], "307": [[28, 28, 4.29], [29, 29, 4.29], [30, 30, 4.29], [31, 31, 4.29]], "37": [[29, 29, 4.29], [31, 31, 2.13]], "278": [[30, 30, 0.71]], "358": [[30, 30, 1.42]]}, "dexnav": {"605": [[31, 31, 60.0]], "436": [[31, 31, 35.01]], "58": [[31, 31, 5.01]]}}}
+      "wild_levels": {"kinds": {"land": {"353": [[28, 28, 10.01], [29, 29, 15.73], [30, 30, 15.73], [31, 31, 12.85]], "355": [[28, 28, 5.72], [29, 29, 5.72], [30, 30, 5.72], [31, 31, 2.84]], "307": [[28, 28, 4.29], [29, 29, 4.29], [30, 30, 4.29], [31, 31, 4.29]], "37": [[29, 29, 4.29], [31, 31, 2.13]], "278": [[30, 30, 0.71]], "358": [[30, 30, 1.42]]}, "dexnav": {"605": [[31, 31, 60.0]], "436": [[31, 31, 35.01]], "58": [[31, 31, 5.01]]}}},
+      "map_fx": [{"fx": "FOG", "floors": [1]}]
     },
     "HOENN_VICTORY_ROAD": {
       "area_type": "dungeon",
@@ -3101,8 +3107,8 @@
         "HOENN_SOUTHERN_ISLAND": {"area_type": "dungeon", "route_name": "Southern Island", "region": "HOENN", "battle_type": "field", "min_rounds": 0, "trainer_pool": [{"name": "Team Magma Grunt", "spot_name": "Team Grunt (Southern Island)", "class": "ROCKET", "sprite": "magma_grunt.png", "team": [323, 109], "levels": [31, 29], "rewards": {"balls": 3}, "villain": "grunt", "team_by_version": {"OMEGA_RUBY": [323, 109], "ALPHA_SAPPHIRE": [319, 88]}}], "route_menu": [
         {"text": "Sailor", "action": "EVENT", "event": {"lines": ["Sailor: Ready to head back? Off we go to Slateport!"], "travel": "SLATEPORT_CITY"}},
 {"text": "SEEK THE EON POKEMON", "action": "BOSS", "condition": "not:southern_island_eon_caught", "boss": {"legend": "other_eon", "id": 380, "level": 30, "name": "Latias", "victory_flag": "southern_island_eon_caught"}}], "next_area": "SLATEPORT_CITY"},
-        "HOENN_MARINE_CAVE": {"area_type": "dungeon", "route_name": "Marine Cave", "region": "HOENN", "battle_type": "cave", "min_rounds": 0, "trainer_pool": [], "route_menu": [{"text": "SEEK KYOGRE", "action": "BOSS", "not_on_map": true, "condition": "not:counterpart_legend_caught", "boss": {"id": 382, "name": "Kyogre", "victory_flag": "counterpart_legend_caught", "lines": ["The cave trembles... Kyogre awakens!"]}}, {"text": "ROUTE 127", "action": "EXIT", "target": "HOENN_ROUTE_127", "condition": "can_exit"}], "next_area": "HOENN_ROUTE_127"},
-        "HOENN_TERRA_CAVE": {"area_type": "dungeon", "route_name": "Terra Cave", "region": "HOENN", "battle_type": "cave", "min_rounds": 0, "trainer_pool": [], "route_menu": [{"text": "SEEK GROUDON", "action": "BOSS", "not_on_map": true, "condition": "not:counterpart_legend_caught", "boss": {"id": 383, "name": "Groudon", "victory_flag": "counterpart_legend_caught", "lines": ["The cave trembles... Groudon awakens!"]}}, {"text": "ROUTE 114", "action": "EXIT", "target": "HOENN_ROUTE_114", "condition": "can_exit"}], "next_area": "HOENN_ROUTE_114"},
+        "HOENN_MARINE_CAVE": {"area_type": "dungeon", "route_name": "Marine Cave", "region": "HOENN", "battle_type": "cave", "min_rounds": 0, "trainer_pool": [], "route_menu": [{"text": "SEEK KYOGRE", "action": "BOSS", "not_on_map": true, "condition": "not:counterpart_legend_caught", "boss": {"id": 382, "name": "Kyogre", "victory_flag": "counterpart_legend_caught", "lines": ["The cave trembles... Kyogre awakens!"]}}, {"text": "ROUTE 127", "action": "EXIT", "target": "HOENN_ROUTE_127", "condition": "can_exit"}], "next_area": "HOENN_ROUTE_127", "map_fx": [{"fx": "FOG", "floors": [1]}]},
+        "HOENN_TERRA_CAVE": {"area_type": "dungeon", "route_name": "Terra Cave", "region": "HOENN", "battle_type": "cave", "min_rounds": 0, "trainer_pool": [], "route_menu": [{"text": "SEEK GROUDON", "action": "BOSS", "not_on_map": true, "condition": "not:counterpart_legend_caught", "boss": {"id": 383, "name": "Groudon", "victory_flag": "counterpart_legend_caught", "lines": ["The cave trembles... Groudon awakens!"]}}, {"text": "ROUTE 114", "action": "EXIT", "target": "HOENN_ROUTE_114", "condition": "can_exit"}], "next_area": "HOENN_ROUTE_114", "map_fx": [{"fx": "FOG", "floors": [1]}]},
         "HOENN_CRESCENT_ISLE": {"area_type": "dungeon", "route_name": "Crescent Isle", "region": "HOENN", "battle_type": "cave", "min_rounds": 0, "trainer_pool": [], "route_menu": [{"text": "SEEK CRESSELIA", "condition": "mirage_here_mirage_cresselia", "action": "BOSS", "flag_condition": "not mirage_cresselia", "boss": {"id": 488, "level": 50, "name": "Cresselia", "victory_flag": "mirage_cresselia", "lines": ["A powerful presence fills the air... Cresselia appears!"]}}, {"text": "SOAR AWAY", "action": "EVENT", "event": {"lines": ["{eon} is ready to fly!"], "travel": "HOENN_SOARING_IN_THE_SKY"}}, {"text": "HIDDEN ITEM", "action": "EVENT", "found": true, "condition": "mirage_daily_ready", "event": {"lines": ["Something was hidden in the sand..."], "gift_daily": "crescent"}}], "next_area": "HOENN_SOARING_IN_THE_SKY"},
         "HOENN_FABLED_CAVE": {"area_type": "dungeon", "route_name": "Fabled Cave", "region": "HOENN", "battle_type": "cave", "min_rounds": 0, "trainer_pool": [], "route_menu": [{"text": "SEEK RESHIRAM", "condition": "mirage_here_mirage_reshiram", "action": "BOSS", "flag_condition": "not mirage_reshiram", "boss": {"id": 643, "level": 50, "name": "Reshiram", "victory_flag": "mirage_reshiram", "lines": ["A powerful presence fills the air... Reshiram appears!"]}}, {"text": "SEEK ZEKROM", "condition": "mirage_here_mirage_zekrom", "action": "BOSS", "flag_condition": "not mirage_zekrom", "boss": {"id": 644, "name": "Zekrom", "victory_flag": "mirage_zekrom", "lines": ["A powerful presence fills the air... Zekrom appears!"]}}, {"text": "SOAR AWAY", "action": "EVENT", "event": {"lines": ["{eon} is ready to fly!"], "travel": "HOENN_SOARING_IN_THE_SKY"}}], "next_area": "HOENN_SOARING_IN_THE_SKY"},
         "HOENN_GNARLED_DEN": {"area_type": "dungeon", "route_name": "Gnarled Den", "region": "HOENN", "battle_type": "cave", "min_rounds": 0, "trainer_pool": [], "route_menu": [{"text": "SEEK KYUREM", "condition": "mirage_here_mirage_kyurem", "action": "BOSS", "flag_condition": "not mirage_kyurem", "boss": {"id": 646, "level": 50, "name": "Kyurem", "victory_flag": "mirage_kyurem", "lines": ["A powerful presence fills the air... Kyurem appears!"]}}, {"text": "SOAR AWAY", "action": "EVENT", "event": {"lines": ["{eon} is ready to fly!"], "travel": "HOENN_SOARING_IN_THE_SKY"}}], "next_area": "HOENN_SOARING_IN_THE_SKY"},

@@ -7,6 +7,7 @@
 #   3. the Elite Four and Steven, room by room
 #   4. after the title: the League rematch (ORAS's rematch teams; ORAS has no Gym Leader rematches)
 #   4b. G3 (12-13): trainers' own moves / held items / levels, ORAS's rematch teams, Match Call, Emerald's Leader rematches
+#   4c. G5 (12-13): Emerald's ash and fog, the Soot Sack and the Glass Workshop's flutes for ash
 #   5. Emerald's own music (assets/audio/music/hoenn, kanto_handoff/hoenn_rom_tools/hmusic.py; Dev Map clean-hoenn-music):
 #      each place's theme, its rooms', the battles
 #        bash dev/checks/run.sh hoenn_played
@@ -329,6 +330,52 @@ for _n in range(2):
     check(_f and _f[2] == _rr["tiers"][_n]["team"] and story.story_flags.get(f"leader_rematch_won_RUSTBORO_CITY_{_n}"),
           f"Roxanne's rematch {_n + 1}: Emerald's team {_rr['tiers'][_n]['team']} fought and beaten ({_f})")
     g.gym_room_return = None
+
+print("\n4c) G5: Emerald's ash and fog (its map headers); the Soot Sack and the Glass Workshop's flutes for ash")
+from src.world import weather_fx as _wfx, ash as _ash
+from src.dungeon import core as _core5
+from src.states.overworld.common import _run_story_event as _rse5
+g.weather_fx = True
+check(_wfx.map_fx(g, "HOENN_ROUTE_113", floor=0, pos=(40, 6)) == "ASH" and _wfx.map_fx(g, "HOENN_ROUTE_113", floor=0, pos=(5, 6)) is None
+      and _wfx.map_fx(g, "HOENN_MT_CHIMNEY", floor=0, pos=(3, 3)) == "ASH",
+      "ash falls on Route 113 between x 19 and 84 (its script's stretch) and on Mt. Chimney")
+check(_wfx.map_fx(g, "LAVARIDGE_TOWN", room="gym") == "FOG" and _wfx.map_fx(g, "LAVARIDGE_TOWN") is None
+      and _wfx.map_fx(g, "HOENN_MT_PYRE", floor=1) == "FOG" and _wfx.map_fx(g, "HOENN_MT_PYRE", floor=0) is None
+      and _wfx.map_fx(g, "HOENN_SEAFLOOR_CAVERN", floor=9) == "FOG" and _wfx.map_fx(g, "HOENN_RUSTURF_TUNNEL", floor=0) == "FOG",
+      "fog in Lavaridge Gym's steam, on Mt. Pyre's summit, in Seafloor Cavern's last chamber and Rusturf Tunnel (not outside them)")
+_drawn5 = {}
+for _fx5 in ("ASH", "FOG"):
+    _s5 = pygame.Surface((240, 160), pygame.SRCALPHA)
+    _wfx.draw_fx(_s5, _s5.get_rect(), _fx5, 1000)
+    _drawn5[_fx5] = len({tuple(_s5.get_at((x, y))) for x in range(0, 240, 6) for y in range(0, 160, 6)})
+check(all(n >= 2 for n in _drawn5.values()) and _s5.get_at((0, 0))[3] > 0,
+      f"both drawn over the map: a grey cast with falling flakes, a pale drifting mist (colours seen {_drawn5})")
+g.weather_fx = False
+story.inventory.pop("SOOT_SACK", None)
+story.story_flags.pop("soot_ash", None)
+r5 = route("HOENN_ROUTE_113", "FALLARBOR_TOWN")
+_ev5 = next(o for o in _area["HOENN_ROUTE_113"]["route_menu"] if isinstance(o, dict) and o.get("text") == "GLASS WORKSHOP")["event"]
+_said5 = []
+_rse5(r5, _ev5, lambda c: True, lambda ls: _said5.extend(ls))
+check(story.inventory.get("SOOT_SACK") and any("SOOT SACK" in l for l in _said5), f"the Glass Workshop's owner gives the Soot Sack ({_said5[2:3]})")
+_g5 = [(x, y) for y in range(r5.run.floor.h) for x in range(19, min(85, r5.run.floor.w))
+       if r5.run.floor.tile(x, y) == _core5.GRASS and r5.run.floor.walkable(x, y)]
+_out5 = [(x, y) for y in range(r5.run.floor.h) for x in range(0, 19) if r5.run.floor.tile(x, y) == _core5.GRASS]
+for _t in _g5[:3] + _g5[:1] + _out5[:2]:
+    r5.run.player = _t
+    _ash.on_step(r5)
+check(len(_g5) >= 3 and _ash.ash(story) == 3, f"walking the ash-covered grass fills it: 1 ash a patch, each once a visit, none outside the ash ({_ash.ash(story)})")
+story.story_flags["soot_ash"] = 260
+_rse5(r5, _ev5, lambda c: True, lambda ls: None)
+_cs5 = g.current_state
+_ok5 = type(_cs5).__name__ == "AshShopState"
+if _ok5:
+    _cs5.buy(_cs5.list[0]); _m1 = _cs5.message
+    _cs5.buy(_cs5.list[1]); _m2 = _cs5.message
+check(_ok5 and story.inventory.get("BLUE_FLUTE") and _ash.ash(story) == 10 and "need" in _m2.lower(),
+      f"...then his flutes for ash: a Blue Flute for 250; a Yellow (500) waits for more ({_m1} / {_m2})")
+g.change_state(r5)
+story.inventory.pop("BLUE_FLUTE", None)
 
 print("\n5) Emerald's own music (assets/audio/music/hoenn, hoenn_rom_tools/hmusic.py): each place's theme, its rooms', the battles")
 _mt = json.load(open("assets/audio/music/hoenn/music.json", encoding="utf-8"))

@@ -4,7 +4,11 @@ In Yellow you turn round to Pikachu walking behind you and press A: it answers w
 feels. Here: face Pikachu (or tap it) and press the action key, on a walked town or route. How it feels comes from its
 friendship, as Yellow's does, and from how it is (asleep, poisoned, hurt), which comes first. Words are our own.
 
-mood(mon) -> one of MOODS; lines(mon) -> what you see."""
+Its face shows in a box above the words, one per mood (G7b, Jordan's card: "Faces + mood"): Pikachu's portraits from
+Pokemon Mystery Dungeon (Chunsoft's, via the PMD Sprite Repository), assets/graphics/dungeon/pmd/pika_faces/<mood>.png.
+
+mood(mon) -> one of MOODS; lines(mon) -> what you see; speak(state, mon) says it with the face; draw_face(state, screen)."""
+import os
 
 MOODS = ("fainted", "asleep", "hurt", "status", "angry", "wary", "content", "happy", "adoring")
 
@@ -52,6 +56,64 @@ def mood(mon):
 def lines(mon):
     m = mood(mon)
     return list(LINES.get(m) or ["Pikachu: Pika?"])
+
+
+FACE_DIR = os.path.join("assets", "graphics", "dungeon", "pmd", "pika_faces")
+FACE_PX = 80   # (the 40-pixel portrait at 2x: whole pixels, crisp)
+_faces = {}
+
+
+def face(m):
+    """The face picture for a mood (a pygame Surface), or None."""
+    if m not in _faces:
+        try:
+            import pygame
+            img = pygame.image.load(os.path.join(FACE_DIR, f"{m}.png")).convert_alpha()
+            _faces[m] = pygame.transform.scale(img, (FACE_PX, FACE_PX))
+        except Exception:
+            _faces[m] = None
+    return _faces[m]
+
+
+def speak(state, mon):
+    """Pikachu answers: its words, and its face over them till the words are closed."""
+    if hasattr(state, "run"):
+        state.say(lines(mon))
+    else:
+        state.show_message(lines(mon))
+    box = _box(state)
+    state._pika_face = (mood(mon), _mark(box)) if box is not None else None
+
+
+def _mark(box):
+    """Which message this is: the box (a town makes one per message) and its closing callback (a route reuses its box)."""
+    return (id(box), id(getattr(box, "callback", None)))
+
+
+def _box(state):
+    box = getattr(state, "npc_dialogue", None) if not hasattr(state, "run") else getattr(state, "dialogue_box", None)
+    if box is None or not getattr(box, "visible", True) or (not hasattr(state, "run") and not getattr(state, "npc_active", False)):
+        return None
+    return box
+
+
+def draw_face(state, screen):
+    """The face box above the words' top-left corner, while Pikachu's words show (then it's gone)."""
+    held = getattr(state, "_pika_face", None)
+    if not held:
+        return
+    box = _box(state)
+    if box is None or _mark(box) != held[1]:   # (its words are closed, or something else is being said now)
+        state._pika_face = None
+        return
+    img = face(held[0])
+    if img is None:
+        return
+    import pygame
+    from src.ui import theme
+    r = pygame.Rect(box.rect.left + 12, box.rect.top - FACE_PX - 18, FACE_PX + 12, FACE_PX + 12)
+    theme.draw_panel(screen, r, radius=10, tab=False)
+    screen.blit(img, (r.left + 6, r.top + 6))
 
 
 def at(state, tile):

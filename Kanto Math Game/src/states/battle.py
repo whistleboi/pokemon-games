@@ -2985,6 +2985,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
     def exit_battle(self, lost=False):
         from src.pokemon import pokerus as _pkrs   # (after any battle: Pokerus may pass to a party neighbour - 12-13)
         _pkrs.spread(self.game)
+        __import__("src.pokemon.field_abilities", fromlist=["after_battle"]).after_battle(self.game)   # (Pickup / Honey Gather, 12-13)
         if not self.is_trainer_battle:   # (a wild one beaten or lost: a Funfest Mission's count, 12-13)
             __import__("src.world.funfest", fromlist=["battle_over"]).battle_over(self, "won" if self.player_won and not lost else "lost")
             __import__("src.world.dexnav", fromlist=["ended"]).ended(self.game, self.opponent_pokemon, "won" if self.player_won and not lost else "lost")
@@ -4284,6 +4285,9 @@ class WildBattleState(TrainerBattleState):
         self.catch_phase = "DECISION"
         self.phase = "MESSAGE"
         lines = [self.BREAK_FREE[min(shakes, 3)]]
+        _fetch = __import__("src.pokemon.field_abilities", fromlist=["ball_fetch"]).ball_fetch(self)   # (Ball Fetch, 12-13)
+        if _fetch:
+            lines.append(_fetch)
         story = self.game.story_manager
         if getattr(self, "_mid_battle_throw", False) and self.opponent_hp > 0:
             self._mid_battle_throw = False

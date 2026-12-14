@@ -2368,6 +2368,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             from src.world import meals as _meals   # (an Encounter Power meal: its type turns up more; Paldea, 12-07)
             mon = _meals.pick(self.game, lambda: self._wild_for_pool(rng))
             from src.pokemon import variants as _variants   # (its born form on the map too: an East Sea Shellos, 12-12)
+            from src.pokemon import field_abilities as _fab   # (the lead's Intimidate / Keen Eye: fewer weak ones about, 12-13)
+            if mon is not None and _fab.scared_off(self.game, mon, rng):
+                return None
             return _variants.for_new(self.game, mon, self.area_key) if mon is not None else None
         finally:
             if keep is not None:
@@ -2405,7 +2408,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             pool = _swarms.adjust(self.game, pool, self.area_key, "surf")
         if not pool:
             return None
-        pid = int(Utils.weighted_random_choice(pool))
+        pid = int(__import__("src.pokemon.field_abilities", fromlist=["pick"]).pick(self.game, pool))   # (the lead's Static / Magnet Pull and the like, 12-13)
         fetch_area = self.area_data
         _fw = (self.area_data.get("floor_alt_forms") or {}).get(str(core.CURRENT_FLOOR))
         if _fw:   # (a floor's own forms: each Tanoby chamber's Unown letters, FireRed's - Jordan 12-13)
@@ -2963,13 +2966,15 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             if getattr(self, "safari", None) and self.safari["steps"] > 0:
                 self.safari["steps"] -= 1
             from src.world import funfest as _ff
-            self.run.pp_encounter = _ff.encounter_mult(self.game.story_manager)   # (an Encounter Pass Power)
+            from src.pokemon import field_abilities as _fab   # (and the lead's Stench / Arena Trap and the like, 12-13)
+            self.run.pp_encounter = _ff.encounter_mult(self.game.story_manager) * _fab.rate_mult(self.game, self.area_key)   # (an Encounter Pass Power)
             _ff.on_step(self)   # (a Funfest Mission: its sparkles, its people, its timer - Black 2, 12-13)
             if self._step_limit():   # (a place you can only stay so long in: B2W2's Abyssal Ruins, 11-29)
                 return
             from src.world import poke_radar as _radar
             if _radar.on_step(self):   # (into a shaking patch: a wild Pokemon jumps out; Platinum's Poke Radar, 11-19)
                 return
+            __import__("src.world.ash", fromlist=["on_step"]).on_step(self)   # (Route 113's ash into the Soot Sack: Hoenn G5)
             from src.world import dexnav as _dexnav
             if _dexnav.on_step(self):   # (onto a hidden Pokemon's spot: ORAS's DexNav, Hoenn; 11-19)
                 return
@@ -4344,7 +4349,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 _f8 = __import__("src.world.third_cam", fromlist=["face8"]).face8(self)
                 _pk = __import__("src.world.pika_talk", fromlist=["at"]).at(self, (self.run.player[0] + _f8[0], self.run.player[1] + _f8[1]))
                 if _pk is not None:   # (Yellow: turn round to the rowdy Pikachu and it shows how it feels; Kanto G7)
-                    self.say(__import__("src.world.pika_talk", fromlist=["lines"]).lines(_pk))
+                    __import__("src.world.pika_talk", fromlist=["speak"]).speak(self, _pk)
                     return
                 _cw = self._companion_at((self.run.player[0] + _f8[0], self.run.player[1] + _f8[1]))
                 if _cw:
@@ -4395,7 +4400,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             elif abs(tx - px) + abs(ty - py) == 1 and __import__("src.world.pika_talk", fromlist=["at"]).at(self, (tx, ty)) is not None:
                 self.walk_goal = None   # (a tap on the rowdy Pikachu beside you: turn to it and it answers - Yellow, Kanto G7)
                 self.facing = (tx - px, ty - py)
-                self.say(__import__("src.world.pika_talk", fromlist=["lines"]).lines(__import__("src.world.pika_talk", fromlist=["at"]).at(self, (tx, ty))))
+                __import__("src.world.pika_talk", fromlist=["speak"]).speak(self, __import__("src.world.pika_talk", fromlist=["at"]).at(self, (tx, ty)))
             elif abs(tx - px) + abs(ty - py) == 1:
                 self.walk_goal = None
                 self.step(tx - px, ty - py)
@@ -6360,6 +6365,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         from src.world import weather_fx
         lay = (self.recipe.get("layout") or []) if isinstance(getattr(self, "recipe", None), dict) else []
         i = getattr(self.run, "index", 0)
+        _fx = weather_fx.map_fx(self.game, self.area_key, floor=i, pos=tuple(self.run.player))   # (the place's own: Emerald's ash, fog - G5)
+        if _fx:
+            weather_fx.draw_fx(screen, view, _fx)
         if i < len(lay) and isinstance(lay[i], dict) and lay[i].get("indoors"):
             return
         try:   # (where you stand, for a weather over only part of the route: seasons.in_weather_zone, 12-13)
@@ -6951,6 +6959,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             theme.shadow_text(screen, "!", fonts["button"], bubble.centerx, bubble.centery, color=(220, 60, 50), align="center")
         if self.dialogue_box.visible:
             self.dialogue_box.draw(screen)
+        if getattr(self, "_pika_face", None):   # (Yellow's Pikachu: its face over its words, gone with them - src/world/pika_talk.py)
+            __import__("src.world.pika_talk", fromlist=["draw_face"]).draw_face(self, screen)
         for b in self.hud_buttons:
             b.draw(screen)
 
