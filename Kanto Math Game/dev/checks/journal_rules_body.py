@@ -21,6 +21,7 @@ prog = g.loader.area_data["STORY_PROGRESSION"]
 missions = {m["id"]: m for m in g.loader.area_data["JOURNAL_MISSIONS"]}
 tms = json.load(open("assets/data/tms.json", encoding="utf-8"))
 _tmaps = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_bymove = {d.get("move"): k for k, d in tms.items()}   # (a shelf's "TM:MOVE" -> its TM key, Hoenn G2 12-13)
 regions = [r for r in book if not r.startswith("_")]
 moves = json.load(open("assets/data/moves.json", encoding="utf-8"))
 
@@ -121,7 +122,8 @@ for r in regions:
     given = [x for t in given for x in (t if isinstance(t, list) else [t])]
     check(all(k in tms for k in given) and len(given) == len(set(given)), f"{r}: Feat TMs are real and none is given twice")
     _rk = [k for k, a in prog.items() if isinstance(a, dict) and str(a.get("region", "KANTO")).upper() == r]   # (11-29: every
-    _on = set(re.findall(r"TM\d{3}", json.dumps([prog[k] for k in _rk]) + json.dumps([_tmaps[k] for k in _rk if k in _tmaps])))   # region,
+    _txt = json.dumps([prog[k] for k in _rk]) + json.dumps([_tmaps[k] for k in _rk if k in _tmaps])   # region,
+    _on = set(re.findall(r"TM\d{3}", _txt)) | {_bymove[m] for m in re.findall(r"\"TM:([A-Z0-9-]+)\"", _txt) if m in _bymove}   # ("TM:MOVE" shelves, Hoenn G2)
     check(not (set(given) & _on), f"{r}: no Feat TM is also on its own maps / people ({sorted(set(given) & _on)})")   # Kalos's first)
     weaker = []   # (J8, Jordan 11-24: each tier pays a move at least as strong as the tier before; multi-hit moves x3)
     for f in fl:
