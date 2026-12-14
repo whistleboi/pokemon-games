@@ -980,3 +980,77 @@ def intro_lines(game, fac):
                 f"Win your {nth} tournament in a row and Dome Ace Tucker will be waiting for you in its final.",
                 "Your team will be healed before every round. Here's your first opponent!"]
     return [f"{w} win{'s' if w != 1 else ''} in a row. Your team has been healed. On to {fr.ROUND_NAMES[w % fr.ROUNDS_DOME]}!"]
+
+
+# ---------------------------------------------------------------- the Battle Pike's rooms (Hoenn G8b, 12-14)
+# Emerald's rules (src/world/frontier_rules.py, the Pike part): seven rooms a pass, three paths before each, eight events;
+# the streak counts passes; Lucy in the last room after 2 passes in a row (Silver), then 10 (Gold).
+RULE_WORDS["pike"] = ("In the Battle Pike, a pass is seven rooms - choose one of three paths before each. A room may hold a "
+                      "battle, a wild Pokemon, someone who heals you... or something worse. Your Pokemon are not healed "
+                      "between rooms. You enter your first three.")
+_goal_before_pike, _brain_before_pike, _next_before_pike = goal, brain_next, next_trainer
+_after_before_pike, _problem_before_pike, _intro_before_pike = after_battle, rule_problem, intro_lines
+
+
+def _is_pike(fac):
+    return RULE_OF.get(fac, fac) == "pike" and fac not in TENTS
+
+
+def goal(game, fac):
+    if _is_pike(fac):
+        from src.world import frontier_rules as fr
+        return fr.PIKE_AGAIN if _flags(game).get(f"frontier_{fac}_silver") else fr.PIKE_FIRST
+    return _goal_before_pike(game, fac)
+
+
+def brain_next(game, fac):
+    if _is_pike(fac):   # (Lucy: the last room of the pass after enough passes in a row)
+        from src.world import frontier_rules as fr
+        return wins(game, fac) >= goal(game, fac) and fr.pike_room(game, fac) == fr.PIKE_ROOMS - 1
+    return _brain_before_pike(game, fac)
+
+
+def rule_problem(game, fac):
+    if _is_pike(fac):
+        from src.world import frontier_rules as fr
+        if len(fr.dome_team(game)) < 3:
+            return ["The Battle Pike takes three Pokemon - you enter your first three. Bring three, then come back."]
+        if all(p.current_hp <= 0 for p in fr.three(game)):
+            return ["Your Pokemon can't battle. Your challenge is over."]
+        return None
+    return _problem_before_pike(game, fac)
+
+
+def next_trainer(game, fac):
+    if _is_pike(fac):
+        from src.world import frontier_rules as fr
+        return fr.pike_trainer(game, fac, "brain" if brain_next(game, fac) else "single")
+    return _next_before_pike(game, fac)
+
+
+def after_battle(game, fac, won):
+    if not _is_pike(fac):
+        return _after_before_pike(game, fac, won)
+    from src.world import frontier_rules as fr
+    brain = brain_next(game, fac)
+    lines = fr.pike_after(game, fac, won)
+    if lines is not None:
+        return lines
+    out = list(_after_before_pike(game, fac, won) or [])   # (Lucy beaten: the Symbol; lost: the streak over)
+    _flags(game)[f"frontier_{fac}_room"] = 0
+    _flags(game).pop(f"frontier_{fac}_on", None)
+    if not won:
+        import re as _re
+        out = [_re.sub(r" win(s?)\b", lambda m: " passes" if m.group(1) else " pass", l) if l.startswith("Your streak ended") else l for l in out]
+    return [l for l in out if not l.startswith("Next time it's")] + (
+        ["Next time, Lucy waits after ten passes in a row - with her real team."] if won and brain and _flags(game).get(f"frontier_{fac}_gold") is None else [])
+
+
+def intro_lines(game, fac):
+    if not _is_pike(fac):
+        return _intro_before_pike(game, fac)
+    from src.world import frontier_rules as fr
+    if wins(game, fac) == 0 and fr.pike_room(game, fac) == 0:
+        return ["Welcome to the Battle Pike!", RULE_WORDS["pike"],
+                f"Make it through {goal(game, fac)} passes in a row and the Pike Queen will be waiting for you."]
+    return []

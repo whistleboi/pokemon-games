@@ -329,6 +329,89 @@ check(_R.style(g, ["EXPLOSION", "TACKLE"]) == "Willing to risk total disaster at
 story.player_team = [mk(254), mk(260)]
 check(_fr.rule_problem(g, "dome") and "three" in _fr.rule_problem(g, "dome")[0], "two Pokemon can't enter: the Dome takes three")
 story.player_team = _own_team
+print("7) the Battle Pike (Hoenn G8b): three paths, eight events, no healing between rooms, Lucy after two passes")
+_rd.seed(4)
+for _k in [k for k in story.story_flags if k.startswith("frontier_")]:
+    story.story_flags.pop(_k)
+story.player_team = [mk(254), mk(260), mk(257), mk(25)]
+for _p in story.player_team:
+    _p.level = 60; _p.current_hp = _p.get_max_hp()
+st = open_map("HOENN_BATTLE_FRONTIER", "HOENN_SS_TIDAL")
+figs = []
+for i in range(1, 12):
+    while len(st.run.floors) <= i:
+        st.run.enter_floor(len(st.run.floors))
+    st.run.enter_floor(i); frames(1)
+    figs = [m for m in st.run.floor.movers if getattr(m, "kind", "") == "figure" and (m.payload or {}).get("facility") == "pike"]
+    if figs:
+        break
+check(bool(figs), "the Pike's attendant stands in its lobby")
+_doors = []
+_pd0 = _R.pike_doors
+_R.pike_doors = lambda game, rng=_rd: (_doors.append(_pd0(game, rng)) or ([ "single", "none", "wild"], 0, _R.PIKE_HINTS[1][0]))
+_said = []
+def _walk_in(pick):
+    st = g.current_state
+    st._get_route_callback(figs[0].payload)()
+    rows = None
+    for _ in range(40):
+        cur = g.current_state
+        if getattr(cur, "dialogue_box", None) is not None and cur.dialogue_box.visible:
+            _said.extend(cur.dialogue_box.text_lines or [])
+        if isinstance(cur, _PLS):
+            rows = [c[0] for c in cur.choices]; cur.pick(pick)
+            pick = None
+            continue
+        if isinstance(cur, (_TIS,)) or type(cur).__name__ == "WildBattleState":
+            return rows, cur
+        tap(cur); frames(1)
+        if rows is not None and not isinstance(g.current_state, _PLS) and not getattr(g.current_state, "dialogue_box", None):
+            break
+    return rows, g.current_state
+_rows, cur = _walk_in(1)   # (the middle path: nobody there)
+check(_rows == ["The left path", "The middle path", "The right path"] and _R.pike_room(g, "pike") == 1
+      and any("Welcome to the Battle Pike" in l for l in _said),
+      f"three paths; the middle one empty: on to room 2 ({_rows}, room {_R.pike_room(g, 'pike')})")
+_hp = [p.current_hp for p in _R.three(g)]
+_rows, cur = _walk_in(0)   # (the left path: a Trainer)
+b = cur.next_state if isinstance(cur, _TIS) else None
+check(b is not None and b.battle_options.get("team_only") == [0, 1, 2] and b.battle_options.get("no_bag") and len(story.player_team) == 3,
+      f"the left path: a Trainer, your first three only ({getattr(b, 'battle_options', None)})")
+if b is not None:
+    story.player_team[0].current_hp = 1
+    b.player_won = True; b.exit_battle(); frames(1); _play(g.current_state, 300)
+check(len(story.player_team) == 4 and story.player_team[0].current_hp == 1 and _R.pike_room(g, "pike") == 2,
+      f"after it: your team back, not healed, room 3 next ({story.player_team[0].current_hp}, room {_R.pike_room(g, 'pike')})")
+_rows, cur = _walk_in(2)   # (the right path: a wild Pokemon)
+check(type(cur).__name__ == "WildBattleState" and cur.no_catch and cur.battle_options.get("no_bag") and len(story.player_team) == 3
+      and _R.pike_room(g, "pike") == 3 and cur.opponent_pokemon.id in (336, 350, 356),
+      f"the right path: a wild Pokemon you can't catch, the room already counted ({type(cur).__name__}, {getattr(cur, 'opponent_pokemon', None) and cur.opponent_pokemon.display_name})")
+if type(cur).__name__ == "WildBattleState":
+    cur.on_flee_complete(); frames(1)
+check(len(story.player_team) == 4, "ran away: your whole team back")
+_R.pike_doors = _pd0
+_pd = [_R.pike_doors(g) for _ in range(40)]
+check(all(len(d[0]) == 3 and d[0][d[1]] in dict(_R.PIKE_HINTS)[d[2]] and all(e not in dict(_R.PIKE_HINTS)[d[2]] for j, e in enumerate(d[0]) if j != d[1]) for d in _pd),
+      "the lady's hint fits her path, and the other two can't be either of its events")
+for p in _R.three(g):
+    p.heal_full()
+check(not any(_R.pike_doors(g)[0].count(k) for _ in range(30) for k in ("heal_some", "heal_all")),
+      "no healing rooms when your three are all fully healed")
+_st = _R.pike_status(g, "pike")
+check(sum(1 for p in _R.three(g) if p.status) <= 1 and _st[0].startswith("Gentleman:"),
+      f"the Gentleman's Timid Pokemon: a status on one of your three in the first passes ({_st})")
+for _r in range(_R.PIKE_ROOMS * 2 + 3):   # (from room 4 of the 1st pass to the last room of the 3rd)
+    story.story_flags["frontier_pike_pending"] = "single"
+    _fr.after_battle(g, "pike", True)
+_ti = _fr.next_trainer(g, "pike")
+check(_fr.wins(g, "pike") == 2 and _fr.brain_next(g, "pike") and _ti["name"] == "Pike Queen Lucy" and _ti["team"] == [336, 213, 350]
+      and _ti["held"] == ["QUICK_CLAW", "CHESTO_BERRY", "LEFTOVERS"] and _ti["team_moves"][1] == ["TOXIC", "SANDSTORM", "PROTECT", "REST"],
+      f"two passes in a row: Lucy in the last room, her Emerald team ({_ti['name']}, {_ti['team']})")
+story.story_flags["frontier_pike_pending"] = "brain"
+_won = _fr.after_battle(g, "pike", True)
+check(story.story_flags.get("frontier_pike_silver") and _fr.goal(g, "pike") == 10 and _R.pike_room(g, "pike") == 0 and _fr.wins(g, "pike") == 0,
+      f"Lucy beaten: the Silver Luck Symbol, ten passes for the Gold ({_won})")
+story.player_team = _own_team
 print(f"##### {len(fails)} failures")
 for m in fails:
     print("   FAIL " + m)

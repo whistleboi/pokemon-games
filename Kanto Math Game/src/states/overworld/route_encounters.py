@@ -851,6 +851,13 @@ class RouteEncounters:
                     self._factory_asked = False
             if frontier_rules.counter(self, self.game, fac, _on):
                 return
+        if frontier._is_pike(fac):   # (the Battle Pike: three paths, a room's event; no healing in between - frontier_rules.py)
+            from src.world import frontier_rules
+            say = self.say if hasattr(self, "say") else self.show_dialogue
+            fight = lambda info: (self.hide_menu_buttons(), self.trigger_trainer_battle(info=info, frontier=fac))
+            room = lambda: frontier_rules.pike_counter(self, self.game, fac, fight, lambda mon: frontier_rules.pike_wild_battle(self, fac, mon))
+            intro = frontier.intro_lines(self.game, fac)
+            return say(intro, room) if intro else room()
         frontier.heal(self.game)
         info = frontier.next_trainer(self.game, fac)
 
