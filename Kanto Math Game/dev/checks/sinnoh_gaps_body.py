@@ -537,5 +537,104 @@ check(getattr(_t, "room", None) == "observatory" and _said and _said[-1][0] == "
       f"...walk into one and you see today's marsh ({_said[-1][:3] if _said else None})")
 
 
+# ---- 12-13 G3 part 2: Platinum's second Mart counter (the town's specialty Balls, pokeplatinum PokeMartSpecialties)
+_TMJ = __import__("json").load(open("assets/data/town_maps.json", encoding="utf-8"))
+_spec = {"JUBILIFE_CITY": ["HEAL_BALL"], "PASTORIA_CITY": ["NEST_BALL", "DUSK_BALL", "QUICK_BALL"], "SUNYSHORE_CITY": ["LUXURY_BALL"]}
+_got = {}
+for _k in _spec:
+    _ppl = _TMJ[_k]["rooms"]["mart"]["people"]
+    _got[_k] = next((p["event"]["stock"] for p in _ppl if isinstance(p, dict) and p.get("text") == "Clerk"), None)
+_lg = next((p["event"]["stock"] for p in _TMJ["SINNOH_POKEMON_LEAGUE"]["rooms"]["center"]["people"] if isinstance(p, dict) and p.get("text") == "Clerk"), [])
+check(_got == _spec and len(_lg) == 8, f"Marts: a second clerk sells the town's own Balls, as Platinum ({_got}, League {len(_lg)})")
+def _shop_from(area, came, room, who):
+    t = town(area, came)
+    t._go(room, None)
+    spot = next(xy for xy, o in t.people.items() if (o if isinstance(o, str) else o.get("text")) == who)
+    t.player = [spot[0] + 2, spot[1]]
+    before = g.current_state
+    t._talk(spot)
+    frames(g.current_state, 2)
+    st = g.current_state
+    return type(st).__name__, (st is not before) or bool(getattr(t, "npc_active", False) or getattr(t, "hover_menu", None))
+_a = _shop_from("SOLACEON_TOWN", "SINNOH_ROUTE_209", "mart_0101", "Shop")
+_b = _shop_from("JUBILIFE_CITY", "SINNOH_ROUTE_202", "mart", "Clerk")
+_c = _shop_from("CELESTIC_TOWN", "SINNOH_ROUTE_211", "house_0201", "Shop")
+_t = town("CELESTIC_TOWN", "SINNOH_ROUTE_211"); _t._go("house_0201", None); _t.player = [4, 5]; _before = g.current_state
+_t._step_tile(0, -1); frames(g.current_state, 2)
+_c = (type(g.current_state).__name__, g.current_state is not _before)   # (across the counter, as a player talks to her)
+check(_a[1] and _b[1] and _c[1], f"...Solaceon's Mart and Celestic's shop house have their clerks now; talking to them opens their counters ({_a}, {_b}, {_c})")
+
+# ---- 12-13 G3 part 2: Berry soil in the towns (Platinum's patches; walk_town._town_soil) and Floaroma's Mulch
+_soil = {k: len(_TMJ[k].get("berry_soil") or []) for k in ("SOLACEON_TOWN", "PASTORIA_CITY", "ETERNA_CITY", "FIGHT_AREA", "RESORT_AREA")}
+from src.world import berries as _ber
+_sv, _iv = dict(story.story_flags), dict(story.inventory)
+story.story_flags.pop("berry_trees", None)
+_t = town("SOLACEON_TOWN", "SINNOH_ROUTE_209")
+_said = []
+_t.show_message = lambda ls, cb=None: _said.append((list(ls), cb))
+_t.player = [21, 24]
+_t._step_tile(0, -1)
+_first = list(_said[-1][0]) if _said else []
+_rec = _ber.record(story, "SOLACEON_TOWN", (21, 23), "FIGY_BERRY")
+story.story_flags.clear(); story.story_flags.update(_sv); story.inventory.clear(); story.inventory.update(_iv)
+check(all(v == 4 for v in _soil.values()) and _first and any("berr" in l.lower() for l in _first),
+      f"Berry soil in the towns, Platinum's patches: walk into one in Solaceon and it's a Berry patch ({_soil}, {_first[:2]})")
+_shopped = []
+from src.states import systems as _sys
+_orig = _sys.PokeMartState
+class _PM:
+    def __init__(self, game, prev, stock=None, **k): _shopped.append(list(stock or []))
+_t2 = town("FLOAROMA_TOWN", "SINNOH_ROUTE_204")
+story.story_flags["has_berry_pouch"] = True
+_cs = g.change_state
+_sys.PokeMartState = _PM
+g.change_state = lambda st, *a_, **k_: None
+try:
+    _t2.visit_berry_shop()
+finally:
+    _sys.PokeMartState = _orig
+    g.change_state = _cs
+    story.story_flags.clear(); story.story_flags.update(_sv)
+check(_shopped and {"GROWTH_MULCH", "DAMP_MULCH", "STABLE_MULCH", "GOOEY_MULCH"} <= set(_shopped[0]),
+      f"Floaroma's flower shop sells the four Mulches, as Platinum ({_shopped[0][-4:] if _shopped else None})")
+
+# ---- 12-13 G3 part 2: two route trainers who see you at the same moment battle you together (Platinum's double)
+r = route("SINNOH_ROUTE_205", "JUBILIFE_CITY")
+story.player_team = [mk(387), mk(390)]
+for _p in story.player_team:
+    _p.level = 20; _p.current_hp = _p.get_max_hp()
+_tr = [m for m in r.run.floor.movers if m.kind == "trainer" and isinstance(m.payload, (list, tuple))]
+_pair_ok = _won_both = _single_ok = False
+if len(_tr) >= 2:
+    _a_, _b_ = _tr[0], _tr[1]
+    _fl = r.run.floor
+    _busy = {(m.x, m.y) for m in _fl.movers if m is not _a_ and m is not _b_}
+    _row = next(((x, y) for y in range(2, 80) for x in range(2, 80)
+                 if all(_fl.walkable(x + k, y) and (x + k, y) not in _busy for k in range(5))), None)
+    _walk = _row is not None
+    if _walk:
+        _x0, _y0 = _row
+        r.run.player = (_x0 + 2, _y0)
+        _a_.x, _a_.y, _a_.facing = _x0, _y0, (1, 0)
+        _b_.x, _b_.y, _b_.facing = _x0 + 4, _y0, (-1, 0)
+    r._meet_trainer(_a_, spotted=True)
+    _pair_ok = r._pair is _b_
+    r._battle_trainer(_a_)
+    _st = g.current_state
+    _bs = getattr(_st, "next_state", _st)
+    _double = bool(getattr(_bs, "is_doubles", False) and getattr(_bs, "foe2_name", None))
+    story.mark_trainer_defeated("SINNOH_ROUTE_205", _a_.payload[0])
+    g.change_state(r)
+    r._back_from_battle()
+    _won_both = _a_ not in r.run.floor.movers and _b_ not in r.run.floor.movers and story.beaten_today("SINNOH_ROUTE_205", _b_.payload[0])
+    story.player_team = [mk(387)]
+    r._meet_trainer(_tr[2] if len(_tr) > 2 else _a_, spotted=True)
+    _single_ok = r._pair is None
+    check(_walk and _pair_ok and _double and _won_both and _single_ok,
+          f"Two trainers who see you at once battle you together, a double; beat them and both are done; with one Pokemon it's one at a time ({_walk}, {_pair_ok}, {_double}, {_won_both}, {_single_ok})")
+else:
+    check(False, "Route 205 has two trainers for the pair check")
+r.mode = "MAP"; r.pending = None; r._pair = None
+
 g.walk_towns = False
 print(f"##### {fails} failures")

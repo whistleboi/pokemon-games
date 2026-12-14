@@ -745,6 +745,32 @@ class WalkTownState(TownWalkUps, CityState):
         x, y = self.player
         return not (0 <= y < self.h and 0 <= x < self.w and self.rows[y][x] == "o")
 
+    def _town_soil(self, t):
+        """A town's own soft soil (town map "berry_soil" [[x, y, first Berry]...], outdoors only; Platinum's patches in
+        Floaroma, Solaceon, Pastoria, Eterna, the Fight Area and the Resort Area - Sinnoh G3, 12-13): the routes' soil
+        (dungeon._soil_patch, src/world/berries.py) - pick, water, plant. Returns True when t was a patch."""
+        if getattr(self, "room", None) or not getattr(self, "town_map", None):
+            return False
+        first = next((b for x, y, b in self.town_map.get("berry_soil") or [] if (int(x), int(y)) == tuple(t)), None)
+        if first is None:
+            return False
+        from src.world import berries
+        story = self.game.story_manager
+        lines, empty = berries.touch(story, self.area_key, tuple(t), first)
+        if not empty:
+            self.show_message(lines)
+            return True
+        if not berries.plantable(story):
+            self.show_message(lines + ["You could plant a Berry here, if you had one."])
+            return True
+
+        def ask():
+            from src.states.berry_patch import PlantBerryState
+            self.end_npc_interaction()
+            self.game.change_state(PlantBerryState(self.game, self, lambda b: self.show_message(berries.plant(story, self.area_key, tuple(t), b))))
+        self.show_message(lines + ["Plant a Berry here?"], ask)
+        return True
+
     def _trash_can(self, t):
         """A room's "trashcans" {"cans": [[x, y]...] in rows of "cols", "first": flag, "open": flag} (FireRed's Vermilion
         Gym): two switches hide in the cans, the second always beside the first (left, right, up or down in the grid).
@@ -1359,6 +1385,9 @@ class WalkTownState(TownWalkUps, CityState):
             return self.flash("Your team fainted: stay close to a friend.")
         if roster.world.occupied(self.game, to):
             self.walk_goal = None  # (a friend or their Pokemon is standing there)
+            return
+        if self._town_soil(to):   # (soft soil in a town: walk into it to pick, water or plant - Sinnoh G3, 12-13)
+            self.walk_goal = None
             return
         if self._trash_can(to):   # (Vermilion Gym's trash cans: search one by walking into it)
             self.walk_goal = None
@@ -2159,7 +2188,10 @@ class WalkTownState(TownWalkUps, CityState):
                     self.step(*(_tc.screen_way(KEYS, KEYS[e.key]) if self._live() else KEYS[e.key]), by_key=True)
                 elif e.key in (pygame.K_SPACE, pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_f):
                     t = self._facing_tile()
-                    if t in self.signs:
+                    _pk = __import__("src.world.pika_talk", fromlist=["at"]).at(self, t)
+                    if _pk is not None:   # (Yellow: turn round to the rowdy Pikachu and it shows how it feels; Kanto G7)
+                        self.show_message(__import__("src.world.pika_talk", fromlist=["lines"]).lines(_pk))
+                    elif t in self.signs:
                         self._read(t)
                     elif t in self._people():
                         self._talk(t)
@@ -2200,7 +2232,13 @@ class WalkTownState(TownWalkUps, CityState):
                 self.tap_mark = [goal, bool(self._open(goal)) or goal in self.doors or goal in self.signs or goal in self._people(), 12]
                 if goal == self.player:
                     continue
-                if abs(goal[0] - self.player[0]) + abs(goal[1] - self.player[1]) == 1:
+                if abs(goal[0] - self.player[0]) + abs(goal[1] - self.player[1]) == 1 and not self._busy() \
+                        and __import__("src.world.pika_talk", fromlist=["at"]).at(self, goal) is not None:
+                    self.walk_goal = None   # (a tap on the rowdy Pikachu beside you: turn to it and it answers - Yellow, Kanto G7)
+                    self.facing = (goal[0] - self.player[0], goal[1] - self.player[1])
+                    self.show_message(__import__("src.world.pika_talk", fromlist=["lines"]).lines(
+                        __import__("src.world.pika_talk", fromlist=["at"]).at(self, goal)))
+                elif abs(goal[0] - self.player[0]) + abs(goal[1] - self.player[1]) == 1:
                     self.walk_goal = None
                     self.step(goal[0] - self.player[0], goal[1] - self.player[1])
                     if self.player != goal and self.anim == 0 and not self._busy() and self._fish_spot() == goal \

@@ -100,6 +100,19 @@
     "ORRE_BATTLE_FRONTIER:COOLTRAINER CHAZ": {
       "sheet": "orre_trainer_cooltrainer_m.png"
     },
+    "CELESTIC_TOWN:Clerk": {"sheet": "pt_oldman1.png"},
+    "CELESTIC_TOWN:Shop": {"sheet": "pt_oldwoman2.png"},
+    "SINNOH_POKEMON_LEAGUE:Clerk": {"sheet": "pt_shopm1.png"},
+    "SUNYSHORE_CITY:Clerk": {"sheet": "pt_shopm1.png"},
+    "CANALAVE_CITY:Clerk": {"sheet": "pt_shopm1.png"},
+    "SNOWPOINT_CITY:Clerk": {"sheet": "pt_shopm1.png"},
+    "PASTORIA_CITY:Clerk": {"sheet": "pt_shopm1.png"},
+    "SOLACEON_TOWN:Clerk": {"sheet": "pt_shopm1.png"},
+    "HEARTHOME_CITY:Clerk": {"sheet": "pt_shopm1.png"},
+    "ETERNA_CITY:Clerk": {"sheet": "pt_shopm1.png"},
+    "FLOAROMA_TOWN:Clerk": {"sheet": "pt_shopm1.png"},
+    "OREBURGH_CITY:Clerk": {"sheet": "pt_shopm1.png"},
+    "JUBILIFE_CITY:Clerk": {"sheet": "pt_shopm1.png"},
     "REALGAM_TOWER:DOJO MASTER": {
       "sheet": "orre_trainer_blackbelt.png"
     },
@@ -8167,6 +8180,9 @@
     },
     "OLIVINE_CITY:Ball clerk": {
       "sheet": "hg_shopm1.png"
+    },
+    "OLIVINE_CITY:Sabrina": {
+      "sheet": "hg_gsleader10.png"
     },
     "BLACKTHORN_CITY:Repel fighter": {
       "sheet": "hg_gsfighter.png"
