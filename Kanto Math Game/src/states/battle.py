@@ -218,8 +218,12 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         elif self.trainer_class == "RIVAL" and area_key != "PALLET_TOWN":
             self.hard_mode = True
 
-        for p in self.opponent_team:
+        from src.world import dexnav as _dexnav   # (each one seen: its DexNav Search Level, Hoenn; a trainer's battle sends a
+        for p in self.opponent_team:              #  hidden Pokemon away, G4 12-13)
             self.game.data.mark_seen(p.id)
+            _dexnav.seen(self.game, p.id)
+        if self.is_trainer_battle:
+            _dexnav.ended(self.game, None, "trainer")
 
         self.setup_action_menu()
 
@@ -1565,6 +1569,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
 
     def on_flee_complete(self):
         __import__("src.world.funfest", fromlist=["battle_over"]).battle_over(self, "fled")   # (a Funfest Mission's count, 12-13)
+        __import__("src.world.dexnav", fromlist=["ended"]).ended(self.game, self.opponent_pokemon, "fled")   # (the DexNav's chain, G4 12-13)
         if getattr(self.opponent_pokemon, "tera_row", None):   # (a Tera Raid won: its rewards first)
             from src.world import paldea_raids
             if paldea_raids.pay(self, self.on_flee_complete):
@@ -2973,6 +2978,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
     def exit_battle(self, lost=False):
         if not self.is_trainer_battle:   # (a wild one beaten or lost: a Funfest Mission's count, 12-13)
             __import__("src.world.funfest", fromlist=["battle_over"]).battle_over(self, "won" if self.player_won and not lost else "lost")
+            __import__("src.world.dexnav", fromlist=["ended"]).ended(self.game, self.opponent_pokemon, "won" if self.player_won and not lost else "lost")
         self._sky_restore()
         self._level_cap_restore()
         _after = getattr(self, "after_battle", None)   # (a battle's own reckoning once it's over: Inver's rewards, Batch 15)
@@ -4279,6 +4285,7 @@ class WildBattleState(TrainerBattleState):
 
     def _on_catch_exit(self):
         __import__("src.world.funfest", fromlist=["battle_over"]).battle_over(self, "caught")   # (a Funfest Mission's count, 12-13)
+        __import__("src.world.dexnav", fromlist=["ended"]).ended(self.game, self.opponent_pokemon, "caught")   # (the DexNav's chain, G4 12-13)
         if getattr(self.opponent_pokemon, "tera_row", None):   # (a Tera Raid won: its rewards first)
             from src.world import paldea_raids
             if paldea_raids.pay(self, self._on_catch_exit):
