@@ -267,6 +267,7 @@ _ace.current_hp = _ace.get_max_hp()
 story.player_team = [_ace]
 _money = story.money
 st = walked("UNOVA_ROUTE_4", (43, 21))
+_rnd.seed(__import__("os").environ.get("B13_SEED", "neagle"))   # (12-13: a fixed draw - a crit used to end Neagle in one turn now and then)
 st.trigger_trainer_battle(specific_index=5)
 cur = until(("TrainerIntroState",) + BATTLES, 300)
 b = getattr(cur, "next_state", None) or cur
