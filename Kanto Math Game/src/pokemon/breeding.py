@@ -140,6 +140,9 @@ def make_egg(game, a, b, rng=random):
     for stat in rng.sample(list(Pokemon.IV_KEYS), 5 if knot else 3):
         egg.ivs[stat] = rng.choice((a, b)).ivs.get(stat, egg.ivs[stat])
     egg.floor_ivs()
+    from src.pokemon import natures   # (12-13: its nature from its own genes - or, as in the games, an Everstone
+    stone = [x for x in (a, b) if getattr(x, "held_item", None) == "EVERSTONE" or getattr(x, "everstone", False)]
+    egg.nature = natures.of(stone[0] if len(stone) == 1 else rng.choice(stone)) if stone else natures.roll(pid, egg.ivs)
     if ablib.is_hidden(game, mother) and rng.random() < 0.6:
         egg.ability_slot = ablib.HIDDEN_SLOT
     elif egg.ability_slot == ablib.HIDDEN_SLOT:
@@ -227,6 +230,12 @@ def solo_levels(story):
     return max(0, min(100 - int(getattr(dc["mons"][0], "level", 1)), int(dc["steps"]) // SOLO_TRAVELS_PER_LEVEL))
 
 
+def _ff_hatch(story):
+    """A Hatching Pass Power working (Black 2's C-Gear): Eggs come along faster."""
+    from src.world import funfest
+    return funfest.mult(story, "hatching")
+
+
 def on_travel(game, rng=random):
     """A trip to another area: the Day Care counts towards an Egg, Eggs in the party towards
     hatching. Returns (party index of an Egg ready to hatch or None, lines to show)."""
@@ -252,11 +261,15 @@ def on_travel(game, rng=random):
     ready = None
     for i, p in enumerate(team):
         if p is not None and getattr(p, "is_egg", False):
-            p.egg_steps = getattr(p, "egg_steps", 0) + (2 if helpers else 1)
+            _hm = _ff_hatch(story)   # (a Hatching Pass Power, 12-13: whole trips, rounded by chance)
+            _go = (2 if helpers else 1)
+            p.egg_steps = getattr(p, "egg_steps", 0) + (int(_go * _hm + rng.random()) if _hm != 1.0 else _go)
             if p.egg_steps >= HATCH_TRAVELS and ready is None:
                 ready = i
     if ready is not None:   # (Eggs hatched, all told: the Battle Tree's IV judge looks once you've hatched 21)
         story.story_flags["eggs_hatched"] = int(story.story_flags.get("eggs_hatched", 0) or 0) + 1
         from src.world import feats as _feats
         _feats.note(story, "eggs")   # (Black 2's Egg Medals, 12-13)
+        if getattr(story, "game", None) is not None:
+            __import__("src.world.funfest", fromlist=["note"]).note(story.game, "egg")   # (Take a Walk with Eggs!)
     return ready, lines

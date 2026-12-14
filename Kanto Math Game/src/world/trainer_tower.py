@@ -196,8 +196,9 @@ def _team(game, mons, level):
             p.moves = []
         if m.get("item"):
             p.held_item = m["item"]
-        if m.get("nature") and hasattr(p, "nature"):
-            p.nature = m["nature"]
+        if m.get("nature"):
+            from src.pokemon import natures
+            natures.set_nature(p, m["nature"])
     return team
 
 
