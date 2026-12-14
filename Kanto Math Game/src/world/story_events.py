@@ -1163,6 +1163,10 @@ EVENTS = {
                    "dialogue": {"player_won": ["Giovanni: ...Team Rocket is finished. For now.",
                                                "Giovanni vanished into the mist of the falls."]}}},
     # ("dragon_elder", the old menu button's Elder, left 11-19: the Dragon Shrine's walked Elder took over in Johto N13)
+    # Celebi's time trip (HGSS; Jordan 12-13): the shrine, Route 22 three years ago, Tohjo Falls' hidden room - src/world/celebi_trip.py
+    "celebi_trip_go": {"world": "celebi_trip", "step": "go"},
+    "celebi_trip_falls": {"world": "celebi_trip", "step": "falls"},
+    "celebi_trip_giovanni": {"world": "celebi_trip", "step": "giovanni"},
 
     # ---------------- Hoenn (Omega Ruby / Alpha Sapphire) ----------------
     # The opening (dev/builders/build_hoenn_story.py): Birch isn't at his lab until he's been saved

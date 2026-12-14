@@ -62733,6 +62733,99 @@
     "d": "l"
    }
   },
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      15,
+      56,
+      17,
+      57
+     ]
+    },
+    "condition": [
+     "party_first:251",
+     "not:celebi_trip_done"
+    ],
+    "flag": "celebi_trip_started",
+    "cast": [
+     {
+      "sheet": "hg_heroine.png",
+      "from": [
+       16,
+       62
+      ],
+      "to": "player",
+      "lines": [
+       "Lyra: Hi, {player_name}! Have you heard the legend of this shrine? They say people vanish if they meddle with it..."
+      ]
+     },
+     {
+      "sheet": "mon:251",
+      "from": [
+       16,
+       55
+      ],
+      "to": [
+       16,
+       55
+      ],
+      "face": "d",
+      "shake": 600,
+      "lines": [
+       "Celebi glows... The air in the forest starts to shimmer!",
+       "Lyra: Wh-what's happening?!"
+      ]
+     }
+    ],
+    "then": "event:celebi_trip_go"
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "celebi_trip_done",
+     "not:celebi_trip_home"
+    ],
+    "flag": "celebi_trip_home",
+    "cast": [
+     {
+      "sheet": "hg_heroine.png",
+      "from": [
+       16,
+       58
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Lyra: Ugh... Traveling through time sure doesn't feel good."
+      ]
+     },
+     {
+      "sheet": "mon:183",
+      "from": [
+       16,
+       62
+      ],
+      "to": "player",
+      "lines": [
+       "Marill: Ma-rill!",
+       "Lyra: My Marill! It waited right here... So we really are back in our own time!"
+      ]
+     },
+     {
+      "as": 0,
+      "lines": [
+       "Lyra: What a strange day. But Team Rocket's plan fell apart and we got home. All's well that ends well!",
+       "Lyra: {player_name}, you never stop finding adventures! I'd better get going. See you!"
+      ],
+      "leave": [
+       16,
+       62
+      ]
+     }
+    ]
+   }
+  ],
   "people": [
    "ANTIDOTE",
    "X ATTACK",
@@ -103751,7 +103844,47 @@
      ]
     },
     "people": [
-     "Waterfall Cave"
+     "Giovanni"
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "celebi_past_tohjo"
+      ],
+      "flag": "celebi_tohjo_seen",
+      "cast": [
+       {
+        "sheet": "hg_heroine.png",
+        "from": [
+         5,
+         8
+        ],
+        "to": "player",
+        "stay": true,
+        "lines": [
+         "Lyra: Where are we now? A cave... behind a waterfall?"
+        ]
+       },
+       {
+        "person": "Giovanni",
+        "face": "u",
+        "lines": [
+         "Radio: ...This is the Radio Tower. Team Rocket declares its revival! Giovanni... can you hear us? We did it!",
+         "Giovanni: My old comrades are calling... We will not repeat the failure of three years ago.",
+         "Giovanni: Team Rocket will rise again, and I will rule the world!"
+        ]
+       },
+       {
+        "as": 0,
+        "lines": [
+         "Lyra: That's the man who was arguing with that boy!",
+         "Lyra: The radio's calling for him... Giovanni, their boss? But you already beat them, {player_name}!"
+        ]
+       }
+      ],
+      "then": "event:celebi_trip_giovanni"
+     }
     ],
     "roofs": {
      "_picture": {
@@ -103787,7 +103920,7 @@
    "Hidden room"
   ],
   "figure_floors": {
-   "Waterfall Cave": 1,
+   "Giovanni": 1,
    "BLACK FLUTE": 0
   }
  },
@@ -3043185,5 +3043318,206 @@
   "labels": {
    "v": "CLIMB DOWN"
   }
+ },
+ "JOHTO_PAST_ROUTE_22": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc........cccccc",
+   "cccccccccccccccccccccccccccccccccc____.___cccccc",
+   "ccccccccAccccccccccccc....................cccccc",
+   "ccccccccDDccccc...........................cccccc",
+   "ccccc.......ccc.........................cc.....>",
+   "ccc...........c.............cccccc......cc.....>",
+   "ccc...........c_______oooooocccccc__..__cc.....>",
+   "ccc_______..__c.......oooooocccccc......cc.....>",
+   "ccc...........c.......oooooocccccc......cc....cc",
+   "ccc...........c.......oooooocccccc......cc....cc",
+   "cccc...!ccccccc.............cccccc......cc....cc",
+   "cccc........................cccccc......cc....cc",
+   "cccc........................cccccc............cc",
+   "cccc___________________________________.._____cc",
+   "cccc..........................................cc",
+   "cccc..........................................cc",
+   "cccc..........................................cc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "buildings": {
+   "A": "gate"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "fr_ground/3_41.png",
+    "at": [
+     0,
+     0
+    ]
+   },
+   "_signs_in_picture": true,
+   "_buildings_in_picture": true
+  },
+  "signs": [
+   [
+    "POKEMON LEAGUE - FRONT GATE",
+    "Only trainers with all 8 badges may pass. Keep at it!"
+   ]
+  ],
+  "scenes": [
+   {
+    "trigger": "enter",
+    "condition": [
+     "celebi_past_r22"
+    ],
+    "flag": "celebi_r22_seen",
+    "cast": [
+     {
+      "sheet": "hg_heroine.png",
+      "from": [
+       18,
+       14
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Lyra: Where are we...? Ilex Forest is gone! We've been sent somewhere else...",
+       "Lyra: And the radio just said a date from three years ago!",
+       "Lyra: Celebi... Grandpa told me Celebi can travel through time. It brought us back to the past!",
+       "Lyra: Someone's over there. Let's see who!"
+      ]
+     },
+     {
+      "sheet": "hg_gsrivel.png",
+      "from": [
+       9,
+       10
+      ],
+      "to": [
+       9,
+       10
+      ],
+      "face": "l",
+      "stay": true,
+      "look": [
+       8,
+       10
+      ],
+      "lines": [
+       "{rival_name}: You told me you were the best in the world! Are you just going to quit?"
+      ]
+     },
+     {
+      "sheet": "hg_sakaki.png",
+      "from": [
+       7,
+       10
+      ],
+      "to": [
+       7,
+       10
+      ],
+      "face": "r",
+      "stay": true,
+      "concurrent": true,
+      "lines": [
+       "Man: ... A man must accept defeat before he can move on. I will go on alone... for now.",
+       "Man: One day I will build a stronger organization."
+      ]
+     },
+     {
+      "as": 1,
+      "lines": [
+       "{rival_name}: Beaten by a child, after gathering so many! I don't understand you!",
+       "{rival_name}: I'll never be like you - a coward alone and a bully in a crowd. I'll get strong all by myself!"
+      ]
+     },
+     {
+      "as": 2,
+      "lines": [
+       "Man: Many working together make great power. That is an organization.",
+       "Man: I failed to use my people well... But one day you'll see me and my Team Rocket return.",
+       "Man: One day, you will understand."
+      ],
+      "leave_path": [
+       [
+        7,
+        11
+       ],
+       [
+        7,
+        13
+       ],
+       [
+        12,
+        14
+       ],
+       [
+        24,
+        14
+       ],
+       [
+        30,
+        14
+       ]
+      ]
+     },
+     {
+      "as": 1,
+      "lines": [
+       "{rival_name}: ...What are you staring at?"
+      ],
+      "leave_path": [
+       [
+        10,
+        11
+       ],
+       [
+        12,
+        14
+       ],
+       [
+        24,
+        14
+       ],
+       [
+        30,
+        14
+       ]
+      ],
+      "look": "you"
+     },
+     {
+      "as": 0,
+      "lines": [
+       "Lyra: How rude! But did you hear? The revival of Team Rocket... and a child beat them three years ago.",
+       "Lyra: So this really is the past! Oh no - it's happening again! Celebi's Time Travel!"
+      ]
+     }
+    ],
+    "then": "event:celebi_trip_falls"
+   }
+  ],
+  "overheads": [
+   {
+    "kind": "picture",
+    "f": "fr_top/3_41.png",
+    "at": [
+     0,
+     0
+    ],
+    "size": [
+     48,
+     24
+    ]
+   }
+  ],
+  "exits": {
+   ">": "ILEX_FOREST"
+  },
+  "people": [],
+  "title": "Route 22 - three years ago"
  }
 }
