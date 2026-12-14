@@ -68,8 +68,9 @@ check(r16 == ["Backers Stu & Art", "Cyclist Krissa", "Cyclist Hector", "Backpack
 ll = {t["name"]: t for t in prog["LOSTLORN_FOREST"]["trainer_pool"]}
 check(ll["Veteran Murphy"]["levels"] == [51] * 5 and "Pokemon Breeder Galen" in ll, "Lostlorn Forest: Galen, the Rangers, Veteran Murphy at Lv 51")
 r5 = {t["name"]: t for t in prog["UNOVA_ROUTE_5"]["trainer_pool"]}
-check(r5["Backers Ava & Aya"].get("battle_options", {}).get("double") and r5["Motorcyclist Charles"].get("battle_options", {}).get("double"),
-      "Route 5's pair and Charles (Rotation / Triple in the games) are double battles")
+_ch = [t.get("battle_options") for t in prog["UNOVA_ROUTE_5"]["trainer_pool"] if t["name"] == "Motorcyclist Charles"]
+check(r5["Backers Ava & Aya"].get("battle_options", {}).get("double") and _ch == [{"rotation": True}, {"triple": True}],
+      f"Route 5's pair a double battle; Charles a Rotation (Black 2) / Triple (White 2) Battle, as the games (12-13; {_ch})")
 el = prog["NIMBASA_CITY"]["gym"]["leader"]
 check(el["team"] == [587, 180, 523] and el["levels"] == [28, 28, 30] and el["held_items"] == {"523": "SITRUS_BERRY"},
       "Elesa: Emolga 28, Flaaffy 28, Zebstrika 30 with a Sitrus Berry (Normal mode, from the file)")

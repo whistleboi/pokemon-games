@@ -13,8 +13,9 @@ from src.pokemon import breeding, abilities as ablib
 
 
 class DaycareState(GameState):
-    def __init__(self, game, previous_state):
+    def __init__(self, game, previous_state, solo=False):
         super().__init__(game)
+        self.solo = solo   # (FireRed's Route 5 Day Care: one Pokemon, no Eggs; it grows while you travel - Jordan 12-13)
         self.previous_state = previous_state
         self.story = game.story_manager
         f = game.assets.fonts
@@ -37,11 +38,15 @@ class DaycareState(GameState):
                                        (lambda i=i: self.take_back(i)), bg_color=theme.RUN, autosize=False)
                          for i, r in enumerate(self.slot_rects)]
         self.message = "Leave two Pokemon here: if they get along, they may find an Egg!"
+        if solo:
+            self.slot_rects = self.slot_rects[:1]
+            self.btn_take = self.btn_take[:1]
+            self.message = "I'll raise one Pokémon for you. It grows while you travel!"
 
     # ------------------------------------------------------------------ state
     @property
     def dc(self):
-        return breeding.daycare(self.story)
+        return breeding.daycare_solo(self.story) if self.solo else breeding.daycare(self.story)
 
     def go_back(self):
         self.game.change_state(self.previous_state)
@@ -51,8 +56,8 @@ class DaycareState(GameState):
         ui.elements.clear()
         ui.add_element(self.btn_back)
         mons = self.dc["mons"]
-        self.btn_egg.set_visibility(bool(self.dc["egg"]))
-        self.btn_leave.set_visibility(len(mons) < 2 and not self.dc["egg"])
+        self.btn_egg.set_visibility(bool(self.dc.get("egg")))
+        self.btn_leave.set_visibility(len(mons) < (1 if self.solo else 2) and not self.dc.get("egg"))
         for b in (self.btn_leave, self.btn_egg):
             ui.add_element(b)
         for i, b in enumerate(self.btn_take):
@@ -69,7 +74,7 @@ class DaycareState(GameState):
         if getattr(mon, "is_egg", False):
             return ("EGG", False)
         mons = self.dc["mons"]
-        if len(mons) != 1:
+        if len(mons) != 1 or self.solo:
             return None
         ok, _ = breeding.compatible(self.game, mons[0], mon)
         return ("COMPATIBLE", True) if ok else ("NOT COMPATIBLE", False)
@@ -97,9 +102,15 @@ class DaycareState(GameState):
             self._say("You can't leave your last Pokémon! Keep at least one with you.")
             return
         self.story.heal_for_pc(mon)
+        mon.dc_level = mon.level   # (its level when left: the fee to take it back, where Day Care Pokemon grow)
         team.remove(mon)
         self.dc["mons"].append(mon)
+        from src.world import feats as _feats
+        _feats.note(self.story, "daycare")   # (Black 2's Day-Care Faithful Medal, 12-13)
         self.dc["steps"] = 0
+        if self.solo:
+            self._say(f"We'll raise {mon.display_name}. Come back for it any time!")
+            return
         if len(self.dc["mons"]) == 2:
             ok, why = breeding.compatible(self.game, *self.dc["mons"])
             self._say(f"We'll look after {mon.display_name}. " + (
@@ -114,10 +125,34 @@ class DaycareState(GameState):
         if len(self.story.player_team) >= 6:
             self._say("Your party is full! Make room first.")
             return
+        if self.solo:
+            grew = breeding.solo_levels(self.story)
+            fee = breeding.SOLO_FEE * (1 + grew)
+            if getattr(self.story, "money", 0) < fee:
+                self._say(f"That'll be ${fee:,}... You don't have enough money.")
+                return
+            self.story.money -= fee
+            mon = mons.pop(i)
+            if grew:
+                mon.level_up(grew)
+            self.story.player_team.append(mon)
+            self.dc["steps"] = 0
+            self._say(f"You paid ${fee:,} and took back {mon.display_name}." +
+                      (f" It grew by {grew} level{'s' if grew != 1 else ''}!" if grew else ""))
+            return
+        fee = 0
+        if str(self.story.get_current_region() or "").upper() in breeding.EXP_REGIONS:
+            grew = max(0, mons[i].level - int(getattr(mons[i], "dc_level", mons[i].level) or mons[i].level))
+            fee = 100 + 100 * grew
+            if getattr(self.story, "money", 0) < fee:
+                self._say(f"{mons[i].display_name} grew by {grew} level(s). That will be ${fee} - you don't have enough.")
+                return
+            self.story.money -= fee
         mon = mons.pop(i)
+        mon.__dict__.pop("dc_level", None)
         self.story.player_team.append(mon)
         self.dc["steps"] = 0
-        self._say(f"You took back {mon.display_name}.")
+        self._say(f"You took back {mon.display_name}." + (f" (Lv {mon.level}, ${fee} paid.)" if fee else ""))
 
     def collect_egg(self):
         mons = self.dc["mons"]
@@ -159,7 +194,8 @@ class DaycareState(GameState):
             x = r.x + 220
             nr = theme.shadow_text(screen, p.display_name.upper(), f["s_med"], x, r.y + 22)
             theme.draw_gender(screen, breeding.gender_of(self.game, p), nr.right + 10, r.y + 26, 22)
-            theme.shadow_text(screen, f"Lv{p.level}", f["label"], x, r.y + 70)
+            _grew = breeding.solo_levels(self.story) if self.solo else 0
+            theme.shadow_text(screen, f"Lv{p.level}" + (f"  (+{_grew})" if _grew else ""), f["label"], x, r.y + 70)
             groups = ", ".join(g.title().replace("1", " 1").replace("2", " 2").replace("3", " 3")
                                for g in sorted(breeding.egg_groups(self.game, p)))
             theme.shadow_text(screen, f"Egg Group: {groups}", f["caption"], x, r.y + 108, color=(110, 116, 136))
@@ -167,7 +203,11 @@ class DaycareState(GameState):
                               color=(110, 116, 136))
         sr = self.status_rect
         theme.card(screen, sr)
-        if self.dc["egg"]:
+        if self.solo:
+            line = (f"It has grown {breeding.solo_levels(self.story)} level(s). Taking it back costs "
+                    f"${breeding.SOLO_FEE * (1 + breeding.solo_levels(self.story)):,}." if mons else
+                    "Leave one Pokémon and it will grow while you travel.")
+        elif self.dc["egg"]:
             line = "The couple found an Egg! Collect it below."
         elif len(mons) == 2:
             ok, why = breeding.compatible(self.game, *mons)

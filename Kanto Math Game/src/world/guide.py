@@ -700,7 +700,8 @@ def neighbours(game, area_key, open_only=True, came=None):
     for opt in [] if own_links else (area.get("travel_options") or []):
         if opt.get("target_area") and (ways is None or opt["target_area"] in ways or opt.get("door")) \
                 and (not open_only or (_ok(story, opt.get("condition"), area_key) and _flag_ok(story, opt.get("flag_condition"))
-                                       and (ways is None or not opt.get("item_condition") or story.inventory.get(opt["item_condition"], 0) > 0))):
+                                       and (ways is None or not opt.get("item_condition") or story.inventory.get(opt["item_condition"], 0) > 0
+                                            or __import__("src.world.hms", fromlist=["field"]).field(story, opt["item_condition"])))):   # (a ride doing an HM's job: Orange's Lapras, 12-13)
             out.append(opt["target_area"])
     for opt in [] if own_links else (area.get("explore_options") or []) + (area.get("route_menu") or []):
         target = leads_to(game, area_key, opt)

@@ -68,6 +68,7 @@ class Motion:
         self.emote = 0          # frames a "!" shows over their head
         self.gone = False       # walked off the map (a scene's "leave")
         self.free_path = False  # (on a scene's own path: over anything)
+        self.end_face = None    # (the way they turn once their path is done: Ilex's Farfetch'd, run off, look back)
 
     # ------------------------------------------------------------ what is drawn
     def moving(self):
@@ -120,6 +121,8 @@ class Motion:
                 if self.wait > 90:   # (someone's in the way for good: give up)
                     self.path, self.wait = [], 0
             return False
+        if self.end_face:
+            self.facing, self.end_face = self.end_face, None
         if self.hold > 0:
             self.hold -= 1
             return False

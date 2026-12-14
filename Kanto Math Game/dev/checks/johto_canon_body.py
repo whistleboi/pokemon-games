@@ -261,8 +261,13 @@ play2(lambda: story.story_flags.get("johto_lyra_after") and not g.current_state.
 check(any("show your mom" in x for x in said), f"Lyra waits outside: show your mom ({said[:1]})")
 story.current_area_key = "NEW_BARK_TOWN"
 t.visit_mom()
-play2(lambda: not g.current_state.npc_active, 400)
+play2(lambda: type(g.current_state).__name__ == "PickListState" or not g.current_state.npc_active, 400)
+_ask = g.current_state
+if type(_ask).__name__ == "PickListState":   # (HGSS: then she offers to save your money - src/world/mom_savings.py, 12-13)
+    _ask.pick("yes")
+    play2(lambda: not getattr(g.current_state, "npc_active", True) and not getattr(getattr(g.current_state, "dialogue_box", None), "visible", False), 400)
 check(story.inventory.get("POKEGEAR") == 1, "Mom gives you the Pokegear")
+check(type(_ask).__name__ == "PickListState" and story.story_flags.get("mom_saving"), "...and offers to save some of your prize money (yes)")
 # Route 29: Lyra's catching lesson
 _b = story.balls_left
 r29 = open_map("JOHTO_ROUTE_29", "NEW_BARK_TOWN")
@@ -535,7 +540,7 @@ _lg = next((o for o in _area["WHIRL_ISLANDS"]["route_menu"] if o.get("text") == 
 check({"has_tidal_bell", "has_silver_wing"} <= set(_lg.get("condition") or []), "Whirl Islands: Lugia appears to the holder of the Silver Wing and the Tidal Bell (SoulSilver)")
 _ho = next((o for o in _area["BELL_TOWER"]["route_menu"] if o.get("text") == "CHALLENGE HO-OH"), {})
 check("has_rainbow_wing" in (_ho.get("condition") or []), "Bell Tower: Ho-Oh, for the holder of the Rainbow Wing")
-check(_area["BELL_TOWER"]["area_boss"]["level"] == 60 and _area["WHIRL_ISLANDS"]["area_boss"]["level"] == 60, "...both legends at level 60, as in Crystal")
+check(_area["BELL_TOWER"]["area_boss"]["level"] == 70 and _area["WHIRL_ISLANDS"]["area_boss"]["level"] == 45, "...at SoulSilver's levels: Lugia (its own legend) 45, Ho-Oh 70 (Jordan, 12-13)")
 _inv = story.inventory; _rw = _inv.pop("RAINBOW_WING", None)
 from src.states.overworld.route_actions import RouteActions as _RA
 class _SL: pass

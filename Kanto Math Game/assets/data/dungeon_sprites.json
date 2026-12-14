@@ -7085,6 +7085,9 @@
     "WHITE_FOREST:Worker Wiley": {"sheet": "b2_c155.png"},
     "PAST_UNOVA_ROUTE_14:Backpacker in the gate": {"sheet": "w1_c18.png"},
     "PAST_UNOVA_ROUTE_14:Gate guard": {"sheet": "w1_c76.png"},
+    "KAMINKO_HOUSE:RARE CANDIES": {
+      "item": "RARE_CANDY"
+    },
     "KAMINKO_HOUSE:The Robo Kyogre": {
       "pokemon": 382,
       "form": "robo"
@@ -7317,6 +7320,18 @@
     "TEAM_GALACTIC_HQ:Galactic machine": {"pic": "graphics/dungeon/effects/pt_blank.png"},
     "TEAM_GALACTIC_HQ:Cyrus": {"sheet": "pt_gingaboss.png"},
     "TEAM_GALACTIC_HQ:Commander Saturn": {"sheet": "pt_gkanbu2.png"},
+    "AGATE_VILLAGE:POTIONS": {
+      "item": "POTION"
+    },
+    "AGATE_VILLAGE:POKE BALLS": {
+      "item": "POKE_BALLS"
+    },
+    "AGATE_VILLAGE:ETHER": {
+      "item": "ETHER"
+    },
+    "AGATE_VILLAGE:EXP. SHARE": {
+      "item": "EXP_SHARE"
+    },
     "AGATE_VILLAGE:Move Tutor": {"sheet": "orre_npc_06.png"},
     "ORRE_BATTLE_FRONTIER:Ace Trainer": {
       "sheet": "orre_trainer_ace_trainer.png"
@@ -7358,6 +7373,15 @@
     "ORRE_NEW_ISLAND:BLASTOISE CLONE": {"pokemon": 9},
     "ORRE_NEW_ISLAND:CHARIZARD CLONE": {"pokemon": 6},
     "ORRE_NEW_ISLAND:VENUSAUR CLONE": {"pokemon": 3},
+    "REALGAM_TOWER:CARBOS": {
+      "item": "CARBOS"
+    },
+    "REALGAM_TOWER:ULTRA BALL": {
+      "item": "ULTRA_BALL"
+    },
+    "REALGAM_TOWER:PROTEIN": {
+      "item": "PROTEIN"
+    },
     "REALGAM_TOWER:Mr. Fuji": {
       "sheet": "orre_npc_18.png"
     },
@@ -7393,7 +7417,34 @@
     },
     "ORRE_LAKE_OF_RAGE:RED GYARADOS": {"pokemon": 130},
     "AGATE_VILLAGE:GYM LEADERS BLAINE & ERIKA": {"sheet": "orre_trainer_leader_erika.png"},
+    "PYRITE_TOWN:HYPER POTION": {
+      "item": "HYPER_POTION"
+    },
+    "PYRITE_TOWN:PARLYZ HEAL": {
+      "item": "PARALYZE_HEAL"
+    },
+    "PYRITE_TOWN:FOCUS BAND": {
+      "item": "FOCUS_BAND"
+    },
+    "PYRITE_TOWN:GREAT BALLS": {
+      "item": "GREAT_BALL"
+    },
     "PYRITE_TOWN:GYM LEADER DUKING": {"sheet": "orre_npc_duking.png"},
+    "PHENAC_CITY:WATER STONE": {
+      "item": "WATER_STONE"
+    },
+    "PHENAC_CITY:TM WATER PULSE": {
+      "item": "TM135"
+    },
+    "PHENAC_CITY:PP UP": {
+      "item": "PP_UP"
+    },
+    "PHENAC_CITY:ULTRA BALLS": {
+      "item": "ULTRA_BALL"
+    },
+    "PHENAC_CITY:HYPER POTIONS": {
+      "item": "HYPER_POTION"
+    },
     "PHENAC_CITY:GYM LEADER MISTY": {"sheet": "orre_trainer_leader_misty.png"},
     "XD_CITADARK_ISLE:GYM LEADER DRAKE (REMATCH)": {
       "sheet": "orre_trainer_leader_drake.png"
@@ -7436,6 +7487,12 @@
     "LAKE_VALOR:Confront Saturn at the Lake": {"sheet": "pt_gkanbu2.png"},
     "LAKE_VERITY:Confront Galactic at the Lake": {"sheet": "pt_gkanbu1.png"},
     "REALGAM_TOWER:GYM LEADER BIRCH": {"sheet": "orre_trainer_leader_birch.png"},
+    "XD_CIPHER_KEY_LAIR:TM EARTHQUAKE": {
+      "item": "TM149"
+    },
+    "XD_CIPHER_KEY_LAIR:HYPER POTION": {
+      "item": "HYPER_POTION"
+    },
     "XD_CIPHER_KEY_LAIR:GYM LEADER NORMAN": {"sheet": "orre_trainer_leader_norman.png"},
     "XD_CITADARK_ISLE:GYM LEADER DRAKE": {"sheet": "orre_trainer_leader_drake.png"},
     "SINNOH_ROUTE_208:Berry Master": {"sheet": "pt_oldman2.png"},
@@ -7664,8 +7721,44 @@
     "AGATE_VILLAGE:Blaine": {
       "sheet": "orre_trainer_leader_blaine.png"
     },
+    "SNAGEM_HIDEOUT:RARE CANDIES": {
+      "item": "RARE_CANDY"
+    },
+    "SNAGEM_HIDEOUT:MAX ETHERS": {
+      "item": "MAX_ETHER"
+    },
+    "SNAGEM_HIDEOUT:MAX REVIVES": {
+      "item": "MAX_REVIVE"
+    },
+    "SNAGEM_HIDEOUT:MAX ELIXIR": {
+      "item": "MAX_ELIXIR"
+    },
+    "SNAGEM_HIDEOUT:PP UPS": {
+      "item": "PP_UP"
+    },
+    "SNAGEM_HIDEOUT:ELIXIR": {
+      "item": "ELIXIR"
+    },
+    "SNAGEM_HIDEOUT:MAX POTIONS": {
+      "item": "MAX_POTION"
+    },
     "SNAGEM_HIDEOUT:GYM LEADER PRYCE": {
       "sheet": "orre_trainer_leader_pryce.png"
+    },
+    "GATEON_PORT:SUPER POTION": {
+      "item": "SUPER_POTION"
+    },
+    "GATEON_PORT:AWAKENING": {
+      "item": "AWAKENING"
+    },
+    "GATEON_PORT:POTION": {
+      "item": "POTION"
+    },
+    "GATEON_PORT:PARLYZ HEAL": {
+      "item": "PARALYZE_HEAL"
+    },
+    "GATEON_PORT:POKE BALLS": {
+      "item": "POKE_BALLS"
     },
     "GATEON_PORT:Old man": {
       "sheet": "orre_npc_10.png"
@@ -9305,6 +9398,18 @@
     "SNAGEM_HIDEOUT:FULL HEALS": {
       "item": "FULL_HEAL"
     },
+    "SS_LIBRA:YELLOW FLUTE": {
+      "item": "YELLOW_FLUTE"
+    },
+    "SS_LIBRA:TM FLAMETHROWER": {
+      "item": "TM125"
+    },
+    "SS_LIBRA:LUXURY BALL": {
+      "item": "LUXURY_BALL"
+    },
+    "SS_LIBRA:LEFTOVERS": {
+      "item": "LEFTOVERS"
+    },
     "SS_LIBRA:FIRE STONE": {
       "item": "FIRE_STONE"
     },
@@ -9386,6 +9491,12 @@
     "KAMINKO_HOUSE:CHOBIN AGAIN": {
       "sheet": "orre_trainer_scientist.png"
     },
+    "POKEMON_HQ_LAB:POTIONS": {
+      "item": "POTION"
+    },
+    "POKEMON_HQ_LAB:ANTIDOTES": {
+      "item": "ANTIDOTE"
+    },
     "POKEMON_HQ_LAB:Spy Naps": {
       "sheet": "orre_trainer_cipher_grunt.png"
     },
@@ -9431,6 +9542,15 @@
     "PYRITE_TOWN:Battle CD 40": {
       "item": "BATTLE_CD_40"
     },
+    "XD_CIPHER_LAB:FULL HEAL": {
+      "item": "FULL_HEAL"
+    },
+    "XD_CIPHER_LAB:SUPER POTION": {
+      "item": "SUPER_POTION"
+    },
+    "XD_CIPHER_LAB:POKE BALLS": {
+      "item": "POKE_BALLS"
+    },
     "XD_CIPHER_LAB:BATTLE CD 42": {
       "item": "BATTLE_CD_42"
     },
@@ -9473,6 +9593,24 @@
     "PYRITE_TOWN:Miror B. Peon Ferma": {
       "sheet": "orre_trainer_cipher_grunt.png"
     },
+    "THE_UNDER:MAX POTIONS": {
+      "item": "MAX_POTION"
+    },
+    "THE_UNDER:TIMER BALLS": {
+      "item": "TIMER_BALL"
+    },
+    "THE_UNDER:TM ATTRACT": {
+      "item": "TM240"
+    },
+    "THE_UNDER:BLACKGLASSES": {
+      "item": "BLACK_GLASSES"
+    },
+    "THE_UNDER:HYPER POTIONS": {
+      "item": "HYPER_POTION"
+    },
+    "THE_UNDER:AMULET COIN": {
+      "item": "AMULET_COIN"
+    },
     "THE_UNDER:CIPHER PEON KLOAK": {
       "sheet": "orre_trainer_cipher_grunt.png"
     },
@@ -9481,6 +9619,15 @@
     },
     "THE_UNDER:EIN FILE F": {
       "item": "EIN_FILE_F"
+    },
+    "PYRITE_BUILDING:REVIVE": {
+      "item": "REVIVE"
+    },
+    "PYRITE_BUILDING:HP UP": {
+      "item": "HP_UP"
+    },
+    "PYRITE_BUILDING:ETHER": {
+      "item": "ETHER"
     },
     "PYRITE_BUILDING:CHASER KAI AT THE LIFT": {
       "sheet": "orre_trainer_chaser_m.png"
@@ -9521,6 +9668,15 @@
     "THE_UNDER:SUBWAY TRAIN BACK": {
       "sheet": "orre_door_lift.png"
     },
+    "SHADOW_PKMN_LAB:TM EARTHQUAKE": {
+      "item": "TM149"
+    },
+    "SHADOW_PKMN_LAB:HP UP": {
+      "item": "HP_UP"
+    },
+    "SHADOW_PKMN_LAB:ELIXIR": {
+      "item": "ELIXIR"
+    },
     "SHADOW_PKMN_LAB:REVIVES": {
       "item": "REVIVE"
     },
@@ -9544,6 +9700,15 @@
     },
     "SHADOW_PKMN_LAB:FULL RESTORE": {
       "item": "FULL_RESTORE"
+    },
+    "MT_BATTLE:FULL HEAL": {
+      "item": "FULL_HEAL"
+    },
+    "MT_BATTLE:TM STEEL WING": {
+      "item": "TM239"
+    },
+    "MT_BATTLE:MT. BATTLE PRIZE": {
+      "sheet": "orre_npc_15.png"
     },
     "MT_BATTLE:MT. BATTLE RECEPTION": {
       "sheet": "orre_npc_15.png"
@@ -9643,6 +9808,15 @@
     },
     "PYRITE_CAVE:Ein File P": {
       "item": "EIN_FILE_P"
+    },
+    "RELIC_CAVE:SUPER POTION": {
+      "item": "SUPER_POTION"
+    },
+    "RELIC_CAVE:POKE BALL": {
+      "item": "POKE_BALLS"
+    },
+    "RELIC_CAVE:BURN HEALS": {
+      "item": "BURN_HEAL"
     },
     "RELIC_CAVE:Eagun": {
       "sheet": "orre_npc_eagun2.png"
@@ -14960,6 +15134,12 @@
       "sheet": "fr_136.png"
     },
     "POWER_PLANT:ELIXIR": {
+      "item": "POKE_BALL"
+    },
+    "POWER_PLANT:ITEM BALL": {
+      "item": "POKE_BALL"
+    },
+    "POWER_PLANT:ITEM BALL ": {
       "item": "POKE_BALL"
     },
     "POWER_PLANT:TM25": {
@@ -23684,7 +23864,7 @@
     "name:Cipher Admin Dakim": "orre_z_dakim.png",
     "name:Snagem Head Gonzap": "orre_z_gonzap.png",
     "name:Cipher Nascour": "orre_z_nascour.png", "orre_xd_naps.png": "orre_m_naps.png", "orre_cipher_gorigan.png": "orre_m_gorigan.png", "name:Mt. Battle Master Vander": "orre_m_vander.png", "name:Elite Four Vander": "orre_m_vander.png", "name:Area Leader Vander": "orre_m_vander.png",
-    "orre_xd_agnol.png": "orre_trainer_chaser_m.png", "orre_xd_ardos.png": "orre_m_ardos.png", "orre_xd_area_leader.png": "orre_trainer_cooltrainer_m.png", "orre_xd_bandana_guy.png": "hg_gang.png", "orre_xd_cail.png": "orre_trainer_burglar.png", "orre_xd_casual_dude.png": "pt_man1.png", "orre_xd_casual_guy.png": "pt_man5.png", "orre_xd_chobin.png": "orre_trainer_chaser_m.png", "orre_xd_cipher_rd.png": "orre_trainer_scientist.png", "orre_xd_curmudgeon.png": "pt_oldman2.png", "orre_xd_dakim.png": "orre_trainer_cipher_grunt.png", "orre_xd_ein.png": "orre_trainer_cipher_grunt.png", "orre_xd_eldes.png": "orre_m_eldes.png", "orre_xd_greevil.png": "orre_m_greevil.png", "orre_xd_lovrina.png": "orre_m_lovrina.png", "orre_xd_nascour.png": "orre_trainer_chaser_m.png", "orre_xd_navigator.png": "hg_captain.png", "orre_xd_researcher.png": "b2_c73.png", "orre_xd_snattle.png": "orre_m_snattle.png", "orre_xd_supertrainer.png": "b2_c30.png", "orre_xd_zook.png": "orre_trainer_chaser_m.png", "orre_xd_worker.png": "b2_c67.png", "orre_xd_newscaster.png": "hg_reporter.png",
+    "orre_xd_agnol.png": "g5_orre_agnol.png", "orre_xd_ardos.png": "orre_m_ardos.png", "orre_xd_area_leader.png": "g5_orre_area_leader_m.png", "orre_xd_bandana_guy.png": "hg_gang.png", "orre_xd_cail.png": "g5_orre_cail.png", "orre_xd_casual_dude.png": "pt_man1.png", "orre_xd_casual_guy.png": "pt_man5.png", "orre_xd_chobin.png": "g5_orre_chobin.png", "orre_xd_cipher_rd.png": "g5_orre_cipher_rd.png", "orre_xd_curmudgeon.png": "pt_oldman2.png", "orre_xd_dakim.png": "orre_trainer_cipher_grunt.png", "orre_xd_ein.png": "orre_trainer_cipher_grunt.png", "orre_xd_eldes.png": "orre_m_eldes.png", "orre_xd_greevil.png": "orre_m_greevil.png", "orre_xd_lovrina.png": "orre_m_lovrina.png", "orre_xd_nascour.png": "orre_trainer_chaser_m.png", "orre_xd_navigator.png": "hg_captain.png", "orre_xd_researcher.png": "b2_c73.png", "orre_xd_snattle.png": "orre_m_snattle.png", "orre_xd_supertrainer.png": "b2_c30.png", "orre_xd_zook.png": "g5_orre_zook.png", "orre_xd_worker.png": "b2_c67.png", "orre_xd_newscaster.png": "hg_reporter.png",
     "orre_leader_misty.png": "orre_trainer_leader_misty.png",
     "orre_leader_duking.png": "orre_npc_duking.png",
     "orre_leader_blaine_erika.png": "orre_trainer_leader_erika.png",
@@ -23708,18 +23888,18 @@
     "orre_engineer.png": "orre_trainer_engineer.png",
     "orre_fun_old_man.png": "orre_trainer_fun_old_man.png",
     "orre_hunter_f.png": "b2_c37.png",
-    "orre_hunter_m.png": "orre_trainer_hunter_m.png", "orre_mt_battle_master.png": "orre_c_battlus.png", "orre_justy.png": "orre_c_justy.png",
+    "orre_hunter_m.png": "orre_trainer_hunter_m.png", "orre_g5_battlus.png": "g5_orre_battlus.png", "orre_g5_justy.png": "g5_orre_justy.png",
     "orre_aqua_grunt_f.png": "orre_trainer_team_aqua_grunt_f.png", "orre_aqua_grunt_m.png": "orre_trainer_team_aqua_grunt_m.png", "orre_archie.png": "orre_trainer_teamaqua_boss.png", "orre_maxie.png": "orre_trainer_team_mahma_boss.png", "orre_magma_grunt_f.png": "orre_trainer_team_magma_grunt_f.png", "orre_magma_grunt_m.png": "orre_trainer_team_magma_grunt_m.png", "orre_giovanni.png": "orre_trainer_rocketboss.png", "orre_jessie_james.png": "orre_trainer_jessie.png", "orre_leader_evice.png": "orre_trainer_leader_evice.png", "orre_venus.png": "orre_trainer_cipher_venus.png", "orre_trainer_miror_b.png": "orre_trainer_miror_b.png", "orre_rich_boy.png": "orre_trainer_rich_boy.png", "orre_lady_gwin.png": "orre_trainer_lady.png",
     "orre_rider.png": "orre_trainer_rider.png",
     "orre_roller_boy_kaib.png": "pt_boy1.png",
     "orre_sailor.png": "orre_trainer_sailor.png",
     "orre_scientist.png": "orre_trainer_scientist.png",
-    "orre_snagem_grunt.png": "orre_trainer_burglar.png",
+    "orre_snagem_grunt.png": "g5_orre_snagem.png",
     "orre_street_performer.png": "orre_trainer_street_performer.png",
     "roughneck.png": "orre_trainer_biker.png",
     "orre_beauty.png": "orre_trainer_beauty_2.png",
     "orre_athlete.png": "orre_trainer_athlete_2.png",
-    "name:Teacher Glais": "pt_middleman2.png", "name:Navigator Lestor": "hg_captain.png", "name:Curmudgeon Nistil": "pt_oldman2.png", "name:Teacher Holen": "pt_middleman2.png",
+    "name:Teacher Glais": "g5_orre_teacher.png", "name:Navigator Lestor": "hg_captain.png", "name:Curmudgeon Nistil": "pt_oldman2.png", "name:Teacher Holen": "g5_orre_teacher.png", "name:Cipher Cmdr Exol": "g5_orre_exol.png", "name:Area Leader Taria": "g5_orre_area_leader_f.png", "name:Cooltrainer Carben": "orre_trainer_cooltrainer_m.png",
     "orre_matron.png": "pt_oldwoman1.png"
   },
   "twin_pairs": {"_about": "A trainer drawn with the first sheet has their twin on the next tile, drawn with the second (Jordan 12-10: Hoenn's Twins side by side; dungeon.py _sync_partners); keys may also be \"sprite:<battle picture>\" or \"name:<trainer>\" for a pair class (Jordan 12-13: double battle trainers stand side by side)", "g5_hoenn_twin_a.png": "g5_hoenn_twin_b.png", "sprite:g5_brains_brawn.png": "g5_hoenn_psychic_m.png", "sprite:g5_mysterious_sisters.png": "g5_hoenn_hex_maniac.png", "sprite:em_tp_78.png": "g5_hoenn_guitarist.png", "sprite:em_tp_79.png": "g5_hoenn_expert_f.png", "sprite:em_tp_80.png": "g5_hoenn_swimmer_m.png", "sprite:em_tp_17.png": "g5_hoenn_cameraman.png", "sprite:em_tp_50.png": "em_47.png", "sprite:sd_acetrainercouple.png": "em_34.png", "name:Teammates Kate & Joy": "em_47.png", "name:Teammates Kim & Iris": "em_47.png", "name:Teammates Tyra & Ivy": "em_47.png"},

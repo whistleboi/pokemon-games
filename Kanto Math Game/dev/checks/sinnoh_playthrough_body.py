@@ -41,6 +41,7 @@
 # - If the game never comes back to the player (9000 frames) that is a HANG: recorded, then the screen is closed by the
 #   script so the run can go on. One known cause, game.transitioning left True by a League battle, is cleared from then on.
 # Env: KPT_TIME (seconds before it stops and reports, default 1230), KPT_WANDER (tries before stuck, default 36).
+from src.world import sinnoh_version as _svn_skip; _svn_skip.needs_choice = lambda story: False   # (12-13: past the version screen - sinnoh_start and sinnoh_gaps click through it)
 import glob, json, time, traceback, collections
 from collections import deque
 from src.states.overworld import PlayState, CityState, AreaTransitionState

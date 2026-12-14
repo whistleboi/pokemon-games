@@ -61,7 +61,7 @@
    ["Haxorus", "M", "Mold Breaker", "Haban Berry", "Outrage|Superpower|Swords Dance|Earthquake", null],
    ["Hydreigon", "M", "Levitate", "Chople Berry", "Dragon Pulse|Dark Pulse|Fire Blast|Focus Blast", null],
    ["Dragonite", "F", "Multiscale", "Yache Berry", "Dragon Dance|Outrage|Aerial Ace|Fire Punch", null]]]]},
- {"key": "dl_rotation", "name": "The Legendary Rotation Battle!", "style": "double", "final": "Madoka", "trainers": [
+ {"key": "dl_rotation", "name": "The Legendary Rotation Battle!", "style": "rotation", "final": "Madoka", "trainers": [
   ["Veteran", "En", "Veteran_M", [
    ["Articuno", null, "Pressure", "Occa Berry", "Reflect|Blizzard|Ice Shard|Roost", null],
    ["Zapdos", null, "Pressure", "Yache Berry", "Light Screen|Thunder|Drill Peck|Roost", null],

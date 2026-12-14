@@ -106,6 +106,11 @@ def ring(game, area_key):
         if region == str(story.get_current_region()).upper() and not story.story_flags.get(flag) and all(_cond(story, c) for c in conds):
             story.story_flags[flag] = True
             return list(lines)
+    from src.world import mom_savings   # (Mom rings when she's bought you something, HGSS)
+    if str(story.get_current_region()).upper() in mom_savings.REGIONS:
+        mom = mom_savings.call_lines(story)
+        if mom:
+            return mom
     c = contacts(story)
     region = str(story.get_current_region()).upper()
     data = game.loader.area_data.get("STORY_PROGRESSION", {}) if isinstance(getattr(game.loader, "area_data", None), dict) else {}

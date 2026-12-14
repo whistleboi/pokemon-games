@@ -35,7 +35,7 @@ SP = prog["STORY_PROGRESSION"]
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())   # (settle, heard, town, until, _opts, talk, walked, team_of, go: shared, Checks C5)
 
 
-BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState")
+BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState", "TripleBattleState", "RotationBattleState")
 
 
 def win(b):

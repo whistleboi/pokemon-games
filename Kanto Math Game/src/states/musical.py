@@ -6,7 +6,9 @@ Pokemon (Black 2's eight: head, face, body, waist, two ears, two arms; Jordan's 
 the Pokemon to take it off. The show: your Pokemon and three others dance to the show's song on Black 2's own stage;
 three times a math question pops up (Jordan's call "Math for the spotlight"): a right answer turns the spotlight on
 your Pokemon and the crowd cheers, a wrong one lets another dancer steal it. Then the curtain, the photo, and the
-owner's review. Scoring after Black 2's: each kind of Prop pleases its part of the 200-strong audience (the show's own
+owner's review. Prop appeal (12-13, Jordan's gap card): a Pokemon holding a Prop in an arm can use it any time in the
+dance (the APPEAL buttons, or A / S): the spotlight goes to whoever appealed last, and an appeal nobody steals before it ends
+draws applause (more in your own solo). The rivals with arm Props appeal too. Scoring after Black 2's: each kind of Prop pleases its part of the 200-strong audience (the show's own
 kind 80, the opposite 20, the others 40, 20 at random), shared with the other dancers' Props of that kind; the
 spotlights add to it. src/world/musical.py keeps the Prop Case, the fans and the owner's gifts."""
 import math
@@ -22,6 +24,9 @@ KIND_COLOR = {"Cool": (70, 120, 230), "Cute": (240, 110, 170), "Elegant": (160, 
 SLOTS = ["head", "ear0", "ear1", "face", "body", "waist", "arm0", "arm1"]
 SPOTLIGHTS = 3
 SPOT_POINTS = 15
+APPEAL_MS = 1800       # (an appeal: the spotlight this long; nobody steals it, the crowd applauds)
+APPEAL_WAIT = 2500     # (before the same Pokemon can appeal again)
+APPEAL_POINTS = 6      # (applause; twice in your own solo)
 RIVAL_NAMES = ["Lady Ava", "Rich Boy Kent", "Socialite Nell", "Dancer Mika", "Gentleman Ross", "Lass Pippa", "Artist Juno",
                "Harlequin Bo", "Parasol Lady Ines", "Pokefan Ollie"]
 RIVAL_MONS = [506, 509, 511, 513, 515, 517, 519, 522, 527, 529, 531, 532, 535, 540, 546, 548, 550, 551, 554, 556, 557, 562,
@@ -40,6 +45,12 @@ class Performer:
         self.name, self.mon, self.img, self.worn, self.is_player = name, mon, img, dict(worn), is_player
         self.spot = 0      # (spotlights won)
         self.score = 0
+        self.applause = 0  # (appeals the crowd applauded: a solo's count twice)
+        self.next_appeal = 0
+        self.plan = []     # (a rival's appeal times, show time)
+
+    def arm_props(self):
+        return [self.worn[s] for s in ("arm0", "arm1") if s in self.worn]
 
 
 class MusicalState(GameState):
@@ -70,6 +81,9 @@ class MusicalState(GameState):
         self.banner = ("", 0)
         self.cheers = []    # (x, y, born, colour)
         self.photo = None
+        self.appeal = None  # (performer index, prop id, show time it began)
+        self.solo = None    # (performer index, until): whose solo it is
+        self.appeal_btns = []
         self.review = []
         self.result = None
         self.game.music.play_file("unova/msl_dressup")
@@ -183,7 +197,8 @@ class MusicalState(GameState):
         total = {k: sum(self._kinds(p.worn)[k] for p in self.performers) for k in KIND_COLOR}
         for p in self.performers:
             mine = self._kinds(p.worn)
-            p.score = int(sum(mine[k] / total[k] * aud[k] for k in KIND_COLOR if total[k])) + p.spot * SPOT_POINTS
+            p.score = (int(sum(mine[k] / total[k] * aud[k] for k in KIND_COLOR if total[k])) + p.spot * SPOT_POINTS
+                       + p.applause * APPEAL_POINTS)
 
     # ------------------------------------------------------------------------------------------------- set-up
     def _team(self):
@@ -242,6 +257,12 @@ class MusicalState(GameState):
                     hit = opts[n] if n < len(opts) else None
                 if hit:
                     self._click(hit[1])
+            elif self.stage == "show" and self.math_ui is None:
+                hit = next((k for k, r in enumerate(self.appeal_btns) if pos and r.collidepoint(pos)), None)
+                if key in (pygame.K_a, pygame.K_s):
+                    hit = 0 if key == pygame.K_a else 1
+                if hit is not None:
+                    self._appeal(0, hit)
             elif self.stage in ("photo", "review") and (pos or key in (pygame.K_RETURN, pygame.K_SPACE)):
                 self._next()
 
@@ -281,6 +302,11 @@ class MusicalState(GameState):
         me = Performer(self.game.player_name or "You", self.mon, None, self.worn, is_player=True)
         self.performers = [me] + self._rivals()
         self.order = [1, 0, 2, 3]   # (left to right on stage: you second)
+        rng = random.Random()
+        for p in self.performers[1:]:   # (the rivals' appeals: a few, through the dance, if they hold a Prop in an arm)
+            if p.arm_props():
+                p.plan = sorted(rng.randint(2500, 34500) for _ in range(rng.randint(1, 4)))
+        self.appeal = self.solo = None
         self.show_t, self._last_tick = 0, pygame.time.get_ticks()
         self.events_done = set()
         self.asked = 0
@@ -300,11 +326,51 @@ class MusicalState(GameState):
                 self.events_done.add(at)
                 self._cue(what)
                 break
+        if self.math_ui is None:
+            self._appeals_tick()
+
+    # ---- Prop appeal (Black 2's: an arm Prop, used in the dance)
+    def _appeal(self, i, k=0):
+        """Performer i uses its k-th arm Prop: the spotlight is theirs (stolen from whoever had it). True if they could."""
+        p = self.performers[i]
+        arms = p.arm_props()
+        if not arms or self.show_t < 1500 or self.show_t > 35000 or self.show_t < p.next_appeal:
+            return False
+        pid = arms[min(k, len(arms) - 1)]
+        if self.appeal and self.appeal[0] != i:
+            q = self.performers[self.appeal[0]]
+            self.banner = ("%s's %s stole the spotlight from %s's %s!" % (p.name, self._mon_name(p), q.name, self._mon_name(q)),
+                           self.show_t + 1600)
+        else:
+            self.banner = ("%s's %s shows off its %s!" % (p.name, self._mon_name(p), self.data["props"][pid]["name"]),
+                           self.show_t + 1600)
+        self.appeal = (i, pid, self.show_t)
+        self.light = (i, self.show_t + APPEAL_MS)
+        p.next_appeal = self.show_t + APPEAL_WAIT
+        return True
+
+    def _appeals_tick(self):
+        t = self.show_t
+        for i, p in enumerate(self.performers[1:], 1):
+            if p.plan and t >= p.plan[0]:
+                p.plan.pop(0)
+                self._appeal(i)
+        if self.appeal and t >= self.appeal[2] + APPEAL_MS:   # (nobody stole it: applause)
+            i = self.appeal[0]
+            in_solo = self.solo is not None and self.solo[0] == i and self.appeal[2] <= self.solo[1]
+            self.performers[i].applause += 2 if in_solo else 1
+            self._cheer(i, 8 if in_solo else 4)
+            if i == 0:
+                self.banner = ("The crowd applauds %s's %s!%s" % (self.performers[0].name, self._mon_name(self.performers[0]),
+                                                                   " What a solo!" if in_solo else ""), t + 1600)
+            self.appeal = None
 
     def _cue(self, what):
         if what.startswith("solo:"):
             i = int(what[5:])
             self.light = (i, self.show_t + 2800)
+            self.solo = (i, self.show_t + 2800)
+            self.appeal = None
             self.banner = ("%s's %s takes a solo!" % (self.performers[i].name, self._mon_name(self.performers[i])), self.show_t + 2600)
             self._cheer(i, 6)
         elif what == "ask":
@@ -327,6 +393,7 @@ class MusicalState(GameState):
     def _ask(self):
         from src.ui.widgets import MathBattleUI
         self.asked += 1
+        self.appeal = None
         self.problem, self.answer, self.options = self.game.math.generate(self.game.story_manager.get_math_level(), num_options=4)
         self.math_ui = MathBattleUI(self.game, self.problem, self.options, self._answer)
         self.game.ui_manager.add_element(self.math_ui)
@@ -393,7 +460,8 @@ class MusicalState(GameState):
                   "Owner: Thank you for taking part today! Please join another Musical!"]
         self.review = lines
         self.result = {"show": self.show["name"], "kind": self.show["kind"], "place": place, "look": look, "accent": accent,
-                       "weak": weak, "points": me.score}
+                       "weak": weak, "points": me.score,
+                       "mon": self._mon_name(me)}
 
     def _finish(self):
         from src.world import feats as _feats
@@ -618,3 +686,16 @@ class MusicalState(GameState):
             box = pygame.Rect(16, 16, w - 32, 70)
             theme.draw_textbox(screen, box)
             self._text(screen, text, box, f["button"])
+        self.appeal_btns = []
+        arms = self.performers[0].arm_props() if self.performers else []
+        if arms and 1500 < t < 35000 and self.math_ui is None:   # (your arm Props: tap one to appeal)
+            ready = t >= self.performers[0].next_appeal
+            for k, pid in enumerate(arms):
+                r = pygame.Rect(w - 170 - k * 160, 100, 150, 120)
+                pygame.draw.rect(screen, (250, 236, 200) if ready else (120, 110, 100), r, border_radius=16)
+                pygame.draw.rect(screen, (230, 170, 40) if ready else (80, 70, 60), r, 4, border_radius=16)
+                img = self._prop_img(pid, 76)
+                if img is not None:
+                    screen.blit(img, img.get_rect(center=(r.centerx, r.centery - 10)))
+                theme.shadow_text(screen, "APPEAL (%s)" % "AS"[k], f["label"], r.centerx, r.bottom - 22, align="center")
+                self.appeal_btns.append(r)

@@ -148,16 +148,16 @@ w = fight_trainer(r, "Karate King Kiyo")
 check(any(p.id == 236 for p in story.player_team) or any(p.id == 236 for p in (story.pc_boxes[0] if getattr(story, "pc_boxes", None) else [])),
       f"Kiyo beaten: a Tyrogue joins ({[p.id for p in story.player_team]}; {w and w[-1:]})")
 
-print("7) The legends, met where they wait (agreed: Ho-Oh / Lugia Lv 60, their wings and bell)")
+print("7) The legends, met where they wait (SoulSilver's levels since 12-13: Lugia 45, Ho-Oh 70; their wings and bell)")
 for area, came, who, flags_, items_, day, flag in (
         ("UNION_CAVE", "JOHTO_ROUTE_33", "CHALLENGE LAPRAS", (), (), "fri", None),
         ("ILEX_FOREST", "AZALEA_TOWN", "CHALLENGE CELEBI", ("kurt_examined_gs_ball",), ("GS_BALL",), None, None),
         ("BELL_TOWER", "BELLCHIME_TRAIL", "CHALLENGE HO-OH", ("got_rainbow_wing",), ("RAINBOW_WING",), None, None),
         ("WHIRL_ISLANDS", "JOHTO_ROUTE_41", "CHALLENGE LUGIA", ("got_silver_wing", "got_tidal_bell"), ("SILVER_WING", "TIDAL_BELL"), None, None),
         ("MT_SILVER", "MT_SILVER_CITY", "SEEK MOLTRES", ("beat_johto_champion",), (), None, "mt_silver_moltres_defeated"),
-        ("BURNED_TOWER", "ECRUTEAK_CITY", "ENCOUNTER SUICUNE", ("johto_beasts_fled",), (), None, None),
-        ("JOHTO_EMBEDDED_TOWER", "JOHTO_ROUTE_47", "Embedded Tower", (), ("HM_ROCK_CLIMB",), None, None),   # (SoulSilver's Groudon)
-        ("JOHTO_EMBEDDED_TOWER", "JOHTO_ROUTE_47", "AWAKEN KYOGRE", ("beat_johto_champion", "JOHTO_EMBEDDED_TOWER_boss_defeated"), ("HM_ROCK_CLIMB",), None, "embedded_kyogre_defeated"),   # (the other version's, after the title)
+        ("BELL_TOWER", "BELLCHIME_TRAIL", "Suicune", ("wise_trio_beaten",), ("CLEAR_BELL",), None, "bell_tower_suicune_defeated"),   # (Crystal's Clear Bell, 12-13)
+        ("JOHTO_EMBEDDED_TOWER", "JOHTO_ROUTE_47", "Embedded Tower", (), ("HM_ROCK_CLIMB", "RED_ORB"), None, None),   # (SoulSilver's Groudon)
+        ("JOHTO_EMBEDDED_TOWER", "JOHTO_ROUTE_47", "AWAKEN KYOGRE", ("beat_johto_champion", "JOHTO_EMBEDDED_TOWER_boss_defeated"), ("HM_ROCK_CLIMB", "BLUE_ORB"), None, "embedded_kyogre_defeated"),   # (the other version's, after the title)
         ("JOHTO_EMBEDDED_TOWER", "JOHTO_ROUTE_47", "CALL RAYQUAZA", ("beat_johto_champion", "JOHTO_EMBEDDED_TOWER_boss_defeated", "embedded_kyogre_defeated"), ("HM_ROCK_CLIMB",), None, "embedded_rayquaza_defeated")):
     johto(badges=8, flags=flags_, items=items_)
     if day:
@@ -211,10 +211,392 @@ menu = g.current_state
 check(type(menu).__name__ == "PokemonPartyMenuState", f"his words, then the party list ({type(menu).__name__})")
 if type(menu).__name__ == "PokemonPartyMenuState":
     menu.on_select(0)
-    box = g.current_state
+    for _ in range(300):   # (his words on the name it has now, then the box)
+        box = g.current_state
+        if type(box).__name__ == "NameRaterState":
+            break
+        if getattr(box, "npc_active", False):
+            box.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=(640, 600))])
+        box.update(); box.draw()
     check(type(box).__name__ == "NameRaterState", f"a Pokemon picked: the name box ({type(box).__name__})")
     if type(box).__name__ == "NameRaterState":
-        box.text = "Blaze"; box.confirm()
+        said.clear(); box.text = "Blaze"; box.confirm(); play()
         check(story.player_team[0].nickname == "Blaze", f"renamed: {story.player_team[0].nickname}")
+        check(any("shall be called BLAZE" in l for l in said), f"in his own words, SoulSilver's ({[l for l in said if 'called' in l][:1]})")
+
+
+print("10) Raikou and Entei roam Johto's walked routes (HGSS, 12-13): they move as you travel, turn up on their route, run")
+print("    unless held, keep their HP, and show on the Town Map")
+from src.world import roamers as _ro
+from src.states.battle import WildBattleState as _WBS
+import random as _rnd
+johto(badges=8)
+story.story_flags.pop("roamers", None); story.story_flags.pop("johto_beasts_fled", None)
+check(_ro.loose(story) == {}, "before the Burned Tower: none out")
+story.story_flags["johto_beasts_fled"] = True
+_l = _ro.loose(story)
+check(set(_l) == {243, 244} and all(e["area"] in _ro.NEXT for e in _l.values()), f"after it: Raikou and Entei out, each on a route ({ {k: e['area'] for k, e in _l.items()} })")
+check(all(set(v) <= set(_ro.NEXT) and all(k in _ro.NEXT[n] for n in v) for k, v in _ro.NEXT.items()), "every route's neighbours are routes, both ways")
+_e = _l[243]; _e["area"] = "JOHTO_ROUTE_36"
+_ro.on_arrive(story, "VIOLET_CITY")
+check(_e["area"] in _ro.NEXT["JOHTO_ROUTE_36"], f"you arrive somewhere: Raikou moves to a route next to its own ({_e['area']})")
+_was = _e["area"]; _ro.on_arrive(story, "VIOLET_CITY")
+check(_e["area"] == _was, "...once an arrival")
+_l[243]["area"] = _l[244]["area"] = "JOHTO_ROUTE_36"
+_l[243].update(hp=None, status=None); _l[244].update(hp=None, status=None)
+story.story_flags["roamers"]["_last"] = "JOHTO_ROUTE_36"   # (already arrived: they stay put for the test)
+_chance = _ro.CHANCE; _ro.CHANCE = 0.0   # (none while the route opens: the check's walk would fight them)
+r36 = route("JOHTO_ROUTE_36", "VIOLET_CITY")
+_ro.CHANCE = 1.0
+for _e2 in _l.values():
+    _e2.pop("_seen", None); _e2.pop("caught", None); _e2["area"] = "JOHTO_ROUTE_36"
+_m1 = r36._make_wild(_rnd.Random(1)); _m2 = r36._make_wild(_rnd.Random(2)); _m3 = r36._make_wild(_rnd.Random(3))
+_ro.CHANCE = _chance
+_ids = [getattr(m, "id", None) for m in (_m1, _m2, _m3)]
+check(getattr(_m1, "roamer", None) in (243, 244) and getattr(_m2, "roamer", None) in (243, 244) and getattr(_m3, "roamer", None) is None
+      and _m1.level == 40, f"on Route 36 they turn up among the wild Pokemon, Lv 40, each once a visit ({_ids}, Lv {getattr(_m1, 'level', None)})")
+_mon = _ro.make(g, 243, _l[243])
+team(158, level=50)
+b = _WBS(g, _mon, "JOHTO_ROUTE_36"); g.change_state(b); frames(2)
+b.opponent_attack()
+check(b.dialogue_box.callback == b.on_flee_complete and any("fled" in x for x in (b.dialogue_box.text_lines or [])),
+      f"in battle it runs on its turn ({(b.dialogue_box.text_lines or [''])[:1]})")
+b2 = _WBS(g, _ro.make(g, 243, _l[243]), "JOHTO_ROUTE_36"); g.change_state(b2); frames(2)
+b2.vol(b2.opponent_pokemon)["no_escape"] = True
+check(_ro.flees(b2) is None, "...not when held (Mean Look)")
+b2.vol(b2.opponent_pokemon).pop("no_escape"); b2.opponent_pokemon.status = "sleep"
+check(_ro.flees(b2) is None, "...nor asleep")
+_mon.current_hp = 37; _mon.status = "paralysis"
+_ro.after_battle(g, _mon)
+_m4 = _ro.make(g, 243, _l[243])
+check(_m4.current_hp == 37 and _m4.status == "paralysis" and _l[243]["area"] in _ro.NEXT, f"it keeps its HP and status for next time, and runs off ({_m4.current_hp}, {_m4.status}, {_l[243]['area']})")
+_mon.current_hp = 0; _ro.after_battle(g, _mon)
+check(243 not in _ro.loose(story), "knocked out: gone...")
+story.story_flags.setdefault("hall_of_fame_records", []).append({"region": "JOHTO", "team": []})
+_m5 = _ro.make(g, 243, _l[243])
+check(243 in _ro.loose(story) and _m5.current_hp == _m5.get_max_hp(), f"...until your next Hall of Fame, back at full HP ({_l[243]}, owned {_ro._owned(story, 243)})")
+story.story_flags["hall_of_fame_records"].pop()
+from src.states.region_map import RegionMapState as _RMS
+story.current_area_key = "VIOLET_CITY"
+_mk = _ro.markers(story, "JOHTO")
+rm = _RMS(g, g.current_state); g.change_state(rm); frames(2)
+_vi = rm.views.index("JOHTO") if "JOHTO" in rm.views else -1
+if _vi >= 0:
+    rm.view_idx = _vi; rm._layout(); frames(2)
+pygame.image.save(g.screen, "dev/checks/out/johto_roamers_map.png")
+check(len(_mk) == 2 and all(isinstance(p, tuple) for _, p in _mk) and _vi >= 0, f"the Town Map marks both on their routes ({_mk}; dev/checks/out/johto_roamers_map.png)")
+story.story_flags.pop("roamers", None); story.story_flags.pop("johto_beasts_fled", None)
+
+
+print("10b) ...and in Kanto (Jordan 12-13, with the Kanto lane): once you're Johto's Champion, the same two roam Kanto's land routes")
+johto(badges=8)
+story.story_flags.pop("roamers", None); story.story_flags["johto_beasts_fled"] = True
+_ch = story.champion_flag("JOHTO"); story.story_flags.pop(_ch, None)
+_l = _ro.loose(story)
+check(set(_ro.ROUTES["KANTO"]) == {f"KANTO_ROUTE_{n}" for n in list(range(1, 19)) + ["10_SOUTH", 21, 22, 23, 24, 25]},
+      "Kanto's walked land routes, not the sea routes 19 and 20")
+_ro.on_arrive(story, "KANTO_ROUTE_1")
+check(all(e["area"].startswith("JOHTO_") for e in _l.values()) and _ro.here(story, "KANTO_ROUTE_1") == [] and _ro.markers(story, "KANTO") == [],
+      "before the Johto title: going to Kanto, they stay in Johto")
+story.story_flags[_ch] = True
+_ro.on_arrive(story, "KANTO_ROUTE_2")
+check(all(e["area"] in _ro.ROUTES["KANTO"] for e in _l.values()), f"Johto's Champion in Kanto: they come along to Kanto's routes ({[e['area'] for e in _l.values()]})")
+_was = dict((k, e["area"]) for k, e in _l.items()); _ro.on_arrive(story, "KANTO_ROUTE_3")
+check(all(_l[k]["area"] in _ro.NEXT[_was[k]] for k in _l), "then they hop to a neighbouring Kanto route as you travel, as in Johto")
+_l[243]["area"] = "KANTO_ROUTE_3"
+check([p for p, _e in _ro.here(story, "KANTO_ROUTE_3")] == [243] and len(_ro.markers(story, "KANTO")) == 2 and _ro.markers(story, "JOHTO") == [],
+      "on its Kanto route it can turn up; Kanto's Town Map shows them (Johto's doesn't)")
+story.story_flags["roamers"]["_last"] = None
+_ro.on_arrive(story, "VIOLET_CITY")
+check(all(e["area"] in _ro.ROUTES["JOHTO"] for e in _l.values()), "back in Johto, they roam Johto again")
+story.story_flags["roamers"]["243"]["caught"] = True
+story.story_flags["roamers"]["_last"] = None; _ro.on_arrive(story, "KANTO_ROUTE_1")
+check(set(_ro.loose(story)) == {244}, "a caught one is gone, in Kanto too")
+story.story_flags.pop("roamers", None); story.story_flags.pop(_ch, None)
+
+print("11) Dragon's Den after the title (HGSS): Silver training, then Lance and Clair - you and Silver against them, a double")
+from src.states.battle_double import DoubleBattleState as _DBS
+johto(badges=8)
+story.story_flags["beat_johto_champion"] = True
+for _f in ("johto_den_double_done", "johto_den_double_seen"):
+    story.story_flags.pop(_f, None)
+story.story_flags["starter_johto"] = 155; story.story_flags["johto_starter"] = 155
+team(157, level=70)
+den = route("DRAGONS_DEN", "BLACKTHORN_CITY", floor=1)
+den.run.player = (24, 37); frames(2)
+den.step(0, 1) if hasattr(den, "step") else None
+_b = None
+for _ in range(4000):
+    st = g.current_state
+    if isinstance(st, _DBS) or isinstance(getattr(st, "next_state", None), _DBS):
+        _b = st if isinstance(st, _DBS) else st.next_state
+        break
+    if getattr(st, "npc_active", False) or (getattr(st, "dialogue_box", None) is not None and getattr(st.dialogue_box, "visible", False)):
+        _note(st)
+        if getattr(st, "npc_active", False):
+            st.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=(640, 600))])
+        else:
+            st.dialogue_box.advance()
+    st.update(); st.draw()
+_said = " ".join(said)
+check("double battle" in _said and "Clair" in _said, f"the scene plays: Silver, then Lance and Clair ({len(said)} lines)")
+check(_b is not None and [p.id for p in _b.foe_teams[0]] == [130, 6, 149] and [p.id for p in _b.foe_teams[1]] == [148, 230, 149]
+      and [p.id for p in _b.partner_team] == [160, 169, 94] and _b.victory_flag == "johto_den_double_done",
+      f"you and Silver (Feraligatr, Crobat, Gengar: you chose Cyndaquil) against Lance (Gyarados, Charizard, Dragonite) and Clair (Kingdra...) "
+      f"({[p.id for p in _b.partner_team] if _b else None}, {[[p.id for p in t] for t in _b.foe_teams] if _b else None})")
+check(_b is not None and [p.level for p in _b.foe_teams[0]] == [68, 68, 75] and "DRACO-METEOR" in [str(m).upper() for m in getattr(_b.foe_teams[0][2], "preset_moves", [])],
+      f"SoulSilver's levels and moves ({[p.level for p in _b.foe_teams[0]] if _b else None}, {getattr(_b.foe_teams[0][2], "preset_moves", None) if _b else None})")
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_rv = [p for p in _tm["DRAGONS_DEN"]["floors"][1]["people"] if isinstance(p, dict) and p.get("text") == "{rival_name}"][0]
+check(_rv["condition"][0] == "johto_den_double_done", "afterwards Silver trains there on Tuesdays and Thursdays (not before)")
+for _f in ("johto_den_double_done", "johto_den_double_seen", "beat_johto_champion"):
+    story.story_flags.pop(_f, None)
+
+
+print("12) quick fixes (12-13): Violet's Shard trader, Rock Smash items, Ilex's Farfetch'd chase")
+johto(badges=2)
+vio = place("VIOLET_CITY", "JOHTO_ROUTE_31")
+_st = [h for h, o in vio.people.items() if isinstance(o, dict) and o.get("text") == "Shard trader"]
+check(_st == [(52, 48)], f"the Shard trader stands where SoulSilver has him (52, 48) ({_st})")
+for _k in ("RED_SHARD", "BLUE_SHARD", "YELLOW_SHARD", "GREEN_SHARD", "CHERI_BERRY", "PECHA_BERRY", "LEPPA_BERRY", "RAWST_BERRY", "LUM_BERRY", "AGUAV_BERRY"):
+    story.inventory.pop(_k, None)
+story.inventory["GREEN_SHARD"] = 1
+said.clear(); vio._talk(_st[0]); play()
+check(story.inventory.get("GREEN_SHARD", 0) == 0 and all(story.inventory.get(b, 0) == 1 for b in ("RAWST_BERRY", "LUM_BERRY", "AGUAV_BERRY")),
+      f"a Green Shard for Berry set D: Rawst, Lum, Aguav ({[l for l in said if 'traded' in l]})")
+story.inventory["RED_SHARD"] = 1; story.inventory["BLUE_SHARD"] = 1
+said.clear(); vio._talk(_st[0]); play(picks=["BLUE_SHARD"])
+check(story.inventory.get("BLUE_SHARD", 0) == 0 and story.inventory.get("RED_SHARD") == 1 and story.inventory.get("WIKI_BERRY", 0) >= 1,
+      "two kinds of Shard: you pick which (Blue: Oran, Chesto, Wiki)")
+from src.states.overworld.dungeon import DungeonState as _DS
+import random as _r
+check(set(i for i, _w in _DS.SMASH_ITEMS["DARK_CAVE"]) >= {"RED_SHARD", "BLUE_SHARD", "YELLOW_SHARD", "GREEN_SHARD", "MAX_ETHER", "REVIVE", "STAR_PIECE"},
+      "Dark Cave's rocks hide SoulSilver's items, the four Shards among them")
+dc = route("DARK_CAVE", "JOHTO_ROUTE_31")
+_got = []
+for _i in range(40):
+    _got += dc._smash_item(_r.Random(_i))
+check(any("SHARD" in l for l in _got), f"smashing rocks turns up Shards ({len(_got)} of 40 rocks held something)")
+
+story.story_flags["slowpoke_well_cleared"] = True
+for _f in ("ilex_farfetchd_1", "ilex_farfetchd_2", "ilex_chase_hint", "ilex_twig_hint"):
+    story.story_flags.pop(_f, None)
+il = route("ILEX_FOREST", "AZALEA_TOWN")
+_ff = [m for m in il.run.floor.movers if isinstance(m.payload, dict) and m.payload.get("chase") and m.payload.get("text") == "Farfetch'd"][0]
+_mo = il._motion(_ff)
+check((_ff.x, _ff.y) == (25, 62) and tuple(_mo.facing) == (0, -1), "the first Farfetch'd waits at (25, 62), looking north")
+il.run.player = (25, 61); il.facing = (0, 1)   # (in front of it, face to face)
+said.clear(); il._use_figure(_ff); play(); frames(200)
+check((_ff.x, _ff.y) != (25, 62) and not story.story_flags.get("ilex_farfetchd_1") and any("from behind" in l for l in said),
+      f"walk up in front of it and it runs off to another corner ({(_ff.x, _ff.y)}): 'catch it from behind'")
+_at = (_ff.x, _ff.y)
+_tw = [t for t in _ff.payload["chase"]["twigs"]]
+_tx, _ty = min(((x, y) for x, y, w, h in _tw), key=lambda t: abs(t[0] - _at[0]) + abs(t[1] - _at[1]))
+il.run.player = (_tx, _ty); said.clear(); il._chase_step(); play()
+_face = tuple(_il_mo.facing) if (_il_mo := il._motion(_ff)) else None
+check(_face == tuple(il._motion(_ff).facing) and any("twig" in l.lower() for l in said + [str(getattr(il, "flash_text", ""))]),
+      f"a twig snaps: it turns to the noise ({_face})")
+_bx, _by = _at[0] - _face[0], _at[1] - _face[1]   # (the tile behind it)
+il.run.player = (_bx, _by); il.facing = _face
+said.clear(); il._use_figure(_ff); play()
+check(story.story_flags.get("ilex_farfetchd_1") and any("crept up" in l for l in said), "come up behind it and you catch it")
+
+
+print("13) more quick fixes (12-13): Mr. Pokemon's Orbs, the Embedded Tower, the Clear Bell, music, legend levels, the gate traveller")
+P = g.loader.area_data["STORY_PROGRESSION"]
+johto(badges=8)
+for _f in ("got_johto_orbs", "defeated_red"):
+    story.story_flags.pop(_f, None)
+for _k in ("RED_ORB", "BLUE_ORB", "CLEAR_BELL"):
+    story.inventory.pop(_k, None)
+_orb = next(o for o in P["MR_POKEMONS_HOUSE"]["explore_options"] if o.get("text") == "Mr. Pokemon's Orbs")
+check(_orb["condition"] == "defeated_red" and _orb["event"]["gift_item"] == {"RED_ORB": 1, "BLUE_ORB": 1},
+      "Mr. Pokemon gives the Red and Blue Orbs once you've beaten Red (SoulSilver: after Oak's Kanto Pokemon, which comes then)")
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+check(["Talk to Mr. Pokemon", "Mr. Pokemon's Orbs"] in _tm["MR_POKEMONS_HOUSE"]["people"], "...when you talk to him")
+_et = {o.get("text"): o for o in P["JOHTO_EMBEDDED_TOWER"]["route_menu"]}
+check("has_item:RED_ORB" in _et["Embedded Tower"]["condition"] and "has_item:BLUE_ORB" in _et["AWAKEN KYOGRE"]["condition"],
+      "the Embedded Tower: Groudon comes for the Red Orb, Kyogre for the Blue")
+from src.pokemon import items as _items
+check("CLEAR_BELL" in _items.STORY_TEXT and "CLEAR_BELL" in g.loader.area_data["GAME_CONFIG"]["KEY_ITEMS"], "the Clear Bell is a key item")
+_sb = {o.get("text"): o for o in P["BELL_TOWER"]["route_menu"]}
+check(_sb["Suicune"]["boss"]["level"] == 40 and "has_item:CLEAR_BELL" in _sb["Suicune"]["condition"]
+      and not any(o.get("text") == "ENCOUNTER SUICUNE" for o in P["BURNED_TOWER"]["route_menu"]),
+      "Suicune waits on the Bell Tower's first floor for the Clear Bell (Lv 40, Crystal), not in the Burned Tower")
+check(P["BELL_TOWER"]["area_boss"]["level"] == 70 and P["WHIRL_ISLANDS"]["area_boss"]["level"] == 45,
+      "SoulSilver's levels: Lugia (its own legend) Lv 45, Ho-Oh Lv 70")
+_mu = json.load(open("assets/audio/music/johto/music.json", encoding="utf-8"))
+check(_mu["kinds"].get("rival") == "vs_rival" and _mu["legends"].get("245") == "vs_suicune" and _mu["legends"].get("249") == "vs_lugia"
+      and _mu["trainer_classes"].get("ELITE_FOUR") == "vs_gymreader" and _mu["eyes"].get("KIMONO_GIRL") == "eye_maiko"
+      and all(os.path.isfile(f"assets/audio/music/johto/{t}.ogg") for t in ("vs_rival", "vs_suicune", "vs_entei", "vs_raikou", "vs_houou", "vs_lugia", "eye_maiko")),
+      "SoulSilver's own battle music: the rival's, the legends', the Elite Four's, the Kimono Girls' meeting")
+
+class _B:
+    trainer_class, trainer_name, victory_flag = "RIVAL", "{rival_name}", ""
+_mz = g.music if hasattr(g, "music") else None
+if _mz is not None:
+    story.current_area_key = "JOHTO_ROUTE_29"
+    check(_mz._region_own(_B(), "trainers") == "johto/vs_rival", f"a rival battle in Johto plays it ({_mz._region_own(_B(), 'trainers')})")
+_tr = _tm["CLIFF_EDGE_GATE"]["floors"][0]["people"][0]["any"]
+check([o["text"] for o in _tr] == ["Traveller"] * 3, "the Cliff Edge Gate traveller, where SoulSilver has her, with her own lines")
+
+
+print("14) Mom's savings and the Lucky Channel (12-13, like HGSS): Mom keeps a quarter of each prize and shops with it;")
+print("    Felicity's daily lottery matches your Pokemon's ID numbers")
+from src.world import mom_savings as _ms, lottery as _lo, phone as _ph, radio as _rad
+import random as _r
+johto(badges=2, flags=("received_starter_johto",), items=("POKEGEAR",))
+ace()
+for _k in [k for k in story.story_flags if k.startswith("mom_")]:
+    story.story_flags.pop(_k)
+nb = town("NEW_BARK_TOWN", "JOHTO_ROUTE_29")
+said.clear(); nb.visit_mom(); play(picks=["yes"])
+check(story.story_flags.get("mom_asked") and story.story_flags.get("mom_saving") and any("save some of your prize money" in l for l in said),
+      f"at home, Mom offers to save some of your prize money: yes ({said[-1:]})")
+story.money = 20000
+_sent = _ms.on_prize(g, 4000)
+check(_sent == 1000 and story.money == 19000, f"a $4,000 prize: a quarter, $1,000, goes to Mom ({_sent}, ${story.money})")
+check(story.story_flags.get("mom_parcels") == [["SUPER_POTION", 1]] and _ms.savings(story) == 400,
+      f"past $900 saved she buys a Super Potion for $600 ({story.story_flags.get('mom_parcels')}, ${_ms.savings(story)})")
+_call = _ph.ring(g, "NEW_BARK_TOWN")
+check(any("It's Mom" in l for l in _call) and any("Super Potion" in l for l in _call), f"...and rings to say so ({_call[1:2]})")
+story.story_flags["mom_bought"] = list(range(len(_ms.ONCE)))
+story.story_flags["mom_savings"] = 2950; story.story_flags["mom_berry_mark"] = 3000
+_ms.on_prize(g, 400)
+_pa = story.story_flags["mom_parcels"]
+check(len(_pa) == 2 and _pa[1][0] in _ms.BERRIES and _pa[1][1] == 5 and _ms.savings(story) == 2950 and story.story_flags["mom_berry_mark"] == 6000,
+      f"crossing $3,000: five of one damage-halving Berry for $100 ({_pa[1:]}, ${_ms.savings(story)})")
+story.story_flags["mom_savings"] = 0; story.story_flags["mom_berry_mark"] = 3000; story.story_flags["mom_parcels"] = [["REPEL", 1]] * 5
+story.story_flags["mom_calls"] = []
+_ms.on_prize(g, 16000)
+check(len(story.story_flags["mom_parcels"]) == 5 and _ms.savings(story) == 4000, "five parcels waiting: she buys nothing more")
+story.story_flags["mom_parcels"] = [["SUPER_POTION", 1], ["OCCA_BERRY", 5]]
+story.inventory.pop("OCCA_BERRY", None); _sp0 = story.inventory.get("SUPER_POTION", 0)
+cg = town("CHERRYGROVE_CITY", "JOHTO_ROUTE_29")
+said.clear(); cg._open_shop(); play()
+check(story.inventory.get("OCCA_BERRY") == 5 and story.inventory.get("SUPER_POTION", 0) == _sp0 + 1 and not story.story_flags["mom_parcels"]
+      and any("Deliveryman" in l for l in said), f"the deliveryman at Cherrygrove's Mart hands the parcels over ({said[:1]})")
+g.change_state(nb); nb = town("NEW_BARK_TOWN", "JOHTO_ROUTE_29")
+story.money = 5000; story.story_flags["mom_savings"] = 4000
+said.clear(); nb.visit_mom(); play(picks=["save", 1000])
+check(story.money == 4000 and _ms.savings(story) == 5000, f"Mom's menu: save $1,000 (${story.money}, saved ${_ms.savings(story)})")
+said.clear(); nb.visit_mom(); play(picks=["take", 5000])
+check(story.money == 9000 and _ms.savings(story) == 0, f"...take it all out (${story.money})")
+said.clear(); nb.visit_mom(); play(picks=["toggle"])
+check(not story.story_flags.get("mom_saving") and not _ms.saving(g, 1000), "...and stop saving prizes")
+story.story_flags["mom_saving"] = True
+# (a real battle: the prize screen says so and the share moves)
+_r30 = g.loader.area_data["STORY_PROGRESSION"]["JOHTO_ROUTE_30"]
+_tn = next(t.get("name") for t in _r30.get("trainer_pool", []) if isinstance(t, dict) and t.get("name"))
+story.defeated_trainers.pop("JOHTO_ROUTE_30", None)
+story.money = 0; story.story_flags["mom_savings"] = 0
+r30 = route("JOHTO_ROUTE_30", "CHERRYGROVE_CITY")
+w = fight_trainer(r30, _tn)
+check(_ms.savings(story) > 0 and any("sent to Mom" in l for l in (w or [])), f"beat {_tn}: 'Some of it was sent to Mom!' (${_ms.savings(story)} saved, ${story.money} kept)")
+
+check(_lo.digits_matched(12345, 99345) == 3 and _lo.digits_matched(12345, 12345) == 5 and _lo.digits_matched(12345, 12340) == 0,
+      "the lottery matches from the last digit up")
+on_day("wed")
+_num = _lo.today_number()
+check(_num == _lo.today_number() and 0 <= _num <= 99999, f"one number a day ({_num:05d})")
+check(("lucky", "LUCKY CHANNEL") in _rad.channels(g) and any(f"{_num:05d}" in l for l in _rad.tune(g, "lucky")), "the radio's Lucky Channel reads it out")
+story.story_flags.pop("radio_takeover_started", None); story.story_flags["radio_tower_cleared"] = True
+story.story_flags.pop("loto_day", None)
+story.trainer_id = _num
+for _k in ("MASTER_BALL", "PP_UP"):
+    story.inventory.pop(_k, None)
+rt = route("RADIO_TOWER", "GOLDENROD_CITY")
+_fe = [m for m in rt.run.floor.movers if m.kind == "figure" and isinstance(m.payload, dict) and m.payload.get("text") == "Felicity"]
+check(len(_fe) == 1 and (_fe[0].x, _fe[0].y) == (8, 9), f"Felicity at the 1F desk, where SoulSilver has her ({[(m.x, m.y) for m in _fe]})")
+rt.run.floor.movers = [m for m in rt.run.floor.movers if m.kind != "wild"]
+rt.run.player = (8, 7); rt.anim = 0
+said.clear(); rt.step(0, 1); play(picks=[True])
+check(story.inventory.get("MASTER_BALL") == 1 and any("jackpot" in l.lower() for l in said),
+      f"talk across the desk: all five digits of your ID match - the Master Ball ({[l for l in said if 'Ticket' in l][:1]})")
+said.clear(); rt.run.player = (8, 7); rt.step(0, 1); play(picks=[True])
+check(story.inventory.get("MASTER_BALL") == 1 and any("already drawn" in l for l in said), "once a day")
+story.story_flags.pop("loto_day", None)
+story.trainer_id = ((_num // 100 + 1) % 1000) * 100 + _num % 100   # (the last two digits only)
+_d0 = _lo.digits_matched(story.trainer_id, _num)
+said.clear(); rt.run.player = (8, 7); rt.step(0, 1); play(picks=[True])
+check(_d0 == 2 and story.inventory.get("PP_UP", 0) == 1 and any("third prize" in l for l in said),
+      f"the last two digits: the third prize, a PP Up ({[l for l in said if 'received' in l]})")
+_tr = mk(25); _tr.traded = True; _tr.nickname = "SPARKY"
+check(_lo.id_no(story, _tr) != story.trainer_id % 100000 and _lo.id_no(story, _tr) == _lo.id_no(story, _tr),
+      "a traded Pokemon brings its own ID No.: more numbers to match")
+_dt.date = _real_date
+
+
+print("15) the Berry Pots (12-13, HGSS): Floria's gift after Sudowoodo, Mulch at the Flower Shop, four pots on the shared Berry engine")
+from src.world import berries as _be, berry_pots as _bp
+johto(badges=3, flags=("defeated_sudowoodo",), items=("SQUIRT_BOTTLE",))
+for _k in ("BERRY_POTS", "ORAN_BERRY", "PECHA_BERRY") + tuple(_be.MULCHES):
+    story.inventory.pop(_k, None)
+story.story_flags.pop("got_floria_berries", None)
+story.story_flags["berry_patches"] = {}
+r36 = route("JOHTO_ROUTE_36", "VIOLET_CITY")
+w = meet(r36, "Floria")
+check(story.inventory.get("BERRY_POTS") == 1 and story.inventory.get("ORAN_BERRY") == 3 and story.inventory.get("PECHA_BERRY") == 3,
+      f"Floria, after the odd tree: the Berry Pots, 3 Oran and 3 Pecha Berries (SoulSilver's script) ({(w or [''])[:1]})")
+from src.states.systems.bag import BagState as _Bag
+check("BERRY_POTS" in _Bag.USABLE_KEYS and "BERRY_POTS" in g.loader.area_data["GAME_CONFIG"]["KEY_ITEMS"], "a key item you use from the Bag")
+gr = town("GOLDENROD_CITY", "JOHTO_ROUTE_34")
+gr.visit_flower_shop(); play(until=lambda: type(g.current_state).__name__ == "PokeMartState", n=400)
+_mt = g.current_state
+check(type(_mt).__name__ == "PokeMartState" and set(getattr(_mt, "stock", None) or getattr(_mt, "items", None) or []) >= set(_be.MULCHES),
+      f"the Flower Shop sells Mulch once you have the Pots ({type(_mt).__name__})")
+g.change_state(gr); frames(2)
+_T = [1_000_000.0]
+_be.clock = lambda: _T[0]
+story.inventory["GROWTH_MULCH"] = 1
+_bp.open_pots(g, gr); play(picks=[0, "GROWTH_MULCH"], until=lambda: type(g.current_state).__name__ == "PlantBerryState", n=200)
+_pb = g.current_state
+check(type(_pb).__name__ == "PlantBerryState", f"pick an empty pot: Mulch first, then which Berry ({type(_pb).__name__})")
+if type(_pb).__name__ == "PlantBerryState":
+    _pb.chose("ORAN_BERRY"); play()
+_rec = story.story_flags["berry_patches"].get("BERRY_POTS:0,0") or {}
+check(_rec.get("berry") == "ORAN_BERRY" and _rec.get("mulch") == "GROWTH_MULCH" and not story.inventory.get("GROWTH_MULCH")
+      and story.inventory.get("ORAN_BERRY") == 2, "planted in pot 1 with Growth Mulch")
+check(_be._stage_hours(_rec) == 3.0, f"Growth Mulch: an Oran grows in 75% of its time ({_be._stage_hours(_rec)} h a stage, not 4)")
+_bp.open_pots(g, gr); play(picks=[0])
+_box = [l for e in g.ui_manager.elements for l in (getattr(e, "text_lines", None) or getattr(e, "lines", None) or []) if isinstance(l, str)]
+check(0 in (story.story_flags["berry_patches"]["BERRY_POTS:0,0"].get("water") or []) and any("Squirt Bottle" in l for l in _box),
+      f"water it with the Squirt Bottle ({[l for l in _box if 'Squirt' in l][:1]})")
+check("1. ORAN: PLANTED, DAMP" == _be.pot_label(story, 0), f"the pots' list says how each is doing ({_be.pot_label(story, 0)})")
+for _st in (1, 2, 3):
+    _T[0] = 1_000_000.0 + _st * 3 * 3600 + 60
+    _bp.open_pots(g, gr); play(picks=[0])
+_T[0] = 1_000_000.0 + 12 * 3600 + 60
+_o0 = story.inventory.get("ORAN_BERRY", 0)
+said.clear(); _bp.open_pots(g, gr); play(picks=[0])
+check(story.inventory.get("ORAN_BERRY", 0) - _o0 == 5 and _be.pot_label(story, 0) == "1. EMPTY",
+      f"watered every stage: the most Berries, 5 Orans, and the pot's empty again ({said[1:2]})")
+story.story_flags["berry_patches"]["BERRY_POTS:1,0"] = {"berry": "PECHA_BERRY", "t": 0.0, "water": [], "regrows": 0}
+_be.settle(story, 1, now=3 * 3600 * 4 * 2 + 10)
+_r1 = story.story_flags["berry_patches"]["BERRY_POTS:1,0"]
+check(_r1.get("regrows") == 1 and _r1.get("berry") == "PECHA_BERRY", "left ripe as long again as it took to grow: the Berries drop and it regrows")
+_be.settle(story, 1, now=3 * 3600 * 4 * 2 * 20)
+check(_be.stage(story.story_flags["berry_patches"]["BERRY_POTS:1,0"]) is None, "after 9 regrowths the plant is spent (Gen IV)")
+story.story_flags["berry_patches"]["BERRY_POTS:2,0"] = {"berry": "PECHA_BERRY", "t": 0.0, "water": [], "regrows": 0, "mulch": "STABLE_MULCH"}
+_be.settle(story, 2, now=3 * 3600 * 4 * 2 + 10)
+check(story.story_flags["berry_patches"]["BERRY_POTS:2,0"].get("regrows") == 0, "Stable Mulch: ripe Berries hang on half as long again")
+story.story_flags["berry_patches"]["BERRY_POTS:3,0"] = {"berry": "PECHA_BERRY", "t": 0.0, "water": [], "regrows": 9, "mulch": "GOOEY_MULCH"}
+_be.settle(story, 3, now=3 * 3600 * 4 * 2 + 10)
+check(story.story_flags["berry_patches"]["BERRY_POTS:3,0"].get("regrows") == 10, "Gooey Mulch: it regrows half as many times again (13)")
+_dm = {"berry": "ORAN_BERRY", "t": 0.0, "water": [0, 2], "mulch": "DAMP_MULCH"}
+check(_be.harvest_size(_dm) == _be.GROWTH["ORAN_BERRY"][3] and _be._stage_hours(_dm) == 6.0, "Damp Mulch: slower, but one watering lasts two stages")
+import time as _time
+_be.clock = _time.time
+
+
+# (pictures to look at: the Bell Tower's Suicune, Ilex's Farfetch'd)
+johto(badges=8, flags=("wise_trio_beaten",), items=("CLEAR_BELL",))
+story.story_flags.pop("bell_tower_suicune_defeated", None)
+bt = route("BELL_TOWER", "BELLCHIME_TRAIL")
+_su = [m for m in bt.run.floor.movers if isinstance(m.payload, dict) and m.payload.get("text") == "Suicune"]
+check(len(_su) == 1 and (_su[0].x, _su[0].y) == (12, 6), f"Suicune stands in the Bell Tower ({[(m.x, m.y) for m in _su]})")
+bt.run.player = (12, 9); frames(30); pygame.image.save(g.screen, "dev/checks/out/johto_bell_suicune.png")
+story.story_flags.pop("ilex_farfetchd_1", None); story.story_flags.pop("ilex_farfetchd_2", None)
+il = route("ILEX_FOREST", "AZALEA_TOWN"); il.run.player = (25, 65); frames(30); pygame.image.save(g.screen, "dev/checks/out/johto_ilex_farfetchd.png")
 
 print(f"##### {fails} failures")

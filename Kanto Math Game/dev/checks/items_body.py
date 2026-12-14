@@ -38,11 +38,15 @@ stock = m._shop_items()
 check({"POKE_BALLS", "POTION", "ANTIDOTE", "PARALYZE_HEAL"} <= set(stock) and "GREAT_BALL" not in stock,
       f"0 badges: {stock[:6]}")
 story.badges["KANTO"] = ["BOULDER", "CASCADE", "THUNDER", "RAINBOW", "SOUL"]
-stock = mart("VIRIDIAN_CITY", "KANTO_ROUTE_1")._shop_items()
+_vm = mart("VIRIDIAN_CITY", "KANTO_ROUTE_1")
+check(_vm._shop_items() == ["POKE_BALLS", "POTION", "ANTIDOTE", "PARALYZE_HEAL"], "Viridian keeps FireRed's own four at 5 badges (12-13: Kanto's Marts sell their game's lists)")
+stock = PokeMartState(g, _vm.previous_state)._shop_items()   # (the standard shelf, by badges: other regions' Marts)
 check({"ULTRA_BALL", "FULL_HEAL", "HYPER_POTION", "NET_BALL", "TIMER_BALL"} <= set(stock) and "MAX_POTION" not in stock,
       "5 badges: Ultra Balls, Full Heal, specialty balls (no Max Potion yet)")
 stock = mart("CELADON_CITY", "KANTO_ROUTE_7", "Battle item clerk")._shop_items()
 check("X_ATTACK" in stock and "DIRE_HIT" in stock, "the department store sells X items (its battle item clerk)")
+stock = mart("CELADON_CITY", "KANTO_ROUTE_7", "TM clerk")._shop_items()
+check(stock == ["TM172", "TM163", "TM055", "TM058", "TM292", "TM240"], f"Celadon 2F's TM clerk: FireRed's Roar, Hyper Beam, Dig, Brick Break, Secret Power, Attract (12-13; {stock})")
 story.money = 5000
 balls = story.balls_left
 m = mart("VIRIDIAN_CITY", "KANTO_ROUTE_1")

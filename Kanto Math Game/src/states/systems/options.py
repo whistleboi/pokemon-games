@@ -48,10 +48,12 @@ class OptionsState(GameState):
             return [("Answer timer", [("OFF", "Off"), ("NORMAL", "Normal"), ("LONG", "50% more time")], *self._pref("math_timer"),
                      "How long you get to answer when a question is timed.")]
         if name == "GAMEPLAY":
+            from src.world import key_mode   # (Unova's Key System modes, 12-13)
             caps = [(k, v[0].title()) for k, v in levels.LEVEL_CAP_TEXT.items()]
             hard = settings.get(self.story, "difficulty")
             return [("Difficulty", [("NORMAL", "Normal"), ("EXP", "EXP Mode")], *self._pref("difficulty"),
                      "EXP Mode: 30% more Exp. from every battle, an easier journey." if hard == "EXP" else "Exp. as the games give it."),
+                    ("Unova trainers", key_mode.MODES, *self._pref("unova_key"), key_mode.TEXT[settings.get(self.story, "unova_key")]),
                     ("Battle style", [("TRADITIONAL", "Classic"), ("OVERWORLD", "Overworld")], *self._story("battle_style"), "Battles on their own screen, or right on the map."),
                     ("Game speed", [(1, "1x"), (2, "2x")], *self._story("game_speed"), "Everything moves twice as fast at 2x."),
                     ("Level cap", caps, *self._story("level_cap_mode"), levels.LEVEL_CAP_TEXT[levels.cap_mode(self.story)][1]),
