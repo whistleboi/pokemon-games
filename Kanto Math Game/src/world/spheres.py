@@ -164,3 +164,36 @@ def sell(story, item, vendor=0):
         del story.inventory[item]
     add(story, *got)
     return [f"Vendor: Thanks! Here's a {name(*got)} for it."]
+
+
+# ---- G7 part 5 (12-14): spheres the game buries in the tunnel floors each day (Bulbapedia: a floor sparkle from the
+# radar ping is "either a trap or a sphere"; face it and press A to dig it up). How many and how big wasn't found: 16 a
+# day, sizes 1-10, colours weighted as the small spheres' mining rates (Red, Blue, Green common; Prism, Pale rare) - ours.
+FLOOR_A_DAY, FLOOR_TAKEN = 16, "ug_floor_taken"
+_FLOOR_W = {"RED": 167, "BLUE": 194, "GREEN": 150, "PRISM": 30, "PALE": 22}
+_FLOOR = {}
+
+
+def floor(key, art, nets_ok, day=None):
+    """The day's floor spheres {(x, y): [colour, size]} on tunnel tiles in the big networks (nets_ok(t) -> bool)."""
+    d = day if day is not None else _day()
+    ck = (key, d, id(art))
+    if ck not in _FLOOR:
+        rng = _rnd.Random(f"{key}@{d}:floor_spheres")
+        tiles = [(x, y) for y in range(1, len(art), 3) for x in range(1, len(art[y]), 3) if art[y][x] == "."]
+        cs, ws = list(_FLOOR_W), list(_FLOOR_W.values())
+        out = {}
+        while tiles and len(out) < FLOOR_A_DAY:
+            t = tiles.pop(rng.randrange(len(tiles)))
+            if nets_ok(t):
+                out[t] = [rng.choices(cs, ws)[0], rng.randint(1, 10)]
+        _FLOOR.clear()
+        _FLOOR[ck] = out
+    return _FLOOR[ck]
+
+
+def floor_taken(story):
+    f = story.story_flags.get(FLOOR_TAKEN)
+    if not isinstance(f, dict) or f.get("day") != _day():
+        f = story.story_flags[FLOOR_TAKEN] = {"day": _day(), "at": []}
+    return f["at"]

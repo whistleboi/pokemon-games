@@ -5,6 +5,7 @@
     "328": 10,
     "446": 2
   },
+  "ORRE_SAFARI_ZONE_PERCENTAGES": {"23": 7, "163": 7, "56": 7, "52": 7, "29": 7, "32": 7, "43": 7, "16": 7, "261": 7, "19": 7, "161": 7, "21": 7, "276": 7, "263": 7, "10": 7, "314": 7, "165": 7, "290": 7, "25": 7, "204": 7, "127": 7, "123": 7, "285": 7, "167": 7, "48": 7, "313": 7, "13": 7, "265": 7, "193": 7, "339": 7, "318": 7, "170": 7, "147": 7, "349": 7, "118": 7, "116": 7, "370": 7, "226": 7, "211": 7, "369": 7, "223": 7, "283": 7, "72": 7, "320": 7, "278": 7, "351": 7, "132": 7, "352": 7, "108": 7, "327": 7, "359": 7, "228": 7, "198": 7, "63": 7, "358": 7, "96": 7, "203": 7, "122": 7, "177": 7, "280": 7, "325": 7, "202": 7, "201": 7, "366": 7, "341": 7, "98": 7, "270": 7, "183": 7, "60": 7, "54": 7, "90": 7, "79": 7, "120": 7, "194": 7, "225": 7, "124": 7, "86": 7, "215": 7, "361": 7, "363": 7, "220": 7, "35": 7, "104": 7, "50": 7, "206": 7, "39": 7, "246": 7, "66": 7, "46": 7, "231": 7, "111": 7, "27": 7, "213": 7, "216": 7, "41": 7, "304": 7, "343": 7, "374": 7, "337": 7, "296": 7, "303": 7, "307": 7, "338": 7, "328": 7, "293": 7, "222": 7, "355": 7, "92": 7, "74": 7, "200": 7, "299": 7, "95": 7, "302": 7, "353": 7, "69": 7, "331": 7, "102": 7, "187": 7, "315": 7, "273": 7, "191": 7, "114": 7, "357": 7, "58": 7, "77": 7, "37": 7, "88": 7, "316": 7, "109": 7, "126": 7, "322": 7, "336": 7, "218": 7, "324": 7, "190": 7, "113": 7, "241": 7, "300": 7, "287": 7, "235": 7, "209": 7, "234": 7, "128": 7, "335": 7, "125": 7, "309": 7, "81": 7, "179": 7, "312": 7, "311": 7, "100": 7, "371": 7, "84": 7, "83": 7, "207": 7, "227": 7, "333": 7},
   "STORY_PROGRESSION": {
     "OUTSKIRT_STAND": {
       "mart_stock": [
@@ -57,6 +58,12 @@
           "text": "Shopping Mall",
           "door": "cycle",
           "target_area": "ORRE_SHOPPING_MALL",
+          "condition": "received_starter_orre"
+        },
+        {
+          "text": "Safari Zone",
+          "door": "cycle",
+          "target_area": "ORRE_SAFARI_GATE",
           "condition": "received_starter_orre"
         }
       ],
@@ -419,6 +426,11 @@
           "text": "Shopping Mall",
           "door": "cycle",
           "target_area": "ORRE_SHOPPING_MALL"
+        },
+        {
+          "text": "Safari Zone",
+          "door": "cycle",
+          "target_area": "ORRE_SAFARI_GATE"
         }
       ],
       "next_area": "ORRE_DESERT",
@@ -859,6 +871,11 @@
           "text": "Shopping Mall",
           "door": "cycle",
           "target_area": "ORRE_SHOPPING_MALL"
+        },
+        {
+          "text": "Safari Zone",
+          "door": "cycle",
+          "target_area": "ORRE_SAFARI_GATE"
         }
       ],
       "next_area": "PHENAC_CITY",
@@ -3605,6 +3622,11 @@
           "text": "Shopping Mall",
           "door": "cycle",
           "target_area": "ORRE_SHOPPING_MALL"
+        },
+        {
+          "text": "Safari Zone",
+          "door": "cycle",
+          "target_area": "ORRE_SAFARI_GATE"
         }
       ],
       "next_area": "PYRITE_CAVE"
@@ -4567,6 +4589,765 @@
         }
       ],
       "next_area": "PHENAC_CITY"
+    },
+    "ORRE_SAFARI_GATE": {
+      "area_type": "town",
+      "route_name": "Safari Zone Gate",
+      "region": "ORRE",
+      "level": 30,
+      "has_gym": false,
+      "explore_options": [
+        {
+          "text": "Safari Desk",
+          "action": "EVENT",
+          "color": "GOLD",
+          "event": {
+            "lines": [],
+            "world": "orre_safari",
+            "desk": true
+          }
+        },
+        {
+          "text": "Safari Visitor",
+          "action": "EVENT",
+          "event": {
+            "lines": [
+              "Strange, isn't it? Orre has hardly any wild Pokemon at all...",
+              "...and then, out of nowhere, a whole Safari Zone."
+            ]
+          }
+        }
+      ],
+      "travel_options": [
+        {
+          "text": "Outskirt Stand",
+          "door": "cycle",
+          "target_area": "OUTSKIRT_STAND"
+        },
+        {
+          "text": "Phenac City",
+          "door": "cycle",
+          "target_area": "PHENAC_CITY",
+          "condition": "orre_beat_willie"
+        },
+        {
+          "text": "Pyrite Town",
+          "door": "cycle",
+          "target_area": "PYRITE_TOWN",
+          "condition": "got_snag_machine"
+        },
+        {
+          "text": "Agate Village",
+          "door": "cycle",
+          "target_area": "AGATE_VILLAGE",
+          "condition": {
+            "any": [
+              "orre_fateen",
+              "met_agate_elder"
+            ]
+          }
+        },
+        {
+          "text": "Gateon Port",
+          "door": "cycle",
+          "target_area": "GATEON_PORT",
+          "condition": "orre_part2"
+        },
+        {
+          "text": "Realgam Tower",
+          "door": "cycle",
+          "target_area": "REALGAM_TOWER",
+          "condition": "orre_data_rom_given"
+        }
+      ],
+      "next_area": "PHENAC_CITY"
+    },
+    "ORRE_SAFARI_ZONE": {
+      "area_type": "dungeon",
+      "route_name": "Safari Zone",
+      "region": "ORRE",
+      "level": 15,
+      "battle_type": "field",
+      "min_rounds": 0,
+      "trainer_pool": [],
+      "wild_pool_percentages": "ORRE_SAFARI_ZONE_PERCENTAGES",
+      "safari_game": {
+        "balls": 30,
+        "steps": 500,
+        "screen": true
+      },
+      "route_menu": [
+        {
+          "text": "LICK TUTOR",
+          "action": "EVENT",
+          "color": "GOLD",
+          "event": {
+            "lines": [
+              "I spent months learning the art of licking... and then my Pokemon couldn't learn it.",
+              "Want me to teach one of yours how to lick? I'll sell you the TM, too."
+            ],
+            "tutor": {
+              "choices": [
+                "LICK"
+              ]
+            }
+          }
+        },
+        {
+          "text": "LICKITUNG",
+          "action": "EVENT",
+          "event": {
+            "lines": [
+              "Lickitung: Lickiiiii!"
+            ]
+          }
+        },
+        {
+          "text": "SAFARI GUIDE",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_safari",
+            "guide": true
+          }
+        },
+        {
+          "text": "AREA 1 SIGN",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_safari",
+            "area": 1
+          }
+        },
+        {
+          "text": "SAFARI BALL SHOP",
+          "action": "EVENT",
+          "color": "GOLD",
+          "event": {
+            "lines": [
+              "Clerk: Every kind of Poke Ball you could want, right here."
+            ],
+            "stock": [
+              "POKE_BALLS",
+              "GREAT_BALL",
+              "ULTRA_BALL",
+              "MASTER_BALL$5000",
+              "FAST_BALL$300",
+              "LEVEL_BALL$300",
+              "LURE_BALL$300",
+              "HEAVY_BALL$300",
+              "LOVE_BALL$300",
+              "FRIEND_BALL$300",
+              "MOON_BALL$300",
+              "NET_BALL",
+              "DIVE_BALL",
+              "NEST_BALL",
+              "REPEAT_BALL",
+              "TIMER_BALL",
+              "LUXURY_BALL",
+              "DUSK_BALL",
+              "HEAL_BALL",
+              "QUICK_BALL"
+            ]
+          }
+        },
+        {
+          "text": "BABY SELLER",
+          "action": "EVENT",
+          "color": "GOLD",
+          "event": {
+            "lines": [],
+            "world": "orre_safari",
+            "sell": "babies"
+          }
+        },
+        {
+          "text": "SMEARGLE SELLER",
+          "action": "EVENT",
+          "color": "GOLD",
+          "event": {
+            "lines": [
+              "Smeargle Seller: Want a Smeargle trained to help you catch Pokemon? It's $3,000."
+            ],
+            "world": "orre_safari",
+            "sell": "smeargle"
+          }
+        },
+        {
+          "text": "Safari Zone Gate",
+          "action": "EXIT",
+          "target_area": "ORRE_SAFARI_GATE",
+          "condition": [
+            "can_exit"
+          ],
+          "color": "RED"
+        },
+        {
+          "text": "AREA 2 SIGN",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_safari",
+            "area": 2
+          }
+        },
+        {
+          "text": "AREA 3 SIGN",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_safari",
+            "area": 3
+          }
+        },
+        {
+          "text": "RUIN SIGN",
+          "action": "EVENT",
+          "event": {
+            "lines": [
+              "POKEMON RUIN"
+            ]
+          }
+        },
+        {
+          "text": "SEAFOAM CAVE SIGN",
+          "action": "EVENT",
+          "event": {
+            "lines": [
+              "SEAFOAM CAVE"
+            ]
+          }
+        },
+        {
+          "text": "ICE CAVE SIGN",
+          "action": "EVENT",
+          "event": {
+            "lines": [
+              "ICE CAVE"
+            ]
+          }
+        },
+        {
+          "text": "ROCK CAVE SIGN",
+          "action": "EVENT",
+          "event": {
+            "lines": [
+              "ROCK CAVE"
+            ]
+          }
+        },
+        {
+          "text": "RUIN 1F SIGN",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_safari",
+            "area": "ruin1"
+          }
+        },
+        {
+          "text": "RUIN 2F SIGN",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_safari",
+            "area": "ruin2"
+          }
+        },
+        {
+          "text": "RUIN 3F SIGN",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_safari",
+            "area": "ruin3"
+          }
+        },
+        {
+          "text": "RUIN B1F SIGN",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_safari",
+            "area": "ruinb1"
+          }
+        },
+        {
+          "text": "PINSIRITE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_pinsirite",
+          "event": {
+            "lines": [
+              "A Pinsirite! You took it."
+            ],
+            "flag": "orre_safari_pinsirite",
+            "gift_item": {
+              "PINSIRITE": 1
+            }
+          },
+          "found": true
+        },
+        {
+          "text": "SWAMPERTITE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_swampertite",
+          "event": {
+            "lines": [
+              "A Swampertite! You took it."
+            ],
+            "flag": "orre_safari_swampertite",
+            "gift_item": {
+              "SWAMPERTITE": 1
+            }
+          },
+          "found": true
+        },
+        {
+          "text": "WAILMER FISHERMAN",
+          "action": "EVENT",
+          "event": {
+            "lines": [
+              "Fisherman: Hi! Here to catch some Water Pokemon? You can surf on my Wailmer."
+            ],
+            "world": "orre_safari",
+            "lend_surf": true
+          }
+        },
+        {
+          "text": "MAGIKARP SELLER",
+          "action": "EVENT",
+          "color": "GOLD",
+          "event": {
+            "lines": [
+              "Magikarp Seller: Want a Magikarp? It's a special one. $3,000."
+            ],
+            "world": "orre_safari",
+            "sell": "magikarp"
+          }
+        },
+        {
+          "text": "JIRACHI",
+          "action": "BOSS",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_jirachi_done",
+          "boss": {
+            "id": 385,
+            "name": "Jirachi",
+            "level": 40,
+            "victory_flag": "orre_safari_jirachi_done",
+            "lines": [
+              "Something small floats at the top of the ruin... Chi!"
+            ]
+          }
+        },
+        {
+          "text": "ARTICUNO",
+          "action": "BOSS",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_articuno_done",
+          "boss": {
+            "id": 144,
+            "name": "Articuno",
+            "level": 40,
+            "victory_flag": "orre_safari_articuno_done",
+            "lines": [
+              "An icy wind sweeps the cave... Articuno!"
+            ]
+          }
+        },
+        {
+          "text": "REGICE",
+          "action": "BOSS",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_regice_done",
+          "boss": {
+            "id": 378,
+            "name": "Regice",
+            "level": 40,
+            "victory_flag": "orre_safari_regice_done",
+            "lines": [
+              "Its body glows... Regice!"
+            ]
+          }
+        },
+        {
+          "text": "REGIROCK",
+          "action": "BOSS",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_regirock_done",
+          "boss": {
+            "id": 377,
+            "name": "Regirock",
+            "level": 40,
+            "victory_flag": "orre_safari_regirock_done",
+            "lines": [
+              "Its body glows... Regirock!"
+            ]
+          }
+        },
+        {
+          "text": "AERODACTYL",
+          "action": "BOSS",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_aerodactyl_done",
+          "boss": {
+            "id": 142,
+            "name": "Aerodactyl",
+            "level": 40,
+            "victory_flag": "orre_safari_aerodactyl_done",
+            "lines": [
+              "A shriek echoes off the rock... Aerodactyl!"
+            ]
+          }
+        },
+        {
+          "text": "REGISTEEL",
+          "action": "BOSS",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_registeel_done",
+          "boss": {
+            "id": 379,
+            "name": "Registeel",
+            "level": 40,
+            "victory_flag": "orre_safari_registeel_done",
+            "lines": [
+              "Its body glows... Registeel!"
+            ]
+          }
+        },
+        {
+          "text": "KING'S ROCK",
+          "action": "EVENT",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_kings_rock",
+          "event": {
+            "lines": [
+              "Six King's Rocks! You took them."
+            ],
+            "flag": "orre_safari_kings_rock",
+            "gift_item": {
+              "KINGS_ROCK": 6
+            }
+          },
+          "found": true
+        },
+        {
+          "text": "DEEP SEA TOOTH",
+          "action": "EVENT",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_deep_sea_tooth",
+          "event": {
+            "lines": [
+              "Six Deep Sea Tooths! You took them."
+            ],
+            "flag": "orre_safari_deep_sea_tooth",
+            "gift_item": {
+              "DEEP_SEA_TOOTH": 6
+            }
+          },
+          "found": true
+        },
+        {
+          "text": "DEEP SEA SCALE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_deep_sea_scale",
+          "event": {
+            "lines": [
+              "Six Deep Sea Scales! You took them."
+            ],
+            "flag": "orre_safari_deep_sea_scale",
+            "gift_item": {
+              "DEEP_SEA_SCALE": 6
+            }
+          },
+          "found": true
+        },
+        {
+          "text": "STEELIXITE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_steelixite",
+          "event": {
+            "lines": [
+              "A Steelixite! You took it."
+            ],
+            "flag": "orre_safari_steelixite",
+            "gift_item": {
+              "STEELIXITE": 1
+            }
+          },
+          "found": true
+        },
+        {
+          "text": "AGGRONITE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_aggronite",
+          "event": {
+            "lines": [
+              "A Aggronite! You took it."
+            ],
+            "flag": "orre_safari_aggronite",
+            "gift_item": {
+              "AGGRONITE": 1
+            }
+          },
+          "found": true
+        },
+        {
+          "text": "METAGROSSITE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_metagrossite",
+          "event": {
+            "lines": [
+              "A Metagrossite! You took it."
+            ],
+            "flag": "orre_safari_metagrossite",
+            "gift_item": {
+              "METAGROSSITE": 1
+            }
+          },
+          "found": true
+        },
+        {
+          "text": "MOLTRES",
+          "action": "BOSS",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_moltres_done",
+          "boss": {
+            "id": 146,
+            "name": "Moltres",
+            "level": 40,
+            "victory_flag": "orre_safari_moltres_done",
+            "lines": [
+              "Heat roars up from the lava... Moltres!"
+            ]
+          }
+        },
+        {
+          "text": "ZAPDOS",
+          "action": "BOSS",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_zapdos_done",
+          "boss": {
+            "id": 145,
+            "name": "Zapdos",
+            "level": 40,
+            "victory_flag": "orre_safari_zapdos_done",
+            "lines": [
+              "Sparks fly across the factory floor... Zapdos!"
+            ]
+          }
+        },
+        {
+          "text": "REGIELEKI",
+          "action": "BOSS",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_regieleki_done",
+          "boss": {
+            "id": 894,
+            "name": "Regieleki",
+            "level": 40,
+            "victory_flag": "orre_safari_regieleki_done",
+            "lines": [
+              "Its body crackles with light... Regieleki!"
+            ]
+          }
+        },
+        {
+          "text": "LATIAS",
+          "action": "BOSS",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_latias_done",
+          "boss": {
+            "id": 380,
+            "name": "Latias",
+            "level": 40,
+            "victory_flag": "orre_safari_latias_done",
+            "lines": [
+              "A red shape hovers in the wind... Latias!"
+            ]
+          }
+        },
+        {
+          "text": "LATIOS",
+          "action": "BOSS",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_latios_done",
+          "boss": {
+            "id": 381,
+            "name": "Latios",
+            "level": 40,
+            "victory_flag": "orre_safari_latios_done",
+            "lines": [
+              "A blue shape hovers in the wind... Latios!"
+            ]
+          }
+        },
+        {
+          "text": "REGIDRAGO",
+          "action": "BOSS",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_regidrago_done",
+          "boss": {
+            "id": 895,
+            "name": "Regidrago",
+            "level": 40,
+            "victory_flag": "orre_safari_regidrago_done",
+            "lines": [
+              "Its body glows... Regidrago!"
+            ]
+          }
+        },
+        {
+          "text": "SUDOWOODO",
+          "action": "BOSS",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_sudowoodo_1_done",
+          "boss": {
+            "id": 185,
+            "name": "Sudowoodo",
+            "level": 20,
+            "victory_flag": "orre_safari_sudowoodo_1_done",
+            "lines": [
+              "That tree just moved! It's a Sudowoodo!"
+            ]
+          }
+        },
+        {
+          "text": "OTHER SUDOWOODO",
+          "action": "BOSS",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_sudowoodo_2_done",
+          "boss": {
+            "id": 185,
+            "name": "Sudowoodo",
+            "level": 20,
+            "victory_flag": "orre_safari_sudowoodo_2_done",
+            "lines": [
+              "This tree moved too! Another Sudowoodo!"
+            ]
+          }
+        },
+        {
+          "text": "SCEPTILITE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_sceptilite",
+          "event": {
+            "lines": [
+              "A Sceptilite! You took it."
+            ],
+            "flag": "orre_safari_sceptilite",
+            "gift_item": {
+              "SCEPTILITE": 1
+            }
+          },
+          "found": true
+        },
+        {
+          "text": "CAMERUPTITE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_cameruptite",
+          "event": {
+            "lines": [
+              "A Cameruptite! You took it."
+            ],
+            "flag": "orre_safari_cameruptite",
+            "gift_item": {
+              "CAMERUPTITE": 1
+            }
+          },
+          "found": true
+        },
+        {
+          "text": "LATIASITE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_latiasite",
+          "event": {
+            "lines": [
+              "A Latiasite! You took it."
+            ],
+            "flag": "orre_safari_latiasite",
+            "gift_item": {
+              "LATIASITE": 1
+            }
+          },
+          "found": true
+        },
+        {
+          "text": "LATIOSITE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_latiosite",
+          "event": {
+            "lines": [
+              "A Latiosite! You took it."
+            ],
+            "flag": "orre_safari_latiosite",
+            "gift_item": {
+              "LATIOSITE": 1
+            }
+          },
+          "found": true
+        },
+        {
+          "text": "HOUSE SELLER",
+          "action": "EVENT",
+          "color": "GOLD",
+          "event": {
+            "lines": [],
+            "world": "orre_safari",
+            "sell": "house"
+          }
+        },
+        {
+          "text": "EVOLUTION SHOP",
+          "action": "EVENT",
+          "event": {
+            "lines": [
+              "Clerk: Items that help Pokemon evolve. Take a look!"
+            ],
+            "stock": [
+              "REAPER_CLOTH$2000",
+              "DUBIOUS_DISC$2000",
+              "MAGMARIZER$2000",
+              "ELECTIRIZER$2000",
+              "PROTECTOR$2000",
+              "PRISM_SCALE$2000",
+              "BLACK_AUGURITE$2000"
+            ]
+          }
+        },
+        {
+          "text": "TRADE HELPER",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_safari",
+            "cord": true
+          }
+        },
+        {
+          "text": "RESEARCH NOTES",
+          "action": "EVENT",
+          "event": {
+            "lines": [
+              "Notes on Poke Ball tests. Electric Pokemon were drawn to the test Balls...",
+              "...and some of the Balls began to move on their own. The tests were stopped."
+            ]
+          }
+        }
+      ],
+      "travel_options": [],
+      "next_area": "ORRE_SAFARI_GATE"
     },
     "RELIC_CAVE": {
       "area_type": "dungeon",
@@ -13058,6 +13839,11 @@
           "text": "Shopping Mall",
           "door": "cycle",
           "target_area": "ORRE_SHOPPING_MALL"
+        },
+        {
+          "text": "Safari Zone",
+          "door": "cycle",
+          "target_area": "ORRE_SAFARI_GATE"
         }
       ],
       "next_area": "PHENAC_CITY"
@@ -20625,6 +21411,11 @@
           "text": "Shopping Mall",
           "door": "cycle",
           "target_area": "ORRE_SHOPPING_MALL"
+        },
+        {
+          "text": "Safari Zone",
+          "door": "cycle",
+          "target_area": "ORRE_SAFARI_GATE"
         }
       ],
       "next_area": "PHENAC_CITY",
