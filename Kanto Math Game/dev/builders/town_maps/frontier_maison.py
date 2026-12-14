@@ -11,8 +11,9 @@ free lounge door, L), Looker, the custodian and his Gengarite, the Berry lover a
 Pokemon, the Whismur show, the move tutors, the Resort's hidden items; on your first visit Wally greets you on the pier and
 the other team's admin hands you their Mega Stone (resort(), below; the options are hoenn_area_data.json's).
 Inside: Slateport's Battle Tent rooms (Emerald's 9.2 lobby, 9.3 corridor, 9.4 battle room, their own pictures): the lobby's
-attendant takes your challenge (src/world/frontier.py, facility "maison": a streak of single battles, then Chatelaine
-Nita; 5 wins the first time, 10 after), the corridor leads to the battle room, where Nita waits.
+attendant and the Double / Triple / Rotation / Multi receptionists take your challenge (G6, 12-14: ORAS's five formats and
+their Super challenges, src/world/frontier.py "hmaison..." with X's rules - 20 to the Chatelaine, then Super; the Multi
+partners ORAS's), the corridor leads to the battle room, where the four Chatelaines wait.
 """
 import os
 
@@ -28,7 +29,8 @@ TENT = (1, 3, 5, 5)      # (the tent in Verdanturf's picture: x, y, w, h in tile
 LOBBY = ["ccccccccccccc",
          "cccccc1cccccc",
          "c.cc.....cccc",
-         "c.cN.N..N.ccc",   # (ORAS's two prize attendants beside the desk, 5,3 and 8,3: gap cards G2, 12-13)
+         "cNcNNN.NNNccc",   # (ORAS's two prize attendants beside the desk, 5,3 and 8,3: gap cards G2, 12-13; the Double,
+                            #  Triple, Rotation and Multi receptionists at 4,3 / 7,3 / 9,3 / 1,3 - G6, 12-14; 6,3 stays the way in)
          "c.mmmm.mmmmcc",
          "..mmmm.mmmm..",
          ".............",
@@ -44,7 +46,7 @@ HALL = ["ccccc",
         "c...c",
         "c111c"]
 BATTLE = ["cccccccccc",
-          "c....N...c",
+          "c...NNNN.c",   # (the four Chatelaines: Evelyn, Nita, Dana, Morgan - G6, 12-14)
           "c........c",
           "c........c",
           "c........c",
@@ -134,17 +136,20 @@ def apply(maps):
     m["overheads"] = [dict(o, f=t) if o.get("f") == "em_top/26_104.png" else o for o in m.get("overheads") or []]
     rooms = m.setdefault("rooms", {})
     rooms["maison"] = _room(LOBBY, "9_2", "Battle Maison",
-                            ["Maison attendant", "Maison prizes (stats)", "Maison prizes (held items)", "Maison fan", "Streak hopeful",
+                            ["Multi Battle receptionist", "Maison attendant", "Double Battle receptionist", "Maison prizes (stats)",
+                             "Triple Battle receptionist", "Maison prizes (held items)", "Rotation Battle receptionist", "Maison fan", "Streak hopeful",
                              "Maison regular", "Maison spectator"],
                             {"n": f"OUT:{DOOR[0]},{DOOR[1]}"}, {"6,1": ["maison_hall", 2, 6]},
-                            {"3,3": {"m": "face", "d": "d"}, "3,7": {"m": "wander", "d": "lr", "r": [1, 0]},
+                            {"3,3": {"m": "face", "d": "d"}, "1,3": {"m": "face", "d": "d"}, "4,3": {"m": "face", "d": "d"},
+                             "7,3": {"m": "face", "d": "d"}, "9,3": {"m": "face", "d": "d"}, "3,7": {"m": "wander", "d": "lr", "r": [1, 0]},
                              "9,7": {"m": "look", "d": "udlr"}, "1,8": {"m": "face", "d": "r"}, "11,8": {"m": "face", "d": "l"}})
     rooms["maison"]["overheads"] = [{"kind": "picture", "f": "em_top/9_2.png", "at": [0, 0], "size": [13, 10]}]   # (the lobby's own top layer: the counter and walls over you, as Emerald draws them; H7 look)
     rooms["maison_hall"] = _room(HALL, "9_3", "Battle Maison", [], {},
                                  {"2,1": ["maison_battle", 4, 7], "1,7": ["maison", 6, 2], "2,7": ["maison", 6, 2], "3,7": ["maison", 6, 2]})
-    rooms["maison_battle"] = _room(BATTLE, "9_4", "Battle Maison: battle room", ["Chatelaine Nita"], {},
+    rooms["maison_battle"] = _room(BATTLE, "9_4", "Battle Maison: battle room", ["Chatelaine Evelyn", "Chatelaine Nita", "Chatelaine Dana", "Chatelaine Morgan"], {},
                                    {"3,8": ["maison_hall", 2, 2], "4,8": ["maison_hall", 2, 2], "5,8": ["maison_hall", 2, 2]},
-                                   {"5,1": {"m": "face", "d": "d"}})
+                                   {"4,1": {"m": "face", "d": "d"}, "5,1": {"m": "face", "d": "d"}, "6,1": {"m": "face", "d": "d"},
+                                    "7,1": {"m": "face", "d": "d"}})
 
 
 # ---------------------------------------------------------------- the Battle Resort's content, at the Frontier

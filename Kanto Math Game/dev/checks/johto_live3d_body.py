@@ -268,6 +268,30 @@ t = town("CIANWOOD_CITY", "gym")
 check(t._live() and t._live_key[2].endswith("T24GYM0101_off.png") and not getattr(t, "_pic_play", None), "...come back later: stopped at once, nothing played again")
 story.story_flags.pop("cianwood_gym_waterfall_off", None)
 
+print("4c) props that move by themselves, as SoulSilver plays them (12-14; j_anims.py: falls, whirlpools, the fountain, the Game Corner)")
+import numpy as _np
+for _z, _what in (("R45", "Route 45's falls"), ("T25", "Goldenrod's fountain and flags"), ("W41", "the Whirl Islands' whirlpools"),
+                  ("T25R1101", "the Game Corner's machines"), ("T27GYM0101", "Ecruteak Gym's lights")):
+    _p = os.path.join("assets", "3d", "johto", _z + ".npz")
+    _d = _np.load(_p)
+    _ids = [k[2:] for k in _d.files if k.startswith(("ta", "tp"))]
+    _sc = live3d.Scene(_p)
+    _v = _np.concatenate([_d["v" + i][:, :3] for i in _ids]) if _ids else _np.zeros((1, 3))
+    _c = (_v.min(0) + _v.max(0)) / 2 if len(_ids) else _np.zeros(3)
+    _i = _ids[0] if _ids else None
+    if _i:   # (the camera on one moving part, close: its first frame and a moment later)
+        _vi = _d["v" + _i][:, :3]; _c = _vi[:3].mean(0)   # (its first triangle: one part can be several falls or whirlpools)
+    _cam = live3d.follow(float(_c[0]), float(_c[1]), float(_c[2]), 35.0, 5.0, 0.0, 40.0)
+    _a = pygame.surfarray.array3d(_sc.render((240, 180), dict(_cam, t=0.0))).astype(int)
+    _changed = max(int((_np.abs(pygame.surfarray.array3d(_sc.render((240, 180), dict(_cam, t=_k / 30 + 1e-3))).astype(int) - _a).sum(2) > 12).sum())
+                   for _k in (3, 7, 12, 20))
+    check(len(_ids) and len(_sc.__dict__.get("_anim") or {}) == len(_ids) and _changed > 20,
+          f"{_what} move ({len(_ids)} moving parts in {_z}; {_changed} pixels change in a moment)")
+    if _z == "T25":
+        pygame.image.save(_sc.render((480, 360), dict(_cam, t=0.4)), "dev/checks/out/johto_props_goldenrod.png")
+_sc = live3d.Scene(os.path.join("assets", "3d", "johto", "T21PC0101.npz"))
+check(not _sc.__dict__.get("_anim"), "...a place with none (Cherrygrove's Center) has no moving parts")
+
 print("5) the checks-only switch off: New Bark still loads and draws (its flat picture is gone, Jordan 11-24: 3D only)")
 g.live3d = False
 t = town("NEW_BARK_TOWN"); t.draw()

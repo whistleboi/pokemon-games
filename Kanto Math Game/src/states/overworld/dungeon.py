@@ -1796,6 +1796,11 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             here = self._here_art() if self.run.recipe.get("art") else {}
             mo = m.motion = npc.Motion((m.x, m.y), npc.spec_at(here.get("moves"), (m.x, m.y)), seed=self.area_key, facing=tuple(m.facing or (0, 1)))
             m.facing = mo.facing
+            perch = (here.get("perch") or {}).get(f"{m.x},{m.y}")
+            if perch:   # (12-14: "perch" {"x,y": [x, y]} - they start up there, out of reach, till a scene brings them down to
+                        #  their spot: FireRed's Ho-Oh on Navel Rock's peak, flying down to you)
+                mo.pos = mo.frm = tuple(perch)
+                m.x, m.y = mo.pos
         return mo
 
     def _npc_free(self, t, mover=None):
@@ -2049,6 +2054,11 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         grid = (self._here_art() or {}).get("art") or []
         x, y = t
         return grid[y][x] if 0 <= y < len(grid) and 0 <= x < len(grid[0]) else None
+
+    def npc_cry(self, pid):
+        """A scene plays a Pokemon's cry (a cast member's "cry")."""
+        from src.states.systems.pokedex import play_cry
+        play_cry(self.game, int(pid))
 
     def npc_look(self, t):
         """A scene moves the view to a tile (None: back to you); what it looks at is seen (the fog lifts there)."""

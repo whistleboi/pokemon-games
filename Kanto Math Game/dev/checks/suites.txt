@@ -85,7 +85,8 @@ wild_items             systems  battle,quick    # (12-13: wild held items 50/5/1
 pokerus                systems  battle,quick    # (12-13: Pokerus caught / spread / cured, double effort points; Pokemon-Amie from the MENU in every region - src/pokemon/pokerus.py)
 super_training         systems  battle,quick    # (12-13: Super Training - regimens as timed math, training bags, base points 252 / 510; from the MENU everywhere)
 field_abilities        systems  battle,quick    # (12-13: field abilities batch 1 - encounter rate, type pullers, Synchronize, Cute Charm, Hustle, Intimidate, Compound Eyes, Pickup, Honey Gather)
-scenery                systems  world,quick     # (12-14: animated scenery - tall grass hides your legs, leaves fly up as you step in)
+scenery                systems  world,quick     # (12-14: animated scenery - tall grass hides your legs, leaves fly up; a wake as you surf, puddles splash, glints on the sea)
+area_memory            systems  world           # (12-14: memory over a 64-area walk - each area's map let go of as you leave it, src/core/area_memory.py)
 coop_map               main     maps,quick   # (12-12: the co-op guest's map and mini-map, an ordinary map and Paldea's West Province, 815 tiles wide; no second device)
 partners               systems  world
 walkup                 systems  world,wild

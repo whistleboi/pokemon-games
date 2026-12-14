@@ -993,7 +993,7 @@ g.dungeon_routes = True
 _g7b = {}
 story.story_flags["beat_orre_champion"] = True
 _bf = _TMJ["ORRE_BATTLE_FRONTIER"]["floors"]
-_g7b["door"] = len(_bf) == 12 and _bf[0]["links"].get("26,5", [None])[0] == 4 and _bf[10].get("dive") == 11
+_g7b["door"] = len(_bf) >= 12 and _bf[0]["links"].get("26,5", [None])[0] == 4 and _bf[10].get("dive") == 11
 _mud = next(p_ for p_ in story.player_team if p_)
 _ti = _K.team_info(story, 1)
 _g7b["scaled"] = set(_ti["levels"]) <= {min(100, _K.top_level(story) + 1), 5} and _ti["double"] and _ti["no_bag"]
@@ -1127,6 +1127,60 @@ _mt = next((o for o in t._people().values() if o.get("text") == "Move Tutor (Mal
 _g7c["tutor"] = (_mt.get("event") or {}).get("tutor", {}).get("choices", [])[:3] == ["GRASS-PLEDGE", "FIRE-PLEDGE", "WATER-PLEDGE"]
 check(all(_g7c.values()), f"G7c: the Shopping Mall - by bike from six towns; its path, the shop floor, the shelves, a starter "
       f"for $3,000, the shiny-maker, the Mega Stone man (none for a Bulbasaur), the tutor {_g7c}")
+
+# ---- G7d (12-14): the Battle Tower's three arenas, the fan game's own rooms - a desk takes you in (its entry rule first), the
+#      challenger across the floor battles you (the streak, src/world/frontier.py), the referee by the door takes you back out
+from src.world import frontier as _fr
+g.dungeon_routes = True
+story.story_flags["beat_orre_champion"] = True
+_g7d = {}
+r = route("ORRE_BATTLE_FRONTIER", "REALGAM_TOWER")
+
+
+def _fig(text):
+    return next((m for m in r.run.floor.movers if m.kind == "figure" and m.payload.get("text") == text), None)
+
+
+def _use(text, n=200, stop=None):
+    m = _fig(text)
+    if m is None:
+        return False
+    r._use_figure(m)
+    for _ in range(n):
+        st = g.current_state
+        if stop and stop(st):
+            return True
+        box = getattr(st, "dialogue_box", None)
+        if box is not None and getattr(box, "visible", False):
+            box.advance()
+        st.update(); st.draw()
+    return True
+
+
+for _fac, _name, _fl, _back in (("otower", "ENDLESS", 12, (18, 4)), ("olc", "LITTLE CUP", 13, (25, 4)), ("otower2", "2-ON-2", 14, (11, 4))):
+    r.run.jump_floor(3, _back); r._scene_key = None
+    _team0 = list(story.player_team)
+    if _fac == "otower2":   # (the 2-on-2 takes exactly two: with one, the desk says so and you stay)
+        story.player_team = [p_ for p_ in _team0 if p_][:1]
+        _use(f"{_name} CHALLENGE", 60)
+        _g7d["2-on-2 rule"] = r.run.index == 3
+        story.player_team = [mk(258), mk(260)]
+    if _fac == "olc":
+        story.player_team = [mk(_pid) for _pid in sorted(_fr.lc_pool(g))[:3]]   # (exactly three, Lv 5, unevolved)
+        for _p in story.player_team:
+            _p.level = 5
+    _use(f"{_name} CHALLENGE", 60)
+    _g7d[f"{_name} in"] = (r.run.index, tuple(r.run.player)) == (_fl, (3, 6))
+    frames(r, 2)
+    pygame.image.save(g.screen, f"{S}/g7d_arena_{_fl}.png")
+    _use(f"{_name} CHALLENGER", 400, stop=lambda st: "Battle" in type(st).__name__)
+    _g7d[f"{_name} battle"] = "Battle" in type(g.current_state).__name__ and getattr(g.current_state, "frontier", None) == _fac
+    g.change_state(r)
+    _use(f"ARENA REFEREE ({_name})", 60)
+    _g7d[f"{_name} out"] = (r.run.index, tuple(r.run.player)) == (3, _back)
+    story.player_team = _team0
+check(all(_g7d.values()), f"G7d: the Battle Tower's arenas - each desk takes you in (the 2-on-2's rule first), the challenger "
+      f"battles you there, the referee takes you back to the desk {_g7d}")
 
 g.walk_towns = False
 print(f"##### {fails} failures")

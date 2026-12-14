@@ -161,4 +161,62 @@ else:
         check(scenery.in_grass(p), "Route 201: standing in its grass")
         shot("route201_live")
 
+print("5) Water on a flat route: Kanto's Route 19 - your wake as you surf, glints drifting over the sea")
+g.live3d = False
+story.enter_region("KANTO")
+story.inventory["HM_SURF"] = 1
+for b in ("has_soul_badge", "has_boulder_badge"):
+    story.story_flags[b] = True
+p = kanto("KANTO_ROUTE_19", "FUCHSIA_CITY")
+frames(p, 2)
+f = p.run.floor
+f.movers[:] = [m for m in f.movers if m.kind != "wild"]
+sea = [(x, y) for y in range(1, f.h - 1) for x in range(1, f.w - 1) if f.tile(x, y) == core.SURF]
+check(len(sea) > 20, f"Route 19 has sea to surf ({len(sea)} tiles)")
+pair = next(((a, (a[0] + dx, a[1] + dy)) for a in sea for dx, dy in core.DIRS
+             if f.tile(a[0] + dx, a[1] + dy) == core.SURF and not f.occupied(a[0] + dx, a[1] + dy)), None)
+if pair:
+    a, b = pair
+    p.run.player = p.anim_from = p.partner = p.partner_from = a
+    p.anim = 0
+    p.run.pp_encounter = 0
+    check(scenery.is_surf(p, a) and scenery.is_surf(p, b), "on the sea, more sea ahead")
+    p.step(b[0] - a[0], b[1] - a[1])
+    check(tuple(p.run.player) == b, "a stroke across the sea")
+    st = getattr(p, "_sc", None) or {}
+    check(any(k == "wake" and t == a for t, _b, k in st.get("bursts", [])), "a wake left where you were")
+    shot("route19_wake")
+    pygame.time.wait(700)
+    before = g.screen.copy()
+    pygame.time.wait(500)
+    p.draw()
+    moved = sum(1 for x in range(320, 1100, 8) for y in range(100, 700, 8) if before.get_at((x, y)) != g.screen.get_at((x, y)))
+    check(moved > 0, f"the sea shimmers: glints move between frames ({moved} spots changed)")
+    shot("route19_glints")
+
+print("6) A puddle splashes: Pastoria City (Platinum's rain)")
+t = open_town("PASTORIA_CITY", "SINNOH_ROUTE_210", "SINNOH")
+wet = scenery._puddles(t) if hasattr(t, "grid") else set()
+check(len(wet) > 5, f"Pastoria's puddles ({len(wet)})")
+got = None
+for w in sorted(wet):
+    for dx, dy in core.DIRS:
+        fr = (w[0] - dx, w[1] - dy)
+        if fr not in wet and _walk_ok(t, fr) and _walk_ok(t, w) and t._open(w):
+            got = (fr, (dx, dy))
+            break
+    if got:
+        break
+if got:
+    (fx, fy), (dx, dy) = got
+    t.player = t.anim_from = t.partner = t.partner_from = (fx, fy)
+    t.anim = 0
+    t.step(dx, dy)
+    check(tuple(t.player) == (fx + dx, fy + dy), "stepped into a puddle")
+    check(any(k == "splash" for _t, _b, k in (getattr(t, "_sc", None) or {}).get("bursts", [])), "it splashes")
+    t.update(); t.update()
+    shot("pastoria_splash")
+else:
+    check(False, "a puddle to step into")
+
 print(f"##### {fails} failures")

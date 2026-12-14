@@ -79,7 +79,24 @@
     "GRAND_UNDERGROUND:Trap vendor": {"sheet": "pt_explore.png"},
     "ETERNA_FOREST:Galactic Grunt": {"sheet": "pt_gingam.png"},
     "ETERNA_FOREST:Pokemon Ranger": {"sheet": "g5_hoenn_ranger_f.png"},
-    "GRAND_UNDERGROUND:Treasure vendor": {"sheet": "pt_explore.png"},
+    "ORRE_BATTLE_FRONTIER:ARENA REFEREE (ENDLESS)": {
+      "sheet": "orre_npc_23.png"
+    },
+    "ORRE_BATTLE_FRONTIER:ENDLESS CHALLENGER": {
+      "sheet": "orre_trainer_cooltrainer_m.png"
+    },
+    "ORRE_BATTLE_FRONTIER:ARENA REFEREE (LITTLE CUP)": {
+      "sheet": "orre_npc_23.png"
+    },
+    "ORRE_BATTLE_FRONTIER:LITTLE CUP CHALLENGER": {
+      "sheet": "orre_trainer_cool_boy.png"
+    },
+    "ORRE_BATTLE_FRONTIER:ARENA REFEREE (2-ON-2)": {
+      "sheet": "orre_npc_23.png"
+    },
+    "ORRE_BATTLE_FRONTIER:2-ON-2 CHALLENGER": {
+      "sheet": "orre_trainer_cooltrainer_f.png"
+    },
     "ORRE_SHOPPING_MALL:Poke Mart": {
       "sheet": "orre_npc_08.png"
     },
@@ -149,6 +166,7 @@
     "ORRE_BATTLE_FRONTIER:COOLTRAINER CHAZ": {
       "sheet": "orre_trainer_cooltrainer_m.png"
     },
+    "GRAND_UNDERGROUND:Treasure vendor": {"sheet": "pt_explore.png"},
     "SINNOH_ROUTE_221:Giratina statue": {"pokemon": 487},
     "SINNOH_ROUTE_221:Rayquaza statue": {"pokemon": 384},
     "SINNOH_ROUTE_221:Groudon statue": {"pokemon": 383},
@@ -13805,6 +13823,13 @@
     "HOENN_BATTLE_FRONTIER:Maison attendant": {
       "sheet": "em_85.png"
     },
+    "HOENN_BATTLE_FRONTIER:Double Battle receptionist": {"sheet": "em_85.png"},
+    "HOENN_BATTLE_FRONTIER:Triple Battle receptionist": {"sheet": "em_85.png"},
+    "HOENN_BATTLE_FRONTIER:Rotation Battle receptionist": {"sheet": "em_85.png"},
+    "HOENN_BATTLE_FRONTIER:Multi Battle receptionist": {"sheet": "em_85.png"},
+    "HOENN_BATTLE_FRONTIER:Chatelaine Evelyn": {"sheet": "kx_chatelaine_evelyn.png"},
+    "HOENN_BATTLE_FRONTIER:Chatelaine Dana": {"sheet": "kx_chatelaine_dana.png"},
+    "HOENN_BATTLE_FRONTIER:Chatelaine Morgan": {"sheet": "kx_chatelaine_morgan.png"},
     "HOENN_BATTLE_FRONTIER:Chatelaine Nita": {
       "sheet": "kx_chatelaine_nita.png"
     },

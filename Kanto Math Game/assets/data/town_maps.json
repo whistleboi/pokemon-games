@@ -46779,7 +46779,58 @@
     "parts": true,
     "hidden": {
      "9,11": "SACRED_ASH"
-    }
+    },
+    "perch": {
+     "9,11": [
+      9,
+      6
+     ]
+    },
+    "scenes": [
+     {
+      "trigger": {
+       "zone": [
+        7,
+        12,
+        11,
+        12
+       ]
+      },
+      "every": true,
+      "flag_condition": "not navel_rock_ho_oh",
+      "run": "SEEK HO-OH",
+      "cast": [
+       {
+        "person": "SEEK HO-OH",
+        "look": [
+         9,
+         9
+        ],
+        "wait": 64,
+        "face": "d"
+       },
+       {
+        "as": 0,
+        "cry": 250,
+        "wait": 90,
+        "face": "d"
+       },
+       {
+        "as": 0,
+        "path": [
+         [
+          9,
+          11
+         ]
+        ],
+        "fly": true,
+        "look": "you",
+        "wait": 32,
+        "face": "d"
+       }
+      ]
+     }
+    ]
    },
    {
     "art": [
@@ -168172,7 +168223,7 @@
      "ccccccccccccc",
      "cccccc1cccccc",
      "c.cc.....cccc",
-     "c.cN.N..N.ccc",
+     "cNcNNN.NNNccc",
      "c.mmmm.mmmmcc",
      "..mmmm.mmmm..",
      ".............",
@@ -168192,9 +168243,13 @@
      ]
     },
     "people": [
+     "Multi Battle receptionist",
      "Maison attendant",
+     "Double Battle receptionist",
      "Maison prizes (stats)",
+     "Triple Battle receptionist",
      "Maison prizes (held items)",
+     "Rotation Battle receptionist",
      "Maison fan",
      "Streak hopeful",
      "Maison regular",
@@ -168215,6 +168270,22 @@
     "title": "Battle Maison",
     "moves": {
      "3,3": {
+      "m": "face",
+      "d": "d"
+     },
+     "1,3": {
+      "m": "face",
+      "d": "d"
+     },
+     "4,3": {
+      "m": "face",
+      "d": "d"
+     },
+     "7,3": {
+      "m": "face",
+      "d": "d"
+     },
+     "9,3": {
       "m": "face",
       "d": "d"
      },
@@ -168307,7 +168378,7 @@
    "maison_battle": {
     "art": [
      "cccccccccc",
-     "c....N...c",
+     "c...NNNN.c",
      "c........c",
      "c........c",
      "c........c",
@@ -168336,7 +168407,10 @@
      ]
     },
     "people": [
-     "Chatelaine Nita"
+     "Chatelaine Evelyn",
+     "Chatelaine Nita",
+     "Chatelaine Dana",
+     "Chatelaine Morgan"
     ],
     "roofs": {
      "_picture": {
@@ -168352,7 +168426,19 @@
     "theme": "room",
     "title": "Battle Maison: battle room",
     "moves": {
+     "4,1": {
+      "m": "face",
+      "d": "d"
+     },
      "5,1": {
+      "m": "face",
+      "d": "d"
+     },
+     "6,1": {
+      "m": "face",
+      "d": "d"
+     },
+     "7,1": {
       "m": "face",
       "d": "d"
      }
@@ -375380,7 +375466,8 @@
        11
       ]
      }
-    ]
+    ],
+    "indoors": true
    },
    {
     "art": [
@@ -375433,7 +375520,8 @@
        10
       ]
      }
-    ]
+    ],
+    "indoors": true
    },
    {
     "art": [
@@ -375496,7 +375584,8 @@
        15
       ]
      }
-    ]
+    ],
+    "indoors": true
    },
    {
     "art": [
@@ -376344,6 +376433,171 @@
      }
     ],
     "surface": 10
+   },
+   {
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     ".ccccccccc.c",
+     ".....c.....c",
+     "c..c...c..cc",
+     "N..........c",
+     "1.........Nc",
+     "...........c",
+     "c..c...c..cc",
+     ".....c.....c",
+     "cccccccccccc"
+    ],
+    "exits": {},
+    "links": {
+     "0,6": [
+      3,
+      18,
+      4
+     ]
+    },
+    "parts": true,
+    "people": [
+     "ARENA REFEREE (ENDLESS)",
+     "ENDLESS CHALLENGER"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/12.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/12.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       12,
+       11
+      ]
+     }
+    ],
+    "indoors": true
+   },
+   {
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     ".ccccccccc.c",
+     ".....c.....c",
+     "c..c...c..cc",
+     "N..........c",
+     "1.........Nc",
+     "...........c",
+     "c..c...c..cc",
+     ".....c.....c",
+     "cccccccccccc"
+    ],
+    "exits": {},
+    "links": {
+     "0,6": [
+      3,
+      25,
+      4
+     ]
+    },
+    "parts": true,
+    "people": [
+     "ARENA REFEREE (LITTLE CUP)",
+     "LITTLE CUP CHALLENGER"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/13.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/13.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       12,
+       11
+      ]
+     }
+    ],
+    "indoors": true
+   },
+   {
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     ".ccccccccc.c",
+     ".....c.....c",
+     "c..c...c..cc",
+     "N..........c",
+     "1.........Nc",
+     "...........c",
+     "c..c...c..cc",
+     ".....c.....c",
+     "cccccccccccc"
+    ],
+    "exits": {},
+    "links": {
+     "0,6": [
+      3,
+      11,
+      4
+     ]
+    },
+    "parts": true,
+    "people": [
+     "ARENA REFEREE (2-ON-2)",
+     "2-ON-2 CHALLENGER"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/243.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/243.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       12,
+       11
+      ]
+     }
+    ],
+    "indoors": true
    }
   ],
   "floor_names": [
@@ -376358,7 +376612,10 @@
    "Kaizo Room 4",
    "Kaizo Room 5",
    "Kaizo Room 6",
-   "Kaizo Room 6 (underwater)"
+   "Kaizo Room 6 (underwater)",
+   "Infinity Arena",
+   "Little Cup Arena",
+   "2-on-2 Arena"
   ],
   "figure_floors": {
    "Ace Trainer": 0,
@@ -376379,7 +376636,13 @@
    "FISHERMAN HIDEZ": 7,
    "HIKER MANNI": 8,
    "PSYCHIC TEL": 9,
-   "COOLTRAINER CHAZ": 10
+   "COOLTRAINER CHAZ": 10,
+   "ARENA REFEREE (ENDLESS)": 12,
+   "ENDLESS CHALLENGER": 12,
+   "ARENA REFEREE (LITTLE CUP)": 13,
+   "LITTLE CUP CHALLENGER": 13,
+   "ARENA REFEREE (2-ON-2)": 14,
+   "2-ON-2 CHALLENGER": 14
   },
   "theme": "tunnel"
  },
