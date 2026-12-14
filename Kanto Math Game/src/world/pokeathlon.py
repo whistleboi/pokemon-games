@@ -12,7 +12,7 @@ Pokemon itself.
 
 The courses (Bulbapedia): Speed (Hurdle Dash, Pennant Capture, Relay Run), Power (Block Smash, Circle Push, Goal Roll), Skill
 (Snow Throw, Goal Roll, Pennant Capture), Stamina (Ring Drop, Relay Run, Block Smash), Jump (Lamp Jump, Disc Catch, Hurdle
-Dash). Built one course a batch: BUILT lists those open (Speed, Power). The events: src/states/systems/pokeathlon_events.py.
+Dash). Built one course a batch: BUILT lists those open (Speed, Power, Skill). The events: src/states/systems/pokeathlon_events.py.
 Bonuses: Challenge (75 - the team's stars, as the species have them), No-Miss (10 a Pokemon with no miss all course).
 State: story flags "athlon_points", "athlon_medals" {species: [courses]}, "athlon_records" {course: best}, "athlon_wins"."""
 import datetime
@@ -24,7 +24,7 @@ STATS = ("speed", "power", "skill", "stamina", "jump")
 STAT_NAMES = {"speed": "Speed", "power": "Power", "skill": "Skill", "stamina": "Stamina", "jump": "Jump"}
 COURSES = {"speed": ["hurdle", "pennant", "relay"], "power": ["block", "circle", "goal"], "skill": ["snow", "goal", "pennant"],
            "stamina": ["ring", "relay", "block"], "jump": ["lamp", "disc", "hurdle"]}
-BUILT = ("speed", "power")
+BUILT = ("speed", "power", "skill")
 EVENT_NAMES = {"hurdle": "Hurdle Dash", "pennant": "Pennant Capture", "relay": "Relay Run", "block": "Block Smash",
                "circle": "Circle Push", "goal": "Goal Roll", "snow": "Snow Throw", "ring": "Ring Drop", "lamp": "Lamp Jump",
                "disc": "Disc Catch"}

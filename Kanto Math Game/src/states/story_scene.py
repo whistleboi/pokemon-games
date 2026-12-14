@@ -166,8 +166,12 @@ class FlashbackState(GameState):
     def _backdrop(self, screen):
         if self._under is None:
             try:
-                if self.back is not None:
-                    self.back.draw()
+                if self.back is not None:   # (the map behind with no name tags: a tag over the memory shows through the veil)
+                    self.back.no_tags = True
+                    try:
+                        self.back.draw()
+                    finally:
+                        self.back.no_tags = False
                 self._under = _sepia(screen.copy())
             except Exception:
                 self._under = False
