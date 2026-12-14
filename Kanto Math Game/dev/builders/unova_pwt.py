@@ -12,7 +12,7 @@ Writes assets/data/b2_pwt.json, which src/world/pwt.py reads. Found 11-24 (the c
   starter's line by yours). The other files are the bracket's filler (never your opponent).
 - Who enters which tournament, when each opens, the BP: Bulbapedia's Pokemon World Tournament page (11-24).
 Jordan's calls (unova_check/DECISIONS.md "Batch 5 calls"): every tournament, Black 2's levels (Driftveil 25, the rest 50);
-Triple and Rotation Battles are played as Doubles (11-19).
+Triple and Rotation Battles as the game has them (12-13; doubles till then).
 12-10 (Jordan: "build the PWT from the bw2 files"; Black 2's and White 2's PWT files are the same, so no version's own
 Trainers): Rental and Mix as the game plays them (src/world/pwt.py), Bianca in their brackets, and the nine Download
 Tournaments (sent over Wi-Fi in 2012-14, so not in the file: their teams as Bulbapedia lists them, in

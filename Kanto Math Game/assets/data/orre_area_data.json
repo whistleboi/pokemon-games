@@ -456,7 +456,7 @@
           {
             "name": "Teacher Holen",
             "class": "COLOSSEUM",
-            "sprite": "orre_chaser_m.png",
+            "sprite": "orre_g5_teacher.png",
             "team": [
               366,
               255,
@@ -476,7 +476,7 @@
           {
             "name": "Teacher Glais",
             "class": "COLOSSEUM",
-            "sprite": "acetrainer_m.png",
+            "sprite": "orre_g5_teacher.png",
             "is_boss_battle": true,
             "team": [
               120,
@@ -9666,7 +9666,7 @@
         {
           "name": "Mt. Battle Master Battlus",
           "class": "MT_BTLMASTER",
-          "sprite": "orre_mt_battle_master.png",
+          "sprite": "orre_g5_battlus.png",
           "team": [
             356,
             381,
@@ -11329,7 +11329,7 @@
         "leader": {
           "name": "Under Colosseum Champion Carben",
           "class": "GYM_LEADER",
-          "sprite": "acetrainer_m.png",
+          "sprite": "orre_cool_trainer_m.png",
           "is_boss_battle": true,
           "team": [
             241,
@@ -14978,7 +14978,7 @@
             "battle": {
               "name": "Cipher Cmdr Exol",
               "class": "CIPHER_CMDR",
-              "sprite": "orre_cipher_peon.png",
+              "sprite": "orre_g5_exol.png",
               "team": [
                 294,
                 203,
@@ -15889,7 +15889,7 @@
                 "battle": {
                   "name": "Pregymleader Justy",
                   "class": "PREGYMLEADER",
-                  "sprite": "orre_justy.png",
+                  "sprite": "orre_g5_justy.png",
                   "team": [
                     331,
                     28,
@@ -15954,7 +15954,7 @@
                 "battle": {
                   "name": "Pregymleader Justy",
                   "class": "PREGYMLEADER",
-                  "sprite": "orre_justy.png",
+                  "sprite": "orre_g5_justy.png",
                   "team": [
                     27,
                     331,
@@ -17370,7 +17370,7 @@
         "leader": {
           "name": "Pre Gym Leader Justy",
           "class": "GYM_LEADER",
-          "sprite": "orre_justy.png",
+          "sprite": "orre_g5_justy.png",
           "is_boss_battle": true,
           "team": [
             27,
@@ -19151,7 +19151,7 @@
           {
             "name": "Elite Four Justy",
             "class": "ELITE_FOUR",
-            "sprite": "orre_justy.png",
+            "sprite": "orre_g5_justy.png",
             "is_boss_battle": true,
             "team": [
               207,

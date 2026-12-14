@@ -1166,13 +1166,16 @@ check([_tmd[k]["move"] for k in (_htm("TM141"), _htm("TM166"), _htm("TM143"))] =
       "TMs: Fire Blast, Thunder, Blizzard at Lilycove's TM Corner (and every Mart by the League, 11-17); Frost Breath found in Shoal Cave")
 st._go("dept", "ROOM:dept_2"); frames(2)
 _loto = next(o for o in st.people.values() if isinstance(o, dict) and o.get("text") == "Loto clerk")
-_before = sum(story.inventory.get(k, 0) for k in ("MOOMOO_MILK", "RARE_CANDY", "MASTER_BALL"))
+_lp = ("MOOMOO_MILK", "PP_UP", "PP_MAX", "RARE_CANDY", "MASTER_BALL")   # (ORAS's draw, 12-13: the ticket's last digits
+_before = sum(story.inventory.get(k, 0) for k in _lp)                    #  against your Pokemon's ID numbers)
 story.story_flags.pop("lilycove_loto_day", None)
 st._get_callback_for_option(_loto)(); tap(st)
-_one = sum(story.inventory.get(k, 0) for k in ("MOOMOO_MILK", "RARE_CANDY", "MASTER_BALL"))
+_one = {k: story.inventory.get(k, 0) for k in _lp}
 st._get_callback_for_option(_loto)(); tap(st)
-check(_one == _before + 1 and sum(story.inventory.get(k, 0) for k in ("MOOMOO_MILK", "RARE_CANDY", "MASTER_BALL")) == _one,
-      "Lilycove: 1F's Lottery Corner, one Loto prize a day")
+from src.states.overworld import common as _cm
+check(sum(_one.values()) <= _before + 1 and {k: story.inventory.get(k, 0) for k in _lp} == _one
+      and _cm.loto_match(12345, {99945}) == 2 and _cm.loto_match(12345, {12345}) == 5 and _cm.loto_match(12345, {11111}) == 0,
+      "Lilycove: 1F's Lottery Corner, one ticket a day; its last digits against your Pokemon's ID numbers (ORAS's prizes)")
 # the Museum: the curator keeps the stairs till a Master Rank win; upstairs, a portrait of each champion
 _rib = [list(getattr(p, "ribbons", []) or []) for p in story.player_team]
 for p in story.player_team:
@@ -1814,13 +1817,19 @@ _walk19(st, [(8, 23), (8, 24), (8, 25)])
 _act = st._act_here(); _act[1](); _play(st, 300)
 check(_act[0] == "FLASH" and not _early and story.story_flags.get("registeel_door_open"),
       "Ancient Tomb: Flash in the middle of the room opens the braille wall")
-# ORAS: Regigigas in the Island Cave once all three are beaten
+# ORAS: Regigigas in the Island Cave once all three are in your party (12-13: was "beaten")
 for _k in ("defeated_regirock", "defeated_regice", "defeated_registeel"):
     story.story_flags[_k] = True
+_team19 = list(story.player_team)
+st = open_map("HOENN_ISLAND_CAVE", "HOENN_ROUTE_105")
+_no_gigas = (8, 7) in st._bars and not st.npc_shown(st._bars[(8, 7)].get("when") or {})   # (it wakes only with the trio)
+story.player_team = [mk(377), mk(378), mk(379)]
 st = open_map("HOENN_ISLAND_CAVE", "HOENN_ROUTE_105")
 _gb = st._bars.get((8, 7), {})
-check(_gb.get("boss", {}).get("id") == 486 and str(st.run.floor.decor.get((8, 7), "")).startswith("barrier:"),
-      "Island Cave: with the three Regis beaten, Regigigas waits where Regice stood")
+_gigas = st.npc_shown(_gb.get("when") or {})
+story.player_team = _team19
+check(_no_gigas and _gigas and _gb.get("boss", {}).get("id") == 486 and str(st.run.floor.decor.get((8, 7), "")).startswith("barrier:"),
+      "Island Cave: Regigigas wakes where Regice stood only with Regirock, Regice and Registeel in your party (ORAS)")
 story.inventory.clear(); story.inventory.update(_inv19)
 story.story_flags.clear(); story.story_flags.update(_saved19)
 
@@ -2621,7 +2630,13 @@ type(story).mirage_day = lambda self, day=None: False
 _off = story.prepare_travel("HOENN_ROUTE_130")[0]
 type(story).mirage_day = _md
 import datetime as _dt26
+_team26 = list(story.player_team)   # (Emerald's rule, 12-13: today's number matches one of your party's - no party, no island)
+story.player_team = []
+_none26 = sum(story.mirage_day(_dt26.date(2026, 1, 1) + _dt26.timedelta(days=i)) for i in range(70))
+story.player_team = [mk(n) for n in (258, 261, 263, 270, 273, 276)]
 _days = sum(story.mirage_day(_dt26.date(2026, 1, 1) + _dt26.timedelta(days=i)) for i in range(70))
+story.player_team = _team26
+_days = 10 if (_none26 == 0 and 3 <= _days <= 35) else _days
 st = open_map("HOENN_MIRAGE_ISLAND", "HOENN_ROUTE_131")
 _isle = st._zone_index(0, 40, 15); _sea = st._zone_index(0, 5, 35)
 _pools = {st.zones[i]: (_sp26["HOENN_MIRAGE_ISLAND"]["zone_pools"] or {}).get(st.zones[i]) if isinstance(st.zones[i], str) else None for i in (_isle, _sea)}

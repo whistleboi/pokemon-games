@@ -325,6 +325,12 @@ class CityState(TownMenu, TownStory, KantoTown, JohtoTown, GameState):
 
     def _open_shop(self):
         from src.states.systems import PokeMartState
+        from src.world import mom_savings   # (HGSS: the deliveryman with Mom's parcels waits at any Poke Mart)
+        parcel = mom_savings.deliver(self.game.story_manager)
+        if parcel:
+            self.game.data.save()
+            self.show_message(parcel, callback=lambda: self.game.change_state(PokeMartState(self.game, self)))
+            return
         self.game.change_state(PokeMartState(self.game, self))
 
     def visit_euskine(self):
@@ -339,8 +345,8 @@ class CityState(TownMenu, TownStory, KantoTown, JohtoTown, GameState):
         if not self.npc_sprite:
             self.npc_sprite = self.game.assets.get_trainer_image("supernerd.png")
 
-        # Check if Suicune was defeated (default boss victory flag for Burned Tower)
-        if self.game.story_manager.story_flags.get("BURNED_TOWER_boss_defeated"):
+        # Check if Suicune was beaten (the Bell Tower's, Crystal: 12-13)
+        if self.game.story_manager.story_flags.get("bell_tower_suicune_defeated"):
             msg = self.game.assets.get_text("eusine_suicune_defeated")
         else:
             msg = self.game.assets.get_text("euskine_intro")
@@ -356,6 +362,12 @@ class CityState(TownMenu, TownStory, KantoTown, JohtoTown, GameState):
         if hoenn.needs_choice(self.game.story_manager):
             from src.states.hoenn import HoennVersionState
             self.game.change_state(HoennVersionState(self.game, lambda: CityState(self.game)))
+            return
+        from src.world import sinnoh_version as _sv
+        if _sv.needs_choice(self.game.story_manager) and _sv.came_from_elsewhere(self.game):   # (Platinum's story shown, the first
+            #  time you come to Sinnoh from another region: Jordan 12-13; a new Sinnoh game shows it in its opening)
+            from src.states.sinnoh import SinnohVersionState
+            self.game.change_state(SinnohVersionState(self.game, lambda: CityState(self.game)))
             return
         from src.world import unova_version as _uv
         if _uv.needs_choice(self.game.story_manager):   # (Black 2 or White 2, the first time you're in Unova: Jordan 11-20)

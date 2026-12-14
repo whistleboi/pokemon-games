@@ -144,6 +144,10 @@ class TownStory:
             self.npc_dialogue.callback = lambda: self._mom_pikachu(then)   # (Yellow's Pikachu: Mom's the only one it stays with)
         elif then is not self.end_npc_interaction:
             self.npc_dialogue.callback = then
+        from src.world import mom_savings   # (HGSS: Mom saves your money and shops with it, 12-13)
+        if should_heal and not is_reds_mom and start_reg == "JOHTO" and mom_savings.is_johto_mom(self):
+            after = self.npc_dialogue.callback
+            self.npc_dialogue.callback = lambda: mom_savings.visit(self, after)
 
     def _mom_pikachu(self, then):
         """Mom keeps the rowdy Pikachu for you: one locker shared by every region's Mom (src/pokemon/rowdy.py)."""

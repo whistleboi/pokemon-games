@@ -4,7 +4,7 @@
     {"id": "dex", "name": "Pokedex Pages", "count": "dex", "desc": "Own different Kanto Pokemon: catch them, evolve them, trade for them.", "tiers": [
       [30, {"money": 5000, "items": {"GREAT_BALL": 5}}, "kanto_catch_30"],
       [60, {"money": 5000, "items": {"ULTRA_BALL": 5}}, "kanto_catch_60"],
-      [90, {"money": 5000, "tm": "TM163"}, "kanto_catch_90"],
+      [90, {"money": 5000, "tm": "TM326"}, "kanto_catch_90"],
       [120, {"money": 5000, "items": {"RARE_CANDY": 3}}, "kanto_catch_120"],
       [150, {"money": 5000, "items": {"MASTER_BALL": 1}}, "kanto_catch_150"]]},
     {"id": "types", "name": "Type Collector", "count": "types", "desc": "Own Kanto Pokemon of as many different types as you can.", "tiers": [

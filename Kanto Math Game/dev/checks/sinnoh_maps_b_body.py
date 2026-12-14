@@ -2,6 +2,7 @@
 # cleanups. Part A (sinnoh_maps_body.py) has the towns, neighbours, links, bridges, blockers, the Great Marsh, the opening, rooms.
 #   cat dev/checks/harness_head.py dev/checks/sinnoh_maps_b_body.py > dev/checks/out/check_sinnoh_maps_b.py
 #   python dev/checks/out/check_sinnoh_maps_b.py <scratch dir>
+from src.world import sinnoh_version as _svn_skip; _svn_skip.needs_choice = lambda story: False   # (12-13: past the version screen - sinnoh_start and sinnoh_gaps click through it)
 from src.states.overworld import PlayState, CityState as _CS
 from src.states.overworld.dungeon import DungeonState
 from src.states.overworld.walk_town import WalkTownState as _WTS
@@ -1167,7 +1168,8 @@ story.story_flags.clear(); story.story_flags.update(_sv)
 _sv, _iv, _team = dict(story.story_flags), dict(story.inventory), list(story.player_team)
 _rm = _tm["VEILSTONE_CITY"]["rooms"]["house_0501"]["people"]
 _clown = next(p for p in _rm if isinstance(p, dict) and p.get("text") == "Sad clown")
-_fl = next(p for p in _tm["FLOAROMA_TOWN"]["rooms"]["flower"]["people"] if isinstance(p, dict) and p.get("text") == "Florist")
+_fl = next(o for p in _tm["FLOAROMA_TOWN"]["rooms"]["flower"]["people"] for o in (p if isinstance(p, list) else [p])
+           if isinstance(o, dict) and o.get("text") == "Florist" and (o.get("event") or {}).get("gift_item", {}).get("SPRAYDUCK"))   # (12-13: the Gracidea's option first)
 from src.world import berries as _bz
 story.inventory["SPRAYDUCK"] = 1; story.inventory.pop("WAILMER_PAIL", None)
 _bz._all(story)["SINNOH_ROUTE_211:19,12"] = {"berry": "ORAN_BERRY", "t": __import__("time").time(), "water": []}

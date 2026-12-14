@@ -31,47 +31,24 @@ class RouteEncounters:
     """Part of PlayState (route.py): its battles."""
 
     def check_roaming_encounter(self):
-        """Checks for Entei/Raikou if Burned Tower has been visited."""
+        """A menu-style route (the walked routes have theirs among the wild Pokemon: dungeon._make_wild): the roamer on
+        this route, now and then (src/world/roamers.py: Raikou and Entei, HGSS)."""
         if self.area_data.get("area_type") != "wild_route":
             return False
-
-        if not self.game.story_manager.story_flags.get("visited_BURNED_TOWER"):
+        from src.world import roamers as _roamers
+        pokemon = _roamers.roll(self.game, self.game.story_manager.current_area_key, random)
+        if pokemon is None:
             return False
-        # Raikou and Entei roam Johto's own routes only: not a sub-region (the Sinjoh Ruins) or
-        # any other region, even though the Burned Tower flag stays set for the whole save.
-        if (self.game.story_manager.get_current_region() != "JOHTO"
-                or self.area_data.get("subregion")):
-            return False
-
-        if random.random() < self.ROAMER_CHANCE:
-            roamers = [243, 244]
-            roamer_id = random.choice(roamers)
-
-            caught = self.game.data.data.get("pokedex", {})
-            for v in caught.values():
-                if v['id'] == roamer_id:
-                    return False
-
-            raw = self.game.loader.fetch_specific(roamer_id)
-            pokemon = Pokemon(raw, self.game.assets, size_mult=2.0)
-            pokemon.level = self.ROAMER_MAX_LEVEL  # Raikou and Entei roam at Lv 40, as in HeartGold/SoulSilver
-            pokemon.current_hp = pokemon.get_max_hp()
-
-            from src.states.battle import WildBattleState
-            # The battle catches into this route (not an older one left in game.states).
-            self.game.states["play"] = self
-            battle_state = WildBattleState(self.game, pokemon, self.game.story_manager.current_area_key)
-            battle_state.play_state_data = {
-                "balls_left": self.balls_left, "current_streak": self.current_streak,
-                "rounds_completed": self.rounds_completed, "pending_wild_encounters": 0,
-                "initial_round_active": False}
-            self.game.change_state(battle_state)
-            return True
-        return False
-
-    ROAMER_CHANCE = 0.10
-
-    ROAMER_MAX_LEVEL = 40
+        from src.states.battle import WildBattleState
+        # The battle catches into this route (not an older one left in game.states).
+        self.game.states["play"] = self
+        battle_state = WildBattleState(self.game, pokemon, self.game.story_manager.current_area_key)
+        battle_state.play_state_data = {
+            "balls_left": self.balls_left, "current_streak": self.current_streak,
+            "rounds_completed": self.rounds_completed, "pending_wild_encounters": 0,
+            "initial_round_active": False}
+        self.game.change_state(battle_state)
+        return True
 
     def _starter_return(self):
         """After the starter battle (Hoenn's Poochyena), straight back to the professor's town,

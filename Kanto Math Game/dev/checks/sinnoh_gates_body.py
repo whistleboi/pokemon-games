@@ -8,6 +8,7 @@
 #           "reach" = reach_lib's walk of every map exit, as the game gates them, from Twinleaf (no way round).
 #   A FAIL is a finding about the game, not something to patch here.
 #       bash dev/checks/run.sh sinnoh_gates
+from src.world import sinnoh_version as _svn_skip; _svn_skip.needs_choice = lambda story: False   # (12-13: past the version screen - sinnoh_start and sinnoh_gaps click through it)
 import json, os, copy
 from collections import deque
 from src.states.overworld import PlayState, CityState
@@ -73,7 +74,7 @@ def ace():
 
 _BASE = (copy.deepcopy(dict(story.story_flags)), copy.deepcopy(dict(story.inventory)),
          {k: set(v) for k, v in story.defeated_trainers.items()}, copy.deepcopy({r: list(b) for r, b in story.badges.items()}))
-BADGES = ["COAL", "FOREST", "COBBLE", "FEN", "RELIC", "MINE", "ICICLE", "BEACON"]
+BADGES = ["COAL", "FOREST", "RELIC", "COBBLE", "FEN", "MINE", "ICICLE", "BEACON"]   # (Platinum's order, 12-13)
 # (the story to the end of what's walked, S5's Galactic HQ: every flag our Sinnoh gates read, in story order)
 STORY = ["sinnoh_visited_rival_home", "received_starter_sinnoh", "received_pokedex_sinnoh", "sinnoh_route202_lesson",
          "rowan_assistant_balls", "got_poketch", "sinnoh_r205_girl", "windworks_cleared", "galactic_eterna_cleared",

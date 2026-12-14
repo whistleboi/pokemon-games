@@ -99,8 +99,8 @@ print("1) Luana's battle is a double battle, from her data (5.7: Marowak + Alaka
 story.current_area_key = "KUMQUAT_ISLAND"
 story.badges = {"ORANGE": ["CORAL_EYE", "SEA_RUBY", "SPIKE_SHELL"]}
 _lu = next(o for o in prog["KUMQUAT_ISLAND"]["explore_options"] if o["text"] == "Luana ")["event"]["battle"]
-check(battle_options(_lu) == {"double": True}, f"her event battle says double ({battle_options(_lu)})")
-check(battle_options(prog["KUMQUAT_ISLAND"]["gym"]["leader"]) == {"double": True}, "...and so does the Gym's leader record")
+check(battle_options(_lu).get("double") is True, f"her event battle says double ({battle_options(_lu)})")   # (with Orange's first_ko rule: 12-13)
+check(battle_options(prog["KUMQUAT_ISLAND"]["gym"]["leader"]).get("double") is True, "...and so does the Gym's leader record")
 blast = mon(9, 60, ["SURF", "ICE-BEAM", "HELPING-HAND", "PROTECT"])
 pika = mon(26, 58, ["THUNDERBOLT", "EARTHQUAKE", "FOLLOW-ME", "QUICK-ATTACK"])
 story.player_team = [blast, pika, mon(3, 55, ["GIGA-DRAIN"])]

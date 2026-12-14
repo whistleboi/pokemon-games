@@ -81,7 +81,12 @@ story.balls_left = 0
 
 print("1) a new game starts in Twinleaf; only Lake Verity is open")
 st = region_opening_state(g, "SINNOH")
-check(isinstance(st, AreaTransitionState) and st.next_area_key == "TWINLEAF_TOWN", "the opening goes to Twinleaf Town")
+from src.states.sinnoh import SinnohVersionState as _SVS   # (12-13: Platinum's screen first - three covers, one line, OK)
+_vs = isinstance(st, _SVS)
+if _vs:
+    story.story_flags["sinnoh_version"] = "PLATINUM"
+    st = st.next_state_factory()
+check(_vs and isinstance(st, AreaTransitionState) and st.next_area_key == "TWINLEAF_TOWN", "the opening shows Platinum's screen, then goes to Twinleaf Town")
 c = city("TWINLEAF_TOWN")
 check(g.current_state is c and not story.player_team, "Twinleaf: no starter screen")
 check(not c._check_menu_condition("received_starter_sinnoh"), "Route 201 is closed until the starter")

@@ -132,10 +132,11 @@ for gate in G["gates"]:
         elif k == "event_gift":
             st = town(key)
             o = opt(key, gate["text"])
-            story.inventory.pop(gate["item"], None)
+            story.inventory.pop(gate.get("item"), None)
+            story.story_flags.pop(gate.get("gift_flag"), None)   # (a gift that's a flag, not an item: Lapras the surf ride, 12-13)
             _team = list(story.player_team)
             ow._run_story_event(st, o["event"], st._check_menu_condition, lambda l: None)
-            sides[side] = story.inventory.get(gate["item"], 0) > 0
+            sides[side] = bool(story.story_flags.get(gate["gift_flag"])) if gate.get("gift_flag") else story.inventory.get(gate["item"], 0) > 0
             story.player_team[:] = _team
         elif k == "walk":   # (someone stands in the way: from "from", one "step"; before you don't get by, after you do. Murcott's Bug Catchers)
             st = town(key, gate.get("room"), gate["from"])

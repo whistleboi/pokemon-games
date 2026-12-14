@@ -23,7 +23,7 @@ GYM_ORDER = {
               "OLIVINE_CITY", "MAHOGANY_TOWN", "BLACKTHORN_CITY"],
     "HOENN": ["RUSTBORO_CITY", "DEWFORD_TOWN", "MAUVILLE_CITY", "LAVARIDGE_TOWN", "PETALBURG_CITY",
               "FORTREE_CITY", "MOSSDEEP_CITY", "SOOTOPOLIS_CITY"],
-    "SINNOH": ["OREBURGH_CITY", "ETERNA_CITY", "VEILSTONE_CITY", "PASTORIA_CITY", "HEARTHOME_CITY",
+    "SINNOH": ["OREBURGH_CITY", "ETERNA_CITY", "HEARTHOME_CITY", "VEILSTONE_CITY", "PASTORIA_CITY",   # (Platinum's order, Jordan 12-13)
                "CANALAVE_CITY", "SNOWPOINT_CITY", "SUNYSHORE_CITY"],
     # (11-20: Black 2 / White 2's order, Unova becoming walkable from Aspertia; BW's Striaton, Nacrene and Icirrus Gyms
     #  are BW-only now, kept for the post-game chapter Jordan picks: unova_check/DECISIONS.md)
@@ -50,13 +50,13 @@ GYM_ORDER = {
 # start (the old League shifts that lined the regions up are gone). Exact per-Pokemon levels live
 # in the area data ("levels"); these tables are the aces, used for the story cap and fallbacks:
 # Kanto FireRed/LeafGreen, Johto HeartGold/SoulSilver, Hoenn Omega Ruby/Alpha Sapphire, Sinnoh
-# Brilliant Diamond/Shining Pearl, Unova Black 2/White 2 (Black/White for what B2W2 doesn't have:
+# Brilliant Diamond/Shining Pearl (Platinum for its Gym order: Fantina 26, Maylene 32, Wake 37 - 12-13), Unova Black 2/White 2 (Black/White for what B2W2 doesn't have:
 # the Striaton trio, Lenora, Brycen), Kalos X/Y, Alola Ultra Sun/Ultra Moon (Sun/Moon for Hala's
 # and Kukui's League battles), Galar Sword/Shield, Paldea Scarlet/Violet. The Orange Islands follow
 # Johto: Gyms 1-4 = Johto Gyms 2/4/6/8 (Bugsy, Morty, Jasmine, Clair) and Drake = Lance. Orre keeps its own.
 GYM_ACE = {
     "KANTO": [14, 21, 24, 29, 43, 43, 47, 50], "JOHTO": [13, 17, 19, 25, 31, 35, 34, 41],
-    "HOENN": [14, 16, 21, 28, 30, 35, 45, 46], "SINNOH": [14, 22, 30, 30, 36, 39, 42, 49],
+    "HOENN": [14, 16, 21, 28, 30, 35, 45, 46], "SINNOH": [14, 22, 26, 32, 37, 39, 42, 49],
     "UNOVA": [13, 18, 24, 30, 33, 39, 48, 51], "KALOS": [12, 25, 32, 34, 37, 42, 48, 59],
     "ALOLA": [16, 28, 44, 54], "GALAR": [20, 24, 27, 36, 38, 42, 46, 48],
     "PALDEA": [15, 17, 24, 30, 36, 42, 45, 48],
@@ -396,8 +396,10 @@ def obey_level(story):
     return 100 if badges >= 8 else 20 + 10 * badges
 
 
-def set_wild(game, pokemon, area_key):
-    """A wild Pokemon's level: legendaries per legendary_encounter_level, the rest suit the area."""
+def set_wild(game, pokemon, area_key, kind=None):
+    """A wild Pokemon's level: legendaries per legendary_encounter_level, the rest suit the area. kind: how it was met
+    ("land", "surf", "old" / "good" / "super" rod, "smash"; None: surf on a water tile, else land) for the area's own
+    game's slot levels ("wild_levels" {"kinds": ...}: FireRed's, Jordan 12-13)."""
     if pokemon and is_legendary(pokemon.id):
         pokemon.level = legendary_encounter_level(game, area_key)
         pokemon.current_hp = pokemon.get_max_hp()
@@ -409,8 +411,36 @@ def set_wild(game, pokemon, area_key):
         own = _species_levels(game, area_key, pokemon.id)
         if own:   # (one Pokemon's own band there, on land or on the water: Valencia Park's Valencia Gyarados, Jordan 11-24/29)
             pokemon.level = random.randint(*own)
+        slot = slot_level(game, area_key, pokemon.id, kind)
+        if slot:
+            pokemon.level = slot
         pokemon.current_hp = pokemon.get_max_hp()
     return pokemon
+
+
+def slot_level(game, area_key, pid, kind=None, rng=None):
+    """A level from one of the area's own game's slots this Pokemon has for the way it was met (by the slots' odds),
+    else None. The area's "wild_levels" {"kinds": {kind: {"<id>": [[lo, hi, odds], ...]}}} (kwild_levels.py)."""
+    try:
+        area = game.loader.area_data.get("STORY_PROGRESSION", {}).get(area_key) or {}
+        kinds = (area.get("wild_levels") or {}).get("kinds")
+        if not kinds:
+            return None
+        if kind is None:
+            from src.dungeon import core
+            kind = "surf" if core.CURRENT_TILE in (core.SURF, getattr(core, "WATER", None)) else "land"
+        bands = (kinds.get(kind) or {}).get(str(pid))
+        if not bands:
+            return None
+        rng = rng or random
+        roll = rng.uniform(0, sum(b[2] for b in bands))
+        for lo, hi, w in bands:
+            roll -= w
+            if roll <= 0:
+                break
+        return rng.randint(int(lo), int(max(lo, hi)))
+    except Exception:
+        return None
 
 
 def _game_levels(game, area_key):
