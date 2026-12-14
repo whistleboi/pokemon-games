@@ -1212,6 +1212,11 @@ EVENTS = {
         "after": ["Wally: Thank you, {player_name}! Ralts and I are going to be best friends.",
                   "Norman: Well done, both of you. {player_name}, I'm a Gym Leader. Earn four badges, then challenge me!",
                   "Norman: Start with Roxanne in Rustboro City. Go through Route 104 and Petalburg Woods."]},
+    # (the walked town's way, as ORAS plays it: the same talk, then off to Route 102's west grass, where the lesson's
+    #  scene plays - G11; town_maps HOENN_ROUTE_102 scene "oras" [24, 6] - and its end brings you both back to the Gym.
+    #  norman_wally above, the catching screen straight away, is the menu town's)
+    #  The talk is the town scene's own lines (said before you go: a trip's words wait till the map is free).
+    "norman_wally_walk": {"travel": "HOENN_ROUTE_102", "land_floor": [0, 1, 8], "flag": "hoenn_wally_lesson"},
     "norman_petalburg": {"lines": ["Norman: Earn four badges, then come back and challenge me!",
                                    "Norman: Wally moved to Verdanturf with his Ralts. He's training hard, I hear."]},
     "wally_mauville": {
