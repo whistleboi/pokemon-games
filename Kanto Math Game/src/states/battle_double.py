@@ -619,7 +619,7 @@ class DoubleBattleState(TrainerBattleState):
             pre = pre + more
         if stopped:
             return self._say(pre + self._collect_faints())
-        picked = plan.get("move")
+        picked = self.chosen_move if mine else plan.get("move")   # (Orre G6: Hyper Mode may have picked another of its moves)
         if side == "opponent" and picked and picked != movelib.STRUGGLE and pplib.left(self.game, mon, picked) <= 0:
             picked = None
         name, pp_lines = self._move_for_turn(mon, picked or self._ai_choose(mon, chosen))
