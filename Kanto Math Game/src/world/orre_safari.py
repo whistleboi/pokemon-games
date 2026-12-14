@@ -6,8 +6,11 @@ Game itself is the shared one (the area's "safari_game": 30 Safari Balls, 500 st
                                                       then on); paid, into the Safari Zone's Area 1 - out again, you're back
                                                       in front of the desk
     {"world": "orre_safari", "guide": true}           the big sign: which Pokemon live in each area that's open
-    {"world": "orre_safari", "area": n}                an area's own sign: its Pokemon
-    {"world": "orre_safari", "sell": "babies" | "smeargle"}   the Safari Shop's sellers, $3,000 each, the fan game's sets
+    {"world": "orre_safari", "area": n}                an area's own sign: its Pokemon (n: 1-3, or "ruin1".."ruinb1")
+    {"world": "orre_safari", "sell": "babies" | "smeargle" | "magikarp"}   the sellers, $3,000 each, the fan game's sets (the
+                                                      Magikarp man sells his shiny one once)
+    {"world": "orre_safari", "lend_surf": true}       Area 3's fisherman (S2): his Wailmer carries you on the lake - Surf
+                                                      here without a Pokemon of your own that knows it (src/world/hms.py)
 Moves the game doesn't know are left out of a set (its own level-up moves stay)."""
 FEE = 500
 GOLD_PASS = 2000
@@ -18,14 +21,23 @@ ZONE = "ORRE_SAFARI_ZONE"
 ARRIVE = (0, (25, 27))   # (Area 1, just inside its gate: the fan game's own landing tile)
 
 # each area's Pokemon, as its sign lists them (the fan game's encounter tables; orre_story SAFARI_WILD holds the slots)
-AREAS = {1: ("Area 1", [23, 163, 56, 52, 29, 32, 43, 16, 261, 19, 161, 21, 276, 263])}
+AREAS = {1: ("Area 1", [23, 163, 56, 52, 29, 32, 43, 16, 261, 19, 161, 21, 276, 263]),
+         2: ("Area 2", [10, 314, 165, 290, 25, 204, 127, 123, 285, 167, 48, 313, 13, 265, 193]),
+         3: ("Area 3", [339, 318, 170, 147, 349, 118, 116, 370, 226, 211, 369, 223, 283, 72, 320, 278]),
+         "ruin1": ("Pokemon Ruin", [351, 132, 352, 108, 327]),
+         "ruin2": ("Pokemon Ruin 2F", [359, 228, 198]),
+         "ruin3": ("Pokemon Ruin 3F", [63, 358, 96, 203, 122, 177, 280, 325, 202]),
+         "ruinb1": ("Pokemon Ruin B1F", [201])}
+LENT_SURF = "surf_lent_" + ZONE   # (src/world/hms.py field(): Surf here, the fisherman's Wailmer)
+MAGIKARP_SOLD = "orre_safari_magikarp_sold"
 
 # (species, level, moves, nature) - the Safari Shop's two sellers, as sold (31 in every stat, the fan game's)
 SETS = {
     "babies": [(pid, 5, [], None) for pid in (172, 173, 174, 175, 236, 238, 239, 240, 298, 360, 433, 458, 446, 439, 440, 406)],
     "smeargle": [(235, 100, ["SPORE", "FALSE-SWIPE", "THUNDER-WAVE", "MEAN-LOOK"], "ADAMANT")],
+    "magikarp": [(129, 10, ["DRAGON-RAGE", "SACRED-FIRE"], "ADAMANT")],   # (shiny; one only)
 }
-WHO = {"babies": "Baby Seller", "smeargle": "Smeargle Seller"}
+WHO = {"babies": "Baby Seller", "smeargle": "Smeargle Seller", "magikarp": "Magikarp Seller"}
 
 
 def condition(story, arg):
@@ -98,7 +110,7 @@ def _guide(state, lines, show):
 
 
 def _area(state, n, lines, show):
-    title, ids = AREAS[int(n)]
+    title, ids = AREAS[int(n) if str(n).isdigit() else n]
     show(list(lines or []) + [f"Safari Zone {title}. Pokemon here: " + ", ".join(_name(state.game, i) for i in ids) + "."])
 
 
@@ -110,6 +122,8 @@ def _sell(state, kind, lines, show):
     game, story = state.game, state.game.story_manager
     who = WHO[kind]
     sets = {pid: (lv, moves, nature) for pid, lv, moves, nature in SETS[kind]}
+    if kind == "magikarp" and story.story_flags.get(MAGIKARP_SOLD):
+        return show([f"{who}: How is Magikarp doing?"])
 
     def chose(pid):
         game.change_state(state)
@@ -130,6 +144,9 @@ def _sell(state, kind, lines, show):
                 mon.moves = moves
             if nature:
                 mon.nature = nature
+            if kind == "magikarp":
+                mon.is_shiny = True
+                story.story_flags[MAGIKARP_SOLD] = True
             ivs = getattr(mon, "ivs", None)
             if isinstance(ivs, dict):
                 for k in ivs:
@@ -149,5 +166,8 @@ def event(state, ev, lines, show):
         return _area(state, ev["area"], lines, show)
     if ev.get("sell"):
         return _sell(state, ev["sell"], lines, show)
+    if ev.get("lend_surf"):
+        state.game.story_manager.story_flags[LENT_SURF] = True
+        return show(list(lines or []) + ["Fisherman: Hop on! My Wailmer will carry you anywhere on the lake."])
     if lines:
         show(lines)

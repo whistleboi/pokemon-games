@@ -3077831,9 +3077831,9 @@
      "ccccccccc.................................ccccccccc",
      "ccccccccc............................cccccccccccccc",
      "ccccccccc.............ccccc...............ccccccccc",
-     "......................cccccNcc.....................",
-     "......................cc1cc..c.....................",
-     "...................................................",
+     "1.....................cccccNcc....................1",
+     "1.....................cc1cc..c....................1",
+     "1.................................................1",
      "ccccccccccccccc...........................ccccccccc",
      "ccccccccc.................................ccccccccc",
      "ccccccccc.................................ccccccccc",
@@ -3077854,6 +3077854,36 @@
       1,
       6,
       10
+     ],
+     "0,16": [
+      2,
+      46,
+      16
+     ],
+     "0,17": [
+      2,
+      46,
+      17
+     ],
+     "0,18": [
+      2,
+      46,
+      18
+     ],
+     "50,16": [
+      3,
+      0,
+      16
+     ],
+     "50,17": [
+      3,
+      0,
+      17
+     ],
+     "50,18": [
+      3,
+      0,
+      18
      ]
     },
     "parts": true,
@@ -3078050,11 +3078080,871 @@
      }
     ],
     "indoors": true
+   },
+   {
+    "art": [
+     "ccccccccccccccccc......cccccccccccccccccccccccc",
+     "ccccccccccccccccc......cccccccccccccccccccccccc",
+     "ccccccccccccccccc......cccccccccccccccccccccccc",
+     "ccccccccccccccccc......cccccccccccccccccccccccc",
+     "ccccccccccccccccc......cccccccccccccccccccccccc",
+     "ccccccccccccccccc......cccccccccccccccccccccccc",
+     "ccccccccccc........................cccccccccccc",
+     "cccccccccc.........................cccccccccccc",
+     "ccccccccc..ccccccc....................ccccccccc",
+     "c.ccccccc..ccccccc.............cccccccccccccccc",
+     "c.ccccccc..c.....c...ccccccc...cccccccccccccccc",
+     "c.ccccccc..c.....c...ccccccc...c.....cccccccccc",
+     "c.ccc1ccc............c.....c...c.....cccccccccc",
+     "c...N................c.....c..........ccccccccc",
+     "c............................Nv.......ccccccccc",
+     "ccccc.................................ccccccccc",
+     "ccccc.........................................1",
+     "ccccc.........................................1",
+     "ccccc...................ccccccc...............1",
+     "ccccc..ccccccc..........ccccccc.......ccccccccc",
+     "ccccc..ccccccc..........c.....c.......ccccccccc",
+     "ccccc..c.....c..........c.....c.......ccccccccc",
+     "ccccc..c.....c........................ccccccccc",
+     "ccccc.................................ccccccccc",
+     "ccccc.................................ccccccccc",
+     "cccccN.............................cccccccccccc",
+     "ccccc..............................cccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "ORRE_SAFARI_GATE"
+    },
+    "links": {
+     "5,12": [
+      5,
+      6,
+      9
+     ],
+     "46,16": [
+      0,
+      0,
+      16
+     ],
+     "46,17": [
+      0,
+      0,
+      17
+     ],
+     "46,18": [
+      0,
+      0,
+      18
+     ]
+    },
+    "parts": true,
+    "people": [
+     "RUIN SIGN",
+     "AREA 2 SIGN",
+     "PINSIRITE"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/206.png",
+      "at": [
+       4,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/206.png",
+      "at": [
+       4,
+       0
+      ],
+      "size": [
+       47,
+       28
+      ]
+     }
+    ],
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        10,
+        0,
+        10,
+        11,
+        14
+       ],
+       [
+        314,
+        0,
+        10,
+        12,
+        15
+       ],
+       [
+        165,
+        0,
+        10,
+        11,
+        14
+       ],
+       [
+        290,
+        0,
+        10,
+        12,
+        15
+       ],
+       [
+        25,
+        0,
+        10,
+        11,
+        14
+       ],
+       [
+        204,
+        0,
+        10,
+        12,
+        15
+       ],
+       [
+        127,
+        0,
+        10,
+        12,
+        15
+       ],
+       [
+        123,
+        0,
+        10,
+        12,
+        15
+       ],
+       [
+        285,
+        0,
+        10,
+        12,
+        15
+       ],
+       [
+        167,
+        0,
+        10,
+        11,
+        14
+       ],
+       [
+        48,
+        0,
+        10,
+        11,
+        14
+       ],
+       [
+        313,
+        0,
+        10,
+        12,
+        15
+       ],
+       [
+        13,
+        0,
+        10,
+        11,
+        14
+       ],
+       [
+        265,
+        0,
+        10,
+        11,
+        14
+       ],
+       [
+        193,
+        0,
+        10,
+        12,
+        15
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccc.ccccc.ccccccccccccccccccccccccccc",
+     "cccccccccc.ccccc.ccccccccccccccccccccccccccc",
+     "cccccccccc.ccccc.ccccccccccccccccccccccccccc",
+     "cccccccccc.......ccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccN...ccccccccN...cccccccccccccccc",
+     "ccccccccc.................................Nc",
+     "ccccccccc..................................c",
+     "ccccccccc..oooooooooooooooooooooooooooooo.cc",
+     "ccccccccc..ooooooooooooooooooooooooooooooocc",
+     "ccccccccc..ooooooooooooooooooooooooooooooocc",
+     "ccccccccc..ooooooooooooooooooooooooooooooocc",
+     "ccccccccc..ooooooooooooooooooooooooooooooocc",
+     "ccccccccc..ooooooooooooooooooooooooooooooocc",
+     "ccccccccc..ooooooooooooooooooooooooooooooocc",
+     "ccccccccc..ooooooooooooooooooooooooooooooocc",
+     "1..........ooooooooooooooooooooooooooooooocc",
+     "1..........oooooooooooooooooooocccccoooooocc",
+     "1..........oooooooooooooooooooocccccoooooocc",
+     "ccccccccc...ooooooooooooooooooocc1ccoooooocc",
+     "ccccccccc..........oooooooooN.......oooooocc",
+     "ccccccccc......................Nv...oooooocc",
+     "cccccccccNoooooooooooooooooooooooooooooooocc",
+     "cccccccccooooooooooooooooooooooooooooooooocc",
+     "cccccccccooooooooooooooooooooooooooooooooocc",
+     "cccccccccooooooooooooooooooooooooooooooooocc",
+     "cccccccccooooooooooooooooooooooooooooooooocc",
+     "cccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "ORRE_SAFARI_GATE"
+    },
+    "links": {
+     "28,20": [
+      3,
+      28,
+      20
+     ],
+     "33,19": [
+      4,
+      6,
+      10
+     ],
+     "0,16": [
+      0,
+      50,
+      16
+     ],
+     "0,17": [
+      0,
+      50,
+      17
+     ],
+     "0,18": [
+      0,
+      50,
+      18
+     ]
+    },
+    "parts": true,
+    "people": [
+     "ICE CAVE SIGN",
+     "SEAFOAM CAVE SIGN",
+     "ROCK CAVE SIGN",
+     "WAILMER FISHERMAN",
+     "AREA 3 SIGN",
+     "SWAMPERTITE"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/207.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/207.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       44,
+       28
+      ]
+     }
+    ],
+    "wild_tables": {
+     "ALL": {
+      "surf": [
+       [
+        339,
+        0,
+        10,
+        14,
+        19
+       ],
+       [
+        318,
+        0,
+        10,
+        14,
+        19
+       ],
+       [
+        170,
+        0,
+        10,
+        14,
+        19
+       ],
+       [
+        147,
+        0,
+        10,
+        14,
+        19
+       ],
+       [
+        349,
+        0,
+        10,
+        14,
+        19
+       ],
+       [
+        118,
+        0,
+        10,
+        14,
+        19
+       ],
+       [
+        116,
+        0,
+        10,
+        14,
+        19
+       ],
+       [
+        370,
+        0,
+        10,
+        14,
+        19
+       ],
+       [
+        226,
+        0,
+        10,
+        14,
+        19
+       ],
+       [
+        211,
+        0,
+        10,
+        14,
+        19
+       ],
+       [
+        369,
+        0,
+        10,
+        14,
+        19
+       ],
+       [
+        223,
+        0,
+        10,
+        14,
+        19
+       ],
+       [
+        283,
+        0,
+        10,
+        14,
+        19
+       ],
+       [
+        72,
+        0,
+        10,
+        14,
+        19
+       ],
+       [
+        320,
+        0,
+        10,
+        14,
+        19
+       ],
+       [
+        278,
+        0,
+        10,
+        14,
+        19
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "c..c........cc",
+     "c...........cc",
+     ".............c",
+     "N...........cc",
+     "c............c",
+     ".............c",
+     ".............c",
+     "c...........cc",
+     "cccccc1ccccccc",
+     "cccccccccccccc"
+    ],
+    "exits": {},
+    "links": {
+     "6,10": [
+      3,
+      33,
+      19
+     ]
+    },
+    "parts": true,
+    "people": [
+     "MAGIKARP SELLER"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/208.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/208.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       14,
+       12
+      ]
+     }
+    ],
+    "indoors": true
+   },
+   {
+    "art": [
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "........vN..cc",
+     "...........ccc",
+     "c1.........1cc",
+     "cc.........ccc",
+     ".............c",
+     ".............c",
+     ".............c",
+     "cccccc1ccccccc",
+     "cccccccccccccc"
+    ],
+    "exits": {
+     "v": "ORRE_SAFARI_GATE"
+    },
+    "links": {
+     "6,9": [
+      2,
+      5,
+      12
+     ],
+     "11,4": [
+      6,
+      11,
+      3
+     ],
+     "1,4": [
+      8,
+      1,
+      4
+     ]
+    },
+    "parts": true,
+    "people": [
+     "RUIN 1F SIGN"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/214.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/214.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       14,
+       11
+      ]
+     }
+    ],
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        351,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        132,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        352,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        108,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        327,
+        0,
+        10,
+        14,
+        16
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cc......vN...c",
+     "c1.........1cc",
+     "cc.........ccc",
+     ".............c",
+     ".............c",
+     ".............c",
+     ".............c",
+     "cccccccccccccc"
+    ],
+    "exits": {
+     "v": "ORRE_SAFARI_GATE"
+    },
+    "links": {
+     "1,3": [
+      7,
+      1,
+      3
+     ],
+     "11,3": [
+      5,
+      11,
+      4
+     ]
+    },
+    "parts": true,
+    "people": [
+     "RUIN 2F SIGN"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/215.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/215.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       14,
+       10
+      ]
+     }
+    ],
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        359,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        228,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        198,
+        0,
+        10,
+        14,
+        16
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "...Nv........c",
+     "c1...........c",
+     "cc...........c",
+     "..........N..c",
+     ".............c",
+     ".............c",
+     ".............c",
+     "cccccccccccccc"
+    ],
+    "exits": {
+     "v": "ORRE_SAFARI_GATE"
+    },
+    "links": {
+     "1,3": [
+      6,
+      1,
+      3
+     ]
+    },
+    "parts": true,
+    "people": [
+     "RUIN 3F SIGN",
+     "JIRACHI"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/216.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/216.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       14,
+       10
+      ]
+     }
+    ],
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        63,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        358,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        96,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        203,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        122,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        177,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        280,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        325,
+        0,
+        10,
+        14,
+        16
+       ],
+       [
+        202,
+        0,
+        10,
+        14,
+        16
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "c..Nv........c",
+     "cc...........c",
+     "c1...........c",
+     "cc...........c",
+     ".............c",
+     ".............c",
+     ".............c",
+     "cccccccccccccc"
+    ],
+    "exits": {
+     "v": "ORRE_SAFARI_GATE"
+    },
+    "links": {
+     "1,4": [
+      5,
+      1,
+      4
+     ]
+    },
+    "parts": true,
+    "people": [
+     "RUIN B1F SIGN"
+    ],
+    "trainer_spots": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/217.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/217.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       14,
+       10
+      ]
+     }
+    ],
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        201,
+        0,
+        10,
+        10,
+        10
+       ]
+      ]
+     }
+    }
    }
   ],
   "floor_names": [
    "Area 1",
-   "Safari Shop"
+   "Safari Shop",
+   "Area 2",
+   "Area 3",
+   "Magikarp Shop",
+   "Pokemon Ruin",
+   "Pokemon Ruin 2F",
+   "Pokemon Ruin 3F",
+   "Pokemon Ruin B1F"
   ],
   "figure_floors": {
    "LICK TUTOR": 0,
@@ -3078063,7 +3078953,22 @@
    "AREA 1 SIGN": 0,
    "SAFARI BALL SHOP": 1,
    "BABY SELLER": 1,
-   "SMEARGLE SELLER": 1
+   "SMEARGLE SELLER": 1,
+   "AREA 2 SIGN": 2,
+   "RUIN SIGN": 2,
+   "PINSIRITE": 2,
+   "WAILMER FISHERMAN": 3,
+   "AREA 3 SIGN": 3,
+   "SEAFOAM CAVE SIGN": 3,
+   "ICE CAVE SIGN": 3,
+   "ROCK CAVE SIGN": 3,
+   "SWAMPERTITE": 3,
+   "MAGIKARP SELLER": 4,
+   "RUIN 1F SIGN": 5,
+   "RUIN 2F SIGN": 6,
+   "RUIN 3F SIGN": 7,
+   "JIRACHI": 7,
+   "RUIN B1F SIGN": 8
   },
   "theme": "tunnel"
  }

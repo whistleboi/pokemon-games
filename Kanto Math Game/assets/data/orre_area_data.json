@@ -5,7 +5,7 @@
     "328": 10,
     "446": 2
   },
-  "ORRE_SAFARI_ZONE_PERCENTAGES": {"23": 7, "163": 7, "56": 7, "52": 7, "29": 7, "32": 7, "43": 7, "16": 7, "261": 7, "19": 7, "161": 7, "21": 7, "276": 7, "263": 7},
+  "ORRE_SAFARI_ZONE_PERCENTAGES": {"23": 7, "163": 7, "56": 7, "52": 7, "29": 7, "32": 7, "43": 7, "16": 7, "261": 7, "19": 7, "161": 7, "21": 7, "276": 7, "263": 7, "10": 7, "314": 7, "165": 7, "290": 7, "25": 7, "204": 7, "127": 7, "123": 7, "285": 7, "167": 7, "48": 7, "313": 7, "13": 7, "265": 7, "193": 7, "339": 7, "318": 7, "170": 7, "147": 7, "349": 7, "118": 7, "116": 7, "370": 7, "226": 7, "211": 7, "369": 7, "223": 7, "283": 7, "72": 7, "320": 7, "278": 7, "351": 7, "132": 7, "352": 7, "108": 7, "327": 7, "359": 7, "228": 7, "198": 7, "63": 7, "358": 7, "96": 7, "203": 7, "122": 7, "177": 7, "280": 7, "325": 7, "202": 7, "201": 7},
   "STORY_PROGRESSION": {
     "OUTSKIRT_STAND": {
       "mart_stock": [
@@ -4782,6 +4782,166 @@
             "can_exit"
           ],
           "color": "RED"
+        },
+        {
+          "text": "AREA 2 SIGN",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_safari",
+            "area": 2
+          }
+        },
+        {
+          "text": "AREA 3 SIGN",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_safari",
+            "area": 3
+          }
+        },
+        {
+          "text": "RUIN SIGN",
+          "action": "EVENT",
+          "event": {
+            "lines": [
+              "POKEMON RUIN"
+            ]
+          }
+        },
+        {
+          "text": "SEAFOAM CAVE SIGN",
+          "action": "EVENT",
+          "event": {
+            "lines": [
+              "SEAFOAM CAVE"
+            ]
+          }
+        },
+        {
+          "text": "ICE CAVE SIGN",
+          "action": "EVENT",
+          "event": {
+            "lines": [
+              "ICE CAVE"
+            ]
+          }
+        },
+        {
+          "text": "ROCK CAVE SIGN",
+          "action": "EVENT",
+          "event": {
+            "lines": [
+              "ROCK CAVE"
+            ]
+          }
+        },
+        {
+          "text": "RUIN 1F SIGN",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_safari",
+            "area": "ruin1"
+          }
+        },
+        {
+          "text": "RUIN 2F SIGN",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_safari",
+            "area": "ruin2"
+          }
+        },
+        {
+          "text": "RUIN 3F SIGN",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_safari",
+            "area": "ruin3"
+          }
+        },
+        {
+          "text": "RUIN B1F SIGN",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_safari",
+            "area": "ruinb1"
+          }
+        },
+        {
+          "text": "PINSIRITE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_pinsirite",
+          "event": {
+            "lines": [
+              "A Pinsirite! You took it."
+            ],
+            "flag": "orre_safari_pinsirite",
+            "gift_item": {
+              "PINSIRITE": 1
+            }
+          },
+          "found": true
+        },
+        {
+          "text": "SWAMPERTITE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_swampertite",
+          "event": {
+            "lines": [
+              "A Swampertite! You took it."
+            ],
+            "flag": "orre_safari_swampertite",
+            "gift_item": {
+              "SWAMPERTITE": 1
+            }
+          },
+          "found": true
+        },
+        {
+          "text": "WAILMER FISHERMAN",
+          "action": "EVENT",
+          "event": {
+            "lines": [
+              "Fisherman: Hi! Here to catch some Water Pokemon? You can surf on my Wailmer."
+            ],
+            "world": "orre_safari",
+            "lend_surf": true
+          }
+        },
+        {
+          "text": "MAGIKARP SELLER",
+          "action": "EVENT",
+          "color": "GOLD",
+          "event": {
+            "lines": [
+              "Magikarp Seller: Want a Magikarp? It's a special one. $3,000."
+            ],
+            "world": "orre_safari",
+            "sell": "magikarp"
+          }
+        },
+        {
+          "text": "JIRACHI",
+          "action": "BOSS",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_jirachi_done",
+          "boss": {
+            "id": 385,
+            "name": "Jirachi",
+            "level": 40,
+            "victory_flag": "orre_safari_jirachi_done",
+            "lines": [
+              "Something small floats at the top of the ruin... Chi!"
+            ]
+          }
         }
       ],
       "travel_options": [],

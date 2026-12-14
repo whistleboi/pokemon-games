@@ -1898,7 +1898,27 @@ SAFARI_WILD = {
     0: {"grass": [[23, 0, 10, 11, 14], [163, 0, 10, 11, 14], [56, 0, 10, 12, 15], [52, 0, 10, 12, 15], [29, 0, 10, 12, 15],
                   [32, 0, 10, 12, 15], [43, 0, 10, 12, 15], [16, 0, 10, 11, 14], [261, 0, 10, 11, 14], [19, 0, 10, 11, 14],
                   [161, 0, 10, 11, 14], [21, 0, 10, 11, 14], [276, 0, 10, 11, 14], [263, 0, 10, 11, 14]]},   # Area 1 (204)
+    # (Safari S2, 12-14)
+    2: {"grass": [[10, 0, 10, 11, 14], [314, 0, 10, 12, 15], [165, 0, 10, 11, 14], [290, 0, 10, 12, 15], [25, 0, 10, 11, 14],
+                  [204, 0, 10, 12, 15], [127, 0, 10, 12, 15], [123, 0, 10, 12, 15], [285, 0, 10, 12, 15], [167, 0, 10, 11, 14],
+                  [48, 0, 10, 11, 14], [313, 0, 10, 12, 15], [13, 0, 10, 11, 14], [265, 0, 10, 11, 14], [193, 0, 10, 12, 15]]},   # Area 2 (206)
+    3: {"surf": [[339, 0, 10, 14, 19], [318, 0, 10, 14, 19], [170, 0, 10, 14, 19], [147, 0, 10, 14, 19], [349, 0, 10, 14, 19],
+                 [118, 0, 10, 14, 19], [116, 0, 10, 14, 19], [370, 0, 10, 14, 19], [226, 0, 10, 14, 19], [211, 0, 10, 14, 19],
+                 [369, 0, 10, 14, 19], [223, 0, 10, 14, 19], [283, 0, 10, 14, 19], [72, 0, 10, 14, 19], [320, 0, 10, 14, 19],
+                 [278, 0, 10, 14, 19]]},   # Area 3 (207): its lake only
+    5: {"grass": [[351, 0, 10, 14, 16], [132, 0, 10, 14, 16], [352, 0, 10, 14, 16], [108, 0, 10, 14, 16], [327, 0, 10, 14, 16]]},   # Ruin (214)
+    6: {"grass": [[359, 0, 10, 14, 16], [228, 0, 10, 14, 16], [198, 0, 10, 14, 16]]},   # Ruin 2F (215)
+    7: {"grass": [[63, 0, 10, 14, 16], [358, 0, 10, 14, 16], [96, 0, 10, 14, 16], [203, 0, 10, 14, 16], [122, 0, 10, 14, 16],
+                  [177, 0, 10, 14, 16], [280, 0, 10, 14, 16], [325, 0, 10, 14, 16], [202, 0, 10, 14, 16]]},   # Ruin 3F (216)
+    8: {"grass": [[201, 0, 10, 10, 10]]},   # Ruin B1F (217): Unown
 }
+SAFARI_ROOMS = (1, 4)
+# (Area 3's lake in the fan game's own coordinates: its water tiles, terrain tag 7 - the same list as towns.py's "open" 3)
+SAFARI_LAKE = ([(x, y) for y, x0, x1 in ((8, 11, 40),) + tuple((y, 11, 41) for y in range(9, 17)) + ((22, 10, 41),)
+                + tuple((y, 9, 41) for y in range(23, 27)) for x in range(x0, x1 + 1)]
+               + [(x, y) for y in (17, 18) for x in list(range(11, 31)) + list(range(36, 42))]
+               + [(x, 19) for x in list(range(12, 31)) + list(range(36, 42))]
+               + [(x, 20) for x in list(range(19, 28)) + list(range(36, 42))] + [(x, 21) for x in range(36, 42)])   # (the Safari Shop, the Magikarp Shop: rooms - nothing wild, no loose items)
 
 
 def _safari(maps):
@@ -1910,8 +1930,20 @@ def _safari(maps):
     for i, f in enumerate(m.get("floors", [])):
         if i in SAFARI_WILD:
             f["wild_tables"] = {"ALL": SAFARI_WILD[i]}
-    if len(m.get("floors", [])) > 1:
-        m["floors"][1]["indoors"] = True   # (the Safari Shop)
+    for i in SAFARI_ROOMS:
+        if i < len(m.get("floors", [])):
+            m["floors"][i]["indoors"] = True
+    fl = m.get("floors", [])
+    if len(fl) > 3:   # (S2: Area 3's lake, crossed on the fisherman's Wailmer - the fan game's water tiles, towns.py "open" 3)
+        a1 = (fl[0].get("links") or {}).get("50,16")   # (Area 1's east edge -> Area 3's west edge, fan (0, 16): the crop's corner)
+        if a1 and a1[0] == 3:
+            x0, y0 = -int(a1[1]), 16 - int(a1[2])
+            art = [list(r) for r in fl[3]["art"]]
+            for x, y in SAFARI_LAKE:
+                ax, ay = x - x0, y - y0
+                if 0 <= ay < len(art) and 0 <= ax < len(art[ay]) and art[ay][ax] == ".":
+                    art[ay][ax] = "o"
+            fl[3]["art"] = ["".join(r) for r in art]
 
 
 def _g7d(maps):
