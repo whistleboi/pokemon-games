@@ -8,9 +8,10 @@ from src.ui.dialogue import ClassicDialogueBox
 from src.ui.widgets import Button, MathBattleUI
 from src.utils import Utils
 from src.config import WHITE, BLACK, GOLD, GRAY, RED
-from src.pokemon.contest import CATEGORY_COLOR, scarf_condition
+from src.pokemon.contest import CATEGORY_COLOR
 from src.states.contest import draw_stage, draw_heart
 from src.world import super_contest as sc
+from src.world import accessories as acc
 
 JUDGE_COLOR = ((230, 120, 170), (90, 150, 230), (240, 190, 60))
 
@@ -32,8 +33,13 @@ class SuperContestHallState(GameState):
         flags = self.story.story_flags
         if not flags.get("sc_welcome"):
             flags["sc_welcome"] = True
-            return ["Welcome to the Super Contest! I'm Johanna.",
-                    "Three rounds in Platinum: Visual, Dance and Acting. Today the Judges look at condition, then Acting.",
+            got = acc.give(self.story, "Glitter Powder")   # (Platinum: Judge Keira's thanks, in the hall)
+            return ["Keira: Hi! I'm Keira, one of the Contest Judges. Welcome!",
+                    "Keira: Here, a Glitter Powder. Put it on your Pokemon for a Contest!",
+                    "You put the Glitter Powder in the Fashion Case!" if got and acc.has_case(self.story)
+                    else "You got a Glitter Powder! (A Fashion Case from Jubilife TV will hold it.)",
+                    "Johanna: Welcome to the Super Contest!",
+                    "Johanna: First the Visual round - condition and dress-up. Then the Acting round.",
                     "In Acting, pick a move and a Judge. A move that suits the contest raises that Judge's Voltage.",
                     "Fill the fifth star for a big bonus! And a Judge nobody else picked gives more hearts.",
                     "Every appeal needs a right answer. Good luck!"]
@@ -142,7 +148,7 @@ class SuperContestState(GameState):
         self.buttons, self.math_ui = [], None
         self.started = False
         self.phase = "INTRO"
-        self.player = sc.Entry(game.player_name or "YOU", mon, moves, scarf_condition(mon, category), True)
+        self.player = sc.Entry(game.player_name or "YOU", mon, moves, sc.condition_score(mon, category), True)
         rivals = sc.make_rivals(game, category, rank, rng)
         self.contest = sc.Contest(category, rank, [self.player] + rivals, rng)
         self.icons = {}
@@ -150,6 +156,7 @@ class SuperContestState(GameState):
             img = getattr(e.mon, "image", None)
             self.icons[e] = pygame.transform.smoothscale(img, (96, 96)) if img else None
         self.last_hearts = {}
+        self.page = 0
 
     # -- flow -----------------------------------------------------------
     def say(self, lines, then):
@@ -158,13 +165,63 @@ class SuperContestState(GameState):
         self.dialogue_box.callback = then
 
     def intro(self):
+        self.contest.theme = sc.pick_theme(self.rank, self.contest.rng)
         lines = [f"The {self.rank.title()} Rank {self.category.title()} Super Contest begins!"]
         for e in self.contest.entries:
             lines.append(f"{'And you' if e.is_player else e.name}: {e.mon_name()}!")
-        lines.append(f"Visual round! The Judges look at each Pokemon's {self.category.title()} condition.")
+        lines.append(f"Visual round! The dress-up theme is... The {self.contest.theme}!")
+        if acc.has_case(self.story) and acc.owned(self.story):
+            lines.append(f"Dress up your Pokemon with up to {sc.slots(self.rank)} Accessories!")
+            self.say(lines, self.show_dress)
+        else:
+            self.player.dress = []
+            lines.append("You have no Fashion Case, so your Pokemon goes on as it is.")
+            self.say(lines, self.visual)
+
+    # -- dress-up -------------------------------------------------------
+    def show_dress(self, page=None):
+        self.phase = "DRESS"
+        self.dialogue_box.set_visibility(False)
+        self._clear_buttons()
+        if self.player.dress is None:
+            self.player.dress = []
+        self.page = self.page if page is None else page
+        owned = acc.owned(self.story)
+        per = 12
+        pages = max(1, (len(owned) + per - 1) // per)
+        self.page %= pages
+        w, h, gap = 250, 46, 8
+        x0 = self.game.width // 2 - (3 * (w + gap)) // 2 - 150
+        y0 = 120
+        for i, (name, have) in enumerate(owned[self.page * per:(self.page + 1) * per]):
+            used = self.player.dress.count(name)
+            ok = used < have and len(self.player.dress) < sc.slots(self.rank)
+            self._button((x0 + (i % 3) * (w + gap), y0 + (i // 3) * (h + gap), w, h), f"{name} {have - used}",
+                         (lambda n=name: self.wear(n)) if ok else (lambda: None), (200, 90, 160) if ok else GRAY)
+        by = self.box_rect.top + 20
+        if pages > 1:
+            self._button((x0, by, 160, 56), "MORE", lambda: self.show_dress(self.page + 1), (60, 90, 200))
+        self._button((x0 + 180, by, 200, 56), "TAKE OFF", self.take_off, GRAY)
+        self._button((x0 + 400, by, 200, 56), "DONE", self.visual, GOLD)
+
+    def wear(self, name):
+        have = acc.case(self.story).get(name, 0)
+        if len(self.player.dress) < sc.slots(self.rank) and self.player.dress.count(name) < have:
+            self.player.dress.append(name)
+        self.show_dress()
+
+    def take_off(self):
+        if self.player.dress:
+            self.player.dress.pop()
+        self.show_dress()
+
+    def visual(self):
+        self._clear_buttons()
+        self.phase = "VISUAL"
         self.contest.visual_round()
-        best = max(self.contest.entries, key=lambda e: e.visual)
-        lines.append(f"{best.mon_name()} looks the finest!" if best.visual else "Nobody has been fed many treats...")
+        lines = [f"The Judges look over each Pokemon's {self.category.title()} condition and outfit."]
+        for e in sorted(self.contest.entries, key=lambda e: e.visual):
+            lines.append(f"{e.mon_name()}: condition {'♥' * e.red or '-'}, outfit {'♥' * e.pink or '-'}")
         lines.append("Now the Acting round! Four performances each.")
         self.say(lines, self.next_turn)
 
@@ -276,6 +333,10 @@ class SuperContestState(GameState):
         key = sc.won_flag(self.category, self.rank)
         first = not flags.get(key)
         flags[key] = True
+        if first:   # (Platinum's first-win prize: an Accessory)
+            name = sc.prize(self.category, self.rank)
+            acc.give(self.story, name)
+            lines.append(f"The Judges give you a {name} for your first win! It went in the Fashion Case.")
         if first and self.rank != "MASTER":
             nxt = sc.RANKS[sc.RANKS.index(self.rank) + 1]
             lines.append(f"{nxt.title()} Rank {self.category.title()} is now open!")
@@ -312,10 +373,7 @@ class SuperContestState(GameState):
     def update(self):
         self.dialogue_box.update()
 
-    def draw(self):
-        screen, W = self.game.screen, self.game.width
-        draw_stage(screen, W, self.box_rect.top, CATEGORY_COLOR[self.category])
-        font, small = self.game.assets.fonts["caption"], self.game.assets.fonts["label"]
+    def _draw_board(self, screen, W, font, small):
         from src.ui import theme
         # The three Judges and their Voltage.
         jw = 300
@@ -350,6 +408,26 @@ class SuperContestState(GameState):
                 theme.shadow_text(screen, f"+{got}", small, rect.x + 108, rect.y + 112, color=(170, 120, 20))
         label = f"{self.rank} RANK {self.category}  -  ACTING {min(self.contest.turn + (self.phase != 'ACT'), sc.TURNS)}/{sc.TURNS}"
         Utils.draw_text_outline(screen, label, font, WHITE, W // 2, 296)
+
+    def draw(self):
+        screen, W = self.game.screen, self.game.width
+        draw_stage(screen, W, self.box_rect.top, CATEGORY_COLOR[self.category])
+        font, small = self.game.assets.fonts["caption"], self.game.assets.fonts["label"]
+        from src.ui import theme
+        if self.phase != "DRESS":
+            self._draw_board(screen, W, font, small)
+        if self.phase == "DRESS":
+            dress = self.player.dress or []
+            Utils.draw_text_outline(screen, f"Theme: The {self.contest.theme}  -  {len(dress)}/{sc.slots(self.rank)} on",
+                                    font, GOLD, W // 2, 96)
+            for i, name in enumerate(dress):
+                a = -math.pi / 2 + i * 2 * math.pi / max(5, len(dress))
+                cx, cy = W - 230 + int(150 * math.cos(a)), self.box_rect.top - 170 + int(110 * math.sin(a))
+                chip = small.render(name, False, WHITE)
+                r = chip.get_rect(center=(cx, cy)).inflate(14, 8)
+                pygame.draw.rect(screen, (150, 60, 120), r, border_radius=8)
+                pygame.draw.rect(screen, BLACK, r, 2, border_radius=8)
+                screen.blit(chip, chip.get_rect(center=(cx, cy)))
         if self.phase == "MOVE":
             Utils.draw_text_outline(screen, "Pick a move", font, GOLD, W // 2, self.box_rect.top - 24)
         elif self.phase == "JUDGE":
@@ -361,7 +439,8 @@ class SuperContestState(GameState):
         if img:
             big = pygame.transform.smoothscale(img, (200, 200))
             bob = int(6 * math.sin(pygame.time.get_ticks() / 300))
-            screen.blit(big, big.get_rect(midbottom=(W // 2, self.box_rect.top - 40 + bob)))
+            mx = W - 230 if self.phase == "DRESS" else W // 2
+            screen.blit(big, big.get_rect(midbottom=(mx, self.box_rect.top - 70 + bob)))
         if not self.dialogue_box.visible and self.phase != "MATH":
             Utils.draw_textbox(screen, *self.box_rect)
         self.game.ui_manager.draw(screen)

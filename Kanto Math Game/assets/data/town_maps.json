@@ -182414,7 +182414,7 @@
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTieeeeeeiiiiiTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTieeeeeekkkkiTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTieeeNeekkkkiTTTTTTTTT",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTiiiiiiiiiiiiiiiiiiieeeeeeAAAAiTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTiiiiiiiiiiiiiiiiiiieeeeNeAAAAiTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTiiiiiiiiiiiiiiiiiiileeeelAAAAiTTTTTTTTT",
    "TTTTTTTiiiiiiiiiiiiiiiiiiikkeeeeCCCCCCCCCeeeeeee!eAAAAiTTTTTTTTT",
    "TTTTTTTiiiiiiiiiiiiiiiiiiikkeeeeCCCCCCCCCeeeaaaaaeAAAAiTTTTTTTTT",
@@ -184239,6 +184239,23 @@
   },
   "people": [
    "Repel Team Galactic",
+   {
+    "text": "Jubilife TV man",
+    "action": "EVENT",
+    "condition": [
+     "galactic_jubilife_cleared",
+     "not:sc_case_given"
+    ],
+    "event": {
+     "world": "accessories",
+     "fashion_case": true,
+     "flag": "sc_case_given",
+     "lines": [
+      "TV man: What a battle! I'm from Jubilife TV, and that was smashing!",
+      "TV man: Please take this Fashion Case. Dress up your Pokemon for Contests!"
+     ]
+    }
+   },
    {
     "text": "Clown  ",
     "action": "EVENT",
@@ -190478,7 +190495,7 @@
      "c......^cccccc<.....zc",
      "c.......cccccc.......c",
      "c....................c",
-     "c..N.................c",
+     "c..N........N........c",
      "c....................c",
      "cccc..cccccccccccccccc",
      "cccc..cccccccccccccccc",
@@ -190918,6 +190935,20 @@
       "event": {
        "lines": [
         "The fitting room is at the back. Get a dreamy photo when you're done!"
+       ]
+      }
+     },
+     {
+      "text": "TV producer",
+      "action": "EVENT",
+      "color": "GOLD",
+      "condition": "not:sc_mask_jubilife",
+      "event": {
+       "world": "accessories",
+       "mask": "jubilife",
+       "flag": "sc_mask_jubilife",
+       "lines": [
+        "Producer: Your Pokemon has star power! A gift for a future star!"
        ]
       }
      },
@@ -205993,7 +206024,7 @@
      "ccccccccccccccccc",
      "czzzz......mcmmmc",
      "ccccc.......ccN.c",
-     "czzzz.......cc..c",
+     "czzzz.......cc.Nc",
      "c......cmcc.....c",
      "c......cccz.....c",
      "c.............N.c",
@@ -206368,6 +206399,17 @@
     },
     "people": [
      "Flower Shop",
+     {
+      "text": "Accessory clerk",
+      "action": "EVENT",
+      "event": {
+       "world": "accessories",
+       "flower": true,
+       "lines": [
+        "Clerk: Hello! Would you like to trade Berries for Accessories?"
+       ]
+      }
+     },
      [
       {
        "text": "Florist",
@@ -224844,7 +224886,7 @@
      "ccc......c..cccc..cccccc....................ccc...c...cc.......c",
      "ccc......c..c..c..cccccc....................ccc...cc.ccc.......c",
      "ccc......c..c..c..cc..c........c............ccc........c.......c",
-     "ccc......c..cccc..ccc.........cccc..........cccNN......c.......c",
+     "ccc......c..cccc..ccc.........cccc..........cccNN....N.c.......c",
      "ccc......c...c....ccc.........cccc..........ccc........c.......c",
      "ccc......c........cc........................ccc...c..c.ccccccccc",
      "ccc......c......NN..........................ccccccc..ccccccccccc",
@@ -224983,6 +225025,17 @@
       "event": {
        "lines": [
         "Clefairy is holding something shiny in its hands..."
+       ]
+      }
+     },
+     {
+      "text": "Amity man",
+      "action": "EVENT",
+      "event": {
+       "world": "accessories",
+       "amity_man": true,
+       "lines": [
+        "Man: My Pokemon and I walk here every day. It finds all sorts!"
        ]
       }
      },
@@ -230772,7 +230825,7 @@
      "c......>cccc^..mNccc.c",
      "c.N....cccccc..ccccc.c",
      "c....................c",
-     "cc..N............N..cc",
+     "cc..N.N..........N..cc",
      "cz........v.........zc",
      "cccccccccccccccccccccc"
     ],
@@ -230880,6 +230933,19 @@
        "flag": "got_honey_veilstone_dept",
        "done": [
         "Spread Honey on a tree, then come back later. Who knows what you'll find!"
+       ]
+      }
+     },
+     {
+      "text": "Mask maker",
+      "action": "EVENT",
+      "condition": "not:sc_mask_veilstone",
+      "event": {
+       "world": "accessories",
+       "mask": "veilstone",
+       "flag": "sc_mask_veilstone",
+       "lines": [
+        "Mask maker: I made an Accessory based on a Trainer's Pokemon. Want one?"
        ]
       }
      },
@@ -233797,7 +233863,7 @@
      "c..N..mmmmc",
      "c.........c",
      "c..mm.....c",
-     "c..mm..N..c",
+     "c..mmN.N..c",
      "c.........c",
      "c...v.....c",
      "ccccccccccc"
@@ -233958,6 +234024,17 @@
       "event": {
        "lines": [
         "My sister's boyfriend is the Scarf Guy in Pastoria. Their Pokemon carry Mail back and forth."
+       ]
+      }
+     },
+     {
+      "text": "Massage Girl",
+      "action": "EVENT",
+      "event": {
+       "world": "accessories",
+       "massage": true,
+       "lines": [
+        "Massage Girl: Your Pokemon looks a little tired. A massage?"
        ]
       }
      },
@@ -238569,7 +238646,7 @@
    "TTTTTTTTTTTTTTTTTTTTTTTBBBBff...N..............N......TTTTTT....",
    "TTTTTTTTTTTTTTTTTTTTTTTBDBBff.jjTT....................TTTTTT....",
    "TTTTTTTTTTTTTTTT...fff.....ff................ffKCCC.TTTTTTTTTTTT",
-   "TTTTTTTTTTTTTTTT.fffff......ff...............ffKCCC.TTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTT.fffff.N....ff...............ffKCCC.TTTTTTTTTTTT",
    "TTTTTTTTTTTTTTTT.ff............N......N....TTTTTCCC...TTTTTTTTTT",
    "TTTTTTTTTTTTTTTT...................ff......TTTTTDCC...TTTTTTTTTT",
    "TTTTTTTTTTTTTTTT..................ff................ffTTTTTTTTTT",
@@ -245521,6 +245598,19 @@
     "event": {
      "lines": [
       "I came to see the Great Marsh. My hotel is by the lake."
+     ]
+    }
+   },
+   {
+    "text": "Parasol Lady",
+    "action": "EVENT",
+    "condition": "not:sc_mask_pastoria",
+    "event": {
+     "world": "accessories",
+     "mask": "pastoria",
+     "flag": "sc_mask_pastoria",
+     "lines": [
+      "Parasol Lady: That partner of yours is lovely. Here, a mask to match a friend of it!"
      ]
     }
    },
@@ -282672,7 +282762,7 @@
    "TTTTTTTTTTTTTTTTTTTTTTTTTTccccccccccccccccccccccccccccccccccccTTTTTTcccc\"\"\"\"cc",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTccccccccccccccccccccccccccccccccccccTTTTTTcccc\"\"\"\"cc",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTcc............TTTTTTTT\"\"\"\"\"\"\"\"....ccccTTcccc\"\"\"\"\"\"cc",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTcc.N..........TTTTTTTT\"\"\"\"\"\"\"\"....ccccTTcccc\"\"\"\"\"\"cc",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTcc.N....N.....TTTTTTTT\"\"\"\"\"\"\"\"....ccccTTcccc\"\"\"\"\"\"cc",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTcc....\"\"\"\"........TTTT\"\"\"\"\"\"\"\"......cccccc..\"\"\"\"\"\"cc",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTcc....\"\"\"\"....==..TTTT\"\"\"\"\"\"\"\"......cccccc..\"\"\"\"\"\"cc",
    "cccccccccccccccccccccccccccc...Ncccc\"\"..===.TTTTTT\"\"\"\"............N...\"\"\"\"\"\"cc",
@@ -286672,6 +286762,31 @@
     }
    },
    "PARALYZE HEAL",
+   [
+    {
+     "text": "Berry collector",
+     "action": "EVENT",
+     "condition": "not:sc_got_big_tree",
+     "event": {
+      "world": "accessories",
+      "give": "Big Tree",
+      "flag": "sc_got_big_tree",
+      "lines": [
+       "Collector: Oh, are you collecting Accessories? I've got something for you."
+      ]
+     }
+    },
+    {
+     "text": "Berry collector",
+     "action": "EVENT",
+     "condition": "sc_got_big_tree",
+     "event": {
+      "lines": [
+       "Collector: I trade Berries for Accessories in Floaroma Town. What to wear, what to wear..."
+      ]
+     }
+    }
+   ],
    {
     "text": "Galactic Grunt",
     "action": "EVENT",
@@ -287444,24 +287559,43 @@
        ]
       }
      },
-     {
-      "text": "Gardener girl",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Through Mt. Coronet, you'll reach Hearthome City. You should dress your Pokemon up for Contests!",
-        "Oh, and take this. Berries love it.",
-        "You received a Damp Mulch!"
-       ],
-       "gift_item": {
-        "DAMP_MULCH": 1
+     [
+      {
+       "text": "Gardener girl",
+       "action": "EVENT",
+       "condition": "not:sc_got_flag",
+       "event": {
+        "world": "accessories",
+        "give": "Flag",
+        "flag": "sc_got_flag",
+        "lines": [
+         "Gardener girl: What's a Bicycle without one of these? A Flag! It's a Pokemon Accessory.",
+         "Through Mt. Coronet, you'll reach Hearthome City. You should dress your Pokemon up for Contests!",
+         "Oh, and take this. Berries love it.",
+         "You received a Damp Mulch!"
+        ]
+       }
+      },
+      {
+       "text": "Gardener girl",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Through Mt. Coronet, you'll reach Hearthome City. You should dress your Pokemon up for Contests!",
+         "Oh, and take this. Berries love it.",
+         "You received a Damp Mulch!"
+        ],
+        "gift_item": {
+         "DAMP_MULCH": 1
+        },
+        "flag": "got_damp_mulch_r206_gate",
+        "done": [
+         "Damp Mulch keeps the soil wet, so your Berries stay moist longer."
+        ]
        },
-       "flag": "got_damp_mulch_r206_gate",
-       "done": [
-        "Damp Mulch keeps the soil wet, so your Berries stay moist longer."
-       ]
+       "condition": "sc_got_flag"
       }
-     }
+     ]
     ],
     "title": "Cycling Road Gate",
     "land": {

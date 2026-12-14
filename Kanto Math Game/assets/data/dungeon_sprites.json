@@ -76,6 +76,13 @@
     ]
   },
   "figures": {
+    "HEARTHOME_CITY:Amity man": {"sheet": "pt_man2.png"},
+    "ETERNA_FOREST:Berry collector": {"sheet": "pt_girl1.png"},
+    "FLOAROMA_TOWN:Accessory clerk": {"sheet": "pt_middlewoman2.png"},
+    "PASTORIA_CITY:Parasol Lady": {"sheet": "pt_ambrella.png"},
+    "VEILSTONE_CITY:Massage Girl": {"sheet": "pt_girl2.png"},
+    "VEILSTONE_CITY:Mask maker": {"sheet": "pt_middlewoman1.png"},
+    "JUBILIFE_CITY:Jubilife TV man": {"sheet": "pt_cameraman.png"},
     "GRAND_UNDERGROUND:Trap vendor": {"sheet": "pt_explore.png"},
     "ETERNA_FOREST:Galactic Grunt": {"sheet": "pt_gingam.png"},
     "ETERNA_FOREST:Pokemon Ranger": {"sheet": "g5_hoenn_ranger_f.png"},

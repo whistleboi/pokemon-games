@@ -5,7 +5,9 @@ the other regions keep). The rules, with the screen in src/states/super_contest.
 
   - Four ranks (Normal, Great, Ultra, Master) in five categories. A rank opens when you win the one below it in
     that category.
-  - Visual round: for now the Judges look at condition only (dress-up comes in G8-2). The Dance round comes in G8-3.
+  - Visual round (G8-2): red hearts for condition (the contest's condition, half of the two beside it on the wheel and
+    half the sheen; a matching scarf +10%, a neighbour's +5%) and pink hearts for dress-up: Accessories scored against
+    the theme (5 at Normal up to 20 at Master; src/world/accessories.py). The Dance round comes in G8-3.
   - Acting round: four turns. Each turn every Pokemon picks a move and one of the three Judges. A move of the
     contest's category raises that Judge's Voltage; a move of a clashing category lowers it. The fifth star
     gives +5 hearts (+8 from Dexter) and the Voltage goes back to 0. After the turn, each Judge gives +3 to a
@@ -34,7 +36,7 @@ POINTS_PER_HEART = 10             # (pokeplatinum: POINTS_PER_APPEAL_HEART)
 ROUND_TOP = 33                    # each round's best score, once scaled
 SHARE_BONUS = {1: 3, 2: 2, 3: 1, 4: 0}   # a Judge's bonus to each Pokemon that chose them, by how many did
 AVOID = {"NORMAL": 0.9, "GREAT": 0.5, "ULTRA": 0.2, "MASTER": 0.0}   # chance a rival keeps off a Judge already picked
-RIVAL_CONDITION = {"NORMAL": (10, 60), "GREAT": (50, 110), "ULTRA": (100, 170), "MASTER": (150, 230)}
+RIVAL_CONDITION = {"NORMAL": (20, 70), "GREAT": (100, 200), "ULTRA": (190, 340), "MASTER": (340, 560)}   # (condition scores, by the hearts table)
 RIVAL_FIT = {"NORMAL": 0.4, "GREAT": 0.55, "ULTRA": 0.7, "MASTER": 0.85}   # chance a rival picks a move of the category
 RIVAL_RIGHT = {"NORMAL": 0.75, "GREAT": 0.82, "ULTRA": 0.9, "MASTER": 0.95}  # chance a rival's appeal works
 
@@ -77,6 +79,71 @@ def voltage_change(contest, move_cat):
     return 0 if move_cat in _NEIGHBOURS[contest] else -1
 
 
+# -- the Visual round ---------------------------------------------------------------------------------------------------
+def _acc():
+    from src.world import accessories
+    return accessories.data()
+
+
+def pick_theme(rank, rng=random):
+    """A theme from this rank's and every lower rank's (Bulbapedia's Visual Competition)."""
+    rt = _acc()["rank_themes"]
+    return rng.choice([t for r in RANKS[:RANKS.index(rank) + 1] for t in rt[r]])
+
+
+def slots(rank):
+    return _acc()["rank_slots"][rank]
+
+
+def condition_score(mon, category):
+    """The contest's condition + half of each neighbour's + half the sheen; a scarf of the category +10%, of a
+    neighbour +5%."""
+    from src.pokemon.contest import SCARVES
+    cond = getattr(mon, "condition", None) or {}
+    near = _NEIGHBOURS[category]
+    score = int(cond.get(category, 0)) + sum(int(cond.get(c, 0)) for c in near) / 2 + int(getattr(mon, "sheen", 0) or 0) / 2
+    scarf = SCARVES.get(getattr(mon, "held_item", None))
+    if scarf == category:
+        score *= 1.10
+    elif scarf in near:
+        score *= 1.05
+    return int(score)
+
+
+def _hearts(value, table):
+    return sum(1 for t in table if value >= t)
+
+
+def condition_hearts(score, rank):
+    return _hearts(score, _acc()["condition_hearts"][rank])
+
+
+def dress_points(names, theme):
+    acc = _acc()["accessories"]
+    return sum(acc[n]["scores"][theme] for n in (names or []) if n in acc)
+
+
+def dress_hearts(points, rank):
+    return _hearts(points, _acc()["dress_hearts"][rank])
+
+
+def rival_dress(rank, theme, rng=random):
+    """A rival's outfit: its rank's number of Accessories, a fitting one (worth 2) as often as its skill."""
+    acc = _acc()["accessories"]
+    by = {v: [n for n, a in acc.items() if a["scores"][theme] == v] for v in (0, 1, 2)}
+    out = []
+    for _ in range(slots(rank)):
+        r = rng.random()
+        v = 2 if r < RIVAL_FIT[rank] else (1 if r < RIVAL_FIT[rank] + (1 - RIVAL_FIT[rank]) * 0.6 else 0)
+        out.append(rng.choice(by[v] or by[1]))
+    return out
+
+
+def prize(category, rank):
+    """The Accessory for winning this rank of this category the first time."""
+    return _acc()["prizes"][category][RANKS.index(rank)]
+
+
 # -- ranks and ribbons -----------------------------------------------------------------------------------------
 def won_flag(category, rank):
     return f"sc_won_{category}_{rank}"
@@ -106,6 +173,8 @@ class Entry:
     def __init__(self, name, mon, moves, condition, is_player=False):
         self.name, self.mon, self.moves = name, mon, [m for m in moves if m][:4]
         self.condition, self.is_player = int(condition), is_player
+        self.dress = None           # accessory names (None: a rival, dressed by visual_round)
+        self.red = self.pink = 0
         self.visual = 0             # this round's raw score
         self.acting = 0             # points, Acting round
         self.last_move, self.streak = None, 0
@@ -133,11 +202,17 @@ class Contest:
         self.turn = 0
         self.order = []
         self.totals = {}
+        self.theme = None
 
-    # Visual round (condition only until G8-2)
-    def visual_round(self):
+    # Visual round: condition hearts + dress-up hearts
+    def visual_round(self, theme=None):
+        self.theme = theme or self.theme or pick_theme(self.rank, self.rng)
         for e in self.entries:
-            e.visual = e.condition
+            if e.dress is None:                      # (a rival dresses up by its rank's skill)
+                e.dress = rival_dress(self.rank, self.theme, self.rng)
+            e.red = condition_hearts(e.condition, self.rank)
+            e.pink = dress_hearts(dress_points(e.dress, self.theme), self.rank)
+            e.visual = e.red + e.pink
         self.order = sorted(self.entries, key=lambda e: (e.visual, self.rng.random()))   # best goes last
         return self.order
 
