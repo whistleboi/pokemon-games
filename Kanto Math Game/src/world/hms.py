@@ -191,6 +191,8 @@ def item_name(key):
         return "N-" + key[2:].title()
     if key in ("MYSTICTICKET", "WINNERS_TROPHY"):   # (Orange 5.7's spellings, 12-13)
         return {"MYSTICTICKET": "MysticTicket", "WINNERS_TROPHY": "Winner's Trophy"}[key]
+    if key in ("PP_UP", "PP_MAX"):
+        return "PP " + key[3:].title()
     return key.replace("_", " ").title()
 
 

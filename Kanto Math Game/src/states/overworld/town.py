@@ -325,6 +325,12 @@ class CityState(TownMenu, TownStory, KantoTown, JohtoTown, GameState):
 
     def _open_shop(self):
         from src.states.systems import PokeMartState
+        from src.world import mom_savings   # (HGSS: the deliveryman with Mom's parcels waits at any Poke Mart)
+        parcel = mom_savings.deliver(self.game.story_manager)
+        if parcel:
+            self.game.data.save()
+            self.show_message(parcel, callback=lambda: self.game.change_state(PokeMartState(self.game, self)))
+            return
         self.game.change_state(PokeMartState(self.game, self))
 
     def visit_euskine(self):

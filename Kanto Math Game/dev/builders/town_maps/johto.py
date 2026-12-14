@@ -4505,8 +4505,8 @@ MAPS = {
                     "c.................NmmN...zc",
                     "c.................cmmc...cc",
                     "c........................cc",
-                    "c...zmcccccccmz..........cc",
-                    "c...cccccccccNc...cmmc...cc",
+                    "c...zmccmccccmz..........cc",
+                    "c...ccccNccccNc...cmmc...cc",
                     "c...ccccccccccc...cmmc...cc",
                     "c.v.ccccccccccc..........zc",
                     "ccccccccccccccccccccccccccc",
@@ -4517,7 +4517,7 @@ MAPS = {
                 "roofs": {"_floor": [196, 204, 196], "_wall": [226, 226, 214], "_things": {"1,2": [214, 229, 224], "5,8": [150, 150, 160], "13,8": [150, 150, 160], "19,5": [213, 252, 252], "19,6": [213, 252, 252], "19,9": [213, 252, 252], "19,10": [213, 252, 252], "20,5": [213, 252, 252], "20,6": [213, 252, 252], "20,9": [213, 252, 252], "20,10": [213, 252, 252]}, "_stairs": {"23,2": "foot"}, "_picture": {"f": "ss_ground/D23R0101.png", "at": [0, 3], "px": 32}, "_buildings_in_picture": True, "_signs_in_picture": True},
                 "links": {"23,2": [1, 23, 2]},
                 "overheads": [{"kind": "picture", "f": "ss_top/D23R0101.png", "at": [0, 3], "size": [27, 14], "px": 32}],
-                "people": [{"text": "Man", "action": "EVENT", "condition": "not:radio_takeover", "event": {"lines": ["I love Mary from Pokemon Talk. I only know her voice, though!"]}}, {"text": "Girl", "action": "EVENT", "condition": "not:radio_takeover", "event": {"lines": ["DJ Ben has the dreamiest voice. I just melt when his show's on!"]}}, {"text": "Quiz lady", "action": "EVENT", "condition": "not:radio_takeover", "event": {"lines": ["Welcome to our Radio Card campaign! Answer five questions in a row and your Pokegear gets a radio!"], "radio_quiz": True}, "color": "GOLD"}],
+                "people": [{"text": "Man", "action": "EVENT", "condition": "not:radio_takeover", "event": {"lines": ["I love Mary from Pokemon Talk. I only know her voice, though!"]}}, {"text": "Girl", "action": "EVENT", "condition": "not:radio_takeover", "event": {"lines": ["DJ Ben has the dreamiest voice. I just melt when his show's on!"]}}, {"text": "Felicity", "action": "EVENT", "condition": "not:radio_takeover", "event": {"lines": ["Felicity: This is the Pokemon Lottery Corner! If today's number matches the ID No. of any of your Pokemon, you could win a fabulous prize!"], "world": "lottery"}, "color": "GOLD"}, {"text": "Quiz lady", "action": "EVENT", "condition": "not:radio_takeover", "event": {"lines": ["Welcome to our Radio Card campaign! Answer five questions in a row and your Pokegear gets a radio!"], "radio_quiz": True}, "color": "GOLD"}],
             },
             {
                 "art": [
