@@ -2109,27 +2109,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -4144,27 +4141,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -4635,27 +4629,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -6196,27 +6187,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -6778,12 +6766,10 @@
     },
     "people": [
      {
-      "text": "Berry grinder",
+      "text": "Berry Powder man",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I grind Berries into powder. Doesn't it smell wonderful in here?"
-       ]
+       "world": "berry_powder"
       }
      }
     ],
@@ -8954,27 +8940,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -12700,27 +12683,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -13603,27 +13583,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -20445,27 +20422,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -25042,27 +25016,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -29044,27 +29015,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -29264,10 +29232,10 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
   ],
   "exits": {
-   "A": "SILPH_CITY",
    "J": "KANTO_ROUTE_7",
    "K": "KANTO_ROUTE_5",
    "L": "KANTO_ROUTE_8",
+   "A": "SILPH_CITY",
    "M": "KANTO_ROUTE_6"
   },
   "buildings": {
@@ -29554,10 +29522,6 @@
      0
     ]
    },
-   "33,31": {
-    "m": "face",
-    "d": "d"
-   },
    "30,39": {
     "m": "wander",
     "d": "lr",
@@ -29613,6 +29577,10 @@
      1,
      0
     ]
+   },
+   "33,31": {
+    "m": "face",
+    "d": "d"
    }
   },
   "rooms": {
@@ -29774,6 +29742,9 @@
       ]
      }
     },
+    "hidden": {
+     "2,1": "NUGGET"
+    },
     "overheads": [
      {
       "kind": "picture",
@@ -29789,10 +29760,7 @@
      }
     ],
     "theme": "room",
-    "title": "Copycat's Room",
-    "hidden": {
-     "2,1": "NUGGET"
-    }
+    "title": "Copycat's Room"
    },
    "dojo": {
     "art": [
@@ -30886,27 +30854,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -36205,27 +36170,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -38506,27 +38468,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -39391,27 +39350,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -40495,27 +40451,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -41732,27 +41685,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -43496,27 +43446,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -44944,27 +44891,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -188268,7 +188212,7 @@
      "ccmmmz.N..cc",
      "ccccc......c",
      "ccNNm..mm.mc",
-     "ccccc..mm.mc",
+     "ccmcc..mm.mc",
      "c.......N..c",
      "c..........c",
      "c......mm.mc",
@@ -190402,8 +190346,11 @@
       "text": "Lottery clerk",
       "action": "EVENT",
       "event": {
+       "world": "lottery",
+       "who": "Clerk",
+       "day_key": "loto_day_sinnoh",
        "lines": [
-        "This is the Lottery Corner! Match your Pokemon's ID number to win. Come back once it's open!"
+        "Clerk: Welcome to the Loto-ID Center! Shall I check today's number against your Pokemon's ID numbers?"
        ]
       }
      },
@@ -197661,7 +197608,7 @@
      "ccmmmz....cc",
      "ccccc......c",
      "ccNNm..mm.mc",
-     "ccccc.Nmm.mc",
+     "ccmcc.Nmm.mc",
      "c..........c",
      "c..........c",
      "c.....Nmm.mc",
@@ -204628,7 +204575,7 @@
      "ccmmmz....cc",
      "ccccc......c",
      "ccNNm..mm.mc",
-     "ccccc..mmNmc",
+     "ccmcc..mmNmc",
      "c..........c",
      "c.....N....c",
      "c......mm.mc",
@@ -209715,7 +209662,7 @@
      "ccmmmz..N.cc",
      "ccccc......c",
      "ccNNm..mm.mc",
-     "ccccc..mm.mc",
+     "ccmcc..mm.mc",
      "c..........c",
      "c.....N....c",
      "c......mm.mc",
@@ -219714,7 +219661,7 @@
      "ccmmmz..N.cc",
      "ccccc......c",
      "ccNNm..mm.mc",
-     "ccccc..mm.mc",
+     "ccmcc..mm.mc",
      "c..........c",
      "c....N.....c",
      "c......mm.mc",
@@ -228056,12 +228003,14 @@
       "text": "Reporter",
       "action": "EVENT",
       "event": {
+       "world": "news_press",
        "lines": [
-        "Sinnoh's newspaper is small, but people love it. We print it right here!"
+        "This is the Pokemon News Press. I'm the editor!"
        ]
       }
      }
-    ]
+    ],
+    "title": "Pokemon News Press"
    },
    "house_0401": {
     "theme": "room",
@@ -228437,7 +228386,7 @@
      "ccmmmz....cc",
      "ccccc......c",
      "ccNNm..mm.mc",
-     "ccccc..mm.mc",
+     "ccmcc..mm.mc",
      "c.......N..c",
      "c..........c",
      "c....N.mm.mc",
@@ -242958,7 +242907,7 @@
      "ccmcmz....cc",
      "ccccc......c",
      "ccNNm..mm.mc",
-     "ccccc..mm.mc",
+     "ccmcc..mm.mc",
      "c.......N..c",
      "c..........c",
      "c....N.mm.mc",
@@ -250351,7 +250300,7 @@
      "ccmmmz....cc",
      "ccccc......c",
      "ccNNm..mm.mc",
-     "ccccc..mm.mc",
+     "ccmcc..mm.mc",
      "c..........c",
      "c..........c",
      "c......mm.mc",
@@ -255094,7 +255043,7 @@
      "ccmmmz....cc",
      "ccccc......c",
      "ccNNm..mm.mc",
-     "ccccc..mm.mc",
+     "ccmcc..mm.mc",
      "c..........c",
      "c........N.c",
      "c....N.mm.mc",
@@ -258346,7 +258295,7 @@
      "ccmmmz....cc",
      "ccccc......c",
      "ccNNm..mm.mc",
-     "ccccc..mm.mc",
+     "ccmcc..mm.mc",
      "c.......N..c",
      "c.....N....c",
      "c......mm.mc",
@@ -275671,16 +275620,16 @@
     "theme": "room",
     "art": [
      "cccccccccccccccccccccc",
-     "cccccccccccccccccccccc",
+     "ccccccccNccNcccccccccc",
+     "cNN...N....N..N.N.NNNc",
      "c....................c",
-     "c....................c",
-     "c....................c",
-     "c....................c",
-     "c....................c",
-     "c....................c",
-     "c....................c",
-     "c....................c",
-     "c..........v.........c",
+     "c......N.............c",
+     "c.N.....NNN..........c",
+     "c................N...c",
+     "c...........N..N.....c",
+     "c.N................N.c",
+     "c....NN.....N........c",
+     "cN.........v........Nc",
      "cccccccccccccccccccccc"
     ],
     "exits": {
@@ -275807,7 +275756,859 @@
        1
       ]
      }
-    }
+    },
+    "people": [
+     {
+      "text": "Masterpiece",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "MASTERPIECE"
+      },
+      "condition": [
+       "world:villa:has:MASTERPIECE"
+      ]
+     },
+     {
+      "text": "Wall Clock",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "WALL_CLOCK"
+      },
+      "condition": [
+       "world:villa:has:WALL_CLOCK"
+      ]
+     },
+     {
+      "text": "Houseplant",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "HOUSEPLANT"
+      },
+      "condition": [
+       "world:villa:has:HOUSEPLANT"
+      ]
+     },
+     {
+      "text": "Pokemon Bust",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "POKEMON_BUST"
+      },
+      "condition": [
+       "world:villa:has:POKEMON_BUST"
+      ]
+     },
+     {
+      "text": "Pokemon Bust    ",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "POKEMON_BUST_SILVER"
+      },
+      "condition": [
+       "world:villa:has:POKEMON_BUST_SILVER"
+      ]
+     },
+     {
+      "text": "TV",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "TV"
+      },
+      "condition": [
+       "world:villa:has:TV"
+      ]
+     },
+     {
+      "text": "Audio System",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "AUDIO_SYSTEM"
+      },
+      "condition": [
+       "world:villa:has:AUDIO_SYSTEM"
+      ]
+     },
+     {
+      "text": "Bookshelf",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "BOOKSHELF"
+      },
+      "condition": [
+       "world:villa:has:BOOKSHELF"
+      ]
+     },
+     {
+      "text": "Music Box",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "MUSIC_BOX"
+      },
+      "condition": [
+       "world:villa:has:MUSIC_BOX"
+      ]
+     },
+     {
+      "text": "Rack",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "RACK"
+      },
+      "condition": [
+       "world:villa:has:RACK"
+      ]
+     },
+     {
+      "text": "Houseplant ",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "HOUSEPLANT"
+      },
+      "condition": [
+       "world:villa:has:HOUSEPLANT"
+      ]
+     },
+     {
+      "text": "Chandelier",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "CHANDELIER"
+      },
+      "condition": [
+       "world:villa:has:CHANDELIER"
+      ]
+     },
+     {
+      "text": "Piano",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "PIANO"
+      },
+      "condition": [
+       "world:villa:has:PIANO"
+      ]
+     },
+     {
+      "any": [
+       {
+        "text": "Volkner ",
+        "action": "EVENT",
+        "condition": [
+         "world:villa:visitor:FLINT_VOLKNER"
+        ],
+        "event": {
+         "world": "villa",
+         "visitor": "FLINT_VOLKNER"
+        }
+       },
+       {
+        "text": "Candice ",
+        "action": "EVENT",
+        "condition": [
+         "world:villa:visitor:MAYLENE_CANDICE"
+        ],
+        "event": {
+         "world": "villa",
+         "visitor": "MAYLENE_CANDICE"
+        }
+       }
+      ]
+     },
+     {
+      "any": [
+       {
+        "text": "Barry",
+        "action": "EVENT",
+        "condition": [
+         "world:villa:visitor:RIVAL"
+        ],
+        "event": {
+         "world": "villa",
+         "visitor": "RIVAL"
+        }
+       },
+       {
+        "text": "Dawn",
+        "action": "EVENT",
+        "condition": [
+         "world:villa:visitor:COUNTERPART"
+        ],
+        "event": {
+         "world": "villa",
+         "visitor": "COUNTERPART"
+        }
+       },
+       {
+        "text": "Prof. Rowan",
+        "action": "EVENT",
+        "condition": [
+         "world:villa:visitor:ROWAN"
+        ],
+        "event": {
+         "world": "villa",
+         "visitor": "ROWAN"
+        }
+       },
+       {
+        "text": "Mom",
+        "action": "EVENT",
+        "condition": [
+         "world:villa:visitor:MOM"
+        ],
+        "event": {
+         "world": "villa",
+         "visitor": "MOM"
+        }
+       },
+       {
+        "text": "Roark",
+        "action": "EVENT",
+        "condition": [
+         "world:villa:visitor:ROARK"
+        ],
+        "event": {
+         "world": "villa",
+         "visitor": "ROARK"
+        }
+       },
+       {
+        "text": "Gardenia",
+        "action": "EVENT",
+        "condition": [
+         "world:villa:visitor:GARDENIA"
+        ],
+        "event": {
+         "world": "villa",
+         "visitor": "GARDENIA"
+        }
+       },
+       {
+        "text": "Fantina",
+        "action": "EVENT",
+        "condition": [
+         "world:villa:visitor:FANTINA"
+        ],
+        "event": {
+         "world": "villa",
+         "visitor": "FANTINA"
+        }
+       },
+       {
+        "text": "Maylene",
+        "action": "EVENT",
+        "condition": [
+         "world:villa:visitor:MAYLENE"
+        ],
+        "event": {
+         "world": "villa",
+         "visitor": "MAYLENE"
+        }
+       },
+       {
+        "text": "Crasher Wake",
+        "action": "EVENT",
+        "condition": [
+         "world:villa:visitor:CRASHER_WAKE"
+        ],
+        "event": {
+         "world": "villa",
+         "visitor": "CRASHER_WAKE"
+        }
+       },
+       {
+        "text": "Byron",
+        "action": "EVENT",
+        "condition": [
+         "world:villa:visitor:BYRON"
+        ],
+        "event": {
+         "world": "villa",
+         "visitor": "BYRON"
+        }
+       },
+       {
+        "text": "Candice",
+        "action": "EVENT",
+        "condition": [
+         "world:villa:visitor:CANDICE"
+        ],
+        "event": {
+         "world": "villa",
+         "visitor": "CANDICE"
+        }
+       },
+       {
+        "text": "Volkner",
+        "action": "EVENT",
+        "condition": [
+         "world:villa:visitor:VOLKNER"
+        ],
+        "event": {
+         "world": "villa",
+         "visitor": "VOLKNER"
+        }
+       },
+       {
+        "text": "Cynthia",
+        "action": "EVENT",
+        "condition": [
+         "world:villa:visitor:CYNTHIA"
+        ],
+        "event": {
+         "world": "villa",
+         "visitor": "CYNTHIA"
+        }
+       },
+       {
+        "text": "Flint",
+        "action": "EVENT",
+        "condition": [
+         "world:villa:visitor:FLINT_VOLKNER"
+        ],
+        "event": {
+         "world": "villa",
+         "visitor": "FLINT_VOLKNER"
+        }
+       },
+       {
+        "text": "Maylene ",
+        "action": "EVENT",
+        "condition": [
+         "world:villa:visitor:MAYLENE_CANDICE"
+        ],
+        "event": {
+         "world": "villa",
+         "visitor": "MAYLENE_CANDICE"
+        }
+       }
+      ]
+     },
+     {
+      "text": "Villa owner",
+      "action": "EVENT",
+      "condition": [
+       "world:villa:unowned"
+      ],
+      "event": {
+       "world": "villa",
+       "owner": true
+      }
+     },
+     {
+      "text": "Night Table",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "NIGHT_TABLE"
+      },
+      "condition": [
+       "world:villa:has:NIGHT_TABLE"
+      ]
+     },
+     {
+      "text": "Table",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "catalog": true
+      }
+     },
+     {
+      "text": "Big Sofa",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "BIG_SOFA"
+      },
+      "condition": [
+       "world:villa:has:BIG_SOFA"
+      ]
+     },
+     {
+      "text": "PC Desk",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "PC_DESK"
+      },
+      "condition": [
+       "world:villa:has:PC_DESK"
+      ]
+     },
+     {
+      "text": "Bed",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "BED"
+      },
+      "condition": [
+       "world:villa:has:BED"
+      ]
+     },
+     {
+      "text": "Guest Set",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "GUEST_SET"
+      },
+      "condition": [
+       "world:villa:has:GUEST_SET"
+      ]
+     },
+     {
+      "text": "Tea Set",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "TEA_SET"
+      },
+      "condition": [
+       "world:villa:has:TEA_SET"
+      ]
+     },
+     {
+      "text": "Small Sofa",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "SMALL_SOFA"
+      },
+      "condition": [
+       "world:villa:has:SMALL_SOFA"
+      ]
+     },
+     {
+      "text": "Houseplant  ",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "HOUSEPLANT"
+      },
+      "condition": [
+       "world:villa:has:HOUSEPLANT"
+      ]
+     },
+     {
+      "text": "Houseplant   ",
+      "action": "EVENT",
+      "event": {
+       "world": "villa",
+       "piece": "HOUSEPLANT"
+      },
+      "condition": [
+       "world:villa:has:HOUSEPLANT"
+      ]
+     }
+    ],
+    "barred": [
+     {
+      "tiles": [
+       [
+        11,
+        4
+       ],
+       [
+        12,
+        4
+       ],
+       [
+        13,
+        4
+       ],
+       [
+        11,
+        5
+       ],
+       [
+        12,
+        5
+       ],
+       [
+        13,
+        5
+       ],
+       [
+        11,
+        6
+       ],
+       [
+        12,
+        6
+       ],
+       [
+        13,
+        6
+       ],
+       [
+        11,
+        7
+       ],
+       [
+        13,
+        7
+       ]
+      ],
+      "flag": "villa_never",
+      "look": "unseen",
+      "lines": [
+       "A curved table. The furniture catalog lies open on it."
+      ]
+     },
+     {
+      "tiles": [
+       [
+        14,
+        4
+       ],
+       [
+        15,
+        4
+       ],
+       [
+        14,
+        5
+       ],
+       [
+        15,
+        5
+       ],
+       [
+        14,
+        6
+       ],
+       [
+        15,
+        6
+       ],
+       [
+        14,
+        7
+       ]
+      ],
+      "flag": "villa_never",
+      "look": "unseen",
+      "lines": [
+       "A big, soft sofa. It's hard not to sit down."
+      ],
+      "when": {
+       "condition": [
+        "world:villa:has:BIG_SOFA"
+       ]
+      }
+     },
+     {
+      "tiles": [
+       [
+        11,
+        8
+       ],
+       [
+        12,
+        8
+       ],
+       [
+        13,
+        8
+       ],
+       [
+        11,
+        9
+       ],
+       [
+        13,
+        9
+       ]
+      ],
+      "flag": "villa_never",
+      "look": "unseen",
+      "lines": [
+       "A smaller sofa, just as soft as the big one."
+      ],
+      "when": {
+       "condition": [
+        "world:villa:has:SMALL_SOFA"
+       ]
+      }
+     },
+     {
+      "tiles": [
+       [
+        18,
+        5
+       ],
+       [
+        19,
+        5
+       ],
+       [
+        20,
+        5
+       ],
+       [
+        18,
+        6
+       ],
+       [
+        19,
+        6
+       ],
+       [
+        20,
+        6
+       ],
+       [
+        18,
+        7
+       ],
+       [
+        19,
+        7
+       ],
+       [
+        20,
+        7
+       ],
+       [
+        18,
+        8
+       ],
+       [
+        20,
+        8
+       ]
+      ],
+      "flag": "villa_never",
+      "look": "unseen",
+      "lines": [
+       "A bed with a canopy. It looks perfect for a long nap."
+      ],
+      "when": {
+       "condition": [
+        "world:villa:has:BED"
+       ]
+      }
+     },
+     {
+      "tiles": [
+       [
+        17,
+        5
+       ]
+      ],
+      "flag": "villa_never",
+      "look": "unseen",
+      "lines": [
+       "A little table by the bed, with a lamp on it."
+      ],
+      "when": {
+       "condition": [
+        "world:villa:has:NIGHT_TABLE"
+       ]
+      }
+     },
+     {
+      "tiles": [
+       [
+        12,
+        2
+       ]
+      ],
+      "flag": "villa_never",
+      "look": "unseen",
+      "lines": [
+       "A brand-new TV. Nothing good is on right now."
+      ],
+      "when": {
+       "condition": [
+        "world:villa:has:TV"
+       ]
+      }
+     },
+     {
+      "tiles": [
+       [
+        13,
+        2
+       ],
+       [
+        15,
+        2
+       ]
+      ],
+      "flag": "villa_never",
+      "look": "unseen",
+      "lines": [
+       "Soft, breezy music plays from the speakers."
+      ],
+      "when": {
+       "condition": [
+        "world:villa:has:AUDIO_SYSTEM"
+       ]
+      }
+     },
+     {
+      "tiles": [
+       [
+        17,
+        2
+       ]
+      ],
+      "flag": "villa_never",
+      "look": "unseen",
+      "lines": [
+       "Prof. Rowan's old books fill the shelves."
+      ],
+      "when": {
+       "condition": [
+        "world:villa:has:BOOKSHELF"
+       ]
+      }
+     },
+     {
+      "tiles": [
+       [
+        18,
+        2
+       ]
+      ],
+      "flag": "villa_never",
+      "look": "unseen",
+      "lines": [
+       "A lovely rack, with nothing on it yet."
+      ],
+      "when": {
+       "condition": [
+        "world:villa:has:RACK"
+       ]
+      }
+     },
+     {
+      "tiles": [
+       [
+        1,
+        6
+       ],
+       [
+        2,
+        6
+       ],
+       [
+        1,
+        7
+       ],
+       [
+        2,
+        7
+       ],
+       [
+        1,
+        8
+       ]
+      ],
+      "flag": "villa_never",
+      "look": "unseen",
+      "lines": [
+       "A thin, stylish PC on a neat desk."
+      ],
+      "when": {
+       "condition": [
+        "world:villa:has:PC_DESK"
+       ]
+      }
+     },
+     {
+      "tiles": [
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        1,
+        5
+       ]
+      ],
+      "flag": "villa_never",
+      "look": "unseen",
+      "lines": [
+       "You play a few notes. The Champion's theme rings out!"
+      ],
+      "when": {
+       "condition": [
+        "world:villa:has:PIANO"
+       ]
+      }
+     },
+     {
+      "tiles": [
+       [
+        4,
+        8
+       ],
+       [
+        5,
+        8
+       ],
+       [
+        6,
+        8
+       ],
+       [
+        7,
+        8
+       ],
+       [
+        4,
+        9
+       ],
+       [
+        6,
+        9
+       ],
+       [
+        7,
+        9
+       ]
+      ],
+      "flag": "villa_never",
+      "look": "unseen",
+      "lines": [
+       "Comfy chairs around a round table, ready for guests."
+      ],
+      "when": {
+       "condition": [
+        "world:villa:has:GUEST_SET"
+       ]
+      }
+     }
+    ],
+    "title": "Villa"
    },
    "house_0301": {
     "theme": "room",
@@ -312068,9 +312869,9 @@
      "c..N............c",
      "c........N......c",
      "c...............c",
-     "cccccccvcccccc..c",
+     "ccccccc1cccccc..c",
      "cz..mc.......c..c",
-     "c....c.......c..c",
+     "c.N..c.......c..c",
      "c....c.......c..c",
      "c....ccccccccc..c",
      "c..........ccc..c",
@@ -312395,11 +313196,968 @@
       }
      },
      {
+      "text": "Slate clerk",
+      "action": "EVENT",
+      "event": {
+       "world": "ramanas",
+       "clerk": true
+      }
+     },
+     {
       "text": "Visitor",
       "action": "EVENT",
       "event": {
        "lines": [
         "Rare Pokemon take longer to show up. Maybe start with common ones?"
+       ]
+      }
+     }
+    ],
+    "links": {
+     "7,5": [
+      "ramanas_park",
+      24,
+      51
+     ]
+    },
+    "barred": [
+     {
+      "tiles": [
+       [
+        7,
+        5
+       ]
+      ],
+      "when": {
+       "condition": "world:ramanas:closed"
+      },
+      "flag": "ramanas_closed",
+      "look": "unseen",
+      "lines": [
+       "Clerk: Sorry, Ramanas Park is only open to Champions with a National Pokedex."
+      ]
+     }
+    ]
+   },
+   "ramanas_park": {
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcccccccccccccccckkcccccccccccccccc",
+     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTcccccccccccccccckkccccccccccckkccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccckkccc",
+     "cTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTccccccccccccccccccccccccccccccccc",
+     "cTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTccccccccccccccccccccccccccccccccc",
+     "cTTTTccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cTTTTcTTTTTTTTTTTTTTTTTTTTTTTTkkcccccccccccccccccccccccccccccccc",
+     "cTTTTcTTTTTTTTTTTTTTTTTTTTTTTTkkcccccccccccccccccccccccccccccccc",
+     "cTTTTcTTcccccccccccccccccccccccccccccccccccc~~~~~~~~~~cccccccccc",
+     "cTTTTcTTcTTTTTTTTTTTTTTTTTTTTTTcc1cccc1ccc1c~~~~~~~~~~cccccccccc",
+     "cTTTTcTTcTTTTTTTTTTTTTTTTTTTTTTc..k....k....~~~~~~~~~~cccccccccc",
+     "cTTTTcTTcTT\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".=............~~~~~~~~~~cccccccccc",
+     "cTTTTcTTcTT\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".=............~~~~~~~~~~ccccckkccc",
+     "cTTTTcTTcTT\"\"TTccccccccccccccccc............~~~~~~~~~~ccccckkccc",
+     "cTTTTcTTcTT\"\"TTcTTTTTTTTcccccccccccc__cccccc~~~~~~~~~~cccccccccc",
+     "cTTTTcTTcTT\"\"TTcTTTTTTTTcccccccccccc..cccccc~~~~~~~~~~cccccccccc",
+     "cTTTTcTTcTT\"\"TTcTTTTTTTTcccccccccccc\".cccccc~~~~~~~~~~cccccccccc",
+     "cTTTTcTTcTT\"\"TTcTTTTTTTTcccccccccccc.\"cccccc~~~~~~~~~~cccccccccc",
+     "cTTTTcTTcTT\"\"TTcTTTTTTTTccccccccc1cc\"\"ccc1ccc==ccccccccccccccccc",
+     "cTTTTcTTcTT\"\"TTcTTTTTTTTcccccccc\"\"\"\"\"\"\"\"\"\"\"\"c........ccccccccccc",
+     "cTTTTcTTcTT\"\"TTcTTTTcccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"c........ccccccccccc",
+     "cTTTTcTTcTT\"\"TTcTTTTcTTTTTTTTTTc\"\"\"\"\"\"\"\"\"\"\"\"ccccccc..ccccccccccc",
+     "cTTTTcTTcTT\"\"TTcTTTTcTTTTTTTTTTc\"\"\"\"\"\"\"\"\"\"\"\"\"\".).kc..ccccccccccc",
+     "cTTTTcTTcTT\"\"TTcTTTTcTT........c\"\"\"\"\"\"\"\"\"\"\"\"\".\")..c..ccccccccccc",
+     "cTTTTcTTcTT\"\"TTcTTTTcTT........c\".\"\"\"\"\"\"\"\"\"\".\".)..c..ccccccccccc",
+     "ccccccTTcTT\"\"TTcTTTTcTT..TTc==cc.\"c____________c..=..ccccccccccc",
+     "TTTTTTTTcTT\"\"TTcTTTTcTT..TTc....\".)...............=..ccccccccccc",
+     "TTTTTTTTcTT\"\"TTcTTTTcTT..TTc......)...............cccccccccccccc",
+     "TTTTTTTTcTT..TTccccccTT..TTcccccccccc==ccccccccccccccccccccccccc",
+     "TTTTTTTTccc==ccc1ccc1cc==cccccccccccc==cccc1ccccc1cccccccccccccc",
+     "TTTTTTTTcc.....\".\"...\"....ccccccccccc.............sssscccccccccc",
+     "TTTTTTTTcc....\"...\".......ccccccccccc_________....sksscccccccccc",
+     "ccccTT..cc.\".\"\".\"\"\"\"\".\"...ccccccccccc...........sssskscccccccccc",
+     "ccccTT..cc\".\"\"\"\"\"\"\"\"\"\"\"...c1ccccccccc......ssssssssssscccccccccc",
+     "TTcc..TTcc..\"\".\"\"\"\"\"\"\"\".....ccccccccc..sssssssssss~~~kcccccccccc",
+     "TTcc..TTcc.\"\"\"\"\"\"\"\"\"\"\"......cccccc1cc..ssssssss~~~~~~~cccccccccc",
+     "TTccTT..cc...\"\"\"\"\"\"\"\"\"\"......\"..)......sssss~~~~~~~~~~cccccccccc",
+     "TTccTT..cc.\"\"\"\"\"\"\"\"\"\"\"\"....\"...\")......ss~~~~~~~~~~k~~cccccccccc",
+     "TTcc..TTcc.\"\"\"\"\"\"\"\"\"\"\"\".....\"\"..)..ssssss~~~~~~~~~~~~~cccccccccc",
+     "TTcc..TTcc\".\"\"\"\"\"\"\"\"\"\".....\"\"\"\".)..ssssss~~~~~~~~~rr~~cccccccccc",
+     "TTccTT..cc\".\"\"\"\"\"\"\".\"\"\"....\".\"\"....sss~~~~~~~~~~~~rr~~cccccccccc",
+     "TTccTT..cc.\".\".\"\"\"\"\"\"\"\"....\"\"\"\"....sss~~~~~~~~~~~~~~~~cccccccccc",
+     "TTcccc..cc..\"\"\".\"\"\"\".\"......\"\"\".)..sks~~~~~~~~~~~~~~~~cccccccccc",
+     "TTcTTc..cc....\"..\"\".\".\"....\"\"\"\".)..sss~~~~~~~~~~~~~~~~cccccccccc",
+     "TTcTTcf.cc\"....\"..\"\"\"\"......\"\"\"\")..sks~~~~~~~~~~~~~k~~cccccccccc",
+     "TTc..c..cccccccccc.\".........\"\".)..sss~~~~~~~~~~~~~~~~cccccccccc",
+     "TTc..c..cccccccccc..............)..sssk~~~~k~~~~~~~~~~cccccccccc",
+     "TTc..c.....f....cc...ccc==ccc...cccccckc~~~~~~~~rr~~~~cccccccccc",
+     "TTc..cccccc...f.cc...c......c...cccccccc~~~~~~~~rr~~~~~rr~~~~~~~",
+     "TTccccccc.c.....cccccc......cccccc....cc~~~~~~~~~~~~~~~rr~rr~~~~",
+     "TTTTTTTTc.c.....cccccccc11cccccccc....ccccccccccccccccrrrrrrk~rr",
+     "TTTTTTTTc.c..........ccccccccf........ccccccccccccccccrrrr~~~~rr",
+     "TTTTTTTTc.c.f......f.cccccccc.........cccccccccccccccc~rr~k~~~~~",
+     "TTTTTTTTc.c..........cccccccc.........cccccccccccccccc~rr~~rr~k~",
+     "TTTTTTTTc.ccccccc....cccccccc.........c..ccccccccccccc~~~k~rr~~~",
+     "TTTTTTTTc.......c....cccccccc...ccccccc...c~~~~~~~~~~~~k~~~~~~k~",
+     "TTTTTTTTc.......cccccc......ccccc.....ccccc~~k~~~~~rr~~~rr~~~~~~",
+     "TTTTTTTTcccccccccccccccc==ccccccccccccccccc~~~~~k~~rr~~~rr~k~k~~",
+     "TTTTTTTT................==..TTTTTTTTTTccccc~~rr~~~~~~~k~~~~~~~~~",
+     "TTTTTTTT....................TTTTTTTTTTccccc~~rr~~~~~~~~~k~~rr~~~",
+     "TTTTff......TTTTTTTTff......TTTTTTTTTTccccc~~~~~~~k~~~~~k~~rr~~~",
+     "TTTTff......TTTTTTTTff......TTTTTTTTTTccccc~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "exits": {},
+    "links": {
+     "24,52": [
+      "house_0101",
+      7,
+      6
+     ],
+     "25,52": [
+      "house_0101",
+      7,
+      6
+     ],
+     "27,35": [
+      "slate_discovery",
+      7,
+      11
+     ],
+     "34,37": [
+      "slate_kanto",
+      7,
+      11
+     ],
+     "16,31": [
+      "slate_johto",
+      7,
+      11
+     ],
+     "20,31": [
+      "slate_soul",
+      7,
+      11
+     ],
+     "43,31": [
+      "slate_rainbow",
+      7,
+      11
+     ],
+     "49,31": [
+      "slate_squall",
+      7,
+      11
+     ],
+     "33,20": [
+      "slate_oceanic",
+      7,
+      11
+     ],
+     "41,20": [
+      "slate_tectonic",
+      7,
+      11
+     ],
+     "33,11": [
+      "slate_stratospheric",
+      7,
+      11
+     ],
+     "38,11": [
+      "slate_genome",
+      7,
+      11
+     ],
+     "42,11": [
+      "slate_distortion",
+      7,
+      11
+     ]
+    },
+    "title": "Ramanas Park",
+    "roofs": {
+     "_picture": {
+      "f": "pt_ground/D10R0101.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_models": true
+    }
+   },
+   "slate_discovery": {
+    "theme": "cave",
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "cc...........cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc..N.....N..cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "ccccccc1ccccccc"
+    ],
+    "exits": {},
+    "title": "Discovery Room",
+    "links": {
+     "7,12": [
+      "ramanas_park",
+      27,
+      36
+     ]
+    },
+    "roofs": {
+     "_look": {
+      "floor": [
+       150,
+       130,
+       110
+      ],
+      "wall": [
+       90,
+       70,
+       50
+      ]
+     }
+    },
+    "people": [
+     {
+      "text": "Pedestal",
+      "action": "EVENT",
+      "event": {
+       "world": "ramanas",
+       "pedestal": "DISCOVERY"
+      }
+     },
+     {
+      "text": "Regirock statue",
+      "action": "EVENT",
+      "condition": [
+       "world:ramanas:statue:377"
+      ],
+      "event": {
+       "lines": [
+        "A statue of Regirock. It looks as if it could move at any moment."
+       ]
+      }
+     },
+     {
+      "text": "Registeel statue",
+      "action": "EVENT",
+      "condition": [
+       "world:ramanas:statue:379"
+      ],
+      "event": {
+       "lines": [
+        "A statue of Registeel. It looks as if it could move at any moment."
+       ]
+      }
+     },
+     {
+      "text": "Regice statue",
+      "action": "EVENT",
+      "condition": [
+       "world:ramanas:statue:378"
+      ],
+      "event": {
+       "lines": [
+        "A statue of Regice. It looks as if it could move at any moment."
+       ]
+      }
+     }
+    ]
+   },
+   "slate_kanto": {
+    "theme": "cave",
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "cc...........cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc..N.....N..cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "ccccccc1ccccccc"
+    ],
+    "exits": {},
+    "title": "Kanto Room",
+    "links": {
+     "7,12": [
+      "ramanas_park",
+      34,
+      38
+     ]
+    },
+    "roofs": {
+     "_look": {
+      "floor": [
+       120,
+       150,
+       190
+      ],
+      "wall": [
+       60,
+       90,
+       130
+      ]
+     }
+    },
+    "people": [
+     {
+      "text": "Pedestal",
+      "action": "EVENT",
+      "event": {
+       "world": "ramanas",
+       "pedestal": "KANTO"
+      }
+     },
+     {
+      "text": "Articuno statue",
+      "action": "EVENT",
+      "condition": [
+       "world:ramanas:statue:144"
+      ],
+      "event": {
+       "lines": [
+        "A statue of Articuno. It looks as if it could move at any moment."
+       ]
+      }
+     },
+     {
+      "text": "Moltres statue",
+      "action": "EVENT",
+      "condition": [
+       "world:ramanas:statue:146"
+      ],
+      "event": {
+       "lines": [
+        "A statue of Moltres. It looks as if it could move at any moment."
+       ]
+      }
+     },
+     {
+      "text": "Zapdos statue",
+      "action": "EVENT",
+      "condition": [
+       "world:ramanas:statue:145"
+      ],
+      "event": {
+       "lines": [
+        "A statue of Zapdos. It looks as if it could move at any moment."
+       ]
+      }
+     }
+    ]
+   },
+   "slate_johto": {
+    "theme": "cave",
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "cc...........cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc..N.....N..cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "ccccccc1ccccccc"
+    ],
+    "exits": {},
+    "title": "Johto Room",
+    "links": {
+     "7,12": [
+      "ramanas_park",
+      16,
+      32
+     ]
+    },
+    "roofs": {
+     "_look": {
+      "floor": [
+       170,
+       140,
+       110
+      ],
+      "wall": [
+       110,
+       80,
+       50
+      ]
+     }
+    },
+    "people": [
+     {
+      "text": "Pedestal",
+      "action": "EVENT",
+      "event": {
+       "world": "ramanas",
+       "pedestal": "JOHTO"
+      }
+     },
+     {
+      "text": "Raikou statue",
+      "action": "EVENT",
+      "condition": [
+       "world:ramanas:statue:243"
+      ],
+      "event": {
+       "lines": [
+        "A statue of Raikou. It looks as if it could move at any moment."
+       ]
+      }
+     },
+     {
+      "text": "Suicune statue",
+      "action": "EVENT",
+      "condition": [
+       "world:ramanas:statue:245"
+      ],
+      "event": {
+       "lines": [
+        "A statue of Suicune. It looks as if it could move at any moment."
+       ]
+      }
+     },
+     {
+      "text": "Entei statue",
+      "action": "EVENT",
+      "condition": [
+       "world:ramanas:statue:244"
+      ],
+      "event": {
+       "lines": [
+        "A statue of Entei. It looks as if it could move at any moment."
+       ]
+      }
+     }
+    ]
+   },
+   "slate_soul": {
+    "theme": "cave",
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "cc...........cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...N...N...cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "ccccccc1ccccccc"
+    ],
+    "exits": {},
+    "title": "Soul Room",
+    "links": {
+     "7,12": [
+      "ramanas_park",
+      20,
+      32
+     ]
+    },
+    "roofs": {
+     "_look": {
+      "floor": [
+       190,
+       150,
+       170
+      ],
+      "wall": [
+       130,
+       90,
+       110
+      ]
+     }
+    },
+    "people": [
+     {
+      "text": "Pedestal",
+      "action": "EVENT",
+      "event": {
+       "world": "ramanas",
+       "pedestal": "SOUL"
+      }
+     },
+     {
+      "text": "Latias statue",
+      "action": "EVENT",
+      "condition": [
+       "world:ramanas:statue:380"
+      ],
+      "event": {
+       "lines": [
+        "A statue of Latias. It looks as if it could move at any moment."
+       ]
+      }
+     },
+     {
+      "text": "Latios statue",
+      "action": "EVENT",
+      "condition": [
+       "world:ramanas:statue:381"
+      ],
+      "event": {
+       "lines": [
+        "A statue of Latios. It looks as if it could move at any moment."
+       ]
+      }
+     }
+    ]
+   },
+   "slate_rainbow": {
+    "theme": "cave",
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "cc...........cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "ccccccc1ccccccc"
+    ],
+    "exits": {},
+    "title": "Rainbow Room",
+    "links": {
+     "7,12": [
+      "ramanas_park",
+      43,
+      32
+     ]
+    },
+    "roofs": {
+     "_look": {
+      "floor": [
+       200,
+       170,
+       110
+      ],
+      "wall": [
+       140,
+       110,
+       50
+      ]
+     }
+    },
+    "people": [
+     {
+      "text": "Pedestal",
+      "action": "EVENT",
+      "event": {
+       "world": "ramanas",
+       "pedestal": "RAINBOW"
+      }
+     },
+     {
+      "text": "Ho-Oh statue",
+      "action": "EVENT",
+      "condition": [
+       "world:ramanas:statue:250"
+      ],
+      "event": {
+       "lines": [
+        "A statue of Ho-Oh. It looks as if it could move at any moment."
+       ]
+      }
+     }
+    ]
+   },
+   "slate_squall": {
+    "theme": "cave",
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "cc...........cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "ccccccc1ccccccc"
+    ],
+    "exits": {},
+    "title": "Squall Room",
+    "links": {
+     "7,12": [
+      "ramanas_park",
+      49,
+      32
+     ]
+    },
+    "roofs": {
+     "_look": {
+      "floor": [
+       130,
+       160,
+       200
+      ],
+      "wall": [
+       70,
+       100,
+       140
+      ]
+     }
+    },
+    "people": [
+     {
+      "text": "Pedestal",
+      "action": "EVENT",
+      "event": {
+       "world": "ramanas",
+       "pedestal": "SQUALL"
+      }
+     },
+     {
+      "text": "Lugia statue",
+      "action": "EVENT",
+      "condition": [
+       "world:ramanas:statue:249"
+      ],
+      "event": {
+       "lines": [
+        "A statue of Lugia. It looks as if it could move at any moment."
+       ]
+      }
+     }
+    ]
+   },
+   "slate_oceanic": {
+    "theme": "cave",
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "cc...........cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "ccccccc1ccccccc"
+    ],
+    "exits": {},
+    "title": "Oceanic Room",
+    "links": {
+     "7,12": [
+      "ramanas_park",
+      33,
+      21
+     ]
+    },
+    "roofs": {
+     "_look": {
+      "floor": [
+       90,
+       130,
+       180
+      ],
+      "wall": [
+       30,
+       70,
+       120
+      ]
+     }
+    },
+    "people": [
+     {
+      "text": "Pedestal",
+      "action": "EVENT",
+      "event": {
+       "world": "ramanas",
+       "pedestal": "OCEANIC"
+      }
+     },
+     {
+      "text": "Kyogre statue",
+      "action": "EVENT",
+      "condition": [
+       "world:ramanas:statue:382"
+      ],
+      "event": {
+       "lines": [
+        "A statue of Kyogre. It looks as if it could move at any moment."
+       ]
+      }
+     }
+    ]
+   },
+   "slate_tectonic": {
+    "theme": "cave",
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "cc...........cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "ccccccc1ccccccc"
+    ],
+    "exits": {},
+    "title": "Tectonic Room",
+    "links": {
+     "7,12": [
+      "ramanas_park",
+      41,
+      21
+     ]
+    },
+    "roofs": {
+     "_look": {
+      "floor": [
+       170,
+       100,
+       80
+      ],
+      "wall": [
+       110,
+       40,
+       20
+      ]
+     }
+    },
+    "people": [
+     {
+      "text": "Pedestal",
+      "action": "EVENT",
+      "event": {
+       "world": "ramanas",
+       "pedestal": "TECTONIC"
+      }
+     },
+     {
+      "text": "Groudon statue",
+      "action": "EVENT",
+      "condition": [
+       "world:ramanas:statue:383"
+      ],
+      "event": {
+       "lines": [
+        "A statue of Groudon. It looks as if it could move at any moment."
+       ]
+      }
+     }
+    ]
+   },
+   "slate_stratospheric": {
+    "theme": "cave",
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "cc...........cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "ccccccc1ccccccc"
+    ],
+    "exits": {},
+    "title": "Stratospheric Room",
+    "links": {
+     "7,12": [
+      "ramanas_park",
+      33,
+      12
+     ]
+    },
+    "roofs": {
+     "_look": {
+      "floor": [
+       110,
+       160,
+       120
+      ],
+      "wall": [
+       50,
+       100,
+       60
+      ]
+     }
+    },
+    "people": [
+     {
+      "text": "Pedestal",
+      "action": "EVENT",
+      "event": {
+       "world": "ramanas",
+       "pedestal": "STRATOSPHERIC"
+      }
+     },
+     {
+      "text": "Rayquaza statue",
+      "action": "EVENT",
+      "condition": [
+       "world:ramanas:statue:384"
+      ],
+      "event": {
+       "lines": [
+        "A statue of Rayquaza. It looks as if it could move at any moment."
+       ]
+      }
+     }
+    ]
+   },
+   "slate_genome": {
+    "theme": "cave",
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "cc...........cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "ccccccc1ccccccc"
+    ],
+    "exits": {},
+    "title": "Genome Room",
+    "links": {
+     "7,12": [
+      "ramanas_park",
+      38,
+      12
+     ]
+    },
+    "roofs": {
+     "_look": {
+      "floor": [
+       160,
+       130,
+       180
+      ],
+      "wall": [
+       100,
+       70,
+       120
+      ]
+     }
+    },
+    "people": [
+     {
+      "text": "Pedestal",
+      "action": "EVENT",
+      "event": {
+       "world": "ramanas",
+       "pedestal": "GENOME"
+      }
+     },
+     {
+      "text": "Mewtwo statue",
+      "action": "EVENT",
+      "condition": [
+       "world:ramanas:statue:150"
+      ],
+      "event": {
+       "lines": [
+        "A statue of Mewtwo. It looks as if it could move at any moment."
+       ]
+      }
+     }
+    ]
+   },
+   "slate_distortion": {
+    "theme": "cave",
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "cc...........cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc.....N.....cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "cc...........cc",
+     "ccccccc1ccccccc"
+    ],
+    "exits": {},
+    "title": "Distortion Room",
+    "links": {
+     "7,12": [
+      "ramanas_park",
+      42,
+      12
+     ]
+    },
+    "roofs": {
+     "_look": {
+      "floor": [
+       90,
+       80,
+       110
+      ],
+      "wall": [
+       30,
+       20,
+       50
+      ]
+     }
+    },
+    "people": [
+     {
+      "text": "Pedestal",
+      "action": "EVENT",
+      "event": {
+       "world": "ramanas",
+       "pedestal": "DISTORTION"
+      }
+     },
+     {
+      "text": "Giratina statue",
+      "action": "EVENT",
+      "condition": [
+       "world:ramanas:statue:487"
+      ],
+      "event": {
+       "lines": [
+        "A statue of Giratina. It looks as if it could move at any moment."
        ]
       }
      }
@@ -313290,7 +315048,7 @@
      "ccccccccccc",
      "ccccccccccc",
      "c.....mmmmc",
-     "c.........c",
+     "c...N.....c",
      "c..mm.....c",
      "c..mm.....c",
      "c.........c",
@@ -313446,7 +315204,16 @@
       ]
      }
     },
-    "title": "House"
+    "title": "House",
+    "people": [
+     {
+      "text": "Fisherman",
+      "action": "EVENT",
+      "event": {
+       "world": "size_judge"
+      }
+     }
+    ]
    },
    "house_0101": {
     "theme": "room",
@@ -353662,7 +355429,7 @@
      "cccccccccc...c...c...cccccccccc",
      "ccccjjcjjcc.cmc.cmc.cmccjcccccc",
      "ccccjjmjj.............m..jccccc",
-     "ccccc.....................ccccc",
+     "ccccc..................N..ccccc",
      "ccccc.....................ccccc",
      "cmmmm.......j.....j...y.y.mmmmc",
      "cmmmm.N...............y.y.mmmmc",
@@ -353902,6 +355669,17 @@
      "_signs_in_picture": true
     },
     "people": [
+     {
+      "text": "Judge",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "They call me the Judge. It isn't my real name, heh. I just have a knack: I can see how much potential a Pokemon has.",
+        "Let me take a look at the first Pokemon on your team..."
+       ],
+       "judge": true
+      }
+     },
      "Tower attendant",
      {
       "text": "Frontier fan",
@@ -363107,7 +364885,8 @@
        "stages": [
         {
          "requires": [
-          "orre_beat_skrub"
+          "orre_beat_skrub",
+          "not:orre_part2"
          ],
          "flag": "orre_beluh_search",
          "lines": [
@@ -3075596,5 +3077375,143 @@
   },
   "people": [],
   "title": "Route 22 - three years ago"
+ },
+ "ORRE_SHOPPING_MALL": {
+  "art": [
+   "cccccccccccccccccccc",
+   "cccccccccccccccccccc",
+   "cccccccccccccccccccc",
+   "cccccccccccccccccccc",
+   "cccccccccccccccccccc",
+   "cccccccccccccccccccc",
+   "cccccccccccccccccccc",
+   "cccccccccccccccccccc",
+   "cccccccccADAcccccccc",
+   "ccccccccc...cccccccc",
+   "ccccccccc...cccccccc",
+   "ccccccccc...cccccccc",
+   "ccccccccc...cccccccc",
+   "ccccccccc...cccccccc",
+   "ccccccccBDDDBccccccc",
+   "cccccccccccccccccccc",
+   "cccccccccccccccccccc",
+   "cccccccccccccccccccc",
+   "cccccccccccccccccccc",
+   "cccccccccccccccccccc",
+   "cccccccccccccccccccc",
+   "cccccccccccccccccccc"
+  ],
+  "exits": {},
+  "buildings": {
+   "A": "mall",
+   "B": "cycle"
+  },
+  "people": [],
+  "signs": [],
+  "roofs": {
+   "_picture": {
+    "f": "orre_ground/140.png",
+    "at": [
+     0,
+     0
+    ]
+   },
+   "_signs_in_picture": true,
+   "_buildings_in_picture": true
+  },
+  "rooms": {
+   "mall": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccc",
+     "ccNNcNccNccNccNccNccNccNccNccNccc",
+     "ccmmcmccmccmccmccmccmccmccmccmccc",
+     "c...............................c",
+     "cN..............................c",
+     "c...............................c",
+     "c...............................c",
+     "c...............................c",
+     "c..................cccc.......c.c",
+     "c..................c.c........N.c",
+     "c..................c..........N.c",
+     "c.cc.cc.........................c",
+     "c.cc.cc.........................c",
+     "c.cc.cc.............cccc.cccc.c.c",
+     "c.............................c.c",
+     "c.cc.cc..Ncc........cccc.cccc...c",
+     "c.cc.cc...cc..................c.c",
+     "c.cc.cc.............cccc.cccc.c.c",
+     "c...............................c",
+     "c...............................c",
+     "ccccccccccccccccvcccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:10,8"
+    },
+    "buildings": {},
+    "people": [
+     "TM Shop (support)",
+     "TM Shop (attacks)",
+     "Battle Items",
+     "Training Goods",
+     "Poke Mart",
+     "Stone Shop",
+     "Gem Shop",
+     "Shiny Stylist",
+     "Decorations",
+     "Fossil Collector",
+     "Breeder",
+     "Move Tutor (Mall)",
+     "Card Dealer",
+     "Abra",
+     "Mega Stone Dealer"
+    ],
+    "signs": [],
+    "roofs": {
+     "_picture": {
+      "f": "orre_ground/141.png",
+      "at": [
+       9,
+       10
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/141.png",
+      "at": [
+       9,
+       10
+      ],
+      "size": [
+       33,
+       23
+      ]
+     }
+    ]
+   }
+  },
+  "inside": {
+   "10,8": "mall"
+  },
+  "overheads": [
+   {
+    "kind": "picture",
+    "f": "orre_top/140.png",
+    "at": [
+     0,
+     0
+    ],
+    "size": [
+     20,
+     22
+    ]
+   }
+  ]
  }
 }
