@@ -84,8 +84,12 @@ def remake(game, mon, form_id):
     return new
 
 
-def for_new(game, mon, area_key=None, rng=random):
-    """A newly met Pokemon in its born form (mon itself when it has none, or already is one)."""
+def for_new(game, mon, area_key=None, rng=random, wild=True):
+    """A newly met Pokemon in its born form (mon itself when it has none, or already is one); met in the wild (not
+    evolved: wild=False), maybe holding its species' item (src/pokemon/wild_items.py, 12-13)."""
+    if wild:
+        from src.pokemon import wild_items
+        wild_items.give(game, mon)
     try:
         sid = int(getattr(mon, "id", 0) or 0)
     except (TypeError, ValueError):

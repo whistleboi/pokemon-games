@@ -81,6 +81,7 @@ music_layers           systems  sound,quick
 music_pause            systems  sound,quick   # (12-12: the music paused for a fanfare / leaving the app without the freeze - music.pause_music; music_pause_load.py is its worker)
 natures                systems  battle,quick    # (12-13: the games' 25 natures - stat effects, Mints, saves, Eggs, Toxtricity, the summary; src/pokemon/natures.py)
 field_moves            systems  world,quick     # (12-13: Dig, Teleport, Sweet Scent from the party screen in every region - src/world/field_moves.py)
+wild_items             systems  battle,quick    # (12-13: wild held items 50/5/1% and egg moves, from the games' lists - src/pokemon/wild_items.py)
 coop_map               main     maps,quick   # (12-12: the co-op guest's map and mini-map, an ordinary map and Paldea's West Province, 815 tiles wide; no second device)
 partners               systems  world
 walkup                 systems  world,wild
