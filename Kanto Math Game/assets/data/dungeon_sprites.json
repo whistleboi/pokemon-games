@@ -304,6 +304,9 @@
     "ORRE_SAFARI_ZONE:RESEARCH NOTES": {
       "draw": "none"
     },
+    "ORRE_SAFARI_ZONE:SEABED CANDIES": {
+      "draw": "none"
+    },
     "ORRE_SAFARI_ZONE:LATIAS": {
       "sheet": "orre_pokemon_latias.png"
     },

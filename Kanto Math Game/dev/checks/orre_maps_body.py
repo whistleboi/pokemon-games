@@ -1645,5 +1645,97 @@ _bad = {k: v for k, v in _w1.items() if not (_W1[k.split()[0]][int(k.split()[1])
 check(not _bad and len(_w1) == 9, f"W1: the Poke Spots' snack visitors at XD's own levels (Rock 10-23 / 10-20, Oasis 10-20, "
       f"Cave 10-21) {_bad or _w1}")
 
+# ---- AG (12-14, Jordan: "consistent progressive leveling" - Colosseum's after-game opens after Greevil, Lv 48-55): Nett's
+#      tip (col_post_nett) and Fein wait for Greevil, not Part 2; the chain's battles sit between Part 2 and the League
+import sys as _sys
+_sys.path.insert(0, "dev/builders/town_maps")
+import orre_levels as _OL
+from src.world import col_post as _cp
+_SPa = g.loader.area_data["STORY_PROGRESSION"]
+_tip = [st for a in _SPa.values() if isinstance(a, dict) for o in a.get("route_menu") or [] + (a.get("explore_options") or [])
+        if isinstance(o.get("event"), dict) for st in o["event"].get("stages") or [] if st.get("flag") == "col_post_nett"]
+_fl0 = dict(story.story_flags)
+_pool0 = _cp._col_pool
+_cp._col_pool = lambda _g: []   # (every Colosseum Shadow snagged: only Greevil decides)
+story.story_flags = {"orre_part2": True}
+_f1 = _cp.fein_due(g)
+story.story_flags = {"orre_part2": True, "xd_greevil_beaten": True}
+_f2 = _cp.fein_due(g)
+story.story_flags = _fl0
+_cp._col_pool = _pool0
+_agl = []
+_TMa = __import__("json").load(open("assets/data/town_maps.json", encoding="utf-8"))
+for _src in (_SPa, _TMa):
+    for _a, _v in _src.items():
+        if not (isinstance(_SPa.get(_a), dict) and _SPa[_a].get("region") == "ORRE"):
+            continue
+        for _b, _g, _w in _OL.battles(_v, _a):
+            if _OL.group(_a, _g, _w) == "ag":
+                _agl += _b.get("levels") or [_b.get("level")]
+check(len(_tip) == 1 and "xd_greevil_beaten" in _tip[0].get("requires", []) and "orre_part2" not in _tip[0].get("requires", [])
+      and _f1 is False and _f2 is True and _agl and 45 <= min(_agl) and max(_agl) <= 55 and len(_agl) > 300,
+      f"AG: Colosseum's after-game opens after Greevil - Nett's tip and Fein wait for him; {len(_agl)} Pokemon at Lv "
+      f"{min(_agl) if _agl else '?'}-{max(_agl) if _agl else '?'} (Part 2 tops at 48, the Elite Four 54-60)")
+
+# ---- Under Water (12-14): the fan game's map 29 under Safari Area 6's deep pool - surf onto it, Dive, the seabed's five
+#      hidden Rare Candies (once), Surface back up; nothing wild down there; the fan's ball-form Electrode left out
+from src.world import orre_safari as _osu
+_uw = {}
+_b0u = dict(story.badges)
+story.badges = dict(story.badges, ORRE=["PHENAC", "PYRITE", "AGATE", "SNAGEM", "GATEON", "KEY_LAIR", "REALGAM", "CITADARK"])
+story.story_flags["surf_lent_" + _osu.ZONE] = True   # (Area 3's fisherman's Wailmer)
+story.story_flags.pop("orre_safari_seabed_candies", None)
+_rc0 = story.inventory.get("RARE_CANDY", 0)
+_lead = next(p_ for p_ in story.player_team if p_)
+_mv0u = list(_lead.moves)
+_lead.moves = ["SURF", "DIVE"]
+g.dungeon_routes = True
+g.walk_towns = True
+g.arrive_floor = (_osu.ZONE, 0, [25, 2])
+story.current_area_key, story.last_area_key = _osu.ZONE, "ORRE_SAFARI_GATE"
+du = _PS(g); g.change_state(du); frames(du, 3)
+_til1(lambda s: s is du and not du.dialogue_box.visible, 80)
+
+
+def _goU(dx, dy, n=40):
+    du.anim = 0
+    du.step(dx, dy)
+    for _ in range(n):
+        frames(du)
+        if not getattr(du, "anim", 0) and not du.dialogue_box.visible:
+            break
+    _til1(lambda s: s is du and not du.dialogue_box.visible, 60)
+
+
+_UWT = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))["ORRE_SAFARI_ZONE"]
+_lk = (_UWT["floors"][18].get("dive_links") or [{}])[0]
+_up, _dn = tuple(_lk.get("up", [0, 0])[:2]), tuple(_lk.get("down", [0, 0])[:2])
+_uw["Under Water is floor 21"] = _UWT["floor_names"][21] == "Under Water" and _UWT["floors"][18].get("dive") == 21 \
+    and _UWT["floors"][21].get("surface") == 18
+du.run.jump_floor(18, (_up[0], _up[1] - 1)); du._scene_key = None; du.walk_goal = du.sliding = None; frames(du, 2)
+_goU(0, 1)
+_uw["surf onto the deep pool"] = tuple(du.run.player) == _up
+_lbl = (du._act_here() or ("",))[0]
+_uw["DIVE offered"] = _lbl == "DIVE"
+du.dive_here(); frames(du, 30)
+_uw["dived to the seabed"] = du.run.index == 21 and tuple(du.run.player) == _dn
+_uw["nothing wild"] = not [m for m in du.run.floor.movers if m.kind == "wild"]
+_uw["no Electrode"] = not [m for m in du.run.floor.movers if "ELECTRODE" in str(getattr(m, "payload", "")).upper()]
+_cand = next((m for m in du.run.floor.movers if isinstance(m.payload, dict) and m.payload.get("text") == "SEABED CANDIES"), None)
+if _cand is not None:
+    du._use_figure(_cand)
+    _til1(lambda s: s is du and not du.dialogue_box.visible, 200)
+_uw["five Rare Candies"] = story.inventory.get("RARE_CANDY", 0) == _rc0 + 5
+if _cand is not None and _cand in du.run.floor.movers:
+    du._use_figure(_cand)
+    _til1(lambda s: s is du and not du.dialogue_box.visible, 200)
+_uw["once only"] = story.inventory.get("RARE_CANDY", 0) == _rc0 + 5
+du.run.player = _dn
+du.surface_here(); frames(du, 10)
+_uw["surfaced in the pool"] = du.run.index == 18 and tuple(du.run.player) == _up
+_lead.moves = _mv0u
+story.badges = _b0u
+check(all(_uw.values()), f"Under Water: dive from Area 6's deep pool, five Rare Candies once, surface again {_uw}")
+
 g.walk_towns = False
 print(f"##### {fails} failures")
