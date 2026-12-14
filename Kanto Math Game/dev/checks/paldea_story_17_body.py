@@ -124,7 +124,12 @@ for _ in range(12):   # (F12 12-14, as in Scarlet: then back to your dorm room)
     settle(150)
     if flags.get("pd_nemona_dorm") and not _busy(g.current_state):
         break
-check(flags.get("pd_nemona_dorm") and (getattr(g, "walk_town_room", None) or (None, None))[1] == "dorm" and "dorm" in heard().lower(),
+for _ in range(8):   # (then Nemona at your door: the dorm's own scene)
+    settle(150)
+    if flags.get("pd_nemona_dorm_talk") and not _busy(g.current_state):
+        break
+check(flags.get("pd_nemona_dorm") and (getattr(g, "walk_town_room", None) or (None, None))[1] == "dorm"
+      and flags.get("pd_nemona_dorm_talk") and "rivals for real" in heard().lower() and "flop onto the bed" in heard().lower(),
       f"after Nemona's battle: back to your dorm room {getattr(g, 'walk_town_room', None)} {said[-1:]}")
 shot("p43_champion")
 lap("the Champion")

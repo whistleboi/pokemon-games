@@ -2057,8 +2057,8 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
     # (F12 12-14, as in Scarlet - IGN's Victory Road and Starfall Street ends: back to your dorm room after Nemona's battle,
     #  and after Team Star's bosses are reunited, where the Director's call comes)
     "paldea_nemona_dorm": {"flag": "pd_nemona_dorm", "heal": True,
-                           "lines": ["(You and Nemona walk back up to the Academy together, talking about every turn of the battle...)",
-                                     "(Back in your dorm room, you flop onto the bed. Victory Road is done - you're a Champion!)"],
+                           "lines": ["(You and Nemona walk back up to the Academy together, talking about every turn of the battle...)"],
+                           # (then she says her piece at your dorm room's door: the dorm's own scene, F12 12-14)
                            "travel": "PALDEA_ACADEMY", "land": ["dorm", 5, 6]},
     "paldea_star_dorm": {"flag": "pd_star_dorm", "also_flags": ["pd_star_gather"], "heal": True,   # (the gather scene's own flag: the
                          #  travel leaves the schoolyard before that scene can set it)

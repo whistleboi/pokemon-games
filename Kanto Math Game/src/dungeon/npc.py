@@ -326,6 +326,8 @@ class Scenes:
     is you: you walk that way a step at a time ("face": the way you look after; "lines": said when you get there).
     A cast member {"person": an option's text}: someone already standing on the map ("path" moves them, straight over
     anything; "gone": true, gone afterwards for this visit); the scene goes on without them if they aren't there.
+    A cast member's "set_flag": that story flag is set as soon as their lines are said, or for a "you" step as it starts (the
+    map's bars and picture follow at once).
     A scene's own "shake": the screen shakes as it starts. A cast member's "cry": a species number, its cry as they set off.
     A cast scene's "run": an option's text - that person's own option runs when the cast is done (a battle).
     Any cast member's "picture": the map is drawn with that picture (a name in oi_ground / oi_top) from then till the scene
@@ -512,6 +514,8 @@ class Scenes:
             h.npc_picture(spec["picture"])
         if ph == "spawn" and "you" in spec and spec.get("shake") and hasattr(h, "shake"):
             h.shake(spec["shake"] if isinstance(spec["shake"], int) and spec["shake"] > 1 else 700)
+        if ph == "spawn" and "you" in spec and spec.get("set_flag") and hasattr(h, "npc_flag"):   # (and a flag as it starts: the
+            h.npc_flag(spec["set_flag"])   #  ground shakes and the monument is rubble at once - Loyalty Plaza, F12 12-14)
         if ph == "spawn" and "you" in spec:   # (you walk: to your seat, to a door; a step at a time)
             st["you"], st["you_t"], st["phase"] = self.straight(me, spec["you"]), 0, "you"
             return False
@@ -610,6 +614,8 @@ class Scenes:
             def said():
                 if spec.get("heal"):
                     h.npc_heal()
+                if spec.get("set_flag"):   # (a story flag the moment their part is said, mid-scene: what stands on the map changes
+                    h.npc_flag(spec["set_flag"])   #  at once - Loyalty Plaza's monument to rubble in its pillar of light, F12 12-14)
                 ev = spec.get("event") if isinstance(spec.get("event"), dict) else str(spec.get("then") or "")
                 if isinstance(ev, dict) or ev.startswith("event:"):   # (a story event: a key, or one written out: a gift)
                     st["phase"], st["ev"] = "event", ev   # (on the next frame: not from inside the closing of the lines just said)

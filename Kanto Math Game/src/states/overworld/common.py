@@ -1420,7 +1420,8 @@ def _run_story_event(state, key, check, show):
                 return
             if to in lands:
                 to, _land = lands[to]
-                game.arrive_floor = (to, int(_land[0]), [int(_land[1]), int(_land[2])])
+                game.arrive_floor = (to, _land[0] if isinstance(_land[0], str) else int(_land[0]), [int(_land[1]), int(_land[2])])   # (or a
+                #  room by its name: Area Zero's warp panels, station to station, F12 12-14)
             game.change_state(AreaTransitionState(game, to))
         _say_then(state, lines, lambda: game.change_state(PickListState(game, state, ev.get("ask") or "WHERE TO?", can, go)))
         return
