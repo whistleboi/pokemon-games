@@ -266,4 +266,34 @@ w = list(said)
 check(any(("POKEMON TODAY" in s or "NAME RATER" in s or "FAN CLUB" in s or "BRAVO" in s or "DEWFORD" in s or "HIT PARADE" in s or "MASTERS" in s) for s in w),
       f"...in your house: press the TV and the show is on ({w[:1]})")
 
+print("g) Hoopa: out of its ring on the Mirage Islands, once every other Mirage legend is caught")
+from src.world import soaring as _so
+_mi = MAPS["HOENN_MIRAGE_ISLANDS"]
+_opt = next(o for o in DATA["HOENN_MIRAGE_ISLANDS"]["route_menu"] if o.get("text") == "SEEK HOOPA")
+check(_mi["art"][2][12] == "N" and _mi["people"][0] == "SEEK HOOPA" and _mi["ring"] == [12, 3]
+      and _opt["boss"]["id"] == 720 and _opt["boss"]["level"] == 50,
+      f"...behind the ring at the back (12,2; ring {_mi['ring']}), Lv {_opt['boss']['level']}")
+_all = [f for ls in _so.LEGENDS.values() for f in ls]
+for f in _all + [_so.HOOPA]:
+    story.story_flags.pop(f, None)
+_so.on_landing(story, "HOENN_MIRAGE_ISLANDS")
+check(not story.story_flags.get("mirage_here_mirage_hoopa"), "...not while any Mirage legend is still out there")
+for f in _all:
+    story.story_flags[f] = True
+_line = _so.on_landing(story, "HOENN_MIRAGE_ISLANDS")
+check(story.story_flags.get("mirage_here_mirage_hoopa") and "ring" in _line, f"...all of them caught: Hoopa is there ({_line.strip()})")
+st = route("HOENN_MIRAGE_ISLANDS", "HOENN_SOARING_IN_THE_SKY")
+_here = {i.get("text") for i in getattr(st, "placed", [])}
+check("SEEK HOOPA" in _here and not any(t.startswith("SEEK ") and t != "SEEK HOOPA" for t in _here if t), f"...it stands at the ring ({sorted(t for t in _here if t and t.startswith('SEEK'))})")
+st.run.floor.seen = {(x, y) for x in range(st.run.floor.w) for y in range(st.run.floor.h)}
+st.run.player = (12, 5)
+for _ in range(3):
+    frames(1)
+shot("side_g_hoopa")
+story.story_flags[_so.HOOPA] = True
+_so.on_landing(story, "HOENN_MIRAGE_ISLANDS")
+check(not story.story_flags.get("mirage_here_mirage_hoopa"), "...caught: gone for good")
+for f in _all + [_so.HOOPA]:
+    story.story_flags.pop(f, None)
+
 print(f"\n##### {fails} failures")
