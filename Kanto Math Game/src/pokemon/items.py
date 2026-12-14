@@ -765,6 +765,8 @@ OTHER_TEXT = {
     "SPORTY_CAP": "The cap given to the first winner of the Academy Ace Tournament. Wear it with pride!",
     "TEAL_STYLE_CARD": "Kitakami's festival clothes, from Kieran and Carmine's grandma. Proof you're the village's guest.",
     "INDIGO_STYLE_CARD": "Blueberry Academy's uniform and student card, from Director Cyrano.",
+    "SCARLET_BOOK": "A record of an expedition into the Great Crater of Paldea. A name is scrawled on it in a child's hand.",
+    "VIOLET_BOOK": "A record of an expedition into the Great Crater of Paldea. A name is scrawled on it in a child's hand.",
     "ZYGARDE_CELL": "A Cell of Zygarde. Collect them in the Zygarde Cube to put Zygarde together.",
     "ZYGARDE_CUBE": "A case that stores Zygarde Cells and Cores, and teaches Zygarde new moves.",
     "UP_GRADE": "A clear little device. Give it to Porygon and it evolves into Porygon2.",

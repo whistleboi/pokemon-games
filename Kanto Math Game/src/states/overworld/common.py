@@ -592,6 +592,8 @@ def _run_story_event(state, key, check, show):
         story.money -= cost
         lines.append(f"{getattr(game, 'player_name', 'You')} paid ${cost}.")
     if ev.get("battle"):
+        for item, qty in (ev.get("take_item") or {}).items():   # (handed over before the fight: Paldea's book on the Zero Lab's
+            story.inventory[item] = max(0, story.inventory.get(item, 0) - qty)   #  pedestal, F12 12-14; it stays there if you lose)
         from src.world import col_post   # ("if_snagged": the team without the Shadow once it's snagged - Colosseum's second chance)
         t_info = dict(col_post.second_chance(game, ev["battle"]), _intro_lines=lines or None)
         if ev.get("quiz") and not story.story_flags.get(ev.get("quiz_flag") or "quiz_done"):   # (questions first, then the battle:

@@ -2052,8 +2052,19 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
         "tera_choice": {"906": [None, None, None, None, None, "WATER"], "909": [None, None, None, None, None, "GRASS"], "912": [None, None, None, None, None, "FIRE"]},
         "is_boss_battle": True, "rewards": {"balls": 10},
         "dialogue": {"player_won": ["Nemona: That was... the best battle of my whole life. You're amazing!",
-                                    "Nemona: We're real rivals now. Let's head back to the dorms - I'm wiped out!"],
+                                    "Nemona: We're real rivals now. Let's head back to the Academy - I'm wiped out!"],
                      "player_lost": ["Nemona: Ha! But that was close. Rematch - right now? Heal up first!"]}}},
+    # (F12 12-14, as in Scarlet - IGN's Victory Road and Starfall Street ends: back to your dorm room after Nemona's battle,
+    #  and after Team Star's bosses are reunited, where the Director's call comes)
+    "paldea_nemona_dorm": {"flag": "pd_nemona_dorm", "heal": True,
+                           "lines": ["(You and Nemona walk back up to the Academy together, talking about every turn of the battle...)",
+                                     "(Back in your dorm room, you flop onto the bed. Victory Road is done - you're a Champion!)"],
+                           "travel": "PALDEA_ACADEMY", "land": ["dorm", 5, 6]},
+    "paldea_star_dorm": {"flag": "pd_star_dorm", "also_flags": ["pd_star_gather"], "heal": True,   # (the gather scene's own flag: the
+                         #  travel leaves the schoolyard before that scene can set it)
+                         "lines": ["(Back in your dorm room. Team Star are together again - you can still hear them laughing outside.)",
+                                   "(Ding-dong! \"Would {player_name} please come to the Director's Office? Thank you.\")"],
+                         "travel": "PALDEA_ACADEMY", "land": ["dorm", 5, 6]},
     "paldea_arven_lab": {"flag": "path_of_legends_complete", "heal": True,   # (the lighthouse lab: his parent's message, then the battle)
                          "lines": ["Arven: Thanks for coming. This lighthouse was my hideout when I was little."],
                          "scene": "flashback", "title": "Memories... Arven",   # (F12 12-13: his memory, then the battle)
@@ -2151,12 +2162,14 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
                           "lines": ["You pressed the button. The second lock opened.",
                                     "Arven: ...This is the Scarlet Book. The one from my childhood. Professor Sada's notes are in it.",
                                     "Arven: Ancient Pokemon, brought here from the past. Here - you should carry it.",
-                                    "Professor: Station No. 3 is to the east, near the cloud layer."]},
+                                    "Professor: Station No. 3 is to the east, near the cloud layer."],
+                          "gift_item": {"SCARLET_BOOK": 1}},   # (F12 12-14: the book in the Bag, as in Scarlet - Bulbapedia's Scarlet Book)
     "paldea_zero_lock2_v": {"flag": "pd_zero_lock2",   # (Violet: the Violet Book)
                             "lines": ["You pressed the button. The second lock opened.",
                                       "Arven: ...This is the Violet Book. The one from my childhood. Professor Turo's notes are in it.",
                                       "Arven: Future Pokemon, brought here from what's to come. Here - you should carry it.",
-                                      "Professor: Station No. 3 is to the east, near the cloud layer."]},
+                                      "Professor: Station No. 3 is to the east, near the cloud layer."],
+                            "gift_item": {"VIOLET_BOOK": 1}},
     "paldea_zero_greattusk": {"flag": "pd_zero_st3_mon", "heal": True, "battle": {   # (outside Research Station No. 3)
         "name": "Great Tusk", "class": "POKEMON", "sprite": "mon:984", "team": [984], "levels": [62], "rewards": {"balls": 2},
         "is_boss_battle": True, "no_catch": True,
@@ -2193,6 +2206,7 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
                                       "Professor: The time machine below must be shut down, or Paldea will be overrun by Paradox Pokemon.",
                                       "Professor: Bring the book Arven gave you. Take the lift down - I'll meet you there."]},
     "paldea_ai_sada": {"flag": "pd_ai_sada", "heal": True,   # (the time machine room: the book on the pedestal, then the battle)
+                       "take_item": {"SCARLET_BOOK": 1},   # (F12 12-14: the book goes into the machine)
                        "lines": ["You placed the Scarlet Book on the pedestal. The machine began to shut down -",
                                  "Professor: ...Warning. Protection protocol engaged. I must defend the machine. I'm sorry.",
                                  "Professor: Please - defeat me."], "battle": {
@@ -2202,6 +2216,7 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
                                     "PARADISE PROTECTION PROTOCOL ACTIVATED. All Poke Balls not registered to the Professor are locked."],
                      "player_lost": ["Professor: Please... try again. You have to stop me."]}}},
     "paldea_ai_turo": {"flag": "pd_ai_sada", "heal": True,   # (Violet: AI Turo, the future Paradox team - Bulbapedia's Zero Lab)
+                       "take_item": {"VIOLET_BOOK": 1},
                        "lines": ["You placed the Violet Book on the pedestal. The machine began to shut down -",
                                  "Professor: ...Warning. Protection protocol engaged. I must defend the machine. I'm sorry.",
                                  "Professor: Please - defeat me."], "battle": {
@@ -2355,8 +2370,8 @@ EVENTS.update({   # (D1-D, paldea-2 12-09: The Teal Mask to its end. Teams from 
     "kitakami_kieran_3_strong": {"flag": "pd_kt_kieran3", "heal": True, "battle": {"name": "Kieran", "class": "PKMN_TRAINER", "sprite": "kieran.png", "team": [193, 162, 62, 1011], "levels": [64, 64, 66, 67], "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": ["Kieran: ...I lost again. Fine. Keep your secrets."], "player_lost": ["Kieran: See? I can win too."]}}},
     "kitakami_milotic": {'flag': 'pd_kt_milotic', 'heal': True, 'battle': {'name': 'Milotic', 'class': 'POKEMON', 'sprite': 'mon:350', 'team': [350], 'levels': [30], 'rewards': {'balls': 3}, 'is_boss_battle': True, 'no_catch': True, 'dialogue': {'player_won': ['Milotic sank back into the Crystal Pool.', 'Carmine: Whew! ...Look - a Crystal Cluster, right there in the shallows!'], 'player_lost': ["Carmine: That Milotic's no joke. Heal up and let's try again."]}, 'battle_options': {'double': True, 'partner': {'name': 'Carmine', 'class': 'PKMN_TRAINER', 'sprite': 'carmine.png', 'team': [262, 877, 542, 38, 1013], 'levels': [33, 33, 34, 34, 35]}}}},
     "kitakami_milotic_strong": {'flag': 'pd_kt_milotic', 'heal': True, 'battle': {'name': 'Milotic', 'class': 'POKEMON', 'sprite': 'mon:350', 'team': [350], 'levels': [73], 'rewards': {'balls': 3}, 'is_boss_battle': True, 'no_catch': True, 'dialogue': {'player_won': ['Milotic sank back into the Crystal Pool.', 'Carmine: Whew! ...Look - a Crystal Cluster, right there in the shallows!'], 'player_lost': ["Carmine: That Milotic's no joke. Heal up and let's try again."]}, 'battle_options': {'double': True, 'partner': {'name': 'Carmine', 'class': 'PKMN_TRAINER', 'sprite': 'carmine.png', 'team': [262, 877, 542, 38, 1013], 'levels': [70, 71, 72, 72, 74]}}}},
-    "kitakami_kieran_4": {"flag": "pd_kt_kieran4", "heal": True, "battle": {"name": "Kieran", "class": "PKMN_TRAINER", "sprite": "kieran.png", "team": [193, 207, 845, 1011, 61], "levels": [26, 25, 25, 26, 28], "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": ["Kieran: ...Why? Why is it always you?", "(Kieran drops the mask and runs. Behind the plaza, the statues of the Loyal Three crack open...)", "(Okidogi, Munkidori and Fezandipiti - alive! They smash their own shrine and race off towards Kitakami Hall.)"], "player_lost": ["Kieran: The mask stays with me."]}}},
-    "kitakami_kieran_4_strong": {"flag": "pd_kt_kieran4", "heal": True, "battle": {"name": "Kieran", "class": "PKMN_TRAINER", "sprite": "kieran.png", "team": [469, 207, 845, 1011, 62], "levels": [68, 66, 65, 69, 71], "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": ["Kieran: ...Why? Why is it always you?", "(Kieran drops the mask and runs. Behind the plaza, the statues of the Loyal Three crack open...)", "(Okidogi, Munkidori and Fezandipiti - alive! They smash their own shrine and race off towards Kitakami Hall.)"], "player_lost": ["Kieran: The mask stays with me."]}}},
+    "kitakami_kieran_4": {"flag": "pd_kt_kieran4", "heal": True, "battle": {"name": "Kieran", "class": "PKMN_TRAINER", "sprite": "kieran.png", "team": [193, 207, 845, 1011, 61], "levels": [26, 25, 25, 26, 28], "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": ["Kieran: ...Why? Why is it always you?", "(Kieran slams his fist into the monument's stone fencepost. A faint purple mist seeps out of it...)"], "player_lost": ["Kieran: The mask stays with me."]}}},
+    "kitakami_kieran_4_strong": {"flag": "pd_kt_kieran4", "heal": True, "battle": {"name": "Kieran", "class": "PKMN_TRAINER", "sprite": "kieran.png", "team": [469, 207, 845, 1011, 62], "levels": [68, 66, 65, 69, 71], "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": ["Kieran: ...Why? Why is it always you?", "(Kieran slams his fist into the monument's stone fencepost. A faint purple mist seeps out of it...)"], "player_lost": ["Kieran: The mask stays with me."]}}},
     "kitakami_munkidori_1": {"flag": "pd_kt_munki1", "heal": True, "battle": {"name": "Munkidori", "class": "POKEMON", "sprite": "mon:1015", "team": [1015], "levels": [30], "rewards": {"balls": 3}, "is_boss_battle": True, "no_catch": True, "dialogue": {"player_won": ["Munkidori fell back. Carmine and Kieran run up - and the Loyal Three scatter!", "(Ogerpon peeks out of the den... and follows you, nervously, all the way down to Mossui Town.)"], "player_lost": ["Munkidori's still standing. Heal up and get back to the den!"]}}},
     "kitakami_munkidori_1_strong": {"flag": "pd_kt_munki1", "heal": True, "battle": {"name": "Munkidori", "class": "POKEMON", "sprite": "mon:1015", "team": [1015], "levels": [70], "rewards": {"balls": 3}, "is_boss_battle": True, "no_catch": True, "dialogue": {"player_won": ["Munkidori fell back. Carmine and Kieran run up - and the Loyal Three scatter!", "(Ogerpon peeks out of the den... and follows you, nervously, all the way down to Mossui Town.)"], "player_lost": ["Munkidori's still standing. Heal up and get back to the den!"]}}},
     "kitakami_okidogi": {'flag': 'pd_kt_okidogi', 'heal': True, 'battle': {'name': 'Okidogi', 'class': 'POKEMON', 'sprite': 'mon:1014', 'team': [1014], 'levels': [35], 'rewards': {'balls': 3}, 'is_boss_battle': True, 'no_catch': True, 'dialogue': {'player_won': ['Okidogi shrank back down and fled! It dropped the Cornerstone Mask. Carmine picks it up, to keep it safe at the house for now.'], 'player_lost': ['The huge Okidogi is too strong... Heal up and try again.']}, 'titan': 2, 'totem': {'aura': {'DEF': 2}}, 'battle_options': {'double': True, 'partner': {'name': 'Carmine', 'class': 'PKMN_TRAINER', 'sprite': 'carmine.png', 'team': [262, 877, 542, 38, 1013], 'levels': [33, 33, 34, 34, 35]}}}},
