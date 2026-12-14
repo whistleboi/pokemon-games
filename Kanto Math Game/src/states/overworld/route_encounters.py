@@ -387,6 +387,8 @@ class RouteEncounters:
             if key == "GREAT_MARSH" and area_data is self.area_data:   # (the area's Pokemon of the day: src/world/great_marsh.py, Sinnoh G3 12-13)
                 from src.world import great_marsh as _gm
                 pool = _gm.adjust(self.game, pool, key, (self._zone() or {}).get("key"))
+            if key == "JOHTO_SAFARI_ZONE" and area_data is self.area_data:   # (the area's objects and days: src/world/johto_safari.py, 12-14)
+                pool = __import__("src.world.johto_safari", fromlist=["pool"]).pool(self.game, "grass") or pool
         return seasons.adjust_pool(self.game, pool, key)
 
     def _base_wild_pool(self, area_data):
@@ -849,7 +851,7 @@ class RouteEncounters:
         if problem:
             (self.say if hasattr(self, "say") else self.show_dialogue)(problem, lambda: None)
             return
-        if frontier.RULE_OF.get(fac, fac) == "factory" and not getattr(self, "_factory_asked", False):   # (the Factory's rentals:
+        if frontier.RULE_OF.get(fac, fac) in ("factory", "hall", "castle", "arcade", "stower") and not getattr(self, "_factory_asked", False):   # (the Factory's rentals:
             from src.world import frontier_rules                                                          #  chosen, or one swapped)
             def _on():
                 self._factory_asked = True
@@ -866,7 +868,8 @@ class RouteEncounters:
             room = lambda: frontier_rules.pike_counter(self, self.game, fac, fight, lambda mon: frontier_rules.pike_wild_battle(self, fac, mon))
             intro = frontier.intro_lines(self.game, fac)
             return say(intro, room) if intro else room()
-        frontier.heal(self.game)
+        if frontier.RULE_OF.get(fac, fac) != "castle":   # (the Battle Castle heals only for Castle Points)
+            frontier.heal(self.game)
         info = frontier.next_trainer(self.game, fac)
 
         def go():

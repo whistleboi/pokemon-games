@@ -98,7 +98,7 @@ items	50	2026-12-13
 items_pp	83	2026-11-24
 johto_alph	26	2026-11-24
 johto_canon	316	2026-12-14
-johto_events	158	2026-12-14
+johto_events	210	2026-12-14
 johto_gates	62	2026-11-24
 johto_live3d	139	2026-12-14
 johto_live3d_depth	7	2026-12-01
@@ -189,7 +189,7 @@ orre_b8d	32	2026-11-24
 orre_canon	3	2026-11-29
 orre_floors	29	2026-12-14
 orre_gates	460	2026-12-14
-orre_maps	157	2026-12-14
+orre_maps	160	2026-12-14
 orre_pilot	48	2026-11-24
 orre_r6	22	2026-11-29
 orre_recheck	125	2026-12-13
@@ -347,8 +347,9 @@ paldea_bosses	56	2026-12-12
 paldea_ways	32	2026-12-12
 paldea_rides	41	2026-12-12
 paldea_snacks	21	2026-12-12
-sinnoh_gaps	76	2026-12-14
-sinnoh_gaps_b	31	2026-12-14
+sinnoh_gaps	80	2026-12-14
+sinnoh_gaps_b	38	2026-12-14
+sinnoh_gaps_c	54	2026-12-14
 unova_b12d	45	2026-12-13
 unova_b12e	88	2026-12-13
 unova_b12f	10	2026-12-14

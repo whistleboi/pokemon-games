@@ -64,6 +64,7 @@ for _a in ("THE_UNDER", "SNAGEM_HIDEOUT", "SHADOW_PKMN_LAB", "DEEP_COLOSSEUM", "
                 F[_sc["flag"]] = True
 F["cleared_the_under"] = True
 F["orre_part2"] = True   # (story rework 11-24, Q8: Colosseum's after-game opens in Part 2, not after the title)
+F["xd_greevil_beaten"] = True   # (12-14 Jordan: steady climb - the after-game chain opens after Greevil, Lv 48-55)
 story.badges = {"ORRE": ["PHENAC", "PYRITE", "AGATE", "SNAGEM"]}
 story.inventory = {"SNAG_MACHINE": 1, "POKE_BALL": 99}
 SP = g.loader.area_data["STORY_PROGRESSION"]

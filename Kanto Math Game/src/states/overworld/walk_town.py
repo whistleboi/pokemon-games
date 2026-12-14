@@ -340,6 +340,10 @@ class WalkTownState(TownWalkUps, CityState):
         wade = {tuple(t) for t in m.get("wade", [])}   # and Mikan Gyms' pools too); "surf": false walks it. "wade": water tiles walked anyway, Tangelo's to Lapras)
         self.rows = ["".join("D" if (x, y) in doors else "$" if c == "$" else "/" if c == "/" and m.get("rock_climb") else "o" if c in deep and (x, y) not in wade else "2" if c == "2" else ("." if c in art.OPEN and (not m.get("walk_on") or c in m["walk_on"]) else "#") for x, c in enumerate(row))
                      for y, row in enumerate(grid)]
+        _soil = {(int(t[0]), int(t[1])) for t in (m.get("berry_soil") or [])}
+        if _soil:   # (a town's soft soil: plain ground in the flat picture, the soil and its plant drawn over it - _draw_town_soil;
+            grid = ["".join("." if (x, y) in _soil else c for x, c in enumerate(row)) for y, row in enumerate(grid)]   # still in
+            self.grid = grid                                                                                       # the way: rows)
         self.locked = dict(m.get("locked", {}))  # (a shut door's own words: the Radio Tower with no power)
         # a warp pad (tile 1 with the map's "links" {"x,y": [floor, x, y]}, as on the routes): step on it and you stand on its far pad
         self.links = {tuple(int(v) for v in k.split(",")): (to[1], to[2]) for k, to in (m.get("links") or {}).items()}
@@ -746,6 +750,38 @@ class WalkTownState(TownWalkUps, CityState):
             return False
         x, y = self.player
         return not (0 <= y < self.h and 0 <= x < self.w and self.rows[y][x] == "o")
+
+    def _town_soil_imgs(self):
+        """[((x, y), soil picture or None, plant picture or None)] for this town's soft soil (outdoors only): the routes' pictures
+        (dungeon._berry_img - dry or damp soil, the plant at its stage)."""
+        if getattr(self, "room", None) or not getattr(self, "town_map", None) or not self.town_map.get("berry_soil"):
+            return []
+        from src.world import berries
+        story, out = self.game.story_manager, []
+        for x, y, first in self.town_map["berry_soil"]:
+            rec = berries.record(story, self.area_key, (int(x), int(y)), first)
+            _soil, plant = dn.DungeonState._berry_img(self, rec, berries.stage(rec))
+            if _soil is None:   # (dry: the routes' maps draw their own, a town's flat picture doesn't)
+                cache = self.__dict__.setdefault("_berry_imgs", {})
+                if "_dry" not in cache:
+                    try:
+                        cache["_dry"] = pygame.image.load(os.path.join(self.game.assets.assets_dir, "graphics", "dungeon", "berries", "_dry.png")).convert_alpha()
+                    except (pygame.error, FileNotFoundError):
+                        cache["_dry"] = None
+                _soil = cache["_dry"]
+            out.append(((int(x), int(y)), _soil, plant))
+        return out
+
+    def _draw_town_soil(self, screen, at):
+        """The flat view's soft soil: the soil (dry, or damp once watered) and the plant at its stage, as on the routes."""
+        for t, soil, plant in self._town_soil_imgs():
+            r = at(t)
+            if soil is not None:
+                screen.blit(pygame.transform.scale(soil, (r.w, r.h)), r)
+            if plant is not None:
+                k = r.w / plant.get_width()
+                p2 = pygame.transform.scale(plant, (r.w, int(plant.get_height() * k)))
+                screen.blit(p2, p2.get_rect(midbottom=(r.centerx, r.bottom - 2)))
 
     def _town_soil(self, t):
         """A town's own soft soil (town map "berry_soil" [[x, y, first Berry]...], outdoors only; Platinum's patches in
@@ -2789,6 +2825,7 @@ class WalkTownState(TownWalkUps, CityState):
 
         if getattr(self, "thin_ice", None):
             self._draw_ice(screen, at)
+        self._draw_town_soil(screen, at)
         if getattr(self, "gardens", None):
             from src.world import number_garden as _garden
             _garden.draw(self, screen, at, fonts)
@@ -3257,6 +3294,11 @@ class WalkTownState(TownWalkUps, CityState):
                 mfx, mfy = mfx + pose[0], mfy + pose[1]
         put(me, mfx, mfy)
         __import__("src.world.scenery", fromlist=["live_sprites"]).live_sprites(self, sprites, h, sc, cam)   # (leaves flying up from the grass, 12-14)
+        for (_bx, _by), _soil_img, _plant in self._town_soil_imgs():   # (a town's Berry plants on Platinum's own soil)
+            if _plant is not None:   # (its height: the open ground beside it - a patch is in the way, so it has no road height of its own)
+                _nb = next(((a, b) for a, b in ((_bx, _by + 1), (_bx, _by - 1), (_bx - 1, _by), (_bx + 1, _by))
+                            if 0 <= b < self.h and 0 <= a < self.w and self.rows[b][a] != "#"), (_bx, _by))
+                sprites.append((_plant, (_bx + 0.5, h(*_nb), sc.wz(_bx, _by) + 0.5), dn.live_height(_plant, LIVE_SPRITE)))
         if lead and self.partner != self.player:
             k = 1 - self.anim / STEP if self.anim > 0 else 1
             if getattr(self, "_air", None):   # (in the air on Paldea's ride)

@@ -29,6 +29,12 @@ class SuperContestHallState(GameState):
         self.category = None
         self.pending_lines = self._welcome_lines() if result is None else result
 
+    def _outfit(self):
+        """Platinum: Johanna gives a dress or a tuxedo before your first contest (by who you play)."""
+        from src.world.unova_story import FEMALE
+        self.story.story_flags["sc_outfit"] = True
+        return "dress" if str(getattr(self.game, "player_character", "")).lower() in FEMALE else "tuxedo"
+
     def _welcome_lines(self):
         flags = self.story.story_flags
         if not flags.get("sc_welcome"):
@@ -39,6 +45,7 @@ class SuperContestHallState(GameState):
                     "You put the Glitter Powder in the Fashion Case!" if got and acc.has_case(self.story)
                     else "You got a Glitter Powder! (A Fashion Case from Jubilife TV will hold it.)",
                     "Johanna: Welcome to the Super Contest!",
+                    f"Johanna: Every Coordinator dresses up for the stage. Here, a {self._outfit()} - it's yours!",
                     "Johanna: First the Visual round - condition and dress-up. Then the Acting round.",
                     "In Acting, pick a move and a Judge. A move that suits the contest raises that Judge's Voltage.",
                     "Fill the fifth star for a big bonus! And a Judge nobody else picked gives more hearts.",
@@ -150,6 +157,7 @@ class SuperContestState(GameState):
         self.phase = "INTRO"
         self.player = sc.Entry(game.player_name or "YOU", mon, moves, sc.condition_score(mon, category), True)
         rivals = sc.make_rivals(game, category, rank, rng)
+        self.guests = sc.add_guests(game, category, rank, rivals, rng)
         self.contest = sc.Contest(category, rank, [self.player] + rivals, rng)
         self.icons = {}
         for e in self.contest.entries:
@@ -169,6 +177,9 @@ class SuperContestState(GameState):
         lines = [f"The {self.rank.title()} Rank {self.category.title()} Super Contest begins!"]
         for e in self.contest.entries:
             lines.append(f"{'And you' if e.is_player else e.name}: {e.mon_name()}!")
+        if self.guests:
+            lines.append("Special guest" + ("s" if len(self.guests) > 1 else "") + " today: "
+                         + " and ".join(f"{e.name} with {e.mon.nickname}" for e in self.guests) + "!")
         lines.append(f"Visual round! The dress-up theme is... The {self.contest.theme}!")
         if acc.has_case(self.story) and acc.owned(self.story):
             lines.append(f"Dress up your Pokemon with up to {sc.slots(self.rank)} Accessories!")
@@ -222,8 +233,91 @@ class SuperContestState(GameState):
         lines = [f"The Judges look over each Pokemon's {self.category.title()} condition and outfit."]
         for e in sorted(self.contest.entries, key=lambda e: e.visual):
             lines.append(f"{e.mon_name()}: condition {'♥' * e.red or '-'}, outfit {'♥' * e.pink or '-'}")
-        lines.append("Now the Acting round! Four performances each.")
-        self.say(lines, self.next_turn)
+        lines += ["Now the Dance round! Each Pokemon leads two measures, and the others copy its steps.",
+                  "Tap JUMP, FRONT, LEFT and RIGHT on the beat (or the arrow keys and Space)."]
+        self.say(lines, self.start_dance)
+
+    # -- the Dance round (G8-3) -----------------------------------------
+    def start_dance(self):
+        self.dance_order = sc.dance_order(self.contest)
+        self.measure, self.dance_ok, self.moving, self.measure_got = 0, True, {}, {}
+        self.next_measure()
+
+    def next_measure(self):
+        self._clear_buttons()
+        self.phase = "DANCE_NEXT"
+        if self.measure >= len(self.dance_order):
+            mine = self.player.dance
+            top = sc.dance_steps(self.rank) * 2 * len(self.dance_order)
+            lines = [f"The Dance round is over! {self.player.mon_name()} scored {mine} of {top}."]
+            for e in sorted(self.contest.entries, key=lambda e: -e.dance):
+                if not e.is_player:
+                    lines.append(f"{e.name}'s {e.mon_name()}: {e.dance}")
+            lines.append("Now the Acting round! Four performances each.")
+            self.say(lines, self.next_turn)
+            return
+        self.lead = self.dance_order[self.measure]
+        first = self.measure == 0 or self.dance_order[self.measure - 1] is not self.lead
+        if first and self.lead.is_player:
+            self.say([f"Your turn to lead! {self.player.mon_name()} sets the steps - up to {sc.dance_steps(self.rank)} "
+                      "in the first half. Answer right to dance them sharp!"], lambda: self.ask_math(self._dance_math))
+        elif first:
+            self.say([f"{self.lead.name}'s {self.lead.mon_name()} leads! Watch, then copy its steps."], self.begin_measure)
+        else:
+            self.begin_measure()
+
+    def _dance_math(self, correct):
+        self.dance_ok = correct
+        self.phase = "DANCE_READY"
+        self.say(["Right! Lead the dance!" if correct else "Not quite... your steps will only be Good this time.",
+                  "Ready... and!"], self.begin_measure)
+
+    def begin_measure(self):
+        self.phase = "DANCE"
+        self.dialogue_box.set_visibility(False)
+        self.beats = sc.dance_beats(self.category, self.rank)
+        self.beat_ms = 60000 / sc.TEMPO[self.rank]
+        self.t0 = self._now() + 2 * self.beat_ms        # two beats to count in
+        self.taps, self.moving = [], {}
+        self.pattern = None if self.lead.is_player else sc.lead_pattern(self.category, self.rank, self.contest.rng)
+        self.rival_copies = {e: sc.rival_follow(self.rank, len(self.pattern or [0] * 4), self.contest.rng)
+                             for e in self.contest.entries if not e.is_player and e is not self.lead}
+        self._clear_buttons()
+        w, gap = 220, 16
+        x0 = self.game.width // 2 - (4 * w + 3 * gap) // 2
+        for i, step in enumerate(sc.STEPS):
+            self._button((x0 + i * (w + gap), self.box_rect.top + 40, w, 90), step.title(),
+                         lambda st=step: self.tap(st), sc.STEP_COLOR[step])
+
+    def _now(self):
+        return pygame.time.get_ticks()
+
+    def beat(self):
+        return (self._now() - self.t0) / self.beat_ms
+
+    def tap(self, step):
+        if self.phase != "DANCE":
+            return
+        b = self.beat()
+        self.taps.append((b, step))
+        self.moving[self.player] = (step, b)
+
+    def end_measure(self):
+        half = self.beats / 2
+        if self.lead.is_player:
+            lead = sc.lead_from_taps(self.taps, self.category, self.rank)
+            self.pattern = [(a, st) for a, st, _ in lead]
+            lead_grades = [g if self.dance_ok else min(g, 1) for _, _, g in lead]
+            copies = {e: c[:len(self.pattern)] for e, c in self.rival_copies.items()}
+        else:
+            lead_grades = [2] * len(self.pattern)
+            copies = dict(self.rival_copies)
+            copies[self.player] = sc.follow_grades(self.pattern, [(t - half, st) for t, st in self.taps if t >= half - sc.GOOD])
+        self.measure_got = sc.score_measure(self.contest, self.lead, self.pattern, lead_grades, copies)
+        self.my_grades = lead_grades if self.lead.is_player else copies[self.player]
+        self.phase = "DANCE_SCORE"
+        self.score_until = self._now() + 1400
+        self.measure += 1
 
     def next_turn(self):
         if self.contest.turn >= sc.TURNS:
@@ -274,6 +368,7 @@ class SuperContestState(GameState):
 
     def pick_judge(self, judge):
         self.judge = judge
+        self.after_math = self.player_pick
         self._clear_buttons()
         self.phase = "MATH"
         play = self.game.states["play"]
@@ -283,9 +378,23 @@ class SuperContestState(GameState):
         self.math_ui = MathBattleUI(self.game, self.problem, self.options, self.on_answer)
         self.game.ui_manager.add_element(self.math_ui)
 
+    def ask_math(self, then):
+        """A sum; then(correct)."""
+        self._clear_buttons()
+        self.dialogue_box.set_visibility(False)
+        self.phase = "MATH"
+        self.after_math = then
+        play = self.game.states["play"]
+        self.problem, self.answer, self.options = play.generate_math_set(0, num_options=4)
+        if self.math_ui and self.math_ui in self.game.ui_manager.elements:
+            self.game.ui_manager.elements.remove(self.math_ui)
+        self.math_ui = MathBattleUI(self.game, self.problem, self.options, self.on_answer)
+        self.game.ui_manager.add_element(self.math_ui)
+
     def on_answer(self, index):
         self.math_ui.set_visibility(False)
-        self.player_pick(self.options[index] == self.answer)
+        then, self.after_math = getattr(self, "after_math", None) or self.player_pick, None
+        then(self.options[index] == self.answer)
 
     def player_pick(self, correct):
         self.picks.append((self.player, self.move, self.judge, correct))
@@ -309,8 +418,8 @@ class SuperContestState(GameState):
         self.phase = "RESULTS"
         rows = self.contest.results()
         lines = ["The results are in!"]
-        for place, (e, v, a, t) in reversed(list(enumerate(rows, start=1))):
-            lines.append(f"#{place}: {e.mon_name()} - Visual {v}, Acting {a}, total {t}")
+        for place, (e, v, d, a, t) in reversed(list(enumerate(rows, start=1))):
+            lines.append(f"#{place}: {e.mon_name()} - Visual {v}, Dance {d}, Acting {a}, total {t}")
         won = rows[0][0] is self.player
         from src.world import feats as _feats
         _feats.note(self.story, "contests")
@@ -367,11 +476,87 @@ class SuperContestState(GameState):
             self.started = True
             self.intro()
 
+    KEYS = {pygame.K_SPACE: "JUMP", pygame.K_UP: "FRONT", pygame.K_LEFT: "LEFT", pygame.K_RIGHT: "RIGHT",
+            pygame.K_DOWN: "JUMP"}
+
     def handle_events(self, events):
-        pass
+        for ev in events:
+            if ev.type == pygame.KEYDOWN and self.phase == "DANCE" and ev.key in self.KEYS:
+                self.tap(self.KEYS[ev.key])
 
     def update(self):
         self.dialogue_box.update()
+        if self.phase == "DANCE":
+            b = self.beat()
+            if self.pattern and not self.lead.is_player:     # the rivals step: the lead first, then the copies
+                for at, step in self.pattern:
+                    if 0 <= b - at < 0.3:
+                        self.moving[self.lead] = (step, at)
+                    if 0 <= b - (at + self.beats / 2) < 0.3:
+                        for e in self.rival_copies:
+                            self.moving[e] = (step, at + self.beats / 2)
+            elif self.lead.is_player:
+                half = self.beats / 2
+                for t, step in self.taps:
+                    if t < half and 0 <= b - (t + half) < 0.3:
+                        for e in self.rival_copies:
+                            self.moving[e] = (step, t + half)
+            if b >= self.beats:
+                self.end_measure()
+        elif self.phase == "DANCE_SCORE" and self._now() >= self.score_until:
+            self.next_measure()
+
+    def _draw_dance(self, screen, W, font, small):
+        """The staff (lead half, copy half), the bouncing beat, the steps, and the four dancers."""
+        half = self.beats / 2
+        staff = pygame.Rect(W // 2 - 520, 300, 1040, 70)
+        pygame.draw.rect(screen, (40, 30, 55), staff, border_radius=10)
+        lead_part = staff.copy(); lead_part.width //= 2
+        pygame.draw.rect(screen, (70, 50, 90), lead_part, border_radius=10)
+        pygame.draw.rect(screen, BLACK, staff, 2, border_radius=10)
+        px = lambda b: staff.x + 20 + (staff.width - 40) * b / self.beats
+        for k in range(self.beats + 1):
+            pygame.draw.line(screen, (120, 110, 140), (px(k), staff.y + 10), (px(k), staff.bottom - 10), 2 if k % 4 else 3)
+        b = self.beat() if self.phase == "DANCE" else self.beats
+        shown = []
+        if self.pattern:
+            for at, step in self.pattern:
+                if self.lead.is_player or b >= at:
+                    shown += [(at, step, 14), (at + half, step, 9)]
+        if self.lead.is_player:
+            for t, step in self.taps:
+                if t < half:
+                    shown += [(t, step, 14), (t + half, step, 9)]
+        else:
+            shown += [(t, step, 6) for t, step in self.taps]
+        for at, step, r in shown:
+            pygame.draw.circle(screen, sc.STEP_COLOR[step], (int(px(at)), staff.centery), r)
+            pygame.draw.circle(screen, BLACK, (int(px(at)), staff.centery), r, 2)
+        if 0 <= b <= self.beats:
+            hop = abs(math.sin(math.pi * b)) * 26
+            pygame.draw.circle(screen, (250, 170, 200), (int(px(b)), int(staff.y - 12 - hop)), 12)
+            pygame.draw.circle(screen, BLACK, (int(px(b)), int(staff.y - 12 - hop)), 12, 2)
+        Utils.draw_text_outline(screen, "LEAD" if b < half else "COPY", small, GOLD, staff.x + 40, staff.y - 18)
+        # the dancers
+        n = len(self.contest.entries)
+        for i, e in enumerate(self.contest.entries):
+            x, y = W // 2 + (i - (n - 1) / 2) * 220, self.box_rect.top - 40
+            step, at = self.moving.get(e, (None, -9))
+            dt = b - at
+            if step and dt < 0.4:
+                dx = {"LEFT": -24, "RIGHT": 24}.get(step, 0)
+                dy = {"JUMP": -40, "FRONT": 16}.get(step, 0)
+                k = math.sin(math.pi * max(0, dt) / 0.4)
+                x, y = x + dx * k, y + dy * k
+            img = self.icons.get(e)
+            if img:
+                big = pygame.transform.smoothscale(img, (140, 140) if e is self.lead else (110, 110))
+                screen.blit(big, big.get_rect(midbottom=(int(x), int(y))))
+            Utils.draw_text_outline(screen, f"{e.dance}", small, (214, 70, 110), int(x), int(y) + 14)
+        if self.phase == "DANCE_SCORE":
+            words = {2: "Excellent!", 1: "Good", 0: "Miss"}
+            Utils.draw_text_outline(screen, "  ".join(words[g] for g in self.my_grades) or "No steps!", font, GOLD,
+                                    W // 2, 270)
 
     def _draw_board(self, screen, W, font, small):
         from src.ui import theme
@@ -414,7 +599,9 @@ class SuperContestState(GameState):
         draw_stage(screen, W, self.box_rect.top, CATEGORY_COLOR[self.category])
         font, small = self.game.assets.fonts["caption"], self.game.assets.fonts["label"]
         from src.ui import theme
-        if self.phase != "DRESS":
+        if self.phase in ("DANCE", "DANCE_SCORE"):
+            self._draw_dance(screen, W, font, small)
+        elif self.phase != "DRESS":
             self._draw_board(screen, W, font, small)
         if self.phase == "DRESS":
             dress = self.player.dress or []
@@ -436,7 +623,7 @@ class SuperContestState(GameState):
                                     W // 2, self.box_rect.top - 24)
         mon = self.player.mon
         img = getattr(mon, "image", None)
-        if img:
+        if img and not self.phase.startswith("DANCE"):
             big = pygame.transform.smoothscale(img, (200, 200))
             bob = int(6 * math.sin(pygame.time.get_ticks() / 300))
             mx = W - 230 if self.phase == "DRESS" else W // 2

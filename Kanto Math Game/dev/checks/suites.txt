@@ -176,6 +176,7 @@ sinnoh_maps            sinnoh   maps
 sinnoh_maps_b          sinnoh   maps
 sinnoh_gaps            sinnoh   maps,world
 sinnoh_gaps_b          sinnoh   maps,world
+sinnoh_gaps_c          sinnoh   maps,world
 sinnoh_gates           sinnoh   story,gates
 sinnoh_live3d          sinnoh   live3d
 sinnoh_played          sinnoh   story

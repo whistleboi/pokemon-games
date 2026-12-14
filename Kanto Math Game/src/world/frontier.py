@@ -788,6 +788,7 @@ def after_battle(game, fac, won):
 
 
 RULE_OF = {}   # (a facility that battles by another's rules: the Battle Tents, below)
+RULE_OF["jfactory"] = "factory"   # (HGSS's Battle Factory: rentals, six to choose three, a swap after each win - Johto, 12-14)
 _intro_before_rules = intro_lines
 
 
@@ -1065,3 +1066,114 @@ def goal(game, fac):
     if fac == "pyramid":
         return 9 if _flags(game).get("frontier_pyramid_silver") else 2
     return _goal_before_pyramid(game, fac)
+
+
+# ---------------------------------------------------------------- Sinnoh's Battle Factory (Platinum; Sinnoh G9-1, 12-14)
+# Bulbapedia's Battle Factory (Generation IV) page: rental Pokemon only - six offered, keep three, and after each win you may
+# swap one for one of the beaten Trainer's (Hoenn's counter, frontier_rules.py: the same rules as Emerald's). Platinum's
+# Level 50 room: every Pokemon in the battle at Lv 50, Factory Head Thorton too. (Its Open Level room and Double/Multi
+# rooms: later G9 batches.)
+SINNOH_FACTORY_LEVEL = 50
+RULE_OF["sfactory"] = "factory"
+_next_trainer_before_sfactory = next_trainer
+
+
+def next_trainer(game, fac):
+    info = _next_trainer_before_sfactory(game, fac)
+    if fac == "sfactory":
+        info["battle_options"] = dict(info.get("battle_options") or {}, flat_level=SINNOH_FACTORY_LEVEL)
+        info["levels"] = [SINNOH_FACTORY_LEVEL] * len(info.get("team") or [])
+    if fac == "shall":   # (Sinnoh G9-2: the Battle Hall - one Pokemon, a type picked each battle; src/world/frontier_hall.py)
+        from src.world import frontier_hall
+        info = frontier_hall.next_trainer(game, info)
+    if fac == "scastle":   # (Sinnoh G9-3: the Battle Castle - Castle Points, no healing between battles; frontier_castle.py)
+        from src.world import frontier_castle
+        info = frontier_castle.next_trainer(game, info)
+    if fac == "sarcade":   # (Sinnoh G9-4: the Battle Arcade - the game board's event; src/world/frontier_arcade.py)
+        from src.world import frontier_arcade
+        info = frontier_arcade.next_trainer(game, info)
+    return info
+
+
+# ---------------------------------------------------------------- Sinnoh's Battle Hall (Platinum; Sinnoh G9-2, 12-14)
+RULE_OF["shall"] = "hall"
+RULE_OF["scastle"] = "castle"   # (Sinnoh G9-3)
+RULE_OF["sarcade"] = "arcade"   # (Sinnoh G9-4)
+_after_before_shall = after_battle
+
+
+def after_battle(game, fac, won):
+    lines = _after_before_shall(game, fac, won)
+    if fac == "shall":
+        from src.world import frontier_hall
+        lines = frontier_hall.after_battle(game, won) + list(lines)
+    if fac == "scastle":
+        from src.world import frontier_castle
+        lines = frontier_castle.after_battle(game, won) + list(lines)
+    if fac == "sarcade":
+        from src.world import frontier_arcade
+        lines = frontier_arcade.after_battle(game, won) + list(lines)
+    return lines
+
+
+# Sinnoh G9-5 (12-14): the Battle Tower's Double and Multi Battle Rooms, as Platinum's - no Palmer there (he battles in the
+# Single room only), so endless streaks, the best kept, BP for each win; Platinum's own Trainers, and in the Multi room one
+# of the five Stat Trainers beside you (src/world/frontier_tower.py; the attendant asks which room).
+ENDLESS.update({"stower_double": (4, None, True), "stower_multi": (2, None, True)})
+NAMES.update({"stower_double": "Battle Tower's Double Battle Room", "stower_multi": "Battle Tower's Multi Battle Room"})
+GEN4.update({"stower_double", "stower_multi"})
+# (G9-6: the Factory's Double Battles, as Platinum's - three rentals of six, two out at a time, Lv 50; no Thorton there,
+#  he battles in the singles only: an endless streak like the Tower's Double room. The Factory's own rules: RULE_OF.)
+ENDLESS["sfactory_double"] = (3, 50, True)
+NAMES["sfactory_double"] = "Battle Factory's Double Battles"
+GEN4.add("sfactory_double")
+RULE_OF["sfactory_double"] = "factory"
+_next_trainer_before_stower = next_trainer
+_rule_problem_before_stower = rule_problem
+
+
+def next_trainer(game, fac):
+    if fac in ("stower_double", "stower_multi", "sfactory_double", "sfactory_double_open"):
+        from src.world import frontier_tower
+        return frontier_tower.next_trainer(game, fac)
+    return _next_trainer_before_stower(game, fac)
+
+
+def rule_problem(game, fac):
+    if fac in ("stower_double", "stower_multi"):
+        from src.world import frontier_tower
+        return frontier_tower.rule_problem(game, fac)
+    return _rule_problem_before_stower(game, fac)
+
+
+# Sinnoh G9 leftovers (d), 12-14: the Factory's Open Level, as Platinum's (Bulbapedia, Battle Factory (Generation IV)) - Single
+# and Double Battles both have a Level 50 and an Open Level challenge, each its own streak; in the Open Level every rental and
+# every foe is Lv 100 and the sets run three rounds ahead. Thorton waits in the Open singles too; the Open doubles are endless,
+# as the Lv 50 ones. (Platinum's other facilities have no Open Level: the Tower, Castle and Arcade are Lv 50, the Hall by Rank.)
+SINNOH_FACTORY_OPEN = 100
+ENDLESS["sfactory_double_open"] = (3, SINNOH_FACTORY_OPEN, True)
+NAMES.update({"sfactory_open": "Battle Factory's Open Level", "sfactory_double_open": "Battle Factory's Open Level Double Battles"})
+GEN4.update({"sfactory_open", "sfactory_double_open"})
+RULE_OF.update({"sfactory_open": "factory", "sfactory_double_open": "factory"})
+BRAINS["sfactory_open"] = BRAINS["sfactory"]
+_next_trainer_before_sfactory_open = next_trainer
+_groups_before_sfactory_open = _groups
+
+
+def _groups(game, fac):
+    if fac == "sfactory_open":   # (three rounds ahead of the Lv 50 room: its strongest sets from the start)
+        return [2, 3] if wins(game, fac) < 2 and not _flags(game).get(f"frontier_{fac}_silver") else [3]
+    if fac == "sfactory_double_open":
+        return [3]
+    return _groups_before_sfactory_open(game, fac)
+
+
+def next_trainer(game, fac):
+    if fac == "sfactory_double_open":
+        from src.world import frontier_tower
+        return frontier_tower.next_trainer(game, fac)
+    info = _next_trainer_before_sfactory_open(game, fac)
+    if fac == "sfactory_open":
+        info["battle_options"] = dict(info.get("battle_options") or {}, flat_level=SINNOH_FACTORY_OPEN)
+        info["levels"] = [SINNOH_FACTORY_OPEN] * len(info.get("team") or [])
+    return info
