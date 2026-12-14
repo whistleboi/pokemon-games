@@ -2148,7 +2148,10 @@ class WalkTownState(TownWalkUps, CityState):
                     self.step(*(_tc.screen_way(KEYS, KEYS[e.key]) if self._live() else KEYS[e.key]), by_key=True)
                 elif e.key in (pygame.K_SPACE, pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_f):
                     t = self._facing_tile()
-                    if t in self.signs:
+                    _pk = __import__("src.world.pika_talk", fromlist=["at"]).at(self, t)
+                    if _pk is not None:   # (Yellow: turn round to the rowdy Pikachu and it shows how it feels; Kanto G7)
+                        self.show_message(__import__("src.world.pika_talk", fromlist=["lines"]).lines(_pk))
+                    elif t in self.signs:
                         self._read(t)
                     elif t in self._people():
                         self._talk(t)
@@ -2189,7 +2192,13 @@ class WalkTownState(TownWalkUps, CityState):
                 self.tap_mark = [goal, bool(self._open(goal)) or goal in self.doors or goal in self.signs or goal in self._people(), 12]
                 if goal == self.player:
                     continue
-                if abs(goal[0] - self.player[0]) + abs(goal[1] - self.player[1]) == 1:
+                if abs(goal[0] - self.player[0]) + abs(goal[1] - self.player[1]) == 1 and not self._busy() \
+                        and __import__("src.world.pika_talk", fromlist=["at"]).at(self, goal) is not None:
+                    self.walk_goal = None   # (a tap on the rowdy Pikachu beside you: turn to it and it answers - Yellow, Kanto G7)
+                    self.facing = (goal[0] - self.player[0], goal[1] - self.player[1])
+                    self.show_message(__import__("src.world.pika_talk", fromlist=["lines"]).lines(
+                        __import__("src.world.pika_talk", fromlist=["at"]).at(self, goal)))
+                elif abs(goal[0] - self.player[0]) + abs(goal[1] - self.player[1]) == 1:
                     self.walk_goal = None
                     self.step(goal[0] - self.player[0], goal[1] - self.player[1])
                     if self.player != goal and self.anim == 0 and not self._busy() and self._fish_spot() == goal \
