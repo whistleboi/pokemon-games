@@ -183423,7 +183423,7 @@
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTieeeeeeiiiiiTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTieeeeeekkkkiTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTieeeNeekkkkiTTTTTTTTT",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTiiiiiiiiiiiiiiiiiiieeeeeeAAAAiTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTiiiiiiiiiiiiiiiiiiieeeeNeAAAAiTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTiiiiiiiiiiiiiiiiiiileeeelAAAAiTTTTTTTTT",
    "TTTTTTTiiiiiiiiiiiiiiiiiiikkeeeeCCCCCCCCCeeeeeee!eAAAAiTTTTTTTTT",
    "TTTTTTTiiiiiiiiiiiiiiiiiiikkeeeeCCCCCCCCCeeeaaaaaeAAAAiTTTTTTTTT",
@@ -185248,6 +185248,23 @@
   },
   "people": [
    "Repel Team Galactic",
+   {
+    "text": "Jubilife TV man",
+    "action": "EVENT",
+    "condition": [
+     "galactic_jubilife_cleared",
+     "not:sc_case_given"
+    ],
+    "event": {
+     "world": "accessories",
+     "fashion_case": true,
+     "flag": "sc_case_given",
+     "lines": [
+      "TV man: What a battle! I'm from Jubilife TV, and that was smashing!",
+      "TV man: Please take this Fashion Case. Dress up your Pokemon for Contests!"
+     ]
+    }
+   },
    {
     "text": "Clown  ",
     "action": "EVENT",
@@ -191487,7 +191504,7 @@
      "c......^cccccc<.....zc",
      "c.......cccccc.......c",
      "c....................c",
-     "c..N.................c",
+     "c..N........N........c",
      "c....................c",
      "cccc..cccccccccccccccc",
      "cccc..cccccccccccccccc",
@@ -191927,6 +191944,20 @@
       "event": {
        "lines": [
         "The fitting room is at the back. Get a dreamy photo when you're done!"
+       ]
+      }
+     },
+     {
+      "text": "TV producer",
+      "action": "EVENT",
+      "color": "GOLD",
+      "condition": "not:sc_mask_jubilife",
+      "event": {
+       "world": "accessories",
+       "mask": "jubilife",
+       "flag": "sc_mask_jubilife",
+       "lines": [
+        "Producer: Your Pokemon has star power! A gift for a future star!"
        ]
       }
      },
@@ -207002,7 +207033,7 @@
      "ccccccccccccccccc",
      "czzzz......mcmmmc",
      "ccccc.......ccN.c",
-     "czzzz.......cc..c",
+     "czzzz.......cc.Nc",
      "c......cmcc.....c",
      "c......cccz.....c",
      "c.............N.c",
@@ -207377,6 +207408,17 @@
     },
     "people": [
      "Flower Shop",
+     {
+      "text": "Accessory clerk",
+      "action": "EVENT",
+      "event": {
+       "world": "accessories",
+       "flower": true,
+       "lines": [
+        "Clerk: Hello! Would you like to trade Berries for Accessories?"
+       ]
+      }
+     },
      [
       {
        "text": "Florist",
@@ -218076,7 +218118,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Treats raise your Pokemon's condition, and the Judges look at that first!"
+        "Poffins raise your Pokemon's condition. The Judges look at that first!"
        ]
       }
      },
@@ -218085,7 +218127,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "A Contest has two parts: the Judges size up your Pokemon's condition, then it makes five appeals! Dohoho!"
+        "In Acting, pick a move and a Judge. Pick a Judge nobody else picked for the most hearts! Dohoho!"
        ]
       }
      },
@@ -218990,7 +219032,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "The first round is condition. Feed your Pokemon treats that suit the contest!"
+        "The Visual round is condition. Feed your Pokemon Poffins that suit the contest!"
        ]
       }
      },
@@ -218999,7 +219041,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Five appeals in the second round. Use the same move twice in a row and the Judges get bored!"
+        "Four performances in Acting. Most moves can't be used two turns running!"
        ]
       }
      },
@@ -219008,7 +219050,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Answer the Judges' sums quickly and your appeal shines even brighter."
+        "Fill a Judge's five Voltage stars and you get a big bonus. Dexter gives the most!"
        ]
       }
      },
@@ -225853,7 +225895,7 @@
      "ccc......c..cccc..cccccc....................ccc...c...cc.......c",
      "ccc......c..c..c..cccccc....................ccc...cc.ccc.......c",
      "ccc......c..c..c..cc..c........c............ccc........c.......c",
-     "ccc......c..cccc..ccc.........cccc..........cccNN......c.......c",
+     "ccc......c..cccc..ccc.........cccc..........cccNN....N.c.......c",
      "ccc......c...c....ccc.........cccc..........ccc........c.......c",
      "ccc......c........cc........................ccc...c..c.ccccccccc",
      "ccc......c......NN..........................ccccccc..ccccccccccc",
@@ -225992,6 +226034,17 @@
       "event": {
        "lines": [
         "Clefairy is holding something shiny in its hands..."
+       ]
+      }
+     },
+     {
+      "text": "Amity man",
+      "action": "EVENT",
+      "event": {
+       "world": "accessories",
+       "amity_man": true,
+       "lines": [
+        "Man: My Pokemon and I walk here every day. It finds all sorts!"
        ]
       }
      },
@@ -231781,7 +231834,7 @@
      "c......>cccc^..mNccc.c",
      "c.N....cccccc..ccccc.c",
      "c....................c",
-     "cc..N............N..cc",
+     "cc..N.N..........N..cc",
      "cz........v.........zc",
      "cccccccccccccccccccccc"
     ],
@@ -231889,6 +231942,19 @@
        "flag": "got_honey_veilstone_dept",
        "done": [
         "Spread Honey on a tree, then come back later. Who knows what you'll find!"
+       ]
+      }
+     },
+     {
+      "text": "Mask maker",
+      "action": "EVENT",
+      "condition": "not:sc_mask_veilstone",
+      "event": {
+       "world": "accessories",
+       "mask": "veilstone",
+       "flag": "sc_mask_veilstone",
+       "lines": [
+        "Mask maker: I made an Accessory based on a Trainer's Pokemon. Want one?"
        ]
       }
      },
@@ -234806,7 +234872,7 @@
      "c..N..mmmmc",
      "c.........c",
      "c..mm.....c",
-     "c..mm..N..c",
+     "c..mmN.N..c",
      "c.........c",
      "c...v.....c",
      "ccccccccccc"
@@ -234967,6 +235033,17 @@
       "event": {
        "lines": [
         "My sister's boyfriend is the Scarf Guy in Pastoria. Their Pokemon carry Mail back and forth."
+       ]
+      }
+     },
+     {
+      "text": "Massage Girl",
+      "action": "EVENT",
+      "event": {
+       "world": "accessories",
+       "massage": true,
+       "lines": [
+        "Massage Girl: Your Pokemon looks a little tired. A massage?"
        ]
       }
      },
@@ -239578,7 +239655,7 @@
    "TTTTTTTTTTTTTTTTTTTTTTTBBBBff...N..............N......TTTTTT....",
    "TTTTTTTTTTTTTTTTTTTTTTTBDBBff.jjTT....................TTTTTT....",
    "TTTTTTTTTTTTTTTT...fff.....ff................ffKCCC.TTTTTTTTTTTT",
-   "TTTTTTTTTTTTTTTT.fffff......ff...............ffKCCC.TTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTT.fffff.N....ff...............ffKCCC.TTTTTTTTTTTT",
    "TTTTTTTTTTTTTTTT.ff............N......N....TTTTTCCC...TTTTTTTTTT",
    "TTTTTTTTTTTTTTTT...................ff......TTTTTDCC...TTTTTTTTTT",
    "TTTTTTTTTTTTTTTT..................ff................ffTTTTTTTTTT",
@@ -246530,6 +246607,19 @@
     "event": {
      "lines": [
       "I came to see the Great Marsh. My hotel is by the lake."
+     ]
+    }
+   },
+   {
+    "text": "Parasol Lady",
+    "action": "EVENT",
+    "condition": "not:sc_mask_pastoria",
+    "event": {
+     "world": "accessories",
+     "mask": "pastoria",
+     "flag": "sc_mask_pastoria",
+     "lines": [
+      "Parasol Lady: That partner of yours is lovely. Here, a mask to match a friend of it!"
      ]
     }
    },
@@ -283681,7 +283771,7 @@
    "TTTTTTTTTTTTTTTTTTTTTTTTTTccccccccccccccccccccccccccccccccccccTTTTTTcccc\"\"\"\"cc",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTccccccccccccccccccccccccccccccccccccTTTTTTcccc\"\"\"\"cc",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTcc............TTTTTTTT\"\"\"\"\"\"\"\"....ccccTTcccc\"\"\"\"\"\"cc",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTcc.N..........TTTTTTTT\"\"\"\"\"\"\"\"....ccccTTcccc\"\"\"\"\"\"cc",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTcc.N....N.....TTTTTTTT\"\"\"\"\"\"\"\"....ccccTTcccc\"\"\"\"\"\"cc",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTcc....\"\"\"\"........TTTT\"\"\"\"\"\"\"\"......cccccc..\"\"\"\"\"\"cc",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTcc....\"\"\"\"....==..TTTT\"\"\"\"\"\"\"\"......cccccc..\"\"\"\"\"\"cc",
    "cccccccccccccccccccccccccccc...Ncccc\"\"..===.TTTTTT\"\"\"\"............N...\"\"\"\"\"\"cc",
@@ -287681,6 +287771,31 @@
     }
    },
    "PARALYZE HEAL",
+   [
+    {
+     "text": "Berry collector",
+     "action": "EVENT",
+     "condition": "not:sc_got_big_tree",
+     "event": {
+      "world": "accessories",
+      "give": "Big Tree",
+      "flag": "sc_got_big_tree",
+      "lines": [
+       "Collector: Oh, are you collecting Accessories? I've got something for you."
+      ]
+     }
+    },
+    {
+     "text": "Berry collector",
+     "action": "EVENT",
+     "condition": "sc_got_big_tree",
+     "event": {
+      "lines": [
+       "Collector: I trade Berries for Accessories in Floaroma Town. What to wear, what to wear..."
+      ]
+     }
+    }
+   ],
    {
     "text": "Galactic Grunt",
     "action": "EVENT",
@@ -288453,24 +288568,43 @@
        ]
       }
      },
-     {
-      "text": "Gardener girl",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Through Mt. Coronet, you'll reach Hearthome City. You should dress your Pokemon up for Contests!",
-        "Oh, and take this. Berries love it.",
-        "You received a Damp Mulch!"
-       ],
-       "gift_item": {
-        "DAMP_MULCH": 1
+     [
+      {
+       "text": "Gardener girl",
+       "action": "EVENT",
+       "condition": "not:sc_got_flag",
+       "event": {
+        "world": "accessories",
+        "give": "Flag",
+        "flag": "sc_got_flag",
+        "lines": [
+         "Gardener girl: What's a Bicycle without one of these? A Flag! It's a Pokemon Accessory.",
+         "Through Mt. Coronet, you'll reach Hearthome City. You should dress your Pokemon up for Contests!",
+         "Oh, and take this. Berries love it.",
+         "You received a Damp Mulch!"
+        ]
+       }
+      },
+      {
+       "text": "Gardener girl",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Through Mt. Coronet, you'll reach Hearthome City. You should dress your Pokemon up for Contests!",
+         "Oh, and take this. Berries love it.",
+         "You received a Damp Mulch!"
+        ],
+        "gift_item": {
+         "DAMP_MULCH": 1
+        },
+        "flag": "got_damp_mulch_r206_gate",
+        "done": [
+         "Damp Mulch keeps the soil wet, so your Berries stay moist longer."
+        ]
        },
-       "flag": "got_damp_mulch_r206_gate",
-       "done": [
-        "Damp Mulch keeps the soil wet, so your Berries stay moist longer."
-       ]
+       "condition": "sc_got_flag"
       }
-     }
+     ]
     ],
     "title": "Cycling Road Gate",
     "land": {
@@ -365226,6 +365360,10 @@
        ]
       ],
       "stay": true,
+      "look": [
+       30,
+       81
+      ],
       "lines": [
        "Girl: Stop following me! No pictures!"
       ]
@@ -2789857,7 +2789995,7 @@
         "title": "Memories... Arven",
         "cast": [
          "sheet:pd_arven.png",
-         "icon:942"
+         "mon:942"
         ],
         "beats": [
          [
@@ -2803917,78 +2804055,16 @@
    },
    [
     {
-     "text": "Director Clavell",
+     "text": "Clive",
      "action": "EVENT",
-     "_look": "sheet:pd_clavell_scarlet.png",
+     "_look": "sheet:pd_clive_scarlet.png",
      "event": {
       "flag": "pd_clive",
-      "heal": true,
       "lines": [
-       "Clive: Hold it right there! ...Ahem. The game is up.",
-       "(He pulls off the wig and glasses - it's Director Clavell!)",
-       "Clavell: Yes, I've been watching you as Clive. And I'm the one behind Team Star. Cassiopeia - that's me!",
-       "Clavell: If you want the truth, you'll have to beat it out of me."
-      ],
-      "battle": {
-       "name": "Director Clavell",
-       "class": "BOSS",
-       "sprite": "clavell.png",
-       "team": [
-        765,
-        460,
-        855,
-        591,
-        130,
-        911
-       ],
-       "levels": [
-        60,
-        60,
-        60,
-        60,
-        60,
-        61
-       ],
-       "team_choice": {
-        "906": [
-         765,
-         460,
-         855,
-         591,
-         130,
-         911
-        ],
-        "909": [
-         765,
-         460,
-         855,
-         229,
-         591,
-         914
-        ],
-        "912": [
-         765,
-         460,
-         855,
-         130,
-         229,
-         908
-        ]
-       },
-       "is_boss_battle": true,
-       "rewards": {
-        "balls": 5
-       },
-       "dialogue": {
-        "player_won": [
-         "Clavell: Wonderful! ...And I must confess. I am not Cassiopeia.",
-         "Clavell: The real one wants to meet you - in the schoolyard, tonight."
-        ],
-        "player_lost": [
-         "Clavell: Not quite! Come back when you're ready."
-        ]
-       }
-      }
+       "Clive: You did it - all five squad bosses! Operation Starfall's nearly done.",
+       "Clive: Cassiopeia just messaged me. The big boss wants to meet you - here, in the schoolyard, after dark.",
+       "Clive: I'll be there too. I want to see how this ends."
+      ]
      },
      "_from_event": "paldea_clavell",
      "condition": [
@@ -2804002,78 +2804078,16 @@
      ]
     },
     {
-     "text": "Director Clavell",
+     "text": "Clive",
      "action": "EVENT",
-     "_look": "sheet:pd_clavell_violet.png",
+     "_look": "sheet:pd_clive_violet.png",
      "event": {
       "flag": "pd_clive",
-      "heal": true,
       "lines": [
-       "Clive: Hold it right there! ...Ahem. The game is up.",
-       "(He pulls off the wig and glasses - it's Director Clavell!)",
-       "Clavell: Yes, I've been watching you as Clive. And I'm the one behind Team Star. Cassiopeia - that's me!",
-       "Clavell: If you want the truth, you'll have to beat it out of me."
-      ],
-      "battle": {
-       "name": "Director Clavell",
-       "class": "BOSS",
-       "sprite": "clavell.png",
-       "team": [
-        765,
-        460,
-        855,
-        591,
-        130,
-        911
-       ],
-       "levels": [
-        60,
-        60,
-        60,
-        60,
-        60,
-        61
-       ],
-       "team_choice": {
-        "906": [
-         765,
-         460,
-         855,
-         591,
-         130,
-         911
-        ],
-        "909": [
-         765,
-         460,
-         855,
-         229,
-         591,
-         914
-        ],
-        "912": [
-         765,
-         460,
-         855,
-         130,
-         229,
-         908
-        ]
-       },
-       "is_boss_battle": true,
-       "rewards": {
-        "balls": 5
-       },
-       "dialogue": {
-        "player_won": [
-         "Clavell: Wonderful! ...And I must confess. I am not Cassiopeia.",
-         "Clavell: The real one wants to meet you - in the schoolyard, tonight."
-        ],
-        "player_lost": [
-         "Clavell: Not quite! Come back when you're ready."
-        ]
-       }
-      }
+       "Clive: You did it - all five squad bosses! Operation Starfall's nearly done.",
+       "Clive: Cassiopeia just messaged me. The big boss wants to meet you - here, in the schoolyard, after dark.",
+       "Clive: I'll be there too. I want to see how this ends."
+      ]
      },
      "_from_event": "paldea_clavell",
      "condition": [
@@ -2804087,14 +2804101,14 @@
      ]
     },
     {
-     "text": "Director Clavell",
+     "text": "Clive",
      "action": "EVENT",
      "event": {
       "lines": [
-       "Clavell: The real Cassiopeia is waiting in the schoolyard. Go!"
+       "Clive: The schoolyard, after dark. Cassiopeia's waiting!"
       ]
      },
-     "_look": "sheet:pd_clavell_scarlet.png",
+     "_look": "sheet:pd_clive_scarlet.png",
      "condition": [
       "pd_clive",
       "not:pd_penny",
@@ -2804102,14 +2804116,14 @@
      ]
     },
     {
-     "text": "Director Clavell",
+     "text": "Clive",
      "action": "EVENT",
      "event": {
       "lines": [
-       "Clavell: The real Cassiopeia is waiting in the schoolyard. Go!"
+       "Clive: The schoolyard, after dark. Cassiopeia's waiting!"
       ]
      },
-     "_look": "sheet:pd_clavell_violet.png",
+     "_look": "sheet:pd_clive_violet.png",
      "condition": [
       "pd_clive",
       "not:pd_penny",
@@ -2805227,15 +2805241,78 @@
        "_look": "sheet:pd_clavell_scarlet.png",
        "event": {
         "flag": "pd_star_office",
+        "heal": true,
         "lines": [
-         "Clavell: Team Star won't be expelled. The bullies are gone, and so is the old staff who ignored them.",
-         "Penny: Thanks... all of you. I'll start coming to class again. Maybe.",
-         "Clavell: And you - thank you. Operation Starfall is complete."
-        ]
+         "Clavell: Thank you. Without you, I'd never have learned what Team Star went through.",
+         "Clavell: Allow me to thank you properly - as a Trainer!"
+        ],
+        "battle": {
+         "name": "Director Clavell",
+         "class": "BOSS",
+         "sprite": "clavell.png",
+         "team": [
+          765,
+          460,
+          855,
+          591,
+          130,
+          911
+         ],
+         "levels": [
+          60,
+          60,
+          60,
+          60,
+          60,
+          61
+         ],
+         "team_choice": {
+          "906": [
+           765,
+           460,
+           855,
+           591,
+           130,
+           911
+          ],
+          "909": [
+           765,
+           460,
+           855,
+           229,
+           591,
+           914
+          ],
+          "912": [
+           765,
+           460,
+           855,
+           130,
+           229,
+           908
+          ]
+         },
+         "is_boss_battle": true,
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Clavell: Splendid! Thank you - for Team Star, and for letting an old man help.",
+           "(Penny comes in.)",
+           "Penny: Um... about the LP you got for each base. I took it from the League's system. I hacked it.",
+           "Penny: So punish me more than the others. That's only fair.",
+           "Clavell: ...I'll talk it over with Chairwoman Geeta. For now, thank you both. Operation Starfall is complete."
+          ],
+          "player_lost": [
+           "Clavell: Not quite! Come back when you're ready."
+          ]
+         }
+        }
        },
        "_from_event": "paldea_star_office",
        "condition": [
-        "pd_penny",
+        "pd_star_gather",
         "not:pd_star_office",
         "world:paldea_story:scarlet"
        ]
@@ -2805246,15 +2805323,78 @@
        "_look": "sheet:pd_clavell_violet.png",
        "event": {
         "flag": "pd_star_office",
+        "heal": true,
         "lines": [
-         "Clavell: Team Star won't be expelled. The bullies are gone, and so is the old staff who ignored them.",
-         "Penny: Thanks... all of you. I'll start coming to class again. Maybe.",
-         "Clavell: And you - thank you. Operation Starfall is complete."
-        ]
+         "Clavell: Thank you. Without you, I'd never have learned what Team Star went through.",
+         "Clavell: Allow me to thank you properly - as a Trainer!"
+        ],
+        "battle": {
+         "name": "Director Clavell",
+         "class": "BOSS",
+         "sprite": "clavell.png",
+         "team": [
+          765,
+          460,
+          855,
+          591,
+          130,
+          911
+         ],
+         "levels": [
+          60,
+          60,
+          60,
+          60,
+          60,
+          61
+         ],
+         "team_choice": {
+          "906": [
+           765,
+           460,
+           855,
+           591,
+           130,
+           911
+          ],
+          "909": [
+           765,
+           460,
+           855,
+           229,
+           591,
+           914
+          ],
+          "912": [
+           765,
+           460,
+           855,
+           130,
+           229,
+           908
+          ]
+         },
+         "is_boss_battle": true,
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Clavell: Splendid! Thank you - for Team Star, and for letting an old man help.",
+           "(Penny comes in.)",
+           "Penny: Um... about the LP you got for each base. I took it from the League's system. I hacked it.",
+           "Penny: So punish me more than the others. That's only fair.",
+           "Clavell: ...I'll talk it over with Chairwoman Geeta. For now, thank you both. Operation Starfall is complete."
+          ],
+          "player_lost": [
+           "Clavell: Not quite! Come back when you're ready."
+          ]
+         }
+        }
        },
        "_from_event": "paldea_star_office",
        "condition": [
-        "pd_penny",
+        "pd_star_gather",
         "not:pd_star_office",
         "world:paldea_story:violet"
        ]
@@ -2806204,7 +2806344,7 @@
         "lines": [
          "Penny: ...It's me. I'm Cassiopeia. I made Team Star, and I started Operation Starfall.",
          "Penny: I wanted the bullies gone and my friends safe. Then I asked you to tear it all down.",
-         "Penny: So let's finish it. My Eevee family and me - full power."
+         "Penny: Clive, record this for the bosses, okay? ...So let's finish it. My Eevee family and me - full power."
         ],
         "battle": {
          "name": "Penny",
@@ -2806241,7 +2806381,7 @@
          "dialogue": {
           "player_won": [
            "Penny: ...Yeah. You win. Operation Starfall's over.",
-           "Clavell: Then let's talk it all through in my office - all of Team Star together."
+           "Penny: Team Star's reign is over. ...Good. That's what I wanted."
           ],
           "player_lost": [
            "Penny: Not good enough. Come back and finish it."
@@ -2806260,7 +2806400,7 @@
        "action": "EVENT",
        "event": {
         "lines": [
-         "Penny: The Director wants all of us in his office."
+         "Penny: The Director wants you in his office."
         ]
        },
        "_look": "sheet:pd_penny.png",
@@ -2806345,6 +2806485,518 @@
        "(Ding-dong! \"Would {player_name} please come to the Director's Office? Thank you.\")"
       ],
       "cast": []
+     },
+     {
+      "trigger": {
+       "zone": [
+        56,
+        51,
+        62,
+        57
+       ]
+      },
+      "condition": [
+       "pd_penny",
+       "not:pd_star_gather",
+       "world:paldea_story:scarlet"
+      ],
+      "flag": "pd_star_gather",
+      "cast": [
+       {
+        "person": "Penny",
+        "path": [
+         [
+          59,
+          52
+         ]
+        ],
+        "face": "d",
+        "lines": [
+         "Penny: ...Clive? You can come out now."
+        ]
+       },
+       {
+        "sheet": "pd_clive_scarlet.png",
+        "from": [
+         67,
+         51
+        ],
+        "path": [
+         [
+          61,
+          51
+         ]
+        ],
+        "face": "d",
+        "stay": true,
+        "lines": [
+         "Clive: Got the whole battle on my phone, Penny. The bosses will see every second."
+        ]
+       },
+       {
+        "as": 0,
+        "face": "d",
+        "lines": [
+         "Penny: ...Good. There's something I never told them. About the night I left."
+        ],
+        "then": "event:paldea_star_memory"
+       },
+       {
+        "as": 1,
+        "lines": [
+         "Clive: Your friends mean the world to you, don't they?",
+         "Penny: They're my greatest treasure. ...Why?"
+        ],
+        "leave_path": [
+         [
+          61,
+          51
+         ]
+        ]
+       },
+       {
+        "sheet": "pd_clavell_scarlet.png",
+        "from": [
+         61,
+         51
+        ],
+        "path": [
+         [
+          61,
+          51
+         ]
+        ],
+        "face": "d",
+        "stay": true,
+        "lines": [
+         "(Clive pulls off his wig and glasses. It's Director Clavell!)",
+         "Clavell: Forgive the disguise. Students talk to Clive in a way they'd never talk to a director.",
+         "Clavell: And I asked a few more students to come out tonight."
+        ]
+       },
+       {
+        "sheet": "g5_giacomo.png",
+        "from": [
+         55,
+         40
+        ],
+        "path": [
+         [
+          55,
+          49
+         ]
+        ],
+        "face": "d",
+        "stay": true,
+        "lines": [
+         "Giacomo: Boss! We saw the whole battle!"
+        ]
+       },
+       {
+        "sheet": "g5_mela.png",
+        "from": [
+         57,
+         39
+        ],
+        "path": [
+         [
+          57,
+          48
+         ]
+        ],
+        "face": "d",
+        "stay": true,
+        "lines": [
+         "Mela: You could've just called us, you know."
+        ],
+        "concurrent": true
+       },
+       {
+        "sheet": "g5_atticus.png",
+        "from": [
+         59,
+         39
+        ],
+        "path": [
+         [
+          59,
+          48
+         ]
+        ],
+        "face": "d",
+        "stay": true,
+        "lines": [
+         "Atticus: Our lost star, found at last..."
+        ],
+        "concurrent": true
+       },
+       {
+        "sheet": "g5_ortega.png",
+        "from": [
+         61,
+         39
+        ],
+        "path": [
+         [
+          61,
+          48
+         ]
+        ],
+        "face": "d",
+        "stay": true,
+        "lines": [
+         "Ortega: You're Penny?! For real?!"
+        ],
+        "concurrent": true
+       },
+       {
+        "sheet": "g5_eri.png",
+        "from": [
+         63,
+         40
+        ],
+        "path": [
+         [
+          63,
+          49
+         ]
+        ],
+        "face": "d",
+        "stay": true,
+        "lines": [
+         "Eri: We never stopped waiting for you."
+        ],
+        "concurrent": true
+       },
+       {
+        "as": 0,
+        "face": "u",
+        "lines": [
+         "Penny: Giacomo... Mela... Atticus... Ortega... Eri..."
+        ]
+       },
+       {
+        "as": 5,
+        "lines": [
+         "Team Star: Hasta la vistar, Cassiopeia! And hello, Penny!"
+        ]
+       },
+       {
+        "as": 4,
+        "lines": [
+         "Clavell: I'm sorry I never saw the bullying. Team Star needn't disband - but rules were broken.",
+         "Clavell: So, as your punishment: you'll all run your old bases as Star Training Centers.",
+         "Clavell: Now, off you go. And you - come to my office, please."
+        ],
+        "leave_path": [
+         [
+          69,
+          51
+         ]
+        ]
+       },
+       {
+        "as": 5,
+        "leave_path": [
+         [
+          55,
+          40
+         ]
+        ]
+       },
+       {
+        "as": 6,
+        "leave_path": [
+         [
+          57,
+          39
+         ]
+        ]
+       },
+       {
+        "as": 7,
+        "leave_path": [
+         [
+          59,
+          39
+         ]
+        ]
+       },
+       {
+        "as": 8,
+        "leave_path": [
+         [
+          61,
+          39
+         ]
+        ]
+       },
+       {
+        "as": 9,
+        "leave_path": [
+         [
+          63,
+          40
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "trigger": {
+       "zone": [
+        56,
+        51,
+        62,
+        57
+       ]
+      },
+      "condition": [
+       "pd_penny",
+       "not:pd_star_gather",
+       "world:paldea_story:violet"
+      ],
+      "flag": "pd_star_gather",
+      "cast": [
+       {
+        "person": "Penny",
+        "path": [
+         [
+          59,
+          52
+         ]
+        ],
+        "face": "d",
+        "lines": [
+         "Penny: ...Clive? You can come out now."
+        ]
+       },
+       {
+        "sheet": "pd_clive_violet.png",
+        "from": [
+         67,
+         51
+        ],
+        "path": [
+         [
+          61,
+          51
+         ]
+        ],
+        "face": "d",
+        "stay": true,
+        "lines": [
+         "Clive: Got the whole battle on my phone, Penny. The bosses will see every second."
+        ]
+       },
+       {
+        "as": 0,
+        "face": "d",
+        "lines": [
+         "Penny: ...Good. There's something I never told them. About the night I left."
+        ],
+        "then": "event:paldea_star_memory"
+       },
+       {
+        "as": 1,
+        "lines": [
+         "Clive: Your friends mean the world to you, don't they?",
+         "Penny: They're my greatest treasure. ...Why?"
+        ],
+        "leave_path": [
+         [
+          61,
+          51
+         ]
+        ]
+       },
+       {
+        "sheet": "pd_clavell_violet.png",
+        "from": [
+         61,
+         51
+        ],
+        "path": [
+         [
+          61,
+          51
+         ]
+        ],
+        "face": "d",
+        "stay": true,
+        "lines": [
+         "(Clive pulls off his wig and glasses. It's Director Clavell!)",
+         "Clavell: Forgive the disguise. Students talk to Clive in a way they'd never talk to a director.",
+         "Clavell: And I asked a few more students to come out tonight."
+        ]
+       },
+       {
+        "sheet": "g5_giacomo.png",
+        "from": [
+         55,
+         40
+        ],
+        "path": [
+         [
+          55,
+          49
+         ]
+        ],
+        "face": "d",
+        "stay": true,
+        "lines": [
+         "Giacomo: Boss! We saw the whole battle!"
+        ]
+       },
+       {
+        "sheet": "g5_mela.png",
+        "from": [
+         57,
+         39
+        ],
+        "path": [
+         [
+          57,
+          48
+         ]
+        ],
+        "face": "d",
+        "stay": true,
+        "lines": [
+         "Mela: You could've just called us, you know."
+        ],
+        "concurrent": true
+       },
+       {
+        "sheet": "g5_atticus.png",
+        "from": [
+         59,
+         39
+        ],
+        "path": [
+         [
+          59,
+          48
+         ]
+        ],
+        "face": "d",
+        "stay": true,
+        "lines": [
+         "Atticus: Our lost star, found at last..."
+        ],
+        "concurrent": true
+       },
+       {
+        "sheet": "g5_ortega.png",
+        "from": [
+         61,
+         39
+        ],
+        "path": [
+         [
+          61,
+          48
+         ]
+        ],
+        "face": "d",
+        "stay": true,
+        "lines": [
+         "Ortega: You're Penny?! For real?!"
+        ],
+        "concurrent": true
+       },
+       {
+        "sheet": "g5_eri.png",
+        "from": [
+         63,
+         40
+        ],
+        "path": [
+         [
+          63,
+          49
+         ]
+        ],
+        "face": "d",
+        "stay": true,
+        "lines": [
+         "Eri: We never stopped waiting for you."
+        ],
+        "concurrent": true
+       },
+       {
+        "as": 0,
+        "face": "u",
+        "lines": [
+         "Penny: Giacomo... Mela... Atticus... Ortega... Eri..."
+        ]
+       },
+       {
+        "as": 5,
+        "lines": [
+         "Team Star: Hasta la vistar, Cassiopeia! And hello, Penny!"
+        ]
+       },
+       {
+        "as": 4,
+        "lines": [
+         "Clavell: I'm sorry I never saw the bullying. Team Star needn't disband - but rules were broken.",
+         "Clavell: So, as your punishment: you'll all run your old bases as Star Training Centers.",
+         "Clavell: Now, off you go. And you - come to my office, please."
+        ],
+        "leave_path": [
+         [
+          69,
+          51
+         ]
+        ]
+       },
+       {
+        "as": 5,
+        "leave_path": [
+         [
+          55,
+          40
+         ]
+        ]
+       },
+       {
+        "as": 6,
+        "leave_path": [
+         [
+          57,
+          39
+         ]
+        ]
+       },
+       {
+        "as": 7,
+        "leave_path": [
+         [
+          59,
+          39
+         ]
+        ]
+       },
+       {
+        "as": 8,
+        "leave_path": [
+         [
+          61,
+          39
+         ]
+        ]
+       },
+       {
+        "as": 9,
+        "leave_path": [
+         [
+          63,
+          40
+         ]
+        ]
+       }
+      ]
      }
     ]
    },
@@ -2920393,6 +2921045,7 @@
       ],
       "face": "d",
       "stay": true,
+      "concurrent": true,
       "lines": [
        "Poppy: Poppy's Elite Four too! Poppy's gonna battle you, so get real strong, 'kay?"
       ]

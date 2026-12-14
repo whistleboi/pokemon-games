@@ -867,6 +867,82 @@ check(not story.story_flags.get(_sp.GOT) and not story.story_flags.get(_sp.SEEN)
 story.story_flags[_sp.GOT] = True
 
 
+print("24) the Pokewalker (12-14, HGSS; Bulbapedia's course pages): Elm's aide gives it; a Stroll, steps to watts, Radar, Dowsing, home")
+from src.world import pokewalker as _pw
+from src.states.systems import pokewalker_screens as _pws
+import random as _rnd
+johto(badges=1)
+for _f in ("pokewalker", "pokewalker_total", "pokewalker_open"):
+    story.story_flags.pop(_f, None)
+story.inventory.pop("POKEWALKER", None)
+story.story_flags["got_potions_elm_aide"] = True; said.clear()
+_pw.event(g.current_state, {}, [], lambda ls: said.extend(ls))
+check(story.inventory.get("POKEWALKER") == 1 and "Pokewalker" in " ".join(said),
+      f"Elm's aide hands over the Pokewalker - also when the Potions were given before ({said[-1:]})")
+check([_pw.courses()[i]["name"] for i in _pw.open_courses(story)] == ["Refreshing Field", "Noisy Forest"] and len(_pw.courses()) == 27,
+      "27 courses, two open from the start (Refreshing Field, Noisy Forest)")
+_a, _b = mk(155), mk(16)
+_a.level, _a.xp = 10, 0
+story.player_team = [_a, _b]
+_lines = _pw.send(g, _a, 0)
+check(_pw.strolling(story) and story.player_team == [_b] and "Refreshing Field" in _lines[0] and _pw.state(story)["fav"],
+      f"Cyndaquil goes on a Stroll to Refreshing Field and leaves the team (Fire: a favoured type there) ({_lines[0]})")
+check("need another" in _pw.send(g, _b, 0)[0], "...the last Pokemon with you can't go too")
+il = route("ILEX_FOREST", "AZALEA_TOWN")
+il.run.player = (16, 59); frames(2)
+_s0 = _pw.state(story)["steps"]
+for _k in range(4):
+    il.step(0, -1 if _k % 2 == 0 else 1); frames(16)
+check(_pw.state(story)["steps"] > _s0, f"steps walked on a map count for the Stroll ({_s0} -> {_pw.state(story)['steps']})")
+_st = _pw.state(story)
+_st["steps"], _st["today"], _st["watts"], _st["earned"] = 0, 0, 0, 0
+for _k in range(400):
+    _pw.on_step(g)
+check(_st["watts"] == 20 and _st["today"] == 400, f"1 watt a 20 steps ({_st['watts']} W after 400 steps)")
+_c = _pw.courses()[0]
+_r = _rnd.Random(3)
+_low = _pw.radar_find(_st, _c, 4, _r)
+check(_low is not None and _low["group"] == "C", f"early in the day only group C shows, however many Radar rounds ({_low and _low['group']})")
+_st["today"] = 9000
+check(_pw.radar_find(_st, _c, 4, _r)["group"] == "A", "...with the day's steps, four rounds find group A (Kangaskhan or Doduo)")
+_items = {_pw.dowse_item(_st, _c, _rnd.Random(k)) for k in range(40)}
+check("POTION" in _items and _items <= {it["item"] for it in _c["items"]}, f"Dowsing finds the course's own items ({sorted(_items)[:4]})")
+for _k in range(4):
+    _pw.keep(story, "found", "POTION" if _k < 3 else "REVIVE")
+check(_st["found"] == ["POTION", "POTION", "REVIVE"], "...three held at most: the oldest goes")
+_st["found"] = []
+_rs = _pws.RadarState(g, g.current_state, rng=_rnd.Random(1))
+for _k in range(4):
+    if _rs.foe is not None:
+        break
+    _rs.tap(_rs.mark)
+_rs.draw()
+class _Sure(_rnd.Random):
+    def random(self):
+        return 0.0
+_rs.rng = _Sure(0)
+_rs.act("catch")
+check(_rs.foe is not None and len(_st["caught"]) == 1 and "caught" in _rs.msg, f"the Poke Radar: the right bushes, a battle, a catch ({_rs.msg})")
+_ds = _pws.DowseState(g, g.current_state, rng=_rnd.Random(2))
+_ds.look((_ds.at + 3) % 6)
+_hint = _ds.msg
+_ds.look(_ds.at)
+_ds.draw()
+check("far" in _hint.lower() and _ds.tries == 0 and len(_st["found"]) == 1, f"Dowsing: a hint after a miss, then the find ({_hint} / {_ds.msg})")
+_st["steps"], _st["earned"] = 6000, 60
+story.story_flags["pokewalker_total"] = 0
+_n0 = len(story.player_team)
+_home = _pw.bring_home(g)
+_back = next((p for p in story.player_team if int(p.id) == 155), None)
+_got = [p for p in story.player_team if int(p.id) != 155 and p is not _b]
+check(_back is not None and _back.level == 11 and not _pw.strolling(story) and len(_got) == 1 and int(_got[0].id) in [q["id"] for q in _c["pokemon"]]
+      and story.inventory.get(_st["found"][0], 0) >= 1 and "Rugged Road" in " ".join(_home),
+      f"home again: one level at most for 6000 steps, the caught Pokemon and found item come too, and 60 watts open Rugged Road ({_home})")
+check(not story.story_flags.get("pokewalker", {}).get("mon") and story.story_flags["pokewalker"].get("watts") == 20,
+      f"...the Pokewalker keeps its watts for next time ({story.story_flags['pokewalker'].get('watts')})")
+check(_pw.next_course(story) is None, "...one course a Stroll, and the next needs its watts (Beautiful Beach: 200)")
+
+
 # (pictures to look at: the Bell Tower's Suicune, Ilex's Farfetch'd)
 johto(badges=8, flags=("wise_trio_beaten",), items=("CLEAR_BELL",))
 story.story_flags.pop("bell_tower_suicune_defeated", None)

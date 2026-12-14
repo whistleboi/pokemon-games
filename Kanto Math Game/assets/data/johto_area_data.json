@@ -492,7 +492,7 @@
                 {"text": "Visit Elm's Lab", "action": "NPC", "target": "professor_elm"},
                 {"text": "Talk to Nice Lady", "action": "NPC", "target": "silver_mom", "door": "rival"},
                 {"action": "EVENT", "event": {"lines": ["My husband practically lives at the lab, buried in his research.", "Our boy keeps hoping you'll come by and show him your Pokemon!"]}, "text": "Elm's wife", "door": "elmhouse"},
-                {"action": "EVENT", "color": "GOLD", "event": {"lines": ["Elm's aide: You're off to see Mr. Pokemon? Then you'll want these, in case your Pokemon gets hurt."], "gift_item": {"POTION": 5}, "flag": "got_potions_elm_aide", "done": ["Elm's aide: Use a Potion when your Pokemon is hurt. Good luck out there!"], "requires": ["received_starter_johto"], "fail": ["Elm's aide: The Professor's been waiting for you all morning!"]}, "text": "Elm's aide", "door": "lab"}
+                {"action": "EVENT", "color": "GOLD", "event": {"world": "pokewalker", "aide": true, "requires": ["received_starter_johto"], "fail": ["Elm's aide: The Professor's been waiting for you all morning!"]}, "text": "Elm's aide", "door": "lab"}
             ],
             "next_area": "JOHTO_ROUTE_29",
             "prof_elm_dialogue": "profile_elm",

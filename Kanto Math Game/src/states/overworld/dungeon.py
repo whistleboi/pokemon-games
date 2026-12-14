@@ -2985,12 +2985,15 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             self._chase_step()
             if __import__("src.world.underground", fromlist=["on_step"]).on_step(self):   # (onto a buried trap: Sinnoh G7 part 4)
                 return
+            __import__("src.world.accessories", fromlist=["on_step"]).on_step(self)   # (Amity Square: your lead picks up Accessories - Sinnoh G8-2)
             self._note_area()
             self._contest_tick()
             from src.world import meals as _meals   # (a meal's power wears down a step at a time, 12-07)
             _worn = _meals.on_step(self.game)
             if _worn:
                 self.say([_worn])
+            from src.world import pokewalker as _pw   # (a Pokemon on a Pokewalker Stroll walks with you, 12-14)
+            _pw.on_step(self.game)
             if getattr(self, "safari", None) and self.safari["steps"] > 0:
                 self.safari["steps"] -= 1
             from src.world import funfest as _ff
