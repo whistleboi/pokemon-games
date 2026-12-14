@@ -1235,4 +1235,68 @@ _run.draw(); _pg.image.save(g.screen, "dev/checks/out/athlon_power_final.png")
 check(_place in (1, 2, 3, 4) and story.story_flags["athlon_records"]["power"] == _run.teams[0]["total"],
       f"the whole Power Course to the end: place {_place}, the course record ({_ln[:4]})")
 
+print("29) the Pokeathlon's Skill Course (12-14, HGSS: Snow Throw on SoulSilver's own art; Bulbapedia's rules)")
+import random as _r29
+import os as _os29
+import pygame as _pg
+from src.world import pokeathlon as _pa
+from src.states.systems import pokeathlon_events as _pe
+johto(badges=3)
+for _k in [k for k in story.story_flags if k.startswith("athlon_")]:
+    story.story_flags.pop(_k, None)
+story.player_team = [mk(26), mk(68), mk(154), mk(25)]   # (Raichu, Machamp, Meganium)
+check(all(_os29.path.isfile(_os29.path.join(_pe.ART_DIR, n + ".png")) for n in ("snow_field", "snow_ball", "snow_hit", "snow_burst4")),
+      "Snow Throw's own pictures, from the file")
+dome = route("POKEATHLON_DOME", "NATIONAL_PARK")
+_door = next(o for o in g.loader.area_data["STORY_PROGRESSION"]["POKEATHLON_DOME"]["explore_options"] if o.get("door") == "dome")
+_pa.event(dome, _door["event"], [], lambda ls: None)
+g.current_state.pick("skill")
+for _k in (0, 1, 2):
+    g.current_state.pick(_k)
+_run = g.current_state
+check(isinstance(_run, _pe.AthlonState) and _run.order == ["snow", "goal", "pennant"] and
+      {t["leader"] for t in _run.teams[1:]} <= {_pa.rivals()["teams"][k]["name"] for k in range(10, 15)},
+      f"the reception runs the Skill Course: Snow Throw, Goal Roll, Pennant Capture, against its own teams ({[t['name'] for t in _run.teams[1:]]})")
+_st = _pe.SnowThrow(_run, _r29.Random(1))
+_me = _st.mine(0)
+_st.tap((_me["x"], _me["y"] - 24))
+for _i in range(30):
+    _st.step(1 / 30)
+_st.tap((_me["x"], _me["y"] - 24))
+for _i in range(30):
+    _st.step(1 / 30)
+check(_me["ball"] == 2, "Snow Throw: a tap packs a snowball, another a bigger one")
+_st.balls.clear()
+_st.rng.gauss = lambda mu, sd: 0.0
+for _o in _st.p:
+    _o["cd"] = 99.0
+_foe = _st.p[3]
+_st.throw(_me, _foe["x"], _foe["y"] - 24)
+_h0, _f0 = _st.hits[0], _foe["fat"]
+for _i in range(30):
+    _st.step(1 / 30)
+check(_st.hits[0] >= _h0 + 1 and _foe["fat"] > _f0, f"...thrown at another team's Pokemon: a hit, and it tires ({_st.hits[0]} hits, {_foe['fat']:.0f})")
+_st2 = _pe.SnowThrow(_run, _r29.Random(2))
+_a, _b = _st2.mine(0), _st2.p[3]
+_a["ball"] = _b["ball"] = 1
+for _o in _st2.p:
+    _o["cd"] = 99.0   # (the rest hold their fire)
+_st2.rng.gauss = lambda mu, sd: 0.0   # (dead straight, to meet midway)
+_st2.throw(_a, _b["x"], _b["y"] - 24); _st2.throw(_b, _a["x"], _a["y"] - 24)
+for _i in range(30):
+    _st2.step(1 / 30)
+check(_st2.hits[0] + _st2.hits[1] == 0 and not _st2.balls, "...two snowballs that meet break each other")
+_st = _pe.SnowThrow(_run, _r29.Random(3))
+for _i in range(900):
+    _st.autoplay(); _st.step(1 / 30)
+_run.ev, _run.phase = _st, "play"; _run.draw(); _pg.image.save(g.screen, "dev/checks/out/athlon_snow.png")
+while not _st.done:
+    _st.autoplay(); _st.step(1 / 30)
+check(all(_st.hits) and _st.points[0] == min(200, _st.hits[0] * 3) and 15 <= _st.hits[0] <= 90,
+      f"...a minute of it: 3 points a hit ({_st.hits}, points {_st.points})")
+_run = _pe.AthlonState(g, dome, "skill", story.player_team[:3], rng=_r29.Random(7))
+_place, _ln = _run.play_all()
+check(story.story_flags["athlon_records"]["skill"] == _run.teams[0]["total"] and len(_run.teams[0]["events"]) == 3,
+      f"the whole Skill Course to the end: place {_place}, the course record ({_ln[:4]})")
+
 print(f"##### {fails} failures")

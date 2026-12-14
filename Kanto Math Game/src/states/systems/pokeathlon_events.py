@@ -22,6 +22,9 @@ GOAL ROLL (90 s, the DS's field): four goals, one in each corner; tap one of you
   it (a Power Shot, by Skill and Power - it tires whoever it hits). A goal scores for the last to touch the ball (gold: 2) and
   costs the goal's team one; with 30 s left, Second wind: a second ball. Points: 60, 5 a goal, +10 / 20 / 40 for beating one /
   two / all three others.
+SNOW THROW (60 s, the DS's snowfield): all twelve stand still; tap one of yours (or 1 / 2 / 3) to pack a snowball (tap again,
+  bigger - three at most), then tap where it throws. Skill: quicker, straighter throws; Power: a hit tires more (and a bigger
+  ball more again), Stamina holds out; too tired, it's knocked out a moment (a miss). Snowballs that meet break. Points: 3 a hit.
 Every event's points stop at 200. The other teams play by the same rules, by their own stars. Team colours as the DS: you
 red, then blue, green, yellow."""
 import math
@@ -1139,8 +1142,166 @@ class GoalRoll(_Field, _Event):
             _txt(screen, str(self.got[ti]), f["button"], WHITE, 140, y + 26)
 
 
+# ---------------------------------------------------------------- Snow Throw
+class SnowThrow(_Event):
+    name, help = "SNOW THROW", "Tap one of yours (or 1, 2, 3) to make a snowball - again for a bigger one - then tap where to throw!"
+    length = 60.0
+    S, OX, OY = 3.2, 231, 100                       # (the snowfield picture's scale and place)
+    SPOTS = [[(84, 176), (128, 182), (172, 176)],   # (where each team stands, field pixels: you at the front,
+             [(84, 84), (128, 78), (172, 84)],      #  one across, one each side)
+             [(22, 104), (16, 132), (22, 160)],
+             [(234, 104), (240, 132), (234, 160)]]
+    R = 22                                          # (how near a snowball must pass to hit)
+
+    def at(self, x, y):
+        return self.OX + x * self.S, self.OY + y * self.S
+
+    def __init__(self, run, rng):
+        super().__init__(run, rng)
+        self.p = []
+        for ti in range(4):
+            for mi in range(3):
+                x, y = self.at(*self.SPOTS[ti][mi])
+                self.p.append({"ti": ti, "mi": mi, "x": x, "y": y, "ball": 0, "make": 0.0, "fat": 0.0, "faint": 0.0,
+                               "cd": self.rng.uniform(0.3, 1.5)})
+        self.balls = []                             # (in the air: x, y, vx, vy, size, thrower)
+        self.hits = [0, 0, 0, 0]
+        self.fx = []
+        self.sel = 0
+
+    def mine(self, mi):
+        return self.p[mi]
+
+    def make(self, m):
+        """A tap on a Pokemon: it packs a snowball (bigger with each tap, three at most)."""
+        if m["faint"] <= 0 and m["make"] <= 0 and m["ball"] < 3:
+            m["make"] = max(0.15, 0.5 - 0.06 * self.st[m["ti"]][m["mi"]]["skill"])
+
+    def throw(self, m, x, y):
+        """Throws its snowball at (x, y): Skill makes it straighter and faster."""
+        if m["ball"] <= 0 or m["faint"] > 0 or m["make"] > 0:
+            return
+        sk = self.st[m["ti"]][m["mi"]]["skill"]
+        a = math.atan2(y - m["y"], x - m["x"]) + self.rng.gauss(0, 0.16 - 0.025 * sk)
+        v = 330 + 45 * sk
+        self.balls.append({"x": m["x"], "y": m["y"] - 24, "vx": math.cos(a) * v, "vy": math.sin(a) * v, "size": m["ball"],
+                           "by": (m["ti"], m["mi"])})
+        m["ball"] = 0
+
+    def tap(self, pos):
+        for k in range(3):
+            m = self.mine(k)
+            if math.hypot(pos[0] - m["x"], pos[1] - m["y"] + 24) < 36:
+                self.sel = k
+                return self.make(m)
+        self.throw(self.mine(self.sel), *pos)
+
+    def key(self, k):
+        if pygame.K_1 <= k <= pygame.K_3:
+            self.sel = k - pygame.K_1
+            self.make(self.mine(self.sel))
+
+    def autoplay(self):
+        self.auto = True
+
+    def _ai(self, m, dt):
+        """The others (and yours on autoplay): a ball, now and then a bigger one, thrown at someone on another team."""
+        m["cd"] -= dt
+        if m["cd"] > 0 or m["faint"] > 0 or m["make"] > 0:
+            return
+        if m["ball"] < 1 or (m["ball"] < 2 and self.rng.random() < 0.3):
+            return self.make(m)
+        foes = [o for o in self.p if o["ti"] != m["ti"] and o["faint"] <= 0]
+        if foes:
+            o = self.rng.choice(foes)
+            self.throw(m, o["x"], o["y"] - 24)
+            m["cd"] = self.rng.uniform(0.6, 1.4)
+
+    def step(self, dt):
+        super().step(dt)
+        self.fx = [(n, x, y, w - dt) for n, x, y, w in self.fx if w > dt]
+        for m in self.p:
+            if m["faint"] > 0:
+                m["faint"] -= dt
+                continue
+            m["fat"] = max(0.0, m["fat"] - 4 * dt)
+            if m["make"] > 0:
+                m["make"] -= dt
+                if m["make"] <= 0:
+                    m["ball"] += 1
+            if m["ti"] > 0 or getattr(self, "auto", False):
+                self._ai(m, dt)
+        F = pygame.Rect(self.OX - 40, self.OY - 40, round(256 * self.S) + 80, round(192 * self.S) + 80)
+        for b in self.balls:
+            b["x"] += b["vx"] * dt
+            b["y"] += b["vy"] * dt
+        gone = set()
+        for i, b in enumerate(self.balls):   # (two snowballs that meet break each other, whatever their size)
+            for j in range(i + 1, len(self.balls)):
+                c = self.balls[j]
+                if b["by"][0] != c["by"][0] and math.hypot(b["x"] - c["x"], b["y"] - c["y"]) < 10 + 4 * (b["size"] + c["size"]):
+                    gone |= {i, j}
+                    self.fx.append(("snow_burst2", (b["x"] + c["x"]) / 2, (b["y"] + c["y"]) / 2 + 10, 0.3))
+        for i, b in enumerate(self.balls):
+            if i in gone:
+                continue
+            if not F.collidepoint(b["x"], b["y"]):
+                gone.add(i)
+                continue
+            for m in self.p:
+                if m["ti"] == b["by"][0] or m["faint"] > 0:
+                    continue
+                if math.hypot(b["x"] - m["x"], b["y"] - (m["y"] - 24)) < self.R + 3 * b["size"]:
+                    gone.add(i)
+                    self.hits[b["by"][0]] += 1
+                    pw = self.st[b["by"][0]][b["by"][1]]["power"]
+                    m["fat"] += (10 + 4 * pw) * b["size"] * (1.3 - 0.1 * self.st[m["ti"]][m["mi"]]["stamina"])
+                    self.fx.append(("snow_burst4" if b["size"] > 1 else "snow_burst3", m["x"], m["y"] - 10, 0.35))
+                    self.fx.append(("snow_hit", m["x"], m["y"] - 70, 0.5))
+                    if m["fat"] >= 100:   # (knocked out a moment - a miss)
+                        m["faint"], m["fat"], m["ball"], m["make"] = 3.0, 40.0, 0, 0.0
+                        self.misses[m["ti"]][m["mi"]] = True
+                    break
+        self.balls = [b for i, b in enumerate(self.balls) if i not in gone]
+        if self.t >= self.length:
+            self.points = [min(CAP, h * 3) for h in self.hits]
+            self.done = True
+
+    def score_text(self, ti):
+        return f"{self.hits[ti]} hits  -  {self.points[ti]}"
+
+    def draw(self, screen, f, run):
+        field = art("snow_field", self.S)
+        if field is not None:
+            screen.blit(field, (self.OX, self.OY))
+        rows = [UP, DOWN, RIGHT, LEFT]
+        for m in sorted(self.p, key=lambda m: m["y"]):
+            x, y = m["x"], m["y"]
+            pygame.draw.ellipse(screen, TEAM_COL[m["ti"]], (x - 24, y - 8, 48, 16), 3)
+            if m["ti"] == 0 and m["mi"] == self.sel:
+                pygame.draw.ellipse(screen, WHITE, (x - 28, y - 10, 56, 20), 2)
+            _blit_c(screen, run.walker(m["ti"], m["mi"], rows[m["ti"]], 56 if m["ti"] == 0 else 48, moving=m["make"] > 0), x, y + 4)
+            if m["ball"]:
+                _blit_c(screen, art("snow_ball", 0.6 + 0.35 * m["ball"]), x + 22, y - 4)
+            if m["faint"] > 0:
+                _blit_c(screen, art("snow_dizzy", 2.4), x, y - 56)
+            elif m["fat"] >= 60:
+                _blit_c(screen, art(f"snow_sweat{1 + int(self.t * 6) % 3}", 2.0), x, y - 54)
+        for b in self.balls:
+            _blit_c(screen, art("snow_shadow", 0.6 + 0.3 * b["size"]), b["x"], b["y"] + 30)
+            _blit_c(screen, art("snow_ball", 0.6 + 0.35 * b["size"]), b["x"], b["y"] + 10)
+        for n, x, y, _w in self.fx:
+            _blit_c(screen, art(n, 2.2), x, y)
+        _txt(screen, "HITS", f["label"], WHITE, 110, 130)
+        for ti in range(4):
+            y = 190 + ti * 80
+            _blit_c(screen, art(f"snow_flag{ti + 1}", 3.0), 40, y + 24)
+            _txt(screen, run.teams[ti]["name"], f["label"], TEAM_COL[ti], 130, y - 4)
+            _txt(screen, str(self.hits[ti]), f["button"], WHITE, 130, y + 26)
+
+
 EVENTS = {"hurdle": HurdleDash, "pennant": PennantCapture, "relay": RelayRun, "block": BlockSmash, "circle": CirclePush,
-          "goal": GoalRoll}
+          "goal": GoalRoll, "snow": SnowThrow}
 
 
 # ---------------------------------------------------------------- a course
