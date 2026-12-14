@@ -11,8 +11,7 @@ room rewards).
   and you need another. A caught legend stands in its room as a statue. Once all of a room's legends are caught, the
   slate stays stuck in the pedestal and the room's BDSP rewards are yours.
 - Not BDSP's: each legend has its usual moves for its level (BDSP gives them special sets), and the room itself stands in
-  for BDSP's special space. Shards come from Sinnoh's caves until the Underground exists (src/world/shard_finds.py; the
-  hub's call 12-14, for Jordan to confirm).
+  for BDSP's special space. Shards are dug up in the Underground after the Hall of Fame, as in BDSP (src/world/mining.py).
 Events {"world": "ramanas", ...}: "clerk", "pedestal": room. Conditions "world:ramanas:<arg>": "open", "closed",
 "statue:<species>". State: story_flags "ramanas_rewards" (rooms whose rewards were given), "ramanas_giratina_beaten"."""
 
@@ -158,7 +157,7 @@ def _clerk(state_, game, story, show):
         show(head + ["Clerk: I've no slates for you right now. Catch more legends, and I'll have more!"])
         return
     if s < 3 and l < 1:
-        show(head + ["Clerk: Shards turn up in Sinnoh's caves, where things were hidden before. Watch for a glint!"])
+        show(head + ["Clerk: Mysterious Shards are dug up in the Underground. Look for glints in its walls!"])
         return
     from src.states.overworld.common import _say_then
     from src.states.systems.pick_list import PickListState

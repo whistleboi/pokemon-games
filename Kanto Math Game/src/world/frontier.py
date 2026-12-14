@@ -535,6 +535,26 @@ for _f, _sf in KMAISON_SUPER.items():
             _tab.add(_sf) if isinstance(_tab, set) else _tab.__setitem__(_sf, _tab[_f])
 NAMES.update({"kmaison": "Battle Maison's Single Battles", "kmaison2": "Battle Maison's Double Battles",
               "kmaison3": "Battle Maison's Triple Battles", "kmaison4": "Battle Maison's Rotation Battles"})
+# Hoenn's Battle Maison (Omega Ruby / Alpha Sapphire's, at the Battle Resort; Hoenn G6, 12-14): the same five formats and
+# Super challenges, the same Chatelaines' teams (Bulbapedia's Battle Maison page lists one set for X, Y, OR and AS) and
+# X's rules, as streaks of their own ("hmaison..."; one save can have both regions' Maisons). Its Multi partners are
+# ORAS's (kalos_story.MAISON_PARTNERS_HOENN). The trainers are X's Maison trainers (ORAS's own list isn't read yet).
+HMAISON_OF = {}
+for _f in KMAISON_BASE + tuple(KMAISON_SUPER.values()):
+    _h = "h" + _f[1:]
+    HMAISON_OF[_h] = _f
+    BRAINS[_h] = BRAINS[_f]
+    for _tab in (BRAIN_MOVES, BRAIN_HELD, NAMES):
+        if _f in _tab:
+            _tab[_h] = _tab[_f]
+    for _tab in (MAISONS, GEN4, DOUBLES, TRIPLES, ROTATIONS):
+        if _f in _tab:
+            _tab.add(_h) if isinstance(_tab, set) else _tab.__setitem__(_h, _tab[_f])
+HMAISON_BASE = tuple("h" + f[1:] for f in KMAISON_BASE)
+for _f in HMAISON_BASE:
+    KMAISON_SUPER[_f] = _f + "_super"
+KMAISON_NORMAL_OF.update({v: k for k, v in KMAISON_SUPER.items() if k in HMAISON_BASE})
+KMAISON = KMAISON | set(HMAISON_OF)
 _KDATA = None
 
 
@@ -620,7 +640,7 @@ _next_trainer_before_kmaison = next_trainer
 def next_trainer(game, fac):
     if fac not in KMAISON:
         return _next_trainer_before_kmaison(game, fac)
-    n = 6 if fac in TRIPLES else 4 if fac in DOUBLES or fac in ROTATIONS else 2 if fac.startswith("kmaison_multi") else 3
+    n = 6 if fac in TRIPLES else 4 if fac in DOUBLES or fac in ROTATIONS else 2 if fac.endswith(("maison_multi", "maison_multi_super")) else 3
     if brain_next(game, fac):
         info = _next_trainer_before_kmaison(game, fac)   # (the Chatelaine: her Normal team, or her Super one in Super)
         sup = kmaison_super(fac)
