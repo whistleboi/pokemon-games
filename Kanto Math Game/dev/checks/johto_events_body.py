@@ -1024,6 +1024,33 @@ check(_seen[:1] == [12],
       "...before the National Dex, straight to the Area Setup (12 layouts)")
 
 
+print("26) the Battle Factory with rentals (12-14, HGSS; the shared frontier_rules): six to choose three, a swap after a win")
+from src.world import frontier as _fr2, frontier_rules as _fru
+johto(badges=8)
+for _k in [k for k in story.story_flags if k.startswith("frontier_jfactory")]:
+    story.story_flags.pop(_k, None)
+_own = list(story.player_team)
+check(_fr2.RULE_OF.get("jfactory") == "factory" and any("rentals" in l for l in _fr2.intro_lines(g, "jfactory")),
+      "Johto's Factory battles by the Factory's rules, and the attendant says so before the first battle")
+_went = []
+check(_fru.counter(g.current_state, g, "jfactory", lambda: _went.append(1)), "...the counter asks before a new streak")
+play(picks=[True, True, True])
+_rent = _fru.rentals(g, "jfactory")
+check(len(_rent) == 3 and len(set(_rent)) == 3 and _went == [1], f"...three rentals chosen from six, then on to the battle ({_rent})")
+_info = _fr2.next_trainer(g, "jfactory")
+check(_info["battle_options"].get("rental") == _rent and _info["battle_options"].get("no_bag") and story.player_team == _own,
+      "...the battle gets the rentals (no Bag), and your own team waits at the counter")
+story.story_flags["frontier_jfactory_wins"] = 1
+_fr2.after_battle(g, "jfactory", True)
+_foe = _info["team"][0]
+_went.clear()
+check(_fru.counter(g.current_state, g, "jfactory", lambda: _went.append(1)), "...after a win, the counter offers a swap")
+play(picks=[_foe, 0])
+check(_fru.rentals(g, "jfactory")[0] == _foe and _went == [1], f"...one of the beaten team swapped in ({_fru.rentals(g, 'jfactory')})")
+_ln = _fr2.after_battle(g, "jfactory", False)
+check(not _fru.rentals(g, "jfactory") and any("returned" in l for l in _ln), "...a loss ends the streak: the rentals go back")
+
+
 # (pictures to look at: the Bell Tower's Suicune, Ilex's Farfetch'd)
 johto(badges=8, flags=("wise_trio_beaten",), items=("CLEAR_BELL",))
 story.story_flags.pop("bell_tower_suicune_defeated", None)

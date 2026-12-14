@@ -783,6 +783,7 @@ def after_battle(game, fac, won):
 
 
 RULE_OF = {}   # (a facility that battles by another's rules: the Battle Tents, below)
+RULE_OF["jfactory"] = "factory"   # (HGSS's Battle Factory: rentals, six to choose three, a swap after each win - Johto, 12-14)
 _intro_before_rules = intro_lines
 
 
