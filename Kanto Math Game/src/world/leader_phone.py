@@ -113,7 +113,7 @@ def _now():
 
 
 def _time_of(hour):
-    from src.world import game_clock   # (morning, day, evening, night: the game's parts of the day; night runs 20:00-3:59 as in the games - Johto's fix 15e730ce4 on Systems' clock)
+    from src.world import game_clock   # (morning, day, evening, night: the game's parts of the day; night 20:00-3:59, as in HGSS)
     return game_clock.four(hour)
 
 

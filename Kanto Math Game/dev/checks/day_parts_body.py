@@ -28,7 +28,8 @@ old_four = lambda h: "morning" if 4 <= h < 10 else "day" if h < 17 else "evening
 check(all(gc.is_night(at(h)) == old_night(h) == evolution.is_night(at(h)) for h in range(24)), "night 8 PM-6 AM: wild tables, evolutions, Dusk Ball")
 check(all(AssetManager.time_of_day(at(h)) == old_tag(h) for h in range(24)), "battle backgrounds: night, eve, day")
 check(all(johto_phone.time_of_day(at(h)) == old_three(h) for h in range(24)), "Johto's phone: SoulSilver's three times")
-check(all(leader_phone._time_of(h) == old_four(h) for h in range(24)), "the Gym Leaders' phone: four times")
+check(all(leader_phone._time_of(h) == ("night" if h < 4 else old_four(h)) for h in range(24)),
+      "the Gym Leaders' phone: four times (12-14, Johto: the night runs to 4:00, as in HGSS)")
 
 print("3) Music: the plain keys as before, a region's MORNING / LATE_NIGHT first where it gives them")
 dn = {"DAY": "d", "NIGHT": "n"}
