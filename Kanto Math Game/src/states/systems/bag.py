@@ -25,6 +25,8 @@ class BagState(GameState):
         super().__init__(game)
         self.previous_state = previous_state
         self.context = context
+        from src.world import orange_items   # (Orange 5.7's story items follow their flags into the Bag, 12-13)
+        orange_items.sync(game.story_manager)
         self.evo_items_map = self.game.loader.evolution_map.get("EVOLUTION_ITEMS", {})
         self.evo_keys = sorted(set(self.evo_items_map) | itemlib.APPLES)   # (Applin's apples: pokemon_levels.json, Paldea 12-07)
 

@@ -717,20 +717,27 @@ if "TROVITOPOLIS_SEWERS" in BUILT:
     _sm = next(o for o in _area["TROVITOPOLIS_SEWERS"]["route_menu"] if o["text"] == "Sewer man")["event"]
     check((_sm.get("tutor") or {}).get("move") == "THUNDER-WAVE", "The sewers' back room: the man teaches Thunder Wave once (5.7's tutor)")
 if "TROVITA_ISLAND" in BUILT:
-    for _f in ("orange_rudy_outside", "orange_rudy_flew", "orange_rudy_flew_scene", "orange_rudy_badge", "orange_rudy_down", "got_whirlpuller_trovita"):
+    for _f in ("orange_rudy_outside", "orange_rudy_flew", "orange_rudy_flew_scene", "orange_rudy_badge", "orange_rudy_down", "got_whirlpuller_trovita",
+               "orange_rudy_test", "orange_rudy_round", "orange_rudy_wins", "orange_rudy_losses", "orange_rudy_sent"):
         story.story_flags.pop(_f, None)
     story.inventory.pop("WHIRLPULLER", None)
     _bd = story.badges.setdefault("ORANGE", [])
     if "SPIKE_SHELL" in _bd:
         _bd.remove("SPIKE_SHELL")
     _play_event("TROVITA_ISLAND", "Rudy")
+    check(type(g.current_state).__name__ == "RudyBoatTest" and not story.story_flags.get("orange_rudy_outside"),
+          f"Trovita Gym: Rudy's speedboat target test comes first (12-13; played in section 36) ({type(g.current_state).__name__})")
+    story.story_flags["orange_rudy_test"] = True
+    _play_event("TROVITA_ISLAND", "Rudy")
     check(story.story_flags.get("orange_rudy_outside"), "Trovita Gym: Rudy asks you outside (5.7's var 34 -> 35)")
     _w = _play_scene("TROVITA_ISLAND", (29, 23), (0, 1), "orange_rudy_flew", "ORANGE_ROUTE_65")
     _c = g.current_state
     check(story.story_flags.get("orange_rudy_flew") and isinstance(_c, _WTS) and tuple(_c.player) == (37, 9),
           f"...outside he leads you to his balloon, and it sets you down on the cliff top (the ride scene) ({getattr(_c, 'player', None)})")
-    _play_event("TROVITA_ISLAND", "Rudy ")
-    _w = _drive("orange_rudy_badge")
+    _w = []
+    for _ in range(2):   # (12-13: his rounds, one talk each; two won is the badge - section 36)
+        _play_event("TROVITA_ISLAND", "Rudy ")
+        _w += _drive("orange_rudy_round" if not _w else "orange_rudy_badge") or ["?"]
     check("SPIKE_SHELL" in story.badges.get("ORANGE", []) and story.inventory.get("TM120", 0) >= 1,
           f"...Rudy battles you on the cliff: the Spike Shell Badge and TM Psychic (5.7's TM29 = our TM120) ({_w})")
     _play_event("TROVITA_ISLAND", "Rudy ")
@@ -1708,5 +1715,263 @@ check(all(_dsp.get(_k) == _v and os.path.exists(char_sheet("assets", _v)) for _k
       f"Orange: Cool Trainers, the Scientist and the Beauty walk with Black 2's own class sheets, the woman grunt with HGSS's, the PokeManiac with FireRed's, Gamer Louis with FireRed's old-man Gamer, Marina with Jordan's Gemini sheet ({ {_k: _dsp.get(_k) for _k in _b2} })")
 check(json.load(open("assets/data/dungeon_sprites.json", encoding="utf-8-sig"))["figures"].get("ORANGE_ROUTE_57:Marina", {}).get("sheet") == "g5_marina.png",
       "...and Marina standing on Route 57 is drawn with it too")
+
+# ---------------------------------------------------------------- 35. the small gaps closed (Jordan's cards, 12-13)
+# Gary's Mandarin South gift is a Lucky Egg (5.7: the Exp. Share, an Option here); pokeorange's Wrecked Ship finds in 5.7's
+# wreck (Route 60's undersea cave); the story items in the Bag as key items (src/world/orange_items.py, flags kept);
+# every 5.7 trainer with set moves who is in Orange fights with them (Sunburst's Emma and Ayami came in by a hand-edit patch).
+_gb = _tm["MANDARIN_SOUTH"]["scenes"][0]["cast"][0]["event"]["battle"]
+check(_gb["rewards"].get("LUCKY_EGG") == 1 and any("Lucky Egg" in _l for _l in _gb["dialogue"]["player_won"]),
+      "Orange: Gary's Mandarin South battle gives a Lucky Egg and says so")
+_cave = _tm["ORANGE_ROUTE_60"]["floors"][2]
+_r60 = {o.get("text"): o for o in _area["ORANGE_ROUTE_60"]["route_menu"]}
+check({"DIVE BALL", "TM114", "LINKING CORD"} <= set(_cave["people"]) and _cave["hidden"].get("9,4") == "HYPER_POTION"
+      and _cave["hidden"].get("14,2") == "RARE_CANDY"
+      and all((_r60.get(_n) or {}).get("event", {}).get("gift_item", {}).get(_i) for _n, _i in
+              (("DIVE BALL", "DIVE_BALL"), ("TM114", "TM114"), ("LINKING CORD", "LINKING_CORD"))),
+      f"Orange: the wreck under Route 60 holds pokeorange's Dive Balls, TM Shadow Ball, Linking Cord, hidden Hyper Potion and Rare Candy ({_cave['people']}, {_cave['hidden']})")
+from src.world import orange_items as _oit, hms as _hms_n
+from src.states.systems.bag import BagState as _Bag
+
+
+class _OStory:
+    def __init__(self, flags):
+        self.story_flags, self.inventory = dict(flags), {}
+
+    def store_regions(self):
+        return {"ORANGE"}
+
+
+_s1 = _OStory({"got_salveyo_weed": True, "shamouti_fire_sphere": True, "shamouti_lightning_sphere": True,
+               "orange_mystic_ticket": True, "beat_orange_champion": True})
+_oit.sync(_s1)
+_s2 = _OStory(dict(_s1.story_flags, orange_tracey_healed=True, shamouti_ice_sphere=True, shamouti_sphere_set=True))
+_s2.inventory = dict(_s1.inventory); _oit.sync(_s2)
+_keys = set(g.loader.area_data["GAME_CONFIG"]["KEY_ITEMS"])
+check({"SALVEYO_WEED", "FIRE_SPHERE", "LIGHTNING_SPHERE", "MYSTICTICKET", "WINNERS_TROPHY"} <= set(_s1.inventory)
+      and "ICE_SPHERE" not in _s1.inventory, f"Orange: the story items follow their flags into the Bag ({sorted(_s1.inventory)})")
+check(set(_s2.inventory) == {"MYSTICTICKET", "WINNERS_TROPHY"},
+      f"...and leave it when used: the weed brewed, the spheres set on the altar ({sorted(_s2.inventory)})")
+check(set(_oit.FLAG_ITEMS) | {"CLIMB_KIT", "PICKAXE", "SHOWBOAT_PASS", "SCUBA_GEAR", "WHIRLPULLER"} <= _keys
+      and _hms_n.item_name("MYSTICTICKET") == "MysticTicket" and _hms_n.item_name("WINNERS_TROPHY") == "Winner's Trophy",
+      "...all of Orange's key items sit in the Key Items pocket, with 5.7's names")
+_tr = {}
+for _k in ("SUNBURST_ISLAND",):
+    for _p in _tm[_k]["people"]:
+        _b = isinstance(_p, dict) and (_p.get("event") or {}).get("battle")
+        if _b and _b.get("oi_trainer") in (334, 435):
+            _tr[_b["name"]] = _b
+check(len(_tr) == 2 and all(len(_b.get("team_moves") or []) == len(_b["team"]) for _b in _tr.values()),
+      f"Orange: Sunburst's Emma and Ayami fight with 5.7's own moves ({ {_n: _b.get('team_moves') for _n, _b in _tr.items()} })")
+
+# ---------------------------------------------------------------- 36. the Orange Crew's trials and rules (Jordan's cards, 12-13)
+# Rudy: the speedboat target test in his Gym, then three type-matched one-on-one rounds on the cliff (win two: the badge);
+# Danny: the best-of-3 sled race before his battle; Luana: the first knockout loses; Drake: the stadium's field turns over
+# as his Pokemon go down. (src/world/orange_gyms.py, src/minigames/orange.py, battle.py field_change / _sky_soft_loss,
+# battle_double.py's first_ko; the data from kanto_handoff/orange_rom_tools/ogyms.py.)
+from src.world import orange_gyms as _og
+from src.minigames.orange import RudyBoatTest as _RBT, DannySledRace as _DSR
+from src import minigames as _mg
+
+
+def _o(area, text):
+    a = _area[area]
+    return next((o for o in list(a.get("explore_options") or []) + list(a.get("route_menu") or []) if o.get("text") == text), None)
+
+
+_rg = _o("TROVITA_ISLAND", "Rudy")["event"]
+_rc = _o("TROVITA_ISLAND", "Rudy ")["event"]
+_rs = (_rc.get("first") or _rc)["stages"][0] if _rc.get("world") == "orange_rematch" else _rc["stages"][0]
+check(_rg.get("world") == "orange_gyms" and _rg.get("trial") == "RudyBoatTest" and _rg["first"].get("flag") == "orange_rudy_outside"
+      and _rs.get("world") == "orange_gyms" and _rs.get("rounds") == ["ELECTRIC", "GRASS", "WATER"]
+      and _rs["battle"]["team"] == [125, 103, 121] and _rs["flag"] == "orange_rudy_badge",
+      "Orange: Rudy sets his speedboat target test in the Gym, then three rounds on the cliff: Electabuzz, Exeggutor, Starmie by type")
+_dn = _o("MT_NAVEL", "Danny")["event"]
+_dw = _dn.get("first") if _dn.get("world") == "orange_rematch" else _dn
+check(_dw.get("world") == "orange_gyms" and _dw.get("trial") == "DannySledRace" and _dw["first"]["battle"]["name"] == "Danny"
+      and "rematch" in _dn, "Orange: Danny's sled race comes before his battle at the summit (his rematch kept)")
+_lb = _o("KUMQUAT_ISLAND", "Luana ")["event"]
+check(bool(_lb["battle"]["battle_options"].get("first_ko")) and _lb["battle"]["battle_options"].get("double")
+      and any("first one of us to lose" in _l for _l in _lb["lines"]),
+      "Orange: Luana's double battle ends at the first knockout, and she says so")
+_dk = json.dumps(_area["PUMMELO_ISLAND"])
+check('"field_changes"' in _dk and '"after_kos": 4' in _dk, "Orange: Drake's battle turns the stadium's field over")
+
+check(_mg.GAMES.get("rudy") is _RBT and _mg.GAMES.get("danny") is _DSR and not _RBT.in_pool and not _DSR.in_pool,
+      "Orange: the two trials are games of their own, not in any Gym's random pool")
+
+
+class _M:
+    def __init__(self, types, hp=10, egg=False):
+        self.types, self.current_hp, self.is_egg = types, hp, egg
+
+
+_team = [_M(["FIRE"]), _M(["ELECTRIC"]), _M(["WATER", "ICE"]), _M(["GRASS"], hp=0)]
+check(_og.pick(_team, "ELECTRIC", []) == (1, None) and _og.pick(_team, "WATER", [1]) == (2, None)
+      and _og.pick(_team, "GRASS", [1, 2]) == (0, "none") and _og.pick(_team, "ELECTRIC", [1]) == (1, None)
+      and _og.pick([_M(["FIRE"], hp=0)], "WATER", []) == (None, None),
+      "Orange: each round sends your healthy Pokemon of its type (one you haven't sent first), else another healthy one")
+
+_won = []
+_t = _RBT(g, _won.append, level=2, partner=25)
+_t._play()
+for _ in range(60 * 60):
+    _up = [x for x in _t.targets if not x[2] and x[0] < _t.W - 60]
+    if _up:
+        _t.on_tap((int(_up[0][0]), _up[0][1]))
+    _t.step(); _t.frames += 1
+    if _t.phase != "PLAY":
+        break
+_t2 = _RBT(g, _won.append, level=2, partner=25)
+_t2._play()
+for _ in range(60 * 60):
+    _t2.step()
+    if _t2.phase != "PLAY":
+        break
+check(_t.phase == "WON" and _t2.phase == "LOST", f"Orange: Rudy's test is won by knocking the targets down, lost by letting them pass ({_t.phase}, {_t2.phase})")
+
+_s = _DSR(g, _won.append, level=2, partner=25)
+_s._play()
+for _ in range(60 * 120):
+    _s.drifts = []
+    _s._push()
+    _s.step()
+    if _s.phase != "PLAY":
+        break
+_s2 = _DSR(g, _won.append, level=2, partner=25)
+_s2._play()
+for _ in range(60 * 120):
+    _s2.step()
+    if _s2.phase != "PLAY":
+        break
+check(_s.phase == "WON" and _s.won == 2 and _s2.phase == "LOST" and _s2.lost == 2,
+      f"Orange: Danny's sled race is best of three heats ({_s.phase} {_s.won}-{_s.lost}, {_s2.phase} {_s2.won}-{_s2.lost})")
+
+# Luana's rule in a real double battle: a foe down first wins it; one of yours down first loses it, with no white-out
+story.level_cap_mode = "NONE"
+story.current_area_key = "KUMQUAT_ISLAND"
+_lo = {"double": True, "first_ko": "Luana's rule!"}
+for _who in ("opponent", "player"):
+    _me = [mk(25), mk(7), mk(1)]
+    for _p in _me:
+        _p.level = 50; _p.current_hp = _p.get_max_hp()
+    story.player_team = _me
+    _foes = [mk(105), mk(65)]
+    _db = _TBS(g, _foes, trainer_class="GYM_LEADER", trainer_name="Luana", is_boss_battle=True, options=_lo)
+    g.change_state(_db)
+    drive(_db, 300)
+    (_foes[0] if _who == "opponent" else _me[0]).current_hp = 0
+    _db._collect_faints()
+    _ended = _db._end_check()
+    if _who == "opponent":
+        _lw = (_ended, getattr(_db, "player_won", None))
+    else:
+        _ll = (_ended, _db._sky_soft_loss())
+check(_lw[0] and _lw[0] is True and _ll == (True, True),
+      f"Orange: in Luana's match one knockout ends it - hers first, you win; yours first, you lose but don't white out ({_lw}, {_ll})")
+
+story.current_area_key = "PUMMELO_ISLAND"
+_me = mk(25); _me.level = 50; _me.current_hp = _me.get_max_hp(); story.player_team = [_me]
+_fc = json.loads(_dk)
+_fcs = []
+def _find(o):
+    if isinstance(o, dict):
+        if o.get("field_changes"):
+            _fcs.append(o["field_changes"])
+        for v in o.values(): _find(v)
+    elif isinstance(o, list):
+        for v in o: _find(v)
+_find(_fc)
+_kb = _TBS(g, [mk(132), mk(95)], trainer_class="GYM_LEADER", trainer_name="Drake", is_boss_battle=True,
+           options={"no_switch": True, "field_changes": _fcs[0]})
+_f1 = (_kb.field_change(1), _kb.weather)
+_f3 = (_kb.field_change(3), _kb.weather, _kb.terrain())
+_f5 = (_kb.field_change(5), _kb.weather, _kb.terrain())
+check(_f1[1] == "SAND" and _f3[1] is None and _f3[2] == "grassy" and _f5[1] is None and _f5[2] is None
+      and all(_x[0] for _x in (_f1, _f3, _f5)) and _kb.field_change(9) == [],
+      f"Orange: Drake's field turns rock (a sandstorm), water, grass, ice, then plain as his Pokemon go down ({_f1}, {_f3}, {_f5})")
+
+# Rudy's rounds played through the world hook: one Pokemon each, the badge only with the second round won
+story.current_area_key = "TROVITA_ISLAND"
+_ps = [mk(25), mk(1), mk(7), mk(4)]
+for _p in _ps:
+    _p.level = 45; _p.current_hp = _p.get_max_hp()
+story.player_team = list(_ps)
+for _k in ("orange_rudy_round", "orange_rudy_wins", "orange_rudy_losses", "orange_rudy_sent", "orange_rudy_badge"):
+    story.story_flags.pop(_k, None)
+
+
+class _St:
+    def __init__(self):
+        self.game, self.said = g, []
+
+    def show_message(self, lines, callback=None):
+        self.said += list(lines)
+        if callback:
+            callback()
+
+
+def _round(won):
+    _st = _St()
+    _og.event(_st, _rs, [], _st.show_message)
+    _b = g.current_state.next_state
+    _sent = list(story.player_team)
+    _b.player_won = won
+    _b.exit_battle(lost=not won)
+    return _b, _sent, _st.said
+
+
+_b1, _s1, _w1 = _round(True)
+_b2, _s2, _w2 = _round(False)
+_lost2 = story.story_flags.get("orange_rudy_badge")
+_b3, _s3, _w3 = _round(True)
+check([_p.id for _p in _s1] == [25] and [_p.id for _p in _s2] == [1] and [_p.id for _p in _s3] == [7]
+      and _b1.battle_options.get("type_round") == "ELECTRIC" and [_p.id for _p in _b1.opponent_team] == [125]
+      and [_p.id for _p in _b3.opponent_team] == [121] and len(story.player_team) == 4,
+      f"Orange: Rudy's rounds send Pikachu against Electabuzz, Bulbasaur against Exeggutor, Squirtle against Starmie, one each, the team back after ({[_p.id for _p in _s1 + _s2 + _s3]})")
+check(_b1.victory_flag is None and _b2.victory_flag == _b3.victory_flag == "orange_rudy_badge" and not _lost2
+      and story.story_flags.get("orange_rudy_badge") and _b3.badge_reward == "SPIKE_SHELL"
+      and not story.story_flags.get("orange_rudy_round"),
+      f"...won two of three: the Spike Shell Badge with the deciding round (a lost deciding round gives nothing) ({_b3.victory_flag}, {getattr(_b3, 'badge_reward', None)})")
+story.story_flags.pop("orange_rudy_badge", None)
+_round(False); _round(False)
+_st = _St(); _og.event(_st, _rs, [], _st.show_message)
+check(story.story_flags.get("orange_rudy_round") is None and any("start all three rounds again" in _l for _l in _st.said),
+      "...two rounds lost: Rudy starts the three rounds over")
+
+# ---------------------------------------------------------------- 37. 5.7's water (Jordan's cards, 12-13)
+# A ring whirlpool is never cleared: with the Whirlpuller you're pulled through it to the far side every time; without, it
+# spins you round and throws you back. The storm over Shamouti freezes the sea: the storm map's sea tiles drawn as ice.
+_st = open_map("ORANGE_ROUTE_56", "FAIRCHILD_ISLAND")
+_ok = isinstance(_st, DungeonState) and str(_st.run.floor.decor.get((7, 30), "")).startswith("whirl:")
+_flags0 = dict(story.story_flags)
+story.inventory["WHIRLPULLER"] = 1
+_st.run.player, _st.facing = (6, 30), (1, 0)
+_st._whirlpool((7, 30))
+_p1 = tuple(_st.run.player)
+_st.run.player = (10, 30); _st.facing = (-1, 0)
+_st._whirlpool((8, 30))
+_p2 = tuple(_st.run.player)
+_cleared = {k for k in story.story_flags if k not in _flags0}
+check(_ok and _p1 == (9, 30) and _p2 == (6, 30) and not _cleared and str(_st.run.floor.decor.get((7, 30), "")).startswith("whirl:"),
+      f"Orange: the Whirlpuller pulls you through a ring whirlpool each way, and it stays a whirlpool ({_p1}, {_p2}, {_cleared})")
+story.inventory.pop("WHIRLPULLER", None)
+_st.run.player, _st.facing = (6, 30), (1, 0)
+_st._whirlpool((7, 30))
+_turned = set()
+for _ in range(80):
+    if getattr(_st, "_spin", 0):
+        _turned.add(tuple(_st.facing))
+    _st.update()
+    if not getattr(_st, "_spin", 0) and _turned:
+        break
+check(len(_turned) == 4 and tuple(_st.run.player) == (5, 30) and tuple(_st.facing) == (1, 0),
+      f"...without it the whirlpool spins you round and throws you back a tile ({sorted(_turned)}, {_st.run.player})")
+import pygame as _pgz
+_sm = _tm["SHAMOUTI_ISLAND"]["story_maps"][0]["map"]
+_ip = _pgz.image.load(os.path.join("assets", "graphics", "tiles", _sm["roofs"]["_picture"]["f"]))
+_c = _ip.get_at((25 * 16 + 8, 47 * 16 + 8))
+check(_sm["art"][47][25] == "." and _c.b > _c.r + 25 and _c.b > 200,
+      f"Orange: the storm freezes the sea round Shamouti: its sea tiles are pale blue ice you walk on ({tuple(_c)[:3]})")
 
 print(f"##### {len(fails)} failures")
