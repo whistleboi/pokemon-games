@@ -6446,8 +6446,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if not w:
             return
         _l = self._dl_live()
-        if _l and getattr(_l[0], "indoor", False):
-            return
+        if _l and getattr(_l[0], "indoor", False) and not (weather_fx.seasons_area(self.game, self.area_key).get("weather_floors")):
+            return   # (a cave's scene: no weather - but for its open floors with their own: Mt. Coronet's snowy mountainsides)
         weather_fx.draw(screen, view, w)
 
     CATCH_TINT = (8, 12, 24, 150)   # (how dark the map is under the catch screen)

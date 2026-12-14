@@ -393,4 +393,20 @@ check(_fr.wins(g, "sfactory_double") == 0 and not story.story_flags.get("frontie
 for _k in [k for k in story.story_flags if k.startswith("frontier_sfactory")]:
     story.story_flags.pop(_k)
 
+# ---- 12-14 leftovers (b): Platinum's zone weather - D05R0104/0105 heavy snow (6) on Mt. Coronet's floors 3 and 5 only; R227
+# and D16 (Stark Mountain's outside) volcanic ash (9): seasons "weather_floors", weather_fx map_fx
+from src.world import seasons as _sea, weather_fx as _wfx
+_wsv = (getattr(g, "weather_fx", True), getattr(g, "weather_spot", None))
+g.weather_fx = True
+_cor = {}
+for _fi in range(10):
+    g.weather_spot = ("MT_CORONET_BASE", _fi, (0, 0))
+    _cor[_fi] = (_sea.area_weather(g, "MT_CORONET_BASE"), _wfx.shown(g, "MT_CORONET_BASE"))
+_snowy = sorted(k for k, v in _cor.items() if v == ("SNOW", "SNOW"))
+_clear = all(v == (None, None) for k, v in _cor.items() if k not in (3, 5))
+check(_snowy == [3, 5] and _clear, f"Mt. Coronet: snow falls on its two snowy mountainsides only, as Platinum's zones ({_snowy}, {_clear})")
+_ash = {k: (_wfx.map_fx(g, k, floor=0), _wfx.map_fx(g, k, floor=1)) for k in ("SINNOH_ROUTE_227", "STARK_MOUNTAIN")}
+check(all(v == ("ASH", None) for v in _ash.values()), f"Route 227 and Stark Mountain's outside: ash falls, not inside the mountain ({_ash})")
+g.weather_fx, g.weather_spot = _wsv
+
 print(f"##### {fails} failures")

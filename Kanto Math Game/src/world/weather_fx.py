@@ -45,13 +45,21 @@ def outdoor_area(game, area_key):
     return STYLE_OF.get(str(area.get("battle_type") or "").lower(), "field") in OUTDOOR_STYLES
 
 
+def seasons_area(game, area_key):
+    """area_key's story entry ({} when it has none)."""
+    from src.world import seasons
+    return seasons._areas(game).get(area_key) or {}
+
+
 def shown(game, area_key):
     """The weather to draw over area_key's map now, or None (clear, or not under the sky; or game.weather_fx False - the
     checks' switch, so a pixel-exact map check doesn't hang on the day's weather)."""
     if getattr(game, "weather_fx", True) is False:
         return None
     w = today(game, area_key)
-    return w if w in DRAWN and outdoor_area(game, area_key) else None
+    open_floor = bool(seasons_area(game, area_key).get("weather_floors"))   # (a cave's open floors with their own weather - Mt.
+    #  Coronet's snowy mountainsides: seasons.area_weather's "weather_floors", 12-14)
+    return w if w in DRAWN and (outdoor_area(game, area_key) or open_floor) else None
 
 
 def draw(screen, view, weather, t=None):
