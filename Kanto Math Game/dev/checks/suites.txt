@@ -162,6 +162,7 @@ hoenn_hill             hoenn    world
 hoenn_pyramid          hoenn    world
 hoenn_side             hoenn    world
 hoenn_contest          hoenn    world
+hoenn_scenes           hoenn    world
 hoenn_looks            hoenn    look
 hoenn_maps             hoenn    maps
 hoenn_played           hoenn    story
