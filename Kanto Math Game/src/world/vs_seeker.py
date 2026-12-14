@@ -379,8 +379,8 @@ def rematch(game, area, index, info):
         if j >= 0:
             team, lv = made_team(game, area, index, info, j)
             out.update(team=team, levels=lv)
-            out.pop("movesets", None)
-            out.pop("team_moves", None)
+            for k in ("movesets", "team_moves", "team_items"):
+                out.pop(k, None)
         return _bigger_reward(info, out)
     if (info.get("rematch") or {}).get("tiers"):   # (the games' own stages: FireRed's)
         j = stage_for(story, area, index, info)
@@ -388,10 +388,12 @@ def rematch(game, area, index, info):
         if j >= 0:
             tier = info["rematch"]["tiers"][j]
             out.update(team=list(tier["team"]), levels=list(tier["levels"]))
-            out.pop("movesets", None)
-            out.pop("team_moves", None)
+            for k in ("movesets", "team_moves", "team_items", "held_items"):   # (the first team's: the stage brings its own)
+                out.pop(k, None)
             if tier.get("team_moves"):
                 out["team_moves"] = [list(m) for m in tier["team_moves"]]
+            if tier.get("team_items"):   # (its held items: ORAS's rematch teams, G3 12-13)
+                out["team_items"] = list(tier["team_items"])
         return _bigger_reward(info, out)
     tiers = (info.get("phone") or {}).get("tiers") or []
     if tiers:

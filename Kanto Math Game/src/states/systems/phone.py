@@ -60,11 +60,13 @@ class PhoneState(GameState):
     def draw(self):
         screen = self.game.screen
         f = self.game.assets.fonts
-        theme.menu_background(screen, ACCENT, "PHONE", f["button"], title_x=176)
+        from src.world import phone as _ph   # (Hoenn: the PokeNav's Match Call, G3 12-13)
+        mc = _ph.is_match_call(self.game.story_manager)
+        theme.menu_background(screen, ACCENT, "MATCH CALL" if mc else "PHONE", f["button"], title_x=176)
         if not self.book:
             Utils.draw_text_outline(screen, "Nobody has given you their number yet.", f["med"], WHITE, self.game.width // 2,
                                     self.game.height // 2, outline_color=theme.shade(ACCENT, 0.45))
-            Utils.draw_text_outline(screen, "Beat a trainer while you carry your Pokegear, and they may ask for yours!", f["small"] if "small" in f else f["med"],
+            Utils.draw_text_outline(screen, ("Beat a trainer while you carry your PokeNav, and they may ask for yours!" if mc else "Beat a trainer while you carry your Pokegear, and they may ask for yours!"), f["small"] if "small" in f else f["med"],
                                     WHITE, self.game.width // 2, self.game.height // 2 + 44, outline_color=theme.shade(ACCENT, 0.45))
         if self.box is not None:
             self.box.draw(screen)

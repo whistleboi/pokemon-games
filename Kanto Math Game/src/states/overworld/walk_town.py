@@ -2214,7 +2214,7 @@ class WalkTownState(TownWalkUps, CityState):
         if not self._busy() and getattr(self, "_phone_area", None) != self.area_key:   # (the phone: a call as you arrive; src/world/phone.py)
             self._phone_area = self.area_key
             from src.world import phone as _phone, vs_seeker as _vs
-            _lines = _phone.ring(self.game, self.area_key) or _vs.gift(self.game, self.area_key)   # (the VS Seeker: Vermilion, or a 2nd badge)
+            _lines = _phone.ring(self.game, self.area_key, town=True) or _vs.gift(self.game, self.area_key)   # (the VS Seeker: Vermilion, or a 2nd badge)
             if _lines:
                 self.show_message(_lines)
         if self.toast_timer > 0:

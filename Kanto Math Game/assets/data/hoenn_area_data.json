@@ -278,7 +278,7 @@
       "battle_type": "indoor",
       "wild_pool_percentages": null,
       "min_rounds": 0,
-      "trainer_pool": [{"name": "Aroma Lady Carnation", "class": "BEAUTY", "sprite": "em_tp_15.png", "team": [465, 189, 272, 71], "rewards": {"balls": 5}}, {"name": "Rich Boy Antoin", "class": "RICH_BOY", "sprite": "em_tp_23.png", "team": [169, 452, 110, 89], "rewards": {"balls": 5}}, {"name": "Fairy Tale Girl Josephine", "class": "LASS", "sprite": "exdy_fairytalegirl.png", "team": [547, 40, 685, 210], "rewards": {"balls": 5}}, {"name": "Poke Maniac Kelvin", "class": "PKMN_TRAINER", "sprite": "em_tp_25.png", "team": [464, 34, 473, 450], "rewards": {"balls": 5}}, {"name": "Bug Maniac Felix", "class": "PKMN_TRAINER", "sprite": "em_tp_31.png", "team": [212, 596, 214, 127], "rewards": {"balls": 5}}],
+      "trainer_pool": [{"name": "Aroma Lady Carnation", "class": "BEAUTY", "sprite": "em_tp_15.png", "team": [465, 189, 272, 71], "rewards": {"balls": 5}, "levels": [60, 60, 60, 60]}, {"name": "Rich Boy Antoin", "class": "RICH_BOY", "sprite": "em_tp_23.png", "team": [169, 452, 110, 89], "rewards": {"balls": 5}, "levels": [60, 60, 60, 60]}, {"name": "Fairy Tale Girl Josephine", "class": "LASS", "sprite": "exdy_fairytalegirl.png", "team": [547, 40, 685, 210], "rewards": {"balls": 5}, "levels": [60, 60, 60, 60]}, {"name": "Poke Maniac Kelvin", "class": "PKMN_TRAINER", "sprite": "em_tp_25.png", "team": [464, 34, 473, 450], "rewards": {"balls": 5}, "levels": [60, 60, 60, 60]}, {"name": "Bug Maniac Felix", "class": "PKMN_TRAINER", "sprite": "em_tp_31.png", "team": [212, 596, 214, 127], "rewards": {"balls": 5}, "levels": [60, 60, 60, 60]}],
       "route_menu": [
         {"text": "Game Corner clerk", "action": "GAME_CORNER"},
         {"text": "Tower attendant", "action": "FRONTIER", "facility": "tower"},
@@ -302,7 +302,7 @@
         {"text": "Maison regular", "action": "EVENT", "event": {"lines": ["Every battle's a single battle here. Your whole team gets healed in between."]}},
         {"text": "Maison spectator", "action": "EVENT", "event": {"lines": ["I just come to watch. The battle room's through the door behind the counter."]}},
         {"text": "FISH", "action": "FISH", "condition": "can_fish"},
-        {"text": "Wally", "action": "EVENT", "event": {"lines": ["Wally: {player_name}! I've been training here ever since the League. This Frontier's amazing!", "Wally: The Battle Maison's right here, too. But first... battle me!"], "flag": "battle_resort_wally", "battle": {"name": "Pokémon Trainer Wally", "class": "PKMN_TRAINER", "sprite": "em_tp_70.png", "team": [334, 301, 407, 462, 475], "levels": [64, 64, 64, 64, 66], "is_boss_battle": true, "rewards": {"balls": 10}, "dialogue": {"player_won": ["Wally: Well fought! I'll get even stronger, you'll see!"]}}, "done": ["Wally: I'm taking on the Battle Maison next. Let's both keep winning!"]}},
+        {"text": "Wally", "action": "EVENT", "event": {"lines": ["Wally: {player_name}! I've been training here ever since the League. This Frontier's amazing!", "Wally: The Battle Maison's right here, too. But first... battle me!"], "flag": "battle_resort_wally", "battle": {"name": "Pokémon Trainer Wally", "class": "PKMN_TRAINER", "sprite": "em_tp_70.png", "team": [334, 301, 407, 462, 475], "levels": [64, 64, 64, 64, 66], "is_boss_battle": true, "rewards": {"balls": 10}, "dialogue": {"player_won": ["Wally: Well fought! I'll get even stronger, you'll see!"]}, "movesets": {"334": ["AERIAL-ACE", "SAFEGUARD", "DRAGON-PULSE", "COTTON-GUARD"], "301": ["SING", "DISARMING-VOICE", "CHARM", "FEINT-ATTACK"], "407": ["SYNTHESIS", "LEECH-SEED", "PETAL-BLIZZARD", "TOXIC"], "462": ["SCREECH", "DISCHARGE", "TRI-ATTACK", "FLASH-CANNON"], "475": ["PSYCHO-CUT", "CLOSE-COMBAT", "SLASH", "SWORDS-DANCE"]}}, "done": ["Wally: I'm taking on the Battle Maison next. Let's both keep winning!"]}},
         {"text": "The Judge", "action": "EVENT", "event": {"lines": ["Judge: They call me the Judge. I can see a Pokemon's potential for greatness.", "Judge: Let me take a look at your first Pokemon..."], "judge": true}},
         {"text": "POKeMON DAY CARE ANNEX", "door": "annex", "action": "DAYCARE"},
         {"text": "Lady in a jam", "door": "annex", "action": "EVENT", "event": {"lines": ["Lady: Oh, how embarrassing... I'm $100 short. Could you possibly lend it to me?", "Lady: You're too kind! Here, take this as a token of my thanks."], "pay": 100, "gift_item": {"TM286": 1}, "flag": "got_tm87_annex", "fail": ["Lady: Oh, you don't have $100 either? How awful for us both..."], "done": ["Lady: I'll pay you back one day. Probably."]}},
@@ -455,7 +455,9 @@
           ],
           "rewards": {
             "balls": 5
-          }
+          },
+          "team_moves": [["FAKE-OUT", "ASSIST", "CHARM", "WAKE-UP-SLAP"], ["SING", "FEINT-ATTACK", "RETALIATE", "CHARM"], ["THUNDER-WAVE", "RETURN", "PLAY-ROUGH", "ATTRACT"]],
+          "held_items": {"301": "ORAN_BERRY"}
         },
         {
           "name": "Lady Anette",
@@ -641,7 +643,7 @@
       "region": "HOENN",
       "backgrounds": { "pokecenter": "petalburg_center.png", "pokemart": "petalburg_mart.png", "gym": "petalburg_gym.png" },
       "has_gym": true,
-      "gym": {"requirements": {"badges": 4, "fail_text": ["Dad: So you want to battle me? Earn four badges first.", "Then we'll see how strong you've become!"]}, "trainers": [{"name": "Ace Trainer Randall", "class": "ACE_TRAINER", "sprite": "em_tp_3.png", "team": [301], "levels": [28], "rewards": {"balls": 2}}, {"name": "Ace Trainer Mary", "class": "ACE_TRAINER", "sprite": "em_tp_20.png", "team": [301], "levels": [28], "rewards": {"balls": 2}}], "leader": {"name": "Norman", "class": "GYM_LEADER", "sprite": "em_tp_44.png", "team": [289, 288, 289], "levels": [28, 28, 30], "badge_reward": "BALANCE", "rewards": {"balls": 5, "TM257": 1}, "dialogue": {"intro": ["Dad: So you really did earn four badges, {player_name}. I'm proud of you. But in this Gym I'm not your father, I'm its Leader, and I won't go easy on you!"], "player_won": ["Dad: ...I lost to my own child. You've grown so strong, {player_name}. I couldn't be prouder.", "Dad: Take the Balance Badge. You earned it!"], "player_lost": ["Dad: Don't hang your head, {player_name}. Train hard and come back. Your dad will be right here waiting."]}, "victory_flag": "badge_balance_earned", "team_moves": [["RETALIATE", "YAWN", "FEINT-ATTACK", "ENCORE"], ["ENCORE", "FEINT-ATTACK", "RETALIATE", "FURY-SWIPES"], ["RETALIATE", "FEINT-ATTACK", "SWAGGER", "CHIP-AWAY"]]}},
+      "gym": {"requirements": {"badges": 4, "fail_text": ["Dad: So you want to battle me? Earn four badges first.", "Then we'll see how strong you've become!"]}, "trainers": [{"name": "Ace Trainer Randall", "class": "ACE_TRAINER", "sprite": "em_tp_3.png", "team": [301], "levels": [28], "rewards": {"balls": 2}}, {"name": "Ace Trainer Mary", "class": "ACE_TRAINER", "sprite": "em_tp_20.png", "team": [301], "levels": [28], "rewards": {"balls": 2}}], "leader": {"name": "Norman", "class": "GYM_LEADER", "sprite": "em_tp_44.png", "team": [289, 288, 289], "levels": [28, 28, 30], "badge_reward": "BALANCE", "rewards": {"balls": 5, "TM257": 1}, "dialogue": {"intro": ["Dad: So you really did earn four badges, {player_name}. I'm proud of you. But in this Gym I'm not your father, I'm its Leader, and I won't go easy on you!"], "player_won": ["Dad: ...I lost to my own child. You've grown so strong, {player_name}. I couldn't be prouder.", "Dad: Take the Balance Badge. You earned it!"], "player_lost": ["Dad: Don't hang your head, {player_name}. Train hard and come back. Your dad will be right here waiting."]}, "victory_flag": "badge_balance_earned", "team_moves": [["ENCORE", "RETALIATE", "YAWN", "FEINT-ATTACK"], ["FURY-SWIPES", "FEINT-ATTACK", "RETALIATE", "ENCORE"], ["CHIP-AWAY", "SWAGGER", "RETALIATE", "FEINT-ATTACK"]], "rematch": {"source": "Emerald", "after": "beat_hoenn_champion", "tiers": [{"team": [113, 289, 327, 289], "levels": [42, 42, 43, 45], "team_moves": [["LIGHT-SCREEN", "SING", "SKILL-SWAP", "FOCUS-PUNCH"], ["BLIZZARD", "SHADOW-BALL", "DOUBLE-EDGE", "FIRE-BLAST"], ["TEETER-DANCE", "SKILL-SWAP", "FACADE", "HYPNOSIS"], ["HYPER-BEAM", "FLAMETHROWER", "THUNDERBOLT", "SHADOW-BALL"]], "team_items": [null, "SITRUS_BERRY", null, "SITRUS_BERRY"], "double": true}, {"team": [289, 113, 115, 327, 289], "levels": [47, 47, 45, 48, 50], "team_moves": [["BLIZZARD", "SHADOW-BALL", "DOUBLE-EDGE", "FIRE-BLAST"], ["LIGHT-SCREEN", "SING", "SKILL-SWAP", "FOCUS-PUNCH"], ["FAKE-OUT", "DIZZY-PUNCH", "ENDURE", "REVERSAL"], ["TEETER-DANCE", "SKILL-SWAP", "FACADE", "HYPNOSIS"], ["HYPER-BEAM", "FLAMETHROWER", "THUNDERBOLT", "SHADOW-BALL"]], "team_items": ["SITRUS_BERRY", null, null, null, "SITRUS_BERRY"], "double": true}, {"team": [289, 242, 115, 327, 289], "levels": [52, 52, 50, 53, 55], "team_moves": [["BLIZZARD", "SHADOW-BALL", "DOUBLE-EDGE", "FIRE-BLAST"], ["LIGHT-SCREEN", "SING", "SKILL-SWAP", "FOCUS-PUNCH"], ["FAKE-OUT", "DIZZY-PUNCH", "ENDURE", "REVERSAL"], ["TEETER-DANCE", "SKILL-SWAP", "FACADE", "HYPNOSIS"], ["HYPER-BEAM", "FLAMETHROWER", "THUNDERBOLT", "SHADOW-BALL"]], "team_items": ["SITRUS_BERRY", null, null, null, "SITRUS_BERRY"], "double": true}, {"team": [289, 242, 115, 128, 327, 289], "levels": [57, 57, 55, 57, 58, 60], "team_moves": [["BLIZZARD", "SHADOW-BALL", "DOUBLE-EDGE", "FIRE-BLAST"], ["PROTECT", "SING", "SKILL-SWAP", "FOCUS-PUNCH"], ["FAKE-OUT", "DIZZY-PUNCH", "ENDURE", "REVERSAL"], ["TAKE-DOWN", "PROTECT", "FIRE-BLAST", "EARTHQUAKE"], ["TEETER-DANCE", "SKILL-SWAP", "FACADE", "HYPNOSIS"], ["HYPER-BEAM", "FLAMETHROWER", "THUNDERBOLT", "SHADOW-BALL"]], "team_items": ["SITRUS_BERRY", null, null, null, null, "SITRUS_BERRY"], "double": true}]}}},
       "travel_options": [
         { "text": "Route 102", "target_area": "HOENN_ROUTE_102" },
         { "text": "Route 104", "target_area": "HOENN_ROUTE_104" }
@@ -663,7 +665,7 @@
       "region": "HOENN",
       "backgrounds": { "pokecenter": "rustboro_center.png", "pokemart": "rustboro_mart.png", "gym": "rustboro_gym.png" },
       "has_gym": true,
-      "gym": {"trainers": [{"name": "Youngster Josh", "class": "YOUNGSTER", "sprite": "em_tp_53.png", "team": [74], "rewards": {"balls": 2}}, {"name": "Hiker Marc", "class": "HIKER", "sprite": "em_tp_0.png", "team": [74, 299], "rewards": {"balls": 2}}], "leader": {"name": "Roxanne", "class": "GYM_LEADER", "sprite": "em_tp_40.png", "team": [74, 299], "levels": [12, 14], "badge_reward": "STONE", "rewards": {"balls": 5, "TM036": 1}, "dialogue": {"intro": ["Roxanne: Welcome to the Rustboro City Gym! I'm Roxanne, the Rock-type Gym Leader."], "player_won": ["Your strategy was flawless!"], "player_lost": ["Don't worry, you'll get it next time."]}, "victory_flag": "badge_stone_earned", "movesets": {"74": ["TACKLE", "DEFENSE-CURL", "ROCK-THROW", "ROCK-TOMB"], "299": ["BLOCK", "HARDEN", "TACKLE", "ROCK-TOMB"]}}},
+      "gym": {"trainers": [{"name": "Youngster Josh", "class": "YOUNGSTER", "sprite": "em_tp_53.png", "team": [74], "rewards": {"balls": 2}, "team_moves": [["TACKLE", "DEFENSE-CURL"], ["TACKLE"]]}, {"name": "Hiker Marc", "class": "HIKER", "sprite": "em_tp_0.png", "team": [74, 299], "rewards": {"balls": 2}, "levels": [12, 14]}], "leader": {"name": "Roxanne", "class": "GYM_LEADER", "sprite": "em_tp_40.png", "team": [74, 299], "levels": [12, 14], "badge_reward": "STONE", "rewards": {"balls": 5, "TM036": 1}, "dialogue": {"intro": ["Roxanne: Welcome to the Rustboro City Gym! I'm Roxanne, the Rock-type Gym Leader."], "player_won": ["Your strategy was flawless!"], "player_lost": ["Don't worry, you'll get it next time."]}, "victory_flag": "badge_stone_earned", "movesets": {"74": ["TACKLE", "DEFENSE-CURL", "ROCK-TOMB"], "299": ["TACKLE", "HARDEN", "ROCK-TOMB"]}, "rematch": {"source": "Emerald", "after": "beat_hoenn_champion", "tiers": [{"team": [76, 140, 95, 299], "levels": [32, 35, 35, 37], "team_moves": [["PROTECT", "ROLLOUT", "MAGNITUDE", "EXPLOSION"], ["SWORDS-DANCE", "ICE-BEAM", "SURF", "ROCK-SLIDE"], ["IRON-TAIL", "EXPLOSION", "ROAR", "ROCK-SLIDE"], ["DOUBLE-TEAM", "EXPLOSION", "PROTECT", "ROCK-SLIDE"]], "team_items": [null, "SITRUS_BERRY", null, "SITRUS_BERRY"], "double": true}, {"team": [138, 76, 141, 95, 299], "levels": [37, 37, 40, 40, 42], "team_moves": [["PROTECT", "ICE-BEAM", "ROCK-SLIDE", "SURF"], ["PROTECT", "ROLLOUT", "MAGNITUDE", "EXPLOSION"], ["SWORDS-DANCE", "ICE-BEAM", "SURF", "ROCK-SLIDE"], ["IRON-TAIL", "EXPLOSION", "ROAR", "ROCK-SLIDE"], ["DOUBLE-TEAM", "EXPLOSION", "PROTECT", "ROCK-SLIDE"]], "team_items": [null, null, "SITRUS_BERRY", null, "SITRUS_BERRY"], "double": true}, {"team": [139, 76, 141, 95, 299], "levels": [42, 42, 45, 45, 47], "team_moves": [["PROTECT", "ICE-BEAM", "ROCK-SLIDE", "SURF"], ["PROTECT", "ROLLOUT", "EARTHQUAKE", "EXPLOSION"], ["SWORDS-DANCE", "ICE-BEAM", "SURF", "ROCK-SLIDE"], ["IRON-TAIL", "EXPLOSION", "ROAR", "ROCK-SLIDE"], ["DOUBLE-TEAM", "EXPLOSION", "PROTECT", "ROCK-SLIDE"]], "team_items": [null, null, "SITRUS_BERRY", null, "SITRUS_BERRY"], "double": true}, {"team": [142, 76, 139, 141, 208, 299], "levels": [47, 47, 47, 50, 50, 52], "team_moves": [["ROCK-SLIDE", "HYPER-BEAM", "SUPERSONIC", "PROTECT"], ["FOCUS-PUNCH", "ROLLOUT", "EARTHQUAKE", "EXPLOSION"], ["PROTECT", "ICE-BEAM", "ROCK-SLIDE", "SURF"], ["SWORDS-DANCE", "ICE-BEAM", "SURF", "ROCK-SLIDE"], ["IRON-TAIL", "EXPLOSION", "ROAR", "ROCK-SLIDE"], ["DOUBLE-TEAM", "EXPLOSION", "PROTECT", "ROCK-SLIDE"]], "team_items": [null, null, null, "SITRUS_BERRY", null, "SITRUS_BERRY"], "double": true}]}}},
       "travel_options": [
         { "text": "Route 104", "target_area": "HOENN_ROUTE_104" },
         { "text": "Route 115", "target_area": "HOENN_ROUTE_115" },
@@ -685,7 +687,7 @@
       "region": "HOENN",
       "backgrounds": { "pokecenter": "dewford_center.png", "pokemart": "dewford_mart.png", "gym": "dewford_gym.png" },
       "has_gym": true,
-      "gym": {"trainers": [{"name": "Blackbelt Koichi", "class": "BLACKBELT", "sprite": "em_tp_11.png", "team": [66], "rewards": {"balls": 2}}], "leader": {"name": "Brawly", "class": "GYM_LEADER", "sprite": "em_tp_41.png", "team": [66, 296], "levels": [14, 16], "badge_reward": "KNUCKLE", "rewards": {"balls": 5, "RARE_CANDY": 3, "TM064": 1}, "dialogue": {"intro": ["Brawly: Welcome to the Dewford Town Gym! I'm Brawly, the Fighting-type Gym Leader."], "player_won": ["You're a real wave!"], "player_lost": ["Don't worry, you'll get it next time."]}, "victory_flag": "badge_knuckle_earned", "movesets": {"66": ["KARATE-CHOP", "LOW-KICK", "SEISMIC-TOSS", "BULK-UP"], "296": ["ARM-THRUST", "VITAL-THROW", "REVERSAL", "BULK-UP"]}}, "requirements": {"badges": 1, "fail_text": ["Brawly is only accepting challengers with 1 Hoenn badge.", "Come back after you've beaten the earlier Gyms!"]}},
+      "gym": {"trainers": [{"name": "Blackbelt Koichi", "class": "BLACKBELT", "sprite": "em_tp_11.png", "team": [66], "rewards": {"balls": 2}, "levels": [28]}], "leader": {"name": "Brawly", "class": "GYM_LEADER", "sprite": "em_tp_41.png", "team": [66, 296], "levels": [14, 16], "badge_reward": "KNUCKLE", "rewards": {"balls": 5, "RARE_CANDY": 3, "TM064": 1}, "dialogue": {"intro": ["Brawly: Welcome to the Dewford Town Gym! I'm Brawly, the Fighting-type Gym Leader."], "player_won": ["You're a real wave!"], "player_lost": ["Don't worry, you'll get it next time."]}, "victory_flag": "badge_knuckle_earned", "movesets": {"66": ["LEER", "KARATE-CHOP", "SEISMIC-TOSS", "BULK-UP"], "296": ["ARM-THRUST", "KNOCK-OFF", "SAND-ATTACK", "BULK-UP"]}, "rematch": {"source": "Emerald", "after": "beat_hoenn_champion", "tiers": [{"team": [68, 307, 237, 297], "levels": [33, 33, 35, 37], "team_moves": [["KARATE-CHOP", "ROCK-SLIDE", "FOCUS-PUNCH", "BULK-UP"], ["PSYCHIC", "LIGHT-SCREEN", "REFLECT", "FOCUS-PUNCH"], ["PURSUIT", "COUNTER", "PROTECT", "TRIPLE-KICK"], ["FAKE-OUT", "FOCUS-PUNCH", "BELLY-DRUM", "EARTHQUAKE"]], "team_items": ["SITRUS_BERRY", null, null, "SITRUS_BERRY"], "double": true}, {"team": [68, 308, 237, 297], "levels": [38, 38, 40, 42], "team_moves": [["KARATE-CHOP", "ROCK-SLIDE", "FOCUS-PUNCH", "BULK-UP"], ["PSYCHIC", "LIGHT-SCREEN", "REFLECT", "FOCUS-PUNCH"], ["PURSUIT", "COUNTER", "PROTECT", "TRIPLE-KICK"], ["FAKE-OUT", "FOCUS-PUNCH", "BELLY-DRUM", "EARTHQUAKE"]], "team_items": ["SITRUS_BERRY", null, null, "SITRUS_BERRY"], "double": true}, {"team": [107, 68, 308, 237, 297], "levels": [40, 43, 43, 45, 47], "team_moves": [["SKY-UPPERCUT", "PROTECT", "FIRE-PUNCH", "ICE-PUNCH"], ["KARATE-CHOP", "ROCK-SLIDE", "FOCUS-PUNCH", "BULK-UP"], ["FOCUS-PUNCH", "LIGHT-SCREEN", "REFLECT", "PSYCHIC"], ["PURSUIT", "COUNTER", "PROTECT", "TRIPLE-KICK"], ["FAKE-OUT", "FOCUS-PUNCH", "BELLY-DRUM", "EARTHQUAKE"]], "team_items": [null, "SITRUS_BERRY", null, null, "SITRUS_BERRY"], "double": true}, {"team": [106, 107, 68, 308, 237, 297], "levels": [46, 46, 48, 48, 50, 52], "team_moves": [["MEGA-KICK", "FOCUS-PUNCH", "EARTHQUAKE", "BULK-UP"], ["SKY-UPPERCUT", "PROTECT", "FIRE-PUNCH", "ICE-PUNCH"], ["CROSS-CHOP", "ROCK-SLIDE", "FOCUS-PUNCH", "BULK-UP"], ["FOCUS-PUNCH", "LIGHT-SCREEN", "REFLECT", "PSYCHIC"], ["PURSUIT", "COUNTER", "PROTECT", "TRIPLE-KICK"], ["FAKE-OUT", "FOCUS-PUNCH", "BELLY-DRUM", "EARTHQUAKE"]], "team_items": [null, null, "SITRUS_BERRY", null, null, "SITRUS_BERRY"], "double": true}]}}, "requirements": {"badges": 1, "fail_text": ["Brawly is only accepting challengers with 1 Hoenn badge.", "Come back after you've beaten the earlier Gyms!"]}},
       "travel_options": [
         {"text": "Route 106", "target_area": "HOENN_ROUTE_106"},
         {"text": "Route 107", "target_area": "HOENN_ROUTE_107", "condition": "has_item:HM_SURF"},
@@ -748,7 +750,7 @@
       "region": "HOENN",
       "backgrounds": { "pokecenter": "mauville_center.png", "pokemart": "mauville_mart.png", "gym": "mauville_gym.png" },
       "has_gym": true,
-      "gym": {"trainers": [{"name": "Guitarist Kirk", "class": "GUITARIST", "sprite": "em_tp_27.png", "team": [309], "rewards": {"balls": 2}}], "leader": {"name": "Wattson", "class": "GYM_LEADER", "sprite": "em_tp_42.png", "team": [81, 100, 82], "levels": [19, 19, 21], "badge_reward": "DYNAMO", "rewards": {"balls": 5, "TM048": 1}, "dialogue": {"intro": ["Wattson: Welcome to the Mauville City Gym! I'm Wattson, the Electric-type Gym Leader."], "player_won": ["Shocking performance!"], "player_lost": ["Don't worry, you'll get it next time."]}, "victory_flag": "badge_dynamo_earned", "movesets": {"81": ["THUNDER-SHOCK", "SUPERSONIC", "SONICBOOM", "THUNDER-WAVE"], "100": ["ROLLOUT", "SPARK", "SONICBOOM", "SELF-DESTRUCT"], "82": ["SHOCK-WAVE", "SUPERSONIC", "SONICBOOM", "THUNDER-WAVE"]}}, "requirements": {"badges": 2, "fail_text": ["Wattson is only accepting challengers with 2 Hoenn badges.", "Come back after you've beaten the earlier Gyms!"], "flags": ["defeated_wally_mauville"]}},
+      "gym": {"trainers": [{"name": "Guitarist Kirk", "class": "GUITARIST", "sprite": "em_tp_27.png", "team": [309], "rewards": {"balls": 2}, "movesets": {"81": ["THUNDER-WAVE", "VOLT-SWITCH", "TACKLE"], "309": ["VOLT-SWITCH", "QUICK-ATTACK", "ODOR-SLEUTH"]}}], "leader": {"name": "Wattson", "class": "GYM_LEADER", "sprite": "em_tp_42.png", "team": [81, 100, 82], "levels": [19, 19, 21], "badge_reward": "DYNAMO", "rewards": {"balls": 5, "TM048": 1}, "dialogue": {"intro": ["Wattson: Welcome to the Mauville City Gym! I'm Wattson, the Electric-type Gym Leader."], "player_won": ["Shocking performance!"], "player_lost": ["Don't worry, you'll get it next time."]}, "victory_flag": "badge_dynamo_earned", "movesets": {"81": ["THUNDER-WAVE", "TACKLE", "VOLT-SWITCH"], "100": ["ROLLOUT", "CHARGE", "VOLT-SWITCH"], "82": ["SUPERSONIC", "MAGNET-BOMB", "VOLT-SWITCH"]}, "rematch": {"source": "Emerald", "after": "beat_hoenn_champion", "tiers": [{"team": [179, 101, 82, 310], "levels": [36, 36, 38, 40], "team_moves": [["THUNDER", "PROTECT", "THUNDER-WAVE", "LIGHT-SCREEN"], ["ROLLOUT", "THUNDER", "EXPLOSION", "RAIN-DANCE"], ["SUPERSONIC", "PROTECT", "THUNDER", "RAIN-DANCE"], ["BITE", "THUNDER-WAVE", "THUNDER", "PROTECT"]], "team_items": [null, null, "SITRUS_BERRY", "SITRUS_BERRY"], "double": true}, {"team": [25, 180, 101, 82, 310], "levels": [39, 41, 41, 43, 45], "team_moves": [["THUNDER", "SLAM", "RAIN-DANCE", "SHOCK-WAVE"], ["THUNDER", "PROTECT", "THUNDER-WAVE", "LIGHT-SCREEN"], ["ROLLOUT", "THUNDER", "EXPLOSION", "RAIN-DANCE"], ["SUPERSONIC", "PROTECT", "THUNDER", "RAIN-DANCE"], ["BITE", "THUNDER-WAVE", "THUNDER", "PROTECT"]], "team_items": [null, null, null, "SITRUS_BERRY", "SITRUS_BERRY"], "double": true}, {"team": [26, 181, 101, 82, 310], "levels": [44, 46, 46, 48, 50], "team_moves": [["THUNDER", "SLAM", "RAIN-DANCE", "PROTECT"], ["THUNDER", "PROTECT", "THUNDER-WAVE", "LIGHT-SCREEN"], ["ROLLOUT", "THUNDER", "EXPLOSION", "RAIN-DANCE"], ["SUPERSONIC", "PROTECT", "THUNDER", "RAIN-DANCE"], ["BITE", "THUNDER-WAVE", "THUNDER", "PROTECT"]], "team_items": [null, null, null, "SITRUS_BERRY", "SITRUS_BERRY"], "double": true}, {"team": [125, 26, 181, 101, 82, 310], "levels": [50, 51, 51, 53, 53, 55], "team_moves": [["SWIFT", "FOCUS-PUNCH", "THUNDER-PUNCH", "LIGHT-SCREEN"], ["THUNDER", "SLAM", "RAIN-DANCE", "PROTECT"], ["THUNDER", "PROTECT", "THUNDER-WAVE", "LIGHT-SCREEN"], ["ROLLOUT", "THUNDER", "EXPLOSION", "RAIN-DANCE"], ["SUPERSONIC", "PROTECT", "THUNDER", "RAIN-DANCE"], ["BITE", "THUNDER-WAVE", "THUNDER", "PROTECT"]], "team_items": [null, null, null, null, "SITRUS_BERRY", "SITRUS_BERRY"], "double": true}]}}, "requirements": {"badges": 2, "fail_text": ["Wattson is only accepting challengers with 2 Hoenn badges.", "Come back after you've beaten the earlier Gyms!"], "flags": ["defeated_wally_mauville"]}},
       "travel_options": [
         {"text": "Route 110", "target_area": "HOENN_ROUTE_110"},
         {"text": "Route 111", "target_area": "HOENN_ROUTE_111", "condition": "has_item:HM_ROCK_SMASH"},
@@ -811,7 +813,7 @@
       "region": "HOENN",
       "backgrounds": { "pokecenter": "lavaridge_center.png", "pokemart": "lavaridge_mart.png", "gym": "lavaridge_gym.png" },
       "has_gym": true,
-      "gym": {"trainers": [{"name": "Kindler Jeff", "class": "KINDLER", "sprite": "em_tp_28.png", "team": [322], "rewards": {"balls": 2}}], "leader": {"name": "Flannery", "class": "GYM_LEADER", "sprite": "em_tp_43.png", "team": [218, 322, 324], "levels": [26, 26, 28], "badge_reward": "HEAT", "rewards": {"balls": 5, "RARE_CANDY": 3, "ROOT_FOSSIL": 1, "TM157": 1}, "dialogue": {"intro": ["Flannery: Welcome to the Lavaridge Town Gym! I'm Flannery, the Fire-type Gym Leader."], "player_won": ["You're too hot to handle!", "Take this Root Fossil too. The fossil lab in Rustboro City can revive it!"], "player_lost": ["Don't worry, you'll get it next time."]}, "victory_flag": "badge_heat_earned", "movesets": {"218": ["OVERHEAT", "SMOG", "LIGHT-SCREEN", "SUNNY-DAY"], "324": ["OVERHEAT", "SUNNY-DAY", "BODY-SLAM", "ATTRACT"]}}, "requirements": {"badges": 3, "fail_text": ["Flannery is only accepting challengers with 3 Hoenn badges.", "Come back after you've beaten the earlier Gyms!"]}},
+      "gym": {"trainers": [{"name": "Kindler Jeff", "class": "KINDLER", "sprite": "em_tp_28.png", "team": [322], "rewards": {"balls": 2}, "levels": [22]}], "leader": {"name": "Flannery", "class": "GYM_LEADER", "sprite": "em_tp_43.png", "team": [218, 322, 324], "levels": [26, 26, 28], "badge_reward": "HEAT", "rewards": {"balls": 5, "RARE_CANDY": 3, "ROOT_FOSSIL": 1, "TM157": 1}, "dialogue": {"intro": ["Flannery: Welcome to the Lavaridge Town Gym! I'm Flannery, the Fire-type Gym Leader."], "player_won": ["You're too hot to handle!", "Take this Root Fossil too. The fossil lab in Rustboro City can revive it!"], "player_lost": ["Don't worry, you'll get it next time."]}, "victory_flag": "badge_heat_earned", "movesets": {"218": ["OVERHEAT", "ROCK-THROW", "LIGHT-SCREEN", "SUNNY-DAY"], "322": ["EARTH-POWER", "LAVA-PLUME", "AMNESIA", "SUNNY-DAY"], "324": ["OVERHEAT", "BODY-SLAM", "CURSE", "SUNNY-DAY"]}, "rematch": {"source": "Emerald", "after": "beat_hoenn_champion", "tiers": [{"team": [219, 77, 323, 324], "levels": [38, 36, 38, 40], "team_moves": [["OVERHEAT", "ATTRACT", "LIGHT-SCREEN", "ROCK-SLIDE"], ["FLAMETHROWER", "ATTRACT", "SOLAR-BEAM", "BOUNCE"], ["OVERHEAT", "SUNNY-DAY", "EARTHQUAKE", "ATTRACT"], ["OVERHEAT", "SUNNY-DAY", "EXPLOSION", "ATTRACT"]], "team_items": ["WHITE_HERB", null, "WHITE_HERB", "WHITE_HERB"], "double": true}, {"team": [58, 219, 77, 323, 324], "levels": [41, 43, 41, 43, 45], "team_moves": [["HELPING-HAND", "FLAMETHROWER", "ROAR", "SUNNY-DAY"], ["OVERHEAT", "ATTRACT", "LIGHT-SCREEN", "ROCK-SLIDE"], ["FLAMETHROWER", "ATTRACT", "SOLAR-BEAM", "BOUNCE"], ["OVERHEAT", "SUNNY-DAY", "EARTHQUAKE", "ATTRACT"], ["OVERHEAT", "SUNNY-DAY", "EXPLOSION", "ATTRACT"]], "team_items": [null, "WHITE_HERB", null, "WHITE_HERB", "WHITE_HERB"], "double": true}, {"team": [228, 58, 219, 78, 323, 324], "levels": [46, 46, 48, 46, 48, 50], "team_moves": [["ROAR", "SOLAR-BEAM", "TAUNT", "SUNNY-DAY"], ["HELPING-HAND", "FLAMETHROWER", "SUNNY-DAY", "ROAR"], ["OVERHEAT", "ATTRACT", "LIGHT-SCREEN", "ROCK-SLIDE"], ["FLAMETHROWER", "ATTRACT", "SOLAR-BEAM", "BOUNCE"], ["OVERHEAT", "SUNNY-DAY", "EARTHQUAKE", "ATTRACT"], ["OVERHEAT", "SUNNY-DAY", "EXPLOSION", "ATTRACT"]], "team_items": [null, null, "WHITE_HERB", null, "WHITE_HERB", "WHITE_HERB"], "double": true}, {"team": [59, 219, 229, 78, 323, 324], "levels": [51, 53, 51, 51, 53, 55], "team_moves": [["HELPING-HAND", "FLAMETHROWER", "SUNNY-DAY", "ROAR"], ["OVERHEAT", "ATTRACT", "LIGHT-SCREEN", "ROCK-SLIDE"], ["ROAR", "SOLAR-BEAM", "TAUNT", "SUNNY-DAY"], ["FLAMETHROWER", "ATTRACT", "SOLAR-BEAM", "BOUNCE"], ["OVERHEAT", "SUNNY-DAY", "EARTHQUAKE", "ATTRACT"], ["OVERHEAT", "SUNNY-DAY", "EXPLOSION", "ATTRACT"]], "team_items": [null, "WHITE_HERB", null, null, "WHITE_HERB", "WHITE_HERB"], "double": true}]}}, "requirements": {"badges": 3, "fail_text": ["Flannery is only accepting challengers with 3 Hoenn badges.", "Come back after you've beaten the earlier Gyms!"]}},
       "travel_options": [
         { "text": "Route 112", "target_area": "HOENN_ROUTE_112" }
       ],
@@ -832,14 +834,14 @@
         {"text": "Old woman", "door": "hiddenpower", "action": "EVENT", "color": "BLUE", "event": {"lines": ["Old woman: Hidden Power's type is different for every Pokémon. It's a little mystery, isn't it?"]}},
         {"text": "Little girl", "door": "spinda", "action": "EVENT", "color": "GOLD", "flag_condition": "not fortree_skitty_trade", "event": {"requires": ["party_has:327"], "fail": ["Little girl: I really want a Spinda! You can find them on Route 113. I'd trade my Skitty for one!"], "lines": ["Little girl: A Spinda! Will you trade it for my Skitty? Yay, thank you!"], "trade": {"want": 327, "give": 300, "item": "MAGOST_BERRY"}, "flag": "fortree_skitty_trade"}},
         {"text": "Wingull's trainer", "door": "wingull", "action": "EVENT", "color": "BLUE", "event": {"requires": ["mossdeep_wingull_letter"], "fail": ["Breeder: My Wingull carries letters all the way to Mossdeep and back. It's off on an errand now!"], "lines": ["Breeder: Oh! My Wingull just flew in from Mossdeep with a letter. You met the girl there?", "Breeder: It found this on the way. A Mental Herb! Please, take it as thanks."], "gift_item": {"MENTAL_HERB": 1}, "flag": "got_mental_herb_fortree", "done": ["Breeder: Wingull and that girl in Mossdeep keep the letters flying. Isn't it sweet?"]}},
-        {"text": "Aarune", "door": "guild", "action": "EVENT", "color": "GOLD", "event": {"lines": ["Aarune: Welcome to the Secret Base Guild! I've set up here. Fancy a battle?"], "battle": {"name": "Secret Base Expert Aarune", "class": "PKMN_TRAINER", "sprite": "ranger_m.png", "team": [330], "levels": [23], "rewards": {"balls": 3}, "dialogue": {"player_won": ["Aarune: Hah! You're the real deal. One day I'll show you the perfect Super-Secret Base!"]}}, "flag": "beat_aarune_fortree", "done": ["Aarune: Come back once the Guild's all set up!"]}}]},
+        {"text": "Aarune", "door": "guild", "action": "EVENT", "color": "GOLD", "event": {"lines": ["Aarune: Welcome to the Secret Base Guild! I've set up here. Fancy a battle?"], "battle": {"name": "Secret Base Expert Aarune", "class": "PKMN_TRAINER", "sprite": "ranger_m.png", "team": [330], "levels": [23], "rewards": {"balls": 3}, "dialogue": {"player_won": ["Aarune: Hah! You're the real deal. One day I'll show you the perfect Super-Secret Base!"]}, "movesets": {"330": ["SECRET-POWER", "FLY", "EARTH-POWER", "DRAGON-CLAW"]}, "held_items": {"330": "NORMAL_GEM"}}, "flag": "beat_aarune_fortree", "done": ["Aarune: Come back once the Guild's all set up!"]}}]},
     "FORTREE_CITY": {"mart_stock": ["POKE_BALLS", "GREAT_BALL@1", "ULTRA_BALL@3", "POTION", "SUPER_POTION@1", "HYPER_POTION@2", "MAX_POTION@4", "FULL_RESTORE@5", "REVIVE@2", "ANTIDOTE", "PARALYZE_HEAL@1", "AWAKENING@1", "BURN_HEAL@1", "ICE_HEAL@1", "FULL_HEAL@3", "ESCAPE_ROPE@2", "REPEL@1", "SUPER_REPEL@2", "MAX_REPEL@3", "WEATHER_ROCKS"], 
       "area_type": "town",
       "route_name": "Fortree City",
       "region": "HOENN",
       "backgrounds": { "pokecenter": "fortree_center.png", "pokemart": "fortree_mart.png", "gym": "fortree_gym.png" },
       "has_gym": true,
-      "gym": {"trainers": [{"name": "Bird Keeper Jared", "class": "BIRD_KEEPER", "sprite": "em_tp_4.png", "team": [333], "rewards": {"balls": 2}}], "leader": {"name": "Winona", "class": "GYM_LEADER", "sprite": "em_tp_45.png", "team": [277, 279, 227, 334], "levels": [33, 33, 33, 35], "badge_reward": "FEATHER", "rewards": {"balls": 5, "RARE_CANDY": 3, "TM268": 1}, "dialogue": {"intro": ["Winona: Welcome to the Fortree City Gym! I'm Winona, the Flying-type Gym Leader."], "player_won": ["You soared above me!"], "player_lost": ["Don't worry, you'll get it next time."]}, "victory_flag": "badge_feather_earned", "movesets": {"277": ["QUICK-ATTACK", "AERIAL-ACE", "DOUBLE-TEAM", "ENDEAVOR"], "279": ["WATER-GUN", "SUPERSONIC", "PROTECT", "AERIAL-ACE"], "227": ["SAND-ATTACK", "FURY-ATTACK", "STEEL-WING", "AERIAL-ACE"], "334": ["EARTHQUAKE", "DRAGONBREATH", "DRAGON-DANCE", "AERIAL-ACE"]}}, "requirements": {"badges": 5, "fail_text": ["Something invisible is blocking the Gym door!", "Winona needs 5 Hoenn badges, and you'll need a way to see what's in the way.", "Steven was heading east to Route 120..."], "flags": ["got_starter_mega_stone"]}},
+      "gym": {"trainers": [{"name": "Bird Keeper Jared", "class": "BIRD_KEEPER", "sprite": "em_tp_4.png", "team": [333], "rewards": {"balls": 2}}], "leader": {"name": "Winona", "class": "GYM_LEADER", "sprite": "em_tp_45.png", "team": [277, 279, 227, 334], "levels": [33, 33, 33, 35], "badge_reward": "FEATHER", "rewards": {"balls": 5, "RARE_CANDY": 3, "TM268": 1}, "dialogue": {"intro": ["Winona: Welcome to the Fortree City Gym! I'm Winona, the Flying-type Gym Leader."], "player_won": ["You soared above me!"], "player_lost": ["Don't worry, you'll get it next time."]}, "victory_flag": "badge_feather_earned", "movesets": {"277": ["QUICK-ATTACK", "AERIAL-ACE", "DOUBLE-TEAM", "ENDEAVOR"], "279": ["WATER-PULSE", "ROOST", "PROTECT", "AERIAL-ACE"], "227": ["SAND-ATTACK", "AIR-CUTTER", "STEEL-WING", "AERIAL-ACE"], "334": ["EARTHQUAKE", "DRAGON-BREATH", "COTTON-GUARD", "ROOST"]}, "rematch": {"source": "Emerald", "after": "beat_hoenn_champion", "tiers": [{"team": [147, 357, 279, 227, 334], "levels": [40, 38, 41, 43, 45], "team_moves": [["THUNDER-WAVE", "THUNDERBOLT", "PROTECT", "ICE-BEAM"], ["SUNNY-DAY", "AERIAL-ACE", "SOLAR-BEAM", "EARTHQUAKE"], ["SURF", "SUPERSONIC", "PROTECT", "AERIAL-ACE"], ["WHIRLWIND", "SPIKES", "STEEL-WING", "AERIAL-ACE"], ["AERIAL-ACE", "REST", "DRAGON-DANCE", "EARTHQUAKE"]], "team_items": ["SITRUS_BERRY", null, null, null, "CHESTO_BERRY"], "double": true}, {"team": [163, 357, 148, 279, 227, 334], "levels": [43, 43, 45, 46, 48, 50], "team_moves": [["HYPNOSIS", "PSYCHIC", "REFLECT", "DREAM-EATER"], ["SUNNY-DAY", "AERIAL-ACE", "SOLAR-BEAM", "EARTHQUAKE"], ["THUNDER-WAVE", "THUNDERBOLT", "PROTECT", "ICE-BEAM"], ["SURF", "SUPERSONIC", "PROTECT", "AERIAL-ACE"], ["WHIRLWIND", "SPIKES", "STEEL-WING", "AERIAL-ACE"], ["AERIAL-ACE", "REST", "DRAGON-DANCE", "EARTHQUAKE"]], "team_items": [null, null, "SITRUS_BERRY", null, null, "CHESTO_BERRY"], "double": true}, {"team": [164, 357, 148, 279, 227, 334], "levels": [48, 49, 50, 51, 53, 55], "team_moves": [["HYPNOSIS", "PSYCHIC", "REFLECT", "DREAM-EATER"], ["SUNNY-DAY", "AERIAL-ACE", "SOLAR-BEAM", "EARTHQUAKE"], ["THUNDER-WAVE", "THUNDERBOLT", "PROTECT", "ICE-BEAM"], ["SURF", "SUPERSONIC", "PROTECT", "AERIAL-ACE"], ["WHIRLWIND", "SPIKES", "STEEL-WING", "AERIAL-ACE"], ["AERIAL-ACE", "REST", "DRAGON-DANCE", "EARTHQUAKE"]], "team_items": [null, null, "SITRUS_BERRY", null, null, "CHESTO_BERRY"], "double": true}, {"team": [164, 357, 279, 149, 227, 334], "levels": [53, 54, 55, 55, 58, 60], "team_moves": [["HYPNOSIS", "PSYCHIC", "REFLECT", "DREAM-EATER"], ["SUNNY-DAY", "AERIAL-ACE", "SOLAR-BEAM", "EARTHQUAKE"], ["SURF", "SUPERSONIC", "PROTECT", "AERIAL-ACE"], ["HYPER-BEAM", "THUNDERBOLT", "EARTHQUAKE", "ICE-BEAM"], ["WHIRLWIND", "SPIKES", "STEEL-WING", "AERIAL-ACE"], ["SKY-ATTACK", "REST", "DRAGON-DANCE", "EARTHQUAKE"]], "team_items": [null, null, null, "SITRUS_BERRY", null, "CHESTO_BERRY"], "double": true}]}}, "requirements": {"badges": 5, "fail_text": ["Something invisible is blocking the Gym door!", "Winona needs 5 Hoenn badges, and you'll need a way to see what's in the way.", "Steven was heading east to Route 120..."], "flags": ["got_starter_mega_stone"]}},
       "travel_options": [
         {"text": "Up to the treetops", "target_area": "FORTREE_CITY_UPPER"},
         {"text": "Route 119", "target_area": "HOENN_ROUTE_119"},
@@ -889,7 +891,7 @@
       "region": "HOENN",
       "backgrounds": { "pokecenter": "mossdeep_center.png", "pokemart": "mossdeep_mart.png", "gym": "mossdeep_gym.png" },
       "has_gym": true,
-      "gym": {"trainers": [{"name": "Psychic Preston", "class": "PSYCHIC", "sprite": "em_tp_33.png", "team": [307, 308], "rewards": {"balls": 2}}], "leader": {"battle_options": {"double": true}, "name": "Tate & Liza", "class": "GYM_LEADER", "sprite": "tate_liza.png", "team": [337, 338], "levels": [45, 45], "badge_reward": "MIND", "rewards": {"balls": 5, "TM129": 1}, "dialogue": {"intro": ["Tate & Liza: Welcome to the Mossdeep City Gym! We're the Psychic-type Gym Leaders."], "player_won": ["Your mind is sharp!"], "player_lost": ["Don't worry, you'll get it next time."]}, "victory_flag": "badge_mind_earned", "movesets": {"337": ["LIGHT-SCREEN", "PSYCHIC", "HYPNOSIS", "CALM-MIND"], "338": ["SUNNY-DAY", "SOLAR-BEAM", "PSYCHIC", "FLAMETHROWER"]}}, "requirements": {"badges": 6, "fail_text": ["Tate & Liza is only accepting challengers with 6 Hoenn badges.", "Come back after you've beaten the earlier Gyms!"]}},
+      "gym": {"trainers": [{"name": "Psychic Preston", "class": "PSYCHIC", "sprite": "em_tp_33.png", "team": [307, 308], "rewards": {"balls": 2}, "movesets": {"64": ["CALM-MIND", "PSYCHIC", "ROLE-PLAY"]}}], "leader": {"battle_options": {"double": true}, "name": "Tate & Liza", "class": "GYM_LEADER", "sprite": "tate_liza.png", "team": [337, 338], "levels": [45, 45], "badge_reward": "MIND", "rewards": {"balls": 5, "TM129": 1}, "dialogue": {"intro": ["Tate & Liza: Welcome to the Mossdeep City Gym! We're the Psychic-type Gym Leaders."], "player_won": ["Your mind is sharp!"], "player_lost": ["Don't worry, you'll get it next time."]}, "victory_flag": "badge_mind_earned", "movesets": {"337": ["LIGHT-SCREEN", "PSYCHIC", "HYPNOSIS", "CALM-MIND"], "338": ["SUNNY-DAY", "ROCK-SLIDE", "PSYCHIC", "SOLAR-BEAM"]}, "rematch": {"source": "Emerald", "after": "beat_hoenn_champion", "tiers": [{"team": [79, 344, 178, 337, 338], "levels": [48, 49, 49, 50, 50], "team_moves": [["YAWN", "PSYCHIC", "CALM-MIND", "PROTECT"], ["EARTHQUAKE", "ANCIENT-POWER", "PSYCHIC", "LIGHT-SCREEN"], ["PSYCHIC", "REST", "CONFUSE-RAY", "CALM-MIND"], ["EARTHQUAKE", "PSYCHIC", "REST", "CALM-MIND"], ["SUNNY-DAY", "SOLAR-BEAM", "PSYCHIC", "FLAMETHROWER"]], "team_items": [null, null, "CHESTO_BERRY", "CHESTO_BERRY", "SITRUS_BERRY"], "double": true}, {"team": [96, 79, 344, 178, 337, 338], "levels": [53, 53, 54, 54, 55, 55], "team_moves": [["HYPNOSIS", "DREAM-EATER", "HEADBUTT", "PROTECT"], ["YAWN", "PSYCHIC", "CALM-MIND", "PROTECT"], ["EARTHQUAKE", "EXPLOSION", "PSYCHIC", "LIGHT-SCREEN"], ["PSYCHIC", "REST", "CONFUSE-RAY", "CALM-MIND"], ["EARTHQUAKE", "PSYCHIC", "REST", "CALM-MIND"], ["SUNNY-DAY", "SOLAR-BEAM", "PSYCHIC", "FLAMETHROWER"]], "team_items": [null, null, null, "CHESTO_BERRY", "CHESTO_BERRY", "SITRUS_BERRY"], "double": true}, {"team": [97, 344, 79, 178, 337, 338], "levels": [58, 59, 58, 59, 60, 60], "team_moves": [["HYPNOSIS", "DREAM-EATER", "HEADBUTT", "PROTECT"], ["EARTHQUAKE", "EXPLOSION", "PSYCHIC", "LIGHT-SCREEN"], ["YAWN", "PSYCHIC", "CALM-MIND", "PROTECT"], ["PSYCHIC", "REST", "CONFUSE-RAY", "CALM-MIND"], ["EARTHQUAKE", "PSYCHIC", "REST", "CALM-MIND"], ["SUNNY-DAY", "SOLAR-BEAM", "PSYCHIC", "FLAMETHROWER"]], "team_items": [null, null, null, "CHESTO_BERRY", "CHESTO_BERRY", "SITRUS_BERRY"], "double": true}, {"team": [97, 344, 199, 178, 337, 338], "levels": [63, 64, 63, 64, 65, 65], "team_moves": [["HYPNOSIS", "DREAM-EATER", "HEADBUTT", "PROTECT"], ["EARTHQUAKE", "EXPLOSION", "PSYCHIC", "LIGHT-SCREEN"], ["YAWN", "PSYCHIC", "CALM-MIND", "PROTECT"], ["PSYCHIC", "REST", "CONFUSE-RAY", "CALM-MIND"], ["EARTHQUAKE", "PSYCHIC", "REST", "CALM-MIND"], ["SUNNY-DAY", "SOLAR-BEAM", "PSYCHIC", "FLAMETHROWER"]], "team_items": [null, null, null, "CHESTO_BERRY", "CHESTO_BERRY", "SITRUS_BERRY"], "double": true}]}}, "requirements": {"badges": 6, "fail_text": ["Tate & Liza is only accepting challengers with 6 Hoenn badges.", "Come back after you've beaten the earlier Gyms!"]}},
       "travel_options": [
         {"text": "Route 124", "target_area": "HOENN_ROUTE_124"},
         {"text": "Route 125", "target_area": "HOENN_ROUTE_125"},
@@ -913,7 +915,7 @@
       "region": "HOENN",
       "backgrounds": { "pokecenter": "sootopolis_center.png", "pokemart": "sootopolis_mart.png", "gym": "sootopolis_gym.png" },
       "has_gym": true,
-      "gym": {"trainers": [{"name": "Swimmer Katie", "class": "SWIMMER", "sprite": "em_tp_66.png", "team": [118], "rewards": {"balls": 2}}], "leader": {"name": "Wallace", "class": "GYM_LEADER", "sprite": "em_tp_54.png", "team": [370, 340, 364, 119, 350], "levels": [44, 44, 44, 44, 46], "badge_reward": "RAIN", "rewards": {"balls": 5, "EON_TICKET": 1, "CLAW_FOSSIL": 1, "HM_WATERFALL": 1}, "dialogue": {"intro": ["Wallace: Welcome to the Sootopolis City Gym! I'm Wallace, the Water-type Gym Leader."], "player_won": ["The tides have turned in your favor!", "Take this Claw Fossil too. The fossil lab in Rustboro City can revive it!"], "player_lost": ["Don't worry, you'll get it next time."]}, "victory_flag": "badge_rain_earned", "movesets": {"370": ["FLAIL", "ATTRACT", "SWEET-KISS", "WATER-PULSE"], "340": ["AMNESIA", "RAIN-DANCE", "EARTHQUAKE", "WATER-PULSE"], "364": ["ENCORE", "BODY-SLAM", "AURORA-BEAM", "WATER-PULSE"], "119": ["HORN-DRILL", "FURY-ATTACK", "RAIN-DANCE", "WATER-PULSE"], "350": ["RECOVER", "TWISTER", "ICE-BEAM", "WATER-PULSE"]}}, "requirements": {"badges": 7, "fail_text": ["The Gym is empty. Wallace has gone to the Cave of Origin...", "Hoenn needs you to stop Primal {legend} first!"], "flag": "cave_of_origin_cleared"}},
+      "gym": {"trainers": [{"name": "Swimmer Katie", "class": "SWIMMER", "sprite": "em_tp_66.png", "team": [118], "rewards": {"balls": 2}, "levels": [33]}], "leader": {"name": "Wallace", "class": "GYM_LEADER", "sprite": "em_tp_54.png", "team": [370, 340, 364, 119, 350], "levels": [44, 44, 44, 44, 46], "badge_reward": "RAIN", "rewards": {"balls": 5, "EON_TICKET": 1, "CLAW_FOSSIL": 1, "HM_WATERFALL": 1}, "dialogue": {"intro": ["Wallace: Welcome to the Sootopolis City Gym! I'm Wallace, the Water-type Gym Leader."], "player_won": ["The tides have turned in your favor!", "Take this Claw Fossil too. The fossil lab in Rustboro City can revive it!"], "player_lost": ["Don't worry, you'll get it next time."]}, "victory_flag": "badge_rain_earned", "movesets": {"370": ["WATER-PULSE", "ATTRACT", "SWEET-KISS", "DRAINING-KISS"], "340": ["MUD-SPORT", "WATERFALL", "ZEN-HEADBUTT", "EARTHQUAKE"], "364": ["ENCORE", "BODY-SLAM", "AURORA-BEAM", "WATERFALL"], "119": ["AQUA-RING", "RAIN-DANCE", "WATERFALL", "HORN-DRILL"], "350": ["HYDRO-PUMP", "DISARMING-VOICE", "RECOVER", "ICE-BEAM"]}}, "requirements": {"badges": 7, "fail_text": ["The Gym is empty. Wallace has gone to the Cave of Origin...", "Hoenn needs you to stop Primal {legend} first!"], "flag": "cave_of_origin_cleared"}},
       "travel_options": [
         { "text": "Route 126", "target_area": "HOENN_ROUTE_126" },
         { "text": "Cave of Origin", "target_area": "HOENN_CAVE_OF_ORIGIN" }
@@ -950,7 +952,7 @@
         "gym": ["hoenn_elite_sidney.png", "hoenn_elite_phoebe.png", "hoenn_elite_glacia.png", "hoenn_elite_drake.png", "hoenn_champion.png"]
       },
       "has_gym": true,
-      "gym": {"trainers": [{"name": "Sidney", "class": "ELITE_FOUR", "sprite": "em_tp_36.png", "team": [262, 275, 332, 319, 359], "levels": [50, 50, 50, 50, 52], "rewards": {"balls": 15}, "movesets": {"262": ["CRUNCH", "TAKE-DOWN", "SAND-ATTACK", "ROAR"], "332": ["FEINT-ATTACK", "NEEDLE-ARM", "COTTON-SPORE", "LEECH-SEED"], "275": ["FAKE-OUT", "EXTRASENSORY", "DOUBLE-TEAM", "SWAGGER"], "319": ["SURF", "CRUNCH", "SLASH", "SWAGGER"], "359": ["SWORDS-DANCE", "SLASH", "AERIAL-ACE", "SNATCH"]}, "rematch": {"team": [559, 275, 319, 571, 630, 359], "levels": [70, 70, 70, 70, 70, 72], "mega": 359}}, {"name": "Phoebe", "class": "ELITE_FOUR", "sprite": "em_tp_37.png", "team": [356, 354, 302, 354, 477], "levels": [51, 51, 51, 51, 53], "rewards": {"balls": 15}, "movesets": {"356": ["SHADOW-PUNCH", "CONFUSE-RAY", "CURSE", "PROTECT"], "354": ["SHADOW-BALL", "GRUDGE", "WILL-O-WISP", "FEINT-ATTACK"], "302": ["SHADOW-BALL", "DOUBLE-TEAM", "NIGHT-SHADE", "FEINT-ATTACK"]}, "rematch": {"team": [354, 429, 426, 609, 477, 302], "levels": [71, 71, 71, 71, 71, 73], "mega": 302}}, {"name": "Glacia", "class": "ELITE_FOUR", "sprite": "em_tp_38.png", "team": [362, 478, 362, 478, 365], "levels": [52, 52, 52, 52, 54], "rewards": {"balls": 15}, "movesets": {"362": ["LIGHT-SCREEN", "CRUNCH", "ICY-WIND", "ICE-BEAM"], "365": ["SURF", "BODY-SLAM", "ICE-BEAM", "SHEER-COLD"]}, "rematch": {"team": [460, 614, 478, 584, 365, 362], "levels": [72, 72, 72, 72, 72, 74], "mega": 362}}, {"name": "Drake", "class": "ELITE_FOUR", "sprite": "em_tp_39.png", "team": [334, 330, 230, 330, 373], "levels": [53, 53, 53, 53, 55], "rewards": {"balls": 15}, "movesets": {"334": ["DOUBLE-EDGE", "DRAGONBREATH", "DRAGON-DANCE", "AERIAL-ACE"], "330": ["FLAMETHROWER", "CRUNCH", "DRAGONBREATH", "EARTHQUAKE"], "373": ["FLAMETHROWER", "DRAGON-CLAW", "ROCK-SLIDE", "CRUNCH"]}, "rematch": {"team": [334, 691, 230, 330, 612, 373], "levels": [73, 73, 73, 73, 73, 75], "mega": 373}}], "leader": {"name": "Steven", "class": "CHAMPION", "sprite": "steven.png", "team": [227, 344, 306, 346, 348, 376], "levels": [57, 57, 57, 57, 57, 59], "rewards": {"balls": 25, "NATIONAL_DEX": 1}, "victory_flag": "beat_hoenn_champion", "mega": 376, "dialogue": {"intro": ["Steven: I knew you'd make it here. Now show me everything you've got!", "Let's see if your bond with your Pokemon outshines my Mega Metagross!"], "player_won": ["Congratulations! You are the new Hoenn Champion!"], "player_lost": ["A fine battle. Come back stronger, my friend."]}, "movesets": {"227": ["TOXIC", "AERIAL-ACE", "SPIKES", "STEEL-WING"], "346": ["GIGA-DRAIN", "ANCIENT-POWER", "INGRAIN", "CONFUSE-RAY"], "344": ["REFLECT", "LIGHT-SCREEN", "ANCIENT-POWER", "EARTHQUAKE"], "348": ["WATER-PULSE", "ANCIENT-POWER", "AERIAL-ACE", "SLASH"], "306": ["THUNDER", "EARTHQUAKE", "SOLAR-BEAM", "DRAGON-CLAW"], "376": ["EARTHQUAKE", "PSYCHIC", "METEOR-MASH", "SHADOW-BALL"]}, "rematch": {"team": [227, 344, 703, 142, 306, 376], "levels": [77, 77, 77, 77, 77, 79]}}, "requirements": {"badges": 8, "fail_text": ["The guards at the Pokemon League stop you.", "Only Trainers with all 8 Hoenn Badges who made it through Victory Road may enter!"], "flags": ["defeated_wally_victory"]}},
+      "gym": {"trainers": [{"name": "Sidney", "class": "ELITE_FOUR", "sprite": "em_tp_36.png", "team": [262, 275, 332, 319, 359], "levels": [50, 50, 50, 50, 52], "rewards": {"balls": 15}, "movesets": {"262": ["SWAGGER", "TAKE-DOWN", "SUCKER-PUNCH", "CRUNCH"], "275": ["FAKE-OUT", "FEINT-ATTACK", "EXTRASENSORY", "LEAF-BLADE"], "332": ["LEECH-SEED", "PAYBACK", "NEEDLE-ARM", "SPIKY-SHIELD"], "319": ["CRUNCH", "POISON-FANG", "AQUA-JET", "SLASH"], "359": ["AERIAL-ACE", "NIGHT-SLASH", "PSYCHO-CUT", "SLASH"]}, "rematch": {"team": [560, 275, 319, 571, 630, 359], "levels": [70, 70, 70, 70, 70, 72], "mega": 359, "movesets": {"560": ["CRUNCH", "BRICK-BREAK", "POISON-JAB", "DRAGON-CLAW"], "275": ["FAKE-OUT", "FEINT-ATTACK", "EXTRASENSORY", "LEAF-BLADE"], "319": ["CRUNCH", "POISON-FANG", "AQUA-JET", "SLASH"], "571": ["NIGHT-SLASH", "SHADOW-CLAW", "DARK-PULSE", "FLAMETHROWER"], "630": ["BRAVE-BIRD", "BONE-RUSH", "FEINT-ATTACK", "TAILWIND"], "359": ["AERIAL-ACE", "NIGHT-SLASH", "PSYCHO-CUT", "SLASH"]}}}, {"name": "Phoebe", "class": "ELITE_FOUR", "sprite": "em_tp_37.png", "team": [356, 354, 302, 354, 477], "levels": [51, 51, 51, 51, 53], "rewards": {"balls": 15}, "rematch": {"team": [354, 429, 426, 609, 477, 302], "levels": [71, 71, 71, 71, 71, 73], "mega": 302, "movesets": {"354": ["SHADOW-BALL", "GRUDGE", "TOXIC", "PSYCHIC"], "429": ["SHADOW-BALL", "POWER-GEM", "THUNDERBOLT", "PAIN-SPLIT"], "426": ["PHANTOM-FORCE", "PSYCHIC", "ICY-WIND", "ACROBATICS"], "609": ["HEX", "FLAMETHROWER", "ENERGY-BALL", "DARK-PULSE"], "477": ["HEX", "FIRE-PUNCH", "ICE-PUNCH", "THUNDER-PUNCH"], "302": ["SHADOW-CLAW", "FOUL-PLAY", "POWER-GEM", "FAKE-OUT"]}}, "team_moves": [["SHADOW-PUNCH", "CONFUSE-RAY", "CURSE", "FUTURE-SIGHT"], ["SHADOW-BALL", "SPITE", "WILL-O-WISP", "FEINT-ATTACK"], ["SHADOW-CLAW", "FOUL-PLAY", "POWER-GEM", "FAKE-OUT"], ["SHADOW-BALL", "GRUDGE", "TOXIC", "PSYCHIC"], ["HEX", "FIRE-PUNCH", "ICE-PUNCH", "THUNDER-PUNCH"]]}, {"name": "Glacia", "class": "ELITE_FOUR", "sprite": "em_tp_38.png", "team": [362, 478, 362, 478, 365], "levels": [52, 52, 52, 52, 54], "rewards": {"balls": 15}, "rematch": {"team": [460, 614, 478, 584, 365, 362], "levels": [72, 72, 72, 72, 72, 74], "mega": 362, "movesets": {"460": ["BLIZZARD", "WOOD-HAMMER", "ICE-SHARD", "EARTHQUAKE"], "614": ["ICICLE-CRASH", "SLASH", "SHADOW-CLAW", "BRICK-BREAK"], "478": ["DRAINING-KISS", "BLIZZARD", "HAIL", "SHADOW-BALL"], "584": ["ICE-BEAM", "MIRROR-COAT", "FREEZE-DRY", "SIGNAL-BEAM"], "365": ["SURF", "BODY-SLAM", "BLIZZARD", "SHEER-COLD"], "362": ["PROTECT", "ICE-SHARD", "HAIL", "FREEZE-DRY"]}}, "team_moves": [["LIGHT-SCREEN", "ICE-SHARD", "HAIL", "CRUNCH"], ["CONFUSE-RAY", "BLIZZARD", "HAIL", "OMINOUS-WIND"], ["PROTECT", "ICE-SHARD", "HAIL", "FREEZE-DRY"], ["DRAINING-KISS", "BLIZZARD", "HAIL", "SHADOW-BALL"], ["SURF", "BODY-SLAM", "BLIZZARD", "SHEER-COLD"]]}, {"name": "Drake", "class": "ELITE_FOUR", "sprite": "em_tp_39.png", "team": [334, 330, 230, 330, 373], "levels": [53, 53, 53, 53, 55], "rewards": {"balls": 15}, "rematch": {"team": [334, 691, 230, 330, 612, 373], "levels": [73, 73, 73, 73, 73, 75], "mega": 373, "movesets": {"334": ["AERIAL-ACE", "COTTON-GUARD", "DRAGON-PULSE", "MOONBLAST"], "691": ["DRAGON-PULSE", "HYDRO-PUMP", "SLUDGE-WAVE", "THUNDERBOLT"], "230": ["DRAGON-PULSE", "SURF", "YAWN", "ICE-BEAM"], "330": ["FLAMETHROWER", "BOOMBURST", "DRAGON-PULSE", "SCREECH"], "612": ["DRAGON-CLAW", "EARTHQUAKE", "X-SCISSOR", "SHADOW-CLAW"], "373": ["DRAGON-RUSH", "ZEN-HEADBUTT", "CRUNCH", "THUNDER-FANG"]}}, "team_moves": [["AERIAL-ACE", "COTTON-GUARD", "DRAGON-PULSE", "MOONBLAST"], ["EARTHQUAKE", "DRAGON-CLAW", "ROCK-SLIDE", "SUPERSONIC"], ["DRAGON-PULSE", "SURF", "YAWN", "ICE-BEAM"], ["FLAMETHROWER", "BOOMBURST", "DRAGON-PULSE", "SCREECH"], ["DRAGON-RUSH", "ZEN-HEADBUTT", "CRUNCH", "THUNDER-FANG"]]}], "leader": {"name": "Steven", "class": "CHAMPION", "sprite": "steven.png", "team": [227, 344, 306, 346, 348, 376], "levels": [57, 57, 57, 57, 57, 59], "rewards": {"balls": 25, "NATIONAL_DEX": 1}, "victory_flag": "beat_hoenn_champion", "mega": 376, "dialogue": {"intro": ["Steven: I knew you'd make it here. Now show me everything you've got!", "Let's see if your bond with your Pokemon outshines my Mega Metagross!"], "player_won": ["Congratulations! You are the new Hoenn Champion!"], "player_lost": ["A fine battle. Come back stronger, my friend."]}, "movesets": {"227": ["TOXIC", "AERIAL-ACE", "SPIKES", "STEEL-WING"], "344": ["REFLECT", "LIGHT-SCREEN", "EXTRASENSORY", "EARTH-POWER"], "306": ["STONE-EDGE", "EARTHQUAKE", "IRON-TAIL", "DRAGON-CLAW"], "346": ["GIGA-DRAIN", "ANCIENT-POWER", "SLUDGE-BOMB", "CONFUSE-RAY"], "348": ["X-SCISSOR", "ROCK-BLAST", "METAL-CLAW", "CRUSH-CLAW"], "376": ["BULLET-PUNCH", "ZEN-HEADBUTT", "METEOR-MASH", "GIGA-IMPACT"]}, "rematch": {"team": [227, 344, 703, 142, 306, 376], "levels": [77, 77, 77, 77, 77, 79], "movesets": {"227": ["TOXIC", "AERIAL-ACE", "SPIKES", "STEEL-WING"], "344": ["REFLECT", "LIGHT-SCREEN", "EXTRASENSORY", "EARTH-POWER"], "703": ["MOONBLAST", "POWER-GEM", "PSYCHIC", "EARTH-POWER"], "142": ["ROCK-SLIDE", "ICE-FANG", "THUNDER-FANG", "FIRE-FANG"], "306": ["STONE-EDGE", "EARTHQUAKE", "IRON-TAIL", "DRAGON-CLAW"], "376": ["BULLET-PUNCH", "ZEN-HEADBUTT", "METEOR-MASH", "GIGA-IMPACT"]}}}, "requirements": {"badges": 8, "fail_text": ["The guards at the Pokemon League stop you.", "Only Trainers with all 8 Hoenn Badges who made it through Victory Road may enter!"], "flags": ["defeated_wally_victory"]}},
       "travel_options": [
         { "text": "Victory Road", "target_area": "HOENN_VICTORY_ROAD" },
         { "text": "Route 128", "target_area": "HOENN_ROUTE_128" }
@@ -997,7 +999,8 @@
           "class": "LASS",
           "sprite": "em_tp_77.png",
           "team": [270, 273],
-          "rewards": { "balls": 2 }
+          "rewards": { "balls": 2 },
+          "levels": [9, 9]
         }
       ],
       "route_menu": [
@@ -1023,14 +1026,16 @@
           "class": "YOUNGSTER",
           "sprite": "em_tp_53.png",
           "team": [261, 263],
-          "rewards": { "balls": 2 }
+          "rewards": { "balls": 2 },
+          "levels": [15, 13]
         },
         {
           "name": "Lass Natalie",
           "class": "LASS",
           "sprite": "em_tp_77.png",
           "team": [263, 276],
-          "rewards": { "balls": 2 }
+          "rewards": { "balls": 2 },
+          "levels": [16, 16]
         },
         {
           "name": "Fisherman Andrew",
@@ -1041,8 +1046,8 @@
         }
       ],
       "on_enter_event": [
-        {"type": "trainer_battle", "condition": "hoenn_birch_thanked", "flag_check": "hoenn_rival_103", "trainer": {"name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}", "team": [258], "team_choice": {"252": [255], "255": [258], "258": [252]}, "levels": [5], "rewards": {"balls": 0}, "dialogue": {"intro": "hoenn_rival_intro", "player_won": "hoenn_rival_won", "player_lost": "hoenn_rival_lost"}}},
-        {"type": "trainer_battle", "condition": "beat_hoenn_champion", "flag_check": "hoenn_rival_postgame", "trainer": {"name": "{rival_name}", "class": "RIVAL", "sprite": "{rival_character}", "is_boss_battle": true, "team": [277, 26, 321, 286, 257], "team_choice": {"252": [277, 26, 321, 286, 257], "255": [277, 26, 286, 219, 260], "258": [277, 26, 219, 321, 254]}, "levels": [48, 48, 48, 48, 50], "movesets": {"277": ["AERIAL-ACE", "QUICK-ATTACK", "U-TURN", "STEEL-WING"], "26": ["THUNDER-WAVE", "THUNDERBOLT", "QUICK-ATTACK", "LIGHT-SCREEN"], "321": ["SURF", "HEAVY-SLAM", "BULLDOZE", "ICE-BEAM"], "286": ["SEED-BOMB", "FORCE-PALM", "VENOSHOCK", "ROCK-TOMB"], "257": ["BLAZE-KICK", "BRICK-BREAK", "QUICK-ATTACK", "SHADOW-CLAW"], "219": ["EARTH-POWER", "LAVA-PLUME", "BODY-SLAM", "ROCK-SLIDE"], "260": ["EARTHQUAKE", "MUDDY-WATER", "ROCK-SLIDE", "BRICK-BREAK"], "254": ["LEAF-BLADE", "X-SCISSOR", "DUAL-CHOP", "NIGHT-SLASH"]}, "mega": [257, 260, 254], "rewards": {"balls": 20, "RARE_CANDY": 3}, "dialogue": {"intro": ["{rival_name}: Champion! Before you go anywhere, one more battle.", "{rival_name}: My partner Mega Evolves now too. Ready?"], "player_won": ["{rival_name}: You really are the best. I'm so glad you moved here!"], "player_lost": ["{rival_name}: Ha! Even Champions can lose. Train some more!"]}}}
+        {"type": "trainer_battle", "condition": "hoenn_birch_thanked", "flag_check": "hoenn_rival_103", "trainer": {"name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}", "team": [258], "team_choice": {"252": [255], "255": [258], "258": [252]}, "levels": [5], "rewards": {"balls": 0}, "dialogue": {"intro": "hoenn_rival_intro", "player_won": "hoenn_rival_won", "player_lost": "hoenn_rival_lost"}, "movesets": {"258": ["TACKLE"]}}},
+        {"type": "trainer_battle", "condition": "beat_hoenn_champion", "flag_check": "hoenn_rival_postgame", "trainer": {"name": "{rival_name}", "class": "RIVAL", "sprite": "{rival_character}", "is_boss_battle": true, "team": [277, 26, 321, 286, 257], "team_choice": {"252": [277, 26, 321, 286, 257], "255": [277, 26, 286, 219, 260], "258": [277, 26, 219, 321, 254]}, "levels": [48, 48, 48, 48, 50], "movesets": {"277": ["AERIAL-ACE", "QUICK-ATTACK", "U-TURN", "STEEL-WING"], "26": ["THUNDER-WAVE", "THUNDERBOLT", "QUICK-ATTACK", "LIGHT-SCREEN"], "321": ["SURF", "HEAVY-SLAM", "BULLDOZE", "ICE-BEAM"], "286": ["SEED-BOMB", "FORCE-PALM", "VENOSHOCK", "ROCK-TOMB"], "257": ["BLAZE-KICK", "BRICK-BREAK", "QUICK-ATTACK", "SHADOW-CLAW"]}, "mega": [257, 260, 254], "rewards": {"balls": 20, "RARE_CANDY": 3}, "dialogue": {"intro": ["{rival_name}: Champion! Before you go anywhere, one more battle.", "{rival_name}: My partner Mega Evolves now too. Ready?"], "player_won": ["{rival_name}: You really are the best. I'm so glad you moved here!"], "player_lost": ["{rival_name}: Ha! Even Champions can lose. Train some more!"]}}}
       ],
       "route_menu": [
         {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "can_battle"},
@@ -1063,21 +1068,23 @@
       "wild_pool_percentages": "HOENN_ROUTE_104_PERCENTAGES", "surf_pool_percentages": "HOENN_ROUTE_104_SURF_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        { "rematch": {"source": "Emerald", "tiers": [{"team": [264], "levels": [27]}, {"team": [264], "levels": [30]}, {"team": [264], "levels": [33]}, {"team": [264], "levels": [36], "team_moves": [["WITHDRAW", "FURY-SWIPES", "MUD-SPORT", "ODOR-SLEUTH"]]}], "needs": {"badges": 5}},
+        { "rematch": {"source": "ORAS", "tiers": [{"team": [263], "levels": [13], "unlock": "badge:STONE"}]},
           "name": "Lady Cindy",
           "class": "LASS",
           "sprite": "em_tp_21.png",
           "team": [263],
           "rewards": { "balls": 5, "NUGGET": 1 },
-          "is_boss_battle": true
+          "is_boss_battle": true,
+          "movesets": {"263": ["TACKLE", "GROWL", "TAIL-WHIP"]}
         },
-        { "rematch": {"source": "Emerald", "tiers": [{"team": [264], "levels": [27]}, {"team": [264], "levels": [30]}, {"team": [264], "levels": [33]}, {"team": [264], "levels": [36], "team_moves": [["WITHDRAW", "FURY-SWIPES", "MUD-SPORT", "ODOR-SLEUTH"]]}], "needs": {"badges": 5}},
+        { "rematch": {"source": "ORAS", "tiers": [{"team": [263], "levels": [13], "unlock": "badge:STONE"}]},
           "name": "Rich Boy Winston",
           "class": "YOUNGSTER",
           "sprite": "em_tp_23.png",
           "team": [263],
           "rewards": { "balls": 5, "NUGGET": 1 },
-          "is_boss_battle": true
+          "is_boss_battle": true,
+          "movesets": {"263": ["TACKLE", "GROWL", "TAIL-WHIP"]}
         },
         {
           "name": "Fisherman Ivan",
@@ -1122,7 +1129,8 @@
           "class": "SWIMMER",
           "sprite": "em_tp_7.png",
           "team": [318],
-          "rewards": { "balls": 2 }
+          "rewards": { "balls": 2 },
+          "levels": [26]
         },
         {
           "name": "Swimmer Beverly",
@@ -1177,7 +1185,8 @@
           "sprite": "aqua_grunt.png",
           "team": [261, 318],
           "rewards": { "balls": 3 },
-          "villain": "grunt"
+          "villain": "grunt",
+          "levels": [12, 14]
         },
         {"name": "Swimmer Douglas", "class": "SWIMMER", "sprite": "em_tp_7.png", "team": [130], "levels": [27], "rewards": {"balls": 3}},
         {"name": "Triathlete Caleb", "class": "TRIATHLETE", "sprite": "em_tp_58.png", "team": [320], "levels": [27], "rewards": {"balls": 3}}
@@ -1302,7 +1311,8 @@
           "sprite": "em_tp_19.png",
           "team": [263],
           "levels": [14],
-          "rewards": { "balls": 2 }
+          "rewards": { "balls": 2 },
+          "movesets": {"263": ["SAND-ATTACK", "HEADBUTT", "BABY-DOLL-EYES", "SURF"]}
         },
         { "rematch": {"source": "Emerald", "tiers": [{"team": [183, 183], "levels": [26, 26]}, {"team": [183, 183], "levels": [29, 29]}, {"team": [183, 183], "levels": [32, 32]}, {"team": [184, 184], "levels": [35, 35]}], "needs": {"badges": 5}},
           "name": "Tuber Lola",
@@ -1335,8 +1345,8 @@
       "min_rounds": 2,
       "trainer_pool": [
         { "rematch": {"source": "Emerald", "tiers": [{"team": [271, 274], "levels": [26, 26]}, {"team": [271, 274], "levels": [29, 29]}, {"team": [271, 274], "levels": [32, 32]}, {"team": [272, 275], "levels": [35, 35]}], "needs": {"badges": 5}},"name": "Biker Edwin", "class": "BIKER", "sprite": "b2_biker.png", "team": [309, 310], "rewards": {"balls": 3}},
-        {"name": "Triathlete Alyssa", "class": "TRIATHLETE", "sprite": "em_tp_57.png", "team": [118], "rewards": {"balls": 3}},
-        {"name": "Triathlete Dylan", "class": "TRIATHLETE", "sprite": "em_tp_58.png", "team": [118], "rewards": {"balls": 3}},
+        {"name": "Triathlete Alyssa", "class": "TRIATHLETE", "sprite": "em_tp_57.png", "team": [118], "rewards": {"balls": 3}, "levels": [15]},
+        {"name": "Triathlete Dylan", "class": "TRIATHLETE", "sprite": "em_tp_58.png", "team": [118], "rewards": {"balls": 3}, "levels": [17]},
         {"name": "{rival_name}", "class": "RIVAL", "sprite": "{rival_character}", "is_boss_battle": true, "team": [320, 285, 256], "rewards": {"balls": 10}, "victory_flag": "defeated_rival_110", "dialogue": {"intro": ["{rival_name}: {player_name}! Let's see how much you've grown!"], "player_won": ["{rival_name}: You beat me again! Mauville City is just up ahead."], "player_lost": ["{rival_name}: Ha! Better luck next time!"]}, "movesets": {"320": ["WATER-GUN", "ROLLOUT", "WHIRLPOOL", "ASTONISH"], "285": ["STUN-SPORE", "LEECH-SEED", "MEGA-DRAIN", "HEADBUTT"], "256": ["SAND-ATTACK", "PECK", "DOUBLE-KICK", "FLAME-CHARGE"], "218": ["EMBER", "ROCK-THROW", "HARDEN", "INCINERATE"], "259": ["MUD-SLAP", "FORESIGHT", "MUD-BOMB", "BIDE"], "253": ["QUICK-ATTACK", "MEGA-DRAIN", "FURY-CUTTER", "PURSUIT"]}, "team_choice": {"252": [320, 285, 256], "255": [285, 218, 259], "258": [218, 320, 253]}, "levels": [18, 18, 20]}
       ],
       "route_menu": [{"text": "MANECTITE", "action": "EVENT", "flag_condition": "not got_manectite", "event": {"lines": ["Something glints on the ground... It's a Mega Stone!", "You found the MANECTITE!"], "gift_item": {"MANECTITE": 1}, "flag": "got_manectite"}},
@@ -1498,7 +1508,7 @@
           "team": [333, 333],
           "rewards": { "balls": 2 }
         },
-        { "rematch": {"source": "Emerald", "tiers": [{"team": [309, 320, 296], "levels": [26, 26, 26]}, {"team": [310, 320, 296], "levels": [29, 29, 29]}, {"team": [310, 320, 296], "levels": [32, 32, 32]}, {"team": [310, 320, 297], "levels": [35, 35, 35]}], "needs": {"badges": 5}},
+        { "rematch": {"source": "ORAS", "tiers": [{"team": [310, 320, 297], "levels": [26, 26, 26], "unlock": "badge:HEAT"}, {"team": [310, 321, 297, 611], "levels": [43, 43, 43, 43], "unlock": "badge:MIND"}]},
           "name": "Cooltrainer Wilton",
           "class": "COOLTRAINER",
           "sprite": "em_tp_3.png",
@@ -1541,14 +1551,16 @@
           "class": "TEAM_MAGMA",
           "sprite": "em_tp_1.png",
           "team": [261, 322],
-          "rewards": { "balls": 3 }
+          "rewards": { "balls": 3 },
+          "levels": [31, 31]
         },
         {
           "name": "Team Aqua Grunt",
           "class": "TEAM_AQUA",
           "sprite": "em_tp_1.png",
           "team": [261, 318],
-          "rewards": { "balls": 3 }
+          "rewards": { "balls": 3 },
+          "levels": [12, 14]
         }
       ],
       "route_menu": [
@@ -1578,14 +1590,16 @@
           "class": "NINJA_BOY",
           "sprite": "em_tp_63.png",
           "team": [327, 327],
-          "rewards": { "balls": 2 }
+          "rewards": { "balls": 2 },
+          "levels": [25, 25]
         },
-        { "rematch": {"source": "Emerald", "tiers": [{"team": [322], "levels": [29], "team_moves": [["EMBER", "TACKLE", "MAGNITUDE", "SUNNY-DAY"]]}, {"team": [322], "levels": [32], "team_moves": [["EMBER", "TAKE-DOWN", "MAGNITUDE", "SUNNY-DAY"]]}, {"team": [315, 322], "levels": [34, 34], "team_moves": [["LEECH-SEED", "MEGA-DRAIN", "GRASS-WHISTLE", "SUNNY-DAY"], ["FLAMETHROWER", "TAKE-DOWN", "MAGNITUDE", "SUNNY-DAY"]]}, {"team": [315, 323], "levels": [37, 37], "team_moves": [["LEECH-SEED", "GIGA-DRAIN", "SOLAR-BEAM", "SUNNY-DAY"], ["FLAMETHROWER", "TAKE-DOWN", "EARTHQUAKE", "SUNNY-DAY"]]}], "needs": {"badges": 5}},
+        { "rematch": {"source": "ORAS", "tiers": [{"team": [120, 322, 363], "levels": [31, 31, 31], "unlock": "badge:BALANCE"}]},
           "name": "Parasol Lady Madeline",
           "class": "LASS",
           "sprite": "em_tp_65.png",
           "team": [322, 323],
-          "rewards": { "balls": 2 }
+          "rewards": { "balls": 2 },
+          "movesets": {"322": ["LAVA-PLUME", "AMNESIA", "MAGNITUDE", "SUNNY-DAY"]}
         },
         {
           "name": "Youngster Neal",
@@ -1628,7 +1642,7 @@
           "team": [74, 75],
           "rewards": { "balls": 2 }
         },
-        { "rematch": {"source": "Emerald", "tiers": [{"team": [305], "levels": [27]}, {"team": [305, 111], "levels": [29, 29]}, {"team": [305, 111], "levels": [32, 32]}, {"team": [306, 112], "levels": [35, 35]}], "needs": {"badges": 5}},
+        { "rematch": {"source": "ORAS", "tiers": [{"team": [305, 111], "levels": [32, 32], "unlock": "badge:BALANCE"}]},
           "name": "Pokemaniac Steve",
           "class": "POKEMANIAC",
           "sprite": "em_tp_25.png",
@@ -1680,7 +1694,8 @@
           "class": "POKEMANIAC",
           "sprite": "em_tp_5.png",
           "team": [337, 338],
-          "rewards": { "balls": 5 }
+          "rewards": { "balls": 5 },
+          "levels": [45, 45]
         }
       ],
       "route_menu": [
@@ -1753,16 +1768,17 @@
           "class": "TRIATHLETE",
           "sprite": "em_tp_58.png",
           "team": [118],
-          "rewards": { "balls": 2 }
+          "rewards": { "balls": 2 },
+          "rematch": {"source": "ORAS", "tiers": [{"team": [85], "levels": [41], "unlock": "badge:MIND"}]}
         },
-        { "rematch": {"source": "Emerald", "tiers": [{"team": [263, 296], "levels": [28, 30], "team_moves": [["GROWL", "TAIL-WHIP", "HEADBUTT", "ODOR-SLEUTH"], ["TACKLE", "FOCUS-ENERGY", "ARM-THRUST"]]}, {"team": [263, 296], "levels": [31, 33], "team_moves": [["GROWL", "TAIL-WHIP", "HEADBUTT", "ODOR-SLEUTH"], ["TACKLE", "FOCUS-ENERGY", "ARM-THRUST"]]}, {"team": [264, 296], "levels": [34, 36], "team_moves": [["GROWL", "TAIL-WHIP", "HEADBUTT", "ODOR-SLEUTH"], ["TACKLE", "FOCUS-ENERGY", "ARM-THRUST"]]}, {"team": [264, 297], "levels": [36, 38], "team_moves": [["GROWL", "TAIL-WHIP", "HEADBUTT", "ODOR-SLEUTH"], ["TACKLE", "FOCUS-ENERGY", "ARM-THRUST"]]}], "needs": {"badges": 5}},
+        { "rematch": {"source": "ORAS", "tiers": [{"team": [264, 297], "levels": [40, 41], "unlock": "badge:MIND"}]},
           "battle_options": {"double": true}, "name": "Sr. and Jr. Anna & Meg",
           "class": "TWINS",
           "sprite": "em_tp_50.png",
           "team": [315, 315],
           "rewards": { "balls": 5 }
         },
-        { "rematch": {"source": "Emerald", "tiers": [{"team": [294, 264, 304, 262, 277, 296], "levels": [22, 22, 22, 22, 22, 22]}, {"team": [294, 264, 304, 262, 277, 297], "levels": [25, 25, 25, 25, 25, 25]}, {"team": [294, 264, 304, 262, 277, 297], "levels": [28, 28, 28, 28, 28, 28]}, {"team": [294, 264, 305, 262, 277, 297], "levels": [31, 31, 31, 31, 31, 31]}], "needs": {"badges": 5}},
+        { "rematch": {"source": "ORAS", "tiers": [{"team": [293, 263, 304, 261, 276, 296], "levels": [40, 40, 40, 40, 40, 40], "unlock": "badge:MIND"}]},
           "name": "Pokémon Breeder Isaac",
           "class": "COOLTRAINER",
           "sprite": "em_tp_32.png",
@@ -1774,7 +1790,8 @@
           "class": "TRIATHLETE",
           "sprite": "em_tp_59.png",
           "team": [118],
-          "rewards": { "balls": 2 }
+          "rewards": { "balls": 2 },
+          "levels": [17]
         }
       ],
       "route_menu": [
@@ -1810,7 +1827,7 @@
           "team": [17, 22],
           "rewards": { "balls": 3 }
         },
-        { "rematch": {"source": "Emerald", "tiers": [{"team": [81, 293, 81], "levels": [25, 25, 25]}, {"team": [81, 294, 81], "levels": [28, 28, 28]}, {"team": [82, 294, 82], "levels": [31, 31, 31]}, {"team": [82, 295, 82], "levels": [34, 34, 34]}], "needs": {"badges": 5}},
+        { "rematch": {"source": "ORAS", "tiers": [{"team": [81, 294], "levels": [25, 25], "unlock": "badge:HEAT"}, {"team": [82, 294], "levels": [32, 32], "unlock": "badge:BALANCE"}, {"team": [82, 295], "levels": [43, 43], "unlock": "badge:MIND"}, {"team": [441, 295, 462], "levels": [48, 48, 48], "unlock": "badge:RAIN"}]},
           "name": "Guitarist Dalton",
           "class": "GUITARIST",
           "sprite": "em_tp_27.png",
@@ -1849,7 +1866,7 @@
           "team": [164, 277],
           "rewards": { "balls": 3 }
         },
-        { "rematch": {"source": "Emerald", "tiers": [{"team": [44, 315], "levels": [30, 30]}, {"team": [44, 315], "levels": [33, 33]}, {"team": [44, 315], "levels": [36, 36]}, {"team": [182, 315], "levels": [39, 39]}], "needs": {"badges": 5}},
+        { "rematch": {"source": "ORAS", "tiers": [{"team": [286], "levels": [35], "unlock": "badge:FEATHER"}, {"team": [25, 286], "levels": [40, 40], "unlock": "badge:MIND"}, {"team": [286, 26], "levels": [44, 44], "unlock": "badge:MIND"}, {"team": [286, 26, 530], "levels": [49, 49, 49], "unlock": "beat_hoenn_champion"}]},
           "name": "Pokémon Ranger Catherine",
           "class": "COOLTRAINER",
           "sprite": "em_tp_75.png",
@@ -1886,7 +1903,7 @@
       "wild_pool_percentages": "HOENN_ROUTE_120_PERCENTAGES", "surf_pool_percentages": "HOENN_ROUTE_120_SURF_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        { "rematch": {"source": "Emerald", "tiers": [{"team": [177, 333], "levels": [32, 32]}, {"team": [177, 334], "levels": [35, 35]}, {"team": [177, 334], "levels": [38, 38]}, {"team": [334, 178], "levels": [41, 41]}], "needs": {"badges": 5}},
+        { "rematch": {"source": "ORAS", "tiers": [{"team": [334], "levels": [41], "unlock": "badge:MIND"}, {"team": [22, 334], "levels": [43, 43], "unlock": "badge:MIND"}, {"team": [22, 334, 398], "levels": [47, 48, 49], "unlock": "beat_hoenn_champion"}]},
           "name": "Bird Keeper Robert",
           "class": "BIRD_KEEPER",
           "sprite": "em_tp_4.png",
@@ -1905,7 +1922,8 @@
           "class": "COOLTRAINER",
           "sprite": "em_tp_20.png",
           "team": [307, 308, 315],
-          "rewards": { "balls": 5 }
+          "rewards": { "balls": 5 },
+          "movesets": {"350": ["REFRESH", "TWISTER", "RECOVER", "WATER-PULSE"]}
         },
         {
           "name": "Team Magma Grunt",
@@ -1913,7 +1931,8 @@
           "sprite": "magma_grunt.png",
           "team": [262, 323],
           "rewards": { "balls": 3 },
-          "villain": "grunt"
+          "villain": "grunt",
+          "levels": [33, 33]
         }
       ],
       "route_menu": [
@@ -1945,14 +1964,14 @@
           "team": [353, 355],
           "rewards": { "balls": 5 }
         },
-        { "rematch": {"source": "Emerald", "tiers": [{"team": [352, 336], "levels": [35, 35], "team_moves": [["BIND", "LICK", "FURY-SWIPES"], ["POISON-TAIL", "SCREECH", "GLARE", "CRUNCH"]]}, {"team": [352, 336], "levels": [38, 38], "team_moves": [["BIND", "LICK", "FURY-SWIPES"], ["POISON-TAIL", "SCREECH", "GLARE", "CRUNCH"]]}, {"team": [352, 336], "levels": [41, 41], "team_moves": [["BIND", "LICK", "FURY-SWIPES"], ["POISON-TAIL", "SCREECH", "GLARE", "CRUNCH"]]}, {"team": [352, 336], "levels": [44, 44], "team_moves": [["BIND", "LICK", "FURY-SWIPES"], ["POISON-TAIL", "SCREECH", "GLARE", "CRUNCH"]]}], "needs": {"badges": 5}},
+        { "rematch": {"source": "ORAS", "tiers": [{"team": [352, 336], "levels": [38, 40], "unlock": "badge:MIND"}, {"team": [352, 336], "levels": [42, 44], "unlock": "badge:MIND"}, {"team": [352, 336, 553], "levels": [47, 48, 49], "unlock": "beat_hoenn_champion"}]},
           "name": "Beauty Jessica",
           "class": "BEAUTY",
           "sprite": "em_tp_22.png",
           "team": [352, 352],
           "rewards": { "balls": 3 }
         },
-        { "rematch": {"source": "Emerald", "tiers": [{"team": [310], "levels": [34]}, {"team": [264, 310], "levels": [36, 36], "team_moves": [["HEADBUTT", "SAND-ATTACK", "ODOR-SLEUTH", "FURY-SWIPES"], ["QUICK-ATTACK", "SPARK", "ODOR-SLEUTH", "ROAR"]]}, {"team": [264, 310], "levels": [39, 39], "team_moves": [["HEADBUTT", "SAND-ATTACK", "ODOR-SLEUTH", "FURY-SWIPES"], ["QUICK-ATTACK", "SPARK", "ODOR-SLEUTH"]]}, {"team": [264, 55, 310], "levels": [41, 41, 41], "team_moves": [["HEADBUTT", "SAND-ATTACK", "ODOR-SLEUTH", "FURY-SWIPES"], ["FURY-SWIPES", "DISABLE", "CONFUSION", "PSYCH-UP"], ["QUICK-ATTACK", "SPARK", "ODOR-SLEUTH", "ROAR"]]}], "needs": {"badges": 5}},
+        { "rematch": {"source": "ORAS", "tiers": [{"team": [310], "levels": [41], "unlock": "badge:MIND"}, {"team": [310], "levels": [45], "unlock": "badge:MIND"}, {"team": [310, 508], "levels": [48, 50], "unlock": "beat_hoenn_champion"}]},
           "name": "Gentleman Walter",
           "class": "GENTLEMAN",
           "sprite": "em_tp_35.png",
@@ -1995,7 +2014,7 @@
       "wild_pool_percentages": "HOENN_ROUTE_123_PERCENTAGES", "surf_pool_percentages": "HOENN_ROUTE_123_SURF_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        { "rematch": {"source": "Emerald", "tiers": [{"team": [64, 338], "levels": [33, 33]}, {"team": [64, 338], "levels": [38, 38]}, {"team": [64, 338], "levels": [41, 41]}, {"team": [338, 65], "levels": [45, 45]}], "needs": {"badges": 5}},
+        { "rematch": {"source": "ORAS", "tiers": [{"team": [338, 65], "levels": [40, 42], "unlock": "badge:MIND"}, {"team": [102, 338, 65], "levels": [42, 43, 44], "unlock": "badge:MIND"}, {"team": [338, 103, 65], "levels": [49, 50, 51], "unlock": "beat_hoenn_champion"}]},
           "name": "Psychic Cameron",
           "class": "PSYCHIC",
           "sprite": "em_tp_33.png",
@@ -2049,7 +2068,7 @@
           "team": [319],
           "rewards": { "balls": 2 }
         },
-        { "rematch": {"source": "Emerald", "tiers": [{"team": [320], "levels": [38]}, {"team": [320], "levels": [41]}, {"team": [120, 320], "levels": [43, 43]}, {"team": [370, 320, 121], "levels": [45, 45, 45]}], "needs": {"badges": 5}},
+        { "rematch": {"source": "ORAS", "tiers": [{"team": [370], "levels": [45], "unlock": "badge:MIND"}, {"team": [370, 594], "levels": [49, 49], "unlock": "beat_hoenn_champion"}]},
           "name": "Swimmer Jenny",
           "class": "SWIMMER",
           "sprite": "em_tp_66.png",
@@ -2075,7 +2094,7 @@
       "wild_pool_percentages": "HOENN_ROUTE_125_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        { "rematch": {"source": "Emerald", "tiers": [{"team": [278, 72, 67], "levels": [36, 36, 36]}, {"team": [279, 72, 67], "levels": [39, 39, 39]}, {"team": [279, 72, 67], "levels": [42, 42, 42]}, {"team": [279, 67, 73], "levels": [45, 45, 45]}], "needs": {"badges": 5}},
+        { "rematch": {"source": "ORAS", "tiers": [{"team": [73, 67, 321], "levels": [42, 42, 42], "unlock": "badge:MIND"}, {"team": [73, 321, 68], "levels": [48, 48, 48], "unlock": "badge:RAIN"}]},
           "name": "Swimmer Ernest",
           "class": "SWIMMER",
           "sprite": "em_tp_7.png",
@@ -2087,7 +2106,8 @@
           "class": "SWIMMER",
           "sprite": "em_tp_66.png",
           "team": [121, 319],
-          "rewards": { "balls": 2 }
+          "rewards": { "balls": 2 },
+          "levels": [39, 39]
         }
       ],
       "route_menu": [
@@ -2125,7 +2145,8 @@
           "class": "SWIMMER",
           "sprite": "em_tp_7.png",
           "team": [73, 318],
-          "rewards": { "balls": 2 }
+          "rewards": { "balls": 2 },
+          "levels": [33, 33]
         }
       ],
       "route_menu": [
@@ -2149,7 +2170,8 @@
           "class": "BIRD_KEEPER",
           "sprite": "em_tp_4.png",
           "team": [227],
-          "rewards": { "balls": 3 }
+          "rewards": { "balls": 3 },
+          "levels": [39]
         },
         {
           "name": "Fisherman Henry",
@@ -2176,7 +2198,7 @@
       "wild_pool_percentages": "HOENN_ROUTE_128_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        { "rematch": {"source": "Emerald", "tiers": [{"team": [120], "levels": [39]}, {"team": [120], "levels": [42]}, {"team": [121], "levels": [45]}, {"team": [121], "levels": [48]}], "needs": {"badges": 5}},
+        { "rematch": {"source": "ORAS", "tiers": [{"team": [121], "levels": [41], "unlock": "badge:MIND"}, {"team": [121], "levels": [45], "unlock": "badge:MIND"}, {"team": [419, 121], "levels": [49, 49], "unlock": "beat_hoenn_champion"}]},
           "name": "Swimmer Isaiah",
           "class": "SWIMMER",
           "sprite": "em_tp_7.png",
@@ -2189,7 +2211,8 @@
           "sprite": "aqua_grunt.png",
           "team": [319, 262, 42],
           "rewards": { "balls": 5 },
-          "villain": "grunt"
+          "villain": "grunt",
+          "levels": [38, 38, 38]
         }
       ],
       "route_menu": [
@@ -2268,7 +2291,8 @@
           "class": "SWIMMER",
           "sprite": "em_tp_7.png",
           "team": [73, 318],
-          "rewards": { "balls": 3 }
+          "rewards": { "balls": 3 },
+          "levels": [33, 33]
         }
       ],
       "route_menu": [
@@ -2310,7 +2334,7 @@
       ],
       "route_menu": [{"text": "SKY PILLAR", "action": "EXIT", "target_area": "HOENN_SKY_PILLAR", "condition": ["can_exit", "beat_hoenn_champion", "delta_wallace_131"]},
         {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers"},
-        {"text": "BATTLE WALLACE", "action": "EVENT", "flag_condition": "not delta_wallace_131", "condition": ["beat_hoenn_champion", "delta_courtney_mossdeep", "delta_matt_mossdeep"], "event": {"lines": ["Wallace: Our legends are stirring. Let me see your resolve!"], "flag": "delta_wallace_131", "battle": {"name": "Sootopolitan Wallace", "class": "CHAMPION", "sprite": "em_tp_54.png", "team": [321, 73, 272, 340, 130, 350], "levels": [55, 55, 55, 55, 55, 57], "is_boss_battle": true, "rewards": {"balls": 10}, "dialogue": {"player_won": ["Sootopolitan Wallace: Well fought!"]}}}},
+        {"text": "BATTLE WALLACE", "action": "EVENT", "flag_condition": "not delta_wallace_131", "condition": ["beat_hoenn_champion", "delta_courtney_mossdeep", "delta_matt_mossdeep"], "event": {"lines": ["Wallace: Our legends are stirring. Let me see your resolve!"], "flag": "delta_wallace_131", "battle": {"name": "Sootopolitan Wallace", "class": "CHAMPION", "sprite": "em_tp_54.png", "team": [321, 73, 272, 340, 130, 350], "levels": [55, 55, 55, 55, 55, 57], "is_boss_battle": true, "rewards": {"balls": 10}, "dialogue": {"player_won": ["Sootopolitan Wallace: Well fought!"]}, "movesets": {"321": ["WATER-SPOUT", "HEAVY-SLAM", "EARTHQUAKE", "BLIZZARD"], "73": ["SLUDGE-WAVE", "BRINE", "RAIN-DANCE", "DAZZLING-GLEAM"], "272": ["FAKE-OUT", "SCALD", "ENERGY-BALL", "ICE-BEAM"], "340": ["EARTHQUAKE", "MUDDY-WATER", "ROCK-TOMB", "RAIN-DANCE"], "130": ["WATERFALL", "CRUNCH", "ICE-FANG", "STONE-EDGE"], "350": ["DRAGON-PULSE", "BLIZZARD", "RECOVER", "HYDRO-PUMP"]}}}},
         {"text": "ROUTE 130", "action": "EXIT", "target_area": "HOENN_ROUTE_130", "condition": "can_exit"},
         {"text": "PACIFIDLOG TOWN", "action": "EXIT", "target_area": "PACIFIDLOG_TOWN", "condition": "can_exit"}
       ],
@@ -2361,7 +2385,8 @@
           "class": "SWIMMER",
           "sprite": "em_tp_66.png",
           "team": [121, 319],
-          "rewards": { "balls": 2 }
+          "rewards": { "balls": 2 },
+          "levels": [33, 33]
         },
         {
           "name": "Swimmer Warren",
@@ -2422,8 +2447,8 @@
       "wild_pool_percentages": "HOENN_PETALBURG_WOODS_PERCENTAGES",
       "min_rounds": 3,
       "trainer_pool": [
-        {"name": "Bug Catcher Lyle", "class": "BUG_CATCHER", "sprite": "em_tp_73.png", "team": [265, 265, 265], "rewards": {"balls": 2}},
-        { "rematch": {"source": "Emerald", "tiers": [{"team": [291], "levels": [27]}, {"team": [269, 291], "levels": [29, 29]}, {"team": [283, 269, 291], "levels": [31, 31, 31]}, {"team": [283, 291, 269, 291], "levels": [33, 33, 33, 33]}], "needs": {"badges": 5}},"name": "Bug Catcher James", "class": "BUG_CATCHER", "sprite": "em_tp_73.png", "team": [265, 267], "rewards": {"balls": 2}},
+        {"name": "Bug Catcher Lyle", "class": "BUG_CATCHER", "sprite": "em_tp_73.png", "team": [265, 265, 265], "rewards": {"balls": 2}, "movesets": {"265": ["TACKLE", "STRING-SHOT"]}},
+        { "rematch": {"source": "ORAS", "tiers": [{"team": [283, 290], "levels": [10, 10], "unlock": "badge:STONE"}]},"name": "Bug Catcher James", "class": "BUG_CATCHER", "sprite": "em_tp_73.png", "team": [265, 267], "rewards": {"balls": 2}},
         {"name": "Team Aqua Grunt", "class": "ROCKET", "sprite": "aqua_grunt.png", "team": [261], "rewards": {"balls": 5}, "is_boss_battle": true, "victory_flag": "woods_boss_defeated", "villain": "grunt", "levels": [9], "dialogue": {"player_won": "hoenn_woods_won"}}
       ],
       "route_menu": [{"text": "SCIZORITE", "action": "EVENT", "flag_condition": "not got_scizorite", "condition": "cave_of_origin_cleared", "event": {"lines": ["Something glints on the ground... It's a Mega Stone!", "You found the SCIZORITE!"], "gift_item": {"SCIZORITE": 1}, "flag": "got_scizorite"}},
@@ -2466,13 +2491,13 @@
       "wild_pool_percentages": "HOENN_GRANITE_CAVE_PERCENTAGES", "rock_smash_pool_percentages": "HOENN_GRANITE_CAVE_ROCK_SMASH_PERCENTAGES",
       "min_rounds": 3,
       "trainer_pool": [
-        {"name": "Picknicker Martha", "class": "PICNIKER", "sprite": "em_tp_30.png", "team": [304], "rewards": {"balls": 3}},
-        {"name": "Hiker Lucas", "class": "HIKER", "sprite": "em_tp_0.png", "team": [74, 299], "rewards": {"balls": 3}}
+        {"name": "Picknicker Martha", "class": "PICNIKER", "sprite": "em_tp_30.png", "team": [304], "rewards": {"balls": 3}, "levels": [23]},
+        {"name": "Hiker Lucas", "class": "HIKER", "sprite": "em_tp_0.png", "team": [74, 299], "rewards": {"balls": 3}, "levels": [12, 14]}
       ],
       "route_menu": [
         {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers"},
         {"text": "TALK TO STEVEN", "action": "NPC", "target": "granite_steven", "condition": "not:met_steven"},
-        {"text": "BATTLE ZINNIA", "action": "EVENT", "flag_condition": "not delta_zinnia_granite", "condition": ["beat_hoenn_champion", "delta_courtney_petalburg", "delta_matt_petalburg"], "event": {"lines": ["Zinnia: So you're the one everyone talks about. Show me!"], "flag": "delta_zinnia_granite", "battle": {"name": "Pokémon Trainer Zinnia", "class": "PKMN_TRAINER", "sprite": "zinnia.png", "team": [697, 334, 373], "levels": [55, 55, 57], "is_boss_battle": true, "rewards": {"balls": 10}, "dialogue": {"player_won": ["Pokémon Trainer Zinnia: Well fought!"]}}}},
+        {"text": "BATTLE ZINNIA", "action": "EVENT", "flag_condition": "not delta_zinnia_granite", "condition": ["beat_hoenn_champion", "delta_courtney_petalburg", "delta_matt_petalburg"], "event": {"lines": ["Zinnia: So you're the one everyone talks about. Show me!"], "flag": "delta_zinnia_granite", "battle": {"name": "Pokémon Trainer Zinnia", "class": "PKMN_TRAINER", "sprite": "zinnia.png", "team": [697, 334, 373], "levels": [55, 55, 57], "is_boss_battle": true, "rewards": {"balls": 10}, "dialogue": {"player_won": ["Pokémon Trainer Zinnia: Well fought!"]}, "movesets": {"697": ["DRAGON-CLAW", "CRUNCH", "EARTHQUAKE", "STONE-EDGE"], "334": ["DRAGON-PULSE", "MOONBLAST", "FLAMETHROWER", "HYPER-VOICE"], "373": ["DRAGON-CLAW", "CRUNCH", "FIRE-FANG", "THUNDER-FANG"]}}}},
         {"text": "ROUTE 106", "action": "EXIT", "target_area": "HOENN_ROUTE_106", "condition": "can_exit"},
         {"text": "Steven's Steel Wing", "action": "EVENT", "condition": "met_steven", "flag_condition": "not got_tm_steel_wing_hoenn", "event": {"lines": ["Steven: Thanks again for bringing me that letter. Please, take this TM as my thanks. It's Steel Wing."], "gift_item": {"TM239": 1}, "flag": "got_tm_steel_wing_hoenn"}}
       ],
@@ -2529,7 +2554,8 @@
           "sprite": "magma_grunt.png",
           "team": [261, 322],
           "rewards": { "balls": 3 },
-          "villain": "grunt"
+          "villain": "grunt",
+          "levels": [24, 24]
         },
         { "rematch": {"source": "Emerald", "tiers": [{"team": [285, 44, 333], "levels": [25, 25, 25]}, {"team": [286, 44, 333], "levels": [28, 28, 28]}, {"team": [286, 44, 333], "levels": [31, 31, 31]}, {"team": [286, 45, 334], "levels": [40, 40, 40]}], "needs": {"badges": 5}},
           "name": "Picnicker Diana",
@@ -2565,14 +2591,16 @@
           "class": "KINDLER",
           "sprite": "em_tp_28.png",
           "team": [322, 218],
-          "rewards": { "balls": 3 }
+          "rewards": { "balls": 3 },
+          "levels": [23, 23]
         },
         {
           "name": "Battle Girl Cyndy",
           "class": "COOLTRAINER",
           "sprite": "em_tp_64.png",
           "team": [296],
-          "rewards": { "balls": 3 }
+          "rewards": { "balls": 3 },
+          "levels": [18]
         }
       ],
       "route_menu": [{"text": "CHARIZARDITE X", "action": "EVENT", "flag_condition": "not got_charizardite_x", "event": {"lines": ["Something glints on the ground... It's a Mega Stone!", "You found the CHARIZARDITE X!"], "gift_item": {"CHARIZARDITE_X": 1}, "flag": "got_charizardite_x"}},
@@ -2749,14 +2777,16 @@
           "class": "SWIMMER",
           "sprite": "em_tp_7.png",
           "team": [319],
-          "rewards": { "balls": 2 }
+          "rewards": { "balls": 2 },
+          "levels": [34]
         },
         {
           "name": "Swimmer Beverly",
           "class": "SWIMMER",
           "sprite": "em_tp_66.png",
           "team": [121],
-          "rewards": { "balls": 2 }
+          "rewards": { "balls": 2 },
+          "levels": [25]
         }
       ],
       "route_menu": [{"text": "RARE CANDY", "action": "EVENT", "found": true, "flag_condition": "not got_rare_candy_shoal", "event": {"lines": ["A Rare Candy, left on the ledge!"], "gift_item": {"RARE_CANDY": 1}, "flag": "got_rare_candy_shoal"}}, {"text": "ICE HEAL", "action": "EVENT", "found": true, "flag_condition": "not got_ice_heal_shoal", "event": {"lines": ["Someone dropped an Ice Heal. Handy in a place this cold!"], "gift_item": {"ICE_HEAL": 1}, "flag": "got_ice_heal_shoal"}}, {"text": "TM284 FROST BREATH", "action": "EVENT", "found": true, "flag_condition": "not got_tm108_shoal", "event": {"lines": ["There's a TM lying by the sandy slope!"], "gift_item": {"TM284": 1}, "flag": "got_tm108_shoal"}}, {"text": "TM241 HAIL", "action": "EVENT", "found": true, "flag_condition": "not got_tm35_shoal", "event": {"lines": ["There's a TM on the frozen floor!"], "gift_item": {"TM241": 1}, "flag": "got_tm35_shoal"}}, {"text": "NEVER-MELT ICE", "action": "EVENT", "found": true, "flag_condition": "not got_never_melt_ice_shoal", "event": {"lines": ["A lump of ice that never melts!"], "gift_item": {"NEVER_MELT_ICE": 1}, "flag": "got_never_melt_ice_shoal"}}, {"text": "GLALITITE", "action": "EVENT", "flag_condition": "not got_glalitite", "event": {"lines": ["Something glints on the ground... It's a Mega Stone!", "You found the GLALITITE!"], "gift_item": {"GLALITITE": 1}, "flag": "got_glalitite"}}, {"text": "SLOWBRONITE", "action": "EVENT", "flag_condition": "not got_slowbronite", "event": {"lines": ["Something glints on the ground... It's a Mega Stone!", "You found the SLOWBRONITE!"], "gift_item": {"SLOWBRONITE": 1}, "flag": "got_slowbronite"}},
@@ -2857,10 +2887,10 @@
       "wild_pool_percentages": "HOENN_MT_PYRE_PERCENTAGES",
       "min_rounds": 3,
       "trainer_pool": [
-        {"name": "Hex Maniac Leah", "class": "PSYCHIC", "sprite": "em_tp_14.png", "team": [353, 355], "rewards": {"balls": 3}},
+        {"name": "Hex Maniac Leah", "class": "PSYCHIC", "sprite": "em_tp_14.png", "team": [353, 355], "rewards": {"balls": 3}, "levels": [31, 31]},
         {"name": "Team Magma Grunt", "class": "ROCKET", "sprite": "magma_grunt.png", "team": [109], "levels": [36], "rewards": {"balls": 3}, "villain": "grunt"},
         {"name": "Team Grunt (summit path)", "class": "ROCKET", "sprite": "magma_grunt.png", "team": [88], "levels": [36], "rewards": {"balls": 3}, "villain": "grunt"},
-        {"name": "Team Grunt (summit stairs)", "class": "ROCKET", "sprite": "magma_grunt.png", "team": [262, 42], "rewards": {"balls": 3}, "villain": "grunt"},
+        {"name": "Team Grunt (summit stairs)", "class": "ROCKET", "sprite": "magma_grunt.png", "team": [262, 42], "rewards": {"balls": 3}, "villain": "grunt", "levels": [36, 36]},
         {"name": "Admin Courtney", "class": "BOSS", "sprite": "magma_grunt.png", "team": [323], "rewards": {"balls": 15}, "is_boss_battle": true, "victory_flag": "mt_pyre_cleared", "villain": "admin_b", "dialogue": {"intro": ["{team} is taking the {orb}! You can't stop us!"], "player_won": ["Too late! The {orb} is already on its way to {leader}!"]}, "movesets": {"323": ["EARTHQUAKE", "ROCK-SLIDE", "AMNESIA", "TAKE-DOWN"], "262": ["TAKE-DOWN", "SCARY-FACE", "ROAR", "SWAGGER"]}, "team_by_version": {"OMEGA_RUBY": [323], "ALPHA_SAPPHIRE": [319]}, "levels": [38]}
       ],
       "route_menu": [{"text": "MEDICHAMITE", "action": "EVENT", "flag_condition": "not got_medichamite", "event": {"lines": ["Something glints on the ground... It's a Mega Stone!", "You found the MEDICHAMITE!"], "gift_item": {"MEDICHAMITE": 1}, "flag": "got_medichamite"}}, {"text": "BANETTITE", "action": "EVENT", "flag_condition": "not got_banettite", "event": {"lines": ["Something glints on the ground... It's a Mega Stone!", "You found the BANETTITE!"], "gift_item": {"BANETTITE": 1}, "flag": "got_banettite"}}, {"text": "TM114 SHADOW BALL", "action": "EVENT", "found": true, "flag_condition": "not got_tm105_pyre", "event": {"lines": ["There's a TM lying before the memorial!"], "gift_item": {"TM114": 1}, "flag": "got_tm105_pyre"}}, {"text": "TM107 WILL-O-WISP", "action": "EVENT", "found": true, "flag_condition": "not got_tm38_pyre", "event": {"lines": ["There's a TM lying on the mountainside!"], "gift_item": {"TM107": 1}, "flag": "got_tm38_pyre"}}, {"text": "SEA INCENSE", "action": "EVENT", "found": true, "flag_condition": "not got_sea_incense_pyre", "event": {"lines": ["Some incense was left by a grave. It smells of the sea!"], "gift_item": {"SEA_INCENSE": 1}, "flag": "got_sea_incense_pyre"}}, {"text": "STOP {team}", "action": "TRAINER", "condition": "has_trainers"}, {"text": "TALK TO THE ELDERS", "action": "HOENN_EVENT", "event": "elders", "condition": ["mt_pyre_cleared", "not:got_mt_pyre_orb"]}, {"text": "THE BLACK FOG", "action": "BOSS", "flag_condition": "not black_fog_banished_hoenn_mt_pyre", "boss": {"id": 10501, "name": "Black Fog", "level": 35, "no_catch": true, "victory_flag": "black_fog_banished_hoenn_mt_pyre", "lines": ["The air turns ice-cold. A black fog pours across the floor...", "Two huge eyes open in the dark. A giant Haunter rises: the Black Fog!", "Long ago people worshipped it as a god. It feeds on dreams. Don't let it get yours!"], "won": ["The Black Fog is too proud to ever be caught.", "It Self-Destructs in a burst of black mist... and is gone.", "But a cold whisper lingers: it will rise again in another haunted place."], "rewards": {"balls": 10, "RARE_CANDY": 3}}}, {"text": "ROUTE 122", "action": "EXIT", "target_area": "HOENN_ROUTE_122", "condition": "can_exit"}],
@@ -2960,7 +2990,7 @@
       "battle_type": "indoor",
       "backgrounds": {  },
       "min_rounds": 0,
-      "trainer_pool": [{"name": "Team Magma Grunt", "class": "ROCKET", "sprite": "magma_grunt.png", "team": [262, 42], "rewards": {"balls": 3}, "dialogue": {"intro": ["Grunt: The rocket fuel is ours! Stand aside!"], "player_won": ["Grunt: No way!"], "player_lost": ["Grunt: {team} rules!"]}, "when_flags": ["badge_mind_earned"], "villain": "grunt"}, {"name": "Magma Admin Tabitha", "class": "ROCKET", "sprite": "magma_grunt.png", "team": [323, 42, 262], "rewards": {"balls": 5}, "dialogue": {"intro": ["Admin: Hehehe! With this fuel, nothing can stop {team} now!"], "player_won": ["Admin: {leader} won't be happy..."], "player_lost": ["Admin: Hehehe!"]}, "when_flags": ["badge_mind_earned"], "villain": "admin_a"}, {"name": "Magma Leader Maxie", "class": "ROCKET_LEADER", "sprite": "maxie.png", "team": [262, 42, 323], "rewards": {"balls": 10, "RARE_CANDY": 2}, "is_boss_battle": true, "battle_options": {"double": true, "partner": {"name": "Steven", "class": "CHAMPION", "sprite": "steven.png", "team": [375, 227, 306], "levels": [42, 43, 44]}, "second_trainer": {"name": "Tabitha", "villain": "admin_a", "villain_by_version": {"OMEGA_RUBY": "admin_a", "ALPHA_SAPPHIRE": "admin_b"}, "team": [323, 262, 42], "levels": [36, 38, 40], "rewards": {"balls": 3}}}, "victory_flag": "space_center_cleared", "dialogue": {"intro": ["{leader}: {team} needs the Space Center's power. Stand aside!"], "player_won": ["{leader}: You're tougher than you look..."]}, "when_flags": ["badge_mind_earned"], "villain": "leader", "movesets": {"262": ["SAND-ATTACK", "BITE", "ODOR-SLEUTH", "ROAR"], "42": ["SUPERSONIC", "ASTONISH", "BITE", "WING-ATTACK"], "323": ["TACKLE", "FOCUS-ENERGY", "EMBER", "MAGNITUDE"]}}, {"name": "Team Magma Grunt", "spot_name": "Team Grunts (Delta)", "class": "ROCKET", "sprite": "magma_grunt.png", "team": [262, 262, 262, 262, 262], "levels": [25, 25, 25, 25, 25], "rewards": {"balls": 3}, "villain": "grunt", "team_by_version": {"OMEGA_RUBY": [262, 262, 262, 262, 262], "ALPHA_SAPPHIRE": [262, 262, 262, 262, 262]}, "when_flags": ["beat_hoenn_champion", "h4_rustboro_city_delta_grunt_1", "h4_rustboro_city_delta_grunt_2", "h4_rustboro_city_delta_grunt_3"]}, {"name": "Team Magma Grunt", "spot_name": "Team Grunt (Delta 2F)", "class": "ROCKET", "sprite": "magma_grunt.png", "team": [323, 262, 110], "levels": [55, 51, 51], "rewards": {"balls": 5}, "villain": "grunt", "team_by_version": {"OMEGA_RUBY": [323, 262, 110], "ALPHA_SAPPHIRE": [319, 262, 89]}, "when_flags": ["beat_hoenn_champion", "h4_rustboro_city_delta_grunt_1", "h4_rustboro_city_delta_grunt_2", "h4_rustboro_city_delta_grunt_3"]}],
+      "trainer_pool": [{"name": "Team Magma Grunt", "class": "ROCKET", "sprite": "magma_grunt.png", "team": [262, 42], "rewards": {"balls": 3}, "dialogue": {"intro": ["Grunt: The rocket fuel is ours! Stand aside!"], "player_won": ["Grunt: No way!"], "player_lost": ["Grunt: {team} rules!"]}, "when_flags": ["badge_mind_earned"], "villain": "grunt", "levels": [44, 44]}, {"name": "Magma Admin Tabitha", "class": "ROCKET", "sprite": "magma_grunt.png", "team": [323, 42, 262], "rewards": {"balls": 5}, "dialogue": {"intro": ["Admin: Hehehe! With this fuel, nothing can stop {team} now!"], "player_won": ["Admin: {leader} won't be happy..."], "player_lost": ["Admin: Hehehe!"]}, "when_flags": ["badge_mind_earned"], "villain": "admin_a", "levels": [44, 44, 44]}, {"name": "Magma Leader Maxie", "class": "ROCKET_LEADER", "sprite": "maxie.png", "team": [262, 42, 323], "rewards": {"balls": 10, "RARE_CANDY": 2}, "is_boss_battle": true, "battle_options": {"double": true, "partner": {"name": "Steven", "class": "CHAMPION", "sprite": "steven.png", "team": [375, 227, 306], "levels": [42, 43, 44]}, "second_trainer": {"name": "Tabitha", "villain": "admin_a", "villain_by_version": {"OMEGA_RUBY": "admin_a", "ALPHA_SAPPHIRE": "admin_b"}, "team": [323, 262, 42], "levels": [36, 38, 40], "rewards": {"balls": 3}}}, "victory_flag": "space_center_cleared", "dialogue": {"intro": ["{leader}: {team} needs the Space Center's power. Stand aside!"], "player_won": ["{leader}: You're tougher than you look..."]}, "when_flags": ["badge_mind_earned"], "villain": "leader", "movesets": {"262": ["SAND-ATTACK", "BITE", "ODOR-SLEUTH", "ROAR"], "42": ["SUPERSONIC", "ASTONISH", "BITE", "WING-ATTACK"], "323": ["TACKLE", "FOCUS-ENERGY", "EMBER", "MAGNITUDE"]}, "levels": [25, 25, 27]}, {"name": "Team Magma Grunt", "spot_name": "Team Grunts (Delta)", "class": "ROCKET", "sprite": "magma_grunt.png", "team": [262, 262, 262, 262, 262], "levels": [25, 25, 25, 25, 25], "rewards": {"balls": 3}, "villain": "grunt", "team_by_version": {"OMEGA_RUBY": [262, 262, 262, 262, 262], "ALPHA_SAPPHIRE": [262, 262, 262, 262, 262]}, "when_flags": ["beat_hoenn_champion", "h4_rustboro_city_delta_grunt_1", "h4_rustboro_city_delta_grunt_2", "h4_rustboro_city_delta_grunt_3"]}, {"name": "Team Magma Grunt", "spot_name": "Team Grunt (Delta 2F)", "class": "ROCKET", "sprite": "magma_grunt.png", "team": [323, 262, 110], "levels": [55, 51, 51], "rewards": {"balls": 5}, "villain": "grunt", "team_by_version": {"OMEGA_RUBY": [323, 262, 110], "ALPHA_SAPPHIRE": [319, 262, 89]}, "when_flags": ["beat_hoenn_champion", "h4_rustboro_city_delta_grunt_1", "h4_rustboro_city_delta_grunt_2", "h4_rustboro_city_delta_grunt_3"]}],
       "route_menu": [
         { "text": "STOP TEAM MAGMA", "action": "TRAINER", "condition": "has_trainers" },
         { "text": "MOSSDEEP CITY", "action": "EXIT", "target_area": "MOSSDEEP_CITY", "condition": "can_exit" }
