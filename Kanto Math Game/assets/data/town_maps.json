@@ -126663,11 +126663,11 @@
      "...........mccNNccc............",
      "...........cmmmmmmc............",
      "...N...........................",
-     ".......................c..Nc...",
+     ".......................!..N!...",
      "...............................",
      "........N......................",
      ".......................N.......",
-     ".......................c...c...",
+     ".......................!...!...",
      ".....N.......N.................",
      "..............nn..............."
     ],
@@ -126821,7 +126821,55 @@
      }
     ],
     "theme": "room",
-    "title": "Contest Hall"
+    "title": "Contest Hall",
+    "signs": [
+     [
+      "A Berry Blender. Blend Berries with the people here!"
+     ],
+     [
+      "A Berry Blender. Blend Berries with the people here!"
+     ],
+     [
+      "A Berry Blender. Blend Berries with the people here!"
+     ],
+     [
+      "A Berry Blender. Blend Berries with the people here!"
+     ]
+    ],
+    "sign_events": {
+     "23,5": {
+      "text": "Berry Blender",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "blender": true
+      }
+     },
+     "27,5": {
+      "text": "Berry Blender",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "blender": true
+      }
+     },
+     "23,9": {
+      "text": "Berry Blender",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "blender": true
+      }
+     },
+     "27,9": {
+      "text": "Berry Blender",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "blender": true
+      }
+     }
+    }
    }
   }
  },
@@ -130650,11 +130698,11 @@
      "...........mccNNccc............",
      "...........cmmmmmmc............",
      "...N...........................",
-     ".......................c..Nc...",
+     ".......................!..N!...",
      "...............................",
      "........N......................",
      ".......................N.......",
-     ".......................c...c...",
+     ".......................!...!...",
      ".....N.......N.................",
      "..............nn..............."
     ],
@@ -130808,7 +130856,55 @@
      }
     ],
     "theme": "room",
-    "title": "Contest Hall"
+    "title": "Contest Hall",
+    "signs": [
+     [
+      "A Berry Blender. Blend Berries with the people here!"
+     ],
+     [
+      "A Berry Blender. Blend Berries with the people here!"
+     ],
+     [
+      "A Berry Blender. Blend Berries with the people here!"
+     ],
+     [
+      "A Berry Blender. Blend Berries with the people here!"
+     ]
+    ],
+    "sign_events": {
+     "23,5": {
+      "text": "Berry Blender",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "blender": true
+      }
+     },
+     "27,5": {
+      "text": "Berry Blender",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "blender": true
+      }
+     },
+     "23,9": {
+      "text": "Berry Blender",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "blender": true
+      }
+     },
+     "27,9": {
+      "text": "Berry Blender",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "blender": true
+      }
+     }
+    }
    }
   },
   "hidden": {
@@ -133449,11 +133545,11 @@
      "...........mccNNccc............",
      "...........cmmmmmmc............",
      "...N...........................",
-     ".......................c..Nc...",
+     ".......................!..N!...",
      "...............................",
      "........N......................",
      ".......................N.......",
-     ".......................c...c...",
+     ".......................!...!...",
      ".....N.......N.................",
      "..............nn..............."
     ],
@@ -133607,7 +133703,55 @@
      }
     ],
     "theme": "room",
-    "title": "Contest Hall"
+    "title": "Contest Hall",
+    "signs": [
+     [
+      "A Berry Blender. Blend Berries with the people here!"
+     ],
+     [
+      "A Berry Blender. Blend Berries with the people here!"
+     ],
+     [
+      "A Berry Blender. Blend Berries with the people here!"
+     ],
+     [
+      "A Berry Blender. Blend Berries with the people here!"
+     ]
+    ],
+    "sign_events": {
+     "23,5": {
+      "text": "Berry Blender",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "blender": true
+      }
+     },
+     "27,5": {
+      "text": "Berry Blender",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "blender": true
+      }
+     },
+     "23,9": {
+      "text": "Berry Blender",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "blender": true
+      }
+     },
+     "27,9": {
+      "text": "Berry Blender",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "blender": true
+      }
+     }
+    }
    }
   },
   "hidden": {
@@ -143438,11 +143582,11 @@
      "...........mccNNccc............",
      "...........cmmmmmmc.......NNN..",
      "...N...........................",
-     ".......................c..Nc...",
+     ".......................!..N!...",
      ".....N.........................",
      "........N.................NNN..",
      "N.................N....N.......",
-     "....N.................NcN.NcN..",
+     "....N.................N!N.N!N..",
      ".....N...N...N.................",
      "..............nn..............."
     ],
@@ -143804,7 +143948,55 @@
      }
     ],
     "theme": "room",
-    "title": "Contest Hall"
+    "title": "Contest Hall",
+    "signs": [
+     [
+      "A Berry Blender. Blend Berries with the people here!"
+     ],
+     [
+      "A Berry Blender. Blend Berries with the people here!"
+     ],
+     [
+      "A Berry Blender. Blend Berries with the people here!"
+     ],
+     [
+      "A Berry Blender. Blend Berries with the people here!"
+     ]
+    ],
+    "sign_events": {
+     "23,5": {
+      "text": "Berry Blender",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "blender": true
+      }
+     },
+     "27,5": {
+      "text": "Berry Blender",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "blender": true
+      }
+     },
+     "23,9": {
+      "text": "Berry Blender",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "blender": true
+      }
+     },
+     "27,9": {
+      "text": "Berry Blender",
+      "action": "EVENT",
+      "event": {
+       "world": "spectacular",
+       "blender": true
+      }
+     }
+    }
    },
    "contest_hall": {
     "art": [

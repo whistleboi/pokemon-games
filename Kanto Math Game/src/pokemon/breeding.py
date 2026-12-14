@@ -60,6 +60,9 @@ def species_id(game, mon):
 
 
 def egg_groups(game, mon):
+    from src.world.spectacular import is_cosplay   # (Cosplay Pikachu is No Eggs Discovered, ORAS - Hoenn G9, 12-14)
+    if is_cosplay(mon):
+        return {"UNDISCOVERED"}
     return set(ablib.species(game, mon.id).get("egg_groups") or ["UNDISCOVERED"])
 
 

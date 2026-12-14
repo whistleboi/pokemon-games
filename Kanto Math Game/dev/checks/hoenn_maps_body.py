@@ -880,7 +880,7 @@ from src.world import ash as _ash113
 check("glass" in _tm2["HOENN_ROUTE_113"]["buildings"].values() and (_r113.get("event") or {}).get("world") == "ash" and len(_ash113.PRICES) == 5,
       "Route 113: the Glass Workshop blows the five flutes for ash (G5: the Soot Sack, src/world/ash.py)")
 from src.states.berry_patch import blocks_from as _blocks
-check(_blocks(["SPELON_BERRY", "PECHA_BERRY"]) == {"RED_POKEBLOCK": 2, "PINK_POKEBLOCK": 1}, "Pokeblock Kit: a Spelon makes two red Pokeblocks, a Pecha one pink")
+check(sum(v for k, v in _blocks(["SPELON_BERRY", "PECHA_BERRY"]).items() if k.startswith("PINK_POKEBLOCK")) == 2, "Pokeblock Kit (ORAS): Spelon and Pecha, both pink Berries, make two pink Pokeblocks")
 story.inventory.clear(); story.inventory.update(_inv0)
 if _saved_bp is not None:
     story.story_flags["berry_patches"] = _saved_bp

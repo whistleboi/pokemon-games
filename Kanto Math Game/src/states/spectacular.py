@@ -154,3 +154,98 @@ class SpectacularState(ContestState):
         sp.after_contest(self.story, area, self.rank)   # (fans wait in the lobby with gifts - G9 part 2)
         self.outcome_lines = self.outcome_lines + ["Your fans are waiting by the lobby's door!"]
         self.say(lines + self.outcome_lines, self.finish)
+
+
+# ---- the Berry Blender (G9 part 4, 12-14): the blenders at the lobby's tables (Emerald's Lilycove lobby, which our four
+# halls share). You put in a Berry and three blend partners add theirs; then the blender spins - three quick sums, as our
+# game does it in place of Emerald's timed presses. The blend's colour follows ORAS's Kit (src/states/berry_patch.py
+# blocks_from, Rainbow from four colours); each right answer is a better chance of a "+" block, all three: sure.
+from src.states.berry_patch import _BerryPick, berry_colour, _COLOUR_BLOCK   # noqa: E402
+
+BLEND_SUMS = 3
+BLEND_PARTNERS = ("Blend partner", "Old blender", "Young blender")
+PARTNER_BERRIES = ["CHERI_BERRY", "CHESTO_BERRY", "PECHA_BERRY", "RAWST_BERRY", "ASPEAR_BERRY", "ORAN_BERRY", "PERSIM_BERRY"]
+
+
+def blend(mine, partners, right, rng=None):
+    """The block you get: (key, [colours]). right: sums answered right (0-3)."""
+    rng = rng or random.Random()
+    cols = [berry_colour(b)[0] for b in [mine] + list(partners)]
+    counts = {}
+    for c in cols:
+        counts[c] = counts.get(c, 0) + 1
+    if len(counts) >= 4:
+        block = "RAINBOW_POKEBLOCK"
+    else:
+        top = max(counts.values())
+        mine_col = cols[0]   # (a tie: your own Berry's colour wins)
+        block = _COLOUR_BLOCK[mine_col if counts[mine_col] == top else rng.choice(sorted(c for c, n in counts.items() if n == top))]
+    plus = right >= BLEND_SUMS or rng.random() < right / (BLEND_SUMS + 1)
+    return block + ("_PLUS" if plus else ""), cols
+
+
+class BerryBlenderState(_BerryPick):
+    @property
+    def title(self):
+        return "BERRY BLENDER: it's spinning - answer quickly!" if self.mine else "BERRY BLENDER: choose a Berry to put in"
+
+    def __init__(self, game, previous_state, rng=None):
+        super().__init__(game, previous_state)
+        self.rng = rng or random.Random()
+        self.mine, self.partners, self.right, self.asked = None, [], 0, 0
+        self.math_ui = None
+
+    def show(self):
+        from src.states.poffin import _button_row
+        from src.config import RED
+        self.dialogue_box.set_visibility(False)
+        if not self.owned():
+            self.say(["You don't have any Berries to blend.", "Pick them from Berry trees in soft soil!"], self.back)
+            return
+        controls = [("BACK", self.back, RED, None)]
+        if len(self.owned()) > 8:
+            controls.insert(0, ("MORE BERRIES", self.next_page, (90, 90, 140), None))
+        self.set_buttons(self.berry_buttons() + _button_row(self.game, controls, self.box_rect.top - 76, width=200, height=56))
+
+    def chose(self, berry):
+        from src.pokemon.poffin import berry_name
+        inv = self.story.inventory
+        inv[berry] -= 1
+        if inv[berry] <= 0:
+            del inv[berry]
+        self.mine = berry
+        self.partners = [self.rng.choice(PARTNER_BERRIES) for _ in BLEND_PARTNERS]
+        lines = [f"You put in a {berry_name(berry)}."] + [f"{who} put in a {berry_name(b)}." for who, b in zip(BLEND_PARTNERS, self.partners)]
+        self.say(lines + ["The blender is spinning! Answer quickly to keep it going!"], self.ask)
+
+    def ask(self):
+        from src.ui.widgets import MathBattleUI
+        self.set_buttons([])
+        play = self.game.states["play"]
+        self.problem, self.answer, self.options = play.generate_math_set(0, num_options=4)
+        if self.math_ui and self.math_ui in self.game.ui_manager.elements:
+            self.game.ui_manager.elements.remove(self.math_ui)
+        self.math_ui = MathBattleUI(self.game, self.problem, self.options, self.on_answer)
+        self.game.ui_manager.add_element(self.math_ui)
+
+    def on_answer(self, index):
+        self.math_ui.set_visibility(False)
+        good = self.options[index] == self.answer
+        self.right += 1 if good else 0
+        self.asked += 1
+        say = "Perfect timing! The blender spins faster!" if good else "Oops! The blender slowed down..."
+        if self.asked < BLEND_SUMS:
+            self.say([say], self.ask)
+            return
+        block, _ = blend(self.mine, self.partners, self.right, self.rng)
+        inv = self.story.inventory
+        inv[block] = inv.get(block, 0) + 1
+        name = block.replace("_", " ").title().replace("Pokeblock", "Pokéblock").replace(" Plus", " +")
+        self.game.data.save()
+        self.mine, self.partners, self.right, self.asked = None, [], 0, 0
+        self.say([say, f"The blending is done! You got a {name}!"], self.show if self.owned() else self.back)
+
+    def back(self):
+        if self.math_ui and self.math_ui in self.game.ui_manager.elements:
+            self.game.ui_manager.elements.remove(self.math_ui)
+        super().back()

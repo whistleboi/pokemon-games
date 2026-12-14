@@ -359,6 +359,10 @@ def event(state_, ev, lines, show):
         state_._go(ev["lobby"], "ROOM:tent")
         show(list(lines or []))
         return
+    if ev.get("blender"):   # (a Berry Blender at the lobby's tables - G9 part 4)
+        from src.states.spectacular import BerryBlenderState
+        state_.game.change_state(BerryBlenderState(state_.game, state_))
+        return
     if ev.get("cosplay") or ev.get("costume"):
         costume_event(state_, ev, show)
         return

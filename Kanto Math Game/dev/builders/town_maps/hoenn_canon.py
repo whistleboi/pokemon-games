@@ -409,6 +409,7 @@ HALL_FOLK = {
 }
 HALL_FAN = (13, 10)
 HALL_COSPLAY = (5, 10)
+HALL_BLENDERS = ((23, 5), (27, 5), (23, 9), (27, 9))
 
 
 def _contest_halls(maps):
@@ -460,6 +461,15 @@ def _contest_halls(maps):
         room = (((maps.get(key) or {}).get("rooms") or {}).get("contest_lobby"))
         if room:
             _F._put(room, "N", "people", [[HALL_FAN[0], HALL_FAN[1], dict(fan)]])
+            # (G9 part 4: the Berry Blenders on the lobby's four tables - each a sign that starts the Blender)
+            for bx, by in HALL_BLENDERS:
+                if room["art"][by][bx] != "c":
+                    continue
+                room["art"][by] = room["art"][by][:bx] + "!" + room["art"][by][bx + 1:]
+                spots = [(cx, cy) for cy, row in enumerate(room["art"]) for cx, c in enumerate(row) if c == "!"]
+                room.setdefault("signs", []).insert(spots.index((bx, by)), ["A Berry Blender. Blend Berries with the people here!"])
+                room.setdefault("sign_events", {})[f"{bx},{by}"] = {"text": "Berry Blender", "action": "EVENT",
+                                                                     "event": {"world": "spectacular", "blender": True}}
             # (G9 part 3: Cosplay Pikachu - its giver after your first contest, then the Breeder who changes its costume)
             _F._put(room, "N", "people", [[HALL_COSPLAY[0], HALL_COSPLAY[1], [
                 {"text": "Pikachu lover", "action": "EVENT", "event": {"world": "spectacular", "cosplay": "gift", "lines": []},

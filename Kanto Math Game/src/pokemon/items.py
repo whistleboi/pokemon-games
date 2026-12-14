@@ -1129,6 +1129,9 @@ def describe_extra(game, item):
     from src.pokemon import poffin, contest
     if item in contest.POKEBLOCKS:
         return f"A Pokeblock: feed it to a Pokemon to raise its {str(contest.POKEBLOCKS[item]).title()} condition for Contests."
+    if item in contest.ALL_POKEBLOCKS:   # (ORAS's "+" and Rainbow blocks - Hoenn G9 part 4)
+        which = "all five conditions" if contest.ALL_POKEBLOCKS[item] == "ALL" else f"its {contest.ALL_POKEBLOCKS[item].title()} condition"
+        return f"A {'fine ' if item.endswith('_PLUS') else ''}Pokeblock: feed it to a Pokemon to raise {which} for Contests."
     if item in poffin.BERRIES:
         return f"A Berry ({poffin.berry_label(item)}). Plant it, or make it into Pokeblocks and Poffins."
     return ""

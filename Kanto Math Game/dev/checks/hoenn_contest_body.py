@@ -252,4 +252,78 @@ frames(2)
 shot("contest_costume_menu")
 check(w is not None and any("Which costume" in x for x in w), f"...talking to the Breeder: which costume? ({w and w[:1]})")
 
+
+print("h) Pokeblocks as Omega Ruby / Alpha Sapphire (the Kit's colours, + and Rainbow blocks) and the Berry Blender")
+from src.pokemon import contest as _pc, breeding as _br
+from src.states.berry_patch import blocks_from as _bf
+_f = mk(25)
+_f.condition = {c: 0 for c in sp.CONDITIONS}
+_f.sheen = 0
+_pc.feed_pokeblock(_f, "RED_POKEBLOCK", oras=True)
+_a = _f.condition["COOL"]
+_pc.feed_pokeblock(_f, "RED_POKEBLOCK_PLUS", oras=True)
+_b = _f.condition["COOL"]
+_pc.feed_pokeblock(_f, "RAINBOW_POKEBLOCK", oras=True)
+check(_a == 8 and _b == 24 and _f.condition["TOUGH"] == 8 and _f.condition["COOL"] == 32 and _f.sheen == 0,
+      f"feeding in Hoenn: a block +8, a + block +16, Rainbow all five; no sheen ({_a}, {_b}, {_f.condition})")
+_f.condition = {c: 60 for c in sp.CONDITIONS}
+_pc.feed_pokeblock(_f, "BLUE_POKEBLOCK", oras=True)
+_g = mk(25); _g.condition = {c: 0 for c in sp.CONDITIONS}; _g.sheen = 0
+_pc.feed_pokeblock(_g, "BLUE_POKEBLOCK")
+check(_f.condition["BEAUTY"] == 66 and _g.condition["BEAUTY"] == _pc.POKEBLOCK_GAIN and _g.sheen > 0,
+      f"...less once the conditions add up to 256 (+6); other regions keep their own rules ({_f.condition['BEAUTY']}, {_g.condition['BEAUTY']})")
+_cnt = lambda d: sum(d.values())
+_x = _bf(["CHERI_BERRY", "FIGY_BERRY", "CHESTO_BERRY"], _rand.Random(1))
+check(_cnt(_x) == 3 and all(k.startswith("RED_POKEBLOCK") for k in _x), f"the Kit: as many blocks as Berries, the colour used most ({_x})")
+_x = _bf(["CHERI_BERRY", "CHESTO_BERRY", "PECHA_BERRY", "RAWST_BERRY"], _rand.Random(1))
+check(all(k.startswith("RAINBOW_POKEBLOCK") for k in _x) and _cnt(_x) == 4, f"...four colours: Rainbow ({_x})")
+_x = _bf(["SPELON_BERRY", "PECHA_BERRY"], _rand.Random(1))
+check(_cnt(_x) == 2 and all(k.startswith("PINK_POKEBLOCK") for k in _x), f"...each Berry its ORAS colour (Spelon is pink) ({_x})")
+_plus = sum(_bf(["CHERI_BERRY", "CHESTO_BERRY"], _rand.Random(i)).get("RED_POKEBLOCK_PLUS", 0) + _bf(["CHERI_BERRY", "CHESTO_BERRY"], _rand.Random(i)).get("BLUE_POKEBLOCK_PLUS", 0) for i in range(200))
+_plus2 = sum(_cnt({k: v for k, v in _bf(["SITRUS_BERRY", "OCCA_BERRY"] if "OCCA_BERRY" in __import__("src.pokemon.poffin", fromlist=["x"]).BERRIES else ["SITRUS_BERRY", "POMEG_BERRY"], _rand.Random(i)).items() if k.endswith("_PLUS")}) for i in range(200))
+check(_plus < _plus2, f"...rarer Berries make + blocks more often ({_plus} vs {_plus2} of 400)")
+_bk, _cols = __import__("src.states.spectacular", fromlist=["x"]).blend("CHERI_BERRY", ["CHESTO_BERRY", "PECHA_BERRY", "RAWST_BERRY"], 3, _rand.Random(1))
+check(_bk == "RAINBOW_POKEBLOCK_PLUS", f"the Blender: four colours make Rainbow; three right sums, a + block ({_bk})")
+_bk, _ = __import__("src.states.spectacular", fromlist=["x"]).blend("CHERI_BERRY", ["CHERI_BERRY", "CHESTO_BERRY", "CHESTO_BERRY"], 0, _rand.Random(1))
+check(_bk.startswith("RED_POKEBLOCK"), f"...a tie: your own Berry's colour ({_bk})")
+for _k in ("SLATEPORT_CITY", "VERDANTURF_TOWN", "FALLARBOR_TOWN", "LILYCOVE_CITY"):
+    _l = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))[_k]["rooms"]["contest_lobby"]
+    _ev = [e for e in (_l.get("sign_events") or {}).values() if (e.get("event") or {}).get("blender")]
+    _ns = sum(r.count("!") for r in _l["art"])
+    check(len(_ev) == 4 and _ns == len(_l.get("signs") or []), f"{_k}: a Berry Blender on each of the lobby's four tables ({len(_ev)})")
+story.inventory["CHERI_BERRY"] = 1
+t = town("LILYCOVE_CITY", "HOENN_ROUTE_121", "contest_lobby")
+t.player = t.anim_from = (25, 7); t.anim = 0; t.walk_goal = None
+frames(2)
+shot("contest_blenders")
+sp.event(t, {"blender": True}, [], lambda x: None)
+_bl = g.current_state
+check(type(_bl).__name__ == "BerryBlenderState", f"...reading one opens the Blender ({type(_bl).__name__})")
+frames(2)
+_before = {k: v for k, v in story.inventory.items() if "POKEBLOCK" in k}
+_bl.chose("CHERI_BERRY")
+_asked, _guard = 0, 0
+while g.current_state is _bl and _guard < 60:
+    _guard += 1
+    if _bl.math_ui is not None and getattr(_bl.math_ui, "visible", True) and _bl.asked == _asked:
+        if _asked == 1:
+            _bl.dialogue_box.set_visibility(False); frames(1); shot("contest_blender_sum")
+        _asked += 1
+        _bl.on_answer(_bl.options.index(_bl.answer))
+    elif _bl.dialogue_box.callback is not None:
+        _cb = _bl.dialogue_box.callback; _bl.dialogue_box.callback = None
+        _cb()
+    else:
+        break
+_after = {k: v for k, v in story.inventory.items() if "POKEBLOCK" in k}
+_new = [k for k in _after if _after[k] > _before.get(k, 0)]
+check(_asked == 3 and len(_new) == 1 and _new[0].endswith("_PLUS") and "CHERI_BERRY" not in story.inventory,
+      f"...your Berry and three partners', three quick sums, all right: a + Pokeblock ({_asked}, {_new})")
+story.player_team = []
+story.story_flags.pop(sp.COSPLAY_GOT, None)
+sp.give_cosplay(g)
+_cp = story.player_team[-1]
+_ok, _why = _br.compatible(g, _cp, mk(132))
+check(sp.is_cosplay(_cp) and not _ok, f"Cosplay Pikachu can't have Eggs, even with Ditto (No Eggs Discovered) ({_why})")
+
 print(f"\n##### {fails} failures")
