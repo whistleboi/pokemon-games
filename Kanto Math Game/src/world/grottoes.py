@@ -79,7 +79,8 @@ def refresh(story, gid):
         periods = max(0, (now - last) // PERIOD)
         if periods:
             rng = random.Random()
-            if any(rng.random() < CHANCE for _ in range(min(periods, 200))):
+            _gp = __import__("src.world.funfest", fromlist=["power"]).power(story, "grotto") or 0   # (a Grotto Pass Power, 12-13)
+            if any(rng.random() < CHANCE + _gp for _ in range(min(periods, 200))):
                 cur = st[key] = _fill(story, g, rng)
             else:
                 cur["steps"] = last + periods * PERIOD
@@ -142,6 +143,7 @@ def event(state, ev, lines, show):
         x, y = ev.get("at") or (15, 12)
         m = Mover("wild", int(x), int(y) + 1, p)
         state.run.floor.movers.append(m)
+        __import__("src.world.funfest", fromlist=["meet"]).meet(game, "grotto")   # (Search Hidden Grottoes!, 12-13)
         if hasattr(state, "_sync_figures"):
             state._sync_figures()
         state._meet_wild(m)

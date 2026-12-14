@@ -93,7 +93,8 @@ def on_step(ds, rng=None):
         st.update(spot=None, kind=None, quiet=0)
     if st["spot"] is None:
         st["quiet"] += 1
-        if st["quiet"] >= START_AFTER and rng.random() < CHANCE:
+        _xp = __import__("src.world.funfest", fromlist=["power"]).power(ds.game.story_manager, "exploring")   # (Exploring Power)
+        if st["quiet"] >= (START_AFTER // 2 if (_xp or 0) >= 0.2 else START_AFTER) and rng.random() < CHANCE + (_xp or 0):
             spot, kind = _start(ds, rng)
             if spot:
                 st.update(spot=spot, kind=kind, floor=ds.run.index)
@@ -107,6 +108,7 @@ def _jump_out(ds, t, kind):
             wing = random.choice(WINGS)
             story = ds.game.story_manager
             story.inventory[wing] = story.inventory.get(wing, 0) + 1
+            __import__("src.world.funfest", fromlist=["note"]).note(ds.game, "wing")   # (Wings Falling on the Drawbridge)
             if hasattr(ds, "flash"):
                 ds.flash("A feather drifted down! You found a %s!" % wing.replace("_", " ").title(), 150)
             return False
@@ -116,10 +118,13 @@ def _jump_out(ds, t, kind):
             shard = random.choice(SHARDS)
             story = ds.game.story_manager
             story.inventory[shard] = story.inventory.get(shard, 0) + 1
+            __import__("src.world.funfest", fromlist=["note"]).note(ds.game, "dust")   # (Find Treasures!)
             if hasattr(ds, "flash"):
                 ds.flash("Something was in the dust cloud! You found a %s!" % shard.replace("_", " ").title(), 150)
             return False
         kind = "rustle"
+    from src.world import funfest as _ff
+    _ff.meet(ds.game, kind)   # (a Funfest Mission counts Pokemon met in rustling grass, dust, shadows, ripples)
     ds._phenom_kind = kind
     try:
         p = ds._from_wild_tables(random.Random())

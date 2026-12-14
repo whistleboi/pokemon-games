@@ -74,7 +74,13 @@ class PokemonPartyMenuState(GameState):
                                         f["label"], self._confirm_switch, bg_color=theme.POKEMON, visible=False,
                                         autosize=False)
 
-        self.popup_buttons = [self.btn_switch, self.btn_summary]
+        # (12-13) a field move it knows - Dig, Teleport, Sweet Scent (src/world/field_moves.py) - one button each,
+        # under SUMMARY / MOVE; only on the overworld's own party screen
+        from src.world import field_moves
+        self.field_buttons = {m: CommandButton((0, 0, 196, 54), field_moves.LABEL[m], f["label"],
+                                               (lambda m=m: self._field_move(m)), bg_color=theme.MEGA, visible=False,
+                                               autosize=False) for m in field_moves.FIELD}
+        self.popup_buttons = [self.btn_switch, self.btn_summary] + list(self.field_buttons.values())
         for btn in self.popup_buttons:
             self.game.ui_manager.add_element(btn)
 
@@ -130,12 +136,41 @@ class PokemonPartyMenuState(GameState):
             slot.selected = slot.index == index
         slot = self.slots[index].rect
         pr = self.popup_rect
+        moves = self._field_known(index)
+        pr.h = 176 + 62 * len(moves)
         pr.y = min(max(theme.HEADER_H + 8, slot.centery - pr.h // 2), self.bottom_rect.top - 8 - pr.h)
         pr.x = slot.right - pr.w - 12 if index % 2 == 0 else slot.left + 12
         self.btn_summary.rect.topleft = (pr.x + 12, pr.y + 50)
         self.btn_switch.rect.topleft = (pr.x + 12, pr.y + 112)
         self.btn_switch.set_visibility(True)
         self.btn_summary.set_visibility(True)
+        for k, m in enumerate(moves):
+            self.field_buttons[m].rect.topleft = (pr.x + 12, pr.y + 174 + k * 62)
+            self.field_buttons[m].set_visibility(True)
+
+    def _field_known(self, index):
+        """The field moves the Pokemon in slot `index` knows (only on the overworld's party screen)."""
+        from src.world import field_moves
+        team = getattr(self.game.story_manager, "player_team", [])
+        if self.context != "normal" or not (0 <= index < len(team)):
+            return []
+        return field_moves.known(team[index])
+
+    def _field_move(self, move):
+        """Dig, Teleport or Sweet Scent from the party screen (src/world/field_moves.py)."""
+        from src.world import field_moves
+        team = getattr(self.game.story_manager, "player_team", [])
+        idx = self.selected_slot_index
+        self._hide_popup()
+        if not (0 <= idx < len(team)):
+            return
+        ok, line = field_moves.check(self.game, team[idx], move)
+        if not ok:
+            self.dialogue_box.reset([line])
+            self.dialogue_box.callback = self._dismiss_dialogue
+            self.dialogue_box.visible = True
+            return
+        field_moves.use(self.game, team[idx], move, self._return)
 
     def _confirm_switch(self):
         idx = self.selected_slot_index
@@ -179,6 +214,8 @@ class PokemonPartyMenuState(GameState):
             slot.selected = False
         self.btn_switch.set_visibility(False)
         self.btn_summary.set_visibility(False)
+        for btn in getattr(self, "field_buttons", {}).values():
+            btn.set_visibility(False)
 
     def _cancel(self):
         if self.popup_active:
@@ -256,3 +293,6 @@ class PokemonPartyMenuState(GameState):
             theme.popup_panel(screen, self.popup_rect, name, f["label"])
             self.btn_summary.draw(screen)
             self.btn_switch.draw(screen)
+            for btn in self.field_buttons.values():
+                if btn.visible:
+                    btn.draw(screen)
