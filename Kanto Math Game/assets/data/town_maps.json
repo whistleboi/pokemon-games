@@ -180133,7 +180133,7 @@
      "cmmmmmmmmcmmmcmm.mmmmc",
      "c........c...cm......c",
      "c.mmm................c",
-     "c......N............mc",
+     "c......N.N..........mc",
      "c.............m....mmc",
      "ccc........ccccccccccc",
      "cmm........mmccccccccc",
@@ -180697,6 +180697,34 @@
     },
     "people": [
      "Visit Professor Rowan",
+     {
+      "text": "Professor Oak",
+      "action": "EVENT",
+      "condition": [
+       "beat_sinnoh_champion",
+       "not:sinnoh_oak_national"
+      ],
+      "event": {
+       "requires": [
+        "dex_seen:SINNOH"
+       ],
+       "fail": [
+        "Professor Oak: Ah, the new Champion! I'm Oak - Rowan and I go back a long way.",
+        "Professor Oak: Rowan tells me you're filling in the Sinnoh Pokedex. See every Pokemon in it, and I'll have something for you!"
+       ],
+       "lines": [
+        "Professor Oak: Well, well! You've seen every Pokemon in the Sinnoh Pokedex. Splendid work!",
+        "Professor Rowan: Hm. I told you, Oak. This one is the real thing.",
+        "Professor Oak: Then let me upgrade that Pokedex of yours. It's a National Pokedex now - it can record Pokemon from all over the world!",
+        "Your Pokedex was upgraded to the NATIONAL DEX!",
+        "Professor Oak: Pokemon from far-off lands have been turning up in Sinnoh lately. Go and find them! I'll be at the Pal Park gate on Route 221."
+       ],
+       "flag": "sinnoh_oak_national",
+       "also_flags": [
+        "unlocked_national_dex"
+       ]
+      }
+     },
      {
       "text": "Lab aide",
       "action": "EVENT",
@@ -247087,29 +247115,63 @@
        }
       }
      },
-     {
-      "text": "Elder",
-      "action": "EVENT",
-      "condition": [
-       "delivered_old_charm"
-      ],
-      "event": {
-       "lines": [
-        "Elder: Such a strange, strange man. The time and space of Sinnoh are filled with the memories of countless people and Pokemon.",
-        "Elder: This is a wonderful world. What need is there to change it?",
-        "Elder: Oh, yes. I found something useful. It belonged to my granddaughter, but she doesn't use it. You should take this.",
-        "You received HM03 Surf!",
-        "Elder: If a Pokemon learns Surf, it can carry you across water and the sea. That's my thanks for your help."
+     [
+      {
+       "text": "Elder",
+       "action": "EVENT",
+       "condition": [
+        "got_hm_surf_celestic",
+        "beat_sinnoh_champion",
+        "has_item:ADAMANT_ORB",
+        "has_item:LUSTROUS_ORB",
+        "not:sinnoh_elder_orbs"
        ],
-       "gift_item": {
-        "HM_SURF": 1
-       },
-       "flag": "got_hm_surf_celestic",
-       "done": [
-        "Elder: That cave painting is preserved because we value the memories it represents: people and Pokemon, long ago."
-       ]
+       "event": {
+        "lines": [
+         "Elder: Oh my... Those two Orbs you carry. The Adamant Orb and the Lustrous Orb.",
+         "Elder: The old tales say that people long ago met with Dialga and Palkia by holding these very Orbs.",
+         "Elder: The beings of time and space... If you take the Orbs to the Spear Pillar, perhaps they will answer you, too.",
+         "Elder: Go carefully, dear. And do tell Cynthia about it - she'll be green with envy!"
+        ],
+        "flag": "sinnoh_elder_orbs",
+        "done": [
+         "Elder: The Spear Pillar is where time and space meet. Take the Orbs with you."
+        ]
+       }
+      },
+      {
+       "text": "Elder",
+       "action": "EVENT",
+       "condition": [
+        "delivered_old_charm",
+        {
+         "any": [
+          "not:got_hm_surf_celestic",
+          "not:beat_sinnoh_champion",
+          "not:has_item:ADAMANT_ORB",
+          "not:has_item:LUSTROUS_ORB",
+          "sinnoh_elder_orbs"
+         ]
+        }
+       ],
+       "event": {
+        "lines": [
+         "Elder: Such a strange, strange man. The time and space of Sinnoh are filled with the memories of countless people and Pokemon.",
+         "Elder: This is a wonderful world. What need is there to change it?",
+         "Elder: Oh, yes. I found something useful. It belonged to my granddaughter, but she doesn't use it. You should take this.",
+         "You received HM03 Surf!",
+         "Elder: If a Pokemon learns Surf, it can carry you across water and the sea. That's my thanks for your help."
+        ],
+        "gift_item": {
+         "HM_SURF": 1
+        },
+        "flag": "got_hm_surf_celestic",
+        "done": [
+         "Elder: That cave painting is preserved because we value the memories it represents: people and Pokemon, long ago."
+        ]
+       }
       }
-     }
+     ]
     ],
     "title": "Celestic Ruins"
    }
@@ -311097,7 +311159,7 @@
      "ccccccccccccccccc",
      "ccccccccccccccccc",
      "c..N............c",
-     "c...............c",
+     "c........N......c",
      "c...............c",
      "cccccccvcccccc..c",
      "cz..mc.......c..c",
@@ -311409,6 +311471,19 @@
       "event": {
        "lines": [
         "People come here to see rare Pokemon from far away. So exciting!"
+       ]
+      }
+     },
+     {
+      "text": "Professor Oak",
+      "action": "EVENT",
+      "condition": [
+       "sinnoh_oak_national"
+      ],
+      "event": {
+       "lines": [
+        "Professor Oak: Ah, there you are! Pokemon from Kanto, Johto and even farther have been seen around Sinnoh since you got the National Pokedex.",
+        "Professor Oak: Keep at it! A Pokedex is a life's work - I should know."
        ]
       }
      },

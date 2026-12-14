@@ -123,6 +123,8 @@
     "ORANGE_PALLET:MUK": {"sheet": "oi_147.png"},
     "ORANGE_PALLET:PIKACHU": {"sheet": "oi_156.png"},
     "ORANGE_PALLET:Professor Oak": {"sheet": "oi_71.png"},
+    "SINNOH_ROUTE_221:Professor Oak": {"sheet": "pt_ookido.png"},
+    "SANDGEM_TOWN:Professor Oak": {"sheet": "pt_ookido.png"},
     "APPLE_HILLS:Billy": {"sheet": "g5_billy.png"},
     "APPLE_HILLS:Carmine": {"sheet": "g5_carmine.png"},
     "APPLE_HILLS:Item ball": {"sheet": "b2_item_ball.png"},
