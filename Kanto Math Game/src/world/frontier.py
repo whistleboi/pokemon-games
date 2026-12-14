@@ -868,3 +868,21 @@ def after_battle(game, fac, won):
     from src.pokemon import forms
     return [f"Congratulations! You beat three Trainers in a row at the {name}!",
             f"{getattr(game, 'player_name', 'You')} received a {forms.item_label(prize).upper()}!"]
+
+
+# ---------------------------------------------------------------- Sinnoh's Battle Factory (Platinum; Sinnoh G9-1, 12-14)
+# Bulbapedia's Battle Factory (Generation IV) page: rental Pokemon only - six offered, keep three, and after each win you may
+# swap one for one of the beaten Trainer's (Hoenn's counter, frontier_rules.py: the same rules as Emerald's). Platinum's
+# Level 50 room: every Pokemon in the battle at Lv 50, Factory Head Thorton too. (Its Open Level room and Double/Multi
+# rooms: later G9 batches.)
+SINNOH_FACTORY_LEVEL = 50
+RULE_OF["sfactory"] = "factory"
+_next_trainer_before_sfactory = next_trainer
+
+
+def next_trainer(game, fac):
+    info = _next_trainer_before_sfactory(game, fac)
+    if fac == "sfactory":
+        info["battle_options"] = dict(info.get("battle_options") or {}, flat_level=SINNOH_FACTORY_LEVEL)
+        info["levels"] = [SINNOH_FACTORY_LEVEL] * len(info.get("team") or [])
+    return info
