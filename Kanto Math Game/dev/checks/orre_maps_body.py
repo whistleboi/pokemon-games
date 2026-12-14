@@ -993,7 +993,7 @@ g.dungeon_routes = True
 _g7b = {}
 story.story_flags["beat_orre_champion"] = True
 _bf = _TMJ["ORRE_BATTLE_FRONTIER"]["floors"]
-_g7b["door"] = len(_bf) == 12 and _bf[0]["links"].get("26,5", [None])[0] == 4 and _bf[10].get("dive") == 11
+_g7b["door"] = len(_bf) >= 12 and _bf[0]["links"].get("26,5", [None])[0] == 4 and _bf[10].get("dive") == 11
 _mud = next(p_ for p_ in story.player_team if p_)
 _ti = _K.team_info(story, 1)
 _g7b["scaled"] = set(_ti["levels"]) <= {min(100, _K.top_level(story) + 1), 5} and _ti["double"] and _ti["no_bag"]
@@ -1127,6 +1127,615 @@ _mt = next((o for o in t._people().values() if o.get("text") == "Move Tutor (Mal
 _g7c["tutor"] = (_mt.get("event") or {}).get("tutor", {}).get("choices", [])[:3] == ["GRASS-PLEDGE", "FIRE-PLEDGE", "WATER-PLEDGE"]
 check(all(_g7c.values()), f"G7c: the Shopping Mall - by bike from six towns; its path, the shop floor, the shelves, a starter "
       f"for $3,000, the shiny-maker, the Mega Stone man (none for a Bulbasaur), the tutor {_g7c}")
+
+# ---- G7d (12-14): the Battle Tower's three arenas, the fan game's own rooms - a desk takes you in (its entry rule first), the
+#      challenger across the floor battles you (the streak, src/world/frontier.py), the referee by the door takes you back out
+from src.world import frontier as _fr
+g.dungeon_routes = True
+story.story_flags["beat_orre_champion"] = True
+_g7d = {}
+r = route("ORRE_BATTLE_FRONTIER", "REALGAM_TOWER")
+
+
+def _fig(text):
+    return next((m for m in r.run.floor.movers if m.kind == "figure" and m.payload.get("text") == text), None)
+
+
+def _use(text, n=200, stop=None):
+    m = _fig(text)
+    if m is None:
+        return False
+    r._use_figure(m)
+    for _ in range(n):
+        st = g.current_state
+        if stop and stop(st):
+            return True
+        box = getattr(st, "dialogue_box", None)
+        if box is not None and getattr(box, "visible", False):
+            box.advance()
+        st.update(); st.draw()
+    return True
+
+
+for _fac, _name, _fl, _back in (("otower", "ENDLESS", 12, (18, 4)), ("olc", "LITTLE CUP", 13, (25, 4)), ("otower2", "2-ON-2", 14, (11, 4))):
+    r.run.jump_floor(3, _back); r._scene_key = None
+    _team0 = list(story.player_team)
+    if _fac == "otower2":   # (the 2-on-2 takes exactly two: with one, the desk says so and you stay)
+        story.player_team = [p_ for p_ in _team0 if p_][:1]
+        _use(f"{_name} CHALLENGE", 60)
+        _g7d["2-on-2 rule"] = r.run.index == 3
+        story.player_team = [mk(258), mk(260)]
+    if _fac == "olc":
+        story.player_team = [mk(_pid) for _pid in sorted(_fr.lc_pool(g))[:3]]   # (exactly three, Lv 5, unevolved)
+        for _p in story.player_team:
+            _p.level = 5
+    _use(f"{_name} CHALLENGE", 60)
+    _g7d[f"{_name} in"] = (r.run.index, tuple(r.run.player)) == (_fl, (3, 6))
+    frames(r, 2)
+    pygame.image.save(g.screen, f"{S}/g7d_arena_{_fl}.png")
+    _use(f"{_name} CHALLENGER", 400, stop=lambda st: "Battle" in type(st).__name__)
+    _g7d[f"{_name} battle"] = "Battle" in type(g.current_state).__name__ and getattr(g.current_state, "frontier", None) == _fac
+    g.change_state(r)
+    _use(f"ARENA REFEREE ({_name})", 60)
+    _g7d[f"{_name} out"] = (r.run.index, tuple(r.run.player)) == (3, _back)
+    story.player_team = _team0
+check(all(_g7d.values()), f"G7d: the Battle Tower's arenas - each desk takes you in (the 2-on-2's rule first), the challenger "
+      f"battles you there, the referee takes you back to the desk {_g7d}")
+
+# ---- Safari S1 (12-14): the fan game's Safari Zone - by bike from six towns; the gate's desk (all eight badges first, $500 a
+#      game or $2,000 once for the Gold Pass) takes you into Area 1, its own wild Pokemon on the shared Safari screen; the
+#      Safari Shop's sellers; out of Area 1 you're back in front of the desk (src/world/orre_safari.py)
+from src.states.systems.pick_list import PickListState as _PLS1
+from src.world import orre_safari as _osf
+_sps = g.loader.area_data["STORY_PROGRESSION"]
+_s1 = {}
+_s1["bike in"] = all(any(o.get("target_area") == "ORRE_SAFARI_GATE" and o.get("door") == "cycle" for o in _sps[a]["travel_options"])
+                     for a in ("OUTSKIRT_STAND", "PHENAC_CITY", "PYRITE_TOWN", "AGATE_VILLAGE", "GATEON_PORT", "REALGAM_TOWER"))
+g.dungeon_routes = True
+_badges0 = dict(story.badges)
+story.badges = dict(story.badges, ORRE=[])
+story.story_flags.pop(_osf.GOLD, None)
+story.money = 10000
+t = town("ORRE_SAFARI_GATE", "PHENAC_CITY")
+frames(t, 2)
+pygame.image.save(g.screen, f"{S}/s1_safari_stop.png")
+_TMJ1 = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_gd = next(tuple(int(v) for v in d.split(",")) for d, n in _TMJ1["ORRE_SAFARI_GATE"]["inside"].items() if n == "gate")
+_s1["into gate"] = walk_to(t, _gd) and t.room == "gate"
+frames(t, 2)
+pygame.image.save(g.screen, f"{S}/s1_safari_gate.png")
+
+
+def _til1(cond, n=400):
+    for _ in range(n):
+        st = g.current_state
+        if cond(st):
+            return st
+        box = getattr(st, "dialogue_box", None)
+        if getattr(st, "npc_active", False):
+            st.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=(640, 600))])
+        elif box is not None and getattr(box, "visible", False):
+            box.advance()
+        st.update(); st.draw()
+    return None
+
+
+def _desk_spot(t):
+    return next(s for s, o in t._people().items() if o.get("text") == "Safari Desk")
+
+
+_dk = _desk_spot(t)
+_s1["desk reached"] = t.grid[_dk[1]][_dk[0] - 1] == "m" and walk_to(t, (_dk[0] - 2, _dk[1]))   # (across its counter)
+_talk_to(t, "Safari Desk")
+_s1["no badges, no entry"] = _til1(lambda s: isinstance(s, _PLS1), 200) is None and story.money == 10000 and g.current_state is t
+_tap_through(t)
+story.badges = dict(story.badges, ORRE=["PHENAC", "PYRITE", "AGATE", "SNAGEM", "GATEON", "KEY_LAIR", "REALGAM", "CITADARK"])
+_at_desk = tuple(t.player)
+_talk_to(t, "Safari Desk")
+_pl = _til1(lambda s: isinstance(s, _PLS1))
+if _pl is not None:
+    pygame.image.save(g.screen, f"{S}/s1_safari_desk.png")
+    _pl.pick("game")
+d = _til1(lambda s: getattr(s, "area_key", None) == "ORRE_SAFARI_ZONE" and hasattr(s, "run"))
+_s1["paid $500, in"] = d is not None and story.money == 9500 and (d.run.index, tuple(d.run.player)) == (0, (25, 27))
+if d is not None:
+    frames(d, 3)
+    _til1(lambda s: s is d and not d.dialogue_box.visible, 60)
+    pygame.image.save(g.screen, f"{S}/s1_safari_area1.png")
+    _s1["30 balls, 500 steps, the screen"] = d.safari is not None and d.safari["balls"] == 30 and d._safari_screen()
+    _ids = set(_osf.AREAS[1][1])
+    _wild = [m for m in d.run.floor.movers if m.kind == "wild"]
+    _s1["area 1's own"] = bool(_wild) and all(int(m.payload.id) in _ids for m in _wild)
+    if _wild:
+        d._safari_meet(_wild[0])
+        _s1["safari screen"] = "Safari" in type(g.current_state).__name__
+        frames(g.current_state, 30)
+        pygame.image.save(g.screen, f"{S}/s1_safari_meet.png")
+        g.change_state(d)
+    # the shop
+    d.run.jump_floor(1, (6, 9)); d._scene_key = None
+    frames(d, 2)
+    pygame.image.save(g.screen, f"{S}/s1_safari_shop.png")
+    _figs = {(m.payload or {}).get("text") for m in d.run.floor.movers if isinstance(m.payload, dict)}
+    _s1["shop people"] = {"SAFARI BALL SHOP", "BABY SELLER", "SMEARGLE SELLER"} <= _figs
+    _s1["shop clear"] = not d.run.floor.items
+    from src.states.systems import PokeMartState as _PMS1
+    d._use_figure(next(m for m in d.run.floor.movers if isinstance(m.payload, dict) and m.payload.get("text") == "SAFARI BALL SHOP"))
+    _bm = _til1(lambda s: isinstance(s, _PMS1))
+    _s1["ball shop"] = _bm is not None and "MOON_BALL" in _bm._stock_items() and _bm._price("MASTER_BALL") == 5000 and _bm._price("FAST_BALL") == 300
+    if _bm is not None:
+        pygame.image.save(g.screen, f"{S}/s1_safari_balls.png")
+        _bm.exit_shop()
+    _til1(lambda s: s is d and not d.dialogue_box.visible, 200)
+    _n1 = len(story.player_team) + len(story.pc_pokemon)
+    _bs = next(m for m in d.run.floor.movers if m.kind == "figure" and m.payload.get("text") == "BABY SELLER")
+    d._use_figure(_bs)
+    _pl = _til1(lambda s: isinstance(s, _PLS1))
+    if _pl is not None:
+        _pl.pick(175)
+    _til1(lambda s: s is d and not d.dialogue_box.visible, 200)
+    _tog = next((p for p in list(story.player_team) + list(story.pc_pokemon) if p and p.id == 175), None)
+    _s1["Togepi for $3,000"] = _tog is not None and int(_tog.level) == 5 and story.money == 6500 and all(v == 31 for v in _tog.ivs.values())
+    d.run.jump_floor(0, (25, 27)); d._scene_key = None
+    d._leave("ORRE_SAFARI_GATE")
+    t2 = _til1(lambda s: getattr(s, "area_key", None) == "ORRE_SAFARI_GATE" and hasattr(s, "room"))
+    _s1["out to the desk"] = t2 is not None and t2.room == "gate" and tuple(t2.player) == _at_desk
+    # the Gold Pass: $2,000 once, then in free
+    if t2 is not None:
+        _tap_through(t2)
+        _talk_to(t2, "Safari Desk")
+        _pl = _til1(lambda s: isinstance(s, _PLS1))
+        if _pl is not None:
+            _pl.pick("gold")
+        d = _til1(lambda s: getattr(s, "area_key", None) == "ORRE_SAFARI_ZONE" and hasattr(s, "run"))
+        _s1["gold pass"] = d is not None and story.money == 4500 and story.story_flags.get(_osf.GOLD)
+        if d is not None:
+            d._leave("ORRE_SAFARI_GATE")
+            t3 = _til1(lambda s: getattr(s, "area_key", None) == "ORRE_SAFARI_GATE" and hasattr(s, "room"))
+            _tap_through(t3)
+            _talk_to(t3, "Safari Desk")
+            d = _til1(lambda s: getattr(s, "area_key", None) == "ORRE_SAFARI_ZONE" and hasattr(s, "run") or isinstance(s, _PLS1))
+            _s1["gold: in free"] = d is not None and not isinstance(d, _PLS1) and story.money == 4500
+story.badges = _badges0
+story.story_flags.pop(_osf.GOLD, None)
+check(all(_s1.values()) and len(_s1) == 15, f"Safari S1: the Safari Zone - by bike, the desk (eight badges, $500 or the Gold Pass), "
+      f"Area 1's own Pokemon on the Safari screen, the shop's Togepi, out to the desk {_s1}")
+
+# ---- Safari S2 (12-14): Areas 2 and 3 beside Area 1, edge to edge; Area 3's lake on the fisherman's Wailmer, its own Water
+#      Pokemon; the Magikarp Shop's one shiny Magikarp; the Pokemon Ruin's four floors, each with its own Pokemon, Jirachi on
+#      top; the Mega Stones lying in Areas 2 and 3; every area's warp tile back to the gate
+_s2 = {}
+_badges0 = dict(story.badges)
+story.badges = dict(story.badges, ORRE=["PHENAC", "PYRITE", "AGATE", "SNAGEM", "GATEON", "KEY_LAIR", "REALGAM", "CITADARK"])
+story.story_flags.pop(_osf.LENT_SURF, None)
+story.story_flags.pop(_osf.MAGIKARP_SOLD, None)
+story.story_flags.pop("orre_safari_jirachi_done", None)
+story.story_flags.pop("orre_safari_pinsirite", None)
+story.inventory.pop("PINSIRITE", None)
+_team0 = list(story.player_team)
+story.player_team = [mk(258)]   # (no Pokemon of yours that knows Surf)
+story.player_team[0].moves = ["TACKLE"]
+story.money = 20000
+g.arrive_floor = (_osf.ZONE, 0, [25, 27])
+story.current_area_key, story.last_area_key = _osf.ZONE, "ORRE_SAFARI_GATE"
+d = _PS(g); g.change_state(d); frames(d, 3)
+_til1(lambda s: s is d and not d.dialogue_box.visible, 80)
+
+
+def _go(dx, dy, n=40):
+    d.anim = 0
+    d.step(dx, dy)
+    for _ in range(n):
+        frames(d)
+        if not getattr(d, "anim", 0) and not d.dialogue_box.visible:
+            break
+    _til1(lambda s: s is d and not d.dialogue_box.visible, 60)
+
+
+def _at(fl, spot):
+    d.run.jump_floor(fl, spot); d._scene_key = None
+    d.walk_goal = d.sliding = None
+    frames(d, 2)
+
+
+_at(0, (1, 17)); _go(-1, 0)
+_s2["west to Area 2"] = d.run.index == 2
+frames(d, 2)
+pygame.image.save(g.screen, f"{S}/s2_area2.png")
+_a2w = {m.payload.id for m in d.run.floor.movers if m.kind == "wild"}
+_s2["area 2's own"] = bool(_a2w) and _a2w <= set(_osf.AREAS[2][1])
+_ae = max(int(k.split(",")[0]) for k in _json.load(open("assets/data/town_maps.json", encoding="utf-8"))["ORRE_SAFARI_ZONE"]["floors"][2]["links"])
+_at(2, (_ae - 1, 17)); _go(1, 0)
+_s2["back east to Area 1"] = d.run.index == 0
+_at(0, (49, 17)); _go(1, 0)
+_s2["east to Area 3"] = d.run.index == 3
+frames(d, 2)
+pygame.image.save(g.screen, f"{S}/s2_area3.png")
+_s2["no surf yet"] = not d._can_surf()
+_fm = next(m for m in d.run.floor.movers if isinstance(m.payload, dict) and m.payload.get("text") == "WAILMER FISHERMAN")
+d._use_figure(_fm)
+_til1(lambda s: s is d and not d.dialogue_box.visible, 200)
+_s2["wailmer lends a ride"] = d._can_surf()
+_tm2 = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))["ORRE_SAFARI_ZONE"]["floors"]
+_s2["the lake is water"] = sum(r.count("o") for r in _tm2[3]["art"]) == 540
+_tbl3 = (_tm2[3].get("wild_tables") or {}).get("ALL", {})
+_s2["area 3: water only"] = set(_tbl3) == {"surf"} and {r[0] for r in _tbl3["surf"]} == set(_osf.AREAS[3][1])
+_s2["warp tiles to the gate"] = all("v" in "".join(_tm2[i]["art"]) for i in (0, 2, 3, 5, 6, 7, 8))
+# the Magikarp Shop: one shiny Magikarp
+_at(4, (6, 9))
+_ms = next(m for m in d.run.floor.movers if isinstance(m.payload, dict) and m.payload.get("text") == "MAGIKARP SELLER")
+d._use_figure(_ms)
+_pl = _til1(lambda s: isinstance(s, _PLS1))
+if _pl is not None:
+    _pl.pick(129)
+_til1(lambda s: s is d and not d.dialogue_box.visible, 200)
+_kp = next((p for p in list(story.player_team) + list(story.pc_pokemon) if p and p.id == 129), None)
+_s2["shiny Magikarp, once"] = (_kp is not None and _kp.is_shiny and "SACRED-FIRE" in _kp.moves and story.money == 17000
+                              and story.story_flags.get(_osf.MAGIKARP_SOLD))
+d._use_figure(_ms)
+_s2["only one"] = _til1(lambda s: isinstance(s, _PLS1), 120) is None and story.money == 17000
+_til1(lambda s: s is d and not d.dialogue_box.visible, 200)
+# Area 2's Pinsirite
+_at(2, (6, 22))
+_pn = next((m for m in d.run.floor.movers if isinstance(m.payload, dict) and m.payload.get("text") == "PINSIRITE"), None)
+if _pn is not None:
+    d._use_figure(_pn)
+    _til1(lambda s: s is d and not d.dialogue_box.visible, 200)
+_s2["pinsirite"] = story.inventory.get("PINSIRITE", 0) == 1
+# the Ruin: in by its door, its floors' own Pokemon, Jirachi on top
+_rd = next((tuple(int(v) for v in k.split(",")), t) for k, t in _tm2[2]["links"].items() if t[0] == 5)
+_at(2, (_rd[0][0], _rd[0][1] + 1)); _go(0, -1)
+_s2["into the Ruin"] = d.run.index == 5
+frames(d, 2)
+pygame.image.save(g.screen, f"{S}/s2_ruin.png")
+_ok = True
+for _fi, _key in ((5, "ruin1"), (6, "ruin2"), (7, "ruin3"), (8, "ruinb1")):
+    _tb = (_tm2[_fi].get("wild_tables") or {}).get("ALL", {}).get("grass", [])
+    _ok = _ok and {r[0] for r in _tb} == set(_osf.AREAS[_key][1])
+_s2["ruin floors' own"] = _ok
+_at(7, (6, 5))
+frames(d, 2)
+pygame.image.save(g.screen, f"{S}/s2_jirachi.png")
+_jr = next((m for m in d.run.floor.movers if isinstance(m.payload, dict) and m.payload.get("text") == "JIRACHI"), None)
+if _jr is not None:
+    d._use_figure(_jr)
+_s2["jirachi battle"] = _til1(lambda s: "Battle" in type(s).__name__, 300) is not None
+g.change_state(d)
+story.player_team = _team0
+story.badges = _badges0
+story.story_flags.pop(_osf.LENT_SURF, None)
+check(all(_s2.values()) and len(_s2) == 15, f"Safari S2: Areas 2 and 3 edge to edge with Area 1, the lake on the Wailmer, "
+      f"the Magikarp Shop's one shiny Magikarp, the Pinsirite, the Ruin's floors and Jirachi, warp tiles to the gate {_s2}")
+
+# ---- Safari S3 (12-14): the caves off Area 3 - Seafoam Cave (Articuno), the Ice Cave (Regice), the Rock Cave's three floors
+#      (Regirock, Aerodactyl, Registeel); each cave's own Pokemon, its items, its warp tile to the gate; the Ice Cave's basement
+#      stays shut (Sami's made-up forms)
+_s3 = {}
+_badges0 = dict(story.badges)
+story.badges = dict(story.badges, ORRE=["PHENAC", "PYRITE", "AGATE", "SNAGEM", "GATEON", "KEY_LAIR", "REALGAM", "CITADARK"])
+for _f in ("articuno", "regice", "regirock", "aerodactyl", "registeel", "kings_rock", "steelixite", "aggronite", "metagrossite"):
+    story.story_flags.pop(f"orre_safari_{_f}" + ("_done" if _f in ("articuno", "regice", "regirock", "aerodactyl", "registeel") else ""), None)
+for _it in ("KINGS_ROCK", "STEELIXITE", "AGGRONITE", "METAGROSSITE"):
+    story.inventory.pop(_it, None)
+g.arrive_floor = (_osf.ZONE, 3, [25, 5])
+story.current_area_key, story.last_area_key = _osf.ZONE, "ORRE_SAFARI_GATE"
+d = _PS(g); g.change_state(d); frames(d, 3)
+_til1(lambda s: s is d and not d.dialogue_box.visible, 80)
+_tm3 = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))["ORRE_SAFARI_ZONE"]["floors"]
+
+
+def _door(fl, to):   # (the tile on floor fl that leads to floor `to`, and the one below it to step up from)
+    k = next(k for k, t in _tm3[fl]["links"].items() if t[0] == to)
+    return tuple(int(v) for v in k.split(","))
+
+
+def _into(fl, to, step=(0, -1)):
+    x, y = _door(fl, to)
+    _at(fl, (x - step[0], y - step[1])); _go(*step)
+    return d.run.index == to
+
+
+_s3["into Seafoam Cave"] = _into(3, 9)
+frames(d, 2)
+pygame.image.save(g.screen, f"{S}/s3_seafoam.png")
+_s3["back out to Area 3"] = _into(9, 3, (0, 1))
+_s3["into the Ice Cave"] = _into(3, 10)
+_s3["ice basement shut"] = not any(t[0] not in (3,) for t in _tm3[10]["links"].values())
+_s3["into the Rock Cave"] = _into(3, 11, (1, 0))
+_s3["up to 2F"] = _into(11, 12, (1, 0)) or d.run.index == 12
+_ok = True
+for _fi, _key in ((9, "seafoam"), (10, "ice"), (11, "rock1"), (12, "rock2"), (13, "rockb1")):
+    _tb = (_tm3[_fi].get("wild_tables") or {}).get("ALL", {}).get("grass", [])
+    _ok = _ok and {r[0] for r in _tb} == set(_osf.AREAS[_key][1]) and 0 not in {r[0] for r in _tb}
+_s3["caves' own Pokemon"] = _ok
+_s3["warp tiles to the gate"] = all("v" in "".join(_tm3[i]["art"]) for i in range(9, 14))
+# the items
+_got = {}
+for _fi, _txt, _it, _n in ((9, "KING'S ROCK", "KINGS_ROCK", 6), (11, "STEELIXITE", "STEELIXITE", 1), (13, "AGGRONITE", "AGGRONITE", 1),
+                           (13, "METAGROSSITE", "METAGROSSITE", 1)):
+    _at(_fi, (10, 10))
+    _ib = next((m for m in d.run.floor.movers if isinstance(m.payload, dict) and m.payload.get("text") == _txt), None)
+    if _ib is not None:
+        d._use_figure(_ib)
+        _til1(lambda s: s is d and not d.dialogue_box.visible, 200)
+    _got[_it] = story.inventory.get(_it, 0) == _n
+_s3["items"] = all(_got.values())
+# the five legendaries: each one's battle
+_bt = {}
+for _fi, _txt in ((9, "ARTICUNO"), (10, "REGICE"), (11, "REGIROCK"), (12, "AERODACTYL"), (13, "REGISTEEL")):
+    _at(_fi, (10, 10))
+    if _txt == "REGIROCK":
+        pygame.image.save(g.screen, f"{S}/s3_regirock.png")
+    _lg = next((m for m in d.run.floor.movers if isinstance(m.payload, dict) and m.payload.get("text") == _txt), None)
+    if _lg is not None:
+        d._use_figure(_lg)
+    _b = _til1(lambda s: "Battle" in type(s).__name__, 300)
+    _bt[_txt] = _b is not None and any(getattr(p, "id", None) == {"ARTICUNO": 144, "REGICE": 378, "REGIROCK": 377,
+                                                                  "AERODACTYL": 142, "REGISTEEL": 379}[_txt]
+                                       for p in (getattr(_b, "opponent_team", None) or []))
+    g.change_state(d); frames(d, 2)
+_s3["legendary battles"] = all(_bt.values())
+story.badges = _badges0
+check(all(_s3.values()) and len(_s3) == 10, f"Safari S3: the caves off Area 3 - in and out, each one's own Pokemon, the King's "
+      f"Rocks and Mega Stones, Articuno, Regice, Regirock, Aerodactyl and Registeel, warp tiles to the gate {_s3} {_got} {_bt}")
+
+# ---- Safari S4 (12-14): Areas 4-7 north of Areas 1 and 2, edge to edge; the Safari House (its Pokemon seller, its evolution
+#      items, the trade helper's Linking Cord); the Lava Cave's Moltres; the Factory's Zapdos and Regieleki; Area 7's Latias,
+#      Latios, Regidrago and two Sudowoodo; the Mega Stones; each area's own Pokemon; warp tiles to the gate
+_s4 = {}
+_badges0 = dict(story.badges)
+story.badges = dict(story.badges, ORRE=["PHENAC", "PYRITE", "AGATE", "SNAGEM", "GATEON", "KEY_LAIR", "REALGAM", "CITADARK"])
+for _f in ("moltres", "zapdos", "regieleki", "latias", "latios", "regidrago", "sudowoodo_1", "sudowoodo_2"):
+    story.story_flags.pop(f"orre_safari_{_f}_done", None)
+for _it in ("SCEPTILITE", "CAMERUPTITE", "LATIASITE", "LATIOSITE", "LINKING_CORD"):
+    story.inventory.pop(_it, None)
+    story.story_flags.pop(f"orre_safari_{_it.lower()}", None)
+story.money = 20000
+_tm4 = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))["ORRE_SAFARI_ZONE"]["floors"]
+g.arrive_floor = (_osf.ZONE, 0, [25, 2])
+story.current_area_key, story.last_area_key = _osf.ZONE, "ORRE_SAFARI_GATE"
+d = _PS(g); g.change_state(d); frames(d, 3)
+_til1(lambda s: s is d and not d.dialogue_box.visible, 80)
+
+
+def _north(fl, to):   # (step north off floor fl's top edge, where it joins floor `to`)
+    k = next(k for k, t in _tm4[fl]["links"].items() if t[0] == to and k.endswith(",0"))
+    x = int(k.split(",")[0])
+    _at(fl, (x, 1)); _go(0, -1)
+    return d.run.index == to
+
+
+def _south(fl, to):
+    k = next(k for k, t in _tm4[fl]["links"].items() if t[0] == to and int(k.split(",")[1]) == len(_tm4[fl]["art"]) - 1)
+    x, y = (int(v) for v in k.split(","))
+    _at(fl, (x, y - 1)); _go(0, 1)
+    return d.run.index == to
+
+
+_s4["area 1 north to Area 5"] = _north(0, 16)
+frames(d, 2)
+pygame.image.save(g.screen, f"{S}/s4_area5.png")
+_s4["area 5 back south"] = _south(16, 0)
+_s4["area 5 north to Area 7"] = _north(16, 20)
+_s4["area 2 north to Area 4"] = _north(2, 14)
+_s4["area 4 north to Area 6"] = _north(14, 18)
+_s4["area 6 back south"] = _south(18, 14)
+_ok = True
+for _fi, _key in ((14, 4), (16, 5), (17, "lava"), (18, 6), (19, "factory"), (20, 7)):
+    _tb = (_tm4[_fi].get("wild_tables") or {}).get("ALL", {}).get("grass", [])
+    _ok = _ok and {r[0] for r in _tb} == set(_osf.AREAS[_key][1]) and None not in {r[0] for r in _tb}
+_s4["areas' own Pokemon"] = _ok
+_s4["warp tiles to the gate"] = all("v" in "".join(_tm4[i]["art"]) for i in (14, 16, 17, 18, 19, 20))
+# the Safari House, through Area 4's door
+_hd = next(tuple(int(v) for v in k.split(",")) for k, t in _tm4[14]["links"].items() if t[0] == 15)
+_at(14, (_hd[0], _hd[1] + 1)); _go(0, -1)
+_s4["into the Safari House"] = d.run.index == 15
+frames(d, 2)
+pygame.image.save(g.screen, f"{S}/s4_house.png")
+_hs = next(m for m in d.run.floor.movers if isinstance(m.payload, dict) and m.payload.get("text") == "HOUSE SELLER")
+d._use_figure(_hs)
+_pl = _til1(lambda s: isinstance(s, _PLS1))
+if _pl is not None:
+    _pl.pick(461)
+_til1(lambda s: s is d and not d.dialogue_box.visible, 200)
+_s4["Weavile for $3,000"] = story.money == 17000 and any(p and p.id == 461 for p in list(story.player_team) + list(story.pc_pokemon))
+from src.states.systems import PokeMartState as _PMS4
+d._use_figure(next(m for m in d.run.floor.movers if isinstance(m.payload, dict) and m.payload.get("text") == "EVOLUTION SHOP"))
+_em = _til1(lambda s: isinstance(s, _PMS4))
+_s4["evolution items"] = _em is not None and {"REAPER_CLOTH", "PROTECTOR", "BLACK_AUGURITE"} <= set(_em._stock_items()) and _em._price("MAGMARIZER") == 2000
+g.change_state(d); frames(d, 2)
+_th = next(m for m in d.run.floor.movers if isinstance(m.payload, dict) and m.payload.get("text") == "TRADE HELPER")
+d._use_figure(_th)
+_til1(lambda s: s is d and not d.dialogue_box.visible, 200)
+_s4["linking cord"] = story.inventory.get("LINKING_CORD", 0) == 1
+d._use_figure(_th)
+_til1(lambda s: s is d and not d.dialogue_box.visible, 200)
+_s4["only one at a time"] = story.inventory.get("LINKING_CORD", 0) == 1
+# the Mega Stones
+_got4 = {}
+for _fi, _it in ((14, "SCEPTILITE"), (17, "CAMERUPTITE"), (20, "LATIASITE"), (20, "LATIOSITE")):
+    _at(_fi, (10, 10))
+    _ib = next((m for m in d.run.floor.movers if isinstance(m.payload, dict) and m.payload.get("text") == _it), None)
+    if _ib is not None:
+        d._use_figure(_ib)
+        _til1(lambda s: s is d and not d.dialogue_box.visible, 200)
+    _got4[_it] = story.inventory.get(_it, 0) == 1
+_s4["mega stones"] = all(_got4.values())
+# the battles
+_bt4 = {}
+for _fi, _txt, _pid in ((17, "MOLTRES", 146), (19, "ZAPDOS", 145), (19, "REGIELEKI", 894), (20, "LATIAS", 380), (20, "LATIOS", 381),
+                        (20, "REGIDRAGO", 895), (20, "SUDOWOODO", 185), (20, "OTHER SUDOWOODO", 185)):
+    _at(_fi, (10, 10))
+    if _txt == "ZAPDOS":
+        pygame.image.save(g.screen, f"{S}/s4_factory.png")
+    if _txt == "LATIAS":
+        _at(_fi, (23, 15)); frames(d, 2)
+        pygame.image.save(g.screen, f"{S}/s4_area7.png")
+    _lg = next((m for m in d.run.floor.movers if isinstance(m.payload, dict) and m.payload.get("text") == _txt), None)
+    if _lg is not None:
+        d._use_figure(_lg)
+    _b = _til1(lambda s: "Battle" in type(s).__name__, 300)
+    _bt4[_txt] = _b is not None and any(getattr(p, "id", None) == _pid for p in (getattr(_b, "opponent_team", None) or []))
+    g.change_state(d); frames(d, 2)
+_s4["legendary battles"] = all(_bt4.values())
+story.badges = _badges0
+check(all(_s4.values()) and len(_s4) == 15, f"Safari S4: Areas 4-7 edge to edge, the Safari House's seller, evolution items "
+      f"and Linking Cord, the Mega Stones, Moltres, Zapdos, Regieleki, Latias, Latios, Regidrago and the Sudowoodo, warp "
+      f"tiles to the gate {_s4} {_got4} {_bt4}")
+
+# ---- P1 (12-14): Pyrite's stronger teams after Dakim - the Pyrite Building's and Pyrite Cave's trainers stand on their own
+#      spots with their first teams; once Dakim is beaten at Mt. Battle, the disc's stronger set stands there instead
+_p1 = {}
+_dk0 = story.story_flags.get("orre_dakim_mt_battle")
+_P1A = g.loader.area_data["STORY_PROGRESSION"]
+
+
+def _pyrite(area, fl, after):
+    if after:
+        story.story_flags["orre_dakim_mt_battle"] = True
+    else:
+        story.story_flags.pop("orre_dakim_mt_battle", None)
+    for _i in range(len(_P1A[area]["trainer_pool"])):
+        story.defeated_trainers.get(area, set()).discard(_i)
+    g.arrive_floor = None
+    story.current_area_key = area
+    dd = _PS(g); g.change_state(dd); frames(dd, 3)
+    _til1(lambda s: s is dd and not dd.dialogue_box.visible, 80)
+    dd.run.jump_floor(fl, dd.run.floor.start); frames(dd, 2)
+    return dd, {(m.payload[1] or {}).get("name"): (m.payload[1] or {}) for m in dd.run.floor.movers if m.kind == "trainer"}
+
+
+for _area, _fl, _who in (("PYRITE_BUILDING", 1, "Chaser Kai"), ("PYRITE_CAVE", 0, "Rider Twan")):
+    _d0, _before = _pyrite(_area, _fl, False)
+    _d1, _after = _pyrite(_area, _fl, True)
+    _b, _a = _before.get(_who) or {}, _after.get(_who) or {}
+    _p1[f"{_area}: same people"] = set(_before) == set(_after) and len(_before) >= 3
+    _p1[f"{_area}: {_who} stronger"] = (bool(_b) and bool(_a) and max(_a.get("levels", [0])) > max(_b.get("levels", [99]))
+                                        and "orre_dakim_mt_battle" in (_a.get("when_flags") or []))
+    _p1[f"{_area}: every one stronger"] = all(max((_after.get(n) or {}).get("levels", [0])) >= max((_before.get(n) or {}).get("levels", [99]))
+                                             for n in _before)
+pygame.image.save(g.screen, f"{S}/p1_cave_after.png")
+_p1["no Shadow in the stronger sets"] = all(p < 9000 for t in _P1A["PYRITE_CAVE"]["trainer_pool"] + _P1A["PYRITE_BUILDING"]["trainer_pool"]
+                                            if "orre_dakim_mt_battle" in (t.get("when_flags") or []) for p in t["team"])
+if _dk0:
+    story.story_flags["orre_dakim_mt_battle"] = _dk0
+else:
+    story.story_flags.pop("orre_dakim_mt_battle", None)
+g.change_state(d)
+check(all(_p1.values()) and len(_p1) == 7, f"P1: Pyrite's stronger teams after Dakim - the Building's and Cave's trainers, same "
+      f"spots, the disc's second sets {_p1}")
+
+# ---- W1 (12-14): the Poke Spots' wild Pokemon at XD's own levels (Jordan: "XD's own") - each snack visitor at its band
+from src.world import poke_snacks as _psn
+_W1 = {"ORRE_POKE_SPOTS": {27: (10, 23), 207: (10, 20), 328: (10, 20)},
+       "OASIS_POKE_SPOT": {187: (10, 20), 231: (10, 20), 283: (10, 20)},
+       "CAVE_POKE_SPOT": {41: (10, 21), 304: (10, 21), 194: (10, 21)}}
+_w1 = {}
+for _spot, _bands in _W1.items():
+    for _pid, (_lo, _hi) in _bands.items():
+        _lv = set()
+        for _ in range(60):
+            _psn.trays(story)[_spot]["visitor"] = {"id": _pid, "kind": "wild"}
+            _m = _psn.visitor_mon(g, _spot)
+            _lv.add(_m.level if _m is not None and _m.id == _pid else -1)
+        _w1[f"{_spot} {_pid}"] = (min(_lv), max(_lv))
+    _psn.trays(story)[_spot]["visitor"] = None
+_bad = {k: v for k, v in _w1.items() if not (_W1[k.split()[0]][int(k.split()[1])][0] <= v[0] and
+                                              v[1] <= _W1[k.split()[0]][int(k.split()[1])][1] and v[1] - v[0] >= 5)}
+check(not _bad and len(_w1) == 9, f"W1: the Poke Spots' snack visitors at XD's own levels (Rock 10-23 / 10-20, Oasis 10-20, "
+      f"Cave 10-21) {_bad or _w1}")
+
+# ---- AG (12-14, Jordan: "consistent progressive leveling" - Colosseum's after-game opens after Greevil, Lv 48-55): Nett's
+#      tip (col_post_nett) and Fein wait for Greevil, not Part 2; the chain's battles sit between Part 2 and the League
+import sys as _sys
+_sys.path.insert(0, "dev/builders/town_maps")
+import orre_levels as _OL
+from src.world import col_post as _cp
+_SPa = g.loader.area_data["STORY_PROGRESSION"]
+_tip = [st for a in _SPa.values() if isinstance(a, dict) for o in a.get("route_menu") or [] + (a.get("explore_options") or [])
+        if isinstance(o.get("event"), dict) for st in o["event"].get("stages") or [] if st.get("flag") == "col_post_nett"]
+_fl0 = dict(story.story_flags)
+_pool0 = _cp._col_pool
+_cp._col_pool = lambda _g: []   # (every Colosseum Shadow snagged: only Greevil decides)
+story.story_flags = {"orre_part2": True}
+_f1 = _cp.fein_due(g)
+story.story_flags = {"orre_part2": True, "xd_greevil_beaten": True}
+_f2 = _cp.fein_due(g)
+story.story_flags = _fl0
+_cp._col_pool = _pool0
+_agl = []
+_TMa = __import__("json").load(open("assets/data/town_maps.json", encoding="utf-8"))
+for _src in (_SPa, _TMa):
+    for _a, _v in _src.items():
+        if not (isinstance(_SPa.get(_a), dict) and _SPa[_a].get("region") == "ORRE"):
+            continue
+        for _b, _g, _w in _OL.battles(_v, _a):
+            if _OL.group(_a, _g, _w) == "ag":
+                _agl += _b.get("levels") or [_b.get("level")]
+check(len(_tip) == 1 and "xd_greevil_beaten" in _tip[0].get("requires", []) and "orre_part2" not in _tip[0].get("requires", [])
+      and _f1 is False and _f2 is True and _agl and 45 <= min(_agl) and max(_agl) <= 55 and len(_agl) > 300,
+      f"AG: Colosseum's after-game opens after Greevil - Nett's tip and Fein wait for him; {len(_agl)} Pokemon at Lv "
+      f"{min(_agl) if _agl else '?'}-{max(_agl) if _agl else '?'} (Part 2 tops at 48, the Elite Four 54-60)")
+
+# ---- Under Water (12-14): the fan game's map 29 under Safari Area 6's deep pool - surf onto it, Dive, the seabed's five
+#      hidden Rare Candies (once), Surface back up; nothing wild down there; the fan's ball-form Electrode left out
+from src.world import orre_safari as _osu
+_uw = {}
+_b0u = dict(story.badges)
+story.badges = dict(story.badges, ORRE=["PHENAC", "PYRITE", "AGATE", "SNAGEM", "GATEON", "KEY_LAIR", "REALGAM", "CITADARK"])
+story.story_flags["surf_lent_" + _osu.ZONE] = True   # (Area 3's fisherman's Wailmer)
+story.story_flags.pop("orre_safari_seabed_candies", None)
+_rc0 = story.inventory.get("RARE_CANDY", 0)
+_lead = next(p_ for p_ in story.player_team if p_)
+_mv0u = list(_lead.moves)
+_lead.moves = ["SURF", "DIVE"]
+g.dungeon_routes = True
+g.walk_towns = True
+g.arrive_floor = (_osu.ZONE, 0, [25, 2])
+story.current_area_key, story.last_area_key = _osu.ZONE, "ORRE_SAFARI_GATE"
+du = _PS(g); g.change_state(du); frames(du, 3)
+_til1(lambda s: s is du and not du.dialogue_box.visible, 80)
+
+
+def _goU(dx, dy, n=40):
+    du.anim = 0
+    du.step(dx, dy)
+    for _ in range(n):
+        frames(du)
+        if not getattr(du, "anim", 0) and not du.dialogue_box.visible:
+            break
+    _til1(lambda s: s is du and not du.dialogue_box.visible, 60)
+
+
+_UWT = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))["ORRE_SAFARI_ZONE"]
+_lk = (_UWT["floors"][18].get("dive_links") or [{}])[0]
+_up, _dn = tuple(_lk.get("up", [0, 0])[:2]), tuple(_lk.get("down", [0, 0])[:2])
+_uw["Under Water is floor 21"] = _UWT["floor_names"][21] == "Under Water" and _UWT["floors"][18].get("dive") == 21 \
+    and _UWT["floors"][21].get("surface") == 18
+du.run.jump_floor(18, (_up[0], _up[1] - 1)); du._scene_key = None; du.walk_goal = du.sliding = None; frames(du, 2)
+_goU(0, 1)
+_uw["surf onto the deep pool"] = tuple(du.run.player) == _up
+_lbl = (du._act_here() or ("",))[0]
+_uw["DIVE offered"] = _lbl == "DIVE"
+du.dive_here(); frames(du, 30)
+_uw["dived to the seabed"] = du.run.index == 21 and tuple(du.run.player) == _dn
+_uw["nothing wild"] = not [m for m in du.run.floor.movers if m.kind == "wild"]
+_uw["no Electrode"] = not [m for m in du.run.floor.movers if "ELECTRODE" in str(getattr(m, "payload", "")).upper()]
+_cand = next((m for m in du.run.floor.movers if isinstance(m.payload, dict) and m.payload.get("text") == "SEABED CANDIES"), None)
+if _cand is not None:
+    du._use_figure(_cand)
+    _til1(lambda s: s is du and not du.dialogue_box.visible, 200)
+_uw["five Rare Candies"] = story.inventory.get("RARE_CANDY", 0) == _rc0 + 5
+if _cand is not None and _cand in du.run.floor.movers:
+    du._use_figure(_cand)
+    _til1(lambda s: s is du and not du.dialogue_box.visible, 200)
+_uw["once only"] = story.inventory.get("RARE_CANDY", 0) == _rc0 + 5
+du.run.player = _dn
+du.surface_here(); frames(du, 10)
+_uw["surfaced in the pool"] = du.run.index == 18 and tuple(du.run.player) == _up
+_lead.moves = _mv0u
+story.badges = _b0u
+check(all(_uw.values()), f"Under Water: dive from Area 6's deep pool, five Rare Candies once, surface again {_uw}")
 
 g.walk_towns = False
 print(f"##### {fails} failures")

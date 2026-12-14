@@ -113,7 +113,8 @@ def _now():
 
 
 def _time_of(hour):
-    return "morning" if 4 <= hour < 10 else "day" if hour < 17 else "evening" if hour < 20 else "night"
+    from src.world import game_clock   # (morning, day, evening, night: the game's parts of the day; night 20:00-3:59, as in HGSS)
+    return game_clock.four(hour)
 
 
 def their_time(who, now=None):

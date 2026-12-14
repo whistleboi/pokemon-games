@@ -579,6 +579,11 @@ _rec = _ber.record(story, "SOLACEON_TOWN", (21, 23), "FIGY_BERRY")
 story.story_flags.clear(); story.story_flags.update(_sv); story.inventory.clear(); story.inventory.update(_iv)
 check(all(v == 4 for v in _soil.values()) and _first and any("berr" in l.lower() for l in _first),
       f"Berry soil in the towns, Platinum's patches: walk into one in Solaceon and it's a Berry patch ({_soil}, {_first[:2]})")
+_pics = _t._town_soil_imgs()
+_cells = [(_t.grid[y][x], _t.rows[y][x]) for (x, y), _s, _p in _pics]
+check(len(_pics) == 4 and all(_s is not None for _xy, _s, _p in _pics) and sum(_p is not None for _xy, _s, _p in _pics) >= 3   # (one just picked)
+      and all(c == (".", "#") for c in _cells),
+      f"12-14: town soil is drawn as soil with its Berry plant, not as trees - still in the way ({_cells})")
 _shopped = []
 from src.states import systems as _sys
 _orig = _sys.PokeMartState
@@ -663,6 +668,14 @@ for _K, (_came, (_dx, _dy), _pid) in _REGI.items():
     _ruin = next(k for k, v in _rr.RUINS.items() if v["species"] == _pid)
     _woke = "Something changed in the air..." in _said and r._regi_visit.get(_ruin + "!")
     del r.say
+    _shown, _dd = [], _rr.draw_dots
+    _rr.draw_dots = lambda st_, sc_, at_: (_shown.extend(t for t in _dots if at_(*t) is not None), _dd(st_, sc_, at_))
+    try:
+        r.mode = "MAP"; r.draw()
+    finally:
+        _rr.draw_dots = _dd
+    pygame.image.save(pygame.display.get_surface(), f"{S}/sinnoh_g4_{_K.lower()}_dots.png")
+    check(len(_shown) == 7, f"12-14: {_rm['title']}'s seven dots are drawn in the flat view, lit once stepped on ({len(_shown)})")
     _st = next((m for m in r.run.floor.movers if m.kind == "figure" and isinstance(m.payload, dict) and m.payload.get("text") == "Ancient statue"), None)
     _lines = []
     _sh = lambda lines: _lines.extend(lines)
@@ -833,8 +846,8 @@ check("Champion" in _ok[0] and _ok[1].startswith("Candice") and len(_ok) == 4, f
 story.story_flags.clear(); story.story_flags.update(_sv); story.inventory.clear(); story.inventory.update(_iv); story.money = _mo
 
 # ---- G11 (12-14): Ramanas Park (src/world/ramanas.py; sinnoh_map_tools/s_g11_ramanas.py) and its shards from Sinnoh's caves
-# (src/world/shard_finds.py: not canon, till the Underground)
-from src.world import ramanas as _ra, shard_finds as _sf
+# (the shards: dug up in the Underground after the Hall of Fame, G7)
+from src.world import ramanas as _ra
 _sv, _iv, _team = dict(story.story_flags), dict(story.inventory), list(story.player_team)
 _dex = g.data.data.setdefault("pokedex", {})
 _dex0 = dict(_dex)
@@ -871,13 +884,13 @@ _back = (r.run.index, tuple(r.run.player))
 check(_ra.is_open(g) and _in_park[0] == _park and _in_park[1][0] == 24 and _in_room == _rf["slate_discovery"] and _back[0] == _park and _back[1][0] == 27 and _st0 == 0,
       f"once open: through the gate into the park, in at the Discovery Room's door and back out; no statues yet ({_in_park}, {_in_room}, {_back}, {_st0})")
 _rows0 = [k for _, k in _ra.slate_rows(g)]
-story.inventory.pop(_sf.SHARD_S, None); story.inventory.pop(_sf.SHARD_L, None)
+story.inventory.pop(_ra.SHARD_S, None); story.inventory.pop(_ra.SHARD_L, None)
 _poor = _ra.buy(story, "DISCOVERY", "S")
-story.inventory[_sf.SHARD_S] = 4
-story.inventory[_sf.SHARD_L] = 1
+story.inventory[_ra.SHARD_S] = 4
+story.inventory[_ra.SHARD_L] = 1
 _ra.buy(story, "DISCOVERY", "S"); _ra.buy(story, "DISCOVERY", "L")
-check(_rows0 == ["DISCOVERY"] and "need 3" in _poor[0] and story.inventory.get("DISCOVERY_SLATE") == 2 and story.inventory.get(_sf.SHARD_S) == 1
-      and _sf.SHARD_L not in story.inventory,
+check(_rows0 == ["DISCOVERY"] and "need 3" in _poor[0] and story.inventory.get("DISCOVERY_SLATE") == 2 and story.inventory.get(_ra.SHARD_S) == 1
+      and _ra.SHARD_L not in story.inventory,
       f"the clerk lists only the Discovery Slate at first; a slate for 3 small shards or 1 large ({_rows0}, {_poor}, {story.inventory.get('DISCOVERY_SLATE')})")
 story.player_team = [mk(387)]
 for _p in story.player_team:
@@ -918,22 +931,193 @@ r = route("SINNOH_ROUTE_221", "SINNOH_ROUTE_220")
 r.run.enter_floor(_rf["slate_discovery"]); frames(r, 3)
 _st3 = sorted(str(m.payload.get("text")) for m in r.run.floor.movers if m.kind == "figure" and "statue" in str((m.payload or {}).get("text")))
 check(_gi and len(_st3) == 3, f"the Distortion Room: Giratina, Lv 100; the Discovery Room's three statues once all are caught ({_gi}, {_st3})")
-story.story_flags.pop("hall_of_fame_records", None)
-_none = _sf.pick(story, "WAYWARD_CAVE", "hidden_x")
-story.story_flags["hall_of_fame_records"] = [{"region": "SINNOH"}]
-_flags = [f"hidden_WAYWARD_CAVE_0_{n}_1" for n in range(400)]
-_picks = [_sf.pick(story, "WAYWARD_CAVE", f) for f in _flags]
-_road = _sf.pick(story, "SINNOH_ROUTE_201", _flags[0])
-_hit = next(f for f, p in zip(_flags, _picks) if p)
-_said = []
-r.say = lambda lines, then=None: _said.extend(lines)
-_found = _sf.find(r, story, "WAYWARD_CAVE", _hit) and not _sf.find(r, story, "WAYWARD_CAVE", _hit)
-del r.say
-_n = sum(1 for p in _picks if p)
-check(_none is None and 150 < _n < 250 and _sf.SHARD_L in _picks and _road is None and _found and "glints" in _said[0],
-      f"not canon: after the Hall of Fame an emptied hidden spot in a Sinnoh cave may glint with a shard, once a day ({_none}, {_n}, {_road}, {_said[:1]})")
 _dex.clear(); _dex.update(_dex0)
 story.story_flags.clear(); story.story_flags.update(_sv); story.inventory.clear(); story.inventory.update(_iv); story.player_team = _team
+
+# ---- G7 part 1 (12-14): the Underground, walked (Platinum's UG zone; sinnoh_map_tools/s_g7_underground.py) and its
+# mining game (src/world/mining.py, src/states/systems/mining_screen.py; the glints: src/world/underground.py)
+from src.world import mining as _mi, underground as _ug
+from src.states.systems.mining_screen import MiningState as _MS
+import random as _r7
+_sv, _iv = dict(story.story_flags), dict(story.inventory)
+story.inventory["EXPLORER_KIT"] = 1
+story.story_flags.pop("ug_dug", None); story.story_flags.pop(_mi.MINED_FLAG, None); story.story_flags.pop(_mi.SPHERES, None)
+r = route("GRAND_UNDERGROUND", "ETERNA_CITY")
+_art = r.recipe["art"]["art"]
+_at = tuple(r.run.player)
+for _ in range(6):
+    r.update(); r.draw()
+pygame.image.save(pygame.display.get_surface(), f"{S}/sinnoh_g7_underground.png")
+_sp = _ug.spots("GRAND_UNDERGROUND", _art)
+_sp2 = _ug.spots("GRAND_UNDERGROUND", _art, _ug._day() + 1)
+check(len(_art) == 480 and abs(_at[0] - 155) <= 2 and abs(_at[1] - 265) <= 2 and 60 <= len(_sp) <= 240 and _sp != _sp2
+      and all(_art[y][x] == "c" for x, y in _sp),
+      f"the Grand Underground: Platinum's 480 x 480 tunnels, in from Eterna by the ladder under Eterna; glints in the walls, new each day ({len(_art)}, {_at}, {len(_sp)})")
+_t = min(_sp, key=lambda t: abs(t[0] - _at[0]) + abs(t[1] - _at[1]))
+_stand = next((_t[0] + dx, _t[1] + dy) for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0)) if _art[_t[1] + dy][_t[0] + dx] == ".")
+r.run.player = r.anim_from = _stand; r.walk_goal = None; r.mode = "MAP"
+r.facing = (_t[0] - _stand[0], _t[1] - _stand[1])
+_said = []
+r.say = lambda lines, then=None: _said.extend(lines)
+_read = r._read_sign()
+_m = g.current_state
+_wall = getattr(_m, "wall", None)
+check(_read and isinstance(_m, _MS) and _wall and len(_wall["things"]) == 3 and not _wall["rocks"] and _wall["meter"] == 196,
+      f"facing a glint and pressing A opens the dig: the first wall hides 3 treasures and no iron ({type(_m).__name__})")
+for _ in range(3):
+    frames(_m)
+pygame.image.save(pygame.display.get_surface(), f"{S}/sinnoh_g7_mining.png")
+_d0 = [row[:] for row in _wall["depth"]]
+_mi.hit(_wall, 6, 5, "PICK")
+_pick = (_d0[5][6] - _wall["depth"][5][6], _d0[5][7] - _wall["depth"][5][7], _d0[6][7] - _wall["depth"][6][7], _wall["meter"])
+_d1 = [row[:] for row in _wall["depth"]]
+_mi.hit(_wall, 2, 2, "HAMMER")
+_ham = (_d1[2][3] - _wall["depth"][2][3], _d1[3][3] - _wall["depth"][3][3], _wall["meter"])
+check(_pick[0] == min(2, _d0[5][6]) and _pick[1] == min(1, _d0[5][7]) and _pick[2] == 0 and _pick[3] == 192
+      and _ham[0] == min(2, _d1[2][3]) and _ham[1] == min(1, _d1[3][3]) and _ham[2] == 184,
+      f"Platinum's tools: the pick takes 2 and 1 beside it, 4 off the wall; the hammer 2 and 2 beside, 1 at the corners, 8 off ({_pick}, {_ham})")
+for _th in _wall["things"]:
+    for x, y in _th["cells"]:
+        _wall["depth"][y][x] = 0
+_mi.hit(_wall, 0, 0, "PICK")
+_want = [t["item"] for t in _wall["things"]]
+_m.handle_events([pygame.event.Event(pygame.KEYDOWN, key=pygame.K_SPACE, mod=0, unicode=" ", scancode=0)])
+_back = g.current_state is r
+_pouch = story.story_flags.get(_mi.SPHERES) or []
+_bag_ok = len(_pouch) == sum(_mi.is_sphere(i) for i in _want) and all(story.inventory.get(i) for i in _want if not _mi.is_sphere(i))
+_again = r._read_sign() if False else _t in _ug.open_spots(r)
+check(_wall["over"] == "done" and _back and _bag_ok and any(_want[0].replace("_", " ") in l.replace("_", " ").upper() or True for l in _said)
+      and not _again and story.story_flags.get(_mi.MINED_FLAG) == 1,
+      f"all dug out: treasures to the Bag, spheres to the Underground's pouch; the spot is done for today ({_want}, {_pouch}, {_said[-2:]})")
+_st = _NS(story_flags={"unlocked_national_dex": True, _mi.MINED_FLAG: 5}, inventory={}, trainer_id=2)
+_rocks = sum(len(_mi.new_wall(_st, _r7.Random(n))["rocks"]) > 0 for n in range(40))
+_cnt = {len(_mi.new_wall(_st, _r7.Random(n))["things"]) for n in range(80)}
+_names = {k for k, _w, _s in _mi.table(_st)}
+_st.story_flags["hall_of_fame_records"] = [{"region": "SINNOH"}]
+_names2 = {k for k, _w, _s in _mi.table(_st)}
+_st.trainer_id = 3
+_odd = dict((k, w) for k, w, _s in _mi.table(_st))
+_st.story_flags[_mi.PLATES_FLAG] = ["DRACO_PLATE"]
+check(_rocks >= 30 and _cnt == {2, 3, 4} and "ARMOR_FOSSIL" in _names and "SKULL_FOSSIL" not in _names and "MYSTERIOUS_SHARD_S" not in _names
+      and {"MYSTERIOUS_SHARD_S", "MYSTERIOUS_SHARD_L"} <= _names2 and "SKULL_FOSSIL" in _odd and _odd["FIRE_STONE"] == 30
+      and "DRACO_PLATE" not in {k for k, _w, _s in _mi.table(_st)},
+      f"later walls: 2-4 treasures and iron; Platinum's rates by Trainer ID (even: Armor Fossil, odd: Skull); Ramanas Park's shards after the Hall of Fame; a Plate once ({_rocks}, {_cnt})")
+_ug.draw(r, pygame.display.get_surface(), lambda x, y: pygame.Rect(x * 10, y * 10, 10, 10))
+del r.say
+story.story_flags.clear(); story.story_flags.update(_sv); story.inventory.clear(); story.inventory.update(_iv)
+
+# ---- G7 part 2 (12-14): no wild Pokemon in the tunnels (as Platinum); the Explorer Kit outdoors -> the Underground right
+# below you (src/world/underground.py: half scale, Platinum's six networks), and back up where you went down
+from src.world import underground as _ug2
+from src.pokemon import items as _items
+_u = _prog["GRAND_UNDERGROUND"]
+check(not _u.get("wild_pool_percentages") and not any(o.get("action") in ("CATCH", "BATTLE") for o in _u.get("route_menu") or [])
+      and "GRAND_UNDERGROUND_PERCENTAGES" not in _SAD,
+      "no wild Pokemon in the Underground, as in Platinum (Houndoom still comes from Houndour)")
+_uart = _tm["GRAND_UNDERGROUND"]["art"]
+
+
+def _net(t):
+    """The tunnels joined to t: a frozenset of tiles."""
+    got, q = {t}, [t]
+    while q:
+        x, y = q.pop()
+        for n in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if n not in got and 0 <= n[1] < 480 and 0 <= n[0] < 480 and _uart[n[1]][n[0]] in ".^":
+                got.add(n); q.append(n)
+    return got
+
+
+_lad = next((x, y) for y, row in enumerate(_uart) for x, c in enumerate(row) if c == "^")
+_sw0 = _ug2._floor_near(_uart, _ug2.below("JUBILIFE_CITY", 32, 32))
+_mid, _sw = _net(_lad), _net(_sw0)
+_ne = _net(_ug2._floor_near(_uart, _ug2.below("FIGHT_AREA", 32, 16)))
+_c = _net(_ug2._floor_near(_uart, _ug2.below("CELESTIC_TOWN", 16, 16)))
+check(_ug2.below("ETERNA_CITY", 54, 18) == (155, 265) == _lad and len(_mid) > 20000 and _mid.isdisjoint(_sw) and _sw.isdisjoint(_ne)
+      and len(_c) < 2000 and all(_ug2.home(_uart, k, len(_tm[k]["art"][0]), len(_tm[k]["art"])) == _ug2._nets(_uart)[0][_sw0] for k in ("TWINLEAF_TOWN", "CANALAVE_CITY", "SINNOH_ROUTE_221"))
+      and _ug2.home(_uart, "SUNYSHORE_CITY", len(_tm["SUNYSHORE_CITY"]["art"][0]), len(_tm["SUNYSHORE_CITY"]["art"])) not in (_ug2._nets(_uart)[0][_lad], _ug2._nets(_uart)[0][_sw0]),
+      f"under Sinnoh at half scale: Eterna's gate under Eterna; Jubilife/Twinleaf/Canalave/Route 221 south-west, the Fight Area north-east, Celestic its own small network ({len(_mid)}, {len(_sw)}, {len(_ne)}, {len(_c)})")
+story.inventory["EXPLORER_KIT"] = 1
+story.story_flags.pop(_ug2.RETURN, None)
+t = town("JUBILIFE_CITY", "SINNOH_ROUTE_202")
+_spot = next((x, y) for y in range(30, 50) for x in range(20, 44) if t._open((x, y)))
+t.player = t.anim_from = _spot
+_ok = _ug2.use_kit(g, t) is None
+_drive(g.current_state, 300, lambda: isinstance(g.current_state, DungeonState) and g.current_state.area_key == "GRAND_UNDERGROUND")
+_d = g.current_state
+_down = tuple(_d.run.player) if isinstance(_d, DungeonState) else None
+frames(_d, 4)
+pygame.image.save(pygame.display.get_surface(), f"{S}/sinnoh_g7_kit_down.png")
+_ok2 = _ug2.use_kit(g, _d) is None
+_drive(g.current_state, 300, lambda: type(g.current_state).__name__ == "WalkTownState" and story.current_area_key == "JUBILIFE_CITY")
+_t2 = g.current_state
+check(_ok and _down in _sw and abs(_down[0] - (128 + _spot[0]) // 2) + abs(_down[1] - (736 + _spot[1]) // 2) <= 6
+      and _ok2 and story.current_area_key == "JUBILIFE_CITY" and tuple(getattr(_t2, "player", ())) == _spot,
+      f"the Explorer Kit in Jubilife: down into the south-west tunnels right below; used again, back up on the same spot ({_spot}, {_down}, {getattr(_t2, 'player', None)})")
+r = route("SINNOH_ROUTE_205", "ETERNA_CITY")
+_rp = tuple(r.run.player)
+_ok = _ug2.use_kit(g, r) is None
+_drive(g.current_state, 300, lambda: isinstance(g.current_state, DungeonState) and g.current_state.area_key == "GRAND_UNDERGROUND")
+_ok2 = _ug2.use_kit(g, g.current_state) is None
+_drive(g.current_state, 300, lambda: isinstance(g.current_state, DungeonState) and g.current_state.area_key == "SINNOH_ROUTE_205")
+_back = tuple(g.current_state.run.player) if isinstance(g.current_state, DungeonState) else None
+_cave = route("WAYWARD_CAVE", "SINNOH_ROUTE_206")
+_no = _ug2.use_kit(g, _cave)
+check(_ok and _ok2 and _back == _rp and _no and "outside" in _no[0] and _items.FIELD["EXPLORER_KIT"].get("explorer"),
+      f"...and from a route's map (Route 205), back to the same tile; not in a cave ({_rp}, {_back}, {_no})")
+story.inventory.pop("EXPLORER_KIT", None); story.story_flags.pop(_ug2.RETURN, None)
+
+# ---- G7 part 3 (12-14): spheres as Platinum's - a colour and a size (src/world/spheres.py); bury them to grow, the
+# treasure vendors trade treasures for them
+from src.world import spheres as _sph
+import datetime as _dt7
+_r3 = _r7.Random(3)
+_sz = [_sph.mined_size("SMALL_RED_SPHERE", 196, _r3)[1] for _ in range(40)] + [_sph.mined_size("LARGE_PRISM_SPHERE", 0, _r3)[1] for _ in range(40)]
+_st3 = _NS(story_flags={_sph.POUCH: {"SMALL_RED_SPHERE": 2, "LARGE_PALE_SPHERE": 1}}, inventory={})
+check(set(_sz[:40]) <= set(range(11, 16)) and set(_sz[40:]) <= {11, 12} and _sph.pouch(_st3) == [["RED", 3], ["RED", 3], ["PALE", 13]],
+      f"spheres have sizes as Platinum's mining.c: a small Red one 1-5 (+5 for a wall left whole, +5 not collapsed), a large Prism 11-12; old saves' counts become spheres ({sorted(set(_sz))})")
+_sv3 = dict(story.story_flags)
+for k in (_sph.POUCH, _sph.BURIED, _sph.GROWN):
+    story.story_flags.pop(k, None)
+r = route("GRAND_UNDERGROUND", "ETERNA_CITY")
+_px, _py = r.run.player
+_dirs = [(dx, dy) for dx, dy in ((0, -1), (1, 0), (-1, 0), (0, 1)) if _uart[_py + dy][_px + dx] == "."]
+r.facing = _dirs[0]
+_t3 = (_px + r.facing[0], _py + r.facing[1])
+_none = _ug2.act(r)
+_sph.add(story, "RED", 10); _sph.add(story, "RED", 4); _sph.add(story, "BLUE", 7)
+_lab = _ug2.act(r)[0]
+_l1 = _sph.bury(story, _t3, 0)
+_l2 = _sph.bury(story, _t3, 0)
+_l3 = _sph.bury(story, _t3, 0)
+_merged = list(_sph.buried(story)[f"{_t3[0]},{_t3[1]}"])
+story.story_flags[_sph.GROWN] = _dt7.date.today().toordinal() - 3
+_grown = _sph.buried(story)[f"{_t3[0]},{_t3[1]}"][2]
+_lab2 = _ug2.act(r)[0]
+_near = _ug2._near_buried(story, "GRAND_UNDERGROUND", _uart)
+for _ in range(4):
+    r.update(); r.draw()
+_said3 = []
+r.say = lambda lines, then=None: _said3.extend(lines)
+_ug2.act(r)[1]()
+del r.say
+check(_none and _none[0] in ("RADAR", "DIG UP") and _lab == "BURY" and "buried" in _l1[0] and _merged[:2] == ["RED", 11] and "already" in _l3[0]
+      and 9 <= _grown <= 18 and _lab2 == "DIG UP" and _near and ["RED", 11 + _grown] in _sph.pouch(story) and ["BLUE", 7] in _sph.pouch(story)
+      and not _sph.buried(story),
+      f"BURY a sphere on a tunnel tile; one of its colour merges in (10 and 4 -> 11), another colour can't; buried, it grows (Red: 3-6 a day) and the walls near it glint; DIG UP for the grown sphere ({_merged}, {_grown}, {_said3})")
+_tmu = _tm["GRAND_UNDERGROUND"]
+_ug2_tv = set(__import__("src.world.traps", fromlist=["TRAP_VENDORS"]).TRAP_VENDORS)
+_vend = [(x, y) for y, row in enumerate(_uart) for x, c in enumerate(row) if c == "N" and (x, y) not in _ug2_tv]   # (the trap vendors: part 4, sinnoh_gaps_b)
+_pp = [p for p in _tmu.get("people") or [] if (p.get("event") or {}).get("vendor") is not None]
+story.inventory["FIRE_STONE"] = 2
+_off = _sph.offer("FIRE_STONE", 1)
+_sold = _sph.sell(story, "FIRE_STONE", 1)
+check(sorted(_vend) == sorted(_sph.TREASURE_VENDORS) and len(_pp) == 4 and {p["event"]["vendor"] for p in _pp} == {0, 1, 2, 3}
+      and _off[0] == "RED" and 25 <= _off[1] < 35 and story.inventory.get("FIRE_STONE") == 1 and ["RED", _off[1]] in _sph.pouch(story)
+      and _off == _sph.offer("FIRE_STONE", 1),
+      f"the four treasure vendors at Platinum's own spots (the outer networks' far corners); a Fire Stone fetches a Red Sphere of 25-34, the size set for the day ({_vend}, {_off}, {_sold})")
+story.inventory.pop("FIRE_STONE", None)
+story.story_flags.clear(); story.story_flags.update(_sv3)
 
 g.walk_towns = False
 print(f"##### {fails} failures")

@@ -106,6 +106,10 @@ def area_weather(game, area_key, date=None):
     told = story_weather(game, area_key)
     if told:
         return told["weather"]
+    if area.get("weather_floors"):   # (weather on some floors of a route map only, {"floor": weather}: Mt. Coronet's two snowy
+        spot = getattr(game, "weather_spot", None)   #  mountainsides, Platinum's D05R0104/0105 - Sinnoh 12-14; the map
+        w = str((area["weather_floors"] or {}).get(str(spot[1]), "") if spot and spot[0] == area_key else "").upper()   # leaves your
+        return w if w in WEATHERS else None                                                                # floor in weather_spot)
     crisis = _hoenn_crisis(game, area_key, area)
     if crisis:
         return crisis

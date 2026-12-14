@@ -81,7 +81,7 @@ BANDS = {
     ("p2", "DEEP_COLOSSEUM"): (68, 68, 50, 50),
     ("p2", None): (30, 78, 33, 48),
     ("eagun", None): (62, 72, 48, 50),               # after Greevil, before the League
-    ("ag", None): (60, 85, 45, 55),                  # Colosseum's after-game, open in Part 2 (Jordan: about Lv 45-55)
+    ("ag", None): (60, 85, 48, 55),                  # Colosseum's after-game, open after Greevil (Jordan 12-14: steady climb; was Part 2 at 45-55)
     ("post", None): (66, 78, 58, 63),                # after the League
 }
 AG_FLAGS = ("col_fein_due", "col_post_kid", "col_cail_post", "col_gurks_post", "col_post_nett2")

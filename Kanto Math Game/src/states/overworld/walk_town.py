@@ -340,6 +340,10 @@ class WalkTownState(TownWalkUps, CityState):
         wade = {tuple(t) for t in m.get("wade", [])}   # and Mikan Gyms' pools too); "surf": false walks it. "wade": water tiles walked anyway, Tangelo's to Lapras)
         self.rows = ["".join("D" if (x, y) in doors else "$" if c == "$" else "/" if c == "/" and m.get("rock_climb") else "o" if c in deep and (x, y) not in wade else "2" if c == "2" else ("." if c in art.OPEN and (not m.get("walk_on") or c in m["walk_on"]) else "#") for x, c in enumerate(row))
                      for y, row in enumerate(grid)]
+        _soil = {(int(t[0]), int(t[1])) for t in (m.get("berry_soil") or [])}
+        if _soil:   # (a town's soft soil: plain ground in the flat picture, the soil and its plant drawn over it - _draw_town_soil;
+            grid = ["".join("." if (x, y) in _soil else c for x, c in enumerate(row)) for y, row in enumerate(grid)]   # still in
+            self.grid = grid                                                                                       # the way: rows)
         self.locked = dict(m.get("locked", {}))  # (a shut door's own words: the Radio Tower with no power)
         # a warp pad (tile 1 with the map's "links" {"x,y": [floor, x, y]}, as on the routes): step on it and you stand on its far pad
         self.links = {tuple(int(v) for v in k.split(",")): (to[1], to[2]) for k, to in (m.get("links") or {}).items()}
@@ -746,6 +750,38 @@ class WalkTownState(TownWalkUps, CityState):
             return False
         x, y = self.player
         return not (0 <= y < self.h and 0 <= x < self.w and self.rows[y][x] == "o")
+
+    def _town_soil_imgs(self):
+        """[((x, y), soil picture or None, plant picture or None)] for this town's soft soil (outdoors only): the routes' pictures
+        (dungeon._berry_img - dry or damp soil, the plant at its stage)."""
+        if getattr(self, "room", None) or not getattr(self, "town_map", None) or not self.town_map.get("berry_soil"):
+            return []
+        from src.world import berries
+        story, out = self.game.story_manager, []
+        for x, y, first in self.town_map["berry_soil"]:
+            rec = berries.record(story, self.area_key, (int(x), int(y)), first)
+            _soil, plant = dn.DungeonState._berry_img(self, rec, berries.stage(rec))
+            if _soil is None:   # (dry: the routes' maps draw their own, a town's flat picture doesn't)
+                cache = self.__dict__.setdefault("_berry_imgs", {})
+                if "_dry" not in cache:
+                    try:
+                        cache["_dry"] = pygame.image.load(os.path.join(self.game.assets.assets_dir, "graphics", "dungeon", "berries", "_dry.png")).convert_alpha()
+                    except (pygame.error, FileNotFoundError):
+                        cache["_dry"] = None
+                _soil = cache["_dry"]
+            out.append(((int(x), int(y)), _soil, plant))
+        return out
+
+    def _draw_town_soil(self, screen, at):
+        """The flat view's soft soil: the soil (dry, or damp once watered) and the plant at its stage, as on the routes."""
+        for t, soil, plant in self._town_soil_imgs():
+            r = at(t)
+            if soil is not None:
+                screen.blit(pygame.transform.scale(soil, (r.w, r.h)), r)
+            if plant is not None:
+                k = r.w / plant.get_width()
+                p2 = pygame.transform.scale(plant, (r.w, int(plant.get_height() * k)))
+                screen.blit(p2, p2.get_rect(midbottom=(r.centerx, r.bottom - 2)))
 
     def _town_soil(self, t):
         """A town's own soft soil (town map "berry_soil" [[x, y, first Berry]...], outdoors only; Platinum's patches in
@@ -1377,7 +1413,7 @@ class WalkTownState(TownWalkUps, CityState):
                 return self.flash("The gate won't turn that way.", 80)
         if self._game_machine(to):   # (a Game Corner's machines: walk up to one and play, 11-22; before the level edge, the
             self.walk_goal = None      #  machine's top stands higher than the floor)
-            return self._play_machine()
+            return self._play_machine(to)
         if self._level_edge(tuple(self.player), tuple(to)):   # (a drop between two levels: no stepping off it, as in Black 2)
             self.walk_goal = None
             return
@@ -1528,6 +1564,8 @@ class WalkTownState(TownWalkUps, CityState):
         _worn = _meals.on_step(self.game)
         if _worn:
             self.flash(_worn, 150)
+        from src.world import pokewalker as _pw   # (a Pokemon on a Pokewalker Stroll walks with you, 12-14)
+        _pw.on_step(self.game)
         from src.world import funfest as _ff
         _ffl = _ff.on_town_step(self)   # (a Funfest Mission's timer runs out in town too, 12-13)
         if _ffl:
@@ -1674,13 +1712,13 @@ class WalkTownState(TownWalkUps, CityState):
             down += 1
         return up + down + 1 >= 3
 
-    def _play_machine(self):
+    def _play_machine(self, tile=None):
         """A Game Corner machine: Voltorb Flip, HeartGold and SoulSilver's game (Celadon's walk-in floor has its slots;
         Veilstone's are Platinum's Clefairy slots: game_corner.MACHINES)."""
         if self.game.story_manager.inventory.get("COIN_CASE", 0) <= 0:
             return self.show_message(["The machine needs coins. You'll want a Coin Case to hold them."])
         from src.states.game_corner import machine_state
-        self.game.change_state(machine_state(self.game, self))
+        self.game.change_state(machine_state(self.game, self, tile=tile))   # (the tile: Mauville's roulette tables, 12-14)
 
     def _read_plain(self, spot):
         from src.states.overworld.common import _fill_names
@@ -2742,6 +2780,12 @@ class WalkTownState(TownWalkUps, CityState):
         if not self._live():   # (12-10: a story night on the flat map - src/world/night_tint.py; the live view tints in 3D)
             from src.world import night_tint
             night_tint.overlay(screen, view, night_tint.of_state(self))
+        _sc = getattr(self, "scenes", None)
+        if _sc is not None and getattr(_sc, "fade_left", 0) > 0 and _sc.fade_n:   # (a scene's fade: to black and back, G10)
+            half = _sc.fade_n / 2.0
+            _dark = pygame.Surface(view.size)
+            _dark.set_alpha(int(255 * max(0.0, 1.0 - abs(_sc.fade_left - half) / half)))
+            screen.blit(_dark, view.topleft)
         dn.draw_frame(screen, view)
         self._draw_hud(screen, fonts)
         from src.world import funfest as _ff
@@ -2787,6 +2831,7 @@ class WalkTownState(TownWalkUps, CityState):
 
         if getattr(self, "thin_ice", None):
             self._draw_ice(screen, at)
+        self._draw_town_soil(screen, at)
         if getattr(self, "gardens", None):
             from src.world import number_garden as _garden
             _garden.draw(self, screen, at, fonts)
@@ -2901,6 +2946,10 @@ class WalkTownState(TownWalkUps, CityState):
                 if _shadow is not None:
                     screen.blit(_shadow, _shadow.get_rect(center=(r.centerx, r.bottom - 3)))
                 screen.blit(img, img.get_rect(midbottom=(r.centerx, r.bottom - 2)))
+            if a["m"].emote > 0:   # (a scene's "!": ORAS's surprised people, G10)
+                emotes.append((r.centerx - 4, r.y - 34))
+        if getattr(getattr(self, "scenes", None), "you_emote", 0) > 0:   # (your own "!" in a scene)
+            emotes.append((pr.centerx - 4, pr.y - 34))
         for ex, ey in emotes:
             theme.shadow_text(screen, "!", fonts["label"], ex, ey, color=(230, 60, 50))
         if getattr(self, "_ride", None):
@@ -3255,6 +3304,11 @@ class WalkTownState(TownWalkUps, CityState):
                 mfx, mfy = mfx + pose[0], mfy + pose[1]
         put(me, mfx, mfy)
         __import__("src.world.scenery", fromlist=["live_sprites"]).live_sprites(self, sprites, h, sc, cam)   # (leaves flying up from the grass, 12-14)
+        for (_bx, _by), _soil_img, _plant in self._town_soil_imgs():   # (a town's Berry plants on Platinum's own soil)
+            if _plant is not None:   # (its height: the open ground beside it - a patch is in the way, so it has no road height of its own)
+                _nb = next(((a, b) for a, b in ((_bx, _by + 1), (_bx, _by - 1), (_bx - 1, _by), (_bx + 1, _by))
+                            if 0 <= b < self.h and 0 <= a < self.w and self.rows[b][a] != "#"), (_bx, _by))
+                sprites.append((_plant, (_bx + 0.5, h(*_nb), sc.wz(_bx, _by) + 0.5), dn.live_height(_plant, LIVE_SPRITE)))
         if lead and self.partner != self.player:
             k = 1 - self.anim / STEP if self.anim > 0 else 1
             if getattr(self, "_air", None):   # (in the air on Paldea's ride)
@@ -3375,6 +3429,7 @@ class WalkTownState(TownWalkUps, CityState):
     def _draw_tags(self, screen, view, fonts, at, people, centre):
         """Over the map: the buildings' names, the ways out, who people are, gates, the dark, the weather, the guide (at(tile):
         where a tile is on screen: the flat picture's, or the live camera's)."""
+        _quiet = getattr(self, "no_tags", False)   # (drawn as a flashback's backdrop, story_scene: no tags or marker over the memory)
         # the buildings' names over their doors, who the people are, where the ways out go
         _named = []   # (a building with several door tiles, the Dept. Store's two: its name once)
         for spot, kind in sorted(self.doors.items()):
@@ -3387,7 +3442,7 @@ class WalkTownState(TownWalkUps, CityState):
                      or next((o.get("text", "") for o in self.area_data.get("explore_options", [])   #  for a kind: Galar's stadiums, 12-06)
                              if o.get("door") == kind and o.get("action") not in (None, "EVENT")), "").upper())
             if label:   # (a landmark or a place the story names; a plain house or room has no tag)
-                self._pill(screen, label, at(spot).centerx, at(spot).y - 6, fonts)
+                _quiet or self._pill(screen, label, at(spot).centerx, at(spot).y - 6, fonts)
         ways = {}
         for spot, target in self.exits.items():
             ways.setdefault(target, []).append(spot)
@@ -3397,20 +3452,20 @@ class WalkTownState(TownWalkUps, CityState):
             name = (self.game.loader.area_data.get("STORY_PROGRESSION", {}).get(target) or {}).get("route_name") or target
             if str(target).startswith(("OUT:", "ROOM:")):  # (a room's mat or stairs: no place of their own to name, no tag)
                 continue
-            self._pill(screen, str(name).upper(), at(t).centerx, at(t).centery + 10, fonts)
+            _quiet or self._pill(screen, str(name).upper(), at(t).centerx, at(t).centery + 10, fonts)
         from src.states.overworld.common import _fill_names
         taken = []  # (name tags that would sit on top of one another: the one with something to do is shown: a row of clerks)
         for spot, opt in sorted(people.items(), key=lambda kv: (kv[1].get("action") == "EVENT" and not (kv[1].get("event") or {}).get("battle"), kv[0])):
             if not important_person(opt):   # (townsfolk who only chat: no tag)
                 continue
-            self._pill(screen, _fill_names(self.game, opt.get("who") or opt.get("text", "")).upper()[:28], at(spot).centerx,  # ("who": the person, when the option says what they offer)
+            _quiet or self._pill(screen, _fill_names(self.game, opt.get("who") or opt.get("text", "")).upper()[:28], at(spot).centerx,  # ("who": the person, when the option says what they offer)
                        at(spot).y - 34, fonts, taken)
         if getattr(self, "turnstiles", None):
             self._draw_gates(screen, *self._origin())
         if getattr(self, "dark", None):
             self._draw_dark(screen, view, centre, at)
         self._draw_story_weather(screen, view)   # (outdoors the weather; in a room only its own look - G5's fog)
-        if not self._busy():
+        if not self._busy() and not _quiet:
             self._draw_guide(screen, at)
 
     @staticmethod

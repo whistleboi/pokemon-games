@@ -244,11 +244,11 @@ class MusicManager:
         except Exception:
             pick = None
         if not pick:
-            try:
-                tod = {"night": "NIGHT", "eve": "EVE"}.get(self.game.assets.time_of_day(), "DAY")
+            try:   # (the game's clock, src/world/game_clock.py: a region's MORNING / LATE_NIGHT / EVENING keys first)
+                from src.world import game_clock
+                pick = game_clock.music_pick(name, self.game.assets.time_of_day())
             except Exception:
-                tod = "DAY"
-            pick = name.get(tod) or (name.get("DAY") if tod == "EVE" else None)
+                pick = name.get("DAY")
         return pick or next(iter(name.values()), None)
 
     def kanto_track(self, kind, region):

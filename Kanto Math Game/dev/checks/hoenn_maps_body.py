@@ -373,14 +373,11 @@ STEP_WAIT = 12
 _saved = dict(story.story_flags)
 
 # Route 101: Birch chased by a Poochyena; after the battle he walks up and you go to the lab
-for k in ("received_starter_hoenn", "hoenn_birch_rescued", "hoenn_birch_walked_up", "hoenn_birch_thanked"):
+for k in ("received_starter_hoenn", "hoenn_birch_rescued", "hoenn_birch_walked_up", "hoenn_birch_thanked", "hoenn_birch_chased"):
     story.story_flags.pop(k, None)
 _team = list(story.player_team); story.player_team = []
 story.current_area_key, story.last_area_key = "HOENN_ROUTE_101", "LITTLEROOT_TOWN"
 p = PlayState(g); g.states["play"] = p; g.change_state(p); frames(2)   # (not tapped through: the opening's lines are still up)
-_bars = {t: b.get("look") for t, b in getattr(p, "_bars", {}).items()}
-check(_bars.get((9, 13)) == "sheet:em_64.png" and _bars.get((10, 13)) == "mon:261" and _bars.get((7, 14)) == "ow:em:bag",
-      f"Route 101: Birch, the Poochyena and his bag stand where Emerald has them {_bars}")
 
 
 def adv(n, stop):
@@ -394,7 +391,10 @@ def adv(n, stop):
     return False
 
 
-_s1 = adv(400, lambda s: isinstance(s, _SSS))
+_s1 = adv(3000, lambda s: isinstance(s, _SSS))   # (ORAS's chase round the grass first: G11 part 1, hoenn_scenes)
+_bars = {t: b.get("look") for t, b in getattr(p, "_bars", {}).items()}
+check(_bars.get((9, 13)) == "sheet:em_64.png" and _bars.get((10, 13)) == "mon:261" and _bars.get((7, 14)) == "ow:em:bag",
+      f"Route 101: after the chase, Birch, the Poochyena and his bag stand where Emerald has them {_bars}")
 if _s1:
     g.current_state.load_starters(); g.current_state.selected_idx = 0; g.current_state.complete_selection()
 _s2 = adv(400, lambda s: "Battle" in type(s).__name__)
@@ -880,7 +880,7 @@ from src.world import ash as _ash113
 check("glass" in _tm2["HOENN_ROUTE_113"]["buildings"].values() and (_r113.get("event") or {}).get("world") == "ash" and len(_ash113.PRICES) == 5,
       "Route 113: the Glass Workshop blows the five flutes for ash (G5: the Soot Sack, src/world/ash.py)")
 from src.states.berry_patch import blocks_from as _blocks
-check(_blocks(["SPELON_BERRY", "PECHA_BERRY"]) == {"RED_POKEBLOCK": 2, "PINK_POKEBLOCK": 1}, "Pokeblock Kit: a Spelon makes two red Pokeblocks, a Pecha one pink")
+check(sum(v for k, v in _blocks(["SPELON_BERRY", "PECHA_BERRY"]).items() if k.startswith("PINK_POKEBLOCK")) == 2, "Pokeblock Kit (ORAS): Spelon and Pecha, both pink Berries, make two pink Pokeblocks")
 story.inventory.clear(); story.inventory.update(_inv0)
 if _saved_bp is not None:
     story.story_flags["berry_patches"] = _saved_bp
@@ -1237,7 +1237,7 @@ check(any("memories" in x for x in said) and any(story.player_team[0].display_na
       f"Lilycove: the Memory Girl outside the Center reads your first Pokemon's memories ({said[:2]})")
 _lin = _tm2["LILYCOVE_CITY"].get("inside", {})
 _nod = sorted("%d,%d" % t for t in st.doors if "%d,%d" % t not in _lin)
-_inroom = {q.get("text") if isinstance(q, dict) else q for r in _tm2["LILYCOVE_CITY"]["rooms"].values() for q in r.get("people", [])}
+_inroom = {q.get("text") if isinstance(q, dict) else q for r in _tm2["LILYCOVE_CITY"]["rooms"].values() for q0 in r.get("people", []) for q in (q0 if isinstance(q0, list) else [q0])}
 _kept = all(o.get("text") in _inroom or "door:" + k in _inroom for t, k in st.doors.items() if "%d,%d" % t in _lin for o in st._door_options(k))
 check(not _nod and _kept, f"Lilycove: every door leads inside, and whoever ran its menu is in there (nurse, Contest counter, harbour sailor) ({_nod})")
 st.player, st.anim = (36, 7), 0
@@ -1397,7 +1397,7 @@ check(story.inventory.get("FIRE_STONE") == 1 and story.inventory.get("RED_SHARD"
 st = open_map("MOSSDEEP_CITY", "HOENN_ROUTE_124")
 st.scenes.entered = True
 _m = _tm13["MOSSDEEP_CITY"]
-_inroom = {q.get("text") if isinstance(q, dict) else q for r in _m["rooms"].values() for q in r.get("people", [])}
+_inroom = {q.get("text") if isinstance(q, dict) else q for r in _m["rooms"].values() for q0 in r.get("people", []) for q in (q0 if isinstance(q0, list) else [q0])}
 _nod = sorted(k for k, v in st.doors.items() if "%d,%d" % k not in (_m.get("inside") or {}) and v != "gym")
 check(not _nod and {"Heal", "Shop", "Steven's House"} <= _inroom,
       f"Mossdeep: every door but the Gym's leads inside; the nurse, the clerk and Steven's note are in there ({_nod})")
@@ -2734,7 +2734,7 @@ check(not _fr.brain_next(g, "tower"), "the second challenge: 9 wins is not yet t
 story.story_flags["frontier_tower_wins"] = 10
 _t = _fr.next_trainer(g, "tower")
 check(_t["team"] == [243, 381, 143] and _t["is_boss_battle"], f"10 wins: Anabel's Gold team ({_t['team']})")
-# ---- the Battle Maison (11-14, Jordan: in Emerald's Battle Tent at the Frontier, run like ORAS's Maison, 5 then 10 wins)
+# ---- the Battle Maison (11-14, Jordan: in Emerald's Battle Tent at the Frontier, run like ORAS's Maison; G6 12-14: every format)
 _bfm = _tm2["HOENN_BATTLE_FRONTIER"] if "_tm2" in globals() else json.load(open("assets/data/town_maps.json", encoding="utf-8"))["HOENN_BATTLE_FRONTIER"]
 check(_bfm["inside"].get("79,52") == "maison" and {"maison", "maison_hall", "maison_battle"} <= set(_bfm["rooms"])
       and _bfm["roofs"]["_picture"]["f"] == "em_ground/26_104_maison.png",
@@ -2751,19 +2751,64 @@ if {"maison", "maison_hall", "maison_battle"} <= set(_mi):
     while len(st.run.floors) <= _mi["maison"]:
         st.run.enter_floor(len(st.run.floors))
     st.run.enter_floor(_mi["maison"]); frames(1)
-    story.story_flags["frontier_maison_wins"] = 0
-    _figs, _b = _streak_battle("maison")
-    check(_figs and _b is not None and getattr(_b, "frontier", None) == "maison", f"the Maison attendant starts a streak ({_b and _b.trainer_name})")
+    # (G6, 12-14: ORAS's five formats - Kalos's Maison code as Hoenn's own streaks, "hmaison...", X's rules: 20 to the Chatelaine)
+    def _maison_battle(key, value, pick=None):
+        """Talk to the lobby's counter for this format (its figure on the map), through the words and lists: its battle."""
+        st_ = g.current_state
+        figs = [m for m in st_.run.floor.movers if getattr(m, "kind", "") == "figure" and ((m.payload or {}).get("event") or {}).get(key) == value]
+        if not figs:
+            return None, None
+        st_._get_route_callback(figs[0].payload)()
+        for _ in range(400):
+            cur = g.current_state
+            if isinstance(cur, _TIS):
+                return figs, cur.next_state
+            if type(cur).__name__ in ("DoubleBattleState", "TagBattleState", "TripleBattleState", "RotationBattleState", "TrainerBattleState"):
+                return figs, cur
+            if type(cur).__name__ == "PickListState":
+                vals = [v for _l, v in cur.choices]
+                cur.pick(pick if pick in vals else vals[0]); continue
+            tap(cur); frames(1)
+        return figs, None
+    story.story_flags["frontier_hmaison_wins"] = 0
+    _figs, _b = _maison_battle("maison", "hmaison")
+    _lv = [p.level for p in _b.opponent_team] if _b else None
+    check(_figs and _b is not None and getattr(_b, "frontier", None) == "hmaison" and _lv and set(_lv) == {50},
+          f"the Maison attendant starts a streak of Single Battles, everyone at Lv 50 ({_b and _b.trainer_name} {_lv})")
     if _b:
         _end(_b, True)
-    story.story_flags["frontier_maison_wins"] = 5
-    _figs, _b = _streak_battle("maison")
-    _nita = (_b.trainer_name, [p.id for p in _b.opponent_team]) if _b else None
+    story.story_flags["frontier_hmaison_wins"] = 19
+    _figs, _b = _maison_battle("maison", "hmaison")
+    _nita = (_b.trainer_name, sorted(p.id for p in _b.opponent_team)) if _b else None
     if _b:
         _end(_b, True)
-    check(_nita == ("Chatelaine Nita", [36, 282, 350]) and story.story_flags.get("frontier_maison_silver") and _fr.goal(g, "maison") == 10
-          and "maison" not in _fr.FRONTIER_SEVEN,
-          f"5 wins: Chatelaine Nita; beaten, the next run is 10 wins; the Maison isn't one of the seven Symbols ({_nita})")
+    check(_nita == ("Chatelaine Nita", [40, 326, 432]) and story.story_flags.get("frontier_hmaison_silver") and _fr.goal(g, "hmaison") == 20
+          and "hmaison" not in _fr.FRONTIER_SEVEN and not story.story_flags.get("frontier_kmaison_silver"),
+          f"the 20th: Chatelaine Nita (ORAS's team = X's); beaten, Super opens - a streak of Hoenn's own, not Kalos's ({_nita})")
+    _keep = list(story.player_team)
+    _one = next(p for p in story.player_team if p)
+    story.player_team = [_one] + [Pokemon(g.loader.fetch_specific(s), g.assets) for s in (258, 252, 255, 263, 280)]   # (six: the Triple counter wants three at least, as ORAS)
+    _kinds = {}
+    for _k, _v, _cls in (("maison", "hmaison2", "Double"), ("maison", "hmaison3", "Triple"), ("maison", "hmaison4", "Rotation")):
+        _figs, _b = _maison_battle(_k, _v, pick=_v)
+        _kinds[_v] = (type(_b).__name__ if _b else None, len(_b.opponent_team) if _b else 0)
+        if _b:
+            _end(_b, True)
+    check(_kinds.get("hmaison2", ("",))[0] and "Double" in _kinds["hmaison2"][0] and _kinds["hmaison3"][1] == 6 and "Triple" in _kinds["hmaison3"][0]
+          and _kinds["hmaison4"][1] == 4 and "Rotation" in _kinds["hmaison4"][0],
+          f"the Double, Triple and Rotation counters: their own battles (six a side in a Triple, four in a Rotation) ({_kinds})")
+    from src.world import kalos_story as _ks6
+    story.player_team = story.player_team[:2]   # (Multi Battles: exactly two of yours)
+    story.story_flags["hoenn_version"] = "OMEGA_RUBY"
+    _parts = list(_ks6.maison_partners(g, "hmaison_multi"))
+    _figs, _b = _maison_battle("maison_multi", "hmaison_multi", pick="Wally")
+    _ally = getattr(_b, "partner_info", None) or (getattr(_b, "battle_options", None) or {}).get("partner") if _b else None
+    if _b:
+        _end(_b, True)
+    story.player_team = _keep
+    check(len(_parts) == 4 and {"Wally", "Maxie", "Steven"} <= set(_parts) and _b is not None and getattr(_b, "frontier", None) == "hmaison_multi"
+          and story.story_flags.get("xy_maison_partner") == "Wally",
+          f"the Multi counter: ORAS's partners - your rival, Wally, Maxie (Omega Ruby), Steven - two Pokemon each ({_parts})")
 # ---- the Battle Resort's content, now at the Frontier (11-14, Jordan: "move oras content into the frontier ... then wally could be there")
 _spF = g.loader.area_data["STORY_PROGRESSION"]
 check("HOENN_BATTLE_RESORT" not in _spF and not any(o.get("target_area") == "HOENN_BATTLE_RESORT" for o in _spF["EVER_GRANDE_CITY"].get("travel_options", [])),
@@ -2797,6 +2842,7 @@ for _f in _fr.BRAINS:
     story.story_flags[f"frontier_{_f}_silver"] = True
 story.story_flags.pop("frontier_pike_silver")
 story.story_flags["frontier_pike_wins"] = 5
+story.story_flags["frontier_pike_room"] = 6; story.story_flags["frontier_pike_pending"] = "brain"   # (G8b: Lucy waits in the last room)
 check(_fr.after_battle(g, "pike", True) and story.story_flags.get("hoenn_battle_frontier_cleared"),
       "all seven Silver Symbols: the Battle Frontier mission is done")
 story.story_flags.clear(); story.story_flags.update(_saved_bf)

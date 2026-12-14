@@ -34,6 +34,36 @@ POKEBLOCKS = {
     "RED_POKEBLOCK": "COOL", "BLUE_POKEBLOCK": "BEAUTY", "PINK_POKEBLOCK": "CUTE",
     "GREEN_POKEBLOCK": "SMART", "YELLOW_POKEBLOCK": "TOUGH",
 }
+# Omega Ruby / Alpha Sapphire (Hoenn G9 part 4, 12-14; Bulbapedia "Pokeblock"): each colour has a "+" block, and Rainbow
+# blocks raise all five conditions. They're only made (the Kit, the Blender), never sold; POKEBLOCKS stays the five sold.
+PLUS_BLOCKS = {k + "_PLUS": v for k, v in POKEBLOCKS.items()}
+RAINBOW_BLOCKS = {"RAINBOW_POKEBLOCK": "ALL", "RAINBOW_POKEBLOCK_PLUS": "ALL"}
+ALL_POKEBLOCKS = dict(POKEBLOCKS, **PLUS_BLOCKS, **RAINBOW_BLOCKS)
+ORAS_GAIN, ORAS_GAIN_PLUS = 8, 16
+ORAS_FALLOFF = ((1024, 2), (768, 3), (512, 4), (256, 6))   # (conditions adding up to at least this: a plain block gives this)
+
+
+def block_conditions(block):
+    c = ALL_POKEBLOCKS.get(block)
+    return list(CATEGORIES) if c == "ALL" else ([c] if c else [])
+
+
+def oras_gain(pokemon, block):
+    """How much one block raises each of its conditions (ORAS: no sheen; "+" always 16; a plain one less as the
+    conditions add up)."""
+    if str(block).endswith("_PLUS"):
+        return ORAS_GAIN_PLUS
+    total = sum(int(v) for v in (getattr(pokemon, "condition", None) or {}).values())
+    return next((g for at, g in ORAS_FALLOFF if total >= at), ORAS_GAIN)
+
+
+def can_eat(pokemon, block, oras=False):
+    cond = getattr(pokemon, "condition", None) or {}
+    if not (oras or block not in POKEBLOCKS) and getattr(pokemon, "sheen", 0) >= MAX_SHEEN:
+        return False
+    return any(int(cond.get(c, 0)) < MAX_CONDITION for c in block_conditions(block))
+
+
 POKEBLOCK_PRICE = 300
 POKEBLOCK_GAIN = 20
 POKEBLOCK_SHEEN = 12
@@ -75,16 +105,32 @@ SPECIAL_RIBBONS = {"GORGEOUS": "Gorgeous Ribbon", "ROYAL": "Royal Ribbon", "GORG
 def ribbon_label(ribbon):
     if str(ribbon) in SPECIAL_RIBBONS:
         return SPECIAL_RIBBONS[str(ribbon)]
+    if str(ribbon).startswith("SC_"):   # (Sinnoh's Super Contest ribbons, G8: src/world/super_contest.py)
+        from src.world.super_contest import ribbon_name
+        _, category, rank = str(ribbon).split("_", 2)
+        return ribbon_name(category, rank)
     if "_" not in str(ribbon):
         return f"{str(ribbon).title()} Ribbon"
     category, rank = ribbon.split("_", 1)
     return f"{category.title()} {rank.title()} Rank Ribbon"
 
 
-def feed_pokeblock(pokemon, block):
-    """Feed one Pokeblock. Returns (ate, messages)."""
-    stat = POKEBLOCKS[block]
+def feed_pokeblock(pokemon, block, oras=False):
+    """Feed one Pokeblock. Returns (ate, messages). oras: Hoenn's rules (Omega Ruby / Alpha Sapphire), and always for
+    the "+" and Rainbow blocks, which only those games have."""
     name = pokemon.display_name.upper()
+    if oras or block not in POKEBLOCKS:
+        targets = [c for c in block_conditions(block) if pokemon.condition.get(c, 0) < MAX_CONDITION]
+        if not targets:
+            return False, [f"{name}'s condition can't go any higher."]
+        gain = oras_gain(pokemon, block)
+        lines = [f"{name} ate the Pokeblock!"]
+        for c in targets:
+            pokemon.condition[c] = min(MAX_CONDITION, pokemon.condition.get(c, 0) + gain)
+        lines.append(f"{name}'s {targets[0].title()} rose to {pokemon.condition[targets[0]]}!" if len(targets) == 1
+                     else f"All of {name}'s conditions rose by {gain}!")
+        return True, lines
+    stat = POKEBLOCKS[block]
     if pokemon.sheen >= MAX_SHEEN:
         return False, [f"{name} is full of Pokeblocks and won't eat any more."]
     if pokemon.condition[stat] >= MAX_CONDITION:

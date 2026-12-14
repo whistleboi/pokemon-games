@@ -1161,6 +1161,7 @@ EVENTS = {
     # ("dragon_elder", the old menu button's Elder, left 11-19: the Dragon Shrine's walked Elder took over in Johto N13)
     # Celebi's time trip (HGSS; Jordan 12-13): the shrine, Route 22 three years ago, Tohjo Falls' hidden room - src/world/celebi_trip.py
     "celebi_trip_go": {"world": "celebi_trip", "step": "go"},
+    "spiky_pichu_join": {"world": "spiky_pichu"},   # (12-14: the Spiky-eared Pichu at Ilex's shrine - src/world/spiky_pichu.py)
     "celebi_trip_falls": {"world": "celebi_trip", "step": "falls"},
     "celebi_trip_giovanni": {"world": "celebi_trip", "step": "giovanni"},
 
@@ -1211,6 +1212,11 @@ EVENTS = {
         "after": ["Wally: Thank you, {player_name}! Ralts and I are going to be best friends.",
                   "Norman: Well done, both of you. {player_name}, I'm a Gym Leader. Earn four badges, then challenge me!",
                   "Norman: Start with Roxanne in Rustboro City. Go through Route 104 and Petalburg Woods."]},
+    # (the walked town's way, as ORAS plays it: the same talk, then off to Route 102's west grass, where the lesson's
+    #  scene plays - G11; town_maps HOENN_ROUTE_102 scene "oras" [24, 6] - and its end brings you both back to the Gym.
+    #  norman_wally above, the catching screen straight away, is the menu town's)
+    #  The talk is the town scene's own lines (said before you go: a trip's words wait till the map is free).
+    "norman_wally_walk": {"travel": "HOENN_ROUTE_102", "land_floor": [0, 1, 8], "flag": "hoenn_wally_lesson"},
     "norman_petalburg": {"lines": ["Norman: Earn four badges, then come back and challenge me!",
                                    "Norman: Wally moved to Verdanturf with his Ralts. He's training hard, I hear."]},
     "wally_mauville": {
@@ -2051,12 +2057,23 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
         "tera_choice": {"906": [None, None, None, None, None, "WATER"], "909": [None, None, None, None, None, "GRASS"], "912": [None, None, None, None, None, "FIRE"]},
         "is_boss_battle": True, "rewards": {"balls": 10},
         "dialogue": {"player_won": ["Nemona: That was... the best battle of my whole life. You're amazing!",
-                                    "Nemona: We're real rivals now. Let's head back to the dorms - I'm wiped out!"],
+                                    "Nemona: We're real rivals now. Let's head back to the Academy - I'm wiped out!"],
                      "player_lost": ["Nemona: Ha! But that was close. Rematch - right now? Heal up first!"]}}},
+    # (F12 12-14, as in Scarlet - IGN's Victory Road and Starfall Street ends: back to your dorm room after Nemona's battle,
+    #  and after Team Star's bosses are reunited, where the Director's call comes)
+    "paldea_nemona_dorm": {"flag": "pd_nemona_dorm", "heal": True,
+                           "lines": ["(You and Nemona walk back up to the Academy together, talking about every turn of the battle...)",
+                                     "(Back in your dorm room, you flop onto the bed. Victory Road is done - you're a Champion!)"],
+                           "travel": "PALDEA_ACADEMY", "land": ["dorm", 5, 6]},
+    "paldea_star_dorm": {"flag": "pd_star_dorm", "also_flags": ["pd_star_gather"], "heal": True,   # (the gather scene's own flag: the
+                         #  travel leaves the schoolyard before that scene can set it)
+                         "lines": ["(Back in your dorm room. Team Star are together again - you can still hear them laughing outside.)",
+                                   "(Ding-dong! \"Would {player_name} please come to the Director's Office? Thank you.\")"],
+                         "travel": "PALDEA_ACADEMY", "land": ["dorm", 5, 6]},
     "paldea_arven_lab": {"flag": "path_of_legends_complete", "heal": True,   # (the lighthouse lab: his parent's message, then the battle)
                          "lines": ["Arven: Thanks for coming. This lighthouse was my hideout when I was little."],
                          "scene": "flashback", "title": "Memories... Arven",   # (F12 12-13: his memory, then the battle)
-                         "cast": ["sheet:pd_arven.png", "icon:942"],   # (Maschiff's party icon: followers/942.png is another Pokemon)
+                         "cast": ["sheet:pd_arven.png", "mon:942"],   # (Maschiff: its following sheet, facing you)
                          "beats": [[-1, "The lab under the lighthouse, years ago. A boy and a puppy, and a screen that never switched off."],
                                    [0, "Arven: Mum's busy again. ...It's fine. You're here, right, Maschiff?"],
                                    [1, "(Maschiff barked and pressed against his leg.)"],
@@ -2069,35 +2086,47 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
         "dialogue": {"player_won": ["Arven: Ha... we lost, buddy. But we fought like ourselves again.",
                                     "Arven: Here - one of my special sandwiches. You've earned it. Thanks, for real."],
                      "player_lost": ["Arven: We did it, Mabosstiff! ...Come back anytime for another round."]}}},
-    "paldea_clavell": {"flag": "pd_clive", "heal": True,   # (Clive at the Academy's doors: Clavell, saying he's Cassiopeia)
-                       "lines": ["Clive: Hold it right there! ...Ahem. The game is up.",
-                                 "(He pulls off the wig and glasses - it's Director Clavell!)",
-                                 "Clavell: Yes, I've been watching you as Clive. And I'm the one behind Team Star. Cassiopeia - that's me!",
-                                 "Clavell: If you want the truth, you'll have to beat it out of me."], "battle": {
-        "name": "Director Clavell", "class": "BOSS", "sprite": "clavell.png", "team": [765, 460, 855, 591, 130, 911],
-        "levels": [60, 60, 60, 60, 60, 61],
-        "team_choice": {"906": [765, 460, 855, 591, 130, 911], "909": [765, 460, 855, 229, 591, 914], "912": [765, 460, 855, 130, 229, 908]},   # (Serebii's three teams, F3 12-10: Houndoom / Gyarados by starter)
-        "is_boss_battle": True, "rewards": {"balls": 5},
-        "dialogue": {"player_won": ["Clavell: Wonderful! ...And I must confess. I am not Cassiopeia.",
-                                    "Clavell: The real one wants to meet you - in the schoolyard, tonight."],
-                     "player_lost": ["Clavell: Not quite! Come back when you're ready."]}}},
+    "paldea_clavell": {"flag": "pd_clive",   # (Clive at the Academy's doors, all five squads beaten: Cassiopeia's message - F12 12-14,
+                       "lines": ["Clive: You did it - all five squad bosses! Operation Starfall's nearly done.",   #  Bulbapedia's Penny page)
+                                 "Clive: Cassiopeia just messaged me. The big boss wants to meet you - here, in the schoolyard, after dark.",
+                                 "Clive: I'll be there too. I want to see how this ends."]},
     "paldea_penny": {"flag": "pd_penny", "heal": True,   # (the schoolyard at night: Cassiopeia is Penny)
                      "lines": ["Penny: ...It's me. I'm Cassiopeia. I made Team Star, and I started Operation Starfall.",
                                "Penny: I wanted the bullies gone and my friends safe. Then I asked you to tear it all down.",
-                               "Penny: So let's finish it. My Eevee family and me - full power."], "battle": {
+                               "Penny: Clive, record this for the bosses, okay? ...So let's finish it. My Eevee family and me - full power."], "battle": {
         "name": "Penny", "class": "BOSS", "sprite": "penny.png", "team": [197, 136, 134, 135, 470, 700],
         "levels": [62, 62, 62, 62, 62, 63], "tera": [None, None, None, None, None, "FAIRY"], "is_boss_battle": True,
         "rewards": {"balls": 10},
         "dialogue": {"player_won": ["Penny: ...Yeah. You win. Operation Starfall's over.",
-                                    "Clavell: Then let's talk it all through in my office - all of Team Star together."],
+                                    "Penny: Team Star's reign is over. ...Good. That's what I wanted."],
                      "player_lost": ["Penny: Not good enough. Come back and finish it."]}}},
-    "paldea_star_office": {"flag": "pd_star_office",   # (the Director's office: the squad bosses back together, Penny forgiven)
-                           "lines": ["Clavell: Team Star won't be expelled. The bullies are gone, and so is the old staff who ignored them.",
-                                     "Penny: Thanks... all of you. I'll start coming to class again. Maybe.",
-                                     "Clavell: And you - thank you. Operation Starfall is complete."]},
-    "paldea_penny_tm": {"flag": "starfall_street_complete",   # (the school stairs: Penny pays you back)
-                        "lines": ["Penny: Hey. I... wanted to say thanks properly. Here. It's a strong one.",
-                                  "Penny: If you ever need a hand - with anything - just ask. I owe you."],
+    "paldea_star_office": {"flag": "pd_star_office", "heal": True,   # (the Director's office: his thanks, a battle, then Penny owns up)
+                           "lines": ["Clavell: Thank you. Without you, I'd never have learned what Team Star went through.",
+                                     "Clavell: Allow me to thank you properly - as a Trainer!"],
+                           "battle": {
+        "name": "Director Clavell", "class": "BOSS", "sprite": "clavell.png", "team": [765, 460, 855, 591, 130, 911],
+        "levels": [60, 60, 60, 60, 60, 61],
+        "team_choice": {"906": [765, 460, 855, 591, 130, 911], "909": [765, 460, 855, 229, 591, 914], "912": [765, 460, 855, 130, 229, 908]},   # (Serebii's three teams, F3 12-10: Houndoom / Gyarados by starter)
+        "is_boss_battle": True, "rewards": {"balls": 5},
+        "dialogue": {"player_won": ["Clavell: Splendid! Thank you - for Team Star, and for letting an old man help.",
+                                    "(Penny comes in.)",
+                                    "Penny: Um... about the LP you got for each base. I took it from the League's system. I hacked it.",
+                                    "Penny: So punish me more than the others. That's only fair.",
+                                    "Clavell: ...I'll talk it over with Chairwoman Geeta. For now, thank you both. Operation Starfall is complete."],
+                     "player_lost": ["Clavell: Not quite! Come back when you're ready."]}}},
+    "paldea_star_memory": {"flag": "pd_star_memory",   # (F12 12-14: after Penny's battle, as in Scarlet - her last call with the bosses)
+                           "scene": "flashback", "title": "A year and a half ago...",
+                           "cast": ["sheet:pd_penny.png", "sheet:g5_giacomo.png", "sheet:g5_mela.png", "sheet:g5_atticus.png",
+                                    "sheet:g5_ortega.png", "sheet:g5_eri.png"],
+                           "beats": [[-1, "Late at night, after the bullies had gone. The squad bosses on a call with their big boss."],
+                                     [1, "Giacomo: Boss, you can't take all the blame yourself!"],
+                                     [2, "Mela: We stood up to them together. We'll answer for it together."],
+                                     [0, "Penny: It's fine. If it's only me, you all get to stay at school."],
+                                     [4, "Ortega: But... we'll see you again, right?"],
+                                     [0, "Penny: Thanks for being my friends. You're my greatest treasure. ...Hasta la vistar."],
+                                     [-1, "She'd been standing just outside their door. The next day, she left for Galar."]]},
+    "paldea_penny_tm": {"flag": "starfall_street_complete",   # (the school stairs, after she runs up them: her thank-you)
+                        "lines": ["(Penny left something on the step: a TM, with a little star drawn on it.)"],
                         "gift_item": {"TM169": 1}},
     # ---- Batch 10 (paldea-2 12-08): The Way Home - the Zero Gate, Area Zero's four Research Stations, the Zero Lab, the
     # AI Professor and the other Koraidon; the ending (Bulbapedia's Area Zero and Zero Lab pages, IGN's The Way Home). The
@@ -2138,12 +2167,14 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
                           "lines": ["You pressed the button. The second lock opened.",
                                     "Arven: ...This is the Scarlet Book. The one from my childhood. Professor Sada's notes are in it.",
                                     "Arven: Ancient Pokemon, brought here from the past. Here - you should carry it.",
-                                    "Professor: Station No. 3 is to the east, near the cloud layer."]},
+                                    "Professor: Station No. 3 is to the east, near the cloud layer."],
+                          "gift_item": {"SCARLET_BOOK": 1}},   # (F12 12-14: the book in the Bag, as in Scarlet - Bulbapedia's Scarlet Book)
     "paldea_zero_lock2_v": {"flag": "pd_zero_lock2",   # (Violet: the Violet Book)
                             "lines": ["You pressed the button. The second lock opened.",
                                       "Arven: ...This is the Violet Book. The one from my childhood. Professor Turo's notes are in it.",
                                       "Arven: Future Pokemon, brought here from what's to come. Here - you should carry it.",
-                                      "Professor: Station No. 3 is to the east, near the cloud layer."]},
+                                      "Professor: Station No. 3 is to the east, near the cloud layer."],
+                            "gift_item": {"VIOLET_BOOK": 1}},
     "paldea_zero_greattusk": {"flag": "pd_zero_st3_mon", "heal": True, "battle": {   # (outside Research Station No. 3)
         "name": "Great Tusk", "class": "POKEMON", "sprite": "mon:984", "team": [984], "levels": [62], "rewards": {"balls": 2},
         "is_boss_battle": True, "no_catch": True,
@@ -2180,6 +2211,7 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
                                       "Professor: The time machine below must be shut down, or Paldea will be overrun by Paradox Pokemon.",
                                       "Professor: Bring the book Arven gave you. Take the lift down - I'll meet you there."]},
     "paldea_ai_sada": {"flag": "pd_ai_sada", "heal": True,   # (the time machine room: the book on the pedestal, then the battle)
+                       "take_item": {"SCARLET_BOOK": 1},   # (F12 12-14: the book goes into the machine)
                        "lines": ["You placed the Scarlet Book on the pedestal. The machine began to shut down -",
                                  "Professor: ...Warning. Protection protocol engaged. I must defend the machine. I'm sorry.",
                                  "Professor: Please - defeat me."], "battle": {
@@ -2189,6 +2221,7 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
                                     "PARADISE PROTECTION PROTOCOL ACTIVATED. All Poke Balls not registered to the Professor are locked."],
                      "player_lost": ["Professor: Please... try again. You have to stop me."]}}},
     "paldea_ai_turo": {"flag": "pd_ai_sada", "heal": True,   # (Violet: AI Turo, the future Paradox team - Bulbapedia's Zero Lab)
+                       "take_item": {"VIOLET_BOOK": 1},
                        "lines": ["You placed the Violet Book on the pedestal. The machine began to shut down -",
                                  "Professor: ...Warning. Protection protocol engaged. I must defend the machine. I'm sorry.",
                                  "Professor: Please - defeat me."], "battle": {
@@ -2342,8 +2375,8 @@ EVENTS.update({   # (D1-D, paldea-2 12-09: The Teal Mask to its end. Teams from 
     "kitakami_kieran_3_strong": {"flag": "pd_kt_kieran3", "heal": True, "battle": {"name": "Kieran", "class": "PKMN_TRAINER", "sprite": "kieran.png", "team": [193, 162, 62, 1011], "levels": [64, 64, 66, 67], "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": ["Kieran: ...I lost again. Fine. Keep your secrets."], "player_lost": ["Kieran: See? I can win too."]}}},
     "kitakami_milotic": {'flag': 'pd_kt_milotic', 'heal': True, 'battle': {'name': 'Milotic', 'class': 'POKEMON', 'sprite': 'mon:350', 'team': [350], 'levels': [30], 'rewards': {'balls': 3}, 'is_boss_battle': True, 'no_catch': True, 'dialogue': {'player_won': ['Milotic sank back into the Crystal Pool.', 'Carmine: Whew! ...Look - a Crystal Cluster, right there in the shallows!'], 'player_lost': ["Carmine: That Milotic's no joke. Heal up and let's try again."]}, 'battle_options': {'double': True, 'partner': {'name': 'Carmine', 'class': 'PKMN_TRAINER', 'sprite': 'carmine.png', 'team': [262, 877, 542, 38, 1013], 'levels': [33, 33, 34, 34, 35]}}}},
     "kitakami_milotic_strong": {'flag': 'pd_kt_milotic', 'heal': True, 'battle': {'name': 'Milotic', 'class': 'POKEMON', 'sprite': 'mon:350', 'team': [350], 'levels': [73], 'rewards': {'balls': 3}, 'is_boss_battle': True, 'no_catch': True, 'dialogue': {'player_won': ['Milotic sank back into the Crystal Pool.', 'Carmine: Whew! ...Look - a Crystal Cluster, right there in the shallows!'], 'player_lost': ["Carmine: That Milotic's no joke. Heal up and let's try again."]}, 'battle_options': {'double': True, 'partner': {'name': 'Carmine', 'class': 'PKMN_TRAINER', 'sprite': 'carmine.png', 'team': [262, 877, 542, 38, 1013], 'levels': [70, 71, 72, 72, 74]}}}},
-    "kitakami_kieran_4": {"flag": "pd_kt_kieran4", "heal": True, "battle": {"name": "Kieran", "class": "PKMN_TRAINER", "sprite": "kieran.png", "team": [193, 207, 845, 1011, 61], "levels": [26, 25, 25, 26, 28], "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": ["Kieran: ...Why? Why is it always you?", "(Kieran drops the mask and runs. Behind the plaza, the statues of the Loyal Three crack open...)", "(Okidogi, Munkidori and Fezandipiti - alive! They smash their own shrine and race off towards Kitakami Hall.)"], "player_lost": ["Kieran: The mask stays with me."]}}},
-    "kitakami_kieran_4_strong": {"flag": "pd_kt_kieran4", "heal": True, "battle": {"name": "Kieran", "class": "PKMN_TRAINER", "sprite": "kieran.png", "team": [469, 207, 845, 1011, 62], "levels": [68, 66, 65, 69, 71], "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": ["Kieran: ...Why? Why is it always you?", "(Kieran drops the mask and runs. Behind the plaza, the statues of the Loyal Three crack open...)", "(Okidogi, Munkidori and Fezandipiti - alive! They smash their own shrine and race off towards Kitakami Hall.)"], "player_lost": ["Kieran: The mask stays with me."]}}},
+    "kitakami_kieran_4": {"flag": "pd_kt_kieran4", "heal": True, "battle": {"name": "Kieran", "class": "PKMN_TRAINER", "sprite": "kieran.png", "team": [193, 207, 845, 1011, 61], "levels": [26, 25, 25, 26, 28], "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": ["Kieran: ...Why? Why is it always you?", "(Kieran slams his fist into the monument's stone fencepost. A faint purple mist seeps out of it...)"], "player_lost": ["Kieran: The mask stays with me."]}}},
+    "kitakami_kieran_4_strong": {"flag": "pd_kt_kieran4", "heal": True, "battle": {"name": "Kieran", "class": "PKMN_TRAINER", "sprite": "kieran.png", "team": [469, 207, 845, 1011, 62], "levels": [68, 66, 65, 69, 71], "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": ["Kieran: ...Why? Why is it always you?", "(Kieran slams his fist into the monument's stone fencepost. A faint purple mist seeps out of it...)"], "player_lost": ["Kieran: The mask stays with me."]}}},
     "kitakami_munkidori_1": {"flag": "pd_kt_munki1", "heal": True, "battle": {"name": "Munkidori", "class": "POKEMON", "sprite": "mon:1015", "team": [1015], "levels": [30], "rewards": {"balls": 3}, "is_boss_battle": True, "no_catch": True, "dialogue": {"player_won": ["Munkidori fell back. Carmine and Kieran run up - and the Loyal Three scatter!", "(Ogerpon peeks out of the den... and follows you, nervously, all the way down to Mossui Town.)"], "player_lost": ["Munkidori's still standing. Heal up and get back to the den!"]}}},
     "kitakami_munkidori_1_strong": {"flag": "pd_kt_munki1", "heal": True, "battle": {"name": "Munkidori", "class": "POKEMON", "sprite": "mon:1015", "team": [1015], "levels": [70], "rewards": {"balls": 3}, "is_boss_battle": True, "no_catch": True, "dialogue": {"player_won": ["Munkidori fell back. Carmine and Kieran run up - and the Loyal Three scatter!", "(Ogerpon peeks out of the den... and follows you, nervously, all the way down to Mossui Town.)"], "player_lost": ["Munkidori's still standing. Heal up and get back to the den!"]}}},
     "kitakami_okidogi": {'flag': 'pd_kt_okidogi', 'heal': True, 'battle': {'name': 'Okidogi', 'class': 'POKEMON', 'sprite': 'mon:1014', 'team': [1014], 'levels': [35], 'rewards': {'balls': 3}, 'is_boss_battle': True, 'no_catch': True, 'dialogue': {'player_won': ['Okidogi shrank back down and fled! It dropped the Cornerstone Mask. Carmine picks it up, to keep it safe at the house for now.'], 'player_lost': ['The huge Okidogi is too strong... Heal up and try again.']}, 'titan': 2, 'totem': {'aura': {'DEF': 2}}, 'battle_options': {'double': True, 'partner': {'name': 'Carmine', 'class': 'PKMN_TRAINER', 'sprite': 'carmine.png', 'team': [262, 877, 542, 38, 1013], 'levels': [33, 33, 34, 34, 35]}}}},

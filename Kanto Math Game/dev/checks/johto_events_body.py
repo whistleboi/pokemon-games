@@ -323,6 +323,8 @@ for _f in ("johto_den_double_done", "johto_den_double_seen"):
 story.story_flags["starter_johto"] = 155; story.story_flags["johto_starter"] = 155
 team(157, level=70)
 den = route("DRAGONS_DEN", "BLACKTHORN_CITY", floor=1)
+den.run.floor.movers = [m for m in den.run.floor.movers if m.kind != "wild"]   # (Checks 12-14: a wild one that comes for you
+#  could jump in beside you before the scene - a wild battle, no Lance and Clair; 1 run seen, as Ilex below)
 den.run.player = (24, 37); frames(2)
 den.step(0, 1) if hasattr(den, "step") else None
 _b = None
@@ -382,6 +384,8 @@ story.story_flags["slowpoke_well_cleared"] = True
 for _f in ("ilex_farfetchd_1", "ilex_farfetchd_2", "ilex_chase_hint", "ilex_twig_hint"):
     story.story_flags.pop(_f, None)
 il = route("ILEX_FOREST", "AZALEA_TOWN")
+il.run.floor.movers = [m for m in il.run.floor.movers if m.kind != "wild"]   # (Checks 12-14: a wandering Pokemon on its dash
+#  path kept it put - 4 runs in 30; the chase itself is what is checked)
 _ff = [m for m in il.run.floor.movers if isinstance(m.payload, dict) and m.payload.get("chase") and m.payload.get("text") == "Farfetch'd"][0]
 _mo = il._motion(_ff)
 check((_ff.x, _ff.y) == (25, 62) and tuple(_mo.facing) == (0, -1), "the first Farfetch'd waits at (25, 62), looking north")
@@ -600,6 +604,8 @@ check(not [m for m in tj.run.floor.movers if isinstance(m.payload, dict) and m.p
 _cel = mk(251); _cel.level = 100; _cel.moves = ["ICE-BEAM", "PSYCHIC"]; _cel.heal_full()
 story.player_team = [_cel]
 il = route("ILEX_FOREST", "AZALEA_TOWN")
+il.run.floor.movers = [m for m in il.run.floor.movers if m.kind != "wild"]   # (Checks 12-14: a wandering Pokemon on (16, 58)
+#  blocked the step up to the shrine - 1 run in 30)
 il.run.player = (16, 59); frames(2)
 for _k in range(2):
     il.step(0, -1); frames(20)
@@ -827,6 +833,323 @@ _sb.draw(_surf, _pk, pygame.Rect(150, 150, 100, 100))
 check(pygame.transform.average_color(_surf)[:3] != (0, 0, 0), "as it comes out of its Ball, its Seals burst out round it")
 
 
+print("23) the Spiky-eared Pichu (12-14, HGSS; form 2060): a Pichu leading at Ilex's shrine; she joins at Lv 30 and never evolves")
+from src.world import spiky_pichu as _sp
+johto(badges=8)
+for _f in (_sp.GOT, _sp.SEEN, "celebi_trip_started"):
+    story.story_flags.pop(_f, None)
+story.story_flags["celebi_trip_done"] = story.story_flags["celebi_trip_home"] = True
+_pc = mk(172); _pc.level = 20; _pc.heal_full()
+story.player_team = [_pc]
+il = route("ILEX_FOREST", "AZALEA_TOWN")
+il.run.floor.movers = [m for m in il.run.floor.movers if m.kind != "wild"]   # (Checks 12-14: a wandering Pokemon on (16, 58)
+#  blocked the step up to the shrine - 1 run in 30)
+il.run.player = (16, 59); frames(2)
+for _k in range(2):
+    il.step(0, -1); frames(20)
+said.clear()
+play(until=lambda: story.story_flags.get(_sp.GOT), n=8000)
+play()
+_j = " ".join(said)
+_sk = next((p for p in story.player_team if p and int(p.id) == 2060), None)
+check(_sk is not None and "spiky" in _j.lower() and "old friends" in _j,
+      f"with a Pichu leading, stepping up to the shrine: the Spiky-eared Pichu comes out, an old man comes by, and she joins ({said[:2]})")
+check(_sk is not None and _sk.level == 30 and _sk.gender == "F" and str(_sk.nature).upper() == "NAUGHTY" and not _sk.is_shiny
+      and [str(m).upper() for m in _sk.moves] == _sp.MOVES and "SPIKY" in _sk.name.upper(),
+      f"...SoulSilver's own: Lv 30, female, Naughty, Helping Hand / Volt Tackle / Swagger / Pain Split, never Shiny "
+      f"({_sk and (_sk.name, _sk.level, _sk.gender, _sk.nature, _sk.moves)})")
+from src.pokemon import evolution as _ev
+_sk.level = 100; _sk.friendship = 255
+check(_ev.evolution_options(g, _sk) == [] and _ev.evolution_options(g, _pc) != [], "...and she never evolves (a plain Pichu still does)")
+_sk.level = 30
+from src.states.overworld.dungeon import follower_names as _fn
+import os as _os
+check(all(_os.path.exists(f"assets/graphics/sprites/pokemon/{d}2060.png") for d in ("", "back/", "shiny/", "shiny/back/"))
+      and "2060" in _fn(g, _sk) and _os.path.exists("assets/graphics/dungeon/followers/2060.png"),
+      f"her own battle pictures and walking sheet, SoulSilver's ({_fn(g, _sk)[:3]})")
+story.player_team = [_pc] + [mk(16) for _ in range(5)]
+story.story_flags.pop(_sp.GOT, None); story.story_flags[_sp.SEEN] = True; said.clear()
+_sp.event(g.current_state, {}, [], lambda ls: said.extend(ls))
+check(not story.story_flags.get(_sp.GOT) and not story.story_flags.get(_sp.SEEN) and "Pokemon Center" in " ".join(said),
+      "a full team: the old man asks you to make room at a Center and come back (the scene plays again)")
+story.story_flags[_sp.GOT] = True
+
+
+print("24) the Pokewalker (12-14, HGSS; Bulbapedia's course pages): Elm's aide gives it; a Stroll, steps to watts, Radar, Dowsing, home")
+from src.world import pokewalker as _pw
+from src.states.systems import pokewalker_screens as _pws
+import random as _rnd
+johto(badges=1)
+for _f in ("pokewalker", "pokewalker_total", "pokewalker_open"):
+    story.story_flags.pop(_f, None)
+story.inventory.pop("POKEWALKER", None)
+story.story_flags["got_potions_elm_aide"] = True; said.clear()
+_pw.event(g.current_state, {}, [], lambda ls: said.extend(ls))
+check(story.inventory.get("POKEWALKER") == 1 and "Pokewalker" in " ".join(said),
+      f"Elm's aide hands over the Pokewalker - also when the Potions were given before ({said[-1:]})")
+check([_pw.courses()[i]["name"] for i in _pw.open_courses(story)] == ["Refreshing Field", "Noisy Forest"] and len(_pw.courses()) == 27,
+      "27 courses, two open from the start (Refreshing Field, Noisy Forest)")
+_a, _b = mk(155), mk(16)
+_a.level, _a.xp = 10, 0
+story.player_team = [_a, _b]
+_lines = _pw.send(g, _a, 0)
+check(_pw.strolling(story) and story.player_team == [_b] and "Refreshing Field" in _lines[0] and _pw.state(story)["fav"],
+      f"Cyndaquil goes on a Stroll to Refreshing Field and leaves the team (Fire: a favoured type there) ({_lines[0]})")
+check("need another" in _pw.send(g, _b, 0)[0], "...the last Pokemon with you can't go too")
+il = route("ILEX_FOREST", "AZALEA_TOWN")
+il.run.floor.movers = [m for m in il.run.floor.movers if m.kind != "wild"]   # (Checks 12-14: a wandering Pokemon on (16, 58)
+#  blocked the step up to the shrine - 1 run in 30)
+il.run.player = (16, 59); frames(2)
+_s0 = _pw.state(story)["steps"]
+for _k in range(4):
+    il.step(0, -1 if _k % 2 == 0 else 1); frames(16)
+check(_pw.state(story)["steps"] > _s0, f"steps walked on a map count for the Stroll ({_s0} -> {_pw.state(story)['steps']})")
+_st = _pw.state(story)
+_st["steps"], _st["today"], _st["watts"], _st["earned"] = 0, 0, 0, 0
+for _k in range(400):
+    _pw.on_step(g)
+check(_st["watts"] == 20 and _st["today"] == 400, f"1 watt a 20 steps ({_st['watts']} W after 400 steps)")
+_c = _pw.courses()[0]
+_r = _rnd.Random(3)
+_low = _pw.radar_find(_st, _c, 4, _r)
+check(_low is not None and _low["group"] == "C", f"early in the day only group C shows, however many Radar rounds ({_low and _low['group']})")
+_st["today"] = 9000
+check(_pw.radar_find(_st, _c, 4, _r)["group"] == "A", "...with the day's steps, four rounds find group A (Kangaskhan or Doduo)")
+_items = {_pw.dowse_item(_st, _c, _rnd.Random(k)) for k in range(40)}
+check("POTION" in _items and _items <= {it["item"] for it in _c["items"]}, f"Dowsing finds the course's own items ({sorted(_items)[:4]})")
+for _k in range(4):
+    _pw.keep(story, "found", "POTION" if _k < 3 else "REVIVE")
+check(_st["found"] == ["POTION", "POTION", "REVIVE"], "...three held at most: the oldest goes")
+_st["found"] = []
+_rs = _pws.RadarState(g, g.current_state, rng=_rnd.Random(1))
+for _k in range(4):
+    if _rs.foe is not None:
+        break
+    _rs.tap(_rs.mark)
+_rs.draw()
+class _Sure(_rnd.Random):
+    def random(self):
+        return 0.0
+_rs.rng = _Sure(0)
+_rs.act("catch")
+check(_rs.foe is not None and len(_st["caught"]) == 1 and "caught" in _rs.msg, f"the Poke Radar: the right bushes, a battle, a catch ({_rs.msg})")
+_ds = _pws.DowseState(g, g.current_state, rng=_rnd.Random(2))
+_ds.look((_ds.at + 3) % 6)
+_hint = _ds.msg
+_ds.look(_ds.at)
+_ds.draw()
+check("far" in _hint.lower() and _ds.tries == 0 and len(_st["found"]) == 1, f"Dowsing: a hint after a miss, then the find ({_hint} / {_ds.msg})")
+_st["steps"], _st["earned"] = 6000, 60
+story.story_flags["pokewalker_total"] = 0
+_n0 = len(story.player_team)
+_home = _pw.bring_home(g)
+_back = next((p for p in story.player_team if int(p.id) == 155), None)
+_got = [p for p in story.player_team if int(p.id) != 155 and p is not _b]
+check(_back is not None and _back.level == 11 and not _pw.strolling(story) and len(_got) == 1 and int(_got[0].id) in [q["id"] for q in _c["pokemon"]]
+      and story.inventory.get(_st["found"][0], 0) >= 1 and "Rugged Road" in " ".join(_home),
+      f"home again: one level at most for 6000 steps, the caught Pokemon and found item come too, and 60 watts open Rugged Road ({_home})")
+check(not story.story_flags.get("pokewalker", {}).get("mon") and story.story_flags["pokewalker"].get("watts") == 20,
+      f"...the Pokewalker keeps its watts for next time ({story.story_flags['pokewalker'].get('watts')})")
+check(_pw.next_course(story) is None, "...one course a Stroll, and the next needs its watts (Beautiful Beach: 200)")
+
+
+print("25) the Safari Zone's objects and day counts (12-14, SoulSilver's a/2/3/0): points x the days' multiplier bring Pokemon")
+import datetime as _dt
+from src.world import johto_safari as _js
+from src.states.systems import safari_objects as _so
+johto(badges=8)
+for _f in ("jsafari_objects", "jsafari_days", "jsafari_stamp", "jsafari_obj_since", "unlocked_national_dex"):
+    story.story_flags.pop(_f, None)
+story.story_flags["safari_layout"] = 0
+check(_js.objects_open(story) == [], "no objects before the National Pokedex")
+story.story_flags["unlocked_national_dex"] = True
+story.play_seconds = 1000.0
+_o1 = _js.objects_open(story)
+story.play_seconds = 1000.0 + 3 * 3600
+_o2 = _js.objects_open(story)
+story.play_seconds = 1000.0 + 20 * 3600
+check(len(_o1) == 6 and _o1[0] == "SHRUBBERY" and len(_o2) == 12 and len(_js.objects_open(story)) == 24,
+      f"...then six objects, six more every 3 hours played, all 24 ({len(_o1)}, {len(_o2)}, {len(_js.objects_open(story))})")
+check(_js.layout(story) == ["plains", "swamp", "meadow", "wetland", "peak", "forest"], "layout 1's six areas (the receptionist's first)")
+_day = _dt.date(2026, 12, 1)
+story.story_flags.pop("jsafari_stamp", None)
+_js.tick(story, _day)
+_js.tick(story, _day + _dt.timedelta(days=12))
+check(_js.days(story, "peak") == 12 and _js.days(story, "desert") == 0 and _js.multiplier(story, "peak", "plains") == 2
+      and _js.multiplier(story, "peak", "forest") == 1,
+      f"each midnight ages the areas in the layout only; Plains objects count x2 from 10 days, Forest from 20 ({_js.days(story, 'peak')} days)")
+check(_js.place(story, "peak", "SHRUBBERY", 5) == 5 and _js.points(story, "peak")["plains"] == 10 and _js.place(story, "peak", "TREE", 40) == 25
+      and _js.total_placed(story, "peak") == 30, "placing: 5 Shrubbery = 10 Plains points at x2; 30 objects an area at most")
+_js.place(story, "peak", "TREE", -25)
+_noon = 12
+_sl = _js.slots(story, "peak", "grass", _noon)
+check(_sl[0] == (264, 46) and _sl[1][0] != 335, f"Peak: 10 Plains points bring Linoone (slot 0, Lv 46), not yet Zangoose (12) ({_sl[:2]})")
+story.story_flags["jsafari_days"]["peak"] = 110
+_js.place(story, "peak", "SHRUBBERY", 2)
+_js.place(story, "peak", "TREE", 14)
+_p = _js.points(story, "peak")
+check(_p["forest"] == 56 and _p["plains"] == 28 and (288, 47) in _js.slots(story, "peak", "grass", _noon),
+      f"after 110 days (x4 each): 14 Trees + 7 Shrubbery = Forest 56 + Plains 28 - Vigoroth, as Bulbapedia's Peak table ({_p})")
+_js.place(story, "peak", "PUDDLE", 10)
+_sf = _js.slots(story, "peak", "surf", _noon)
+check(_sf[0] == (195, 25), f"...and its water: 10 Puddles (x3 Waterside at 110 days) bring Quagsire ({_sf[:2]})")
+saf = route("JOHTO_SAFARI_ZONE", "SAFARI_ZONE_GATE")
+story.story_flags["zone_JOHTO_SAFARI_ZONE"] = "peak"
+_pool = saf._get_wild_pool(saf.area_data)
+check(_pool.get("288") and _pool.get("264") and sum(_pool.values()) == 100, f"in the Safari's Peak the grass has them now ({_pool})")
+from src.world import levels as _lv
+_m = mk(288)
+_lv._set_wild(g, _m, "JOHTO_SAFARI_ZONE", "land")
+check(_m.level == 47, f"...at the game's own level (Vigoroth Lv {_m.level})")
+check(_js.pool(g, "OLD_ROD") and sum(_js.pool(g, "SUPER_ROD").values()) == 100, "the rods fish the area's own slots")
+story.story_flags["zone_JOHTO_SAFARI_ZONE"] = "plains"
+check(not _js.pool(g, "grass").get("288"), "...and another area keeps its own (no Vigoroth in the Plains)")
+_ad = g.loader.area_data["STORY_PROGRESSION"]["SAFARI_ZONE_GATE"]
+_rc = next(o for o in _ad["explore_options"] if o.get("text") == "Safari receptionist")
+said.clear()
+_js.event(saf, _rc["event"], [], lambda ls: said.extend(ls))
+_pl = g.current_state
+check([r[1] for r in getattr(_pl, "choices", [])] == ["area", "objects"], "the receptionist: AREA SETUP or OBJECT SETUP, with the National Dex")
+_pl.pick("objects")
+_os = g.current_state
+check(isinstance(_os, _so.SafariObjectsState) and _os.areas[_os.sel] == "plains", "OBJECT SETUP opens on the layout's first area")
+_os.sel = _os.areas.index("peak")
+_n0 = _js.placed(story, "peak").get("RED_FLOWER", 0)
+_rows = {k: (mi, pl) for mi, pl, _r, k in _os.object_rects()}
+_os.tap(_rows["RED_FLOWER"][1].center)
+_os.draw()
+check(_js.placed(story, "peak").get("RED_FLOWER", 0) == _n0 or _js.total_placed(story, "peak") == 30,
+      "a tap on + with the area full does nothing (30 at most)")
+_js.place(story, "peak", "PUDDLE", -10)
+_os.tap(_rows["RED_FLOWER"][1].center)
+check(_js.placed(story, "peak").get("RED_FLOWER", 0) == _n0 + 1, "...with room, + puts one in")
+import pygame as _pg
+_os.draw(); _pg.image.save(g.screen, "dev/checks/out/jsafari_objects.png")
+_os.leave()
+story.story_flags.pop("unlocked_national_dex", None)
+_js.event(saf, _rc["event"], [], lambda ls: said.extend(ls))
+_seen = []
+play(until=lambda: type(g.current_state).__name__ == "PickListState" and _seen.append(len(g.current_state.choices)) is None)
+check(_seen[:1] == [12],
+      "...before the National Dex, straight to the Area Setup (12 layouts)")
+
+
+print("26) the Battle Factory with rentals (12-14, HGSS; the shared frontier_rules): six to choose three, a swap after a win")
+from src.world import frontier as _fr2, frontier_rules as _fru
+johto(badges=8)
+for _k in [k for k in story.story_flags if k.startswith("frontier_jfactory")]:
+    story.story_flags.pop(_k, None)
+_own = list(story.player_team)
+check(_fr2.RULE_OF.get("jfactory") == "factory" and any("rentals" in l for l in _fr2.intro_lines(g, "jfactory")),
+      "Johto's Factory battles by the Factory's rules, and the attendant says so before the first battle")
+_went = []
+check(_fru.counter(g.current_state, g, "jfactory", lambda: _went.append(1)), "...the counter asks before a new streak")
+play(picks=[True, True, True])
+_rent = _fru.rentals(g, "jfactory")
+check(len(_rent) == 3 and len(set(_rent)) == 3 and _went == [1], f"...three rentals chosen from six, then on to the battle ({_rent})")
+_info = _fr2.next_trainer(g, "jfactory")
+check(_info["battle_options"].get("rental") == _rent and _info["battle_options"].get("no_bag") and story.player_team == _own,
+      "...the battle gets the rentals (no Bag), and your own team waits at the counter")
+story.story_flags["frontier_jfactory_wins"] = 1
+_fr2.after_battle(g, "jfactory", True)
+_foe = _info["team"][0]
+_went.clear()
+check(_fru.counter(g.current_state, g, "jfactory", lambda: _went.append(1)), "...after a win, the counter offers a swap")
+play(picks=[_foe, 0])
+check(_fru.rentals(g, "jfactory")[0] == _foe and _went == [1], f"...one of the beaten team swapped in ({_fru.rentals(g, 'jfactory')})")
+_ln = _fr2.after_battle(g, "jfactory", False)
+check(not _fru.rentals(g, "jfactory") and any("returned" in l for l in _ln), "...a loss ends the streak: the rentals go back")
+
+
+print("27) the Pokeathlon's Speed Course (12-14, HGSS: SoulSilver's own stars, teams and event art; Bulbapedia's rules)")
+import datetime as _dt27
+import random as _r27
+from src.world import pokeathlon as _pa
+from src.states.systems import pokeathlon_events as _pe
+johto(badges=2)
+for _k in [k for k in story.story_flags if k.startswith("athlon_")]:
+    story.story_flags.pop(_k, None)
+check(len(_pa.data()["stats"]) == 493 and _pa.species_stars(25)["speed"] == (3, 4, 1) and _pa.species_stars(250)["jump"] == (5, 5, 5),
+      "every Gen 1-4 Pokemon's stars from SoulSilver's file (Pikachu's Speed: 3, at most 4, at least 1; Ho-Oh's Jump always 5)")
+_pk = mk(25); _pk.nature = "HARDY"
+_days = {_pa.stars(_pk, _dt27.date(2026, 12, d))["speed"] for d in range(1, 29)}
+_pows = {_pa.stars(_pk, _dt27.date(2026, 12, d))["power"] for d in range(1, 29)}
+check(_days <= {1, 2, 3, 4} and _pows <= {1, 2, 3, 4} and len(_days | _pows) > 2, f"...a Hardy one moves by the day, within its least and most ({_days}, {_pows})")
+_hoh = mk(250); _hoh.nature = "BRAVE"
+check({_pa.stars(_hoh, _dt27.date(2026, 12, d))["jump"] for d in range(1, 29)} == {5}, "...and never below its least (Ho-Oh's Jump)")
+_rv = _pa.rivals()["teams"]
+check(len(_rv) == 100 and _rv[0]["mons"] == [25, 216, 37] and _rv[0]["name"] == "Susie",
+      "the other teams from the file: 100 (Susie's Pikachu, Teddiursa, Vulpix first)")
+_seen = set()
+for _s in range(40):
+    for _t in _pa.rival_teams(_r27.Random(_s), "speed"):
+        _seen.add(_t["leader"])
+check(_seen == {_rv[k]["name"] for k in range(5)} and all(_t["name"].startswith("Team ") for _t in _pa.rival_teams(_r27.Random(1), "jump")),
+      f"...the Speed Course draws three of its own five ({sorted(_seen)})")
+import os as _os27
+_need = ["hurdle_lane1", "hurdle_hurdle", "hurdle_hurdle_down", "pennant_field", "pennant_flag", "relay_track", "relay_switch", "ready"]
+check(all(_os27.path.isfile(_os27.path.join(_pe.ART_DIR, n + ".png")) for n in _need), "the events' own pictures, from the file")
+dome = route("POKEATHLON_DOME", "NATIONAL_PARK")
+_door = next(o for o in g.loader.area_data["STORY_PROGRESSION"]["POKEATHLON_DOME"]["explore_options"] if o.get("door") == "dome")
+said.clear()
+_pa.event(dome, _door["event"], [], lambda ls: said.extend(ls))
+check(any("UNDER CONSTRUCTION" in l for l in said), "before Whitney the Dome is shut")
+johto(badges=3)
+story.player_team = [mk(25), mk(155), mk(16), mk(187)]
+dome = route("POKEATHLON_DOME", "NATIONAL_PARK")
+_pa.event(dome, _door["event"], [], lambda ls: said.extend(ls))
+_pl = g.current_state
+check([r[1] for r in _pl.choices][:5] == ["speed", "power", "skill", "stamina", "jump"], "...after: the reception's five courses")
+_pl.pick("speed")
+for _k in (0, 1, 2):
+    g.current_state.pick(_k)
+_run = g.current_state
+check(isinstance(_run, _pe.AthlonState) and [m.id for m in _run.teams[0]["mons"]] == [25, 155, 16] and len(_run.teams) == 4,
+      "...the Speed Course with three of yours, against three other teams")
+import pygame as _pg
+_run.draw(); _pg.image.save(g.screen, "dev/checks/out/athlon_intro.png")
+_run.next()
+for _i in range(240):
+    _run.ev.autoplay(); _run.ev.step(1 / 30)
+_run.draw(); _pg.image.save(g.screen, "dev/checks/out/athlon_hurdle.png")
+_hd = _pe.HurdleDash(_run, _r27.Random(4))
+while not _hd.done:
+    _hd.step(1 / 30)
+check(all(_hd.misses[0]) and _hd.points[0] < 100, f"Hurdle Dash: never jumping breaks hurdles (a miss each) and costs time ({_hd.points[0]} points)")
+_hd = _pe.HurdleDash(_run, _r27.Random(4))
+while not _hd.done:
+    _hd.autoplay(); _hd.step(1 / 30)
+check(not any(_hd.misses[0]) and _hd.points[0] > 100 and max(r["boost"] for r in _hd.r[:3]) == 4,
+      f"...jumping just before each hurdle: no misses, full boost ({_hd.points[0]} points; the others {_hd.points[1:]})")
+_pc = _pe.PennantCapture(_run, _r27.Random(5))
+for _i in range(600):
+    _pc.autoplay(); _pc.step(1 / 30)
+_run.ev = _pc; _run.draw(); _pg.image.save(g.screen, "dev/checks/out/athlon_pennant.png")
+while not _pc.done:
+    _pc.autoplay(); _pc.step(1 / 30)
+check(_pc.got >= 15 and _pc.points[0] == min(200, _pc.got * 3) and all(_pc.points[1:]), f"Pennant Capture: flags back to the start, 3 points each ({_pc.got} flags)")
+_rr = _pe.RelayRun(_run, _r27.Random(6))
+while not _rr.done:
+    _rr.dash(); _rr.step(1 / 30)
+check(any(_rr.misses[0]), "Relay Run: dashing without a switch tires it out - it faints (a miss)")
+_rr = _pe.RelayRun(_run, _r27.Random(6))
+for _i in range(900):
+    _rr.autoplay(); _rr.step(1 / 30)
+_run.ev = _rr; _run.draw(); _pg.image.save(g.screen, "dev/checks/out/athlon_relay.png")
+while not _rr.done:
+    _rr.autoplay(); _rr.step(1 / 30)
+check(not any(_rr.misses[0]) and 9 <= _rr.tm[0]["laps"] and _rr.points[0] == min(200, int(_rr.tm[0]["laps"] * 10)),
+      f"...switching before it tires: no misses, {_rr.tm[0]['laps']:.1f} laps")
+_run = _pe.AthlonState(g, dome, "speed", story.player_team[:3], rng=_r27.Random(7))
+_run.stars[1:] = [[{s: 1 for s in _pa.STATS}] * 3 for _ in range(3)]
+_place, _ln = _run.play_all()
+_run.draw(); _pg.image.save(g.screen, "dev/checks/out/athlon_final.png")
+_ch = _run.teams[0]["bonus"]["challenge"]
+check(_place == 1 and story.story_flags.get("athlon_points") == 100 + _run.teams[0]["total"] and "speed" in story.story_flags["athlon_medals"].get("25", [])
+      and _ch == 75 - _pa.team_stars(story.player_team[:3]),
+      f"a win: the score + 100 Athlete Points, and a Speed Medal for each species; the Challenge bonus = 75 - the team's stars ({_ln[:2]}, {_ch})")
+check(story.story_flags["athlon_records"]["speed"] == _run.teams[0]["total"], "...and the course record")
+
 # (pictures to look at: the Bell Tower's Suicune, Ilex's Farfetch'd)
 johto(badges=8, flags=("wise_trio_beaten",), items=("CLEAR_BELL",))
 story.story_flags.pop("bell_tower_suicune_defeated", None)
@@ -837,4 +1160,469 @@ bt.run.player = (12, 9); frames(30); pygame.image.save(g.screen, "dev/checks/out
 story.story_flags.pop("ilex_farfetchd_1", None); story.story_flags.pop("ilex_farfetchd_2", None)
 il = route("ILEX_FOREST", "AZALEA_TOWN"); il.run.player = (25, 65); frames(30); pygame.image.save(g.screen, "dev/checks/out/johto_ilex_farfetchd.png")
 
+print("28) the Pokeathlon's Power Course (12-14, HGSS: SoulSilver's own art; Bulbapedia's rules)")
+import random as _r28
+import os as _os28
+import pygame as _pg
+from src.world import pokeathlon as _pa
+from src.states.systems import pokeathlon_events as _pe
+johto(badges=3)
+for _k in [k for k in story.story_flags if k.startswith("athlon_")]:
+    story.story_flags.pop(_k, None)
+story.player_team = [mk(68), mk(208), mk(143), mk(25)]   # (Machamp, Steelix, Snorlax)
+_need = ["block_dojo", "block_block", "block_fist", "circle_stage", "circle_rim", "circle_c5", "goal_field", "goal_ball", "goal_net"]
+check(all(_os28.path.isfile(_os28.path.join(_pe.ART_DIR, n + ".png")) for n in _need), "the Power events' own pictures, from the file")
+dome = route("POKEATHLON_DOME", "NATIONAL_PARK")
+_door = next(o for o in g.loader.area_data["STORY_PROGRESSION"]["POKEATHLON_DOME"]["explore_options"] if o.get("door") == "dome")
+said.clear()
+_pa.event(dome, _door["event"], [], lambda ls: said.extend(ls))
+_pl = g.current_state
+_pl.pick("power")
+for _k in (0, 1, 2):
+    g.current_state.pick(_k)
+_run = g.current_state
+_run.stars[0] = [{s: _pa.species_stars(m.id)[s][0] for s in _pa.STATS} for m in _run.teams[0]["mons"]]   # (the species' usual stars: a Nature's swing for the day would make it change)
+check(isinstance(_run, _pe.AthlonState) and _run.order == ["block", "circle", "goal"] and
+      {t["leader"] for t in _run.teams[1:]} <= {_pa.rivals()["teams"][k]["name"] for k in range(5, 10)},
+      f"the reception runs the Power Course, against three of its own five teams ({[t['name'] for t in _run.teams[1:]]})")
+_run.next()
+# Block Smash
+_bs = _pe.BlockSmash(_run, _r28.Random(1))
+for _i in range(300):
+    _bs.hit(0); _bs.step(1 / 30)
+check(any(_bs.misses[0]), "Block Smash: hitting on and on without a switch tires it out - it faints (a miss)")
+_bs = _pe.BlockSmash(_run, _r28.Random(1))
+for _i in range(450):
+    _bs.autoplay(); _bs.step(1 / 30)
+    if _i == 200:
+        _bs.hit(0, crack=True); _bs.hit(0, crack=True); _bs.hit(0, crack=True)
+    if _i == 240:
+        _run.ev = _bs; _run.draw(); _pg.image.save(g.screen, "dev/checks/out/athlon_block.png")
+while not _bs.done:
+    _bs.autoplay(); _bs.step(1 / 30)
+_low = _pe.BlockSmash(_run, _r28.Random(1)); _low.st = [[{s: 1 for s in _pa.STATS}] * 3] * 4
+check(_bs.done and _bs.points[0] == min(200, _bs.tm[0]["blocks"]) and _bs.tm[0]["blocks"] > 30 and _low.need(0) == 6 and _pe.BlockSmash(_run, _r28.Random(9)).need(0) == 2,
+      f"...Power decides the hits a block takes (six at one star; two for Machamp); switching in time: {_bs.tm[0]['blocks']} blocks, the others {[t['blocks'] for t in _bs.tm[1:]]}")
+_bs2 = _pe.BlockSmash(_run, _r28.Random(2))
+for _i in range(6):
+    _bs2.hit(0, crack=True)
+check(_bs2.tm[0]["high"] > 0 and _bs2.tm[0]["blocks"] == 18, "...six cracks in a row: High Tension (three blocks a crack)")
+# Circle Push
+_cp = _pe.CirclePush(_run, _r28.Random(3))
+check([len(r[1]) for r in _cp.ROUNDS] == [1, 2, 2, 3, 3, 3] and sum(max(r[1]) * 3 for r in _cp.ROUNDS) == 66,
+      "Circle Push: six rounds, 1; 2,3; 2,3; 2,3,5; 3,5,5; 3,5,5 (a perfect 66)")
+for _i in range(int(20 / (1 / 30))):
+    _cp.autoplay(); _cp.step(1 / 30)
+_run.ev = _cp; _run.draw(); _pg.image.save(g.screen, "dev/checks/out/athlon_circle.png")
+while not _cp.done:
+    _cp.autoplay(); _cp.step(1 / 30)
+check(_cp.got[0] >= 25 and all(_cp.got[1:]) and _cp.points[0] == min(200, _cp.got[0] * 3), f"...heading for the best circles scores ({_cp.got}, points {_cp.points})")
+_cp = _pe.CirclePush(_run, _r28.Random(3))
+_m = _cp.mine(0); _m["tx"], _m["ty"] = _cp.STAGE.x - 80, _m["y"]
+for _i in range(120):
+    _cp.step(1 / 30)
+check(_m["out"], "...walking off the stage: out till the round ends")
+# Goal Roll
+_gr = _pe.GoalRoll(_run, _r28.Random(4))
+_b = _gr.balls[0]; _b["x"], _b["y"] = _gr.at(20, 20); _b["last"] = (0, 0)
+_gr.step(1 / 30)
+check(_gr.got[0] == 0 and _gr.got.count(0) == 4, "Goal Roll: into your own goal scores nothing")
+_gr.got = [0, 2, 0, 0]
+_b = _gr.balls[0]; _b["x"], _b["y"] = _gr.at(250, 6); _b["last"] = (0, 1); _b["gold"] = True
+_gr.step(1 / 30)
+check(_gr.got[:2] == [2, 1], "...into another's: a gold ball 2 for the last to touch it, one less for that goal's team")
+_gr = _pe.GoalRoll(_run, _r28.Random(5))
+for _i in range(int(70 / (1 / 30))):
+    _gr.autoplay(); _gr.step(1 / 30)
+_run.ev = _gr; _run.draw(); _pg.image.save(g.screen, "dev/checks/out/athlon_goal.png")
+while not _gr.done:
+    _gr.autoplay(); _gr.step(1 / 30)
+_beat = sum(1 for k in (1, 2, 3) if _gr.got[0] > _gr.got[k])
+check(len(_gr.balls) == 2 and sum(_gr.got) > 0 and _gr.points[0] == min(200, 60 + 5 * _gr.got[0] + (0, 10, 20, 40)[_beat]),
+      f"...Second wind brings a second ball; 60 + 5 a goal + the beat bonus ({_gr.got}, points {_gr.points})")
+_run = _pe.AthlonState(g, dome, "power", story.player_team[:3], rng=_r28.Random(7))
+_place, _ln = _run.play_all()
+_run.draw(); _pg.image.save(g.screen, "dev/checks/out/athlon_power_final.png")
+check(_place in (1, 2, 3, 4) and story.story_flags["athlon_records"]["power"] == _run.teams[0]["total"],
+      f"the whole Power Course to the end: place {_place}, the course record ({_ln[:4]})")
+
+print("29) the Pokeathlon's Skill Course (12-14, HGSS: Snow Throw on SoulSilver's own art; Bulbapedia's rules)")
+import random as _r29
+import os as _os29
+import pygame as _pg
+from src.world import pokeathlon as _pa
+from src.states.systems import pokeathlon_events as _pe
+johto(badges=3)
+for _k in [k for k in story.story_flags if k.startswith("athlon_")]:
+    story.story_flags.pop(_k, None)
+story.player_team = [mk(26), mk(68), mk(154), mk(25)]   # (Raichu, Machamp, Meganium)
+check(all(_os29.path.isfile(_os29.path.join(_pe.ART_DIR, n + ".png")) for n in ("snow_field", "snow_ball", "snow_hit", "snow_burst4")),
+      "Snow Throw's own pictures, from the file")
+dome = route("POKEATHLON_DOME", "NATIONAL_PARK")
+_door = next(o for o in g.loader.area_data["STORY_PROGRESSION"]["POKEATHLON_DOME"]["explore_options"] if o.get("door") == "dome")
+_pa.event(dome, _door["event"], [], lambda ls: None)
+g.current_state.pick("skill")
+for _k in (0, 1, 2):
+    g.current_state.pick(_k)
+_run = g.current_state
+check(isinstance(_run, _pe.AthlonState) and _run.order == ["snow", "goal", "pennant"] and
+      {t["leader"] for t in _run.teams[1:]} <= {_pa.rivals()["teams"][k]["name"] for k in range(10, 15)},
+      f"the reception runs the Skill Course: Snow Throw, Goal Roll, Pennant Capture, against its own teams ({[t['name'] for t in _run.teams[1:]]})")
+_st = _pe.SnowThrow(_run, _r29.Random(1))
+_me = _st.mine(0)
+_st.tap((_me["x"], _me["y"] - 24))
+for _i in range(30):
+    _st.step(1 / 30)
+_st.tap((_me["x"], _me["y"] - 24))
+for _i in range(30):
+    _st.step(1 / 30)
+check(_me["ball"] == 2, "Snow Throw: a tap packs a snowball, another a bigger one")
+_st.balls.clear()
+_st.rng.gauss = lambda mu, sd: 0.0
+for _o in _st.p:
+    _o["cd"] = 99.0
+_foe = _st.p[3]
+_st.throw(_me, _foe["x"], _foe["y"] - 24)
+_h0, _f0 = _st.hits[0], _foe["fat"]
+for _i in range(30):
+    _st.step(1 / 30)
+check(_st.hits[0] >= _h0 + 1 and _foe["fat"] > _f0, f"...thrown at another team's Pokemon: a hit, and it tires ({_st.hits[0]} hits, {_foe['fat']:.0f})")
+_st2 = _pe.SnowThrow(_run, _r29.Random(2))
+_a, _b = _st2.mine(0), _st2.p[3]
+_a["ball"] = _b["ball"] = 1
+for _o in _st2.p:
+    _o["cd"] = 99.0   # (the rest hold their fire)
+_st2.rng.gauss = lambda mu, sd: 0.0   # (dead straight, to meet midway)
+_st2.throw(_a, _b["x"], _b["y"] - 24); _st2.throw(_b, _a["x"], _a["y"] - 24)
+for _i in range(30):
+    _st2.step(1 / 30)
+check(_st2.hits[0] + _st2.hits[1] == 0 and not _st2.balls, "...two snowballs that meet break each other")
+_st = _pe.SnowThrow(_run, _r29.Random(3))
+for _i in range(900):
+    _st.autoplay(); _st.step(1 / 30)
+_run.ev, _run.phase = _st, "play"; _run.draw(); _pg.image.save(g.screen, "dev/checks/out/athlon_snow.png")
+while not _st.done:
+    _st.autoplay(); _st.step(1 / 30)
+check(all(_st.hits) and _st.points[0] == min(200, _st.hits[0] * 3) and 15 <= _st.hits[0] <= 90,
+      f"...a minute of it: 3 points a hit ({_st.hits}, points {_st.points})")
+_run = _pe.AthlonState(g, dome, "skill", story.player_team[:3], rng=_r29.Random(7))
+_place, _ln = _run.play_all()
+check(story.story_flags["athlon_records"]["skill"] == _run.teams[0]["total"] and len(_run.teams[0]["events"]) == 3,
+      f"the whole Skill Course to the end: place {_place}, the course record ({_ln[:4]})")
+
+print("30) the Pokeathlon's Stamina Course (12-14, HGSS: Ring Drop on SoulSilver's own arena; Bulbapedia's rules)")
+import random as _r30
+import os as _os30
+import pygame as _pg
+from src.world import pokeathlon as _pa
+from src.states.systems import pokeathlon_events as _pe
+johto(badges=3)
+for _k in [k for k in story.story_flags if k.startswith("athlon_")]:
+    story.story_flags.pop(_k, None)
+story.player_team = [mk(195), mk(80), mk(217), mk(25)]   # (Quagsire, Slowbro, Ursaring)
+check(all(_os30.path.isfile(_os30.path.join(_pe.ART_DIR, n + ".png")) for n in ("ring_arena", "ring_wave_r", "ring_switch", "ring_flag1")),
+      "Ring Drop's own pictures, from the file")
+dome = route("POKEATHLON_DOME", "NATIONAL_PARK")
+_door = next(o for o in g.loader.area_data["STORY_PROGRESSION"]["POKEATHLON_DOME"]["explore_options"] if o.get("door") == "dome")
+_pa.event(dome, _door["event"], [], lambda ls: None)
+g.current_state.pick("stamina")
+for _k in (0, 1, 2):
+    g.current_state.pick(_k)
+_run = g.current_state
+_run.stars = [[{s: _pa.species_stars(m.id)[s][0] for s in _pa.STATS} for m in t["mons"]] for t in _run.teams]   # (the species' usual stars: the day's would make it change)
+check(isinstance(_run, _pe.AthlonState) and _run.order == ["ring", "relay", "block"] and
+      {t["leader"] for t in _run.teams[1:]} <= {_pa.rivals()["teams"][k]["name"] for k in range(15, 20)},
+      f"the reception runs the Stamina Course: Ring Drop, Relay Run, Block Smash, against its own teams ({[t['name'] for t in _run.teams[1:]]})")
+_rd = _pe.RingDrop(_run, _r30.Random(1))
+_me, _o = _rd.tm[0], _rd.tm[1]
+for _t in _rd.tm:
+    _t["cd"] = 99.0; _t["safe"] = 0.0
+_me["u"], _me["v"] = 0.5, 0.5
+_o["u"], _o["v"] = 0.7, 0.5
+_rd.tackle(_me, 1, 0)
+for _i in range(20):
+    _rd.step(1 / 30)
+check(_me["score"] == 1 and _o["fat"][0] > 0 and _o["u"] > 0.75, f"Ring Drop: a tackle that lands: a point, and they're pushed back ({_me['score']}, {_o['u']:.2f})")
+_o["u"], _o["v"], _o["vu"], _o["vv"] = 0.95, 0.5, 0.0, 0.0
+_me["u"], _me["v"], _me["vu"], _me["vv"] = 0.75, 0.5, 0.0, 0.0
+_rd.tackle(_me, 1, 0)
+for _i in range(30):
+    _rd.step(1 / 30)
+check(_me["score"] == 12 and _o["a"] == 1 and _rd.misses[1][0], f"...off the ring: 10 more, and their next comes in ({_me['score']})")
+_me["u"], _me["v"] = 0.9, 0.5
+_rd.tackle(_me, 1, 0)
+_s0 = _me["score"]
+for _i in range(30):
+    _rd.step(1 / 30)
+check(_me["score"] == max(0, _s0 - 10) and _me["a"] == 1, "...off the ring by itself: 10 off")
+_t2 = _rd.tm[2]
+_t2["u"], _t2["v"], _t2["vu"], _t2["vv"], _t2["safe"] = 0.4, 0.4, 0.0, 0.0, 0.0
+_me["u"], _me["v"], _me["vu"], _me["vv"], _me["safe"] = 0.42, 0.42, 0.0, 0.0, 0.0
+_s0 = _me["score"]
+_rd.jump(_me)
+for _i in range(20):
+    _rd.step(1 / 30)
+check(_me["score"] == _s0 + 2, "...a jump that lands on one: 2 points")
+_me["u"], _me["v"] = 0.5, 0.5
+_rd.switch(_me)
+_a0 = _me["a"]
+_me["u"], _me["v"], _me["vu"], _me["vv"] = 0.1, 0.1, 0.0, 0.0
+_rd.switch(_me)
+check(_me["a"] == (_a0 + 1) % 3, "...SWITCH only at your corner")
+_rd = _pe.RingDrop(_run, _r30.Random(3))
+for _i in range(900):
+    _rd.autoplay(); _rd.step(1 / 30)
+_run.ev, _run.phase = _rd, "play"; _run.draw(); _pg.image.save(g.screen, "dev/checks/out/athlon_ring.png")
+while not _rd.done:
+    _rd.autoplay(); _rd.step(1 / 30)
+check(all(t["score"] for t in _rd.tm) and _rd.points[0] == min(200, int(_rd.tm[0]["score"] * 1.5)),
+      f"...a minute of it: 1.5 points a point ({[t['score'] for t in _rd.tm]}, points {_rd.points})")
+_run = _pe.AthlonState(g, dome, "stamina", story.player_team[:3], rng=_r30.Random(7))
+_place, _ln = _run.play_all()
+check(story.story_flags["athlon_records"]["stamina"] == _run.teams[0]["total"] and len(_run.teams[0]["events"]) == 3,
+      f"the whole Stamina Course to the end: place {_place}, the course record ({_ln[:4]})")
+
+print("31) the Pokeathlon's Jump Course (12-14, HGSS: Lamp Jump and Disc Catch on SoulSilver's own art; Bulbapedia's rules)")
+import random as _r31
+import os as _os31
+import pygame as _pg
+from src.world import pokeathlon as _pa
+from src.states.systems import pokeathlon_events as _pe
+johto(badges=3)
+for _k in [k for k in story.story_flags if k.startswith("athlon_")]:
+    story.story_flags.pop(_k, None)
+story.player_team = [mk(123), mk(25), mk(166), mk(22)]   # (Scyther, Pikachu, Ledian)
+check(all(_os31.path.isfile(_os31.path.join(_pe.ART_DIR, n + ".png")) for n in
+          ("lamp_top", "lamp_forest", "lamp_lamp_yellow", "lamp_lamp_out", "disc_pier", "disc_disc", "circle_c1", "circle_rim")),
+      "Lamp Jump's, Disc Catch's and Circle Push's own pictures, from the file")
+dome = route("POKEATHLON_DOME", "NATIONAL_PARK")
+_door = next(o for o in g.loader.area_data["STORY_PROGRESSION"]["POKEATHLON_DOME"]["explore_options"] if o.get("door") == "dome")
+_pa.event(dome, _door["event"], [], lambda ls: None)
+g.current_state.pick("jump")
+for _k in (0, 1, 2):
+    g.current_state.pick(_k)
+_run = g.current_state
+_run.stars[0] = [{s: _pa.species_stars(m.id)[s][0] for s in _pa.STATS} for m in _run.teams[0]["mons"]]   # (the species' usual stars: a Nature's swing for the day would make it change)
+check(isinstance(_run, _pe.AthlonState) and _run.order == ["lamp", "disc", "hurdle"] and set(_pa.BUILT) == set(_pa.COURSES) and
+      {t["leader"] for t in _run.teams[1:]} <= {_pa.rivals()["teams"][k]["name"] for k in range(20, 25)},
+      f"the reception runs the Jump Course - every course open now - against its own teams ({[t['name'] for t in _run.teams[1:]]})")
+# Lamp Jump
+_lj = _pe.LampJump(_run, _r31.Random(1))
+check(len(_lj.LAMPS) == 29 and all(len(fl["lit"]) == 25 for fl in _lj.f), "Lamp Jump: 29 lamps, 25 lit")
+_fl = _lj.f[0]
+_fl["lit"] = set(range(29))
+_m = _fl["m"][0]; _m["x"] = _m["tx"] = 28.0
+for _t in _lj.f[0]["m"][1:]:
+    _t["x"] = _t["tx"] = 200.0
+_fl["m"][2]["x"] = _fl["m"][2]["tx"] = 240.0
+for _o in _lj.f[1:]:
+    for _t in _o["m"]:
+        _t["cd"] = 99.0
+_lj.launch(0, 0)
+for _i in range(90):
+    _lj.step(1 / 30)
+_n = 29 - len(_fl["lit"])
+check(_n >= 2 and _fl["score"] == sum(min(5, k) for k in range(1, _n + 1)), f"...a jump up a column: each lamp 1 more than the last, 5 at most ({_n} lamps, {_fl['score']} points)")
+_lj = _pe.LampJump(_run, _r31.Random(2))
+_a, _b = _lj.f[0]["m"][0], _lj.f[0]["m"][1]
+_b["x"] = _b["tx"] = _a["x"] + 5
+_lj.launch(0, 0)
+for _i in range(6):
+    _lj.step(1 / 30)
+check(_a["stun"] > 0 and _b["stun"] > 0 and _lj.misses[0][0], "...two of yours bumping: both stunned (a miss)")
+_lj = _pe.LampJump(_run, _r31.Random(3))
+for _i in range(900):
+    _lj.autoplay(); _lj.step(1 / 30)
+_run.ev, _run.phase = _lj, "play"; _run.draw(); _pg.image.save(g.screen, "dev/checks/out/athlon_lamp.png")
+while not _lj.done:
+    _lj.autoplay(); _lj.step(1 / 30)
+check(all(fl["score"] for fl in _lj.f) and _lj.points[0] == min(200, int(_lj.f[0]["score"] / 3.5)),
+      f"...a minute of it: a point each 3.5 ({[fl['score'] for fl in _lj.f]}, points {_lj.points})")
+# Disc Catch
+_dc = _pe.DiscCatch(_run, _r31.Random(4))
+check([_dc.zone(*_dc.at(121, y)) for y in (30, 90, 130, 160)] == [1, 2, 3, 5], "Disc Catch: the pier's bands, 1, 2, 3, 5 towards the front")
+_me = _dc.mine(0)
+for _m in _dc.b:
+    _m["x"], _m["y"] = _dc.at(20 + 18 * (_dc.b.index(_m)), 20)   # (all out of the way, at the far end)
+    _m["tx"], _m["ty"] = _m["x"], _m["y"]
+_me["x"], _me["y"] = _dc.at(121, 160); _me["tx"], _me["ty"] = _me["x"], _me["y"]
+_dc.next_disc = 99.0
+_dc.discs = [{"x": _me["x"], "y": _me["y"] - 80, "vx": 0.0, "vy": 200.0}]
+for _i in range(6):
+    _dc.step(1 / 30)
+_dc.jump(_me)
+for _i in range(10):
+    _dc.step(1 / 30)
+check(_dc.got[0] == 5 and not _dc.discs, f"...a disc caught in a jump at the front: 5 points ({_dc.got})")
+_me["tx"], _me["ty"] = _dc.PIER.x - 60, _me["y"]
+for _i in range(300):
+    _dc.step(1 / 30)
+    if _me["out"]:
+        break
+check(_me["out"] and _dc.misses[0][0], "...off the pier, into the water (a miss)")
+for _i in range(100):
+    _dc.step(1 / 30)
+check(not _me["out"] and (_me["x"], _me["y"]) == _me["home"], "...back at its own spot 3 s later")
+_dc = _pe.DiscCatch(_run, _r31.Random(5))
+for _i in range(900):
+    _dc.autoplay(); _dc.step(1 / 30)
+_run.ev = _dc; _run.draw(); _pg.image.save(g.screen, "dev/checks/out/athlon_disc.png")
+while not _dc.done:
+    _dc.autoplay(); _dc.step(1 / 30)
+check(all(_dc.got) and _dc.points[0] == min(200, int(30 + 120 * _dc.got[0] / (12.5 + _dc.got[0]))),
+      f"...a minute of it: 30 + 120 x score / (12.5 + score) ({_dc.got}, points {_dc.points})")
+_cp = _pe.CirclePush(_run, _r31.Random(6))
+for _i in range(200):
+    _cp.autoplay(); _cp.step(1 / 30)
+_run.ev = _cp; _run.draw(); _pg.image.save(g.screen, "dev/checks/out/athlon_circle.png")
+_run = _pe.AthlonState(g, dome, "jump", story.player_team[:3], rng=_r31.Random(7))
+_place, _ln = _run.play_all()
+check(story.story_flags["athlon_records"]["jump"] == _run.teams[0]["total"] and len(_run.teams[0]["events"]) == 3,
+      f"the whole Jump Course to the end: place {_place}, the course record ({_ln[:4]})")
+
+print("32) the Pokeathlon Dome's counters (12-14, HGSS: SoulSilver's own shop lists and Data Cards; Bulbapedia's Aprijuice and star rules)")
+import random as _r32
+import datetime as _dt32
+from src.world import pokeathlon as _pa
+from src.world import pokeathlon_dome as _dm
+from src.states.systems import pokeathlon_events as _pe
+johto(badges=3)
+_f = story.story_flags
+for _k in [k for k in _f if k.startswith("athlon_") or k == "apriblender"]:
+    _f.pop(_k, None)
+_f.pop("unlocked_national_dex", None)
+_sd = _dm.data()
+check(all(len(d["always"]) == 6 and len(d["national_dex"]) == 6 for d in _sd["shop"].values()) and
+      _sd["shop"]["monday"]["always"][0] == ["RED_APRICORN", 200] and ["KINGS_ROCK", 3000] in _sd["shop"]["sunday"]["always"] and
+      ["THUNDER_STONE", 2500] in _sd["shop"]["thursday"]["always"],
+      "the Athlete Shop's week from the file: six prizes a day, six more with the National Pokedex (Monday: Red Apricorn, 200)")
+check([len(s) for s in _sd["cards"]] == [6, 6, 6, 6, 3] and _sd["cards"][4][2] == [27, 9999] and
+      _sd["vending"] == [["FRESH_WATER", 200, 50], ["SODA_POP", 300, 80], ["LEMONADE", 350, 100]],
+      "...the 27 Data Cards in five sets (Card 27: 9,999 points), the vending machine's money and point prices")
+# the stars: Bulbapedia's formula
+check([_pa.to_stars(v) for v in (14, 15, 39, 40, 80, 120, -15, -40)] == [0, 1, 1, 2, 3, 4, -1, -2], "stars from the day's score: Bulbapedia's table")
+_jf = _pa.juice_factor({"flav": [30, 10, 0, 0, 0], "mild": 0})
+check(_jf["power"] == 55 and _jf["stamina"] == 15 and _jf["speed"] == -40 and _jf["skill"] == 0,
+      f"an Aprijuice: strongest x1.5 + 10, next x1.5, the weakest minus the two ({_jf})")
+check(_pa.juice_factor({"flav": [30, 10, 0, 0, 0], "mild": 255})["speed"] == -4, "...a mild one (255) takes only a tenth off")
+# the Apriblender
+_f["apriblender"] = None; _f.pop("apriblender")
+story.inventory["APRICORN_BOX"] = 1
+_b = _dm.blender(story)
+_b["mixing"], _b["steps"] = ["RED_APRICORN"] * 5, 0
+check(_dm.on_travel(g) == [] and _b["mixing"], "the Apriblender: five Red Apricorns in, still mixing after one trip")
+for _i in range(3):
+    _ln = _dm.on_travel(g)
+check(_ln and _b["flav"] == [20, 0, 0, 0, 0] and _b["uses"] == 3, f"...100 steps on (four trips): spicy 20, for three Pokemon ({_b})")
+_j = {"flav": [0] * 5, "mild": 50}
+_dm.mix(_j, "BLK_APRICORN", _r32.Random(1)); _dm.mix(_j, "WHT_APRICORN")
+check(_j["flav"] == [0, 0, 0, 0, 0], f"...a Black Apricorn: +2 to every flavour; a White one -2 to all ({_j})")
+_j = {"flav": [20, 20, 0, 0, 0], "mild": 50}
+_dm.mix(_j, "BLU_APRICORN")
+check(_j["flav"][2] == 4 and _j["mild"] == 40, f"...raising a flavour that isn't one of the two strongest: 10 less mild ({_j})")
+_j = {"flav": [63, 37, 0, 0, 0], "mild": 0}
+_dm.mix(_j, "BLU_APRICORN")
+check(sum(_j["flav"]) == 100 and _j["flav"][2] == 4 and _j["flav"][0] == 59, f"...past 100: the strongest flavour not raised is cut back ({_j})")
+_pk = mk(25); _pk.nature = "BASHFUL"; _pk.__dict__.pop("aprijuice", None)
+_day = _dt32.date(2026, 12, 14)
+_before = _pa.stars(_pk, _day)
+_lines = _dm.feed(story, _pk)
+_after = _pa.stars(_pk, _day)
+check(_pk.__dict__["aprijuice"]["flav"][0] == 20 and _b["uses"] == 2 and _after["power"] >= _before["power"],
+      f"...a Pikachu drinks it, two left: its Power goes up ({_before['power']} -> {_after['power']} stars)")
+_with = _pa.score_of(_pk, "power", _day)
+_jj = _pk.__dict__.pop("aprijuice")
+_without = _pa.score_of(_pk, "power", _day)
+_pk.__dict__["aprijuice"] = _jj
+check(_with - _without == 40, f"...exactly floor(20 x 1.5) + 10 more on Power ({_without} -> {_with})")
+# Athlete Points from the score; the Supreme Cup's 300
+_teams = [{"name": "You", "mons": [mk(25)] * 3, "events": [100, 100, 100], "misses": [False] * 3},
+          {"name": "A", "mons": [mk(25)] * 3, "events": [10, 10, 10], "misses": [True] * 3}]
+_f["athlon_points"] = 0
+_place, _ln = _pa.finish(g, "speed", [dict(t) for t in _teams])
+_tot = 300 + _pa.challenge_bonus([mk(25)] * 3) + 30
+check(_place == 1 and _f["athlon_points"] == _tot + 100, f"your score becomes Athlete Points, +100 for a win ({_f['athlon_points']})")
+_place, _ln = _pa.finish(g, "speed", [dict(t) for t in _teams], supreme=True)
+check(_f["athlon_points"] == 2 * _tot + 400, "...+300 in the Supreme Cup")
+_lose = [dict(_teams[1], name="You"), dict(_teams[0], name="A")]
+_p0 = _f["athlon_points"]
+_place, _ln = _pa.finish(g, "speed", _lose)
+check(_place == 2 and _f["athlon_points"] == _p0 + _lose[0]["total"] and _f["athlon_losses"] == 1, "...and even last place's score counts")
+# the Athlete Shop
+_f["athlon_points"] = 5000
+_mon = _dt32.date(2026, 12, 14)
+from src.states.systems import pokedex as _pdx
+_real_nd = _pdx.has_national_dex
+_pdx.has_national_dex = lambda st: bool(st.story_flags.get("unlocked_national_dex"))   # (the test save has two regional Pokedexes)
+check(len(_dm.todays_prizes(story, _mon)) == 6 and _dm.todays_prizes(story, _mon)[0] == ("RED_APRICORN", 200), "the Athlete Shop on a Monday: its six")
+_red = story.inventory.get("RED_APRICORN", 0)
+_ln1 = _dm.buy_prize(story, 0, _mon); _ln2 = _dm.buy_prize(story, 0, _mon)
+check(story.inventory["RED_APRICORN"] == _red + 1 and _f["athlon_points"] == 4800 and "sold out" in _ln2[0],
+      "...a prize for its points, once a day")
+_dm.buy_prize(story, 0, _mon + _dt32.timedelta(days=7))
+check(story.inventory["RED_APRICORN"] == _red + 2, "...and again next Monday")
+_f["unlocked_national_dex"] = True
+check(len(_dm.todays_prizes(story, _mon)) == 12 and _dm.todays_prizes(story, _mon)[7] == ("KINGS_ROCK", 3000), "...twelve with the National Pokedex")
+_f.pop("unlocked_national_dex", None)
+_pdx.has_national_dex = _real_nd
+# the vending machine
+_money = story.money = 1000
+_ln = _dm.buy_drink(story, 1, False); _ln2 = _dm.buy_drink(story, 2, True)
+check(story.money == 700 and _f["athlon_points"] == 4500 and "Clang" in _ln[0], "the vending machine: Soda Pop for $300, Lemonade for 100 points")
+# Data Cards
+_f["athlon_points"] = 20000
+_left, _why = _dm.card_on_sale(story, _mon)
+for _c, _p in _left:
+    _dm.buy_card(story, _c, _mon)
+_l2, _w2 = _dm.card_on_sale(story, _mon)
+_l3, _w3 = _dm.card_on_sale(story, _mon + _dt32.timedelta(days=1))
+check([c for c, _p in _left] == [1, 2, 3, 4, 5, 6] and _f["athlon_points"] == 20000 - 4000 and _w2 == "later" and
+      [c for c, _p in _l3] == [7, 8, 9, 10, 11, 12], "Data Cards: the first six; then sold out till tomorrow, when the next six come")
+_f["athlon_tally"] = {"dash": 1000, "jump": 12, "time": 3725}
+check(_dm.card_value(story, 3) == "1000" and _dm.card_value(story, 1) == str(_f.get("athlon_wins", 0)) and _dm.card_value(story, 27) == "1:02:05",
+      "...the monitor: what each card counts")
+# the jogger
+_rc = story.inventory.get("RARE_CANDY", 0)
+said.clear()
+_dm.jogger(type("S", (), {"game": g})(), lambda ls: said.extend(ls))
+check(story.inventory["RARE_CANDY"] == _rc + 3 and _f.get("athlon_jogger_candy"), "the jogger outside: 1,000 dashes, three Rare Candies")
+# the Supreme Cup
+_pdx.has_national_dex = lambda st: bool(st.story_flags.get("unlocked_national_dex"))
+check(not _pa.supreme_open(story), "the Supreme Cup: shut before the National Pokedex and the ten records")
+_f["unlocked_national_dex"] = True
+_f["athlon_event_best"] = {k: (v - 1 if k == "hurdle" else v + 1) for k, v in _pa.FIRST_RECORDS.items()}
+_f["athlon_event_best"]["goal"] = 3
+check(not _pa.supreme_open(story) and len(_pa.records_beaten(story)) == 9, "...a record tied isn't beaten")
+_f["athlon_event_best"]["goal"] = 4
+check(_pa.supreme_open(story), "...open with all ten beaten")
+_pdx.has_national_dex = _real_nd
+story.player_team = [mk(123), mk(25), mk(166), mk(22)]
+_run = _pe.AthlonState(g, route("POKEATHLON_DOME", "NATIONAL_PARK"), "jump", story.player_team[:3], rng=_r32.Random(3), supreme=True)
+_rv = _pa.rivals()
+_sup = {_rv["teams"][_rv["courses"]["jump"] * _rv["per_course"] + _rv["supreme"] + k]["name"] for k in range(_rv["per_course"])}
+check({t["leader"] for t in _run.teams[1:]} <= _sup, f"...its own harder teams ({[t['name'] for t in _run.teams[1:]]})")
+_f["athlon_tally"] = {}
+_place, _ln = _run.play_all()
+_t = _f["athlon_tally"]
+check(_t.get("jump", 0) > 0 and _t.get("time", 0) >= 120 and _t.get("event_won", 0) + _t.get("event_lost", 0) == 3 and
+      set(_f["athlon_event_best"]) >= {"lamp", "disc", "hurdle"},
+      f"a course counts for the Data Cards: jumps, time, events won and lost ({_t})")
+# the stand and the reception
+story.inventory["APRICORN_BOX"] = 0
+_f.pop("apriblender", None)
+said.clear()
+_dm.stand(type("S", (), {"game": g})(), lambda ls: said.extend(ls))
+check("apriblender" not in _f and any("carry" in l for l in said), "the Aprijuice stand: no Apricorn Box, no Apriblender")
+story.inventory["APRICORN_BOX"] = 1
+said.clear()
+_dm.stand(type("S", (), {"game": g})(), lambda ls: said.extend(ls))
+check("apriblender" in _f and any("Apriblender" in l for l in said), "...with it: the Apriblender")
+dome = route("POKEATHLON_DOME", "NATIONAL_PARK")
+_door = next(o for o in g.loader.area_data["STORY_PROGRESSION"]["POKEATHLON_DOME"]["explore_options"] if o.get("door") == "dome")
+_pa.event(dome, _door["event"], [], lambda ls: None)
+_rows = [v for _l, v in getattr(g.current_state, "choices", [])]
+g.current_state.pick("shop")
+check({"shop", "vending", "cards", "monitor"} <= set(_rows) and "ATHLETE SHOP" in str(getattr(g.current_state, "title", "")),
+      f"the reception: the courses, the Athlete Shop, the vending machine, the Data Cards and the monitor ({getattr(g.current_state, 'title', '')})")
+frames(2); pygame.image.save(g.screen, "dev/checks/out/athlon_shop.png")
 print(f"##### {fails} failures")

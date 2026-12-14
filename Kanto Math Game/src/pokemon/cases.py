@@ -43,7 +43,7 @@ def _z(key):
 
 def _pokeblock(key):
     try:
-        from src.pokemon.contest import POKEBLOCKS
+        from src.pokemon.contest import ALL_POKEBLOCKS as POKEBLOCKS
     except Exception:
         return key.endswith("_POKEBLOCK")
     return key in POKEBLOCKS

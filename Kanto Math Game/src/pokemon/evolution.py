@@ -31,8 +31,9 @@ def _data(game):
 
 
 def is_night(now=None):
-    hour = (now or __import__("src.world.game_clock", fromlist=["now"]).now()).hour   # (the game's clock)
-    return hour < 6 or hour >= 20
+    """The games' night, 8 PM-6 AM, by the game's clock (src/world/game_clock.py)."""
+    from src.world import game_clock
+    return game_clock.is_night(now)
 
 
 def base_id(poke):
@@ -203,6 +204,10 @@ def evolution_options(game, poke):
     """[(entry_name, target_id, rule)] for everything this Pokemon can evolve into."""
     if getattr(poke, "special", None) == "rowdy_pikachu":
         return []   # (Yellow's partner Pikachu refuses to evolve, stones included: src/pokemon/rowdy.py)
+    if int(getattr(poke, "id", 0) or 0) == 2060:
+        return []   # (the Spiky-eared Pichu never evolves, as HGSS: src/world/spiky_pichu.py)
+    if base_id(poke) == 25 and str(getattr(poke, "form", "")) in ("rock_star", "belle", "pop_star", "phd", "libre", "cosplay"):
+        return []   # (Cosplay Pikachu never evolves, as Omega Ruby / Alpha Sapphire: src/world/spectacular.py - Hoenn G9, 12-14)
     if base_id(poke) == ROCKRUFF or int(getattr(poke, "id", 0) or 0) == 7006:
         return _rockruff_options(game, poke)
     evo_map = game.loader.evolution_map

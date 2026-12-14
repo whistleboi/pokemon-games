@@ -3,7 +3,20 @@
 # rework 11-24, the order below follows the reworked story: the Journal's MAIN steps).
 _menu_links = links
 WALK_GATES = {("PYRITE_TOWN", "PYRITE_BUILDING"): lambda: "PYRITE" in story.badges.get("ORRE", []),
-              ("PYRITE_BUILDING", "THE_UNDER"): lambda: story.inventory.get("ELEVATOR_KEY", 0) > 0}
+              ("PYRITE_BUILDING", "THE_UNDER"): lambda: story.inventory.get("ELEVATOR_KEY", 0) > 0,
+              ("ORRE_SAFARI_GATE", "ORRE_SAFARI_ZONE"): lambda: _safari_desk()}   # (12-14: the gate's desk lets you in - an event, not an exit)
+
+DESK_WAYS = {"ORRE_SAFARI_GATE": ("ORRE_SAFARI_ZONE",)}
+
+
+def _safari_desk():
+    """The Safari Zone's gate desk (the gate's "Safari Desk", {"world": "orre_safari", "desk": True}) lets you in with all
+    eight badges (orre_safari.badge_count, the fan game's rule)."""
+    from src.world import orre_safari as _os
+    gate = g.loader.area_data["STORY_PROGRESSION"].get("ORRE_SAFARI_GATE") or {}
+    desk = any((o.get("event") or {}).get("world") == "orre_safari" and (o.get("event") or {}).get("desk")
+               for o in (gate.get("explore_options") or []) + (gate.get("route_menu") or []) if isinstance(o.get("event"), dict))
+    return desk and _os.badge_count(story) >= _os.BADGES
 
 
 def links(area):
@@ -64,6 +77,7 @@ def walked_links(area):
         d, t = o.get("door"), o.get("target_area") or o.get("target")
         if d and t and d in kinds and t not in out and _open_now(o, st, town):
             out.append(t)
+    out += [t for t in DESK_WAYS.get(area, ()) if t not in out]   # (a desk you walk up to that takes you in: the Safari Zone, 12-14)
     return [t for t in out if WALK_GATES.get((area, t), lambda: True)()]
 
 

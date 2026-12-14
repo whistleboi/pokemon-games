@@ -433,6 +433,10 @@ class RouteActions:
         tried = rods[rods.index(rod):]
         from src.world import version_pools as _vp   # (the save's version's own pools: Galar's Sword / Shield, 12-06)
         _ad = (data.get("STORY_PROGRESSION", {}) or {}).get(area) or {}
+        if area == "JOHTO_SAFARI_ZONE":   # (each Safari area's own rods, its objects in: src/world/johto_safari.py, 12-14)
+            _js = __import__("src.world.johto_safari", fromlist=["pool"]).pool(self.game, rod)
+            if _js:
+                return _js
         for key in ([f"{area}_{r}_PERCENTAGES" for r in tried] + [f"{region}_{r}_POOL_PERCENTAGES" for r in tried]
                     + [f"{rod}_POOL_PERCENTAGES"]):
             key = _vp.pool_name(self.game.story_manager, _ad, key)

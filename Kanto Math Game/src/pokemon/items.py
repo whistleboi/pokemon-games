@@ -108,6 +108,7 @@ FIELD = {
     "BLACK_FLUTE": {"repel": 1, "keep": True, "price": 400, "text": "A black glass flute. Its tune keeps wild Pokemon away for the next route."},
     "WHITE_FLUTE": {"attract": True, "keep": True, "price": 500, "text": "A white glass flute. Play it out on a route to draw in three wild Pokemon."},
     # (11-18: src/world/vs_seeker.py) not sold: given at Vermilion / Route 207, else after a region's 2nd badge
+    "EXPLORER_KIT": {"explorer": True, "keep": True, "price": 0, "text": "Use it outside in Sinnoh to go down into the Underground right below you. Use it again down there to come back up."},
     "POKE_RADAR": {"radar": True, "keep": True, "price": 0, "text": "Use it in tall grass: patches nearby shake, and rare Pokemon may jump out. Keep meeting the same kind to build a chain. It charges as you walk."},
     "VS_SEEKER": {"seeker": True, "keep": True, "price": 0, "text": "Use it out on a route: trainers you've beaten today may want a rematch. It recharges as you walk."},
     "C_GEAR": {"cgear": True, "keep": True, "price": 0, "text": "Black 2's C-Gear: off to the Entralink from routes and towns, your Pass Powers, a Funfest Mission's progress."},   # (12-13: src/world/funfest.py)
@@ -733,6 +734,7 @@ def describe(item):
 
 # (11-22: items the games give that no table above covered; the items_pp suite's "no item without a description")
 OTHER_TEXT = {
+    "RIBBON_LEGEND": "The Legend Ribbon: beat Red on Mt. Silver and every Pokemon on the team wears it (a reward, not a Bag item).",
     "MAX_MUSHROOMS": "Rare mushrooms from the Max Raid dens. Cook three into Max Soup and a Pokemon that can Gigantamax gains the Gigantamax Factor.",
     "DYNITE_ORE": "A glowing ore from the Max Lair. The scientist there trades items for it.",
     "WOODEN_CROWN": "An old wooden crown, worn and weathered. It belongs on the statue in Freezington.",
@@ -764,6 +766,8 @@ OTHER_TEXT = {
     "SPORTY_CAP": "The cap given to the first winner of the Academy Ace Tournament. Wear it with pride!",
     "TEAL_STYLE_CARD": "Kitakami's festival clothes, from Kieran and Carmine's grandma. Proof you're the village's guest.",
     "INDIGO_STYLE_CARD": "Blueberry Academy's uniform and student card, from Director Cyrano.",
+    "SCARLET_BOOK": "A record of an expedition into the Great Crater of Paldea. A name is scrawled on it in a child's hand.",
+    "VIOLET_BOOK": "A record of an expedition into the Great Crater of Paldea. A name is scrawled on it in a child's hand.",
     "ZYGARDE_CELL": "A Cell of Zygarde. Collect them in the Zygarde Cube to put Zygarde together.",
     "ZYGARDE_CUBE": "A case that stores Zygarde Cells and Cores, and teaches Zygarde new moves.",
     "UP_GRADE": "A clear little device. Give it to Porygon and it evolves into Porygon2.",
@@ -995,6 +999,7 @@ STORY_TEXT = {
     "SUITE_KEY": "The key to a lakeside suite at Valor Lakefront. Its owner must be looking for it.",   # (Sinnoh S4, 11-24)
     "OLD_CHARM": "A charm from Cynthia's grandmother, carved from a Pokemon's fang. It must be taken to the Elder in Celestic Town.",   # (Sinnoh, 11-24)
     "WORKS_KEY": "A key that opens the Valley Windworks. Team Galactic's grunts were carrying it.",   # (Sinnoh, 11-24)
+    "POKEWALKER": "Send a Pokemon on a Stroll: your steps earn watts for its Poke Radar and Dowsing, and it comes home stronger.",   # (HGSS; 12-14)
     "SEAL_CASE": "A case for Seals. Stick them on a Pokemon's Ball Capsule, and they burst out as it's sent into battle.",   # (HGSS, Moomoo Farm's twin; 12-14)
     "BERRY_POTS": "Four little pots for growing Berries wherever you go. Water them with the Squirt Bottle.",   # (HGSS, Floria; 12-13)
     "SPRAYDUCK": "A watering can shaped like a Psyduck. It waters the soil where Berries are planted.",   # (Sinnoh, Platinum's Floaroma flower shop; 11-24)
@@ -1127,6 +1132,9 @@ def describe_extra(game, item):
     from src.pokemon import poffin, contest
     if item in contest.POKEBLOCKS:
         return f"A Pokeblock: feed it to a Pokemon to raise its {str(contest.POKEBLOCKS[item]).title()} condition for Contests."
+    if item in contest.ALL_POKEBLOCKS:   # (ORAS's "+" and Rainbow blocks - Hoenn G9 part 4)
+        which = "all five conditions" if contest.ALL_POKEBLOCKS[item] == "ALL" else f"its {contest.ALL_POKEBLOCKS[item].title()} condition"
+        return f"A {'fine ' if item.endswith('_PLUS') else ''}Pokeblock: feed it to a Pokemon to raise {which} for Contests."
     if item in poffin.BERRIES:
         return f"A Berry ({poffin.berry_label(item)}). Plant it, or make it into Pokeblocks and Poffins."
     return ""

@@ -23,6 +23,10 @@ LEGENDS = {
     "HOENN_MIRAGE_ISLANDS": ["mirage_articuno", "mirage_zapdos", "mirage_moltres", "mirage_mewtwo", "mirage_celebi"],
 }
 ISLAND_LEGENDS = LEGENDS["HOENN_MIRAGE_ISLANDS"]
+# Hoopa (Hoenn G13, 12-14): the rings the Mirage legends come out of are Hoopa's (ORAS); once every one of them is caught,
+# Hoopa itself comes out of its ring at the back of the Mirage Islands, every landing till caught (ORAS's Hoopa was an
+# event gift at Lv 50; ours is met here). Its SEEK option's condition: "mirage_here_mirage_hoopa".
+HOOPA = "mirage_hoopa"
 
 # ORAS's places for each kind of Mirage spot ("Mirage spot", Bulbapedia), as near as the map picture allows: their order
 # is the order of the places' once-only items (town_maps/soaring.py MIRAGE_ITEMS).
@@ -129,6 +133,11 @@ def on_landing(story, area, place=None, rng=random):
         i = places.index(tuple(place)) if place and tuple(place) in places else 0
         mark_place(story, kind, i)
     legends = LEGENDS.get(area)
+    if area == "HOENN_MIRAGE_ISLANDS":
+        story.story_flags.pop(f"mirage_here_{HOOPA}", None)
+        if not story.story_flags.get(HOOPA) and all(caught_all(story, ls) for ls in LEGENDS.values()):
+            story.story_flags[f"mirage_here_{HOOPA}"] = True
+            return " Something is moving inside the golden ring..."
     if legends and roll_visit(story, legends, rng) is None and not caught_all(story, legends):
         return " It's very quiet here this time..."
     return ""

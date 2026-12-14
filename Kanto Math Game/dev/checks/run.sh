@@ -43,8 +43,8 @@ for t in "${names[@]}"; do
   n=$(count "$t" "$L" $ex 2> "$RUN/note.txt")   # (its notes printed under its own line)
   total=$((total + n))
   k=$(checks "$L")
-  note_time "$t" $((SECONDS - s)) "$n" "$k"
-  echo "== $t: $n fails ($((SECONDS - s)) s, $k checks)"
+  note_time "$t" $((SECONDS - s)) "$n" "$k" "$(peak "$L")"
+  echo "== $t: $n fails ($((SECONDS - s)) s, $k checks$(mb "$L"))"
   cat "$RUN/note.txt" 2>/dev/null; base_warn "$t" "$k"
   if [ $VERBOSE = 1 ]; then grep -v '^Sync: ' "$L"; else grep -E 'FAIL |Traceback|(Syntax|Indentation)Error' -B3 -A3 "$L" | grep -vE '^--$|##### 0 fail' | head -40; fi
   cp "$L" "$O/run_$(fname "$t").log"   # (the whole output, where it always was)

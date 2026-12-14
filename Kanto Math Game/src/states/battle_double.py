@@ -868,6 +868,7 @@ class DoubleBattleState(TrainerBattleState):
         lines = self._weather_end_of_turn() + self.effects_end_of_turn()
         lines += [ln for ln in extra if ln not in lines]
         lines += self.dynamax_end_of_turn()   # (three turns up: back to normal; G-Max fire and vines)
+        lines += __import__("src.states.battle_hp_forms", fromlist=["end_of_turn"]).end_of_turn(self, self.battlers("opponent"))   # (a form change at set HP points, 12-14)
         for m in self.battlers("player") + self.battlers("opponent"):
             self.vol(m).pop("helping_hand", None)
             self.vol(m).pop("center_of_attention", None)
@@ -1156,7 +1157,8 @@ class DoubleBattleState(TrainerBattleState):
 def battle_options(t_info):
     """A trainer's battle options from its data: "battle_options": {...}, or "double" / "no_switch" on the trainer."""
     opts = dict((t_info or {}).get("battle_options") or {})
-    for key in ("double", "triple", "rotation", "no_switch", "no_bag", "music"):   # ("music": the battle's own track, e.g. "orre/willie_battle")
+    for key in ("double", "triple", "rotation", "no_switch", "no_bag", "music", "no_xp", "no_prize"):   # ("music": the battle's own track, e.g. "orre/willie_battle";
+    #  "no_xp" / "no_prize": no Exp., no prize money - Emerald's Trainer Hill, on the trainer so two can still battle you together)
         if (t_info or {}).get(key):
             opts.setdefault(key, t_info[key])
     from src.ui import theme   # (a walking partner with you: a pair battles you both, and they heal you after; walk_partners.py)

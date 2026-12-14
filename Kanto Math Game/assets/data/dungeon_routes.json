@@ -1693,6 +1693,8 @@
   "HOENN_BATTLE_FRONTIER": {
     "style": "field"
   },
+  "HOENN_TRAINER_HILL": {"style": "building", "wild": [0, 0], "loot": {"per_floor": [0, 0], "items": {}}, "tm_spots": []},
+  "HOENN_BATTLE_PYRAMID": {"style": "building", "wild": [3, 5], "loot": {"per_floor": [4, 6], "items": {}}, "tm_spots": []},
   "JOHTO_BATTLE_FRONTIER": {
     "style": "field"
   },

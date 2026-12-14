@@ -184,7 +184,6 @@
   "VALOR_LAKEFRONT_PERCENTAGES": {"400": 30, "203": 25, "397": 25, "402": 10, "228": 10},
   "SENDOFF_SPRING_PERCENTAGES": {"75": 32, "400": 30, "397": 17, "433": 10, "356": 8, "42": 3},
   "OREBURGH_GATE_PERCENTAGES": {"41": 48, "54": 35, "74": 15, "42": 2},
-  "GRAND_UNDERGROUND_PERCENTAGES": { "108": 18, "111": 18, "123": 15, "229": 11, "220": 10, "333": 7, "207": 7, "81": 5, "280": 5, "238": 4 },
   "ETERNA_CITY_DAY_PERCENTAGES": {"406": 38, "399": 30, "265": 10, "266": 10, "268": 10, "267": 1, "269": 1},
   "SINNOH_ETERNA_CITY_MORNING_PERCENTAGES": {"406": 28, "399": 30, "265": 10, "266": 10, "268": 10, "267": 1, "269": 1, "401": 10},
   "ETERNA_CITY_GOOD_ROD_PERCENTAGES": {"129": 55, "339": 45},
@@ -402,22 +401,10 @@
       "route_name": "Grand Underground",
       "region": "SINNOH",
       "battle_type": "cave",
-      "wild_pool_percentages": "GRAND_UNDERGROUND_PERCENTAGES",
-      "min_rounds": 1,
+      "wild_pool_percentages": null,
+      "min_rounds": 0,
       "trainer_pool": [],
       "route_menu": [
-        {
-          "text": "CATCH WILD PKMN",
-          "action": "CATCH",
-          "condition": "has_balls",
-          "color": "BLUE"
-        },
-        {
-          "text": "BATTLE WILD PKMN",
-          "action": "BATTLE",
-          "condition": "can_battle",
-          "color": "GREEN"
-        },
         {
           "text": "Eterna City",
           "action": "EXIT",
@@ -994,6 +981,7 @@
         "wild_levels": {"land": [23, 54]}
     },
     "SINNOH_ROUTE_227": {
+        "map_fx": [{"fx": "ASH", "floors": [0]}],
         "surf_pool_percentages": "SINNOH_ROUTE_227_SURF_PERCENTAGES",
         "area_type": "wild_route",
         "route_name": "Route 227",
@@ -1749,6 +1737,7 @@
         "wild_levels": {"land": [12, 16]}
     },
     "MT_CORONET_BASE": {
+        "weather_floors": {"3": "SNOW", "5": "SNOW"},
         "surf_pool_percentages": "MT_CORONET_BASE_SURF_PERCENTAGES",
         "area_type": "dungeon",
         "route_name": "Mt. Coronet",
@@ -2837,7 +2826,6 @@
             {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
             {"text": "FISH", "action": "FISH", "condition": "can_fish", "color": "ORANGE"},
             {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "can_battle", "color": "GREEN"},
-            {"text": "SEA TEMPLE", "target_area": "SEA_TEMPLE", "action": "EXIT", "color": "GOLD", "condition": "beat_sinnoh_champion"},
             {"text": "Sunyshore City", "action": "EXIT", "target_area": "SUNYSHORE_CITY", "condition": "can_exit", "color": "RED"},
             {"text": "TM050", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_tm050_sinnoh_route_223_w223_8_76", "event": {"lines": ["A TM (Rain-Dance), lying in the grass."], "gift_item": {"TM050": 1}, "flag": "got_tm050_sinnoh_route_223_w223_8_76"}},
             {"text": "ULTRA BALL", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_ultra_ball_sinnoh_route_223_w223_18_41", "event": {"lines": ["An Ultra Ball, dropped by the path."], "gift_item": {"ULTRA_BALL": 1}, "flag": "got_ultra_ball_sinnoh_route_223_w223_18_41"}},
@@ -2896,6 +2884,7 @@
         "surf_pool_percentages": "TURNBACK_CAVE_SURF_PERCENTAGES"
     },
     "STARK_MOUNTAIN": {
+        "map_fx": [{"fx": "ASH", "floors": [0]}],
         "area_type": "dungeon",
         "route_name": "Stark Mountain",
         "region": "SINNOH",
@@ -3003,21 +2992,6 @@
         "next_area": "SINNOH_ROUTE_224",
         "day_pool_percentages": "SINNOH_FLOWER_PARADISE_DAY_PERCENTAGES",
         "night_pool_percentages": "SINNOH_FLOWER_PARADISE_NIGHT_PERCENTAGES"
-    },
-    "SEA_TEMPLE": {
-      "area_type": "dungeon",
-      "route_name": "Sea Temple",
-      "region": "SINNOH",
-      "battle_type": "ocean",
-      "backgrounds": { "main": "sea_temple.png" },
-      "min_rounds": 0,
-      "trainer_pool": [],
-      "route_menu": [
-        { "text": "Meet Manaphy", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD" },
-        { "text": "Route 223", "action": "EXIT", "target_area": "SINNOH_ROUTE_223", "condition": "can_exit", "color": "RED" }
-      ],
-      "area_boss": { "id": 490, "name": "Manaphy", "victory_flag": "SEA_TEMPLE_boss_defeated" },
-      "next_area": "SINNOH_ROUTE_223"
     }
   },
   "JOURNAL_MISSIONS": [

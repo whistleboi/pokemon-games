@@ -348,18 +348,135 @@ def _museum_queue(maps):
             bar.append(b)
 
 
-def _home_tv(maps):
-    """Dev Map clean-hoenn-main-swarm-tv: the TV in your house (Emerald's, at 4,4 in the picture) tells today's mass outbreak
-    once there is one (swarms.SWARMS["HOENN"], after the Hall of Fame); otherwise it's just the TV."""
-    m = maps.get("LITTLEROOT_TOWN")
-    room = ((m or {}).get("rooms") or {}).get("home")
-    if not room or "!" in "".join(room["art"]):
+# Every TV in Hoenn's houses: Emerald's own (behaviour 0x86 in the game file, kanto_handoff/hoenn_rom_tools em/*.json),
+# (area, room, x, y) in our rooms. Not built here: Emerald maps 18_0 and 2_1
+# and three Frontier lounges (26_45, 26_47, 26_52).
+TVS = [("LITTLEROOT_TOWN", "home", 4, 4), ("LITTLEROOT_TOWN", "home_2", 4, 1), ("LITTLEROOT_TOWN", "rival", 6, 4),
+       ("LITTLEROOT_TOWN", "rival_2", 4, 1), ("PETALBURG_CITY", "wally_home", 2, 1), ("RUSTBORO_CITY", "trade_house", 3, 1),
+       ("RUSTBORO_CITY", "school_house", 8, 1), ("RUSTBORO_CITY", "nickname_house", 8, 1), ("DEWFORD_TOWN", "island_house", 5, 1),
+       ("DEWFORD_TOWN", "hall", 9, 1), ("SLATEPORT_CITY", "nature_house", 2, 1), ("MAUVILLE_CITY", "rock_smash_house", 2, 1),
+       ("VERDANTURF_TOWN", "friend_house", 2, 1), ("HOENN_ROUTE_111", "rest_house", 5, 1), ("FALLARBOR_TOWN", "reminder_house", 2, 1),
+       ("HOENN_ROUTE_114", "fossil_house", 9, 1), ("LAVARIDGE_TOWN", "egg_house", 5, 1),
+       ("FORTREE_CITY_UPPER", "hidden_power_house", 6, 1), ("FORTREE_CITY_UPPER", "wingull_house", 6, 1),
+       ("LILYCOVE_CITY", "motel", 10, 1), ("LILYCOVE_CITY", "pokeblock_house", 2, 1), ("LILYCOVE_CITY", "move_deleter", 2, 1),
+       ("LILYCOVE_CITY", "fan_club", 8, 1), ("HOENN_ROUTE_123", "berry_master", 2, 1), ("MOSSDEEP_CITY", "block_house", 2, 1),
+       ("MOSSDEEP_CITY", "rod_house", 2, 1), ("PACIFIDLOG_TOWN", "friend_house", 7, 1), ("PACIFIDLOG_TOWN", "sky_house", 7, 1),
+       ("SOOTOPOLIS_CITY", "brick_house", 7, 1), ("SOOTOPOLIS_CITY", "ruin_house", 7, 1), ("SOOTOPOLIS_CITY", "crater_house", 7, 1),
+       ("SOOTOPOLIS_CITY", "old_trainer", 7, 1), ("HOENN_BATTLE_FRONTIER", "lounge_trade", 4, 2),
+       ("HOENN_BATTLE_FRONTIER", "lounge_tutors", 4, 2), ("HOENN_BATTLE_FRONTIER", "lounge_bet", 4, 2),
+       ("HOENN_BATTLE_FRONTIER", "lounge_breeder", 4, 2), ("HOENN_BATTLE_FRONTIER", "lounge_whisper", 4, 2),
+       ("HOENN_BATTLE_FRONTIER", "lounge_news", 6, 1)]
+TV_LINE = "It's a TV."
+
+
+def _tvs(maps):
+    """Hoenn G13e (12-14): every TV shows Emerald's TV shows (src/world/hoenn_tv.py) - the outbreak news first while there
+    is one (Dev Map clean-hoenn-main-swarm-tv: once only your house's TV). Each TV becomes a sign ('!', its line in reading
+    order) that runs the show."""
+    for area, rk, x, y in TVS:
+        room = (((maps.get(area) or {}).get("rooms") or {}).get(rk))
+        if not room or room["art"][y][x] != "c":
+            continue
+        room["art"][y] = room["art"][y][:x] + "!" + room["art"][y][x + 1:]
+        spots = [(cx, cy) for cy, row in enumerate(room["art"]) for cx, c in enumerate(row) if c == "!"]
+        signs = room.setdefault("signs", [])
+        signs.insert(spots.index((x, y)), [TV_LINE])
+        room.setdefault("sign_events", {})[f"{x},{y}"] = {"text": "TV", "action": "EVENT",
+                                                         "event": {"world": "hoenn_tv", "tv": f"{area}:{rk}"}}
+
+
+# Hoenn G9 part 2 (12-14): Omega Ruby / Alpha Sapphire's four Contest Halls. Lilycove keeps Emerald's own lobby; Slateport,
+# Verdanturf and Fallarbor (Emerald's Battle Tents stand there) get the same lobby (Ruby and Sapphire built all four halls
+# from Lilycove's: Emerald map 13_4), reached by the Contest Hall guide at the Tent's counter. Each lobby: the reception
+# (the town's Contest Hall), a few visitors in our own words, and by the door the fans who wait after a contest with gifts
+# (src/world/spectacular.py). The Lilycove lobby's doors up to its stage hall stay Lilycove's own.
+HALL_FOLK = {
+    "SLATEPORT_CITY": {"14,2": "Prize desk",
+                       "3,4": ("Sailor fan", "I sail back to Slateport for every Contest. The sea air makes the Water types sparkle!"),
+                       "8,7": ("Market shopper", "I bought a scarf at the market for my Pokemon. If it matches the Contest, the audience loves it!"),
+                       "23,8": ("Combo coach", "Some moves follow others well. Use the right one next turn and the audience gives you three more hearts!"),
+                       "26,5": ("Shy entrant", "Normal Rank first... then Super, Hyper and Master. One win at a time!")},
+    "VERDANTURF_TOWN": {"14,2": "Prize desk",
+                        "3,4": ("Wind lover", "The wind here is so gentle. My Pokemon's coat stays beautiful all day."),
+                        "8,7": ("Repeat watcher", "Using the same move twice in a row? The audience gets bored and you lose a heart!"),
+                        "23,8": ("Mega dreamer", "When the audience is wildly excited, a Pokemon holding its Mega Stone Mega Evolves on stage!"),
+                        "26,5": ("Quiet grandpa", "I come to watch the young ones. Every Contest is a little festival.")},
+    "FALLARBOR_TOWN": {"14,2": "Prize desk",
+                       "3,4": ("Ash-dusted girl", "The volcanic ash got on my Pokemon's fur... a little grooming and it's Contest-ready!"),
+                       "8,7": ("Startle survivor", "Some moves startle the Pokemon that went before them. Going last can be scary!"),
+                       "23,8": ("Order thinker", "The best appeal last turn goes first next turn. Some moves change the order, too."),
+                       "26,5": ("Professor's helper", "Prof. Cozmo says even meteorites look pretty under the stage lights.")},
+}
+HALL_FAN = (13, 10)
+HALL_COSPLAY = (5, 10)
+HALL_BLENDERS = ((23, 5), (27, 5), (23, 9), (27, 9))
+
+
+def _contest_halls(maps):
+    import copy
+    lily = ((maps.get("LILYCOVE_CITY") or {}).get("rooms") or {}).get("contest_lobby")
+    if not lily:
         return
-    row = room["art"][4]
-    room["art"][4] = row[:4] + "!" + row[5:]
-    room["signs"] = [["The TV's on. A cooking show... Mom's favourite."]]
-    room["sign_events"] = {"4,4": {"text": "TV", "action": "EVENT",
-                                   "event": {"swarm_news": "HOENN", "lines": ["The TV's on. A cooking show... Mom's favourite."]}}}
+    fan = {"text": "Fans", "action": "EVENT", "event": {"world": "spectacular", "fans": True, "lines": []},
+           "condition": ["world:spectacular:fans"]}
+    for key, folk in HALL_FOLK.items():
+        m = maps.get(key)
+        tent = ((m or {}).get("rooms") or {}).get("tent")
+        if not tent:
+            continue
+        old = [(x, y) for y, r in enumerate(lily["art"]) for x, c in enumerate(r) if c == "N"]
+        old_people = dict(zip(old, lily["people"]))
+        room = copy.deepcopy(lily)
+        rows = [list(r) for r in room["art"]]
+        people, moves = [], {}
+        for (x, y) in old:
+            k = f"{x},{y}"
+            if k in folk or (x, y) == (15, 2):
+                who = folk.get(k)
+                if (x, y) == (15, 2):
+                    who = "door:contest"
+                elif who == "Prize desk":
+                    who = old_people[(x, y)]
+                else:
+                    who = {"text": who[0], "action": "EVENT", "event": {"lines": [who[1]]}}
+                people.append(who)
+                if k in lily.get("moves", {}):
+                    moves[k] = lily["moves"][k]
+            else:
+                rows[y][x] = "."   # (every visitor's spot in 13_4 is open floor in Emerald: checked 12-14)
+        for y, r in enumerate(rows):   # (the doors up to Lilycove's stage hall: not in these towns)
+            for x, c in enumerate(r):
+                if c == "<":
+                    rows[y][x] = "c"
+        room["art"] = ["".join(r) for r in rows]
+        room["people"], room["moves"] = people, moves
+        room["exits"] = {"n": tent["exits"]["n"]}
+        room["title"] = "Contest Hall"
+        m["rooms"]["contest_lobby"] = room
+        tent["people"] = [{"text": "Contest Hall guide", "action": "EVENT",
+                           "event": {"world": "spectacular", "lobby": "contest_lobby",
+                                     "lines": ["The Contest Hall is right through here. Good luck on stage!"]}}
+                          if q == "door:contest" else q for q in tent["people"]]
+    for key in list(HALL_FOLK) + ["LILYCOVE_CITY"]:
+        room = (((maps.get(key) or {}).get("rooms") or {}).get("contest_lobby"))
+        if room:
+            _F._put(room, "N", "people", [[HALL_FAN[0], HALL_FAN[1], dict(fan)]])
+            # (G9 part 4: the Berry Blenders on the lobby's four tables - each a sign that starts the Blender)
+            for bx, by in HALL_BLENDERS:
+                if room["art"][by][bx] != "c":
+                    continue
+                room["art"][by] = room["art"][by][:bx] + "!" + room["art"][by][bx + 1:]
+                spots = [(cx, cy) for cy, row in enumerate(room["art"]) for cx, c in enumerate(row) if c == "!"]
+                room.setdefault("signs", []).insert(spots.index((bx, by)), ["A Berry Blender. Blend Berries with the people here!"])
+                room.setdefault("sign_events", {})[f"{bx},{by}"] = {"text": "Berry Blender", "action": "EVENT",
+                                                                     "event": {"world": "spectacular", "blender": True}}
+            # (G9 part 3: Cosplay Pikachu - its giver after your first contest, then the Breeder who changes its costume)
+            _F._put(room, "N", "people", [[HALL_COSPLAY[0], HALL_COSPLAY[1], [
+                {"text": "Pikachu lover", "action": "EVENT", "event": {"world": "spectacular", "cosplay": "gift", "lines": []},
+                 "condition": ["world:spectacular:cosplay_gift"]},
+                {"text": "Costume Breeder", "action": "EVENT", "event": {"world": "spectacular", "cosplay": "change", "lines": []},
+                 "condition": ["world:spectacular:cosplay_owner"]}]]])
+
 
 
 def _emerald_paths(maps):
@@ -801,10 +918,111 @@ def _seabeds(maps):
                  figure_floors=on)
 
 
+def _oras_scenes(maps):
+    """Story scenes played as ORAS plays them (G10, 12-14: oras_cast.py, from hoenn_oras_scenes.json - Omega Ruby's own
+    steps; our 2D sheets, our own words). Each replaces the cast of one of our scenes, keeping its trigger, condition
+    and flag."""
+    from . import oras_cast as _oc
+    m = maps.get("LITTLEROOT_TOWN")
+    if m:
+        # Littleroot (zone 6, script 12): Mom stops you at the edge of town after your first Pokemon, walks up, has her
+        # say, then runs back home (ORAS shows off the Running Shoes here). Its tiles onto ours by its doors (part 3).
+        f = _oc.zone_fit(6)
+        cast = _oc.cast(6, 12, f, None, {
+            1: ["Mom: {player_name}! Wait a moment!"],
+            2: ["Mom: {player_name}! Did you meet the Professor? And you've got a Pok\u00e9mon of your own!"],
+            5: ["Mom: I'm so proud of you. Just don't push yourself too hard. Come home whenever you need a rest!"],
+        }, pick={"gender": 0}, start={6: (5, 9)})
+        for sc in m.get("scenes") or []:
+            if sc.get("flag") == "hoenn_mom_sendoff":
+                sc["cast"] = cast
+                sc["oras"] = [6, 12]
+    if m:
+        # The truck (G11 part 3; ORAS zone 5, scripts 1/3: you step east out of the moving truck's back, then Mom, zone 6
+        # script 13, greets you outside and goes in). The truck is Emerald's own (object 94, read from the game by
+        # hoenn_rom_tools/em_obj.py) at Emerald's own spot by your house, (2,10); you start at its open back (REGION_START
+        # "start_pos"), and it stays till you've been out to Route 101.
+        gone = {"flag_condition": "hoenn_birch_chased"}
+        m.setdefault("barred", []).extend([
+            {"tiles": [[2, 10]], "look": "ow:em:truck", "until": gone, "lines": ["The moving truck. The movers are still unloading boxes."]},
+            {"tiles": [[1, 9], [2, 9], [3, 9], [1, 10]], "look": "unseen", "until": gone, "lines": ["The moving truck."]}])
+        m.setdefault("scenes", []).insert(0, {
+            "trigger": "enter", "condition": ["not:received_starter_hoenn", "not:hoenn_birch_chased"], "flag": "hoenn_truck_intro",
+            "oras": [5, 1], "cast": [
+                {"you_by": [[1, 0]], "face": "r"},
+                {"sheet": "b2_mom.png", "from": [5, 9], "to": "player", "leave": [5, 9], "lines": [
+                    "Mom: {player_name}, we're here! This is Littleroot Town, our new home in Hoenn.",
+                    "Mom: The movers' Pok\u00e9mon are bringing in the boxes, so it's a mess inside for now.",
+                    "Mom: Professor Birch lives right here in town. Why don't you go and say hello?"]}]})
+    m = maps.get("HOENN_ROUTE_101")
+    if m:
+        # Route 101 (zone 23, script 1; G11 part 1): Birch cries for help, the screen fades in on him running rings in the
+        # grass with a Poochyena at his heels, you run up, it rounds on you, he begs you to take a Pokemon from his bag -
+        # then the bag and the battle as ever (hoenn_area_data's starter_event, "scene_flag"). The route has no doors to fit
+        # by: its chase ring is set on our grass by hand (Birch's last stand, ORAS 95,147 = ours 9,13, where he stays).
+        f = lambda t: (int(round(9 + (t[0] - 95) * 0.6)), int(round(13 + (t[1] - 147) * 0.6)))
+        cast = _oc.cast(23, 1, f, {4: "em_64.png"}, {      # (4: ORAS's Birch at a stand, a model of its own)
+            0: ["Help! Somebody, help me!"],
+            1: ["Professor Birch: You there! Please, help me! This Poochyena won't leave me be! In my bag - grab a Pok\u00e9 Ball!"],
+        }, start={5: (6, 15), 2: (5, 15)})
+        m.setdefault("scenes", []).insert(0, {"trigger": "enter", "condition": "not:received_starter_hoenn",
+                                              "flag": "hoenn_birch_chased", "cast": cast, "oras": [23, 1]})
+        for bar in m.get("barred") or []:      # (Birch and the Poochyena stand where the chase left them; the bag too)
+            if bar.get("look") in ("sheet:em_64.png", "mon:261", "ow:em:bag"):
+                bar["when"] = {"flag_condition": "hoenn_birch_chased"}
+    m = maps.get("HOENN_ROUTE_102")
+    if m:
+        # Wally's lesson, walked (zone 24, script 6; G11 part 2): Norman sends you both out (story event norman_wally ->
+        # here); Wally comes up from Petalburg, you go to the grass together, he steps in, something stirs, the catch
+        # (the catching screen, WallyCatchState), back out, his thanks, and you both head back to the Gym. ORAS's west
+        # end of the route onto our west grass by hand (no doors): its 130,133 (the grass) = ours 8,6.
+        f = lambda t: (int(round(1 + (t[0] - 120) * 0.7)), int(round(8 + (t[1] - 136) * 0.7)))
+        words = {
+            0: ["Wally: So this is where wild Pok\u00e9mon live... The grass is taller than I thought."],
+            1: ["Wally: I'll go in a little way. Zigzagoon, stay close to me, okay?"],
+            2: ["Wally: Th-the grass moved! There's a Pok\u00e9mon in there!"],
+            3: ["Wally: Here I go!"],
+            4: ["Wally: I caught a Ralts! Me! Thank you for staying with me, {player_name}.",
+                "Wally: Let's go back and show your dad!"],
+        }
+        cast = _oc.cast(24, 6, f, {2: "em_135.png"}, words)
+        for c in cast:
+            if c.get("lines") == words[3]:
+                c["event"] = {"lines": ["Wally creeps into the tall grass with Zigzagoon at his side..."], "scene": "wally_catch",
+                              "after": ["Wally: It's in the Ball... it's really in there!"]}
+        m.setdefault("scenes", []).insert(0, {
+            "trigger": "enter", "condition": "hoenn_wally_lesson", "flag_condition": "not helped_wally",
+            "flag": "hoenn_wally_caught", "cast": cast, "oras": [24, 6],
+            "event": {"lines": ["Norman: Wally, you caught a Pok\u00e9mon on your own. Well done!",
+                                "Wally: I'll take good care of Ralts. Thank you both! I'm off to Verdanturf now.",
+                                "Norman: {player_name}, I'm a Gym Leader. Earn four badges, then come and challenge me.",
+                                "Norman: Start with Roxanne in Rustboro City, past Route 104 and Petalburg Woods."],
+                      "flag": "helped_wally", "travel": "PETALBURG_CITY", "land": ["gym", 4, 4]}})
+        for p in (maps.get("HOENN_ROUTE_104") or {}).get("people") or []:
+            if isinstance(p, dict) and p.get("text") == "Mr. Briney":
+                # Mr. Briney's boat (G11 part 3; ORAS zone 27 script 11: will you sail? then off, the boat over the sea): once
+                # Mr. Stone has sent you, he asks, and the boat crosses Emerald's own sea map by map (hoenn_area_data
+                # RIDE_SCENES "hoenn_briney_dewford") to Dewford's pier.
+                p["event"] = {"stages": [{"ready": ["met_mr_stone"],
+                                          "lines": ["Mr. Briney: Ahoy, {player_name}! Peeko and the sea are calling. Shall we sail?"],
+                                          "ask": "SAIL TO?", "cancel": ["Mr. Briney: Whenever you're ready. Peeko and I will wait right here."],
+                                          "travel_choices": [{"text": "Dewford Town", "to": "DEWFORD_TOWN", "land": [None, 11, 9],
+                                                              "ride": "hoenn_briney_dewford"}]}],
+                              "done": p["event"]["lines"]}
+        for sc in (maps.get("PETALBURG_CITY") or {}).get("scenes") or []:   # (Dad's welcome: then off with Wally, walked)
+            if sc.get("then") == "event:norman_wally":
+                sc["then"] = "event:norman_wally_walk"
+                sc["lines"] = list(sc.get("lines") or []) + [
+                    "A thin boy comes up behind your dad. Wally: Um... excuse me. I'm Wally.",
+                    "Wally: I'm moving to Verdanturf Town, where the air is cleaner. I'd like a Pok\u00e9mon to keep me company...",
+                    "Wally: But I've never caught one before.",
+                    "Norman: Then borrow my Zigzagoon and this Pok\u00e9 Ball. {player_name}, go with Wally to Route 102!"]
+
+
 def apply(maps):
     _slateport_sub(maps)
     _museum_queue(maps)
-    _home_tv(maps)
+    _tvs(maps)
     _emerald_paths(maps)
     _lavaridge_pads(maps)
     _slateport_dock(maps)
@@ -828,6 +1046,7 @@ def apply(maps):
     _wallace_131(maps)
     _jagged_lookout(maps)
     _h7(maps)
+    _oras_scenes(maps)
     for key, floor, room, x, y, who in PEOPLE:
         m = maps.get(key)
         if m:
@@ -875,3 +1094,4 @@ def apply(maps):
         p["people"][i] = list(more) + (had if isinstance(had, list) else [had])
     _seabeds(maps)
     _route110_grunts(maps)   # (after PEOPLE: two of the five are placed there)
+    _contest_halls(maps)   # (G9 part 2: the Contest Hall lobbies)

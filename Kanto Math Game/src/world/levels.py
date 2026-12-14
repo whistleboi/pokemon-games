@@ -430,6 +430,10 @@ def _set_wild(game, pokemon, area_key, kind=None):
         slot = slot_level(game, area_key, pokemon.id, kind)
         if slot:
             pokemon.level = slot
+        if area_key == "JOHTO_SAFARI_ZONE":   # (the Safari area's own slot levels, its objects' too: src/world/johto_safari.py, 12-14)
+            slot = __import__("src.world.johto_safari", fromlist=["level"]).level(game, pokemon.id, kind)
+            if slot:
+                pokemon.level = slot
         pokemon.current_hp = pokemon.get_max_hp()
     return pokemon
 
