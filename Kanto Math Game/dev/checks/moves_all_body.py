@@ -227,9 +227,11 @@ check(r_hi == 102 and power(b, "RETURN") == 1 and power(b, "FRUSTRATION") == 102
       f"Return / Frustration by friendship: {r_hi} at 255, Frustration {power(b, 'FRUSTRATION')} at 0")
 b = duel(["GYRO-BALL", "ELECTRO-BALL"], me=208, foe=101)   # Steelix (slow) vs Electrode (fast)
 gyro = power(b, "GYRO-BALL")
+_sp_s, _sp_f = b._speed(b.player_pokemon), b._speed(b.opponent_pokemon)   # (Checks 12-14: their IVs and natures are drawn,
+#  so a fixed ">= 100" fell to 99 once the draws moved; the games' rule, 25 x theirs / yours + 1 (most 150), and still strong)
 b2 = duel(["ELECTRO-BALL"], me=101, foe=208)
-check(gyro >= 100 and power(b, "ELECTRO-BALL") == 40 and power(b2, "ELECTRO-BALL") >= 120,
-      f"Gyro Ball slow vs fast: {gyro}; Electro Ball {power(b, 'ELECTRO-BALL')} slow, {power(b2, 'ELECTRO-BALL')} fast")
+check(gyro == min(150, int(25 * _sp_f / _sp_s) + 1) and gyro >= 80 and power(b, "ELECTRO-BALL") == 40 and power(b2, "ELECTRO-BALL") >= 120,
+      f"Gyro Ball slow vs fast: {gyro} (Speed {_sp_s:.0f} vs {_sp_f:.0f}); Electro Ball {power(b, 'ELECTRO-BALL')} slow, {power(b2, 'ELECTRO-BALL')} fast")
 b = duel(["REVERSAL", "FLAIL", "ERUPTION"])
 full = power(b, "ERUPTION")
 b.player_hp = b.player_pokemon.current_hp = 1
