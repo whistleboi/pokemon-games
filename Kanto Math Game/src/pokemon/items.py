@@ -605,8 +605,9 @@ from src.pokemon.pp import PP_ITEMS   # (the PP items - PP Up, PP Max, Ether, Ma
 #  pp.py; named here too, so every item table is in this module: a region's check for an item finds them, Unova 11-23)
 
 
-# (12-07: Paldea's shops - items used on a Pokemon, and Applin's apples. Our game has no natures, so a Mint gives its
-#  holder the nature it names: that stat x1.1, the other x0.9 (src/pokemon/data.py stat_value); the Serious Mint takes it off.)
+# (12-07: Paldea's shops - items used on a Pokemon, and Applin's apples. 12-13: every Pokemon has a nature now
+#  (src/pokemon/natures.py); a Mint leaves it but makes its stats grow as the Mint's nature's would - that stat x1.1,
+#  the other x0.9 (data.py stat_value) - and the Serious Mint makes them even.)
 NATURE_STATS = {"LONELY": ("ATTACK", "DEFENSE"), "ADAMANT": ("ATTACK", "SPATK"), "NAUGHTY": ("ATTACK", "SPDEF"),
                 "BRAVE": ("ATTACK", "SPEED"), "BOLD": ("DEFENSE", "ATTACK"), "IMPISH": ("DEFENSE", "SPATK"),
                 "LAX": ("DEFENSE", "SPDEF"), "RELAXED": ("DEFENSE", "SPEED"), "MODEST": ("SPATK", "ATTACK"),
@@ -618,7 +619,7 @@ MINTS = {f"{n}_MINT": n for n in NATURE_STATS}
 _STAT_LABEL = {"HP": "HP", "ATTACK": "Attack", "DEFENSE": "Defense", "SPATK": "Sp. Atk", "SPDEF": "Sp. Def", "SPEED": "Speed"}
 MORE_ITEMS = {**{k: {"price": 20000, "text": (f"Its scent gives a Pokemon a {n.title()} nature: more "
                                                f"{_STAT_LABEL[s[0]]}, less {_STAT_LABEL[s[1]]}." if s else
-                                               "Its scent clears a Pokemon's Mint nature, so no stat is raised or lowered.")}
+                                               "Its scent makes a Pokemon's stats grow evenly: none raised or lowered.")}
                  for k, n in MINTS.items() for s in [NATURE_STATS[n]]},
               "BOTTLE_CAP": {"price": 20000, "text": "A shiny cap. It raises a Pokemon's weakest gene (IV) all the way."},
               # (12-10 Paldea final pass: the Ace Tournament's prize and a Terarium ball; also the Battle Tree's 50-win prize (Alola) - every gene to the top)
@@ -634,23 +635,22 @@ APPLES = {"SWEET_APPLE", "TART_APPLE", "SYRUPY_APPLE", "METAL_ALLOY"}   # (evolu
 
 
 def nature_mult(pokemon, stat):
-    """1.1, 0.9 or 1.0: a Mint's nature on this stat."""
-    pair = NATURE_STATS.get(getattr(pokemon, "mint", None) or "")
-    if not pair:
-        return 1.0
-    return 1.1 if stat == pair[0] else 0.9 if stat == pair[1] else 1.0
+    """1.1, 0.9 or 1.0 on this stat: its nature's, or the Mint's it took (src/pokemon/natures.py)."""
+    from src.pokemon import natures
+    return natures.mult(pokemon, stat)
 
 
 def use_more(game, pokemon, item):
     """(worked, line): a Mint or a Bottle Cap on a Pokemon (the Ability Capsule: use_ability_item)."""
     who = getattr(pokemon, "display_name", "It")
-    if item in MINTS:
-        nature = None if MINTS[item] == "SERIOUS" else MINTS[item]
-        if (getattr(pokemon, "mint", None) or None) == nature:
+    if item in MINTS:   # (its nature stays; its stats grow as the Mint's nature's - no effect if they already do)
+        from src.pokemon import natures
+        nature = MINTS[item]
+        if natures.effect(pokemon) == natures.stats_of(nature):
             return False, "It won't have any effect."
         pokemon.mint = nature
-        return True, (f"{who} took in the scent. It now has a {nature.title()} nature!" if nature
-                      else f"{who} took in the scent. Its stats are back to normal!")
+        return True, (f"{who} took in the scent. Its stats will grow as a {nature.title()} nature's!" if natures.stats_of(nature)
+                      else f"{who} took in the scent. Its stats will grow evenly!")
     if item == "GOLD_BOTTLE_CAP":   # (every IV at once: the Battle Tree's 50-win prize in Ultra Sun / Ultra Moon)
         ivs = pokemon.__dict__.get("ivs") or {k: 15 for k in ("HP", "ATTACK", "DEFENSE", "SPATK", "SPDEF", "SPEED")}
         if all(v >= 31 for v in ivs.values()):

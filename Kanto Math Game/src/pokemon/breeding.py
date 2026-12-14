@@ -140,6 +140,9 @@ def make_egg(game, a, b, rng=random):
     for stat in rng.sample(list(Pokemon.IV_KEYS), 5 if knot else 3):
         egg.ivs[stat] = rng.choice((a, b)).ivs.get(stat, egg.ivs[stat])
     egg.floor_ivs()
+    from src.pokemon import natures   # (12-13: its nature from its own genes - or, as in the games, an Everstone
+    stone = [x for x in (a, b) if getattr(x, "held_item", None) == "EVERSTONE" or getattr(x, "everstone", False)]
+    egg.nature = natures.of(stone[0] if len(stone) == 1 else rng.choice(stone)) if stone else natures.roll(pid, egg.ivs)
     if ablib.is_hidden(game, mother) and rng.random() < 0.6:
         egg.ability_slot = ablib.HIDDEN_SLOT
     elif egg.ability_slot == ablib.HIDDEN_SLOT:
