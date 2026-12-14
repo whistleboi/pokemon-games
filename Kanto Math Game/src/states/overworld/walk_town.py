@@ -2675,6 +2675,10 @@ class WalkTownState(TownWalkUps, CityState):
     def _draw_story_weather(self, screen, view):
         """Weather the story brings to a town, drawn over it outdoors (the area's "story_weather" with "show": "snow": Orange
         5.7's storm over Shamouti during the spheres story; src/world/seasons.py story_weather): a grey sky and falling snow."""
+        from src.world import seasons, weather_fx as _wfx
+        _fx = _wfx.map_fx(self.game, self.area_key, room=getattr(self, "room", None) or None, pos=tuple(getattr(self, "player", ()) or ()))
+        if _fx:   # (the place's own look: Emerald's fog in Lavaridge Gym's steam - G5)
+            _wfx.draw_fx(screen, view, _fx)
         from src.world import seasons
         w = seasons.story_weather(self.game, self.area_key)
         if getattr(self, "room", None):
@@ -3390,8 +3394,7 @@ class WalkTownState(TownWalkUps, CityState):
             self._draw_gates(screen, *self._origin())
         if getattr(self, "dark", None):
             self._draw_dark(screen, view, centre, at)
-        if self.room is None:
-            self._draw_story_weather(screen, view)
+        self._draw_story_weather(screen, view)   # (outdoors the weather; in a room only its own look - G5's fog)
         if not self._busy():
             self._draw_guide(screen, at)
 
