@@ -93,7 +93,10 @@ def touch(story, area, xy, first):
         _all(story)[key] = {"berry": None, "t": None, "water": []}
         from src.world import feats as _feats   # (a Feat: Berries picked - Sinnoh's Berry Picker counts walked soil too, J6 11-24)
         _feats.note(story, "berry_picks", n)
-        return [f"It's {a(b)} tree!", f"You picked {n} {plural(b, n)}!",
+        extra = (mutation(story, area, xy, rec) if rec.get("t") is not None
+                 and story.get_current_region() in MUTATION_REGIONS else None)
+        return [f"It's {a(b)} tree!", f"You picked {n} {plural(b, n)}!"] + (
+            [f"Something's different... You also found {a(name(extra))}!"] if extra else []) + [
                 "The soil is soft and empty again."], False
     lines = [STAGE_WORDS[st].format(b=b, a=a(b).capitalize())]
     can = "Wailmer Pail" if inv.get("WAILMER_PAIL", 0) > 0 else "Sprayduck" if inv.get("SPRAYDUCK", 0) > 0 else None   # (Sinnoh's: Platinum's Floaroma flower shop, 11-24)
@@ -107,6 +110,31 @@ def touch(story, area, xy, first):
     else:
         lines.append("It would grow better with some water.")
     return lines, False
+
+
+MUTATION_REGIONS = {"HOENN"}   # (DPPt / Emerald have none; ORAS does)
+MUTATION_CHANCE = 0.2   # (ORAS / X: two Berries planted side by side sometimes give a third kind at harvest, 12-13)
+
+
+def mutation(story, area, xy, rec, rng=None):
+    """A Berry you planted, picked beside another you planted (the 8 tiles round it): ORAS's mutation pairs
+    (berry_farm.MUTATIONS, the same as X's) give one of the third kind into your Bag, one harvest in five. Its key or None."""
+    import random
+    from src.world.berry_farm import MUTATIONS
+    me = str(rec.get("berry") or "").replace("_BERRY", "")
+    for (k, other) in _all(story).items():
+        a_, _, pos = k.rpartition(":")
+        if a_ != area or not other.get("berry") or other.get("t") is None:
+            continue
+        x, y = (int(v) for v in pos.split(","))
+        if (x, y) == tuple(xy) or abs(x - xy[0]) > 1 or abs(y - xy[1]) > 1:
+            continue
+        new = MUTATIONS.get(frozenset((me, str(other["berry"]).replace("_BERRY", ""))))
+        if new and (rng or random).random() < MUTATION_CHANCE:
+            item = new + "_BERRY"
+            story.inventory[item] = story.inventory.get(item, 0) + 1
+            return item
+    return None
 
 
 def plant(story, area, xy, berry):

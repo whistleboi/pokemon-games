@@ -221,14 +221,27 @@ class StoryManager:
             self.story_flags["came_from_region"] = self.get_current_region()
         return area_key, lines
 
-    MIRAGE_EVERY = 7   # (about one day in seven: Emerald's own rule is a daily number matching a Pokemon of yours)
+    MIRAGE_NUMBERS = 32   # (Emerald's rule, 12-13: a daily number that matches one of your party's own; 32 numbers, so
+    #                        a party of six sees it about one day in six - Emerald's 65536 made it near impossible)
 
-    def mirage_day(self, day=None):
-        """Is Mirage Island out today? The same answer all day, and for each save its own days."""
-        import datetime
+    def mirage_number(self, p):
+        """A Pokemon's own fixed number for Mirage Island (Emerald's personality value: here from its species and IVs)."""
+        import zlib
+        ivs = getattr(p, "ivs", None) or {}
+        return zlib.crc32(f"{int(p.id)}:{sorted(ivs.items())}".encode()) % self.MIRAGE_NUMBERS
+
+    def mirage_today(self, day=None):
+        """Today's Mirage number: the same all day, each save its own."""
+        import datetime, zlib
         day = day or datetime.date.today()
         seed = int(self.story_flags.get("dungeon_seed") or 0)
-        return (day.toordinal() + seed) % self.MIRAGE_EVERY == 0
+        return zlib.crc32(f"mirage:{seed}:{day.toordinal()}".encode()) % self.MIRAGE_NUMBERS
+
+    def mirage_day(self, day=None):
+        """Is Mirage Island out today? Emerald's rule: today's number matches a Pokemon in your party."""
+        want = self.mirage_today(day)
+        return any(p is not None and not getattr(p, "is_egg", False) and self.mirage_number(p) == want
+                   for p in self.player_team or [])
 
     def pending_starter(self):
         """The region whose starter the player must pick now (first visit, empty party), or None."""

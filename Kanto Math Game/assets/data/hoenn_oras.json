@@ -1008,7 +1008,8 @@
      "rewards": {
       "balls": 3
      },
-     "oras": true
+     "oras": true,
+     "rematch": {"source": "Emerald", "tiers": [{"team": [262], "levels": [27]}, {"team": [277, 262], "levels": [28, 30]}, {"team": [277, 264, 262], "levels": [31, 29, 33]}, {"team": [277, 264, 262], "levels": [34, 32, 36]}], "needs": {"badges": 5}}
     },
     {
      "name": "Bug Catcher Rick",
