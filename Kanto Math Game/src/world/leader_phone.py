@@ -7,11 +7,13 @@ from their Gym, and gives you their number, with the day and time to call:
   Lt. Surge Route 10, by the Power Plant       Friday morning (only with a Pikachu in your party, as in HGSS)
   Erika     Celadon City, by her Gym           Sunday morning
   Koga      Route 22's League gate             Monday, around noon (HGSS: Janine, on her way to her father)
-  Sabrina   the S.S. Aqua                      Sunday, around noon (the ship is Johto's map: met there once it's placed)
+  Sabrina   Olivine Port, by the S.S. Aqua     Sunday, around noon (SoulSilver's spot, on the dock outside the ship: Johto's
+                                               map, placed by the Johto lane, 3f4f46ddf)
   Blaine    Cinnabar Island, by his Gym        Tuesday evening
   your rival  Daisy, at home in Pallet Town    Sunday night (HGSS: Blue's number, from his sister)
 Their rematches stay where they were (their Gyms, the League); the phone book shows when they like a call, and on their
-day they ring you once. Words are our own.
+day they ring you once. Words are our own. Their spots ask for Kanto's title and their badge, wherever
+the map is: Sabrina's dock is Johto's (a phone there is the Pokegear too).
 
 Map people: {"action": "EVENT", "condition": "world:leader_phone:can:BROCK", "event": {"world": "leader_phone",
 "who": "BROCK", "lines": [...]}}. Saved: story_flags["kanto_phone_<WHO>"], and "kanto_phone_rang_<WHO>_<date>"."""

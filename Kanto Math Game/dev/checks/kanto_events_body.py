@@ -640,7 +640,7 @@ _pk = _rowdy.make(g); _pk.level = 30; _pk.heal_full()
 story.player_team = [_pk]
 
 
-def _turn_and_talk(st, key=True):
+def _turn_and_talk(st, key=True, hold=False):
     """Take a step, turn back to whoever follows, and press the action key (or tap it). What was said."""
     said.clear()
     _dun = hasattr(st, "run")
@@ -664,6 +664,8 @@ def _turn_and_talk(st, key=True):
         pos = next(((x, y) for x in range(r.left, r.right, 4) for y in range(r.top, r.bottom, 4) if st._tile_at((x, y)) == behind), None)
         if pos is not None:
             st.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=pos)])
+    if hold:
+        return None, behind, me
     play(n=200)
     return list(said), behind, me
 
@@ -680,14 +682,30 @@ _v = town("PEWTER_CITY", "KANTO_ROUTE_2")
 _w, _b, _me = _turn_and_talk(_v)
 check(any("loves you" in str(l) for l in _w) and _v.player == _me and tuple(_v.partner) == _b,
       f"in town: face Pikachu, press the action key, it hugs you; nobody moved ({_w[-1:]})")
+for _m in _pt.MOODS:
+    check(_pt.face(_m) is not None and _pt.face(_m).get_size() == (_pt.FACE_PX, _pt.FACE_PX), f"G7b: a face for '{_m}' (PMD's Pikachu portraits)")
+_turn_and_talk(_v, hold=True)
+_v.update(); _v.draw()
+pygame.image.save(g.screen, "dev/checks/out/kanto_pika_face_town.png")
+check(getattr(_v, "_pika_face", None) and _v._pika_face[0] == "adoring", f"G7b: its face shows over its words: {getattr(_v, '_pika_face', None)} (dev/checks/out/kanto_pika_face_town.png)")
+play(n=200); _v.draw()
+check(not getattr(_v, "_pika_face", None), "...and is gone once the words are closed")
+_v.show_message(["Someone else talking."]); _v.draw()
+check(not getattr(_v, "_pika_face", None), "...not on anyone else's words")
+play(n=50)
 _pk.friendship = 20
 _w, _b, _me = _turn_and_talk(_v, key=False)
 check(any("turned away" in str(l) for l in _w) and _v.player == _me, f"...a tap on it does the same; a low friendship and it huffs ({_w[-1:]})")
 _pk.friendship = 160
 _r = place("KANTO_ROUTE_2", "PEWTER_CITY")
 _r.run.floor.movers = [m for m in _r.run.floor.movers if m.kind != "wild"]; _r.encounter_free = 999
-_w, _b, _me = _turn_and_talk(_r)
-check(any("happy to be walking" in str(l) for l in _w) and _r.run.player == _me, f"on a route the same ({_w[-1:]})")
+_turn_and_talk(_r, hold=True)
+_r.update(); _r.draw()
+pygame.image.save(g.screen, "dev/checks/out/kanto_pika_face_route.png")
+_rf = getattr(_r, "_pika_face", None)
+said.clear(); play(n=200); _w = list(said)
+check(any("happy to be walking" in str(l) for l in _w) and _rf and _rf[0] == "content" and not getattr(_r, "_pika_face", None),
+      f"on a route the same, its face too, gone after ({_w[-1:]}; dev/checks/out/kanto_pika_face_route.png)")
 story.player_team = [mk(25)]; story.player_team[0].level = 30; story.player_team[0].heal_full()
 _v = town("PEWTER_CITY", "KANTO_ROUTE_2")
 _w, _b, _me = _turn_and_talk(_v)
