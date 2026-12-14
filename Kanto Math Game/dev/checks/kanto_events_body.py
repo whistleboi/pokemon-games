@@ -931,6 +931,30 @@ _tt_climb()
 check(_n1 == 1 and story.inventory.get(_pz, 0) == 1 and not any("received" in str(l) for l in _said_tt),
       f"Trainer Tower: the Knockout climb's prize ({_pz}) once; climbing again gives a time, no second prize ({_said_tt[-2:]})")
 
+# Navel Rock's Ho-Oh (12-14): on its perch (9,6) as you arrive, FireRed's; step onto the walkway's head and it flaps,
+# cries and flies down five tiles to you, and the battle starts (NavelRock_Summit_EventScript_HoOh)
+story.story_flags.pop("navel_rock_ho_oh", None)
+p = route("NAVEL_ROCK", "ONE_ISLAND", floor=8)
+_ho = p._scene_mover("SEEK HO-OH") if hasattr(p, "_scene_mover") else None
+frames(3)
+check(_ho is not None and (_ho.x, _ho.y) == (9, 6), f"Navel Rock: Ho-Oh up on its perch as you come up ({(_ho.x, _ho.y) if _ho else None})")
+p.run.player = [9, 12]
+_seen, _bt = set(), None
+for _k in range(900):
+    frames(1)
+    if _ho is not None:
+        _seen.add((_ho.x, _ho.y))
+    if _k == 200:
+        pygame.image.save(g.screen, "dev/checks/out/kanto_ho_oh_perch.png")
+    if hasattr(g.current_state, "math_ui"):
+        _bt = g.current_state
+        break
+    if getattr(g.current_state, "dialogue_box", None) is not None and getattr(g.current_state.dialogue_box, "visible", False):
+        g.current_state.dialogue_box.advance()
+check(_bt is not None and {(9, 8), (9, 10), (9, 11)} <= _seen,
+      f"...step onto the walkway and it flies down to you, then the battle ({type(g.current_state).__name__}, {sorted(_seen)})")
+g.change_state(p); frames(2)
+
 story.story_flags.clear(); story.story_flags.update(_flags0)
 story.inventory.clear(); story.inventory.update(_inv0)
 story.player_team, story.money = _team0, _money0
