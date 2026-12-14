@@ -3422,8 +3422,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         story = self.game.story_manager
         flag = f"hidden_{self.area_key}_{self.run.index}_{t[0]}_{t[1]}"
         if not item or daily_hidden.found(story, flag):
-            from src.world import shard_finds   # (Ramanas Park's shards till the Underground exists: take out with shard_finds.py)
-            return bool(item) and shard_finds.find(self, story, self.area_key, flag)
+            return False
         item = daily_hidden.today(story, m["hidden"], flag, item)
         from src.world import hisui_rides
         _dig = str(story.get_current_region()).upper() == hisui_rides.REGION
@@ -5253,6 +5252,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         m = self.run.recipe.get("art") or {}
         if m.get("floors"):  # (a map of floors: this floor's signs)
             m = dict(m, signs=m["floors"][self.run.index].get("signs", []))
+        if m.get("dig") and __import__("src.world.underground", fromlist=["face"]).face(self, t):   # (a glinting spot in the Underground's wall: dig it, G7)
+            return True
         if self._hidden_item(t):  # (an item hidden in something solid: the Abandoned Ship's Rm. 6 Key)
             return True
         if what.startswith("whirl:"):  # a whirlpool in the way: Whirlpool clears it
@@ -6529,6 +6530,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         _phen.draw(self, screen, at)   # (rustling grass, rippling water: B2W2's phenomena)
         from src.world import funfest as _ff
         _ff.draw(self, screen, at)   # (a Funfest Mission's sparkling spots and its timer, 12-13)
+        __import__("src.world.underground", fromlist=["draw"]).draw(self, screen, at)   # (the Underground's glinting dig spots, G7)
         __import__("src.world.hisui_distortion_fx", fromlist=["draw"]).draw(self, screen, at)   # (Hisui's space-time distortions, 12-03)
         from src.world import ambush as _amb
         _amb.draw(self, screen, at)   # (an ambush spot: shaking grass, dust, ripples)
