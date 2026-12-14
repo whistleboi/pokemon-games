@@ -1008,8 +1008,6 @@ EVENTS = {
         "done": ["Rad Rickshaw: How's that Bicycle treating you?"]},
     "amity_square": {"lines": ["Amity Square: small Pokemon can walk alongside their trainers here.",
                                "Your partner sniffs around happily. It found nothing... this time."]},
-    "day_care": {"lines": ["Day Care Lady: We raise Pokemon for trainers on the go.",
-                           "Come back when you have a Pokemon you'd like us to look after!"]},
     "celestic_elder": {"lines": ["sinnoh_celestic_elder"]},
     # BDSP: after the Mine Badge, Rowan meets you and your rival here; then Lake Valor explodes.
     "canalave_library": {
