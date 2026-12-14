@@ -54126,6 +54126,7 @@
     "people": [
      "Heal"
     ],
+    "title": "Pokémon Center",
     "overheads": [
      {
       "kind": "picture",
@@ -54284,6 +54285,7 @@
       }
      }
     ],
+    "title": "Pokémon Center 2F",
     "overheads": [
      {
       "kind": "picture",
@@ -54308,12 +54310,12 @@
      "cccccccccccccc",
      "ccccmmmmcccccc",
      "cmmmmmmm....zc",
-     "cccc.........c",
+     "ccNm...N.....c",
      "cccm.........c",
      "ccNm..mm.mm.mc",
      "cccc..mm.mm.mc",
      "c............c",
-     "c.......mm...c",
+     "c......Nmm...c",
      "cc......mm..cc",
      "cz..v.......zc",
      "cccccccccccccc"
@@ -54505,8 +54507,40 @@
      "_signs_in_picture": true
     },
     "people": [
-     "Shop"
+     {
+      "text": "Ball clerk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! Over here we have special Poke Balls."
+       ],
+       "stock": [
+        "HEAL_BALL"
+       ]
+      }
+     },
+     {
+      "text": "Ball buyer",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Poke Balls are in stock! Now I can catch Pokemon too!"
+       ]
+      }
+     },
+     "Shop",
+     {
+      "text": "Poisoned boy",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "A Bug-type Pokemon in the tall grass poisoned my Pokemon!",
+        "I kept going, and it nearly fainted. Carry an Antidote with you!"
+       ]
+      }
+     }
     ],
+    "title": "Poké Mart",
     "overheads": [
      {
       "kind": "picture",
@@ -56383,6 +56417,7 @@
      "Heal",
      "Elm's aide"
     ],
+    "title": "Pokémon Center",
     "overheads": [
      {
       "kind": "picture",
@@ -56541,6 +56576,7 @@
       }
      }
     ],
+    "title": "Pokémon Center 2F",
     "overheads": [
      {
       "kind": "picture",
@@ -56841,13 +56877,13 @@
      "cccccccccccccc",
      "ccccmmmmcccccc",
      "cmmmmmmm....zc",
-     "cccc.........c",
+     "ccNm...N.....c",
      "cccm.........c",
      "ccNm..mm.mm.mc",
      "cccc..mm.mm.mc",
      "c............c",
      "c.......mm...c",
-     "cc......mm..cc",
+     "cc......mmN.cc",
      "cz..v.......zc",
      "cccccccccccccc"
     ],
@@ -57038,8 +57074,42 @@
      "_signs_in_picture": true
     },
     "people": [
-     "Shop"
+     {
+      "text": "Ball clerk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! Over here we have special Poke Balls."
+       ],
+       "stock": [
+        "HEAL_BALL",
+        "NET_BALL"
+       ]
+      }
+     },
+     {
+      "text": "Kind granny",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "A Pokemon may be weak when you first catch it, but it grows strong in time.",
+        "Treat your Pokemon with love, dear."
+       ]
+      }
+     },
+     "Shop",
+     {
+      "text": "Item shopper",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Pokemon can hold items like a Potion or an Antidote.",
+        "But they don't seem to know how to use them on their own."
+       ]
+      }
+     }
     ],
+    "title": "Poké Mart",
     "overheads": [
      {
       "kind": "picture",
@@ -58715,6 +58785,7 @@
     "people": [
      "Heal"
     ],
+    "title": "Pokémon Center",
     "overheads": [
      {
       "kind": "picture",
@@ -58873,6 +58944,7 @@
       }
      }
     ],
+    "title": "Pokémon Center 2F",
     "overheads": [
      {
       "kind": "picture",
@@ -58976,12 +59048,12 @@
      "cccccccccccccc",
      "cccccccccccccc",
      "ccccmmmmcccccc",
-     "cmmmmmmm....zc",
-     "cccc.........c",
+     "cmmmmmmm..N.zc",
+     "ccNm.........c",
      "cccm.........c",
      "ccNm..mm.mm.mc",
      "cccc..mm.mm.mc",
-     "c............c",
+     "c.....N......c",
      "c.......mm...c",
      "cc......mm..cc",
      "cz..v.......zc",
@@ -59174,8 +59246,42 @@
      "_signs_in_picture": true
     },
     "people": [
-     "Shop"
+     {
+      "text": "Badge fan",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Your Gym Badges show how strong a Trainer you are.",
+        "The more Badges you have, the better the items shops will sell you!"
+       ]
+      }
+     },
+     {
+      "text": "Ball clerk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! Over here we have special Poke Balls."
+       ],
+       "stock": [
+        "HEAL_BALL",
+        "NET_BALL"
+       ]
+      }
+     },
+     "Shop",
+     {
+      "text": "Ball boy",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "A Great Ball catches Pokemon better than a Poke Ball.",
+        "But sometimes Kurt's Balls are even better!"
+       ]
+      }
+     }
     ],
+    "title": "Poké Mart",
     "overheads": [
      {
       "kind": "picture",
@@ -68782,6 +68888,7 @@
     "people": [
      "Heal"
     ],
+    "title": "Pokémon Center",
     "overheads": [
      {
       "kind": "picture",
@@ -68940,6 +69047,7 @@
       }
      }
     ],
+    "title": "Pokémon Center 2F",
     "overheads": [
      {
       "kind": "picture",
@@ -68964,12 +69072,12 @@
      "cccccccccccccc",
      "ccccmmmmcccccc",
      "cmmmmmmm....zc",
-     "cccc.........c",
+     "ccNm.....N...c",
      "cccm.........c",
      "ccNm..mm.mm.mc",
      "cccc..mm.mm.mc",
      "c............c",
-     "c.......mm...c",
+     "c......Nmm...c",
      "cc......mm..cc",
      "cz..v.......zc",
      "cccccccccccccc"
@@ -69161,8 +69269,41 @@
      "_signs_in_picture": true
     },
     "people": [
-     "Shop"
+     {
+      "text": "Ball clerk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! Over here we have special Poke Balls."
+       ],
+       "stock": [
+        "HEAL_BALL",
+        "NET_BALL"
+       ]
+      }
+     },
+     {
+      "text": "Eevee owner",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "My Eevee evolved into an Espeon, but my friend's turned into an Umbreon.",
+        "We raised them the same way... I wonder why?"
+       ]
+      }
+     },
+     "Shop",
+     {
+      "text": "Revive granny",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Use a Revive and a fainted Pokemon wakes right up."
+       ]
+      }
+     }
     ],
+    "title": "Poké Mart",
     "overheads": [
      {
       "kind": "picture",
@@ -80027,6 +80168,7 @@
     "people": [
      "Heal"
     ],
+    "title": "Pokémon Center",
     "overheads": [
      {
       "kind": "picture",
@@ -80185,6 +80327,7 @@
       }
      }
     ],
+    "title": "Pokémon Center 2F",
     "overheads": [
      {
       "kind": "picture",
@@ -80209,13 +80352,13 @@
      "cccccccccccccc",
      "ccccmmmmcccccc",
      "cmmmmmmm....zc",
-     "cccc.........c",
+     "ccNm.........c",
      "cccm.........c",
-     "ccNm..mm.mm.mc",
+     "ccNm..mm.mmNmc",
      "cccc..mm.mm.mc",
      "c............c",
      "c.......mm...c",
-     "cc......mm..cc",
+     "cc.....Nmm..cc",
      "cz..v.......zc",
      "cccccccccccccc"
     ],
@@ -80406,8 +80549,41 @@
      "_signs_in_picture": true
     },
     "people": [
-     "Shop"
+     {
+      "text": "Ball clerk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! Over here we have special Poke Balls."
+       ],
+       "stock": [
+        "HEAL_BALL",
+        "NET_BALL"
+       ]
+      }
+     },
+     "Shop",
+     {
+      "text": "Surf lass",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Do your Pokemon know the move that carries people across water?"
+       ]
+      }
+     },
+     {
+      "text": "Butterfree girl",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "My Butterfree came from my boyfriend overseas. It carried a letter from him.",
+        "Want to know what it says? ...Nope! It's a secret!"
+       ]
+      }
+     }
     ],
+    "title": "Poké Mart",
     "overheads": [
      {
       "kind": "picture",
@@ -95058,12 +95234,12 @@
      "cccccccccccccc",
      "cccccccccccccc",
      "ccccmmmmcccccc",
-     "cmmmmmmm....zc",
-     "cccc.........c",
+     "cmmmmmmm..N.zc",
+     "ccNm.........c",
      "cccm.........c",
      "ccNm..mm.mm.mc",
      "cccc..mm.mm.mc",
-     "c............c",
+     "c.........N..c",
      "c.......mm...c",
      "cc......mm..cc",
      "cz..v.......zc",
@@ -95256,8 +95432,41 @@
      "_signs_in_picture": true
     },
     "people": [
-     "Shop"
+     {
+      "text": "Repel fighter",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Max Repel keeps weak Pokemon away. It lasts the longest of all the Repels."
+       ]
+      }
+     },
+     {
+      "text": "Ball clerk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! Over here we have special Poke Balls."
+       ],
+       "stock": [
+        "NET_BALL",
+        "DUSK_BALL"
+       ]
+      }
+     },
+     "Shop",
+     {
+      "text": "Revive shopper",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "You can't buy a Max Revive, but it fully restores a fainted Pokemon.",
+        "It won't restore PP, though!"
+       ]
+      }
+     }
     ],
+    "title": "Poké Mart",
     "overheads": [
      {
       "kind": "picture",
@@ -95416,6 +95625,7 @@
     "people": [
      "Heal"
     ],
+    "title": "Pokémon Center",
     "overheads": [
      {
       "kind": "picture",
@@ -95574,6 +95784,7 @@
       }
      }
     ],
+    "title": "Pokémon Center 2F",
     "overheads": [
      {
       "kind": "picture",
