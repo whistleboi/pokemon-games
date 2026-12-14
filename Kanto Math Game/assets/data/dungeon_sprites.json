@@ -76,6 +76,30 @@
     ]
   },
   "figures": {
+    "ORRE_BATTLE_FRONTIER:Cooltrainer Chaz": {
+      "sheet": "orre_trainer_cooltrainer_m.png"
+    },
+    "ORRE_BATTLE_FRONTIER:KAIZO FIELD MOVES": {
+      "sheet": "orre_npc_10.png"
+    },
+    "ORRE_BATTLE_FRONTIER:CHANNELER LIZ": {
+      "sheet": "orre_trainer_channeler.png"
+    },
+    "ORRE_BATTLE_FRONTIER:POKEMANIAC GLAZ": {
+      "sheet": "orre_trainer_pokemaniac.png"
+    },
+    "ORRE_BATTLE_FRONTIER:FISHERMAN HIDEZ": {
+      "sheet": "orre_trainer_fisherman.png"
+    },
+    "ORRE_BATTLE_FRONTIER:HIKER MANNI": {
+      "sheet": "orre_trainer_hiker.png"
+    },
+    "ORRE_BATTLE_FRONTIER:PSYCHIC TEL": {
+      "sheet": "orre_trainer_psychic_m.png"
+    },
+    "ORRE_BATTLE_FRONTIER:COOLTRAINER CHAZ": {
+      "sheet": "orre_trainer_cooltrainer_m.png"
+    },
     "REALGAM_TOWER:DOJO MASTER": {
       "sheet": "orre_trainer_blackbelt.png"
     },
