@@ -279,8 +279,9 @@ for _x in _es:
 _c8 = _sc.Contest("COOL", "NORMAL", _es, _rnd8.Random(3))
 _c8.visual_round()
 _es[0].acting, _es[1].acting, _es[2].acting = 150, 200, 50
+_es[0].dance, _es[2].dance = 40, 60
 _r8 = _c8.results()
-check(_c8.order[-1] is _es[0] and _r8[0][0] is _es[0] and _r8[0][1:] == (33, 25, 58) and max(r[2] for r in _r8) == 33,
+check(_c8.order[-1] is _es[0] and _r8[0][0] is _es[0] and _r8[0][1:] == (33, 22, 25, 80) and max(r[2] for r in _r8) == 33,
       f"results: each round scaled so its best scores 33, then added ({[r[1:] for r in _r8]})")
 story.story_flags.clear(); story.story_flags["sc_won_COOL_NORMAL"] = True
 check(_sc.rank_open(story, "COOL", "GREAT") and not _sc.rank_open(story, "COOL", "ULTRA") and not _sc.rank_open(story, "CUTE", "GREAT")
@@ -299,9 +300,38 @@ from src.states.super_contest import SuperContestState as _SCS
 _st = _SCS(g, _hall, _mon8, _m8, "COOL", "NORMAL", _rnd8.Random(5))
 g.change_state(_st)
 _seen8, _guard = [], 0
+_clk8 = [0]
+
+
+def _dance8(st):
+    """Dance phases, played perfectly on a made-up clock (the real one would take minutes)."""
+    st._now = lambda: _clk8[0]
+    if st.phase == "MATH" and getattr(st.after_math, "__name__", "") == "_dance_math":
+        st.on_answer(st.options.index(st.answer))
+        return True
+    if st.phase == "DANCE":
+        half = st.beats / 2
+        steps = [(k * 2, s) for k, s in enumerate(_sc.STEPS[:_sc.dance_steps(st.rank)])] if st.lead.is_player else \
+                [(at + half, s) for at, s in st.pattern]
+        for at, s in steps:
+            _clk8[0] = st.t0 + at * st.beat_ms
+            st.tap(s)
+        _clk8[0] = st.t0 + st.beats * st.beat_ms
+        st.update()
+        return True
+    if st.phase == "DANCE_SCORE":
+        _clk8[0] += 1500
+        st.update()
+        return True
+    return False
+
+
 _drawn8 = set()
-while g.current_state is _st and _guard < 200:
+while g.current_state is _st and _guard < 300:
     _guard += 1
+    if _dance8(_st):
+        _seen8.append(_st.phase)
+        continue
     _st.update()
     if _st.phase not in _drawn8:   # (one frame per phase: catches a drawing crash in any of them)
         _drawn8.add(_st.phase)
@@ -399,8 +429,13 @@ _mon9 = mk(392); _mon9.level = 50
 _st9 = _SCS(g, _hall, _mon9, list(_mv8.ensure_moves(g, _mon9)), "COOL", "NORMAL", _rnd8.Random(7))
 g.change_state(_st9)
 _guard, _wore, _drawn8 = 0, None, set()
-while g.current_state is _st9 and _guard < 200:
+while g.current_state is _st9 and _guard < 300:
     _guard += 1
+    if _st9.phase not in _drawn8:
+        _drawn8.add(_st9.phase)
+        _st9.draw()
+    if _dance8(_st9):
+        continue
     _st9.update()
     if _st9.phase not in _drawn8:
         _drawn8.add(_st9.phase)
@@ -428,6 +463,44 @@ story.story_flags.pop("sc_won_COOL_NORMAL", None); _ac.case(story).pop("Red Barr
 _rw9 = _st9.rewards()
 check(_ac.case(story).get("Red Barrette") == 1 and any("Red Barrette" in x for x in _rw9) and _sc.prize("TOUGH", "MASTER") == "Award Podium",
       "a first win gives that rank's Accessory: Cool Normal the Red Barrette ... Tough Master the Award Podium")
+
+# ---- G8-3, Platinum's Dance round (12-14): each Pokemon leads two measures; the others copy its steps
+_rng10 = _rnd8.Random(10)
+_pats = [_sc.lead_pattern("COOL", r, _rng10) for r in _sc.RANKS for _ in range(20)]
+check([_sc.dance_steps(r) for r in _sc.RANKS] == [3, 4, 4, 4] and _sc.dance_beats("COOL", "ULTRA") == 12
+      and _sc.dance_beats("BEAUTY", "MASTER") == 12 and _sc.dance_beats("COOL", "GREAT") == 16 and _sc.dance_beats("CUTE", "MASTER") == 16
+      and all(len(p) == _sc.dance_steps(r) and all(0 <= a < _sc.dance_beats("COOL", r) / 2 for a, _ in p)
+              for p, r in zip(_pats, [r for r in _sc.RANKS for _ in range(20)])),
+      "the Dance round: 3 steps at Normal, 4 above; 16 beats a measure, 12 in Cool and Beauty at Ultra and Master; rival leads always use every step, in the first half")
+check([_sc.grade(x) for x in (0.1, -0.3, 0.5)] == [2, 1, 0]
+      and _sc.follow_grades([(1, "JUMP"), (3, "LEFT")], [(1.05, "JUMP"), (3, "RIGHT")]) == [2, 0]
+      and _sc.follow_grades([(1, "JUMP"), (2, "JUMP")], [(1.0, "JUMP")]) == [2, 0]
+      and [x[:2] for x in _sc.lead_from_taps([(0.4, "JUMP"), (2.05, "LEFT"), (2.6, "FRONT"), (5, "RIGHT"), (9, "JUMP")], "COOL", "NORMAL")]
+      == [(0.5, "JUMP"), (2.0, "LEFT"), (2.5, "FRONT")],
+      "a step on the beat is Excellent (2), near it Good (1), off it or the wrong castanet a Miss; your lead takes your first taps in the first half")
+_c10 = _sc.Contest("COOL", "NORMAL", [_e8(i, ["CUT"], 50) for i in range(4)], _rnd8.Random(1))
+_got10 = _sc.score_measure(_c10, _c10.entries[0], [], [], {})
+check(len(_sc.dance_order(_c10)) == 8 and all(v == 0 for v in _got10.values()) and _st9.player.dance == 48
+      and max(e.dance for e in _st9.contest.entries if not e.is_player) < 48,
+      f"each Pokemon leads two measures (8 in all); a lead with no steps scores nobody anything; a perfect dance at Normal is 48 ({[e.dance for e in _st9.contest.entries]})")
+# your lead after a wrong answer, and a copy with one wrong castanet, on the screen
+_st9._now = lambda: _clk8[0]
+_st9.lead, _st9.dance_ok = _st9.player, False
+_st9.begin_measure()
+_clk8[0] = _st9.t0; _st9.tap("JUMP")
+_clk8[0] = _st9.t0 + _st9.beats * _st9.beat_ms; _st9.update()
+_g1 = list(_st9.my_grades)
+_riv = _st9.contest.entries[1]
+_st9.lead = _riv
+_st9.begin_measure()
+_st9.pattern = [(1, "JUMP"), (3, "LEFT")]
+for _at, _s in ((9.05, "JUMP"), (11, "RIGHT")):
+    _clk8[0] = _st9.t0 + _at * _st9.beat_ms; _st9.tap(_s)
+_st9.draw()
+_clk8[0] = _st9.t0 + _st9.beats * _st9.beat_ms; _st9.update()
+_st9.draw()
+check(_g1 == [1] and _st9.my_grades == [2, 0] and _st9.measure_got[_riv] == 4 and _st9.phase == "DANCE_SCORE",
+      f"on the stage: a wrong sum before you lead leaves your steps Good; copying, the right castanet on the beat is Excellent and the wrong one a Miss ({_g1}, {_st9.my_grades})")
 
 story.story_flags.clear(); story.story_flags.update(_sv)
 g.walk_towns = False

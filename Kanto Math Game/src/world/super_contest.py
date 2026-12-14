@@ -7,7 +7,11 @@ the other regions keep). The rules, with the screen in src/states/super_contest.
     that category.
   - Visual round (G8-2): red hearts for condition (the contest's condition, half of the two beside it on the wheel and
     half the sheen; a matching scarf +10%, a neighbour's +5%) and pink hearts for dress-up: Accessories scored against
-    the theme (5 at Normal up to 20 at Master; src/world/accessories.py). The Dance round comes in G8-3.
+    the theme (5 at Normal up to 20 at Master; src/world/accessories.py).
+  - Dance round (G8-3): each Pokemon leads two measures. The lead puts up to 3 steps (Normal) or 4 (other ranks)
+    into the first half of a measure - Jump, Front, Left, Right - and the others copy them in the second half.
+    Excellent 2, Good 1, Miss 0 per step; the lead scores its own steps too, so 48 (3 steps) or 64 (4) is the most.
+    16 beats a measure; 12 in Platinum's Cool and Beauty at Ultra and Master.
   - Acting round: four turns. Each turn every Pokemon picks a move and one of the three Judges. A move of the
     contest's category raises that Judge's Voltage; a move of a clashing category lowers it. The fifth star
     gives +5 hearts (+8 from Dexter) and the Voltage goes back to 0. After the turn, each Judge gives +3 to a
@@ -177,6 +181,7 @@ class Entry:
         self.red = self.pink = 0
         self.visual = 0             # this round's raw score
         self.acting = 0             # points, Acting round
+        self.dance = 0              # points, Dance round
         self.last_move, self.streak = None, 0
         self.first_next = self.last_next = self.double_next = False
 
@@ -335,15 +340,105 @@ class Contest:
 
     # Results
     def results(self):
-        """[(entry, visual33, acting33, total)] best first."""
+        """[(entry, visual33, dance33, acting33, total)] best first."""
         def scale(vals):
             top = max(vals) or 1
             return [round(v * ROUND_TOP / top) for v in vals]
         vis = scale([e.visual for e in self.entries])
+        dan = scale([e.dance for e in self.entries])
         act = scale([e.acting for e in self.entries])
-        rows = [(e, v, a, v + a) for e, v, a in zip(self.entries, vis, act)]
-        rows.sort(key=lambda r: (r[3], self.rng.random()), reverse=True)
+        rows = [(e, v, d, a, v + d + a) for e, v, d, a in zip(self.entries, vis, dan, act)]
+        rows.sort(key=lambda r: (r[4], self.rng.random()), reverse=True)
         return rows
+
+
+# -- the Dance round (G8-3) ----------------------------------------------------------------------------------------
+STEPS = ("JUMP", "FRONT", "LEFT", "RIGHT")      # Platinum's red, blue, green and yellow castanets
+STEP_COLOR = {"JUMP": (220, 60, 60), "FRONT": (60, 110, 230), "LEFT": (60, 170, 80), "RIGHT": (230, 190, 40)}
+EXCELLENT, GOOD = 0.15, 0.35                    # beats off the step and still Excellent / Good (OURS)
+TEMPO = {"NORMAL": 100, "GREAT": 110, "ULTRA": 120, "MASTER": 130}     # beats a minute (OURS)
+FOLLOW_ODDS = {"NORMAL": (45, 30, 25), "GREAT": (55, 30, 15), "ULTRA": (65, 25, 10), "MASTER": (80, 15, 5)}
+#   (rivals copying a lead: Excellent / Good / Miss in 100 - higher ranks miss less, as Platinum's; OURS numbers)
+
+
+def dance_steps(rank):
+    return 3 if rank == "NORMAL" else 4
+
+
+def dance_beats(category, rank):
+    """Beats in a measure: the lead has the first half, the copy the second."""
+    return 12 if category in ("COOL", "BEAUTY") and rank in ("ULTRA", "MASTER") else 16
+
+
+def grade(off):
+    """How far (in beats) a step was from where it should be."""
+    off = abs(off)
+    return 2 if off <= EXCELLENT else 1 if off <= GOOD else 0
+
+
+def lead_pattern(category, rank, rng):
+    """A rival's lead: always the most steps, at beats in the first half. Higher ranks crowd them and use
+    half beats, so they're harder to copy."""
+    half = dance_beats(category, rank) // 2
+    gap, step = {"NORMAL": (2, 1), "GREAT": (1, 1), "ULTRA": (1, 0.5), "MASTER": (0.5, 0.5)}[rank]
+    slots = [k * step for k in range(int(half / step))]
+    for _ in range(200):
+        at = sorted(rng.sample(slots, dance_steps(rank)))
+        if all(b - a >= gap for a, b in zip(at, at[1:])):
+            break
+    return [(a, rng.choice(STEPS)) for a in at]
+
+
+def follow_grades(pattern, taps):
+    """Your copy: taps [(beat from the start of the copy half, step)] against the lead's pattern.
+    Each step takes the nearest unused tap of its kind."""
+    used, out = set(), []
+    for at, step in pattern:
+        best = min((i for i, (t, s) in enumerate(taps) if s == step and i not in used),
+                   key=lambda i: abs(taps[i][0] - at), default=None)
+        if best is None or grade(taps[best][0] - at) == 0:
+            out.append(0)
+            continue
+        used.add(best)
+        out.append(grade(taps[best][0] - at))
+    return out
+
+
+def lead_from_taps(taps, category, rank):
+    """Your lead: the first steps you tapped in the first half, set on the nearest half beat."""
+    half = dance_beats(category, rank) / 2
+    out = []
+    for t, s in taps:
+        if 0 <= t < half and len(out) < dance_steps(rank):
+            out.append((min(round(t * 2) / 2, half - 0.5), s, grade(t - round(t * 2) / 2)))
+    return out
+
+
+def rival_follow(rank, n, rng):
+    ex, gd, _ = FOLLOW_ODDS[rank]
+    out = []
+    for _ in range(n):
+        r = rng.randrange(100)
+        out.append(2 if r < ex else 1 if r < ex + gd else 0)
+    return out
+
+
+def dance_order(contest):
+    """Who leads which measure: each Pokemon two measures running, in the Visual round's order (worst first)."""
+    first = sorted(contest.entries, key=lambda e: e.visual)
+    return [e for e in first for _ in range(2)]
+
+
+def score_measure(contest, lead, pattern, lead_grades, copies):
+    """pattern [(beat, step)]; lead_grades for the lead's own steps; copies {entry: [grades]} for the others.
+    Returns {entry: points}."""
+    got = {lead: sum(lead_grades)}
+    for e in contest.entries:
+        if e is not lead:
+            got[e] = sum(copies.get(e, [0] * len(pattern))) if pattern else 0
+    for e, n in got.items():
+        e.dance += n
+    return got
 
 
 def make_rivals(game, category, rank, rng=None, names=None):
