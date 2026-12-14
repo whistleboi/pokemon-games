@@ -1803,6 +1803,62 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         return not any(o is not mover and (t == (o.x, o.y) or (getattr(o, "motion", None) is not None and t == o.motion.frm and o.motion.moving()))
                        for o in f.movers)
 
+    # Ilex Forest's runaway Farfetch'd (HGSS): a figure's "chase" {"corners": [[x, y], ...], "twigs": [[x, y, w, h], ...]}.
+    # Walk up in front of it and it runs off to the next corner and looks back; step on its twigs and it turns to the
+    # noise; come up from behind (it looks the way you do) and you catch it (its own option runs). SoulSilver's corners
+    # and twig patches; it starts again where it was each visit, as there (12-13).
+    def _chase_talk(self, mover):
+        """You talked to a chase figure. True if it ran (handled); False: caught from behind, its option runs."""
+        mo = self._motion(mover)
+        if mo is None or not mo.idle():
+            return True
+        if tuple(mo.facing) == tuple(self.facing):   # (its back to you)
+            return False
+        corners = [tuple(c) for c in mover.payload["chase"].get("corners") or []]
+        here, p = tuple(mo.pos), tuple(self.run.player)
+        near = [c for c in corners if c != here and (c[0] == here[0] or c[1] == here[1])] or [c for c in corners if c != here]
+        mo.emote = 30
+        lines = ["FARFETCH'D: Kwaa!"]
+        flags = self.game.story_manager.story_flags
+        if not flags.get("ilex_chase_hint"):
+            flags["ilex_chase_hint"] = True
+            lines.append("Sneak up on it from behind!")
+
+        def line(c):   # (it dashes straight along the path to the next corner, as there; None if the way's shut)
+            n = max(abs(c[0] - here[0]), abs(c[1] - here[1]))
+            sx, sy = (c[0] > here[0]) - (c[0] < here[0]), (c[1] > here[1]) - (c[1] < here[1])
+            out = [(here[0] + sx * k, here[1] + sy * k) for k in range(1, n + 1)]
+            return out if (sx == 0 or sy == 0) and all(self._npc_free(t, mover) for t in out) else None
+        ways = [(c, line(c)) for c in near]
+        ways = [w for w in ways if w[1]]
+        if ways:
+            goal, path = max(ways, key=lambda w: abs(w[0][0] - p[0]) + abs(w[0][1] - p[1]))
+            mo.path = path
+            dx, dy = here[0] - goal[0], here[1] - goal[1]   # (there it looks back the way it came)
+            mo.end_face = ((1 if dx > 0 else -1), 0) if abs(dx) > abs(dy) else (0, (1 if dy > 0 else -1))
+        self.say(lines)
+        return True
+
+    def _chase_step(self):
+        """You stepped: onto a chase figure's twigs, it turns toward the snap."""
+        p = tuple(self.run.player)
+        for m in list(self.run.floor.movers):
+            ch = isinstance(m.payload, dict) and m.payload.get("chase")
+            if not ch or not any(x <= p[0] < x + w and y <= p[1] < y + h for x, y, w, h in ch.get("twigs") or []):
+                continue
+            mo = self._motion(m)
+            if mo is None or not mo.idle():
+                continue
+            mo.face(p)
+            m.facing = mo.facing
+            mo.emote = 30
+            flags = self.game.story_manager.story_flags
+            if not flags.get("ilex_twig_hint"):
+                flags["ilex_twig_hint"] = True
+                self.say(["Snap! A twig cracked underfoot.", "FARFETCH'D heard it! It turns toward any snapping twig."])
+            else:
+                self.flash("Snap! A twig cracked underfoot.")
+
     def _copy_step(self, dx, dy):
         """You stepped: anyone who copies your steps takes theirs (Route 119's Mimic Circle; a "copy" person, npc.py)."""
         f = self.run.floor
@@ -1835,7 +1891,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             if mo.gone:  # (sent away after a scene, out of view: npc.Scenes.sweep)
                 self.run.remove(m)
                 continue
-            if mo.kind == "still" and mo.idle() and mo.emote == 0 and not mo.hold:
+            if mo.kind == "still" and mo.idle() and mo.emote == 0 and not mo.hold and not mo.end_face:
                 continue
             turned = mo.tick(lambda t, m=m: self._npc_free(t, m))
             if mo.gone:  # (walked off the map: gone for this visit)
@@ -2010,6 +2066,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
     def _use_figure(self, mover):
         self.walk_goal = None
         mo = getattr(mover, "motion", None)
+        if isinstance(mover.payload, dict) and mover.payload.get("chase") and self._chase_talk(mover):
+            return
         if mo is not None:  # (they stop and turn to you)
             mo.path = []
             mo.face(self.run.player)
@@ -2860,6 +2918,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 self._cracked_floor(self.run.player) or self._thin_ice(self.run.player)
                 self._itemfinder(self.run.player)
             self._copy_step(dx, dy)
+            self._chase_step()
             self._note_area()
             self._contest_tick()
             from src.world import meals as _meals   # (a meal's power wears down a step at a time, 12-07)
@@ -5024,6 +5083,28 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
     SMASH_WILD = 0.4   # (how often a broken rock hides a wild Pokemon: ORAS's Rock Smash, the area's own Pokemon)
 
+    # A rock with no Pokemon may hide an item: HGSS's own lists per place (SoulSilver's side; Bulbapedia's tables, 12-13) -
+    # the Shards for Violet's Shard trader. [item, weight]; SMASH_ITEM: how often an empty rock holds one (ours).
+    SMASH_ITEM = 0.5
+    _SHARDS = [["RED_SHARD", 10], ["BLUE_SHARD", 10], ["YELLOW_SHARD", 10], ["GREEN_SHARD", 10]]
+    _JOHTO_ROCKS = [["MAX_ETHER", 25], ["REVIVE", 20]] + _SHARDS + [["HEART_SCALE", 10], ["STAR_PIECE", 5]]
+    SMASH_ITEMS = {"DARK_CAVE": _JOHTO_ROCKS, "CIANWOOD_CITY": _JOHTO_ROCKS, "MT_SILVER": _JOHTO_ROCKS,
+                   "JOHTO_CLIFF_CAVE": [["MAX_ETHER", 25], ["PEARL", 20], ["BIG_PEARL", 10], ["BLUE_SHARD", 10],
+                                        ["GREEN_SHARD", 10], ["ROOT_FOSSIL", 20], ["RARE_BONE", 5]],
+                   "RUINS_OF_ALPH": [["BLUE_SHARD", 25], ["GREEN_SHARD", 20], ["DOME_FOSSIL", 10], ["MAX_ETHER", 10],
+                                     ["OLD_AMBER", 10], ["RED_SHARD", 10], ["YELLOW_SHARD", 10], ["MAX_REVIVE", 5]]}
+
+    def _smash_item(self, rng):
+        """An item found in the broken rock (SMASH_ITEMS for this place), into the bag. Returns the lines (or none)."""
+        table = self.SMASH_ITEMS.get(self.area_key)
+        if not table or rng.random() >= self.SMASH_ITEM:
+            return []
+        item = rng.choices([i for i, _w in table], weights=[w for _i, w in table])[0]
+        inv = self.game.story_manager.inventory
+        inv[item] = inv.get(item, 0) + 1
+        from src.pokemon import forms as _forms
+        return [f"{self.game.player_name} found a {_forms.item_label(item).upper()} in the rubble!"]
+
     def _smash(self, t):
         """Your Pokemon breaks a cracked rock (Soaring's Mirage spots, map "smash_wild"); a wild Pokemon may jump out."""
         f = self.run.floor
@@ -5038,12 +5119,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             self.say([_fill_names(self.game, line) for line in words])
             return
         rng = random.Random()
-        if rng.random() >= self.SMASH_WILD:
-            self.say(["Your Pokemon used Rock Smash!", "The rock crumbled away."])
-            return
-        mon = self._wild_for_pool(rng, "smash")
+        mon = self._wild_for_pool(rng, "smash") if rng.random() < self.SMASH_WILD else None
         if mon is None:
-            self.say(["Your Pokemon used Rock Smash!", "The rock crumbled away."])
+            self.say(["Your Pokemon used Rock Smash!", "The rock crumbled away."] + self._smash_item(rng))
             return
         mover = core.Mover("wild", t[0], t[1], payload=mon)
         f.movers.append(mover)

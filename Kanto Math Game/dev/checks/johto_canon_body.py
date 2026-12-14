@@ -535,7 +535,7 @@ _lg = next((o for o in _area["WHIRL_ISLANDS"]["route_menu"] if o.get("text") == 
 check({"has_tidal_bell", "has_silver_wing"} <= set(_lg.get("condition") or []), "Whirl Islands: Lugia appears to the holder of the Silver Wing and the Tidal Bell (SoulSilver)")
 _ho = next((o for o in _area["BELL_TOWER"]["route_menu"] if o.get("text") == "CHALLENGE HO-OH"), {})
 check("has_rainbow_wing" in (_ho.get("condition") or []), "Bell Tower: Ho-Oh, for the holder of the Rainbow Wing")
-check(_area["BELL_TOWER"]["area_boss"]["level"] == 60 and _area["WHIRL_ISLANDS"]["area_boss"]["level"] == 60, "...both legends at level 60, as in Crystal")
+check(_area["BELL_TOWER"]["area_boss"]["level"] == 70 and _area["WHIRL_ISLANDS"]["area_boss"]["level"] == 45, "...at SoulSilver's levels: Lugia (its own legend) 45, Ho-Oh 70 (Jordan, 12-13)")
 _inv = story.inventory; _rw = _inv.pop("RAINBOW_WING", None)
 from src.states.overworld.route_actions import RouteActions as _RA
 class _SL: pass

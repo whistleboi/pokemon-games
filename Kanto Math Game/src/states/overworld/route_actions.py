@@ -281,6 +281,10 @@ class RouteActions:
             lines = self.game.assets.get_text("director_radio_intro")
             inv["SILVER_WING"] = 1
             if self.game.assets.heal_sfx: self.game.assets.heal_sfx.play()
+        if inv.get("CLEAR_BELL", 0) <= 0:   # (Crystal's Clear Bell, 12-13: the Bell Tower's Suicune comes to its ring)
+            inv["CLEAR_BELL"] = 1
+            lines = list(lines) + ["Director: And this, too. It's the Clear Bell, an old treasure of the station.",
+                                   "Director: They say its ring carries to the Bell Tower... and that Suicune answers it."]
         path = os.path.join(self.game.assets.sprites_dir, "png", "director.png")
         if os.path.exists(path):
             img = pygame.image.load(path).convert_alpha()

@@ -57,6 +57,12 @@ MEDICINE = {
     "ASPEAR_BERRY": {"cure": ["freeze"], "berry": True, "text": "A Berry. Thaws out a frozen Pokemon."},
     "LUM_BERRY": {"cure": "all", "berry": True, "text": "A Berry. Cures any status condition."},
     "PERSIM_BERRY": {"cure_vol": "confused", "berry": True, "text": "A Berry. Held, it snaps its holder out of confusion."},
+    # (the five Gen IV "confusion" Berries: held, an eighth of HP back at half HP; Violet's Shard trader, HGSS - 12-13)
+    "FIGY_BERRY": {"berry": True, "text": "A Berry. Held, it restores a little HP when its holder is at half HP."},
+    "WIKI_BERRY": {"berry": True, "text": "A Berry. Held, it restores a little HP when its holder is at half HP."},
+    "MAGO_BERRY": {"berry": True, "text": "A Berry. Held, it restores a little HP when its holder is at half HP."},
+    "AGUAV_BERRY": {"berry": True, "text": "A Berry. Held, it restores a little HP when its holder is at half HP."},
+    "IAPAPA_BERRY": {"berry": True, "text": "A Berry. Held, it restores a little HP when its holder is at half HP."},
     # Route 113's Glass Workshop flutes (blown from volcanic ash; sold there): played again and again ("keep")
     "BLUE_FLUTE": {"cure": ["sleep"], "keep": True, "price": 100, "text": "A blue glass flute. Its tune wakes a sleeping Pokemon."},
 }
@@ -940,6 +946,7 @@ STORY_TEXT = {
     "WAILMER_DOLL": "A big, cuddly Wailmer doll.",
     "GLASS_ORNAMENT": "A pretty glass ornament.",
     "GS_BALL": "A mysterious Poke Ball. Kurt in Azalea Town wants to see it.",
+    "CLEAR_BELL": "A bell that rings with a clear tone. Suicune comes to its sound in the Bell Tower.",
     "RED_SCALE": "A red scale from the Lake of Rage's Gyarados.",
     "SECRET_POTION": "A medicine that cures a sick Pokemon. The lighthouse's Ampharos needs it.",
     "TEA": "A cup of tea for the thirsty guards.",
