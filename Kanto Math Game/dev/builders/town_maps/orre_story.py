@@ -1755,8 +1755,8 @@ NASCOUR_DOOR = {"trigger": {"zone": [8, 30, 13, 33]}, "condition": [OLD_SAVE, "n
                                     "???: ...A trainer, here? How quaint. The Mayor is a busy man. Don't keep him long."]},
                          {"as": 0, "lines": ["He walks past without another look."], "leave_path": [[11, 38]]}]}
 PYRITE_CHASE = {"trigger": "enter", "condition": ["orre_part2", "not:xd_pyrite_chase"], "flag": "xd_pyrite_chase",
-                "cast": [{"sheet": "orre_npc_cute_hair_girl.png", "from": [30, 78], "path": [[30, 84]], "stay": True,
-                          "lines": ["Girl: Stop following me! No pictures!"]},
+                "cast": [{"sheet": "orre_npc_cute_hair_girl.png", "from": [30, 78], "path": [[30, 84]], "stay": True, "look": [30, 81],
+                          "lines": ["Girl: Stop following me! No pictures!"]},   # ("look": XD Part 2's bike lands mid-town - the view pans south to them)
                          {"sheet": "orre_trainer_engineer.png", "from": [31, 76], "path": [[31, 83]], "stay": True, "concurrent": True,
                           "lines": ["Man with a camera: Just one shot! Hold still!"]},
                          {"as": 0, "lines": [], "leave_path": [[30, 86]]},

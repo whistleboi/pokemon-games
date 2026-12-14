@@ -364612,6 +364612,10 @@
        ]
       ],
       "stay": true,
+      "look": [
+       30,
+       81
+      ],
       "lines": [
        "Girl: Stop following me! No pictures!"
       ]

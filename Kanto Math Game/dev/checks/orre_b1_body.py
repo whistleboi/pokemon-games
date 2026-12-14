@@ -80,7 +80,7 @@ check(names == ["Hunter Hoks", "Chaser Tisler", "Bandana Guy Vilch", "Bodybuilde
       f"Pyrite Colosseum's four rounds, then Gym Leader Duking (S2 11-24) ({names})")
 check(all(t.get("double") for t in gym["trainers"] + [gym["leader"]]) and gym["requirements"]["flag"] == "orre_power_on",
       "all doubles, and the Colosseum needs its power back")
-bp = [t["name"] for t in g.loader.area_data["STORY_PROGRESSION"]["PYRITE_BUILDING"]["trainer_pool"]]
+bp = [t["name"] for t in g.loader.area_data["STORY_PROGRESSION"]["PYRITE_BUILDING"]["trainer_pool"] if not t.get("when_flags")]   # (P1: the after-Dakim twins stand on the same spots)
 check(len(bp) == 10 and "Hunter Toti" in bp and "Bodybuilder Elidi" in bp, f"the hideout's ten trainers ({bp})")
 
 print("2) Arriving in Pyrite; the duel square")
@@ -235,6 +235,29 @@ check("(asked the referee again)" in _heard and F.get("gym_progress_PYRITE_TOWN"
 check("PYRITE" in story.badges.get("ORRE", []) and not F.get("orre_tourney_PYRITE_TOWN"), f"won the final: the Pyrite Badge, the run over ({story.badges.get('ORRE')})")
 check(len({s_ for s_ in _heard if "takes the field" in s_}) >= 4, f"four opponents walked in, one by one {sorted({s_ for s_ in _heard if 'takes the field' in s_})}")
 story.badges["ORRE"] = sorted(set(_had) | {"PYRITE"}, key=lambda b_: ["PYRITE", "UNDER", "PHENAC", "ORRE"].index(b_))
+
+print("XD) Pyrite's flavour scenes in Part 2: the girl and the man with the camera; the officer, Folly and Trudly")
+_keep = dict(story.story_flags)
+story.story_flags = {k: True for k in ("orre_opening_seen", "received_starter_orre", "orre_part2", "orre_pyrite_cop")}
+F = story.story_flags
+said.clear()
+g.walk_town_pos = g.walk_town_exit = g.walk_town_room = None
+story.current_area_key, story.last_area_key = "PYRITE_TOWN", "ORRE_DESERT"
+g.change_state(_CS(g))
+for _ in range(90):
+    frames(1); _note(g.current_state)
+play()
+check(F.get("xd_pyrite_chase") and any("No pictures" in s for s in said) and any("camera" in s.lower() for s in said),
+      f"arriving in Part 2: a girl runs from a man with a camera ({said[:3]})")
+said.clear()
+step_into_zone(g.current_state, (30, 78))
+check(F.get("xd_pyrite_folly") and any("Folly and Trudly" in s for s in said) and any("Run for it" in s for s in said),
+      f"the officer knows Folly and Trudly from five years back; they run ({said[:4]})")
+said.clear()
+step_into_zone(g.current_state, (30, 78))
+check(not said, "each plays once")
+story.story_flags = _keep
+F = story.story_flags
 
 print(f"##### {len(fails)} failures")
 for f in fails:
