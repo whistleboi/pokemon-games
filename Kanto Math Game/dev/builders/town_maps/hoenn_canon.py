@@ -928,7 +928,7 @@ def _oras_scenes(maps):
         # Littleroot (zone 6, script 12): Mom stops you at the edge of town after your first Pokemon, walks up, has her
         # say, then runs back home (ORAS shows off the Running Shoes here). Doors: your house, the rival's, the Lab.
         f = _oc.fit([((94, 171), (5, 8)), ((106, 171), (14, 8)), ((96, 183), (7, 16))])
-        cast = _oc.cast(6, 12, f, {6: "b2_mom.png"}, {
+        cast = _oc.cast(6, 12, f, None, {
             1: ["Mom: {player_name}! Wait a moment!"],
             2: ["Mom: {player_name}! Did you meet the Professor? And you've got a Pok\u00e9mon of your own!"],
             5: ["Mom: I'm so proud of you. Just don't push yourself too hard. Come home whenever you need a rest!"],

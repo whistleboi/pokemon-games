@@ -2780,6 +2780,12 @@ class WalkTownState(TownWalkUps, CityState):
         if not self._live():   # (12-10: a story night on the flat map - src/world/night_tint.py; the live view tints in 3D)
             from src.world import night_tint
             night_tint.overlay(screen, view, night_tint.of_state(self))
+        _sc = getattr(self, "scenes", None)
+        if _sc is not None and getattr(_sc, "fade_left", 0) > 0 and _sc.fade_n:   # (a scene's fade: to black and back, G10)
+            half = _sc.fade_n / 2.0
+            _dark = pygame.Surface(view.size)
+            _dark.set_alpha(int(255 * max(0.0, 1.0 - abs(_sc.fade_left - half) / half)))
+            screen.blit(_dark, view.topleft)
         dn.draw_frame(screen, view)
         self._draw_hud(screen, fonts)
         from src.world import funfest as _ff

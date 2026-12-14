@@ -45,7 +45,24 @@ mom1 = oc.steps_of(6, 12, {"gender": 1})
 check({"walk_to": 6, "to": [106, 173], "kind": 17} in mom1, "...a girl's way, east: branches follow the pick")
 check(sum("camera" in x for x in mom) >= 3, "the camera's moves are kept (the view pans to what it looks at)")
 
-print("b) fitted to our map, as our scene's cast")
+print("b) who they are: ORAS's models as our sheets (part 2)")
+LK = oc.looks()
+from src.core import sprite_paths as _sp
+def _on_disk(sheet):
+    return sheet.startswith("mon:") or os.path.exists(_sp.char_sheet("assets", _sp.swapped(sheet) if hasattr(_sp, "swapped") else sheet))
+check(len(LK) >= 90 and all(_on_disk(v) for v in LK.values()),
+      f"{len(LK)} models with a sheet, every one of them a sheet we have ({[v for v in LK.values() if not _on_disk(v)][:3]})")
+check(LK.get("218") == "em_35.png" and LK.get("219") and LK.get("236") == "em_44.png",
+      f"trainers by their names in Emerald (Youngster Calvin's model: {LK.get('218')}, Black Belt {LK.get('236')})")
+check(LK.get("199") == "em_119.png" and LK.get("204") == "em_117.png" and LK.get("200") == "em_120.png" and LK.get("205") == "em_118.png",
+      "Team Magma's and Team Aqua's grunts, men and women (whichever team is this version's)")
+check(LK.get("4137") == "mon:352" and LK.get("4153") == "mon:293" and LK.get("4141") == "mon:261",
+      "Pokemon by the cry in their script (Kecleon, Zinnia's Whismur, Poochyena)")
+check(LK.get("280") == "b2_mom.png" and LK.get("179") == "em_64.png" and LK.get("182") == "em_134.png" and LK.get("212") == "g5_zinnia.png",
+      "the story's own: Mom, Birch, Steven, Zinnia")
+check("122" not in LK and "123" not in LK, "townsfolk with no sure sign are left out (a scene names them itself)")
+
+print("c) fitted to our map, as our scene's cast")
 f = oc.fit([((94, 171), (5, 8)), ((106, 171), (14, 8)), ((96, 183), (7, 16))])
 check(f((94, 171)) == (5, 8) and f((106, 171)) == (14, 8) and f((96, 183)) == (7, 16) and f((99, 164)) == (9, 3),
       f"ORAS's tiles onto ours by the doors (its edge-of-town trigger, 99,164: ours {f((99, 164))}, in our scene's zone)")
@@ -59,8 +76,10 @@ check(sc.get("oras") == [6, 12] and cast[mom_i]["from"] == [5, 9] and cast[-1] =
 check(all(c.get("as", mom_i) == mom_i for c in cast) and any(c.get("emote") for c in cast)
       and all("Mom:" in l for c in cast for l in c.get("lines", [])),
       "...each of her steps hers ('as'), your '!', our own words")
+check(any(c.get("fade") == 30 for c in cast) and not any("sheet" in c and c is not cast[mom_i] for c in cast),
+      "...her sheet from the models' table, and ORAS's fade before she comes out")
 
-print("c) played on the map")
+print("d) played on the map")
 from src.states.overworld import CityState as _CS  # noqa: E402
 from src.states.overworld.walk_town import WalkTownState as _WTS  # noqa: E402
 g.dungeon_routes = True
@@ -78,12 +97,15 @@ story.story_flags.pop("hoenn_mom_sendoff", None)
 t.scenes.done_here.clear()
 said.clear()
 t.step(0, -1)          # (north, into the edge of town)
-seen, emoted, mom_at, said_n = set(), False, [], 0
+seen, emoted, mom_at, said_n, dark = set(), False, [], 0, 0
 for _ in range(4000):
     st = g.current_state
     sc_ = getattr(st, "scenes", None)
     talking = getattr(st, "npc_active", False) or (getattr(st, "dialogue_box", None) is not None and st.dialogue_box.visible)
     if sc_ is not None:
+        if sc_.fade_left and sc_.fade_n and abs(sc_.fade_left - sc_.fade_n // 2) <= 1 and not dark:
+            dark = 1
+            shot("scene_littleroot_fade")
         if sc_.you_emote > 0 and not emoted:
             emoted = True
             shot("scene_littleroot_wait")
@@ -104,6 +126,7 @@ for _ in range(4000):
     st.update(); st.draw()
     if sc_ is not None and not sc_.busy() and said_n and story.story_flags.get("hoenn_mom_sendoff"):
         break
+check(dark and not t.scenes.fade_left, "the view goes dark and comes back (ORAS's fade), and is clear once it's over")
 check(emoted and said, f"Mom calls you from off the screen and a '!' goes up over you ({said[:1]})")
 check((10, 8) in mom_at and mom_at[0] in ((5, 9), (6, 9)) and mom_at[-1] == (5, 9),
       f"she comes out of your door, walks up to you, runs back and goes in ({mom_at[:1]} .. {mom_at[-1:]})")

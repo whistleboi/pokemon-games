@@ -15,13 +15,21 @@ x * 0.75, y * 0.67). A step's tile is rounded onto ours.
       zone    the zone's number (str or int) in hoenn_oras_scenes.json
       script  the script's number
       fit     fit([(oras x, y), (our x, y)], ...) for the zone
-      who     {ORAS person number: our walking sheet ("b2_mom.png"), or "person:<an option's text>" someone of the map}
+      who     {ORAS person number: our walking sheet ("b2_mom.png"), or "person:<an option's text>" someone of the map};
+              anyone not in it is drawn by their model: looks() (hoenn_oras_looks.json, G10 part 2)
       words   {ORAS line number: [our lines]}: what is said there (a line with no words here is left out)
       pick    {"gender": 0 / 1, "<label>": True ...}: which way a branch goes (else straight on: an "if" not taken, a
               switch's first case); our player's house is always Littleroot's west one, as a boy's is in ORAS
       start   {ORAS person: our tile}: where they come on, when ours is not where ORAS puts them (out of our own door)
 Steps not played on our maps: flags and vars (the scene's own "flag" stands for them), the camera's height and angle (the
-view moves to the tile it looks at), ORAS's music and sounds (the scene's "music" is ours), fades (a pause).
+view moves to the tile it looks at), ORAS's music and sounds (the scene's "music" is ours). A fade is the cast's "fade":
+the view goes dark and comes back, the step happening at the darkest.
+
+hoenn_oras_looks.json (kanto_handoff/hoenn_rom_tools/h_g10_looks.py): ORAS model number -> our sheet. Its people carry a
+model and no name; Emerald's carry a graphics id (our em_<n>.png). Trainers by name (a trainer's script is 3000 + its
+number; Emerald's trainer of that name has the sheet), Pokemon by the cry in their script ("mon:<species>"), people of a
+town paired by its doors with Emerald's map, and the story's cast from their own lines (Mom, Birch, Steven, Wally, the
+Elite Four, Leaders, the admins, Zinnia). Models with no sure sign are left out: give them in "who".
 """
 import json
 import os
@@ -41,6 +49,18 @@ def data():
         with open(os.path.join(HERE, "hoenn_oras_scenes.json"), encoding="utf-8") as f:
             _DATA = json.load(f)
     return _DATA
+
+
+_LOOKS = None
+
+
+def looks():
+    """{ORAS model number (str): our sheet}."""
+    global _LOOKS
+    if _LOOKS is None:
+        with open(os.path.join(HERE, "hoenn_oras_looks.json"), encoding="utf-8") as f:
+            _LOOKS = json.load(f)
+    return _LOOKS
 
 
 def fit(pairs):
@@ -91,6 +111,11 @@ def steps_of(zone, script, pick=None):
 def cast(zone, script, fitted, who, words, pick=None, start=None):
     z = data()[str(zone)]
     home = {p["i"]: (p["x"], p["y"]) for p in z["people"]}
+    model = {p["i"]: str(p["model"]) for p in z["people"]}
+    who = dict(who or {})
+    for p, mo in model.items():           # (anyone not given: their model's sheet)
+        if p not in who and mo in looks():
+            who[p] = looks()[mo]
     pos = {}                  # (an ORAS person's tile now, ORAS's own tiles)
     entry_of = {}             # (ORAS person -> index of their cast entry, for "as")
     out = []
@@ -195,7 +220,7 @@ def cast(zone, script, fitted, who, words, pick=None, start=None):
         elif "wait" in x:
             pend["wait"] = pend.get("wait", 0) + int(x["wait"] or 0)
         elif "fade" in x:
-            pend["wait"] = pend.get("wait", 0) + int(x.get("frames") or 0)
+            pend["fade"] = max(pend.get("fade", 0), int(x.get("frames") or 0))
         elif "cry" in x:
             pend["cry"] = x["cry"]
     for p in list(entry_of):            # (anyone still on when it ends: they go where they stand)
