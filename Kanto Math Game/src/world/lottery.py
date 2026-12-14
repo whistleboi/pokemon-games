@@ -53,32 +53,33 @@ def best_match(story, number):
     return best
 
 
-def checked_today(story):
-    return story.story_flags.get("loto_day") == datetime.date.today().toordinal()
+def checked_today(story, key="loto_day"):
+    return story.story_flags.get(key) == datetime.date.today().toordinal()
 
 
-def draw(story):
-    """Felicity checks today's number for you: lines (the prize is put in your bag)."""
+def draw(story, who="Felicity", key="loto_day"):
+    """Felicity checks today's number for you: lines (the prize is put in your bag). who / key: another desk with its own
+    daily check - Jubilife TV's Loto-ID clerk, Platinum's same five prizes (Sinnoh G6, 12-14)."""
     from src.world import hms
-    if checked_today(story):
-        return ["Felicity: You've already drawn a Loto Ticket today. Please come back tomorrow!"]
-    story.story_flags["loto_day"] = datetime.date.today().toordinal()
+    if checked_today(story, key):
+        return [f"{who}: You've already drawn a Loto Ticket today. Please come back tomorrow!"]
+    story.story_flags[key] = datetime.date.today().toordinal()
     number = today_number()
-    out = ["Felicity: Let me look up today's lucky number...",
-           f"Felicity: Your Loto Ticket number is {number:05d}! Now, does it match the ID No. of any of your Pokemon?"]
+    out = [f"{who}: Let me look up today's lucky number...",
+           f"{who}: Your Loto Ticket number is {number:05d}! Now, does it match the ID No. of any of your Pokemon?"]
     d, p, in_pc = best_match(story, number)
     if not d:
-        return out + ["Felicity: I'm sorry, no match today. Please try again tomorrow!"]
+        return out + [f"{who}: I'm sorry, no match today. Please try again tomorrow!"]
     name = getattr(p, "display_name", None) or getattr(p, "name", "your Pokemon")
     whose = "PC-boxed" if in_pc else "team's"
-    out.append(f"Felicity: Congratulations! The ID No. of your {whose} {name} matches!")
-    out.append("Felicity: All five digits matched! The jackpot! I can hardly believe it!" if d == 5 else
-               f"Felicity: The last {'digit' if d == 1 else f'{d} digits'} matched, so you win the {PLACE[d]} prize!")
+    out.append(f"{who}: Congratulations! The ID No. of your {whose} {name} matches!")
+    out.append(f"{who}: All five digits matched! The jackpot! I can hardly believe it!" if d == 5 else
+               f"{who}: The last {'digit' if d == 1 else f'{d} digits'} matched, so you win the {PLACE[d]} prize!")
     prize = PRIZES[d]
     if prize == "EXP_SHARE" and story.inventory.get("EXP_SHARE", 0) > 0:
         prize = "RARE_CANDY"
     story.add_item(prize, 1)
-    return out + [f"You received {hms.item_name(prize)}!", "Felicity: Please visit again! Good-bye from the Lottery Corner!"]
+    return out + [f"You received {hms.item_name(prize)}!", f"{who}: Please visit again! Good-bye from the Lottery Corner!"]
 
 
 def radio_lines():
@@ -92,13 +93,14 @@ def event(state, ev, lines, show):
     from src.states.overworld.common import _say_then
     from src.states.systems.pick_list import PickListState
     game, story = state.game, state.game.story_manager
-    if checked_today(story):
-        show(draw(story))
+    who, key = ev.get("who", "Felicity"), ev.get("day_key", "loto_day")
+    if checked_today(story, key):
+        show(draw(story, who, key))
         return
 
     def picked(v):
         if v:
-            show(draw(story))
+            show(draw(story, who, key))
             game.data.save()
         else:
             show(["Felicity: I see. Please do visit us again!"])

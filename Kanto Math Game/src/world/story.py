@@ -1584,7 +1584,6 @@ class StoryManager:
                 ("KNUCKLE_BADGE", "OLD_ROD"),
                 ("HEAT_BADGE", "GO_GOGGLES"),
                 # (no Amulet Coin with the Balance Badge: Mom gives it after Norman, as ORAS - Hoenn H2/H5, 11-23)
-                ("FEATHER_BADGE", "ACRO_BIKE"),
                 # (no Dive Goggles with the Mind Badge: not an ORAS item; Steven's HM Dive is how you dive - 11-24)
                 ("RAIN_BADGE", "HOENN_CAVE_MAP"),
             ],
@@ -1771,7 +1770,7 @@ class StoryManager:
             "caught_date": getattr(p, "caught_date", None),   # (the day it was caught: "YYYY-MM-DD", None before 11-25)
             "caught_area": getattr(p, "caught_area", None), "size": _kept_size(p),   # (Hisui, 12-02: where caught;
             "alpha": bool(getattr(p, "alpha", False)),                                          #  0-255 size; an alpha)
-            "condition": p.condition, "sheen": p.sheen, "ribbons": p.ribbons, "evs": dict(getattr(p, "evs", None) or {}),
+            "condition": p.condition, "sheen": p.sheen, "ribbons": p.ribbons, "capsule": list(getattr(p, "capsule", None) or []), "evs": dict(getattr(p, "evs", None) or {}),
             "ability_slot": getattr(p, "ability_slot", 0), "mint": getattr(p, "mint", None),
             "nature": __import__("src.pokemon.natures", fromlist=["of"]).of(p),
             "pokerus": getattr(p, "pokerus", None), "gender": getattr(p, "gender", "?"),
@@ -1806,6 +1805,7 @@ class StoryManager:
         pokemon.caught_region = p_data.get("caught_region")
         pokemon.caught_level = p_data.get("caught_level")
         pokemon.met_level = p_data.get("met_level")   # (an older save's Pokemon: none until it's next saved)
+        pokemon.capsule = list(p_data.get("capsule") or [])   # (its Ball Capsule's Seals: src/world/seals.py, 12-14)
         pokemon.caught_date = p_data.get("caught_date")   # (an older save's Pokemon: none)
         pokemon.caught_area = p_data.get("caught_area")   # (an older save's Pokemon: none)
         if p_data.get("size") is not None:   # (an older save's Pokemon: the size rolled as it loads, then kept)

@@ -807,6 +807,154 @@ if _wm2 is not None:
           "...RUN: back on the map, it's gone, no ball spent")
 check(not _sz.__class__._safari_screen.__get__(_sz)() or story.get_current_region() == "KANTO", "the screen is Kanto's own Safari (others switch it on in their data)")
 
+print("G10) The Center 2F desks point at co-op; Berry Crush and Cerulean's Berry Powder man; the Fame Checker page")
+from src.world import berry_powder as _bp, fame_checker as _fc
+from src.states import berry_crush as _bc
+story.inventory.pop("POWDER_JAR", None); story.story_flags.pop("berry_powder", None); story.story_flags.pop("got_powder_jar", None)
+
+
+def _desk(st, who):
+    """Step up to the counter in front of who (behind it, as FireRed's 2F attendants) and talk across it."""
+    said.clear()
+    spot = next(s for s, o in st._people().items() if o.get("text") == who)
+    st.player = st.anim_from = (spot[0], spot[1] + 2); st.anim = 0; st.walk_goal = None
+    st.step(0, -1)
+    play(until=lambda: type(g.current_state).__name__ == "PickListState", n=400)
+    return g.current_state
+
+
+_c2 = town("CERULEAN_CITY", "KANTO_ROUTE_4", "center_2")
+_pl = _desk(_c2, "Trade attendant")
+check(type(_pl).__name__ == "PickListState" and [c[1] for c in _pl.choices] == ["open", None] and any("co-op session" in str(l) for l in said),
+      f"Center 2F: the Trade Center attendant points at co-op, and offers to open a session ({said[-1:]})")
+if type(_pl).__name__ == "PickListState":
+    _pl.pick("open"); frames(2)
+check(type(g.current_state).__name__ == "CoopState" and g.current_state.mode == "host", f"...yes: Options' co-op screen, to host ({type(g.current_state).__name__})")
+if type(g.current_state).__name__ == "CoopState":
+    g.change_state(g.current_state.back); frames(2)
+_c2 = town("CERULEAN_CITY", "KANTO_ROUTE_4", "center_2")
+said.clear()
+_spot = next(s for s, o in _c2._people().items() if o.get("text") == "Link attendant")
+_ev = _c2._people()[_spot]["event"]
+check(_ev == {"world": "coop_desk", "desk": "union"}, f"...the Union Room desk too ({_ev})")
+_rows = []
+
+
+def _grab(st):
+    _rows[:] = [c[1] for c in (getattr(st, "choices", None) or [])]
+
+
+_c2b = town("CERULEAN_CITY", "KANTO_ROUTE_4", "house_n")
+w = meet(_c2b, "Berry Powder man")
+check(story.inventory.get("POWDER_JAR") and _bp.amount(story) == 0 and any("POWDER JAR" in str(l) for l in said),
+      f"Cerulean's Berry Powder man: the Powder Jar, and his errand ({said[-2:]})")
+check(_bc.powder_for("ORAN_BERRY", [True] * _bc.PRESSES) == _bc.strength("ORAN_BERRY") * (_bc.PRESSES + 2) + 2 * _bc.PRESSES
+      and _bc.powder_for("CHERI_BERRY", [False, False]) == 2 * _bc.strength("CHERI_BERRY"),
+      "Berry Crush: powder for each right answer, more for quick ones and a finished crush")
+story.inventory["ORAN_BERRY"] = 2
+_c2 = town("CERULEAN_CITY", "KANTO_ROUTE_4", "center_2")
+_pl = _desk(_c2, "Link attendant")
+check(type(_pl).__name__ == "PickListState" and "crush" in [c[1] for c in _pl.choices] and "open" in [c[1] for c in _pl.choices],
+      f"...with the Powder Jar, the Union Room desk has the Berry crusher too ({[c[1] for c in getattr(_pl, 'choices', [])]})")
+if type(_pl).__name__ == "PickListState":
+    _pl.pick("crush"); frames(2)
+    _pl2 = g.current_state
+    check(type(_pl2).__name__ == "PickListState" and "ORAN_BERRY" in [c[1] for c in _pl2.choices], "...pick a Berry to crush")
+    if type(_pl2).__name__ == "PickListState":
+        _pl2.pick("ORAN_BERRY"); frames(2)
+_cr = g.current_state
+check(isinstance(_cr, _bc.BerryCrushState) and story.inventory.get("ORAN_BERRY") == 1, f"...the Berry goes in the crusher ({type(_cr).__name__})")
+if isinstance(_cr, _bc.BerryCrushState):
+    _cr.handle_events([pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN, mod=0, unicode="\r")])
+    for _k in range(_bc.PRESSES):
+        _pr, _right, _opts = _cr.problem
+        _cr.answer(_opts.index(_right))
+        if _k == 3:
+            _cr.update(); _cr.draw(); pygame.image.save(g.screen, "dev/checks/out/kanto_berry_crush.png")
+    _cr.update(); _cr.draw(); pygame.image.save(g.screen, "dev/checks/out/kanto_berry_crush_done.png")
+    _want = _cr.powder
+    for _k in range(30):
+        _cr.update()
+    _cr.close()
+    said.clear(); play(n=200)
+    check(g.current_state is _c2 and _want > 0 and _bp.amount(story) == _want and any("total amount" in str(l) for l in said),
+          f"...sums crush it: {_want} units of Berry Powder in the Jar ({said[-2:]})")
+story.story_flags["berry_powder"] = 120
+_c2b = town("CERULEAN_CITY", "KANTO_ROUTE_4", "house_n")
+story.inventory.pop("ENERGY_ROOT", None)
+w = meet(_c2b, "Berry Powder man", picks=[("ENERGY_ROOT", 80)])
+check(story.inventory.get("ENERGY_ROOT") == 1 and _bp.amount(story) == 40, f"...he swaps 80 units for an Energy Root, FireRed's price ({_bp.amount(story)}, {said[-2:]})")
+w = meet(_c2b, "Berry Powder man", picks=[("PP_UP", 3000)])
+check(not story.inventory.get("PP_UP") and _bp.amount(story) == 40 and any("enough" in str(l) for l in said), "...not enough powder: nothing")
+# the Fame Checker page
+from src.states.systems.journal import JournalState
+for _f in ("visited_PEWTER_CITY", "visited_CERULEAN_CITY"):
+    story.story_flags[_f] = True
+_bdg = {k: list(v) for k, v in story.badges.items()}
+story.badges.setdefault("KANTO", [])
+if not story.has_badge("BOULDER"):
+    story.badges["KANTO"].append("BOULDER")
+_fr = {r["key"]: r for r in _fc.rows(g)}
+check("BROCK" in _fr and [k for k, _t in _fr["BROCK"]["facts"]][:2] == [True, True] and "GIOVANNI" not in _fr,
+      f"Fame Checker: people you've met, their notes filled in as you go ({sorted(_fr)})")
+_js = JournalState(g, g.current_state, tab="FAME")
+check("FAME" in _js.tab_buttons and any(r["title"] == "Brock" for r in _js.rows), "...a FAME tab in the Journal, in Kanto")
+_js.selected = next(i for i, r in enumerate(_js.rows) if r["title"] == "Brock")
+g.change_state(_js); _js.draw(); pygame.image.save(g.screen, "dev/checks/out/kanto_fame_checker.png")
+_js.go_back(); frames(2)
+story.badges.clear(); story.badges.update(_bdg)
+
+# ---- end-of-region verify list (12-14)
+# Berry Forest's hidden Berries come back every 1,500 steps (FireRed's recurring hidden items); others stay found
+from src.world import daily_hidden as _dh, trainer_tower as _tt
+import types as _types
+_fc0 = {k: dict(v) for k, v in (getattr(story, "feat_counts", None) or {}).items()}
+story.feat_counts = {"KANTO": {"steps": 100}}
+_bf, _ot = "hidden_BERRY_FOREST_0_31_25", "hidden_SEVEN_ISLAND__59_32"
+_dh.mark(story, _bf); _dh.mark(story, _ot)
+check(_dh.found(story, _bf) and _dh.found(story, _ot), "Berry Forest: a hidden Berry, once picked, is gone for now")
+story.feat_counts["KANTO"]["steps"] += 1499
+check(_dh.found(story, _bf), "...still gone after 1,499 steps")
+story.feat_counts["KANTO"]["steps"] += 1
+check(not _dh.found(story, _bf) and _dh.found(story, _ot), "...back after 1,500 steps, as in FireRed; Seven Island's hidden Berry stays found")
+story.feat_counts = _fc0
+# the Trainer Tower's owner gives each climb's prize once (FireRed's GiveChallengePrize); a second climb: a time, no prize
+_said_tt = []
+def _tt_climb():
+    story.story_flags.update({"tt_on": True, "tt_climb_KNOCKOUT": True, "tt_floor_8": True})
+    _said_tt.clear(); _tt._owner(_types.SimpleNamespace(game=g), _said_tt.extend)
+_pz = {"UP_GRADE": "UPGRADE"}.get(_tt.data()["prizes"]["KNOCKOUT"], _tt.data()["prizes"]["KNOCKOUT"])
+story.story_flags.pop("tt_prize_KNOCKOUT", None); story.inventory.pop(_pz, None)
+_tt_climb()
+_n1 = story.inventory.get(_pz, 0)
+_tt_climb()
+check(_n1 == 1 and story.inventory.get(_pz, 0) == 1 and not any("received" in str(l) for l in _said_tt),
+      f"Trainer Tower: the Knockout climb's prize ({_pz}) once; climbing again gives a time, no second prize ({_said_tt[-2:]})")
+
+# Navel Rock's Ho-Oh (12-14): on its perch (9,6) as you arrive, FireRed's; step onto the walkway's head and it flaps,
+# cries and flies down five tiles to you, and the battle starts (NavelRock_Summit_EventScript_HoOh)
+story.story_flags.pop("navel_rock_ho_oh", None)
+p = route("NAVEL_ROCK", "ONE_ISLAND", floor=8)
+_ho = p._scene_mover("SEEK HO-OH") if hasattr(p, "_scene_mover") else None
+frames(3)
+check(_ho is not None and (_ho.x, _ho.y) == (9, 6), f"Navel Rock: Ho-Oh up on its perch as you come up ({(_ho.x, _ho.y) if _ho else None})")
+p.run.player = [9, 12]
+_seen, _bt = set(), None
+for _k in range(900):
+    frames(1)
+    if _ho is not None:
+        _seen.add((_ho.x, _ho.y))
+    if _k == 200:
+        pygame.image.save(g.screen, "dev/checks/out/kanto_ho_oh_perch.png")
+    if hasattr(g.current_state, "math_ui"):
+        _bt = g.current_state
+        break
+    if getattr(g.current_state, "dialogue_box", None) is not None and getattr(g.current_state.dialogue_box, "visible", False):
+        g.current_state.dialogue_box.advance()
+check(_bt is not None and {(9, 8), (9, 10), (9, 11)} <= _seen,
+      f"...step onto the walkway and it flies down to you, then the battle ({type(g.current_state).__name__}, {sorted(_seen)})")
+g.change_state(p); frames(2)
+
 story.story_flags.clear(); story.story_flags.update(_flags0)
 story.inventory.clear(); story.inventory.update(_inv0)
 story.player_team, story.money = _team0, _money0

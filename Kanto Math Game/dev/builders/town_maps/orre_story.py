@@ -416,7 +416,8 @@ EIN_FILE_C = {"text": "Ein File C", "action": "EVENT", "flag_condition": "not or
                         "gift_item": {"EIN_FILE_C": 1}}}
 BELUH = {"text": "Beluh", "action": "EVENT", "event": {"stages": [
     # (G5, 12-13 - Colosseum's Small Tablet: Beluh hunts for it, Eagun sends you to Senilor, she has it when you're back)
-    {"requires": ["orre_beat_skrub"], "flag": "orre_beluh_search",
+    {"requires": ["orre_beat_skrub", "not:orre_part2"], "flag": "orre_beluh_search",   # (Colosseum's: not five years on - 12-14,
+                                                                                    #  orre_b8b: it came before XD's Lucky Egg ask)
      "lines": ["Beluh: You saved my husband! Thank you, both of you.",
                "Beluh: Now where did I put it... There's an old stone tablet that tells how the Relic Stone opens hearts.",
                "Beluh: Senilor knows the old stories best. His house is just down the hill. Ask him while I look!"]},
@@ -1890,6 +1891,17 @@ def _kaizo_room(n, who):
     return {"text": who, "action": "EVENT", "event": {"world": "orre_kaizo", "kaizo": "room", "room": n}}
 
 
+def _g7d(maps):
+    """Canon gaps G7d (12-14): the Battle Tower's three arenas (towns.py ORRE_BATTLE_FRONTIER floors 12-14, the desks'
+    "arena" events: src/world/orre_frontier.py). The Frontier's buildings and arenas are rooms: no loose items lying about
+    (the walked map's loot is for its plaza)."""
+    m = maps.get("ORRE_BATTLE_FRONTIER")
+    if not m or len(m.get("floors", [])) < 15:
+        return
+    for i in (1, 2, 3, 12, 13, 14):   # (the Center, the BP Exchange, the Tower, its three arenas)
+        m["floors"][i]["indoors"] = True
+
+
 def _g7b(maps):
     """Canon gaps G7b (12-14): the fan game's Kaizo House behind the Battle Frontier's shut door. ogen draws its rooms
     (towns.py ORRE_BATTLE_FRONTIER floors 4-11); here the water, the field-move obstacles, the Dive spots under Room 6, the
@@ -1965,6 +1977,7 @@ def apply(maps):
     _g5b(maps)
     _g7a(maps)
     _g7b(maps)
+    _g7d(maps)
     _tournament(maps)   # (last: after every place has its people)
     _rematch_spots(maps)
     # Story rework L1 (Jordan 11-24): every town battle at Kanto's level caps for its stage (orre_levels.py; the disc

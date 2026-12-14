@@ -102,7 +102,9 @@ def rematch_info(game, area, index, info):
             out[k] = tier[k]
     # (that tier's gift, and any earlier tier's you skipped by waiting: Vance's Carbos is on his second rematch - 11-19)
     rewards, flags = dict(info.get("rewards") or {}), []
-    for i, tr in enumerate(ph["tiers"][:t + 1]):
+    from src.world import johto_phone   # (Johto's gift-givers give by calling, not with a rematch: src/world/johto_phone.py, 12-14)
+    by_call = str(story.get_current_region()).upper() == "JOHTO" and johto_phone.gives_by_call(info.get("name"))
+    for i, tr in enumerate([] if by_call else ph["tiers"][:t + 1]):
         f = f"phone_gift_{_key(area, info)}|{i}"
         if tr.get("gift") and not story.story_flags.get(f):
             for item, n in tr["gift"].items():
@@ -174,8 +176,15 @@ def ring(game, area_key, town=False):
     c = contacts(story)
     region = str(story.get_current_region()).upper()
     data = game.loader.area_data.get("STORY_PROGRESSION", {}) if isinstance(getattr(game.loader, "area_data", None), dict) else {}
+    from src.world import johto_phone   # (Johto: gifts by call, each trainer on their own day - HGSS; 12-14)
+    if region == "JOHTO":
+        gift = johto_phone.ring(game, area_key, c, data)
+        if gift:
+            return gift
     for k, rung in list(c.items()):
         area, name = k.split("|", 1)
+        if region == "JOHTO" and not johto_phone.their_day(name):   # (they ring on their day; the rematch waits till then)
+            continue
         a = data.get(area) or {}
         if str(a.get("region", region)).upper() != region:
             continue
@@ -283,5 +292,8 @@ def book(game):
         t = tier_ready(game, info) if phone_data(story, info) else None
         line = (f"{name.split(' ')[-1]}: I'm ready for a rematch! Come find me on {where}." if t is not None
                 else f"{name.split(' ')[-1]}: I'm still training on {where}. I'll call when I'm stronger!")
+        if str(story.get_current_region()).upper() == "JOHTO":   # (Johto: their day and time, HGSS - src/world/johto_phone.py)
+            from src.world import johto_phone
+            line = johto_phone.book_line(name, where, t is not None) or line
         out.append((name, where, line))
     return out

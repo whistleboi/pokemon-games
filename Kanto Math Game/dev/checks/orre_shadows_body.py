@@ -15,7 +15,7 @@ def check(ok, msg):
 
 KANTO_STARTERS = {str(i) for i in range(9432, 9441)}  # Jordan's Shadow starter lines (10-30, not in the games)
 shadows = {k: v for k, v in FM.items() if v.get("form") == "shadow" and int(k) < 9601 and k not in KANTO_STARTERS}
-check(len(shadows) == 131, f"131 Shadow forms (Colosseum + XD, one per species): {len(shadows)}")
+check(len(shadows) == 132, f"132 Shadow forms (Colosseum + XD, one per species, and XD's own Makuhita - G5a 12-13): {len(shadows)}")
 pooled = [s for a in SP.values() for s in a.get("shadow_pool", [])]
 check({str(s["id"]) for s in pooled} == set(shadows) | {"9432", "9435", "9438"} and len(pooled) == len(shadows) + 3,
       "every Shadow form is in a snag pool (and the three Kanto starters, at the Shadow Pokemon Lab)")

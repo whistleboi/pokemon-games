@@ -76,6 +76,69 @@
     ]
   },
   "figures": {
+    "ORRE_BATTLE_FRONTIER:ARENA REFEREE (ENDLESS)": {
+      "sheet": "orre_npc_23.png"
+    },
+    "ORRE_BATTLE_FRONTIER:ENDLESS CHALLENGER": {
+      "sheet": "orre_trainer_cooltrainer_m.png"
+    },
+    "ORRE_BATTLE_FRONTIER:ARENA REFEREE (LITTLE CUP)": {
+      "sheet": "orre_npc_23.png"
+    },
+    "ORRE_BATTLE_FRONTIER:LITTLE CUP CHALLENGER": {
+      "sheet": "orre_trainer_cool_boy.png"
+    },
+    "ORRE_BATTLE_FRONTIER:ARENA REFEREE (2-ON-2)": {
+      "sheet": "orre_npc_23.png"
+    },
+    "ORRE_BATTLE_FRONTIER:2-ON-2 CHALLENGER": {
+      "sheet": "orre_trainer_cooltrainer_f.png"
+    },
+    "ORRE_SHOPPING_MALL:Poke Mart": {
+      "sheet": "orre_npc_08.png"
+    },
+    "ORRE_SHOPPING_MALL:TM Shop (attacks)": {
+      "sheet": "orre_npc_19.png"
+    },
+    "ORRE_SHOPPING_MALL:TM Shop (support)": {
+      "sheet": "orre_npc_15.png"
+    },
+    "ORRE_SHOPPING_MALL:Battle Items": {
+      "sheet": "orre_npc_04.png"
+    },
+    "ORRE_SHOPPING_MALL:Training Goods": {
+      "sheet": "orre_npc_07.png"
+    },
+    "ORRE_SHOPPING_MALL:Gem Shop": {
+      "sheet": "orre_npc_19.png"
+    },
+    "ORRE_SHOPPING_MALL:Stone Shop": {
+      "sheet": "orre_npc_blonde.png"
+    },
+    "ORRE_SHOPPING_MALL:Mega Stone Dealer": {
+      "sheet": "orre_npc_18.png"
+    },
+    "ORRE_SHOPPING_MALL:Shiny Stylist": {
+      "sheet": "orre_npc_28.png"
+    },
+    "ORRE_SHOPPING_MALL:Breeder": {
+      "sheet": "orre_npc_06.png"
+    },
+    "ORRE_SHOPPING_MALL:Fossil Collector": {
+      "sheet": "orre_npc_24.png"
+    },
+    "ORRE_SHOPPING_MALL:Move Tutor (Mall)": {
+      "sheet": "orre_npc_pyrite_hotel.png"
+    },
+    "ORRE_SHOPPING_MALL:Card Dealer": {
+      "sheet": "orre_trainer_gentleman.png"
+    },
+    "ORRE_SHOPPING_MALL:Decorations": {
+      "sheet": "orre_trainer_engineer.png"
+    },
+    "ORRE_SHOPPING_MALL:Abra": {
+      "sheet": "orre_pokemon_abra_line.png"
+    },
     "ORRE_BATTLE_FRONTIER:Cooltrainer Chaz": {
       "sheet": "orre_trainer_cooltrainer_m.png"
     },
@@ -100,6 +163,68 @@
     "ORRE_BATTLE_FRONTIER:COOLTRAINER CHAZ": {
       "sheet": "orre_trainer_cooltrainer_m.png"
     },
+    "GRAND_UNDERGROUND:Treasure vendor": {"sheet": "pt_explore.png"},
+    "SINNOH_ROUTE_221:Giratina statue": {"pokemon": 487},
+    "SINNOH_ROUTE_221:Rayquaza statue": {"pokemon": 384},
+    "SINNOH_ROUTE_221:Groudon statue": {"pokemon": 383},
+    "SINNOH_ROUTE_221:Kyogre statue": {"pokemon": 382},
+    "SINNOH_ROUTE_221:Latios statue": {"pokemon": 381},
+    "SINNOH_ROUTE_221:Latias statue": {"pokemon": 380},
+    "SINNOH_ROUTE_221:Registeel statue": {"pokemon": 379},
+    "SINNOH_ROUTE_221:Regice statue": {"pokemon": 378},
+    "SINNOH_ROUTE_221:Regirock statue": {"pokemon": 377},
+    "SINNOH_ROUTE_221:Ho-Oh statue": {"pokemon": 250},
+    "SINNOH_ROUTE_221:Lugia statue": {"pokemon": 249},
+    "SINNOH_ROUTE_221:Suicune statue": {"pokemon": 245},
+    "SINNOH_ROUTE_221:Entei statue": {"pokemon": 244},
+    "SINNOH_ROUTE_221:Raikou statue": {"pokemon": 243},
+    "SINNOH_ROUTE_221:Mewtwo statue": {"pokemon": 150},
+    "SINNOH_ROUTE_221:Moltres statue": {"pokemon": 146},
+    "SINNOH_ROUTE_221:Zapdos statue": {"pokemon": 145},
+    "SINNOH_ROUTE_221:Articuno statue": {"pokemon": 144},
+    "SINNOH_ROUTE_221:Pedestal": {"draw": "none"},
+    "SINNOH_ROUTE_221:Slate clerk": {"sheet": "pt_pcwoman1.png"},
+    "RESORT_AREA:Villa owner": {"sheet": "pt_oldman1.png"},
+    "RESORT_AREA:Candice ": {"sheet": "pt_leader6.png"},
+    "RESORT_AREA:Maylene ": {"sheet": "pt_leader4.png"},
+    "RESORT_AREA:Volkner ": {"sheet": "pt_leader8.png"},
+    "RESORT_AREA:Flint": {"sheet": "pt_bigfour3.png"},
+    "RESORT_AREA:Cynthia": {"sheet": "pt_champion.png"},
+    "RESORT_AREA:Volkner": {"sheet": "pt_leader8.png"},
+    "RESORT_AREA:Candice": {"sheet": "pt_leader6.png"},
+    "RESORT_AREA:Byron": {"sheet": "pt_leader7.png"},
+    "RESORT_AREA:Crasher Wake": {"sheet": "pt_leader3.png"},
+    "RESORT_AREA:Maylene": {"sheet": "pt_leader4.png"},
+    "RESORT_AREA:Fantina": {"sheet": "pt_leader5.png"},
+    "RESORT_AREA:Gardenia": {"sheet": "pt_leader2.png"},
+    "RESORT_AREA:Roark": {"sheet": "pt_leader1.png"},
+    "RESORT_AREA:Mom": {"sheet": "pt_mama.png"},
+    "RESORT_AREA:Prof. Rowan": {"sheet": "pt_doctor.png"},
+    "RESORT_AREA:Dawn": {"sheet": "pt_heroine.png"},
+    "RESORT_AREA:Barry": {"sheet": "pt_rivel.png"},
+    "RESORT_AREA:Chandelier": {"pic": "graphics/tiles/pt/villa/chandelier.png", "px": 32},
+    "RESORT_AREA:Tea Set": {"pic": "graphics/tiles/pt/villa/tea_set.png", "px": 32},
+    "RESORT_AREA:Masterpiece": {"pic": "graphics/tiles/pt/villa/masterpiece.png", "px": 32},
+    "RESORT_AREA:Wall Clock": {"pic": "graphics/tiles/pt/villa/wall_clock.png", "px": 32},
+    "RESORT_AREA:Guest Set": {"pic": "graphics/tiles/pt/villa/guest_set.png", "px": 32},
+    "RESORT_AREA:Piano": {"pic": "graphics/tiles/pt/villa/piano.png", "px": 32},
+    "RESORT_AREA:Pokemon Bust    ": {"pic": "graphics/tiles/pt/villa/pokemon_bust_silver.png", "px": 32},
+    "RESORT_AREA:Pokemon Bust": {"pic": "graphics/tiles/pt/villa/pokemon_bust.png", "px": 32},
+    "RESORT_AREA:Music Box": {"pic": "graphics/tiles/pt/villa/music_box.png", "px": 32},
+    "RESORT_AREA:PC Desk": {"pic": "graphics/tiles/pt/villa/pc_desk.png", "px": 32},
+    "RESORT_AREA:Houseplant   ": {"pic": "graphics/tiles/pt/villa/houseplant_3.png", "px": 32},
+    "RESORT_AREA:Houseplant  ": {"pic": "graphics/tiles/pt/villa/houseplant_2.png", "px": 32},
+    "RESORT_AREA:Houseplant ": {"pic": "graphics/tiles/pt/villa/houseplant_1.png", "px": 32},
+    "RESORT_AREA:Houseplant": {"pic": "graphics/tiles/pt/villa/houseplant.png", "px": 32},
+    "RESORT_AREA:Rack": {"pic": "graphics/tiles/pt/villa/rack.png", "px": 32},
+    "RESORT_AREA:Bookshelf": {"pic": "graphics/tiles/pt/villa/bookshelf.png", "px": 32},
+    "RESORT_AREA:Audio System": {"pic": "graphics/tiles/pt/villa/audio_system.png", "px": 32},
+    "RESORT_AREA:TV": {"pic": "graphics/tiles/pt/villa/tv.png", "px": 32},
+    "RESORT_AREA:Night Table": {"pic": "graphics/tiles/pt/villa/night_table.png", "px": 32},
+    "RESORT_AREA:Bed": {"pic": "graphics/tiles/pt/villa/bed.png", "px": 32},
+    "RESORT_AREA:Small Sofa": {"pic": "graphics/tiles/pt/villa/small_sofa.png", "px": 32},
+    "RESORT_AREA:Big Sofa": {"pic": "graphics/tiles/pt/villa/big_sofa.png", "px": 32},
+    "RESORT_AREA:Table": {"pic": "graphics/tiles/pt/villa/table.png", "px": 32},
     "IRON_ISLAND:Ancient statue": {"draw": "none"},
     "MT_CORONET_BASE:Ancient statue": {"draw": "none"},
     "SINNOH_ROUTE_228:Ancient statue": {"draw": "none"},
@@ -11277,6 +11402,15 @@
     "RUSTBORO_CITY:Berry fan": {
       "sheet": "em_38.png"
     },
+    "SLATEPORT_CITY:Swagger tutor": {"sheet": "em_19.png"},
+    "MAUVILLE_CITY:Rollout tutor": {"sheet": "em_23.png"},
+    "VERDANTURF_TOWN:Fury Cutter tutor": {"sheet": "em_9.png"},
+    "FALLARBOR_TOWN:Metronome tutor": {"sheet": "em_10.png"},
+    "FORTREE_CITY:Sleep Talk tutor": {"sheet": "em_29.png"},
+    "MOSSDEEP_CITY:Dynamic Punch tutor": {"sheet": "em_44.png"},
+    "SOOTOPOLIS_CITY:Double-Edge tutor": {"sheet": "em_14.png"},
+    "SOOTOPOLIS_CITY:Draco Meteor tutor": {"sheet": "em_30.png"},
+    "EVER_GRANDE_CITY:A Glinting Stone: Metagrossite": {"sheet": "b2_item_ball.png"},
     "SLATEPORT_CITY:Fan Club chairman": {
       "sheet": "em_48.png"
     },
@@ -13686,6 +13820,13 @@
     "HOENN_BATTLE_FRONTIER:Maison attendant": {
       "sheet": "em_85.png"
     },
+    "HOENN_BATTLE_FRONTIER:Double Battle receptionist": {"sheet": "em_85.png"},
+    "HOENN_BATTLE_FRONTIER:Triple Battle receptionist": {"sheet": "em_85.png"},
+    "HOENN_BATTLE_FRONTIER:Rotation Battle receptionist": {"sheet": "em_85.png"},
+    "HOENN_BATTLE_FRONTIER:Multi Battle receptionist": {"sheet": "em_85.png"},
+    "HOENN_BATTLE_FRONTIER:Chatelaine Evelyn": {"sheet": "kx_chatelaine_evelyn.png"},
+    "HOENN_BATTLE_FRONTIER:Chatelaine Dana": {"sheet": "kx_chatelaine_dana.png"},
+    "HOENN_BATTLE_FRONTIER:Chatelaine Morgan": {"sheet": "kx_chatelaine_morgan.png"},
     "HOENN_BATTLE_FRONTIER:Chatelaine Nita": {
       "sheet": "kx_chatelaine_nita.png"
     },

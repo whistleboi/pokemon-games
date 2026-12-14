@@ -1104,7 +1104,7 @@
 
                 {"text": "Trader", "action": "EVENT", "door": "krabbytrade", "color": "GOLD", "event": {"lines": ["I'm looking for a Krabby! Would you trade one for my Voltorb, Billy? He's holding a Berry, too."], "trade": {"want": 98, "give": 100, "item": "CHERI_BERRY", "nickname": "Billy"}, "flag": "olivine_krabby_trade", "done": ["The Krabby you traded me is doing great! I hope Billy is too."]}},
 
-                {"action": "EVENT", "event": {"lines": ["Whenever I'm naughty, Daddy says he'll send me away!"]}, "text": "Little girl", "door": "islandhouse"},
+                {"action": "EVENT", "event": {"world": "seals", "daily": true, "lines": ["Whenever I'm naughty, Daddy says he'll send me away!"]}, "text": "Little girl", "door": "islandhouse"},
 
                 {"action": "EVENT", "event": {"lines": ["On the way to Cianwood there are four little islands. Naughty kids get sent there!"]}, "text": "Man", "door": "islandhouse"}
 

@@ -52,6 +52,12 @@
           "door": "cycle",
           "target_area": "PHENAC_CITY",
           "condition": "orre_beat_willie"
+        },
+        {
+          "text": "Shopping Mall",
+          "door": "cycle",
+          "target_area": "ORRE_SHOPPING_MALL",
+          "condition": "received_starter_orre"
         }
       ],
       "next_area": "ORRE_DESERT"
@@ -408,6 +414,11 @@
           "target_area": "REALGAM_TOWER",
           "condition": "orre_data_rom_given",
           "door": "cycle"
+        },
+        {
+          "text": "Shopping Mall",
+          "door": "cycle",
+          "target_area": "ORRE_SHOPPING_MALL"
         }
       ],
       "next_area": "ORRE_DESERT",
@@ -843,6 +854,11 @@
           "door": "cycle",
           "target_area": "ORRE_BATTLE_FRONTIER",
           "condition": "beat_orre_champion"
+        },
+        {
+          "text": "Shopping Mall",
+          "door": "cycle",
+          "target_area": "ORRE_SHOPPING_MALL"
         }
       ],
       "next_area": "PHENAC_CITY",
@@ -3584,6 +3600,11 @@
           "door": "alakazam",
           "target_area": "MARINE_CAVE",
           "condition": "orre_rocket_done"
+        },
+        {
+          "text": "Shopping Mall",
+          "door": "cycle",
+          "target_area": "ORRE_SHOPPING_MALL"
         }
       ],
       "next_area": "PYRITE_CAVE"
@@ -4102,21 +4123,108 @@
         },
         {
           "text": "ENDLESS CHALLENGE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "event": {
+            "lines": [],
+            "world": "orre_frontier",
+            "arena": "otower",
+            "land_floor": [
+              12,
+              3,
+              6
+            ],
+            "to": "ORRE_BATTLE_FRONTIER"
+          }
+        },
+        {
+          "text": "ENDLESS CHALLENGER",
           "action": "FRONTIER",
           "color": "GOLD",
           "facility": "otower"
         },
         {
+          "text": "ARENA REFEREE (ENDLESS)",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_frontier",
+            "leave": [
+              3,
+              18,
+              4
+            ]
+          }
+        },
+        {
           "text": "2-ON-2 CHALLENGE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "event": {
+            "lines": [],
+            "world": "orre_frontier",
+            "arena": "otower2",
+            "land_floor": [
+              14,
+              3,
+              6
+            ],
+            "to": "ORRE_BATTLE_FRONTIER"
+          }
+        },
+        {
+          "text": "2-ON-2 CHALLENGER",
           "action": "FRONTIER",
           "color": "GOLD",
           "facility": "otower2"
         },
         {
+          "text": "ARENA REFEREE (2-ON-2)",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_frontier",
+            "leave": [
+              3,
+              11,
+              4
+            ]
+          }
+        },
+        {
           "text": "LITTLE CUP CHALLENGE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "event": {
+            "lines": [],
+            "world": "orre_frontier",
+            "arena": "olc",
+            "land_floor": [
+              13,
+              3,
+              6
+            ],
+            "to": "ORRE_BATTLE_FRONTIER"
+          }
+        },
+        {
+          "text": "LITTLE CUP CHALLENGER",
           "action": "FRONTIER",
           "color": "GOLD",
           "facility": "olc"
+        },
+        {
+          "text": "ARENA REFEREE (LITTLE CUP)",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_frontier",
+            "leave": [
+              3,
+              25,
+              4
+            ]
+          }
         },
         {
           "text": "LITTLE CUP SELLER",
@@ -4154,6 +4262,311 @@
           "color": "RED"
         }
       ]
+    },
+    "ORRE_SHOPPING_MALL": {
+      "area_type": "town",
+      "route_name": "Shopping Mall",
+      "region": "ORRE",
+      "level": 30,
+      "has_gym": false,
+      "explore_options": [
+        {
+          "text": "Poke Mart",
+          "action": "SHOP",
+          "stock": [
+            "POKE_BALLS",
+            "GREAT_BALL",
+            "ULTRA_BALL",
+            "TIMER_BALL",
+            "SUPER_POTION",
+            "HYPER_POTION",
+            "FULL_HEAL",
+            "FULL_RESTORE",
+            "ELIXIR",
+            "MAX_ELIXIR",
+            "REVIVE",
+            "MAX_REVIVE"
+          ]
+        },
+        {
+          "text": "TM Shop (attacks)",
+          "action": "SHOP",
+          "stock": [
+            "TM078",
+            "TM135",
+            "TM111",
+            "TM265",
+            "TM126",
+            "TM149",
+            "TM120",
+            "TM114",
+            "TM058",
+            "TM125",
+            "TM148",
+            "TM027",
+            "TM188",
+            "TM119",
+            "TM061",
+            "TM105",
+            "TM083",
+            "TM123",
+            "TM077"
+          ]
+        },
+        {
+          "text": "TM Shop (support)",
+          "action": "SHOP",
+          "stock": [
+            "TM129",
+            "TM175",
+            "TM064",
+            "TM087",
+            "TM075",
+            "TM007",
+            "TM236",
+            "TM074",
+            "TM085",
+            "TM268",
+            "TM047",
+            "TM107",
+            "TM082",
+            "TM088",
+            "TM116",
+            "TM070",
+            "TM103"
+          ]
+        },
+        {
+          "text": "Battle Items",
+          "action": "SHOP",
+          "stock": [
+            "LEFTOVERS",
+            "FOCUS_SASH",
+            "CHOICE_SCARF",
+            "CHOICE_BAND",
+            "CHOICE_SPECS",
+            "AIR_BALLOON",
+            "EXPERT_BELT",
+            "ASSAULT_VEST",
+            "LIFE_ORB",
+            "WHITE_HERB",
+            "POWER_HERB",
+            "WEAKNESS_POLICY",
+            "LIGHT_CLAY",
+            "ROCKY_HELMET",
+            "QUICK_CLAW",
+            "SCOPE_LENS",
+            "THROAT_SPRAY",
+            "CLEAR_AMULET",
+            "LOADED_DICE",
+            "COVERT_CLOAK"
+          ]
+        },
+        {
+          "text": "Training Goods",
+          "action": "SHOP",
+          "stock": [
+            "RARE_CANDY",
+            "PP_MAX",
+            "HP_UP",
+            "PROTEIN",
+            "IRON",
+            "CALCIUM",
+            "ZINC",
+            "CARBOS",
+            "LONELY_MINT",
+            "ADAMANT_MINT",
+            "NAUGHTY_MINT",
+            "BRAVE_MINT",
+            "BOLD_MINT",
+            "IMPISH_MINT",
+            "LAX_MINT",
+            "RELAXED_MINT",
+            "MODEST_MINT",
+            "MILD_MINT",
+            "RASH_MINT",
+            "QUIET_MINT",
+            "CALM_MINT",
+            "GENTLE_MINT",
+            "CAREFUL_MINT",
+            "SASSY_MINT",
+            "TIMID_MINT",
+            "HASTY_MINT",
+            "JOLLY_MINT",
+            "NAIVE_MINT",
+            "SERIOUS_MINT",
+            "ABILITY_CAPSULE",
+            "ABILITY_PATCH"
+          ]
+        },
+        {
+          "text": "Gem Shop",
+          "action": "SHOP",
+          "stock": [
+            "FIRE_GEM",
+            "WATER_GEM",
+            "ELECTRIC_GEM",
+            "GRASS_GEM",
+            "ICE_GEM",
+            "FIGHTING_GEM",
+            "POISON_GEM",
+            "GROUND_GEM",
+            "FLYING_GEM",
+            "PSYCHIC_GEM",
+            "BUG_GEM",
+            "ROCK_GEM",
+            "GHOST_GEM",
+            "DRAGON_GEM",
+            "DARK_GEM",
+            "STEEL_GEM",
+            "NORMAL_GEM"
+          ]
+        },
+        {
+          "text": "Stone Shop",
+          "action": "SHOP",
+          "stock": [
+            "SUN_STONE",
+            "FIRE_STONE",
+            "THUNDER_STONE",
+            "WATER_STONE",
+            "LEAF_STONE",
+            "MOON_STONE",
+            "DUSK_STONE",
+            "DAWN_STONE",
+            "SHINY_STONE",
+            "ICE_STONE"
+          ]
+        },
+        {
+          "text": "Mega Stone Dealer",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_mall",
+            "mega": true
+          }
+        },
+        {
+          "text": "Shiny Stylist",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_mall",
+            "shiny": true
+          }
+        },
+        {
+          "text": "Breeder",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_mall",
+            "sell": "starters"
+          }
+        },
+        {
+          "text": "Fossil Collector",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_mall",
+            "sell": "fossils"
+          }
+        },
+        {
+          "text": "Move Tutor (Mall)",
+          "action": "EVENT",
+          "color": "GOLD",
+          "event": {
+            "lines": [
+              "Move Tutor: I teach moves you won't find on many TMs. I'll sell you the TM, too."
+            ],
+            "tutor": {
+              "choices": [
+                "GRASS-PLEDGE",
+                "FIRE-PLEDGE",
+                "WATER-PLEDGE",
+                "DRACO-METEOR",
+                "FRENZY-PLANT",
+                "BLAST-BURN",
+                "HYDRO-CANNON",
+                "STEEL-BEAM"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Card Dealer",
+          "action": "EVENT",
+          "event": {
+            "lines": [
+              "Card Dealer: Rare trading cards, graded and sealed! ...They're all spoken for today, sorry."
+            ]
+          }
+        },
+        {
+          "text": "Decorations",
+          "action": "EVENT",
+          "event": {
+            "lines": [
+              "Clerk: Dolls, posters, even an old game console - for your home. Only for show, I'm afraid."
+            ]
+          }
+        },
+        {
+          "text": "Abra",
+          "action": "EVENT",
+          "event": {
+            "lines": [
+              "Abra is fast asleep. It dreams of Orre's towns."
+            ]
+          }
+        }
+      ],
+      "travel_options": [
+        {
+          "text": "Outskirt Stand",
+          "door": "cycle",
+          "target_area": "OUTSKIRT_STAND"
+        },
+        {
+          "text": "Phenac City",
+          "door": "cycle",
+          "target_area": "PHENAC_CITY",
+          "condition": "orre_beat_willie"
+        },
+        {
+          "text": "Pyrite Town",
+          "door": "cycle",
+          "target_area": "PYRITE_TOWN",
+          "condition": "got_snag_machine"
+        },
+        {
+          "text": "Agate Village",
+          "door": "cycle",
+          "target_area": "AGATE_VILLAGE",
+          "condition": {
+            "any": [
+              "orre_fateen",
+              "met_agate_elder"
+            ]
+          }
+        },
+        {
+          "text": "Gateon Port",
+          "door": "cycle",
+          "target_area": "GATEON_PORT",
+          "condition": "orre_part2"
+        },
+        {
+          "text": "Realgam Tower",
+          "door": "cycle",
+          "target_area": "REALGAM_TOWER",
+          "condition": "orre_data_rom_given"
+        }
+      ],
+      "next_area": "PHENAC_CITY"
     },
     "RELIC_CAVE": {
       "area_type": "dungeon",
@@ -12640,6 +13053,11 @@
           "text": "Kaminko's House",
           "door": "cycle",
           "target_area": "KAMINKO_HOUSE"
+        },
+        {
+          "text": "Shopping Mall",
+          "door": "cycle",
+          "target_area": "ORRE_SHOPPING_MALL"
         }
       ],
       "next_area": "PHENAC_CITY"
@@ -20202,6 +20620,11 @@
           "door": "cycle",
           "target_area": "ORRE_BATTLE_FRONTIER",
           "condition": "beat_orre_champion"
+        },
+        {
+          "text": "Shopping Mall",
+          "door": "cycle",
+          "target_area": "ORRE_SHOPPING_MALL"
         }
       ],
       "next_area": "PHENAC_CITY",
