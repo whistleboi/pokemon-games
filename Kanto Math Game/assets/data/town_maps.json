@@ -81512,7 +81512,7 @@
      "cccccccccc...ccccccccccccccc",
      "cccccccccc...cccccmmmm<mmmmc",
      "cccccccccc................cc",
-     "cccccccccc................cc",
+     "cccccccccc...N............cc",
      "cccccccccc................cc",
      "cccccccccc................cc",
      "cccccccccccccccccccccccccccc",
@@ -81984,6 +81984,21 @@
      "_signs_in_picture": true
     },
     "parts": true,
+    "people": [
+     {
+      "text": "Sabrina",
+      "action": "EVENT",
+      "_look": "fr_85.png",
+      "condition": "world:leader_phone:can:SABRINA",
+      "event": {
+       "world": "leader_phone",
+       "who": "SABRINA",
+       "lines": [
+        "Sabrina: The sea air clears the mind..."
+       ]
+      }
+     }
+    ],
     "overheads": [
      {
       "kind": "picture",

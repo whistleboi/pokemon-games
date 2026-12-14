@@ -8104,6 +8104,9 @@
     "OLIVINE_CITY:Ball clerk": {
       "sheet": "hg_shopm1.png"
     },
+    "OLIVINE_CITY:Sabrina": {
+      "sheet": "hg_gsleader10.png"
+    },
     "BLACKTHORN_CITY:Repel fighter": {
       "sheet": "hg_gsfighter.png"
     },
