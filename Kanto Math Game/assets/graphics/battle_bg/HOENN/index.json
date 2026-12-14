@@ -62,6 +62,10 @@
    "trainer": "building.png",
    "wild": "building.png"
   },
+  "HOENN_TRAINER_HILL": {
+   "trainer": "building.png",
+   "wild": "building.png"
+  },
   "HOENN_CAVE_OF_ORIGIN": {
    "wild": "cave.png",
    "trainer": "cave.png"

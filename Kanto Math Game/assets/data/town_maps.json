@@ -130275,7 +130275,8 @@
    "<": "HOENN_ROUTE_113",
    "^": "HOENN_ROUTE_112",
    "n": "HOENN_DESERT_RUINS",
-   ">": "HOENN_MIRAGE_TOWER"
+   ">": "HOENN_MIRAGE_TOWER",
+   "C": "HOENN_TRAINER_HILL"
   },
   "buildings": {
    "A": "house",
@@ -3077890,5 +3077891,1554 @@
     ]
    }
   ]
+ },
+ "HOENN_TRAINER_HILL": {
+  "floors": [
+   {
+    "art": [
+     "ccccccccccccccccccc",
+     "ccccccccc1ccccccccc",
+     "ccccccc.....ccccccc",
+     "ccccccc.....ccccccc",
+     "ccccccccc.ccccccccc",
+     "ccccccccc.ccccccccc",
+     "ccccccccc.mNccccccc",
+     "ccccccccc.ccccccccc",
+     "ccccccccc.ccccccccc",
+     "ccccNcccc.ccccNcccc",
+     "ccccmcccc..cccmcccc",
+     "...................",
+     "...................",
+     "...................",
+     ".....N.............",
+     ".ccc..........Nccc.",
+     ".........nn........"
+    ],
+    "exits": {
+     "n": "HOENN_ROUTE_111"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/26_60.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Receptionist",
+      "action": "EVENT",
+      "event": {
+       "world": "trainer_hill",
+       "th": "desk"
+      }
+     },
+     {
+      "text": "Nurse",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! We'll restore your Pokémon to full health.",
+        "Your Pokémon are fighting fit. Good luck on the Hill!"
+       ],
+       "heal": true
+      }
+     },
+     {
+      "text": "Clerk",
+      "action": "EVENT",
+      "event": {
+       "world": "trainer_hill",
+       "th": "mart"
+      }
+     },
+     {
+      "text": "Time Board fan",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "See the Time Board? My friends and I race to see who reaches the roof fastest."
+       ]
+      }
+     },
+     {
+      "text": "Eager Trainer",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Strong Trainers come here from all over. I'll beat every one in my way!"
+       ]
+      }
+     }
+    ],
+    "links": {
+     "9,1": [
+      1,
+      2,
+      1
+     ]
+    },
+    "moves": {
+     "11,6": {
+      "m": "face",
+      "d": "l"
+     },
+     "4,9": {
+      "m": "face",
+      "d": "d"
+     },
+     "14,9": {
+      "m": "face",
+      "d": "d"
+     },
+     "5,14": {
+      "m": "wander",
+      "d": "udlr",
+      "r": [
+       1,
+       1
+      ]
+     },
+     "14,15": {
+      "m": "wander",
+      "d": "udlr",
+      "r": [
+       1,
+       1
+      ]
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/26_60.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       19,
+       17
+      ]
+     }
+    ]
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     "..cccccccccX.c.c",
+     ".....c.......X.c",
+     "c.___c.___c.cc.c",
+     "c....c....c..c.c",
+     "cc.___c__.c__c.c",
+     "......c...c....c",
+     ".c__c__..c___ccc",
+     "....c..c.c.....c",
+     ".c__c__c.__c__.c",
+     "....c..c...c...c",
+     ".cccc__c__cc.ccc",
+     ".c.....c.......c",
+     ".c__c..c__c__..c",
+     "....c.........cc",
+     "cccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/200_61.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Hex Maniac Alaina",
+     "Triathlete Alfonso"
+    ],
+    "links": {
+     "2,1": [
+      0,
+      9,
+      1
+     ],
+     "12,1": [
+      2,
+      2,
+      1
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/200_61.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "11,6": {
+      "m": "face",
+      "d": "d",
+      "s": 1
+     },
+     "13,7": {
+      "m": "face",
+      "d": "l",
+      "s": 2
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     ".ccc..ccccccc.cc",
+     ".c..%%%.....c.cc",
+     ".c..%%%.....c.cc",
+     ".c.c%%%cccc.c.cc",
+     ".c.c..ccc...c.cc",
+     ".c.c...cc.ccc.cc",
+     ".c.c...cc...c.cc",
+     ".c.c...cccc.c.cc",
+     ".c.c...cc...c.cc",
+     ".c.c...cc.ccc.cc",
+     ".c.cX.........cc",
+     ".c.c.......ccccc",
+     "...c.......ccccc",
+     "...c.....X.ccccc",
+     "cccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/200_62.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Black Belt Theodore",
+     "Pokémon Breeder Jayden"
+    ],
+    "links": {
+     "2,1": [
+      1,
+      12,
+      1
+     ],
+     "12,1": [
+      3,
+      2,
+      1
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/200_62.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "4,16": {
+      "m": "face",
+      "d": "r",
+      "s": 5
+     },
+     "9,19": {
+      "m": "face",
+      "d": "u",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     ".ccccc....cccc.c",
+     ".c...X...X...c.c",
+     ".c...........c.c",
+     ".c46563663366c.c",
+     ".c.......c...c.c",
+     ".c64444633565c.c",
+     ".c..c........c.c",
+     ".c65336633363c.c",
+     ".c.......c...c.c",
+     ".c63644666546c.c",
+     ".c....c......c.c",
+     ".c65463363363c.c",
+     ".c.......c...c.c",
+     ".4463364665363.c",
+     ".3...........3.c"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/200_63.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Pokémon Breeder Salvadore",
+     "Pokémon Breeder Veronica"
+    ],
+    "links": {
+     "2,1": [
+      2,
+      12,
+      1
+     ],
+     "12,1": [
+      4,
+      2,
+      1
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/200_63.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "5,7": {
+      "m": "face",
+      "d": "r",
+      "s": 3
+     },
+     "9,7": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     "%%%%%ccccc.....c",
+     "c%%%%c...c.....c",
+     "c%%%%c...ccc.ccc",
+     "c%%%%c.X.c%%%%%c",
+     "c%c%%c...c%%%%%c",
+     "%%%%%c....%%%%%c",
+     "%%%%%%%...%%%%%c",
+     "c%%%%c....%%%%%c",
+     "c%%%%c...cc..c%c",
+     "%%%%%c.X.c%%%c%c",
+     "%%%c%c...c%.%.%c",
+     "c%%%%c...c%.c.%c",
+     "c%%%%c...c%.c.%c",
+     "c%%%%ccccc%%%%%c",
+     "cccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/200_64.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Psychic Keenan",
+     "Aroma Lady Kristina"
+    ],
+    "links": {
+     "2,1": [
+      3,
+      12,
+      1
+     ],
+     "12,1": [
+      17,
+      9,
+      5
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/200_64.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "7,9": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     },
+     "7,15": {
+      "m": "face",
+      "d": "u",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     "566666344444566c",
+     "5.46663546333.6c",
+     "56.666354644.56c",
+     "566.4635444.656c",
+     "566633354446656c",
+     "5666.......6656c",
+     "5666.......6656c",
+     "5636.X...X.6656c",
+     "5666.......6656c",
+     "5666.......6656c",
+     "536444653333656c",
+     "556.6666666.656c",
+     "55.446663333.56c",
+     "5.44664444444.6c",
+     "533333333333333c"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/201_61.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Gentleman Terrance",
+     "Lady Elizabeth"
+    ],
+    "links": {
+     "2,1": [
+      0,
+      9,
+      1
+     ],
+     "12,1": [
+      6,
+      2,
+      1
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/201_61.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "5,13": {
+      "m": "face",
+      "d": "r",
+      "s": 3
+     },
+     "9,13": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     "....55...55....c",
+     "...5..5.5..3...c",
+     "..5.........3..c",
+     ".3...........3.c",
+     ".3...........3.c",
+     ".3...........3.c",
+     ".3...........3.c",
+     ".3.X.......X.3.c",
+     "..3.........3..c",
+     "...3.......3...c",
+     "....3.....3....c",
+     ".....6...3.....c",
+     "......6.3......c",
+     ".......5.......c",
+     "cccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/201_62.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Parasol Lady Annabell",
+     "Collector Coleman"
+    ],
+    "links": {
+     "2,1": [
+      5,
+      12,
+      1
+     ],
+     "12,1": [
+      7,
+      2,
+      1
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/201_62.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "3,13": {
+      "m": "face",
+      "d": "r",
+      "s": 7
+     },
+     "11,13": {
+      "m": "face",
+      "d": "l",
+      "s": 7
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     "......cccX....Xc",
+     "%___________%__c",
+     "%.%%%%%%%%%.%%%c",
+     "%___________%__c",
+     "%%%.%%%%%.%%%%%c",
+     "%___________%__c",
+     "%%.%%%%.%%%%%%%c",
+     "%___________%__c",
+     "%%%%%.%%%%.%%%%c",
+     "%___________%__c",
+     "%%%%%%%%%.%%.%%c",
+     "%___________%__c",
+     "%%%%.%%%%%%%%%%c",
+     "%___________%__c",
+     "%...........%..c"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/201_63.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Rich Boy Enrique",
+     "Lady Colleen"
+    ],
+    "links": {
+     "2,1": [
+      6,
+      12,
+      1
+     ],
+     "12,1": [
+      8,
+      2,
+      1
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/201_63.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "9,6": {
+      "m": "face",
+      "d": "r",
+      "s": 4
+     },
+     "14,6": {
+      "m": "face",
+      "d": "l",
+      "s": 4
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     ".5.6.6.6.3.....c",
+     "4.c.4.c.6.X...Xc",
+     ".5.3.3.3.3.....c",
+     "c.6.c.5.c.5.3.6c",
+     ".5.6.5.4.4.3.3.c",
+     "5.c.4.c.6.c.6.cc",
+     ".3.3.6.5.3.6.3.c",
+     "c.6.c.3.c.3.c.3c",
+     ".5.6.6.3.4.6.4.c",
+     "5.c.4.c.4.c.3.cc",
+     ".3.3.4.3.3.6.5.c",
+     "c.5.c.6.c.3.c.3c",
+     ".5.3.3.4.5.6.5.c",
+     "5.c.5.c.5.c.4.cc",
+     "cccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/201_64.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Poké Fan Kimberly",
+     "Poké Fan Francisco"
+    ],
+    "links": {
+     "2,1": [
+      7,
+      12,
+      1
+     ],
+     "12,1": [
+      17,
+      9,
+      5
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/201_64.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "10,7": {
+      "m": "face",
+      "d": "r",
+      "s": 3
+     },
+     "14,7": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     ".c.cccc........c",
+     ".c.c....cccccccc",
+     ".c.cX..Xc.....cc",
+     ".c.c......ccc.cc",
+     ".c.cccccccc.c.cc",
+     "cc........c.c.cc",
+     ".c.cccccccc.c.cc",
+     ".c.c........c..c",
+     ".c.c.ccccccccc.c",
+     "...c.........c.c",
+     ".ccccccccccc.c.c",
+     "...........c.c.c",
+     ".ccccccccccc.c.c",
+     "...............c",
+     "cccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/202_61.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Pokémon Ranger Meredith",
+     "Kindler Bernard"
+    ],
+    "links": {
+     "2,1": [
+      0,
+      9,
+      1
+     ],
+     "12,1": [
+      10,
+      2,
+      1
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/202_61.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "4,8": {
+      "m": "face",
+      "d": "r",
+      "s": 2
+     },
+     "7,8": {
+      "m": "face",
+      "d": "l",
+      "s": 2
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     ".....ccccc.....c",
+     "c...c.c.c.c....c",
+     "......c.....c..c",
+     ".c.c.ccc.c.c.ccc",
+     "c.c...c.c......c",
+     "........cX...X.c",
+     ".c.ccc.cccc.cc.c",
+     "..c...c.c.....cc",
+     "........c...c..c",
+     "cc.ccc.ccc.c.c.c",
+     "..c.....c.c....c",
+     "....c.c.c......c",
+     ".ccccc.c.c.ccc.c",
+     "............c..c",
+     "cccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/202_62.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Ruin Maniac Abraham",
+     "Tuber Luc"
+    ],
+    "links": {
+     "2,1": [
+      9,
+      12,
+      1
+     ],
+     "12,1": [
+      11,
+      2,
+      1
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/202_62.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "9,11": {
+      "m": "face",
+      "d": "r",
+      "s": 3
+     },
+     "13,11": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     ".cccccccccccc.cc",
+     ".c............cc",
+     ".c.ccccccccccccc",
+     ".c............cc",
+     ".cccccccccccc.cc",
+     ".c............cc",
+     ".cccccc.cccccccc",
+     ".ccccc...ccccccc",
+     ".cccccX.Xccccccc",
+     ".ccccc...ccccccc",
+     ".cccccc.cccccccc",
+     ".c.............c",
+     ".ccccccccccccc.c",
+     "...............c",
+     "cccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/202_63.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Youngster Breyden",
+     "Tuber Aniya"
+    ],
+    "links": {
+     "2,1": [
+      10,
+      12,
+      1
+     ],
+     "12,1": [
+      12,
+      2,
+      1
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/202_63.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "6,14": {
+      "m": "face",
+      "d": "r",
+      "s": 1
+     },
+     "8,14": {
+      "m": "face",
+      "d": "l",
+      "s": 1
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     "......ccccccc..c",
+     "cccc....Xc.....c",
+     ".........c.....c",
+     ".ccccccc.c.ccccc",
+     ".c...c.....X...c",
+     ".c...c.c.c.....c",
+     ".c.c.c.c.cccc..c",
+     ".c.c.c.c.c.....c",
+     ".c.c.c.c.c.ccccc",
+     ".c.c.c.c.c.....c",
+     ".c.c.c.c.c.....c",
+     ".c.c.c.c.ccccc.c",
+     "...c...c.......c",
+     "...c...c.......c",
+     "cccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/202_64.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Bird Keeper Dane",
+     "Triathlete Stephanie"
+    ],
+    "links": {
+     "2,1": [
+      11,
+      12,
+      1
+     ],
+     "12,1": [
+      17,
+      9,
+      5
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/202_64.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "8,7": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     },
+     "11,10": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     "......c........c",
+     "..ccccc.ccccc..c",
+     "..ccccc.ccccc..c",
+     "5.ccccc.ccccc.6c",
+     ".6c.........c6.c",
+     "..cc.......cc..c",
+     "..c.X.....X.c..c",
+     "..cc.......cc..c",
+     ".6c.........c6.c",
+     "5.cc.......cc.6c",
+     "..cc.......cc..c",
+     "..cccc...cccc..c",
+     "...............c",
+     "...............c",
+     "cccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/203_61.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Cooltrainer Alfred",
+     "Psychic Edie"
+    ],
+    "links": {
+     "2,1": [
+      0,
+      9,
+      1
+     ],
+     "12,1": [
+      14,
+      2,
+      1
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/203_61.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "4,12": {
+      "m": "face",
+      "d": "r",
+      "s": 5
+     },
+     "10,12": {
+      "m": "face",
+      "d": "l",
+      "s": 5
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     ".ccccccccccccc.c",
+     ".c.............c",
+     ".c.ccccccccccccc",
+     ".c.............c",
+     ".ccccccccccccc.c",
+     ".c.............c",
+     ".c.ccccccccccccc",
+     ".c.............c",
+     ".ccccccccccccc.c",
+     ".......X.......c",
+     "...............c",
+     "...............c",
+     "...............c",
+     ".......X.......c",
+     "cccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/203_62.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Cooltrainer Roderick",
+     "Cooltrainer Alicia"
+    ],
+    "links": {
+     "2,1": [
+      13,
+      12,
+      1
+     ],
+     "12,1": [
+      15,
+      2,
+      1
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/203_62.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "7,15": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     },
+     "7,19": {
+      "m": "face",
+      "d": "u",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     "......c........c",
+     "....ccc.ccc....c",
+     "...cccc.cccc...c",
+     "..ccccc.ccccc..c",
+     "..ccccc.ccccc..c",
+     ".ccccccX.ccccc.c",
+     ".cccc.....cccc.c",
+     "......c.c.cccc.c",
+     ".cccc.....cccc.c",
+     ".ccccccX.ccccc.c",
+     "..ccccc..cccc..c",
+     "..ccccc.ccccc..c",
+     "...cccc.cccc...c",
+     "....ccc.ccc....c",
+     "......c........c"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/203_63.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Expert Terrence",
+     "Expert Carlotta"
+    ],
+    "links": {
+     "2,1": [
+      14,
+      12,
+      1
+     ],
+     "12,1": [
+      16,
+      2,
+      1
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/203_63.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "7,11": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     },
+     "7,15": {
+      "m": "face",
+      "d": "u",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccccccccc",
+     "cc1ccccccccc1ccc",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "....ccccccc....c",
+     "......ccc......c",
+     ".......c.......c",
+     ".......c.......c",
+     ".....cc.cc.....c",
+     "....c.....c....c",
+     "...cccc.cccc...c",
+     "..c.c..X..c.c..c",
+     "..c.........c..c",
+     "...............c",
+     "..c.........c..c",
+     "..c.c..X..c.c..c",
+     "...cccc.cccc...c",
+     "....c.....c....c",
+     ".....cc.cc.....c",
+     ".......c.......c",
+     ".......c.......c"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/203_64.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "trainer_spots": [
+     "Pokémon Ranger Nora",
+     "Pokémon Ranger Gav"
+    ],
+    "links": {
+     "2,1": [
+      15,
+      12,
+      1
+     ],
+     "12,1": [
+      17,
+      9,
+      5
+     ]
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/203_64.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       16,
+       21
+      ]
+     }
+    ],
+    "moves": {
+     "7,11": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     },
+     "7,15": {
+      "m": "face",
+      "d": "u",
+      "s": 3
+     }
+    }
+   },
+   {
+    "art": [
+     "ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc",
+     "ccccccc.c1ccccc1c.ccccccc",
+     "ccccccc....ccc....ccccccc",
+     "ccccccc.....N.....ccccccc",
+     "ccccccc...........ccccccc",
+     "ccccccc...........ccccccc",
+     "ccccccc...........ccccccc",
+     "ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/26_65.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Owner",
+      "action": "EVENT",
+      "event": {
+       "world": "trainer_hill",
+       "th": "owner"
+      }
+     }
+    ],
+    "links": {
+     "9,5": [
+      4,
+      12,
+      1
+     ],
+     "15,5": [
+      0,
+      9,
+      6
+     ]
+    },
+    "moves": {
+     "12,7": {
+      "m": "face",
+      "d": "d"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/26_65.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       25,
+       16
+      ]
+     }
+    ]
+   }
+  ],
+  "floor_names": [
+   "Lobby",
+   "Normal 1F",
+   "Normal 2F",
+   "Normal 3F",
+   "Normal 4F",
+   "Variety 1F",
+   "Variety 2F",
+   "Variety 3F",
+   "Variety 4F",
+   "Unique 1F",
+   "Unique 2F",
+   "Unique 3F",
+   "Unique 4F",
+   "Expert 1F",
+   "Expert 2F",
+   "Expert 3F",
+   "Expert 4F",
+   "Rooftop"
+  ],
+  "warp_world": "trainer_hill",
+  "theme": "indoor",
+  "figure_floors": {
+   "Hex Maniac Alaina": 1,
+   "Triathlete Alfonso": 1,
+   "Black Belt Theodore": 2,
+   "Pokémon Breeder Jayden": 2,
+   "Pokémon Breeder Salvadore": 3,
+   "Pokémon Breeder Veronica": 3,
+   "Psychic Keenan": 4,
+   "Aroma Lady Kristina": 4,
+   "Gentleman Terrance": 5,
+   "Lady Elizabeth": 5,
+   "Parasol Lady Annabell": 6,
+   "Collector Coleman": 6,
+   "Rich Boy Enrique": 7,
+   "Lady Colleen": 7,
+   "Poké Fan Kimberly": 8,
+   "Poké Fan Francisco": 8,
+   "Pokémon Ranger Meredith": 9,
+   "Kindler Bernard": 9,
+   "Ruin Maniac Abraham": 10,
+   "Tuber Luc": 10,
+   "Youngster Breyden": 11,
+   "Tuber Aniya": 11,
+   "Bird Keeper Dane": 12,
+   "Triathlete Stephanie": 12,
+   "Cooltrainer Alfred": 13,
+   "Psychic Edie": 13,
+   "Cooltrainer Roderick": 14,
+   "Cooltrainer Alicia": 14,
+   "Expert Terrence": 15,
+   "Expert Carlotta": 15,
+   "Pokémon Ranger Nora": 16,
+   "Pokémon Ranger Gav": 16
+  }
  }
 }
