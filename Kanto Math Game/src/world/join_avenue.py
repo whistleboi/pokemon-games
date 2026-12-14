@@ -295,10 +295,14 @@ def event(state, ev, lines, show):
             if act == "invite":
                 d["lots"][n] = {"kind": v["dream"], "owner": v["name"], "pop": 0}
                 story.story_flags[f"ja_lot_{n}"] = True
+                from src.world import feats as _feats
+                _feats.note(story, "ja_shops")   # (Black 2's shop-owner Medals, 12-13)
                 show([f"{v['name']}: Really? I can open my {KINDS[v['dream']][0]} here? {d.get('moved') or 'Wow!'} Thank you, manager!"]
                      + _grow(story, d, d["lots"][n], 10))
                 return
             lot = d["lots"][n]
+            from src.world import feats as _feats
+            _feats.note(story, "ja_guided")   # (Black 2's guide Medals: visitors guided, 12-13)
             if lot["kind"] == v["likes"]:
                 show([f"{v['name']}: The {KINDS[lot['kind']][0]}? That's just what I wanted! I'll go right now!",
                       f"The {KINDS[lot['kind']][0]} became more popular!"] + _grow(story, d, lot, 15))

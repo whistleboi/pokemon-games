@@ -94,6 +94,8 @@ class NameRaterState(GameState):
         p.nickname = name if name and name.upper() != p.species_name.upper() else None
         self._close()
         if p.nickname:
+            from src.world import feats as _feats
+            _feats.note(self.game.story_manager, "nicknames")   # (Black 2's Naming Champ Medal, 12-13)
             self.show([f"Name Rater: {p.nickname.upper()}! What a name! Far better than {old.upper()}, if you ask me.",
                        f"{p.species_name.upper()} is now called {p.nickname.upper()}."])
         else:

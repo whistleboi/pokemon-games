@@ -1681,6 +1681,8 @@ class SaveState(GameState):
             btn.set_visibility(False)
 
     def save_to_slot(self, slot_index, save_name, back=True):
+        from src.world import feats as _feats
+        _feats.note(self.game.story_manager, "saves")   # (Black 2's saving Medals, 12-13)
         self.game.update_save_data()
         self.game.data.data["save_name"] = save_name
         self.game.data.data["save_area"] = (

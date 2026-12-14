@@ -99,6 +99,8 @@ class DaycareState(GameState):
         self.story.heal_for_pc(mon)
         team.remove(mon)
         self.dc["mons"].append(mon)
+        from src.world import feats as _feats
+        _feats.note(self.story, "daycare")   # (Black 2's Day-Care Faithful Medal, 12-13)
         self.dc["steps"] = 0
         if len(self.dc["mons"]) == 2:
             ok, why = breeding.compatible(self.game, *self.dc["mons"])

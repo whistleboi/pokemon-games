@@ -1632,6 +1632,10 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
     def start(self):
         from src.world import key_mode   # (Unova's Challenge / Easy Mode, once a battle: Options > "Unova trainers", 12-13)
         key_mode.apply(self)
+        if not self.__dict__.get("_battle_noted"):   # (Black 2's battle Medals: battles fought, once a battle; start() runs again after menus)
+            self._battle_noted = True
+            from src.world import feats as _feats
+            _feats.note(self.game.story_manager, "battles")
         self.problem_str, self.correct_ans, self.options = self.game.states[
             "play"
         ].generate_math_set(self.game.states["play"].total_caught, num_options=4)
@@ -1927,6 +1931,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                 continue
             old_level = p.level
             grew = p.gain_xp(gained, cap)
+            from src.world import medals as _medals
+            _medals.note_exp(self.game.story_manager, gained)   # (Black 2's Exp. Millionaire: Exp. in a day, 12-13)
             if p is not lead:
                 if grew:
                     messages.append(f"{p.display_name.upper()} grew to Lv {p.level}!")
@@ -2029,7 +2035,27 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                 self._adjust_hp(attacker, -self._hp(attacker))
         self._exploding = None
         self.mv_end_move(attacker, defender, name, getattr(self, "_mv_last_d", None) or {}, dmg, lines)
+        self._medal_move(attacker, name, lines)
         return dmg, lines, eff
+
+    def _medal_move(self, attacker, name, lines):
+        """Black 2's move Medals (12-13): Splash, Struggle, a move that doesn't affect, super-effective hits - yours only."""
+        try:
+            story = self.game.story_manager
+            if not any(attacker is p for p in (story.player_team or [])):
+                return
+            from src.world import feats as _feats
+            if name == "SPLASH":
+                _feats.note(story, "splash")
+            if name == movelib.STRUGGLE:
+                _feats.note(story, "struggle")
+            text = " ".join(str(x) for x in (lines or []))
+            if "It doesn't affect" in text:
+                _feats.note(story, "noeffect")
+            if "It's super effective!" in text:
+                _feats.note(story, "supereff")
+        except Exception:
+            pass
 
     def _run_move(self, attacker, defender, name, att_label, def_label, defender_max_hp, defender_hp):
         self._pierced = None   # (Piercing Drill through a protection this move: battle_moves.mv_protect)
@@ -2908,6 +2934,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         if not lost and self.player_won and self.is_trainer_battle:
             from src.world import feats as _feats
             _feats.note(self.game.story_manager, "trainers")   # (a Feat: trainer battles won)
+            if str(getattr(self, "victory_flag", "") or "").startswith("b2_sport_"):
+                _feats.note(self.game.story_manager, "sports")   # (Black 2's Battle Repeater: Big Stadium / Small Court, 12-13)
         from src.pokemon import mega_clock
         kept = mega_clock.state(self.game).get("mon") if mega_clock.active(self.game) else None
         coins = self.mv_battle_end()  # (types, items and Transform back as they were)
