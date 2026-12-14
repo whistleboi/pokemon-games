@@ -772,7 +772,11 @@ class StoryManager:
                 return len(self.badges.get(region, [])) >= 8
             if cond.startswith("has_") and cond.endswith("_badge"):
                 b_name = cond.split("_")[1].upper()
-                return any(b_name in blist for blist in self.badges.values())
+                if any(b_name in blist for blist in self.badges.values()):
+                    return True
+                # (12-13: the whole name between has_ and _badge, so a two-word badge - "has_key_lair_badge" - is
+                #  KEY_LAIR, not KEY)
+                return "_" in cond[4:-6] and self.has_badge(cond[4:-6])
             return self.story_flags.get(cond, False)
 
         total_badges = sum(len(b_list) for b_list in self.badges.values())
