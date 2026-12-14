@@ -76,6 +76,55 @@
     ]
   },
   "figures": {
+    "VALENCIA_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "TANGELO_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "MIKAN_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "MANDARIN_NORTH:Trade attendant ": {"sheet": "oi_65.png"},
+    "SUNBURST_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "KINNOW_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "NAVEL_ISLAND:Trader ": {"sheet": "oi_27.png"},
+    "NAVEL_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "MORO_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "ORANGE_ROUTE_60:DIVE BALL": {"item": "POKE_BALL"},
+    "ORANGE_ROUTE_60:TM114": {"item": "POKE_BALL"},
+    "ORANGE_ROUTE_60:LINKING CORD": {"item": "POKE_BALL"},
+    "MURCOTT_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "MANDARIN_SOUTH:Trade attendant ": {"sheet": "oi_65.png"},
+    "YAMBERA:Trader ": {"sheet": "oi_51.png"},
+    "YAMBERA:Trade attendant ": {"sheet": "oi_65.png"},
+    "TROVITOPOLIS:Trade attendant ": {"sheet": "oi_65.png"},
+    "TROVITA_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "SHAMOUTI_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "ASCORBIA_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "BUTWAL_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "KUMQUAT_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "PUMMELO_ISLAND:Stadium guard  ": {"sheet": "oi_69.png"},
+    "PUMMELO_ISLAND:Stadium guard   ": {"sheet": "oi_69.png"},
+    "PUMMELO_ISLAND:Receptionist": {"sheet": "oi_65.png"},
+    "PUMMELO_ISLAND:Pummelo Pete": {"sheet": "oi_pete.png"},
+    "PUMMELO_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "TARROCO_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "HAMLIN_ISLAND:Trade attendant ": {"sheet": "oi_65.png"},
+    "ORANGE_PALLET:CHARIZARD": {"sheet": "oi_116.png"},
+    "ORANGE_PALLET:SQUIRTLE": {"sheet": "oi_172.png"},
+    "ORANGE_PALLET:Man": {"sheet": "oi_23.png"},
+    "ORANGE_PALLET:Doduo": {"sheet": "oi_120.png"},
+    "ORANGE_PALLET:KINGLER": {"sheet": "oi_132.png"},
+    "ORANGE_PALLET:BULBASAUR": {"sheet": "oi_114.png"},
+    "ORANGE_PALLET:Krabby": {"sheet": "oi_133.png"},
+    "ORANGE_PALLET:TAUROS": {"sheet": "oi_174.png"},
+    "ORANGE_PALLET:Oddish": {"sheet": "oi_153.png"},
+    "ORANGE_PALLET:Woman": {"sheet": "oi_27.png"},
+    "ORANGE_PALLET:Fisherman": {"sheet": "oi_18.png"},
+    "ORANGE_PALLET:Mr. Mime": {"sheet": "oi_145.png"},
+    "ORANGE_PALLET:Mom": {"sheet": "oi_88.png"},
+    "ORANGE_PALLET:Daisy": {"sheet": "oi_76.png"},
+    "ORANGE_PALLET:Neighbour": {"sheet": "oi_19.png"},
+    "ORANGE_PALLET:MUK": {"sheet": "oi_147.png"},
+    "ORANGE_PALLET:PIKACHU": {"sheet": "oi_156.png"},
+    "ORANGE_PALLET:Professor Oak": {"sheet": "oi_71.png"},
+    "SINNOH_ROUTE_221:Professor Oak": {"sheet": "pt_ookido.png"},
+    "SANDGEM_TOWN:Professor Oak": {"sheet": "pt_ookido.png"},
     "APPLE_HILLS:Billy": {"sheet": "g5_billy.png"},
     "APPLE_HILLS:Carmine": {"sheet": "g5_carmine.png"},
     "APPLE_HILLS:Item ball": {"sheet": "b2_item_ball.png"},
@@ -555,6 +604,7 @@
     "PALDEA_EAST_THREE:League Rep": {"sheet": "b2_c79.png"},
     "PALDEA_EAST_THREE:Lidia": {"sheet": "b2_c297.png"},
     "PALDEA_EAST_THREE:Lorenzo": {"sheet": "@student_m2"},
+    "PALDEA_EAST_THREE:Mabosstiff": {"pokemon": 942},
     "PALDEA_EAST_THREE:Marta": {"sheet": "b2_c31.png"},
     "PALDEA_EAST_THREE:Old Chest": {"pokemon": 999},
     "PALDEA_EAST_THREE:Oliver": {"sheet": "b2_c67.png"},
@@ -839,6 +889,7 @@
     "PALDEA_WEST_ONE_NORTH:Jon": {"sheet": "b2_c46.png"},
     "PALDEA_WEST_ONE_NORTH:Kevin": {"sheet": "b2_c48.png"},
     "PALDEA_WEST_ONE_NORTH:League Rep": {"sheet": "b2_c79.png"},
+    "PALDEA_WEST_ONE_NORTH:Mabosstiff": {"pokemon": 942},
     "PALDEA_WEST_ONE_NORTH:Mateo": {"sheet": "b2_c48.png"},
     "PALDEA_WEST_ONE_NORTH:Maya": {"sheet": "@student_f1"},
     "PALDEA_WEST_ONE_NORTH:Nuria": {"sheet": "@student_f2"},
@@ -7318,6 +7369,9 @@
     "TEAM_GALACTIC_HQ:Galactic machine": {"pic": "graphics/dungeon/effects/pt_blank.png"},
     "TEAM_GALACTIC_HQ:Cyrus": {"sheet": "pt_gingaboss.png"},
     "TEAM_GALACTIC_HQ:Commander Saturn": {"sheet": "pt_gkanbu2.png"},
+    "AGATE_VILLAGE:Name Rater": {
+      "sheet": "orre_npc_10.png"
+    },
     "AGATE_VILLAGE:POTIONS": {
       "item": "POTION"
     },
@@ -7371,6 +7425,12 @@
     "ORRE_NEW_ISLAND:BLASTOISE CLONE": {"pokemon": 9},
     "ORRE_NEW_ISLAND:CHARIZARD CLONE": {"pokemon": 6},
     "ORRE_NEW_ISLAND:VENUSAUR CLONE": {"pokemon": 3},
+    "REALGAM_TOWER:Battle Bingo": {
+      "sheet": "orre_npc_15.png"
+    },
+    "REALGAM_TOWER:WANDERER MIROR B.": {
+      "sheet": "orre_trainer_miror_b.png"
+    },
     "REALGAM_TOWER:CARBOS": {
       "item": "CARBOS"
     },
@@ -7415,6 +7475,12 @@
     },
     "ORRE_LAKE_OF_RAGE:RED GYARADOS": {"pokemon": 130},
     "AGATE_VILLAGE:GYM LEADERS BLAINE & ERIKA": {"sheet": "orre_trainer_leader_erika.png"},
+    "PYRITE_TOWN:WANDERER MIROR B.": {
+      "sheet": "orre_trainer_miror_b.png"
+    },
+    "PYRITE_TOWN:Pyrite Colosseum desk": {
+      "sheet": "orre_npc_15.png"
+    },
     "PYRITE_TOWN:HYPER POTION": {
       "item": "HYPER_POTION"
     },
@@ -7428,6 +7494,9 @@
       "item": "GREAT_BALL"
     },
     "PYRITE_TOWN:GYM LEADER DUKING": {"sheet": "orre_npc_duking.png"},
+    "PHENAC_CITY:Teacher": {
+      "sheet": "orre_npc_15.png"
+    },
     "PHENAC_CITY:WATER STONE": {
       "item": "WATER_STONE"
     },
@@ -8095,7 +8164,7 @@
     "SAFARI_ZONE_GATE:Link desk": {
       "sheet": "hg_pcwoman2.png"
     },
-    "TOHJO_FALLS:Waterfall Cave": {
+    "TOHJO_FALLS:Giovanni": {
       "sheet": "hg_sakaki.png"
     },
     "VIOLET_CITY:Wi-Fi Club": {
@@ -8584,9 +8653,6 @@
       "sheet": "aarune.png"
     },
     "ROCKET_WAREHOUSE:UNLOCK THE DOORS": {
-      "pic": "graphics/dungeon/characters/fr_prop_pc.png"
-    },
-    "SEVAULT_CANYON:OPEN THE CHAMBERS": {
       "pic": "graphics/dungeon/characters/fr_prop_pc.png"
     },
     "POWER_PLANT:Trader": {
@@ -9540,6 +9606,9 @@
     "PYRITE_TOWN:Battle CD 40": {
       "item": "BATTLE_CD_40"
     },
+    "XD_CIPHER_LAB:Hexagon Brothers": {
+      "sheet": "orre_trainer_cipher_redsix.png"
+    },
     "XD_CIPHER_LAB:FULL HEAL": {
       "item": "FULL_HEAL"
     },
@@ -9618,6 +9687,9 @@
     "THE_UNDER:EIN FILE F": {
       "item": "EIN_FILE_F"
     },
+    "PYRITE_BUILDING:Hunter Doken (again)": {
+      "sheet": "orre_trainer_hunter_m.png"
+    },
     "PYRITE_BUILDING:REVIVE": {
       "item": "REVIVE"
     },
@@ -9666,6 +9738,9 @@
     "THE_UNDER:SUBWAY TRAIN BACK": {
       "sheet": "orre_door_lift.png"
     },
+    "SHADOW_PKMN_LAB:DNA Analyzer": {
+      "sheet": "orre_trainer_scientist.png"
+    },
     "SHADOW_PKMN_LAB:TM EARTHQUAKE": {
       "item": "TM149"
     },
@@ -9698,6 +9773,9 @@
     },
     "SHADOW_PKMN_LAB:FULL RESTORE": {
       "item": "FULL_RESTORE"
+    },
+    "MT_BATTLE:Vander": {
+      "sheet": "orre_trainer_blackbelt.png"
     },
     "MT_BATTLE:FULL HEAL": {
       "item": "FULL_HEAL"
@@ -17667,7 +17745,7 @@
     },
     "BIRTH_ISLAND:SAIL HOME": {
       "sheet": "fr_62.png"
-    },
+    }, "BIRTH_ISLAND:SEEK DEOXYS": {"pic": "graphics/tiles/fr/ow_deoxys_triangle.png"},
     "VALENCIA_ISLAND:Old Rod fisherman": {
       "sheet": "oi_57.png"
     },

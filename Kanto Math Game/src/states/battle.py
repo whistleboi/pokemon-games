@@ -1508,6 +1508,12 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         if lines:
             self.show_message(lines, callback=self.return_to_menu)
             return
+        if getattr(self, "battle_cd", None) is not None:   # (a Battle CD's turn limit: time's up as it passes - Orre G5, XD)
+            from src.world import battle_cd
+            if battle_cd.times_up(self.game, self):
+                self.trigger_outro(False)
+                self.dialogue_box.reset(f"Time's up! The turn limit has passed.")
+                return
         self.phase = "MENU"
         self.action_menu.set_visibility(True)
         self.dialogue_box.set_visibility(False)
@@ -1558,6 +1564,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             self._award_battle_xp()
 
     def on_flee_complete(self):
+        __import__("src.world.funfest", fromlist=["battle_over"]).battle_over(self, "fled")   # (a Funfest Mission's count, 12-13)
         if getattr(self.opponent_pokemon, "tera_row", None):   # (a Tera Raid won: its rewards first)
             from src.world import paldea_raids
             if paldea_raids.pay(self, self.on_flee_complete):
@@ -1957,10 +1964,12 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                     self.player_max_hp = p.get_max_hp()
                     self.player_hp = p.current_hp
         from src.world import meals as _meals
+        from src.world import funfest as _ffx
         for p in earners:
             my_level = self._level(p)
             gained = max(1, int(growth.battle_xp(base_yield, foe_level, my_level, trainer=trainer)
-                                * affection.xp_mult(p) * xp_held_mult(p) * share_of[id(p)] * _meals.exp_mult(self.game)))   # (a Lucky Egg's holder: half again; an Exp. Point Power meal, 12-07)
+                                * affection.xp_mult(p) * xp_held_mult(p) * share_of[id(p)] * _meals.exp_mult(self.game)
+                                * _ffx.exp_mult(self.game.story_manager)))   # (an Exp. Point Pass Power, 12-13)   # (a Lucky Egg's holder: half again; an Exp. Point Power meal, 12-07)
             if my_level >= cap:
                 if p is lead and my_level < 100:  # (Lv 100 is as high as it goes: no warning)
                     messages.append(f"{p.display_name.upper()} can't grow past Lv {cap} until you beat the next Gym!")
@@ -2817,7 +2826,9 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         own = paldea_prizes.prize(self.game.story_manager, self.trainer_name, self.trainer_class, top)
         if own is not None:
             return own
-        return rate * top
+        from src.world import funfest as _ffx   # (a Prize Money Pass Power, 12-13)
+        _pm = _ffx.power(self.game.story_manager, "prize")
+        return int(rate * top * _pm) if _pm else rate * top
 
     def _calc_candy_reward(self):
         total = sum(len(b) for b in self.game.story_manager.badges.values())
@@ -2960,6 +2971,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             for p in (getattr(self, "_sky_saved", None) or [])))
 
     def exit_battle(self, lost=False):
+        if not self.is_trainer_battle:   # (a wild one beaten or lost: a Funfest Mission's count, 12-13)
+            __import__("src.world.funfest", fromlist=["battle_over"]).battle_over(self, "won" if self.player_won and not lost else "lost")
         self._sky_restore()
         self._level_cap_restore()
         _after = getattr(self, "after_battle", None)   # (a battle's own reckoning once it's over: Inver's rewards, Batch 15)
@@ -2972,6 +2985,9 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         if getattr(self, "battle_cd", None) is not None:   # (a Battle CD: your own team back before anything else - src/world/battle_cd.py)
             from src.world import battle_cd
             self._cd_said = battle_cd.after_battle(self.game, self, bool(self.player_won and not lost))
+        if getattr(self, "bingo", None) is not None:   # (a Battle Bingo panel: your team back, the panel cleared or not - src/world/battle_bingo.py)
+            from src.world import battle_bingo
+            self._cd_said = battle_bingo.after_battle(self.game, self, bool(self.player_won and not lost))
         if self.starter_battle:   # (the opening rival battle: your team is healed afterwards, won or lost: Jordan, 11-15)
             for p in self.game.story_manager.player_team:
                 if p:
@@ -3020,7 +3036,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             from src.world import hms
             hms.give_for_badges(self.game.story_manager)  # this badge's HM (Cut, Surf...)
 
-        money_reward = 0 if lost else self._calc_money_reward()
+        money_reward = 0 if lost or getattr(self, "bingo", None) is not None else self._calc_money_reward()   # (Bingo pays at the desk)
         if self.game.story_manager.inventory.get("AMULET_COIN", 0) > 0:
             money_reward *= 2
         self.game.story_manager.money += money_reward
@@ -3032,7 +3048,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         if candy > 0:
             self.game.story_manager.add_item("RARE_CANDY", candy)
 
-        if not lost and self.player_won and self.is_trainer_battle and getattr(self, "battle_cd", None) is None:
+        if not lost and self.player_won and self.is_trainer_battle and getattr(self, "battle_cd", None) is None \
+                and getattr(self, "bingo", None) is None:
             from src.world import poke_snacks   # (Orre: a beaten trainer sometimes leaves a Poke Snack - XD; batch 8d)
             if poke_snacks.trainer_reward(self.game):
                 pass
@@ -3201,7 +3218,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                 nxt()
                 return
             self._cd_said = nxt   # (said back at the desk, the way a Battle CD's result is)
-        if getattr(self, "battle_cd", None) is not None or getattr(self, "xd_colo", None) is not None:   # (a Battle CD's result, said back in the lab)
+        if getattr(self, "battle_cd", None) is not None or getattr(self, "xd_colo", None) is not None \
+                or getattr(self, "bingo", None) is not None:   # (a Battle CD's result, said back in the lab; a Bingo panel's at the desk)
             said = getattr(self, "_cd_said", None)
             if said and next_state is not None:   # (R6 11-24: Feats reached in this battle are said after the result, here - else the
                 said = list(said) + self.game.story_manager.catch_milestones()   #  town's return pop-up replaced the result's lines)
@@ -4260,6 +4278,7 @@ class WildBattleState(TrainerBattleState):
             self.show_message(lines + ["You're out of Poke Balls!"], callback=self.catch_no)
 
     def _on_catch_exit(self):
+        __import__("src.world.funfest", fromlist=["battle_over"]).battle_over(self, "caught")   # (a Funfest Mission's count, 12-13)
         if getattr(self.opponent_pokemon, "tera_row", None):   # (a Tera Raid won: its rewards first)
             from src.world import paldea_raids
             if paldea_raids.pay(self, self._on_catch_exit):

@@ -117,8 +117,9 @@ def _wild_flag(state, ev, lines, show):
     w = ev["wild_flag"]
     mon = Pokemon(game.loader.fetch_specific(int(w["id"])), game.assets, size_mult=3.125)
     mon.level = int(w.get("level", 29))
-    if w.get("nature") and hasattr(mon, "nature"):
-        mon.nature = w["nature"]
+    if w.get("nature"):
+        from src.pokemon import natures
+        natures.set_nature(mon, w["nature"])
     mon.current_hp = mon.get_max_hp()
 
     def go():

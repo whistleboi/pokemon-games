@@ -20,7 +20,7 @@ orre = {k: a for k, a in prog.items() if isinstance(a, dict) and str(a.get("regi
 print("1) all 131 Shadow Pokemon, once each")
 fm = data.get("FORM_MAP", {})
 ids = [fm.get(str(s["id"]), {}).get("id", s["id"]) for a in orre.values() for s in a.get("shadow_pool") or []]
-check(len(ids) == 134 and len(set(ids)) == 134, f"{len(ids)} shadows (131 + 3 Kanto starters), {len(set(ids))} species")
+check(len(ids) == 135 and len(set(ids)) == 134, f"{len(ids)} shadows (131 + 3 Kanto starters + XD's own Makuhita, G5), {len(set(ids))} species")
 
 
 def find(name):
@@ -346,4 +346,173 @@ for _try in range(12):   # (80% accurate: a miss or two is the game's own)
     if not any("missed" in x for x in _ln):
         break
 check(_bt.vol(_me).get("no_escape") or any("escape" in x for x in _ln), f"Shadow Hold: the foe can't get away ({_ln})")
+print("G4) Canon gaps, batch 4: XD's Pyrite Colosseum, Battle Bingo, Miror B.'s spots, the double-battle snag (Jordan's cards 12-13)")
+import json as _j4
+_tm4 = _j4.load(open("assets/data/town_maps.json", encoding="utf-8"))
+
+
+def _ppl(room):
+    return [p if isinstance(p, str) else (p.get("text") if isinstance(p, dict) else "") for p in room.get("people") or []]
+
+
+def _ev(room, text):
+    return next((p for p in room.get("people") or [] if isinstance(p, dict) and p.get("text") == text), None)
+
+
+_arena = _tm4["PYRITE_TOWN"]["rooms"]["arena"]
+_desk = (_ev(_arena, "Pyrite Colosseum desk") or {}).get("event", {}).get("xd_colosseum") or {}
+check(len(_desk.get("rounds") or []) == 4 and all(len(r) == 4 for r in _desk["rounds"]) and _desk.get("open") == "orre_part2"
+      and [p[0] for p in _desk.get("prizes") or []] == ["BRICK-BREAK", "TAUNT", "TORMENT", "ROAR"],
+      f"Pyrite Colosseum: XD's four rounds of four, Part 2, its four TMs ({[len(r) for r in _desk.get('rounds') or []]})")
+_lab = _tm4["REALGAM_TOWER"]["rooms"]
+check("WANDERER MIROR B." in str(_ppl(_arena)).upper() and "WANDERER MIROR B." in str(_ppl(_lab["colosseum"])).upper(),
+      "Miror B. can turn up at Pyrite's Colosseum and Realgam's")
+from src.world import miror_radar as _mr
+check({"PYRITE_TOWN", "REALGAM_TOWER"} <= set(_mr.SPOTS) and all(s in _mr.SPOT_NAMES for s in _mr.SPOTS), "the radar knows both spots")
+_bd = _ev(_lab["realgam"], "Battle Bingo")
+check(bool(_bd) and _bd.get("condition") == "orre_part2" and _bd["event"].get("world") == "battle_bingo",
+      "Battle Bingo's desk in Realgam's lobby, Part 2")
+
+_sq = _tm4["PYRITE_TOWN"]
+_sq_ev = [p for p in _sq.get("people") or [] if isinstance(p, dict) and len((p.get("event") or {}).get("stages") or []) == 2
+          and "orre_dakim_mt_battle" in str(p["event"]["stages"][1].get("requires"))]
+check(len(_sq_ev) == 8, f"the duel square's eight have stronger teams after Dakim ({len(_sq_ev)})")
+_pb = [p for f in _tm4["PYRITE_BUILDING"]["floors"] for p in f.get("people") or [] if isinstance(p, dict) and p.get("text") == "Hunter Doken (again)"]
+check(len(_pb) == 1, "Hunter Doken's rematch in the Pyrite Building")
+_hx = [p for f in _tm4["XD_CIPHER_LAB"]["floors"] for p in f.get("people") or [] if isinstance(p, dict) and p.get("text") == "Hexagon Brothers"]
+check(len(_hx) == 1 and len(_hx[0]["event"]["stages"]) == 6 and _hx[0].get("condition") == "xd_greevil_beaten"
+      and not any(t >= 9000 for s in _hx[0]["event"]["stages"] for t in s["battle"]["team"]),
+      "the Hexagon Brothers' six rematches after Greevil, no Shadows")
+
+from src.world import battle_bingo as _bb
+check(len(_bb.CARDS) == 11 and all(len(c["panels"]) == 16 and sum(isinstance(p, str) for p in c["panels"]) == 3
+                                   and {p for p in c["panels"] if isinstance(p, str)} == {"MB", "EP1", "EP2"} for c in _bb.CARDS),
+      "Battle Bingo: 11 cards, each 13 Pokemon and three ? panels")
+check(all(_ml.info(g, p[1]) for c in _bb.CARDS for p in c["panels"] + [c["start"]] if isinstance(p, tuple)),
+      "every Bingo Pokemon's one move is in the game")
+_st4 = g.story_manager
+_st4.story_flags.pop(_bb.KEY, None)
+for _i in range(11):
+    _st4.story_flags.pop(f"bingo_card_{_i + 1}", None)
+_st4.story_flags.pop("xd_bonsly_home", None)
+check([_bb.is_open(_st4, i) for i in range(11)] == [True] * 3 + [False] * 8, "Novice cards open first")
+_r = _bb.new_run(_st4, 0)
+check(all(_bb.can_pick(_r, p) for p in range(16)), "the first panel can be any")
+_r["done"] = [0]
+check([p for p in range(16) if _bb.can_pick(_r, p)] == [1, 4], "then only next to a cleared one")
+_r["done"] = [0, 1, 2]
+_bb._clear(g, _r, 3, 0)
+check(_r["lines"] == 1 and _r["mons"][0][2] == 3, f"a full row is a line, +1 EP to who finished it ({_r})")
+_r["done"] = list(range(16))
+_r["lines"] = 10
+_m0, _inv0 = _st4.money, _st4.inventory.get("ETHER", 0)
+_bb.payout(g, _r)
+check(_st4.money > _m0 and _st4.inventory.get("ETHER", 0) == _inv0 + 2 and _st4.story_flags.get("bingo_card_1")
+      and _bb.KEY not in _st4.story_flags, "a cleared card pays, gives its item once, and ends")
+for _i in range(3):
+    _st4.story_flags[f"bingo_card_{_i + 1}"] = True
+check(_bb.is_open(_st4, 3) and not _bb.is_open(_st4, 6), "every Novice card cleared opens Regular, not Expert")
+_st4.story_flags["xd_bonsly_home"] = True
+check(_bb.is_open(_st4, 10), "the Bonsly card once Bonsly is home")
+_own = list(_st4.player_team)
+_r = _bb.new_run(_st4, 0)
+_intro = _bb.start_battle(g, _r, 2, 0)
+_b4 = _intro.next_state
+check(len(_st4.player_team) == 1 and _st4.player_team[0].moves == ["OUTRAGE"] and _b4.opponent_team[0].moves == ["SURF"],
+      f"a panel's battle: your one Bingo Pokemon against the panel's, one move each ({_b4.opponent_team[0].moves})")
+_r["mons"][0][2] = 1
+_said = _bb.after_battle(g, _b4, True)
+check(_st4.player_team == _own and 2 in _bb.run(_st4)["done"], f"after it: your own team back, the panel cleared ({_said})")
+_st4.story_flags.pop(_bb.KEY, None)
+
+from src.states.battle_double import DoubleBattleState as _DBS
+_st4.player_team = [_mk(196), _mk(197)]
+_st4.inventory["SNAG_MACHINE"] = 1
+_d4 = _DBS(g, [_mk(9331), _mk(9306)], trainer_class="CIPHER_PEON", trainer_name="Test", area_name="XD_CIPHER_LAB")
+g.change_state(_d4)
+_picked = []
+_d4.__dict__["throw_from_bag_real"] = _d4.throw_from_bag
+_d4.throw_from_bag()
+check(_d4.phase == "TARGET_SELECT" and _d4.__dict__.get("_snag_choosing"), f"two Shadows out in a double: you pick which to snag ({_d4.phase})")
+_d4._target_back()
+check(_d4.phase != "TARGET_SELECT" and not _d4.__dict__.get("_snag_choosing"), "BACK: no snag, back to the menu")
+
+print("G5) Canon gaps, batch 5: polish (Jordan's cards 12-13)")
+_tm5 = _j4.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_hc = _ev(_tm5["PYRITE_TOWN"]["rooms"]["hotel"], "Hotel clerk")
+check(bool(_hc) and _hc["event"].get("pay") == 100 and _hc["event"].get("heal"), "the Pyrite Hotel: a night's rest for $100")
+_nr = _ev(_tm5["AGATE_VILLAGE"]["rooms"]["house_west"], "Name Rater")
+check(bool(_nr) and _nr["event"].get("name_rater"), "Agate's Name Rater")
+from src.world import battle_cd as _bcd
+
+
+class _FakeB:
+    battle_cd = "01"
+    turn_count = 1
+
+
+_fb = _FakeB()
+_ok1 = not _bcd.times_up(g, _fb)
+_fb.turn_count = 2
+check(_ok1 and _bcd.times_up(g, _fb) and not _bcd.times_up(g, type("B", (), {"battle_cd": "02", "turn_count": 99})()),
+      "a Battle CD stops as its turn limit passes (CD 01: 2 turns; CD 02: no limit)")
+_mk9 = data["SHADOW_DATA"].get("9441") or {}
+check(fm.get("9441", {}).get("id") == 296 and _mk9.get("game") == "xd" and _mk9.get("moves") == ["SHADOW-BLITZ", "SHADOW-SHED"]
+      and any(s.get("id") == 9441 and s.get("flag") == "snagged_shadow_makuhita_xd" for s in prog["XD_ONBS"]["shadow_pool"])
+      and "9441" in _j4.dumps([t for t in prog["XD_ONBS"]["trainer_pool"] if t.get("name") == "Cipher Peon Torkin"]),
+      "XD's Shadow Makuhita: its own form, disc moves and snag flag (Peon Torkin)")
+from src.states.systems import pda as _pda
+_st5 = g.story_manager
+_st5.story_flags.pop(_pda.MEMO_FLAG, None)
+_t0 = [k for k, _ in _pda.tabs(g)]
+_st5.story_flags[_pda.MEMO_FLAG] = True
+g.data.data.setdefault("seen_pokemon", [])
+for _sp in (1, 446):
+    if _sp not in g.data.data["seen_pokemon"]:
+        g.data.data["seen_pokemon"].append(_sp)
+_memo = _pda.rows(g, "memo")
+check("memo" not in _t0 and "memo" in [k for k, _ in _pda.tabs(g)] and any("BULBASAUR" in r[0] and "FIRE" in r[1] for r in _memo),
+      f"the Strategy Memo tab: once given, every seen Orre species with its weaknesses ({_memo[:2]})")
+from src.states.time_card import TimeCardState as _TCS
+_done5 = []
+_tc = _TCS(g, "FIVE YEARS LATER", lambda: _done5.append(1), years=5, subtitle="Orre")
+for _k in range(400):
+    _tc.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=(640, 600))])
+    _tc.update(); _tc.draw()
+    if _done5:
+        break
+from src.world import orre_skip as _osk
+check(_done5 == [1] and _osk.CARD[0] == "FIVE YEARS LATER" and "FIVE YEARS LATER" not in _osk.LINES + _osk.AFTER,
+      "the time skip: an animated FIVE YEARS LATER card, tapped through")
+
+print("G5a) the Small Tablet, Agate's Celebi, the Strategy Memo's teacher, the DNA lock, Vander's tip, the games' mails")
+_ag = _tm5["AGATE_VILLAGE"]["rooms"]
+_bel = (_ev(_ag["elder"], "Beluh") or {}).get("event", {}).get("stages") or []
+_sen = (_ev(_ag["house_centre"], "Senilor") or {}).get("event", {}).get("stages") or []
+check(len(_bel) >= 2 and _bel[0].get("flag") == "orre_beluh_search" and _bel[1].get("requires") == ["orre_senilor_celebi"]
+      and _bel[1].get("gift_item") == {"SMALL_TABLET": 1} and _sen and _sen[0].get("flag") == "orre_senilor_celebi"
+      and "tablet" in str(_itl.describe("SMALL_TABLET") or "").lower(),
+      "the Small Tablet: Beluh looks, Senilor tells of Celebi, Beluh gives it")
+_cel = next((s for s in _sen if s.get("gift_pokemon") == 251), {})
+check(_cel.get("gift_level") == 10 and "orre_all_purified" in _cel.get("requires", [])
+      and _cel.get("gift_moves", {}).get("moves") == ["CONFUSION", "RECOVER", "HEAL-BELL", "SAFEGUARD"],
+      "Agate's Celebi (the bonus disc's): Lv 10, its four moves, once Colosseum's 48 are purified")
+_tch = _ev(_tm5["PHENAC_CITY"]["rooms"]["gym"], "Teacher")
+check(bool(_tch) and _tch["event"].get("flag") == _pda.MEMO_FLAG, "the Pre Gym's teacher gives the Strategy Memo")
+_lab3 = _tm5["SHADOW_PKMN_LAB"]["floors"][3]
+_dna = _ev(_lab3, "DNA Analyzer")
+check(bool(_dna) and _lab3["barred"][0]["until"] == {"condition": ["orre_dna_lock"]}, "Ein's door waits on the DNA lock, the analyzer beside it")
+from src.world import orre_dna as _od
+_st5.story_flags.pop(_od.SET, None)
+_a5 = _od.answer(_st5)
+check(len(set(_a5)) == 3 and set(_a5) <= set(_od.NINE) and _od.answer(_st5) == _a5 and _od.check_entry(_st5, _a5)
+      and not _od.check_entry(_st5, list(reversed(_a5))), f"the password: three of the game's nine, kept per save, in order ({_a5})")
+check(any(isinstance(p, dict) and p.get("text") == "Vander" for p in _tm5["MT_BATTLE"]["floors"][1].get("people") or []),
+      "Vander's tip in Mt. Battle's lobby, while Krane is held")
+for _f in ("orre_beluh_tablet", "orre_got_jail_key", "xd_pregym_freed", "xd_hordel", "visited_SNAGEM_HIDEOUT", "orre_part2"):
+    _st5.story_flags[_f] = True
+_subs = [m[1] for m in _pda.mail(g)]
+check(all(s in _subs for s in ("Mt. Battle is under attack!", "Caught them", "The Pre Gym's open", "Someone's waiting",
+                                "Snagem is back", "Realgam Colosseum")), f"the games' own mails arrive ({len(_subs)} now)")
+
 print(f"##### {fails} failures")

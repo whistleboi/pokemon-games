@@ -2087,6 +2087,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if item.get("action") == "GAME_CORNER":
             self.talk_to_clerk()
             return
+        if item.get("action") == "FUNFEST":   # (a Funfest Mission's people: src/world/funfest.py, 12-13)
+            from src.world import funfest as _ff
+            _ff.talk(self, mover)
+            return
         if item.get("action") == "BUG_CONTEST":  # the officer at National Park's gate
             contest_entry(self)
             return
@@ -2491,6 +2495,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         pygame.event.clear()
         self.game.story_manager.story_flags[f"visited_{self.area_key}"] = True
         self.is_resuming = False
+        if hasattr(self, "run"):
+            from src.world import funfest as _ff
+            _ff.sync(self)   # (a Funfest Mission's people on the map as you arrive, and a battle of theirs just won)
         # a starter chosen out on a map (REGION_START "starter_area": Sinnoh's Lake Verity, walked to by Route 201): the
         # professor's bag, then the wild Pokemon to drive off, then home (the old route screen's own event, here too)
         if (self.area_data.get("starter_event") and self.game.story_manager.starter_on_route(self.game.story_manager.get_current_region()) == self.area_key
@@ -2946,6 +2953,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 self.say([_worn])
             if getattr(self, "safari", None) and self.safari["steps"] > 0:
                 self.safari["steps"] -= 1
+            from src.world import funfest as _ff
+            self.run.pp_encounter = _ff.encounter_mult(self.game.story_manager)   # (an Encounter Pass Power)
+            _ff.on_step(self)   # (a Funfest Mission: its sparkles, its people, its timer - Black 2, 12-13)
             if self._step_limit():   # (a place you can only stay so long in: B2W2's Abyssal Ruins, 11-29)
                 return
             from src.world import poke_radar as _radar
@@ -6290,6 +6300,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return
         self._draw_weather(screen, view)
         self._draw_rest(screen, view, fonts, at)
+        from src.world import funfest as _ff
+        _ff.hud(self.game, screen)   # (a Funfest Mission's name, score and time, over everything)
 
     def _draw_weather(self, screen, view):
         """The day's weather over an outdoor route - rain, harsh sun, sandstorm, snow (12-01, src/world/weather_fx.py:
@@ -6456,6 +6468,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         _dexnav.draw(self, screen, at)   # (a hidden Pokemon's tail in the grass, ripples on the water)
         from src.world import phenomena as _phen
         _phen.draw(self, screen, at)   # (rustling grass, rippling water: B2W2's phenomena)
+        from src.world import funfest as _ff
+        _ff.draw(self, screen, at)   # (a Funfest Mission's sparkling spots and its timer, 12-13)
         __import__("src.world.hisui_distortion_fx", fromlist=["draw"]).draw(self, screen, at)   # (Hisui's space-time distortions, 12-03)
         from src.world import ambush as _amb
         _amb.draw(self, screen, at)   # (an ambush spot: shaking grass, dust, ripples)

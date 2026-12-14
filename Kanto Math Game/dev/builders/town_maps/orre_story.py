@@ -270,6 +270,26 @@ SQUARE = {   # (the duel square: the fan game's own spots, map 82; Colosseum's t
     (18, 47): _fight("Bodybuilder Hader", "col:775", "orre_sq_hader", "Bodybuilder Hader: Heard you won the Colosseum. Let's see if it was luck!",
                      "Bodybuilder Hader: No luck about it. You're the real thing.", condition="has_pyrite_badge"),   # (the disc's later Pyrite battle)
 }
+# G4 (Jordan's cards 12-13): the duel square's stronger second teams once Dakim is beaten at Mt. Battle (Colosseum's own:
+# the disc's after-Dakim sets, those without the Shadow you snagged)
+AFTER_DAKIM = {"Chaser Calda": "col:52", "Chaser Emok": "col:55", "Rider Nover": "col:60", "St.Performer Diogo": "col:66",
+               "Rider Leba": "col:72", "Bandana Guy Divel": "col:78", "Rider Vant": "col:84", "Roller Boy Lon": "col:90"}
+for _who in SQUARE.values():
+    if _who["text"] in AFTER_DAKIM:
+        _st = _who["event"]["stages"]
+        _st.append({"requires": [_st[0]["flag"], "orre_dakim_mt_battle"], "flag": _st[0]["flag"] + "_2",
+                    "lines": [f"{_who['text']}: You beat Dakim at Mt. Battle? Then I've been training for nothing... Prove it!"],
+                    "battle": T(AFTER_DAKIM[_who["text"]], dialogue={"player_won": [f"{_who['text']}: Yeah. You're the real thing."]})})
+DOKEN_AGAIN = _fight("Hunter Doken (again)", "col:132", "orre_doken_2",
+                     "Hunter Doken: Back again? I've been waiting. Let's settle it properly this time!",
+                     "Hunter Doken: ...Fine. You win. Again.", condition=["orre_beat_doken", "orre_dakim_mt_battle"])
+# XD's Hexagon Brothers, after the title: their non-Shadow rematch in the Cipher Lab (the disc's Story 209-214, all six in a row)
+HEXAGON_AGAIN = {"text": "Hexagon Brothers", "action": "EVENT", "condition": "xd_greevil_beaten", "event": {"stages": [
+    {"flag": f"xd_hexagon_{n.lower()}_2", "requires": ["xd_greevil_beaten"],
+     "lines": [f"{n}: The Hexagon Brothers, together again! " + ("We've trained. No more Shadows - just us!" if i == 0 else "My turn!")],
+     "battle": T(f"xd:Story:{209 + i}", dialogue={"player_won": [f"{n}: Our formation... broken again!"]})}
+    for i, n in enumerate(("Resix", "Blusix", "Browsix", "Yellosix", "Purpsix", "Greesix"))],
+    "done": ["Resix: The six of us lose to you every time. Hexagon Brothers... retreat!"]}}
 THUG = {"text": "Thug", "action": "EVENT", "event": {"stages": [{"flag": "orre_heard_cail", "lines": [
     "Thug: You here for the tournament? Ha! The real prize in this town is what Cail's got.",
     "Thug: Beat him and he hands out an awesome Pokemon. He's hanging around the bottom of town."]}],
@@ -394,11 +414,16 @@ QUICK_CLAW ={"text": "Quick Claw", "action": "EVENT", "flag_condition": "not orr
 EIN_FILE_C = {"text": "Ein File C", "action": "EVENT", "flag_condition": "not orre_ein_file_c", "condition": "orre_beat_skrub",
               "event": {"flag": "orre_ein_file_c", "lines": ["Skrub dropped something by the Relic Stone... You found EIN FILE C!"],
                         "gift_item": {"EIN_FILE_C": 1}}}
-BELUH = {"text": "Beluh", "action": "EVENT", "event": {"stages": [{
-    "requires": ["orre_beat_skrub"], "flag": "orre_beluh_tablet",
-    "lines": ["Beluh: You saved my husband! Thank you, both of you.",
-              "Beluh: The Relic Stone can open a Shadow Pokemon's heart, once its gauge is empty. Take your Pokemon there.",
-              "Beluh: And there was an e-mail for you, Rui... Something about Mt. Battle being attacked!"]},
+BELUH = {"text": "Beluh", "action": "EVENT", "event": {"stages": [
+    # (G5, 12-13 - Colosseum's Small Tablet: Beluh hunts for it, Eagun sends you to Senilor, she has it when you're back)
+    {"requires": ["orre_beat_skrub"], "flag": "orre_beluh_search",
+     "lines": ["Beluh: You saved my husband! Thank you, both of you.",
+               "Beluh: Now where did I put it... There's an old stone tablet that tells how the Relic Stone opens hearts.",
+               "Beluh: Senilor knows the old stories best. His house is just down the hill. Ask him while I look!"]},
+    {"requires": ["orre_senilor_celebi"], "flag": "orre_beluh_tablet", "gift_item": {"SMALL_TABLET": 1},
+     "lines": ["Beluh: Found it! This is the Small Tablet. Take it with you.",
+               "Beluh: The Relic Stone can open a Shadow Pokemon's heart, once its gauge is empty. Take your Pokemon there.",
+               "Beluh: And there was an e-mail for you, Rui... Something about Mt. Battle being attacked!"]},
     {"requires": ["xd_beluh_mail"], "flag": "xd_le_asked",   # (XD's Lucky Egg quest, batch 8b: after Orre Colosseum round 1)
      "lines": ["Beluh: {player_name}, thank you for coming. Some of the village's Pokemon have stopped making any sound at all.",
                "Beluh: Senilor's Wobbuffet was the first. His house is just down the hill, between ours and the Mart.",
@@ -988,6 +1013,16 @@ MIROR_LAST = {"text": "Wanderer Miror B.", "action": "EVENT", "condition": "xd_m
     "done": ["The harbour wall is empty. The wind smells of the sea."]}}
 
 SENILOR = {"text": "Senilor", "action": "EVENT", "event": {"stages": [
+    # (G5, 12-13 - Colosseum: Senilor's tale of Celebi and the Relic Stone, part of the Small Tablet step)
+    {"requires": ["orre_beluh_search"], "flag": "orre_senilor_celebi",
+     "lines": ["Senilor: The Relic Stone? Long ago a Pokemon called Celebi came to Agate, a guardian of the forest.",
+               "Senilor: The stone keeps a little of its power. Hearts that were shut can open there, so the story goes.",
+               "Senilor: Beluh's tablet tells it better than I can. Go on - she'll have found it by now."]},
+    # (G5, 12-13 - the Japanese bonus disc's "Agate Celebi": every one of Colosseum's 48 Shadow Pokemon purified)
+    {"requires": ["orre_senilor_celebi", "orre_all_purified"], "flag": "orre_agate_celebi", "gift_pokemon": 251,
+     "gift_level": 10, "gift_moves": {"if": "orre_senilor_celebi", "moves": ["CONFUSION", "RECOVER", "HEAL-BELL", "SAFEGUARD"]},
+     "lines": ["Senilor: Every Shadow Pokemon from those dark days, purified? Then Celebi was right to trust Agate.",
+               "Senilor: It came back to the Relic Stone last night. It wants to go with you, {player_name}."]},
     {"requires": ["xd_le_asked"], "flag": "xd_le_senilor",
      "lines": ["Senilor: Beluh sent you? Bless her. It's my Wobbuffet - it hasn't made a sound in days.",
                "Senilor: My son put a little machine on it, a 'Pokemon Translator'. An old man at the Pokemon Center gave it to us.",
@@ -1329,6 +1364,27 @@ XD_REALGAM_DESK = {"text": "Realgam Colosseum desk", "action": "EVENT", "conditi
                      "cleared": "xd_realgam_cleared", "open": "visited_SNAGEM_HIDEOUT", "all_flag": "xd_realgam_all",
                      "name": "the Realgam Colosseum", "money": [3000, 4000, 5000, 6000]},
     "lines": ["Clerk: Welcome to the Realgam Colosseum! Four rounds, four battles each. Every team here is Lv 47."]}}
+# XD's Pyrite Colosseum (G4, Jordan's cards 12-13): its four rounds of four from the disc (Colosseum decks 9-24, battles 55-70,
+# Lv 20 there) raised to Part 2's stage at Pyrite (ONBS's peons are Lv 41): Lv 38-42. Its round prizes as XD's: TM Brick
+# Break, Taunt, Torment, Roar. Open in Part 2, at a desk in the arena (Colosseum's own tournament stays with the referee).
+XD_PYRITE_DESK = {"text": "Pyrite Colosseum desk", "action": "EVENT", "condition": "orre_part2", "event": {
+    "xd_colosseum": {"rounds": [[T(f"xdpyrite:{r}:{m}", **({"is_boss_battle": True} if m == 4 else {})) for m in range(1, 5)]
+                                for r in range(1, 5)],
+                     "cleared": "xd_pyrite_cleared", "open": "orre_part2", "all_flag": "xd_pyrite_all",
+                     "name": "the Pyrite Colosseum", "money": [1500, 2000, 2500, 3000],
+                     "prizes": [("BRICK-BREAK", None), ("TAUNT", None), ("TORMENT", None), ("ROAR", None)]},
+    "lines": ["Clerk: Welcome to the Pyrite Colosseum challenge! Four rounds, four battles each - win a round for its TM."]}}
+# Miror B. in XD's Pyrite and Realgam Colosseums (G4): on the days the radar sends him there (src/world/miror_radar.py SPOTS)
+MIROR_ARENA = {("PYRITE_TOWN", "arena"): "the Pyrite Colosseum", ("REALGAM_TOWER", "colosseum"): "the Realgam Colosseum"}
+
+
+def _miror_b(where):
+    return {"text": "WANDERER MIROR B.", "action": "EVENT", "color": "GOLD", "condition": "miror_b_here",
+            "event": {"miror_b": True, "lines": [f"A familiar tune... Miror B. is dancing in {where}, with Shadow Pokemon!"]}}
+
+
+# XD's Battle Bingo (G4): its desk in Realgam Tower's lobby, in Part 2 (src/world/battle_bingo.py)
+BINGO_DESK = {"text": "Battle Bingo", "action": "EVENT", "condition": "orre_part2", "event": {"world": "battle_bingo"}}
 RECEPTIONIST_SHEET = "orre_npc_15.png"
 
 
@@ -1455,6 +1511,11 @@ def _tournament(maps):
         ar["scenes"] = scenes
         if area == "REALGAM_TOWER":
             _set_people(ar, {_free_spot(ar, (2, 5)): XD_REALGAM_DESK})
+        if area == "PYRITE_TOWN" and "xd_pyrite_cleared" not in str(ar.get("people")):
+            _set_people(ar, {_free_spot(ar, (2, 6)): XD_PYRITE_DESK})
+        for (a2, room), where in MIROR_ARENA.items():
+            if a2 == area and room == arena and "miror_b_here" not in str(ar.get("people")):
+                _set_people(ar, {_free_spot(ar, (ar["art"][0].__len__() - 3, 6)): _miror_b(where)})
 
 
 # S6d (Jordan 11-24): Gym rematches after the League - Misty and Duking wait in their Colosseums' lobbies, Blaine and Erika in
@@ -1597,6 +1658,72 @@ def _ball_spot(m):
     return (x, y)
 
 
+def _bingo(maps):
+    if "REALGAM_TOWER" in maps:
+        lobby = maps["REALGAM_TOWER"]["rooms"]["realgam"]
+        if "battle_bingo" not in str(lobby.get("people")):
+            _set_people(lobby, {_free_spot(lobby, (3, 6)): BINGO_DESK})
+
+
+def _g4_people(maps):
+    if "PYRITE_BUILDING" in maps:
+        for f in maps["PYRITE_BUILDING"]["floors"]:
+            at = next((s for s, p in _people_at(f).items() if p == "Hunter Doken"), None)
+            if at and "orre_doken_2" not in str(f.get("people")):
+                _set_people(f, {_free_spot(f, near=at): DOKEN_AGAIN})
+    if "XD_CIPHER_LAB" in maps:
+        f = maps["XD_CIPHER_LAB"]["floors"][1]
+        if "xd_hexagon_" not in str(f.get("people")):
+            _set_people(f, {_ball_spot(f): HEXAGON_AGAIN})
+
+
+# G5 polish (Jordan's cards 12-13): the Pyrite Hotel's paid rest, Agate's Name Rater
+HOTEL_CLERK = {"text": "Hotel clerk", "action": "EVENT", "event": {
+    "pay": 100, "heal": True, "fail": ["Hotel clerk: A night's rest is $100. Do come back!"],
+    "lines": ["Hotel clerk: Welcome to the Pyrite Hotel. A night's rest is $100.", "You and your Pokemon had a good night's rest!"]}}
+STRATEGY_TEACHER = {"text": "Teacher", "action": "EVENT", "condition": "has_pyrite_badge", "event": {   # (G5, 12-13:
+    "flag": "xd_strategy_memo",   # Colosseum's Strategy Memo, from the teacher at the Pre Gym's whiteboard - the P*DA's MEMO tab)
+    "lines": ["Teacher: You're a trainer with a P*DA? Let me add a Strategy Memo to it.",
+              "Teacher: It notes every Pokemon you've seen: its types and what it's weak to. It keeps itself up to date."],
+    "done": ["Teacher: Check your P*DA's MEMO before a big battle!"]}}
+DNA_ANALYZER = {"text": "DNA Analyzer", "action": "EVENT", "event": {"world": "orre_dna"}}   # (G5: src/world/orre_dna.py)
+VANDER_TIP = {"text": "Vander", "action": "EVENT", "condition": ["xd_krane_taken", "not:xd_lovrina_beaten"],   # (G5: XD's
+    "event": {"lines": [                                                                                   #  Vander tip)
+        "Vander: You're after Cipher? Then listen. I passed the old Shadow Pokemon Lab the other night - the one that was shut.",
+        "Vander: There were thugs going in and out, and lights on inside. Abandoned, my foot.",
+        "Vander: If you go, be careful. That place was never any good."]}}
+NAME_RATER = {"text": "Name Rater", "action": "EVENT", "event": {"name_rater": True, "lines": [
+    "Name Rater: Welcome to Agate! I'm the village's Name Rater. Shall I look at your Pokemon's nicknames?"]}}
+
+
+def _g5(maps):
+    if "PYRITE_TOWN" in maps:
+        h = maps["PYRITE_TOWN"]["rooms"]["hotel"]
+        at = next((s for s, p in _people_at(h).items() if isinstance(p, dict) and p.get("text") == "Hotel clerk"), None)
+        if at:
+            _set_people(h, {at: HOTEL_CLERK})
+    if "SHADOW_PKMN_LAB" in maps:   # (Colosseum's DNA lock: the three samples' Pokemon entered at the analyzer, not told)
+        f = maps["SHADOW_PKMN_LAB"]["floors"][3]
+        for bar in f.get("barred") or []:
+            if "orre_dna_3" in str(bar.get("until")):
+                bar["until"] = {"condition": ["orre_dna_lock"]}
+                bar["lines"] = ["The door to Ein's room is locked.", "The DNA Analyzer beside it asks for a password: three Pokemon."]
+        if "orre_dna" not in str(f.get("people")):
+            _set_people(f, {(5, 5): DNA_ANALYZER})   # (by the locked door at (6, 4); _free_spot finds no room here)
+    if "MT_BATTLE" in maps:
+        f = maps["MT_BATTLE"]["floors"][1]
+        if "xd_krane_taken" not in str(f.get("people")):
+            _set_people(f, {_ball_spot(f): VANDER_TIP})
+    if "PHENAC_CITY" in maps:
+        r = maps["PHENAC_CITY"]["rooms"]["gym"]
+        if "xd_strategy_memo" not in str(r.get("people")):
+            _set_people(r, {_free_spot(r, (12, 4)): STRATEGY_TEACHER})
+    if "AGATE_VILLAGE" in maps:
+        r = maps["AGATE_VILLAGE"]["rooms"]["house_west"]
+        if "Name Rater" not in str(r.get("people")):
+            _set_people(r, {_free_spot(r, (9, 6)): NAME_RATER})
+
+
 def _g1(maps):
     """Canon gaps G1 (12-13): Colosseum's Snagem loot; XD's Mt. Battle prize (the Johto starters) by the reception."""
     _gap_balls(maps)
@@ -1631,6 +1758,9 @@ def apply(maps):
         _phenac(maps)
         _past_guard(maps["PHENAC_CITY"])
     _g1(maps)
+    _bingo(maps)
+    _g4_people(maps)
+    _g5(maps)
     _tournament(maps)   # (last: after every place has its people)
     _rematch_spots(maps)
     # Story rework L1 (Jordan 11-24): every town battle at Kanto's level caps for its stage (orre_levels.py; the disc
