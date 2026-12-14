@@ -8647,6 +8647,54 @@
     "DEWFORD_TOWN:Brawly fan": {
       "sheet": "em_9.png"
     },
+    "SLATEPORT_CITY:Slateport Tent guide": {
+      "sheet": "em_46.png"
+    },
+    "SLATEPORT_CITY:Unlucky camper": {
+      "sheet": "em_49.png"
+    },
+    "SLATEPORT_CITY:Bug skeptic": {
+      "sheet": "em_33.png"
+    },
+    "SLATEPORT_CITY:Contest Hall": {
+      "sheet": "em_8.png"
+    },
+    "SLATEPORT_CITY:Picky renter": {
+      "sheet": "em_20.png"
+    },
+    "VERDANTURF_TOWN:Verdanturf Tent guide": {
+      "sheet": "em_21.png"
+    },
+    "VERDANTURF_TOWN:Contest Hall": {
+      "sheet": "em_8.png"
+    },
+    "VERDANTURF_TOWN:Move advisor": {
+      "sheet": "em_13.png"
+    },
+    "VERDANTURF_TOWN:Nature fan": {
+      "sheet": "em_9.png"
+    },
+    "VERDANTURF_TOWN:Scott": {
+      "sheet": "em_219.png"
+    },
+    "VERDANTURF_TOWN:Little brother": {
+      "sheet": "em_11.png"
+    },
+    "FALLARBOR_TOWN:Fallarbor Tent guide": {
+      "sheet": "em_44.png"
+    },
+    "FALLARBOR_TOWN:Contest Hall": {
+      "sheet": "em_55.png"
+    },
+    "FALLARBOR_TOWN:Sneaky kid": {
+      "sheet": "em_11.png"
+    },
+    "FALLARBOR_TOWN:Arena fan": {
+      "sheet": "em_47.png"
+    },
+    "FALLARBOR_TOWN:Scott": {
+      "sheet": "em_219.png"
+    },
     "SLATEPORT_CITY:Muddled worker": {
       "sheet": "em_19.png"
     },

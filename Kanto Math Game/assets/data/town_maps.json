@@ -124843,7 +124843,8 @@
    "4,26": "fanclub",
    "28,12": "harbor",
    "26,38": "shipyard",
-   "21,44": "nature_house"
+   "21,44": "nature_house",
+   "10,12": "tent"
   },
   "edge_to": {
    "16,0": [
@@ -126343,6 +126344,112 @@
     ],
     "theme": "room",
     "title": "House"
+   },
+   "tent": {
+    "art": [
+     "ccccccccccccc",
+     "cccccc.cccccc",
+     "c.cc.....cccc",
+     "c.c.......ccc",
+     "c.cccc.cccccc",
+     ".NccccNcccc..",
+     ".............",
+     "...N.........",
+     "cN.........Nc",
+     "cc....nn...cc"
+    ],
+    "exits": {
+     "n": "OUT:10,12"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/9_2.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     {
+      "text": "Unlucky camper",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "None of the rentals felt like MY Pokemon. I tried to complain, but nobody would listen!"
+       ]
+      }
+     },
+     {
+      "text": "Slateport Tent guide",
+      "action": "FRONTIER",
+      "facility": "tent_slateport"
+     },
+     {
+      "text": "Bug skeptic",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I don't like Bug Pokemon much... but maybe I'll rent one for a change. Who knows, I might start to like them!"
+       ]
+      }
+     },
+     "door:contest",
+     {
+      "text": "Picky renter",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I wish they had a bigger choice of rentals..."
+       ]
+      }
+     }
+    ],
+    "moves": {
+     "6,5": {
+      "m": "face",
+      "d": "d"
+     },
+     "1,5": {
+      "m": "wander",
+      "d": "udlr",
+      "r": [
+       1,
+       1
+      ]
+     },
+     "3,7": {
+      "m": "face",
+      "d": "u"
+     },
+     "1,8": {
+      "m": "look",
+      "d": "udlr"
+     },
+     "11,8": {
+      "m": "face",
+      "d": "l"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/9_2.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       13,
+       10
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Battle Tent Slateport Site"
    }
   }
  },
@@ -129281,7 +129388,8 @@
    "16,3": "center",
    "10,14": "wally_house",
    "1,14": "friend_house",
-   "17,15": "league_house"
+   "17,15": "league_house",
+   "3,7": "tent"
   },
   "edge_to": {
    "19,8": [
@@ -129942,6 +130050,129 @@
     ],
     "theme": "room",
     "title": "House"
+   },
+   "tent": {
+    "art": [
+     "ccccccccccccc",
+     "cccccc.cccccc",
+     "c.cc.....cccc",
+     "c.c.......ccc",
+     "c.cccc.cccccc",
+     "N.ccccNcccc..",
+     "............N",
+     ".........N...",
+     "cNN.........c",
+     "cc....nn...cc"
+    ],
+    "exits": {
+     "n": "OUT:3,7"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/6_0.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     "door:contest",
+     {
+      "text": "Verdanturf Tent guide",
+      "action": "FRONTIER",
+      "facility": "tent_verdanturf"
+     },
+     {
+      "text": "Scott",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "A Battle Tent's a great place to meet tough Trainers. Whatever the rules, a strong Trainer shines!"
+       ]
+      }
+     },
+     {
+      "text": "Move advisor",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Teach your Pokemon a move that heals or protects. Here they choose for themselves, and it helps!"
+       ]
+      }
+     },
+     {
+      "text": "Nature fan",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "A Pokemon won't want to use a move that doesn't suit it, however strong. Its Nature decides!"
+       ]
+      }
+     },
+     {
+      "text": "Little brother",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "My big sister is gentle, usually. But when she's angry, watch out! A gentle Pokemon must be the same!"
+       ]
+      }
+     }
+    ],
+    "moves": {
+     "6,5": {
+      "m": "face",
+      "d": "d"
+     },
+     "0,5": {
+      "m": "wander",
+      "d": "udlr",
+      "r": [
+       1,
+       1
+      ]
+     },
+     "9,7": {
+      "m": "wander",
+      "d": "udlr",
+      "r": [
+       1,
+       1
+      ]
+     },
+     "1,8": {
+      "m": "face",
+      "d": "r"
+     },
+     "12,6": {
+      "m": "face",
+      "d": "l"
+     },
+     "2,8": {
+      "m": "face",
+      "d": "l"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/6_0.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       13,
+       10
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Battle Tent Verdanturf Site"
    }
   },
   "hidden": {
@@ -131808,7 +132039,8 @@
    "15,15": "mart",
    "14,7": "center",
    "6,17": "cozmo_house",
-   "1,6": "reminder_house"
+   "1,6": "reminder_house",
+   "8,7": "tent"
   },
   "edge_to": {
    "0,7": [
@@ -132415,6 +132647,116 @@
     ],
     "theme": "room",
     "title": "Move Reminder's house"
+   },
+   "tent": {
+    "art": [
+     "ccccccccccccc",
+     "cccccc.cccccc",
+     "c.cc.....cccc",
+     "c.c.......ccc",
+     "c.cccc.cccccc",
+     ".NccccNcccc..",
+     "............N",
+     "N............",
+     "c...........c",
+     "cc....nn..Ncc"
+    ],
+    "exits": {
+     "n": "OUT:8,7"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "em_ground/5_1.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_signs_in_picture": true,
+     "_buildings_in_picture": true
+    },
+    "people": [
+     "door:contest",
+     {
+      "text": "Fallarbor Tent guide",
+      "action": "FRONTIER",
+      "facility": "tent_fallarbor"
+     },
+     {
+      "text": "Sneaky kid",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Hehehe. They'll think I'm just a kid and go easy on me. Then I'll grab the win!"
+       ]
+      }
+     },
+     {
+      "text": "Scott",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The people around here are easygoing. But a Tent like this still draws some tough Trainers!"
+       ]
+      }
+     },
+     {
+      "text": "Arena fan",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Every Battle Tent has its own rules. Fallarbor's is my favorite: three turns, then the judges decide!"
+       ]
+      }
+     }
+    ],
+    "moves": {
+     "6,5": {
+      "m": "face",
+      "d": "d"
+     },
+     "1,5": {
+      "m": "wander",
+      "d": "lr",
+      "r": [
+       1,
+       0
+      ]
+     },
+     "12,6": {
+      "m": "wander",
+      "d": "ud",
+      "r": [
+       0,
+       1
+      ]
+     },
+     "10,9": {
+      "m": "face",
+      "d": "d"
+     },
+     "0,7": {
+      "m": "face",
+      "d": "r"
+     }
+    },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "em_top/5_1.png",
+      "at": [
+       0,
+       0
+      ],
+      "size": [
+       13,
+       10
+      ]
+     }
+    ],
+    "theme": "room",
+    "title": "Battle Tent Fallarbor Site"
    }
   },
   "hidden": {
