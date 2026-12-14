@@ -1928,7 +1928,7 @@ def _fp_today():
     keys = sorted(k for k, a in AREAS.items() if isinstance(a, dict) and str(a.get("region") or "").upper() == "UNOVA"
                   and not k.startswith("PAST_"))
     try:
-        _tmf = json.load(open(os.path.join("assets", "data", "town_maps.json"), encoding="utf-8"))
+        _tmf = json.load(open(os.path.join("assets", *(("data",) if __import__("os").path.isdir("assets/data") else ()), "town_maps.json"), encoding="utf-8"))
         _tmf = _tmf.get("maps", _tmf)
     except (OSError, ValueError):
         _tmf = {}
