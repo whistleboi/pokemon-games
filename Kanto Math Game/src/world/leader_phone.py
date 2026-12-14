@@ -113,7 +113,7 @@ def _now():
 
 
 def _time_of(hour):
-    return "morning" if 4 <= hour < 10 else "day" if hour < 17 else "evening" if hour < 20 else "night"
+    return "morning" if 4 <= hour < 10 else "day" if 10 <= hour < 17 else "evening" if 17 <= hour < 20 else "night"   # (night: 20:00-3:59)
 
 
 def their_time(who, now=None):

@@ -25,6 +25,10 @@ GOAL ROLL (90 s, the DS's field): four goals, one in each corner; tap one of you
 SNOW THROW (60 s, the DS's snowfield): all twelve stand still; tap one of yours (or 1 / 2 / 3) to pack a snowball (tap again,
   bigger - three at most), then tap where it throws. Skill: quicker, straighter throws; Power: a hit tires more (and a bigger
   ball more again), Stamina holds out; too tired, it's knocked out a moment (a miss). Snowballs that meet break. Points: 3 a hit.
+RING DROP (60 s, the DS's arena): one Pokemon a team on the ring at once; tap where to tackle (or the arrows), tap it (or SPACE)
+  to jump on whoever's near. A tackle that lands: 1 point, a jump 2, and 10 more if it sends them off the ring; off the ring by
+  itself: 10 off. Power pushes, a tired one flies further; Stamina holds out, Jump jumps harder. SWITCH (or S) only at your
+  corner. Off the ring or switched, the next comes in at the corner, untouchable a moment. Points: 1.5 a point.
 Every event's points stop at 200. The other teams play by the same rules, by their own stars. Team colours as the DS: you
 red, then blue, green, yellow."""
 import math
@@ -1300,8 +1304,237 @@ class SnowThrow(_Event):
             _txt(screen, str(self.hits[ti]), f["button"], WHITE, 130, y + 26)
 
 
+# ---------------------------------------------------------------- Ring Drop
+class RingDrop(_Event):
+    name, help = "RING DROP", "Tap where to tackle (or the arrows); tap your Pokemon (or SPACE) to jump. SWITCH (or S) at your corner."
+    length = 60.0
+    S, OX, OY = 2.4, 333, 96                        # (the arena picture's scale and place)
+    TOP, BOT = (64, 48, 207), (162, 30, 226)        # (the ring in the picture: its back and front edges, y and x from - to)
+    R = 0.075                                       # (a Pokemon's size on the ring, the ring being 1 across)
+    CORNER = [(0.1, 0.1), (0.9, 0.1), (0.1, 0.9), (0.9, 0.9)]
+
+    def __init__(self, run, rng):
+        super().__init__(run, rng)
+        self.tm = []
+        for ti in range(4):
+            t = {"ti": ti, "a": 0, "fat": [0.0, 0.0, 0.0], "score": 0, "cd": self.rng.uniform(0.3, 1.0)}
+            self._spawn(t)
+            self.tm.append(t)
+        self.fx = []
+        self.btn_switch = pygame.Rect(1040, 600, 200, 64)
+
+    def _spawn(self, t):
+        t["u"], t["v"] = self.CORNER[t["ti"]]
+        t.update(vu=0.0, vv=0.0, air=0.0, faint=0.0, safe=2.0, by=None, by_t=0.0, face=DOWN if t["ti"] < 2 else UP)
+
+    def at(self, u, v):
+        """A point of the ring (0-1 each way) on the screen."""
+        (ty, tx0, tx1), (by, bx0, bx1) = self.TOP, self.BOT
+        y = ty + v * (by - ty)
+        x0, x1 = tx0 + v * (bx0 - tx0), tx1 + v * (bx1 - tx1)
+        return self.OX + (x0 + u * (x1 - x0)) * self.S, self.OY + y * self.S
+
+    def to_ring(self, x, y):
+        (ty, tx0, tx1), (by, bx0, bx1) = self.TOP, self.BOT
+        v = ((y - self.OY) / self.S - ty) / (by - ty)
+        x0, x1 = tx0 + v * (bx0 - tx0), tx1 + v * (bx1 - tx1)
+        return ((x - self.OX) / self.S - x0) / (x1 - x0), v
+
+    def st_of(self, t):
+        return self.st[t["ti"]][t["a"]]
+
+    def able(self, t):
+        return t["faint"] <= 0 and t["air"] <= 0
+
+    def tackle(self, t, du, dv):
+        """A tackle that way: Speed decides how fast."""
+        d = math.hypot(du, dv)
+        if not self.able(t) or d < 1e-6:
+            return
+        v = 0.9 + 0.14 * self.st_of(t)["speed"]
+        t["vu"], t["vv"] = du / d * v, dv / d * v
+        t["safe"] = 0.0
+        t["face"] = _row(du, dv)
+
+    def jump(self, t):
+        if self.able(t):
+            t["air"], t["safe"] = 0.55, 0.0
+
+    def near_corner(self, t):
+        cu, cv = self.CORNER[t["ti"]]
+        return math.hypot(t["u"] - cu, t["v"] - cv) < 0.2
+
+    def switch(self, t):
+        if self.able(t) and self.near_corner(t):
+            t["a"] = (t["a"] + 1) % 3
+            self._spawn(t)
+
+    def tap(self, pos):
+        me = self.tm[0]
+        if self.btn_switch.collidepoint(pos):
+            return self.switch(me)
+        x, y = self.at(me["u"], me["v"])
+        if math.hypot(pos[0] - x, pos[1] - y + 20) < 34:
+            return self.jump(me)
+        u, v = self.to_ring(*pos)
+        self.tackle(me, u - me["u"], v - me["v"])
+
+    def key(self, k):
+        me = self.tm[0]
+        dirs = {pygame.K_LEFT: (-1, 0), pygame.K_RIGHT: (1, 0), pygame.K_UP: (0, -1), pygame.K_DOWN: (0, 1)}
+        if k in dirs:
+            self.tackle(me, *dirs[k])
+        elif k == pygame.K_SPACE:
+            self.jump(me)
+        elif k == pygame.K_s:
+            self.switch(me)
+
+    def autoplay(self):
+        self.auto = True
+
+    def _ai(self, t, dt):
+        """The others (and yours on autoplay): rest at the corner when tired, else go for the nearest one - away from the edge."""
+        t["cd"] -= dt
+        if t["cd"] > 0 or not self.able(t) or math.hypot(t["vu"], t["vv"]) > 0.3:
+            return
+        t["cd"] = self.rng.uniform(0.5, 1.1)
+        if t["fat"][t["a"]] >= 70:
+            if self.near_corner(t):
+                return self.switch(t)
+            cu, cv = self.CORNER[t["ti"]]
+            return self.tackle(t, (cu - t["u"]) * 0.5, (cv - t["v"]) * 0.5)
+        if min(t["u"], t["v"], 1 - t["u"], 1 - t["v"]) < 0.15:   # (too near the edge: back towards the middle)
+            return self.tackle(t, 0.5 - t["u"], 0.5 - t["v"])
+        foes = [o for o in self.tm if o is not t and o["safe"] <= 0]
+        if not foes:
+            return
+        o = min(foes, key=lambda o: math.hypot(o["u"] - t["u"], o["v"] - t["v"]))
+        d = math.hypot(o["u"] - t["u"], o["v"] - t["v"])
+        if d < 2 * self.R and self.rng.random() < 0.15 + 0.05 * self.st_of(t)["jump"]:
+            return self.jump(t)
+        self.tackle(t, o["u"] - t["u"], o["v"] - t["v"])
+
+    def _hit(self, t, o, push, pts, du, dv):
+        """t's tackle (or jump) lands on o: a point or two, o's tired, pushed away (more when it's tired)."""
+        so = self.st_of(o)
+        o["fat"][o["a"]] += (9 + 3 * self.st_of(t)["power"]) * (1.3 - 0.1 * so["stamina"]) * (pts / 1.5)
+        k = push * (1 + o["fat"][o["a"]] / 120) * (2.0 if o["faint"] > 0 else 1.0) / (0.8 + 0.1 * so["stamina"])
+        d = math.hypot(du, dv) or 1
+        o["vu"], o["vv"] = du / d * k, dv / d * k
+        o["by"], o["by_t"] = t["ti"], 1.5
+        t["score"] += pts
+        if o["fat"][o["a"]] >= 100 and o["faint"] <= 0:
+            o["faint"], o["fat"][o["a"]] = 2.5, 70.0
+            self.misses[o["ti"]][o["a"]] = True
+        x, y = self.at(o["u"], o["v"])
+        wave = "ring_wave_r" if abs(du) > abs(dv) and du > 0 else "ring_wave_l" if abs(du) > abs(dv) else \
+            "ring_wave_d" if dv > 0 else "ring_wave_u"
+        self.fx.append((wave if pts == 1 else "ring_burst", x, y - 10, 0.3))
+
+    def step(self, dt):
+        super().step(dt)
+        self.fx = [(n, x, y, w - dt) for n, x, y, w in self.fx if w > dt]
+        for t in self.tm:
+            for k in range(3):
+                if k != t["a"]:
+                    t["fat"][k] = max(0.0, t["fat"][k] - 10 * dt)   # (the ones waiting rest)
+            t["fat"][t["a"]] = max(0.0, t["fat"][t["a"]] - 1.5 * dt)
+            t["safe"] = max(0.0, t["safe"] - dt)
+            t["by_t"] = max(0.0, t["by_t"] - dt)
+            if t["faint"] > 0:
+                t["faint"] -= dt
+            if t["ti"] > 0 or getattr(self, "auto", False):
+                self._ai(t, dt)
+            if t["air"] > 0:
+                t["air"] -= dt
+                if t["air"] <= 0:   # (landing: whoever's under it is sent flying)
+                    for o in self.tm:
+                        if o is not t and o["safe"] <= 0 and math.hypot(o["u"] - t["u"], o["v"] - t["v"]) < 2.4 * self.R:
+                            self._hit(t, o, 0.45 + 0.1 * self.st_of(t)["jump"], 2, o["u"] - t["u"] + 1e-3, o["v"] - t["v"])
+                            self.fx.append(("ring_star3", *self.at(t["u"], t["v"]), 0.4))
+            t["u"] += t["vu"] * dt
+            t["v"] += t["vv"] * dt
+            f = 0.08 ** dt
+            t["vu"] *= f
+            t["vv"] *= f
+        for i, t in enumerate(self.tm):   # (a tackle meeting someone)
+            for o in self.tm[i + 1:]:
+                if t["air"] > 0 or o["air"] > 0 or t["safe"] > 0 or o["safe"] > 0:
+                    continue
+                du, dv = o["u"] - t["u"], o["v"] - t["v"]
+                if math.hypot(du, dv) >= 2 * self.R:
+                    continue
+                st_, so = math.hypot(t["vu"], t["vv"]), math.hypot(o["vu"], o["vv"])
+                a, b = (t, o) if st_ >= so else (o, t)
+                if max(st_, so) < 0.35:
+                    continue
+                sgn = 1 if a is t else -1
+                self._hit(a, b, 0.22 + 0.06 * self.st_of(a)["power"], 1, du * sgn, dv * sgn)
+                a["vu"], a["vv"] = -a["vu"] * 0.2, -a["vv"] * 0.2
+        for t in self.tm:   # (off the ring: 10 to whoever sent it - or 10 off its own team if nobody did)
+            if not (-0.02 <= t["u"] <= 1.02 and -0.02 <= t["v"] <= 1.02):
+                if t["by"] is not None and t["by_t"] > 0:
+                    self.tm[t["by"]]["score"] += 10
+                else:
+                    t["score"] = max(0, t["score"] - 10)
+                self.misses[t["ti"]][t["a"]] = True
+                self.fx.append(("ring_puff", *self.at(min(1, max(0, t["u"])), min(1, max(0, t["v"]))), 0.5))
+                t["a"] = (t["a"] + 1) % 3
+                self._spawn(t)
+        if self.t >= self.length:
+            self.points = [min(CAP, int(t["score"] * 1.5)) for t in self.tm]
+            self.done = True
+
+    def score_text(self, ti):
+        return f"{self.tm[ti]['score']} points  -  {self.points[ti]}"
+
+    def draw(self, screen, f, run):
+        arena = art("ring_arena", self.S)
+        if arena is not None:
+            screen.blit(arena, (self.OX, self.OY))
+        for t in sorted(self.tm, key=lambda t: t["v"]):
+            x, y = self.at(t["u"], t["v"])
+            size = (40 + 22 * t["v"]) * (1.2 if t["ti"] == 0 else 1.0)
+            lift = math.sin(math.pi * max(0.0, t["air"]) / 0.55) * 46 if t["air"] > 0 else 0
+            pygame.draw.ellipse(screen, TEAM_COL[t["ti"]], (x - size * 0.45, y - 7, size * 0.9, 14), 3)
+            moving = math.hypot(t["vu"], t["vv"]) > 0.2 and t["faint"] <= 0
+            img = run.walker(t["ti"], t["a"], t["face"], size, moving=moving)
+            if img is not None and t["safe"] > 0 and int(self.t * 10) % 2:
+                img = None   # (just in: it blinks, nothing can touch it)
+            _blit_c(screen, img, x, y + 4 - lift)
+            if t["faint"] > 0:
+                _blit_c(screen, art("ring_dizzy", 2.2), x, y - size - 4)
+            elif t["fat"][t["a"]] >= 60:
+                _blit_c(screen, art(f"ring_sweat{1 + int(self.t * 6) % 3}", 2.0), x, y - size)
+        for n, x, y, _w in self.fx:
+            _blit_c(screen, art(n, 2.2), x, y)
+        lead = max(range(4), key=lambda k: self.tm[k]["score"])
+        _txt(screen, "POINTS", f["label"], WHITE, 140, 130)
+        for ti in range(4):
+            y = 190 + ti * 80
+            _blit_c(screen, art(f"ring_flag{ti + 1}", 3.0), 40, y + 24)
+            _txt(screen, run.teams[ti]["name"], f["label"], TEAM_COL[ti], 150, y - 4)
+            _txt(screen, str(self.tm[ti]["score"]), f["button"], WHITE, 150, y + 26)
+            if ti == lead and self.tm[ti]["score"]:
+                _blit_c(screen, art("ring_crown", 2.0), 250, y + 34)
+        # your three, how tired; SWITCH lights up at your corner
+        me = self.tm[0]
+        for k in range(3):
+            fx, fy = 1060, 300 + k * 60
+            _blit_c(screen, run.walker(0, k, DOWN, 40, moving=False), fx - 30, fy + 26)
+            pygame.draw.rect(screen, (60, 60, 70), (fx, fy, 150, 14), border_radius=6)
+            fat = min(100, me["fat"][k])
+            pygame.draw.rect(screen, (230, 80, 60) if fat >= 60 else (240, 200, 80), (fx, fy, int(1.5 * fat), 14), border_radius=6)
+            if k == me["a"]:
+                pygame.draw.rect(screen, WHITE, (fx - 60, fy - 14, 220, 50), 2, border_radius=8)
+        ok = self.able(me) and self.near_corner(me)
+        sw = art("ring_switch_on" if ok and me["fat"][me["a"]] >= 60 else "ring_switch" if ok else "ring_switch_off", 3.2)
+        if sw is not None:
+            screen.blit(sw, sw.get_rect(center=self.btn_switch.center))
+
+
 EVENTS = {"hurdle": HurdleDash, "pennant": PennantCapture, "relay": RelayRun, "block": BlockSmash, "circle": CirclePush,
-          "goal": GoalRoll, "snow": SnowThrow}
+          "goal": GoalRoll, "snow": SnowThrow, "ring": RingDrop}
 
 
 # ---------------------------------------------------------------- a course

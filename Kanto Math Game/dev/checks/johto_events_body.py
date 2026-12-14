@@ -1299,4 +1299,75 @@ _place, _ln = _run.play_all()
 check(story.story_flags["athlon_records"]["skill"] == _run.teams[0]["total"] and len(_run.teams[0]["events"]) == 3,
       f"the whole Skill Course to the end: place {_place}, the course record ({_ln[:4]})")
 
+print("30) the Pokeathlon's Stamina Course (12-14, HGSS: Ring Drop on SoulSilver's own arena; Bulbapedia's rules)")
+import random as _r30
+import os as _os30
+import pygame as _pg
+from src.world import pokeathlon as _pa
+from src.states.systems import pokeathlon_events as _pe
+johto(badges=3)
+for _k in [k for k in story.story_flags if k.startswith("athlon_")]:
+    story.story_flags.pop(_k, None)
+story.player_team = [mk(195), mk(80), mk(217), mk(25)]   # (Quagsire, Slowbro, Ursaring)
+check(all(_os30.path.isfile(_os30.path.join(_pe.ART_DIR, n + ".png")) for n in ("ring_arena", "ring_wave_r", "ring_switch", "ring_flag1")),
+      "Ring Drop's own pictures, from the file")
+dome = route("POKEATHLON_DOME", "NATIONAL_PARK")
+_door = next(o for o in g.loader.area_data["STORY_PROGRESSION"]["POKEATHLON_DOME"]["explore_options"] if o.get("door") == "dome")
+_pa.event(dome, _door["event"], [], lambda ls: None)
+g.current_state.pick("stamina")
+for _k in (0, 1, 2):
+    g.current_state.pick(_k)
+_run = g.current_state
+check(isinstance(_run, _pe.AthlonState) and _run.order == ["ring", "relay", "block"] and
+      {t["leader"] for t in _run.teams[1:]} <= {_pa.rivals()["teams"][k]["name"] for k in range(15, 20)},
+      f"the reception runs the Stamina Course: Ring Drop, Relay Run, Block Smash, against its own teams ({[t['name'] for t in _run.teams[1:]]})")
+_rd = _pe.RingDrop(_run, _r30.Random(1))
+_me, _o = _rd.tm[0], _rd.tm[1]
+for _t in _rd.tm:
+    _t["cd"] = 99.0; _t["safe"] = 0.0
+_me["u"], _me["v"] = 0.5, 0.5
+_o["u"], _o["v"] = 0.7, 0.5
+_rd.tackle(_me, 1, 0)
+for _i in range(20):
+    _rd.step(1 / 30)
+check(_me["score"] == 1 and _o["fat"][0] > 0 and _o["u"] > 0.75, f"Ring Drop: a tackle that lands: a point, and they're pushed back ({_me['score']}, {_o['u']:.2f})")
+_o["u"], _o["v"], _o["vu"], _o["vv"] = 0.95, 0.5, 0.0, 0.0
+_me["u"], _me["v"], _me["vu"], _me["vv"] = 0.75, 0.5, 0.0, 0.0
+_rd.tackle(_me, 1, 0)
+for _i in range(30):
+    _rd.step(1 / 30)
+check(_me["score"] == 12 and _o["a"] == 1 and _rd.misses[1][0], f"...off the ring: 10 more, and their next comes in ({_me['score']})")
+_me["u"], _me["v"] = 0.9, 0.5
+_rd.tackle(_me, 1, 0)
+_s0 = _me["score"]
+for _i in range(30):
+    _rd.step(1 / 30)
+check(_me["score"] == max(0, _s0 - 10) and _me["a"] == 1, "...off the ring by itself: 10 off")
+_t2 = _rd.tm[2]
+_t2["u"], _t2["v"], _t2["vu"], _t2["vv"], _t2["safe"] = 0.4, 0.4, 0.0, 0.0, 0.0
+_me["u"], _me["v"], _me["vu"], _me["vv"], _me["safe"] = 0.42, 0.42, 0.0, 0.0, 0.0
+_s0 = _me["score"]
+_rd.jump(_me)
+for _i in range(20):
+    _rd.step(1 / 30)
+check(_me["score"] == _s0 + 2, "...a jump that lands on one: 2 points")
+_me["u"], _me["v"] = 0.5, 0.5
+_rd.switch(_me)
+_a0 = _me["a"]
+_me["u"], _me["v"], _me["vu"], _me["vv"] = 0.1, 0.1, 0.0, 0.0
+_rd.switch(_me)
+check(_me["a"] == (_a0 + 1) % 3, "...SWITCH only at your corner")
+_rd = _pe.RingDrop(_run, _r30.Random(3))
+for _i in range(900):
+    _rd.autoplay(); _rd.step(1 / 30)
+_run.ev, _run.phase = _rd, "play"; _run.draw(); _pg.image.save(g.screen, "dev/checks/out/athlon_ring.png")
+while not _rd.done:
+    _rd.autoplay(); _rd.step(1 / 30)
+check(all(t["score"] for t in _rd.tm) and _rd.points[0] == min(200, int(_rd.tm[0]["score"] * 1.5)),
+      f"...a minute of it: 1.5 points a point ({[t['score'] for t in _rd.tm]}, points {_rd.points})")
+_run = _pe.AthlonState(g, dome, "stamina", story.player_team[:3], rng=_r30.Random(7))
+_place, _ln = _run.play_all()
+check(story.story_flags["athlon_records"]["stamina"] == _run.teams[0]["total"] and len(_run.teams[0]["events"]) == 3,
+      f"the whole Stamina Course to the end: place {_place}, the course record ({_ln[:4]})")
+
 print(f"##### {fails} failures")
