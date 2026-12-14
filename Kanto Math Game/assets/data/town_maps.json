@@ -7243,7 +7243,7 @@
    "cccccccccccc..c",
    "cccccccccccc.cc",
    "..............c",
-   "....cc.N......c",
+   "....c!.N......c",
    "..........N...c",
    "c.............c",
    "c..............",
@@ -7270,13 +7270,22 @@
     "text": "Bill",
     "action": "NPC",
     "target": "bill",
-    "flag_condition": "got_ss_ticket_bill"
+    "flag_condition": "got_ss_ticket_bill",
+    "condition": {
+     "any": [
+      "bill_separated",
+      "not:bill_in_pod"
+     ]
+    }
    },
    {
     "text": "Talk to Bill",
     "action": "NPC",
     "target": "bill",
-    "flag_condition": "not got_ss_ticket_bill"
+    "flag_condition": "not got_ss_ticket_bill",
+    "condition": [
+     "not:bill_in_pod"
+    ]
    }
   ],
   "moves": {
@@ -7303,7 +7312,76 @@
      11
     ]
    }
-  ]
+  ],
+  "signs": [
+   [
+    "Bill's PC. The Cell Separation System is on the screen."
+   ]
+  ],
+  "scenes": [
+   {
+    "who": "Talk to Bill",
+    "trigger": "talk",
+    "condition": [
+     "not:got_ss_ticket_bill",
+     "not:bill_in_pod"
+    ],
+    "flag": "bill_in_pod",
+    "lines": [
+     "Hiya! I'm a Pokemon... No, wait! I'm a human! I'm Bill, the one who made the PC Storage System!",
+     "I was testing my Teleporter, and a Clefairy got into the pod with me. Now we're stuck together!",
+     "Will you help me? I'll step into the Teleporter. Then run the Cell Separation System on my PC, over there.",
+     "Thanks a million!"
+    ],
+    "after": "leave",
+    "exit": [
+     10,
+     4
+    ]
+   }
+  ],
+  "sign_scenes": {
+   "5,5": {
+    "condition": [
+     "bill_in_pod",
+     "not:got_ss_ticket_bill"
+    ],
+    "flag": "bill_separated",
+    "shake": 500,
+    "call": [
+     "You switched on the Cell Separation System!",
+     "The pods hum... a flash of light, and the far pod's door slides open!"
+    ],
+    "cast": [
+     {
+      "sheet": "fr_73.png",
+      "from": [
+       3,
+       4
+      ],
+      "to": "player",
+      "lines": [
+       "Bill: Yeehah! Back to my old self! Thanks for the help, pal.",
+       "Bill: Here, take this. Someone gave it to me, but I'll never use it."
+      ],
+      "event": {
+       "lines": [
+        "You received an S.S. TICKET! The S.S. Anne is docked in Vermilion City.",
+        "Bill: It's a ticket for the S.S. Anne. There's a party on board, full of Trainers. Have fun!"
+       ],
+       "gift_item": {
+        "SS_TICKET": 1
+       },
+       "flag": "got_ss_ticket_bill"
+      },
+      "leave": [
+       7,
+       6
+      ]
+     }
+    ]
+   }
+  }
  },
  "KANTO_ROUTE_5": {
   "art": [
