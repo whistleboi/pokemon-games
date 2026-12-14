@@ -352717,6 +352717,52 @@
          ]
         }
        }
+      },
+      {
+       "requires": [
+        "orre_sq_emok",
+        "orre_dakim_mt_battle"
+       ],
+       "flag": "orre_sq_emok_2",
+       "lines": [
+        "Chaser Emok: You beat Dakim at Mt. Battle? Then I've been training for nothing... Prove it!"
+       ],
+       "battle": {
+        "name": "Chaser Emok",
+        "class": "CHASER",
+        "sprite": "orre_chaser_m.png",
+        "team": [
+         316,
+         41
+        ],
+        "levels": [
+         21,
+         21
+        ],
+        "team_moves": [
+         [
+          "SLUDGE",
+          "YAWN",
+          "THIEF",
+          "ENCORE"
+         ],
+         [
+          "ASTONISH",
+          "LEECH-LIFE",
+          "THIEF",
+          "POISON-FANG"
+         ]
+        ],
+        "double": true,
+        "rewards": {
+         "balls": 0
+        },
+        "dialogue": {
+         "player_won": [
+          "Chaser Emok: Yeah. You're the real thing."
+         ]
+        }
+       }
       }
      ],
      "done": [
@@ -352791,6 +352837,65 @@
          ]
         }
        }
+      },
+      {
+       "requires": [
+        "orre_sq_calda",
+        "orre_dakim_mt_battle"
+       ],
+       "flag": "orre_sq_calda_2",
+       "lines": [
+        "Chaser Calda: You beat Dakim at Mt. Battle? Then I've been training for nothing... Prove it!"
+       ],
+       "battle": {
+        "name": "Chaser Calda",
+        "class": "CHASER",
+        "sprite": "orre_chaser_f.png",
+        "team": [
+         162,
+         276,
+         287
+        ],
+        "levels": [
+         21,
+         20,
+         15
+        ],
+        "team_moves": [
+         [
+          "DEFENSE-CURL",
+          "ROCK-SMASH",
+          "THIEF",
+          "FOLLOW-ME"
+         ],
+         [
+          "WING-ATTACK",
+          "FOCUS-ENERGY",
+          "QUICK-ATTACK",
+          "ENDEAVOR"
+         ],
+         [
+          "SLACK-OFF",
+          "HEADBUTT",
+          "ENCORE",
+          "YAWN"
+         ]
+        ],
+        "double": true,
+        "rewards": {
+         "balls": 0
+        },
+        "team_items": [
+         null,
+         "?",
+         null
+        ],
+        "dialogue": {
+         "player_won": [
+          "Chaser Calda: Yeah. You're the real thing."
+         ]
+        }
+       }
       }
      ],
      "done": [
@@ -352844,6 +352949,52 @@
          ]
         }
        }
+      },
+      {
+       "requires": [
+        "orre_sq_divel",
+        "orre_dakim_mt_battle"
+       ],
+       "flag": "orre_sq_divel_2",
+       "lines": [
+        "Bandana Guy Divel: You beat Dakim at Mt. Battle? Then I've been training for nothing... Prove it!"
+       ],
+       "battle": {
+        "name": "Bandana Guy Divel",
+        "class": "BANDANA_GUY",
+        "sprite": "orre_chaser_m.png",
+        "team": [
+         116,
+         54
+        ],
+        "levels": [
+         21,
+         21
+        ],
+        "team_moves": [
+         [
+          "WATERFALL",
+          "AGILITY",
+          "TWISTER",
+          "DRAGON-BREATH"
+         ],
+         [
+          "SURF",
+          "PSYBEAM",
+          "DISABLE",
+          "FURY-SWIPES"
+         ]
+        ],
+        "double": true,
+        "rewards": {
+         "balls": 0
+        },
+        "dialogue": {
+         "player_won": [
+          "Bandana Guy Divel: Yeah. You're the real thing."
+         ]
+        }
+       }
       }
      ],
      "done": [
@@ -352893,6 +353044,52 @@
         "dialogue": {
          "player_won": [
           "St.Performer Diogo: That's showbiz, I guess."
+         ]
+        }
+       }
+      },
+      {
+       "requires": [
+        "orre_sq_diogo",
+        "orre_dakim_mt_battle"
+       ],
+       "flag": "orre_sq_diogo_2",
+       "lines": [
+        "St.Performer Diogo: You beat Dakim at Mt. Battle? Then I've been training for nothing... Prove it!"
+       ],
+       "battle": {
+        "name": "St. Performer Diogo",
+        "class": "STPERFORMER",
+        "sprite": "orre_street_performer.png",
+        "team": [
+         25,
+         285
+        ],
+        "levels": [
+         21,
+         21
+        ],
+        "team_moves": [
+         [
+          "SHOCK-WAVE",
+          "THUNDER-WAVE",
+          "GROWL",
+          "QUICK-ATTACK"
+         ],
+         [
+          "MEGA-DRAIN",
+          "STUN-SPORE",
+          "TACKLE",
+          "POISON-POWDER"
+         ]
+        ],
+        "double": true,
+        "rewards": {
+         "balls": 0
+        },
+        "dialogue": {
+         "player_won": [
+          "St.Performer Diogo: Yeah. You're the real thing."
          ]
         }
        }
@@ -353003,6 +353200,59 @@
         "dialogue": {
          "player_won": [
           "Rider Leba: Huh. My prize didn't help much."
+         ]
+        }
+       }
+      },
+      {
+       "requires": [
+        "orre_sq_leba",
+        "orre_dakim_mt_battle"
+       ],
+       "flag": "orre_sq_leba_2",
+       "lines": [
+        "Rider Leba: You beat Dakim at Mt. Battle? Then I've been training for nothing... Prove it!"
+       ],
+       "battle": {
+        "name": "Rider Leba",
+        "class": "RIDER",
+        "sprite": "orre_rider.png",
+        "team": [
+         192,
+         43,
+         269
+        ],
+        "levels": [
+         21,
+         21,
+         21
+        ],
+        "team_moves": [
+         [
+          "RAZOR-LEAF",
+          "LEECH-SEED",
+          "MEGA-DRAIN"
+         ],
+         [
+          "SLEEP-POWDER",
+          "SWEET-SCENT",
+          "ACID",
+          "GIGA-DRAIN"
+         ],
+         [
+          "AERIAL-ACE",
+          "FLASH",
+          "GUST",
+          "MOONLIGHT"
+         ]
+        ],
+        "double": true,
+        "rewards": {
+         "balls": 0
+        },
+        "dialogue": {
+         "player_won": [
+          "Rider Leba: Yeah. You're the real thing."
          ]
         }
        }
@@ -353142,6 +353392,65 @@
          ]
         }
        }
+      },
+      {
+       "requires": [
+        "orre_sq_lon",
+        "orre_dakim_mt_battle"
+       ],
+       "flag": "orre_sq_lon_2",
+       "lines": [
+        "Roller Boy Lon: You beat Dakim at Mt. Battle? Then I've been training for nothing... Prove it!"
+       ],
+       "battle": {
+        "name": "Roller Boy Lon",
+        "class": "ROLLER_BOY",
+        "sprite": "orre_roller_boy_kaib.png",
+        "team": [
+         322,
+         183,
+         39,
+         333
+        ],
+        "levels": [
+         20,
+         21,
+         21,
+         21
+        ],
+        "team_moves": [
+         [
+          "GROWL",
+          "ROCK-SMASH",
+          "AMNESIA",
+          "FOCUS-ENERGY"
+         ],
+         [
+          "SLAM",
+          "BUBBLE-BEAM",
+          "BOUNCE"
+         ],
+         [
+          "SING",
+          "MIMIC",
+          "REST"
+         ],
+         [
+          "SING",
+          "TAKE-DOWN",
+          "DRAGON-BREATH"
+         ]
+        ],
+        "double": true,
+        "rewards": {
+         "balls": 0
+        },
+        "dialogue": {
+         "player_won": [
+          "Roller Boy Lon: Yeah. You're the real thing."
+         ]
+        }
+       }
       }
      ],
      "done": [
@@ -353198,6 +353507,58 @@
         "dialogue": {
          "player_won": [
           "Rider Nover: My Noctowl... it just kept attacking. Was that normal?"
+         ]
+        }
+       }
+      },
+      {
+       "requires": [
+        "orre_sq_nover",
+        "orre_dakim_mt_battle"
+       ],
+       "flag": "orre_sq_nover_2",
+       "lines": [
+        "Rider Nover: You beat Dakim at Mt. Battle? Then I've been training for nothing... Prove it!"
+       ],
+       "battle": {
+        "name": "Rider Nover",
+        "class": "RIDER",
+        "sprite": "orre_rider.png",
+        "team": [
+         84,
+         166,
+         278
+        ],
+        "levels": [
+         21,
+         21,
+         21
+        ],
+        "team_moves": [
+         [
+          "FLY",
+          "GROWL",
+          "FURY-ATTACK"
+         ],
+         [
+          "SWIFT",
+          "SAFEGUARD",
+          "MACH-PUNCH"
+         ],
+         [
+          "WATER-GUN",
+          "GROWL",
+          "WING-ATTACK",
+          "WATER-PULSE"
+         ]
+        ],
+        "double": true,
+        "rewards": {
+         "balls": 0
+        },
+        "dialogue": {
+         "player_won": [
+          "Rider Nover: Yeah. You're the real thing."
          ]
         }
        }
@@ -353262,6 +353623,59 @@
         "dialogue": {
          "player_won": [
           "Rider Vant: Ugh, you're tough."
+         ]
+        }
+       }
+      },
+      {
+       "requires": [
+        "orre_sq_vant",
+        "orre_dakim_mt_battle"
+       ],
+       "flag": "orre_sq_vant_2",
+       "lines": [
+        "Rider Vant: You beat Dakim at Mt. Battle? Then I've been training for nothing... Prove it!"
+       ],
+       "battle": {
+        "name": "Rider Vant",
+        "class": "RIDER",
+        "sprite": "orre_rider.png",
+        "team": [
+         353,
+         300,
+         264
+        ],
+        "levels": [
+         21,
+         21,
+         21
+        ],
+        "team_moves": [
+         [
+          "TAUNT",
+          "NIGHT-SHADE",
+          "WILL-O-WISP"
+         ],
+         [
+          "GROWL",
+          "TACKLE",
+          "FURY-SWIPES",
+          "ATTRACT"
+         ],
+         [
+          "TAIL-WHIP",
+          "ROCK-SMASH",
+          "FURY-SWIPES",
+          "HEADBUTT"
+         ]
+        ],
+        "double": true,
+        "rewards": {
+         "balls": 0
+        },
+        "dialogue": {
+         "player_won": [
+          "Rider Vant: Yeah. You're the real thing."
          ]
         }
        }
@@ -353845,7 +354259,7 @@
      "ccccc.ccc^ccccc",
      "c.ccc..N...cccc",
      "c.............c",
-     "c.............c",
+     "c.N.........N.c",
      "c.............c",
      "c.............c",
      "c.............c",
@@ -353866,6 +354280,750 @@
        "referee": true
       },
       "color": "GOLD"
+     },
+     {
+      "text": "Pyrite Colosseum desk",
+      "action": "EVENT",
+      "condition": "orre_part2",
+      "event": {
+       "xd_colosseum": {
+        "rounds": [
+         [
+          {
+           "name": "Chaser Resila",
+           "class": "CHASER",
+           "sprite": "orre_chaser_m.png",
+           "team": [
+            172,
+            172,
+            216,
+            238
+           ],
+           "levels": [
+            37,
+            37,
+            37,
+            37
+           ],
+           "team_moves": [
+            [
+             "SHOCK-WAVE",
+             "SWEET-KISS",
+             "CHARM",
+             "TAIL-WHIP"
+            ],
+            [
+             "SHOCK-WAVE",
+             "THUNDER-WAVE",
+             "LIGHT-SCREEN",
+             "CHARM"
+            ],
+            [
+             "FURY-SWIPES",
+             "METAL-CLAW",
+             "LICK",
+             "FAKE-TEARS"
+            ],
+            [
+             "POUND",
+             "POWDER-SNOW",
+             "ATTRACT",
+             "SWEET-KISS"
+            ]
+           ],
+           "double": true,
+           "rewards": {
+            "balls": 0
+           },
+           "fit": "+18 (disc ace 20)"
+          },
+          {
+           "name": "Sailor Monar",
+           "class": "SAILOR",
+           "sprite": "orre_sailor.png",
+           "team": [
+            152,
+            155,
+            158
+           ],
+           "levels": [
+            37,
+            37,
+            37
+           ],
+           "team_moves": [
+            [
+             "POISON-POWDER",
+             "RAZOR-LEAF",
+             "ATTRACT",
+             "BODY-SLAM"
+            ],
+            [
+             "QUICK-ATTACK",
+             "EMBER",
+             "SMOKESCREEN",
+             "LEER"
+            ],
+            [
+             "BITE",
+             "WATER-PULSE",
+             "LEER",
+             "THRASH"
+            ]
+           ],
+           "double": true,
+           "rewards": {
+            "balls": 0
+           },
+           "fit": "+18 (disc ace 20)"
+          },
+          {
+           "name": "Chaser Rafert",
+           "class": "CHASER",
+           "sprite": "orre_chaser_f.png",
+           "team": [
+            261,
+            276,
+            280,
+            355
+           ],
+           "levels": [
+            37,
+            37,
+            37,
+            37
+           ],
+           "team_moves": [
+            [
+             "COVET",
+             "SAND-ATTACK",
+             "YAWN",
+             "TAKE-DOWN"
+            ],
+            [
+             "DOUBLE-TEAM",
+             "WING-ATTACK",
+             "ATTRACT",
+             "ENDEAVOR"
+            ],
+            [
+             "WILL-O-WISP",
+             "ATTRACT",
+             "DREAM-EATER",
+             "PSYCHIC"
+            ],
+            [
+             "ASTONISH",
+             "PAIN-SPLIT",
+             "DISABLE",
+             "CONFUSE-RAY"
+            ]
+           ],
+           "double": true,
+           "rewards": {
+            "balls": 0
+           },
+           "fit": "+18 (disc ace 20)"
+          },
+          {
+           "name": "Chaser Jupex",
+           "class": "CHASER",
+           "sprite": "orre_chaser_m.png",
+           "team": [
+            311,
+            209,
+            312
+           ],
+           "levels": [
+            37,
+            37,
+            37
+           ],
+           "team_moves": [
+            [
+             "SHOCK-WAVE",
+             "HELPING-HAND",
+             "QUICK-ATTACK",
+             "THUNDER-WAVE"
+            ],
+            [
+             "WATER-PULSE",
+             "COUNTER",
+             "LICK",
+             "ROAR"
+            ],
+            [
+             "SPARK",
+             "HELPING-HAND",
+             "METRONOME",
+             "ATTRACT"
+            ]
+           ],
+           "double": true,
+           "rewards": {
+            "balls": 0
+           },
+           "fit": "+19 (disc ace 20)",
+           "is_boss_battle": true
+          }
+         ],
+         [
+          {
+           "name": "Hunter Haxer",
+           "class": "HUNTER",
+           "sprite": "orre_hunter_f.png",
+           "team": [
+            165,
+            179,
+            194
+           ],
+           "levels": [
+            37,
+            37,
+            37
+           ],
+           "team_moves": [
+            [
+             "LIGHT-SCREEN",
+             "REFLECT",
+             "SILVER-WIND",
+             "SWIFT"
+            ],
+            [
+             "LIGHT-SCREEN",
+             "REFLECT",
+             "THUNDER-SHOCK",
+             "FACADE"
+            ],
+            [
+             "ANCIENT-POWER",
+             "SAFEGUARD",
+             "MUD-SLAP",
+             "WATER-GUN"
+            ]
+           ],
+           "double": true,
+           "rewards": {
+            "balls": 0
+           },
+           "fit": "+19 (disc ace 20)"
+          },
+          {
+           "name": "Chaser Mestil",
+           "class": "CHASER",
+           "sprite": "orre_chaser_f.png",
+           "team": [
+            172,
+            173,
+            238,
+            175
+           ],
+           "levels": [
+            37,
+            37,
+            37,
+            37
+           ],
+           "team_moves": [
+            [
+             "SWEET-KISS",
+             "THUNDER-WAVE",
+             "THUNDER-SHOCK",
+             "CHARM"
+            ],
+            [
+             "SWEET-KISS",
+             "POUND",
+             "METRONOME",
+             "CHARM"
+            ],
+            [
+             "LICK",
+             "ATTRACT",
+             "SWEET-KISS",
+             "ICE-PUNCH"
+            ],
+            [
+             "SWEET-KISS",
+             "METRONOME",
+             "CHARM",
+             "SAFEGUARD"
+            ]
+           ],
+           "double": true,
+           "rewards": {
+            "balls": 0
+           },
+           "fit": "+19 (disc ace 20)"
+          },
+          {
+           "name": "Chaser Novil",
+           "class": "CHASER",
+           "sprite": "orre_chaser_m.png",
+           "team": [
+            273,
+            270,
+            351
+           ],
+           "levels": [
+            37,
+            37,
+            37
+           ],
+           "team_moves": [
+            [
+             "SUNNY-DAY",
+             "SYNTHESIS",
+             "HARDEN",
+             "EXPLOSION"
+            ],
+            [
+             "RAIN-DANCE",
+             "ASTONISH",
+             "MIST",
+             "GIGA-DRAIN"
+            ],
+            [
+             "POWDER-SNOW",
+             "WATER-GUN",
+             "EMBER",
+             "SWIFT"
+            ]
+           ],
+           "double": true,
+           "rewards": {
+            "balls": 0
+           },
+           "fit": "+19 (disc ace 20)"
+          },
+          {
+           "name": "Researcher Orill",
+           "class": "RESEARCHER",
+           "sprite": "orre_scientist.png",
+           "team": [
+            296,
+            81,
+            307
+           ],
+           "levels": [
+            37,
+            37,
+            37
+           ],
+           "team_moves": [
+            [
+             "SAND-ATTACK",
+             "TACKLE",
+             "FAKE-OUT",
+             "ENDURE"
+            ],
+            [
+             "THUNDER-SHOCK",
+             "SUPERSONIC",
+             "METAL-SOUND",
+             "SCREECH"
+            ],
+            [
+             "FAKE-OUT",
+             "CONFUSION",
+             "PSYCH-UP",
+             "HIGH-JUMP-KICK"
+            ]
+           ],
+           "double": true,
+           "rewards": {
+            "balls": 0
+           },
+           "fit": "+20 (disc ace 20)",
+           "is_boss_battle": true
+          }
+         ],
+         [
+          {
+           "name": "Hunter Nostal",
+           "class": "HUNTER",
+           "sprite": "orre_hunter_m.png",
+           "team": [
+            278,
+            111,
+            315
+           ],
+           "levels": [
+            37,
+            37,
+            37
+           ],
+           "team_moves": [
+            [
+             "WING-ATTACK",
+             "SHOCK-WAVE",
+             "WATER-PULSE",
+             "TWISTER"
+            ],
+            [
+             "THUNDER",
+             "FIRE-BLAST",
+             "BLIZZARD",
+             "PROTECT"
+            ],
+            [
+             "MEGA-DRAIN",
+             "STUN-SPORE",
+             "SWEET-SCENT",
+             "GROWTH"
+            ]
+           ],
+           "double": true,
+           "rewards": {
+            "balls": 0
+           },
+           "fit": "+20 (disc ace 20)"
+          },
+          {
+           "name": "Chaser Ostix",
+           "class": "CHASER",
+           "sprite": "orre_chaser_f.png",
+           "team": [
+            161,
+            300,
+            235
+           ],
+           "levels": [
+            37,
+            37,
+            37
+           ],
+           "team_moves": [
+            [
+             "THIEF",
+             "HELPING-HAND",
+             "PROTECT",
+             "AMNESIA"
+            ],
+            [
+             "COVET",
+             "HELPING-HAND",
+             "ENDURE",
+             "HEAL-BELL"
+            ],
+            [
+             "SKETCH"
+            ]
+           ],
+           "double": true,
+           "rewards": {
+            "balls": 0
+           },
+           "team_items": [
+            null,
+            "PERSIM_BERRY",
+            null
+           ],
+           "fit": "+20 (disc ace 20)"
+          },
+          {
+           "name": "Chaser Tarbil",
+           "class": "CHASER",
+           "sprite": "orre_chaser_f.png",
+           "team": [
+            328,
+            325,
+            327
+           ],
+           "levels": [
+            37,
+            37,
+            37
+           ],
+           "team_moves": [
+            [
+             "DIG",
+             "SWAGGER",
+             "BITE",
+             "SANDSTORM"
+            ],
+            [
+             "PSYCH-UP",
+             "SWAGGER",
+             "BOUNCE",
+             "SNORE"
+            ],
+            [
+             "PSYCH-UP",
+             "SWAGGER",
+             "TEETER-DANCE",
+             "BRICK-BREAK"
+            ]
+           ],
+           "double": true,
+           "rewards": {
+            "balls": 0
+           },
+           "fit": "+20 (disc ace 20)"
+          },
+          {
+           "name": "Sailor Tebu",
+           "class": "SAILOR",
+           "sprite": "orre_sailor.png",
+           "team": [
+            209,
+            234,
+            237
+           ],
+           "levels": [
+            37,
+            37,
+            37
+           ],
+           "team_moves": [
+            [
+             "ROAR",
+             "BITE",
+             "THIEF",
+             "ATTRACT"
+            ],
+            [
+             "SPITE",
+             "ASTONISH",
+             "SAND-ATTACK",
+             "ROAR"
+            ],
+            [
+             "ROCK-SMASH",
+             "RAPID-SPIN",
+             "DIG"
+            ]
+           ],
+           "double": true,
+           "rewards": {
+            "balls": 0
+           },
+           "fit": "+21 (disc ace 20)",
+           "is_boss_battle": true
+          }
+         ],
+         [
+          {
+           "name": "Chaser Sellis",
+           "class": "CHASER",
+           "sprite": "orre_chaser_f.png",
+           "team": [
+            276,
+            177,
+            255,
+            333
+           ],
+           "levels": [
+            37,
+            37,
+            37,
+            37
+           ],
+           "team_moves": [
+            [
+             "MUD-SLAP",
+             "PECK",
+             "REST",
+             "SNORE"
+            ],
+            [
+             "THUNDER-WAVE",
+             "SWIFT",
+             "FUTURE-SIGHT",
+             "PSYCHIC"
+            ],
+            [
+             "SEISMIC-TOSS",
+             "FIRE-SPIN",
+             "GROWL",
+             "SUNNY-DAY"
+            ],
+            [
+             "SING",
+             "FURY-ATTACK",
+             "DOUBLE-TEAM",
+             "TAKE-DOWN"
+            ]
+           ],
+           "double": true,
+           "rewards": {
+            "balls": 0
+           },
+           "fit": "+21 (disc ace 20)"
+          },
+          {
+           "name": "Sailor Mifis",
+           "class": "SAILOR",
+           "sprite": "orre_sailor.png",
+           "team": [
+            39,
+            183,
+            363
+           ],
+           "levels": [
+            37,
+            37,
+            37
+           ],
+           "team_moves": [
+            [
+             "DEFENSE-CURL",
+             "ROLLOUT"
+            ],
+            [
+             "DEFENSE-CURL",
+             "ROLLOUT"
+            ],
+            [
+             "DEFENSE-CURL",
+             "ROLLOUT",
+             "BODY-SLAM"
+            ]
+           ],
+           "double": true,
+           "rewards": {
+            "balls": 0
+           },
+           "fit": "+21 (disc ace 20)"
+          },
+          {
+           "name": "Hunter Tiruk",
+           "class": "HUNTER",
+           "sprite": "orre_hunter_f.png",
+           "team": [
+            316,
+            84,
+            190,
+            222
+           ],
+           "levels": [
+            37,
+            37,
+            37,
+            37
+           ],
+           "team_moves": [
+            [
+             "BULLET-SEED",
+             "POISON-GAS"
+            ],
+            [
+             "FURY-ATTACK",
+             "DRILL-PECK"
+            ],
+            [
+             "FURY-SWIPES",
+             "SCREECH",
+             "AGILITY"
+            ],
+            [
+             "ICICLE-SPEAR",
+             "LIGHT-SCREEN",
+             "FLAIL"
+            ]
+           ],
+           "double": true,
+           "rewards": {
+            "balls": 0
+           },
+           "fit": "+21 (disc ace 20)"
+          },
+          {
+           "name": "Researcher Foss",
+           "class": "RESEARCHER",
+           "sprite": "orre_scientist.png",
+           "team": [
+            371,
+            246,
+            318,
+            209
+           ],
+           "levels": [
+            38,
+            38,
+            38,
+            38
+           ],
+           "team_moves": [
+            [
+             "BITE",
+             "TWISTER",
+             "LEER",
+             "DRAGON-CLAW"
+            ],
+            [
+             "SANDSTORM",
+             "CURSE",
+             "BITE",
+             "ROCK-SMASH"
+            ],
+            [
+             "BITE",
+             "SCARY-FACE",
+             "FOCUS-ENERGY",
+             "AGILITY"
+            ],
+            [
+             "BITE",
+             "LICK",
+             "SCARY-FACE",
+             "BULK-UP"
+            ]
+           ],
+           "double": true,
+           "rewards": {
+            "balls": 0
+           },
+           "fit": "+22 (disc ace 20)",
+           "is_boss_battle": true
+          }
+         ]
+        ],
+        "cleared": "xd_pyrite_cleared",
+        "open": "orre_part2",
+        "all_flag": "xd_pyrite_all",
+        "name": "the Pyrite Colosseum",
+        "money": [
+         1500,
+         2000,
+         2500,
+         3000
+        ],
+        "prizes": [
+         [
+          "BRICK-BREAK",
+          null
+         ],
+         [
+          "TAUNT",
+          null
+         ],
+         [
+          "TORMENT",
+          null
+         ],
+         [
+          "ROAR",
+          null
+         ]
+        ]
+       },
+       "lines": [
+        "Clerk: Welcome to the Pyrite Colosseum challenge! Four rounds, four battles each - win a round for its TM."
+       ]
+      }
+     },
+     {
+      "text": "WANDERER MIROR B.",
+      "action": "EVENT",
+      "color": "GOLD",
+      "condition": "miror_b_here",
+      "event": {
+       "miror_b": true,
+       "lines": [
+        "A familiar tune... Miror B. is dancing in the Pyrite Colosseum, with Shadow Pokemon!"
+       ]
+      }
      }
     ],
     "signs": [],
@@ -359051,7 +360209,7 @@
      ".c..cc.c.cc.cc.c.cc.cc.c",
      "..c.......c.......c....c",
      "............N.N........c",
-     "....N.....N.....N......c",
+     "..N.N.....N.....N......c",
      ".......................c",
      "cccccccvcccccccccccccccc",
      "cccccccccccccccccccccccc"
@@ -359092,6 +360250,14 @@
        "lines": [
         "Something under a seat..."
        ]
+      }
+     },
+     {
+      "text": "Battle Bingo",
+      "action": "EVENT",
+      "condition": "orre_part2",
+      "event": {
+       "world": "battle_bingo"
       }
      },
      {
@@ -359363,7 +360529,7 @@
      "ccc.....ccc",
      "c.c.....c.c",
      "c.N.......c",
-     "c.........c",
+     "c.......N.c",
      "c.....N...c",
      "c...c.....c",
      "c.........c",
@@ -360190,6 +361356,18 @@
        },
        "lines": [
         "Clerk: Welcome to the Realgam Colosseum! Four rounds, four battles each. Every team here is Lv 47."
+       ]
+      }
+     },
+     {
+      "text": "WANDERER MIROR B.",
+      "action": "EVENT",
+      "color": "GOLD",
+      "condition": "miror_b_here",
+      "event": {
+       "miror_b": true,
+       "lines": [
+        "A familiar tune... Miror B. is dancing in the Realgam Colosseum, with Shadow Pokemon!"
        ]
       }
      },
@@ -366012,7 +367190,7 @@
      "cc.cccc....cccc.ccccccccc.cccccccc1cc.cccccccccccccccc",
      "cc..............ccccccccc...........c................c",
      "c...X...........c...................c...N............c",
-     "c..ccc..........c...N...............c............cc.cc",
+     "c..ccc..........c.N.N...............c............cc.cc",
      "c..ccc..............................................cc",
      "c..ccc..........c...................c...............cc",
      "c...X...........c...................c................c",
@@ -366046,6 +367224,71 @@
     "parts": true,
     "people": [
      "Great Balls",
+     {
+      "text": "Hunter Doken (again)",
+      "action": "EVENT",
+      "event": {
+       "stages": [
+        {
+         "flag": "orre_doken_2",
+         "lines": [
+          "Hunter Doken: Back again? I've been waiting. Let's settle it properly this time!"
+         ],
+         "battle": {
+          "name": "Hunter Doken",
+          "class": "HUNTER",
+          "sprite": "orre_hunter_m.png",
+          "team": [
+           341,
+           118,
+           264
+          ],
+          "levels": [
+           25,
+           26,
+           25
+          ],
+          "team_moves": [
+           [
+            "BUBBLE-BEAM",
+            "KNOCK-OFF",
+            "ROCK-SMASH",
+            "PROTECT"
+           ],
+           [
+            "WATERFALL",
+            "HORN-ATTACK",
+            "SUPERSONIC",
+            "AGILITY"
+           ],
+           [
+            "SLASH",
+            "SAND-ATTACK",
+            "REST",
+            "FURY-SWIPES"
+           ]
+          ],
+          "double": true,
+          "rewards": {
+           "balls": 0
+          },
+          "dialogue": {
+           "player_won": [
+            "Hunter Doken: ...Fine. You win. Again."
+           ]
+          }
+         }
+        }
+       ],
+       "done": [
+        "Hunter Doken: ...Fine. You win. Again."
+       ]
+      },
+      "condition": [
+       "orre_beat_doken",
+       "orre_dakim_mt_battle"
+      ]
+     },
      "Hunter Doken",
      {
       "text": "ETHER",
@@ -375294,7 +376537,7 @@
      "c.....c........N.c.........c",
      "c.....c....X.....c....NN...c",
      "c.ccccccc.cccccccccc.c.ccccc",
-     "c......c.....N.......N...X.c",
+     "c......c...N.N.......N...X.c",
      "c......c...................c",
      "cccccc.cccccc.cccccc.ccccccc",
      "c.............N............c",
@@ -375319,6 +376562,350 @@
      "REVIVE",
      "SNAG SHADOW POKEMON",
      "SNAG AGAIN",
+     {
+      "text": "Hexagon Brothers",
+      "action": "EVENT",
+      "condition": "xd_greevil_beaten",
+      "event": {
+       "stages": [
+        {
+         "flag": "xd_hexagon_resix_2",
+         "requires": [
+          "xd_greevil_beaten"
+         ],
+         "lines": [
+          "Resix: The Hexagon Brothers, together again! We've trained. No more Shadows - just us!"
+         ],
+         "battle": {
+          "name": "Cipher Peon Resix",
+          "class": "CIPHER_PEON",
+          "sprite": "orre_cipher_red.png",
+          "team": [
+           219,
+           323
+          ],
+          "levels": [
+           46,
+           46
+          ],
+          "team_moves": [
+           [
+            "OVERHEAT",
+            "BODY-SLAM",
+            "ROCK-SLIDE",
+            "LIGHT-SCREEN"
+           ],
+           [
+            "REST",
+            "SLEEP-TALK",
+            "ERUPTION",
+            "DIG"
+           ]
+          ],
+          "double": true,
+          "rewards": {
+           "balls": 0
+          },
+          "music": "orre/cipher_battle",
+          "dialogue": {
+           "player_won": [
+            "Resix: Our formation... broken again!"
+           ]
+          }
+         }
+        },
+        {
+         "flag": "xd_hexagon_blusix_2",
+         "requires": [
+          "xd_greevil_beaten"
+         ],
+         "lines": [
+          "Blusix: The Hexagon Brothers, together again! My turn!"
+         ],
+         "battle": {
+          "name": "Cipher Peon Blusix",
+          "class": "CIPHER_PEON",
+          "sprite": "orre_cipher_blue.png",
+          "team": [
+           117,
+           119,
+           376
+          ],
+          "levels": [
+           46,
+           46,
+           46
+          ],
+          "team_moves": [
+           [
+            "RAIN-DANCE",
+            "WATERFALL",
+            "ICE-BEAM",
+            "HYPER-BEAM"
+           ],
+           [
+            "RAIN-DANCE",
+            "WATERFALL",
+            "ICE-BEAM",
+            "HORN-DRILL"
+           ],
+           [
+            "PSYCHIC",
+            "EARTHQUAKE",
+            "SHADOW-BALL",
+            "SCARY-FACE"
+           ]
+          ],
+          "double": true,
+          "rewards": {
+           "balls": 0
+          },
+          "music": "orre/cipher_battle",
+          "dialogue": {
+           "player_won": [
+            "Blusix: Our formation... broken again!"
+           ]
+          }
+         }
+        },
+        {
+         "flag": "xd_hexagon_browsix_2",
+         "requires": [
+          "xd_greevil_beaten"
+         ],
+         "lines": [
+          "Browsix: The Hexagon Brothers, together again! My turn!"
+         ],
+         "battle": {
+          "name": "Cipher Peon Browsix",
+          "class": "CIPHER_PEON",
+          "sprite": "orre_cipher_brown.png",
+          "team": [
+           164,
+           289
+          ],
+          "levels": [
+           46,
+           46
+          ],
+          "team_moves": [
+           [
+            "PSYCHIC",
+            "AERIAL-ACE",
+            "SWIFT",
+            "REFLECT"
+           ],
+           [
+            "EARTHQUAKE",
+            "SHADOW-BALL",
+            "BRICK-BREAK",
+            "AERIAL-ACE"
+           ]
+          ],
+          "double": true,
+          "rewards": {
+           "balls": 0
+          },
+          "music": "orre/cipher_battle",
+          "dialogue": {
+           "player_won": [
+            "Browsix: Our formation... broken again!"
+           ]
+          }
+         }
+        },
+        {
+         "flag": "xd_hexagon_yellosix_2",
+         "requires": [
+          "xd_greevil_beaten"
+         ],
+         "lines": [
+          "Yellosix: The Hexagon Brothers, together again! My turn!"
+         ],
+         "battle": {
+          "name": "Cipher Peon Yellosix",
+          "class": "CIPHER_PEON",
+          "sprite": "orre_cipher_yellow.png",
+          "team": [
+           310,
+           171,
+           82
+          ],
+          "levels": [
+           46,
+           46,
+           46
+          ],
+          "team_moves": [
+           [
+            "RAIN-DANCE",
+            "SWIFT",
+            "THUNDER-WAVE",
+            "THUNDER"
+           ],
+           [
+            "CONFUSE-RAY",
+            "THUNDER",
+            "HYDRO-PUMP",
+            "THUNDER-WAVE"
+           ],
+           [
+            "SWIFT",
+            "THUNDER",
+            "THUNDER-WAVE",
+            "METAL-SOUND"
+           ]
+          ],
+          "double": true,
+          "rewards": {
+           "balls": 0
+          },
+          "music": "orre/cipher_battle",
+          "dialogue": {
+           "player_won": [
+            "Yellosix: Our formation... broken again!"
+           ]
+          }
+         }
+        },
+        {
+         "flag": "xd_hexagon_purpsix_2",
+         "requires": [
+          "xd_greevil_beaten"
+         ],
+         "lines": [
+          "Purpsix: The Hexagon Brothers, together again! My turn!"
+         ],
+         "battle": {
+          "name": "Cipher Peon Purpsix",
+          "class": "CIPHER_PEON",
+          "sprite": "orre_cipher_purple.png",
+          "team": [
+           110,
+           89,
+           73,
+           42
+          ],
+          "levels": [
+           46,
+           46,
+           46,
+           46
+          ],
+          "team_moves": [
+           [
+            "SHADOW-BALL",
+            "SWAGGER",
+            "TOXIC",
+            "SLUDGE-BOMB"
+           ],
+           [
+            "SLUDGE-BOMB",
+            "TOXIC",
+            "SWAGGER",
+            "MINIMIZE"
+           ],
+           [
+            "HYDRO-PUMP",
+            "SLUDGE-BOMB",
+            "GIGA-DRAIN",
+            "SURF"
+           ],
+           [
+            "BITE",
+            "SWAGGER",
+            "SLUDGE-BOMB",
+            "SHADOW-BALL"
+           ]
+          ],
+          "double": true,
+          "rewards": {
+           "balls": 0
+          },
+          "music": "orre/cipher_battle",
+          "dialogue": {
+           "player_won": [
+            "Purpsix: Our formation... broken again!"
+           ]
+          }
+         }
+        },
+        {
+         "flag": "xd_hexagon_greesix_2",
+         "requires": [
+          "xd_greevil_beaten"
+         ],
+         "lines": [
+          "Greesix: The Hexagon Brothers, together again! My turn!"
+         ],
+         "battle": {
+          "name": "Cipher Peon Greesix",
+          "class": "CIPHER_PEON",
+          "sprite": "orre_cipher_green.png",
+          "team": [
+           45,
+           332,
+           286,
+           271,
+           205
+          ],
+          "levels": [
+           46,
+           46,
+           46,
+           46,
+           46
+          ],
+          "team_moves": [
+           [
+            "SUNNY-DAY",
+            "SOLAR-BEAM",
+            "STUN-SPORE",
+            "SLUDGE-BOMB"
+           ],
+           [
+            "SUNNY-DAY",
+            "SOLAR-BEAM",
+            "PIN-MISSILE",
+            "SPIKES"
+           ],
+           [
+            "LEECH-SEED",
+            "SOLAR-BEAM",
+            "BRICK-BREAK",
+            "IRON-TAIL"
+           ],
+           [
+            "HYDRO-PUMP",
+            "UPROAR",
+            "THIEF",
+            "GIGA-DRAIN"
+           ],
+           [
+            "SPIKES",
+            "EXPLOSION",
+            "RAPID-SPIN",
+            "IRON-DEFENSE"
+           ]
+          ],
+          "double": true,
+          "rewards": {
+           "balls": 0
+          },
+          "music": "orre/cipher_battle",
+          "dialogue": {
+           "player_won": [
+            "Greesix: Our formation... broken again!"
+           ]
+          }
+         }
+        }
+       ],
+       "done": [
+        "Resix: The six of us lose to you every time. Hexagon Brothers... retreat!"
+       ]
+      }
+     },
      {
       "text": "SUPER POTION",
       "action": "EVENT",

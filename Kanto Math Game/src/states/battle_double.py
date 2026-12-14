@@ -438,6 +438,10 @@ class DoubleBattleState(TrainerBattleState):
 
     def _pick_target(self, mon):
         self._clear_target_buttons()
+        if self.__dict__.pop("_snag_choosing", False):   # (which Shadow Pokemon to snag: battle_shadow.throw_from_bag)
+            self.phase = "MENU"
+            self.throw_from_bag(target=mon)
+            return
         self._pending_target = mon
         self.phase = "MENU"
         self.start_math_phase()
@@ -445,6 +449,9 @@ class DoubleBattleState(TrainerBattleState):
     def _target_back(self):
         self._clear_target_buttons()
         self.phase = "MENU"
+        if self.__dict__.pop("_snag_choosing", False):   # (no snag after all: back to the menu, the ball kept)
+            self.return_to_menu()
+            return
         self.open_move_menu()
 
     def resolve_turn(self, player_was_correct):
