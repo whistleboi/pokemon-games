@@ -885,4 +885,20 @@ def next_trainer(game, fac):
     if fac == "sfactory":
         info["battle_options"] = dict(info.get("battle_options") or {}, flat_level=SINNOH_FACTORY_LEVEL)
         info["levels"] = [SINNOH_FACTORY_LEVEL] * len(info.get("team") or [])
+    if fac == "shall":   # (Sinnoh G9-2: the Battle Hall - one Pokemon, a type picked each battle; src/world/frontier_hall.py)
+        from src.world import frontier_hall
+        info = frontier_hall.next_trainer(game, info)
     return info
+
+
+# ---------------------------------------------------------------- Sinnoh's Battle Hall (Platinum; Sinnoh G9-2, 12-14)
+RULE_OF["shall"] = "hall"
+_after_before_shall = after_battle
+
+
+def after_battle(game, fac, won):
+    lines = _after_before_shall(game, fac, won)
+    if fac == "shall":
+        from src.world import frontier_hall
+        lines = frontier_hall.after_battle(game, won) + list(lines)
+    return lines

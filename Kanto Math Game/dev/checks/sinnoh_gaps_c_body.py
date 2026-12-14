@@ -106,4 +106,43 @@ _th = _fr.next_trainer(g, "sfactory")
 check(_th["name"] == "Factory Head Thorton" and _th["levels"] == [50] * len(_th["team"]) and _th["battle_options"].get("flat_level") == 50,
       f"Factory Head Thorton at the end of the streak, at Lv 50 too ({_th['team']})")
 
+print("G9-2: the Battle Hall - one Pokemon, a type picked each battle, Ranks 1-10, Argenta")
+from src.world import frontier_hall as _hall
+check([_hall.foe_level(50, 1, 0), _hall.foe_level(50, 10, 0), _hall.foe_level(30, 1, 0), _hall.foe_level(50, 10, 16)] == [29, 42, 14, 50],
+      "Platinum's level formula: Lv 50 meets Lv 29 at Rank 1 and Lv 42 at Rank 10; never above yours")
+for _k in [k for k in story.story_flags if k.startswith("frontier_shall")]:
+    story.story_flags.pop(_k)
+t, pay = attendant("shall")
+_pick_t = lambda cur: next(c[1] for c in cur.choices if isinstance(c, tuple) and c[1] in ("FIRE", 392)) if cur.title != "x" else None
+seen, intro = run_counter(t, pay, _pick_t)
+b = intro.next_state if intro else None
+_foe = b.opponent_team[0] if b and b.opponent_team else None
+_ft = [str(x).upper() for x in (g.assets.movesets.get(str(_foe.id), {}).get("types") or [])] if _foe else []
+check([s[0] for s in seen] == ["ENTER WHICH POKEMON?", "BATTLE WHICH TYPE?"] and len(seen[1][1]) == 17
+      and b is not None and [p.id for p in story.player_team if p] == [392] and len(b.opponent_team) == 1
+      and "FIRE" in _ft and _foe.level == _hall.foe_level(70, 1, 0),
+      f"enter one Pokemon, pick a type of the 17: one on one against a Fire Pokemon at Lv {_hall.foe_level(70, 1, 0)} ({_ft}, Lv {_foe.level if _foe else None})")
+if b:
+    b.player_won = True; b.exit_battle(); frames(1); tap(g.current_state)
+check([p.id for p in story.player_team if p] == _own and _hall.rank(g, "FIRE") == 2 and _fr.wins(g, "shall") == 1,
+      f"a win: your team back, Fire up to Rank 2 ({_hall.ranks(g)})")
+seen, intro = run_counter(g.current_state, pay, _pick_t)
+check([s[0] for s in seen] == ["BATTLE WHICH TYPE?"] and any("Fire  (Rank 2" in r for r in seen[0][1]),
+      f"the next battle: straight to the type list, Fire at Rank 2 ({[r for r in seen[0][1] if r.startswith('Fire')]})")
+b = intro.next_state if intro else None
+if b:
+    b.player_won = False; b.continue_after_starter_loss(); frames(1); tap(g.current_state)
+check(not story.story_flags.get("frontier_shall_ranks") and _fr.wins(g, "shall") == 0 and [p.id for p in story.player_team if p] == _own,
+      "a loss: the streak and the Ranks start over")
+for _ in range(10):
+    _hall.win(g, "ICE")
+check("ICE" not in _hall.open_types(g) and len(_hall.open_types(g)) == 16, "a type beaten at Rank 10 can't be picked again")
+_hall.reset(g)
+story.story_flags["frontier_shall_wins"] = _fr.goal(g, "shall")
+_ar = _fr.next_trainer(g, "shall")
+check(_ar["name"] == "Hall Matron Argenta" and len(_ar["team"]) == 1 and _ar["levels"] == [70]
+      and _hall.band(_hall.bst(g, _ar["team"][0])) == _hall.band(_hall.bst(g, 392)) and _ar["battle_options"].get("hall_mon") == 0,
+      f"Hall Matron Argenta: one Pokemon of your Pokemon's base-stat band, at your level ({_ar['team']}, Lv {_ar['levels']})")
+story.story_flags.pop("frontier_shall_wins", None)
+
 print(f"##### {fails} failures")

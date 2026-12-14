@@ -255,6 +255,8 @@ def rental_apply(b, foes):
     opts = getattr(b, "battle_options", None) or {}
     ids, flat = opts.get("rental"), opts.get("flat_level")
     b._rental_saved = None
+    if __import__("src.world.frontier_hall", fromlist=["apply"]).apply(b):   # (Sinnoh's Battle Hall: your one entered Pokemon)
+        return
     if not ids and not flat:
         return
     story = b.game.story_manager
@@ -280,6 +282,8 @@ def counter(state, game, fac, then):
     Returns True when it's asking (then() goes on to the battle), False when there's nothing to ask."""
     from src.states.systems.pick_list import PickListState
     from src.states.overworld.common import _say_then
+    if fac == "shall":   # (Sinnoh's Battle Hall: enter one Pokemon, then pick a type - src/world/frontier_hall.py)
+        return __import__("src.world.frontier_hall", fromlist=["counter"]).counter(state, game, then)
     flags = _f(game)
     if not rentals(game, fac):
         from src.world import frontier
