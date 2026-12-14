@@ -331,6 +331,8 @@ class RouteLive:
         self.facing = _third.facing(_third.face8(self), getattr(self, "_dl_yaw", None)) or self.facing   # (you, as the camera behind you sees you)
         try:
             me = self._snow(self._player_img())   # (deep snow: you sink in it, src/dungeon/snow.py)
+            from src.world import scenery as _scenery
+            me = _scenery.grass_hide(self, me)   # (in tall grass: your legs hidden, 12-14)
         finally:
             self.facing = _keep
         lead = self.follower()
@@ -372,6 +374,7 @@ class RouteLive:
                 _tall = follower_height(types.SimpleNamespace(id=149), _ci, LIVE_SPRITE)
             put(_ci, ax + (bx - ax) * k, ay + (by - ay) * k, tall=_tall)
         put(me, mfx, mfy, hop)
+        __import__("src.world.scenery", fromlist=["live_sprites"]).live_sprites(self, sprites, h, sc, cam)   # (leaves flying up from the grass, 12-14)
         screen.fill((0, 0, 0), view)
         sc.props = [(_boss_prop, (_boss[0] + 0.5, h(*_boss), sc.wz(*_boss) + 0.5), False)] if _boss_prop is not None else []
         sc.props += self._dl_props(sc, h)   # (a state's own models: Hyperspace's rift pieces)
