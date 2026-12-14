@@ -88,6 +88,8 @@ class AreaTransitionState(GameState):
         super().__init__(game)
         self.next_area_key = next_area_key
         self.timer = 75
+        from src.world import roamers as _roamers   # (Raikou and Entei move on as you arrive: Fly scatters them - HGSS, 12-13)
+        _roamers.on_arrive(game.story_manager, next_area_key, flew=getattr(game, "fly_landing", None) == next_area_key)
         self.scene = ride_scene(game, ride) if ride and ride is not True else None   # (a ride scene: the blimp, the cable car...)
         self.ride = _ride_pictures() if ride is True else None  # (Orre's motorbike: across the desert on the way, as the fan game does)
         self.ride_t = 0

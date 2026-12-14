@@ -3772,6 +3772,15 @@ class WildBattleState(TrainerBattleState):
                         f"It's waiting to step in when {name} is done."]
 
     def opponent_attack(self):
+        from src.world import roamers as _roamers   # (a roaming legend runs on its turn unless held - HGSS, 12-13)
+        fled = _roamers.flees(self)
+        if fled:
+            self.turn_actions.clear()
+            self.phase = "MESSAGE"
+            self.dialogue_box.reset(fled)
+            self.dialogue_box.callback = self.on_flee_complete
+            self.dialogue_box.set_visibility(True)
+            return
         if self.player_hp > 0 and self.opponent_hp > 0 and not self._status_stops_silently():
             lines = self._try_sos_call()
             if lines:

@@ -2275,6 +2275,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                     got = _hordes.one(self.game, self.area_key, self.area_data, rng)
                     if got is not None:
                         return got
+            from src.world import roamers as _roamers   # (a roaming legend on its route: Raikou, Entei - HGSS, 12-13)
+            got = _roamers.roll(self.game, self.area_key, rng)
+            if got is not None:
+                return got
             if self.area_data.get("beast_hunt") or self.area_data.get("warp_visitor") or story.story_flags.get("al_scan_visitor"):   # (Alola's Ultra Beasts at Looker's
                 #  spots while the mission is on; the Ultra Warp Ride's one visitor where you landed - 14c)
                 from src.world import beast_hunt as _bh
@@ -2428,6 +2432,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         home = self.__dict__.pop("_ow_home", None)
         if mover is not None:
             if kind == "wild":
+                from src.world import roamers as _roamers   # (a roamer keeps its HP and status, or is put away; it runs off)
+                _roamers.after_battle(self.game, mover.payload)
                 if getattr(mover.payload, "snack_visitor", None):   # (the snack tray's visitor: gone - Orre batch 8d)
                     from src.world import poke_snacks as _snacks
                     _snacks.visitor_gone(self.game, mover.payload.snack_visitor)
@@ -3474,7 +3480,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         self.rounds_completed += 1
         from src.world import walk_partners, hordes
         wp = walk_partners.active(self.game.story_manager, self.area_key)
-        if not wp and hordes.roll(self.game, self.area_data):   # (a horde: five at once, ORAS; the area's horde pool and rate)
+        _roamer = getattr(mover.payload, "roamer", None) is not None   # (a roaming legend: always one on one)
+        if _roamer:
+            wp = None
+        if not wp and not _roamer and hordes.roll(self.game, self.area_data):   # (a horde: five at once, ORAS; the area's horde pool and rate)
             horde = hordes.make(self.game, self.area_key, self.area_data)
             if horde:
                 from src.states.battle_horde import HordeBattleState
@@ -3495,7 +3504,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 pygame.event.clear()
                 self.game.change_state(battle)
                 return
-        if (mover.x, mover.y) in self._dark_tiles() and random.random() < float(self.area_data.get("dark_double_rate", self.DARK_DOUBLE)):
+        if not _roamer and (mover.x, mover.y) in self._dark_tiles() and random.random() < float(self.area_data.get("dark_double_rate", self.DARK_DOUBLE)):
             # (dark grass: now and then two wild Pokemon at once, a wild double battle - Gen 5; Unova 11-24. A ball can be
             #  thrown only once one of them is down, as in the games: battle_wild_double.py)
             other = self._make_wild(random.Random(), (mover.x, mover.y))

@@ -95528,6 +95528,224 @@
      "Ace Trainer Piper",
      "Twins Clea & Gil"
     ],
+    "scenes": [
+     {
+      "trigger": {
+       "zone": [
+        19,
+        38,
+        29,
+        40
+       ]
+      },
+      "condition": [
+       "beat_johto_champion",
+       "not:johto_den_double_done"
+      ],
+      "flag": "johto_den_double_seen",
+      "cast": [
+       {
+        "sheet": "@rival",
+        "from": [
+         21,
+         40
+        ],
+        "to": "player",
+        "stay": true,
+        "lines": [
+         "{rival_name}: ...What? Yeah, I'm training here. Go on, laugh.",
+         "{rival_name}: But it has to be done. My Pokemon and I are going to get stronger."
+        ]
+       },
+       {
+        "sheet": "hg_wataru.png",
+        "from": [
+         24,
+         34
+        ],
+        "to": [
+         24,
+         38
+        ],
+        "stay": true,
+        "lines": [
+         "Lance: Hello, {player_name}. And you... we met at the Team Rocket hideout.",
+         "{rival_name}: You! Where have you been? I'm challenging you, right now!",
+         "Lance: Easy. I was in a hurry that day. But I always welcome a challenge.",
+         "Lance: How about a double battle? Clair, you're with me!"
+        ]
+       },
+       {
+        "sheet": "hg_gsleader8.png",
+        "from": [
+         28,
+         40
+        ],
+        "to": [
+         25,
+         39
+        ],
+        "stay": true,
+        "lines": [
+         "Clair: Very well, cousin.",
+         "{rival_name}: Hmph. Can't beat me one on one, can you?",
+         "Lance: {player_name}, you team up with {rival_name}. Let's see what you two can do!"
+        ],
+        "event": {
+         "lines": [],
+         "flag": "johto_den_double_done",
+         "battle": {
+          "name": "Champion Lance",
+          "class": "CHAMPION",
+          "sprite": "ss_lance.png",
+          "team": [
+           130,
+           6,
+           149
+          ],
+          "levels": [
+           68,
+           68,
+           75
+          ],
+          "movesets": {
+           "130": [
+            "THUNDER-WAVE",
+            "ICE-FANG",
+            "WATERFALL",
+            "DRAGON-DANCE"
+           ],
+           "6": [
+            "FLAMETHROWER",
+            "AIR-SLASH",
+            "DRAGON-CLAW",
+            "HYPER-BEAM"
+           ],
+           "149": [
+            "FIRE-PUNCH",
+            "SAFEGUARD",
+            "DRACO-METEOR",
+            "HYPER-BEAM"
+           ]
+          },
+          "is_boss_battle": true,
+          "rewards": {
+           "balls": 10
+          },
+          "battle_options": {
+           "double": true,
+           "partner": {
+            "name": "{rival_name}",
+            "class": "RIVAL",
+            "sprite": "silver.png",
+            "team_choice": {
+             "152": [
+              157,
+              169,
+              94
+             ],
+             "155": [
+              160,
+              169,
+              94
+             ],
+             "158": [
+              154,
+              169,
+              94
+             ]
+            },
+            "team": [
+             154,
+             169,
+             94
+            ],
+            "levels": [
+             60,
+             58,
+             56
+            ],
+            "movesets": {
+             "154": [
+              "PETAL-DANCE",
+              "BODY-SLAM",
+              "LIGHT-SCREEN",
+              "SYNTHESIS"
+             ],
+             "157": [
+              "ROLLOUT",
+              "FLAMETHROWER",
+              "WILL-O-WISP",
+              "SWIFT"
+             ],
+             "160": [
+              "CRUNCH",
+              "AQUA-TAIL",
+              "SLASH",
+              "ICE-FANG"
+             ],
+             "169": [
+              "TOXIC",
+              "BITE",
+              "CONFUSE-RAY",
+              "AIR-CUTTER"
+             ],
+             "94": [
+              "DARK-PULSE",
+              "SLUDGE-BOMB",
+              "SHADOW-BALL",
+              "CONFUSE-RAY"
+             ]
+            }
+           },
+           "second_trainer": {
+            "name": "Clair",
+            "class": "GYM_LEADER",
+            "sprite": "clair.png",
+            "team": [
+             148,
+             230,
+             149
+            ],
+            "levels": [
+             52,
+             56,
+             60
+            ],
+            "movesets": {
+             "148": [
+              "THUNDER-WAVE",
+              "DRAGON-RUSH",
+              "THUNDERBOLT",
+              "FLAMETHROWER"
+             ],
+             "230": [
+              "YAWN",
+              "HYDRO-PUMP",
+              "ICE-BEAM",
+              "DRAGON-BREATH"
+             ],
+             "149": [
+              "THUNDER",
+              "PROTECT",
+              "DRAGON-BREATH",
+              "HYPER-BEAM"
+             ]
+            }
+           }
+          },
+          "dialogue": {
+           "player_won": [
+            "Lance: Just as I thought. You two make a real team.",
+            "Lance: Going it alone is one way to the top... but it isn't the only way."
+           ]
+          }
+         }
+        }
+       }
+      ]
+     }
+    ],
     "signs": [
      [
       "Dragon Shrine",
@@ -95564,12 +95782,15 @@
      {
       "text": "{rival_name}",
       "action": "EVENT",
-      "condition": {
-       "any": [
-        "weekday:tue",
-        "weekday:thu"
-       ]
-      },
+      "condition": [
+       "johto_den_double_done",
+       {
+        "any": [
+         "weekday:tue",
+         "weekday:thu"
+        ]
+       }
+      ],
       "event": {
        "lines": [
         "{rival_name}: ...What? Yeah, I'm training my Pokemon here. Go ahead and laugh.",
