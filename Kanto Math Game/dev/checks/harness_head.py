@@ -1,5 +1,18 @@
 import os, sys
 S = sys.argv[1]
+import atexit as _atexit_mem
+def _peak_mem_note():   # (Checks 12-14: the suite's peak memory, for run.sh / run_par.sh's "MB" and out/timings.tsv - so the
+    try:                #  heavy ones can be found and trimmed; Windows' peak working set, else the peak resident size)
+        import psutil
+        _mi = psutil.Process().memory_info()
+        _mb = getattr(_mi, "peak_wset", 0) // 2**20
+        if not _mb:
+            import resource
+            _mb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024
+        print(f"(peak memory: {_mb} MB)", flush=True)
+    except Exception:
+        pass
+_atexit_mem.register(_peak_mem_note)
 os.environ["SDL_VIDEODRIVER"] = "dummy"; os.environ["SDL_AUDIODRIVER"] = "dummy"
 sys.path.insert(0, os.getcwd())
 import pygame
