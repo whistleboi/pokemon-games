@@ -657,6 +657,22 @@
       }
     },
     "ORRE_POKE_SPOTS": {
+      "wild_levels": {
+        "species": {
+          "27": [
+            10,
+            23
+          ],
+          "207": [
+            10,
+            20
+          ],
+          "328": [
+            10,
+            20
+          ]
+        }
+      },
       "area_type": "wild_route",
       "route_name": "Rock Poke Spot",
       "region": "ORRE",
@@ -2545,6 +2561,22 @@
       "next_area": "PYRITE_TOWN"
     },
     "OASIS_POKE_SPOT": {
+      "wild_levels": {
+        "species": {
+          "187": [
+            10,
+            20
+          ],
+          "231": [
+            10,
+            20
+          ],
+          "283": [
+            10,
+            20
+          ]
+        }
+      },
       "area_type": "wild_route",
       "route_name": "Oasis Poke Spot",
       "region": "ORRE",
@@ -6760,6 +6792,22 @@
       }
     },
     "CAVE_POKE_SPOT": {
+      "wild_levels": {
+        "species": {
+          "41": [
+            10,
+            21
+          ],
+          "304": [
+            10,
+            21
+          ],
+          "194": [
+            10,
+            21
+          ]
+        }
+      },
       "area_type": "wild_route",
       "route_name": "Cave Poke Spot",
       "region": "ORRE",
