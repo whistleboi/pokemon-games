@@ -290,6 +290,45 @@
    612
   ]
  },
+ "133": {
+  "b2_id": 133,
+  "class": "LEADER",
+  "levels": [
+   41,
+   41,
+   43
+  ],
+  "movesets": {
+   "611": [
+    "DRAGON-DANCE",
+    "DRAGON-RAGE",
+    "DRAGON-TAIL",
+    "ASSURANCE"
+   ],
+   "612": [
+    "DRAGON-DANCE",
+    "SLASH",
+    "DRAGON-TAIL",
+    "ASSURANCE"
+   ],
+   "621": [
+    "CHIP-AWAY",
+    "REVENGE",
+    "DRAGON-TAIL",
+    "NIGHT-SLASH"
+   ]
+  },
+  "name": "Leader Drayden",
+  "rewards": {
+   "balls": 4
+  },
+  "sprite": "leader.png",
+  "team": [
+   611,
+   621,
+   612
+  ]
+ },
  "168": {
   "b2_id": 168,
   "class": "CLERK_M",

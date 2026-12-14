@@ -2,7 +2,7 @@
 
 Once you hold the MIROR_RADAR (Miror B. drops it at the Cave Poke Spot), every Shadow Pokemon you beat without snagging it
 goes to Miror B.: it leaves its own place's Snag list and joins his team. Each day he dances at one of the three Poke
-Spots; the radar (used from the Bag) says which. Battle him there (the route option "WANDERER MIROR B.", condition
+Spots (or the Pyrite / Realgam Colosseum); the radar (used from the Bag) says which. Battle him there (the route option "WANDERER MIROR B.", condition
 "miror_b_here") and snag them back. Before the radar, a missed Shadow stays at its place, as before.
 
     has(story)                  -> the radar's in your Bag
@@ -14,8 +14,10 @@ Spots; the radar (used from the Bag) says which. Battle him there (the route opt
     radar_lines(game)           -> what the radar shows"""
 import datetime
 
-SPOTS = ("ORRE_POKE_SPOTS", "OASIS_POKE_SPOT", "CAVE_POKE_SPOT")
-SPOT_NAMES = {"ORRE_POKE_SPOTS": "the Rock Poke Spot", "OASIS_POKE_SPOT": "the Oasis Poke Spot", "CAVE_POKE_SPOT": "the Cave Poke Spot"}
+# (G4, Jordan's cards 12-13: XD's Pyrite and Realgam Colosseums too - he dances in their arenas)
+SPOTS = ("ORRE_POKE_SPOTS", "OASIS_POKE_SPOT", "CAVE_POKE_SPOT", "PYRITE_TOWN", "REALGAM_TOWER")
+SPOT_NAMES = {"ORRE_POKE_SPOTS": "the Rock Poke Spot", "OASIS_POKE_SPOT": "the Oasis Poke Spot", "CAVE_POKE_SPOT": "the Cave Poke Spot",
+              "PYRITE_TOWN": "the Pyrite Colosseum", "REALGAM_TOWER": "the Realgam Colosseum"}
 LUDICOLO = 272
 KEY = "miror_b_missed"
 

@@ -2979,6 +2979,9 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         if getattr(self, "battle_cd", None) is not None:   # (a Battle CD: your own team back before anything else - src/world/battle_cd.py)
             from src.world import battle_cd
             self._cd_said = battle_cd.after_battle(self.game, self, bool(self.player_won and not lost))
+        if getattr(self, "bingo", None) is not None:   # (a Battle Bingo panel: your team back, the panel cleared or not - src/world/battle_bingo.py)
+            from src.world import battle_bingo
+            self._cd_said = battle_bingo.after_battle(self.game, self, bool(self.player_won and not lost))
         if self.starter_battle:   # (the opening rival battle: your team is healed afterwards, won or lost: Jordan, 11-15)
             for p in self.game.story_manager.player_team:
                 if p:
@@ -3027,7 +3030,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             from src.world import hms
             hms.give_for_badges(self.game.story_manager)  # this badge's HM (Cut, Surf...)
 
-        money_reward = 0 if lost else self._calc_money_reward()
+        money_reward = 0 if lost or getattr(self, "bingo", None) is not None else self._calc_money_reward()   # (Bingo pays at the desk)
         if self.game.story_manager.inventory.get("AMULET_COIN", 0) > 0:
             money_reward *= 2
         self.game.story_manager.money += money_reward
@@ -3039,7 +3042,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         if candy > 0:
             self.game.story_manager.add_item("RARE_CANDY", candy)
 
-        if not lost and self.player_won and self.is_trainer_battle and getattr(self, "battle_cd", None) is None:
+        if not lost and self.player_won and self.is_trainer_battle and getattr(self, "battle_cd", None) is None \
+                and getattr(self, "bingo", None) is None:
             from src.world import poke_snacks   # (Orre: a beaten trainer sometimes leaves a Poke Snack - XD; batch 8d)
             if poke_snacks.trainer_reward(self.game):
                 pass
@@ -3208,7 +3212,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                 nxt()
                 return
             self._cd_said = nxt   # (said back at the desk, the way a Battle CD's result is)
-        if getattr(self, "battle_cd", None) is not None or getattr(self, "xd_colo", None) is not None:   # (a Battle CD's result, said back in the lab)
+        if getattr(self, "battle_cd", None) is not None or getattr(self, "xd_colo", None) is not None \
+                or getattr(self, "bingo", None) is not None:   # (a Battle CD's result, said back in the lab; a Bingo panel's at the desk)
             said = getattr(self, "_cd_said", None)
             if said and next_state is not None:   # (R6 11-24: Feats reached in this battle are said after the result, here - else the
                 said = list(said) + self.game.story_manager.catch_milestones()   #  town's return pop-up replaced the result's lines)
