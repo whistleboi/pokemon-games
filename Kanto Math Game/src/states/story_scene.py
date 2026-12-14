@@ -146,7 +146,21 @@ class FlashbackState(GameState):
 
     def _pic(self, k, h):
         if (k, h) not in self._pics:
-            self._pics[(k, h)] = _front(self.game, self.cast[k][6:] if self.cast[k].startswith("sheet:") else self.cast[k], h)
+            c = self.cast[k]
+            if c.startswith("mon:"):   # (a Pokemon: its following sheet, facing you - src/states/overworld/soaring3d.py)
+                from src.states.overworld.soaring3d import follower
+                try:
+                    self._pics[(k, h)] = follower(self.game, int(c[4:]), int(h * 0.7))
+                except Exception:
+                    self._pics[(k, h)] = None
+            elif c.startswith("icon:"):   # (a Pokemon by its party icon, where its following sheet is missing or wrong)
+                from src.minigames.base import icon
+                try:
+                    self._pics[(k, h)] = icon(self.game, int(c[5:]), int(h * 0.6))
+                except Exception:
+                    self._pics[(k, h)] = None
+            else:
+                self._pics[(k, h)] = _front(self.game, c[6:] if c.startswith("sheet:") else c, h)
         return self._pics[(k, h)]
 
     def _backdrop(self, screen):

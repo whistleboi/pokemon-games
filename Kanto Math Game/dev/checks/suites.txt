@@ -173,6 +173,7 @@ sinnoh_live3d          sinnoh   live3d
 sinnoh_played          sinnoh   story
 sinnoh_playthrough     sinnoh   long,playthrough
 sinnoh_folk            sinnoh   maps
+sinnoh_g5              sinnoh   maps,world
 sinnoh_start           sinnoh   story,start
 
 # unova
