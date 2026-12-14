@@ -161,6 +161,12 @@ _jp._NOW = None
 _phones = {t["name"] for a in _area.values() for t in (a.get("trainer_pool") or []) if isinstance(t, dict) and t.get("phone")}
 check(len(_phones) >= 26 and {"Bird Keeper Vance", "Hiker Parry", "Picnicker Erin", "Fisherman Wilton", "Pokefan Beverly"} <= _phones,
       f"Phone: SoulSilver's phone trainers all have rematch teams ({len(_phones)})")
+_four = {t["name"]: t["phone"] for a in _area.values() for t in (a.get("trainer_pool") or []) if isinstance(t, dict) and t.get("phone")
+         and t["name"] in ("Youngster Ian", "Firebreather Walt", "Lass Krise", "Gentleman Alfred")}
+check(len(_four) == 4 and _four["Firebreather Walt"]["tiers"][2]["team"] == [240, 126, 467] and _four["Gentleman Alfred"]["tiers"][2]["levels"] == [58]
+      and _four["Lass Krise"]["tiers"][2]["team"] == [45, 105] and _four["Youngster Ian"]["tiers"][0].get("gift") == {"CHERI_BERRY": 1}
+      and all(_jp.SCHEDULE.get(k, (None,))[0] for k in _four),
+      f"...the last four too (12-14): Ian, Walt (Magmortar at last), Krise, Alfred - SoulSilver's teams and call days, Ian's Berries ({sorted(_four)})")
 vance_i, vance = next((i, t) for i, t in enumerate(_area["JOHTO_ROUTE_44"]["trainer_pool"]) if t["name"] == "Bird Keeper Vance")
 check(vance["phone"]["tiers"][1].get("gift") == {"CARBOS": 1}, "...Vance's second rematch has his Carbos")
 phone.register_after_win(g, "JOHTO_ROUTE_44", vance)

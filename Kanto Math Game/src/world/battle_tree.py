@@ -235,6 +235,10 @@ def start(state, fac, picked=False):
         return _say_then(state, problem, lambda: None)
     if fac in MULTI and partner_info(game) is None:
         return _say_then(state, ["Please pick a partner first!"], lambda: None)
+    if frontier.RULE_OF.get(fac) == "factory" and not picked == "factory":   # (rentals: chosen, or one swapped - frontier_rules.py;
+        from src.world import frontier_rules                                   #  Slateport's Battle Tent)
+        if frontier_rules.counter(state, game, fac, lambda: start(state, fac, picked="factory")):
+            return
     frontier.heal(game)
     if fac in MULTI:
         info, intro = next_multi(game, fac), intro_multi(game, fac)
