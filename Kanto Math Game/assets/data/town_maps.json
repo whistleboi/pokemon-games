@@ -1652182,46 +1652182,46 @@
      "cccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccc.............ccccccccccccccccccccccccccccccccccccccccc",
-     "cccccc..................ccccccccccccccccccccccccccccccccccccccccc",
-     "ccccc...ccc.............ccccccccccccccccccccccccccccccccccccccccc",
-     "cccc...cccccccccccccc%ccccccccccccccccccccccccccccccccccccccccccc",
-     "cccc.ccccc%%%%%%%%%%%%%%ccccccccccccccccccccccccccccccccccccccccc",
-     "ccc..ccccc%%%%%%%%%....%ccccccccccccccccccccccccccccccccccccccccc",
-     "ccc..cccc%%%%%%%%...%%%%ccccccccccccccccccccccccccccccccccccccccc",
-     "ccc.ccccc%%%%%%%%..%%%%%.%ccccccccccccccccccccccccccccccccccccccc",
-     "ccc.ccccc%%%%......c%c%%.%ccccccccccccccccccccccccccccccccccccccc",
-     "cc..ccccc%%%%N.c%..%%%%%.%ccccccccccccccccccccccccccccccccccccccc",
-     "cc..ccccc%%%%..c%..%%%%..%ccccccccccccccccccccccccccccccccccccccc",
-     "cc..ccccc%%%%..%%........%ccccccccccccccccccccccccccccccccccccccc",
-     "cc.cccccc%%......%......%%ccccccccccccccccccccccccccccccccccccccc",
-     "cc.cccccc%........%....%%%ccccccccccccccccccccccccccccccccccccccc",
-     "c..cccccc%.%%%%%..%%%%%%%%ccccccccccccccccccccc%%%%%%%%%%%%%cc%cc",
-     "c..cccccc%.%%%.%..%ccccccccccccccccccccccccccccc%%%%%%%%%%%%%%%cc",
-     "c..cccccc%.%%c.%..%cc..N.......%%%%%.............%%%%%%%%%c%%%%cc",
-     "c..cccccc%.%c..c..%..............................%%%cccNc%%c%%%cc",
-     "c..cccccc%%%%%%%..ccc..........%%%%%.............%%%c....%%%%%%cc",
-     "c.ccccccc%%%.....%ccc...cccccccccccccccccccccccc.%%%%%.%%%%%%%%cc",
-     "c.ccccccc%%%%%%%%%%%%%%%ccccccccccccccccccccccc%..%%%%.%%%c.cc%cc",
-     "c.ccccccc...%%%%%%%%c%%%ccccccccccccccccccccccc%%..%c..%%%%%..%cc",
-     "c.ccccccc...ccccccccccccccccccccccccccccccccccc%%......%%%%%c.%cc",
-     "c.ccccccc...cccccccccccccccccccccccccccccccccc%%%%%%%%%%......%cc",
-     "c..cccccc...cccccccccccccccccccccccccccccccccc%%%%%%%c%..%%%%%%cc",
-     "c..cccccc...cc%%%%%%%%%ccccccccccccccccccccccccc%%%%%c%..%%%%%%cc",
-     "c..cccccc...cc%%%%%%...............%%%%%.......N%%%%%c%..%%%%%%cc",
-     "c..cccccc...cc%%%%...%..........................%%%%%c%%..%%cc%cc",
-     "cc.cccccc...cc%%%%..%%.N...........%%%%%........%%%%%c%%%....c%cc",
-     "cc.cccccc...cc%%%%.%%%ccccccccccccccccccccccccc%%%%%c%%%%%c..c%cc",
-     "cc..cccccc%ccc%%%%.%%%ccccccccccccccccccccccccc%%%%%%%%%%%%%%%%cc",
-     "cc..ccccc%%%%c%%%%..%%ccccccccccccccccccccccccccccccccccccccccccc",
-     "cc..ccccc%%%%%%%%%.......cccccccccccccccccccccccccccccccccccccccc",
-     "ccc.ccccc%%%......%%%%c..cccccccccccccccccccccccccccccccccccccccc",
-     "ccc.ccccc%%..%%%..%%%%c..cccccccccccccccccccccccccccccccccccccccc",
-     "ccc..cccc%%.%%%%%.%%%%c..cccccccccccccccccccccccccccccccccccccccc",
-     "ccc..cccc%%.%%%%%.%%%%cN.cccccccccccccccccccccccccccccccccccccccc",
-     "cccc..ccc%c.%%%%%.%%%%...cccccccccccccccccccccccccccccccccccccccc",
-     "cccc...cc%%.%%%%%.%%%%ccccccccccccccccccccccccccccccccccccccccccc",
-     "ccccc.....%%%%%cc.cc%%ccccccccccccccccccccccccccccccccccccccccccc",
-     "ccccccccc.........N.%%.cccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc...............ccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccc.............ccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccc%ccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccc%%%%%%%%%%%%%%ccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccc%%%%%%%%%%%.%%ccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc%%%%%%%%%%%%%%%ccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc%%%%%%%%%%%%%%%%%ccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc%%%%....%.c%c%%.%ccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc%%%%N.c%%%%%%%%%%ccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc%%%%..c%%%%%%%%%%ccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc%%%%%%%%%%%%%.%%%ccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc%%%%%%%%%%%%%%%%%ccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc%%%.%%%%%%%%%%%%%ccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc%%%%%%%%%%%%%%%%%ccccccccccccccccccccc%%%%%%%%%%%%%cc%cc",
+     "ccccccccc%%%%%.%%%%ccccccccccccccccccccccccccccc%%%%%%%%%%%%%%%cc",
+     "ccccccccc%.%%c.%%%%cc..N..c%%%%%%%%%%%%%c........%%%%%%%%%c%%%%cc",
+     "ccccccccc%c%c..c.%%.......c%%%%%%%%%%%%%c........%%%cccNc%%c%%%cc",
+     "ccccccccc%%%%%%%%%ccc.....c%%%%%%%%%%%%%c........%%%c....%%%%%%cc",
+     "ccccccccc%%%c.%%%%ccc...cccccccccccccccccccccccc%%%%%%%%%%%%%%%cc",
+     "ccccccccc%%%%%%%%%%%%%%%ccccccccccccccccccccccc%%%%%%%%%%%c.cc%cc",
+     "ccccccccc...%%%%%%%%c%%%ccccccccccccccccccccccc%%%%%c%%%%%%%..%cc",
+     "ccccccccc...ccccccccccccccccccccccccccccccccccc%%%%%%%%%%%%%c.%cc",
+     "ccccccccc...cccccccccccccccccccccccccccccccccc%%%%%%%%%%%%%%..%cc",
+     "ccccccccc...cccccccccccccccccccccccccccccccccc%%%%%%%c%%%%%%%%%cc",
+     "ccccccccc...cc%%%%%%%%%ccccccccccccccccccccccccc%%%%%c%%%%%%%%%cc",
+     "ccccccccc...cc%%%%%%%%........c%%%%%%%%%%%%%c..N%%%%%c%%%%%%%%%cc",
+     "ccccccccc...cc%%%%%%%%........c%%%%%%%%%%%%%c...%%%%%c%%%%%%cc%cc",
+     "ccccccccc...cc%%%%%%%%.N......c%%%%%%%%%%%%%c...%%%%%c%%%%%..c%cc",
+     "ccccccccc...cc%%%%%%%%ccccccccccccccccccccccccc%%%%%c%%%%%c..c%cc",
+     "cccccccccc%ccc%%%%%%%%ccccccccccccccccccccccccc%%%%%%%%%%%%%%%%cc",
+     "ccccccccc%%%%c%%%%%%%%ccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc%%%%%%%%%%%%%...cccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc%%%%%%%%%%%%%c..cccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc%%%%%%%%%%%%%c..cccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc%%%%%%%%%%%%%c..cccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc%%%%%%%%%%%%%cN.cccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc%c.%%%%%%%%%%...cccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc%%c%%%%%%%%%%ccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc%%%%%%cc.cc%%ccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc%%%%%%...N.%%.cccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccc%%%%%%.....%%%cccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccvvvcccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -1656951,7 +1656951,324 @@
      }
     ],
     "slide_ice": true,
-    "title": "Icirrus Gym"
+    "title": "Icirrus Gym",
+    "barred": [
+     {
+      "tiles": [
+       [
+        18,
+        54
+       ],
+       [
+        18,
+        55
+       ],
+       [
+        17,
+        54
+       ]
+      ],
+      "flag": "w1_icirrus_curve_0",
+      "look": "prop:w1_114_curve0_0",
+      "lines": [
+       "A curved ice rail. The gears under the ice turn it when its switch is pressed."
+      ]
+     },
+     {
+      "tiles": [
+       [
+        18,
+        54
+       ],
+       [
+        19,
+        54
+       ],
+       [
+        18,
+        53
+       ]
+      ],
+      "when": {
+       "flag_condition": "w1_icirrus_curve_0"
+      },
+      "look": "prop:w1_114_curve0_1",
+      "lines": [
+       "A curved ice rail. The gears under the ice turn it when its switch is pressed."
+      ]
+     },
+     {
+      "tiles": [
+       [
+        55,
+        43
+       ],
+       [
+        55,
+        44
+       ],
+       [
+        56,
+        43
+       ]
+      ],
+      "flag": "w1_icirrus_curve_1",
+      "look": "prop:w1_114_curve1_0",
+      "lines": [
+       "A curved ice rail. The gears under the ice turn it when its switch is pressed."
+      ]
+     },
+     {
+      "tiles": [
+       [
+        55,
+        43
+       ],
+       [
+        55,
+        42
+       ],
+       [
+        54,
+        43
+       ]
+      ],
+      "when": {
+       "flag_condition": "w1_icirrus_curve_1"
+      },
+      "look": "prop:w1_114_curve1_1",
+      "lines": [
+       "A curved ice rail. The gears under the ice turn it when its switch is pressed."
+      ]
+     },
+     {
+      "tiles": [
+       [
+        17,
+        33
+       ],
+       [
+        16,
+        33
+       ],
+       [
+        17,
+        34
+       ]
+      ],
+      "flag": "w1_icirrus_curve_2",
+      "look": "prop:w1_114_curve2_0",
+      "lines": [
+       "A curved ice rail. The gears under the ice turn it when its switch is pressed."
+      ]
+     },
+     {
+      "tiles": [
+       [
+        17,
+        33
+       ],
+       [
+        17,
+        32
+       ],
+       [
+        18,
+        33
+       ]
+      ],
+      "when": {
+       "flag_condition": "w1_icirrus_curve_2"
+      },
+      "look": "prop:w1_114_curve2_1",
+      "lines": [
+       "A curved ice rail. The gears under the ice turn it when its switch is pressed."
+      ]
+     }
+    ],
+    "slide_turns": [
+     {
+      "at": [
+       17,
+       55
+      ],
+      "fling": {
+       "u": [
+        11,
+        58,
+        "l"
+       ]
+      },
+      "when": {
+       "flag_condition": "not w1_icirrus_curve_0"
+      }
+     },
+     {
+      "at": [
+       19,
+       53
+      ],
+      "fling": {
+       "l": [
+        22,
+        47,
+        "u"
+       ]
+      },
+      "when": {
+       "flag_condition": "w1_icirrus_curve_0"
+      }
+     },
+     {
+      "at": [
+       56,
+       44
+      ],
+      "fling": {
+       "l": [
+        59,
+        49,
+        "d"
+       ]
+      },
+      "when": {
+       "flag_condition": "not w1_icirrus_curve_1"
+      }
+     },
+     {
+      "at": [
+       54,
+       42
+      ],
+      "fling": {
+       "d": [
+        48,
+        39,
+        "l"
+       ]
+      },
+      "when": {
+       "flag_condition": "w1_icirrus_curve_1"
+      }
+     },
+     {
+      "at": [
+       16,
+       34
+      ],
+      "fling": {
+       "u": [
+        10,
+        37,
+        "l"
+       ],
+       "r": [
+        13,
+        40,
+        "d"
+       ]
+      },
+      "when": {
+       "flag_condition": "not w1_icirrus_curve_2"
+      }
+     },
+     {
+      "at": [
+       18,
+       32
+      ],
+      "fling": {
+       "l": [
+        21,
+        26,
+        "u"
+       ],
+       "d": [
+        24,
+        29,
+        "r"
+       ]
+      },
+      "when": {
+       "flag_condition": "w1_icirrus_curve_2"
+      }
+     }
+    ],
+    "flips": {
+     "23,53": {
+      "flag": "w1_icirrus_curve_0",
+      "lines": [
+       "Click! The gears turned the ice rail round!"
+      ]
+     },
+     "59,41": {
+      "flag": "w1_icirrus_curve_1",
+      "lines": [
+       "Click! The gears turned the ice rail round!"
+      ]
+     },
+     "15,29": {
+      "flag": "w1_icirrus_curve_2",
+      "lines": [
+       "Click! The gears turned the ice rail round!"
+      ]
+     }
+    },
+    "leaps": {
+     "9,22,l": [
+      9,
+      61,
+      "r"
+     ],
+     "25,37,r": [
+      42,
+      37
+     ],
+     "41,37,l": [
+      24,
+      37
+     ],
+     "25,38,r": [
+      42,
+      38
+     ],
+     "41,38,l": [
+      24,
+      38
+     ],
+     "25,39,r": [
+      42,
+      39
+     ],
+     "41,39,l": [
+      24,
+      39
+     ],
+     "29,47,r": [
+      46,
+      47
+     ],
+     "45,47,l": [
+      28,
+      47
+     ],
+     "29,48,r": [
+      46,
+      48
+     ],
+     "45,48,l": [
+      28,
+      48
+     ],
+     "29,49,r": [
+      46,
+      49
+     ],
+     "45,49,l": [
+      28,
+      49
+     ]
+    }
    },
    "center": {
     "theme": "room",
@@ -1663535,46 +1663852,46 @@
         "cccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccc",
         "cccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccc",
         "ccccccccccc.............ccccccccccccccccccccccccccccccccccccccccc",
-        "cccccc..................ccccccccccccccccccccccccccccccccccccccccc",
-        "ccccc...ccc.............ccccccccccccccccccccccccccccccccccccccccc",
-        "cccc...cccccccccccccc%ccccccccccccccccccccccccccccccccccccccccccc",
-        "cccc.ccccc%%%%%%%%%%%%%%ccccccccccccccccccccccccccccccccccccccccc",
-        "ccc..ccccc%%%%%%%%%....%ccccccccccccccccccccccccccccccccccccccccc",
-        "ccc..cccc%%%%%%%%...%%%%ccccccccccccccccccccccccccccccccccccccccc",
-        "ccc.ccccc%%%%%%%%..%%%%%.%ccccccccccccccccccccccccccccccccccccccc",
-        "ccc.ccccc%%%%......c%c%%.%ccccccccccccccccccccccccccccccccccccccc",
-        "cc..ccccc%%%%N.c%..%%%%%.%ccccccccccccccccccccccccccccccccccccccc",
-        "cc..ccccc%%%%..c%..%%%%..%ccccccccccccccccccccccccccccccccccccccc",
-        "cc..ccccc%%%%..%%........%ccccccccccccccccccccccccccccccccccccccc",
-        "cc.cccccc%%......%......%%ccccccccccccccccccccccccccccccccccccccc",
-        "cc.cccccc%........%....%%%ccccccccccccccccccccccccccccccccccccccc",
-        "c..cccccc%.%%%%%..%%%%%%%%ccccccccccccccccccccc%%%%%%%%%%%%%cc%cc",
-        "c..cccccc%.%%%.%..%ccccccccccccccccccccccccccccc%%%%%%%%%%%%%%%cc",
-        "c..cccccc%.%%c.%..%cc..N.......%%%%%.............%%%%%%%%%c%%%%cc",
-        "c..cccccc%.%c..c..%..............................%%%cccNc%%c%%%cc",
-        "c..cccccc%%%%%%%..ccc..........%%%%%.............%%%c....%%%%%%cc",
-        "c.ccccccc%%%.....%ccc...cccccccccccccccccccccccc.%%%%%.%%%%%%%%cc",
-        "c.ccccccc%%%%%%%%%%%%%%%ccccccccccccccccccccccc%..%%%%.%%%c.cc%cc",
-        "c.ccccccc...%%%%%%%%c%%%ccccccccccccccccccccccc%%..%c..%%%%%..%cc",
-        "c.ccccccc...ccccccccccccccccccccccccccccccccccc%%......%%%%%c.%cc",
-        "c.ccccccc...cccccccccccccccccccccccccccccccccc%%%%%%%%%%......%cc",
-        "c..cccccc...cccccccccccccccccccccccccccccccccc%%%%%%%c%..%%%%%%cc",
-        "c..cccccc...cc%%%%%%%%%ccccccccccccccccccccccccc%%%%%c%..%%%%%%cc",
-        "c..cccccc...cc%%%%%%...............%%%%%.......N%%%%%c%..%%%%%%cc",
-        "c..cccccc...cc%%%%...%..........................%%%%%c%%..%%cc%cc",
-        "cc.cccccc...cc%%%%..%%.N...........%%%%%........%%%%%c%%%....c%cc",
-        "cc.cccccc...cc%%%%.%%%ccccccccccccccccccccccccc%%%%%c%%%%%c..c%cc",
-        "cc..cccccc%ccc%%%%.%%%ccccccccccccccccccccccccc%%%%%%%%%%%%%%%%cc",
-        "cc..ccccc%%%%c%%%%..%%ccccccccccccccccccccccccccccccccccccccccccc",
-        "cc..ccccc%%%%%%%%%.......cccccccccccccccccccccccccccccccccccccccc",
-        "ccc.ccccc%%%......%%%%c..cccccccccccccccccccccccccccccccccccccccc",
-        "ccc.ccccc%%..%%%..%%%%c..cccccccccccccccccccccccccccccccccccccccc",
-        "ccc..cccc%%.%%%%%.%%%%c..cccccccccccccccccccccccccccccccccccccccc",
-        "ccc..cccc%%.%%%%%.%%%%cN.cccccccccccccccccccccccccccccccccccccccc",
-        "cccc..ccc%c.%%%%%.%%%%...cccccccccccccccccccccccccccccccccccccccc",
-        "cccc...cc%%.%%%%%.%%%%ccccccccccccccccccccccccccccccccccccccccccc",
-        "ccccc.....%%%%%cc.cc%%ccccccccccccccccccccccccccccccccccccccccccc",
-        "ccccccccc.........N.%%.cccccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc...............ccccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccccc.............ccccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccccccccccccccc%ccccccccccccccccccccccccccccccccccccccccccc",
+        "cccccccccc%%%%%%%%%%%%%%ccccccccccccccccccccccccccccccccccccccccc",
+        "cccccccccc%%%%%%%%%%%.%%ccccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc%%%%%%%%%%%%%%%ccccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc%%%%%%%%%%%%%%%%%ccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc%%%%....%.c%c%%.%ccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc%%%%N.c%%%%%%%%%%ccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc%%%%..c%%%%%%%%%%ccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc%%%%%%%%%%%%%.%%%ccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc%%%%%%%%%%%%%%%%%ccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc%%%.%%%%%%%%%%%%%ccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc%%%%%%%%%%%%%%%%%ccccccccccccccccccccc%%%%%%%%%%%%%cc%cc",
+        "ccccccccc%%%%%.%%%%ccccccccccccccccccccccccccccc%%%%%%%%%%%%%%%cc",
+        "ccccccccc%.%%c.%%%%cc..N..c%%%%%%%%%%%%%c........%%%%%%%%%c%%%%cc",
+        "ccccccccc%c%c..c.%%.......c%%%%%%%%%%%%%c........%%%cccNc%%c%%%cc",
+        "ccccccccc%%%%%%%%%ccc.....c%%%%%%%%%%%%%c........%%%c....%%%%%%cc",
+        "ccccccccc%%%c.%%%%ccc...cccccccccccccccccccccccc%%%%%%%%%%%%%%%cc",
+        "ccccccccc%%%%%%%%%%%%%%%ccccccccccccccccccccccc%%%%%%%%%%%c.cc%cc",
+        "ccccccccc...%%%%%%%%c%%%ccccccccccccccccccccccc%%%%%c%%%%%%%..%cc",
+        "ccccccccc...ccccccccccccccccccccccccccccccccccc%%%%%%%%%%%%%c.%cc",
+        "ccccccccc...cccccccccccccccccccccccccccccccccc%%%%%%%%%%%%%%..%cc",
+        "ccccccccc...cccccccccccccccccccccccccccccccccc%%%%%%%c%%%%%%%%%cc",
+        "ccccccccc...cc%%%%%%%%%ccccccccccccccccccccccccc%%%%%c%%%%%%%%%cc",
+        "ccccccccc...cc%%%%%%%%........c%%%%%%%%%%%%%c..N%%%%%c%%%%%%%%%cc",
+        "ccccccccc...cc%%%%%%%%........c%%%%%%%%%%%%%c...%%%%%c%%%%%%cc%cc",
+        "ccccccccc...cc%%%%%%%%.N......c%%%%%%%%%%%%%c...%%%%%c%%%%%..c%cc",
+        "ccccccccc...cc%%%%%%%%ccccccccccccccccccccccccc%%%%%c%%%%%c..c%cc",
+        "cccccccccc%ccc%%%%%%%%ccccccccccccccccccccccccc%%%%%%%%%%%%%%%%cc",
+        "ccccccccc%%%%c%%%%%%%%ccccccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc%%%%%%%%%%%%%...cccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc%%%%%%%%%%%%%c..cccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc%%%%%%%%%%%%%c..cccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc%%%%%%%%%%%%%c..cccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc%%%%%%%%%%%%%cN.cccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc%c.%%%%%%%%%%...cccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc%%c%%%%%%%%%%ccccccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc%%%%%%cc.cc%%ccccccccccccccccccccccccccccccccccccccccccc",
+        "ccccccccc%%%%%%...N.%%.cccccccccccccccccccccccccccccccccccccccccc",
         "ccccccccc%%%%%%.....%%%cccccccccccccccccccccccccccccccccccccccccc",
         "ccccccccccccccccvvvcccccccccccccccccccccccccccccccccccccccccccccc",
         "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -1668304,7 +1668621,324 @@
         }
        ],
        "slide_ice": true,
-       "title": "Icirrus Gym"
+       "title": "Icirrus Gym",
+       "barred": [
+        {
+         "tiles": [
+          [
+           18,
+           54
+          ],
+          [
+           18,
+           55
+          ],
+          [
+           17,
+           54
+          ]
+         ],
+         "flag": "w1_icirrus_curve_0",
+         "look": "prop:w1_114_curve0_0",
+         "lines": [
+          "A curved ice rail. The gears under the ice turn it when its switch is pressed."
+         ]
+        },
+        {
+         "tiles": [
+          [
+           18,
+           54
+          ],
+          [
+           19,
+           54
+          ],
+          [
+           18,
+           53
+          ]
+         ],
+         "when": {
+          "flag_condition": "w1_icirrus_curve_0"
+         },
+         "look": "prop:w1_114_curve0_1",
+         "lines": [
+          "A curved ice rail. The gears under the ice turn it when its switch is pressed."
+         ]
+        },
+        {
+         "tiles": [
+          [
+           55,
+           43
+          ],
+          [
+           55,
+           44
+          ],
+          [
+           56,
+           43
+          ]
+         ],
+         "flag": "w1_icirrus_curve_1",
+         "look": "prop:w1_114_curve1_0",
+         "lines": [
+          "A curved ice rail. The gears under the ice turn it when its switch is pressed."
+         ]
+        },
+        {
+         "tiles": [
+          [
+           55,
+           43
+          ],
+          [
+           55,
+           42
+          ],
+          [
+           54,
+           43
+          ]
+         ],
+         "when": {
+          "flag_condition": "w1_icirrus_curve_1"
+         },
+         "look": "prop:w1_114_curve1_1",
+         "lines": [
+          "A curved ice rail. The gears under the ice turn it when its switch is pressed."
+         ]
+        },
+        {
+         "tiles": [
+          [
+           17,
+           33
+          ],
+          [
+           16,
+           33
+          ],
+          [
+           17,
+           34
+          ]
+         ],
+         "flag": "w1_icirrus_curve_2",
+         "look": "prop:w1_114_curve2_0",
+         "lines": [
+          "A curved ice rail. The gears under the ice turn it when its switch is pressed."
+         ]
+        },
+        {
+         "tiles": [
+          [
+           17,
+           33
+          ],
+          [
+           17,
+           32
+          ],
+          [
+           18,
+           33
+          ]
+         ],
+         "when": {
+          "flag_condition": "w1_icirrus_curve_2"
+         },
+         "look": "prop:w1_114_curve2_1",
+         "lines": [
+          "A curved ice rail. The gears under the ice turn it when its switch is pressed."
+         ]
+        }
+       ],
+       "slide_turns": [
+        {
+         "at": [
+          17,
+          55
+         ],
+         "fling": {
+          "u": [
+           11,
+           58,
+           "l"
+          ]
+         },
+         "when": {
+          "flag_condition": "not w1_icirrus_curve_0"
+         }
+        },
+        {
+         "at": [
+          19,
+          53
+         ],
+         "fling": {
+          "l": [
+           22,
+           47,
+           "u"
+          ]
+         },
+         "when": {
+          "flag_condition": "w1_icirrus_curve_0"
+         }
+        },
+        {
+         "at": [
+          56,
+          44
+         ],
+         "fling": {
+          "l": [
+           59,
+           49,
+           "d"
+          ]
+         },
+         "when": {
+          "flag_condition": "not w1_icirrus_curve_1"
+         }
+        },
+        {
+         "at": [
+          54,
+          42
+         ],
+         "fling": {
+          "d": [
+           48,
+           39,
+           "l"
+          ]
+         },
+         "when": {
+          "flag_condition": "w1_icirrus_curve_1"
+         }
+        },
+        {
+         "at": [
+          16,
+          34
+         ],
+         "fling": {
+          "u": [
+           10,
+           37,
+           "l"
+          ],
+          "r": [
+           13,
+           40,
+           "d"
+          ]
+         },
+         "when": {
+          "flag_condition": "not w1_icirrus_curve_2"
+         }
+        },
+        {
+         "at": [
+          18,
+          32
+         ],
+         "fling": {
+          "l": [
+           21,
+           26,
+           "u"
+          ],
+          "d": [
+           24,
+           29,
+           "r"
+          ]
+         },
+         "when": {
+          "flag_condition": "w1_icirrus_curve_2"
+         }
+        }
+       ],
+       "flips": {
+        "23,53": {
+         "flag": "w1_icirrus_curve_0",
+         "lines": [
+          "Click! The gears turned the ice rail round!"
+         ]
+        },
+        "59,41": {
+         "flag": "w1_icirrus_curve_1",
+         "lines": [
+          "Click! The gears turned the ice rail round!"
+         ]
+        },
+        "15,29": {
+         "flag": "w1_icirrus_curve_2",
+         "lines": [
+          "Click! The gears turned the ice rail round!"
+         ]
+        }
+       },
+       "leaps": {
+        "9,22,l": [
+         9,
+         61,
+         "r"
+        ],
+        "25,37,r": [
+         42,
+         37
+        ],
+        "41,37,l": [
+         24,
+         37
+        ],
+        "25,38,r": [
+         42,
+         38
+        ],
+        "41,38,l": [
+         24,
+         38
+        ],
+        "25,39,r": [
+         42,
+         39
+        ],
+        "41,39,l": [
+         24,
+         39
+        ],
+        "29,47,r": [
+         46,
+         47
+        ],
+        "45,47,l": [
+         28,
+         47
+        ],
+        "29,48,r": [
+         46,
+         48
+        ],
+        "45,48,l": [
+         28,
+         48
+        ],
+        "29,49,r": [
+         46,
+         49
+        ],
+        "45,49,l": [
+         28,
+         49
+        ]
+       }
       },
       "center": {
        "theme": "room",
