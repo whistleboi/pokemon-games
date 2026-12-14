@@ -115897,18 +115897,118 @@
     "flag": "hoenn_mom_sendoff",
     "cast": [
      {
+      "you_by": [],
+      "lines": [
+       "Mom: {player_name}! Wait a moment!"
+      ]
+     },
+     {
+      "emote": true,
+      "you_by": [],
+      "wait": 8
+     },
+     {
+      "face": "d",
+      "you_by": []
+     },
+     {
+      "you": [
+       [
+        10,
+        6
+       ]
+      ],
+      "wait": 60,
+      "look": [
+       11,
+       7
+      ]
+     },
+     {
+      "path": [
+       [
+        10,
+        8
+       ]
+      ],
       "sheet": "b2_mom.png",
       "from": [
        5,
        9
       ],
-      "to": "player",
-      "leave": "back",
+      "stay": true
+     },
+     {
       "lines": [
-       "Mom: {player_name}! Did you meet the Professor? And you've got a Pokémon of your own!",
+       "Mom: {player_name}! Did you meet the Professor? And you've got a Pokémon of your own!"
+      ],
+      "look": [
+       11,
+       6
+      ],
+      "wait": 8,
+      "as": 4,
+      "stay": true
+     },
+     {
+      "lines": [
        "Mom: I'm so proud of you. Just don't push yourself too hard. Come home whenever you need a rest!"
-      ]
+      ],
+      "wait": 8,
+      "as": 4,
+      "stay": true
+     },
+     {
+      "face": "d",
+      "as": 4,
+      "stay": true
+     },
+     {
+      "path": [
+       [
+        10,
+        9
+       ]
+      ],
+      "look": [
+       11,
+       8
+      ],
+      "as": 4,
+      "stay": true
+     },
+     {
+      "face": "u",
+      "as": 4,
+      "stay": true
+     },
+     {
+      "face": "l",
+      "wait": 38,
+      "look": [
+       14,
+       5
+      ],
+      "as": 4,
+      "stay": true
+     },
+     {
+      "path": [
+       [
+        5,
+        9
+       ]
+      ],
+      "as": 4,
+      "stay": true
+     },
+     {
+      "as": 4
      }
+    ],
+    "oras": [
+     6,
+     12
     ]
    }
   ],

@@ -2940,6 +2940,10 @@ class WalkTownState(TownWalkUps, CityState):
                 if _shadow is not None:
                     screen.blit(_shadow, _shadow.get_rect(center=(r.centerx, r.bottom - 3)))
                 screen.blit(img, img.get_rect(midbottom=(r.centerx, r.bottom - 2)))
+            if a["m"].emote > 0:   # (a scene's "!": ORAS's surprised people, G10)
+                emotes.append((r.centerx - 4, r.y - 34))
+        if getattr(getattr(self, "scenes", None), "you_emote", 0) > 0:   # (your own "!" in a scene)
+            emotes.append((pr.centerx - 4, pr.y - 34))
         for ex, ey in emotes:
             theme.shadow_text(screen, "!", fonts["label"], ex, ey, color=(230, 60, 50))
         if getattr(self, "_ride", None):
