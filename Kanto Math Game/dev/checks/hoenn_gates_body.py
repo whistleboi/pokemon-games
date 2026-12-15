@@ -213,8 +213,12 @@ STEPS = [
     ("league", [f"league_won_EVER_GRANDE_CITY_{i}" for i in range(1, 5)], [], 8),
     ("champion", ["beat_hoenn_champion", "beat_hoenn_elite_four", "league_won_EVER_GRANDE_CITY_5", "move_offer_hoenn"], [], 8),
     ("delta_mom", ["delta_started"], [], 8),
-    ("delta_petalburg", ["delta_courtney_petalburg", "delta_matt_petalburg"], [], 8),
-    ("delta_zinnia", ["delta_zinnia_granite"], [], 8),
+    ("delta_zinnia_lr", ["delta_zinnia_littleroot", "delta_rival_keystone"], [], 8),
+    ("delta_admin_met", ["delta_admin_petalburg_met"], [], 8),
+    ("delta_petalburg", ["delta_courtney_petalburg", "delta_matt_petalburg", "delta_steven_call_petalburg"], [], 8),
+    ("delta_devon_story", ["delta_devon_story"], [], 8),
+    ("delta_zinnia_met", ["delta_zinnia_granite_met"], [], 8),
+    ("delta_zinnia", ["delta_zinnia_granite", "got_meteorite_shard"], ["METEORITE_SHARD"], 8),
     ("delta_devon", ["h4_rustboro_city_delta_grunt_1", "h4_rustboro_city_delta_grunt_2", "h4_rustboro_city_delta_grunt_3"], [], 8),
     ("delta_mossdeep", ["delta_courtney_mossdeep", "delta_matt_mossdeep"], [], 8),
     ("delta_wallace", ["delta_wallace_131"], [], 8),
@@ -1549,9 +1553,8 @@ def g58():
 def g59():
     gid = "delta_chain"
     title(gid, "The Delta Episode's steps, in ORAS order: each opens only after the one before (DECISIONS #13)")
-    chain = [("PETALBURG_CITY", "HOENN_ROUTE_102", "Battle Courtney", "delta_mom", "delta_courtney_petalburg"),
-             ("PETALBURG_CITY", "HOENN_ROUTE_102", "Battle Matt", "delta_mom", "delta_matt_petalburg"),
-             ("HOENN_GRANITE_CAVE", "HOENN_ROUTE_106", "BATTLE ZINNIA", "delta_petalburg", "delta_zinnia_granite"),
+    chain = [("PETALBURG_CITY", "HOENN_ROUTE_102", "Battle Courtney", "delta_admin_met", "delta_courtney_petalburg"),   # (G12: this version's admin only -
+             ("HOENN_GRANITE_CAVE", "HOENN_ROUTE_106", "BATTLE ZINNIA", "delta_zinnia_met", "delta_zinnia_granite"),   #  Courtney in Omega Ruby)
              ("RUSTBORO_CITY", "HOENN_ROUTE_104", "Team Magma Grunt (Devon 1)", "delta_zinnia", "h4_rustboro_city_delta_grunt_1"),
              ("MOSSDEEP_CITY", "HOENN_ROUTE_124", "Battle Courtney", "delta_devon", "delta_courtney_mossdeep"),
              ("MOSSDEEP_CITY", "HOENN_ROUTE_124", "Battle Matt", "delta_devon", "delta_matt_mossdeep"),

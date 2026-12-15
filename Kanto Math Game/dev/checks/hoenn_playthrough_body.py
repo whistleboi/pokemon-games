@@ -2093,11 +2093,15 @@ shot("END_" + ENDED.replace(" ", "_"))
 POST_JOBS = [   # (id, what, where it starts (Fly), steps, the flag that says it's done)
     ("delta_mom", "Mom's news of the meteor (the Delta Episode starts)", "LITTLEROOT_TOWN",
      [{"area": "LITTLEROOT_TOWN", "room": "home", "at": [2, 6], "label": "Mom", "done": "delta_started"}], "delta_started"),
-    ("delta_petalburg", "Courtney and Matt in Petalburg", "PETALBURG_CITY",
-     [{"area": "PETALBURG_CITY", "at": [23, 19], "label": "Courtney", "done": "delta_courtney_petalburg"},
-      {"area": "PETALBURG_CITY", "at": [13, 22], "label": "Matt", "done": "delta_matt_petalburg"}], "delta_matt_petalburg"),
-    ("delta_granite", "Zinnia in Granite Cave", "DEWFORD_TOWN",
-     [{"area": "HOENN_GRANITE_CAVE", "floor": 0, "at": [4, 8], "label": "Zinnia", "done": "delta_zinnia_granite"}], "delta_zinnia_granite"),
+    ("delta_zinnia_lr", "Zinnia outside your door; your friend's Key Stone stolen", "LITTLEROOT_TOWN",   # (G12 bundle A, walked: ORAS's
+     [{"area": "LITTLEROOT_TOWN", "at": [5, 9], "label": "Outside", "done": "delta_zinnia_littleroot"},             #  own order)
+      {"area": "LITTLEROOT_TOWN", "room": "rival_2", "at": [5, 3], "label": "Rival", "done": "delta_rival_keystone"}], "delta_rival_keystone"),
+    ("delta_petalburg", "This version's admin after Wally's Key Stone (Petalburg); Steven's call", "PETALBURG_CITY",
+     [{"area": "PETALBURG_CITY", "at": [7, 9], "label": "Wally's house", "done": "delta_steven_call_petalburg"}], "delta_steven_call_petalburg"),
+    ("delta_devon_story", "Mr. Stone's story at Devon", "RUSTBORO_CITY",
+     [{"area": "RUSTBORO_CITY", "room": "devon_3", "at": [15, 7], "label": "Mr. Stone", "done": "delta_devon_story"}], "delta_devon_story"),
+    ("delta_granite", "Zinnia in Granite Cave, and the Meteorite Shard", "DEWFORD_TOWN",
+     [{"area": "HOENN_GRANITE_CAVE", "floor": 0, "at": [8, 9], "label": "Zinnia", "done": "got_meteorite_shard"}], "got_meteorite_shard"),
     ("delta_devon", "The grunts outside Devon (Rustboro)", "RUSTBORO_CITY",
      [{"area": "RUSTBORO_CITY", "at": [9, 16], "label": "Grunt", "done": "h4_rustboro_city_delta_grunt_1"},
       {"area": "RUSTBORO_CITY", "at": [14, 16], "label": "Grunt", "done": "h4_rustboro_city_delta_grunt_2"},
