@@ -3524,8 +3524,8 @@ for _ver in ("OMEGA_RUBY", "ALPHA_SAPPHIRE"):
     _pool10 = g.loader.area_data["STORY_PROGRESSION"]["HOENN_TEAM_HIDEOUT"]["trainer_pool"]
     _hordes = [t["name"] for t in _pool10 if list(t.get("team") or []) == [261] * 5]
     _out = {}
-    for _when, _fl in (("story", {}), ("delta", {"beat_hoenn_champion": True, "delta_courtney_mossdeep": True, "delta_matt_mossdeep": True})):
-        for _k in ("beat_hoenn_champion", "delta_courtney_mossdeep", "delta_matt_mossdeep"):
+    for _when, _fl in (("story", {}), ("delta", {"beat_hoenn_champion": True, "delta_shifter_crushed": True})):
+        for _k in ("beat_hoenn_champion", "delta_shifter_crushed"):
             story.story_flags.pop(_k, None)
         story.story_flags.update(_fl)
         _on = [t.get("spot_name") or t["name"] for i, t in enumerate(_pool10) if story.trainer_on_map("HOENN_TEAM_HIDEOUT", i, t)]

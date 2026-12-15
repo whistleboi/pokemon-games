@@ -649,4 +649,90 @@ check(_ok and story.inventory.get("METEORITE_SHARD", 0) > 0 and any("Space Cente
       "she hands over a Meteorite Shard and goes; Steven calls you to the Space Center")
 story.story_flags.clear(); story.story_flags.update(_keep); story.inventory.clear(); story.inventory.update(_inv)
 
+print("o) G12 bundle B: the Space Center's plan, Meteor Falls, Devon's grunts, the Space Center attack and the shifter")
+_keep = dict(story.story_flags); _inv = dict(story.inventory)
+for k in [k for k in story.story_flags if k.startswith(("delta_", "h4_rustboro_city_delta"))]:
+    story.story_flags.pop(k, None)
+story.story_flags.update({"beat_hoenn_champion": True, "hoenn_version": "OMEGA_RUBY", "received_pokedex_hoenn": True,
+                          "hoenn_mom_sendoff": True, "move_offer_hoenn": True, "helped_wally": True, "petalburg_center_tour": True,
+                          "delta_started": True, "got_meteorite_shard": True})
+for _a in ("HOENN_SPACE_CENTER", "HOENN_METEOR_FALLS"):
+    story.defeated_trainers.pop(_a, None)
+
+
+def _go_floor(area, fl, at, came):
+    g.walk_town_pos = g.walk_town_room = g.walk_town_exit = None
+    g.arrive_floor = (area, fl, list(at))
+    story.current_area_key, story.last_area_key = area, came
+    p_ = _PS(g); g.states["play"] = p_; g.change_state(p_); frames(2)
+    return p_
+
+
+said.clear()
+_go_floor("HOENN_SPACE_CENTER", 1, [13, 2], "MOSSDEEP_CITY")
+_ok = _play(lambda: story.story_flags.get("delta_space_center_plan"), 3000, on=_shot_when("warp hole", "scene_delta_space_plan"))
+check(_ok and any("Cozmo:" in l for l in said) and any("Zinnia:" in l for l in said) and any("Meteor Falls" in l for l in said),
+      f"the Space Center's 2F: Cozmo's rocket plan, Zinnia's warning, and a second shard in Meteor Falls ({said[:2]})")
+said.clear()
+_go_floor("HOENN_METEOR_FALLS", 1, [9, 5], "HOENN_ROUTE_114")
+_dr1, _dr2 = _shot_when("over here", "scene_delta_draconid_0"), _shot_when("Elder:", "scene_delta_draconid")
+_ok = _play(lambda: story.story_flags.get("delta_draconid_story"), 3000, on=lambda st: (_dr1(st), _dr2(st)))
+check(_ok and any("Lorekeeper" in l for l in said) and any("Devon" in l for l in said),
+      f"Meteor Falls: Steven and the Draconid elder - Rayquaza, the Lorekeeper Zinnia; Steven goes back to Devon ({said[:2]})")
+said.clear()
+t = town("RUSTBORO_CITY", "HOENN_ROUTE_104")
+t.player = t.anim_from = (11, 21); t.anim = 0; t.walk_goal = None; frames(2)
+t.step(0, -1)
+_ok = _tplay(lambda: story.story_flags.get("delta_devon_raid_seen"), on=_shot_when("burst into Devon", "scene_delta_devon_raid"))
+_grunts = [o.get("text") for o in g.loader.area_data["STORY_PROGRESSION"]["RUSTBORO_CITY"]["explore_options"]
+           if "(Devon" in str(o.get("text")) and story.check_condition(o.get("condition"))] if hasattr(story, "check_condition") else ["?"]
+check(_ok and any("Devon" in l for l in said) and any("Grunt:" in l for l in said),
+      f"Rustboro: a scientist runs out of Devon with the grunts behind him ({said[:3]})")
+for _i in (1, 2, 3):
+    story.story_flags[f"h4_rustboro_city_delta_grunt_{_i}"] = True
+said.clear()
+t = town("RUSTBORO_CITY", "HOENN_ROUTE_104")
+t.player = t.anim_from = (11, 21); t.anim = 0; t.walk_goal = None; frames(2)
+t.step(0, -1)
+_ok = _tplay(lambda: story.story_flags.get("delta_shifter_stolen"), on=_shot_when("dimensional shifter", "scene_delta_shifter_stolen"))
+check(_ok and any("dimensional shifter" in l for l in said) and any("Space Center" in l for l in said),
+      f"after the three grunts: they got away with the dimensional shifter, off to the Space Center ({getattr(g.current_state, 'player', None)} {said[:2]})")
+story.story_flags["delta_shifter_stolen"] = True
+said.clear()
+t = town("MOSSDEEP_CITY", "HOENN_ROUTE_124")
+t.player = t.anim_from = (64, 25); t.anim = 0; t.walk_goal = None; frames(2)
+t.step(0, -1)
+_ok = _tplay(lambda: story.story_flags.get("delta_admin_space_glimpse"), on=_shot_when("Inside, quickly", "scene_delta_glimpse"))
+check(_ok and any("Courtney:" in l for l in said), f"Mossdeep: Courtney and her grunts hurry into the Space Center ({getattr(g.current_state, 'player', None)} {said[:2]})")
+for ver, who in (("ALPHA_SAPPHIRE", "Aqua"), ("OMEGA_RUBY", "Magma")):
+    story.story_flags["hoenn_version"] = ver
+    for k in ("delta_space_center_horde_met", "delta_space_center_horde"):
+        story.story_flags.pop(k, None)
+    said.clear(); _met = []
+    _go_floor("HOENN_SPACE_CENTER", 0, [7, 8], "MOSSDEEP_CITY")
+    _hz = _shot_when("stairs", "scene_delta_horde") if ver == "OMEGA_RUBY" else (lambda st: None)
+    _play(lambda: _met, 3000, on=lambda st: (_met.append(st) if isinstance(st, (_TIS, _TBS)) else _hz(st)))
+    _b = _met[0].next_state if _met and isinstance(_met[0], _TIS) and getattr(_met[0], "next_state", None) else (_met[0] if _met else None)
+    _n = len([p_ for p_ in (getattr(_b, "opponent_team", None) or []) if p_ is not None])
+    check(_met and any("stairs" in l for l in said), f"{ver}: the Space Center's 1F - five {who} grunts hold the stairs, all at once ({_n} Pokemon)")
+    if _met:
+        _beat(_met[0]); frames(2)
+    story.story_flags["delta_space_center_horde"] = True
+story.story_flags.pop("delta_space_center_horde", None)   # (the 2F pair stand there as soon as the shifter is stolen: the
+said.clear(); _met = []                                    #  grunts' battle is fought after the building has opened)
+_go_floor("HOENN_SPACE_CENTER", 1, [13, 2], "MOSSDEEP_CITY")
+_play(lambda: _met, 3000, on=lambda st: (_met.append(st) if isinstance(st, (_TIS, _TBS)) else None))
+_b = _met[0].next_state if _met and isinstance(_met[0], _TIS) and getattr(_met[0], "next_state", None) else (_met[0] if _met else None)
+_bo = getattr(_b, "battle_options", None) or {}
+check(_met and (_bo.get("partner") or {}).get("name") == "Steven" and _bo.get("second_trainer"),
+      f"2F: Courtney and a grunt against you and Steven - a Multi Battle ({type(_b).__name__} {sorted(_bo)})")
+if _met:
+    _beat(_met[0]); frames(2)
+story.story_flags["delta_space_center_multi"] = True
+said.clear()
+_ok = _play(lambda: story.story_flags.get("delta_shifter_crushed"), 3000, on=_shot_when("crushed", "scene_delta_shifter_crushed"))
+check(_ok and any("Aster" in l for l in said) and any("crushed" in l for l in said) and any("base" in l for l in said),
+      f"then Aster snatches the shifter, Zinnia crushes it, takes Courtney's Key Stone and heads for the team's base ({said[:3]})")
+story.story_flags.clear(); story.story_flags.update(_keep); story.inventory.clear(); story.inventory.update(_inv)
+
 print(f"\n##### {fails} failures")

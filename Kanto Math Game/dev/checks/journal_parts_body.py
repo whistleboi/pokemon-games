@@ -237,7 +237,7 @@ for _f in ("galactic_lake_acuity_cleared", "sinnoh_storage_door_open"):
 print("Into the goal place by the part its way-point is in, before you've been there (J7, 12-11: Hoenn's Delta Episode, no stand-in steps)")
 guide.WALKED_REGIONS |= {"HOENN"}
 story.enter_region("HOENN")
-for _f in ("beat_hoenn_champion", "delta_matt_mossdeep"):
+for _f in ("beat_hoenn_champion", "delta_shifter_crushed"):
     story.story_flags[_f] = True
 kit("HM_SURF", "HM_DIVE")
 _d1 = next(m for m in g.loader.area_data["JOURNAL_MISSIONS"] if m["id"] == "hoenn_d1")
@@ -259,7 +259,7 @@ _ok131 = bool(_sp) and (not _out or (bool(_ld) and any(tuple(e[:3]) in _gt for e
 check(_ok131, f"Route 130's lower sea: the marker leads round (by the seabed) to a way into Route 131 that lands by Wallace, not out into"
               f" the pocket ({_sp}, lands {_ld}; till 12-11: out at (0, 22), in, and back)")
 story.tracked_mission = _tracked
-for _f in ("beat_hoenn_champion", "delta_matt_mossdeep"):
+for _f in ("beat_hoenn_champion", "delta_shifter_crushed"):
     story.story_flags.pop(_f, None)
 
 print("Mt. Coronet's Route 211 sides on the way north (sinnoh_m12): the marker heads for the Strength boulder toward Route 216")
