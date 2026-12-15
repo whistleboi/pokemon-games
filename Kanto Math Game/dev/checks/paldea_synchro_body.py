@@ -184,4 +184,87 @@ check(st._ride_fly() is None, "...Pikachu can't")
 syn.toggle(story)
 check(not syn.on(st) and st.follower() is not None and st._ride_fly() is not None, "yourself again: your Pokemon behind you, your ride back")
 
+print("4) No gate skipped, nowhere you can't come back from (the hub, 12-15): every glide there is, on every map")
+import json
+TM = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+ROUTES = sorted(syn.TERARIUM - {"TERARIUM_CENTRAL_PLAZA"})
+barred = [a for a in sorted(syn.TERARIUM) if TM[a].get("barred") or any(r.get("barred") for r in (TM[a].get("rooms") or {}).values())]
+check(not barred, f"no Terarium map bars a tile for the story: nothing to glide past {barred}")
+SIDES = ((1, 0), (-1, 0), (0, 1), (0, -1))
+
+
+def piece(start, can):
+    got, todo = {start}, [start]
+    while todo:
+        x, y = todo.pop()
+        for dx, dy in SIDES:
+            n = (x + dx, y + dy)
+            if n not in got and can(n):
+                got.add(n)
+                todo.append(n)
+    return got
+
+
+for a in ROUTES:
+    story.current_area_key = a
+    st = walked(a, (10, 10))
+    f = st.run.floor
+    land = {(x, y) for y in range(f.h) for x in range(f.w) if f.walkable(x, y) and f.tile(x, y) != core.SURF}
+    sea = {(x, y) for y in range(f.h) for x in range(f.w) if f.tile(x, y) == core.SURF}
+    main = piece(next(iter(f.exits)), land.__contains__)
+    home = piece(next(iter(f.exits)), lambda t: t in land or t in sea)   # (a swimmer's reach)
+    op = lambda t: t not in f.exits and (t in land or t in sea and st._has_shore(t))
+    n, out = 0, []
+    for t in home:
+        for dx, dy in SIDES:
+            to = rides.fly_to(t, dx, dy, op, (f.w, f.h), rides.OVER)
+            if to:
+                n += 1
+                if to not in home:
+                    out.append((t, to))
+    check(land == main and set(f.exits) <= main and not out,
+          f"{a}: its ground is one piece you can walk all of; {n} glides, none off it ({len(sea - home)} tiles of sea out of reach) {out[:3]}")
+
+story.current_area_key = A
+pel = mon(279)   # (Pelipper: it flies and swims)
+story.player_team[:] = [pel]
+st = walked(A, (10, 10))
+f = st.run.floor
+F[syn.FLAG] = True
+home = piece(next(iter(f.exits)), lambda t: f.walkable(*t))
+every = lambda t: f.walkable(*t) and t not in f.exits   # (as it was: any water)
+way = next((t, d) for t in sorted(home) for d in SIDES if (rides.fly_to(t, *d, every, (f.w, f.h), rides.OVER) or t) not in home)
+put(way[0])
+st.facing = way[1]
+check(st._can_surf() and st._ride_fly() in (None, *home), f"Pelipper by the Terarium's wall, at {way[0]}: not over it to the sea outside, with no shore ({st._ride_fly()})")
+syn.toggle(story)
+check(not syn.on(st) and rides.has(story, "fly") and st._ride_fly() in (None, *home), "...nor on your own ride")
+plaza, pa = TM["TERARIUM_CENTRAL_PLAZA"]["art"], "TERARIUM_CENTRAL_PLAZA"
+story.current_area_key = pa
+F[syn.FLAG] = True
+lk = rides.links(story, pa, plaza)
+at = lambda t: plaza[t[1]][t[0]] if 0 <= t[1] < len(plaza) and 0 <= t[0] < len(plaza[t[1]]) else "c"
+ground = {(x, y) for y, r in enumerate(plaza) for x, c in enumerate(r) if c not in "c/o"}
+hops = {}
+for (x, y, _dx, _dy), (to, how) in lk.items():
+    if how == "jump":
+        hops.setdefault((x, y), []).append(to)
+
+
+def back(start):   # (everywhere you can get on foot and by a low hop, as any Pokemon or your ride)
+    got, todo = {start}, [start]
+    while todo:
+        t = todo.pop()
+        for n in [(t[0] + dx, t[1] + dy) for dx, dy in SIDES] + hops.get(t, []):
+            if n in ground and n not in got:
+                got.add(n)
+                todo.append(n)
+    return got
+
+
+ways = {t for t in ground if at(t) in "<>^v"}
+left = [(k[:2], to) for k, (to, how) in lk.items() if how == "glide" and to in ground and not ways & back(to)]
+check(lk and not left, f"the Central Plaza: {sum(h == 'glide' for _t, h in lk.values())} glides off its steep faces, a way back from each {left[:3]}")
+F.pop(syn.FLAG)
+
 print(f"\n##### {len(fails)} failures")
