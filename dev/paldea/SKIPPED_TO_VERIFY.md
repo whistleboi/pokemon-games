@@ -1073,3 +1073,19 @@ Still to verify:
   - No class attendance count, and no Pokemon in the classroom.
   - The teachers' own stories (Befriending Teachers) are G7.
 - Shared engine edits: none. Map: paldea.py's front desk (now the classes' desk, with the Ace Tournament on it) and 7 Homeroom class scenes; Jacq is hidden while a class is on.
+
+## Gaps G7 (12-15, paldea-2): the teachers' own stories and four new Academy rooms (Bulbapedia's teachers' Quotes pages; Serebii's Befriending Teachers)
+- Rooms from Scarlet's file, reached by the Academy's map: the Infirmary (a_sch_office03), the Art Room (a_sch_room02), the Home Ec Room (a_sch_room01) and the Biology Lab (a_sch_room03).
+  - The gap note asked for a Library; Scarlet's file has no library room, so it's left out.
+  - The Staff Room is still the Director's Office's lower half (office01). a_sch_office02 isn't used.
+- Stories (src/world/paldea_teachers.py): Tyme, Raifort, Salvatore, Hassel, Saguaro and Dendra each have 4-5 steps. Each step is in the room and after the class count Bulbapedia gives, and each story ends in Serebii's reward: 50 Rock Tera Shards, TM140 once all four treasures of ruin are caught, Galarian Meowth, 50 Dragon Tera Shards, a Slowpoke Cup for a Herba Mystica, and 10 Protein. Miriam's 4 steps go by Gym badges (0/3/5/7, ours) and end in 10 Max Revives; she heals your team whenever you talk to her.
+  - The words are ours and short; most choices in the conversations are left out, keeping one question each for Tyme, Raifort and Salvatore.
+  - Tyme's shy student is told in a line, not shown walking on.
+  - Hassel's Dragon Tamer relative is told in a line, not shown.
+  - Saguaro asks for any Herba Mystica: we have one kind, not Scarlet's Sweet one.
+  - The Slowpoke Cup is a new item that does nothing yet (picnics are G8).
+  - Dendra's first-step snack is 2 Potions (ours).
+  - The Galarian Meowth's level is the area's wild level.
+  - No battles: the teachers don't battle in these stories in Scarlet (the gap note's "one battle" isn't canon); they battle in the Ace Tournament.
+  - The teachers' get-together at the end isn't built.
+- Shared files: items.py (the Slowpoke Cup's text); kanto_handoff paldea_import.py (the four rooms). Checks: paldea_story_2 now counts 11 rooms.

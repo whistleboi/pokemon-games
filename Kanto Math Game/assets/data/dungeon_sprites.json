@@ -3924,6 +3924,13 @@
     "TERARIUM_CENTRAL_PLAZA:Perrin": {"sheet": "pd_perrin.png"},
     "TERARIUM_CENTRAL_PLAZA:Synclaire": {"sheet": "g5_student_blueberry_f2.png"},
     "TERARIUM_CENTRAL_PLAZA:Reese": {"sheet": "g5_student_blueberry_f1.png"},
+    "PALDEA_ACADEMY:Mr. Hassel": {"sheet": "pd_hassel.png"},
+    "PALDEA_ACADEMY:Mr. Saguaro": {"sheet": "pd_saguaro.png"},
+    "PALDEA_ACADEMY:Mr. Salvatore": {"sheet": "pd_salvatore.png"},
+    "PALDEA_ACADEMY:Ms. Dendra": {"sheet": "g5_dendra.png"},
+    "PALDEA_ACADEMY:Ms. Raifort": {"sheet": "pd_raifort.png"},
+    "PALDEA_ACADEMY:Ms. Tyme": {"sheet": "pd_tyme.png"},
+    "PALDEA_ACADEMY:Nurse Miriam": {"sheet": "g5_miriam.png"},
     "AETHER_PARADISE:Aether Branch Chief Faba": {
       "sheet": "al_faba.png"
     },

@@ -1055,6 +1055,7 @@ STORY_TEXT = {
     "INTRIGUING_STONE": "An odd stone someone in town is keen to see.",
     "POWER_PLANT_PASS": "A pass that unlocks the door of the Kalos Power Plant on Route 13.",
     "HERBA_MYSTICA": "A rare, powerful herb from Paldea's Titan Pokemon.",
+    "SLOWPOKE_CUP": "A picnic cup shaped like Slowpoke, from Mr. Saguaro. (G7 12-15)",
     "EXPLORER_KIT": "A bag of tools for digging in the Underground.",
     "ADVENTURE_MAP": "A map from the Survival Area: it points the way to new places.",
     "GALACTIC_KEY": "A key that opens the doors in Team Galactic's building.",

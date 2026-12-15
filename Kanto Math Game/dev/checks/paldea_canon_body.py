@@ -552,4 +552,92 @@ finally:
 story.badges["PALDEA"] = _bd6
 story.story_flags.clear(); story.story_flags.update(_f6); story.inventory = _inv6
 
+print("G7 (12-15): the teachers' own stories and rooms (Bulbapedia's teachers' Quotes pages; Serebii's Befriending Teachers)")
+from src.world import paldea_teachers as _pt7, paldea_classes as _pc7
+from src.states.systems import pick_list as _pl7
+_f7 = dict(story.story_flags); _inv7 = dict(story.inventory); _bd7 = list(story.badges.get("PALDEA", []))
+_team7, _pc_7 = list(story.player_team), list(story.pc_pokemon)
+_R7 = T["PALDEA_ACADEMY"]["rooms"]
+check(all(r in _R7 and _R7[r].get("sign_events") for r in ("infirmary", "art", "home_ec", "lab")),
+      "the Infirmary, Art Room, Home Ec Room and Biology Lab, each reached by the Academy's map")
+_t7 = {}
+for _rk, _m in _R7.items():
+    for _o in [o for p in _m.get("people", []) for o in (p if isinstance(p, list) else [p]) if isinstance(o, dict)]:
+        if (_o.get("event") or {}).get("world") == "paldea_teachers":
+            _t7.setdefault(_o["event"]["teacher"], set()).add(_rk)
+check(all(_t7.get(w) == set(_pt7.rooms_of(w)) for w in _pt7.ORDER), f"every teacher in each room their story visits {_t7}")
+check(_pt7.condition(story, "tyme:director") is not None, "the condition reads")
+story.story_flags.pop(_pt7.FLAG, None); story.story_flags.pop(_pc7.FLAG, None)
+story.badges["PALDEA"] = []
+check(_pt7.where(story, "tyme") == "director" and _pt7.step_now(story, "tyme") is None and _pt7.where(story, "miriam") == "infirmary",
+      "before any class: Tyme in the Staff Room with nothing to tell; Miriam's first chat at once")
+class _St7:
+    def __init__(s): s.game, s.said = g, []
+    def show_message(s, lines, callback=None):
+        s.said += [l for l in lines if l]
+        callback and callback()
+_st7 = _St7()
+_picks7 = []
+class _P7:
+    def __init__(s, game, back, title, rows, done): _picks7.append(s); s.rows, s.done = rows, done
+_pl7_old, _cs7 = _pl7.PickListState, g.change_state
+_pl7.PickListState = _P7
+g.change_state = lambda x: None
+try:
+    def _talk7(who, pick=1):
+        _pt7.play(_st7, who)
+        while _picks7:
+            _picks7.pop(0).done(pick)
+    _k7 = _pc7.kept(story)
+    _k7["math"] = 1
+    _talk7("tyme")
+    check(_pt7.done(story).get("tyme") == 1 and any("doubled" in l for l in _st7.said), "Tyme's Staff Room quiz after one Math class")
+    _k7["math"] = 4
+    check(_pt7.where(story, "tyme") == "entrance", "after three classes: the Entrance Hall")
+    _talk7("tyme"); _talk7("tyme")
+    check(_pt7.where(story, "tyme") == "director" and _pt7.done(story)["tyme"] == 3, "then the cafeteria, then back till the final")
+    _k7["math_fin"] = True
+    story.inventory.pop("ROCK_TERA_SHARD", None)
+    check(_pt7.where(story, "tyme") == "schoolyard", "the ambush in the Schoolyard after the final")
+    _talk7("tyme")
+    check(story.inventory.get("ROCK_TERA_SHARD") == 50 and _pt7.step_now(story, "tyme") is None, "50 Rock Tera Shards")
+    _k7.update(languages=6, languages_fin=True)
+    story.inventory["POTION"] = 3
+    for _i in range(4):
+        _talk7("salvatore")
+    _new7 = [p for p in story.player_team + [q for q in story.pc_pokemon if q] if all(p is not o for o in _team7 + [q for q in _pc_7 if q])]
+    check(len(_new7) == 1 and _new7[0].id == 52 and getattr(_new7[0], "form", "") == "galarian" and story.inventory.get("POTION") == 2,
+          f"Salvatore: a Potion for Pawmi, then his Galarian Meowth ({[(p.id, getattr(p, 'form', None)) for p in _new7]})")
+    _k7.update(home_ec=6, home_ec_fin=True)
+    story.inventory.pop("HERBA_MYSTICA", None); story.inventory.pop("SLOWPOKE_CUP", None)
+    for _i in range(4):
+        _talk7("saguaro")
+    check(_pt7.step_now(story, "saguaro") is None and _pt7.where(story, "saguaro") == "home_ec", "Saguaro waits for a Herba Mystica")
+    story.inventory["HERBA_MYSTICA"] = 1
+    _talk7("saguaro")
+    check(story.inventory.get("SLOWPOKE_CUP") == 1 and not story.inventory.get("HERBA_MYSTICA"), "the Herba Mystica for his Slowpoke Cup")
+    story.badges["PALDEA"] = list("abcdefg")
+    story.inventory.pop("MAX_REVIVE", None)
+    for _i in range(4):
+        _talk7("miriam")
+    check(story.inventory.get("MAX_REVIVE") == 10, "Miriam passes her exam: 10 Max Revives")
+    _k7.update(history=6, history_fin=True)
+    for _i in range(3):
+        _talk7("raifort")
+    check(_pt7.where(story, "raifort") == "director", "Raifort waits for the four treasures of ruin")
+    story.story_flags[_pt7.RUIN_FLAG] = True
+    story.inventory.pop("TM140", None)
+    _talk7("raifort")
+    check(story.inventory.get("TM140") == 1, "all four treasures: TM140")
+    _k7.update(art=6, art_fin=True, battle=6, battle_fin=True)
+    story.inventory.pop("DRAGON_TERA_SHARD", None); story.inventory.pop("PROTEIN", None)
+    for _i in range(4):
+        _talk7("hassel"); _talk7("dendra")
+    check(story.inventory.get("DRAGON_TERA_SHARD") == 50 and story.inventory.get("PROTEIN") == 10, "Hassel's 50 Dragon Tera Shards, Dendra's 10 Protein")
+finally:
+    _pl7.PickListState, g.change_state = _pl7_old, _cs7
+story.player_team[:] = _team7; story.pc_pokemon[:] = _pc_7
+story.badges["PALDEA"] = _bd7
+story.story_flags.clear(); story.story_flags.update(_f7); story.inventory = _inv7
+
 print(f"\n##### {len(fails)} failures")
