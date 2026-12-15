@@ -1,75 +1,34 @@
-"""Pokestar Studios' movie game (11-20, Jordan: "Place + a movie game"): Black 2 / White 2's moviemaking, simpler.
+"""Pokestar Studios' movie game (11-20, Jordan: "Place + a movie game"; 12-13: every film series with its sequels):
+Black 2 / White 2's moviemaking, simpler.
 
-Pick a script at the studio (only the first at the start; a happy ending opens the next). The set: your co-star across
-from you and your rental Pokemon beside you; "Action!". Each beat your co-star says a line and you pick one of three:
-the line the script wants (good), a wrong one (bad), or an odd one (strange). All good: a happy ending; two or more odd:
-a strange ending; else a sad one. Then the movie is screened: three reviews, your Star Rank (story flag "pokestar_rank",
-0-10 stars), and on a happy ending a fan's gift. The scripts are in our own words, after B2W2's films. More scripts: add
-to SCRIPTS (each opens after the one before it)."""
+Pick a film at the studio (the ones open now: src/world/pokestar_films.py has all 40 and Black 2's rules for opening
+them). The set: your co-star across from you and your rental Pokemon beside you; "Action!". Each beat your co-star says
+a line and you pick one of three: the line the script wants (good), a wrong one (bad), or an odd one (strange). All good:
+a happy ending; two or more odd: a strange ending; else a sad one. Then the movie is screened: three reviews, the box
+office, your Star Level (star points as the game gives them), and on a happy ending a fan's gift. The scripts are in our
+own words, after B2W2's films."""
 import math
+import random
 
 import pygame
 
 from src.states.base import GameState
 from src.ui import theme
+from src.world import pokestar_films as _films
 
-STAR_MAX = 10
-FAN_GIFTS = ["LEMONADE", "FRESH_WATER", "SODA_POP", "MOOMOO_MILK", "STAR_PIECE", "BIG_PEARL", "RARE_CANDY"]   # (by Star Rank)
-
-SCRIPTS = [
-    {"key": "brycen_man", "title": "Brycen-Man Strikes Back", "costar": "Brycen-Man", "pic": "brycenman.png", "mon": 502,
-     "sky": ((40, 30, 70), (120, 70, 140)),
-     "intro": "The city is frozen! Brycen-Man has taken it hostage. Only you and Dewott can save it!",
-     "beats": [
-         {"say": "Brycen-Man: Mwa ha ha! Who dares disturb my frozen city?", "choices": [
-             ("I do! Dewott and I will set it free!", "good"), ("Um... sorry, wrong set.", "bad"), ("I'm here for the ice cream.", "odd")]},
-         {"say": "Brycen-Man: Then face my icy fury! Will you surrender?", "choices": [
-             ("Never! Dewott, Razor Shell!", "good"), ("Okay, you win.", "bad"), ("Can we dance about it instead?", "odd")]},
-         {"say": "Brycen-Man: Ugh... You're stronger than I thought. One last chance: join me!", "choices": [
-             ("The city's people come first!", "good"), ("Hmm, what's the pay?", "bad"), ("Only if I get a cape too.", "odd")]}],
-     "endings": {"good": "Brycen-Man flees, and the city thaws. The crowd cheers its new hero!",
-                 "bad": "Brycen-Man wins... The city stays frozen. The end?",
-                 "odd": "Brycen-Man and the hero open an ice cream shop together. Nobody saw that coming."}},
-    {"key": "full_metal_cop", "title": "Full Metal Cop", "costar": "Robot Boss", "pic": "b2_plasma_grunt_m.png", "mon": 599,
-     "sky": ((20, 30, 50), (70, 110, 140)),
-     "intro": "In the city of tomorrow, a robot gang runs wild. Officer you, and your partner Klink, are on the case!",
-     "beats": [
-         {"say": "Robot Boss: Beep boop. Humans and Pokemon cannot stop us.", "choices": [
-             ("Klink and I work together. That's our strength!", "good"), ("You're right, we can't.", "bad"), ("Beep boop to you too!", "odd")]},
-         {"say": "Robot Boss: Calculating... You have a 1% chance of winning.", "choices": [
-             ("Then we'll take that 1%! Klink, Gear Grind!", "good"), ("Let me check my math...", "bad"), ("I only count to 1 anyway.", "odd")]},
-         {"say": "Robot Boss: Error... error... What is this feeling?", "choices": [
-             ("It's called friendship. Want to try it?", "good"), ("Probably a bug. Bye!", "bad"), ("It's hunger. Have a sandwich.", "odd")]}],
-     "endings": {"good": "The robot boss learns about friendship and joins the police. Case closed!",
-                 "bad": "The robots take over the city. Officer you is put on traffic duty.",
-                 "odd": "The robot boss opens a sandwich stand. Business is booming."}},
-    {"key": "mystery_door", "title": "The Mystery Door", "costar": "Ghost Girl", "pic": "b2_guitarist.png", "mon": 562,
-     "sky": ((10, 10, 20), (50, 40, 80)),
-     "intro": "An old house. A locked door. Something waits behind it... You and Yamask go in.",
-     "beats": [
-         {"say": "Ghost Girl: Who... is there? Have you come to play with me?", "choices": [
-             ("We came to help you. Are you lost?", "good"), ("AAAH! Ghost!", "bad"), ("Do you have a spare key?", "odd")]},
-         {"say": "Ghost Girl: I've been waiting so long. Nobody ever stays...", "choices": [
-             ("We'll stay with you. Yamask too!", "good"), ("We were just leaving, actually.", "bad"), ("Have you tried knocking?", "odd")]},
-         {"say": "Ghost Girl: Will you open the door for me?", "choices": [
-             ("Yes. Let's go out together.", "good"), ("No way!", "bad"), ("Only if it's a pull door.", "odd")]}],
-     "endings": {"good": "The door opens, and the ghost girl finally goes home. A touching tale!",
-                 "bad": "You run out screaming. The door stays locked forever...",
-                 "odd": "The door was a pull door all along. Everyone laughs, including the ghost."}},
-]
+STAR_MAX = 5
+FAN_GIFTS = ["LEMONADE", "FRESH_WATER", "SODA_POP", "MOOMOO_MILK", "STAR_PIECE", "BIG_PEARL", "RARE_CANDY"]   # (by Star Level)
+SCRIPTS = _films.FILMS
 
 
 def unlocked(story):
-    """The scripts you may shoot: the first, and each after one you finished with a happy ending."""
-    out = []
-    for i, s in enumerate(SCRIPTS):
-        if i == 0 or story.story_flags.get("pokestar_happy_" + SCRIPTS[i - 1]["key"]):
-            out.append(s)
-    return out
+    """The films you may shoot now (Black 2's rules: pokestar_films.film_open)."""
+    return _films.unlocked(story)
 
 
 def rank(story):
-    return int(story.story_flags.get("pokestar_rank", 0) or 0)
+    """Your Star Level, 1-5."""
+    return _films.level(story)
 
 
 class MovieState(GameState):
@@ -164,15 +123,14 @@ class MovieState(GameState):
         story = self.game.story_manager
         odd, good = self.picks.count("odd"), self.picks.count("good")
         self.ending = "odd" if odd >= 2 else "good" if good == len(self.picks) else "bad"
-        before = rank(story)
-        gain = {"good": 2, "odd": 1, "bad": 0}[self.ending]
-        story.story_flags["pokestar_rank"] = min(STAR_MAX, before + gain)
+        self._open_before = [f["key"] for f in unlocked(story)]
+        self.takings, self._lv_before, _after = _films.record(story, self.script, self.ending, random)
         story.story_flags["pokestar_films"] = int(story.story_flags.get("pokestar_films", 0) or 0) + 1
         from src.world import feats as _feats
         _feats.note(story, "films")   # (a Feat: movies shot at Pokestar Studios)
         if self.ending == "good":
             story.story_flags["pokestar_happy_" + self.script["key"]] = True
-            self.gift = FAN_GIFTS[min(len(FAN_GIFTS) - 1, rank(story) * (len(FAN_GIFTS) - 1) // 10)]   # (rank 0-10 across the list: Rare Candy at the top)
+            self.gift = FAN_GIFTS[min(len(FAN_GIFTS) - 1, (rank(story) - 1) * (len(FAN_GIFTS) - 1) // (STAR_MAX - 1))]   # (Star Level 1-5 across the list: Rare Candy at the top)
             story.inventory[self.gift] = story.inventory.get(self.gift, 0) + 1
         self.reviews = {
             "good": ["\"A heartwarming triumph! Two thumbs up!\"", "\"The hero's lines were perfect.\"", "\"I'd watch it again tomorrow!\""],
@@ -183,12 +141,16 @@ class MovieState(GameState):
     def _done(self):
         story = self.game.story_manager
         lines = ["%s: %s ending!" % (self.script["title"], {"good": "A happy", "bad": "A sad", "odd": "A strange"}[self.ending]),
-                 "Your Star Rank: %d of %d stars." % (rank(story), STAR_MAX)]
+                 "Box office: $%d billion!" % self.takings]
+        if rank(story) > getattr(self, "_lv_before", rank(story)):
+            lines.append("Your Star Level went up to %d!" % rank(story))
+        else:
+            lines.append("Your Star Level: %d of %d." % (rank(story), STAR_MAX))
         if self.gift:
             lines.append("A fan gave you %s!" % self.gift.replace("_", " ").title())
-        nxt = [s for s in unlocked(story) if not story.story_flags.get("pokestar_happy_" + s["key"])]
-        if self.ending == "good" and nxt and nxt[0] is not self.script:
-            lines.append("A new script is ready: %s!" % nxt[0]["title"])
+        new = [f for f in unlocked(story) if f["key"] not in getattr(self, "_open_before", [])]
+        for f in new:
+            lines.append("A new script is ready: %s!" % f["title"])
         if self.back is not None:
             self.game.change_state(self.back)
         if self.then:
@@ -259,19 +221,27 @@ class MovieState(GameState):
         f = self.game.assets.fonts
         t = self._now() - self.stage_t
         self.buttons = []
-        if self.stage == "pick":   # (the assistant director's scripts: the ones you may shoot now)
+        if self.stage == "pick":   # (the assistant director's scripts: the ones you may shoot now, three columns)
             screen.fill((30, 22, 18))
-            theme.shadow_text(screen, "POKESTAR STUDIOS: PICK A SCRIPT", f["button"], w // 2, 30, align="center")
-            theme.shadow_text(screen, "Star Rank: %d of %d" % (rank(self.game.story_manager), STAR_MAX), f["label"], w // 2, 76,
-                              align="center")
-            films = unlocked(self.game.story_manager)
+            theme.shadow_text(screen, "POKESTAR STUDIOS: PICK A SCRIPT", f["button"], w // 2, 20, align="center")
+            story = self.game.story_manager
+            theme.shadow_text(screen, "Star Level %d of %d   -   Box office $%d billion" % (
+                rank(story), STAR_MAX, int(story.story_flags.get("pokestar_box", 0) or 0)), f["label"], w // 2, 60, align="center")
+            films = unlocked(story)
+            cols, top = 3, 100
+            rows = max(1, -(-(len(films) + 1) // cols))
+            bh = min(60, max(30, (h - top - 16) // rows - 6))
+            bw = (w - 40 - (cols - 1) * 10) // cols
             for i, s in enumerate(films + [None]):
-                r = pygame.Rect(w // 2 - 300, 120 + i * 72, 600, 60)
-                pygame.draw.rect(screen, (250, 240, 214) if s else (200, 190, 180), r, border_radius=12)
-                pygame.draw.rect(screen, (110, 70, 30), r, 3, border_radius=12)
-                label = ("%d.  %s%s" % (i + 1, s["title"], "  (happy ending!)" if self.game.story_manager.story_flags.get(
-                    "pokestar_happy_" + s["key"]) else "")) if s else "%d.  Not now" % (i + 1)
-                theme.shadow_text(screen, label, f["button"], r.x + 22, r.y + 14, color=(40, 26, 14), shadow=(255, 255, 255))
+                r = pygame.Rect(20 + (i // rows) * (bw + 10), top + (i % rows) * (bh + 6), bw, bh)
+                pygame.draw.rect(screen, (70, 50, 36) if s else (52, 46, 44), r, border_radius=10)
+                happy = s and story.story_flags.get("pokestar_happy_" + s["key"])
+                pygame.draw.rect(screen, (230, 180, 60) if happy else (130, 96, 60), r, 3, border_radius=10)
+                label = s["title"] if s else "Not now"   # (a gold border: a happy ending already)
+                font = f["button"] if bh >= 50 and len(label) < 30 else f["label"]
+                if font.size(label)[0] > bw - 24:
+                    label = label.replace(" of the Magical Land", "")
+                theme.shadow_text(screen, label, font, r.x + 12, r.y + max(4, (bh - font.get_height()) // 2))
                 self.buttons.append(r)
             return
         if self.stage == "slate":   # (the clapperboard comes down: "Scene 1, take 1... Action!")
@@ -332,9 +302,10 @@ class MovieState(GameState):
                     theme.shadow_text(screen, rv, f["button"], w // 2, 120 + i * 60, align="center")
             stars = rank(self.game.story_manager)
             for i in range(STAR_MAX):
-                cx, cy = w // 2 - 4.5 * 44 + i * 44, h - 170
+                cx, cy = w // 2 - (STAR_MAX - 1) / 2 * 44 + i * 44, h - 170
                 col = (255, 214, 60) if i < stars else (80, 70, 60)
                 pts = [(cx + 16 * math.cos(math.pi / 2 + k * math.pi / 5) * (1 if k % 2 == 0 else 0.45),
                         cy - 16 * math.sin(math.pi / 2 + k * math.pi / 5) * (1 if k % 2 == 0 else 0.45)) for k in range(10)]
                 pygame.draw.polygon(screen, col, pts)
-            theme.shadow_text(screen, "STAR RANK", f["label"], w // 2, h - 140, align="center")
+            theme.shadow_text(screen, "STAR LEVEL   -   BOX OFFICE $%d BILLION" % getattr(self, "takings", 0), f["label"], w // 2,
+                              h - 140, align="center")

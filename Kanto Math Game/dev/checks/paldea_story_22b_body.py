@@ -16,7 +16,7 @@ from collections import deque
 _SP = g.loader.area_data["STORY_PROGRESSION"]
 OUTS = ("INFERNAL_PASS", "ONI_MOUNTAIN", "WISTFUL_FIELDS", "MOSSFELL_CONFLUENCE", "FELLHORN_GORGE",
         "KITAKAMI_PARADISE_BARRENS", "KITAKAMI_TIMELESS_WOODS")
-CAVES = ("ONI_MOUNTAIN_CAVE", "CHILLING_WATERHEAD", "ONIS_MAW", "DREADED_DEN")
+CAVES = ("ONI_MOUNTAIN_CAVE", "ONI_MOUNTAIN_CAVE_MIDDLE", "ONI_MOUNTAIN_CAVE_TOP", "CHILLING_WATERHEAD", "ONIS_MAW", "DREADED_DEN")
 
 
 def exit_tiles(area):
@@ -44,12 +44,14 @@ for area in OUTS[3:]:
 
 print("77) the four caves: joined to the mountain only at their mouths, dark inside")
 _out = {k: set(_tm[k]["exits"].values()) for k in CAVES}
-check(_out["ONI_MOUNTAIN_CAVE"] >= {"INFERNAL_PASS", "ONI_MOUNTAIN", "ONIS_MAW"} and _out["CHILLING_WATERHEAD"] == {"ONI_MOUNTAIN"}
+check(_out["ONI_MOUNTAIN_CAVE"] == {"ONI_MOUNTAIN_CAVE_MIDDLE", "ONI_MOUNTAIN", "ONIS_MAW"} and _out["ONI_MOUNTAIN_CAVE_MIDDLE"] == {"ONI_MOUNTAIN_CAVE", "ONI_MOUNTAIN_CAVE_TOP"}
+      and _out["ONI_MOUNTAIN_CAVE_TOP"] == {"ONI_MOUNTAIN_CAVE_MIDDLE", "INFERNAL_PASS"} and _out["CHILLING_WATERHEAD"] == {"ONI_MOUNTAIN"}
       and _out["ONIS_MAW"] >= {"ONI_MOUNTAIN"} and _out["DREADED_DEN"] == {"ONI_MOUNTAIN"}, f"the caves' mouths {_out}")
 check(all(_tm[k].get("fog3d") for k in CAVES), "each cave clears to its own dark past the walls")
 for area in CAVES:   # (a cave's floor comes in pieces - Oni Mountain's cave has a chamber by Infernal Pass apart from the
     st = town(area, tiles_of(area, ".")[0])   #  rest: each piece walked has a way out, none a dead pocket)
     left, pieces = set(tiles_of(area, ".")), []
+    face = set(tiles_of(area, "/")) if area.startswith("ONI") else set()   # (climbed, 12-12; paldea_ways checks no one is stuck on foot)
     balls = {k for k, o in st.people.items() for c in _opts(o) if isinstance(c, dict) and c.get("text") == "Item ball"}
     ppl = st._people()   # (once, not per tile: Checks 12-09)
     while left:   # (an item ball in a one-tile passage is picked up and gone: its tile walked)
@@ -58,7 +60,7 @@ for area in CAVES:   # (a cave's floor comes in pieces - Oni Mountain's cave has
             t = q.popleft()
             for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                 n = (t[0] + dx, t[1] + dy)
-                if n not in seen and (st._open(n, ppl) or n in balls):
+                if n not in seen and (st._open(n, ppl) or n in balls or n in face):
                     seen.add(n)
                     q.append(n)
         left -= seen

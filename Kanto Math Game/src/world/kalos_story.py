@@ -89,14 +89,17 @@ def event(state, ev, lines, show):
             return fn(state, ev, lines, show)
     if ev.get("za_starter"):
         return _za_starter(state, ev, lines, show)
+    if ev.get("course"):
+        return _course(state, ev, lines, show)
     if ev.get("legend"):
-        return _legend(state, ev, lines)
+        from src.world import walked_legend
+        return walked_legend.event(state, ev, lines, show)
     if ev.get("rift"):
         return _rift(state, ev, show)
     if ev.get("restaurant"):
         return _restaurant_seat(state, ev["restaurant"], lines, show)
-    if ev.get("maison_multi"):
-        return _maison_multi(state)
+    if ev.get("maison_multi"):   # (true: Kalos's; "hmaison_multi": Hoenn's, with ORAS's partners - G6)
+        return _maison_multi(state, ev["maison_multi"] if isinstance(ev["maison_multi"], str) else MAISON_MULTI)
     if ev.get("maison_girl"):
         return show(maison_girl(state.game))
     if ev.get("maison"):
@@ -325,6 +328,34 @@ MAISON_PARTNERS = {
                               (699, "EXPERT_BELT", ["GIGA-IMPACT", "EARTHQUAKE", "STONE-EDGE", "FROST-BREATH"])]),
 }
 MAISON_PAIRS = {"Shauna": "Sylveon, Goodra", "Tierno": "Hawlucha, Talonflame", "Trevor": "Tyrantrum, Aurorus"}
+# Hoenn's Maison (G6, 12-14): ORAS's own partners, Bulbapedia's Battle Maison page - your rival (Brendan or May: the one
+# you're not), Wally, Maxie in Omega Ruby / Archie in Alpha Sapphire, and Steven; their Mega Stones held, as ORAS.
+_RIVAL_SETS = [(344, "LIGHT_CLAY", ["LIGHT-SCREEN", "REFLECT", "EARTH-POWER", "PSYCHIC"]),
+               (295, "ASSAULT_VEST", ["HYPER-VOICE", "FIRE-BLAST", "BLIZZARD", "SHADOW-BALL"])]
+MAISON_PARTNERS_HOENN = {
+    "Brendan": ("{rival_character}", _RIVAL_SETS), "May": ("{rival_character}", _RIVAL_SETS),   # (your rival's own picture)
+    "Wally": ("em_tp_70.png", [(475, "GALLADITE", ["PSYCHO-CUT", "CLOSE-COMBAT", "LEAF-BLADE", "SWORDS-DANCE"]),
+                            (462, "AIR_BALLOON", ["THUNDER-WAVE", "THUNDER", "REFLECT", "FLASH-CANNON"])]),
+    "Maxie": ("maxie.png", [(323, "CAMERUPTITE", ["EARTH-POWER", "FIRE-BLAST", "FLASH-CANNON", "YAWN"]),
+                            (169, "LIFE_ORB", ["CROSS-POISON", "BRAVE-BIRD", "SUPER-FANG", "ROOST"])]),
+    "Archie": ("archie.png", [(319, "SHARPEDONITE", ["CRUNCH", "AQUA-JET", "POISON-FANG", "WATERFALL"]),
+                              (169, "LIFE_ORB", ["CROSS-POISON", "BRAVE-BIRD", "SUPER-FANG", "ROOST"])]),
+    "Steven": ("steven.png", [(142, "FOCUS_SASH", ["ROCK-SLIDE", "ICE-FANG", "THUNDER-FANG", "FIRE-FANG"]),
+                              (376, "METAGROSSITE", ["METEOR-MASH", "BULLET-PUNCH", "ZEN-HEADBUTT", "HAMMER-ARM"])]),
+}
+MAISON_PAIRS.update({"Brendan": "Claydol, Exploud", "May": "Claydol, Exploud", "Wally": "Gallade, Magnezone",
+                     "Maxie": "Camerupt, Crobat", "Archie": "Sharpedo, Crobat", "Steven": "Aerodactyl, Metagross"})
+
+
+def maison_partners(game, fac=MAISON_MULTI):
+    """The Multi partners at this Maison: X's three in Kalos; in Hoenn ORAS's four (your rival, Wally, the version's
+    villain boss, Steven)."""
+    if not str(fac).startswith("hmaison"):
+        return MAISON_PARTNERS
+    rival = "Brendan" if str(getattr(game, "rival_character", "") or "").lower().startswith("brendan") else "May"
+    from src.world import hoenn as _hoenn
+    boss = "Archie" if _hoenn.version(game.story_manager) == "ALPHA_SAPPHIRE" else "Maxie"
+    return {k: MAISON_PARTNERS_HOENN[k] for k in (rival, "Wally", boss, "Steven")}
 CHATELAINES = {   # name: (sprite, Normal team, Super team)
     "Nita": ("sd_nita.png", [], [
         (641, "YACHE_BERRY", ["SUBSTITUTE", "DOUBLE-TEAM", "FOCUS-BLAST", "HURRICANE"]),
@@ -368,9 +399,10 @@ def _sets_info(name, cls, sprite, sets):
 def maison_partner(game):
     """Your Multi partner (picked at the counter): their trainer info, X's two Pokemon."""
     who = (game.story_manager.story_flags or {}).get(MAISON_PARTNER)
-    if who not in MAISON_PARTNERS:
+    table = dict(MAISON_PARTNERS, **MAISON_PARTNERS_HOENN)
+    if who not in table:
         return None
-    sprite, sets = MAISON_PARTNERS[who]
+    sprite, sets = table[who]
     return _sets_info(who, "PKMN_TRAINER", sprite, sets)
 
 
@@ -432,7 +464,7 @@ MAISON_GIRL_GIFTS = ((100, "LANSAT_BERRY", "xy_maison_lansat"), (200, "STARF_BER
 def maison_best(game):
     """The longest streak of wins in a row in any of the Maison's challenges, Normal or Super."""
     from src.world import frontier
-    return max(frontier.best(game, f) for f in frontier.KMAISON)
+    return max(frontier.best(game, f) for f in frontier.KMAISON if not f.startswith("hmaison"))   # (Kalos's own: Hoenn's girl is G6's)
 
 
 def maison_girl(game):
@@ -450,7 +482,7 @@ def maison_girl(game):
     return [f"Little girl: If you ever win {need} battles in a row here, I'll give you something special!"]
 
 
-def _maison_multi(state):
+def _maison_multi(state, multi=MAISON_MULTI):
     """{"world": "kalos_story", "maison_multi": true}: the Multi Battle receptionist - pick your partner, then the streak's
     next battle (healed first, no whiting out, BP for each win, two Chatelaines at the streak's end)."""
     from src.world import frontier
@@ -475,11 +507,111 @@ def _maison_multi(state):
             _say_then(game.current_state, [f"{who} will battle beside you."] + maison_multi_intro(game, fac),
                       lambda: game.change_state(intro))
 
-        rows = [(f"{who} ({MAISON_PAIRS[who]})", who) for who in MAISON_PARTNERS]
+        rows = [(f"{who} ({MAISON_PAIRS[who]})", who) for who in maison_partners(game, multi)]
         game.change_state(PickListState(game, state, "PICK YOUR PARTNER", rows, go))
 
-    _normal_or_super(state, MAISON_MULTI, partner)
+    _normal_or_super(state, multi, partner)
     return True
+
+
+# Rintaro's Full Course of Battles (Z-A's side missions 029 / 060 / 094 at Le Nah; 12-14 gap G1, as Z-A): the Gourmets
+# one after another with no healing between - each win goes straight on to the next course; a loss ends the meal (your
+# team is healed, as any facility's) and the next try starts again from the first course.
+# {"world": "kalos_story", "course": {"flag", "title", "stages": [battle info, ...], "lines": [[intro], ...]}, "flag"}
+def _course_battle(game, course, i):
+    from src.states.overworld.common import _start_event_battle
+    info = dict(course["stages"][i], _intro_lines=list(course["lines"][i]))
+    intro = _start_event_battle(game, game.story_manager.current_area_key, info, None)
+    battle = getattr(intro, "next_state", None) or intro
+    battle.facility = {"world": "kalos_story", "course": course, "i": i}
+    return intro
+
+
+def _course(state, ev, lines, show):
+    from src.states.overworld.common import _say_then
+    game = state.game
+    _say_then(state, list(lines or ["Rintaro: Your table is ready."]),
+              lambda: game.change_state(_course_battle(game, ev["course"], 0)))
+    return True
+
+
+def after_battle(game, info, won):
+    """A facility battle of Kalos's own (battle.facility {"world": "kalos_story"}): the Full Course's courses."""
+    course = info.get("course")
+    if not course:
+        return []
+    i = int(info.get("i", 0))
+    if not won:
+        return ["Rintaro: Ah... the meal ends here, I'm afraid. Your team has been looked after.",
+                "Rintaro: Come back hungry - the full course starts again from the first plate."]
+    if i + 1 < len(course["stages"]):
+        return lambda: game.change_state(_course_battle(game, course, i + 1))
+    game.story_manager.story_flags[course["flag"]] = True
+    return list(course.get("done") or ["Rintaro: The full course, finished. Bravo."])
+
+
+# The Holo Caster (X; 12-14 gap G2): you start with it, and it keeps the Holo Clips you've been sent to watch again -
+# each clip's own lines from its scene on the map (found by its flag), in story order.
+HOLO_CLIPS = [("xy_holo_clip", "Professor Sycamore - Route 11", None),
+              ("xy_coumarine_call", "Your rival - Coumarine City", None),
+              ("xy_lysandre_clip", "Lysandre - Coumarine City", None),
+              ("xy_r15_clip", "Lysandre - Route 15", None),
+              ("xy_r17_clip", "Your rival - Route 17", None),
+              ("xy_lysandre_broadcast", "Lysandre - to all of Kalos", None),
+              ("xy_az_crater", "Professor Sycamore - after the weapon", [
+                  "Sycamore: It's over... The ultimate weapon is gone, and Kalos is safe. Thank you, truly.",
+                  "Sycamore: There's something I want to talk to you about. Come and meet me in Couriway Town."]),
+              ("xy_looker_0", "Someone who won't give a name", None)]
+
+
+def _clip_scene(maps, flag):
+    def walk(o):
+        if isinstance(o, dict):
+            if o.get("flag") == flag and ("call" in o or "cast" in o):
+                return o
+            for v in o.values():
+                got = walk(v)
+                if got:
+                    return got
+        elif isinstance(o, list):
+            for v in o:
+                got = walk(v)
+                if got:
+                    return got
+        return None
+    return walk(maps)
+
+
+def clip_lines(game, flag, own=None):
+    """A clip's lines to play again: its scene's call and cast lines, the chime itself left out."""
+    if own:
+        return list(own)
+    from src.states.overworld import walk_town
+    maps = walk_town.custom(game)
+    sc = _clip_scene({k: v for k, v in maps.items() if not k.startswith(("KANTO", "JOHTO"))}, flag) or {}
+    out = [ln for ln in (sc.get("call") or []) if "chime" not in ln]
+    for c in sc.get("cast") or []:
+        out += [ln for ln in (c.get("lines") or []) if "chime" not in ln]
+    return out or ["(The clip has faded.)"]
+
+
+def holo_caster(bag, back_to_bag):
+    from src.states.overworld.common import _fill_names
+    from src.states.systems.pick_list import PickListState
+    game = bag.game
+    flags = game.story_manager.story_flags
+    have = [(title, i) for i, (flag, title, _own) in enumerate(HOLO_CLIPS) if flags.get(flag)]
+    if not have:
+        back_to_bag(["The Holo Caster: no Holo Clips yet."])
+        return
+
+    def chose(i):
+        if i is None:
+            back_to_bag(["You put the Holo Caster away."])
+            return
+        flag, title, own = HOLO_CLIPS[i]
+        back_to_bag(["(Holo Clip: %s)" % title] + [_fill_names(game, ln) for ln in clip_lines(game, flag, own)])
+    game.change_state(PickListState(game, bag, "HOLO CASTER", have, chose))
 
 
 # Inver's Inverse Battles (Route 18's house; X, Batch 15 - Bulbapedia's Inver page, 12-01): once a day, three of his pool
@@ -849,35 +981,6 @@ def _sky(state, ev, show):
     intro = _start_event_battle(game, getattr(state, "area_key", None) or game.story_manager.current_area_key, info, ev.get("flag"))
     _say_then(state, ["%s: You there! How about a Sky Battle? Only Pokemon that can fly or float may take part." % who],
               lambda: game.change_state(intro))
-    return True
-
-
-def _legend(state, ev, lines):
-    """{"world": "kalos_story", "legend": {"id", "name", "level", "victory_flag", "form"?, "rematch"?}}: a legendary met on a walked Lumiose map
-    (Legends: Z-A's Xerneas, Yveltal, Zygarde; batch 14d) - a wild boss battle you can catch it in, as a route's BOSS button
-    gives (a beaten, uncaught one is back the next day: legend_back), then back to the map. Towns have no BOSS button."""
-    from src.pokemon.data import Pokemon
-    from src.states.battle import WildBattleState
-    from src.states.overworld.common import _say_then
-    b, game = ev["legend"], state.game
-    raw = game.loader.fetch_specific(int(b["id"]), b.get("form") or "normal")   # (Zygarde's Complete Forme)
-    raw["name"] = raw["display_name"] = b.get("name") or raw.get("name")
-    mon = Pokemon(raw, game.assets, size_mult=2.0)
-    mon.level = int(b["level"])
-    if b.get("hp_mult"):   # (a boss with more HP: Kitakami's Bloodmoon Beast, five times - F6 12-12; taken off on a catch, battle.py)
-        mon.__dict__["_hp_mult"] = int(b["hp_mult"])
-    mon.current_hp = mon.get_max_hp()
-
-    def go():
-        battle = WildBattleState(game, mon, getattr(state, "area_key", None) or game.story_manager.current_area_key,
-                                 is_boss_battle=True)
-        battle.victory_flag = b["victory_flag"]
-        battle.back_to_town = True
-        if b.get("rematch"):   # (not a legendary, but back the next day if beaten and not caught, as one is: Kitakami's
-            import datetime    #  Bloodmoon Ursaluna, 12-09 - a catch takes the flag away again, battle.py)
-            game.story_manager.story_flags[f"legend_rematch_{b['victory_flag']}"] = datetime.date.today().toordinal()
-        game.change_state(battle)
-    _say_then(state, list(lines or []), go)
     return True
 
 

@@ -22,11 +22,11 @@ _want = {"paldea_klawf_2": (950, 16, "ROCK-TOMB"), "paldea_bombirdier_2": (962, 
 _bad = [k for k, (sp, lv, mv) in _want.items()
         if EVENTS[k]["battle"]["team"] != [sp] or EVENTS[k]["battle"]["levels"] != [lv] or mv not in EVENTS[k]["battle"].get("movesets", {}).get(str(sp), [])]
 check(not _bad, f"six Titans with their own four moves {_bad}")
-check(all(EVENTS[k]["battle"].get("movesets") == EVENTS[k.replace("_2", "_1")]["battle"].get("movesets")
+check(all({s: m[:3] for s, m in EVENTS[k]["battle"]["movesets"].items()} == EVENTS[k.replace("_2", "_1")]["battle"].get("movesets")
           for k in _want if k.endswith("_2")), "the same moves in both rounds")
 
 print("2) Clavell: Serebii's three teams, by the starter you and Nemona didn't pick")
-_tc = EVENTS["paldea_clavell"]["battle"]["team_choice"]
+_tc = EVENTS["paldea_star_office"]["battle"]["team_choice"]   # (his office since F12 12-14: Scarlet's first Clavell battle, after Penny's)
 check(_tc == {"906": [765, 460, 855, 591, 130, 911], "909": [765, 460, 855, 229, 591, 914], "912": [765, 460, 855, 130, 229, 908]},
       f"Skeledirge with Gyarados, Quaquaval with Houndoom, Meowscarada with both {_tc}")
 

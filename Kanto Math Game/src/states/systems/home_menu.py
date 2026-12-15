@@ -56,6 +56,45 @@ def entries_for(state):
     if not _radio.has_radio(game.story_manager):
         radio_open = None
 
+    def amie_open():   # (12-13: Pokemon-Amie from the MENU in every region, as on X / Y's and ORAS's lower screen)
+        from src.states.amie import AmieState
+        game.change_state(AmieState(game, game.current_state))
+    if not any(p is not None and not getattr(p, "is_egg", False) for p in game.story_manager.player_team):
+        amie_open = None
+
+    def training_open():   # (12-13: Super Training, as on X / Y's lower screen - src/states/super_training.py)
+        from src.states.super_training import SuperTrainingState
+        game.change_state(SuperTrainingState(game, game.current_state))
+    if amie_open is None:
+        training_open = None
+
+    def stoutland():   # (12-14, Alola gap G6: Stoutland Search on / off, as USUM's Ride Pager - src/world/rides.py)
+        from src.world import rides
+        line = rides.toggle_stoutland(game.story_manager)
+        if hasattr(state, "is_resuming"):
+            state.is_resuming = True
+        game.change_state(state)
+        if hasattr(state, "flash"):
+            state.flash(line, 150)
+    try:
+        _al = str(game.story_manager.get_current_region()).upper() == "ALOLA"
+    except Exception:
+        _al = False
+    if not (_al and (game.story_manager.story_flags or {}).get("al_ride_stoutland")):
+        stoutland = None
+
+    def roto_loto():   # (12-14, Alola gap G3: the Rotom Dex's daily spin - src/world/roto_loto.py)
+        from src.world import roto_loto as _rl
+        _rl.open_loto(game, state)
+    if not __import__("src.world.roto_loto", fromlist=["unlocked"]).unlocked(game.story_manager):
+        roto_loto = None
+
+    def pelago():   # (12-14, Alola gap G10: Poke Pelago's islands - src/world/pelago.py)
+        from src.states.pelago import PelagoState
+        game.change_state(PelagoState(game, state))
+    if not __import__("src.world.pelago", fromlist=["unlocked"]).unlocked(game.story_manager):
+        pelago = None
+
     def coop():
         from src.states.coop_lobby import CoopState
         game.change_state(CoopState(game, state, "host"))
@@ -64,7 +103,9 @@ def entries_for(state):
            ("JOURNAL", by_name.get("JOURNAL"), theme.RUN), ("BADGES", by_name.get("BADGES"), theme.BAG), ("PC", by_name.get("PC"), theme.POKEMON),
            ("FLY", by_name.get("FLY"), theme.RUN), ("NAV", by_name.get("NAV"), theme.POKEMON),
            ("PHONE", phone_open, theme.FIGHT), ("RADIO", radio_open, theme.RUN),
-           ("STATS", lambda: game.change_state(StatsState(game, game.current_state)), theme.MEGA),
+           ("POKETCH", __import__("src.world.poketch", fromlist=["opener"]).opener(game), theme.POKEMON),   # (Platinum's watch: src/world/poketch.py)
+           ("STATS", lambda: game.change_state(StatsState(game, game.current_state)), theme.MEGA), ("AMIE", amie_open, theme.FIGHT),
+           ("TRAINING", training_open, theme.POKEMON), ("STOUTLAND", stoutland, theme.RUN), ("ROTO LOTO", roto_loto, theme.MEGA), ("PELAGO", pelago, theme.RUN),
            ("SAVE", by_name.get("SAVE"), theme.POKEMON), ("LOAD", by_name.get("LOAD"), theme.BAG), ("CO-OP", coop, theme.MEGA),
            ("OPTIONS", by_name.get("OPTIONS"), theme.BACK), ("QUIT", "quit", theme.FIGHT)]
     return [e for e in out if e[1]]

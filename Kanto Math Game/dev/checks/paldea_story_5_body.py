@@ -57,14 +57,17 @@ def run_barrage(n=40000):
     return False
 
 
+HIM = ("sheet:pd_clavell_scarlet.png", "sheet:pd_clavell_violet.png")   # (Mr. Walksabout: Clavell's own sheet, F13 12-12)
+
+
 def walksabout(st):
     return [k for k, o in st.people.items() for c in _opts(o)
-            if isinstance(c, dict) and c.get("_look") == "sheet:kx_gentleman.png" and st._shown(c)]
+            if isinstance(c, dict) and c.get("text") == "Passerby" and c.get("_look") in HIM and st._shown(c)]
 
 
 def crowd(st):
     return [k for k, o in st.people.items() for c in _opts(o)
-            if isinstance(c, dict) and c.get("text") in ("Passerby", "Pokemon") and c.get("_look") != "sheet:kx_gentleman.png"
+            if isinstance(c, dict) and c.get("text") in ("Passerby", "Pokemon") and c.get("_look") not in HIM
             and st._shown(c)]
 
 
@@ -92,7 +95,30 @@ no_evolve()
 check(flags.get("pd_nemona_3") and story.inventory.get("FULL_HEAL", 0) >= 3, f"Nemona's Full Heals ({story.inventory.get('FULL_HEAL')})")
 heal()
 check(talk(t, "Receptionist") and flags.get("pd_iono_signup"), f"signed up at the lobby {said[:1]}")
-for r in (1, 2, 3):
+# Iono on the court goes live: her camera and a cursor (src/world/iono_hunt.py, F10 12-13)
+t = town(LV, (IC[0], IC[1] + 2)); settle(100)
+check(talk(t, "Iono"), f"Iono on the court goes live {said[:1]}")
+ih = until(("IonoHuntState",), 300)
+check(type(ih).__name__ == "IonoHuntState", "her camera over the crowd opens")
+if type(ih).__name__ == "IonoHuntState":
+    ih.draw(); settle(2)
+    _him = next(s for s, h in ih.folk if h)
+    _not = next(s for s, h in ih.folk if not h)
+    ih.folk_all, ih.folk = ih.folk, [(_not, False)]
+    ih.focus = [float(_not[0]), float(_not[1])]; _bx = ih._box(_not)
+    check(_bx is not None and ih.spot_at(_bx.center) == (_not, False), f"the cursor finds who's under it ({_bx})")
+    ih.pick(_bx.center)
+    check(ih.misses == 1 and g.current_state is ih, "the wrong one: a miss counted")
+    ih.give_up(); settle(40)
+    check(type(g.current_state).__name__ == "WalkTownState" and not flags.get("pd_walksabout_1"), "GIVE UP: back on the court")
+    t = g.current_state
+    talk(t, "Iono"); ih = until(("IonoHuntState",), 300)
+    ih.focus = [float(_him[0]), float(_him[1])]; _bx = ih._box(_him)
+    ih.folk = [(_him, True)]
+    said.clear(); ih.pick(_bx.center); settle(100)
+    battle([(602, 22), (180, 22)])
+    check(flags.get("pd_walksabout_1"), f"round 1 found on camera {said[-2:]}")
+for r in (2, 3):
     heal()
     wk = tuple(_IO["rounds"]["round_%d" % r]["walksabout"]["stand"])
     t = town(LV, (wk[0], wk[1] + 2)); settle(100)
@@ -105,13 +131,11 @@ for r in (1, 2, 3):
         check(not flags.get("pd_walksabout_%d" % r), f"round {r}: not found yet")
     if ws:
         said.clear(); t._talk(ws[0]); settle(100)
-    if r == 1:
-        battle([(602, 22), (180, 22)])
-    elif r == 2:
+    if r == 2:
         battle([(81, 22), (702, 22)])
     t = g.current_state
     check(flags.get("pd_walksabout_%d" % r), f"round {r}: found him {said[-2:]}")
-    if r == 1:
+    if r == 2:
         shot("p21_iono_stream")
 check(_so.hint(t, _so.spec(t) or {}) .startswith("All found") if _so.spec(t) else False, "all three: the done line")
 t = town(LV, (8, 10), room="gym"); settle(60)

@@ -73,7 +73,7 @@
  },
  "BATTLEBOND": {
   "name": "Battle Bond",
-  "desc": "Defeating a foe lets it become Ash-Greninja."
+  "desc": "Knocking out a foe turns Greninja into Ash-Greninja until the battle ends."
  },
  "BEADSOFRUIN": {
   "name": "Beads of Ruin",
@@ -958,6 +958,10 @@
  "SOUNDPROOF": {
   "name": "Soundproof",
   "desc": "Gives full immunity to all sound-based moves."
+ },
+ "SPECIALORDER": {
+  "name": "Special Order",
+  "desc": "When the Pokémon enters a battle, its Sp. Atk stat is boosted by 1 stage."
  },
  "SPEEDBOOST": {
   "name": "Speed Boost",

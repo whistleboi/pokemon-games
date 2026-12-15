@@ -106,18 +106,52 @@ print("43) Tulip's Emotional Spectrum Practice: sign up, Dendra's two halves, Em
 heal()
 t = town(AF, (8, 10), room="gym"); settle(60)
 check(talk(t, "Receptionist") and flags.get("pd_tulip_signup") and "dendra" in heard().lower(), f"the lobby signs you up {said[:2]}")
+from src.states.dendra_practice import FEELINGS as _FEEL
+
+
+def practice(slips=()):
+    """Copy Dendra's poses to the beat; slips: "wrong" / "late" for the first ones. The feelings she showed, in order."""
+    st, seen, slips = until(("PracticeState",), 300), [], list(slips)
+    if type(st).__name__ != "PracticeState":
+        return None
+    st.handle_events([pygame.event.Event(pygame.KEYDOWN, key=pygame.K_SPACE, unicode=" ", mod=0)])
+    for _ in range(40):
+        if g.current_state is not st:
+            break
+        if st.phase == "pose":
+            want = st.todo[0][1]
+            seen.append(want)
+            i = [f[0] for f in _FEEL].index(want)
+            how = slips.pop(0) if slips else None
+            if how == "late":
+                st.t = st.seconds
+                st.update()
+            else:
+                st.answer((i + 1) % 4 if how == "wrong" else i)
+            if len(seen) == 2:
+                g.current_state.draw()
+        st.t = 9.0   # (your pose held)
+        settle(1)
+    settle(80)
+    return seen
+
+
 t, k = go_to(AF, "Dendra")
-check(k is not None and talk(t, "Dendra") and picks("Anger", "Anger", "Anger", "Anger") and not flags.get("pd_tulip_1")
-      and "not quite" in heard().lower(), f"a wrong pose: try again {said[-2:]}")
-check(talk(t, "Dendra") and picks("Joy", "Anger", "Surprise", "Excitement") and flags.get("pd_tulip_1"),
-      f"the first half: copied {said[-1:]}")
+check(k is not None and talk(t, "Dendra"), f"Dendra in the field ({k}) {said[:1]}")
+_st = until(("PracticeState",), 300)
+if type(_st).__name__ == "PracticeState":
+    _st.leave(False); settle(80)
+check(not flags.get("pd_tulip_1") and "take your time" in heard().lower(), f"left half way: come back when you're ready {said[-1:]}")
+said.clear()
+check(talk(t, "Dendra") and practice(("wrong", "late")) == ["Joy", "Anger", "Surprise", "Excitement", "Joy", "Anger"] and flags.get("pd_tulip_1"),
+      f"the first half: a wrong one and a late one come round again {said[-1:]}")
 t, k = go_to(AF, "Emily")
 check(k is not None and talk(t, "Emily"), f"Emily ({k}) {said[:1]}")
 battle([(575, 43), (281, 43)])
 check(flags.get("pd_tulip_2"), "beat Emily")
 heal()
 t, k = go_to(AF, "Dendra")
-check(talk(t, "Dendra") and picks("Excitement", "Surprise", "Joy", "Anger", "Joy") and flags.get("pd_tulip_3"),
+check(talk(t, "Dendra") and practice() == ["Excitement", "Surprise", "Joy", "Anger", "Joy"] and flags.get("pd_tulip_3"),
       f"the second half: copied {said[-1:]}")
 t, k = go_to(AF, "Rafael")
 check(k is not None and talk(t, "Rafael"), f"Rafael ({k}) {said[:1]}")

@@ -373,6 +373,11 @@ class Game:
         if menu_snap is not None:
             menu_screens.start(self, menu_how, menu_snap, old_state, new_state)
         self.current_state.start()
+        try:   # (12-14: arriving in another area lets go of the last one's map - src/core/area_memory.py)
+            from src.core import area_memory
+            area_memory.left(self, old_state, self.current_state)
+        except Exception:
+            pass
         if hasattr(new_state, "ui_elements"):
             self.ui_manager.elements = new_state.ui_elements
 

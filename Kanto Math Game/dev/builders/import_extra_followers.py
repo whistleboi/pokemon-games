@@ -18,7 +18,7 @@ import pygame
 SRC = sys.argv[1] if len(sys.argv) > 1 else r"C:\Users\Dad\Games\Python Games\pokemon-games\sources"
 OUT = os.path.join("assets", "graphics", "dungeon", "followers")
 SINGLE = {"archaludon.png": "1018.png", "Ogerpon Teal Mask.png": "1017.png",
-          "Ogerpon Wellspring Mask.png": "1017_water_mask.png", "Terapagos Terastal Form.png": "1024_terra.png",
+          "Ogerpon Wellspring Mask.png": "1017_water_mask.png", "Terapagos Terastal Form.png": "1024_terastal.png",
           "Terapagos Stellar Form.png": "1024_stellar.png", "mega malamar.png": "687_mega.png",
           "mega victreebell.png": "71_mega.png"}
 GMAX = [[68, 94, 25], [99, 131, 809]]  # Machamp, Gengar, Pikachu / Kingler, Lapras, Melmetal

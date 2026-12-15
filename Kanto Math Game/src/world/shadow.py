@@ -8,10 +8,18 @@ Shadow Pokemon are in there too and are kept as they are). This module holds the
 - The Heart Gauge (mon.shadow = {"gauge", "max", "hidden", "seen"}): it opens (goes down) as the Pokemon battles,
   walks with you, stays at the Day Care, is calmed out of Hyper Mode, or is given a cologne. Five bars; the gauge's max
   comes from the disc's own Shadow data (SHADOW_DATA in orre_area_data.json) or, failing that, from its level.
-- Moves: a snagged Pokemon knows SHADOW-RUSH and its own moves are hidden ("????"); one is revealed for each bar the
-  gauge drops, all four by the last bar (XD).
-- Hyper Mode: in battle a Shadow Pokemon may lose control (more often the fuller its gauge); then it may ignore what you
-  ask and use a Shadow move. CALL (in place of RUN) calms it, which opens the gauge a little too.
+- Moves: a snagged Pokemon knows its disc's Shadow moves (SHADOW_MOVES; SHADOW_DATA "moves") and its own moves are
+  hidden ("????"); one is revealed for each bar the gauge drops, all by the last bar, four moves in all (XD).
+- Hyper Mode (Colosseum's Shadows) and Reverse Mode (XD's), as Bulbapedia's two pages give them (Orre canon gaps G6, 12-13;
+  the natures are Systems' game-wide ones):
+  Hyper Mode: only when you order Shadow Rush, by its nature and the bars left (HYPER_ENTER); going in takes its turn. In it,
+  Shadow Rush crits 90% of the time it wouldn't; any other order may be ignored, by nature (HYPER_ACTS: another of its moves,
+  "attacks" a trainer, hits itself, does nothing, fumbles its item or its Ball - those two always fail here); it may come to
+  its senses on its own (1/256 a turn).
+  Reverse Mode: after any move, by species and how far its heart has opened (REVERSE_GROUPS: the closer to open, the likelier);
+  costs no turn; it loses 1/16 of its HP (+-1) at each turn's end.
+  Both: no items but Scents (HYPER_ITEM); CALL ends either (Hyper: its nature's share off the gauge, HYPER_CALL; Reverse:
+  OPEN_CALL), so does a Scent, fainting, the Day Care, purifying. Both last after the battle (saved).
 - At 0 the heart is open: it can be purified (the Relic Stone, the Purify Chamber: StoryManager.purify_shadow).
 - The dark aura (the Aura Reader, Q10) shows only once Rui (or the Aura Reader) is with you: flag "aura_reader".
 Stored Exp. (XD) is not used: Shadow Pokemon level as before, so Jordan's Shadow evolutions still happen (asked 11-20).
@@ -20,6 +28,11 @@ import math
 import random
 
 SHADOW_RUSH = "SHADOW-RUSH"
+# XD's eighteen Shadow moves (assets/data/moves.json; each Shadow's own set is SHADOW_DATA "moves" - Colosseum's Shadows
+# know Shadow Rush only, as on that disc. Orre canon gaps G3, 12-13.)
+SHADOW_MOVES = ("SHADOW-RUSH", "SHADOW-BLITZ", "SHADOW-BREAK", "SHADOW-END", "SHADOW-BLAST", "SHADOW-WAVE", "SHADOW-RAVE",
+                "SHADOW-STORM", "SHADOW-FIRE", "SHADOW-BOLT", "SHADOW-CHILL", "SHADOW-HALF", "SHADOW-DOWN", "SHADOW-MIST",
+                "SHADOW-PANIC", "SHADOW-HOLD", "SHADOW-SHED", "SHADOW-SKY")
 BARS = 5
 SNAG_MACHINE = "SNAG_MACHINE"
 AURA_FLAG = "aura_reader"
@@ -30,7 +43,32 @@ OPEN_STEPS = (64, 0.01)  # every 64 steps in the party
 OPEN_CALL = 0.03        # calmed out of Hyper Mode by a call
 OPEN_DAYCARE = (100, 0.02)
 COLOGNES = {"JOY_SCENT": 0.10, "EXCITE_SCENT": 0.15, "VIVID_SCENT": 0.25, "TIME_FLUTE": 1.0}
-HYPER_CHANCE = 0.12      # at a full gauge, per action (less as it opens)
+HYPER_CHANCE = 0.12      # (old; unused since G6)
+
+# Hyper Mode by nature (Bulbapedia "Hyper Mode", 12-13): six groups
+_NG = {"A": "ADAMANT BASHFUL HARDY RELAXED", "B": "CALM LONELY MODEST TIMID", "C": "BOLD BRAVE LAX QUIRKY SASSY",
+       "D": "HASTY IMPISH NAUGHTY RASH", "E": "CAREFUL DOCILE QUIET SERIOUS", "F": "GENTLE JOLLY MILD NAIVE"}
+NATURE_GROUP = {n: g for g, ns in _NG.items() for n in ns.split()}
+# % to go in when ordered Shadow Rush, by bars left 5, 4, 3, 2, 1, 0
+HYPER_ENTER = {"A": (30, 70, 70, 70, 50, 25), "B": (30, 25, 20, 15, 10, 5), "C": (50, 40, 30, 20, 10, 5),
+               "D": (50, 40, 40, 30, 25, 12), "E": (20, 20, 15, 15, 10, 5), "F": (50, 50, 50, 50, 50, 50)}
+HYPER_ACT_KEYS = ("move", "trainer", "player", "self", "nothing", "item", "switch", "obey")
+HYPER_ACTS = {"A": (20, 10, 10, 10, 10, 10, 20, 10), "B": (5, 10, 5, 20, 20, 5, 25, 10), "C": (20, 20, 20, 10, 5, 5, 10, 10),
+              "D": (30, 10, 5, 5, 30, 5, 5, 10), "E": (12, 12, 12, 12, 12, 12, 12, 16), "F": (40, 5, 5, 5, 5, 25, 5, 10)}
+HYPER_CALL = {"SASSY": 150, "BRAVE": 225, "ADAMANT": 225, "NAUGHTY": 225, "BOLD": 225, "RELAXED": 225, "LAX": 225, "MILD": 225,
+              "QUIRKY": 225, "LONELY": 450, "TIMID": 450, "SERIOUS": 450, "DOCILE": 600}   # (the rest 300; heart points)
+HYPER_RUSH_CRIT = 0.9
+HYPER_CALM = 1 / 256
+# Reverse Mode by species (Bulbapedia "Reverse Mode", 12-13): % by bars opened - none, 1st, 2nd, 3rd, 4th (and open)
+REVERSE_GROUPS = (
+    ((0, 2, 5, 10, 15), {70, 113, 167, 175, 179, 220, 316, 343, 363}),
+    ((0, 5, 10, 15, 20), {12, 37, 49, 51, 83, 86, 108, 131, 177, 219, 228, 273, 285, 303, 315, 322, 361}),
+    ((0, 10, 15, 20, 30), {20, 46, 52, 58, 78, 82, 88, 90, 105, 107, 112, 114, 115, 122, 149, 204, 277, 296, 299, 301, 310,
+                           318, 334, 355}),
+    ((0, 25, 25, 40, 40), {17, 21, 55, 62, 97, 100, 106, 121, 125, 126, 127, 165, 216, 261, 280, 302, 337, 338, 354}),
+    ((0, 20, 35, 50, 50), {15, 24, 57, 85, 103, 123, 128, 143, 144, 145, 146, 249, 335, 373}))
+REVERSE_DEFAULT = (0, 10, 15, 20, 30)   # (Jordan's own Shadows, evolved ones: the middle group)
+HYPER_ITEM_OK = ("JOY_SCENT", "EXCITE_SCENT", "VIVID_SCENT")
 
 
 def _form(game, mon_or_id):
@@ -55,6 +93,13 @@ def base_id(game, mon):
 def data_for(game, mon):
     """The disc's Shadow data for this form (heart gauge, catch rate, its Shadow moves), or {}."""
     return (game.loader.area_data.get("SHADOW_DATA") or {}).get(str(getattr(mon, "id", mon))) or {}
+
+
+def shadow_moves(game, mon):
+    """The disc's Shadow moves for this form ([] for anything that isn't a Shadow Pokemon; Shadow Rush if it has none)."""
+    if not is_shadow(game, mon):
+        return []
+    return [m for m in (data_for(game, mon).get("moves") or []) if m in SHADOW_MOVES][:4] or [SHADOW_RUSH]
 
 
 def can_snag(game, mon):
@@ -90,8 +135,12 @@ def make_shadow(game, mon):
     if not getattr(mon, "moves", None):   # (a Pokemon made for a battle gets its moves when it first fights)
         from src.pokemon import moves as movelib
         movelib.ensure_moves(game, mon)
-    moves = [m for m in (getattr(mon, "moves", None) or []) if m != SHADOW_RUSH]
-    mon.shadow = {"gauge": full, "max": full, "hidden": moves[:4], "hyper": False}
+    moves = [m for m in (getattr(mon, "moves", None) or []) if m not in SHADOW_MOVES]
+    if len(moves) < 4:   # (its Shadow moves took slots in battle: its own four come back when purified, as in XD)
+        from src.pokemon import moves as movelib
+        moves += [m for m in reversed(movelib.default_moves(game, mon)) if m not in moves and m not in SHADOW_MOVES
+                  and m != movelib.FALLBACK][:4 - len(moves)]
+    mon.shadow = {"gauge": full, "max": full, "hidden": moves[:4], "hyper": False, "smoves": shadow_moves(game, mon)}
     _refresh_moves(mon)
     return mon
 
@@ -109,10 +158,11 @@ def is_open(mon):
 
 
 def _refresh_moves(mon):
-    """SHADOW-RUSH plus the hidden moves this gauge has revealed (one per bar gone, all at the last bar)."""
+    """Its Shadow moves plus the hidden moves this gauge has revealed (one per bar gone, all at the last bar), four at most."""
     s = mon.shadow
+    sm = list(s.get("smoves") or [SHADOW_RUSH])
     shown = max(0, min(len(s["hidden"]), BARS - bars(mon) if bars(mon) > 1 else len(s["hidden"])))
-    mon.moves = [SHADOW_RUSH] + s["hidden"][:shown][:3]
+    mon.moves = sm + s["hidden"][:shown][:max(0, 4 - len(sm))]
 
 
 def open_heart(game, mon, share, why=""):
@@ -137,8 +187,7 @@ def after_battle(game, team, fought):
     lines = []
     for mon in team:
         if mon is not None and getattr(mon, "shadow", None) and id(mon) in {id(m) for m in fought}:
-            mon.shadow["hyper"] = False
-            lines += open_heart(game, mon, OPEN_BATTLE)
+            lines += open_heart(game, mon, OPEN_BATTLE)   # (G6: Hyper / Reverse Mode last after the battle, as both games)
     return lines
 
 
@@ -162,6 +211,7 @@ def walked(game, steps=1):
         while d >= every:
             d -= every
             for mon in kept:
+                mon.shadow["hyper"] = False   # (the Day Care brings it out of Hyper / Reverse Mode)
                 open_heart(game, mon, share)
         story.story_flags["_shadow_dc_steps"] = d
     return lines
@@ -170,37 +220,102 @@ def walked(game, steps=1):
 def cologne(game, mon, item):
     if item not in COLOGNES or not getattr(mon, "shadow", None):
         return []
-    return [f"{mon.display_name.upper()} enjoyed the scent!"] + open_heart(game, mon, COLOGNES[item])
+    out = [f"{mon.display_name.upper()} enjoyed the scent!"]
+    if mon.shadow.get("hyper"):
+        mon.shadow["hyper"] = False
+        out.append(f"{mon.display_name.upper()} came to its senses!")
+    return out + open_heart(game, mon, COLOGNES[item])
 
 
-# ------------------------------------------------------------------ Hyper Mode (in battle)
-def maybe_hyper(game, mon):
-    """At its action: does it lose control? (Lines, or [].)"""
+# ------------------------------------------------------------------ Hyper Mode / Reverse Mode (in battle; G6)
+def mode_of(game, mon):
+    """"hyper" (Colosseum's Shadows, and any not from XD) or "reverse" (XD's)."""
+    return "reverse" if (data_for(game, mon) or {}).get("game") == "xd" else "hyper"
+
+
+def in_mode(mon):
     s = getattr(mon, "shadow", None)
-    if not s or s["hyper"] or s["gauge"] <= 0:
+    return bool(s and s.get("hyper"))
+
+
+def mode_name(game, mon):
+    return "REVERSE MODE" if mode_of(game, mon) == "reverse" else "HYPER MODE"
+
+
+def _nature(mon):
+    from src.pokemon import natures
+    return natures.of(mon)
+
+
+def hyper_enter_chance(mon):
+    left = max(0, min(BARS, bars(mon)))
+    return HYPER_ENTER[NATURE_GROUP.get(_nature(mon), "C")][BARS - left] / 100
+
+
+def reverse_chance(game, mon):
+    row = next((r for r, ids in REVERSE_GROUPS if base_id(game, mon) in ids), REVERSE_DEFAULT)
+    opened = max(0, min(4, BARS - bars(mon)))
+    return row[opened] / 100
+
+
+def hyper_act(mon, rng=random):
+    """In Hyper Mode, ordered anything but Shadow Rush: what it does (one of HYPER_ACT_KEYS)."""
+    w = HYPER_ACTS[NATURE_GROUP.get(_nature(mon), "C")]
+    r = rng.random() * sum(w)
+    for k, x in zip(HYPER_ACT_KEYS, w):
+        r -= x
+        if r < 0:
+            return k
+    return "obey"
+
+
+def try_hyper(game, mon, move, rng=random):
+    """Ordered a move: a Colosseum Shadow may go into Hyper Mode (only for Shadow Rush). Lines if it did (its turn is spent)."""
+    s = getattr(mon, "shadow", None)
+    if not s or s.get("hyper") or mode_of(game, mon) != "hyper" or move != SHADOW_RUSH:
         return []
-    if random.random() < HYPER_CHANCE * s["gauge"] / max(1, s["max"]):
+    if rng.random() < hyper_enter_chance(mon):
         s["hyper"] = True
-        return [f"{mon.display_name.upper()} went into Hyper Mode!"]
+        n = mon.display_name.upper()
+        return [f"{n}'s emotions rose to a fever pitch!", "It entered HYPER MODE!"]
     return []
 
 
-def hyper_override(mon):
-    """In Hyper Mode, half the time it ignores you: the move it uses instead (SHADOW-RUSH), else None."""
+def try_reverse(game, mon, rng=random):
+    """It used a move: an XD Shadow may go into Reverse Mode (no turn spent). Lines."""
     s = getattr(mon, "shadow", None)
-    if s and s["hyper"] and random.random() < 0.5:
-        return SHADOW_RUSH
-    return None
+    if not s or s.get("hyper") or mode_of(game, mon) != "reverse":
+        return []
+    if rng.random() < reverse_chance(game, mon):
+        s["hyper"] = True
+        return [f"{mon.display_name.upper()} went into REVERSE MODE!"]
+    return []
+
+
+def reverse_chip(mon, max_hp, rng=random):
+    """Reverse Mode's end-of-turn damage: a sixteenth of its max HP, one more or less at random."""
+    return max(1, max_hp // 16 + rng.choice((-1, 0, 1)))
 
 
 def call(game, mon):
-    """CALL: calms a Pokemon in Hyper Mode (and opens its heart a little); else it just perks up."""
+    """CALL: brings a Pokemon out of Hyper / Reverse Mode (and opens its heart); else it just perks up."""
     name = mon.display_name.upper()
     s = getattr(mon, "shadow", None)
     if s and s["hyper"]:
         s["hyper"] = False
-        return [f"{game.player_name} called out to {name}!", f"{name} came to its senses!"] + open_heart(game, mon, OPEN_CALL)
+        out = [f"{game.player_name} called out to {name}!", f"{name} came to its senses from the trainer's call!"]
+        if mode_of(game, mon) == "hyper":
+            amt = HYPER_CALL.get(_nature(mon), 300)
+            return out + open_heart(game, mon, amt / max(1, s["max"]))
+        return out + open_heart(game, mon, OPEN_CALL)
     return [f"{game.player_name} called out to {name}!", f"{name} is paying attention!"]
+
+
+def item_blocked(game, mon, item):
+    """No items for a Pokemon in Hyper / Reverse Mode, but Scents: the line, or None."""
+    if in_mode(mon) and item not in HYPER_ITEM_OK:
+        return f"{mon.display_name.upper()} is in {mode_name(game, mon)}! It won't accept an item!"
+    return None
 
 
 def damage_mult(game, attacker, defender, move_type):
@@ -219,14 +334,15 @@ def to_record(mon):
 def from_record(mon, rec):
     if rec:
         mon.shadow = {"gauge": int(rec.get("gauge", 0)), "max": int(rec.get("max", 1)),
-                      "hidden": list(rec.get("hidden") or []), "hyper": False}
+                      "hidden": list(rec.get("hidden") or []), "hyper": bool(rec.get("hyper")),   # (G6: kept)
+                      "smoves": list(rec.get("smoves") or [SHADOW_RUSH])}   # (older saves: Shadow Rush, as they had)
 
 
 def purified(mon):
     """Purified: the Shadow record goes, its own moves come back."""
     s = getattr(mon, "shadow", None)
     if s:
-        mon.moves = list(s["hidden"]) or [m for m in mon.moves if m != SHADOW_RUSH]
+        mon.moves = list(s["hidden"]) or [m for m in mon.moves if m not in SHADOW_MOVES]
         mon.shadow = None
     return mon
 

@@ -49,12 +49,23 @@ def slots(area, kind):
     return season_table(area).get(kind) or []
 
 
+def _lucky():
+    from src.ui import theme
+    if getattr(theme, "GAME", None) is None:
+        return 0
+    from src.world import boosts   # (any source's: src/world/boosts.py)
+    return int(boosts.add(theme.GAME.story_manager, "lucky"))
+
+
 def pick(area, kind, rng=None):
     """(species, level) from the slot the dice land on, else None."""
     sl = slots(area, kind)
     if not sl:
         return None
     rng = rng or random
+    _lk = _lucky()   # (a Lucky Pass Power working: the uncommon slots come up more - Black 2's C-Gear, 12-13)
+    if _lk:
+        sl = [(sp, form, float(c) ** (1 - 0.15 * _lk), lo, hi) for sp, form, c, lo, hi in sl]
     roll = rng.uniform(0, sum(s[2] for s in sl))
     for sp, form, chance, lo, hi in sl:
         roll -= chance

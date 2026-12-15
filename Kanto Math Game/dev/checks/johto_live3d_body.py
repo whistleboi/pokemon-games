@@ -19,6 +19,7 @@ def check(c, m):
 
 g.dungeon_routes = True; g.walk_towns = True; g.live3d_headless = True
 story.starting_region = "JOHTO"
+story.day_night = False   # (12-14: the scenes as drawn, whatever the hour - the light of the day is day_light's own suite)
 story.story_flags.update({"received_starter_johto": True})
 
 
@@ -250,15 +251,65 @@ while _time.time() - _t0 < 2.6:
     _n = (getattr(t, "_live_key", None) or (0, 0, ""))[2].split("/")[-1]
     if not _seen or _seen[-1] != _n:
         _seen.append(_n)
+        if _n == "T24GYM0101_w3.png":   # (half way: the switch half turned, the pipe on its way up)
+            pygame.image.save(g.screen, "dev/checks/out/johto_cianwood_switch.png")
     _time.sleep(0.02)
 check(story.story_flags.get("cianwood_gym_waterfall_off") and str(_k0).endswith("T24GYM0101.png")
       and _seen == ["T24GYM0101_w%d.png" % k for k in range(1, 6)] + ["T24GYM0101_off.png"],
       f"...the waterfall stops and the live scene plays the pipe rising, then rests stopped ({_k0} -> {_seen})")
 check(all(live3d.scene_of(g, "ss_ground/T24GYM0101_w%d.png" % k, None, True) is not None for k in range(1, 6)), "...its five in-between scenes are there")
+import numpy as _np   # (#150, 12-14: the switch spins one turn on its axle as the winch goes - SoulSilver's a/1/0/6 #150 - back at rest after)
+_s0 = _np.load("assets/3d/johto/T24GYM0101.npz"); _s3 = _np.load("assets/3d/johto/T24GYM0101_w3.npz"); _sf = _np.load("assets/3d/johto/T24GYM0101_off.npz")
+_spin = [k for k in _s0.files if k.startswith("v") and k in _s3.files and _s0[k].shape == _s3[k].shape and len(_s0[k]) < 200
+         and _np.abs(_s0[k][:, :3].mean(0) - _s3[k][:, :3].mean(0)).max() < 0.05 and _np.abs(_s0[k][:, :3] - _s3[k][:, :3]).max() > 0.5]
+check(len(_spin) == 1 and any(_sf[k].shape == _s0[_spin[0]].shape and _np.allclose(_sf[k], _s0[_spin[0]]) for k in _sf.files if k.startswith("v")),
+      f"...and the switch turns as it goes: half round in the middle scene, about its own middle, at rest again once stopped ({_spin})")
 g.walk_town_room = None
 t = town("CIANWOOD_CITY", "gym")
 check(t._live() and t._live_key[2].endswith("T24GYM0101_off.png") and not getattr(t, "_pic_play", None), "...come back later: stopped at once, nothing played again")
 story.story_flags.pop("cianwood_gym_waterfall_off", None)
+
+print("4c) props that move by themselves, as SoulSilver plays them (12-14; j_anims.py: falls, whirlpools, the fountain, the Game Corner)")
+import numpy as _np
+for _z, _what in (("R45", "Route 45's falls"), ("T25", "Goldenrod's fountain and flags"), ("W41", "the Whirl Islands' whirlpools"),
+                  ("T25R1101", "the Game Corner's machines"), ("T27GYM0101", "Ecruteak Gym's lights")):
+    _p = os.path.join("assets", "3d", "johto", _z + ".npz")
+    _d = _np.load(_p)
+    _ids = [k[2:] for k in _d.files if k.startswith(("ta", "tp"))]
+    _sc = live3d.Scene(_p)
+    _v = _np.concatenate([_d["v" + i][:, :3] for i in _ids]) if _ids else _np.zeros((1, 3))
+    _c = (_v.min(0) + _v.max(0)) / 2 if len(_ids) else _np.zeros(3)
+    _i = _ids[0] if _ids else None
+    if _i:   # (the camera on one moving part, close: its first frame and a moment later)
+        _vi = _d["v" + _i][:, :3]; _c = _vi[:3].mean(0)   # (its first triangle: one part can be several falls or whirlpools)
+    _cam = live3d.follow(float(_c[0]), float(_c[1]), float(_c[2]), 35.0, 5.0, 0.0, 40.0)
+    _a = pygame.surfarray.array3d(_sc.render((240, 180), dict(_cam, t=0.0))).astype(int)
+    _changed = max(int((_np.abs(pygame.surfarray.array3d(_sc.render((240, 180), dict(_cam, t=_k / 30 + 1e-3))).astype(int) - _a).sum(2) > 12).sum())
+                   for _k in (3, 7, 12, 20))
+    check(len(_ids) and len(_sc.__dict__.get("_anim") or {}) == len(_ids) and _changed > 20,
+          f"{_what} move ({len(_ids)} moving parts in {_z}; {_changed} pixels change in a moment)")
+    if _z == "T25":
+        pygame.image.save(_sc.render((480, 360), dict(_cam, t=0.4)), "dev/checks/out/johto_props_goldenrod.png")
+_sc = live3d.Scene(os.path.join("assets", "3d", "johto", "T21PC0101.npz"))
+check(not _sc.__dict__.get("_anim"), "...a place with none (Cherrygrove's Center) has no moving parts")
+
+print("4d) props whose joints move, as SoulSilver plays them (12-14; j_anims.joint_frames: windmills, signs, the yacht, the engine)")
+for _z, _what in (("T20", "New Bark's windmill turns"), ("T21", "Cherrygrove's shop sign swings"), ("T26", "Olivine's signs swing and its yacht rocks"),
+                  ("P01R0307", "the S.S. Aqua's engine runs"), ("D15R0101", "Sprout Tower's pillar sways")):
+    _p = os.path.join("assets", "3d", "johto", _z + ".npz")
+    _d = _np.load(_p)
+    _ids = [k[2:] for k in _d.files if k.startswith("tm")]
+    _sc = live3d.Scene(_p)
+    _c = _d["v" + _ids[0]][:3, :3].mean(0) if _ids else _np.zeros(3)
+    _cam = live3d.follow(float(_c[0]), float(_c[1]), float(_c[2]), 35.0, 6.0, 0.0, 40.0)
+    _a = pygame.surfarray.array3d(_sc.render((240, 180), dict(_cam, t=0.0))).astype(int)
+    _changed = max(int((_np.abs(pygame.surfarray.array3d(_sc.render((240, 180), dict(_cam, t=_k / 30 + 1e-3))).astype(int) - _a).sum(2) > 12).sum())
+                   for _k in (5, 15, 30, 60))
+    _still = all(_np.isfinite(_d["tm" + i]).all() and abs(_np.linalg.det(_d["tm" + i][0, :9].reshape(3, 3).astype(float))) > 0.2 for i in _ids)
+    check(len(_ids) and _still and _changed > 20, f"{_what} ({len(_ids)} jointed parts in {_z}; {_changed} pixels change in a moment)")
+    if _z == "T20":
+        for _k in (0, 4):
+            pygame.image.save(_sc.render((480, 360), dict(_cam, t=_k / 30)), f"dev/checks/out/johto_props_windmill{_k}.png")
 
 print("5) the checks-only switch off: New Bark still loads and draws (its flat picture is gone, Jordan 11-24: 3D only)")
 g.live3d = False

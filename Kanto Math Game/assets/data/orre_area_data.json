@@ -5,8 +5,27 @@
     "328": 10,
     "446": 2
   },
+  "ORRE_SAFARI_ZONE_PERCENTAGES": {"23": 7, "163": 7, "56": 7, "52": 7, "29": 7, "32": 7, "43": 7, "16": 7, "261": 7, "19": 7, "161": 7, "21": 7, "276": 7, "263": 7, "10": 7, "314": 7, "165": 7, "290": 7, "25": 7, "204": 7, "127": 7, "123": 7, "285": 7, "167": 7, "48": 7, "313": 7, "13": 7, "265": 7, "193": 7, "339": 7, "318": 7, "170": 7, "147": 7, "349": 7, "118": 7, "116": 7, "370": 7, "226": 7, "211": 7, "369": 7, "223": 7, "283": 7, "72": 7, "320": 7, "278": 7, "351": 7, "132": 7, "352": 7, "108": 7, "327": 7, "359": 7, "228": 7, "198": 7, "63": 7, "358": 7, "96": 7, "203": 7, "122": 7, "177": 7, "280": 7, "325": 7, "202": 7, "201": 7, "366": 7, "341": 7, "98": 7, "270": 7, "183": 7, "60": 7, "54": 7, "90": 7, "79": 7, "120": 7, "194": 7, "225": 7, "124": 7, "86": 7, "215": 7, "361": 7, "363": 7, "220": 7, "35": 7, "104": 7, "50": 7, "206": 7, "39": 7, "246": 7, "66": 7, "46": 7, "231": 7, "111": 7, "27": 7, "213": 7, "216": 7, "41": 7, "304": 7, "343": 7, "374": 7, "337": 7, "296": 7, "303": 7, "307": 7, "338": 7, "328": 7, "293": 7, "222": 7, "355": 7, "92": 7, "74": 7, "200": 7, "299": 7, "95": 7, "302": 7, "353": 7, "69": 7, "331": 7, "102": 7, "187": 7, "315": 7, "273": 7, "191": 7, "114": 7, "357": 7, "58": 7, "77": 7, "37": 7, "88": 7, "316": 7, "109": 7, "126": 7, "322": 7, "336": 7, "218": 7, "324": 7, "190": 7, "113": 7, "241": 7, "300": 7, "287": 7, "235": 7, "209": 7, "234": 7, "128": 7, "335": 7, "125": 7, "309": 7, "81": 7, "179": 7, "312": 7, "311": 7, "100": 7, "371": 7, "84": 7, "83": 7, "207": 7, "227": 7, "333": 7},
   "STORY_PROGRESSION": {
     "OUTSKIRT_STAND": {
+      "mart_stock": [
+        "ANTIDOTE",
+        "AWAKENING",
+        "BURN_HEAL",
+        "ICE_HEAL",
+        "PARALYZE_HEAL",
+        "FULL_HEAL@flag:orre_wakin",
+        "POKE_BALLS@flag:got_snag_machine",
+        "GREAT_BALL@flag:got_snag_machine",
+        "ULTRA_BALL@flag:orre_duking_plusle",
+        "NET_BALL@flag:orre_duking_plusle",
+        "NEST_BALL@flag:orre_duking_plusle",
+        "TIMER_BALL@flag:orre_duking_plusle",
+        "SUPER_POTION@flag:orre_part2",
+        "HYPER_POTION@flag:orre_part2",
+        "REVIVE@flag:orre_part2",
+        "POKE_SNACK@flag:orre_part2$300"
+      ],
       "area_type": "town",
       "route_name": "Outskirt Stand",
       "region": "ORRE",
@@ -34,6 +53,18 @@
           "door": "cycle",
           "target_area": "PHENAC_CITY",
           "condition": "orre_beat_willie"
+        },
+        {
+          "text": "Shopping Mall",
+          "door": "cycle",
+          "target_area": "ORRE_SHOPPING_MALL",
+          "condition": "received_starter_orre"
+        },
+        {
+          "text": "Safari Zone",
+          "door": "cycle",
+          "target_area": "ORRE_SAFARI_GATE",
+          "condition": "received_starter_orre"
         }
       ],
       "next_area": "ORRE_DESERT"
@@ -201,6 +232,35 @@
       ]
     },
     "PHENAC_CITY": {
+      "mart_stock": [
+        "ANTIDOTE",
+        "AWAKENING",
+        "BURN_HEAL",
+        "ICE_HEAL",
+        "PARALYZE_HEAL",
+        "POTION",
+        "SUPER_POTION",
+        "FULL_HEAL",
+        "GUARD_SPEC",
+        "DIRE_HIT",
+        "X_ATTACK",
+        "X_DEFENSE",
+        "X_SPEED",
+        "X_ACCURACY",
+        "X_SP_ATK",
+        "POKE_BALLS@flag:got_snag_machine",
+        "GREAT_BALL@flag:got_snag_machine",
+        "ULTRA_BALL@flag:orre_part2",
+        "HYPER_POTION@flag:orre_part2",
+        "REVIVE@flag:orre_part2",
+        "HP_UP@flag:orre_part2",
+        "PROTEIN@flag:orre_part2",
+        "IRON@flag:orre_part2",
+        "CARBOS@flag:orre_part2",
+        "CALCIUM@flag:orre_part2",
+        "ZINC@flag:orre_part2",
+        "POKE_SNACK@flag:orre_part2$300"
+      ],
       "area_type": "town",
       "route_name": "Phenac City",
       "region": "ORRE",
@@ -361,6 +421,16 @@
           "target_area": "REALGAM_TOWER",
           "condition": "orre_data_rom_given",
           "door": "cycle"
+        },
+        {
+          "text": "Shopping Mall",
+          "door": "cycle",
+          "target_area": "ORRE_SHOPPING_MALL"
+        },
+        {
+          "text": "Safari Zone",
+          "door": "cycle",
+          "target_area": "ORRE_SAFARI_GATE"
         }
       ],
       "next_area": "ORRE_DESERT",
@@ -409,7 +479,7 @@
           {
             "name": "Teacher Holen",
             "class": "COLOSSEUM",
-            "sprite": "orre_chaser_m.png",
+            "sprite": "orre_g5_teacher.png",
             "team": [
               366,
               255,
@@ -429,7 +499,7 @@
           {
             "name": "Teacher Glais",
             "class": "COLOSSEUM",
-            "sprite": "acetrainer_m.png",
+            "sprite": "orre_g5_teacher.png",
             "is_boss_battle": true,
             "team": [
               120,
@@ -587,6 +657,22 @@
       }
     },
     "ORRE_POKE_SPOTS": {
+      "wild_levels": {
+        "species": {
+          "27": [
+            10,
+            23
+          ],
+          "207": [
+            10,
+            20
+          ],
+          "328": [
+            10,
+            20
+          ]
+        }
+      },
       "area_type": "wild_route",
       "route_name": "Rock Poke Spot",
       "region": "ORRE",
@@ -665,6 +751,27 @@
       "next_area": "ORRE_DESERT"
     },
     "PYRITE_TOWN": {
+      "mart_stock": [
+        "SUPER_POTION",
+        "HYPER_POTION",
+        "FULL_HEAL",
+        "REVIVE",
+        "ANTIDOTE",
+        "AWAKENING",
+        "BURN_HEAL",
+        "ICE_HEAL",
+        "PARALYZE_HEAL",
+        "GUARD_SPEC@flag:orre_part2",
+        "DIRE_HIT@flag:orre_part2",
+        "X_ATTACK@flag:orre_part2",
+        "X_DEFENSE@flag:orre_part2",
+        "X_SPEED@flag:orre_part2",
+        "X_ACCURACY@flag:orre_part2",
+        "X_SP_ATK@flag:orre_part2",
+        "POKE_BALLS@flag:got_snag_machine",
+        "GREAT_BALL@flag:got_snag_machine",
+        "POKE_SNACK@flag:xd_exol_beaten$300"
+      ],
       "area_type": "town",
       "route_name": "Pyrite Town",
       "region": "ORRE",
@@ -775,6 +882,16 @@
           "door": "cycle",
           "target_area": "ORRE_BATTLE_FRONTIER",
           "condition": "beat_orre_champion"
+        },
+        {
+          "text": "Shopping Mall",
+          "door": "cycle",
+          "target_area": "ORRE_SHOPPING_MALL"
+        },
+        {
+          "text": "Safari Zone",
+          "door": "cycle",
+          "target_area": "ORRE_SAFARI_GATE"
         }
       ],
       "next_area": "PHENAC_CITY",
@@ -932,7 +1049,8 @@
           "badge_reward": "PYRITE",
           "rewards": {
             "balls": 5,
-            "TM064": 1
+            "TM064": 1,
+            "TM175": 1
           },
           "dialogue": {
             "intro": [
@@ -1344,7 +1462,10 @@
           "double": true,
           "rewards": {
             "balls": 2
-          }
+          },
+          "gone_flags": [
+            "orre_dakim_mt_battle"
+          ]
         },
         {
           "name": "Roller Boy Pike",
@@ -1373,7 +1494,10 @@
           "double": true,
           "rewards": {
             "balls": 2
-          }
+          },
+          "gone_flags": [
+            "orre_dakim_mt_battle"
+          ]
         },
         {
           "name": "Bandana Guy Geats",
@@ -1409,7 +1533,10 @@
           "double": true,
           "rewards": {
             "balls": 2
-          }
+          },
+          "gone_flags": [
+            "orre_dakim_mt_battle"
+          ]
         },
         {
           "name": "Hunter Geare",
@@ -1440,7 +1567,10 @@
           "double": true,
           "rewards": {
             "balls": 2
-          }
+          },
+          "gone_flags": [
+            "orre_dakim_mt_battle"
+          ]
         },
         {
           "name": "Bandana Guy Loba",
@@ -1469,7 +1599,10 @@
           "double": true,
           "rewards": {
             "balls": 2
-          }
+          },
+          "gone_flags": [
+            "orre_dakim_mt_battle"
+          ]
         },
         {
           "name": "Bodybuilder Akmen",
@@ -1498,7 +1631,10 @@
           "double": true,
           "rewards": {
             "balls": 2
-          }
+          },
+          "gone_flags": [
+            "orre_dakim_mt_battle"
+          ]
         },
         {
           "name": "Rider Raleen",
@@ -1534,7 +1670,10 @@
           "double": true,
           "rewards": {
             "balls": 2
-          }
+          },
+          "gone_flags": [
+            "orre_dakim_mt_battle"
+          ]
         },
         {
           "name": "Hunter Tura",
@@ -1563,7 +1702,10 @@
           "double": true,
           "rewards": {
             "balls": 2
-          }
+          },
+          "gone_flags": [
+            "orre_dakim_mt_battle"
+          ]
         },
         {
           "name": "Hunter Toti",
@@ -1600,7 +1742,10 @@
           "double": true,
           "rewards": {
             "balls": 2
-          }
+          },
+          "gone_flags": [
+            "orre_dakim_mt_battle"
+          ]
         },
         {
           "name": "Bodybuilder Elidi",
@@ -1629,7 +1774,360 @@
           "double": true,
           "rewards": {
             "balls": 2
-          }
+          },
+          "gone_flags": [
+            "orre_dakim_mt_battle"
+          ]
+        },
+        {
+          "name": "Chaser Kai",
+          "class": "CHASER",
+          "sprite": "orre_chaser_m.png",
+          "rewards": {
+            "balls": 2
+          },
+          "team": [
+            231,
+            328
+          ],
+          "levels": [
+            26,
+            26
+          ],
+          "team_moves": [
+            [
+              "TAKE-DOWN",
+              "ROCK-SMASH",
+              "FLAIL",
+              "SLAM"
+            ],
+            [
+              "SAND-TOMB",
+              "SAND-ATTACK",
+              "BITE",
+              "DIG"
+            ]
+          ],
+          "double": true,
+          "when_flags": [
+            "orre_dakim_mt_battle"
+          ]
+        },
+        {
+          "name": "Roller Boy Pike",
+          "class": "ROLLER_BOY",
+          "sprite": "orre_roller_boy_kaib.png",
+          "rewards": {
+            "balls": 2
+          },
+          "team": [
+            276,
+            164
+          ],
+          "levels": [
+            26,
+            26
+          ],
+          "team_moves": [
+            [
+              "FLY",
+              "FOCUS-ENERGY",
+              "ENDEAVOR"
+            ],
+            [
+              "FLY",
+              "TACKLE",
+              "EXTRASENSORY"
+            ]
+          ],
+          "double": true,
+          "when_flags": [
+            "orre_dakim_mt_battle"
+          ]
+        },
+        {
+          "name": "Bandana Guy Geats",
+          "class": "BANDANA_GUY",
+          "sprite": "orre_xd_bandana_guy.png",
+          "rewards": {
+            "balls": 2
+          },
+          "team": [
+            339,
+            246,
+            318
+          ],
+          "levels": [
+            26,
+            26,
+            26
+          ],
+          "team_moves": [
+            [
+              "SURF",
+              "AMNESIA",
+              "WATER-PULSE"
+            ],
+            [
+              "SCREECH",
+              "DIG",
+              "ROCK-SLIDE"
+            ],
+            [
+              "SCREECH",
+              "SURF",
+              "BITE"
+            ]
+          ],
+          "double": true,
+          "when_flags": [
+            "orre_dakim_mt_battle"
+          ]
+        },
+        {
+          "name": "Hunter Geare",
+          "class": "HUNTER",
+          "sprite": "orre_hunter_m.png",
+          "rewards": {
+            "balls": 2
+          },
+          "team": [
+            223,
+            81
+          ],
+          "levels": [
+            26,
+            26
+          ],
+          "team_moves": [
+            [
+              "LOCK-ON",
+              "SURF",
+              "PSYBEAM",
+              "BUBBLE-BEAM"
+            ],
+            [
+              "SUPERSONIC",
+              "SPARK",
+              "SCREECH",
+              "THUNDER-WAVE"
+            ]
+          ],
+          "double": true,
+          "when_flags": [
+            "orre_dakim_mt_battle"
+          ]
+        },
+        {
+          "name": "Bandana Guy Loba",
+          "class": "BANDANA_GUY",
+          "sprite": "orre_xd_bandana_guy.png",
+          "rewards": {
+            "balls": 2
+          },
+          "team": [
+            278,
+            194
+          ],
+          "levels": [
+            26,
+            26
+          ],
+          "team_moves": [
+            [
+              "WATER-GUN",
+              "WING-ATTACK",
+              "GROWL",
+              "QUICK-ATTACK"
+            ],
+            [
+              "WATER-GUN",
+              "SLAM",
+              "TAIL-WHIP",
+              "DIG"
+            ]
+          ],
+          "double": true,
+          "when_flags": [
+            "orre_dakim_mt_battle"
+          ]
+        },
+        {
+          "name": "Bodybuilder Akmen",
+          "class": "BODYBUILDER",
+          "sprite": "orre_bodybuilder.png",
+          "rewards": {
+            "balls": 2
+          },
+          "team": [
+            309,
+            100
+          ],
+          "levels": [
+            26,
+            26
+          ],
+          "team_moves": [
+            [
+              "SHOCK-WAVE",
+              "BITE",
+              "QUICK-ATTACK"
+            ],
+            [
+              "SHOCK-WAVE",
+              "CHARGE",
+              "SWIFT"
+            ]
+          ],
+          "double": true,
+          "when_flags": [
+            "orre_dakim_mt_battle"
+          ]
+        },
+        {
+          "name": "Rider Raleen",
+          "class": "RIDER",
+          "sprite": "orre_rider.png",
+          "rewards": {
+            "balls": 2
+          },
+          "team": [
+            84,
+            166,
+            333
+          ],
+          "levels": [
+            26,
+            26,
+            26
+          ],
+          "team_moves": [
+            [
+              "FURY-ATTACK",
+              "QUICK-ATTACK",
+              "AGILITY"
+            ],
+            [
+              "SUPERSONIC",
+              "SWIFT",
+              "MACH-PUNCH"
+            ],
+            [
+              "FURY-ATTACK",
+              "PECK",
+              "SAFEGUARD"
+            ]
+          ],
+          "double": true,
+          "when_flags": [
+            "orre_dakim_mt_battle"
+          ]
+        },
+        {
+          "name": "Hunter Tura",
+          "class": "HUNTER",
+          "sprite": "orre_hunter_m.png",
+          "rewards": {
+            "balls": 2
+          },
+          "team": [
+            363,
+            361
+          ],
+          "levels": [
+            26,
+            26
+          ],
+          "team_moves": [
+            [
+              "POWDER-SNOW",
+              "SURF",
+              "SNORE"
+            ],
+            [
+              "ICY-WIND",
+              "POWDER-SNOW",
+              "HEADBUTT"
+            ]
+          ],
+          "double": true,
+          "when_flags": [
+            "orre_dakim_mt_battle"
+          ]
+        },
+        {
+          "name": "Hunter Toti",
+          "class": "HUNTER",
+          "sprite": "orre_hunter_m.png",
+          "rewards": {
+            "balls": 2
+          },
+          "team": [
+            116,
+            44,
+            28
+          ],
+          "levels": [
+            26,
+            26,
+            26
+          ],
+          "team_moves": [
+            [
+              "DRAGON-DANCE",
+              "SURF",
+              "SECRET-POWER",
+              "BUBBLE-BEAM"
+            ],
+            [
+              "SWEET-SCENT",
+              "TOXIC"
+            ],
+            [
+              "SWORDS-DANCE",
+              "SAND-ATTACK",
+              "POISON-STING",
+              "FURY-SWIPES"
+            ]
+          ],
+          "double": true,
+          "when_flags": [
+            "orre_dakim_mt_battle"
+          ]
+        },
+        {
+          "name": "Bodybuilder Elidi",
+          "class": "BODYBUILDER",
+          "sprite": "orre_bodybuilder.png",
+          "rewards": {
+            "balls": 2
+          },
+          "team": [
+            331,
+            72
+          ],
+          "levels": [
+            26,
+            26
+          ],
+          "team_moves": [
+            [
+              "GROWTH",
+              "INGRAIN",
+              "BULLET-SEED",
+              "SAND-ATTACK"
+            ],
+            [
+              "DIVE",
+              "POISON-STING",
+              "ACID",
+              "BUBBLE-BEAM"
+            ]
+          ],
+          "double": true,
+          "when_flags": [
+            "orre_dakim_mt_battle"
+          ]
         }
       ],
       "shadow_pool": [
@@ -2063,6 +2561,22 @@
       "next_area": "PYRITE_TOWN"
     },
     "OASIS_POKE_SPOT": {
+      "wild_levels": {
+        "species": {
+          "187": [
+            10,
+            20
+          ],
+          "231": [
+            10,
+            20
+          ],
+          "283": [
+            10,
+            20
+          ]
+        }
+      },
       "area_type": "wild_route",
       "route_name": "Oasis Poke Spot",
       "region": "ORRE",
@@ -2206,7 +2720,10 @@
           "double": true,
           "rewards": {
             "balls": 2
-          }
+          },
+          "gone_flags": [
+            "orre_dakim_mt_battle"
+          ]
         },
         {
           "name": "Chaser Maiz",
@@ -2242,7 +2759,10 @@
           "double": true,
           "rewards": {
             "balls": 2
-          }
+          },
+          "gone_flags": [
+            "orre_dakim_mt_battle"
+          ]
         },
         {
           "name": "Hunter Valen",
@@ -2281,7 +2801,10 @@
           "double": true,
           "rewards": {
             "balls": 2
-          }
+          },
+          "gone_flags": [
+            "orre_dakim_mt_battle"
+          ]
         },
         {
           "name": "Rider Twan",
@@ -2325,6 +2848,9 @@
             "TWISTEDSPOON",
             null,
             null
+          ],
+          "gone_flags": [
+            "orre_dakim_mt_battle"
           ]
         },
         {
@@ -2370,7 +2896,10 @@
           "double": true,
           "rewards": {
             "balls": 2
-          }
+          },
+          "gone_flags": [
+            "orre_dakim_mt_battle"
+          ]
         },
         {
           "name": "Bandana Guy Noxy",
@@ -2413,7 +2942,10 @@
           "double": true,
           "rewards": {
             "balls": 2
-          }
+          },
+          "gone_flags": [
+            "orre_dakim_mt_battle"
+          ]
         },
         {
           "name": "Roller Boy Evat",
@@ -2444,7 +2976,10 @@
           "double": true,
           "rewards": {
             "balls": 2
-          }
+          },
+          "gone_flags": [
+            "orre_dakim_mt_battle"
+          ]
         },
         {
           "name": "Rider Derid",
@@ -2479,7 +3014,10 @@
           "double": true,
           "rewards": {
             "balls": 2
-          }
+          },
+          "gone_flags": [
+            "orre_dakim_mt_battle"
+          ]
         },
         {
           "name": "Hunter Zalo",
@@ -2523,7 +3061,10 @@
           "double": true,
           "rewards": {
             "balls": 2
-          }
+          },
+          "gone_flags": [
+            "orre_dakim_mt_battle"
+          ]
         },
         {
           "name": "Rider Sosh",
@@ -2560,7 +3101,10 @@
           "double": true,
           "rewards": {
             "balls": 2
-          }
+          },
+          "gone_flags": [
+            "orre_dakim_mt_battle"
+          ]
         },
         {
           "name": "Hunter Meli",
@@ -2599,7 +3143,10 @@
           "double": true,
           "rewards": {
             "balls": 2
-          }
+          },
+          "gone_flags": [
+            "orre_dakim_mt_battle"
+          ]
         },
         {
           "name": "Chaser Mela",
@@ -2638,7 +3185,10 @@
           "double": true,
           "rewards": {
             "balls": 2
-          }
+          },
+          "gone_flags": [
+            "orre_dakim_mt_battle"
+          ]
         },
         {
           "name": "Cipher Peon Sema",
@@ -2676,7 +3226,552 @@
           "rewards": {
             "balls": 2
           },
-          "music": "orre/cipher_battle"
+          "music": "orre/cipher_battle",
+          "gone_flags": [
+            "orre_dakim_mt_battle"
+          ]
+        },
+        {
+          "name": "St. Performer Simes",
+          "class": "STPERFORMER",
+          "sprite": "orre_street_performer.png",
+          "rewards": {
+            "balls": 2
+          },
+          "team": [
+            347,
+            271
+          ],
+          "levels": [
+            24,
+            24
+          ],
+          "team_moves": [
+            [
+              "WATER-PULSE",
+              "HARDEN",
+              "KNOCK-OFF",
+              "ANCIENT-POWER"
+            ],
+            [
+              "MEGA-DRAIN",
+              "FURY-SWIPES",
+              "GROWL",
+              "ASTONISH"
+            ]
+          ],
+          "double": true,
+          "when_flags": [
+            "orre_dakim_mt_battle"
+          ]
+        },
+        {
+          "name": "Chaser Maiz",
+          "class": "CHASER",
+          "sprite": "orre_chaser_m.png",
+          "rewards": {
+            "balls": 2
+          },
+          "team": [
+            109,
+            281,
+            285
+          ],
+          "levels": [
+            24,
+            24,
+            24
+          ],
+          "team_moves": [
+            [
+              "SLUDGE",
+              "POISON-GAS",
+              "THIEF",
+              "HAZE"
+            ],
+            [
+              "CONFUSION",
+              "FLASH",
+              "THIEF",
+              "PSYBEAM"
+            ],
+            [
+              "MEGA-DRAIN",
+              "POISON-POWDER",
+              "SNATCH",
+              "HEADBUTT"
+            ]
+          ],
+          "double": true,
+          "when_flags": [
+            "orre_dakim_mt_battle"
+          ]
+        },
+        {
+          "name": "Hunter Valen",
+          "class": "HUNTER",
+          "sprite": "orre_hunter_m.png",
+          "rewards": {
+            "balls": 2
+          },
+          "team": [
+            271,
+            294,
+            287
+          ],
+          "levels": [
+            23,
+            24,
+            24
+          ],
+          "team_moves": [
+            [
+              "BRICK-BREAK",
+              "NATURE-POWER",
+              "UPROAR",
+              "REST"
+            ],
+            [
+              "ROAR",
+              "UPROAR",
+              "REST",
+              "SLEEP-TALK"
+            ],
+            [
+              "YAWN",
+              "REST",
+              "SNORE",
+              "COVET"
+            ]
+          ],
+          "double": true,
+          "when_flags": [
+            "orre_dakim_mt_battle"
+          ]
+        },
+        {
+          "name": "Rider Twan",
+          "class": "RIDER",
+          "sprite": "orre_rider.png",
+          "rewards": {
+            "balls": 2
+          },
+          "team": [
+            66,
+            371,
+            322
+          ],
+          "levels": [
+            24,
+            24,
+            24
+          ],
+          "team_moves": [
+            [
+              "LOW-KICK",
+              "FOCUS-ENERGY",
+              "COUNTER",
+              "VITAL-THROW"
+            ],
+            [
+              "EMBER",
+              "HEADBUTT",
+              "SCARY-FACE",
+              "DRAGON-BREATH"
+            ],
+            [
+              "EMBER",
+              "FOCUS-ENERGY",
+              "AMNESIA",
+              "GROWL"
+            ]
+          ],
+          "double": true,
+          "when_flags": [
+            "orre_dakim_mt_battle"
+          ]
+        },
+        {
+          "name": "Chaser Rehan",
+          "class": "CHASER",
+          "sprite": "orre_chaser_m.png",
+          "rewards": {
+            "balls": 2
+          },
+          "team": [
+            74,
+            270,
+            361,
+            287
+          ],
+          "levels": [
+            23,
+            24,
+            23,
+            24
+          ],
+          "team_moves": [
+            [
+              "BLOCK",
+              "ROCK-THROW",
+              "ROLLOUT"
+            ],
+            [
+              "WATER-GUN",
+              "THIEF",
+              "GROWL",
+              "BULLET-SEED"
+            ],
+            [
+              "BLOCK",
+              "ICY-WIND",
+              "HEADBUTT"
+            ],
+            [
+              "YAWN",
+              "SLACK-OFF",
+              "ENCORE",
+              "COVET"
+            ]
+          ],
+          "double": true,
+          "when_flags": [
+            "orre_dakim_mt_battle"
+          ]
+        },
+        {
+          "name": "Bandana Guy Noxy",
+          "class": "BANDANA_GUY",
+          "sprite": "orre_xd_bandana_guy.png",
+          "rewards": {
+            "balls": 2
+          },
+          "team": [
+            270,
+            271,
+            271,
+            271
+          ],
+          "levels": [
+            21,
+            22,
+            22,
+            23
+          ],
+          "team_moves": [
+            [
+              "SURF",
+              "ASTONISH",
+              "BULLET-SEED",
+              "BUBBLE-BEAM"
+            ],
+            [
+              "SURF",
+              "GROWL",
+              "MIST",
+              "NATURE-POWER"
+            ],
+            [
+              "WATER-PULSE",
+              "UPROAR",
+              "FLASH",
+              "FURY-SWIPES"
+            ],
+            [
+              "WATER-PULSE",
+              "ASTONISH",
+              "FRUSTRATION",
+              "MEGA-DRAIN"
+            ]
+          ],
+          "double": true,
+          "when_flags": [
+            "orre_dakim_mt_battle"
+          ]
+        },
+        {
+          "name": "Roller Boy Evat",
+          "class": "ROLLER_BOY",
+          "sprite": "orre_roller_boy_kaib.png",
+          "rewards": {
+            "balls": 2
+          },
+          "team": [
+            271,
+            271
+          ],
+          "levels": [
+            24,
+            24
+          ],
+          "team_moves": [
+            [
+              "RAIN-DANCE",
+              "MEGA-DRAIN",
+              "DIVE",
+              "BUBBLE-BEAM"
+            ],
+            [
+              "RAIN-DANCE",
+              "MEGA-DRAIN",
+              "SURF",
+              "ASTONISH"
+            ]
+          ],
+          "double": true,
+          "when_flags": [
+            "orre_dakim_mt_battle"
+          ]
+        },
+        {
+          "name": "Rider Derid",
+          "class": "RIDER",
+          "sprite": "orre_rider.png",
+          "rewards": {
+            "balls": 2
+          },
+          "team": [
+            204,
+            353,
+            109
+          ],
+          "levels": [
+            24,
+            24,
+            24
+          ],
+          "team_moves": [
+            [
+              "SWIFT",
+              "RAPID-SPIN",
+              "CURSE"
+            ],
+            [
+              "NIGHT-SHADE",
+              "KNOCK-OFF",
+              "WILL-O-WISP"
+            ],
+            [
+              "SLUDGE",
+              "SMOKESCREEN",
+              "HAZE"
+            ]
+          ],
+          "double": true,
+          "when_flags": [
+            "orre_dakim_mt_battle"
+          ]
+        },
+        {
+          "name": "Hunter Zalo",
+          "class": "HUNTER",
+          "sprite": "orre_hunter_m.png",
+          "rewards": {
+            "balls": 2
+          },
+          "team": [
+            294,
+            270,
+            375,
+            271
+          ],
+          "levels": [
+            23,
+            24,
+            24,
+            23
+          ],
+          "team_moves": [
+            [
+              "STOMP",
+              "ROCK-SMASH",
+              "SLEEP-TALK"
+            ],
+            [
+              "SURF",
+              "GIGA-DRAIN",
+              "NATURE-POWER"
+            ],
+            [
+              "CONFUSION",
+              "BRICK-BREAK",
+              "METAL-CLAW"
+            ],
+            [
+              "WATERFALL",
+              "GIGA-DRAIN",
+              "NATURE-POWER"
+            ]
+          ],
+          "double": true,
+          "when_flags": [
+            "orre_dakim_mt_battle"
+          ]
+        },
+        {
+          "name": "Rider Sosh",
+          "class": "RIDER",
+          "sprite": "orre_rider.png",
+          "rewards": {
+            "balls": 2
+          },
+          "team": [
+            39,
+            179,
+            331
+          ],
+          "levels": [
+            24,
+            24,
+            24
+          ],
+          "team_moves": [
+            [
+              "DEFENSE-CURL",
+              "SHOCK-WAVE",
+              "BODY-SLAM"
+            ],
+            [
+              "SHOCK-WAVE",
+              "TACKLE",
+              "COTTON-SPORE"
+            ],
+            [
+              "INGRAIN",
+              "BULLET-SEED"
+            ]
+          ],
+          "double": true,
+          "when_flags": [
+            "orre_dakim_mt_battle"
+          ]
+        },
+        {
+          "name": "Hunter Meli",
+          "class": "HUNTER",
+          "sprite": "orre_hunter_m.png",
+          "rewards": {
+            "balls": 2
+          },
+          "team": [
+            263,
+            264,
+            264
+          ],
+          "levels": [
+            24,
+            24,
+            24
+          ],
+          "team_moves": [
+            [
+              "HEADBUTT",
+              "GROWL",
+              "PIN-MISSILE",
+              "TAKE-DOWN"
+            ],
+            [
+              "TAIL-WHIP",
+              "SHADOW-BALL",
+              "REST",
+              "FURY-SWIPES"
+            ],
+            [
+              "SLASH",
+              "CHARM",
+              "DIG",
+              "IRON-TAIL"
+            ]
+          ],
+          "double": true,
+          "when_flags": [
+            "orre_dakim_mt_battle"
+          ]
+        },
+        {
+          "name": "Chaser Mela",
+          "class": "CHASER",
+          "sprite": "orre_chaser_m.png",
+          "rewards": {
+            "balls": 2
+          },
+          "team": [
+            177,
+            72,
+            216
+          ],
+          "levels": [
+            24,
+            24,
+            24
+          ],
+          "team_moves": [
+            [
+              "THIEF",
+              "FUTURE-SIGHT",
+              "AERIAL-ACE",
+              "STEEL-WING"
+            ],
+            [
+              "THIEF",
+              "WATERFALL",
+              "ACID",
+              "BUBBLE-BEAM"
+            ],
+            [
+              "THIEF",
+              "SLASH",
+              "SEISMIC-TOSS",
+              "LICK"
+            ]
+          ],
+          "double": true,
+          "when_flags": [
+            "orre_dakim_mt_battle"
+          ]
+        },
+        {
+          "name": "Cipher Peon Sema",
+          "class": "CIPHER_PEON",
+          "sprite": "orre_cipher_peon.png",
+          "rewards": {
+            "balls": 2
+          },
+          "music": "orre/cipher_battle",
+          "team": [
+            345,
+            363,
+            269
+          ],
+          "levels": [
+            24,
+            24,
+            24
+          ],
+          "team_moves": [
+            [
+              "SLUDGE-BOMB",
+              "SECRET-POWER",
+              "INGRAIN",
+              "MEGA-DRAIN"
+            ],
+            [
+              "SURF",
+              "REST",
+              "SNORE",
+              "POWDER-SNOW"
+            ],
+            [
+              "PSYBEAM",
+              "AERIAL-ACE",
+              "MOONLIGHT",
+              "POISON-POWDER"
+            ]
+          ],
+          "double": true,
+          "when_flags": [
+            "orre_dakim_mt_battle"
+          ]
         }
       ],
       "shadow_pool": [
@@ -3206,6 +4301,30 @@
       "next_area": "PYRITE_TOWN"
     },
     "AGATE_VILLAGE": {
+      "mart_stock": [
+        "POTION",
+        "SUPER_POTION",
+        "HYPER_POTION",
+        "FULL_HEAL",
+        "REVIVE",
+        "ANTIDOTE",
+        "AWAKENING",
+        "BURN_HEAL",
+        "ICE_HEAL",
+        "PARALYZE_HEAL",
+        "HP_UP",
+        "PROTEIN",
+        "IRON",
+        "CARBOS",
+        "CALCIUM",
+        "ZINC",
+        "JOY_SCENT",
+        "EXCITE_SCENT",
+        "VIVID_SCENT$1200",
+        "POKE_BALLS@flag:got_snag_machine",
+        "GREAT_BALL@flag:got_snag_machine",
+        "POKE_SNACK@flag:xd_exol_beaten$300"
+      ],
       "gym": {
         "trainers": [],
         "leader": {
@@ -3491,6 +4610,16 @@
           "door": "alakazam",
           "target_area": "MARINE_CAVE",
           "condition": "orre_rocket_done"
+        },
+        {
+          "text": "Shopping Mall",
+          "door": "cycle",
+          "target_area": "ORRE_SHOPPING_MALL"
+        },
+        {
+          "text": "Safari Zone",
+          "door": "cycle",
+          "target_area": "ORRE_SAFARI_GATE"
         }
       ],
       "next_area": "PYRITE_CAVE"
@@ -4009,21 +5138,108 @@
         },
         {
           "text": "ENDLESS CHALLENGE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "event": {
+            "lines": [],
+            "world": "orre_frontier",
+            "arena": "otower",
+            "land_floor": [
+              12,
+              3,
+              6
+            ],
+            "to": "ORRE_BATTLE_FRONTIER"
+          }
+        },
+        {
+          "text": "ENDLESS CHALLENGER",
           "action": "FRONTIER",
           "color": "GOLD",
           "facility": "otower"
         },
         {
+          "text": "ARENA REFEREE (ENDLESS)",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_frontier",
+            "leave": [
+              3,
+              18,
+              4
+            ]
+          }
+        },
+        {
           "text": "2-ON-2 CHALLENGE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "event": {
+            "lines": [],
+            "world": "orre_frontier",
+            "arena": "otower2",
+            "land_floor": [
+              14,
+              3,
+              6
+            ],
+            "to": "ORRE_BATTLE_FRONTIER"
+          }
+        },
+        {
+          "text": "2-ON-2 CHALLENGER",
           "action": "FRONTIER",
           "color": "GOLD",
           "facility": "otower2"
         },
         {
+          "text": "ARENA REFEREE (2-ON-2)",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_frontier",
+            "leave": [
+              3,
+              11,
+              4
+            ]
+          }
+        },
+        {
           "text": "LITTLE CUP CHALLENGE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "event": {
+            "lines": [],
+            "world": "orre_frontier",
+            "arena": "olc",
+            "land_floor": [
+              13,
+              3,
+              6
+            ],
+            "to": "ORRE_BATTLE_FRONTIER"
+          }
+        },
+        {
+          "text": "LITTLE CUP CHALLENGER",
           "action": "FRONTIER",
           "color": "GOLD",
           "facility": "olc"
+        },
+        {
+          "text": "ARENA REFEREE (LITTLE CUP)",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_frontier",
+            "leave": [
+              3,
+              25,
+              4
+            ]
+          }
         },
         {
           "text": "LITTLE CUP SELLER",
@@ -4061,6 +5277,1087 @@
           "color": "RED"
         }
       ]
+    },
+    "ORRE_SHOPPING_MALL": {
+      "area_type": "town",
+      "route_name": "Shopping Mall",
+      "region": "ORRE",
+      "level": 30,
+      "has_gym": false,
+      "explore_options": [
+        {
+          "text": "Poke Mart",
+          "action": "SHOP",
+          "stock": [
+            "POKE_BALLS",
+            "GREAT_BALL",
+            "ULTRA_BALL",
+            "TIMER_BALL",
+            "SUPER_POTION",
+            "HYPER_POTION",
+            "FULL_HEAL",
+            "FULL_RESTORE",
+            "ELIXIR",
+            "MAX_ELIXIR",
+            "REVIVE",
+            "MAX_REVIVE"
+          ]
+        },
+        {
+          "text": "TM Shop (attacks)",
+          "action": "SHOP",
+          "stock": [
+            "TM078",
+            "TM135",
+            "TM111",
+            "TM265",
+            "TM126",
+            "TM149",
+            "TM120",
+            "TM114",
+            "TM058",
+            "TM125",
+            "TM148",
+            "TM027",
+            "TM188",
+            "TM119",
+            "TM061",
+            "TM105",
+            "TM083",
+            "TM123",
+            "TM077"
+          ]
+        },
+        {
+          "text": "TM Shop (support)",
+          "action": "SHOP",
+          "stock": [
+            "TM129",
+            "TM175",
+            "TM064",
+            "TM087",
+            "TM075",
+            "TM007",
+            "TM236",
+            "TM074",
+            "TM085",
+            "TM268",
+            "TM047",
+            "TM107",
+            "TM082",
+            "TM088",
+            "TM116",
+            "TM070",
+            "TM103"
+          ]
+        },
+        {
+          "text": "Battle Items",
+          "action": "SHOP",
+          "stock": [
+            "LEFTOVERS",
+            "FOCUS_SASH",
+            "CHOICE_SCARF",
+            "CHOICE_BAND",
+            "CHOICE_SPECS",
+            "AIR_BALLOON",
+            "EXPERT_BELT",
+            "ASSAULT_VEST",
+            "LIFE_ORB",
+            "WHITE_HERB",
+            "POWER_HERB",
+            "WEAKNESS_POLICY",
+            "LIGHT_CLAY",
+            "ROCKY_HELMET",
+            "QUICK_CLAW",
+            "SCOPE_LENS",
+            "THROAT_SPRAY",
+            "CLEAR_AMULET",
+            "LOADED_DICE",
+            "COVERT_CLOAK"
+          ]
+        },
+        {
+          "text": "Training Goods",
+          "action": "SHOP",
+          "stock": [
+            "RARE_CANDY",
+            "PP_MAX",
+            "HP_UP",
+            "PROTEIN",
+            "IRON",
+            "CALCIUM",
+            "ZINC",
+            "CARBOS",
+            "LONELY_MINT",
+            "ADAMANT_MINT",
+            "NAUGHTY_MINT",
+            "BRAVE_MINT",
+            "BOLD_MINT",
+            "IMPISH_MINT",
+            "LAX_MINT",
+            "RELAXED_MINT",
+            "MODEST_MINT",
+            "MILD_MINT",
+            "RASH_MINT",
+            "QUIET_MINT",
+            "CALM_MINT",
+            "GENTLE_MINT",
+            "CAREFUL_MINT",
+            "SASSY_MINT",
+            "TIMID_MINT",
+            "HASTY_MINT",
+            "JOLLY_MINT",
+            "NAIVE_MINT",
+            "SERIOUS_MINT",
+            "ABILITY_CAPSULE",
+            "ABILITY_PATCH"
+          ]
+        },
+        {
+          "text": "Gem Shop",
+          "action": "SHOP",
+          "stock": [
+            "FIRE_GEM",
+            "WATER_GEM",
+            "ELECTRIC_GEM",
+            "GRASS_GEM",
+            "ICE_GEM",
+            "FIGHTING_GEM",
+            "POISON_GEM",
+            "GROUND_GEM",
+            "FLYING_GEM",
+            "PSYCHIC_GEM",
+            "BUG_GEM",
+            "ROCK_GEM",
+            "GHOST_GEM",
+            "DRAGON_GEM",
+            "DARK_GEM",
+            "STEEL_GEM",
+            "NORMAL_GEM"
+          ]
+        },
+        {
+          "text": "Stone Shop",
+          "action": "SHOP",
+          "stock": [
+            "SUN_STONE",
+            "FIRE_STONE",
+            "THUNDER_STONE",
+            "WATER_STONE",
+            "LEAF_STONE",
+            "MOON_STONE",
+            "DUSK_STONE",
+            "DAWN_STONE",
+            "SHINY_STONE",
+            "ICE_STONE"
+          ]
+        },
+        {
+          "text": "Mega Stone Dealer",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_mall",
+            "mega": true
+          }
+        },
+        {
+          "text": "Shiny Stylist",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_mall",
+            "shiny": true
+          }
+        },
+        {
+          "text": "Breeder",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_mall",
+            "sell": "starters"
+          }
+        },
+        {
+          "text": "Fossil Collector",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_mall",
+            "sell": "fossils"
+          }
+        },
+        {
+          "text": "Move Tutor (Mall)",
+          "action": "EVENT",
+          "color": "GOLD",
+          "event": {
+            "lines": [
+              "Move Tutor: I teach moves you won't find on many TMs. I'll sell you the TM, too."
+            ],
+            "tutor": {
+              "choices": [
+                "GRASS-PLEDGE",
+                "FIRE-PLEDGE",
+                "WATER-PLEDGE",
+                "DRACO-METEOR",
+                "FRENZY-PLANT",
+                "BLAST-BURN",
+                "HYDRO-CANNON",
+                "STEEL-BEAM"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Card Dealer",
+          "action": "EVENT",
+          "event": {
+            "lines": [
+              "Card Dealer: Rare trading cards, graded and sealed! ...They're all spoken for today, sorry."
+            ]
+          }
+        },
+        {
+          "text": "Decorations",
+          "action": "EVENT",
+          "event": {
+            "lines": [
+              "Clerk: Dolls, posters, even an old game console - for your home. Only for show, I'm afraid."
+            ]
+          }
+        },
+        {
+          "text": "Abra",
+          "action": "EVENT",
+          "event": {
+            "lines": [
+              "Abra is fast asleep. It dreams of Orre's towns."
+            ]
+          }
+        }
+      ],
+      "travel_options": [
+        {
+          "text": "Outskirt Stand",
+          "door": "cycle",
+          "target_area": "OUTSKIRT_STAND"
+        },
+        {
+          "text": "Phenac City",
+          "door": "cycle",
+          "target_area": "PHENAC_CITY",
+          "condition": "orre_beat_willie"
+        },
+        {
+          "text": "Pyrite Town",
+          "door": "cycle",
+          "target_area": "PYRITE_TOWN",
+          "condition": "got_snag_machine"
+        },
+        {
+          "text": "Agate Village",
+          "door": "cycle",
+          "target_area": "AGATE_VILLAGE",
+          "condition": {
+            "any": [
+              "orre_fateen",
+              "met_agate_elder"
+            ]
+          }
+        },
+        {
+          "text": "Gateon Port",
+          "door": "cycle",
+          "target_area": "GATEON_PORT",
+          "condition": "orre_part2"
+        },
+        {
+          "text": "Realgam Tower",
+          "door": "cycle",
+          "target_area": "REALGAM_TOWER",
+          "condition": "orre_data_rom_given"
+        }
+      ],
+      "next_area": "PHENAC_CITY"
+    },
+    "ORRE_SAFARI_GATE": {
+      "area_type": "town",
+      "route_name": "Safari Zone Gate",
+      "region": "ORRE",
+      "level": 30,
+      "has_gym": false,
+      "explore_options": [
+        {
+          "text": "Safari Desk",
+          "action": "EVENT",
+          "color": "GOLD",
+          "event": {
+            "lines": [],
+            "world": "orre_safari",
+            "desk": true
+          }
+        },
+        {
+          "text": "Safari Visitor",
+          "action": "EVENT",
+          "event": {
+            "lines": [
+              "Strange, isn't it? Orre has hardly any wild Pokemon at all...",
+              "...and then, out of nowhere, a whole Safari Zone."
+            ]
+          }
+        }
+      ],
+      "travel_options": [
+        {
+          "text": "Outskirt Stand",
+          "door": "cycle",
+          "target_area": "OUTSKIRT_STAND"
+        },
+        {
+          "text": "Phenac City",
+          "door": "cycle",
+          "target_area": "PHENAC_CITY",
+          "condition": "orre_beat_willie"
+        },
+        {
+          "text": "Pyrite Town",
+          "door": "cycle",
+          "target_area": "PYRITE_TOWN",
+          "condition": "got_snag_machine"
+        },
+        {
+          "text": "Agate Village",
+          "door": "cycle",
+          "target_area": "AGATE_VILLAGE",
+          "condition": {
+            "any": [
+              "orre_fateen",
+              "met_agate_elder"
+            ]
+          }
+        },
+        {
+          "text": "Gateon Port",
+          "door": "cycle",
+          "target_area": "GATEON_PORT",
+          "condition": "orre_part2"
+        },
+        {
+          "text": "Realgam Tower",
+          "door": "cycle",
+          "target_area": "REALGAM_TOWER",
+          "condition": "orre_data_rom_given"
+        }
+      ],
+      "next_area": "PHENAC_CITY"
+    },
+    "ORRE_SAFARI_ZONE": {
+      "area_type": "dungeon",
+      "route_name": "Safari Zone",
+      "region": "ORRE",
+      "level": 15,
+      "battle_type": "field",
+      "min_rounds": 0,
+      "trainer_pool": [],
+      "wild_pool_percentages": "ORRE_SAFARI_ZONE_PERCENTAGES",
+      "safari_game": {
+        "balls": 30,
+        "steps": 500,
+        "screen": true
+      },
+      "route_menu": [
+        {
+          "text": "LICK TUTOR",
+          "action": "EVENT",
+          "color": "GOLD",
+          "event": {
+            "lines": [
+              "I spent months learning the art of licking... and then my Pokemon couldn't learn it.",
+              "Want me to teach one of yours how to lick? I'll sell you the TM, too."
+            ],
+            "tutor": {
+              "choices": [
+                "LICK"
+              ]
+            }
+          }
+        },
+        {
+          "text": "LICKITUNG",
+          "action": "EVENT",
+          "event": {
+            "lines": [
+              "Lickitung: Lickiiiii!"
+            ]
+          }
+        },
+        {
+          "text": "SAFARI GUIDE",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_safari",
+            "guide": true
+          }
+        },
+        {
+          "text": "AREA 1 SIGN",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_safari",
+            "area": 1
+          }
+        },
+        {
+          "text": "SAFARI BALL SHOP",
+          "action": "EVENT",
+          "color": "GOLD",
+          "event": {
+            "lines": [
+              "Clerk: Every kind of Poke Ball you could want, right here."
+            ],
+            "stock": [
+              "POKE_BALLS",
+              "GREAT_BALL",
+              "ULTRA_BALL",
+              "MASTER_BALL$5000",
+              "FAST_BALL$300",
+              "LEVEL_BALL$300",
+              "LURE_BALL$300",
+              "HEAVY_BALL$300",
+              "LOVE_BALL$300",
+              "FRIEND_BALL$300",
+              "MOON_BALL$300",
+              "NET_BALL",
+              "DIVE_BALL",
+              "NEST_BALL",
+              "REPEAT_BALL",
+              "TIMER_BALL",
+              "LUXURY_BALL",
+              "DUSK_BALL",
+              "HEAL_BALL",
+              "QUICK_BALL"
+            ]
+          }
+        },
+        {
+          "text": "BABY SELLER",
+          "action": "EVENT",
+          "color": "GOLD",
+          "event": {
+            "lines": [],
+            "world": "orre_safari",
+            "sell": "babies"
+          }
+        },
+        {
+          "text": "SMEARGLE SELLER",
+          "action": "EVENT",
+          "color": "GOLD",
+          "event": {
+            "lines": [
+              "Smeargle Seller: Want a Smeargle trained to help you catch Pokemon? It's $3,000."
+            ],
+            "world": "orre_safari",
+            "sell": "smeargle"
+          }
+        },
+        {
+          "text": "Safari Zone Gate",
+          "action": "EXIT",
+          "target_area": "ORRE_SAFARI_GATE",
+          "condition": [
+            "can_exit"
+          ],
+          "color": "RED"
+        },
+        {
+          "text": "AREA 2 SIGN",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_safari",
+            "area": 2
+          }
+        },
+        {
+          "text": "AREA 3 SIGN",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_safari",
+            "area": 3
+          }
+        },
+        {
+          "text": "RUIN SIGN",
+          "action": "EVENT",
+          "event": {
+            "lines": [
+              "POKEMON RUIN"
+            ]
+          }
+        },
+        {
+          "text": "SEAFOAM CAVE SIGN",
+          "action": "EVENT",
+          "event": {
+            "lines": [
+              "SEAFOAM CAVE"
+            ]
+          }
+        },
+        {
+          "text": "ICE CAVE SIGN",
+          "action": "EVENT",
+          "event": {
+            "lines": [
+              "ICE CAVE"
+            ]
+          }
+        },
+        {
+          "text": "ROCK CAVE SIGN",
+          "action": "EVENT",
+          "event": {
+            "lines": [
+              "ROCK CAVE"
+            ]
+          }
+        },
+        {
+          "text": "RUIN 1F SIGN",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_safari",
+            "area": "ruin1"
+          }
+        },
+        {
+          "text": "RUIN 2F SIGN",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_safari",
+            "area": "ruin2"
+          }
+        },
+        {
+          "text": "RUIN 3F SIGN",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_safari",
+            "area": "ruin3"
+          }
+        },
+        {
+          "text": "RUIN B1F SIGN",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_safari",
+            "area": "ruinb1"
+          }
+        },
+        {
+          "text": "PINSIRITE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_pinsirite",
+          "event": {
+            "lines": [
+              "A Pinsirite! You took it."
+            ],
+            "flag": "orre_safari_pinsirite",
+            "gift_item": {
+              "PINSIRITE": 1
+            }
+          },
+          "found": true
+        },
+        {
+          "text": "SWAMPERTITE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_swampertite",
+          "event": {
+            "lines": [
+              "A Swampertite! You took it."
+            ],
+            "flag": "orre_safari_swampertite",
+            "gift_item": {
+              "SWAMPERTITE": 1
+            }
+          },
+          "found": true
+        },
+        {
+          "text": "WAILMER FISHERMAN",
+          "action": "EVENT",
+          "event": {
+            "lines": [
+              "Fisherman: Hi! Here to catch some Water Pokemon? You can surf on my Wailmer."
+            ],
+            "world": "orre_safari",
+            "lend_surf": true
+          }
+        },
+        {
+          "text": "MAGIKARP SELLER",
+          "action": "EVENT",
+          "color": "GOLD",
+          "event": {
+            "lines": [
+              "Magikarp Seller: Want a Magikarp? It's a special one. $3,000."
+            ],
+            "world": "orre_safari",
+            "sell": "magikarp"
+          }
+        },
+        {
+          "text": "JIRACHI",
+          "action": "BOSS",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_jirachi_done",
+          "boss": {
+            "id": 385,
+            "name": "Jirachi",
+            "level": 40,
+            "victory_flag": "orre_safari_jirachi_done",
+            "lines": [
+              "Something small floats at the top of the ruin... Chi!"
+            ]
+          }
+        },
+        {
+          "text": "ARTICUNO",
+          "action": "BOSS",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_articuno_done",
+          "boss": {
+            "id": 144,
+            "name": "Articuno",
+            "level": 40,
+            "victory_flag": "orre_safari_articuno_done",
+            "lines": [
+              "An icy wind sweeps the cave... Articuno!"
+            ]
+          }
+        },
+        {
+          "text": "REGICE",
+          "action": "BOSS",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_regice_done",
+          "boss": {
+            "id": 378,
+            "name": "Regice",
+            "level": 40,
+            "victory_flag": "orre_safari_regice_done",
+            "lines": [
+              "Its body glows... Regice!"
+            ]
+          }
+        },
+        {
+          "text": "REGIROCK",
+          "action": "BOSS",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_regirock_done",
+          "boss": {
+            "id": 377,
+            "name": "Regirock",
+            "level": 40,
+            "victory_flag": "orre_safari_regirock_done",
+            "lines": [
+              "Its body glows... Regirock!"
+            ]
+          }
+        },
+        {
+          "text": "AERODACTYL",
+          "action": "BOSS",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_aerodactyl_done",
+          "boss": {
+            "id": 142,
+            "name": "Aerodactyl",
+            "level": 40,
+            "victory_flag": "orre_safari_aerodactyl_done",
+            "lines": [
+              "A shriek echoes off the rock... Aerodactyl!"
+            ]
+          }
+        },
+        {
+          "text": "REGISTEEL",
+          "action": "BOSS",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_registeel_done",
+          "boss": {
+            "id": 379,
+            "name": "Registeel",
+            "level": 40,
+            "victory_flag": "orre_safari_registeel_done",
+            "lines": [
+              "Its body glows... Registeel!"
+            ]
+          }
+        },
+        {
+          "text": "KING'S ROCK",
+          "action": "EVENT",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_kings_rock",
+          "event": {
+            "lines": [
+              "Six King's Rocks! You took them."
+            ],
+            "flag": "orre_safari_kings_rock",
+            "gift_item": {
+              "KINGS_ROCK": 6
+            }
+          },
+          "found": true
+        },
+        {
+          "text": "DEEP SEA TOOTH",
+          "action": "EVENT",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_deep_sea_tooth",
+          "event": {
+            "lines": [
+              "Six Deep Sea Tooths! You took them."
+            ],
+            "flag": "orre_safari_deep_sea_tooth",
+            "gift_item": {
+              "DEEP_SEA_TOOTH": 6
+            }
+          },
+          "found": true
+        },
+        {
+          "text": "DEEP SEA SCALE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_deep_sea_scale",
+          "event": {
+            "lines": [
+              "Six Deep Sea Scales! You took them."
+            ],
+            "flag": "orre_safari_deep_sea_scale",
+            "gift_item": {
+              "DEEP_SEA_SCALE": 6
+            }
+          },
+          "found": true
+        },
+        {
+          "text": "STEELIXITE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_steelixite",
+          "event": {
+            "lines": [
+              "A Steelixite! You took it."
+            ],
+            "flag": "orre_safari_steelixite",
+            "gift_item": {
+              "STEELIXITE": 1
+            }
+          },
+          "found": true
+        },
+        {
+          "text": "AGGRONITE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_aggronite",
+          "event": {
+            "lines": [
+              "A Aggronite! You took it."
+            ],
+            "flag": "orre_safari_aggronite",
+            "gift_item": {
+              "AGGRONITE": 1
+            }
+          },
+          "found": true
+        },
+        {
+          "text": "METAGROSSITE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_metagrossite",
+          "event": {
+            "lines": [
+              "A Metagrossite! You took it."
+            ],
+            "flag": "orre_safari_metagrossite",
+            "gift_item": {
+              "METAGROSSITE": 1
+            }
+          },
+          "found": true
+        },
+        {
+          "text": "MOLTRES",
+          "action": "BOSS",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_moltres_done",
+          "boss": {
+            "id": 146,
+            "name": "Moltres",
+            "level": 40,
+            "victory_flag": "orre_safari_moltres_done",
+            "lines": [
+              "Heat roars up from the lava... Moltres!"
+            ]
+          }
+        },
+        {
+          "text": "ZAPDOS",
+          "action": "BOSS",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_zapdos_done",
+          "boss": {
+            "id": 145,
+            "name": "Zapdos",
+            "level": 40,
+            "victory_flag": "orre_safari_zapdos_done",
+            "lines": [
+              "Sparks fly across the factory floor... Zapdos!"
+            ]
+          }
+        },
+        {
+          "text": "REGIELEKI",
+          "action": "BOSS",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_regieleki_done",
+          "boss": {
+            "id": 894,
+            "name": "Regieleki",
+            "level": 40,
+            "victory_flag": "orre_safari_regieleki_done",
+            "lines": [
+              "Its body crackles with light... Regieleki!"
+            ]
+          }
+        },
+        {
+          "text": "LATIAS",
+          "action": "BOSS",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_latias_done",
+          "boss": {
+            "id": 380,
+            "name": "Latias",
+            "level": 40,
+            "victory_flag": "orre_safari_latias_done",
+            "lines": [
+              "A red shape hovers in the wind... Latias!"
+            ]
+          }
+        },
+        {
+          "text": "LATIOS",
+          "action": "BOSS",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_latios_done",
+          "boss": {
+            "id": 381,
+            "name": "Latios",
+            "level": 40,
+            "victory_flag": "orre_safari_latios_done",
+            "lines": [
+              "A blue shape hovers in the wind... Latios!"
+            ]
+          }
+        },
+        {
+          "text": "REGIDRAGO",
+          "action": "BOSS",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_regidrago_done",
+          "boss": {
+            "id": 895,
+            "name": "Regidrago",
+            "level": 40,
+            "victory_flag": "orre_safari_regidrago_done",
+            "lines": [
+              "Its body glows... Regidrago!"
+            ]
+          }
+        },
+        {
+          "text": "SUDOWOODO",
+          "action": "BOSS",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_sudowoodo_1_done",
+          "boss": {
+            "id": 185,
+            "name": "Sudowoodo",
+            "level": 20,
+            "victory_flag": "orre_safari_sudowoodo_1_done",
+            "lines": [
+              "That tree just moved! It's a Sudowoodo!"
+            ]
+          }
+        },
+        {
+          "text": "OTHER SUDOWOODO",
+          "action": "BOSS",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_sudowoodo_2_done",
+          "boss": {
+            "id": 185,
+            "name": "Sudowoodo",
+            "level": 20,
+            "victory_flag": "orre_safari_sudowoodo_2_done",
+            "lines": [
+              "This tree moved too! Another Sudowoodo!"
+            ]
+          }
+        },
+        {
+          "text": "SCEPTILITE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_sceptilite",
+          "event": {
+            "lines": [
+              "A Sceptilite! You took it."
+            ],
+            "flag": "orre_safari_sceptilite",
+            "gift_item": {
+              "SCEPTILITE": 1
+            }
+          },
+          "found": true
+        },
+        {
+          "text": "CAMERUPTITE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_cameruptite",
+          "event": {
+            "lines": [
+              "A Cameruptite! You took it."
+            ],
+            "flag": "orre_safari_cameruptite",
+            "gift_item": {
+              "CAMERUPTITE": 1
+            }
+          },
+          "found": true
+        },
+        {
+          "text": "LATIASITE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_latiasite",
+          "event": {
+            "lines": [
+              "A Latiasite! You took it."
+            ],
+            "flag": "orre_safari_latiasite",
+            "gift_item": {
+              "LATIASITE": 1
+            }
+          },
+          "found": true
+        },
+        {
+          "text": "LATIOSITE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_latiosite",
+          "event": {
+            "lines": [
+              "A Latiosite! You took it."
+            ],
+            "flag": "orre_safari_latiosite",
+            "gift_item": {
+              "LATIOSITE": 1
+            }
+          },
+          "found": true
+        },
+        {
+          "text": "HOUSE SELLER",
+          "action": "EVENT",
+          "color": "GOLD",
+          "event": {
+            "lines": [],
+            "world": "orre_safari",
+            "sell": "house"
+          }
+        },
+        {
+          "text": "EVOLUTION SHOP",
+          "action": "EVENT",
+          "event": {
+            "lines": [
+              "Clerk: Items that help Pokemon evolve. Take a look!"
+            ],
+            "stock": [
+              "REAPER_CLOTH$2000",
+              "DUBIOUS_DISC$2000",
+              "MAGMARIZER$2000",
+              "ELECTIRIZER$2000",
+              "PROTECTOR$2000",
+              "PRISM_SCALE$2000",
+              "BLACK_AUGURITE$2000"
+            ]
+          }
+        },
+        {
+          "text": "TRADE HELPER",
+          "action": "EVENT",
+          "event": {
+            "lines": [],
+            "world": "orre_safari",
+            "cord": true
+          }
+        },
+        {
+          "text": "RESEARCH NOTES",
+          "action": "EVENT",
+          "event": {
+            "lines": [
+              "Notes on Poke Ball tests. Electric Pokemon were drawn to the test Balls...",
+              "...and some of the Balls began to move on their own. The tests were stopped."
+            ]
+          }
+        },
+        {
+          "text": "SEABED CANDIES",
+          "action": "EVENT",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_seabed_candies",
+          "event": {
+            "lines": [
+              "Something is half-buried in the sand of the seabed...",
+              "You found 5 RARE CANDIES!"
+            ],
+            "flag": "orre_safari_seabed_candies",
+            "gift_item": {
+              "RARE_CANDY": 5
+            }
+          },
+          "found": true
+        }
+      ],
+      "travel_options": [],
+      "next_area": "ORRE_SAFARI_GATE"
     },
     "RELIC_CAVE": {
       "area_type": "dungeon",
@@ -4512,6 +6809,22 @@
       }
     },
     "CAVE_POKE_SPOT": {
+      "wild_levels": {
+        "species": {
+          "41": [
+            10,
+            21
+          ],
+          "304": [
+            10,
+            21
+          ],
+          "194": [
+            10,
+            21
+          ]
+        }
+      },
       "area_type": "wild_route",
       "route_name": "Cave Poke Spot",
       "region": "ORRE",
@@ -9573,7 +11886,7 @@
         {
           "name": "Mt. Battle Master Battlus",
           "class": "MT_BTLMASTER",
-          "sprite": "orre_mt_battle_master.png",
+          "sprite": "orre_g5_battlus.png",
           "team": [
             356,
             381,
@@ -9943,6 +12256,8 @@
               "Mt. Battle staff: From now on, the lobby can send you straight to Area 2."
             ],
             "heal": true,
+            "world": "orre_coupons",
+            "area": 1,
             "also_flags": [
               "mt_battle_rest_1"
             ]
@@ -9959,6 +12274,8 @@
               "Mt. Battle staff: From now on, the lobby can send you straight to Area 3."
             ],
             "heal": true,
+            "world": "orre_coupons",
+            "area": 2,
             "also_flags": [
               "mt_battle_rest_2"
             ]
@@ -9975,6 +12292,8 @@
               "Mt. Battle staff: From now on, the lobby can send you straight to Area 4."
             ],
             "heal": true,
+            "world": "orre_coupons",
+            "area": 3,
             "also_flags": [
               "mt_battle_rest_3"
             ]
@@ -9991,6 +12310,8 @@
               "Mt. Battle staff: From now on, the lobby can send you straight to Area 5."
             ],
             "heal": true,
+            "world": "orre_coupons",
+            "area": 4,
             "also_flags": [
               "mt_battle_rest_4"
             ]
@@ -10007,6 +12328,8 @@
               "Mt. Battle staff: From now on, the lobby can send you straight to Area 6."
             ],
             "heal": true,
+            "world": "orre_coupons",
+            "area": 5,
             "also_flags": [
               "mt_battle_rest_5"
             ]
@@ -10023,6 +12346,8 @@
               "Mt. Battle staff: From now on, the lobby can send you straight to Area 7."
             ],
             "heal": true,
+            "world": "orre_coupons",
+            "area": 6,
             "also_flags": [
               "mt_battle_rest_6"
             ]
@@ -10039,6 +12364,8 @@
               "Mt. Battle staff: From now on, the lobby can send you straight to Area 8."
             ],
             "heal": true,
+            "world": "orre_coupons",
+            "area": 7,
             "also_flags": [
               "mt_battle_rest_7"
             ]
@@ -10055,6 +12382,8 @@
               "Mt. Battle staff: From now on, the lobby can send you straight to Area 9."
             ],
             "heal": true,
+            "world": "orre_coupons",
+            "area": 8,
             "also_flags": [
               "mt_battle_rest_8"
             ]
@@ -10071,6 +12400,8 @@
               "Mt. Battle staff: From now on, the lobby can send you straight to Area 10."
             ],
             "heal": true,
+            "world": "orre_coupons",
+            "area": 9,
             "also_flags": [
               "mt_battle_rest_9"
             ]
@@ -10096,9 +12427,51 @@
               "mt_battle_rest_7",
               "mt_battle_rest_8",
               "mt_battle_rest_9",
+              "mt_battle_rest_10",
               "mt_battle_battlus",
               "mt_battle_master_beaten"
             ]
+          }
+        },
+        {
+          "text": "MT. BATTLE PRIZE",
+          "action": "EVENT",
+          "color": "GOLD",
+          "condition": [
+            "mt_battle_battlus"
+          ],
+          "flag_condition": "not xd_mtb_starter",
+          "event": {
+            "lines": [
+              "Reception: All one hundred trainers beaten! You've conquered Mt. Battle!",
+              "Reception: That earns you a prize - a Pokemon from far-off Johto. Which one?"
+            ],
+            "choose": {
+              "flag": "xd_mtb_starter",
+              "ask": "WHICH POKEMON?",
+              "pokemon": true,
+              "level": 5,
+              "choices": [
+                {
+                  "text": "CHIKORITA",
+                  "value": "152"
+                },
+                {
+                  "text": "CYNDAQUIL",
+                  "value": "155"
+                },
+                {
+                  "text": "TOTODILE",
+                  "value": "158"
+                }
+              ],
+              "cancel": [
+                "Reception: Take your time. The prize will wait."
+              ],
+              "full": [
+                "Reception: Your party is full! Make room, then come back."
+              ]
+            }
           }
         },
         {
@@ -10167,6 +12540,29 @@
       ]
     },
     "THE_UNDER": {
+      "mart_stock": [
+        "FULL_HEAL",
+        "FULL_RESTORE",
+        "HYPER_POTION",
+        "MAX_POTION",
+        "REVIVE",
+        "TM272",
+        "TM143",
+        "TM163",
+        "TM075",
+        "TM007",
+        "TM236",
+        "TM166",
+        "TM074",
+        "TM141",
+        "ENERGY_ROOT",
+        "ENERGY_POWDER",
+        "REVIVAL_HERB",
+        "HEAL_POWDER",
+        "FRESH_WATER",
+        "SODA_POP",
+        "LEMONADE"
+      ],
       "area_type": "dungeon",
       "route_name": "The Under",
       "region": "ORRE",
@@ -10665,7 +13061,7 @@
               },
               {
                 "requires": [
-                  "orre_part2",
+                  "xd_greevil_beaten",
                   "not:col_post_nett"
                 ],
                 "flag": "col_post_nett",
@@ -11172,7 +13568,7 @@
         "leader": {
           "name": "Under Colosseum Champion Carben",
           "class": "GYM_LEADER",
-          "sprite": "acetrainer_m.png",
+          "sprite": "orre_cool_trainer_m.png",
           "is_boss_battle": true,
           "team": [
             241,
@@ -12072,7 +14468,7 @@
           "flag_condition": "not orre_dna_1",
           "event": {
             "lines": [
-              "A DNA sample in a sealed case. Its label: AIPOM."
+              "A DNA sample in a sealed case. Whose DNA? The analyzer by Ein's door can tell."
             ],
             "flag": "orre_dna_1"
           }
@@ -12084,7 +14480,7 @@
           "flag_condition": "not orre_dna_2",
           "event": {
             "lines": [
-              "A second DNA sample. Its label: MURKROW."
+              "A second DNA sample, unlabelled."
             ],
             "flag": "orre_dna_2"
           }
@@ -12096,8 +14492,7 @@
           "flag_condition": "not orre_dna_3",
           "event": {
             "lines": [
-              "The third DNA sample. Its label: FORRETRESS.",
-              "Aipom, Murkrow, Forretress: that must be the analyzer's password."
+              "The third DNA sample. Now the DNA Analyzer can read all three."
             ],
             "flag": "orre_dna_3"
           }
@@ -12206,6 +14601,28 @@
       "next_area": "THE_UNDER"
     },
     "GATEON_PORT": {
+      "mart_stock": [
+        "POTION",
+        "ANTIDOTE",
+        "AWAKENING",
+        "BURN_HEAL",
+        "ICE_HEAL",
+        "PARALYZE_HEAL",
+        "ENERGY_ROOT",
+        "ENERGY_POWDER",
+        "REVIVAL_HERB",
+        "HEAL_POWDER",
+        "POKE_BALLS@flag:xd_exol_beaten",
+        "GREAT_BALL@flag:xd_exol_beaten",
+        "SUPER_POTION@flag:xd_exol_beaten",
+        "FULL_HEAL@flag:xd_exol_beaten",
+        "REVIVE@flag:xd_exol_beaten",
+        "POKE_SNACK@flag:xd_exol_beaten$300",
+        "ULTRA_BALL@flag:xd_gorigan_beaten",
+        "HYPER_POTION@flag:xd_gorigan_beaten",
+        "MAX_POTION@flag:xd_gorigan_beaten",
+        "FULL_RESTORE@flag:xd_gorigan_beaten"
+      ],
       "gym": {
         "trainers": [],
         "leader": {
@@ -12443,6 +14860,16 @@
           "text": "Kaminko's House",
           "door": "cycle",
           "target_area": "KAMINKO_HOUSE"
+        },
+        {
+          "text": "Shopping Mall",
+          "door": "cycle",
+          "target_area": "ORRE_SHOPPING_MALL"
+        },
+        {
+          "text": "Safari Zone",
+          "door": "cycle",
+          "target_area": "ORRE_SAFARI_GATE"
         }
       ],
       "next_area": "PHENAC_CITY"
@@ -12637,9 +15064,30 @@
                 "requires": [
                   "xd_le_c5"
                 ],
+                "flag": "xd_le_analyzer",
+                "gift_item": {
+                  "CRY_ANALYZER": 1
+                },
+                "lines": [
+                  "Dr. Kaminko: No more Voice Cases, I'm afraid. And worse - Chobin's been handing my old translators out in Gateon and Phenac!",
+                  "Dr. Kaminko: Take my Cry Analyzer. Point it at a silent Pokemon and it asks a quiz about it. Answer right and the translator drops off.",
+                  "Dr. Kaminko: Four in Gateon Port, four in Phenac City. Off you go!"
+                ]
+              },
+              {
+                "requires": [
+                  "xd_cq_1",
+                  "xd_cq_2",
+                  "xd_cq_3",
+                  "xd_cq_4",
+                  "xd_cq_5",
+                  "xd_cq_6",
+                  "xd_cq_7",
+                  "xd_cq_8"
+                ],
                 "flag": "xd_le_kaminko_done",
                 "lines": [
-                  "Dr. Kaminko: No more Voice Cases, I'm afraid. And for that Wobbuffet... no recording will do.",
+                  "Dr. Kaminko: All eight freed? Splendid! But the Analyzer won't work on Senilor's Wobbuffet either. No machine will.",
                   "Dr. Kaminko: It needs to hear its own trainer. Tell Senilor to speak to it himself!"
                 ]
               }
@@ -14219,13 +16667,11 @@
           "text": "BONSLY",
           "action": "EVENT",
           "color": "GOLD",
-          "flag_condition": "not xd_bonsly_found",
+          "flag_condition": "not xd_bonsly_fled",
           "event": {
-            "lines": [
-              "Something small is hiding behind the crates... a Bonsly! It must be the girl's lost Pokemon.",
-              "It hops into your arms. Take it back to her at ONBS."
-            ],
-            "flag": "xd_bonsly_found"
+            "world": "orre_bonsly",
+            "libra": true,
+            "lines": []
           }
         },
         {
@@ -14529,7 +16975,7 @@
           "team": [
             352,
             283,
-            9406
+            9441
           ],
           "levels": [
             41,
@@ -14799,7 +17245,7 @@
             "battle": {
               "name": "Cipher Cmdr Exol",
               "class": "CIPHER_CMDR",
-              "sprite": "orre_cipher_peon.png",
+              "sprite": "orre_g5_exol.png",
               "team": [
                 294,
                 203,
@@ -15072,8 +17518,12 @@
           "event": {
             "lines": [
               "You hand Bonsly back to the girl. She hugs it tight.",
+              "Girl: Bonsly! You came back! Thank you! Here - this is my Bonsly Card. Show it at Battle Bingo!",
               "Her grandfather thanks you for finding it."
             ],
+            "gift_item": {
+              "BONSLY_CARD": 1
+            },
             "flag": "xd_bonsly_home"
           },
           "condition": "xd_bonsly_found"
@@ -15113,6 +17563,12 @@
           "name": "Shadow Mawile",
           "flag": "snagged_shadow_mawile",
           "trainer": "Cipher Cmdr Exol"
+        },
+        {
+          "id": 9441,
+          "name": "Shadow Makuhita",
+          "flag": "snagged_shadow_makuhita_xd",
+          "trainer": "Cipher Peon Torkin"
         }
       ]
     },
@@ -15710,7 +18166,7 @@
                 "battle": {
                   "name": "Pregymleader Justy",
                   "class": "PREGYMLEADER",
-                  "sprite": "orre_justy.png",
+                  "sprite": "orre_g5_justy.png",
                   "team": [
                     331,
                     28,
@@ -15775,7 +18231,7 @@
                 "battle": {
                   "name": "Pregymleader Justy",
                   "class": "PREGYMLEADER",
-                  "sprite": "orre_justy.png",
+                  "sprite": "orre_g5_justy.png",
                   "team": [
                     27,
                     331,
@@ -17191,7 +19647,7 @@
         "leader": {
           "name": "Pre Gym Leader Justy",
           "class": "GYM_LEADER",
-          "sprite": "orre_justy.png",
+          "sprite": "orre_g5_justy.png",
           "is_boss_battle": true,
           "team": [
             27,
@@ -18945,6 +21401,20 @@
       ]
     },
     "REALGAM_TOWER": {
+      "mart_stock": [
+        "HYPER_POTION@flag:orre_part2",
+        "FULL_HEAL@flag:orre_part2",
+        "REVIVE@flag:orre_part2",
+        "TM272@flag:orre_part2",
+        "TM143@flag:orre_part2",
+        "TM163@flag:orre_part2",
+        "TM075@flag:orre_part2",
+        "TM007@flag:orre_part2",
+        "TM236@flag:orre_part2",
+        "TM166@flag:orre_part2",
+        "TM074@flag:orre_part2",
+        "TM141@flag:orre_part2"
+      ],
       "gym_when": [
         {
           "flags": [
@@ -18958,7 +21428,7 @@
           {
             "name": "Elite Four Justy",
             "class": "ELITE_FOUR",
-            "sprite": "orre_justy.png",
+            "sprite": "orre_g5_justy.png",
             "is_boss_battle": true,
             "team": [
               207,
@@ -19962,6 +22432,16 @@
           "door": "cycle",
           "target_area": "ORRE_BATTLE_FRONTIER",
           "condition": "beat_orre_champion"
+        },
+        {
+          "text": "Shopping Mall",
+          "door": "cycle",
+          "target_area": "ORRE_SHOPPING_MALL"
+        },
+        {
+          "text": "Safari Zone",
+          "door": "cycle",
+          "target_area": "ORRE_SAFARI_GATE"
         }
       ],
       "next_area": "PHENAC_CITY",
@@ -25290,7 +27770,7 @@
     {"id": "orre_m8c", "type": "MAIN", "title": "Venus's Studio", "description": "With the F-Disk and the R-Disk, the floating platform reaches Venus's TV studio. Cipher Admin Venus is on air.", "condition": {"required_region": "ORRE", "flag": "orre_r_disk", "flag_not": "cleared_the_under"}, "region": "ORRE", "completed_flag": "cleared_the_under", "target": "THE_UNDER", "steps": [{"area": "THE_UNDER", "at": [7, 6], "label": "Venus", "done": "cleared_the_under", "floor": 1}]},
     {"id": "orre_m8d", "type": "MAIN", "title": "After Venus", "description": "Venus ran down the studio's back stairs to the old subway. Follow her, and find the key to the Shadow Pokemon Lab's main gate.", "condition": {"required_region": "ORRE", "flag": "cleared_the_under", "flag_not": "orre_maingate_key"}, "region": "ORRE", "completed_flag": "orre_maingate_key", "target": "THE_UNDER", "steps": [{"area": "THE_UNDER", "at": [2, 5], "label": "Subway Key", "done": "orre_subway_key", "floor": 11}, {"area": "THE_UNDER", "at": [4, 7], "label": "Subway train", "done": "orre_subway_bomb", "floor": 11}, {"area": "THE_UNDER", "at": [5, 12], "label": "Maingate Key", "done": "orre_maingate_key", "floor": 12}]},
     {"id": "orre_m9", "type": "MAIN", "title": "Under Colosseum", "description": "The Under has its own Colosseum. Win its tournament, and the way to Cipher's lab opens.", "condition": {"required_region": "ORRE", "flag": "orre_maingate_key", "flag_not": "orre_under_colosseum_won"}, "region": "ORRE", "target": "UNDER_COLOSSEUM", "reward": "The Under Colosseum's crown", "completed_flag": "orre_under_colosseum_won"},
-    {"id": "orre_m10", "type": "MAIN", "title": "Ein's Shadow Pokémon Lab", "description": "Cipher makes Shadow Pokémon in a secret lab, and Cipher Admin Ein runs the machines.", "condition": {"required_region": "ORRE", "flag_not": "orre_ein_lab", "flag": "orre_under_colosseum_won"}, "region": "ORRE", "completed_flag": "orre_ein_lab", "target": "SHADOW_PKMN_LAB", "steps": [{"area": "THE_UNDER", "at": [4, 7], "label": "Subway train", "done": "visited_SHADOW_PKMN_LAB", "floor": 11}, {"area": "SHADOW_PKMN_LAB", "at": [25, 5], "label": "Shutter switch", "done": "orre_lab_shutter", "floor": 1}, {"area": "SHADOW_PKMN_LAB", "at": [15, 5], "label": "Card Key", "done": "orre_card_key", "floor": 1}, {"area": "SHADOW_PKMN_LAB", "at": [11, 8], "label": "DNA sample (1)", "done": "orre_dna_1", "floor": 1}, {"area": "SHADOW_PKMN_LAB", "at": [7, 5], "label": "Down St. Key", "done": "orre_down_st_key", "floor": 2}, {"area": "SHADOW_PKMN_LAB", "at": [17, 2], "label": "DNA sample (2)", "done": "orre_dna_2", "floor": 2}, {"area": "SHADOW_PKMN_LAB", "at": [17, 8], "label": "DNA sample (3)", "done": "orre_dna_3", "floor": 3}, {"area": "SHADOW_PKMN_LAB", "at": [5, 3], "label": "Ein", "done": "orre_ein_lab", "floor": 3}]},
+    {"id": "orre_m10", "type": "MAIN", "title": "Ein's Shadow Pokémon Lab", "description": "Cipher makes Shadow Pokémon in a secret lab, and Cipher Admin Ein runs the machines.", "condition": {"required_region": "ORRE", "flag_not": "orre_ein_lab", "flag": "orre_under_colosseum_won"}, "region": "ORRE", "completed_flag": "orre_ein_lab", "target": "SHADOW_PKMN_LAB", "steps": [{"area": "THE_UNDER", "at": [4, 7], "label": "Subway train", "done": "visited_SHADOW_PKMN_LAB", "floor": 11}, {"area": "SHADOW_PKMN_LAB", "at": [25, 5], "label": "Shutter switch", "done": "orre_lab_shutter", "floor": 1}, {"area": "SHADOW_PKMN_LAB", "at": [15, 5], "label": "Card Key", "done": "orre_card_key", "floor": 1}, {"area": "SHADOW_PKMN_LAB", "at": [11, 8], "label": "DNA sample (1)", "done": "orre_dna_1", "floor": 1}, {"area": "SHADOW_PKMN_LAB", "at": [7, 5], "label": "Down St. Key", "done": "orre_down_st_key", "floor": 2}, {"area": "SHADOW_PKMN_LAB", "at": [17, 2], "label": "DNA sample (2)", "done": "orre_dna_2", "floor": 2}, {"area": "SHADOW_PKMN_LAB", "at": [17, 8], "label": "DNA sample (3)", "done": "orre_dna_3", "floor": 3}, {"area": "SHADOW_PKMN_LAB", "at": [5, 5], "label": "DNA Analyzer", "done": "orre_dna_lock", "floor": 3}, {"area": "SHADOW_PKMN_LAB", "at": [5, 3], "label": "Ein", "done": "orre_ein_lab", "floor": 3}]},
     {"id": "orre_m10z", "type": "MAIN", "title": "Ein's Data ROM", "description": "Ein dropped a Data ROM in his lab. Take it to Nett in The Under - the Kids Grid can crack it.", "condition": {"required_region": "ORRE", "flag": "orre_ein_lab", "flag_not": "orre_data_rom_given"}, "region": "ORRE", "completed_flag": "orre_data_rom_given", "target": "THE_UNDER", "steps": [{"area": "SHADOW_PKMN_LAB", "at": [9, 2], "label": "Data ROM", "done": "orre_data_rom", "floor": 3}, {"area": "THE_UNDER", "at": [4, 3], "label": "Nett", "done": "orre_data_rom_given", "floor": 8}]},
     {"id": "orre_m10y", "type": "MAIN", "title": "The Snagem Ruins", "description": "Team Snagem's old hideout in the desert is a Gym now. Its Leader, Pryce, waits in the cold halls with the Snagem Badge.", "condition": {"required_region": "ORRE", "flag": "orre_data_rom_given", "region_badges_less": 4}, "region": "ORRE", "completed_badge": "SNAGEM", "target": "SNAGEM_HIDEOUT", "reward": "Snagem Badge"},
     {"id": "orre_m10b", "type": "MAIN", "title": "Trouble at the HQ Lab", "description": "Professor Krane's Pokemon HQ Lab, near Gateon Port, works on purifying Shadow Pokemon. Pay it a visit.", "condition": {"required_region": "ORRE", "flag": "orre_part2", "flag_not": ["xd_krane_taken", "xd_lovrina_beaten"]}, "region": "ORRE", "completed_flag": "xd_krane_taken", "target": "POKEMON_HQ_LAB"},
@@ -25303,7 +27783,7 @@
     {"id": "orre_m11b", "type": "MAIN", "title": "Data for Nett", "description": "Professor Krane is home. Take his research data to Nett at the ONBS building in Pyrite Town.", "condition": {"required_region": "ORRE", "flag": "xd_lovrina_beaten", "flag_not": ["xd_nett_rom", "xd_exol_beaten"]}, "region": "ORRE", "completed_flag": "xd_nett_rom", "target": "PYRITE_TOWN", "steps": [{"area": "POKEMON_HQ_LAB", "at": [9, 6], "label": "Lily (Krane's data)", "done": "xd_krane_home", "room": "lab"}, {"area": "XD_ONBS", "at": [12, 5], "label": "Nett", "done": "xd_nett_rom", "floor": 3}]},
     {"id": "orre_m11c", "type": "SIDE", "title": "Duking's Poke Spots", "description": "Duking has found Poke Spots, where wild Pokemon appear. Meet him at the Rock Poke Spot off the Desert Trail, then the Oasis and the Cave - Miror B. was seen out there.", "condition": {"required_region": "ORRE", "flag": "xd_nett_rom", "flag_not": ["xd_miror_cave"]}, "region": "ORRE", "completed_flag": "xd_miror_cave", "target": "ORRE_POKE_SPOTS"},
     {"id": "orre_m12", "type": "MAIN", "title": "The ONBS Building", "description": "Nett's data shows it: Cipher took over Orre's TV station, the ONBS building in Pyrite Town. Commander Exol holds it now.", "condition": {"required_region": "ORRE", "flag": "xd_nett_rom", "flag_not": "xd_exol_beaten"}, "region": "ORRE", "completed_flag": "xd_exol_beaten", "target": "XD_ONBS"},
-    {"id": "orre_m12b", "type": "SIDE", "title": "The S.S. Libra", "description": "Cipher took the S.S. Libra, and a little girl's Bonsly was aboard. The ship lies in the deep sand: Gateon's Parts Shop may know how to cross it.", "condition": {"required_region": "ORRE", "flag": "xd_exol_beaten", "flag_not": ["xd_bonsly_found"]}, "region": "ORRE", "completed_flag": "xd_bonsly_found", "target": "SS_LIBRA"},
+    {"id": "orre_m12b", "type": "SIDE", "title": "The S.S. Libra", "description": "Cipher took the S.S. Libra, and a little girl's Bonsly was aboard. The ship lies in the deep sand: Gateon's Parts Shop may know how to cross it.", "condition": {"required_region": "ORRE", "flag": "xd_exol_beaten", "flag_not": ["xd_bonsly_fled"]}, "region": "ORRE", "completed_flag": "xd_bonsly_fled", "target": "SS_LIBRA"},
     {"id": "orre_m13", "type": "MAIN", "title": "Cipher's Phenac", "description": "Cipher is wearing Phenac's faces. Get the mayor's secretary some music, unmask the fake Justys, clear the Pre Gym, then face Cipher Admin Snattle at Phenac Stadium.", "condition": {"required_region": "ORRE", "flag": "xd_exol_beaten", "flag_not": "orre_snattle_phenac"}, "region": "ORRE", "completed_flag": "orre_snattle_phenac", "target": "PHENAC_CITY", "steps": [{"area": "PHENAC_CITY", "at": [7, 8], "label": "Music lover", "done": "xd_music_disc", "room": "house_ne"}, {"area": "PHENAC_CITY", "at": [10, 8], "label": "Mayor's secretary", "done": "xd_secretary", "room": "mayor"}, {"area": "PHENAC_CITY", "at": [2, 4], "label": "Cipher Peon Fenton", "done": "xd_fenton", "room": "mayor"}, {"area": "PHENAC_CITY", "at": [17, 46], "label": "'Justy' (Resix)", "done": "xd_impostor_resix"}, {"area": "PHENAC_CITY", "at": [19, 46], "label": "'Justy' (Blusix)", "done": "xd_impostor_blusix"}, {"area": "PHENAC_CITY", "at": [24, 45], "label": "'Justy' (Browsix)", "done": "xd_impostor_browsix"}, {"area": "PHENAC_CITY", "at": [29, 46], "label": "'Justy' (Yellosix)", "done": "xd_impostor_yellosix"}, {"area": "PHENAC_CITY", "at": [34, 46], "label": "'Justy' (Purpsix)", "done": "xd_impostor_purpsix"}, {"area": "PHENAC_CITY", "at": [39, 50], "label": "'Justy' (Greesix)", "done": "xd_impostor_greesix"}, {"area": "PRESTIGE_PRECEPT_CENTER", "at": [7, 4], "label": "Cipher Peon Fostin", "done": "xd_fostin", "floor": 0}, {"area": "PHENAC_CITY", "at": [26, 36], "label": "Cipher Peon Ertlig", "done": "xd_ertlig"}, {"area": "PHENAC_CITY", "at": [7, 5], "label": "Stadium desk", "done": "xd_stadium_in", "room": "gym"}, {"area": "PHENAC_CITY", "at": [12, 2], "label": "Snattle", "done": "orre_snattle_phenac", "room": "arena"}]},
     {"id": "orre_m13b", "type": "MAIN", "title": "Free Phenac's People", "description": "Snattle dropped the Pre Gym's Elevator Key. Free the townsfolk Cipher locked in its basement.", "condition": {"required_region": "ORRE", "flag": "orre_snattle_phenac", "flag_not": ["xd_pregym_freed", "beat_gonzap"]}, "region": "ORRE", "completed_flag": "xd_pregym_freed", "target": "PRESTIGE_PRECEPT_CENTER"},
     {"id": "orre_m14", "type": "MAIN", "title": "Phenac Stadium", "description": "Phenac Stadium's tournament is open to snaggers: four rounds, then the Gym Leader, Misty, with the Phenac Badge.", "condition": {"required_region": "ORRE", "flag": "got_snag_machine", "region_badges_less": 1}, "region": "ORRE", "completed_badge": "PHENAC", "target": "PHENAC_CITY", "reward": "Phenac Badge"},
@@ -25326,7 +27806,7 @@
     {"id": "orre_s2", "type": "SIDE", "title": "Mt. Battle", "description": "Vander waits at the very top of Mt. Battle, past Battlus in Area 10.", "condition": {"required_region": "ORRE", "flag": ["beat_orre_champion", "mt_battle_battlus"], "flag_not": "mt_battle_master_beaten"}, "region": "ORRE", "completed_flag": "mt_battle_master_beaten", "target": "MT_BATTLE", "reward": "Battle practice"},
     {"id": "orre_s2a", "type": "SIDE", "title": "Mt. Battle's 100", "description": "Mt. Battle, near Agate Village: ten areas, ten Trainers in each, and Battlus at the top. Resting at the top of an area lets you start from the next one.", "condition": {"required_region": "ORRE", "flag": "orre_time_flute", "flag_not": "mt_battle_battlus"}, "region": "ORRE", "completed_flag": "mt_battle_battlus", "target": "MT_BATTLE", "reward": "Battle practice"},
     {"id": "orre_s3", "type": "SIDE", "title": "The Wishing Star", "description": "Cipher's files mention a wishing star near Agate's Relic Stone. Look in the Relic Forest.", "condition": {"required_region": "ORRE", "flag": "orre_part2", "flag_not": "orre_jirachi_caught"}, "region": "ORRE", "completed_flag": "orre_jirachi_caught", "target": "RELIC_FOREST", "reward": "Jirachi"},
-    {"id": "orre_s4", "type": "SIDE", "title": "Ho-Oh's Blessing", "description": "Every kind of Shadow Pokemon, its heart opened at least once. Then a rainbow Pokemon may come to the Relic Forest.", "condition": {"required_region": "ORRE", "flag": "orre_all_purified", "flag_not": "orre_ho_oh_caught"}, "region": "ORRE", "completed_flag": "orre_ho_oh_caught", "target": "RELIC_FOREST", "reward": "Ho-Oh"},
+    {"id": "orre_s4", "type": "SIDE", "title": "Ho-Oh's Blessing", "description": "All 48 of Colosseum's Shadow Pokemon snagged, each kind's heart opened at least once. Then a rainbow Pokemon may come to the Relic Forest.", "condition": {"required_region": "ORRE", "flag": "orre_all_purified", "flag_not": "orre_ho_oh_caught"}, "region": "ORRE", "completed_flag": "orre_ho_oh_caught", "target": "RELIC_FOREST", "reward": "Ho-Oh"},
     {"id": "orre_s6", "type": "SIDE", "title": "Eagun's Challenge", "description": "Eagun wants a word with you outside the Pokemon HQ Lab.", "condition": {"required_region": "ORRE", "flag": "xd_greevil_beaten", "flag_not": "xd_eagun_lab"}, "region": "ORRE", "completed_flag": "xd_eagun_lab", "target": "POKEMON_HQ_LAB"},
     {"id": "orre_s6b", "type": "SIDE", "title": "The Orre Colosseum", "description": "Seven rounds of four battles at the Orre Colosseum, healed between battles. Each round's winner gets a TM.", "condition": {"required_region": "ORRE", "flag": "xd_eagun_lab", "flag_not": "xd_colo_all"}, "region": "ORRE", "completed_flag": "xd_colo_all", "target": "ORRE_COLOSSEUM", "reward": "TM Dragon Claw"},
     {"id": "orre_s6c", "type": "SIDE", "title": "XD001's Heart", "description": "XD001's heart is shut tight. Fill all nine sets of the HQ Lab's Purify Chamber at Max Tempo - four in each ring, each strong against the next - then put XD001 in.", "condition": {"required_region": "ORRE", "flag": "snagged_shadow_lugia", "flag_not": "xd_lugia_purified"}, "region": "ORRE", "completed_flag": "xd_lugia_purified", "target": "POKEMON_HQ_LAB"},
@@ -25363,77 +27843,185 @@
       "starter_text": "orre_partners_join",
       "partners_join": true,
       "dex_list": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
         12,
+        13,
+        14,
         15,
+        16,
         17,
+        18,
+        19,
         20,
         21,
+        22,
+        23,
         24,
+        25,
+        26,
         27,
+        28,
+        29,
+        32,
+        33,
+        34,
+        35,
+        36,
         37,
+        38,
+        39,
+        40,
         41,
+        42,
+        43,
+        44,
+        45,
         46,
+        47,
+        48,
         49,
+        50,
         51,
         52,
+        53,
+        54,
         55,
+        56,
         57,
         58,
+        59,
+        60,
+        61,
         62,
+        63,
+        64,
+        66,
+        67,
+        69,
         70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        77,
         78,
+        79,
+        80,
+        81,
         82,
         83,
+        84,
         85,
         86,
+        87,
         88,
+        89,
         90,
+        91,
+        92,
+        93,
+        95,
+        96,
         97,
+        98,
+        99,
         100,
+        101,
+        102,
         103,
+        104,
         105,
         106,
         107,
         108,
+        109,
+        110,
+        111,
         112,
         113,
         114,
         115,
+        116,
+        117,
+        118,
+        119,
+        120,
         121,
         122,
         123,
+        124,
         125,
         126,
         127,
         128,
+        129,
+        130,
         131,
+        132,
         133,
         134,
         135,
         136,
+        142,
         143,
         144,
         145,
         146,
+        147,
+        148,
         149,
+        150,
+        152,
         153,
+        154,
+        155,
         156,
+        157,
+        158,
         159,
+        160,
+        161,
         162,
+        163,
         164,
         165,
         166,
         167,
         168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
         175,
         176,
         177,
+        178,
         179,
         180,
+        181,
+        182,
+        183,
+        184,
         185,
+        186,
         187,
         188,
+        189,
         190,
+        191,
         192,
         193,
         194,
@@ -25441,11 +28029,16 @@
         196,
         197,
         198,
+        199,
         200,
+        201,
+        202,
+        203,
         204,
         205,
         206,
         207,
+        209,
         210,
         211,
         212,
@@ -25458,58 +28051,158 @@
         219,
         220,
         221,
+        222,
         223,
+        224,
         225,
         226,
         227,
         228,
         229,
         231,
+        232,
         234,
         235,
+        236,
         237,
+        238,
+        239,
+        240,
         241,
+        242,
         243,
         244,
         245,
+        246,
+        247,
         248,
         249,
         250,
+        251,
         261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
         273,
+        274,
+        275,
+        276,
         277,
+        278,
+        279,
         280,
+        281,
+        282,
         283,
+        284,
         285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
         296,
+        297,
+        298,
         299,
+        300,
         301,
         302,
         303,
         304,
+        305,
+        306,
         307,
+        308,
+        309,
         310,
+        311,
+        312,
+        313,
+        314,
         315,
         316,
+        317,
         318,
+        319,
+        320,
+        321,
         322,
+        323,
+        324,
+        325,
+        326,
+        327,
         328,
         329,
+        330,
+        331,
+        332,
         333,
         334,
         335,
+        336,
         337,
         338,
+        339,
+        340,
+        341,
+        342,
         343,
+        344,
+        349,
+        350,
+        351,
+        352,
+        353,
         354,
         355,
+        356,
         357,
+        358,
         359,
+        360,
         361,
+        362,
         363,
+        364,
+        365,
+        366,
+        367,
+        368,
+        369,
+        370,
+        371,
+        372,
         373,
+        374,
+        375,
         376,
-        385
+        377,
+        378,
+        379,
+        380,
+        381,
+        382,
+        383,
+        384,
+        385,
+        386,
+        438,
+        446
       ]
     }
   },
@@ -25791,6 +28484,11 @@
       "origins": [
         4
       ]
+    },
+    "9441": {
+      "id": 296,
+      "form": "shadow",
+      "name": "Shadow Makuhita"
     },
     "9399": {
       "id": 248,
@@ -28276,6 +30974,17 @@
         "SHADOW-RUSH"
       ],
       "caught_level": 34
+    },
+    "9441": {
+      "game": "xd",
+      "heart": 2000,
+      "catch_rate": 180,
+      "level": 21,
+      "caught_level": 18,
+      "moves": [
+        "SHADOW-BLITZ",
+        "SHADOW-SHED"
+      ]
     }
   }
 }

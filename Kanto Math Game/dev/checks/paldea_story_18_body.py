@@ -152,10 +152,54 @@ station(1, ZU, "paldea_zero_glimmora", 970, 62, "Glimmora")
 lap("Station 1")
 print("61) Research Stations No. 2 and 3 (Lower Field): Scream Tail and the Scarlet Book; Great Tusk")
 check(MINE["book"] in station(2, ZL, MINE["st2"][0], MINE["st2"][1], 62, MINE["st2"][2]), f"Arven finds the {MINE['book'].title()}")
+_bk = MINE["book"].upper().replace(" ", "_")
+check(story.inventory.get(_bk, 0) == 1, f"the {MINE['book'].title()} in your Bag (F12) {_bk}: {story.inventory.get(_bk)}")
 station(3, ZL, MINE["st3"][0], MINE["st3"][1], 62, MINE["st3"][2])
 lap("Stations 2 and 3")
 print("62) Research Station No. 4 (the Depths): the last lock")
+said.clear()   # (F12 12-14: up to Station No. 4's door, through the caves - it's wrecked)
+_d4 = next(tuple(map(int, t.split(","))) for t, v in _tm[ZD]["inside"].items() if v == "station4")
+st = town(ZD, beside(town(ZD, open_tile(ZD)), _d4))
+for _ in range(6):
+    settle(150)
+    if flags.get("pd_zero_st4_seen") and not _busy(g.current_state):
+        break
+check(flags.get("pd_zero_st4_seen") and "tore through" in heard().lower(), f"Station No. 4 wrecked: your friends see it {said[:2]}")
 station(4, ZD, None, 0, 0, "")
+said.clear()   # (F12 12-14, as in Scarlet: each station's journals on the desk, and its warp panel - to any station unlocked)
+st = town(ZD, (16, 6), room="station4"); settle(20)
+_jk = next((k for k, o in st.people.items() if k == (16, 5)), None)
+if _jk:
+    st._talk(_jk); settle(100)
+check(_jk and "aggressive" in heard().lower(), f"Station No. 4's journal: the second {MINE['book'].split()[0]} Paradox {said[-1:]}")
+st = town(ZD, (14, 10), room="station4"); settle(20)
+_pk = (14, 9) if (14, 9) in st.people else None
+if _pk:
+    st._talk(_pk); settle(100)
+check(_pk and picks("@Research Station No. 1"), "the warp panel: to Research Station No. 1")
+settle(300)
+_cur = g.current_state
+_fl = ((getattr(_cur, "recipe", None) or {}).get("art") or {}).get("room_floors") or {}   # (a route's rooms are floors of it)
+_at = (getattr(_cur, "area_key", None), getattr(getattr(_cur, "run", None), "index", None), getattr(getattr(_cur, "run", None), "player", None))
+check(_at[0] == ZU and _fl.get("station1") is not None and _at[1] == _fl["station1"] and tuple(_at[2]) == (14, 13),
+      f"warped to Station No. 1, by its pad ({_at}, {_fl})")
+flags["pd_zero_gate"] = True   # (batch 6: the Zero Gate's own panel, back down to any station unlocked)
+st = town("PALDEA_WEST_THREE", (20, 15), room="zero_gate"); settle(20)
+_gk = (20, 14) if (20, 14) in getattr(st, "people", {}) else None
+if _gk:
+    st._talk(_gk); settle(100)
+check(_gk and picks("@Research Station No. 4"), "the Zero Gate's warp panel: to Research Station No. 4")
+settle(300)
+_cur = g.current_state
+_fl = ((getattr(_cur, "recipe", None) or {}).get("art") or {}).get("room_floors") or {}
+_at = (getattr(_cur, "area_key", None), getattr(getattr(_cur, "run", None), "index", None), getattr(getattr(_cur, "run", None), "player", None))
+check(_at[0] == ZD and _at[1] == _fl.get("station4") and tuple(_at[2]) == (14, 13), f"warped from the Zero Gate to Station No. 4 ({_at})")
+from src.pokemon import wild_items as _wi   # (batch 6: Booster Energy, Bulbapedia's - a wild Paradox Pokemon holds one 5% of the time)
+_bt = _wi.table(g, type("M", (), {"id": 984})())
+check(_bt.get("uncommon") == "BOOSTER_ENERGY" and not _bt.get("common"), f"a wild Great Tusk may hold Booster Energy (5%): {_bt}")
+_lb = [o for p in _tm["PALDEA_ZERO_LAB"]["people"] for o in (p if isinstance(p, list) else [p]) if isinstance(o, dict)
+       and "BOOSTER_ENERGY" in __import__("json").dumps(o)]
+check(len(_lb) == 1, f"a Booster Energy ball in the Zero Lab's hall ({len(_lb)})")
 lap("Station 4")
 
 print("63) the Zero Lab's door: the Paradox Pokemon; into the lab")
@@ -163,7 +207,21 @@ heal()
 st = town(ZD, beside(town(ZD, open_tile(ZD)), lab_door[0]))
 check(lab_door[0] in st.barred, "the lab's door sealed")
 k = talk_event(ZD, MINE["door"][0])
-fight([(p, 64) for p in MINE["door"][1]], "the Paradox Pokemon")
+win(until(BATTLES, 900)); no_evolve()   # (begun by talking; now as the game walks it, a route map: back where you stood after each)
+for _f in ("pd_zero_door_1", "pd_zero_door_2"):
+    flags.pop(_f, None)
+heal()
+from src.states.overworld.route import PlayState as _PS18
+from src.states.overworld.common import _run_story_event
+story.current_area_key, story.last_area_key = ZD, ZL
+g.change_state(_PS18(g)); settle(5); st = g.current_state
+st.run.player = min(((x, y) for x in range(142, 151) for y in range(170, 179) if _tm[ZD]["art"][y][x] == "."), key=lambda p: abs(p[0] - 146) + abs(p[1] - 174))
+_run_story_event(st, MINE["door"][0], lambda c: True, lambda l: None)
+for _n, _p in enumerate(MINE["door"][1]):   # (F8 12-12: three tag battles, one straight after the other)
+    _cur = fight([(_p, 64)], "the Paradox Pokemon, with " + ("Nemona", "Penny", "Arven")[_n])
+    check(getattr(_cur, "partner_name", None) == ("Nemona", "Penny", "Arven")[_n] or
+          getattr(getattr(_cur, "next_state", None), "partner_name", None) == ("Nemona", "Penny", "Arven")[_n], "beside you")
+settle(200)
 check(flags.get("pd_zero_lab_open"), f"the lab's door opens ({k}) {said[-2:]}")
 st = town(ZD, beside(town(ZD, open_tile(ZD)), lab_door[0]))
 check(lab_door[0] not in st.barred, "the lab's door open (its way in, the Depths' route exit, checked in 58)")
@@ -187,6 +245,7 @@ heal()
 k = talk_event(LAB, MINE["ai"][0], room="deep", at=(50, 30))
 fight([(p, 66) for p in MINE["ai"][1][:5]] + [(MINE["ai"][1][5], 67)], "the AI Professor")
 check(flags.get("pd_ai_sada"), f"the AI Professor beaten {said[-1:]}")
+check(not story.inventory.get(_bk), f"the {MINE['book'].title()} went into the machine (F12): {story.inventory.get(_bk)}")
 heal()
 k = talk_event(LAB, MINE["legend"][0], room="deep", at=(50, 30))
 fight([(MINE["legend"][1], 72)], "the other legend")
@@ -204,7 +263,7 @@ shot("p47_way_home")
 lap("the Zero Lab")
 print("65) the other side (12-09, the encyclopedia): its own Paradox Pokemon, book, AI Professor and legend - each shown on its map")
 _keep = {f: flags.get(f) for f in ("paldea_version", "beat_paldea_champion", "pd_zero_st2_mon", "pd_zero_lock2", "pd_zero_st3_mon",
-                                    "pd_zero_lab_open", "pd_zero_lab_talk", "pd_ai_sada", "pd_zero_koraidon")}
+                                    "pd_zero_lab_open", "pd_zero_lab_talk", "pd_ai_sada", "pd_zero_koraidon", "pd_zero_door_1", "pd_zero_door_2")}
 flags["paldea_version"] = "SCARLET" if VIOLET else "VIOLET"
 for _f in list(_keep)[1:]:
     flags[_f] = False
@@ -231,7 +290,8 @@ check(_shows(LAB, OTHER["ai"][0], room="deep", at=(50, 30)) and not _shows(LAB, 
 flags["pd_ai_sada"] = True
 check(_shows(LAB, OTHER["legend"][0], room="deep", at=(50, 30)), f"the other side's legend ({OTHER['legend'][0]})")
 _EV = __import__("src.world.story_events", fromlist=["EVENTS"]).EVENTS
-check(all(_EV[SIDE[v]["ai"][0]]["battle"]["team"] == SIDE[v]["ai"][1] and _EV[SIDE[v]["legend"][0]]["battle"]["levels"] == [72]
+from src.world import paldea_bosses as _PB
+check(all(_EV[SIDE[v]["ai"][0]]["battle"]["team"] == SIDE[v]["ai"][1] and _EV[SIDE[v]["legend"][0]].get("guardian") and _PB.GUARDIAN_LEVEL == 72
           for v in (False, True)), "both AI Professors' teams and the legends' Lv72 (Bulbapedia's Zero Lab)")
 flags.update(_keep)
 lap("the other side")

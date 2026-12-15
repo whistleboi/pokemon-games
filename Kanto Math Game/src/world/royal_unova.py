@@ -32,7 +32,7 @@ def _today(story):
 
 
 def _now(story):
-    return getattr(story, "_cruise_now", None) or datetime.datetime.now()
+    return getattr(story, "_cruise_now", None) or __import__("src.world.game_clock", fromlist=["now"]).now()   # (the game's clock)
 
 
 def boarding_open(story):
@@ -190,6 +190,8 @@ def _board(state, ev, lines, show):
             return
         story.money -= FARE
         story.story_flags["royal_unova_sailed"] = _today(story).isoformat()
+        from src.world import feats as _feats
+        _feats.note(story, "cruises")   # (Black 2's Cruise Connoisseur Medal, 12-13)
         for k in [k for k in story.story_flags if k.startswith("b2_ru_")]:   # (a new voyage: today's Trainers aboard afresh)
             story.story_flags.pop(k, None)
         start(game)

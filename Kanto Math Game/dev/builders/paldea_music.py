@@ -68,6 +68,7 @@ TRACKS = {
     "vs_bloodmoon": ("PLAY_BGM_SU1_VS_SIDE02", (S + "VS_S1_SIDE02_ON",)),
     "vs_terapagos": ("PLAY_BGM_SU2_VS_KODAIGAME", ((0xA2818026, 0x660E4E60),)),   # (Kieran's, in its usual form)
     "vs_terapagos_stellar": ("PLAY_BGM_SU2_VS_KODAIGAME", ((0xA2818026, 0xCB243454), S + "BARRIER_ON")),
+    **{"vs_legend_%02d" % i: ("PLAY_BGM_SU2_VS_DO", (S + "DO_TYPE_%02d" % i, S + "VS_DO_ON")) for i in range(1, 16)},   # (Snacksworth's)
     "vs_pecharunt": ("PLAY_BGM_SU2_VS_S2_SIDE01", (S + "VS_S2_SIDE01_ON",)),
     # the wins
     "win_wild": ("PLAY_BGM_TI_WN_CMN", (), True), "win_trainer": (EXC, (S + "TYPE_CMN", S + "VS_TRAINER_WIN"), True),
@@ -77,11 +78,12 @@ TRACKS = {
 KITAKAMI = {"MOSSUI_TOWN": "kitakami_town", **{k: "kitakami" for k in (
     "KITAKAMI_HALL", "KITAKAMI", "KITAKAMI_REVELERS_ROAD", "APPLE_HILLS", "INFERNAL_PASS", "ONI_MOUNTAIN", "WISTFUL_FIELDS",
     "MOSSFELL_CONFLUENCE", "FELLHORN_GORGE", "KITAKAMI_PARADISE_BARRENS", "KITAKAMI_TIMELESS_WOODS", "ONI_MOUNTAIN_CAVE",
+    "ONI_MOUNTAIN_CAVE_MIDDLE", "ONI_MOUNTAIN_CAVE_TOP",
     "CHILLING_WATERHEAD", "ONIS_MAW", "DREADED_DEN")}}
-TERARIUM = {"TERARIUM_CENTRAL_PLAZA": "terarium", "TERARIUM": "terarium", "SAVANNA_BIOME": "savanna", "COASTAL_BIOME": "coastal",
+TERARIUM = {"TERARIUM_CENTRAL_PLAZA": "terarium", "SAVANNA_BIOME": "savanna", "COASTAL_BIOME": "coastal",
             "CANYON_BIOME": "canyon", "POLAR_BIOME": "polar", "CHARGESTONE_CAVERN": "canyon",   # (A_SU02D01 plays SU0203,
             "TORCHLIT_LABYRINTH": "coastal"}                                                    #  A_SU02D02 SU0202)
-AREAS = {**KITAKAMI, **TERARIUM, "BLUEBERRY_ACADEMY": "blueberry",
+AREAS = {**KITAKAMI, **TERARIUM,
          "PALDEA_LEAGUE": SILENCE, "PALDEA_LEAGUE_ROOF": SILENCE,   # (A_W03: SOUTH_NO_BGM)
          "PALDEA_AREA_ZERO_UPPER": "area_zero", "PALDEA_AREA_ZERO_LOWER": "area_zero", "PALDEA_AREA_ZERO_DEPTHS": "area_zero",
          "PALDEA_ZERO_LAB": SILENCE,   # (A_W23_I21..I23: NO_BGM_B)
@@ -116,7 +118,11 @@ TRAINERS = {
 FLAGS = {"pd_kt_kieran5": "vs_kieran_2", "pd_bb_lacey1": "vs_bb_trainer", "pd_mochi_*": "vs_possessed"}   # (su2_taro_01: CMN_SDC02)
 CLASSES = {"BB_ELITE_FOUR": "vs_bb_elite", "LEAGUE_CLUB": "vs_bb_trainer", "BB_STUDENT": "vs_bb_trainer"}
 LEGENDS = {**{str(i): "vs_ruinous" for i in (1001, 1002, 1003, 1004)}, **{str(i): "vs_loyal_three" for i in (1014, 1015, 1016)},
-           "1017": "vs_ogerpon", "1024": "vs_terapagos_stellar", "1025": "vs_pecharunt", "9001": "vs_bloodmoon"}
+           "1017": "vs_ogerpon", "1024": "vs_terapagos_stellar", "1025": "vs_pecharunt", "9001": "vs_bloodmoon",
+           # (Snacksworth's legends, F11b 12-12: FSYS_BGM_VS_SELECT_41-55 in s2_sub_013-037, VS_LEG_TYPE_* in the BGM table)
+           **{str(i): "vs_legend_%02d" % n for n, ids in enumerate((
+               (144, 145, 146), (243,), (244,), (245,), (249,), (250,), (380, 381), (382, 383, 384), (638, 639, 640), (643,), (644,),
+               (646,), (791, 792, 800), (891,), (896, 897)), 1) for i in ids}}
 KINDS = {"wild": "wild_south", "trainer": "vs_trainer", "rival": "vs_nemona", "gym": "vs_gym", "final": "vs_elite", "champion": "vs_geeta",
          "raid": "vs_raid", "barrage": "star_barrage", "victory": "win_trainer", "victory_wild": "win_wild", "victory_gym": "win_gym"}
 
@@ -128,7 +134,7 @@ def wild_areas(areas):
     for k, t in areas.items():
         if k in KITAKAMI:
             out[k] = "wild_kitakami"
-        elif k in TERARIUM or k == "BLUEBERRY_ACADEMY":
+        elif k in TERARIUM:
             out[k] = "wild_terarium"
         elif k.startswith(("PALDEA_AREA_ZERO", "UNDERDEPTHS", "PALDEA_ZERO_LAB")):
             out[k] = "wild_zero"
@@ -157,7 +163,7 @@ def main(argv):
     table["areas"].update(AREAS)
     table["rooms"].update(ROOMS)
     table.update({"kinds": KINDS, "wild_areas": wild_areas(table["areas"]), "boss_is_wild": True, "flags": FLAGS, "trainers": TRAINERS,
-                  "trainer_classes": CLASSES, "trainer_areas": {k: "vs_bb_trainer" for k in (*TERARIUM, "BLUEBERRY_ACADEMY")},
+                  "trainer_classes": CLASSES, "trainer_areas": {k: "vs_bb_trainer" for k in TERARIUM},
                   "legends": LEGENDS, "classes": {"HoundoomBattle": "vs_houndoom"}, "eyes": {"*": "eyes"},
                   "phases": {g: {"next": "vs_gym_next", "last": "vs_gym_last"} for g in ("vs_gym", "vs_gym_late")}})
     with open(path, "w", encoding="utf-8", newline="\n") as f:

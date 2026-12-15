@@ -47,64 +47,6 @@ class KantoTown:
 
         self.npc_dialogue = ClassicDialogueBox(Utils.get_full_dialogue_rect(self.game), msgs, self.game.assets.fonts["med"], callback=self.end_npc_interaction)
 
-    def visit_silph_employee(self):
-        self.clear_hover_menu()
-        self.npc_active = True
-        self.current_npc = "silph_employee"
-        self.npc_slide_offset = 400
-        self.action_menu.set_visibility(False)
-        self.npc_sprite = self.game.assets.get_trainer_image("supernerd.png")
-
-        story = self.game.story_manager
-        # The Up-Grade isn't given in Kanto any more: it's sold only at the Veilstone Department Store
-        # in Sinnoh (Jordan, 10-23). The employee points the way.
-        if story.story_flags.get("silph_co_cleared") and "JOHTO" in story.visited_regions():
-            msg = ["You saved us! Silph's UP-GRADE, a part that makes Porygon even better, is made in Sinnoh now.",
-                   "You can buy one at the Veilstone Department Store there."]
-        elif story.story_flags.get("silph_co_cleared"):
-            msg = ["You saved us!", "Team Rocket is gone, but I fear they already have what they need for their 'Ultimate' project."]
-        else:
-            msg = [
-                "They're everywhere... the black suits... the red 'R'...",
-                "Please, if you're a trainer, stop them before they take the prototype!",
-                "They're on the upper floors... it's coming for us all..."
-            ]
-
-        self.npc_dialogue = ClassicDialogueBox(Utils.get_full_dialogue_rect(self.game), msg, self.game.assets.fonts["med"], callback=self.end_npc_interaction)
-
-    def visit_silph_president(self):
-        story = self.game.story_manager
-        if story.story_flags.get("received_silph_reward"):
-            self.show_message(["President: Silph Co. is back in business, thanks to you!",
-                               "Take good care of that Porygon. It was our proudest invention."])
-            return
-
-        raw = self.game.loader.fetch_specific(137)
-        porygon = Pokemon(raw, self.game.assets, size_mult=2.5).max_ivs()  # a gift: perfect IVs
-        msgs = ["President: You saved Silph Co. from Team Rocket!",
-                "Team Rocket wanted our newest inventions. Instead, I want YOU to have them.",
-                "Please take our MASTER BALL. It catches any Pokémon without fail!",
-                "And this is PORYGON, the world's first digital Pokémon, built right here at Silph!"]
-        if len(story.player_team) < 6:
-            story.player_team.append(porygon)
-            msgs.append("PORYGON joined your team!")
-        else:
-            slot = next((i for i, p in enumerate(story.pc_pokemon) if p is None), None)
-            if slot is None:
-                story.pc_pokemon.append(porygon)
-            else:
-                story.pc_pokemon[slot] = porygon
-            msgs.append("PORYGON was sent to BILL'S PC!")
-        self.game.data.add_pokemon(porygon)
-        story.inventory["MASTER_BALL"] = story.inventory.get("MASTER_BALL", 0) + 1
-        msgs.append("You received the MASTER BALL!")
-        story.story_flags["received_silph_reward"] = True
-        if self.game.assets.heal_sfx:
-            self.game.assets.heal_sfx.play()
-        self.show_message(msgs)
-        self.npc_sprite = self.game.assets.get_trainer_image("gentleman.png")
-        self.npc_slide_offset = 400
-
     def start_rocket_gauntlet(self):
         self.clear_hover_menu()
         area_key = self.game.story_manager.current_area_key
@@ -137,13 +79,14 @@ class KantoTown:
         story = self.game.story_manager
         flags = story.story_flags
         has_marsh = story.has_badge("MARSH")
-        has_soul = story.has_badge("SOUL")
 
         msgs = ["Welcome to the Fighting Dojo!", "Only the strongest trainers may enter."]
 
         def give_hitmon(p_id):
             raw = self.game.loader.fetch_specific(p_id)
             pokemon = Pokemon(raw, self.game.assets, size_mult=2.5).max_ivs()  # a gift: perfect IVs
+            pokemon.level = 25   # (FireRed's: Lv 25)
+            pokemon.current_hp = pokemon.get_max_hp()
             if len(story.player_team) < 6:
                 story.player_team.append(pokemon)
                 msgs.append(f"You received {pokemon.name}!")
@@ -153,33 +96,48 @@ class KantoTown:
             self.game.data.add_pokemon(pokemon)
             self.game.data.save()
 
-        if not has_marsh:
-            msgs.append("You lack the MARSH BADGE. Come back after defeating Sabrina!")
-        else:
-            if not flags.get("dojo_gift_1"):
-                msgs.append("You defeated Sabrina? Exceptional!")
-                msgs.append("As a reward, take one of our top students.")
-                chosen_id = random.choice([106, 107])
-                give_hitmon(chosen_id)
-                flags["dojo_gift_1"] = True
-                flags["dojo_gift_1_id"] = chosen_id
-                msgs.append("I have another gift for you, but you must prove your speed.")
-                msgs.append("Go and defeat Koga, the Ninja Master of Fuchsia City!")
-            elif not has_soul:
-                msgs.append("You have not yet earned the SOUL BADGE.")
-                msgs.append("The second gift awaits your victory over Koga!")
-            elif not flags.get("dojo_gift_2"):
-                msgs.append("You defeated the Ninja Master! Your speed is legendary!")
-                msgs.append("Please, take our remaining fighter.")
+        # (FireRed, Jordan 12-13: beat the Karate Master and pick one of the two; the other comes later, once Sabrina is beaten)
+        names = {106: "HITMONLEE", 107: "HITMONCHAN"}
+        after = self.end_npc_interaction
+        if not flags.get("dojo_gift_1"):
+            if not flags.get("dojo_master_beaten"):
+                msgs.append("Beat our Karate Master, and one of our top students is yours!")
+            else:
+                msgs += ["You beat our Master! As your prize, take one of our top fighters.",
+                         "Hitmonlee, the kicking fiend, or Hitmonchan, the piercing puncher. Which will it be?"]
+
+                def pick():
+                    from src.states.systems.pick_list import PickListState
+
+                    def done(v):
+                        if v is None:
+                            self.npc_dialogue.reset(["Take your time. They'll wait for you."])
+                            self.npc_dialogue.callback = self.end_npc_interaction
+                            return
+                        msgs.clear()
+                        give_hitmon(int(v))
+                        flags["dojo_gift_1"] = True
+                        flags["dojo_gift_1_id"] = int(v)
+                        self.npc_dialogue.reset(list(msgs) + ["The other one stays here for now.",
+                                                              "Beat Sabrina, the Gym Leader of this city, and it's yours too!"])
+                        self.npc_dialogue.callback = self.end_npc_interaction
+                    self.game.change_state(PickListState(self.game, self, "WHICH FIGHTER?",
+                                                         [("Hitmonlee", 106), ("Hitmonchan", 107)], done))
+                after = pick
+        elif not flags.get("dojo_gift_2"):
+            if not has_marsh:
+                msgs += ["Your fighter is in good hands, I see.", "Beat Sabrina and earn the Marsh Badge, and our other fighter is yours!"]
+            else:
                 first_id = flags.get("dojo_gift_1_id", 106)
-                second_id = 107 if first_id == 106 else 106
-                give_hitmon(second_id)
+                msgs += ["You beat Sabrina! Your fighting spirit is the real thing.",
+                         f"Please, take our other fighter, {names[107 if first_id == 106 else 106]}."]
+                give_hitmon(107 if first_id == 106 else 106)
                 flags["dojo_gift_2"] = True
                 msgs.append("Our Dojo is honored to have met you.")
-            else:
-                msgs.append("Your fighting spirit will take you far, Champion!")
+        else:
+            msgs.append("Your fighting spirit will take you far, Champion!")
 
-        self.npc_dialogue = ClassicDialogueBox(Utils.get_full_dialogue_rect(self.game), msgs, self.game.assets.fonts["med"], callback=self.end_npc_interaction)
+        self.npc_dialogue = ClassicDialogueBox(Utils.get_full_dialogue_rect(self.game), list(msgs), self.game.assets.fonts["med"], callback=after)
 
     def wake_sleeping_man(self):
         self.clear_hover_menu()
@@ -385,20 +343,26 @@ class KantoTown:
             self.game.data.add_pokemon(new_eevee)
             self.game.data.save()
 
-        # (Jordan 11-24: Bill's one Eevee - show him two evolved Eevee in your party and he gives you a third, so with Celadon's two
-        #  every Eevee evolution is in one run. It replaces the old menu's three Eevees: Nugget Bridge, Snorlax, Lickitung)
+        # (Jordan 12-13: three Eevee in one run - Celadon's, then Bill's two: show him one evolved Eevee and he gives you one of
+        #  his, show him two and he gives you another. "received_bill_eevee_evolved" stays the last one, as old saves have it)
         evolved = [p for p in story.player_team if p and getattr(p, "id", None) in self.EEVEELUTIONS]
+        names = " and ".join(sorted({getattr(p, "display_name", None) or p.name for p in evolved}))
         if flags.get("received_bill_eevee_evolved"):
-            msgs.append("How's that Eevee doing? I can't wait to see what it turns into!")
-        elif len(evolved) >= 2:
-            names = " and ".join(sorted({getattr(p, "display_name", None) or p.name for p in evolved}))
-            msgs += [f"Whoa! Is that {names}? Two evolved Eevee, right here!",
-                     "Eevee's genes are so unstable it can become all sorts of Pokemon. It's my favourite thing to study!",
-                     "You obviously know how to raise them. Here, take one of mine. See what you can make of it!"]
+            msgs.append("How are those Eevee doing? I can't wait to see what they turn into!")
+        elif len(evolved) >= 2 and flags.get("received_bill_eevee_1"):
+            msgs += [f"Whoa! {names}! Two evolved Eevee, right here!",
+                     "You've got a real knack for this. Here, take my last one. See what you can make of it!"]
             grant_eevee("received_bill_eevee_evolved")
+        elif evolved and not flags.get("received_bill_eevee_1"):
+            msgs += [f"Whoa! Is that {names}? An evolved Eevee!",
+                     "Eevee's genes are so unstable it can become all sorts of Pokemon. It's my favourite thing to study!",
+                     "Here, take one of mine. Evolve it into something new, and come show me!"]
+            grant_eevee("received_bill_eevee_1")
+        elif flags.get("received_bill_eevee_1"):
+            msgs += ["Evolved my Eevee yet? Bring two evolved Eevee to show me, and I'll give you my last one!"]
         else:
             msgs += ["Have you ever seen an Eevee evolve? It can become all sorts of Pokemon, depending on the stone!",
-                     "If you ever have two evolved Eevee with you, come and show me. I'll give you one of mine!"]
+                     "If you ever have an evolved Eevee with you, come and show me. I'll give you one of mine!"]
 
         self.npc_dialogue = ClassicDialogueBox(
             Utils.get_full_dialogue_rect(self.game),

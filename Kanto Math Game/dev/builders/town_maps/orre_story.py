@@ -270,6 +270,26 @@ SQUARE = {   # (the duel square: the fan game's own spots, map 82; Colosseum's t
     (18, 47): _fight("Bodybuilder Hader", "col:775", "orre_sq_hader", "Bodybuilder Hader: Heard you won the Colosseum. Let's see if it was luck!",
                      "Bodybuilder Hader: No luck about it. You're the real thing.", condition="has_pyrite_badge"),   # (the disc's later Pyrite battle)
 }
+# G4 (Jordan's cards 12-13): the duel square's stronger second teams once Dakim is beaten at Mt. Battle (Colosseum's own:
+# the disc's after-Dakim sets, those without the Shadow you snagged)
+AFTER_DAKIM = {"Chaser Calda": "col:52", "Chaser Emok": "col:55", "Rider Nover": "col:60", "St.Performer Diogo": "col:66",
+               "Rider Leba": "col:72", "Bandana Guy Divel": "col:78", "Rider Vant": "col:84", "Roller Boy Lon": "col:90"}
+for _who in SQUARE.values():
+    if _who["text"] in AFTER_DAKIM:
+        _st = _who["event"]["stages"]
+        _st.append({"requires": [_st[0]["flag"], "orre_dakim_mt_battle"], "flag": _st[0]["flag"] + "_2",
+                    "lines": [f"{_who['text']}: You beat Dakim at Mt. Battle? Then I've been training for nothing... Prove it!"],
+                    "battle": T(AFTER_DAKIM[_who["text"]], dialogue={"player_won": [f"{_who['text']}: Yeah. You're the real thing."]})})
+DOKEN_AGAIN = _fight("Hunter Doken (again)", "col:132", "orre_doken_2",
+                     "Hunter Doken: Back again? I've been waiting. Let's settle it properly this time!",
+                     "Hunter Doken: ...Fine. You win. Again.", condition=["orre_beat_doken", "orre_dakim_mt_battle"])
+# XD's Hexagon Brothers, after the title: their non-Shadow rematch in the Cipher Lab (the disc's Story 209-214, all six in a row)
+HEXAGON_AGAIN = {"text": "Hexagon Brothers", "action": "EVENT", "condition": "xd_greevil_beaten", "event": {"stages": [
+    {"flag": f"xd_hexagon_{n.lower()}_2", "requires": ["xd_greevil_beaten"],
+     "lines": [f"{n}: The Hexagon Brothers, together again! " + ("We've trained. No more Shadows - just us!" if i == 0 else "My turn!")],
+     "battle": T(f"xd:Story:{209 + i}", dialogue={"player_won": [f"{n}: Our formation... broken again!"]})}
+    for i, n in enumerate(("Resix", "Blusix", "Browsix", "Yellosix", "Purpsix", "Greesix"))],
+    "done": ["Resix: The six of us lose to you every time. Hexagon Brothers... retreat!"]}}
 THUG = {"text": "Thug", "action": "EVENT", "event": {"stages": [{"flag": "orre_heard_cail", "lines": [
     "Thug: You here for the tournament? Ha! The real prize in this town is what Cail's got.",
     "Thug: Beat him and he hands out an awesome Pokemon. He's hanging around the bottom of town."]}],
@@ -394,11 +414,17 @@ QUICK_CLAW ={"text": "Quick Claw", "action": "EVENT", "flag_condition": "not orr
 EIN_FILE_C = {"text": "Ein File C", "action": "EVENT", "flag_condition": "not orre_ein_file_c", "condition": "orre_beat_skrub",
               "event": {"flag": "orre_ein_file_c", "lines": ["Skrub dropped something by the Relic Stone... You found EIN FILE C!"],
                         "gift_item": {"EIN_FILE_C": 1}}}
-BELUH = {"text": "Beluh", "action": "EVENT", "event": {"stages": [{
-    "requires": ["orre_beat_skrub"], "flag": "orre_beluh_tablet",
-    "lines": ["Beluh: You saved my husband! Thank you, both of you.",
-              "Beluh: The Relic Stone can open a Shadow Pokemon's heart, once its gauge is empty. Take your Pokemon there.",
-              "Beluh: And there was an e-mail for you, Rui... Something about Mt. Battle being attacked!"]},
+BELUH = {"text": "Beluh", "action": "EVENT", "event": {"stages": [
+    # (G5, 12-13 - Colosseum's Small Tablet: Beluh hunts for it, Eagun sends you to Senilor, she has it when you're back)
+    {"requires": ["orre_beat_skrub", "not:orre_part2"], "flag": "orre_beluh_search",   # (Colosseum's: not five years on - 12-14,
+                                                                                    #  orre_b8b: it came before XD's Lucky Egg ask)
+     "lines": ["Beluh: You saved my husband! Thank you, both of you.",
+               "Beluh: Now where did I put it... There's an old stone tablet that tells how the Relic Stone opens hearts.",
+               "Beluh: Senilor knows the old stories best. His house is just down the hill. Ask him while I look!"]},
+    {"requires": ["orre_senilor_celebi"], "flag": "orre_beluh_tablet", "gift_item": {"SMALL_TABLET": 1},
+     "lines": ["Beluh: Found it! This is the Small Tablet. Take it with you.",
+               "Beluh: The Relic Stone can open a Shadow Pokemon's heart, once its gauge is empty. Take your Pokemon there.",
+               "Beluh: And there was an e-mail for you, Rui... Something about Mt. Battle being attacked!"]},
     {"requires": ["xd_beluh_mail"], "flag": "xd_le_asked",   # (XD's Lucky Egg quest, batch 8b: after Orre Colosseum round 1)
      "lines": ["Beluh: {player_name}, thank you for coming. Some of the village's Pokemon have stopped making any sound at all.",
                "Beluh: Senilor's Wobbuffet was the first. His house is just down the hill, between ours and the Mart.",
@@ -831,8 +857,15 @@ HORDEL = {"text": "Researcher Hordel", "action": "EVENT", "condition": "xd_pregy
      "gift_shadow": {"id": 9357, "level": 55},
      "lines": ["Hordel: You're {player_name}? I worked for Cipher... until I saw what they do. I ran, and took this one with me.",
                "Hordel: A Togepi from their factory. Its heart is shut. Please - open it.",
-               "Hordel: And one more thing: Team Snagem is back in their old hideout, out in the desert. I'll mark it on your map."]}],
-    "done": ["Hordel: Take good care of that Togepi."]}}
+               "Hordel: And one more thing: Team Snagem is back in their old hideout, out in the desert. I'll mark it on your map."]},
+    # (12-13, Jordan's canon-gap cards: XD's Elekid - show Hordel the Togepi with its heart opened; the disc's four moves)
+    {"requires": ["xd_hordel", "purified_line_175", "not:xd_hordel_elekid"], "flag": "xd_hordel_elekid",
+     "gift_pokemon": 239, "gift_level": 42,
+     "gift_moves": {"if": "xd_hordel", "moves": ["ICE-PUNCH", "FIRE-PUNCH", "THUNDER-PUNCH", "CROSS-CHOP"]},
+     "lines": ["Hordel: Togepi... its heart is open! You really did it.",
+               "Hordel: Cipher had this one too. It was never made a Shadow - I want it with someone like you.",
+               "Hordel: An Elekid. It knows some punches. Take it!"]}],
+    "done": ["Hordel: Take good care of them both."]}}
 MIROR_OUTSKIRT = {"text": "Wanderer Miror B.", "action": "EVENT", "condition": "xd_pregym_freed", "flag_condition": "not xd_miror_outskirt",
                   "event": {"flag": "xd_miror_outskirt", "lines": ["Folly: Miror B.! It's that kid again!",
                                                                     "Miror B.: The snagger! Let's see if you can keep up with THIS rhythm!"],
@@ -981,6 +1014,16 @@ MIROR_LAST = {"text": "Wanderer Miror B.", "action": "EVENT", "condition": "xd_m
     "done": ["The harbour wall is empty. The wind smells of the sea."]}}
 
 SENILOR = {"text": "Senilor", "action": "EVENT", "event": {"stages": [
+    # (G5, 12-13 - Colosseum: Senilor's tale of Celebi and the Relic Stone, part of the Small Tablet step)
+    {"requires": ["orre_beluh_search"], "flag": "orre_senilor_celebi",
+     "lines": ["Senilor: The Relic Stone? Long ago a Pokemon called Celebi came to Agate, a guardian of the forest.",
+               "Senilor: The stone keeps a little of its power. Hearts that were shut can open there, so the story goes.",
+               "Senilor: Beluh's tablet tells it better than I can. Go on - she'll have found it by now."]},
+    # (G5, 12-13 - the Japanese bonus disc's "Agate Celebi": every one of Colosseum's 48 Shadow Pokemon purified)
+    {"requires": ["orre_senilor_celebi", "orre_all_purified"], "flag": "orre_agate_celebi", "gift_pokemon": 251,
+     "gift_level": 10, "gift_moves": {"if": "orre_senilor_celebi", "moves": ["CONFUSION", "RECOVER", "HEAL-BELL", "SAFEGUARD"]},
+     "lines": ["Senilor: Every Shadow Pokemon from those dark days, purified? Then Celebi was right to trust Agate.",
+               "Senilor: It came back to the Relic Stone last night. It wants to go with you, {player_name}."]},
     {"requires": ["xd_le_asked"], "flag": "xd_le_senilor",
      "lines": ["Senilor: Beluh sent you? Bless her. It's my Wobbuffet - it hasn't made a sound in days.",
                "Senilor: My son put a little machine on it, a 'Pokemon Translator'. An old man at the Pokemon Center gave it to us.",
@@ -1203,8 +1246,10 @@ def _deep_rounds():
 DEEP_DESK = {"text": "Deep Colosseum desk", "action": "EVENT", "event": {
     "xd_colosseum": {"rounds": _deep_rounds(), "cleared": "col_deep_cleared", "open": "col_gonzap_post", "all_flag": "col_deep_all",
                      "name": "the Deep Colosseum",
-                     "prizes": [[None, None], ["SKILL-SWAP", None], [None, None], ["DRAGON-CLAW", None], [None, "Deep King's Equal"]],
-                     "money": [12000, 20936, 15000, 18118, 25000]},
+                     # (12-13 canon gaps: rounds 1 and 3 give Colosseum's TM12 Taunt and TM44 Rest; rounds 1/3/5 pay the
+                     #  disc's money, not our round numbers)
+                     "prizes": [["TAUNT", None], ["SKILL-SWAP", None], ["REST", None], ["DRAGON-CLAW", None], [None, "Deep King's Equal"]],
+                     "money": [20448, 20936, 22148, 18118, 9984]},
     "lines": ["A cloaked figure: Welcome to the Deep Colosseum. Five rounds. The Deep King waits at the bottom of them."]}}
 
 FEIN = {"text": "Shady man", "action": "EVENT", "condition": "col_fein_due", "event": {"stages": [
@@ -1320,6 +1365,27 @@ XD_REALGAM_DESK = {"text": "Realgam Colosseum desk", "action": "EVENT", "conditi
                      "cleared": "xd_realgam_cleared", "open": "visited_SNAGEM_HIDEOUT", "all_flag": "xd_realgam_all",
                      "name": "the Realgam Colosseum", "money": [3000, 4000, 5000, 6000]},
     "lines": ["Clerk: Welcome to the Realgam Colosseum! Four rounds, four battles each. Every team here is Lv 47."]}}
+# XD's Pyrite Colosseum (G4, Jordan's cards 12-13): its four rounds of four from the disc (Colosseum decks 9-24, battles 55-70,
+# Lv 20 there) raised to Part 2's stage at Pyrite (ONBS's peons are Lv 41): Lv 38-42. Its round prizes as XD's: TM Brick
+# Break, Taunt, Torment, Roar. Open in Part 2, at a desk in the arena (Colosseum's own tournament stays with the referee).
+XD_PYRITE_DESK = {"text": "Pyrite Colosseum desk", "action": "EVENT", "condition": "orre_part2", "event": {
+    "xd_colosseum": {"rounds": [[T(f"xdpyrite:{r}:{m}", **({"is_boss_battle": True} if m == 4 else {})) for m in range(1, 5)]
+                                for r in range(1, 5)],
+                     "cleared": "xd_pyrite_cleared", "open": "orre_part2", "all_flag": "xd_pyrite_all",
+                     "name": "the Pyrite Colosseum", "money": [1500, 2000, 2500, 3000],
+                     "prizes": [("BRICK-BREAK", None), ("TAUNT", None), ("TORMENT", None), ("ROAR", None)]},
+    "lines": ["Clerk: Welcome to the Pyrite Colosseum challenge! Four rounds, four battles each - win a round for its TM."]}}
+# Miror B. in XD's Pyrite and Realgam Colosseums (G4): on the days the radar sends him there (src/world/miror_radar.py SPOTS)
+MIROR_ARENA = {("PYRITE_TOWN", "arena"): "the Pyrite Colosseum", ("REALGAM_TOWER", "colosseum"): "the Realgam Colosseum"}
+
+
+def _miror_b(where):
+    return {"text": "WANDERER MIROR B.", "action": "EVENT", "color": "GOLD", "condition": "miror_b_here",
+            "event": {"miror_b": True, "lines": [f"A familiar tune... Miror B. is dancing in {where}, with Shadow Pokemon!"]}}
+
+
+# XD's Battle Bingo (G4): its desk in Realgam Tower's lobby, in Part 2 (src/world/battle_bingo.py)
+BINGO_DESK = {"text": "Battle Bingo", "action": "EVENT", "condition": "orre_part2", "event": {"world": "battle_bingo"}}
 RECEPTIONIST_SHEET = "orre_npc_15.png"
 
 
@@ -1446,6 +1512,11 @@ def _tournament(maps):
         ar["scenes"] = scenes
         if area == "REALGAM_TOWER":
             _set_people(ar, {_free_spot(ar, (2, 5)): XD_REALGAM_DESK})
+        if area == "PYRITE_TOWN" and "xd_pyrite_cleared" not in str(ar.get("people")):
+            _set_people(ar, {_free_spot(ar, (2, 6)): XD_PYRITE_DESK})
+        for (a2, room), where in MIROR_ARENA.items():
+            if a2 == area and room == arena and "miror_b_here" not in str(ar.get("people")):
+                _set_people(ar, {_free_spot(ar, (ar["art"][0].__len__() - 3, 6)): _miror_b(where)})
 
 
 # S6d (Jordan 11-24): Gym rematches after the League - Misty and Duking wait in their Colosseums' lobbies, Blaine and Erika in
@@ -1460,6 +1531,504 @@ def _rematch_spots(maps):
         if area in maps and room in (maps[area].get("rooms") or {}):
             r = maps[area]["rooms"][room]
             _set_people(r, {_free_spot(r, near): text})
+
+
+# ------------------------------------------------------------------ Canon gaps, G1 (Jordan's cards 12-13)
+# Item balls placed by the canon-gap batches: area -> [(floor, text, item, count, condition, where)]; each is an inline
+# option (its look: dungeon_sprites.json "AREA:TEXT" {"item"}, written by orre_rom_tools/ofigures.py).
+GAP_BALLS = {
+    # (Colosseum's own Snagem Hideout loot, for the post-game raid - XD's set stays for Part 2; col_treasure.json)
+    "SNAGEM_HIDEOUT": [(0, "MAX POTIONS", "MAX_POTION", 3, "col_cail_post", "under a bunk"),
+                       (0, "ELIXIR", "ELIXIR", 1, "col_cail_post", "in a crate"),
+                       (1, "PP UPS", "PP_UP", 3, "col_cail_post", "in Gonzap's old stash"),
+                       (1, "MAX ELIXIR", "MAX_ELIXIR", 1, "col_cail_post", "behind the bars"),
+                       (1, "MAX REVIVES", "MAX_REVIVE", 2, "col_cail_post", "in a locker"),
+                       (2, "MAX ETHERS", "MAX_ETHER", 2, "col_cail_post", "on a shelf"),
+                       (2, "RARE CANDIES", "RARE_CANDY", 3, "col_cail_post", "in a sack")],
+    # G2 (12-13): every disc item ball we didn't have (orre_rom_tools/oitems.py -> out/item_gaps.json). Where: a floor
+    # number, "out" (a town's own map) or a town room; XD's balls in Part 1 towns wait for Part 2 (orre_part2).
+    "AGATE_VILLAGE": [("out", "EXP. SHARE", "EXP_SHARE", 1, None, "by a fence"),
+                      ("out", "ETHER", "ETHER", 1, "orre_part2", "under a bench"),
+                      ("out", "POKE BALLS", "POKE_BALLS", 1, "orre_part2", "in the grass"),
+                      ("out", "POTIONS", "POTION", 3, "orre_part2", "by a tree")],
+    "RELIC_CAVE": [(0, "BURN HEALS", "BURN_HEAL", 2, "orre_part2", "between the rocks"),
+                   (1, "POKE BALL", "POKE_BALLS", 1, "orre_part2", "in a hollow"),
+                   (1, "SUPER POTION", "SUPER_POTION", 1, "orre_part2", "by the wall")],
+    "MT_BATTLE": [(2, "TM STEEL WING", "TM239", 1, None, "on a ledge"),
+                  (0, "FULL HEAL", "FULL_HEAL", 1, "orre_part2", "by the path")],
+    "SHADOW_PKMN_LAB": [(1, "ELIXIR", "ELIXIR", 1, None, "on a lab bench"),
+                        (2, "HP UP", "HP_UP", 1, None, "in a cabinet"),
+                        (3, "TM EARTHQUAKE", "TM149", 1, None, "on a desk")],
+    "THE_UNDER": [(0, "AMULET COIN", "AMULET_COIN", 1, None, "in a corner"),
+                  (0, "HYPER POTIONS", "HYPER_POTION", 3, None, "behind a crate"),
+                  (5, "BLACKGLASSES", "BLACK_GLASSES", 1, None, "on a shelf"),
+                  (8, "TM ATTRACT", "TM240", 1, None, "under a table"),
+                  (10, "TIMER BALLS", "TIMER_BALL", 2, None, "on the stairs"),
+                  (11, "MAX POTIONS", "MAX_POTION", 2, None, "by a pillar")],
+    "GATEON_PORT": [("out", "POKE BALLS", "POKE_BALLS", 3, "orre_part2", "by the pier"),
+                    ("lighthouse", "PARLYZ HEAL", "PARALYZE_HEAL", 1, None, "by the stairs"),
+                    ("lighthouse", "POTION", "POTION", 1, None, "in a crate"),
+                    ("lighthouse_3f", "AWAKENING", "AWAKENING", 1, None, "by the window"),
+                    ("krabby_2f", "SUPER POTION", "SUPER_POTION", 1, None, "under a table")],
+    "KAMINKO_HOUSE": [(3, "RARE CANDIES", "RARE_CANDY", 2, None, "in a box of parts")],
+    "PHENAC_CITY": [("out", "HYPER POTIONS", "HYPER_POTION", 2, "orre_part2", "by the fountain"),
+                    ("out", "ULTRA BALLS", "ULTRA_BALL", 3, "orre_part2", "by the canal"),
+                    ("gym", "PP UP", "PP_UP", 1, "orre_part2", "behind the counter"),
+                    ("gym", "TM WATER PULSE", "TM135", 1, "orre_part2", "by the pool"),
+                    ("gym", "WATER STONE", "WATER_STONE", 1, "orre_part2", "in the fountain")],
+    "POKEMON_HQ_LAB": [("out", "ANTIDOTES", "ANTIDOTE", 2, None, "by the gate"),
+                       ("lab", "POTIONS", "POTION", 3, None, "on a shelf")],
+    "PYRITE_TOWN": [("out", "GREAT BALLS", "GREAT_BALL", 2, "orre_part2", "behind a barrel"),
+                    ("hotel", "GREAT BALLS", "GREAT_BALL", 2, "orre_part2", "under a bed"),
+                    ("hotel", "FOCUS BAND", "FOCUS_BAND", 1, "orre_part2", "in a drawer"),
+                    ("hotel", "PARLYZ HEAL", "PARALYZE_HEAL", 1, "orre_part2", "on a table"),
+                    ("sheriff", "HYPER POTION", "HYPER_POTION", 1, "orre_part2", "on the desk")],
+    "PYRITE_BUILDING": [(0, "ETHER", "ETHER", 1, "orre_part2", "on a desk"),
+                        (1, "HP UP", "HP_UP", 1, "orre_part2", "in a cabinet"),
+                        (1, "REVIVE", "REVIVE", 1, "orre_part2", "by a plant")],
+    "REALGAM_TOWER": [("out", "PROTEIN", "PROTEIN", 1, None, "by a pillar"),
+                      ("realgam", "ULTRA BALL", "ULTRA_BALL", 1, None, "by the stairs"),
+                      ("realgam", "CARBOS", "CARBOS", 1, None, "under a seat")],
+    "SS_LIBRA": [(4, "LEFTOVERS", "LEFTOVERS", 1, None, "in a crate"),
+                 (4, "LUXURY BALL", "LUXURY_BALL", 1, None, "under a tarp"),
+                 (5, "TM FLAMETHROWER", "TM125", 1, None, "in a cabin"),
+                 (5, "YELLOW FLUTE", "YELLOW_FLUTE", 1, None, "in the sand")],
+    "XD_CIPHER_KEY_LAIR": [(0, "HYPER POTION", "HYPER_POTION", 1, None, "by a crate"),
+                           (2, "HYPER POTION", "HYPER_POTION", 1, None, "in a box room"),
+                           (3, "TM EARTHQUAKE", "TM149", 1, None, "by the controls")],
+    "XD_CIPHER_LAB": [(1, "POKE BALLS", "POKE_BALLS", 3, None, "in the garage"),
+                      (1, "SUPER POTION", "SUPER_POTION", 1, None, "on a workbench"),
+                      (2, "ETHER", "ETHER", 1, None, "on a lab bench"),
+                      (2, "FULL HEAL", "FULL_HEAL", 1, None, "in a cabinet"),
+                      (2, "GREAT BALL", "GREAT_BALL", 1, None, "by a machine")],
+}
+
+
+def _ball(text, item, n, cond, where, flag):
+    b = {"text": text, "action": "EVENT", "color": "GOLD", "flag_condition": f"not {flag}",
+         "event": {"flag": flag, "gift_item": {item: n}, "lines": [f"Something {where}..."]}}
+    if cond:
+        b["condition"] = cond
+    return b
+
+
+def _ball_place(m, place):
+    """The map a ball lies on: a floor number, "out" (the town's own map) or a town room."""
+    if isinstance(place, int):
+        return m["floors"][place]
+    return m if place == "out" else m["rooms"][place]
+
+
+def _gap_balls(maps):
+    for area, balls in GAP_BALLS.items():
+        if area not in maps:
+            continue
+        seen = set()
+        for place, text, item, n, cond, where in balls:
+            flag = f"gap_{area.lower()}_{item.lower()}"
+            while flag in seen:   # (two of an item in one place: _2, _3...)
+                flag = flag + "_2" if not flag[-2:-1] == "_" else flag[:-1] + str(int(flag[-1]) + 1)
+            seen.add(flag)
+            f = _ball_place(maps[area], place)
+            if flag in str(f.get("people", [])):
+                continue
+            _set_people(f, {_ball_spot(f): _ball(text, item, n, cond, where, flag)})
+
+
+def _ball_spot(m):
+    """Where a ball can lie: _free_spot's open middle if there is one, else any floor tile with open ground on at least
+    three sides, away from the ways out and from people (small rooms, narrow cave floors)."""
+    try:
+        return _free_spot(m)
+    except ValueError:
+        pass
+    art = m["art"]
+    taken = set(_people_at(m))
+    ways = {(x, y) for y, r in enumerate(art) for x, c in enumerate(r) if c in (m.get("exits") or {}) or c.isdigit()}
+    ok = []
+    for y in range(1, len(art) - 1):
+        for x in range(1, len(art[0]) - 1):
+            if art[y][x] != "." or (x, y) in taken:
+                continue
+            if sum(art[y + dy][x + dx] == "." for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))) < 3:
+                continue
+            if any(abs(x - a) + abs(y - c) < 3 for a, c in ways) or any(abs(x - a) + abs(y - c) < 2 for a, c in taken):
+                continue
+            ok.append((y, x))
+    y, x = ok[len(ok) // 2]
+    return (x, y)
+
+
+def _bingo(maps):
+    if "REALGAM_TOWER" in maps:
+        lobby = maps["REALGAM_TOWER"]["rooms"]["realgam"]
+        if "battle_bingo" not in str(lobby.get("people")):
+            _set_people(lobby, {_free_spot(lobby, (3, 6)): BINGO_DESK})
+
+
+def _g4_people(maps):
+    if "PYRITE_BUILDING" in maps:
+        for f in maps["PYRITE_BUILDING"]["floors"]:
+            at = next((s for s, p in _people_at(f).items() if p == "Hunter Doken"), None)
+            if at and "orre_doken_2" not in str(f.get("people")):
+                _set_people(f, {_free_spot(f, near=at): DOKEN_AGAIN})
+    if "XD_CIPHER_LAB" in maps:
+        f = maps["XD_CIPHER_LAB"]["floors"][1]
+        if "xd_hexagon_" not in str(f.get("people")):
+            _set_people(f, {_ball_spot(f): HEXAGON_AGAIN})
+
+
+# G5 polish (Jordan's cards 12-13): the Pyrite Hotel's paid rest, Agate's Name Rater
+HOTEL_CLERK = {"text": "Hotel clerk", "action": "EVENT", "event": {
+    "pay": 100, "heal": True, "fail": ["Hotel clerk: A night's rest is $100. Do come back!"],
+    "lines": ["Hotel clerk: Welcome to the Pyrite Hotel. A night's rest is $100.", "You and your Pokemon had a good night's rest!"]}}
+STRATEGY_TEACHER = {"text": "Teacher", "action": "EVENT", "condition": "has_pyrite_badge", "event": {   # (G5, 12-13:
+    "flag": "xd_strategy_memo",   # Colosseum's Strategy Memo, from the teacher at the Pre Gym's whiteboard - the P*DA's MEMO tab)
+    "lines": ["Teacher: You're a trainer with a P*DA? Let me add a Strategy Memo to it.",
+              "Teacher: It notes every Pokemon you've seen: its types and what it's weak to. It keeps itself up to date."],
+    "done": ["Teacher: Check your P*DA's MEMO before a big battle!"]}}
+DNA_ANALYZER = {"text": "DNA Analyzer", "action": "EVENT", "event": {"world": "orre_dna"}}   # (G5: src/world/orre_dna.py)
+VANDER_TIP = {"text": "Vander", "action": "EVENT", "condition": ["xd_krane_taken", "not:xd_lovrina_beaten"],   # (G5: XD's
+    "event": {"lines": [                                                                                   #  Vander tip)
+        "Vander: You're after Cipher? Then listen. I passed the old Shadow Pokemon Lab the other night - the one that was shut.",
+        "Vander: There were thugs going in and out, and lights on inside. Abandoned, my foot.",
+        "Vander: If you go, be careful. That place was never any good."]}}
+NAME_RATER = {"text": "Name Rater", "action": "EVENT", "event": {"name_rater": True, "lines": [
+    "Name Rater: Welcome to Agate! I'm the village's Name Rater. Shall I look at your Pokemon's nicknames?"]}}
+
+
+def _g5(maps):
+    if "PYRITE_TOWN" in maps:
+        h = maps["PYRITE_TOWN"]["rooms"]["hotel"]
+        at = next((s for s, p in _people_at(h).items() if isinstance(p, dict) and p.get("text") == "Hotel clerk"), None)
+        if at:
+            _set_people(h, {at: HOTEL_CLERK})
+    if "SHADOW_PKMN_LAB" in maps:   # (Colosseum's DNA lock: the three samples' Pokemon entered at the analyzer, not told)
+        f = maps["SHADOW_PKMN_LAB"]["floors"][3]
+        for bar in f.get("barred") or []:
+            if "orre_dna_3" in str(bar.get("until")):
+                bar["until"] = {"condition": ["orre_dna_lock"]}
+                bar["lines"] = ["The door to Ein's room is locked.", "The DNA Analyzer beside it asks for a password: three Pokemon."]
+        if "orre_dna" not in str(f.get("people")):
+            _set_people(f, {(5, 5): DNA_ANALYZER})   # (by the locked door at (6, 4); _free_spot finds no room here)
+    if "MT_BATTLE" in maps:
+        f = maps["MT_BATTLE"]["floors"][1]
+        if "xd_krane_taken" not in str(f.get("people")):
+            _set_people(f, {_ball_spot(f): VANDER_TIP})
+    if "PHENAC_CITY" in maps:
+        r = maps["PHENAC_CITY"]["rooms"]["gym"]
+        if "xd_strategy_memo" not in str(r.get("people")):
+            _set_people(r, {_free_spot(r, (12, 4)): STRATEGY_TEACHER})
+    if "AGATE_VILLAGE" in maps:
+        r = maps["AGATE_VILLAGE"]["rooms"]["house_west"]
+        if "Name Rater" not in str(r.get("people")):
+            _set_people(r, {_free_spot(r, (9, 6)): NAME_RATER})
+
+
+PRIZE_CORNER = {"text": "Prize corner", "action": "EVENT", "event": {"world": "orre_coupons", "lines": []}}   # (G5b: Poke Coupons)
+AREA10_STAFF = {"text": "Mt. Battle staff", "action": "EVENT", "condition": ["mt_battle_battlus"], "event": {
+    "world": "orre_coupons", "area": 10, "also_flags": ["mt_battle_rest_10"], "lines": [
+        "Mt. Battle staff: All ten areas! Rest here a while.", "Your Pokemon are fully healed!"]}}
+
+
+def _cry(n):
+    """A Pokemon with one of Chobin's translators: the Cry Analyzer's quiz n (src/world/orre_cry.py)."""
+    name = ("Oddish", "Magnemite", "Krabby", "Krabby", "Castform", "Azumarill", "Linoone", "Seedot")[n - 1]   # (orre_cry.QUIZZES)
+    return {"text": name, "action": "EVENT", "condition": "xd_le_c5", "event": {"world": "orre_cry", "quiz": n, "lines": []}}
+
+
+# (G5b: where the Cry Analyzer page puts them - Gateon: Oddish in the west house, Magnemite at the water below the lighthouse,
+#  two Krabby by the Krabby Club's stage; Phenac: Castform by the fountain, Azumarill to its west, Linoone east of the Pre Gym's
+#  path, Seedot below the Pre Gym)
+CRY_SPOTS = {("GATEON_PORT", "house_west"): {(4, 6): 1}, ("GATEON_PORT", None): {(34, 15): 2},
+             ("GATEON_PORT", "krabby"): {(20, 4): 3, (22, 4): 4},
+             ("PHENAC_CITY", None): {(30, 33): 5, (20, 32): 6, (27, 27): 7, (22, 24): 8}}
+
+
+# (G5b flavour scenes, the walkthroughs' own: Colosseum's grey-haired man leaving the Mayor's house - Nascour, named later; XD's
+#  Pyrite: a girl running out of town from a man with a camera; an officer who knows Folly and Trudly from five years back;
+#  Phenac's east gate: the scooter sinks in the deep sand on the way to the S.S. Libra)
+NASCOUR_DOOR = {"trigger": {"zone": [8, 30, 13, 33]}, "condition": [OLD_SAVE, "not:orre_met_mayor", "not:orre_nascour_door"],
+                "flag": "orre_nascour_door",
+                "cast": [{"sheet": "orre_z_nascour.png", "from": [11, 29], "path": [[11, 31]], "stay": True,
+                          "lines": ["The Mayor's door opens. A tall man with long grey hair steps out.",
+                                    "???: ...A trainer, here? How quaint. The Mayor is a busy man. Don't keep him long."]},
+                         {"as": 0, "lines": ["He walks past without another look."], "leave_path": [[11, 38]]}]}
+PYRITE_CHASE = {"trigger": "enter", "condition": ["orre_part2", "not:xd_pyrite_chase"], "flag": "xd_pyrite_chase",
+                "cast": [{"sheet": "orre_npc_cute_hair_girl.png", "from": [30, 78], "path": [[30, 84]], "stay": True, "look": [30, 81],
+                          "lines": ["Girl: Stop following me! No pictures!"]},   # ("look": XD Part 2's bike lands mid-town - the view pans south to them)
+                         {"sheet": "orre_trainer_engineer.png", "from": [31, 76], "path": [[31, 83]], "stay": True, "concurrent": True,
+                          "lines": ["Man with a camera: Just one shot! Hold still!"]},
+                         {"as": 0, "lines": [], "leave_path": [[30, 86]]},
+                         {"as": 1, "lines": ["The man runs after her, camera clicking. What was that about?"], "leave_path": [[31, 86]]}]}
+PYRITE_FOLLY = {"trigger": {"zone": [25, 76, 36, 80]}, "condition": ["orre_part2", "xd_pyrite_chase", "not:xd_pyrite_folly"],
+                "flag": "xd_pyrite_folly",
+                "cast": [{"sheet": "orre_npc_01.png", "from": [27, 77], "path": [[28, 78]], "stay": True,
+                          "lines": ["Officer: Hold it, you two! I know those faces. Folly and Trudly - Miror B.'s errand boys!"]},
+                         {"sheet": "orre_folly.png", "from": [31, 78], "path": [[30, 78]], "stay": True, "concurrent": True,
+                          "lines": ["Folly: That was five years ago! We're honest now! Mostly!"]},
+                         {"sheet": "orre_trainer_burglar.png", "from": [32, 79], "path": [[31, 79]], "stay": True, "concurrent": True,
+                          "lines": ["Trudly: Run for it!"]},
+                         {"as": 1, "lines": [], "leave_path": [[33, 78], [35, 76]]},
+                         {"as": 2, "lines": [], "leave_path": [[34, 79], [35, 76]], "concurrent": True},
+                         {"as": 0, "lines": ["Officer: Hmph. Those two are up to something. They always are."]}]}
+DEEP_SAND = {"trigger": {"zone": [42, 30, 44, 32]}, "condition": ["xd_exol_beaten", "not:xd_scooter_sand", "not:xd_deep_sand"],
+             "flag": "xd_deep_sand",
+             "cast": [{"sheet": "orre_wes_bike.png", "from": [44, 31], "path": [[43, 31]], "stay": True,
+                       "lines": ["You rev the scooter east, toward the wreck of the S.S. Libra...",
+                                 "...and the tires sink into the deep sand! It won't budge. You push it all the way back to Phenac."]},
+                      {"as": 0, "lines": ["Gate lady: The deep sand? No ordinary scooter can cross that. You'd need something special."],
+                       "leave_path": [[44, 31]]}]}
+
+
+def _g5b(maps):
+    """Canon gaps G5b (12-13): Poke Coupons - the lobby's prize corner, Area 10's pay at the top; the Cry Analyzer's eight."""
+    for (area, room), spots in CRY_SPOTS.items():
+        if area in maps:
+            m = maps[area]["rooms"][room] if room else maps[area]
+            if "orre_cry" not in str(m.get("people")):
+                _set_people(m, {at: _cry(n) for at, n in spots.items()})
+    for area, scenes in (("PHENAC_CITY", [NASCOUR_DOOR, DEEP_SAND]), ("PYRITE_TOWN", [PYRITE_CHASE, PYRITE_FOLLY])):
+        if area in maps:
+            m = maps[area]
+            have = {s.get("flag") for s in m.get("scenes") or []}
+            m["scenes"] = list(m.get("scenes") or []) + [s for s in scenes if s["flag"] not in have]
+    if "MT_BATTLE" in maps:
+        fl = maps["MT_BATTLE"]["floors"]
+        if "orre_coupons" not in str(fl[1].get("people")):
+            _set_people(fl[1], {_ball_spot(fl[1]): PRIZE_CORNER})
+        if "orre_coupons" not in str(fl[20].get("people")):
+            _set_people(fl[20], {_ball_spot(fl[20]): AREA10_STAFF})
+
+
+# ------------------------------------------------------------------ G7a: the fan game's shut doors (12-13)
+POPPY_BOSS = {"text": "BELLOSSOM", "action": "EVENT", "color": "GOLD", "flag_condition": "not orre_poppy_bloom",
+              "event": {"world": "walked_legend", "lines": ["Petals swirl over the poppies... a Bellossom dances out, and it won't let you pass!"],
+                        "legend": {"id": 182, "name": "Bellossom", "level": 40, "victory_flag": "orre_poppy_bloom", "mint": "MODEST",
+                                   "moves": ["PETAL-DANCE", "SLEEP-POWDER", "MAGICAL-LEAF", "SWEET-SCENT"]}}}   # (the fan game's
+#   own flower Pokemon, Modest, max IVs, at your best one's level (40 at least): a Bellossom stands in, Lv 40, Modest)
+POPPY_SEED = {"text": "MIRACLE SEED", "action": "EVENT", "color": "GOLD", "condition": ["orre_poppy_bloom", "not:orre_poppy_seed"],
+              "event": {"flag": "orre_poppy_seed", "gift_item": {"MIRACLE_SEED": 1},
+                        "lines": ["Where the Bellossom danced, something lies among the poppies... a MIRACLE SEED!"]}}
+SHINY_CHARIZARD = {"text": "SHINY CHARIZARD", "action": "EVENT", "event": {"lines": [
+    "A Charizard rests in the little cave behind the Gym. Its scales shine black and gold.",
+    "Charizard: Zard! ...It snorts a puff of smoke and goes back to sleep."]}}
+DOJO_MASTER = {"text": "DOJO MASTER", "action": "EVENT", "color": "GOLD", "event": {
+    "lines": ["Dojo Master: Welcome, fighter. I teach punches - the strongest there are.",
+              "Dojo Master: Learn one now, or take it home on a TM."],
+    "tutor": {"choices": ["ICE-PUNCH", "THUNDER-PUNCH", "FIRE-PUNCH", "DRAIN-PUNCH", "SHADOW-PUNCH", "DYNAMIC-PUNCH",
+                          "METEOR-MASH"]}}}
+
+
+def _dojo_ball(name, pid):
+    return {"text": f"{name.upper()} BALL", "action": "EVENT", "color": "GOLD", "flag_condition": f"not orre_dojo_{name.lower()}",
+            "event": {"flag": f"orre_dojo_{name.lower()}", "gift_pokemon": pid, "gift_level": 20,
+                      "lines": [f"A Poke Ball on the dojo's shelf. The master nods: take it. {name} joined your team!"]}}
+
+
+MOVE_BROTHER = {"text": "Move Maniac's brother", "action": "EVENT", "event": {
+    "quips": "move_reminder", "quip_as": "Move Maniac's brother",
+    "lines": ["Move Maniac's brother: I know every move a Pokemon learns as it grows. Want one remembered?"]}}
+MOVE_DELETER = {"text": "Move Deleter", "action": "EVENT", "event": {
+    "quips": "move_deleter", "lines": ["Move Deleter: Uh... oh, yes, I'm the Move Deleter. I make Pokemon forget moves."]}}
+REALGAM_RATER = {"text": "Name Rater", "action": "EVENT", "event": {"name_rater": True, "lines": [
+    "Name Rater: Hello, hello! I'm the official Name Rater. Want me to rate your Pokemon's nicknames?"]}}
+G7A_PEOPLE = {
+    ("AGATE_VILLAGE", "poppy"): [POPPY_BOSS, POPPY_SEED],
+    ("AGATE_VILLAGE", "zard_cave"): [SHINY_CHARIZARD],
+    ("REALGAM_TOWER", "dojo"): [DOJO_MASTER, _dojo_ball("Hitmonlee", 106), _dojo_ball("Hitmonchan", 107),
+                                _dojo_ball("Hitmontop", 237)],
+    ("REALGAM_TOWER", "relearner"): [MOVE_BROTHER, MOVE_DELETER, REALGAM_RATER],
+}
+
+
+def _g7a(maps):
+    """Canon gaps G7a (12-13): the fan game's shut doors open - Agate's Poppy Field and the Gym's Charizard cave, Realgam's
+    Fighting Dojo and the move people's house. ogen puts their people as option texts (towns.py); here they get their options."""
+    for (area, room), opts in G7A_PEOPLE.items():
+        m = (maps.get(area) or {}).get("rooms", {}).get(room)
+        if not m:
+            continue
+        by = {o["text"]: o for o in opts}
+        out = []
+        for who in m.get("people", []):
+            if isinstance(who, str) and who in by:
+                who = by[who]
+            elif isinstance(who, list) and all(isinstance(w, str) for w in who) and who and who[0] in by:
+                who = [by.get(w, w) for w in who]
+            out.append(who)
+        m["people"] = out
+
+
+# ---- G7b (12-14): the Kaizo House, the Battle Frontier's floors 4-11 (src/world/orre_kaizo.py has its battles) ----
+KAIZO_TUTOR = {"text": "KAIZO FIELD MOVES", "action": "EVENT", "color": "GOLD", "event": {
+    "lines": ["This is the Kaizo House. Six rooms, six trainers, and not one of them plays fair.",
+              "Every trainer fights you as you walk in - two at a time, at your best Pokemon's level and then some. No Bag.",
+              "Lose once and you start over from the first room. Watch your step, too: some floors bite.",
+              "You'll need these to get through. Want one taught?"],
+    "tutor": {"choices": ["CUT", "STRENGTH", "SURF", "WATERFALL", "ROCK-SMASH", "DIVE"]}}}
+KAIZO_TRAINERS = {5: (1, "CHANNELER LIZ"), 6: (2, "POKEMANIAC GLAZ"), 7: (3, "FISHERMAN HIDEZ"), 8: (4, "HIKER MANNI"),
+                  9: (5, "PSYCHIC TEL"), 10: (6, "COOLTRAINER CHAZ")}
+# (the fan's hidden touch events: floor, trap, the tiles you step on)
+KAIZO_TRAPS = [(5, "regirock", [16, 12, 16, 12]), (5, "registeel", [4, 14, 4, 14]), (6, "regieleki", [6, 6, 7, 6]),
+               (7, "wailord", [10, 7, 10, 7]), (8, "tentacruel", [7, 12, 7, 12]), (9, "kangaskhan", [7, 9, 7, 9])]
+# (the fan's terrain tags and field-move events, drawn: o Surf, $ waterfall, : Dive, 2 Cut, b Strength, 0 Rock Smash)
+KAIZO_TILES = {
+    5: {"2": [(10, 3)]},
+    6: {"b": [(9, 11), (10, 11)]},
+    7: {"o": [(x, y) for y in (7, 8) for x in range(20)]},
+    8: {"o": [(x, y) for x in (9, 10) for y in list(range(1, 8)) + [10, 11]] + [(x, 12) for x in range(4, 11)] + [(4, 13), (5, 13)],
+        "$": [(9, 8), (10, 8), (9, 9), (10, 9)]},
+    9: {"0": [(10, 3)]},
+    10: {":": [(4, 4), (5, 4), (4, 5), (5, 5), (8, 10), (9, 10), (8, 11), (9, 11), (12, 12), (13, 12), (12, 13), (13, 13),
+               (16, 13), (17, 13), (16, 14), (17, 14)]},
+    11: {":": [(4, 4), (5, 4), (4, 5), (5, 5), (8, 10), (9, 10), (8, 11), (9, 11), (12, 12), (13, 12), (12, 13), (13, 13),
+               (16, 13), (17, 13), (16, 14), (17, 14)]},
+}
+
+
+def _kaizo_room(n, who):
+    return {"text": who, "action": "EVENT", "event": {"world": "orre_kaizo", "kaizo": "room", "room": n}}
+
+
+# Safari S1 (12-14): each Safari area's own wild Pokemon, the fan game's encounter table as it is ([species, form, chance, lo,
+# hi]; src/world/wild_tables.py). Floor: its ORRE_SAFARI_ZONE floor (towns.py). Kangaskid (Area 6) is the fan game's own
+# made-up Pokemon and is left out when that area comes.
+SAFARI_WILD = {
+    0: {"grass": [[23, 0, 10, 11, 14], [163, 0, 10, 11, 14], [56, 0, 10, 12, 15], [52, 0, 10, 12, 15], [29, 0, 10, 12, 15],
+                  [32, 0, 10, 12, 15], [43, 0, 10, 12, 15], [16, 0, 10, 11, 14], [261, 0, 10, 11, 14], [19, 0, 10, 11, 14],
+                  [161, 0, 10, 11, 14], [21, 0, 10, 11, 14], [276, 0, 10, 11, 14], [263, 0, 10, 11, 14]]},   # Area 1 (204)
+    # (Safari S2, 12-14)
+    2: {"grass": [[10, 0, 10, 11, 14], [314, 0, 10, 12, 15], [165, 0, 10, 11, 14], [290, 0, 10, 12, 15], [25, 0, 10, 11, 14],
+                  [204, 0, 10, 12, 15], [127, 0, 10, 12, 15], [123, 0, 10, 12, 15], [285, 0, 10, 12, 15], [167, 0, 10, 11, 14],
+                  [48, 0, 10, 11, 14], [313, 0, 10, 12, 15], [13, 0, 10, 11, 14], [265, 0, 10, 11, 14], [193, 0, 10, 12, 15]]},   # Area 2 (206)
+    3: {"surf": [[339, 0, 10, 14, 19], [318, 0, 10, 14, 19], [170, 0, 10, 14, 19], [147, 0, 10, 14, 19], [349, 0, 10, 14, 19],
+                 [118, 0, 10, 14, 19], [116, 0, 10, 14, 19], [370, 0, 10, 14, 19], [226, 0, 10, 14, 19], [211, 0, 10, 14, 19],
+                 [369, 0, 10, 14, 19], [223, 0, 10, 14, 19], [283, 0, 10, 14, 19], [72, 0, 10, 14, 19], [320, 0, 10, 14, 19],
+                 [278, 0, 10, 14, 19]]},   # Area 3 (207): its lake only
+    5: {"grass": [[351, 0, 10, 14, 16], [132, 0, 10, 14, 16], [352, 0, 10, 14, 16], [108, 0, 10, 14, 16], [327, 0, 10, 14, 16]]},   # Ruin (214)
+    6: {"grass": [[359, 0, 10, 14, 16], [228, 0, 10, 14, 16], [198, 0, 10, 14, 16]]},   # Ruin 2F (215)
+    7: {"grass": [[63, 0, 10, 14, 16], [358, 0, 10, 14, 16], [96, 0, 10, 14, 16], [203, 0, 10, 14, 16], [122, 0, 10, 14, 16],
+                  [177, 0, 10, 14, 16], [280, 0, 10, 14, 16], [325, 0, 10, 14, 16], [202, 0, 10, 14, 16]]},   # Ruin 3F (216)
+    8: {"grass": [[201, 0, 10, 10, 10]]},   # Ruin B1F (217): Unown
+    # (Safari S3, 12-14: the caves off Area 3; Seafoam Cave's Turban left out, made up)
+    9: {"grass": [[366, 0, 10, 14, 16], [341, 0, 10, 14, 16], [98, 0, 10, 14, 16], [270, 0, 10, 14, 16], [183, 0, 10, 14, 16], [60, 0, 10, 14, 16], [54, 0, 10, 14, 16], [90, 0, 10, 14, 16], [79, 0, 10, 14, 16], [120, 0, 10, 14, 16], [194, 0, 10, 14, 16]]},   # Seafoam Cave (209)
+    10: {"grass": [[225, 0, 10, 14, 16], [124, 0, 10, 14, 16], [86, 0, 10, 14, 16], [215, 0, 10, 14, 16], [361, 0, 10, 14, 16], [363, 0, 10, 14, 16], [220, 0, 10, 14, 16]]},   # Ice Cave (210)
+    11: {"grass": [[35, 0, 10, 14, 16], [104, 0, 10, 14, 16], [50, 0, 10, 14, 16], [206, 0, 10, 14, 16], [39, 0, 10, 14, 16], [246, 0, 10, 14, 16], [66, 0, 10, 14, 16], [46, 0, 10, 14, 16], [231, 0, 10, 14, 16], [111, 0, 10, 14, 16], [27, 0, 10, 14, 16], [213, 0, 10, 14, 16], [216, 0, 10, 14, 16], [41, 0, 10, 14, 16]]},   # Rock Cave (211)
+    12: {"grass": [[304, 0, 10, 14, 16], [343, 0, 10, 14, 16], [374, 0, 10, 14, 16], [337, 0, 10, 14, 16], [296, 0, 10, 14, 16], [303, 0, 10, 14, 16], [307, 0, 10, 14, 16], [338, 0, 10, 14, 16], [328, 0, 10, 14, 16], [293, 0, 10, 14, 16]]},   # Rock Cave 2F (212)
+    13: {"grass": [[222, 0, 10, 14, 16], [355, 0, 10, 14, 16], [92, 0, 10, 14, 16], [74, 0, 10, 14, 16], [200, 0, 10, 14, 16], [299, 0, 10, 14, 16], [95, 0, 10, 14, 16], [302, 0, 10, 14, 16], [353, 0, 10, 14, 16]]},   # Rock Cave B1F (213)
+    # (Safari S4, 12-14; Area 6's Kangaskid left out, made up)
+    14: {"grass": [[69, 0, 10, 14, 16], [331, 0, 10, 14, 16], [102, 0, 10, 14, 16], [187, 0, 10, 14, 16], [315, 0, 10, 14, 16], [273, 0, 10, 14, 16], [191, 0, 10, 14, 16], [114, 0, 10, 14, 16], [357, 0, 10, 14, 16]]},   # Area 4 (218)
+    16: {"grass": [[58, 0, 10, 14, 16], [77, 0, 10, 14, 16], [37, 0, 10, 14, 16]]},   # Area 5 (219)
+    17: {"grass": [[88, 0, 10, 14, 16], [316, 0, 10, 14, 16], [109, 0, 10, 14, 16], [126, 0, 10, 14, 16], [322, 0, 10, 14, 16], [336, 0, 10, 14, 16], [218, 0, 10, 14, 16], [324, 0, 10, 14, 16]]},   # Lava Cave (220)
+    18: {"grass": [[190, 0, 10, 14, 16], [113, 0, 10, 14, 16], [241, 0, 10, 14, 16], [300, 0, 10, 14, 16], [287, 0, 10, 14, 16], [235, 0, 10, 14, 16], [209, 0, 10, 14, 16], [234, 0, 10, 14, 16], [128, 0, 10, 14, 16], [335, 0, 10, 14, 16]]},   # Area 6 (221)
+    19: {"grass": [[125, 0, 10, 14, 16], [309, 0, 10, 14, 16], [81, 0, 10, 14, 16], [179, 0, 10, 14, 16], [312, 0, 10, 14, 16], [311, 0, 10, 14, 16], [100, 0, 10, 14, 16]]},   # Factory (222)
+    20: {"grass": [[371, 0, 10, 14, 16], [84, 0, 10, 14, 16], [83, 0, 10, 14, 16], [207, 0, 10, 14, 16], [227, 0, 10, 14, 16], [333, 0, 10, 14, 16]]},   # Area 7 (223)
+}
+SAFARI_ROOMS = (1, 4, 15)   # (+ S4: the Safari House)
+# (Area 3's lake in the fan game's own coordinates: its water tiles, terrain tag 7 - the same list as towns.py's "open" 3)
+SAFARI_LAKE = ([(x, y) for y, x0, x1 in ((8, 11, 40),) + tuple((y, 11, 41) for y in range(9, 17)) + ((22, 10, 41),)
+                + tuple((y, 9, 41) for y in range(23, 27)) for x in range(x0, x1 + 1)]
+               + [(x, y) for y in (17, 18) for x in list(range(11, 31)) + list(range(36, 42))]
+               + [(x, 19) for x in list(range(12, 31)) + list(range(36, 42))]
+               + [(x, 20) for x in list(range(19, 28)) + list(range(36, 42))] + [(x, 21) for x in range(36, 42)])   # (the Safari Shop, the Magikarp Shop: rooms - nothing wild, no loose items)
+
+
+def _safari(maps):
+    """Safari S1 (12-14): the Safari Zone's areas each with their own wild Pokemon; its shop is a room (nothing wild, no
+    loose items)."""
+    m = maps.get("ORRE_SAFARI_ZONE")
+    if not m:
+        return
+    for i, f in enumerate(m.get("floors", [])):
+        if i in SAFARI_WILD:
+            f["wild_tables"] = {"ALL": SAFARI_WILD[i]}
+    for i in SAFARI_ROOMS:
+        if i < len(m.get("floors", [])):
+            m["floors"][i]["indoors"] = True
+    fl = m.get("floors", [])
+    if len(fl) > 3:   # (S2: Area 3's lake, crossed on the fisherman's Wailmer - the fan game's water tiles, towns.py "open" 3)
+        a1 = (fl[0].get("links") or {}).get("50,16")   # (Area 1's east edge -> Area 3's west edge, fan (0, 16): the crop's corner)
+        if a1 and a1[0] == 3:
+            x0, y0 = -int(a1[1]), 16 - int(a1[2])
+            art = [list(r) for r in fl[3]["art"]]
+            for x, y in SAFARI_LAKE:
+                ax, ay = x - x0, y - y0
+                if 0 <= ay < len(art) and 0 <= ax < len(art[ay]) and art[ay][ax] == ".":
+                    art[ay][ax] = "o"
+            fl[3]["art"] = ["".join(r) for r in art]
+    if len(fl) > 21:   # (Under Water, 12-14: Area 6's deep pool, fan (27, 5), Dive down to the seabed's own (27, 5) - Essentials'
+        #               dive map keeps the spot; each floor is cropped, so the spot is found from what's on it)
+        a6 = min(((int(k.split(",")[0]), int(k.split(",")[1])) for k, v in (fl[18].get("links") or {}).items() if v[0] == 14),
+                 default=None)   # (Area 6's south edge to Area 4, fan (21, 33): the smallest)
+        sea = next(((x, y) for y, r in enumerate(fl[21]["art"]) for x, c in enumerate(r) if c == "N"), None)   # (the candies, fan (29, 5))
+        if a6 and sea:
+            up = (a6[0] + 27 - 21, a6[1] + 5 - 33)
+            down = (sea[0] + 27 - 29, sea[1])
+            for f, (x, y) in ((fl[18], up), (fl[21], down)):
+                art = [list(r) for r in f["art"]]
+                if art[y][x] in ".c":
+                    art[y][x] = ":"
+                f["art"] = ["".join(r) for r in art]
+            fl[18]["dive"], fl[21]["surface"] = 21, 18
+            fl[18]["dive_links"] = [{"up": [up[0], up[1], up[0], up[1]], "down": [down[0], down[1], down[0], down[1]]}]
+            fl[21]["indoors"] = True   # (nothing wild down there, and no loose items: only its own hidden candies)
+
+
+def _g7d(maps):
+    """Canon gaps G7d (12-14): the Battle Tower's three arenas (towns.py ORRE_BATTLE_FRONTIER floors 12-14, the desks'
+    "arena" events: src/world/orre_frontier.py). The Frontier's buildings and arenas are rooms: no loose items lying about
+    (the walked map's loot is for its plaza)."""
+    m = maps.get("ORRE_BATTLE_FRONTIER")
+    if not m or len(m.get("floors", [])) < 15:
+        return
+    for i in (1, 2, 3, 12, 13, 14):   # (the Center, the BP Exchange, the Tower, its three arenas)
+        m["floors"][i]["indoors"] = True
+
+
+def _g7b(maps):
+    """Canon gaps G7b (12-14): the fan game's Kaizo House behind the Battle Frontier's shut door. ogen draws its rooms
+    (towns.py ORRE_BATTLE_FRONTIER floors 4-11); here the water, the field-move obstacles, the Dive spots under Room 6, the
+    trainers who fight you as you come in, the hidden traps and the prize."""
+    m = maps.get("ORRE_BATTLE_FRONTIER")
+    if not m or len(m.get("floors", [])) < 12:
+        return
+    fl = m["floors"]
+    for i, marks in KAIZO_TILES.items():
+        art = [list(r) for r in fl[i]["art"]]
+        for ch, spots in marks.items():
+            for x, y in spots:
+                art[y][x] = ch
+        fl[i]["art"] = ["".join(r) for r in art]
+    fl[10]["dive"], fl[11]["surface"] = 11, 10   # (Room 6: dive at one dark patch, swim under, come up at another)
+    fl[4]["people"] = [KAIZO_TUTOR if p == "KAIZO FIELD MOVES" else p for p in fl[4]["people"]]
+    fl[4]["scenes"] = [{"who": "KAIZO FIELD MOVES", "trigger": "enter", "every": True, "condition": ["world:orre_kaizo:prize"],
+                        "lines": ["You beat all six rooms of the Kaizo House?! Nobody's done that in years!",
+                                  "Here - it's yours. It's been waiting for someone like you."],
+                        "event": {"world": "orre_kaizo", "kaizo": "prize"}}]
+    for i, (n, who) in KAIZO_TRAINERS.items():
+        fl[i]["people"] = [_kaizo_room(n, who) if p == who else p for p in fl[i]["people"]]
+        fl[i]["scenes"] = [] if n == 6 else [{"who": who, "trigger": "enter", "every": True, "condition": [f"world:orre_kaizo:room{n}"],
+                                              "event": {"world": "orre_kaizo", "kaizo": "room", "room": n}}]
+    # (Room 6: Chaz stands on the only way to the stairs and fights you when you talk to him - the fan's action-button
+    #  event; beaten, he steps aside to (19, 2))
+    _set_people(fl[10], {(18, 2): dict(_kaizo_room(6, "COOLTRAINER CHAZ"), condition=["world:orre_kaizo:room6"]),
+                         (19, 2): {"text": "Cooltrainer Chaz", "action": "EVENT", "condition": ["orre_kaizo_6"], "event": {
+                             "lines": ["Chaz: You beat the Kaizo House. Go back to the start - someone there wants to see you."]}}})
+    for i, name, zone in KAIZO_TRAPS:
+        fl[i]["scenes"].append({"trigger": {"zone": zone}, "cast": [], "every": True,
+                                "condition": [f"world:orre_kaizo:trap:{name}"],
+                                "event": {"world": "orre_kaizo", "kaizo": "trap", "trap": name}})
+
+
+def _g1(maps):
+    """Canon gaps G1 (12-13): Colosseum's Snagem loot; XD's Mt. Battle prize (the Johto starters) by the reception."""
+    _gap_balls(maps)
+    if "MT_BATTLE" in maps:
+        lobby = maps["MT_BATTLE"]["floors"][1]
+        if "MT. BATTLE PRIZE" not in lobby["people"]:
+            rec = next(s for s, p in _people_at(lobby).items() if p == "MT. BATTLE RECEPTION")
+            _set_people(lobby, {_free_spot(lobby, near=rec): "MT. BATTLE PRIZE"})
 
 
 def apply(maps):
@@ -1485,6 +2054,15 @@ def apply(maps):
     if "PHENAC_CITY" in maps:
         _phenac(maps)
         _past_guard(maps["PHENAC_CITY"])
+    _g1(maps)
+    _bingo(maps)
+    _g4_people(maps)
+    _g5(maps)
+    _g5b(maps)
+    _g7a(maps)
+    _g7b(maps)
+    _g7d(maps)
+    _safari(maps)
     _tournament(maps)   # (last: after every place has its people)
     _rematch_spots(maps)
     # Story rework L1 (Jordan 11-24): every town battle at Kanto's level caps for its stage (orre_levels.py; the disc

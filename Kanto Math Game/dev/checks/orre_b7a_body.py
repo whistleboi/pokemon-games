@@ -66,7 +66,7 @@ check([t["name"] for t in gym["trainers"]] == ["Hunter Greel", "Rider Herlam", "
       and all(t["levels"] == [44] * 6 and t.get("double") for t in gym["trainers"]),
       "Greel, Herlam and Lestor, six Pokemon each at Lv 44 (Part 2's stage, L1 11-24), double battles")
 ld = gym["leader"]
-check(ld["name"] == "Pre Gym Leader Justy" and max(ld["levels"]) == 44 and ld["sprite"] == "orre_justy.png" and not ld.get("badge_reward"),
+check(ld["name"] == "Pre Gym Leader Justy" and max(ld["levels"]) == 44 and ld["sprite"] == "orre_g5_justy.png" and not ld.get("badge_reward"),
       f"Justy the final (ace {max(ld['levels'])}), his own picture; a crown only, no badge (S2 11-24)")
 check(gym["requirements"].get("flag") == "beat_gonzap", "open once Gonzap's beaten")
 t = town("ORRE_COLOSSEUM", "ORRE_DESERT")

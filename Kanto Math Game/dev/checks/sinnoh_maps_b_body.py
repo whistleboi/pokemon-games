@@ -2,6 +2,7 @@
 # cleanups. Part A (sinnoh_maps_body.py) has the towns, neighbours, links, bridges, blockers, the Great Marsh, the opening, rooms.
 #   cat dev/checks/harness_head.py dev/checks/sinnoh_maps_b_body.py > dev/checks/out/check_sinnoh_maps_b.py
 #   python dev/checks/out/check_sinnoh_maps_b.py <scratch dir>
+from src.world import sinnoh_version as _svn_skip; _svn_skip.needs_choice = lambda story: False   # (12-13: past the version screen - sinnoh_start and sinnoh_gaps click through it)
 from src.states.overworld import PlayState, CityState as _CS
 from src.states.overworld.dungeon import DungeonState
 from src.states.overworld.walk_town import WalkTownState as _WTS
@@ -947,7 +948,7 @@ _mach = [(x, y) for x in (7, 8, 12, 13) for y in range(4, 9) if t._game_machine(
 story.inventory["COIN_CASE"] = 1
 t.player = t.anim_from = (6, 6); t.anim = 0; t.walk_goal = None; t.step(1, 0)
 frames(t, 3)
-_play = "Voltorb" in type(g.current_state).__name__
+_play = type(g.current_state).__name__ == "PlatinumSlotsState"   # (Platinum's Clefairy slots: Sinnoh G5, 12-14)
 check(len(_mach) == 20 and _play, f"Veilstone Game Corner: its 20 slot machine tiles are machines you walk up to and play ({len(_mach)}, {_play}, {type(g.current_state).__name__})")
 story.inventory.clear(); story.inventory.update(_iv)
 
@@ -1025,9 +1026,15 @@ story.story_flags["spear_pillar_resolved"] = True
 r = route("SPEAR_PILLAR", "MT_CORONET_BASE")
 r.run.jump_floor(3, (10, 13)); frames(r, 3)
 _f2 = set(_figs(r))
+story.story_flags.update({"beat_sinnoh_champion": True, "sinnoh_elder_orbs": True})   # (Sinnoh G2, 12-13: Dialga is Platinum's post-game Lv 70,
+_iv0 = dict(story.inventory); story.inventory.update({"ADAMANT_ORB": 1, "LUSTROUS_ORB": 1})   #  with both Orbs and the Elder's word)
+r = route("SPEAR_PILLAR", "MT_CORONET_BASE")
+r.run.jump_floor(3, (10, 13)); frames(r, 3)
+_f3 = set(_figs(r))
+story.inventory.clear(); story.inventory.update(_iv0)
 check("Encounter Dialga" not in _f0 and {"Battle Mars and Jupiter", "Confront Cyrus"} <= _f0 and _mj and _cy and _cyteam[:1] == [229]
-      and "Encounter Dialga" in _f2 and "Confront Cyrus" not in _f2,
-      f"Spear Pillar: Mars and Jupiter battle at the narrow way in, Cyrus (Platinum's team, {_cyteam}) before the altar, then Dialga there ({_f0}, {_mj}, {_double}, {_cy}, {_f2})")
+      and "Encounter Dialga" not in _f2 and "Confront Cyrus" not in _f2 and "Encounter Dialga" in _f3,
+      f"Spear Pillar: Mars and Jupiter battle at the narrow way in, Cyrus (Platinum's team, {_cyteam}) before the altar; Dialga there only in the post-game ({_f0}, {_mj}, {_double}, {_cy}, {_f2}, {_f3})")
 r = route("DISTORTION_WORLD", "SPEAR_PILLAR")
 r.run.jump_floor(7, (5, 32)); frames(r, 3)
 _cyd = [m for m in r.run.floor.movers if m.kind == "trainer"]
@@ -1167,7 +1174,8 @@ story.story_flags.clear(); story.story_flags.update(_sv)
 _sv, _iv, _team = dict(story.story_flags), dict(story.inventory), list(story.player_team)
 _rm = _tm["VEILSTONE_CITY"]["rooms"]["house_0501"]["people"]
 _clown = next(p for p in _rm if isinstance(p, dict) and p.get("text") == "Sad clown")
-_fl = next(p for p in _tm["FLOAROMA_TOWN"]["rooms"]["flower"]["people"] if isinstance(p, dict) and p.get("text") == "Florist")
+_fl = next(o for p in _tm["FLOAROMA_TOWN"]["rooms"]["flower"]["people"] for o in (p if isinstance(p, list) else [p])
+           if isinstance(o, dict) and o.get("text") == "Florist" and (o.get("event") or {}).get("gift_item", {}).get("SPRAYDUCK"))   # (12-13: the Gracidea's option first)
 from src.world import berries as _bz
 story.inventory["SPRAYDUCK"] = 1; story.inventory.pop("WAILMER_PAIL", None)
 _bz._all(story)["SINNOH_ROUTE_211:19,12"] = {"berry": "ORAN_BERRY", "t": __import__("time").time(), "water": []}
@@ -1687,7 +1695,7 @@ _lvls = (_sp["LAKE_VERITY"]["area_boss"].get("level"), _sp["SPEAR_PILLAR_RIFT"][
          next(o["boss"].get("level") for o in _sp["DISTORTION_WORLD"]["route_menu"] if o.get("text") == "FACE GIRATINA"))
 _s11 = next(m for m in _SAD["JOURNAL_MISSIONS"] if m.get("id") == "sinnoh_s11")
 _clerk = next(p for p in _TMJ["RESORT_AREA"]["rooms"]["house_0101"]["people"] if isinstance(p, dict) and p.get("text") == "Boutique clerk")
-check(_lost_kept and _lvls == (50, 47, 50, 47) and _tbc.item_for(5 - 2) == "REAPER_CLOTH"
+check(_lost_kept and _lvls == (50, 70, 50, 47) and _tbc.item_for(5 - 2) == "REAPER_CLOTH"
       and _s11["steps"][0]["done"] == "canalave_dream_seen" and _s11["completed_flag"] == "canalave_dream_woke"
       and _clerk["event"].get("world") == "ribbon_syndicate" and _clerk["event"].get("shop")
       and _sp["FLOWER_PARADISE"]["next_area"] == "SINNOH_ROUTE_224",

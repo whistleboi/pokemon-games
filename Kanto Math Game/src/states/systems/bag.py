@@ -8,7 +8,7 @@ from src.ui.panels import CommandButton
 from src.ui import theme
 from src.utils import Utils
 from src.config import WHITE, GREEN, RED
-from src.pokemon.contest import feed_pokeblock, POKEBLOCKS, MAX_CONDITION
+from src.pokemon.contest import feed_pokeblock, POKEBLOCKS, ALL_POKEBLOCKS, MAX_CONDITION
 from src.pokemon import items as itemlib
 from src.pokemon import pp as pplib
 from src.pokemon import forms
@@ -25,6 +25,8 @@ class BagState(GameState):
         super().__init__(game)
         self.previous_state = previous_state
         self.context = context
+        from src.world import orange_items   # (Orange 5.7's story items follow their flags into the Bag, 12-13)
+        orange_items.sync(game.story_manager)
         self.evo_items_map = self.game.loader.evolution_map.get("EVOLUTION_ITEMS", {})
         self.evo_keys = sorted(set(self.evo_items_map) | itemlib.APPLES)   # (Applin's apples: pokemon_levels.json, Paldea 12-07)
 
@@ -75,7 +77,7 @@ class BagState(GameState):
     MEDICINE = tuple(itemlib.MEDICINE) + tuple(k for k in pplib.PP_ITEMS if not k.endswith("_BERRY"))
     BATTLE_ITEMS = ("DAMP_ROCK", "HEAT_ROCK", "SMOOTH_ROCK", "ICY_ROCK") + tuple(itemlib.BATTLE)
     # Usable from the Bag (anything else says there's no use for it right now).
-    USABLE_KEYS = ("TOWN_MAP", "JOHTO_MAP", "UNOWN_REPORT", "POFFIN_CASE", "BERRY_POUCH", "WEATHER_DIAL", "POKEBLOCK_KIT", "WAILMER_PAIL", "EON_FLUTE", "DOWSING_MACHINE")
+    USABLE_KEYS = ("TOWN_MAP", "JOHTO_MAP", "UNOWN_REPORT", "POFFIN_CASE", "BERRY_POUCH", "WEATHER_DIAL", "POKEBLOCK_KIT", "WAILMER_PAIL", "EON_FLUTE", "DOWSING_MACHINE", "BERRY_POTS", "SEAL_CASE", "POKEWALKER")
     USABLE_MEDICINE = ("POTION", "FULL_HEAL", "REVIVE", "RARE_CANDY")
     # Key items the games keep in the Items pocket (held / stones / fossils).
     ITEM_POCKET_KEYS = ("ITE", "_FOSSIL", "OLD_AMBER", "_ORB", "_DRIVE", "ROCKY_HELMET", "SOOTHE_BELL", "AMULET_COIN")
@@ -144,9 +146,9 @@ class BagState(GameState):
         from src.pokemon import tms, zpower
         return (key in itemlib.MEDICINE or key in itemlib.FIELD or key in self.USABLE_KEYS or key in pplib.PP_ITEMS
                 or key in itemlib.EV_BERRIES or itemlib.holdable(key) or key in itemlib.VITAMINS or key in itemlib.ABILITY_ITEMS or key == "MAX_MUSHROOMS" or key in ("GRACIDEA", "REVEAL_GLASS") or key in self.NECTARS
-                or key in itemlib.EXP_CANDY or key in itemlib.ORIGIN_ITEMS or key in itemlib.MORE_ITEMS
+                or key in itemlib.EXP_CANDY or key in itemlib.ORIGIN_ITEMS or (key in itemlib.MORE_ITEMS and key not in itemlib.CAPS)
                 or key in ("N_SOLARIZER", "N_LUNARIZER")
-                or key == "EVERSTONE" or key in self.evo_keys or key in POKEBLOCKS or tms.is_tm(key)
+                or key == "EVERSTONE" or key in self.evo_keys or key in ALL_POKEBLOCKS or tms.is_tm(key)
                 or bool(zpower.shard_type(key)) or zpower.is_crystal(key) or key in itemlib.HELD)
 
     def open_case(self, case):
@@ -310,6 +312,22 @@ class BagState(GameState):
             from src.world import miror_radar
             self.game.show_dialogue(miror_radar.radar_lines(self.game))
             return
+        if item_key in ("JOY_SCENT", "EXCITE_SCENT", "VIVID_SCENT") and self.context != "battle":   # (Orre's colognes: a Shadow Pokemon's heart opens a little)
+            def _scent(slot_index, item=item_key):
+                story = self.game.story_manager
+                party = story.player_team
+                mon = party[slot_index] if slot_index < len(party) else None
+                from src.world import shadow
+                if mon is None or not getattr(mon, "shadow", None) or story.chamber_only(mon):
+                    self._back_to_bag(["It won't have any effect."])
+                    return
+                story.inventory[item] = story.inventory.get(item, 0) - 1
+                if story.inventory[item] <= 0:
+                    story.inventory.pop(item, None)
+                self._back_to_bag(shadow.cologne(self.game, mon, item))
+            self.game.change_state(PokemonPartyMenuState(
+                self.game, previous_state=self, context="use_item", on_select=_scent))
+            return
         if item_key == "TIME_FLUTE" and self.context != "battle":  # (Orre: Vander's flute purifies one Shadow Pokemon at once, a single use)
             self.game.change_state(PokemonPartyMenuState(
                 self.game, previous_state=self, context="use_item", on_select=self.on_pokemon_select_time_flute))
@@ -386,7 +404,7 @@ class BagState(GameState):
                 self.game, previous_state=self, context="use_item", on_select=self.on_pokemon_select_tm))
             return
 
-        if item_key in itemlib.MORE_ITEMS and item_key not in itemlib.APPLES:   # (a Mint, Bottle Cap - Paldea 12-07)
+        if item_key in itemlib.MORE_ITEMS and item_key not in itemlib.APPLES and item_key not in itemlib.CAPS:   # (a Mint - Paldea 12-07; caps: Hyper Training only, 12-14)
             self.game.change_state(PokemonPartyMenuState(
                 self.game, previous_state=self, context="use_item", on_select=lambda i, k=item_key: self.on_pokemon_select_more(i, k)))
             return
@@ -453,7 +471,7 @@ class BagState(GameState):
                 battle.show_message([battle.summon_weather(item_key)], callback=battle.on_item_used)
             return
 
-        if item_key in POKEBLOCKS:
+        if item_key in ALL_POKEBLOCKS:
             self.game.change_state(PokemonPartyMenuState(
                 self.game, previous_state=self, context="use_item",
                 on_select=self.on_pokemon_select_pokeblock
@@ -492,6 +510,21 @@ class BagState(GameState):
             flags["dowsing_on"] = not flags.get("dowsing_on")
             self._back_to_bag(["The Dowsing MCHN is on! Its rods swing toward buried items nearby."] if flags["dowsing_on"]
                               else ["The Dowsing MCHN is off."])
+            return
+
+        if item_key == "SEAL_CASE" and self.context != "battle":   # (HGSS / DP: Seals on Ball Capsules - src/states/systems/ball_capsules.py, 12-14)
+            from src.states.systems.ball_capsules import open_capsules
+            open_capsules(self.game, self)
+            return
+
+        if item_key == "POKEWALKER" and self.context != "battle":   # (HGSS: a Pokemon on a Stroll, your steps - src/world/pokewalker.py, 12-14)
+            from src.world import pokewalker
+            pokewalker.open_walker(self.game, self)
+            return
+
+        if item_key == "BERRY_POTS" and self.context != "battle":   # (HGSS: four pots to grow Berries anywhere, 12-13)
+            from src.world import berry_pots
+            berry_pots.open_pots(self.game, self)
             return
 
         if item_key == "WAILMER_PAIL":
@@ -727,7 +760,7 @@ class BagState(GameState):
             self._back_to_bag(["It won't have any effect."])
             return
         sky = str(getattr(p, "form", "normal")) != "sky"
-        if sky and not 6 <= __import__("src.world.game_clock", fromlist=["now"]).now().hour < 20:
+        if sky and __import__("src.world.game_clock", fromlist=["is_night"]).is_night():
             self._back_to_bag(["Nothing happened... Shaymin changes in the daytime."])
             return
         rec = story._pokemon_record(p)
@@ -895,7 +928,7 @@ class BagState(GameState):
                     and self.game.story_manager.inventory.get(item, 0) >= zpower.SHARDS_TO_CHANGE)
         if item in itemlib.VITAMINS:
             return itemlib.use_vitamin(copy.deepcopy(p), item)[0]
-        if item in itemlib.MORE_ITEMS and item not in itemlib.APPLES:
+        if item in itemlib.MORE_ITEMS and item not in itemlib.APPLES and item not in itemlib.CAPS:
             return itemlib.use_more(self.game, copy.deepcopy(p), item)[0]
         if item in itemlib.ABILITY_ITEMS:
             return itemlib.use_ability_item(self.game, copy.copy(p), item)[0]
@@ -915,9 +948,9 @@ class BagState(GameState):
             return p.current_hp <= 0
         if item == "EVERSTONE":
             return True  # (given, or taken back)
-        if item in POKEBLOCKS:
-            from src.pokemon.contest import MAX_SHEEN, MAX_CONDITION
-            return p.sheen < MAX_SHEEN and p.condition.get(POKEBLOCKS[item], 0) < MAX_CONDITION
+        if item in ALL_POKEBLOCKS:   # (Hoenn: Omega Ruby / Alpha Sapphire's rules, no sheen - G9 part 4)
+            from src.pokemon.contest import can_eat
+            return can_eat(p, item, self.game.story_manager.get_current_region() == "HOENN")
         from src.pokemon import evolution
         if evolution.item_evolution(self.game, p, item):
             return True
@@ -1062,6 +1095,12 @@ class BagState(GameState):
         if slot_index >= len(party):
             return
         p, item = party[slot_index], self.selected_item
+        if self.context == "battle":   # (Orre G6: a Shadow Pokemon in Hyper / Reverse Mode takes no item but a Scent)
+            from src.world import shadow
+            no = shadow.item_blocked(self.game, p, item)
+            if no:
+                self._back_to_bag([no])
+                return
         vol_cure = itemlib.MEDICINE.get(item, {}).get("cure_vol")
         battle = self.previous_state if self.context == "battle" else None
         if vol_cure and battle is not None and p is battle.player_pokemon and battle.vol(p).get(vol_cure):
@@ -1142,6 +1181,12 @@ class BagState(GameState):
             self.game.change_state(walk)
             walk.use_scent("HONEY" if item == "HONEY" else item)  # (the White Flute: played, not used up)
             return
+        if "explorer" in data:  # the Explorer Kit (Platinum): down into the Underground below you, or back up (src/world/underground.py)
+            from src.world import underground
+            lines = underground.use_kit(self.game, self.previous_state)
+            if lines:
+                self._back_to_bag(lines)
+            return
         if "radar" in data:  # the Poke Radar (Platinum): on a route's map, in tall grass, the grass nearby shakes
             walk = getattr(self.game, "dungeon_state", None)
             if walk is None or getattr(walk, "area_key", None) != story.current_area_key or not hasattr(walk, "run"):
@@ -1149,6 +1194,18 @@ class BagState(GameState):
                 return
             self.game.change_state(walk)
             walk.use_radar()
+            return
+        if "cgear" in data:  # the C-Gear (Black 2): the Entralink, Pass Powers, a Funfest Mission (src/world/funfest.py)
+            from src.world import funfest
+            funfest.cgear(self, self._back_to_bag)
+            return
+        if "world_item" in data:  # a key item that is a region's own menu: src/world/<module>.use_item(bag, back) (X's O-Powers, 12-14)
+            import importlib
+            importlib.import_module("src.world." + str(data["world_item"])).use_item(self, self._back_to_bag)
+            return
+        if "holo" in data:  # the Holo Caster (X): the Holo Clips you've been sent, to watch again (src/world/kalos_story.py)
+            from src.world import kalos_story
+            kalos_story.holo_caster(self, self._back_to_bag)
             return
         if "medals" in data:  # the Medal Box (B2W2's Medal Rally): the Medals you have
             from src.world import medals
@@ -1209,7 +1266,7 @@ class BagState(GameState):
             return
         p = party[slot_index]
         block = self.selected_item
-        ate, lines = feed_pokeblock(p, block)
+        ate, lines = feed_pokeblock(p, block, self.game.story_manager.get_current_region() == "HOENN")
         if ate:
             inv = self.game.story_manager.inventory
             inv[block] -= 1

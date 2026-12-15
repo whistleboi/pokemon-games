@@ -106,6 +106,10 @@ def area_weather(game, area_key, date=None):
     told = story_weather(game, area_key)
     if told:
         return told["weather"]
+    if area.get("weather_floors"):   # (weather on some floors of a route map only, {"floor": weather}: Mt. Coronet's two snowy
+        spot = getattr(game, "weather_spot", None)   #  mountainsides, Platinum's D05R0104/0105 - Sinnoh 12-14; the map
+        w = str((area["weather_floors"] or {}).get(str(spot[1]), "") if spot and spot[0] == area_key else "").upper()   # leaves your
+        return w if w in WEATHERS else None                                                                # floor in weather_spot)
     crisis = _hoenn_crisis(game, area_key, area)
     if crisis:
         return crisis
@@ -118,6 +122,12 @@ def area_weather(game, area_key, date=None):
         forced = str(forced).upper()
         return forced if forced in WEATHERS else None
 
+    if area.get("weather_yearly"):   # (Platinum's five places with weather by the date: yearly_weather.py, Sinnoh G3 12-13)
+        from src.world import yearly_weather
+        if area.get("weather_zone") and not in_weather_zone(game, area_key, area):
+            return None
+        return yearly_weather.weather(area["weather_yearly"], date)
+
     fixed = str(area.get("weather") or "").upper()
     if fixed == "RANDOM":
         weights = dict(RANDOM_BASE_WEIGHTS)
@@ -127,6 +137,8 @@ def area_weather(game, area_key, date=None):
         pick = rng.choices(list(weights), weights=list(weights.values()))[0]
         return pick if pick in WEATHERS else None
     if fixed in WEATHERS:
+        if area.get("weather_zone") and not in_weather_zone(game, area_key, area):
+            return None
         return fixed
 
     # Seasonal weather only falls on outdoor routes; towns and caves stay clear.
@@ -161,6 +173,17 @@ def story_weather(game, area_key):
         if all((not flags.get(c[4:])) if str(c).startswith("not:") else flags.get(c) for c in w.get("when") or []):
             return w
     return None
+
+
+def in_weather_zone(game, area_key, area):
+    """True when you stand inside the area's "weather_zone" ([[x0, y0, x1, y1], ...] tiles on its first floor, ends
+    included): Route 111's sandstorm only over Emerald's desert (12-13). The route map leaves your spot in
+    game.weather_spot = (area_key, floor index, (x, y)) as it draws; no spot in this area yet = outside."""
+    spot = getattr(game, "weather_spot", None)
+    if not spot or spot[0] != area_key or spot[1] != 0:
+        return False
+    x, y = spot[2]
+    return any(x0 <= x <= x1 and y0 <= y <= y1 for x0, y0, x1, y1 in area.get("weather_zone") or [])
 
 
 def _hoenn_crisis(game, area_key, area):
@@ -209,6 +232,11 @@ def region_weathers(game, region, date=None):
             found.update(WEATHERS)
         elif fixed in WEATHERS:
             found.add(fixed)
+        if area.get("weather_yearly"):
+            from src.world import yearly_weather
+            w = yearly_weather.weather(area["weather_yearly"], date or today())
+            if w:
+                found.add(w)
         forced = str((area.get("season_weather") or {}).get(season) or "").upper()
         if forced in WEATHERS:
             found.add(forced)

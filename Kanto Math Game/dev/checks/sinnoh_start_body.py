@@ -81,7 +81,12 @@ story.balls_left = 0
 
 print("1) a new game starts in Twinleaf; only Lake Verity is open")
 st = region_opening_state(g, "SINNOH")
-check(isinstance(st, AreaTransitionState) and st.next_area_key == "TWINLEAF_TOWN", "the opening goes to Twinleaf Town")
+from src.states.sinnoh import SinnohVersionState as _SVS   # (12-13: Platinum's screen first - three covers, one line, OK)
+_vs = isinstance(st, _SVS)
+if _vs:
+    story.story_flags["sinnoh_version"] = "PLATINUM"
+    st = st.next_state_factory()
+check(_vs and isinstance(st, AreaTransitionState) and st.next_area_key == "TWINLEAF_TOWN", "the opening shows Platinum's screen, then goes to Twinleaf Town")
 c = city("TWINLEAF_TOWN")
 check(g.current_state is c and not story.player_team, "Twinleaf: no starter screen")
 check(not c._check_menu_condition("received_starter_sinnoh"), "Route 201 is closed until the starter")
@@ -172,7 +177,7 @@ under = opt("VEILSTONE_CITY", "Warehouse Underpass")
 check(vs._check_menu_condition(under["condition"]), "the warehouse underpass opens")
 check((under["event"]["battle"].get("rewards") or {}).get("GALACTIC_KEY") == 1, "its grunt has the Galactic Key")
 for lake in ("LAKE_VERITY", "LAKE_VALOR", "LAKE_ACUITY"):
-    boss = next(o for o in prog[lake]["route_menu"] if o.get("action") == "BOSS")
+    boss = next(o for o in prog[lake]["route_menu"] if "Lair" in str(o.get("text")))  # G4: Mesprit's Lair is an EVENT (it starts roaming)
     check("spear_pillar_resolved" in boss["condition"], f"{lake}: its guardian comes home after Dialga/Palkia")
 flags["galactic_hq_cleared"] = True
 sp_ = route("SPEAR_PILLAR")

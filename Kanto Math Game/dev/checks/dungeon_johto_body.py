@@ -583,8 +583,8 @@ for _i, _name in enumerate(("east", "west")):  # (Route 27's two mouths in readi
     _tf[_name] = tuple(_tj.run.player)
 _c.ENTRANCE_INDEX = _c.ENTRANCE_COUNT = 0
 check(_tj.run.n_floors == 2 and _near_mm(_tf["east"], (28, 19)) and _near_mm(_tf["west"], (13, 21)) and {v for v in _tj.run.floor.exits.values() if not str(v).startswith("WARP")} == {"KANTO_ROUTE_27"}
-      and ((_tj.recipe.get("art") or {}).get("figure_floors") or {}).get("Waterfall Cave") == 1,
-      f"Tohjo Falls: SoulSilver's falls and the hidden room; each of Route 27's mouths leads to its own {_tf}; Giovanni waits in the hidden room")
+      and ((_tj.recipe.get("art") or {}).get("figure_floors") or {}).get("Giovanni") == 1,
+      f"Tohjo Falls: SoulSilver's falls and the hidden room; each of Route 27's mouths leads to its own {_tf}; Giovanni's place in the hidden room (three years ago, Celebi's trip)")
 _et = kanto("JOHTO_EMBEDDED_TOWER", came="JOHTO_ROUTE_47")
 check((_et.run.floor.w, _et.run.floor.h) == (17, 28) and _et.run.player[1] >= 23 and set(_et.run.floor.exits.values()) == {"JOHTO_ROUTE_47"}
       and len(((_et.recipe.get("art") or {}).get("floors") or [{}])[0].get("people") or []) == 3,
@@ -849,8 +849,8 @@ check(abs(_lg2.player[0] - _lg_door[0]) <= 1 and _lg2.player[1] <= _lg_door[1] +
 g.walk_town_pos = None
 story.current_area_key, story.last_area_key = "POKEATHLON_DOME", "NATIONAL_PARK"
 _pd = _CS(g); g.change_state(_pd); _tap_through(_pd)
-check(isinstance(_pd, _WTS) and set(_pd.exits.values()) == {"NATIONAL_PARK"} and "dome" in _pd.doors.values() and len(_pd._door_options("dome")) == 1 and "CONSTRUCTION" in str(_pd._door_options("dome")[0]) and _pd.player[1] >= 40,
-      f"the Pokeathlon Dome: its plaza, in from the National Park's north gatehouse {_pd.player}; the Dome's door says it's under construction")
+check(isinstance(_pd, _WTS) and set(_pd.exits.values()) == {"NATIONAL_PARK"} and "dome" in _pd.doors.values() and len(_pd._door_options("dome")) == 1 and "pokeathlon" in str(_pd._door_options("dome")[0]) and _pd.player[1] >= 40,
+      f"the Pokeathlon Dome: its plaza, in from the National Park's north gatehouse {_pd.player}; the Dome's door is the Pokeathlon's reception (12-14)")
 g.walk_town_pos = None  # (Hoenn's places: dev/checks/hoenn_maps_body.py; the old checks: kanto_handoff/hoenn_rom_tools/old_hoenn_checks.py)
 
 

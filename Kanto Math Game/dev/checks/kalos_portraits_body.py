@@ -123,6 +123,11 @@ _ppl = [(p.get("text"), p.get("_look"), (p.get("event") or {}).get("battle") or 
         if isinstance(A.get(_k), dict) and A[_k].get("region") == "KALOS"
         for _mm in [_m] + list((_m.get("rooms") or {}).values()) for _o in (_mm.get("people") or [])
         for p in (_o if isinstance(_o, list) else [_o]) if isinstance(p, dict) and isinstance(p.get("event"), dict)]
+_ppl += [(p.get("text"), p.get("_look"), st) for _k, _m in T.items()   # (12-14 G1: Rintaro's Full Course, its Gourmets in the
+         if isinstance(A.get(_k), dict) and A[_k].get("region") == "KALOS"     #  course's stages one after another)
+         for _mm in [_m] + list((_m.get("rooms") or {}).values()) for _o in (_mm.get("people") or [])
+         for p in (_o if isinstance(_o, list) else [_o]) if isinstance(p, dict) and isinstance(p.get("event"), dict)
+         for st in ((p["event"].get("course") or {}).get("stages") or [])]
 _gm = [(lk, b.get("sprite")) for tx, lk, b in _ppl if b.get("class") == "GOURMET"]
 check(len(_gm) == 18 and all(lk == "sheet:b2_c44.png" and s in ("b2_gentleman.png", "b2_socialite.png") for lk, s in _gm),
       f"Le Nah's Gourmets: Black 2's Gentleman / Socialite, walking and in battle ({len(_gm)})")

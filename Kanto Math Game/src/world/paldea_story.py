@@ -3,6 +3,7 @@
 Conditions ("world:paldea_story:<arg>"):
     scarlet / violet - the side picked at the start (src/world/paldea_version.py); none picked yet counts as Scarlet,
     the game file we have. Who looks different by side (Director Clavell's and Clive's clothes) is listed twice.
+    badges_<n> - at least n of Paldea's eight Badges, won in any order (F8 12-12: Nemona turns up by the count, as in Scarlet).
 
 Events ({"world": "paldea_story", ...}):
     "houndoom": {"id", "level"} - Inlet Grotto's Houndoom (Bulbapedia's walkthrough, part 2): your partner can't touch
@@ -10,25 +11,27 @@ Events ({"world": "paldea_story", ...}):
         can't run or open the Bag. The event's flag says it happened.
     "legend": True - the dragon (Koraidon / Miraidon by side) comes with you, its Poke Ball from Arven: your ride, not a
         member of your team (flag pd_legend; the ride itself comes with Systems' shared rides).
-    "auction": {"purse", "rounds": [[their bid, [your choices...]], ...], "flag", "lot"} - Kofu's Gym Test at Porto
-        Marinada's market (12-07, Batch 5): each round another bidder calls a price and you pick yours - it must beat
-        theirs and stay within the purse Kofu gave you. A wrong pick is told why and asked again; you can walk away (ask
-        again later). Win: the flag, and you keep what's left of the purse (Scarlet: "keep the change").
-    "slope": {"start": True} / {"limit", "flag", "won", "late"} - Grusha's Snow Slope Run (Glaseado, Batch 8): the staff
-        at the top starts the clock (flag pd_slope_on); stepping into the goal at the foot of the course stops it. Inside
-        the limit (90 s, Scarlet's): the flag. Too slow, or the clock lost (a reload): try again from the top.
+    "auction": {"purse", "start", "raises": [small, large], "bidders": [{"name", "budget"}], "large_rate", "flag", "lot"} -
+        Kofu's Gym Test at Porto Marinada's market, by Scarlet's own auction table (F10, 12-13): you open at the starting
+        price; whoever can still afford it tops you, by the small step or the large one, up to their budget (so many times
+        the start). Raise by either step, or walk away and come back. Nobody left to top you: sold, and you keep what's
+        left of the purse ("keep the change").
+    "practice": {"poses", "seconds", "flag", "right"} - Tulip's practice with Dendra, to the beat.
+    "menu": Larry's secret menu (below).
 """
-import time
-
+import random
 from src.world import paldea_version as pv
 
 HOUNDOOM_TURNS = 2
+GYM_FLAGS = ("pd_katy", "pd_brassius", "pd_iono", "pd_kofu", "pd_larry", "pd_ryme", "pd_tulip", "pd_grusha")
 
 
 def condition(story, arg):
     side = pv.version(story) or "SCARLET"
     if arg in ("scarlet", "violet"):
         return side == arg.upper()
+    if str(arg).startswith("badges_"):
+        return sum(1 for f in GYM_FLAGS if story.story_flags.get(f)) >= int(arg[7:])
     return False
 
 
@@ -37,10 +40,10 @@ def event(state, ev, lines, show):
         return _houndoom(state, ev, lines)
     if ev.get("auction"):
         return _auction(state, ev["auction"], lines)
+    if ev.get("practice"):
+        return _practice(state, ev["practice"], lines)
     if ev.get("menu"):
         return _secret_menu(state, ev["menu"], lines)
-    if ev.get("slope"):
-        return _slope(state, ev["slope"], lines, show)
     if ev.get("legend"):
         story = state.game.story_manager
         story.story_flags["pd_legend"] = True
@@ -110,39 +113,66 @@ def _houndoom(state, ev, lines):
     return True
 
 
-def _auction(state, au, lines, at=0):
-    """Kofu's auction: see the module's notes. at: the round being bid."""
+def rival_bid(au, bid, rng=random):
+    """Who tops a bid, as Scarlet's table has it: [name, their bid] or None. Each bidder stops at a budget (so many times
+    the starting price); they raise by the small step or the large one."""
+    start, small, large = int(au["start"]), int(au["raises"][0]), int(au["raises"][1])
+    able = [b for b in au["bidders"] if bid + small <= start * b["budget"]]
+    if not able:
+        return None
+    b = rng.choice(able)
+    up = large if rng.random() < au.get("large_rate", 0.3) and bid + large <= start * b["budget"] else small
+    return [b["name"], bid + up]
+
+
+def _auction(state, au, lines, bid=None):
+    """Kofu's auction: see the module's notes. bid: the standing bid, a rival's (None: not opened yet)."""
     from src.states.systems.pick_list import PickListState
     from src.states.overworld.common import _say_then
     game = state.game
     story = game.story_manager
-    purse, rounds = int(au["purse"]), au["rounds"]
-    theirs, choices = rounds[at]
+    purse, start = int(au["purse"]), int(au["start"])
 
-    def picked(bid):
-        if bid is None:
+    def money(v):
+        return "${:,}".format(v)
+
+    def picked(mine):
+        if mine is None:
             _say_then(state, ["Auctioneer: No bid? The lot stays open - come back before it goes!"], lambda: None)
             return
-        if bid > purse:
-            why = ["(You only have ${:,} from Kofu - you can't bid ${:,}!)".format(purse, bid)]
-        elif bid <= theirs:
-            why = ["Auctioneer: ${:,}? The bid already stands at ${:,} - you have to go higher!".format(bid, theirs)]
-        else:
-            why = None
-        if why:
-            _say_then(state, why, lambda: _auction(state, au, [], at))
-            return
-        if at + 1 < len(rounds):
-            _say_then(state, ["You: ${:,}!".format(bid)], lambda: _auction(state, au, [], at + 1))
+        top = rival_bid(au, mine)
+        if top:
+            _say_then(state, ["You: {}!".format(money(mine)), "{}: {}!".format(top[0], money(top[1]))],
+                      lambda: _auction(state, au, [], top[1]))
             return
         story.story_flags[au["flag"]] = True
-        story.money = getattr(story, "money", 0) + purse - bid
-        _say_then(state, ["You: ${:,}!".format(bid), "Auctioneer: ...No one? Sold! The {} goes for ${:,}!".format(au["lot"], bid),
-                          "You keep the change: ${:,}.".format(purse - bid)] + list(au.get("won") or []), lambda: None)
+        story.money = getattr(story, "money", 0) + purse - mine
+        _say_then(state, ["You: {}!".format(money(mine)), "Auctioneer: Going once... going twice...",
+                          "Auctioneer: Sold! The {} goes for {}!".format(au["lot"], money(mine)),
+                          "You keep the change: {}.".format(money(purse - mine))] + list(au.get("won") or []), lambda: None)
 
-    ask = list(lines or []) + ["Bidder: ${:,}!".format(theirs), "(You have ${:,}. Beat the bid!)".format(purse)]
-    rows = [("${:,}".format(c), c) for c in choices]
+    if bid is None:
+        ask = list(lines or []) + ["Auctioneer: We start at {}!".format(money(start)), "(You have {} from Kofu.)".format(money(purse))]
+        mine = [("Open at", start)]
+    else:
+        ask = ["(The bid stands at {}. You have {}.)".format(money(bid), money(purse))]
+        mine = [("Raise to", bid + int(r)) for r in au["raises"]]
+    rows = [("{} {}".format(w, money(v)), v) for w, v in mine if v <= purse]
     _say_then(state, ask, lambda: game.change_state(PickListState(game, state, "YOUR BID?", rows, picked)))
+    return True
+
+
+def _practice(state, pr, lines):
+    """Tulip's Emotional Spectrum Practice: src/states/dendra_practice.py. {"poses": [[words, feeling]], "seconds", "flag", "right"}."""
+    from src.states.dendra_practice import PracticeState
+    from src.states.overworld.common import _say_then
+    game = state.game
+
+    def then(passed):
+        if passed:
+            game.story_manager.story_flags[pr["flag"]] = True
+        _say_then(state, list(pr["right"]) if passed else ["Dendra: Take your time - copy me when you're ready."], lambda: None)
+    _say_then(state, list(lines or []), lambda: game.change_state(PracticeState(game, state, pr["poses"], pr["seconds"], then)))
     return True
 
 
@@ -170,25 +200,4 @@ def _secret_menu(state, menu, lines, at=0, right=True):
 
     _say_then(state, list(lines or []) + [menu.get("ask", "Waiter: ") + question],   # (a quiz's own words: Dendra's practice, 12-08)
               lambda: game.change_state(PickListState(game, state, menu.get("title", "ORDER"), [(c, c) for c in choices], picked)))
-    return True
-
-
-def _slope(state, sl, lines, show):
-    """Grusha's Snow Slope Run: see the module's notes."""
-    game = state.game
-    flags = game.story_manager.story_flags
-    if sl.get("start"):
-        flags["pd_slope_on"] = True
-        game._pd_slope_t0 = time.monotonic()
-        show(list(lines or []))
-        return True
-    t0 = getattr(game, "_pd_slope_t0", None)
-    flags.pop("pd_slope_on", None)
-    game._pd_slope_t0 = None
-    secs = time.monotonic() - t0 if t0 else None
-    if secs is not None and secs <= float(sl.get("limit", 90)):
-        flags[sl["flag"]] = True
-        show(["Goal! Your time: {:.1f} seconds.".format(secs)] + list(sl.get("won") or []))
-    else:
-        show((["Goal... but your time was {:.1f} seconds.".format(secs)] if secs is not None else []) + list(sl.get("late") or []))
     return True

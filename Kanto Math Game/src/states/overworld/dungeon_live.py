@@ -72,6 +72,12 @@ class RouteLive:
             _f = _lc.feet(_c)
             if abs(_f[0] - fx) < 1e-6 and abs(_f[1] - fy) < 1e-6:
                 return _lc.height(_c)
+        if getattr(self, "_air", None):   # (you, in the air on Paldea's ride: src/world/paldea_rides.py)
+            from src.world import paldea_rides as _prd
+            _a = _prd.air(self)
+            _f = _prd.feet(self, _a) if _a else (None, None)
+            if _a and abs(_f[0] - fx) < 1e-6 and abs(_f[1] - fy) < 1e-6:
+                return _prd.height(self, _a)
         sc, cam = self._dl_live()
         lift, k = cam.get("lift") or [], float(cam.get("lift_k") or 1.0) or 1.0
         base = float(cam.get("base") or 0.0)
@@ -104,6 +110,10 @@ class RouteLive:
             from src.world import ladder_climb as _lc
             return _lc.feet(self._climb)
         from src.states.overworld.dungeon import STEP_FRAMES
+        from src.world import paldea_rides as _prd   # (in the air over a steep face, on Paldea's ride: 12-12)
+        _air = _prd.air(self)
+        if _air:
+            return _prd.feet(self, _air)
         k = 1 - self.anim / STEP_FRAMES if self.anim > 0 else 1
         (fx, fy), (tx, ty) = (self.anim_from if self.anim > 0 else self.run.player), self.run.player
         from src.world import free_move as _fm   # (off the grid: src/world/free_move.py)
@@ -134,7 +144,8 @@ class RouteLive:
         if rc:
             yaw += float(rc.get("yaw", 0.0))
         self._dl_yaw = yaw
-        return live3d.play_cam(px, py, pz, None if focus else sc, yaw, fog=(fl or {}).get("fog3d") or m.get("fog3d"), state=self, room=rc, zone=live3d.zone_cam((fl or {}).get("cam") or m.get("cam"), px, pz))   # (a map's fog; eased; the map's own camera angles - 12-06)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
+        from src.world import night_tint   # (12-14: the light of the hour, or a story night - cam["night"], live3d keeps lamps and windows lit)
+        return night_tint.dress(self, live3d.play_cam(px, py, pz, None if focus else sc, yaw, fog=(fl or {}).get("fog3d") or m.get("fog3d"), state=self, room=rc, zone=live3d.zone_cam((fl or {}).get("cam") or m.get("cam"), px, pz)))   # (a map's fog; eased; the map's own camera angles - 12-06)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
         # the scene's own game camera below, its rails, strips and zoom, kept for reference)
         zone = None if focus else self._cam_zone(fx, fy)
         if zone:   # (a moving strip from the game file: Route 4's, the view slides as you cross it)
@@ -304,21 +315,32 @@ class RouteLive:
         for a in self._scenes().actors:   # (a scene's cast)
             ax, ay = a["m"].at()
             put(self._actor_img(a["sheet"], _third.facing(a["m"].facing, getattr(self, "_dl_yaw", None)), a["m"].frame(), native=bool(a.get("native"))), ax, ay)
+        if self._slope_on():   # (Grusha's slope run: the gates' poles, the Glalie: src/world/slope_run.py)
+            from src.world import slope_run as _slope
+            for _img, _px, _py, _tall in _slope.sprites(self):
+                put(_img, _px, _py, tall=_tall)
+            for _gx, _gy, _gf in _slope.movers(self):
+                put(self._actor_img("mon:362", _third.facing(_gf, getattr(self, "_dl_yaw", None)), pygame.time.get_ticks() // 160), _gx, _gy, tall=1.5)
         # you, with your lead Pokemon a step behind (a hop over a ledge: up and down again)
         k = 1 - self.anim / STEP_FRAMES if self.anim > 0 else 1
+        if getattr(self, "_air", None):   # (in the air on Paldea's ride)
+            from src.world import paldea_rides as _prd
+            k = _prd.part(self) if _prd.air(self) else k
         mfx, mfy = self._dl_feet()
         hop = math.sin(math.pi * k) * 0.55 if self.hop and self.anim > 0 else 0.0
         _keep = self.facing
         self.facing = _third.facing(_third.face8(self), getattr(self, "_dl_yaw", None)) or self.facing   # (you, as the camera behind you sees you)
         try:
             me = self._snow(self._player_img())   # (deep snow: you sink in it, src/dungeon/snow.py)
+            from src.world import scenery as _scenery
+            me = _scenery.grass_hide(self, me)   # (in tall grass: your legs hidden, 12-14)
         finally:
             self.facing = _keep
         lead = self.follower()
         surfing = self._on_surf() or (self.anim > 0 and self._on_surf(self.anim_from))
         _water = surfing
         from src.world import rides as _rides
-        if surfing and _rides.active(self) in _rides.WATER:   # (12-02: your own ride Pokemon: you on it is your picture)
+        if surfing and _rides.swimming(_rides.active(self)):   # (12-02: your own ride Pokemon: you on it is your picture)
             surfing = False
             lead = None
         if surfing and me is not None:   # (on the water you ride your Pokemon, as the flat map draws it: 11-22, the Johto
@@ -353,6 +375,7 @@ class RouteLive:
                 _tall = follower_height(types.SimpleNamespace(id=149), _ci, LIVE_SPRITE)
             put(_ci, ax + (bx - ax) * k, ay + (by - ay) * k, tall=_tall)
         put(me, mfx, mfy, hop)
+        __import__("src.world.scenery", fromlist=["live_sprites"]).live_sprites(self, sprites, h, sc, cam)   # (leaves flying up from the grass, 12-14)
         screen.fill((0, 0, 0), view)
         sc.props = [(_boss_prop, (_boss[0] + 0.5, h(*_boss), sc.wz(*_boss) + 0.5), False)] if _boss_prop is not None else []
         sc.props += self._dl_props(sc, h)   # (a state's own models: Hyperspace's rift pieces)

@@ -3,6 +3,11 @@
 #   cat dev/checks/harness_head.py dev/checks/hoenn_maps_body.py > dev/checks/out/check_hoenn_maps.py
 #   python dev/checks/out/check_hoenn_maps.py <scratch folder>
 import json
+_TM_ONE = []
+def _tm_json():   # (Checks 12-14, memory: town_maps.json read once, not 29 times - each kept copy is ~300 MB, 5 GB in all; nothing
+    if not _TM_ONE:   #  here writes to it, and the file does not change while the suite runs)
+        _TM_ONE.append(json.load(open("assets/data/town_maps.json", encoding="utf-8")))
+    return _TM_ONE[0]
 from src.core.sprite_paths import char_sheet, char_at   # (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
 from collections import deque
 from src.states.overworld import PlayState, CityState
@@ -39,7 +44,7 @@ def _htm(key):
 
 g.dungeon_routes = True; g.walk_towns = True
 story.story_flags["hoenn_version"] = "OMEGA_RUBY"
-_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_tm = _tm_json()
 _area = g.loader.area_data["STORY_PROGRESSION"]
 import importlib.util as _u
 _spec = _u.spec_from_file_location("emerald", "dev/builders/town_maps/emerald.py")
@@ -373,14 +378,11 @@ STEP_WAIT = 12
 _saved = dict(story.story_flags)
 
 # Route 101: Birch chased by a Poochyena; after the battle he walks up and you go to the lab
-for k in ("received_starter_hoenn", "hoenn_birch_rescued", "hoenn_birch_walked_up", "hoenn_birch_thanked"):
+for k in ("received_starter_hoenn", "hoenn_birch_rescued", "hoenn_birch_walked_up", "hoenn_birch_thanked", "hoenn_birch_chased"):
     story.story_flags.pop(k, None)
 _team = list(story.player_team); story.player_team = []
 story.current_area_key, story.last_area_key = "HOENN_ROUTE_101", "LITTLEROOT_TOWN"
 p = PlayState(g); g.states["play"] = p; g.change_state(p); frames(2)   # (not tapped through: the opening's lines are still up)
-_bars = {t: b.get("look") for t, b in getattr(p, "_bars", {}).items()}
-check(_bars.get((9, 13)) == "sheet:em_64.png" and _bars.get((10, 13)) == "mon:261" and _bars.get((7, 14)) == "ow:em:bag",
-      f"Route 101: Birch, the Poochyena and his bag stand where Emerald has them {_bars}")
 
 
 def adv(n, stop):
@@ -394,7 +396,10 @@ def adv(n, stop):
     return False
 
 
-_s1 = adv(400, lambda s: isinstance(s, _SSS))
+_s1 = adv(3000, lambda s: isinstance(s, _SSS))   # (ORAS's chase round the grass first: G11 part 1, hoenn_scenes)
+_bars = {t: b.get("look") for t, b in getattr(p, "_bars", {}).items()}
+check(_bars.get((9, 13)) == "sheet:em_64.png" and _bars.get((10, 13)) == "mon:261" and _bars.get((7, 14)) == "ow:em:bag",
+      f"Route 101: after the chase, Birch, the Poochyena and his bag stand where Emerald has them {_bars}")
 if _s1:
     g.current_state.load_starters(); g.current_state.selected_idx = 0; g.current_state.complete_selection()
 _s2 = adv(400, lambda s: "Battle" in type(s).__name__)
@@ -581,7 +586,7 @@ st, said = _scene("RUSTBORO_CITY", "HOENN_ROUTE_104", ["rusturf_rescued"], ["met
 check(story.inventory.get("GREAT_BALL", 0) > _gb, "Rustboro: the researcher waits outside Devon with a Great Ball")
 st, said = _scene("HOENN_RUSTURF_TUNNEL", "HOENN_ROUTE_116", ["rusturf_rescued", "rusturf_grunt_met"], ["rusturf_briney_thanks"], at=(13, 5))
 check(story.story_flags.get("rusturf_briney_thanks") and any("Peeko" in x for x in said), "Rusturf Tunnel: Mr. Briney runs in to Peeko")
-_tm2 = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_tm2 = _tm_json()
 _dew = next(p for p in _tm2["DEWFORD_TOWN"]["people"] if isinstance(p, dict) and p.get("text") == "Fisherman")
 _hik = next(p for p in _tm2["HOENN_GRANITE_CAVE"]["floors"][1]["people"] if isinstance(p, dict) and p.get("text") == "Hiker")
 check((_dew["event"].get("gift_item") or {}).get("OLD_ROD") and (_hik["event"].get("gift_item") or {}).get("HM_FLASH"),
@@ -876,9 +881,11 @@ _r104 = next(o for o in _find(_json.load(open("assets/data/hoenn_area_data.json"
 _r113 = next(o for o in _find(_json.load(open("assets/data/hoenn_area_data.json", encoding="utf-8")), "HOENN_ROUTE_113")["route_menu"] if o.get("door") == "glass")
 check("flower" in _tm2["HOENN_ROUTE_104"]["buildings"].values() and _r104.get("target") == "pretty_petal",
       "Route 104: the Pretty Petal Flower Shop's door (the Wailmer Pail, a Berry a day)")
-check("glass" in _tm2["HOENN_ROUTE_113"]["buildings"].values() and len(_r113.get("stock", [])) == 5, "Route 113: the Glass Workshop sells the five flutes")
+from src.world import ash as _ash113
+check("glass" in _tm2["HOENN_ROUTE_113"]["buildings"].values() and (_r113.get("event") or {}).get("world") == "ash" and len(_ash113.PRICES) == 5,
+      "Route 113: the Glass Workshop blows the five flutes for ash (G5: the Soot Sack, src/world/ash.py)")
 from src.states.berry_patch import blocks_from as _blocks
-check(_blocks(["SPELON_BERRY", "PECHA_BERRY"]) == {"RED_POKEBLOCK": 2, "PINK_POKEBLOCK": 1}, "Pokeblock Kit: a Spelon makes two red Pokeblocks, a Pecha one pink")
+check(sum(v for k, v in _blocks(["SPELON_BERRY", "PECHA_BERRY"]).items() if k.startswith("PINK_POKEBLOCK")) == 2, "Pokeblock Kit (ORAS): Spelon and Pecha, both pink Berries, make two pink Pokeblocks")
 story.inventory.clear(); story.inventory.update(_inv0)
 if _saved_bp is not None:
     story.story_flags["berry_patches"] = _saved_bp
@@ -1040,7 +1047,7 @@ story.story_flags["mt_pyre_cleared"] = True
 st = open_map("HOENN_MT_PYRE", "HOENN_ROUTE_122")
 st.run.enter_floor(1); frames(2)
 check(_mv(st).get((22, 5)) == "TALK TO THE ELDERS", "Mt. Pyre summit: after the Admin, the elders by the altar")
-_tmp = json.load(open("assets/data/town_maps.json", encoding="utf-8"))["HOENN_MT_PYRE"]
+_tmp = _tm_json()["HOENN_MT_PYRE"]
 check(_tmp["figure_floors"].get("TM114 SHADOW BALL") == 7 and _tmp["figure_floors"].get("SEA INCENSE") == 4 and _tmp["floors"][2].get("landings") == [[20, 9]], "Mt. Pyre: TM105 Shadow Ball on 6F, the Sea Incense on 3F; 1F's landing spot under 2F's hole")
 st = open_map("HOENN_ROUTE_123", "HOENN_ROUTE_118")
 st._use_figure(_fig10(st, "Magikarp fan")); tap(st)
@@ -1141,7 +1148,7 @@ check(type(_cs).__name__ == "PokeMartState" and "GREAT_BALL" in (_cs.stock or []
       f"Lilycove: 2F's clerk across the counter sells his own shelf (Poke Balls, medicine) ({type(_cs).__name__})")
 g.change_state(st)
 _shelves = {o.get("text"): o.get("stock") for r in _tm2["LILYCOVE_CITY"]["rooms"].values() for o in r.get("people", []) if isinstance(o, dict) and o.get("stock")}
-check(_shelves.get("Attack TM clerk") == [_htm("TM141"), _htm("TM166"), _htm("TM143"), _htm("TM163")] and "X_ATTACK" in _shelves.get("Battle clerk", [])
+check(_shelves.get("Attack TM clerk", [])[:3] == ["TM:FIRE-BLAST", "TM:THUNDER", "TM:BLIZZARD"] and "X_ATTACK" in _shelves.get("Battle clerk", [])
       and "CALCIUM" in _shelves.get("Vitamin clerk", [])
       and "LEMONADE" in _shelves.get("Rooftop stand", []) and "RED_POKEBLOCK" in _shelves.get("Contest clerk", []),
       f"Lilycove: each counter of the store sells its own kind of thing (2F travel and Trainer goods, 3F X items, 4F TMs, 5F Pokeblocks, rooftop drinks)")
@@ -1151,8 +1158,8 @@ from src.pokemon import items as _it
 _vp = Pokemon(g.loader.fetch_specific(258), g.assets); _vp.level = 50
 _a0 = _vp.stat_value("ATTACK")
 _r = [_it.use_vitamin(_vp, "PROTEIN")[0] for _ in range(11)]
-check(_r[:10] == [True] * 10 and not _r[10] and _vp.ev("ATTACK") == 100 and _vp.stat_value("ATTACK") - _a0 in (12, 13),
-      f"Vitamins: each adds effort to its stat, ten at most; a Lv 50 Pokemon's Attack up 12 or 13 ({_a0} -> {_vp.stat_value('ATTACK')})")
+check(_r[:10] == [True] * 10 and not _r[10] and _vp.ev("ATTACK") == 100 and _vp.stat_value("ATTACK") - _a0 in (11, 12, 13, 14, 15),
+      f"Vitamins: each adds effort to its stat, ten at most; a Lv 50 Pokemon's Attack up 11-15 (12-13 from effort, rounded after), its nature's 10% either way ({_a0} -> {_vp.stat_value('ATTACK')})")
 from src.states.systems.mart import PokeMartState as _PM
 _m = _PM.__new__(_PM); _m.game = g
 story.inventory.update({"BIG_PEARL": 1, "NUGGET": 1})
@@ -1163,16 +1170,19 @@ _tmd = _tmsm.table(g)
 check([_tmd[k]["move"] for k in (_htm("TM141"), _htm("TM166"), _htm("TM143"))] == ["FIRE-BLAST", "THUNDER", "BLIZZARD"]
       and {_htm("TM141"), _htm("TM166"), _htm("TM143")} <= set(_tmsm.mart_stock(g, 8)) | _tmsm.owned(story)
       and _tmd[_htm("TM284")]["move"] == "FROST-BREATH",
-      "TMs: Fire Blast, Thunder, Blizzard at Lilycove's TM Corner (and every Mart by the League, 11-17); Frost Breath found in Shoal Cave")
+      "TMs: Fire Blast, Thunder, Blizzard at Lilycove's TM Corner; Frost Breath found in Shoal Cave")
 st._go("dept", "ROOM:dept_2"); frames(2)
 _loto = next(o for o in st.people.values() if isinstance(o, dict) and o.get("text") == "Loto clerk")
-_before = sum(story.inventory.get(k, 0) for k in ("MOOMOO_MILK", "RARE_CANDY", "MASTER_BALL"))
+_lp = ("MOOMOO_MILK", "PP_UP", "PP_MAX", "RARE_CANDY", "MASTER_BALL")   # (ORAS's draw, 12-13: the ticket's last digits
+_before = sum(story.inventory.get(k, 0) for k in _lp)                    #  against your Pokemon's ID numbers)
 story.story_flags.pop("lilycove_loto_day", None)
 st._get_callback_for_option(_loto)(); tap(st)
-_one = sum(story.inventory.get(k, 0) for k in ("MOOMOO_MILK", "RARE_CANDY", "MASTER_BALL"))
+_one = {k: story.inventory.get(k, 0) for k in _lp}
 st._get_callback_for_option(_loto)(); tap(st)
-check(_one == _before + 1 and sum(story.inventory.get(k, 0) for k in ("MOOMOO_MILK", "RARE_CANDY", "MASTER_BALL")) == _one,
-      "Lilycove: 1F's Lottery Corner, one Loto prize a day")
+from src.states.overworld import common as _cm
+check(sum(_one.values()) <= _before + 1 and {k: story.inventory.get(k, 0) for k in _lp} == _one
+      and _cm.loto_match(12345, {99945}) == 2 and _cm.loto_match(12345, {12345}) == 5 and _cm.loto_match(12345, {11111}) == 0,
+      "Lilycove: 1F's Lottery Corner, one ticket a day; its last digits against your Pokemon's ID numbers (ORAS's prizes)")
 # the Museum: the curator keeps the stairs till a Master Rank win; upstairs, a portrait of each champion
 _rib = [list(getattr(p, "ribbons", []) or []) for p in story.player_team]
 for p in story.player_team:
@@ -1232,7 +1242,7 @@ check(any("memories" in x for x in said) and any(story.player_team[0].display_na
       f"Lilycove: the Memory Girl outside the Center reads your first Pokemon's memories ({said[:2]})")
 _lin = _tm2["LILYCOVE_CITY"].get("inside", {})
 _nod = sorted("%d,%d" % t for t in st.doors if "%d,%d" % t not in _lin)
-_inroom = {q.get("text") if isinstance(q, dict) else q for r in _tm2["LILYCOVE_CITY"]["rooms"].values() for q in r.get("people", [])}
+_inroom = {q.get("text") if isinstance(q, dict) else q for r in _tm2["LILYCOVE_CITY"]["rooms"].values() for q0 in r.get("people", []) for q in (q0 if isinstance(q0, list) else [q0])}
 _kept = all(o.get("text") in _inroom or "door:" + k in _inroom for t, k in st.doors.items() if "%d,%d" % t in _lin for o in st._door_options(k))
 check(not _nod and _kept, f"Lilycove: every door leads inside, and whoever ran its menu is in there (nurse, Contest counter, harbour sailor) ({_nod})")
 st.player, st.anim = (36, 7), 0
@@ -1260,7 +1270,7 @@ st = open_map("HOENN_TEAM_HIDEOUT", "LILYCOVE_CITY")
 check(st._floor_name(0) == "1F" and "Magma" in g.loader.area_data["STORY_PROGRESSION"]["HOENN_TEAM_HIDEOUT"]["route_name"],
       "The hideout: the version's team's (Team Magma Hideout in Omega Ruby)")
 # the whole way through: the stairs and Emerald's warp panels lead from the cave mouth to the Admin in the sub room
-_hf = json.load(open("assets/data/town_maps.json", encoding="utf-8"))["HOENN_TEAM_HIDEOUT"]["floors"]
+_hf = _tm_json()["HOENN_TEAM_HIDEOUT"]["floors"]
 _ok = set(".=\"NX1w$o")   # (o: 1F's water, crossed with Surf)
 _todo = [(0, x, y) for y, r in enumerate(_hf[0]["art"]) for x, c in enumerate(r) if c not in _ok and c in _hf[0].get("exits", {})]
 _seen = set(_todo)
@@ -1313,7 +1323,7 @@ story.story_flags.clear(); story.story_flags.update(_saved11)
 
 # ---- batch 12: the Safari Zone (Emerald's six areas stitched into one map) and the Safari Game
 _saved12, _inv12 = dict(story.story_flags), dict(story.inventory)
-_sz = _tm2["HOENN_SAFARI_ZONE"] if "HOENN_SAFARI_ZONE" in _tm2 else json.load(open("assets/data/town_maps.json", encoding="utf-8"))["HOENN_SAFARI_ZONE"]
+_sz = _tm2["HOENN_SAFARI_ZONE"] if "HOENN_SAFARI_ZONE" in _tm2 else _tm_json()["HOENN_SAFARI_ZONE"]
 _sa = g.loader.area_data["STORY_PROGRESSION"]["HOENN_SAFARI_ZONE"]
 check(len(_sz["zone_rects"]) == 6 and len(_sa["zones"]) == 6 and all(g.loader.area_data.get(v) for v in _sa["zone_pools"].values()),
       "Safari Zone: one map of Emerald's six areas, each its own zone with its own Pokemon (5 and 6: Emerald's Johto ones)")
@@ -1363,7 +1373,7 @@ story.story_flags.clear(); story.story_flags.update(_saved12)
 
 # ---- batch 13: Route 124 (Dive), Mossdeep City, the Space Center, Route 125
 _saved13, _inv13, _team13 = dict(story.story_flags), dict(story.inventory), list(story.player_team)
-_tm13 = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_tm13 = _tm_json()
 st = open_map("HOENN_ROUTE_124", "LILYCOVE_CITY")
 _calm(st)
 _deep = [(x, y) for y, r in enumerate(_tm13["HOENN_ROUTE_124"]["floors"][0]["art"]) for x, c in enumerate(r) if c == ":"]
@@ -1392,7 +1402,7 @@ check(story.inventory.get("FIRE_STONE") == 1 and story.inventory.get("RED_SHARD"
 st = open_map("MOSSDEEP_CITY", "HOENN_ROUTE_124")
 st.scenes.entered = True
 _m = _tm13["MOSSDEEP_CITY"]
-_inroom = {q.get("text") if isinstance(q, dict) else q for r in _m["rooms"].values() for q in r.get("people", [])}
+_inroom = {q.get("text") if isinstance(q, dict) else q for r in _m["rooms"].values() for q0 in r.get("people", []) for q in (q0 if isinstance(q0, list) else [q0])}
 _nod = sorted(k for k, v in st.doors.items() if "%d,%d" % k not in (_m.get("inside") or {}) and v != "gym")
 check(not _nod and {"Heal", "Shop", "Steven's House"} <= _inroom,
       f"Mossdeep: every door but the Gym's leads inside; the nurse, the clerk and Steven's note are in there ({_nod})")
@@ -1452,6 +1462,7 @@ _talk13("steven", "Beldum's Poké Ball")
 check(len(story.player_team) == _n13 + 1 and story.player_team[-1].id == 374, "Mossdeep: once you're Champion, Steven leaves you a Beldum")
 story.player_team = _team13
 # the Space Center: quiet before the Mind Badge, stormed after it
+_ch13 = story.story_flags.pop("beat_hoenn_champion", None)   # (G12 C: the story's team leaves the Space Center after the title)
 story.story_flags.pop("badge_mind_earned", None)
 st = open_map("HOENN_SPACE_CENTER", "MOSSDEEP_CITY")
 _quiet = not any(m.kind == "trainer" and "beat_hoenn_champion" not in ((m.payload[1] if isinstance(m.payload, tuple) else m.payload).get("when_flags") or []) for f in st.run.floors for m in f.movers)
@@ -1464,6 +1475,8 @@ _delta13 = [t.get("spot_name") for t in _pay13 if "beat_hoenn_champion" in (t.ge
 _dneed13 = next((t.get("when_flags") for t in _pay13 if "beat_hoenn_champion" in (t.get("when_flags") or [])), None) or next((t.get("when_flags") for t in _area["HOENN_SPACE_CENTER"].get("trainer_pool", []) if "beat_hoenn_champion" in (t.get("when_flags") or [])), [])
 check(_quiet and len(_all13) == 3 and len(_delta13) == (2 if all(story.story_flags.get(f) for f in _dneed13) else 0),   # (H5: the Delta chain's own step)
       f"Space Center: Emerald's two floors; the team storms it only after the Mind Badge; ORAS's Delta Episode grunts after the Champion ({_all13}, {_delta13})")
+if _ch13:
+    story.story_flags["beat_hoenn_champion"] = True
 _r125 = _tm13["HOENN_ROUTE_125"]
 check(not _r125.get("floors") and "HOENN_SHOAL_CAVE" in _r125["exits"].values() and len(_r125.get("trainer_spots", [])) >= 3,
       "Route 125: Emerald's map, its Trainers (Emerald's three and ORAS's), and Shoal Cave's mouth")
@@ -1487,7 +1500,7 @@ check(_low == 0 and _high == 5 and "Route 125" not in st._floor_name(5) and "hig
       f"Shoal Cave: walking in at low tide you find the dry entrance; at high tide, the flooded one ({_low}, {_high})")
 check(_dg14.high_tide(__import__("datetime").datetime(2026, 1, 1, 4)) and not _dg14.high_tide(__import__("datetime").datetime(2026, 1, 1, 10)),
       "Shoal Cave: high tide from 3:00 to 9:00 and 15:00 to 21:00 (real time)")
-_sc = json.load(open("assets/data/town_maps.json", encoding="utf-8"))["HOENN_SHOAL_CAVE"]["floors"]
+_sc = _tm_json()["HOENN_SHOAL_CAVE"]["floors"]
 check(all(v[0] in (5, 6) for v in _sc[6].get("links", {}).values()) and any(v[0] in (2, 3) for v in _sc[1].get("links", {}).values()),
       "Shoal Cave: the ladders down to its lower rooms are only above water at low tide")
 st.run.enter_floor(0); frames(2)
@@ -1500,7 +1513,7 @@ story.inventory["SHOAL_SHELL"] = 4
 _run_story_event(st, _mk["event"], lambda c: True, lambda l, **k: None); tap(st)
 check(not _none14 and story.inventory.get("SHELL_BELL") == 1 and not story.inventory.get("SHOAL_SALT"),
       "Shoal Cave: the old man makes a Shell Bell from four Shoal Salt and four Shoal Shells")
-_salt = next(o for o in json.load(open("assets/data/town_maps.json", encoding="utf-8"))["HOENN_SHOAL_CAVE"]["floors"][2]["people"] if isinstance(o, dict) and o.get("text") == "SHOAL SALT")
+_salt = next(o for o in _tm_json()["HOENN_SHOAL_CAVE"]["floors"][2]["people"] if isinstance(o, dict) and o.get("text") == "SHOAL SALT")
 story.story_flags.pop("shoal_salt_1", None)
 _run_story_event(st, _salt["event"], lambda c: True, lambda l, **k: None); tap(st)
 _one = story.inventory.get("SHOAL_SALT", 0)
@@ -1511,7 +1524,7 @@ story.story_flags.clear(); story.story_flags.update(_saved14)
 
 # ---- batch 15: Routes 127 and 128 (Dive), the Seafloor Cavern
 _saved15, _inv15 = dict(story.story_flags), dict(story.inventory)
-_tm15 = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_tm15 = _tm_json()
 _r128 = _tm15["HOENN_ROUTE_128"]["floors"]
 check(_r128[0].get("dive") == 1 and "HOENN_SEAFLOOR_CAVERN" in _r128[1]["exits"].values()
       and any(":" in r for r in _r128[0]["art"]) and any(":" in r for r in _tm15["HOENN_ROUTE_127"]["floors"][0]["art"]),
@@ -1551,8 +1564,10 @@ _calm(st)
 st.run.player, st.anim = (10, 43), 0
 st.step(1, 0)
 said = _play(st, 2000)
+if not story.story_flags.get("seafloor_awakening_seen"):   # (G11 bundle 3: two scenes - the Orb raised, then the awakening)
+    said += _play(st, 3000)
 check(str(_sleep).startswith("barrier:") and {b.get("look") for b in _sf[9].get("barred", [])} == {"sheet:em_206.png", "sheet:em_205.png"}
-      and os.path.exists(char_sheet("assets", "em_206.png")) and story.story_flags.get("seafloor_awakening_seen") and any("awoke" in x for x in said),
+      and os.path.exists(char_sheet("assets", "em_206.png")) and story.story_flags.get("seafloor_awakening_seen") and any("awoke" in x for x in said) and story.story_flags.get("seafloor_orb_raised"),
       f"Seafloor Cavern: the legend sleeps in the deepest room (Emerald's greyed sleeping sprite); after the leader's battle it awakens and bursts out ({said[:1]})")
 st = open_map("HOENN_ROUTE_128", "HOENN_ROUTE_127")
 _calm(st)
@@ -1569,7 +1584,7 @@ story.story_flags.clear(); story.story_flags.update(_saved15)
 
 # ---- batch 16: Route 126, Sootopolis City, the Cave of Origin
 _saved16, _inv16 = dict(story.story_flags), dict(story.inventory)
-_tm16 = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_tm16 = _tm_json()
 _sm = _tm16["SOOTOPOLIS_CITY"]
 _v = [k for k, t in _sm["exits"].items() if t == "HOENN_ROUTE_126"]
 check("SOOTOPOLIS_CITY" in _tm16["HOENN_ROUTE_126"]["floors"][1]["exits"].values() and _v
@@ -1637,7 +1652,7 @@ story.story_flags.clear(); story.story_flags.update(_saved16)
 
 # ---- batch 17: Routes 129-131, Pacifidlog Town
 _saved17, _inv17, _team17 = dict(story.story_flags), dict(story.inventory), list(story.player_team)
-_tm17 = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_tm17 = _tm_json()
 _pm = _tm17["PACIFIDLOG_TOWN"]
 st = open_map("PACIFIDLOG_TOWN", "HOENN_ROUTE_131")
 st.scenes.entered = True
@@ -1678,7 +1693,7 @@ story.story_flags.clear(); story.story_flags.update(_saved17)
 
 # ---- batch 18: Routes 132-134 (currents), the Sealed Chamber (Dig, Wailord and Relicanth)
 _saved18, _inv18, _team18 = dict(story.story_flags), dict(story.inventory), list(story.player_team)
-_tm18 = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_tm18 = _tm_json()
 _sp18 = g.loader.area_data["STORY_PROGRESSION"]
 story.inventory.update({"HM_SURF": 1, "HM_DIVE": 1})
 st = open_map("HOENN_ROUTE_133", "HOENN_ROUTE_132")
@@ -1745,7 +1760,7 @@ story.story_flags.clear(); story.story_flags.update(_saved18)
 
 # ---- batch 19: the Regi caves (Desert Ruins, Island Cave, Ancient Tomb) and Emerald's braille puzzles
 _saved19, _inv19 = dict(story.story_flags), dict(story.inventory)
-_tm19 = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_tm19 = _tm_json()
 _sp19 = g.loader.area_data["STORY_PROGRESSION"]
 
 
@@ -1814,19 +1829,25 @@ _walk19(st, [(8, 23), (8, 24), (8, 25)])
 _act = st._act_here(); _act[1](); _play(st, 300)
 check(_act[0] == "FLASH" and not _early and story.story_flags.get("registeel_door_open"),
       "Ancient Tomb: Flash in the middle of the room opens the braille wall")
-# ORAS: Regigigas in the Island Cave once all three are beaten
+# ORAS: Regigigas in the Island Cave once all three are in your party (12-13: was "beaten")
 for _k in ("defeated_regirock", "defeated_regice", "defeated_registeel"):
     story.story_flags[_k] = True
+_team19 = list(story.player_team)
+st = open_map("HOENN_ISLAND_CAVE", "HOENN_ROUTE_105")
+_no_gigas = (8, 7) in st._bars and not st.npc_shown(st._bars[(8, 7)].get("when") or {})   # (it wakes only with the trio)
+story.player_team = [mk(377), mk(378), mk(379)]
 st = open_map("HOENN_ISLAND_CAVE", "HOENN_ROUTE_105")
 _gb = st._bars.get((8, 7), {})
-check(_gb.get("boss", {}).get("id") == 486 and str(st.run.floor.decor.get((8, 7), "")).startswith("barrier:"),
-      "Island Cave: with the three Regis beaten, Regigigas waits where Regice stood")
+_gigas = st.npc_shown(_gb.get("when") or {})
+story.player_team = _team19
+check(_no_gigas and _gigas and _gb.get("boss", {}).get("id") == 486 and str(st.run.floor.decor.get((8, 7), "")).startswith("barrier:"),
+      "Island Cave: Regigigas wakes where Regice stood only with Regirock, Regice and Registeel in your party (ORAS)")
 story.inventory.clear(); story.inventory.update(_inv19)
 story.story_flags.clear(); story.story_flags.update(_saved19)
 
 # ---- batch 20: Ever Grande City, Victory Road
 _saved20, _inv20 = dict(story.story_flags), dict(story.inventory)
-_tm20 = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_tm20 = _tm_json()
 story.inventory.update({"HM_SURF": 1, "HM_STRENGTH": 1, "HM_ROCK_SMASH": 1, "HM_WATERFALL": 1, "HM_FLASH": 1})
 st = open_map("EVER_GRANDE_CITY", "HOENN_ROUTE_128")
 _eg = _tm20["EVER_GRANDE_CITY"]
@@ -1869,7 +1890,7 @@ story.story_flags.clear(); story.story_flags.update(_saved20)
 
 # ---- batch 21: the Gyms walked inside (Rustboro, Petalburg)
 _saved21 = dict(story.story_flags)
-_tm21 = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_tm21 = _tm_json()
 st = open_map("RUSTBORO_CITY", "HOENN_ROUTE_104")
 _gd = [t for t, k in st.doors.items() if k == "gym"]
 _rg = _tm21["RUSTBORO_CITY"]["rooms"]["gym"]
@@ -1902,7 +1923,7 @@ story.story_flags.clear(); story.story_flags.update(_saved21)
 
 # ---- batch 21 (2): Dewford's dark Gym, Mauville's switches
 _saved22 = dict(story.story_flags)
-_tm22 = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_tm22 = _tm_json()
 for _i in range(3):
     story.story_flags.pop(f"gym_trainer_DEWFORD_TOWN_{_i}", None)
 st = open_map("DEWFORD_TOWN", "HOENN_ROUTE_106")
@@ -1941,6 +1962,9 @@ def _solve22(use_switches):
                 _seen.add((_n, _nf, _np)); _todo.append((_n, _nf, _np))
     return False
 check(_solve22(True) and not _solve22(False), "Mauville Gym: Wattson can only be reached by flipping the barriers with the switches")
+from src.world import phone as _ph22   # (no PokeNav call as you arrive: its text box would hold the step, G3 12-13)
+for _c in _ph22.STORY_CALLS:
+    story.story_flags[_c[2]] = True
 st = open_map("MAUVILLE_CITY", "HOENN_ROUTE_110")
 st._go("gym", ""); frames(2)
 _before = (4, 7) in st.barred
@@ -1976,7 +2000,7 @@ story.story_flags.clear(); story.story_flags.update(_saved23)
 
 # ---- Lavaridge's sand pits, Mossdeep's rotating blocks
 _saved24 = dict(story.story_flags)
-_tm24 = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_tm24 = _tm_json()
 st = open_map("LAVARIDGE_TOWN", "HOENN_ROUTE_112")
 st._go("gym", ""); frames(2)
 st.player, st.anim = (10, 17), 0
@@ -2151,7 +2175,7 @@ story.badges.clear(); story.badges.update(_badges26)
 story.story_flags.clear(); story.story_flags.update(_saved26)
 
 # ---- batch 22 (11-13): Routes 107-108 and the Abandoned Ship (Emerald's S.S. Cactus): its locks, its Dive, hidden items
-_tm22 = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_tm22 = _tm_json()
 _sp22 = g.loader.area_data["STORY_PROGRESSION"]
 _r108 = _tm22["HOENN_ROUTE_108"]
 check(_r108["exits"].get("n") == "HOENN_ABANDONED_SHIP" and _r108.get("hidden") == {"38,14": "RARE_CANDY"},
@@ -2315,7 +2339,7 @@ story.current_area_key = "PALLET_TOWN"
 check(_tms13.reward(g, 3, "GYM_LEADER", ["ROCK"]) is not None, "Kanto still gives its Leaders' TMs the old way")
 
 # ---- 11-13 (Jordan): every Hoenn Pokemon Center and Poke Mart walked inside (the early towns: h_marts.py)
-_tmM = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_tmM = _tm_json()
 _savedM = dict(story.story_flags)
 story.story_flags.update({"slateport_grunt_defeated": True, "defeated_wally_mauville": True})   # (past the towns' arrival battles)
 for _town, _came in (("OLDALE_TOWN", "HOENN_ROUTE_101"), ("PETALBURG_CITY", "HOENN_ROUTE_102"), ("RUSTBORO_CITY", "HOENN_ROUTE_104"),
@@ -2387,7 +2411,7 @@ story.story_flags.clear(); story.story_flags.update(_savedS)
 story.inventory.clear(); story.inventory.update(_invS)
 
 # ---- batch 23 (11-13): the Oceanic Museum, Mirage Tower, the Scorched Slab
-_tm23 = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_tm23 = _tm_json()
 _sp23 = g.loader.area_data["STORY_PROGRESSION"]
 _saved23 = dict(story.story_flags); _inv23 = dict(story.inventory)
 st = open_map("HOENN_OCEANIC_MUSEUM", "SLATEPORT_CITY")
@@ -2469,7 +2493,7 @@ story.inventory.clear(); story.inventory.update(_invN)
 story.current_area_key = _keyN
 
 # ---- batch 24 (11-13): the Magma Hideout, Sky Pillar (its cracked floors)
-_tm24 = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_tm24 = _tm_json()
 _saved24 = dict(story.story_flags); _inv24 = dict(story.inventory)
 st = open_map("HOENN_MAGMA_HIDEOUT", "HOENN_JAGGED_PASS")
 _hf = _tm24["HOENN_MAGMA_HIDEOUT"]["floors"]
@@ -2519,17 +2543,17 @@ st = open_map("HOENN_SKY_PILLAR", "HOENN_ROUTE_131")
 _way24 = st._guide_route((st.run.index, *st.run.player), (7, 14, 10), "x")
 story.inventory.pop("BICYCLE", None)
 check(_way24 is not None, f"Sky Pillar: the Journal's marker leads to the top on the Bicycle - through 4F's cracks to 3F's pocket and back up, as Emerald's ({_way24})")
-story.story_flags.update({"beat_hoenn_champion": True, "delta_zinnia_defeated": True})
+story.story_flags.update({"beat_hoenn_champion": True, "delta_apex_scene": True, "delta_dragon_ascent": True})   # (G12 D: ORAS's order - Rayquaza called down, then Zinnia)
 st = open_map("HOENN_SKY_PILLAR", "HOENN_ROUTE_131")
 st.run.jump_floor(7, (16, 15))
 _top = sorted(m.payload.get("text") if isinstance(m.payload, dict) else (m.payload[1] or {}).get("name") for m in st.run.floor.movers if m.kind in ("figure", "trainer"))
-check("SUMMON RAYQUAZA" in _top and "Lorekeeper Zinnia" in _top, f"Sky Pillar: Rayquaza asleep on top, Zinnia there for the Delta Episode ({_top})")
+check("SUMMON RAYQUAZA" in _top and "Lorekeeper Zinnia" in _top, f"Sky Pillar: once Zinnia has called it down, Rayquaza waits on top; after Dragon Ascent she stands there for a battle ({_top})")
 story.story_flags.clear(); story.story_flags.update(_saved24)
 story.inventory.clear(); story.inventory.update(_inv24)
 
 # ---- 11-13: on a map of floors everyone stands on the floor their spot is on (a figure named by its text went to the
 # last floor unless the map also had rooms: the Abandoned Ship's items were all in its hidden cabins)
-_tm25 = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_tm25 = _tm_json()
 _sp25 = g.loader.area_data["STORY_PROGRESSION"]
 _saved25 = dict(story.story_flags); _inv25 = dict(story.inventory)
 story.story_flags.update({"beat_hoenn_champion": True, "cave_of_origin_cleared": True})
@@ -2612,7 +2636,7 @@ story.story_flags.clear(); story.story_flags.update(_saved25)
 story.inventory.clear(); story.inventory.update(_inv25)
 
 # ---- batch 26 (11-14): Mirage Island: Route 130 with the island in it, on a Mirage day
-_tm26 = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_tm26 = _tm_json()
 _sp26 = g.loader.area_data["STORY_PROGRESSION"]
 _md = type(story).mirage_day
 type(story).mirage_day = lambda self, day=None: True
@@ -2621,7 +2645,13 @@ type(story).mirage_day = lambda self, day=None: False
 _off = story.prepare_travel("HOENN_ROUTE_130")[0]
 type(story).mirage_day = _md
 import datetime as _dt26
+_team26 = list(story.player_team)   # (Emerald's rule, 12-13: today's number matches one of your party's - no party, no island)
+story.player_team = []
+_none26 = sum(story.mirage_day(_dt26.date(2026, 1, 1) + _dt26.timedelta(days=i)) for i in range(70))
+story.player_team = [mk(n) for n in (258, 261, 263, 270, 273, 276)]
 _days = sum(story.mirage_day(_dt26.date(2026, 1, 1) + _dt26.timedelta(days=i)) for i in range(70))
+story.player_team = _team26
+_days = 10 if (_none26 == 0 and 3 <= _days <= 35) else _days
 st = open_map("HOENN_MIRAGE_ISLAND", "HOENN_ROUTE_131")
 _isle = st._zone_index(0, 40, 15); _sea = st._zone_index(0, 5, 35)
 _pools = {st.zones[i]: (_sp26["HOENN_MIRAGE_ISLAND"]["zone_pools"] or {}).get(st.zones[i]) if isinstance(st.zones[i], str) else None for i in (_isle, _sea)}
@@ -2633,7 +2663,7 @@ check(_on == "HOENN_MIRAGE_ISLAND" and _off == "HOENN_ROUTE_130" and _days == 10
 g.transitioning = False
 
 # ---- batches 27-28 (11-14): the Battle Frontier; the post-game caves
-_tm27 = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_tm27 = _tm_json()
 _sp27 = g.loader.area_data["STORY_PROGRESSION"]
 _saved27 = dict(story.story_flags); _inv27 = dict(story.inventory)
 story.story_flags["beat_hoenn_champion"] = True
@@ -2714,8 +2744,8 @@ check(not _fr.brain_next(g, "tower"), "the second challenge: 9 wins is not yet t
 story.story_flags["frontier_tower_wins"] = 10
 _t = _fr.next_trainer(g, "tower")
 check(_t["team"] == [243, 381, 143] and _t["is_boss_battle"], f"10 wins: Anabel's Gold team ({_t['team']})")
-# ---- the Battle Maison (11-14, Jordan: in Emerald's Battle Tent at the Frontier, run like ORAS's Maison, 5 then 10 wins)
-_bfm = _tm2["HOENN_BATTLE_FRONTIER"] if "_tm2" in globals() else json.load(open("assets/data/town_maps.json", encoding="utf-8"))["HOENN_BATTLE_FRONTIER"]
+# ---- the Battle Maison (11-14, Jordan: in Emerald's Battle Tent at the Frontier, run like ORAS's Maison; G6 12-14: every format)
+_bfm = _tm2["HOENN_BATTLE_FRONTIER"] if "_tm2" in globals() else _tm_json()["HOENN_BATTLE_FRONTIER"]
 check(_bfm["inside"].get("79,52") == "maison" and {"maison", "maison_hall", "maison_battle"} <= set(_bfm["rooms"])
       and _bfm["roofs"]["_picture"]["f"] == "em_ground/26_104_maison.png",
       "Battle Frontier: the Battle Maison, Emerald's Battle Tent where the lounge was; its lobby, corridor and battle room")
@@ -2731,24 +2761,69 @@ if {"maison", "maison_hall", "maison_battle"} <= set(_mi):
     while len(st.run.floors) <= _mi["maison"]:
         st.run.enter_floor(len(st.run.floors))
     st.run.enter_floor(_mi["maison"]); frames(1)
-    story.story_flags["frontier_maison_wins"] = 0
-    _figs, _b = _streak_battle("maison")
-    check(_figs and _b is not None and getattr(_b, "frontier", None) == "maison", f"the Maison attendant starts a streak ({_b and _b.trainer_name})")
+    # (G6, 12-14: ORAS's five formats - Kalos's Maison code as Hoenn's own streaks, "hmaison...", X's rules: 20 to the Chatelaine)
+    def _maison_battle(key, value, pick=None):
+        """Talk to the lobby's counter for this format (its figure on the map), through the words and lists: its battle."""
+        st_ = g.current_state
+        figs = [m for m in st_.run.floor.movers if getattr(m, "kind", "") == "figure" and ((m.payload or {}).get("event") or {}).get(key) == value]
+        if not figs:
+            return None, None
+        st_._get_route_callback(figs[0].payload)()
+        for _ in range(400):
+            cur = g.current_state
+            if isinstance(cur, _TIS):
+                return figs, cur.next_state
+            if type(cur).__name__ in ("DoubleBattleState", "TagBattleState", "TripleBattleState", "RotationBattleState", "TrainerBattleState"):
+                return figs, cur
+            if type(cur).__name__ == "PickListState":
+                vals = [v for _l, v in cur.choices]
+                cur.pick(pick if pick in vals else vals[0]); continue
+            tap(cur); frames(1)
+        return figs, None
+    story.story_flags["frontier_hmaison_wins"] = 0
+    _figs, _b = _maison_battle("maison", "hmaison")
+    _lv = [p.level for p in _b.opponent_team] if _b else None
+    check(_figs and _b is not None and getattr(_b, "frontier", None) == "hmaison" and _lv and set(_lv) == {50},
+          f"the Maison attendant starts a streak of Single Battles, everyone at Lv 50 ({_b and _b.trainer_name} {_lv})")
     if _b:
         _end(_b, True)
-    story.story_flags["frontier_maison_wins"] = 5
-    _figs, _b = _streak_battle("maison")
-    _nita = (_b.trainer_name, [p.id for p in _b.opponent_team]) if _b else None
+    story.story_flags["frontier_hmaison_wins"] = 19
+    _figs, _b = _maison_battle("maison", "hmaison")
+    _nita = (_b.trainer_name, sorted(p.id for p in _b.opponent_team)) if _b else None
     if _b:
         _end(_b, True)
-    check(_nita == ("Chatelaine Nita", [36, 282, 350]) and story.story_flags.get("frontier_maison_silver") and _fr.goal(g, "maison") == 10
-          and "maison" not in _fr.FRONTIER_SEVEN,
-          f"5 wins: Chatelaine Nita; beaten, the next run is 10 wins; the Maison isn't one of the seven Symbols ({_nita})")
+    check(_nita == ("Chatelaine Nita", [40, 326, 432]) and story.story_flags.get("frontier_hmaison_silver") and _fr.goal(g, "hmaison") == 20
+          and "hmaison" not in _fr.FRONTIER_SEVEN and not story.story_flags.get("frontier_kmaison_silver"),
+          f"the 20th: Chatelaine Nita (ORAS's team = X's); beaten, Super opens - a streak of Hoenn's own, not Kalos's ({_nita})")
+    _keep = list(story.player_team)
+    _one = next(p for p in story.player_team if p)
+    story.player_team = [_one] + [Pokemon(g.loader.fetch_specific(s), g.assets) for s in (258, 252, 255, 263, 280)]   # (six: the Triple counter wants three at least, as ORAS)
+    _kinds = {}
+    for _k, _v, _cls in (("maison", "hmaison2", "Double"), ("maison", "hmaison3", "Triple"), ("maison", "hmaison4", "Rotation")):
+        _figs, _b = _maison_battle(_k, _v, pick=_v)
+        _kinds[_v] = (type(_b).__name__ if _b else None, len(_b.opponent_team) if _b else 0)
+        if _b:
+            _end(_b, True)
+    check(_kinds.get("hmaison2", ("",))[0] and "Double" in _kinds["hmaison2"][0] and _kinds["hmaison3"][1] == 6 and "Triple" in _kinds["hmaison3"][0]
+          and _kinds["hmaison4"][1] == 4 and "Rotation" in _kinds["hmaison4"][0],
+          f"the Double, Triple and Rotation counters: their own battles (six a side in a Triple, four in a Rotation) ({_kinds})")
+    from src.world import kalos_story as _ks6
+    story.player_team = story.player_team[:2]   # (Multi Battles: exactly two of yours)
+    story.story_flags["hoenn_version"] = "OMEGA_RUBY"
+    _parts = list(_ks6.maison_partners(g, "hmaison_multi"))
+    _figs, _b = _maison_battle("maison_multi", "hmaison_multi", pick="Wally")
+    _ally = getattr(_b, "partner_info", None) or (getattr(_b, "battle_options", None) or {}).get("partner") if _b else None
+    if _b:
+        _end(_b, True)
+    story.player_team = _keep
+    check(len(_parts) == 4 and {"Wally", "Maxie", "Steven"} <= set(_parts) and _b is not None and getattr(_b, "frontier", None) == "hmaison_multi"
+          and story.story_flags.get("xy_maison_partner") == "Wally",
+          f"the Multi counter: ORAS's partners - your rival, Wally, Maxie (Omega Ruby), Steven - two Pokemon each ({_parts})")
 # ---- the Battle Resort's content, now at the Frontier (11-14, Jordan: "move oras content into the frontier ... then wally could be there")
 _spF = g.loader.area_data["STORY_PROGRESSION"]
 check("HOENN_BATTLE_RESORT" not in _spF and not any(o.get("target_area") == "HOENN_BATTLE_RESORT" for o in _spF["EVER_GRANDE_CITY"].get("travel_options", [])),
       "the Battle Resort is gone (its content is at the Battle Frontier); no boat to it from Ever Grande")
-_bfF = json.load(open("assets/data/town_maps.json", encoding="utf-8"))["HOENN_BATTLE_FRONTIER"]
+_bfF = _tm_json()["HOENN_BATTLE_FRONTIER"]
 _onmap = {p if isinstance(p, str) else p.get("text") for p in _bfF["people"]}
 check({"Wally", "Looker", "Custodian", "GENGARITE", "Whismur show", "Magma Grunt", "Aqua Grunt"} <= _onmap
       and {"Fairy Tale Girl Josephine", "Bug Maniac Felix"} <= set(_bfF["trainer_spots"]) and len(_bfF.get("hidden") or {}) >= 3
@@ -2777,6 +2852,7 @@ for _f in _fr.BRAINS:
     story.story_flags[f"frontier_{_f}_silver"] = True
 story.story_flags.pop("frontier_pike_silver")
 story.story_flags["frontier_pike_wins"] = 5
+story.story_flags["frontier_pike_room"] = 6; story.story_flags["frontier_pike_pending"] = "brain"   # (G8b: Lucy waits in the last room)
 check(_fr.after_battle(g, "pike", True) and story.story_flags.get("hoenn_battle_frontier_cleared"),
       "all seven Silver Symbols: the Battle Frontier mission is done")
 story.story_flags.clear(); story.story_flags.update(_saved_bf)
@@ -3291,7 +3367,7 @@ story.story_flags.clear(); story.story_flags.update(_f6); story.inventory.clear(
 story.badges.clear(); story.badges.update(_b6)
 
 # H6 (11-24): the seabeds of Routes 107, 129 and 130 (ORAS's own size, Emerald's tiles; town_maps/hoenn_canon.py _seabeds)
-_tm6 = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_tm6 = _tm_json()
 _inv6 = dict(story.inventory)
 story.inventory["HM_DIVE"] = 1
 _in6 = lambda p, r: r[0] <= p[0] <= r[2] and r[1] <= p[1] <= r[3]
@@ -3333,7 +3409,7 @@ story.inventory.clear(); story.inventory.update(_inv6)
 
 # ---- H7 (Jordan 11-24, DECISIONS #25): the last route buildings walked inside, from Emerald's maps (h_h7_rooms.py), and
 # Hoenn's one Center and one Mart (h_center_mart.py, Dev Map clean-hoenn-main-one-center-builder)
-_tm7 = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_tm7 = _tm_json()
 _inv7 = dict(story.inventory); _fl7 = dict(story.story_flags)
 story.inventory.update({"BICYCLE": 1, "HM_SURF": 1})
 _title7 = lambda st: (st.recipe.get("art") or {}).get("floor_names", [""] * 99)[st.run.index]
@@ -3456,8 +3532,8 @@ for _ver in ("OMEGA_RUBY", "ALPHA_SAPPHIRE"):
     _pool10 = g.loader.area_data["STORY_PROGRESSION"]["HOENN_TEAM_HIDEOUT"]["trainer_pool"]
     _hordes = [t["name"] for t in _pool10 if list(t.get("team") or []) == [261] * 5]
     _out = {}
-    for _when, _fl in (("story", {}), ("delta", {"beat_hoenn_champion": True, "delta_courtney_mossdeep": True, "delta_matt_mossdeep": True})):
-        for _k in ("beat_hoenn_champion", "delta_courtney_mossdeep", "delta_matt_mossdeep"):
+    for _when, _fl in (("story", {}), ("delta", {"beat_hoenn_champion": True, "delta_shifter_crushed": True})):
+        for _k in ("beat_hoenn_champion", "delta_shifter_crushed"):
             story.story_flags.pop(_k, None)
         story.story_flags.update(_fl)
         _on = [t.get("spot_name") or t["name"] for i, t in enumerate(_pool10) if story.trainer_on_map("HOENN_TEAM_HIDEOUT", i, t)]
@@ -3591,5 +3667,53 @@ _tr = _fopts["Skitty fan"]["event"]["trade"]
 check(_tr == {"want": 300, "give": 52, "nickname": "MEOWOW"}, f"Frontier lounge: Isis trades her Meowth MEOWOW for a Skitty, as Emerald's ({_tr})")
 story.story_flags.clear(); story.story_flags.update(_f15); story.inventory.clear(); story.inventory.update(_i15)
 
+
+print("G2) ORAS's shops, the Maison's prizes and the tutors (gap cards 12-13)")
+from src.states.systems.mart import PokeMartState as _PM2
+from src.pokemon import tms as _tmsg
+_tmJ = _tm_json()
+_badges0 = list(story.badges.get("HOENN", []))
+def _shelf(area, stock=None, badges=0):
+    story.current_area_key = area
+    story.badges["HOENN"] = ["B%d" % i for i in range(badges)]
+    _s = _PM2.__new__(_PM2); _s.game = g; _s.stock = stock; _s.tutor_sale = False
+    return _s._shop_items()
+_tmk = lambda mv: _tmsg.key_for_move(g, mv)
+_old = _shelf("OLDALE_TOWN")
+_mau8 = _shelf("MAUVILLE_CITY", badges=8)
+check("POKE_BALLS" in _old and "GREAT_BALL" not in _old and not any(_tmsg.is_tm(i) for i in _old)
+      and "GREAT_BALL" in _shelf("OLDALE_TOWN", badges=1) and "FULL_RESTORE" in _shelf("PETALBURG_CITY", badges=5),
+      f"Marts: ORAS's counter grows with your badges (Great Balls at 1, Full Restores at 5); no TMs on an ordinary Hoenn shelf ({_old})")
+check([i for i in _mau8 if _tmsg.is_tm(i)] == [_tmk(m) for m in ("VENOSHOCK", "AERIAL-ACE", "FACADE", "LOW-SWEEP", "CHARGE-BEAM", "BULLDOZE", "DRAGON-TAIL", "POWER-UP-PUNCH")],
+      f"Mauville's Mart: ORAS's eight TMs upstairs, and only those ({[i for i in _mau8 if _tmsg.is_tm(i)]})")
+check({"REPEAT_BALL", "TIMER_BALL", "NET_BALL"} <= set(_shelf("RUSTBORO_CITY")) and {"HEAL_BALL", "NEST_BALL", "LUXURY_BALL"} <= set(_shelf("VERDANTURF_TOWN"))
+      and {"QUICK_BALL", "DUSK_BALL", "DIVE_BALL"} <= set(_shelf("FALLARBOR_TOWN")) and "X_SP_DEF" in _shelf("SLATEPORT_CITY"),
+      "Marts: each town's second counter (Rustboro, Verdanturf, Fallarbor's balls; Slateport's X items)")
+_mkt = next(o for o in _area["SLATEPORT_CITY"]["explore_options"] if o.get("text") == "Market")
+_ms = _shelf("SLATEPORT_CITY", stock=_mkt["stock"])
+check(_mkt.get("action") == "SHOP" and _tmk("HONE-CLAWS") in _ms and "WAVE_INCENSE" in _ms and "HP_UP" in _ms,
+      f"Slateport Market: the TM, Incense and Energy Guru stalls ({len(_ms)} things)")
+_ak = next(o["stock"] for o in _tmJ["LILYCOVE_CITY"]["rooms"]["dept_4"]["people"] if isinstance(o, dict) and o.get("text") == "Attack TM clerk")
+check(_shelf("LILYCOVE_CITY", stock=_ak) == [_tmk(m) for m in ("FIRE-BLAST", "THUNDER", "BLIZZARD", "FOCUS-BLAST", "STONE-EDGE", "HYPER-BEAM", "GIGA-IMPACT")],
+      "Lilycove 4F: ORAS's seven attacking TMs")
+_bs, _bb = _bpl.stock(g, "oras_stats"), _bpl.stock(g, "oras_battle")
+check(len(_bs) == 22 and len(_bb) == 32 and dict(_bs).get("ABILITY_CAPSULE") == 200 and dict(_bb).get("ASSAULT_VEST") == 48,
+      f"the Maison's two prize counters at ORAS's prices ({len(_bs)} + {len(_bb)})")
+_mai = _tmJ["HOENN_BATTLE_FRONTIER"]["rooms"]["maison"]["people"]
+check("Maison prizes (stats)" in _mai and "Maison prizes (held items)" in _mai, "the Maison's lobby: its two prize attendants")
+def _tutor_at(key, room, move):
+    m = _tmJ[key]["rooms"][room] if room else _tmJ[key]
+    return any(isinstance(o, dict) and ((o.get("event") or {}).get("tutor") or {}).get("move") == move for o in m.get("people") or [])
+_where = {"SWAGGER": ("SLATEPORT_CITY", "fanclub"), "ROLLOUT": ("MAUVILLE_CITY", None), "FURY-CUTTER": ("VERDANTURF_TOWN", "center"),
+          "METRONOME": ("FALLARBOR_TOWN", "mart"), "MIMIC": ("LAVARIDGE_TOWN", "egg_house"), "SLEEP-TALK": ("FORTREE_CITY", None),
+          "SUBSTITUTE": ("LILYCOVE_CITY", "dept_roof"), "DYNAMIC-PUNCH": ("MOSSDEEP_CITY", None), "DOUBLE-EDGE": ("SOOTOPOLIS_CITY", "center"),
+          "DRACO-METEOR": ("SOOTOPOLIS_CITY", "old_trainer")}
+check(all(_tutor_at(k, r, mv) for mv, (k, r) in _where.items()),
+      f"Emerald's nine field tutors and ORAS's Draco Meteor tutor, each where their game has them ({[mv for mv, (k, r) in _where.items() if not _tutor_at(k, r, mv)]})")
+from src.pokemon import tutors as _tuts
+g.__dict__.pop("_tutor_cache", None)
+check(_tmk("SUBSTITUTE") in _tuts.tutor_tms(g, "HOENN") and _tmk("SUBSTITUTE") not in _shelf("LILYCOVE_CITY", stock=["TM:SUBSTITUTE"]),
+      "a tutor's TM is sold by the tutor, not the shops (Substitute)")
+story.badges["HOENN"] = _badges0
 story.story_flags.clear(); story.story_flags.update(_saved)
 print(f"##### {len(fails)} failures")

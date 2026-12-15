@@ -23,6 +23,34 @@ import pygame
 
 from src.config import VOLUME, music_volume
 
+
+# ---- pausing the music without freezing the game (12-12; seen once in 25 runs of kalos_played)
+# pygame's music.pause() and music.unpause() wait for the sound lock while still holding Python's own (every other call
+# the game makes lets Python go first: pygame-ce 2.5.8, pygame 2.6.1 and 2.1.3 alike). A sound effect ending at that moment
+# has the sound lock and waits for Python: both wait for ever. So the effects are held still first (mixer.pause() takes no
+# lock), then a call that waits for the sound lock with Python let go (music.get_busy()) sees out any mix under way; from
+# there no effect can end, and the music is safe to pause. The effects go on at once, a few thousandths of a second later.
+# Nothing else in the game may call pygame.mixer.music.pause / unpause (dev/checks/music_pause_body.py looks).
+def _held_still(call, keep):
+    pygame.mixer.pause()
+    try:
+        pygame.mixer.music.get_busy()
+        call()
+    finally:
+        for i in range(pygame.mixer.get_num_channels()):
+            if i not in keep:
+                pygame.mixer.Channel(i).unpause()
+
+
+def pause_music(keep=()):
+    """Pause the music where it is; the channels in keep (numbers) are left paused with it."""
+    _held_still(pygame.mixer.music.pause, keep)
+
+
+def unpause_music(keep=()):
+    """The music on from where it paused, every channel with it but those in keep."""
+    _held_still(pygame.mixer.music.unpause, keep)
+
 # kind -> file-name keywords, best first
 KINDS = {
     "town": ("town",),
@@ -145,6 +173,7 @@ class MusicManager:
         self.pending = None   # what to play once the victory jingle ends
         self.hof_until = 0    # (after a Champion win the Hall of Fame theme holds off the area music till then)
         self.layers = []      # [(channel, sound, flag)]: a track's extra parts playing in step with it (layered())
+        self.layer_ids = []   # (their channels' numbers)
 
     def tracks(self, kind, region=None):
         files = getattr(self.game.assets, "sound_map", {})
@@ -215,11 +244,11 @@ class MusicManager:
         except Exception:
             pick = None
         if not pick:
-            try:
-                tod = {"night": "NIGHT", "eve": "EVE"}.get(self.game.assets.time_of_day(), "DAY")
+            try:   # (the game's clock, src/world/game_clock.py: a region's MORNING / LATE_NIGHT / EVENING keys first)
+                from src.world import game_clock
+                pick = game_clock.music_pick(name, self.game.assets.time_of_day())
             except Exception:
-                tod = "DAY"
-            pick = name.get(tod) or (name.get("DAY") if tod == "EVE" else None)
+                pick = name.get("DAY")
         return pick or next(iter(name.values()), None)
 
     def kanto_track(self, kind, region):
@@ -415,6 +444,7 @@ class MusicManager:
                 ch = pygame.mixer.Channel(ch_id)
                 ch.play(snd, loops=-1)
                 self.layers.append((ch, snd, part.get("flag")))
+                self.layer_ids.append(ch_id)
             except Exception as e:
                 print(f"Music: couldn't play the part {f}: {e}")
         self._layers_volume()
@@ -427,7 +457,7 @@ class MusicManager:
     def _layers_stop(self):
         for ch, _snd, _flag in self.layers:
             ch.stop()
-        self.layers = []
+        self.layers, self.layer_ids = [], []
 
     # ---- jingles
     def cue(self, text):
@@ -450,11 +480,27 @@ class MusicManager:
             return
         if self.jingle_channel and self.jingle_channel.get_busy():
             self.jingle_channel.stop()
-        pygame.mixer.music.pause()
-        for ch, _snd, _flag in self.layers:
-            ch.pause()
+        pause_music(keep=self.layer_ids)
         sound.set_volume(music_volume())
         self.jingle_channel = sound.play()
+        if self.jingle_channel is None:   # (every channel busy: no fanfare, so nothing to wait for)
+            unpause_music()
+
+    def go_away(self):
+        """The game left for another app (Android): every sound held where it is."""
+        if pygame.mixer.get_init():
+            pause_music(keep=range(pygame.mixer.get_num_channels()))
+
+    def come_back(self):
+        """Back in the game: all of it on again - but in the middle of a fanfare the music still waits for its end."""
+        if not pygame.mixer.get_init():
+            return
+        if self.jingle_channel is not None and self.jingle_channel.get_busy():
+            for i in range(pygame.mixer.get_num_channels()):
+                if i not in self.layer_ids:
+                    pygame.mixer.Channel(i).unpause()
+        else:
+            unpause_music()
 
     HOF_HOLD_MS = 45000
 
@@ -471,9 +517,7 @@ class MusicManager:
             self.play(kind)
         if self.jingle_channel is not None and not self.jingle_channel.get_busy():
             self.jingle_channel = None
-            pygame.mixer.music.unpause()
-            for ch, _snd, _flag in self.layers:
-                ch.unpause()
+            unpause_music()   # (its layers with it)
         self._place_tick = getattr(self, "_place_tick", 0) + 1
         if self.layers and self._place_tick % 10 == 0:
             self._layers_volume()   # (a musician met: their part comes in)

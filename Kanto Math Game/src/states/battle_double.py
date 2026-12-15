@@ -34,6 +34,7 @@ import pygame
 
 from src.states.battle import TrainerBattleState
 from src.states.battle_doubles import FOE_SPREAD
+from src.world import paldea_bosses
 from src.pokemon import moves as movelib
 from src.pokemon import pp as pplib
 from src.pokemon import affection
@@ -437,6 +438,10 @@ class DoubleBattleState(TrainerBattleState):
 
     def _pick_target(self, mon):
         self._clear_target_buttons()
+        if self.__dict__.pop("_snag_choosing", False):   # (which Shadow Pokemon to snag: battle_shadow.throw_from_bag)
+            self.phase = "MENU"
+            self.throw_from_bag(target=mon)
+            return
         self._pending_target = mon
         self.phase = "MENU"
         self.start_math_phase()
@@ -444,6 +449,9 @@ class DoubleBattleState(TrainerBattleState):
     def _target_back(self):
         self._clear_target_buttons()
         self.phase = "MENU"
+        if self.__dict__.pop("_snag_choosing", False):   # (no snag after all: back to the menu, the ball kept)
+            self.return_to_menu()
+            return
         self.open_move_menu()
 
     def resolve_turn(self, player_was_correct):
@@ -611,7 +619,7 @@ class DoubleBattleState(TrainerBattleState):
             pre = pre + more
         if stopped:
             return self._say(pre + self._collect_faints())
-        picked = plan.get("move")
+        picked = self.chosen_move if mine else plan.get("move")   # (Orre G6: Hyper Mode may have picked another of its moves)
         if side == "opponent" and picked and picked != movelib.STRUGGLE and pplib.left(self.game, mon, picked) <= 0:
             picked = None
         name, pp_lines = self._move_for_turn(mon, picked or self._ai_choose(mon, chosen))
@@ -638,7 +646,12 @@ class DoubleBattleState(TrainerBattleState):
             self._acts_second = id(t) if act is not None and act in self.turn_actions else None
             self._answer_used = None
             hp = self._hp(t)
-            dmg, lines, _ = self._use_move(mon, t, name, label, self._label(t), self._max_hp(t), hp)
+            if self.__dict__.get("boss_rules") and paldea_bosses.blocks(self, mon, t, d):   # (Terapagos's shield: F8 12-12)
+                dmg, lines = 0, [f"{label} used {name.replace('-', ' ')}!", "The shield kept it out!"]
+            else:
+                dmg, lines, _ = self._use_move(mon, t, name, label, self._label(t), self._max_hp(t), hp)
+            if dmg and self.__dict__.get("boss_rules"):
+                dmg = paldea_bosses.hit(self, mon, t, getattr(self, "_mv_last_d", None) or d, dmg, lines)
             if not first:   # (one "X used Y!" for a move that hits two)
                 i = self._used_line(lines)
                 lines = lines[i + 1:] if i is not None else lines
@@ -775,13 +788,16 @@ class DoubleBattleState(TrainerBattleState):
     # ================================================================== faints and the end of the turn
     def _collect_faints(self):
         """Every Pokemon out that has just hit 0 HP: its line (and the XP for a foe); it sinks after the text."""
-        lines = []
+        lines = paldea_bosses.settle(self) if self.__dict__.get("boss_rules") else []   # (a shield broken, the next phase: F8 12-12)
+        cheers = []
         for side in ("opponent", "player"):
             for mon in self._slots(side):
                 if mon is None or mon.current_hp > 0 or id(mon) in self._d_down:
                     continue
                 self._d_down.add(id(mon))
                 self._d_faint_queue.append(mon)
+                if self.battle_options.get("first_ko"):   # (Luana's rule: the first side to lose one loses - Orange 12-13)
+                    self.__dict__.setdefault("_first_ko", set()).add(side)
                 self._mv()["fainted_turn"][side] = self.turn_count
                 lines.append(f"{self._label(mon)} fainted!")
                 act = self._act_of.get(id(mon))
@@ -795,10 +811,23 @@ class DoubleBattleState(TrainerBattleState):
                         self._xp_participants = list(mine)
                         lines += self._award_battle_xp()
                         self._focus(*keep)
+                if self.battle_options.get("crowd") and any(m is not None and m.current_hp > 0 for m in self._slots(side)):
+                    cheers.append("player" if side == "opponent" else "foe")   # (a knockout: the crowd's behind whoever scored it - Ryme's)
+        for who in dict.fromkeys(cheers):
+            lines += self.crowd_cheer(who)
         return lines
 
     def _end_check(self):
-        """Out of Pokemon on either side: the battle's over (True)."""
+        """Out of Pokemon on either side: the battle's over (True). Luana's "first_ko": one knockout ends it (both
+        sides at once: yours counts first)."""
+        ko = self.__dict__.get("_first_ko")
+        if ko:
+            if "player" in ko:
+                self.trigger_outro(win=False)
+            else:
+                self.show_trainer, self.trainer_slide_offset = True, 0
+                self.trigger_outro(win=True)
+            return True
         if not any(p is not None and p.current_hp > 0 for p in self.game.story_manager.player_team):
             self.trigger_outro(win=False)
             return True
@@ -839,6 +868,7 @@ class DoubleBattleState(TrainerBattleState):
         lines = self._weather_end_of_turn() + self.effects_end_of_turn()
         lines += [ln for ln in extra if ln not in lines]
         lines += self.dynamax_end_of_turn()   # (three turns up: back to normal; G-Max fire and vines)
+        lines += __import__("src.states.battle_hp_forms", fromlist=["end_of_turn"]).end_of_turn(self, self.battlers("opponent"))   # (a form change at set HP points, 12-14)
         for m in self.battlers("player") + self.battlers("opponent"):
             self.vol(m).pop("helping_hand", None)
             self.vol(m).pop("center_of_attention", None)
@@ -1048,6 +1078,8 @@ class DoubleBattleState(TrainerBattleState):
 
     def _draw_box(self, screen, mon, side, k, dx=0):
         r = self.renderer
+        if side == "opponent" and k == 0 and getattr(r, "boss", None) is not None:   # (a Paldea boss's wide bar: F8 12-12)
+            return r.draw_foe_box(screen, mon, mon.current_hp, mon.get_max_hp(), dx)
         box = self._box_rect(side, k, dx)
         mine = side == "player"
         r._box(screen, box, "left" if mine else "right")
@@ -1125,7 +1157,8 @@ class DoubleBattleState(TrainerBattleState):
 def battle_options(t_info):
     """A trainer's battle options from its data: "battle_options": {...}, or "double" / "no_switch" on the trainer."""
     opts = dict((t_info or {}).get("battle_options") or {})
-    for key in ("double", "triple", "rotation", "no_switch", "music"):   # ("music": the battle's own track, e.g. "orre/willie_battle")
+    for key in ("double", "triple", "rotation", "no_switch", "no_bag", "music", "no_xp", "no_prize"):   # ("music": the battle's own track, e.g. "orre/willie_battle";
+    #  "no_xp" / "no_prize": no Exp., no prize money - Emerald's Trainer Hill, on the trainer so two can still battle you together)
         if (t_info or {}).get(key):
             opts.setdefault(key, t_info[key])
     from src.ui import theme   # (a walking partner with you: a pair battles you both, and they heal you after; walk_partners.py)

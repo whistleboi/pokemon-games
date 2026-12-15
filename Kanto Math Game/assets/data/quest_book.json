@@ -1,5 +1,5 @@
 {
-  "_about": "The Quest Book's story (src/world/quest_book.py; kanto_handoff/QUEST_BOOK_DESIGN.md): per region, arcs of chapters over the Journal's missions. A chapter: mission (its id), title, say (its page), optional steps (part of a mission: those way-points), done / when (the chapter's own conditions).",
+  "_about": "The Quest Book's story (src/world/quest_book.py; kanto_handoff/QUEST_BOOK_DESIGN.md): per region, arcs of chapters over the Journal's missions. A chapter: mission (its id), title, say (its page), optional steps (part of a mission: those way-points), done / when (the chapter's own conditions). An arc: \"own\" (played beside others, its chapters count by themselves: Paldea's three paths), \"side\" (the same, its missions SIDE pages).",
   "KANTO": [
     {"title": "A World of Pokemon", "chapters": [
       {"mission": "m0a", "title": "The First Step", "say": "The tall grass north of Pallet Town is calling. Something tells you today won't be an ordinary day..."},
@@ -208,7 +208,8 @@
       {"mission": "orange_m14b", "title": "Four Badges", "say": "All four Orange Crew badges. The Orange League waits on Pummelo Island, far to the south-west."},
       {"mission": "orange_m15a", "steps": [0], "title": "One More Rival", "say": "Pummelo Island at last. But someone has been waiting on the path, and they're not here to cheer you on."},
       {"mission": "orange_m15a", "steps": [1], "title": "The Palace of Victory", "say": "At the top of the island stands the Palace of Victory. The Champion of the Orange League is inside."},
-      {"mission": "orange_m15a", "steps": [2], "title": "Drake of Pummelo Stadium", "say": "Six Pokemon. No time limit. The Champion has never lost a full battle in his stadium."}
+      {"mission": "orange_m15a", "steps": [2], "title": "The Orange League Cup", "say": "Before anyone faces Drake, they win the Orange League. Three battles in a row at Pummelo Stadium, and one loss ends the run."},
+      {"mission": "orange_m15a", "steps": [3], "title": "Drake of Pummelo Stadium", "say": "Six Pokemon. No time limit. The Champion has never lost a full battle in his stadium."}
     ]},
     {"title": "The Legend of Shamouti", "chapters": [
       {"mission": "orange_m16a", "title": "The Legend Festival", "say": "Shamouti Island is having a festival, and everyone's talking about an old legend. Something about a Chosen One."},
@@ -299,21 +300,23 @@
       {"mission": "sinnoh_m4", "title": "Into Eterna Forest", "say": "Eterna Forest is dark and easy to get lost in. Someone in there is hoping you'll walk with her."},
       {"mission": "sinnoh_m4b", "title": "The Grass Leader", "say": "Eterna's Gym is a garden, and its Leader hides among the trees. She loves Grass Pokemon more than anything."}
     ]},
-    {"title": "The Cobble Badge", "chapters": [
+    {"title": "The Relic Badge", "chapters": [
       {"mission": "sinnoh_m4c", "title": "The Galactic Building", "say": "A woman in black stands by the statue in Eterna. North of the city, a tall building gleams. Its doors are guarded."},
       {"mission": "sinnoh_m5", "title": "Cycling Road", "say": "A bike, a long road downhill, and a tunnel through the mountain at the heart of Sinnoh."},
-      {"mission": "sinnoh_m5b", "title": "The Leader Who Isn't Home", "say": "Hearthome's Gym Leader is busy with other things. The road east leads on, past ruins and fog."},
-      {"mission": "sinnoh_m5c", "title": "Fists of Veilstone", "say": "Veilstone City is carved out of the rock. Its Gym Leader trains barefoot, and she isn't sure she's strong enough."}
+      {"mission": "sinnoh_m5b", "title": "Ghosts of Hearthome", "say": "Hearthome's Gym Leader loves the stage as much as her Ghost Pokemon. Her Gym is dark, and the lights only come on for the right answers."}
+    ]},
+    {"title": "The Cobble Badge", "chapters": [
+      {"mission": "sinnoh_m5c", "title": "East Past the Ruins", "say": "The road east leads on, past ruins and fog, to a city carved out of the rock."},
+      {"mission": "sinnoh_m5d", "title": "Fists of Veilstone", "say": "Veilstone's Gym Leader trains barefoot, and she isn't sure she's strong enough."}
     ]},
     {"title": "The Fen Badge", "chapters": [
       {"mission": "sinnoh_m6", "title": "The Galactic Warehouse", "say": "Team Galactic's grunts are carrying boxes in and out of a warehouse in Veilstone. One of them looks very nervous."},
       {"mission": "sinnoh_m6b", "title": "South to the Marsh", "say": "Route 214 winds south past a quiet lake toward a marshy city by the sea."},
       {"mission": "sinnoh_m6c", "title": "The Mask of Pastoria", "say": "Pastoria's Gym Leader is a wrestler who loves the water. His Gym is full of moving pools."}
     ]},
-    {"title": "The Relic Badge", "chapters": [
-      {"mission": "sinnoh_m7", "title": "The Old Charm", "say": "Cynthia's grandmother lives in Celestic Town, beyond the fog. The Charm in your Bag is very old. Someone else wants it."},
-      {"mission": "sinnoh_m8", "steps": [0], "title": "The Elder's Gift", "say": "The Old Charm is home in Celestic's shrine. The town's Elder hasn't finished with you yet: she has something for a Trainer who can cross water."},
-      {"mission": "sinnoh_m8", "title": "Ghosts of Hearthome", "say": "Hearthome's Gym Leader is finally home. Her Gym is dark, and the lights only come on for the right answers."}
+    {"title": "The Old Charm", "chapters": [
+      {"mission": "sinnoh_m7", "steps": [0, 1, 2, 3, 4, 5], "title": "The Old Charm", "say": "Cynthia's grandmother lives in Celestic Town, beyond the fog. The Charm in your Bag is very old. Someone else wants it."},
+      {"mission": "sinnoh_m7", "steps": [6], "title": "The Elder's Gift", "say": "The Old Charm is home in Celestic's shrine. The town's Elder hasn't finished with you yet: she has something for a Trainer who can cross water."}
     ]},
     {"title": "The Mine Badge", "chapters": [
       {"mission": "sinnoh_m9", "title": "Across the Water", "say": "West of Jubilife, past the sea, is a port city with a drawbridge and a library older than anyone can remember."},
@@ -960,7 +963,7 @@
       {"mission": "paldea_m7", "title": "First Day at the Academy", "say": "The Director, homeroom, the Staff Room, Arven in the cafeteria, a mystery caller, and a call from the Professor."},
       {"mission": "paldea_m8", "title": "The Treasure Hunt", "say": "The Treasure Hunt begins: Nemona's Gyms, Arven's Titans, and Team Star's five bases."}
     ]},
-    {"title": "Victory Road", "chapters": [
+    {"title": "Victory Road", "own": true, "chapters": [
       {"mission": "paldea_m10", "title": "Cortondo Gym", "say": "Cortondo's Gym Test, a giant olive to roll, and Katy's Bug-type team."},
       {"mission": "paldea_m11", "title": "Artazon Gym", "say": "Ten Sunflora hidden round Artazon, and Brassius's Grass-type team on the windmill court."},
       {"mission": "paldea_m14", "title": "Levincia Gym", "say": "Levincia's live-streamed Gym Test, three hunts for Mr. Walksabout, and Iono's Electric-type team."},
@@ -972,7 +975,7 @@
       {"mission": "paldea_m27", "title": "The Pokemon League", "say": "Rika's interview, the Elite Four in the hall, and Geeta on the roof."},
       {"mission": "paldea_m28", "title": "Nemona", "say": "Nemona, at last, in the plaza by the Pokemon Center."}
     ]},
-    {"title": "Path of Legends", "chapters": [
+    {"title": "Path of Legends", "own": true, "chapters": [
       {"mission": "paldea_m9", "title": "The Stony Cliff Titan", "say": "A Titan on the stony cliffs, a hideout, and the first Herba Mystica."},
       {"mission": "paldea_m12", "title": "The Open Sky Titan", "say": "A Titan in the open sky, two rounds below its nest, and a second Herba Mystica."},
       {"mission": "paldea_m15", "title": "The Lurking Steel Titan", "say": "A steel Titan hiding in the eastern wastes, its den, and a third Herba Mystica."},
@@ -980,7 +983,7 @@
       {"mission": "paldea_m26", "title": "The False Dragon Titan", "say": "A Titan by the lake that isn't what it seems, and the last Herba Mystica."},
       {"mission": "paldea_m29", "title": "The Lighthouse", "say": "Back to the lighthouse where it started, and Arven's partner."}
     ]},
-    {"title": "Starfall Street", "chapters": [
+    {"title": "Starfall Street", "own": true, "chapters": [
       {"mission": "paldea_m13", "title": "The Dark Crew's Base", "say": "Team Star's Dark Crew, a Star Barrage at the gate, and Giacomo on his Starmobile."},
       {"mission": "paldea_m16", "title": "The Fire Crew's Base", "say": "Team Star's Fire Crew, another Star Barrage, and Mela on her Starmobile."},
       {"mission": "paldea_m19", "title": "The Poison Crew's Base", "say": "Youssef at the gate, Team Star's Poison Crew, and Atticus on his Starmobile."},
@@ -996,6 +999,24 @@
     {"title": "The Academy Ace Tournament", "chapters": [
       {"mission": "paldea_m34", "title": "Gym Inspections", "say": "Eight Gym Leaders on their own courts, all over again, and Nemona with news on the front steps."},
       {"mission": "paldea_m35", "title": "The Academy Ace Tournament", "say": "Four of Paldea's best, back to back, for the title of Academy Ace."}
+    ]},
+    {"title": "The Teal Mask", "side": true, "chapters": [
+      {"mission": "kitakami_m1", "title": "A School Trip", "say": "A bus to the far north, a village under the mountain, and a brother and sister who don't agree about visitors."},
+      {"mission": "kitakami_m2", "title": "The Mask Festival", "say": "Masks, candy apples and an old tale about an ogre. Somebody small is watching from the steps."},
+      {"mission": "kitakami_m3", "title": "The Loyal Three", "say": "The last signpost, a cracked mask, and Kieran, who has found out what you kept from him. Three heroes wake up, and they aren't heroes."},
+      {"mission": "kitakami_m4", "title": "Ogerpon", "say": "Three thieves, three masks, and a whole village with an apology to make. Then Kieran asks for one more battle."}
+    ]},
+    {"title": "The Indigo Disk", "side": true, "chapters": [
+      {"mission": "indigo_m0", "title": "Blueberry Academy", "say": "An academy under the sea, four biomes under one dome, and a League Club whose new Champion doesn't smile any more.", "steps": [0, 1, 2, 3, 4, 5]},
+      {"mission": "indigo_m0", "title": "The Elite Trials", "say": "Crispin, Amarys, Lacey and Drayton, each with a trial before the battle.", "steps": [6, 7, 8, 9]},
+      {"mission": "indigo_m0", "title": "The BB League Champion", "say": "Kieran waits in the Entrance Hall. He's been training for this since Kitakami.", "steps": [10]},
+      {"mission": "indigo_m1", "title": "The Hidden Treasure", "say": "Briar's expedition, a disk from Geeta, and a second lift under the Zero Lab that nobody has ridden in years."},
+      {"mission": "indigo_m2", "title": "Terapagos", "say": "The crystal chamber, and something asleep at the bottom of it. Kieran won't wait for anyone."}
+    ]},
+    {"title": "Mochi Mayhem", "side": true, "chapters": [
+      {"mission": "indigo_m3", "title": "A Berry with No Name", "say": "A parcel nobody signed, a call from Arven, and the whole crew off to Kitakami.", "steps": [0, 1, 2, 3]},
+      {"mission": "indigo_m3", "title": "Something in the Mochi", "say": "Purple eyes all over Mossui, and only one word on anyone's lips. Keep Kieran close.", "steps": [4, 5, 6, 7, 8]},
+      {"mission": "indigo_m3", "title": "Loyalty Plaza", "say": "Nemona's at the shrine, and she isn't herself. Behind her, the one who sent the berry.", "steps": [9, 10, 11]}
     ]}
   ]
 }

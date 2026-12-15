@@ -73,6 +73,9 @@
   "VIOLET_CITY": "c_kikyou",
   "WHIRL_ISLANDS": "d_chikatsuuro"
  },
+ "eyes": {
+  "KIMONO_GIRL": "eye_maiko"
+ },
  "kinds": {
   "center": "pokesen",
   "enc_female": "eye_j_shoujo",
@@ -85,10 +88,18 @@
   "gym_lobby": "gym",
   "hall_of_fame": "e_dendouiri",
   "lab": "utsugi_rabo",
+  "rival": "vs_rival",
   "trainer": "vs_trainer",
   "victory": "win2",
   "villain": "vs_rocket",
   "wild": "vs_norapoke"
+ },
+ "legends": {
+  "243": "vs_raikou",
+  "244": "vs_entei",
+  "245": "vs_suicune",
+  "249": "vs_lugia",
+  "250": "vs_houou"
  },
  "rooms": {
   "AZALEA_TOWN:center": "pokesen",
@@ -154,5 +165,8 @@
   "VIOLET_CITY:center_2": "pokesen",
   "VIOLET_CITY:gym": "gym",
   "VIOLET_CITY:mart": "fs"
+ },
+ "trainer_classes": {
+  "ELITE_FOUR": "vs_gymreader"
  }
 }

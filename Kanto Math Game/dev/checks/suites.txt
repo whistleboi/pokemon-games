@@ -24,6 +24,7 @@ exp_mode               main     battle
 faces                  main     world
 flyrule                main     world,quick
 followers              main     world
+cosplay_pics           main     world
 gym_tms                main     items
 hordes                 main     battle
 items                  main     items
@@ -64,6 +65,7 @@ kitakami_games         systems  battle,world,quick   # (12-09: Ogerpon's one fig
 night_tint             systems  world,live3d,quick   # (12-10: a story night over outdoor maps - src/world/night_tint.py; Paldea's Mochi night in Kitakami)
 cam_drag               systems  world,live3d,quick   # (12-10: middle mouse turns / tips the live 3D camera where it turns - third_cam.mouse; Hisui, Paldea, Galar)
 ds3d                   systems  world,live3d
+ds3d_b                 systems  world,live3d    # (12-14: ds3d's second half - every Unova place live in 3D, Unova's seasons)
 drayden_gym            systems  world,live3d,unova
 celestial_tower        systems  world,live3d,unova
 weather_snow           systems  world,walk
@@ -78,6 +80,25 @@ medal_rally            systems  items,quick
 map_attacks            systems  world
 menu_screens           systems  ui
 music_layers           systems  sound,quick
+music_pause            systems  sound,quick   # (12-12: the music paused for a fanfare / leaving the app without the freeze - music.pause_music; music_pause_load.py is its worker)
+natures                systems  battle,quick    # (12-13: the games' 25 natures - stat effects, Mints, saves, Eggs, Toxtricity, the summary; src/pokemon/natures.py)
+field_moves            systems  world,quick     # (12-13: Dig, Teleport, Sweet Scent from the party screen in every region - src/world/field_moves.py)
+wild_items             systems  battle,quick    # (12-13: wild held items 50/5/1% and egg moves, from the games' lists - src/pokemon/wild_items.py)
+pokerus                systems  battle,quick    # (12-13: Pokerus caught / spread / cured, double effort points; Pokemon-Amie from the MENU in every region - src/pokemon/pokerus.py)
+super_training         systems  battle,quick    # (12-13: Super Training - regimens as timed math, training bags, base points 252 / 510; from the MENU everywhere)
+field_abilities        systems  battle,quick    # (12-13: field abilities batch 1 - encounter rate, type pullers, Synchronize, Cute Charm, Hustle, Intimidate, Compound Eyes, Pickup, Honey Gather)
+scenery                systems  world,quick     # (12-14: animated scenery - tall grass hides your legs, leaves fly up; a wake as you surf, puddles splash, glints on the sea)
+area_memory            systems  world           # (12-14: memory over a 64-area walk - each area's map let go of as you leave it, src/core/area_memory.py)
+day_parts              systems  world,quick     # (12-14: one game-wide day / night - src/world/game_clock.py's parts of the day, every reader folded in unchanged)
+day_light              systems  world,live3d,quick   # (12-14: the light through the day on walked outdoor maps - src/world/day_light.py; Johto's from SoulSilver's arealight)
+battle_forms           systems  battle,quick    # (12-14: a foe's form change at set HP points - Zygarde 10% / 50% / Complete - and loss_ok battles)
+boosts                 systems  world,quick     # (12-14: timed boosts game-wide - Pass Powers, O-Powers, Roto Loto - src/world/boosts.py)
+hyper_training         systems  world,items     # (12-14: Bottle Caps only at Hyper Training - src/world/hyper_training.py; the closed regions' six lobby trainers)
+battle_many            systems  battle,quick    # (12-14 S10: N against one - a trainer's team at once, trainer + wild, a Totem beside its allies, S.O.S. helpers that join, raids with partners; src/states/battle_many.py)
+battle_styles          systems  battle,quick    # (12-14 S12: Agile / Strong on mastered moves, Legends: Arceus's action order, Frostbite / Drowsy - battle option "styles", src/states/battle_styles.py)
+battle_paradox         systems  battle,quick    # (12-14: Protosynthesis / Quark Drive and Booster Energy - src/states/battle_paradox.py; Paldea places the item)
+catch_hooks            systems  items,quick     # (12-14, S11: Hisui's flying / heavy balls, BALL_HOOKS, the sneak bonus, a region's catch-level cap - src/pokemon/catching.py)
+coop_map               main     maps,quick   # (12-12: the co-op guest's map and mini-map, an ordinary map and Paldea's West Province, 815 tiles wide; no second device)
 partners               systems  world
 walkup                 systems  world,wild
 
@@ -86,6 +107,7 @@ guide_exits            journal  journal
 journal_regions        journal  journal
 journal_rules          journal  journal
 journal_hisui          journal  journal
+journal_paldea         journal  journal   # (12-12: Paldea on the marker, every story and DLC step from the one before by the maps' own ways; the book's three paths and three DLC arcs)
 journal_parts          journal  journal
 
 # checks
@@ -144,9 +166,15 @@ orange_forms           orange   forms
 canon_species_hoenn    hoenn    dex
 hoenn_canon            hoenn    report
 hoenn_gates            hoenn    story,gates
+hoenn_hill             hoenn    world
+hoenn_pyramid          hoenn    world
+hoenn_side             hoenn    world
+hoenn_contest          hoenn    world
+hoenn_scenes           hoenn    world
 hoenn_looks            hoenn    look
 hoenn_maps             hoenn    maps
 hoenn_played           hoenn    story
+hoenn_rules            hoenn    battle
 hoenn_playthrough      hoenn    long,playthrough
 hoenn_start            hoenn    story,start
 hoenn_soaring          hoenn    world
@@ -157,11 +185,15 @@ sinnoh_barry           sinnoh   story
 sinnoh_canon           sinnoh   canon,report
 sinnoh_maps            sinnoh   maps
 sinnoh_maps_b          sinnoh   maps
+sinnoh_gaps            sinnoh   maps,world
+sinnoh_gaps_b          sinnoh   maps,world
+sinnoh_gaps_c          sinnoh   maps,world
 sinnoh_gates           sinnoh   story,gates
 sinnoh_live3d          sinnoh   live3d
 sinnoh_played          sinnoh   story
 sinnoh_playthrough     sinnoh   long,playthrough
 sinnoh_folk            sinnoh   maps
+sinnoh_g5              sinnoh   maps,world
 sinnoh_start           sinnoh   story,start
 
 # unova
@@ -199,6 +231,9 @@ unova_b11c              unova    story,batch
 unova_b12a              unova    story,batch
 unova_b12b              unova    story,batch
 unova_b12c              unova    story,batch
+unova_b12d              unova    story,batch
+unova_b12e              unova    story,batch
+unova_b12f              unova    story,batch
 unova_b13               unova    story,batch
 unova_canon            unova    canon,report
 canon_species_unova    unova    dex
@@ -273,6 +308,13 @@ kalos_played           kalos    story,battle
 kalos_canon            kalos    canon,report
 kalos_portraits        kalos    look
 canon_species_kalos    kalos    dex
+kalos_g1               kalos    story   # (12-14 canon gaps Tip A: the Poke Radar, the charms)
+kalos_g2               kalos    story   # (12-14 canon gaps Tip A: Reflection Cave's pocket, the E4 entrances, the Holo Caster)
+kalos_g3               kalos    story   # (12-14 canon gaps Tip A: the roaming Kanto bird, Z-A's leftovers, Zygarde's forms, MM36 loss-ok)
+kalos_g4               kalos    story   # (12-14 canon gaps Tip B: the Battle Chateau as X - points, titles, X's nobles, writs, prizes)
+kalos_g5               kalos    story   # (12-14 canon gaps Tip B: X's O-Powers - the gauge, the menu, levels, Mr. Bonding)
+kalos_g6               kalos    story   # (12-14 canon gaps Tip C: X's items walked as X - ledges, rails, pillars, rocks, falls, Route 22's boulders)
+kalos_g7               kalos    story   # (12-14 canon gaps Tip C: Gym moving parts in live 3D - Shalour's rails rise, Snowbelle's turntables turn)
 
 
 
@@ -366,6 +408,13 @@ alola_b13              alola    story
 alola_b14              alola    story
 alola_b15              alola    story
 alola_b16              alola    story
+alola_g1               alola    story
+alola_g2               alola    story
+alola_g3               alola    world
+alola_g4               alola    story
+alola_g6               alola    world
+alola_g9               alola    story
+alola_g10              alola    world
 alola_b17              alola    story
 alola_b18              alola    story
 gone alola_open folded into alola_b10/b14/b15/b16/b19_world/pilot (12-06, Checks' review)
@@ -474,7 +523,7 @@ paldea_final_4         paldea   story   # (12-10: the final pass's engine batch,
 paldea_meals           paldea   quick   # (12-07: Meal Powers - src/world/meals.py: the menus, eating, steps, the save, Encounter / Catching / Exp. powers, Artazon's sandwich counter)
 paldea_shop_items      paldea   battle   # (12-07: Paldea's shop items - Mints (a nature), Bottle Cap, Ability Capsule, Applin's apples, and the battle items' effects: Assault Vest, the Policies, Eject Pack, Boots...)
 paldea_flat_draw       paldea   maps    # (12-09: every Paldea map past BIG_MAP drawn flat a window at a time, never its whole 3 GB picture - dungeon_kanto's crash on PALDEA_AREA_TWO)
-paldea_music           paldea   quick   # (12-12, F14: Scarlet's tracks by place, the silent places, wild themes by province, each Trainer's theme, a Leader's three stages, the battle backgrounds' index)
+paldea_music           paldea   sound,quick   # (12-12, F14: Scarlet's tracks by place, the silent places, wild themes by province, each Trainer's theme, a Leader's three stages, the battle backgrounds' index)
 paldea_gates           paldea   story,gates   # (12-12, F14: every Paldea story gate read from the data, as galar_gates)
 paldea_canon           paldea   canon,report   # (12-12, F14: Scarlet's Trainers, item balls and hidden items on the walked maps; the Leaders', Elite Four's and Geeta's teams from the trainer table where the file's cache is)
 paldea_leaders         paldea   battle   # (12-12, F14: the eight Gym Leaders fought turn by turn on the real battle screen: team, levels, the Tera, Badge and TM)
@@ -482,4 +531,8 @@ paldea_live3d          paldea   live3d   # (12-12, F14: every walked map has its
 paldea_centers         paldea   look   # (12-12, F14: every Center stand Scarlet's file places has its nurse and shop; the shops' own shelves)
 paldea_lp              paldea   quick   # (12-12, F9: League Points, materials, the TM Machine; hidden items new each day; mass outbreaks)
 paldea_raids           paldea   quick   # (12-12, F9: Tera Raid rules - a crystal's raid of the day, own moves, shield, cheers, time, rewards)
+paldea_bosses          paldea   quick   # (12-12, F8: the boss bar, Terapagos's phases, the Guardian of Paradise, Area Zero's tag battles, the Titans' chases, Stellar once a type)
+paldea_rides           paldea   quick   # (12-12, F11: Koraidon / Miraidon's Dash, High Jump, Glide, Climb and Fly from their Titans, Kitakami's water, Scarlet's prize money, daily coaches, the Champion Ribbon and Sporty Cap)
+paldea_snacks          paldea   quick   # (12-12, F11b: Snacksworth's treats for Blueberry Quests and the 25 legends they call, each at Scarlet's own spot; the menu-era Terarium gone)
+paldea_ways            paldea   maps    # (12-12: every way between Paldea's, Kitakami's and the Terarium's maps leads back - on foot, swimming, climbing; no one-way doors)
 canon_species_paldea   paldea   dex   # (12-12, F14: every Paldea dex species (906-1025) in one playthrough, Scarlet and Violet each)

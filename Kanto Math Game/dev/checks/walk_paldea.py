@@ -15,7 +15,7 @@ R, S = "PALDEA", "CABO_POCO"
 KITAKAMI = ("KITAKAMI", "MOSSUI_TOWN", "APPLE_HILLS", "KITAKAMI_HALL", "KITAKAMI_REVELERS_ROAD",   # (D1-A, 12-09)
             "INFERNAL_PASS", "ONI_MOUNTAIN", "WISTFUL_FIELDS", "MOSSFELL_CONFLUENCE", "FELLHORN_GORGE",   # (D1-B: all of it,
             "KITAKAMI_PARADISE_BARRENS", "KITAKAMI_TIMELESS_WOODS",                                       #  and its four caves)
-            "ONI_MOUNTAIN_CAVE", "CHILLING_WATERHEAD", "ONIS_MAW", "DREADED_DEN")
+            "ONI_MOUNTAIN_CAVE", "ONI_MOUNTAIN_CAVE_MIDDLE", "ONI_MOUNTAIN_CAVE_TOP", "CHILLING_WATERHEAD", "ONIS_MAW", "DREADED_DEN")
 _TM = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _TM = _TM.get("maps", _TM)
 WALKED = sorted(k for k in _TM if k in PROG and str(PROG[k].get("region", "")).upper() == R

@@ -1,0 +1,4118 @@
+{
+ "source": "Bulbapedia's Pokewalker course pages (12-14), kanto_handoff/johto_map_tools/j_pokewalker.py",
+ "rules": {
+  "steps_per_watt": 20,
+  "radar_watts": 10,
+  "dowse_watts": 3,
+  "hold_pokemon": 3,
+  "hold_items": 3,
+  "favoured_step_cut": 0.25,
+  "friendship_steps": 5000,
+  "lose_watts": 10,
+  "hp": 4,
+  "catch": {
+   "4": 0.1756,
+   "3": 0.2875,
+   "2": 0.493,
+   "1": 0.9127
+  }
+ },
+ "courses": [
+  {
+   "name": "Refreshing Field",
+   "watts": 0,
+   "unlock": "default",
+   "types": [
+    "FIRE",
+    "BUG",
+    "FLYING"
+   ],
+   "text": "A wonderfully refreshing field for a Stroll. You can meet many kinds of Pokémon here.",
+   "pokemon": [
+    {
+     "group": "A",
+     "id": 115,
+     "form": null,
+     "gender": "F",
+     "level": 8,
+     "steps": 3000,
+     "chance": 50,
+     "moves": [
+      "COMET-PUNCH",
+      "LEER",
+      "FAKE-OUT"
+     ]
+    },
+    {
+     "group": "A",
+     "id": 84,
+     "form": null,
+     "gender": "F",
+     "level": 8,
+     "steps": 2000,
+     "chance": 70,
+     "moves": [
+      "PECK",
+      "GROWL",
+      "QUICK-ATTACK"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 29,
+     "form": null,
+     "gender": null,
+     "level": 5,
+     "steps": 500,
+     "chance": 75,
+     "moves": [
+      "GROWL",
+      "SCRATCH"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 32,
+     "form": null,
+     "gender": null,
+     "level": 5,
+     "steps": 500,
+     "chance": 75,
+     "moves": [
+      "LEER",
+      "PECK"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 16,
+     "form": null,
+     "gender": "M",
+     "level": 5,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "TACKLE",
+      "SAND-ATTACK"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 161,
+     "form": null,
+     "gender": "F",
+     "level": 5,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "SCRATCH",
+      "FORESIGHT",
+      "DEFENSE-CURL"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "REVIVE",
+     "steps": 2500,
+     "chance": 20
+    },
+    {
+     "item": "FULL_HEAL",
+     "steps": 2000,
+     "chance": 20
+    },
+    {
+     "item": "BURN_HEAL",
+     "steps": 1000,
+     "chance": 30
+    },
+    {
+     "item": "ICE_HEAL",
+     "steps": 900,
+     "chance": 30
+    },
+    {
+     "item": "CHESTO_BERRY",
+     "steps": 800,
+     "chance": 30
+    },
+    {
+     "item": "AWAKENING",
+     "steps": 700,
+     "chance": 40
+    },
+    {
+     "item": "CHERI_BERRY",
+     "steps": 600,
+     "chance": 50
+    },
+    {
+     "item": "PARALYZE_HEAL",
+     "steps": 500,
+     "chance": 50
+    },
+    {
+     "item": "ORAN_BERRY",
+     "steps": 300,
+     "chance": 50
+    },
+    {
+     "item": "POTION",
+     "steps": 0,
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "name": "Noisy Forest",
+   "watts": 0,
+   "unlock": "default",
+   "types": [
+    "FIRE",
+    "ICE",
+    "FLYING"
+   ],
+   "text": "A large natural forest that has been allowed to grow. Many Pokémon live deep in the forest.",
+   "pokemon": [
+    {
+     "group": "A",
+     "id": 202,
+     "form": null,
+     "gender": "F",
+     "level": 15,
+     "steps": 4000,
+     "chance": 30,
+     "moves": [
+      "COUNTER",
+      "MIRROR-COAT",
+      "SAFEGUARD",
+      "DESTINY-BOND"
+     ]
+    },
+    {
+     "group": "A",
+     "id": 69,
+     "form": null,
+     "gender": "F",
+     "level": 8,
+     "steps": 3000,
+     "chance": 70,
+     "moves": [
+      "VINE-WHIP",
+      "GROWTH"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 46,
+     "form": null,
+     "gender": "F",
+     "level": 6,
+     "steps": 700,
+     "chance": 89,
+     "moves": [
+      "SCRATCH",
+      "STUN-SPORE",
+      "POISON-POWDER"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 48,
+     "form": null,
+     "gender": "M",
+     "level": 6,
+     "steps": 700,
+     "chance": 89,
+     "moves": [
+      "TACKLE",
+      "DISABLE",
+      "FORESIGHT",
+      "SUPERSONIC"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 21,
+     "form": null,
+     "gender": "M",
+     "level": 5,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "PECK",
+      "GROWL",
+      "LEER"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 43,
+     "form": null,
+     "gender": "F",
+     "level": 5,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "ABSORB",
+      "SWEET-SCENT"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "NET_BALL",
+     "steps": 5000,
+     "chance": 30
+    },
+    {
+     "item": "REVIVE",
+     "steps": 2500,
+     "chance": 20
+    },
+    {
+     "item": "GREEN_SHARD",
+     "steps": 2000,
+     "chance": 20
+    },
+    {
+     "item": "ETHER",
+     "steps": 1000,
+     "chance": 5
+    },
+    {
+     "item": "ENERGY_ROOT",
+     "steps": 900,
+     "chance": 10
+    },
+    {
+     "item": "ENERGY_POWDER",
+     "steps": 800,
+     "chance": 50
+    },
+    {
+     "item": "BIG_MUSHROOM",
+     "steps": 700,
+     "chance": 10
+    },
+    {
+     "item": "PECHA_BERRY",
+     "steps": 500,
+     "chance": 50
+    },
+    {
+     "item": "TINY_MUSHROOM",
+     "steps": 200,
+     "chance": 50
+    },
+    {
+     "item": "CHERI_BERRY",
+     "steps": 0,
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "name": "Rugged Road",
+   "watts": 50,
+   "unlock": "default",
+   "types": [
+    "WATER",
+    "FIGHTING",
+    "GROUND"
+   ],
+   "text": "A hilly, rugged mountain road. The view from atop the mountain is very beautiful.",
+   "pokemon": [
+    {
+     "group": "A",
+     "id": 95,
+     "form": null,
+     "gender": "M",
+     "level": 9,
+     "steps": 4000,
+     "chance": 80,
+     "moves": [
+      "HARDEN",
+      "BIND",
+      "SCREECH",
+      "ROCK-THROW"
+     ]
+    },
+    {
+     "group": "A",
+     "id": 240,
+     "form": null,
+     "gender": "M",
+     "level": 9,
+     "steps": 5000,
+     "chance": 50,
+     "moves": [
+      "SMOG",
+      "LEER",
+      "EMBER",
+      "SUNNY-DAY"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 66,
+     "form": null,
+     "gender": "F",
+     "level": 7,
+     "steps": 1000,
+     "chance": 92,
+     "moves": [
+      "LOW-KICK",
+      "LEER",
+      "FOCUS-ENERGY"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 77,
+     "form": null,
+     "gender": "F",
+     "level": 7,
+     "steps": 1000,
+     "chance": 92,
+     "moves": [
+      "GROWL",
+      "TACKLE",
+      "TAIL-WHIP"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 74,
+     "form": null,
+     "gender": "F",
+     "level": 8,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "DEFENSE-CURL",
+      "MUD-SLAP",
+      "ROCK-POLISH"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 163,
+     "form": null,
+     "gender": "F",
+     "level": 6,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "TACKLE",
+      "GROWL",
+      "FORESIGHT",
+      "HYPNOSIS"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "PP_UP",
+     "steps": 7000,
+     "chance": 3
+    },
+    {
+     "item": "HARD_STONE",
+     "steps": 5000,
+     "chance": 10
+    },
+    {
+     "item": "RED_SHARD",
+     "steps": 3000,
+     "chance": 20
+    },
+    {
+     "item": "STAR_PIECE",
+     "steps": 2000,
+     "chance": 20
+    },
+    {
+     "item": "FULL_HEAL",
+     "steps": 1500,
+     "chance": 20
+    },
+    {
+     "item": "SUPER_REPEL",
+     "steps": 1000,
+     "chance": 20
+    },
+    {
+     "item": "BURN_HEAL",
+     "steps": 800,
+     "chance": 20
+    },
+    {
+     "item": "ANTIDOTE",
+     "steps": 500,
+     "chance": 40
+    },
+    {
+     "item": "ESCAPE_ROPE",
+     "steps": 100,
+     "chance": 50
+    },
+    {
+     "item": "REPEL",
+     "steps": 0,
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "name": "Beautiful Beach",
+   "watts": 200,
+   "unlock": "default",
+   "types": [
+    "GRASS",
+    "ELECTRIC",
+    "DRAGON"
+   ],
+   "text": "This beautiful sea is a popular place for a Stroll.  You can meet many Water-type Pokémon.",
+   "pokemon": [
+    {
+     "group": "A",
+     "id": 54,
+     "form": null,
+     "gender": "F",
+     "level": 10,
+     "steps": 4000,
+     "chance": 70,
+     "moves": [
+      "WATER-SPORT",
+      "SCRATCH",
+      "TAIL-WHIP",
+      "WATER-GUN"
+     ]
+    },
+    {
+     "group": "A",
+     "id": 120,
+     "form": null,
+     "gender": null,
+     "level": 10,
+     "steps": 5000,
+     "chance": 60,
+     "moves": [
+      "TACKLE",
+      "HARDEN",
+      "WATER-GUN",
+      "RAPID-SPIN"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 60,
+     "form": null,
+     "gender": "M",
+     "level": 8,
+     "steps": 1500,
+     "chance": 87,
+     "moves": [
+      "WATER-SPORT",
+      "BUBBLE",
+      "HYPNOSIS"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 79,
+     "form": null,
+     "gender": "M",
+     "level": 8,
+     "steps": 1000,
+     "chance": 87,
+     "moves": [
+      "CURSE",
+      "YAWN",
+      "TACKLE",
+      "GROWL"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 191,
+     "form": null,
+     "gender": "F",
+     "level": 6,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "ABSORB",
+      "GROWTH",
+      "MEGA-DRAIN"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 194,
+     "form": null,
+     "gender": "M",
+     "level": 6,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "WATER-GUN",
+      "TAIL-WHIP",
+      "MUD-SPORT"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "DIVE_BALL",
+     "steps": 5000,
+     "chance": 30
+    },
+    {
+     "item": "BIG_PEARL",
+     "steps": 4000,
+     "chance": 20
+    },
+    {
+     "item": "BLUE_SHARD",
+     "steps": 3000,
+     "chance": 20
+    },
+    {
+     "item": "HEART_SCALE",
+     "steps": 2000,
+     "chance": 20
+    },
+    {
+     "item": "LEPPA_BERRY",
+     "steps": 1800,
+     "chance": 20
+    },
+    {
+     "item": "FULL_HEAL",
+     "steps": 1500,
+     "chance": 30
+    },
+    {
+     "item": "ASPEAR_BERRY",
+     "steps": 1000,
+     "chance": 20
+    },
+    {
+     "item": "SODA_POP",
+     "steps": 800,
+     "chance": 50
+    },
+    {
+     "item": "RAWST_BERRY",
+     "steps": 100,
+     "chance": 40
+    },
+    {
+     "item": "FRESH_WATER",
+     "steps": 0,
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "name": "Suburban Area",
+   "watts": 500,
+   "unlock": "default",
+   "types": [
+    "FIGHTING",
+    "NORMAL",
+    "PSYCHIC"
+   ],
+   "text": "A residential area somewhere. Even when you take a Stroll here, you can meet Pokémon.",
+   "pokemon": [
+    {
+     "group": "A",
+     "id": 81,
+     "form": null,
+     "gender": null,
+     "level": 11,
+     "steps": 4000,
+     "chance": 40,
+     "moves": [
+      "METAL-SOUND",
+      "TACKLE",
+      "THUNDER-SHOCK",
+      "SUPERSONIC"
+     ]
+    },
+    {
+     "group": "A",
+     "id": 239,
+     "form": null,
+     "gender": "M",
+     "level": 11,
+     "steps": 5000,
+     "chance": 15,
+     "moves": [
+      "QUICK-ATTACK",
+      "LEER",
+      "LOW-KICK",
+      "THUNDER-PUNCH"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 81,
+     "form": null,
+     "gender": null,
+     "level": 8,
+     "steps": 1000,
+     "chance": 0,
+     "moves": [
+      "METAL-SOUND",
+      "TACKLE",
+      "THUNDER-SHOCK"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 198,
+     "form": null,
+     "gender": "F",
+     "level": 11,
+     "steps": 1000,
+     "chance": 45,
+     "moves": [
+      "PECK",
+      "ASTONISH",
+      "PURSUIT",
+      "HAZE"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 19,
+     "form": null,
+     "gender": "F",
+     "level": 7,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "TACKLE",
+      "TAIL-WHIP",
+      "QUICK-ATTACK",
+      "FOCUS-ENERGY"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 163,
+     "form": null,
+     "gender": "F",
+     "level": 7,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "TACKLE",
+      "GROWL",
+      "FORESIGHT",
+      "HYPNOSIS"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "PP_UP",
+     "steps": 5000,
+     "chance": 3
+    },
+    {
+     "item": "GUARD_SPEC",
+     "steps": 2000,
+     "chance": 30
+    },
+    {
+     "item": "X_SP_DEF",
+     "steps": 1500,
+     "chance": 30
+    },
+    {
+     "item": "X_SP_ATK",
+     "steps": 1250,
+     "chance": 30
+    },
+    {
+     "item": "DIRE_HIT",
+     "steps": 1000,
+     "chance": 30
+    },
+    {
+     "item": "X_ACCURACY",
+     "steps": 750,
+     "chance": 30
+    },
+    {
+     "item": "X_SPEED",
+     "steps": 500,
+     "chance": 30
+    },
+    {
+     "item": "X_DEFENSE",
+     "steps": 250,
+     "chance": 30
+    },
+    {
+     "item": "X_ATTACK",
+     "steps": 100,
+     "chance": 30
+    },
+    {
+     "item": "POTION",
+     "steps": 0,
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "name": "Dim Cave",
+   "watts": 1000,
+   "unlock": "default",
+   "types": [
+    "WATER",
+    "DARK",
+    "ROCK"
+   ],
+   "text": "A dark cave sometimes used as a test of courage. Look closely, and you'll find many Pokémon.",
+   "pokemon": [
+    {
+     "group": "A",
+     "id": 92,
+     "form": null,
+     "gender": "F",
+     "level": 15,
+     "steps": 5000,
+     "chance": 20,
+     "moves": [
+      "HYPNOSIS",
+      "SPITE",
+      "CURSE",
+      "DESTINY-BOND"
+     ]
+    },
+    {
+     "group": "A",
+     "id": 238,
+     "form": null,
+     "gender": "F",
+     "level": 12,
+     "steps": 5000,
+     "chance": 50,
+     "moves": [
+      "POUND",
+      "LICK",
+      "SWEET-KISS",
+      "AVALANCHE"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 92,
+     "form": null,
+     "gender": "F",
+     "level": 10,
+     "steps": 1000,
+     "chance": 92,
+     "moves": [
+      "HYPNOSIS",
+      "LICK",
+      "SPITE",
+      "MEAN-LOOK"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 95,
+     "form": null,
+     "gender": "M",
+     "level": 10,
+     "steps": 1000,
+     "chance": 92,
+     "moves": [
+      "HARDEN",
+      "BIND",
+      "SCREECH",
+      "ROCK-THROW"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 41,
+     "form": null,
+     "gender": "M",
+     "level": 8,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "LEECH-LIFE",
+      "SUPERSONIC"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 66,
+     "form": null,
+     "gender": "M",
+     "level": 8,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "LOW-KICK",
+      "LEER",
+      "FOCUS-ENERGY"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "SILVER_POWDER",
+     "steps": 5000,
+     "chance": 5
+    },
+    {
+     "item": "YELLOW_SHARD",
+     "steps": 4500,
+     "chance": 20
+    },
+    {
+     "item": "ELIXIR",
+     "steps": 3500,
+     "chance": 5
+    },
+    {
+     "item": "PERSIM_BERRY",
+     "steps": 2500,
+     "chance": 20
+    },
+    {
+     "item": "MAX_POTION",
+     "steps": 2000,
+     "chance": 10
+    },
+    {
+     "item": "MAX_ETHER",
+     "steps": 1500,
+     "chance": 5
+    },
+    {
+     "item": "HYPER_POTION",
+     "steps": 1000,
+     "chance": 20
+    },
+    {
+     "item": "ETHER",
+     "steps": 700,
+     "chance": 20
+    },
+    {
+     "item": "SITRUS_BERRY",
+     "steps": 0,
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "name": "Blue Lake",
+   "watts": 2000,
+   "unlock": "default",
+   "types": [
+    "GRASS",
+    "ELECTRIC",
+    "DRAGON"
+   ],
+   "text": "A deep, blue lake. It's said that some rare Pokémon live at the bottom of this lake.",
+   "pokemon": [
+    {
+     "group": "A",
+     "id": 60,
+     "form": null,
+     "gender": "F",
+     "level": 15,
+     "steps": 4000,
+     "chance": 60,
+     "moves": [
+      "WATER-SPORT",
+      "HYPNOSIS",
+      "DOUBLE-SLAP",
+      "BELLY-DRUM"
+     ]
+    },
+    {
+     "group": "A",
+     "id": 147,
+     "form": null,
+     "gender": "F",
+     "level": 10,
+     "steps": 5000,
+     "chance": 30,
+     "moves": [
+      "WRAP",
+      "LEER",
+      "THUNDER-WAVE"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 90,
+     "form": null,
+     "gender": "F",
+     "level": 12,
+     "steps": 500,
+     "chance": 92,
+     "moves": [
+      "TACKLE",
+      "WITHDRAW",
+      "SUPERSONIC"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 98,
+     "form": null,
+     "gender": "M",
+     "level": 12,
+     "steps": 500,
+     "chance": 72,
+     "moves": [
+      "VICE-GRIP",
+      "LEER",
+      "HARDEN",
+      "CRABHAMMER"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 72,
+     "form": null,
+     "gender": "F",
+     "level": 9,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "POISON-STING",
+      "SUPERSONIC",
+      "CONSTRICT"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 118,
+     "form": null,
+     "gender": "F",
+     "level": 9,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "PECK",
+      "TAIL-WHIP",
+      "WATER-SPORT",
+      "SUPERSONIC"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "NET_BALL",
+     "steps": 4000,
+     "chance": 10
+    },
+    {
+     "item": "DIVE_BALL",
+     "steps": 3500,
+     "chance": 10
+    },
+    {
+     "item": "LUM_BERRY",
+     "steps": 3000,
+     "chance": 15
+    },
+    {
+     "item": "STAR_PIECE",
+     "steps": 2500,
+     "chance": 5
+    },
+    {
+     "item": "STARDUST",
+     "steps": 2000,
+     "chance": 20
+    },
+    {
+     "item": "SITRUS_BERRY",
+     "steps": 1000,
+     "chance": 20
+    },
+    {
+     "item": "PEARL",
+     "steps": 500,
+     "chance": 5
+    },
+    {
+     "item": "LEPPA_BERRY",
+     "steps": 100,
+     "chance": 20
+    },
+    {
+     "item": "FRESH_WATER",
+     "steps": 0,
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "name": "Town Outskirts",
+   "watts": 3000,
+   "unlock": "default",
+   "types": [
+    "FIGHTING",
+    "GHOST",
+    "NORMAL"
+   ],
+   "text": "The outskirts of a town. Where people have moved away, Pokémon have moved in.",
+   "pokemon": [
+    {
+     "group": "A",
+     "id": 63,
+     "form": null,
+     "gender": "F",
+     "level": 15,
+     "steps": 5000,
+     "chance": 40,
+     "moves": [
+      "TELEPORT"
+     ]
+    },
+    {
+     "group": "A",
+     "id": 100,
+     "form": null,
+     "gender": null,
+     "level": 15,
+     "steps": 3000,
+     "chance": 60,
+     "moves": [
+      "TACKLE",
+      "SONIC-BOOM",
+      "SPARK",
+      "ROLLOUT"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 88,
+     "form": null,
+     "gender": "M",
+     "level": 13,
+     "steps": 1500,
+     "chance": 92,
+     "moves": [
+      "POUND",
+      "HARDEN",
+      "MUD-SLAP",
+      "DISABLE"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 109,
+     "form": null,
+     "gender": "F",
+     "level": 13,
+     "steps": 1500,
+     "chance": 75,
+     "moves": [
+      "TACKLE",
+      "SMOG",
+      "SMOKESCREEN",
+      "SELF-DESTRUCT"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 19,
+     "form": null,
+     "gender": "F",
+     "level": 16,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "FOCUS-ENERGY",
+      "BITE",
+      "PURSUIT",
+      "HYPER-FANG"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 162,
+     "form": null,
+     "gender": "M",
+     "level": 15,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "FORESIGHT",
+      "DEFENSE-CURL",
+      "QUICK-ATTACK",
+      "FURY-SWIPES"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "GUARD_SPEC",
+     "steps": 3000,
+     "chance": 20
+    },
+    {
+     "item": "X_SP_DEF",
+     "steps": 2500,
+     "chance": 10
+    },
+    {
+     "item": "ULTRA_BALL",
+     "steps": 2000,
+     "chance": 20
+    },
+    {
+     "item": "LUM_BERRY",
+     "steps": 1500,
+     "chance": 20
+    },
+    {
+     "item": "X_ATTACK",
+     "steps": 1000,
+     "chance": 20
+    },
+    {
+     "item": "GREAT_BALL",
+     "steps": 750,
+     "chance": 10
+    },
+    {
+     "item": "X_ACCURACY",
+     "steps": 500,
+     "chance": 20
+    },
+    {
+     "item": "DIRE_HIT",
+     "steps": 100,
+     "chance": 20
+    },
+    {
+     "item": "POKE_BALLS",
+     "steps": 0,
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "name": "Hoenn Field",
+   "watts": 5000,
+   "unlock": "ndex",
+   "types": [
+    "FIRE",
+    "BUG",
+    "FLYING"
+   ],
+   "text": "A Route that goes deep into the Hoenn region. You can meet many Pokémon not in Johto or Kanto.",
+   "pokemon": [
+    {
+     "group": "A",
+     "id": 264,
+     "form": null,
+     "gender": "F",
+     "level": 30,
+     "steps": 5000,
+     "chance": 75,
+     "moves": [
+      "SAND-ATTACK",
+      "ODOR-SLEUTH",
+      "MUD-SPORT",
+      "FURY-SWIPES"
+     ]
+    },
+    {
+     "group": "A",
+     "id": 300,
+     "form": null,
+     "gender": "F",
+     "level": 30,
+     "steps": 7500,
+     "chance": 50,
+     "moves": [
+      "ATTRACT",
+      "ASSIST",
+      "CHARM",
+      "FEINT-ATTACK"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 313,
+     "form": null,
+     "gender": "M",
+     "level": 25,
+     "steps": 2000,
+     "chance": 84,
+     "moves": [
+      "MOONLIGHT",
+      "QUICK-ATTACK",
+      "TAIL-GLOW",
+      "SIGNAL-BEAM"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 314,
+     "form": null,
+     "gender": "F",
+     "level": 25,
+     "steps": 2000,
+     "chance": 84,
+     "moves": [
+      "CHARM",
+      "MOONLIGHT",
+      "WISH",
+      "ENCORE"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 263,
+     "form": null,
+     "gender": "F",
+     "level": 17,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "TAIL-WHIP",
+      "HEADBUTT",
+      "SAND-ATTACK",
+      "ODOR-SLEUTH"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 265,
+     "form": null,
+     "gender": "F",
+     "level": 15,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "TACKLE",
+      "STRING-SHOT",
+      "POISON-STING",
+      "BUG-BITE"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "GANLON_BERRY",
+     "steps": 8000,
+     "chance": 5
+    },
+    {
+     "item": "WACAN_BERRY",
+     "steps": 3500,
+     "chance": 10
+    },
+    {
+     "item": "PASSHO_BERRY",
+     "steps": 3000,
+     "chance": 10
+    },
+    {
+     "item": "OCCA_BERRY",
+     "steps": 2500,
+     "chance": 20
+    },
+    {
+     "item": "QUALOT_BERRY",
+     "steps": 2000,
+     "chance": 20
+    },
+    {
+     "item": "KELPSY_BERRY",
+     "steps": 1500,
+     "chance": 20
+    },
+    {
+     "item": "POMEG_BERRY",
+     "steps": 1000,
+     "chance": 20
+    },
+    {
+     "item": "NANAB_BERRY",
+     "steps": 500,
+     "chance": 20
+    },
+    {
+     "item": "BLUK_BERRY",
+     "steps": 250,
+     "chance": 20
+    },
+    {
+     "item": "RAZZ_BERRY",
+     "steps": 0,
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "name": "Warm Beach",
+   "watts": 7500,
+   "unlock": "ndex",
+   "types": [
+    "GRASS",
+    "ELECTRIC",
+    "DRAGON"
+   ],
+   "text": "A very warm beach in the Hoenn region. You can meet many Pokémon not in Johto or Kanto.",
+   "pokemon": [
+    {
+     "group": "A",
+     "id": 298,
+     "form": null,
+     "gender": "F",
+     "level": 20,
+     "steps": 5000,
+     "chance": 50,
+     "moves": [
+      "TAIL-WHIP",
+      "BUBBLE",
+      "SLAM",
+      "WATER-GUN"
+     ]
+    },
+    {
+     "group": "A",
+     "id": 320,
+     "form": null,
+     "gender": "F",
+     "level": 31,
+     "steps": 7000,
+     "chance": 50,
+     "moves": [
+      "WATER-PULSE",
+      "MIST",
+      "REST",
+      "BRINE"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 116,
+     "form": null,
+     "gender": "F",
+     "level": 20,
+     "steps": 1500,
+     "chance": 84,
+     "moves": [
+      "LEER",
+      "WATER-GUN",
+      "FOCUS-ENERGY",
+      "BUBBLE-BEAM"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 318,
+     "form": null,
+     "gender": "F",
+     "level": 26,
+     "steps": 1500,
+     "chance": 84,
+     "moves": [
+      "ICE-FANG",
+      "SCREECH",
+      "SWAGGER",
+      "ASSURANCE"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 118,
+     "form": null,
+     "gender": "F",
+     "level": 22,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "WATER-SPORT",
+      "SUPERSONIC",
+      "HORN-ATTACK",
+      "AQUA-TAIL"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 129,
+     "form": null,
+     "gender": "F",
+     "level": 15,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "SPLASH",
+      "TACKLE"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "LIECHI_BERRY",
+     "steps": 8000,
+     "chance": 5
+    },
+    {
+     "item": "FIRE_STONE",
+     "steps": 5000,
+     "chance": 5
+    },
+    {
+     "item": "YELLOW_SHARD",
+     "steps": 4900,
+     "chance": 20
+    },
+    {
+     "item": "BLUE_SHARD",
+     "steps": 4000,
+     "chance": 20
+    },
+    {
+     "item": "HEART_SCALE",
+     "steps": 3000,
+     "chance": 5
+    },
+    {
+     "item": "BIG_PEARL",
+     "steps": 2500,
+     "chance": 5
+    },
+    {
+     "item": "REVIVE",
+     "steps": 2000,
+     "chance": 40
+    },
+    {
+     "item": "PEARL",
+     "steps": 1000,
+     "chance": 10
+    },
+    {
+     "item": "WEPEAR_BERRY",
+     "steps": 100,
+     "chance": 20
+    },
+    {
+     "item": "FRESH_WATER",
+     "steps": 0,
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "name": "Volcano Path",
+   "watts": 10000,
+   "unlock": "ndex",
+   "types": [
+    "WATER",
+    "FIGHTING",
+    "ROCK"
+   ],
+   "text": "A path through a currently active volcano. Very fiery and rare Pokémon live here.",
+   "pokemon": [
+    {
+     "group": "A",
+     "id": 218,
+     "form": null,
+     "gender": "F",
+     "level": 31,
+     "steps": 5000,
+     "chance": 70,
+     "moves": [
+      "EMBER",
+      "RECOVER",
+      "ANCIENT-POWER",
+      "AMNESIA"
+     ]
+    },
+    {
+     "group": "A",
+     "id": 307,
+     "form": null,
+     "gender": "M",
+     "level": 32,
+     "steps": 5000,
+     "chance": 60,
+     "moves": [
+      "FEINT",
+      "CALM-MIND",
+      "FORCE-PALM",
+      "HIGH-JUMP-KICK"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 111,
+     "form": null,
+     "gender": "M",
+     "level": 25,
+     "steps": 2000,
+     "chance": 85,
+     "moves": [
+      "STOMP",
+      "FURY-ATTACK",
+      "SCARY-FACE",
+      "ROCK-BLAST"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 228,
+     "form": null,
+     "gender": "M",
+     "level": 27,
+     "steps": 2000,
+     "chance": 85,
+     "moves": [
+      "ROAR",
+      "BITE",
+      "ODOR-SLEUTH",
+      "BEAT-UP"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 74,
+     "form": null,
+     "gender": "M",
+     "level": 29,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "SELF-DESTRUCT",
+      "ROLLOUT",
+      "ROCK-BLAST",
+      "EARTHQUAKE"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 77,
+     "form": null,
+     "gender": "F",
+     "level": 19,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "TAIL-WHIP",
+      "EMBER",
+      "FLAME-WHEEL",
+      "STOMP"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "APICOT_BERRY",
+     "steps": 8000,
+     "chance": 5
+    },
+    {
+     "item": "SUN_STONE",
+     "steps": 5500,
+     "chance": 5
+    },
+    {
+     "item": "MOON_STONE",
+     "steps": 5000,
+     "chance": 20
+    },
+    {
+     "item": "FLAME_ORB",
+     "steps": 4000,
+     "chance": 5
+    },
+    {
+     "item": "LAVA_COOKIE",
+     "steps": 3000,
+     "chance": 5
+    },
+    {
+     "item": "REVIVE",
+     "steps": 2000,
+     "chance": 30
+    },
+    {
+     "item": "PINAP_BERRY",
+     "steps": 1000,
+     "chance": 20
+    },
+    {
+     "item": "RED_SHARD",
+     "steps": 500,
+     "chance": 20
+    },
+    {
+     "item": "ICE_HEAL",
+     "steps": 100,
+     "chance": 100
+    },
+    {
+     "item": "POTION",
+     "steps": 0,
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "name": "Treehouse",
+   "watts": 15000,
+   "unlock": "ndex",
+   "types": [
+    "FIRE",
+    "ICE",
+    "FLYING"
+   ],
+   "text": "A path that works with the trees of the forest. Pokémon here are always changing.",
+   "pokemon": [
+    {
+     "group": "A",
+     "id": 351,
+     "form": null,
+     "gender": "F",
+     "level": 30,
+     "steps": 5000,
+     "chance": 30,
+     "moves": [
+      "RAIN-DANCE",
+      "SUNNY-DAY",
+      "HAIL",
+      "WEATHER-BALL"
+     ]
+    },
+    {
+     "group": "A",
+     "id": 352,
+     "form": null,
+     "gender": "M",
+     "level": 30,
+     "steps": 5000,
+     "chance": 30,
+     "moves": [
+      "FEINT",
+      "PSYBEAM",
+      "SHADOW-SNEAK",
+      "SLASH"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 203,
+     "form": null,
+     "gender": "F",
+     "level": 28,
+     "steps": 1000,
+     "chance": 85,
+     "moves": [
+      "AGILITY",
+      "PSYBEAM",
+      "BATON-PASS",
+      "ASSURANCE"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 234,
+     "form": null,
+     "gender": "F",
+     "level": 28,
+     "steps": 1000,
+     "chance": 85,
+     "moves": [
+      "HYPNOSIS",
+      "STOMP",
+      "CONFUSE-RAY",
+      "CALM-MIND"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 44,
+     "form": null,
+     "gender": "F",
+     "level": 14,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "ABSORB",
+      "SWEET-SCENT",
+      "ACID",
+      "POISON-POWDER"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 70,
+     "form": null,
+     "gender": "M",
+     "level": 13,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "VINE-WHIP",
+      "GROWTH",
+      "WRAP",
+      "SLEEP-POWDER"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "SALAC_BERRY",
+     "steps": 8000,
+     "chance": 5
+    },
+    {
+     "item": "CALCIUM",
+     "steps": 4500,
+     "chance": 10
+    },
+    {
+     "item": "MAX_ELIXIR",
+     "steps": 4000,
+     "chance": 3
+    },
+    {
+     "item": "MAX_POTION",
+     "steps": 3500,
+     "chance": 5
+    },
+    {
+     "item": "MAX_ETHER",
+     "steps": 3000,
+     "chance": 20
+    },
+    {
+     "item": "ETHER",
+     "steps": 2000,
+     "chance": 5
+    },
+    {
+     "item": "REVIVAL_HERB",
+     "steps": 1000,
+     "chance": 20
+    },
+    {
+     "item": "HEAL_POWDER",
+     "steps": 500,
+     "chance": 20
+    },
+    {
+     "item": "ENERGY_ROOT",
+     "steps": 100,
+     "chance": 20
+    },
+    {
+     "item": "ENERGY_POWDER",
+     "steps": 0,
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "name": "Scary Cave",
+   "watts": 20000,
+   "unlock": "ndex",
+   "types": [
+    "DARK",
+    "GHOST",
+    "ROCK"
+   ],
+   "text": "A pitch-black cave that seems haunted. It's said that many Pokémon live deep inside.",
+   "pokemon": [
+    {
+     "group": "A",
+     "id": 105,
+     "form": null,
+     "gender": "F",
+     "level": 30,
+     "steps": 5000,
+     "chance": 45,
+     "moves": [
+      "BONEMERANG",
+      "RAGE",
+      "FALSE-SWIPE",
+      "THRASH"
+     ]
+    },
+    {
+     "group": "A",
+     "id": 128,
+     "form": null,
+     "gender": "M",
+     "level": 30,
+     "steps": 5000,
+     "chance": 45,
+     "moves": [
+      "PURSUIT",
+      "REST",
+      "PAYBACK",
+      "ZEN-HEADBUTT"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 42,
+     "form": null,
+     "gender": "M",
+     "level": 33,
+     "steps": 500,
+     "chance": 65,
+     "moves": [
+      "WING-ATTACK",
+      "CONFUSE-RAY",
+      "AIR-CUTTER",
+      "MEAN-LOOK"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 177,
+     "form": null,
+     "gender": "F",
+     "level": 24,
+     "steps": 1000,
+     "chance": 55,
+     "moves": [
+      "TELEPORT",
+      "MIRACLE-EYE",
+      "ME-FIRST",
+      "CONFUSE-RAY"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 66,
+     "form": null,
+     "gender": "M",
+     "level": 13,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "LEER",
+      "FOCUS-ENERGY",
+      "KARATE-CHOP",
+      "BULLET-PUNCH"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 92,
+     "form": null,
+     "gender": "F",
+     "level": 15,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "MEAN-LOOK",
+      "CURSE",
+      "NIGHT-SHADE",
+      "SPITE"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "PETAYA_BERRY",
+     "steps": 8000,
+     "chance": 5
+    },
+    {
+     "item": "IRON",
+     "steps": 4900,
+     "chance": 5
+    },
+    {
+     "item": "THICK_CLUB",
+     "steps": 4500,
+     "chance": 5
+    },
+    {
+     "item": "DUSK_BALL",
+     "steps": 4000,
+     "chance": 20
+    },
+    {
+     "item": "BLUE_SHARD",
+     "steps": 3900,
+     "chance": 20
+    },
+    {
+     "item": "OLD_GATEAU",
+     "steps": 3500,
+     "chance": 5
+    },
+    {
+     "item": "GREEN_SHARD",
+     "steps": 2000,
+     "chance": 20
+    },
+    {
+     "item": "YELLOW_SHARD",
+     "steps": 1500,
+     "chance": 20
+    },
+    {
+     "item": "RED_SHARD",
+     "steps": 1000,
+     "chance": 20
+    },
+    {
+     "item": "REPEL",
+     "steps": 0,
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "name": "Sinnoh Field",
+   "watts": 25000,
+   "unlock": "ndex",
+   "types": [
+    "FIRE",
+    "ICE",
+    "FLYING"
+   ],
+   "text": "A Route through the Sinnoh region, far from Johto and Kanto. Rare Pokémon live here.",
+   "pokemon": [
+    {
+     "group": "A",
+     "id": 415,
+     "form": null,
+     "gender": "M",
+     "level": 30,
+     "steps": 7000,
+     "chance": 45,
+     "moves": [
+      "SWEET-SCENT",
+      "GUST",
+      "BUG-BITE"
+     ]
+    },
+    {
+     "group": "A",
+     "id": 439,
+     "form": null,
+     "gender": "M",
+     "level": 29,
+     "steps": 7000,
+     "chance": 40,
+     "moves": [
+      "LIGHT-SCREEN",
+      "REFLECT",
+      "PSYBEAM",
+      "SUBSTITUTE"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 403,
+     "form": null,
+     "gender": "F",
+     "level": 33,
+     "steps": 3000,
+     "chance": 55,
+     "moves": [
+      "ROAR",
+      "SWAGGER",
+      "THUNDER-FANG",
+      "CRUNCH"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 406,
+     "form": null,
+     "gender": "M",
+     "level": 30,
+     "steps": 3000,
+     "chance": 55,
+     "moves": [
+      "WATER-SPORT",
+      "STUN-SPORE",
+      "MEGA-DRAIN",
+      "WORRY-SEED"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 399,
+     "form": null,
+     "gender": "F",
+     "level": 13,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "TACKLE",
+      "GROWL",
+      "DEFENSE-CURL",
+      "ROLLOUT"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 401,
+     "form": null,
+     "gender": "M",
+     "level": 15,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "GROWL",
+      "BIDE",
+      "BUG-BITE"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "RARE_CANDY",
+     "steps": 5000,
+     "chance": 10
+    },
+    {
+     "item": "FULL_RESTORE",
+     "steps": 4000,
+     "chance": 10
+    },
+    {
+     "item": "MAX_POTION",
+     "steps": 3800,
+     "chance": 20
+    },
+    {
+     "item": "REPEAT_BALL",
+     "steps": 3000,
+     "chance": 20
+    },
+    {
+     "item": "TIMER_BALL",
+     "steps": 2500,
+     "chance": 20
+    },
+    {
+     "item": "REVIVE",
+     "steps": 2000,
+     "chance": 20
+    },
+    {
+     "item": "HYPER_POTION",
+     "steps": 1500,
+     "chance": 20
+    },
+    {
+     "item": "FULL_HEAL",
+     "steps": 1000,
+     "chance": 20
+    },
+    {
+     "item": "NEST_BALL",
+     "steps": 500,
+     "chance": 20
+    },
+    {
+     "item": "SUPER_POTION",
+     "steps": 0,
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "name": "Icy Mountain Rd.",
+   "watts": 30000,
+   "unlock": "ndex",
+   "types": [
+    "FIRE",
+    "ICE",
+    "GROUND"
+   ],
+   "text": "A snow-covered road where a misstep could result in a fall-- it tests your trust in Pokémon.",
+   "pokemon": [
+    {
+     "group": "A",
+     "id": 361,
+     "form": null,
+     "gender": "F",
+     "level": 28,
+     "steps": 10000,
+     "chance": 50,
+     "moves": [
+      "ICY-WIND",
+      "HEADBUTT",
+      "PROTECT",
+      "ICE-FANG"
+     ]
+    },
+    {
+     "group": "A",
+     "id": 459,
+     "form": null,
+     "gender": "M",
+     "level": 31,
+     "steps": 10000,
+     "chance": 50,
+     "moves": [
+      "WOOD-HAMMER",
+      "MIST",
+      "ICE-SHARD",
+      "INGRAIN"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 215,
+     "form": null,
+     "gender": "M",
+     "level": 28,
+     "steps": 3000,
+     "chance": 55,
+     "moves": [
+      "FEINT-ATTACK",
+      "CRUSH-CLAW",
+      "AGILITY",
+      "ICY-WIND"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 436,
+     "form": null,
+     "gender": null,
+     "level": 20,
+     "steps": 3000,
+     "chance": 75,
+     "moves": [
+      "HYPNOSIS",
+      "IMPRISON",
+      "CONFUSE-RAY",
+      "EXTRASENSORY"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 179,
+     "form": null,
+     "gender": "F",
+     "level": 15,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "TACKLE",
+      "GROWL",
+      "THUNDER-SHOCK",
+      "THUNDER-WAVE"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 220,
+     "form": null,
+     "gender": "F",
+     "level": 16,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "MUD-SPORT",
+      "POWDER-SNOW",
+      "MUD-SLAP",
+      "ENDURE"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "YACHE_BERRY",
+     "steps": 5000,
+     "chance": 10
+    },
+    {
+     "item": "RINDO_BERRY",
+     "steps": 4500,
+     "chance": 10
+    },
+    {
+     "item": "ICY_ROCK",
+     "steps": 4000,
+     "chance": 5
+    },
+    {
+     "item": "SMOOTH_ROCK",
+     "steps": 3500,
+     "chance": 5
+    },
+    {
+     "item": "HEAT_ROCK",
+     "steps": 3000,
+     "chance": 5
+    },
+    {
+     "item": "DAMP_ROCK",
+     "steps": 2500,
+     "chance": 5
+    },
+    {
+     "item": "MAX_REPEL",
+     "steps": 1000,
+     "chance": 30
+    },
+    {
+     "item": "FULL_HEAL",
+     "steps": 100,
+     "chance": 40
+    },
+    {
+     "item": "X_DEFENSE",
+     "steps": 0,
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "name": "Big Forest",
+   "watts": 40000,
+   "unlock": "ndex",
+   "types": [
+    "FIRE",
+    "ICE",
+    "FLYING"
+   ],
+   "text": "A forest surrounded by many old trees since the olden days. Many Pokémon live here.",
+   "pokemon": [
+    {
+     "group": "A",
+     "id": 357,
+     "form": null,
+     "gender": "F",
+     "level": 35,
+     "steps": 6000,
+     "chance": 50,
+     "moves": [
+      "STOMP",
+      "SWEET-SCENT",
+      "WHIRLWIND",
+      "MAGICAL-LEAF"
+     ]
+    },
+    {
+     "group": "A",
+     "id": 438,
+     "form": null,
+     "gender": "M",
+     "level": 30,
+     "steps": 5000,
+     "chance": 40,
+     "moves": [
+      "MIMIC",
+      "BLOCK",
+      "FEINT-ATTACK",
+      "ROCK-TOMB"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 114,
+     "form": null,
+     "gender": "F",
+     "level": 30,
+     "steps": 1000,
+     "chance": 55,
+     "moves": [
+      "VINE-WHIP",
+      "BIND",
+      "MEGA-DRAIN",
+      "STUN-SPORE"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 400,
+     "form": null,
+     "gender": "F",
+     "level": 30,
+     "steps": 1000,
+     "chance": 55,
+     "moves": [
+      "WATER-GUN",
+      "HEADBUTT",
+      "HYPER-FANG",
+      "YAWN"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 102,
+     "form": null,
+     "gender": "F",
+     "level": 17,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "HYPNOSIS",
+      "REFLECT",
+      "LEECH-SEED",
+      "BULLET-SEED"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 179,
+     "form": null,
+     "gender": "M",
+     "level": 19,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "GROWL",
+      "THUNDER-SHOCK",
+      "THUNDER-WAVE",
+      "COTTON-SPORE"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "HONDEW_BERRY",
+     "steps": 5000,
+     "chance": 10
+    },
+    {
+     "item": "QUALOT_BERRY",
+     "steps": 4500,
+     "chance": 10
+    },
+    {
+     "item": "BLUK_BERRY",
+     "steps": 4000,
+     "chance": 10
+    },
+    {
+     "item": "DURIN_BERRY",
+     "steps": 3500,
+     "chance": 20
+    },
+    {
+     "item": "BIG_MUSHROOM",
+     "steps": 3000,
+     "chance": 50
+    },
+    {
+     "item": "BELUE_BERRY",
+     "steps": 2500,
+     "chance": 20
+    },
+    {
+     "item": "HONEY",
+     "steps": 2000,
+     "chance": 20
+    },
+    {
+     "item": "TAMATO_BERRY",
+     "steps": 1000,
+     "chance": 20
+    },
+    {
+     "item": "GREPA_BERRY",
+     "steps": 500,
+     "chance": 20
+    },
+    {
+     "item": "TINY_MUSHROOM",
+     "steps": 0,
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "name": "White Lake",
+   "watts": 50000,
+   "unlock": "ndex",
+   "types": [
+    "GRASS",
+    "ELECTRIC",
+    "DRAGON"
+   ],
+   "text": "A lake concealed in white mist. It lends a very mysterious feel to the area.",
+   "pokemon": [
+    {
+     "group": "A",
+     "id": 200,
+     "form": null,
+     "gender": "F",
+     "level": 32,
+     "steps": 6000,
+     "chance": 50,
+     "moves": [
+      "DESTINY-BOND",
+      "PSYBEAM",
+      "PAIN-SPLIT",
+      "PAYBACK"
+     ]
+    },
+    {
+     "group": "A",
+     "id": 433,
+     "form": null,
+     "gender": "M",
+     "level": 22,
+     "steps": 5000,
+     "chance": 50,
+     "moves": [
+      "ASTONISH",
+      "RECOVER",
+      "UPROAR",
+      "LAST-RESORT"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 93,
+     "form": null,
+     "gender": "M",
+     "level": 25,
+     "steps": 500,
+     "chance": 55,
+     "moves": [
+      "NIGHT-SHADE",
+      "CONFUSE-RAY",
+      "SUCKER-PUNCH",
+      "SHADOW-PUNCH"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 418,
+     "form": null,
+     "gender": "M",
+     "level": 28,
+     "steps": 1000,
+     "chance": 65,
+     "moves": [
+      "PURSUIT",
+      "SWIFT",
+      "AQUA-JET",
+      "BATON-PASS"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 170,
+     "form": null,
+     "gender": "F",
+     "level": 17,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "THUNDER-WAVE",
+      "FLAIL",
+      "WATER-GUN",
+      "CONFUSE-RAY"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 223,
+     "form": null,
+     "gender": "F",
+     "level": 19,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "LOCK-ON",
+      "PSYBEAM",
+      "AURORA-BEAM",
+      "BUBBLE-BEAM"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "KEBIA_BERRY",
+     "steps": 5000,
+     "chance": 10
+    },
+    {
+     "item": "CHOPLE_BERRY",
+     "steps": 4500,
+     "chance": 10
+    },
+    {
+     "item": "WATMEL_BERRY",
+     "steps": 4000,
+     "chance": 20
+    },
+    {
+     "item": "PAMTRE_BERRY",
+     "steps": 3500,
+     "chance": 20
+    },
+    {
+     "item": "SPELON_BERRY",
+     "steps": 3000,
+     "chance": 20
+    },
+    {
+     "item": "NOMEL_BERRY",
+     "steps": 2500,
+     "chance": 20
+    },
+    {
+     "item": "RABUTA_BERRY",
+     "steps": 2000,
+     "chance": 20
+    },
+    {
+     "item": "MAGOST_BERRY",
+     "steps": 1000,
+     "chance": 20
+    },
+    {
+     "item": "CORNN_BERRY",
+     "steps": 0,
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "name": "Stormy Beach",
+   "watts": 65000,
+   "unlock": "ndex",
+   "types": [
+    "GRASS",
+    "ELECTRIC",
+    "DRAGON"
+   ],
+   "text": "Strong waves wash onto this beach. Because people don't visit, rare Pokémon live here.",
+   "pokemon": [
+    {
+     "group": "A",
+     "id": 422,
+     "form": "West",
+     "gender": "F",
+     "level": 30,
+     "steps": 5000,
+     "chance": 55,
+     "moves": [
+      "MUD-BOMB",
+      "MIRROR-COAT",
+      "RAIN-DANCE",
+      "BODY-SLAM"
+     ]
+    },
+    {
+     "group": "A",
+     "id": 456,
+     "form": null,
+     "gender": "F",
+     "level": 26,
+     "steps": 4000,
+     "chance": 30,
+     "moves": [
+      "RAIN-DANCE",
+      "GUST",
+      "WATER-PULSE",
+      "CAPTIVATE"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 86,
+     "form": null,
+     "gender": "F",
+     "level": 27,
+     "steps": 1500,
+     "chance": 65,
+     "moves": [
+      "ENCORE",
+      "REST",
+      "AQUA-RING",
+      "AURORA-BEAM"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 129,
+     "form": null,
+     "gender": "F",
+     "level": 30,
+     "steps": 500,
+     "chance": 65,
+     "moves": [
+      "SPLASH",
+      "TACKLE",
+      "FLAIL",
+      "BOUNCE"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 54,
+     "form": null,
+     "gender": "F",
+     "level": 22,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "ICE-PUNCH",
+      "DISABLE",
+      "CONFUSION",
+      "YAWN"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 90,
+     "form": null,
+     "gender": "M",
+     "level": 20,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "SUPERSONIC",
+      "ICICLE-SPEAR",
+      "PROTECT",
+      "LEER"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "PP_UP",
+     "steps": 5000,
+     "chance": 10
+    },
+    {
+     "item": "PAYAPA_BERRY",
+     "steps": 4500,
+     "chance": 10
+    },
+    {
+     "item": "COBA_BERRY",
+     "steps": 4000,
+     "chance": 10
+    },
+    {
+     "item": "SHUCA_BERRY",
+     "steps": 3500,
+     "chance": 10
+    },
+    {
+     "item": "TANGA_BERRY",
+     "steps": 3000,
+     "chance": 10
+    },
+    {
+     "item": "CHARTI_BERRY",
+     "steps": 2500,
+     "chance": 10
+    },
+    {
+     "item": "HEAL_BALL",
+     "steps": 2000,
+     "chance": 20
+    },
+    {
+     "item": "QUICK_BALL",
+     "steps": 1500,
+     "chance": 20
+    },
+    {
+     "item": "HEART_SCALE",
+     "steps": 800,
+     "chance": 40
+    },
+    {
+     "item": "FRESH_WATER",
+     "steps": 0,
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "name": "Resort",
+   "watts": 80000,
+   "unlock": "ndex",
+   "types": [
+    "FIGHTING",
+    "NORMAL",
+    "PSYCHIC"
+   ],
+   "text": "A high-class resort everyone wants to visit, famous for the cute Pokémon living here.",
+   "pokemon": [
+    {
+     "group": "A",
+     "id": 25,
+     "form": null,
+     "gender": "F",
+     "level": 30,
+     "steps": 8000,
+     "chance": 45,
+     "moves": [
+      "DOUBLE-TEAM",
+      "SLAM",
+      "THUNDERBOLT",
+      "FEINT"
+     ]
+    },
+    {
+     "group": "A",
+     "id": 417,
+     "form": null,
+     "gender": "F",
+     "level": 33,
+     "steps": 8000,
+     "chance": 45,
+     "moves": [
+      "FLAIL",
+      "SWEET-KISS",
+      "DISCHARGE",
+      "SUPER-FANG"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 35,
+     "form": null,
+     "gender": "F",
+     "level": 31,
+     "steps": 4000,
+     "chance": 55,
+     "moves": [
+      "WAKE-UP-SLAP",
+      "COSMIC-POWER",
+      "LUCKY-CHANT",
+      "METRONOME"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 39,
+     "form": null,
+     "gender": "F",
+     "level": 30,
+     "steps": 4000,
+     "chance": 55,
+     "moves": [
+      "ROLLOUT",
+      "DOUBLE-SLAP",
+      "REST",
+      "BODY-SLAM"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 183,
+     "form": null,
+     "gender": "F",
+     "level": 25,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "WATER-GUN",
+      "ROLLOUT",
+      "BUBBLE-BEAM",
+      "AQUA-RING"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 187,
+     "form": null,
+     "gender": "F",
+     "level": 25,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "SLEEP-POWDER",
+      "BULLET-SEED",
+      "LEECH-SEED",
+      "MEGA-DRAIN"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "LUXURY_BALL",
+     "steps": 6000,
+     "chance": 10
+    },
+    {
+     "item": "POKE_DOLL",
+     "steps": 5000,
+     "chance": 10
+    },
+    {
+     "item": "FLUFFY_TAIL",
+     "steps": 3000,
+     "chance": 20
+    },
+    {
+     "item": "MOOMOO_MILK",
+     "steps": 2500,
+     "chance": 20
+    },
+    {
+     "item": "HONEY",
+     "steps": 2000,
+     "chance": 5
+    },
+    {
+     "item": "SODA_POP",
+     "steps": 1000,
+     "chance": 20
+    },
+    {
+     "item": "MAX_REPEL",
+     "steps": 800,
+     "chance": 5
+    },
+    {
+     "item": "LEMONADE",
+     "steps": 500,
+     "chance": 5
+    },
+    {
+     "item": "GREEN_SHARD",
+     "steps": 200,
+     "chance": 20
+    },
+    {
+     "item": "FRESH_WATER",
+     "steps": 0,
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "name": "Quiet Cave",
+   "watts": 100000,
+   "unlock": "ndex",
+   "types": [
+    "DARK",
+    "PSYCHIC",
+    "GHOST"
+   ],
+   "text": "A quiet, deep, and empty cave. If you look carefully, you'll find some rare Pokémon.",
+   "pokemon": [
+    {
+     "group": "A",
+     "id": 442,
+     "form": null,
+     "gender": "M",
+     "level": 31,
+     "steps": 10000,
+     "chance": 5,
+     "moves": [
+      "HYPNOSIS",
+      "DREAM-EATER",
+      "OMINOUS-WIND",
+      "SUCKER-PUNCH"
+     ]
+    },
+    {
+     "group": "A",
+     "id": 446,
+     "form": null,
+     "gender": "M",
+     "level": 33,
+     "steps": 10000,
+     "chance": 15,
+     "moves": [
+      "SCREECH",
+      "STOCKPILE",
+      "SWALLOW",
+      "BODY-SLAM"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 349,
+     "form": null,
+     "gender": "M",
+     "level": 30,
+     "steps": 500,
+     "chance": 20,
+     "moves": [
+      "SPLASH",
+      "TACKLE",
+      "FLAIL"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 433,
+     "form": null,
+     "gender": "F",
+     "level": 26,
+     "steps": 500,
+     "chance": 45,
+     "moves": [
+      "ASTONISH",
+      "CONFUSION",
+      "UPROAR",
+      "LAST-RESORT"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 42,
+     "form": null,
+     "gender": "M",
+     "level": 33,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "WING-ATTACK",
+      "CONFUSE-RAY",
+      "AIR-CUTTER",
+      "MEAN-LOOK"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 164,
+     "form": null,
+     "gender": "F",
+     "level": 30,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "HYPNOSIS",
+      "REFLECT",
+      "CONFUSION",
+      "TAKE-DOWN"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "NUGGET",
+     "steps": 5500,
+     "chance": 5
+    },
+    {
+     "item": "MAX_ELIXIR",
+     "steps": 4500,
+     "chance": 5
+    },
+    {
+     "item": "BIG_PEARL",
+     "steps": 3000,
+     "chance": 10
+    },
+    {
+     "item": "HEART_SCALE",
+     "steps": 2500,
+     "chance": 30
+    },
+    {
+     "item": "DUSK_BALL",
+     "steps": 2000,
+     "chance": 20
+    },
+    {
+     "item": "STARDUST",
+     "steps": 1000,
+     "chance": 20
+    },
+    {
+     "item": "PEARL",
+     "steps": 500,
+     "chance": 20
+    },
+    {
+     "item": "ELIXIR",
+     "steps": 0,
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "name": "Beyond the Sea",
+   "watts": 0,
+   "unlock": "gts",
+   "types": [
+    "GRASS",
+    "ELECTRIC",
+    "DRAGON"
+   ],
+   "text": "A small island far away on the horizon. If you look to the sea, you can see Pokémon swimming.",
+   "pokemon": [
+    {
+     "group": "A",
+     "id": 120,
+     "form": null,
+     "gender": null,
+     "level": 18,
+     "steps": 5000,
+     "chance": 20,
+     "moves": [
+      "WATER-GUN",
+      "RAPID-SPIN",
+      "RECOVER",
+      "LIGHT-SCREEN"
+     ]
+    },
+    {
+     "group": "A",
+     "id": 224,
+     "form": null,
+     "gender": "F",
+     "level": 19,
+     "steps": 5000,
+     "chance": 5,
+     "moves": [
+      "PSYBEAM",
+      "AURORA-BEAM",
+      "BUBBLE-BEAM",
+      "SIGNAL-BEAM"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 116,
+     "form": null,
+     "gender": "M",
+     "level": 15,
+     "steps": 2500,
+     "chance": 55,
+     "moves": [
+      "SMOKESCREEN",
+      "LEER",
+      "WATER-GUN",
+      "FOCUS-ENERGY"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 222,
+     "form": null,
+     "gender": "F",
+     "level": 16,
+     "steps": 2500,
+     "chance": 55,
+     "moves": [
+      "HARDEN",
+      "BUBBLE",
+      "RECOVER",
+      "REFRESH"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 170,
+     "form": null,
+     "gender": "F",
+     "level": 12,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "SUPERSONIC",
+      "THUNDER-WAVE",
+      "FLAIL",
+      "WATER-GUN"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 223,
+     "form": null,
+     "gender": "M",
+     "level": 14,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "WATER-GUN",
+      "LOCK-ON",
+      "PSYBEAM",
+      "AURORA-BEAM"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "CHILAN_BERRY",
+     "steps": 5000,
+     "chance": 20
+    },
+    {
+     "item": "BABIRI_BERRY",
+     "steps": 4500,
+     "chance": 20
+    },
+    {
+     "item": "COLBUR_BERRY",
+     "steps": 4000,
+     "chance": 20
+    },
+    {
+     "item": "HABAN_BERRY",
+     "steps": 3500,
+     "chance": 20
+    },
+    {
+     "item": "KASIB_BERRY",
+     "steps": 3000,
+     "chance": 20
+    },
+    {
+     "item": "KELPSY_BERRY",
+     "steps": 2500,
+     "chance": 20
+    },
+    {
+     "item": "PAMTRE_BERRY",
+     "steps": 2000,
+     "chance": 20
+    },
+    {
+     "item": "SPELON_BERRY",
+     "steps": 1500,
+     "chance": 20
+    },
+    {
+     "item": "POMEG_BERRY",
+     "steps": 1000,
+     "chance": 20
+    },
+    {
+     "item": "STARDUST",
+     "steps": 0,
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "name": "Night Sky's Edge",
+   "watts": 0,
+   "unlock": "event",
+   "types": [
+    "WATER",
+    "FIGHTING",
+    "GROUND"
+   ],
+   "text": "A dark mountain path that gives you the feeling you've traveled through time back to the past.",
+   "pokemon": [
+    {
+     "group": "A",
+     "id": 35,
+     "form": null,
+     "gender": "M",
+     "level": 8,
+     "steps": 5000,
+     "chance": 55,
+     "moves": [
+      "POUND",
+      "ENCORE",
+      "SING",
+      "MOONLIGHT"
+     ]
+    },
+    {
+     "group": "A",
+     "id": 39,
+     "form": null,
+     "gender": "M",
+     "level": 10,
+     "steps": 5000,
+     "chance": 55,
+     "moves": [
+      "SING",
+      "DEFENSE-CURL",
+      "POUND"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 41,
+     "form": null,
+     "gender": "M",
+     "level": 9,
+     "steps": 2500,
+     "chance": 75,
+     "moves": [
+      "LEECH-LIFE",
+      "SUPERSONIC",
+      "ASTONISH"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 163,
+     "form": null,
+     "gender": "F",
+     "level": 6,
+     "steps": 2500,
+     "chance": 75,
+     "moves": [
+      "TACKLE",
+      "GROWL",
+      "FORESIGHT",
+      "HYPNOSIS"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 74,
+     "form": null,
+     "gender": "M",
+     "level": 5,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "TACKLE",
+      "DEFENSE-CURL",
+      "MUD-SPORT"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 95,
+     "form": null,
+     "gender": "F",
+     "level": 5,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "MUD-SPORT",
+      "TACKLE",
+      "HARDEN",
+      "ROCK-THROW"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "MOON_STONE",
+     "steps": 5000,
+     "chance": 30
+    },
+    {
+     "item": "RARE_BONE",
+     "steps": 4000,
+     "chance": 20
+    },
+    {
+     "item": "STAR_PIECE",
+     "steps": 3500,
+     "chance": 20
+    },
+    {
+     "item": "GREEN_SHARD",
+     "steps": 3000,
+     "chance": 20
+    },
+    {
+     "item": "YELLOW_SHARD",
+     "steps": 2500,
+     "chance": 20
+    },
+    {
+     "item": "RED_SHARD",
+     "steps": 2000,
+     "chance": 20
+    },
+    {
+     "item": "BLUE_SHARD",
+     "steps": 1500,
+     "chance": 20
+    },
+    {
+     "item": "PEARL",
+     "steps": 1000,
+     "chance": 10
+    },
+    {
+     "item": "STARDUST",
+     "steps": 0,
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "name": "Yellow Forest",
+   "watts": 0,
+   "unlock": "event",
+   "types": [
+    "GROUND",
+    "ELECTRIC",
+    "GRASS"
+   ],
+   "text": "Many {{p",
+   "pokemon": [
+    {
+     "group": "A",
+     "id": 25,
+     "form": null,
+     "gender": "M",
+     "level": 15,
+     "steps": 10000,
+     "chance": 2,
+     "moves": [
+      "FLY",
+      "THUNDER",
+      "GROWL",
+      "TAIL-WHIP"
+     ]
+    },
+    {
+     "group": "A",
+     "id": 25,
+     "form": null,
+     "gender": "F",
+     "level": 14,
+     "steps": 9500,
+     "chance": 3,
+     "moves": [
+      "SURF",
+      "THUNDERBOLT",
+      "THUNDER-WAVE",
+      "QUICK-ATTACK"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 25,
+     "form": null,
+     "gender": "F",
+     "level": 12,
+     "steps": 5000,
+     "chance": 8,
+     "moves": [
+      "VOLT-TACKLE",
+      "FAKE-OUT",
+      "THUNDER-SHOCK",
+      "GROWL"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 25,
+     "form": null,
+     "gender": "M",
+     "level": 13,
+     "steps": 2000,
+     "chance": 35,
+     "moves": [
+      "FLAIL",
+      "HELPING-HAND",
+      "SHOCK-WAVE",
+      "THUNDER-WAVE"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 25,
+     "form": null,
+     "gender": "M",
+     "level": 10,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "THUNDER-SHOCK",
+      "GROWL",
+      "TAIL-WHIP",
+      "THUNDER-WAVE"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 25,
+     "form": null,
+     "gender": "F",
+     "level": 10,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "THUNDER-SHOCK",
+      "GROWL",
+      "TAIL-WHIP"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "LIGHT_BALL",
+     "steps": 7000,
+     "chance": 3
+    },
+    {
+     "item": "THUNDER_STONE",
+     "steps": 6000,
+     "chance": 5
+    },
+    {
+     "item": "MIRACLE_SEED",
+     "steps": 5000,
+     "chance": 10
+    },
+    {
+     "item": "BIG_ROOT",
+     "steps": 4000,
+     "chance": 10
+    },
+    {
+     "item": "ASPEAR_BERRY",
+     "steps": 1000,
+     "chance": 40
+    },
+    {
+     "item": "RAWST_BERRY",
+     "steps": 900,
+     "chance": 40
+    },
+    {
+     "item": "PECHA_BERRY",
+     "steps": 800,
+     "chance": 50
+    },
+    {
+     "item": "CHESTO_BERRY",
+     "steps": 700,
+     "chance": 50
+    },
+    {
+     "item": "CHERI_BERRY",
+     "steps": 600,
+     "chance": 50
+    },
+    {
+     "item": "BIG_MUSHROOM",
+     "steps": 0,
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "name": "Rally",
+   "watts": 0,
+   "unlock": "event",
+   "types": [
+    "GROUND",
+    "PSYCHIC",
+    "ICE"
+   ],
+   "text": "A fun Route to play with your Pokéwalker. Take a Stroll and visit the many places!",
+   "pokemon": [
+    {
+     "group": "A",
+     "id": 302,
+     "form": null,
+     "gender": "F",
+     "level": 15,
+     "steps": 1000,
+     "chance": 25,
+     "moves": [
+      "FORESIGHT",
+      "NIGHT-SHADE",
+      "ASTONISH",
+      "FURY-SWIPES"
+     ]
+    },
+    {
+     "group": "A",
+     "id": 441,
+     "form": null,
+     "gender": "M",
+     "level": 15,
+     "steps": 1000,
+     "chance": 25,
+     "moves": [
+      "PECK",
+      "GROWL",
+      "MIRROR-MOVE",
+      "SING"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 25,
+     "form": null,
+     "gender": "F",
+     "level": 10,
+     "steps": 500,
+     "chance": 55,
+     "moves": [
+      "THUNDER-SHOCK",
+      "GROWL",
+      "TAIL-WHIP",
+      "THUNDER-WAVE"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 453,
+     "form": null,
+     "gender": "M",
+     "level": 10,
+     "steps": 500,
+     "chance": 55,
+     "moves": [
+      "ASTONISH",
+      "MUD-SLAP",
+      "POISON-STING",
+      "TAUNT"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 417,
+     "form": null,
+     "gender": "M",
+     "level": 5,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "GROWL",
+      "BIDE",
+      "QUICK-ATTACK"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 427,
+     "form": null,
+     "gender": "F",
+     "level": 5,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "SPLASH",
+      "POUND",
+      "DEFENSE-CURL",
+      "FORESIGHT"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "YELLOW_FLUTE",
+     "steps": 1000,
+     "chance": 5
+    },
+    {
+     "item": "MAX_REVIVE",
+     "steps": 900,
+     "chance": 10
+    },
+    {
+     "item": "ELIXIR",
+     "steps": 800,
+     "chance": 5
+    },
+    {
+     "item": "PEARL",
+     "steps": 700,
+     "chance": 20
+    },
+    {
+     "item": "MAX_REPEL",
+     "steps": 500,
+     "chance": 30
+    },
+    {
+     "item": "SUPER_POTION",
+     "steps": 300,
+     "chance": 70
+    },
+    {
+     "item": "ESCAPE_ROPE",
+     "steps": 200,
+     "chance": 40
+    },
+    {
+     "item": "PARALYZE_HEAL",
+     "steps": 150,
+     "chance": 40
+    },
+    {
+     "item": "ANTIDOTE",
+     "steps": 100,
+     "chance": 40
+    },
+    {
+     "item": "POTION",
+     "steps": 0,
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "name": "Sightseeing",
+   "watts": 0,
+   "unlock": "event",
+   "types": [
+    "WATER",
+    "ELECTRIC",
+    "FIGHTING"
+   ],
+   "text": "You can find many Pokémon on this Route. Take a long walk and see if you can find them all!",
+   "pokemon": [
+    {
+     "group": "A",
+     "id": 133,
+     "form": null,
+     "gender": "M",
+     "level": 10,
+     "steps": 7000,
+     "chance": 10,
+     "moves": [
+      "TAIL-WHIP",
+      "TACKLE",
+      "HELPING-HAND",
+      "SAND-ATTACK"
+     ]
+    },
+    {
+     "group": "A",
+     "id": 255,
+     "form": null,
+     "gender": "M",
+     "level": 10,
+     "steps": 10000,
+     "chance": 1,
+     "moves": [
+      "SCRATCH",
+      "GROWL",
+      "FOCUS-ENERGY",
+      "EMBER"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 61,
+     "form": null,
+     "gender": "F",
+     "level": 15,
+     "steps": 2000,
+     "chance": 35,
+     "moves": [
+      "BUBBLE",
+      "HYPNOSIS",
+      "WATER-GUN",
+      "DOUBLE-SLAP"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 279,
+     "form": null,
+     "gender": "M",
+     "level": 15,
+     "steps": 3000,
+     "chance": 35,
+     "moves": [
+      "WATER-SPORT",
+      "WING-ATTACK",
+      "SUPERSONIC",
+      "WATER-GUN"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 25,
+     "form": null,
+     "gender": "F",
+     "level": 8,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "THUNDER-SHOCK",
+      "GROWL",
+      "TAIL-WHIP",
+      "THUNDER-WAVE"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 52,
+     "form": null,
+     "gender": "M",
+     "level": 10,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "SCRATCH",
+      "GROWL",
+      "BITE",
+      "FAKE-OUT"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "RARE_CANDY",
+     "steps": 5000,
+     "chance": 10
+    },
+    {
+     "item": "OLD_GATEAU",
+     "steps": 4500,
+     "chance": 10
+    },
+    {
+     "item": "ENERGY_ROOT",
+     "steps": 3500,
+     "chance": 15
+    },
+    {
+     "item": "ENERGY_POWDER",
+     "steps": 3000,
+     "chance": 15
+    },
+    {
+     "item": "MOOMOO_MILK",
+     "steps": 2600,
+     "chance": 30
+    },
+    {
+     "item": "FRESH_WATER",
+     "steps": 2200,
+     "chance": 30
+    },
+    {
+     "item": "SODA_POP",
+     "steps": 1800,
+     "chance": 35
+    },
+    {
+     "item": "LEMONADE",
+     "steps": 1400,
+     "chance": 35
+    },
+    {
+     "item": "LAVA_COOKIE",
+     "steps": 1000,
+     "chance": 50
+    },
+    {
+     "item": "HONEY",
+     "steps": 0,
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "name": "Winner's Path",
+   "watts": 0,
+   "unlock": "event",
+   "types": [
+    "DARK",
+    "ELECTRIC",
+    "FIGHTING"
+   ],
+   "text": "If you're aiming to be Champion, you'll want to walk this Route! You'll meet strong Pokémon!",
+   "pokemon": [
+    {
+     "group": "A",
+     "id": 374,
+     "form": null,
+     "gender": null,
+     "level": 5,
+     "steps": 8000,
+     "chance": 20,
+     "moves": [
+      "TAKE-DOWN",
+      "ZEN-HEADBUTT",
+      "IRON-HEAD",
+      "IRON-DEFENSE"
+     ]
+    },
+    {
+     "group": "A",
+     "id": 446,
+     "form": null,
+     "gender": "M",
+     "level": 5,
+     "steps": 8000,
+     "chance": 5,
+     "moves": [
+      "METRONOME",
+      "TACKLE",
+      "DEFENSE-CURL",
+      "SELF-DESTRUCT"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 116,
+     "form": null,
+     "gender": "M",
+     "level": 5,
+     "steps": 3000,
+     "chance": 55,
+     "moves": [
+      "BUBBLE",
+      "SMOKESCREEN",
+      "MUDDY-WATER"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 355,
+     "form": null,
+     "gender": "M",
+     "level": 5,
+     "steps": 3000,
+     "chance": 55,
+     "moves": [
+      "LEER",
+      "NIGHT-SHADE",
+      "IMPRISON"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 129,
+     "form": null,
+     "gender": "M",
+     "level": 5,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "SPLASH",
+      "BOUNCE"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 436,
+     "form": null,
+     "gender": null,
+     "level": 5,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "TACKLE",
+      "CONFUSION",
+      "TRICK-ROOM"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "FOCUS_SASH",
+     "steps": 10000,
+     "chance": 3
+    },
+    {
+     "item": "CHOICE_SCARF",
+     "steps": 9000,
+     "chance": 3
+    },
+    {
+     "item": "CHOICE_BAND",
+     "steps": 8000,
+     "chance": 3
+    },
+    {
+     "item": "CHOICE_SPECS",
+     "steps": 7000,
+     "chance": 3
+    },
+    {
+     "item": "POWER_HERB",
+     "steps": 6000,
+     "chance": 3
+    },
+    {
+     "item": "WHITE_HERB",
+     "steps": 5000,
+     "chance": 3
+    },
+    {
+     "item": "SITRUS_BERRY",
+     "steps": 2000,
+     "chance": 20
+    },
+    {
+     "item": "LUM_BERRY",
+     "steps": 1000,
+     "chance": 20
+    },
+    {
+     "item": "PERSIM_BERRY",
+     "steps": 500,
+     "chance": 50
+    },
+    {
+     "item": "CHESTO_BERRY",
+     "steps": 0,
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "name": "Amity Meadow",
+   "watts": 0,
+   "unlock": "event",
+   "types": [
+    "FIGHTING",
+    "GROUND",
+    "FIRE"
+   ],
+   "text": "You can meet cute Pokémon that evolve through friendship and find items to evolve Pokémon!",
+   "pokemon": [
+    {
+     "group": "A",
+     "id": 239,
+     "form": null,
+     "gender": "M",
+     "level": 5,
+     "steps": 5000,
+     "chance": 20,
+     "moves": [
+      "QUICK-ATTACK",
+      "LEER",
+      "THUNDER-PUNCH"
+     ]
+    },
+    {
+     "group": "A",
+     "id": 240,
+     "form": null,
+     "gender": "M",
+     "level": 5,
+     "steps": 5000,
+     "chance": 20,
+     "moves": [
+      "SMOG",
+      "LEER",
+      "FIRE-PUNCH"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 238,
+     "form": null,
+     "gender": "F",
+     "level": 5,
+     "steps": 2000,
+     "chance": 55,
+     "moves": [
+      "POUND",
+      "LICK",
+      "ICE-PUNCH"
+     ]
+    },
+    {
+     "group": "B",
+     "id": 440,
+     "form": null,
+     "gender": "F",
+     "level": 5,
+     "steps": 2000,
+     "chance": 55,
+     "moves": [
+      "POUND",
+      "CHARM",
+      "COPYCAT",
+      "HEAL-BELL"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 173,
+     "form": null,
+     "gender": "F",
+     "level": 5,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "POUND",
+      "CHARM",
+      "ENCORE",
+      "METRONOME"
+     ]
+    },
+    {
+     "group": "C",
+     "id": 174,
+     "form": null,
+     "gender": "M",
+     "level": 5,
+     "steps": 0,
+     "chance": 100,
+     "moves": [
+      "SING",
+      "CHARM",
+      "DEFENSE-CURL",
+      "WISH"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "ELECTIRIZER",
+     "steps": 2550,
+     "chance": 5
+    },
+    {
+     "item": "MAGMARIZER",
+     "steps": 2500,
+     "chance": 5
+    },
+    {
+     "item": "SUN_STONE",
+     "steps": 2050,
+     "chance": 10
+    },
+    {
+     "item": "MOON_STONE",
+     "steps": 2000,
+     "chance": 10
+    },
+    {
+     "item": "OVAL_STONE",
+     "steps": 1500,
+     "chance": 10
+    },
+    {
+     "item": "STAR_PIECE",
+     "steps": 1000,
+     "chance": 50
+    },
+    {
+     "item": "MOOMOO_MILK",
+     "steps": 700,
+     "chance": 50
+    },
+    {
+     "item": "LEMONADE",
+     "steps": 600,
+     "chance": 60
+    },
+    {
+     "item": "SODA_POP",
+     "steps": 500,
+     "chance": 70
+    },
+    {
+     "item": "FRESH_WATER",
+     "steps": 0,
+     "chance": 100
+    }
+   ]
+  }
+ ]
+}

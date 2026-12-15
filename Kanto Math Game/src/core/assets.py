@@ -160,6 +160,7 @@ class AssetManager:
 
         self.shiny_sfx = self._load_sound("shiny.ogg")
         self.heal_sfx = self._load_sound("heal.ogg")
+        self.page_sfx = self._load_sound("page_flip.wav")   # (the Journal's page turn: our own, dev/builders/make_page_flip_sound.py)
         self.alert_sfx = self._load_sound("scene_alert.wav")   # (a story scene starts: someone's noticed you; our own chime)
         self.ui_sfx = {k: self._load_sound(f"ui_{k}.wav") for k in ("select", "back", "correct", "wrong")}
         self.music_playlist = self._load_music()
@@ -186,6 +187,8 @@ class AssetManager:
         target_dir = self.pokemon_sprites_dir
         target_map = self.sprite_map
         fname_lower = f"{p_id}.png"
+        if form == "eternamax":   # (Eternamax Eternatus: its picture is filed as 890's Gigantamax)
+            form = "gmax"
 
         if p_id >= 2000 and fname_lower in target_map:
             form = "normal"
@@ -364,10 +367,9 @@ class AssetManager:
 
     @staticmethod
     def time_of_day(now=None):
-        """"night" (8pm-6am), "eve" (5pm-8pm) or "" (day), from the clock."""
-        import datetime
-        hour = (now or __import__("src.world.game_clock", fromlist=["now"]).now()).hour   # (the game's clock)
-        return "night" if hour < 6 or hour >= 20 else "eve" if hour >= 17 else ""
+        """"night" (8pm-6am), "eve" (5pm-8pm) or "" (day), from the game's clock (src/world/game_clock.py)."""
+        from src.world import game_clock
+        return game_clock.battle_tag(now)
 
     def _for_time_of_day(self, files, now=None):
         """Battle backgrounds for this time of day: the evening or night ones (named ..._eve.png /

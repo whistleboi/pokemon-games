@@ -1,0 +1,1701 @@
+{
+ "_about": "The Orange League bracket's entrants (12-13): kanto_handoff/orange_rom_tools/ocup.py, read by src/world/orange_cup.py. Fixed levels, never raised.",
+ "trainers": [
+  {
+   "name": "Cissy",
+   "shown": "Cissy",
+   "class": "GYM_LEADER",
+   "sprite": "cissy_oi.png",
+   "special": true,
+   "team": [
+    {
+     "id": 117,
+     "level": 47,
+     "moves": [
+      "WATER-GUN",
+      "HYDRO-PUMP",
+      "ICE-BEAM",
+      "FLIP-TURN"
+     ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 9,
+     "level": 47,
+     "moves": [
+      "HYDRO-PUMP",
+      "SHELL-SMASH",
+      "ICE-BEAM",
+      "DARK-PULSE"
+     ],
+     "nature": "MODEST",
+     "evs": {
+      "HP": 4,
+      "SPATK": 252,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 121,
+     "level": 47,
+     "moves": [
+      "HYDRO-PUMP",
+      "ICE-BEAM",
+      "THUNDERBOLT",
+      "RECOVER"
+     ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 91,
+     "level": 47,
+     "moves": [
+      "SHELL-SMASH",
+      "ICICLE-SPEAR",
+      "ROCK-BLAST",
+      "HYDRO-PUMP"
+     ],
+     "nature": "NAIVE",
+     "evs": {
+      "ATTACK": 120,
+      "SPATK": 136,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 131,
+     "level": 47,
+     "moves": [
+      "FREEZE-DRY",
+      "HYDRO-PUMP",
+      "ALLURING-VOICE",
+      "THUNDERBOLT"
+     ],
+     "nature": "MODEST",
+     "evs": {
+      "DEFENSE": 196,
+      "SPATK": 252,
+      "SPEED": 60
+     },
+     "item": "MYSTIC_WATER"
+    },
+    {
+     "id": 55,
+     "level": 48,
+     "moves": [
+      "HYDRO-PUMP",
+      "ICE-BEAM",
+      "PSYCHIC",
+      "FLIP-TURN"
+     ],
+     "nature": "MODEST",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
+     "item": null
+    }
+   ],
+   "hello": "Cissy: Since Mikan, I've been training every day. This time I'm hitting the target!",
+   "lost": "Cissy: Bullseye... for you, not me."
+  },
+  {
+   "name": "Danny",
+   "shown": "Danny",
+   "class": "GYM_LEADER",
+   "sprite": "danny_oi.png",
+   "special": true,
+   "team": [
+    {
+     "id": 76,
+     "level": 47,
+     "moves": [
+      "STEALTH-ROCK",
+      "EARTHQUAKE",
+      "STONE-EDGE",
+      "EXPLOSION"
+     ],
+     "nature": "ADAMANT",
+     "evs": {
+      "ATTACK": 252,
+      "DEFENSE": 4,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 101,
+     "level": 47,
+     "moves": [
+      "EXPLOSION",
+      "THUNDERBOLT",
+      "VOLT-SWITCH",
+      "SIGNAL-BEAM"
+     ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 68,
+     "level": 47,
+     "moves": [
+      "CLOSE-COMBAT",
+      "KNOCK-OFF",
+      "BULLET-PUNCH",
+      "FACADE"
+     ],
+     "nature": "ADAMANT",
+     "evs": {
+      "ATTACK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 123,
+     "level": 47,
+     "moves": [
+      "CUT",
+      "SWORDS-DANCE",
+      "DUAL-WINGBEAT",
+      "CLOSE-COMBAT"
+     ],
+     "nature": "JOLLY",
+     "evs": {
+      "ATTACK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 31,
+     "level": 47,
+     "moves": [
+      "ICE-BEAM",
+      "STEALTH-ROCK",
+      "EARTH-POWER",
+      "SLUDGE-WAVE"
+     ],
+     "nature": "TIMID",
+     "evs": {
+      "HP": 48,
+      "SPATK": 252,
+      "SPEED": 208
+     },
+     "item": null
+    },
+    {
+     "id": 130,
+     "level": 48,
+     "moves": [
+      "DRAGON-DANCE",
+      "WATERFALL",
+      "EARTHQUAKE",
+      "SCALE-SHOT"
+     ],
+     "nature": "ADAMANT",
+     "evs": {
+      "ATTACK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
+     "item": "SOFT_SAND"
+    }
+   ],
+   "hello": "Danny: No geysers, no sleds - just a straight battle. I like it!",
+   "lost": "Danny: You win this one too. Navel's proud of you!"
+  },
+  {
+   "name": "Rudy",
+   "shown": "Rudy",
+   "class": "GYM_LEADER",
+   "sprite": "rudy_oi.png",
+   "special": true,
+   "team": [
+    {
+     "id": 125,
+     "level": 47,
+     "moves": [
+      "THUNDER-PUNCH",
+      "QUICK-ATTACK",
+      "THUNDERBOLT",
+      "VOLT-SWITCH"
+     ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 103,
+     "level": 47,
+     "moves": [
+      "EGG-BOMB",
+      "LEAF-STORM",
+      "PSYSHOCK",
+      "ANCIENT-POWER"
+     ],
+     "nature": "MODEST",
+     "evs": {
+      "DEFENSE": 4,
+      "SPATK": 252,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 121,
+     "level": 47,
+     "moves": [
+      "THUNDERBOLT",
+      "WATER-GUN",
+      "HYDRO-PUMP",
+      "ICE-BEAM"
+     ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 135,
+     "level": 47,
+     "moves": [
+      "CALM-MIND",
+      "THUNDERBOLT",
+      "ALLURING-VOICE",
+      "VOLT-SWITCH"
+     ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 71,
+     "level": 47,
+     "moves": [
+      "STRENGTH-SAP",
+      "POWER-WHIP",
+      "POISON-JAB",
+      "KNOCK-OFF"
+     ],
+     "nature": "ADAMANT",
+     "evs": {
+      "ATTACK": 252,
+      "DEFENSE": 4,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 134,
+     "level": 48,
+     "moves": [
+      "SCALD",
+      "WISH",
+      "PROTECT",
+      "FLIP-TURN"
+     ],
+     "nature": "BOLD",
+     "evs": {
+      "HP": 252,
+      "DEFENSE": 252,
+      "SPDEF": 4
+     },
+     "item": "MAGNET"
+    }
+   ],
+   "hello": "Rudy: Electric, Grass, Water - and three more! Ready for a real six-on-six?",
+   "lost": "Rudy: Mahri will never let me forget this one..."
+  },
+  {
+   "name": "Luana",
+   "shown": "Luana",
+   "class": "GYM_LEADER",
+   "sprite": "luana_oi.png",
+   "special": true,
+   "team": [
+    {
+     "id": 65,
+     "level": 48,
+     "moves": [
+      "PSYCHIC",
+      "HYPER-BEAM",
+      "REFLECT",
+      "NASTY-PLOT"
+     ],
+     "nature": "TIMID",
+     "evs": {
+      "DEFENSE": 4,
+      "SPATK": 252,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 105,
+     "level": 48,
+     "moves": [
+      "BONEMERANG",
+      "DOUBLE-EDGE",
+      "SWORDS-DANCE",
+      "KNOCK-OFF"
+     ],
+     "nature": "ADAMANT",
+     "evs": {
+      "HP": 252,
+      "ATTACK": 252,
+      "SPEED": 4
+     },
+     "item": "THICK_CLUB"
+    },
+    {
+     "id": 97,
+     "level": 48,
+     "moves": [
+      "NASTY-PLOT",
+      "PSYCHIC",
+      "GRASS-KNOT",
+      "THUNDER-WAVE"
+     ],
+     "nature": "MODEST",
+     "evs": {
+      "HP": 168,
+      "SPATK": 220,
+      "SPEED": 120
+     },
+     "item": null
+    },
+    {
+     "id": 124,
+     "level": 48,
+     "moves": [
+      "ICE-BEAM",
+      "PSYCHIC",
+      "FOCUS-BLAST",
+      "LOVELY-KISS"
+     ],
+     "nature": "TIMID",
+     "evs": {
+      "DEFENSE": 4,
+      "SPATK": 252,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 80,
+     "level": 48,
+     "moves": [
+      "CALM-MIND",
+      "PSYCHIC-NOISE",
+      "SCALD",
+      "SLACK-OFF"
+     ],
+     "nature": "BOLD",
+     "evs": {
+      "HP": 252,
+      "DEFENSE": 252,
+      "SPDEF": 4
+     },
+     "item": null
+    },
+    {
+     "id": 196,
+     "level": 49,
+     "moves": [
+      "CALM-MIND",
+      "PSYSHOCK",
+      "DRAINING-KISS",
+      "SHADOW-BALL"
+     ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
+     "item": "TWISTED_SPOON"
+    }
+   ],
+   "hello": "Luana: My son Travis says hello. Now, show me that bond with your Pokémon again!",
+   "lost": "Luana: Your team works as one. Just like before."
+  },
+  {
+   "name": "{rival_name}",
+   "shown": "{rival_name}",
+   "class": "RIVAL",
+   "sprite": "{rival_character}",
+   "special": true,
+   "team": [
+    {
+     "id": 133,
+     "level": 48,
+     "moves": [
+      "RETURN",
+      "QUICK-ATTACK",
+      "BITE",
+      "CHARM"
+     ],
+     "nature": "ADAMANT",
+     "evs": {
+      "ATTACK": 236,
+      "DEFENSE": 36,
+      "SPEED": 236
+     },
+     "item": null
+    },
+    {
+     "id": 34,
+     "level": 48,
+     "moves": [
+      "EARTH-POWER",
+      "SLUDGE-WAVE",
+      "ICE-BEAM",
+      "FLAMETHROWER"
+     ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 31,
+     "level": 48,
+     "moves": [
+      "STEALTH-ROCK",
+      "EARTH-POWER",
+      "SLUDGE-WAVE",
+      "ICE-BEAM"
+     ],
+     "nature": "TIMID",
+     "evs": {
+      "HP": 48,
+      "SPATK": 252,
+      "SPEED": 208
+     },
+     "item": null
+    },
+    {
+     "id": 59,
+     "level": 48,
+     "moves": [
+      "FLARE-BLITZ",
+      "EXTREME-SPEED",
+      "CLOSE-COMBAT",
+      "MORNING-SUN"
+     ],
+     "nature": "ADAMANT",
+     "evs": {
+      "HP": 160,
+      "ATTACK": 252,
+      "SPEED": 96
+     },
+     "item": null
+    },
+    {
+     "id": 76,
+     "level": 48,
+     "moves": [
+      "STEALTH-ROCK",
+      "EARTHQUAKE",
+      "STONE-EDGE",
+      "EXPLOSION"
+     ],
+     "nature": "ADAMANT",
+     "evs": {
+      "ATTACK": 252,
+      "DEFENSE": 4,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 9,
+     "level": 49,
+     "moves": [
+      "SHELL-SMASH",
+      "HYDRO-PUMP",
+      "ICE-BEAM",
+      "DARK-PULSE"
+     ],
+     "nature": "MODEST",
+     "evs": {
+      "HP": 4,
+      "SPATK": 252,
+      "SPEED": 252
+     },
+     "item": "MYSTIC_WATER"
+    }
+   ],
+   "hello": "{rival_name}: Ha! I knew they'd put us in the same bracket. Smell ya in the next round - oh wait, I'm beating you!",
+   "lost": "{rival_name}: Ugh! Lucky again... Next tournament, I swear!"
+  },
+  {
+   "name": "Prima",
+   "shown": "Prima",
+   "class": "ELITE_FOUR",
+   "sprite": "prima_oi.png",
+   "special": true,
+   "team": [
+    {
+     "id": 87,
+     "level": 48,
+     "moves": [
+      "AURORA-BEAM",
+      "ICE-BEAM",
+      "BLIZZARD",
+      "SURF"
+     ],
+     "nature": "TIMID",
+     "evs": {
+      "DEFENSE": 4,
+      "SPATK": 252,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 91,
+     "level": 48,
+     "moves": [
+      "ICICLE-SPEAR",
+      "CLAMP",
+      "SHELL-SMASH",
+      "ROCK-BLAST"
+     ],
+     "nature": "NAIVE",
+     "evs": {
+      "ATTACK": 120,
+      "SPATK": 136,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 131,
+     "level": 48,
+     "moves": [
+      "BODY-SLAM",
+      "ICE-BEAM",
+      "FREEZE-DRY",
+      "HYDRO-PUMP"
+     ],
+     "nature": "MODEST",
+     "evs": {
+      "DEFENSE": 196,
+      "SPATK": 252,
+      "SPEED": 60
+     },
+     "item": "NEVER_MELT_ICE"
+    },
+    {
+     "id": 124,
+     "level": 48,
+     "moves": [
+      "ICE-PUNCH",
+      "BLIZZARD",
+      "ICE-BEAM",
+      "LOVELY-KISS"
+     ],
+     "nature": "TIMID",
+     "evs": {
+      "DEFENSE": 4,
+      "SPATK": 252,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 80,
+     "level": 48,
+     "moves": [
+      "MEGA-PUNCH",
+      "DISABLE",
+      "AMNESIA",
+      "CALM-MIND"
+     ],
+     "nature": "BOLD",
+     "evs": {
+      "HP": 252,
+      "DEFENSE": 252,
+      "SPDEF": 4
+     },
+     "item": null
+    },
+    {
+     "id": 73,
+     "level": 49,
+     "moves": [
+      "KNOCK-OFF",
+      "FLIP-TURN",
+      "RAPID-SPIN",
+      "SLUDGE-BOMB"
+     ],
+     "nature": "JOLLY",
+     "evs": {
+      "HP": 252,
+      "DEFENSE": 120,
+      "SPEED": 136
+     },
+     "item": null
+    }
+   ],
+   "hello": "Prima: I came to watch the young trainers of the islands. I couldn't resist joining in!",
+   "lost": "Prima: Beautiful. Like the sea on a calm day."
+  },
+  {
+   "name": "Misty",
+   "shown": "Misty",
+   "class": "PKMN_TRAINER",
+   "sprite": "oi_misty.png",
+   "special": false,
+   "team": [
+    {
+     "id": 121,
+     "level": 46,
+     "moves": [
+      "WATER-GUN",
+      "TACKLE",
+      "HYDRO-PUMP",
+      "ICE-BEAM"
+     ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 54,
+     "level": 46,
+     "moves": [
+      "CONFUSION",
+      "PSYCHIC",
+      "WATER-GUN",
+      "DISABLE"
+     ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 240,
+      "SPEED": 240
+     },
+     "item": null
+    },
+    {
+     "id": 117,
+     "level": 46,
+     "moves": [
+      "BUBBLE",
+      "SMOKESCREEN",
+      "HYDRO-PUMP",
+      "ICE-BEAM"
+     ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 186,
+     "level": 46,
+     "moves": [
+      "HYDRO-PUMP",
+      "FOCUS-BLAST",
+      "BOUNCE",
+      "DOUBLE-SLAP"
+     ],
+     "nature": "BOLD",
+     "evs": {
+      "HP": 252,
+      "DEFENSE": 120,
+      "SPATK": 76,
+      "SPEED": 56
+     },
+     "item": null
+    },
+    {
+     "id": 130,
+     "level": 46,
+     "moves": [
+      "HYDRO-PUMP",
+      "HURRICANE",
+      "CRUNCH",
+      "HYPER-BEAM"
+     ],
+     "nature": "ADAMANT",
+     "evs": {
+      "ATTACK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 176,
+     "level": 47,
+     "moves": [
+      "METRONOME",
+      "CHARM",
+      "SAFEGUARD",
+      "NASTY-PLOT"
+     ],
+     "nature": "TIMID",
+     "evs": {
+      "DEFENSE": 4,
+      "SPATK": 252,
+      "SPEED": 252
+     },
+     "item": null
+    }
+   ],
+   "hello": "Misty: Don't think I'll go easy on you just because we're friends!",
+   "lost": "Misty: Hmph! Well... you deserved that one."
+  },
+  {
+   "name": "Tracey",
+   "shown": "Tracey",
+   "class": "PKMN_TRAINER",
+   "sprite": "tracey_oi.png",
+   "special": false,
+   "team": [
+    {
+     "id": 123,
+     "level": 46,
+     "moves": [
+      "SWORDS-DANCE",
+      "SLASH",
+      "QUICK-ATTACK",
+      "DOUBLE-TEAM"
+     ],
+     "nature": "JOLLY",
+     "evs": {
+      "ATTACK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 184,
+     "level": 46,
+     "moves": [
+      "WATER-GUN",
+      "BELLY-DRUM",
+      "PLAY-ROUGH",
+      "LIQUIDATION"
+     ],
+     "nature": "ADAMANT",
+     "evs": {
+      "HP": 4,
+      "ATTACK": 252,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 49,
+     "level": 46,
+     "moves": [
+      "SLEEP-POWDER",
+      "TACKLE",
+      "QUIVER-DANCE",
+      "BUG-BUZZ"
+     ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 127,
+     "level": 46,
+     "moves": [
+      "SWORDS-DANCE",
+      "RETURN",
+      "QUICK-ATTACK",
+      "CLOSE-COMBAT"
+     ],
+     "nature": "JOLLY",
+     "evs": {
+      "ATTACK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 12,
+     "level": 46,
+     "moves": [
+      "QUIVER-DANCE",
+      "HURRICANE",
+      "BUG-BUZZ",
+      "SLEEP-POWDER"
+     ],
+     "nature": "TIMID",
+     "evs": {
+      "DEFENSE": 4,
+      "SPATK": 252,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 55,
+     "level": 47,
+     "moves": [
+      "HYDRO-PUMP",
+      "ICE-BEAM",
+      "PSYCHIC",
+      "FLIP-TURN"
+     ],
+     "nature": "MODEST",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
+     "item": null
+    }
+   ],
+   "hello": "Tracey: I've sketched every one of your battles. Now I'm in one! Let's go, Scyther!",
+   "lost": "Tracey: Amazing! I've got to draw that last move."
+  },
+  {
+   "name": "Ash",
+   "shown": "Ash",
+   "class": "PKMN_TRAINER",
+   "sprite": "ash_oi.png",
+   "special": false,
+   "team": [
+    {
+     "id": 25,
+     "level": 47,
+     "moves": [
+      "THUNDERBOLT",
+      "THUNDER",
+      "QUICK-ATTACK",
+      "AGILITY"
+     ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
+     "item": "LIGHT_BALL"
+    },
+    {
+     "id": 131,
+     "level": 47,
+     "moves": [
+      "ICE-BEAM",
+      "WATER-GUN",
+      "FREEZE-DRY",
+      "HYDRO-PUMP"
+     ],
+     "nature": "MODEST",
+     "evs": {
+      "DEFENSE": 196,
+      "SPATK": 252,
+      "SPEED": 60
+     },
+     "item": null
+    },
+    {
+     "id": 18,
+     "level": 47,
+     "moves": [
+      "WING-ATTACK",
+      "QUICK-ATTACK",
+      "DOUBLE-EDGE",
+      "GUST"
+     ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 57,
+     "level": 47,
+     "moves": [
+      "THRASH",
+      "MEGA-KICK",
+      "SEISMIC-TOSS",
+      "SCRATCH"
+     ],
+     "nature": "JOLLY",
+     "evs": {
+      "ATTACK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 12,
+     "level": 47,
+     "moves": [
+      "SLEEP-POWDER",
+      "STUN-SPORE",
+      "WHIRLWIND",
+      "TACKLE"
+     ],
+     "nature": "TIMID",
+     "evs": {
+      "DEFENSE": 4,
+      "SPATK": 252,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 93,
+     "level": 48,
+     "moves": [
+      "LICK",
+      "NASTY-PLOT",
+      "SHADOW-BALL",
+      "SLUDGE-BOMB"
+     ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
+     "item": null
+    }
+   ],
+   "hello": "Ash: My old team's with you now, so I brought my other friends. Pikachu, I choose you!",
+   "lost": "Ash: Aww, man! That was a great battle, though!"
+  },
+  {
+   "name": "Professor Ivy",
+   "shown": "Professor Ivy",
+   "class": "PROFESSOR",
+   "sprite": "prof_ivy.png",
+   "special": false,
+   "team": [
+    {
+     "id": 9501,
+     "level": 46,
+     "moves": [
+      "QUIVER-DANCE",
+      "HURRICANE",
+      "BUG-BUZZ",
+      "SLEEP-POWDER"
+     ],
+     "nature": "TIMID",
+     "evs": {
+      "DEFENSE": 4,
+      "SPATK": 252,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 9505,
+     "level": 46,
+     "moves": [
+      "STEALTH-ROCK",
+      "EARTH-POWER",
+      "SLUDGE-WAVE",
+      "ICE-BEAM"
+     ],
+     "nature": "TIMID",
+     "evs": {
+      "HP": 48,
+      "SPATK": 252,
+      "SPEED": 208
+     },
+     "item": null
+    },
+    {
+     "id": 9508,
+     "level": 46,
+     "moves": [
+      "EARTH-POWER",
+      "SLUDGE-WAVE",
+      "ICE-BEAM",
+      "FLAMETHROWER"
+     ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 9509,
+     "level": 46,
+     "moves": [
+      "GIGA-DRAIN",
+      "SLUDGE-BOMB",
+      "STRENGTH-SAP",
+      "SLEEP-POWDER"
+     ],
+     "nature": "BOLD",
+     "evs": {
+      "HP": 252,
+      "DEFENSE": 252,
+      "SPDEF": 4
+     },
+     "item": null
+    },
+    {
+     "id": 9515,
+     "level": 46,
+     "moves": [
+      "STRENGTH-SAP",
+      "POWER-WHIP",
+      "POISON-JAB",
+      "KNOCK-OFF"
+     ],
+     "nature": "ADAMANT",
+     "evs": {
+      "ATTACK": 252,
+      "DEFENSE": 4,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 9517,
+     "level": 47,
+     "moves": [
+      "DRAGON-DANCE",
+      "WATERFALL",
+      "EARTHQUAKE",
+      "SCALE-SHOT"
+     ],
+     "nature": "ADAMANT",
+     "evs": {
+      "ATTACK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
+     "item": null
+    }
+   ],
+   "hello": "Professor Ivy: Valencia's Pokémon are a little different. Let me show you how different!",
+   "lost": "Professor Ivy: Fascinating! I'll be writing about this battle."
+  },
+  {
+   "name": "Brock",
+   "shown": "Brock",
+   "class": "PKMN_TRAINER",
+   "sprite": "brock.png",
+   "special": false,
+   "team": [
+    {
+     "id": 95,
+     "level": 46,
+     "moves": [
+      "ROCK-THROW",
+      "DIG",
+      "BIND",
+      "TACKLE"
+     ],
+     "nature": "JOLLY",
+     "evs": {
+      "HP": 76,
+      "ATTACK": 236,
+      "SPEED": 196
+     },
+     "item": null
+    },
+    {
+     "id": 76,
+     "level": 46,
+     "moves": [
+      "SEISMIC-TOSS",
+      "MEGA-PUNCH",
+      "DIG",
+      "TACKLE"
+     ],
+     "nature": "ADAMANT",
+     "evs": {
+      "ATTACK": 252,
+      "DEFENSE": 4,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 38,
+     "level": 46,
+     "moves": [
+      "FLAMETHROWER",
+      "FIRE-SPIN",
+      "QUICK-ATTACK",
+      "AGILITY"
+     ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 42,
+     "level": 46,
+     "moves": [
+      "WING-ATTACK",
+      "SUPERSONIC",
+      "SONIC-BOOM",
+      "WHIRLWIND"
+     ],
+     "nature": "JOLLY",
+     "evs": {
+      "HP": 248,
+      "DEFENSE": 244,
+      "SPEED": 16
+     },
+     "item": null
+    },
+    {
+     "id": 141,
+     "level": 46,
+     "moves": [
+      "SWORDS-DANCE",
+      "LIQUIDATION",
+      "STONE-EDGE",
+      "SUPERPOWER"
+     ],
+     "nature": "ADAMANT",
+     "evs": {
+      "ATTACK": 252,
+      "DEFENSE": 4,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 139,
+     "level": 47,
+     "moves": [
+      "SHELL-SMASH",
+      "HYDRO-PUMP",
+      "ICE-BEAM",
+      "EARTH-POWER"
+     ],
+     "nature": "TIMID",
+     "evs": {
+      "DEFENSE": 4,
+      "SPATK": 252,
+      "SPEED": 252
+     },
+     "item": "HARD_STONE"
+    }
+   ],
+   "hello": "Brock: Professor Ivy gave me the day off. Let's see what my rock-hard resolve can do!",
+   "lost": "Brock: You've grown so much. Even my Onix can see it."
+  },
+  {
+   "name": "Tad",
+   "shown": "Tad",
+   "class": "PKMN_TRAINER",
+   "sprite": "tad_oi.png",
+   "special": false,
+   "team": [
+    {
+     "id": 62,
+     "level": 46,
+     "moves": [
+      "ICE-BEAM",
+      "HYPNOSIS",
+      "WATER-GUN",
+      "DOUBLE-TEAM"
+     ],
+     "nature": "CAREFUL",
+     "evs": {
+      "HP": 248,
+      "SPDEF": 164,
+      "SPEED": 96
+     },
+     "item": null
+    },
+    {
+     "id": 26,
+     "level": 46,
+     "moves": [
+      "NASTY-PLOT",
+      "THUNDERBOLT",
+      "FOCUS-BLAST",
+      "SURF"
+     ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 59,
+     "level": 46,
+     "moves": [
+      "FLARE-BLITZ",
+      "EXTREME-SPEED",
+      "CLOSE-COMBAT",
+      "MORNING-SUN"
+     ],
+     "nature": "ADAMANT",
+     "evs": {
+      "HP": 160,
+      "ATTACK": 252,
+      "SPEED": 96
+     },
+     "item": null
+    },
+    {
+     "id": 112,
+     "level": 46,
+     "moves": [
+      "STEALTH-ROCK",
+      "EARTHQUAKE",
+      "STONE-EDGE",
+      "SWORDS-DANCE"
+     ],
+     "nature": "ADAMANT",
+     "evs": {
+      "HP": 248,
+      "ATTACK": 16,
+      "SPDEF": 244
+     },
+     "item": null
+    },
+    {
+     "id": 103,
+     "level": 46,
+     "moves": [
+      "LEAF-STORM",
+      "PSYSHOCK",
+      "ANCIENT-POWER",
+      "GIGA-DRAIN"
+     ],
+     "nature": "MODEST",
+     "evs": {
+      "DEFENSE": 4,
+      "SPATK": 252,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 130,
+     "level": 47,
+     "moves": [
+      "DRAGON-DANCE",
+      "WATERFALL",
+      "EARTHQUAKE",
+      "SCALE-SHOT"
+     ],
+     "nature": "ADAMANT",
+     "evs": {
+      "ATTACK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
+     "item": null
+    }
+   ],
+   "hello": "Tad: Poliwrath and I have been training for this day. Let's battle!",
+   "lost": "Tad: We'll train even harder. See you next time!"
+  },
+  {
+   "name": "Marina",
+   "shown": "Marina",
+   "class": "PKMN_TRAINER",
+   "sprite": "oi_marina.png",
+   "special": false,
+   "team": [
+    {
+     "id": 55,
+     "level": 46,
+     "moves": [
+      "CONFUSION",
+      "HYDRO-PUMP",
+      "ICE-BEAM",
+      "PSYCHIC"
+     ],
+     "nature": "MODEST",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 119,
+     "level": 46,
+     "moves": [
+      "WATERFALL",
+      "KNOCK-OFF",
+      "DRILL-RUN",
+      "MEGAHORN"
+     ],
+     "nature": "ADAMANT",
+     "evs": {
+      "HP": 64,
+      "ATTACK": 252,
+      "SPEED": 192
+     },
+     "item": null
+    },
+    {
+     "id": 99,
+     "level": 46,
+     "moves": [
+      "SWORDS-DANCE",
+      "CRABHAMMER",
+      "KNOCK-OFF",
+      "HIGH-HORSEPOWER"
+     ],
+     "nature": "ADAMANT",
+     "evs": {
+      "ATTACK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 73,
+     "level": 46,
+     "moves": [
+      "WRAP",
+      "POISON-STING",
+      "KNOCK-OFF",
+      "FLIP-TURN"
+     ],
+     "nature": "JOLLY",
+     "evs": {
+      "HP": 252,
+      "DEFENSE": 120,
+      "SPEED": 136
+     },
+     "item": null
+    },
+    {
+     "id": 171,
+     "level": 46,
+     "moves": [
+      "SCALD",
+      "THUNDERBOLT",
+      "VOLT-SWITCH",
+      "TOXIC"
+     ],
+     "nature": "CALM",
+     "evs": {
+      "HP": 88,
+      "DEFENSE": 172,
+      "SPDEF": 248
+     },
+     "item": null
+    },
+    {
+     "id": 130,
+     "level": 47,
+     "moves": [
+      "DRAGON-DANCE",
+      "WATERFALL",
+      "EARTHQUAKE",
+      "SCALE-SHOT"
+     ],
+     "nature": "ADAMANT",
+     "evs": {
+      "ATTACK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
+     "item": null
+    }
+   ],
+   "hello": "Marina: My Golduck's been itching for a rematch since Route 57!",
+   "lost": "Marina: Wow. You're the real deal."
+  },
+  {
+   "name": "Kay",
+   "shown": "Kay",
+   "class": "ACTRESS",
+   "sprite": "kay_oi.png",
+   "special": false,
+   "team": [
+    {
+     "id": 26,
+     "level": 46,
+     "moves": [
+      "THUNDER-SHOCK",
+      "MEGA-PUNCH",
+      "NASTY-PLOT",
+      "THUNDERBOLT"
+     ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 36,
+     "level": 46,
+     "moves": [
+      "STEALTH-ROCK",
+      "MOONBLAST",
+      "MOONLIGHT",
+      "THUNDER-WAVE"
+     ],
+     "nature": "BOLD",
+     "evs": {
+      "HP": 252,
+      "DEFENSE": 252,
+      "SPDEF": 4
+     },
+     "item": null
+    },
+    {
+     "id": 40,
+     "level": 46,
+     "moves": [
+      "STEALTH-ROCK",
+      "HYPER-VOICE",
+      "DAZZLING-GLEAM",
+      "FIRE-BLAST"
+     ],
+     "nature": "TIMID",
+     "evs": {
+      "HP": 4,
+      "SPATK": 252,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 124,
+     "level": 46,
+     "moves": [
+      "ICE-BEAM",
+      "PSYCHIC",
+      "FOCUS-BLAST",
+      "LOVELY-KISS"
+     ],
+     "nature": "TIMID",
+     "evs": {
+      "DEFENSE": 4,
+      "SPATK": 252,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 122,
+     "level": 46,
+     "moves": [
+      "NASTY-PLOT",
+      "DAZZLING-GLEAM",
+      "FOCUS-BLAST",
+      "PSYSHOCK"
+     ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 113,
+     "level": 47,
+     "moves": [
+      "SEISMIC-TOSS",
+      "SOFT-BOILED",
+      "THUNDER-WAVE",
+      "STEALTH-ROCK"
+     ],
+     "nature": "BOLD",
+     "evs": {
+      "HP": 8,
+      "DEFENSE": 252,
+      "SPDEF": 248
+     },
+     "item": null
+    }
+   ],
+   "hello": "Kay: Lights, camera... battle! The whole Showboat is watching!",
+   "lost": "Kay: Bravo! That deserves a standing ovation."
+  },
+  {
+   "name": "Jessie & James",
+   "shown": "Mysterious Duo",
+   "class": "TEAM_ROCKET",
+   "sprite": "oi_rocket_trio.png",
+   "special": false,
+   "team": [
+    {
+     "id": 24,
+     "level": 46,
+     "moves": [
+      "BITE",
+      "POISON-STING",
+      "WRAP",
+      "GLARE"
+     ],
+     "nature": "ADAMANT",
+     "evs": {
+      "ATTACK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 110,
+     "level": 46,
+     "moves": [
+      "SLUDGE",
+      "SMOG",
+      "SMOKESCREEN",
+      "TACKLE"
+     ],
+     "nature": "BOLD",
+     "evs": {
+      "HP": 252,
+      "DEFENSE": 212,
+      "SPEED": 44
+     },
+     "item": null
+    },
+    {
+     "id": 71,
+     "level": 46,
+     "moves": [
+      "RAZOR-LEAF",
+      "VINE-WHIP",
+      "SLEEP-POWDER",
+      "DOUBLE-EDGE"
+     ],
+     "nature": "ADAMANT",
+     "evs": {
+      "ATTACK": 252,
+      "DEFENSE": 4,
+      "SPEED": 252
+     },
+     "item": null
+    },
+    {
+     "id": 52,
+     "level": 46,
+     "moves": [
+      "FURY-SWIPES",
+      "SCRATCH",
+      "BITE",
+      "FAKE-OUT"
+     ],
+     "nature": "ADAMANT",
+     "evs": {
+      "ATTACK": 236,
+      "DEFENSE": 76,
+      "SPEED": 196
+     },
+     "item": null
+    },
+    {
+     "id": 108,
+     "level": 46,
+     "moves": [
+      "WRAP",
+      "SUPERSONIC",
+      "STOMP",
+      "SLAM"
+     ],
+     "nature": "BRAVE",
+     "evs": {
+      "HP": 36,
+      "ATTACK": 236,
+      "SPATK": 196,
+      "SPEED": 36
+     },
+     "item": null
+    },
+    {
+     "id": 42,
+     "level": 47,
+     "moves": [
+      "BRAVE-BIRD",
+      "ROOST",
+      "TAUNT",
+      "SUPER-FANG"
+     ],
+     "nature": "JOLLY",
+     "evs": {
+      "HP": 248,
+      "DEFENSE": 244,
+      "SPEED": 16
+     },
+     "item": null
+    }
+   ],
+   "hello": "Mysterious Duo: We're just two ordinary trainers! Nothing to see here! ...Meowth, that's right!",
+   "lost": "Jessie: Our disguises! James: We're blasting off agaaain!"
+  }
+ ]
+}

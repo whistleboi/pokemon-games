@@ -49,6 +49,98 @@ MOON_STONE_LINES = {29, 30, 32, 33, 35, 39, 300, 517}  # Nidoran lines, Clefairy
 ULTRA_BEASTS = {793, 794, 795, 796, 797, 798, 799, 803, 804, 805, 806}
 STATUS_BONUS = {"sleep": 2.5, "freeze": 2.5, "paralysis": 1.5, "poison": 1.5, "toxic": 1.5, "burn": 1.5}
 
+# ---- S11 catch hooks (Systems 2, 12-14): all off unless a region or a caller asks ----
+# (a) Per-ball odds. Hisui's balls, from Bulbapedia's Legends: Arceus ball pages: ball -> (label, plain,
+#     boosted, when). "flying": boosted on a flying encounter (the caller passes flying=True); "unseen":
+#     boosted unless the Pokemon noticed you (in a battle it always counts as unseen, as in the game).
+#     RANGE is how far each throws, in tiles, for an overworld thrower (the game gives no figures: ours).
+HISUI_BALLS = {
+    "FEATHER_BALL": ("FEATHER BALL", 1.0, 1.25, "flying"), "WING_BALL": ("WING BALL", 1.25, 2.0, "flying"),
+    "JET_BALL": ("JET BALL", 2.0, 2.75, "flying"),
+    "HISUI_HEAVY_BALL": ("HEAVY BALL", 1.0, 1.25, "unseen"), "LEADEN_BALL": ("LEADEN BALL", 1.75, 2.0, "unseen"),
+    "GIGATON_BALL": ("GIGATON BALL", 2.5, 2.75, "unseen"),
+}
+RANGE = {"FEATHER_BALL": 8, "WING_BALL": 9, "JET_BALL": 10,
+         "HISUI_HEAVY_BALL": 3, "LEADEN_BALL": 3, "GIGATON_BALL": 3}
+DEFAULT_RANGE = 5
+for _b, (_label, _plain, _boost, _when) in HISUI_BALLS.items():
+    BALLS[_b] = (_label, _plain)
+BALL_TEXT.update({
+    "FEATHER_BALL": "Flies far and straight. Better on flying Pokemon (x1.25).",
+    "WING_BALL": "Flies far and straight (x1.25). Better on flying Pokemon (x2).",
+    "JET_BALL": "Flies farthest and straight (x2). Better on flying Pokemon (x2.75).",
+    "HISUI_HEAVY_BALL": "Heavy and short. Better on a Pokemon that hasn't seen you (x1.25).",
+    "LEADEN_BALL": "Heavy and short (x1.75). Better on a Pokemon that hasn't seen you (x2).",
+    "GIGATON_BALL": "Heavy and short (x2.5). Better on a Pokemon that hasn't seen you (x2.75).",
+})
+# A region's own ball rules: BALL_HOOKS[ball] = fn(game, target, ctx) -> multiplier, or None for the
+# usual. ctx holds turn, fishing, terrain, flying, noticed and kg (the target's weight).
+BALL_HOOKS = {}
+# (b) Sneaking up: a caller passes sneak="behind" (hit from behind, Legends: Arceus's back strike x1.75)
+#     or "unseen" (reached without being seen, Z-A's x1.5), or its own number.
+SNEAK = {"behind": 1.75, "unseen": 1.5}
+# (c) A catch-level cap a region sets: CAP_RULES[region] = a level, a list of levels by the region's
+#     badge count (past its end: no cap), or fn(game) -> level or None. Over it, no ball can be thrown.
+CAP_RULES = {}
+GALAR_BADGE_CAPS = (20, 25, 30, 35, 40, 45, 50, 55)   # (Sword / Shield: no badges Lv 20 ... 7 badges Lv 55, 8: any)
+CAP_LINE = "It's too strong! It won't let its guard down long enough to throw a ball."
+
+
+def set_cap(region, rule):
+    """A region's catch-level cap (see CAP_RULES); rule None takes it away."""
+    if rule is None:
+        CAP_RULES.pop(str(region).upper(), None)
+    else:
+        CAP_RULES[str(region).upper()] = rule
+
+
+def catch_cap(game):
+    """The highest level the player can catch right now, or None for no cap."""
+    story = game.story_manager
+    region = str(story.get_current_region()).upper()
+    rule = CAP_RULES.get(region)
+    if rule is None:
+        return None
+    if callable(rule):
+        return rule(game)
+    if isinstance(rule, (list, tuple)):
+        n = len((getattr(story, "badges", None) or {}).get(region, []))
+        return rule[n] if n < len(rule) else None
+    return int(rule)
+
+
+def blocked(game, target):
+    """The line to show when this Pokemon is over the catch cap (no ball can be thrown), else None."""
+    cap = catch_cap(game)
+    if cap is not None and int(getattr(target, "level", 1) or 1) > cap:
+        return CAP_LINE
+    return None
+
+
+def sneak_mult(sneak):
+    if not sneak:
+        return 1.0
+    if isinstance(sneak, (int, float)):
+        return float(sneak)
+    return SNEAK.get(str(sneak), 1.0)
+
+
+def battle_hooks(battle):
+    """A battle's S11 throw hooks from its options: "flying" (a flying encounter: True) and "sneak" (it
+    began from behind / unseen: "behind", "unseen" or a number). A battle never counts as noticed."""
+    opts = getattr(battle, "battle_options", None) or {}
+    out = {}
+    if opts.get("flying"):
+        out["flying"] = True
+    if opts.get("sneak"):
+        out["sneak"] = opts["sneak"]
+    return out
+
+
+def in_range(ball, tiles):
+    """Can this ball reach a Pokemon this many tiles away (for an overworld thrower)?"""
+    return tiles <= RANGE.get(ball, DEFAULT_RANGE)
+
 
 def owned(story, ball):
     if ball == POKE:
@@ -97,9 +189,18 @@ def label(ball):
     return BALLS.get(ball, (ball.replace("_", " "), 1.0))[0]
 
 
-def ball_bonus(ball, game, target, turn=1, fishing=False, terrain=""):
-    """The ball's multiplier for this throw (Gen 8/9 values)."""
+def ball_bonus(ball, game, target, turn=1, fishing=False, terrain="", flying=False, noticed=False):
+    """The ball's multiplier for this throw (Gen 8/9 values; Hisui's balls and BALL_HOOKS above)."""
     bonus = BALLS.get(ball, (None, 1.0))[1]
+    hook = BALL_HOOKS.get(ball)
+    if hook is not None:
+        got = hook(game, target, {"turn": turn, "fishing": fishing, "terrain": terrain, "flying": flying,
+                                  "noticed": noticed, "kg": weight(game, target)})
+        if got is not None:
+            return float(got)
+    if ball in HISUI_BALLS:
+        _label, plain, boost, when = HISUI_BALLS[ball]
+        return boost if (flying if when == "flying" else not noticed) else plain
     types = set(getattr(target, "types", None) or [])
     level = int(getattr(target, "level", 5) or 5)
     story = game.story_manager
@@ -115,7 +216,7 @@ def ball_bonus(ball, game, target, turn=1, fishing=False, terrain=""):
         return min(4.0, 1 + turn * 1229 / 4096)
     if ball == "QUICK_BALL" and turn <= 1:
         return 5.0
-    if ball == "DUSK_BALL" and (terrain in ("cave", "dungeon") or not 6 <= __import__("src.world.game_clock", fromlist=["now"]).now().hour < 20):
+    if ball == "DUSK_BALL" and (terrain in ("cave", "dungeon") or __import__("src.world.game_clock", fromlist=["is_night"]).is_night()):
         return 3.0
     if ball == "LEVEL_BALL":
         mine = max((int(p.level) for p in story.player_team if p), default=1)
@@ -188,22 +289,29 @@ def crit_multiplier(game):
     return mult
 
 
-def throw(game, target, ball, hp=None, max_hp=None, turn=1, fishing=False, terrain="", bonus=1.0):
+def throw(game, target, ball, hp=None, max_hp=None, turn=1, fishing=False, terrain="", bonus=1.0,
+          flying=False, noticed=False, sneak=None):
     """One throw. Returns (caught, shakes 0-3, critical). hp/max_hp: how weak the target is (a
-    knocked-out Pokemon counts as 1 HP); bonus: extra multiplier (a quick right answer)."""
+    knocked-out Pokemon counts as 1 HP); bonus: extra multiplier (a quick right answer); flying /
+    noticed / sneak: the S11 hooks above. Over a region's catch cap it always fails (blocked())."""
+    if blocked(game, target):
+        return False, 0, False
     if ball == "MASTER_BALL":
         return True, 3, False
     max_hp = max(1, int(max_hp or target.get_max_hp()))
     hp = max(1, min(max_hp, int(hp if hp is not None else target.current_hp)))
     level = int(getattr(target, "level", 5) or 5)
-    a = ((3 * max_hp - 2 * hp) * catch_rate(game, target) * ball_bonus(ball, game, target, turn, fishing, terrain)
+    a = ((3 * max_hp - 2 * hp) * catch_rate(game, target)
+         * ball_bonus(ball, game, target, turn, fishing, terrain, flying, noticed)
          / (3 * max_hp))
     a *= STATUS_BONUS.get(getattr(target, "status", None), 1.0)
+    a *= sneak_mult(sneak)
     if level < 13:  # the games' low-level bonus (Gen 8)
         a *= (36 - 2 * level) / 10
     a *= bonus
     from src.world import meals as _meals   # (a Catching Power meal: Paldea's restaurants, 12-07)
     a *= _meals.catch_mult(game)
+    a *= __import__("src.world.boosts", fromlist=["mult"]).mult(game.story_manager, "capture")   # (a Capture boost: src/world/boosts.py)
     if a >= 255:
         return True, 3, False
     a = max(1.0, a)
@@ -224,6 +332,8 @@ def window_throw(game, target, ball, guaranteed=False, **kw):
     """A throw at the catch window (after the battle, or a route's right answer), Jordan's rules:
     legendaries, mythicals and bosses are a sure catch (like SwSh's Dynamax Adventures), and
     everything else keeps the ball's odds with half the chance to break free."""
+    if blocked(game, target):
+        return False, 0, False
     if guaranteed:
         return True, 3, False
     result = throw(game, target, ball, **kw)
@@ -232,17 +342,21 @@ def window_throw(game, target, ball, guaranteed=False, **kw):
     return result
 
 
-def chance(game, target, ball, hp=None, max_hp=None, turn=1, fishing=False, terrain="", bonus=1.0):
+def chance(game, target, ball, hp=None, max_hp=None, turn=1, fishing=False, terrain="", bonus=1.0,
+           flying=False, noticed=False, sneak=None):
     """Roughly how likely this throw is to work (0-1), for tests and hints."""
+    if blocked(game, target):
+        return 0.0
     if ball == "MASTER_BALL":
         return 1.0
     max_hp = max(1, int(max_hp or target.get_max_hp()))
     hp = max(1, min(max_hp, int(hp if hp is not None else target.current_hp)))
     level = int(getattr(target, "level", 5) or 5)
-    a = ((3 * max_hp - 2 * hp) * catch_rate(game, target) * ball_bonus(ball, game, target, turn, fishing, terrain)
-         / (3 * max_hp)) * STATUS_BONUS.get(getattr(target, "status", None), 1.0) * bonus
+    a = ((3 * max_hp - 2 * hp) * catch_rate(game, target) * ball_bonus(ball, game, target, turn, fishing, terrain, flying, noticed)
+         / (3 * max_hp)) * STATUS_BONUS.get(getattr(target, "status", None), 1.0) * bonus * sneak_mult(sneak)
     from src.world import meals as _meals
     a *= _meals.catch_mult(game)
+    a *= __import__("src.world.boosts", fromlist=["mult"]).mult(game.story_manager, "capture")   # (a Capture boost: src/world/boosts.py)
     if level < 13:
         a *= (36 - 2 * level) / 10
     if a >= 255:
@@ -258,6 +372,8 @@ def after_catch(game, pokemon, ball):
     if not pokemon or not ball:
         return
     pokemon.caught_ball = ball
+    from src.pokemon import wild_items   # (the item it held in the wild: kept, and the Bag gets its copy - 12-13)
+    wild_items.on_caught(game, pokemon)
     try:
         from src.world import feats as _feats
         story = game.story_manager

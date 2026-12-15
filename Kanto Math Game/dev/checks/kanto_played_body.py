@@ -337,8 +337,9 @@ def battle_drive(limit=12000):
     return g.current_state
 
 
-def fight_figure(area, came, text, floors=24):
-    """Into area from came, find the figure named text on any floor, walk into it, and fight what it starts."""
+def fight_figure(area, came, text, floors=24, ready=None):
+    """Into area from came, find the figure named text on any floor, walk into it, and fight what it starts.
+    ready(state): set up first (Birth Island's triangle at its last spot: sevii_maps plays the chase itself)."""
     story.current_area_key, story.last_area_key = area, came
     g.change_state(PlayState(g)); r = settle()
     if not is_dun(r):
@@ -357,14 +358,36 @@ def fight_figure(area, came, text, floors=24):
     if found is None:
         return None, f"{text}: not standing on any floor of {area}"
     f = r.run.floor
+    r._scene_lock, r._scene_key = False, None   # (flipping floors to find it can stop on one mid-scene - Navel Rock's Summit, where
+    #  Ho-Oh's walkway scene starts under you - and leave it holding you; a player can't leave a floor mid-scene)
     f.movers = [m for m in f.movers if m.kind not in ("wild", "trainer")]
     n = next(((found.x - dx, found.y - dy, dx, dy) for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0))
               if f.walkable(found.x - dx, found.y - dy) and f.mover_at(found.x - dx, found.y - dy) is None
               and (found.x - dx, found.y - dy) not in f.exits), None)
+    _sc = next((s for s in ((r._here_art() if r.run.recipe.get("art") else {}).get("scenes") or [])
+                if isinstance(s, dict) and s.get("run") == text and (s.get("trigger") or {}).get("zone")), None)
+    if n is None and _sc is not None:
+        # a figure up on a perch (Navel Rock's Ho-Oh, FireRed's): step into its scene's zone and it comes down to you
+        x0, y0, x1, y1 = _sc["trigger"]["zone"]
+        zx = (x0 + x1) // 2
+        r.run.player = (zx, y1 + 1); r.anim = 0; r.anim_from = r.partner = r.partner_from = r.run.player
+        r.encounter_free = 999
+        FOUGHT.clear()
+        r.step(0, -1)
+        for _ in range(1500):
+            frames(1)
+            if not is_map(g.current_state):
+                break
+            if getattr(getattr(g.current_state, "dialogue_box", None), "visible", False):
+                g.current_state.dialogue_box.advance()
+        battle_drive()
+        return (r.run.index, found.x, found.y), None
     if n is None:
         return None, f"{text}: nowhere to stand beside it ({found.x}, {found.y})"
     r.run.player = (n[0], n[1]); r.anim = 0; r.anim_from = r.partner = r.partner_from = r.run.player
     r.encounter_free = 999
+    if ready:
+        ready(r)
     FOUGHT.clear()
     r.step(n[2], n[3])
     battle_drive()
@@ -381,10 +404,49 @@ for _area, _came, _text, _flag, _extra in (("CERULEAN_CAVE", "CERULEAN_CITY", "C
         _it = next(o for o in AREAS[_area]["route_menu"] if o.get("text") == _text)
         _flag = ((_it.get("boss") or AREAS[_area].get("area_boss") or {}).get("victory_flag") or f"{_area}_boss_defeated")   # (route_encounters._boss_flag_for's rule)
     story.story_flags.pop(_flag, None)
-    _at, _why = fight_figure(_area, _came, _text)
+    _at, _why = fight_figure(_area, _came, _text, ready=(lambda r: setattr(r, "_deoxys_level", 10)) if _area == "BIRTH_ISLAND" else None)
     _won = bool(FOUGHT) and not FOUGHT[0][0].endswith("(UNFINISHED)")
     check(_at and _won and story.story_flags.get(_flag),
           f"{_area}: {_text} - walked into and fought turn by turn ({_why or _at}; {FOUGHT[:1]}; {_flag}: {story.story_flags.get(_flag)})")
+
+# (G9 12-13: Johto's Raikou and Entei roam Kanto's walked routes once you're Johto's Champion - Johto's roamers.py)
+from src.world import roamers as _ro
+post_title()
+_rch = story.champion_flag("JOHTO")
+_rkeep = {k: story.story_flags.get(k) for k in ("roamers", "johto_beasts_fled", _rch)}
+story.story_flags.pop("roamers", None); story.story_flags["johto_beasts_fled"] = True
+_rl = _ro.loose(story)
+for _e in _rl.values():
+    _e["area"] = "JOHTO_ROUTE_29"
+story.current_area_key, story.last_area_key = "KANTO_ROUTE_1", "PALLET_TOWN"
+g.change_state(PlayState(g)); _rr = settle()
+
+
+class _R0:
+    def random(self):
+        return 0.0
+    def choice(self, seq):
+        return seq[0]
+    def randint(self, a, b):
+        return a
+    def uniform(self, a, b):
+        return a
+
+
+_ro.on_arrive(story, "KANTO_ROUTE_1")
+check(is_dun(_rr) and all(e["area"].startswith("JOHTO_") for e in _rl.values()) and _ro.roll(g, "KANTO_ROUTE_1", _R0()) is None,
+      "Kanto before Johto's title: Raikou and Entei stay in Johto")
+story.story_flags[_rch] = True
+story.story_flags["roamers"]["_last"] = None; _ro.on_arrive(story, "KANTO_ROUTE_1")
+_rl[243]["area"] = "KANTO_ROUTE_1"; _rl[243].pop("_seen", None)
+_rm = _rr._make_wild(_R0()) if is_dun(_rr) else None
+check(all(e["area"] in _ro.ROUTES["KANTO"] for e in _rl.values()) and _rm is not None and getattr(_rm, "roamer", None) == 243 and _rm.level == 40,
+      f"...Johto's Champion: they roam Kanto, and Route 1's grass can be Raikou, Lv 40 ({getattr(_rm, 'id', None)}, {getattr(_rm, 'level', None)})")
+for _k, _v in _rkeep.items():
+    if _v is None:
+        story.story_flags.pop(_k, None)
+    else:
+        story.story_flags[_k] = _v
 
 # Lorelei at home: after Icefall Cave and the title, a battle just for fun
 post_title()
@@ -423,6 +485,20 @@ for _i, (_room, _who) in enumerate((("league_lorelei", "Lorelei"), ("league_brun
 _lvls = [lv for _n, lv in _rm if lv]
 check(len(_lvls) == 5 and all(min(lv) >= 70 for lv in _lvls) and all(max(lv) <= 75 for lv in _lvls[:4]) and not any(str(n).endswith("(UNFINISHED)") for n, _l in _rm),
       f"the League rematch: all five fought again, every Pokemon at least Lv 70 and not raised to your Lv 100s ({_rm})")
+
+# FireRed: the League's round-2 teams wait for the National Pokedex; a Champion without it meets the first teams again (Jordan 12-13)
+post_title()
+story.story_flags.pop("unlocked_national_dex", None)
+story.story_flags["gym_progress_INDIGO_PLATEAU"] = 5
+for _i in range(1, 5):
+    story.story_flags[f"league_won_INDIGO_PLATEAU_{_i}"] = True
+story.player_team = [ace(), ace()]
+v = walk_town("INDIGO_PLATEAU", "KANTO_ROUTE_23")
+v._go("league_lorelei", ""); settle(); v = g.current_state
+FOUGHT.clear()
+talk_to(v, people(v)["Lorelei"])
+_r1 = FOUGHT[0] if FOUGHT else ("Lorelei", None)
+check(_r1[1] and max(_r1[1]) < 70, f"...before the National Pokedex the Champion meets Lorelei's first team again, not round 2 ({_r1})")
 
 # Red: Johto's title is taken as won (its flags set: not played here, Jordan 11-23); Route 28 to Mt. Silver, then the summit
 post_title(flags=["beat_johto_champion", "beat_johto_elite_four", "visited_SILVER_LEAGUE_PLATEAU"])

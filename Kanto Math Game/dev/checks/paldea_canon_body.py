@@ -102,7 +102,7 @@ def _handoff():
 
 _T = os.path.join(_handoff(), "paldea_rom_tools")
 if not os.path.isdir(os.path.join(_T, "cache")):
-    print("   (no Pokemon Scarlet cache on this PC - skipped)")
+    check(False, "the Scarlet file's cache is missing (kanto_handoff/paldea_rom_tools/cache): the League's teams weren't compared")
 else:
     _sys.path[:0] = [_T, os.path.join(_handoff(), "hisui_rom_tools"), os.path.join(_handoff(), "galar_rom_tools")]
     import svcontent as _ct
@@ -121,5 +121,19 @@ else:
                      ("Elite Four Rika", "e4_jimen_01"), ("Elite Four Poppy", "e4_hagane_01"), ("Elite Four Larry", "e4_hikou_01"),
                      ("Elite Four Hassel", "e4_dragon_01"), ("Top Champion Geeta", "chairperson_01")):
         check(table.get(tid) in ours.get(who, []), f"  {who}: {table.get(tid)}" + ("" if table.get(tid) in ours.get(who, []) else f" - ours {ours.get(who)}"))
+
+# F13 (12-12): Blueberry's Club Room coaches each in their own look - none but Miriam in the school nurse's (Miriam's own sheet
+# or the old stand-in kx_nurse), Raifort / Saguaro / Salvatore / Tyme on their own sheets, Clavell (Mr. Walksabout) on his own
+_club = T["TERARIUM_CENTRAL_PLAZA"]["rooms"]["club"]
+_coach = {}
+for _o in walk(_club["people"]):
+    if isinstance(_o, dict) and _o.get("text") and _o.get("_look"):
+        _coach.setdefault(_o["text"], set()).add(_o["_look"])
+_nurse = set(_coach.get("Miriam", ())) | {"sheet:kx_nurse.png"}
+_bad = sorted(k for k, v in _coach.items() if k != "Miriam" and v & _nurse)
+check(_coach.get("Miriam") and not _bad, f"Club Room: only Miriam wears the school nurse's look {_bad}")
+for _c in ("Raifort", "Saguaro", "Salvatore", "Tyme"):
+    check(_coach.get(_c) == {"sheet:pd_%s.png" % _c.lower()}, f"Club Room: {_c} on their own sheet {sorted(_coach.get(_c, ()))}")
+check(_coach.get("Clavell") == {"sheet:pd_clavell_scarlet.png", "sheet:pd_clavell_violet.png"}, f"Club Room: Clavell on his own sheets {sorted(_coach.get('Clavell', ()))}")
 
 print(f"\n##### {len(fails)} failures")

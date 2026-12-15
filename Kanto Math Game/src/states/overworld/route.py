@@ -80,7 +80,7 @@ class PlayState(RouteMenu, RouteEncounters, RouteActions, RouteCatch, GameState)
 
         self.min_rounds = self.area_data.get("min_rounds", 1)
 
-        if self.game.story_manager.inventory.get("BICYCLE", 0) > 0:
+        if __import__("src.world.bikes", fromlist=["has"]).has(self.game.story_manager):
             if self.game.story_manager.story_flags.get(f"visited_{self.game.story_manager.current_area_key}"):
                 self.min_rounds = 0
         story = self.game.story_manager

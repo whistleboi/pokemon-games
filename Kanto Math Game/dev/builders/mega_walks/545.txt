@@ -1,0 +1,113 @@
+// Mega Scolipede: the grey armoured hood with ringed spots, teal-tipped horns, the skirt in front, the red body and tail horns
+# 101010
+w a8a5b1 83739c
+v 858aa5 5a4a62
+u 3c4459 313c35
+k 202931 292b28
+m ac297b 13887c
+n dc4ec4 39bdb4
+t 00eea7 cc2dfb
+T abe9bb e97dff
+s 0ca97a 8d059c
+r c5185a cd2900
+d 83084a 9c0000
+y deac10 73bd20
+soft wv 3c4459 313c35
+soft tTs 07684a 5a0464
+soft rd 4a0000
+lift front 4,26,11,31 | 21,26,28,31
+lift side 2,27,8,31 21,27,26,31 | 11,27,17,31 26,27,32,31
+lift back 4,27,10,31 | 22,27,28,31
+[front]
+...#..........|
+..#T#.........|
+..#TT#........|
+...#Tt#.......|
+...#tt#.......|
+....#ts#......|
+....#mmu#.....|
+.....#mmu####w|
+....##ummuuuvw|
+...#wwvummuwvw|
+..#wwwwvuuwwww|
+..#nnnwvwuuwwv|
+.#nuuunwuuuuvv|
+.#nuuunwvuykuv|
+.#nuuunwuttyku|
+.#wnnnwvurrkuk|
+..#tttsvunrruu|
+...###s#nn#kkk|
+....#wnv#n#uvv|
+.....##v#wwwuw|
+....#nw#wwwwuw|
+...#wkn#wwwwww|
+...#wnwv#wwwwu|
+...#vww#vwwwwu|
+....#v##wwvwwv|
+....#rn#vv#vv#|
+....#rr#.#k##k|
+....#mr#....#.|
+....#kk#......|
+.....##.......|
+[side]
+.#....#........................
+#T#..#T#.......................
+#TT#.#TT#......................
+.#Tt#.#Tt#.....................
+.#tt#.#tt#.....................
+..#ts#.#ts#..##................
+..#mku#.#mku##w#...............
+...#mmu##mmuuvw#...............
+....#mmuummuwwwv##.............
+....##umuuwwwwwwwv#............
+...#wv#uuwwwwnnnwww#.........#.
+...#wwvyuwwwnuuunwwv#....#..#u#
+..#wvtyuuwwwnuuunwwv#...#u#.#u#
+..#vrruuvwwwnuuunwwv#...#u##um#
+..#n#k#nvvwwwnnnwwvk#..#um#umm#
+...#.##nvstttttttts#...#mu#mmu#
+......#uvwwwnunwvv#....#mmummu#
+....###vvnwwunuwwv####.#ummmu#.
+...#wwwwv#vvwnwvv#rrrr##uuu##..
+...#wwuwwv##wwwv#rrnkrr#dkk#...
+..#wwwuwwwt#wnnw#rnkknrrddk#...
+..#wwwuwwwt#nkknv#rnnrrdddd#...
+..#wwwwwwvm#nkknv#rrrddddd#....
+.#wvwwwwvvm#wnnwv#dddddddd#....
+.#vw#vvwv#t#vwwv##kkkddddrr#...
+..##.#vv##k##vv#rm#.##d##mrr#..
+....#####rn##rn#m#...#dd#.#mr#.
+....#rm#...#rn##......#dd##rm#.
+...#kr#....#rr#......#kk#.#rk#.
+...###.....####......###..###..
+[back]
+...#..........|
+..#T#.........|
+..#Tt#........|
+...#tt#.......|
+...#tss#......|
+....#mmu#.....|
+....#ummu####w|
+....#wuuwwwwww|
+...#wwwwwwwwnn|
+..#wwnnwwwwnuu|
+..#wnuunwwwnuu|
+..#vnuunwwwwnn|
+..#vwnnwwwwwww|
+..#svwwwwvvvvv|
+..#ttssssttttt|
+...#usttttssss|
+....##uuuuuuuu|
+.....#v#vwwwwv|
+....##uu#vvvvv|
+....#r#uu#rrrr|
+....#rr#um#rrr|
+....#rn#umm#dd|
+....#dn#umm#dd|
+....#ddd#umm#d|
+.....#dd#ummuu|
+....##d##uuuvw|
+...#dd###uukvv|
+...#dm#.###kkk|
+...#rm#..#dd##|
+...#kk#..#kk#.|

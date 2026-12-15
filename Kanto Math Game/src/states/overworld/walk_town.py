@@ -210,6 +210,14 @@ def _fog_here(fog, m, x, y):
     return fog if any(r == yi and a <= xi <= b for r, a, b in runs) else None
 
 
+def _pp_enc(town):
+    """An Encounter Pass Power working (Black 2's C-Gear, src/world/funfest.py): more or fewer wild Pokemon."""
+    from src.world import funfest
+    from src.pokemon import field_abilities   # (the lead's Stench / Arena Trap and the like, 12-13)
+    from src.world import boosts   # (an Encounter / Stealth boost from any source: src/world/boosts.py)
+    return boosts.encounter_mult(town.game.story_manager) * field_abilities.rate_mult(town.game, getattr(town, "area_key", None))
+
+
 class WalkTownState(TownWalkUps, CityState):
     is_walked = True   # (CityState skips the menu's town picture for it)
     HONEY_PACK = dn.DungeonState.HONEY_PACK
@@ -306,7 +314,8 @@ class WalkTownState(TownWalkUps, CityState):
         # what stands in the way till you have the move for it, as on the routes: small trees (Cut), cracked rocks (Rock Smash), muddy slopes (the Bicycle)
         _inv = self.game.story_manager.inventory
         from src.world.hms import usable as _usable
-        self._cleared = "".join(c for c, item in (("2", "HM_CUT"), ("0", "HM_ROCK_SMASH"), ("7", "BICYCLE")) if _usable(self.game.story_manager, item))
+        self._cleared = "".join(c for c, item in (("2", "HM_CUT"), ("0", "HM_ROCK_SMASH")) if _usable(self.game.story_manager, item)) \
+            + ("7" if __import__("src.world.bikes", fromlist=["can"]).can(self.game.story_manager, "slope") else "")   # (Hoenn: the Mach Bike, G5b)
         # (a map with "smash_wild": its cracked rocks stay till you break each one by walking into it, and some hide a wild
         #  Pokemon - HGSS's Cianwood, as the routes' dungeon._smash; Johto 11-24)
         self._smash_map = bool(m.get("smash_wild")) and "0" in self._cleared
@@ -332,6 +341,10 @@ class WalkTownState(TownWalkUps, CityState):
         wade = {tuple(t) for t in m.get("wade", [])}   # and Mikan Gyms' pools too); "surf": false walks it. "wade": water tiles walked anyway, Tangelo's to Lapras)
         self.rows = ["".join("D" if (x, y) in doors else "$" if c == "$" else "/" if c == "/" and m.get("rock_climb") else "o" if c in deep and (x, y) not in wade else "2" if c == "2" else ("." if c in art.OPEN and (not m.get("walk_on") or c in m["walk_on"]) else "#") for x, c in enumerate(row))
                      for y, row in enumerate(grid)]
+        _soil = {(int(t[0]), int(t[1])) for t in (m.get("berry_soil") or [])}
+        if _soil:   # (a town's soft soil: plain ground in the flat picture, the soil and its plant drawn over it - _draw_town_soil;
+            grid = ["".join("." if (x, y) in _soil else c for x, c in enumerate(row)) for y, row in enumerate(grid)]   # still in
+            self.grid = grid                                                                                       # the way: rows)
         self.locked = dict(m.get("locked", {}))  # (a shut door's own words: the Radio Tower with no power)
         # a warp pad (tile 1 with the map's "links" {"x,y": [floor, x, y]}, as on the routes): step on it and you stand on its far pad
         self.links = {tuple(int(v) for v in k.split(",")): (to[1], to[2]) for k, to in (m.get("links") or {}).items()}
@@ -348,6 +361,13 @@ class WalkTownState(TownWalkUps, CityState):
         self._edge_to = m.get("edge_to") or {}  # (out by this edge tile: in at its partner on the next map, Emerald's own connection)
         self.slide_ice = m.get("slide_ice")  # (its "%" floor is ice you slide across till something stops you; a "smash" bar you slide into breaks: Snowpoint Gym's snowballs, Platinum)
         self._slide = None
+        # (12-13, Pokemon White's Icirrus Gym: "flips" {"x,y": {"flag", "lines"}} - step on it and its flag flips (a switch
+        #  turning a curve); "slide_turns" [{"at", "turn": {way in: way out}, "fling": {way in: [x, y, way]}, "when"}] - a
+        #  slide on that tile turns, or bounces you through the air to x, y (a curve's pocket: White's rides); "leaps" {"x,y,way": [x, y(, way on)]} - onto that ramp going that way and you're flung to x, y (over a
+        #  ravine), then slide on that way, or the way given)
+        self.flips = dict(m.get("flips") or {})
+        self.slide_turns = list(m.get("slide_turns") or [])
+        self.leaps = dict(m.get("leaps") or {})
         self.thin_ice = m.get("thin_ice")  # (Sootopolis Gym's: crack every tile of a section and its stairs open; twice, and you fall)
         self.gardens = m.get("gardens")  # (a number garden: step on beds whose numbers make the target - Orre's Agate Gym, src/world/number_garden.py)
         self.gusts = m.get("gusts")  # (timed wind that blows you back: Mistralton Gym's wind tunnel, src/world/gusts.py)
@@ -731,6 +751,64 @@ class WalkTownState(TownWalkUps, CityState):
             return False
         x, y = self.player
         return not (0 <= y < self.h and 0 <= x < self.w and self.rows[y][x] == "o")
+
+    def _town_soil_imgs(self):
+        """[((x, y), soil picture or None, plant picture or None)] for this town's soft soil (outdoors only): the routes' pictures
+        (dungeon._berry_img - dry or damp soil, the plant at its stage)."""
+        if getattr(self, "room", None) or not getattr(self, "town_map", None) or not self.town_map.get("berry_soil"):
+            return []
+        from src.world import berries
+        story, out = self.game.story_manager, []
+        for x, y, first in self.town_map["berry_soil"]:
+            rec = berries.record(story, self.area_key, (int(x), int(y)), first)
+            _soil, plant = dn.DungeonState._berry_img(self, rec, berries.stage(rec))
+            if _soil is None:   # (dry: the routes' maps draw their own, a town's flat picture doesn't)
+                cache = self.__dict__.setdefault("_berry_imgs", {})
+                if "_dry" not in cache:
+                    try:
+                        cache["_dry"] = pygame.image.load(os.path.join(self.game.assets.assets_dir, "graphics", "dungeon", "berries", "_dry.png")).convert_alpha()
+                    except (pygame.error, FileNotFoundError):
+                        cache["_dry"] = None
+                _soil = cache["_dry"]
+            out.append(((int(x), int(y)), _soil, plant))
+        return out
+
+    def _draw_town_soil(self, screen, at):
+        """The flat view's soft soil: the soil (dry, or damp once watered) and the plant at its stage, as on the routes."""
+        for t, soil, plant in self._town_soil_imgs():
+            r = at(t)
+            if soil is not None:
+                screen.blit(pygame.transform.scale(soil, (r.w, r.h)), r)
+            if plant is not None:
+                k = r.w / plant.get_width()
+                p2 = pygame.transform.scale(plant, (r.w, int(plant.get_height() * k)))
+                screen.blit(p2, p2.get_rect(midbottom=(r.centerx, r.bottom - 2)))
+
+    def _town_soil(self, t):
+        """A town's own soft soil (town map "berry_soil" [[x, y, first Berry]...], outdoors only; Platinum's patches in
+        Floaroma, Solaceon, Pastoria, Eterna, the Fight Area and the Resort Area - Sinnoh G3, 12-13): the routes' soil
+        (dungeon._soil_patch, src/world/berries.py) - pick, water, plant. Returns True when t was a patch."""
+        if getattr(self, "room", None) or not getattr(self, "town_map", None):
+            return False
+        first = next((b for x, y, b in self.town_map.get("berry_soil") or [] if (int(x), int(y)) == tuple(t)), None)
+        if first is None:
+            return False
+        from src.world import berries
+        story = self.game.story_manager
+        lines, empty = berries.touch(story, self.area_key, tuple(t), first)
+        if not empty:
+            self.show_message(lines)
+            return True
+        if not berries.plantable(story):
+            self.show_message(lines + ["You could plant a Berry here, if you had one."])
+            return True
+
+        def ask():
+            from src.states.berry_patch import PlantBerryState
+            self.end_npc_interaction()
+            self.game.change_state(PlantBerryState(self.game, self, lambda b: self.show_message(berries.plant(story, self.area_key, tuple(t), b))))
+        self.show_message(lines + ["Plant a Berry here?"], ask)
+        return True
 
     def _trash_can(self, t):
         """A room's "trashcans" {"cans": [[x, y]...] in rows of "cols", "first": flag, "open": flag} (FireRed's Vermilion
@@ -1326,6 +1404,9 @@ class WalkTownState(TownWalkUps, CityState):
         _coc = getattr(self, "cocoons", None) and self.cocoons.get("%d,%d,%s" % (to[0], to[1], {(0, -1): "u", (0, 1): "d", (-1, 0): "l", (1, 0): "r"}.get((dx, dy), "")))
         if _coc and (len(_coc) < 5 or not _coc[4] or self._check_menu_condition(_coc[4])):
             return self._cocoon_ride(_coc)
+        _lp = getattr(self, "leaps", None) and self.leaps.get("%d,%d,%s" % (to[0], to[1], {(0, -1): "u", (0, 1): "d", (-1, 0): "l", (1, 0): "r"}.get((dx, dy), "")))
+        if _lp:   # (a ramp, taken its way: flung over to the far side - Icirrus Gym's ravines, White)
+            return self._leap(tuple(_lp[:2]), {"u": (0, -1), "d": (0, 1), "l": (-1, 0), "r": (1, 0)}.get(_lp[2] if len(_lp) > 2 else "", (dx, dy)))
         if getattr(self, "turnstiles", None):
             arm = self._gate_edges().get(frozenset((tuple(self.player), tuple(to))))
             if arm is not None and not self._turn_gate(arm, (dx, dy)):
@@ -1333,7 +1414,7 @@ class WalkTownState(TownWalkUps, CityState):
                 return self.flash("The gate won't turn that way.", 80)
         if self._game_machine(to):   # (a Game Corner's machines: walk up to one and play, 11-22; before the level edge, the
             self.walk_goal = None      #  machine's top stands higher than the floor)
-            return self._play_machine()
+            return self._play_machine(to)
         if self._level_edge(tuple(self.player), tuple(to)):   # (a drop between two levels: no stepping off it, as in Black 2)
             self.walk_goal = None
             return
@@ -1343,6 +1424,9 @@ class WalkTownState(TownWalkUps, CityState):
             return self.flash("Your team fainted: stay close to a friend.")
         if roster.world.occupied(self.game, to):
             self.walk_goal = None  # (a friend or their Pokemon is standing there)
+            return
+        if self._town_soil(to):   # (soft soil in a town: walk into it to pick, water or plant - Sinnoh G3, 12-13)
+            self.walk_goal = None
             return
         if self._trash_can(to):   # (Vermilion Gym's trash cans: search one by walking into it)
             self.walk_goal = None
@@ -1397,6 +1481,20 @@ class WalkTownState(TownWalkUps, CityState):
                 over = (to[0] + dx, to[1] + dy)
                 if self._open(over) and over not in self.doors and over not in self.signs:
                     to = over
+        _tmh = self.town_map if isinstance(getattr(self, "town_map", None), dict) else {}
+        _hops = (((_tmh.get("rooms") or {}).get(self.room) if getattr(self, "room", None) else _tmh) or {}).get("hops")
+        if _hops and "%d,%d" % tuple(self.player) in _hops and not self._open(to):
+            over = (to[0] + dx, to[1] + dy)   # (a map's "hops": stepping pillars - from one, over the gap onto the next two tiles
+            if "%d,%d" % over in _hops and self._open(over) and over not in self._people():   # on, both ways: Kalos's Route 8 / 19, 12-14)
+                to = over
+        _lk = None
+        if 0 <= to[0] < self.w and 0 <= to[1] < self.h and self.rows[to[1]][to[0]] == "/" and not getattr(self, "room", None):
+            from src.world import paldea_rides as _prd   # (over a steep face on Paldea's ride - High Jump, Glide: 12-12)
+            _lk = _prd.landing(self.game.story_manager, self.area_key, (self.town_map or {}).get("art") or [], tuple(self.player), dx, dy)
+            if _lk and self._open(_lk[0]) and _lk[0] not in self.doors and _lk[0] not in self.signs:
+                to = _lk[0]
+            else:
+                _lk = None
         if grid and 0 <= to[0] < self.w and 0 <= to[1] < self.h and grid[to[1]][to[0]] == "0" and getattr(self, "_smash_map", False):
             self.walk_goal = None   # (a cracked rock on a "smash_wild" map: your Pokemon breaks it; a wild Pokemon may jump out)
             return self._town_smash(tuple(to))
@@ -1439,7 +1537,9 @@ class WalkTownState(TownWalkUps, CityState):
             elif tuple(to) not in spans:
                 self.deck = True
         self.anim_from, self.anim = self.player, STEP
-        if grid and 0 <= to[1] < len(grid) and 0 <= to[0] < len(grid[to[1]]) and grid[to[1]][to[0]] in "89":
+        if _lk:
+            self.anim = _prd.take_off(self, tuple(self.player), tuple(to), _lk[1], self._live_height if self._live() else None)
+        elif grid and 0 <= to[1] < len(grid) and 0 <= to[0] < len(grid[to[1]]) and grid[to[1]][to[0]] in "89":
             self.anim = STEP * 2  # (deep snow, marsh mud: each step takes twice as long)
         self.rui_from, self.rui = getattr(self, "rui", self.partner), self.partner   # (Orre: Rui, a step behind your Pokemon)
         self._trail_step()
@@ -1448,6 +1548,8 @@ class WalkTownState(TownWalkUps, CityState):
             self._note_level(self.player, to)   # (which floor you're on, where the game has two: _stack_level)
         self.player = to
         self.steps += 1
+        from src.world import scenery as _scenery
+        _scenery.stepped(self)   # (into tall grass: its leaves fly up, 12-14)
         from src.world import vs_seeker as _vs
         _vs.step(self.game.story_manager)
         from src.world import shadow as _shadow, purify_chamber as _chamber
@@ -1469,6 +1571,13 @@ class WalkTownState(TownWalkUps, CityState):
         _worn = _meals.on_step(self.game)
         if _worn:
             self.flash(_worn, 150)
+        from src.world import pokewalker as _pw   # (a Pokemon on a Pokewalker Stroll walks with you, 12-14)
+        _pw.on_step(self.game)
+        from src.world import funfest as _ff
+        _ffl = _ff.on_town_step(self)   # (a Funfest Mission's timer runs out in town too, 12-13)
+        if _ffl:
+            self.show_message(_ffl)
+            return
         _party = any(p is not None and not getattr(p, "is_egg", False) for p in (self.game.story_manager.player_team or []))
         if to not in self.exits and _party and (self._surf_wild(to) or self._grass_wild(to) or self._room_wild(to)):   # (no Pokemon yet: no
             #  wild battle - Alola's Hau'oli Outskirts has town grass before Kukui's starter; the battle screen had nothing to send
@@ -1610,15 +1719,18 @@ class WalkTownState(TownWalkUps, CityState):
             down += 1
         return up + down + 1 >= 3
 
-    def _play_machine(self):
-        """A Game Corner machine: Voltorb Flip, HeartGold and SoulSilver's game (Celadon's walk-in floor has its slots)."""
+    def _play_machine(self, tile=None):
+        """A Game Corner machine: Voltorb Flip, HeartGold and SoulSilver's game (Celadon's walk-in floor has its slots;
+        Veilstone's are Platinum's Clefairy slots: game_corner.MACHINES)."""
         if self.game.story_manager.inventory.get("COIN_CASE", 0) <= 0:
             return self.show_message(["The machine needs coins. You'll want a Coin Case to hold them."])
-        from src.states.game_corner import VoltorbFlipState
-        self.game.change_state(VoltorbFlipState(self.game, self))
+        from src.states.game_corner import machine_state
+        self.game.change_state(machine_state(self.game, self, tile=tile))   # (the tile: Mauville's roulette tables, 12-14)
 
     def _read_plain(self, spot):
         from src.states.overworld.common import _fill_names
+        if str((self.signs[spot] or [""])[0]).upper().startswith("TRAINER TIPS"):   # (Black 2's signboard Medals, 12-13)
+            self.game.story_manager.story_flags["tips_read_%s_%s" % (self.area_key, spot)] = True
         self.show_message([_fill_names(self.game, line) for line in self.signs[spot]])
 
     def _get_callback_for_option(self, opt_data):
@@ -1640,7 +1752,8 @@ class WalkTownState(TownWalkUps, CityState):
         _feats.note(story, "heals")   # (a rest at a Center: Black 2's Pokemon Center Fan Medal, 11-25)
         if hasattr(self.game, "music"):
             self.game.music.jingle("pokemon_healed")
-        self.show_message(["Welcome to the Pokémon Center!", "We've restored your team to full health."])
+        from src.pokemon import pokerus as _pkrs   # (the nurse mentions Pokerus: 12-13)
+        self.show_message(["Welcome to the Pokémon Center!", "We've restored your team to full health."] + _pkrs.nurse_lines(story))
 
     def _talk(self, spot):
         home = self._home_at(spot)
@@ -1753,10 +1866,11 @@ class WalkTownState(TownWalkUps, CityState):
             return False
         rows = self.rows
         x0, y0 = self.anim_from
-        if rows[to[1]][to[0]] != "o" or rows[y0][x0] != "o" or random.random() >= self.SURF_RATE:
+        if rows[to[1]][to[0]] != "o" or rows[y0][x0] != "o" or random.random() >= self.SURF_RATE * _pp_enc(self):
             return False
         mon = self._surf_mon()
-        if mon is None:
+        from src.pokemon import field_abilities as _fab
+        if mon is None or _fab.scared_off(self.game, mon):   # (the lead's Intimidate / Keen Eye: a weak one swims off, 12-13)
             return False
         self.walk_goal = None
         self.anim = 0
@@ -1839,12 +1953,12 @@ class WalkTownState(TownWalkUps, CityState):
         if not isinstance(pool, dict) or not pool or random.random() >= self.SMASH_WILD:
             self.flash("Your Pokemon used Rock Smash! The rock crumbled away.", 90)
             return False
-        raw = self.game.loader.fetch_specific(int(Utils.weighted_random_choice(pool)))
+        raw = self.game.loader.fetch_specific(int(__import__("src.pokemon.field_abilities", fromlist=["pick"]).pick(self.game, pool)))
         if not raw:
             self.flash("Your Pokemon used Rock Smash! The rock crumbled away.", 90)
             return False
         mon = Pokemon(raw, self.game.assets, size_mult=3.125)
-        levels.set_wild(self.game, mon, self.area_key)
+        levels.set_wild(self.game, mon, self.area_key, kind="smash")
         self.game.data.mark_seen(mon.id)
         _feats.note(self.game.story_manager, "finds")
         _feats.note(self.game.story_manager, "smash")
@@ -1873,7 +1987,7 @@ class WalkTownState(TownWalkUps, CityState):
         pool = self.game.loader.area_data.get(wild.get("pool"))
         if not isinstance(pool, dict) or not pool or random.random() >= float(wild.get("rate", 0.08)):
             return False
-        pid, form = int(Utils.weighted_random_choice(pool)), "normal"
+        pid, form = int(__import__("src.pokemon.field_abilities", fromlist=["pick"]).pick(self.game, pool)), "normal"
         if pid == 201:   # (which Unown: one of the letters the solved puzzles have called)
             from src.world import alph
             form = alph.pick(self.game.story_manager, ((self.area_data or {}).get("alt_forms") or {}).get("weights")) or "normal"
@@ -1909,16 +2023,19 @@ class WalkTownState(TownWalkUps, CityState):
                       if list(to) in p.get("tiles", [])), None)   #  "wild_patches" [{"tiles", "pool", "levels"}] - the Hau'oli Outskirts'
         if patch:                                                  #  beach grass, USUM; Alola batch 19, 12-01)
             pool = patch.get("pool")
-        if not isinstance(pool, dict) or not pool or (getattr(self, "grid", None) or self.rows)[to[1]][to[0]] != '"' or random.random() >= self.GRASS_RATE:
+        if not isinstance(pool, dict) or not pool or (getattr(self, "grid", None) or self.rows)[to[1]][to[0]] != '"' or random.random() >= self.GRASS_RATE * _pp_enc(self):
             return False
-        raw = self.game.loader.fetch_specific(int(Utils.weighted_random_choice(pool)))
+        raw = self.game.loader.fetch_specific(int(__import__("src.pokemon.field_abilities", fromlist=["pick"]).pick(self.game, pool)))
         if not raw:
             return False
         mon = Pokemon(raw, self.game.assets, size_mult=3.125)
-        levels.set_wild(self.game, mon, self.area_key)
+        levels.set_wild(self.game, mon, self.area_key, kind="land")
         if patch and patch.get("levels"):
             mon.level = random.randint(int(patch["levels"][0]), int(patch["levels"][-1]))
             mon.current_hp = mon.get_max_hp()
+        from src.pokemon import field_abilities as _fab
+        if _fab.scared_off(self.game, mon):   # (the lead's Intimidate / Keen Eye: a weak one runs off, 12-13)
+            return False
         self.walk_goal = None
         self.anim = 0
         self._remember()
@@ -1940,11 +2057,11 @@ class WalkTownState(TownWalkUps, CityState):
         pool = seasons.adjust_pool(self.game, regional_forms.extend_pool(self.game, pool), self.area_key)
         if not pool:
             return None
-        raw = self.game.loader.fetch_specific(int(Utils.weighted_random_choice(pool)))
+        raw = self.game.loader.fetch_specific(int(__import__("src.pokemon.field_abilities", fromlist=["pick"]).pick(self.game, pool)))
         if not raw:
             return None
         mon = Pokemon(raw, self.game.assets, size_mult=3.125)
-        levels.set_wild(self.game, mon, level_key)
+        levels.set_wild(self.game, mon, level_key, kind="surf")
         return mon
 
     def _fishing_pool(self, rod):
@@ -2125,7 +2242,10 @@ class WalkTownState(TownWalkUps, CityState):
                     self.step(*(_tc.screen_way(KEYS, KEYS[e.key]) if self._live() else KEYS[e.key]), by_key=True)
                 elif e.key in (pygame.K_SPACE, pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_f):
                     t = self._facing_tile()
-                    if t in self.signs:
+                    _pk = __import__("src.world.pika_talk", fromlist=["at"]).at(self, t)
+                    if _pk is not None:   # (Yellow: turn round to the rowdy Pikachu and it shows how it feels; Kanto G7)
+                        __import__("src.world.pika_talk", fromlist=["speak"]).speak(self, _pk)
+                    elif t in self.signs:
                         self._read(t)
                     elif t in self._people():
                         self._talk(t)
@@ -2133,6 +2253,9 @@ class WalkTownState(TownWalkUps, CityState):
                         self._enter(t)
                     elif self._fish_spot() == t:
                         self.fish_here()
+                    elif __import__("src.world.honey_trees", fromlist=["ahead"]).ahead(self):   # (a Honey Tree: Route 205's north one, on Eterna's map)
+                        from src.world import honey_trees as _ht
+                        _ht.slather(self, _ht.ahead(self))
                 elif e.key == pygame.K_p:
                     self._open_party()
                 elif e.key == pygame.K_c and self._live():   # (the camera a quarter round: Hisui, Paldea - third_cam.swing)
@@ -2163,7 +2286,12 @@ class WalkTownState(TownWalkUps, CityState):
                 self.tap_mark = [goal, bool(self._open(goal)) or goal in self.doors or goal in self.signs or goal in self._people(), 12]
                 if goal == self.player:
                     continue
-                if abs(goal[0] - self.player[0]) + abs(goal[1] - self.player[1]) == 1:
+                if abs(goal[0] - self.player[0]) + abs(goal[1] - self.player[1]) == 1 and not self._busy() \
+                        and __import__("src.world.pika_talk", fromlist=["at"]).at(self, goal) is not None:
+                    self.walk_goal = None   # (a tap on the rowdy Pikachu beside you: turn to it and it answers - Yellow, Kanto G7)
+                    self.facing = (goal[0] - self.player[0], goal[1] - self.player[1])
+                    __import__("src.world.pika_talk", fromlist=["speak"]).speak(self, __import__("src.world.pika_talk", fromlist=["at"]).at(self, goal))
+                elif abs(goal[0] - self.player[0]) + abs(goal[1] - self.player[1]) == 1:
                     self.walk_goal = None
                     self.step(goal[0] - self.player[0], goal[1] - self.player[1])
                     if self.player != goal and self.anim == 0 and not self._busy() and self._fish_spot() == goal \
@@ -2199,7 +2327,7 @@ class WalkTownState(TownWalkUps, CityState):
         if not self._busy() and getattr(self, "_phone_area", None) != self.area_key:   # (the phone: a call as you arrive; src/world/phone.py)
             self._phone_area = self.area_key
             from src.world import phone as _phone, vs_seeker as _vs
-            _lines = _phone.ring(self.game, self.area_key) or _vs.gift(self.game, self.area_key)   # (the VS Seeker: Vermilion, or a 2nd badge)
+            _lines = _phone.ring(self.game, self.area_key, town=True) or _vs.gift(self.game, self.area_key)   # (the VS Seeker: Vermilion, or a 2nd badge)
             if _lines:
                 self.show_message(_lines)
         if self.toast_timer > 0:
@@ -2226,7 +2354,7 @@ class WalkTownState(TownWalkUps, CityState):
         if not _free:
             _fm.off(self)
         if self.anim > 0:
-            self.anim = max(0, self.anim - (2 if self._may_run() or self._may_skate() else 1))   # (Shift held: running, Jordan 11-14;
+            self.anim = max(0, self.anim - dn._run_pace(self, self._may_run() or self._may_skate()))   # (Shift held: running, Jordan 11-14;
             #  Kalos's Roller Skates: always, 11-29)
             if not (_free and _fm.gliding(self)):   # (walked onto freely: the step's frames are only your legs and your Pokemon)
                 return
@@ -2316,6 +2444,9 @@ class WalkTownState(TownWalkUps, CityState):
             from src.world import galar_teacup as _tcup
             if _tcup.course(self) is not None:
                 return None
+        from src.world import rides
+        if rides.on_partner(self):   # (it carries you: Kanto, 12-12)
+            return None
         return rowdy.in_party(self.game.story_manager) or self.lead()
 
     GATE_ARMS = [[1, 0, 1, 0, 0, 0, 0, 0], [1, 1, 1, 0, 0, 0, 0, 0], [1, 0, 1, 1, 0, 0, 0, 0], [1, 1, 1, 1, 0, 0, 0, 0],
@@ -2459,6 +2590,17 @@ class WalkTownState(TownWalkUps, CityState):
         """One more tile of a slide on ice (a room's "slide_ice"): on that way till a wall, a person or plain floor stops you. A bar
         with "smash" (its flag) in the way is crushed by your slide and you carry on: Snowpoint Gym's snowballs, Platinum (11-24)."""
         d, self._slide = self._slide, None
+        _ways = {"u": (0, -1), "d": (0, 1), "l": (-1, 0), "r": (1, 0)}
+        for _st in getattr(self, "slide_turns", None) or ():   # (a curve's pocket: into one arm, out the way it opens)
+            if tuple(_st["at"]) == tuple(self.player) and (not _st.get("when") or self._shown(_st["when"])):
+                _fl = (_st.get("fling") or {}).get({v: k for k, v in _ways.items()}.get(tuple(d)))
+                if _fl:   # (bounced off the curve's rail, through the air to its blue tile: Icirrus Gym, White)
+                    return self._leap(tuple(_fl[:2]), _ways[_fl[2]])
+                _out = (_st.get("turn") or {}).get({v: k for k, v in _ways.items()}.get(tuple(d)))
+                if _out:
+                    d = _ways[_out]
+                    self.facing = d
+                break
         nxt = (self.player[0] + d[0], self.player[1] + d[1])
         bar = (getattr(self, "barred", None) or {}).get(nxt)
         if bar and bar.get("smash"):
@@ -2470,7 +2612,28 @@ class WalkTownState(TownWalkUps, CityState):
             self.walk_goal = None
             self._step_tile(*d)
 
+    def _leap(self, to, d):
+        """Off a ramp: through the air to `to`, then on sliding that way if it's ice (Icirrus Gym, Pokemon White)."""
+        from src.world import paldea_rides as _prd
+        self.walk_goal = None
+        self.facing = d
+        self.anim_from = self.player
+        self.anim = _prd.take_off(self, tuple(self.player), tuple(to), "leap", self._live_height if self._live() else None)
+        self.partner_from, self.partner = self.partner, tuple(to)
+        self.player = tuple(to)
+        self._remember()
+        grid = getattr(self, "grid", None)
+        self._slide = d if getattr(self, "slide_ice", None) and grid and grid[to[1]][to[0]] == "%" else None
+
     def _step_switch(self, t):
+        fl = (getattr(self, "flips", None) or {}).get("%d,%d" % tuple(t))
+        if fl:   # (a switch: its flag flips, and what stands by that flag moves - Icirrus Gym's curves)
+            flags = self.game.story_manager.story_flags
+            flags[fl["flag"]] = not flags.get(fl["flag"])
+            self.barred = {tuple(tl): bar for bar in getattr(self, "_bar_list", []) if not self._bar_met(bar) and self._bar_here(bar) for tl in bar.get("tiles", [])}
+            self.barred.update(self._rot_bars())
+            self.flash((fl.get("lines") or ["Click!"])[0], 90)
+            return
         rot = getattr(self, "rotators", None)
         if rot and "%d,%d" % tuple(t) in rot.get("switches", {}):  # (a coloured switch: that colour's blocks go round one corner)
             colour = rot["switches"]["%d,%d" % tuple(t)]
@@ -2566,6 +2729,10 @@ class WalkTownState(TownWalkUps, CityState):
     def _draw_story_weather(self, screen, view):
         """Weather the story brings to a town, drawn over it outdoors (the area's "story_weather" with "show": "snow": Orange
         5.7's storm over Shamouti during the spheres story; src/world/seasons.py story_weather): a grey sky and falling snow."""
+        from src.world import seasons, weather_fx as _wfx
+        _fx = _wfx.map_fx(self.game, self.area_key, room=getattr(self, "room", None) or None, pos=tuple(getattr(self, "player", ()) or ()))
+        if _fx:   # (the place's own look: Emerald's fog in Lavaridge Gym's steam - G5)
+            _wfx.draw_fx(screen, view, _fx)
         from src.world import seasons
         w = seasons.story_weather(self.game, self.area_key)
         if getattr(self, "room", None):
@@ -2620,14 +2787,24 @@ class WalkTownState(TownWalkUps, CityState):
         if not self._live():   # (12-10: a story night on the flat map - src/world/night_tint.py; the live view tints in 3D)
             from src.world import night_tint
             night_tint.overlay(screen, view, night_tint.of_state(self))
+        _sc = getattr(self, "scenes", None)
+        if _sc is not None and getattr(_sc, "fade_left", 0) > 0 and _sc.fade_n:   # (a scene's fade: to black and back, G10)
+            half = _sc.fade_n / 2.0
+            _dark = pygame.Surface(view.size)
+            _dark.set_alpha(int(255 * max(0.0, 1.0 - abs(_sc.fade_left - half) / half)))
+            screen.blit(_dark, view.topleft)
         dn.draw_frame(screen, view)
         self._draw_hud(screen, fonts)
+        from src.world import funfest as _ff
+        _ff.hud(self.game, screen)   # (a Funfest Mission's name, score and time)
         if self.mode == "SWARM" and getattr(self, "_wu_at", None):   # (the swarm's battle over the map)
             self._draw_swarm(screen, lambda x, y: self._wu_at((x, y)))
         if self.hover_menu_active and self.hover_bg_rect:
             theme.draw_panel(screen, self.hover_bg_rect, radius=12, tab=False)
         if self.npc_active and self.npc_dialogue:
             self.npc_dialogue.draw(screen)
+        if getattr(self, "_pika_face", None):   # (Yellow's Pikachu: its face over its words, gone with them - src/world/pika_talk.py)
+            __import__("src.world.pika_talk", fromlist=["draw_face"]).draw_face(self, screen)
         self.game.ui_manager.draw(screen)
 
     def _draw_world(self, screen, view, fonts):
@@ -2661,6 +2838,7 @@ class WalkTownState(TownWalkUps, CityState):
 
         if getattr(self, "thin_ice", None):
             self._draw_ice(screen, at)
+        self._draw_town_soil(screen, at)
         if getattr(self, "gardens", None):
             from src.world import number_garden as _garden
             _garden.draw(self, screen, at, fonts)
@@ -2702,6 +2880,8 @@ class WalkTownState(TownWalkUps, CityState):
         k = 1 - self.anim / STEP if self.anim > 0 else 1
         lead = self.follower()
         me = self._snow(self._player_img())   # (deep snow: you sink in it, src/dungeon/snow.py)
+        from src.world import scenery as _scenery
+        me = _scenery.grass_hide(self, me)   # (in tall grass: your legs hidden, 12-14)
         _pose = self._ride_pose() if getattr(self, "_ride", None) else None
         if _pose:   # (the cocoon ride: you shrink into one cocoon and grow out of the other; your Pokemon rides in your Ball)
             lead = None
@@ -2760,6 +2940,7 @@ class WalkTownState(TownWalkUps, CityState):
             from src.dungeon import camera3d as _c3
             _shadow = _c3.shadow(TILE)
         _all = drawn + (c3.buildings_drawn(ox, oy, view) if c3 else [])   # (the buildings in depth order with everyone: you walk behind them)
+        _scenery.draw(self, screen, lambda x, y: at((x, y)))   # (the leaves you threw up stepping into the grass: under you)
         for _b, img, rect in sorted(_all, key=lambda t: t[0]):
             if _shadow is not None and id(rect) in feet:
                 screen.blit(_shadow, _shadow.get_rect(center=feet[id(rect)]))
@@ -2772,6 +2953,10 @@ class WalkTownState(TownWalkUps, CityState):
                 if _shadow is not None:
                     screen.blit(_shadow, _shadow.get_rect(center=(r.centerx, r.bottom - 3)))
                 screen.blit(img, img.get_rect(midbottom=(r.centerx, r.bottom - 2)))
+            if a["m"].emote > 0:   # (a scene's "!": ORAS's surprised people, G10)
+                emotes.append((r.centerx - 4, r.y - 34))
+        if getattr(getattr(self, "scenes", None), "you_emote", 0) > 0:   # (your own "!" in a scene)
+            emotes.append((pr.centerx - 4, pr.y - 34))
         for ex, ey in emotes:
             theme.shadow_text(screen, "!", fonts["label"], ex, ey, color=(230, 60, 50))
         if getattr(self, "_ride", None):
@@ -2871,6 +3056,12 @@ class WalkTownState(TownWalkUps, CityState):
             _f = _lc.feet(_c)
             if abs(_f[0] - fx) < 1e-6 and abs(_f[1] - fy) < 1e-6:
                 return _lc.height(_c)
+        if getattr(self, "_air", None):   # (you, in the air on Paldea's ride: src/world/paldea_rides.py)
+            from src.world import paldea_rides as _prd
+            _a = _prd.air(self)
+            _f = _prd.feet(self, _a) if _a else (None, None)
+            if _a and abs(_f[0] - fx) < 1e-6 and abs(_f[1] - fy) < 1e-6:
+                return _prd.height(self, _a)
         _r = getattr(self, "_dride", None)
         if _r and _r.get("n", 0) > 0:   # (you, on a dragon head mid-ride: its height, Drayden's Gym)
             from src.world import drayden_gym as _dg
@@ -3004,6 +3195,11 @@ class WalkTownState(TownWalkUps, CityState):
         if getattr(self, "_dride", None):   # (on a dragon head, gliding to the far pad: Drayden's Gym)
             from src.world import drayden_gym as _dg
             return _dg.feet(self._dride)
+        if getattr(self, "_air", None):   # (in the air over a steep face, on Paldea's ride: 12-12)
+            from src.world import paldea_rides as _prd
+            _a = _prd.air(self)
+            if _a:
+                return _prd.feet(self, _a)
         k = 1 - self.anim / STEP if self.anim > 0 else 1
         fx, fy = self.anim_from
         tx, ty = self.player
@@ -3100,6 +3296,8 @@ class WalkTownState(TownWalkUps, CityState):
         self.facing = self._live_me_face()
         try:
             me = self._snow(self._player_img())   # (deep snow: you sink in it, src/dungeon/snow.py)
+            from src.world import scenery as _scenery
+            me = _scenery.grass_hide(self, me)   # (in tall grass: your legs hidden, 12-14)
         finally:
             self.facing = _face
         mfx, mfy = self._live_feet()
@@ -3112,8 +3310,17 @@ class WalkTownState(TownWalkUps, CityState):
                 me = dn.same_kind(pygame.transform.smoothscale(me, (max(1, int(me.get_width() * pose[2])), max(1, int(me.get_height() * pose[2])))), me)
                 mfx, mfy = mfx + pose[0], mfy + pose[1]
         put(me, mfx, mfy)
+        __import__("src.world.scenery", fromlist=["live_sprites"]).live_sprites(self, sprites, h, sc, cam)   # (leaves flying up from the grass, 12-14)
+        for (_bx, _by), _soil_img, _plant in self._town_soil_imgs():   # (a town's Berry plants on Platinum's own soil)
+            if _plant is not None:   # (its height: the open ground beside it - a patch is in the way, so it has no road height of its own)
+                _nb = next(((a, b) for a, b in ((_bx, _by + 1), (_bx, _by - 1), (_bx - 1, _by), (_bx + 1, _by))
+                            if 0 <= b < self.h and 0 <= a < self.w and self.rows[b][a] != "#"), (_bx, _by))
+                sprites.append((_plant, (_bx + 0.5, h(*_nb), sc.wz(_bx, _by) + 0.5), dn.live_height(_plant, LIVE_SPRITE)))
         if lead and self.partner != self.player:
             k = 1 - self.anim / STEP if self.anim > 0 else 1
+            if getattr(self, "_air", None):   # (in the air on Paldea's ride)
+                from src.world import paldea_rides as _prd
+                k = _prd.part(self) if _prd.air(self) else k
             (ax, ay), (bx, by) = self.partner_from, self.partner
             tx, ty = self.player
             way = (tx - bx, ty - by)
@@ -3185,6 +3392,9 @@ class WalkTownState(TownWalkUps, CityState):
         if getattr(self, "teacup", None):   # (Stow-on-Side Gym's teacups, Shield's own model: src/world/galar_teacup.py)
             from src.world import galar_teacup as _tcup
             sc.props.extend(_tcup.props(self, sc, h))
+        if self.area_key in ("SHALOUR_CITY", "COUMARINE_CITY", "SNOWBELLE_CITY") and getattr(self, "room", None) == "gym":   # (Kalos's
+            from src.world import kalos_gym_parts as _kgp   #  Gym puzzles' moving parts, X's own models: rails rise, platforms turn - 12-14)
+            sc.props.extend(_kgp.props(self, sc, h))
         if self.area_key == "TURFFIELD" and getattr(self, "room", None) == "gym":   # (Turffield Gym's straw-bale walls, Shield's own models: src/world/galar_wooloo.py, 12-10)
             from src.world import galar_wooloo as _gw
             sc.props.extend(_gw.props(self, sc, h))
@@ -3229,6 +3439,7 @@ class WalkTownState(TownWalkUps, CityState):
     def _draw_tags(self, screen, view, fonts, at, people, centre):
         """Over the map: the buildings' names, the ways out, who people are, gates, the dark, the weather, the guide (at(tile):
         where a tile is on screen: the flat picture's, or the live camera's)."""
+        _quiet = getattr(self, "no_tags", False)   # (drawn as a flashback's backdrop, story_scene: no tags or marker over the memory)
         # the buildings' names over their doors, who the people are, where the ways out go
         _named = []   # (a building with several door tiles, the Dept. Store's two: its name once)
         for spot, kind in sorted(self.doors.items()):
@@ -3241,7 +3452,7 @@ class WalkTownState(TownWalkUps, CityState):
                      or next((o.get("text", "") for o in self.area_data.get("explore_options", [])   #  for a kind: Galar's stadiums, 12-06)
                              if o.get("door") == kind and o.get("action") not in (None, "EVENT")), "").upper())
             if label:   # (a landmark or a place the story names; a plain house or room has no tag)
-                self._pill(screen, label, at(spot).centerx, at(spot).y - 6, fonts)
+                _quiet or self._pill(screen, label, at(spot).centerx, at(spot).y - 6, fonts)
         ways = {}
         for spot, target in self.exits.items():
             ways.setdefault(target, []).append(spot)
@@ -3251,21 +3462,20 @@ class WalkTownState(TownWalkUps, CityState):
             name = (self.game.loader.area_data.get("STORY_PROGRESSION", {}).get(target) or {}).get("route_name") or target
             if str(target).startswith(("OUT:", "ROOM:")):  # (a room's mat or stairs: no place of their own to name, no tag)
                 continue
-            self._pill(screen, str(name).upper(), at(t).centerx, at(t).centery + 10, fonts)
+            _quiet or self._pill(screen, str(name).upper(), at(t).centerx, at(t).centery + 10, fonts)
         from src.states.overworld.common import _fill_names
         taken = []  # (name tags that would sit on top of one another: the one with something to do is shown: a row of clerks)
         for spot, opt in sorted(people.items(), key=lambda kv: (kv[1].get("action") == "EVENT" and not (kv[1].get("event") or {}).get("battle"), kv[0])):
             if not important_person(opt):   # (townsfolk who only chat: no tag)
                 continue
-            self._pill(screen, _fill_names(self.game, opt.get("who") or opt.get("text", "")).upper()[:28], at(spot).centerx,  # ("who": the person, when the option says what they offer)
+            _quiet or self._pill(screen, _fill_names(self.game, opt.get("who") or opt.get("text", "")).upper()[:28], at(spot).centerx,  # ("who": the person, when the option says what they offer)
                        at(spot).y - 34, fonts, taken)
         if getattr(self, "turnstiles", None):
             self._draw_gates(screen, *self._origin())
         if getattr(self, "dark", None):
             self._draw_dark(screen, view, centre, at)
-        if self.room is None:
-            self._draw_story_weather(screen, view)
-        if not self._busy():
+        self._draw_story_weather(screen, view)   # (outdoors the weather; in a room only its own look - G5's fog)
+        if not self._busy() and not _quiet:
             self._draw_guide(screen, at)
 
     @staticmethod
@@ -3293,7 +3503,8 @@ class WalkTownState(TownWalkUps, CityState):
     def _minimap_rect(self):
         jr = self._journal_rect()
         s = self._mini_scale()
-        return pygame.Rect(16, jr.bottom + 10 if jr else 128, self.w * s + 8, self.h * s + 8)
+        w, h = dn.mini_size(self.w, self.h, s)
+        return pygame.Rect(16, jr.bottom + 10 if jr else 128, w + 8, h + 8)
 
     # ---------------------------------------------------------------- the way to go
     def _guide_spot(self):
@@ -3718,6 +3929,9 @@ class WalkTownState(TownWalkUps, CityState):
                 busy.update(tuple(t) for t in bar.get("tiles", []))
         surf, cut, fall = self._has("HM_SURF"), self._has("HM_CUT"), self._has_waterfall()
         climb = self._has("HM_ROCK_CLIMB")
+        from src.world import paldea_rides as _prd
+        _lks = (_prd.links(self.game.story_manager, self.area_key, (self.town_map or {}).get("art") or [])
+                if not climb and _prd.here(self.game.story_manager) else {})
         rows, ways = self.rows, self.exits
 
         def closed(room):
@@ -3872,6 +4086,12 @@ class WalkTownState(TownWalkUps, CityState):
                 if 0 <= n[1] < len(grid) and 0 <= n[0] < len(grid[0]) and _LEDGES.get(grid[n[1]][n[0]]) == (dx, dy):
                     over = (n[0] + dx, n[1] + dy)   # (a ledge from its high side: hop over it, as the walker does - Lavaridge Gym, 11-24)
                     if free(room, over) and over not in part["doors"] and (room, over) not in prev:
+                        prev[(room, over)] = (cur, None)
+                        q.append((room, over))
+                    continue
+                if room is None and (n[0] - dx, n[1] - dy, dx, dy) in _lks and (None, _lks[(n[0] - dx, n[1] - dy, dx, dy)][0]) not in prev:
+                    over = _lks[(n[0] - dx, n[1] - dy, dx, dy)][0]   # (over a steep face on Paldea's ride, 12-12)
+                    if free(room, over) and over not in part["doors"]:
                         prev[(room, over)] = (cur, None)
                         q.append((room, over))
                     continue
@@ -4126,18 +4346,24 @@ class WalkTownState(TownWalkUps, CityState):
         if getattr(self, "_mini", None) is None or self._mini.get_size() != mm.size:
             self._mini = pygame.Surface(mm.size, pygame.SRCALPHA)
             self._mini.fill((10, 14, 24, 170))
+            ground, k = self._mini, s
+            if s < 1:   # (too wide for a pixel a tile: drawn at one, then scaled down)
+                ground, k = pygame.Surface((self.w + 8, self.h + 8), pygame.SRCALPHA), 1
+                ground.fill((150, 190, 230, 0))
             for y, row in enumerate(self.rows):
                 for x, c in enumerate(row):
                     if c == ".":
-                        self._mini.fill((150, 190, 230), (4 + x * s, 4 + y * s, s, s))
+                        ground.fill((150, 190, 230), (4 + x * k, 4 + y * k, k, k))
+            if s < 1:
+                self._mini.blit(dn.mini_shrunk(ground.subsurface((4, 4, self.w, self.h)), s), (4, 4))
             for x, y in self.exits:
-                self._mini.fill((250, 200, 60), (3 + x * s, 3 + y * s, s + 2, s + 2))
+                self._mini.fill((250, 200, 60), pygame.Rect(dn.mini_mark(x, y, s, 1 if s >= 1 else 0)).move(4, 4))
             for x, y in self.doors:
-                self._mini.fill((240, 120, 90), (3 + x * s, 3 + y * s, s + 2, s + 2))
+                self._mini.fill((240, 120, 90), pygame.Rect(dn.mini_mark(x, y, s, 1)).move(4, 4))
         screen.blit(self._mini, mm.topleft)
         for (x, y) in self._people():
-            screen.fill((250, 210, 60), (mm.x + 4 + x * s, mm.y + 4 + y * s, s, s))
-        pygame.draw.circle(screen, (255, 255, 255), (mm.x + 4 + self.player[0] * s + s // 2, mm.y + 4 + self.player[1] * s + s // 2), 3)
+            screen.fill((250, 210, 60), pygame.Rect(dn.mini_mark(x, y, s)).move(mm.x + 4, mm.y + 4))
+        pygame.draw.circle(screen, (255, 255, 255), (int(mm.x + 4 + self.player[0] * s + s // 2), int(mm.y + 4 + self.player[1] * s + s // 2)), 3)
 
     def _draw_hud(self, screen, fonts):
         self._draw_journal(screen)

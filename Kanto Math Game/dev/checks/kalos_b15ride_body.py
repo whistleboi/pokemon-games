@@ -1,5 +1,6 @@
 # Kalos batch 15 (12-01): the ride Pokemon and three map mechanics, as X plays them - Route 9's Rhyhorn and Route 17's
-# Mamoswine (rough ground / deep snow only they cross, rocks they smash, on as you come onto the route, off at the gates),
+# Mamoswine (rough ground / deep snow only they cross, rocks they smash, on by talking to them - 12-14 gap G1, as X -
+# off at the gates),
 # Route 12's Skiddo (leaps the ledges, no picking things up while riding), the Gogoat Shuttle (Lumiose, $200 along one
 # boulevard), Route 5's grind rails (Roller Skates), the Lost Hotel's Punk Guy (the backflip and the 360 first) and the
 # Poke Ball Factory's belts (the switch turns them round). Each: shut before, works after the right thing.
@@ -87,7 +88,16 @@ def ride_test(area, flag, gate, gate_at, who, rough, rock_words):
     check(len(bars) == 1 and len(bars[0]["tiles"]) > 100, f"{area}: X's rough ground barred till you ride ({len(bars[0]['tiles']) if bars else 0} tiles)")
     p, d = edge(m, bars[0]["tiles"] if bars else rough)
     st = walked(area, p)
-    check(flags.get(flag), f"{area}: coming onto the route, {who} kneels and you ride it ({said[-2:]})")
+    check(not flags.get(flag), f"{area}: coming onto the route, you're on foot (G1: no climbing on by itself)")
+    rides = [o for o in m["people"] for o in (o if isinstance(o, list) else [o])
+             if isinstance(o, dict) and o.get("text") == who and (o.get("event") or {}).get("flag_values", {}).get(flag)]
+    check(len(rides) == 2, f"{area}: a {who} waits at each end of the route ({len(rides)})")
+    mon = figure(st, who, lambda pl: pl.get("text") == who)
+    check(mon is not None, f"{area}: the {who} stands by the way on")
+    if mon is not None:
+        use(st, mon)
+    check(flags.get(flag), f"{area}: talk to the {who} and you ride it ({said[-2:]})")
+    check(figure(g.current_state, who, lambda pl: pl.get("text") == who) is None, f"{area}: while you ride it, it isn't standing there too")
     flags.pop(flag, None)
     check(not walks(st, (p[0] + d[0], p[1] + d[1])), f"{area}: on foot, the rough ground is shut")
     st.run.player = p
@@ -115,6 +125,7 @@ def ride_test(area, flag, gate, gate_at, who, rough, rock_words):
 # ------------------------------------------------------------------------------------------------ 1) Route 9
 print("1) Route 9's Rhyhorn")
 ride_test("KALOS_ROUTE_9", "xy_ride_rhyhorn", "AMBRETTE_GATE", (13, 5), "Rhyhorn", _rides["route9_rough"], "Rhyhorn charged")
+flags["xy_ride_rhyhorn"] = True
 st = walked("KALOS_ROUTE_9", (3, 13))
 start = (0, 3, 13)
 cave = (0, 88, 2)
@@ -133,6 +144,7 @@ ride_test("KALOS_ROUTE_17", "xy_ride_mamoswine", "DENDEMILLE_GATE_EAST", (13, 5)
 
 for f in RIDES:
     flags.pop(f, None)
+flags["xy_ride_mamoswine"] = True
 st = walked("KALOS_ROUTE_17", (48, 54))
 got = st._step_route((0, 48, 54), (0, 144, 94), "Anistar", reach=True)
 check(flags.get("xy_ride_mamoswine") and (0, 144, 94) in got, "riding, the way (the Journal's search) reaches Anistar's gate")
@@ -184,6 +196,10 @@ allstops = sum(1 for k in ("LUMIOSE_CITY", "LUMIOSE_SOUTH_WEST", "LUMIOSE_NORTH"
 check(allstops == 10, f"ten Gogoat stops on the two boulevards ({allstops})")
 south = {s[1] for o in gog for s in o["event"]["cab"]}
 check(south <= {"LUMIOSE_CITY", "LUMIOSE_SOUTH_WEST"}, f"a South Boulevard Gogoat only goes along South Boulevard ({south})")
+nexts = sorted(len(o["event"]["cab"]) for k in ("LUMIOSE_CITY", "LUMIOSE_SOUTH_WEST", "LUMIOSE_NORTH", "LUMIOSE_NORTH_EAST")
+               for p in _tm[k]["people"] for o in (p if isinstance(p, list) else [p])
+               if isinstance(o, dict) and o.get("text") == "Gogoat Shuttle")
+check(nexts == [1, 1, 1, 1, 2, 2, 2, 2, 2, 2], f"G1, X's set route: each Gogoat goes to the next stop east or west, the ends one way ({nexts})")
 flags.pop("kalos_power_plant_cleared", None)
 st = town("LUMIOSE_CITY", (63, 75))
 check(not talk(st, "Gogoat Shuttle") or "Gogoat Shuttle" not in heard(), "before the blackout is over, no Gogoat waits")
@@ -256,6 +272,10 @@ check(here() == (14, 3), f"the second belt runs east: no going west over the sta
 st.run.player = (8, 3)
 go(1, 0)
 check(here() == (14, 3), f"from the northwest walkway, the belt carries you east to 14,3 ({here()})")
+st.run.player = (9, 16)
+go(0, -1)
+settle(60)
+check(here() == (9, 11), f"G1, X's third belt: up the west passage from 9,15 to 9,11 ({here()})")
 ev = (_tm["POKEBALL_FACTORY"]["rooms"]["floor"].get("sign_events") or {}).get("4,22")
 check(ev and (ev.get("event") or {}).get("toggle") == "xy_factory_belts", "the computer at 4,22 is the belts' switch")
 st = g.current_state

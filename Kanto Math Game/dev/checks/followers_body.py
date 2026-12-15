@@ -20,10 +20,9 @@ BASE = os.path.join(g.assets.assets_dir, "graphics", "dungeon", "followers")
 fm = g.loader.area_data.get("FORM_MAP", {})
 SAME_LOOK = {"shadow", "single", "own_tempo"}            # (looks like its species in the games: the species' sheet is right)
 SAME_IDS = {7005, 3025}                                   # (Silvally Normal; Nown)
-NEEDS_ART = {6002, 6003, 7003, 7004, 8003, 10501, 3022, 3023, 3044, 3049}   # (no walking art anywhere yet: FOLLOWER_FORMS.md)
-NEEDS_ART_MEGA = {"154", "160", "227", "358", "380", "478", "500", "530", "545", "560", "604", "609", "652", "655", "658",
-                  "668", "670", "689", "691", "718", "780", "870"}
-NEEDS_ART_UNOWN = {"k"}
+NEEDS_ART = set()   # (no walking art anywhere yet: FOLLOWER_FORMS.md)
+NEEDS_ART_MEGA = set()
+NEEDS_ART_UNOWN = set()
 CRYSTAL = 9201                                            # (Crystal Onix: its sheet is another worker's, 95_crystal.png)
 
 
@@ -79,7 +78,19 @@ for sp, forms in sorted(mf.items(), key=lambda kv: int(kv[0])):
             continue
         a, b, ok = own(_Mon(int(sp), f["form"]), sp)
         check(ok, f"{f['name']} ({sp} {f['form']}): {a} / {b}")
-for letter in "bcdefghijlmnopqrstuvwxyz":   # (K: needs art)
+a, b, ok = own(_Mon(658, "ash"), 658)
+check(ok, f"Ash-Greninja: {a} / {b}")
+a, b, ok = own(_Mon(964, "hero"), 964)
+check(ok, f"Palafin Hero Form: {a} / {b}")
+a, b, ok = own(_Mon(150, "shadow"), 150)   # (no shiny sheet: it keeps its own colours)
+check(ok, f"Shadow Mewtwo: {a} / {b}")
+for sp, f in ((1024, "terastal"), (1024, "stellar"), (670, "eternal"), (876, "female")):   # (shinies from the games' models, 12-12)
+    a, b, ok = own(_Mon(sp, f), sp)
+    check(ok and b.startswith("shiny/"), f"{sp} {f}: {a} / {b}")
+a, b, ok = own(_Mon(521, gender="F"), 521)
+check(ok and b == "shiny/521_female", f"female Unfezant: {a} / {b}")
+check("890_gmax.png" in g.assets.shiny_sprite_map, "Eternamax Eternatus has a shiny battle picture")
+for letter in "bcdefghijklmnopqrstuvwxyz":   # (the A is 201.png itself)
     a, b, ok = own(_Mon(201, letter), 201)
     check(ok, f"Unown {letter.upper()}: {a} / {b}")
 for f in ("question", "exclamation"):
@@ -109,6 +120,94 @@ try:
         check(img is not None and loaded and loaded[0] == want, f"{getattr(mon, 'display_name', mon.id)} {mon.form}: {loaded[:1]}")
 finally:
     pygame.image.load = _load
+
+# Gigantamax (12-12): the sheets had their back where "left" goes, and the enlarged steps were mixed up between Pokemon.
+class _Giant(_Stub):
+    _jumbo = DungeonState._jumbo
+
+
+_giants, _wrong = _Giant(), []
+_ticks, pygame.time.get_ticks = pygame.time.get_ticks, lambda: 0
+try:
+    for _n in sorted(f[:-4] for f in os.listdir(BASE) if f.endswith("_gmax.png") and f.count("_") == 1):
+        _sheet = pygame.image.load(os.path.join(BASE, _n + ".png")).convert_alpha()
+        _w, _h = _sheet.get_width() // 4, _sheet.get_height() // 4
+        _cells = [_sheet.subsurface((0, _r * _h, _w, _h)) for _r in range(4)]
+        _box = None
+        for _c in range(4):
+            for _r in range(4):
+                _b = _sheet.subsurface((_c * _w, _r * _h, _w, _h)).get_bounding_rect()
+                _box = _b if _box is None else _box.union(_b)
+        for _r, _face in enumerate(((0, 1), (-1, 0), (1, 0), (0, -1))):
+            _img = DungeonState._follower_img(_giants, _Mon(int(_n.split("_")[0]), "gmax"), _face)
+            _k = _img.get_width() // _box.w
+            _want = pygame.transform.scale(_cells[_r].subsurface(_box), (_box.w * _k, _box.h * _k))
+            if pygame.image.tobytes(_img, "RGBA") != pygame.image.tobytes(_want, "RGBA"):
+                _wrong.append((_n, _face))
+finally:
+    pygame.time.get_ticks = _ticks
+check(not _wrong, f"every Gigantamax shows its own sheet's row each way it walks {_wrong[:4]}")
+
+
+def _across(name):
+    """How far a sheet's left row is from its right row mirrored (0 alike), and its back row from its right row mirrored."""
+    s = pygame.image.load(os.path.join(BASE, name)).convert_alpha()
+    w, h = s.get_width() // 4, s.get_height() // 4
+    m = [pygame.mask.from_surface(s.subsurface((0, r * h, w, h))) for r in range(4)]
+    right = pygame.mask.from_surface(pygame.transform.flip(s.subsurface((0, 2 * h, w, h)), True, False))
+
+    def off(a):
+        return min(a.count() + right.count() - 2 * a.overlap_area(right, (dx, dy)) for dx in range(-8, 9, 2) for dy in range(-6, 7, 2))
+    return off(m[1]), off(m[3])
+
+
+_turned = [n for n in ("9_gmax.png", "52_gmax.png", "131_gmax.png", "809_gmax.png", "861_gmax.png", "892_gmax.png",
+                       "shiny/809_gmax.png", "shiny/892_gmax.png") if _across(n)[0] >= _across(n)[1]]
+check(not _turned, f"a Gigantamax's second row is its left side, not its back {_turned}")
+
+# Every sheet's rows are down, left, right, up (12-12: Galar's forms and Dreepy stood as down, up, left, right, and two
+# shinies had left and right the wrong way round): the left row is the right row's mirror, the back row is not; and a
+# shiny's rows face the way its normal sheet's do.
+import numpy as np
+
+
+def _rows(path):
+    a = pygame.surfarray.array_alpha(pygame.transform.scale(pygame.image.load(path).convert_alpha(), (256, 256))).T > 40
+    return [a[r * 64:r * 64 + 64, :64] for r in range(4)]
+
+
+def _tight(m):
+    ys, xs = np.nonzero(m)
+    return m[ys.min():, xs.min():xs.max() + 1] if len(ys) else m[:1, :1]
+
+
+def _unlike(a, b):
+    """How unlike two shapes are, b mirrored, both standing at the bottom left of their own box."""
+    a, b = _tight(a), _tight(b)[:, ::-1]
+    h, w = max(a.shape[0], b.shape[0]), max(a.shape[1], b.shape[1])
+    x, y = np.zeros((2, h, w), bool)
+    x[h - a.shape[0]:, :a.shape[1]] = a
+    y[h - b.shape[0]:, :b.shape[1]] = b
+    return int((x != y).sum())
+
+
+_mixed, _apart, _normal = [], [], {}
+for _d in ("", "shiny"):
+    for _f in sorted(os.listdir(os.path.join(BASE, _d))):
+        if not _f.endswith(".png"):
+            continue
+        _r = _rows(os.path.join(BASE, _d, _f))
+        if _f != "858.png" and _unlike(_r[2], _r[3]) * 2 < _unlike(_r[1], _r[2]) - 40:
+            _mixed.append(_d + "/" + _f)
+        if not _d:
+            _normal[_f] = _r
+        elif _f in _normal:
+            _n = _normal[_f]
+            _as_is = int((_r[1] != _n[1]).sum() + (_r[2] != _n[2]).sum())
+            if int((_r[1] != _n[2]).sum() + (_r[2] != _n[1]).sum()) * 2 < _as_is:
+                _apart.append(_f)
+check(not _mixed, f"no sheet has its back where its left side belongs {_mixed[:6]}")
+check(not _apart, f"every shiny faces the way its normal sheet does {_apart[:6]}")
 
 print(f"   ({checked} FORM_MAP forms checked; still needing art: {len(set(gaps))})")
 print(f"##### {fails} failures")

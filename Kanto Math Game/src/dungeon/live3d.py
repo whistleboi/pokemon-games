@@ -86,6 +86,21 @@ SKY_LOW = -15.0   # (degrees: the sky picture's bottom row - alola_rom_tools/sms
 _SKY_IDX = {}
 
 
+def _skip_index(path):
+    """A folder's _skip.json, {scene file stem: {"part": [its triangles, [first, last], ...], "hide": [part or [part, row], ...]}}: triangles a
+    scene holds that its game never shows, left out, and parts not drawn, or not from a row south (Paldea's tunnel-mouth fades, 12-13;
+    kanto_handoff/paldea_rom_tools/fade_sheets.py). None there: nothing skipped."""
+    key = ("skip", path)
+    if key not in _SKY_IDX:
+        import json
+        try:
+            with open(path, encoding="utf-8") as f:
+                _SKY_IDX[key] = json.load(f)
+        except (OSError, ValueError):
+            _SKY_IDX[key] = {}
+    return _SKY_IDX[key]
+
+
 def _sky_index(path):
     """A scene folder's _sky.json (scene file stem -> sky picture), read once."""
     if path not in _SKY_IDX:
@@ -98,6 +113,10 @@ VERT = """
 #version 330
 uniform mat4 mvp;
 uniform vec2 uvflow;   // (12-11, Paldea: a part's picture sliding along - Cascarrafa's falls; 0 for every other part)
+uniform vec3 uvr0 = vec3(1.0, 0.0, 0.0);   // (12-14, Johto: a picture slid, turned or stretched by its own frame of the game's
+uniform vec3 uvr1 = vec3(0.0, 1.0, 0.0);   //  animation - waterfalls, whirlpools, flags; the plain picture for every other part)
+uniform mat3 jr = mat3(1.0);   // (12-14, Johto: a part its joints move - windmills, the yacht, the S.S. Aqua's engine - turned
+uniform vec3 jt = vec3(0.0);   //  and moved by its own frame of the game's animation; still for every other part)
 in vec3 pos;
 in vec2 uv;
 in vec3 dark;   // (a corner's own shading, as darkening: 0 where a scene has none - Kalos's 3d/kalos has it, 11-29)
@@ -106,7 +125,7 @@ out vec3 v_dark;
 out float v_y;
 out vec2 v_wp;   // (where on the ground, tiles: a terrain part's layers repeat by it)
 out float v_dist;   // (how far from the camera, tiles: the fog, 12-06)
-void main() { gl_Position = mvp * vec4(pos, 1.0); v_uv = uv + uvflow; v_y = pos.y; v_dark = dark; v_wp = pos.xz; v_dist = gl_Position.w; }
+void main() { vec3 p = jr * pos + jt; gl_Position = mvp * vec4(p, 1.0); v_uv = vec2(dot(uvr0, vec3(uv, 1.0)), dot(uvr1, vec3(uv, 1.0))) + uvflow; v_y = p.y; v_dark = dark; v_wp = p.xz; v_dist = gl_Position.w; }
 """
 FRAG = """
 #version 330
@@ -307,10 +326,21 @@ class Scene:
         #  outdoors - Kalos's 3d/kalos: X's own "cloud" picture, kalos_map_tools/xsky.py; CLOUD_SHADOW says how)   # (12-07, Jordan: the game's own sky and clouds behind an outdoor
         #  scene - a panorama baked from the game's sky dome, wrapped round the camera: Alola's 3d/alola (alola_rom_tools/smsky.py))
         self.parts = []
+        _skips = _skip_index(os.path.join(os.path.dirname(os.path.abspath(path)), "_skip.json")).get(os.path.splitext(os.path.basename(path))[0]) or {}
         solid, cam_solid = [], []
         lo, hi = np.full(3, 1e9, np.float32), np.full(3, -1e9, np.float32)
         for i in sorted({k[1:] for k in data.files if k[:1] in ("v", "q") and k[1:].isdigit()}):
             verts, corner, rgba0 = _part(data, i)
+            _cut = _skips.get(i)
+            if _cut and _cut[0] * 3 == len(verts):   # (a count that doesn't fit: the scene was exported again since)
+                _keep_ = np.ones(_cut[0], bool)
+                for _a, _b in _cut[1:]:
+                    _keep_[_a:_b + 1] = False
+                if not _keep_.any():
+                    continue
+                _keep_ = np.repeat(_keep_, 3)
+                corner = corner[_keep_] if corner is not None and len(corner) == len(verts) else corner
+                verts = verts[_keep_]
             terr = self._terrain_part(data, i, ox, oz) if "tsa" + i in data.files else None
             if ox or oz:
                 verts[:, 0] -= ox
@@ -329,6 +359,13 @@ class Scene:
                 self.__dict__.setdefault("_kind0", []).append(verts[:, :3].reshape(-1, 3, 3))
             elif kind == 1:   # (stairs, pier ramps: walked on where there's no ground of the block's own)
                 self.__dict__.setdefault("_kind1", []).append(verts[:, :3].reshape(-1, 3, 3))
+            _hide = next((h for h in _skips.get("hide") or () if i == (h[0] if isinstance(h, list) else h)), None)
+            if _hide is not None:
+                _keep_ = np.repeat(verts[:, 2].reshape(-1, 3).max(1) < (_hide[1] if isinstance(_hide, list) else -1e9), 3)
+                if not _keep_.any():
+                    continue
+                corner = corner[_keep_] if corner is not None and len(corner) == len(verts) else corner
+                verts = np.ascontiguousarray(verts[_keep_])
             tex = ctx.texture((rgba.shape[1], rgba.shape[0]), 4, np.ascontiguousarray(rgba).tobytes())
             tex.filter = (mgl.NEAREST, mgl.NEAREST)
             tex.repeat_x = tex.repeat_y = True
@@ -343,6 +380,8 @@ class Scene:
             self.parts.append((kind, tex, vao))
             if "f" + i in data.files:   # (12-11: a part whose picture slides, pictures a second - a waterfall's sheet)
                 self.__dict__.setdefault("_flow", {})[id(vao)] = tuple(float(v) for v in data["f" + i])
+            if "ta" + i in data.files or "tp" + i in data.files or "tm" + i in data.files:   # (12-14, Johto: a prop moving by itself, frame by frame at the
+                self._anim_part(ctx, mgl, data, i, vao)          #  game's 30 a second - jexport3d / j_anims)
             if kind in (0, 1, 5) and (rgba[..., 3] == GLASS[3]).any():
                 self.__dict__.setdefault("_glass", []).append((tex, vao))
         self.parts.sort(key=lambda p: (p[0] == 2) + 2 * (p[0] == 3))   # (shadow sheets after the solid, light sheets last)
@@ -753,7 +792,19 @@ class Scene:
                 pass
         self.parts = []
         self.__dict__["_gl"] = []
-        self._sprites = {}
+        self.__dict__["_terr"] = {}
+        self.__dict__["_sprites"] = {}
+
+    def __del__(self):
+        """A scene let go of without release() frees its card memory here (12-14, Checks: 0.6-1 GB a Paldea scene kept on the
+        card after a check dropped it). Twice is fine (release() empties its lists), and so is no context or the interpreter
+        shutting down (errors swallowed)."""
+        try:
+            d = self.__dict__
+            if d.get("_gl") or d.get("_terr") or d.get("_sprites"):
+                self.release()
+        except Exception:
+            pass
 
     def holes(self, tiles):
         """The tiles given with nothing of the scene under their middles. (12-06: every triangle's tiles tested at once -
@@ -935,6 +986,41 @@ class Scene:
         _uset(prog, "cshade_m", ((-wx * t / tiles) % 1.0, (-wz * t / tiles) % 1.0, float(tiles)))
         _uset(prog, "cshade_k", float(k))
 
+    def _anim_part(self, ctx, mgl, data, i, vao):
+        """A moving prop's frames, kept by its part: its slide each frame, and the pictures it swaps between."""
+        a = {"ta": np.asarray(data["ta" + i], "f4") if "ta" + i in data.files else None, "tex": None, "tp": None,
+             "tm": np.asarray(data["tm" + i], "f4") if "tm" + i in data.files else None}
+        if "tp" + i in data.files:
+            a["tp"] = np.asarray(data["tp" + i]).astype(int)
+            a["tex"] = []
+            for pic in data["tq" + i]:
+                t = ctx.texture((pic.shape[1], pic.shape[0]), 4, np.ascontiguousarray(pic).tobytes())
+                t.filter = (mgl.NEAREST, mgl.NEAREST)
+                t.repeat_x = t.repeat_y = True
+                a["tex"].append(t)
+                self.__dict__.setdefault("_gl", []).append(t)
+        self.__dict__.setdefault("_anim", {})[id(vao)] = a
+
+    @staticmethod
+    def _anim_use(prog, a, f):
+        """Set a moving prop's frame f (a None: back to the plain picture's way)."""
+        if a is None:
+            _uset(prog, "uvr0", (1.0, 0.0, 0.0))
+            _uset(prog, "uvr1", (0.0, 1.0, 0.0))
+            _uset(prog, "jr", (1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0))
+            _uset(prog, "jt", (0.0, 0.0, 0.0))
+            return
+        if a.get("tm") is not None:   # (its joints' frame: rows-times-matrix, so written as is it is the matrix turned over)
+            m = a["tm"][f % len(a["tm"])]
+            _uset(prog, "jr", tuple(float(v) for v in m[:9]))
+            _uset(prog, "jt", (float(m[9]), float(m[10]), float(m[11])))
+        if a["ta"] is not None:
+            r = a["ta"][f % len(a["ta"])]
+            _uset(prog, "uvr0", (float(r[0]), float(r[1]), float(r[2])))
+            _uset(prog, "uvr1", (float(r[3]), float(r[4]), float(r[5])))
+        if a["tex"]:
+            a["tex"][int(a["tp"][f % len(a["tp"])])].use(0)
+
     def _sprite(self, surf):
         """A pygame Surface as a texture (cached by the surface itself: the same frame, the same texture)."""
         key = id(surf)
@@ -1008,6 +1094,9 @@ class Scene:
             _uset(prog, "cut_cn", (float(cut["c"][0]), float(cut["c"][1]), float(cut["n"][0]), float(cut["n"][1])))
             _uset(prog, "cut_rl", (float(cut["r"]), float(cut["lo"])))
         light = []
+        self._anim_use(prog, None, 0)   # (every part's picture as it is, unless a moving prop's frame says otherwise)
+        _an = self.__dict__.get("_anim")
+        _af = int((float(cam["t"]) if "t" in cam else pygame.time.get_ticks() / 1000.0) * 30) if _an else 0
         for kind, tex, vao in self.parts:
             if kind == 3:
                 light.append((tex, vao))
@@ -1015,6 +1104,8 @@ class Scene:
             if kind == 2:
                 ctx.depth_mask = False
             tex.use(0)
+            if _an and id(vao) in _an:
+                self._anim_use(prog, _an[id(vao)], _af)
             prog["kind"].value = 1 if kind in (4, 5) else kind   # (backdrop and scenery: drawn as a building's pieces)
             if kind == 4:   # (the backdrop past a street's edges: one-sided, seen only from inside, 11-21)
                 ctx.enable(_CTX["mgl"].CULL_FACE)
@@ -1026,6 +1117,8 @@ class Scene:
                 prog["reps"].write(terr["reps"])
                 prog["wofs"].value = terr["wofs"]
             vao.render()
+            if _an and id(vao) in _an:
+                self._anim_use(prog, None, 0)
             if terr is not None:
                 prog["terrain"].value = 0
             if kind == 4:
@@ -1092,11 +1185,15 @@ class Scene:
             _t = float(cam["t"]) if "t" in cam else pygame.time.get_ticks() / 1000.0
             for tex, vao in light:
                 tex.use(0)
+                if _an and id(vao) in _an:
+                    self._anim_use(prog, _an[id(vao)], _af)
                 if id(vao) in _fl:
                     _uset(prog, "uvflow", ((_fl[id(vao)][0] * _t) % 1.0, (_fl[id(vao)][1] * _t) % 1.0))
                 vao.render()
                 if id(vao) in _fl:
                     _uset(prog, "uvflow", (0.0, 0.0))
+                if _an and id(vao) in _an:
+                    self._anim_use(prog, None, 0)
             ctx.depth_mask = True
             prog["alpha"].value = 1.0
         raw = fbo.read(components=3)

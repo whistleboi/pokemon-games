@@ -73,20 +73,42 @@ class PokeMartState(GameState):
                 if not e.get("condition") or flags.get(e["condition"])]
 
     def _stock_items(self):
-        if self.stock is not None:   # ("ITEM@3": on the shelf from 3 of the region's badges; "ITEM@post": once its League is
+        own = None
+        if self.stock is None:   # (a town's own shelf, its game's - "mart_stock" in its area: Orre's Marts, Jordan's
+            own = self.game.story_manager.get_current_area_data().get("mart_stock")   #  canon-gap cards 12-13)
+        if self.stock is not None or own:   # ("ITEM@3": on the shelf from 3 of the region's badges; "ITEM@post": once its League is
             story = self.game.story_manager   #  beaten - Paldea's Delibird Presents and Chansey Supply, 12-07)
             region = story.get_current_region()
             have = len(story.badges.get(region, []))
             champ = story.is_region_champion(region)
             out = []
             self._stock_price = {}   # ("ITEM$3000": its own price on this shelf, the game's - Paldea's shops)
-            for e in self.stock:
+            for e in (self.stock if self.stock is not None else own):
                 e, _, cost = str(e).partition("$")
                 item, _, need = e.partition("@")
-                if not need or (champ if need == "post" else (champ or have >= int(need))):
+                if need.startswith(("flag:", "!flag:")):   # ("ITEM@flag:x": once story flag x is set; "@!flag:x": until it is -
+                    on = bool(story.story_flags.get(need.split(":", 1)[1]))   #  Two Island's stall growing with the story, FireRed 12-13)
+                    ok = (not on) if need.startswith("!") else on
+                else:
+                    ok = not need or (champ if need == "post" else (champ or have >= int(need)))
+                if ok and item == "WEATHER_ROCKS":   # (the Weather Dial's rocks for this region's weathers: our own system, 12-13)
+                    out += [r for r in self._regional_weather_rocks() if r not in out]
+                    continue
+                if ok and item.startswith("TM:"):   # ("TM:MOVE": the TM teaching it, whatever its number in our list - Hoenn G2)
+                    from src.pokemon import tms
+                    item = tms.key_for_move(self.game, item[3:])
+                    ok = bool(item)
+                if ok:
                     out.append(item)
                     if cost:
                         self._stock_price[item] = int(cost)
+            from src.pokemon import tms
+            if own and region not in tms.REAL_TM_REGIONS:   # (and the game's own rule: TMs by badges on every Mart, Jordan 11-03;
+                #  not where the maps carry the game's own TMs - Hoenn sells only ORAS's, on its own shelves: gap cards 12-13)
+                out += [t for t in tms.mart_stock(self.game, 8 if champ else have) if t not in out]
+                from src.states.overworld import is_league   # (the League's own extras, as on every shelf)
+                if is_league(story.get_current_area_data().get("gym")):
+                    out += [i for i in ("REVIVE", "RARE_CANDY", "FULL_RESTORE", "MAX_POTION") if i not in out]
             return out
         area = self.game.story_manager.current_area_key
         items = self._town_stock()
@@ -113,7 +135,8 @@ class PokeMartState(GameState):
         if badges >= 2:
             items.append("EVERSTONE")
         from src.pokemon import tms, zpower
-        items += tms.mart_stock(self.game, badges)  # the TMs for this many badges (Jordan, 11-03)
+        if story.get_current_region() not in tms.REAL_TM_REGIONS:   # (Hoenn: only its game's TM shelves, gap cards 12-13)
+            items += tms.mart_stock(self.game, badges)  # the TMs for this many badges (Jordan, 11-03)
         items += zpower.mart_stock(story)  # Alola's Z-Crystals, Paldea's Tera Shards
         from src.states.overworld import is_league
         if is_league(story.get_current_area_data().get("gym")):
@@ -169,7 +192,7 @@ class PokeMartState(GameState):
         if item in self.BASE_PRICES:
             return self.BASE_PRICES[item]
         return (2000 if item in self.WEATHER_ROCKS.values()
-                else 5000 if item.endswith(("ITE", "ITE_X", "ITE_Y"))
+                else 5000 if item.endswith(("ITE", "ITE_X", "ITE_Y", "ITE_Z"))
                 else POKEBLOCK_PRICE if item in POKEBLOCKS
                 else BERRY_PRICE if item.endswith("_BERRY") else 10000)
 
@@ -389,7 +412,7 @@ class PokeMartState(GameState):
         if item in itemlib.BATTLE or item in self.WEATHER_ROCKS.values():
             return "BATTLE"
         evo = self.game.loader.evolution_map.get("EVOLUTION_ITEMS", {})
-        if item in evo or item == "EVERSTONE" or item.endswith(("ITE", "ITE_X", "ITE_Y", "_STONE")):
+        if item in evo or item == "EVERSTONE" or item.endswith(("ITE", "ITE_X", "ITE_Y", "ITE_Z", "_STONE")):
             return "EVOLUTION"
         return "OTHER"
 
@@ -479,7 +502,10 @@ class PokeMartState(GameState):
 
     # ---------------------------------------------------------------- buying and selling
     def _unit_price(self, item):
-        return self._price(item) if self.mode == "BUY" else self._price(item) // 2
+        if self.mode == "BUY":   # (a Bargain Pass Power working: Black 2's C-Gear, src/world/funfest.py, 12-13)
+            from src.world import boosts as _bst   # (any source's: src/world/boosts.py)
+            return max(1, int(self._price(item) * _bst.mult(self.game.story_manager, "bargain")))
+        return self._price(item) // 2
 
     def _max_qty(self):
         item = self.pending_item

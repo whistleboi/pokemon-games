@@ -64,22 +64,11 @@
       "Their leader, Cyrus, has plans that threaten all of Sinnoh.",
       "Should you learn anything... find me."
     ],
-    "sinnoh_looker_galactic_tip": [
-      "Looker: Team Galactic is operating out of Veilstone City.",
-      "Their headquarters is behind the game corner.",
-      "Be careful. These people are not ordinary criminals."
-    ],
     "sinnoh_cynthia_hm": [
       "Cynthia: You look like a capable trainer.",
       "Team Galactic has been cutting down trees and blocking roads.",
       "Take this — it lets your Pokémon learn Cut.",
       "You received HM CUT!"
-    ],
-    "sinnoh_cynthia_celestic": [
-      "Cynthia: The ruins here tell the story of Sinnoh's origin.",
-      "Dialga controls time. Palkia controls space.",
-      "And at the top of Mt. Coronet... the Spear Pillar.",
-      "That is where Team Galactic intends to awaken them."
     ],
     "sinnoh_celestic_elder": ["Elder: The painting in our ruins shows the three Pokemon of the lakes.", "Elder: Uxie, Mesprit and Azelf keep the time and space of Sinnoh in balance.", "Elder: If Team Galactic captures them, that balance shatters. Please, protect the lakes."],
     "sinnoh_riley_intro": [
@@ -130,12 +119,6 @@
     ],
     "sinnoh_barry_rival_won": ["{rival_name}: Ugh! I lost again!", "You're seriously the best. I'm gonna catch up, I promise!"],
     "sinnoh_barry_rival_lost": ["{rival_name}: Yes! I finally beat you!", "I told you I've been training! Now I'm gonna beat the Champion too!"],
-    "sinnoh_old_charm_deliver": [
-      "You delivered the Old Charm to the elder at Celestic Town.",
-      "The elder smiled warmly. 'Thank you, dear. This belonged to my family.'",
-      "As thanks, she shared the ancient knowledge of Surf with your Pokémon.",
-      "You received the ability to use SURF!"
-    ],
     "sinnoh_regigigas_awakening": [
       "The statue in the Snowpoint Temple begins to tremble...",
       "Ancient power fills the room as Regigigas stirs from its thousand-year slumber!",
@@ -201,8 +184,8 @@
   "VALOR_LAKEFRONT_PERCENTAGES": {"400": 30, "203": 25, "397": 25, "402": 10, "228": 10},
   "SENDOFF_SPRING_PERCENTAGES": {"75": 32, "400": 30, "397": 17, "433": 10, "356": 8, "42": 3},
   "OREBURGH_GATE_PERCENTAGES": {"41": 48, "54": 35, "74": 15, "42": 2},
-  "GRAND_UNDERGROUND_PERCENTAGES": { "108": 18, "111": 18, "123": 15, "229": 11, "220": 10, "333": 7, "207": 7, "81": 5, "280": 5, "238": 4 },
   "ETERNA_CITY_DAY_PERCENTAGES": {"406": 38, "399": 30, "265": 10, "266": 10, "268": 10, "267": 1, "269": 1},
+  "SINNOH_ETERNA_CITY_MORNING_PERCENTAGES": {"406": 28, "399": 30, "265": 10, "266": 10, "268": 10, "267": 1, "269": 1, "401": 10},
   "ETERNA_CITY_GOOD_ROD_PERCENTAGES": {"129": 55, "339": 45},
   "ETERNA_CITY_NIGHT_PERCENTAGES": {"399": 30, "406": 28, "401": 10, "163": 10, "266": 10, "268": 10, "267": 1, "269": 1},
   "ETERNA_CITY_OLD_ROD_PERCENTAGES": {"129": 100},
@@ -247,6 +230,7 @@
   "SINNOH_MT_CORONET_DAY_PERCENTAGES": {"75": 20, "308": 12, "433": 10, "436": 8, "307": 8, "67": 8, "74": 6, "437": 6, "460": 6, "299": 5, "459": 4, "42": 3, "66": 2, "41": 1, "359": 1},
   "SINNOH_MT_CORONET_NIGHT_PERCENTAGES": {"75": 14, "42": 11, "433": 10, "436": 8, "67": 8, "35": 7, "308": 6, "437": 6, "299": 5, "74": 4, "307": 4, "459": 4, "460": 4, "41": 3, "66": 2, "164": 2, "359": 1, "173": 1},
   "SINNOH_ROUTE_207_DAY_PERCENTAGES": {"66": 45, "74": 30, "77": 25},
+  "SINNOH_ROUTE_207_MORNING_PERCENTAGES": {"66": 35, "74": 30, "77": 25, "401": 10},
   "SINNOH_ROUTE_207_NIGHT_PERCENTAGES": {"66": 35, "74": 30, "77": 15, "401": 10, "41": 10},
   "SINNOH_ROUTE_208_GOOD_ROD_PERCENTAGES": {"129": 55, "118": 45},
   "SINNOH_ROUTE_208_OLD_ROD_PERCENTAGES": {"129": 100},
@@ -259,6 +243,7 @@
   "SINNOH_ROUTE_210_OLD_ROD_PERCENTAGES": {"129": 100},
   "SINNOH_ROUTE_210_SUPER_ROD_PERCENTAGES": {"130": 55, "340": 45},
   "SINNOH_ROUTE_212_DAY_PERCENTAGES": {"422": 22, "315": 18, "195": 15, "183": 12, "397": 10, "418": 8, "280": 5, "281": 5, "453": 5},
+  "SINNOH_ROUTE_212_MORNING_PERCENTAGES": {"422": 22, "315": 18, "195": 15, "183": 12, "397": 10, "418": 8, "281": 10, "453": 5},
   "SINNOH_ROUTE_212_GOOD_ROD_PERCENTAGES": {"129": 55, "118": 22, "223": 22},
   "SINNOH_ROUTE_212_NIGHT_PERCENTAGES": {"183": 22, "422": 22, "315": 18, "195": 15, "418": 8, "397": 5, "281": 5, "453": 5},
   "SINNOH_ROUTE_212_OLD_ROD_PERCENTAGES": {"129": 100},
@@ -271,10 +256,13 @@
   "SINNOH_ROUTE_214_OLD_ROD_PERCENTAGES": {"129": 100},
   "SINNOH_ROUTE_214_SUPER_ROD_PERCENTAGES": {"130": 55, "119": 45},
   "SINNOH_ROUTE_215_DAY_PERCENTAGES": {"397": 40, "183": 25, "108": 10, "63": 10, "64": 10, "123": 5},
+  "SINNOH_ROUTE_215_MORNING_PERCENTAGES": {"397": 30, "183": 25, "108": 10, "63": 10, "64": 10, "123": 15},
   "SINNOH_ROUTE_215_NIGHT_PERCENTAGES": {"183": 45, "397": 20, "108": 10, "63": 10, "64": 10, "123": 5},
   "TROPHY_GARDEN_DAY_PERCENTAGES": {"172": 30, "315": 30, "397": 30, "25": 10},
+  "SINNOH_TROPHY_GARDEN_MORNING_PERCENTAGES": {"172": 30, "315": 30, "397": 20, "25": 10, "402": 10},
   "TROPHY_GARDEN_NIGHT_PERCENTAGES": {"172": 30, "315": 30, "402": 20, "397": 10, "25": 10},
   "VALOR_LAKEFRONT_DAY_PERCENTAGES": {"397": 35, "400": 30, "203": 25, "228": 10},
+  "SINNOH_VALOR_LAKEFRONT_MORNING_PERCENTAGES": {"397": 25, "400": 30, "203": 25, "228": 10, "402": 10},
   "VALOR_LAKEFRONT_NIGHT_PERCENTAGES": {"400": 30, "203": 25, "228": 20, "397": 15, "402": 10},
   "ACUITY_LAKEFRONT_NIGHT_PERCENTAGES": {"220": 35, "459": 30, "361": 20, "215": 15},
   "CANALAVE_CITY_GOOD_ROD_PERCENTAGES": {"129": 55, "456": 45},
@@ -347,6 +335,7 @@
   "SINNOH_ROUTE_228_OLD_ROD_PERCENTAGES": {"129": 100},
   "SINNOH_ROUTE_228_SUPER_ROD_PERCENTAGES": {"130": 55, "340": 45},
   "SINNOH_ROUTE_229_DAY_PERCENTAGES": {"315": 45, "16": 25, "313": 10, "314": 10, "267": 5, "269": 5},
+  "SINNOH_ROUTE_229_MORNING_PERCENTAGES": {"315": 45, "16": 5, "313": 10, "314": 10, "267": 5, "269": 5, "166": 20},
   "SINNOH_ROUTE_229_GOOD_ROD_PERCENTAGES": {"129": 55, "118": 45},
   "SINNOH_ROUTE_229_NIGHT_PERCENTAGES": {"315": 45, "168": 20, "313": 10, "314": 10, "16": 5, "267": 5, "269": 5},
   "SINNOH_ROUTE_229_OLD_ROD_PERCENTAGES": {"129": 100},
@@ -359,6 +348,7 @@
   "SINNOH_STARK_MOUNTAIN_NIGHT_PERCENTAGES": {"219": 20, "112": 17, "75": 15, "42": 13, "110": 13, "323": 7, "22": 3, "111": 3, "218": 3, "227": 2, "322": 2, "109": 2},
   "SINNOH_VICTORY_ROAD_NIGHT_PERCENTAGES": {"419": 22, "42": 15, "75": 12, "95": 12, "208": 10, "184": 10, "444": 5, "82": 5, "111": 3, "112": 2, "87": 2},
   "SPEAR_PILLAR_DAY_PERCENTAGES": {"75": 30, "437": 20, "308": 20, "67": 10, "358": 5, "299": 5, "42": 5, "433": 5},
+  "SINNOH_SPEAR_PILLAR_MORNING_PERCENTAGES": {"75": 20, "437": 20, "308": 20, "67": 10, "358": 5, "299": 5, "42": 5, "433": 5, "35": 10},
   "SPEAR_PILLAR_NIGHT_PERCENTAGES": {"437": 20, "75": 20, "42": 15, "35": 10, "67": 10, "308": 10, "358": 5, "299": 5, "433": 5},
   "SPEAR_PILLAR_PERCENTAGES": {"437": 20, "75": 20, "308": 20, "35": 10, "67": 10, "358": 5, "299": 5, "42": 5, "433": 5},
   "SUNYSHORE_CITY_GOOD_ROD_PERCENTAGES": {"129": 55, "223": 45},
@@ -411,22 +401,10 @@
       "route_name": "Grand Underground",
       "region": "SINNOH",
       "battle_type": "cave",
-      "wild_pool_percentages": "GRAND_UNDERGROUND_PERCENTAGES",
-      "min_rounds": 1,
+      "wild_pool_percentages": null,
+      "min_rounds": 0,
       "trainer_pool": [],
       "route_menu": [
-        {
-          "text": "CATCH WILD PKMN",
-          "action": "CATCH",
-          "condition": "has_balls",
-          "color": "BLUE"
-        },
-        {
-          "text": "BATTLE WILD PKMN",
-          "action": "BATTLE",
-          "condition": "can_battle",
-          "color": "GREEN"
-        },
         {
           "text": "Eterna City",
           "action": "EXIT",
@@ -552,6 +530,7 @@
         "region": "SINNOH",
         "battle_type": "grass",
         "wild_pool_percentages": "VALOR_LAKEFRONT_PERCENTAGES",
+        "morning_pool_percentages": "SINNOH_VALOR_LAKEFRONT_MORNING_PERCENTAGES",
         "min_rounds": 2,
         "trainer_pool": [
             {"name": "Galactic Grunt", "class": "PKMN_TRAINER", "sprite": "galactic_grunt.png", "team": [453], "rewards": {"balls": 3}}
@@ -601,6 +580,7 @@
         "region": "SINNOH",
         "battle_type": "grass",
         "wild_pool_percentages": "TROPHY_GARDEN_PERCENTAGES",
+        "morning_pool_percentages": "SINNOH_TROPHY_GARDEN_MORNING_PERCENTAGES",
         "min_rounds": 2,
         "trainer_pool": [],
         "route_menu": [
@@ -937,6 +917,7 @@
         "battle_type": "forest",
         "can_fish": true,
         "wild_pool_percentages": "SINNOH_ROUTE_229_PERCENTAGES",
+        "morning_pool_percentages": "SINNOH_ROUTE_229_MORNING_PERCENTAGES",
         "min_rounds": 2,
         "trainer_pool": [
             {"name": "Ranger Deshawn", "class": "RANGER", "sprite": "pt_ranger_m.png", "team": [327, 352, 210], "levels": [54, 54, 54], "rewards": {"balls": 2}, "rematch": {"source": "Platinum", "tiers": [null, null, null, null, null]}},
@@ -965,6 +946,7 @@
     "SINNOH_ROUTE_228": {
         "surf_pool_percentages": "SINNOH_ROUTE_228_SURF_PERCENTAGES",
         "area_type": "wild_route",
+        "weather": "SAND",
         "route_name": "Route 228",
         "region": "SINNOH",
         "battle_type": "sand",
@@ -999,6 +981,7 @@
         "wild_levels": {"land": [23, 54]}
     },
     "SINNOH_ROUTE_227": {
+        "map_fx": [{"fx": "ASH", "floors": [0]}],
         "surf_pool_percentages": "SINNOH_ROUTE_227_SURF_PERCENTAGES",
         "area_type": "wild_route",
         "route_name": "Route 227",
@@ -1275,7 +1258,7 @@
             {"text": "Route 202", "target_area": "SINNOH_ROUTE_202"},
             {"text": "Route 203", "target_area": "SINNOH_ROUTE_203"},
             {"text": "Route 204", "target_area": "SINNOH_ROUTE_204"},
-            {"text": "Route 218", "target_area": "SINNOH_ROUTE_218", "condition": "has_item:HM_SURF"},
+            {"text": "Route 218", "target_area": "SINNOH_ROUTE_218"},
             {"text": "Space-Time Rift (Hisui)", "target_area": "PRELUDE_BEACH", "condition": "beat_sinnoh_champion"}
         ],
         "explore_options": [
@@ -1329,8 +1312,7 @@
         "explore_options": [
             {"text": "Heal", "action": "HEAL"},
             {"text": "Shop", "action": "SHOP"},
-            {"text": "Flower Shop", "action": "NPC", "target": "berry_shop", "door": "flower"},
-            {"text": "Drive off Galactic Grunt", "action": "NPC", "target": "galactic_windworks_grunt", "flag_condition": "not windworks_cleared"}
+            {"text": "Flower Shop", "action": "NPC", "target": "berry_shop", "door": "flower"}
         ],
         "next_area": "SINNOH_ROUTE_205",
         "on_enter_event": null,
@@ -1370,6 +1352,7 @@
             {"name": "Fisherman Zachary", "class": "FISHERMAN", "sprite": "pt_fisherman.png", "team": [129, 118, 129], "levels": [14, 16, 14], "rewards": {"balls": 2}, "rematch": {"source": "Platinum", "tiers": [null, null, null, null, null]}}
         ],
         "wild_pool_percentages": "ETERNA_CITY_PERCENTAGES",
+        "morning_pool_percentages": "SINNOH_ETERNA_CITY_MORNING_PERCENTAGES",
         "day_pool_percentages": "ETERNA_CITY_DAY_PERCENTAGES",
         "night_pool_percentages": "ETERNA_CITY_NIGHT_PERCENTAGES",
         "wild_levels": {"land": [12, 15]},
@@ -1381,7 +1364,7 @@
         "region": "SINNOH",
         "backgrounds": {"pokecenter": "hearthome_center.png", "pokemart": "hearthome_mart.png", "gym": "battle_gym_hearthome.png"},
         "has_gym": true,
-        "gym": {"requirements": {"badges": 4, "fail_text": "Fantina is at the Contest Hall, admiring performances. She'll return to the gym once you've proven yourself with four badges."}, "trainers": [{"name": "Youngster Donny", "class": "YOUNGSTER", "sprite": "pt_youngster.png", "team": [92, 425], "levels": [20, 22], "rewards": {"balls": 2}}, {"name": "Lass Molly", "class": "LASS", "sprite": "pt_lass.png", "team": [200], "levels": [23], "rewards": {"balls": 2}}, {"name": "School Kid Mackenzie", "class": "SCHOOL_KID", "sprite": "pt_school_kid_f.png", "team": [425, 425], "levels": [21, 21], "rewards": {"balls": 2}}, {"name": "Ace Trainer Allen", "class": "ACE_TRAINER", "sprite": "pt_ace_trainer_m.png", "team": [92, 92, 93], "levels": [21, 22, 24], "rewards": {"balls": 2}}, {"name": "School Kid Chance", "class": "SCHOOL_KID", "sprite": "pt_school_kid_m.png", "team": [92], "levels": [23], "rewards": {"balls": 2}}, {"name": "Ace Trainer Catherine", "class": "ACE_TRAINER", "sprite": "pt_ace_trainer_f.png", "team": [93, 200], "levels": [23, 24], "rewards": {"balls": 2}}], "leader": {"name": "Fantina", "class": "GYM_LEADER", "is_boss_battle": true, "sprite": "fantina.png", "team": [426, 94, 429], "levels": [32, 34, 36], "badge_reward": "RELIC", "victory_flag": "sinnoh_beat_fantina", "dialogue": {"intro": ["Ohohoho! I am Fantina, ze Gym Leader!", "I shall defeat you! Oui, certainement!"], "player_won": ["Mon Dieu! You are fantastique! Take ze Relic Badge!"], "player_lost": ["Ohohoho! Magnifique! You could not beat me!"]}, "rewards": {"balls": 10, "RARE_CANDY": 2, "TM061": 1}, "movesets": {"426": ["PSYCHIC", "SILVER-WIND", "OMINOUS-WIND", "BATON-PASS"], "94": ["FOCUS-BLAST", "THUNDER", "SHADOW-BALL", "PSYCHIC"], "429": ["SHADOW-BALL", "THUNDERBOLT", "PSYCHIC", "MAGICAL-LEAF"]}}},
+        "gym": {"requirements": {"badges": 2, "fail_text": "Fantina only accepts challengers with 2 Sinnoh Badges."}, "trainers": [{"name": "Youngster Donny", "class": "YOUNGSTER", "sprite": "pt_youngster.png", "team": [92, 425], "levels": [20, 22], "rewards": {"balls": 2}}, {"name": "Lass Molly", "class": "LASS", "sprite": "pt_lass.png", "team": [200], "levels": [23], "rewards": {"balls": 2}}, {"name": "School Kid Mackenzie", "class": "SCHOOL_KID", "sprite": "pt_school_kid_f.png", "team": [425, 425], "levels": [21, 21], "rewards": {"balls": 2}}, {"name": "Ace Trainer Allen", "class": "ACE_TRAINER", "sprite": "pt_ace_trainer_m.png", "team": [92, 92, 93], "levels": [21, 22, 24], "rewards": {"balls": 2}}, {"name": "School Kid Chance", "class": "SCHOOL_KID", "sprite": "pt_school_kid_m.png", "team": [92], "levels": [23], "rewards": {"balls": 2}}, {"name": "Ace Trainer Catherine", "class": "ACE_TRAINER", "sprite": "pt_ace_trainer_f.png", "team": [93, 200], "levels": [23, 24], "rewards": {"balls": 2}}], "leader": {"name": "Fantina", "class": "GYM_LEADER", "is_boss_battle": true, "sprite": "fantina.png", "team": [355, 93, 429], "levels": [24, 24, 26], "badge_reward": "RELIC", "victory_flag": "sinnoh_beat_fantina", "dialogue": {"intro": ["Ohohoho! I am Fantina, ze Gym Leader!", "I shall defeat you! Oui, certainement!"], "player_won": ["Mon Dieu! You are fantastique! Take ze Relic Badge!"], "player_lost": ["Ohohoho! Magnifique! You could not beat me!"]}, "rewards": {"balls": 10, "RARE_CANDY": 2, "TM061": 1}, "movesets": {"355": ["WILL-O-WISP", "FUTURE-SIGHT", "SHADOW-SNEAK", "PURSUIT"], "93": ["HYPNOSIS", "DREAM-EATER", "SHADOW-CLAW", "SUCKER-PUNCH"], "429": ["PSYBEAM", "MAGICAL-LEAF", "SHADOW-BALL", "CONFUSE-RAY"]}}},
         "travel_options": [
             {"text": "Route 208", "target_area": "SINNOH_ROUTE_208"},
             {"text": "Route 209", "target_area": "SINNOH_ROUTE_209"},
@@ -1412,7 +1395,8 @@
         "explore_options": [
             {"text": "Pokémon Day Care", "action": "DAYCARE", "door": "daycare"},
             {"text": "Heal", "action": "HEAL"},
-            {"text": "Day Care Center", "action": "NPC", "target": "day_care", "door": "daycare"},
+            {"text": "Shop", "action": "SHOP"},
+            {"text": "Day Care Center", "action": "EVENT", "door": "daycare", "event": {"lines": ["Leave two Pokemon with the lady at the counter, and they'll grow while you travel.", "If they get along, sometimes an Egg turns up. Nobody knows where it comes from!"]}},
             {"text": "Solaceon Ruins", "action": "TRAVEL", "target_area": "SOLACEON_RUINS"},
             {"text": "PP UP", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_pp_up_solaceon_town_t04_40_22", "event": {"lines": ["A Pp Up, lying by the path."], "gift_item": {"PP_UP": 1}, "flag": "got_pp_up_solaceon_town_t04_40_22"}},
             {"text": "RARE CANDY", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_rare_candy_solaceon_town_t04_50_13", "event": {"lines": ["A Rare Candy, left on the ground."], "gift_item": {"RARE_CANDY": 1}, "flag": "got_rare_candy_solaceon_town_t04_50_13"}}
@@ -1427,7 +1411,7 @@
         "region": "SINNOH",
         "backgrounds": {"pokecenter": "veilstone_center.png", "pokemart": "veilstone_mart.png", "gym": "battle_gym_veilstone.png"},
         "has_gym": true,
-        "gym": {"trainers": [{"name": "Black Belt Colby", "class": "BLACK_BELT", "sprite": "pt_black_belt.png", "team": [67, 67, 67], "levels": [23, 25, 27], "rewards": {"balls": 2}, "dialogue": {"intro": ["Maylene trains us hard. Feel it!"], "player_won": ["Ow. You hit hard too."]}}, {"name": "Black Belt Darren", "class": "BLACK_BELT", "sprite": "pt_black_belt.png", "team": [66, 307, 67], "levels": [25, 25, 25], "rewards": {"balls": 2}, "dialogue": {"intro": ["Fists ready! Let's go!"], "player_won": ["My fists need more practice."]}}, {"name": "Black Belt Jeffery", "class": "BLACK_BELT", "sprite": "pt_black_belt.png", "team": [214], "levels": [28], "rewards": {"balls": 2}, "dialogue": {"intro": ["Heracross is the strongest bug. Fact!"], "player_won": ["Okay, maybe not the strongest."]}}, {"name": "Black Belt Rafael", "class": "BLACK_BELT", "sprite": "pt_black_belt.png", "team": [453, 67], "levels": [26, 26], "rewards": {"balls": 2}, "dialogue": {"intro": ["Every punch counts in this Gym!"], "player_won": ["Your punches counted more."]}}], "leader": {"name": "Maylene", "class": "GYM_LEADER", "is_boss_battle": true, "sprite": "maylene.png", "team": [307, 67, 448], "levels": [27, 27, 30], "badge_reward": "COBBLE", "dialogue": {"intro": ["I'm Maylene. I may not look it, but I'm the Gym Leader here.", "I'll give you everything I have!"], "player_won": ["You've proven your strength. Take the Cobble Badge."], "player_lost": ["My Fighting spirit was stronger!"]}, "rewards": {"balls": 10, "RARE_CANDY": 2, "TM073": 1}, "movesets": {"307": ["DRAIN-PUNCH", "CONFUSION", "FAKE-OUT", "ROCK-TOMB"], "67": ["KARATE-CHOP", "STRENGTH", "FOCUS-ENERGY", "ROCK-TOMB"], "448": ["DRAIN-PUNCH", "METAL-CLAW", "BONE-RUSH", "FORCE-PALM"]}}, "requirements": {"badges": 2, "fail_text": "Maylene is only accepting challengers with 2 Sinnoh Badges."}},
+        "gym": {"trainers": [{"name": "Black Belt Colby", "class": "BLACK_BELT", "sprite": "pt_black_belt.png", "team": [67, 67, 67], "levels": [23, 25, 27], "rewards": {"balls": 2}, "dialogue": {"intro": ["Maylene trains us hard. Feel it!"], "player_won": ["Ow. You hit hard too."]}}, {"name": "Black Belt Darren", "class": "BLACK_BELT", "sprite": "pt_black_belt.png", "team": [66, 307, 67], "levels": [25, 25, 25], "rewards": {"balls": 2}, "dialogue": {"intro": ["Fists ready! Let's go!"], "player_won": ["My fists need more practice."]}}, {"name": "Black Belt Jeffery", "class": "BLACK_BELT", "sprite": "pt_black_belt.png", "team": [214], "levels": [28], "rewards": {"balls": 2}, "dialogue": {"intro": ["Heracross is the strongest bug. Fact!"], "player_won": ["Okay, maybe not the strongest."]}}, {"name": "Black Belt Rafael", "class": "BLACK_BELT", "sprite": "pt_black_belt.png", "team": [453, 67], "levels": [26, 26], "rewards": {"balls": 2}, "dialogue": {"intro": ["Every punch counts in this Gym!"], "player_won": ["Your punches counted more."]}}], "leader": {"name": "Maylene", "class": "GYM_LEADER", "is_boss_battle": true, "sprite": "maylene.png", "team": [307, 67, 448], "levels": [28, 29, 32], "badge_reward": "COBBLE", "dialogue": {"intro": ["I'm Maylene. I may not look it, but I'm the Gym Leader here.", "I'll give you everything I have!"], "player_won": ["You've proven your strength. Take the Cobble Badge."], "player_lost": ["My Fighting spirit was stronger!"]}, "rewards": {"balls": 10, "RARE_CANDY": 2, "TM073": 1}, "movesets": {"307": ["DRAIN-PUNCH", "CONFUSION", "FAKE-OUT", "ROCK-TOMB"], "67": ["KARATE-CHOP", "STRENGTH", "FOCUS-ENERGY", "ROCK-TOMB"], "448": ["DRAIN-PUNCH", "METAL-CLAW", "BONE-RUSH", "FORCE-PALM"]}}, "requirements": {"badges": 3, "fail_text": "Maylene is only accepting challengers with 3 Sinnoh Badges."}},
         "travel_options": [
             {"text": "Route 214", "target_area": "SINNOH_ROUTE_214"},
             {"text": "Route 215", "target_area": "SINNOH_ROUTE_215"},
@@ -1440,7 +1424,6 @@
             {"text": "Gym", "action": "GYM"},
             {"text": "Game Corner", "action": "GAMECORNER"},
             {"text": "Galactic Veilstone HQ", "action": "TRAVEL", "target_area": "TEAM_GALACTIC_HQ", "item_condition": "GALACTIC_KEY"},
-            {"text": "Talk to Looker", "action": "NPC", "target": "looker_veilstone", "condition": "has_cobble_badge"},
             {"text": "Warehouse Underpass", "action": "EVENT", "color": "GOLD", "condition": ["galactic_lake_acuity_cleared", "not:has_item:GALACTIC_KEY", "not:galactic_hq_cleared"], "event": {"lines": ["A Galactic Grunt is guarding the underpass beneath the Galactic Warehouse.", "Grunt: The boss has all three lake Pokémon now! Nobody gets into HQ!"], "flag": "got_galactic_key", "battle": {"name": "Galactic Grunt", "class": "GALACTIC_GRUNT", "sprite": "galactic_grunt.png", "team": [41, 434], "rewards": {"balls": 3, "GALACTIC_KEY": 1}, "dialogue": {"player_won": ["Grunt: No! The Galactic Key!", "You found the GALACTIC KEY! It opens Team Galactic HQ."]}}}},
             {"text": "FULL INCENSE", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_full_incense_veilstone_city_c07_18_37", "event": {"lines": ["A Full Incense, lying by the path."], "gift_item": {"FULL_INCENSE": 1}, "flag": "got_full_incense_veilstone_city_c07_18_37"}},
             {"text": "RARE CANDY", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_rare_candy_veilstone_city_c07_38_8", "event": {"lines": ["A Rare Candy, left on the ground."], "gift_item": {"RARE_CANDY": 1}, "flag": "got_rare_candy_veilstone_city_c07_38_8"}},
@@ -1459,7 +1442,7 @@
         "region": "SINNOH",
         "backgrounds": {"pokecenter": "pastoria_center.png", "pokemart": "pastoria_mart.png", "gym": "battle_gym_pastoria.png"},
         "has_gym": true,
-        "gym": {"trainers": [{"name": "Tuber Jacky", "class": "TUBER", "sprite": "pt_tuber_m.png", "team": [400], "levels": [32], "rewards": {"balls": 2}, "dialogue": {"intro": ["Splash! Water battles are the best!"], "player_won": ["I'm soaked from losing."]}}, {"name": "Sailor Damian", "class": "SAILOR", "sprite": "pt_sailor.png", "team": [278, 279], "levels": [31, 31], "rewards": {"balls": 2}, "dialogue": {"intro": ["A sailor fears no wave!"], "player_won": ["That wave got me."]}}, {"name": "Tuber Caitlyn", "class": "TUBER", "sprite": "pt_tuber_f.png", "team": [298, 183, 184], "levels": [27, 29, 31], "rewards": {"balls": 2}, "dialogue": {"intro": ["My Marill family will float you away!"], "player_won": ["We sank..."]}}, {"name": "Sailor Samson", "class": "SAILOR", "sprite": "pt_sailor.png", "team": [278, 422, 55], "levels": [29, 30, 31], "rewards": {"balls": 2}, "dialogue": {"intro": ["Crasher Wake taught me everything!"], "player_won": ["He'll have to teach me more."]}}, {"name": "Fisherman Erick", "class": "FISHERMAN", "sprite": "pt_fisherman.png", "team": [118, 119, 130], "levels": [28, 31, 31], "rewards": {"balls": 2}, "dialogue": {"intro": ["My Gyarados is my best catch ever!"], "player_won": ["The one that got away... was the win."]}}, {"name": "Fisherman Walter", "class": "FISHERMAN", "sprite": "pt_fisherman.png", "team": [340], "levels": [33], "rewards": {"balls": 2}, "dialogue": {"intro": ["Whiscash and I fish in the Great Marsh."], "player_won": ["Back to fishing, I guess."]}}], "leader": {"name": "Crasher Wake", "class": "GYM_LEADER", "is_boss_battle": true, "sprite": "crasher_wake.png", "team": [130, 195, 419], "levels": [27, 27, 30], "badge_reward": "FEN", "dialogue": {"intro": ["I'm Crasher Wake! The Torrential Masked Master!", "Feel the power of the waves!"], "player_won": ["You're strong — as strong as a raging current! Fen Badge is yours!"], "player_lost": ["The wave has crashed! You're swept away!"]}, "rewards": {"balls": 10, "RARE_CANDY": 2, "TM246": 1}, "movesets": {"130": ["BRINE", "WATERFALL", "BITE", "TWISTER"], "195": ["WATER-PULSE", "MUD-SHOT", "ROCK-TOMB", "YAWN"], "419": ["BRINE", "CRUNCH", "ICE-FANG", "AQUA-JET"]}}, "requirements": {"badges": 3, "fail_text": "Crasher Wake is only accepting challengers with 3 Sinnoh Badges."}},
+        "gym": {"trainers": [{"name": "Tuber Jacky", "class": "TUBER", "sprite": "pt_tuber_m.png", "team": [400], "levels": [32], "rewards": {"balls": 2}, "dialogue": {"intro": ["Splash! Water battles are the best!"], "player_won": ["I'm soaked from losing."]}}, {"name": "Sailor Damian", "class": "SAILOR", "sprite": "pt_sailor.png", "team": [278, 279], "levels": [31, 31], "rewards": {"balls": 2}, "dialogue": {"intro": ["A sailor fears no wave!"], "player_won": ["That wave got me."]}}, {"name": "Tuber Caitlyn", "class": "TUBER", "sprite": "pt_tuber_f.png", "team": [298, 183, 184], "levels": [27, 29, 31], "rewards": {"balls": 2}, "dialogue": {"intro": ["My Marill family will float you away!"], "player_won": ["We sank..."]}}, {"name": "Sailor Samson", "class": "SAILOR", "sprite": "pt_sailor.png", "team": [278, 422, 55], "levels": [29, 30, 31], "rewards": {"balls": 2}, "dialogue": {"intro": ["Crasher Wake taught me everything!"], "player_won": ["He'll have to teach me more."]}}, {"name": "Fisherman Erick", "class": "FISHERMAN", "sprite": "pt_fisherman.png", "team": [118, 119, 130], "levels": [28, 31, 31], "rewards": {"balls": 2}, "dialogue": {"intro": ["My Gyarados is my best catch ever!"], "player_won": ["The one that got away... was the win."]}}, {"name": "Fisherman Walter", "class": "FISHERMAN", "sprite": "pt_fisherman.png", "team": [340], "levels": [33], "rewards": {"balls": 2}, "dialogue": {"intro": ["Whiscash and I fish in the Great Marsh."], "player_won": ["Back to fishing, I guess."]}}], "leader": {"name": "Crasher Wake", "class": "GYM_LEADER", "is_boss_battle": true, "sprite": "crasher_wake.png", "team": [130, 195, 419], "levels": [33, 34, 37], "badge_reward": "FEN", "dialogue": {"intro": ["I'm Crasher Wake! The Torrential Masked Master!", "Feel the power of the waves!"], "player_won": ["You're strong — as strong as a raging current! Fen Badge is yours!"], "player_lost": ["The wave has crashed! You're swept away!"]}, "rewards": {"balls": 10, "RARE_CANDY": 2, "TM246": 1}, "movesets": {"130": ["BRINE", "WATERFALL", "BITE", "TWISTER"], "195": ["WATER-PULSE", "MUD-SHOT", "ROCK-TOMB", "YAWN"], "419": ["BRINE", "CRUNCH", "ICE-FANG", "AQUA-JET"]}}, "requirements": {"badges": 4, "fail_text": "Crasher Wake is only accepting challengers with 4 Sinnoh Badges."}},
         "travel_options": [
             {"text": "Route 212", "target_area": "SINNOH_ROUTE_212"},
             {"text": "Route 213", "target_area": "SINNOH_ROUTE_213"},
@@ -1489,9 +1472,8 @@
         ],
         "explore_options": [
             {"text": "Heal", "action": "HEAL"},
-            {"text": "Celestic Ruins", "action": "NPC", "target": "celestic_ruins"},
+            {"text": "Shop", "action": "SHOP"},
             {"text": "Talk to Elder", "action": "NPC", "target": "celestic_elder", "door": "elder"},
-            {"text": "Deliver Old Charm", "action": "NPC", "target": "old_charm_delivery", "flag_condition": "not delivered_old_charm"},
             {"text": "DRAGON FANG", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_dragon_fang_celestic_town_t05_21_21", "event": {"lines": ["A Dragon Fang, lying by the path."], "gift_item": {"DRAGON_FANG": 1}, "flag": "got_dragon_fang_celestic_town_t05_21_21"}}
         ],
         "trainer_pool": []
@@ -1503,7 +1485,7 @@
         "region": "SINNOH",
         "backgrounds": {"pokecenter": "canalave_center.png", "pokemart": "canalave_mart.png", "gym": "battle_gym_canalave.png"},
         "has_gym": true,
-        "gym": {"requirements": {"badges": 5, "fail_text": "Byron only accepts challengers with 5 Sinnoh Badges."}, "trainers": [{"name": "Black Belt David", "class": "BLACK_BELT", "sprite": "pt_black_belt.png", "team": [208, 208], "levels": [35, 37], "rewards": {"balls": 2}, "dialogue": {"intro": ["My Steelix will crush you!"], "player_won": ["Steel is strong, but you're stronger."]}}, {"name": "Worker Jackson", "class": "WORKER", "sprite": "pt_worker.png", "team": [81, 81, 81], "levels": [34, 34, 34], "rewards": {"balls": 2}, "dialogue": {"intro": ["Byron's Gym runs on hard work!"], "player_won": ["Back to work for me..."]}}, {"name": "Worker Gary", "class": "WORKER", "sprite": "pt_worker.png", "team": [81], "levels": [37], "rewards": {"balls": 2}, "dialogue": {"intro": ["Watch out for the lifts. And for my Magnemite!"], "player_won": ["You've got a spark, kid."]}}, {"name": "Black Belt Ricky", "class": "BLACK_BELT", "sprite": "pt_black_belt.png", "team": [208], "levels": [38], "rewards": {"balls": 2}, "dialogue": {"intro": ["My Steelix and I train on Iron Island!"], "player_won": ["More training on the island, I think."]}}, {"name": "Ace Trainer Cesar", "class": "ACE_TRAINER", "sprite": "pt_ace_trainer_m.png", "team": [212], "levels": [40], "rewards": {"balls": 2}, "dialogue": {"intro": ["Byron's the strongest. I'm close behind!"], "player_won": ["Not close enough, it seems."]}}, {"name": "Worker Gerardo", "class": "WORKER", "sprite": "pt_worker.png", "team": [81, 81], "levels": [35, 35], "rewards": {"balls": 2}, "dialogue": {"intro": ["Two Magnemite, double the trouble!"], "player_won": ["Double the trouble for me, then."]}}, {"name": "Ace Trainer Breanna", "class": "ACE_TRAINER", "sprite": "pt_ace_trainer_f.png", "team": [436, 436, 436], "levels": [35, 36, 38], "rewards": {"balls": 2}, "dialogue": {"intro": ["Bronzor can take any hit. Try us!"], "player_won": ["They took every hit... except yours."]}}], "leader": {"name": "Byron", "class": "GYM_LEADER", "is_boss_battle": true, "sprite": "byron.png", "team": [436, 208, 411], "levels": [36, 36, 39], "badge_reward": "MINE", "dialogue": {"intro": ["I'm Byron! The Man with the Steel Body!", "My Steel-types are impervious to attack!"], "player_won": ["Hmm! You broke through my steel! The Mine Badge is yours!", "Roark! Your kid is amazing!", "Take this Armor Fossil too. The fossil lab in Oreburgh City can revive it!"], "player_lost": ["Solid as steel! You can't crack my defense!"]}, "rewards": {"balls": 10, "RARE_CANDY": 2, "ARMOR_FOSSIL": 1, "TM093": 1}, "movesets": {"436": ["FLASH-CANNON", "EXTRASENSORY", "CONFUSE-RAY", "HYPNOSIS"], "208": ["GYRO-BALL", "DRAGONBREATH", "ICE-FANG", "SANDSTORM"], "411": ["FLASH-CANNON", "ANCIENT-POWER", "IRON-DEFENSE", "REST"]}}},
+        "gym": {"requirements": {"badges": 5, "fail_text": "Byron only accepts challengers with 5 Sinnoh Badges."}, "trainers": [{"name": "Black Belt David", "class": "BLACK_BELT", "sprite": "pt_black_belt.png", "team": [208, 208], "levels": [35, 37], "rewards": {"balls": 2}, "dialogue": {"intro": ["My Steelix will crush you!"], "player_won": ["Steel is strong, but you're stronger."]}}, {"name": "Worker Jackson", "class": "WORKER", "sprite": "pt_worker.png", "team": [81, 81, 81], "levels": [34, 34, 34], "rewards": {"balls": 2}, "dialogue": {"intro": ["Byron's Gym runs on hard work!"], "player_won": ["Back to work for me..."]}}, {"name": "Worker Gary", "class": "WORKER", "sprite": "pt_worker.png", "team": [81], "levels": [37], "rewards": {"balls": 2}, "dialogue": {"intro": ["Watch out for the lifts. And for my Magnemite!"], "player_won": ["You've got a spark, kid."]}}, {"name": "Black Belt Ricky", "class": "BLACK_BELT", "sprite": "pt_black_belt.png", "team": [208], "levels": [38], "rewards": {"balls": 2}, "dialogue": {"intro": ["My Steelix and I train on Iron Island!"], "player_won": ["More training on the island, I think."]}}, {"name": "Ace Trainer Cesar", "class": "ACE_TRAINER", "sprite": "pt_ace_trainer_m.png", "team": [212], "levels": [40], "rewards": {"balls": 2}, "dialogue": {"intro": ["Byron's the strongest. I'm close behind!"], "player_won": ["Not close enough, it seems."]}}, {"name": "Worker Gerardo", "class": "WORKER", "sprite": "pt_worker.png", "team": [81, 81], "levels": [35, 35], "rewards": {"balls": 2}, "dialogue": {"intro": ["Two Magnemite, double the trouble!"], "player_won": ["Double the trouble for me, then."]}}, {"name": "Ace Trainer Breanna", "class": "ACE_TRAINER", "sprite": "pt_ace_trainer_f.png", "team": [436, 436, 436], "levels": [35, 36, 38], "rewards": {"balls": 2}, "dialogue": {"intro": ["Bronzor can take any hit. Try us!"], "player_won": ["They took every hit... except yours."]}}], "leader": {"name": "Byron", "class": "GYM_LEADER", "is_boss_battle": true, "sprite": "byron.png", "team": [436, 208, 411], "levels": [36, 36, 39], "badge_reward": "MINE", "dialogue": {"intro": ["I'm Byron! The Man with the Steel Body!", "My Steel-types are impervious to attack!"], "player_won": ["Hmm! You broke through my steel! The Mine Badge is yours!", "Roark! Your kid is amazing!", "Take this Armor Fossil too. The fossil lab in Oreburgh City can revive it!"], "player_lost": ["Solid as steel! You can't crack my defense!"]}, "rewards": {"balls": 10, "RARE_CANDY": 2, "ARMOR_FOSSIL": 1, "TM093": 1}, "movesets": {"436": ["FLASH-CANNON", "EXTRASENSORY", "CONFUSE-RAY", "HYPNOSIS"], "208": ["GYRO-BALL", "DRAGON-BREATH", "ICE-FANG", "SANDSTORM"], "411": ["FLASH-CANNON", "ANCIENT-POWER", "IRON-DEFENSE", "REST"]}}},
         "travel_options": [
             {"text": "Route 218", "target_area": "SINNOH_ROUTE_218"},
             {"text": "Iron Island", "target_area": "IRON_ISLAND"},
@@ -1523,6 +1505,7 @@
     },
     "SNOWPOINT_CITY": {
         "area_type": "town",
+        "weather_yearly": "SNOWPOINT_CITY",
         "route_name": "Snowpoint City",
         "region": "SINNOH",
         "backgrounds": {"pokecenter": "snowpoint_center.png", "pokemart": "snowpoint_mart.png", "gym": "battle_gym_snowpoint.png"},
@@ -1559,7 +1542,6 @@
             {"text": "Heal", "action": "HEAL"},
             {"text": "Shop", "action": "SHOP"},
             {"text": "Gym", "action": "GYM"},
-            {"text": "Lighthouse", "action": "NPC", "target": "sunyshore_lighthouse"},
             {"text": "THUNDER STONE", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_thunder_stone_sunyshore_city_c08_49_43", "event": {"lines": ["A Thunder Stone, lying by the path."], "gift_item": {"THUNDER_STONE": 1}, "flag": "got_thunder_stone_sunyshore_city_c08_49_43"}}
         ],
         "on_enter_event": null,
@@ -1597,7 +1579,7 @@
             {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
             {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
             {"text": "Confront Galactic at the Lake", "action": "NPC", "target": "galactic_lake_verity", "condition": "galactic_lake_valor_cleared", "color": "GOLD", "flag_condition": "not galactic_lake_verity_cleared"},
-            {"text": "Mesprit's Lair", "action": "BOSS", "condition": ["boss_not_defeated", "spear_pillar_resolved"], "color": "GOLD"},
+            {"text": "Mesprit's Lair", "action": "EVENT", "condition": ["boss_not_defeated", "spear_pillar_resolved", "not:sinnoh_mesprit_roaming"], "color": "GOLD", "event": {"world": "roamers", "flee": 481, "lines": ["Mesprit is floating quietly in the middle of the cavern.", "It looked at you... and vanished in a flash!"]}},
             {"text": "Verity Lakefront", "action": "EXIT", "target_area": "VERITY_LAKEFRONT", "condition": "can_exit", "color": "RED"},
             {"text": "TM141", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_tm141_lake_verity_d27r0102_25_54", "event": {"lines": ["A TM (Fire-Blast), lying among the rocks."], "gift_item": {"TM141": 1}, "flag": "got_tm141_lake_verity_d27r0102_25_54"}}
         ],
@@ -1650,7 +1632,7 @@
             {"text": "TM143", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_tm143_lake_acuity_d29r0102_38_8", "event": {"lines": ["A TM (Blizzard), lying among the rocks."], "gift_item": {"TM143": 1}, "flag": "got_tm143_lake_acuity_d29r0102_38_8"}}
         ],
         "area_boss": {"id": 480, "level": 50, "name": "Uxie", "victory_flag": "LAKE_ACUITY_boss_defeated"},
-        "weather": "SNOW",
+        "weather_yearly": "ACUITY_LAKEFRONT",
         "trainer_pool": [],
         "night_pool_percentages": "SINNOH_LAKE_ACUITY_NIGHT_PERCENTAGES",
         "wild_levels": {"land": [34, 36]}
@@ -1683,6 +1665,7 @@
         "region": "SINNOH",
         "battle_type": "grass",
         "wild_pool_percentages": "SINNOH_ETERNA_FOREST_PERCENTAGES",
+        "morning_pool_percentages": "SINNOH_ETERNA_FOREST_MORNING_PERCENTAGES",
         "min_rounds": 2,
         "route_menu": [
             {"text": "Cheryl", "action": "NPC", "target": "walk_cheryl", "flag_condition": "not walk_cheryl_done", "color": "GOLD"},
@@ -1754,6 +1737,7 @@
         "wild_levels": {"land": [12, 16]}
     },
     "MT_CORONET_BASE": {
+        "weather_floors": {"3": "SNOW", "5": "SNOW"},
         "surf_pool_percentages": "MT_CORONET_BASE_SURF_PERCENTAGES",
         "area_type": "dungeon",
         "route_name": "Mt. Coronet",
@@ -1809,17 +1793,18 @@
         "region": "SINNOH",
         "battle_type": "outdoor",
         "wild_pool_percentages": "SPEAR_PILLAR_PERCENTAGES",
+        "morning_pool_percentages": "SINNOH_SPEAR_PILLAR_MORNING_PERCENTAGES",
         "min_rounds": 0,
         "route_menu": [
             {"text": "Battle Mars and Jupiter", "action": "NPC", "target": "spear_pillar_commanders", "flag_condition": "not spear_pillar_commanders", "color": "GOLD"},
             {"text": "Confront Cyrus", "action": "NPC", "target": "cyrus_spear_pillar", "flag_condition": "not spear_pillar_resolved", "color": "GOLD"},
-            {"text": "Encounter Dialga", "action": "BOSS", "condition": ["spear_pillar_resolved", "boss_not_defeated"], "color": "GOLD"},
-            {"text": "HALL OF ORIGIN", "target_area": "HALL_OF_ORIGIN", "action": "EXIT", "color": "GOLD", "condition": ["SPEAR_PILLAR_boss_defeated", "beat_sinnoh_champion"]},
-            {"text": "SPATIAL RIFT", "target_area": "SPEAR_PILLAR_RIFT", "action": "EXIT", "color": "GOLD", "condition": "SPEAR_PILLAR_boss_defeated"},
+            {"text": "Encounter Dialga", "action": "BOSS", "condition": ["beat_sinnoh_champion", "sinnoh_elder_orbs", "has_item:ADAMANT_ORB", "has_item:LUSTROUS_ORB", "boss_not_defeated"], "color": "GOLD"},
+            {"text": "HALL OF ORIGIN", "target_area": "HALL_OF_ORIGIN", "action": "EXIT", "color": "GOLD", "condition": ["SPEAR_PILLAR_boss_defeated", "beat_sinnoh_champion", "has_azure_flute"]},
+            {"text": "SPATIAL RIFT", "target_area": "SPEAR_PILLAR_RIFT", "action": "EXIT", "color": "GOLD", "condition": ["beat_sinnoh_champion", "sinnoh_elder_orbs", "has_item:ADAMANT_ORB", "has_item:LUSTROUS_ORB"]},
             {"text": "Mt. Coronet", "action": "EXIT", "target_area": "MT_CORONET_BASE", "condition": "can_exit", "color": "RED"},
             {"text": "Distortion World", "action": "EXIT", "target_area": "DISTORTION_WORLD", "condition": ["can_exit", "spear_pillar_resolved"], "color": "RED"}
         ],
-        "area_boss": {"id": 483, "level": 47, "name": "Dialga", "victory_flag": "SPEAR_PILLAR_boss_defeated"},
+        "area_boss": {"id": 483, "level": 70, "name": "Dialga", "victory_flag": "SPEAR_PILLAR_boss_defeated", "condition": ["beat_sinnoh_champion", "sinnoh_elder_orbs", "has_item:ADAMANT_ORB", "has_item:LUSTROUS_ORB"], "moves": ["ROAR-OF-TIME", "HEAL-BLOCK", "EARTH-POWER", "SLASH"]},
         "trainer_pool": [
             {"name": "Galactic Grunt", "class": "GALACTIC", "team": [228, 431], "rewards": {"balls": 3}, "dialogue": {"intro": ["Master Cyrus must not be disturbed!"], "player_won": ["The new world is coming anyway!"]}, "levels": [40, 42], "sprite": "pt_galactic_grunt_f.png", "spot_name": "Galactic Grunt 1", "when_flags": ["galactic_hq_cleared"], "gone_flags": ["spear_pillar_resolved"]},
             {"name": "Galactic Grunt", "class": "GALACTIC", "team": [431, 42], "rewards": {"balls": 3}, "dialogue": {"intro": ["Master Cyrus must not be disturbed!"], "player_won": ["The new world is coming anyway!"]}, "levels": [41, 41], "sprite": "pt_galactic_grunt_m.png", "spot_name": "Galactic Grunt 2", "when_flags": ["galactic_hq_cleared"], "gone_flags": ["spear_pillar_resolved"]},
@@ -1984,6 +1969,7 @@
         "wild_levels": {"land": [20, 26]}
     },
     "VALLEY_WINDWORKS": {
+        "area_boss": {"id": 425, "name": "Drifloon", "level": 15, "victory_flag": "sinnoh_windworks_drifloon", "condition": ["weekday:fri", "windworks_cleared"], "until_caught": true, "lines": ["A Drifloon is drifting by the Windworks gate... Floooon!"]},
         "surf_pool_percentages": "VALLEY_WINDWORKS_SURF_PERCENTAGES",
         "area_type": "dungeon",
         "route_name": "Valley Windworks",
@@ -2079,6 +2065,7 @@
         "region": "SINNOH",
         "battle_type": "grass",
         "wild_pool_percentages": "SINNOH_ROUTE_201_PERCENTAGES",
+        "morning_pool_percentages": "SINNOH_ROUTE_201_MORNING_PERCENTAGES",
         "min_rounds": 2,
         "trainer_pool": [],
         "route_menu": [
@@ -2103,6 +2090,7 @@
         "region": "SINNOH",
         "battle_type": "grass",
         "wild_pool_percentages": "SINNOH_ROUTE_202_PERCENTAGES",
+        "morning_pool_percentages": "SINNOH_ROUTE_202_MORNING_PERCENTAGES",
         "min_rounds": 2,
         "trainer_pool": [
             {"name": "Youngster Tristan", "class": "YOUNGSTER", "sprite": "pt_youngster.png", "team": [396], "levels": [5], "rewards": {"balls": 2}, "rematch": {"source": "Platinum", "tiers": [{"team": [397], "levels": [24]}, {"team": [398], "levels": [35], "unlock": ["badge:RELIC", "visited_CELESTIC_TOWN"]}, {"team": [398], "levels": [45], "unlock": "TURNBACK_CAVE_boss_defeated"}, null, null]}},
@@ -2132,6 +2120,7 @@
         "region": "SINNOH",
         "battle_type": "grass",
         "wild_pool_percentages": "SINNOH_ROUTE_203_PERCENTAGES",
+        "morning_pool_percentages": "SINNOH_ROUTE_203_MORNING_PERCENTAGES",
         "min_rounds": 2,
         "trainer_pool": [
             {"name": "Youngster Sebastian", "class": "YOUNGSTER", "sprite": "pt_youngster.png", "team": [66], "levels": [8], "rewards": {"balls": 2}, "rematch": {"source": "Platinum", "tiers": [null, null, null, null, null]}},
@@ -2165,6 +2154,7 @@
         "region": "SINNOH",
         "battle_type": "grass",
         "wild_pool_percentages": "SINNOH_ROUTE_204_PERCENTAGES",
+        "morning_pool_percentages": "SINNOH_ROUTE_204_MORNING_PERCENTAGES",
         "min_rounds": 2,
         "trainer_pool": [
             {"name": "Lass Sarah", "class": "LASS", "sprite": "pt_lass.png", "team": [403], "levels": [7], "rewards": {"balls": 2}, "rematch": {"source": "Platinum", "tiers": [null, null, null, null, null]}},
@@ -2241,6 +2231,7 @@
         "region": "SINNOH",
         "battle_type": "field",
         "wild_pool_percentages": "SINNOH_ROUTE_206_PERCENTAGES",
+        "morning_pool_percentages": "SINNOH_ROUTE_206_MORNING_PERCENTAGES",
         "min_rounds": 2,
         "trainer_pool": [
             {"name": "Cyclist Axel", "class": "CYCLIST", "sprite": "pt_cyclist_m.png", "team": [25], "levels": [21], "rewards": {"balls": 2}, "rematch": {"source": "Platinum", "tiers": [null, null, null, null, null]}},
@@ -2279,6 +2270,7 @@
         "region": "SINNOH",
         "battle_type": "mountain",
         "wild_pool_percentages": "SINNOH_ROUTE_207_PERCENTAGES",
+        "morning_pool_percentages": "SINNOH_ROUTE_207_MORNING_PERCENTAGES",
         "min_rounds": 2,
         "trainer_pool": [
             {"name": "Camper Anthony", "class": "CAMPER", "sprite": "pt_camper.png", "team": [390], "levels": [22], "rewards": {"balls": 2}, "rematch": {"source": "Platinum", "tiers": [null, null, null, null, null]}},
@@ -2344,6 +2336,7 @@
         "radar_pool_percentages": "SINNOH_ROUTE_208_RADAR_PERCENTAGES"
     },
     "SINNOH_ROUTE_209": {
+        "area_boss": {"id": 442, "level": 25, "name": "Spiritomb", "victory_flag": "sinnoh_spiritomb", "condition": ["hallowed_keystone_set", "world:underground:talks:32"], "until_caught": true},
         "surf_pool_percentages": "SINNOH_ROUTE_209_SURF_PERCENTAGES",
         "area_type": "wild_route",
         "route_name": "Route 209",
@@ -2477,6 +2470,7 @@
         "battle_type": "grass",
         "can_fish": true,
         "wild_pool_percentages": "SINNOH_ROUTE_212_PERCENTAGES",
+        "morning_pool_percentages": "SINNOH_ROUTE_212_MORNING_PERCENTAGES",
         "min_rounds": 2,
         "trainer_pool": [
             {"name": "Rich Boy Jason", "class": "RICH_BOY", "sprite": "pt_rich_boy.png", "team": [394], "levels": [27], "rewards": {"balls": 2}, "rematch": {"source": "Platinum", "tiers": [null, null, null, null, null]}},
@@ -2527,7 +2521,8 @@
             {"text": "TM087", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_tm286_sinnoh_route_212_r212ar0103_21_3", "event": {"lines": ["A TM, on the shelf. It's Swagger!"], "gift_item": {"TM286": 1}, "flag": "got_tm286_sinnoh_route_212_r212ar0103_21_3"}}
         ],
         "next_area": "PASTORIA_CITY",
-        "weather": "RAIN",
+        "weather_yearly": "ROUTE_212_SOUTH",
+        "weather_zone": [[0, 96, 127, 127]],
         "berry_trees": ["ASPEAR_BERRY", "BLUK_BERRY", "NANAB_BERRY", "PECHA_BERRY", "PINAP_BERRY", "SITRUS_BERRY"],
         "day_pool_percentages": "SINNOH_ROUTE_212_DAY_PERCENTAGES",
         "night_pool_percentages": "SINNOH_ROUTE_212_NIGHT_PERCENTAGES",
@@ -2537,6 +2532,7 @@
     "SINNOH_ROUTE_213": {
         "surf_pool_percentages": "SINNOH_ROUTE_213_SURF_PERCENTAGES",
         "area_type": "wild_route",
+        "weather_yearly": "ROUTE_213",
         "route_name": "Route 213",
         "region": "SINNOH",
         "battle_type": "field",
@@ -2622,6 +2618,7 @@
         "region": "SINNOH",
         "battle_type": "grass",
         "wild_pool_percentages": "SINNOH_ROUTE_215_PERCENTAGES",
+        "morning_pool_percentages": "SINNOH_ROUTE_215_MORNING_PERCENTAGES",
         "min_rounds": 2,
         "trainer_pool": [
             {"name": "Black Belt Derek", "class": "BLACK_BELT", "sprite": "pt_black_belt.png", "team": [453], "levels": [26], "rewards": {"balls": 2}, "rematch": {"source": "Platinum", "tiers": [null, null, null, null, null]}},
@@ -2686,7 +2683,7 @@
             {"text": "REVIVE", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_revive_sinnoh_route_216_r216_43_27", "event": {"lines": ["A Revive, lying in the grass."], "gift_item": {"REVIVE": 1}, "flag": "got_revive_sinnoh_route_216_r216_43_27"}}
         ],
         "next_area": "SINNOH_ROUTE_217",
-        "weather": "SNOW",
+        "weather_yearly": "ROUTE_216",
         "night_pool_percentages": "SINNOH_ROUTE_216_NIGHT_PERCENTAGES",
         "wild_levels": {"land": [32, 34]}
     },
@@ -2829,7 +2826,6 @@
             {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
             {"text": "FISH", "action": "FISH", "condition": "can_fish", "color": "ORANGE"},
             {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "can_battle", "color": "GREEN"},
-            {"text": "SEA TEMPLE", "target_area": "SEA_TEMPLE", "action": "EXIT", "color": "GOLD", "condition": "beat_sinnoh_champion"},
             {"text": "Sunyshore City", "action": "EXIT", "target_area": "SUNYSHORE_CITY", "condition": "can_exit", "color": "RED"},
             {"text": "TM050", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_tm050_sinnoh_route_223_w223_8_76", "event": {"lines": ["A TM (Rain-Dance), lying in the grass."], "gift_item": {"TM050": 1}, "flag": "got_tm050_sinnoh_route_223_w223_8_76"}},
             {"text": "ULTRA BALL", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_ultra_ball_sinnoh_route_223_w223_18_41", "event": {"lines": ["An Ultra Ball, dropped by the path."], "gift_item": {"ULTRA_BALL": 1}, "flag": "got_ultra_ball_sinnoh_route_223_w223_18_41"}},
@@ -2850,7 +2846,7 @@
             {"text": "Face Palkia", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD"},
             {"text": "Spear Pillar", "action": "EXIT", "target_area": "SPEAR_PILLAR", "condition": "can_exit", "color": "RED"}
         ],
-        "area_boss": {"id": 484, "level": 47, "name": "Palkia", "victory_flag": "SPEAR_PILLAR_RIFT_boss_defeated"},
+        "area_boss": {"id": 484, "level": 70, "name": "Palkia", "victory_flag": "SPEAR_PILLAR_RIFT_boss_defeated", "condition": ["beat_sinnoh_champion", "sinnoh_elder_orbs", "has_item:ADAMANT_ORB", "has_item:LUSTROUS_ORB"], "moves": ["SPACIAL-REND", "HEAL-BLOCK", "EARTH-POWER", "SLASH"]},
         "next_area": "SPEAR_PILLAR"
     },
     "HALL_OF_ORIGIN": {
@@ -2888,6 +2884,7 @@
         "surf_pool_percentages": "TURNBACK_CAVE_SURF_PERCENTAGES"
     },
     "STARK_MOUNTAIN": {
+        "map_fx": [{"fx": "ASH", "floors": [0]}],
         "area_type": "dungeon",
         "route_name": "Stark Mountain",
         "region": "SINNOH",
@@ -2951,7 +2948,7 @@
         "route_menu": [
             {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
             {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
-            {"text": "Find Cresselia", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD"},
+            {"text": "Find Cresselia", "action": "EVENT", "condition": ["boss_not_defeated", "not:sinnoh_cresselia_roaming"], "color": "GOLD", "event": {"world": "roamers", "flee": 488, "lines": ["A Pokemon shimmering like the moon is resting in the clearing.", "It noticed you... and soared away!", "It left something on the ground."]}},
             {"text": "Canalave City", "action": "EXIT", "target_area": "CANALAVE_CITY", "condition": "can_exit", "color": "RED"},
             {"text": "LUNAR WING", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_lunar_wing_fullmoon_island_d15r0101_16_15", "event": {"lines": ["A Lunar Wing, lying among the rocks."], "gift_item": {"LUNAR_WING": 1}, "flag": "got_lunar_wing_fullmoon_island_d15r0101_16_15"}}
         ],
@@ -2995,21 +2992,6 @@
         "next_area": "SINNOH_ROUTE_224",
         "day_pool_percentages": "SINNOH_FLOWER_PARADISE_DAY_PERCENTAGES",
         "night_pool_percentages": "SINNOH_FLOWER_PARADISE_NIGHT_PERCENTAGES"
-    },
-    "SEA_TEMPLE": {
-      "area_type": "dungeon",
-      "route_name": "Sea Temple",
-      "region": "SINNOH",
-      "battle_type": "ocean",
-      "backgrounds": { "main": "sea_temple.png" },
-      "min_rounds": 0,
-      "trainer_pool": [],
-      "route_menu": [
-        { "text": "Meet Manaphy", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD" },
-        { "text": "Route 223", "action": "EXIT", "target_area": "SINNOH_ROUTE_223", "condition": "can_exit", "color": "RED" }
-      ],
-      "area_boss": { "id": 490, "name": "Manaphy", "victory_flag": "SEA_TEMPLE_boss_defeated" },
-      "next_area": "SINNOH_ROUTE_223"
     }
   },
   "JOURNAL_MISSIONS": [
@@ -3338,26 +3320,39 @@
     {
       "id": "sinnoh_m5b",
       "type": "MAIN",
-      "title": "On to Veilstone",
-      "description": "The Hearthome Gym Leader is away. Travel east: Route 209, Solaceon Town, Routes 210 and 215, to Veilstone City.",
+      "title": "Relic Badge",
+      "description": "Fantina leads the Hearthome City Gym. Ghost types: Ghost and Dark moves hit hard.",
       "condition": {
         "required_region": "SINNOH",
         "badges_min": 2,
         "badges_less": 3,
-        "visited": "HEARTHOME_CITY",
+        "visited": "HEARTHOME_CITY"
+      },
+      "target": "HEARTHOME_CITY",
+      "reward": "Relic Badge"
+    },
+    {
+      "id": "sinnoh_m5c",
+      "type": "MAIN",
+      "title": "On to Veilstone",
+      "description": "Travel east: Route 209, Solaceon Town, Routes 210 and 215, to Veilstone City.",
+      "condition": {
+        "required_region": "SINNOH",
+        "badges_min": 3,
+        "badges_less": 4,
         "visited_not": "VEILSTONE_CITY"
       },
       "target": "VEILSTONE_CITY"
     },
     {
-      "id": "sinnoh_m5c",
+      "id": "sinnoh_m5d",
       "type": "MAIN",
       "title": "Cobble Badge",
       "description": "Maylene leads the Veilstone City Gym. Fighting types: Flying and Psychic moves hit hard.",
       "condition": {
         "required_region": "SINNOH",
-        "badges_min": 2,
-        "badges_less": 3,
+        "badges_min": 3,
+        "badges_less": 4,
         "visited": "VEILSTONE_CITY"
       },
       "target": "VEILSTONE_CITY",
@@ -3370,15 +3365,31 @@
       "description": "Team Galactic grunts took Dawn's Pokedex. She's waiting in front of the warehouses, and Looker is ready to look inside.",
       "condition": {
         "required_region": "SINNOH",
-        "badges_min": 3,
-        "badges_less": 4,
+        "badges_min": 4,
+        "badges_less": 5,
         "flag_not": "galactic_warehouse_cleared"
       },
       "target": "VEILSTONE_CITY",
       "completed_flag": "galactic_warehouse_cleared",
       "steps": [
-        {"area": "VEILSTONE_CITY", "at": [24, 20], "label": "Dawn", "done": "sinnoh_warehouse_guards_beaten"},
-        {"area": "GALACTIC_WAREHOUSE", "at": [12, 7], "label": "Looker", "done": "galactic_warehouse_cleared"}
+        {
+          "area": "VEILSTONE_CITY",
+          "at": [
+            24,
+            20
+          ],
+          "label": "Dawn",
+          "done": "sinnoh_warehouse_guards_beaten"
+        },
+        {
+          "area": "GALACTIC_WAREHOUSE",
+          "at": [
+            12,
+            7
+          ],
+          "label": "Looker",
+          "done": "galactic_warehouse_cleared"
+        }
       ]
     },
     {
@@ -3388,8 +3399,8 @@
       "description": "Head south from Veilstone on Route 214, past Lake Valor, then west on Route 213 to Pastoria City.",
       "condition": {
         "required_region": "SINNOH",
-        "badges_min": 3,
-        "badges_less": 4,
+        "badges_min": 4,
+        "badges_less": 5,
         "flag": "galactic_warehouse_cleared",
         "visited_not": "PASTORIA_CITY"
       },
@@ -3402,30 +3413,64 @@
       "description": "Crasher Wake leads the Pastoria City Gym. Water types: Grass and Electric moves hit hard.",
       "condition": {
         "required_region": "SINNOH",
-        "badges_min": 3,
-        "badges_less": 4,
+        "badges_min": 4,
+        "badges_less": 5,
         "visited": "PASTORIA_CITY"
       },
       "target": "PASTORIA_CITY",
-      "steps": [{"area": "PASTORIA_CITY", "at": [13, 28], "label": "Barry", "done": "defeated_rival_pastoria"}],
+      "steps": [
+        {
+          "area": "PASTORIA_CITY",
+          "at": [
+            13,
+            28
+          ],
+          "label": "Barry",
+          "done": "defeated_rival_pastoria"
+        }
+      ],
       "reward": "Fen Badge"
     },
     {
       "id": "sinnoh_m7",
       "type": "MAIN",
       "title": "The Old Charm",
-      "description": "Cynthia is at Valor Lakefront, east of Pastoria, with something for the Psyduck on Route 210. Then carry her Old Charm north, through Solaceon and the fog of Route 210, to Celestic Town.",
+      "description": "Cynthia is at Valor Lakefront, east of Pastoria, with something for the Psyduck on Route 210. Then carry her Old Charm north, through Solaceon and the fog of Route 210, to Celestic Town. Cynthia's grandmother will have something for you there.",
       "condition": {
         "required_region": "SINNOH",
-        "badges_min": 4,
-        "flag_not": "delivered_old_charm"
+        "badges_min": 5,
+        "flag_not": "got_hm_surf_celestic"
       },
       "target": "CELESTIC_TOWN",
-      "completed_flag": "delivered_old_charm",
+      "completed_flag": "got_hm_surf_celestic",
       "steps": [
-        {"area": "PASTORIA_CITY", "at": [13, 28], "label": "Gym", "done": "sinnoh_pastoria_bomb_warned"},
-        {"area": "PASTORIA_CITY", "at": [34, 10], "label": "Observatory Gate", "done": "sinnoh_pastoria_bomb"},
-        {"area": "VALOR_LAKEFRONT", "at": [36, 54], "label": "Galactic Grunt", "done": "sinnoh_valor_grunt_beaten"},
+        {
+          "area": "PASTORIA_CITY",
+          "at": [
+            13,
+            28
+          ],
+          "label": "Gym",
+          "done": "sinnoh_pastoria_bomb_warned"
+        },
+        {
+          "area": "PASTORIA_CITY",
+          "at": [
+            34,
+            10
+          ],
+          "label": "Observatory Gate",
+          "done": "sinnoh_pastoria_bomb"
+        },
+        {
+          "area": "VALOR_LAKEFRONT",
+          "at": [
+            36,
+            54
+          ],
+          "label": "Galactic Grunt",
+          "done": "sinnoh_valor_grunt_beaten"
+        },
         {
           "area": "VALOR_LAKEFRONT",
           "at": [
@@ -3435,25 +3480,34 @@
           "label": "Cynthia",
           "done": "sinnoh_secretpotion"
         },
-        {"area": "SINNOH_ROUTE_210", "at": [81, 71], "label": "Cynthia", "done": "got_old_charm_r210"},
-        {"area": "CELESTIC_TOWN", "at": [15, 10], "label": "Galactic Grunt", "done": "delivered_old_charm"}
-      ]
-    },
-    {
-      "id": "sinnoh_m8",
-      "type": "MAIN",
-      "title": "Relic Badge",
-      "description": "Fantina is back at the Hearthome City Gym. Ghost types: Ghost and Dark moves hit hard.",
-      "condition": {
-        "required_region": "SINNOH",
-        "badges_min": 4,
-        "badges_less": 5,
-        "flag": "delivered_old_charm"
-      },
-      "target": "HEARTHOME_CITY",
-      "reward": "Relic Badge",
-      "steps": [
-        {"area": "CELESTIC_TOWN", "room": "ruins", "at": [8, 2], "label": "Elder", "done": "got_hm_surf_celestic"}
+        {
+          "area": "SINNOH_ROUTE_210",
+          "at": [
+            81,
+            71
+          ],
+          "label": "Cynthia",
+          "done": "got_old_charm_r210"
+        },
+        {
+          "area": "CELESTIC_TOWN",
+          "at": [
+            15,
+            10
+          ],
+          "label": "Galactic Grunt",
+          "done": "delivered_old_charm"
+        },
+        {
+          "area": "CELESTIC_TOWN",
+          "room": "ruins",
+          "at": [
+            8,
+            2
+          ],
+          "label": "Elder",
+          "done": "got_hm_surf_celestic"
+        }
       ]
     },
     {
@@ -3465,7 +3519,8 @@
         "required_region": "SINNOH",
         "badges_min": 5,
         "badges_less": 6,
-        "visited_not": "CANALAVE_CITY"
+        "visited_not": "CANALAVE_CITY",
+        "flag": "got_hm_surf_celestic"
       },
       "target": "CANALAVE_CITY"
     },
@@ -3808,10 +3863,10 @@
       "id": "sinnoh_s5",
       "type": "SIDE",
       "title": "Ruler of Time",
-      "description": "Dialga still waits at the Spear Pillar.",
+      "description": "Cynthia's grandmother says that long ago, people who carried the Adamant and Lustrous Orbs met Dialga and Palkia. Find both Orbs in Mt. Coronet, hear her out in the Celestic Ruins, then climb to the Spear Pillar.",
       "condition": {
         "required_region": "SINNOH",
-        "flag": "spear_pillar_resolved",
+        "flag": "beat_sinnoh_champion",
         "flag_not": "SPEAR_PILLAR_boss_defeated"
       },
       "target": "SPEAR_PILLAR",
@@ -3822,15 +3877,29 @@
       "id": "sinnoh_s5b",
       "type": "SIDE",
       "title": "Ruler of Space",
-      "description": "Beyond the Spear Pillar, a rift in space has opened. Palkia is inside.",
+      "description": "With both Orbs, a rift in space opens beside the Spear Pillar. Palkia is inside.",
       "condition": {
         "required_region": "SINNOH",
-        "flag": "SPEAR_PILLAR_boss_defeated",
+        "flag": "sinnoh_elder_orbs",
         "flag_not": "SPEAR_PILLAR_RIFT_boss_defeated"
       },
       "target": "SPEAR_PILLAR_RIFT",
       "completed_flag": "SPEAR_PILLAR_RIFT_boss_defeated",
       "reward": "Palkia"
+    },
+    {
+      "id": "sinnoh_s_national",
+      "type": "SIDE",
+      "title": "Professor Oak's Visit",
+      "description": "Professor Oak has come to Rowan's lab in Sandgem. See every Pokemon in the Sinnoh Pokedex, and he'll upgrade it to the National Pokedex.",
+      "condition": {
+        "required_region": "SINNOH",
+        "flag": "beat_sinnoh_champion",
+        "flag_not": "sinnoh_oak_national"
+      },
+      "target": "SANDGEM_TOWN",
+      "completed_flag": "sinnoh_oak_national",
+      "reward": "The National Pokedex"
     },
     {
       "id": "sinnoh_s8",
@@ -3934,6 +4003,10 @@
         [
           "SNOWPOINT_CITY",
           "sinnoh_trade_gaspar"
+        ],
+        [
+          "SINNOH_ROUTE_226",
+          "sinnoh_trade_foppa"
         ]
       ],
       "condition": {
@@ -3943,7 +4016,8 @@
       "completed_flag": [
         "sinnoh_trade_kazza",
         "sinnoh_trade_charap",
-        "sinnoh_trade_gaspar"
+        "sinnoh_trade_gaspar",
+        "sinnoh_trade_foppa"
       ]
     }
   ],
@@ -3975,12 +4049,12 @@
   "SINNOH_SNOWPOINT_TEMPLE_PERCENTAGES": {"42": 80, "215": 10, "124": 8, "238": 2},
   "SINNOH_SOLACEON_RUINS_PERCENTAGES": {"201": 100},
   "SINNOH_GREAT_MARSH_PERCENTAGES": {"194": 33, "400": 27, "193": 12, "114": 12, "195": 10, "357": 7, "298": 2, "399": 2, "55": 1, "315": 1, "397": 1, "451": 1, "453": 1, "455": 1, "46": 1, "102": 1, "115": 1, "285": 1, "316": 1, "452": 1, "454": 1},
-  "SINNOH_GREAT_MARSH_AREA_1_PERCENTAGES": {"194": 40, "400": 20, "357": 20, "195": 10, "193": 5, "114": 5, "298": 2, "399": 2, "55": 1, "315": 1, "397": 1, "451": 1, "453": 1, "455": 1, "46": 1, "102": 1, "115": 1, "285": 1, "316": 1, "452": 1, "454": 1},
-  "SINNOH_GREAT_MARSH_AREA_2_PERCENTAGES": {"194": 40, "400": 20, "357": 20, "195": 10, "193": 5, "114": 5, "298": 2, "399": 2, "55": 1, "315": 1, "397": 1, "451": 1, "453": 1, "455": 1, "46": 1, "102": 1, "115": 1, "285": 1, "316": 1, "452": 1, "454": 1},
-  "SINNOH_GREAT_MARSH_AREA_3_PERCENTAGES": {"194": 30, "400": 30, "114": 25, "195": 10, "193": 5, "298": 2, "399": 2, "55": 1, "315": 1, "397": 1, "451": 1, "453": 1, "455": 1, "46": 1, "102": 1, "115": 1, "285": 1, "316": 1, "452": 1, "454": 1},
-  "SINNOH_GREAT_MARSH_AREA_4_PERCENTAGES": {"194": 30, "400": 30, "114": 25, "195": 10, "193": 5, "298": 2, "399": 2, "55": 1, "315": 1, "397": 1, "451": 1, "453": 1, "455": 1, "46": 1, "102": 1, "115": 1, "285": 1, "316": 1, "452": 1, "454": 1},
-  "SINNOH_GREAT_MARSH_AREA_5_PERCENTAGES": {"194": 30, "400": 30, "193": 25, "195": 10, "114": 5, "55": 1, "315": 1, "397": 1, "451": 1, "453": 1, "455": 1, "46": 1, "102": 1, "115": 1, "285": 1, "316": 1, "452": 1, "454": 1},
-  "SINNOH_GREAT_MARSH_AREA_6_PERCENTAGES": {"194": 30, "400": 30, "193": 25, "195": 10, "114": 5, "298": 2, "399": 2, "55": 1, "315": 1, "397": 1, "451": 1, "453": 1, "455": 1, "46": 1, "102": 1, "115": 1, "285": 1, "316": 1, "452": 1, "454": 1},
+  "SINNOH_GREAT_MARSH_AREA_1_PERCENTAGES": {"194": 40, "400": 20, "357": 20, "195": 10, "193": 5, "114": 5},
+  "SINNOH_GREAT_MARSH_AREA_2_PERCENTAGES": {"194": 40, "400": 20, "357": 20, "195": 10, "193": 5, "114": 5},
+  "SINNOH_GREAT_MARSH_AREA_3_PERCENTAGES": {"194": 30, "400": 30, "114": 25, "195": 10, "193": 5},
+  "SINNOH_GREAT_MARSH_AREA_4_PERCENTAGES": {"194": 30, "400": 30, "114": 25, "195": 10, "193": 5},
+  "SINNOH_GREAT_MARSH_AREA_5_PERCENTAGES": {"194": 30, "400": 30, "193": 25, "195": 10, "114": 5},
+  "SINNOH_GREAT_MARSH_AREA_6_PERCENTAGES": {"194": 30, "400": 30, "193": 25, "195": 10, "114": 5},
   "SINNOH_VICTORY_ROAD_PERCENTAGES": {"75": 22, "419": 22, "95": 12, "208": 10, "184": 10, "42": 5, "444": 5, "82": 5, "111": 3, "112": 2, "87": 2},
   "SINNOH_LAKE_VERITY_PERCENTAGES": {"396": 50, "399": 50},
   "SINNOH_LAKE_VALOR_PERCENTAGES": {"397": 35, "400": 35, "55": 15, "54": 15},
@@ -3990,22 +4064,28 @@
   },
   "SINNOH_VALLEY_WINDWORKS_PERCENTAGES": {"422": 45, "418": 25, "403": 20, "417": 10},
   "SINNOH_STARK_MOUNTAIN_PERCENTAGES": {"219": 20, "112": 17, "75": 15, "110": 13, "42": 10, "323": 7, "22": 7, "111": 3, "218": 3, "227": 2, "322": 2, "109": 2},
-  "SINNOH_TURNBACK_CAVE_PERCENTAGES": {"42": 25, "93": 25, "437": 25, "436": 5, "92": 8, "355": 6, "358": 6},
+  "SINNOH_TURNBACK_CAVE_PERCENTAGES": {"42": 20, "93": 20, "437": 18, "436": 5, "92": 8, "355": 6, "358": 6, "74": 5, "356": 4, "397": 3, "400": 3, "433": 2},
   "SINNOH_FULLMOON_ISLAND_PERCENTAGES": {"35": 40, "433": 35, "436": 25},
   "SINNOH_FLOWER_PARADISE_PERCENTAGES": {"420": 35, "315": 35, "415": 30},
   "SINNOH_ETERNA_FOREST_DAY_PERCENTAGES": {"406": 40, "427": 24, "265": 10, "399": 10, "266": 5, "268": 5, "92": 4, "267": 1, "269": 1},
+  "SINNOH_ETERNA_FOREST_MORNING_PERCENTAGES": {"406": 30, "427": 24, "265": 10, "399": 10, "266": 5, "268": 5, "92": 4, "267": 1, "269": 1, "401": 10},
   "SINNOH_ETERNA_FOREST_NIGHT_PERCENTAGES": {"406": 30, "427": 24, "401": 10, "163": 10, "399": 10, "266": 5, "268": 5, "92": 4, "267": 1, "269": 1},
   "SINNOH_ROUTE_201_DAY_PERCENTAGES": {"396": 50, "399": 50},
+  "SINNOH_ROUTE_201_MORNING_PERCENTAGES": {"396": 50, "399": 40, "401": 10},
   "SINNOH_ROUTE_201_NIGHT_PERCENTAGES": {"399": 50, "396": 40, "401": 10},
   "SINNOH_ROUTE_202_DAY_PERCENTAGES": {"399": 50, "403": 30, "396": 20},
+  "SINNOH_ROUTE_202_MORNING_PERCENTAGES": {"399": 40, "403": 30, "396": 20, "401": 10},
   "SINNOH_ROUTE_202_NIGHT_PERCENTAGES": {"399": 50, "403": 30, "401": 10, "396": 10},
   "SINNOH_ROUTE_203_DAY_PERCENTAGES": {"396": 35, "403": 25, "399": 25, "63": 15},
+  "SINNOH_ROUTE_203_MORNING_PERCENTAGES": {"396": 35, "403": 25, "399": 15, "63": 15, "401": 10},
   "SINNOH_ROUTE_203_NIGHT_PERCENTAGES": {"396": 25, "403": 25, "399": 15, "63": 15, "401": 10, "41": 10},
   "SINNOH_ROUTE_204_DAY_PERCENTAGES": {"396": 25, "399": 25, "406": 25, "403": 15, "265": 10},
+  "SINNOH_ROUTE_204_MORNING_PERCENTAGES": {"396": 25, "399": 25, "406": 15, "403": 15, "265": 10, "401": 10},
   "SINNOH_ROUTE_204_NIGHT_PERCENTAGES": {"396": 25, "399": 25, "406": 15, "403": 15, "401": 10, "41": 10},
   "SINNOH_ROUTE_205_DAY_PERCENTAGES": {"415": 40, "417": 20, "422": 16, "183": 12, "446": 12},
   "SINNOH_ROUTE_205_NIGHT_PERCENTAGES": {"415": 8, "417": 31, "422": 25, "183": 18, "446": 18},
   "SINNOH_ROUTE_206_DAY_PERCENTAGES": {"77": 30, "74": 30, "207": 20, "66": 20},
+  "SINNOH_ROUTE_206_MORNING_PERCENTAGES": {"77": 20, "74": 30, "207": 20, "66": 20, "402": 10},
   "SINNOH_ROUTE_206_NIGHT_PERCENTAGES": {"74": 30, "77": 20, "66": 20, "402": 10, "41": 10, "207": 10},
   "SINNOH_ROUTE_208_DAY_PERCENTAGES": {"420": 43, "315": 21, "113": 18, "440": 12, "175": 6},
   "SINNOH_ROUTE_208_NIGHT_PERCENTAGES": {"406": 20, "399": 20, "400": 20, "280": 15, "315": 15, "41": 10},
@@ -4014,7 +4094,7 @@
   "SINNOH_ROUTE_214_DAY_PERCENTAGES": {"190": 39, "402": 10, "234": 32, "447": 19},
   "SINNOH_ROUTE_214_NIGHT_PERCENTAGES": {"75": 25, "228": 25, "74": 20, "111": 20, "41": 10},
   "SINNOH_TURNBACK_CAVE_DAY_PERCENTAGES": {"436": 37, "42": 31, "355": 8, "356": 24},
-  "SINNOH_TURNBACK_CAVE_NIGHT_PERCENTAGES": {"42": 25, "93": 25, "437": 20, "436": 5, "92": 10, "355": 10, "358": 5},
+  "SINNOH_TURNBACK_CAVE_NIGHT_PERCENTAGES": {"42": 20, "93": 20, "437": 14, "436": 5, "92": 10, "355": 10, "358": 4, "74": 5, "356": 4, "397": 3, "400": 3, "433": 2},
   "SINNOH_FLOWER_PARADISE_DAY_PERCENTAGES": {"420": 43, "315": 21, "415": 36},
   "SINNOH_FLOWER_PARADISE_NIGHT_PERCENTAGES": {"420": 17, "315": 68, "415": 15}
 }

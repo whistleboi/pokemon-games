@@ -56,7 +56,10 @@ for key, room, most in (("PALDEA_ARTAZON", None, 0.1), ("PALDEA_AREA_THREE", Non
         tiles = [t for t in tiles if pre[t[1], t[0]] == pre[t[1], t[0]]]
     else:
         near = lambda t: sc.ground_at(*t) or 0.0
-    x, y = min(tiles, key=lambda p: (p[0] - W / 2) ** 2 + (p[1] - H / 2) ** 2)
+    # (F13 12-12: a tile whose floor the scene draws - a cave's few walked tiles with nothing drawn at their height keep the rock
+    #  over them, and its middle can't be one of those: SKIPPED_TO_VERIFY F13)
+    _mid = sorted(tiles, key=lambda p: (p[0] - W / 2) ** 2 + (p[1] - H / 2) ** 2)
+    x, y = next((t for t in _mid[:400] if abs((sc.ground_at(t[0], t[1], near(t)) or -1e9) - near(t)) < 1.5), _mid[0])
     bad = []
     for wn, f in WAYS.items():
         cam = _l3.play_cam(x + 0.5, near((x, y)), y + 0.5, sc, _t3.goal(f), **({"indoor": True} if room else {}))

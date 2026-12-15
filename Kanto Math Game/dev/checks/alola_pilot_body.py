@@ -46,11 +46,14 @@ for _key, _mm in _tm.items():
         if not str(_p.get("f") or "").startswith("sm_ground/"):
             continue
         _n3d += 1
-        _s3 = _l3.scene_of(g, _p.get("f"), _p.get("at"))
+        _was3 = story.current_area_key; story.current_area_key = "_pilot:" + _rk   # (Checks 12-14, memory: each place its own
+        _s3 = _l3.scene_of(g, _p.get("f"), _p.get("at"))                     #  area, so live3d._keep lets the old scenes go -
+        story.current_area_key = _was3                                       #  337 stayed loaded before)
         _h = _s3.holes([(x, y) for y, r in enumerate(_m["art"]) for x, c in enumerate(r) if c in '.",s1']) if _s3 else ["no scene"]
         if _h:
             _gaps.append((_rk, _h[:4]))
 check(_n3d > 300 and not _gaps, f"every Alola place and room ({_n3d}) has its scene's ground under every walked tile ({_gaps[:5]})")
+_sc = _l3.scene_of(g, "sm_ground/A_IKI_TOWN.png", at=(0, 0))   # (Iki Town's again: let go in the loop above, loaded as before)
 # (12-06: an Alola scene shows the sky past its edge, not the dark gap SoulSilver's block seams need)
 _cam = _l3.play_cam(40.0, 0.0, 30.0, _sc)
 _img = _sc.render((96, 64), _cam)

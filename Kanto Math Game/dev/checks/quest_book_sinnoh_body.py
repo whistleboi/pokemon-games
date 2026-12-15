@@ -33,7 +33,7 @@ for k in [k for k in flags if k.startswith(("visited_", "feat_", "badge_"))] + [
 at("TWINLEAF_TOWN")
 exec(open("dev/checks/walk_lib.py", encoding="utf-8").read())   # (11-24: the Journal opened from the walked town's map)
 city = walk_town(story.current_area_key, None, play=False)
-SBADGE = {"sinnoh_m2b": "COAL", "sinnoh_m4b": "FOREST", "sinnoh_m5c": "COBBLE", "sinnoh_m6c": "FEN", "sinnoh_m8": "RELIC",
+SBADGE = {"sinnoh_m2b": "COAL", "sinnoh_m4b": "FOREST", "sinnoh_m5b": "RELIC", "sinnoh_m5d": "COBBLE", "sinnoh_m6c": "FEN",
           "sinnoh_m9b": "MINE", "sinnoh_m12b": "ICICLE", "sinnoh_m14b": "BEACON"}
 SSCENE = {"sinnoh_m1": ["received_starter_sinnoh"], "sinnoh_m1b": ["defeated_rival_sinnoh_starter"], "sinnoh_m2": ["met_roark"]}
 n_s = 0
@@ -79,10 +79,10 @@ bp = feats.value(story, next(f for f in ft["SINNOH"] if f["id"] == "berry_picks"
 check(bp >= 4, f"Berries picked from the walked patches count ({bp} from 4 patches at {bk})")
 g.change_state(city)
 feats.note(story, "smash", 3)
-_hh = walk_town("HEARTHOME_CITY", None, play=False)   # (Hearthome's Contest Hall: the contest screen Hoenn's uses, 11-24)
+_hh = walk_town("HEARTHOME_CITY", None, play=False)   # (Hearthome's Contest Hall: Platinum's Super Contest since G8, 12-14)
 _cb = _hh._get_callback_for_option(_hh._door_options("contest")[0])
 _cb()
-check(type(g.current_state).__name__ == "ContestHallState", "Hearthome's Contest Hall door opens the Contest Hall")
+check(type(g.current_state).__name__ == "SuperContestHallState", "Hearthome's Contest Hall door opens the Contest Hall (Platinum's Super Contest, 12-14)")
 g.change_state(city)
 feats.note(story, "contests"); feats.note(story, "contest_wins")   # (contest.py notes both at a show's end)
 feats.pay(story)   # (the route screen pays too, on the way)

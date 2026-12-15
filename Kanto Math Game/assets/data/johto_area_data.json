@@ -67,6 +67,7 @@
     "2056": { "id": 128, "form": "paldean", "name": "Paldean Tauros - Blaze", "types": ["FIRE", "FIGHTING"] },
     "2057": { "id": 128, "form": "paldean", "name": "Paldean Tauros - Combat", "types": ["FIGHTING"] },
     "2058": { "id": 194, "form": "paldean", "name": "Paldean Wooper", "types": ["POISON", "GROUND"] },
+    "2060": { "id": 172, "form": "spiky", "name": "Spiky-eared Pichu", "types": ["ELECTRIC"] },
     "3025": { "id": 201, "form": "normal", "name": "NOWN", "types": ["PSYCHIC"] }
   },
 
@@ -390,8 +391,8 @@
             "trainer_pool": [],
             "area_boss": {"id": 383, "name": "Groudon", "victory_flag": "JOHTO_EMBEDDED_TOWER_boss_defeated"},
             "route_menu": [
-                {"text": "Embedded Tower", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD"},
-                {"text": "AWAKEN KYOGRE", "action": "BOSS", "color": "GOLD", "flag_condition": "not embedded_kyogre_defeated", "boss": {"id": 382, "name": "Kyogre", "victory_flag": "embedded_kyogre_defeated", "lines": ["A powerful presence fills the air... Kyogre appears!"]}, "condition": ["beat_johto_champion"]},
+                {"text": "Embedded Tower", "action": "BOSS", "condition": ["boss_not_defeated", "has_item:RED_ORB"], "color": "GOLD"},
+                {"text": "AWAKEN KYOGRE", "action": "BOSS", "color": "GOLD", "flag_condition": "not embedded_kyogre_defeated", "boss": {"id": 382, "name": "Kyogre", "victory_flag": "embedded_kyogre_defeated", "lines": ["The Blue Orb glows... Kyogre rises from the water!"]}, "condition": ["has_item:BLUE_ORB"]},
                 {"text": "CALL RAYQUAZA", "action": "BOSS", "color": "GOLD", "flag_condition": "not embedded_rayquaza_defeated", "boss": {"id": 384, "name": "Rayquaza", "victory_flag": "embedded_rayquaza_defeated", "lines": ["The Jade Orb glows... Rayquaza descends from the sky!"]}, "condition": ["JOHTO_EMBEDDED_TOWER_boss_defeated", "embedded_kyogre_defeated"]},
                 {"text": "Cliff Cave", "action": "EXIT", "target_area": "JOHTO_CLIFF_CAVE", "condition": "can_exit", "color": "RED"},
                 {"text": "Route 47", "action": "EXIT", "target_area": "JOHTO_ROUTE_47", "condition": "can_exit", "color": "RED"}
@@ -491,7 +492,7 @@
                 {"text": "Visit Elm's Lab", "action": "NPC", "target": "professor_elm"},
                 {"text": "Talk to Nice Lady", "action": "NPC", "target": "silver_mom", "door": "rival"},
                 {"action": "EVENT", "event": {"lines": ["My husband practically lives at the lab, buried in his research.", "Our boy keeps hoping you'll come by and show him your Pokemon!"]}, "text": "Elm's wife", "door": "elmhouse"},
-                {"action": "EVENT", "color": "GOLD", "event": {"lines": ["Elm's aide: You're off to see Mr. Pokemon? Then you'll want these, in case your Pokemon gets hurt."], "gift_item": {"POTION": 5}, "flag": "got_potions_elm_aide", "done": ["Elm's aide: Use a Potion when your Pokemon is hurt. Good luck out there!"], "requires": ["received_starter_johto"], "fail": ["Elm's aide: The Professor's been waiting for you all morning!"]}, "text": "Elm's aide", "door": "lab"}
+                {"action": "EVENT", "color": "GOLD", "event": {"world": "pokewalker", "aide": true, "requires": ["received_starter_johto"], "fail": ["Elm's aide: The Professor's been waiting for you all morning!"]}, "text": "Elm's aide", "door": "lab"}
             ],
             "next_area": "JOHTO_ROUTE_29",
             "prof_elm_dialogue": "profile_elm",
@@ -860,7 +861,7 @@
 
                 {"action": "EVENT", "event": {"lines": ["I keep losing, and my Pokemon keep fainting... Maybe that's why they don't like me much."]}, "text": "Man   ", "door": "friendship"},
 
-                {"action": "EVENT", "event": {"name_rater": true, "lines": ["Hello, hello! I'm the official Name Rater. Every Pokemon deserves a name to be proud of!", "Which of your Pokemon shall I rate?"]}, "text": "Name Rater", "door": "namerater"},
+                {"action": "EVENT", "event": {"name_rater": true, "lines": ["Name Rater: Hello, hello! I'm the official Name Rater!", "Name Rater: Shall I rate your Pokemon's nicknames?"], "rater": {"pick": ["Name Rater: {name}, hm? A decent nickname!", "Name Rater: Still, I could think of a nicer one. What shall it be?"], "done": ["Name Rater: Splendid! From now on it shall be called {name}!", "Name Rater: A finer name than before, don't you think?"], "same": ["Name Rater: Splendid! From now on it shall be called {name}!", "Name Rater: It looks just the same? Nonsense, it's far superior!"], "cancel": ["Name Rater: I see. Come back if you change your mind."], "egg": ["Name Rater: Now, now. That's only an Egg!"], "traded": ["Name Rater: {name}? A flawless nickname already!", "Name Rater: Look after {name} well!"]}}, "text": "Name Rater", "door": "namerater"},
 
                 {"text": "Gate guard", "action": "EVENT", "door": "gate", "color": "GOLD", "flag_condition": "not got_kenya", "event": {"lines": ["Could you do me a favour? My friend's on Route 31, dozing by the pond. Please take him my Spearow, Kenya. She's carrying a letter for him!"], "gift_pokemon": 21, "flag": "got_kenya"}},
 
@@ -969,7 +970,7 @@
             "has_gym": false,
             "min_rounds": 0,
             "trainer_pool": [
-                {"name": "Lass Krise", "class": "LASS", "sprite": "ss_lass.png", "team": [43, 104], "rewards": {"balls": 2}},
+                {"name": "Lass Krise", "class": "LASS", "sprite": "ss_lass.png", "team": [43, 104], "rewards": {"balls": 2}, "phone": {"tiers": [{"team": [43, 104], "levels": [21, 31]}, {"team": [44, 105], "levels": [32, 38]}, {"team": [45, 105], "levels": [53, 54]}], "call": ["Hi, it's Krise! My Oddish and Cubone want a rematch. Come to the National Park!"]}},
                 {"name": "School Kid Jack", "class": "SCHOOL_KID", "sprite": "ss_school_kid.png", "team": [43, 100], "rewards": {"balls": 2}, "phone": {"tiers": [{"team": [44, 100], "levels": [29, 17]}, {"team": [45, 101], "levels": [38, 31]}, {"team": [101, 45, 59], "levels": [43, 52, 52]}], "call": ["It's Jack! I've been studying the type chart. Battle me at the National Park!"]}},
                 {"name": "Pokefan William", "class": "POKEFAN", "sprite": "ss_pokefan_m.png", "team": [26], "rewards": {"balls": 2}},
                 {"name": "Pokefan Beverly", "class": "POKEFAN", "sprite": "ss_pokefan_f.png", "team": [209], "rewards": {"balls": 2}, "phone": {"tiers": [{"team": [209], "levels": [31], "gift": {"NUGGET": 1}}, {"team": [210], "levels": [43]}, {"team": [210], "levels": [53]}], "call": ["Hello, it's Beverly! My Snubbull got a gift for you. Come to the National Park!"]}}
@@ -1104,7 +1105,7 @@
 
                 {"text": "Trader", "action": "EVENT", "door": "krabbytrade", "color": "GOLD", "event": {"lines": ["I'm looking for a Krabby! Would you trade one for my Voltorb, Billy? He's holding a Berry, too."], "trade": {"want": 98, "give": 100, "item": "CHERI_BERRY", "nickname": "Billy"}, "flag": "olivine_krabby_trade", "done": ["The Krabby you traded me is doing great! I hope Billy is too."]}},
 
-                {"action": "EVENT", "event": {"lines": ["Whenever I'm naughty, Daddy says he'll send me away!"]}, "text": "Little girl", "door": "islandhouse"},
+                {"action": "EVENT", "event": {"world": "seals", "daily": true, "lines": ["Whenever I'm naughty, Daddy says he'll send me away!"]}, "text": "Little girl", "door": "islandhouse"},
 
                 {"action": "EVENT", "event": {"lines": ["On the way to Cianwood there are four little islands. Naughty kids get sent there!"]}, "text": "Man", "door": "islandhouse"}
 
@@ -1414,6 +1415,7 @@
 
                 {"text": "Talk to Mr. Pokemon", "action": "NPC", "target": "mr_pokemon"},
 
+                {"text": "Mr. Pokemon's Orbs", "action": "EVENT", "color": "GOLD", "condition": "defeated_red", "flag_condition": "not got_johto_orbs", "event": {"lines": ["Mr. Pokemon: Ah, it's you! I heard you've been to Kanto and back, and even met Professor Oak's old pupil up on Mt. Silver.", "Mr. Pokemon: Then you're the one to have these. I dug them up long ago: a Red Orb and a Blue Orb.", "Mr. Pokemon: They're said to be tied to the tower on Route 47. Groudon and Kyogre... take them there and see what happens!"], "gift_item": {"RED_ORB": 1, "BLUE_ORB": 1}, "flag": "got_johto_orbs", "done": ["Mr. Pokemon: The Orbs... the Embedded Tower on Route 47. I'd love to hear what you find there!"]}},
                 {"text": "Show the Red Scale", "action": "EVENT", "color": "GOLD", "event": {"requires": ["has_item:RED_SCALE"], "lines": ["Mr. Pokemon: Hm? What's that? A red scale!", "Is it from a Gyarados? How fascinating! Would you trade it for this?", "Here, a set of vitamins! They make a Pokemon stronger."], "take_item": {"RED_SCALE": 1}, "gift_item": {"HP_UP": 1, "PROTEIN": 1, "IRON": 1, "CALCIUM": 1, "ZINC": 1, "CARBOS": 1}, "flag": "traded_red_scale"}, "condition": "has_item:RED_SCALE", "flag_condition": "not traded_red_scale"}
 
             ],
@@ -1432,7 +1434,7 @@
 
             "trainer_pool": [
 
-                {"name": "Gentleman Alfred", "class": "GENTLEMAN", "sprite": "ss_gentleman.png", "team": [164], "rewards": {"balls": 2}},
+                {"name": "Gentleman Alfred", "class": "GENTLEMAN", "sprite": "ss_gentleman.png", "team": [164], "rewards": {"balls": 2}, "phone": {"tiers": [{"team": [164], "levels": [36]}, {"team": [164], "levels": [42]}, {"team": [164], "levels": [58]}], "call": ["Good day, it's Alfred. My Noctowl and I would be delighted to battle you again at the Lighthouse."]}},
 
                 {"name": "Sailor Huey", "class": "SAILOR", "sprite": "ss_sailor.png", "team": [60, 61], "rewards": {"balls": 2}, "phone": {"tiers": [{"team": [61, 61], "levels": [34, 36]}, {"team": [61, 62], "levels": [38, 41]}, {"team": [186, 62], "levels": [48, 52]}], "call": ["Ahoy, it's Huey! My Pokemon and I are ready. Come to the Lighthouse!"]}},
 
@@ -1720,7 +1722,7 @@
             "route_menu": [
                 {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
                 {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
-                {"text": "Waterfall Cave", "action": "NPC", "target": "giovanni", "condition": "has_8_johto_badges", "color": "GOLD", "is_boss_battle": true},
+                {"text": "Giovanni", "action": "EVENT", "condition": "celebi_past_tohjo", "color": "GOLD", "event": {"world": "celebi_trip", "step": "giovanni"}},
                 {"text": "Route 27", "action": "EXIT", "target_area": "KANTO_ROUTE_27", "condition": "can_exit", "color": "RED"},
                 {"text": "Route 26", "action": "EXIT", "target_area": "KANTO_ROUTE_26", "condition": ["can_exit", "has_item:HM_WATERFALL"], "color": "RED"},
                 {"text": "BLACK FLUTE", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_black_flute_tohjo_falls_d45r0101_23_12", "event": {"lines": ["A Black Flute, lying among the rocks."], "gift_item": {"BLACK_FLUTE": 1}, "flag": "got_black_flute_tohjo_falls_d45r0101_23_12"}}
@@ -1731,6 +1733,16 @@
             "day_pool_percentages": "JOHTO_TOHJO_FALLS_DAY_PERCENTAGES",
             "night_pool_percentages": "JOHTO_TOHJO_FALLS_NIGHT_PERCENTAGES",
             "surf_pool_percentages": "JOHTO_TOHJO_FALLS_SURF_PERCENTAGES"
+        },
+
+        "JOHTO_PAST_ROUTE_22": {
+            "region": "JOHTO",
+            "area_type": "dungeon",
+            "route_name": "Route 22 (three years ago)",
+            "battle_type": "field",
+            "min_rounds": 0,
+            "trainer_pool": [],
+            "route_menu": []
         },
 
         "JOHTO_ROUTE_29": {
@@ -2097,7 +2109,7 @@
         
             "trainer_pool": [
         
-                {"name": "Youngster Ian", "class": "YOUNGSTER", "sprite": "ss_youngster.png", "team": [56, 50], "rewards": {"balls": 2}},
+                {"name": "Youngster Ian", "class": "YOUNGSTER", "sprite": "ss_youngster.png", "team": [56, 50], "rewards": {"balls": 2}, "phone": {"tiers": [{"team": [56, 51], "levels": [27, 33], "gift": {"CHERI_BERRY": 1}}, {"team": [57, 51], "levels": [38, 40], "gift": {"CHESTO_BERRY": 1, "PECHA_BERRY": 1}}, {"team": [57, 51], "levels": [47, 58], "gift": {"RAWST_BERRY": 1}}], "call": ["It's Ian! My Mankey's been training like crazy. Come battle me on Route 34!"]}},
         
                 {"name": "Picnicker Gina", "class": "PICNIKER", "sprite": "ss_picnicker.png", "team": [187, 187, 1], "rewards": {"balls": 2}, "phone": {"tiers": [{"team": [187, 187, 2], "levels": [24, 24, 32]}, {"team": [188, 188, 2], "levels": [26, 26, 44], "gift": {"LEAF_STONE": 1}}, {"team": [188, 189, 3], "levels": [30, 36, 55]}], "call": ["Hi, it's Gina! My Pokemon grew so much. Battle me on Route 34? I have something for you, too!"]}},
         
@@ -2179,7 +2191,7 @@
         
                 {"name": "Bug Catcher Arnie", "class": "BUG_CATCHER", "sprite": "ss_bug_catcher.png", "team": [48], "rewards": {"balls": 2}, "phone": {"tiers": [{"team": [48], "levels": [36]}, {"team": [49], "levels": [43]}, {"team": [290, 49], "levels": [45, 56]}], "call": ["Arnie here! I caught a really neat bug on Route 35. Come see how strong my team's gotten!"]}},
         
-                {"name": "Firebreather Walt", "class": "FIREBREATHER", "sprite": "ss_firebreather.png", "team": [126, 126], "rewards": {"balls": 2}},
+                {"name": "Firebreather Walt", "class": "FIREBREATHER", "sprite": "ss_firebreather.png", "team": [126, 126], "rewards": {"balls": 2}, "phone": {"tiers": [{"team": [126, 126], "levels": [25, 32]}, {"team": [126, 126], "levels": [34, 37]}, {"team": [240, 126, 467], "levels": [26, 49, 58]}], "call": ["Walt here! My Magmar's flames are hotter than ever. Rematch on Route 35?"]}},
         
                 {"name": "Policeman Dirk", "class": "POLICEMAN", "sprite": "ss_policeman.png", "team": [58, 58], "rewards": {"balls": 2}},
         
@@ -2213,7 +2225,7 @@
         
                 {"action": "EVENT", "event": {"lines": ["I hear Bug-type lovers come from all over for the Bug-Catching Contest in the National Park!"]}, "text": "Youngster", "door": "gate"},
         
-                {"action": "EVENT", "event": {"lines": ["Tap, tap, ding, ding! We're building the Pokeathlon Dome up ahead. It's not ready yet, sorry!"]}, "text": "Workman", "door": "gate"},
+                {"action": "EVENT", "event": {"lines": ["The Pokeathlon Dome is just up ahead! Trainers who've beaten Goldenrod's Gym can enter."]}, "text": "Workman", "door": "gate"},
         
                 {"text": "Contest helper", "action": "BUG_CONTEST", "color": "GOLD", "door": "gate"}
         
@@ -3412,7 +3424,6 @@
         
                 {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"},
         
-                {"text": "ENCOUNTER SUICUNE", "action": "BOSS", "condition": "boss_available", "flag_condition": "johto_beasts_fled", "color": "CYAN", "before_trainers": true},
         
                 {"text": "THE BLACK FOG", "action": "BOSS", "color": "PURPLE", "flag_condition": "not black_fog_banished_burned_tower", "boss": {"id": 10501, "name": "Black Fog", "level": 26, "no_catch": true, "victory_flag": "black_fog_banished_burned_tower", "lines": ["The air turns ice-cold. A black fog pours across the floor...", "Two huge eyes open in the dark. A giant Haunter rises: the Black Fog!", "Long ago people worshipped it as a god. It feeds on dreams. Don't let it get yours!"], "won": ["The Black Fog is too proud to ever be caught.", "It Self-Destructs in a burst of black mist... and is gone.", "But a cold whisper lingers: it will rise again in another haunted place."], "rewards": {"balls": 10, "RARE_CANDY": 3}}},
         
@@ -3449,7 +3460,7 @@
             "min_rounds": 2,
         
         
-            "area_boss": {"id": 250, "level": 60, "name": "Ho-Oh", "victory_flag": "caught_ho_oh"},
+            "area_boss": {"id": 250, "level": 70, "name": "Ho-Oh", "victory_flag": "caught_ho_oh"},
         
             "trainer_pool": [],
         
@@ -3462,6 +3473,8 @@
                 {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"},
         
                 {"text": "CHALLENGE HO-OH", "action": "BOSS", "condition": ["boss_available", "has_rainbow_wing"], "color": "GOLD"},
+
+                {"text": "Suicune", "action": "BOSS", "color": "CYAN", "condition": ["wise_trio_beaten", "has_item:CLEAR_BELL"], "flag_condition": "not bell_tower_suicune_defeated", "boss": {"id": 245, "name": "Suicune", "level": 40, "victory_flag": "bell_tower_suicune_defeated", "lines": ["The Clear Bell rings out across the tower...", "Suicune leaps down from the rafters, drawn by its sound!"]}},
         
                 {"text": "TALK TO SAGE LI", "action": "NPC", "target": "sage_li", "condition": "no_trainers", "color": "GOLD"},
         
@@ -3674,7 +3687,7 @@
             "min_rounds": 4,
         
         
-            "area_boss": {"id": 249, "level": 60, "name": "Lugia", "victory_flag": "caught_lugia"},
+            "area_boss": {"id": 249, "level": 45, "name": "Lugia", "victory_flag": "caught_lugia"},
         
             "trainer_pool": [],
         
@@ -4178,7 +4191,7 @@
         
                 {"text": "SEEK MOLTRES", "action": "BOSS", "color": "GOLD", "flag_condition": "not mt_silver_moltres_defeated", "boss": {"id": 146, "level": 50, "name": "Moltres", "victory_flag": "mt_silver_moltres_defeated", "lines": ["Heat shimmers off the rocks... Moltres blazes down!"]}, "condition": ["beat_johto_champion"]},
         
-                {"text": "CHALLENGE RED", "action": "EVENT", "color": "GOLD", "flag_condition": "not defeated_red", "event": {"lines": ["At the summit, a silent Trainer stands in the snow.", "...", "......", "Red wants to battle!"], "flag": "defeated_red", "done": ["The summit is quiet. Red has gone.", "...But you get the feeling you'll meet again."], "battle": {"name": "Red", "class": "PKMN_TRAINER", "sprite": "ss_red.png", "team": [25, 196, 143, 3, 6, 9], "levels": [88, 84, 82, 84, 84, 84], "is_boss_battle": true, "rewards": {"balls": 30, "MASTER_BALL": 1}, "dialogue": {"player_won": ["......", "..."], "player_lost": ["......"]}}}},
+                {"text": "CHALLENGE RED", "action": "EVENT", "color": "GOLD", "flag_condition": "not defeated_red", "event": {"lines": ["At the summit, a silent Trainer stands in the snow.", "...", "......", "Red wants to battle!"], "flag": "defeated_red", "done": ["The summit is quiet. Red has gone.", "...But you get the feeling you'll meet again."], "battle": {"name": "Red", "class": "PKMN_TRAINER", "sprite": "ss_red.png", "team": [25, 196, 143, 3, 6, 9], "levels": [88, 84, 82, 84, 84, 84], "is_boss_battle": true, "rewards": {"balls": 30, "MASTER_BALL": 1, "RIBBON_LEGEND": 1}, "dialogue": {"player_won": ["......", "..."], "player_lost": ["......"]}}}},
         
                 {"text": "REAPER CLOTH", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_reaper_cloth_mt_silver_d41r0101_54_15", "event": {"lines": ["A Reaper Cloth, lying among the rocks."], "gift_item": {"REAPER_CLOTH": 1}, "flag": "got_reaper_cloth_mt_silver_d41r0101_54_15"}},
         
@@ -4234,7 +4247,7 @@
             ],
             "next_area": "BELL_TOWER"
         },
-        "SAFARI_ZONE_GATE": {"area_type": "town", "route_name": "Safari Zone Gate", "region": "JOHTO", "has_gym": false, "trainer_encounter_rate": 0, "travel_options": [{"text": "Route 48", "target_area": "JOHTO_ROUTE_48"}, {"text": "Safari Zone", "target_area": "JOHTO_SAFARI_ZONE"}], "explore_options": [{"text": "Heal", "action": "HEAL"}, {"text": "Safari receptionist", "action": "EVENT", "door": "gate", "color": "GOLD", "event": {"lines": ["Welcome to the Safari Zone! Here you can change how its six areas are laid out."], "choose": {"flag": "safari_layout", "ask": "AREA SETUP", "choices": [{"text": "1: Plains, Swamp, Meadow, Wetland, Peak, Forest", "value": 0}, {"text": "2: Meadow, Marshland, Wetland, Forest, Peak, Swamp", "value": 1}, {"text": "3: Wetland, Wasteland, Forest, Swamp, Peak, Marshland", "value": 2}, {"text": "4: Forest, Mountain, Swamp, Marshland, Peak, Wasteland", "value": 3}, {"text": "5: Swamp, Savannah, Marshland, Wasteland, Peak, Mountain", "value": 4}, {"text": "6: Marshland, Plains, Wasteland, Mountain, Peak, Savannah", "value": 5}, {"text": "7: Wasteland, Meadow, Mountain, Savannah, Peak, Plains", "value": 6}, {"text": "8: Mountain, Wetland, Savannah, Plains, Peak, Meadow", "value": 7}, {"text": "9: Savannah, Forest, Plains, Meadow, Peak, Wetland", "value": 8}, {"text": "10: Plains, Savannah, Wetland, Swamp, Peak, Wasteland", "value": 9}, {"text": "11: Rocky Beach, Wetland, Meadow, Plains, Peak, Forest", "value": 10}, {"text": "12: Desert, Wasteland, Mountain, Savannah, Peak, Marshland", "value": 11}], "done": ["All set! The Safari Zone's areas are rearranged. Enjoy your visit!"], "cancel": ["The areas will stay as they are. Enjoy your visit!"]}}}], "trainer_pool": [], "on_enter_event": null},
+        "SAFARI_ZONE_GATE": {"area_type": "town", "route_name": "Safari Zone Gate", "region": "JOHTO", "has_gym": false, "trainer_encounter_rate": 0, "travel_options": [{"text": "Route 48", "target_area": "JOHTO_ROUTE_48"}, {"text": "Safari Zone", "target_area": "JOHTO_SAFARI_ZONE"}], "explore_options": [{"text": "Heal", "action": "HEAL"}, {"text": "Safari receptionist", "action": "EVENT", "door": "gate", "color": "GOLD", "event": {"world": "johto_safari", "lines": ["Welcome to the Safari Zone! Here you can change how its six areas are laid out."], "choose": {"flag": "safari_layout", "ask": "AREA SETUP", "choices": [{"text": "1: Plains, Swamp, Meadow, Wetland, Peak, Forest", "value": 0}, {"text": "2: Meadow, Marshland, Wetland, Forest, Peak, Swamp", "value": 1}, {"text": "3: Wetland, Wasteland, Forest, Swamp, Peak, Marshland", "value": 2}, {"text": "4: Forest, Mountain, Swamp, Marshland, Peak, Wasteland", "value": 3}, {"text": "5: Swamp, Savannah, Marshland, Wasteland, Peak, Mountain", "value": 4}, {"text": "6: Marshland, Plains, Wasteland, Mountain, Peak, Savannah", "value": 5}, {"text": "7: Wasteland, Meadow, Mountain, Savannah, Peak, Plains", "value": 6}, {"text": "8: Mountain, Wetland, Savannah, Plains, Peak, Meadow", "value": 7}, {"text": "9: Savannah, Forest, Plains, Meadow, Peak, Wetland", "value": 8}, {"text": "10: Plains, Savannah, Wetland, Swamp, Peak, Wasteland", "value": 9}, {"text": "11: Rocky Beach, Wetland, Meadow, Plains, Peak, Forest", "value": 10}, {"text": "12: Desert, Wasteland, Mountain, Savannah, Peak, Marshland", "value": 11}], "done": ["All set! The Safari Zone's areas are rearranged. Enjoy your visit!"], "cancel": ["The areas will stay as they are. Enjoy your visit!"]}}}], "trainer_pool": [], "on_enter_event": null},
         "FRONTIER_ACCESS": {
             "area_type": "dungeon",
             "route_name": "Frontier Access",
@@ -4263,7 +4276,7 @@
                 {"text": "National Park", "target_area": "NATIONAL_PARK"}
             ],
             "explore_options": [
-                {"text": "Pokéathlon Dome", "action": "EVENT", "door": "dome", "event": {"lines": ["A sign on the door: UNDER CONSTRUCTION.", "The Pokéathlon Dome isn't open yet. Come back another day!"]}}
+                {"text": "Pokéathlon Dome", "action": "EVENT", "door": "dome", "event": {"world": "pokeathlon"}}
             ],
             "trainer_pool": [],
             "on_enter_event": null

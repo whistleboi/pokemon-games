@@ -5,12 +5,14 @@ Radio Tower's quiz). Channels, as HGSS has them (our words):
                      March on Sun/Tue/Thu/Sat, Lullaby on Mon/Wed/Fri; tuned in, it stays on till you change it
   Buena's Password   today's password, for Buena on the Radio Tower's 2F
   Variety Channel    a story or a song (flavour)
+  Lucky Channel      today's Loto Ticket number, for Felicity's Lottery Corner on the Radio Tower's 1F (src/world/lottery.py)
   Hoenn Sound /      after the National Pokedex: two Hoenn or Sinnoh Pokemon join an area's wild Pokemon while it plays
   Sinnoh Sound       (HGSS's own radio species for each place: the area's "radio_sounds", from the game file)
-  Poke Flute         in Kanto: the Poke Flute's tune (it wakes a sleeping Pokemon in the games)
+  Poke Flute         in Kanto, with the EXPN Card (Lavender's Radio Tower, once the Power Plant runs again): the Poke
+                     Flute's tune; played beside a sleeping Snorlax it wakes it, as in HGSS (flute_playing; Kanto G6)
   ?????              in the Ruins of Alph: the Unown's strange signal
   Team Rocket        during the Radio Tower takeover: their broadcast
-The lottery (Lucky Channel) is left out (Jordan 11-15). The tuned station: story_flags["radio_station"]."""
+The Lucky Channel came in 12-13 (Jordan: "build it like canon"; it was left out 11-15). The tuned station: story_flags["radio_station"]."""
 import datetime
 import random
 
@@ -38,10 +40,11 @@ def channels(game):
     story = game.story_manager
     region = str(story.get_current_region()).upper()
     area = story.current_area_key
-    out = [("talk", "POKEMON TALK"), ("music", "POKEMON MUSIC"), ("buena", "BUENA'S PASSWORD"), ("variety", "VARIETY CHANNEL")]
+    out = [("talk", "POKEMON TALK"), ("music", "POKEMON MUSIC"), ("buena", "BUENA'S PASSWORD"), ("variety", "VARIETY CHANNEL"),
+           ("lucky", "LUCKY CHANNEL")]
     if story.story_flags.get("unlocked_national_dex"):
         out += [("hoenn", "HOENN SOUND"), ("sinnoh", "SINNOH SOUND")]
-    if region == "KANTO":
+    if region == "KANTO" and story.inventory.get("EXPN_CARD", 0) > 0:
         out.append(("flute", "POKE FLUTE"))
     if area == "RUINS_OF_ALPH":
         out.append(("unown", "?????"))
@@ -67,6 +70,9 @@ def tune(game, key):
                 "Buena: Come and tell me at the Radio Tower in Goldenrod. See you there!"]
     if key == "variety":
         return list(random.choice(VARIETY))
+    if key == "lucky":
+        from src.world import lottery
+        return lottery.radio_lines()
     if key in ("hoenn", "sinnoh"):
         return [f"{'Hoenn' if key == 'hoenn' else 'Sinnoh'} Sound: a melody from far away... Pokemon from {'Hoenn' if key == 'hoenn' else 'Sinnoh'} may answer its call nearby!"]
     if key == "flute":
@@ -105,6 +111,12 @@ def _talk(game):
     name = str((game.loader.fetch_specific(sp) or {}).get("name", "a Pokemon")).title()
     return ["Mary: It's Pokemon Talk with Professor Oak!", f"Prof. Oak: Today's Pokemon is {name}. You can find it on {where}!",
             "Mary: Thanks, Professor! See you next time!"]
+
+
+def flute_playing(story):
+    """The Poke Flute channel is on (Kanto, with the EXPN Card): it wakes a sleeping Snorlax as the flute does (HGSS)."""
+    return (story.story_flags.get("radio_station") == "flute" and has_radio(story)
+            and story.inventory.get("EXPN_CARD", 0) > 0)
 
 
 def encounter_effect(story):

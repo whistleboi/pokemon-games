@@ -25,7 +25,7 @@ rule = next((r for r in NT.rules(g) if r.get("flag") == FLAG), None)
 maps = (rule or {}).get("maps") or []
 check(rule is not None and len(maps) == 12, f"the Mochi night rule: {FLAG} over Kitakami's 12 outdoor maps ({len(maps)})")
 check(all(m in tm for m in maps), f"every listed map is a walkable map ({[m for m in maps if m not in tm]})")
-check(not any(m in maps for m in ("ONI_MOUNTAIN_CAVE", "CHILLING_WATERHEAD", "ONIS_MAW", "DREADED_DEN")), "no cave on the list")
+check(not any(m in maps for m in ("ONI_MOUNTAIN_CAVE", "ONI_MOUNTAIN_CAVE_MIDDLE", "ONI_MOUNTAIN_CAVE_TOP", "CHILLING_WATERHEAD", "ONIS_MAW", "DREADED_DEN")), "no cave on the list")
 for want in ("MOSSUI_TOWN", "KITAKAMI", "APPLE_HILLS", "MOSSFELL_CONFLUENCE", "KITAKAMI_HALL", "KITAKAMI_REVELERS_ROAD", "ONI_MOUNTAIN"):
     check(want in maps, f"  {want} listed")
 
@@ -39,6 +39,16 @@ check(NT.tint_for(g, "MOSSUI_TOWN", room="MOSSUI_COMMUNITY_CENTER") is None, "ne
 check(NT.tint_for(g, "MESAGOZA") is None and NT.tint_for(g, "PALLET_TOWN") is None, "maps not listed stay by day")
 check(NT.tint_for(g, "PALLET_TOWN", {"night_tint": {"flag": FLAG, "tint": [0.2, 0.2, 0.5]}}) == (0.2, 0.2, 0.5),
       "a map's own night_tint key (with its own colour)")
+# 12-14 rooms: a listed room takes the tint (Paldea's schoolyard), every other room stays as it is
+_rm = {"night_tint": {"flag": FLAG, "rooms": ["schoolyard"]}}
+check(NT.tint_for(g, "PALDEA_ACADEMY", _rm, room="schoolyard") == NT.NIGHT, "a room the rule lists: at night too")
+check(NT.tint_for(g, "PALDEA_ACADEMY", _rm, room="cafeteria") is None, "  - a room it doesn't list: unchanged")
+check(NT.tint_for(g, "PALDEA_ACADEMY", _rm) == NT.NIGHT, "  - and the map outdoors as before")
+NT._RULES["_rooms_t"] = [{"flag": FLAG, "maps": ["PALDEA_ACADEMY"], "rooms": ["schoolyard"]}]
+_ga = type("G", (), {"assets": type("A", (), {"assets_dir": "_rooms_t"})(), "story_manager": story})()
+check(NT.tint_for(_ga, "PALDEA_ACADEMY", {}, room="schoolyard") == NT.NIGHT and NT.tint_for(_ga, "PALDEA_ACADEMY", {}, room="dorm") is None,
+      "  - the same from the rules file")
+NT._RULES.pop("_rooms_t", None)
 story.story_flags.pop(FLAG, None)
 check(NT.tint_for(g, "PALLET_TOWN", {"night_tint": {"flag": FLAG}}) is None, "  - and only while its flag is set")
 cam = {"eye": (0, 0, 0)}
@@ -88,6 +98,7 @@ check(mean(g.screen, view) == d, "flat: flag cleared, the map as by day again")
 # --- live 3D ---
 g.live3d = True
 st = town("MOSSUI_TOWN")
+st._guide_spot = lambda *a, **k: None   # (the Journal marker bobs: not in a picture held against another; Paldea has one since 12-12)
 if not st._live():
     print("   (no live 3D here - moderngl / OpenGL 3.3 missing: the 3D checks skipped)")
 else:

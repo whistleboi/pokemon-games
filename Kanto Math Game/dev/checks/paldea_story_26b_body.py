@@ -16,7 +16,7 @@ OGRE = (("masamune", "MOSSFELL_CONFLUENCE", [(861, 75), (282, 75), (743, 76), (3
         ("hasebe", "FELLHORN_GORGE", [(186, 75), (272, 75), (834, 76), (902, 77)]),
         ("kunitsuna", "ONI_MOUNTAIN", [(703, 75), (76, 75), (478, 76), (473, 77)]),
         ("munechika", "ONI_MOUNTAIN", [(424, 75), (925, 75), (820, 76), (143, 77)]),
-        ("kotetsu", "ONI_MOUNTAIN", [(214, 75), (475, 75), (534, 76), (784, 77)]),
+        ("kotetsu", "ONI_MOUNTAIN_CAVE_MIDDLE", [(214, 75), (475, 75), (534, 76), (784, 77)]),
         ("kanemitsu", "KITAKAMI_PARADISE_BARRENS", [(38, 75), (275, 75), (609, 76), (549, 77)]))
 for n, area, team in OGRE:
     check(talk_event(area, "kitakami_ogre_" + n), f"{n.title()} of the Ogre Clan, in {area}")

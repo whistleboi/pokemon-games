@@ -9,6 +9,7 @@ from src.dungeon import core
 fails = 0
 g.dungeon_routes = True
 g.walk_towns = True
+story.day_night = False   # (12-14: maps as drawn, whatever the hour - its picture checks compare pixels; the light of the day is day_light's suite)
 
 
 def check(c, m):
@@ -471,7 +472,7 @@ for _q in range(120):
     frames(r)
 check(r.run.player != _p0 and r.run.player != (_p0[0] - _cur[_p0][0], _p0[1] - _cur[_p0][1]), f"Fuego Ironworks: stepping onto a spin tile sends you on past it ({_p0} to {r.run.player})")
 story.inventory.clear(); story.inventory.update(_inv0)
-_data_only = {"HALL_OF_ORIGIN", "SPEAR_PILLAR_RIFT", "DISTORTION_WORLD", "SEA_TEMPLE", "TURNBACK_CAVE", "SENDOFF_SPRING"}
+_data_only = {"HALL_OF_ORIGIN", "SPEAR_PILLAR_RIFT", "DISTORTION_WORLD", "TURNBACK_CAVE", "SENDOFF_SPRING"}
 _jump = [(k, o.get("target_area")) for k in _sin for o in _prog[k].get("route_menu", []) + _prog[k].get("travel_options", [])
          if o.get("target_area") and o["target_area"] not in {v for f in (_tm[k].get("floors") or [_tm[k]]) + list((_tm[k].get("rooms") or {}).values())
                                                               for v in (f.get("exits") or {}).values()}   # (a gatehouse's far door counts: the Frontier's gate, 11-22)
@@ -717,6 +718,8 @@ for _key in [k for k, v in _tm.items() if v.get("rooms") and _area.get(k, {}).ge
     _m = _tm[_key]
     _bad = []
     for _d, _name in _m["inside"].items():
+        if _m["rooms"].get(_name, {}).get("theme") == "cave":
+            continue   # (a cave mouth, walked by the route walker: the Regi ruins - sinnoh_gaps G4)
         _door = tuple(int(v) for v in _d.split(","))
         t = town(_key, _area[_key]["travel_options"][0]["target_area"] if _area[_key].get("travel_options") else _key)
         if not t._open((_door[0], _door[1] + 1)) or _door in getattr(t, "barred", {}):
