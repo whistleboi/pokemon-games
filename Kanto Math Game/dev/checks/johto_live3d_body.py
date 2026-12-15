@@ -19,6 +19,7 @@ def check(c, m):
 
 g.dungeon_routes = True; g.walk_towns = True; g.live3d_headless = True
 story.starting_region = "JOHTO"
+story.day_night = False   # (12-14: the scenes as drawn, whatever the hour - the light of the day is day_light's own suite)
 story.story_flags.update({"received_starter_johto": True})
 
 

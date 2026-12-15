@@ -6457,6 +6457,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         else:
             self._cam_tick()
             at = self._draw_world(screen, view, fonts)
+        if not self._dl_live():   # (12-14: the light of the hour on the flat route - src/world/day_light.py; the live view tints in 3D)
+            from src.world import night_tint
+            night_tint.overlay(screen, view, night_tint.of_state(self))
         if self._backdrop:  # (only the map: an OVERWORLD-style battle is drawn over it)
             return
         if getattr(self, "_under_catch", False):   # (the map in its frame: the catch screen is drawn over it)

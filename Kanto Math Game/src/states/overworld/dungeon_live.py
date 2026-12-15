@@ -144,7 +144,8 @@ class RouteLive:
         if rc:
             yaw += float(rc.get("yaw", 0.0))
         self._dl_yaw = yaw
-        return live3d.play_cam(px, py, pz, None if focus else sc, yaw, fog=(fl or {}).get("fog3d") or m.get("fog3d"), state=self, room=rc, zone=live3d.zone_cam((fl or {}).get("cam") or m.get("cam"), px, pz))   # (a map's fog; eased; the map's own camera angles - 12-06)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
+        from src.world import night_tint   # (12-14: the light of the hour, or a story night - cam["night"], live3d keeps lamps and windows lit)
+        return night_tint.dress(self, live3d.play_cam(px, py, pz, None if focus else sc, yaw, fog=(fl or {}).get("fog3d") or m.get("fog3d"), state=self, room=rc, zone=live3d.zone_cam((fl or {}).get("cam") or m.get("cam"), px, pz)))   # (a map's fog; eased; the map's own camera angles - 12-06)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
         # the scene's own game camera below, its rails, strips and zoom, kept for reference)
         zone = None if focus else self._cam_zone(fx, fy)
         if zone:   # (a moving strip from the game file: Route 4's, the view slides as you cross it)

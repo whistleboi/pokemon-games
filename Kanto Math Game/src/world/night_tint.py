@@ -79,9 +79,14 @@ def _here(rule, room):
 
 
 def of_state(state):
-    """tint_for a walk-town state (its area, map and room)."""
-    return tint_for(state.game, getattr(state, "area_key", None), getattr(state, "town_map", None),
-                    getattr(state, "room", None))
+    """tint_for a walked state (its area, map and room); with no story night, the light of the hour (12-14,
+    src/world/day_light.py: each region's own game's day / night)."""
+    t = tint_for(state.game, getattr(state, "area_key", None), getattr(state, "town_map", None),
+                 getattr(state, "room", None))
+    if t:
+        return t
+    from src.world import day_light
+    return day_light.of_state(state)
 
 
 def dress(state, cam):
@@ -92,10 +97,20 @@ def dress(state, cam):
     return cam
 
 
+_OVER = {}   # {size: the overlay surface} (one per frame size, refilled when the colour moves)
+
+
 def overlay(screen, rect, tint):
     """The flat map's night: rect multiplied by the tint."""
     if not tint:
         return
-    s = pygame.Surface(rect.size)
-    s.fill(tuple(max(0, min(255, int(round(k * 255)))) for k in tint))
+    col = tuple(max(0, min(255, int(round(k * 255)))) for k in tint)
+    s, was = _OVER.get(rect.size, (None, None))
+    if s is None:
+        if len(_OVER) > 4:
+            _OVER.clear()
+        s = pygame.Surface(rect.size)
+    if was != col:
+        s.fill(col)
+    _OVER[rect.size] = (s, col)
     screen.blit(s, rect.topleft, special_flags=pygame.BLEND_MULT)
