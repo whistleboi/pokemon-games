@@ -1,7 +1,7 @@
 # Hisui canon gaps (12-14, kanto_handoff/ROADMAP_HISUI.md "Canon gaps: batch plan"): Tip A - G1 (lost satchels, Vessa's
 # prizes, Adaman's Sticky Glob materials), G3 (Grit: EVs, drops, Zisu's exchange and tutor) and the morning / late-night
 # field music. Tip B part 1 - G2 (mass outbreaks, timed distortions). Tip C - G4 (crafting: recipes, materials, drops,
-# benches, Anvin, Tuli) and G6 (Braviary's glide).
+# benches, Anvin, Tuli) and G6 (Braviary's glide). Tip B part 2 - G7 (the Noble dodge and stun).
 # Glue after harness_head.py:  bash dev/checks/run.sh hisui_gaps
 import json
 import os
@@ -356,4 +356,77 @@ for _ in range(200):
     ds.anim = max(0, ds.anim - 1)
     HF.tick(ds)
 check(not flags.get(HR.GLIDING) and HR.current(story) != "braviary", "landed: on foot (or your ride) again")
+
+print("11) Noble battles: the dodge and the stun (Tip B part 2, G7)")
+import pygame as _pg
+from src.world import noble as NB, noble_dodge as ND
+_d = ND.Dodge(900, now=0)
+check(_d.way in ND.WAYS and _d.limit == ND.TIME[900] and _d.left(now=ND.WINDUP + _d.limit // 2) == 0.5 and _d.left(now=0) == 1.0, f"a dodge round: a way to press, {_d.limit} ms for Kleavor")
+_d.handle([_pg.event.Event(_pg.KEYDOWN, key=next(k for k, w in ND.KEYS.items() if w == _d.way))])
+check(_d.result is True, f"pressing that way ({_d.way}): dodged")
+_d2 = ND.Dodge(900, now=0); _d2.press(next(w for w in ND.WAYS if w != _d2.way), now=10)
+_d3 = ND.Dodge(900, now=0); _d3.tick(now=ND.WINDUP + _d3.limit + 1)
+check(_d2.result is False and _d3.result is False, "the wrong way, or too late: caught")
+_d4 = ND.Dodge(900, now=0)
+_dx, _dy = ND.WAYS[_d4.way]
+_d4.handle([_pg.event.Event(_pg.MOUSEBUTTONDOWN, button=1, pos=(400 + 80 * _dx, 300 + 80 * _dy))], centre=(400, 300))
+check(_d4.result is True, "a tap on that side of the arrow dodges too (phones)")
+check(all(os.path.isfile(f"assets/graphics/hisui_dodge/{n}.png") for n in ("pokeget_lock_arrow_frame", "pokeget_lock_arrow_middle",
+      "pokeget_lock_arrow_top", "pokeget_lock_curve", "pokeget_arrow_ng", "pokeget_center_battle_00")), "the arrow: PLA's own lock-on pieces")
+for _k in ("hi_irida_battled",):
+    flags[_k] = True
+flags.pop("hi_kleavor_calmed", None)
+_bx, _by = _tm["GRANDTREE_ARENA"]["boss_spot"]
+_art = _tm["GRANDTREE_ARENA"]["art"]
+_nx, _ny = next((_bx + dx, _by + dy) for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0)) if _art[_by + dy][_bx + dx] in '.",s')
+walked("GRANDTREE_ARENA", (_nx, _ny))
+_lead = story.player_team[0]
+_lead.current_hp = _lead.get_max_hp()
+g.current_state.step(_bx - _nx, _by - _ny)
+settle(3)
+_ow = g.current_state
+check(type(_ow).__name__ == "DodgeState" and type(_ow.back).__name__ == "DungeonState", f"walking up to Kleavor: a dodge round over its arena ({type(_ow).__name__})")
+_ow.draw(); _pg.image.save(_pg.display.get_surface(), f"{S}/g7_arena.png") if "S" in globals() else None
+_ow.dodge.result, _ow.dodge.ended = False, -10 ** 6
+_ow.update()
+cur = g.current_state
+cur = getattr(cur, "next_state", None) or cur
+check(type(cur).__name__ == "WildBattleState" and _lead.current_hp == _lead.get_max_hp() - _lead.get_max_hp() // NB.OPENING_CUT,
+      f"caught: the battle, your lead a quarter down ({_lead.current_hp}/{_lead.get_max_hp()})")
+nb = cur.noble
+story.inventory["FOREST_BALM"] = 10
+cur.setup_action_menu()
+check(callable(cur.opponent_pokemon.__dict__.get("on_faint")), "the Noble carries the stun (Systems 2's on_faint)")
+NB.throw(cur)
+_dd = cur.__dict__.get("_noble_dodge")
+check(_dd is not None and cur.phase != "BATTLE", "BALM: Kleavor lunges first - a dodge round")
+cur.handle_events([_pg.event.Event(_pg.KEYDOWN, key=next(k for k, w in ND.KEYS.items() if w == _dd.way))])
+_dd.ended -= 10 ** 4
+NB.draw(cur, g.screen)
+check(cur.__dict__.get("_noble_dodge") is None and cur.phase == "BATTLE", "dodged: then the balm's problem")
+cur.resolve_turn(True)
+cur.turn_actions.pop(0)()
+_hp = cur.player_hp
+cur.turn_actions.pop(0)()
+check(nb["gauge"] == 3 and cur.player_hp == _hp and "dodged" in " ".join(map(str, cur.dialogue_box.text_lines)),
+      "the balm hits; Kleavor's attack misses you")
+cur.turn_actions.clear()
+cur.opponent_hp = 0
+_msgs = []
+check(cur._phase_next(_msgs) and nb["stunned"] == NB.STUN_TURNS and cur.opponent_hp == cur.opp_max_hp and cur.opponent_pokemon.stunned,
+      f"knocked out: STUNNED, not calmed - back at full HP ({_msgs})")
+NB.throw(cur)
+check(cur.__dict__.get("_noble_dodge") is None and cur.phase == "BATTLE", "stunned: no dodge, straight to the throw")
+cur.resolve_turn(True)
+cur.turn_actions.pop(0)()
+check(nb["gauge"] == 0, f"a stunned Noble: a direct hit drains {NB.STUN_HIT} bars ({nb['gauge']})")
+nb["gauge"], nb["stunned"] = 3, 1
+cur._noble_calmed = False
+cur.turn_actions.clear()
+cur.opponent_hp = cur.opp_max_hp
+cur.opponent_attack()
+check(nb["stunned"] == 0 and not cur.opponent_pokemon.stunned, "its turn while stunned: it can't move, then shakes it off")
+story.inventory["FOREST_BALM"] = 0
+cur.opponent_hp = 0
+check(not cur._phase_next([]), "no balms left: knocked out, it faints (calmed) as before")
 print(f"##### {len(fails)} failures")

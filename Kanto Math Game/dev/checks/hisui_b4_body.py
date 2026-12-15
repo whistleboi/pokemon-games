@@ -125,7 +125,10 @@ _art = mv["art"]
 nx, ny = next((bx + dx, by + dy) for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0)) if _art[by + dy][bx + dx] in OPEN_T)
 t = walked("MOONVIEW_ARENA", (nx, ny))
 go(bx - nx, by - ny)
-cur = until(("WildBattleState",), 300)
+cur = until(("WildBattleState", "DodgeState"), 300)
+if type(cur).__name__ == "DodgeState":   # (canon gaps G7: the Noble's opening dodge, on the arena - dodged)
+    cur.dodge.press(cur.dodge.way); cur.dodge.ended -= 10 ** 4; cur.update()
+    cur = until(("WildBattleState",), 300)
 check(type(cur).__name__ == "WildBattleState" and bool(getattr(cur, "noble", None)) and cur.noble["balm"] == "MOUNTAIN_BALM",
       f"walking up to Electrode: a Noble battle with Mountain Balms ({type(cur).__name__})")
 flags.update({"hi_electrode_calmed": True})
