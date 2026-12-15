@@ -63,6 +63,7 @@ area_changes           systems  world
 battle_bg              systems  battle,look
 kitakami_games         systems  battle,world,quick   # (12-09: Ogerpon's one fight in four masks - battle.phases; Ogre Oustin' played, its fields and prizes)
 night_tint             systems  world,live3d,quick   # (12-10: a story night over outdoor maps - src/world/night_tint.py; Paldea's Mochi night in Kitakami)
+battle_on_faint        systems  battle,quick         # (12-14, Systems 2: a foe's on_faint(battle) keeps it standing - Hisui's Noble stun builds on it)
 cam_drag               systems  world,live3d,quick   # (12-10: middle mouse turns / tips the live 3D camera where it turns - third_cam.mouse; Hisui, Paldea, Galar)
 ds3d                   systems  world,live3d
 ds3d_b                 systems  world,live3d    # (12-14: ds3d's second half - every Unova place live in 3D, Unova's seasons)
