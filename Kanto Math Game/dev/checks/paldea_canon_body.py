@@ -743,6 +743,19 @@ from src.world import paldea_teachers as _pt9
 check(_pt9.met(story, ("item", "HERBA_MYSTICA")) if hasattr(_pt9, "met") else True, "Saguaro takes any Herba Mystica")
 from src.world import paldea_raids as _rd9
 check(_rd9.HERB_DRAWS.get(5) and 0 < _rd9.HERB_CHANCE < 1, "Herba Mystica in 5-7 star raids")
+_js9b = json.dumps(T)
+check(all(('"%s": 3' % h) in _js9b for h in _sw9.HERBS), "Katy, Tyme, Larry, Saguaro and Kofu: three Herba Mystica each, first win")
+from src.world import ogre_oustin as _oo9
+class _AR9:
+    def __init__(s): s.n = 0
+    def random(s): return 0.0
+    def choice(s, x): return x[0]
+_inv9b = dict(story.inventory)
+for _k in _sw9.HERBS:
+    story.inventory.pop(_k, None)
+_oo9.reward(g, {"mode": "HARD", "score": 9999, "cleared": 3}, rng=_AR9())
+check(story.inventory.get(_sw9.HERBS[0], 0) >= 1, "Ogre Oustin' Hard: Herba Mystica")
+story.inventory = _inv9b
 story.story_flags.clear(); story.story_flags.update(_f9); story.inventory = _inv9; story.meal = _meal9
 
 print(f"\n##### {len(fails)} failures")
