@@ -107,7 +107,7 @@ if isinstance(pk, PickListState):
 check(player_sheet(g) == "kx_calem_h1.png" and story.money == m0 - ko.HAIR_PRICE, f"blonde ({player_sheet(g)})")
 shot("02_blonde")
 ko.wear(g, "o4", "h1")
-check(player_sheet(g) in ("kx_calem_o4_h1.png", "kx_calem_o4.png"), f"an outfit and a colour: both if there's a sheet, else the outfit ({player_sheet(g)})")
+check(player_sheet(g) == "kx_calem_o4_h1.png", f"an outfit and a colour together ({player_sheet(g)})")
 
 print("5) Serena")
 g.player_character = "serena"
