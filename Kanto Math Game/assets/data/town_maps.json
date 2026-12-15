@@ -2479703,7 +2479703,7 @@
      "c............ccc..c",
      "cc...........ccc..c",
      "cc..N........ccc..c",
-     "cc................c",
+     "cc..............N.c",
      "c......c...c......c",
      "ccccccccvvvcccccccc",
      "ccccccccccccccccccc"
@@ -2479972,7 +2479972,38 @@
         "(Side Mission 118 complete.)"
        ]
       }
-     }
+     },
+     [
+      {
+       "text": "Dojo Attendee",
+       "action": "EVENT",
+       "_look": "sheet:kx_blackbelt.png",
+       "condition": [
+        "world:kalos_story:za_mode",
+        "za_mm37"
+       ],
+       "event": {
+        "world": "hyper_training",
+        "region": "KALOS",
+        "who": "Dojo Attendee"
+       }
+      },
+      {
+       "text": "Dojo Attendee",
+       "action": "EVENT",
+       "_look": "sheet:kx_blackbelt.png",
+       "condition": [
+        "world:kalos_story:za_mode",
+        "za_mm19",
+        "not:za_mm37"
+       ],
+       "event": {
+        "lines": [
+         "Dojo Attendee: Hyper Training is for those who've seen Lumiose through! Come back with a Lv. 100 Pokemon and a Bottle Cap."
+        ]
+       }
+      }
+     ]
     ],
     "scenes": [
      {
@@ -2528252,7 +2528283,7 @@
      "ccccc...ccccccc...ccccc",
      "c...c...ccccccc...c...c",
      "c...c...c.....c...c...c",
-     "c.......c.....c.......c",
+     "c...N...c.....c.......c",
      "c.......cc...cc.......c",
      "c.....................c",
      "cc..N................cc",
@@ -2528304,6 +2528335,34 @@
       },
       "_look": "sheet:kx_woman_1.png"
      },
+     [
+      {
+       "text": "Hyper Trainer",
+       "action": "EVENT",
+       "_look": "sheet:kx_veteran_m.png",
+       "condition": [
+        "beat_kalos_champion"
+       ],
+       "event": {
+        "world": "hyper_training",
+        "region": "KALOS",
+        "who": "Hyper Trainer"
+       }
+      },
+      {
+       "text": "Hyper Trainer",
+       "action": "EVENT",
+       "_look": "sheet:kx_veteran_m.png",
+       "condition": [
+        "not:beat_kalos_champion"
+       ],
+       "event": {
+        "lines": [
+         "Hyper Trainer: Hyper Training is for Champions! Take the title, then bring me a Lv. 100 Pokemon and a Bottle Cap."
+        ]
+       }
+      }
+     ],
      {
       "text": "Little girl",
       "action": "EVENT",

@@ -6762,6 +6762,20 @@ for _x, _n, _fac, _word in MAISON_MONUMENTS:
 _add_room(KILOUDE, 241, (36, 32), "maison", MAISON_LOBBY)
 KILOUDE["rooms"]["maison_hall"] = MAISON_HALL
 
+# Hyper Training (12-14 canon gap G13, Jordan's every-region rule: Bottle Caps only traded to a Hyper Training master -
+# src/world/hyper_training.py). X had none: a Hyper Trainer in the Maison lobby, after the League, Lv. 100. Legends: Z-A's
+# own is the Justice Dojo's Fist of Justice attendee (Bulbapedia, "Hyper Training"), once the story's done.
+_add_person(MAISON_LOBBY, *_near_open(MAISON_LOBBY, 4, 10), [
+    {"text": "Hyper Trainer", "action": "EVENT", "_look": "sheet:kx_veteran_m.png", "condition": ["beat_kalos_champion"],
+     "event": {"world": "hyper_training", "region": "KALOS", "who": "Hyper Trainer"}},
+    {"text": "Hyper Trainer", "action": "EVENT", "_look": "sheet:kx_veteran_m.png", "condition": ["not:beat_kalos_champion"],
+     "event": {"lines": ["Hyper Trainer: Hyper Training is for Champions! Take the title, then bring me a Lv. 100 Pokemon and a Bottle Cap."]}}])
+_add_person(DOJO, *_near_open(DOJO, 16, 11), [
+    {"text": "Dojo Attendee", "action": "EVENT", "_look": "sheet:kx_blackbelt.png", "condition": ["za_mm37"],
+     "event": {"world": "hyper_training", "region": "KALOS", "who": "Dojo Attendee"}},
+    {"text": "Dojo Attendee", "action": "EVENT", "_look": "sheet:kx_blackbelt.png", "condition": ["za_mm19", "not:za_mm37"],
+     "event": {"lines": ["Dojo Attendee: Hyper Training is for those who've seen Lumiose through! Come back with a Lv. 100 Pokemon and a Bottle Cap."]}}])
+
 
 # (11-30, the playthrough: Ambrette's Aquarium's back door comes out on Route 8's Cyllage half, by its own steps (45, 118), as
 #  in X - without a pairing you landed by the town's east steps, in the half to Connecting Cave)
