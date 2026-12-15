@@ -69,6 +69,8 @@ def _g9_totems(node):
         if isinstance(t, dict) and (t.get("ally") or t.get("ally2")) and "team" in node:
             node["battle_options"] = dict(node.get("battle_options") or {}, many=True)
             n += 1
+        if isinstance(t, dict) and "team" in node and str(node.get("name", "")).startswith("Totem "):
+            node["totem_size"] = [True]   # (Jordan 12-14: the Totem drawn Totem-sized, as Samson Oak's prizes are)
         for v in node.values():
             n += _g9_totems(v)
     elif isinstance(node, list):

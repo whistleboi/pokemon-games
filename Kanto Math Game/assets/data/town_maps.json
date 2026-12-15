@@ -2531780,7 +2531780,10 @@
          },
          "battle_options": {
           "many": true
-         }
+         },
+         "totem_size": [
+          true
+         ]
         }
        }
       },
@@ -2531842,7 +2531845,10 @@
          },
          "battle_options": {
           "many": true
-         }
+         },
+         "totem_size": [
+          true
+         ]
         }
        }
       }
@@ -2531887,7 +2531893,10 @@
          },
          "battle_options": {
           "many": true
-         }
+         },
+         "totem_size": [
+          true
+         ]
         }
        }
       },
@@ -2531930,7 +2531939,10 @@
          },
          "battle_options": {
           "many": true
-         }
+         },
+         "totem_size": [
+          true
+         ]
         }
        }
       },
@@ -2537363,7 +2537375,10 @@
          },
          "battle_options": {
           "many": true
-         }
+         },
+         "totem_size": [
+          true
+         ]
         }
        }
       },
@@ -2537510,7 +2537525,10 @@
          },
          "battle_options": {
           "many": true
-         }
+         },
+         "totem_size": [
+          true
+         ]
         }
        }
       }
@@ -2540436,7 +2540454,10 @@
           },
           "battle_options": {
            "many": true
-          }
+          },
+          "totem_size": [
+           true
+          ]
          }
         },
         {
@@ -2540506,7 +2540527,10 @@
          },
          "battle_options": {
           "many": true
-         }
+         },
+         "totem_size": [
+          true
+         ]
         }
        }
       },
@@ -2549675,7 +2549699,10 @@
        },
        "battle_options": {
         "many": true
-       }
+       },
+       "totem_size": [
+        true
+       ]
       }
      }
     },
@@ -2549973,7 +2550000,10 @@
         },
         "battle_options": {
          "many": true
-        }
+        },
+        "totem_size": [
+         true
+        ]
        }
       },
       {
@@ -2554686,7 +2554716,10 @@
            },
            "battle_options": {
             "many": true
-           }
+           },
+           "totem_size": [
+            true
+           ]
           }
          },
          {
@@ -2554758,7 +2554791,10 @@
          },
          "battle_options": {
           "many": true
-         }
+         },
+         "totem_size": [
+          true
+         ]
         }
        }
       },
@@ -2566836,7 +2566872,10 @@
          },
          "battle_options": {
           "many": true
-         }
+         },
+         "totem_size": [
+          true
+         ]
         }
        }
       },
@@ -2566931,7 +2566970,10 @@
          },
          "battle_options": {
           "many": true
-         }
+         },
+         "totem_size": [
+          true
+         ]
         }
        }
       }
@@ -2577839,7 +2577881,10 @@
          },
          "battle_options": {
           "many": true
-         }
+         },
+         "totem_size": [
+          true
+         ]
         }
        }
       },
@@ -2583172,7 +2583217,10 @@
          },
          "battle_options": {
           "many": true
-         }
+         },
+         "totem_size": [
+          true
+         ]
         }
        }
       },
@@ -2583239,7 +2583287,10 @@
          },
          "battle_options": {
           "many": true
-         }
+         },
+         "totem_size": [
+          true
+         ]
         }
        }
       },

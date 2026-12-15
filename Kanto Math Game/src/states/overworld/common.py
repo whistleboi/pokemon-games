@@ -364,6 +364,9 @@ def _story_team(game, area_key, t_info):
     for p, al in zip(team, t_info.get("alpha") or []):   # (opt-in: a team's alphas - Ingo's, Hisui 12-02)
         if al:
             p.make_alpha()
+    for p, big in zip(team, t_info.get("totem_size") or []):   # (opt-in: drawn Totem-sized, bigger - Alola's trial Totems,
+        if big:                                                #  12-14; Pokemon.make_totem)
+            p.make_totem()
     tera = (t_info.get("tera_choice") or {}).get(str(_region_starter_id(game))) or t_info.get("tera") or []   # (by your
     for p, tt in zip(team, tera):   # starter, like team_choice: Nemona's own starter Terastallizes; Paldea 12-08)   # (a story trainer's own Terastal: Nemona's Pawmi at Mesagoza's
         if tt:                                           #  south gate, Electric; Paldea 12-07 - battle_gimmicks.foe_tera_on_entry)
