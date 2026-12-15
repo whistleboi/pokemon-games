@@ -541,6 +541,11 @@ class Scenes:
             else:
                 stops = spec["you"]
             st["you"], st["you_t"], st["phase"] = self.straight(me, stops), 0, "you"
+            st["glide_n"] = 0
+            if spec.get("glide") and hasattr(h, "npc_glide"):   # (carried smoothly, at a height of its own, in the live 3D
+                n = h.npc_glide(me, stops, spec["glide"])    #  view: src/world/scene_glide.py - Kalos's rides, 12-14)
+                if n:
+                    st["you"], st["glide_n"] = [], n
             if spec.get("emote"):
                 self.you_emote = 40
             return False
@@ -549,6 +554,12 @@ class Scenes:
                 self.you_emote -= 1
                 return False
             st["you_t"] += 1
+            if st.get("glide_n"):   # (gliding: on till it's done, then set down at the end)
+                h.npc_glide_at(st["you_t"])
+                if st["you_t"] < st["glide_n"]:
+                    return False
+                h.npc_glide_end()
+                st["glide_n"], st["you_t"] = 0, STEP + 2
             if st["you"] and st["you_t"] >= STEP + 2:
                 st["you_t"] = 0
                 h.npc_follow(st["you"].pop(0))
