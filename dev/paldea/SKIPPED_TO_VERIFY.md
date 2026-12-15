@@ -1089,3 +1089,15 @@ Still to verify:
   - No battles: the teachers don't battle in these stories in Scarlet (the gap note's "one battle" isn't canon); they battle in the Ace Tournament.
   - The teachers' get-together at the end isn't built.
 - Shared files: items.py (the Slowpoke Cup's text); kanto_handoff paldea_import.py (the four rooms). Checks: paldea_story_2 now counts 11 rooms.
+
+## Gaps G8 (12-15, paldea-2): picnics and Eggs
+- Picnic (src/world/paldea_picnic.py): a PICNIC button on 66 field maps (a_w / a_r / Kitakami a_su zones), not in towns, Team Star bases or the League. Scarlet's own table (pi_tabel01 + cloth), two chairs and basket (kanto_handoff paldea_rom_tools/picnic_props.py) stand two tiles ahead of you on the 3D map, with your team's walking sprites around them. The team is healed as it comes out. Menu: PLAY (ball game: friendship +1, affection +2, once per picnic), WASH (one Pokemon: friendship +1, affection +3, once each), BASKET, PACK UP.
+  - No tent: its model isn't under any name found in the file.
+  - The props are drawn at 1 m per tile, about twice true size, to match our people (1.5 tiles = 3 m tall).
+  - Your team stands still; they don't wander or play in 3D.
+  - The ball game and the wash are lines, not minigames.
+  - No sandwiches yet: G9.
+- Eggs: two Pokemon in your team that could breed (breeding.py's rules, Ditto too) leave Eggs in the basket. One roll every 30 s while you picnic, 50% chance (75% with the Oval Charm), 10 at most. Taking them fills your team, then the PC. Scarlet's real rate depends on Egg Power and isn't matched.
+  - Eggs left in the basket when you pack up are lost.
+- Eggs hatch as you walk in Paldea: 40 steps count as one of breeding.py's trips (30 trips to hatch, Flame Body doubles), on top of the trips between areas. This is our rate, not Scarlet's step counts.
+- Shared engine edits: walk_town.py (the PICNIC button, the props and team sprites, the walking-hatch hook); no other region is affected (the button needs a map marked "picnic"; hatching by steps is Paldea only).
