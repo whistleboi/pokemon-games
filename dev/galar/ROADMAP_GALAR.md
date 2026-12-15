@@ -488,6 +488,11 @@ Battle Stadium, Rotom Rally's board, the Boutique and the Hairdresser (shop rule
 - [ ] G14. Battle forms (two batches): a raid-style 2-v-1 / 4-v-1 form on the Max Lair's partner engine - Motostoke's
       wild-plus-trainer battles (galar.py's Motostoke mission), the post-game stadium battles as 4-player Max Raids, the
       Eternamax raid with Zacian and Zamazenta beside you.
+      Batch 1 DONE 12-15 (src/states/battle_rival_wild.py on S10's S.O.S. battle; check galar_g14): Kabu's mission - each
+      wild battle 2-on-1 with the patch's Gym Trainer competing (Bulbapedia's Darren / Chaka / Elle teams; their first
+      Pokemon only - ours); only the wild one can be caught, no Exp. for the trainer's, no point if their Pokemon knocks
+      the wild one out, you can run. Ours: the trainer's Pokemon stands on the wild one's side (in Shield it may hit
+      either). Batch 2 left: the stadium 4-player Max Raids, the Eternamax raid with Zacian and Zamazenta.
 - [ ] G15. Camp and curry (two batches): a Camp button on walked Galar maps outside towns, the play scene, curry from
       berries and ingredients (151 curries, the Curry Dex), Exp. / friendship / healing, visitors' camps; replaces the
       menu-era src/states/camp.py for Galar.

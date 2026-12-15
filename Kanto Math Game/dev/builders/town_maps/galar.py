@@ -1560,7 +1560,7 @@ _add(_mg, 5, 5, _say("Boy", "Fire types melt Grass and Steel and Bug and Ice! Br
 # The mission field (12-09, "Gym puzzles next"): Shield's stadium, in from its south tunnel. Five points from the wild
 # Pokemon in the three patches of tall grass - caught 2, beaten 1 (src/world/galar_gyms.py; Bulbapedia, Motostoke Stadium):
 # one visible in each patch, back after every battle; the patch's Gym Trainer beside it (Shield's spots). In Shield each
-# Gym Trainer joins the wild battle as your rival and is never battled directly - left out here (no 2-on-1 battles).
+# Gym Trainer joins the wild battle as your rival and is never battled directly (G14: the 2-on-1 battle, below).
 _mr["gym"] = _room("MOTOSTOKE_GYM_MISSION", _MGYM)
 _mm = _mr["gym"]
 _mm["art"][45][21] = "v"   # (the south tunnel the Challengers come in by)
@@ -1575,9 +1575,12 @@ for _x, _y, _nm, _f, _says in (
                                           "Gym Trainer Elle: Run from a battle and you get nothing - keep that fire burning!"])):
     _add(_mm, _x, _y, _say(_nm, *_says, _look="sheet:kx_ace_%s.png" % ("m" if "Darren" in _nm else "f")))
     _mm["moves"]["%d,%d" % (_x, _y)] = {"m": "face", "d": _f}
-for _x, _y, _pid, _lv in ((17, 27, 37, 24), (23, 18, 607, 25), (30, 26, 850, 25)):   # (Vulpix, Litwick, Sizzlipede: Shield's patches)
+for _x, _y, _pid, _lv, _rv in (   # (Vulpix, Litwick, Sizzlipede: Shield's patches; G14 12-15 - each patch's Gym Trainer
+        (17, 27, 37, 24, ["Gym Trainer Darren", [[837, 24], [58, 24]]]),   # competes in its battles, 2-on-1, Bulbapedia's teams)
+        (23, 18, 607, 25, ["Gym Trainer Chaka", [[850, 24], [757, 24]]]),
+        (30, 26, 850, 25, ["Gym Trainer Elle", [[757, 24]]])):
     _add(_mm, _x, _y, {"text": "Wild Pokemon", "action": "EVENT", "no_tag": True, "_look": "mon:%d" % _pid,
-                       "event": {"lines": [], "world": "galar_gyms", "mo_wild": [_pid, _lv]}})
+                       "event": {"lines": [], "world": "galar_gyms", "mo_wild": [_pid, _lv], "mo_rival": _rv}})
 _add(_mm, 24, 21, {"text": "Scoreboard", "action": "EVENT", "no_tag": True, "draw": "none",
                    "event": {"lines": [], "world": "galar_gyms", "mo_board": True}})
 _add(_mm, 22, 22, _say("Referee", "Referee: Five points to clear the mission! Beat a wild Pokemon in the grass for one point,"
