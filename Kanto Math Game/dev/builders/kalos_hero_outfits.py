@@ -3,7 +3,7 @@ as recolours of their walking sheets (tobalcr's kxz_xy_calem / kxz_xy_serena, th
 kx_serena: src/core/sprite_paths.SWAP). Faces stay as drawn; outfits change only the clothes and hat, hair colours only
 the hair. Each colour group is shaded off its own middle colour, so the sheet's light and shade carry over.
 
-    python -I dev/builders/kalos_hero_outfits.py   -> characters/kalos/kxz_xy_<who>_o1..o5.png and _h1..h4.png
+    python -I dev/builders/kalos_hero_outfits.py   -> characters/kalos/kxz_xy_<who>_o1..o5.png, _h1..h4.png and _o<n>_h<m>.png
 """
 import os
 from PIL import Image
@@ -58,18 +58,19 @@ def shade(c, mid, target):
 
 
 def recolour(im, groups, targets, keep=None):
-    """keep(px, x, y): pixels left as they are (Calem's goggles share his hair's greys)."""
-    table = {}
+    """keep(px, x, y): hair-coloured pixels left as they are (Calem's goggles and shoes share his hair's greys); px is
+    the base sheet's, so it still sees the cap when the cap is recoloured too."""
+    table, hair = {}, set(groups["hair"][1])
     for g, t in targets.items():
         mid, cols = groups[g]
         for c in cols:
             table[c] = shade(c, mid, t)
     out = im.copy()
-    px = out.load()
+    src, px = im.load(), out.load()
     for y in range(out.height):
         for x in range(out.width):
-            p = px[x, y]
-            if p[3] and p[:3] in table and not (keep and keep(px, x, y)):
+            p = src[x, y]
+            if p[3] and p[:3] in table and not (keep and p[:3] in hair and keep(src, x, y)):
                 px[x, y] = table[p[:3]] + (p[3],)
     return out
 
@@ -102,7 +103,9 @@ def main():
         for i, h in enumerate(HAIRS[who], 1):
             keep = on_hat(groups["hat"][1]) if who == "calem" else None
             recolour(base, groups, {"hair": h}, keep).save(os.path.join(DIR, "kxz_xy_%s_h%d.png" % (who, i)))
-        print(who, "5 outfits, 4 hair colours")
+            for j, t in enumerate(OUTFITS[who], 1):   # (every outfit with every hair colour: Kalos 12-15)
+                recolour(base, groups, dict(t, hair=h), keep).save(os.path.join(DIR, "kxz_xy_%s_o%d_h%d.png" % (who, j, i)))
+        print(who, "5 outfits, 4 hair colours, 20 outfit + hair")
 
 
 if __name__ == "__main__":

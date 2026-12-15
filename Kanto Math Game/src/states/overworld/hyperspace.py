@@ -14,7 +14,7 @@ import pygame
 
 from src.config import FPS
 from src.states.overworld.dungeon import DungeonState
-from src.world import donuts
+from src.world import donuts, kalos_mega_dimension as zmd
 
 HUB = "HYPERSPACE_LUMIOSE"
 THEME_KEYS = ("wild_pool_percentages", "trainer_pool", "level", "battle_type")   # (what a theme puts into a district)
@@ -51,6 +51,8 @@ class HyperspaceState(DungeonState):
             for k in THEME_KEYS:
                 if k in theme:
                     area[k] = theme[k]
+            if zmd.za_game(story):   # (a Lumiose City game's Mega Dimension, G12: Z-A's Hyperspace levels on our scale)
+                area["level"] = zmd.RIFT_LEVEL.get(int((theme.get("hyperspace") or {}).get("stars", 0)), area.get("level"))
         super().__init__(game, restore_data=restore_data, classic=classic)
         self._hs_ready = True
         self.hs = dict(theme.get("hyperspace") or {})
@@ -165,6 +167,9 @@ class HyperspaceState(DungeonState):
         if berry:
             story.add_item(berry, 2)
             lines.append(f"You found 2 {berry.replace('_', ' ')} too! Star berries make stronger donuts.")
+        got = zmd.add_core(story, self.hs.get("stars", 0))   # (Z-A's Survey Points, G12)
+        if got:
+            lines.append("Survey Points +{:,} ({:,} in all)!".format(got, zmd.points(story)))
         story.story_flags.pop(donuts.RUN, None)
         self.say(lines, then=lambda: self._leave(HUB))
 
@@ -296,7 +301,9 @@ class HyperspaceState(DungeonState):
             return
         fonts = self.game.assets.fonts
         secs = max(0, self.clock // FPS)
-        text = f"TIME {secs // 60}:{secs % 60:02d}   CORE {self._core_hint()}"
+        text = f"TIME {secs // 60}:{secs % 60:02d}" + ("   CORE " + self._core_hint() if self.hs_run.get("core") else "")
+        if self.game.story_manager.story_flags.get(zmd.ON):   # (Z-A's survey, G12)
+            text += "   SURVEY {:,}".format(zmd.points(self.game.story_manager))
         t = fonts["label"].render(text, True, (255, 255, 255))
         pill = t.get_rect(topleft=(24, self._minimap_rect().bottom + 14)).inflate(26, 10)  # (under the mini-map)
         hurry = secs <= 30 and (pygame.time.get_ticks() // 300) % 2
