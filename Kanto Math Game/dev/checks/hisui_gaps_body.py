@@ -1,7 +1,7 @@
 # Hisui canon gaps (12-14, kanto_handoff/ROADMAP_HISUI.md "Canon gaps: batch plan"): Tip A - G1 (lost satchels, Vessa's
 # prizes, Adaman's Sticky Glob materials), G3 (Grit: EVs, drops, Zisu's exchange and tutor) and the morning / late-night
 # field music. Tip B part 1 - G2 (mass outbreaks, timed distortions). Tip C - G4 (crafting: recipes, materials, drops,
-# benches, Anvin, Tuli) and G6 (Braviary's glide). Tip B part 2 - G7 (the Noble dodge and stun). Tip D - G5 (ancient balls, sneaking up). Tip E - G8 (battle styles, mastery). Tip F - G9 (Tenacity chained, Reverie wishes). Tip G - G10a (spawners). Tip H - G10b (temperaments, blacking out). Tip I - G11 (research tasks).
+# benches, Anvin, Tuli) and G6 (Braviary's glide). Tip B part 2 - G7 (the Noble dodge and stun). Tip D - G5 (ancient balls, sneaking up). Tip E - G8 (battle styles, mastery). Tip F - G9 (Tenacity chained, Reverie wishes). Tip G - G10a (spawners). Tip H - G10b (temperaments, blacking out). Tip I - G11 (research tasks). Tip J - G11b (field actions).
 # Glue after harness_head.py:  bash dev/checks/run.sh hisui_gaps
 import json
 import os
@@ -876,4 +876,70 @@ try:
 except Exception as _e:
     _ok = repr(_e)
 check(_ok is True, f"the list, the entry and the task page draw ({_ok})")
+print("18) Field actions: throwing food, stun items, Scatter Bangs; sleeping ones; leaping out; research shiny odds (G11b)")
+from src.world import hisui_field_acts as FA
+story.current_area_key = "HORSESHOE_PLAINS"
+ds = walked("HORSESHOE_PLAINS", (51, 67))
+f = ds.run.floor
+px, py = ds.run.player
+f.movers[:] = [m for m in f.movers if m.kind != "wild"]
+def _wild(sid, at):
+    m = _Mv("wild", at[0], at[1], _HO.make_mon(g, sid, 10, random.Random(5), 0))
+    f.movers.append(m)
+    return m
+def _cnt(sid, kind):
+    return sum(HR.count(story, sid, i) for i, t in enumerate(HR.tasks(sid)) if t[0] == kind)
+for _k in ("ORAN_BERRY", "BALL_OF_MUD", "SCATTER_BANG"):
+    story.inventory[_k] = 2
+_cl = _wild(35, (px + 2, py))
+ds.mode, ds.encounter = "MAP", None
+_a = ds._act_here()
+check(_a is not None and _a[0] == "THROW", f"a wild Clefairy close by, a Berry in the bag: the THROW button ({_a and _a[0]})")
+_f0 = _cnt(35, "give_food")
+FA.throw(ds, _cl, "ORAN_BERRY", "food", now=1000.0)
+_cl.x += 1
+FA.tick(ds, now=1001.0)
+check(_cnt(35, "give_food") == _f0 + 1 and story.inventory.get("ORAN_BERRY") == 1 and (_cl.x, _cl.y) == (px + 2, py)
+      and not _cl.alert, "food thrown: it stays put eating, unaware - given food counts, one Berry used")
+FA.tick(ds, now=1000.0 + FA.FOOD_S + 1)
+check(not getattr(_cl, "_hi_pin", None), "its meal over: it moves again")
+_ma = _wild(66, (px + 1, py + 1))
+HTM.dress(_ma)
+_s0 = _cnt(66, "stun_with_items")
+FA.throw(ds, _ma, "BALL_OF_MUD", "stun")
+check(_cnt(66, "stun_with_items") == _s0 + 1 and FA.pinned(_ma) and not _ma.alert, "a Ball of Mud: Machop stunned (counted)")
+_ab = _wild(63, (px - 2, py))
+_c0 = _cnt(63, "scare_with_scatter_bang")
+FA.throw(ds, _ab, "SCATTER_BANG", "scare")
+check(_ab not in f.movers and _cnt(63, "scare_with_scatter_bang") == _c0 + 1, "a Scatter Bang: Abra runs off (counted)")
+_pt = _GC.part
+_GC.part = lambda t=None: "night"
+_vx = _wild(37, (px + 3, py))
+HTM.dress(_vx)
+_vx._hi_temper = "skittish"
+class _R0(random.Random):
+    def random(self): return 0.0
+check(FA.maybe_sleep(_vx, _R0()) and FA.asleep(_vx), "night: a Vulpix asleep where it spawned")
+_al = _wild(37, (px + 4, py)); _al.payload.make_alpha()
+check(not FA.maybe_sleep(_al, _R0()), "an alpha never sleeps")
+f.movers.remove(_al)
+HTM.tick(ds, now=500.0); HTM.tick(ds, now=500.0 + HTM.FLEE_S * 3)
+check(_vx in f.movers, "asleep, a skittish one doesn't run")
+_GC.part = _pt
+_z0 = _cnt(37, "catch_sleeping")
+ds.encounter, ds.mode = _vx, "CHOICE"
+HR.tick(ds)
+_vx.payload.caught_ball = "POKE_BALL"
+ds.encounter, ds.mode = None, "MAP"
+HR.tick(ds)
+check(_cnt(37, "catch_sleeping") == _z0 + 1, "caught while it slept: counted")
+_n0 = len(f.movers)
+_lp = FA.picked(ds, (px, py), "WOOD", _R0())
+check(_lp is not None and _lp in f.movers and HR.species(_lp.payload) in FA._pool("tree") and _lp.alert,
+      f"Wood picked from a tree: a {getattr(_lp and _lp.payload, 'display_name', None)} leaps out, having seen you")
+_lo = FA.picked(ds, (px, py), "IRON_CHUNK", _R0())
+check(_lo is not None and HR.species(_lo.payload) in FA._pool("ore") and _cnt(HR.species(_lo.payload), "leap_from_ore") >= 1,
+      "an ore deposit's Iron Chunk: one leaps out of the ore (counted)")
+check(FA.picked(ds, (px, py), "MEDICINAL_LEEK", _R0()) is None, "a plant: nothing leaps out")
+check(FA.shiny_rolls(g, 399) == 3 and FA.shiny_rolls(g, 41) in (1, 2), "shiny odds: Bidoof's research Perfect - three rolls")
 print(f"##### {len(fails)} failures")

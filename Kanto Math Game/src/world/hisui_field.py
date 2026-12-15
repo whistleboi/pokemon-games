@@ -33,6 +33,8 @@ def tick(ds):
         hisui_spawns.tick(ds)   # (the game's own spawners, their groups, times and weathers: G10a)
         from src.world import hisui_grit
         hisui_grit.watch(ds)   # (who has noticed you: the sneak throws, G5)
+        from src.world import hisui_field_acts
+        hisui_field_acts.tick(ds)   # (the ones eating, stunned, lured or asleep stay put, noticing nothing: G11b)
         from src.world import hisui_research
         hisui_research.tick(ds)   # (research tasks: a met Pokemon's catch, evolutions - G11)
         from src.world import hisui_temper

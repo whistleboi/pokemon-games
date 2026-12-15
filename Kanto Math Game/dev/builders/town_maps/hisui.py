@@ -3155,12 +3155,12 @@ _add6(SKY, "TEMPLE_OF_SINNOH_SKY", SKY_LAND[0] + 2, SKY_LAND[1], _go("Way down",
 
 # ============================================================================== Ursaluna's dig spots (every walked area, 12-02)
 # The game's own buried things: each area's "search_items" (kanto_handoff/hisui_rom_tools/content/areas/<area>.json) -
-# a spot and up to five around it, where Ursaluna's nose finds something (loot table "common_01", not in our dumps: our
-# own pick below, the kinds PLA's Ursaluna turns up). They go in each map's "hidden" {"x,y": item}: only dug up while you
+# a spot and up to five around it, where Ursaluna's nose finds something: each spot names its area's loot set (Field_03:
+# common_01-04, common_01_snow), stored "DIG:<set>" and rolled at dig time from the game's own table (G1b, 12-15:
+# dev/builders/hisui_dig.py -> assets/data/hisui_dig.json; src/world/hisui_rides.dig_roll). They go in each map's
+# "hidden" {"x,y": "DIG:<set>"}: only dug up while you
 # ride Ursaluna (src/world/hisui_rides.py; dungeon._hidden_item), its panel pointing the way. The Old Verse spots
 # (search_item_poem*) wait for the Old Verses (request 16, batch 9).
-_DIG_LOOT = ("STARDUST", "STARDUST", "TINY_MUSHROOM", "TINY_MUSHROOM", "BIG_MUSHROOM", "REVIVE", "STAR_PIECE",
-             "BALM_MUSHROOM", "RARE_BONE", "NUGGET", "COMET_SHARD")
 
 
 def _content_dir():
@@ -3207,7 +3207,7 @@ def _dig_spots():
                     spot = "%d,%d" % (best[1], best[2])
                     hidden = m.setdefault("hidden", {})
                     if spot not in hidden:
-                        hidden[spot] = _DIG_LOOT[sum(map(ord, ident + spot)) % len(_DIG_LOOT)]
+                        hidden[spot] = "DIG:" + (str(t.get("Field_03") or "") or "common_01")
                         n += 1
     return n
 

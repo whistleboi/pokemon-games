@@ -16,8 +16,8 @@ What counts (story_flags["hi_research"]["n"][species][task]):
   type of the move that last hit it;
 - an evolution (the "evolved" Feat count rising: whichever party slots changed species - both species count);
 - at a report: the request tasks (hi_rq<n>_done) and Arceus's part (Arceus caught).
-Sleeping, food, stun items, Scatter Bangs, Pokeshi Dolls and leaping out of trees / ore / snow / leaves / tussocks need
-the field actions the walked maps don't have yet (G11b): those tasks show, at 0 - every species still reaches level 10.
+- the field actions (src/world/hisui_field_acts.py, G11b): food, stun items, Scatter Bangs and Pokeshi Dolls thrown;
+  one caught asleep; one seen leaping out of a tree or an ore deposit.
 
 Points are credited when you report to Professor Laventon (Galaxy Hall 1F: {"world": "hisui_research", "report": true}).
 Ranks: the story's beats give stars 1-6 as they always have (hisui_story "rank"); past the sixth, Cyllene promotes you
@@ -39,8 +39,6 @@ LARGE, SMALL = 195, 59                # (size over / at most: the size classes' 
 NOT_FOR_CHARM = {489, 490, 491, 492, 493}   # (the mythicals: Phione, Manaphy, Darkrai, Shaymin; Arceus counts apart)
 ARCEUS = 493
 TIMES = {"morning": "morning", "day": "midday", "evening": "evening", "night": "night", "late_night": "night"}
-FIELD_ONLY = ("catch_sleeping", "give_food", "stun_with_items", "scare_with_scatter_bang", "lure_with_pokeshi",
-              "leap_from_trees", "leap_from_leaves", "leap_from_snow", "leap_from_ore", "leap_from_tussocks")
 _WEIGHT_RNG = random.Random()
 
 _DATA = None
@@ -187,6 +185,8 @@ def caught(story, mon, info=None):
     note(story, sid, "catch_at_time", TIMES.get(part, part))
     if info.get("flying"):
         note(story, sid, "catch_in_air")
+    if info.get("asleep"):
+        note(story, sid, "catch_sleeping")
     if not info.get("noticed", True):
         note(story, sid, "catch_unseen")
     forms = _store(story)["forms"].setdefault(str(sid), [])
@@ -200,8 +200,10 @@ def _snapshot(ds, mover):
     from src.world import game_clock, hisui_grit
     mon = getattr(mover, "payload", None)
     hooks = hisui_grit.throw_hooks(ds, mover)
-    return {"alpha": bool(getattr(mon, "alpha", False)), "noticed": bool(hooks.get("noticed")),
-            "flying": bool(hooks.get("flying")), "part": game_clock.part()}
+    from src.world import hisui_field_acts
+    sleeping = hisui_field_acts.asleep(mover)
+    return {"alpha": bool(getattr(mon, "alpha", False)), "noticed": bool(hooks.get("noticed")) and not sleeping,
+            "flying": bool(hooks.get("flying")), "part": game_clock.part(), "asleep": sleeping}
 
 
 def watch(ds, mover):

@@ -2228,6 +2228,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         _ugx = __import__("src.world.underground", fromlist=["act"]).act(self)   # (the Underground: BURY / DIG UP a sphere, G7 part 3)
         if _ugx:
             return _ugx
+        _hth = __import__("src.world.hisui_field_acts", fromlist=["act"]).act(self)   # (Hisui: THROW food, a stun item, a
+        if _hth:                                                                      #  Scatter Bang at a wild one - G11b)
+            return _hth
         from src.world import honey_trees as _honey   # (Sinnoh's 21 Honey Trees, 12-13)
         _ht = _honey.ahead(self)
         if _ht:
@@ -3542,14 +3545,16 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if _dig and not hisui_rides.digs(story):   # (Hisui's buried things: only Ursaluna's nose finds them, 12-02)
             return False
         daily_hidden.mark(story, flag)
+        item, _n = hisui_rides.dig_roll(item)   # (Hisui: the game's own dig loot, rolled now - G1b)
         if item == "POKE_BALLS":  # (Poke Balls are the one ball count)
             story.balls_left = getattr(story, "balls_left", 0) + 1
         else:
-            story.add_item(item)
+            story.add_item(item, _n)
         if self.game.assets.heal_sfx:
             self.game.assets.heal_sfx.play()
         self.walk_goal = None
-        self.say([f"Ursaluna digs at the ground... You found a {forms.item_label(item).upper()}!" if _dig else
+        self.say([f"Ursaluna digs at the ground... You found {_n} x {forms.item_label(item).upper()}!" if _dig and _n > 1 else
+                  f"Ursaluna digs at the ground... You found a {forms.item_label(item).upper()}!" if _dig else
                   f"Something was hidden here... You found a {forms.item_label(item).upper()}!"])
         return True
 

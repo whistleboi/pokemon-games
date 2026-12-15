@@ -104,7 +104,7 @@ class HisuiResearchState(GameState):
                 screen.blit(kind, (122, y + (ROW_H - 10 - kind.get_height()) // 2))
             if done and self.check is not None:
                 screen.blit(self.check, (W - 150, y + (ROW_H - 10 - self.check.get_height()) // 2))
-            colour = DIM if t[0] in R.FIELD_ONLY else INK
+            colour = INK
             screen.blit(small.render(text, True, colour), (166, y + 11))
             if t[0] in ("species_quest", "part_of_arceus"):
                 shown = "Done" if c else ("Method unknown" if t[0] == "species_quest" else "-")

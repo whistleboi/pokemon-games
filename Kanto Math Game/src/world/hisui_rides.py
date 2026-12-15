@@ -73,6 +73,33 @@ def digs(story):
     return current(story) == "ursaluna"
 
 
+_DIG = None
+
+
+def dig_roll(item, rng=None):
+    """A dig spot's find: "DIG:<set>" rolls the game's own loot table (search_item_set.bin -> assets/data/hisui_dig.json,
+    G1b: rate out of 100, how many) - (ITEM, count); anything else is itself, one."""
+    global _DIG
+    if not str(item).startswith("DIG:"):
+        return item, 1
+    if _DIG is None:
+        try:
+            import json
+            import os
+            with open(os.path.join(os.path.dirname(__file__), "..", "..", "assets", "data", "hisui_dig.json"), encoding="utf-8") as f:
+                _DIG = json.load(f)
+        except (OSError, ValueError):
+            _DIG = {}
+    rows = _DIG.get(item[4:]) or [["STAR_PIECE", 1, 1]]
+    import random
+    r = (rng or random).random() * sum(int(x[1]) for x in rows)
+    for k, rate, n in rows:
+        r -= int(rate)
+        if r < 0:
+            return k, int(n)
+    return rows[-1][0], int(rows[-1][2])
+
+
 # ---- Braviary's glide (canon gaps G6, 12-14)
 GLIDE_FLAG = "hi_ride_braviary"
 GLIDING = "hi_gliding"      # (set while you're in the air)

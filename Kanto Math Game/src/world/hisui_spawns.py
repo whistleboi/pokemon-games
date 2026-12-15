@@ -138,6 +138,8 @@ def _put(ds, i, sp, rng, tod, wx, away):
         m._hi_sky = True
     from src.world import hisui_temper
     hisui_temper.dress(m)   # (the game's own temperament: skittish, aggressive, calm - G10b)
+    from src.world import hisui_field_acts
+    hisui_field_acts.maybe_sleep(m, rng)   # (at night, some asleep where they are: G11b)
     ds.run.floor.movers.append(m)
     return m
 

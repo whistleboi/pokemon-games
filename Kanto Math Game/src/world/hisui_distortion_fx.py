@@ -178,6 +178,8 @@ def draw(ds, screen, at):
         if str(ds.game.story_manager.get_current_region() or "").upper() == "HISUI":
             from src.world import hisui_temper
             hisui_temper.draw(ds, screen, at)   # (your HP while it's down: G10b)
+            from src.world import hisui_field_acts
+            hisui_field_acts.draw(ds, screen, at)   # (the sleeping ones' "z z": G11b)
     except Exception:
         pass
 
