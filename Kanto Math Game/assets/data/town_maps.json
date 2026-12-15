@@ -2433230,6 +2433230,31 @@
         ]
        }
       ]
+     },
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        255,
+        255
+       ]
+      },
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm03",
+       "not:za_got_tm_rock_smash"
+      ],
+      "flag": "za_got_tm_rock_smash",
+      "cast": [],
+      "call": [
+       "Mable: And take this TM - Rock Smash. Boulders are everywhere in this city these days."
+      ],
+      "event": {
+       "gift_item": {
+        "TM294": 1
+       }
+      }
      }
     ]
    },
@@ -2434904,6 +2434929,33 @@
        ]
       }
      }
+    ],
+    "scenes": [
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        255,
+        255
+       ]
+      },
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm24",
+       "not:za_got_tm_gunk_shot"
+      ],
+      "flag": "za_got_tm_gunk_shot",
+      "cast": [],
+      "call": [
+       "Corbeau: And something for the road. TM Gunk Shot - use it in good health."
+      ],
+      "event": {
+       "gift_item": {
+        "TM102": 1
+       }
+      }
+     }
     ]
    }
   },
@@ -2436552,13 +2436604,13 @@
      "ccccccc.....ccccccc",
      "ccccccc.....ccccccc",
      "c.ccccc...N.cc.c.cc",
-     "c..c..N.....cc...cc",
-     "cN..........ccN.Ncc",
+     "c..c..N.N...cc...cc",
+     "cN..N.......ccN.Ncc",
      "c...........cc...cc",
      "c...ccccc...c.....c",
      "c....c..c...ccc...c",
      "c...ccc.c........cc",
-     "c...N...c.......ccc",
+     "c...N.N.c.......ccc",
      "cc......c........cc",
      "ccccccccccccccccccc"
     ],
@@ -2436602,6 +2436654,29 @@
       "_look": "sheet:kx_waitress.png"
      },
      {
+      "text": "Gastly ",
+      "action": "EVENT",
+      "color": "RED",
+      "_look": "mon:92",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm20_philippe",
+       "not:za_flat_1"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "lines": [
+        "(The Gastly cackles and lunges!)"
+       ],
+       "legend": {
+        "id": 92,
+        "name": "Gastly",
+        "level": 44,
+        "victory_flag": "za_flat_1"
+       }
+      }
+     },
+     {
       "text": "Woman",
       "action": "EVENT",
       "event": {
@@ -2436611,6 +2436686,29 @@
        ]
       },
       "_look": "sheet:kx_woman.png"
+     },
+     {
+      "text": "Gengar",
+      "action": "EVENT",
+      "color": "RED",
+      "_look": "mon:94",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm20_philippe",
+       "not:za_flat_0"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "lines": [
+        "(The Gengar cackles and lunges!)"
+       ],
+       "legend": {
+        "id": 94,
+        "name": "Gengar",
+        "level": 46,
+        "victory_flag": "za_flat_0"
+       }
+      }
      },
      {
       "text": "Rising Star",
@@ -2436643,6 +2436741,67 @@
        ]
       },
       "_look": "mon:661"
+     },
+     {
+      "text": "Gastly  ",
+      "action": "EVENT",
+      "color": "RED",
+      "_look": "mon:92",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm20_philippe",
+       "not:za_flat_2"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "lines": [
+        "(The Gastly cackles and lunges!)"
+       ],
+       "legend": {
+        "id": 92,
+        "name": "Gastly",
+        "level": 44,
+        "victory_flag": "za_flat_2"
+       }
+      }
+     }
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm20_philippe",
+       "not:za_flat_seen"
+      ],
+      "flag": "za_flat_seen",
+      "cast": [],
+      "call": [
+       "(The flat Philippe sent you to. Something giggles in the dark... squatters: a Gengar and two Gastly!)",
+       "(Battle them out of here - or catch them.)"
+      ]
+     },
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        255,
+        255
+       ]
+      },
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_flat_0",
+       "za_flat_1",
+       "za_flat_2",
+       "not:za_flat_job"
+      ],
+      "flag": "za_flat_job",
+      "cast": [],
+      "call": [
+       "(The flat's quiet at last. One job done for the Rust Syndicate.)"
+      ]
      }
     ]
    },
@@ -2436864,6 +2437023,33 @@
        "done": [
         "Canari: The Clawitzer Fountain - Gwynn's hiding under it. The way down's in Vernal Avenue."
        ]
+      }
+     }
+    ],
+    "scenes": [
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        255,
+        255
+       ]
+      },
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm14",
+       "not:za_got_tm_volt_switch"
+      ],
+      "flag": "za_got_tm_volt_switch",
+      "cast": [],
+      "call": [
+       "(Canari tosses you a TM: Volt Switch. \"For the stream's MVP!\")"
+      ],
+      "event": {
+       "gift_item": {
+        "TM048": 1
+       }
       }
      }
     ]
@@ -2468727,6 +2468913,92 @@
       },
       "_look": "sheet:kx_man_2.png"
      }
+    ],
+    "scenes": [
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        255,
+        255
+       ]
+      },
+      "condition": [
+       "beat_kalos_champion",
+       "xy_tmv_pass",
+       "world:kalos_story:starter:650",
+       "not:xy_bird_met",
+       "not:world:kalos_story:za_mode"
+      ],
+      "flag": "xy_bird_met",
+      "shake": 400,
+      "cast": [],
+      "call": [
+       "(A great cry rings out over the station - and a shadow sweeps past the glass roof!)",
+       "(It's Articuno! The legendary bird circles once... then it wheels away over Lumiose.)"
+      ],
+      "event": {
+       "world": "roamers",
+       "flee": 144
+      }
+     },
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        255,
+        255
+       ]
+      },
+      "condition": [
+       "beat_kalos_champion",
+       "xy_tmv_pass",
+       "world:kalos_story:starter:653",
+       "not:xy_bird_met",
+       "not:world:kalos_story:za_mode"
+      ],
+      "flag": "xy_bird_met",
+      "shake": 400,
+      "cast": [],
+      "call": [
+       "(A great cry rings out over the station - and a shadow sweeps past the glass roof!)",
+       "(It's Zapdos! The legendary bird circles once... then it wheels away over Lumiose.)"
+      ],
+      "event": {
+       "world": "roamers",
+       "flee": 145
+      }
+     },
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        255,
+        255
+       ]
+      },
+      "condition": [
+       "beat_kalos_champion",
+       "xy_tmv_pass",
+       "world:kalos_story:starter:656",
+       "not:xy_bird_met",
+       "not:world:kalos_story:za_mode"
+      ],
+      "flag": "xy_bird_met",
+      "shake": 400,
+      "cast": [],
+      "call": [
+       "(A great cry rings out over the station - and a shadow sweeps past the glass roof!)",
+       "(It's Moltres! The legendary bird circles once... then it wheels away over Lumiose.)"
+      ],
+      "event": {
+       "world": "roamers",
+       "flee": 146
+      }
+     }
     ]
    },
    "institute": {
@@ -2471248,6 +2471520,33 @@
        "done": [
         "Ivor: The Wild Zones should set Pokemon free!"
        ]
+      }
+     }
+    ],
+    "scenes": [
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        255,
+        255
+       ]
+      },
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm19",
+       "not:za_got_tm_bulk_up"
+      ],
+      "flag": "za_got_tm_bulk_up",
+      "cast": [],
+      "call": [
+       "Ivor: A Fist of Justice owes its debts. Take this - TM Bulk Up."
+      ],
+      "event": {
+       "gift_item": {
+        "TM064": 1
+       }
       }
      }
     ]
@@ -2479841,25 +2480140,25 @@
      "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccc.N...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccc..N..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccc........N..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccc..N..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccc..........N..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccc..N..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccc..N..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2479937,6 +2480236,109 @@
     },
     "people": [
      {
+      "text": "TM at the far end",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not za_sewer_tm",
+      "event": {
+       "lines": [
+        "You found TM Taunt!"
+       ],
+       "gift_item": {
+        "TM087": 1
+       },
+       "flag": "za_sewer_tm"
+      },
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm20_philippe"
+      ]
+     },
+     {
+      "text": "Mega Crystal   ",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:obj_mega_crystal.png",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm20_philippe",
+       "not:za_sewer_crystal_3"
+      ],
+      "event": {
+       "lines": [
+        "(You smash the Mega Crystal! It bursts into glittering Mega Shards - the stone shop pays for those.)"
+       ],
+       "gift_item": {
+        "money": 500
+       },
+       "flag": "za_sewer_crystal_3"
+      }
+     },
+     {
+      "text": "Mega Crystal  ",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:obj_mega_crystal.png",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm20_philippe",
+       "not:za_sewer_crystal_2"
+      ],
+      "event": {
+       "lines": [
+        "(You smash the Mega Crystal! It bursts into glittering Mega Shards - the stone shop pays for those.)"
+       ],
+       "gift_item": {
+        "money": 500
+       },
+       "flag": "za_sewer_crystal_2"
+      }
+     },
+     {
+      "text": "Klefki",
+      "action": "EVENT",
+      "color": "RED",
+      "_look": "mon:707",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm19_canari",
+       "not:za_mm19",
+       "not:za_klefki"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "lines": [
+        "(Jingle-jangle! A wild Klefki is fiddling with the gate's lock.)"
+       ],
+       "legend": {
+        "id": 707,
+        "name": "Klefki",
+        "level": 43,
+        "victory_flag": "za_klefki"
+       }
+      }
+     },
+     {
+      "text": "Mega Crystal ",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:obj_mega_crystal.png",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm20_philippe",
+       "not:za_sewer_crystal_1"
+      ],
+      "event": {
+       "lines": [
+        "(You smash the Mega Crystal! It bursts into glittering Mega Shards - the stone shop pays for those.)"
+       ],
+       "gift_item": {
+        "money": 500
+       },
+       "flag": "za_sewer_crystal_1"
+      }
+     },
+     {
       "text": "Gwynn",
       "action": "EVENT",
       "_look": "sheet:kxz_gwynn.png",
@@ -2479979,6 +2480381,76 @@
         "Gwynn: Ivor's waiting at the dojo. Go on."
        ]
       }
+     },
+     {
+      "text": "Mega Crystal",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:obj_mega_crystal.png",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm20_philippe",
+       "not:za_sewer_crystal_0"
+      ],
+      "event": {
+       "lines": [
+        "(You smash the Mega Crystal! It bursts into glittering Mega Shards - the stone shop pays for those.)"
+       ],
+       "gift_item": {
+        "money": 500
+       },
+       "flag": "za_sewer_crystal_0"
+      }
+     }
+    ],
+    "scenes": [
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        255,
+        255
+       ]
+      },
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm19_canari",
+       "not:za_mm19_ultra"
+      ],
+      "flag": "za_mm19_ultra",
+      "cast": [],
+      "call": [
+       "(Emma catches you up at the sewer door.) Emma: A Klefki's been jangling down here all week. Take these - it's slippery!"
+      ],
+      "event": {
+       "gift_item": {
+        "ULTRA_BALL": 10
+       }
+      }
+     },
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        255,
+        255
+       ]
+      },
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_sewer_crystal_0",
+       "za_sewer_crystal_1",
+       "za_sewer_crystal_2",
+       "za_sewer_crystal_3",
+       "not:za_sewer_job"
+      ],
+      "flag": "za_sewer_job",
+      "cast": [],
+      "call": [
+       "(Not a crystal left down here. Another job done for the Rust Syndicate.)"
+      ]
      }
     ]
    }
@@ -2480605,9 +2481077,15 @@
        "dialogue": {
         "player_won": [
          "Taunie: ...You win. But you're needed for Zygarde - so I'll be the one to climb. Watch the tower for me."
+        ],
+        "player_lost": [
+         "Taunie: I win! ...And you're needed down here for Zygarde anyway. I'll climb. Watch the tower for me."
         ]
        },
-       "mega": 500
+       "mega": 500,
+       "battle_options": {
+        "loss_ok": true
+       }
       },
       "done": [
        "..."
@@ -2480656,9 +2481134,15 @@
        "dialogue": {
         "player_won": [
          "Taunie: ...You win. But you're needed for Zygarde - so I'll be the one to climb. Watch the tower for me."
+        ],
+        "player_lost": [
+         "Taunie: I win! ...And you're needed down here for Zygarde anyway. I'll climb. Watch the tower for me."
         ]
        },
-       "mega": 160
+       "mega": 160,
+       "battle_options": {
+        "loss_ok": true
+       }
       },
       "done": [
        "..."
@@ -2480707,9 +2481191,15 @@
        "dialogue": {
         "player_won": [
          "Taunie: ...You win. But you're needed for Zygarde - so I'll be the one to climb. Watch the tower for me."
+        ],
+        "player_lost": [
+         "Taunie: I win! ...And you're needed down here for Zygarde anyway. I'll climb. Watch the tower for me."
         ]
        },
-       "mega": 154
+       "mega": 154,
+       "battle_options": {
+        "loss_ok": true
+       }
       },
       "done": [
        "..."
@@ -2480758,9 +2481248,15 @@
        "dialogue": {
         "player_won": [
          "Urbain: ...You win. But you're needed for Zygarde - so I'll be the one to climb. Watch the tower for me."
+        ],
+        "player_lost": [
+         "Urbain: I win! ...And you're needed down here for Zygarde anyway. I'll climb. Watch the tower for me."
         ]
        },
-       "mega": 500
+       "mega": 500,
+       "battle_options": {
+        "loss_ok": true
+       }
       },
       "done": [
        "..."
@@ -2480809,9 +2481305,15 @@
        "dialogue": {
         "player_won": [
          "Urbain: ...You win. But you're needed for Zygarde - so I'll be the one to climb. Watch the tower for me."
+        ],
+        "player_lost": [
+         "Urbain: I win! ...And you're needed down here for Zygarde anyway. I'll climb. Watch the tower for me."
         ]
        },
-       "mega": 160
+       "mega": 160,
+       "battle_options": {
+        "loss_ok": true
+       }
       },
       "done": [
        "..."
@@ -2480860,9 +2481362,15 @@
        "dialogue": {
         "player_won": [
          "Urbain: ...You win. But you're needed for Zygarde - so I'll be the one to climb. Watch the tower for me."
+        ],
+        "player_lost": [
+         "Urbain: I win! ...And you're needed down here for Zygarde anyway. I'll climb. Watch the tower for me."
         ]
        },
-       "mega": 154
+       "mega": 154,
+       "battle_options": {
+        "loss_ok": true
+       }
       },
       "done": [
        "..."
@@ -2482405,7 +2482913,7 @@
       "text": "Zygarde",
       "action": "EVENT",
       "color": "RED",
-      "_look": "mon:6002",
+      "_look": "mon:6001",
       "condition": [
        "world:kalos_story:za_mode",
        "za_mm42_rise",
@@ -2482419,14 +2482927,58 @@
       "event": {
        "world": "kalos_story",
        "lines": [
-        "(Zygarde in its Complete Forme turns to face you.)"
+        "(Zygarde, small again - its 10% Forme - turns to face you. Cells glitter all over the roof.)"
        ],
        "legend": {
         "id": 718,
         "name": "Zygarde",
         "level": 84,
         "victory_flag": "za_zygarde",
-        "form": "complete"
+        "form": "ten_percent",
+        "base_stats": {
+         "HP": 54,
+         "ATTACK": 100,
+         "DEFENSE": 71,
+         "SPECIAL-ATTACK": 61,
+         "SPECIAL-DEFENSE": 85,
+         "SPEED": 115
+        },
+        "hp_forms": [
+         {
+          "below": 0.67,
+          "id": 718,
+          "stats": {
+           "HP": 108,
+           "ATTACK": 100,
+           "DEFENSE": 121,
+           "SPECIAL-ATTACK": 81,
+           "SPECIAL-DEFENSE": 95,
+           "SPEED": 95
+          },
+          "name": "Zygarde",
+          "lines": [
+           "(Cells stream in from across the roof!)",
+           "Zygarde transformed into its 50% Forme!"
+          ]
+         },
+         {
+          "below": 0.34,
+          "id": 6002,
+          "stats": {
+           "HP": 216,
+           "ATTACK": 100,
+           "DEFENSE": 121,
+           "SPECIAL-ATTACK": 91,
+           "SPECIAL-DEFENSE": 95,
+           "SPEED": 85
+          },
+          "name": "Zygarde",
+          "lines": [
+           "(Every Cell in Lumiose answers its call!)",
+           "Zygarde transformed into its Complete Forme!"
+          ]
+         }
+        ]
        }
       }
      }
@@ -2482467,7 +2483019,7 @@
       "cast": [],
       "call": [
        "(Zygarde waits at the top of Prism Tower as a small 10% Forme.)",
-       "(It draws in its Cells - 50% Forme - and then all of them: its Complete Forme.)"
+       "(Cells glow all over the roof, waiting for its call. The harder you push it, the more it will draw in.)"
       ]
      },
      {
@@ -2519258,6 +2519810,7 @@
      "_look": "mon:144",
      "condition": [
       "beat_kalos_champion",
+      "xy_kanto_bird_den",
       "world:kalos_story:starter:650",
       {
        "any": [
@@ -2519280,6 +2519833,7 @@
      "_look": "mon:145",
      "condition": [
       "beat_kalos_champion",
+      "xy_kanto_bird_den",
       "world:kalos_story:starter:653",
       {
        "any": [
@@ -2519302,6 +2519856,7 @@
      "_look": "mon:146",
      "condition": [
       "beat_kalos_champion",
+      "xy_kanto_bird_den",
       "world:kalos_story:starter:656",
       {
        "any": [

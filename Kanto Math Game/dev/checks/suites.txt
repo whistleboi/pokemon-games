@@ -306,6 +306,7 @@ kalos_portraits        kalos    look
 canon_species_kalos    kalos    dex
 kalos_g1               kalos    story   # (12-14 canon gaps Tip A: the Poke Radar, the charms)
 kalos_g2               kalos    story   # (12-14 canon gaps Tip A: Reflection Cave's pocket, the E4 entrances, the Holo Caster)
+kalos_g3               kalos    story   # (12-14 canon gaps Tip A: the roaming Kanto bird, Z-A's leftovers, Zygarde's forms, MM36 loss-ok)
 
 
 

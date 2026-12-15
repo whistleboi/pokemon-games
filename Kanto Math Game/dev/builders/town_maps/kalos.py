@@ -4836,6 +4836,16 @@ _STATION["people"] = [dict(_gift("Professor Sycamore", [
     ["Sycamore: Kiloude City awaits! Have a wonderful trip!"], condition=[CHAMPION]), _look="sheet:kx_sycamore.png")
     if isinstance(o, dict) and o.get("text") == "Professor Sycamore" else o for o in _STATION["people"]]
 _K_LAND = [5, 42]   # (Kiloude's street below its station's door)
+# (12-14 gap G3, as X: the Kanto bird of your starter's line meets you on your way out with the TMV Pass - and flees, to
+#  roam Kalos: roamers "flee")
+for _st, _pid, _name in ((650, 144, "Articuno"), (653, 145, "Zapdos"), (656, 146, "Moltres")):
+    _STATION.setdefault("scenes", []).append({
+        "trigger": {"zone": [0, 0, 255, 255]}, "condition": [CHAMPION, "xy_tmv_pass", "world:kalos_story:starter:%d" % _st,
+                                                            "not:xy_bird_met"],
+        "flag": "xy_bird_met", "shake": 400, "cast": [],
+        "call": ["(A great cry rings out over the station - and a shadow sweeps past the glass roof!)",
+                 "(It's %s! The legendary bird circles once... then it wheels away over Lumiose.)" % _name],
+        "event": {"world": "roamers", "flee": _pid}})
 _add_person(_STATION, 9, 16, {"text": "TMV pass scanner", "action": "EVENT", "condition": ["world:kalos_story:item:TMV_PASS"],
                               "_look": "sheet:kx_clerk.png",
                               "event": {"world": "kalos_story", "cab": [["Kiloude City (TMV)", "KILOUDE_CITY"] + _K_LAND], "free": True}})
@@ -4965,13 +4975,15 @@ _TC1.setdefault("barred", []).append({"tiles": [[56, 5]], "until": {"flag_condit
 
 # ------------------------------------------------------------------------------------------- the Sea Spirit's Den
 # Zone 351, in the middle of Azure Bay (X's warp at 60, 59). X: the bird of your starter's line roams Kalos after you
-# meet Sycamore at Lumiose Station, then settles here; here it waits in the den once you're Champion (the roaming: not
-# built). Chespin's line -> Articuno, Fennekin's -> Zapdos, Froakie's -> Moltres. X keeps no field model for them (it
-# loads the battle model): drawn as their sprites.
+# meet Sycamore at Lumiose Station, then settles here. 12-14 gap G3, as X: as you leave the station with the TMV Pass it
+# swoops in and flees, then roams Kalos's routes (src/world/roamers.py); after 11 meetings it settles here
+# (xy_kanto_bird_den) and waits to battle. Chespin's line -> Articuno, Fennekin's -> Zapdos, Froakie's -> Moltres. X
+# keeps no field model for them (it loads the battle model): drawn as their sprites.
 BIRDS = [(650, 144, "Articuno"), (653, 145, "Zapdos"), (656, 146, "Moltres")]
 SEA_SPIRITS_DEN = route(
     351, {0: [{"text": name, "action": "BOSS", "color": "RED", "_look": "mon:%d" % pid,
-               "condition": [CHAMPION, "world:kalos_story:starter:%d" % st, {"any": ["not:xy_kanto_bird", "legend_back:xy_kanto_bird"]}],
+               "condition": [CHAMPION, "xy_kanto_bird_den", "world:kalos_story:starter:%d" % st,
+                             {"any": ["not:xy_kanto_bird", "legend_back:xy_kanto_bird"]}],
                "boss": {"id": pid, "name": name, "level": 70, "victory_flag": "xy_kanto_bird"}} for st, pid, name in BIRDS]},
     {}, exits={"v": ("AZURE_BAY", [(10, 13)])})
 _open(AZURE_BAY, [(60, 59)], "n")
@@ -5757,6 +5769,55 @@ def _gift_scene(m, flag, key, lines, ev):
                                        "cast": [], "call": list(lines), "event": dict(ev)})
 
 
+# ------------------------------------------------ Z-A's leftover mission pieces (12-14 canon gap G3, Jordan's pick)
+# Klefki's catch in the sewers (MM19), the Rust Syndicate's first two jobs (MM20: the Gengar flat, the sewer crystals with
+# TM Taunt at the far end), and the missions' TMs: Rock Smash (Mable, MM03), Volt Switch (Canari, MM14), Bulk Up (Ivor,
+# MM19), Gunk Shot (Corbeau, MM24). The Wild Zones' TMs come with the Wild Zones (gap G10). Our TM numbers, by move.
+_gift_scene(LUMIOSE_SOUTH["rooms"]["lab_3f"], "za_mm03", "za_got_tm_rock_smash",
+            ["Mable: And take this TM - Rock Smash. Boulders are everywhere in this city these days."], {"gift_item": {"TM294": 1}})
+_gift_scene(RACINE, "za_mm14", "za_got_tm_volt_switch", ["(Canari tosses you a TM: Volt Switch. \"For the stream's MVP!\")"],
+            {"gift_item": {"TM048": 1}})
+_gift_scene(DOJO, "za_mm19", "za_got_tm_bulk_up", ["Ivor: A Fist of Justice owes its debts. Take this - TM Bulk Up."],
+            {"gift_item": {"TM064": 1}})
+_gift_scene(RUST, "za_mm24", "za_got_tm_gunk_shot", ["Corbeau: And something for the road. TM Gunk Shot - use it in good health."],
+            {"gift_item": {"TM102": 1}})
+# MM19: past the sewers' locked gate a wild Klefki jingles its keys - Emma throws you 10 Ultra Balls to catch it (in Z-A
+# it's the only Klefki of the story, there just this mission). Battle or catch: once.
+_gift_scene(SEWERS, "za_mm19_canari", "za_mm19_ultra",
+            ["(Emma catches you up at the sewer door.) Emma: A Klefki's been jangling down here all week. Take these - it's slippery!"],
+            {"gift_item": {"ULTRA_BALL": 10}})
+_add_person(SEWERS, 12, 15, {"text": "Klefki", "action": "EVENT", "color": "RED", "_look": "mon:707",
+                             "condition": ["za_mm19_canari", "not:za_mm19", "not:za_klefki"],
+                             "event": {"world": "kalos_story", "lines": ["(Jingle-jangle! A wild Klefki is fiddling with the gate's lock.)"],
+                                       "legend": {"id": 707, "name": "Klefki", "level": ZL(43), "victory_flag": "za_klefki"}}})
+# MM20, job 1: squatters in a flat by Cafe Soleil - a Gengar and two Gastly. Battle them out or catch them.
+_FLAT = LUMIOSE_SOUTH_W["rooms"]["office_south_2f"]
+_FLAT.setdefault("scenes", []).append({"trigger": "enter", "condition": ["za_mm20_philippe", "not:za_flat_seen"], "flag": "za_flat_seen", "cast": [],
+                                       "call": ["(The flat Philippe sent you to. Something giggles in the dark... squatters: a Gengar and two Gastly!)",
+                                                "(Battle them out of here - or catch them.)"]})
+for _i, (_pid, _nm, _lv, _xy) in enumerate([(94, "Gengar", 46, (4, 6)), (92, "Gastly", 44, (8, 5)), (92, "Gastly", 44, (6, 11))]):
+    _add_person(_FLAT, *_near_open(_FLAT, *_xy), {
+        "text": _nm + " " * _i, "action": "EVENT", "color": "RED", "_look": "mon:%d" % _pid,
+        "condition": ["za_mm20_philippe", "not:za_flat_%d" % _i],
+        "event": {"world": "kalos_story", "lines": ["(The %s cackles and lunges!)" % _nm],
+                  "legend": {"id": _pid, "name": _nm, "level": ZL(_lv), "victory_flag": "za_flat_%d" % _i}}})
+_FLAT["scenes"].append({"trigger": {"zone": [0, 0, 255, 255]}, "condition": ["za_flat_0", "za_flat_1", "za_flat_2", "not:za_flat_job"],
+                        "flag": "za_flat_job", "cast": [], "call": ["(The flat's quiet at last. One job done for the Rust Syndicate.)"]})
+# MM20, job 2: smash every Mega Crystal in the sewers (the shards sell, at the stone shop), TM Taunt at the far end.
+for _i, _xy in enumerate([(12, 22), (20, 19), (12, 10), (6, 5)]):
+    _add_person(SEWERS, *_near_open(SEWERS, *_xy), {
+        "text": "Mega Crystal" + " " * _i, "action": "EVENT", "no_tag": True, "_look": "sheet:obj_mega_crystal.png",
+        "condition": ["za_mm20_philippe", "not:za_sewer_crystal_%d" % _i],
+        "event": {"lines": ["(You smash the Mega Crystal! It bursts into glittering Mega Shards - the stone shop pays for those.)"],
+                  "gift_item": {"money": 500}, "flag": "za_sewer_crystal_%d" % _i}})
+_add_person(SEWERS, *_near_open(SEWERS, 5, 4), dict(_ball("TM at the far end", "TM087", "za_sewer_tm", name="TM Taunt"),
+                                                   condition=["za_mm20_philippe"]))
+SEWERS.setdefault("scenes", []).append({"trigger": {"zone": [0, 0, 255, 255]},
+                                        "condition": ["za_sewer_crystal_%d" % i for i in range(4)] + ["not:za_sewer_job"],
+                                        "flag": "za_sewer_job", "cast": [],
+                                        "call": ["(Not a crystal left down here. Another job done for the Rust Syndicate.)"]})
+
+
 # ------------------------------------------------------------------------- Main Mission 30: Reaching Rank B (MM30)
 # Jacinthe's crew tournament in Hotel Richissime's second floor (the ballroom floor): a fixed bracket, then Zygarde.
 _RICH = LUMIOSE_NORTH_E["rooms"]["hotel_2f"]
@@ -5918,6 +5979,9 @@ def _mz_final(name, sheet):
         b = _za_battle(name, "PKMN_TRAINER", "b2_ace_trainer_f.png" if name == "Taunie" else "b2_ace_trainer_m.png",
                        [678, 706, 713, 310, ZA_FINAL[beat], ZA_FINAL[beats]], [62, 62, 62, 63, 63, 64], mega=ZA_FINAL[beats],
                        won="%s: ...You win. But you're needed for Zygarde - so I'll be the one to climb. Watch the tower for me." % name)
+        # (12-14 gap G3, as Z-A: this one may be lost - the story goes on either way)
+        b["battle_options"] = {"loss_ok": True}
+        b["dialogue"]["player_lost"] = ["%s: I win! ...And you're needed down here for Zygarde anyway. I'll climb. Watch the tower for me." % name]
         out.append(dict(_za_fight(name, sheet, ["%s: Only one of us can take Floette up the tower. Let's settle it the Team MZ way." % name],
                                   "za_mm36_partner", b, ["za_mm36a"]),
                         condition=["world:kalos_story:za_starter:%d" % s, "za_mm36a", "not:za_mm36_partner"]))
@@ -6109,9 +6173,21 @@ _add_person(HOTEL_Z, *_near_open(HOTEL_Z, 20, 6), _za_fight(
 _ROOF = CENTRICO["rooms"]["roof"]
 _ROOF.setdefault("scenes", []).append({"trigger": "enter", "condition": ["za_mm42_l", "not:za_mm42_rise"], "flag": "za_mm42_rise", "cast": [],
                                        "call": ["(Zygarde waits at the top of Prism Tower as a small 10% Forme.)",
-                                                "(It draws in its Cells - 50% Forme - and then all of them: its Complete Forme.)"]})
-_add_person(_ROOF, *_near_open(_ROOF, 40, 30), _za_legend(718, "Zygarde", 84, "zygarde", ["za_mm42_rise"], ["(Zygarde in its Complete Forme turns to face you.)"],
-                                                   form="complete"))
+                                                "(Cells glow all over the roof, waiting for its call. The harder you push it, the more it will draw in.)"]})
+# (12-14 gap G3, Jordan: as Z-A, one battle that starts at the 10% Forme and grows as it's worn down - 50% Forme at
+#  two thirds of its HP, Complete at a third (battle option "hp_forms", src/states/battle_hp_forms.py; canon stats).)
+ZYGARDE_10 = {"HP": 54, "ATTACK": 100, "DEFENSE": 71, "SPECIAL-ATTACK": 61, "SPECIAL-DEFENSE": 85, "SPEED": 115}
+ZYGARDE_50 = {"HP": 108, "ATTACK": 100, "DEFENSE": 121, "SPECIAL-ATTACK": 81, "SPECIAL-DEFENSE": 95, "SPEED": 95}
+ZYGARDE_C = {"HP": 216, "ATTACK": 100, "DEFENSE": 121, "SPECIAL-ATTACK": 91, "SPECIAL-DEFENSE": 95, "SPEED": 85}
+_ZYG = _za_legend(718, "Zygarde", 84, "zygarde", ["za_mm42_rise"],
+                  ["(Zygarde, small again - its 10% Forme - turns to face you. Cells glitter all over the roof.)"], form="ten_percent")
+_ZYG["event"]["legend"].update(
+    base_stats=ZYGARDE_10,
+    hp_forms=[{"below": 0.67, "id": 718, "stats": ZYGARDE_50, "name": "Zygarde",
+               "lines": ["(Cells stream in from across the roof!)", "Zygarde transformed into its 50% Forme!"]},
+              {"below": 0.34, "id": 6002, "stats": ZYGARDE_C, "name": "Zygarde",
+               "lines": ["(Every Cell in Lumiose answers its call!)", "Zygarde transformed into its Complete Forme!"]}])
+_add_person(_ROOF, *_near_open(_ROOF, 40, 30), _ZYG)
 _za_after(_ROOF, ZA_LEGEND["zygarde"], "za_mm42",
             ["L: Together you're stronger than anything I ever built. That gives me hope for this city.",
              "L: I'll travel, and look for ways to make the world better. It may take me three thousand years.",
@@ -7181,7 +7257,7 @@ for _k in ("LUMIOSE_CITY", "LUMIOSE_SOUTH_WEST", "LUMIOSE_NORTH", "LUMIOSE_NORTH
     _rogue_megas(MAPS[_k])
 _set_form_look(MAPS["LUMIOSE_PLAZAS"], "Zygarde", '"za_mm10"', "mon:6001", "ow:6001")    # (the test: the 10% Forme)
 _set_form_look(MAPS["LUMIOSE_CITY"], "Black Pokemon", None, "mon:6001")                 # (by Le Nah: the 10% Forme, not yet named)
-_set_form_look(MAPS["LUMIOSE_CENTRICO"], "Zygarde", "za_mm42_rise", "mon:6002")          # (the roof: the Complete Forme)
+_set_form_look(MAPS["LUMIOSE_CENTRICO"], "Zygarde", "za_mm42_rise", "mon:6001")          # (the roof: the 10% Forme, growing in battle - G3)
 _set_form_look(MAPS["LUMIOSE_PLAZAS"], "Floette", None, "mon:6003")                      # (AZ's: the Eternal Flower)
 _set_form_look(MAPS["LUMIOSE_CENTRICO"], "Ange Floette", None, "mon:6003", "ow:6003")
 
