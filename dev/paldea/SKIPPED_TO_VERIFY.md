@@ -1101,3 +1101,33 @@ Still to verify:
   - Eggs left in the basket when you pack up are lost.
 - Eggs hatch as you walk in Paldea: 40 steps count as one of breeding.py's trips (30 trips to hatch, Flame Body doubles), on top of the trips between areas. This is our rate, not Scarlet's step counts.
 - Shared engine edits: walk_town.py (the PICNIC button, the props and team sprites, the walking-hatch hook); no other region is affected (the button needs a map marked "picnic"; hatching by steps is Paldea only).
+
+## Gaps G9 (12-15, paldea-2): sandwiches, Meal Powers, Herba Mystica
+- Sandwich making (src/world/paldea_sandwich.py, data assets/data/paldea_sandwich.json): SANDWICH on the picnic menu. Choose fillings (up to 6), then condiments (up to 4, Herba Mystica included). The game shows the three powers, then MAKE IT. Scarlet's own sandwich model then sits on the picnic table. The powers last 500 steps, like a meal.
+  - Ingredient values (flavour, power, type) and prices are Bulbapedia's.
+  - The rules are Bulbapedia's: top-two flavour bonus, top three powers and types paired A-A / B-C / C-B, levels at 100/180 and 2,000/500, Sparkling only with 2 Herba Mystica.
+  - OURS: the pieces each filling lays down (most 3; Hamburger, Rice, Noodles, Potato Salad, Fried Fillet, Potato Tortilla 1; Tofu, Basil 4). Scarlet's creative-mode counts aren't checked.
+  - OURS: a single flavour's bonus (its first table row).
+  - OURS: two Herba Mystica make all three powers Lv. 3.
+  - It's menus, not Scarlet's 3D building minigame. No recipe list. No sandwich bread choice or failing pieces.
+- Meal Powers (src/world/meals.py): each power has a level and a type. A shop dish is still one power for every type.
+  - Encounter: in Paldea's tall grass too (it only worked on dungeon maps before). 50/75/100% chance to redraw for its type.
+  - Catching: x1.1/1.25/2. Exp.: x1.1/1.3/1.5, for the beaten Pokemon's type.
+  - Egg: picnic basket rolls 2x/3x/4x as often; walking hatch x1.25/1.5/2.
+  - Item Drop: 25/50/100% chance of one more material.
+  - Raid: 1-3 more lottery draws when the boss is that type.
+  - Humungo/Teensy: Scarlet's size ranges for a catch of that type.
+  - Sparkling: 1-3 more shiny rolls at the base odds when a wild battle starts.
+  - Title: 1-3 more mark rolls, so wild Pokemon in Paldea can carry Galar's marks (only with Title Power going).
+- Herba Mystica: five flavours as items.
+  - Arven shares each Titan's herb once as you walk after the Titan: Klawf Sweet, Bombirdier Bitter, Orthworm Salty, Great Tusk/Iron Treads Sour, Dondozo Spicy. In Scarlet he keeps them all (Jordan's pick).
+  - 5-7 star raids: 15% a draw, 1-2 draws (ours).
+  - NOT DONE: Ogre Oustin Hard's herbs, and the Blueberry coaches' 3 each (Katy, Tyme, Larry, Saguaro, Kofu).
+  - Saguaro's cup takes any flavour (the old HERBA_MYSTICA item still counts).
+- Shops: Sure Cans (11) and Aquiesta (35) sell their Bulbapedia shelves. Every Artisan Bakery room now also has an ingredient counter and a Deli Cioso counter (Deli Cioso's own doors aren't in the file's shop list; Scarlet puts one beside the bakery in most towns).
+  - Peachy's in Mossui doesn't sell (her stand is story-only). Her goods are all sold elsewhere.
+  - The badge gates on the shelves aren't known (Bulbapedia: incomplete), so everything is on sale from the start.
+- Picnic Items case in the Bag holds every ingredient.
+- NOT DONE: the ingredients' Bag icons. Bulbapedia has Scarlet's own 58 ("Bag X SV Sprite.png"), but they can only be fetched through the browser, a costly copy, so they're left for a later batch. The Bag shows them without an icon.
+- NOT DONE: Scarlet's premade dishes at our restaurants still give our old single powers (not Scarlet's sets of three).
+- Shared engine edits: meals.py (powers with levels/types; the old one-power dishes unchanged), catching.py and battle.py and wild_walkup.py (the target's/foe's type passed), battle.py WildBattleState (Sparkling rolls), galar_marks.py (Title rolls outside Galar), route_catch.py (size), walk_town.py (grass Encounter Power, the herb line), items.py and cases.py (Picnic Items), paldea_lp.py, paldea_raids.py.

@@ -76,6 +76,8 @@ CASES = [
     ("POKEBLOCK_CASE", "Pokeblock Case", _pokeblock, "ITEMS"),
     ("SCARF_CASE", "Contest Scarf Case", lambda k: k in CONTEST_SCARVES, "ITEMS"),
     ("FLUTE_CASE", "Glass Flute Case", lambda k: k in GLASS_FLUTES, "ITEMS"),
+    ("PICNIC_CASE", "Picnic Items", lambda k: __import__("src.world.paldea_sandwich", fromlist=["is_ingredient"]).is_ingredient(k),
+     "ITEMS"),   # (Scarlet's Picnic Items pocket: sandwich ingredients - G9 12-15)
 ]
 BY_KEY = {c[0]: c for c in CASES}
 WHAT = {"TM_CASE": "TMs and HMs", "Z_CRYSTAL_CASE": "Z-Crystals", "MEGA_STONE_CASE": "Mega Stones",
@@ -83,7 +85,7 @@ WHAT = {"TM_CASE": "TMs and HMs", "Z_CRYSTAL_CASE": "Z-Crystals", "MEGA_STONE_CA
         "WING_CASE": "Wings", "FOSSIL_CASE": "Fossils", "MASK_CASE": "masks", "MINT_CASE": "Mints",
         "CANDY_CASE": "Exp. Candies", "SHARD_CASE": "Tera Shards", "GEM_CASE": "Gems", "INCENSE_CASE": "Incenses",
         "APRICORN_BOX": "Apricorns", "POKEBLOCK_CASE": "Pokeblocks", "SCARF_CASE": "Contest scarves",
-        "FLUTE_CASE": "glass flutes", "MATERIAL_CASE": "crafting materials"}
+        "FLUTE_CASE": "glass flutes", "MATERIAL_CASE": "crafting materials", "PICNIC_CASE": "sandwich ingredients"}
 
 
 def case_of(key):

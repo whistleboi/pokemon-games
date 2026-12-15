@@ -310,7 +310,7 @@ def throw(game, target, ball, hp=None, max_hp=None, turn=1, fishing=False, terra
         a *= (36 - 2 * level) / 10
     a *= bonus
     from src.world import meals as _meals   # (a Catching Power meal: Paldea's restaurants, 12-07)
-    a *= _meals.catch_mult(game)
+    a *= _meals.catch_mult(game, target)
     a *= __import__("src.world.boosts", fromlist=["mult"]).mult(game.story_manager, "capture")   # (a Capture boost: src/world/boosts.py)
     if a >= 255:
         return True, 3, False
@@ -355,7 +355,7 @@ def chance(game, target, ball, hp=None, max_hp=None, turn=1, fishing=False, terr
     a = ((3 * max_hp - 2 * hp) * catch_rate(game, target) * ball_bonus(ball, game, target, turn, fishing, terrain, flying, noticed)
          / (3 * max_hp)) * STATUS_BONUS.get(getattr(target, "status", None), 1.0) * bonus * sneak_mult(sneak)
     from src.world import meals as _meals
-    a *= _meals.catch_mult(game)
+    a *= _meals.catch_mult(game, target)
     a *= __import__("src.world.boosts", fromlist=["mult"]).mult(game.story_manager, "capture")   # (a Capture boost: src/world/boosts.py)
     if level < 13:
         a *= (36 - 2 * level) / 10

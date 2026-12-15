@@ -202,6 +202,9 @@ def met(story, need):
     if kind == "ruin":
         return bool(story.story_flags.get(RUIN_FLAG))
     if kind == "item":
+        if need[1] == "HERBA_MYSTICA":   # (any flavour: Scarlet's five, G9 12-15 - src/world/paldea_sandwich.py)
+            from src.world import paldea_sandwich
+            return story.inventory.get(need[1], 0) > 0 or bool(paldea_sandwich.herbs_owned(story))
         return story.inventory.get(need[1], 0) > 0
     return False
 
@@ -268,6 +271,10 @@ def play(state, who):
         for k, n in s["take"].items():
             if k == "POTION" and story.inventory.get(k, 0) <= 0:
                 continue   # (no Potion of yours: he finds one himself)
+            if k == "HERBA_MYSTICA" and story.inventory.get(k, 0) <= 0:   # (one of the five flavours, G9)
+                from src.world import paldea_sandwich
+                paldea_sandwich.take_a_herb(story)
+                continue
             story.inventory[k] = max(0, story.inventory.get(k, 0) - n)
     lines = list(s["lines"])
     cut = lines.index("|") if "|" in lines else len(lines)

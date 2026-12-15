@@ -820,7 +820,7 @@ class WildWalkUps:
         for p, k in shares:
             gain_battle_evs(self.game, p, base_id(foe))
             gained = max(1, int(growth.battle_xp(base_yield, foe.level, p.level) * affection.xp_mult(p)
-                                * xp_held_mult(p) * k * share * _meals.exp_mult(self.game)))   # (an Exp. Point Power meal, 12-07)
+                                * xp_held_mult(p) * k * share * _meals.exp_mult(self.game, foe)))   # (an Exp. Point Power meal, 12-07)
             if p.level >= cap:
                 if p is lead and p.level < 100:
                     lines.append(f"{p.display_name.upper()} can't grow past Lv {cap} until you beat the next Gym!")

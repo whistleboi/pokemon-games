@@ -3931,6 +3931,13 @@
     "PALDEA_ACADEMY:Ms. Raifort": {"sheet": "pd_raifort.png"},
     "PALDEA_ACADEMY:Ms. Tyme": {"sheet": "pd_tyme.png"},
     "PALDEA_ACADEMY:Nurse Miriam": {"sheet": "g5_miriam.png"},
+    "PALDEA_ALFORNADA:Deli Cioso": {"sheet": "b2_c79.png"},
+    "PALDEA_AREA_TWO:Deli Cioso": {"sheet": "b2_c79.png"},
+    "PALDEA_ARTAZON:Deli Cioso": {"sheet": "b2_c79.png"},
+    "PALDEA_CASCARRAFA:Deli Cioso": {"sheet": "b2_c79.png"},
+    "PALDEA_LEVINCIA:Deli Cioso": {"sheet": "b2_c79.png"},
+    "PALDEA_MEDALI:Deli Cioso": {"sheet": "b2_c79.png"},
+    "PALDEA_MESAGOZA_WEST:Deli Cioso": {"sheet": "b2_c79.png"},
     "AETHER_PARADISE:Aether Branch Chief Faba": {
       "sheet": "al_faba.png"
     },

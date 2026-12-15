@@ -1298,3 +1298,8 @@ STORY_TEXT.update({
     **{f"{k}_SLATE": f"An old stone slate. Set on the pedestal in Ramanas Park's {k.title()} Room, it calls a legendary Pokemon."
        for k in ("DISCOVERY", "KANTO", "JOHTO", "SOUL", "RAINBOW", "SQUALL", "OCEANIC", "TECTONIC", "STRATOSPHERIC", "GENOME", "DISTORTION")},
 })
+
+
+# Picnic Items (Paldea G9, 12-15): Scarlet's sandwich ingredients and the five Herba Mystica, with Bulbapedia's prices
+# (src/world/paldea_sandwich.py; assets/data/paldea_sandwich.json).
+MORE_ITEMS.update(__import__("src.world.paldea_sandwich", fromlist=["item_table"]).item_table())

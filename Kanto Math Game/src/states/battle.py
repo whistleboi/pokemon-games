@@ -2061,7 +2061,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         for p in earners:
             my_level = self._level(p)
             gained = max(1, int(growth.battle_xp(base_yield, foe_level, my_level, trainer=trainer)
-                                * affection.xp_mult(p) * xp_held_mult(p) * share_of[id(p)] * _meals.exp_mult(self.game)
+                                * affection.xp_mult(p) * xp_held_mult(p) * share_of[id(p)] * _meals.exp_mult(self.game, foe)
                                 * __import__("src.world.boosts", fromlist=["mult"]).mult(self.game.story_manager, "exp")))   # (an Exp. Point boost: src/world/boosts.py)   # (a Lucky Egg's holder: half again; an Exp. Point Power meal, 12-07)
             if my_level >= cap:
                 if p is lead and my_level < 100:  # (Lv 100 is as high as it goes: no warning)
@@ -3981,6 +3981,15 @@ class WildBattleState(TrainerBattleState):
         self.btn_no.callback = self.catch_no
         self.sos_ally = None  # an ally called by S.O.S., waiting to step in
         self.sos_chain = 0
+        if not is_boss_battle:   # (a sandwich's Sparkling Power for its type: more shiny rolls - Paldea G9 12-15)
+            from src.world import meals as _meals_s
+            _rolls = _meals_s.extra_shiny_rolls(game, pokemon)
+            if _rolls and not getattr(pokemon, "is_shiny", False):
+                import random as _rs
+                _odds = float(((game.loader.area_data.get("GAME_CONFIG") or {}).get("SHINY_ODDS") or {}).get(
+                    "CHARM" if getattr(game.loader, "shiny_charm_active", False) else "BASE", 0.01))
+                if any(_rs.random() < _odds for _ in range(_rolls)):
+                    pokemon.is_shiny = True
         if not is_boss_battle:   # (Galar's marks: a wild one may carry one, worn as its title - src/world/galar_marks.py, G7)
             from src.world import galar_marks as _gm
             if _gm.roll(game, pokemon, area_name, fishing=bool(getattr(pokemon, "_hooked", False))):

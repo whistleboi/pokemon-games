@@ -23,6 +23,7 @@ SHIELD = 0.30             # the shield's own strength, of the boss's HP
 BOOST = 1.5
 HEALS = ((20, 30), (30, 25), (40, 20), (50, 15), (75, 7), (100, 3))   # (% of HP, chance: Scarlet's "Heal up!")
 VISIT_LP = {1: 500, 2: 700, 3: 1000, 4: 1200, 5: 1600, 6: 1800}       # (Scarlet's, the first time you touch a crystal)
+HERB_DRAWS, HERB_CHANCE = {5: 1, 6: 2, 7: 2}, 0.15                   # (G9: Herba Mystica from 5-7 stars - ours)
 DRAWS = {1: 4, 2: 5, 3: 6, 4: 7, 5: 8, 6: 9}                          # (how many items are drawn: ours)
 CATCH_LEVEL = 75          # (a 6-star boss is caught at 75, as in Scarlet)
 FLAG = "pd_raids"         # {"day": iso, "done": [crystal], "seen": [crystal]}
@@ -342,8 +343,15 @@ def rewards(game, boss, rng=random):
     if row.get("seven"):   # (the 7-star boss's own fixed rewards: src/world/paldea_seven.py)
         from src.world import paldea_seven
         got = paldea_seven.drops(game.story_manager, paldea_seven.by_key(row["seven"]), kind_of)
+    from src.world import meals as _meals   # (a sandwich's Raid Power for the boss's type: 1-3 more items - G9 12-15)
+    _more = _meals.level_of(game, "raid", boss)
     if lot:
-        got += [(k, n) for k, n, _w in rng.choices(lot, weights=[w for _k, _n, w in lot], k=DRAWS.get(star, 4))]
+        got += [(k, n) for k, n, _w in rng.choices(lot, weights=[w for _k, _n, w in lot], k=DRAWS.get(star, 4) + _more)]
+    if star >= 5 or row.get("seven"):   # (Herba Mystica: 5-, 6- and 7-star raids, Bulbapedia; the rate is ours - G9)
+        from src.world.paldea_sandwich import HERBS
+        for _ in range(HERB_DRAWS.get(7 if row.get("seven") else star, 1)):
+            if rng.random() < HERB_CHANCE:
+                got.append((rng.choice(HERBS), 1))
     out = {}
     for k, n in got:
         if k == "material":
