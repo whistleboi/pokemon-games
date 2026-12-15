@@ -2811571,7 +2811571,8 @@
    "68,41": "RAWST_BERRY",
    "61,73": "PECHA_BERRY"
   },
-  "rock_climb": true
+  "rock_climb": true,
+  "picnic": true
  },
  "INLET_GROTTO": {
   "art": [
@@ -2816065,7 +2816066,8 @@
    "152,110": "CHERI_BERRY",
    "119,98": "LEPPA_BERRY"
   },
-  "rock_climb": true
+  "rock_climb": true,
+  "picnic": true
  },
  "LOS_PLATOS": {
   "art": [
@@ -2819629,7 +2819631,8 @@
    "122,98": "PERSIM_BERRY",
    "29,60": "POTION"
   },
-  "rock_climb": true
+  "rock_climb": true,
+  "picnic": true
  },
  "PALDEA_MESAGOZA": {
   "art": [
@@ -2836412,7 +2836415,8 @@
    "408,217": "ORAN_BERRY",
    "216,33": "RAWST_BERRY"
   },
-  "rock_climb": true
+  "rock_climb": true,
+  "picnic": true
  },
  "PALDEA_AREA_THREE": {
   "art": [
@@ -2842008,7 +2842012,8 @@
    "500,85": "POKE_BALLS",
    "82,94": "POKE_BALLS"
   },
-  "rock_climb": true
+  "rock_climb": true,
+  "picnic": true
  },
  "PALDEA_AREA_ONE_EAST": {
   "art": [
@@ -2844970,7 +2844975,8 @@
      }
     ]
    }
-  }
+  },
+  "picnic": true
  },
  "PALDEA_ARTAZON": {
   "art": [
@@ -2855195,7 +2855201,8 @@
      "(Its seal is glowing now - the way inside is open.)"
     ]
    }
-  ]
+  ],
+  "picnic": true
  },
  "PALDEA_AREA_FIVE": {
   "art": [
@@ -2860937,7 +2860944,8 @@
      "(Its seal is glowing now - the way inside is open.)"
     ]
    }
-  ]
+  ],
+  "picnic": true
  },
  "PALDEA_WEST_ONE_NORTH": {
   "art": [
@@ -2866763,7 +2866771,8 @@
   "rock_climb": true,
   "labels": {
    "shrine": "ICEREND SHRINE"
-  }
+  },
+  "picnic": true
  },
  "PALDEA_WEST_ONE_SOUTH": {
   "art": [
@@ -2871568,7 +2871577,8 @@
      "(Its seal is glowing now - the way inside is open.)"
     ]
    }
-  ]
+  ],
+  "picnic": true
  },
  "PALDEA_LEVINCIA": {
   "art": [
@@ -2887594,7 +2887604,8 @@
    "738,397": "POKE_DOLL",
    "760,316": "TAMATO_BERRY"
   },
-  "rock_climb": true
+  "rock_climb": true,
+  "picnic": true
  },
  "PALDEA_EAST_TWO": {
   "art": [
@@ -2893920,7 +2893931,8 @@
      "(Its seal is glowing now - the way inside is open.)"
     ]
    }
-  ]
+  ],
+  "picnic": true
  },
  "PALDEA_EAST_THREE": {
   "art": [
@@ -2902465,7 +2902477,8 @@
    "765,231": "POTION",
    "720,187": "SUPER_POTION"
   },
-  "rock_climb": true
+  "rock_climb": true,
+  "picnic": true
  },
  "PALDEA_CASCARRAFA": {
   "art": [
@@ -2912872,7 +2912885,8 @@
    "55,224": "STARDUST",
    "37,210": "SOFT_SAND"
   },
-  "rock_climb": true
+  "rock_climb": true,
+  "picnic": true
  },
  "PALDEA_WEST_TWO": {
   "art": [
@@ -2917398,7 +2917412,8 @@
      "(Its seal is glowing now - the way inside is open.)"
     ]
    }
-  ]
+  ],
+  "picnic": true
  },
  "PALDEA_TAGTREE": {
   "art": [
@@ -2919215,7 +2919230,8 @@
    "300,41": "TART_APPLE",
    "174,88": "PECHA_BERRY"
   },
-  "rock_climb": true
+  "rock_climb": true,
+  "picnic": true
  },
  "PALDEA_MEDALI": {
   "art": [
@@ -2933848,7 +2933864,8 @@
      "(Its seal is glowing now - the way inside is open.)"
     ]
    }
-  ]
+  ],
+  "picnic": true
  },
  "PALDEA_GLASEADO": {
   "art": [
@@ -2942237,7 +2942254,8 @@
      "(Its seal is glowing now - the way inside is open.)"
     ]
    }
-  ]
+  ],
+  "picnic": true
  },
  "PALDEA_ALFORNADA": {
   "art": [
@@ -2957411,7 +2957429,8 @@
      "(Its seal is glowing now - the way inside is open.)"
     ]
    }
-  ]
+  ],
+  "picnic": true
  },
  "PALDEA_NORTH_THREE": {
   "art": [
@@ -2959928,7 +2959947,8 @@
    "114,85": "GREAT_BALL",
    "132,57": "GREAT_BALL"
   },
-  "rock_climb": true
+  "rock_climb": true,
+  "picnic": true
  },
  "PALDEA_NORTH_TWO": {
   "art": [
@@ -2964504,7 +2964524,8 @@
      }
     ]
    }
-  }
+  },
+  "picnic": true
  },
  "PALDEA_GLASEADO_NORTH": {
   "art": [
@@ -2970750,7 +2970771,8 @@
    "551,342": "ICY_ROCK",
    "737,142": "GREAT_BALL"
   },
-  "rock_climb": true
+  "rock_climb": true,
+  "picnic": true
  },
  "PALDEA_SOCARRAT_TRAIL": {
   "art": [
@@ -2972421,7 +2972443,8 @@
      }
     ]
    }
-  }
+  },
+  "picnic": true
  },
  "PALDEA_CASSEROYA": {
   "art": [
@@ -2980089,7 +2980112,8 @@
     ]
    }
   ],
-  "rock_climb": true
+  "rock_climb": true,
+  "picnic": true
  },
  "PALDEA_NORTH_ONE": {
   "art": [
@@ -2985757,7 +2985781,8 @@
      "(Its seal is glowing now - the way inside is open.)"
     ]
    }
-  ]
+  ],
+  "picnic": true
  },
  "PALDEA_LEAGUE": {
   "art": [
@@ -2989324,7 +2989349,8 @@
    }
   ],
   "rock_climb": true,
-  "parts": true
+  "parts": true,
+  "picnic": true
  },
  "PALDEA_AREA_ZERO_LOWER": {
   "art": [
@@ -2991084,7 +2991110,8 @@
    }
   ],
   "rock_climb": true,
-  "parts": true
+  "parts": true,
+  "picnic": true
  },
  "PALDEA_AREA_ZERO_DEPTHS": {
   "art": [
@@ -2993535,7 +2993562,8 @@
    }
   ],
   "rock_climb": true,
-  "parts": true
+  "parts": true,
+  "picnic": true
  },
  "PALDEA_ZERO_LAB": {
   "art": [
@@ -2997259,7 +2997287,8 @@
    }
   },
   "hidden": {},
-  "rock_climb": true
+  "rock_climb": true,
+  "picnic": true
  },
  "PALDEA_EAST_SEA_2": {
   "art": [
@@ -3000334,7 +3000363,8 @@
   ],
   "split": true,
   "hidden": {},
-  "rock_climb": true
+  "rock_climb": true,
+  "picnic": true
  },
  "PALDEA_NORTH_SEA_1": {
   "art": [
@@ -3001793,7 +3001823,8 @@
    }
   },
   "hidden": {},
-  "rock_climb": true
+  "rock_climb": true,
+  "picnic": true
  },
  "PALDEA_NORTH_SEA_2": {
   "art": [
@@ -3004184,7 +3004215,8 @@
   "hidden": {
    "274,181": "RARE_BONE"
   },
-  "rock_climb": true
+  "rock_climb": true,
+  "picnic": true
  },
  "PALDEA_NORTH_SEA_3": {
   "art": [
@@ -3006400,7 +3006432,8 @@
    "378,231": "HEALTH_WING",
    "395,217": "RESIST_WING"
   },
-  "rock_climb": true
+  "rock_climb": true,
+  "picnic": true
  },
  "PALDEA_NORTH_SEA_4": {
   "art": [
@@ -3008985,7 +3009018,8 @@
   ],
   "split": true,
   "hidden": {},
-  "rock_climb": true
+  "rock_climb": true,
+  "picnic": true
  },
  "PALDEA_WEST_SEA_1": {
   "art": [
@@ -3011682,7 +3011716,8 @@
    }
   },
   "hidden": {},
-  "rock_climb": true
+  "rock_climb": true,
+  "picnic": true
  },
  "PALDEA_WEST_SEA_2": {
   "art": [
@@ -3014116,7 +3014151,8 @@
   ],
   "split": true,
   "hidden": {},
-  "rock_climb": true
+  "rock_climb": true,
+  "picnic": true
  },
  "PALDEA_SOUTH_SEA_1": {
   "art": [
@@ -3021489,7 +3021525,8 @@
   ],
   "split": true,
   "hidden": {},
-  "rock_climb": true
+  "rock_climb": true,
+  "picnic": true
  },
  "PALDEA_SOUTH_SEA_2": {
   "art": [
@@ -3023705,7 +3023742,8 @@
   ],
   "split": true,
   "hidden": {},
-  "rock_climb": true
+  "rock_climb": true,
+  "picnic": true
  },
  "PALDEA_SOUTH_SEA_3": {
   "art": [
@@ -3026309,7 +3026347,8 @@
    }
   },
   "hidden": {},
-  "rock_climb": true
+  "rock_climb": true,
+  "picnic": true
  },
  "PALDEA_SOUTH_SEA_4": {
   "art": [
@@ -3028336,7 +3028375,8 @@
   ],
   "split": true,
   "hidden": {},
-  "rock_climb": true
+  "rock_climb": true,
+  "picnic": true
  },
  "MOSSUI_TOWN": {
   "art": [
@@ -3035310,7 +3035350,8 @@
    "343,104": "WATER_STONE",
    "163,156": "POTION",
    "354,115": "STARDUST"
-  }
+  },
+  "picnic": true
  },
  "APPLE_HILLS": {
   "art": [
@@ -3038428,7 +3038469,8 @@
    "139,87": "TART_APPLE",
    "176,77": "PARALYZE_HEAL",
    "179,119": "POTION"
-  }
+  },
+  "picnic": true
  },
  "KITAKAMI_REVELERS_ROAD": {
   "art": [
@@ -3041931,7 +3041973,8 @@
    "191,188": "GREAT_BALL",
    "134,162": "SUPER_POTION",
    "45,120": "GREAT_BALL"
-  }
+  },
+  "picnic": true
  },
  "INFERNAL_PASS": {
   "art": [
@@ -3043685,7 +3043728,8 @@
    "18,130": "SUPER_POTION",
    "199,160": "FIRE_TERA_SHARD",
    "236,166": "SUPER_POTION"
-  }
+  },
+  "picnic": true
  },
  "ONI_MOUNTAIN": {
   "art": [
@@ -3047045,7 +3047089,8 @@
    "123,361": "GREAT_BALL",
    "226,335": "MOON_STONE",
    "45,245": "POKE_BALLS"
-  }
+  },
+  "picnic": true
  },
  "WISTFUL_FIELDS": {
   "art": [
@@ -3050984,7 +3051029,8 @@
    "155,38": "SUPER_POTION",
    "180,129": "SITRUS_BERRY",
    "175,72": "CHERI_BERRY"
-  }
+  },
+  "picnic": true
  },
  "MOSSFELL_CONFLUENCE": {
   "art": [
@@ -3053448,7 +3053494,8 @@
    "121,219": "PECHA_BERRY",
    "51,201": "PECHA_BERRY",
    "106,179": "CHERI_BERRY"
-  }
+  },
+  "picnic": true
  },
  "FELLHORN_GORGE": {
   "art": [
@@ -3055935,7 +3055982,8 @@
    "184,200": "GREAT_BALL",
    "194,197": "HARD_STONE",
    "105,38": "POKE_BALLS"
-  }
+  },
+  "picnic": true
  },
  "KITAKAMI_PARADISE_BARRENS": {
   "art": [
@@ -3059523,7 +3059571,8 @@
    "329,223": "POKE_BALLS",
    "245,186": "RARE_BONE",
    "268,267": "POKE_BALLS"
-  }
+  },
+  "picnic": true
  },
  "KITAKAMI_TIMELESS_WOODS": {
   "art": [
@@ -3063898,7 +3063947,8 @@
    "238,201": "STARDUST",
    "296,335": "APICOT_BERRY",
    "342,335": "TINY_MUSHROOM"
-  }
+  },
+  "picnic": true
  },
  "ONI_MOUNTAIN_CAVE": {
   "art": [
@@ -3064128,7 +3064178,8 @@
      "(A shaft climbs away into the dark. The rock's too steep for your ride... for now.)"
     ]
    }
-  ]
+  ],
+  "picnic": true
  },
  "CHILLING_WATERHEAD": {
   "art": [
@@ -3064897,7 +3064948,8 @@
     "m": "face",
     "d": "l"
    }
-  }
+  },
+  "picnic": true
  },
  "ONIS_MAW": {
   "art": [
@@ -3065186,7 +3065238,8 @@
    "45,74": "RARE_BONE",
    "46,74": "PARALYZE_HEAL",
    "44,46": "SUPER_POTION"
-  }
+  },
+  "picnic": true
  },
  "DREADED_DEN": {
   "art": [
@@ -3065553,7 +3065606,8 @@
      "(Outside, the sun is going down. The Mask Festival's about to start - back to Mossui, to Kieran's house!)"
     ]
    }
-  ]
+  ],
+  "picnic": true
  },
  "ISLE_SEA_WEST": {
   "art": [
@@ -3079768,7 +3079822,8 @@
      }
     ]
    }
-  ]
+  ],
+  "picnic": true
  },
  "SAVANNA_BIOME": {
   "art": [
@@ -3085480,7 +3085535,8 @@
    "26,265": "SITRUS_BERRY",
    "142,60": "CHESTO_BERRY",
    "247,234": "LEPPA_BERRY"
-  }
+  },
+  "picnic": true
  },
  "COASTAL_BIOME": {
   "art": [
@@ -3090367,7 +3090423,8 @@
    "255,205": "LEPPA_BERRY",
    "266,455": "STARDUST",
    "88,375": "LEPPA_BERRY"
-  }
+  },
+  "picnic": true
  },
  "CANYON_BIOME": {
   "art": [
@@ -3094887,7 +3094944,8 @@
    "317,200": "FLOAT_STONE",
    "80,74": "HARD_STONE",
    "75,43": "FLOAT_STONE"
-  }
+  },
+  "picnic": true
  },
  "POLAR_BIOME": {
   "art": [
@@ -3099678,7 +3099736,8 @@
    "305,319": "STARDUST",
    "392,226": "WATER_STONE",
    "85,395": "ORAN_BERRY"
-  }
+  },
+  "picnic": true
  },
  "CHARGESTONE_CAVERN": {
   "art": [
@@ -3100670,7 +3100729,8 @@
     "m": "face",
     "d": "r"
    }
-  }
+  },
+  "picnic": true
  },
  "TORCHLIT_LABYRINTH": {
   "art": [
@@ -3101219,7 +3101279,8 @@
     "m": "face",
     "d": "l"
    }
-  }
+  },
+  "picnic": true
  },
  "UNDERDEPTHS_UPPER": {
   "art": [
@@ -3103411,7 +3103472,8 @@
     ],
     "cast": []
    }
-  ]
+  ],
+  "picnic": true
  },
  "UNDERDEPTHS_LOWER": {
   "art": [
@@ -3104438,7 +3104500,8 @@
    "<": "CLIMB UP",
    "^": "CRYSTAL CHAMBER"
   },
-  "parts": true
+  "parts": true,
+  "picnic": true
  },
  "UNDERDEPTHS_CHAMBER": {
   "art": [
@@ -3104909,7 +3104972,8 @@
      }
     ]
    }
-  ]
+  ],
+  "picnic": true
  },
  "ONI_MOUNTAIN_CAVE_MIDDLE": {
   "art": [
@@ -3105180,7 +3105244,8 @@
      "(A shaft climbs away into the dark. The rock's too steep for your ride... for now.)"
     ]
    }
-  ]
+  ],
+  "picnic": true
  },
  "ONI_MOUNTAIN_CAVE_TOP": {
   "art": [
@@ -3105401,7 +3105466,8 @@
   "theme": "cave",
   "labels": {
    "v": "CLIMB DOWN"
-  }
+  },
+  "picnic": true
  },
  "ORANGE_PALLET": {
   "art": [
