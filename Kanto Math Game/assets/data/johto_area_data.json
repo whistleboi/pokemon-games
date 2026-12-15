@@ -1662,7 +1662,7 @@
                 {"name": "Ace Trainer Joyce", "class": "ACE_TRAINER", "sprite": "ss_ace_trainer_m.png", "team": [25, 9], "rewards": {"balls": 2}},
                 {"name": "Ace Trainer Gaven", "class": "ACE_TRAINER", "sprite": "ss_ace_trainer_m.png", "team": [71, 99, 136], "rewards": {"balls": 2}, "phone": {"tiers": [{"team": [71, 99, 136], "levels": [34, 34, 34]}, {"team": [71, 99, 136], "levels": [38, 39, 38]}, {"team": [71, 99, 136], "levels": [52, 49, 50]}], "call": ["Gaven here. I've trained hard on Route 26. Come test my team!"]}},
                 {"name": "Ace Trainer Jake", "class": "ACE_TRAINER", "sprite": "ss_ace_trainer_m.png", "team": [47, 55, 134], "rewards": {"balls": 2}},
-                {"name": "Ace Trainer Jamie", "class": "ACE_TRAINER", "sprite": "ss_ace_trainer_m.png", "team": [78, 180], "rewards": {"balls": 2}}
+                {"name": "Ace Trainer Jamie", "class": "ACE_TRAINER", "sprite": "ss_ace_trainer_f.png", "team": [78, 180], "rewards": {"balls": 2}, "phone": {"tiers": [{"team": [78, 181], "levels": [38, 37]}, {"team": [78, 181], "levels": [42, 40]}, {"team": [78, 181], "levels": [56, 59]}], "call": ["It's Jamie! My team has been training on Route 26. Come and battle us again!"]}}
             ],
             "route_menu": [
                 {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},

@@ -66,6 +66,10 @@ night_tint             systems  world,live3d,quick   # (12-10: a story night ove
 battle_on_faint        systems  battle,quick         # (12-14, Systems 2: a foe's on_faint(battle) keeps it standing - Hisui's Noble stun builds on it)
 form_abilities         systems  battle,quick         # (12-15, Systems 2: regional forms kept as base id + form use their own abilities, also after a reload)
 controller             systems  ui,quick             # (12-15, Systems 2: a Switch pad through the real frame - walking, menus, battle, minigames, typing, pointer; the arrows reach every screen that reads them)
+lets_go                systems  routes             # (12-15, Systems 2: Let's Go - your Pokemon beats weaker wild ones on the map: who, HP, Exp, materials, called back; a route of each region)
+device_menu            systems  ui                 # (12-15, Systems 2: the MENU on the region's own device - Johto's Pokegear: up and down, its cards, every entry, keys, taps, a controller)
+hisui_map              systems  ui                 # (12-15, Systems 2: Hisui's own maps from Legends: Arceus on the Town Map and the Arc Phone: you, goal, outbreaks, clouds)
+kalos_pss              systems  ui                 # (12-15, Systems 2: Kalos's PSS played alone - friends' battles, rematches, a trade, Wonder Trade, calls, the screen)
 cam_drag               systems  world,live3d,quick   # (12-10: middle mouse turns / tips the live 3D camera where it turns - third_cam.mouse; Hisui, Paldea, Galar)
 ds3d                   systems  world,live3d
 ds3d_b                 systems  world,live3d    # (12-14: ds3d's second half - every Unova place live in 3D, Unova's seasons)
@@ -561,6 +565,7 @@ paldea_canon           paldea   canon,report   # (12-12, F14: Scarlet's Trainers
 paldea_leaders         paldea   battle   # (12-12, F14: the eight Gym Leaders fought turn by turn on the real battle screen: team, levels, the Tera, Badge and TM)
 paldea_live3d          paldea   live3d   # (12-12, F14: every walked map has its scene; one map per camera kind drawn four ways)
 paldea_picnic          paldea   live3d   # (12-15: the live picnic - the team on its own, petting, the ball game, the washing game)
+paldea_synchro         paldea   quick   # (12-15: Stellar for your own Pokemon - the chef, Tera Blast, the boost; the Synchro Machine - run, swim, glide, LET'S GO as your lead)
 paldea_centers         paldea   look   # (12-12, F14: every Center stand Scarlet's file places has its nurse and shop; the shops' own shelves)
 paldea_lp              paldea   quick   # (12-12, F9: League Points, materials, the TM Machine; hidden items new each day; mass outbreaks)
 paldea_raids           paldea   quick   # (12-12, F9: Tera Raid rules - a crystal's raid of the day, own moves, shield, cheers, time, rewards)

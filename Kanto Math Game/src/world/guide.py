@@ -74,7 +74,8 @@ def mission_target(game, mission):
 _PAST_SWAP = {"Reshiram": "Zekrom", "Zekrom": "Reshiram", "Dark Stone": "Light Stone", "Light Stone": "Dark Stone",
               "dark stone": "light stone", "light stone": "dark stone", "DARK STONE": "LIGHT STONE", "LIGHT STONE": "DARK STONE",
               "white dragon": "black dragon", "black dragon": "white dragon", "White dragon": "Black dragon",
-              "Black dragon": "White dragon"}
+              "Black dragon": "White dragon",
+              "Tornadus": "Thundurus", "Thundurus": "Tornadus", "Cyclone Pok\u00e9mon": "Bolt Strike Pok\u00e9mon"}   # (12-15: the storm's pair too)
 _PAST_RE = re.compile("|".join(re.escape(k) for k in sorted(_PAST_SWAP, key=len, reverse=True)))
 
 
@@ -95,7 +96,7 @@ def mission_words(story, mission_id, text):
         if str((getattr(story, "story_flags", None) or {}).get("galar_version") or "").upper() == "SWORD":
             return _SWORD_RE.sub(lambda m: _SWORD_SWAP[m.group(0)], text)
         return text
-    if not isinstance(text, str) or not str(mission_id or "").startswith("w1_"):
+    if not isinstance(text, str) or not (str(mission_id or "").startswith("w1_") or mission_id == "unova_s9"):
         return text
     if str((getattr(story, "story_flags", None) or {}).get("unova_version") or "").upper() != "WHITE_2":
         return text

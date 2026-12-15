@@ -62,6 +62,8 @@ class RouteLive:
 
     def _dl_props(self, sc, h):
         """Models a state stands in the live scene each frame: [(prop, (x, y, z), flip[, (yaw, tilt, scale)])]."""
+        from src.world import galar_camps as _gcs   # (Galar's campers' tents: G16 12-15)
+        tents = list(_gcs.props(self, sc, h) or [])
         # (a bar's "prop:<name>", in the way now, as in the towns: the Loyal Three Monument, Alola Route 15's sea rocks - its
         #  corners are in the map's own tiles; 12-15: on a route it was in your way and not drawn)
         from src.dungeon import live3d
@@ -70,9 +72,7 @@ class RouteLive:
             look = str(bar.get("look") or "")
             if look.startswith("prop:") and look[5:] not in names and str(decor.get(t, "")).startswith("barrier:"):
                 names.append(look[5:])
-        out = [(p, (0.0, 0.0, 0.0), False) for p in (live3d.prop(self.game, n) for n in names) if p is not None]
-        from src.world import galar_camps as _gcs   # (Galar's campers' tents: G16 12-15)
-        return out + list(_gcs.props(self, sc, h) or [])
+        return tents + [(p, (0.0, 0.0, 0.0), False) for p in (live3d.prop(self.game, n) for n in names) if p is not None]
 
     def _dl_height(self, fx, fy):
         """The ground's height (tiles) under (fx, fy), blended between tiles (a kerb a slope mid-step)."""
@@ -334,6 +334,18 @@ class RouteLive:
                         continue
             else:
                 img = self._trainer_img(m.payload[1], _tf(m.facing), mo.frame() if mo is not None else 0)
+            if m.kind == "walkup" and img is not None:   # (lunging, struck or fainting, as on the flat map: Let's Go, a swarm - 12-15)
+                _ox, _oy = getattr(m, "_wu_off", None) or (0, 0)
+                fx, fy = fx + _ox / TILE, fy + _oy / TILE
+                if getattr(m, "_wu_flash", False):
+                    from src.vfx.map_attacks import white
+                    img = white(img)
+                _al = getattr(m, "_wu_alpha", 255)
+                if _al <= 0:
+                    continue
+                if _al < 255:
+                    img = img.copy()
+                    img.set_alpha(_al)
             put(img, fx, fy)
         for a in self._scenes().actors:   # (a scene's cast)
             ax, ay = a["m"].at()
@@ -359,11 +371,13 @@ class RouteLive:
             me = _scenery.grass_hide(self, me)   # (in tall grass: your legs hidden, 12-14)
         finally:
             self.facing = _keep
+        if (getattr(self, "_lg", None) or {}).get("synced"):   # (synced, dashing out on LET'S GO: not standing here too - 12-15)
+            me = None
         lead = None if getattr(self, "_glide", None) else self.follower()   # (gliding: your Pokemon rides in its Ball)
         surfing = self._on_surf() or (self.anim > 0 and self._on_surf(self.anim_from))
         _water = surfing
         from src.world import rides as _rides
-        if surfing and _rides.swimming(_rides.active(self)):   # (12-02: your own ride Pokemon: you on it is your picture)
+        if surfing and (_rides.swimming(_rides.active(self)) or __import__("src.world.paldea_synchro", fromlist=["on"]).on(self)):   # (12-02: your own ride Pokemon: you on it is your picture)
             surfing = False
             lead = None
         if surfing and me is not None:   # (on the water you ride your Pokemon, as the flat map draws it: 11-22, the Johto

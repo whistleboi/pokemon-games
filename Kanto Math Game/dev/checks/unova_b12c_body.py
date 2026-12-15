@@ -368,7 +368,7 @@ check(n2["exits"].get("^") == "PAST_ICIRRUS_CITY" and "PAST_TWIST_MOUNTAIN_NORTH
 check({"gym", "center", "house_c", "aha", "fan_club"} <= set(ic["rooms"]), "Icirrus: the Gym, Center, a house, Aha's quiz, the Fan Club")
 _win = next(sm["map"] for sm in ic["story_maps"] if sm["when"] == ["season:WINTER"])
 _rk = _win["rooms"].get("rocket") or {}
-_gift = [p for p in _rk.get("people", []) if isinstance(p, dict) and ((p.get("event") or {}).get("gift_item") or {}).get("RAGECANDYBAR")]
+_gift = [p for p in _rk.get("people", []) if isinstance(p, dict) and ((p.get("event") or {}).get("gift_item") or {}).get("RAGE_CANDY_BAR")]
 check([k for k, v in _win["inside"].items() if v == "rocket"] == ["50,57"] and not [k for k, v in ic["inside"].items() if v == "rocket"]
       and _gift, "the ex-Rocket's house (12-13): its door over the frozen wetlands in winter only; his wife's RageCandyBar")
 gy = ic["rooms"]["gym"]

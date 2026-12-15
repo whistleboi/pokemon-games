@@ -82,6 +82,7 @@ class PMDView(OverworldView):
 
 
 class MysteryDungeonState(DungeonState):
+    no_lets_go = True   # (its own battles, turn by turn: src/world/lets_go.py)
 
     def __init__(self, game, restore_data=None, classic=False):
         fresh = not getattr(self, "_dungeon_ready", False)

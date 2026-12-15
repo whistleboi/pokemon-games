@@ -111,6 +111,11 @@ def camera_rect(game):
     return pygame.Rect(20, game.height - 74, 170, 60)
 
 
+def lets_go_rect(game):
+    """The LET'S GO button (12-15, src/world/lets_go.py): towards the bottom left, in the black beside the map."""
+    return pygame.Rect(20, game.height - 142, 170, 60)
+
+
 def mini_scale(w, h, room_w, room_h):
     """The mini-map's pixels a tile: 4, smaller for a big map so it fits the left band; under one pixel (a share of one)
     for a map too wide even at 1 (12-13: Paldea's West Province is 815 tiles across, and the panel covered half the screen)."""
@@ -318,7 +323,7 @@ def _run_pace(state, fast):
     if not fast:
         return 1
     from src.world import paldea_rides, rides
-    if paldea_rides.has(state.game.story_manager, "dash") and rides.active(state):
+    if paldea_rides.has(state.game.story_manager, "dash") and (rides.active(state) or __import__("src.world.paldea_synchro", fromlist=["on"]).on(state)):
         return 3
     return 2
 
@@ -2825,7 +2830,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         wet = self._can_surf()
         opened = lambda t: (f.walkable(*t) and f.mover_at(*t) is None and t not in f.exits
                             and (wet or not self._on_surf(t)))
-        return _pr.fly_to(tuple(self.run.player), self.facing[0], self.facing[1], opened, (f.w, f.h))
+        _syn = __import__("src.world.paldea_synchro", fromlist=["on"]).on(self)   # (synced with a flier: a short glide over it, 12-15)
+        return _pr.fly_to(tuple(self.run.player), self.facing[0], self.facing[1], opened, (f.w, f.h), _pr.OVER if _syn else _pr.FLY)
 
     def _ramp_landing(self, ramp, dx, dy):
         """Where riding (dx, dy) onto the bike ramp at ramp lands you, or None (not a ramp that way, no Bicycle, or
@@ -2993,7 +2999,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return
         if self._on_surf(to) and not self._on_surf(before) and not self._can_surf():
             self.walk_goal = None  # (the open sea: Surf it, Routes 19-21)
-            self.flash("The sea is deep. You need Surf to cross it!", 100)
+            _syn = __import__("src.world.paldea_synchro", fromlist=["on"]).on(self)   # (synced with one that can't swim: 12-15)
+            self.flash("%s can't swim!" % self.lead().display_name.upper() if _syn else "The sea is deep. You need Surf to cross it!", 100)
             return
         if str(self.run.floor.decor.get(to, "")).startswith("box:"):   # (a crate you push by walking into it: XD's Key Lair, 11-21)
             self._push_box(to, dx, dy)
@@ -4253,6 +4260,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if _tc.can_swing(self.game) and self._dl_live():   # (12-06, Jordan: turn the camera N / E / S / W - Hisui, Paldea)
             buttons.append((camera_rect(self.game), "CAMERA", (90, 110, 150), lambda: _tc.swing(self), True,
                             "looking " + _tc.swing_name(self)))
+        from src.world import lets_go as _lgo
+        if _lgo.can(self):   # (your Pokemon beats weaker wild ones nearby on its own - 12-15)
+            _ll, _lok, _ls = _lgo.button(self)
+            buttons.append((lets_go_rect(self.game), _ll, (214, 84, 60), self.lets_go, _lok, _ls))
         mega = self._map_mega_button() if hasattr(self, "run") and not self.contest else None
         if mega:  # (as in Legends: Z-A: Mega Evolve the Pokemon following you, right here)
             buttons.append(mega)
@@ -4273,6 +4284,11 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             buttons.append((side[4], "RADAR", (90, 170, 80), self.use_radar, n >= _radar.CHARGE,
                             "ready" if n >= _radar.CHARGE else f"{_radar.CHARGE - n} steps"))
         return buttons
+
+    def lets_go(self):
+        """The LET'S GO button, G, or R on a controller: out, or back."""
+        from src.world import lets_go
+        lets_go.press(self)
 
     def _vs_button(self):
         """The VS SEEKER button: you have it, here has trainers, and the Poke Radar doesn't want that spot."""
@@ -4549,6 +4565,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                     act[1]()
             elif e.key == pygame.K_h:
                 self.use_scent()
+            elif e.key == pygame.K_g:
+                self.lets_go()
             elif e.key == pygame.K_p:
                 self._open_party()
             elif e.key == pygame.K_x:
@@ -5696,6 +5714,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return
         if hasattr(self, "run"):
             self._wu_leavers_tick()   # (wild ones running off: Honey's, a swarm's)
+            if getattr(self, "_lg", None):   # (your Pokemon out on Let's Go)
+                __import__("src.world.lets_go", fromlist=["tick"]).tick(self)
             if self.mode in ("WALKUP", "SWARM"):   # (walking up to you; the swarm's battle on the map)
                 self._npc_tick()
                 self._wu_tick() if self.mode == "WALKUP" else self._sw_tick()
@@ -6218,6 +6238,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         from src.world import paldea_synchro as _syn   # (Paldea G11, 12-15: synced with your lead in the Terarium - you're it)
         if _syn.on(self) and self.lead() is not None:
             _me = self._follower_img(self.lead(), self.facing)
+            if _me is not None and getattr(self, "_lg", None):   # (you've dashed out at a wild one: LET'S GO, synced)
+                return self._sprite(("synced_out", _me.get_size()), lambda: pygame.Surface(_me.get_size(), pygame.SRCALPHA))
             if _me is not None:
                 return _me
         on = getattr(self, "_on_stones", None) if hasattr(self, "run") else None   # (towns borrow this: no stones there)
@@ -6474,6 +6496,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         from src.pokemon import rowdy
         from src.world import rides, paldea_synchro
         if rides.on_partner(self) or paldea_synchro.on(self):   # (synced: it's you - Paldea G11, 12-15)
+            return None
+        if getattr(self, "_lg", None):   # (out on Let's Go: src/world/lets_go.py)
             return None
         return rowdy.in_party(self.game.story_manager) or self.lead()
 
@@ -7000,7 +7024,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         from src.world import scenery as _scenery
         me = _scenery.grass_hide(self, me)   # (in tall grass: your legs hidden, 12-14)
         drawn = []  # (bottom, image, rect): the lower one in front
-        surfing = self._on_surf() or (self.anim > 0 and self._on_surf(self.anim_from))
+        surfing = (self._on_surf() or (self.anim > 0 and self._on_surf(self.anim_from))) \
+            and not __import__("src.world.paldea_synchro", fromlist=["on"]).on(self)   # (synced, you swim yourself: 12-15)
         _mine = len(drawn)   # (from here: you and your Pokemon, drawn again over the top layer while you're up on a bridge)
         _partner_at = None
         _trail = {}   # (index in drawn: (from, to) tiles, for your Pokemon and companions)

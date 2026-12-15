@@ -357,7 +357,7 @@ class Pad:
             return self._press("X", own, True)
         if self.walking():
             return self._press("X", pygame.K_m, True)
-        if name in ("HomeMenuState", "MenuGridState"):
+        if name in ("HomeMenuState", "DeviceMenuState", "MenuGridState"):
             return self._press("X", pygame.K_ESCAPE)
         if name == "DungeonState" and s.mode == "CHOICE":   # (which Ball)
             return self._press("X", pygame.K_b, True)

@@ -38,7 +38,7 @@ for t in "${names[@]}"; do
   mkdir -p "$RUN"; f=$RUN/check_$(fname "$t").py; L=$RUN/$(fname "$t").log
   build "$t" "$f"
   s=$SECONDS
-  if [ "${t#walk:}" != "$t" ]; then timeout 900 python "$f" $O > "$L" 2>&1; else timeout 1500 python "$f" $O > "$L" 2>&1; fi   # (scratch stays $O: the playthroughs keep their saves there)
+  timeout $(limit "$t" 1500 900) python "$f" $O > "$L" 2>&1   # (a walk: 900 s) (scratch stays $O: the playthroughs keep their saves there)
   ex=$?
   n=$(count "$t" "$L" $ex 2> "$RUN/note.txt")   # (its notes printed under its own line)
   total=$((total + n))

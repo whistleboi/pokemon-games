@@ -30,7 +30,7 @@ take_slot() {   # take_slot: wait for a free slot; prints its folder
   done
 }
 one() {   # one <name>: run it into its log, its time and exit code on the last two lines
-  local t=$1 n=$(fname "$1") s lim=2400 slot
+  local t=$1 n=$(fname "$1") s lim=$(limit "$1" 2400) slot
   mkdir -p "$O/par_$n"   # (its scratch folder stays out/par_<name>: the playthroughs keep their saves there)
   build "$t" "$RUN/check_$n.py"
   slot=$(take_slot)

@@ -235,7 +235,8 @@ def resort(maps):
                                  "lines": [f"{admin}: Whoa there! Watch where your little friend's running!",
                                            f"{admin}: Hey, you're the kid who stopped us. {team}'s over that now. Here, take this. Boss's orders!"],
                                  "event": {"lines": [f"You received the {stone.title()}!"], "gift_item": {stone: 1},
-                                           "flag": f"got_{stone.lower()}_frontier"}}]})
+                                           "flag": f"got_{stone.lower()}",   # (the floor's glint's own flag: one of each stone, 12-15)
+                                           "done": [f"{admin}: Huh? You've already got a {stone.title()}? Then we're square, kid."]}}]})
     m["scenes"] = scenes
 
 

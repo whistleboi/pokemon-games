@@ -273,7 +273,7 @@ _forms.mark_trainer_team(_mt, _mig)
 check([getattr(p, "held_item", None) for p in _mt] == ["ORAN_BERRY"], f"Poke Fan Miguel's Skitty holds its Oran Berry ({[getattr(p, 'held_item', None) for p in _mt]})")
 _nolv = [(k, t.get("name")) for k, a in _area.items() if isinstance(a, dict) and str(a.get("region", "")).upper() == "HOENN"
          for t in a.get("trainer_pool") or [] if isinstance(t, dict) and t.get("team") and not t.get("levels")
-         and not t.get("levels_by_version") and not t.get("team_by_version") and not t.get("party_level")]   # (party_level: the Trainer Hill's, at your team's level as Emerald)
+         and not t.get("levels_by_version") and not t.get("team_by_version") and not t.get("party_level") and not t.get("facility")]   # (party_level: the Trainer Hill's, at your team's level as Emerald)
 check(len(_nolv) <= 1, f"every Hoenn trainer has set levels (was 41 on the area's level; left: {_nolv})")
 _sid = _area["EVER_GRANDE_CITY"]["gym"]["trainers"][0]["rematch"]
 check(_sid["team"][0] == 560 and _sid.get("movesets", {}).get("560"), f"Sidney's second round: ORAS's Scrafty, with its moves ({_sid['team']})")

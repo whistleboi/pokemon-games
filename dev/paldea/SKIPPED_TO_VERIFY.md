@@ -499,7 +499,7 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 - The trip home is one line. You wake in your dorm and Briar is in Classroom 1-4.
   - Briar's book is a line, not an item.
   - The Tera Orb not needing a recharge is not ours: ours never needs one.
-  - The Stellar Tera Pokemon now in the Terarium are only Briar's line, not added yet.
+  - The Stellar Tera Pokemon now in the Terarium are only Briar's line, not added yet. **Done 12-15 (sign-off 6): 12 crystals.**
   - The man at the front gate is the epilogue's hook (D5).
 - Gone: the menu-era Terapagos in the Zero Lab's deep room, and Blueberry Academy's "Briar's Expedition" menu button. The menu-era AREA_ZERO_UNDERDEPTHS entry in paldea_area_data.json still stands but nothing leads to it.
 - The Journal: three SIDE missions for The Indigo Disk - indigo_m0 Blueberry Academy (Cyrano's invitation to Kieran as Champion), indigo_m1 The Hidden Treasure, indigo_m2 Terapagos.
@@ -1042,7 +1042,7 @@ Still to verify:
 ## Gaps G11 (12-15, paldea-2): Synchro Machine, camera, League Card, group quests
 - Synchro Machine (src/world/paldea_synchro.py): Synclaire in the Central Plaza gives it after Terapagos (Bulbapedia: after her trial test, post-Indigo Disk). Used from the Bag in the Terarium, you walk as your lead Pokemon (its follower sheet) with nobody behind you; leaving the Terarium ends it. Ours, to verify:
   - Synclaire's sheet is a Blueberry student stand-in, and her spot is ours.
-  - Not built: synced Auto Battles, flight/gliding, swimming, the ball, sprinting. Synced, you battle as ever.
+  - Not built: synced Auto Battles, flight/gliding, swimming, the ball, sprinting. Synced, you battle as ever. **Done 12-15 (sign-off 8), but for the ball to push.**
   - Engine hooks (shared files): dungeon.py `_player_img` and `follower`, walk_town.py `follower`, bag.py.
 - Rotom Phone (src/world/paldea_phone.py): a Key Item from your first day at the Academy, given with the Flying Taxi (story.py).
   - Camera: you and a Pokemon over the map where you stand, using the Photo Club's composer with the live view as the backdrop. Scarlet's free camera, stickers and filters aren't built.
@@ -1196,3 +1196,9 @@ Every line above was sorted against main 0b53e902d; the sorted list and Jordan's
 - Fixed: a solid model in the way ("prop:") wasn't drawn on routes, only in towns: the Loyal Three Monument and Alola Route 15's sea rocks.
 - Fixed before it went out: a Pokemon standing on water made its whole map work out its heights again (Casseroya: minutes). A map's "wet" list keeps the tile water.
 - To look at: no falling water seen at Cascarrafa from the channel (77,69); white gaps where the sea meets South Province (Area Six); the Dreaded Den's black surroundings and flat ground; Area Zero's hard white cloud edge. Jordan has the pictures (PALDEA_LOOKS_12-15.md in the hub's notes).
+
+## Sign-off 6 and 8 (12-15): Stellar, the Synchro Machine
+- Stellar: Medali's chef cooks 50 Stellar Tera Shards (the crystals give 10 each; the Item Printer's Master Ball tier prints them). Ogerpon and Terapagos keep their own Tera Types. Tera Blast is 100 power then and lowers the user's Attack and Sp. Atk. The 19 Tera Shards and the Synchro Machine have Scarlet's own Bag icons.
+- Synced, you do what your lead can: run (as fast as the ride's Dash), swim (a Water type, or one that knows Surf), hop low steep faces, glide (a Flying type or one that Levitates: off any steep face, and over what bars the way, 15 tiles at most). No climbing. The rule for who swims and flies, and the 15, are ours.
+- Synced battles: LET'S GO sends you at the nearest wild Pokemon you can beat, one round, then back where you stood. Touching a wild one is still a normal battle (to verify: Scarlet's synced Pokemon only auto battles).
+- To verify: the Coastal Biome's far north-west corner draws sand on water tiles and sea on land tiles.

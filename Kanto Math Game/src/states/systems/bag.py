@@ -512,7 +512,8 @@ class BagState(GameState):
 
         if item_key == "SYNCHRO_MACHINE":   # (Paldea G11, 12-15: you as your lead in the Terarium - src/world/paldea_synchro.py)
             from src.world import paldea_synchro
-            self._back_to_bag([paldea_synchro.toggle(self.game.story_manager)])
+            _on = getattr(self.previous_state, "_on_surf", None)   # (the map you came from: not while out on the water)
+            self._back_to_bag([paldea_synchro.toggle(self.game.story_manager, bool(hasattr(self.previous_state, "run") and _on and _on()))])
             return
 
         if item_key == "CELESTICA_FLUTE":   # (Hisui's rides: pick one, or get down - src/world/hisui_rides.py, 12-02)
