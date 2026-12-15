@@ -106,8 +106,8 @@ _ok_stock = all(len({k for k, _c, _s in st}) == 4 and all(_trp.PRICES[k][0] == c
 check(len(_tv) == 8 and {p["event"]["trap_vendor"] for p in _tv} == set(range(8)) and set(_trp.TRAP_VENDORS) <= set(_tvs) and _ok_stock,
       f"eight trap vendors at Platinum's spots; each sells 4 traps a day (the Digger Drill's slot left out with the bases), priced in trap_prices.c's colour and size ({_st[0]})")
 r = route("GRAND_UNDERGROUND", "ETERNA_CITY", {})
-story.story_flags[_sph4.POUCH] = [["BLUE", 2], ["BLUE", 20], ["RED", 30], ["PRISM", 15]]
 _k, _c, _s = next(o for o in _st[0])
+story.story_flags[_sph4.POUCH] = [["BLUE", 2], [_c, _s], ["RED", 30], ["PRISM", 15]]   # (the day's own price: some days' first trap wanted a colour not here, 12-15)
 _pay = _trp.payers(story, _c, _s)
 _b1 = _trp.buy(story, _k, _pay[0][0]) if _pay else None
 _left = len(_sph4.pouch(story))
@@ -162,6 +162,8 @@ check(len(_sp) == 24 and all(_size[_lab[t]] >= 1000 for t in _sp) and _tr and _f
       and not _said4 and [_tr[0][0], _tr[0][1]] in _trp.sprung(story),
       f"each day 24 traps lie buried in the tunnels; step on one and it springs, once ({_tr}, {_first[0][:1]})")
 # the effects: a move trap slides you up to 27 tiles (to the wall), a hurl trap 45; a hole holds you 8 steps; reverse turns them
+r.run.player = next((x, y) for y, row in enumerate(_ua) for x in range(1, len(row) - 6)   # (always the same open spot: the day's trap may face a wall)
+                    if _size.get(_lab.get((x, y)), 0) >= 1000 and all(r.run.floor.walkable(x + k, y) and r.run.floor.mover_at(x + k, y) is None for k in range(6)))
 _x0 = r.run.player
 _trp.spring(r, "MOVE_RIGHT")
 _mv = r.run.player[0] - _x0[0]

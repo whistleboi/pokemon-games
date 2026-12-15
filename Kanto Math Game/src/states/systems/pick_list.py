@@ -30,7 +30,10 @@ class PickListState(GameState):
         self.title_h = 44
         self.shown = max(1, min(len(self.rows) + 1, (h - 40 - self.title_h - 28) // ROW_H))
         ph = self.title_h + self.shown * ROW_H + 28
-        self.panel = pygame.Rect(w - 176 - PANEL_W, max(12, min(84, h - ph - 12)), PANEL_W, ph)
+        # (a long row widens the box to its left, never past the screen: a French dish and its price ran out of it, 12-15)
+        pw = max([PANEL_W] + [f["label"].size(str(b.text))[0] + 76 for b in self.rows] + [f["label"].size(str(title))[0] + 40])
+        pw = min(pw, w - 176 - 12)
+        self.panel = pygame.Rect(w - 176 - pw, max(12, min(84, h - ph - 12)), pw, ph)
         self.cursor, self.top = 0, 0
         self._layout()
 

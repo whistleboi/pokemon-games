@@ -2129,6 +2129,13 @@ for _b in _CONTENT["balls"]:
     _gift = {"balls": _b["num"]} if _b["item"] == "POKE_BALLS" else {_b["item"]: _b["num"]}
     _nm = _b["name"] if _b["num"] == 1 else "%s x%d" % (_b["name"], _b["num"])
     _ball(_BY_GEO[_b["map"]], _b["x"], _b["y"], _b["flag"], _gift, _nm.replace("é", "e"))
+# The file's three balls of materials (the reader skips them: no item of ours has these names; sign-off 12-15), into the
+# materials case (src/world/paldea_lp.py) the way a roaming Gimmighoul's coins go.
+for _mk, _x, _y, _mat, _n in (("MESAGOZA_EAST", 94, 184, "Gimmighoul Coin", 15), ("WEST_THREE", 282, 223, "Murkrow Bauble", 1),
+                              ("DALIZAPA", 247, 114, "Meditite Sweat", 1)):
+    _fl = "pd_mat_" + _mk.lower()
+    _add(_BY_GEO[_mk], _x, _y, {"text": "Item ball", "action": "EVENT", "no_tag": True, "_look": BALL, "flag_condition": "not " + _fl,
+                                "event": {"world": "paldea_others", "material": _mat, "n": _n, "flag": _fl}})
 # Nemona's house drew flat: four floor tiles by the side walls (row 2) have no floor triangles under their middles,
 # so the live scene's "covers" test failed. Shut them and the whole house is drawn in Scarlet's 3D.
 _NH = CP["rooms"]["nemona_house"]
@@ -2200,8 +2207,8 @@ def _shop_room(kind, out_xy):
 
 
 def _meal_clerk(name, kind, line):
-    """A food counter: region-paldea's meals (src/world/meals.py) - the sweets stands eat from the patisserie's menu."""
-    meal = {"churros": "patisserie", "crepes": "patisserie", "ice cream": "patisserie"}.get(kind, kind.lower())
+    """A food counter: region-paldea's meals (src/world/meals.py), each chain's own menu (Scarlet's)."""
+    meal = kind.lower()
     return {"text": name, "action": "EVENT", "_look": CLERK,
             "event": {"world": "meals", "meal": meal, "shop": name, "lines": [line]}}
 
@@ -3172,6 +3179,11 @@ LAB.setdefault("barred", []).append({"tiles": [list(_ld)], "until": {"condition"
                                      "lines": ["(The lift won't move. Someone is waiting in the hall.)"]})
 # Booster Energy on the hall floor (as in Scarlet - IGN's Way Home: an item in the Zero Lab's hall; the hall's east side, ours)
 _ball(LAB, *_spot(LAB, 25, 8), "pd_zero_lab_booster", {"BOOSTER_ENERGY": 1}, "Booster Energy")
+# The Professor's research note (sign-off 12-15: Scarlet's notes lie about this hall; words our own): the Poke Ball lock the AI
+# Professor uses at the end. On the workbench south-west of the lift (a shut tile of the file's own).
+_at_desk(LAB, 13, 11, [_say("Research note", "(The Professor's research note. \"The Ball lock works. While it runs, no Poke Ball opens but those "
+                                "registered to my own ID.\")", "(\"If anyone ever comes to switch off the machine, their Pokemon won't "
+                                "be able to help them...\")", _look="none", no_tag=True)])
 DEEP = _base("ZERO_LAB_DEEP", room=True)
 _dl = _spot(DEEP, 50, 2)   # (the time machine room's lift, back up)
 DEEP["art"][_dl[1]][_dl[0]] = "v"
@@ -3760,6 +3772,11 @@ for _cv in [c for c in K_CAVES if not K_MOUTHS.get(c)]:   # (12-09: a cave no mo
         K_MOUTHS[_cv] = [(_best[1], _best[2], _best[3])]
 # (12-12: Oni Mountain Cave's south mouth was in the neck between the mountain and the nook north of it)
 _mouth_aside(K1["ONI_MOUNTAIN"], (284, 300), (283, 300), K1["ONI_MOUNTAIN_CAVE"])
+# (12-15, G13: Chilling Waterhead's two ends, which Fezandipiti's chase goes in by and comes out of - the high one off the
+#  ledge where it is sighted, floors at 160 tiles both sides, and the low one over Fellhorn Gorge, at 87; the cut left 3-6
+#  tiles without a floor in each, so no mouth was found there)
+_mouth("ONI_MOUNTAIN", K1["ONI_MOUNTAIN"], (398, 177), "CHILLING_WATERHEAD", K1["CHILLING_WATERHEAD"], (35, 51))
+_mouth("ONI_MOUNTAIN", K1["ONI_MOUNTAIN"], (478, 170), "CHILLING_WATERHEAD", K1["CHILLING_WATERHEAD"], (112, 41))
 # (12-12, F10's leftovers: the cave's two shafts, climbed on your ride once Dondozo's fallen - the pool's east shore up to the
 #  middle hall, and the hall up to the high hall's ledge. Jumping down needs no climb)
 for (_lo, _at_lo), (_hi, _at_hi) in ((("ONI_MOUNTAIN_CAVE", (41, 39)), ("ONI_MOUNTAIN_CAVE_MIDDLE", (39, 41))),
@@ -4220,7 +4237,7 @@ _K_HINTS = (("Boy", "sheet:b2_c1.png", _kpts["pos_talk_kaifuku"][0] + 3, _kpts["
             ("Old man", "sheet:b2_c79.png", 8, 40, "pd_kt_hint_munki",
              "Old man: The monkey one? It was by Wisteria Pond, at the far south-east of Wistful Fields."),
             ("Woman", "sheet:b2_c20.png", 41, 36, "pd_kt_hint_fez",
-             "Woman: That beautiful bird flew up Oni Mountain - into the big cave on its west side, Chilling Waterhead."))
+             "Woman: That beautiful bird? I saw it flying round the top of Oni Mountain, on the east side - by the big cave up there."))
 for _nm, _lk, _hx, _hy, _hf, _hl in _K_HINTS:
     _add(MT, _hx, _hy, [{"text": _nm, "action": "EVENT", "_look": _lk, "condition": ["pd_kt_munki1", "not:" + _hf],
                           "event": {"lines": [_hl], "flag": _hf}},
@@ -4228,20 +4245,37 @@ for _nm, _lk, _hx, _hy, _hf, _hl in _K_HINTS:
 MT.setdefault("scenes", []).append({"trigger": "enter", "condition": ["pd_kt_munki1", "not:pd_kt_og_town"], "flag": "pd_kt_og_town",
                                     "cast": [], "call": ["(Ogerpon follows you into Mossui Town, hiding behind you. The villagers stare...)",
                                                          "Carmine: Ask around - somebody must've seen where the Loyal Three went."]})
-# the Loyal Three, grown huge like Titans (Carmine fights alongside you in Scarlet; here your team alone): their masks back
-_K_THREE = (("PARADISE_BARRENS", "Okidogi", "okidogi", 1014, "pd_kt_hint_oki", "pd_kt_okidogi", _spot(PB, len(PB["art"][0]) // 2, 20)),
-            ("WISTFUL_FIELDS", "Munkidori", "munkidori_2", 1015, "pd_kt_hint_munki", "pd_kt_munki2",
+# the Loyal Three, grown huge like Titans (Carmine fights alongside you): their masks back. "big": the size each stands at in
+# Scarlet's own scenes (sdc01_3gods_a / _b / _c: 3, 4.5 and 3.75 times)
+_K_THREE = (("PARADISE_BARRENS", "Okidogi", "okidogi", 1014, 3.0, ["pd_kt_hint_oki"], "pd_kt_okidogi", _spot(PB, len(PB["art"][0]) // 2, 20)),
+            ("WISTFUL_FIELDS", "Munkidori", "munkidori_2", 1015, 4.5, ["pd_kt_hint_munki"], "pd_kt_munki2",
              _spot(WF, len(WF["art"][0]) - 30, len(WF["art"]) - 30)),
-            ("CHILLING_WATERHEAD", "Fezandipiti", "fezandipiti", 1016, "pd_kt_hint_fez", "pd_kt_fezan", None))
+            # (G13, 12-15: outside the cave's low mouth, over Fellhorn Gorge - the file's spot is (491, 158), across the seam)
+            ("ONI_MOUNTAIN", "Fezandipiti", "fezandipiti", 1016, 3.75, ["pd_kt_hint_fez", "pd_kt_fez_seen"], "pd_kt_fezan", _spot(OM, 486, 158)))
 K_THREE_AT = {}
-for _gk, _nm, _ek, _pid, _hf, _vf, _at in _K_THREE:
-    _m = K1[_gk]
-    if _at is None:   # (Fezandipiti: inside Chilling Waterhead, by its far mouth - the light at the end, as in Scarlet)
-        _mo = max(((x, y) for y, r in enumerate(_m["art"]) for x, c in enumerate(r) if c in _m["exits"]), key=lambda t: t[0] - t[1])
-        _at = _spot(_m, _mo[0], _mo[1] + 3)
+for _gk, _nm, _ek, _pid, _big, _hf, _vf, _at in _K_THREE:
     K_THREE_AT[_nm] = (_gk, _at)
-    _add(_m, *_at, [_ev(_nm, "mon:%d" % _pid, "kitakami_" + _ek + _sfx, [_hf, "not:" + _vf, _c], color="RED")
-                    for _sfx, _c in (("", _OLD), ("_strong", _NEW))])
+    _add(K1[_gk], *_at, [_ev(_nm, "mon:%d" % _pid, "kitakami_" + _ek + _sfx, _hf + ["not:" + _vf, _c], color="RED", big=_big)
+                         for _sfx, _c in (("", _OLD), ("_strong", _NEW))])
+# G13 (Jordan 12-15): Fezandipiti sighted, as Scarlet stages it (sdc01_3gods_c_before): stepping out on the mountain's high east
+# ledge - its event spot, tile (410, 173) - you see it hanging in the air off the edge at (422, 177), 3.75 times its size, 327 m
+# up; it calls, and flies off past you into the cave's high mouth. You follow it down through Chilling Waterhead and out of
+# the low one, where Carmine catches up and the battle starts (sdc01_3gods_c).
+K_FEZ_SKY, K_FEZ_MOUTH = [422, 177], [398, 177]
+OM["scenes"].append({
+    "trigger": {"zone": _zone(OM, 410, 173, 6)}, "condition": ["pd_kt_hint_fez", "not:pd_kt_fez_seen", "not:pd_kt_fezan"], "flag": "pd_kt_fez_seen",
+    "cast": [{"sheet": "mon:1016", "from": K_FEZ_SKY, "to": K_FEZ_SKY, "fly": True, "big": 3.75, "air": 163.5, "cry": 1016,
+              "look": [420, 181, 162.5], "wait": 70, "lines": ["Fezandipiti: Yip-ip-ippy!"], "stay": True},
+             {"as": 0, "path": [K_FEZ_MOUTH], "fly": True, "big": 3.75, "air": [163.5, 161.2], "look": [406, 182, 161.0]},
+             {"you": [], "face": "l", "look": "you",
+              "lines": ["(Fezandipiti flew into the cave! It must come out somewhere on the far side - after it!)"]}]})
+for _sfx, _c in (("", _OLD), ("_strong", _NEW)):
+    OM["scenes"].append({
+        "trigger": {"zone": _zone(OM, 483, 164, 6)}, "condition": ["pd_kt_fez_seen", "not:pd_kt_fez_on", "not:pd_kt_fezan", _c], "flag": "pd_kt_fez_on",
+        "cast": [{"you": [], "look": [485, 162, 88.0], "wait": 80},   # (there it is, over the gorge)
+                 _cast(OM, CARMINE, (479, 169), ["Carmine: There you are! And there's Fezandipiti - look at the size of it!",
+                                                 "Carmine: No more flying off. Let's get that mask back, together!"], stay=True, look="you",
+                       then="event:kitakami_fezandipiti" + _sfx)]})
 MT["scenes"].append({"trigger": "enter", "condition": ["pd_kt_okidogi", "pd_kt_munki2", "pd_kt_fezan", "not:pd_kt_hailed"], "flag": "pd_kt_hailed",
                      "cast": [], "call": ["(The whole village has gathered. They've heard what the Loyal Three really were...)",
                                           "Villager: Ogerpon... we were wrong about you. For all these years. Thank you, ogre of Kitakami.",
@@ -5839,7 +5873,8 @@ for _nm, _sh, _pt, _at, _tm, _lv in MOCHI_VILLAGERS:
 # battle (a legend battle: knocked out uncaught, it's back the next day). The morning: everyone themselves again,
 # pd_mochi_night cleared (the night tint off), pd_mochi_done - Mochi Mayhem complete; Nemona, Arven and Penny can be invited
 # to the League Club from now (src/world/blueberry_club.py AFTER_MOCHI).
-M_PLAZA = K_SIGN_1
+M_PLAZA = (K_VIEW[0], K_VIEW[1] + 5)   # (sign-off 12-15: before the monument, as in Scarlet; it was the signpost, 40 tiles west.
+#  Pecharunt floats at the shrine's foot, Nemona guards it three tiles south, you come from the south: the shrine's own tiles are shut)
 M_NEMONA = _spot(AH, M_PLAZA[0], M_PLAZA[1] - 3)
 M_PECHA = _spot(AH, M_PLAZA[0], M_PLAZA[1] - 6)
 _CROWD = [(-5, -4), (-6, -1), (-5, 2), (5, -4), (6, -1), (5, 2), (-3, -6), (3, -6)]

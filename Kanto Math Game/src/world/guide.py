@@ -112,6 +112,11 @@ def current_step(game, mission):
             continue
         if s.get("when") and not _ok(story, s["when"]):
             continue
+        if s.get("rift_core"):   # (a Hyperspace rift's core, somewhere new each visit - the survey's goal; 12-15)
+            core = (story.story_flags.get("hyperspace_run") or {}).get("core")
+            if not core:
+                continue
+            s = dict(s, area=core[0], at=[core[1], core[2]])
         label = mission_words(story, (mission or {}).get("id"), s.get("label"))
         s = dict(s, label=label) if label != s.get("label") else s
         _mi = ((game.loader.area_data.get("STORY_PROGRESSION", {}).get(s.get("area")) or {}).get("mirage") or {}).get("area")
@@ -123,7 +128,7 @@ def current_step(game, mission):
 
 WALKED_REGIONS = {"KANTO", "ORANGE", "JOHTO", "HOENN", "ORRE", "UNOVA", "SINNOH", "KALOS", "ALOLA", "LUMIOSE", "HISUI", "GALAR", "PALDEA"}  # (Paldea: 12-12, every story, Teal Mask, Indigo Disk and Mochi Mayhem step led to from the one before - journal_paldea; Galar: 12-08, its full playthrough Postwick to Leon passed with 0 stuck on region/galar 82df42a80; Hisui: 12-02, its story on the walked maps (main b9b102e72), the Journal over its own lifts and gate guards - the hub; Lumiose: 12-01, Legends Z-A as its own region on Kalos's walked Lumiose maps, its missions moved from Kalos (Jordan via the hub; claude/lumiose-region); Alola: 12-01, its full playthrough (a Moon game, bedroom to the Hall of Fame) passed with 0 stuck on region/alola-ahead-2 10ca40dfa, main 26c2fa9dd - Jordan's "merge whenever safe" via the hub; Kalos: 12-01, its full playthrough Vaniville to Diantha passed with 0 STUCK on region/kalos b51f20e4d; Sinnoh: 11-25, its full playthrough Twinleaf to Cynthia passed with 0 stuck, 0 skips on main 8e3ee2763 - Journal J3; Unova: 11-25, its full playthrough Aspertia to Iris and the Hall of Fame passed with 0 stuck points on main 5c7fe040 - Journal J4; Orre: 11-24, its playthrough to the Champion passed with 0 stuck points, main 3a633ad5d - Journal J5; Orange: 11-17, its walked maps from 5.7, batch by batch; Johto: 11-22, after its playthrough passed, Jordan: "Yes, add Johto"; Hoenn: 11-24, its playthrough Littleroot to Steven passed with 0 stuck points - Dev Map M6) (regions whose Journal is led over the walked maps' own ways out, not the old menus' jumps: each joins after its own scripted playthrough)
 MAP_LINKS = {"PALDEA"}   # (regions whose walked maps' own ways out are the only links: Paldea's menu buttons are older than its maps - Los Platos' led to Area Three, and the marker went round by sea; 12-12)
-PEOPLE_LINKS = {"UNOVA", "ALOLA", "HISUI", "GALAR", "PALDEA"}  # (Galar 12-08: its Gym Receptionists, League staff, Rose Tower's monorail and lifts, the trains and the Flying Taxi are people with a "travel"; Hisui 12-02: its gate guards, wardens and Volo's lifts; Alola 12-01: its ferries, boats and rides are people with a "travel"; regions whose walked maps' people with a "travel" count as ways in the Journal's plan: Unova, built map-first; 11-25)
+PEOPLE_LINKS = {"UNOVA", "ALOLA", "HISUI", "GALAR", "PALDEA", "LUMIOSE"}  # (Lumiose 12-15: the Wild Zone gates' staff and Hyperspace's portal; Galar 12-08: its Gym Receptionists, League staff, Rose Tower's monorail and lifts, the trains and the Flying Taxi are people with a "travel"; Hisui 12-02: its gate guards, wardens and Volo's lifts; Alola 12-01: its ferries, boats and rides are people with a "travel"; regions whose walked maps' people with a "travel" count as ways in the Journal's plan: Unova, built map-first; 11-25)
 _WAYS = {}
 
 
@@ -628,6 +633,9 @@ def _ok(story, cond, area=None):
         return not _ok(story, c[4:], area)
     if c in ("can_exit", "can_battle", "has_balls", "has_trainers", "can_fish"):
         return True
+    if c.startswith("here:"):   # (a way-point only while you're in that place - "here:HYPERSPACE_LUMIOSE_*": any of them; 12-15)
+        at = str(story.current_area_key or "")
+        return at.startswith(c[5:-1]) if c.endswith("*") else at == c[5:]
     if c == "boss_defeated" and area:  # (the route's own Pokemon asleep across the way: Route 12's Snorlax)
         return bool(story.story_flags.get(f"{area}_boss_defeated"))
     if c == "no_trainers" and area:  # (every trainer of the route beaten: Nugget Bridge)
@@ -679,6 +687,10 @@ def travel_targets(game, ev, area_key=None, open_only=True):
     if ev.get("world") == "blueberry_story" and ev.get("fly"):   # (the flight between the academies: Cyrano, Blueberry's desk; 12-12)
         from src.world.blueberry_story import DEST
         out += [DEST[ev["fly"]]] if ev["fly"] in DEST else []
+    if ev.get("world") == "kalos_story" and ev.get("wild_zone") is not None:   # (Lumiose's Wild Zone gates: the zone open now -
+        from src.world import kalos_wild_zones as _wz                           #  a mission's own zone is held open; 12-15)
+        _n = _wz.today(game.story_manager, int(ev["wild_zone"]))
+        out += [_wz.area(_n)] if _n else []
     for c in ev.get("travel_choices") or []:
         if isinstance(c, dict) and isinstance(c.get("to"), str) and c["to"] not in out \
                 and (not open_only or _ok(game.story_manager, c.get("requires"), area_key)):

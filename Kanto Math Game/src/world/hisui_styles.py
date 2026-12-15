@@ -122,7 +122,7 @@ def seed_menu(state, game, story, show):
     """Zisu: "Master a move" - a Seed of Mastery on one of your Pokemon's moves."""
     from src.states.systems.pick_list import PickListState
     if story.inventory.get(SEED, 0) <= 0:
-        return show(["Zisu: You'll need a Seed of Mastery for that. Lost satchels and Vessa's wisps turn them up."])
+        return show(["Zisu: You'll need a Seed of Mastery for that. Vessa gives them for the wisps you find."])
     team = [(p.display_name.upper(), i) for i, p in enumerate(story.player_team) if p is not None and unmastered(p)]
     if not team:
         return show(["Zisu: Your Pokemon have mastered every move they know. Impressive!"])
