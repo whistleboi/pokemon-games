@@ -395,8 +395,11 @@ class StoryManager:
         if condition.startswith(("dex_seen:", "dex_caught:")):   # (a region's whole Pokedex seen / caught there, mythicals aside:
             kind, region = condition.split(":", 1)                  #  B2W2's Juniper - the Permit, the Oval Charm; 11-29)
             from src.world import feats, medals
+            top = 649
+            if region.upper().startswith("NATIONAL:"):   # ("dex_caught:NATIONAL:721": X's Game Director - the Shiny Charm,
+                region, top = "NATIONAL", int(region.split(":", 1)[1])   #  Diancie / Hoopa / Volcanion aside; 12-14)
             if region.upper() == "NATIONAL":   # (B2W2's National Pokedex: 1-649, caught anywhere - the Shiny Charm)
-                want = set(range(1, 650)) - medals.MYTHICAL
+                want = set(range(1, top + 1)) - medals.MYTHICAL - {719, 720, 721}
                 if kind == "dex_caught":
                     return want <= feats._owned_ids(self)
             else:
