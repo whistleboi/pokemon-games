@@ -263,6 +263,8 @@ def wild_html(f):
     if w["water"]:
         out.append(wild_table(w["water"], "On the water" if (w["land"] or w["zones"]) else "Available Pokémon (water)", water=True,
                               band=band, fixed_land=fixed))
+    if w.get("tera"):
+        out.append(tera_table(w["tera"]))
     if w.get("hordes"):
         out.append(horde_table(w["hordes"]))
     if w.get("shadows"):
@@ -270,6 +272,27 @@ def wild_html(f):
     if w.get("dexnav"):   # (Hoenn's DexNav and Sinnoh's Poke Radar)
         out.append(dexnav_table(w["dexnav"], band))
     return "".join(out)
+
+
+def tera_table(rows):
+    """Paldea's wild Tera Pokemon here, and the Terarium's Stellar crystals (facts.tera_of)."""
+    out = ""
+    one = sorted((r for r in rows if r["tera"] != "Stellar"), key=lambda r: r["mons"][0]["lv"])
+    if one:
+        body = "".join(f'<tr><td>{mon_cell(r["mons"][0])}</td><td>{esc(r["tera"])}</td><td>{r["mons"][0]["lv"]}</td>'
+                       f'<td>{esc(r["where"])}</td></tr>' for r in one)
+        out += ('<div class="frame"><table><caption>Wild Tera Pokémon</caption><thead><tr><th>Pokémon</th><th>Tera Type</th>'
+                f'<th>Level</th><th>Where</th></tr></thead><tbody>{body}</tbody></table>'
+                '<p class="small">Back every day. See <a href="#mechanic-paldea-wild-tera">Wild Tera Pokémon</a>.</p></div>')
+    star = [r for r in rows if r["tera"] == "Stellar"]
+    if star:
+        body = "".join(f'<tr><td>{mon_cell(r["mons"][0])} Lv {r["mons"][0]["lv"]}</td><td>'
+                       + ", ".join(f'{mon_link(m["id"], m["name"])} Lv {m["lv"]}' for m in r["mons"][1:])
+                       + f'</td><td>{esc(r["where"])}</td></tr>' for r in star)
+        out += ('<div class="frame"><table><caption>Stellar Pokémon (after The Indigo Disk)</caption><thead><tr><th>First</th>'
+                f'<th>Then one of these each day</th><th>Where</th></tr></thead><tbody>{body}</tbody></table>'
+                '<p class="small">See <a href="#mechanic-paldea-wild-tera">Wild Tera Pokémon</a>.</p></div>')
+    return out
 
 
 def shadow_table(rows):
