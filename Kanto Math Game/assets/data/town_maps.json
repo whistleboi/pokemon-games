@@ -2806410,6 +2806410,9 @@
      "_look": "sheet:pd_clive_scarlet.png",
      "event": {
       "flag": "pd_clive",
+      "also_flags": [
+       "pd_star_night"
+      ],
       "lines": [
        "Clive: You did it - all five squad bosses! Operation Starfall's nearly done.",
        "Clive: Cassiopeia just messaged me. The big boss wants to meet you - here, in the schoolyard, after dark.",
@@ -2806433,6 +2806436,9 @@
      "_look": "sheet:pd_clive_violet.png",
      "event": {
       "flag": "pd_clive",
+      "also_flags": [
+       "pd_star_night"
+      ],
       "lines": [
        "Clive: You did it - all five squad bosses! Operation Starfall's nearly done.",
        "Clive: Cassiopeia just messaged me. The big boss wants to meet you - here, in the schoolyard, after dark.",
@@ -2912416,7 +2912422,7 @@
      "cccccc.....c.ccccc....c..cc.c......ccccc",
      "cccc.c.c...c..cc........c...c^..cccccccc",
      "cccc....c.c..................c......cccc",
-     "ccc.....ccc..................ccc.....ccc",
+     "ccc.....ccc.........N........ccc.....ccc",
      "cc.......ccc................ccc.......cc",
      "cc..........c..............c..........cc",
      "c...........cc............cc...........c",
@@ -2912533,7 +2912539,72 @@
         "not:pd_zero_landing"
        ]
       }
-     ]
+     ],
+     {
+      "text": "Warp panel",
+      "action": "EVENT",
+      "_look": "none",
+      "no_tag": true,
+      "event": {
+       "lines": [
+        "(A warp panel. Where to?)"
+       ],
+       "ask": "WARP TO?",
+       "cancel": [
+        "(You step off the panel.)"
+       ],
+       "travel_choices": [
+        {
+         "text": "Research Station No. 1",
+         "to": "PALDEA_AREA_ZERO_UPPER",
+         "land_floor": [
+          "station1",
+          14,
+          13
+         ],
+         "requires": [
+          "pd_zero_lock1"
+         ]
+        },
+        {
+         "text": "Research Station No. 2",
+         "to": "PALDEA_AREA_ZERO_LOWER",
+         "land_floor": [
+          "station2",
+          14,
+          13
+         ],
+         "requires": [
+          "pd_zero_lock2"
+         ]
+        },
+        {
+         "text": "Research Station No. 3",
+         "to": "PALDEA_AREA_ZERO_LOWER",
+         "land_floor": [
+          "station3",
+          14,
+          13
+         ],
+         "requires": [
+          "pd_zero_lock3"
+         ]
+        },
+        {
+         "text": "Research Station No. 4",
+         "to": "PALDEA_AREA_ZERO_DEPTHS",
+         "land_floor": [
+          "station4",
+          14,
+          13
+         ],
+         "requires": [
+          "pd_zero_lock4"
+         ]
+        }
+       ]
+      }
+     }
     ],
     "edge_to": {},
     "theme": "room",
@@ -2967622,7 +2967693,7 @@
          "(A journal.) The crystals here are tied to a being whose shell is made of hexagonal plates. I call what they do \"Terastallizing.\""
         ]
        },
-       "_look": "unseen",
+       "_look": "none",
        "no_tag": true
       }
      ],
@@ -2967635,7 +2967706,7 @@
          "(A journal.) My prototype Tera Orb won us funding, and a lab in the lighthouse near Cabo Poco. One day I'll come back down to the crater."
         ]
        },
-       "_look": "unseen",
+       "_look": "none",
        "no_tag": true
       }
      ],
@@ -2967643,7 +2967714,7 @@
       {
        "text": "Terminal",
        "action": "EVENT",
-       "_look": "unseen",
+       "_look": "none",
        "event": {
         "flag": "pd_zero_lock1",
         "lines": [
@@ -2967662,13 +2967733,13 @@
      {
       "text": "Bed",
       "action": "HEAL",
-      "_look": "unseen",
+      "_look": "none",
       "no_tag": true
      },
      {
       "text": "Warp panel",
       "action": "EVENT",
-      "_look": "unseen",
+      "_look": "none",
       "no_tag": true,
       "event": {
        "lines": [
@@ -2969036,7 +2969107,7 @@
          "(A journal.) The Tera Project goes on! We move into the Zero Lab this month - a smaller team, and the crystals make every experiment unstable."
         ]
        },
-       "_look": "unseen",
+       "_look": "none",
        "no_tag": true
       }
      ],
@@ -2969049,21 +2969120,21 @@
          "(A journal.) The crystals' power frightens our backers, but if we can harness it... paradise is ours to make."
         ]
        },
-       "_look": "unseen",
+       "_look": "none",
        "no_tag": true
       }
      ],
      {
       "text": "Bed",
       "action": "HEAL",
-      "_look": "unseen",
+      "_look": "none",
       "no_tag": true
      },
      [
       {
        "text": "Terminal",
        "action": "EVENT",
-       "_look": "unseen",
+       "_look": "none",
        "event": {
         "flag": "pd_zero_lock2",
         "lines": [
@@ -2969087,7 +2969158,7 @@
       {
        "text": "Terminal",
        "action": "EVENT",
-       "_look": "unseen",
+       "_look": "none",
        "event": {
         "flag": "pd_zero_lock2",
         "lines": [
@@ -2969112,7 +2969183,7 @@
      {
       "text": "Warp panel",
       "action": "EVENT",
-      "_look": "unseen",
+      "_look": "none",
       "no_tag": true,
       "event": {
        "lines": [
@@ -2969244,7 +2969315,7 @@
          "(A journal.) The time machine works - a Pokemon from the ancient past! I've named it Koraidon. What a gift."
         ]
        },
-       "_look": "unseen",
+       "_look": "none",
        "no_tag": true,
        "condition": [
         "world:paldea_story:scarlet"
@@ -2969258,7 +2969329,7 @@
          "(A journal.) The time machine works - a Pokemon from the far future! I've named it Miraidon. What a gift."
         ]
        },
-       "_look": "unseen",
+       "_look": "none",
        "no_tag": true,
        "condition": [
         "world:paldea_story:violet"
@@ -2969274,7 +2969345,7 @@
          "(A journal.) More ancient Pokemon come through each day. The paradise in the book is almost real - the three of us, happy, forever."
         ]
        },
-       "_look": "unseen",
+       "_look": "none",
        "no_tag": true,
        "condition": [
         "world:paldea_story:scarlet"
@@ -2969288,7 +2969359,7 @@
          "(A journal.) More future Pokemon come through each day. The paradise in the book is almost real - the three of us, happy, forever."
         ]
        },
-       "_look": "unseen",
+       "_look": "none",
        "no_tag": true,
        "condition": [
         "world:paldea_story:violet"
@@ -2969298,14 +2969369,14 @@
      {
       "text": "Bed",
       "action": "HEAL",
-      "_look": "unseen",
+      "_look": "none",
       "no_tag": true
      },
      [
       {
        "text": "Terminal",
        "action": "EVENT",
-       "_look": "unseen",
+       "_look": "none",
        "event": {
         "flag": "pd_zero_lock3",
         "lines": [
@@ -2969324,7 +2969395,7 @@
      {
       "text": "Warp panel",
       "action": "EVENT",
-      "_look": "unseen",
+      "_look": "none",
       "no_tag": true,
       "event": {
        "lines": [
@@ -2971401,7 +2971472,7 @@
          "(A journal, its pages torn.) Not enough hands, not enough time. He left not long after the boy was born. If only there were two of me."
         ]
        },
-       "_look": "unseen",
+       "_look": "none",
        "no_tag": true,
        "condition": [
         "world:paldea_story:scarlet"
@@ -2971415,7 +2971486,7 @@
          "(A journal, its pages torn.) Not enough hands, not enough time. She left not long after the boy was born. If only there were two of me."
         ]
        },
-       "_look": "unseen",
+       "_look": "none",
        "no_tag": true,
        "condition": [
         "world:paldea_story:violet"
@@ -2971431,7 +2971502,7 @@
          "(A journal, its pages torn.) My new assistant is as sharp as I am. Work has doubled. A second Koraidon came through the machine - this one is aggressive."
         ]
        },
-       "_look": "unseen",
+       "_look": "none",
        "no_tag": true,
        "condition": [
         "world:paldea_story:scarlet"
@@ -2971445,7 +2971516,7 @@
          "(A journal, its pages torn.) My new assistant is as sharp as I am. Work has doubled. A second Miraidon came through the machine - this one is aggressive."
         ]
        },
-       "_look": "unseen",
+       "_look": "none",
        "no_tag": true,
        "condition": [
         "world:paldea_story:violet"
@@ -2971456,7 +2971527,7 @@
       {
        "text": "Terminal",
        "action": "EVENT",
-       "_look": "unseen",
+       "_look": "none",
        "event": {
         "flag": "pd_zero_lock4",
         "lines": [
@@ -2971475,13 +2971546,13 @@
      {
       "text": "Bed",
       "action": "HEAL",
-      "_look": "unseen",
+      "_look": "none",
       "no_tag": true
      },
      {
       "text": "Warp panel",
       "action": "EVENT",
-      "_look": "unseen",
+      "_look": "none",
       "no_tag": true,
       "event": {
        "lines": [
@@ -2971789,7 +2971860,7 @@
    "ccccccc..................ccccccc",
    "ccccccc...................cccccc",
    "ccccccc...................cccccc",
-   "cccccc.....................ccccc",
+   "cccccc...................N.ccccc",
    "cccccc^.<..................ccccc",
    "ccccc.......................cccc",
    "ccccc........c....c.........cccc",
@@ -2971848,6 +2971919,22 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_zero_lab_booster",
+    "event": {
+     "lines": [
+      "You found Booster Energy!"
+     ],
+     "gift_item": {
+      "BOOSTER_ENERGY": 1
+     },
+     "flag": "pd_zero_lab_booster"
+    }
+   },
    [
     {
      "text": "Professor",
@@ -3016112,16 +3016199,16 @@
      {
       "sheet": "mon:1014",
       "from": [
-       132,
-       42
+       130,
+       43
       ],
       "path": [
        [
-        132,
-        42
+        130,
+        43
        ]
       ],
-      "face": "l",
+      "face": "d",
       "stay": true,
       "cry": 1014,
       "lines": [
@@ -3016132,15 +3016219,15 @@
       "sheet": "mon:1015",
       "from": [
        132,
-       43
+       42
       ],
       "path": [
        [
         132,
-        43
+        42
        ]
       ],
-      "face": "l",
+      "face": "d",
       "stay": true,
       "cry": 1015,
       "lines": [
@@ -3016151,16 +3016238,16 @@
      {
       "sheet": "mon:1016",
       "from": [
-       132,
-       44
+       134,
+       43
       ],
       "path": [
        [
-        132,
-        44
+        134,
+        43
        ]
       ],
-      "face": "l",
+      "face": "d",
       "stay": true,
       "cry": 1016,
       "lines": [
