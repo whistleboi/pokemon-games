@@ -1158,13 +1158,13 @@ class Scene:
         if getattr(self, "_glass", None):   # (window panes after the solid and the people: they tint what's behind)
             ctx.depth_mask = False
             prog["glass"].value = 1
-            prog["tint"].value = (1.0, 1.0, 1.0)   # (at night the panes stay lit)
+            prog["tint"].value = tuple(float(k) for k in night) if night else (1.0, 1.0, 1.0)   # (12-14 DN: panes are glass,
+            #  not lamps - at night they darken with the rest; lit windows are light sheets and stay lit. Kept lit, the
+            #  glazed gaps of tall trees (_panes glazes any tall part: Galar's leaves) shone white all night)
             for tex, vao in self._glass:
                 tex.use(0)
                 vao.render()
             prog["glass"].value = 0
-            if night:
-                prog["tint"].value = tuple(float(k) for k in night)
             ctx.depth_mask = True
         mine = [s for s in sprites if you is not None and s[0] is you]
         if mine:   # (you, behind something: only where hidden, drawn faint over it)
