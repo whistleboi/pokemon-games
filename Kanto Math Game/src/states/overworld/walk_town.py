@@ -1585,7 +1585,11 @@ class WalkTownState(TownWalkUps, CityState):
         _said = _shadow.walked(self.game) + _chamber.walked(self.game) + _snacks.walked(self.game)   # (Orre: walking opens Shadow hearts, with you or in the
         if _said:                                                       #  Purify Chamber - src/states/overworld/dungeon.py too)
             self.flash(_said[-1], 150)
+        from src.world import paldea_picnic as _pic   # (Paldea: Eggs hatch as you walk, G8 12-15)
+        _hatch = _pic.walked(self.game)
         self._remember()
+        if _hatch is not None:
+            return _pic.hatch(self, _hatch)
         if not self._town_hidden(to):
             self._itemfinder(to)
         if getattr(self, "thin_ice", None) and self._step_ice(to):
@@ -2129,6 +2133,9 @@ class WalkTownState(TownWalkUps, CityState):
                (side[2], theme.pokemon_word("POKEDEX"), theme.BAG, self._open_pokedex)]
         if self._fish_spot():   # (beside the water with a rod, as on the routes)
             out.append((side[1], "FISH", (232, 132, 40), self.fish_here))
+        from src.world import paldea_picnic as _pic   # (Paldea's fields: a picnic, Scarlet's own set - G8 12-15)
+        if _pic.can(self):
+            out.append((side[0], "PICNIC", (90, 160, 90), lambda: _pic.start(self)))
         from src.world import third_cam as _tc
         if _tc.can_swing(self.game) and self._live():   # (12-06, Jordan: turn the camera N / E / S / W - Hisui, Paldea)
             out.append((dn.camera_rect(self.game), "CAMERA " + _tc.swing_name(self), (90, 110, 150), lambda: _tc.swing(self)))
@@ -3358,6 +3365,7 @@ class WalkTownState(TownWalkUps, CityState):
                 me = dn.same_kind(pygame.transform.smoothscale(me, (max(1, int(me.get_width() * pose[2])), max(1, int(me.get_height() * pose[2])))), me)
                 mfx, mfy = mfx + pose[0], mfy + pose[1]
         put(me, mfx, mfy)
+        __import__("src.world.paldea_picnic", fromlist=["sprites"]).sprites(self, put)   # (your team out round a picnic, G8)
         __import__("src.world.scenery", fromlist=["live_sprites"]).live_sprites(self, sprites, h, sc, cam)   # (leaves flying up from the grass, 12-14)
         for (_bx, _by), _soil_img, _plant in self._town_soil_imgs():   # (a town's Berry plants on Platinum's own soil)
             if _plant is not None:   # (its height: the open ground beside it - a patch is in the way, so it has no road height of its own)
@@ -3435,6 +3443,7 @@ class WalkTownState(TownWalkUps, CityState):
             elif not _look.startswith("ribbon:"):
                 flat_bars.append((_t, _look))
         sc.props = [(_p, _at, False) for _n, _p, _at in bar_props]
+        sc.props.extend(__import__("src.world.paldea_picnic", fromlist=["props"]).props(self, sc, h))   # (a picnic's table, chairs, basket: G8)
         from src.world import drayden_gym as _dg   # (Drayden's Gym: the black dragon heads under the lift pads)
         sc.props.extend(_dg.props(self, sc, h))
         if getattr(self, "teacup", None):   # (Stow-on-Side Gym's teacups, Shield's own model: src/world/galar_teacup.py)

@@ -6026,6 +6026,14 @@ _spec = _ilu.spec_from_file_location("paldea_looks", os.path.join(os.path.dirnam
 _looks = _ilu.module_from_spec(_spec)
 _spec.loader.exec_module(_looks)
 _looks.portraits(MAPS)
+# G8 (12-15): where a picnic can be set up, as in Scarlet - out in the fields (zones a_w, a_r, and Kitakami's a_su), not
+# in towns or Team Star's bases (src/world/paldea_picnic.py). Each map's geo entry by its 3D picture, P_<name>.png.
+_NO_PICNIC = ("MOSSUI_TOWN", "KITAKAMI_HALL", "LEAGUE", "LEAGUE_ROOF")   # (the League: its grounds, a building's)
+for _m in MAPS.values():
+    _pn = os.path.basename(str(((_m.get("roofs") or {}).get("_picture") or {}).get("f") or ""))[2:-4]
+    _gz = str((GEO.get(_pn) or {}).get("zone") or "")
+    if _gz.startswith(("a_w", "a_r", "a_su")) and not _pn.endswith("_BASE") and _pn not in _NO_PICNIC and (GEO.get(_pn) or {}).get("outdoor"):
+        _m["picnic"] = True
 for _m in MAPS.values():
     _m["art"] = ["".join(r) for r in _m["art"]]
     for _rm in (_m.get("rooms") or {}).values():

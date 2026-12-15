@@ -640,4 +640,55 @@ story.player_team[:] = _team7; story.pc_pokemon[:] = _pc_7
 story.badges["PALDEA"] = _bd7
 story.story_flags.clear(); story.story_flags.update(_f7); story.inventory = _inv7
 
+print("G8 (12-15): picnics and Eggs - Scarlet's own table, chairs and basket; Eggs in the basket, hatched by walking")
+from src.world import paldea_picnic as _pp8
+import random as _r8
+_f8 = dict(story.story_flags); _team8 = list(story.player_team); _pc8 = list(story.pc_pokemon); _inv8 = dict(story.inventory)
+_pic8 = [k for k, m in T.items() if m.get("picnic")]
+check(len(_pic8) >= 60 and "PALDEA_AREA_ONE_NORTH" in _pic8 and "KITAKAMI" in _pic8 and not any(
+      T.get(k, {}).get("picnic") for k in ("CABO_POCO", "PALDEA_MESAGOZA", "MOSSUI_TOWN", "PALDEA_LEAGUE", "PALDEA_SEGIN_BASE")),
+      f"picnics in the fields, not the towns, bases or the League ({len(_pic8)} maps)")
+import os as _os8
+check(all(_os8.path.exists("assets/3d/unova/prop_%s.npz" % n) for n in (_pp8.TABLE, _pp8.CHAIR, _pp8.BASKET)),
+      "Scarlet's table, chair and basket as models")
+class _St8:
+    def __init__(s, tm):
+        s.game, s.town_map, s.room, s.player, s.facing, s.said, s._picnic = g, tm, None, (10, 10), (0, -1), [], None
+    def _live(s): return True
+    def _open(s, t): return True
+    def show_message(s, lines, callback=None):
+        s.said += list(lines); callback and callback()
+_st8 = _St8({"picnic": True})
+check(_pp8.can(_st8) and not _pp8.can(_St8({})), "the PICNIC button on a picnic map only")
+story.player_team[:] = [mk(25), mk(25), mk(1)]
+for _p8, _g8 in zip(story.player_team, ("M", "F", "M")):
+    _p8.gender = _g8
+_st8._picnic = {"at": (10, 8), "spots": [(12, 8)], "t": 0, "basket": [], "played": False, "washed": []}
+check(_pp8.pairs(g, story.player_team) is not None, "two of your team that could breed")
+story.inventory.pop("OVAL_CHARM", None)
+_n8 = _pp8.eggs_due(_st8, now=_pp8.EGG_EVERY_MS * 8, rng=_r8.Random(4))
+check(1 <= _n8 <= 8 and all(getattr(e, "is_egg", False) and e.id in (172, 25) for e in _st8._picnic["basket"]) and _st8._picnic["t"] == _pp8.EGG_EVERY_MS * 8,
+      f"eight rolls in four minutes: {_n8} Eggs in the basket ({[e.id for e in _st8._picnic['basket']]})")
+_pp8.eggs_due(_st8, now=_pp8.EGG_EVERY_MS * 100, rng=_r8.Random(1))
+check(len(_st8._picnic["basket"]) == _pp8.BASKET_MAX, "the basket holds ten at most")
+_ln8 = _pp8.take_basket(_st8)
+check(len(story.player_team) == 6 and not _st8._picnic["basket"] and any("PC" in l for l in _ln8), f"taken: onto your team, the rest to the PC {_ln8}")
+_pp8.play(_st8)
+check(_st8._picnic["played"] and "resting" in _pp8.play(_st8)[0], "the ball game once a picnic")
+check("washed" in _pp8.wash(_st8, 0)[0] and "already" in _pp8.wash(_st8, 0)[0], "a wash, once each")
+_pp8.end(_st8)
+check(_st8._picnic is None, "packed up")
+_reg8 = story.get_current_region
+story.get_current_region = lambda: "PALDEA"
+story.player_team[:] = [mk(25), mk(172)]
+from src.pokemon import breeding as _br8
+_br8.make_unhatched(g, story.player_team[1])
+story.player_team[1].egg_steps = _br8.HATCH_TRAVELS - 1
+story.story_flags.pop(_pp8.WALK_FLAG, None)
+_rd8 = [_pp8.walked(g) for _ in range(_pp8.WALK_PER_TRIP)]
+story.get_current_region = _reg8
+check(_rd8[:-1] == [None] * (_pp8.WALK_PER_TRIP - 1) and _rd8[-1] == 1, f"an Egg hatches as you walk: {_pp8.WALK_PER_TRIP} steps a trip")
+story.player_team[:] = _team8; story.pc_pokemon[:] = _pc8
+story.story_flags.clear(); story.story_flags.update(_f8); story.inventory = _inv8
+
 print(f"\n##### {len(fails)} failures")
