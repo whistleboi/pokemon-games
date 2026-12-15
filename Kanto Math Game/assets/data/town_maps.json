@@ -2702968,14 +2702968,13 @@
     "signs": [],
     "people": [
      {
-      "text": "Waiter",
+      "text": "Cafe Master",
       "action": "EVENT",
+      "_look": "sheet:gl_cafemaster.png",
       "event": {
-       "lines": [
-        "Waiter: Welcome to the restaurant. The Chairman himself dines here sometimes, you know."
-       ]
-      },
-      "_look": "sheet:b2_c42.png"
+       "world": "galar_sweets",
+       "cafe": "motostoke"
+      }
      },
      {
       "text": "Gentleman",
@@ -2738578,7 +2738577,7 @@
    ".......cccccccc..cccccND.cccccc...D.Ncccccccc...NN........Nccccccccccccccccccccccccccccccccccccccccccccccccccc..c..NN.............................cc",
    ".........N..............................................N..ccccccccccccccccccccccccccccccccccccccccccccccccccc..cNNN....N.....N...................cc",
    ".......w........NN........................................Nccccccccccccccccccccccccc..cccccccccccccccccccccccc..c......NN...................y.....cc",
-   ".......cccccccc.....................ccccccccc...............cccccccccccccccccccccccc.DKccccccccccccccccccccccc..c.....N............N..............cc",
+   ".......cccccccc.....................ccccccccc...............cccccccccccccccccccccccc.DKccccccccccccccccccccccc..cN....N............N..............cc",
    "ccccccccccccccc...ccc......N..ccccccccccccccccccccccc.......cccccccccccccccccccccccc..cccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccc",
    "cccccccccccccc...ccccc.N...N.cccccccccccccccccccccccc.......cccccccccccccccccccccccc..cccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccc",
    "cccccccccccccc..cccccc........cccccccccccccccccccccccc......cccccccccccccccccccccccc..ccccccccccccccccccccccccN.....cccccccccccccccccccccccccccccccc",
@@ -2739027,6 +2739026,22 @@
     },
     "_look": "sheet:b2_c25.png",
     "no_tag": true
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not gl_hl_sweet",
+    "event": {
+     "lines": [
+      "You found a Strawberry Sweet!"
+     ],
+     "gift_item": {
+      "STRAWBERRY_SWEET": 1
+     },
+     "flag": "gl_hl_sweet"
+    }
    },
    {
     "text": "Townsperson",
@@ -2742253,16 +2742268,20 @@
     "signs": [],
     "people": [
      {
-      "text": "Shop",
-      "action": "SHOP",
-      "_look": "sheet:b2_c75.png"
+      "text": "Cafe Master",
+      "action": "EVENT",
+      "_look": "sheet:gl_cafemaster.png",
+      "event": {
+       "world": "galar_sweets",
+       "cafe": "hammerlocke"
+      }
      },
      {
       "text": "Student",
       "action": "EVENT",
       "event": {
        "lines": [
-        "This shop's got everything. I spent all my pocket money!"
+        "I beat the Cafe Master and got a Love Sweet! My Milcery's going to love it!"
        ]
       },
       "_look": "sheet:b2_c12.png",
@@ -2774315,14 +2774334,13 @@
     "signs": [],
     "people": [
      {
-      "text": "Waiter",
+      "text": "Cafe Master",
       "action": "EVENT",
+      "_look": "sheet:gl_cafemaster.png",
       "event": {
-       "lines": [
-        "Waiter: The cafe's packed with fans this week. Champion Cup fever!"
-       ]
-      },
-      "_look": "sheet:b2_c42.png"
+       "world": "galar_sweets",
+       "cafe": "wyndon"
+      }
      },
      {
       "text": "Old man",

@@ -586,6 +586,13 @@ class BagState(GameState):
             return
 
         pokemon = party[slot_index]
+        from src.world import galar_sweets as _sweets   # (a Sweet on Milcery: spin to evolve it - Galar G8, 12-15)
+        if self.selected_item in _sweets.SWEETS:
+            if not _sweets.is_milcery(pokemon) or getattr(pokemon, "everstone", False):
+                self._back_to_bag(["It won't have any effect."])
+                return
+            self.game.change_state(_sweets.spin_state(self.game, pokemon, slot_index, self.selected_item, self.previous_state))
+            return
         from src.pokemon import evolution
         hit = evolution.item_evolution(self.game, pokemon, self.selected_item)
         if hit:
