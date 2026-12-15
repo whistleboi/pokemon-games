@@ -136,10 +136,8 @@ def _put(ds, i, sp, rng, tod, wx, away):
     m._hi_spawn = i
     if sp.get("kind") == "sky":
         m._hi_sky = True
-    try:
-        m.temper = ds.run._temper(p)
-    except Exception:
-        m.temper = "wander"
+    from src.world import hisui_temper
+    hisui_temper.dress(m)   # (the game's own temperament: skittish, aggressive, calm - G10b)
     ds.run.floor.movers.append(m)
     return m
 

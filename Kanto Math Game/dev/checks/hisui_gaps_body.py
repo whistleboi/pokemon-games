@@ -1,7 +1,7 @@
 # Hisui canon gaps (12-14, kanto_handoff/ROADMAP_HISUI.md "Canon gaps: batch plan"): Tip A - G1 (lost satchels, Vessa's
 # prizes, Adaman's Sticky Glob materials), G3 (Grit: EVs, drops, Zisu's exchange and tutor) and the morning / late-night
 # field music. Tip B part 1 - G2 (mass outbreaks, timed distortions). Tip C - G4 (crafting: recipes, materials, drops,
-# benches, Anvin, Tuli) and G6 (Braviary's glide). Tip B part 2 - G7 (the Noble dodge and stun). Tip D - G5 (ancient balls, sneaking up). Tip E - G8 (battle styles, mastery). Tip F - G9 (Tenacity chained, Reverie wishes). Tip G - G10a (spawners).
+# benches, Anvin, Tuli) and G6 (Braviary's glide). Tip B part 2 - G7 (the Noble dodge and stun). Tip D - G5 (ancient balls, sneaking up). Tip E - G8 (battle styles, mastery). Tip F - G9 (Tenacity chained, Reverie wishes). Tip G - G10a (spawners). Tip H - G10b (temperaments, blacking out).
 # Glue after harness_head.py:  bash dev/checks/run.sh hisui_gaps
 import json
 import os
@@ -659,4 +659,82 @@ check(len(HSP._live(f, _i)) == len(_ra) - 1, "beaten: its place stays empty a wh
 HSP.tick(ds, now=__import__("time").time() + HSP.RESPAWN + 1)
 check(len(HSP._live(f, _i)) == len(_ra), "then it's back")
 HSP.time_index, HSP.weather_index = _tw
+
+print("16) Temperaments: skittish ones flee, aggressive ones hit you, blacking out and your satchel (G10b)")
+from src.world import hisui_temper as HTM
+from src.dungeon.core import Mover as _Mv
+check(len(HTM.data()) > 200 and HTM.data().get("403") == "aggressive" and HTM.data().get("396") == "skittish"
+      and HTM.data().get("399") == "calm", "the game's own: Shinx aggressive, Starly skittish, Bidoof calm")
+_tw = HSP.time_index, HSP.weather_index
+HSP.time_index, HSP.weather_index = (lambda t=None: 1), (lambda game, key: 0)
+ds = walked("HORSESHOE_PLAINS", (51, 67))
+HSP.time_index, HSP.weather_index = _tw
+f = ds.run.floor
+_sp = [m for m in f.movers if getattr(m, "_hi_spawn", None) is not None]
+check(_sp and all(m.temper == HTM.TEMPERS[m._hi_temper] for m in _sp), f"spawned ones move by their temperament ({len(_sp)})")
+px, py = ds.run.player
+_mk = lambda sid, at, alpha=False: (lambda p: (p.make_alpha() if alpha else None, _Mv("wild", at[0], at[1], p))[1])(
+    _HO.make_mon(g, sid, 10, random.Random(3), 0))
+_st = _mk(396, (px + 2, py))
+HTM.dress(_st)
+f.movers.append(_st)
+HTM.tick(ds, now=100.0)
+HTM.tick(ds, now=100.0 + HTM.FLEE_S / 2)
+_mid = _st in f.movers
+for _k in range(12):
+    HTM.tick(ds, now=100.0 + HTM.FLEE_S / 2 + 0.5 * (_k + 1))
+check(_mid and _st not in f.movers, "a skittish Starly that has seen you: gone after a moment")
+_sx = _mk(403, (px + 1, py))
+HTM.dress(_sx)
+_sx.alert = True
+f.movers.append(_sx)
+ds._hi_hp = HTM.MAX_HP
+ds.encounter = _sx
+HTM.tick(ds, now=200.0)
+check(HTM.hp(ds) == HTM.MAX_HP - HTM.HIT and "charged" in str(getattr(ds, "_choice_note", "")), f"an aggressive Shinx reaches you: it hits first ({ds._choice_note})")
+ds.encounter = None
+HTM.tick(ds, now=200.5)
+_al = _mk(403, (px + 1, py), alpha=True)
+HTM.dress(_al)
+_al.alert = True
+f.movers.append(_al)
+check(_al._hi_temper == "aggressive", "an alpha is always aggressive")
+ds._hi_hp = HTM.MAX_HP
+ds.encounter = _al
+HTM.tick(ds, now=201.0)
+check(HTM.hp(ds) == HTM.MAX_HP - 2 * HTM.HIT, "an alpha hits twice as hard")
+ds.encounter = None
+HTM.tick(ds, now=201.5)
+for _k in range(8):
+    HTM.tick(ds, now=201.5 + HTM.REST_S + _k)
+check(HTM.hp(ds) == HTM.MAX_HP, "rest a while: your HP back")
+for _k, _n in (("APRICORN", 6), ("TUMBLESTONE", 3), ("IRON_CHUNK", 1)):
+    story.inventory[_k] = _n
+story.story_flags.pop(HTM.DROPPED, None)
+ds._hi_hp, ds._hi_hit_at = 10, 299.0   # (just hit: no rest yet)
+_bo = _mk(403, (px + 1, py))
+HTM.dress(_bo)
+_bo.alert = True
+f.movers.append(_bo)
+_orig = g.change_state
+_went = []
+g.change_state = lambda st: _went.append(st)
+ds.encounter = _bo
+HTM.tick(ds, now=300.0)
+g.change_state = _orig
+_d = story.story_flags.get(HTM.DROPPED) or {}
+check(_went and type(_went[-1]).__name__ == "AreaTransitionState" and ds.encounter is None,
+      f"at 0 HP you black out and wake at camp ({type(_went[-1]).__name__ if _went else None})")
+check(_d.get("map") == "HORSESHOE_PLAINS" and _d.get("at") == [px, py] and _d["items"].get("APRICORN") == 3
+      and story.inventory.get("APRICORN") == 3 and _d["items"].get("IRON_CHUNK") == 1 and not story.inventory.get("IRON_CHUNK"),
+      f"half of each crafting thing dropped in a satchel where you fell ({_d.get('items')})")
+ds = walked("HORSESHOE_PLAINS", (51, 67))
+HTM.tick(ds, now=400.0)
+check(ds.run.floor.items.get(tuple(_d["at"])) == HTM.ICON, "back on the map: your satchel lies there (PLA's Lost Satchel)")
+ds.run.player = tuple(_d["at"])
+ds.run.floor.items.pop(tuple(_d["at"]), None)
+ds._pick_up(HTM.ICON)
+HTM.tick(ds, now=401.0)
+check(story.inventory.get("APRICORN") == 6 and story.inventory.get("IRON_CHUNK") == 1 and not story.story_flags.get(HTM.DROPPED)
+      and not story.inventory.get(HTM.ICON), "walk over it: everything back")
 print(f"##### {len(fails)} failures")

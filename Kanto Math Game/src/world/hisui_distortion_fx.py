@@ -174,6 +174,12 @@ def draw(ds, screen, at):
         _draw(ds, screen, at)
     except Exception:   # (a look only: never stops the game)
         pass
+    try:
+        if str(ds.game.story_manager.get_current_region() or "").upper() == "HISUI":
+            from src.world import hisui_temper
+            hisui_temper.draw(ds, screen, at)   # (your HP while it's down: G10b)
+    except Exception:
+        pass
 
 
 def _draw(ds, screen, at):
