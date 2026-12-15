@@ -65,7 +65,13 @@ def spec(host):
     st = p[0].get("stage3d") if p and isinstance(p[0], dict) else None
     if not isinstance(st, dict) or getattr(host.game, "live3d", True) is False:
         return None
-    return st
+    if "versions" in st:   # (a place each version has its own of: Magma's hideout in Omega Ruby, Aqua's in Alpha Sapphire)
+        try:
+            ver = host.game.story_manager.story_flags.get("hoenn_version") or "OMEGA_RUBY"
+        except Exception:
+            ver = "OMEGA_RUBY"
+        st = st["versions"].get(ver) or next(iter(st["versions"].values()), None)
+    return st if isinstance(st, dict) else None
 
 
 def _you(host):

@@ -116436,7 +116436,16 @@
      {
       "as": 1
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z6",
+     "fit": [
+      1.3279,
+      7.0,
+      2.25,
+      -7.625
+     ]
+    }
    }
   ],
   "overheads": [
@@ -116819,7 +116828,17 @@
         ],
         "stay": true
        }
-      ]
+      ],
+      "stage3d": {
+       "stage": "z226",
+       "fit": [
+        1.375,
+        5.812,
+        1.1429,
+        6.929
+       ],
+       "indoor": true
+      }
      }
     ]
    },
@@ -119016,7 +119035,16 @@
       ],
       "stay": true
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z13",
+     "fit": [
+      1.3141,
+      -0.735,
+      1.656,
+      25.988
+     ]
+    }
    },
    {
     "trigger": {
@@ -119076,7 +119104,16 @@
        "Steven: Something has come up. Please come to Devon in Rustboro City. I'll tell you everything there."
       ]
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z13",
+     "fit": [
+      1.3141,
+      -0.735,
+      1.656,
+      25.988
+     ]
+    }
    },
    {
     "trigger": {
@@ -119192,7 +119229,16 @@
       ],
       "stay": true
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z13",
+     "fit": [
+      1.3141,
+      -0.735,
+      1.656,
+      25.988
+     ]
+    }
    },
    {
     "trigger": {
@@ -119252,7 +119298,16 @@
        "Steven: Something has come up. Please come to Devon in Rustboro City. I'll tell you everything there."
       ]
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z13",
+     "fit": [
+      1.3141,
+      -0.735,
+      1.656,
+      25.988
+     ]
+    }
    }
   ],
   "overheads": [
@@ -121966,7 +122021,16 @@
        "Grunt: Out of the way! Orders from the top!"
       ]
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z16",
+     "fit": [
+      1.8824,
+      18.398,
+      1.5348,
+      -9.634
+     ]
+    }
    },
    {
     "trigger": {
@@ -122016,7 +122080,16 @@
      {
       "as": 0
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z16",
+     "fit": [
+      1.8824,
+      18.398,
+      1.5348,
+      -9.634
+     ]
+    }
    }
   ],
   "overheads": [
@@ -123046,7 +123119,17 @@
        {
         "as": 0
        }
-      ]
+      ],
+      "stage3d": {
+       "stage": "z288",
+       "fit": [
+        1.5,
+        6.75,
+        2.1429,
+        7.286
+       ],
+       "indoor": true
+      }
      }
     ]
    },
@@ -125861,7 +125944,17 @@
          "Zinnia: Either way... I can't help it. I have to battle you! Show me everything you and your team have got!"
         ]
        }
-      ]
+      ],
+      "stage3d": {
+       "stage": "z81",
+       "fit": [
+        1.0,
+        12.0,
+        1.0,
+        -1.5
+       ],
+       "indoor": true
+      }
      },
      {
       "trigger": {
@@ -125958,7 +126051,17 @@
          "Steven: {player_name}, did you get the Meteorite Shard? Wonderful. Please bring it to the Space Center in Mossdeep."
         ]
        }
-      ]
+      ],
+      "stage3d": {
+       "stage": "z81",
+       "fit": [
+        1.0,
+        12.0,
+        1.0,
+        -1.5
+       ],
+       "indoor": true
+      }
      }
     ]
    },
@@ -136872,7 +136975,17 @@
        {
         "as": 0
        }
-      ]
+      ],
+      "stage3d": {
+       "stage": "z72",
+       "fit": [
+        1.0,
+        13.0,
+        1.0,
+        1.0
+       ],
+       "indoor": true
+      }
      }
     ]
    },
@@ -150058,7 +150171,16 @@
       "look": "you",
       "stay": true
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z19",
+     "fit": [
+      1.2653,
+      21.888,
+      1.5137,
+      25.921
+     ]
+    }
    }
   ],
   "parts": true,
@@ -158132,7 +158254,16 @@
      {
       "as": 0
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z20",
+     "fit": [
+      1.9272,
+      6.356,
+      1.733,
+      8.296
+     ]
+    }
    }
   ],
   "surf": true,
@@ -165411,7 +165542,31 @@
          "Steven: I think I see now. Meet me at the Space Center in Mossdeep."
         ]
        }
-      ]
+      ],
+      "stage3d": {
+       "versions": {
+        "OMEGA_RUBY": {
+         "stage": "z174",
+         "fit": [
+          1.0,
+          -2.0,
+          1.0,
+          2.0
+         ],
+         "indoor": true
+        },
+        "ALPHA_SAPPHIRE": {
+         "stage": "z97",
+         "fit": [
+          1.0,
+          -4.0,
+          1.0,
+          1.0
+         ],
+         "indoor": true
+        }
+       }
+      }
      },
      {
       "trigger": {
@@ -165649,7 +165804,31 @@
          "Steven: I think I see now. Meet me at the Space Center in Mossdeep."
         ]
        }
-      ]
+      ],
+      "stage3d": {
+       "versions": {
+        "OMEGA_RUBY": {
+         "stage": "z174",
+         "fit": [
+          1.0,
+          -2.0,
+          1.0,
+          2.0
+         ],
+         "indoor": true
+        },
+        "ALPHA_SAPPHIRE": {
+         "stage": "z97",
+         "fit": [
+          1.0,
+          -4.0,
+          1.0,
+          1.0
+         ],
+         "indoor": true
+        }
+       }
+      }
      }
     ],
     "parts": true,
@@ -166539,7 +166718,17 @@
         ],
         "stay": true
        }
-      ]
+      ],
+      "stage3d": {
+       "stage": "z337",
+       "fit": [
+        2.3333,
+        4.0,
+        2.125,
+        8.312
+       ],
+       "indoor": true
+      }
      },
      {
       "trigger": "enter",
@@ -166690,7 +166879,17 @@
         ],
         "stay": true
        }
-      ]
+      ],
+      "stage3d": {
+       "stage": "z337",
+       "fit": [
+        2.3333,
+        4.0,
+        2.125,
+        8.312
+       ],
+       "indoor": true
+      }
      }
     ]
    },
@@ -167032,7 +167231,17 @@
        {
         "as": 0
        }
-      ]
+      ],
+      "stage3d": {
+       "stage": "z338",
+       "fit": [
+        1.6667,
+        7.667,
+        2.5714,
+        2.071
+       ],
+       "indoor": true
+      }
      },
      {
       "trigger": {
@@ -167190,7 +167399,17 @@
        {
         "as": 1
        }
-      ]
+      ],
+      "stage3d": {
+       "stage": "z338",
+       "fit": [
+        1.6667,
+        7.667,
+        2.5714,
+        2.071
+       ],
+       "indoor": true
+      }
      },
      {
       "trigger": "enter",
@@ -167236,7 +167455,17 @@
        {
         "as": 0
        }
-      ]
+      ],
+      "stage3d": {
+       "stage": "z338",
+       "fit": [
+        1.6667,
+        7.667,
+        2.5714,
+        2.071
+       ],
+       "indoor": true
+      }
      }
     ]
    }
@@ -171028,7 +171257,17 @@
         "look": "you",
         "stay": true
        }
-      ]
+      ],
+      "stage3d": {
+       "stage": "z176",
+       "fit": [
+        1.0,
+        30.0,
+        1.0,
+        35.0
+       ],
+       "indoor": true
+      }
      }
     ]
    },
@@ -171185,7 +171424,17 @@
         "look": "you",
         "stay": true
        }
-      ]
+      ],
+      "stage3d": {
+       "stage": "z176",
+       "fit": [
+        1.0,
+        38.0,
+        1.0,
+        34.0
+       ],
+       "indoor": true
+      }
      }
     ]
    },
@@ -171299,7 +171548,17 @@
         "look": "you",
         "stay": true
        }
-      ]
+      ],
+      "stage3d": {
+       "stage": "z176",
+       "fit": [
+        1.0,
+        28.0,
+        1.0,
+        35.0
+       ],
+       "indoor": true
+      }
      }
     ]
    },
@@ -171449,7 +171708,17 @@
         "look": "you",
         "stay": true
        }
-      ]
+      ],
+      "stage3d": {
+       "stage": "z176",
+       "fit": [
+        1.0,
+        36.0,
+        1.0,
+        36.0
+       ],
+       "indoor": true
+      }
      }
     ]
    },
@@ -171562,7 +171831,17 @@
         "look": "you",
         "stay": true
        }
-      ]
+      ],
+      "stage3d": {
+       "stage": "z176",
+       "fit": [
+        1.0,
+        28.0,
+        1.0,
+        35.0
+       ],
+       "indoor": true
+      }
      }
     ]
    },
@@ -171863,7 +172142,17 @@
        {
         "as": 1
        }
-      ]
+      ],
+      "stage3d": {
+       "stage": "z181",
+       "fit": [
+        1.0,
+        26.0,
+        1.0,
+        21.0
+       ],
+       "indoor": true
+      }
      },
      {
       "trigger": {
@@ -171980,6 +172269,16 @@
          ]
         }
        }
+      },
+      "stage3d": {
+       "stage": "z181",
+       "fit": [
+        1.0,
+        26.0,
+        1.0,
+        21.0
+       ],
+       "indoor": true
       }
      },
      {

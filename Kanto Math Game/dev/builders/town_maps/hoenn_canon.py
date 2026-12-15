@@ -1155,6 +1155,7 @@ def _oras_scenes(maps):
     _delta_b(maps)
     _delta_c(maps)
     _delta_d(maps)
+    _delta_stages(maps)
     for _m in maps.values():   # (the Delta scenes' people speak again and stay on - "as" without "stay" would walk them off
         for _part in [_m] + list((_m.get("rooms") or {}).values()) + list(_m.get("floors") or []):   # after their line)
             for _sc in _part.get("scenes") or []:
@@ -1162,6 +1163,48 @@ def _oras_scenes(maps):
                     for _c in _sc.get("cast") or []:
                         if _c.get("as") is not None and len(_c) > 1:
                             _c.setdefault("stay", True)
+
+
+def _delta_stages(maps):
+    """The Delta Episode's walked scenes on Omega Ruby's own places (12-15, the hub's 3D pass; src/world/oras_stage.py):
+    each scene's "stage3d" - the zone's map and our tiles onto it, by the town's doors (hoenn_oras_places.json) or, in
+    caves and rooms, by where ORAS's own script stands Zinnia (model 212), Aster (4153) or Steven (182) against ours.
+    The hideout is each version's own: Magma's (zone 174) in Omega Ruby, Aqua's (97) in Alpha Sapphire."""
+    from . import oras_cast as _oc
+    zin = lambda oras, ours: [(oras, ours)]
+    room = dict(indoor=True)
+    sc2 = _oc.stage("z338", [((8, 8), (0, 2)), ((33, 26), (15, 9))], indoor=True)   # (the control room, as G11's)
+    by_flag = {
+        "delta_zinnia_littleroot": _oc.stage("z6", [((100, 162), (10, 4)), ((94, 171), (5, 8)), ((106, 171), (14, 8))]),
+        "delta_rival_keystone": _oc.stage("z226", [((6, 7), (0, 0)), ((17, 15), (8, 7))], **room),
+        "delta_admin_petalburg_met": _oc.stage("z13", _oc.zone_pairs(13)),
+        "delta_steven_call_petalburg": _oc.stage("z13", _oc.zone_pairs(13)),
+        "delta_devon_raid_seen": _oc.stage("z16", _oc.zone_pairs(16)),
+        "delta_shifter_stolen": _oc.stage("z16", _oc.zone_pairs(16)),
+        "delta_devon_story": _oc.stage("z288", [((10, 10), (2, 1)), ((34, 25), (18, 8))], **room),   # (its stairs and far corner)
+        "delta_zinnia_granite_met": _oc.stage("z81", [((20, 7), (8, 9)), ((21, 8), (9, 9))], **room),
+        "got_meteorite_shard": _oc.stage("z81", [((20, 7), (8, 9)), ((21, 8), (9, 9))], **room),
+        "delta_draconid_story": _oc.stage("z72", zin((23, 4), (10, 3)), **room),
+        "delta_admin_space_glimpse": _oc.stage("z19", [((229, 159), (38, 8)), ((230, 172), (37, 17)), ((206, 159), (19, 9))]),
+        "delta_wallace_sootopolis": _oc.stage("z20", [((90, 59), (43, 31)), ((35, 59), (17, 29)), ((61, 70), (31, 32)), ((29, 17), (9, 6)), ((89, 23), (45, 6)), ((25, 34), (9, 17)),
+                                                         ((94, 40), (44, 17)), ((25, 51), (9, 26)), ((110, 58), (53, 28)), ((22, 69), (8, 35)), ((104, 52), (48, 25))]),   # (its doors)
+        "delta_hideout_keystone": {"versions": {"OMEGA_RUBY": _oc.stage("z174", zin((22, 53), (24, 11)), **room),
+                                                "ALPHA_SAPPHIRE": _oc.stage("z97", zin((20, 52), (24, 11)), **room)}},
+        "delta_space_center_horde_met": _oc.stage("z337", [((21, 28), (7, 9)), ((35, 11), (13, 1))], **room),
+        "delta_space_center_plan": sc2,
+        "delta_shifter_crushed": sc2,
+        "delta_lorekeeper_told": sc2,
+        "delta_apex_scene": _oc.stage("z181", [((40, 27), (14, 6)), ((40, 23), (14, 2))], **room),
+        "delta_dragon_ascent": _oc.stage("z181", [((40, 27), (14, 6)), ((40, 23), (14, 2))], **room)}
+    pillar = {1: (10, 3), 2: (2, 4), 3: (12, 3), 4: (4, 2), 5: (12, 3)}   # (Zinnia on each floor: ours; ORAS's at (40, 38))
+    for n, at in pillar.items():
+        by_flag["delta_pillar_ch%d" % n] = _oc.stage("z176", zin((40, 38), at), **room)
+    for m in maps.values():
+        for part in [m] + list((m.get("rooms") or {}).values()) + list(m.get("floors") or []):
+            for sc in part.get("scenes") or []:
+                st = by_flag.get(sc.get("flag"))
+                if st is not None and "stage3d" not in sc:
+                    sc["stage3d"] = st
 
 
 def _delta_a(maps):
