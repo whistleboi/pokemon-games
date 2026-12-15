@@ -15,6 +15,7 @@ import random
 import pygame
 
 from src.states.base import GameState
+from src.minigames.base import name_of
 
 ACTION = (pygame.K_SPACE, pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_f, pygame.K_x)
 STEER = {pygame.K_LEFT: (-1, 0), pygame.K_RIGHT: (1, 0), pygame.K_UP: (0, -1), pygame.K_DOWN: (0, 1),
@@ -467,7 +468,7 @@ class WashGame(_Scene):
             if at:
                 self.put_fx(SUDS[1], at, self.px * 0.24)
                 self.put_fx(BUBBLE, (at[0] + self.px * 0.07, at[1] - self.px * 0.07), self.px * 0.09)
-        name = self.p.display_name
+        name = name_of(self.p)
         if self.over:
             return self.line("%s is sparkling clean!" % name if self.over[0] else "", 26, col=GOLD)
         done = self.soaped() if self.stage == "soap" else 1 - self.soaped()

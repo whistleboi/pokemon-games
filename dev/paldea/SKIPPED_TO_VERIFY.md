@@ -1205,5 +1205,6 @@ Every line above was sorted against main 0b53e902d; the sorted list and Jordan's
 ## Sign-off 6 and 8 (12-15): Stellar, the Synchro Machine
 - Stellar: Medali's chef cooks 50 Stellar Tera Shards (the crystals give 10 each; the Item Printer's Master Ball tier prints them). Ogerpon and Terapagos keep their own Tera Types. Tera Blast is 100 power then and lowers the user's Attack and Sp. Atk. The 19 Tera Shards and the Synchro Machine have Scarlet's own Bag icons.
 - Synced, you do what your lead can: run (as fast as the ride's Dash), swim (a Water type, or one that knows Surf), hop low steep faces, glide (a Flying type or one that Levitates: off any steep face, and over what bars the way, 15 tiles at most). No climbing. The rule for who swims and flies, and the 15, are ours.
+- Gliding and the ride's Fly never land on water with no shore or way out (the sea past the Terarium's wall; a few scraps of water on the mainland). paldea_synchro tries every glide in the Terarium: none skips a gate, none strands you.
 - Synced battles: LET'S GO sends you at the nearest wild Pokemon you can beat, one round, then back where you stood. Touching a wild one is still a normal battle (to verify: Scarlet's synced Pokemon only auto battles).
 - To verify: the Coastal Biome's far north-west corner draws sand on water tiles and sea on land tiles.

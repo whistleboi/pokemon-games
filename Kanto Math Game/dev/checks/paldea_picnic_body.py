@@ -113,4 +113,15 @@ for who in (0, 2):
 pp.end(st)
 check(not pp.on(st) and pp.can(st) and st._open(at), "packed up: the ground's clear again")
 
+from src.minigames.base import name_of   # (the hub, 12-15: "MAUSHOLD-FAMILY-OF-FOUR" while washing)
+_nm = [name_of(mk(n)) for n in (925, 9006, 931, 964, 978, 982, 984, 1001, 250, 122, 902, 916, 26, 936)]
+_nk = mk(925)
+_nk.nickname = "Squeak"
+check(_nm == ["MAUSHOLD", "MAUSHOLD", "SQUAWKABILLY", "PALAFIN", "TATSUGIRI", "DUDUNSPARCE", "GREAT TUSK", "WO-CHIEN", "HO-OH", "MR. MIME",
+              "BASCULEGION", "OINKOLOGNE", "RAICHU", "ARMAROUGE"] and name_of(_nk) == "Squeak", f"plain names at a picnic, whatever the form {_nm}")
+import json as _js
+_odd = [n for n in map(str.upper, _js.load(open("assets/data/pokemon_names.json", encoding="utf-8")).values())
+        if "-" in name_of(type("P", (), {"name": n, "display_name": n})) and n.lower() not in ("ho-oh", "porygon-z", "jangmo-o", "hakamo-o", "kommo-o", "wo-chien", "chien-pao", "ting-lu", "chi-yu")]
+check(not _odd, f"...and no other species' name keeps its form or a dash {_odd[:5]}")
+
 print(f"\n##### {len(fails)} failures")

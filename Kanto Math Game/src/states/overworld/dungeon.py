@@ -2829,9 +2829,33 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         f = self.run.floor
         wet = self._can_surf()
         opened = lambda t: (f.walkable(*t) and f.mover_at(*t) is None and t not in f.exits
-                            and (wet or not self._on_surf(t)))
+                            and (not self._on_surf(t) or wet and self._has_shore(t)))
         _syn = __import__("src.world.paldea_synchro", fromlist=["on"]).on(self)   # (synced with a flier: a short glide over it, 12-15)
         return _pr.fly_to(tuple(self.run.player), self.facing[0], self.facing[1], opened, (f.w, f.h), _pr.OVER if _syn else _pr.FLY)
+
+    def _has_shore(self, t):
+        """Can you swim ashore, or to a way out, from this water? Never flown onto if not: the sea past the Terarium's wall,
+        where a Pokemon you're synced with could faint and leave you (12-15). Kept for the whole stretch of water."""
+        f = self.run.floor
+        known = f.__dict__.setdefault("_shores", {})
+        t = tuple(t)
+        if t not in known:
+            seen, todo, shore = {t}, [t], False
+            while todo:
+                x, y = todo.pop()
+                for n in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                    if n in seen:
+                        continue
+                    if n in f.exits or str(f.decor.get(n, "")).startswith("climb:"):
+                        shore = True
+                    elif f.walkable(*n):
+                        if f.tile(*n) == core.SURF:
+                            seen.add(n)
+                            todo.append(n)
+                        else:
+                            shore = True
+            known.update(dict.fromkeys(seen, shore))
+        return known[t]
 
     def _ramp_landing(self, ramp, dx, dy):
         """Where riding (dx, dy) onto the bike ramp at ramp lands you, or None (not a ramp that way, no Bicycle, or
@@ -3000,7 +3024,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if self._on_surf(to) and not self._on_surf(before) and not self._can_surf():
             self.walk_goal = None  # (the open sea: Surf it, Routes 19-21)
             _syn = __import__("src.world.paldea_synchro", fromlist=["on"]).on(self)   # (synced with one that can't swim: 12-15)
-            self.flash("%s can't swim!" % self.lead().display_name.upper() if _syn else "The sea is deep. You need Surf to cross it!", 100)
+            self.flash("%s can't swim!" % __import__("src.minigames.base", fromlist=["name_of"]).name_of(self.lead()) if _syn else "The sea is deep. You need Surf to cross it!", 100)
             return
         if str(self.run.floor.decor.get(to, "")).startswith("box:"):   # (a crate you push by walking into it: XD's Key Lair, 11-21)
             self._push_box(to, dx, dy)
