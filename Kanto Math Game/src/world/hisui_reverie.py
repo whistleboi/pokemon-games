@@ -98,9 +98,10 @@ def _resolve(game):
     if not won:
         return _end(game, ["It is a pity, but thy challenge hath come to an end."])
     run["wins"] += 1
-    run["points"] += int(pend[2]) * (2 if run.pop("double", False) else 1)
+    won_pts = int(pend[2]) * (2 if run.pop("double", False) else 1)
+    run["points"] += won_pts
     f[BEST] = max(int(f.get(BEST) or 0), run["wins"])
-    out = ["In battle number %d, victory is thine. I grant thee %d points." % (run["wins"], pend[2])]
+    out = ["In battle number %d, victory is thine. I grant thee %d points." % (run["wins"], won_pts)]
     if pend[0] < 0:
         f["hi_rev_arceus"] = True
         out.append("Thou hast bested me. So long as thou hast the will to fight, I shall be thine opponent.")
