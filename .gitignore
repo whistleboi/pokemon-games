@@ -4,6 +4,8 @@ __pycache__/
 
 # Local save files (change every play session)
 **/game_data*.json
+# Photos taken in the game (the Alola Photo Club: src/states/photo_club.py)
+**/photos/
 
 # Local secrets
 .env

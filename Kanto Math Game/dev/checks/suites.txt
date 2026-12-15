@@ -398,6 +398,8 @@ alola_b13              alola    story
 alola_b14              alola    story
 alola_b15              alola    story
 alola_b16              alola    story
+alola_g1               alola    story
+alola_g2               alola    story
 alola_b17              alola    story
 alola_b18              alola    story
 gone alola_open folded into alola_b10/b14/b15/b16/b19_world/pilot (12-06, Checks' review)
