@@ -905,7 +905,7 @@ Still to verify:
   - Penny asks Clive to record her battle for the bosses.
   - After her battle: her memory of the last call before she left for Galar (a flashback), then Clive unmasks as Director Clavell, then the five squad bosses walk out to her ("Hasta la vistar, Cassiopeia! And hello, Penny!"), and Clavell makes them run the Star Training Centers.
   - Clavell's battle (Serebii's three teams, unchanged) is in his office now, then Penny owns up to hacking the LP. Scarlet's first Clavell battle is at the Academy, after Penny's.
-  - The bosses' and Clive's places in the schoolyard are ours. The schoolyard is a room, so it is not dark (no night tint in rooms: region/systems).
+  - The bosses' and Clive's places in the schoolyard are ours. (The schoolyard at night: closed in batch 6, below.)
   - Penny's later call and the school stairs: played since the F12 fixes below.
 - "The Ruchbah gathering" in the F plan was most likely this gathering of the bosses (no Ruchbah-only scene is listed on Bulbapedia). "Clive's machines" (the base's drink machines) were built in batch 8.
 
@@ -941,7 +941,7 @@ Still to verify:
   - (Batch 5: the monument placed from the file, its rubble drawn, and its repair built.)
 - Still on the list:
   - (Booster Energy: closed in batch 6.)
-  - The schoolyard at night: night_tint draws outdoors only (tint_for returns None in a room) and game_clock.py has no part-of-day rules in this base yet. Asked of region/systems: a rule that can name rooms.
+  - (Closed in batch 6, below.) The schoolyard at night, as it was: night_tint draws outdoors only (tint_for returns None in a room) and game_clock.py has no part-of-day rules in this base yet. Asked of region/systems: a rule that can name rooms.
 
 ## F12 batch 5 (12-14, paldea-2): the rest of F12, as in Scarlet
 - The Loyal Three Monument (12. Paldea's look at batch 4's pictures: the camera faced a bare cliff):
@@ -970,4 +970,4 @@ Still to verify:
 - The Loyal Three Monument's statues: Scarlet's model has them - three small stone figures (about 0.6 m) set within its red-framed shrine, whose dark stone face fills the front. From our camera they don't show (we checked: without the shrine's curtain the picture is the same). The props now use the full-detail model, without its untextured shadow parts. To verify against Scarlet: whether the statues should be seen from the plaza.
 - The Loyal Three stand spread across the rubble, side to side (they were in a north-south line, one behind another from the camera), facing you.
 - The stations' terminal, bed, journals and warp panels, and the Zero Gate's panel, draw nothing now ("none": a route map's room). A stand-in person was standing on each. The yellow tag over the station's pad is the Journal's route guide: the current mission's way to West Province now goes by the warp.
-- To verify: the schoolyard at night waits for region/systems cac1915dd (room tint) to reach main.
+- The schoolyard at night: closed. Clive's "after dark" sets pd_star_night; the Academy, Mesagoza and the schoolyard (a room, main 8018a28c7's room tint) draw at night till the gathering ends and you wake in your dorm (assets/data/night_tint.json). Other Academy rooms stay lit. Part 17 checks both ends.
