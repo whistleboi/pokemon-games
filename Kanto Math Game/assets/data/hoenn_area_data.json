@@ -3122,7 +3122,7 @@
           "name": "Aqua Leader Archie",
           "class": "ROCKET_LEADER",
           "sprite": "archie.png",
-          "team": [318, 41, 261],
+          "team": [318, 41, 261], "levels": [18, 17, 17],
           "rewards": { "balls": 10 },
           "is_boss_battle": true,
           "victory_flag": "oceanic_museum_cleared",
