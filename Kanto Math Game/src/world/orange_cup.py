@@ -67,7 +67,9 @@ def battle_info(game, run):
     t = entry(game, name)
     team = t["team"]
     return {"name": t.get("shown", name), "class": t["class"], "sprite": t["sprite"], "team": [p["id"] for p in team],
-            "levels": [p["level"] for p in team], "held": [p.get("item") for p in team], "rewards": {"balls": 3},
+            "levels": [p["level"] for p in team], "team_moves": [p.get("moves") for p in team],
+            "team_natures": [p.get("nature") for p in team], "team_evs": [p.get("evs") or {} for p in team],
+            "held": [p.get("item") for p in team], "rewards": {"balls": 3},
             "is_boss_battle": bool(t["special"]), "dialogue": {"player_won": [t["lost"]]}}
 
 
