@@ -212,6 +212,7 @@ for a in ROUTES:
     land = {(x, y) for y in range(f.h) for x in range(f.w) if f.walkable(x, y) and f.tile(x, y) != core.SURF}
     sea = {(x, y) for y in range(f.h) for x in range(f.w) if f.tile(x, y) == core.SURF}
     main = piece(next(iter(f.exits)), land.__contains__)
+    # (yourself, your ride climbing: the steep faces are ground. Synced, they're in the way: pockets, reached by jump and glide)
     home = piece(next(iter(f.exits)), lambda t: t in land or t in sea)   # (a swimmer's reach)
     op = lambda t: t not in f.exits and (t in land or t in sea and st._has_shore(t))
     n, out = 0, []
@@ -223,7 +224,7 @@ for a in ROUTES:
                 if to not in home:
                     out.append((t, to))
     check(land == main and set(f.exits) <= main and not out,
-          f"{a}: its ground is one piece you can walk all of; {n} glides, none off it ({len(sea - home)} tiles of sea out of reach) {out[:3]}")
+          f"{a}: yourself, its ground is one piece, climbing its steep faces; {n} glides, none off it ({len(sea - home)} tiles of sea out of reach) {out[:3]}")
 
 story.current_area_key = A
 pel = mon(279)   # (Pelipper: it flies and swims)
@@ -266,5 +267,93 @@ ways = {t for t in ground if at(t) in "<>^v"}
 left = [(k[:2], to) for k, (to, how) in lk.items() if how == "glide" and to in ground and not ways & back(to)]
 check(lk and not left, f"the Central Plaza: {sum(h == 'glide' for _t, h in lk.values())} glides off its steep faces, a way back from each {left[:3]}")
 F.pop(syn.FLAG)
+
+print("5) A real jump and a real glide in each of them, as a Pokemon (the hub, 12-15)")
+
+
+def press(st, d):
+    """One step the way the game takes it, flown or walked to its end: (from, to, what it was)."""
+    a = tuple(st.run.player)
+    st.facing = d
+    st.step(*d)
+    air = dict(getattr(st, "_air", None) or {})
+    if air and os.environ.get("SHOTS"):
+        st.anim = max(1, st.anim // 2)
+        shot(f"{st.area_key}_{air['kind']}")
+    for _ in range(120):
+        if st.anim <= 0:
+            break
+        st.anim -= 1
+    rides.air(st)
+    return a, tuple(st.run.player), air.get("kind")
+
+
+def stand(st, at):
+    f = st.run.floor
+    f.movers[:] = [m for m in f.movers if m.kind == "figure"]
+    st.run.player = st.anim_from = tuple(at)
+    st.partner = st.partner_from = tuple(at)
+    st.anim, st.mode, st.walk_goal = 0, "MAP", None
+    st.dialogue_box.visible = False   # ("A steep slope...": said when you walk into one)
+
+
+F["pd_ride_climb"] = F["pd_klawf"] = F["pd_orthworm"] = F["pd_tusk"] = True
+for a in ROUTES:
+    story.current_area_key = a
+    F.pop(syn.FLAG, None)
+    story.player_team[:] = [mon(18), mon(25)]
+    st = walked(a, (10, 10))
+    f = st.run.floor
+    art = TM[a]["art"]
+    st._clear_boulders()
+    faces = [(x, y) for y, r in enumerate(art) for x, c in enumerate(r) if c == "/"]
+    mine = all(f.walkable(*t) for t in faces)   # (yourself: your ride climbs them)
+    syn.toggle(story)
+    st._clear_boulders()
+    shut = not any(f.walkable(*t) for t in faces)
+    lk = rides.links(story, a, art)
+    free = lambda t: f.walkable(*t) and f.tile(*t) != core.SURF and f.mover_at(*t) is None and t not in f.exits and not f.decor.get(t)
+    good = {h: [(k, to) for k, (to, how) in lk.items() if how == h and free(k[:2]) and free(to)] for h in ("jump", "glide")}
+    got = {}
+    for h in ("jump", "glide"):
+        for k, to in good[h][::max(1, len(good[h]) // 8)]:   # (some eight of each; all 552 were tried once, 12-15)
+            stand(st, k[:2])
+            r = press(st, k[2:])
+            got.setdefault(h, []).append(r[1] == to and r[2] == h)
+    n = {h: len(v) for h, v in got.items()}
+    check(mine and shut and n.get("jump") and n.get("glide") and all(map(all, got.values())), f"{a}: as Pidgeot, steep faces really jumped and glided: {n}")
+    k, to = good["glide"][0]
+    up = press(st, (-k[2], -k[3])) if (stand(st, to) or True) else None
+    story.player_team.reverse()   # (Pikachu now)
+    stand(st, k[:2])
+    no = press(st, k[2:])
+    j, jt = good["jump"][0]
+    stand(st, j[:2])
+    hop = press(st, j[2:])
+    check(up[1] == to and no[1] == k[:2] and hop[1] == jt and hop[2] == "jump", f"...not back up a high one; Pikachu hops the low ones, but doesn't glide ({up[1]}, {no[1]}, {hop[1]})")
+    syn.toggle(story)
+    stand(st, to)
+    press(st, (-k[2], -k[3]))
+    check(tuple(st.run.player) != to, "...and yourself again, your ride climbs back up")
+
+print("6) ...and in the Central Plaza, a town's map")
+story.current_area_key = pa
+story.player_team[:] = [mon(18), mon(25)]
+F[syn.FLAG] = True
+ct = town(pa, (78, 100))
+settle(10)
+lk = rides.links(story, pa, plaza)
+res = {}
+for (x, y, dx, dy), (to, how) in lk.items():
+    if not (ct._open((x, y)) and ct._open(to)) or to in ct._people() or (x, y) in ct._people() or to in ct.doors or to in ct.signs or at(to) in "<>^v":
+        continue
+    ct.player = ct.anim_from = (x, y)
+    ct.anim, ct.walk_goal, ct.facing = 0, None, (dx, dy)
+    ct._step_tile(dx, dy)
+    res.setdefault(how, []).append(tuple(ct.player) == tuple(to) and (getattr(ct, "_air", None) or {}).get("kind") == how)
+    ct.anim = 0
+    ct._air = None
+check(res.get("jump") and res.get("glide") and all(map(all, res.values())), f"the Central Plaza, as Pidgeot: {({h: (sum(v), len(v)) for h, v in res.items()})}")
+F.pop(syn.FLAG, None)
 
 print(f"\n##### {len(fails)} failures")

@@ -17,6 +17,8 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 OUT = os.path.join(ROOT, "assets", "data", "paldea_rides.json")
 RUN = 3
 SHUT = set("c/o~Tr#q")
+# (the Terarium's routes: a route's "/" needs no "rock_climb"; their lines are the Synchro Machine's jumps and glides, 12-15)
+TERARIUM = {"SAVANNA_BIOME", "COASTAL_BIOME", "CANYON_BIOME", "POLAR_BIOME", "CHARGESTONE_CAVERN", "TORCHLIT_LABYRINTH"}
 
 
 def maps():
@@ -81,7 +83,7 @@ def build(report=False):
     for key, m in maps().items():
         pic = os.path.basename(str(((m.get("roofs") or {}).get("_picture") or {}).get("f", "")))
         path = os.path.join(ROOT, "assets", "3d", "paldea", pic[:-4] + ".npz")
-        if not m.get("rock_climb") or not pic.startswith("P_") or not os.path.isfile(path):
+        if not (m.get("rock_climb") or key in TERARIUM) or not pic.startswith("P_") or not os.path.isfile(path):
             continue
         with np.load(path, allow_pickle=True) as z:
             wh = z["pre_wh"] if "pre_wh" in z.files else None
