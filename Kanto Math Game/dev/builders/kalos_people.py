@@ -78,7 +78,7 @@ SHEETS = {
     "celosia": ("taiga/XY", "trTeamFlareCelosia.png"), "bryony": ("taiga/XY", "trTeamFlareBryony.png"), "olympia": ("taiga/XY", "trGymLeaderOlympia.png"), "wulfric": ("taiga/XY", "trGymLeaderWulfric.png"),
     # batch 13 (11-30): the Looker Bureau
     "emma": ("taiga/XY", "NPCEmma.png"), "essentia": ("taiga/XY", "trEssentia.png"), "xerosic": ("taiga/XY", "trTeamFlareXerosic.png"),
-    "malva": ("taiga/XY", "trEliteFourMalva.png"), "butler": ("taiga/XY", "trButler.png"),
+    "malva": ("taiga/XY", "trEliteFourMalva.png"), "butler": ("taiga/XY", "trButler.png"), "maid": ("taiga/XY", "trMaid.png"),
     # 11-30 (Region Checklist: no stand-ins): the rest of the Elite Four, Taiga's own sheets (they were stand-ins)
     "drasna": ("taiga/XY", "trEliteFourDrasna.png"), "siebold": ("taiga/XY", "trEliteFourSiebold.png"),
     "wikstrom": ("taiga/XY", "trEliteFourWikstrom.png"),
