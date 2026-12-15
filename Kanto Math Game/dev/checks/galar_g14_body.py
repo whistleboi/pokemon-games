@@ -5,6 +5,7 @@
 import json
 import random as _rnd
 from src.states.battle import TrainerIntroState
+from src.states.overworld import CityState, PlayState   # noqa: F401 (unova_lib's town() uses them)
 from src.states.battle_rival_wild import RivalWildBattleState
 
 fails = []
@@ -135,4 +136,23 @@ check(b.rival_ko, "the rival's knockout is marked")
 from src.world import galar_gyms
 said2 = galar_gyms.after_battle(g, {"mo": True, "rival_ko": True}, True)
 check(story.story_flags.get("gl_mo_points") == 1 and "no points" in said2[0], f"no point ({said2[0]})")
+
+print("4) batch 2: the stadium raids and Eternamax with partners")
+from src.world import galar_story as gs, story_events as se
+F = story.story_flags
+F.update({"starter_galar": 813, "galar_version": "SHIELD"})
+pm = gs.raid_partners(story, "pg_milo")
+check([(p["name"], p["id"]) for p in pm] == [("Hop", 812), ("Piers", 862), ("Milo", 842)], f"Turffield: Hop's Rillaboom, Piers, Milo's Appletun ({[(p['name'], p['id']) for p in pm]})")
+pe = gs.raid_partners(story, "eternamax")
+check([p["id"] for p in pe] == [812, 8001, 8002], "Eternamax: Hop, crowned Zacian and Zamazenta")
+check(all(se.EVENTS[k]["boss"].get("partners") for k in ("galar_pg_turffield", "galar_pg_hulbury", "galar_pg_motostoke", "galar_eternatus_2"))
+      and not se.EVENTS["galar_pg_hammerlocke"]["boss"].get("partners"), "the three raid stadiums and Eternamax have partners; Hammerlocke's is yours alone")
+story.player_team = [mon(9, 70, ["SURF", "TACKLE"])]
+st = town("MOTOSTOKE", (21, 44), room="gym")
+gs._boss(st, se.EVENTS["galar_eternatus_2"], [])
+bb = until(("BossBattle",), 900)
+allies = getattr(bb, "raid_allies", None) or []
+check(type(bb).__name__ == "BossBattle" and [m.id for _n, _s, m in allies] == [812, 8001, 8002] and [m.level for _n, _s, m in allies] == [60, 70, 70]
+      and bb.battle_options.get("raid_kos") == {"left": 4}, f"the Eternamax battle: three beside you, four knockouts ({[(n, m.id) for n, _s, m in allies]})")
+bb.draw(); pygame.image.save(g.screen, "dev/checks/out/galar_g14_eternamax.png")
 print(f"##### {len(fails)} failures")

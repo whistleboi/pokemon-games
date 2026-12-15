@@ -3452,7 +3452,10 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             r = pygame.Rect(16, 150 + k * 62, 300, 56)
             pygame.draw.rect(screen, (30, 36, 58), r, border_radius=10)
             pygame.draw.rect(screen, (200, 60, 120), r, 2, border_radius=10)
-            img = icon(self.game, mon.id, 48)
+            _iid = mon.id   # (a form with no party icon of its own - the crowned Zacian / Zamazenta, G14: its species')
+            if not __import__("os").path.exists(__import__("os").path.join(self.game.assets.assets_dir or "", "graphics", "sprites", "icons", f"{int(_iid)}.png")):
+                _iid = getattr(mon, "meta_id", None) or _iid
+            img = icon(self.game, _iid, 48)
             screen.blit(img, img.get_rect(center=(r.x + 30, r.centery)))
             theme.shadow_text(screen, name, fonts["caption"], r.x + 60, r.y + 6, color=(255, 255, 255), shadow=(10, 10, 20))
             theme.shadow_text(screen, f"{mon.display_name.upper().split('-')[0]} Lv{mon.level}", fonts["caption"], r.x + 60, r.y + 28,
