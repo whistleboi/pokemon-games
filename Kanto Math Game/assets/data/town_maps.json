@@ -2986507,26 +2986507,6 @@
     {
      "text": "Penny",
      "action": "EVENT",
-     "_look": "sheet:pd_penny.png",
-     "event": {
-      "flag": "pd_zero_landing",
-      "lines": [
-       "Nemona: Wait up! You didn't think you were going without me, did you?",
-       "Penny: ...Arven asked me to come. Clavell said it was okay. Hi.",
-       "Arven: Then it's the four of us. The Professor's voice came over the radio just now -",
-       "Professor: The door to the Zero Lab is sealed. Four locks, one in each Research Station.",
-       "Professor: Station No. 1 is nearest - east of you. Please hurry. And... be careful."
-      ]
-     },
-     "_from_event": "paldea_zero_landing",
-     "condition": [
-      "pd_zero_gate",
-      "not:pd_zero_landing"
-     ]
-    },
-    {
-     "text": "Penny",
-     "action": "EVENT",
      "event": {
       "lines": [
        "Penny: Station No. 1 first - east of here, down the slope."
@@ -2986543,26 +2986523,6 @@
     {
      "text": "Nemona",
      "action": "EVENT",
-     "_look": "sheet:pd_nemona.png",
-     "event": {
-      "flag": "pd_zero_landing",
-      "lines": [
-       "Nemona: Wait up! You didn't think you were going without me, did you?",
-       "Penny: ...Arven asked me to come. Clavell said it was okay. Hi.",
-       "Arven: Then it's the four of us. The Professor's voice came over the radio just now -",
-       "Professor: The door to the Zero Lab is sealed. Four locks, one in each Research Station.",
-       "Professor: Station No. 1 is nearest - east of you. Please hurry. And... be careful."
-      ]
-     },
-     "_from_event": "paldea_zero_landing",
-     "condition": [
-      "pd_zero_gate",
-      "not:pd_zero_landing"
-     ]
-    },
-    {
-     "text": "Nemona",
-     "action": "EVENT",
      "event": {
       "lines": [
        "Nemona: Station No. 1 first - east of here, down the slope."
@@ -2986576,26 +2986536,6 @@
     }
    ],
    [
-    {
-     "text": "Arven",
-     "action": "EVENT",
-     "_look": "sheet:pd_arven.png",
-     "event": {
-      "flag": "pd_zero_landing",
-      "lines": [
-       "Nemona: Wait up! You didn't think you were going without me, did you?",
-       "Penny: ...Arven asked me to come. Clavell said it was okay. Hi.",
-       "Arven: Then it's the four of us. The Professor's voice came over the radio just now -",
-       "Professor: The door to the Zero Lab is sealed. Four locks, one in each Research Station.",
-       "Professor: Station No. 1 is nearest - east of you. Please hurry. And... be careful."
-      ]
-     },
-     "_from_event": "paldea_zero_landing",
-     "condition": [
-      "pd_zero_gate",
-      "not:pd_zero_landing"
-     ]
-    },
     {
      "text": "Arven",
      "action": "EVENT",
@@ -2987212,6 +2987152,63 @@
     256
    ]
   },
+  "scenes": [
+   {
+    "trigger": "enter",
+    "condition": [
+     "pd_zero_gate",
+     "not:pd_zero_landing"
+    ],
+    "flag": "pd_zero_landing",
+    "cast": [
+     {
+      "sheet": "sheet:pd_nemona.png",
+      "from": [
+       185,
+       52
+      ],
+      "to": [
+       188,
+       69
+      ],
+      "lines": [
+       "Nemona: Wait up! You didn't think you were going without me, did you?"
+      ],
+      "emote": true
+     },
+     {
+      "sheet": "sheet:pd_penny.png",
+      "from": [
+       185,
+       52
+      ],
+      "to": [
+       187,
+       68
+      ],
+      "lines": [
+       "Penny: ...Arven asked me to come. Clavell said it was okay. Hi."
+      ]
+     },
+     {
+      "sheet": "sheet:pd_arven.png",
+      "from": [
+       185,
+       52
+      ],
+      "to": [
+       191,
+       76
+      ],
+      "lines": [
+       "Arven: Then it's the four of us. The Professor's voice came over the radio just now -",
+       "Professor: The door to the Zero Lab is sealed. Four locks, one in each Research Station.",
+       "Professor: Station No. 1 is nearest - east of you. Please hurry. And... be careful."
+      ]
+     }
+    ]
+   }
+  ],
   "inside": {
    "387,205": "station1"
   },
@@ -2987391,7 +2987388,36 @@
       387,
       205
      ]
-    }
+    },
+    "scenes": [
+     {
+      "trigger": "talk",
+      "who": "Terminal",
+      "condition": [
+       "pd_zero_st1_mon",
+       "not:pd_zero_lock1"
+      ],
+      "flag": "pd_zero_lock1",
+      "cast": [
+       {
+        "sheet": "sheet:pd_nemona.png",
+        "from": [
+         14,
+         12
+        ],
+        "to": [
+         15,
+         7
+        ],
+        "lines": [
+         "Nemona: There's the terminal! Go on - press it!"
+        ],
+        "face": "u"
+       }
+      ],
+      "then": "event:paldea_zero_lock1"
+     }
+    ]
    }
   },
   "barred": [
@@ -2988835,7 +2988861,65 @@
       124,
       183
      ]
-    }
+    },
+    "scenes": [
+     {
+      "trigger": "talk",
+      "who": "Terminal",
+      "condition": [
+       "pd_zero_st2_mon",
+       "not:pd_zero_lock2",
+       "world:paldea_story:scarlet"
+      ],
+      "flag": "pd_zero_lock2",
+      "cast": [
+       {
+        "sheet": "sheet:pd_arven.png",
+        "from": [
+         14,
+         12
+        ],
+        "to": [
+         15,
+         7
+        ],
+        "lines": [
+         "Arven: The second lock... Wait. Is that a book on the desk?"
+        ],
+        "face": "u"
+       }
+      ],
+      "then": "event:paldea_zero_lock2"
+     },
+     {
+      "trigger": "talk",
+      "who": "Terminal",
+      "condition": [
+       "pd_zero_st2_mon",
+       "not:pd_zero_lock2",
+       "world:paldea_story:violet"
+      ],
+      "flag": "pd_zero_lock2",
+      "cast": [
+       {
+        "sheet": "sheet:pd_arven.png",
+        "from": [
+         14,
+         12
+        ],
+        "to": [
+         15,
+         7
+        ],
+        "lines": [
+         "Arven: The second lock... Wait. Is that a book on the desk?"
+        ],
+        "face": "u"
+       }
+      ],
+      "then": "event:paldea_zero_lock2_v"
+     }
+    ]
    },
    "station3": {
     "art": [
@@ -2989047,7 +2989131,36 @@
       290,
       282
      ]
-    }
+    },
+    "scenes": [
+     {
+      "trigger": "talk",
+      "who": "Terminal",
+      "condition": [
+       "pd_zero_st3_mon",
+       "not:pd_zero_lock3"
+      ],
+      "flag": "pd_zero_lock3",
+      "cast": [
+       {
+        "sheet": "sheet:pd_penny.png",
+        "from": [
+         14,
+         12
+        ],
+        "to": [
+         15,
+         7
+        ],
+        "lines": [
+         "Penny: Terminal's over here. ...The Professor will want to hear about this."
+        ],
+        "face": "u"
+       }
+      ],
+      "then": "event:paldea_zero_lock3"
+     }
+    ]
    }
   },
   "barred": [
@@ -2991204,7 +2991317,36 @@
       250,
       67
      ]
-    }
+    },
+    "scenes": [
+     {
+      "trigger": "talk",
+      "who": "Terminal",
+      "condition": [
+       "pd_zero_lock3",
+       "not:pd_zero_lock4"
+      ],
+      "flag": "pd_zero_lock4",
+      "cast": [
+       {
+        "sheet": "sheet:pd_nemona.png",
+        "from": [
+         14,
+         12
+        ],
+        "to": [
+         15,
+         7
+        ],
+        "lines": [
+         "Nemona: Last one! This is it - press it!"
+        ],
+        "face": "u"
+       }
+      ],
+      "then": "event:paldea_zero_lock4"
+     }
+    ]
    }
   },
   "barred": [
@@ -2991280,12 +2991422,46 @@
      "not:pd_zero_st4_seen"
     ],
     "flag": "pd_zero_st4_seen",
-    "cast": [],
     "call": [
-     "(Research Station No. 4. Its walls are scored and its windows smashed - something tore through here.)",
-     "Nemona: Whoa... what happened to this place?",
-     "Penny: Paradox Pokemon, I bet. The Professor's notes said they get rough down here.",
-     "Arven: Whatever did it is long gone. The lock's inside - let's go."
+     "(Research Station No. 4. Its walls are scored and its windows smashed - something tore through here.)"
+    ],
+    "cast": [
+     {
+      "sheet": "sheet:pd_nemona.png",
+      "from": [
+       249,
+       74
+      ],
+      "to": "player",
+      "lines": [
+       "Nemona: Whoa... what happened to this place?"
+      ],
+      "emote": true,
+      "stay": true
+     },
+     {
+      "sheet": "sheet:pd_penny.png",
+      "from": [
+       253,
+       74
+      ],
+      "to": "player",
+      "lines": [
+       "Penny: Paradox Pokemon, I bet. The Professor's notes said they get rough down here."
+      ],
+      "stay": true
+     },
+     {
+      "sheet": "sheet:pd_arven.png",
+      "from": [
+       251,
+       75
+      ],
+      "to": "player",
+      "lines": [
+       "Arven: Whatever did it is long gone. The lock's inside - let's go."
+      ]
+     }
     ]
    },
    {
@@ -2991425,6 +2991601,51 @@
       ],
       "stay": true,
       "then": "event:paldea_zero_lab_door_3_v"
+     }
+    ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "pd_ud_trip",
+     "not:pd_ud_landed"
+    ],
+    "flag": "pd_ud_landed",
+    "cast": [
+     {
+      "sheet": "sheet:g5_briar.png",
+      "from": [
+       152,
+       176
+      ],
+      "to": "player",
+      "lines": [
+       "Briar: The Great Crater... and the Zero Lab! The Professor's own lab. I can't believe I'm here!"
+      ],
+      "stay": true
+     },
+     {
+      "sheet": "sheet:g5_carmine.png",
+      "from": [
+       152,
+       176
+      ],
+      "to": "player",
+      "lines": [
+       "Carmine: Creepy down here. That's the door, right? Let's get it open."
+      ],
+      "stay": true
+     },
+     {
+      "sheet": "sheet:g5_kieran_champion.png",
+      "from": [
+       153,
+       177
+      ],
+      "to": "player",
+      "lines": [
+       "Kieran: ...Hurry up."
+      ]
      }
     ]
    }
@@ -3029844,6 +3030065,61 @@
     ]
    },
    {
+    "trigger": "talk",
+    "who": "Masked child",
+    "condition": [
+     "pd_kt_oustin",
+     "not:pd_kt_mask"
+    ],
+    "flag": "pd_kt_mask",
+    "cast": [
+     {
+      "person": "Masked child",
+      "emote": true,
+      "lines": [
+       "(A small figure in a teal mask watches the festival from the shadows...)"
+      ]
+     },
+     {
+      "person": "Masked child",
+      "path": [
+       [
+        49,
+        33
+       ]
+      ],
+      "face": "d",
+      "lines": [
+       "(It runs! It stops a little way off and looks back at you...)"
+      ]
+     },
+     {
+      "person": "Masked child",
+      "path": [
+       [
+        53,
+        29
+       ]
+      ],
+      "gone": true,
+      "lines": [
+       "(...and darts away again, out of sight. Something's left on the ground: a big teal mask, carved from wood.)"
+      ]
+     },
+     {
+      "sheet": "sheet:g5_carmine.png",
+      "from": [
+       40,
+       44
+      ],
+      "to": "player",
+      "lines": [
+       "Carmine: Whoa, what's that? A Teal Mask?! Nobody makes those... Where'd you even find it?"
+      ]
+     }
+    ]
+   },
+   {
     "trigger": "enter",
     "condition": [
      "pd_mochi_workers",
@@ -3032993,10 +3033269,47 @@
      "not:pd_kt_arrived"
     ],
     "flag": "pd_kt_arrived",
-    "cast": [],
     "call": [
-     "(The bus stop on Kitakami Road. The teacher counts heads - one classmate felt sick on the ride.)",
-     "(You're asked to go ahead to Mossui Town, up the road, and tell them the group's on its way.)"
+     "(The bus pulls up at the stop on Kitakami Road.)"
+    ],
+    "cast": [
+     {
+      "sheet": "sheet:g5_briar.png",
+      "from": [
+       219,
+       133
+      ],
+      "to": [
+       219,
+       133
+      ],
+      "lines": [
+       "Briar: Everyone off! Let me count heads..."
+      ],
+      "stay": true
+     },
+     {
+      "sheet": "sheet:g5_student_naranja_f1.png",
+      "from": [
+       218,
+       134
+      ],
+      "to": [
+       218,
+       134
+      ],
+      "lines": [
+       "Student: Ugh... all those bends... I think I need to sit down."
+      ],
+      "stay": true
+     },
+     {
+      "as": 0,
+      "lines": [
+       "Briar: Oh dear. We'll wait here till she feels better.",
+       "Briar: Could you go on ahead to Mossui Town, up the road? Tell them the group's on its way!"
+      ]
+     }
     ]
    },
    {
@@ -3072283,7 +3072596,7 @@
        "lines": [
         "Briar: Everyone here? Kieran, Carmine... and our Champion. Then let's go!",
         "Carmine: Area Zero, here we come.",
-        "(A long flight later, the four of you climb down into the Great Crater, to the Zero Lab's door.)"
+        "(A long flight later, the four of you climb down into the Great Crater...)"
        ],
        "flag": "pd_ud_trip",
        "travel": "PALDEA_AREA_ZERO_DEPTHS",
@@ -3073154,7 +3073467,126 @@
        "ask": "WHERE TO?"
       }
      }
-    }
+    },
+    "scenes": [
+     {
+      "trigger": "talk",
+      "who": "Drayton",
+      "condition": [
+       "pd_bb_dorm",
+       "not:pd_bb_cafe"
+      ],
+      "flag": "pd_bb_cafe",
+      "cast": [
+       {
+        "person": "Drayton",
+        "lines": [
+         "Drayton: Yo. Meet the BB League's Elite Four - Crispin, Amarys, Lacey, and me."
+        ]
+       },
+       {
+        "sheet": "sheet:g5_crispin.png",
+        "from": [
+         6,
+         9
+        ],
+        "to": [
+         6,
+         9
+        ],
+        "lines": [
+         "Crispin: Fire it up! A new challenger!"
+        ],
+        "stay": true
+       },
+       {
+        "sheet": "sheet:g5_amarys.png",
+        "from": [
+         6,
+         9
+        ],
+        "to": [
+         6,
+         9
+        ],
+        "lines": [
+         "Amarys: ...Hello."
+        ],
+        "stay": true
+       },
+       {
+        "sheet": "sheet:g5_lacey.png",
+        "from": [
+         6,
+         7
+        ],
+        "to": [
+         6,
+         7
+        ],
+        "lines": [
+         "Lacey: Welcome! The League Club decides by vote."
+        ],
+        "stay": true
+       },
+       {
+        "person": "Drayton",
+        "lines": [
+         "Drayton: The League Club votes on whether an exchange student can join. And the Champion gets the last word."
+        ]
+       },
+       {
+        "sheet": "sheet:g5_kieran_champion.png",
+        "from": [
+         10,
+         10
+        ],
+        "to": "player",
+        "lines": [
+         "Kieran: ..."
+        ],
+        "stay": true
+       },
+       {
+        "sheet": "sheet:g5_carmine.png",
+        "from": [
+         3,
+         12
+        ],
+        "to": [
+         3,
+         12
+        ],
+        "lines": [
+         "Carmine: Kieran?! You're the Champion?"
+        ],
+        "stay": true
+       },
+       {
+        "as": 5,
+        "lines": [
+         "Kieran: Let them join. Then I'll beat them in front of everyone."
+        ],
+        "leave": [
+         10,
+         10
+        ]
+       }
+      ],
+      "event": {
+       "lines": [
+        "Drayton: That's a yes! Go sign up at the front desk."
+       ],
+       "flag": "pd_bb_cafe",
+       "travel": "TERARIUM_CENTRAL_PLAZA",
+       "land": [
+        "entrance",
+        40,
+        32
+       ]
+      }
+     }
+    ]
    },
    "shop": {
     "art": [
@@ -3077345,18 +3077777,65 @@
   },
   "scenes": [
    {
-    "trigger": "enter",
+    "trigger": {
+     "zone": [
+      58,
+      86,
+      66,
+      94
+     ]
+    },
     "condition": [
      "pd_bb_lacey1",
      "not:pd_bb_terarium"
     ],
     "flag": "pd_bb_terarium",
-    "cast": [],
     "call": [
-     "(The escalators come down into a huge dome under the sea: the Terarium.)",
-     "(Four biomes - Savanna, Coastal, Canyon and Polar - all around the Central Plaza, each with its own Pokemon.)",
-     "(Your phone has the Blueberry Pokedex now. The Pokemon Centers out here look after themselves.)",
-     "(Your first class is in the Coastal Biome, to the northeast.)"
+     "(The escalators come down into a huge dome under the sea: the Terarium.)"
+    ],
+    "cast": [
+     {
+      "sheet": "sheet:g5_cyrano.png",
+      "from": [
+       65,
+       91
+      ],
+      "to": "player",
+      "lines": [
+       "Cyrano: Welcome, welcome! Director Cyrano. Every new student gets my tour of the Terarium - come along!"
+      ],
+      "emote": true,
+      "stay": true
+     },
+     {
+      "as": 0,
+      "path": [
+       [
+        62,
+        95
+       ]
+      ],
+      "face": "u",
+      "look": [
+       62,
+       95
+      ],
+      "lines": [
+       "Cyrano: The Central Plaza! And all around it, four biomes - Savanna, Coastal, Canyon and Polar - each with its own Pokemon.",
+       "Cyrano: I've put the Blueberry Pokedex on your phone. And the Pokemon Centers out here look after themselves!"
+      ]
+     },
+     {
+      "as": 0,
+      "look": "you",
+      "leave": [
+       65,
+       91
+      ],
+      "lines": [
+       "Cyrano: Your first class is in the Coastal Biome, to the northeast. Off you go - and have fun!"
+      ]
+     }
     ]
    }
   ]
