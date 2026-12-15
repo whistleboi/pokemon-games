@@ -95,9 +95,22 @@ op.use(story, "encounter", 1)
 check(boosts.value(story, "stealth") is None and boosts.value(story, "encounter") == 1.5, "Encounter puts out Stealth")
 flags["xy_opower"]["energy"] = 10.0
 lines = op.use(story, "attack", 1)
-if op.battle_ready():
-    check("next battle" in lines[0], f"Attack Power: queued for the next battle ({lines})")
-else:
-    check("isn't ready" in lines[0] and op.energy(story) == 10.0, f"Attack Power: waits for the shared battle hook, costs nothing ({lines})")
+check(op.battle_ready() and "next battle" in lines[0] and op.energy(story) == 7.0, f"Attack Power: queued for the next battle, 3 energy ({lines})")
+for k in ("speed", "critical"):
+    flags["xy_opower"]["energy"] = 10.0
+    op.use(story, k, 1)
+q = boosts.pending_stages(story)
+check([e["stat"] for e in q] == ["ATTACK", "SPEED", "CRIT"] and all(e["source"] == "o_power" for e in q),
+      f"Attack, Speed and Critical Power wait for the next battle, in order ({q})")
+class _B:   # (a battle as it opens: the queue taken, the first fired on the lead)
+    pass
+_b = _B()
+_b._stage_q = boosts.take_stages(story)
+check(not boosts.pending_stages(story) and len(_b._stage_q) == 3, "the battle takes the whole queue as it opens")
+for k in ("defense", "sp_atk", "sp_def", "accuracy"):
+    flags["xy_opower"]["energy"] = 10.0
+    check("next battle" in op.use(story, k, 1)[0], f"{op.POWERS[k][0]}: queued")
+check([e["stat"] for e in boosts.pending_stages(story)] == ["DEFENSE", "SPATK", "SPDEF", "ACCURACY"], "Defense, Sp. Atk, Sp. Def, Accuracy: as X names them")
+boosts.take_stages(story)
 check(len(op.menu_rows(story)) == 17, f"the menu lists all 17 ({len(op.menu_rows(story))})")
 print(f"##### {len(fails)} failures")
