@@ -508,9 +508,20 @@ Battle Stadium, Rotom Rally's board, the Boutique and the Hairdresser (shop rule
       tie at the top is plain - ours); Bulbapedia's rarities: friendship = half the Berries' rarity, Exp. = 6 x the
       ingredient's + the Berries' (max 50; as fiftieths of a level x the rating - ours); the three stages (Fan the
       Flames! / Stirring / Put Your Heart into It!) as timed sums; Koffing..Charizard Class heal 1/4, 1/2, full + status,
-      + PP; the CURRY DEX button (each kind's best rating, where, when, with whom). Batch 2 left: a Camp button on walked
-      maps outside towns + the 3D play scene, curry joiners and item gifts, ingredient sellers, the Camping King's
-      golden utensils, the Dojo fridge (G13's 100,000 W).
+      + PP; the CURRY DEX button (each kind's best rating, where, when, with whom).
+      Batch 2 DONE 12-15 (galar_curry.py batch 2, galar_camp.py's 3D stage, builder galar_camp.py, swcampprop.py; check
+      galar_g15 parts 4-6): CAMP in the MENU on every walked Galar map with a camp (Shield's X menu; no one stands as
+      the camp there now); the camp is a 3D stage on the route's own live ground - Shield's tent, pot and firebase
+      models (unit_obj_tent01, cooking/common_model), your team's walking sprites round the fire, you by the pot (flat
+      camp when there's no 3D); Shield's 25 curry pictures on the result (the Gigantamax Curry has none in the file:
+      the plain one); item gifts (Bulbapedia: 1-5 % at 80/130/180/220/255 friendship, each place's lists and weights;
+      a Wild Area map holds several places' lists - ours); joiners on mainland routes (1/5/15/20/25 % by rating, a
+      Poke/Great/Ultra Ball used, the Curry Mark; the route's own wild pool, not a hidden one - ours); the three
+      Ingredients Sellers on the file's hiker spots (Rolling Fields, Hammerlocke Hills, Fields of Honor; daily stock by
+      Bulbapedia's pools and prices, Bob's/Bach's by version); the Camping King (file spot, East Lake Axewell; muscled
+      man stand-in) - all 151 -> golden tools (flag gl_curry_gold); the Dojo fridge (100,000 W: up to 5 a day of
+      Sausages / Large Leek / Fruit Bunch / Moomoo Cheese); a Gigantamix from Wild Area raids (1 in 10 - ours).
+      Not built: visitors' camps (other players' camps online in the games - no online here; on the skip list).
 - Sprites lane: Galar's stand-ins (PEOPLE_SHEETS_NEEDED.md: Peony, Peonia, the Mayor, Mustard, Rail Staff, Team Yell);
       the Gym uniforms on the player's sheet (before G9).
 

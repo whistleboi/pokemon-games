@@ -3593,6 +3593,8 @@ exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gala
              "galar_centers.py", "exec"))
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "galar_watts.py"), encoding="utf-8").read(),
              "galar_watts.py", "exec"))   # (the Watt Traders: G11 12-15)
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "galar_camp.py"), encoding="utf-8").read(),
+             "galar_camp.py", "exec"))   # (the Ingredients Sellers, the Camping King, the Dojo fridge: G15 12-15)
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "galar_card.py"), encoding="utf-8").read(),
              "galar_card.py", "exec"))   # (the fitting rooms, Ballonlea's TM Acrobatics: G9 12-15)
 MAPS = {"POSTWICK": PW, "GALAR_ROUTE_1": R1, "WEDGEHURST": WH, "GALAR_ROUTE_2": R2, "GALAR_ROUTE_2_LAKESIDE": LK,

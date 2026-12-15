@@ -1437,6 +1437,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 continue  # (it sleeps across the way out: see _gate)
             if item.get("not_on_map"):
                 continue  # (the map stands it there itself, as a stand-in: the Cave of Origin's legend on its rock)
+            if item.get("action") == "CAMP" and __import__("src.world.galar_curry", fromlist=["menu_camp"]).menu_camp(self):
+                continue  # (Galar: the Camp is in the MENU, as Shield's X menu - G15 12-15)
             fc = item.get("flag_condition")
             stays = item.get("stays") and any(item is p for p in getattr(self, "placed", ()))  # (done, but still here till you leave)
             if fc and not stays:
