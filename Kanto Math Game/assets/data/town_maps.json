@@ -2431422,9 +2431422,10 @@
       "text": "Shop assistant",
       "action": "EVENT",
       "event": {
+       "world": "kalos_outfits",
+       "boutique": "SANTALUNE_CITY",
        "lines": [
-        "Welcome! Our new season's collection is still on its way, I'm afraid.",
-        "Do look around in the meantime!"
+        "Shop assistant: Welcome! Santalune's boutique - our newest outfits are just in."
        ]
       },
       "_look": "sheet:kx_stylist_1.png"
@@ -2440992,8 +2440993,10 @@
       "text": "Stylist",
       "action": "EVENT",
       "event": {
+       "world": "kalos_outfits",
+       "salon": true,
        "lines": [
-        "Welcome to Coiffure Clips! We're fully booked today, I'm afraid - do come back!"
+        "Stylist: Welcome to Coiffure Clips! A new colour today?"
        ]
       },
       "_look": "sheet:kx_clerk.png"
@@ -2460879,8 +2460882,10 @@
       "text": "Shop assistant",
       "action": "EVENT",
       "event": {
+       "world": "kalos_outfits",
+       "boutique": "CYLLAGE_CITY",
        "lines": [
-        "Welcome! Our new collection is still on its way, I'm afraid. Do look around!"
+        "Shop assistant: Welcome! Cyllage's seaside style - have a look round."
        ]
       },
       "_look": "sheet:kx_stylist_1.png"
@@ -2491125,9 +2491130,10 @@
       "text": "Sales clerk",
       "action": "EVENT",
       "event": {
+       "world": "kalos_outfits",
+       "boutique": "COUTURE",
        "lines": [
-        "Every season of the year, we stock the newest pieces.",
-        "Please, take your time and enjoy shopping!"
+        "Sales clerk: Welcome to Boutique Couture. Only the finest - and only for the finest."
        ]
       },
       "_look": "sheet:kx_clerk.png"
@@ -2499210,8 +2499216,10 @@
       "text": "Clerk",
       "action": "EVENT",
       "event": {
+       "world": "kalos_outfits",
+       "boutique": "LAVERRE_CITY",
        "lines": [
-        "If you put together an outfit you really love, register it as a favourite!"
+        "Clerk: If you put together an outfit you really love, wear it proudly!"
        ]
       },
       "_look": "sheet:kx_stylist_1.png"
@@ -2511339,8 +2511347,10 @@
       "text": "Clerk",
       "action": "EVENT",
       "event": {
+       "world": "kalos_outfits",
+       "boutique": "ANISTAR_CITY",
        "lines": [
-        "Welcome! Put together an outfit you love, and register it as a favourite!"
+        "Clerk: Welcome! Put together an outfit you love!"
        ]
       },
       "_look": "sheet:kx_stylist_1.png"
@@ -2519568,8 +2519578,10 @@
       "text": "Clerk",
       "action": "EVENT",
       "event": {
+       "world": "kalos_outfits",
+       "boutique": "SNOWBELLE_CITY",
        "lines": [
-        "Welcome! Put together an outfit you love!"
+        "Clerk: Welcome! Something warm for the snow?"
        ]
       },
       "_look": "sheet:kx_stylist_1.png"

@@ -8526,3 +8526,21 @@ LUMIOSE_NORTH_E.setdefault("scenes", []).append({"trigger": _WHOLE, "condition":
                                                  "flag": "zmd_plasma_eaten", "cast": [],
                                                  "call": ["(Hoopa licks the last of the Plasma glaze off its rings.)"],
                                                  "event": {"world": "kalos_mega_dimension", "eat": "plasma"}})
+
+
+# ================================================== 12-15 gap G8: Kalos's boutiques and Coiffure Clips (src/world/kalos_outfits.py)
+# X's boutiques stock by town (the dearer ones further along; Lumiose's Boutique Couture behind its doorman's style test):
+# whole-outfit recolours of the hero sheets (the Sprites lane's), changed into at any boutique; hair colours at Coiffure
+# Clips. Nothing layered (the ROADMAP's "no layered wardrobe"); no Team MZ outfit (Z-A has none: the heroes' own clothes).
+for _town, _m, _who, _words in (
+        ("SANTALUNE_CITY", SANTALUNE, "Shop assistant", "Welcome! Santalune's boutique - our newest outfits are just in."),
+        ("CYLLAGE_CITY", CYLLAGE, "Shop assistant", "Welcome! Cyllage's seaside style - have a look round."),
+        ("LAVERRE_CITY", LAVERRE, "Clerk", "If you put together an outfit you really love, wear it proudly!"),
+        ("ANISTAR_CITY", ANISTAR, "Clerk", "Welcome! Put together an outfit you love!"),
+        ("SNOWBELLE_CITY", SNOWBELLE, "Clerk", "Welcome! Something warm for the snow?")):
+    _staff(_m["rooms"]["boutique"], _who, {"world": "kalos_outfits", "boutique": _town}, ["%s: %s" % (_who, _words)])
+_staff(LUMIOSE_PLAZAS_S["rooms"]["couture"], "Sales clerk", {"world": "kalos_outfits", "boutique": "COUTURE"},
+       ["Sales clerk: Welcome to Boutique Couture. Only the finest - and only for the finest."])
+_staff(LUMIOSE_SOUTH_W["rooms"]["salon"], "Stylist", {"world": "kalos_outfits", "salon": True},
+       ["Stylist: Welcome to Coiffure Clips! A new colour today?"])
+
