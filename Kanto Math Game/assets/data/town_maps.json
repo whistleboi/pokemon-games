@@ -2690915,8 +2690915,11 @@
       "text": "Boutique clerk",
       "action": "EVENT",
       "event": {
+       "world": "galar_card",
+       "fitting": true,
        "lines": [
-        "Clerk: Welcome! New clothes come in once you've been on a journey or two. Do come back!"
+        "Clerk: Welcome! New clothes come in once you've been on a journey or two. Do come back!",
+        "Clerk: Want to use the fitting room?"
        ]
       },
       "_look": "sheet:b2_c96.png"
@@ -2704350,8 +2704353,11 @@
       "text": "Boutique clerk",
       "action": "EVENT",
       "event": {
+       "world": "galar_card",
+       "fitting": true,
        "lines": [
-        "Clerk: Welcome! Motostoke's latest styles, straight from the catwalk."
+        "Clerk: Welcome! Motostoke's latest styles, straight from the catwalk.",
+        "Clerk: Want to use the fitting room?"
        ]
       },
       "_look": "sheet:b2_c96.png"
@@ -2742950,8 +2742956,11 @@
       "text": "Boutique clerk",
       "action": "EVENT",
       "event": {
+       "world": "galar_card",
+       "fitting": true,
        "lines": [
-        "Clerk: Hammerlocke's own styles. Very regal, very dragon!"
+        "Clerk: Hammerlocke's own styles. Very regal, very dragon!",
+        "Clerk: Want to use the fitting room?"
        ]
       },
       "_look": "sheet:b2_c96.png"
@@ -2754215,6 +2754224,8 @@
     "text": "Artist",
     "action": "EVENT",
     "event": {
+     "world": "galar_card",
+     "acrobatics": true,
      "lines": [
       "Artist: The mushrooms' glow changes every hour. I'll never finish this painting!"
      ]
@@ -2762700,8 +2762711,11 @@
       "text": "Boutique clerk",
       "action": "EVENT",
       "event": {
+       "world": "galar_card",
+       "fitting": true,
        "lines": [
-        "Clerk: Knitwear for the snow! Very warm, very stylish."
+        "Clerk: Knitwear for the snow! Very warm, very stylish.",
+        "Clerk: Want to use the fitting room?"
        ]
       },
       "_look": "sheet:b2_c96.png"
@@ -2775840,8 +2775854,11 @@
       "text": "Boutique clerk",
       "action": "EVENT",
       "event": {
+       "world": "galar_card",
+       "fitting": true,
        "lines": [
-        "Clerk: Wyndon's finest fashions. Something for the final, perhaps?"
+        "Clerk: Wyndon's finest fashions. Something for the final, perhaps?",
+        "Clerk: Want to use the fitting room?"
        ]
       },
       "_look": "sheet:b2_c96.png"

@@ -485,6 +485,7 @@ galar_g1               galar    story   # (12-14 canon gaps Tip A, G1-G3: the qu
 galar_g4               galar    story   # (12-14 canon gaps Tip B: the Battle Tower's ranks, Leon, rentals, Mints; Marnie daily; the Maximizers' credits; birds' moves, the Reins, Star Tournament teams, Peony's calls; Sword's tables)
 galar_g7               galar    story   # (12-14 canon gap G7: marks in the games' order, the Mark Charm, titles in battle and on the Summary)
 galar_g8               galar    story   # (12-15 canon gap G8: Alcremie's Sweets and spin, its 63 looks, the Battle Cafes)
+galar_g9               galar    story   # (12-15 canon gap G9: Gym uniforms, fitting rooms, TM Acrobatics, the League Card Maker)
 galar_g10              galar    story   # (12-15 canon gap G10: Poke Jobs offline - the Rotomi, the board, sending, rewards)
 galar_g11              galar    story   # (12-15 canon gap G11 batch 1: Watts - dens, Wishing Pieces, Watt Traders, the Digging Duo)
 

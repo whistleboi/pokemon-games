@@ -6172,6 +6172,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         sheet = players.get(char) or players.get("female" if char in players.get("girls", []) else "male")
         if not sheet:
             return None
+        from src.world import galar_card as _gcard   # (Galar: the Gym uniform you wear, G9 12-15)
+        sheet = _gcard.uniform_sheet(self.game, sheet)
         frame = (1 + 2 * (self.steps % 2)) if self.anim > STEP_FRAMES // 2 else 0
         from src.world import rides as _rides   # (12-02: on a ride Pokemon - Hisui's, Alola's, Kalos's - you seated on its back)
         _rd = _rides.player_img(self, frame, self._sheet_frame(sheet, self.facing, frame=0)) if _rides.active(self) else None

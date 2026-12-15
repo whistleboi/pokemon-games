@@ -284,7 +284,8 @@ def _job(state_, n):
 
 
 def event(state_, ev, lines, show):
-    """The Rotomi: a finished job comes home; one still out can be cancelled; else today's board."""
+    """The Rotomi: a finished job comes home; one still out can be cancelled; else today's board (+ the Card Maker)."""
+    from src.world import galar_card
     game = state_.game
     story = game.story_manager
     s = state(story)
@@ -297,12 +298,15 @@ def event(state_, ev, lines, show):
         def chose(v):
             if v == "cancel":
                 _say(state_, finish(game, cancel=True))
-        _pick(state_, "POKE JOB", [("CANCEL THE JOB", "cancel"), ("KEEP WORKING", None)], chose,
+            else:
+                galar_card.rotomi_pick(state_, v)
+        _pick(state_, "POKE JOB", [("CANCEL THE JOB", "cancel"), ("KEEP WORKING", None)] + galar_card.rotomi_rows(), chose,
               ["Rotomi: Your Pokemon are working for %s. Back in %d h %02d min." % (jobs(game)[n]["company"],
                                                                                     left // 3600, left % 3600 // 60)])
         return True
     rows = [(_fit(label(n, game)), n) for n in board(story, game)]
-    if not rows:
-        return show(["Rotomi: No Poke Jobs today. Check back tomorrow!"])
-    _pick(state_, "POKE JOBS", rows, lambda n: n and _job(state_, n), ["Rotomi: Here are today's Poke Jobs!"])
+    hello = ["Rotomi: Here are today's Poke Jobs!"] if rows else ["Rotomi: No Poke Jobs today. Check back tomorrow!"]
+    # (the League Card's Card Maker lives here too: G9 12-15, src/world/galar_card.py)
+    _pick(state_, "POKE JOBS", rows + galar_card.rotomi_rows(),
+          lambda n: galar_card.rotomi_pick(state_, n) or (isinstance(n, int) and n and _job(state_, n)), hello)
     return True

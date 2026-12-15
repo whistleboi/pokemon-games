@@ -414,9 +414,18 @@ Battle Stadium, Rotom Rally's board, the Boutique and the Hairdresser (shop rule
       Battle Cafes in Shield's cafe rooms (Motostoke "restaurant", Hammerlocke "store" - its misplaced shop went, Wyndon
       "cafe"): Cafe Masters Dwight / Bernard / Richard, Bulbapedia's teams, once a day, a random prize from the list
       (Sweets, treats, Exp. Candies by cafe). Sachet, Whipped Dream, Pewter Crunchies given descriptions. Check: galar_g8.
-- [ ] G9. Gym uniforms on the player's sheet (Sprites lane makes them first) + a League Card editor (background, pose,
+- [x] G9. Gym uniforms on the player's sheet (Sprites lane makes them first) + a League Card editor (background, pose,
       text) beside today's rare-card collection. Also the Ballonlea man who gives TM Acrobatics to a Fire-uniform wearer (from G1).
       12-15: WAITS on Sprites - no uniform sheets exist yet (the card's pose needs them too); skipped to G10.
+      DONE 12-15 (src/world/galar_card.py, builder town_maps/galar_card.py, art dev/builders/galar_lcard.py from
+      galar_rom_tools/swlcard.py, check galar_g9): each Leader's type uniform once beaten + the Champion's (Bulbapedia:
+      Leaders' rewards), changed at the five boutiques' fitting rooms, walked on Sprites' ea0d5f7d6 sheets (male/female
+      looks; other looks keep their clothes on the map); Ballonlea's artist gives TM014 Acrobatics in Fire colours
+      (canon: the Fire Tracksuit Jacket); the Rotomi's Card Maker with Shield's own trlicence art - 82 backgrounds
+      (56 + the Isle's 22 + 4 Crown Tundra ones not on Bulbapedia), 26 effects, 28 frames, 9 coatings (foils' prices;
+      same coating free), poses = walking-sheet frames + battle portrait, size / place, uniform number; unlocks by
+      Bulbapedia (other games' saves, curry, salon, Battle Tower ranks: once Champion); "See your League Card" lists
+      the rare cards held. Left out: the Stadium shops' other 8 type uniforms ($18,000; no sheets), 3D poses/expressions.
 - [x] G10. Poke Jobs, offline (12-15, src/world/galar_jobs.py): a Rotomi at every Center's ATM spot (14 Centers; a Rotom
       as its stand-in look); Bulbapedia's 157 jobs (assets/data/galar_jobs.txt) with their badge / great-job unlocks and
       tiers I-VI leaving the board at Bulbapedia's badge counts; a daily board of up to 8 + the six seminars; send up to the
