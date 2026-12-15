@@ -13,7 +13,10 @@
 
 BAND = "DYNAMAX_BAND"
 TURNS = 3
-HP_MULT = 2
+HP_MULT = 2   # (a Dynamax Level 10 Pokemon's; G12 12-15: 1.5 + 0.05 x its Dynamax Level - Pokemon.get_max_hp)
+MAX_LEVEL = 10
+FOE_LEVEL = 10   # (trainers' and raids' Pokemon: twice their HP, as before)
+CANDY = "DYNAMAX_CANDY"
 NO_DYNAMAX = {888, 889, 890}   # (Zacian, Zamazenta, Eternatus)
 
 # A damaging move's type -> its Max Move and what the Max Move does after it hits: ("foe"/"own", stat changes),
@@ -134,3 +137,29 @@ def nice(name):
     if name.startswith("G-MAX-"):
         return "G-Max " + name[6:].replace("-", " ").title()
     return name.replace("-", " ").title()
+
+
+def base_hp(mon):
+    """Its HP when not Dynamaxed (Super Fang, chip damage and the like use this)."""
+    keep = mon.__dict__.pop("_dynamax", None)
+    try:
+        return mon.get_max_hp()
+    finally:
+        if keep is not None:
+            mon.__dict__["_dynamax"] = keep
+
+
+def can_raise(mon):
+    """A Dynamax Candy would work: not an Egg, not Zacian / Zamazenta / Eternatus, below Level 10."""
+    return (mon is not None and not getattr(mon, "is_egg", False) and species(mon) not in NO_DYNAMAX
+            and int(getattr(mon, "dynamax_level", 0) or 0) < MAX_LEVEL)
+
+
+def raise_level(mon):
+    mon.dynamax_level = min(MAX_LEVEL, int(getattr(mon, "dynamax_level", 0) or 0) + 1)
+    return mon.dynamax_level
+
+
+def raid_candy(star):
+    """Dynamax Candy for a won Max Raid (Bulbapedia: every raid can give it; how many by stars - ours)."""
+    return {1: 1, 2: 1, 3: 2, 4: 2, 5: 3}.get(int(star or 1), 1)

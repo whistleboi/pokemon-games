@@ -290,6 +290,8 @@ class GimmickEffects:
         share = self._hp(mon) / max(1, self._max_hp(mon))
         g = dynamax.gmax_entry(mon)
         mon._dynamax = "gmax" if g else "dmax"
+        if side != "player":   # (a trainer's or a raid's: Dynamax Level 10 - twice its HP, as before G12)
+            mon.__dict__["_dmax_lv_battle"] = dynamax.FOE_LEVEL
         if side == "player":
             from src.world import feats as _feats
             _feats.note(self.game.story_manager, "dynamax")   # (Galar's Feats: Dynamax / Gigantamax used, 12-07)
@@ -390,7 +392,7 @@ class GimmickEffects:
                 continue
             turns, t, name = chip
             if self._hp(mon) > 0 and t not in (mon.types or []) and self.ab(mon) != "MAGICGUARD":
-                full = self._max_hp(mon) // (dynamax.HP_MULT if getattr(mon, "_dynamax", None) else 1)
+                full = dynamax.base_hp(mon) if getattr(mon, "_dynamax", None) else self._max_hp(mon)
                 self._adjust_hp(mon, -min(self._hp(mon), max(1, full // 6)))
                 lines.append(f"{self._label(mon)} is hurt by {dynamax.nice(name)}!")
             if id(s) in ticked:   # (both Pokemon of a side take it; its four turns count once)
@@ -576,5 +578,6 @@ def end_dynamax(mon):
         del mon._dynamax
         mon.current_hp = max(1, round(share * mon.get_max_hp())) if share > 0 else 0
     mon.__dict__.pop("_dynamax", None)
+    mon.__dict__.pop("_dmax_lv_battle", None)
     for k, v in (mon.__dict__.pop("_dmax_images", None) or {}).items():
         setattr(mon, k, v)

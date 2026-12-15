@@ -258,7 +258,9 @@ _add(_dj, 28, 15, [
     _say("Honey", "Honey: Mustard's ever so pleased you're here, dear. Don't let him work you too hard!", _look=HONEY,
          condition=["not:gl_ioa_trial1"]),
     _say("Honey", "Honey: There's a kitchen through there, and a room to rest. Make yourself at home!", _look=HONEY,
-         condition=["gl_ioa_trial1"]),
+         condition=["gl_ioa_trial1", "not:gl_ioa_soup"]),
+    {"text": "Honey", "action": "EVENT", "_look": HONEY, "condition": ["gl_ioa_soup"],   # (G12 12-15: her Max Soup -
+     "event": {"world": "galar_dynamax", "kitchen": True}},                             #  src/world/galar_dynamax.py)
 ])
 _add(_dj, 7, 8, _say("Student", "Student: The Master used to be Galar's Champion, you know. Undefeated for eighteen"
                      " years!", _look=STUDENT_M))

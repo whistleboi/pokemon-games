@@ -136,6 +136,7 @@ class Pokemon:
             self.gender = roll_gender(_theme.GAME, self.id)
         # Caught as a Gigantamax raid boss: shown normally, but keeps the G-Max Factor.
         self.gmax_factor = False
+        self.dynamax_level = 0   # (0-10: Dynamax Candy; its Dynamaxed HP - src/pokemon/dynamax.py, Galar G12 12-15)
         # Contest condition (raised by Pokéblocks), Sheen and ribbons won.
         self.condition = new_condition()
         self.sheen = 0
@@ -356,7 +357,10 @@ class Pokemon:
         lv = (self.__dict__.get("_stat_level") or self.level) if level is None else level   # (Challenge / Easy Mode: key_mode.py)
         hp = int((2 * self.get_stat("HP") + self.iv("HP") + self.ev("HP") // 4) * lv / 100) + int(lv) + 10
         hp = int(hp * self.__dict__.get("_hp_mult", 1))   # (a Titan's round two: twice its HP - src/states/overworld/titan_view.py)
-        return hp * 2 if self.__dict__.get("_dynamax") else hp   # (Dynamaxed in battle: double HP - src/pokemon/dynamax.py)
+        if self.__dict__.get("_dynamax"):   # (Dynamaxed in battle: +50% HP, +5% a Dynamax Level - src/pokemon/dynamax.py, G12)
+            lv = self.__dict__.get("_dmax_lv_battle", self.__dict__.get("dynamax_level", 0)) or 0
+            return int(hp * (1.5 + 0.05 * max(0, min(10, int(lv)))))
+        return hp
 
     def get_stat(self, stat_name):
         """Gets a base stat value."""
