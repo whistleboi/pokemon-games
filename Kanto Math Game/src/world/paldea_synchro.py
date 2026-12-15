@@ -80,8 +80,9 @@ def toggle(story, wet=False):
     story.story_flags[FLAG] = True
     p = team[0]
     can = ["run"] + (["swim"] if swims(p) else []) + (["glide"] if flies(p) else [])
+    from src.minigames.base import name_of
     return "Synchro start! You're %s now: you can %s, and battle with LET'S GO. Use the machine again to come back." % (
-        p.display_name.upper(), " and ".join(can) if len(can) < 3 else "run, swim and glide")
+        name_of(p), " and ".join(can) if len(can) < 3 else "run, swim and glide")
 
 
 def event(state, ev, lines, show):

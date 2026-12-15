@@ -3000,7 +3000,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if self._on_surf(to) and not self._on_surf(before) and not self._can_surf():
             self.walk_goal = None  # (the open sea: Surf it, Routes 19-21)
             _syn = __import__("src.world.paldea_synchro", fromlist=["on"]).on(self)   # (synced with one that can't swim: 12-15)
-            self.flash("%s can't swim!" % self.lead().display_name.upper() if _syn else "The sea is deep. You need Surf to cross it!", 100)
+            self.flash("%s can't swim!" % __import__("src.minigames.base", fromlist=["name_of"]).name_of(self.lead()) if _syn else "The sea is deep. You need Surf to cross it!", 100)
             return
         if str(self.run.floor.decor.get(to, "")).startswith("box:"):   # (a crate you push by walking into it: XD's Key Lair, 11-21)
             self._push_box(to, dx, dy)

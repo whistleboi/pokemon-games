@@ -24,6 +24,8 @@ import random
 
 import pygame
 
+from src.minigames.base import name_of
+
 EGG_EVERY_MS = 30000
 EGG_CHANCE = 0.5
 OVAL_CHANCE = 0.75
@@ -246,7 +248,7 @@ def touch(state, t):
             _say_then(state, pet(state, i), lambda: None)
         elif v == "wash":
             wash_game(state, i, lambda: None)
-    state.game.change_state(PickListState(state.game, state, p.display_name.upper(), [("PET", "pet"), ("WASH", "wash")], chose))
+    state.game.change_state(PickListState(state.game, state, name_of(p), [("PET", "pet"), ("WASH", "wash")], chose))
     return True
 
 
@@ -260,8 +262,8 @@ def pet(state, i):
     if i not in done:
         done.append(i)
         affection.add(p, 1, daily=False)
-    return ["You gave %s a pat." % p.display_name,
-            ("%s leans into your hand. It couldn't be happier!" if affection.get(p) >= 150 else "%s looks pleased!") % p.display_name]
+    return ["You gave %s a pat." % name_of(p),
+            ("%s leans into your hand. It couldn't be happier!" if affection.get(p) >= 150 else "%s looks pleased!") % name_of(p)]
 
 
 def pairs(game, team):
@@ -373,11 +375,11 @@ def wash(state, i):
     pic = state._picnic
     p = _story(state).player_team[i]
     if i in pic["washed"]:
-        return ["%s is already sparkling clean!" % p.display_name]
+        return ["%s is already sparkling clean!" % name_of(p)]
     pic["washed"].append(i)
     items.friend_gain(p, 1)
     affection.add(p, 3, daily=False)
-    return ["You washed %s with a sponge and rinsed it off." % p.display_name, "%s is sparkling clean and looks happy!" % p.display_name]
+    return ["You washed %s with a sponge and rinsed it off." % name_of(p), "%s is sparkling clean and looks happy!" % name_of(p)]
 
 
 def end(state):
@@ -407,7 +409,7 @@ def menu(state):
         if v == "basket":
             return _say_then(state, take_basket(state), lambda: menu(state))
         if v == "wash":
-            names = [(p.display_name + (" (clean)" if i in state._picnic["washed"] else ""), i) for i, p in team(state)]
+            names = [(name_of(p) + (" (clean)" if i in state._picnic["washed"] else ""), i) for i, p in team(state)]
 
             def washed(i):
                 game.change_state(state)

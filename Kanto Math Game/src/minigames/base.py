@@ -83,6 +83,24 @@ def species_name(game, pid):
     return special.get(name) or "-".join(w.capitalize() for w in words)  # Ho-Oh, Porygon-Z, Kommo-O
 
 
+REAL_HYPHEN = {"ho-oh", "porygon-z", "jangmo-o", "hakamo-o", "kommo-o", "wo-chien", "chien-pao", "ting-lu", "chi-yu"}
+SHOWN = {"mr-mime": "Mr. Mime", "mime-jr": "Mime Jr.", "mr-rime": "Mr. Rime", "type-null": "Type: Null", "nidoran-f": "Nidoran",
+         "nidoran-m": "Nidoran", "zygarde-50": "Zygarde", "eiscue-ice": "Eiscue"}
+
+
+def name_of(mon):
+    """A Pokemon of yours by its nickname, or its species' plain name, whatever its form ("MAUSHOLD", not
+    "MAUSHOLD-FAMILY-OF-FOUR"; "GREAT TUSK"): Paldea's picnics and Synchro Machine, 12-15."""
+    if getattr(mon, "nickname", None):
+        return mon.nickname
+    from src.pokemon.loader import PokemonLoader
+    words = str(PokemonLoader.plain_name(getattr(mon, "name", "") or mon.display_name)).lower().split("-")
+    while len(words) > 1 and words[-1] in FORM_WORDS:
+        words.pop()
+    name = "-".join(words)
+    return (SHOWN.get(name) or (name if name in REAL_HYPHEN else name.replace("-", " "))).upper()
+
+
 def local(game, candidates, n=1):
     """The region's own Pokemon for a part in a game (Jordan, 11-01: Hoenn's flyer is Taillow, not
     Pidgey): the candidates native to the region first (its own Pokedex numbers), then ones in its
