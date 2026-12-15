@@ -201,8 +201,7 @@ for _ in range(60 * 12):
     if mg.hole:
         break
 mg.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_b14_06_ride.png")
-if mg.hole:   # (12-14, gap G8: steered into - the right answer charges it)
-    mg._answer([str(o) for o in mg.hole["q"][2]].index(str(mg.hole["q"][1])))
+if mg.hole:   # (12-14, gap G8: steered into)
     mg.px, mg.py = mg.hole["x"], mg.hole["y"]
     for _ in range(60 * 6):
         if mg.phase != "PLAY":

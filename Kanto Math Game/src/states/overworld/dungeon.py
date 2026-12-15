@@ -468,6 +468,17 @@ def sprite_map(game):
     return _sprite_map["all"]
 
 
+def player_sheet(game, char=None):
+    """Your walking sheet: an outfit you're wearing (story flag "player_look" {character: sheet} - Kalos's boutiques and
+    salon, gap G8; any region may set it), else yours in dungeon_sprites "players", else a boy's or a girl's."""
+    players = sprite_map(game).get("players") or {}
+    char = str(char if char is not None else (getattr(game, "player_character", "") or "red")).lower()
+    look = ((getattr(getattr(game, "story_manager", None), "story_flags", None) or {}).get("player_look") or {}).get(char)
+    if look and os.path.exists(char_sheet(game, look)):
+        return look
+    return players.get(char) or players.get("female" if char in players.get("girls", []) else "male")
+
+
 # ---------------------------------------------------------------- which areas, and their recipes
 def recipes(game):
     if "all" not in _recipes:
@@ -6150,7 +6161,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             img = pygame.image.load(char_sheet(self.game, name)).convert_alpha()
             players = sprite_map(self.game).get("players") or {}
             char = str(getattr(self.game, "player_character", "") or "red").lower()
-            walk = players.get(char) or players.get("female" if char in players.get("girls", []) else "male")
+            walk = player_sheet(self.game, char)
             k = 2
             if walk:   # (the walking sheet's scale, as _sheet_frame works it out: the same size of pixel)
                 w_img = pygame.image.load(char_sheet(self.game, walk))
@@ -6202,7 +6213,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return vs
         players = sprite_map(self.game).get("players") or {}
         char = str(getattr(self.game, "player_character", "") or "red").lower()
-        sheet = players.get(char) or players.get("female" if char in players.get("girls", []) else "male")
+        sheet = player_sheet(self.game, char)
         if not sheet:
             return None
         frame = (1 + 2 * (self.steps % 2)) if self.anim > STEP_FRAMES // 2 else 0

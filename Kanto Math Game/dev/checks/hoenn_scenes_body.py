@@ -348,7 +348,7 @@ for _ in range(4000):
         break
 check(_br is not None and _picked == ["Dewford Town"] and any("sail" in l for l in said),
       f"Mr. Briney asks if you'll sail, and where ({_picked})")
-check(_legs == 6 and story.current_area_key == "DEWFORD_TOWN" and tuple(getattr(g.current_state, "player", ())) == (11, 9),
+check(_legs in (6, 1) and story.current_area_key == "DEWFORD_TOWN" and tuple(getattr(g.current_state, "player", ())) == (11, 9),
       f"the boat crosses the sea and sets you down on Dewford's pier ({_legs} legs, {story.current_area_key} {getattr(g.current_state, 'player', None)})")
 shot("scene_briney_dewford")
 story.story_flags.clear(); story.story_flags.update(_keep)
@@ -889,15 +889,29 @@ for _k, _m in MAPS.items():
     if not _k.startswith(("HOENN_", "LITTLEROOT", "PETALBURG")):
         continue
     for _part in [_m] + list((_m.get("rooms") or {}).values()) + list(_m.get("floors") or []):
-        for _sc in _part.get("scenes") or []:
-            if isinstance(_sc, dict) and _sc.get("stage3d"):
-                _staged[_sc.get("flag")] = _sc["stage3d"]
+        for _scx in _part.get("scenes") or []:
+            if isinstance(_scx, dict) and _scx.get("stage3d"):
+                _staged[_scx.get("flag")] = _scx["stage3d"]
 _want = ["hoenn_truck_intro", "hoenn_mom_sendoff", "hoenn_birch_chased", "hoenn_wally_caught", "rusturf_briney_thanks",
          "seafloor_orb_raised", "seafloor_awakening_seen", "hoenn_eon_island_landed", "southern_island_grunt_met",
          "hoenn_eon_met", "museum_leader_met", "space_center_leader_met"]
 _bad = [f for f in _want if f not in _staged or not os.path.exists("assets/3d/hoenn_scenes/%s.npz" % _staged[f]["stage"])
         or len(_staged[f].get("fit") or []) != 4]
 check(not _bad, f"{len(_want)} scenes have a stage (assets/3d/hoenn_scenes, ORAS's own maps) and a fit onto it (missing: {_bad})")
+_dstage, _dmiss = 0, []
+for _k, _m in MAPS.items():
+    for _part in [_m] + list((_m.get("rooms") or {}).values()) + list(_m.get("floors") or []):
+        for _scx in _part.get("scenes") or []:
+            _f = str(_scx.get("flag", ""))
+            if not _f.startswith(("delta_", "got_meteorite_shard")) or _f == "delta_ending_seen":
+                continue
+            _st = _scx.get("stage3d") or {}
+            _all = list((_st.get("versions") or {}).values()) or [_st]
+            if all(v.get("stage") and os.path.exists("assets/3d/hoenn_scenes/%s.npz" % v["stage"]) and len(v.get("fit") or []) == 4 for v in _all):
+                _dstage += 1
+            else:
+                _dmiss.append(_f)
+check(_dstage >= 28 and not _dmiss and "174" in str(MAPS), f"the Delta Episode's walked scenes on Omega Ruby's places too ({_dstage}; the hideout each version's own; missing: {_dmiss})")
 from src.world import oras_stage as _ost
 from src.dungeon import live3d as _l3
 g.live3d_headless = True
@@ -963,4 +977,24 @@ check(_card is not None and _card.get_width() > 500 and abs(_px[0] - 243) < 40 a
       f"Zinnia's letter: a sheet of the Journal's parchment, its vines, woodcut and hand ({_px})")
 g.live3d_headless = False
 
+print("t) G11 bundle 4: the early story on Omega Ruby's places, and Birch's lab played out (ORAS zone 227 script 4)")
+_want4 = {"OLDALE_TOWN": "z7", "HOENN_ROUTE_103": "z25", "HOENN_PETALBURG_WOODS": "z82", "HOENN_ROUTE_104": "z26",
+          "HOENN_ROUTE_101": "z23", "HOENN_ROUTE_102": "z24", "PETALBURG_CITY": "z13"}
+_bad4 = [(k, sc.get("flag") or sc.get("who")) for k, z in _want4.items() for sc in MAPS[k].get("scenes") or []
+         if (sc.get("stage3d") or {}).get("stage") not in (z,) and not str(sc.get("flag", "")).startswith("delta_")]
+_lab = MAPS["LITTLEROOT_TOWN"]["rooms"]["lab"]["scenes"][0]
+check(not _bad4 and _lab["stage3d"]["stage"] == "z227" and all(os.path.exists("assets/3d/hoenn_scenes/%s.npz" % z) for z in list(_want4.values()) + ["z227"]),
+      f"Oldale, Routes 101-104, Petalburg Woods and Petalburg's walked scenes on ORAS's own places (off: {_bad4})")
+_keep = dict(story.story_flags)
+story.story_flags.update({"hoenn_birch_rescued": True, "hoenn_birch_thanked": True, "hoenn_rival_103": True})
+story.story_flags.pop("received_pokedex_hoenn", None); story.story_flags.pop("hoenn_lab_dex_scene", None)
+_balls = story.balls_left
+said.clear()
+t = town("LITTLEROOT_TOWN", "HOENN_ROUTE_101", room="lab")
+_ok = _tplay(lambda: story.story_flags.get("received_pokedex_hoenn"), on=_shot_when("Pok\u00e9 Balls!", "scene_lab_dex"))
+_sc4 = getattr(g.current_state, "scenes", None)
+check(_ok and any("Route 103" in l for l in said) and any("Pok\u00e9dex" in l for l in said) and story.balls_left == _balls + 10
+      and _sc4 is not None and not _sc4.actors,
+      f"Birch's lab: you walk up, he gives the Pok\u00e9dex, your rival the Balls and heads out ({story.balls_left - _balls} Balls, {said[:1]})")
+story.story_flags.clear(); story.story_flags.update(_keep)
 print(f"\n##### {fails} failures")

@@ -71,8 +71,13 @@ print("100) Lacey's welcome double; the Terarium; Lacey's class")
 fight2("fairy4_02_01", "Lacey's welcome battle")
 check(flags.get("pd_bb_lacey1"), f"Lacey beaten {said[-2:]}")
 st = town(PLAZA, (47, 205), room="entrance"); settle(20)
-st = town(PLAZA, tiles_of(PLAZA, ".")[len(tiles_of(PLAZA, ".")) // 2]); settle(200)
-check(flags.get("pd_bb_terarium"), f"down the escalators: the Terarium {said[-1:]}")
+_bd = next(tuple(map(int, t.split(","))) for t, v in _tm[PLAZA]["inside"].items() if v == "entrance")
+st = town(PLAZA, (_bd[0], _bd[1] + 1)); settle(200)   # (G12 12-14: out of the Academy's door - Cyrano's tour, played)
+for _ in range(60):
+    if flags.get("pd_bb_terarium"):
+        break
+    settle(30)
+check(flags.get("pd_bb_terarium") and "Cyrano" in heard(), f"down the escalators: the Terarium, Cyrano's tour {said[-1:]}")
 st = town("COASTAL_BIOME", (101, 196)); settle(30)
 check(talk(st, "Instructor") and not flags.get("pd_bb_class1") and "Alolan" in heard(), f"no Alolan form yet: the assignment {said[-1:]}")
 from src.world import blueberry_story as _bs
@@ -110,7 +115,12 @@ check(flags.get("pd_bb_dorm"), f"your dorm room: Carmine on Kieran {said[-2:]}")
 
 print("102) the Cafeteria's vote, the front desk, the exchange desks both ways")
 st = town(PLAZA, (6, 10), room="cafe"); settle(30)
-check(talk(st, "Drayton") and flags.get("pd_bb_cafe"), f"the Elite Four and the Champion, Kieran {said[-3:]}")
+_t29 = talk(st, "Drayton")
+for _ in range(60):   # (G12 12-14: the vote is played now - the Elite Four round the table, Kieran walks in)
+    if flags.get("pd_bb_cafe"):
+        break
+    settle(30)
+check(_t29 and flags.get("pd_bb_cafe"), f"the Elite Four and the Champion, Kieran {said[-3:]}")
 check("Kieran" in heard(), "Kieran is the Champion")
 settle(200)
 st = town(PLAZA, (47, 31), room="entrance"); settle(30)

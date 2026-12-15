@@ -1,13 +1,19 @@
 """The Ultra Warp Ride (Ultra Sun / Ultra Moon's post-game; Alola batch 14c, 12-01).
 
-On your legend's back through Ultra Space (12-14, Alola gap G8: Ultra Moon's own warp-ride tunnel and warp holes, baked
-from its models by kanto_handoff/alola_rom_tools/smwarp.py into assets/graphics/warp_ride - the tunnel a loop of frames,
-the holes and their halos sprites that grow as they come; your legend a 2D sprite; pygame only, phone-safe): warp holes
-come at you out of the dark; steer (arrows / WASD, or hold a finger where you want
-to go) and fly through one to dive in - the ride is over and you land in its world; miss it and you fly on, farther.
-Each ring brings a quick question from the game's own generator (game.math, the battles' levels): answer it right before
-the ring reaches you and it CHARGES - a size better, so better odds (the maths kept for the odds, Jordan 12-13). As in USUM, the farther you
-fly and the rarer the hole, the better the odds - of a Legendary Pokemon in the Ultra Space Wilds, and of a shiny.
+On your legend's back through Ultra Space (12-14, Alola gap G8: Ultra Moon's own warp-ride tunnel, warp holes, energy
+balls and electrified rocks, baked from its models by kanto_handoff/alola_rom_tools/smwarp.py into
+assets/graphics/warp_ride - the tunnel a loop of frames, the rest sprites that grow as they come; your legend a 2D
+sprite). Steer (arrows / WASD, or hold a finger where you want to go), as in the game (Bulbapedia's Gameplay; Jordan
+12-14: "Remove the math twist and add the cannon interaction like energy balls and rocks"):
+- fly into the energy balls: your legend takes in their energy and flies faster (farther, more light years). They come
+  less often the farther you fly, and stop altogether near the end.
+- miss the electrified rocks: one hit costs energy and slows you. Your energy also ebbs as you fly.
+- fly through a warp hole to dive in - the ride is over and you land in its world; miss it and you fly on, farther.
+  Slow down too much and a hole that comes near pulls you in, whether you steer for it or not.
+- four tiers of hole, as the game's: plain, one halo, two halos, and two halos in a burst of light (the flower tier -
+  sure to hold a Legendary Pokemon if one can be there). The rarer tiers come more often the farther you fly.
+As in USUM, the farther you fly and the rarer the hole, the better the odds - of a Legendary Pokemon in the Ultra Space
+Wilds, and of a shiny.
 - red / blue / green / yellow holes: the four Ultra Space Wilds (Cliff, Water, Rocky, Cave) - one Pokemon a visit: one of
   that world's five, or one of its Legendary Pokemon (by the side you picked, Ultra Sun's or Ultra Moon's lists; some
   only with their partners in your party, as in the games)
@@ -27,12 +33,21 @@ from src.minigames.base import Minigame
 from src.ui import theme
 
 MAX_LY = 5000                    # (light years: the ride's end)
-SPEED = 2600.0 / (40 * FPS)      # (light years a frame: about 40 seconds to MAX_LY... a little more with the holes)
+SPEED = 2600.0 / (40 * FPS)      # (light years a frame at full energy (1.0): about 40 seconds to MAX_LY)
 HOLE_GAP = (3.2, 4.6)            # (seconds between holes)
-HOLE_TIME = 4.2                  # (seconds a ring takes to reach you: the time to answer and steer)
+HOLE_TIME = 4.2                  # (seconds a hole takes to reach you: the time to steer)
+THING_TIME = 2.2                 # (seconds an energy ball or a rock takes to reach you)
+THING_GAP = (0.45, 1.0)          # (seconds between them)
+BALLS_END = 0.85                 # (of MAX_LY: past it no more energy balls - as the game's, rarer and then none)
+BOOST = 0.22                     # (energy a ball gives; a rock's hit takes ZAP; the ride ebbs DRAIN a second)
+ZAP = 0.30
+DRAIN = 0.035
+ENERGY = (0.3, 2.0)              # (energy's floor and top; you start at 1.0)
+PULL = 0.6                       # (below this energy a hole that comes near pulls you in)
 STEER = 0.05                     # (how far a frame of steering moves you, of the tunnel's half-width)
-HIT = 0.30                       # (a ring's reach, + RING_HIT a size: how close to its middle you must fly)
+HIT = 0.30                       # (a hole's reach, + RING_HIT a tier: how close to its middle you must fly)
 RING_HIT = 0.07
+THING_HIT = 0.22                 # (how close a ball or rock must pass to touch you)
 LEVEL = 60
 COLOURS = {"red": (230, 70, 70), "blue": (70, 130, 240), "green": (80, 200, 100), "yellow": (240, 210, 60),
            "white": (245, 245, 255)}
@@ -69,7 +84,8 @@ def _party_ids(story):
 
 def landing(story, colour, ly, rng, ring=1):
     """Where a dive into a colour hole at ly light years lands you, and who's there: {"area", "id", "level", "shiny"}.
-    ring 1-3: the hole's size (a bigger ring is rarer - better odds)."""
+    ring 1-4: the hole's tier (plain, one halo, two, the flower - rarer is better; the flower tier is sure to hold a
+    Legendary Pokemon when one can be there, as in the game)."""
     from src.world import beast_hunt
     side = _side(story)
     far = max(0.0, min(1.0, ly / MAX_LY))
@@ -82,7 +98,7 @@ def landing(story, colour, ly, rng, ring=1):
     have = _party_ids(story)
     legends = list(both) + list(sun if side == "SUN" else moon) + [k for k, (a, b) in needs.items() if a in have and b in have]
     legends = [p for p in legends if not beast_hunt.owns(story, p)]
-    if legends and rng.random() < 0.05 + 0.55 * far * (0.6 + 0.2 * ring):
+    if legends and (ring >= 4 or rng.random() < 0.05 + 0.55 * far * (0.6 + 0.2 * ring)):
         return {"area": area, "id": rng.choice(legends), "level": LEVEL, "shiny": shiny, "legend": True}
     return {"area": area, "id": rng.choice(five), "level": LEVEL, "shiny": shiny}
 
@@ -90,10 +106,10 @@ def landing(story, colour, ly, rng, ring=1):
 class UltraWarpRide(Minigame):
     key = "ultra_warp_ride"
     title = "Ultra Warp Ride"
-    how = ("Fly through Ultra Space! Steer into a warp ring to dive in. Answer its question before it reaches you to "
-           "charge it - better odds. Let rings pass to fly farther: the farther you go and the bigger the ring, the rarer "
-           "what's waiting on the other side.")
-    controls = (("Arrows / WASD, or hold a finger", "Steer"), ("Tap an answer, or 1 / 2 / 3", "Charge the ring"))
+    how = ("Fly through Ultra Space! Fly into the energy balls to speed up and dodge the electrified rocks that slow "
+           "you. Steer into a warp hole to dive in - or let it pass and fly farther: the farther you go and the more "
+           "halos a hole has, the rarer what's waiting on the other side. Too slow, and a hole pulls you in!")
+    controls = (("Arrows / WASD, or hold a finger", "Steer"),)
     accent = (150, 90, 220)
     in_pool = False   # (only from the Ultra Wormhole)
     win_line = "You dived through the warp hole!"
@@ -102,59 +118,46 @@ class UltraWarpRide(Minigame):
         super().__init__(game, on_done, **kw)
 
     def goal_text(self):
-        return "Steer into a warp ring"
+        return "Steer into a warp hole"
 
     def progress(self):
         return int(self.ly), MAX_LY
 
     def setup(self):
         self.ly = 0.0
-        self.hole = None          # {"colour", "ring", "x", "y", "t" frames left, "q": [text, ans, opts, answered], "charged"}
+        self.energy = 1.0
+        self.hole = None          # {"colour", "ring" 1-4, "x", "y", "t" frames left}
         self.next_hole = int(1.5 * FPS)
+        self.things = []          # (energy balls and rocks coming: {"kind": "ball" / "rock", "x", "y", "t", "look"})
+        self.next_thing = int(0.8 * FPS)
+        self.flash = None         # ("ball" / "rock", frames left: the hit's burst on your legend)
         self.result = None
         self.popups = []
         self.px = self.py = 0.0   # (you, in the tunnel: -1..1 across, -1..1 up and down)
         self.vx = 0.0
         self.aim = None           # (a finger held on the screen: where to steer)
 
-    def _ask(self):
-        story = self.game.story_manager
-        try:
-            text, ans, opts = self.game.math.generate(story.get_math_level(), num_options=3)
-        except Exception:
-            a, b = self.rng.randint(1, 9), self.rng.randint(1, 9)
-            text, ans = f"{a} + {b} = ?", a + b
-            opts = sorted({ans, ans + 1, max(0, ans - 2)})
-        return [text, ans, list(opts), None]
-
     def _new_hole(self):
         far = self.ly / MAX_LY
         w = {"red": 1.0, "blue": 1.0, "green": 1.0, "yellow": 1.0, "white": 0.6 + far}
         colour = self.rng.choices(list(w), weights=list(w.values()))[0]
-        ring = self.rng.choices([1, 2, 3], weights=[6, 3 * (0.5 + far), 1 + 2 * far])[0]
+        ring = self.rng.choices([1, 2, 3, 4], weights=[6, 3 * (0.5 + far), 1 + 2 * far, 0.15 + 1.6 * far * far])[0]
         self.hole = {"colour": colour, "ring": ring, "x": self.rng.uniform(-0.75, 0.75), "y": self.rng.uniform(-0.6, 0.6),
-                     "t": int(HOLE_TIME * FPS), "q": self._ask(), "charged": False}
+                     "t": int(HOLE_TIME * FPS)}
+
+    def ball_odds(self):
+        """How likely the next thing is an energy ball: fewer the farther you fly, none past BALLS_END."""
+        far = self.ly / MAX_LY
+        return 0.0 if far >= BALLS_END else 0.6 * (1.0 - far / BALLS_END) + 0.1
+
+    def _new_thing(self):
+        kind = "ball" if self.rng.random() < self.ball_odds() else "rock"
+        self.things.append({"kind": kind, "x": self.rng.uniform(-0.85, 0.85), "y": self.rng.uniform(-0.7, 0.7),
+                            "t": int(THING_TIME * FPS), "look": self.rng.randrange(3)})
 
     def reach(self, h=None):
         h = h or self.hole
-        return HIT + RING_HIT * (h["ring"] + (1 if h.get("charged") else 0))
-
-    def _answer_rects(self):
-        n = len(self.hole["q"][2]) if self.hole else 0
-        w, gap = 200, 24
-        x0 = self.W // 2 - (n * w + (n - 1) * gap) // 2
-        return [pygame.Rect(x0 + i * (w + gap), self.area.bottom - 96, w, 64) for i in range(n)]
-
-    def _answer(self, i):
-        h = self.hole
-        if not h or h["q"][3] is not None or i >= len(h["q"][2]):
-            return
-        h["q"][3] = str(h["q"][2][i]) == str(h["q"][1])
-        if h["q"][3]:
-            h["charged"] = True
-            self.popups.append([self.W // 2, self.area.centery - 120, "Charged! Steer into it!", int(1.2 * FPS)])
-        else:
-            self.popups.append([self.W // 2, self.area.centery - 120, "No charge - steer in anyway!", int(1.2 * FPS)])
+        return HIT + RING_HIT * h["ring"]
 
     # ---- steering
     def _view(self):
@@ -167,10 +170,6 @@ class UltraWarpRide(Minigame):
         return max(-1.0, min(1.0, (pos[0] - cx) / r0)), max(-1.0, min(1.0, (pos[1] - cy) / (r0 * 0.75)))
 
     def on_tap(self, pos):
-        if self.hole:
-            for i, r in enumerate(self._answer_rects()):
-                if r.collidepoint(pos):
-                    return self._answer(i)
         self.aim = self._to_tunnel(pos)
 
     def on_motion(self, pos):
@@ -179,11 +178,6 @@ class UltraWarpRide(Minigame):
 
     def on_release(self, pos):
         self.aim = None
-
-    def on_key(self, key):
-        for i, k in enumerate(((pygame.K_1, pygame.K_KP1), (pygame.K_2, pygame.K_KP2), (pygame.K_3, pygame.K_KP3))):
-            if key in k:
-                return self._answer(i)
 
     def _steer(self):
         dx = dy = 0.0
@@ -200,6 +194,13 @@ class UltraWarpRide(Minigame):
                 dx, dy = ax / d, ay / d
             else:
                 dx, dy = ax / STEER, ay / STEER
+        h = self.hole
+        if h and self.energy < PULL and h["t"] < 1.6 * FPS:   # (too slow: the hole's pull, as the game's)
+            gx, gy = h["x"] - self.px, h["y"] - self.py
+            d = math.hypot(gx, gy)
+            if d > 1e-3:
+                pull = 1.3 * (PULL - self.energy) / PULL + 0.5
+                dx, dy = dx + pull * gx / d, dy + pull * gy / d
         self.vx = 0.8 * self.vx + 0.2 * dx
         self.px = max(-1.0, min(1.0, self.px + STEER * dx))
         self.py = max(-1.0, min(1.0, self.py + STEER * dy))
@@ -218,17 +219,40 @@ class UltraWarpRide(Minigame):
         super().win()
         self.message = msg or self.win_line
 
+    def _say(self, text):
+        self.popups.append([self.W // 2, self.area.centery - 120, text, int(1.2 * FPS)])
+
     def step(self):
-        self.ly += SPEED
+        lo, hi = ENERGY
+        self.energy = max(lo, self.energy - DRAIN / FPS)
+        self.ly += SPEED * self.energy
         self._steer()
+        for th in self.things:
+            th["t"] -= 1
+            if th["t"] == 0 and math.hypot(self.px - th["x"], self.py - th["y"]) <= THING_HIT:
+                th["hit"] = True
+                if th["kind"] == "ball":
+                    self.energy = min(hi, self.energy + BOOST)
+                    self._say("Energy! Faster!")
+                else:
+                    self.energy = max(lo, self.energy - ZAP)
+                    self._say("Zap! Slowed down...")
+                self.flash = (th["kind"], int(0.5 * FPS))
+        self.things = [th for th in self.things if th["t"] > 0]
+        if self.flash:
+            self.flash = (self.flash[0], self.flash[1] - 1) if self.flash[1] > 1 else None
+        if self.ly < MAX_LY:
+            self.next_thing -= 1
+            if self.next_thing <= 0:
+                self._new_thing()
+                self.next_thing = int(self.rng.uniform(*THING_GAP) * FPS)
         h = self.hole
         if h:
             h["t"] -= 1
             if h["t"] <= 0:
-                ring = min(4, h["ring"] + (1 if h.get("charged") else 0))
                 if math.hypot(self.px - h["x"], self.py - h["y"]) <= self.reach(h) or self.ly >= MAX_LY:
-                    return self.dive(h["colour"], ring)   # (flown through - or the ride's end: the last ring takes you)
-                self.popups.append([self.W // 2, self.area.centery - 120, "Missed it - flying on!", int(1.2 * FPS)])
+                    return self.dive(h["colour"], h["ring"])   # (flown through - or the ride's end: the last hole takes you)
+                self._say("Missed it - flying on!")
                 self.hole = None
                 self.next_hole = int(self.rng.uniform(*HOLE_GAP) * FPS)
         else:
@@ -298,8 +322,7 @@ class UltraWarpRide(Minigame):
         if n is None:
             d = os.path.join(self.game.assets.assets_dir, "graphics", "warp_ride")
             n = UltraWarpRide._nframes = len([f for f in os.listdir(d) if f.startswith("tunnel_")]) if os.path.isdir(d) else 0
-        img = self._pic("tunnel_%02d.jpg" % (i % n)) if n else None   # (kept small, scaled as drawn: phone memory)
-        return pygame.transform.scale(img, size) if img is not None else None
+        return self._pic("tunnel_%02d.jpg" % (i % n), size) if n else None
 
     def render(self, screen):
         a = self.area
@@ -316,25 +339,62 @@ class UltraWarpRide(Minigame):
             screen.blit(bg, (a.x - m + ox, a.y - m + oy))
         else:
             pygame.draw.rect(screen, (10, 6, 26), a)
+        # what's coming, far first: the hole (far behind them) and the energy balls and rocks
+        items = []
         h = self.hole
         if h:
-            z = h["t"] / (HOLE_TIME * FPS)
-            k = self.f(z)
-            x, y = self._at(h["x"], h["y"], z)
-            d = max(8, int(self.reach(h) * r0 * k * 2.3))
-            tier = min(4, h["ring"] + (1 if h.get("charged") else 0))
-            if h.get("charged") or tier >= 4:   # (the charge's burst behind it)
-                img = self._pic("charge.png", (int(d * 1.9), int(d * 1.9)))
-                img and screen.blit(img, img.get_rect(center=(x, y)))
-            for j, s in ((3, 1.75), (2, 1.38)):   # (the better holes' halos: one, then two - as the game's tiers)
-                if tier >= j:
-                    img = self._pic("halo_%s.png" % h["colour"], (int(d * s), int(d * s)))
-                    img and screen.blit(img, img.get_rect(center=(x, y)))
-            img = self._pic("hole_%s.png" % h["colour"], (d, d))
+            items.append((h["t"] / (HOLE_TIME * FPS), "hole", h))
+        for th in self.things:
+            items.append((th["t"] / (THING_TIME * FPS), th["kind"], th))
+        for z, kind, it in sorted(items, key=lambda i: -i[0]):
+            if kind == "hole":
+                self._draw_hole(screen, it, z, r0)
+                continue
+            x, y = self._at(it["x"], it["y"], z)
+            d = max(6, int(THING_HIT * r0 * self.f(z) * (2.6 if kind == "ball" else 3.0)))
+            img = self._pic("ball.png" if kind == "ball" else "rock_%d.png" % it["look"], (d, d))
             if img is not None:
+                if kind == "rock":   # (a slow tumble)
+                    img = pygame.transform.rotate(img, (self.frames * 2 + it["look"] * 120) % 360)
                 screen.blit(img, img.get_rect(center=(x, y)))
             else:
-                pygame.draw.circle(screen, COLOURS[h["colour"]], (x, y), d // 2, 4)
+                pygame.draw.circle(screen, (255, 255, 255) if kind == "ball" else (90, 60, 120), (x, y), d // 2)
+        self._draw_you(screen, r0)
+        screen.set_clip(clip)
+        f = self.fonts
+        bar = pygame.Rect(0, 0, 360, 20)   # (your legend's energy: its speed)
+        bar.midtop = (self.W // 2, a.top + 16)
+        pygame.draw.rect(screen, (20, 14, 40), bar.inflate(6, 6), border_radius=8)
+        lo, hi = ENERGY
+        fill = bar.copy()
+        fill.w = int(bar.w * (self.energy - lo) / (hi - lo))
+        pygame.draw.rect(screen, (255, 240, 120) if self.energy >= PULL else (240, 90, 90), fill, border_radius=6)
+        theme.shadow_text(screen, "Energy", f["label"], bar.left - 12, bar.top - 2, align="right", color=(255, 255, 255))
+        theme.shadow_text(screen, f"{int(self.ly)} light years", f["button"], 30, a.bottom - 60, color=(255, 255, 255))
+        for x, y, text, _t in self.popups:
+            theme.shadow_text(screen, text, f["button"], x, y, align="center", color=(255, 240, 120))
+
+    def _draw_hole(self, screen, h, z, r0):
+        k = self.f(z)
+        x, y = self._at(h["x"], h["y"], z)
+        d = max(8, int(self.reach(h) * r0 * k * 2.3))
+        tier = h["ring"]
+        if tier >= 4:   # (the flower tier: the burst of light behind it)
+            img = self._pic("charge.png", (int(d * 2.2), int(d * 2.2)))
+            if img is not None:
+                img = pygame.transform.rotate(img, self.frames * 3 % 360)
+                screen.blit(img, img.get_rect(center=(x, y)))
+        for j, s in ((3, 1.75), (2, 1.38)):   # (the better holes' halos: one, then two - as the game's tiers)
+            if tier >= j:
+                img = self._pic("halo_%s.png" % h["colour"], (int(d * s), int(d * s)))
+                img and screen.blit(img, img.get_rect(center=(x, y)))
+        img = self._pic("hole_%s.png" % h["colour"], (d, d))
+        if img is not None:
+            screen.blit(img, img.get_rect(center=(x, y)))
+        else:
+            pygame.draw.circle(screen, COLOURS[h["colour"]], (x, y), d // 2, 4)
+
+    def _draw_you(self, screen, r0):
         # where you'll pass through (a sight), and your legend from behind, just below it, leaning as you steer
         lx, ly = self._at(self.px, self.py, 0.0)
         pygame.draw.circle(screen, (255, 255, 255), (lx, ly), 9, 2)
@@ -343,20 +403,13 @@ class UltraWarpRide(Minigame):
         img = self._legend_img(120)
         if abs(self.vx) > 0.05:
             img = pygame.transform.rotate(img, -self.vx * 18)
-        screen.blit(img, img.get_rect(midtop=(lx, ly + int(0.16 * r0) + int(math.sin(self.frames / 9) * 5))))
-        screen.set_clip(clip)
-        f = self.fonts
-        if h:
-            q = h["q"]
-            box = pygame.Rect(0, 0, 560, 64)
-            box.midtop = (self.W // 2, a.top + 14)
-            theme.draw_textbox(screen, box)
-            theme.shadow_text(screen, q[0], f["button"], box.centerx, box.centery - f["button"].get_height() // 2 + 14, align="center")
-            for i, rr in enumerate(self._answer_rects()):
-                c = theme.POKEMON
-                if q[3] is not None:
-                    c = (70, 170, 90) if str(q[2][i]) == str(q[1]) else theme.BACK
-                theme.command_button(screen, rr, f"{i + 1}:  {q[2][i]}", f["label"], c)
-        theme.shadow_text(screen, f"{int(self.ly)} light years", f["button"], 30, a.bottom - 60, color=(255, 255, 255))
-        for x, y, text, _t in self.popups:
-            theme.shadow_text(screen, text, f["button"], x, y, align="center", color=(255, 240, 120))
+        r = img.get_rect(midtop=(lx, ly + int(0.16 * r0) + int(math.sin(self.frames / 9) * 5)))
+        screen.blit(img, r)
+        if self.flash:   # (a ball's energy taken in / a rock's shock)
+            kind, n = self.flash
+            s = int(150 + 60 * (1 - n / (0.5 * FPS)))
+            fx = self._pic("charge.png" if kind == "ball" else "rock_spark.png", (s, s))
+            if fx is not None:
+                fx = fx.copy()
+                fx.set_alpha(int(255 * n / (0.5 * FPS)))
+                screen.blit(fx, fx.get_rect(center=r.center))

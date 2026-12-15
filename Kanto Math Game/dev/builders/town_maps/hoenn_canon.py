@@ -1155,6 +1155,8 @@ def _oras_scenes(maps):
     _delta_b(maps)
     _delta_c(maps)
     _delta_d(maps)
+    _delta_stages(maps)
+    _g11_stages(maps)
     for _m in maps.values():   # (the Delta scenes' people speak again and stay on - "as" without "stay" would walk them off
         for _part in [_m] + list((_m.get("rooms") or {}).values()) + list(_m.get("floors") or []):   # after their line)
             for _sc in _part.get("scenes") or []:
@@ -1162,6 +1164,87 @@ def _oras_scenes(maps):
                     for _c in _sc.get("cast") or []:
                         if _c.get("as") is not None and len(_c) > 1:
                             _c.setdefault("stay", True)
+
+
+def _g11_stages(maps):
+    """G11 bundle 4 (12-15): the early story's walked scenes on Omega Ruby's own places (oras_stage; zones from
+    oras_map_tools/scene_stages.py), and Birch's lab played out - the Pokedex and Poke Balls after Route 103 (ORAS zone
+    227 script 4: you walk up, Birch at his desk, the rival at his side hands you the Balls). Fits by each place's ways
+    out and doors; Route 103 at one tile a tile round the rival's clearing."""
+    from . import oras_cast as _oc
+    lab3d = _oc.stage("z227", [((7, 9), (0, 2)), ((20, 22), (12, 12))], indoor=True)   # (the lab's corners)
+    lab = ((maps.get("LITTLEROOT_TOWN") or {}).get("rooms") or {}).get("lab")
+    if lab is not None:
+        lab.setdefault("scenes", []).insert(0, {
+            "trigger": "enter", "condition": ["hoenn_rival_103", "not:received_pokedex_hoenn"], "flag": "hoenn_lab_dex_scene",
+            "oras": [227, 4], "stage3d": lab3d, "cast": [
+                {"you_by": [[0, -1], [0, -1], [0, -1], [0, -1]], "face": "u"},
+                {"person": "Professor Birch", "lines": [
+                    "Professor Birch: {player_name}! {rival_name} told me all about your battle on Route 103.",
+                    "Professor Birch: Only a few days with your partner and already that strong. Then you should have this!"]},
+                {"sheet": "@rival", "from": [8, 4], "path": [[7, 4], [7, 5]], "face": "l", "lines": [
+                    "{rival_name}: And these are from me. You can't catch anything without Pok\u00e9 Balls!"]},
+                {"as": 2, "path": [[7, 6], [7, 9], [7, 11], [6, 12]], "lines": [
+                    "{rival_name}: I'm off to fill my own Pok\u00e9dex. Don't fall behind, {player_name}!"]}],
+            "event": {"lines": ["{player_name} received a Pok\u00e9dex and 10 Pok\u00e9 Balls!",
+                                "Professor Birch: It records every Pok\u00e9mon you meet. Fill it up for me!",
+                                "Professor Birch: Your dad is in Petalburg City, west past Route 102. Go and see him!"],
+                      "flag": "received_pokedex_hoenn", "gift_item": {"balls": 10}}})
+    stages = {
+        "OLDALE_TOWN": _oc.stage("z7", _oc.zone_pairs(7)),
+        "HOENN_ROUTE_103": _oc.stage("z25", [((101, 53), (10, 3)), ((111, 58), (20, 8))]),
+        "HOENN_PETALBURG_WOODS": _oc.stage("z82", [((26, 19), (14, 5)), ((28, 64), (16, 38)), ((53, 64), (36, 38))]),
+        "HOENN_ROUTE_104": _oc.stage("z26", [((106, 269), (5, 18)), ((113, 284), (10, 30))]),   # (the north half, ORAS zone 26:
+        #  the Flower Shop's door and the woods' north way in)
+        "HOENN_ROUTE_101": _oc.stage("z23", [((95, 147), (9, 13)), ((105, 157), (15, 19))]),
+        "HOENN_ROUTE_102": _oc.stage("z24", [((120, 136), (1, 8)), ((130, 146), (8, 15))]),
+        "PETALBURG_CITY": _oc.stage("z13", _oc.zone_pairs(13))}
+    for key, st in stages.items():
+        for sc in (maps.get(key) or {}).get("scenes") or []:
+            if not sc.get("stage3d") and not str(sc.get("flag", "")).startswith("delta_"):
+                sc["stage3d"] = st
+
+
+def _delta_stages(maps):
+    """The Delta Episode's walked scenes on Omega Ruby's own places (12-15, the hub's 3D pass; src/world/oras_stage.py):
+    each scene's "stage3d" - the zone's map and our tiles onto it, by the town's doors (hoenn_oras_places.json) or, in
+    caves and rooms, by where ORAS's own script stands Zinnia (model 212), Aster (4153) or Steven (182) against ours.
+    The hideout is each version's own: Magma's (zone 174) in Omega Ruby, Aqua's (97) in Alpha Sapphire."""
+    from . import oras_cast as _oc
+    zin = lambda oras, ours: [(oras, ours)]
+    room = dict(indoor=True)
+    sc2 = _oc.stage("z338", [((8, 8), (0, 2)), ((33, 26), (15, 9))], indoor=True)   # (the control room, as G11's)
+    by_flag = {
+        "delta_zinnia_littleroot": _oc.stage("z6", [((100, 162), (10, 4)), ((94, 171), (5, 8)), ((106, 171), (14, 8))]),
+        "delta_rival_keystone": _oc.stage("z226", [((6, 7), (0, 0)), ((17, 15), (8, 7))], **room),
+        "delta_admin_petalburg_met": _oc.stage("z13", _oc.zone_pairs(13)),
+        "delta_steven_call_petalburg": _oc.stage("z13", _oc.zone_pairs(13)),
+        "delta_devon_raid_seen": _oc.stage("z16", _oc.zone_pairs(16)),
+        "delta_shifter_stolen": _oc.stage("z16", _oc.zone_pairs(16)),
+        "delta_devon_story": _oc.stage("z288", [((10, 10), (2, 1)), ((34, 25), (18, 8))], **room),   # (its stairs and far corner)
+        "delta_zinnia_granite_met": _oc.stage("z81", [((20, 7), (8, 9)), ((21, 8), (9, 9))], **room),
+        "got_meteorite_shard": _oc.stage("z81", [((20, 7), (8, 9)), ((21, 8), (9, 9))], **room),
+        "delta_draconid_story": _oc.stage("z72", zin((23, 4), (10, 3)), **room),
+        "delta_admin_space_glimpse": _oc.stage("z19", [((229, 159), (38, 8)), ((230, 172), (37, 17)), ((206, 159), (19, 9))]),
+        "delta_wallace_sootopolis": _oc.stage("z20", [((90, 59), (43, 31)), ((35, 59), (17, 29)), ((61, 70), (31, 32)), ((29, 17), (9, 6)), ((89, 23), (45, 6)), ((25, 34), (9, 17)),
+                                                         ((94, 40), (44, 17)), ((25, 51), (9, 26)), ((110, 58), (53, 28)), ((22, 69), (8, 35)), ((104, 52), (48, 25))]),   # (its doors)
+        "delta_hideout_keystone": {"versions": {"OMEGA_RUBY": _oc.stage("z174", zin((22, 53), (24, 11)), **room),
+                                                "ALPHA_SAPPHIRE": _oc.stage("z97", zin((20, 52), (24, 11)), **room)}},
+        "delta_space_center_horde_met": _oc.stage("z337", [((21, 28), (7, 9)), ((35, 11), (13, 1))], **room),
+        "delta_space_center_plan": sc2,
+        "delta_shifter_crushed": sc2,
+        "delta_lorekeeper_told": sc2,
+        "delta_apex_scene": _oc.stage("z181", [((40, 27), (14, 6)), ((40, 23), (14, 2))], **room),
+        "delta_dragon_ascent": _oc.stage("z181", [((40, 27), (14, 6)), ((40, 23), (14, 2))], **room)}
+    pillar = {1: (10, 3), 2: (2, 4), 3: (12, 3), 4: (4, 2), 5: (12, 3)}   # (Zinnia on each floor: ours; ORAS's at (40, 38))
+    for n, at in pillar.items():
+        by_flag["delta_pillar_ch%d" % n] = _oc.stage("z176", zin((40, 38), at), **room)
+    for m in maps.values():
+        for part in [m] + list((m.get("rooms") or {}).values()) + list(m.get("floors") or []):
+            for sc in part.get("scenes") or []:
+                st = by_flag.get(sc.get("flag"))
+                if st is not None and "stage3d" not in sc:
+                    sc["stage3d"] = st
 
 
 def _delta_a(maps):

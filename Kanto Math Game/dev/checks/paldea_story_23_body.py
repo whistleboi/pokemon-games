@@ -64,6 +64,10 @@ check(flags.get("pd_kt_oustin") and flags.get("pd_kt_oustin_charm"), f"Kieran at
 check(any((o.get("event") or {}).get("world") == "ogre_oustin" and not (o.get("event") or {}).get("story")
           for p in _tm[KH]["people"] for o in (p if isinstance(p, list) else [p])), "and the stall stays open for more rounds")
 talk_to(KH, "Masked child")
+for _ in range(60):   # (G12 12-14: the chase is played now - it runs, stops, runs again)
+    if flags.get("pd_kt_mask"):
+        break
+    settle(30)
 check(flags.get("pd_kt_mask") and "Teal Mask" in heard(), f"the masked child runs - and drops a Teal Mask {said[-2:]}")
 talk_to(KH, "Kieran"); settle(250)
 cur = g.current_state

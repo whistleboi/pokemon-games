@@ -116235,7 +116235,16 @@
      {
       "as": 1
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z6",
+     "fit": [
+      1.3279,
+      7.0,
+      2.25,
+      -7.625
+     ]
+    }
    }
   ],
   "overheads": [
@@ -116618,7 +116627,17 @@
         ],
         "stay": true
        }
-      ]
+      ],
+      "stage3d": {
+       "stage": "z226",
+       "fit": [
+        1.375,
+        5.812,
+        1.1429,
+        6.929
+       ],
+       "indoor": true
+      }
      }
     ]
    },
@@ -116742,7 +116761,117 @@
      }
     ],
     "theme": "room",
-    "title": "Professor Birch's Lab"
+    "title": "Professor Birch's Lab",
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "hoenn_rival_103",
+       "not:received_pokedex_hoenn"
+      ],
+      "flag": "hoenn_lab_dex_scene",
+      "oras": [
+       227,
+       4
+      ],
+      "stage3d": {
+       "stage": "z227",
+       "fit": [
+        1.0833,
+        6.958,
+        1.3,
+        6.25
+       ],
+       "indoor": true
+      },
+      "cast": [
+       {
+        "you_by": [
+         [
+          0,
+          -1
+         ],
+         [
+          0,
+          -1
+         ],
+         [
+          0,
+          -1
+         ],
+         [
+          0,
+          -1
+         ]
+        ],
+        "face": "u"
+       },
+       {
+        "person": "Professor Birch",
+        "lines": [
+         "Professor Birch: {player_name}! {rival_name} told me all about your battle on Route 103.",
+         "Professor Birch: Only a few days with your partner and already that strong. Then you should have this!"
+        ]
+       },
+       {
+        "sheet": "@rival",
+        "from": [
+         8,
+         4
+        ],
+        "path": [
+         [
+          7,
+          4
+         ],
+         [
+          7,
+          5
+         ]
+        ],
+        "face": "l",
+        "lines": [
+         "{rival_name}: And these are from me. You can't catch anything without Poké Balls!"
+        ]
+       },
+       {
+        "as": 2,
+        "path": [
+         [
+          7,
+          6
+         ],
+         [
+          7,
+          9
+         ],
+         [
+          7,
+          11
+         ],
+         [
+          6,
+          12
+         ]
+        ],
+        "lines": [
+         "{rival_name}: I'm off to fill my own Pokédex. Don't fall behind, {player_name}!"
+        ]
+       }
+      ],
+      "event": {
+       "lines": [
+        "{player_name} received a Pokédex and 10 Poké Balls!",
+        "Professor Birch: It records every Pokémon you meet. Fill it up for me!",
+        "Professor Birch: Your dad is in Petalburg City, west past Route 102. Go and see him!"
+       ],
+       "flag": "received_pokedex_hoenn",
+       "gift_item": {
+        "balls": 10
+       }
+      }
+     }
+    ]
    }
   },
   "inside": {
@@ -117378,7 +117507,16 @@
        "flag": "got_dexnav_hoenn"
       }
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z23",
+     "fit": [
+      1.6667,
+      -0.333,
+      1.6667,
+      5.0
+     ]
+    }
    }
   ],
   "barred": [
@@ -117595,7 +117733,16 @@
      0
     ],
     "after": "home",
-    "every": true
+    "every": true,
+    "stage3d": {
+     "stage": "z7",
+     "fit": [
+      1.5488,
+      3.738,
+      1.6804,
+      3.255
+     ]
+    }
    },
    {
     "who": "Poke Mart Clerk",
@@ -117606,7 +117753,16 @@
      "Poke Mart Clerk: Hi! Welcome to Oldale! Have you heard of Poké Marts? We sell all sorts of handy items!"
     ],
     "then": "talk",
-    "after": "home"
+    "after": "home",
+    "stage3d": {
+     "stage": "z7",
+     "fit": [
+      1.5488,
+      3.738,
+      1.6804,
+      3.255
+     ]
+    }
    }
   ],
   "overheads": [
@@ -118264,7 +118420,16 @@
        "{rival_name}: Wow... Petalburg City's just ahead. Your dad's the Gym Leader there, isn't he? I'm off to look around!"
       ]
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z24",
+     "fit": [
+      1.4286,
+      -1.643,
+      1.4286,
+      4.357
+     ]
+    }
    }
   ],
   "berry_soil": [
@@ -118455,7 +118620,16 @@
     "after_lines": [
      "{rival_name}: That was fun! Here, let me heal your Pokémon.",
      "{rival_name}: I'm heading back to the lab. Come by when you're done here!"
-    ]
+    ],
+    "stage3d": {
+     "stage": "z25",
+     "fit": [
+      1.0,
+      11.0,
+      1.0,
+      10.0
+     ]
+    }
    }
   ],
   "berry_soil": [
@@ -118681,7 +118855,16 @@
       ]
      ]
     ],
-    "after": "home"
+    "after": "home",
+    "stage3d": {
+     "stage": "z13",
+     "fit": [
+      1.3141,
+      -0.735,
+      1.656,
+      25.988
+     ]
+    }
    },
    {
     "who": "Talk to Dad",
@@ -118699,7 +118882,16 @@
      "Norman: Then borrow my Zigzagoon and this Poké Ball. {player_name}, go with Wally to Route 102!"
     ],
     "then": "event:norman_wally_walk",
-    "after": "home"
+    "after": "home",
+    "stage3d": {
+     "stage": "z13",
+     "fit": [
+      1.3141,
+      -0.735,
+      1.656,
+      25.988
+     ]
+    }
    },
    {
     "trigger": {
@@ -118815,7 +119007,16 @@
       ],
       "stay": true
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z13",
+     "fit": [
+      1.3141,
+      -0.735,
+      1.656,
+      25.988
+     ]
+    }
    },
    {
     "trigger": {
@@ -118875,7 +119076,16 @@
        "Steven: Something has come up. Please come to Devon in Rustboro City. I'll tell you everything there."
       ]
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z13",
+     "fit": [
+      1.3141,
+      -0.735,
+      1.656,
+      25.988
+     ]
+    }
    },
    {
     "trigger": {
@@ -118991,7 +119201,16 @@
       ],
       "stay": true
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z13",
+     "fit": [
+      1.3141,
+      -0.735,
+      1.656,
+      25.988
+     ]
+    }
    },
    {
     "trigger": {
@@ -119051,7 +119270,16 @@
        "Steven: Something has come up. Please come to Devon in Rustboro City. I'll tell you everything there."
       ]
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z13",
+     "fit": [
+      1.3141,
+      -0.735,
+      1.656,
+      25.988
+     ]
+    }
    }
   ],
   "overheads": [
@@ -120528,7 +120756,16 @@
      "Grunt: Hand over those Devon papers! ...Huh? You want to get in my way, kid?"
     ],
     "then": "talk",
-    "after": "stay"
+    "after": "stay",
+    "stage3d": {
+     "stage": "z82",
+     "fit": [
+      1.2365,
+      8.346,
+      1.3636,
+      12.0
+     ]
+    }
    },
    {
     "who": "Devon researcher",
@@ -120552,7 +120789,16 @@
      "Devon researcher: Wait... did he say Rustboro? Oh no, I have to get back!"
     ],
     "after": "leave",
-    "then": "talk"
+    "then": "talk",
+    "stage3d": {
+     "stage": "z82",
+     "fit": [
+      1.2365,
+      8.346,
+      1.3636,
+      12.0
+     ]
+    }
    }
   ],
   "theme": null,
@@ -121040,7 +121286,16 @@
        "Grunt: But we're still on the trail of that energy reading. Understood. Moving on."
       ]
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z26",
+     "fit": [
+      1.4,
+      18.8,
+      1.25,
+      6.375
+     ]
+    }
    }
   ],
   "berry_soil": [
@@ -121765,7 +122020,16 @@
        "Grunt: Out of the way! Orders from the top!"
       ]
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z16",
+     "fit": [
+      1.8824,
+      18.398,
+      1.5348,
+      -9.634
+     ]
+    }
    },
    {
     "trigger": {
@@ -121815,7 +122079,16 @@
      {
       "as": 0
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z16",
+     "fit": [
+      1.8824,
+      18.398,
+      1.5348,
+      -9.634
+     ]
+    }
    }
   ],
   "overheads": [
@@ -122845,7 +123118,17 @@
        {
         "as": 0
        }
-      ]
+      ],
+      "stage3d": {
+       "stage": "z288",
+       "fit": [
+        1.5,
+        6.75,
+        2.1429,
+        7.286
+       ],
+       "indoor": true
+      }
      }
     ]
    },
@@ -125660,7 +125943,17 @@
          "Zinnia: Either way... I can't help it. I have to battle you! Show me everything you and your team have got!"
         ]
        }
-      ]
+      ],
+      "stage3d": {
+       "stage": "z81",
+       "fit": [
+        1.0,
+        12.0,
+        1.0,
+        -1.5
+       ],
+       "indoor": true
+      }
      },
      {
       "trigger": {
@@ -125757,7 +126050,17 @@
          "Steven: {player_name}, did you get the Meteorite Shard? Wonderful. Please bring it to the Space Center in Mossdeep."
         ]
        }
-      ]
+      ],
+      "stage3d": {
+       "stage": "z81",
+       "fit": [
+        1.0,
+        12.0,
+        1.0,
+        -1.5
+       ],
+       "indoor": true
+      }
      }
     ]
    },
@@ -136671,7 +136974,17 @@
        {
         "as": 0
        }
-      ]
+      ],
+      "stage3d": {
+       "stage": "z72",
+       "fit": [
+        1.0,
+        13.0,
+        1.0,
+        1.0
+       ],
+       "indoor": true
+      }
      }
     ]
    },
@@ -149857,7 +150170,16 @@
       "look": "you",
       "stay": true
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z19",
+     "fit": [
+      1.2653,
+      21.888,
+      1.5137,
+      25.921
+     ]
+    }
    }
   ],
   "parts": true,
@@ -157931,7 +158253,16 @@
      {
       "as": 0
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z20",
+     "fit": [
+      1.9272,
+      6.356,
+      1.733,
+      8.296
+     ]
+    }
    }
   ],
   "surf": true,
@@ -165210,7 +165541,31 @@
          "Steven: I think I see now. Meet me at the Space Center in Mossdeep."
         ]
        }
-      ]
+      ],
+      "stage3d": {
+       "versions": {
+        "OMEGA_RUBY": {
+         "stage": "z174",
+         "fit": [
+          1.0,
+          -2.0,
+          1.0,
+          2.0
+         ],
+         "indoor": true
+        },
+        "ALPHA_SAPPHIRE": {
+         "stage": "z97",
+         "fit": [
+          1.0,
+          -4.0,
+          1.0,
+          1.0
+         ],
+         "indoor": true
+        }
+       }
+      }
      },
      {
       "trigger": {
@@ -165448,7 +165803,31 @@
          "Steven: I think I see now. Meet me at the Space Center in Mossdeep."
         ]
        }
-      ]
+      ],
+      "stage3d": {
+       "versions": {
+        "OMEGA_RUBY": {
+         "stage": "z174",
+         "fit": [
+          1.0,
+          -2.0,
+          1.0,
+          2.0
+         ],
+         "indoor": true
+        },
+        "ALPHA_SAPPHIRE": {
+         "stage": "z97",
+         "fit": [
+          1.0,
+          -4.0,
+          1.0,
+          1.0
+         ],
+         "indoor": true
+        }
+       }
+      }
      }
     ],
     "parts": true,
@@ -166338,7 +166717,17 @@
         ],
         "stay": true
        }
-      ]
+      ],
+      "stage3d": {
+       "stage": "z337",
+       "fit": [
+        2.3333,
+        4.0,
+        2.125,
+        8.312
+       ],
+       "indoor": true
+      }
      },
      {
       "trigger": "enter",
@@ -166489,7 +166878,17 @@
         ],
         "stay": true
        }
-      ]
+      ],
+      "stage3d": {
+       "stage": "z337",
+       "fit": [
+        2.3333,
+        4.0,
+        2.125,
+        8.312
+       ],
+       "indoor": true
+      }
      }
     ]
    },
@@ -166831,7 +167230,17 @@
        {
         "as": 0
        }
-      ]
+      ],
+      "stage3d": {
+       "stage": "z338",
+       "fit": [
+        1.6667,
+        7.667,
+        2.5714,
+        2.071
+       ],
+       "indoor": true
+      }
      },
      {
       "trigger": {
@@ -166989,7 +167398,17 @@
        {
         "as": 1
        }
-      ]
+      ],
+      "stage3d": {
+       "stage": "z338",
+       "fit": [
+        1.6667,
+        7.667,
+        2.5714,
+        2.071
+       ],
+       "indoor": true
+      }
      },
      {
       "trigger": "enter",
@@ -167035,7 +167454,17 @@
        {
         "as": 0
        }
-      ]
+      ],
+      "stage3d": {
+       "stage": "z338",
+       "fit": [
+        1.6667,
+        7.667,
+        2.5714,
+        2.071
+       ],
+       "indoor": true
+      }
      }
     ]
    }
@@ -170827,7 +171256,17 @@
         "look": "you",
         "stay": true
        }
-      ]
+      ],
+      "stage3d": {
+       "stage": "z176",
+       "fit": [
+        1.0,
+        30.0,
+        1.0,
+        35.0
+       ],
+       "indoor": true
+      }
      }
     ]
    },
@@ -170984,7 +171423,17 @@
         "look": "you",
         "stay": true
        }
-      ]
+      ],
+      "stage3d": {
+       "stage": "z176",
+       "fit": [
+        1.0,
+        38.0,
+        1.0,
+        34.0
+       ],
+       "indoor": true
+      }
      }
     ]
    },
@@ -171098,7 +171547,17 @@
         "look": "you",
         "stay": true
        }
-      ]
+      ],
+      "stage3d": {
+       "stage": "z176",
+       "fit": [
+        1.0,
+        28.0,
+        1.0,
+        35.0
+       ],
+       "indoor": true
+      }
      }
     ]
    },
@@ -171248,7 +171707,17 @@
         "look": "you",
         "stay": true
        }
-      ]
+      ],
+      "stage3d": {
+       "stage": "z176",
+       "fit": [
+        1.0,
+        36.0,
+        1.0,
+        36.0
+       ],
+       "indoor": true
+      }
      }
     ]
    },
@@ -171361,7 +171830,17 @@
         "look": "you",
         "stay": true
        }
-      ]
+      ],
+      "stage3d": {
+       "stage": "z176",
+       "fit": [
+        1.0,
+        28.0,
+        1.0,
+        35.0
+       ],
+       "indoor": true
+      }
      }
     ]
    },
@@ -171662,7 +172141,17 @@
        {
         "as": 1
        }
-      ]
+      ],
+      "stage3d": {
+       "stage": "z181",
+       "fit": [
+        1.0,
+        26.0,
+        1.0,
+        21.0
+       ],
+       "indoor": true
+      }
      },
      {
       "trigger": {
@@ -171779,6 +172268,16 @@
          ]
         }
        }
+      },
+      "stage3d": {
+       "stage": "z181",
+       "fit": [
+        1.0,
+        26.0,
+        1.0,
+        21.0
+       ],
+       "indoor": true
       }
      },
      {
@@ -2431422,9 +2431921,10 @@
       "text": "Shop assistant",
       "action": "EVENT",
       "event": {
+       "world": "kalos_outfits",
+       "boutique": "SANTALUNE_CITY",
        "lines": [
-        "Welcome! Our new season's collection is still on its way, I'm afraid.",
-        "Do look around in the meantime!"
+        "Shop assistant: Welcome! Santalune's boutique - our newest outfits are just in."
        ]
       },
       "_look": "sheet:kx_stylist_1.png"
@@ -2435340,7 +2435840,7 @@
    "ccccccccccccccccccccccGD....................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccN..............................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccc.........................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc...........NN.N....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc...........NN.N....N...............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccCDCccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
@@ -2436203,6 +2436703,30 @@
      "not:xy_lab_done"
     ],
     "_look": "sheet:kx_dexio.png"
+   },
+   {
+    "text": "Distortion",
+    "action": "EVENT",
+    "_look": "sheet:hs_ring_gold.png",
+    "condition": [
+     "za_mm42",
+     "zmd_hm3",
+     "not:zmd_letter_out"
+    ],
+    "event": {
+     "world": "kalos_mega_dimension",
+     "distortion": {
+      "to": "HYPERSPACE_LUMIOSE_CITY",
+      "at": [
+       52,
+       72
+      ],
+      "donut": null,
+      "lines": [
+       "(A small, quiet distortion. Someone's waiting on the other side.)"
+      ]
+     }
+    }
    }
   ],
   "rooms": {
@@ -2438747,7 +2439271,7 @@
      "ccccccc.....ccccccc",
      "ccccccc.....ccccccc",
      "ccccccc.....ccccccc",
-     "c............c.c..c",
+     "c.....N.N.N..c.c..c",
      "c.................c",
      "c.....N...N...N...c",
      "c.................c",
@@ -2438777,6 +2439301,213 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Canari",
+      "action": "EVENT",
+      "_look": "sheet:kxz_canari.png",
+      "condition": [
+       "za_mm42",
+       "zmd_hm8_done"
+      ],
+      "_zaseq": 115,
+      "event": {
+       "lines": [
+        "(Canari and Ivor are in Corbeau's office!)",
+        "Canari: We heard you lot are hogging the fun in Hyperspace. Bolts and Brawn want in!",
+        "Corbeau: Then you'll battle us first."
+       ],
+       "flag": "zmd_hm9",
+       "battle": {
+        "name": "Canari",
+        "class": "PKMN_TRAINER",
+        "sprite": "sd_canari.png",
+        "team": [
+         181,
+         618,
+         604
+        ],
+        "levels": [
+         74,
+         74,
+         75
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Ivor: Justice... bows to you. Again."
+         ]
+        },
+        "mega": 604,
+        "is_boss_battle": true,
+        "battle_options": {
+         "double": true,
+         "partner": {
+          "name": "Corbeau",
+          "class": "PKMN_TRAINER",
+          "sprite": "sd_corbeau.png",
+          "team": [
+           130,
+           569,
+           545
+          ],
+          "levels": [
+           74,
+           74,
+           75
+          ],
+          "mega": 130
+         },
+         "second_trainer": {
+          "name": "Ivor",
+          "class": "BLACK_BELT",
+          "sprite": "sd_ivor.png",
+          "team": [
+           214,
+           68,
+           870
+          ],
+          "levels": [
+           74,
+           74,
+           75
+          ],
+          "rewards": {
+           "balls": 4
+          },
+          "dialogue": {
+           "player_won": [
+            "Ivor: Justice... bows to you. Again."
+           ]
+          },
+          "mega": 870,
+          "is_boss_battle": true
+         }
+        }
+       },
+       "done": [
+        "Canari: Survey on, then! Ivor's going to fight Hyperspace with his fists."
+       ]
+      }
+     },
+     [
+      {
+       "text": "Corbeau",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Corbeau: 7,000 Survey Points, Team MZ. Philippe keeps count."
+        ]
+       },
+       "_look": "sheet:kxz_corbeau.png",
+       "condition": [
+        "za_mm42",
+        "zmd_hm1",
+        "not:zmd_hm1_call",
+        "not:world:kalos_mega_dimension:survey:7000"
+       ]
+      },
+      {
+       "text": "Corbeau",
+       "action": "EVENT",
+       "_look": "sheet:kxz_corbeau.png",
+       "condition": [
+        "za_mm42",
+        "zmd_hm1",
+        "world:kalos_mega_dimension:survey:7000",
+        "not:zmd_hm1_call"
+       ],
+       "event": {
+        "lines": [
+         "Corbeau: 7,000 points. Good. Now - Hyperspace needs a guard who knows Mega Evolution.",
+         "Corbeau: Korrina, the Mega Evolution successor, is in town. She's waiting on Centrico's court. Show her your Mega."
+        ],
+        "flag": "zmd_hm1_call"
+       }
+      },
+      {
+       "text": "Corbeau",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Corbeau: Keep surveying. The rift cores tell us a lot."
+        ]
+       },
+       "_look": "sheet:kxz_corbeau.png",
+       "condition": [
+        "za_mm42",
+        "zmd_hm1_call",
+        "not:zmd_hm11"
+       ]
+      },
+      {
+       "text": "Corbeau",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Corbeau: 50,000 Survey Points in all, and the recipe's yours."
+        ]
+       },
+       "_look": "sheet:kxz_corbeau.png",
+       "condition": [
+        "za_mm42",
+        "zmd_hm11",
+        "not:world:kalos_mega_dimension:survey:50000",
+        "not:zmd_epice"
+       ]
+      },
+      {
+       "text": "Corbeau",
+       "action": "EVENT",
+       "_look": "sheet:kxz_corbeau.png",
+       "condition": [
+        "za_mm42",
+        "zmd_hm11",
+        "world:kalos_mega_dimension:survey:50000",
+        "not:zmd_epice"
+       ],
+       "event": {
+        "lines": [
+         "Corbeau: 50,000. That's the data. The Pokemon behind it all dreams in the dark - it's Darkrai.",
+         "Corbeau: A bottle of Epice Noire. Ansha's to bake a Bad Dreams Cruller with it - sweet, sour, a little spice.",
+         "Corbeau: Then feed it to Hoopa at the great distortion over Prism Tower."
+        ],
+        "flag": "zmd_epice"
+       }
+      },
+      {
+       "text": "Corbeau",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Corbeau: Darkrai, over Prism Tower. Go."
+        ]
+       },
+       "_look": "sheet:kxz_corbeau.png",
+       "condition": [
+        "za_mm42",
+        "zmd_epice",
+        "not:zmd_darkrai"
+       ]
+      }
+     ],
+     {
+      "text": "Philippe",
+      "action": "EVENT",
+      "_look": "sheet:kxz_philippe.png",
+      "condition": [
+       "za_mm42",
+       "zmd_hm1"
+      ],
+      "event": {
+       "world": "kalos_mega_dimension",
+       "survey": true,
+       "lines": [
+        "Philippe: The survey count."
+       ]
+      }
+     },
      {
       "text": "Rust Syndicate Grunt",
       "action": "EVENT",
@@ -2438950,6 +2439681,140 @@
         "TM102": 1
        }
       }
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "za_mm42",
+       "zmd_hm0",
+       "not:zmd_hm1"
+      ],
+      "flag": "zmd_hm1",
+      "cast": [],
+      "call": [
+       "Corbeau: Team MZ. Quasartico's busy rebuilding - so the Rust Syndicate's surveying this Hyperspace of yours.",
+       "Corbeau: Every rift core you reach, we measure. Bring me 7,000 Survey Points. Ansha's donuts get you in.",
+       "Vinnie: Ultra Balls, for the survey. Hyperspace Pokemon are strong - Lv. 86 and up."
+      ],
+      "event": {
+       "gift_item": {
+        "ULTRA_BALL": 20
+       }
+      }
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "za_mm42",
+       "zmd_lebanne",
+       "not:zmd_hm3"
+      ],
+      "flag": "zmd_hm3",
+      "cast": [],
+      "call": [
+       "Corbeau: The data's coming in. Hyperspace is growing - from somewhere over Prism Tower.",
+       "Corbeau: 10,000 Survey Points in all, then a Rogue on the Racine scaffolding. And two odd distortions besides.",
+       "Vinnie: Twenty more Ultra Balls."
+      ],
+      "event": {
+       "gift_item": {
+        "ULTRA_BALL": 20
+       }
+      }
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "za_mm42",
+       "zmd_boom",
+       "not:zmd_hm6"
+      ],
+      "flag": "zmd_hm6",
+      "cast": [],
+      "call": [
+       "Corbeau: Our tools pick up distortions better now - and the zones beyond get rougher.",
+       "Corbeau: 15,000 points in all. A Rogue's turned up at Sushi High Roller, of all places.",
+       "Vinnie: Twenty Ultra Balls."
+      ],
+      "event": {
+       "gift_item": {
+        "ULTRA_BALL": 20
+       }
+      }
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "za_mm42",
+       "zmd_naveen",
+       "not:zmd_hm8"
+      ],
+      "flag": "zmd_hm8",
+      "cast": [],
+      "call": [
+       "Corbeau: The big distortion over Prism Tower is growing. 23,000 points, and we'll know where the next Rogue is.",
+       "Vinnie: More Ultra Balls."
+      ],
+      "event": {
+       "gift_item": {
+        "ULTRA_BALL": 20
+       }
+      }
+     },
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        255,
+        255
+       ]
+      },
+      "condition": [
+       "zmd_hm9",
+       "not:zmd_hm9_balls"
+      ],
+      "flag": "zmd_hm9_balls",
+      "cast": [],
+      "call": [
+       "Corbeau: There's a worry: Hyperspace could swallow the real Lumiose. 28,000 points, then the Rogue in Wild Zone 9's corner.",
+       "Vinnie: Thirty Ultra Balls."
+      ],
+      "event": {
+       "gift_item": {
+        "ULTRA_BALL": 30
+       }
+      }
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "za_mm42",
+       "zmd_midnight",
+       "not:zmd_hm11"
+      ],
+      "flag": "zmd_hm11",
+      "cast": [],
+      "call": [
+       "(The moment you step into Corbeau's office, the walls ripple - and the whole room falls into Hyperspace!)",
+       "(You find your way across the twisted rooftops to Corbeau, Philippe and Vinnie, and Hoopa pulls everyone home.)",
+       "Corbeau: Now we know. Hyperspace isn't growing on its own - one Pokemon is keeping it alive. Over Prism Tower.",
+       "Corbeau: 50,000 Survey Points, and I'll have the recipe that gets you to it. Operation Mega Donut."
+      ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "za_mm42",
+       "zmd_darkrai",
+       "not:zmd_hm12"
+      ],
+      "flag": "zmd_hm12",
+      "cast": [],
+      "call": [
+       "Corbeau: Hyperspace is safe. But your friend Ansha still hasn't found her Legendary Pokemon.",
+       "Corbeau: Survey on - 70,000 points in all - and Grisham at the Nouveau Cafe truck may know a recipe."
+      ]
      }
     ]
    }
@@ -2439364,7 +2440229,7 @@
    "cc...................Ncccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cc.....................lcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc....................Nlcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc......................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccc...........N........Ncccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2439419,7 +2440284,7 @@
    "cccccccccccccccccccccccccccccc..........................DCcccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc..........................cDccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc............................ccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccc...........................Ncccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc......................N....Ncccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc.............................c..lcccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccc......N.........................cccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccc.................................cccccccccccccccc",
@@ -2439578,6 +2440443,30 @@
     "event": {
      "world": "kalos_story",
      "wild_zone": 1
+    }
+   },
+   {
+    "text": "Distortion",
+    "action": "EVENT",
+    "_look": "sheet:hs_ring_gold.png",
+    "condition": [
+     "za_mm42",
+     "zmd_hm3",
+     "not:zmd_crabs_done"
+    ],
+    "event": {
+     "world": "kalos_mega_dimension",
+     "distortion": {
+      "to": "HYPERSPACE_LUMIOSE_SOUTH_WEST",
+      "at": [
+       22,
+       43
+      ],
+      "donut": null,
+      "lines": [
+       "(A distortion crackles here: something's raging on the other side.)"
+      ]
+     }
     }
    },
    {
@@ -2440017,6 +2440906,31 @@
      "_look": "sheet:kx_calem.png"
     }
    ],
+   {
+    "text": "Distortion",
+    "action": "EVENT",
+    "_look": "sheet:hs_ring_gold.png",
+    "condition": [
+     "za_mm42",
+     "zmd_hm3",
+     "world:kalos_mega_dimension:survey:10000",
+     "not:zmd_hm3_done"
+    ],
+    "event": {
+     "world": "kalos_mega_dimension",
+     "distortion": {
+      "to": "HYPERSPACE_LUMIOSE_SOUTH_WEST",
+      "at": [
+       54,
+       98
+      ],
+      "donut": null,
+      "lines": [
+       "(A distortion crackles here: something's raging on the other side.)"
+      ]
+     }
+    }
+   },
    {
     "text": "Rogue Mega Mawile",
     "action": "EVENT",
@@ -2440518,6 +2441432,21 @@
         ]
        }
       ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "za_mm42",
+       "zmd_musee_a",
+       "not:zmd_musee"
+      ],
+      "flag": "zmd_musee",
+      "cast": [],
+      "call": [
+       "(The three of you squeeze round a table at Cafe Soleil.)",
+       "Ansha: The Legendary Pokemon I'm after... I saw it once, in a dream of the sky. Green, and so long.",
+       "Korrina: Then we'll find it. Back to Hotel Z - the others will be waiting."
+      ]
      }
     ]
    },
@@ -2440563,8 +2441492,10 @@
       "text": "Stylist",
       "action": "EVENT",
       "event": {
+       "world": "kalos_outfits",
+       "salon": true,
        "lines": [
-        "Welcome to Coiffure Clips! We're fully booked today, I'm afraid - do come back!"
+        "Stylist: Welcome to Coiffure Clips! A new colour today?"
        ]
       },
       "_look": "sheet:kx_clerk.png"
@@ -2441126,7 +2442057,7 @@
      "ccccccc.....ccccccc",
      "ccccccc.....ccccccc",
      "ccccccc.....ccccccc",
-     "c............c.c..c",
+     "c.......N....c.c..c",
      "c.................c",
      "c..N..N...N...N...c",
      "c.................c",
@@ -2441156,6 +2442087,54 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Tarragon",
+      "action": "EVENT",
+      "_look": "sheet:kxz_tarragon.png",
+      "condition": [
+       "za_mm42",
+       "zmd_moire"
+      ],
+      "_zaseq": 113,
+      "event": {
+       "lines": [
+        "Tarragon: Cherir's ring? Aye, he gave it me to keep. I'll hand it to Moire - after a battle. That's my price."
+       ],
+       "flag": "zmd_ring",
+       "battle": {
+        "name": "Tarragon",
+        "class": "WORKER",
+        "sprite": "sd_tarragon.png",
+        "team": [
+         450,
+         618,
+         660,
+         553,
+         530
+        ],
+        "levels": [
+         74,
+         74,
+         74,
+         74,
+         75
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Tarragon: Ha! Here, Moire - it was always yours."
+         ]
+        },
+        "mega": 530,
+        "is_boss_battle": true
+       },
+       "done": [
+        "Tarragon: Cherir was a good man. Built half this street."
+       ]
+      }
+     },
      {
       "text": "Racine worker",
       "action": "EVENT",
@@ -2441383,6 +2442362,31 @@
       "event": {
        "gift_item": {
         "TM048": 1
+       }
+      }
+     },
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        255,
+        255
+       ]
+      },
+      "condition": [
+       "zmd_ring",
+       "not:zmd_ring_gift"
+      ],
+      "flag": "zmd_ring_gift",
+      "cast": [],
+      "call": [
+       "Moire: Thank you. Please - take these, for your trouble."
+      ],
+      "event": {
+       "gift_item": {
+        "money": 5200,
+        "DREAM_BALL": 5
        }
       }
      }
@@ -2445265,7 +2446269,7 @@
         "Come back again, now!"
        ]
       },
-      "_look": "sheet:kx_beauty.png"
+      "_look": "sheet:kx_maid.png"
      },
      {
       "text": "Woman",
@@ -2445958,7 +2446962,7 @@
         "Welcome to Parfum Palace."
        ]
       },
-      "_look": "sheet:kx_man_1.png"
+      "_look": "sheet:kx_butler.png"
      },
      {
       "text": "Backpacker by the stairs",
@@ -2450969,7 +2451973,7 @@
    {
     "text": "Maid",
     "action": "EVENT",
-    "_look": "sheet:kx_woman.png",
+    "_look": "sheet:kx_maid.png",
     "condition": [
      "xy_chateau_baron"
     ],
@@ -2460135,7 +2461139,7 @@
         "It just seems wrong to throw away a gift, doesn't it?"
        ]
       },
-      "_look": "sheet:kx_beauty_t.png"
+      "_look": "sheet:kx_maid.png"
      }
     ]
    },
@@ -2460377,8 +2461381,10 @@
       "text": "Shop assistant",
       "action": "EVENT",
       "event": {
+       "world": "kalos_outfits",
+       "boutique": "CYLLAGE_CITY",
        "lines": [
-        "Welcome! Our new collection is still on its way, I'm afraid. Do look around!"
+        "Shop assistant: Welcome! Cyllage's seaside style - have a look round."
        ]
       },
       "_look": "sheet:kx_stylist_1.png"
@@ -2473592,7 +2474598,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................................................................................................................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........N...........................................................................................................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............N..................................................N................N......N............................>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................................................................N...............NN..................................>",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................................................................N.......N.......NN..................................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccN..cccccc............................................................cccccccccc...Nccccccccccccc..................................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccc.........................................................N.ccccccccccccccccccccccccccccccccc...............................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccN..N..cc........................................................cccccccccccccccccccccccccccccccccccccccc............................>",
@@ -2473954,6 +2474960,30 @@
      "royale_zone": {
       "gate": 2,
       "k": 2
+     }
+    }
+   },
+   {
+    "text": "Distortion",
+    "action": "EVENT",
+    "_look": "sheet:hs_ring_gold.png",
+    "condition": [
+     "za_mm42",
+     "zmd_salt",
+     "not:zmd_groudon"
+    ],
+    "event": {
+     "world": "kalos_mega_dimension",
+     "distortion": {
+      "to": "HYPERSPACE_LUMIOSE_NORTH",
+      "at": [
+       142,
+       35
+      ],
+      "donut": "omega",
+      "lines": [
+       "(A distortion crackles here: something's raging on the other side.)"
+      ]
      }
     }
    },
@@ -2474815,7 +2475845,7 @@
         "I'm searching for young Master Miles."
        ]
       },
-      "_look": "sheet:kx_waitress.png",
+      "_look": "sheet:kx_maid.png",
       "condition": [
        "not:world:kalos_story:za_mode"
       ]
@@ -2475638,7 +2476668,7 @@
      "c.c...........c",
      "c.............c",
      "c.............c",
-     "c..c.c...c.c..c",
+     "c..c.c..Nc.c..c",
      "c.............c",
      "c.............c",
      "c..c.c...c.c..c",
@@ -2475674,6 +2476704,23 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Director Moire",
+      "action": "EVENT",
+      "_look": "sheet:kx_lady.png",
+      "condition": [
+       "za_mm42",
+       "zmd_letter",
+       "not:zmd_moire"
+      ],
+      "event": {
+       "lines": [
+        "Moire: A letter... in Cherir's hand? But he's been gone for years.",
+        "Moire: \"Tarragon keeps the ring.\" Then I'll go to Racine Construction with you."
+       ],
+       "flag": "zmd_moire"
+      }
+     },
      {
       "text": "Student",
       "action": "EVENT",
@@ -2476061,8 +2477108,8 @@
    "cc<..............................DIccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc<................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc<............................N...Ncccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cc<...............................N..ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cc<....................................ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc<...........................N...N..ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc<..................................N.ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc<.....................................cccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccc.....................................ccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccN..................................cccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2476085,7 +2477132,7 @@
    "cccccccccccccccccccccccccccccccc....................Nccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc....................ccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccc.....................ccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc....................Nccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccc....................ccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccc..................N.cccccccccccccccccccccccccccccccccccc",
@@ -2476097,7 +2477144,7 @@
    "cccccccccccccccccccccccccccccccccccccccc..N.................cccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccD.....................ccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccc.N...................cccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccc.....................ccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc....................ccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccc",
@@ -2476386,6 +2477433,98 @@
     }
    },
    {
+    "text": "Jacinthe",
+    "action": "EVENT",
+    "_look": "sheet:kxz_jacinthe.png",
+    "condition": [
+     "za_mm42",
+     "zmd_hm8",
+     "world:kalos_mega_dimension:survey:23000"
+    ],
+    "_zaseq": 114,
+    "event": {
+     "lines": [
+      "(Hotel Richissime: Jacinthe and Griselle, nose to nose.)",
+      "Jacinthe: Tell her - elegance wins battles!",
+      "Griselle: Grit wins battles! ...You know what? Let's settle it.",
+      "Lida: Two of them, two of us. Fine by me."
+     ],
+     "flag": "zmd_unstoppable",
+     "battle": {
+      "name": "Jacinthe",
+      "class": "LADY",
+      "sprite": "sd_jacinthe.png",
+      "team": [
+       703,
+       700,
+       36
+      ],
+      "levels": [
+       73,
+       74,
+       75
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "Jacinthe: ...Both, then. Elegance AND grit."
+       ]
+      },
+      "mega": 36,
+      "is_boss_battle": true,
+      "battle_options": {
+       "double": true,
+       "partner": {
+        "name": "Lida",
+        "class": "PKMN_TRAINER",
+        "sprite": "sd_lida.png",
+        "team": [
+         693,
+         587,
+         121
+        ],
+        "levels": [
+         73,
+         74,
+         75
+        ],
+        "mega": 121
+       },
+       "second_trainer": {
+        "name": "Griselle",
+        "class": "PKMN_TRAINER",
+        "sprite": "px_griselle.png",
+        "team": [
+         323,
+         376,
+         668
+        ],
+        "levels": [
+         73,
+         74,
+         75
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Jacinthe: ...Both, then. Elegance AND grit."
+         ]
+        },
+        "mega": 668,
+        "is_boss_battle": true
+       }
+      }
+     },
+     "done": [
+      "Griselle: The Unstoppable Forces, that's us."
+     ]
+    }
+   },
+   {
     "text": "Beauty",
     "action": "EVENT",
     "event": {
@@ -2476394,6 +2477533,30 @@
      ]
     },
     "_look": "sheet:kx_beauty_t.png"
+   },
+   {
+    "text": "Distortion",
+    "action": "EVENT",
+    "_look": "sheet:hs_ring_gold.png",
+    "condition": [
+     "za_mm42",
+     "zmd_unstoppable",
+     "not:zmd_hm8_done"
+    ],
+    "event": {
+     "world": "kalos_mega_dimension",
+     "distortion": {
+      "to": "HYPERSPACE_LUMIOSE_NORTH_EAST",
+      "at": [
+       37,
+       20
+      ],
+      "donut": null,
+      "lines": [
+       "(A distortion crackles here: something's raging on the other side.)"
+      ]
+     }
+    }
    },
    {
     "text": "Gogoat Shuttle",
@@ -2476506,6 +2477669,31 @@
     }
    },
    {
+    "text": "Distortion",
+    "action": "EVENT",
+    "_look": "sheet:hs_ring_gold.png",
+    "condition": [
+     "za_mm42",
+     "zmd_hm9",
+     "world:kalos_mega_dimension:survey:28000",
+     "not:zmd_hm9_done"
+    ],
+    "event": {
+     "world": "kalos_mega_dimension",
+     "distortion": {
+      "to": "HYPERSPACE_LUMIOSE_NORTH_EAST",
+      "at": [
+       54,
+       43
+      ],
+      "donut": null,
+      "lines": [
+       "(A distortion crackles here: something's raging on the other side.)"
+      ]
+     }
+    }
+   },
+   {
     "text": "Fairy Tale Girl Remi",
     "action": "EVENT",
     "_look": "sheet:kx_fairy_tale_girl.png",
@@ -2476566,6 +2477754,31 @@
       },
       "mega": 701,
       "is_boss_battle": true
+     }
+    }
+   },
+   {
+    "text": "Hoopa's ring",
+    "action": "EVENT",
+    "_look": "sheet:hs_ring_gold.png",
+    "condition": [
+     "za_mm42",
+     "zmd_shop",
+     "not:zmd_hm0"
+    ],
+    "event": {
+     "world": "kalos_mega_dimension",
+     "distortion": {
+      "to": "HYPERSPACE_LUMIOSE_NORTH_EAST",
+      "at": [
+       42,
+       55
+      ],
+      "donut": null,
+      "lines": [
+       "(By the canal, Hoopa twirls one of its rings - a hole opens in the air!)",
+       "Ansha: In we go!"
+      ]
      }
     }
    },
@@ -2476954,23 +2478167,26 @@
      "_look": "mon:807",
      "condition": [
       "world:kalos_story:za_mode",
-      "za_ex3_candy",
+      "za_mm42",
+      "zmd_candy",
+      "world:kalos_mega_dimension:donut:plasma",
       "not:za_ex3_rogue"
      ],
      "event": {
       "lines": [
-       "(Korrina skates up - Corbeau sent her. Through the portal: a Rogue Zeraora, crackling with Plasma Fists!)"
+       "(Emma's waiting, and Korrina skates up - Corbeau sent her. Hoopa gobbles the Plasma-Glazed Donut...)",
+       "(Through the distortion: Zeraora, pink lightning crackling - Rogue Mega Zeraora!)"
       ],
       "flag": "za_ex3_rogue",
       "battle": {
-       "name": "Rogue Zeraora",
+       "name": "Rogue Mega Zeraora",
        "class": "POKEMON",
        "sprite": "ow:807",
        "team": [
         807
        ],
        "levels": [
-        87
+        100
        ],
        "rewards": {
         "balls": 4
@@ -2476980,12 +2478196,30 @@
          "(The lightning dies down. Zeraora stands, panting.)"
         ]
        },
+       "mega": 807,
        "is_boss_battle": true
       },
       "done": [
        "..."
       ]
      }
+    },
+    {
+     "text": "Portal",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(A distortion crackles in front of the station. Hoopa needs Ansha's Plasma-Glazed Donut to open it.)"
+      ]
+     },
+     "condition": [
+      "world:kalos_story:za_mode",
+      "za_mm42",
+      "zmd_candy",
+      "not:world:kalos_mega_dimension:donut:plasma",
+      "not:za_ex3_rogue"
+     ],
+     "_look": "sheet:hs_ring_gold.png"
     },
     {
      "text": "Zeraora",
@@ -2477010,7 +2478244,7 @@
       "legend": {
        "id": 807,
        "name": "Zeraora",
-       "level": 87,
+       "level": 85,
        "victory_flag": "za_zeraora"
       }
      }
@@ -2477024,13 +2478258,14 @@
      "world:kalos_story:za_mode",
      "za_ex1",
      "za_ex2",
+     "zmd_rayquaza",
      "not:za_ex3_candy"
     ],
     "event": {
      "lines": [
       "Boy: Want some Popping Candy? Go on - it crackles like lightning!",
       "(It does. Somewhere nearby, the air crackles back.)",
-      "(Emma calls: a strange portal has opened in front of the station.)"
+      "(Ansha might like this. Hotel Z's not far.)"
      ],
      "flag": "za_ex3_candy"
     }
@@ -2477484,6 +2478719,24 @@
        ],
        "flag": "za_sm021_1"
       }
+     }
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "za_mm42",
+       "zmd_hm3_done",
+       "not:zmd_musee_a"
+      ],
+      "flag": "zmd_musee_a",
+      "cast": [],
+      "call": [
+       "(Ansha and Korrina are waiting. A day off!)",
+       "(A painting of the old city; the holographic Lumiose upstairs, where Ansha points out Hotel Z; handmade Poke Balls from long ago.)",
+       "(The Temple of Sinnoh, the Tower of Mastery... Korrina tells Ansha all about Shalour.)",
+       "Korrina: Cafe Soleil next - my treat!"
+      ]
      }
     ]
    },
@@ -2479272,7 +2480525,7 @@
         "I'd lose my own head if it weren't attached! I have to write down everything!"
        ]
       },
-      "_look": "sheet:kx_waitress.png"
+      "_look": "sheet:kx_maid.png"
      },
      {
       "text": "Hotel staff",
@@ -2479770,7 +2481023,7 @@
         "Aww, how sweet! Are you new around here?"
        ]
       },
-      "_look": "sheet:kx_waitress.png"
+      "_look": "sheet:kx_maid.png"
      },
      {
       "text": "Cleaner",
@@ -2479995,7 +2481248,7 @@
         "It's like the move Aromatherapy!"
        ]
       },
-      "_look": "sheet:kx_waitress.png"
+      "_look": "sheet:kx_maid.png"
      },
      {
       "text": "Maid in the hall",
@@ -2480440,7 +2481693,7 @@
         "It's just like Resort Gorgeous!"
        ]
       },
-      "_look": "sheet:kx_waitress.png"
+      "_look": "sheet:kx_maid.png"
      },
      {
       "text": "Beauty",
@@ -2481342,6 +2482595,31 @@
     "condition": [
      "world:kalos_story:za_mode",
      "za_zeraora",
+     "not:zmd_zeraorite"
+    ],
+    "flag": "zmd_zeraorite",
+    "cast": [],
+    "call": [
+     "(Something crackles where Zeraora stood: the Zeraorite!)"
+    ],
+    "event": {
+     "gift_item": {
+      "ZERAORITE": 1
+     }
+    }
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_zeraora",
      "not:za_ex3"
     ],
     "flag": "za_ex3",
@@ -2481373,6 +2482651,29 @@
      "gift_item": {
       "LEFTOVERS": 1
      }
+    }
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "za_ex3_rogue",
+     "not:zmd_plasma_eaten"
+    ],
+    "flag": "zmd_plasma_eaten",
+    "cast": [],
+    "call": [
+     "(Hoopa licks the last of the Plasma glaze off its rings.)"
+    ],
+    "event": {
+     "world": "kalos_mega_dimension",
+     "eat": "plasma"
     }
    }
   ],
@@ -2481421,7 +2482722,7 @@
    "cccccccccccccccccccccccccccccccc...................ccccccccccccc...............................ccccccccccccccccc....cccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccc.............c..............ccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc....................cccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccc...Ncccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccc..............c.cccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc....................ccccccccccccccccccccccccccccccccccccccc...ccccccccccccccc.....DKcccccccccccN..ccccccccccccccccccccccccccccccccccccccccccccccc..............ccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccccccccccc...ccccccccccccccc......ccccccccccccNN.cccccccccccccccccccccccccccccccccccccccccccccc...............ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccccccccccc...ccccccccccccccc.....NccccccccccccNN.cccccccccccccccccccccccccccccccccccccccccccccc...............ccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccc.....................ccccccccccccccccccccccccccccccccccccc...ccccccccccccccc......cccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccc................ccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccc......................cccccccccccccccccccccccccccccccccccc...ccccccccccccccc......cccccccccccc...cccccccccccccccccccccccccccccccccccccccccccc................cccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccc.......................ccccccccccccccccccccccccccccccccccc...ccccccccccccccc......cccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2481489,11 +2482790,11 @@
    "..........................cccccccccccccccccccccccccccccccccccDc.........cc..........................ccccccccccc.....cccccccccccc.........................cc........cccccccccccccccccccccccccccccccccccccccccc...cccccccc..............ccccccccc",
    "...........................cccccccccccccccccccccccccccccccccc.........Ncccc.............q............cccccccccc.....ccccccccccc.........................cccc........ccccccccccccccccccccccccccccccccccccccccc...cccccc.............cccccccccccc",
    ".............................ccccccccccccccccc......cccccccc....N..N.cccccc.............q............cccccccccc.....cccccccccc.............q............cccccc......cccccccccc..ccccccccccccccccccccccccccccc....ccc.............cccccccccccccc",
-   "...............................cccccccccccccc.......N..cccccN...N.N.cccccccc..........................ccccccccc.....ccccccccc..........................cccccccc......cccccc..........ccccccccccccccccccccccccc.................cccccccccccccccc",
-   "........................c........cccccccccc...........N.cccc......Nqccccccccc..........................cccccccc.....ccccccccc.........................cccccccccc.....cccc.............cccccccccccccccccccccccc...............cccccccccccccccccc",
+   "...............................cccccccccccccc.......N.NcccccN...N.N.cccccccc..........................ccccccccc.....ccccccccc..........................cccccccc......cccccc..........ccccccccccccccccccccccccc.................cccccccccccccccc",
+   "........................c........cccccccccc...........N.cccc.....NNqccccccccc..........................cccccccc.....ccccccccc.........................cccccccccc.....cccc.............cccccccccccccccccccccccc...............cccccccccccccccccc",
    "........................c..........ccccccc...........N..Nccc.....cccc.cccccccc.........................cccccccc.....cccccccc..........................ccccccccccc....cc.................cccccccccccccccccCDC...............cccccccccccccccccccc",
    "...........................................................c...Ncccccccccccccc..........................ccccc.c.....c.ccccc..........................cccccccccccc....c....................cccccccccccccccc..............ccccccccccccccccccccccc",
-   "................................................................ccccccccccccccc.q........................cccc.........ccccc...c.....................cccccccccccccc...c.....................ccccccccccccc..............ccccccccccccccccccccccccc",
+   ".........................................................N.N....ccccccccccccccc.q........................cccc.........ccccc...c.....................cccccccccccccc...c.....................ccccccccccccc..............ccccccccccccccccccccccccc",
    "c...............................................................cccccccccccccccc..........................ccccccccccccccc...........................ccccccccccccc..........................cccccccccc...............ccccccccccccccccccccccccccc",
    "ccc........................................................N.......NNccccccccccc.........................ccccccccccccccccc.........................cccccccccccccc...........................ccccccc.................ccccccccccccccccccccccccccc",
    "ccccc...................................................................ccccccccc.......................cccccccccccccccccccc......................ccccccccccccccc.....N...N...............................cccccc....ccccccccccccccccccccccccccc",
@@ -2481727,6 +2483028,31 @@
       "name": "Diancie",
       "level": 70,
       "victory_flag": "za_diancie"
+     }
+    }
+   },
+   {
+    "text": "Distortion",
+    "action": "EVENT",
+    "_look": "sheet:hs_ring_gold.png",
+    "condition": [
+     "za_mm42",
+     "zmd_hm6",
+     "world:kalos_mega_dimension:survey:15000",
+     "not:zmd_hm6_done"
+    ],
+    "event": {
+     "world": "kalos_mega_dimension",
+     "distortion": {
+      "to": "HYPERSPACE_LUMIOSE_PLAZAS",
+      "at": [
+       115,
+       25
+      ],
+      "donut": null,
+      "lines": [
+       "(A distortion crackles here: something's raging on the other side.)"
+      ]
      }
     }
    },
@@ -2482513,6 +2483839,560 @@
      ]
     }
    },
+   [
+    {
+     "text": "Baker's stall",
+     "action": "EVENT",
+     "_look": "sheet:kxz_grisham.png",
+     "condition": [
+      "world:kalos_story:za_partner:taunie",
+      "world:kalos_story:za_starter:152",
+      "za_mm42",
+      "zmd_ansha"
+     ],
+     "_zaseq": 105,
+     "event": {
+      "lines": [
+       "Baker: The last pack of Lumiosian Butter? Ah - these two want it as well.",
+       "Grisham: The Patissier Pair claims this butter, petit. Tarragon, en garde!",
+       "Taunie: Not so fast! We'll battle you for it - together!"
+      ],
+      "flag": "zmd_butter",
+      "battle": {
+       "name": "Grisham",
+       "class": "PKMN_TRAINER",
+       "sprite": "sd_grisham.png",
+       "team": [
+        668,
+        248,
+        6
+       ],
+       "levels": [
+        73,
+        73,
+        74
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Grisham: Bien joue. The butter is yours."
+        ]
+       },
+       "mega": 6,
+       "is_boss_battle": true,
+       "battle_options": {
+        "double": true,
+        "partner": {
+         "name": "Taunie",
+         "class": "PKMN_TRAINER",
+         "sprite": "sd_taunie.png",
+         "team": [
+          678,
+          160,
+          670
+         ],
+         "levels": [
+          73,
+          73,
+          74
+         ],
+         "mega": 670
+        },
+        "second_trainer": {
+         "name": "Tarragon",
+         "class": "WORKER",
+         "sprite": "sd_tarragon.png",
+         "team": [
+          450,
+          660,
+          530
+         ],
+         "levels": [
+          73,
+          73,
+          74
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Grisham: Bien joue. The butter is yours."
+          ]
+         },
+         "mega": 530,
+         "is_boss_battle": true
+        }
+       }
+      },
+      "done": [
+       "Baker: Lumiosian Butter's sold out. Come back tomorrow!"
+      ]
+     }
+    },
+    {
+     "text": "Baker's stall",
+     "action": "EVENT",
+     "_look": "sheet:kxz_grisham.png",
+     "condition": [
+      "world:kalos_story:za_partner:taunie",
+      "world:kalos_story:za_starter:498",
+      "za_mm42",
+      "zmd_ansha"
+     ],
+     "_zaseq": 106,
+     "event": {
+      "lines": [
+       "Baker: The last pack of Lumiosian Butter? Ah - these two want it as well.",
+       "Grisham: The Patissier Pair claims this butter, petit. Tarragon, en garde!",
+       "Taunie: Not so fast! We'll battle you for it - together!"
+      ],
+      "flag": "zmd_butter",
+      "battle": {
+       "name": "Grisham",
+       "class": "PKMN_TRAINER",
+       "sprite": "sd_grisham.png",
+       "team": [
+        668,
+        248,
+        6
+       ],
+       "levels": [
+        73,
+        73,
+        74
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Grisham: Bien joue. The butter is yours."
+        ]
+       },
+       "mega": 6,
+       "is_boss_battle": true,
+       "battle_options": {
+        "double": true,
+        "partner": {
+         "name": "Taunie",
+         "class": "PKMN_TRAINER",
+         "sprite": "sd_taunie.png",
+         "team": [
+          678,
+          154,
+          670
+         ],
+         "levels": [
+          73,
+          73,
+          74
+         ],
+         "mega": 670
+        },
+        "second_trainer": {
+         "name": "Tarragon",
+         "class": "WORKER",
+         "sprite": "sd_tarragon.png",
+         "team": [
+          450,
+          660,
+          530
+         ],
+         "levels": [
+          73,
+          73,
+          74
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Grisham: Bien joue. The butter is yours."
+          ]
+         },
+         "mega": 530,
+         "is_boss_battle": true
+        }
+       }
+      },
+      "done": [
+       "Baker: Lumiosian Butter's sold out. Come back tomorrow!"
+      ]
+     }
+    },
+    {
+     "text": "Baker's stall",
+     "action": "EVENT",
+     "_look": "sheet:kxz_grisham.png",
+     "condition": [
+      "world:kalos_story:za_partner:taunie",
+      "world:kalos_story:za_starter:158",
+      "za_mm42",
+      "zmd_ansha"
+     ],
+     "_zaseq": 107,
+     "event": {
+      "lines": [
+       "Baker: The last pack of Lumiosian Butter? Ah - these two want it as well.",
+       "Grisham: The Patissier Pair claims this butter, petit. Tarragon, en garde!",
+       "Taunie: Not so fast! We'll battle you for it - together!"
+      ],
+      "flag": "zmd_butter",
+      "battle": {
+       "name": "Grisham",
+       "class": "PKMN_TRAINER",
+       "sprite": "sd_grisham.png",
+       "team": [
+        668,
+        248,
+        6
+       ],
+       "levels": [
+        73,
+        73,
+        74
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Grisham: Bien joue. The butter is yours."
+        ]
+       },
+       "mega": 6,
+       "is_boss_battle": true,
+       "battle_options": {
+        "double": true,
+        "partner": {
+         "name": "Taunie",
+         "class": "PKMN_TRAINER",
+         "sprite": "sd_taunie.png",
+         "team": [
+          678,
+          500,
+          670
+         ],
+         "levels": [
+          73,
+          73,
+          74
+         ],
+         "mega": 670
+        },
+        "second_trainer": {
+         "name": "Tarragon",
+         "class": "WORKER",
+         "sprite": "sd_tarragon.png",
+         "team": [
+          450,
+          660,
+          530
+         ],
+         "levels": [
+          73,
+          73,
+          74
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Grisham: Bien joue. The butter is yours."
+          ]
+         },
+         "mega": 530,
+         "is_boss_battle": true
+        }
+       }
+      },
+      "done": [
+       "Baker: Lumiosian Butter's sold out. Come back tomorrow!"
+      ]
+     }
+    },
+    {
+     "text": "Baker's stall",
+     "action": "EVENT",
+     "_look": "sheet:kxz_grisham.png",
+     "condition": [
+      "world:kalos_story:za_partner:urbain",
+      "world:kalos_story:za_starter:152",
+      "za_mm42",
+      "zmd_ansha"
+     ],
+     "_zaseq": 108,
+     "event": {
+      "lines": [
+       "Baker: The last pack of Lumiosian Butter? Ah - these two want it as well.",
+       "Grisham: The Patissier Pair claims this butter, petit. Tarragon, en garde!",
+       "Urbain: Not so fast! We'll battle you for it - together!"
+      ],
+      "flag": "zmd_butter",
+      "battle": {
+       "name": "Grisham",
+       "class": "PKMN_TRAINER",
+       "sprite": "sd_grisham.png",
+       "team": [
+        668,
+        248,
+        6
+       ],
+       "levels": [
+        73,
+        73,
+        74
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Grisham: Bien joue. The butter is yours."
+        ]
+       },
+       "mega": 6,
+       "is_boss_battle": true,
+       "battle_options": {
+        "double": true,
+        "partner": {
+         "name": "Urbain",
+         "class": "PKMN_TRAINER",
+         "sprite": "sd_urbain.png",
+         "team": [
+          678,
+          160,
+          670
+         ],
+         "levels": [
+          73,
+          73,
+          74
+         ],
+         "mega": 670
+        },
+        "second_trainer": {
+         "name": "Tarragon",
+         "class": "WORKER",
+         "sprite": "sd_tarragon.png",
+         "team": [
+          450,
+          660,
+          530
+         ],
+         "levels": [
+          73,
+          73,
+          74
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Grisham: Bien joue. The butter is yours."
+          ]
+         },
+         "mega": 530,
+         "is_boss_battle": true
+        }
+       }
+      },
+      "done": [
+       "Baker: Lumiosian Butter's sold out. Come back tomorrow!"
+      ]
+     }
+    },
+    {
+     "text": "Baker's stall",
+     "action": "EVENT",
+     "_look": "sheet:kxz_grisham.png",
+     "condition": [
+      "world:kalos_story:za_partner:urbain",
+      "world:kalos_story:za_starter:498",
+      "za_mm42",
+      "zmd_ansha"
+     ],
+     "_zaseq": 109,
+     "event": {
+      "lines": [
+       "Baker: The last pack of Lumiosian Butter? Ah - these two want it as well.",
+       "Grisham: The Patissier Pair claims this butter, petit. Tarragon, en garde!",
+       "Urbain: Not so fast! We'll battle you for it - together!"
+      ],
+      "flag": "zmd_butter",
+      "battle": {
+       "name": "Grisham",
+       "class": "PKMN_TRAINER",
+       "sprite": "sd_grisham.png",
+       "team": [
+        668,
+        248,
+        6
+       ],
+       "levels": [
+        73,
+        73,
+        74
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Grisham: Bien joue. The butter is yours."
+        ]
+       },
+       "mega": 6,
+       "is_boss_battle": true,
+       "battle_options": {
+        "double": true,
+        "partner": {
+         "name": "Urbain",
+         "class": "PKMN_TRAINER",
+         "sprite": "sd_urbain.png",
+         "team": [
+          678,
+          154,
+          670
+         ],
+         "levels": [
+          73,
+          73,
+          74
+         ],
+         "mega": 670
+        },
+        "second_trainer": {
+         "name": "Tarragon",
+         "class": "WORKER",
+         "sprite": "sd_tarragon.png",
+         "team": [
+          450,
+          660,
+          530
+         ],
+         "levels": [
+          73,
+          73,
+          74
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Grisham: Bien joue. The butter is yours."
+          ]
+         },
+         "mega": 530,
+         "is_boss_battle": true
+        }
+       }
+      },
+      "done": [
+       "Baker: Lumiosian Butter's sold out. Come back tomorrow!"
+      ]
+     }
+    },
+    {
+     "text": "Baker's stall",
+     "action": "EVENT",
+     "_look": "sheet:kxz_grisham.png",
+     "condition": [
+      "world:kalos_story:za_partner:urbain",
+      "world:kalos_story:za_starter:158",
+      "za_mm42",
+      "zmd_ansha"
+     ],
+     "_zaseq": 110,
+     "event": {
+      "lines": [
+       "Baker: The last pack of Lumiosian Butter? Ah - these two want it as well.",
+       "Grisham: The Patissier Pair claims this butter, petit. Tarragon, en garde!",
+       "Urbain: Not so fast! We'll battle you for it - together!"
+      ],
+      "flag": "zmd_butter",
+      "battle": {
+       "name": "Grisham",
+       "class": "PKMN_TRAINER",
+       "sprite": "sd_grisham.png",
+       "team": [
+        668,
+        248,
+        6
+       ],
+       "levels": [
+        73,
+        73,
+        74
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Grisham: Bien joue. The butter is yours."
+        ]
+       },
+       "mega": 6,
+       "is_boss_battle": true,
+       "battle_options": {
+        "double": true,
+        "partner": {
+         "name": "Urbain",
+         "class": "PKMN_TRAINER",
+         "sprite": "sd_urbain.png",
+         "team": [
+          678,
+          500,
+          670
+         ],
+         "levels": [
+          73,
+          73,
+          74
+         ],
+         "mega": 670
+        },
+        "second_trainer": {
+         "name": "Tarragon",
+         "class": "WORKER",
+         "sprite": "sd_tarragon.png",
+         "team": [
+          450,
+          660,
+          530
+         ],
+         "levels": [
+          73,
+          73,
+          74
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Grisham: Bien joue. The butter is yours."
+          ]
+         },
+         "mega": 530,
+         "is_boss_battle": true
+        }
+       }
+      },
+      "done": [
+       "Baker: Lumiosian Butter's sold out. Come back tomorrow!"
+      ]
+     }
+    }
+   ],
    {
     "text": "Zygarde",
     "action": "EVENT",
@@ -2482647,6 +2484527,96 @@
      },
      "done": [
       "SBC member: Lebanne is the last of us."
+     ]
+    }
+   },
+   {
+    "text": "Lebanne",
+    "action": "EVENT",
+    "_look": "sheet:kxz_lebanne.png",
+    "condition": [
+     "za_mm42",
+     "zmd_hm1_done"
+    ],
+    "_zaseq": 112,
+    "event": {
+     "lines": [
+      "(Hotel Z's door bangs open.) Lebanne: Team MZ! You went into some other dimension without us?!",
+      "Gwynn: She's been fuming all morning. Battle her - battle us - and she'll calm down.",
+      "Naveen: Two against two? I'm in."
+     ],
+     "flag": "zmd_lebanne",
+     "battle": {
+      "name": "Lebanne",
+      "class": "MAID",
+      "sprite": "sd_lebanne.png",
+      "team": [
+       697,
+       715,
+       691
+      ],
+      "levels": [
+       73,
+       73,
+       74
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "Lebanne: ...Fine. Next time, you bring us along."
+       ]
+      },
+      "mega": 691,
+      "is_boss_battle": true,
+      "battle_options": {
+       "double": true,
+       "partner": {
+        "name": "Naveen",
+        "class": "PKMN_TRAINER",
+        "sprite": "sd_naveen.png",
+        "team": [
+         302,
+         681,
+         560
+        ],
+        "levels": [
+         73,
+         73,
+         74
+        ],
+        "mega": 302
+       },
+       "second_trainer": {
+        "name": "Gwynn",
+        "class": "HEX_MANIAC",
+        "sprite": "sd_gwynn.png",
+        "team": [
+         354,
+         711,
+         609
+        ],
+        "levels": [
+         73,
+         73,
+         74
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Lebanne: ...Fine. Next time, you bring us along."
+         ]
+        },
+        "mega": 609,
+        "is_boss_battle": true
+       }
+      }
+     },
+     "done": [
+      "Lebanne: Sisters in Suffering, us. Don't forget it."
      ]
     }
    },
@@ -2482840,6 +2484810,80 @@
      "done": [
       "Lida: Go - Zygarde's waiting!"
      ]
+    }
+   },
+   [
+    {
+     "text": "Grisham",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Grisham: The survey's not done, petit. 70,000 points - then we talk recipes."
+      ]
+     },
+     "_look": "sheet:kxz_grisham.png",
+     "condition": [
+      "za_mm42",
+      "zmd_hm12",
+      "not:world:kalos_mega_dimension:survey:70000",
+      "not:zmd_salt"
+     ]
+    },
+    {
+     "text": "Grisham",
+     "action": "EVENT",
+     "_look": "sheet:kxz_grisham.png",
+     "condition": [
+      "za_mm42",
+      "zmd_hm12",
+      "world:kalos_mega_dimension:survey:70000",
+      "not:zmd_salt"
+     ],
+     "event": {
+      "lines": [
+       "Grisham: A ruby distortion in Jaune, a sapphire one in Bleu. Behind them, they say: Groudon and Kyogre.",
+       "Grisham: Hoennian Salt, from my own pantry. Ansha will know the rest - Omega and Alpha Old-Fashioneds."
+      ],
+      "flag": "zmd_salt"
+     }
+    },
+    {
+     "text": "Grisham",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Grisham: Bon courage, petit."
+      ]
+     },
+     "_look": "sheet:kxz_grisham.png",
+     "condition": [
+      "za_mm42",
+      "zmd_salt"
+     ]
+    }
+   ],
+   {
+    "text": "Distortion",
+    "action": "EVENT",
+    "_look": "sheet:hs_ring_gold.png",
+    "condition": [
+     "za_mm42",
+     "zmd_oil",
+     "not:zmd_rayquaza"
+    ],
+    "event": {
+     "world": "kalos_mega_dimension",
+     "distortion": {
+      "to": "HYPERSPACE_LUMIOSE_PLAZAS",
+      "at": [
+       59,
+       97
+      ],
+      "donut": "delta",
+      "lines": [
+       "(A distortion crackles here: something's raging on the other side.)"
+      ]
+     }
     }
    },
    {
@@ -2486913,7 +2488957,7 @@
      "c............N......N.....c",
      "c.........................c",
      "c...N.....N...............c",
-     "c...N...........N.........c",
+     "c..NNN.N........N.........c",
      "c.!.......................c",
      "cc.c..N...........N.......c",
      "c.c.......................c",
@@ -2487540,6 +2489584,16 @@
       }
      ],
      {
+      "text": "Ansha",
+      "action": "DONUT",
+      "color": "GOLD",
+      "_look": "sheet:kx_rising_star_f.png",
+      "condition": [
+       "za_mm42",
+       "zmd_shop"
+      ]
+     },
+     {
       "text": "Lida",
       "action": "EVENT",
       "event": {
@@ -2487553,6 +2489607,59 @@
       ],
       "_look": "sheet:kxz_lida.png"
      },
+     {
+      "text": "Hoopa",
+      "action": "EVENT",
+      "_look": "mon:720",
+      "condition": [
+       "za_mm42",
+       "zmd_ansha"
+      ],
+      "event": {
+       "lines": [
+        "Hoopa: Hoopa! (It peers at your Bag, hoping for donuts.)"
+       ]
+      }
+     },
+     [
+      {
+       "text": "Corbeau",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Corbeau: Groudon AND Kyogre. Now the last recipe - 100,000 Survey Points in all and it's done."
+        ]
+       },
+       "_look": "sheet:kxz_corbeau.png",
+       "condition": [
+        "za_mm42",
+        "zmd_groudon",
+        "zmd_kyogre",
+        "not:world:kalos_mega_dimension:survey:100000",
+        "not:zmd_oil"
+       ]
+      },
+      {
+       "text": "Corbeau",
+       "action": "EVENT",
+       "_look": "sheet:kxz_corbeau.png",
+       "condition": [
+        "za_mm42",
+        "zmd_groudon",
+        "zmd_kyogre",
+        "world:kalos_mega_dimension:survey:100000",
+        "not:zmd_oil"
+       ],
+       "event": {
+        "lines": [
+         "Corbeau: 100,000. The data's complete. The green Pokemon of Ansha's dream: Rayquaza, behind an emerald distortion.",
+         "Corbeau: Arboliva Oil and the recipe. The Delta Old-Fashioned. The distortion's right above this hotel.",
+         "Ansha: Rayquaza... at last!"
+        ],
+        "flag": "zmd_oil"
+       }
+      }
+     ],
      {
       "text": "Naveen",
       "action": "EVENT",
@@ -2487884,6 +2489991,68 @@
        "L: The Wild Zones are giving strange readings. I believe those two are behind them.",
        "L: The one that gives, and the one that takes. Mable knows the first. Grisham, the second."
       ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "za_mm42",
+       "not:zmd_ansha"
+      ],
+      "flag": "zmd_ansha",
+      "cast": [],
+      "call": [
+       "(A girl in an apron waves you up to the roof. Floating beside her: a little Pokemon with golden rings - Hoopa!)",
+       "Ansha: I'm Ansha, a donut chef! Hoopa's power wakes up when it eats my donuts - real power.",
+       "Ansha: I'm looking for a Legendary Pokemon. To find it I need Hoopa at full strength... and I'm out of butter!",
+       "(Your partner knows the bakery stall by Hotel Z. Lumiosian Butter - they'll have some!)"
+      ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "za_mm42",
+       "zmd_butter",
+       "not:zmd_shop"
+      ],
+      "flag": "zmd_shop",
+      "cast": [],
+      "call": [
+       "(Ansha takes the butter and sets up shop in the lobby, Lida and Naveen helping with the sign.)",
+       "Ansha: Three berries, a little math, and a donut comes out! Lida's lending you the basket's berries.",
+       "Ansha: Bake one, then meet me by the Justice Dojo's canal - Hoopa's sensing something there!"
+      ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "za_mm42",
+       "zmd_musee",
+       "not:zmd_boom"
+      ],
+      "flag": "zmd_boom",
+      "cast": [],
+      "call": [
+       "(BOOM - from the strategy room! You rush in: Naveen, flat on the floor, under a squishy green Pokemon.)",
+       "Lida: A Gulpin. It smelled Ansha's donuts.",
+       "Naveen: Get. It. Off. ...Oh, it's sort of cute.",
+       "(Your phone buzzes: Corbeau. More data's in.)"
+      ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "za_mm42",
+       "za_ex3_candy",
+       "zmd_rayquaza",
+       "not:zmd_candy"
+      ],
+      "flag": "zmd_candy",
+      "cast": [],
+      "call": [
+       "(Ansha nibbles the Popping Candy. Her eyes go wide.)",
+       "Ansha: It crackles! A new recipe - the Plasma-Glazed Donut! Sour, bitter, a spark of spice...",
+       "(Your phone buzzes: Emma. A distortion in front of the station is giving off strange energy.)"
+      ]
      }
     ],
     "signs": [
@@ -2488015,6 +2490184,38 @@
        "AZ: Now it leaks Mega Energy over the city. That is what drives the Pokemon Rogue.",
        "AZ: A Trainer must take Mega Floette to Ange to stop it.",
        "(Your partner, Lida and Naveen stand together: Team MZ won't hand Floette to anyone. You'll beat Grisham instead.)"
+      ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "za_mm42",
+       "zmd_hm6_done",
+       "not:zmd_naveen"
+      ],
+      "flag": "zmd_naveen",
+      "cast": [],
+      "call": [
+       "(Breakfast's over and no Naveen. His Scrafty tugs you up to room 203.)",
+       "Naveen: It's gone. My Canari plush. I can't battle without it.",
+       "(The Gulpin wriggles under the bed - and comes out with the plush.)",
+       "Naveen: ...Not a word. To anyone.",
+       "(Corbeau calls again.)"
+      ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "za_mm42",
+       "zmd_hm9_done",
+       "not:zmd_midnight"
+      ],
+      "flag": "zmd_midnight",
+      "cast": [],
+      "call": [
+       "(Midnight. A shout from room 204 - Lida!)",
+       "(You burst in: Lida and her Mega Starmie, sound asleep... dancing.)",
+       "Lida: ...Mm? Why's everyone in my room? Go to bed."
       ]
      }
     ]
@@ -2488719,7 +2490920,7 @@
    "cccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccHD...................DBcccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccc....ccc.......ccc...cccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccc....cccc......cccc..ccccccccccccccccccccccccccccccccccccGD....cDcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccc...ccccc.....ccccc..ccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccc...ccccc.....ccccc..cccccccccccccccccccccccccccccccccccccN......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccc....cccc......ccc...cccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccc.....cc........cc....cccccccccccccccccccccccccccccccccccccc..N....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccccccccccc....X..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2489114,6 +2491315,30 @@
     }
    },
    {
+    "text": "Distortion",
+    "action": "EVENT",
+    "_look": "sheet:hs_ring_gold.png",
+    "condition": [
+     "za_mm42",
+     "zmd_salt",
+     "not:zmd_kyogre"
+    ],
+    "event": {
+     "world": "kalos_mega_dimension",
+     "distortion": {
+      "to": "HYPERSPACE_LUMIOSE_PLAZAS_SOUTH",
+      "at": [
+       166,
+       50
+      ],
+      "donut": "alpha",
+      "lines": [
+       "(A distortion crackles here: something's raging on the other side.)"
+      ]
+     }
+    }
+   },
+   {
     "text": "Rogue Mega Barbaracle",
     "action": "EVENT",
     "_look": "mon:689",
@@ -2489404,9 +2491629,10 @@
       "text": "Sales clerk",
       "action": "EVENT",
       "event": {
+       "world": "kalos_outfits",
+       "boutique": "COUTURE",
        "lines": [
-        "Every season of the year, we stock the newest pieces.",
-        "Please, take your time and enjoy shopping!"
+        "Sales clerk: Welcome to Boutique Couture. Only the finest - and only for the finest."
        ]
       },
       "_look": "sheet:kx_clerk.png"
@@ -2491214,11 +2493440,11 @@
    "cccccccccccccccc....kk.......................cccccccccccccccccccccccccccc........c........kk..........cccccccccccccccccc",
    "ccccccccccccccccc..............................ccccccccccccccccccccccccc..............................cccccccccccccccccc",
    "ccccccccccccccccc...............................cccccccccccccccccccccc...............................ccccccccccccccccccc",
-   "cccccccccccccccccc................................ccccccccccccccccccc.....................c..........ccccccccccccccccccc",
+   "cccccccccccccccccc...............................Nccccccccccccccccccc.....................c..........ccccccccccccccccccc",
    "cccccccccccccccccc..........c.................ccccccccADAccccccccccccccc.................ccccc......cccccccccccccccccccc",
-   "ccccccccccccccccccc.......cccc................cccc....c.....NN.......cccc...c............cccccccc...cccccccccccccccccccc",
+   "ccccccccccccccccccc.......cccc................cccc....c.....NN.N.....cccc...c............cccccccc...cccccccccccccccccccc",
    "ccccccccccccccccccc.....ccccccc............c..ccccN...c..............ccc...c............cccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccc...cccccccc.............c..c....N.c...N.N.........c................ccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc...cccccccc.............c..c...NN.c...N.N.........c................ccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccc.ccccccccccc............l.c......Nc..N....N.........cc............cccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc...............c.....c..............c...............ccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc...........l.......c..c...........cc...k..............cccccccccccccccccccccccccccccccccc",
@@ -2491301,6 +2493527,30 @@
       "LOOKER_TICKET": 1
      },
      "flag": "xy_looker_ticket_1"
+    }
+   },
+   {
+    "text": "Distortion",
+    "action": "EVENT",
+    "_look": "sheet:hs_ring_gold.png",
+    "condition": [
+     "za_mm42",
+     "zmd_epice",
+     "not:zmd_darkrai"
+    ],
+    "event": {
+     "world": "kalos_mega_dimension",
+     "distortion": {
+      "to": "HYPERSPACE_LUMIOSE_CENTRICO",
+      "at": [
+       49,
+       77
+      ],
+      "donut": "cruller",
+      "lines": [
+       "(A distortion crackles here: something's raging on the other side.)"
+      ]
+     }
     }
    },
    [
@@ -2491704,6 +2493954,30 @@
     }
    },
    {
+    "text": "Distortion",
+    "action": "EVENT",
+    "_look": "sheet:hs_ring_gold.png",
+    "condition": [
+     "za_mm42",
+     "zmd_korrina",
+     "not:zmd_hm1_done"
+    ],
+    "event": {
+     "world": "kalos_mega_dimension",
+     "distortion": {
+      "to": "HYPERSPACE_LUMIOSE_CENTRICO",
+      "at": [
+       63,
+       79
+      ],
+      "donut": null,
+      "lines": [
+       "(A distortion crackles here: something's raging on the other side.)"
+      ]
+     }
+    }
+   },
+   {
     "text": "Artist",
     "action": "EVENT",
     "_look": "sheet:kx_artist_f.png",
@@ -2491747,6 +2494021,55 @@
      },
      "done": [
       "(Side Mission 096 complete.)"
+     ]
+    }
+   },
+   {
+    "text": "Korrina",
+    "action": "EVENT",
+    "_look": "sheet:kx_korrina.png",
+    "condition": [
+     "za_mm42",
+     "zmd_hm1_call"
+    ],
+    "_zaseq": 111,
+    "event": {
+     "lines": [
+      "Korrina: You're the one Corbeau told me about! Mega Evolution against Mega Evolution - let's go!"
+     ],
+     "flag": "zmd_korrina",
+     "battle": {
+      "name": "Successor Korrina",
+      "class": "GYM_LEADER",
+      "sprite": "korrina.png",
+      "team": [
+       68,
+       701,
+       865,
+       448
+      ],
+      "levels": [
+       85,
+       85,
+       85,
+       85
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "Korrina: What a bond! I'm coming with you into Hyperspace - Lucario and me!"
+       ]
+      },
+      "mega": 448,
+      "mega_form": {
+       "448": "mega_z"
+      },
+      "is_boss_battle": true
+     },
+     "done": [
+      "Korrina: A Rogue Mega Absol near the Centrico Pokemon Center - Corbeau's on it. Bake a donut and go!"
      ]
     }
    },
@@ -2497392,8 +2499715,10 @@
       "text": "Clerk",
       "action": "EVENT",
       "event": {
+       "world": "kalos_outfits",
+       "boutique": "LAVERRE_CITY",
        "lines": [
-        "If you put together an outfit you really love, register it as a favourite!"
+        "Clerk: If you put together an outfit you really love, wear it proudly!"
        ]
       },
       "_look": "sheet:kx_stylist_1.png"
@@ -2509521,8 +2511846,10 @@
       "text": "Clerk",
       "action": "EVENT",
       "event": {
+       "world": "kalos_outfits",
+       "boutique": "ANISTAR_CITY",
        "lines": [
-        "Welcome! Put together an outfit you love, and register it as a favourite!"
+        "Clerk: Welcome! Put together an outfit you love!"
        ]
       },
       "_look": "sheet:kx_stylist_1.png"
@@ -2517750,8 +2520077,10 @@
       "text": "Clerk",
       "action": "EVENT",
       "event": {
+       "world": "kalos_outfits",
+       "boutique": "SNOWBELLE_CITY",
        "lines": [
-        "Welcome! Put together an outfit you love!"
+        "Clerk: Welcome! Something warm for the snow?"
        ]
       },
       "_look": "sheet:kx_stylist_1.png"
@@ -2531652,7 +2533981,7 @@
    "ccccccccccccccccc................................................................cccccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccccccc",
    "cccccccccccccccccccc...........................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccc....................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccc...............................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc.........................N.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccc.........................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc...................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2531785,7 +2534114,57 @@
    "v": "HYPERSPACE_LUMIOSE"
   },
   "buildings": {},
-  "people": []
+  "people": [
+   {
+    "text": "Cherir",
+    "action": "EVENT",
+    "_look": "sheet:kx_gentleman.png",
+    "condition": [
+     "za_mm42",
+     "zmd_hm3",
+     "not:zmd_letter"
+    ],
+    "event": {
+     "lines": [
+      "Cherir: You can see me? Then please... take this letter to Moire, at Academie Etoile.",
+      "Cherir: I never managed to give her the ring. Tarragon has it now. Tell her... it was always hers.",
+      "(You take the Important Letter. When you look up, he's gone.)"
+     ],
+     "flag": "zmd_letter"
+    }
+   }
+  ],
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "zmd_letter",
+     "not:zmd_letter_out"
+    ],
+    "flag": "zmd_letter_out",
+    "cast": [],
+    "call": [
+     "(The distortion begins to fold up around you.)"
+    ],
+    "event": {
+     "world": "kalos_mega_dimension",
+     "arena_out": {
+      "to": "LUMIOSE_CITY",
+      "at": [
+       52,
+       73
+      ]
+     }
+    }
+   }
+  ]
  },
  "HYPERSPACE_LUMIOSE_SOUTH_WEST": {
   "art": [
@@ -2531834,7 +2534213,7 @@
    "cc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc.....................lcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc......................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccc...................N.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccc......................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2531885,7 +2534264,7 @@
    "cccccccccccccccccccccccccccc...........................ccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccc..........................ccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccc..........................cccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc..........................ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.......................N..ccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc............................ccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc............................cccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc.............................c..lcccccccccccccccccc",
@@ -2532056,7 +2534435,165 @@
    "v": "HYPERSPACE_LUMIOSE"
   },
   "buildings": {},
-  "people": []
+  "people": [
+   {
+    "text": "Rogue Mega Crabominable",
+    "action": "EVENT",
+    "color": "RED",
+    "_look": "mon:740",
+    "condition": [
+     "za_mm42",
+     "zmd_hm3",
+     "not:zmd_crabs"
+    ],
+    "event": {
+     "lines": [
+      "(Someone runs up, shouting: two Rogue Mega Pokemon are fighting each other! A pair of Crabominable, pink and enormous...)"
+     ],
+     "flag": "zmd_crabs",
+     "battle": {
+      "name": "Rogue Mega Crabominable",
+      "class": "POKEMON",
+      "sprite": "ow:740",
+      "team": [
+       740,
+       740
+      ],
+      "levels": [
+       87,
+       87
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(Both Crabominable slump, calm at last.)"
+       ]
+      },
+      "is_boss_battle": true,
+      "mega": [
+       740,
+       740
+      ],
+      "mega_all": true
+     }
+    }
+   },
+   {
+    "text": "Rogue Mega Staraptor",
+    "action": "EVENT",
+    "color": "RED",
+    "_look": "mon:398",
+    "condition": [
+     "za_mm42",
+     "zmd_hm3",
+     "world:kalos_mega_dimension:survey:10000",
+     "not:zmd_staraptor"
+    ],
+    "event": {
+     "lines": [
+      "(High on the scaffolding of Hyperspace: a Staraptor, pink and screeching - Rogue Mega Staraptor! Korrina's with you.)"
+     ],
+     "flag": "zmd_staraptor",
+     "battle": {
+      "name": "Rogue Mega Staraptor",
+      "class": "POKEMON",
+      "sprite": "ow:398",
+      "team": [
+       398
+      ],
+      "levels": [
+       88
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(Staraptor drops to the girders, calm.)"
+       ]
+      },
+      "is_boss_battle": true,
+      "mega": 398
+     }
+    }
+   }
+  ],
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "zmd_staraptor",
+     "not:zmd_hm3_done"
+    ],
+    "flag": "zmd_hm3_done",
+    "cast": [],
+    "call": [
+     "(Caught! A Staraptite glints on the girder. Korrina cracks the Bonus Ball: more Hyperspace berries.)"
+    ],
+    "event": {
+     "world": "kalos_mega_dimension",
+     "arena_out": {
+      "to": "LUMIOSE_SOUTH_WEST",
+      "at": [
+       54,
+       99
+      ]
+     },
+     "gift_item": {
+      "PINAP_BERRY": 1,
+      "WATMEL_BERRY": 1,
+      "BELUE_BERRY": 1,
+      "NANAB_BERRY": 1,
+      "DURIN_BERRY": 1,
+      "STARAPTITE": 1
+     },
+     "gift_pokemon": 398,
+     "gift_level": 88
+    }
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "zmd_crabs",
+     "not:zmd_crabs_done"
+    ],
+    "flag": "zmd_crabs_done",
+    "cast": [],
+    "call": [
+     "(They lumber off together, friends again. One leaves a Crabominite behind.)"
+    ],
+    "event": {
+     "world": "kalos_mega_dimension",
+     "arena_out": {
+      "to": "LUMIOSE_SOUTH_WEST",
+      "at": [
+       22,
+       44
+      ]
+     },
+     "gift_item": {
+      "CRABOMINITE": 1,
+      "money": 5300
+     }
+    }
+   }
+  ]
  },
  "HYPERSPACE_LUMIOSE_NORTH": {
   "art": [
@@ -2532093,7 +2534630,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............................................................ccccc.........................................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............................................................................................................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................................................................................................................>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................................................................................................................>",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................................................N...........................................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......................................................................................................................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................................................................................................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccc............................................................cccccccccc....ccccccccccccc..................................>",
@@ -2532318,7 +2534855,110 @@
    "v": "HYPERSPACE_LUMIOSE"
   },
   "buildings": {},
-  "people": []
+  "people": [
+   {
+    "text": "Groudon",
+    "action": "EVENT",
+    "color": "RED",
+    "_look": "mon:383",
+    "condition": [
+     "za_mm42",
+     "zmd_salt",
+     "not:zmd_groudon_b"
+    ],
+    "event": {
+     "lines": [
+      "(Through the Ruby Distortion: Hyperspace's land of fire, and below the cliff - Groudon. Korrina and your partner are with you.)"
+     ],
+     "flag": "zmd_groudon_b",
+     "battle": {
+      "name": "Groudon",
+      "class": "POKEMON",
+      "sprite": "ow:383",
+      "team": [
+       383
+      ],
+      "levels": [
+       100
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(Groudon sinks to the cooling ground, calm.)"
+       ]
+      },
+      "is_boss_battle": true,
+      "battle_options": {
+       "hp_forms": [
+        {
+         "form": {
+          "form": "primal",
+          "name": "PRIMAL GROUDON",
+          "item": "RED_ORB",
+          "types": [
+           "GROUND",
+           "FIRE"
+          ],
+          "stats": {
+           "HP": 100,
+           "ATTACK": 180,
+           "DEFENSE": 160,
+           "SPECIAL-ATTACK": 150,
+           "SPECIAL-DEFENSE": 90,
+           "SPEED": 90
+          },
+          "sprite": "383_primal.png"
+         },
+         "below": 0.5,
+         "hp": "full",
+         "lines": [
+          "Groudon's power runs wild - Primal Reversion!"
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "zmd_groudon_b",
+     "not:zmd_groudon"
+    ],
+    "flag": "zmd_groudon",
+    "cast": [],
+    "call": [
+     "(Groudon is caught! It leaves the Red Orb glowing in the rock.)"
+    ],
+    "event": {
+     "world": "kalos_mega_dimension",
+     "arena_out": {
+      "to": "LUMIOSE_NORTH",
+      "at": [
+       142,
+       36
+      ]
+     },
+     "gift_item": {
+      "RED_ORB": 1
+     },
+     "gift_pokemon": 383,
+     "gift_level": 100
+    }
+   }
+  ]
  },
  "HYPERSPACE_LUMIOSE_NORTH_EAST": {
   "art": [
@@ -2532344,7 +2534984,7 @@
    "cc<..................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc<....................................ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc<.....................................cccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccc.....................................ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccc.................................N...ccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccc...................................cccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccc.................................ccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccc...............................ccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2532367,7 +2535007,7 @@
    "ccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccc.....................ccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccc....................ccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccc...................N.cccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccc....................cccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccc....................ccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccccccc",
@@ -2532375,7 +2535015,7 @@
    "cccccccccccccccccccccccccccccccccccccc.....................ccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccc....................cccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccc.....................ccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc..N..................ccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccc.....................ccccccccccccccccccccccccccccc",
@@ -2532626,7 +2535266,241 @@
    "v": "HYPERSPACE_LUMIOSE"
   },
   "buildings": {},
-  "people": []
+  "people": [
+   {
+    "text": "Rogue Mega Meowstic",
+    "action": "EVENT",
+    "color": "RED",
+    "_look": "mon:678",
+    "condition": [
+     "za_mm42",
+     "zmd_unstoppable",
+     "not:zmd_meowstic"
+    ],
+    "event": {
+     "lines": [
+      "(Behind Hotel Richissime, the distortion: a Meowstic in a shimmering barrier - Rogue Mega Meowstic!)"
+     ],
+     "flag": "zmd_meowstic",
+     "battle": {
+      "name": "Rogue Mega Meowstic",
+      "class": "POKEMON",
+      "sprite": "ow:678",
+      "team": [
+       678
+      ],
+      "levels": [
+       92
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(Meowstic's barrier shatters. It sits, calm.)"
+       ]
+      },
+      "is_boss_battle": true,
+      "mega": 678
+     }
+    }
+   },
+   {
+    "text": "Rogue Mega Heatran",
+    "action": "EVENT",
+    "color": "RED",
+    "_look": "mon:485",
+    "condition": [
+     "za_mm42",
+     "zmd_hm9",
+     "world:kalos_mega_dimension:survey:28000",
+     "not:zmd_heatran"
+    ],
+    "event": {
+     "lines": [
+      "(Magma bubbles through Hyperspace: Heatran, glowing pink - Rogue Mega Heatran!)"
+     ],
+     "flag": "zmd_heatran",
+     "battle": {
+      "name": "Rogue Mega Heatran",
+      "class": "POKEMON",
+      "sprite": "ow:485",
+      "team": [
+       485
+      ],
+      "levels": [
+       96
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(Heatran's glow cools to a dull red. It's calm.)"
+       ]
+      },
+      "is_boss_battle": true,
+      "mega": 485
+     }
+    }
+   },
+   {
+    "text": "Mankey",
+    "action": "EVENT",
+    "color": "RED",
+    "_look": "mon:56",
+    "condition": [
+     "za_mm42",
+     "zmd_shop",
+     "not:zmd_mankey"
+    ],
+    "event": {
+     "lines": [
+      "(Lumiose, twisted and glowing. Lida's beside you - and a troop of Mankey, furious, blocks the way!)"
+     ],
+     "flag": "zmd_mankey",
+     "battle": {
+      "name": "Angry Mankey",
+      "class": "POKEMON",
+      "sprite": "ow:56",
+      "team": [
+       56,
+       56,
+       57
+      ],
+      "levels": [
+       86,
+       86,
+       86
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(The Mankey scatter, still grumbling.)"
+       ]
+      },
+      "is_boss_battle": true
+     }
+    }
+   }
+  ],
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "zmd_mankey",
+     "not:zmd_hm0"
+    ],
+    "flag": "zmd_hm0",
+    "cast": [],
+    "call": [
+     "Ansha: (Up ahead, Ansha turns, her face falling.) It's not here... the one I'm looking for.",
+     "Ansha: This place is called Hyperspace. Hoopa can only open the way after a donut.",
+     "(Lida picks up a glowing berry from the ground: a star berry. Hyperspace grows them!)"
+    ],
+    "event": {
+     "world": "kalos_mega_dimension",
+     "arena_out": {
+      "to": "LUMIOSE_NORTH_EAST",
+      "at": [
+       42,
+       56
+      ]
+     },
+     "gift_item": {
+      "PINAP_BERRY": 1,
+      "WATMEL_BERRY": 1
+     }
+    }
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "zmd_meowstic",
+     "not:zmd_hm8_done"
+    ],
+    "flag": "zmd_hm8_done",
+    "cast": [],
+    "call": [
+     "(Caught! A Meowsticite, and the Bonus Ball's berries.)"
+    ],
+    "event": {
+     "world": "kalos_mega_dimension",
+     "arena_out": {
+      "to": "LUMIOSE_NORTH_EAST",
+      "at": [
+       37,
+       21
+      ]
+     },
+     "gift_item": {
+      "PINAP_BERRY": 1,
+      "WATMEL_BERRY": 1,
+      "BELUE_BERRY": 1,
+      "NANAB_BERRY": 1,
+      "DURIN_BERRY": 1,
+      "MEOWSTICITE": 1
+     },
+     "gift_pokemon": 678,
+     "gift_level": 92
+    }
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "zmd_heatran",
+     "not:zmd_hm9_done"
+    ],
+    "flag": "zmd_hm9_done",
+    "cast": [],
+    "call": [
+     "(Caught! A Heatranite, and the Bonus Ball's berries. That night, Team MZ eats dinner together.)"
+    ],
+    "event": {
+     "world": "kalos_mega_dimension",
+     "arena_out": {
+      "to": "LUMIOSE_NORTH_EAST",
+      "at": [
+       54,
+       44
+      ]
+     },
+     "gift_item": {
+      "PINAP_BERRY": 1,
+      "WATMEL_BERRY": 1,
+      "BELUE_BERRY": 1,
+      "NANAB_BERRY": 1,
+      "DURIN_BERRY": 1,
+      "HEATRANITE": 1
+     },
+     "gift_pokemon": 485,
+     "gift_level": 96
+    }
+   }
+  ]
  },
  "HYPERSPACE_LUMIOSE_PLAZAS": {
   "art": [
@@ -2532653,7 +2535527,7 @@
    "ccccccccccccccccccccccccccccccc..................ccccccccccccccc...............................ccccccccccccccccc.....ccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccc.........................cccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc...................cccccccccccccc...............................ccccccccccccccccc.....ccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccc...........................ccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc...................ccccccccccccc...............................ccccccccccccccccc....cccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccc.............c..............ccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccc....................cccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccc....cccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccc..............c.cccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc....................cccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccc...Ncccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccc..............c.cccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc....................ccccccccccccccccccccccccccccccccccccccc...ccccccccccccccc.....ccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccc..............ccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccccccccccc...ccccccccccccccc......cccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccc...............ccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccc.....................ccccccccccccccccccccccccccccccccccccc...ccccccccccccccc......cccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccc................ccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2532729,7 +2535603,7 @@
    "...........................................................c....cccccccccccccc..........................ccccc.c.....c.ccccc..........................cccccccccccc....c....................cccccccccccccccc..............ccccccccccccccccccccccc",
    "................................................................ccccccccccccccc.q........................cccc.........ccccc...c.....................cccccccccccccc...c.....................ccccccccccccc..............ccccccccccccccccccccccccc",
    "c...............................................................cccccccccccccccc..........................ccccccccccccccc...........................ccccccccccccc..........................cccccccccc...............ccccccccccccccccccccccccccc",
-   "ccc..................................................................ccccccccccc.........................ccccccccccccccccc.........................cccccccccccccc...........................ccccccc.................ccccccccccccccccccccccccccc",
+   "ccc........................................................N.........ccccccccccc.........................ccccccccccccccccc.........................cccccccccccccc...........................ccccccc.................ccccccccccccccccccccccccccc",
    "ccccc...................................................................ccccccccc.......................cccccccccccccccccccc......................ccccccccccccccc.........................................cccccc....ccccccccccccccccccccccccccc",
    "ccccccc...................................................................cccccccc....................ccccccccccccccccccccccc.........c...........ccccccccccccccc......................................cccccccccc....cccccccccccccccccccccccccc",
    "cccccccc....................................................................cccccc..................ccccccccccccccccccccccccccc..................cccccccccccccccc......................................cccccccccc.....ccccccccccccccccccccccccc",
@@ -2532938,7 +2535812,187 @@
    "^": "HYPERSPACE_LUMIOSE"
   },
   "buildings": {},
-  "people": []
+  "people": [
+   {
+    "text": "Rogue Mega Tatsugiri",
+    "action": "EVENT",
+    "color": "RED",
+    "_look": "mon:978",
+    "condition": [
+     "za_mm42",
+     "zmd_hm6",
+     "world:kalos_mega_dimension:survey:15000",
+     "not:zmd_tatsugiri"
+    ],
+    "event": {
+     "lines": [
+      "(In the middle of a twisted Sushi High Roller: a Tatsugiri, glowing pink - Rogue Mega Tatsugiri!)"
+     ],
+     "flag": "zmd_tatsugiri",
+     "battle": {
+      "name": "Rogue Mega Tatsugiri",
+      "class": "POKEMON",
+      "sprite": "ow:978",
+      "team": [
+       978
+      ],
+      "levels": [
+       91
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(Tatsugiri flops onto the counter, calm.)"
+       ]
+      },
+      "is_boss_battle": true,
+      "mega": 978
+     }
+    }
+   },
+   {
+    "text": "Rayquaza",
+    "action": "EVENT",
+    "color": "RED",
+    "_look": "mon:384",
+    "condition": [
+     "za_mm42",
+     "zmd_oil",
+     "not:zmd_rayquaza_b"
+    ],
+    "event": {
+     "lines": [
+      "(The Emerald Distortion above Hotel Z: Hyperspace's Sky Pillar. Korrina and your partner climb beside you - and Rayquaza descends.)"
+     ],
+     "flag": "zmd_rayquaza_b",
+     "battle": {
+      "name": "Rayquaza",
+      "class": "POKEMON",
+      "sprite": "ow:384",
+      "team": [
+       384
+      ],
+      "levels": [
+       100
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(Rayquaza coils in the sky, calm, and looks at Ansha.)"
+       ]
+      },
+      "is_boss_battle": true,
+      "battle_options": {
+       "hp_forms": [
+        {
+         "form": {
+          "form": "mega",
+          "name": "MEGA RAYQUAZA",
+          "item": null,
+          "types": [
+           "DRAGON",
+           "FLYING"
+          ],
+          "stats": {
+           "HP": 105,
+           "ATTACK": 180,
+           "DEFENSE": 100,
+           "SPECIAL-ATTACK": 180,
+           "SPECIAL-DEFENSE": 100,
+           "SPEED": 115
+          },
+          "sprite": "384_mega.png"
+         },
+         "below": 0.5,
+         "hp": "full",
+         "lines": [
+          "Rayquaza's power overflows - it Mega Evolved on its own!"
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "zmd_tatsugiri",
+     "not:zmd_hm6_done"
+    ],
+    "flag": "zmd_hm6_done",
+    "cast": [],
+    "call": [
+     "(Caught! A Tatsugirinite, and the Bonus Ball's berries.)"
+    ],
+    "event": {
+     "world": "kalos_mega_dimension",
+     "arena_out": {
+      "to": "LUMIOSE_PLAZAS",
+      "at": [
+       115,
+       26
+      ]
+     },
+     "gift_item": {
+      "PINAP_BERRY": 1,
+      "WATMEL_BERRY": 1,
+      "BELUE_BERRY": 1,
+      "NANAB_BERRY": 1,
+      "DURIN_BERRY": 1,
+      "TATSUGIRINITE": 1
+     },
+     "gift_pokemon": 978,
+     "gift_level": 91
+    }
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "zmd_rayquaza_b",
+     "not:zmd_rayquaza"
+    ],
+    "flag": "zmd_rayquaza",
+    "cast": [],
+    "call": [
+     "(Rayquaza is caught! Ansha can't stop crying. Hoopa spins in circles.)",
+     "Ansha: The greatest gift. Thank you - all of you."
+    ],
+    "event": {
+     "world": "kalos_mega_dimension",
+     "arena_out": {
+      "to": "LUMIOSE_PLAZAS",
+      "at": [
+       59,
+       98
+      ]
+     },
+     "gift_item": {},
+     "gift_pokemon": 384,
+     "gift_level": 100
+    }
+   }
+  ]
  },
  "HYPERSPACE_LUMIOSE_PLAZAS_SOUTH": {
   "art": [
@@ -2532990,7 +2536044,7 @@
    "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccc..c...............ccccccccccccccccccccccccccccccc.ccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccc..................cccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccc....ccc.......ccc...cccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccc....ccc.......ccc...cccccccccccccccccccccccccccccccccccc.N....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccc....cccc......cccc..cccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccc...ccccc.....ccccc..ccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccc....cccc......ccc...cccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2533154,7 +2536208,109 @@
    "v": "HYPERSPACE_LUMIOSE"
   },
   "buildings": {},
-  "people": []
+  "people": [
+   {
+    "text": "Kyogre",
+    "action": "EVENT",
+    "color": "RED",
+    "_look": "mon:382",
+    "condition": [
+     "za_mm42",
+     "zmd_salt",
+     "not:zmd_kyogre_b"
+    ],
+    "event": {
+     "lines": [
+      "(Through the Sapphire Distortion: Hyperspace's Primordial Sea, and below the cliff - Kyogre.)"
+     ],
+     "flag": "zmd_kyogre_b",
+     "battle": {
+      "name": "Kyogre",
+      "class": "POKEMON",
+      "sprite": "ow:382",
+      "team": [
+       382
+      ],
+      "levels": [
+       100
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(Kyogre floats on the calm water.)"
+       ]
+      },
+      "is_boss_battle": true,
+      "battle_options": {
+       "hp_forms": [
+        {
+         "form": {
+          "form": "primal",
+          "name": "PRIMAL KYOGRE",
+          "item": "BLUE_ORB",
+          "types": [
+           "WATER"
+          ],
+          "stats": {
+           "HP": 100,
+           "ATTACK": 150,
+           "DEFENSE": 90,
+           "SPECIAL-ATTACK": 180,
+           "SPECIAL-DEFENSE": 160,
+           "SPEED": 90
+          },
+          "sprite": "382_primal.png"
+         },
+         "below": 0.5,
+         "hp": "full",
+         "lines": [
+          "Kyogre's power runs wild - Primal Reversion!"
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "zmd_kyogre_b",
+     "not:zmd_kyogre"
+    ],
+    "flag": "zmd_kyogre",
+    "cast": [],
+    "call": [
+     "(Kyogre is caught! The Blue Orb bobs up out of the water.)"
+    ],
+    "event": {
+     "world": "kalos_mega_dimension",
+     "arena_out": {
+      "to": "LUMIOSE_PLAZAS_SOUTH",
+      "at": [
+       166,
+       51
+      ]
+     },
+     "gift_item": {
+      "BLUE_ORB": 1
+     },
+     "gift_pokemon": 382,
+     "gift_level": 100
+    }
+   }
+  ]
  },
  "HYPERSPACE_LUMIOSE_CENTRICO": {
   "art": [
@@ -2533235,11 +2536391,11 @@
    "cccccccccccccccc....kk.......................cccccccccccccccccccccccccccc........c........kk..........cccccccccccccccccc",
    "ccccccccccccccccc..............................ccccccccccccccccccccccccc..............................cccccccccccccccccc",
    "ccccccccccccccccc...............................cccccccccccccccccccccc...............................ccccccccccccccccccc",
-   "cccccccccccccccccc................................ccccccccccccccccccc.....................c..........ccccccccccccccccccc",
+   "cccccccccccccccccc.............................N..ccccccccccccccccccc.....................c..........ccccccccccccccccccc",
    "cccccccccccccccccc..........c.................cccccccccccccccccccccccccc.................ccccc......cccccccccccccccccccc",
    "ccccccccccccccccccc.......cccc................cccc....c..............cccc...c............cccccccc...cccccccccccccccccccc",
    "ccccccccccccccccccc.....ccccccc............c..cccc....c..............ccc...c............cccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccc...cccccccc.............c..c......c...............c................ccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc...cccccccc.............c..c......c........N......c................ccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccc.ccccccccccc............l.c.......c.................cc............cccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc...............c.....c..............c...............ccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc...........l.......c..c...........cc...k..............cccccccccccccccccccccccccccccccccc",
@@ -2533472,7 +2536628,193 @@
    "v": "HYPERSPACE_LUMIOSE"
   },
   "buildings": {},
-  "people": []
+  "people": [
+   {
+    "text": "Darkrai",
+    "action": "EVENT",
+    "color": "RED",
+    "_look": "mon:491",
+    "condition": [
+     "za_mm42",
+     "zmd_epice",
+     "not:zmd_darkrai_b"
+    ],
+    "event": {
+     "lines": [
+      "(Hoopa eats the Bad Dreams Cruller - and the huge distortion over Prism Tower opens. Hyperspace Newmoon Nightmare.)",
+      "(In the dark at its heart: Darkrai. It has been dreaming all of Hyperspace.)"
+     ],
+     "flag": "zmd_darkrai_b",
+     "battle": {
+      "name": "Darkrai",
+      "class": "POKEMON",
+      "sprite": "ow:491",
+      "team": [
+       491
+      ],
+      "levels": [
+       100
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(Darkrai's nightmare lifts. It floats, quiet, for the first time.)"
+       ]
+      },
+      "is_boss_battle": true,
+      "battle_options": {
+       "hp_forms": [
+        {
+         "form": {
+          "form": "mega",
+          "name": "MEGA DARKRAI",
+          "item": "DARKRANITE",
+          "types": [
+           "DARK"
+          ],
+          "stats": {
+           "HP": 70,
+           "ATTACK": 120,
+           "DEFENSE": 130,
+           "SPECIAL-ATTACK": 165,
+           "SPECIAL-DEFENSE": 130,
+           "SPEED": 85
+          },
+          "sprite": "491_mega.png",
+          "source": "Legends: Z-A Mega Dimension",
+          "ability": "BADDREAMS"
+         },
+         "below": 0.5,
+         "hp": "full",
+         "lines": [
+          "Darkrai's power overflows - it Mega Evolved on its own!"
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "text": "Rogue Mega Absol Z",
+    "action": "EVENT",
+    "color": "RED",
+    "_look": "mon:359",
+    "condition": [
+     "za_mm42",
+     "zmd_korrina",
+     "not:zmd_absol"
+    ],
+    "event": {
+     "lines": [
+      "(Korrina skates in beside you. Ahead: an Absol, wreathed in pink light - Rogue Mega Absol Z!)"
+     ],
+     "flag": "zmd_absol",
+     "battle": {
+      "name": "Rogue Mega Absol Z",
+      "class": "POKEMON",
+      "sprite": "ow:359",
+      "team": [
+       359
+      ],
+      "levels": [
+       86
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(The pink light flickers out. The Absol sways, calm.)"
+       ]
+      },
+      "is_boss_battle": true,
+      "mega_form": {
+       "359": "mega_z"
+      },
+      "mega": 359
+     }
+    }
+   }
+  ],
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "zmd_absol",
+     "not:zmd_hm1_done"
+    ],
+    "flag": "zmd_hm1_done",
+    "cast": [],
+    "call": [
+     "(You throw a Poke Ball - it's caught! An Absolite Z lies where it stood.)",
+     "Korrina: Nice! And look - a Bonus Ball. (It bursts: Hyperspace berries!)"
+    ],
+    "event": {
+     "world": "kalos_mega_dimension",
+     "arena_out": {
+      "to": "LUMIOSE_CENTRICO",
+      "at": [
+       63,
+       80
+      ]
+     },
+     "gift_item": {
+      "PINAP_BERRY": 1,
+      "WATMEL_BERRY": 1,
+      "BELUE_BERRY": 1,
+      "NANAB_BERRY": 1,
+      "DURIN_BERRY": 1,
+      "ABSOLITE_Z": 1
+     },
+     "gift_pokemon": 359,
+     "gift_level": 86
+    }
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "zmd_darkrai_b",
+     "not:zmd_darkrai"
+    ],
+    "flag": "zmd_darkrai",
+    "cast": [],
+    "call": [
+     "(You throw a Poke Ball - Darkrai is caught! A Darkranite lies where it hung. Hyperspace stops growing.)"
+    ],
+    "event": {
+     "world": "kalos_mega_dimension",
+     "arena_out": {
+      "to": "LUMIOSE_CENTRICO",
+      "at": [
+       49,
+       78
+      ]
+     },
+     "gift_item": {
+      "DARKRANITE": 1
+     },
+     "gift_pokemon": 491,
+     "gift_level": 100
+    }
+   }
+  ]
  },
  "MAHALO_TRAIL": {
   "art": [
@@ -2689596,7 +2692938,7 @@
      "ccccccccccccccccccc",
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
-     "ccc....ccccc.N..ccc",
+     "ccc...Nccccc.N..ccc",
      "ccc.N.......N...ccc",
      "ccc...N......Nc.ccc",
      "ccc............cccc",
@@ -2689629,6 +2692971,14 @@
       "text": "Nurse",
       "action": "HEAL",
       "_look": "sheet:b2_c51.png"
+     },
+     {
+      "text": "Rotomi",
+      "action": "EVENT",
+      "_look": "mon:479",
+      "event": {
+       "world": "galar_jobs"
+      }
      },
      {
       "text": "Shop",
@@ -2702621,7 +2705971,7 @@
      "ccccccccccccccccccc",
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
-     "ccc....ccccc.N..ccc",
+     "ccc...Nccccc.N..ccc",
      "ccc.N.......N.N.ccc",
      "ccc...........c.ccc",
      "ccc........N..Ncccc",
@@ -2702654,6 +2706004,14 @@
       "text": "Nurse",
       "action": "HEAL",
       "_look": "sheet:b2_c51.png"
+     },
+     {
+      "text": "Rotomi",
+      "action": "EVENT",
+      "_look": "mon:479",
+      "event": {
+       "world": "galar_jobs"
+      }
      },
      {
       "text": "Shop",
@@ -2702901,7 +2706259,7 @@
      "ccccccccccccccccccc",
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
-     "ccc....ccccc.N..ccc",
+     "ccc...Nccccc.N..ccc",
      "ccc.N.......N.N.ccc",
      "ccc...........c.ccc",
      "ccc............cccc",
@@ -2702934,6 +2706292,14 @@
       "text": "Nurse",
       "action": "HEAL",
       "_look": "sheet:b2_c51.png"
+     },
+     {
+      "text": "Rotomi",
+      "action": "EVENT",
+      "_look": "mon:479",
+      "event": {
+       "world": "galar_jobs"
+      }
      },
      {
       "text": "Shop",
@@ -2704487,14 +2707853,13 @@
     "signs": [],
     "people": [
      {
-      "text": "Waiter",
+      "text": "Cafe Master",
       "action": "EVENT",
+      "_look": "sheet:gl_cafemaster.png",
       "event": {
-       "lines": [
-        "Waiter: Welcome to the restaurant. The Chairman himself dines here sometimes, you know."
-       ]
-      },
-      "_look": "sheet:b2_c42.png"
+       "world": "galar_sweets",
+       "cafe": "motostoke"
+      }
      },
      {
       "text": "Gentleman",
@@ -2712894,7 +2716259,7 @@
      "ccccccccccccccccccc",
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
-     "ccc....ccccc.N..ccc",
+     "ccc...Nccccc.N..ccc",
      "ccc.N.......N...ccc",
      "ccc...........c.ccc",
      "ccc............cccc",
@@ -2712927,6 +2716292,14 @@
       "text": "Nurse",
       "action": "HEAL",
       "_look": "sheet:b2_c51.png"
+     },
+     {
+      "text": "Rotomi",
+      "action": "EVENT",
+      "_look": "mon:479",
+      "event": {
+       "world": "galar_jobs"
+      }
      },
      {
       "text": "Shop",
@@ -2734288,7 +2737661,7 @@
      "ccccccccccccccccccc",
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
-     "ccc....ccccc.N..ccc",
+     "ccc...Nccccc.N..ccc",
      "ccc.N.......N...ccc",
      "ccc...........c.ccc",
      "ccc............cccc",
@@ -2734321,6 +2737694,14 @@
       "text": "Nurse",
       "action": "HEAL",
       "_look": "sheet:b2_c51.png"
+     },
+     {
+      "text": "Rotomi",
+      "action": "EVENT",
+      "_look": "mon:479",
+      "event": {
+       "world": "galar_jobs"
+      }
      },
      {
       "text": "Shop",
@@ -2740097,7 +2743478,7 @@
    ".......cccccccc..cccccND.cccccc...D.Ncccccccc...NN........Nccccccccccccccccccccccccccccccccccccccccccccccccccc..c..NN.............................cc",
    ".........N..............................................N..ccccccccccccccccccccccccccccccccccccccccccccccccccc..cNNN....N.....N...................cc",
    ".......w........NN........................................Nccccccccccccccccccccccccc..cccccccccccccccccccccccc..c......NN...................y.....cc",
-   ".......cccccccc.....................ccccccccc...............cccccccccccccccccccccccc.DKccccccccccccccccccccccc..c.....N............N..............cc",
+   ".......cccccccc.....................ccccccccc...............cccccccccccccccccccccccc.DKccccccccccccccccccccccc..cN....N............N..............cc",
    "ccccccccccccccc...ccc......N..ccccccccccccccccccccccc.......cccccccccccccccccccccccc..cccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccc",
    "cccccccccccccc...ccccc.N...N.cccccccccccccccccccccccc.......cccccccccccccccccccccccc..cccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccc",
    "cccccccccccccc..cccccc........cccccccccccccccccccccccc......cccccccccccccccccccccccc..ccccccccccccccccccccccccN.....cccccccccccccccccccccccccccccccc",
@@ -2740546,6 +2743927,22 @@
     },
     "_look": "sheet:b2_c25.png",
     "no_tag": true
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not gl_hl_sweet",
+    "event": {
+     "lines": [
+      "You found a Strawberry Sweet!"
+     ],
+     "gift_item": {
+      "STRAWBERRY_SWEET": 1
+     },
+     "flag": "gl_hl_sweet"
+    }
    },
    {
     "text": "Townsperson",
@@ -2742232,7 +2745629,7 @@
      "ccccccccccccccccccc",
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
-     "ccc....ccccc.N..ccc",
+     "ccc...Nccccc.N..ccc",
      "ccc.N.......N.N.ccc",
      "ccc...........c.ccc",
      "ccc..N.........cccc",
@@ -2742265,6 +2745662,14 @@
       "text": "Nurse",
       "action": "HEAL",
       "_look": "sheet:b2_c51.png"
+     },
+     {
+      "text": "Rotomi",
+      "action": "EVENT",
+      "_look": "mon:479",
+      "event": {
+       "world": "galar_jobs"
+      }
      },
      {
       "text": "Shop",
@@ -2742448,7 +2745853,7 @@
      "ccccccccccccccccccc",
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
-     "ccc....ccccc.N..ccc",
+     "ccc...Nccccc.N..ccc",
      "ccc.N.......N.N.ccc",
      "ccc...........c.ccc",
      "ccc...........Ncccc",
@@ -2742481,6 +2745886,14 @@
       "text": "Nurse",
       "action": "HEAL",
       "_look": "sheet:b2_c51.png"
+     },
+     {
+      "text": "Rotomi",
+      "action": "EVENT",
+      "_look": "mon:479",
+      "event": {
+       "world": "galar_jobs"
+      }
      },
      {
       "text": "Shop",
@@ -2743159,7 +2746572,7 @@
      "ccccccccccccccccccc",
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
-     "ccc....ccccc.N..ccc",
+     "ccc...Nccccc.N..ccc",
      "ccc.N.......N.N.ccc",
      "ccc...........cNccc",
      "ccc............cccc",
@@ -2743192,6 +2746605,14 @@
       "text": "Nurse",
       "action": "HEAL",
       "_look": "sheet:b2_c51.png"
+     },
+     {
+      "text": "Rotomi",
+      "action": "EVENT",
+      "_look": "mon:479",
+      "event": {
+       "world": "galar_jobs"
+      }
      },
      {
       "text": "Shop",
@@ -2743772,16 +2747193,20 @@
     "signs": [],
     "people": [
      {
-      "text": "Shop",
-      "action": "SHOP",
-      "_look": "sheet:b2_c75.png"
+      "text": "Cafe Master",
+      "action": "EVENT",
+      "_look": "sheet:gl_cafemaster.png",
+      "event": {
+       "world": "galar_sweets",
+       "cafe": "hammerlocke"
+      }
      },
      {
       "text": "Student",
       "action": "EVENT",
       "event": {
        "lines": [
-        "This shop's got everything. I spent all my pocket money!"
+        "I beat the Cafe Master and got a Love Sweet! My Milcery's going to love it!"
        ]
       },
       "_look": "sheet:b2_c12.png",
@@ -2750416,7 +2753841,7 @@
      "ccccccccccccccccccc",
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
-     "ccc....ccccc.N..ccc",
+     "ccc...Nccccc.N..ccc",
      "ccc.N.......N...ccc",
      "ccc...........c.ccc",
      "ccc............cccc",
@@ -2750449,6 +2753874,14 @@
       "text": "Nurse",
       "action": "HEAL",
       "_look": "sheet:b2_c51.png"
+     },
+     {
+      "text": "Rotomi",
+      "action": "EVENT",
+      "_look": "mon:479",
+      "event": {
+       "world": "galar_jobs"
+      }
      },
      {
       "text": "Shop",
@@ -2754465,7 +2757898,7 @@
      "ccccccccccccccccccc",
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
-     "ccc....ccccc.N..ccc",
+     "ccc...Nccccc.N..ccc",
      "ccc.N.......N...ccc",
      "ccc...........c.ccc",
      "ccc............cccc",
@@ -2754498,6 +2757931,14 @@
       "text": "Nurse",
       "action": "HEAL",
       "_look": "sheet:b2_c51.png"
+     },
+     {
+      "text": "Rotomi",
+      "action": "EVENT",
+      "_look": "mon:479",
+      "event": {
+       "world": "galar_jobs"
+      }
      },
      {
       "text": "Shop",
@@ -2761843,7 +2765284,7 @@
      "ccccccccccccccccccc",
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
-     "ccc....ccccc.N..ccc",
+     "ccc...Nccccc.N..ccc",
      "ccc.N.......N...ccc",
      "ccc...........c.ccc",
      "ccc..N.........cccc",
@@ -2761876,6 +2765317,14 @@
       "text": "Nurse",
       "action": "HEAL",
       "_look": "sheet:b2_c51.png"
+     },
+     {
+      "text": "Rotomi",
+      "action": "EVENT",
+      "_look": "mon:479",
+      "event": {
+       "world": "galar_jobs"
+      }
      },
      {
       "text": "Shop",
@@ -2769660,7 +2773109,7 @@
      "ccccccccccccccccccc",
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
-     "ccc....ccccc.N..ccc",
+     "ccc...Nccccc.N..ccc",
      "ccc.N.......N...ccc",
      "ccc...........c.ccc",
      "ccc............cccc",
@@ -2769693,6 +2773142,14 @@
       "text": "Nurse",
       "action": "HEAL",
       "_look": "sheet:b2_c51.png"
+     },
+     {
+      "text": "Rotomi",
+      "action": "EVENT",
+      "_look": "mon:479",
+      "event": {
+       "world": "galar_jobs"
+      }
      },
      {
       "text": "Shop",
@@ -2774933,7 +2778390,7 @@
      "ccccccccccccccccccc",
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
-     "ccc....ccccc.N..ccc",
+     "ccc...Nccccc.N..ccc",
      "ccc.N.......N.N.ccc",
      "ccc...........c.ccc",
      "ccc..N.........cccc",
@@ -2774966,6 +2778423,14 @@
       "text": "Nurse",
       "action": "HEAL",
       "_look": "sheet:b2_c51.png"
+     },
+     {
+      "text": "Rotomi",
+      "action": "EVENT",
+      "_look": "mon:479",
+      "event": {
+       "world": "galar_jobs"
+      }
      },
      {
       "text": "Shop",
@@ -2775170,7 +2778635,7 @@
      "ccccccccccccccccccc",
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
-     "ccc....ccccc.N..ccc",
+     "ccc...Nccccc.N..ccc",
      "ccc.N.......N.N.ccc",
      "ccc...........c.ccc",
      "ccc............cccc",
@@ -2775203,6 +2778668,14 @@
       "text": "Nurse",
       "action": "HEAL",
       "_look": "sheet:b2_c51.png"
+     },
+     {
+      "text": "Rotomi",
+      "action": "EVENT",
+      "_look": "mon:479",
+      "event": {
+       "world": "galar_jobs"
+      }
      },
      {
       "text": "Shop",
@@ -2775834,14 +2779307,13 @@
     "signs": [],
     "people": [
      {
-      "text": "Waiter",
+      "text": "Cafe Master",
       "action": "EVENT",
+      "_look": "sheet:gl_cafemaster.png",
       "event": {
-       "lines": [
-        "Waiter: The cafe's packed with fans this week. Champion Cup fever!"
-       ]
-      },
-      "_look": "sheet:b2_c42.png"
+       "world": "galar_sweets",
+       "cafe": "wyndon"
+      }
      },
      {
       "text": "Old man",
@@ -2983062,26 +2986534,6 @@
     {
      "text": "Penny",
      "action": "EVENT",
-     "_look": "sheet:pd_penny.png",
-     "event": {
-      "flag": "pd_zero_landing",
-      "lines": [
-       "Nemona: Wait up! You didn't think you were going without me, did you?",
-       "Penny: ...Arven asked me to come. Clavell said it was okay. Hi.",
-       "Arven: Then it's the four of us. The Professor's voice came over the radio just now -",
-       "Professor: The door to the Zero Lab is sealed. Four locks, one in each Research Station.",
-       "Professor: Station No. 1 is nearest - east of you. Please hurry. And... be careful."
-      ]
-     },
-     "_from_event": "paldea_zero_landing",
-     "condition": [
-      "pd_zero_gate",
-      "not:pd_zero_landing"
-     ]
-    },
-    {
-     "text": "Penny",
-     "action": "EVENT",
      "event": {
       "lines": [
        "Penny: Station No. 1 first - east of here, down the slope."
@@ -2983098,26 +2986550,6 @@
     {
      "text": "Nemona",
      "action": "EVENT",
-     "_look": "sheet:pd_nemona.png",
-     "event": {
-      "flag": "pd_zero_landing",
-      "lines": [
-       "Nemona: Wait up! You didn't think you were going without me, did you?",
-       "Penny: ...Arven asked me to come. Clavell said it was okay. Hi.",
-       "Arven: Then it's the four of us. The Professor's voice came over the radio just now -",
-       "Professor: The door to the Zero Lab is sealed. Four locks, one in each Research Station.",
-       "Professor: Station No. 1 is nearest - east of you. Please hurry. And... be careful."
-      ]
-     },
-     "_from_event": "paldea_zero_landing",
-     "condition": [
-      "pd_zero_gate",
-      "not:pd_zero_landing"
-     ]
-    },
-    {
-     "text": "Nemona",
-     "action": "EVENT",
      "event": {
       "lines": [
        "Nemona: Station No. 1 first - east of here, down the slope."
@@ -2983131,26 +2986563,6 @@
     }
    ],
    [
-    {
-     "text": "Arven",
-     "action": "EVENT",
-     "_look": "sheet:pd_arven.png",
-     "event": {
-      "flag": "pd_zero_landing",
-      "lines": [
-       "Nemona: Wait up! You didn't think you were going without me, did you?",
-       "Penny: ...Arven asked me to come. Clavell said it was okay. Hi.",
-       "Arven: Then it's the four of us. The Professor's voice came over the radio just now -",
-       "Professor: The door to the Zero Lab is sealed. Four locks, one in each Research Station.",
-       "Professor: Station No. 1 is nearest - east of you. Please hurry. And... be careful."
-      ]
-     },
-     "_from_event": "paldea_zero_landing",
-     "condition": [
-      "pd_zero_gate",
-      "not:pd_zero_landing"
-     ]
-    },
     {
      "text": "Arven",
      "action": "EVENT",
@@ -2983767,6 +2987179,63 @@
     256
    ]
   },
+  "scenes": [
+   {
+    "trigger": "enter",
+    "condition": [
+     "pd_zero_gate",
+     "not:pd_zero_landing"
+    ],
+    "flag": "pd_zero_landing",
+    "cast": [
+     {
+      "sheet": "sheet:pd_nemona.png",
+      "from": [
+       185,
+       52
+      ],
+      "to": [
+       188,
+       69
+      ],
+      "lines": [
+       "Nemona: Wait up! You didn't think you were going without me, did you?"
+      ],
+      "emote": true
+     },
+     {
+      "sheet": "sheet:pd_penny.png",
+      "from": [
+       185,
+       52
+      ],
+      "to": [
+       187,
+       68
+      ],
+      "lines": [
+       "Penny: ...Arven asked me to come. Clavell said it was okay. Hi."
+      ]
+     },
+     {
+      "sheet": "sheet:pd_arven.png",
+      "from": [
+       185,
+       52
+      ],
+      "to": [
+       191,
+       76
+      ],
+      "lines": [
+       "Arven: Then it's the four of us. The Professor's voice came over the radio just now -",
+       "Professor: The door to the Zero Lab is sealed. Four locks, one in each Research Station.",
+       "Professor: Station No. 1 is nearest - east of you. Please hurry. And... be careful."
+      ]
+     }
+    ]
+   }
+  ],
   "inside": {
    "387,205": "station1"
   },
@@ -2983946,7 +2987415,36 @@
       387,
       205
      ]
-    }
+    },
+    "scenes": [
+     {
+      "trigger": "talk",
+      "who": "Terminal",
+      "condition": [
+       "pd_zero_st1_mon",
+       "not:pd_zero_lock1"
+      ],
+      "flag": "pd_zero_lock1",
+      "cast": [
+       {
+        "sheet": "sheet:pd_nemona.png",
+        "from": [
+         14,
+         12
+        ],
+        "to": [
+         15,
+         7
+        ],
+        "lines": [
+         "Nemona: There's the terminal! Go on - press it!"
+        ],
+        "face": "u"
+       }
+      ],
+      "then": "event:paldea_zero_lock1"
+     }
+    ]
    }
   },
   "barred": [
@@ -2985390,7 +2988888,65 @@
       124,
       183
      ]
-    }
+    },
+    "scenes": [
+     {
+      "trigger": "talk",
+      "who": "Terminal",
+      "condition": [
+       "pd_zero_st2_mon",
+       "not:pd_zero_lock2",
+       "world:paldea_story:scarlet"
+      ],
+      "flag": "pd_zero_lock2",
+      "cast": [
+       {
+        "sheet": "sheet:pd_arven.png",
+        "from": [
+         14,
+         12
+        ],
+        "to": [
+         15,
+         7
+        ],
+        "lines": [
+         "Arven: The second lock... Wait. Is that a book on the desk?"
+        ],
+        "face": "u"
+       }
+      ],
+      "then": "event:paldea_zero_lock2"
+     },
+     {
+      "trigger": "talk",
+      "who": "Terminal",
+      "condition": [
+       "pd_zero_st2_mon",
+       "not:pd_zero_lock2",
+       "world:paldea_story:violet"
+      ],
+      "flag": "pd_zero_lock2",
+      "cast": [
+       {
+        "sheet": "sheet:pd_arven.png",
+        "from": [
+         14,
+         12
+        ],
+        "to": [
+         15,
+         7
+        ],
+        "lines": [
+         "Arven: The second lock... Wait. Is that a book on the desk?"
+        ],
+        "face": "u"
+       }
+      ],
+      "then": "event:paldea_zero_lock2_v"
+     }
+    ]
    },
    "station3": {
     "art": [
@@ -2985602,7 +2989158,36 @@
       290,
       282
      ]
-    }
+    },
+    "scenes": [
+     {
+      "trigger": "talk",
+      "who": "Terminal",
+      "condition": [
+       "pd_zero_st3_mon",
+       "not:pd_zero_lock3"
+      ],
+      "flag": "pd_zero_lock3",
+      "cast": [
+       {
+        "sheet": "sheet:pd_penny.png",
+        "from": [
+         14,
+         12
+        ],
+        "to": [
+         15,
+         7
+        ],
+        "lines": [
+         "Penny: Terminal's over here. ...The Professor will want to hear about this."
+        ],
+        "face": "u"
+       }
+      ],
+      "then": "event:paldea_zero_lock3"
+     }
+    ]
    }
   },
   "barred": [
@@ -2987759,7 +2991344,36 @@
       250,
       67
      ]
-    }
+    },
+    "scenes": [
+     {
+      "trigger": "talk",
+      "who": "Terminal",
+      "condition": [
+       "pd_zero_lock3",
+       "not:pd_zero_lock4"
+      ],
+      "flag": "pd_zero_lock4",
+      "cast": [
+       {
+        "sheet": "sheet:pd_nemona.png",
+        "from": [
+         14,
+         12
+        ],
+        "to": [
+         15,
+         7
+        ],
+        "lines": [
+         "Nemona: Last one! This is it - press it!"
+        ],
+        "face": "u"
+       }
+      ],
+      "then": "event:paldea_zero_lock4"
+     }
+    ]
    }
   },
   "barred": [
@@ -2987835,12 +2991449,46 @@
      "not:pd_zero_st4_seen"
     ],
     "flag": "pd_zero_st4_seen",
-    "cast": [],
     "call": [
-     "(Research Station No. 4. Its walls are scored and its windows smashed - something tore through here.)",
-     "Nemona: Whoa... what happened to this place?",
-     "Penny: Paradox Pokemon, I bet. The Professor's notes said they get rough down here.",
-     "Arven: Whatever did it is long gone. The lock's inside - let's go."
+     "(Research Station No. 4. Its walls are scored and its windows smashed - something tore through here.)"
+    ],
+    "cast": [
+     {
+      "sheet": "sheet:pd_nemona.png",
+      "from": [
+       249,
+       74
+      ],
+      "to": "player",
+      "lines": [
+       "Nemona: Whoa... what happened to this place?"
+      ],
+      "emote": true,
+      "stay": true
+     },
+     {
+      "sheet": "sheet:pd_penny.png",
+      "from": [
+       253,
+       74
+      ],
+      "to": "player",
+      "lines": [
+       "Penny: Paradox Pokemon, I bet. The Professor's notes said they get rough down here."
+      ],
+      "stay": true
+     },
+     {
+      "sheet": "sheet:pd_arven.png",
+      "from": [
+       251,
+       75
+      ],
+      "to": "player",
+      "lines": [
+       "Arven: Whatever did it is long gone. The lock's inside - let's go."
+      ]
+     }
     ]
    },
    {
@@ -2987980,6 +2991628,51 @@
       ],
       "stay": true,
       "then": "event:paldea_zero_lab_door_3_v"
+     }
+    ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "pd_ud_trip",
+     "not:pd_ud_landed"
+    ],
+    "flag": "pd_ud_landed",
+    "cast": [
+     {
+      "sheet": "sheet:g5_briar.png",
+      "from": [
+       152,
+       176
+      ],
+      "to": "player",
+      "lines": [
+       "Briar: The Great Crater... and the Zero Lab! The Professor's own lab. I can't believe I'm here!"
+      ],
+      "stay": true
+     },
+     {
+      "sheet": "sheet:g5_carmine.png",
+      "from": [
+       152,
+       176
+      ],
+      "to": "player",
+      "lines": [
+       "Carmine: Creepy down here. That's the door, right? Let's get it open."
+      ],
+      "stay": true
+     },
+     {
+      "sheet": "sheet:g5_kieran_champion.png",
+      "from": [
+       153,
+       177
+      ],
+      "to": "player",
+      "lines": [
+       "Kieran: ...Hurry up."
+      ]
      }
     ]
    }
@@ -3026399,6 +3030092,61 @@
     ]
    },
    {
+    "trigger": "talk",
+    "who": "Masked child",
+    "condition": [
+     "pd_kt_oustin",
+     "not:pd_kt_mask"
+    ],
+    "flag": "pd_kt_mask",
+    "cast": [
+     {
+      "person": "Masked child",
+      "emote": true,
+      "lines": [
+       "(A small figure in a teal mask watches the festival from the shadows...)"
+      ]
+     },
+     {
+      "person": "Masked child",
+      "path": [
+       [
+        49,
+        33
+       ]
+      ],
+      "face": "d",
+      "lines": [
+       "(It runs! It stops a little way off and looks back at you...)"
+      ]
+     },
+     {
+      "person": "Masked child",
+      "path": [
+       [
+        53,
+        29
+       ]
+      ],
+      "gone": true,
+      "lines": [
+       "(...and darts away again, out of sight. Something's left on the ground: a big teal mask, carved from wood.)"
+      ]
+     },
+     {
+      "sheet": "sheet:g5_carmine.png",
+      "from": [
+       40,
+       44
+      ],
+      "to": "player",
+      "lines": [
+       "Carmine: Whoa, what's that? A Teal Mask?! Nobody makes those... Where'd you even find it?"
+      ]
+     }
+    ]
+   },
+   {
     "trigger": "enter",
     "condition": [
      "pd_mochi_workers",
@@ -3029548,10 +3033296,47 @@
      "not:pd_kt_arrived"
     ],
     "flag": "pd_kt_arrived",
-    "cast": [],
     "call": [
-     "(The bus stop on Kitakami Road. The teacher counts heads - one classmate felt sick on the ride.)",
-     "(You're asked to go ahead to Mossui Town, up the road, and tell them the group's on its way.)"
+     "(The bus pulls up at the stop on Kitakami Road.)"
+    ],
+    "cast": [
+     {
+      "sheet": "sheet:g5_briar.png",
+      "from": [
+       219,
+       133
+      ],
+      "to": [
+       219,
+       133
+      ],
+      "lines": [
+       "Briar: Everyone off! Let me count heads..."
+      ],
+      "stay": true
+     },
+     {
+      "sheet": "sheet:g5_student_naranja_f1.png",
+      "from": [
+       218,
+       134
+      ],
+      "to": [
+       218,
+       134
+      ],
+      "lines": [
+       "Student: Ugh... all those bends... I think I need to sit down."
+      ],
+      "stay": true
+     },
+     {
+      "as": 0,
+      "lines": [
+       "Briar: Oh dear. We'll wait here till she feels better.",
+       "Briar: Could you go on ahead to Mossui Town, up the road? Tell them the group's on its way!"
+      ]
+     }
     ]
    },
    {
@@ -3068838,7 +3072623,7 @@
        "lines": [
         "Briar: Everyone here? Kieran, Carmine... and our Champion. Then let's go!",
         "Carmine: Area Zero, here we come.",
-        "(A long flight later, the four of you climb down into the Great Crater, to the Zero Lab's door.)"
+        "(A long flight later, the four of you climb down into the Great Crater...)"
        ],
        "flag": "pd_ud_trip",
        "travel": "PALDEA_AREA_ZERO_DEPTHS",
@@ -3069709,7 +3073494,126 @@
        "ask": "WHERE TO?"
       }
      }
-    }
+    },
+    "scenes": [
+     {
+      "trigger": "talk",
+      "who": "Drayton",
+      "condition": [
+       "pd_bb_dorm",
+       "not:pd_bb_cafe"
+      ],
+      "flag": "pd_bb_cafe",
+      "cast": [
+       {
+        "person": "Drayton",
+        "lines": [
+         "Drayton: Yo. Meet the BB League's Elite Four - Crispin, Amarys, Lacey, and me."
+        ]
+       },
+       {
+        "sheet": "sheet:g5_crispin.png",
+        "from": [
+         6,
+         9
+        ],
+        "to": [
+         6,
+         9
+        ],
+        "lines": [
+         "Crispin: Fire it up! A new challenger!"
+        ],
+        "stay": true
+       },
+       {
+        "sheet": "sheet:g5_amarys.png",
+        "from": [
+         6,
+         9
+        ],
+        "to": [
+         6,
+         9
+        ],
+        "lines": [
+         "Amarys: ...Hello."
+        ],
+        "stay": true
+       },
+       {
+        "sheet": "sheet:g5_lacey.png",
+        "from": [
+         6,
+         7
+        ],
+        "to": [
+         6,
+         7
+        ],
+        "lines": [
+         "Lacey: Welcome! The League Club decides by vote."
+        ],
+        "stay": true
+       },
+       {
+        "person": "Drayton",
+        "lines": [
+         "Drayton: The League Club votes on whether an exchange student can join. And the Champion gets the last word."
+        ]
+       },
+       {
+        "sheet": "sheet:g5_kieran_champion.png",
+        "from": [
+         10,
+         10
+        ],
+        "to": "player",
+        "lines": [
+         "Kieran: ..."
+        ],
+        "stay": true
+       },
+       {
+        "sheet": "sheet:g5_carmine.png",
+        "from": [
+         3,
+         12
+        ],
+        "to": [
+         3,
+         12
+        ],
+        "lines": [
+         "Carmine: Kieran?! You're the Champion?"
+        ],
+        "stay": true
+       },
+       {
+        "as": 5,
+        "lines": [
+         "Kieran: Let them join. Then I'll beat them in front of everyone."
+        ],
+        "leave": [
+         10,
+         10
+        ]
+       }
+      ],
+      "event": {
+       "lines": [
+        "Drayton: That's a yes! Go sign up at the front desk."
+       ],
+       "flag": "pd_bb_cafe",
+       "travel": "TERARIUM_CENTRAL_PLAZA",
+       "land": [
+        "entrance",
+        40,
+        32
+       ]
+      }
+     }
+    ]
    },
    "shop": {
     "art": [
@@ -3073900,18 +3077804,65 @@
   },
   "scenes": [
    {
-    "trigger": "enter",
+    "trigger": {
+     "zone": [
+      58,
+      86,
+      66,
+      94
+     ]
+    },
     "condition": [
      "pd_bb_lacey1",
      "not:pd_bb_terarium"
     ],
     "flag": "pd_bb_terarium",
-    "cast": [],
     "call": [
-     "(The escalators come down into a huge dome under the sea: the Terarium.)",
-     "(Four biomes - Savanna, Coastal, Canyon and Polar - all around the Central Plaza, each with its own Pokemon.)",
-     "(Your phone has the Blueberry Pokedex now. The Pokemon Centers out here look after themselves.)",
-     "(Your first class is in the Coastal Biome, to the northeast.)"
+     "(The escalators come down into a huge dome under the sea: the Terarium.)"
+    ],
+    "cast": [
+     {
+      "sheet": "sheet:g5_cyrano.png",
+      "from": [
+       65,
+       91
+      ],
+      "to": "player",
+      "lines": [
+       "Cyrano: Welcome, welcome! Director Cyrano. Every new student gets my tour of the Terarium - come along!"
+      ],
+      "emote": true,
+      "stay": true
+     },
+     {
+      "as": 0,
+      "path": [
+       [
+        62,
+        95
+       ]
+      ],
+      "face": "u",
+      "look": [
+       62,
+       95
+      ],
+      "lines": [
+       "Cyrano: The Central Plaza! And all around it, four biomes - Savanna, Coastal, Canyon and Polar - each with its own Pokemon.",
+       "Cyrano: I've put the Blueberry Pokedex on your phone. And the Pokemon Centers out here look after themselves!"
+      ]
+     },
+     {
+      "as": 0,
+      "look": "you",
+      "leave": [
+       65,
+       91
+      ],
+      "lines": [
+       "Cyrano: Your first class is in the Coastal Biome, to the northeast. Off you go - and have fun!"
+      ]
+     }
     ]
    }
   ]

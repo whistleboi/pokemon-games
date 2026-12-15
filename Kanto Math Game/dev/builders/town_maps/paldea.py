@@ -3003,9 +3003,18 @@ LANDING = _spot(ZU, 185, 61)
 ZU["art"][LANDING[1]][LANDING[0]] = "^"
 ZU["exits"]["^"] = "PALDEA_WEST_THREE"
 _tr = _people("AREA_ZERO_UPPER", "event_npc_common_1050_")
+# (G12 12-14: played - as you step off the lift, Arven comes down with you and Nemona and Penny run down after; the
+#  Professor's voice comes over the radio. They then stand where the file has them. The lines are story_events'.)
+from src.world import story_events as _se12   # noqa: E402
+_LS = _se12.EVENTS["paldea_zero_landing"]["lines"]
+_LTR = sorted(_tr)
+ZU.setdefault("scenes", []).append({
+    "trigger": "enter", "condition": ["pd_zero_gate", "not:pd_zero_landing"], "flag": "pd_zero_landing",
+    "cast": [_cast(ZU, NEMONA, LANDING, [_LS[0]], to=list(_LTR[1]), emote=True),
+             _cast(ZU, PENNY, LANDING, [_LS[1]], to=list(_LTR[0])),
+             _cast(ZU, ARVEN, LANDING, list(_LS[2:]), to=list(_LTR[2]))]})
 for (_x, _y), (_who, _look) in zip(sorted(_tr), (("Penny", PENNY), ("Nemona", NEMONA), ("Arven", ARVEN))):
     _add(ZU, _x, _y, [
-        _ev(_who, _look, "paldea_zero_landing", ["pd_zero_gate", "not:pd_zero_landing"]),
         _say(_who, "%s: Station No. 1 first - east of here, down the slope." % _who, _look=_look,
              condition=["pd_zero_landing", "not:pd_zero_lock1"])])
 # Research Station No. 1 (Upper Field): Glimmora outside, the lock inside
@@ -3029,6 +3038,16 @@ for _n, _key, _m in ((1, "ZERO_STATION_1", ZU), (2, "ZERO_STATION_2", ZL), (3, "
     _add(_r, 14, 6, [_ev("Terminal", "none", "paldea_zero_lock%d%s" % (_n, _sfx), [_need, "not:pd_zero_lock%d" % _n] + _c,
                          no_tag=True) for _sfx, _c in ((("", ["world:paldea_story:scarlet"]), ("_v", ["world:paldea_story:violet"]))
                                                        if _n == 2 else (("", []),))])
+    # (G12 12-14: the Professor's messages played - a friend comes in with you and over to the terminal, then the button
+    #  and the Professor's voice over the radio, as in Scarlet: no picture of the Professor till the Zero Lab)
+    _fr = {1: (NEMONA, "Nemona: There's the terminal! Go on - press it!"), 2: (ARVEN, "Arven: The second lock... Wait. Is that a book on the desk?"),
+           3: (PENNY, "Penny: Terminal's over here. ...The Professor will want to hear about this."),
+           4: (NEMONA, "Nemona: Last one! This is it - press it!")}[_n]
+    for _sfx, _c in ((("", ["world:paldea_story:scarlet"]), ("_v", ["world:paldea_story:violet"])) if _n == 2 else (("", []),)):
+        _r.setdefault("scenes", []).append({
+            "trigger": "talk", "who": "Terminal", "condition": [_need, "not:pd_zero_lock%d" % _n] + _c, "flag": "pd_zero_lock%d" % _n,
+            "cast": [_cast(_r, _fr[0], (14, 12), [_fr[1]], to=list(_spot(_r, 15, 7)), face="u")],
+            "then": "event:paldea_zero_lock%d%s" % (_n, _sfx)})
     _add(_r, 19, 5, {"text": "Bed", "action": "HEAL", "_look": "none", "no_tag": True})   # ("none": nothing drawn on
     #  a route map's room - "unseen" is a town's; a stand-in person stood on them, 12. Paldea's look at batch 5)
 # Each station's warp panel and journals (F12 12-14, as in Scarlet - Bulbapedia's Area Zero and Area Zero journals pages; the
@@ -3096,10 +3115,11 @@ LOCKS = ["pd_zero_lock1", "pd_zero_lock2", "pd_zero_lock3", "pd_zero_lock4"]
 _s4 = ZS[4][1]
 ZD.setdefault("scenes", []).append({
     "trigger": {"zone": _zone(ZD, *_s4, 6)}, "condition": ["pd_zero_lock3", "not:pd_zero_st4_seen"], "flag": "pd_zero_st4_seen",
-    "cast": [], "call": ["(Research Station No. 4. Its walls are scored and its windows smashed - something tore through here.)",
-                         "Nemona: Whoa... what happened to this place?",
-                         "Penny: Paradox Pokemon, I bet. The Professor's notes said they get rough down here.",
-                         "Arven: Whatever did it is long gone. The lock's inside - let's go."]})
+    "call": ["(Research Station No. 4. Its walls are scored and its windows smashed - something tore through here.)"],
+    "cast": [_cast(ZD, NEMONA, (_s4[0] - 2, _s4[1] + 7), ["Nemona: Whoa... what happened to this place?"], emote=True, stay=True),   # (G12 12-14:
+             _cast(ZD, PENNY, (_s4[0] + 2, _s4[1] + 7),                                                                          #  played)
+                   ["Penny: Paradox Pokemon, I bet. The Professor's notes said they get rough down here."], stay=True),
+             _cast(ZD, ARVEN, (_s4[0], _s4[1] + 8), ["Arven: Whatever did it is long gone. The lock's inside - let's go."])]})
 LAB_DOOR = _door_of("AREA_ZERO_DEPTHS", "ZERO_LAB")
 ZD["art"][LAB_DOOR[1]][LAB_DOOR[0]] = "l"
 ZD["exits"]["l"] = "PALDEA_ZERO_LAB"
@@ -3838,9 +3858,14 @@ _add(HALL, *K_HALL_SPOT, [
 _add(KR, BUS_STOP[0] + 2, BUS_STOP[1], {"text": "Bus Driver", "action": "EVENT", "_look": "sheet:b2_c68.png",
                                        "condition": ["pd_kt_carmine2"], "event": {
     "lines": ["Bus Driver: Back to the Academy in Paldea? All aboard!"], "travel": "PALDEA_ACADEMY", "land": ["entrance", 47, 50]}})
-KR.setdefault("scenes", []).append({"trigger": "enter", "condition": ["pd_kt_trip", "not:pd_kt_arrived"], "flag": "pd_kt_arrived", "cast": [],
-                                    "call": ["(The bus stop on Kitakami Road. The teacher counts heads - one classmate felt sick on the ride.)",
-                                             "(You're asked to go ahead to Mossui Town, up the road, and tell them the group's on its way.)"]})
+# (G12 12-14: played, not told - Briar counts heads by the bus, a classmate's carsick, and she sends you on ahead)
+KR.setdefault("scenes", []).append({"trigger": "enter", "condition": ["pd_kt_trip", "not:pd_kt_arrived"], "flag": "pd_kt_arrived",
+                                    "call": ["(The bus pulls up at the stop on Kitakami Road.)"],
+                                    "cast": [_here(KR, BRIAR, (BUS_STOP[0] - 2, BUS_STOP[1]), ["Briar: Everyone off! Let me count heads..."], stay=True),
+                                             _here(KR, "sheet:g5_student_naranja_f1.png", (BUS_STOP[0] - 3, BUS_STOP[1] + 1),
+                                                   ["Student: Ugh... all those bends... I think I need to sit down."], stay=True),
+                                             {"as": 0, "lines": ["Briar: Oh dear. We'll wait here till she feels better.",
+                                                                 "Briar: Could you go on ahead to Mossui Town, up the road? Tell them the group's on its way!"]}]})
 # Carmine at Mossui: as you come into town she runs up from the Community Center and battles you
 _KC_DOOR = _door_of("MOSSUI_TOWN", "MOSSUI_COMMUNITY_CENTER")
 _CARMINE_AT = (_KC_DOOR[0], _KC_DOOR[1] + 2)
@@ -3987,6 +4012,16 @@ _add(KH, *K_FEST, [
 # Ogre Oustin's stall, any time after the festival's round: Easy, then Normal and Hard as you clear them (Bulbapedia)
 _add(KH, K_FEST[0] + 3, K_FEST[1], {"text": "Ogre Oustin' stall", "action": "EVENT", "_look": "sheet:b2_c79.png", "condition": ["pd_kt_oustin"],
                                     "event": {"world": "ogre_oustin", "lines": ["Stall keeper: Ogre Oustin'! Gather the Berries, mind the ogre. Fancy a round?"]}})
+# (G12 12-14: the chase played - talk to the child and it runs; it stops, looks back, and runs again, out of sight)
+KH.setdefault("scenes", []).append({
+    "trigger": "talk", "who": "Masked child", "condition": ["pd_kt_oustin", "not:pd_kt_mask"], "flag": "pd_kt_mask",
+    "cast": [{"person": "Masked child", "emote": True, "lines": ["(A small figure in a teal mask watches the festival from the shadows...)"]},
+             {"person": "Masked child", "path": [list(_spot(KH, K_CHILD[0] + 3, K_CHILD[1] - 2))], "face": "d",
+              "lines": ["(It runs! It stops a little way off and looks back at you...)"]},
+             {"person": "Masked child", "path": [list(_spot(KH, K_CHILD[0] + 7, K_CHILD[1] - 6))], "gone": True,
+              "lines": ["(...and darts away again, out of sight. Something's left on the ground: a big teal mask, carved from wood.)"]},
+             _cast(KH, CARMINE, (K_FEST[0], K_FEST[1] + 1),
+                   ["Carmine: Whoa, what's that? A Teal Mask?! Nobody makes those... Where'd you even find it?"])]})
 _add(KH, *K_CHILD, {"text": "Masked child", "action": "EVENT", "_look": "mon:1017", "condition": ["pd_kt_oustin", "not:pd_kt_mask"], "event": {
     "lines": ["(A small figure in a teal mask watches the festival from the shadows...)", "(It runs! You follow - it darts away again...)",
               "(...and it's gone, leaving its mask behind. A big teal mask, carved from wood.)",
@@ -4688,12 +4723,19 @@ _add(BB_HALL, *BB_DESK_FLY, {"text": "Exchange Desk", "action": "EVENT", "_look"
     "world": "blueberry_story", "fly": "PALDEA", "land": ["entrance", 47, 50],
     "lines": ["Clerk: Heading back to Paldea? The exchange plane's ready."]}})
 # The Terarium: the first look (Cyrano's tour, in a few lines)
+# (G12 12-14: played - Director Cyrano meets you at the escalators and walks you out into the plaza)
+_TOUR = _spot(TP, BB_DOOR[0], BB_DOOR[1] + 7)
 TP.setdefault("scenes", []).append({
-    "trigger": "enter", "condition": ["pd_bb_lacey1", "not:pd_bb_terarium"], "flag": "pd_bb_terarium", "cast": [],
-    "call": ["(The escalators come down into a huge dome under the sea: the Terarium.)",
-             "(Four biomes - Savanna, Coastal, Canyon and Polar - all around the Central Plaza, each with its own Pokemon.)",
-             "(Your phone has the Blueberry Pokedex now. The Pokemon Centers out here look after themselves.)",
-             "(Your first class is in the Coastal Biome, to the northeast.)"]})
+    "trigger": {"zone": _zone(TP, BB_DOOR[0], BB_DOOR[1] + 2, 4)}, "condition": ["pd_bb_lacey1", "not:pd_bb_terarium"], "flag": "pd_bb_terarium",
+    "call": ["(The escalators come down into a huge dome under the sea: the Terarium.)"],
+    "cast": [_cast(TP, CYRANO, (BB_DOOR[0] + 3, BB_DOOR[1] + 3),
+                   ["Cyrano: Welcome, welcome! Director Cyrano. Every new student gets my tour of the Terarium - come along!"],
+                   emote=True, stay=True),
+             {"as": 0, "path": [list(_TOUR)], "face": "u", "look": list(_TOUR),
+              "lines": ["Cyrano: The Central Plaza! And all around it, four biomes - Savanna, Coastal, Canyon and Polar - each with its own Pokemon.",
+                        "Cyrano: I've put the Blueberry Pokedex on your phone. And the Pokemon Centers out here look after themselves!"]},
+             {"as": 0, "look": "you", "leave": list(_spot(TP, BB_DOOR[0] + 3, BB_DOOR[1] + 3)),
+              "lines": ["Cyrano: Your first class is in the Coastal Biome, to the northeast. Off you go - and have fun!"]}]})
 # Lacey's class at the Coastal Plaza: catch an Alolan form and show it to the instructor
 BB_COASTAL_PLAZA = (101, 194)   # (the file's subarea_su2bigfourfairy, its middle; the other biomes' plazas the same way)
 BB_PLAZAS = {"SAVANNA_BIOME": (74, 315), "COASTAL_BIOME": BB_COASTAL_PLAZA, "CANYON_BIOME": (241, 235), "POLAR_BIOME": (189, 259)}
@@ -4746,6 +4788,19 @@ _D1.setdefault("scenes", []).append({
                     "Carmine: Drayton wants you in the Cafeteria. I'll come too."])]})
 # The Cafeteria: the Elite Four and the Champion - Kieran - vote on the exchange student
 BB_CAFE_TABLE = _spot(BB_CAFE, 6, 9)
+# (G12 12-14: the vote played - the Elite Four round the table, Kieran walks in last)
+BB_CAFE.setdefault("scenes", []).append({
+    "trigger": "talk", "who": "Drayton", "condition": ["pd_bb_dorm", "not:pd_bb_cafe"], "flag": "pd_bb_cafe",
+    "cast": [{"person": "Drayton", "lines": ["Drayton: Yo. Meet the BB League's Elite Four - Crispin, Amarys, Lacey, and me."]},
+             _here(BB_CAFE, "sheet:g5_crispin.png", (BB_CAFE_TABLE[0] - 2, BB_CAFE_TABLE[1]), ["Crispin: Fire it up! A new challenger!"], stay=True),
+             _here(BB_CAFE, "sheet:g5_amarys.png", (BB_CAFE_TABLE[0] + 2, BB_CAFE_TABLE[1]), ["Amarys: ...Hello."], stay=True),
+             _here(BB_CAFE, LACEY, (BB_CAFE_TABLE[0], BB_CAFE_TABLE[1] - 2), ["Lacey: Welcome! The League Club decides by vote."], stay=True),
+             {"person": "Drayton", "lines": ["Drayton: The League Club votes on whether an exchange student can join. And the Champion gets the last word."]},
+             _cast(BB_CAFE, KIERAN_CH, (BB_CAFE_TABLE[0] + 4, BB_CAFE_TABLE[1] + 4), ["Kieran: ..."], stay=True),
+             _here(BB_CAFE, CARMINE, (BB_CAFE_TABLE[0] - 3, BB_CAFE_TABLE[1] + 2), ["Carmine: Kieran?! You're the Champion?"], stay=True),
+             {"as": 5, "lines": ["Kieran: Let them join. Then I'll beat them in front of everyone."], "leave": list(_spot(BB_CAFE, BB_CAFE_TABLE[0] + 4, BB_CAFE_TABLE[1] + 4))}],
+    "event": {"lines": ["Drayton: That's a yes! Go sign up at the front desk."], "flag": "pd_bb_cafe",
+              "travel": "TERARIUM_CENTRAL_PLAZA", "land": ["entrance", BB_DESK[0] + 1, BB_DESK[1] + 1]}})
 _add(BB_CAFE, *BB_CAFE_TABLE, [
     {"text": "Drayton", "action": "EVENT", "_look": DRAYTON, "condition": ["pd_bb_dorm", "not:pd_bb_cafe"], "event": {
         "lines": ["Drayton: Yo. Meet the BB League's Elite Four - Crispin, Amarys, Lacey, and me.",
@@ -5372,7 +5427,7 @@ _EX = (BB_HALL_LOBBY[0] - 3, BB_HALL_LOBBY[1] + 6)
 _add(BB_HALL, *_EX, {"text": "Briar", "action": "EVENT", "_look": BRIAR, "condition": ["pd_ud_brief", "not:pd_ud_trip"],
                      "event": {"lines": ["Briar: Everyone here? Kieran, Carmine... and our Champion. Then let's go!",
                                          "Carmine: Area Zero, here we come.",
-                                         "(A long flight later, the four of you climb down into the Great Crater, to the Zero Lab's door.)"],
+                                         "(A long flight later, the four of you climb down into the Great Crater...)"],
                                "flag": "pd_ud_trip", "travel": "PALDEA_AREA_ZERO_DEPTHS", "land": [None, UD_LAND[0], UD_LAND[1]]}})
 _add(BB_HALL, _EX[0] - 1, _EX[1], _say("Carmine", "Carmine: Briar's buzzing. Talk to her when you're ready to go.", _look=CARMINE,
                                        condition=["pd_ud_brief", "not:pd_ud_trip"]))
@@ -5389,6 +5444,13 @@ for _dx, (_who, _lk, _ln) in zip((-2, -1, 1), (("Briar", BRIAR, "Briar: The Zero
                                               ("Carmine", CARMINE, "Carmine: Creepy down here. Let's get the door open."),
                                               ("Kieran", KIERAN_CH, "Kieran: Hurry up."))):
     _add(ZD, UD_LAND[0] + _dx, UD_LAND[1] + 1, _say(_who, _ln, _look=_lk, condition=["pd_ud_trip", "not:pd_ud_open"]))
+# (G12 12-14: the climb down played - the three of them come down the slope behind you to the Zero Lab's door)
+ZD.setdefault("scenes", []).append({
+    "trigger": "enter", "condition": ["pd_ud_trip", "not:pd_ud_landed"], "flag": "pd_ud_landed",
+    "cast": [_cast(ZD, BRIAR, (UD_LAND[0] - 2, UD_LAND[1] + 6),
+                   ["Briar: The Great Crater... and the Zero Lab! The Professor's own lab. I can't believe I'm here!"], stay=True),
+             _cast(ZD, CARMINE, (UD_LAND[0] - 1, UD_LAND[1] + 7), ["Carmine: Creepy down here. That's the door, right? Let's get it open."], stay=True),
+             _cast(ZD, KIERAN_CH, (UD_LAND[0] + 1, UD_LAND[1] + 7), ["Kieran: ...Hurry up."])]})
 # the lab's hall: the lift goes further down
 LAB.setdefault("scenes", []).append({
     "trigger": "enter", "condition": ["pd_ud_lab", "not:pd_ud_open"], "flag": "pd_ud_open",
