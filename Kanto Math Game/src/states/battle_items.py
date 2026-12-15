@@ -153,6 +153,8 @@ class HeldItemEffects:
         item = self.held(attacker)
         if name == "JUDGMENT" and item in itemlib.PLATE_TYPES:
             return dict(d, type=itemlib.PLATE_TYPES[item])
+        if name == "MULTI-ATTACK" and item in itemlib.MEMORY_TYPES:   # (Silvally's Memory - Alola gap G1)
+            return dict(d, type=itemlib.MEMORY_TYPES[item])
         if name == "TECHNO-BLAST" and item in itemlib.DRIVES:
             return dict(d, type=itemlib.DRIVES[item])
         return d

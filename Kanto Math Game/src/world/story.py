@@ -1768,6 +1768,7 @@ class StoryManager:
             "caught_date": getattr(p, "caught_date", None),   # (the day it was caught: "YYYY-MM-DD", None before 11-25)
             "caught_area": getattr(p, "caught_area", None), "size": _kept_size(p),   # (Hisui, 12-02: where caught;
             "alpha": bool(getattr(p, "alpha", False)),                                          #  0-255 size; an alpha)
+            "totem": bool(getattr(p, "totem", False)),   # (Totem-sized: Samson Oak's prizes, Alola gap G1)
             "condition": p.condition, "sheen": p.sheen, "ribbons": p.ribbons, "capsule": list(getattr(p, "capsule", None) or []), "evs": dict(getattr(p, "evs", None) or {}),
             "ability_slot": getattr(p, "ability_slot", 0), "mint": getattr(p, "mint", None),
             "nature": __import__("src.pokemon.natures", fromlist=["of"]).of(p),
@@ -1809,6 +1810,8 @@ class StoryManager:
         if p_data.get("size") is not None:   # (an older save's Pokemon: the size rolled as it loads, then kept)
             pokemon.size = int(p_data["size"])
         pokemon.alpha = bool(p_data.get("alpha", False))
+        if p_data.get("totem"):   # (Samson Oak's Totem-sized Pokemon, Alola gap G1: drawn bigger again)
+            pokemon.make_totem()
         if p_data.get("pokerus"):   # (Pokerus: {"days", "since"} or "CURED" - src/pokemon/pokerus.py)
             pokemon.pokerus = p_data["pokerus"]
         if p_data.get("mint"):   # (a Mint's nature: items.NATURE_STATS)

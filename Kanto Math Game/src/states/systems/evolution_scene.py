@@ -143,9 +143,12 @@ class EvolutionState(GameState):
                 for attr in ("level", "xp", "friendship", "affection", "everstone", "counters", "condition", "sheen", "ribbons", "capsule",
                              "gmax_factor", "caught_region", "ivs", "moves", "move_pool", "status", "ability_slot",
                              "gender", "tera_type", "held_item", "pp", "pp_ups", "nickname", "traded",
-                             "shadow", "met_level", "caught_level", "caught_date", "caught_area", "size", "alpha", "mint", "nature", "pokerus", "evs"):   # (Orre: a Shadow Pokemon evolves still Shadow, its Heart Gauge kept - Jordan's rule, 11-20)
+                             "shadow", "met_level", "caught_level", "caught_date", "caught_area", "size", "alpha", "totem", "mint", "nature", "pokerus", "evs"):   # (Orre: a Shadow Pokemon evolves still Shadow, its Heart Gauge kept - Jordan's rule, 11-20)
                     if hasattr(self.pokemon, attr):
                         setattr(self.evolved_pokemon_obj, attr, getattr(self.pokemon, attr))
+                if getattr(self.evolved_pokemon_obj, "totem", False):   # (Totem-sized: drawn bigger again - Alola gap G1)
+                    self.evolved_pokemon_obj.totem = False
+                    self.evolved_pokemon_obj.make_totem()
                 if evo_form == "normal":   # (its born form: a female Lechonk's Oinkologne, a 1-in-100 Dudunsparce, a hatched Tatsugiri - F6)
                     self.evolved_pokemon_obj = variants.for_new(self.game, self.evolved_pokemon_obj,
                                                                 self.game.story_manager.current_area_key, wild=False)
