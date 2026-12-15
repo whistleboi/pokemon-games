@@ -2062,10 +2062,10 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
     # (F12 12-14, as in Scarlet - IGN's Victory Road and Starfall Street ends: back to your dorm room after Nemona's battle,
     #  and after Team Star's bosses are reunited, where the Director's call comes)
     "paldea_nemona_dorm": {"flag": "pd_nemona_dorm", "heal": True,
-                           "lines": ["(You and Nemona walk back up to the Academy together, talking about every turn of the battle...)",
-                                     "(Back in your dorm room, you flop onto the bed. Victory Road is done - you're a Champion!)"],
+                           "lines": ["(You and Nemona walk back up to the Academy together, talking about every turn of the battle...)"],
+                           # (then she says her piece at your dorm room's door: the dorm's own scene, F12 12-14)
                            "travel": "PALDEA_ACADEMY", "land": ["dorm", 5, 6]},
-    "paldea_star_dorm": {"flag": "pd_star_dorm", "also_flags": ["pd_star_gather"], "heal": True,   # (the gather scene's own flag: the
+    "paldea_star_dorm": {"flag": "pd_star_dorm", "also_flags": ["pd_star_gather"], "unset_flags": ["pd_star_night"], "heal": True,   # (the gather scene's own flag: the
                          #  travel leaves the schoolyard before that scene can set it)
                          "lines": ["(Back in your dorm room. Team Star are together again - you can still hear them laughing outside.)",
                                    "(Ding-dong! \"Would {player_name} please come to the Director's Office? Thank you.\")"],
@@ -2086,7 +2086,7 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
         "dialogue": {"player_won": ["Arven: Ha... we lost, buddy. But we fought like ourselves again.",
                                     "Arven: Here - one of my special sandwiches. You've earned it. Thanks, for real."],
                      "player_lost": ["Arven: We did it, Mabosstiff! ...Come back anytime for another round."]}}},
-    "paldea_clavell": {"flag": "pd_clive",   # (Clive at the Academy's doors, all five squads beaten: Cassiopeia's message - F12 12-14,
+    "paldea_clavell": {"flag": "pd_clive", "also_flags": ["pd_star_night"],   # (night falls - assets/data/night_tint.json; Clive at the Academy's doors, all five squads beaten: Cassiopeia's message - F12 12-14,
                        "lines": ["Clive: You did it - all five squad bosses! Operation Starfall's nearly done.",   #  Bulbapedia's Penny page)
                                  "Clive: Cassiopeia just messaged me. The big boss wants to meet you - here, in the schoolyard, after dark.",
                                  "Clive: I'll be there too. I want to see how this ends."]},

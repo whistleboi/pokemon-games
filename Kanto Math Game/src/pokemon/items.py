@@ -771,6 +771,7 @@ OTHER_TEXT = {
     "INDIGO_STYLE_CARD": "Blueberry Academy's uniform and student card, from Director Cyrano.",
     "SCARLET_BOOK": "A record of an expedition into the Great Crater of Paldea. A name is scrawled on it in a child's hand.",
     "VIOLET_BOOK": "A record of an expedition into the Great Crater of Paldea. A name is scrawled on it in a child's hand.",
+    "BRIARS_BOOK": "Briar's own account of the expedition into the Area Zero Underdepths: The Hidden Treasure of Area Zero.",
     "ZYGARDE_CELL": "A Cell of Zygarde. Collect them in the Zygarde Cube to put Zygarde together.",
     "ZYGARDE_CUBE": "A case that stores Zygarde Cells and Cores, and teaches Zygarde new moves.",
     "UP_GRADE": "A clear little device. Give it to Porygon and it evolves into Porygon2.",
