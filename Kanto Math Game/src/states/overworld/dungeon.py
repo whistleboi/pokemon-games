@@ -311,6 +311,10 @@ def _run_pace(state, fast):
         from src.world import paldea_rides
         if paldea_rides.air(state):
             return 1
+    from src.world import galar_bike   # (Galar: on the Rotom Bike, its turbo - G11 batch 2, 12-15)
+    _gb = galar_bike.pace(state, fast)
+    if _gb:
+        return _gb
     if not fast:
         return 1
     from src.world import paldea_rides, rides
@@ -6179,6 +6183,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         _rd = _rides.player_img(self, frame, self._sheet_frame(sheet, self.facing, frame=0)) if _rides.active(self) else None
         if _rd is not None:
             return _rd
+        from src.world import galar_bike as _gbike   # (Galar's Wild Area / Isle / Tundra: on the Rotom Bike, G11 batch 2)
+        _gb = _gbike.player_img(self, self._sheet_frame(sheet, self.facing, frame=frame)) if _gbike.riding(self) else None
+        if _gb is not None:
+            return _gb
         _surf = getattr(self, "_on_surf", None) if hasattr(self, "run") else None
         if _surf and (_surf() or (self.anim > 0 and _surf(self.anim_from))):
             frame = 0   # (riding a Pokemon on the water: you sit still, no walking steps - Jordan 11-16)

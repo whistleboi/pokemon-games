@@ -15,3 +15,8 @@ _add(IS, 185, 19, {"text": "Watt Trader", "action": "EVENT", "_look": STUDENT_M,
                              "lines": ["Watt Trader: Wotcher! I'm your Watt Trader! You want to get something?"]}})
 _add(CTN, 252, 201, {"text": "Watt Trader", "action": "EVENT", "_look": STAND_INS["tr0049_00_wondervogel"],
                      "event": {"world": "galar_watts", "trader": "snowslide"}})
+# The Bike Lady by the Master Dojo (G11 batch 2, 12-15; the file's z_wr0201_SUB_012_WORKER_F - a worker's look, no sheet
+# yet: the middle-aged woman's stand-in): Sparkling White / Glistening Black for a Rotom Bike with Water Mode
+# (src/world/galar_bike.py).
+_add(IS, 169, 19, {"text": "Bike Lady", "action": "EVENT", "_look": STAND_INS["tr0152_00_middleF"],
+                   "event": {"world": "galar_bike", "lines": ["Bike Lady: What a lovely Rotom Bike! Fancy a new look for it?"]}})

@@ -184,12 +184,22 @@ def stock(game, key, today=None):
         return list(HONOR)
     if key == "snowslide":
         return tundra_stock(game, today)
-    return wild_stock(game, key, today)
+    from src.world import galar_bike   # (the Wild Area's traders also tune the Rotom Bike: G11 batch 2)
+    up = galar_bike.next_price(game.story_manager) if galar_bike.has_bike(game.story_manager) else None
+    return wild_stock(game, key, today) + ([(galar_bike.UPGRADE_ITEM, up)] if up else [])
 
 
 def buy(game, item, cost):
     from src.pokemon import forms, tms
     story = game.story_manager
+    if item == "ROTOM_BIKE_UPGRADE":   # (src/world/galar_bike.py: the next of the three upgrades)
+        from src.world import galar_bike
+        if galar_bike.next_price(story) != cost:
+            return "Your Rotom Bike's already tuned up."
+        if not spend(story, cost):
+            return "You haven't enough Watts for that."
+        n = galar_bike.upgrade(story)
+        return "Your Rotom Bike's turbo recharges faster now! (Upgrade %d of 3)" % n
     if tms.is_tm(item) and story.inventory.get(item, 0) > 0:
         return "You already have that TM."
     if not spend(story, cost):

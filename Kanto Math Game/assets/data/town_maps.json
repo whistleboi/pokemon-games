@@ -2782747,7 +2782747,7 @@
    "koooooooooooooooooooooooooooooooooooooooooooooooooo..........occccccccccccccccccoooooo................ccccccoooooocccccccccccccccccccccccccccccccccccccccccccc..........c....................cccc............cccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooog",
    "koooooooooooooooooooooooooooooooooooooooooooooooooooo........coccccccccccccccccoooooo..................ccccccooooooccccccccccccccccccccccccccccccccccccccccccc................................................ccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooog",
    "koooooooooooooooooooooooooooooooooooooooooooooooooooooo.......ooccccccccccccccoooooo................N..ccccccooooooccccccccccccccccccccccccccccccccccccccccccccc.........c............N........................cccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooog",
-   "koooooooooooooooooooooooooooooooooooooooooooooooooooooooooo...oooccccccccccccooooooo.................ccccccccooooooccccccccccccccccccccccccccccccccccccccccccccc..........ccc............N.......................ccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooog",
+   "koooooooooooooooooooooooooooooooooooooooooooooooooooooooooo...oooccccccccccccooooooo.................ccccccccooooooccccccccccccccccccccccccccccccccccccccccccccc.........Nccc............N.......................ccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooog",
    "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccooooooo..............cccccccccccccooooooccccccccccccccccccccccccccccccccccccccccccccc.............c.............c....................ccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooo",
    "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccoooooooo.............cccccccccccccccoooooocc....ccccccccccccccccccccccccccccccccccccccc...............cc................................ccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooo",
    "koooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccooooooooo.............cccccccccccccccccooooo.......ccccccccccccccccccccccccccccccccccccccc...................c...........................cccccccccooooooooooooooooooooooooooooooooooooooooooooooooooog",
@@ -2782967,6 +2782967,17 @@
      "not:gl_ioa_dig_1"
     ],
     "no_tag": true
+   },
+   {
+    "text": "Bike Lady",
+    "action": "EVENT",
+    "_look": "sheet:b2_c26.png",
+    "event": {
+     "world": "galar_bike",
+     "lines": [
+      "Bike Lady: What a lovely Rotom Bike! Fancy a new look for it?"
+     ]
+    }
    },
    {
     "text": "Watt Trader",

@@ -434,7 +434,7 @@ Battle Stadium, Rotom Rally's board, the Boutique and the Hairdresser (shop rule
       table; cancel: straight back, nothing, the job gone for today. Ours (no figures on Bulbapedia): the Exp. per tier and
       length, 4 effort points an hour. Bread / Sausages / Packaged Curry / Moomoo Cheese added as items (camp: G15).
       Check: galar_g10.
-- [ ] G11. Watts (may take two): a Watts wallet, dens and Wishing Pieces pay Watts, the Watt Traders' daily stock (TRs,
+- [x] G11. Watts (may take two): a Watts wallet, dens and Wishing Pieces pay Watts, the Watt Traders' daily stock (TRs,
       items), the Digging Duo for Watts (src/world/galar_dig.py), the Rotom Bike upgrades. Before G13's Cram-o-matic.
       Batch 1 DONE 12-15 (src/world/galar_watts.py, builder town_maps/galar_watts.py, check galar_g11): the wallet (flag
       gl_watts); a Galar Max Raid den pays 300 W (2,000 after Eternatus) the day's first time per map (ours: dens are the
@@ -443,8 +443,12 @@ Battle Stadium, Rotom Rally's board, the Boutique and the Hairdresser (shop rule
       rule (TRs = our TMs; the 6 TR moves without a TM left out), the Isle's fixed stock, the Tundra's ten TRs + daily
       highlight (its pattern ours); the Digging Duo at 500 W. Icons copied from Everlasting X: Wishing Piece, six Sweets,
       Pewter Crunchies. Sprites wanted: Bread, Sausages, Packaged Curry, Moomoo Cheese (no art in our sources).
-      Batch 2 left: the Rotom Bike upgrades (1,000 / 3,000 / 5,000 W - our bike has no turbo yet), Brilliant Pokemon's
-      Watts, maybe the Rotom Rally.
+      Batch 2 DONE 12-15 (src/world/galar_bike.py, check galar_g11b): the Rotom Bike where Shield lets you ride (Wild
+      Area, Isle, Tundra, outdoors on land) - Shift = on the bike (running speed, drawn on the Bicycle), B = turbo (2 s,
+      x1.5), recharge 8 / 6 / 4.5 / 3 s (ours: Bulbapedia has no figures); the Wild Area traders sell the three upgrades
+      (1,000 / 3,000 / 5,000 W); the Bike Lady (Fields of Honor, file's SUB_012 worker) paints it Sparkling White /
+      Glistening Black (fully tuned) once it has Water Mode. Not done: Brilliant Pokemon's Watts (no Brilliant Pokemon
+      in our Wild Area yet), the Rotom Rally (online/leaderboard - left out).
 - [ ] G12. Dynamax in full (may take two): Dynamax Level 0-10 + Dynamax Candy, Max Soup's G-Max Factor (Isle), the
       Dynamax Crystals' raids, Isle / Tundra trainers who Dynamax (now narrated).
 - [ ] G13. Isle of Armor extras (two batches): the Cram-o-matic (Watts; its Bottle Cap recipes kept, Jordan 12-14), Restricted Sparring (the Dojo's single-type
