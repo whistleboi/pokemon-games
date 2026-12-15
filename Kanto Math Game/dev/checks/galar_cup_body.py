@@ -162,6 +162,7 @@ g.change_state(home)
 
 print("4) a tournament: Nessa, Hop and Leon fought turn by turn")
 mew = mk(150); mew.level = 100; mew.moves = ["PSYSTRIKE"]; mew.current_hp = mew.get_max_hp()
+mew.dynamax_level = 10   # (G12: Dynamaxed HP by Dynamax Level - the old double, so the driven battles end as before)
 story.player_team = [mew]
 money0 = story.money
 run = {"round": 1, "opponents": ["Nessa", "Hop", "Leon"]}   # (a known bracket, no Dark types for Psystrike)

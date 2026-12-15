@@ -344,6 +344,10 @@ class BagState(GameState):
             self.game.change_state(PokemonPartyMenuState(
                 self.game, previous_state=self, context="use_item", on_select=self.on_pokemon_select_nectar))
             return
+        if item_key == "DYNAMAX_CANDY":  # (its Dynamax Level up one: Galar G12, src/pokemon/dynamax.py)
+            self.game.change_state(PokemonPartyMenuState(
+                self.game, previous_state=self, context="use_item", on_select=self.on_pokemon_select_dynamax_candy))
+            return
         if item_key in itemlib.EXP_CANDY:  # (Exp. Candy: that much experience - Hisui, Jordan 12-02)
             self.game.change_state(PokemonPartyMenuState(
                 self.game, previous_state=self, context="use_item",
@@ -409,9 +413,8 @@ class BagState(GameState):
                 self.game, previous_state=self, context="use_item", on_select=lambda i, k=item_key: self.on_pokemon_select_more(i, k)))
             return
 
-        if item_key == "MAX_MUSHROOMS":  # (three cooked into Max Soup: the Gigantamax Factor - Galar 12-07)
-            self.game.change_state(PokemonPartyMenuState(
-                self.game, previous_state=self, context="use_item", on_select=self.on_pokemon_select_max_soup))
+        if item_key == "MAX_MUSHROOMS":  # (Honey cooks Max Soup at the Master Dojo: Galar G12, src/world/galar_dynamax.py)
+            self._back_to_bag(["Mushrooms full of Dynamax energy. Honey at the Master Dojo can cook three into Max Soup."])
             return
 
         if item_key in itemlib.ABILITY_ITEMS:  # (the Ability Capsule / Patch: another Ability - Galar's Max Lair, 12-07)
@@ -738,6 +741,19 @@ class BagState(GameState):
         party[slot_index] = story._load_pokemon(rec, self.game.loader)
         self._back_to_bag([f"{p.display_name} changed its form!",
                            "It's in its Origin Forme now!" if origin else "It's back in its usual form."])
+
+    def on_pokemon_select_dynamax_candy(self, slot_index):
+        from src.pokemon import dynamax
+        party = self.game.story_manager.player_team
+        if slot_index >= len(party) or party[slot_index] is None:
+            return
+        p = party[slot_index]
+        if not dynamax.can_raise(p):
+            self._back_to_bag(["It won't have any effect."])
+            return
+        n = dynamax.raise_level(p)
+        self._take("DYNAMAX_CANDY")
+        self._back_to_bag([f"{p.display_name}'s Dynamax Level rose to {n}!"])
 
     def on_pokemon_select_exp_candy(self, slot_index, item):
         """An Exp. Candy: its experience, up to the level cap; new moves and an evolution as a level-up gives them."""

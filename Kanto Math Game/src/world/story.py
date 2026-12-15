@@ -1776,6 +1776,7 @@ class StoryManager:
             "move_pool": list(getattr(p, "move_pool", []) or []),
             "status": getattr(p, "status", None), "sleep_turns": getattr(p, "sleep_turns", 0),
             "hp": p.current_hp, "hp_real": True, "stage": p.stage, "gmax": p.gmax_factor,
+            "dlevel": int(getattr(p, "dynamax_level", 0) or 0),   # (its Dynamax Level: Galar G12, 12-15)
             "caught_region": getattr(p, "caught_region", None), "caught_level": getattr(p, "caught_level", None),
             "met_level": __import__("src.world.alola_ribbons", fromlist=["met_level"]).met_level(p),   # (batch 19: recorded from now on)
             "caught_date": getattr(p, "caught_date", None),   # (the day it was caught: "YYYY-MM-DD", None before 11-25)
@@ -1814,6 +1815,7 @@ class StoryManager:
 
     def _apply_record(self, pokemon, p_data, form):
         pokemon.gmax_factor = p_data.get("gmax", form == "gmax")
+        pokemon.dynamax_level = int(p_data.get("dlevel", 0) or 0)
         pokemon.caught_region = p_data.get("caught_region")
         pokemon.caught_level = p_data.get("caught_level")
         pokemon.met_level = p_data.get("met_level")   # (an older save's Pokemon: none until it's next saved)

@@ -2269,6 +2269,10 @@ class WalkTownState(TownWalkUps, CityState):
                         continue   # (free movement: the held arrows walk you each frame - update)
                     from src.world import third_cam as _tc   # (two arrows held: the diagonal, 12-06)
                     self.step(*(_tc.screen_way(KEYS, KEYS[e.key]) if self._live() else KEYS[e.key]), by_key=True)
+                elif e.key == pygame.K_b and __import__("src.world.galar_bike", fromlist=["here"]).here(self):
+                    from src.world import galar_bike as _gbike   # (B: the Rotom Bike's turbo boost, Galar G11 batch 2)
+                    if not _gbike.boost(self):
+                        self.flash("The turbo is still recharging...") if hasattr(self, "flash") else None
                 elif e.key in (pygame.K_SPACE, pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_f):
                     t = self._facing_tile()
                     _pk = __import__("src.world.pika_talk", fromlist=["at"]).at(self, t)
