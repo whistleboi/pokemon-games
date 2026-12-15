@@ -21,7 +21,7 @@ Played by area_changes' Wipe layer (Game._frame draws it): the change happens at
 fade-out holds the new one still, then the new one shows through."""
 from src.vfx import area_changes as ac
 
-MENU = ("HomeMenuState",)
+MENU = ("HomeMenuState", "DeviceMenuState")
 SCREENS = {   # (the screen's kind, for the per-game numbers)
     "PokemonPartyMenuState": "party", "BagState": "bag", "PokedexState": "dex", "BadgeCaseState": "card",
     "OptionsState": "options", "JournalState": "journal", "PCState": "pc", "RegionMapState": "map",
