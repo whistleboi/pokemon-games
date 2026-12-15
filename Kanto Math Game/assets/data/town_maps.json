@@ -2439194,7 +2439194,8 @@
       "cast": [],
       "call": [
        "Corbeau: Team MZ. Quasartico's busy rebuilding - so the Rust Syndicate's surveying this Hyperspace of yours.",
-       "Corbeau: Every rift core you reach, we measure. Bring me 7,000 Survey Points. Ansha's donuts get you in.",
+       "Corbeau: Every rift core you reach, we measure. Bring me 7,000 Survey Points.",
+       "Corbeau: Hoopa's left a portal on South Boulevard West, by Cafe Soleil. One of Ansha's donuts opens a rift inside.",
        "Vinnie: Ultra Balls, for the survey. Hyperspace Pokemon are strong - Lv. 86 and up."
       ],
       "event": {
@@ -2440235,21 +2440236,39 @@
      ]
     }
    },
-   {
-    "text": "Hyperspace portal",
-    "action": "EVENT",
-    "_look": "sheet:hs_ring_gold.png",
-    "condition": [
-     "has_voltage_badge"
-    ],
-    "event": {
-     "lines": [
-      "(A ring of light hangs in the air. Through it: Lumiose, twisted and glowing...)",
-      "(You step through!)"
+   [
+    {
+     "text": "Hyperspace portal",
+     "action": "EVENT",
+     "_look": "sheet:hs_ring_gold.png",
+     "condition": [
+      "has_voltage_badge"
      ],
-     "travel": "HYPERSPACE_LUMIOSE"
+     "event": {
+      "lines": [
+       "(A ring of light hangs in the air. Through it: Lumiose, twisted and glowing...)",
+       "(You step through!)"
+      ],
+      "travel": "HYPERSPACE_LUMIOSE"
+     }
+    },
+    {
+     "text": "Hyperspace portal",
+     "action": "EVENT",
+     "_look": "sheet:hs_ring_gold.png",
+     "condition": [
+      "world:kalos_story:za_mode",
+      "zmd_hm0"
+     ],
+     "event": {
+      "lines": [
+       "(A ring of light hangs in the air. Through it: Lumiose, twisted and glowing...)",
+       "(You step through!)"
+      ],
+      "travel": "HYPERSPACE_LUMIOSE"
+     }
     }
-   },
+   ],
    {
     "text": "Lumi Cab",
     "action": "EVENT",
@@ -2462781,7 +2462800,7 @@
         "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
        ],
        "again": [
-        "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
+        "Mr. Bonding: Hello again!"
        ]
       },
       "_look": "sheet:kx_mr_bonding.png"
@@ -2463323,7 +2463342,7 @@
            "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
           ],
           "again": [
-           "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
+           "Mr. Bonding: Hello again!"
           ]
          },
          "_look": "sheet:kx_mr_bonding.png"
@@ -2463885,7 +2463904,7 @@
            "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
           ],
           "again": [
-           "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
+           "Mr. Bonding: Hello again!"
           ]
          },
          "_look": "sheet:kx_mr_bonding.png"

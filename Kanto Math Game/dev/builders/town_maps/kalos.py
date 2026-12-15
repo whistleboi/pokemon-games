@@ -7769,10 +7769,13 @@ RIFTS = ["HYPERSPACE_VERDANT", "HYPERSPACE_EMBER", "HYPERSPACE_TIDAL", "HYPERSPA
 _HS_STREET = LUMIOSE_SOUTH_W
 _hx, _hy = _door_spot(_HS_STREET, 64, 125)   # (by Cafe Soleil - not the station, where EX3's portal opens)
 _hx, _hy = _near_open(_HS_STREET, _hx + 5, _hy + 1)
-_add_person(_HS_STREET, _hx, _hy, {"text": "Hyperspace portal", "action": "EVENT", "_look": "sheet:hs_ring_gold.png",
-                                   "condition": ["has_voltage_badge"],
-                                   "event": {"lines": ["(A ring of light hangs in the air. Through it: Lumiose, twisted and glowing...)",
-                                                       "(You step through!)"], "travel": "HYPERSPACE_LUMIOSE"}})
+# (12-15: a Lumiose City game has no Voltage Badge - Hoopa's ring hangs there once you've been in, Hyperspace Mission 0:
+#  without it the Mega Dimension's survey could earn no points)
+_add_person(_HS_STREET, _hx, _hy, [{"text": "Hyperspace portal", "action": "EVENT", "_look": "sheet:hs_ring_gold.png",
+                                    "condition": _cond,
+                                    "event": {"lines": ["(A ring of light hangs in the air. Through it: Lumiose, twisted and glowing...)",
+                                                        "(You step through!)"], "travel": "HYPERSPACE_LUMIOSE"}}
+                                   for _cond in (["has_voltage_badge"], [ZA_GO, "zmd_hm0"])])
 _hs_back = _near_open(_HS_STREET, _hx, _hy + 1)
 HYPERSPACE = room(110, {}, {})
 HYPERSPACE["exits"] = {}
@@ -7971,6 +7974,8 @@ _BOND_LINES = {"attack": "Mr. Bonding: Here - a little power to share. Use it wh
 
 def _bonding(o, keys):
     """Mr. Bonding's option (or the gate's scene) gives these O-Powers the first time; his own line after."""
+    if (o.get("event") or {}).get("world") == "kalos_opowers":   # (a room two maps share: done already)
+        return
     again = list((o.get("event") or {}).get("lines") or ["Mr. Bonding: Hello again, friend!"])
     say = ["Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."]
     o["event"] = {"world": "kalos_opowers", "bonding": list(keys), "lines": say, "again": again}
@@ -8303,7 +8308,8 @@ _c12.setdefault("scenes", []).append({"trigger": _WHOLE, "condition": ["zmd_mank
 # ----------------------------------------------------- Hyperspace Mission 1: Survey No. 1 (Korrina, Rogue Mega Absol Z)
 _scene12(RUST, [ZMD, "zmd_hm0"], "zmd_hm1",
          ["Corbeau: Team MZ. Quasartico's busy rebuilding - so the Rust Syndicate's surveying this Hyperspace of yours.",
-          "Corbeau: Every rift core you reach, we measure. Bring me 7,000 Survey Points. Ansha's donuts get you in.",
+          "Corbeau: Every rift core you reach, we measure. Bring me 7,000 Survey Points.",
+          "Corbeau: Hoopa's left a portal on South Boulevard West, by Cafe Soleil. One of Ansha's donuts opens a rift inside.",
           "Vinnie: Ultra Balls, for the survey. Hyperspace Pokemon are strong - Lv. 86 and up."], {"gift_item": {"ULTRA_BALL": 20}})
 _C12 = "sheet:kxz_corbeau.png"
 _add_person(RUST, 8, 4, [

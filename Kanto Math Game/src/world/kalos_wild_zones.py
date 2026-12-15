@@ -25,9 +25,12 @@ ENTRY = {1: (23, 33), 2: (50, 66), 3: (13, 56), 4: (20, 100), 5: (37, 60), 6: (9
          8: (40, 64), 9: (14, 60), 10: (23, 64), 11: (19, 56), 12: (43, 48), 13: (59, 68), 14: (35, 92),
          15: (35, 48), 16: (71, 43), 17: (45, 42), 18: (52, 61), 19: (35, 47), 20: (18, 64)}
 
-# (when each opens: the main mission Bulbapedia's walkthrough first sends you there in)
-OPENS = {1: "za_mm02", 2: "za_mm04", 3: "za_mm04", 4: "za_mm04", 5: "za_mm05", 6: "za_mm06", 7: "za_mm07", 8: "za_mm09",
-         9: "za_mm09", 10: "za_mm09", 11: "za_mm14", 12: "za_mm14", 13: "za_mm14", 14: "za_mm18", 15: "za_mm18",
+# (when each opens: the main mission Bulbapedia's walkthrough first sends you there in - its story flag.
+#  8-10 after MM09, which ends here with the Rogue Mega Absol and has no flag of its own; 14-15 after MM19's sewers, as
+#  the Rust Syndicate turns up, Part 15)
+MM09 = "za_rogue_absol"
+OPENS = {1: "za_mm02", 2: "za_mm04", 3: "za_mm04", 4: "za_mm04", 5: "za_mm05", 6: "za_mm06", 7: "za_mm07", 8: MM09,
+         9: MM09, 10: MM09, 11: "za_mm14", 12: "za_mm14", 13: "za_mm14", 14: "za_mm19", 15: "za_mm19",
          16: "za_mm24", 17: "za_mm24", 18: "za_mm30", 19: "za_mm30", 20: "za_mm38"}
 
 # (a zone held open while a mission needs it: [flags that start it], [flags that end it])
@@ -94,9 +97,13 @@ def area(n):
     return "WILD_ZONE_%d" % int(n)
 
 
+def opened(story, n):
+    """The story has opened zone n."""
+    return bool(story.story_flags.get(OPENS[n]))
+
+
 def open_zones(story, gate):
-    flags = story.story_flags
-    return [n for n in sorted(ZONES) if gate_of(n) == gate and flags.get(OPENS[n])]
+    return [n for n in sorted(ZONES) if gate_of(n) == gate and opened(story, n)]
 
 
 def pinned(story, gate):
