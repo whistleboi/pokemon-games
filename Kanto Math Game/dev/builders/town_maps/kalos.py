@@ -7518,3 +7518,46 @@ for _m in MAPS.values():   # (an item ball X's model table left bare: the ball's
             for _o in (_w if isinstance(_w, list) else [_w]):
                 if isinstance(_o, dict) and not _o.get("_look") and str((_o.get("event") or {}).get("flag", "")).startswith("xy_ball"):
                     _o["_look"] = "sheet:b2_item_ball.png"
+
+
+# ------------------------------------------------------------------------- O-Powers (12-14 canon gap G5, Jordan's pick)
+# Mr. Bonding gives X's O-Powers place by place (src/world/kalos_opowers.py BONDING): the Route 5 gate's first meeting gives
+# Attack + Defense; each hotel / Center he stands in gives its own; Cyllage's hotel and Cafe Introversion get him (X's,
+# missing here till now) - Hatching last, once you have all the others and a style of 190. The menu: the O-Powers key item.
+from src.world import kalos_opowers as _op   # noqa: E402
+
+_add_person(CYLLAGE["rooms"]["hotel_2f"], *_near_open(CYLLAGE["rooms"]["hotel_2f"], 4, 2),
+            _say("Mr. Bonding", "Mr. Bonding: Hello again, friend!", _look="sheet:kx_mr_bonding.png"))
+_CI = LUMIOSE_SOUTH["rooms"]["cafe_introversion"]
+_add_person(_CI, *_near_open(_CI, 6, 6), _say("Mr. Bonding", "Mr. Bonding: Hello again, friend!", _look="sheet:kx_mr_bonding.png"))
+_BOND_LINES = {"attack": "Mr. Bonding: Here - a little power to share. Use it when your Pokemon need a push!"}
+
+
+def _bonding(o, keys):
+    """Mr. Bonding's option (or the gate's scene) gives these O-Powers the first time; his own line after."""
+    again = list((o.get("event") or {}).get("lines") or ["Mr. Bonding: Hello again, friend!"])
+    say = ["Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."]
+    o["event"] = {"world": "kalos_opowers", "bonding": list(keys), "lines": say, "again": again}
+
+
+_hits = {}
+for (_area, _room), _keys in _op.BONDING.items():
+    _parts = [MAPS[_area]] + [sm["map"] for sm in MAPS[_area].get("story_maps") or []]
+    for _m in _parts:
+        _p = _m if not _room else _m["rooms"][_room]
+        if _room is None:   # (the Route 5 gate: his first meeting, a scene)
+            for _sc in _p.get("scenes") or []:
+                if _sc.get("flag") == "xy_mr_bonding":
+                    _sc["event"] = {"world": "kalos_opowers", "bonding": list(_keys),
+                                    "lines": ["Mr. Bonding: Oh, and these - O-Powers! Use them from your Bag whenever the gauge allows."]}
+                    _hits[(_area, _room)] = 1
+            continue
+        for _w in _p.get("people") or []:
+            for _o in (_w if isinstance(_w, list) else [_w]):
+                if isinstance(_o, dict) and _o.get("text") == "Mr. Bonding":
+                    _bonding(_o, _keys)
+                    if _area in ZA_AREAS:   # (X's, not Z-A's: the Lumiose maps share the save's flags)
+                        _o["condition"] = list(_o.get("condition") or []) + ["not:" + ZA_GO]
+                    _hits[(_area, _room)] = 1
+assert len(_hits) == len(_op.BONDING), sorted(set(_op.BONDING) - set(_hits))
+

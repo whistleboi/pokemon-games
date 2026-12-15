@@ -2433346,7 +2433346,7 @@
      "cc.........cc",
      "cc.....N.c.cc",
      "cc..........c",
-     "cc.......c.cc",
+     "cc....N..c.cc",
      "c..........cc",
      "c...N....c.cc",
      "c...........c",
@@ -2433393,6 +2433393,26 @@
        ]
       },
       "_look": "sheet:kx_gentleman.png"
+     },
+     {
+      "text": "Mr. Bonding",
+      "action": "EVENT",
+      "event": {
+       "world": "kalos_opowers",
+       "bonding": [
+        "hatching"
+       ],
+       "lines": [
+        "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
+       ],
+       "again": [
+        "Mr. Bonding: Hello again, friend!"
+       ]
+      },
+      "_look": "sheet:kx_mr_bonding.png",
+      "condition": [
+       "not:world:kalos_story:za_mode"
+      ]
      },
      {
       "text": "Woman at the table",
@@ -2437444,7 +2437464,17 @@
        5
       ]
      }
-    ]
+    ],
+    "event": {
+     "world": "kalos_opowers",
+     "bonding": [
+      "attack",
+      "defense"
+     ],
+     "lines": [
+      "Mr. Bonding: Oh, and these - O-Powers! Use them from your Bag whenever the gauge allows."
+     ]
+    }
    }
   ]
  },
@@ -2440689,7 +2440719,14 @@
       "text": "Mr. Bonding",
       "action": "EVENT",
       "event": {
+       "world": "kalos_opowers",
+       "bonding": [
+        "sp_atk"
+       ],
        "lines": [
+        "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
+       ],
+       "again": [
         "Mr. Bonding: Hello again, friend! Bonds make you stronger - remember that!"
        ]
       },
@@ -2448997,7 +2449034,14 @@
       "text": "Mr. Bonding",
       "action": "EVENT",
       "event": {
+       "world": "kalos_opowers",
+       "bonding": [
+        "sp_def"
+       ],
        "lines": [
+        "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
+       ],
+       "again": [
         "Mr. Bonding: Hello again! Every bond you make is a power of its own."
        ]
       },
@@ -2453262,7 +2453306,7 @@
     "art": [
      "cccccccccccccccccccccccccc",
      "c....N.ccccccccccccccccccc",
-     "c.......cccccccccccccccccc",
+     "c...N...cccccccccccccccccc",
      "c.......cccccccccccccccccc",
      "c...c....................c",
      "cvvvc....................c",
@@ -2453314,6 +2453358,23 @@
        ]
       },
       "_look": "sheet:kx_gentleman.png"
+     },
+     {
+      "text": "Mr. Bonding",
+      "action": "EVENT",
+      "event": {
+       "world": "kalos_opowers",
+       "bonding": [
+        "prize"
+       ],
+       "lines": [
+        "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
+       ],
+       "again": [
+        "Mr. Bonding: Hello again, friend!"
+       ]
+      },
+      "_look": "sheet:kx_mr_bonding.png"
      },
      {
       "text": "Tourist",
@@ -2455006,8 +2455067,15 @@
       "text": "Mr. Bonding",
       "action": "EVENT",
       "event": {
+       "world": "kalos_opowers",
+       "bonding": [
+        "speed"
+       ],
        "lines": [
-        "Mr. Bonding: Hello again!"
+        "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
+       ],
+       "again": [
+        "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
        ]
       },
       "_look": "sheet:kx_mr_bonding.png"
@@ -2455541,8 +2455609,15 @@
          "text": "Mr. Bonding",
          "action": "EVENT",
          "event": {
+          "world": "kalos_opowers",
+          "bonding": [
+           "speed"
+          ],
           "lines": [
-           "Mr. Bonding: Hello again!"
+           "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
+          ],
+          "again": [
+           "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
           ]
          },
          "_look": "sheet:kx_mr_bonding.png"
@@ -2456096,8 +2456171,15 @@
          "text": "Mr. Bonding",
          "action": "EVENT",
          "event": {
+          "world": "kalos_opowers",
+          "bonding": [
+           "speed"
+          ],
           "lines": [
-           "Mr. Bonding: Hello again!"
+           "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
+          ],
+          "again": [
+           "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
           ]
          },
          "_look": "sheet:kx_mr_bonding.png"
@@ -2457846,7 +2457928,14 @@
       "text": "Mr. Bonding",
       "action": "EVENT",
       "event": {
+       "world": "kalos_opowers",
+       "bonding": [
+        "critical"
+       ],
        "lines": [
+        "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
+       ],
+       "again": [
         "Mr. Bonding: Hello once more!"
        ]
       },
@@ -2461795,7 +2461884,14 @@
       "text": "Mr. Bonding",
       "action": "EVENT",
       "event": {
+       "world": "kalos_opowers",
+       "bonding": [
+        "befriending"
+       ],
        "lines": [
+        "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
+       ],
+       "again": [
         "Mr. Bonding: Hello again!"
        ]
       },
@@ -2469975,12 +2470071,22 @@
       "text": "Mr. Bonding",
       "action": "EVENT",
       "event": {
+       "world": "kalos_opowers",
+       "bonding": [
+        "bargain"
+       ],
        "lines": [
+        "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
+       ],
+       "again": [
         "Hello! I'm Mr. Bonding, and I share the power of connecting with others.",
         "Bonds between people and Pokemon are a power all their own!"
        ]
       },
-      "_look": "sheet:kx_mr_bonding.png"
+      "_look": "sheet:kx_mr_bonding.png",
+      "condition": [
+       "not:world:kalos_story:za_mode"
+      ]
      },
      {
       "text": "Woman",
@@ -2486599,7 +2486705,14 @@
       "text": "Mr. Bonding",
       "action": "EVENT",
       "event": {
+       "world": "kalos_opowers",
+       "bonding": [
+        "encounter"
+       ],
        "lines": [
+        "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
+       ],
+       "again": [
         "Mr. Bonding: Hello again!"
        ]
       },
@@ -2491297,7 +2491410,14 @@
       "text": "Mr. Bonding",
       "action": "EVENT",
       "event": {
+       "world": "kalos_opowers",
+       "bonding": [
+        "accuracy"
+       ],
        "lines": [
+        "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
+       ],
+       "again": [
         "Mr. Bonding: Hello once more!"
        ]
       },
@@ -2498659,7 +2498779,14 @@
       "text": "Mr. Bonding",
       "action": "EVENT",
       "event": {
+       "world": "kalos_opowers",
+       "bonding": [
+        "exp"
+       ],
        "lines": [
+        "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
+       ],
+       "again": [
         "Mr. Bonding: Hello once more!"
        ]
       },
@@ -2504048,7 +2504175,14 @@
       "text": "Mr. Bonding",
       "action": "EVENT",
       "event": {
+       "world": "kalos_opowers",
+       "bonding": [
+        "stealth"
+       ],
        "lines": [
+        "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
+       ],
+       "again": [
         "Mr. Bonding: Hello once more! Quiet steps, fewer meetings."
        ]
       },
@@ -2506807,7 +2506941,14 @@
       "text": "Mr. Bonding",
       "action": "EVENT",
       "event": {
+       "world": "kalos_opowers",
+       "bonding": [
+        "pp"
+       ],
        "lines": [
+        "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
+       ],
+       "again": [
         "Mr. Bonding: Hello once more!"
        ]
       },
