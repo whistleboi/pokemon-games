@@ -2615560,7 +2615560,7 @@
    {
     "text": "Tuli",
     "action": "EVENT",
-    "_look": "sheet:hi_villager_f.png",
+    "_look": "sheet:hi_tuli.png",
     "event": {
      "world": "hisui_craft",
      "tuli": true,

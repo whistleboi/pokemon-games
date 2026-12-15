@@ -3081,7 +3081,7 @@ _add(JUB, "JUBILIFE_VILLAGE", 33, 10, _ev("Lucille", "sheet:hi_elder_f3.png", {"
 _door(JUB, 63, 30, "house", "clothier", _letters)
 # Tuli's cart (G4, 12-14: the Ginkgo Guild's plants and Berries, more after each mission - src/world/hisui_craft.py
 # TULI_STOCK; PLA: from Mission 8, between Galaxy Hall and your quarters). Tuli has no sheet yet: a villager stands in.
-_add(JUB, "HISUI_JUBILIFE", *_jfree(54, 26), _ev("Tuli", V_F, {"world": "hisui_craft", "tuli": True, "lines": []}, ["hi_m8"]))
+_add(JUB, "HISUI_JUBILIFE", *_jfree(54, 26), _ev("Tuli", "sheet:hi_tuli.png", {"world": "hisui_craft", "tuli": True, "lines": []}, ["hi_m8"]))
 _door(JUB, 58, 30, "house", "hairdresser", _letters)
 JUB["rooms"]["clothier"] = _room("CLOTHIER", (63, 30))
 JUB["rooms"]["hairdresser"] = _room("HAIRDRESSER", (58, 30))
