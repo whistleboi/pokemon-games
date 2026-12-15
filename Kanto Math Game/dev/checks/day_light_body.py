@@ -221,4 +221,29 @@ by_day = mean(g.screen)
 check(sum(at_night) < sum(by_day) * 0.8, f"Los Platos walked: darker at 23:00 than at noon ({tuple(round(c) for c in at_night)} vs {tuple(round(c) for c in by_day)})")
 DL._minute = real
 
+print("10) Hisui: Legends: Arceus's light, area by area")
+he = data.get("HISUI") or {}
+check(len(he.get("sets") or {}) >= 6 and "light.gfpak" in he.get("from", ""), f"an area light set each: {sorted(he.get('sets') or {})}")
+check("lifted" in he.get("from", "") and he.get("maps", {}).get("ASPIRATION_HILL") == "ha_area01" and he.get("maps", {}).get("ARENAS_APPROACH") == "ha_area05",
+      "maps take their area's set by their scene's sky; lifted for the game's exposure (Jordan: Lifted)")
+check(DL.light(g, "HISUI", "ASPIRATION_HILL", H(15)) is None and DL.light(g, "HISUI", "HISUI_JUBILIFE", H(14)) is None, "12:00-18:00: as drawn")
+hm = DL.light(g, "HISUI", "ASPIRATION_HILL", H(8))
+check(hm and all(0.6 < c < 0.95 for c in hm), f"8:00: the softer morning {hm}")
+hv = DL.light(g, "HISUI", "ASPIRATION_HILL", H(19, 30))
+check(hv and hv[0] > hv[1] > hv[2], f"19:30: the orange evening {hv}")
+hn = DL.light(g, "HISUI", "ASPIRATION_HILL", H(23)); hi = DL.light(g, "HISUI", "ARENAS_APPROACH", H(23))
+check(hn and hi and sum(hi) > sum(hn), f"23:00: the Icelands' snow night lighter than the Fieldlands' ({hi} vs {hn})")
+check(DL.light(g, "HISUI", "HISUI_JUBILIFE", H(23)) == tuple(he["keys"][0][1]), "Jubilife (no scene of its own name): the entry's own keys, Jubilife's area")
+story.starting_region = "HISUI"
+story.current_area_key = "HISUI_JUBILIFE"; story.story_flags["visited_HISUI_JUBILIFE"] = True; story.story_flags["hi_village_seen"] = True
+g.walk_town_pos = None; g.walk_town_room = None
+DL._minute = lambda t=None: float(H(23)) if t is None else real(t)
+g.change_state(CityState(g)); settle()
+at_night = mean(g.screen)
+DL._minute = lambda t=None: float(H(14)) if t is None else real(t)
+settle(4)
+by_day = mean(g.screen)
+check(sum(at_night) < sum(by_day) * 0.8, f"Jubilife walked: darker at 23:00 than at 14:00 ({tuple(round(c) for c in at_night)} vs {tuple(round(c) for c in by_day)})")
+DL._minute = real
+
 print(f"##### {len(fails)} failures")
