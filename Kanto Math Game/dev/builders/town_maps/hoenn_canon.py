@@ -1199,8 +1199,46 @@ def _g11_stages(maps):
         "HOENN_ROUTE_101": _oc.stage("z23", [((95, 147), (9, 13)), ((105, 157), (15, 19))]),
         "HOENN_ROUTE_102": _oc.stage("z24", [((120, 136), (1, 8)), ((130, 146), (8, 15))]),
         "PETALBURG_CITY": _oc.stage("z13", _oc.zone_pairs(13))}
+    # Bundle 5 (12-15): the mid-game's walked scenes. Towns and routes by their doors / ways out (oras_cast.zone_pairs,
+    # else by hand from a top view of the stage: ORAS spot -> ours); a room or floor by its own corners or the scene's
+    # spot. Left flat: Mauville (Emerald's town, ORAS's is a covered mall) and the Battle Frontier (Emerald's; ORAS has none).
+    hide = {"OMEGA_RUBY": _oc.stage("z171", [((40, 70), (17, 12)), ((50, 75), (27, 17))], indoor=True),
+            "ALPHA_SAPPHIRE": _oc.stage("z94", [((40, 70), (17, 12)), ((50, 75), (27, 17))], indoor=True)}
+    stages.update({
+        "HOENN_RUSTURF_TUNNEL": _oc.stage("z75", [((14, 20), (4, 10)), ((39, 34), (18, 20)), ((59, 27), (29, 16))], indoor=True),
+        ("HOENN_ROUTE_110", "floor", 0): _oc.stage("z33", [((57, 84), (34, 55)), ((67, 94), (44, 65))]),   # (ORAS's rival by the water)
+        "HOENN_ROUTE_111": _oc.stage("z37", [((222, 206), (13, 113)), ((232, 216), (23, 123))]),   # (the Winstrates' door)
+        "HOENN_ROUTE_112": _oc.stage("z39", _oc.zone_pairs(39)),
+        "HOENN_ROUTE_113": _oc.stage("z40", [((254, 89), (33, 5)), ((338, 100), (88, 9)), ((222, 100), (0, 10))]),
+        "HOENN_ROUTE_114": _oc.stage("z41", _oc.zone_pairs(41)),
+        ("HOENN_METEOR_FALLS", "floor", 0): _oc.stage("z71", [((20, 64), (6, 39)), ((58, 35), (27, 18)), ((41, 27), (12, 12))], indoor=True),
+        "HOENN_MT_CHIMNEY": _oc.stage("z83", [((31, 61), (17, 36)), ((41, 71), (27, 46))]),
+        "HOENN_ROUTE_118": _oc.stage("z45", [((81, 96), (0, 9)), ((199, 84), (58, 0)), ((245, 100), (79, 11))]),
+        "HOENN_ROUTE_119": _oc.stage("z46", [((90, 131), (6, 32)), ((155, 99), (39, 8))]),
+        "HOENN_ROUTE_120": _oc.stage("z48", [((91, 100), (0, 8)), ((106, 119), (8, 15)), ((158, 257), (39, 90))]),
+        "HOENN_ROUTE_121": _oc.stage("z50", [((59, 10), (37, 5)), ((1, 17), (0, 9)), ((130, 13), (79, 6))]),
+        ("HOENN_MT_PYRE", "floor", 1): _oc.stage("z91", [((40, 15), (22, 5)), ((38, 62), (22, 31)), ((19, 46), (9, 23))]),
+        "HOENN_ROUTE_123": _oc.stage("z52", [((265, 94), (22, 6)), ((458, 86), (119, 0)), ((240, 100), (0, 11))]),
+        ("HOENN_ROUTE_128", "floor", 0): _oc.stage("z57", [((327, 178), (40, 22)), ((337, 188), (50, 32))]),
+        ("HOENN_TEAM_HIDEOUT", "floor", 2): {"versions": hide},
+        "RUSTBORO_CITY": _oc.stage("z16", _oc.zone_pairs(16)),
+        "SLATEPORT_CITY": _oc.stage("z14", _oc.zone_pairs(14)),
+        ("SLATEPORT_CITY", "room", "shipyard"): _oc.stage("z276", [((2, 3), (0, 1)), ((17, 14), (20, 14))], indoor=True),
+        "FALLARBOR_TOWN": _oc.stage("z10", _oc.zone_pairs(10)),
+        "FORTREE_CITY": _oc.stage("z17", _oc.zone_pairs(17)),
+        "LILYCOVE_CITY": _oc.stage("z18", _oc.zone_pairs(18)),
+        "MOSSDEEP_CITY": _oc.stage("z19", [((229, 159), (38, 8)), ((230, 172), (37, 17)), ((206, 159), (19, 9))]),
+        "SOOTOPOLIS_CITY": _oc.stage("z20", [((90, 59), (43, 31)), ((35, 59), (17, 29)), ((61, 70), (31, 32)), ((29, 17), (9, 6)),
+                                              ((89, 23), (45, 6)), ((25, 34), (9, 17)), ((94, 40), (44, 17)), ((25, 51), (9, 26)),
+                                              ((110, 58), (53, 28)), ((22, 69), (8, 35)), ((104, 52), (48, 25))]),
+        ("EVER_GRANDE_CITY", "room", "league_champion"): _oc.stage("z358", [((20, 12), (6, 5)), ((20, 34), (6, 12)), ((30, 12), (16, 5))], indoor=True),
+        ("EVER_GRANDE_CITY", "room", "hall_of_fame"): _oc.stage("z359", [((15, 58), (7, 16)), ((14, 5), (7, 2)), ((25, 30), (17, 9))], indoor=True)})
     for key, st in stages.items():
-        for sc in (maps.get(key) or {}).get("scenes") or []:
+        k, kind, which = key if isinstance(key, tuple) else (key, None, None)
+        m = maps.get(k) or {}
+        part = m if kind is None else ((m.get("floors") or [])[which] if kind == "floor" and len(m.get("floors") or []) > which
+                                       else (m.get("rooms") or {}).get(which) if kind == "room" else None)
+        for sc in (part or {}).get("scenes") or []:
             if not sc.get("stage3d") and not str(sc.get("flag", "")).startswith("delta_"):
                 sc["stage3d"] = st
 

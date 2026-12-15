@@ -997,4 +997,21 @@ check(_ok and any("Route 103" in l for l in said) and any("Pok\u00e9dex" in l fo
       and _sc4 is not None and not _sc4.actors,
       f"Birch's lab: you walk up, he gives the Pok\u00e9dex, your rival the Balls and heads out ({story.balls_left - _balls} Balls, {said[:1]})")
 story.story_flags.clear(); story.story_flags.update(_keep)
+print("u) G11 bundle 5: every walked Hoenn scene on ORAS's places (left flat: Mauville, the Frontier - Emerald's own - and the Trick House)")
+_TOWNS5 = "LITTLEROOT_TOWN OLDALE_TOWN PETALBURG_CITY RUSTBORO_CITY DEWFORD_TOWN SLATEPORT_CITY VERDANTURF_TOWN FALLARBOR_TOWN LAVARIDGE_TOWN FORTREE_CITY LILYCOVE_CITY MOSSDEEP_CITY SOOTOPOLIS_CITY PACIFIDLOG_TOWN EVER_GRANDE_CITY".split()
+_flat5, _n5 = [], 0
+for _k, _m in MAPS.items():
+    if not (_k.startswith("HOENN") or _k in _TOWNS5) or "TRICK_HOUSE" in _k or _k == "HOENN_BATTLE_FRONTIER":
+        continue
+    for _part in [_m] + list((_m.get("rooms") or {}).values()) + list(_m.get("floors") or []):
+        for _scx in _part.get("scenes") or []:
+            if _scx.get("flag") == "delta_ending_seen":
+                continue
+            _st5 = _scx.get("stage3d") or {}
+            _all5 = list((_st5.get("versions") or {}).values()) or [_st5]
+            if all(v.get("stage") and os.path.exists("assets/3d/hoenn_scenes/%s.npz" % v["stage"]) and len(v.get("fit") or []) == 4 for v in _all5):
+                _n5 += 1
+            else:
+                _flat5.append((_k, _scx.get("flag") or _scx.get("who")))
+check(_n5 >= 85 and not _flat5, f"{_n5} walked scenes on ORAS's places; flat: {_flat5}")
 print(f"\n##### {fails} failures")
