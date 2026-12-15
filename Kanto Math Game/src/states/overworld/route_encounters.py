@@ -724,6 +724,8 @@ class RouteEncounters:
             from src.world import paldea_raids
             den, rng = paldea_raids.den(self.game, self.game.story_manager.current_area_key, den), paldea_raids.rng_for(item)
         star = self._roll_raid_star() if rng is random else self._roll_raid_star(rng)
+        from src.world import galar_watts as _gw   # (a Wishing Piece thrown into a Galar den: a 4- or 5-star raid, G11 12-15)
+        star = (_gw.wish_star(self.game.story_manager) if _gw.galar(self.game.story_manager) else None) or star
         while star > 1 and not den.get(str(star)):
             star -= 1
         table = den.get(str(star))
@@ -778,6 +780,8 @@ class RouteEncounters:
 
         intro = [f"A {star}★ Max Raid Battle!",
                  f"{'A Gigantamax' if gmax else 'A Dynamax'} {base_name} burst out of the den!"]
+        from src.world import galar_watts as _gw   # (a Galar den pays its Watts the day's first time: G11 12-15)
+        intro = _gw.at_den(self.game.story_manager) + intro
         if tera is not None:   # (its Tera Type from the game's table, else one of its own types; it Terastallizes as it comes out)
             tt = str(((tera.get(str(star)) or {}).get(str(pid))) or random.choice(list(pokemon.types or ["NORMAL"]))).upper()
             pokemon.tera_type, pokemon._story_tera, pokemon.raid_kind = tt, True, "tera"

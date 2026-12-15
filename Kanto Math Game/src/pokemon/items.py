@@ -129,6 +129,7 @@ FIELD = {
     "VS_SEEKER": {"seeker": True, "keep": True, "price": 0, "text": "Use it out on a route: trainers you've beaten today may want a rematch. It recharges as you walk."},
     "C_GEAR": {"cgear": True, "keep": True, "price": 0, "text": "Black 2's C-Gear: off to the Entralink from routes and towns, your Pass Powers, a Funfest Mission's progress."},   # (12-13: src/world/funfest.py)
     "O_POWERS": {"world_item": "kalos_opowers", "keep": True, "price": 0, "text": "X's O-Powers: use one from the energy gauge - Capture, Exp. Point, Encounter and more, from Mr. Bonding."},   # (12-14: src/world/kalos_opowers.py)
+    "WISHING_PIECE": {"world_item": "galar_watts", "price": 3000, "text": "A little pink stone. Throw it into a Pokemon Den and the den glows: its Watts again, and a strong Dynamax Pokemon is drawn out."},   # (Galar G11 12-15: src/world/galar_watts.py)
     "ROTOM_CATALOG": {"world_item": "galar_rotom", "keep": True, "price": 0, "text": "A catalog of appliances Rotom can slip into. Pick one and a Rotom in your team changes form."},   # (Galar G3 12-14: src/world/galar_rotom.py)
     "HOLO_CASTER": {"holo": True, "keep": True, "price": 0, "text": "X's Holo Caster: the Holo Clips you've been sent, kept to watch again."},   # (12-14: kalos_story.holo_caster)
     "MEDAL_BOX": {"medals": True, "keep": True, "price": 0, "text": "A box for the Medals Mr. Medal gives you. Open it to see them."},   # (B2W2's Medal Rally, starter set: src/world/medals.py; 11-20)
@@ -495,7 +496,6 @@ VALUABLES = {"NUGGET": {"price": 10000, "text": "A nugget of pure gold. Sell it 
              "TINY_MUSHROOM": {"price": 500, "text": "A small, rare mushroom collectors love. Sell it for a little money."},
              "BIG_MUSHROOM": {"price": 5000, "text": "A big, rare mushroom collectors love. Sell it for a good price."},
              "HEART_SCALE": {"price": 100, "text": "A pretty, heart-shaped scale that shines like a rainbow."},
-             "WISHING_PIECE": {"price": 3000, "text": "A little pink stone. Throw it into a Pokemon Den, they say, and a Dynamax Pokemon is drawn out."},
              "BIG_NUGGET": {"price": 40000, "text": "A big nugget of pure gold. Sell it for a lot of money."},
              "COMET_SHARD": {"price": 60000, "text": "A shard that fell with a comet. Sell it for a lot of money."},
              "BALM_MUSHROOM": {"price": 50000, "text": "A rare mushroom with a lovely smell. Sell it for a lot of money."},

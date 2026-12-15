@@ -427,6 +427,15 @@ Battle Stadium, Rotom Rally's board, the Boutique and the Hairdresser (shop rule
       Check: galar_g10.
 - [ ] G11. Watts (may take two): a Watts wallet, dens and Wishing Pieces pay Watts, the Watt Traders' daily stock (TRs,
       items), the Digging Duo for Watts (src/world/galar_dig.py), the Rotom Bike upgrades. Before G13's Cram-o-matic.
+      Batch 1 DONE 12-15 (src/world/galar_watts.py, builder town_maps/galar_watts.py, check galar_g11): the wallet (flag
+      gl_watts); a Galar Max Raid den pays 300 W (2,000 after Eternatus) the day's first time per map (ours: dens are the
+      map's MAX RAID, not single dens); a Wishing Piece from the Bag in a den area: its Watts again + a 4-5 star raid; nine
+      Watt Traders (7 Wild Area beside the breeders, Fields of Honor, Snowslide Slope) with Bulbapedia's daily TR / ball
+      rule (TRs = our TMs; the 6 TR moves without a TM left out), the Isle's fixed stock, the Tundra's ten TRs + daily
+      highlight (its pattern ours); the Digging Duo at 500 W. Icons copied from Everlasting X: Wishing Piece, six Sweets,
+      Pewter Crunchies. Sprites wanted: Bread, Sausages, Packaged Curry, Moomoo Cheese (no art in our sources).
+      Batch 2 left: the Rotom Bike upgrades (1,000 / 3,000 / 5,000 W - our bike has no turbo yet), Brilliant Pokemon's
+      Watts, maybe the Rotom Rally.
 - [ ] G12. Dynamax in full (may take two): Dynamax Level 0-10 + Dynamax Candy, Max Soup's G-Max Factor (Isle), the
       Dynamax Crystals' raids, Isle / Tundra trainers who Dynamax (now narrated).
 - [ ] G13. Isle of Armor extras (two batches): the Cram-o-matic (Watts; its Bottle Cap recipes kept, Jordan 12-14), Restricted Sparring (the Dojo's single-type

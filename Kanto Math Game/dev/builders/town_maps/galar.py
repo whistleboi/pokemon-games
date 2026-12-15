@@ -1649,8 +1649,8 @@ for _p in GEO["WILD_AREA_NORTH"]["people"]:
     _used[_p["look"]] = _n + 1
     _add(WN, _p["x"], _p["y"], _say(_WA_LOOK_NAME[_p["look"]], _WA_CHAT[_p["look"]][_n % 2],
                                     _look=STAND_INS[_p["look"]], no_tag=True))
-# (the Digging Duo dig for money - Watts aren't built: src/world/galar_dig.py; Jordan 12-07, so Sword's second Fossilized
-#  Drake is found as in the games)
+# (the Digging Duo: 500 W a dig since G11 12-15 - src/world/galar_dig.py; Jordan 12-07: Sword's second Fossilized
+#  Drake is found here, as in the games)
 _add(WN, 215, 235, {"text": "Digger", "action": "EVENT", "event": {"world": "galar_dig", "brother": "skill", "lines": [
     "Skill brother: My brother digs steady. Me? Some days one find, some days a mountain of 'em!"]},
     "_look": STAND_INS["tr0049_00_wondervogel"]})
@@ -3588,6 +3588,8 @@ exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gala
 # 12-07: the Centers' second clerks, BP exchange and townsfolk from Shield's file - its own file too.
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "galar_centers.py"), encoding="utf-8").read(),
              "galar_centers.py", "exec"))
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "galar_watts.py"), encoding="utf-8").read(),
+             "galar_watts.py", "exec"))   # (the Watt Traders: G11 12-15)
 MAPS = {"POSTWICK": PW, "GALAR_ROUTE_1": R1, "WEDGEHURST": WH, "GALAR_ROUTE_2": R2, "GALAR_ROUTE_2_LAKESIDE": LK,
         "SLUMBERING_WEALD": WD, "WILD_AREA": WA, "MOTOSTOKE": MO, "GALAR_ROUTE_3": R3, "GALAR_MINE": GM,
         "GALAR_ROUTE_4": R4, "TURFFIELD": TF, "GALAR_ROUTE_5": R5, "HULBURY": HU,
