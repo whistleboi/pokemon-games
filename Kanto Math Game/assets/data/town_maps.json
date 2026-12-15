@@ -2822819,14 +2822819,25 @@
      {
       "text": "Sure Cans",
       "action": "EVENT",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "lines": [
-        "Clerk: Welcome to Sure Cans! Have a look around.",
-        "Clerk: Our shelves are all picnic ingredients - perfect for sandwiches on the road.",
-        "Clerk: (Making sandwiches isn't open yet - come back another time!)"
+        "Clerk: Welcome to Sure Cans! Have a look around. Our shelves are all picnic ingredients - perfect for sandwiches!"
+       ],
+       "stock": [
+        "TOMATO$100",
+        "CHERRY_TOMATOES$120",
+        "PICKLE$90",
+        "RICE$280",
+        "NOODLES$280",
+        "BANANA$80",
+        "STRAWBERRY$140",
+        "APPLE$130",
+        "KIWI$180",
+        "PINEAPPLE$250",
+        "JALAPENO$220"
        ]
-      },
-      "_look": "sheet:b2_c79.png"
+      }
      }
     ],
     "edge_to": {},
@@ -2822843,7 +2822854,7 @@
      "ccccccccccccccccccccccc",
      "cccccc.......cccccccccc",
      "cccccc.......c.ccc.cccc",
-     "cccccc.....N.c.ccc.cccc",
+     "cccccc..N..N.cNccc.cccc",
      "cccccc.......c.......cc",
      "cccccc.......c.ccc..ccc",
      "cccccc.......c.ccc.cccc",
@@ -2822880,11 +2822891,72 @@
       "action": "EVENT",
       "_look": "sheet:b2_c79.png",
       "event": {
+       "lines": [
+        "Clerk: Sandwich makings, fresh from the oven's neighbours!"
+       ],
+       "stock": [
+        "MAYONNAISE$120",
+        "KETCHUP$110",
+        "MUSTARD$130",
+        "BUTTER$250",
+        "PEANUT_BUTTER$300",
+        "SALT$90",
+        "PEPPER$100",
+        "YOGURT$140",
+        "WHIPPED_CREAM$200",
+        "CREAM_CHEESE$280",
+        "JAM$120",
+        "MARMALADE$260",
+        "OLIVE_OIL$300",
+        "LETTUCE$90",
+        "ONION$130",
+        "HAM$170",
+        "CHEESE$120"
+       ]
+      }
+     },
+     {
+      "text": "Artisan Bakery",
+      "action": "EVENT",
+      "_look": "sheet:b2_c79.png",
+      "event": {
        "world": "meals",
        "meal": "bakery",
        "shop": "Artisan Bakery",
        "lines": [
         "Clerk: Welcome to Artisan Bakery! Take a seat - what can I get you?"
+       ]
+      }
+     },
+     {
+      "text": "Deli Cioso",
+      "action": "EVENT",
+      "_look": "sheet:b2_c79.png",
+      "event": {
+       "lines": [
+        "Clerk: Welcome to Deli Cioso! Meats, fillets and more for your sandwiches."
+       ],
+       "stock": [
+        "CHILI_SAUCE$320",
+        "VINEGAR$300",
+        "CUCUMBER$130",
+        "RED_ONION$230",
+        "GREEN_BELL_PEPPER$230",
+        "RED_BELL_PEPPER$240",
+        "YELLOW_BELL_PEPPER$240",
+        "AVOCADO$180",
+        "BACON$150",
+        "PROSCIUTTO$200",
+        "CHORIZO$150",
+        "HERBED_SAUSAGE$400",
+        "HAMBURGER$380",
+        "SMOKED_FILLET$330",
+        "FRIED_FILLET$360",
+        "EGG$80",
+        "POTATO_TORTILLA$250",
+        "POTATO_SALAD$110",
+        "WATERCRESS$270",
+        "BASIL$280"
        ]
       }
      }
@@ -2822903,7 +2822975,7 @@
      "ccccccccccccccccccccccc",
      "cccccc.......cccccccccc",
      "cccccc.......c.ccc.cccc",
-     "cccccc.....N.c.ccc.cccc",
+     "cccccc..N..N.cNccc.cccc",
      "cccccc.......c.......cc",
      "cccccc.......c.ccc..ccc",
      "cccccc.......c.ccc.cccc",
@@ -2822940,11 +2823012,72 @@
       "action": "EVENT",
       "_look": "sheet:b2_c79.png",
       "event": {
+       "lines": [
+        "Clerk: Sandwich makings, fresh from the oven's neighbours!"
+       ],
+       "stock": [
+        "MAYONNAISE$120",
+        "KETCHUP$110",
+        "MUSTARD$130",
+        "BUTTER$250",
+        "PEANUT_BUTTER$300",
+        "SALT$90",
+        "PEPPER$100",
+        "YOGURT$140",
+        "WHIPPED_CREAM$200",
+        "CREAM_CHEESE$280",
+        "JAM$120",
+        "MARMALADE$260",
+        "OLIVE_OIL$300",
+        "LETTUCE$90",
+        "ONION$130",
+        "HAM$170",
+        "CHEESE$120"
+       ]
+      }
+     },
+     {
+      "text": "Artisan Bakery",
+      "action": "EVENT",
+      "_look": "sheet:b2_c79.png",
+      "event": {
        "world": "meals",
        "meal": "bakery",
        "shop": "Artisan Bakery",
        "lines": [
         "Clerk: Welcome to Artisan Bakery! Take a seat - what can I get you?"
+       ]
+      }
+     },
+     {
+      "text": "Deli Cioso",
+      "action": "EVENT",
+      "_look": "sheet:b2_c79.png",
+      "event": {
+       "lines": [
+        "Clerk: Welcome to Deli Cioso! Meats, fillets and more for your sandwiches."
+       ],
+       "stock": [
+        "CHILI_SAUCE$320",
+        "VINEGAR$300",
+        "CUCUMBER$130",
+        "RED_ONION$230",
+        "GREEN_BELL_PEPPER$230",
+        "RED_BELL_PEPPER$240",
+        "YELLOW_BELL_PEPPER$240",
+        "AVOCADO$180",
+        "BACON$150",
+        "PROSCIUTTO$200",
+        "CHORIZO$150",
+        "HERBED_SAUSAGE$400",
+        "HAMBURGER$380",
+        "SMOKED_FILLET$330",
+        "FRIED_FILLET$360",
+        "EGG$80",
+        "POTATO_TORTILLA$250",
+        "POTATO_SALAD$110",
+        "WATERCRESS$270",
+        "BASIL$280"
        ]
       }
      }
@@ -2822963,7 +2823096,7 @@
      "ccccccccccccccccccccccc",
      "cccccc.......cccccccccc",
      "cccccc.......c.ccc.cccc",
-     "cccccc.....N.c.ccc.cccc",
+     "cccccc..N..N.cNccc.cccc",
      "cccccc.......c.......cc",
      "cccccc.......c.ccc..ccc",
      "cccccc.......c.ccc.cccc",
@@ -2823000,11 +2823133,72 @@
       "action": "EVENT",
       "_look": "sheet:b2_c79.png",
       "event": {
+       "lines": [
+        "Clerk: Sandwich makings, fresh from the oven's neighbours!"
+       ],
+       "stock": [
+        "MAYONNAISE$120",
+        "KETCHUP$110",
+        "MUSTARD$130",
+        "BUTTER$250",
+        "PEANUT_BUTTER$300",
+        "SALT$90",
+        "PEPPER$100",
+        "YOGURT$140",
+        "WHIPPED_CREAM$200",
+        "CREAM_CHEESE$280",
+        "JAM$120",
+        "MARMALADE$260",
+        "OLIVE_OIL$300",
+        "LETTUCE$90",
+        "ONION$130",
+        "HAM$170",
+        "CHEESE$120"
+       ]
+      }
+     },
+     {
+      "text": "Artisan Bakery",
+      "action": "EVENT",
+      "_look": "sheet:b2_c79.png",
+      "event": {
        "world": "meals",
        "meal": "bakery",
        "shop": "Artisan Bakery",
        "lines": [
         "Clerk: Welcome to Artisan Bakery! Take a seat - what can I get you?"
+       ]
+      }
+     },
+     {
+      "text": "Deli Cioso",
+      "action": "EVENT",
+      "_look": "sheet:b2_c79.png",
+      "event": {
+       "lines": [
+        "Clerk: Welcome to Deli Cioso! Meats, fillets and more for your sandwiches."
+       ],
+       "stock": [
+        "CHILI_SAUCE$320",
+        "VINEGAR$300",
+        "CUCUMBER$130",
+        "RED_ONION$230",
+        "GREEN_BELL_PEPPER$230",
+        "RED_BELL_PEPPER$240",
+        "YELLOW_BELL_PEPPER$240",
+        "AVOCADO$180",
+        "BACON$150",
+        "PROSCIUTTO$200",
+        "CHORIZO$150",
+        "HERBED_SAUSAGE$400",
+        "HAMBURGER$380",
+        "SMOKED_FILLET$330",
+        "FRIED_FILLET$360",
+        "EGG$80",
+        "POTATO_TORTILLA$250",
+        "POTATO_SALAD$110",
+        "WATERCRESS$270",
+        "BASIL$280"
        ]
       }
      }
@@ -2824797,14 +2824991,25 @@
      {
       "text": "Sure Cans",
       "action": "EVENT",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "lines": [
-        "Clerk: Welcome to Sure Cans! Have a look around.",
-        "Clerk: Our shelves are all picnic ingredients - perfect for sandwiches on the road.",
-        "Clerk: (Making sandwiches isn't open yet - come back another time!)"
+        "Clerk: Welcome to Sure Cans! Have a look around. Our shelves are all picnic ingredients - perfect for sandwiches!"
+       ],
+       "stock": [
+        "TOMATO$100",
+        "CHERRY_TOMATOES$120",
+        "PICKLE$90",
+        "RICE$280",
+        "NOODLES$280",
+        "BANANA$80",
+        "STRAWBERRY$140",
+        "APPLE$130",
+        "KIWI$180",
+        "PINEAPPLE$250",
+        "JALAPENO$220"
        ]
-      },
-      "_look": "sheet:b2_c79.png"
+      }
      }
     ],
     "edge_to": {},
@@ -2835726,7 +2835931,7 @@
      "ccccccccccccccccccccccc",
      "cccccc.......cccccccccc",
      "cccccc.......c.ccc.cccc",
-     "cccccc.....N.c.ccc.cccc",
+     "cccccc..N..N.cNccc.cccc",
      "cccccc.......c.......cc",
      "cccccc.......c.ccc..ccc",
      "cccccc.......c.ccc.cccc",
@@ -2835763,11 +2835968,72 @@
       "action": "EVENT",
       "_look": "sheet:b2_c79.png",
       "event": {
+       "lines": [
+        "Clerk: Sandwich makings, fresh from the oven's neighbours!"
+       ],
+       "stock": [
+        "MAYONNAISE$120",
+        "KETCHUP$110",
+        "MUSTARD$130",
+        "BUTTER$250",
+        "PEANUT_BUTTER$300",
+        "SALT$90",
+        "PEPPER$100",
+        "YOGURT$140",
+        "WHIPPED_CREAM$200",
+        "CREAM_CHEESE$280",
+        "JAM$120",
+        "MARMALADE$260",
+        "OLIVE_OIL$300",
+        "LETTUCE$90",
+        "ONION$130",
+        "HAM$170",
+        "CHEESE$120"
+       ]
+      }
+     },
+     {
+      "text": "Artisan Bakery",
+      "action": "EVENT",
+      "_look": "sheet:b2_c79.png",
+      "event": {
        "world": "meals",
        "meal": "bakery",
        "shop": "Artisan Bakery",
        "lines": [
         "Clerk: Welcome to Artisan Bakery! Take a seat - what can I get you?"
+       ]
+      }
+     },
+     {
+      "text": "Deli Cioso",
+      "action": "EVENT",
+      "_look": "sheet:b2_c79.png",
+      "event": {
+       "lines": [
+        "Clerk: Welcome to Deli Cioso! Meats, fillets and more for your sandwiches."
+       ],
+       "stock": [
+        "CHILI_SAUCE$320",
+        "VINEGAR$300",
+        "CUCUMBER$130",
+        "RED_ONION$230",
+        "GREEN_BELL_PEPPER$230",
+        "RED_BELL_PEPPER$240",
+        "YELLOW_BELL_PEPPER$240",
+        "AVOCADO$180",
+        "BACON$150",
+        "PROSCIUTTO$200",
+        "CHORIZO$150",
+        "HERBED_SAUSAGE$400",
+        "HAMBURGER$380",
+        "SMOKED_FILLET$330",
+        "FRIED_FILLET$360",
+        "EGG$80",
+        "POTATO_TORTILLA$250",
+        "POTATO_SALAD$110",
+        "WATERCRESS$270",
+        "BASIL$280"
        ]
       }
      }
@@ -2847956,14 +2848222,25 @@
      {
       "text": "Sure Cans",
       "action": "EVENT",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "lines": [
-        "Clerk: Welcome to Sure Cans! Have a look around.",
-        "Clerk: Our shelves are all picnic ingredients - perfect for sandwiches on the road.",
-        "Clerk: (Making sandwiches isn't open yet - come back another time!)"
+        "Clerk: Welcome to Sure Cans! Have a look around. Our shelves are all picnic ingredients - perfect for sandwiches!"
+       ],
+       "stock": [
+        "TOMATO$100",
+        "CHERRY_TOMATOES$120",
+        "PICKLE$90",
+        "RICE$280",
+        "NOODLES$280",
+        "BANANA$80",
+        "STRAWBERRY$140",
+        "APPLE$130",
+        "KIWI$180",
+        "PINEAPPLE$250",
+        "JALAPENO$220"
        ]
-      },
-      "_look": "sheet:b2_c79.png"
+      }
      }
     ],
     "edge_to": {},
@@ -2847980,7 +2848257,7 @@
      "ccccccccccccccccccccccc",
      "cccccc.......cccccccccc",
      "cccccc.......c.ccc.cccc",
-     "cccccc.....N.c.ccc.cccc",
+     "cccccc..N..N.cNccc.cccc",
      "cccccc.......c.......cc",
      "cccccc.......c.ccc..ccc",
      "cccccc.......c.ccc.cccc",
@@ -2848017,11 +2848294,72 @@
       "action": "EVENT",
       "_look": "sheet:b2_c79.png",
       "event": {
+       "lines": [
+        "Clerk: Sandwich makings, fresh from the oven's neighbours!"
+       ],
+       "stock": [
+        "MAYONNAISE$120",
+        "KETCHUP$110",
+        "MUSTARD$130",
+        "BUTTER$250",
+        "PEANUT_BUTTER$300",
+        "SALT$90",
+        "PEPPER$100",
+        "YOGURT$140",
+        "WHIPPED_CREAM$200",
+        "CREAM_CHEESE$280",
+        "JAM$120",
+        "MARMALADE$260",
+        "OLIVE_OIL$300",
+        "LETTUCE$90",
+        "ONION$130",
+        "HAM$170",
+        "CHEESE$120"
+       ]
+      }
+     },
+     {
+      "text": "Artisan Bakery",
+      "action": "EVENT",
+      "_look": "sheet:b2_c79.png",
+      "event": {
        "world": "meals",
        "meal": "bakery",
        "shop": "Artisan Bakery",
        "lines": [
         "Clerk: Welcome to Artisan Bakery! Take a seat - what can I get you?"
+       ]
+      }
+     },
+     {
+      "text": "Deli Cioso",
+      "action": "EVENT",
+      "_look": "sheet:b2_c79.png",
+      "event": {
+       "lines": [
+        "Clerk: Welcome to Deli Cioso! Meats, fillets and more for your sandwiches."
+       ],
+       "stock": [
+        "CHILI_SAUCE$320",
+        "VINEGAR$300",
+        "CUCUMBER$130",
+        "RED_ONION$230",
+        "GREEN_BELL_PEPPER$230",
+        "RED_BELL_PEPPER$240",
+        "YELLOW_BELL_PEPPER$240",
+        "AVOCADO$180",
+        "BACON$150",
+        "PROSCIUTTO$200",
+        "CHORIZO$150",
+        "HERBED_SAUSAGE$400",
+        "HAMBURGER$380",
+        "SMOKED_FILLET$330",
+        "FRIED_FILLET$360",
+        "EGG$80",
+        "POTATO_TORTILLA$250",
+        "POTATO_SALAD$110",
+        "WATERCRESS$270",
+        "BASIL$280"
        ]
       }
      }
@@ -2848040,7 +2848378,7 @@
      "ccccccccccccccccccccccc",
      "cccccc.......cccccccccc",
      "cccccc.......c.ccc.cccc",
-     "cccccc.....N.c.ccc.cccc",
+     "cccccc..N..N.cNccc.cccc",
      "cccccc.......c.......cc",
      "cccccc.......c.ccc..ccc",
      "cccccc.......c.ccc.cccc",
@@ -2848077,11 +2848415,72 @@
       "action": "EVENT",
       "_look": "sheet:b2_c79.png",
       "event": {
+       "lines": [
+        "Clerk: Sandwich makings, fresh from the oven's neighbours!"
+       ],
+       "stock": [
+        "MAYONNAISE$120",
+        "KETCHUP$110",
+        "MUSTARD$130",
+        "BUTTER$250",
+        "PEANUT_BUTTER$300",
+        "SALT$90",
+        "PEPPER$100",
+        "YOGURT$140",
+        "WHIPPED_CREAM$200",
+        "CREAM_CHEESE$280",
+        "JAM$120",
+        "MARMALADE$260",
+        "OLIVE_OIL$300",
+        "LETTUCE$90",
+        "ONION$130",
+        "HAM$170",
+        "CHEESE$120"
+       ]
+      }
+     },
+     {
+      "text": "Artisan Bakery",
+      "action": "EVENT",
+      "_look": "sheet:b2_c79.png",
+      "event": {
        "world": "meals",
        "meal": "bakery",
        "shop": "Artisan Bakery",
        "lines": [
         "Clerk: Welcome to Artisan Bakery! Take a seat - what can I get you?"
+       ]
+      }
+     },
+     {
+      "text": "Deli Cioso",
+      "action": "EVENT",
+      "_look": "sheet:b2_c79.png",
+      "event": {
+       "lines": [
+        "Clerk: Welcome to Deli Cioso! Meats, fillets and more for your sandwiches."
+       ],
+       "stock": [
+        "CHILI_SAUCE$320",
+        "VINEGAR$300",
+        "CUCUMBER$130",
+        "RED_ONION$230",
+        "GREEN_BELL_PEPPER$230",
+        "RED_BELL_PEPPER$240",
+        "YELLOW_BELL_PEPPER$240",
+        "AVOCADO$180",
+        "BACON$150",
+        "PROSCIUTTO$200",
+        "CHORIZO$150",
+        "HERBED_SAUSAGE$400",
+        "HAMBURGER$380",
+        "SMOKED_FILLET$330",
+        "FRIED_FILLET$360",
+        "EGG$80",
+        "POTATO_TORTILLA$250",
+        "POTATO_SALAD$110",
+        "WATERCRESS$270",
+        "BASIL$280"
        ]
       }
      }
@@ -2874847,14 +2875246,25 @@
      {
       "text": "Sure Cans",
       "action": "EVENT",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "lines": [
-        "Clerk: Welcome to Sure Cans! Have a look around.",
-        "Clerk: Our shelves are all picnic ingredients - perfect for sandwiches on the road.",
-        "Clerk: (Making sandwiches isn't open yet - come back another time!)"
+        "Clerk: Welcome to Sure Cans! Have a look around. Our shelves are all picnic ingredients - perfect for sandwiches!"
+       ],
+       "stock": [
+        "TOMATO$100",
+        "CHERRY_TOMATOES$120",
+        "PICKLE$90",
+        "RICE$280",
+        "NOODLES$280",
+        "BANANA$80",
+        "STRAWBERRY$140",
+        "APPLE$130",
+        "KIWI$180",
+        "PINEAPPLE$250",
+        "JALAPENO$220"
        ]
-      },
-      "_look": "sheet:b2_c79.png"
+      }
      }
     ],
     "edge_to": {},
@@ -2874871,7 +2875281,7 @@
      "ccccccccccccccccccccccc",
      "cccccc.......cccccccccc",
      "cccccc.......c.ccc.cccc",
-     "cccccc.....N.c.ccc.cccc",
+     "cccccc..N..N.cNccc.cccc",
      "cccccc.......c.......cc",
      "cccccc.......c.ccc..ccc",
      "cccccc.......c.ccc.cccc",
@@ -2874908,11 +2875318,72 @@
       "action": "EVENT",
       "_look": "sheet:b2_c79.png",
       "event": {
+       "lines": [
+        "Clerk: Sandwich makings, fresh from the oven's neighbours!"
+       ],
+       "stock": [
+        "MAYONNAISE$120",
+        "KETCHUP$110",
+        "MUSTARD$130",
+        "BUTTER$250",
+        "PEANUT_BUTTER$300",
+        "SALT$90",
+        "PEPPER$100",
+        "YOGURT$140",
+        "WHIPPED_CREAM$200",
+        "CREAM_CHEESE$280",
+        "JAM$120",
+        "MARMALADE$260",
+        "OLIVE_OIL$300",
+        "LETTUCE$90",
+        "ONION$130",
+        "HAM$170",
+        "CHEESE$120"
+       ]
+      }
+     },
+     {
+      "text": "Artisan Bakery",
+      "action": "EVENT",
+      "_look": "sheet:b2_c79.png",
+      "event": {
        "world": "meals",
        "meal": "bakery",
        "shop": "Artisan Bakery",
        "lines": [
         "Clerk: Welcome to Artisan Bakery! Take a seat - what can I get you?"
+       ]
+      }
+     },
+     {
+      "text": "Deli Cioso",
+      "action": "EVENT",
+      "_look": "sheet:b2_c79.png",
+      "event": {
+       "lines": [
+        "Clerk: Welcome to Deli Cioso! Meats, fillets and more for your sandwiches."
+       ],
+       "stock": [
+        "CHILI_SAUCE$320",
+        "VINEGAR$300",
+        "CUCUMBER$130",
+        "RED_ONION$230",
+        "GREEN_BELL_PEPPER$230",
+        "RED_BELL_PEPPER$240",
+        "YELLOW_BELL_PEPPER$240",
+        "AVOCADO$180",
+        "BACON$150",
+        "PROSCIUTTO$200",
+        "CHORIZO$150",
+        "HERBED_SAUSAGE$400",
+        "HAMBURGER$380",
+        "SMOKED_FILLET$330",
+        "FRIED_FILLET$360",
+        "EGG$80",
+        "POTATO_TORTILLA$250",
+        "POTATO_SALAD$110",
+        "WATERCRESS$270",
+        "BASIL$280"
        ]
       }
      }
@@ -2876387,14 +2876858,49 @@
      {
       "text": "Aquiesta Supermarket",
       "action": "EVENT",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "lines": [
-        "Clerk: Welcome to Aquiesta Supermarket! Have a look around.",
-        "Clerk: Our shelves are all picnic ingredients - perfect for sandwiches on the road.",
-        "Clerk: (Making sandwiches isn't open yet - come back another time!)"
+        "Clerk: Welcome to Aquiesta Supermarket! Have a look around. Our shelves are all picnic ingredients - perfect for sandwiches!"
+       ],
+       "stock": [
+        "MAYONNAISE$120",
+        "KETCHUP$110",
+        "MUSTARD$130",
+        "BUTTER$250",
+        "PEANUT_BUTTER$300",
+        "CHILI_SAUCE$320",
+        "SALT$90",
+        "PEPPER$100",
+        "YOGURT$140",
+        "WHIPPED_CREAM$200",
+        "CREAM_CHEESE$280",
+        "JAM$120",
+        "MARMALADE$260",
+        "OLIVE_OIL$300",
+        "VINEGAR$300",
+        "HORSERADISH$410",
+        "CURRY_POWDER$450",
+        "WASABI$330",
+        "LETTUCE$90",
+        "TOMATO$100",
+        "CHERRY_TOMATOES$120",
+        "CUCUMBER$130",
+        "PICKLE$90",
+        "ONION$130",
+        "RED_ONION$230",
+        "GREEN_BELL_PEPPER$230",
+        "RED_BELL_PEPPER$240",
+        "YELLOW_BELL_PEPPER$240",
+        "AVOCADO$180",
+        "HAM$170",
+        "KLAWF_STICK$500",
+        "TOFU$260",
+        "CHEESE$120",
+        "WATERCRESS$270",
+        "BASIL$280"
        ]
-      },
-      "_look": "sheet:b2_c79.png"
+      }
      }
     ],
     "edge_to": {},
@@ -2904753,14 +2905259,25 @@
      {
       "text": "Sure Cans",
       "action": "EVENT",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "lines": [
-        "Clerk: Welcome to Sure Cans! Have a look around.",
-        "Clerk: Our shelves are all picnic ingredients - perfect for sandwiches on the road.",
-        "Clerk: (Making sandwiches isn't open yet - come back another time!)"
+        "Clerk: Welcome to Sure Cans! Have a look around. Our shelves are all picnic ingredients - perfect for sandwiches!"
+       ],
+       "stock": [
+        "TOMATO$100",
+        "CHERRY_TOMATOES$120",
+        "PICKLE$90",
+        "RICE$280",
+        "NOODLES$280",
+        "BANANA$80",
+        "STRAWBERRY$140",
+        "APPLE$130",
+        "KIWI$180",
+        "PINEAPPLE$250",
+        "JALAPENO$220"
        ]
-      },
-      "_look": "sheet:b2_c79.png"
+      }
      }
     ],
     "edge_to": {},
@@ -2904943,7 +2905460,7 @@
      "ccccccccccccccccccccccc",
      "cccccc.......cccccccccc",
      "cccccc.......c.ccc.cccc",
-     "cccccc.....N.c.ccc.cccc",
+     "cccccc..N..N.cNccc.cccc",
      "cccccc.......c.......cc",
      "cccccc.......c.ccc..ccc",
      "cccccc.......c.ccc.cccc",
@@ -2904980,11 +2905497,72 @@
       "action": "EVENT",
       "_look": "sheet:b2_c79.png",
       "event": {
+       "lines": [
+        "Clerk: Sandwich makings, fresh from the oven's neighbours!"
+       ],
+       "stock": [
+        "MAYONNAISE$120",
+        "KETCHUP$110",
+        "MUSTARD$130",
+        "BUTTER$250",
+        "PEANUT_BUTTER$300",
+        "SALT$90",
+        "PEPPER$100",
+        "YOGURT$140",
+        "WHIPPED_CREAM$200",
+        "CREAM_CHEESE$280",
+        "JAM$120",
+        "MARMALADE$260",
+        "OLIVE_OIL$300",
+        "LETTUCE$90",
+        "ONION$130",
+        "HAM$170",
+        "CHEESE$120"
+       ]
+      }
+     },
+     {
+      "text": "Artisan Bakery",
+      "action": "EVENT",
+      "_look": "sheet:b2_c79.png",
+      "event": {
        "world": "meals",
        "meal": "bakery",
        "shop": "Artisan Bakery",
        "lines": [
         "Clerk: Welcome to Artisan Bakery! Take a seat - what can I get you?"
+       ]
+      }
+     },
+     {
+      "text": "Deli Cioso",
+      "action": "EVENT",
+      "_look": "sheet:b2_c79.png",
+      "event": {
+       "lines": [
+        "Clerk: Welcome to Deli Cioso! Meats, fillets and more for your sandwiches."
+       ],
+       "stock": [
+        "CHILI_SAUCE$320",
+        "VINEGAR$300",
+        "CUCUMBER$130",
+        "RED_ONION$230",
+        "GREEN_BELL_PEPPER$230",
+        "RED_BELL_PEPPER$240",
+        "YELLOW_BELL_PEPPER$240",
+        "AVOCADO$180",
+        "BACON$150",
+        "PROSCIUTTO$200",
+        "CHORIZO$150",
+        "HERBED_SAUSAGE$400",
+        "HAMBURGER$380",
+        "SMOKED_FILLET$330",
+        "FRIED_FILLET$360",
+        "EGG$80",
+        "POTATO_TORTILLA$250",
+        "POTATO_SALAD$110",
+        "WATERCRESS$270",
+        "BASIL$280"
        ]
       }
      }
@@ -2921904,7 +2922482,7 @@
      "ccccccccccccccccccccccc",
      "cccccc.......cccccccccc",
      "cccccc.......c.ccc.cccc",
-     "cccccc.....N.c.ccc.cccc",
+     "cccccc..N..N.cNccc.cccc",
      "cccccc.......c.......cc",
      "cccccc.......c.ccc..ccc",
      "cccccc.......c.ccc.cccc",
@@ -2921941,11 +2922519,72 @@
       "action": "EVENT",
       "_look": "sheet:b2_c79.png",
       "event": {
+       "lines": [
+        "Clerk: Sandwich makings, fresh from the oven's neighbours!"
+       ],
+       "stock": [
+        "MAYONNAISE$120",
+        "KETCHUP$110",
+        "MUSTARD$130",
+        "BUTTER$250",
+        "PEANUT_BUTTER$300",
+        "SALT$90",
+        "PEPPER$100",
+        "YOGURT$140",
+        "WHIPPED_CREAM$200",
+        "CREAM_CHEESE$280",
+        "JAM$120",
+        "MARMALADE$260",
+        "OLIVE_OIL$300",
+        "LETTUCE$90",
+        "ONION$130",
+        "HAM$170",
+        "CHEESE$120"
+       ]
+      }
+     },
+     {
+      "text": "Artisan Bakery",
+      "action": "EVENT",
+      "_look": "sheet:b2_c79.png",
+      "event": {
        "world": "meals",
        "meal": "bakery",
        "shop": "Artisan Bakery",
        "lines": [
         "Clerk: Welcome to Artisan Bakery! Take a seat - what can I get you?"
+       ]
+      }
+     },
+     {
+      "text": "Deli Cioso",
+      "action": "EVENT",
+      "_look": "sheet:b2_c79.png",
+      "event": {
+       "lines": [
+        "Clerk: Welcome to Deli Cioso! Meats, fillets and more for your sandwiches."
+       ],
+       "stock": [
+        "CHILI_SAUCE$320",
+        "VINEGAR$300",
+        "CUCUMBER$130",
+        "RED_ONION$230",
+        "GREEN_BELL_PEPPER$230",
+        "RED_BELL_PEPPER$240",
+        "YELLOW_BELL_PEPPER$240",
+        "AVOCADO$180",
+        "BACON$150",
+        "PROSCIUTTO$200",
+        "CHORIZO$150",
+        "HERBED_SAUSAGE$400",
+        "HAMBURGER$380",
+        "SMOKED_FILLET$330",
+        "FRIED_FILLET$360",
+        "EGG$80",
+        "POTATO_TORTILLA$250",
+        "POTATO_SALAD$110",
+        "WATERCRESS$270",
+        "BASIL$280"
        ]
       }
      }
@@ -2921996,14 +2922635,25 @@
      {
       "text": "Sure Cans",
       "action": "EVENT",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "lines": [
-        "Clerk: Welcome to Sure Cans! Have a look around.",
-        "Clerk: Our shelves are all picnic ingredients - perfect for sandwiches on the road.",
-        "Clerk: (Making sandwiches isn't open yet - come back another time!)"
+        "Clerk: Welcome to Sure Cans! Have a look around. Our shelves are all picnic ingredients - perfect for sandwiches!"
+       ],
+       "stock": [
+        "TOMATO$100",
+        "CHERRY_TOMATOES$120",
+        "PICKLE$90",
+        "RICE$280",
+        "NOODLES$280",
+        "BANANA$80",
+        "STRAWBERRY$140",
+        "APPLE$130",
+        "KIWI$180",
+        "PINEAPPLE$250",
+        "JALAPENO$220"
        ]
-      },
-      "_look": "sheet:b2_c79.png"
+      }
      }
     ],
     "edge_to": {},
@@ -2944659,7 +2945309,7 @@
      "ccccccccccccccccccccccc",
      "cccccc.......cccccccccc",
      "cccccc.......c.ccc.cccc",
-     "cccccc.....N.c.ccc.cccc",
+     "cccccc..N..N.cNccc.cccc",
      "cccccc.......c.......cc",
      "cccccc.......c.ccc..ccc",
      "cccccc.......c.ccc.cccc",
@@ -2944696,11 +2945346,72 @@
       "action": "EVENT",
       "_look": "sheet:b2_c79.png",
       "event": {
+       "lines": [
+        "Clerk: Sandwich makings, fresh from the oven's neighbours!"
+       ],
+       "stock": [
+        "MAYONNAISE$120",
+        "KETCHUP$110",
+        "MUSTARD$130",
+        "BUTTER$250",
+        "PEANUT_BUTTER$300",
+        "SALT$90",
+        "PEPPER$100",
+        "YOGURT$140",
+        "WHIPPED_CREAM$200",
+        "CREAM_CHEESE$280",
+        "JAM$120",
+        "MARMALADE$260",
+        "OLIVE_OIL$300",
+        "LETTUCE$90",
+        "ONION$130",
+        "HAM$170",
+        "CHEESE$120"
+       ]
+      }
+     },
+     {
+      "text": "Artisan Bakery",
+      "action": "EVENT",
+      "_look": "sheet:b2_c79.png",
+      "event": {
        "world": "meals",
        "meal": "bakery",
        "shop": "Artisan Bakery",
        "lines": [
         "Clerk: Welcome to Artisan Bakery! Take a seat - what can I get you?"
+       ]
+      }
+     },
+     {
+      "text": "Deli Cioso",
+      "action": "EVENT",
+      "_look": "sheet:b2_c79.png",
+      "event": {
+       "lines": [
+        "Clerk: Welcome to Deli Cioso! Meats, fillets and more for your sandwiches."
+       ],
+       "stock": [
+        "CHILI_SAUCE$320",
+        "VINEGAR$300",
+        "CUCUMBER$130",
+        "RED_ONION$230",
+        "GREEN_BELL_PEPPER$230",
+        "RED_BELL_PEPPER$240",
+        "YELLOW_BELL_PEPPER$240",
+        "AVOCADO$180",
+        "BACON$150",
+        "PROSCIUTTO$200",
+        "CHORIZO$150",
+        "HERBED_SAUSAGE$400",
+        "HAMBURGER$380",
+        "SMOKED_FILLET$330",
+        "FRIED_FILLET$360",
+        "EGG$80",
+        "POTATO_TORTILLA$250",
+        "POTATO_SALAD$110",
+        "WATERCRESS$270",
+        "BASIL$280"
        ]
       }
      }
