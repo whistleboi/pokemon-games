@@ -102,7 +102,7 @@
       "HM_CUT", "HM_DEFOG", "HM_DIVE", "HM_FLASH", "HM_FLY", "HM_ROCK_CLIMB", "HM_ROCK_SMASH", "HM_STRENGTH", "HM_SURF", "HM_WATERFALL", "HM_WHIRLPOOL",
       "TEA", "DIPLOMA", "GLASS_ORNAMENT", "MAGMA_SUIT", "AQUA_SUIT", "WAILMER_DOLL", "SECRET_KEY", "ROCKY_HELMET", "SILPH_SCOPE", "HELIX_FOSSIL", "DOME_FOSSIL", 
       "OLD_AMBER", "ARMOR_FOSSIL", "SKULL_FOSSIL", "ROOT_FOSSIL", "CLAW_FOSSIL", "OLD_ROD",
-      "POKE_FLUTE", "EON_FLUTE", "SPORTY_CAP", "TEAL_STYLE_CARD", "INDIGO_STYLE_CARD", "SCARLET_BOOK", "VIOLET_BOOK", "BRIARS_BOOK", "ROLLER_SKATES", "ADVENTURE_RULES", "GOOD_ROD", "WAILMER_PAIL", "POKEBLOCK_KIT", "BIKE_VOUCHER", "BICYCLE", "COIN_CASE", "OAKS_PARCEL", "STORAGE_KEY", "SCANNER", "MYSTIC_TICKET", "AURORA_TICKET", "RM_1_KEY", "RM_2_KEY", "RM_4_KEY", "RM_6_KEY", "RIDE_PAGER", "FLYING_TAXI", "LEGEND_FLIGHT", "SUPER_ROD", "VOLCANO_PASS", "EXP_SHARE", "CERULEAN_CAVE_MAP", "MT_SILVER_MAP", "SQUIRT_BOTTLE", "ICE_MELTER", "CLIFF_GATE_PASS", "MYSTERY_EGG", "UNOWN_REPORT", "TOWN_MAP", "GALARICA_CUFF", "GALARICA_WREATH", "SOOTHE_BELL", "RAINBOW_WING", "SILVER_WING", "TIDAL_BELL", "AMULET_COIN", "POKE_NAV", "DEVON_SCOPE", "DIVE_GEAR", "EON_TICKET", "ROCK_SMASHER", "CONTEST_PASS", "POKEBLOCK_CASE", "BERRY_POUCH", "POFFIN_CASE", "WEATHER_DIAL", "MEGA_BRACELET", "RED_ORB", "BLUE_ORB", "ABOMASITE", "ABSOLITE", "AERODACTYLITE", "AGGRONITE", "ALAKAZITE", "ALTARIANITE", "AMPHAROSITE", "AUDINITE", "BANETTITE", "BEEDRILLITE", "BLASTOISINITE", "BLAZIKENITE", "CAMERUPTITE", "CHARIZARDITE_X", "CHARIZARDITE_Y", "DIANCITE", "GALLADITE", "GARCHOMPITE", "GARDEVOIRITE", "GENGARITE", "GLALITITE", "GYARADOSITE", "HERACRONITE", "HOUNDOOMINITE", "KANGASKHANITE", "LATIASITE", "LATIOSITE", "LOPUNNITE", "LUCARIONITE", "MANECTITE", "MAWILITE", "MEDICHAMITE", "METAGROSSITE", "MEWTWONITE_X", "MEWTWONITE_Y", "PIDGEOTITE", "PINSIRITE", "SABLENITE", "SALAMENCITE", "SCEPTILITE", "SCIZORITE", "SHARPEDONITE", "SLOWBRONITE", "STEELIXITE", "SWAMPERTITE", "TYRANITARITE", "VENUSAURITE",
+      "POKE_FLUTE", "EON_FLUTE", "SPORTY_CAP", "TEAL_STYLE_CARD", "INDIGO_STYLE_CARD", "SCARLET_BOOK", "VIOLET_BOOK", "BRIARS_BOOK", "PALDEA_DIPLOMA", "KITAKAMI_DIPLOMA", "BLUEBERRY_DIPLOMA", "SYNCHRO_MACHINE", "ROTOM_PHONE", "GLIMMERING_CHARM", "ROLLER_SKATES", "ADVENTURE_RULES", "GOOD_ROD", "WAILMER_PAIL", "POKEBLOCK_KIT", "BIKE_VOUCHER", "BICYCLE", "COIN_CASE", "OAKS_PARCEL", "STORAGE_KEY", "SCANNER", "MYSTIC_TICKET", "AURORA_TICKET", "RM_1_KEY", "RM_2_KEY", "RM_4_KEY", "RM_6_KEY", "RIDE_PAGER", "FLYING_TAXI", "LEGEND_FLIGHT", "SUPER_ROD", "VOLCANO_PASS", "EXP_SHARE", "CERULEAN_CAVE_MAP", "MT_SILVER_MAP", "SQUIRT_BOTTLE", "ICE_MELTER", "CLIFF_GATE_PASS", "MYSTERY_EGG", "UNOWN_REPORT", "TOWN_MAP", "GALARICA_CUFF", "GALARICA_WREATH", "SOOTHE_BELL", "RAINBOW_WING", "SILVER_WING", "TIDAL_BELL", "AMULET_COIN", "POKE_NAV", "DEVON_SCOPE", "DIVE_GEAR", "EON_TICKET", "ROCK_SMASHER", "CONTEST_PASS", "POKEBLOCK_CASE", "BERRY_POUCH", "POFFIN_CASE", "WEATHER_DIAL", "MEGA_BRACELET", "RED_ORB", "BLUE_ORB", "ABOMASITE", "ABSOLITE", "AERODACTYLITE", "AGGRONITE", "ALAKAZITE", "ALTARIANITE", "AMPHAROSITE", "AUDINITE", "BANETTITE", "BEEDRILLITE", "BLASTOISINITE", "BLAZIKENITE", "CAMERUPTITE", "CHARIZARDITE_X", "CHARIZARDITE_Y", "DIANCITE", "GALLADITE", "GARCHOMPITE", "GARDEVOIRITE", "GENGARITE", "GLALITITE", "GYARADOSITE", "HERACRONITE", "HOUNDOOMINITE", "KANGASKHANITE", "LATIASITE", "LATIOSITE", "LOPUNNITE", "LUCARIONITE", "MANECTITE", "MAWILITE", "MEDICHAMITE", "METAGROSSITE", "MEWTWONITE_X", "MEWTWONITE_Y", "PIDGEOTITE", "PINSIRITE", "SABLENITE", "SALAMENCITE", "SCEPTILITE", "SCIZORITE", "SHARPEDONITE", "SLOWBRONITE", "STEELIXITE", "SWAMPERTITE", "TYRANITARITE", "VENUSAURITE",
         "CLIMB_KIT", "PICKAXE", "SHOWBOAT_PASS", "SCUBA_GEAR", "WHIRLPULLER", "SALVEYO_WEED", "FIRE_SPHERE", "LIGHTNING_SPHERE", "ICE_SPHERE", "MYSTICTICKET", "WINNERS_TROPHY"
     ],
 
@@ -126,12 +126,12 @@
       {
         "id": "m0b", "type": "MAIN", "text": "Oak's Parcel", "target": "VIRIDIAN_CITY",
         "desc": "Go north through Route 1 to Viridian City. The Poke Mart there has a parcel for Professor Oak.",
-        "condition": { "required_region": "KANTO", "flag": "received_starter_kanto", "flag_not": ["got_oaks_parcel", "received_pokedex_kanto"] }, "completed_flag": "got_oaks_parcel"
+        "condition": { "required_region": "KANTO", "flag": "received_starter_kanto", "flag_not": ["got_oaks_parcel", "received_pokedex_kanto"] }, "completed_flag": "got_oaks_parcel", "steps": [{"area": "VIRIDIAN_CITY", "room": "mart", "at": [2, 3], "label": "Poke Mart", "done": "got_oaks_parcel"}]
       },
       {
         "id": "m0c", "type": "MAIN", "text": "A Pokedex", "target": "PALLET_TOWN",
         "desc": "The parcel is for Professor Oak, back at his lab in Pallet Town. He has something for you too.",
-        "condition": { "required_region": "KANTO", "flag": "got_oaks_parcel", "flag_not": "received_pokedex_kanto" }, "completed_flag": "received_pokedex_kanto"
+        "condition": { "required_region": "KANTO", "flag": "got_oaks_parcel", "flag_not": "received_pokedex_kanto" }, "completed_flag": "received_pokedex_kanto", "steps": [{"area": "PALLET_TOWN", "room": "lab", "at": [6, 3], "label": "Professor Oak", "done": "received_pokedex_kanto"}]
       },
       {
         "id": "m0e", "type": "SIDE", "text": "A Rival on Route 22", "target": "KANTO_ROUTE_22",
@@ -141,7 +141,7 @@
       {
         "id": "m1b", "type": "MAIN", "text": "Through Viridian Forest", "target": "PEWTER_CITY",
         "desc": "Pewter City lies north, past Route 2 and the winding paths of Viridian Forest. Bug Catchers hide among the trees.",
-        "condition": { "start_region": "KANTO", "flag": "received_pokedex_kanto", "visited_not": "PEWTER_CITY", "badges_less": 1 }, "completed_flag": "visited_PEWTER_CITY"
+        "condition": { "start_region": "KANTO", "flag": "received_pokedex_kanto", "visited_not": "PEWTER_CITY", "badges_less": 1 }, "completed_flag": "visited_PEWTER_CITY", "steps": [{"area": "PEWTER_CITY", "at": [17, 26], "label": "Pewter City", "done": "visited_PEWTER_CITY"}]
       },
       {
         "id": "s_rowdy_pikachu", "type": "SIDE", "text": "A Rowdy Pikachu", "target": "PALLET_TOWN",
@@ -152,19 +152,19 @@
       {"id": "m1", "type": "SIDE", "text": "Investigation at Viridian", "target": "VIRIDIAN_CITY", "desc": "Two strange characters hang around the locked Viridian Gym, and they're spoiling for a fight. Take them on whenever your team is ready.", "condition": {"start_region": "KANTO", "flag": "received_pokedex_kanto", "flag_not": "viridian_rocket_defeated"}, "completed_flag": "viridian_rocket_defeated", "steps": [{"at": [38, 10], "label": "Jessie and James", "done": "viridian_rocket_defeated"}]},
       {
         "id": "m2", "type": "MAIN", "text": "Challenge Brock", "target": "PEWTER_CITY", "completed_badge": "BOULDER", "desc": "North through Route 2 and Viridian Forest lies Pewter City, where Brock, the rock-solid Gym Leader, gives out the first badge.",
-        "condition": { "start_region": "KANTO", "flag": "received_pokedex_kanto", "visited": "PEWTER_CITY", "badges_less": 1 }
+        "condition": { "start_region": "KANTO", "flag": "received_pokedex_kanto", "visited": "PEWTER_CITY", "badges_less": 1 }, "steps": [{"area": "PEWTER_CITY", "room": "gym", "at": [6, 5], "label": "Brock", "done": "has_boulder_badge"}]
       },
       {
         "id": "m3", "type": "MAIN", "text": "The Road to Cerulean", "target": "CERULEAN_CITY", "desc": "With the Boulder Badge in hand, head east through Route 3 and the depths of Mt. Moon to find Cerulean City.",
-        "condition": { "badges_min": 1, "visited_not": "CERULEAN_CITY" }
+        "condition": { "badges_min": 1, "visited_not": "CERULEAN_CITY" }, "steps": [{"area": "CERULEAN_CITY", "at": [22, 20], "label": "Cerulean City", "done": "visited_CERULEAN_CITY"}]
       },
       {
         "id": "m4", "type": "MAIN", "text": "The Cascade Badge", "target": "CERULEAN_CITY", "completed_badge": "CASCADE", "desc": "Misty leads the Cerulean City Gym. Her friend on Route 25 may be worth a visit first.",
-        "condition": { "visited": "CERULEAN_CITY", "badges_less": 2 }
+        "condition": { "visited": "CERULEAN_CITY", "badges_less": 2 }, "steps": [{"area": "CERULEAN_CITY", "room": "gym", "at": [8, 6], "label": "Misty", "done": "has_cascade_badge"}]
       },
       {
         "id": "m5", "type": "MAIN", "text": "Port of Vermilion", "target": "VERMILLION_CITY", "desc": "Journey south through Route 5 and the Underground Path to reach Vermilion City, the port of Kanto.",
-        "condition": { "badges_min": 2, "visited_not": "VERMILLION_CITY" }
+        "condition": { "badges_min": 2, "visited_not": "VERMILLION_CITY" }, "steps": [{"area": "VERMILLION_CITY", "at": [15, 7], "label": "Vermilion City", "done": "visited_VERMILLION_CITY"}]
       },
       {
         "id": "k_bill", "type": "MAIN", "text": "Bill's Sea Cottage", "target": "BILLS_HOUSE",
@@ -174,7 +174,7 @@
       },
       {
         "id": "m6", "type": "MAIN", "text": "The Thunder Badge", "target": "VERMILLION_CITY", "completed_badge": "THUNDER", "desc": "Lt. Surge leads the Vermilion City Gym. His Electric-type Pokémon are lightning fast.",
-        "condition": { "visited": "VERMILLION_CITY", "badges_less": 3 }
+        "condition": { "visited": "VERMILLION_CITY", "badges_less": 3 }, "steps": [{"area": "VERMILLION_CITY", "room": "gym", "at": [5, 2], "label": "Lt. Surge", "done": "has_thunder_badge"}]
       },
       {
         "id": "k_ssanne", "type": "MAIN", "text": "The S.S. Anne", "target": "KANTO_SS_ANNE",
@@ -183,7 +183,7 @@
       },
       {
         "id": "m7", "type": "MAIN", "text": "The Dark Tunnel", "target": "LAVENDER_TOWN", "avoid": ["KANTO_ROUTE_11", "KANTO_ROUTE_12"], "desc": "Travel north from Vermilion back to Cerulean, then head east through Route 9 and Route 10 to brave the Rock Tunnel.",
-        "condition": { "badges_min": 3, "visited_not": "LAVENDER_TOWN" }
+        "condition": { "badges_min": 3, "visited_not": "LAVENDER_TOWN" }, "steps": [{"area": "LAVENDER_TOWN", "at": [6, 6], "label": "Lavender Town", "done": "visited_LAVENDER_TOWN"}]
       },
       {
         "id": "m8", "type": "MAIN", "text": "Spirit of Lavender", "desc": "A restless spirit haunts the Pokémon Tower. You'll need a Silph Scope to see it. Team Rocket in Celadon might have one... With the Silph Scope, climb the Tower: the ghost blocks the stairs on 6F, and Mr. Fuji is held on 7F. Once he's free, visit him at his house in Lavender Town.",
@@ -197,7 +197,7 @@
 
       {
         "id": "m9", "type": "MAIN", "text": "The Rainbow Badge", "target": "CELADON_CITY", "completed_badge": "RAINBOW", "desc": "West through Route 8 and Route 7 lies Celadon City, where Erika keeps the Rainbow Badge.",
-        "condition": { "visited": "CELADON_CITY", "badges_less": 4 }
+        "condition": { "visited": "CELADON_CITY", "badges_less": 4 }, "steps": [{"area": "CELADON_CITY", "room": "gym", "at": [6, 4], "label": "Erika", "done": "has_rainbow_badge"}]
       },
       {
         "id": "k_hideout1", "type": "MAIN", "text": "The Game Corner's Secret", "target": "CELADON_GAME_CORNER",
@@ -217,7 +217,7 @@
       },
       {
         "id": "m11", "type": "MAIN", "text": "The Soul Badge", "target": "FUCHSIA_CITY", "completed_badge": "SOUL", "desc": "Koga leads the Fuchsia City Gym. His poison and traps are legendary.",
-        "condition": { "visited": "FUCHSIA_CITY", "badges_less": 5 }
+        "condition": { "visited": "FUCHSIA_CITY", "badges_less": 5 }, "steps": [{"area": "FUCHSIA_CITY", "room": "gym", "at": [7, 13], "label": "Koga", "done": "has_soul_badge"}]
       },
       {
         "id": "k_tea", "type": "MAIN", "text": "A Drink for the Guards", "target": "CELADON_CITY",
@@ -235,7 +235,7 @@
       {
         "id": "k_surf", "type": "MAIN", "text": "The Secret House", "target": "SAFARI_ZONE",
         "desc": "Deep in Fuchsia's Safari Zone, past its west area, stands the Secret House. The man inside gives HM Surf to anyone who makes it that far. With Koga's Soul Badge, Surf carries you over the sea.",
-        "condition": {"badges_min": 5, "visited": "FUCHSIA_CITY", "item_not": "HM_SURF"}, "completed_flag": "got_hm_surf_kanto"
+        "condition": {"badges_min": 5, "visited": "FUCHSIA_CITY", "item_not": "HM_SURF"}, "completed_flag": "got_hm_surf_kanto", "steps": [{"area": "SAFARI_ZONE", "room": "secret", "at": [6, 5], "label": "Secret House Man", "done": "got_hm_surf_kanto"}]
       },
       {
         "id": "s_silph", "type": "MAIN", "text": "Silph Co. Takeover: the Card Key", "target": "SILPH_CITY",
@@ -257,25 +257,25 @@
       },
       {
         "id": "m12", "type": "MAIN", "text": "The Marsh Badge", "target": "SAFFRON_CITY", "completed_badge": "MARSH", "desc": "Saffron City is open at last. Sabrina, the Saffron Gym Leader, holds the sixth badge.",
-        "condition": { "badges_min": 5, "badges_less": 6, "flag": ["silph_co_cleared", "received_silph_reward"] }
+        "condition": { "badges_min": 5, "badges_less": 6, "flag": ["silph_co_cleared", "received_silph_reward"] }, "steps": [{"area": "SAFFRON_CITY", "room": "gym", "at": [14, 11], "label": "Sabrina", "done": "has_marsh_badge"}]
       },
-      {"id": "m13", "type": "MAIN", "text": "Seafoam and Volcanoes", "target": "CINNABAR_ISLAND", "desc": "Surf to Cinnabar Island: south from Pallet Town down Route 21, or from Fuchsia west along Routes 19 and 20, past the Seafoam Islands.", "condition": {"badges_min": 6, "visited_not": "CINNABAR_ISLAND"}},
+      {"id": "m13", "type": "MAIN", "text": "Seafoam and Volcanoes", "target": "CINNABAR_ISLAND", "desc": "Surf to Cinnabar Island: south from Pallet Town down Route 21, or from Fuchsia west along Routes 19 and 20, past the Seafoam Islands.", "condition": {"badges_min": 6, "visited_not": "CINNABAR_ISLAND"}, "steps": [{"area": "CINNABAR_ISLAND", "at": [14, 12], "label": "Cinnabar Island", "done": "visited_CINNABAR_ISLAND"}]},
       {
         "id": "m14", "type": "MAIN", "text": "The Volcano Badge", "target": "CINNABAR_ISLAND", "completed_badge": "VOLCANO", "desc": "Blaine leads the Cinnabar Island Gym, where only a burning math spirit can win. Inside, quiz machines guard the gates: each right answer opens the next one on the way to Blaine.",
-        "condition": { "visited": "CINNABAR_ISLAND", "badges_less": 7 }
+        "condition": { "visited": "CINNABAR_ISLAND", "badges_less": 7 }, "steps": [{"area": "CINNABAR_ISLAND", "room": "gym", "at": [5, 4], "label": "Blaine", "done": "has_volcano_badge"}]
       },
       {
         "id": "k_mansion", "type": "MAIN", "text": "The Key in the Mansion", "target": "POKEMON_MANSION",
         "desc": "Cinnabar's Gym is locked, and its key is somewhere in the burned-out Pokémon Mansion at the north of the island. Its halls are blocked by heavy gates: the Pokémon statues hide secret switches, and each press swings every gate in the Mansion the other way. The Secret Key lies down in the basement.",
-        "condition": {"visited": "CINNABAR_ISLAND", "badges_min": 6, "flag_not": "got_secret_key"}, "completed_flag": "got_secret_key"
+        "condition": {"visited": "CINNABAR_ISLAND", "badges_min": 6, "flag_not": "got_secret_key"}, "completed_flag": "got_secret_key", "steps": [{"area": "POKEMON_MANSION", "floor": 3, "at": [5, 7], "label": "Secret Key", "done": "got_secret_key"}]
       },
       {
         "id": "m15", "type": "MAIN", "text": "The Final Badge", "target": "VIRIDIAN_CITY", "completed_badge": "EARTH", "desc": "The Viridian Gym Leader has finally returned, and the final badge waits back in Viridian City.",
-        "condition": { "badges_min": 7, "badges_less": 8 }
+        "condition": { "badges_min": 7, "badges_less": 8 }, "steps": [{"area": "VIRIDIAN_CITY", "room": "gym", "at": [2, 2], "label": "Giovanni", "done": "has_earth_badge"}]
       },
       {
         "id": "m16", "type": "MAIN", "text": "Become the Champion", "target": "INDIGO_PLATEAU", "desc": "With 8 badges, Victory Road opens west of Viridian. Its boulders need Strength to push onto the floor switches, and the Elite Four wait at the Indigo Plateau.",
-        "condition": { "badges_min": 8, "flag_not": "beat_champion", "item": "HM_STRENGTH" }
+        "condition": { "badges_min": 8, "flag_not": "beat_champion", "item": "HM_STRENGTH" }, "steps": [{"area": "INDIGO_PLATEAU", "room": "league_champion", "at": [6, 8], "label": "{rival_name}", "done": "beat_champion"}]
       },
       {
         "id": "s_helmet", "type": "SIDE", "text": "The Sleeping Man", "desc": "An old man is snoring in the middle of a Viridian City path. People say only a real math whiz could ever wake him.",

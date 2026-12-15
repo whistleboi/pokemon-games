@@ -1658,6 +1658,14 @@ class StoryManager:
         if ("PALDEA" in self.store_regions() and len(self.badges.get("PALDEA", [])) >= 4
                 and self.inventory.get("LEGEND_FLIGHT", 0) <= 0):
             self.inventory["LEGEND_FLIGHT"] = 1
+        # (12-14, Paldea gap G3: Scarlet's Flying Taxi works from the start, to any fly point you've been to - here from your
+        #  first day at the Academy in Mesagoza; Koraidon / Miraidon still learns to fly at the 4th badge)
+        if ("PALDEA" in self.store_regions() and self.story_flags.get("pd_homeroom")
+                and self.inventory.get("FLYING_TAXI", 0) <= 0):
+            self.inventory["FLYING_TAXI"] = 1
+        if ("PALDEA" in self.store_regions() and self.story_flags.get("pd_homeroom")
+                and self.inventory.get("ROTOM_PHONE", 0) <= 0):   # (G11 12-15: your phone - its camera and League Card)
+            self.inventory["ROTOM_PHONE"] = 1
         if self.story_flags.get("pd_ace_won") and self.inventory.get("SPORTY_CAP", 0) <= 0:   # (won before the cap was in the game: 12-12)
             self.inventory["SPORTY_CAP"] = 1
 
@@ -1768,6 +1776,7 @@ class StoryManager:
             "move_pool": list(getattr(p, "move_pool", []) or []),
             "status": getattr(p, "status", None), "sleep_turns": getattr(p, "sleep_turns", 0),
             "hp": p.current_hp, "hp_real": True, "stage": p.stage, "gmax": p.gmax_factor,
+            "dlevel": int(getattr(p, "dynamax_level", 0) or 0),   # (its Dynamax Level: Galar G12, 12-15)
             "caught_region": getattr(p, "caught_region", None), "caught_level": getattr(p, "caught_level", None),
             "met_level": __import__("src.world.alola_ribbons", fromlist=["met_level"]).met_level(p),   # (batch 19: recorded from now on)
             "caught_date": getattr(p, "caught_date", None),   # (the day it was caught: "YYYY-MM-DD", None before 11-25)
@@ -1806,6 +1815,7 @@ class StoryManager:
 
     def _apply_record(self, pokemon, p_data, form):
         pokemon.gmax_factor = p_data.get("gmax", form == "gmax")
+        pokemon.dynamax_level = int(p_data.get("dlevel", 0) or 0)
         pokemon.caught_region = p_data.get("caught_region")
         pokemon.caught_level = p_data.get("caught_level")
         pokemon.met_level = p_data.get("met_level")   # (an older save's Pokemon: none until it's next saved)

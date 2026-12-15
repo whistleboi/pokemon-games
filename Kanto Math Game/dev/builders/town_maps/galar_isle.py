@@ -79,6 +79,22 @@ _add(_as, 10, 2, {"text": "Shop", "action": "SHOP", "_look": STAND_INS["tr0142_0
 _add(_as, 7, 2, {"text": "Nurse", "action": "HEAL", "_look": STAND_INS["tr0138_00_pc"]})
 _add(_as, 4, 4, _ev("Ticket man", RAILMAN, {"lines": ["Ticket man: Back to the mainland? All aboard for Wedgehurst!"],
                                              "travel": "WEDGEHURST", "land": ["station", 10, 5]}))
+# The Doctor who hands out the Isle of Armor Pokedex's reward: the Mark Charm, for every one of its Pokemon caught
+# (Zarude aside) - Bulbapedia's Mark Charm (Armor Station). Canon gap G7, 12-14.
+_add(_as, 12, 3, [
+    _ev("Doctor", "sheet:gl_doctor_m.png",
+        {"lines": ["Doctor: You've caught every Pokemon in the Isle of Armor Pokedex?! What a remarkable feat!",
+                   "Doctor: Here - take this Mark Charm. With it, you'll find wild Pokemon wearing marks far more often.",
+                   "You received the Mark Charm!"],
+         "gift_item": {"MARK_CHARM": 1}, "flag": "gl_ioa_markcharm"},
+        ["world:galar_marks:isle_dex", "not:gl_ioa_markcharm"]),
+    _say("Doctor", "Doctor: I study the island's Pokemon. Catch every one in the Isle of Armor Pokedex and I'll give"
+         " you something that turns up Pokemon wearing marks.", _look="sheet:gl_doctor_m.png",
+         condition=["not:world:galar_marks:isle_dex", "not:gl_ioa_markcharm"]),
+    _say("Doctor", "Doctor: Marks show where and when a Pokemon was met - the weather, the hour, even its mood."
+         " The Mark Charm makes them turn up far more often.", _look="sheet:gl_doctor_m.png",
+         condition=["gl_ioa_markcharm"]),
+])
 _add(_as, 2, 2, _say("Gentleman", "Gentleman: The whole island's a training ground. Even the Pokemon here look"
                      " like they've been doing push-ups!", _look=STAND_INS["tr0153_00_oldM"]))
 
@@ -242,7 +258,9 @@ _add(_dj, 28, 15, [
     _say("Honey", "Honey: Mustard's ever so pleased you're here, dear. Don't let him work you too hard!", _look=HONEY,
          condition=["not:gl_ioa_trial1"]),
     _say("Honey", "Honey: There's a kitchen through there, and a room to rest. Make yourself at home!", _look=HONEY,
-         condition=["gl_ioa_trial1"]),
+         condition=["gl_ioa_trial1", "not:gl_ioa_soup"]),
+    {"text": "Honey", "action": "EVENT", "_look": HONEY, "condition": ["gl_ioa_soup"],   # (G12 12-15: her Max Soup -
+     "event": {"world": "galar_dynamax", "kitchen": True}},                             #  src/world/galar_dynamax.py)
 ])
 _add(_dj, 7, 8, _say("Student", "Student: The Master used to be Galar's Champion, you know. Undefeated for eighteen"
                      " years!", _look=STUDENT_M))
@@ -250,6 +268,31 @@ _add(_dj, 13, 3, _say("Student", "Student: Every student trains hard here. And e
                       _look=STUDENT_F))
 _add(_dj, 26, 9, _say("Student", "Student: I failed the Slowpoke trial three times. They're SO fast!", _look=STUDENT_M))
 _add(_dj, 9, 15, {"text": "Rest", "action": "HEAL", "_look": STUDENT_F})
+# Hyde, Mustard and Honey's son (G3 12-14, Shield): his Porygon, with its Hidden Ability, once you've beaten his dad a
+# third time (the final trial). He never leaves the dojo.
+_add(_dj, 31, 11, [
+    _say("Hyde", "Hyde: I made the Exp. Charm, you know. Dad says I should go outside more. I disagree.",
+         _look=STAND_INS["tr0147_00_childrenM"], condition=["not:gl_ioa_final"]),
+    _ev("Hyde", STAND_INS["tr0147_00_childrenM"], {
+        "lines": ["Hyde: You beat Dad three times. Statistically, that's not luck.",
+                  "Hyde: Here. A Porygon - it's made of data, like my best work. It's got a rare Ability, too."],
+        "gift_pokemon": 137, "gift_level": 25, "gift_ability": "hidden", "flag": "gl_ioa_porygon"},
+        ["gl_ioa_final", "not:gl_ioa_porygon"]),
+    _say("Hyde", "Hyde: Look after that Porygon. I'll want a full report.",
+         _look=STAND_INS["tr0147_00_childrenM"], condition=["gl_ioa_porygon"]),
+])
+# G13 batch 1 (12-15): Hyde's Cram-o-matic beside him (src/world/galar_cram.py: 500 W to start it, then four items in),
+# the Dojo student who teaches the Isle's new moves for Armorite Ore, Digging Pa and Ma on the Training Lowlands, and the
+# Workout Sea woman who resets EVs (src/world/galar_armorite.py; places ours - by Hyde, by the trial student, by the
+# Lowlands' item spots, beside the twig weaver).
+_add(_dj, 33, 11, {"text": "Cram-o-matic", "action": "EVENT", "_look": "mon:845", "no_tag": True,
+                   "event": {"world": "galar_cram"}})
+_add(_dj, 36, 12, {"text": "Student", "action": "EVENT", "_look": STUDENT_M,
+                   "event": {"world": "galar_armorite", "who": "tutor"}})
+_add(IN, 226, 104, {"text": "Digging Pa", "action": "EVENT", "_look": STAND_INS["tr0151_00_middleM"],
+                    "event": {"world": "galar_armorite", "who": "pa"}})
+_add(IN, 228, 104, {"text": "Digging Ma", "action": "EVENT", "_look": STAND_INS["tr0152_00_middleF"],
+                    "event": {"world": "galar_armorite", "who": "ma"}})
 
 # Step 5 - Trial 1: three fast Galarian Slowpoke in the Soothing Wetlands (Lv 17, Bulbapedia part 2). A battle you
 # can't run from; beaten, it drops its piece of the uniform.
@@ -257,7 +300,9 @@ for _i, (_x, _y) in enumerate(((95, 186), (118, 192), (100, 203))):
     _add(IN, _x, _y, [
         _ev("Slowpoke", "mon:%d" % IOA_SLOWPOKE,
             {"lines": ["(A Galarian Slowpoke zips round in circles - it's holding a scrap of uniform!)"],
-             "world": "galar_story", "boss": {"id": IOA_SLOWPOKE, "level": lv, "flag": SLOW_FLAGS[_i]}},
+             "world": "galar_story", "boss": {"id": IOA_SLOWPOKE, "level": lv, "flag": SLOW_FLAGS[_i],
+                                              "stages": {"SPE": 6},   # (Shield's trial Slowpoke: Speed +6, G1 12-14)
+                                              "stages_line": "The Slowpoke is moving incredibly fast!"}},
             ["gl_ioa_mustard1", "not:" + SLOW_FLAGS[_i], c], no_tag=True)
         for lv, c in ((17, LOW), (60, HIGH))])
 _add(IN, 105, 180, [
@@ -302,6 +347,8 @@ IOA_R3 = _rival_fight(
               "(Avery fills the court with strange psychic power before the battle's even begun!)"],
     won_sw=["Klara: No... no way! After everything I did...!"],
     won_sh=["Avery: I... lost? Even with my psychic powers...?"], balls=8)
+for _v in IOA_R3:   # (G12 12-15: the Battle Court is a Power Spot - the rival Dynamaxes Galarian Slowbro at once, as in Shield)
+    _v[0]["battle"]["battle_options"] = {"power_spot": True, "foe_dynamax": True, "foe_dynamax_slot": 3}
 _ct["scenes"] = _fight_scenes((70, 60, 92, 100), (81, 45), "gl_ioa_rival3_s", IOA_R3, cond=["gl_ioa_trial2"])
 _add(_ct, 81, 42, _fight_opts("Rival", IOA_R3, cond=["gl_ioa_trial2"]))
 _add(_ct, 81, 87, [
@@ -464,6 +511,7 @@ for _took, _ursh, _mv in (("darkness", 8005, ["SURGING-STRIKES", "CLOSE-COMBAT",
         "name": "Mustard", "class": "DOJO_MASTER", "sprite": "mustard.png", "is_boss_battle": True,
         "team": [t for t, _m in _MF] + [_ursh], "levels": [73, 73, 74, 75, 75, 75], "team_moves": [m for _t, m in _MF] + [_mv],
         "rewards": {"balls": 15},
+        "battle_options": {"power_spot": True, "foe_dynamax": True, "foe_dynamax_slot": 5},   # (G12: Urshifu Gigantamaxes at once)
         "dialogue": {"player_won": ["Mustard: Hoo hoo hoo! Magnificent! You're the finest student this Dojo's ever had!"],
                      "player_lost": ["Mustard: A good battle! Come back when you're ready for another."]}}}
     _final.append(_ev("Mustard", MUSTARD, _ev_f, ["gl_ioa_soup", "gl_ioa_tower_" + _took, "not:gl_ioa_final"]))
@@ -698,3 +746,30 @@ ISLE_BALLS = (
 )
 for _m, _x, _y, _f, _g, _nm in ISLE_BALLS:
     _ball(_m, _x, _y, "gl_ioa_ball_" + _f, _g, _nm)
+# The Workout Sea islet's twig weaver (Shield's z_wr0221_WIFE_I): eight Galarica Twigs for a Galarica Cuff (G3 12-14).
+_add(ISSE, 53, 12, _ev("Woman", STAND_INS["tr0152_00_middleF"], {   # (workerF: no sheet yet)
+    "world": "galar_story", "lines": ["Woman: I weave Galarica Twigs into a cuff that Galarian Slowpoke just love."],
+    "twig_trade": {"need": 8, "give": "GALARICA_CUFF", "flag": "gl_ioa_cuff",
+                   "short": ["Woman: Bring me {need} Galarica Twigs and I'll make you one. (You have {have}.)"],
+                   "thanks": ["Woman: Snip, twist, weave... there! A Galarica Cuff."],
+                   "done": ["Woman: Put that Cuff on a Galarian Slowpoke's arm and see what happens!"]}}))
+_add(ISSE, 56, 12, {"text": "Woman", "action": "EVENT", "_look": STAND_INS["tr0152_00_middleF"],   # (G13: ten ore, EVs reset)
+                    "event": {"world": "galar_armorite", "who": "evs"}})
+
+# G13 batch 2 (12-15, src/world/galar_dojo.py): Restricted Sparring's student on the Battle Court, the rival's and Honey's
+# daily rematches there (Honey also takes the Dojo's Watt donations), the vending machine the donations fill, and Regina
+# the wandering trader - the Workout Sea, then the Training Lowlands by the Challenge Road steps, then the Soothing
+# Wetlands by the Dojo's path, moving on after each trade (places ours).
+_add(_ct, 83, 89, {"text": "Student", "action": "EVENT", "_look": STUDENT_F, "condition": ["gl_ioa_final"],
+                   "event": {"world": "galar_dojo", "who": "spar"}})
+for _side, _nm in ((SWORD, "Klara"), (SHIELD, "Avery")):
+    _add(_ct, 84, 42, {"text": _nm, "action": "EVENT", "_look": _RIVAL[_side][1], "condition": ["gl_ioa_final", _side],
+                       "event": {"world": "galar_dojo", "who": "rival"}})
+_add(_ct, 77, 76, {"text": "Honey", "action": "EVENT", "_look": HONEY, "condition": ["gl_ioa_final"],
+                   "event": {"world": "galar_dojo", "who": "honey"}})
+_add(_dj, 34, 14, {"text": "Student", "action": "EVENT", "_look": STUDENT_M,   # (minds the vending machines)
+                   "condition": ["gl_ioa_final"], "event": {"world": "galar_dojo", "who": "vending"}})
+for _m, _x, _y, _c in ((ISSE, 59, 12, ["not:gl_regina_1", "not:gl_regina_2"]), (IN, 232, 106, ["gl_regina_1"]),
+                       (IN, 150, 207, ["gl_regina_2"])):
+    _add(_m, _x, _y, {"text": "Regina", "action": "EVENT", "_look": STAND_INS["tr0150_00_youngF"],
+                      "condition": list(_c), "event": {"world": "galar_dojo", "who": "regina"}})

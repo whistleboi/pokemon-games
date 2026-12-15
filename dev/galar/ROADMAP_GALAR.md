@@ -344,46 +344,184 @@ catch hooks); D = G8 + G9 + G10; then G11, G12, G13, G14 and G15 each their own 
 Waits on Systems: C on S11 (catch hooks: marks on catch, the cap); G12's crystal raids and G14 on S10 (N-against-one,
 4-on-1 raids on the Max Lair's partner engine); G2's Team Yell cheers use S9's timed boosts if they land first (else the
 Opal quiz hook). S12 (Agile/Strong, Frostbite/Drowsy) is Hisui's, nothing of Galar's waits on it.
+3D scenes (Jordan 12-14, standing rule, replaces "ask first"): "everything always 3d with 2d sprites. if in doubt,
+ask." Every scene, ride, cutscene or event is an animated 3D stage from Shield's own models with 2D sprites for people
+and Pokemon by default (G2's walk-out, Sonia's crash, Bede vs Hop, the send-off; G14's Eternamax raid; G15's camp...);
+ask the hub only when it's unclear.
+Game assets first (Jordan 12-14): "use the in-game assets. draw our own as a last resort, and ask. explain why the
+original could or should not be used." Shield's own models, textures and UI come first, screens too (the Curry Dex,
+the League Card editor, the Watt shop, marks' ribbons, Alcremie's forms); before drawing our own, ask the hub and say
+why the original can't be used (kanto_handoff/galar_rom_tools reads the file).
 Kept as is (Jordan 12-14): the Diglett hunt at 30 (canon 151), the Swords of Justice footprints at 20 (canon 50). Where
 Jordan ticked both full and light (marks, Dynamax, Alcremie) the full one is built. Still out: online raids, trades and
 Battle Stadium, Rotom Rally's board, the Boutique and the Hairdresser (shop rule).
-- [ ] G1. Quick fixes: Heavy-Duty Boots in Galar Mine (20,19) and the Absorb Bulb hidden on Route 5 (120,27) - both items
-      exist now - and Stow-on-Side's Cracked Pot ball (32,52); the Fire tracksuit man's TM Acrobatics (Stow-on-Side) and Team Yell's TM Snarl grunt (moved off the
-      Leader); the trial Slowpoke's +6 Speed (Isle trial 1); the Frosmoth trade's nickname; the badge catch-level cap (Lv
-      20 etc., as Shield: over the cap a wild Pokemon can't be caught; built in tip C on S11); the Weald's second wild table after the title (Lv
-      45-47; check first how "early" handles it).
-- [ ] G2. Small scenes and people: Team Yell's cheers in Eric's battles (mid-battle boosts on the Opal quiz's hook), the
-      Champion Cup's opening walk-out, Sonia's crash outside Ballonlea's stadium, Bede vs Hop in the Wild Area, the
-      Milo / Nessa / Kabu send-off after Motostoke; Route 8's Falinks patrols (walking groups, src/dungeon/npc.py);
-      swimmers on water, not shores; the unplaced battle themes (Hop 2 / Marnie 2, Eternatus 3, Mustard 2, Legend 1-3).
-- [ ] G3. Gifts and trades: Wyndon's Rotom Catalog (rotom_change in src/pokemon/forms.py, Unova's), Paula's Old Letter
-      errand and Frank's Choice Scarf, the Applin lend (Shield's Sweet Apple), Spikemuth's Mr. Mime-for-Obstagoon trade
-      (check), Galarica Cuff / Wreath (Galarian Slowpoke evolves), Hyde's Porygon.
-- [ ] G4. Post-game desks: the Battle Tower's rental teams and ranks, the tower's second counter (find what it sells),
-      Marnie's daily rematch, the Maximizers' credits.
-- [ ] G5. Crown Tundra extras: the Galarian birds' own moves, untying Calyrex from its steed (the Reins), the Regi
-      rematches at Peony's ring, full Star Tournament teams (the file's TRID_*_ST), Peony's calls.
-- [ ] G6. Sword's own tables: Sword's encount tables from pkNX / Serebii (we hold only Shield's file) replacing the
-      swapped pairs in galar_version_pools.py; hidden items by version (a when-flag; Sword's Route 6 Fossilized Dino).
-- [ ] G7. Marks and titles: weather / time / personality / rare marks on wild Pokemon, the title in battle, the Mark
-      Charm from Peonia (Crown Tundra).
-- [ ] G8. Alcremie: the seven sweets (Hammerlocke's Strawberry Sweet ball back), the spin rule for its 63 forms, the
-      Battle Cafe's daily battles giving sweets. (Sprites: Alcremie's forms if the dex art lacks them.)
-- [ ] G9. Gym uniforms on the player's sheet (Sprites lane makes them first) + a League Card editor (background, pose,
-      text) beside today's rare-card collection.
-- [ ] G10. Pokemon Jobs, offline: the Center PC's job board (Shield's jobs, durations, Exp. and item rewards), no online part.
-- [ ] G11. Watts (may take two): a Watts wallet, dens and Wishing Pieces pay Watts, the Watt Traders' daily stock (TRs,
+- [x] G1. Quick fixes - DONE 12-14 (tip A, suite galar_g1): Heavy-Duty Boots in Galar Mine (20,19); the Absorb Bulb
+      hidden on Route 5 (120,27) and at Shield's other bulb spots (HIDDEN_LEFT_OUT emptied); Stow-on-Side's Cracked Pot
+      ball (32,52); the trial Slowpoke's +6 Speed (galar_isle.py boss "stages", applied in galar_story.py's BossBattle);
+      "Linear" the Duraludon, Lv 50. Not gaps after all (Bulbapedia): Team Yell's TM Snarl is Piers's own reward; the
+      Weald already has its two tables ("early" Lv 3 till beat_galar_champion, then Lv 47). Moved: TM Acrobatics comes
+      from a man in Ballonlea when you wear the Fire uniform -> G9. The badge catch cap -> tip C (S11).
+- [x] G2. Small scenes and people - DONE 12-14 (tip A): Team Yell's cheers in Eric's three battles (galar_story.py
+      cheer_battle: +2 Speed / Defense + Sp. Def / Attack + Sp. Atk at the first turn's end, wrapping the battle's own
+      turn-end hook - no battle.py change); the Champion Cup walk-out on Wyndon's pitch; Sonia's crash at Stow-on-Side
+      (Bulbapedia: Stow, not Ballonlea); Bede vs Hop by the Wild Area's Motostoke steps; the Milo / Nessa / Kabu send-off;
+      Route 8's Falinks troop (a head that wanders, five that trail); Circhester Bay's swimmers on the water; the themes by
+      the soundtrack's lengths - vs21 Hop and vs23 Marnie (their semi-finals; Hop's last battle), ri vs26 Mustard's final
+      trial, vs33 the Regis, vs34 the Galarian birds, vs36 the Max Lair (music.json "flags" / legends / classes). Left:
+      vs18 (a 2-minute intro, which Eternatus battle unclear).
+- [x] G3. Gifts and trades - DONE 12-14 (tip A): Isaac's Rotom Catalog (Bag key item, src/world/galar_rotom.py on
+      forms.rotom_change; the light bulb back to Rotom); Paula's Old Letter by Hammerlocke's vault -> Frank in Ballonlea's
+      house 1 -> Choice Scarf, then the Reaper Cloth where Paula stood; the Applin boy (Shield's Sweet Apple, Sword's Tart);
+      Edmund's Mymo (Mr. Mime Lv 40 for an Obstagoon) at Spikemuth's stage; the twig weavers (Workout Sea islet: 8 Twigs
+      -> Cuff; Roaring-Sea Caves: 15 -> Wreath; galar_story.py twig_trade); Hyde's Porygon (Lv 25, Analytic) after the
+      final trial. Twigs are found once each (32 spots), not daily as in Shield.
+- [x] G4. Post-game desks (tip B, 12-14): src/world/galar_tower.py - Single and Double Battles each with its own rank (1-10,
+      MAX; five tiers; 2/2/2/3/3/3/4/4/4/6 wins), never lost; Flat Rules Lv 50 (level_cap); 2 BP a win, each rank's prizes
+      (Rare Candies, Bottle Caps, Mints, Ability Capsule, Gold Bottle Cap) and the win milestones (PP Up 10 ... Lansat 100,
+      every 100 from 200); Leon before each new tier and every tenth win at MAX (Charizard Gigantamaxes; his tier roster,
+      Bulbapedia), his rare League Card, the Tower Master Ribbon; the other trainers still the Frontier's Gen IV sets by tier.
+      Rental desk (29,7): Mr. Al Rent's five teams (Basic/Skill/Tough singles, Rain/Slow doubles). Counters: Mints at (11,10)
+      (all 21, 50 BP; swsh_tower_mints), the item counter completed (26, Bulbapedia's list). Desks not moved (Systems'
+      vendor at 31,9). Marnie: Spikemuth (101,9) once a day after the Champion, Lv 59-60, 72-74 after the Star Tournament.
+      The Maximizers' credits: Wyndon pitch after Leon -> Hulbury harbour (two Toxtricity, Obstagoon, Rillaboom as 2D
+      sprites on the live-3D harbour, credit lines) -> home in Postwick. Jordan 12-14: "scene" - not Shield's own credits
+      movie (romfs bin/appli/credit/movie/staff.mp4, 4:19, 127 MB; it would need a video decoder).
+      Hyper Training: NOT Galar's any more (12-14) - Systems built the lobby's vendor (e5cf154b8, 31,9). Galar keeps out of
+      the tower lobby's vendor spot; the Cram-o-matic stays a Bottle Cap source as in Sword/Shield (G13).
+- [x] G5. Crown Tundra extras (tip B): the Galarian birds' own SwSh learnsets (pokemon_levels.json 2027-2029: Freezing
+      Glare / Thunderous Kick / Fiery Wrath at 45); the Reins of Unity untie and tie Calyrex (fusion.py: two pairs, a Rider
+      caught fused gives a fresh steed at its level); full Star Tournament teams (three each, levels and moves by version -
+      Bulbapedia; our Shield extract has no Crown Tundra trainers, so no TRID_*_ST); Peony's calls (three, on the tundra's
+      maps once each Clue is done). Regi rematches: they already fight again till caught - the hub 12-14: that covers
+      the gap card's "Regi rematches"; nothing more.
+- [x] G6. Sword's own tables (tip B): the Shield file carries Sword's (encount_k / encount_symbol_k) -
+      galar_rom_tools/swsword.py -> town_maps/galar_sword_wild.json; galar_wild.build(sword=True) gives the Wild Area's
+      Sword parts as they are; routes/dungeons with a stretch in the file swap by what it holds (it agreed with the pairs
+      everywhere; one Wild Area slot changed: Sword's Rolling Fields Metapod). Route 6's fossil spot by version (Sword
+      Dino 44,74, Shield Fish 45,74 - hidden_when; both were there for everyone before).
+- [x] G7. Marks and titles (12-14, src/world/galar_marks.py): Galar's wild Pokemon roll for a mark in Sword/Shield's
+      order (Rare 1/1000, the 28 personality 1/100, Uncommon 1/50, the weather's 1/50, the hour's 1/50, Fishing 1/25 on a
+      rod); never a set encounter. Marks sit with the ribbons ("MARK_..."), a marked catch wears it as its title. Titles:
+      every mark + the ribbons Bulbapedia's "Title" lists ("Wild SKWOVET the Peckish appeared!", "Go! ... the Sodden!");
+      the Summary's INFO card shows it, a click changes it. Our four weathers give Shield's nine by the day (a third of
+      rainy days are thunderstorms, snowy ones snowstorms, a quarter of clear ones overcast, fog Misty). The Mark Charm:
+      Bulbapedia has it from Armor Station's Doctor for the Isle of Armor Pokedex (210, Zarude aside), not Peonia - built
+      there (3 extra goes). The Curry Mark waits for G15's camp. Check: galar_g7 (28).
+- [x] G8. Alcremie (12-15, src/world/galar_sweets.py): the seven Sweets; one on Milcery from the Bag opens the spin
+      (hold left / right, let go to pose) - Bulbapedia's rule by hour, direction and length (Rainbow Swirl: 19:00-19:59,
+      over 10 s); its 63 looks = FORM_MAP 8101-8162 ("plain": named Alcremie), art from Everlasting X Devastating Y
+      (dev/builders/galar_alcremie.py: front/back/shiny/icon/follower). Hammerlocke's Strawberry Sweet ball back (113,23).
+      Battle Cafes in Shield's cafe rooms (Motostoke "restaurant", Hammerlocke "store" - its misplaced shop went, Wyndon
+      "cafe"): Cafe Masters Dwight / Bernard / Richard, Bulbapedia's teams, once a day, a random prize from the list
+      (Sweets, treats, Exp. Candies by cafe). Sachet, Whipped Dream, Pewter Crunchies given descriptions. Check: galar_g8.
+- [x] G9. Gym uniforms on the player's sheet (Sprites lane makes them first) + a League Card editor (background, pose,
+      text) beside today's rare-card collection. Also the Ballonlea man who gives TM Acrobatics to a Fire-uniform wearer (from G1).
+      12-15: WAITS on Sprites - no uniform sheets exist yet (the card's pose needs them too); skipped to G10.
+      DONE 12-15 (src/world/galar_card.py, builder town_maps/galar_card.py, art dev/builders/galar_lcard.py from
+      galar_rom_tools/swlcard.py, check galar_g9): each Leader's type uniform once beaten + the Champion's (Bulbapedia:
+      Leaders' rewards), changed at the five boutiques' fitting rooms, walked on Sprites' ea0d5f7d6 sheets (male/female
+      looks; other looks keep their clothes on the map); Ballonlea's artist gives TM014 Acrobatics in Fire colours
+      (canon: the Fire Tracksuit Jacket); the Rotomi's Card Maker with Shield's own trlicence art - 82 backgrounds
+      (56 + the Isle's 22 + 4 Crown Tundra ones not on Bulbapedia), 26 effects, 28 frames, 9 coatings (foils' prices;
+      same coating free), poses = walking-sheet frames + battle portrait, size / place, uniform number; unlocks by
+      Bulbapedia (other games' saves, curry, salon, Battle Tower ranks: once Champion); "See your League Card" lists
+      the rare cards held. Left out: the Stadium shops' other 8 type uniforms ($18,000; no sheets), 3D poses/expressions.
+- [x] G10. Poke Jobs, offline (12-15, src/world/galar_jobs.py): a Rotomi at every Center's ATM spot (14 Centers; a Rotom
+      as its stand-in look); Bulbapedia's 157 jobs (assets/data/galar_jobs.txt) with their badge / great-job unlocks and
+      tiers I-VI leaving the board at Bulbapedia's badge counts; a daily board of up to 8 + the six seminars; send up to the
+      tier's most from the PC for the seven lengths (real clock; they leave the PC, flag gl_jobs); back: completion / good
+      / great (all the wanted type and the most sent: great), Exp. or the seminar's effort points, a reward from the tier's
+      table; cancel: straight back, nothing, the job gone for today. Ours (no figures on Bulbapedia): the Exp. per tier and
+      length, 4 effort points an hour. Bread / Sausages / Packaged Curry / Moomoo Cheese added as items (camp: G15).
+      Check: galar_g10.
+- [x] G11. Watts (may take two): a Watts wallet, dens and Wishing Pieces pay Watts, the Watt Traders' daily stock (TRs,
       items), the Digging Duo for Watts (src/world/galar_dig.py), the Rotom Bike upgrades. Before G13's Cram-o-matic.
-- [ ] G12. Dynamax in full (may take two): Dynamax Level 0-10 + Dynamax Candy, Max Soup's G-Max Factor (Isle), the
+      Batch 1 DONE 12-15 (src/world/galar_watts.py, builder town_maps/galar_watts.py, check galar_g11): the wallet (flag
+      gl_watts); a Galar Max Raid den pays 300 W (2,000 after Eternatus) the day's first time per map (ours: dens are the
+      map's MAX RAID, not single dens); a Wishing Piece from the Bag in a den area: its Watts again + a 4-5 star raid; nine
+      Watt Traders (7 Wild Area beside the breeders, Fields of Honor, Snowslide Slope) with Bulbapedia's daily TR / ball
+      rule (TRs = our TMs; the 6 TR moves without a TM left out), the Isle's fixed stock, the Tundra's ten TRs + daily
+      highlight (its pattern ours); the Digging Duo at 500 W. Icons copied from Everlasting X: Wishing Piece, six Sweets,
+      Pewter Crunchies. Sprites wanted: Bread, Sausages, Packaged Curry, Moomoo Cheese (no art in our sources).
+      Batch 2 DONE 12-15 (src/world/galar_bike.py, check galar_g11b): the Rotom Bike where Shield lets you ride (Wild
+      Area, Isle, Tundra, outdoors on land) - Shift = on the bike (running speed, drawn on the Bicycle), B = turbo (2 s,
+      x1.5), recharge 8 / 6 / 4.5 / 3 s (ours: Bulbapedia has no figures); the Wild Area traders sell the three upgrades
+      (1,000 / 3,000 / 5,000 W); the Bike Lady (Fields of Honor, file's SUB_012 worker) paints it Sparkling White /
+      Glistening Black (fully tuned) once it has Water Mode. Not done: Brilliant Pokemon's Watts (no Brilliant Pokemon
+      in our Wild Area yet), the Rotom Rally (online/leaderboard - left out).
+- [x] G12. Dynamax in full (may take two): Dynamax Level 0-10 + Dynamax Candy, Max Soup's G-Max Factor (Isle), the
       Dynamax Crystals' raids, Isle / Tundra trainers who Dynamax (now narrated).
-- [ ] G13. Isle of Armor extras (two batches): the Cram-o-matic (Watts), Restricted Sparring (the Dojo's single-type
+      Batch 1 DONE 12-15 (src/world/galar_dynamax.py, check galar_g12): Dynamax Level 0-10 on every Pokemon (saved
+      "dlevel"; Dynamaxed +50% HP, +5% a level - Pokemon.get_max_hp), trainers' / raids' Pokemon at 10 (double, as
+      before); Dynamax Candy (Bag, +1; won Max Raids give 1 / 1 / 2 / 2 / 3 by stars - ours, the Max Lair none); Max Soup
+      moved from the Bag to Honey in the Master Dojo (after gl_ioa_soup) - gives or takes the Gigantamax Factor, Urshifu's
+      takes a Max Honey (galar_max_lair's soup lines now use it).
+      Batch 2 DONE 12-15 (same module + check): the twelve Dynamax Crystals (Shield's icon, item 1279) - the Rotomi's
+      MYSTERY GIFT row hands one a day once you're Champion (ours: Shield's were online gifts); used from the Bag in the
+      southern Wild Area (the Watchtower Lair) the area's next raid is that crystal's 5-star Pokemon until midnight or
+      until caught (Appletun on Shield). Every third won Max Raid after Mustard's mushroom trial: a Max Mushroom into the
+      Bag. The rival's trial 3 (Galarian Slowbro) and Mustard's last battle (Urshifu, Gigantamax) Dynamax on the Battle
+      Court (a Power Spot); the Star Tournament's Leaders already did. The Summary's Dynamax Level bar (with the Band).
+      Dynamax Candy icon: Shield's item 1129. Left out: the Raihan Dynamax in the Piers + Raihan final (Piers' name
+      turns trainer Dynamax off for the pair), Peony's Gigantamax Copperajah (only as a Star Tournament entrant, not in
+      our rosters).
+- [x] G13. Isle of Armor extras (two batches): the Cram-o-matic (Watts; its Bottle Cap recipes kept, Jordan 12-14), Restricted Sparring (the Dojo's single-type
       tower), Armorite Ore + its tutor + the Diglett gifts, the daily Dojo rematches, Lady Clear / Regina.
-- [ ] G14. Battle forms (two batches): a raid-style 2-v-1 / 4-v-1 form on the Max Lair's partner engine - Motostoke's
+      Batch 1 DONE 12-15 (src/world/galar_cram.py + galar_cram_data.py, galar_armorite.py; check galar_g13): the
+      Cram-o-matic by Hyde in the Dojo (500 W once; Bulbapedia's 295 inputs, 18 type rows x 15 total columns, the
+      special recipes incl. three Bottle Caps -> Gold, four Apricorns -> a ball by colour, 1% five; TRs as our TMs, the
+      six TM-less TRs + Cracked Pot -> a Star Piece - ours). Armorite Ore (Shield's icon, item 1588): 1-3 from an Isle
+      raid, Digging Ma 500 W a dig, Snowslide's highlight; the Dojo student tutor (5 ore a move's TM, 14 of the 19 - 5
+      have no TM), Digging Pa (7 ore -> 1,000-3,000 W), the Workout Sea woman (10 ore: EVs reset). Places, Pa's Watts,
+      Ma's haul: ours. (The Diglett gifts were already in, 12-07; Lady Clear is the Workout Sea EV woman.)
+      Batch 2 DONE 12-15 (src/world/galar_dojo.py; check galar_g13 parts 4-6): Restricted Sparring on the Battle Court
+      (after Mustard's last battle; a type, three of it - no specials, species or held items twice; Lv 50; two rests a
+      challenge; 3 BP a win, 20 every fifth, +30 the first five in a type; all 18: the Casual Tee as a flag - no clothes
+      but uniforms; the students' teams are the Battle Tower's trainers by streak - ours, the page has none). The rival's
+      daily rematch (Bulbapedia's teams, the Star Tournament's stronger one once won; the Slowbro / Slowking Dynamaxes)
+      and Honey's (once 1,000,000 W are donated; G-Max Blastoise if you took Bulbasaur, else Venusaur - ours). Honey takes
+      Watt donations (Bulbapedia's tiers): the vending machine (drinks 30-50k, vitamins 200-400k at the page's prices, a
+      student minds it - no machine prop), her battle at 1M; the stylist, Rotomi, card art and stroll only thanked for;
+      the fridge (100k) waits for G15's curry. Regina: a Galar-native Pokemon for its other form at Lv 15, any number of
+      times, by version; she moves Workout Sea -> Training Lowlands -> Soothing Wetlands after each trade (spots ours).
+      G13 complete.
+- [x] G14. Battle forms (two batches): a raid-style 2-v-1 / 4-v-1 form on the Max Lair's partner engine - Motostoke's
       wild-plus-trainer battles (galar.py's Motostoke mission), the post-game stadium battles as 4-player Max Raids, the
       Eternamax raid with Zacian and Zamazenta beside you.
+      Batch 1 DONE 12-15 (src/states/battle_rival_wild.py on S10's S.O.S. battle; check galar_g14): Kabu's mission - each
+      wild battle 2-on-1 with the patch's Gym Trainer competing (Bulbapedia's Darren / Chaka / Elle teams; their first
+      Pokemon only - ours); only the wild one can be caught, no Exp. for the trainer's, no point if their Pokemon knocks
+      the wild one out, you can run. Ours: the trainer's Pokemon stands on the wild one's side (in Shield it may hit
+      either).
+      Batch 2 DONE 12-15 (galar_story.raid_partners + Systems' give_raid_partners; galar_g14 part 4): the post-game
+      Dynamax Pokemon at Turffield, Hulbury and Motostoke are Max Raids with Hop, Piers and the Leader (Bulbapedia's
+      Pokemon and moves; Hop's by your starter); Stow-on-Side, Circhester and Hammerlocke stay one-on-one, as Shield has
+      them ("with their party" while the others handle the rest). Eternamax Eternatus: a Max Raid with Hop and the
+      crowned Zacian and Zamazenta (Lv 70, their learnsets - ours; "Ally" as their name). Four knockouts a raid. The
+      raid panel shows a form with no party icon as its species (battle.py). G14 complete.
 - [ ] G15. Camp and curry (two batches): a Camp button on walked Galar maps outside towns, the play scene, curry from
       berries and ingredients (151 curries, the Curry Dex), Exp. / friendship / healing, visitors' camps; replaces the
       menu-era src/states/camp.py for Galar.
+      Batch 1 DONE 12-15 (src/world/galar_curry.py, src/states/galar_camp.py; check galar_g15): Galar's camp cooks
+      Shield's curry - a key ingredient (24 + the Gigantamix, Shield's icons, all items now) and 1-10 Berries; the
+      151 kinds numbered as Bulbapedia's Curry Dex (the ingredient names it, the Berries' strongest flavour its taste; a
+      tie at the top is plain - ours); Bulbapedia's rarities: friendship = half the Berries' rarity, Exp. = 6 x the
+      ingredient's + the Berries' (max 50; as fiftieths of a level x the rating - ours); the three stages (Fan the
+      Flames! / Stirring / Put Your Heart into It!) as timed sums; Koffing..Charizard Class heal 1/4, 1/2, full + status,
+      + PP; the CURRY DEX button (each kind's best rating, where, when, with whom).
+      Batch 2 DONE 12-15 (galar_curry.py batch 2, galar_camp.py's 3D stage, builder galar_camp.py, swcampprop.py; check
+      galar_g15 parts 4-6): CAMP in the MENU on every walked Galar map with a camp (Shield's X menu; no one stands as
+      the camp there now); the camp is a 3D stage on the route's own live ground - Shield's tent, pot and firebase
+      models (unit_obj_tent01, cooking/common_model), your team's walking sprites round the fire, you by the pot (flat
+      camp when there's no 3D); Shield's 25 curry pictures on the result (the Gigantamax Curry has none in the file:
+      the plain one); item gifts (Bulbapedia: 1-5 % at 80/130/180/220/255 friendship, each place's lists and weights;
+      a Wild Area map holds several places' lists - ours); joiners on mainland routes (1/5/15/20/25 % by rating, a
+      Poke/Great/Ultra Ball used, the Curry Mark; the route's own wild pool, not a hidden one - ours); the three
+      Ingredients Sellers on the file's hiker spots (Rolling Fields, Hammerlocke Hills, Fields of Honor; daily stock by
+      Bulbapedia's pools and prices, Bob's/Bach's by version); the Camping King (file spot, East Lake Axewell; muscled
+      man stand-in) - all 151 -> golden tools (flag gl_curry_gold); the Dojo fridge (100,000 W: up to 5 a day of
+      Sausages / Large Leek / Fruit Bunch / Moomoo Cheese); a Gigantamix from Wild Area raids (1 in 10 - ours).
+      Not built: visitors' camps (other players' camps online in the games - no online here; on the skip list).
 - Sprites lane: Galar's stand-ins (PEOPLE_SHEETS_NEEDED.md: Peony, Peonia, the Mayor, Mustard, Rail Staff, Team Yell);
       the Gym uniforms on the player's sheet (before G9).
 

@@ -393,6 +393,14 @@ TUNDRA_BALLS = (
 )
 for _m, _x, _y, _f, _g, _nm in TUNDRA_BALLS:
     _ball(_m, _x, _y, "gl_ct_ball_" + _f, _g, _nm)
+# The Roaring-Sea Caves' twig weaver (Shield's z_wr0311_OLD02_F, by TR92): fifteen Galarica Twigs for a Galarica Wreath
+# (G3 12-14).
+_add(CTE, 25, 63, _ev("Old woman", STAND_INS["tr0154_00_oldF"], {   # (old2f: no sheet yet)
+    "world": "galar_story", "lines": ["Old woman: A wreath of Galarica Twigs, on a Galarian Slowpoke's head... a fine sight."],
+    "twig_trade": {"need": 15, "give": "GALARICA_WREATH", "flag": "gl_ct_wreath",
+                   "short": ["Old woman: {need} Galarica Twigs, dear, and I'll weave you a wreath. (You have {have}.)"],
+                   "thanks": ["Old woman: There. A Galarica Wreath, as good as any I've made."],
+                   "done": ["Old woman: Crown a Galarian Slowpoke with that Wreath, dear."]}}))
 
 # Dynite Ore glinting round the tundra (eight, beside Shield's first item balls - the balls keep their spots): enough
 # for the seeds.
@@ -570,6 +578,19 @@ _innp[-1:-1] = [
         ["gl_ct_articuno", "gl_ct_zapdos", "gl_ct_moltres", "not:gl_ct_clue3"]),
 ]
 
+# Peony's calls (G5 12-14): once a Legendary Clue's done, your Rotom Phone rings out on the tundra - Peony, wanting you
+# back at the Freeze Inn to hear all about it. Heard once, wherever on the tundra you next step out.
+_CALLS = (("gl_ct_call1", ["gl_ct_calyrex", "not:gl_ct_clue1"],
+           ["Peony: You caught the King of Bountiful Harvests?! Ultra-mega-WOW! Get yourself back to the inn, chief!"]),
+          ("gl_ct_call2", [{"any": ["gl_ct_regieleki", "gl_ct_regidrago"]}, "not:gl_ct_clue2"],
+           ["Peony: The fella at the ruins says the last giant's woken up and gone off with you! Come tell me about it!"]),
+          ("gl_ct_call3", ["gl_ct_articuno", "gl_ct_zapdos", "gl_ct_moltres", "not:gl_ct_clue3"],
+           ["Peony: All three of those birds?! You're a legend yourself! Inn. Now. I want the whole story!"]))
+for _m in (CTN, CTS, CTE):
+    _m.setdefault("scenes", []).extend(
+        {"trigger": "enter", "condition": list(_c), "flag": _f, "cast": [],
+         "call": ["(Your Rotom Phone is ringing... It's Peony!)"] + list(_l)} for _f, _c, _l in _CALLS)
+
 # The Swords of Justice (Sonia, Frostpoint Field): 20 footprints each (Jordan 12-07, condensed from the game's 50), taken
 # from Shield's own footprint spots; once you've 20, Sonia works out where it is.
 COBALION, TERRAKION, VIRIZION, KELDEO, SPIRITOMB = 638, 639, 640, 647, 442
@@ -633,37 +654,83 @@ for _k, _g, _pid, _nm, _m0, _at, _pl, _c in _SWORDS:
 
 # ============================================================================== 11d: the Galarian Star Tournament (12-07)
 # Wyndon Stadium, once you're Champion and Legendary Clue 1 is solved (Jordan 12-07: "Yes, simple"): pick Hop or Marnie,
-# three tag Double Battles (Bulbapedia, The Crown Tundra part 7's line-ups, two Pokemon each), then enter again for BP.
-GST_LV = 70
+# three tag Double Battles (Bulbapedia, The Crown Tundra part 7's line-ups; full teams since G5), then enter again for BP.
 
 
-def _gst_tr(name, cls, sprite, team, lv=GST_LV, moves=None):
-    b = {"name": name, "class": cls, "sprite": sprite, "team": list(team), "levels": [lv] * len(team), "rewards": {"balls": 2}}
-    if moves:
-        b["movesets"] = {str(k): v for k, v in moves.items()}
-    return b
+# (G5 12-14: every entrant's whole team as the games have it - Bulbapedia's Galarian Star Tournament page, three Pokemon
+#  each at their own levels with their own moves; Sword's and Shield's own where they differ. Our extract of Shield's file
+#  holds no Crown Tundra trainers, so the page stands in for its TRID_*_ST.)
+def _gst_full(name, cls, sprite, rows, **kw):
+    """rows: "species lv move/move/move/move" (moves as the page has them)."""
+    team, levels, moves = [], [], []
+    for r in rows:
+        sp, lv, mv = r.split(" ", 2)
+        team.append(int(sp))
+        levels.append(int(lv))
+        moves.append([m.strip().upper().replace(" ", "-").replace("'", "") for m in mv.split("/")])
+    return dict({"name": name, "class": cls, "sprite": sprite, "team": team, "levels": levels, "team_moves": moves,
+                 "rewards": {"balls": 2}}, **kw)
 
 
-GST_PARTNER = {"hop": _gst_tr("Hop", "PKMN_TRAINER", "hop.png", [832, 823]),
-               "marnie": _gst_tr("Marnie", "PKMN_TRAINER", "marnie.png", [861, 510])}
-GST_R1 = (_gst_tr("Milo", "GYM_LEADER", "milo.png", [830, 841]), _gst_tr("Nessa", "GYM_LEADER", "nessa.png", [834, 847]))
-GST_R2 = {SWORD: (_gst_tr("Bea", "GYM_LEADER", "bea_fighting_allister_ghost.png", [870, 865]),
-                  _gst_tr("Gordie", "GYM_LEADER", "gordie_rock_melony_ice.png", [839, 874])),
-          SHIELD: (_gst_tr("Allister", "GYM_LEADER", "sd_allister.png", [94, 864]),
-                   _gst_tr("Melony", "GYM_LEADER", "sd_melony.png", [875, 873]))}
-GST_FINAL = {"hop": (_gst_tr("Leon", "CHAMPION", "leon.png", [6, 887]), _gst_tr("Raihan", "GYM_LEADER", "raihan.png", [884, 330])),
-             "marnie": (_gst_tr("Piers", "GYM_LEADER", "piers.png", [862, 849]),
-                        _gst_tr("Raihan", "GYM_LEADER", "raihan.png", [884, 330]))}
+_HOP_ST = {"810": "812 70 Drum Beating/Slam/Knock Off/High Horsepower", "813": "815 70 Gunk Shot/Iron Head/Pyro Ball/Low Sweep",
+           "816": "818 70 Snipe Shot/Sucker Punch/Ice Beam/Dark Pulse"}   # (by your starter: Hop's is the one it's weak to)
+_HOP_ST_OF = {"810": "813", "813": "816", "816": "810"}
+
+
+def _hop(legend):
+    base = _gst_full("Hop", "PKMN_TRAINER", "hop.png", ["832 69 Cotton Guard/Double Kick/Double-Edge/Headbutt", legend,
+                                                         _HOP_ST["816"]])
+    base["team_choice"] = {k: [832, int(legend.split()[0]), int(_HOP_ST[v].split()[0])] for k, v in _HOP_ST_OF.items()}
+    base["movesets"] = {_HOP_ST[v].split()[0]: _gst_full("", "", "", [_HOP_ST[v]])["team_moves"][0] for v in _HOP_ST}
+    base.pop("team_moves")
+    base["movesets"]["832"] = ["COTTON-GUARD", "DOUBLE-KICK", "DOUBLE-EDGE", "HEADBUTT"]
+    base["movesets"][legend.split()[0]] = _gst_full("", "", "", [legend])["team_moves"][0]
+    return base
+
+
+GST_PARTNER = {("hop", SWORD): _hop("889 70 Crunch/Behemoth Bash/Iron Defense/Play Rough"),
+               ("hop", SHIELD): _hop("888 70 Crunch/Behemoth Blade/Swords Dance/Close Combat")}
+GST_PARTNER[("marnie", SWORD)] = GST_PARTNER[("marnie", SHIELD)] = _gst_full("Marnie", "PKMN_TRAINER", "marnie.png", [
+    "877 73 Aura Wheel/Seed Bomb/Torment/Quick Attack", "560 72 Ice Punch/Thunder Punch/Drain Punch/Crunch",
+    "861 74 Spirit Break/Darkest Lariat/Bulk Up/Play Rough"])
+_NESSA = _gst_full("Nessa", "GYM_LEADER", "nessa.png", ["768 72 First Impression/Liquidation/Swords Dance/Shadow Claw",
+                   "748 73 Baneful Bunker/Recover/Venoshock/Liquidation", "834 74 Liquidation/Jaw Lock/Rock Tomb/Crunch"])
+GST_R1 = {SWORD: (_gst_full("Milo", "GYM_LEADER", "milo.png", ["275 72 Leaf Blade/Throat Chop/Body Slam/Fake Out",
+                  "421 73 Sunny Day/Solar Beam/Dazzling Gleam/Weather Ball", "841 74 Grav Apple/Dragon Rush/Dragon Dance/Acrobatics"]),
+                  _NESSA),
+          SHIELD: (_gst_full("Milo", "GYM_LEADER", "milo.png", ["272 72 Seed Bomb/Waterfall/Body Slam/Fake Out",
+                   "421 73 Sunny Day/Solar Beam/Dazzling Gleam/Weather Ball", "842 74 Apple Acid/Dragon Pulse/Iron Defense/Recover"]),
+                   _NESSA)}
+GST_R2 = {SWORD: (_gst_full("Bea", "GYM_LEADER", "bea_fighting_allister_ghost.png", [
+                      "701 72 Flying Press/Swords Dance/High Jump Kick/Poison Jab", "870 73 No Retreat/Megahorn/Close Combat/Throat Chop",
+                      "68 74 Fire Punch/Knock Off/Cross Chop/Ice Punch"]),
+                  _gst_full("Gordie", "GYM_LEADER", "gordie_rock_melony_ice.png", [
+                      "213 72 Sticky Web/Stealth Rock/Gastro Acid/Rock Tomb", "248 73 Crunch/Stone Edge/Body Press/Ice Punch",
+                      "839 74 Tar Shot/Earthquake/Flare Blitz/Stone Edge"])),
+          SHIELD: (_gst_full("Allister", "GYM_LEADER", "sd_allister.png", [
+                       "477 72 Shadow Punch/Fire Punch/Ice Punch/Disable", "864 73 Hex/Strength Sap/Ancient Power/Amnesia",
+                       "94 74 Shadow Ball/Sludge Bomb/Dark Pulse/Hypnosis"]),
+                   _gst_full("Melony", "GYM_LEADER", "sd_melony.png", [
+                       "866 72 Freeze-Dry/Psychic/Energy Ball/Nasty Plot", "555 73 Flare Blitz/Icicle Crash/Stone Edge/Earthquake",
+                       "131 74 Blizzard/Hydro Pump/Thunder/Life Dew"]))}
+_RAIHAN = _gst_full("Raihan", "GYM_LEADER", "raihan.png", ["330 75 Sandstorm/Dragon Claw/Earthquake/Crunch",
+                    "706 74 Life Dew/Thunder/Hydro Pump/Sludge Bomb", "884 76 Dragon Claw/Iron Head/Stone Edge/Body Press"])
+GST_FINAL = {"hop": (_gst_full("Leon", "CHAMPION", "leon.png", ["681 80 King's Shield/Shadow Ball/Sacred Sword/Steel Beam",
+                     "887 78 Shadow Ball/Flamethrower/Thunderbolt/Draco Meteor", "6 80 Fire Blast/Air Slash/Solar Beam/Ancient Power"]),
+                     _RAIHAN),
+             "marnie": (_gst_full("Piers", "GYM_LEADER", "piers.png", ["435 73 Sucker Punch/Screech/Toxic/Snarl",
+                        "849 73 Overdrive/Sludge Bomb/Taunt/Venom Drench", "862 74 Obstruct/Throat Chop/Counter/Shadow Claw"]),
+                        _RAIHAN)}
 GST_OPEN = ["beat_galar_champion", "gl_ct_clue1"]
 GST_FLAGS = ["gl_gst_r1", "gl_gst_r2", "gl_gst_r3", "gl_gst_paid", "gl_gst_partner"]
 
 
-def _gst_fight(flag, pk, foes, lines, won, cond):
+def _gst_fight(flag, pk, foes, lines, won, cond, side=SWORD):
     a, b = foes
-    battle = dict(a, is_boss_battle=True, battle_options={"double": True, "partner": GST_PARTNER[pk], "second_trainer": b},
+    battle = dict(a, is_boss_battle=True, battle_options={"double": True, "partner": GST_PARTNER[(pk, side)], "second_trainer": b},
                   dialogue={"player_won": list(won), "player_lost": ["%s: Good match! Try again any time." % a["name"]]})
     return _ev("Receptionist", STAFF, {"lines": list(lines), "flag": flag, "heal": True, "battle": battle},
-               list(cond) + ["world:galar_story:flag:gl_gst_partner:" + pk, "not:" + flag])
+               list(cond) + ["world:galar_story:flag:gl_gst_partner:" + pk, "not:" + flag, side])
 
 
 _gst = [_ev("Receptionist", STAFF, {"lines": [
@@ -674,17 +741,19 @@ _gst = [_ev("Receptionist", STAFF, {"lines": [
                "done": ["Receptionist: A fine team! Talk to me when you're ready for the first round."]}},
     GST_OPEN + ["not:gl_gst_partner"])]
 for _pk in ("hop", "marnie"):
-    _gst.append(_gst_fight("gl_gst_r1", _pk, GST_R1, ["Receptionist: Round one: Milo and Nessa! Off you go!"],
-                           ["Milo: Well, that's us out! You two make a grand pair."], GST_OPEN))
+    for _side in (SWORD, SHIELD):
+        _gst.append(_gst_fight("gl_gst_r1", _pk, GST_R1[_side], ["Receptionist: Round one: Milo and Nessa! Off you go!"],
+                               ["Milo: Well, that's us out! You two make a grand pair."], GST_OPEN, _side))
     for _side in (SWORD, SHIELD):
         _a, _b = GST_R2[_side]
         _gst.append(_gst_fight("gl_gst_r2", _pk, GST_R2[_side],
                                ["Receptionist: The semi-final: %s and %s!" % (_a["name"], _b["name"])],
-                               ["%s: ...We lost. You were the stronger pair." % _a["name"]], GST_OPEN + ["gl_gst_r1", _side]))
-    _a, _b = GST_FINAL[_pk]
-    _gst.append(_gst_fight("gl_gst_r3", _pk, GST_FINAL[_pk],
-                           ["Receptionist: The final! %s and %s await!" % (_a["name"], _b["name"])],
-                           ["%s: What a final! The Star Tournament's yours!" % _a["name"]], GST_OPEN + ["gl_gst_r2"]))
+                               ["%s: ...We lost. You were the stronger pair." % _a["name"]], GST_OPEN + ["gl_gst_r1"], _side))
+    for _side in (SWORD, SHIELD):
+        _a, _b = GST_FINAL[_pk]
+        _gst.append(_gst_fight("gl_gst_r3", _pk, GST_FINAL[_pk],
+                               ["Receptionist: The final! %s and %s await!" % (_a["name"], _b["name"])],
+                               ["%s: What a final! The Star Tournament's yours!" % _a["name"]], GST_OPEN + ["gl_gst_r2"], _side))
 _gst += [
     _ev("Receptionist", STAFF, {"lines": ["Receptionist: Champions of the Galarian Star Tournament! Congratulations!"],
                                 "world": "galar_story", "bp": 10, "flag": "gl_gst_paid",

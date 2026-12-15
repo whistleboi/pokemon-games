@@ -136,4 +136,626 @@ for _c in ("Raifort", "Saguaro", "Salvatore", "Tyme"):
     check(_coach.get(_c) == {"sheet:pd_%s.png" % _c.lower()}, f"Club Room: {_c} on their own sheet {sorted(_coach.get(_c, ()))}")
 check(_coach.get("Clavell") == {"sheet:pd_clavell_scarlet.png", "sheet:pd_clavell_violet.png"}, f"Club Room: Clavell on his own sheets {sorted(_coach.get('Clavell', ()))}")
 
+print("G1 (12-14): the mainland species that had no wild source, in Bulbapedia's areas at their weights")
+_ad = json.load(open("assets/data/paldea_area_data.json", encoding="utf-8"))
+_G1 = {931: ("AREA_THREE", "EAST_ONE", "EAST_TWO", "EAST_THREE"), 957: ("AREA_TWO", "AREA_FIVE", "WEST_ONE", "EAST_TWO"),
+       174: ("AREA_ONE", "AREA_TWO"), 96: ("AREA_ONE", "AREA_THREE"), 636: ("ASADO_DESERT",), 953: ("ASADO_DESERT",),
+       975: ("CASSEROYA", "NORTH_ONE", "NORTH_THREE"), 707: ("GLASEADO", "SOUTH_SIX"), 442: ("GLASEADO", "SOCARRAT_TRAIL")}
+for _pid, _areas in _G1.items():
+    _miss = [a for a in _areas if str(_pid) not in _ad.get("PALDEA_%s_PERCENTAGES" % a, {})]
+    check(not _miss, f"#{_pid} is wild in {', '.join(_areas)} {_miss}")
+check(_ad["PALDEA_ASADO_DESERT_PERCENTAGES"].get("953") == 80 and _ad["PALDEA_AREA_ONE_PERCENTAGES"].get("174") == 60,
+      "...at the area pages' own weights (Rellor 80, Igglybuff 60)")
+
+print("G3 (12-14): the quick fixes - stake count, flight from Mesagoza, roaming Gimmighoul, the Tera Orb's charge and Medali's"
+      " chef, wild Tera Pokemon, Chic Kebab")
+import random as _r3
+from src.pokemon import zpower as _zp, variants as _var
+from src.world import paldea_stakes as _pst, paldea_others as _pot, paldea_tera_chef as _chef, paldea_lp as _plp, meals as _ml
+
+
+def _opts3(m):
+    for o in m.get("people") or []:
+        for c in (o if isinstance(o, list) else [o]):
+            if isinstance(c, dict):
+                yield c
+    for r in (m.get("rooms") or {}).values():
+        yield from _opts3(r)
+
+
+_ev3 = [(k, c.get("event") or {}) for k, m in T.items() if k.startswith("PALDEA") for c in _opts3(m)]
+_stk = [e for k, e in _ev3 if e.get("world") == "paldea_stakes"]
+check(len(_stk) == 32 and all(len(e["stakes"]) == 8 and e["flag"] in e["stakes"] for e in _stk),
+      f"the 32 Ruin stakes each count their colour's eight ({len(_stk)})")
+story.current_area_key = "PALDEA_MEDALI"
+_heard3 = []
+_st3 = type("S", (), {"game": g})()
+_e = _stk[0]
+for _f in _e["stakes"]:
+    story.story_flags.pop(_f, None)
+_pst.event(_st3, _e, ["(pulled)"], _heard3.extend)
+check(_heard3[-1] == "(7 %s stakes left.)" % _e["colour"] and story.story_flags.get(_e["flag"]), f"...one out: 7 left {_heard3}")
+for _f in _e["stakes"]:
+    story.story_flags[_f] = True
+_heard3.clear()
+_pst.event(_st3, _e, ["(pulled)"], _heard3.extend)
+check(_heard3 == ["(pulled)"], "...the last: no count (the map's cry and glowing seal take over)")
+_cry = [sc for m in T.values() for sc in m.get("scenes") or [] if "(Its seal is glowing now - the way inside is open.)" in (sc.get("call") or [])]
+check(len(_cry) >= 4, f"...and every shrine's last-stake scene says its seal glows ({len(_cry)})")
+for _f in _e["stakes"]:
+    story.story_flags.pop(_f, None)
+
+_inv3 = dict(story.inventory)
+story.inventory.pop("FLYING_TAXI", None)
+_hr = story.story_flags.pop("pd_homeroom", None)
+_rs = set(getattr(story, "region_stores", {}) or {})
+story.sync_badges()
+_no = story.inventory.get("FLYING_TAXI", 0)
+story.story_flags["pd_homeroom"] = True
+story.sync_badges()
+check(not _no and story.inventory.get("FLYING_TAXI") and story.can_fly(),
+      "the Flying Taxi from your first day at the Academy (Mesagoza), not the 4th badge")
+if not _hr:
+    story.story_flags.pop("pd_homeroom", None)
+
+_rm = [(k, e) for k, e in _ev3 if e.get("roamer")]
+check(len(_rm) >= 10 and all(e.get("daily") and e.get("flag") for k, e in _rm) and len({k for k, e in _rm}) == len(_rm),
+      f"Roaming Gimmighoul: one by each mainland town's Center, daily ({len(_rm)})")
+_c0 = _plp.materials(story).get(_pot.COIN, 0)
+_heard3.clear()
+_pot.event(_st3, _rm[0][1], [], _heard3.extend)
+_got = _plp.materials(story).get(_pot.COIN, 0) - _c0
+check(1 <= _got <= 3 and "Gimmighoul Coin" in _heard3[-1], f"...1-3 coins each ({_got}: {_heard3})")
+_plp.add_material(story, _pot.COIN, -_got)
+
+check(_zp.SHARDS_TO_CHANGE == 50 and not _zp.mart_stock(story), "Tera Shards: 50 for a change, and no Mart sells them")
+_p3 = mk(906)
+story.player_team = [_p3]
+for _t in _zp.TYPES:
+    story.inventory.pop(f"{_t}_TERA_SHARD", None)
+story.inventory["ICE_TERA_SHARD"] = 49
+check(not _chef.can_cook(story) and "49" in _chef.cook(story, _p3, "ICE")[0], "...Medali's chef: 49 isn't enough")
+story.inventory["ICE_TERA_SHARD"] = 60
+_ln = _chef.cook(story, _p3, "ICE")
+check(_zp.tera_type(_p3) == "ICE" and story.inventory.get("ICE_TERA_SHARD") == 10, f"...50 cook it a new Tera Type {_ln[-1]}")
+check(sum(1 for k, e in _ev3 if e.get("world") == "paldea_tera_chef" and k == "PALDEA_MEDALI") == 1, "...and he's in Medali")
+story.story_flags[_zp.ORB_EMPTY] = True
+from src.states.overworld.area_transition import heal_team as _ht
+_ht(g)
+_c1 = _zp.orb_charged(story)
+story.story_flags[_zp.ORB_EMPTY] = True
+from src.world import paldea_raids as _prd3
+_prd3.visit(story, {"crystal": "ZZ_G3"})
+check(_c1 and _zp.orb_charged(story), "the Tera Orb: a Center's heal and a Tera crystal both charge it")
+
+story.inventory["TERA_ORB"] = 1
+story.story_flags.pop(_zp.ORB_EMPTY, None)
+_b3 = battle("PALDEA_MEDALI", 906, 915)
+check(_b3.tera_option(), "...charged: the TERA button")
+_b3.terastallize(_b3.player_pokemon)
+_b4 = battle("PALDEA_MEDALI", 906, 915)
+check(story.story_flags.get(_zp.ORB_EMPTY) and not _b4.tera_option(), "...used: empty till you charge it")
+story.story_flags.pop(_zp.ORB_EMPTY, None)
+
+
+class _R:
+    def __init__(self, v):
+        self.v = v
+
+    def random(self):
+        return self.v
+
+    def choice(self, s):
+        return s[3]
+
+
+_w = mk(915)
+_zp.wild_tera(g, _w, _R(0.001))
+_w2 = mk(915)
+_zp.wild_tera(g, _w2, _R(0.5))
+check(getattr(_w, "_wild_tera", False) and _zp.tera_type(_w) == "ELECTRIC" and not getattr(_w2, "_wild_tera", False),
+      "wild Tera: now and then (1 in 50) a wild one shimmers, with any type")
+_b5 = WildBattleState(g, _w, "PALDEA_MEDALI")
+g.change_state(_b5)
+_seen5 = drive(_b5)   # (the foe's entry runs as the battle opens)
+_fo = _b5.opponent_pokemon
+check(_fo is _w and getattr(_w, "_tera_types", None) and list(_w.types) == ["ELECTRIC"] and _b5._gimmicks()["tera_used"].get("opponent"),
+      f"...and comes out Terastallized ({getattr(_fo, 'types', None)}, {[l for l in _seen5 if 'Tera' in l][:1]})")
+
+_kb = [(k, e) for k, e in _ev3 if e.get("meal") == "kebab"]
+check(len(_kb) == 7 and {d for d, *_x in _ml.MENUS["kebab"]} == {"Pinchitos", "Grilled Rice Balls"},
+      f"Chic Kebab: the file's seven carts, Bulbapedia's two dishes ({sorted(k for k, e in _kb)})")
+story.inventory.clear()
+story.inventory.update(_inv3)
+
+print("G4 (12-14): Perrin's Terarium tip and the post-game rematches (Bulbapedia's Perrin, BB Elite Four, Carmine, Kieran and"
+      " Team Star bosses' pages)")
+_ev4 = [(k, c) for k, m in T.items() if k.startswith(("PALDEA", "TERARIUM")) for c in _opts3(m)]
+_pr = [c for k, c in _ev4 if c.get("text") == "Perrin" and k == "TERARIUM_CENTRAL_PLAZA"]
+_tip = [c for c in _pr if (c.get("event") or {}).get("flag") == "pd_bb_perrin"]
+_ball = [c for c in _pr if (c.get("event") or {}).get("flag") == "pd_bb_perrin_done"]
+check(len(_tip) == 2 and all("world:paldea_dex:blueberry:200" in c["condition"] for c in _tip)
+      and all((c["event"].get("gift_item") or {}).get("SPORT_BALL") == 1 for c in _ball) and len(_ball) == 2,
+      f"Perrin in the Terarium: her tip at 200 in the Blueberry Pokedex, a Sport Ball for the two ({len(_pr)} options)")
+_leg4 = {((c.get("event") or {}).get("legend") or {}).get("id"): c["condition"] for k, c in _ev4
+         if k == "PALDEA_AREA_ZERO_DEPTHS" and (c.get("event") or {}).get("legend")}
+check(all("pd_bb_perrin" in _leg4.get(i, []) and "bb_league_champion" not in _leg4.get(i, []) for i in (1020, 1021, 1022, 1023)),
+      "...and the four Indigo Disk Paradox Pokemon by the Zero Lab wait for her photos")
+from src.world import paldea_dex as _pdx4
+_d4 = dict(g.data.data.get("pokedex") or {})
+_bd = _pdx4.blueberry_dex(story)
+g.data.data["pokedex"] = {str(i): {"id": i} for i in _bd[:199]}
+_c199 = _pdx4.condition(story, "blueberry:200")
+g.data.data["pokedex"] = {str(i): {"id": i} for i in _bd[:200]}
+check(not _c199 and _pdx4.condition(story, "blueberry:200"), "...199 isn't enough, 200 is")
+g.data.data["pokedex"] = _d4
+_re = {c["text"]: c for k, c in _ev4 if (c.get("event") or {}).get("flag", "").startswith(("pd_bb_re_", "pd_star_re_"))}
+_want = {"Lacey": "pd_ud_done", "Drayton": "pd_ud_done", "Crispin": "pd_ud_done", "Amarys": "pd_ud_done",
+         "Carmine": "pd_mochi_done", "Kieran": "pd_mochi_done", "Giacomo": "pd_penny", "Mela": "pd_penny",
+         "Atticus": "pd_penny", "Ortega": "pd_penny", "Eri": "pd_penny"}
+check(set(_re) == set(_want) and all(_want[n] in _re[n]["condition"] and _re[n]["event"].get("daily") for n in _want),
+      f"once-a-day rematches: the BB Elite Four, Carmine and Kieran in the Club Room, Team Star's bosses at their bases ({sorted(_re)})")
+_kb4 = _re.get("Kieran", {}).get("event", {}).get("battle", {})
+_cb4 = _re.get("Carmine", {}).get("event", {}).get("battle", {})
+_gb4 = _re.get("Giacomo", {}).get("event", {}).get("battle", {})
+check(_kb4.get("levels") == [85, 85, 86, 86, 86, 87] and _kb4.get("team", [None])[-1] == 1019
+      and _cb4.get("team") == [262, 733, 877, 38, 560, 1013] and max(_cb4.get("levels") or [0]) == 83
+      and _gb4.get("team") == [332, 430, 943, 553, 983] and _gb4.get("levels") == [65, 65, 65, 65, 66],
+      "...with the pages' Club Room and base teams (Kieran's Hydrapple Lv 87, Carmine's Sinistcha 83, Giacomo's Kingambit 66)")
+
+print("G5 (12-14): Porto Marinada's daily auctions, the Blueberry Cafeteria, Blueberry Quest difficulties and bonus quests"
+      " (Bulbapedia's Porto Marinada Market, Blueberry Academy Cafeteria and Blueberry Quest pages)")
+from src.world import paldea_auction as _au5, meals as _ml5, blueberry_club as _bb5, battle_points as _bp5
+import random as _r5
+check(_au5.discount(50, 0.7) == 0.65 and _au5.discount(100, 0.7) == 0.3, "the bundle discount: 50 Poke Balls 0.65, 100 of them 0.30")
+_lots = [_au5.lot(v, "2026-%02d-%02d" % (1 + d // 28, 1 + d % 28)) for v in (1, 2, 3) for d in range(120)]
+_bad = [l for l in _lots if l["start"] % 100 or l["start"] < 100 or len(l["bidders"]) != 2]
+_pb = [l for l in _lots if l["item"] == "POKE_BALLS" and l["qty"] == 100]
+check(not _bad and all(l["start"] == 1500 for l in _pb), f"opening bids rounded to $100, two bidders each ({len(_lots)} lots; 100 Poke Balls open at $1,500)")
+check(_au5.lot(1, "2026-12-14") == _au5.lot(1, "2026-12-14") and len({str(_au5.lot(1, "2026-12-%02d" % d)) for d in range(1, 29)}) > 10,
+      "the same lot all day, a new one each day")
+_items5 = {r[0] for v in _au5.VENUES.values() for r in v}
+check(not (_items5 & {"BOTTLE_CAP", "GOLD_BOTTLE_CAP"}) and {"DREAM_BALL", "PP_MAX", "HP_UP", "HEALTH_WING"} <= _items5,
+      "the venues' tables, Bottle Caps left to Hyper Training's vendors")
+_l5 = {"start": 1000, "expensive": False}
+_bid = {"budget": 2000, "keen": False, "low": 500, "high": 1500}
+_ups = {_au5.rival_turn(_l5, _bid, 1000, _r5.Random(i)) for i in range(60)}
+check(_ups == {1500} and _au5.rival_turn(_l5, _bid, 1600) is None and _au5.rival_turn(_l5, _bid, None) == 1000,
+      f"a bidder raises within their budget and drops out past it ({_ups})")
+_l5x = {"start": 100000, "expensive": True}
+check(_au5.rival_turn(_l5x, {"budget": 400000, "keen": True, "low": 1500, "high": 2000}, 100000, _r5.Random(1)) in (115000, 120000),
+      "expensive lots: raises ten times as much")
+_m5 = story.story_flags.get(_bp5.BP_FLAG, 0)
+story.story_flags[_bp5.BP_FLAG] = 120
+_money5 = story.money
+_ok5 = _ml5.eat(story, _ml5.menu("bb cafeteria")[2], True)
+check(_ok5 and _bp5.bp(story) == 70 and story.money == _money5 and story.meal["dish"] == "Academy Fries"
+      and not _ml5.eat(story, _ml5.menu("bb cafeteria")[3], True),
+      "the Blueberry Cafeteria: Academy Fries for 50 BP (Exp. Point Power), the 150 BP Special too dear with 70")
+_cafe = [c for k, c in _ev4 if k == "TERARIUM_CENTRAL_PLAZA" and (c.get("event") or {}).get("meal") == "bb cafeteria"]
+_auc = sorted((c.get("event") or {}).get("venue") for k, c in _ev4 if k == "PALDEA_PORTO_MARINADA"
+              and (c.get("event") or {}).get("world") == "paldea_auction")
+check(len(_cafe) == 1 and _auc == [1, 2, 3], f"the Cafeteria's cook serves it; Porto Marinada's three auctioneers {_auc}")
+_q5 = story.story_flags.pop("pd_bbq", None)
+story.story_flags["pd_bbq"] = {"active": [], "done": 0}
+_d5 = _bb5.quests(story)
+check(all(_bb5.TIER_OF[(q["kind"], q["goal"])] == 0 for q in _d5["active"]) and _bb5.tier(story) == 0, "beginner quests to start")
+_d5["done"] = 9
+_d5["active"][0]["from"] = -1000
+_said5 = _bb5.claim(story)
+_d5 = _bb5.quests(story)
+check(_d5["done"] == 10 and _d5.get("bonus") and len(_bb5.board_quests(_d5)) == 4 and _d5["bonus"]["bp"] >= 1300,
+      f"ten done: a bonus quest joins the board ({(_d5.get('bonus') or {}).get('text')})")
+_d5["done"] = 14
+_d5["active"][0]["from"] = -1000
+_said5 = _bb5.claim(story)
+check(_bb5.tier(story) == 1 and any("Cyrano" in x for x in _said5), "fifteen done: Cyrano calls with the intermediate quests")
+story.story_flags[_bp5.BP_FLAG] = 99
+check(not _bb5.swap(story, 0), "a swap costs 100 BP: not with 99")
+story.story_flags[_bp5.BP_FLAG] = 600
+check(_bb5.swap(story, 0) and _bp5.bp(story) == 500 and _bb5.swap(story, 3) and _bp5.bp(story) == 0,
+      "100 BP for a quest, 500 for the bonus one")
+story.story_flags[_bp5.BP_FLAG] = _m5
+if _q5 is not None:
+    story.story_flags["pd_bbq"] = _q5
+else:
+    story.story_flags.pop("pd_bbq", None)
+
+print("G11 (12-15): the Synchro Machine, the Rotom Phone's camera and League Card, group quests (Bulbapedia's Synchro"
+      " Machine page; ours for the rest)")
+from src.world import paldea_synchro as _sy11, paldea_phone as _ph11, paldea_snacks as _sn11
+_ar11 = story.current_area_key
+story.current_area_key = "PALDEA_MESAGOZA"
+_t11a = _sy11.toggle(story)
+story.current_area_key = "TERARIUM_CENTRAL_PLAZA"
+_t11b = _sy11.toggle(story)
+_on11 = bool(story.story_flags.get(_sy11.FLAG))
+class _S11:
+    game = g
+_in11 = _sy11.on(_S11)
+story.current_area_key = "PALDEA_MESAGOZA"
+_out11 = _sy11.on(_S11)
+story.current_area_key = _ar11
+check("only works inside the Terarium" in _t11a and _on11 and _in11 and not _out11 and not story.story_flags.get(_sy11.FLAG),
+      f"the Synchro Machine: only in the Terarium; out of it you're yourself again ({_t11b})")
+_syc = [c for k, c in _ev4 if k == "TERARIUM_CENTRAL_PLAZA" and (c.get("event") or {}).get("world") == "paldea_synchro"]
+check(len(_syc) == 1 and _syc[0]["condition"] == ["pd_ud_done"], "Synclaire in the Central Plaza once Terapagos is caught")
+story.story_flags["pd_homeroom"] = True
+story.inventory.pop("ROTOM_PHONE", None)
+story.sync_badges()
+check(story.inventory.get("ROTOM_PHONE") == 1, "the Rotom Phone from your first day at the Academy")
+_f11 = dict(story.story_flags)
+story.story_flags.pop("beat_paldea_champion", None)
+_tl0 = _ph11.titles(story)
+story.story_flags["beat_paldea_champion"] = True
+_tl1 = _ph11.titles(story)
+check("Champion" not in _tl0 and "Champion" in _tl1 and "Trainer" in _tl0, f"League Card titles as you earn them {_tl1[:4]}")
+story.story_flags[_ph11.CARD] = {"bg": "Uva Violet", "frame": "Gold", "title": "Champion", "photo": ""}
+from src.ui.trainer_card import TrainerCard as _TC11, facts_live as _fl11
+_reg11 = story.get_current_region
+story.get_current_region = lambda: "PALDEA"
+_card11 = _TC11(g, _fl11(g))
+story.get_current_region = _reg11
+check(_card11.league and tuple(_card11.accent) == (124, 66, 160) and ("TITLE", "Champion") in _card11.rows(),
+      "the League Card on the Trainer Card: its colour and title")
+_fc11 = story.__dict__.setdefault("feat_counts", {}).setdefault("PALDEA", {})
+_gq0 = _fc11.get("group_quests", 0)
+story.story_flags.pop(_sn11.FLAG, None); story.story_flags.pop("pd_snacks_group", None)
+_fc11["group_quests"] = 2
+_w0 = _sn11.group_owed(story)
+_fc11["group_quests"] = 3
+_w1 = _sn11.group_owed(story)
+_k11 = _sn11.give(story)
+check(_w0 == 0 and _w1 == 1 and _k11 in ("rayquaza", "kyurem", "necrozma") and _sn11.group_owed(story) == 0,
+      f"three raids won with friends: a group-only treat ({_k11})")
+_fc11["group_quests"] = _gq0
+story.story_flags.clear(); story.story_flags.update(_f11)
+
+print("12-15 (the hub): a set encounter keeps its own Tera Type - no shimmering wild Tera on a legend, a raid or a boss")
+from src.pokemon import zpower as _zp15
+class _R15:
+    def random(self): return 0.0
+    def choice(self, xs): return "FAIRY"
+_ar15 = story.current_area_key
+story.current_area_key = "PALDEA_MESAGOZA"
+_m15 = mk(244); _m15.tera_type = "FIRE"; _m15._set_tera = True
+_zp15.wild_tera(g, _m15, _R15())
+_n15 = mk(244); _n15.tera_type = "FIRE"
+_zp15.wild_tera(g, _n15, _R15())
+story.current_area_key = _ar15
+check(_m15.tera_type == "FIRE" and not getattr(_m15, "_wild_tera", False) and _n15.tera_type == "FAIRY",
+      f"Entei's set Tera stays Fire; a plain wild one still shimmers ({_m15.tera_type}, {_n15.tera_type})")
+
+print("G10 (12-15): the Item Printer (Bulbapedia's Item Printer page)")
+from src.world import paldea_printer as _pr, paldea_lp as _lp10, battle_points as _bp10
+import random as _r10
+_f10 = dict(story.story_flags); _inv10 = dict(story.inventory)
+_rs = [c for k, c in _ev4 if k == "TERARIUM_CENTRAL_PLAZA" and (c.get("event") or {}).get("world") == "paldea_printer"]
+check(len(_rs) == 1 and _rs[0]["condition"] == ["pd_bb_club"], "Reese by the printer in the League Club Room")
+check(len(_pr.standard(1)) >= 115 and not any(r[0] in _pr.NEVER for r in _pr.standard(4)) and "STELLAR_TERA_SHARD" not in
+      [r[0] for r in _pr.standard(3)] and len(_pr.lotto()) >= 20,
+      f"Scarlet's table: {len(_pr.standard(1))} items (no Bottle Caps; no Stellar Shards below Master Ball), {len(_pr.lotto())} balls")
+check(_pr.rate("Ditto Goo", 1) == 45 and _pr.rate("Ditto Goo", 2) == 54 and _pr.rate("Ditto Goo", 3) == 68 and _pr.rate("Venonat Fang", 2) == 14,
+      "the material rates by tier")
+story.story_flags.pop(_pr.FLAG, None)
+check(_pr.run(story, 1) == "not installed", "not installed at first")
+_pr.kept(story)["tier"] = 1
+story.story_flags[_lp10.MATS_FLAG] = {"Venonat Fang": 9, "Gimmighoul Coin": 500}
+story.story_flags[_bp10.BP_FLAG] = 100
+check(_pr.pick_materials(story, 1, 1) == {"Venonat Fang": 9} and _pr.pick_materials(story, 2, 1) is None,
+      f"the materials are picked for you, never a Gimmighoul Coin ({_pr.pick_materials(story, 1, 1)})")
+_out = _pr.run(story, 1, _r10.Random(3))
+check(isinstance(_out, tuple) and len(_out[0]) == 1 and _bp10.bp(story) == 95 and "Venonat Fang" not in _lp10.materials(story),
+      f"one job: 5 BP and 100% of materials for {_out[0] if isinstance(_out, tuple) else _out}")
+story.story_flags[_lp10.MATS_FLAG] = {"Ditto Goo": 30}
+k = _pr.kept(story); k.update(tier=3, jobs=0, bonus="ball", left=10)
+_out = _pr.run(story, 10, _r10.Random(5))
+check(isinstance(_out, tuple) and all(any(key == r[0] for r in _pr.LOTTO) for key, _n in _out[0]) and k["left"] == 0 and k["jobs"] == 10,
+      f"the Poke Ball Lotto for its 10 jobs: {_out[0] if isinstance(_out, tuple) else _out}")
+k.update(tier=1, jobs=25)
+check(_pr.upgrade_due(story) == ("Great Ball", 200), "the Great Ball upgrade after 25 jobs")
+k.update(tier=3, jobs=200); story.story_flags.pop("pd_ud_done", None)
+check(_pr.upgrade_due(story) is None, "the Master Ball one waits for Terapagos")
+story.story_flags.clear(); story.story_flags.update(_f10); story.inventory = _inv10
+
+print("G6 (12-15): the Academy's classes (Serebii's Academy Classes page; the teachers' Quotes pages on Bulbapedia)")
+from src.world import paldea_classes as _pc6
+from src.states.systems import pick_list as _pl6
+_f6 = dict(story.story_flags); _inv6 = dict(story.inventory); _bd6 = list(story.badges.get("PALDEA", []))
+_ac6 = [m for k, m in T.items() if "homeroom" in ((m.get("rooms") or {}))]
+_hr6 = _ac6[0]["rooms"]["homeroom"] if _ac6 else {}
+_sc6 = [s for s in _hr6.get("scenes", []) if (s.get("event") or {}).get("world") == "paldea_classes"]
+check(len(_sc6) == 7 and {s["event"]["lesson"] for s in _sc6} == set(_pc6.ORDER) and all(s.get("every") for s in _sc6),
+      f"a class scene in the Homeroom for each of the 7 subjects ({len(_sc6)})")
+_dk6 = [c for k, c in _ev4 if (c.get("event") or {}).get("world") == "paldea_classes" and (c.get("event") or {}).get("desk")]
+check(len(_dk6) == 1 and _dk6[0]["condition"] == ["pd_homeroom"], "the front desk signs you up from your first day")
+check(all(len(_pc6.LESSONS[s]) == 6 and all(len(x) == 5 for x in _pc6.EXAMS[s]) for s in _pc6.ORDER)
+      and all(q["right"] is None or 0 <= q["right"] < len(q["choices"]) for s in _pc6.ORDER
+              for q in [l[1] for l in _pc6.LESSONS[s]] + _pc6.EXAMS[s][0] + _pc6.EXAMS[s][1]),
+      "six lessons, a five-question midterm and final per subject, every answer one of its choices")
+for _n6 in range(1, 7):
+    _q6, _c6, _r6 = _pc6.sum_for(_n6, _r10.Random(_n6))
+    check(len(set(_c6)) == 3 and _c6[_r6].isdigit(), f"Ms. Tyme's own sum {_n6}: {_q6} -> {_c6[_r6]} of {_c6}")
+story.story_flags.pop(_pc6.FLAG, None); story.story_flags.pop(_pc6.ALL_DONE, None)
+story.badges["PALDEA"] = []
+check(_pc6.next_step(story, "math") == ("lesson", 1), "math starts at lesson 1")
+_pc6.kept(story)["math"] = 2
+check(_pc6.next_step(story, "math") == ("locked", 3), "lesson 3 waits for a badge")
+class _St6:
+    def __init__(s): s.game, s.said, s.rooms = g, [], []
+    def show_message(s, lines, callback=None):
+        s.said += list(lines)
+        callback and callback()
+    def npc_room(s, *a): s.rooms.append(a)
+class _Pick6:
+    def __init__(s, game, back, title, rows, done):
+        s.rows, s.done = rows, done
+_st6 = _St6()
+_cs6 = g.change_state
+_q_now = []
+def _change6(x):
+    if isinstance(x, _Pick6):
+        _q_now.append(x)
+_pl6_old = _pl6.PickListState
+_pl6.PickListState = _Pick6
+g.change_state = _change6
+try:
+    story.badges["PALDEA"] = ["a", "b", "c", "d", "e", "f", "g", "h"]
+    _pc6.kept(story)["math"] = 0
+    _pc6.desk(_st6, [], _st6.show_message)
+    _d6 = _q_now.pop(0)
+    _d6.done("math")
+    check(story.story_flags.get(_pc6.NOW) == "math" and _st6.rooms == [("homeroom",) + _pc6.SEAT],
+          "signing up for Math sends you to your seat in the Homeroom")
+    def _right_pick(p):
+        for s in _pc6.ORDER:
+            for q in [l[1] for l in _pc6.LESSONS[s]] + _pc6.EXAMS[s][0] + _pc6.EXAMS[s][1]:
+                if [c for c, _v in p.rows] == q["choices"] and _st6.said and q["q"] in _st6.said[-1]:
+                    return q["right"] or 0
+        return None
+    def _run(rightly=True):
+        n = 0
+        while _q_now and n < 50:
+            p = _q_now.pop(0); n += 1
+            r = _right_pick(p)
+            if r is None:   # (Ms. Tyme's own sum: its question is in the last line)
+                r = _sum_right.get(_st6.said[-1], 0)
+            p.done(r if rightly else (r + 1) % len(p.rows))
+    _sum_right = {}
+    _orig_sum = _pc6.sum_for
+    def _sum_spy(n, rng=None):
+        q, c, r = _orig_sum(n, _r10.Random(1))
+        _sum_right["Ms. Tyme: " + q] = r
+        return q, c, r
+    _pc6.sum_for = _sum_spy
+    for _i in range(3):
+        story.story_flags[_pc6.NOW] = "math"
+        _pc6.lesson(_st6, "math")
+        _run()
+    check(_pc6.kept(story).get("math") == 3 and _pc6.next_step(story, "math") == ("midterm", 0),
+          f"three Math lessons, then the midterm ({_pc6.kept(story).get('math')})")
+    story.inventory.pop("EXP_CANDY_S", None)
+    _pc6.lesson(_st6, "math"); _run(rightly=False)
+    check(not _pc6.kept(story).get("math_mid") and not story.inventory.get("EXP_CANDY_S"), "a failed midterm: no candy, take it again")
+    _pc6.lesson(_st6, "math"); _run()
+    check(_pc6.kept(story).get("math_mid") and story.inventory.get("EXP_CANDY_S") == 5, "passing the midterm: 5 Exp. Candy S")
+    for s in _pc6.ORDER:
+        _pc6.kept(story).update({s: 6, s + "_mid": True, s + "_fin": s != "math"})
+    story.inventory.pop("EXP_CANDY_M", None); story.inventory.pop("EXP_CANDY_L", None)
+    _pc6.lesson(_st6, "math"); _run()
+    check(story.inventory.get("EXP_CANDY_M") == 5 and story.inventory.get("EXP_CANDY_L") == 5 and _pc6.next_step(story, "math") == ("done", 0),
+          "the last final: 5 Exp. Candy M, and 5 Exp. Candy L for clearing every class")
+    _pc6.sum_for = _orig_sum
+finally:
+    _pl6.PickListState = _pl6_old
+    g.change_state = _cs6
+story.badges["PALDEA"] = _bd6
+story.story_flags.clear(); story.story_flags.update(_f6); story.inventory = _inv6
+
+print("G7 (12-15): the teachers' own stories and rooms (Bulbapedia's teachers' Quotes pages; Serebii's Befriending Teachers)")
+from src.world import paldea_teachers as _pt7, paldea_classes as _pc7
+from src.states.systems import pick_list as _pl7
+_f7 = dict(story.story_flags); _inv7 = dict(story.inventory); _bd7 = list(story.badges.get("PALDEA", []))
+_team7, _pc_7 = list(story.player_team), list(story.pc_pokemon)
+_R7 = T["PALDEA_ACADEMY"]["rooms"]
+check(all(r in _R7 and _R7[r].get("sign_events") for r in ("infirmary", "art", "home_ec", "lab")),
+      "the Infirmary, Art Room, Home Ec Room and Biology Lab, each reached by the Academy's map")
+_t7 = {}
+for _rk, _m in _R7.items():
+    for _o in [o for p in _m.get("people", []) for o in (p if isinstance(p, list) else [p]) if isinstance(o, dict)]:
+        if (_o.get("event") or {}).get("world") == "paldea_teachers":
+            _t7.setdefault(_o["event"]["teacher"], set()).add(_rk)
+check(all(_t7.get(w) == set(_pt7.rooms_of(w)) for w in _pt7.ORDER), f"every teacher in each room their story visits {_t7}")
+check(_pt7.condition(story, "tyme:director") is not None, "the condition reads")
+story.story_flags.pop(_pt7.FLAG, None); story.story_flags.pop(_pc7.FLAG, None)
+story.badges["PALDEA"] = []
+check(_pt7.where(story, "tyme") == "director" and _pt7.step_now(story, "tyme") is None and _pt7.where(story, "miriam") == "infirmary",
+      "before any class: Tyme in the Staff Room with nothing to tell; Miriam's first chat at once")
+class _St7:
+    def __init__(s): s.game, s.said = g, []
+    def show_message(s, lines, callback=None):
+        s.said += [l for l in lines if l]
+        callback and callback()
+_st7 = _St7()
+_picks7 = []
+class _P7:
+    def __init__(s, game, back, title, rows, done): _picks7.append(s); s.rows, s.done = rows, done
+_pl7_old, _cs7 = _pl7.PickListState, g.change_state
+_pl7.PickListState = _P7
+g.change_state = lambda x: None
+try:
+    def _talk7(who, pick=1):
+        _pt7.play(_st7, who)
+        while _picks7:
+            _picks7.pop(0).done(pick)
+    _k7 = _pc7.kept(story)
+    _k7["math"] = 1
+    _talk7("tyme")
+    check(_pt7.done(story).get("tyme") == 1 and any("doubled" in l for l in _st7.said), "Tyme's Staff Room quiz after one Math class")
+    _k7["math"] = 4
+    check(_pt7.where(story, "tyme") == "entrance", "after three classes: the Entrance Hall")
+    _talk7("tyme"); _talk7("tyme")
+    check(_pt7.where(story, "tyme") == "director" and _pt7.done(story)["tyme"] == 3, "then the cafeteria, then back till the final")
+    _k7["math_fin"] = True
+    story.inventory.pop("ROCK_TERA_SHARD", None)
+    check(_pt7.where(story, "tyme") == "schoolyard", "the ambush in the Schoolyard after the final")
+    _talk7("tyme")
+    check(story.inventory.get("ROCK_TERA_SHARD") == 50 and _pt7.step_now(story, "tyme") is None, "50 Rock Tera Shards")
+    _k7.update(languages=6, languages_fin=True)
+    story.inventory["POTION"] = 3
+    for _i in range(4):
+        _talk7("salvatore")
+    _new7 = [p for p in story.player_team + [q for q in story.pc_pokemon if q] if all(p is not o for o in _team7 + [q for q in _pc_7 if q])]
+    check(len(_new7) == 1 and _new7[0].id == 52 and getattr(_new7[0], "form", "") == "galarian" and story.inventory.get("POTION") == 2,
+          f"Salvatore: a Potion for Pawmi, then his Galarian Meowth ({[(p.id, getattr(p, 'form', None)) for p in _new7]})")
+    _k7.update(home_ec=6, home_ec_fin=True)
+    story.inventory.pop("HERBA_MYSTICA", None); story.inventory.pop("SLOWPOKE_CUP", None)
+    for _i in range(4):
+        _talk7("saguaro")
+    check(_pt7.step_now(story, "saguaro") is None and _pt7.where(story, "saguaro") == "home_ec", "Saguaro waits for a Herba Mystica")
+    story.inventory["HERBA_MYSTICA"] = 1
+    _talk7("saguaro")
+    check(story.inventory.get("SLOWPOKE_CUP") == 1 and not story.inventory.get("HERBA_MYSTICA"), "the Herba Mystica for his Slowpoke Cup")
+    story.badges["PALDEA"] = list("abcdefg")
+    story.inventory.pop("MAX_REVIVE", None)
+    for _i in range(4):
+        _talk7("miriam")
+    check(story.inventory.get("MAX_REVIVE") == 10, "Miriam passes her exam: 10 Max Revives")
+    _k7.update(history=6, history_fin=True)
+    for _i in range(3):
+        _talk7("raifort")
+    check(_pt7.where(story, "raifort") == "director", "Raifort waits for the four treasures of ruin")
+    story.story_flags[_pt7.RUIN_FLAG] = True
+    story.inventory.pop("TM140", None)
+    _talk7("raifort")
+    check(story.inventory.get("TM140") == 1, "all four treasures: TM140")
+    _k7.update(art=6, art_fin=True, battle=6, battle_fin=True)
+    story.inventory.pop("DRAGON_TERA_SHARD", None); story.inventory.pop("PROTEIN", None)
+    for _i in range(4):
+        _talk7("hassel"); _talk7("dendra")
+    check(story.inventory.get("DRAGON_TERA_SHARD") == 50 and story.inventory.get("PROTEIN") == 10, "Hassel's 50 Dragon Tera Shards, Dendra's 10 Protein")
+finally:
+    _pl7.PickListState, g.change_state = _pl7_old, _cs7
+story.player_team[:] = _team7; story.pc_pokemon[:] = _pc_7
+story.badges["PALDEA"] = _bd7
+story.story_flags.clear(); story.story_flags.update(_f7); story.inventory = _inv7
+
+print("G8 (12-15): picnics and Eggs - Scarlet's own table, chairs and basket; Eggs in the basket, hatched by walking")
+from src.world import paldea_picnic as _pp8
+import random as _r8
+_f8 = dict(story.story_flags); _team8 = list(story.player_team); _pc8 = list(story.pc_pokemon); _inv8 = dict(story.inventory)
+_pic8 = [k for k, m in T.items() if m.get("picnic")]
+check(len(_pic8) >= 60 and "PALDEA_AREA_ONE_NORTH" in _pic8 and "KITAKAMI" in _pic8 and not any(
+      T.get(k, {}).get("picnic") for k in ("CABO_POCO", "PALDEA_MESAGOZA", "MOSSUI_TOWN", "PALDEA_LEAGUE", "PALDEA_SEGIN_BASE")),
+      f"picnics in the fields, not the towns, bases or the League ({len(_pic8)} maps)")
+import os as _os8
+check(all(_os8.path.exists("assets/3d/unova/prop_%s.npz" % n) for n in (_pp8.TABLE, _pp8.CHAIR, _pp8.BASKET)),
+      "Scarlet's table, chair and basket as models")
+class _St8:
+    def __init__(s, tm):
+        s.game, s.town_map, s.room, s.player, s.facing, s.said, s._picnic = g, tm, None, (10, 10), (0, -1), [], None
+    def _live(s): return True
+    def _open(s, t): return True
+    def show_message(s, lines, callback=None):
+        s.said += list(lines); callback and callback()
+_st8 = _St8({"picnic": True})
+check(_pp8.can(_st8) and not _pp8.can(_St8({})), "the PICNIC button on a picnic map only")
+story.player_team[:] = [mk(25), mk(25), mk(1)]
+for _p8, _g8 in zip(story.player_team, ("M", "F", "M")):
+    _p8.gender = _g8
+_st8._picnic = {"at": (10, 8), "spots": [(12, 8)], "t": 0, "basket": [], "played": False, "washed": []}
+check(_pp8.pairs(g, story.player_team) is not None, "two of your team that could breed")
+story.inventory.pop("OVAL_CHARM", None)
+_n8 = _pp8.eggs_due(_st8, now=_pp8.EGG_EVERY_MS * 8, rng=_r8.Random(4))
+check(1 <= _n8 <= 8 and all(getattr(e, "is_egg", False) and e.id in (172, 25) for e in _st8._picnic["basket"]) and _st8._picnic["t"] == _pp8.EGG_EVERY_MS * 8,
+      f"eight rolls in four minutes: {_n8} Eggs in the basket ({[e.id for e in _st8._picnic['basket']]})")
+_pp8.eggs_due(_st8, now=_pp8.EGG_EVERY_MS * 100, rng=_r8.Random(1))
+check(len(_st8._picnic["basket"]) == _pp8.BASKET_MAX, "the basket holds ten at most")
+_ln8 = _pp8.take_basket(_st8)
+check(len(story.player_team) == 6 and not _st8._picnic["basket"] and any("PC" in l for l in _ln8), f"taken: onto your team, the rest to the PC {_ln8}")
+_pp8.play(_st8)
+check(_st8._picnic["played"] and "resting" in _pp8.play(_st8)[0], "the ball game once a picnic")
+check("washed" in _pp8.wash(_st8, 0)[0] and "already" in _pp8.wash(_st8, 0)[0], "a wash, once each")
+_pp8.end(_st8)
+check(_st8._picnic is None, "packed up")
+_reg8 = story.get_current_region
+story.get_current_region = lambda: "PALDEA"
+story.player_team[:] = [mk(25), mk(172)]
+from src.pokemon import breeding as _br8
+_br8.make_unhatched(g, story.player_team[1])
+story.player_team[1].egg_steps = _br8.HATCH_TRAVELS - 1
+story.story_flags.pop(_pp8.WALK_FLAG, None)
+_rd8 = [_pp8.walked(g) for _ in range(_pp8.WALK_PER_TRIP)]
+story.get_current_region = _reg8
+check(_rd8[:-1] == [None] * (_pp8.WALK_PER_TRIP - 1) and _rd8[-1] == 1, f"an Egg hatches as you walk: {_pp8.WALK_PER_TRIP} steps a trip")
+story.player_team[:] = _team8; story.pc_pokemon[:] = _pc8
+story.story_flags.clear(); story.story_flags.update(_f8); story.inventory = _inv8
+
+print("G9 (12-15): sandwiches - Scarlet's ingredients and rules, the ten Meal Powers, Herba Mystica")
+from src.world import paldea_sandwich as _sw9, meals as _ml9, galar_marks as _gm9, paldea_lp as _lp9
+from src.pokemon import items as _it9, cases as _cs9
+import random as _r9
+_f9 = dict(story.story_flags); _inv9 = dict(story.inventory); _meal9 = getattr(story, "meal", None)
+check(len(_sw9.data()) == 58 and all(_it9.known(k) for k in _sw9.data()) and _it9.price("LETTUCE") == 90
+      and _cs9.case_of("MAYONNAISE") == "PICNIC_CASE" and _cs9.case_of("SPICY_HERBA_MYSTICA") == "PICNIC_CASE",
+      "58 ingredients as Bag items, Bulbapedia's prices, in the Picnic Items case")
+_shelf9 = {n: len(_sw9.stock(n)) for n in ("Sure Cans", "Aquiesta Supermarket", "Deli Cioso", "Artisan Bakery")}
+check(_shelf9 == {"Sure Cans": 11, "Aquiesta Supermarket": 35, "Deli Cioso": 20, "Artisan Bakery": 17}, f"the shops' shelves {_shelf9}")
+_js9 = json.dumps(T)
+check(all(('"text": "%s", "action": "EVENT"' % n) in _js9 for n in _shelf9), "every ingredient shop has its counter on the maps")
+_r = _sw9.compute(["HAM", "HAM", "HAM", "MAYONNAISE"])
+check(_r["powers"] == [{"power": "encounter", "level": 1, "type": "GROUND"}, {"power": "catch", "level": 1, "type": "FIGHTING"},
+                       {"power": "exp", "level": 1, "type": "NORMAL"}] and _r["flavors"] == ["Salty", "Sour"],
+      "a ham sandwich: Salty-Sour adds 100 Encounter; powers A-B-C on types A-C-B")
+check(not _sw9.compute(["HAM"])["ok"] and not _sw9.compute(["MAYONNAISE"])["ok"] and not _sw9.compute(["HAM"] * 7 + ["SALT"])["ok"],
+      "a filling and a condiment needed; up to 6 fillings")
+_h1 = _sw9.compute(["TOMATO", "SWEET_HERBA_MYSTICA"])
+_h2 = _sw9.compute(["RICE", "SWEET_HERBA_MYSTICA", "SALTY_HERBA_MYSTICA", "MAYONNAISE"])
+check(not any(p["power"] == "sparkling" for p in _h1["powers"]) and [p["power"] for p in _h2["powers"]][:2] == ["title", "sparkling"]
+      and all(p["level"] == 3 and p["type"] == _h2["powers"][0]["type"] for p in _h2["powers"]),
+      f"Sparkling Power only with two Herba Mystica, then all Lv. 3 on one type ({_h2['powers']})")
+_sw9.eat(story, {"powers": [{"power": "catch", "level": 3, "type": "GRASS"}, {"power": "humungo", "level": 3, "type": "GRASS"},
+                            {"power": "sparkling", "level": 2, "type": "GRASS"}]})
+_grass9, _fire9 = mk(1), mk(4)
+check(_ml9.catch_mult(g, _grass9) == 2.0 and _ml9.catch_mult(g, _fire9) == 1.0 and _ml9.catch_mult(g) == 1.0,
+      "Catching Power Lv. 3: x2 for its type only")
+check(all(192 <= _ml9.size_roll(g, _grass9) <= 255 for _ in range(20)) and _ml9.extra_shiny_rolls(g, _grass9) == 2
+      and _ml9.extra_shiny_rolls(g, _fire9) == 0, "Humungo Lv. 3 sizes 192-255; Sparkling Lv. 2: two more shiny rolls")
+_sw9.eat(story, {"powers": [{"power": "encounter", "level": 3, "type": "FIRE"}, {"power": "item", "level": 3, "type": "GRASS"},
+                            {"power": "title", "level": 3, "type": "GRASS"}]})
+_pool9 = iter([1, 1, 1, 4, 1])
+check(_ml9.pick_id(g, lambda: next(_pool9)) == 4, "Encounter Power Lv. 3: redrawn till its type")
+_reg9 = story.get_current_region
+story.get_current_region = lambda: "PALDEA"
+_d9 = _lp9.wild_drop(g, mk(928), rng=_r9.Random(3))   # (Smoliv: Grass, and a Paldea drop)
+_story_mark = _gm9.roll(g, mk(1), "PALDEA_AREA_ONE_NORTH", rng=type("_R", (), {"random": lambda s: 0.0, "choice": lambda s, x: x[0]})())
+story.get_current_region = _reg9
+check(_d9 is not None and _d9[1] >= 2 and _story_mark, f"Item Drop Lv. 3: one more ({_d9}); Title Power: marks in Paldea ({_story_mark})")
+_ml9.eat(story, ("Espresso", 0, "exp", None))
+check(_ml9.exp_mult(g, _fire9) == _ml9.EXP_MULT * (1.5 if story.inventory.get("EXP_CHARM", 0) > 0 else 1.0) and _ml9.hud_line(story),
+      "a shop's dish still works for every type")
+story.story_flags.pop("pd_herb_pd_klawf", None); story.story_flags["pd_klawf"] = True
+for _k in _sw9.HERBS:
+    story.inventory.pop(_k, None)
+_l9 = _sw9.titan_herbs(story)
+check(_l9 and story.inventory.get("SWEET_HERBA_MYSTICA") == 1 and _sw9.titan_herbs(story) is None, f"Klawf's Sweet Herba Mystica, once: {_l9}")
+from src.world import paldea_teachers as _pt9
+check(_pt9.met(story, ("item", "HERBA_MYSTICA")) if hasattr(_pt9, "met") else True, "Saguaro takes any Herba Mystica")
+from src.world import paldea_raids as _rd9
+check(_rd9.HERB_DRAWS.get(5) and 0 < _rd9.HERB_CHANCE < 1, "Herba Mystica in 5-7 star raids")
+_js9b = json.dumps(T)
+check(all(('"%s": 3' % h) in _js9b for h in _sw9.HERBS), "Katy, Tyme, Larry, Saguaro and Kofu: three Herba Mystica each, first win")
+from src.world import ogre_oustin as _oo9
+class _AR9:
+    def __init__(s): s.n = 0
+    def random(s): return 0.0
+    def choice(s, x): return x[0]
+_inv9b = dict(story.inventory)
+for _k in _sw9.HERBS:
+    story.inventory.pop(_k, None)
+_oo9.reward(g, {"mode": "HARD", "score": 9999, "cleared": 3}, rng=_AR9())
+check(story.inventory.get(_sw9.HERBS[0], 0) >= 1, "Ogre Oustin' Hard: Herba Mystica")
+story.inventory = _inv9b
+story.story_flags.clear(); story.story_flags.update(_f9); story.inventory = _inv9; story.meal = _meal9
+
 print(f"\n##### {len(fails)} failures")

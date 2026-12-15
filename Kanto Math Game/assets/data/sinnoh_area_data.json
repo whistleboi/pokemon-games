@@ -3030,7 +3030,7 @@
         "flag_not": "defeated_rival_sinnoh_starter"
       },
       "target": "TWINLEAF_TOWN",
-      "reward": "5 Poké Balls"
+      "reward": "5 Poké Balls", "steps": [{"area": "TWINLEAF_TOWN", "at": [18, 16], "label": "{rival_name}", "done": "defeated_rival_sinnoh_starter"}]
     },
     {
       "id": "sinnoh_m1c",
@@ -3044,7 +3044,7 @@
       },
       "target": "SANDGEM_TOWN",
       "completed_flag": "received_pokedex_sinnoh",
-      "reward": "Pokédex"
+      "reward": "Pokédex", "steps": [{"area": "SANDGEM_TOWN", "room": "lab", "at": [7, 5], "label": "Professor Rowan", "done": "received_pokedex_sinnoh"}]
     },
     {
       "id": "sinnoh_m1d",
@@ -3145,7 +3145,7 @@
         "flag_not": "met_roark",
         "badges_less": 1
       },
-      "target": "OREBURGH_MINE"
+      "target": "OREBURGH_MINE", "steps": [{"area": "OREBURGH_MINE", "floor": 1, "at": [18, 28], "label": "Roark", "done": "met_roark"}]
     },
     {
       "id": "sinnoh_m2b",
@@ -3158,7 +3158,7 @@
         "badges_less": 1
       },
       "target": "OREBURGH_CITY",
-      "reward": "Coal Badge"
+      "reward": "Coal Badge", "steps": [{"area": "OREBURGH_CITY", "room": "gym", "at": [5, 2], "label": "Roark", "done": "has_coal_badge"}]
     },
     {
       "id": "sinnoh_m3",
@@ -3172,7 +3172,7 @@
         "flag_not": "galactic_jubilife_cleared"
       },
       "target": "JUBILIFE_CITY",
-      "completed_flag": "galactic_jubilife_cleared"
+      "completed_flag": "galactic_jubilife_cleared", "steps": [{"area": "JUBILIFE_CITY", "at": [47, 5], "label": "Team Galactic", "done": "galactic_jubilife_cleared"}]
     },
     {
       "id": "sinnoh_m3b",
@@ -3243,7 +3243,7 @@
         "flag": "windworks_cleared",
         "visited_not": "ETERNA_CITY"
       },
-      "target": "ETERNA_CITY"
+      "target": "ETERNA_CITY", "steps": [{"area": "ETERNA_CITY", "at": [49, 19], "label": "Eterna City", "done": "visited_ETERNA_CITY"}]
     },
     {
       "id": "sinnoh_m4b",
@@ -3257,7 +3257,7 @@
         "visited": "ETERNA_CITY"
       },
       "target": "ETERNA_CITY",
-      "reward": "Forest Badge"
+      "reward": "Forest Badge", "steps": [{"area": "ETERNA_CITY", "room": "gym", "at": [11, 3], "label": "Gardenia", "done": "has_forest_badge"}]
     },
     {
       "id": "sinnoh_m4c",
@@ -3329,7 +3329,7 @@
         "visited": "HEARTHOME_CITY"
       },
       "target": "HEARTHOME_CITY",
-      "reward": "Relic Badge"
+      "reward": "Relic Badge", "steps": [{"area": "HEARTHOME_CITY", "room": "gym_3", "at": [4, 10], "label": "Fantina", "done": "has_relic_badge"}]
     },
     {
       "id": "sinnoh_m5c",
@@ -3342,7 +3342,7 @@
         "badges_less": 4,
         "visited_not": "VEILSTONE_CITY"
       },
-      "target": "VEILSTONE_CITY"
+      "target": "VEILSTONE_CITY", "steps": [{"area": "VEILSTONE_CITY", "at": [45, 36], "label": "Veilstone City", "done": "visited_VEILSTONE_CITY"}]
     },
     {
       "id": "sinnoh_m5d",
@@ -3356,7 +3356,7 @@
         "visited": "VEILSTONE_CITY"
       },
       "target": "VEILSTONE_CITY",
-      "reward": "Cobble Badge"
+      "reward": "Cobble Badge", "steps": [{"area": "VEILSTONE_CITY", "room": "gym", "at": [12, 3], "label": "Maylene", "done": "has_cobble_badge"}]
     },
     {
       "id": "sinnoh_m6",
@@ -3404,7 +3404,7 @@
         "flag": "galactic_warehouse_cleared",
         "visited_not": "PASTORIA_CITY"
       },
-      "target": "PASTORIA_CITY"
+      "target": "PASTORIA_CITY", "steps": [{"area": "PASTORIA_CITY", "at": [24, 16], "label": "Pastoria City", "done": "visited_PASTORIA_CITY"}]
     },
     {
       "id": "sinnoh_m6c",
@@ -3522,7 +3522,7 @@
         "visited_not": "CANALAVE_CITY",
         "flag": "got_hm_surf_celestic"
       },
-      "target": "CANALAVE_CITY"
+      "target": "CANALAVE_CITY", "steps": [{"area": "CANALAVE_CITY", "at": [26, 19], "label": "Canalave City", "done": "visited_CANALAVE_CITY"}]
     },
     {
       "id": "sinnoh_m9b",
@@ -3593,7 +3593,7 @@
         "flag": "galactic_lake_verity_cleared",
         "visited_not": "SNOWPOINT_CITY"
       },
-      "target": "SNOWPOINT_CITY"
+      "target": "SNOWPOINT_CITY", "steps": [{"area": "SNOWPOINT_CITY", "at": [27, 42], "label": "Snowpoint City", "done": "visited_SNOWPOINT_CITY"}]
     },
     {
       "id": "sinnoh_m12b",
@@ -3608,7 +3608,7 @@
         "visited": "SNOWPOINT_CITY"
       },
       "target": "SNOWPOINT_CITY",
-      "reward": "Icicle Badge"
+      "reward": "Icicle Badge", "steps": [{"area": "SNOWPOINT_CITY", "room": "gym", "at": [11, 2], "label": "Candice", "done": "has_icicle_badge"}]
     },
     {
       "id": "sinnoh_m10d",
@@ -3664,7 +3664,7 @@
         "flag": "spear_pillar_resolved",
         "visited_not": "SUNYSHORE_CITY"
       },
-      "target": "SUNYSHORE_CITY"
+      "target": "SUNYSHORE_CITY", "steps": [{"area": "SUNYSHORE_CITY", "at": [28, 49], "label": "Sunyshore City", "done": "visited_SUNYSHORE_CITY"}]
     },
     {
       "id": "sinnoh_m14b",

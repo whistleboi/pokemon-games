@@ -29,6 +29,7 @@ said = []
 BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState", "TagBattleState")
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 flags = story.story_flags
+from src.world import kalos_royale as _kr; flags.update({'za_ticket_' + _f: True for _f in _kr.FLAGS})   # (the tickets held: kalos_g11 plays the Royale nights)
 story.starting_region = "LUMIOSE"   # (Z-A is its own region from the start screen, 12-01: no Kalos game before it)
 flags.update({"lumiose_active": True, "za_started": True, "received_starter_lumiose": True,
               "za_started": True, "za_starter": 152, "za_mm38": True})
@@ -95,9 +96,13 @@ cur = until(("WildBattleState",), 800)
 check(type(cur).__name__ == "WildBattleState" and getattr(cur, "victory_flag", "") == "za_mewtwo", "Mewtwo: a catchable battle")
 
 print("4) EX3: Zeraora")
-flags.update({"za_ex1": True, "za_ex2": True})
+flags.update({"za_ex1": True, "za_ex2": True, "za_mm42": True, "zmd_rayquaza": True,
+              "move_offer_lumiose": True})   # (12-15 G12: after Hyperspace Mission 12)
 meet("LUMIOSE_NORTH_EAST", None, "Boy"); settle(300)
-check(flags.get("za_ex3_candy"), "the boy by the station, his Popping Candy, the portal (12-01: no bread trade or donut - neither is built)")
+check(flags.get("za_ex3_candy"), "the boy by the station, his Popping Candy")
+flags["zmd_candy"] = True   # (the candy to Ansha, the Plasma-Glazed Donut baked: kalos_g12 plays those)
+from src.world import kalos_mega_dimension as _zmd, donuts as _dn
+flags[_dn.FLAG] = _zmd.special(story, ["BELUE_BERRY", "DURIN_BERRY", "PINAP_BERRY"])
 meet("LUMIOSE_NORTH_EAST", None, "Portal")
 t = fight()
 check(flags.get("za_ex3_rogue") and t and t[0][0] == 807, f"the Rogue Zeraora ({t})")

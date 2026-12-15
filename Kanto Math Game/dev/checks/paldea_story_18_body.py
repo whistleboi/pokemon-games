@@ -119,10 +119,15 @@ check(not _lv.is_postgame(story) and _lv.story_ace(story) == 67 and _lv.story_le
 st = town(W3, (20, 20), room="zero_gate"); settle(40)
 check(not any(t in st.barred for t in lift), "the lift opens")
 check(left_to(st, "ROOM:zero_lift")[1] == "zero_lift", f"down in the lift ({getattr(g.current_state, 'room', None)})")
+said.clear()
 check(left_to(g.current_state, ZU)[0] == ZU, f"out onto the landing ({getattr(g.current_state, 'area_key', None)} {getattr(g.current_state, 'player', None)})")
+for _ in range(60):   # (G12 12-14: played as you step off the lift - Arven, then Nemona and Penny come down after you)
+    if flags.get("pd_zero_landing"):
+        break
+    settle(30)
 shot("p45_area_zero_landing")
-k = talk_event(ZU, "paldea_zero_landing", at=beside(town(ZU, here(ZU)), here(ZU)))
-check(flags.get("pd_zero_landing") and "station" in heard().lower(), f"Nemona and Penny catch up; the Professor's call ({k}) {said[-1:]}")
+check(flags.get("pd_zero_landing") and "station" in heard().lower() and "wait up" in heard().lower(),
+      f"Nemona and Penny catch up; the Professor's call {said[-1:]}")
 st = town(ZU, here(ZU))
 check(left_to(st, W3)[0] == W3, f"and back up the lift to West Three ({getattr(g.current_state, 'area_key', None)})")
 lap("the Zero Gate")

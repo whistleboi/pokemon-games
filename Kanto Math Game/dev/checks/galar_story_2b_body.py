@@ -46,9 +46,9 @@ check(talk(t, "Scoreboard") and any("5 more points" in l for l in said), f"the s
 for _pid, _how, _want in ((37, "run", 0), (607, "beat", 1), (850, "catch", 3), (37, "catch", 5)):
     t = g.current_state
     said.clear(); t._talk(_wild[_pid]); settle(80)
-    cur = until(("WildBattleState",), 900)
-    check(type(cur).__name__ == "WildBattleState" and [p for p, _l in team_of(cur)][:1] == [_pid], f"{_pid}: a wild battle ({team_of(cur)})")
-    if type(cur).__name__ == "WildBattleState":
+    cur = until(("WildBattleState", "RivalWildBattleState"), 900)   # (G14 12-15: the patch's Gym Trainer competes, 2-on-1)
+    check(type(cur).__name__ == "RivalWildBattleState" and [p for p, _l in team_of(cur)][:1] == [_pid], f"{_pid}: a 2-on-1 wild battle ({team_of(cur)})")
+    if type(cur).__name__ in ("WildBattleState", "RivalWildBattleState"):
         if _how == "catch":
             flags["gl_mo_caught"] = True   # (as the battle sets its catch_flag on a catch)
         if _how == "run":

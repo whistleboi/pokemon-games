@@ -72,7 +72,7 @@
       {"mission": "sevii_m5", "steps": [0], "title": "The Lady of Four Island", "say": "An old friend has gone home to Four Island. She's heard troubling things about the ice cave across the water."},
       {"mission": "sevii_m5", "steps": [1, 2], "title": "Icefall Cave", "say": "Someone is catching Pokemon deep in the frozen cave, and they aren't catching them kindly."},
       {"mission": "sevii_m5", "steps": [3, 4], "title": "The Dotted Hole", "say": "In Ruin Valley there's a door covered in strange dots. Behind it lies a blue gem... and someone else wants it."},
-      {"mission": "sevii_m5", "steps": [5, 6, 7, 8], "title": "The Rocket Warehouse", "say": "Team Rocket's warehouse on Five Isle Meadow is locked tight. Only their own passwords will open it."},
+      {"mission": "sevii_m5", "steps": [5, 6, 7], "title": "The Rocket Warehouse", "say": "Team Rocket's warehouse on Five Isle Meadow is locked tight. Only their own passwords will open it."},
       {"mission": "sevii_m5b", "title": "The Machine Awakes", "say": "Ruby and Sapphire, side by side at last. Celio's machine is ready to reach the whole world."}
     ]}
   ],
@@ -633,11 +633,11 @@
     {"title": "The One That Gives, the One That Takes", "chapters": [
       {"mission": "kalos_za90", "title": "L Returns", "say": "A call brings you back to Hotel Z. L is waiting in the lobby with something he's remembered."},
       {"mission": "kalos_za91", "title": "The One That Gives", "say": "Mable knows about the one that gives. Find her at the Research Lab, third floor."},
-      {"mission": "kalos_za92", "title": "Alpha Steelix", "say": "An Alpha Steelix is acting oddly on South Boulevard. Calm it down."},
-      {"mission": "kalos_za93", "title": "Alpha Gallade", "say": "An Alpha Gallade is acting oddly on North Boulevard. Calm it down."},
-      {"mission": "kalos_za94", "title": "Alpha Pangoro", "say": "An Alpha Pangoro is acting oddly on South Boulevard's west side. Calm it down."},
+      {"mission": "kalos_za92", "title": "Alpha Steelix", "say": "An Alpha Steelix is acting oddly in Wild Zone 3, through North Boulevard's gate. Calm it down."},
+      {"mission": "kalos_za93", "title": "Alpha Gallade", "say": "An Alpha Gallade is acting oddly in Wild Zone 5, through the plazas' gate. Calm it down."},
+      {"mission": "kalos_za94", "title": "Alpha Pangoro", "say": "An Alpha Pangoro is acting oddly in Wild Zone 9, through the gate on North Boulevard's east side. Calm it down."},
       {"mission": "kalos_za95", "title": "Mable's Readings", "say": "All three Alphas are calm. Tell Mable at the Research Lab."},
-      {"mission": "kalos_za96", "title": "Xerneas", "say": "Xerneas is out on North Boulevard's east side. Catch it, and keep it safe."},
+      {"mission": "kalos_za96", "title": "Xerneas", "say": "Xerneas is in Wild Zone 11, through South Boulevard's gate. Catch it, and keep it safe."},
       {"mission": "kalos_za97", "title": "The One That Takes", "say": "Grisham, by the Nouveau Cafe truck, says Vinnie has been tracking something in the sky. Go to Quasartico Inc."},
       {"mission": "kalos_za98", "title": "The Simulator", "say": "Vinnie's battle simulator has three Rogue Megas ready: Victreebel, Hawlucha and Tyranitar."},
       {"mission": "kalos_za99", "title": "Galerie de la Lune", "say": "Yveltal is coming down in the street by the Galerie de la Lune, in Rouge."},

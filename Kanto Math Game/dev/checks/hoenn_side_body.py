@@ -296,4 +296,81 @@ check(not story.story_flags.get("mirage_here_mirage_hoopa"), "...caught: gone fo
 for f in _all + [_so.HOOPA]:
     story.story_flags.pop(f, None)
 
+print("h) Hyper Training (G14): a Hyper Trainer in the Battle Maison lobby - Bottle Caps only through them, Lv 100, after the title")
+from src.pokemon.data import Pokemon as _Pk
+
+
+def _ht_settle(n=60):
+    for _ in range(n):
+        st = g.current_state
+        box = getattr(st, "npc_dialogue", None) if getattr(st, "npc_active", False) else getattr(st, "dialogue_box", None)
+        if box is not None and getattr(box, "visible", True):
+            for line in getattr(box, "text_lines", []) or []:
+                if not said or said[-1] != line:
+                    said.append(line)
+        db = getattr(st, "dialogue_box", None)
+        if db is not None and getattr(db, "visible", False):
+            db.advance()
+        elif getattr(st, "npc_active", False):
+            st.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=(640, 600))])
+        st.update()
+
+
+def _ht_town():
+    """The Battle Frontier as the game walks it (a PlayState: its rooms are floors), in the Maison's lobby beside the trainer."""
+    story.current_area_key, story.last_area_key = "HOENN_BATTLE_FRONTIER", "SLATEPORT_CITY"
+    g.walk_town_pos = g.walk_town_room = None
+    said.clear()
+    st = PlayState(g); g.states["play"] = st
+    g.change_state(st); _ht_settle(20)
+    st = g.current_state
+    fl = ((st.run.recipe.get("art") or {}).get("room_floors") or {}).get("maison")
+    while len(st.run.floors) <= fl:
+        st.run.enter_floor(len(st.run.floors))
+    st.run.enter_floor(fl); st.run.player = (11, 6); _ht_settle(5)
+    st.draw()   # (drawn once: a pick list takes the screen behind it as its backdrop)
+    return st
+
+
+def _ht_talk(st):
+    m = next((m for m in st.run.floor.movers if m.kind == "figure" and isinstance(m.payload, dict)
+              and m.payload.get("text") == "Hyper Trainer"), None)
+    if m is None:
+        return None
+    said.clear(); st._get_route_callback(m.payload)(); _ht_settle(80)
+    return tuple(m.pos) if hasattr(m, "pos") else True
+
+
+def _ht_pick(value, n=300):
+    for _ in range(n):
+        if type(g.current_state).__name__ == "PickListState":
+            g.current_state.pick(value); _ht_settle(60)
+            return True
+        _ht_settle(1)
+    return False
+
+
+_ht_keep = (dict(story.story_flags), dict(story.inventory), list(story.player_team))
+_low = {k: 10 for k in ("HP", "ATTACK", "DEFENSE", "SPATK", "SPDEF", "SPEED")}
+_top = _Pk(g.loader.fetch_specific(376), g.assets); _top.level = 100; _top.ivs = dict(_low); _top.current_hp = _top.get_max_hp()
+story.player_team[:] = [_top]
+story.inventory["BOTTLE_CAP"] = 1
+story.story_flags.pop("beat_hoenn_champion", None)
+_st = _ht_town()
+_sp = _ht_talk(_st)
+check(_sp is not None and "Champions" in " ".join(said) and _top.ivs == _low,
+      f"the Maison lobby's Hyper Trainer ({_sp}): before the title, only talk ({' '.join(said)[:70]!r})")
+story.story_flags.update({"beat_hoenn_champion": True, "move_offer_hoenn": True})   # (no call to move on to a new region)
+_st = _ht_town()
+shot("side_hyper_lobby")
+_ht_talk(_st)
+shot("side_hyper_trainer")
+_ok = _ht_pick(0) and _ht_pick("ATTACK")
+check(_ok and _top.ivs["ATTACK"] == 31 and _top.ivs["SPEED"] == 10 and "BOTTLE_CAP" not in story.inventory,
+      f"after it: a Bottle Cap trains a Lv 100 Pokemon's Attack to the top ({_top.ivs['ATTACK']} {' '.join(said)[-60:]!r})")
+story.story_flags.clear(); story.story_flags.update(_ht_keep[0]); story.inventory.clear(); story.inventory.update(_ht_keep[1])
+story.player_team[:] = _ht_keep[2]
+from src.world import battle_points as _bpts
+check(("BOTTLE_CAP", 48) in _bpts.stock(g, "emerald"), "and Hoenn's Bottle Caps: 48 BP at the Frontier's Exchange Service Corner (Jordan, 12-14)")
+
 print(f"\n##### {fails} failures")

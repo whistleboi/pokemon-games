@@ -15,6 +15,11 @@ from src.pokemon.data import Pokemon
 from src.pokemon import forms
 
 
+# A region's other Pokedexes, each its own tab after the region's (12-14, Paldea gap G2): view -> (region, its
+# REGION_START list, the flag that opens it). Scarlet's Kitakami and Blueberry Pokedexes (dev/builders/paldea_dex.py).
+SUB_DEXES = {"KITAKAMI": ("PALDEA", "kitakami_dex", "pd_kt_arrived"), "BLUEBERRY": ("PALDEA", "blueberry_dex", "pd_bb_flown")}
+
+
 def dex_regions(story):
     """Regional Pokedexes the player has: the starting region's, and each region whose starter
     they've received (a new region's dex arrives with its starter, as in the games)."""
@@ -255,6 +260,9 @@ class PokedexState(GameState):
 
     def normal_dex_ids(self, caught_data, seen_ids):
         view = getattr(self, "dex_view", None)
+        if view in SUB_DEXES:
+            parent, key, _flag = SUB_DEXES[view]
+            return list(self.game.story_manager.get_region_start(parent).get(key) or [])
         if view in TRAVEL_DEXES and not self.game.story_manager.get_region_start(view).get("dex_list"):
             return travel_dex(self.game, view)
         return _dex_ids(self.game.story_manager, caught_data, seen_ids, getattr(self, "dex_view", None))
@@ -266,6 +274,9 @@ class PokedexState(GameState):
         views = dex_regions(story)
         visited = story.visited_regions()
         views = sorted(views + [r for r in TRAVEL_DEXES if r in visited and r not in views], key=gen_rank)
+        for sub, (parent, _key, flag) in SUB_DEXES.items():   # (a region's other dexes, after its own, once you've been)
+            if parent in views and story.story_flags.get(flag):
+                views.insert(views.index(parent) + 1 + sum(1 for v in views if SUB_DEXES.get(v, ("",))[0] == parent), sub)
         if story.story_flags.get("unlocked_national_dex") or len(views) > 1:
             views = views + ["NATIONAL"]
         return views
@@ -625,6 +636,7 @@ class PokedexState(GameState):
         # the list
         own, seen = fr.part("icon_own"), fr.part("icon_seen")
         f = self.game.assets.fonts["button"]
+        from src.world import hisui_research   # (Hisui's view: Legends: Arceus's Complete / Perfect marks - G11)
         for i in range(self.top, min(len(self.full_dex), self.top + ROWS_SHOWN)):
             e = self.full_dex[i]
             r = self._row_rect(i)
@@ -639,6 +651,7 @@ class PokedexState(GameState):
                 if mark:
                     screen.blit(mark, fr.p(232, y + 8 - 6))
                 fr.text(screen, f"{num}  {name}", 268, y, font=f)
+                hisui_research.list_mark(self, screen, fr, e, y)
                 if e.get("shiny"):
                     Utils.draw_star(screen, GOLD, fr.p(452, y + 16), int(5 * fr.k))
             else:
@@ -712,11 +725,13 @@ class DexEntryState(GameState):
                                       bg_color=(48, 160, 200), autosize=False)
         self.area_region = None
         self._load()
+        from src.world import hisui_research   # (Hisui's view: the research tasks' page - G11)
+        self.btn_tasks = hisui_research.tasks_button(self)
         play_cry(game, self.pid)
 
     def start(self):
-        for b in (self.btn_back, self.btn_prev, self.btn_next):
-            if b not in self.game.ui_manager.elements:
+        for b in (self.btn_back, self.btn_prev, self.btn_next, getattr(self, "btn_tasks", None)):
+            if b is not None and b not in self.game.ui_manager.elements:
                 self.game.ui_manager.add_element(b)
 
     def turn_page(self, d):
@@ -867,6 +882,7 @@ class DexEntryState(GameState):
     def draw(self):
         screen = self.game.screen
         {1: self._draw_info, 2: self._draw_area, 3: self._draw_forms}[self.page](screen)
+        __import__("src.world.hisui_research", fromlist=["entry_mark"]).entry_mark(self, screen)   # (Hisui: its level, G11)
         self.game.ui_manager.draw(screen)
 
     def _draw_info(self, screen):

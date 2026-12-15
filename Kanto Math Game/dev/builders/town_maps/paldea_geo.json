@@ -59570,5 +59570,226 @@
    13,
    29
   ]
+ },
+ "ACADEMY_INFIRMARY": {
+  "name": "ACADEMY_INFIRMARY",
+  "area": "a_sch_office03",
+  "zone": "a_sch_office03",
+  "origin": [
+   -8.0,
+   -11.0
+  ],
+  "w": 16,
+  "h": 13,
+  "tile_m": 1.0,
+  "outdoor": false,
+  "rows": [
+   "cccccccccccccccc",
+   "c..............c",
+   "c........ccc...c",
+   "c.cccccccc.....c",
+   "c.c........cc..c",
+   "c.cc.......cc..c",
+   "c..cc......c...c",
+   "c..cc..cc..cc..c",
+   "c.cc........c..c",
+   "c.c.........c..c",
+   "c.ccccc..cccc..c",
+   "c........c.....c",
+   "cccccccccccccccc"
+  ],
+  "scene": "P_ACADEMY_INFIRMARY",
+  "scene_at": [
+   0,
+   0
+  ],
+  "doors": [],
+  "warps": [],
+  "people": [],
+  "trainers": [],
+  "points": [],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "file_gates": [],
+  "edges": {},
+  "patches": {},
+  "gates": [],
+  "grid_stats": {
+   "open": 112
+  },
+  "bgm": "SET_STATE_C01_SCH_QUIET",
+  "entry": [
+   8,
+   11
+  ]
+ },
+ "ACADEMY_ART": {
+  "name": "ACADEMY_ART",
+  "area": "a_sch_room02",
+  "zone": "a_sch_room02",
+  "origin": [
+   -9.0,
+   -14.0
+  ],
+  "w": 18,
+  "h": 16,
+  "tile_m": 1.0,
+  "outdoor": false,
+  "rows": [
+   "cccccccccccccccccc",
+   "cccccccccccccccccc",
+   "c.cccccccccccccccc",
+   "c.............cccc",
+   "c.c.cccc..cccc.ccc",
+   "c.c.cccc..cccc.ccc",
+   "c.c.cccc..cccc.ccc",
+   "c.c.......cccc.ccc",
+   "c.c.cccc.......ccc",
+   "c.c.cccc..cc...ccc",
+   "c.c.cccc...cc..ccc",
+   "c.c.cccc...c...ccc",
+   "c.c.............cc",
+   "c.c..cccc.cccc.ccc",
+   "c.ccc........ccccc",
+   "cccccccccccccccccc"
+  ],
+  "scene": "P_ACADEMY_ART",
+  "scene_at": [
+   0,
+   0
+  ],
+  "doors": [],
+  "warps": [],
+  "people": [],
+  "trainers": [],
+  "points": [],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "file_gates": [],
+  "edges": {},
+  "patches": {},
+  "gates": [],
+  "grid_stats": {
+   "open": 97
+  },
+  "bgm": "SET_STATE_C01_SCH_LIVELY",
+  "entry": [
+   9,
+   14
+  ]
+ },
+ "ACADEMY_HOME_EC": {
+  "name": "ACADEMY_HOME_EC",
+  "area": "a_sch_room01",
+  "zone": "a_sch_room01",
+  "origin": [
+   -9.0,
+   -14.0
+  ],
+  "w": 18,
+  "h": 16,
+  "tile_m": 1.0,
+  "outdoor": false,
+  "rows": [
+   "cccccccccccccccccc",
+   "cccccccccccccccccc",
+   "c.cccccccccccccccc",
+   "c...............cc",
+   "c.c...cc..cc....cc",
+   "c.c..cccccccc...cc",
+   "c.c..cccccccc...cc",
+   "c.c...........cccc",
+   "c.c...........cccc",
+   "c.c..cccccccc...cc",
+   "c.c..cccccccc...cc",
+   "c.c...cc..cc....cc",
+   "c.c.............cc",
+   "c.c..cccc.cccc.ccc",
+   "c.ccc........ccccc",
+   "cccccccccccccccccc"
+  ],
+  "scene": "P_ACADEMY_HOME_EC",
+  "scene_at": [
+   0,
+   0
+  ],
+  "doors": [],
+  "warps": [],
+  "people": [],
+  "trainers": [],
+  "points": [],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "file_gates": [],
+  "edges": {},
+  "patches": {},
+  "gates": [],
+  "grid_stats": {
+   "open": 112
+  },
+  "bgm": "SET_STATE_C01_SCH_LIVELY",
+  "entry": [
+   9,
+   14
+  ]
+ },
+ "ACADEMY_LAB": {
+  "name": "ACADEMY_LAB",
+  "area": "a_sch_room03",
+  "zone": "a_sch_room03",
+  "origin": [
+   -9.0,
+   -14.0
+  ],
+  "w": 18,
+  "h": 16,
+  "tile_m": 1.0,
+  "outdoor": false,
+  "rows": [
+   "cccccccccccccccccc",
+   "c................c",
+   "c.c.cccccccccccc.c",
+   "c.c............c.c",
+   "c.c..cc..ccc....cc",
+   "c.c.cc.....cc...cc",
+   "c.c.c..c.c..c.cccc",
+   "c.c.c..c.c..c.cccc",
+   "c.c.c..c.c..c.cccc",
+   "c.c.c..c.c..c.cccc",
+   "c.c.cc.c.c.cc...cc",
+   "c.c..cc..ccc....cc",
+   "cc..............cc",
+   "cc..............cc",
+   "ccccccccc.cccccccc",
+   "cccccccccccccccccc"
+  ],
+  "scene": "P_ACADEMY_LAB",
+  "scene_at": [
+   0,
+   0
+  ],
+  "doors": [],
+  "warps": [],
+  "people": [],
+  "trainers": [],
+  "points": [],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "file_gates": [],
+  "edges": {},
+  "patches": {},
+  "gates": [],
+  "grid_stats": {
+   "open": 130
+  },
+  "bgm": "SET_STATE_C01_SCH_LIVELY",
+  "entry": [
+   9,
+   14
+  ]
  }
 }

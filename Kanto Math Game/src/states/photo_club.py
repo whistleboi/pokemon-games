@@ -28,6 +28,8 @@ def _fit(img, h):
 
 
 def _backdrop(game, key):
+    if isinstance(key, pygame.Surface):   # (a picture already: Paldea's camera, the map behind you - G11 12-15)
+        return pygame.transform.smoothscale(key, (W, H))
     path = os.path.join(game.assets.assets_dir, *BG_DIR, key + ".jpg")
     try:
         return pygame.transform.smoothscale(pygame.image.load(path).convert(), (W, H))
@@ -37,7 +39,7 @@ def _backdrop(game, key):
         return s
 
 
-def compose(game, mon, bg, pose):
+def compose(game, mon, bg, pose, club="Alola Photo Club"):
     """The photo: the backdrop, you and your Pokemon in the pose, a white frame and the club's caption."""
     pic = _backdrop(game, bg)
     me = game.assets.get_player_image(getattr(game, "player_character", "red"), back=False)
@@ -55,7 +57,7 @@ def compose(game, mon, bg, pose):
     out.fill((250, 250, 246))
     out.blit(pic, (12, 12))
     font = game.assets.fonts.get("label") or pygame.font.Font(None, 28)
-    cap = f"Alola Photo Club - {mon.display_name} - {datetime.date.today().isoformat()}"
+    cap = f"{club} - {mon.display_name} - {datetime.date.today().isoformat()}"
     t = font.render(cap, True, (40, 40, 48))
     out.blit(t, ((out.get_width() - t.get_width()) // 2, H + 12 + (52 - t.get_height()) // 2))
     return out
@@ -65,11 +67,11 @@ def folder(game):
     return os.path.join(game.assets.base_dir, "photos")
 
 
-def save(game, pic):
-    """Saves the photo (photos/alola_<date-time>.png); returns its path, or None if it couldn't be written."""
+def save(game, pic, prefix="alola"):
+    """Saves the photo (photos/<prefix>_<date-time>.png); returns its path, or None if it couldn't be written."""
     try:
         os.makedirs(folder(game), exist_ok=True)
-        path = os.path.join(folder(game), "alola_%s.png" % datetime.datetime.now().strftime("%Y%m%d_%H%M%S"))
+        path = os.path.join(folder(game), "%s_%s.png" % (prefix, datetime.datetime.now().strftime("%Y%m%d_%H%M%S")))
         pygame.image.save(pic, path)
         return path
     except (OSError, pygame.error):

@@ -78,6 +78,15 @@ class RouteLive:
             _f = _prd.feet(self, _a) if _a else (None, None)
             if _a and abs(_f[0] - fx) < 1e-6 and abs(_f[1] - fy) < 1e-6:
                 return _prd.height(self, _a)
+        _gl = getattr(self, "_glide", None)
+        if _gl:   # (you, gliding in a scene: src/world/scene_glide.py)
+            from src.world import scene_glide as _sg
+            if _sg.is_you(_gl, fx, fy):
+                self._glide = None
+                try:
+                    return _sg.height(_gl)
+                finally:
+                    self._glide = _gl
         sc, cam = self._dl_live()
         lift, k = cam.get("lift") or [], float(cam.get("lift_k") or 1.0) or 1.0
         base = float(cam.get("base") or 0.0)
@@ -109,6 +118,9 @@ class RouteLive:
         if getattr(self, "_climb", None):   # (to, up or down the lighthouse's ladder)
             from src.world import ladder_climb as _lc
             return _lc.feet(self._climb)
+        if getattr(self, "_glide", None):   # (a scene's glide: src/world/scene_glide.py)
+            from src.world import scene_glide as _sg
+            return _sg.feet(self._glide)
         from src.states.overworld.dungeon import STEP_FRAMES
         from src.world import paldea_rides as _prd   # (in the air over a steep face, on Paldea's ride: 12-12)
         _air = _prd.air(self)
@@ -336,7 +348,7 @@ class RouteLive:
             me = _scenery.grass_hide(self, me)   # (in tall grass: your legs hidden, 12-14)
         finally:
             self.facing = _keep
-        lead = self.follower()
+        lead = None if getattr(self, "_glide", None) else self.follower()   # (gliding: your Pokemon rides in its Ball)
         surfing = self._on_surf() or (self.anim > 0 and self._on_surf(self.anim_from))
         _water = surfing
         from src.world import rides as _rides

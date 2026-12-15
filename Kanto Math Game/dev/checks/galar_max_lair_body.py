@@ -288,13 +288,12 @@ story.inventory.pop("CATCHING_CHARM", None)
 char, pika = mk(6), mk(25)
 story.inventory["MAX_MUSHROOMS"] = 4
 story.player_team = [char, pika]
-bag = BagState(g, g.current_state)
-check(bag.usable("MAX_MUSHROOMS"), "Max Mushrooms can be used from the Bag")
-bag.on_pokemon_select_max_soup(1)
+from src.world import galar_dynamax as _gdx   # (G12 12-15: Honey cooks it at the Master Dojo, not the Bag)
+_gdx.cook(g, pika)
 check(not pika.gmax_factor and story.inventory["MAX_MUSHROOMS"] == 4, "Max Soup: not for Pikachu (its G-Max came another way)")
-bag.on_pokemon_select_max_soup(0)
+_gdx.cook(g, char)
 check(char.gmax_factor and story.inventory["MAX_MUSHROOMS"] == 1, "Max Soup: Charizard gains the Gigantamax Factor, three Max Mushrooms used")
-check(not itemlib.use_max_soup(g, mk(9))[0], "...and it takes three")
+check(not _gdx.cook(g, mk(9))[0], "...and it takes three")
 check(itemlib.holdable("TERRAIN_EXTENDER") and itemlib.holdable("ELECTRIC_SEED"), "the Terrain Extender and terrain seeds can be held")
 user = mk(25); user.moves = ["ELECTRIC-TERRAIN"]
 story.player_team = [user]
@@ -324,7 +323,7 @@ check(b.dynamax_option() and b.dynamax_button()[0][0] == "G-MAX", "at a Power Sp
 hp, mx, img = b.player_hp, b.player_max_hp, char.back_image
 b.phase = "MENU"
 b.activate_dynamax()
-check(char.__dict__.get("_dynamax") == "gmax" and b.player_max_hp == 2 * mx and abs(b.player_hp - 2 * hp) <= 1,
+check(char.__dict__.get("_dynamax") == "gmax" and b.player_max_hp == int(1.5 * mx) and abs(b.player_hp - 1.5 * hp) <= 1,   # (G12: Dynamax Level 0, +50%)
       f"Charizard Gigantamaxes: HP {hp}/{mx} -> {b.player_hp}/{b.player_max_hp}")
 check(char.back_image is not img, "  in its G-Max form's picture")
 check(not b.dynamax_option(), "  once a battle")
@@ -433,7 +432,7 @@ check(b.phase == "MENU" and b.player_pokemon is char and [x[0] for x in b.dynama
       "Charizard's turn to pick: the G-MAX button")
 full = char.get_max_hp()
 b.activate_dynamax(); _run(b)
-check(char.__dict__.get("_dynamax") == "gmax" and char.current_hp == 2 * full, f"it Gigantamaxes: {full} -> {char.current_hp} HP")
+check(char.__dict__.get("_dynamax") == "gmax" and char.current_hp == int(1.5 * full), f"it Gigantamaxes: {full} -> {char.current_hp} HP")   # (Level 0)
 _click(b.action_menu.buttons[0].rect.center)
 cards = [(x.text, getattr(x, "detail", None)) for x in b.move_buttons[:-1]]
 check([c[0] for c in cards] == ["G-MAX WILDFIRE", "MAX AIRSTREAM", "MAX GUARD"], f"the move list shows its Max Moves ({cards})")

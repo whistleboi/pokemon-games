@@ -30,8 +30,9 @@ print("9) the maps: Area One North, Mesagoza in three, the Academy and its rooms
 for key in ("PALDEA_AREA_ONE_NORTH", "PALDEA_MESAGOZA", "PALDEA_MESAGOZA_WEST", "PALDEA_MESAGOZA_EAST", "PALDEA_ACADEMY"):
     m = _tm.get(key) or {}
     check(bool(m.get("art")) and m["roofs"]["_picture"]["f"].startswith("sv_ground/"), f"{key} {len(m['art'][0])}x{len(m['art'])}")
-check(sorted(r for r in _tm["PALDEA_ACADEMY"]["rooms"] if not r.startswith("shop_")) == sorted(["entrance", "homeroom", "director", "dorm", "cafeteria", "store", "schoolyard"]),
-      f"the Academy's seven rooms, and street shops {sorted(_tm['PALDEA_ACADEMY']['rooms'])}")
+check(sorted(r for r in _tm["PALDEA_ACADEMY"]["rooms"] if not r.startswith("shop_")) == sorted(["entrance", "homeroom", "director", "dorm", "cafeteria", "store", "schoolyard",
+                                                                                                   "infirmary", "art", "home_ec", "lab"]),   # (G7 12-15: the teachers' rooms)
+      f"the Academy's eleven rooms, and street shops {sorted(_tm['PALDEA_ACADEMY']['rooms'])}")
 
 print("10) Area One North: Nemona's second battle, Pawmi Terastallized")
 t = walked("PALDEA_AREA_ONE_NORTH", (71, 26)); settle(400)

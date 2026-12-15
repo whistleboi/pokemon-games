@@ -971,3 +971,163 @@ Still to verify:
 - The Loyal Three stand spread across the rubble, side to side (they were in a north-south line, one behind another from the camera), facing you.
 - The stations' terminal, bed, journals and warp panels, and the Zero Gate's panel, draw nothing now ("none": a route map's room). A stand-in person was standing on each. The yellow tag over the station's pad is the Journal's route guide: the current mission's way to West Province now goes by the warp.
 - The schoolyard at night: closed. Clive's "after dark" sets pd_star_night; the Academy, Mesagoza and the schoolyard (a room, main 8018a28c7's room tint) draw at night till the gathering ends and you wake in your dorm (assets/data/night_tint.json). Other Academy rooms stay lit. Part 17 checks both ends.
+
+## Hyper Training (12-14, paldea-2; Jordan's rule via the hub: Bottle Caps only through a Hyper Training vendor)
+- Montenevera's Hyper Trainer: Bulbapedia's "next to the Pokemon Center, a man with an Abomasnow" (Exp. Candy M x2 on the snow heap near him). Placed on the file's own pair, tr0860_hunkm (39,23) and the Pokemon at his side (39,22), north-east of the Center's counters. {"world": "hyper_training", "region": "PALDEA"}, Lv. 50. Ours: the Hiker sheet for him and Abomasnow's line. Part 9 checks the Bag does nothing and a Lv. 50 trades a cap for a 31.
+
+## Gaps G1 (12-14, paldea-2): the mainland species with no wild source
+- Why they were missing: the pools took Scarlet's biome-wide rows only on the biome numbers we had named, inside a -2..+1 level band. Squawkabilly, Igglybuff, Klefki (biome 3), Drowzee, Tinkatink (21) and Cetitan (6) are on unnamed biomes; Rellor and Larvesta sat above the desert's band.
+- Fixed from Bulbapedia's saved area pages, at each page's weight (dev/builders/paldea_missing_wild.py): Igglybuff and Drowzee in South One/Two (Drowzee also Three); Tinkatink in South Two-Five, West One, East Two; Squawkabilly in South Three and East One-Three; Rellor and Larvesta in the desert; Klefki at Glaseado and South Six; Cetitan at Casseroya, North One and North Three.
+- Ours: Squawkabilly's four plumages are one species (no plumage forms in our game; their weights added, 50). Spiritomb has no wild row in Scarlet, only fixed Lv 49 spawns; here it's a weight-1 row in Glaseado, Casseroya, North One and Socarrat Trail. Igglybuff's Pokemon League rows aren't used (no wild pool there).
+
+## Gaps G2 (12-14, paldea-2): the dex rewards (Bulbapedia's Jacq, Diploma and Glimmering Charm pages)
+- Jacq in the Homeroom checks your Paldea Pokedex (its 400): 30 caught - TM057 (False Swipe), 100 - 20 Ultra Balls, 200 - 20 Quick Balls, 400 - the Shiny Charm and the Paldea diploma. src/world/paldea_dex.py.
+- Jacq on Reveler's Road, the whole Kitakami Pokedex (200): its diploma and the Glimmering Charm. Cyrano by Blueberry's front doors, the Blueberry Pokedex but Walking Wake, Iron Leaves and Pecharunt: its diploma. (The gap list had the Glimmering Charm with Blueberry; Bulbapedia gives it for Kitakami.)
+- The Glimmering Charm: a beaten raid's extra Tera Shards of its type, 3-6 stars: 2 / 5 / 10 / 12 (src/world/paldea_raids.py GLIMMER).
+- The Pokedex screen: Kitakami's and Blueberry's dexes are tabs of their own after Paldea's, once you've been (src/states/systems/pokedex.py SUB_DEXES, shared). The Paldea tab still lists all three in a row (Jordan's 8a, as Kalos).
+- Ours: Scarlet gives 3 TM057s; ours is one (TMs are reusable here). Scarlet's Clavell gives the Paldea diploma in the Biology Lab, which we don't have, so Jacq gives it for him. The diplomas are key items (Scarlet shows them in the Pokedex).
+
+## Gaps G3 (12-14, paldea-2): the quick fixes
+- Ruin stakes: each stake says how many of its colour are left (src/world/paldea_stakes.py); the last one's scene adds "Its seal is glowing now". Ours: a line, not Scarlet's glowing seal model.
+- Flight: Scarlet's Flying Taxi from your first day at the Academy (pd_homeroom, in Mesagoza), story.py sync_badges; the legend still learns to fly at the 4th badge. (Shared file: story.py.)
+- Roaming Gimmighoul: 1-3 coins each, once a day by the real clock, one by each mainland town's Center (12 towns; no Center machine in Cabo Poco / Los Platos / Mesagoza Plaza). Ours: Scarlet's wander every town and sight (the Ten Sights get two each); ours stand still and come back the next day. The chests still hold 65 (not Scarlet's 50), to keep the evolution in reach.
+- Tera Orb: empties when used, charged by any heal (a Center, a whiteout) or touching a Tera crystal. Terapagos's fight keeps its own charge. Tera Shards: 50 to change a Tera Type, only at the chef in Medali's Treasure Eatery (src/world/paldea_tera_chef.py); Marts no longer sell them, and the Bag just says where the chef is. Ours: the chef uses the clerk's sprite. (Shared files: zpower.py, battle_gimmicks.py, area_transition.py heal_team, bag.py.)
+- Wild Tera: 1 in 50 wild Pokemon in Paldea come out Terastallized, with any of the 18 types, kept if caught (zpower.wild_tera, called from variants.for_new). Ours: the rate; Scarlet's fixed Tera spawns are not placed. (Shared file: variants.py.)
+- Chic Kebab: the seven carts Scarlet's file places (objects_un_skewers_cart01): Mesagoza, two in Levincia, Zapapico, Montenevera, Cascarrafa and Medali. Bulbapedia's two dishes and prices (Pinchitos 1,200, Grilled Rice Balls 950), each with its first Meal Power in our simple system. Not placed: Artazon's (south-east of the pool) and Mesagoza's second, which the file read doesn't place.
+- Lighthouses: checked against the file. Porto Marinada's top holds a Moon Stone and TM163, Levincia's TM034, all already on our maps as item balls; the north coast's (by Glaseado) holds nothing. Poco Path's is the one with a door, and ours can be entered; Scarlet's other three are climbed outside.
+
+## Gaps G4 (12-14, paldea-2): Perrin's Terarium tip and the post-game rematches (Bulbapedia's character pages)
+- Perrin in the Terarium's Central Plaza after the Blueberry League. At 200 in the Blueberry Pokedex she shows photos of the version's two Indigo Disk Paradox Pokemon (Gouging Fire + Raging Bolt / Iron Boulder + Iron Crown); their spots by the Zero Lab (and the other version's Strange Tera Crystals) open on pd_bb_perrin, not the BB title as before. Show her both: a Sport Ball. Ours: Perrin's spot (Scarlet doesn't pin her to one), and her photos are lines, not pictures.
+- BB Elite Four (Lacey, Drayton, Crispin, Amarys): once a day in the League Club Room after Terapagos (pd_ud_done), their Elite Four teams, as Bulbapedia says. Carmine and Kieran there after Mochi Mayhem, once a day: Kieran's team is the Champion's at Lv 85-87; Carmine's six (Lv 82-83) are from Bulbapedia's page (not in the file's table we read). Scarlet has them drop in "sometimes"; ours are always there. Kieran at the front desk now steps away after Mochi Mayhem.
+- Team Star's bosses: once a day at their own bases after Penny, Bulbapedia's rematch teams (five at Lv 65, the ace at 66, no Starmobile or Tera).
+- Nemona, Arven and Penny: already once-a-day special coaches in the Club Room (their su2_bukatu teams), so nothing new.
+
+## Gaps G5 (12-14, paldea-2): Porto Marinada's auctions, the Blueberry Cafeteria, Blueberry Quest difficulties (Bulbapedia)
+- Auctions (src/world/paldea_auction.py): after Kofu's Gym Test, three auctioneers each sell one lot a day, as Bulbapedia's "Porto Marinada Market" describes: its tables, bundle discounts, opening bids, bidding, and the eight regulars' budgets. Ours, to verify:
+  - Left out of the lots: items we don't have yet (sandwich fillings; Cracked / Chipped Pot) and Bottle Caps (they come only from Hyper Training's vendors).
+  - Venue 4 (legend items) and Atticus's clothing emporium aren't built.
+  - The "expensive" line (base price $10,000 or more) is our own guess; Bulbapedia doesn't give it.
+  - The auctioneers' spots are ours: venue 1 where the story's stall was, venues 2 and 3 either side.
+  - You can only bid what you have (Scarlet's auctioneer holds the lot until you can pay).
+- Blueberry Cafeteria: Bulbapedia's four dishes at their BP prices. Each gives the first of its Meal Powers that we have; Pizza's and Shake's powers aren't ours, so Pizza gives Encounter Power: Normal and Shake gives Catching Power. Naranja's cafeteria still doesn't sell food, as in Scarlet.
+- Blueberry Quests:
+  - Three difficulties: Cyrano calls at 15 quests done (Scarlet's number) and at 40 (our number; Bulbapedia only says "later").
+  - A kind's bigger goals are its harder quests.
+  - Every 10 done queues a bonus quest (3 at most). Bonus quests are ours: hatch an Egg, win a Tera Raid, catch 15, beat 8 trainers, paying 1,300-1,500 BP.
+  - Swaps cost 100 BP, or 500 for the bonus quest: Scarlet's 10 and 50, times ten because our quests pay about ten times more.
+  - Team quests are co-op only (Union Circle) and aren't built.
+- The gap's "Bronze to Black ranks" aren't in Scarlet (Bulbapedia lists none), so we built Scarlet's difficulties instead.
+
+## Gaps G12 (12-15, paldea-2): told-in-lines scenes played on the 3D maps (2D sprites walking)
+- Now played (the people's words kept; the staging is ours):
+  - Kitakami's bus stop: Briar counts heads and a carsick classmate sits down (a Naranja student sheet).
+  - The masked child's chase at Kitakami Hall: it runs, stops and runs again, leaves the mask behind, and Carmine comes over.
+  - Cyrano meets you at the Terarium's escalators and walks you into the Central Plaza.
+  - The League Club's vote in the Cafeteria: the Elite Four round the table, Kieran walks in, Carmine.
+  - Station 4: your three friends come up behind you.
+  - The Great Crater: Briar, Carmine and Kieran come down behind you to the Zero Lab's door.
+  - The Area Zero landing: Arven, Nemona and Penny come off the lift.
+  - Each station's terminal: a friend walks over before you press it.
+- The Professor still speaks only as a voice (over the radio), as in Scarlet; no picture of the Professor before the Zero Lab.
+- Not done: the Fezandipiti sighting (still told in a hint line). Pecharunt's finale was already a cast scene.
+- The spots the people come from and stand at are ours.
+
+## Gaps G11 (12-15, paldea-2): Synchro Machine, camera, League Card, group quests
+- Synchro Machine (src/world/paldea_synchro.py): Synclaire in the Central Plaza gives it after Terapagos (Bulbapedia: after her trial test, post-Indigo Disk). Used from the Bag in the Terarium, you walk as your lead Pokemon (its follower sheet) with nobody behind you; leaving the Terarium ends it. Ours, to verify:
+  - Synclaire's sheet is a Blueberry student stand-in, and her spot is ours.
+  - Not built: synced Auto Battles, flight/gliding, swimming, the ball, sprinting. Synced, you battle as ever.
+  - Engine hooks (shared files): dungeon.py `_player_img` and `follower`, walk_town.py `follower`, bag.py.
+- Rotom Phone (src/world/paldea_phone.py): a Key Item from your first day at the Academy, given with the Flying Taxi (story.py).
+  - Camera: you and a Pokemon over the map where you stand, using the Photo Club's composer with the live view as the backdrop. Scarlet's free camera, stickers and filters aren't built.
+  - League Card: pick a background colour, frame, title and photo (your last photo or your trainer). The save screen's Trainer Card wears it in Paldea (trainer_card.py).
+  - Titles are ours, from story milestones; Scarlet's come from Title Power meals, which we don't have. The colour and frame lists are ours.
+- Perrin's photo requests: not built (still one talk).
+- Union Circle: Tera Raids won with co-op friends count as group quests (feats "group_quests"), and every 3 bring one of Snacksworth's group-only treats sooner (Rayquaza, Kyurem, Necrozma). Unverified: whether co-op guests can join a Paldea Tera Raid at all (coop/raid.py is Galar's Max Raids). If they can't, nothing counts yet; solo players still get these treats once the rest are out, as before. Group BBQ quests themselves aren't built.
+
+## Gaps G10 (12-15, paldea-2): Item Printer, 7-star raids
+- Item Printer (src/world/paldea_printer.py): Reese in the League Club Room. You give 200 BP to install it; each job costs BP (5/4/3/3 by tier) plus TM Materials worth 100%. Materials are picked automatically, never Gimmighoul Coins. Jobs run 1, 5 or 10 at a time. Upgrades: Great 200 BP + 25 jobs (2x Item Bonus), Ultra 500 BP + 75 jobs (Poke Ball Lotto), Master 1000 BP + 175 jobs + Terapagos (Stellar Tera Shards). Each job has a 2% chance to start a 10-job bonus. Scarlet's own table and material rates (Bulbapedia); the Great and Ultra rates are the Poke Ball rate x1.2 and x1.5, which matches Bulbapedia's columns. Ours, to verify:
+  - Reese's sheet and spot are a stand-in; there's no printer model on the map.
+  - The tier names (Poke Ball and so on) are text only.
+  - No Bottle Caps: vendors only.
+  - The Master tier's "several of one item per job" isn't built.
+  - The printing animation is a text line.
+- 7-star raids (src/world/paldea_seven.py): one "Black Tera Crystal" beside Mesagoza West's Pokemon Center after you become Champion, one raid a day. It brings this week's boss, a new one each Monday, cycling the 43 distinct Unrivaled bosses from Bulbapedia's Poke Portal News 2022-25 (repeats dropped). Lv 100, with Bulbapedia's own Tera Type, moves, part-way acts, nature, ability and HP multiplier (over 100 here, so x25-60 becomes x8-20). Each species and Tera Type can be caught once per save; caught, it is Lv 100 and wears the Mightiest Mark ("the Unrivaled"). Rewards: Bulbapedia's fixed Everyone + Host ones, plus the first-time TM and Ability Patch. Ours, to verify:
+  - The crystal's spot, the weekly cycle and the daily limit.
+  - 6 more turns than other raids.
+  - The shield values are a 6-star's.
+  - The stat-vitamin rewards for some bosses (Bulbapedia lists them; the rest default to Protein).
+  - No random drops.
+  - The Mightiest Mark is kept as a ribbon key (MIGHTIEST_MARK) so Galar's 44-mark list stays the same; index 101 isn't used.
+  - The Mewtwo event's Mew and its other special rewards aren't built.
+  - Shared engine edits: route_encounters.py (roll_raid, action_max_raid), battle.py (the catch), dungeon.py (the crystal's preview form), contest.py and galar_marks.py (the mark's name and title).
+  - A caught Hisuian 7-star boss keeps its Scarlet ability (Hisuian Typhlosion's Frisk) only until a reload: our species data gives Hisuian forms their base species' abilities, and ability_override isn't saved. Fixing that means species data for Hisuian forms (found 12-15, not a Paldea change).
+
+## Gaps G6 (12-15, paldea-2): the Academy's classes (Serebii's Academy Classes page, the teachers' Quotes pages on Bulbapedia)
+- Classes (src/world/paldea_classes.py): sign up at the Entrance Hall's front desk (from your first day; the Ace Tournament is on the same desk once you're Champion). You go to your seat in the Homeroom, the teacher walks to the front, and the lesson or exam runs. There are 7 subjects with 6 lessons each, a 5-question midterm after lesson 3 and a final after lesson 6. 3 right passes a midterm, 4 a final. Rewards: 5 Exp. Candy S per midterm, 5 Exp. Candy M per final, 5 Exp. Candy L once all are cleared.
+  - Every class is held in the one Homeroom (Scarlet uses other classrooms: a_sch_class1d / class2g); no classmates are shown.
+  - The lesson talk is ours: one line per lesson, retelling its topic. Each lesson's question follows Scarlet's where Bulbapedia has it (Tyme, Saguaro, Salvatore's first lesson); the rest are built from the exam topics.
+  - Ms. Tyme's Math adds a worked sum of our own to each lesson (the maths game's part).
+  - The questions that need the Switch are reworded: Biology's "which button lets your Pokemon out" and Languages' two "listen to Pikachu's cry" questions.
+  - Which badge count opens which lesson is ours (lessons 1-2 at once; 3 at 1 badge; then 3, 4 and 5).
+  - A failed exam can be taken again straight away; Scarlet's own retry rule isn't checked.
+  - No class attendance count, and no Pokemon in the classroom.
+  - The teachers' own stories (Befriending Teachers) are G7.
+- Shared engine edits: none. Map: paldea.py's front desk (now the classes' desk, with the Ace Tournament on it) and 7 Homeroom class scenes; Jacq is hidden while a class is on.
+
+## Gaps G7 (12-15, paldea-2): the teachers' own stories and four new Academy rooms (Bulbapedia's teachers' Quotes pages; Serebii's Befriending Teachers)
+- Rooms from Scarlet's file, reached by the Academy's map: the Infirmary (a_sch_office03), the Art Room (a_sch_room02), the Home Ec Room (a_sch_room01) and the Biology Lab (a_sch_room03).
+  - The gap note asked for a Library; Scarlet's file has no library room, so it's left out.
+  - The Staff Room is still the Director's Office's lower half (office01). a_sch_office02 isn't used.
+- Stories (src/world/paldea_teachers.py): Tyme, Raifort, Salvatore, Hassel, Saguaro and Dendra each have 4-5 steps. Each step is in the room and after the class count Bulbapedia gives, and each story ends in Serebii's reward: 50 Rock Tera Shards, TM140 once all four treasures of ruin are caught, Galarian Meowth, 50 Dragon Tera Shards, a Slowpoke Cup for a Herba Mystica, and 10 Protein. Miriam's 4 steps go by Gym badges (0/3/5/7, ours) and end in 10 Max Revives; she heals your team whenever you talk to her.
+  - The words are ours and short; most choices in the conversations are left out, keeping one question each for Tyme, Raifort and Salvatore.
+  - Tyme's shy student is told in a line, not shown walking on.
+  - Hassel's Dragon Tamer relative is told in a line, not shown.
+  - Saguaro asks for any Herba Mystica: we have one kind, not Scarlet's Sweet one.
+  - The Slowpoke Cup is a new item that does nothing yet (picnics are G8).
+  - Dendra's first-step snack is 2 Potions (ours).
+  - The Galarian Meowth's level is the area's wild level.
+  - No battles: the teachers don't battle in these stories in Scarlet (the gap note's "one battle" isn't canon); they battle in the Ace Tournament.
+  - The teachers' get-together at the end isn't built.
+- Shared files: items.py (the Slowpoke Cup's text); kanto_handoff paldea_import.py (the four rooms). Checks: paldea_story_2 now counts 11 rooms.
+
+## Gaps G8 (12-15, paldea-2): picnics and Eggs
+- Picnic (src/world/paldea_picnic.py): a PICNIC button on 66 field maps (a_w / a_r / Kitakami a_su zones), not in towns, Team Star bases or the League. Scarlet's own table (pi_tabel01 + cloth), two chairs and basket (kanto_handoff paldea_rom_tools/picnic_props.py) stand two tiles ahead of you on the 3D map, with your team's walking sprites around them. The team is healed as it comes out. Menu: PLAY (ball game: friendship +1, affection +2, once per picnic), WASH (one Pokemon: friendship +1, affection +3, once each), BASKET, PACK UP.
+  - No tent: its model isn't under any name found in the file.
+  - The props are drawn at 1 m per tile, about twice true size, to match our people (1.5 tiles = 3 m tall).
+  - Your team stands still; they don't wander or play in 3D.
+  - The ball game and the wash are lines, not minigames.
+  - No sandwiches yet: G9.
+- Eggs: two Pokemon in your team that could breed (breeding.py's rules, Ditto too) leave Eggs in the basket. One roll every 30 s while you picnic, 50% chance (75% with the Oval Charm), 10 at most. Taking them fills your team, then the PC. Scarlet's real rate depends on Egg Power and isn't matched.
+  - Eggs left in the basket when you pack up are lost.
+- Eggs hatch as you walk in Paldea: 40 steps count as one of breeding.py's trips (30 trips to hatch, Flame Body doubles), on top of the trips between areas. This is our rate, not Scarlet's step counts.
+- Shared engine edits: walk_town.py (the PICNIC button, the props and team sprites, the walking-hatch hook); no other region is affected (the button needs a map marked "picnic"; hatching by steps is Paldea only).
+
+## Gaps G9 (12-15, paldea-2): sandwiches, Meal Powers, Herba Mystica
+- Sandwich making (src/world/paldea_sandwich.py, data assets/data/paldea_sandwich.json): SANDWICH on the picnic menu. Choose fillings (up to 6), then condiments (up to 4, Herba Mystica included). The game shows the three powers, then MAKE IT. Scarlet's own sandwich model then sits on the picnic table. The powers last 500 steps, like a meal.
+  - Ingredient values (flavour, power, type) and prices are Bulbapedia's.
+  - The rules are Bulbapedia's: top-two flavour bonus, top three powers and types paired A-A / B-C / C-B, levels at 100/180 and 2,000/500, Sparkling only with 2 Herba Mystica.
+  - OURS: the pieces each filling lays down (most 3; Hamburger, Rice, Noodles, Potato Salad, Fried Fillet, Potato Tortilla 1; Tofu, Basil 4). Scarlet's creative-mode counts aren't checked.
+  - OURS: a single flavour's bonus (its first table row).
+  - OURS: two Herba Mystica make all three powers Lv. 3.
+  - It's menus, not Scarlet's 3D building minigame. No recipe list. No sandwich bread choice or failing pieces.
+- Meal Powers (src/world/meals.py): each power has a level and a type. A shop dish is still one power for every type.
+  - Encounter: in Paldea's tall grass too (it only worked on dungeon maps before). 50/75/100% chance to redraw for its type.
+  - Catching: x1.1/1.25/2. Exp.: x1.1/1.3/1.5, for the beaten Pokemon's type.
+  - Egg: picnic basket rolls 2x/3x/4x as often; walking hatch x1.25/1.5/2.
+  - Item Drop: 25/50/100% chance of one more material.
+  - Raid: 1-3 more lottery draws when the boss is that type.
+  - Humungo/Teensy: Scarlet's size ranges for a catch of that type.
+  - Sparkling: 1-3 more shiny rolls at the base odds when a wild battle starts.
+  - Title: 1-3 more mark rolls, so wild Pokemon in Paldea can carry Galar's marks (only with Title Power going).
+- Herba Mystica: five flavours as items.
+  - Arven shares each Titan's herb once as you walk after the Titan: Klawf Sweet, Bombirdier Bitter, Orthworm Salty, Great Tusk/Iron Treads Sour, Dondozo Spicy. In Scarlet he keeps them all (Jordan's pick).
+  - 5-7 star raids: 15% a draw, 1-2 draws (ours).
+  - Ogre Oustin' Hard: 25% a prize session for one (ours). The Blueberry coaches give 3 each on the first win: Katy Sweet, Tyme Bitter, Larry Salty, Saguaro Sour, Kofu Spicy (Bulbapedia).
+  - Saguaro's cup takes any flavour (the old HERBA_MYSTICA item still counts).
+- Shops: Sure Cans (11) and Aquiesta (35) sell their Bulbapedia shelves. Every Artisan Bakery room now also has an ingredient counter and a Deli Cioso counter (Deli Cioso's own doors aren't in the file's shop list; Scarlet puts one beside the bakery in most towns).
+  - Peachy's in Mossui doesn't sell (her stand is story-only). Her goods are all sold elsewhere.
+  - The badge gates on the shelves aren't known (Bulbapedia: incomplete), so everything is on sale from the start.
+- Picnic Items case in the Bag holds every ingredient.
+- NOT DONE: the ingredients' Bag icons. Bulbapedia has Scarlet's own 58 ("Bag X SV Sprite.png"), but they can only be fetched through the browser, a costly copy, so they're left for a later batch. The Bag shows them without an icon.
+- NOT DONE: Scarlet's premade dishes at our restaurants still give our old single powers (not Scarlet's sets of three).
+- Shared engine edits: meals.py (powers with levels/types; the old one-power dishes unchanged), catching.py and battle.py and wild_walkup.py (the target's/foe's type passed), battle.py WildBattleState (Sparkling rolls), galar_marks.py (Title rolls outside Galar), route_catch.py (size), walk_town.py (grass Encounter Power, the herb line), items.py and cases.py (Picnic Items), paldea_lp.py, paldea_raids.py.

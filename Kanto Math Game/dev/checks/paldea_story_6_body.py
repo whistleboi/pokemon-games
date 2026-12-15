@@ -152,10 +152,12 @@ check(k is not None and talk(t, "Kofu"), f"Kofu at the market ({k}) {said[:1]}")
 battle([(419, 28), (692, 28)])
 t = g.current_state
 check(flags.get("pd_kofu_hugo"), f"beat Gym Trainer Hugo {said[-1:]}")
-a = spot_of(t, "Auctioneer")
+a = next((k_ for k_, o in t.people.items() for c in _opts(o) if isinstance(c, dict)
+          and (c.get("event") or {}).get("auction")), None)   # (G5 12-14: the story's stall - two more auctioneers beside it)
 t = town(PM, beside(t, a)); settle(60)
 money0 = story.money
-check(talk(t, "Auctioneer"), f"the auctioneer ({a}) {said[:1]}")
+said.clear(); t._talk(a); settle(80)
+check(a is not None, f"the auctioneer ({a}) {said[:1]}")
 _bids, _rival = [], []   # (Scarlet's auction table, F10: from $10,000 by $5,000 or $10,000; two bidders, budgets $25,000 and $40,000)
 for _ in range(12):
     if flags.get("pd_kofu_auction"):

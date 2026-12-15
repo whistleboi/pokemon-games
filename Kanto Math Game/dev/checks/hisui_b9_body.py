@@ -79,9 +79,10 @@ heard = []
 for n in range(1, 41):
     HC.event(_St(), {"world": "hisui_collect", "wisp": n}, [], heard.append)
 check(HC.found(story) == 40 and "(40 of 107)" in heard[-1][-1], "each wisp drawn in, counted")
-s0 = story.inventory.get("STAR_PIECE", 0)
+s0 = {k: story.inventory.get(k, 0) for k in ("OVAL_STONE", "RARE_CANDY", "SEED_OF_MASTERY", "DUSK_STONE", "EXP_CANDY_L")}
 HC.event(_St(), {"world": "hisui_collect", "vessa": True}, [], heard.append)
-check(story.inventory.get("STAR_PIECE", 0) == s0 + 2 and flags.get("hi_vessa_paid") == 2, "Vessa's prize every 20 wisps")
+check(all(story.inventory.get(k, 0) == s0[k] + 1 for k in s0) and flags.get("hi_vessa_prizes") == 5,
+      "Vessa's prizes at 40 wisps: PLA's five (Oval Stone, Rare Candy, Seed of Mastery, Dusk Stone, Exp. Candy L)")
 for n in range(41, 108):
     HC.event(_St(), {"world": "hisui_collect", "wisp": n}, [], heard.append)
 HC.event(_St(), {"world": "hisui_collect", "vessa": True}, [], heard.append)
@@ -244,10 +245,9 @@ DD = g.loader.area_data.get("HISUI_DISTORTIONS", {})
 check(sorted(DD) == ["ha_area01", "ha_area02", "ha_area03", "ha_area04", "ha_area05"]
       and {"137", "81", "408", "410", "215"} <= {k for v in DD.values() for k in v["mons"]},
       "the file's distortions in every area: Porygon, Magnemite, Cranidos, Shieldon, Sneasel among them")
-day = next(_dt.date(2027, 1, 1) + _dt.timedelta(days=i) for i in range(60)
-           if (flags.pop(HD.STATE, None) or True) and HD.today(g, "ha_area01", _dt.date(2027, 1, 1) + _dt.timedelta(days=i)))
-t = HD.today(g, "ha_area01", day)
-flags[HD.STATE]["date"] = _dt.date.today().isoformat()   # (that day's distortion, as today's)
+import random as _r9, time as _t9
+flags.pop(HD.STATE, None)
+t = HD.form(g, "ha_area01", _r9.Random(3), now=_t9.time() - 60)   # (12-14: timed as PLA's - formed a minute ago, open now)
 n = t["spot"]
 dk, dc = next((k2, c2) for k2, c2 in every(lambda e: e.get("world") == "hisui_distortions" and e.get("spot") == ["ha_area01", n]))
 check(live(dc), f"a distortion opens at one of the Fieldlands' spots ({dk}, spot {n})")
@@ -255,7 +255,7 @@ x, y = dc["event"]["at"]
 st = walked(dk, (x, y + 1))
 HD.event(st, dc["event"], [], lambda ls: said.extend(ls))
 enc = getattr(st, "encounter", None)
-check(enc is not None and str(int(enc.payload.id)) in DD["ha_area01"]["mons"] and t["left"] == HD.LASTS - 1,
+check(enc is not None and str(int(enc.payload.id)) in DD["ha_area01"]["mons"] and HD.is_open(g, "ha_area01", n),
       f"walking in: one of its Pokemon meets you ({getattr(getattr(enc, 'payload', None), 'name', None)})")
 import os as _os9
 from src.world import hisui_distortion_fx as _HFX   # (12-09: drawn from Legends: Arceus's own effect art, dev/builders/hisui_warp_fx.py)
@@ -416,11 +416,15 @@ check(all(isinstance(t, dict) and t.get("NIGHT") == "ha_fi_cmn_night" and "EVE" 
 mm = g.music if hasattr(g, "music") and hasattr(g.music, "region_track") else _mu.MusicManager(g)
 story.current_area_key = "HORSESHOE_PLAINS"
 _tod0 = g.assets.__dict__.get("time_of_day")
+from src.world import game_clock as _gc9   # (the plain DAY / EVE / NIGHT keys: not the real hour's morning or late night)
+_part0, _gc9.part = _gc9.part, (lambda t=None: "day")
+_hour0, _gc9._hour = _gc9._hour, (lambda t=None: 13)   # (and the hour itself: 1 p.m., whatever the real clock - 12-15)
 for _tod, _want in (("", "ha_fi_area01_day"), ("eve", "ha_fi_area01_day"), ("night", "ha_fi_cmn_night")):
     g.assets.time_of_day = (lambda now=None, _t=_tod: _t)
     tr = mm.region_track("route", "HISUI")
     check(tr and tr.replace("\\", "/").endswith("hisui/%s.ogg" % _want), f"on the Horseshoe Plains at {_tod or 'day'}: {_want} ({tr})")
 (setattr(g.assets, "time_of_day", _tod0) if _tod0 else g.assets.__dict__.pop("time_of_day", None))
+_gc9.part, _gc9._hour = _part0, _hour0
 check(MJ["rooms"].get("HISUI_JUBILIFE:hall_1f") == "ha_fi_area00_s01" and MJ["rooms"].get("PEARL_SETTLEMENT:tent") == "ha_fi_area02_r07",
       "the Galaxy Hall and the clans' tents their own themes")
 print("13) Pokemon on the right ground (Jordan 12-06: no land Pokemon out on the water, no sea Pokemon on land)")

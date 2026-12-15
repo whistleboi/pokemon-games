@@ -102,15 +102,25 @@ check(bool(spot) and sum(len(m.get("hidden") or {}) for k, m in _tm.items() if k
       f"the game's dig spots on the maps ({spot})")
 x, y = (int(v) for v in spot.split(","))
 item = _gl["hidden"][spot]
-have = story.inventory.get(item, 0)
+check(item == "DIG:common_02", f"the Golden Lowlands (the Mirelands) dig from the game's own set common_02 ({item})")
+_loot = [r[0] for r in __import__("json").load(open("assets/data/hisui_dig.json", encoding="utf-8"))["common_02"]]
+have = sum(story.inventory.get(k, 0) for k in _loot) + story.balls_left
 flags["hi_mount"] = ""
 st = walked("GOLDEN_LOWLANDS", (x, y))
-check(not st._hidden_item((x, y)) and story.inventory.get(item, 0) == have and not itemfinder.dowsing_on(story),
+check(not st._hidden_item((x, y)) and sum(story.inventory.get(k, 0) for k in _loot) + story.balls_left == have
+      and not itemfinder.dowsing_on(story),
       "on foot: it stays buried, no panel")
 flags["hi_mount"] = "ursaluna"
 check(itemfinder.dowsing_on(story), "on Ursaluna: its panel is on")
 said.clear()
-check(st._hidden_item((x, y)) and story.inventory.get(item, 0) == have + 1, f"on Ursaluna: dug up a {item}")
+check(st._hidden_item((x, y)) and sum(story.inventory.get(k, 0) for k in _loot) + story.balls_left > have,
+      f"on Ursaluna: dug up something from the set ({said[-1:]})")
+from src.world import hisui_rides as _HRd
+class _Rq:
+    def __init__(self, v): self.v = v
+    def random(self): return self.v
+check(_HRd.dig_roll("DIG:common_01", _Rq(0.0)) == ("BALL_OF_MUD", 5) and _HRd.dig_roll("DIG:common_01", _Rq(0.999)) == ("PEAT_BLOCK", 1)
+      and _HRd.dig_roll("STARDUST") == ("STARDUST", 1), "the roll: Ball of Mud x5 first (20%), Peat Block last; a plain item is itself")
 check(not st._hidden_item((x, y)), "once only")
 flags["hi_mount"] = ""
 print(f"##### {len(fails)} failures")

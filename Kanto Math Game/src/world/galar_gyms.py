@@ -15,7 +15,8 @@ patches of tall grass - one visible in each, Vulpix (left), Litwick (top), Sizzl
 battle, running away earns nothing (Bulbapedia, Motostoke Stadium). Map side: each a "mon:" figure you walk up to (event
 {"world": "galar_gyms", "mo_wild": [species, level]}), the scoreboard in the middle (event "mo_board": Shield's own line,
 z_c0101_g0102.dat), the referee's scene once "world:galar_gyms:mo_done". Story flag gl_mo_points; gl_mo_cleared at five.
-Left out: the patch's Gym Trainer joining each wild battle as your rival (a 2-on-1 battle the engine has no form of)."""
+G14 (12-15): the patch's Gym Trainer competes in each wild battle, 2-on-1 (src/states/battle_rival_wild.py; event
+"mo_rival": [name, [[species, level], ...]], Bulbapedia's teams) - no point if their Pokemon knocks the wild one out."""
 FLAG = "gl_hu_pipes"
 COLOURS = ("red", "yellow", "green")
 SAY = {"red": "red", "yellow": "yellow", "green": "blue"}
@@ -81,7 +82,19 @@ def _mo_wild(state, ev, lines):
     game.story_manager.story_flags.pop(MO_CAUGHT, None)
 
     def go():
-        battle = WildBattleState(game, mon, getattr(state, "area_key", None) or game.story_manager.current_area_key)
+        area = getattr(state, "area_key", None) or game.story_manager.current_area_key
+        rival = ev.get("mo_rival")
+        if rival:   # (G14 12-15: the patch's Gym Trainer competes in the battle, 2-on-1 - Bulbapedia, Motostoke Stadium)
+            from src.states.battle_rival_wild import RivalWildBattleState
+            team = []
+            for rid, rlv in rival[1]:
+                rp = Pokemon(game.loader.fetch_specific(int(rid)), game.assets, size_mult=3.125)
+                rp.level = int(rlv)
+                rp.current_hp = rp.get_max_hp()
+                team.append(rp)
+            battle = RivalWildBattleState(game, mon, area, rival[0], team)
+        else:
+            battle = WildBattleState(game, mon, area)
         battle.catch_flag = MO_CAUGHT   # (set by the battle only on a catch)
         battle.facility = {"world": "galar_gyms", "mo": True}   # (after_battle scores it; a loss: healed, no white-out)
         _back(state, battle)
@@ -94,11 +107,12 @@ def after_battle(game, info, won):
     if not info.get("mo"):
         return None
     story = game.story_manager
-    caught = bool(story.story_flags.pop(MO_CAUGHT, None))
-    gain = 2 if caught else (1 if won else 0)
+    caught = bool(story.story_flags.pop(MO_CAUGHT, None)) or bool(info.get("caught"))
+    gain = 2 if caught else (1 if won and not info.get("rival_ko") else 0)
     pts = min(MO_NEED, mo_points(story) + gain)
     story.story_flags[MO_FLAG] = pts
-    said = ["You caught it! +2 points!" if caught else ("You beat it! +1 point!" if gain else "No points this time...")]
+    said = ["You caught it! +2 points!" if caught else ("You beat it! +1 point!" if gain else
+            "The Gym Trainer's Pokemon beat it first - no points!" if info.get("rival_ko") else "No points this time...")]
     if pts >= MO_NEED:
         story.story_flags[MO_DONE] = True
         said.append("That's %d points! The Fire Gym mission is cleared!" % pts)

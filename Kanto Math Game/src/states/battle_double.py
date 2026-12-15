@@ -769,7 +769,7 @@ class DoubleBattleState(TrainerBattleState):
             lines = [f"{self._label(new)} was dragged out!"]
         else:
             lines.append(f"{who} sent out {new.display_name.upper()}!" if theirs
-                         else f"Go! {new.display_name.upper()}!")
+                         else f"Go! {__import__('src.world.galar_marks', fromlist=['named']).named(new)}!")
         self._focus_pair(new, None)
         self._check_forms()
         if baton:
@@ -1166,4 +1166,6 @@ def battle_options(t_info):
     if story is not None:
         from src.world import walk_partners
         opts = walk_partners.trainer_options(story, opts)
+        from src.world import hisui_styles   # (Hisui: Legends: Arceus's battle styles, action order, Frostbite / Drowsy - G8)
+        opts = hisui_styles.trainer_options(story, opts)
     return opts

@@ -1463,6 +1463,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
 
     def _phase_next(self, messages):
         """The foe is knocked out: with a phase left it is back in the next (True; its lines added to messages)."""
+        if self._foe_on_faint(messages):
+            return True
         ph = self.__dict__.get("phases")
         foe = self.opponent_pokemon
         if not ph or foe is None or self.opponent_hp > 0:
@@ -1478,6 +1480,26 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         self._phase_i = i + 1
         self.turn_actions.clear()   # (its queued move is gone with the old mask)
         messages.extend(self._phase_apply(foe, ph[i + 1]))
+        return True
+
+    def _foe_on_faint(self, messages):
+        """(12-14, Systems 2 for Hisui's Nobles; any region) A foe may carry on_faint(battle), set on the Pokemon itself:
+        when it is knocked out (by a move, or by poison, recoil...) the hook is called. True, or a list of lines, keeps it
+        standing - its HP back (to full if the hook left it at 0), no faint, no XP, no catch window, its queued move gone;
+        the lines are shown. False / None: it faints as usual. A foe with no on_faint is never touched."""
+        foe = self.opponent_pokemon
+        hook = foe.__dict__.get("on_faint") if foe is not None else None
+        if not callable(hook) or self.opponent_hp > 0:
+            return False
+        got = hook(self)
+        if not got:
+            return False
+        if foe.current_hp <= 0:
+            foe.current_hp = foe.get_max_hp()
+        self.opponent_hp = foe.current_hp
+        self.turn_actions.clear()
+        if isinstance(got, (list, tuple)):
+            messages.extend(str(x) for x in got)
         return True
 
     def _phase_apply(self, foe, p, first=False):
@@ -2039,7 +2061,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         for p in earners:
             my_level = self._level(p)
             gained = max(1, int(growth.battle_xp(base_yield, foe_level, my_level, trainer=trainer)
-                                * affection.xp_mult(p) * xp_held_mult(p) * share_of[id(p)] * _meals.exp_mult(self.game)
+                                * affection.xp_mult(p) * xp_held_mult(p) * share_of[id(p)] * _meals.exp_mult(self.game, foe)
                                 * __import__("src.world.boosts", fromlist=["mult"]).mult(self.game.story_manager, "exp")))   # (an Exp. Point boost: src/world/boosts.py)   # (a Lucky Egg's holder: half again; an Exp. Point Power meal, 12-07)
             if my_level >= cap:
                 if p is lead and my_level < 100:  # (Lv 100 is as high as it goes: no warning)
@@ -3430,7 +3452,10 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             r = pygame.Rect(16, 150 + k * 62, 300, 56)
             pygame.draw.rect(screen, (30, 36, 58), r, border_radius=10)
             pygame.draw.rect(screen, (200, 60, 120), r, 2, border_radius=10)
-            img = icon(self.game, mon.id, 48)
+            _iid = mon.id   # (a form with no party icon of its own - the crowned Zacian / Zamazenta, G14: its species')
+            if not __import__("os").path.exists(__import__("os").path.join(self.game.assets.assets_dir or "", "graphics", "sprites", "icons", f"{int(_iid)}.png")):
+                _iid = getattr(mon, "meta_id", None) or _iid
+            img = icon(self.game, _iid, 48)
             screen.blit(img, img.get_rect(center=(r.x + 30, r.centery)))
             theme.shadow_text(screen, name, fonts["caption"], r.x + 60, r.y + 6, color=(255, 255, 255), shadow=(10, 10, 20))
             theme.shadow_text(screen, f"{mon.display_name.upper().split('-')[0]} Lv{mon.level}", fonts["caption"], r.x + 60, r.y + 28,
@@ -3618,7 +3643,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                         self.action_menu.set_visibility(False)
                         self.phase = "PLAYER_SUMMON"
                         self.player_summon_anim = PokemonSummonAnimation(self.game, self.player_pokemon, "player", use_back_sprite=True)
-                        self.dialogue_box.reset(f"Go! {self.player_pokemon.display_name}!")
+                        self.dialogue_box.reset(f"Go! {__import__('src.world.galar_marks', fromlist=['named']).named(self.player_pokemon, upper=False)}!")   # (its title too: G7)
 
                 elif self.fainting_side == "player":
                     self.player_pokemon.current_hp = 0
@@ -3956,6 +3981,19 @@ class WildBattleState(TrainerBattleState):
         self.btn_no.callback = self.catch_no
         self.sos_ally = None  # an ally called by S.O.S., waiting to step in
         self.sos_chain = 0
+        if not is_boss_battle:   # (a sandwich's Sparkling Power for its type: more shiny rolls - Paldea G9 12-15)
+            from src.world import meals as _meals_s
+            _rolls = _meals_s.extra_shiny_rolls(game, pokemon)
+            if _rolls and not getattr(pokemon, "is_shiny", False):
+                import random as _rs
+                _odds = float(((game.loader.area_data.get("GAME_CONFIG") or {}).get("SHINY_ODDS") or {}).get(
+                    "CHARM" if getattr(game.loader, "shiny_charm_active", False) else "BASE", 0.01))
+                if any(_rs.random() < _odds for _ in range(_rolls)):
+                    pokemon.is_shiny = True
+        if not is_boss_battle:   # (Galar's marks: a wild one may carry one, worn as its title - src/world/galar_marks.py, G7)
+            from src.world import galar_marks as _gm
+            if _gm.roll(game, pokemon, area_name, fishing=bool(getattr(pokemon, "_hooked", False))):
+                self._form_msgs.insert(0, f"Wild {_gm.named(pokemon)} appeared!")
         if self.no_usable_party:
             self.trigger_outro(win=False)
 
@@ -4166,6 +4204,9 @@ class WildBattleState(TrainerBattleState):
             pokemon.tera_type = boss.tera_type
             pokemon.moves = list(boss.tera_row["moves"])
             pokemon.current_hp = pokemon.get_max_hp()
+            if boss.tera_row.get("seven"):   # (a 7-star Unrivaled boss: Lv 100, its nature and ability, the Mightiest Mark - G10 12-15)
+                from src.world import paldea_seven
+                paldea_seven.on_catch(self.game, boss, pokemon)
         return pokemon
 
     def _catch_prompt_text(self):
@@ -4354,6 +4395,18 @@ class WildBattleState(TrainerBattleState):
                         if _mult:                                                       #  F6 12-12 - isn't kept: the same share of its own)
                             self.opponent_pokemon.current_hp = max(1, int(self.opponent_pokemon.current_hp / _mult))
                         caught = self.opponent_pokemon
+                        _dcandy, _dcandy_more = 0, []
+                        if getattr(caught, "raid_stage", None) and getattr(caught, "raid_kind", "max") != "tera" \
+                                and not getattr(caught, "max_lair_spec", None):
+                            from src.pokemon import dynamax as _dmx   # (a Max Raid's Dynamax Candy: Galar G12, 12-15)
+                            _dcandy = _dmx.raid_candy(getattr(caught, "raid_star", 1))
+                            self.game.story_manager.add_item(_dmx.CANDY, _dcandy)
+                            from src.world import galar_dynamax as _gdx   # (a crystal's den empties; every 3rd raid a Max Mushroom)
+                            if getattr(caught, "crystal_raid", False):
+                                _gdx.crystal_done(self.game.story_manager)
+                            _dcandy_more = _gdx.raid_won(self.game.story_manager)
+                            from src.world import galar_armorite as _gao   # (an Isle raid's Armorite Ore: G13)
+                            _dcandy_more = _gao.raid_ore(self.game.story_manager) + _dcandy_more
                         if getattr(caught, "raid_stage", None):
                             caught = self._raid_catch_to_party_pokemon(caught)
                             from src.world import feats as _feats
@@ -4369,6 +4422,8 @@ class WildBattleState(TrainerBattleState):
                         caught_lines = caught_lines if isinstance(caught_lines, list) else [caught_lines]
                         if critical:
                             caught_lines = ["A critical capture!"] + caught_lines
+                        if _dcandy:
+                            caught_lines = caught_lines + [f"You got {_dcandy} Dynamax Candy from the raid!"] + _dcandy_more
                         self.dialogue_box.reset(caught_lines)
                         catching.after_catch(self.game, caught, getattr(self, "_thrown_ball", None))
                         self.game.states["play"].p_data = [
@@ -4675,7 +4730,8 @@ class TrainerIntroState(GameState):
             mons = [m for m in (ns.o_slots if side == "opponent" else ns.p_slots) if m is not None]
         else:
             mons = [ns.opponent_pokemon if side == "opponent" else ns.player_pokemon]
-        names = [m.display_name.upper() for m in mons]
+        from src.world.galar_marks import named   # (each with the title it wears, if any: G7 12-14)
+        names = [named(m) for m in mons]
         return ", ".join(names[:-1]) + " and " + names[-1] if len(names) > 2 else " and ".join(names)   # (three: a triple battle)
 
     def _start_foe_out(self):
@@ -4695,9 +4751,10 @@ class TrainerIntroState(GameState):
         self.t = 0
         self.hold = 0
         ns = self.next_state
+        from src.world import galar_marks as _gm   # (a title worn: "Go! NICKIT the Peckish!" - G7 12-14)
         if getattr(ns, "partner_name", None):   # (yours, then your partner's)
             mine, theirs = ns.p_slots[0], ns.p_slots[1]
-            self.dialogue_box.reset([f"Go! {mine.display_name.upper()}!"] +
+            self.dialogue_box.reset([f"Go! {_gm.named(mine)}!"] +
                                     ([f"{ns.partner_name.upper()} sent out {theirs.display_name.upper()}!"] if theirs else []))
         else:
             self.dialogue_box.reset([f"Go! {self._out_names('player')}!"])

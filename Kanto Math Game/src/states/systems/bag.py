@@ -77,7 +77,7 @@ class BagState(GameState):
     MEDICINE = tuple(itemlib.MEDICINE) + tuple(k for k in pplib.PP_ITEMS if not k.endswith("_BERRY"))
     BATTLE_ITEMS = ("DAMP_ROCK", "HEAT_ROCK", "SMOOTH_ROCK", "ICY_ROCK") + tuple(itemlib.BATTLE)
     # Usable from the Bag (anything else says there's no use for it right now).
-    USABLE_KEYS = ("TOWN_MAP", "JOHTO_MAP", "UNOWN_REPORT", "POFFIN_CASE", "BERRY_POUCH", "WEATHER_DIAL", "POKEBLOCK_KIT", "WAILMER_PAIL", "EON_FLUTE", "DOWSING_MACHINE", "BERRY_POTS", "SEAL_CASE", "POKEWALKER")
+    USABLE_KEYS = ("TOWN_MAP", "JOHTO_MAP", "UNOWN_REPORT", "POFFIN_CASE", "BERRY_POUCH", "WEATHER_DIAL", "POKEBLOCK_KIT", "WAILMER_PAIL", "EON_FLUTE", "DOWSING_MACHINE", "BERRY_POTS", "SEAL_CASE", "POKEWALKER", "CRAFTING_KIT")
     USABLE_MEDICINE = ("POTION", "FULL_HEAL", "REVIVE", "RARE_CANDY")
     # Key items the games keep in the Items pocket (held / stones / fossils).
     ITEM_POCKET_KEYS = ("ITE", "_FOSSIL", "OLD_AMBER", "_ORB", "_DRIVE", "ROCKY_HELMET", "SOOTHE_BELL", "AMULET_COIN")
@@ -145,7 +145,7 @@ class BagState(GameState):
                     or (key in pplib.PP_ITEMS and "ups" not in pplib.PP_ITEMS[key]))
         from src.pokemon import tms, zpower
         return (key in itemlib.MEDICINE or key in itemlib.FIELD or key in self.USABLE_KEYS or key in pplib.PP_ITEMS
-                or key in itemlib.EV_BERRIES or itemlib.holdable(key) or key in itemlib.VITAMINS or key in itemlib.ABILITY_ITEMS or key == "MAX_MUSHROOMS" or key in ("GRACIDEA", "REVEAL_GLASS") or key in self.NECTARS
+                or key in itemlib.EV_BERRIES or itemlib.holdable(key) or key in itemlib.VITAMINS or key in itemlib.GRIT or key in itemlib.ABILITY_ITEMS or key == "MAX_MUSHROOMS" or key in ("GRACIDEA", "REVEAL_GLASS") or key in self.NECTARS
                 or key in itemlib.EXP_CANDY or key in itemlib.ORIGIN_ITEMS or (key in itemlib.MORE_ITEMS and key not in itemlib.CAPS)
                 or key in ("N_SOLARIZER", "N_LUNARIZER")
                 or key == "EVERSTONE" or key in self.evo_keys or key in ALL_POKEBLOCKS or tms.is_tm(key)
@@ -332,7 +332,7 @@ class BagState(GameState):
             self.game.change_state(PokemonPartyMenuState(
                 self.game, previous_state=self, context="use_item", on_select=self.on_pokemon_select_time_flute))
             return
-        if item_key in ("N_SOLARIZER", "N_LUNARIZER") and self.context != "battle":   # (USUM: Necrozma + Solgaleo / Lunala)
+        if item_key in ("N_SOLARIZER", "N_LUNARIZER", "REINS_OF_UNITY") and self.context != "battle":   # (USUM: Necrozma + Solgaleo / Lunala; SwSh: the Reins, Calyrex + its steed)
             self.game.change_state(PokemonPartyMenuState(
                 self.game, previous_state=self, context="use_item", on_select=self.on_pokemon_select_fusion))
             return
@@ -343,6 +343,10 @@ class BagState(GameState):
         if item_key in self.NECTARS:  # (Oricorio's style: the nectar of its meadow's flowers - Alola batch 17)
             self.game.change_state(PokemonPartyMenuState(
                 self.game, previous_state=self, context="use_item", on_select=self.on_pokemon_select_nectar))
+            return
+        if item_key == "DYNAMAX_CANDY":  # (its Dynamax Level up one: Galar G12, src/pokemon/dynamax.py)
+            self.game.change_state(PokemonPartyMenuState(
+                self.game, previous_state=self, context="use_item", on_select=self.on_pokemon_select_dynamax_candy))
             return
         if item_key in itemlib.EXP_CANDY:  # (Exp. Candy: that much experience - Hisui, Jordan 12-02)
             self.game.change_state(PokemonPartyMenuState(
@@ -395,9 +399,9 @@ class BagState(GameState):
             self.game.change_state(PokemonPartyMenuState(
                 self.game, previous_state=self, context="use_item", on_select=self.on_pokemon_select_crystal))
             return
-        if zpower.shard_type(item_key):  # Tera Shards: 10 change a Pokemon's Tera Type
-            self.game.change_state(PokemonPartyMenuState(
-                self.game, previous_state=self, context="use_item", on_select=self.on_pokemon_select_shards))
+        if zpower.shard_type(item_key):  # Tera Shards: Medali's chef cooks 50 into a new Tera Type (G3 12-14, Scarlet's)
+            self._back_to_bag([f"The chef at Medali's Treasure Eatery can cook {zpower.SHARDS_TO_CHANGE} of these into a meal "
+                               "that changes a Pokemon's Tera Type."])
             return
         if tms.is_tm(item_key):  # teach its move (the TM is kept)
             self.game.change_state(PokemonPartyMenuState(
@@ -409,14 +413,18 @@ class BagState(GameState):
                 self.game, previous_state=self, context="use_item", on_select=lambda i, k=item_key: self.on_pokemon_select_more(i, k)))
             return
 
-        if item_key == "MAX_MUSHROOMS":  # (three cooked into Max Soup: the Gigantamax Factor - Galar 12-07)
-            self.game.change_state(PokemonPartyMenuState(
-                self.game, previous_state=self, context="use_item", on_select=self.on_pokemon_select_max_soup))
+        if item_key == "MAX_MUSHROOMS":  # (Honey cooks Max Soup at the Master Dojo: Galar G12, src/world/galar_dynamax.py)
+            self._back_to_bag(["Mushrooms full of Dynamax energy. Honey at the Master Dojo can cook three into Max Soup."])
             return
 
         if item_key in itemlib.ABILITY_ITEMS:  # (the Ability Capsule / Patch: another Ability - Galar's Max Lair, 12-07)
             self.game.change_state(PokemonPartyMenuState(
                 self.game, previous_state=self, context="use_item", on_select=lambda i, k=item_key: self.on_pokemon_select_ability(i, k)))
+            return
+
+        if item_key in itemlib.GRIT:  # (Hisui's Grit: a stat's effort level up one - you pick the stat; canon gaps G3, 12-14)
+            self.game.change_state(PokemonPartyMenuState(
+                self.game, previous_state=self, context="use_item", on_select=lambda i, k=item_key: self.on_pokemon_select_grit(i, k)))
             return
 
         if item_key in itemlib.VITAMINS:  # (Protein, Calcium...: a stat a little higher, for good)
@@ -492,6 +500,16 @@ class BagState(GameState):
             self.game.change_state(PokeblockKitState(self.game, self))
             return
 
+        if item_key == "ROTOM_PHONE":   # (Paldea G11, 12-15: the camera and the League Card - src/world/paldea_phone.py)
+            from src.world import paldea_phone
+            paldea_phone.use(self)
+            return
+
+        if item_key == "SYNCHRO_MACHINE":   # (Paldea G11, 12-15: you as your lead in the Terarium - src/world/paldea_synchro.py)
+            from src.world import paldea_synchro
+            self._back_to_bag([paldea_synchro.toggle(self.game.story_manager)])
+            return
+
         if item_key == "CELESTICA_FLUTE":   # (Hisui's rides: pick one, or get down - src/world/hisui_rides.py, 12-02)
             from src.world import hisui_rides
             from src.states.systems.pick_list import PickListState
@@ -515,6 +533,11 @@ class BagState(GameState):
         if item_key == "SEAL_CASE" and self.context != "battle":   # (HGSS / DP: Seals on Ball Capsules - src/states/systems/ball_capsules.py, 12-14)
             from src.states.systems.ball_capsules import open_capsules
             open_capsules(self.game, self)
+            return
+
+        if item_key == "CRAFTING_KIT" and self.context != "battle":   # (Hisui: craft anywhere - src/world/hisui_craft.py, G4 12-14)
+            from src.world import hisui_craft
+            hisui_craft.open_bench(self.game, self, kit=True)
             return
 
         if item_key == "POKEWALKER" and self.context != "battle":   # (HGSS: a Pokemon on a Stroll, your steps - src/world/pokewalker.py, 12-14)
@@ -581,6 +604,13 @@ class BagState(GameState):
             return
 
         pokemon = party[slot_index]
+        from src.world import galar_sweets as _sweets   # (a Sweet on Milcery: spin to evolve it - Galar G8, 12-15)
+        if self.selected_item in _sweets.SWEETS:
+            if not _sweets.is_milcery(pokemon) or getattr(pokemon, "everstone", False):
+                self._back_to_bag(["It won't have any effect."])
+                return
+            self.game.change_state(_sweets.spin_state(self.game, pokemon, slot_index, self.selected_item, self.previous_state))
+            return
         from src.pokemon import evolution
         hit = evolution.item_evolution(self.game, pokemon, self.selected_item)
         if hit:
@@ -711,6 +741,19 @@ class BagState(GameState):
         party[slot_index] = story._load_pokemon(rec, self.game.loader)
         self._back_to_bag([f"{p.display_name} changed its form!",
                            "It's in its Origin Forme now!" if origin else "It's back in its usual form."])
+
+    def on_pokemon_select_dynamax_candy(self, slot_index):
+        from src.pokemon import dynamax
+        party = self.game.story_manager.player_team
+        if slot_index >= len(party) or party[slot_index] is None:
+            return
+        p = party[slot_index]
+        if not dynamax.can_raise(p):
+            self._back_to_bag(["It won't have any effect."])
+            return
+        n = dynamax.raise_level(p)
+        self._take("DYNAMAX_CANDY")
+        self._back_to_bag([f"{p.display_name}'s Dynamax Level rose to {n}!"])
 
     def on_pokemon_select_exp_candy(self, slot_index, item):
         """An Exp. Candy: its experience, up to the level cap; new moves and an evolution as a level-up gives them."""
@@ -916,7 +959,7 @@ class BagState(GameState):
             return int(getattr(p, "id", 0) or 0) == 492
         if item == "REVEAL_GLASS":
             return int(getattr(p, "id", 0) or 0) in self.FORCES_OF_NATURE
-        if item in ("N_SOLARIZER", "N_LUNARIZER"):
+        if item in ("N_SOLARIZER", "N_LUNARIZER", "REINS_OF_UNITY"):
             from src.pokemon import fusion
             return fusion.works(item, p, self.game.story_manager.player_team)
         if item in self.NECTARS:
@@ -928,6 +971,8 @@ class BagState(GameState):
                     and self.game.story_manager.inventory.get(item, 0) >= zpower.SHARDS_TO_CHANGE)
         if item in itemlib.VITAMINS:
             return itemlib.use_vitamin(copy.deepcopy(p), item)[0]
+        if item in itemlib.GRIT:
+            return any(itemlib.use_grit(copy.deepcopy(p), item, st)[0] for st in itemlib.STAT_ORDER)
         if item in itemlib.MORE_ITEMS and item not in itemlib.APPLES and item not in itemlib.CAPS:
             return itemlib.use_more(self.game, copy.deepcopy(p), item)[0]
         if item in itemlib.ABILITY_ITEMS:
@@ -971,6 +1016,28 @@ class BagState(GameState):
                 story.inventory.pop(item, None)
         self.game.change_state(self)
         self.game.show_dialogue([line])
+
+    def on_pokemon_select_grit(self, slot_index, item):
+        """A Grit on the chosen Pokemon: pick the stat (each shown at its effort level); used up only if it works."""
+        from src.states.systems.pick_list import PickListState
+        party = self.game.story_manager.player_team
+        if slot_index >= len(party) or party[slot_index] is None:
+            return
+        p = party[slot_index]
+        story = self.game.story_manager
+
+        def chose(stat):
+            self.game.change_state(self)
+            if stat is None:
+                return
+            ok, line = itemlib.use_grit(p, item, stat)
+            if ok:
+                story.inventory[item] = story.inventory.get(item, 0) - 1
+                if story.inventory[item] <= 0:
+                    story.inventory.pop(item, None)
+            self.game.show_dialogue([line])
+        opts = [("%s (effort level %d)" % (itemlib._STAT_LABEL[st], itemlib.effort_level(p, st)), st) for st in itemlib.STAT_ORDER]
+        self.game.change_state(PickListState(self.game, self, "WHICH STAT?", opts, chose))
 
     def on_pokemon_select_vitamin(self, slot_index, item):
         """A vitamin on the chosen Pokemon (used up only if it works)."""
@@ -1130,8 +1197,8 @@ class BagState(GameState):
         battle = self.previous_state
         data, mon = itemlib.BATTLE[item], battle.player_pokemon
         label = forms.item_label(item).upper()
-        if "stat" in data:
-            lines = battle.change_stages(mon, [[data["stat"], 2]])
+        if "stat" in data or "stats" in data:   # (Hisui's Aux items: several stats a stage each)
+            lines = battle.change_stages(mon, data.get("stats") or [[data["stat"], 2]])
             if "won't go any higher" in lines[-1]:
                 self.game.change_state(battle)
                 battle.show_message(lines, callback=battle.return_to_menu)
@@ -1201,6 +1268,7 @@ class BagState(GameState):
             return
         if "world_item" in data:  # a key item that is a region's own menu: src/world/<module>.use_item(bag, back) (X's O-Powers, 12-14)
             import importlib
+            self._world_item_key = item   # (which one: the Dynamax Crystals share one module - galar_dynamax, G12)
             importlib.import_module("src.world." + str(data["world_item"])).use_item(self, self._back_to_bag)
             return
         if "holo" in data:  # the Holo Caster (X): the Holo Clips you've been sent, to watch again (src/world/kalos_story.py)

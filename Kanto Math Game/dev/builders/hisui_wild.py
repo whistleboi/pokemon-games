@@ -8,6 +8,12 @@ Each table's slots add their BaseProbability x the spawner's mean count. Form 1 
 species_data.json's form_of). Writes into assets/data/hisui_area_data.json:
     <KEY>_PERCENTAGES   {species id: percent}
 and assets/data/area_levels.json <KEY>: the tables' middle level (PLA's own levels, canon_levels rule).
+G10a (12-15): each map's spawners as the game has them, for src/world/hisui_spawns.py - assets/data/hisui_spawners.json
+(compact, its own file):
+    {<KEY>: [{"at": [x, y], "r": tiles, "n": [min, max], "kind": "land" | "water" | "sky",
+                      "slots": [[id, weight, min Lv, max Lv, alpha, [4 times of day] or 0, [8 weathers] or 0]]}]
+(a slot with 3 perfect IVs is an alpha - the file's fixed ones are a table of one; times: morning, day, evening, night;
+weathers: sunny, cloudy, rain, snow, drought, fog, rainstorm, snowstorm - PLA's own multipliers, 0 = never).
 
     python dev/builders/hisui_wild.py
 """
@@ -101,6 +107,54 @@ def pool(key, geo_key, water=False):
     return pct, lvl
 
 
+def _mult(e, name, n, first=0):
+    m = [float(e.get("%s_%d" % (name, i), -1)) for i in range(first, first + n)]
+    m = [1.0 if v < 0 else v for v in m]
+    return 0 if all(v == 1.0 for v in m) else m
+
+
+def spawners(geo_key):
+    """The map's spawners, as the file places them (no outbreaks, no legends, no linked ones)."""
+    if geo_key in OUTSIDE:
+        return []
+    g = GEO[geo_key]
+    data = json.load(open(os.path.join(CONTENT, g["area"] + ".json"), encoding="utf-8"))
+    tables = {t["TableID"]: t for t in data["wild_tables"]["Table"]}
+    if "_s" in g["area"]:
+        tables.update({t["TableID"]: t for t in json.load(open(os.path.join(CONTENT, g["area"].split("_s")[0] + ".json"),
+                                                               encoding="utf-8"))["wild_tables"]["Table"]})
+    (ox, oz), w, h = g["origin"], g["w"], g["h"]
+    hisuian = _forms()
+    out = []
+    for s in data["spawners"]["Table"]:
+        if s.get("IsMassOutbreak") or int(s.get("ParentLink") or 0):
+            continue
+        c = s["Field_02"][0]["Coordinates"]
+        tx, tz = int(c["X"] / 2.0 - ox), int(c["Z"] / 2.0 - oz)
+        if not (0 <= tx < w and 0 <= tz < h):
+            continue
+        slots = []
+        for ref in s.get("Field_20") or []:
+            t = tables.get(ref.get("EncounterTableID"))
+            if not t:
+                continue
+            for slot in t["Table"]:
+                sp = int(slot["Species"])
+                if sp in LEGENDS or float(slot["BaseProbability"]) <= 0:
+                    continue
+                lo = int(slot.get("OverrideMinLevel") or 0) or int(t["MinLevel"])
+                hi = max(lo, int(slot.get("OverrideMaxLevel") or 0) or int(t["MaxLevel"]))
+                e = slot.get("Eligibility") or {}
+                slots.append([our_id(sp, slot.get("Form"), hisuian), float(slot["BaseProbability"]), lo, hi,
+                              1 if int(slot.get("NumPerfectIvs") or 0) >= 3 else 0,
+                              _mult(e, "TimeOfDayMultiplier", 4), _mult(e, "WeatherMultiplier", 8, 1)])
+        if slots:
+            out.append({"at": [tx, tz], "r": max(1, int(round(float(s.get("Scalar") or 8) / 2.0))),
+                        "n": [int(s.get("MinSpawnCount", 1)), max(int(s.get("MinSpawnCount", 1)), int(s.get("MaxSpawnCount", 1)))],
+                        "kind": "sky" if s.get("IsSky") else "water" if s.get("IsWater") else "land", "slots": slots})
+    return out
+
+
 def dump_area_data(data, p):
     """hisui_area_data.json as it's kept: indent 1, the Journal lane's JOURNAL_MISSIONS one mission a line at the end (its
     own layout - rewritten the same way so a rebuild doesn't reflow it; 12-02)."""
@@ -152,6 +206,7 @@ def main():
     lp = os.path.join(GAME, "assets", "data", "area_levels.json")
     lv = json.load(open(lp, encoding="utf-8"))
     empty = []
+    spawn_out = {}
     for key, gk in PLACES.items():
         pct, lvl = pool(key, gk)
         _area = GEO[OUTSIDE.get(gk, gk)]["area"].split("_s")[0]
@@ -162,6 +217,9 @@ def main():
                 pct[str(_sp)] = _p
         data[key + "_PERCENTAGES"] = pct
         lv[key] = lvl
+        sp = spawners(gk)   # (G10a: where each one stands, as the game has it)
+        if sp:
+            spawn_out[key] = sp
         if not pct:
             empty.append((key, gk))
         print(key, "Lv", lvl, pct)
@@ -186,6 +244,8 @@ def main():
         if same:
             lv[key] = same[len(same) // 2]
     dump_area_data(data, p)
+    with open(os.path.join(GAME, "assets", "data", "hisui_spawners.json"), "w", encoding="utf-8") as f:
+        f.write("{\n" + ",\n".join(json.dumps(k) + ": " + json.dumps(v, separators=(",", ":")) for k, v in spawn_out.items()) + "\n}\n")
     json.dump(lv, open(lp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 

@@ -1125,6 +1125,8 @@ class Scene:
                 ctx.disable(_CTX["mgl"].CULL_FACE)
             ctx.depth_mask = True
         _uset(prog, "cut_on", 0)   # (the cut is the scene's own: not props, sprites or glows)
+        prop_light = []   # (a prop's own glow parts, with where it stands: drawn with the scene's glows when the scene says
+        _pglow = bool(getattr(self, "prop_glows", False))   #  prop_glows - Hoenn's Delta ride, ORAS's aura and fire, 12-14)
         for item in getattr(self, "props", ()) or ():   # (models stood at run time: Join Avenue's storefronts on their lots,
             prop, (px_, py_, pz_), flip = item[:3]      #  11-21; a 4th (yaw, tilt, scale) in degrees turns, tips and sizes
             T = np.eye(4, dtype="f4")                   #  one - Hyperspace's out-of-place pieces, 12-01)
@@ -1140,6 +1142,8 @@ class Scene:
                 ctx.front_face = "cw"
             for kind, tex, vao in prop.parts:
                 if kind in (2, 3):
+                    if kind == 3 and _pglow:
+                        prop_light.append((tex, vao, (mvp @ T).T.astype("f4").tobytes(), getattr(prop, "glow_col", 0)))
                     continue
                 tex.use(0)
                 prog["kind"].value = 1
@@ -1154,13 +1158,13 @@ class Scene:
         if getattr(self, "_glass", None):   # (window panes after the solid and the people: they tint what's behind)
             ctx.depth_mask = False
             prog["glass"].value = 1
-            prog["tint"].value = (1.0, 1.0, 1.0)   # (at night the panes stay lit)
+            prog["tint"].value = tuple(float(k) for k in night) if night else (1.0, 1.0, 1.0)   # (12-14 DN: panes are glass,
+            #  not lamps - at night they darken with the rest; lit windows are light sheets and stay lit. Kept lit, the
+            #  glazed gaps of tall trees (_panes glazes any tall part: Galar's leaves) shone white all night)
             for tex, vao in self._glass:
                 tex.use(0)
                 vao.render()
             prog["glass"].value = 0
-            if night:
-                prog["tint"].value = tuple(float(k) for k in night)
             ctx.depth_mask = True
         mine = [s for s in sprites if you is not None and s[0] is you]
         if mine:   # (you, behind something: only where hidden, drawn faint over it)
@@ -1176,7 +1180,7 @@ class Scene:
             prog["alpha"].value = 1.0
             self._draw_sprites(ctx, prog, cam, see, kind=3)
             ctx.depth_mask = True
-        if light:   # (after people too: a lamp's glow over whoever stands by it)
+        if light or prop_light:   # (after people too: a lamp's glow over whoever stands by it)
             ctx.depth_mask = False
             prog["kind"].value, prog["alpha"].value = 3, LIGHT_ALPHA
             prog["tint"].value = (1.0, 1.0, 1.0)   # (a lamp's glow is never darkened by the night)
@@ -1194,6 +1198,13 @@ class Scene:
                     _uset(prog, "uvflow", (0.0, 0.0))
                 if _an and id(vao) in _an:
                     self._anim_use(prog, None, 0)
+            for tex, vao, m_, gc_ in prop_light:
+                prog["mvp"].write(m_)
+                prog["glowcol"].value = gc_
+                tex.use(0)
+                vao.render()
+            if prop_light:
+                prog["mvp"].write(mvp.T.astype("f4").tobytes())
             ctx.depth_mask = True
             prog["alpha"].value = 1.0
         raw = fbo.read(components=3)

@@ -25,7 +25,16 @@ def facts_live(game):
         "party": [(p.id, getattr(p, "form", "normal"), getattr(p, "is_shiny", False))
                   for p in story.player_team[:6] if p is not None],
         "place": area.get("route_name") or (story.current_area_key or "").replace("_", " ").title(),
+        "league": _league(story),
     }
+
+
+def _league(story):
+    """Paldea's League Card (src/world/paldea_phone.py), once you've made one; else None."""
+    if str(story.get_current_region()).upper() != "PALDEA" or not isinstance(story.story_flags.get("pd_league_card"), dict):
+        return None
+    from src.world import paldea_phone
+    return paldea_phone.facts(story)
 
 
 def facts_from_save(game, data):
@@ -100,12 +109,23 @@ class TrainerCard:
                                     any(badge_map.get(b) == i for b in facts["earned"])))
         except Exception:  # (a region without a badge case page: no badge row)
             pass
+        self.league = facts.get("league")   # (Paldea's League Card: its colour, frame, title and photo - G11 12-15)
+        if self.league:
+            self.accent = tuple(self.league["bg"])
+            if self.league.get("photo"):
+                try:
+                    self.trainer_img = fit_sprite(pygame.image.load(self.league["photo"]).convert(), 250, 250)
+                except (pygame.error, OSError):
+                    pass
 
     def rows(self):
         f = self.facts
         secs = f["seconds"]
-        return [("NAME", f["name"]), ("MONEY", f"${f['money']:,}"), ("POKEDEX", str(f["dex"])),
-                ("PLAY TIME", f"{secs // 3600}:{secs // 60 % 60:02d}"), ("CHAMPION TITLES", str(f["titles"]))]
+        out = [("NAME", f["name"]), ("MONEY", f"${f['money']:,}"), ("POKEDEX", str(f["dex"])),
+               ("PLAY TIME", f"{secs // 3600}:{secs // 60 % 60:02d}"), ("CHAMPION TITLES", str(f["titles"]))]
+        if getattr(self, "league", None):
+            out[1] = ("TITLE", self.league["title"])
+        return out
 
     def draw(self, screen, c):
         """The card in rect c (made for 764 x 448): Solar Eclipse's glossy card in the region's colour,
@@ -125,7 +145,9 @@ class TrainerCard:
         screen.blit(top, body.topleft)
         pygame.draw.polygon(screen, theme.mix(accent, (255, 255, 255), 0.5), theme.chamfer(body, cut - 3), 2)
         theme.slashes(screen, c.x + 24, c.y + 22, 22, (255, 255, 255))
-        Utils.draw_text_outline(screen, "TRAINER CARD", f["button"], WHITE, c.x + 74, c.y + 34, align="left",
+        if getattr(self, "league", None) and self.league.get("frame"):
+            pygame.draw.polygon(screen, self.league["frame"], theme.chamfer(c, cut), 6)
+        Utils.draw_text_outline(screen, "LEAGUE CARD" if getattr(self, "league", None) else "TRAINER CARD", f["button"], WHITE, c.x + 74, c.y + 34, align="left",
                                 outline_color=theme.shade(accent, 0.4), thickness=3)
         Utils.draw_text_outline(screen, f"IDNo. {self.facts['trainer_id']:05d}", f["label"], WHITE, c.right - 28,
                                 c.y + 34, align="right", outline_color=theme.shade(accent, 0.4), thickness=2)

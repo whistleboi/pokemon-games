@@ -13,7 +13,7 @@ Conditions ("world:blueberry_club:<arg>"): "coaches10" (ten coaches invited: Cyr
 
 Blueberry Quests (BBQs; Scarlet's solo quests, from the phone - here a board in the Entrance Hall and the Club Room): three
 at a time, each a count of something done since you took it (src/world/feats.py's counts, in the region you're in:
-Pokemon caught - of a type too - trainers beaten, steps, evolutions); a finished one pays its BP when you next look at
+Pokemon caught - of a type too - trainers beaten, steps, evolutions; Eggs hatched and Tera Raids won for the bonus ones); a finished one pays its BP when you next look at
 the board and a new one takes its place. Our quests and pay (Scarlet's are its own; Paldea's final-pass list): enough
 over a few hours' play for the four biome upgrades (12,000 BP), the coaches and the TMs."""
 import random
@@ -60,6 +60,22 @@ QUESTS = ([("caught", "Catch %d Pokemon", n, bp) for n, bp in ((3, 250), (6, 450
           + [("steps", "Walk %d steps", n, bp) for n, bp in ((1500, 250), (4000, 550))]
           + [("evolved", "Evolve %d Pokemon", n, bp) for n, bp in ((1, 300), (2, 550))])
 ACTIVE = 3
+# (G5 12-14, Bulbapedia's "Blueberry Quest": quests come in three difficulties - Cyrano calls after 15 done with the
+#  intermediate ones, and later with the advanced (our 40); every ten done queue a bonus quest (three at most) that
+#  pays far more; swapping a quest costs BP (Scarlet's 10 / 50, times ten as our pay is). A kind's bigger goals are its
+#  harder quests: the first goal is beginner, the second intermediate, the third advanced. Scarlet's group quests are
+#  co-op only (Union Circle) - on the final-pass list.)
+TIER_AT = (0, 15, 40)
+TIER_NAMES = ("beginner", "intermediate", "advanced")
+TIER_CALL = {1: "Cyrano: (on your phone) You've done fifteen quests already? Then here are some trickier ones!",
+             2: "Cyrano: (on your phone) Forty quests! You're ready for the advanced ones - the toughest we have!"}
+TIER_OF = {}
+for _q in QUESTS:
+    TIER_OF[(_q[0], _q[2])] = sorted(g for k, _t, g, _b in QUESTS if k == _q[0]).index(_q[2])
+BONUS = [("eggs", "Hatch %d Pokemon Egg", 1, 1500), ("tera_raids", "Win %d Tera Raid Battle", 1, 1500),
+         ("caught", "Catch %d Pokemon", 15, 1300), ("trainers", "Win %d battles against trainers", 8, 1300)]
+BONUS_EVERY, BONUS_MAX = 10, 3
+SWAP_BP, SWAP_BONUS_BP = 100, 500
 
 
 AFTER_MOCHI = {"nemona", "arven", "penny"}   # (Scarlet: your Paldea friends join the club only after the epilogue, Mochi Mayhem -
@@ -191,12 +207,26 @@ def _region(story):
         return "PALDEA"
 
 
-def _new_quest(story, rng, taken):
+def tier(story):
+    """0 beginner, 1 intermediate, 2 advanced: by the quests you've done."""
+    data = story.story_flags.get("pd_bbq")
+    done = int(data.get("done", 0)) if isinstance(data, dict) else 0
+    return sum(1 for n in TIER_AT[1:] if done >= n)
+
+
+def _new_quest(story, rng, taken, bonus=False):
     region = _region(story)
-    pool = [q for q in QUESTS if q[0] not in taken]
+    if bonus:
+        pool = list(BONUS)
+    else:
+        top = tier(story)
+        pool = [q for q in QUESTS if q[0] not in taken and TIER_OF[(q[0], q[2])] <= top]
     kind, text, goal, bp = rng.choice(pool)
-    return {"kind": kind, "text": text % goal, "goal": goal, "bp": bp, "region": region,
-            "from": int(_counts(story, region).get(kind, 0))}
+    out = {"kind": kind, "text": text % goal,
+           "goal": goal, "bp": bp, "region": region, "from": int(_counts(story, region).get(kind, 0))}
+    if bonus:
+        out["bonus"] = True
+    return out
 
 
 def progress(story, q):
@@ -211,7 +241,15 @@ def quests(story):
     rng = random.Random()
     while len(data["active"]) < ACTIVE:
         data["active"].append(_new_quest(story, rng, {q["kind"] for q in data["active"]}))
+    if not data.get("bonus") and int(data.get("owed", 0)) > 0:
+        data["owed"] = int(data["owed"]) - 1
+        data["bonus"] = _new_quest(story, rng, set(), bonus=True)
     return data
+
+
+def board_quests(data):
+    """The quests on the board: your three, then the bonus quest if there is one."""
+    return list(data["active"]) + ([data["bonus"]] if data.get("bonus") else [])
 
 
 def claim(story):
@@ -219,25 +257,53 @@ def claim(story):
     from src.world import battle_points as bpl
     data = quests(story)
     lines, keep = [], []
+    was = tier(story)
+
+    def paid(q):
+        bpl.add_bp(story, q["bp"])
+        data["done"] = int(data.get("done", 0)) + 1
+        if data["done"] % BONUS_EVERY == 0:
+            data["owed"] = min(BONUS_MAX, int(data.get("owed", 0)) + 1)
+        lines.append(f"{'Bonus quest' if q.get('bonus') else 'Quest'} complete: {q['text']}! You got {q['bp']} BP.")
     for q in data["active"]:
         if progress(story, q) >= q["goal"]:
-            bpl.add_bp(story, q["bp"])
-            data["done"] = int(data.get("done", 0)) + 1
-            lines.append(f"Quest complete: {q['text']}! You got {q['bp']} BP.")
+            paid(q)
         else:
             keep.append(q)
     data["active"] = keep
+    if data.get("bonus") and progress(story, data["bonus"]) >= data["bonus"]["goal"]:
+        paid(data.pop("bonus"))
+    if tier(story) > was:
+        lines.append(TIER_CALL[tier(story)])
     quests(story)
     if lines:
         lines.append(f"You have {bpl.bp(story)} BP.")
     return lines
 
 
-def swap(story, i):
+def swap_cost(story, i):
     data = quests(story)
-    if 0 <= i < len(data["active"]):
-        old = data["active"].pop(i)
-        data["active"].insert(i, _new_quest(story, random.Random(), {q["kind"] for q in data["active"]} | {old["kind"]}))
+    return SWAP_BONUS_BP if i >= len(data["active"]) else SWAP_BP
+
+
+def swap(story, i):
+    """Swap quest i (the board's order: the bonus quest last) for another, for its BP. True if swapped."""
+    from src.world import battle_points as bpl
+    data = quests(story)
+    cost = swap_cost(story, i)
+    if not 0 <= i < len(board_quests(data)) or bpl.bp(story) < cost:
+        return False
+    bpl.add_bp(story, -cost)
+    if i >= len(data["active"]):
+        old = data["bonus"]
+        data["bonus"] = _new_quest(story, random.Random(), set(), bonus=True)
+        if len(BONUS) > 1:
+            while data["bonus"]["kind"] == old["kind"]:
+                data["bonus"] = _new_quest(story, random.Random(), set(), bonus=True)
+        return True
+    old = data["active"].pop(i)
+    data["active"].insert(i, _new_quest(story, random.Random(), {q["kind"] for q in data["active"]} | {old["kind"]}))
+    return True
 
 
 def _bbq_board(state, show):
@@ -249,8 +315,8 @@ def _bbq_board(state, show):
 
     def board():
         data = quests(story)
-        rows = [(f"{q['text']} ({min(progress(story, q), q['goal'])}/{q['goal']}) - {q['bp']} BP", i)
-                for i, q in enumerate(data["active"])]
+        rows = [(f"{'BONUS: ' if q.get('bonus') else ''}{q['text']} ({min(progress(story, q), q['goal'])}/{q['goal']}) - {q['bp']} BP", i)
+                for i, q in enumerate(board_quests(data))]
 
         def chose(i):
             game.change_state(state)
@@ -258,14 +324,18 @@ def _bbq_board(state, show):
                 return show(["(Blueberry Quests: finish one, then come back to the board for your BP.)"])
             from src.states.systems.pick_list import PickListState as _P
 
+            cost = swap_cost(story, i)
+
             def sure(v):
                 game.change_state(state)
                 if v == "swap":
-                    swap(story, i)
+                    if not swap(story, i):
+                        return show([f"(Swapping a quest costs {cost} BP. You have {bpl.bp(story)}.)"])
                     return board()
                 show(["(You keep that quest.)"])
-            game.change_state(_P(game, state, "SWAP THIS QUEST FOR ANOTHER?", [("Swap it", "swap"), ("Keep it", "keep")], sure))
-        game.change_state(PickListState(game, state, f"BLUEBERRY QUESTS - {bpl.bp(story)} BP ({data.get('done', 0)} done)", rows, chose))
+            game.change_state(_P(game, state, f"SWAP THIS QUEST FOR ANOTHER? ({cost} BP)", [("Swap it", "swap"), ("Keep it", "keep")], sure))
+        game.change_state(PickListState(game, state, f"BLUEBERRY QUESTS ({TIER_NAMES[tier(story)]}) - {bpl.bp(story)} BP ({data.get('done', 0)} done)",
+                                        rows, chose))
     if paid:
         from src.states.overworld.common import _say_then
         return _say_then(state, paid, board)

@@ -688,6 +688,34 @@ class WalkTownState(TownWalkUps, CityState):
         self.player = t
         self._remember()
 
+    def npc_glide(self, me, stops, g):
+        """A scene's glide (src/world/scene_glide.py): only in the live 3D view; the frames it takes, else 0."""
+        try:
+            if not self._live():
+                return 0
+        except Exception:
+            return 0
+        from src.world import scene_glide as _sg
+        self._glide = None
+        _sc = self._live()[0]
+        return _sg.start(self, me, stops, g, self._live_height, lambda x, y: max(_sc.surfaces(x, y), default=None))
+
+    def npc_glide_at(self, t):
+        if getattr(self, "_glide", None):
+            from src.world import scene_glide as _sg
+            self._glide["t"] = t
+            self.facing = _sg.way(self._glide)
+
+    def npc_glide_end(self):
+        gl = getattr(self, "_glide", None)
+        if not gl:
+            return
+        self._glide = None
+        t = (int(round(gl["pts"][-1][0])), int(round(gl["pts"][-1][1])))
+        self.player = self.anim_from = self.partner = self.partner_from = t
+        self.anim = 0
+        self._remember()
+
     def npc_lock(self, on):
         self._scene_lock = on
         if on:
@@ -1481,6 +1509,12 @@ class WalkTownState(TownWalkUps, CityState):
                 over = (to[0] + dx, to[1] + dy)
                 if self._open(over) and over not in self.doors and over not in self.signs:
                     to = over
+        _tmh = self.town_map if isinstance(getattr(self, "town_map", None), dict) else {}
+        _hops = (((_tmh.get("rooms") or {}).get(self.room) if getattr(self, "room", None) else _tmh) or {}).get("hops")
+        if _hops and "%d,%d" % tuple(self.player) in _hops and not self._open(to):
+            over = (to[0] + dx, to[1] + dy)   # (a map's "hops": stepping pillars - from one, over the gap onto the next two tiles
+            if "%d,%d" % over in _hops and self._open(over) and over not in self._people():   # on, both ways: Kalos's Route 8 / 19, 12-14)
+                to = over
         _lk = None
         if 0 <= to[0] < self.w and 0 <= to[1] < self.h and self.rows[to[1]][to[0]] == "/" and not getattr(self, "room", None):
             from src.world import paldea_rides as _prd   # (over a steep face on Paldea's ride - High Jump, Glide: 12-12)
@@ -1551,7 +1585,14 @@ class WalkTownState(TownWalkUps, CityState):
         _said = _shadow.walked(self.game) + _chamber.walked(self.game) + _snacks.walked(self.game)   # (Orre: walking opens Shadow hearts, with you or in the
         if _said:                                                       #  Purify Chamber - src/states/overworld/dungeon.py too)
             self.flash(_said[-1], 150)
+        from src.world import paldea_picnic as _pic   # (Paldea: Eggs hatch as you walk, G8 12-15)
+        _hatch = _pic.walked(self.game)
+        _herb_line = _pic.walked_line(self.game)   # (a Titan's Herba Mystica from Arven, G9)
+        if _herb_line:
+            self.flash(_herb_line, 200)
         self._remember()
+        if _hatch is not None:
+            return _pic.hatch(self, _hatch)
         if not self._town_hidden(to):
             self._itemfinder(to)
         if getattr(self, "thin_ice", None) and self._step_ice(to):
@@ -2019,7 +2060,9 @@ class WalkTownState(TownWalkUps, CityState):
             pool = patch.get("pool")
         if not isinstance(pool, dict) or not pool or (getattr(self, "grid", None) or self.rows)[to[1]][to[0]] != '"' or random.random() >= self.GRASS_RATE * _pp_enc(self):
             return False
-        raw = self.game.loader.fetch_specific(int(__import__("src.pokemon.field_abilities", fromlist=["pick"]).pick(self.game, pool)))
+        _fab_pick = __import__("src.pokemon.field_abilities", fromlist=["pick"]).pick   # (an Encounter Power meal or sandwich:
+        _pid = __import__("src.world.meals", fromlist=["pick_id"]).pick_id(self.game, lambda: _fab_pick(self.game, pool))   #  its type, G9)
+        raw = self.game.loader.fetch_specific(int(_pid)) if _pid else None
         if not raw:
             return False
         mon = Pokemon(raw, self.game.assets, size_mult=3.125)
@@ -2074,6 +2117,7 @@ class WalkTownState(TownWalkUps, CityState):
         mon = RouteActions._fish_bite(self)
         if mon is None:
             return self.flash("Not even a nibble...")
+        mon._hooked = True   # (on a rod: Galar's Fishing Mark, src/world/galar_marks.py)
         if self._wu_town_swarm(mon, spot, "fish", first=["Oh! A bite!"]):   # (today's swarm on the line: its friends come up too)
             return
         self._remember()
@@ -2094,6 +2138,9 @@ class WalkTownState(TownWalkUps, CityState):
                (side[2], theme.pokemon_word("POKEDEX"), theme.BAG, self._open_pokedex)]
         if self._fish_spot():   # (beside the water with a rod, as on the routes)
             out.append((side[1], "FISH", (232, 132, 40), self.fish_here))
+        from src.world import paldea_picnic as _pic   # (Paldea's fields: a picnic, Scarlet's own set - G8 12-15)
+        if _pic.can(self):
+            out.append((side[0], "PICNIC", (90, 160, 90), lambda: _pic.start(self)))
         from src.world import third_cam as _tc
         if _tc.can_swing(self.game) and self._live():   # (12-06, Jordan: turn the camera N / E / S / W - Hisui, Paldea)
             out.append((dn.camera_rect(self.game), "CAMERA " + _tc.swing_name(self), (90, 110, 150), lambda: _tc.swing(self)))
@@ -2234,6 +2281,10 @@ class WalkTownState(TownWalkUps, CityState):
                         continue   # (free movement: the held arrows walk you each frame - update)
                     from src.world import third_cam as _tc   # (two arrows held: the diagonal, 12-06)
                     self.step(*(_tc.screen_way(KEYS, KEYS[e.key]) if self._live() else KEYS[e.key]), by_key=True)
+                elif e.key == pygame.K_b and __import__("src.world.galar_bike", fromlist=["here"]).here(self):
+                    from src.world import galar_bike as _gbike   # (B: the Rotom Bike's turbo boost, Galar G11 batch 2)
+                    if not _gbike.boost(self):
+                        self.flash("The turbo is still recharging...") if hasattr(self, "flash") else None
                 elif e.key in (pygame.K_SPACE, pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_f):
                     t = self._facing_tile()
                     _pk = __import__("src.world.pika_talk", fromlist=["at"]).at(self, t)
@@ -2438,8 +2489,8 @@ class WalkTownState(TownWalkUps, CityState):
             from src.world import galar_teacup as _tcup
             if _tcup.course(self) is not None:
                 return None
-        from src.world import rides
-        if rides.on_partner(self):   # (it carries you: Kanto, 12-12)
+        from src.world import rides, paldea_synchro
+        if rides.on_partner(self) or paldea_synchro.on(self):   # (it carries you: Kanto, 12-12; synced, it's you: Paldea G11, 12-15)
             return None
         return rowdy.in_party(self.game.story_manager) or self.lead()
 
@@ -2805,6 +2856,9 @@ class WalkTownState(TownWalkUps, CityState):
         """The map in its frame: ground, people, buildings, tags, the guide (draw() adds the frame and the HUD)."""
         screen.fill((10, 14, 24), view)
         screen.set_clip(view)  # (the map stays in its frame)
+        if __import__("src.world.oras_stage", fromlist=["draw"]).draw(self, screen, view, fonts) is not None:   # (12-14, Hoenn:
+            screen.set_clip(None)   #  a story scene played on Omega Ruby's own 3D place - src/world/oras_stage.py)
+            return
         if self._live():   # (Black 2's own models from a moving camera: Castelia, 11-20)
             self._draw_world_live(screen, view, fonts)
             screen.set_clip(None)
@@ -3056,6 +3110,15 @@ class WalkTownState(TownWalkUps, CityState):
             _f = _prd.feet(self, _a) if _a else (None, None)
             if _a and abs(_f[0] - fx) < 1e-6 and abs(_f[1] - fy) < 1e-6:
                 return _prd.height(self, _a)
+        _gl = getattr(self, "_glide", None)
+        if _gl:   # (you, gliding in a scene: src/world/scene_glide.py)
+            from src.world import scene_glide as _sg
+            if _sg.is_you(_gl, fx, fy):
+                self._glide = None
+                try:
+                    return _sg.height(_gl)
+                finally:
+                    self._glide = _gl
         _r = getattr(self, "_dride", None)
         if _r and _r.get("n", 0) > 0:   # (you, on a dragon head mid-ride: its height, Drayden's Gym)
             from src.world import drayden_gym as _dg
@@ -3189,6 +3252,9 @@ class WalkTownState(TownWalkUps, CityState):
         if getattr(self, "_dride", None):   # (on a dragon head, gliding to the far pad: Drayden's Gym)
             from src.world import drayden_gym as _dg
             return _dg.feet(self._dride)
+        if getattr(self, "_glide", None):   # (a scene's glide: src/world/scene_glide.py)
+            from src.world import scene_glide as _sg
+            return _sg.feet(self._glide)
         if getattr(self, "_air", None):   # (in the air over a steep face, on Paldea's ride: 12-12)
             from src.world import paldea_rides as _prd
             _a = _prd.air(self)
@@ -3296,7 +3362,7 @@ class WalkTownState(TownWalkUps, CityState):
             self.facing = _face
         mfx, mfy = self._live_feet()
         pose = self._ride_pose() if getattr(self, "_ride", None) else None
-        lead = None if pose else self.follower()
+        lead = None if pose or getattr(self, "_glide", None) else self.follower()   # (gliding: your Pokemon rides in its Ball)
         if pose:
             if pose[3] or me is None:
                 me = None
@@ -3304,6 +3370,7 @@ class WalkTownState(TownWalkUps, CityState):
                 me = dn.same_kind(pygame.transform.smoothscale(me, (max(1, int(me.get_width() * pose[2])), max(1, int(me.get_height() * pose[2])))), me)
                 mfx, mfy = mfx + pose[0], mfy + pose[1]
         put(me, mfx, mfy)
+        __import__("src.world.paldea_picnic", fromlist=["sprites"]).sprites(self, put)   # (your team out round a picnic, G8)
         __import__("src.world.scenery", fromlist=["live_sprites"]).live_sprites(self, sprites, h, sc, cam)   # (leaves flying up from the grass, 12-14)
         for (_bx, _by), _soil_img, _plant in self._town_soil_imgs():   # (a town's Berry plants on Platinum's own soil)
             if _plant is not None:   # (its height: the open ground beside it - a patch is in the way, so it has no road height of its own)
@@ -3381,11 +3448,15 @@ class WalkTownState(TownWalkUps, CityState):
             elif not _look.startswith("ribbon:"):
                 flat_bars.append((_t, _look))
         sc.props = [(_p, _at, False) for _n, _p, _at in bar_props]
+        sc.props.extend(__import__("src.world.paldea_picnic", fromlist=["props"]).props(self, sc, h))   # (a picnic's table, chairs, basket: G8)
         from src.world import drayden_gym as _dg   # (Drayden's Gym: the black dragon heads under the lift pads)
         sc.props.extend(_dg.props(self, sc, h))
         if getattr(self, "teacup", None):   # (Stow-on-Side Gym's teacups, Shield's own model: src/world/galar_teacup.py)
             from src.world import galar_teacup as _tcup
             sc.props.extend(_tcup.props(self, sc, h))
+        if self.area_key in ("SHALOUR_CITY", "COUMARINE_CITY", "SNOWBELLE_CITY") and getattr(self, "room", None) == "gym":   # (Kalos's
+            from src.world import kalos_gym_parts as _kgp   #  Gym puzzles' moving parts, X's own models: rails rise, platforms turn - 12-14)
+            sc.props.extend(_kgp.props(self, sc, h))
         if self.area_key == "TURFFIELD" and getattr(self, "room", None) == "gym":   # (Turffield Gym's straw-bale walls, Shield's own models: src/world/galar_wooloo.py, 12-10)
             from src.world import galar_wooloo as _gw
             sc.props.extend(_gw.props(self, sc, h))

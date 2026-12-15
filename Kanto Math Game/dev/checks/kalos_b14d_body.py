@@ -76,6 +76,16 @@ def meet(area, room, text):
     return st
 
 
+def zone(area, text):
+    """Someone in a Wild Zone (a route map, gap G10): there, their event run."""
+    from src.states.overworld.common import _run_story_event
+    st = walked(area, near(area, None, text))
+    said.clear()
+    _run_story_event(st, person(area, None, text)["event"], lambda c: True, lambda lines: said.extend(lines))
+    settle(60)
+    return st
+
+
 def enter(area, room, at=None):
     m = _tm[area]["rooms"][room] if room else _tm[area]
     at = at or next((x, y) for y, r in enumerate(m["art"]) for x, c in enumerate(r) if c == ".")
@@ -92,7 +102,7 @@ arcs = [a["title"] for a in qb]
 check("The One That Gives, the One That Takes" in arcs and arcs.index("The One That Gives, the One That Takes") > arcs.index("Operation Protect Lumiose"),
       "its own Quest Book arc, after 14c's")
 check(not any("!" in c["title"] + c["say"] for a in qb for c in a["chapters"] if c["mission"] in za), "no '!' in any title or line")
-for area, room, name, pid, lv, flag in (("LUMIOSE_NORTH_EAST", None, "Xerneas", 716, 75, "za_xerneas"),
+for area, room, name, pid, lv, flag in (("WILD_ZONE_11", None, "Xerneas", 716, 75, "za_xerneas"),
                                         ("LUMIOSE_PLAZAS", None, "Yveltal", 717, 75, "za_yveltal"),
                                         ("LUMIOSE_CENTRICO", "roof", "Zygarde", 718, 84, "za_zygarde")):
     c = person(area, room, name) or {}
@@ -107,16 +117,16 @@ check(flags.get("za_mm40a"), f"L at Hotel Z: the one that gives, the one that ta
 meet("LUMIOSE_CITY", "lab_3f", "Mable")
 settle(200)
 check(flags.get("za_mm40_mable"), "Mable: three Alphas acting oddly")
-for area, nm, pid in (("LUMIOSE_CITY", "Steelix", 208), ("LUMIOSE_NORTH", "Gallade", 475), ("LUMIOSE_SOUTH_WEST", "Pangoro", 675)):
-    meet(area, None, "Alpha " + nm)
+for area, nm, pid in (("WILD_ZONE_3", "Steelix", 208), ("WILD_ZONE_5", "Gallade", 475), ("WILD_ZONE_9", "Pangoro", 675)):
+    zone(area, "Alpha " + nm)   # (in their Wild Zones since gap G10)
     t = fight()
     check(flags.get("za_alpha_" + nm.lower()) and (pid, ZL(70)) in t, f"Alpha {nm} calmed ({t})")
 meet("LUMIOSE_CITY", "lab_3f", "Mable ")
 settle(200)
 check(flags.get("za_mm40_report"), "Mable: Xerneas's place")
-meet("LUMIOSE_NORTH_EAST", None, "Xerneas")
+zone("WILD_ZONE_11", "Xerneas")
 t = fight()
-enter("LUMIOSE_NORTH_EAST", None, near("LUMIOSE_NORTH_EAST", None, "Xerneas"))
+walked("WILD_ZONE_11", near("WILD_ZONE_11", None, "Xerneas")); settle(900)
 check(flags.get("za_xerneas") and flags.get("za_mm40") and (716, ZL(75)) in t, f"Xerneas, Lv. {ZL(75)}; Mable's thanks ({t})")
 shot("01_xerneas")
 

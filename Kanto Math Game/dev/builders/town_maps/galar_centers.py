@@ -86,5 +86,12 @@ for (_key, _tail), _line in CENTER_FOLK.items():
     _m, _rn = _CENTER_ROOM[_key]
     _x, _y, _lk = _file_spot(_key, _tail)
     _add(_m["rooms"][_rn], _x, _y, _say("Townsperson", _line, _look=STAND_INS[_lk], no_tag=True))
+# The Rotomi at every Center's ATM spot (the file's ATM): Poke Jobs, offline (G10 12-15, src/world/galar_jobs.py) - a
+# Rotom as its stand-in look.
+for _key, (_m, _rn) in dict(_CENTER_ROOM, WEDGEHURST_CENTER=(WH, "center"), STOW_CENTER=(ST, "center"),
+                            CIRCHESTER_CENTER=(CI, "center")).items():
+    _x, _y, _lk = _file_spot(_key, "ATM")
+    _add(_m["rooms"][_rn], _x, _y, {"text": "Rotomi", "action": "EVENT", "_look": "mon:479",
+                                    "event": {"world": "galar_jobs"}})
 _x, _y, _lk = _file_spot("HAMMERLOCKE_CENTER_2", "LEAGUESTAFF_F")   # (Shield's BP exchange: the League Staff at the end)
 _add(HL["rooms"]["center_2"], _x, _y, {"text": "BP exchange", "action": "BP_SHOP", "shop": "swsh_hammerlocke", "_look": STAFF})

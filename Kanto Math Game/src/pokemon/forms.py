@@ -98,10 +98,11 @@ def opponent_form(assets, pokemon, form_used):
     """Foes change form on entering battle, only when flagged (a trainer's Mega Pokemon or a Primal boss)."""
     if form_used or is_changed(pokemon) or not _can_change(assets, pokemon):
         return None
+    want = getattr(pokemon, "mega_form", None)   # (a set one of several: Z-A's Mega Lucario Z, Rogue Mega Absol Z - trainer "mega_form")
     for f in forms_for(assets, _species(pokemon)):
         if f["form"] == "primal" and getattr(pokemon, "primal_ready", False):
             return f
-        if f["form"] != "primal" and getattr(pokemon, "mega_ready", False):
+        if f["form"] != "primal" and getattr(pokemon, "mega_ready", False) and (not want or f["form"] == want):
             return f
     return None
 
@@ -325,9 +326,12 @@ def mark_trainer_team(team, trainer_info):
     mega = (trainer_info or {}).get("mega")
     megas = {int(m) for m in (mega if isinstance(mega, list) else [mega] if mega else [])}
     every = (trainer_info or {}).get("mega_all")   # (every flagged one, not just the first: Z-A's Rogue Mega pairs)
+    which = (trainer_info or {}).get("mega_form") or {}   # ({species: form}: which of its Megas, "mega_z" - Z-A's, 12-14)
     for p in team:
         if p and p.id in megas:
             p.mega_ready = True
+            if which.get(str(p.id)):
+                p.mega_form = which[str(p.id)]
             if not every:
                 break
             p.mega_any = True

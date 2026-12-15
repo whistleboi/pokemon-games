@@ -23,6 +23,7 @@ SHIELD = 0.30             # the shield's own strength, of the boss's HP
 BOOST = 1.5
 HEALS = ((20, 30), (30, 25), (40, 20), (50, 15), (75, 7), (100, 3))   # (% of HP, chance: Scarlet's "Heal up!")
 VISIT_LP = {1: 500, 2: 700, 3: 1000, 4: 1200, 5: 1600, 6: 1800}       # (Scarlet's, the first time you touch a crystal)
+HERB_DRAWS, HERB_CHANCE = {5: 1, 6: 2, 7: 2}, 0.15                   # (G9: Herba Mystica from 5-7 stars - ours)
 DRAWS = {1: 4, 2: 5, 3: 6, 4: 7, 5: 8, 6: 9}                          # (how many items are drawn: ours)
 CATCH_LEVEL = 75          # (a 6-star boss is caught at 75, as in Scarlet)
 FLAG = "pd_raids"         # {"day": iso, "done": [crystal], "seen": [crystal]}
@@ -78,6 +79,13 @@ def dress(pokemon, star, area, rng=random, game=None):
     """The boss takes its row of the table: its moves, and the rules the battle reads (pokemon.tera_row)."""
     def base(i):
         return {7007: 745, 7044: 745}.get(int(i), int(i))
+    seven = getattr(pokemon, "_seven", None)
+    if seven:   # (the 7-star crystal's boss: its own row - src/world/paldea_seven.py, G10 12-15)
+        from src.world import paldea_seven
+        pokemon.tera_row = paldea_seven.tera_row(seven)
+        pokemon.moves = list(seven["moves"])
+        pokemon.__dict__.pop("pp", None)
+        return
     got = [r for p in (part_of(area), "", "su1", "su2") for r in rows(star, p) if base(r["id"]) == base(pokemon.id)]
     if not got:   # (not in the table: Area Zero's event crystals - the other version's Paradox Pokemon: a 5-star's numbers, its own moves)
         from src.pokemon import moves
@@ -91,9 +99,10 @@ def dress(pokemon, star, area, rng=random, game=None):
 
 
 def visit(story, item):
-    """Touching a crystal for the first time today: its League Points (0 after)."""
+    """Touching a crystal for the first time today: its League Points (0 after). Any crystal charges the Tera Orb (G3 12-14)."""
     if not item or not item.get("crystal"):
         return 0
+    story.story_flags.pop("pd_tera_orb_empty", None)
     kept = _kept(story)
     if item["crystal"] in kept["seen"]:
         return 0
@@ -110,7 +119,8 @@ def state(battle):
         return None
     st = battle.__dict__.get("_tera_raid")
     if st is None:
-        st = battle._tera_raid = {"time": TIME, "cheers": CHEERS, "atk": 0, "def": 0, "shield": None, "top": 1, "acts": list(row["acts"]),
+        total = TIME + (6 if row.get("seven") else 0)   # (a 7-star raid's few more turns: ours, G10)
+        st = battle._tera_raid = {"time": total, "total": total, "cheers": CHEERS, "atk": 0, "def": 0, "shield": None, "top": 1, "acts": list(row["acts"]),
                                   "row": row, "over": False}
     return st
 
@@ -190,7 +200,7 @@ def turn_end(battle):
         battle.turn_actions.clear()
         battle.show_message(["Time's up!", f"{name} blew everyone out of the crystal..."], callback=battle.on_flee_complete)
         return
-    hp, left = _share(battle), 100.0 * st["time"] / TIME
+    hp, left = _share(battle), 100.0 * st["time"] / st.get("total", TIME)
     row = st["row"]
     if st["shield"] is None and row["shield_hp"] and (hp <= row["shield_hp"] or left <= (row["shield_time"] or 0)):
         st["shield"] = st["top"] = max(1, int(battle.opp_max_hp * SHIELD))
@@ -210,6 +220,10 @@ def turn_end(battle):
                 its[k] = max(0, v)
             foe.cure_status()
             lines.append(f"{name} shook off everything holding it back!")
+        elif act[1] == 4:   # (7-star bosses: your Tera Orb's charge stolen - G10 12-15)
+            from src.pokemon import zpower
+            battle.game.story_manager.story_flags[zpower.ORB_EMPTY] = True
+            lines.append(f"{name} stole the Tera Orb's charge!")
         elif act[1] == 3:
             battle._foe_next_move = act[3]
             battle.turn_actions.insert(0, battle.opponent_attack)
@@ -316,6 +330,9 @@ def draw(battle, screen):
 
 
 # ------------------------------------------------------------------------------------------- after it
+GLIMMER = {3: 2, 4: 5, 5: 10, 6: 12}   # (the Glimmering Charm's extra Tera Shards by stars - Bulbapedia; G2 12-14)
+
+
 def rewards(game, boss, rng=random):
     """What a beaten boss leaves: [(kind, name, how many)] - "item", "material" or "lp"."""
     from src.world import paldea_lp
@@ -323,8 +340,18 @@ def rewards(game, boss, rng=random):
     star, kind_of = row["star"], str(getattr(boss, "tera_type", None) or "NORMAL").upper()
     got, lot = [(k, n) for k, n, who in (data.get("fixed") or {}).get(row["fixed"], ()) if who in (0, 1)], \
         (data.get("lottery") or {}).get(row["lottery"], ())
+    if row.get("seven"):   # (the 7-star boss's own fixed rewards: src/world/paldea_seven.py)
+        from src.world import paldea_seven
+        got = paldea_seven.drops(game.story_manager, paldea_seven.by_key(row["seven"]), kind_of)
+    from src.world import meals as _meals   # (a sandwich's Raid Power for the boss's type: 1-3 more items - G9 12-15)
+    _more = _meals.level_of(game, "raid", boss)
     if lot:
-        got += [(k, n) for k, n, _w in rng.choices(lot, weights=[w for _k, _n, w in lot], k=DRAWS.get(star, 4))]
+        got += [(k, n) for k, n, _w in rng.choices(lot, weights=[w for _k, _n, w in lot], k=DRAWS.get(star, 4) + _more)]
+    if star >= 5 or row.get("seven"):   # (Herba Mystica: 5-, 6- and 7-star raids, Bulbapedia; the rate is ours - G9)
+        from src.world.paldea_sandwich import HERBS
+        for _ in range(HERB_DRAWS.get(7 if row.get("seven") else star, 1)):
+            if rng.random() < HERB_CHANCE:
+                got.append((rng.choice(HERBS), 1))
     out = {}
     for k, n in got:
         if k == "material":
@@ -339,6 +366,9 @@ def rewards(game, boss, rng=random):
             if ("item", k) in out or k in tms.owned(game.story_manager):
                 continue
         out[("item", k)] = out.get(("item", k), 0) + n
+    if game.story_manager.inventory.get("GLIMMERING_CHARM", 0) > 0 and star in GLIMMER:
+        k = f"{kind_of}_TERA_SHARD"
+        out[("item", k)] = out.get(("item", k), 0) + GLIMMER[star]
     return [(a, b, n) for (a, b), n in out.items()]
 
 
@@ -348,6 +378,11 @@ def pay(battle, then):
     if not st or st.get("paid") or st["over"] or not (battle.opponent_hp <= 0 or getattr(battle, "catch_phase", None) == "CAUGHT"):
         return False
     st["paid"] = True
+    from src.world import feats as _feats
+    _feats.note(battle.game.story_manager, "tera_raids")   # (Tera Raids won: the bonus Blueberry Quest's count, G5 12-14)
+    from src.coop import raid as _craid
+    if _craid.humans(battle):   # (won with friends: a group quest - Snacksworth's group-only treats, G11 12-15)
+        _feats.note(battle.game.story_manager, "group_quests")
     from src.pokemon import forms
     from src.world import paldea_lp
     game, story = battle.game, battle.game.story_manager

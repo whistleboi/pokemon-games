@@ -135,7 +135,7 @@ if nk is not None:
 check(flags.get("pd_ace_won") and not flags.get("pd_ace_run"), f"the first tournament won ({flags.get('pd_ace_wins')} wins) {said[-2:]}")
 _hall = _tm[AC]["rooms"]["entrance"]
 _desk = [c for o in _hall["people"] for c in (o if isinstance(o, list) else [o])
-         if isinstance(c, dict) and (c.get("event") or {}).get("desk") and (c.get("event") or {}).get("world") == "paldea_ace"]
+         if isinstance(c, dict) and (c.get("event") or {}).get("desk") and (c.get("event") or {}).get("world") in ("paldea_ace", "paldea_classes")]   # (G6 12-15: the classes' desk, the tournament on it)
 check(_desk, "the Entrance Hall's front desk enters you again")
 _runs = [_ace.draw(g) for _ in range(40)]
 check(all(len(r) == 4 and len(set(r)) == 4 and set(r[:3]) <= set(PG["early"]) and r[3] in PG["final"] for r in _runs)

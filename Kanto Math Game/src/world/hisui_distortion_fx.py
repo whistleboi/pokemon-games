@@ -165,9 +165,22 @@ def _vignette(ds, size, t):
 
 
 def draw(ds, screen, at):
+    try:   # (the walked map's per-frame Hisui hook: outbreaks on the map, the distortions' clock - src/world/hisui_field.py)
+        from src.world import hisui_field
+        hisui_field.tick(ds)
+    except Exception:
+        pass
     try:
         _draw(ds, screen, at)
     except Exception:   # (a look only: never stops the game)
+        pass
+    try:
+        if str(ds.game.story_manager.get_current_region() or "").upper() == "HISUI":
+            from src.world import hisui_temper
+            hisui_temper.draw(ds, screen, at)   # (your HP while it's down: G10b)
+            from src.world import hisui_field_acts
+            hisui_field_acts.draw(ds, screen, at)   # (the sleeping ones' "z z": G11b)
+    except Exception:
         pass
 
 

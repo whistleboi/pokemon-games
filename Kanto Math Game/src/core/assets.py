@@ -284,6 +284,8 @@ class AssetManager:
             base = "hm-disc"
         elif base.startswith("battle_cd_"):  # (XD's Battle CDs: one disc picture for all 50)
             base = "battle-cd"
+        elif base.startswith("dynamax_crystal_"):  # (Galar's twelve Dynamax Crystals: Shield's one picture, G12)
+            base = "dynamax-crystal"
         elif len(base) >= 4 and base.startswith("tm") and base[2:].isdigit():  # (TM001 on: one list in every region)  # a TM: its move type's disc
             from src.pokemon import tms
             from src.ui import theme

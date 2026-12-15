@@ -63,6 +63,8 @@ area_changes           systems  world
 battle_bg              systems  battle,look
 kitakami_games         systems  battle,world,quick   # (12-09: Ogerpon's one fight in four masks - battle.phases; Ogre Oustin' played, its fields and prizes)
 night_tint             systems  world,live3d,quick   # (12-10: a story night over outdoor maps - src/world/night_tint.py; Paldea's Mochi night in Kitakami)
+battle_on_faint        systems  battle,quick         # (12-14, Systems 2: a foe's on_faint(battle) keeps it standing - Hisui's Noble stun builds on it)
+form_abilities         systems  battle,quick         # (12-15, Systems 2: regional forms kept as base id + form use their own abilities, also after a reload)
 cam_drag               systems  world,live3d,quick   # (12-10: middle mouse turns / tips the live 3D camera where it turns - third_cam.mouse; Hisui, Paldea, Galar)
 ds3d                   systems  world,live3d
 ds3d_b                 systems  world,live3d    # (12-14: ds3d's second half - every Unova place live in 3D, Unova's seasons)
@@ -307,12 +309,22 @@ kalos_battle_bg        kalos    ui
 kalos_played           kalos    story,battle
 kalos_canon            kalos    canon,report
 kalos_portraits        kalos    look
+kalos_hero_looks       kalos    look
 canon_species_kalos    kalos    dex
 kalos_g1               kalos    story   # (12-14 canon gaps Tip A: the Poke Radar, the charms)
 kalos_g2               kalos    story   # (12-14 canon gaps Tip A: Reflection Cave's pocket, the E4 entrances, the Holo Caster)
 kalos_g3               kalos    story   # (12-14 canon gaps Tip A: the roaming Kanto bird, Z-A's leftovers, Zygarde's forms, MM36 loss-ok)
 kalos_g4               kalos    story   # (12-14 canon gaps Tip B: the Battle Chateau as X - points, titles, X's nobles, writs, prizes)
 kalos_g5               kalos    story   # (12-14 canon gaps Tip B: X's O-Powers - the gauge, the menu, levels, Mr. Bonding)
+kalos_g6               kalos    story   # (12-14 canon gaps Tip C: X's items walked as X - ledges, rails, pillars, rocks, falls, Route 22's boulders)
+kalos_g7               kalos    story   # (12-14 canon gaps Tip C: Gym moving parts in live 3D - Shalour's rails rise, Snowbelle's turntables turn)
+kalos_g7b              kalos    story   # (12-14 canon gap G7b: the four rides in 3D on X's models - vines, grind rails, bike drops, icy slide)
+kalos_g8               kalos    story   # (12-15 canon gap G8: boutiques by town, Coiffure Clips, the outfit you wear is your walking sheet)
+kalos_g9               kalos    story   # (12-14 canon gaps Tip D: Z-A's gift-Pokemon side missions + the named Trainers)
+kalos_g13              kalos    story   # (12-14 canon gap G13: Hyper Training - X's Maison lobby, Z-A's Justice Dojo)
+kalos_g10              kalos    story   # (12-14 canon gap G10: Z-A's Wild Zones - five gates, a zone a day, Alphas, zone TMs)
+kalos_g11              kalos    story   # (12-14 canon gap G11: Z-A Royale nights - Battle Zone, points, Bonus Cards, tickets, Lumiose's clock)
+kalos_g12              kalos    story   # (12-15 canon gap G12: Z-A's Mega Dimension - Ansha, the survey, Rogue Mega arenas, the legends' donuts)
 
 
 
@@ -411,8 +423,11 @@ alola_g2               alola    story
 alola_g3               alola    world
 alola_g4               alola    story
 alola_g6               alola    world
+alola_g8               alola    world
 alola_g9               alola    story
 alola_g10              alola    world
+alola_g11              alola    world
+alola_h                alola    story
 alola_b17              alola    story
 alola_b18              alola    story
 gone alola_open folded into alola_b10/b14/b15/b16/b19_world/pilot (12-06, Checks' review)
@@ -442,6 +457,7 @@ hisui_b6               hisui    story,maps
 hisui_b7               hisui    story,maps
 hisui_b8               hisui    story,maps
 hisui_b9               hisui    story,maps
+hisui_gaps             hisui    story,items,sound   # (12-14: the canon-gap batches - Tip A: satchels, Grit, Zisu, Vessa, field music)
 hisui_playthrough      hisui    story,playthrough   # (12-02: a new Hisui game, Prelude Beach to the credits by the marker; default leg to hisui_m8, PT_FULL=1 the whole story)
 
 # galar (12-06: step 0 - the Pokemon Shield file readers and live 3D, lean: the pilot area a_0101 only)
@@ -451,6 +467,7 @@ galar_live3d_quick     galar    live3d   # (12-09: one map per camera kind - Rou
 galar_story            galar    story,start   # (12-06: Galar walked from a new game, part 1: pilot to batch 3 (Postwick to Milo); writes the save part 2 (galar_story_2) starts from; keep it under ~90 s)
 galar_story_2          galar    story,after=galar_story   # (12-06: part 2, batches 4-6 (Route 5 to Ballonlea), from part 1's save; writes the save part 3 starts from; under ~90 s)
 galar_story_2b         galar    story,after=galar_story_2   # (12-09: part 2b, the Gym missions' puzzles walked - Hulbury's pipes, Motostoke's scoring, Stow's cup ride; from part 2's save, writing no save; split from part 2 for time)
+galar_uniforms         galar    look
 galar_story_3          galar    story,after=galar_story_2   # (12-06: part 3, batch 7 on (Route 7 to Spikemuth), from part 2's save - stale or missing: it plays the parts before it first, quietly; writes part 4's save)
 galar_story_4          galar    story,after=galar_story_3   # (12-06: part 4, batch 8 on (Route 7's east to Leon), from part 3's save; writes part 5's save)
 galar_story_5          galar    story,after=galar_story_4   # (12-06: part 5, batch 9 on (the post-game: the brothers, the stadiums, the heroes, the Battle Tower; Shield then Sword), from part 4's save; new batches here, under ~90 s, then a part 6)
@@ -468,6 +485,18 @@ galar_old_saves        galar    story   # (12-07: Jordan's frozen Galar saves (d
 galar_centers          galar    look   # (12-07: every Galar Center room is Shield's own with its people: the nurse, the clerks (the big cities' second clerk with its own shelf, Bulbapedia's prices), Hammerlocke's BP exchange, townsfolk at the file's spots; ~10 s)
 galar_quests           galar    journal   # (12-07: Galar's Quest Book side pages - every step on a walked map, every flag a page waits on set by the maps, a world hook or the code - and its own Feats (Max Raids, Dynamax, Gigantamax, Dynamax Adventures, the wilds); ~10 s)
 galar_canon            galar    canon,report   # (12-07: Shield's file (kanto_handoff/galar_rom_tools swcanon.py export) against our walked maps: standing trainers' teams and levels (doubles as our pairs), hidden items tile by tile; 0 fails; 17 known differences printed as a report, waiting on Galar (Route 9 / Wyndon / Route 8 items swapped, the DLC maps' hidden items, Samuel's Gossifleur); ~23 s)
+galar_g1               galar    story   # (12-14 canon gaps Tip A, G1-G3: the quick fixes, the story's missing moments and themes, the gifts and trades; lean, a fresh Shield game)
+galar_g4               galar    story   # (12-14 canon gaps Tip B: the Battle Tower's ranks, Leon, rentals, Mints; Marnie daily; the Maximizers' credits; birds' moves, the Reins, Star Tournament teams, Peony's calls; Sword's tables)
+galar_g7               galar    story   # (12-14 canon gap G7: marks in the games' order, the Mark Charm, titles in battle and on the Summary)
+galar_g8               galar    story   # (12-15 canon gap G8: Alcremie's Sweets and spin, its 63 looks, the Battle Cafes)
+galar_g9               galar    story   # (12-15 canon gap G9: Gym uniforms, fitting rooms, TM Acrobatics, the League Card Maker)
+galar_g10              galar    story   # (12-15 canon gap G10: Poke Jobs offline - the Rotomi, the board, sending, rewards)
+galar_g11              galar    story   # (12-15 canon gap G11 batch 1: Watts - dens, Wishing Pieces, Watt Traders, the Digging Duo)
+galar_g11b             galar    story   # (12-15 canon gap G11 batch 2: the Rotom Bike's turbo, upgrades, paint jobs)
+galar_g12              galar    story   # (12-15 canon gap G12 batch 1: Dynamax Level + Candy, trainers at 10, Honey's Max Soup)
+galar_g13              galar    story   # (12-15 canon gap G13: the Cram-o-matic, Armorite Ore + its uses; Restricted Sparring, the daily rematches, donations, Regina)
+galar_g14              galar    story   # (12-15 canon gap G14: Kabu's mission 2-on-1 with the Gym Trainers, src/states/battle_rival_wild.py)
+galar_g15              galar    story   # (12-15 canon gap G15: curry - ingredients, Berries, the 151 kinds, ratings, the Curry Dex; src/world/galar_curry.py, src/states/galar_camp.py)
 
 # paldea (12-06: step 0 - the Pokemon Scarlet file readers, lean: the pilot Cabo Poco to Los Platos; paldea_live3d after Jordan's OK on the cuts)
 paldea_tools           paldea   canon,report

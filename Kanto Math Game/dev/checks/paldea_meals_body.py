@@ -135,8 +135,8 @@ else:
 
     dl, ch, sc = _clerk("PALDEA_LEVINCIA", "Delibird Presents"), _clerk("PALDEA_LEVINCIA", "Chansey Supply"), _clerk("PALDEA_LEVINCIA", "Sure Cans")
     check(dl and ch and (dl.get("event") or {}).get("stock") and (ch.get("event") or {}).get("stock"), "Levincia's Delibird Presents and Chansey Supply have shelves")
-    check(sc and not (sc.get("event") or {}).get("stock") and "sandwich" in " ".join((sc.get("event") or {}).get("lines") or []).lower(),
-          "Sure Cans: picnic ingredients, talk only")
+    check(sc and any(str(x).startswith("BANANA$") for x in (sc.get("event") or {}).get("stock") or []),   # (G9 12-15: its shelf)
+          "Sure Cans: picnic ingredients on its shelf")
     story.current_area_key = "PALDEA_LEVINCIA"
     _had = list(story.badges.get("PALDEA", []))
     story.badges["PALDEA"] = []

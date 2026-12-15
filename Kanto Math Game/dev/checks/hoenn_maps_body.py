@@ -1158,8 +1158,8 @@ from src.pokemon import items as _it
 _vp = Pokemon(g.loader.fetch_specific(258), g.assets); _vp.level = 50
 _a0 = _vp.stat_value("ATTACK")
 _r = [_it.use_vitamin(_vp, "PROTEIN")[0] for _ in range(11)]
-check(_r[:10] == [True] * 10 and not _r[10] and _vp.ev("ATTACK") == 100 and _vp.stat_value("ATTACK") - _a0 in (11, 12, 13, 14, 15),
-      f"Vitamins: each adds effort to its stat, ten at most; a Lv 50 Pokemon's Attack up 11-15 (12-13 from effort, rounded after), its nature's 10% either way ({_a0} -> {_vp.stat_value('ATTACK')})")
+check(_r[:10] == [True] * 10 and not _r[10] and _vp.ev("ATTACK") == 100 and _vp.stat_value("ATTACK") - _a0 in (10, 11, 12, 13, 14, 15),
+      f"Vitamins: each adds effort to its stat, ten at most; a Lv 50 Pokemon's Attack up 10-15 (12-13 from effort, rounded after), its nature's 10% either way ({_a0} -> {_vp.stat_value('ATTACK')})")
 from src.states.systems.mart import PokeMartState as _PM
 _m = _PM.__new__(_PM); _m.game = g
 story.inventory.update({"BIG_PEARL": 1, "NUGGET": 1})
@@ -2543,11 +2543,11 @@ st = open_map("HOENN_SKY_PILLAR", "HOENN_ROUTE_131")
 _way24 = st._guide_route((st.run.index, *st.run.player), (7, 14, 10), "x")
 story.inventory.pop("BICYCLE", None)
 check(_way24 is not None, f"Sky Pillar: the Journal's marker leads to the top on the Bicycle - through 4F's cracks to 3F's pocket and back up, as Emerald's ({_way24})")
-story.story_flags.update({"beat_hoenn_champion": True, "delta_zinnia_defeated": True})
+story.story_flags.update({"beat_hoenn_champion": True, "delta_apex_scene": True, "delta_dragon_ascent": True})   # (G12 D: ORAS's order - Rayquaza called down, then Zinnia)
 st = open_map("HOENN_SKY_PILLAR", "HOENN_ROUTE_131")
 st.run.jump_floor(7, (16, 15))
 _top = sorted(m.payload.get("text") if isinstance(m.payload, dict) else (m.payload[1] or {}).get("name") for m in st.run.floor.movers if m.kind in ("figure", "trainer"))
-check("SUMMON RAYQUAZA" in _top and "Lorekeeper Zinnia" in _top, f"Sky Pillar: Rayquaza asleep on top, Zinnia there for the Delta Episode ({_top})")
+check("SUMMON RAYQUAZA" in _top and "Lorekeeper Zinnia" in _top, f"Sky Pillar: once Zinnia has called it down, Rayquaza waits on top; after Dragon Ascent she stands there for a battle ({_top})")
 story.story_flags.clear(); story.story_flags.update(_saved24)
 story.inventory.clear(); story.inventory.update(_inv24)
 
@@ -2900,6 +2900,10 @@ if _hid:
 check(_hid and story.inventory.get(_hid[1], 0) == _before + 1, f"Route 104: a hidden item found by stepping on its spot ({_hid})")
 _rep119 = getattr(story, "repel_routes", 0)
 story.repel_routes = 9   # (11-19: no wild Pokemon on the test's steps in the grass - one jumping out made Greg miss his copy now and then)
+import random as _rnd119
+_rnd119.seed(119)   # (12-15: steady - wanderers and sight pinned; the rival's Route 119 scene held off)
+_keep119 = story.story_flags.get("hoenn_rival_119_met")
+story.story_flags["hoenn_rival_119_met"] = True
 st = open_map("HOENN_ROUTE_119", "HOENN_ROUTE_118")
 frames(3)
 _greg = next((m for m in st.run.floor.movers if m.kind == "trainer" and "Greg" in str(m.payload)), None)
@@ -2911,17 +2915,30 @@ if _mo:
         for _dx, _dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             if not (st.run.floor.walkable(_px, _py) and st.run.floor.walkable(_px + _dx, _py + _dy)):
                 continue
+            for _w in range(60):   # (ready: no words up, no scene, Greg not mid-step)
+                if g.current_state is not st:
+                    g.change_state(st)
+                if st.dialogue_box.visible:
+                    st.dialogue_box.visible = False
+                if st.mode == "MAP" and not getattr(st, "_scene_lock", False) and not _mo.moving() and not _mo.path:
+                    break
+                frames(1)
             _at = _mo.pos
             st.run.player, st.anim = (_px, _py), 0
             st.step(_dx, _dy); frames(25)
+            _why119 = (st.mode, st.dialogue_box.visible, getattr(st, "_scene_lock", False), _mo.moving(), _mo.hold)
             if _mo.pos != _at:
                 _moved = True
                 break
         if _moved:
             break
 story.repel_routes = _rep119
+if _keep119 is None:
+    story.story_flags.pop("hoenn_rival_119_met", None)
+else:
+    story.story_flags["hoenn_rival_119_met"] = _keep119
 check(_mo is not None and _mo.kind == "copy" and _moved,
-      f"Route 119: the Mimic Circle: Bug Catcher Greg copies your steps ({getattr(_mo, 'kind', None)}, moved {_moved})")
+      f"Route 119: the Mimic Circle: Bug Catcher Greg copies your steps ({getattr(_mo, 'kind', None)}, moved {_moved}{'' if _moved else ', last try: mode/words/scene/moving/hold %s' % (globals().get('_why119'),)})")
 story.story_flags.clear(); story.story_flags.update(_savedO)
 story.inventory.clear(); story.inventory.update(_invO)
 

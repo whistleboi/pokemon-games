@@ -97,12 +97,17 @@ SPECIAL_RIBBONS = {"GORGEOUS": "Gorgeous Ribbon", "ROYAL": "Royal Ribbon", "GORG
                    "BEST_FRIENDS": "Best Friends Ribbon", "ALOLA_CHAMPION": "Alola Champion Ribbon",
                    "BATTLE_TREE_GREAT": "Battle Tree Great Ribbon", "BATTLE_TREE_MASTER": "Battle Tree Master Ribbon", "BATTLE_ROYAL_MASTER": "Battle Royal Master Ribbon",   # (a Master Rank Battle Royal won: Alola gap G2)
                    # (Kalos 12-11, X's Battle Maison: a Chatelaine beaten - Normal, then Super: frontier.after_battle)
-                   "PALDEA_CHAMPION": "Paldea Champion Ribbon",   # (12-12: Scarlet / Violet - the League's register, the Ace Tournament)
-                   "SKILLFUL_BATTLER": "Skillful Battler Ribbon", "EXPERT_BATTLER": "Expert Battler Ribbon"}   # (given, Platinum's Julia and Dr. Footstep: Sinnoh 11-25; the line below:
-                                                                                    #  not won: Platinum's Ribbon Syndicate, Sinnoh 11-24)
+                   "PALDEA_CHAMPION": "Paldea Champion Ribbon",
+                   "MIGHTIEST_MARK": "Mightiest Mark",   # (Paldea G10 12-15: a caught 7-star raid boss, src/world/paldea_seven.py)   # (12-12: Scarlet / Violet - the League's register, the Ace Tournament)
+                   "SKILLFUL_BATTLER": "Skillful Battler Ribbon", "EXPERT_BATTLER": "Expert Battler Ribbon",   # (given, Platinum's Julia and Dr. Footstep: Sinnoh 11-25)
+                   "TOWER_MASTER": "Tower Master Ribbon"}   # (Galar G4 12-14: Leon beaten at the Battle Tower's MAX rank, src/world/galar_tower.py)
+                   # (the ribbons above the Paldea one: given; not won: Platinum's Ribbon Syndicate, Sinnoh 11-24)
 
 
 def ribbon_label(ribbon):
+    if str(ribbon).startswith("MARK_"):   # (Galar's marks, kept with the ribbons: src/world/galar_marks.py, G7 12-14)
+        from src.world.galar_marks import mark_label
+        return mark_label(ribbon) or str(ribbon)
     if str(ribbon) in SPECIAL_RIBBONS:
         return SPECIAL_RIBBONS[str(ribbon)]
     if str(ribbon).startswith("SC_"):   # (Sinnoh's Super Contest ribbons, G8: src/world/super_contest.py)

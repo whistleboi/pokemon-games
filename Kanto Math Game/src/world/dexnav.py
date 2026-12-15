@@ -179,7 +179,7 @@ def make(game, area_key, species, n, rng=None, ds=None):
     levels.set_wild(game, p, area_key, kind=kind)
     p.level = min(100, p.level + (n % 100) // 5 + (10 if boost else 0))
     # Hidden Ability
-    if rng.random() * 100 < ha and abilities.species(game, p.id).get("hidden"):
+    if rng.random() * 100 < ha and abilities.species(game, p.id, getattr(p, "form", None)).get("hidden"):
         p.ability_slot = abilities.HIDDEN_SLOT
         info["hidden_ability"] = True
     # an egg move first

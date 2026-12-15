@@ -243,6 +243,9 @@ class RouteActions:
         from src.states.camp import CampState
         self.is_progression_paused = True
         self.hide_menu_buttons()
+        if str(self.game.story_manager.get_current_region()).upper() == "GALAR":   # (Galar G15: Sword / Shield's curry)
+            from src.states.galar_camp import GalarCampState
+            CampState = GalarCampState   # noqa: N806
         self.game.change_state(CampState(self.game, self))
 
     def action_rest_in_cabin(self):
@@ -526,6 +529,8 @@ class RouteActions:
         self.rounds_completed += 1
 
         pokemon = self._fish_bite()
+        if pokemon is not None:
+            pokemon._hooked = True   # (on a rod: Galar's Fishing Mark, src/world/galar_marks.py)
         if pokemon is None:
             self.show_dialogue(["Not even a nibble..."])
             self.show_progression_menu()

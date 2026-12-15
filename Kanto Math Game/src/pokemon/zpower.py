@@ -11,8 +11,10 @@ effects. Alola's Leaders use theirs too.
 Terastal: the Tera Orb comes when you reach Paldea, and works there only (for now, Jordan 11-03).
 Every Pokemon has a Tera Type (one of its own types, until changed): Terastallizing makes it that type
 for the rest of the battle; its moves of its
-old types keep their bonus, and a Tera Type it already had gets twice the bonus. 10 Tera Shards of a
-type change a Pokemon's Tera Type (the games use 50); Paldea's Marts sell them. Paldea's Leaders
+old types keep their bonus, and a Tera Type it already had gets twice the bonus. 50 Tera Shards of a
+type change a Pokemon's Tera Type, at the chef of Medali's Treasure Eatery (src/world/paldea_tera_chef.py); no Mart sells
+them, and the Tera Orb empties when used, recharging at a Pokemon Center or a Tera crystal (12-14, Paldea gap G3: Scarlet's
+rules - till then 10 shards from the Bag, sold in Marts, and an Orb that never emptied). Paldea's Leaders
 Terastallize their last Pokemon into their Gym's type.
 """
 import random
@@ -31,19 +33,51 @@ Z_MOVE = {"NORMAL": "Breakneck Blitz", "FIRE": "Inferno Overdrive", "WATER": "Hy
           "ROCK": "Continental Crush", "GHOST": "Never-Ending Nightmare", "DRAGON": "Devastating Drake",
           "DARK": "Black Hole Eclipse", "STEEL": "Corkscrew Crash", "FAIRY": "Twinkle Tackle"}
 Z_RING, TERA_ORB = "Z_RING", "TERA_ORB"
-SHARDS_TO_CHANGE = 10
+SHARDS_TO_CHANGE = 50
+ORB_EMPTY = "pd_tera_orb_empty"   # (story flag: the Tera Orb was used and wants charging - a Center or a Tera crystal)
+
+
+def orb_charged(story):
+    return not story.story_flags.get(ORB_EMPTY)
+
+
+WILD_TERA_CHANCE = 1 / 50   # (Paldea's wild Pokemon that come Terastallized - any type, often not their own; Scarlet's)
+
+
+def wild_tera(game, mon, rng=random):
+    """A newly met wild Pokemon in Paldea: now and then it shimmers, Terastallized as the battle starts, with a Tera Type
+    that is any of the 18 - kept if you catch it (G3 12-14, Bulbapedia's Terastal phenomenon page)."""
+    if (getattr(mon, "_set_tera", False) or getattr(mon, "raid_stage", None) or getattr(mon, "tera_crystal", None)
+            or mon.__dict__.get("_hp_mult")):   # (a set encounter - a legend, a raid, a boss: its own Tera Type stays, 12-15)
+        return mon
+    try:
+        if game.story_manager.get_current_region() != "PALDEA" or rng.random() >= WILD_TERA_CHANCE:
+            return mon
+    except Exception:
+        return mon
+    mon.tera_type = rng.choice(TYPES)
+    mon._wild_tera = True
+    return mon
+
+
+def recharge(story):
+    """A Pokemon Center or a Tera crystal fills the Tera Orb again. True if it was empty."""
+    return bool(story.story_flags.pop(ORB_EMPTY, None))
+
+
 SHARD_PRICE = 300
 # Crystals Alola's Marts sell, by the region's badges (the trials the games give them at).
 CRYSTAL_SHOP = {1: ("WATERIUM_Z", "FIRIUM_Z", "GRASSIUM_Z"), 2: ("ELECTRIUM_Z", "GHOSTIUM_Z", "FAIRIUM_Z"),
                 3: ("FLYINIUM_Z", "PSYCHIUM_Z", "BUGINIUM_Z"), 4: ("ICIUM_Z", "POISONIUM_Z", "STEELIUM_Z",
                                                                   "DRAGONIUM_Z")}
 ITEM_TEXT = {Z_RING: "A ring that lets your Pokemon use Z-Moves (the Z-MOVE button in battle, once a battle).",
-             TERA_ORB: "An orb that lets a Pokemon Terastallize into its Tera Type (the TERA button, once a battle)."}
+             TERA_ORB: "An orb that lets a Pokemon Terastallize into its Tera Type (the TERA button). It empties when used: a "
+                       "Pokemon Center or a Tera crystal charges it again."}
 for _t, _c in CRYSTAL.items():
     ITEM_TEXT[_c] = (f"A Z-Crystal: with the Z-Ring, it turns a {_t.title()}-type move into the Z-Move "
                      f"{Z_MOVE[_t]}.")
-    ITEM_TEXT[f"{_t}_TERA_SHARD"] = (f"Use {SHARDS_TO_CHANGE} on a Pokemon to change its Tera Type to "
-                                     f"{_t.title()}.")
+    ITEM_TEXT[f"{_t}_TERA_SHARD"] = (f"The chef at Medali's Treasure Eatery cooks {SHARDS_TO_CHANGE} into a meal that "
+                                     f"changes a Pokemon's Tera Type to {_t.title()}.")
 # Species Z-Crystals (Alola batch 19, Ultra Sun / Ultra Moon's): held by its own species (any form, or the one form named)
 # knowing the move, the Z-Move is that species' own: the games' fixed power, its own added effect.
 # crystal: ([(species, form or None)], the move, its Z-Move, power, category (None: the move's own), effect)
@@ -171,12 +205,10 @@ def give_key_items(story):
 
 
 def mart_stock(story):
-    """Alola's Marts: the Z-Crystals for its badges. Paldea's: Tera Shards."""
+    """Alola's Marts: the Z-Crystals for its badges. (Paldea's sold Tera Shards till G3, 12-14: Scarlet's Marts don't.)"""
     region = story.get_current_region()
     if region == "ALOLA":
         badges = len(story.badges.get("ALOLA", []))
         have = crystals(story)
         return [c for n, cs in CRYSTAL_SHOP.items() if badges >= n for c in cs if c not in have]
-    if region == "PALDEA":
-        return [f"{t}_TERA_SHARD" for t in TYPES]
     return []

@@ -30,7 +30,7 @@ cr = {k: [p for q in m.get("people") or [] for p in (q if isinstance(q, list) el
       for k, m in T.items()}
 cr = {k: v for k, v in cr.items() if any(p.get("crystal") for p in v)}
 ids = [p["crystal"] for v in cr.values() for p in v]
-check(len(cr) == 42 and len(ids) == len(set(ids)) and all("world:paldea_raids:" + p["crystal"] in p["condition"] for v in cr.values() for p in v),
+check(len(cr) == 43 and len(ids) == len(set(ids)) and all("world:paldea_raids:" + p["crystal"] in p["condition"] for v in cr.values() for p in v),
       f"{len(ids)} crystals on {len(cr)} maps, each with its own name")
 check(all(m in MV for s in "123456" for r in LP.data()["raids"][s] for m in r["moves"] + [a[3] for a in r["acts"] if a[1] == 3]), "every boss move is ours")
 
@@ -168,4 +168,64 @@ c = b._raid_catch_to_party_pokemon(b.opponent_pokemon)
 check(c.level == 75 and c.tera_type == "WATER" and c.moves == row["moves"], f"caught: Lv {c.level}, Tera {c.tera_type}, {c.moves}")
 F.pop(R.FLAG, None)
 check(R.visit(story, item) and not R.visit(story, item), "League Points the first time you touch a crystal each day")
+
+print("8) 7-star raids (G10 12-15): this week's Unrivaled boss on the black crystal by Mesagoza West's Center")
+from src.world import paldea_seven as SV, galar_marks as GM
+seven = next((p for v in cr.values() for p in v if p.get("seven")), None)
+check(seven is not None and "beat_paldea_champion" in seven["condition"] and seven["crystal"] == "SEVEN_STAR", f"the crystal: {seven and seven['condition']}")
+wk = SV.this_week(datetime.date(2026, 12, 14))
+check(SV.this_week(datetime.date(2026, 12, 20)) is wk and SV.this_week(datetime.date(2026, 12, 21)) is not wk, f"a new boss each Monday ({wk['name']})")
+check(len(SV.BOSSES) == 43 and all(m in MV for x in SV.BOSSES for m in x["moves"] + [a[3] for a in x["acts"] if a[1] == 3]), "43 bosses, every move ours")
+hs = next(x for x in SV.BOSSES if x["name"] == "Typhlosion" and x["form"] == "hisuian")
+check(st.roll_raid(seven) == (7, "%d%s" % (SV.this_week()["id"], "" if SV.this_week()["form"] == "normal" else "-" + SV.this_week()["form"])), "roll_raid: (7, this week's)")
+story.current_area_key = "PALDEA_AREA_TWO"
+raw7 = g.loader.fetch_specific(157, form="hisuian")
+from src.pokemon.data import Pokemon as _Pk
+b7 = _Pk(raw7, g.assets, size_mult=2.0); b7.level = 100
+b7.raid_stage, b7.raid_star, b7.raid_kind, b7.tera_type, b7._story_tera, b7._seven = 3, 7, "tera", hs["tera"], True, hs
+SV.dress(g, b7, hs); R.dress(b7, 7, "PALDEA_AREA_TWO")
+check(b7.tera_row["star"] == 7 and b7.moves == hs["moves"] and R.hp_mult(b7) == 10 and "GHOST" in [t.upper() for t in b7.types],
+      f"Hisuian Typhlosion: {b7.moves}, HP x{R.hp_mult(b7)}, {b7.types}, nature {b7.nature}")
+from src.pokemon import abilities as AB
+check(AB.ability(g, b7) == "FRISK", f"its ability: {AB.ability(g, b7)}")
+b7.current_hp = b7.get_max_hp()
+story.player_team = [mk(6), mk(9)]
+for p in story.player_team:
+    p.level = 100; p.current_hp = p.get_max_hp()
+bb = WildBattleState(g, b7, "PALDEA_AREA_TWO", is_boss_battle=True); bb.no_switch = "One each"; bb.raid_allies = st.raid_allies(100)
+g.change_state(bb); settle(5); bb = getattr(g.current_state, "next_state", None) or bb; g.current_state = bb; drive(bb)
+S7 = R.state(bb)
+check(S7["time"] == R.TIME + 6 and S7["total"] == R.TIME + 6, f"{S7['time']} turns")
+from src.pokemon import zpower as ZP
+F.pop(ZP.ORB_EMPTY, None); S7["acts"] = [[1, 4, 100]]; R.turn_end(bb)
+check(F.get(ZP.ORB_EMPTY), "it steals the Tera Orb's charge")
+story.inventory = {}; F.pop(SV.WON, None); F.pop(SV.FLAG, None)
+bb.opponent_hp = bb.opponent_pokemon.current_hp = 0
+check(R.pay(bb, lambda: None), "won: the rewards")
+check(story.inventory.get("FIRE_TERA_SHARD", 0) >= 30 and story.inventory.get("ABILITY_PATCH") == 1 and story.inventory.get("TM107") == 1
+      and story.inventory.get("EXP_CANDY_XL") == 4, f"its rewards, the first-time ones too: {story.inventory}")
+c7 = bb._raid_catch_to_party_pokemon(bb.opponent_pokemon)
+check(c7.level == 100 and c7.tera_type == "FIRE" and c7.nature == "MODEST" and GM.title(c7) == "the Unrivaled" and SV.caught(story, hs),
+      f"caught: Lv {c7.level}, {c7.nature}, Tera {c7.tera_type}, '{GM.named(c7)}'")
+story.inventory = {}
+check(SV.drops(story, hs, "FIRE") and "ABILITY_PATCH" not in dict(SV.drops(story, hs, "FIRE")), "the first-time rewards once")
+wk7 = SV.this_week()
+F[SV.FLAG] = [wk7["key"]]
+st = route("PALDEA_MESAGOZA_WEST"); F.pop(R.FLAG, None)
+st._raid_rolls = {}
+st.action_max_raid(seven)
+from src.states.battle import WildBattleState as _WB
+for _ in range(600):
+    cs = g.current_state
+    if isinstance(cs, _WB) or isinstance(getattr(cs, "next_state", None), _WB):
+        break
+    db = getattr(cs, "dialogue_box", None)
+    if db is not None and db.visible:
+        db.is_finished = True
+        if db.callback:
+            cb = db.callback; db.callback = None; cb()
+    cs.update()
+cs = g.current_state; wb = cs if isinstance(cs, _WB) else getattr(cs, "next_state", None)
+check(isinstance(wb, _WB) and wb.opponent_pokemon.level == 100 and wb.opponent_pokemon.tera_type == wk7["tera"] and getattr(wb, "no_catch", False),
+      f"the crystal's battle: {wk7['name']} Lv {getattr(getattr(wb, 'opponent_pokemon', None), 'level', '?')}, already caught -> no catch")
 print(f"##### {len(fails)} failures")

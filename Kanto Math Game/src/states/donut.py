@@ -120,10 +120,16 @@ class DonutShopState(_MenuState):
                 inv[b] -= 1
                 if inv[b] <= 0:
                     del inv[b]
-        self.donut = donuts.bake(self.selected, burnt=not right)
+        from src.world import kalos_mega_dimension as zmd   # (Ansha's special donuts for the legends' distortions, Kalos G12)
+        sp = zmd.special(self.story, self.selected) if right else None
+        self.donut = sp or donuts.bake(self.selected, burnt=not right)
         self.story.story_flags[donuts.FLAG] = self.donut
         self.selected = []
         self.phase = "DONE"
+        if sp:
+            self.say(["Ding! Ansha's special recipe!", f"You made the {sp['name']}! Hoopa's eyes light up.",
+                      f"Take it to {zmd.FOR[sp['special']]} and feed it to Hoopa there."], self.show_pick)
+            return
         zone = donuts.zone_for(self.game, self.donut)
         lines = ["Ding! The donut is ready!" if right else "Oops, it got a little toasty! It still works."]
         lines.append(f"You made a {self.donut['name']}" + (f" with {self.donut['stars']} star{'s' * (self.donut['stars'] != 1)}!" if self.donut["stars"] else "!"))
@@ -183,13 +189,17 @@ class DonutShopState(_MenuState):
                     img = pygame.transform.scale(img, (60, 60))
                     screen.blit(img, img.get_rect(center=slot))
         if len(self.selected) == 3 and self.phase == "PICK":  # what it will make
-            preview = donuts.bake(self.selected)
+            from src.world import kalos_mega_dimension as zmd
+            preview = zmd.special(self.story, self.selected) or donuts.bake(self.selected)
             Utils.draw_text_outline(screen, preview["name"] + f"  ({preview['stars']} star{'s' * (preview['stars'] != 1)})",
                                     self.game.assets.fonts["caption"], (255, 255, 255), bowl.centerx, bowl.bottom + 22)
         if self.donut:  # the donut you have
             draw_donut(screen, (W // 2 + 300, 190), 80, self.donut)
             zone = donuts.zone_for(self.game, self.donut)
             where = self.game.loader.area_data["STORY_PROGRESSION"][zone]["route_name"] if zone else "needs more stars"
+            if self.donut.get("special"):   # (Ansha's special donut: for its legend's distortion - Kalos G12)
+                from src.world import kalos_mega_dimension as zmd
+                where = "for " + zmd.FOR[self.donut["special"]]
             Utils.draw_text_outline(screen, f"{self.donut['name']}: {where}", self.game.assets.fonts["caption"],
                                     (255, 255, 255), W // 2 + 300, 292)
         if not self.dialogue_box.visible and self.phase != "BAKE":

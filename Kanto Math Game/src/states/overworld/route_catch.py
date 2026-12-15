@@ -308,7 +308,8 @@ class RouteCatch:
 
         pokemon_caught.caught_region = self.game.story_manager.get_current_region()
         pokemon_caught.caught_area = self.game.story_manager.current_area_key   # (Hisui 12-02: where it was caught)
-        pokemon_caught.size = __import__("src.pokemon.data", fromlist=["roll_size"]).roll_size()   # (its size, kept from now)
+        pokemon_caught.size = __import__("src.world.meals", fromlist=["size_roll"]).size_roll(self.game, pokemon_caught)   # (its size, kept from now;
+        #  Humungo / Teensy Power for its type pull it big or small - G9 12-15)
         pokemon_caught.caught_level = pokemon_caught.level  # no level evolution until its next level
         # Every catch is kept, duplicates too (Jordan's rule): branched lines (Ralts, Wurmple,
         # Snorunt, Clamperl, Applin, Burmy...) need a second copy. Full party -> the PC.

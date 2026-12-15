@@ -267,7 +267,10 @@ AC["labels"] = {"house": "ACADEMY"}
 ACADEMY_ROOMS = [("entrance", "ACADEMY_ENTRANCE", "Entrance Hall"), ("homeroom", "ACADEMY_CLASS_1A", "Homeroom (Class 1-A)"),
                  ("director", "ACADEMY_DIRECTOR", "Director's Office"), ("dorm", "ACADEMY_DORM", "Your Dorm Room"),
                  ("cafeteria", "ACADEMY_CAFE", "Cafeteria"), ("store", "ACADEMY_SHOP", "School Store"),
-                 ("schoolyard", "ACADEMY_GROUNDS", "Schoolyard")]
+                 ("schoolyard", "ACADEMY_GROUNDS", "Schoolyard"),
+                 # (G7 12-15: the teachers' rooms, Scarlet's a_sch_office03 / room02 / room01 / room03 (its lab))
+                 ("infirmary", "ACADEMY_INFIRMARY", "Infirmary"), ("art", "ACADEMY_ART", "Art Room"),
+                 ("home_ec", "ACADEMY_HOME_EC", "Home Ec Room"), ("lab", "ACADEMY_LAB", "Biology Lab")]
 
 
 def _entry(key):
@@ -1240,8 +1243,10 @@ HOMEROOM["scenes"] = [
                     ["Nemona: I've got a meeting in the Staff Room. Use the Academy's map by the door to get around!"],
                     leave=[9, 14])]},
 ]
-_add(HOMEROOM, 14, 6, _say("Mr. Jacq", "Jacq: Biology, Math and Battle Studies - sign up at the front desk whenever "
-                           "you like.", _look=JACQ, condition=["pd_homeroom"]))
+_add(HOMEROOM, 14, 6, {"text": "Mr. Jacq", "action": "EVENT", "_look": JACQ, "condition": ["pd_homeroom", "not:pd_class_now"], "event": {   # (G2 12-14:
+    "world": "paldea_dex", "rewards": "paldea",   #  his Pokedex rewards, Bulbapedia's Jacq page)
+    "lines": ["Jacq: Seven subjects, six lessons each - sign up for a class at the front desk whenever you like.",
+              "Jacq: Now, let's have a look at your Pokedex!"]}})
 # the Staff Room (the office's lower half, as the file's office01): Geeta and Nemona - Victory Road
 _add(OFFICE, 6, 15, [_ev("Nemona", NEMONA, "paldea_victory_road", ["pd_homeroom", "not:pd_geeta"]), _say("Nemona", "Nemona: Eight Gyms, then the Champion Assessment. You can do it!", _look=NEMONA,
                          condition=["pd_geeta", "not:pd_professor"])])
@@ -1391,6 +1396,15 @@ for _m, _g in ((AT, "AREA_TWO"), (A3, "AREA_THREE"), (AZ, "ARTAZON"), (A4, "AREA
         _s = min(_near, key=lambda p: abs(p["x"] - _h["x"]) + abs(p["y"] - _h["y"]))
         _add(_m, _h["x"], _h["y"], {"text": "Pokemon Center", "action": "HEAL", "_look": NURSE})
         _add(_m, _s["x"], _s["y"], {"text": "Shop", "action": "SHOP", "_look": CLERK})
+# ---- Hyper Training (12-14, Jordan via the hub: Bottle Caps work only here, never from the Bag): Montenevera's man with an
+# Abomasnow, next to the Pokemon Center (Bulbapedia's Montenevera page; Exp. Candy M x2 on the snow heap near him). The
+# file's own pair: tr0860_hunkm and the Pokemon at his side (npc_poke_base), north-east of the Center's counters.
+_HT = next((p["x"], p["y"]) for p in GEO["MONTENEVERA"]["people"] if p["name"] == "tr0860_hunkm" and p["y"] < 40)
+_HT_MON = next((p["x"], p["y"]) for p in GEO["MONTENEVERA"]["people"] if p["name"] == "npc_poke_base" and p["y"] < 40)
+_add(MV, *_HT, {"text": "Hyper Trainer", "action": "EVENT", "_look": "sheet:b2_c64.png",
+                "event": {"world": "hyper_training", "region": "PALDEA"}})
+_add(MV, *_HT_MON, {"text": "Abomasnow", "action": "EVENT", "_look": "mon:460", "no_tag": True,
+                    "event": {"lines": ["Abomasnow: Abooo! (It looks ready for a hard workout.)"]}})
 KATY_COURT = next((p["x"], p["y"]) for p in GEO["AREA_TWO"]["points"] if p["name"].startswith("event_npc_gym_mushi"))
 # ---- Katy's Gym Test, the olive roll (Jordan 12-07: "Walkable push puzzle"). The course from Scarlet's file
 # (paldea_olive_course.json, paldea-2: rows[r][c] is AREA_TWO tile (c0 + c, r0 + r)): the olive is a crate you push a tile
@@ -1666,6 +1680,38 @@ for _g in ("east", "west"):
         {"trigger": {"zone": _zone(SB, *_pl, 6)}, "condition": ["pd_giacomo_1", "not:pd_giacomo"], "flag": "pd_giacomo_2_on_" + _g,
          "cast": [_cast(SB, "g5_giacomo.png", (_pl[0] + 4, _pl[1] + 2),
                         ["Giacomo: The Starmobile's revving up. Final track!"], stay=True, then="event:paldea_starmobile")]}])
+# Team Star's bosses again (G4 12-14, Bulbapedia's five boss pages, "Rematch"): once Penny is beaten, each boss battles
+# you once a day at their own base - five at Lv 65, the ace at 66, no Starmobile.
+STAR_REMATCH = {
+    "Giacomo": ([332, 430, 943, 553, 983], [["BULLET-SEED", "SUCKER-PUNCH", "SPIKY-SHIELD", "THUNDER-PUNCH"],
+                ["HURRICANE", "DARK-PULSE", "PSYCHIC", "TAILWIND"], ["PLAY-ROUGH", "CRUNCH", "PAYBACK", "ICE-FANG"],
+                ["EARTHQUAKE", "CRUNCH", "DRAGON-CLAW", "FIRE-FANG"], ["KOWTOW-CLEAVE", "IRON-HEAD", "SWORDS-DANCE", "STONE-EDGE"]]),
+    "Mela": ([324, 839, 229, 59, 936], [["BODY-PRESS", "YAWN", "FLARE-BLITZ", "STONE-EDGE"],
+             ["HEAT-CRASH", "ROCK-BLAST", "BODY-PRESS", "EARTHQUAKE"], ["FIRE-BLAST", "DARK-PULSE", "SLUDGE-BOMB", "THUNDER-FANG"],
+             ["FLARE-BLITZ", "EXTREME-SPEED", "CLOSE-COMBAT", "OVERHEAT"], ["AURA-SPHERE", "ARMOR-CANNON", "ENERGY-BALL", "PSYCHIC"]]),
+    "Atticus": ([435, 89, 691, 748, 966], [["SUCKER-PUNCH", "TOXIC", "VENOSHOCK", "FLAMETHROWER"],
+                ["SLUDGE-WAVE", "MINIMIZE", "DRAIN-PUNCH", "ACID-ARMOR"], ["DRAGON-PULSE", "VENOSHOCK", "TOXIC", "PROTECT"],
+                ["BANEFUL-BUNKER", "HYDRO-PUMP", "VENOSHOCK", "BLIZZARD"], ["SPIN-OUT", "POISON-JAB", "ZEN-HEADBUTT", "OVERHEAT"]]),
+    "Ortega": ([707, 184, 40, 858, 927], [["FLASH-CANNON", "DAZZLING-GLEAM", "REFLECT", "LIGHT-SCREEN"],
+               ["AQUA-TAIL", "PLAY-ROUGH", "ICE-PUNCH", "BRICK-BREAK"], ["BODY-SLAM", "PLAY-ROUGH", "FIRE-PUNCH", "THUNDER-PUNCH"],
+               ["PSYCHIC", "DAZZLING-GLEAM", "SHADOW-BALL", "MISTY-TERRAIN"], ["CRUNCH", "PLAY-ROUGH", "ICE-FANG", "FIRE-FANG"]]),
+    "Eri": ([57, 454, 766, 448, 979], [["GUNK-SHOT", "STOMPING-TANTRUM", "CROSS-CHOP", "ROCK-SLIDE"],
+            ["POISON-JAB", "BRICK-BREAK", "SUCKER-PUNCH", "ICE-PUNCH"], ["CLOSE-COMBAT", "GUNK-SHOT", "SEED-BOMB", "EARTHQUAKE"],
+            ["DRAGON-PULSE", "AURA-SPHERE", "DARK-PULSE", "EXTREME-SPEED"], ["RAGE-FIST", "CLOSE-COMBAT", "ICE-PUNCH", "GUNK-SHOT"]])}
+
+
+def _star_rematch(name, after):
+    team, moves = STAR_REMATCH[name]
+    look = "sheet:g5_%s.png" % name.lower()
+    return {"text": name, "action": "EVENT", "_look": look, "condition": [after, "pd_penny"], "event": {
+        "lines": ["%s: Back again? The training center's open - and a boss never turns down a challenge." % name],
+        "daily": True, "flag": "pd_star_re_" + name.lower(), "heal": True,
+        "done": ["%s: That's enough for today. Come back tomorrow and we'll go again." % name],
+        "battle": {"name": name, "class": "BOSS", "sprite": name.lower() + ".png", "team": list(team), "levels": [65, 65, 65, 65, 66],
+                   "team_moves": [list(m) for m in moves], "is_boss_battle": True, "rewards": {"balls": 3},
+                   "dialogue": {"player_won": ["%s: Yeah... you really are the one who took down Team Star." % name]}}}}
+
+
 _add(SB, *_SEGIN["stage_and_boss"]["giacomo_030"], [
     _ev("Giacomo", "sheet:g5_giacomo.png", "paldea_giacomo", ["pd_segin_barrage", "not:pd_giacomo_1"]),
     _ev("Giacomo", "sheet:g5_giacomo.png", "paldea_starmobile", ["pd_giacomo_1", "not:pd_giacomo"]),
@@ -1673,6 +1719,7 @@ _add(SB, *_SEGIN["stage_and_boss"]["giacomo_030"], [
         "lines": ["Giacomo: Hey. You did good in there. Go on - someone's calling you.",
                   "(Your phone buzzes.) Cassiopeia: Well done. Here's 5,000 LP for your trouble."],
         "gift_item": {"lp": 5000}, "flag": "pd_segin_lp"}},   # (Cassiopeia's LP after the base, as in Scarlet: 12-08)
+    _star_rematch("Giacomo", "pd_segin_lp"),   # (G4 12-14: once a day after Penny)
     _say("Giacomo", "Giacomo: The Segin Squad's broken up. Guess I'll find a new sound.", _look="sheet:g5_giacomo.png",
          condition=["pd_segin_lp"])])
 # The Open Sky Titan: Bombirdier, with Arven (West Province Area One, north; Scarlet's nushi_hiko spots). It fights at the
@@ -1837,6 +1884,7 @@ _add(SC, *MELA_SPOT, [
         "lines": ["Mela: Your phone's going off. Better answer it.",
                   "(Your phone buzzes.) Cassiopeia: Well done. Here's 6,000 LP for your trouble."],
         "gift_item": {"lp": 6000}, "flag": "pd_schedar_lp"}},   # (Cassiopeia's LP after the base, as in Scarlet: 12-08)
+    _star_rematch("Mela", "pd_schedar_lp"),   # (G4 12-14: once a day after Penny)
     _say("Mela", "Mela: The Schedar Squad's finished. I'll... figure out what's next.", _look="sheet:g5_mela.png",
          condition=["pd_schedar_lp"])])
 # The Lurking Steel Titan: Orthworm, with Arven (East Province Area Three; Scarlet's nushi_hagane spots). It fights in the
@@ -1941,8 +1989,18 @@ _add(PM, *_AUCTION_AT, [
     {"text": "Auctioneer", "action": "EVENT", "_look": "sheet:kx_man_2.png", "condition": ["pd_kofu_hugo", "not:pd_kofu_auction"],
      "event": {"world": "paldea_story", "auction": KOFU_AUCTION,
                "lines": ["Auctioneer: Bidding's open for the legendary Hoenn wakame!"]}},
-    _say("Auctioneer", "Auctioneer: Thanks for bidding! Come back for the next lot.", _look="sheet:kx_man_2.png",
-         condition=["pd_kofu_auction"])])
+    _say("Auctioneer", "Auctioneer: Thanks for bidding! Pass Kofu's Gym Test and you're a regular here.", _look="sheet:kx_man_2.png",
+         condition=["pd_kofu_auction", "not:pd_kofu_test"]),
+    # (G5 12-14: after the Gym Test the market's auctions run every day - src/world/paldea_auction.py, Bulbapedia's
+    #  "Porto Marinada Market" tables; venue 1 here, 2 and 3 at the booths either side - their spots are ours)
+    {"text": "Auctioneer", "action": "EVENT", "_look": "sheet:kx_man_2.png", "condition": ["pd_kofu_test"],
+     "event": {"world": "paldea_auction", "venue": 1}}])
+for _vn, _vdx, _vlook in ((2, 3, "sheet:kx_woman_1.png"), (3, -3, "sheet:kx_man_1.png")):
+    _add(PM, _AUCTION_AT[0] + _vdx, _AUCTION_AT[1], [
+        _say("Auctioneer", "Auctioneer: The auctions here are for regulars. Kofu's Gym Test is the way in.", _look=_vlook,
+             condition=["not:pd_kofu_test"]),
+        {"text": "Auctioneer", "action": "EVENT", "_look": _vlook, "condition": ["pd_kofu_test"],
+         "event": {"world": "paldea_auction", "venue": _vn}}])
 _add(CA, *KOFU_COURT, [
     _ev("Kofu", KOFU, "paldea_kofu", ["pd_kofu_test", "not:pd_kofu"]),
     _say("Kofu", "Kofu: What a feast of a battle! Come back hungry anytime.", _look=KOFU, condition=["pd_kofu"])])
@@ -1996,6 +2054,7 @@ _add(NB, *ATTICUS_SPOT, [
                   "Penny: Um... h-hi. Cassiopeia asked me to bring you some supplies. ...Wah! Your Pokemon popped out!",
                   "Penny: Taking down the boss matters to me too. ...Bye."],
         "gift_item": {"lp": 7000}, "flag": "pd_navi_lp"}},   # (Cassiopeia's LP after the base, as in Scarlet: 12-08)
+    _star_rematch("Atticus", "pd_navi_lp"),   # (G4 12-14: once a day after Penny)
     _say("Atticus", "Atticus: The Navi Squad's verse is done. Yet a new one may begin.", _look="sheet:g5_atticus.png",
          condition=["pd_navi_lp"])])
 # The Quaking Earth Titan (Asado Desert; Scarlet's nushi_jimen spots): Great Tusk in Scarlet, Iron Treads in Violet, by
@@ -2150,7 +2209,7 @@ def _meal_clerk(name, kind, line):
 # The item stores' shelves (Bulbapedia's Delibird Presents / Chansey Supply pages, 12-07): "ITEM@n" from n badges,
 # "@post" after the League (mart.py). Delibird Presents: the same balls and goods at every branch, battle items by city;
 # Chansey Supply the same everywhere. Items our game doesn't have, and the phone cases, are left off (STOCK_LEFT_OFF; skip
-# list). Sure Cans and Aquiesta sell only sandwich ingredients - no sandwich making yet, so their clerks only talk.
+# list). Sure Cans and Aquiesta sell only sandwich ingredients (G9 12-15: their shelves, src/world/paldea_sandwich.py).
 def _item_key(n):   # (not _k: later loops at the top of this file use _k as their key, and _stock runs after)
     import re as _re
     return _re.sub(r"[^A-Z0-9]+", "_", n.upper().replace("'", "").replace(".", "").replace("É", "E")).strip("_")
@@ -2214,10 +2273,16 @@ def _store_clerk(s, line):
         shelf = _DELIBIRD_ALL + _DELIBIRD_CITY.get(s["town"], _DELIBIRD_CITY["MESAGOZA"])
     elif s["name"] == "Chansey Supply":
         shelf = _CHANSEY
-    else:
-        return _say(s["name"], line, "Clerk: Our shelves are all picnic ingredients - perfect for sandwiches on the road.",
-                    "Clerk: (Making sandwiches isn't open yet - come back another time!)", _look=CLERK)
+    else:   # (Sure Cans, Aquiesta: Bulbapedia's ingredients and prices - sandwiches at a picnic, G9 12-15)
+        return _ingredient_clerk(s["name"], line + " Our shelves are all picnic ingredients - perfect for sandwiches!")
     return {"text": s["name"], "action": "EVENT", "_look": CLERK, "event": {"lines": [line], "stock": _stock(shelf)}}
+
+
+def _ingredient_clerk(name, line):
+    """A shelf of sandwich ingredients (src/world/paldea_sandwich.py stock: Bulbapedia's shops and prices)."""
+    from src.world import paldea_sandwich as _sw
+    return {"text": name, "action": "EVENT", "_look": CLERK,
+            "event": {"lines": [line], "stock": ["%s$%d" % (k, pr) for k, pr in _sw.stock(name)]}}
 
 
 SHOPS_OPENED, SHOPS_SKIPPED = [], []
@@ -2251,6 +2316,10 @@ for _s in _SHOPS["doors"]:
     else:
         _opt = _meal_clerk(_s["name"], _s["kind"], _line)
     _add(_rm, *_spot(_rm, *_CLERK_AT[_s["room"]]), _opt)
+    if _s["name"] == "Artisan Bakery":   # (G9 12-15: its ingredient shelf, and Deli Cioso's counter - Scarlet puts a Deli Cioso
+        _cx, _cy = _CLERK_AT[_s["room"]]   #  beside every bakery of ours; its own doors aren't in the file's shop list)
+        _add(_rm, *_spot(_rm, _cx - 3, _cy), _ingredient_clerk("Artisan Bakery", "Clerk: Sandwich makings, fresh from the oven's neighbours!"))
+        _add(_rm, *_spot(_rm, _cx + 3, _cy), _ingredient_clerk("Deli Cioso", "Clerk: Welcome to Deli Cioso! Meats, fillets and more for your sandwiches."))
     _m.setdefault("rooms", {})[_rk] = _rm
     _used.setdefault(_key, []).append((_tx, _ty))
     SHOPS_OPENED.append((_key, _rk, _s["name"]))
@@ -2261,7 +2330,8 @@ for _c in _SHOPS["counters"]:
         continue
     _key, _tx, _ty = _hit
     _add(_BY_GEO[_key], _tx, _ty, _meal_clerk(_c["name"], _c["kind"], "Vendor: Fresh %s at %s! Something sweet for the road?"
-                                                % (_c["kind"], _c["name"])))
+                                                % (_c["kind"], _c["name"]) if _c["kind"] != "kebab" else
+                                                "Vendor: Chic Kebab! Hot off the grill - something tasty for the road?"))
     SHOPS_OPENED.append((_key, "counter", _c["name"]))
 
 # ---- Final pass F2 (12-10): the Academy's School Store had no one at its counter, and Nemona's house stood empty.
@@ -2352,6 +2422,8 @@ _add(EATERY, 16, 30, [
     _say("Waiter", "Waiter: Larry's at the back table. Bon appetit!", _look=CLERK, condition=["pd_larry_menu", "not:pd_larry"]),
     _say("Waiter", "Waiter: Come back anytime!", _look=CLERK, condition=["not:pd_larry_signup"]),
     _say("Waiter", "Waiter: Come back anytime!", _look=CLERK, condition=["pd_larry"])])
+_add(EATERY, 22, 30, {"text": "Chef", "action": "EVENT", "_look": CLERK,   # (G3 12-14: Scarlet's Tera Shard chef - 50 of
+                      "event": {"world": "paldea_tera_chef"}})              #  a type cook a Pokemon a new Tera Type)
 LARRY_TABLE = (14, 20)
 _add(EATERY, *LARRY_TABLE, [
     _say("Larry", "Larry: ...I'm just a regular guy eating lunch.", _look=LARRY, condition=["not:pd_larry_menu"]),
@@ -2536,6 +2608,7 @@ _add(RB, *ORTEGA_SPOT, [
         "lines": ["Ortega: Ugh, your phone. Just answer it already.",
                   "(Your phone buzzes.) Cassiopeia: Well done. Here's 10,000 LP for your trouble."],
         "gift_item": {"lp": 10000}, "flag": "pd_ruchbah_lp"}},   # (Scarlet pays 5k/6k/7k/10k/20k by bases beaten - IGN, F3 12-10)
+    _star_rematch("Ortega", "pd_ruchbah_lp"),   # (G4 12-14: once a day after Penny)
     _say("Ortega", "Ortega: Whatever. The Ruchbah Squad's done. ...Happy now?", _look="sheet:g5_ortega.png",
          condition=["pd_ruchbah_lp"])])
 # The Caph base (Team Star's Fighting crew, North Province Area Two; its one gate onto North Two): the same, the Barrage's
@@ -2571,6 +2644,7 @@ _add(CB, *ERI_SPOT, [
         "lines": ["Eri: Someone's calling you. Go on.",
                   "(Your phone buzzes.) Cassiopeia: Well done. Here's 20,000 LP for your trouble."],
         "gift_item": {"lp": 20000}, "flag": "pd_caph_lp"}},   # (Scarlet pays 5k/6k/7k/10k/20k by bases beaten - IGN, F3 12-10)
+    _star_rematch("Eri", "pd_caph_lp"),   # (G4 12-14: once a day after Penny)
     _say("Eri", "Eri: The Caph Squad's finished. ...Thank you for not holding back.", _look="sheet:g5_eri.png",
          condition=["pd_caph_lp"])])
 
@@ -2942,9 +3016,18 @@ LANDING = _spot(ZU, 185, 61)
 ZU["art"][LANDING[1]][LANDING[0]] = "^"
 ZU["exits"]["^"] = "PALDEA_WEST_THREE"
 _tr = _people("AREA_ZERO_UPPER", "event_npc_common_1050_")
+# (G12 12-14: played - as you step off the lift, Arven comes down with you and Nemona and Penny run down after; the
+#  Professor's voice comes over the radio. They then stand where the file has them. The lines are story_events'.)
+from src.world import story_events as _se12   # noqa: E402
+_LS = _se12.EVENTS["paldea_zero_landing"]["lines"]
+_LTR = sorted(_tr)
+ZU.setdefault("scenes", []).append({
+    "trigger": "enter", "condition": ["pd_zero_gate", "not:pd_zero_landing"], "flag": "pd_zero_landing",
+    "cast": [_cast(ZU, NEMONA, LANDING, [_LS[0]], to=list(_LTR[1]), emote=True),
+             _cast(ZU, PENNY, LANDING, [_LS[1]], to=list(_LTR[0])),
+             _cast(ZU, ARVEN, LANDING, list(_LS[2:]), to=list(_LTR[2]))]})
 for (_x, _y), (_who, _look) in zip(sorted(_tr), (("Penny", PENNY), ("Nemona", NEMONA), ("Arven", ARVEN))):
     _add(ZU, _x, _y, [
-        _ev(_who, _look, "paldea_zero_landing", ["pd_zero_gate", "not:pd_zero_landing"]),
         _say(_who, "%s: Station No. 1 first - east of here, down the slope." % _who, _look=_look,
              condition=["pd_zero_landing", "not:pd_zero_lock1"])])
 # Research Station No. 1 (Upper Field): Glimmora outside, the lock inside
@@ -2968,6 +3051,16 @@ for _n, _key, _m in ((1, "ZERO_STATION_1", ZU), (2, "ZERO_STATION_2", ZL), (3, "
     _add(_r, 14, 6, [_ev("Terminal", "none", "paldea_zero_lock%d%s" % (_n, _sfx), [_need, "not:pd_zero_lock%d" % _n] + _c,
                          no_tag=True) for _sfx, _c in ((("", ["world:paldea_story:scarlet"]), ("_v", ["world:paldea_story:violet"]))
                                                        if _n == 2 else (("", []),))])
+    # (G12 12-14: the Professor's messages played - a friend comes in with you and over to the terminal, then the button
+    #  and the Professor's voice over the radio, as in Scarlet: no picture of the Professor till the Zero Lab)
+    _fr = {1: (NEMONA, "Nemona: There's the terminal! Go on - press it!"), 2: (ARVEN, "Arven: The second lock... Wait. Is that a book on the desk?"),
+           3: (PENNY, "Penny: Terminal's over here. ...The Professor will want to hear about this."),
+           4: (NEMONA, "Nemona: Last one! This is it - press it!")}[_n]
+    for _sfx, _c in ((("", ["world:paldea_story:scarlet"]), ("_v", ["world:paldea_story:violet"])) if _n == 2 else (("", []),)):
+        _r.setdefault("scenes", []).append({
+            "trigger": "talk", "who": "Terminal", "condition": [_need, "not:pd_zero_lock%d" % _n] + _c, "flag": "pd_zero_lock%d" % _n,
+            "cast": [_cast(_r, _fr[0], (14, 12), [_fr[1]], to=list(_spot(_r, 15, 7)), face="u")],
+            "then": "event:paldea_zero_lock%d%s" % (_n, _sfx)})
     _add(_r, 19, 5, {"text": "Bed", "action": "HEAL", "_look": "none", "no_tag": True})   # ("none": nothing drawn on
     #  a route map's room - "unseen" is a town's; a stand-in person stood on them, 12. Paldea's look at batch 5)
 # Each station's warp panel and journals (F12 12-14, as in Scarlet - Bulbapedia's Area Zero and Area Zero journals pages; the
@@ -3035,10 +3128,11 @@ LOCKS = ["pd_zero_lock1", "pd_zero_lock2", "pd_zero_lock3", "pd_zero_lock4"]
 _s4 = ZS[4][1]
 ZD.setdefault("scenes", []).append({
     "trigger": {"zone": _zone(ZD, *_s4, 6)}, "condition": ["pd_zero_lock3", "not:pd_zero_st4_seen"], "flag": "pd_zero_st4_seen",
-    "cast": [], "call": ["(Research Station No. 4. Its walls are scored and its windows smashed - something tore through here.)",
-                         "Nemona: Whoa... what happened to this place?",
-                         "Penny: Paradox Pokemon, I bet. The Professor's notes said they get rough down here.",
-                         "Arven: Whatever did it is long gone. The lock's inside - let's go."]})
+    "call": ["(Research Station No. 4. Its walls are scored and its windows smashed - something tore through here.)"],
+    "cast": [_cast(ZD, NEMONA, (_s4[0] - 2, _s4[1] + 7), ["Nemona: Whoa... what happened to this place?"], emote=True, stay=True),   # (G12 12-14:
+             _cast(ZD, PENNY, (_s4[0] + 2, _s4[1] + 7),                                                                          #  played)
+                   ["Penny: Paradox Pokemon, I bet. The Professor's notes said they get rough down here."], stay=True),
+             _cast(ZD, ARVEN, (_s4[0], _s4[1] + 8), ["Arven: Whatever did it is long gone. The lock's inside - let's go."])]})
 LAB_DOOR = _door_of("AREA_ZERO_DEPTHS", "ZERO_LAB")
 ZD["art"][LAB_DOOR[1]][LAB_DOOR[0]] = "l"
 ZD["exits"]["l"] = "PALDEA_ZERO_LAB"
@@ -3188,8 +3282,31 @@ _add(AC, 50, 100, [
     _say("Nemona", "Nemona: That tournament was the best! Sign up at the front desk for another - I'll be there!",
          _look="sheet:pd_nemona.png", condition=["pd_ace_won"])])
 _add(HALL, 45, 38, [   # (the front desk: under the hall's north counter)
-    {"text": "Receptionist", "action": "EVENT", "_look": CLERK, "condition": ["beat_paldea_champion"],
-     "event": {"lines": [], "world": "paldea_ace", "desk": True}}])
+    {"text": "Receptionist", "action": "EVENT", "_look": CLERK, "condition": ["pd_homeroom"],   # (G6 12-15: classes,
+     "event": {"lines": [], "world": "paldea_classes", "desk": True}}])                          #  and the Ace Tournament)
+# G6 (12-15): a class you signed up for at the desk - you're in your seat, the teacher walks to the front, and the lesson
+# (or exam) runs (src/world/paldea_classes.py).
+from src.world import paldea_classes as _PC   # noqa: E402
+HOMEROOM["scenes"] += [
+    {"trigger": "enter", "condition": ["world:paldea_classes:" + _s], "every": True,
+     "cast": [_here(HOMEROOM, _PC.SUBJECTS[_s][1], (14, 6), ["%s: Take your seats, everyone - class is starting!" % _PC.SUBJECTS[_s][0]],
+                    stay=True)],
+     "event": {"lines": [], "world": "paldea_classes", "lesson": _s}}
+    for _s in _PC.ORDER]
+# G7 (12-15): the teachers' own stories (src/world/paldea_teachers.py) - each teacher in the room of their next step, or
+# their own; one spot per teacher per room. The Staff Room is the Director's Office's lower half.
+from src.world import paldea_teachers as _PT   # noqa: E402
+_T_SPOTS = {"director": [(8, 16), (10, 16), (6, 17), (10, 17)], "cafeteria": [(12, 5), (16, 5)],
+            "entrance": [(40, 44), (52, 44), (38, 48), (54, 48)], "store": [(12, 5)]}
+for _troom in sorted({r for _w in _PT.ORDER for r in _PT.rooms_of(_w)}):
+    _rmm = AC["rooms"][_troom]
+    _who = [w for w in _PT.ORDER if _troom in _PT.rooms_of(w)]
+    _ex, _ey = _entry(dict((rk, gk) for rk, gk, _l in ACADEMY_ROOMS)[_troom])
+    _near = _T_SPOTS.get(_troom) or [(_ex + dx, _ey + dy) for dx, dy in ((-3, -4), (3, -4), (-5, -7), (5, -7))]
+    for _i, _w in enumerate(_who):
+        _add(_rmm, *_spot(_rmm, *_near[_i]), {"text": _PT.NAMES[_w], "action": "EVENT", "_look": "sheet:" + _PT.SHEETS[_w],
+                                              "condition": ["world:paldea_teachers:%s:%s" % (_w, _troom)],
+                                              "event": {"lines": [], "world": "paldea_teachers", "teacher": _w}})
 
 
 def _level_links(ka, A, kb, B, ch_down, ch_up, every=14, drop=3.0):
@@ -3387,14 +3504,15 @@ for _sk, _mk, _shrine, _leg, _pid, _col, (_sx, _sn) in RUIN:
         _add(_m, _tx, _ty, {"text": "Stake", "action": "EVENT", "no_tag": True, "_look": _pic,
                             "flag_condition": "not " + _flags[_i],
                             "event": {"lines": ["(A %s stake is driven deep into the ground. You pulled it out!)" % _col],
-                                      "flag": _flags[_i]}})
+                                      "flag": _flags[_i], "world": "paldea_stakes", "stakes": _flags, "colour": _col}})   # (G3: the count left)
     for _k in sorted(_on):   # (the last stake out: a cry from far off, on whichever map it was)
         _m = _BY_KEY[_k]
         _m.setdefault("scenes", []).append({
             "trigger": {"zone": [0, 0, len(_m["art"][0]) - 1, len(_m["art"]) - 1]}, "condition": _flags + ["not:" + _open],
             "flag": _open, "cast": [],
             "call": ["(Somewhere far off, something let out a terrible cry...)",
-                     "(All eight %s stakes are out. The %s's chains have fallen away!)" % (_col, _shrine)]})
+                     "(All eight %s stakes are out. The %s's chains have fallen away!)" % (_col, _shrine),
+                     "(Its seal is glowing now - the way inside is open.)"]})   # (G3 12-14: Scarlet's seal lights up)
     # the shrine: a door in the cliff by Scarlet's shrine object, onto its cave room
     _best = None   # (the map whose cliff face lies nearest Scarlet's shrine object: the shrines stand on map seams)
     for _k2, _g2 in GEO.items():
@@ -3448,10 +3566,10 @@ _zx = _zx[len(_zx) // 2]   # (the Zero Lab's door in the Depths: the legends sta
 for _i, (_nm, _pid, _fl, _cond) in enumerate((
         ("Walking Wake", 1009, "paradox_walking_wake_caught", ["beat_paldea_champion", _SC]),
         ("Iron Leaves", 1010, "paradox_iron_leaves_caught", ["beat_paldea_champion", _VI]),
-        ("Gouging Fire", 1020, "paradox_gouging_fire_caught", ["bb_league_champion", _SC]),
-        ("Raging Bolt", 1021, "paradox_raging_bolt_caught", ["bb_league_champion", _SC]),
-        ("Iron Boulder", 1022, "paradox_iron_boulder_caught", ["bb_league_champion", _VI]),
-        ("Iron Crown", 1023, "paradox_iron_crown_caught", ["bb_league_champion", _VI]))):
+        ("Gouging Fire", 1020, "paradox_gouging_fire_caught", ["pd_bb_perrin", _SC]),   # (G4 12-14: after Perrin's photos -
+        ("Raging Bolt", 1021, "paradox_raging_bolt_caught", ["pd_bb_perrin", _SC]),     #  her Terarium tip, 200 in the
+        ("Iron Boulder", 1022, "paradox_iron_boulder_caught", ["pd_bb_perrin", _VI]),   #  Blueberry Pokedex; Bulbapedia's
+        ("Iron Crown", 1023, "paradox_iron_crown_caught", ["pd_bb_perrin", _VI]))):     #  Perrin page)
     _dx, _dy = ((-8, 6), (8, 6), (-14, 10), (14, 10), (-14, 10), (14, 10))[_i]
     _add(ZD, _zx[0] + _dx, _zx[1] + _dy, _zero_legend(_nm, _pid, _fl, 75, _cond,
                                                       "(A Paradox Pokemon prowls near the Zero Lab... %s attacks!)" % _nm))
@@ -3776,9 +3894,14 @@ _add(HALL, *K_HALL_SPOT, [
 _add(KR, BUS_STOP[0] + 2, BUS_STOP[1], {"text": "Bus Driver", "action": "EVENT", "_look": "sheet:b2_c68.png",
                                        "condition": ["pd_kt_carmine2"], "event": {
     "lines": ["Bus Driver: Back to the Academy in Paldea? All aboard!"], "travel": "PALDEA_ACADEMY", "land": ["entrance", 47, 50]}})
-KR.setdefault("scenes", []).append({"trigger": "enter", "condition": ["pd_kt_trip", "not:pd_kt_arrived"], "flag": "pd_kt_arrived", "cast": [],
-                                    "call": ["(The bus stop on Kitakami Road. The teacher counts heads - one classmate felt sick on the ride.)",
-                                             "(You're asked to go ahead to Mossui Town, up the road, and tell them the group's on its way.)"]})
+# (G12 12-14: played, not told - Briar counts heads by the bus, a classmate's carsick, and she sends you on ahead)
+KR.setdefault("scenes", []).append({"trigger": "enter", "condition": ["pd_kt_trip", "not:pd_kt_arrived"], "flag": "pd_kt_arrived",
+                                    "call": ["(The bus pulls up at the stop on Kitakami Road.)"],
+                                    "cast": [_here(KR, BRIAR, (BUS_STOP[0] - 2, BUS_STOP[1]), ["Briar: Everyone off! Let me count heads..."], stay=True),
+                                             _here(KR, "sheet:g5_student_naranja_f1.png", (BUS_STOP[0] - 3, BUS_STOP[1] + 1),
+                                                   ["Student: Ugh... all those bends... I think I need to sit down."], stay=True),
+                                             {"as": 0, "lines": ["Briar: Oh dear. We'll wait here till she feels better.",
+                                                                 "Briar: Could you go on ahead to Mossui Town, up the road? Tell them the group's on its way!"]}]})
 # Carmine at Mossui: as you come into town she runs up from the Community Center and battles you
 _KC_DOOR = _door_of("MOSSUI_TOWN", "MOSSUI_COMMUNITY_CENTER")
 _CARMINE_AT = (_KC_DOOR[0], _KC_DOOR[1] + 2)
@@ -3845,8 +3968,10 @@ _add(RR, *K_JACQ, [{"text": "Jacq", "action": "EVENT", "_look": "sheet:g5_jacq.p
               "(...)", "Jacq: Huh? What's this? An Egg, right here by the basket! ...You hang on to it - I've a feeling it's meant for you."],
     "gift_egg": [387, 390, 393], "requires": ["party_room"], "fail": ["Jacq: Your party's full! Make some room and come back for this Egg."],
     "flag": "pd_kt_egg"}},
-    _say("Jacq", "Jacq: Take good care of that Egg! I'd wager it's one of Sinnoh's first partners.", _look="sheet:g5_jacq.png",
-         condition=["pd_kt_egg"])])
+    {"text": "Jacq", "action": "EVENT", "_look": "sheet:g5_jacq.png", "condition": ["pd_kt_egg"], "event": {   # (G2 12-14: the
+        "world": "paldea_dex", "rewards": "kitakami",   #  Kitakami Pokedex's diploma and the Glimmering Charm, Bulbapedia)
+        "lines": ["Jacq: Take good care of that Egg! I'd wager it's one of Sinnoh's first partners.",
+                  "Jacq: And how's your Kitakami Pokedex coming along?"]}}])
 # the second signpost: Kitakami Hall, the file's su1_world_slsignboard at (1368.1, 804.1) m, up Reveler's Road
 K_SIGN_2 = (int((1368.1 - 1300.0) / 2), int((900.0 - 804.1) / 2))
 KH["art"][K_SIGN_2[1]][K_SIGN_2[0]] = "!"
@@ -3923,6 +4048,16 @@ _add(KH, *K_FEST, [
 # Ogre Oustin's stall, any time after the festival's round: Easy, then Normal and Hard as you clear them (Bulbapedia)
 _add(KH, K_FEST[0] + 3, K_FEST[1], {"text": "Ogre Oustin' stall", "action": "EVENT", "_look": "sheet:b2_c79.png", "condition": ["pd_kt_oustin"],
                                     "event": {"world": "ogre_oustin", "lines": ["Stall keeper: Ogre Oustin'! Gather the Berries, mind the ogre. Fancy a round?"]}})
+# (G12 12-14: the chase played - talk to the child and it runs; it stops, looks back, and runs again, out of sight)
+KH.setdefault("scenes", []).append({
+    "trigger": "talk", "who": "Masked child", "condition": ["pd_kt_oustin", "not:pd_kt_mask"], "flag": "pd_kt_mask",
+    "cast": [{"person": "Masked child", "emote": True, "lines": ["(A small figure in a teal mask watches the festival from the shadows...)"]},
+             {"person": "Masked child", "path": [list(_spot(KH, K_CHILD[0] + 3, K_CHILD[1] - 2))], "face": "d",
+              "lines": ["(It runs! It stops a little way off and looks back at you...)"]},
+             {"person": "Masked child", "path": [list(_spot(KH, K_CHILD[0] + 7, K_CHILD[1] - 6))], "gone": True,
+              "lines": ["(...and darts away again, out of sight. Something's left on the ground: a big teal mask, carved from wood.)"]},
+             _cast(KH, CARMINE, (K_FEST[0], K_FEST[1] + 1),
+                   ["Carmine: Whoa, what's that? A Teal Mask?! Nobody makes those... Where'd you even find it?"])]})
 _add(KH, *K_CHILD, {"text": "Masked child", "action": "EVENT", "_look": "mon:1017", "condition": ["pd_kt_oustin", "not:pd_kt_mask"], "event": {
     "lines": ["(A small figure in a teal mask watches the festival from the shadows...)", "(It runs! You follow - it darts away again...)",
               "(...and it's gone, leaving its mask behind. A big teal mask, carved from wood.)",
@@ -4416,6 +4551,31 @@ def _bb_door(m, near, most=8):
 BB_DOOR = _bb_door(TP, next((p["x"], p["y"]) for p in GEO["TERARIUM_PLAZA"]["points"] if p["name"] == "pos_talk_kaifuku"))
 _door(TP, *BB_DOOR, "house", "entrance", iter(LETTERS))
 TP["labels"] = {"house": "BLUEBERRY ACADEMY"}
+# Perrin in the Terarium (G4 12-14, Bulbapedia's Perrin page): taking the Academy's photos after the Blueberry League;
+# with 200 in the Blueberry Pokedex she shows her photos of two Paradox Pokemon in Area Zero (Scarlet: Gouging Fire and
+# Raging Bolt; Violet: Iron Boulder and Iron Crown), whose spots by the Zero Lab open then; both caught, a Sport Ball.
+_PR = _spot(TP, 74, 94)
+_PRC = "world:paldea_dex:blueberry:200"
+_PR_OPTS = [_say("Perrin", "Perrin: Partner! I'm the Academy's photographer now - promo shots of the Terarium.",
+                 "Perrin: I've got a hot tip for you... but first, show me 200 Pokemon in your Blueberry Pokedex. I'll be watching!",
+                 _look=PERRIN, condition=["bb_league_champion", "not:" + _PRC, "not:pd_bb_perrin"])]
+for _who, (_a, _fa), (_b, _fb) in ((_SC, ("Gouging Fire", "paradox_gouging_fire_caught"), ("Raging Bolt", "paradox_raging_bolt_caught")),
+                                   (_VI, ("Iron Boulder", "paradox_iron_boulder_caught"), ("Iron Crown", "paradox_iron_crown_caught"))):
+    _PR_OPTS += [
+        {"text": "Perrin", "action": "EVENT", "_look": PERRIN, "condition": ["bb_league_champion", _PRC, "not:pd_bb_perrin", _who],
+         "event": {"flag": "pd_bb_perrin", "lines": [
+             "Perrin: 200! I knew it. Okay, the hot tip - look at these photos.",
+             "(Two blurry shots, deep in Area Zero: a Pokemon no one's ever seen... %s and %s, Perrin calls them.)" % (_a, _b),
+             "Perrin: They were by the Zero Lab. Find them for me, partner, and let me take their pictures!"]}},
+        _say("Perrin", "Perrin: %s and %s, down by the Zero Lab in Area Zero. Catch them and come show me!" % (_a, _b),
+             _look=PERRIN, condition=["pd_bb_perrin", _who, {"any": ["not:" + _fa, "not:" + _fb]}, "not:pd_bb_perrin_done"]),
+        {"text": "Perrin", "action": "EVENT", "_look": PERRIN, "condition": ["pd_bb_perrin", _who, _fa, _fb, "not:pd_bb_perrin_done"],
+         "event": {"flag": "pd_bb_perrin_done", "gift_item": {"SPORT_BALL": 1}, "lines": [
+             "Perrin: You caught them both?! Hold still... *click* *click*... Perfect!",
+             "Perrin: These are going on the cover. Here - it's not much, but it's a rare one."]}}]
+_PR_OPTS.append(_say("Perrin", "Perrin: Every time I look at those photos, I think of you, partner.", _look=PERRIN,
+                     condition=["pd_bb_perrin_done"]))
+_add(TP, *_PR, _PR_OPTS)
 BB_HALL_END = (47, 205)   # (the Entrance Hall's south end: the escalators' foot, down to the Terarium)
 BB_HALL_LOBBY = (47, 30)   # (the lobby inside the front doors: the academy map's board)
 BB_ROOMS = [("entrance", "BB_ENTRANCE", "Entrance Hall"), ("class_1", "BB_CLASS_1", "Classroom 1-4"),   # (Bulbapedia's
@@ -4470,7 +4630,9 @@ BB_CLUB["signs"].append(["LEAGUE CLUB COMPUTER", "Send BP to other clubs."])
 BB_CLUB["sign_events"]["15,8"] = {"text": "Club computer", "action": "EVENT", "event": {"world": "blueberry_club", "club_pc": True}}
 _add(BB_STORE, 5, 3, {"text": "School Store", "action": "EVENT", "_look": CLERK,
                       "event": {"world": "blueberry_club", "bp_shop": "sv_blueberry"}})
-_add(BB_CAFE, 14, 4, _say("Cafeteria Cook", "Cook: Hungry? Eat up - there's always seconds at Blueberry!", _look="sheet:b2_c66.png"))
+_add(BB_CAFE, 14, 4, {"text": "Cafeteria Cook", "action": "EVENT", "_look": "sheet:b2_c66.png",   # (G5 12-14: the menu, in BP)
+                      "event": {"world": "meals", "meal": "bb cafeteria", "shop": "the Cafeteria",
+                                "lines": ["Cook: Hungry? Eat up - there's always seconds at Blueberry! It's BP here."]}})
 
 # The Terarium's trainers (the file's League Club members: one team each - the Terarium comes after The Way Home), on
 # Blueberry's own student sheets (the younger ones 1-2, the older 3-4, picked from their name)
@@ -4577,7 +4739,10 @@ _add(BB_HALL, _LANDED[0] - 2, _LANDED[1] + 1, [
         "lines": ["Cyrano: Here's your Blueberry uniform and student card. Head down the escalators to the Terarium, yeah?"],
         "gift_item": {"INDIGO_STYLE_CARD": 1}, "flag": "pd_bb_card"}},   # (F12 12-13: the card in the Bag)
     _say("Director Cyrano", "Cyrano: The Terarium's down the escalators. Off you go, yeah?",
-         _look=CYRANO, condition=["pd_bb_card", "not:pd_bb_terarium"])])
+         _look=CYRANO, condition=["pd_bb_card", "not:pd_bb_terarium"]),
+    {"text": "Director Cyrano", "action": "EVENT", "_look": CYRANO, "condition": ["pd_bb_terarium"], "event": {   # (G2 12-14:
+        "world": "paldea_dex", "rewards": "blueberry",   #  the Blueberry Pokedex's diploma, Bulbapedia's Diploma page)
+        "lines": ["Cyrano: Settling in all right? Let's see that Blueberry Pokedex of yours, yeah?"]}}])
 BB_DESK = _spot(BB_HALL, BB_HALL_LOBBY[0] - 8, BB_HALL_LOBBY[1] + 1)
 _add(BB_HALL, *BB_DESK, [
     {"text": "Front Desk", "action": "EVENT", "_look": CLERK, "condition": ["pd_bb_cafe", "not:pd_bb_registered"], "event": {
@@ -4594,12 +4759,19 @@ _add(BB_HALL, *BB_DESK_FLY, {"text": "Exchange Desk", "action": "EVENT", "_look"
     "world": "blueberry_story", "fly": "PALDEA", "land": ["entrance", 47, 50],
     "lines": ["Clerk: Heading back to Paldea? The exchange plane's ready."]}})
 # The Terarium: the first look (Cyrano's tour, in a few lines)
+# (G12 12-14: played - Director Cyrano meets you at the escalators and walks you out into the plaza)
+_TOUR = _spot(TP, BB_DOOR[0], BB_DOOR[1] + 7)
 TP.setdefault("scenes", []).append({
-    "trigger": "enter", "condition": ["pd_bb_lacey1", "not:pd_bb_terarium"], "flag": "pd_bb_terarium", "cast": [],
-    "call": ["(The escalators come down into a huge dome under the sea: the Terarium.)",
-             "(Four biomes - Savanna, Coastal, Canyon and Polar - all around the Central Plaza, each with its own Pokemon.)",
-             "(Your phone has the Blueberry Pokedex now. The Pokemon Centers out here look after themselves.)",
-             "(Your first class is in the Coastal Biome, to the northeast.)"]})
+    "trigger": {"zone": _zone(TP, BB_DOOR[0], BB_DOOR[1] + 2, 4)}, "condition": ["pd_bb_lacey1", "not:pd_bb_terarium"], "flag": "pd_bb_terarium",
+    "call": ["(The escalators come down into a huge dome under the sea: the Terarium.)"],
+    "cast": [_cast(TP, CYRANO, (BB_DOOR[0] + 3, BB_DOOR[1] + 3),
+                   ["Cyrano: Welcome, welcome! Director Cyrano. Every new student gets my tour of the Terarium - come along!"],
+                   emote=True, stay=True),
+             {"as": 0, "path": [list(_TOUR)], "face": "u", "look": list(_TOUR),
+              "lines": ["Cyrano: The Central Plaza! And all around it, four biomes - Savanna, Coastal, Canyon and Polar - each with its own Pokemon.",
+                        "Cyrano: I've put the Blueberry Pokedex on your phone. And the Pokemon Centers out here look after themselves!"]},
+             {"as": 0, "look": "you", "leave": list(_spot(TP, BB_DOOR[0] + 3, BB_DOOR[1] + 3)),
+              "lines": ["Cyrano: Your first class is in the Coastal Biome, to the northeast. Off you go - and have fun!"]}]})
 # Lacey's class at the Coastal Plaza: catch an Alolan form and show it to the instructor
 BB_COASTAL_PLAZA = (101, 194)   # (the file's subarea_su2bigfourfairy, its middle; the other biomes' plazas the same way)
 BB_PLAZAS = {"SAVANNA_BIOME": (74, 315), "COASTAL_BIOME": BB_COASTAL_PLAZA, "CANYON_BIOME": (241, 235), "POLAR_BIOME": (189, 259)}
@@ -4652,6 +4824,19 @@ _D1.setdefault("scenes", []).append({
                     "Carmine: Drayton wants you in the Cafeteria. I'll come too."])]})
 # The Cafeteria: the Elite Four and the Champion - Kieran - vote on the exchange student
 BB_CAFE_TABLE = _spot(BB_CAFE, 6, 9)
+# (G12 12-14: the vote played - the Elite Four round the table, Kieran walks in last)
+BB_CAFE.setdefault("scenes", []).append({
+    "trigger": "talk", "who": "Drayton", "condition": ["pd_bb_dorm", "not:pd_bb_cafe"], "flag": "pd_bb_cafe",
+    "cast": [{"person": "Drayton", "lines": ["Drayton: Yo. Meet the BB League's Elite Four - Crispin, Amarys, Lacey, and me."]},
+             _here(BB_CAFE, "sheet:g5_crispin.png", (BB_CAFE_TABLE[0] - 2, BB_CAFE_TABLE[1]), ["Crispin: Fire it up! A new challenger!"], stay=True),
+             _here(BB_CAFE, "sheet:g5_amarys.png", (BB_CAFE_TABLE[0] + 2, BB_CAFE_TABLE[1]), ["Amarys: ...Hello."], stay=True),
+             _here(BB_CAFE, LACEY, (BB_CAFE_TABLE[0], BB_CAFE_TABLE[1] - 2), ["Lacey: Welcome! The League Club decides by vote."], stay=True),
+             {"person": "Drayton", "lines": ["Drayton: The League Club votes on whether an exchange student can join. And the Champion gets the last word."]},
+             _cast(BB_CAFE, KIERAN_CH, (BB_CAFE_TABLE[0] + 4, BB_CAFE_TABLE[1] + 4), ["Kieran: ..."], stay=True),
+             _here(BB_CAFE, CARMINE, (BB_CAFE_TABLE[0] - 3, BB_CAFE_TABLE[1] + 2), ["Carmine: Kieran?! You're the Champion?"], stay=True),
+             {"as": 5, "lines": ["Kieran: Let them join. Then I'll beat them in front of everyone."], "leave": list(_spot(BB_CAFE, BB_CAFE_TABLE[0] + 4, BB_CAFE_TABLE[1] + 4))}],
+    "event": {"lines": ["Drayton: That's a yes! Go sign up at the front desk."], "flag": "pd_bb_cafe",
+              "travel": "TERARIUM_CENTRAL_PLAZA", "land": ["entrance", BB_DESK[0] + 1, BB_DESK[1] + 1]}})
 _add(BB_CAFE, *BB_CAFE_TABLE, [
     {"text": "Drayton", "action": "EVENT", "_look": DRAYTON, "condition": ["pd_bb_dorm", "not:pd_bb_cafe"], "event": {
         "lines": ["Drayton: Yo. Meet the BB League's Elite Four - Crispin, Amarys, Lacey, and me.",
@@ -4700,6 +4885,17 @@ def _coach_battle(key, name, tid, sprite):
     return b
 
 
+# G9 (12-15): five coaches give three Herba Mystica each the first time you beat them (Bulbapedia's Herba Mystica page)
+_COACH_HERB = {"katy": "SWEET_HERBA_MYSTICA", "tyme": "BITTER_HERBA_MYSTICA", "larry": "SALTY_HERBA_MYSTICA",
+               "saguaro": "SOUR_HERBA_MYSTICA", "kofu": "SPICY_HERBA_MYSTICA"}
+
+
+def _coach_herbs(ck, b):
+    if ck in _COACH_HERB:
+        b["rewards"] = dict(b.get("rewards") or {}, **{_COACH_HERB[ck]: 3})
+    return b
+
+
 # (those who stand nowhere else in Paldea by this name; the school nurse is Miriam's own look)
 _COACH_OWN = {"jacq": "sheet:g5_jacq.png", "miriam": "sheet:g5_miriam.png",   # (12-13: Miriam's own, Sprites 8e34fad12)
               **{_c: "sheet:pd_%s.png" % _c for _c in ("raifort", "saguaro", "salvatore", "tyme")}}
@@ -4710,7 +4906,7 @@ for (_ck, _cn, _ct, _cs), _at in zip(_bbc.COACHES, _COACH_AT):
     _add(BB_CLUB, _cx, _cy, [
         {"text": _cn, "action": "EVENT", "_look": _lk, "condition": [_bbc.coach_flag(_ck), "not:pd_bb_cbeat_" + _ck] + _lc,
          "event": {"lines": ["%s: Thanks for the invite! I'm one of the club's special coaches now. Let's battle - doubles, Blueberry style!" % _cn],
-                   "flag": "pd_bb_cbeat_" + _ck, "heal": True, "battle": _coach_battle(_ck, _cn, _ct, _cs)}}
+                   "flag": "pd_bb_cbeat_" + _ck, "heal": True, "battle": _coach_herbs(_ck, _coach_battle(_ck, _cn, _ct, _cs))}}
         for _lk, _lc in _looks] + [
         # (12-12: again once a day - Scarlet's coaches battle you as often as you ask)
         {"text": _cn, "action": "EVENT", "_look": _lk, "condition": ["pd_bb_cbeat_" + _ck] + _lc,
@@ -4735,6 +4931,39 @@ _add(BB_CLUB, *_spot(BB_CLUB, 23, 10), [
 # Amarys's: the Canyon's flying course; Lacey's: her five questions (a wrong one, a student's battle); Drayton's: three
 # students who battle only Pokemon caught in the Terarium.
 CRISPIN, AMARYS = "sheet:g5_crispin.png", "sheet:g5_amarys.png"   # (12-13: their own, dev/builders/paldea_walkers.py)
+# The Item Printer (G10 12-15, Bulbapedia: Reese of the Science Club, in the League Club Room; 200 BP installs it -
+# src/world/paldea_printer.py). Her spot is ours; her sheet a Blueberry student's stand-in (skip list).
+_add(BB_CLUB, *_spot(BB_CLUB, 30, 13), {"text": "Reese", "action": "EVENT", "_look": "sheet:g5_student_blueberry_f1.png",
+                                        "condition": ["pd_bb_club"], "event": {"world": "paldea_printer"}})
+# Synclaire and the Synchro Machine (G11 12-15, Bulbapedia: from Synclaire in the Central Plaza after her trial test, once
+# The Indigo Disk is done - here once Terapagos is caught). Her spot is ours; her sheet a Blueberry student's stand-in (skip list).
+_add(TP, *_spot(TP, BB_DOOR[0] - 4, BB_DOOR[1] + 4), [
+    {"text": "Synclaire", "action": "EVENT", "_look": "sheet:g5_student_blueberry_f2.png", "condition": ["pd_ud_done"],
+     "event": {"world": "paldea_synchro"}}])
+# The League Club Room's rematches (G4 12-14, Bulbapedia's Lacey / Drayton / Crispin / Amarys / Carmine / Kieran pages):
+# once Terapagos is caught, the BB Elite Four battle you here once a day with their Elite Four teams; after Mochi Mayhem
+# Carmine and Kieran come too, with their Club Room teams (Lv 82-87; not in the file's table read, so built from the
+# pages). Nemona, Arven and Penny are the coaches above. Scarlet has them drop in "sometimes"; ours are always there.
+BBT["club_kieran"] = dict(BBT["brother_02_01"], levels=[85, 85, 86, 86, 86, 87])
+BBT["club_carmine"] = {"name": "Carmine", "team": [262, 733, 877, 38, 560, 1013], "levels": [82, 82, 82, 82, 82, 83],
+                       "held": [None, None, "FOCUS_SASH", None, None, "OCCA_BERRY"],
+                       "moves": [["SUPER-FANG", "HOWL", "YAWN", "SUCKER-PUNCH"], ["BEAK-BLAST", "THROAT-CHOP", "FLAME-CHARGE", "DUAL-WINGBEAT"],
+                                 ["AURA-WHEEL", "LASH-OUT", "THUNDER-WAVE", "SEED-BOMB"], ["FLAMETHROWER", "EXTRASENSORY", "WILL-O-WISP", "DISABLE"],
+                                 ["BRICK-BREAK", "CRUNCH", "ICE-PUNCH", "BULK-UP"], ["MATCHA-GOTCHA", "HEX", "STUN-SPORE", "SCALD"]],
+                       "tera": [None, None, None, None, None, "GRASS"]}
+for (_rn, _rt, _rs, _rl, _rc), _rat in zip((
+        ("Lacey", "fairy4_02_02", "lacey.png", LACEY, "pd_ud_done"), ("Drayton", "dragon4_02_01", "drayton.png", DRAYTON, "pd_ud_done"),
+        ("Crispin", "hono4_02_01", "crispin.png", CRISPIN, "pd_ud_done"), ("Amarys", "hagane4_02_01", "amarys.png", AMARYS, "pd_ud_done"),
+        ("Carmine", "club_carmine", "carmine.png", CARMINE, "pd_mochi_done"), ("Kieran", "club_kieran", "kieran.png", KIERAN_CH, "pd_mochi_done")),
+        ((3, 6), (6, 6), (9, 6), (12, 6), (4, 11), (8, 11))):
+    _rx, _ry = _spot(BB_CLUB, *_rat)
+    _add(BB_CLUB, _rx, _ry, {"text": _rn, "action": "EVENT", "_look": _rl, "condition": [_rc], "event": {
+        "lines": ["%s: Hey! Up for today's battle? Club rules - one a day!" % _rn], "daily": True,
+        "flag": "pd_bb_re_" + _rn.lower(), "heal": True,
+        "done": ["%s: That was a good one. Same time tomorrow?" % _rn],
+        "battle": _bb_battle(_rt, "PKMN_TRAINER", _rs, ["%s: Whew! You're still the strongest in the club." % _rn])}})
+    BB_CLUB.setdefault("moves", {})["%d,%d" % (_rx, _ry)] = {"m": "face", "d": "d"}
+
 _STU = {"m": ["sheet:g5_student_blueberry_m%d.png" % i for i in (1, 2, 3, 4)], "f": ["sheet:g5_student_blueberry_f%d.png" % i for i in (1, 2, 3, 4)]}
 
 
@@ -4891,7 +5120,7 @@ _add(BB_HALL, BB_DESK[0] + 2, BB_DESK[1], [
                               ["Kieran: ...No. No way. I... lost again?",
                                "Drayton: That's it! We've got a new Champion! Here - the League's prize. A Master Ball!"],
                               ["Kieran: See? I'm the strongest now!"]), rewards={"balls": 25, "MASTER_BALL": 1})}},
-    _say("Kieran", "Kieran: ...Leave me alone.", _look=KIERAN_CH, condition=["bb_league_champion"])])
+    _say("Kieran", "Kieran: ...Leave me alone.", _look=KIERAN_CH, condition=["bb_league_champion", "not:pd_mochi_done"])])   # (G4: the Club Room after)
 
 # Jordan 12-08 (kanto_handoff/standin_sprites/README.md): a basic trainer class with no Paldea art of its own takes
 # Black 2's own class sprite - the b2_c walking sheet and the b2_ battle picture (Unova's class->sheet pairs) - not a
@@ -5254,7 +5483,7 @@ _EX = (BB_HALL_LOBBY[0] - 3, BB_HALL_LOBBY[1] + 6)
 _add(BB_HALL, *_EX, {"text": "Briar", "action": "EVENT", "_look": BRIAR, "condition": ["pd_ud_brief", "not:pd_ud_trip"],
                      "event": {"lines": ["Briar: Everyone here? Kieran, Carmine... and our Champion. Then let's go!",
                                          "Carmine: Area Zero, here we come.",
-                                         "(A long flight later, the four of you climb down into the Great Crater, to the Zero Lab's door.)"],
+                                         "(A long flight later, the four of you climb down into the Great Crater...)"],
                                "flag": "pd_ud_trip", "travel": "PALDEA_AREA_ZERO_DEPTHS", "land": [None, UD_LAND[0], UD_LAND[1]]}})
 _add(BB_HALL, _EX[0] - 1, _EX[1], _say("Carmine", "Carmine: Briar's buzzing. Talk to her when you're ready to go.", _look=CARMINE,
                                        condition=["pd_ud_brief", "not:pd_ud_trip"]))
@@ -5271,6 +5500,13 @@ for _dx, (_who, _lk, _ln) in zip((-2, -1, 1), (("Briar", BRIAR, "Briar: The Zero
                                               ("Carmine", CARMINE, "Carmine: Creepy down here. Let's get the door open."),
                                               ("Kieran", KIERAN_CH, "Kieran: Hurry up."))):
     _add(ZD, UD_LAND[0] + _dx, UD_LAND[1] + 1, _say(_who, _ln, _look=_lk, condition=["pd_ud_trip", "not:pd_ud_open"]))
+# (G12 12-14: the climb down played - the three of them come down the slope behind you to the Zero Lab's door)
+ZD.setdefault("scenes", []).append({
+    "trigger": "enter", "condition": ["pd_ud_trip", "not:pd_ud_landed"], "flag": "pd_ud_landed",
+    "cast": [_cast(ZD, BRIAR, (UD_LAND[0] - 2, UD_LAND[1] + 6),
+                   ["Briar: The Great Crater... and the Zero Lab! The Professor's own lab. I can't believe I'm here!"], stay=True),
+             _cast(ZD, CARMINE, (UD_LAND[0] - 1, UD_LAND[1] + 7), ["Carmine: Creepy down here. That's the door, right? Let's get it open."], stay=True),
+             _cast(ZD, KIERAN_CH, (UD_LAND[0] + 1, UD_LAND[1] + 7), ["Kieran: ...Hurry up."])]})
 # the lab's hall: the lift goes further down
 LAB.setdefault("scenes", []).append({
     "trigger": "enter", "condition": ["pd_ud_lab", "not:pd_ud_open"], "flag": "pd_ud_open",
@@ -5740,14 +5976,30 @@ for _g, _pts in _SPOTS["towers"].items():
                                     "legend": {"id": 999, "name": "Gimmighoul", "level": 5 + 5 * (len(CHESTS) % 9),
                                                "victory_flag": _fl}}})
         CHESTS.append((_g, _x, _y))
+# (G3 12-14: Scarlet's Roaming Form Gimmighoul - 1-3 coins each, once a day by the real clock; Scarlet's wander every town and
+#  sight, ours sit by each mainland town's Center, and the Ten Sights' two each come on top in Scarlet.)
+ROAMERS = []
+for _g in ("CABO_POCO", "LOS_PLATOS", "MESAGOZA_WEST", "MESAGOZA_EAST", "MESAGOZA_PLAZA", "ARTAZON", "LEVINCIA", "CORTONDO",
+           "CASCARRAFA", "PORTO_MARINADA", "ZAPAPICO", "MEDALI", "MONTENEVERA", "ALFORNADA", "DALIZAPA", "GLASEADO"):
+    _hit = [(x, y) for g, x, y in TM_MACHINES if g == _g]
+    if not _hit or _g in [r[0] for r in ROAMERS]:
+        continue
+    _m = _BY_ANY[_g]
+    _x, _y = _spot(_m, _hit[0][0] - 3, _hit[0][1] + 2)
+    _fl = "pd_roamer_%d" % (len(ROAMERS) + 1)
+    _add(_m, _x, _y, {"text": "Gimmighoul", "action": "EVENT", "_look": "mon:999", "no_tag": True,
+                      "event": {"world": "paldea_others", "roamer": True, "daily": True, "flag": _fl,
+                                "lines": ["(A little Gimmighoul with a coin on its back! It dropped its coins and scurried off!)"],
+                                "done": ["(The Gimmighoul isn't here. It'll be back tomorrow, coin and all.)"]}})
+    ROAMERS.append((_g, _x, _y))
 _x, _y = next((x, y) for g, x, y in TM_MACHINES if g == "ZAPAPICO")
 _add(ZP, *_spot(ZP, _x + 6, _y + 4), {"text": "Armor Collector", "action": "EVENT", "_look": "sheet:kx_clerk.png",
                                       "event": {"world": "paldea_others", "swap": True, "gives": ["AUSPICIOUS_ARMOR", "MALICIOUS_ARMOR"]}})
 _add(OFFICE, 7, 5, [{"text": "Director Clavell", "action": "EVENT", "_look": "sheet:" + sh,
                      "condition": ["beat_paldea_champion", "not:pd_other_starters"] + INSPECTED + [c],
                      "event": {"world": "paldea_others", "starters": True, "gives": [906, 909, 912]}} for sh, c in CLAVELL])
-for _ids, _who, _post in (((990, 991, 992, 993, 994, 995, 1006, 1008, 1010), _SC, "pd_zero_koraidon"), ((1022, 1023), _SC, "bb_league_champion"),
-                          ((984, 985, 986, 987, 988, 989, 1005, 1007, 1009), _VI, "pd_zero_koraidon"), ((1020, 1021), _VI, "bb_league_champion")):
+for _ids, _who, _post in (((990, 991, 992, 993, 994, 995, 1006, 1008, 1010), _SC, "pd_zero_koraidon"), ((1022, 1023), _SC, "pd_bb_perrin"),
+                          ((984, 985, 986, 987, 988, 989, 1005, 1007, 1009), _VI, "pd_zero_koraidon"), ((1020, 1021), _VI, "pd_bb_perrin")):
     for _i, _pid in enumerate(_ids):
         _m = (ZU, ZL, ZD)[_i % 3] if len(_ids) > 2 else ZD
         _at = _crystal_spots(_m, 5, "")[_i // 3 if len(_ids) > 2 else 3 + _i]
@@ -5758,6 +6010,12 @@ for _g in ("MESAGOZA_WEST", "MESAGOZA_EAST", "MOSSUI_TOWN", "TERARIUM_PLAZA"):  
     _x, _y = next((x, y) for g, x, y in TM_MACHINES if g == _g)                  #  beside these Centers; Scarlet marks its map)
     _add(_BY_ANY[_g], _x + 2, _y + 2, {"text": "Outbreak News", "action": "EVENT", "_look": "sheet:kx_clerk.png",
                                        "event": {"swarm_news": "PALDEA", "lines": []}})
+# The 7-star crystal (G10 12-15): Scarlet's weekly "Unrivaled" event raids on one black crystal of ours by Mesagoza West's
+# Pokemon Center, once you're Champion (src/world/paldea_seven.py; route_encounters reads "seven").
+_x7, _y7 = next((x, y) for g, x, y in TM_MACHINES if g == "MESAGOZA_WEST")
+_add(MW, *_spot(MW, _x7 + 5, _y7 + 3), {"text": "Black Tera Crystal", "action": "MAX_RAID", "no_tag": True, "crystal": "SEVEN_STAR",
+                                         "seven": True,
+                                         "condition": ["pd_tera_orb", "beat_paldea_champion", "world:paldea_raids:SEVEN_STAR"]})
 
 
 # ---- F11b (paldea-2 12-12): Snacksworth inside Blueberry's front doors once the Indigo Disk's story is told (the file stands
@@ -5789,6 +6047,14 @@ _spec = _ilu.spec_from_file_location("paldea_looks", os.path.join(os.path.dirnam
 _looks = _ilu.module_from_spec(_spec)
 _spec.loader.exec_module(_looks)
 _looks.portraits(MAPS)
+# G8 (12-15): where a picnic can be set up, as in Scarlet - out in the fields (zones a_w, a_r, and Kitakami's a_su), not
+# in towns or Team Star's bases (src/world/paldea_picnic.py). Each map's geo entry by its 3D picture, P_<name>.png.
+_NO_PICNIC = ("MOSSUI_TOWN", "KITAKAMI_HALL", "LEAGUE", "LEAGUE_ROOF")   # (the League: its grounds, a building's)
+for _m in MAPS.values():
+    _pn = os.path.basename(str(((_m.get("roofs") or {}).get("_picture") or {}).get("f") or ""))[2:-4]
+    _gz = str((GEO.get(_pn) or {}).get("zone") or "")
+    if _gz.startswith(("a_w", "a_r", "a_su")) and not _pn.endswith("_BASE") and _pn not in _NO_PICNIC and (GEO.get(_pn) or {}).get("outdoor"):
+        _m["picnic"] = True
 for _m in MAPS.values():
     _m["art"] = ["".join(r) for r in _m["art"]]
     for _rm in (_m.get("rooms") or {}).values():

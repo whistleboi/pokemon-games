@@ -937,18 +937,24 @@ def _oras_scenes(maps):
             if sc.get("flag") == "hoenn_mom_sendoff":
                 sc["cast"] = cast
                 sc["oras"] = [6, 12]
+                sc["stage3d"] = _oc.stage("z6", [((100, 162), (10, 4)), ((94, 171), (5, 8)), ((106, 171), (14, 8))])   # (by the
+                #  scene's own spots - ORAS's north way out and the two doors - not every door of the town: they put you on the truck)
     if m:
         # The truck (G11 part 3; ORAS zone 5, scripts 1/3: you step east out of the moving truck's back, then Mom, zone 6
         # script 13, greets you outside and goes in). The truck is Emerald's own (object 94, read from the game by
         # hoenn_rom_tools/em_obj.py) at Emerald's own spot by your house, (2,10); you start at its open back (REGION_START
         # "start_pos"), and it stays till you've been out to Route 101.
         gone = {"flag_condition": "hoenn_birch_chased"}
+        # In 3D (oras_stage): ORAS's Littleroot has its own truck, on the east side (Emerald's is on the west), so ours is
+        # left off the stage and the scene plays on the open ground before your house, where ORAS's Mom waits, at ORAS's own
+        # scale (one tile a tile).
+        truck3d = _oc.stage("z6", [((99, 174), (4, 10)), ((100, 175), (5, 11))], hide=["ow:em:truck"])
         m.setdefault("barred", []).extend([
             {"tiles": [[2, 10]], "look": "ow:em:truck", "until": gone, "lines": ["The moving truck. The movers are still unloading boxes."]},
             {"tiles": [[1, 9], [2, 9], [3, 9], [1, 10]], "look": "unseen", "until": gone, "lines": ["The moving truck."]}])
         m.setdefault("scenes", []).insert(0, {
             "trigger": "enter", "condition": ["not:received_starter_hoenn", "not:hoenn_birch_chased"], "flag": "hoenn_truck_intro",
-            "oras": [5, 1], "cast": [
+            "oras": [5, 1], "stage3d": truck3d, "cast": [
                 {"you_by": [[1, 0]], "face": "r"},
                 {"sheet": "b2_mom.png", "from": [5, 9], "to": "player", "leave": [5, 9], "lines": [
                     "Mom: {player_name}, we're here! This is Littleroot Town, our new home in Hoenn.",
@@ -966,7 +972,8 @@ def _oras_scenes(maps):
             1: ["Professor Birch: You there! Please, help me! This Poochyena won't leave me be! In my bag - grab a Pok\u00e9 Ball!"],
         }, start={5: (6, 15), 2: (5, 15)})
         m.setdefault("scenes", []).insert(0, {"trigger": "enter", "condition": "not:received_starter_hoenn",
-                                              "flag": "hoenn_birch_chased", "cast": cast, "oras": [23, 1]})
+                                              "flag": "hoenn_birch_chased", "cast": cast, "oras": [23, 1],
+                                              "stage3d": _oc.stage("z23", [((95, 147), (9, 13)), ((105, 157), (15, 19))])})
         for bar in m.get("barred") or []:      # (Birch and the Poochyena stand where the chase left them; the bag too)
             if bar.get("look") in ("sheet:em_64.png", "mon:261", "ow:em:bag"):
                 bar["when"] = {"flag_condition": "hoenn_birch_chased"}
@@ -993,6 +1000,7 @@ def _oras_scenes(maps):
         m.setdefault("scenes", []).insert(0, {
             "trigger": "enter", "condition": "hoenn_wally_lesson", "flag_condition": "not helped_wally",
             "flag": "hoenn_wally_caught", "cast": cast, "oras": [24, 6],
+            "stage3d": _oc.stage("z24", [((120, 136), (1, 8)), ((130, 146), (8, 15))]),
             "event": {"lines": ["Norman: Wally, you caught a Pok\u00e9mon on your own. Well done!",
                                 "Wally: I'll take good care of Ralts. Thank you both! I'm off to Verdanturf now.",
                                 "Norman: {player_name}, I'm a Gym Leader. Earn four badges, then come and challenge me.",
@@ -1044,6 +1052,12 @@ def _oras_scenes(maps):
             if sc.get("flag") == "rusturf_briney_thanks":
                 sc["cast"] = cast
                 sc["oras"] = [75, 3]
+                sc["stage3d"] = _oc.stage("z75", [((14, 20), (4, 10)), ((39, 34), (18, 20)), ((59, 27), (29, 16))], indoor=True)
+    # (In 3D, oras_stage: the Museum's upstairs is ORAS zone 274, the Space Center's control room zone 338 - our floor's
+    # walls onto ORAS's room's walls.)
+    STAGE_ROOMS = {
+        "HOENN_OCEANIC_MUSEUM": _oc.stage("z274", [((5, 8), (0, 2)), ((25, 24), (19, 8))], indoor=True),
+        "HOENN_SPACE_CENTER": _oc.stage("z338", [((8, 8), (0, 2)), ((33, 26), (15, 9))], indoor=True)}
     # Two leaders who only stood at their spots (G11 bundle 3, the story figures): as ORAS has them, they come to you once
     # their people are beaten - the Museum's upstairs (zone 274 script 1) and the Space Center's top floor (zone 333).
     for key, fl, who, beaten, done, flag, lines in (
@@ -1057,7 +1071,8 @@ def _oras_scenes(maps):
         if mm and len(mm.get("floors") or []) > fl:
             mm["floors"][fl].setdefault("scenes", []).insert(0, {
                 "who": "trainer:" + who, "trigger": {"zone": [0, 0, 60, 60]}, "condition": beaten + ["not:" + done],
-                "flag": flag, "approach": True, "lines": lines, "then": "talk", "after": "stay"})
+                "flag": flag, "approach": True, "lines": lines, "then": "talk", "after": "stay",
+                "stage3d": STAGE_ROOMS[key]})
     m = maps.get("HOENN_SEAFLOOR_CAVERN")
     if m and len(m.get("floors") or []) >= 10:
         # The Primal awakening (G11 bundle 3; ORAS zone 111 / 110, script 2): the leader, beaten, walks up to the sleeping
@@ -1065,20 +1080,22 @@ def _oras_scenes(maps):
         # gone from its spot) Primal Groudon / Kyogre wakes with a roar and bursts away; the other team's leader runs in
         # with word of the weather up top, and everyone flees. Our cavern's own layout: placed by hand.
         f9 = m["floors"][9]
+        deep3d = _oc.stage("z111", [((18, 16), (17, 38)), ((17, 25), (16, 42))], indoor=True)   # (in 3D: the sleeping one and the
+        #  leader's spot on ORAS's own cavern, zone 111's people 1 and 0)
         for bar in f9.get("barred") or []:
             w = bar.get("when") or {}
             if "not:seafloor_awakening_seen" in (w.get("condition") or []):
                 w["condition"] = list(w["condition"]) + ["not:seafloor_orb_raised"]
         f9["scenes"] = [sc for sc in f9.get("scenes") or [] if sc.get("flag") != "seafloor_awakening_seen"] + [
             {"trigger": {"zone": [3, 30, 24, 44]}, "condition": ["seafloor_cavern_cleared", "not:seafloor_awakening_seen"],
-             "flag_condition": "not seafloor_orb_raised", "flag": "seafloor_orb_raised", "oras": [111, 2], "cast": [
+             "flag_condition": "not seafloor_orb_raised", "flag": "seafloor_orb_raised", "oras": [111, 2], "stage3d": deep3d, "cast": [
                 {"sheet": "@leader", "from": [9, 42], "path": [[10, 42], [13, 42], [16, 42]], "face": "u", "look": [17, 38],
                  "stay": True, "lines": ["{leader}: You beat me... but it changes nothing now.",
                                          "{leader}: Behold - the super-ancient {legend}, asleep beneath the sea since the world was young."]},
                 {"as": 0, "wait": 20, "lines": ["{leader}: {legend}! Take the power of the {orb}, and become what you once were!"]},
                 {"as": 0, "fade": 40, "lines": ["The {orb} blazes with light!"]}]},
             {"trigger": {"zone": [3, 30, 24, 44]}, "condition": ["seafloor_orb_raised", "not:seafloor_awakening_seen"],
-             "flag": "seafloor_awakening_seen", "shake": True, "oras": [111, 2], "cast": [
+             "flag": "seafloor_awakening_seen", "shake": True, "oras": [111, 2], "stage3d": deep3d, "cast": [
                 {"sheet": "@legend_primal", "from": [17, 38], "stay": True,
                  "lines": ["Primal {legend} has awoken! Its roar shakes the whole cavern!"]},
                 {"sheet": "@leader", "from": [16, 42], "face": "u", "stay": True,
@@ -1099,11 +1116,12 @@ def _oras_scenes(maps):
         # flying off, Steven's uneasy feeling, then in the island's heart the grunt (ORAS: a multi battle with Steven; ours:
         # the grunt alone), and this story's Eon comes down to you (hoenn.event "eon_gift"), and home the way you came.
         beach, heart = m["floors"][0], m["floors"][1]
+        heart3d = _oc.stage("z214", [((23, 20), (13, 12)), ((24, 21), (14, 13))])   # (in 3D: the heart's sandy clearing on ORAS's island)
         m.setdefault("figure_floors", {}).update({"Team Grunt (Southern Island)": 1, "SEEK THE EON POKEMON": 1})   # (the grunt
         #  stood on the beach floor: a map of floors names nobody's floor, and the default is the first)
         beach.setdefault("scenes", []).insert(0, {
             "trigger": "enter", "condition": ["hoenn_eon_flight", "not:got_mega_bracelet"], "flag": "hoenn_eon_island_landed",
-            "oras": [214, 2], "cast": [
+            "oras": [214, 2], "stage3d": _oc.stage("z214", [((24, 29), (15, 21)), ((25, 30), (16, 22))]), "cast": [
                 {"sheet": "em_134.png", "from": [15, 21], "face": "l", "stay": True, "lines": [
                     "Steven: Here we are - Southern Island. Thank you, both of you."]},
                 {"sheet": "@eon", "from": [13, 21], "face": "r", "stay": True, "emote": True},
@@ -1118,10 +1136,11 @@ def _oras_scenes(maps):
             "who": "trainer:Team Grunt (Southern Island)", "trigger": {"zone": [8, 6, 19, 17]},
             "condition": ["hoenn_eon_flight", "not:southern_island_grunt_beaten"], "flag": "southern_island_grunt_met",
             "approach": True, "lines": ["Grunt: Hah! The boss wants the Pok\u00e9mon of this island, and nobody's stopping me!"],
+            "stage3d": heart3d,
             "then": "talk", "after": "leave", "exit": [14, 17]})   # (off by the path back to the beach)
         heart["scenes"].insert(1, {
             "trigger": {"zone": [8, 6, 19, 17]}, "condition": ["southern_island_grunt_beaten", "not:got_mega_bracelet"],
-            "flag": "hoenn_eon_met", "oras": [214, 3], "cast": [
+            "flag": "hoenn_eon_met", "oras": [214, 3], "stage3d": heart3d, "cast": [
                 {"sheet": "em_134.png", "from": [14, 17], "to": "player", "stay": True, "lines": [
                     "Steven: Well battled. They won't trouble this island again."]},
                 {"sheet": "@eon", "from": [13, 7], "to": "player", "emote": True, "stay": True, "lines": [
@@ -1135,6 +1154,9 @@ def _oras_scenes(maps):
     _delta_a(maps)
     _delta_b(maps)
     _delta_c(maps)
+    _delta_d(maps)
+    _delta_stages(maps)
+    _g11_stages(maps)
     for _m in maps.values():   # (the Delta scenes' people speak again and stay on - "as" without "stay" would walk them off
         for _part in [_m] + list((_m.get("rooms") or {}).values()) + list(_m.get("floors") or []):   # after their line)
             for _sc in _part.get("scenes") or []:
@@ -1142,6 +1164,125 @@ def _oras_scenes(maps):
                     for _c in _sc.get("cast") or []:
                         if _c.get("as") is not None and len(_c) > 1:
                             _c.setdefault("stay", True)
+
+
+def _g11_stages(maps):
+    """G11 bundle 4 (12-15): the early story's walked scenes on Omega Ruby's own places (oras_stage; zones from
+    oras_map_tools/scene_stages.py), and Birch's lab played out - the Pokedex and Poke Balls after Route 103 (ORAS zone
+    227 script 4: you walk up, Birch at his desk, the rival at his side hands you the Balls). Fits by each place's ways
+    out and doors; Route 103 at one tile a tile round the rival's clearing."""
+    from . import oras_cast as _oc
+    lab3d = _oc.stage("z227", [((7, 9), (0, 2)), ((20, 22), (12, 12))], indoor=True)   # (the lab's corners)
+    lab = ((maps.get("LITTLEROOT_TOWN") or {}).get("rooms") or {}).get("lab")
+    if lab is not None:
+        lab.setdefault("scenes", []).insert(0, {
+            "trigger": "enter", "condition": ["hoenn_rival_103", "not:received_pokedex_hoenn"], "flag": "hoenn_lab_dex_scene",
+            "oras": [227, 4], "stage3d": lab3d, "cast": [
+                {"you_by": [[0, -1], [0, -1], [0, -1], [0, -1]], "face": "u"},
+                {"person": "Professor Birch", "lines": [
+                    "Professor Birch: {player_name}! {rival_name} told me all about your battle on Route 103.",
+                    "Professor Birch: Only a few days with your partner and already that strong. Then you should have this!"]},
+                {"sheet": "@rival", "from": [8, 4], "path": [[7, 4], [7, 5]], "face": "l", "lines": [
+                    "{rival_name}: And these are from me. You can't catch anything without Pok\u00e9 Balls!"]},
+                {"as": 2, "path": [[7, 6], [7, 9], [7, 11], [6, 12]], "lines": [
+                    "{rival_name}: I'm off to fill my own Pok\u00e9dex. Don't fall behind, {player_name}!"]}],
+            "event": {"lines": ["{player_name} received a Pok\u00e9dex and 10 Pok\u00e9 Balls!",
+                                "Professor Birch: It records every Pok\u00e9mon you meet. Fill it up for me!",
+                                "Professor Birch: Your dad is in Petalburg City, west past Route 102. Go and see him!"],
+                      "flag": "received_pokedex_hoenn", "gift_item": {"balls": 10}}})
+    stages = {
+        "OLDALE_TOWN": _oc.stage("z7", _oc.zone_pairs(7)),
+        "HOENN_ROUTE_103": _oc.stage("z25", [((101, 53), (10, 3)), ((111, 58), (20, 8))]),
+        "HOENN_PETALBURG_WOODS": _oc.stage("z82", [((26, 19), (14, 5)), ((28, 64), (16, 38)), ((53, 64), (36, 38))]),
+        "HOENN_ROUTE_104": _oc.stage("z26", [((106, 269), (5, 18)), ((113, 284), (10, 30))]),   # (the north half, ORAS zone 26:
+        #  the Flower Shop's door and the woods' north way in)
+        "HOENN_ROUTE_101": _oc.stage("z23", [((95, 147), (9, 13)), ((105, 157), (15, 19))]),
+        "HOENN_ROUTE_102": _oc.stage("z24", [((120, 136), (1, 8)), ((130, 146), (8, 15))]),
+        "PETALBURG_CITY": _oc.stage("z13", _oc.zone_pairs(13))}
+    # Bundle 5 (12-15): the mid-game's walked scenes. Towns and routes by their doors / ways out (oras_cast.zone_pairs,
+    # else by hand from a top view of the stage: ORAS spot -> ours); a room or floor by its own corners or the scene's
+    # spot. Left flat: Mauville (Emerald's town, ORAS's is a covered mall) and the Battle Frontier (Emerald's; ORAS has none).
+    hide = {"OMEGA_RUBY": _oc.stage("z171", [((40, 70), (17, 12)), ((50, 75), (27, 17))], indoor=True),
+            "ALPHA_SAPPHIRE": _oc.stage("z94", [((40, 70), (17, 12)), ((50, 75), (27, 17))], indoor=True)}
+    stages.update({
+        "HOENN_RUSTURF_TUNNEL": _oc.stage("z75", [((14, 20), (4, 10)), ((39, 34), (18, 20)), ((59, 27), (29, 16))], indoor=True),
+        ("HOENN_ROUTE_110", "floor", 0): _oc.stage("z33", [((57, 84), (34, 55)), ((67, 94), (44, 65))]),   # (ORAS's rival by the water)
+        "HOENN_ROUTE_111": _oc.stage("z37", [((222, 206), (13, 113)), ((232, 216), (23, 123))]),   # (the Winstrates' door)
+        "HOENN_ROUTE_112": _oc.stage("z39", _oc.zone_pairs(39)),
+        "HOENN_ROUTE_113": _oc.stage("z40", [((254, 89), (33, 5)), ((338, 100), (88, 9)), ((222, 100), (0, 10))]),
+        "HOENN_ROUTE_114": _oc.stage("z41", _oc.zone_pairs(41)),
+        ("HOENN_METEOR_FALLS", "floor", 0): _oc.stage("z71", [((20, 64), (6, 39)), ((58, 35), (27, 18)), ((41, 27), (12, 12))], indoor=True),
+        "HOENN_MT_CHIMNEY": _oc.stage("z83", [((31, 61), (17, 36)), ((41, 71), (27, 46))]),
+        "HOENN_ROUTE_118": _oc.stage("z45", [((81, 96), (0, 9)), ((199, 84), (58, 0)), ((245, 100), (79, 11))]),
+        "HOENN_ROUTE_119": _oc.stage("z46", [((90, 131), (6, 32)), ((155, 99), (39, 8))]),
+        "HOENN_ROUTE_120": _oc.stage("z48", [((91, 100), (0, 8)), ((106, 119), (8, 15)), ((158, 257), (39, 90))]),
+        "HOENN_ROUTE_121": _oc.stage("z50", [((59, 10), (37, 5)), ((1, 17), (0, 9)), ((130, 13), (79, 6))]),
+        ("HOENN_MT_PYRE", "floor", 1): _oc.stage("z91", [((40, 15), (22, 5)), ((38, 62), (22, 31)), ((19, 46), (9, 23))]),
+        "HOENN_ROUTE_123": _oc.stage("z52", [((265, 94), (22, 6)), ((458, 86), (119, 0)), ((240, 100), (0, 11))]),
+        ("HOENN_ROUTE_128", "floor", 0): _oc.stage("z57", [((327, 178), (40, 22)), ((337, 188), (50, 32))]),
+        ("HOENN_TEAM_HIDEOUT", "floor", 2): {"versions": hide},
+        "RUSTBORO_CITY": _oc.stage("z16", _oc.zone_pairs(16)),
+        "SLATEPORT_CITY": _oc.stage("z14", _oc.zone_pairs(14)),
+        ("SLATEPORT_CITY", "room", "shipyard"): _oc.stage("z276", [((2, 3), (0, 1)), ((17, 14), (20, 14))], indoor=True),
+        "FALLARBOR_TOWN": _oc.stage("z10", _oc.zone_pairs(10)),
+        "FORTREE_CITY": _oc.stage("z17", _oc.zone_pairs(17)),
+        "LILYCOVE_CITY": _oc.stage("z18", _oc.zone_pairs(18)),
+        "MOSSDEEP_CITY": _oc.stage("z19", [((229, 159), (38, 8)), ((230, 172), (37, 17)), ((206, 159), (19, 9))]),
+        "SOOTOPOLIS_CITY": _oc.stage("z20", [((90, 59), (43, 31)), ((35, 59), (17, 29)), ((61, 70), (31, 32)), ((29, 17), (9, 6)),
+                                              ((89, 23), (45, 6)), ((25, 34), (9, 17)), ((94, 40), (44, 17)), ((25, 51), (9, 26)),
+                                              ((110, 58), (53, 28)), ((22, 69), (8, 35)), ((104, 52), (48, 25))]),
+        ("EVER_GRANDE_CITY", "room", "league_champion"): _oc.stage("z358", [((20, 12), (6, 5)), ((20, 34), (6, 12)), ((30, 12), (16, 5))], indoor=True),
+        ("EVER_GRANDE_CITY", "room", "hall_of_fame"): _oc.stage("z359", [((15, 58), (7, 16)), ((14, 5), (7, 2)), ((25, 30), (17, 9))], indoor=True)})
+    for key, st in stages.items():
+        k, kind, which = key if isinstance(key, tuple) else (key, None, None)
+        m = maps.get(k) or {}
+        part = m if kind is None else ((m.get("floors") or [])[which] if kind == "floor" and len(m.get("floors") or []) > which
+                                       else (m.get("rooms") or {}).get(which) if kind == "room" else None)
+        for sc in (part or {}).get("scenes") or []:
+            if not sc.get("stage3d") and not str(sc.get("flag", "")).startswith("delta_"):
+                sc["stage3d"] = st
+
+
+def _delta_stages(maps):
+    """The Delta Episode's walked scenes on Omega Ruby's own places (12-15, the hub's 3D pass; src/world/oras_stage.py):
+    each scene's "stage3d" - the zone's map and our tiles onto it, by the town's doors (hoenn_oras_places.json) or, in
+    caves and rooms, by where ORAS's own script stands Zinnia (model 212), Aster (4153) or Steven (182) against ours.
+    The hideout is each version's own: Magma's (zone 174) in Omega Ruby, Aqua's (97) in Alpha Sapphire."""
+    from . import oras_cast as _oc
+    zin = lambda oras, ours: [(oras, ours)]
+    room = dict(indoor=True)
+    sc2 = _oc.stage("z338", [((8, 8), (0, 2)), ((33, 26), (15, 9))], indoor=True)   # (the control room, as G11's)
+    by_flag = {
+        "delta_zinnia_littleroot": _oc.stage("z6", [((100, 162), (10, 4)), ((94, 171), (5, 8)), ((106, 171), (14, 8))]),
+        "delta_rival_keystone": _oc.stage("z226", [((6, 7), (0, 0)), ((17, 15), (8, 7))], **room),
+        "delta_admin_petalburg_met": _oc.stage("z13", _oc.zone_pairs(13)),
+        "delta_steven_call_petalburg": _oc.stage("z13", _oc.zone_pairs(13)),
+        "delta_devon_raid_seen": _oc.stage("z16", _oc.zone_pairs(16)),
+        "delta_shifter_stolen": _oc.stage("z16", _oc.zone_pairs(16)),
+        "delta_devon_story": _oc.stage("z288", [((10, 10), (2, 1)), ((34, 25), (18, 8))], **room),   # (its stairs and far corner)
+        "delta_zinnia_granite_met": _oc.stage("z81", [((20, 7), (8, 9)), ((21, 8), (9, 9))], **room),
+        "got_meteorite_shard": _oc.stage("z81", [((20, 7), (8, 9)), ((21, 8), (9, 9))], **room),
+        "delta_draconid_story": _oc.stage("z72", zin((23, 4), (10, 3)), **room),
+        "delta_admin_space_glimpse": _oc.stage("z19", [((229, 159), (38, 8)), ((230, 172), (37, 17)), ((206, 159), (19, 9))]),
+        "delta_wallace_sootopolis": _oc.stage("z20", [((90, 59), (43, 31)), ((35, 59), (17, 29)), ((61, 70), (31, 32)), ((29, 17), (9, 6)), ((89, 23), (45, 6)), ((25, 34), (9, 17)),
+                                                         ((94, 40), (44, 17)), ((25, 51), (9, 26)), ((110, 58), (53, 28)), ((22, 69), (8, 35)), ((104, 52), (48, 25))]),   # (its doors)
+        "delta_hideout_keystone": {"versions": {"OMEGA_RUBY": _oc.stage("z174", zin((22, 53), (24, 11)), **room),
+                                                "ALPHA_SAPPHIRE": _oc.stage("z97", zin((20, 52), (24, 11)), **room)}},
+        "delta_space_center_horde_met": _oc.stage("z337", [((21, 28), (7, 9)), ((35, 11), (13, 1))], **room),
+        "delta_space_center_plan": sc2,
+        "delta_shifter_crushed": sc2,
+        "delta_lorekeeper_told": sc2,
+        "delta_apex_scene": _oc.stage("z181", [((40, 27), (14, 6)), ((40, 23), (14, 2))], **room),
+        "delta_dragon_ascent": _oc.stage("z181", [((40, 27), (14, 6)), ((40, 23), (14, 2))], **room)}
+    pillar = {1: (10, 3), 2: (2, 4), 3: (12, 3), 4: (4, 2), 5: (12, 3)}   # (Zinnia on each floor: ours; ORAS's at (40, 38))
+    for n, at in pillar.items():
+        by_flag["delta_pillar_ch%d" % n] = _oc.stage("z176", zin((40, 38), at), **room)
+    for m in maps.values():
+        for part in [m] + list((m.get("rooms") or {}).values()) + list(m.get("floors") or []):
+            for sc in part.get("scenes") or []:
+                st = by_flag.get(sc.get("flag"))
+                if st is not None and "stage3d" not in sc:
+                    sc["stage3d"] = st
 
 
 def _delta_a(maps):
@@ -1489,6 +1630,71 @@ def _delta_c(maps):
                     {"sheet": "g5_zinnia.png", "from": at, "to": at, "face": "d", "stay": True, "look": at, "lines": lines},
                     {"as": 0, "path": way}, {"as": 0, "look": "you"}]})
 
+
+
+def _delta_d(maps):
+    """G12 bundle D (12-14): the Sky Pillar's apex, in ORAS's order (Walkthrough Part 23): Zinnia and Aster under the meteor
+    shower, she knocks you out and calls Rayquaza; it can't Mega Evolve until your Meteorite Shard lights up and it swallows
+    it; it tests you (SUMMON RAYQUAZA); Zinnia teaches it Dragon Ascent and battles you; then the ride into space
+    (src/states/delta_ride.py) and Deoxys; back on top, the ending (src/states/delta_ending.py). ORAS zone 181's scenes onto
+    Emerald's top floor (floor 7)."""
+    m = maps.get("HOENN_SKY_PILLAR")
+    if not m or len(m.get("floors") or []) < 8:
+        return
+    top = m["floors"][7]
+    top.setdefault("scenes", []).append({
+        "trigger": {"zone": [9, 10, 19, 12]}, "condition": ["delta_pillar_ch5", "not:delta_apex_scene"],
+        "flag": "delta_apex_scene", "oras": [181, 4], "cast": [
+            {"sheet": "g5_zinnia.png", "from": [14, 6], "to": [14, 6], "face": "u", "stay": True, "look": [14, 7]},
+            {"sheet": "mon:293", "from": [13, 6], "to": [13, 6], "face": "u", "stay": True, "concurrent": True},
+            {"as": 0, "lines": ["Streaks of light cross the night sky - the meteor shower has begun."]},
+            {"as": 0, "lines": [
+                "Zinnia: Pretty, isn't it? I used to watch these with someone. My very first Aster.",
+                "Zinnia: Some things you lose, you never get back. I'm not letting this world be one of them."]},
+            {"as": 1, "cry": 293, "lines": ["Aster: Murrr..."]},
+            {"as": 0, "face": "d", "emote": True, "lines": [
+                "Zinnia: Sorry, {player_name}. This next part is mine alone. Aster - Hyper Voice!"]},
+            {"as": 1, "shake": True, "lines": ["A roaring blast of sound! Everything goes dark..."]},
+            {"as": 0, "lines": ["...When you come to, Zinnia is kneeling before the altar."]},
+            {"as": 0, "face": "u", "lines": [
+                "Zinnia: Lord of the sky, guardian of this land - hear me! The Lorekeeper calls you!"]},
+            {"sheet": "mon:384", "from": [14, 2], "to": [14, 4], "face": "d", "stay": True, "cry": 384, "shake": True},
+            {"as": 0, "emote": True, "lines": [
+                "Zinnia: You came...! Now, Rayquaza - Mega Evolve! Stop the meteoroid!"]},
+            {"as": 0, "lines": ["Rayquaza only looks down at her. Nothing happens."]},
+            {"as": 0, "lines": [
+                "Zinnia: No... The stones inside it have faded after all these centuries. It can't change any more...",
+                "Zinnia: Then everything I've done... was for nothing."]},
+            {"as": 0, "lines": ["Your Meteorite Shard starts to glow, bright as a Key Stone!"]},
+            {"as": 2, "emote": True, "cry": 384, "shake": True, "lines": ["Rayquaza swooped down and swallowed the glowing shard!"]},
+            {"as": 0, "face": "d", "emote": True, "lines": [
+                "Zinnia: The power's back in it - I can feel it! Ha... of course it was you, {player_name}.",
+                "Zinnia: But Rayquaza won't fly for just anyone. It wants to see what you're made of. Show it!"]},
+            {"as": 2}, {"as": 0, "path": [[13, 6]], "face": "d"}, {"as": 1}]})
+    top["scenes"].append({
+        "trigger": {"zone": [9, 4, 19, 17]}, "condition": ["rayquaza_awakened", "not:delta_dragon_ascent"],
+        "flag": "delta_dragon_ascent", "oras": [181, 5], "cast": [
+            {"sheet": "g5_zinnia.png", "from": [13, 6], "to": "player", "emote": True, "stay": True, "lines": [
+                "Zinnia: It chose you. ...Good. I knew it would.",
+                "Zinnia: One last thing I can give it - the move the Draconids kept for it alone. Hold still, Rayquaza."],
+             "event": {"teach": {"384": {"move": "DRAGON-ASCENT", "replace": "FLY"}}}},
+            {"as": 0, "lines": [
+                "Zinnia: Dragon Ascent. It'll carry the two of you past the sky.",
+                "Zinnia: Now - the last duty of the last Lorekeeper. Let me see you ride that power. Battle me!"]}],
+        "event": {"flag": "delta_zinnia_defeated", "battle": {
+            "name": "Lorekeeper Zinnia", "class": "ROCKET_LEADER", "sprite": "zinnia.png", "team": [706, 697, 334, 715, 373],
+            "levels": [60, 60, 60, 60, 62], "is_boss_battle": True, "rewards": {"balls": 10},
+            "movesets": {"706": ["DRAGON-PULSE", "MUDDY-WATER", "ICE-BEAM", "THUNDERBOLT"], "697": ["DRAGON-CLAW", "EARTHQUAKE", "STONE-EDGE", "CRUNCH"],
+                         "334": ["DRAGON-PULSE", "FLAMETHROWER", "HYPER-VOICE", "MOONBLAST"], "715": ["DRAGON-PULSE", "AIR-SLASH", "SHADOW-BALL", "SUPER-FANG"],
+                         "373": ["DRAGON-CLAW", "FIRE-FANG", "THUNDER-FANG", "CRUNCH"]},
+            "dialogue": {"player_won": ["Zinnia: Ha! That's the power that'll save Hoenn. I'm sure of it now."],
+                         "player_lost": ["Zinnia: Shake it off. The sky's still waiting for you."]}}}})
+    top["scenes"].append({   # (back from Deoxys: the ending - Zinnia's letter, the montage, the meteor shower, home; on Omega
+        "trigger": {"zone": [0, 0, 40, 40]}, "condition": ["delta_episode_cleared", "not:delta_ending_seen"],   #  Ruby's 3D stages
+        "flag": "delta_ending_seen", "cast": [                                                                  #  with our 2D people,
+            {"sheet": "mon:293", "from": [13, 6], "to": "player", "emote": True, "stay": True, "lines": [         #  Jordan via the hub)
+                "Rayquaza set you down gently on the top of Sky Pillar, and flew off into the clear sky."]}],
+        "event": {"minigame": "delta_ending"}})
 
 def apply(maps):
     _slateport_sub(maps)

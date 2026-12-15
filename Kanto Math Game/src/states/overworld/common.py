@@ -406,6 +406,8 @@ def _start_event_battle(game, area_key, t_info, flag):
     titan_view.start(game, battle, t_info)
     from src.world import paldea_bosses   # (Paldea's Titans, Starmobiles, Terapagos...: the wide named HP bar, its own rules; F8 12-12)
     paldea_bosses.attach(battle, t_info)
+    from src.world import hisui_research   # (Hisui: a Trainer's battle counts for research tasks - moves seen, foes
+    hisui_research.attach(battle)          #  knocked out; nothing elsewhere: G11 12-15)
     return TrainerIntroState(game, sprite, t_info.get("_intro_lines") or ["..."], battle)
 
 
@@ -499,7 +501,8 @@ def _run_story_event(state, key, check, show):
             return
     if ev.get("daily") and ev.get("flag"):  # (once a day, by the real clock: an Apricorn tree; HGSS, Jordan 11-15)
         import datetime
-        today = f"{ev['flag']}@{datetime.date.today().isoformat()}"
+        _n = ev["daily"] if type(ev["daily"]) is int else 1   # ("daily": 7 - once a week: X's Berry trees regrow after 7 days)
+        today = f"{ev['flag']}@{datetime.date.today().isoformat() if _n == 1 else 'w%d' % (datetime.date.today().toordinal() // _n)}"
         for k in [k for k in story.story_flags if k.startswith(ev["flag"] + "@") and k != today]:
             story.story_flags.pop(k)   # (yesterday's picking forgotten: one flag a tree)
         ev = dict(ev, flag=today)
@@ -1271,6 +1274,15 @@ def _run_story_event(state, key, check, show):
             game.change_state(state)
         _say_then(state, list(lines), lambda: game.change_state(PokeFinder(game, snapped, spot=ev.get("spot"), mons=ev.get("mons"))))
         return
+    if ev.get("minigame") == "delta_ending":   # (Hoenn G12 D: the Delta Episode's ending on Omega Ruby's own 3D stages with 2D
+        from src.states.delta_ending import DeltaEnding   #  people - src/states/delta_ending.py; Jordan via the hub 12-14)
+
+        def ended():
+            if hasattr(state, "is_resuming"):
+                state.is_resuming = True
+            game.change_state(state)
+        _say_then(state, list(lines), lambda: game.change_state(DeltaEnding(game, ended)))
+        return
     if ev.get("minigame") == "ultra_warp_ride":   # (USUM's Ultra Warp Ride, from the Ultra Wormhole: src/minigames/ultra_warp_ride.py;
         from src.minigames.ultra_warp_ride import UltraWarpRide, FLAG as _WR   #  Alola batch 14c)
 
@@ -1899,10 +1911,27 @@ def _bp_tutor_unlock(game, move):
 
 
 def _teach_move(game, teach):
-    """A move tutor: {species id: move} for the first party Pokemon that can learn one."""
+    """A move tutor: {species id: move} for the first party Pokemon that can learn one. A move given as {"move", "replace"}
+    goes straight into its moves, in place of "replace" if it knows that (Zinnia's Dragon Ascent for Rayquaza, in place of
+    Fly - Hoenn G12 D, 12-14), even when it could learn it already."""
     from src.pokemon import moves as movelib
     for p in game.story_manager.player_team if teach else []:
         move = teach.get(str(p.id))
+        if isinstance(move, dict):
+            new, old = move.get("move"), move.get("replace")
+            if not new or new in p.moves:
+                continue
+            pool = movelib.move_pool(game, p)
+            if new not in pool:
+                pool.append(new)
+            label = new.replace("-", " ")
+            if old in p.moves:
+                p.moves[p.moves.index(old)] = new
+                return [f"{p.display_name.upper()} forgot {old.replace('-', ' ')} and learned {label}!"]
+            if len(p.moves) < movelib.MAX_MOVES:
+                p.moves.append(new)
+                return [f"{p.display_name.upper()} learned {label}!"]
+            return [f"{p.display_name.upper()} learned {label}! Set its moves in the Summary."]
         pool = movelib.move_pool(game, p) if move else []
         if not move or move in pool:
             continue

@@ -30,6 +30,10 @@ def condition(story, arg):
         r = (getattr(story, "region_rivals", None) or {}).get("LUMIOSE") or {}   #  no pick yet: by look, as Z-A)
         who = str(r.get("character") or ("sd_urbain" if female(story) else "sd_taunie"))
         return who == "sd_" + arg[11:]
+    if arg.startswith("wz_alpha:"):   # (a Wild Zone's fixed Alpha not met today, wz_alpha:<zone>:<k> - gap G10)
+        from src.world import kalos_wild_zones as _wz
+        _a, n, k = arg.split(":")
+        return not (story.story_flags or {}).get(_wz.alpha_flag(int(n), int(k)))
     if arg == "za_mode":   # (Legends Z-A on the Lumiose maps: the Lumiose City region is being played - 12-01)
         return bool((story.story_flags or {}).get("lumiose_active"))
     if arg.startswith("plot:"):   # (a Berry plot's stage, plot:<n>:<stage>: its look, Route 7's Berry fields - Batch 15)
@@ -114,6 +118,15 @@ def event(state, ev, lines, show):
         return _ribbon(state, ev, lines, show)
     if ev.get("safari"):
         return _safari(state, show)
+    if ev.get("wild_zone") is not None:
+        return _wild_zone(state, int(ev["wild_zone"]), show)
+    if ev.get("royale_zone"):
+        return _royale_zone(state, ev["royale_zone"], show)
+    if ev.get("royale_app"):
+        from src.world import kalos_royale
+        return show(kalos_royale.status_lines(state.game.story_manager)) or True
+    if ev.get("bench"):
+        return _bench(state, show)
     if ev.get("battle_test"):
         return _battle_test(state, show)
     if ev.get("plot") is not None:
@@ -202,6 +215,15 @@ def _wild(state, ev, lines, show):
     mon = Pokemon(game.loader.fetch_specific(int(pid)), game.assets, size_mult=3.125)
     mon.level = random.randint(int(lo), int(hi))
     mon.current_hp = mon.get_max_hp()
+    if ev.get("alpha"):   # (a Wild Zone's fixed Alpha, gap G10: stronger, bigger - Pokemon.make_alpha)
+        mon.make_alpha()
+    if ev.get("shiny"):   # (one met Shiny: Z-A's Side Mission 017, the Shiny Mareep - 12-14 gap G9)
+        mon.is_shiny = True
+    if ev.get("flag"):    # (once only, met then gone)
+        game.story_manager.story_flags[ev["flag"]] = True
+    if ev.get("wz_alpha"):   # (a Wild Zone Alpha: gone for today once met, back tomorrow)
+        from src.world import kalos_wild_zones as _wz
+        game.story_manager.story_flags[_wz.alpha_flag(*ev["wz_alpha"])] = True
 
     def go():
         battle = WildBattleState(game, mon, game.story_manager.current_area_key)
@@ -535,15 +557,61 @@ def _course(state, ev, lines, show):
     return True
 
 
+def _royale_zone(state, rz, show):
+    """{"world": "kalos_story", "royale_zone": {"gate", "k"}}: a night Battle Zone Trainer (Z-A Royale; gap G11,
+    src/world/kalos_royale.py) - a battle for points."""
+    from src.world import kalos_royale
+    from src.states.overworld.common import _start_event_battle
+    game = state.game
+    story = game.story_manager
+    g, k = int(rz["gate"]), int(rz["k"])
+    if not kalos_royale.stands(story, g, k):
+        return show(["(The Battle Zone's quiet here now.)"]) or True
+    lead = next((p for p in story.player_team or [] if p and p.current_hp > 0), None)
+    lead_types = [str(t).upper() for t in (getattr(lead, "types", None) or [])]
+    intro = _start_event_battle(game, story.current_area_key, kalos_royale.battle_info(story, g, k), None)
+    battle = getattr(intro, "next_state", None) or intro
+    battle.facility = {"world": "kalos_story", "royale": {"gate": g, "k": k, "lead_types": lead_types}}
+    game.change_state(intro)
+    return True
+
+
+def _bench(state, show):
+    """{"world": "kalos_story", "bench": true}: rest on a Lumiose bench (Z-A) - on to nightfall by day, to morning by night;
+    Lumiose's own clock moves (src/world/game_clock.rest_until; Jordan 12-14)."""
+    from src.world import kalos_royale
+    from src.states.systems.pick_list import PickListState
+    game = state.game
+    story = game.story_manager
+    to_night = kalos_royale.night_id() is None
+    rows = [("REST UNTIL " + ("NIGHTFALL" if to_night else "MORNING"), True), ("NOT NOW", False)]
+
+    def picked(v):
+        if not v:
+            return show(["(You get up again.)"])
+        return show(kalos_royale.rest(story, to_night))
+    game.change_state(PickListState(game, state, "A BENCH", rows, picked))
+    return True
+
+
 def after_battle(game, info, won):
-    """A facility battle of Kalos's own (battle.facility {"world": "kalos_story"}): the Full Course's courses."""
+    """A facility battle of Kalos's own (battle.facility {"world": "kalos_story"}): the Full Course's courses, the Battle
+    Zone's Trainers."""
+    rz = info.get("royale")
+    if rz:
+        from src.world import kalos_royale
+        if not won:
+            return ["(Your team's been looked after. The Battle Zone's still open - try again!)"]
+        story = game.story_manager
+        fainted = any(p and p.current_hp <= 0 for p in story.player_team or [])
+        return kalos_royale.win(story, rz["gate"], rz["k"], rz.get("lead_types") or [], fainted)
     course = info.get("course")
     if not course:
         return []
     i = int(info.get("i", 0))
-    if not won:
-        return ["Rintaro: Ah... the meal ends here, I'm afraid. Your team has been looked after.",
-                "Rintaro: Come back hungry - the full course starts again from the first plate."]
+    if not won:   # (a course's own words for a loss: the Feisty Chespin's three rounds, G9)
+        return list(course.get("lost") or ["Rintaro: Ah... the meal ends here, I'm afraid. Your team has been looked after.",
+                                           "Rintaro: Come back hungry - the full course starts again from the first plate."])
     if i + 1 < len(course["stages"]):
         return lambda: game.change_state(_course_battle(game, course, i + 1))
     game.story_manager.story_flags[course["flag"]] = True
@@ -745,6 +813,21 @@ def _groom(state, show):
         add_style(story, 1)
         show(["Stylist: Voila! %s's new trim is magnifique!" % name, "A trim lasts about five days before it grows out."])
     _pick(state, ["Stylist: Bienvenue! Shall we give your Furfrou a new trim? It's $%d." % TRIM_COST], "WHICH TRIM?", rows, picked)
+    return True
+
+
+def _wild_zone(state, gate, show):
+    """{"world": "kalos_story", "wild_zone": gate}: a Wild Zone gate on Lumiose's streets (Legends Z-A; gap G10) - today's
+    zone of the gate's four, into its fenced park (src/world/kalos_wild_zones.py)."""
+    from src.world import kalos_wild_zones as wz
+    from src.states.overworld import AreaTransitionState
+    game = state.game
+    n = wz.today(game.story_manager, gate)
+    if n is None:
+        return show(["(The Wild Zone gate is shut. A sign: OPENING SOON - Pokemon Research Lab.)"])
+    game.arrive_floor = (wz.area(n), 0, list(wz.ENTRY[n]))
+    game.change_state(AreaTransitionState(game, wz.area(n), initial_message=[
+        "(The gate opens on Wild Zone %d until %s. Pokemon roam free inside - watch out for Alphas!)" % (n, wz.until())]))
     return True
 
 
