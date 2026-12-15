@@ -348,6 +348,10 @@ Opal quiz hook). S12 (Agile/Strong, Frostbite/Drowsy) is Hisui's, nothing of Gal
 ask." Every scene, ride, cutscene or event is an animated 3D stage from Shield's own models with 2D sprites for people
 and Pokemon by default (G2's walk-out, Sonia's crash, Bede vs Hop, the send-off; G14's Eternamax raid; G15's camp...);
 ask the hub only when it's unclear.
+Game assets first (Jordan 12-14): "use the in-game assets. draw our own as a last resort, and ask. explain why the
+original could or should not be used." Shield's own models, textures and UI come first, screens too (the Curry Dex,
+the League Card editor, the Watt shop, marks' ribbons, Alcremie's forms); before drawing our own, ask the hub and say
+why the original can't be used (kanto_handoff/galar_rom_tools reads the file).
 Kept as is (Jordan 12-14): the Diglett hunt at 30 (canon 151), the Swords of Justice footprints at 20 (canon 50). Where
 Jordan ticked both full and light (marks, Dynamax, Alcremie) the full one is built. Still out: online raids, trades and
 Battle Stadium, Rotom Rally's board, the Boutique and the Hairdresser (shop rule).
