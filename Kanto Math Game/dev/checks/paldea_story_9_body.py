@@ -188,6 +188,49 @@ check(flags.get("pd_ryme") and "GHOST" in [str(b).upper() for b in (story.badges
 check(story.inventory.get("TM114"), "TM114 Shadow Ball")
 shot("p31_ryme")
 
+# ---- Hyper Training (12-14, Jordan via the hub): Montenevera's man with an Abomasnow, by the Pokemon Center - a Bottle Cap
+#      works only traded to him (Lv. 50 in Scarlet / Violet), never from the Bag
+from src.pokemon.data import Pokemon as _Pk
+from src.pokemon import items as _il
+_LOW = {"HP": 3, "ATTACK": 5, "DEFENSE": 31, "SPATK": 7, "SPDEF": 9, "SPEED": 11}
+
+
+def _ht_mon(pid, lv):
+    m = _Pk(g.loader.fetch_specific(pid), g.assets)
+    m.level = lv
+    m.ivs = dict(_LOW)
+    m.current_hp = m.get_max_hp()
+    return m
+
+
+def _ht_pick(v, n=300):
+    for _ in range(n):
+        if type(g.current_state).__name__ == "PickListState":
+            g.current_state.pick(v)
+            settle(60)
+            return True
+        settle(1)
+    return False
+
+
+_team9, _inv9 = list(story.player_team), dict(story.inventory)
+_top, _low = _ht_mon(460, 50), _ht_mon(460, 49)
+story.player_team = [_top, _low]
+story.inventory["BOTTLE_CAP"] = 1
+_ok, _ln = _il.use_more(g, _top, "BOTTLE_CAP")
+check(not _ok and _top.ivs == _LOW and story.inventory.get("BOTTLE_CAP") == 1, f"a Bottle Cap from the Bag does nothing ({_ln})")
+_hts = town(MV, (39, 25)); settle(10)
+_htk = spot_of(_hts, "Hyper Trainer")
+_hts = town(MV, beside(_hts, _htk)); settle(10)
+said.clear()
+check(_htk == (39, 23) and talk(_hts, "Hyper Trainer") and _ht_pick(1) and "lv. 50" in heard().lower() and _low.ivs == _LOW,
+      f"Montenevera's Hyper Trainer, by the Pokemon Center: a Lv. 49 isn't trained {said[-1:]}")
+said.clear()
+talk(_hts, "Hyper Trainer")
+check(_ht_pick(0) and _ht_pick("SPEED") and _top.ivs["SPEED"] == 31 and _top.ivs["HP"] == 3 and "BOTTLE_CAP" not in story.inventory,
+      f"...a Lv. 50 trades the Bottle Cap for Speed at 31 {_top.ivs} {said[-2:]}")
+story.player_team, story.inventory = _team9, _inv9
+
 lap("Montenevera")
 gs_write_save(9)
 if not GS_MAKING:
