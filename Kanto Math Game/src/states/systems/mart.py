@@ -503,8 +503,8 @@ class PokeMartState(GameState):
     # ---------------------------------------------------------------- buying and selling
     def _unit_price(self, item):
         if self.mode == "BUY":   # (a Bargain Pass Power working: Black 2's C-Gear, src/world/funfest.py, 12-13)
-            from src.world import funfest as _ff
-            return max(1, int(self._price(item) * _ff.mult(self.game.story_manager, "bargain")))
+            from src.world import boosts as _bst   # (any source's: src/world/boosts.py)
+            return max(1, int(self._price(item) * _bst.mult(self.game.story_manager, "bargain")))
         return self._price(item) // 2
 
     def _max_qty(self):
