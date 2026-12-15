@@ -2433790,15 +2433790,15 @@
    "<...............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....................................................ccccccccccccccccccccccc",
    "<..................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................................ccccccccccccccccccccccc",
    "<....................ccDcccccccccccccccccccccccccccccccccccccccccccccccccccccc...........................................................cccccccccccccccccccccc",
-   "<.......................ccccccccccccccccccccccccccccccccccccccccccccccccccc...............................................................ccccccccccccccccccccc",
+   "<......................Nccccccccccccccccccccccccccccccccccccccccccccccccccc...............................................................ccccccccccccccccccccc",
    "<..........................DBcccccccccccccccccccccccccccccccccccccccccccc..................................................................cccccccccccccccccccc",
    "<.............................cccccccccccccccccccccccccccccccccccccccc.....................................................................cccccccccccccccccccc",
    "<............................N...ccc..l....l............l...cccccccc.................................................c......................ccccccccccccccccccc",
-   "<.............................N.N........................N.........................................................ccc.......................cccccccccccccccccc",
+   "<.............................N.NN.......................N.........................................................ccc.......................cccccccccccccccccc",
    "<.............................N.................................................................................ccccccc......................cccccccccccccccccc",
    "<......................................N.....................................................................ccccccccccc......................ccccccccccccccccc",
    "<..........................................................................................................ccccccccccccc.......................cccccccccccccccc",
-   "<.......................................................................................................ccccccccccccccccc......................cccccccccccccccc",
+   "<................N......................................................................................ccccccccccccccccc......................cccccccccccccccc",
    "<.....................................................................................................EDEccccccccccccccccc...................cccccccccccccccccc",
    "<..................................................................................................ccccccccccccccccccccccc..................ccccccccccccccccccc",
    ".................................................................................................cccccccccccccccccccccccccc...............ccccccccccccccccccccc",
@@ -2434022,6 +2434022,47 @@
     }
    },
    {
+    "text": "Worker",
+    "action": "EVENT",
+    "_look": "sheet:kx_worker_1.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_mm03"
+    ],
+    "event": {
+     "lines": [
+      "Sommi: Break time! Fancy a quick battle while the Holovator cools down?"
+     ],
+     "flag": "za_sm004",
+     "battle": {
+      "name": "Worker Sommi",
+      "class": "WORKER",
+      "sprite": "exdy_worker.png",
+      "team": [
+       16,
+       587,
+       406
+      ],
+      "levels": [
+       8,
+       10,
+       8
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "Sommi: Back to work, then. Here - for the road."
+       ]
+      }
+     },
+     "done": [
+      "(Side Mission 004 complete.)"
+     ]
+    }
+   },
+   {
     "text": "Lumi Cab",
     "action": "EVENT",
     "_look": "sheet:kx_man.png",
@@ -2434209,6 +2434250,106 @@
     }
    },
    {
+    "text": "Feisty Chespin",
+    "action": "EVENT",
+    "color": "RED",
+    "_look": "mon:650",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_mm03",
+     "not:za_sm007"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "flag": "za_sm007",
+     "lines": [
+      "(A Chespin is butting the cab's tyres - and turns on you!)"
+     ],
+     "course": {
+      "flag": "za_sm007",
+      "stages": [
+       {
+        "name": "Feisty Chespin",
+        "class": "POKEMON",
+        "sprite": "ow:650",
+        "team": [
+         650
+        ],
+        "levels": [
+         14
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "(The Chespin shakes itself off - and squares up again!)"
+         ]
+        },
+        "is_boss_battle": true
+       },
+       {
+        "name": "Feisty Chespin",
+        "class": "POKEMON",
+        "sprite": "ow:650",
+        "team": [
+         650
+        ],
+        "levels": [
+         14
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "(The Chespin shakes itself off - and squares up again!)"
+         ]
+        },
+        "is_boss_battle": true
+       },
+       {
+        "name": "Feisty Chespin",
+        "class": "POKEMON",
+        "sprite": "ow:650",
+        "team": [
+         650
+        ],
+        "levels": [
+         14
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "(The Chespin shakes itself off - and squares up again!)"
+         ]
+        },
+        "is_boss_battle": true
+       }
+      ],
+      "lines": [
+       [
+        "(Chespin charges!)"
+       ],
+       [
+        "(Chespin won't give up - round two!)"
+       ],
+       [
+        "(Chespin, panting, comes again - round three!)"
+       ]
+      ],
+      "done": [
+       "(Chespin sits down at last... and looks up at you. It wants to come along!)"
+      ],
+      "lost": [
+       "(Chespin scampers off, very pleased with itself. Try again!)"
+      ]
+     }
+    }
+   },
+   {
     "text": "Guard",
     "action": "EVENT",
     "event": {
@@ -2434269,6 +2434410,32 @@
      },
      "done": [
       "(Side Mission 026 complete.)"
+     ]
+    }
+   },
+   {
+    "text": "Trader Remy",
+    "action": "EVENT",
+    "_look": "sheet:kx_man.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_mm03"
+    ],
+    "event": {
+     "lines": [
+      "Remy: I've got a Thunder Stone and no Pikachu to use it on. My Heracross for your Pikachu?",
+      "Remy: A fair swap! Off they go."
+     ],
+     "trade": {
+      "want": 25,
+      "give": 214
+     },
+     "flag": "za_sm002",
+     "fail": [
+      "Remy: I've got a Thunder Stone and no Pikachu to use it on. My Heracross for your Pikachu?"
+     ],
+     "done": [
+      "Remy: Pikachu, Thunder Stone... the evolution I've waited for!"
      ]
     }
    },
@@ -2434509,7 +2434676,7 @@
      "cccccccccgccchcccccccccccccccccccccccccc",
      "ccccccccc.ccc.cccccccccccccccccccccccccc",
      "ccccccccc.....cccccccccccccccccccccccccc",
-     "c................c...ccccccccccccccccc.c",
+     "c...........N....c...ccccccccccccccccc.c",
      "c................c...ccccccccccccccccc.c",
      "c....N...........c...ccccccccccccccccc.c",
      "c..................N..cccccccccccccccc.c",
@@ -2434541,6 +2434708,84 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Reg",
+      "action": "EVENT",
+      "_look": "sheet:kx_scientist_m.png",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm10"
+      ],
+      "event": {
+       "stages": [
+        {
+         "lines": [
+          "Reg: I want to see a fossil brought back! Here's $20,000 - buy one at the Stone Emporium and bring it to me."
+         ],
+         "flag": "za_sm027_money",
+         "gift_item": {
+          "money": 20000
+         }
+        },
+        {
+         "ready": [
+          "world:kalos_story:item:JAW_FOSSIL"
+         ],
+         "flag": "za_fossil_696",
+         "take_item": {
+          "JAW_FOSSIL": 1
+         },
+         "gift_pokemon": 696,
+         "gift_level": 20,
+         "also_flags": [
+          "za_sm027"
+         ],
+         "lines": [
+          "Reg: The Jaw Fossil! Into the machine it goes... and out comes Tyrunt!"
+         ]
+        },
+        {
+         "ready": [
+          "world:kalos_story:item:SAIL_FOSSIL"
+         ],
+         "flag": "za_fossil_698",
+         "take_item": {
+          "SAIL_FOSSIL": 1
+         },
+         "gift_pokemon": 698,
+         "gift_level": 20,
+         "also_flags": [
+          "za_sm027"
+         ],
+         "lines": [
+          "Reg: The Sail Fossil! Into the machine it goes... and out comes Amaura!"
+         ]
+        },
+        {
+         "ready": [
+          "world:kalos_story:item:OLD_AMBER"
+         ],
+         "flag": "za_fossil_142",
+         "take_item": {
+          "OLD_AMBER": 1
+         },
+         "gift_pokemon": 142,
+         "gift_level": 20,
+         "also_flags": [
+          "za_sm027"
+         ],
+         "lines": [
+          "Reg: The Old Amber! Into the machine it goes... and out comes Aerodactyl!"
+         ]
+        }
+       ],
+       "then": {
+        "lines": [
+         "Reg: Got a Jaw Fossil, a Sail Fossil or Old Amber? Bring it here!"
+        ]
+       }
+      }
+     },
      {
       "text": "Receptionist",
       "action": "EVENT",
@@ -2434697,6 +2434942,31 @@
         ]
        }
       ]
+     },
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        255,
+        255
+       ]
+      },
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_sm027",
+       "not:za_sm027_got"
+      ],
+      "flag": "za_sm027_got",
+      "cast": [],
+      "call": [
+       "Reg: My first restoration in Lumiose! Take this Hard Stone - a little thanks."
+      ],
+      "event": {
+       "gift_item": {
+        "HARD_STONE": 1
+       }
+      }
      }
     ]
    },
@@ -2434850,7 +2435120,7 @@
      "c.......c.N...........c",
      "c...N...c.c.....N.....c",
      "c......cccc...........c",
-     "cc.....cc.c...........c",
+     "cc.....cc.c.....N.....c",
      "c..............ccc...cc",
      "cc..............c....cc",
      "ccccccccccccccccccccccc"
@@ -2435074,6 +2435344,44 @@
         "Mable: Catch it. Keep it safe this time."
        ],
        "flag": "za_mm40_report"
+      }
+     },
+     {
+      "text": "Kanto Pokemon",
+      "action": "EVENT",
+      "_look": "mon:1",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm03",
+       "not:za_sm022"
+      ],
+      "event": {
+       "lines": [
+        "Mable: These three came all the way from Kanto, and they're hoping to go with a Trainer. Choose one!"
+       ],
+       "choose": {
+        "flag": "za_sm022",
+        "ask": "WHICH POKEMON?",
+        "pokemon": true,
+        "level": 10,
+        "choices": [
+         {
+          "text": "BULBASAUR",
+          "value": 1
+         },
+         {
+          "text": "CHARMANDER",
+          "value": 4
+         },
+         {
+          "text": "SQUIRTLE",
+          "value": 7
+         }
+        ],
+        "done": [
+         "Mable: A fine choice. Look after each other!"
+        ]
+       }
       }
      }
     ],
@@ -2437241,6 +2437549,56 @@
       "TM004": 1
      }
     }
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_sm007",
+     "not:za_sm007_got"
+    ],
+    "flag": "za_sm007_got",
+    "cast": [],
+    "call": [
+     "(Chespin hops onto your shoulder.)"
+    ],
+    "event": {
+     "gift_pokemon": 650,
+     "gift_level": 14
+    }
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_sm004",
+     "not:za_sm004_got"
+    ],
+    "flag": "za_sm004_got",
+    "cast": [],
+    "call": [
+     "(Sommi hands you 3 Exp. Candy S and a Fresh Water.)"
+    ],
+    "event": {
+     "gift_item": {
+      "EXP_CANDY_S": 3,
+      "FRESH_WATER": 1
+     }
+    }
    }
   ],
   "barred": [
@@ -2437379,7 +2437737,7 @@
    "ccccccccccc....................DFccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccc......................ccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccc.....................Ncccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccc..................N..Ncccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccc.......................ccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccc.......................cccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccc.......................cccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2437419,9 +2437777,9 @@
    "ccccccccccccccccccccccccccccccccccccccccc................................ccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccc................................cccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc.................................cccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccc...................................ccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccc....................................ccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccc....................................>cc",
+   "cccccccccccccccccccccccccccccccccccccccccccc................N..................ccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc..................................NNccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc...........N........................>cc",
    "ccccccccccccccccccccccccccccccccccccccccccccc....................................>cc",
    "ccccccccccccccccccccccccccccccccccccccccccccc....................................>cc",
    "cccccccccccccccccccccccccccccccccccccccccccccc...................................>cc",
@@ -2437538,6 +2437896,81 @@
     "event": {
      "lines": [
       "Huh? Have you been to the cafe already?"
+     ]
+    }
+   },
+   {
+    "text": "Courier Andi",
+    "action": "EVENT",
+    "_look": "sheet:kx_school_girl_t.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_mm24"
+    ],
+    "event": {
+     "lines": [
+      "Andi: My Pancham's parcel route is blocked by wild Pokemon! Battle beside me?"
+     ],
+     "flag": "za_sm081",
+     "battle": {
+      "name": "Wild Aggron and Abomasnow",
+      "class": "POKEMON",
+      "sprite": "ow:306",
+      "team": [
+       306,
+       460
+      ],
+      "levels": [
+       52,
+       52
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(The wild Pokemon fall back!)"
+       ]
+      },
+      "is_boss_battle": true,
+      "battle_options": {
+       "double": true,
+       "partner": {
+        "name": "Andi",
+        "class": "PKMN_TRAINER",
+        "sprite": "exdy_schoolgirl.png",
+        "team": [
+         674,
+         673
+        ],
+        "levels": [
+         52,
+         52
+        ]
+       },
+       "second_trainer": {
+        "name": "Wild Hippowdon",
+        "class": "POKEMON",
+        "sprite": "ow:450",
+        "team": [
+         450
+        ],
+        "levels": [
+         52
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "(Hippowdon sinks into the sand.)"
+         ]
+        }
+       }
+      }
+     },
+     "done": [
+      "Andi: Delivered! Pancham says thanks too."
      ]
     }
    },
@@ -2437935,6 +2438368,132 @@
       },
       "mega": 248,
       "is_boss_battle": true
+     }
+    }
+   },
+   {
+    "text": "Froakie",
+    "action": "EVENT",
+    "color": "RED",
+    "_look": "mon:656",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_sm009_ask",
+     "not:za_sm009_1"
+    ],
+    "event": {
+     "lines": [
+      "(Froakie croaks from the scaffold - then springs away over the rooftops!)"
+     ],
+     "flag": "za_sm009_1"
+    }
+   },
+   {
+    "text": "Backpacker",
+    "action": "EVENT",
+    "_look": "sheet:kx_backpacker.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_mm05"
+    ],
+    "event": {
+     "lines": [
+      "Distan: Long-range moves have style. I hit from across the court - try and keep up."
+     ],
+     "flag": "za_sm006",
+     "battle": {
+      "name": "Backpacker Distan",
+      "class": "BACKPACKER",
+      "sprite": "exdy_backpacker.png",
+      "team": [
+       688,
+       661,
+       672
+      ],
+      "levels": [
+       16,
+       16,
+       16
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "Distan: Close range wins, huh? Take this."
+       ]
+      },
+      "movesets": {
+       "688": [
+        "WATER-GUN",
+        "ROCK-THROW",
+        "SHELL-SMASH"
+       ],
+       "661": [
+        "EMBER",
+        "GUST",
+        "QUICK-ATTACK"
+       ],
+       "672": [
+        "RAZOR-LEAF",
+        "TACKLE",
+        "GROWTH"
+       ]
+      }
+     },
+     "done": [
+      "(Side Mission 006 complete.)"
+     ]
+    }
+   },
+   {
+    "text": "Traveller",
+    "action": "EVENT",
+    "_look": "sheet:kx_tourist_m.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_mm14"
+    ],
+    "event": {
+     "lines": [
+      "Traveller: I brought a Slowpoke from Galar - but I miss the Kalos kind. Trade me yours?",
+      "Traveller: Slowpoke for Slowpoke!"
+     ],
+     "trade": {
+      "want": 79,
+      "give": 2022
+     },
+     "flag": "za_sm039",
+     "fail": [
+      "Traveller: I brought a Slowpoke from Galar - but I miss the Kalos kind. Trade me yours?"
+     ],
+     "done": [
+      "Traveller: It yawned. It's settling in already."
+     ]
+    }
+   },
+   {
+    "text": "Climber",
+    "action": "EVENT",
+    "_look": "sheet:kx_backpacker.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_mm03"
+    ],
+    "event": {
+     "stages": [
+      {
+       "lines": [
+        "Climber: See the Froakie up on the scaffolding? It only respects someone who can keep up.",
+        "Climber: Catch up to it and see what it thinks of you!"
+       ],
+       "flag": "za_sm009_ask"
+      }
+     ],
+     "then": {
+      "lines": [
+       "Climber: That Froakie won't sit still for anyone slow!"
+      ]
      }
     }
    },
@@ -2439379,6 +2439938,57 @@
     "event": {
      "gift_item": {
       "TM090": 1
+     }
+    }
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_sm006",
+     "not:za_sm006_got"
+    ],
+    "flag": "za_sm006_got",
+    "cast": [],
+    "call": [
+     "(Distan hands you a Nugget.)"
+    ],
+    "event": {
+     "gift_item": {
+      "NUGGET": 1
+     }
+    }
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_sm081",
+     "not:za_sm081_got"
+    ],
+    "flag": "za_sm081_got",
+    "cast": [],
+    "call": [
+     "(Andi hands you 2 Lumiose Galettes and a Lemonade.)"
+    ],
+    "event": {
+     "gift_item": {
+      "LUMIOSE_GALETTE": 2,
+      "LEMONADE": 1
      }
     }
    }
@@ -2471069,9 +2471679,9 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........N...........................................................................................................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............N..................................................N.......................N............................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................................................................................N...................................>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccc............................................................cccccccccc....ccccccccccccc..................................>",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccN..cccccc............................................................cccccccccc....ccccccccccccc..................................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccc.........................................................N.ccccccccccccccccccccccccccccccccc...............................>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccc...N..cc........................................................cccccccccccccccccccccccccccccccccccccccc............................>",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccN..N..cc........................................................cccccccccccccccccccccccccccccccccccccccc............................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc........N..................................................ccccccccccccccccccccccccccccccccccccccccccccccc.........................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc......................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccc......................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................>",
@@ -2471079,7 +2471689,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............................................N.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc............................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccc..........................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccDc.......................................Ncccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...>",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccDc......................................NNcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccc...N...................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccc.....................................Dccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccc..................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2471442,6 +2472052,42 @@
     "color": "RED"
    },
    {
+    "text": "Woman",
+    "action": "EVENT",
+    "_look": "sheet:kx_woman.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_mm03"
+    ],
+    "event": {
+     "stages": [
+      {
+       "lines": [
+        "Woman: I saw a Mareep up high to the north - and its wool was the wrong colour! Would you look?"
+       ],
+       "flag": "za_sm017_ask"
+      },
+      {
+       "ready": [
+        "za_sm017_met"
+       ],
+       "flag": "za_sm017",
+       "gift_item": {
+        "money": 500
+       },
+       "lines": [
+        "Woman: You found it! A Shiny Mareep... I knew I wasn't seeing things. Here, for your trouble."
+       ]
+      }
+     ],
+     "then": {
+      "lines": [
+       "Woman: A Shiny Mareep, in Lumiose. Who'd believe it?"
+      ]
+     }
+    }
+   },
+   {
     "text": "Bird Keeper",
     "action": "EVENT",
     "_look": "sheet:b2_c71.png",
@@ -2471479,6 +2472125,33 @@
      },
      "done": [
       "(Side Mission 046 complete.)"
+     ]
+    }
+   },
+   {
+    "text": "Mareep",
+    "action": "EVENT",
+    "color": "RED",
+    "_look": "mon:179",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_sm017_ask",
+     "not:za_sm017_met"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "wild": [
+      [
+       179,
+       1,
+       12,
+       12
+      ]
+     ],
+     "shiny": true,
+     "flag": "za_sm017_met",
+     "lines": [
+      "(The Mareep's wool shines a colour you've never seen!)"
      ]
     }
    },
@@ -2471585,6 +2472258,67 @@
      },
      "done": [
       "Ivor: Go - Zygarde's waiting!"
+     ]
+    }
+   },
+   {
+    "text": "Punk",
+    "action": "EVENT",
+    "_look": "sheet:kx_punk_m.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_mm19"
+    ],
+    "event": {
+     "lines": [
+      "Roco: Get ENERGIZED! Focus up - every hit's a critical one!"
+     ],
+     "flag": "za_sm054",
+     "battle": {
+      "name": "Punk Roco",
+      "class": "PUNK",
+      "sprite": "exdy_punktrainer_m.png",
+      "team": [
+       15,
+       319,
+       123
+      ],
+      "levels": [
+       44,
+       44,
+       44
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "Roco: Energy... spent. Here, sharpen up."
+       ]
+      },
+      "movesets": {
+       "15": [
+        "FOCUS-ENERGY",
+        "POISON-JAB",
+        "X-SCISSOR",
+        "DRILL-RUN"
+       ],
+       "319": [
+        "FOCUS-ENERGY",
+        "CRUNCH",
+        "SLASH",
+        "AQUA-JET"
+       ],
+       "123": [
+        "FOCUS-ENERGY",
+        "NIGHT-SLASH",
+        "X-SCISSOR",
+        "AERIAL-ACE"
+       ]
+      }
+     },
+     "done": [
+      "(Side Mission 054 complete.)"
      ]
     }
    },
@@ -2473232,6 +2473966,32 @@
       "TM097": 1
      }
     }
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_sm054",
+     "not:za_sm054_got"
+    ],
+    "flag": "za_sm054_got",
+    "cast": [],
+    "call": [
+     "(Roco hands you a Scope Lens and 3 Ultra Balls.)"
+    ],
+    "event": {
+     "gift_item": {
+      "SCOPE_LENS": 1,
+      "ULTRA_BALL": 3
+     }
+    }
    }
   ],
   "barred": [
@@ -2473322,7 +2474082,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccc....................ccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccc.....................ccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccc.....................ccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccc................N....ccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc.....................ccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc.....................DEccccccccccccccccccccccc",
@@ -2473362,7 +2474122,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................ccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................ccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................ccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................ccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................Nccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................ccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................ccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................ccccccccccccc",
@@ -2473726,6 +2474486,52 @@
     }
    },
    {
+    "text": "Veteran",
+    "action": "EVENT",
+    "_look": "sheet:kx_veteran_f.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_mm20"
+    ],
+    "event": {
+     "lines": [
+      "Seizi: Leftovers are the best use for leftovers. My team never runs dry."
+     ],
+     "flag": "za_sm068",
+     "battle": {
+      "name": "Veteran Seizi",
+      "class": "VETERAN",
+      "sprite": "exdy_veteran_f.png",
+      "team": [
+       660,
+       95,
+       450
+      ],
+      "levels": [
+       48,
+       48,
+       49
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "Seizi: Ran dry after all. Here - leftovers, of course."
+       ]
+      },
+      "held_items": {
+       "660": "LEFTOVERS",
+       "95": "LEFTOVERS",
+       "450": "LEFTOVERS"
+      }
+     },
+     "done": [
+      "(Side Mission 068 complete.)"
+     ]
+    }
+   },
+   {
     "text": "Roller Skater",
     "action": "EVENT",
     "_look": "sheet:kx_roller_f.png",
@@ -2473862,6 +2474668,76 @@
      "done": [
       "Lebanne: Go - Zygarde's waiting!"
      ]
+    }
+   },
+   {
+    "text": "Raichu Fan",
+    "action": "EVENT",
+    "_look": "sheet:kx_lady.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_mm38"
+    ],
+    "event": {
+     "stages": [
+      {
+       "lines": [
+        "Lady: My Raichu is from Alola, and it surfs on its own tail. Battle it, Raichu to Raichu?"
+       ],
+       "flag": "za_sm108",
+       "battle": {
+        "name": "Lady Ondine",
+        "class": "LADY",
+        "sprite": "exdy_lady.png",
+        "team": [
+         2003
+        ],
+        "levels": [
+         66
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Lady: What a match! Now - would you trade me your Raichu for mine?"
+         ]
+        },
+        "movesets": {
+         "2003": [
+          "THUNDER",
+          "PLAY-ROUGH",
+          "PSYCHIC"
+         ]
+        }
+       },
+       "done": [
+        "(Side Mission 108 complete.)"
+       ]
+      },
+      {
+       "ready": [
+        "za_sm108"
+       ],
+       "flag": "za_sm108_trade",
+       "trade": {
+        "want": 26,
+        "give": 2003
+       },
+       "lines": [
+        "Lady: Your Raichu for my Alolan Raichu?",
+        "Lady: Aloha, little one!"
+       ],
+       "fail": [
+        "Lady: Bring me a Raichu - any Raichu - and my Alolan one is yours."
+       ]
+      }
+     ],
+     "then": {
+      "lines": [
+       "Lady: Two kinds of Raichu, one Lumiose. Isn't it grand?"
+      ]
+     }
     }
    },
    {
@@ -2474225,17 +2475101,17 @@
     "art": [
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "c..........c.....c.....ccc..ccc.ccc..ccc.....c......c.........c",
-     "c......................ccc...........ccc......................c",
+     "c...................N..ccc...........ccc......................c",
      "c..N........NN.............................................cccc",
-     "c..........................................................gccc",
-     "c..........................................................cccc",
+     "c...............................................N..........gccc",
+     "c.....N....................................................cccc",
      "c.............cccc...........ccccc...........cccc...cccc...cccc",
      "c......ccccc...................c...........................cccc",
-     "cc......gccc...........ccc...NNc.N...ccc.....................cc",
+     "cc......gccc...........ccc...NNc.N...ccc..................N..cc",
      "cc......cccc.....N.....ccc...........ccc.............N.......Nc",
      "cc......ccccccc...ccc..ccc.....N.....ccc..ccc....ccc.........cc",
      "cccccccccccccccccccccccccc...N.......cccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccc...........cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc....N......cccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccc...........cccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccvvvcccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
@@ -2474259,6 +2475135,22 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Spewpa",
+      "action": "EVENT",
+      "_look": "mon:665",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_sm021_ask",
+       "not:za_sm021_2"
+      ],
+      "event": {
+       "lines": [
+        "(A Spewpa! 2 of 12... it wriggles off to the couple.)"
+       ],
+       "flag": "za_sm021_2"
+      }
+     },
      {
       "text": "Curator",
       "action": "EVENT",
@@ -2474290,6 +2475182,69 @@
        ]
       },
       "_look": "sheet:kx_man_2.png"
+     },
+     {
+      "text": "Spewpa",
+      "action": "EVENT",
+      "_look": "mon:665",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_sm021_ask",
+       "not:za_sm021_3"
+      ],
+      "event": {
+       "lines": [
+        "(A Spewpa! 3 of 12... it wriggles off to the couple.)"
+       ],
+       "flag": "za_sm021_3"
+      }
+     },
+     {
+      "text": "Couple",
+      "action": "EVENT",
+      "_look": "sheet:kx_pokefan_m.png",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm03"
+      ],
+      "event": {
+       "stages": [
+        {
+         "lines": [
+          "Couple: Our Spewpa are playing hide-and-seek all over the museum - twelve of them!",
+          "Couple: Could you find them all? Downstairs and up."
+         ],
+         "flag": "za_sm021_ask"
+        },
+        {
+         "ready": [
+          "za_sm021_1",
+          "za_sm021_2",
+          "za_sm021_3",
+          "za_sm021_4",
+          "za_sm021_5",
+          "za_sm021_6",
+          "za_sm021_7",
+          "za_sm021_8",
+          "za_sm021_9",
+          "za_sm021_10",
+          "za_sm021_11",
+          "za_sm021_12"
+         ],
+         "flag": "za_sm021",
+         "gift_pokemon": 665,
+         "gift_level": 20,
+         "lines": [
+          "Couple: All twelve! You're a natural. One of them won't leave your side - take it with you!"
+         ]
+        }
+       ],
+       "then": {
+        "lines": [
+         "Couple: Spewpa love the museum. So many places to hide!"
+        ]
+       }
+      }
      },
      {
       "text": "Receptionist (exit)",
@@ -2474333,6 +2475288,22 @@
        ]
       },
       "_look": "sheet:kx_clerk.png"
+     },
+     {
+      "text": "Spewpa",
+      "action": "EVENT",
+      "_look": "mon:665",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_sm021_ask",
+       "not:za_sm021_4"
+      ],
+      "event": {
+       "lines": [
+        "(A Spewpa! 4 of 12... it wriggles off to the couple.)"
+       ],
+       "flag": "za_sm021_4"
+      }
      },
      {
       "text": "Ace Trainer",
@@ -2474397,6 +2475368,22 @@
        ]
       },
       "_look": "sheet:kx_artist_f.png"
+     },
+     {
+      "text": "Spewpa",
+      "action": "EVENT",
+      "_look": "mon:665",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_sm021_ask",
+       "not:za_sm021_1"
+      ],
+      "event": {
+       "lines": [
+        "(A Spewpa! 1 of 12... it wriggles off to the couple.)"
+       ],
+       "flag": "za_sm021_1"
+      }
      }
     ]
    },
@@ -2474405,14 +2475392,14 @@
     "art": [
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccg.....c.......c.....ccc...........ccc.....c.....c.........cc",
-     "cccc...................ccc...........ccc.....................cc",
-     "cccc..............NNN.......................N..........cccc..cc",
-     "cccc...................................................ccch...c",
-     "c......................................................cccc...c",
+     "cccc...................ccc........N..ccc.....................cc",
+     "cccc..............NNN.......................N..........cccc.Ncc",
+     "cccc..N...........................................N....ccch...c",
+     "c.....................N................................cccc...c",
      "c............cccc............ccccc..........cccc..cccc.cccc...c",
      "cc...cccc....................ccccc.....................cccc...c",
      "cc...ccch..............ccc...ccccc...ccc......................c",
-     "cc...cccc..............ccc...cgggc...ccc......................c",
+     "cc...cccc.....N........ccc...cgggc...ccc..N...............N...c",
      "ccccccccc.........ccc..ccc...........ccc..ccc...ccc...........c",
      "cccccccccccccccccccccccccc...........cccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccc...........cccccccccccccccccccccccccc",
@@ -2474438,6 +2475425,22 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Spewpa",
+      "action": "EVENT",
+      "_look": "mon:665",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_sm021_ask",
+       "not:za_sm021_8"
+      ],
+      "event": {
+       "lines": [
+        "(A Spewpa! 8 of 12... it wriggles off to the couple.)"
+       ],
+       "flag": "za_sm021_8"
+      }
+     },
      {
       "text": "Ace Trainer from Kanto",
       "action": "EVENT",
@@ -2474479,6 +2475482,118 @@
        ]
       },
       "_look": "sheet:kx_artist_f.png"
+     },
+     {
+      "text": "Spewpa",
+      "action": "EVENT",
+      "_look": "mon:665",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_sm021_ask",
+       "not:za_sm021_12"
+      ],
+      "event": {
+       "lines": [
+        "(A Spewpa! 12 of 12... it wriggles off to the couple.)"
+       ],
+       "flag": "za_sm021_12"
+      }
+     },
+     {
+      "text": "Spewpa",
+      "action": "EVENT",
+      "_look": "mon:665",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_sm021_ask",
+       "not:za_sm021_5"
+      ],
+      "event": {
+       "lines": [
+        "(A Spewpa! 5 of 12... it wriggles off to the couple.)"
+       ],
+       "flag": "za_sm021_5"
+      }
+     },
+     {
+      "text": "Spewpa",
+      "action": "EVENT",
+      "_look": "mon:665",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_sm021_ask",
+       "not:za_sm021_10"
+      ],
+      "event": {
+       "lines": [
+        "(A Spewpa! 10 of 12... it wriggles off to the couple.)"
+       ],
+       "flag": "za_sm021_10"
+      }
+     },
+     {
+      "text": "Spewpa",
+      "action": "EVENT",
+      "_look": "mon:665",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_sm021_ask",
+       "not:za_sm021_7"
+      ],
+      "event": {
+       "lines": [
+        "(A Spewpa! 7 of 12... it wriggles off to the couple.)"
+       ],
+       "flag": "za_sm021_7"
+      }
+     },
+     {
+      "text": "Spewpa",
+      "action": "EVENT",
+      "_look": "mon:665",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_sm021_ask",
+       "not:za_sm021_6"
+      ],
+      "event": {
+       "lines": [
+        "(A Spewpa! 6 of 12... it wriggles off to the couple.)"
+       ],
+       "flag": "za_sm021_6"
+      }
+     },
+     {
+      "text": "Spewpa",
+      "action": "EVENT",
+      "_look": "mon:665",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_sm021_ask",
+       "not:za_sm021_9"
+      ],
+      "event": {
+       "lines": [
+        "(A Spewpa! 9 of 12... it wriggles off to the couple.)"
+       ],
+       "flag": "za_sm021_9"
+      }
+     },
+     {
+      "text": "Spewpa",
+      "action": "EVENT",
+      "_look": "mon:665",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_sm021_ask",
+       "not:za_sm021_11"
+      ],
+      "event": {
+       "lines": [
+        "(A Spewpa! 11 of 12... it wriggles off to the couple.)"
+       ],
+       "flag": "za_sm021_11"
+      }
      }
     ]
    },
@@ -2477539,11 +2478654,11 @@
      "ccccccc.....ccccccc",
      "c............c.c..c",
      "c.................c",
-     "c.....N...N.......c",
+     "c.....N...N...N...c",
      "c.................c",
      "c............ccc..c",
      "cc...........ccc..c",
-     "cc...........ccc..c",
+     "cc..N........ccc..c",
      "cc................c",
      "c......c...c......c",
      "ccccccccvvvcccccccc",
@@ -2477652,6 +2478767,167 @@
         "Ivor: The Wild Zones should set Pokemon free!"
        ]
       }
+     },
+     {
+      "text": "Josee",
+      "action": "EVENT",
+      "_look": "sheet:kxz_josee.png",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm37",
+       "not:za_sm117"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "flag": "za_sm117",
+       "lines": [
+        "Josee: Training time! Me first - then my two Alpha Pangoro, together."
+       ],
+       "course": {
+        "flag": "za_sm117",
+        "stages": [
+         {
+          "name": "Josee",
+          "class": "PKMN_TRAINER",
+          "sprite": "sd_josee.png",
+          "team": [
+           68,
+           308,
+           560,
+           701
+          ],
+          "levels": [
+           63,
+           63,
+           63,
+           63
+          ],
+          "rewards": {
+           "balls": 4
+          },
+          "dialogue": {
+           "player_won": [
+            "Josee: Not bad! But training's not over..."
+           ]
+          }
+         },
+         {
+          "name": "Alpha Pangoro",
+          "class": "POKEMON",
+          "sprite": "ow:675",
+          "team": [
+           675,
+           675
+          ],
+          "levels": [
+           65,
+           65
+          ],
+          "rewards": {
+           "balls": 4
+          },
+          "dialogue": {
+           "player_won": [
+            "(The two Alpha Pangoro fall back.)"
+           ]
+          },
+          "double": true,
+          "is_boss_battle": true
+         }
+        ],
+        "lines": [
+         [
+          "Josee: Fist of Justice, on guard!"
+         ],
+         [
+          "Josee: Now - the Pangoro! Both at once!"
+         ]
+        ],
+        "done": [
+         "Josee: Training complete! Gwynn wanted a word with you, too."
+        ],
+        "lost": [
+         "Josee: Training's tough! Rest up and come back."
+        ]
+       }
+      }
+     },
+     {
+      "text": "Gwynn",
+      "action": "EVENT",
+      "_look": "sheet:kxz_gwynn.png",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_sm117"
+      ],
+      "event": {
+       "lines": [
+        "Gwynn: Goodbye, Gengar... no. Before that - one last battle, with everything I have."
+       ],
+       "flag": "za_sm118",
+       "battle": {
+        "name": "Gwynn",
+        "class": "PKMN_TRAINER",
+        "sprite": "sd_gwynn.png",
+        "team": [
+         354,
+         711,
+         94,
+         478,
+         609
+        ],
+        "levels": [
+         69,
+         69,
+         69,
+         69,
+         70
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Gwynn: ...Thank you. Gengar would have liked you."
+         ]
+        },
+        "movesets": {
+         "354": [
+          "PHANTOM-FORCE",
+          "SHADOW-CLAW",
+          "KNOCK-OFF",
+          "HEAL-BLOCK"
+         ],
+         "711": [
+          "TRICK-OR-TREAT",
+          "SHADOW-CLAW",
+          "POWER-WHIP",
+          "BRUTAL-SWING"
+         ],
+         "94": [
+          "SHADOW-BALL",
+          "DAZZLING-GLEAM",
+          "SLUDGE-BOMB",
+          "HYPNOSIS"
+         ],
+         "478": [
+          "SHADOW-BALL",
+          "ICE-BEAM",
+          "WATER-PULSE",
+          "HEAL-BLOCK"
+         ],
+         "609": [
+          "FLAMETHROWER",
+          "CALM-MIND",
+          "PSYCHIC",
+          "SHADOW-BALL"
+         ]
+        }
+       },
+       "done": [
+        "(Side Mission 118 complete.)"
+       ]
+      }
      }
     ],
     "scenes": [
@@ -2477677,6 +2478953,57 @@
       "event": {
        "gift_item": {
         "TM064": 1
+       }
+      }
+     },
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        255,
+        255
+       ]
+      },
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_sm117",
+       "not:za_sm117_got"
+      ],
+      "flag": "za_sm117_got",
+      "cast": [],
+      "call": [
+       "(Josee hands you an Expert Belt.)"
+      ],
+      "event": {
+       "gift_item": {
+        "EXPERT_BELT": 1
+       }
+      }
+     },
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        255,
+        255
+       ]
+      },
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_sm118",
+       "not:za_sm118_got"
+      ],
+      "flag": "za_sm118_got",
+      "cast": [],
+      "call": [
+       "(Gwynn hands you 2 Exp. Candy L and an Exp. Candy XL.)"
+      ],
+      "event": {
+       "gift_item": {
+        "EXP_CANDY_L": 2,
+        "EXP_CANDY_XL": 1
        }
       }
      }
@@ -2477871,6 +2479198,31 @@
     "call": [
      "Korrina: Now THAT was a battle! Lumiose is never boring."
     ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_sm068",
+     "not:za_sm068_got"
+    ],
+    "flag": "za_sm068_got",
+    "cast": [],
+    "call": [
+     "(Seizi hands you Leftovers.)"
+    ],
+    "event": {
+     "gift_item": {
+      "LEFTOVERS": 1
+     }
+    }
    }
   ],
   "barred": [
@@ -2477923,7 +2479275,7 @@
    "cccccccccccccccccccccccccccccccccc......................cccccccccccccccccccccccccccccccccccc...ccccccccccccccc......cccccccccccc...cccccccccccccccccccccccccccccccccccccccccccc................cccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccc.......................ccccccccccccccccccccccccccccccccccc...ccccccccccccccc......cccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccc.......................cccccccccccccccccccccccccccccccccc...ccccccccccccccc......cccccccccccc...cccccccccccccccccccccccccccccccccccccccccc.................ccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccc........................ccccccccccccccccccccccccccccccccc........................cccccccccccc...ccccccccccccccccccccccccccccccccccccccccc..................ccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccc........................ccccccccccccccccccccccccccccccccc.......................Ncccccccccccc...ccccccccccccccccccccccccccccccccccccccccc..................ccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccc.......................ccccccccccccccccccccccccccccccccc........................cccccccccccc...ccccccccccccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccc........................cccccccccccccccccccccccccccccccc........................cccccccccccc...cccccccccccccccccccccccccccccccccccccc....................cccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccc.........................ccccccccccccccccccccccccccccccc...cccccccccccccccc.....cccccccccccc...ccccccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2477953,7 +2479305,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccc.......c.c...............DFcccccccccccccccccccc.............ccccc.............ccccccccccccccccccccc..................c......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccc.c...ccccc..............ccc.cccccccccccccccccc............ccccccc............ccccccccccccccccccccc................cccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccc................ccccccccccccccccccccc...........ccccccccc...........ccccccccccccccccccccc................cccc....cccccccccccccc...................cccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccc..................cccccccccccccccccc............ccccccccc...........ccccccccccccccccccccc.................ccc...ccccccccccccccc...............X...cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccc..................cccccccccccccccccc............ccccccccc...........cccccccccccccccccccccN................ccc...ccccccccccccccc...............X...cccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc..cc....................cccccccccccccccccc...........ccccccccc............ccccccccccccccccccc...cccc...........cc....ccccccccccccccc...................cccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccID................cccc....cccccccccccccccccc...........ccccccccc............cc..cccccccccccccc...ccccc..................cccccccccccccc...ccccccccccccc...cccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............ccccc....ccccccccccccccccc...........ccccccccc............c..cc.ccccccccccc.....cccc....................cccccccccccc...ccccccccccccc...cccccccccccccccccccccccccccccccc",
@@ -2478013,7 +2479365,7 @@
    "c..................cccccccccccccccc...................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........ccccc.cc.cccc.......................cccc.cccccc...cccccccccccccccccccccccccccccccccccccc",
    "c..................ccccccccccccccccc.................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccc......................cccccccccccc...cccccccccccccccccccccccccccccccccccccc",
    "c..................ccccccccccccccccccccc.............................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccc.........c.........ccccccccccccc...cccccccccccccccccccccccccccccccccccccc",
-   "c...cccccccccccc...cccccccccccccccccccccc....................cc......................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccc.........c.......cccccccccccccc...cccccccccccccccccccccccccccccccccccccc",
+   "c...cccccccccccc...cccccccccccccccccccccc...................Ncc......................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccc.........c.......cccccccccccccc...cccccccccccccccccccccccccccccccccccccc",
    "c...cccccccccccc...cccccccccccccccccccccccc..............ccccccccc..................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccccccccccccccccccccccc.............cccccccccccccccc...cccccccccccccccccccccccccccccccccccccc",
    "c...cccccccccccc...ccccccccccccccccccccccccc........ccccccccccccccccc...............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........cccccccccccccccccc...cccccccccccccccccccccccccccccccccccccc",
    "c...cccccccccccc...cccccccccccccccccccccccccccc.....ccccccccccccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccc",
@@ -2478118,7 +2479470,8 @@
     "_look": "sheet:kxz_gwynn.png",
     "condition": [
      "world:kalos_story:za_mode",
-     "za_mm20_philippe"
+     "za_mm20_philippe",
+     "not:za_sm117"
     ],
     "event": {
      "lines": [
@@ -2478322,6 +2479675,49 @@
      "done": [
       "..."
      ]
+    }
+   },
+   {
+    "text": "Girl",
+    "action": "EVENT",
+    "_look": "sheet:kx_schoolgirl.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_mm10"
+    ],
+    "event": {
+     "lines": [
+      "Girl: My Riolu wants a playmate who can Teleport! Would you trade an Abra for it?",
+      "Girl: Yay! Be good, Riolu!"
+     ],
+     "trade": {
+      "want": 63,
+      "give": 447
+     },
+     "flag": "za_sm024",
+     "fail": [
+      "Girl: My Riolu wants a playmate who can Teleport! Would you trade an Abra for it?"
+     ],
+     "done": [
+      "Girl: Abra keeps teleporting into my lap. Ha!"
+     ]
+    }
+   },
+   {
+    "text": "Froakie",
+    "action": "EVENT",
+    "color": "RED",
+    "_look": "mon:656",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_sm009_1",
+     "not:za_sm009_2"
+    ],
+    "event": {
+     "lines": [
+      "(Froakie looks you over... not impressed yet. Off it bounds, toward Rouge Plaza's Pokemon Center!)"
+     ],
+     "flag": "za_sm009_2"
     }
    },
    {
@@ -2479335,6 +2480731,51 @@
       "mega": 121,
       "is_boss_battle": true
      }
+    }
+   },
+   {
+    "text": "Fairy Tale Girl",
+    "action": "EVENT",
+    "_look": "sheet:kx_fairy_tale_girl.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_mm19"
+    ],
+    "event": {
+     "lines": [
+      "Vivace: My Floette frolic among the flowers - all five of them! Shall we dance?"
+     ],
+     "flag": "za_sm051",
+     "battle": {
+      "name": "Fairy Tale Girl Vivace",
+      "class": "FAIRY_TALE_GIRL",
+      "sprite": "exdy_fairytalegirl.png",
+      "team": [
+       670,
+       670,
+       670,
+       670,
+       670
+      ],
+      "levels": [
+       44,
+       44,
+       44,
+       44,
+       44
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "Vivace: The flowers bow to you. Take these."
+       ]
+      }
+     },
+     "done": [
+      "(Side Mission 051 complete.)"
+     ]
     }
    },
    {
@@ -2484876,6 +2486317,31 @@
       "TM080": 1
      }
     }
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_sm051",
+     "not:za_sm051_got"
+    ],
+    "flag": "za_sm051_got",
+    "cast": [],
+    "call": [
+     "(Vivace hands you 2 Rare Candies.)"
+    ],
+    "event": {
+     "gift_item": {
+      "RARE_CANDY": 2
+     }
+    }
    }
   ]
  },
@@ -2484911,7 +2486377,7 @@
    "cccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccc...........ccccccccc.............................ccc.......................................ccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccc...........ccccccccc..............................c............cc.........................cccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccc...........ccccccccc.....................................................................c.ccccccccc.....N.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccc...........ccccccccc.......................................................................ccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc..Nccccccccccccccccccccccccccccc...........ccccccccc.......................................................................ccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccc...........ccccccccc.......................................................................ccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccc..................ccccccccccccccccccccccccccccc............ccccccc...........ccccccccccccccccc...................cccccccccccccc............ccccccc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccc...X..............ccccccccccccccccccccccccccccc.............ccccc............ccccccccccccccccc...................cccccccccccccc.............ccccc.............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2484951,7 +2486417,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccccccccc...cccccccccccccccc..........c..........ccccccccccccccccccccccccccccccccccccccccccccccccc........cccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccc...cccccccccccccccc....ccc.......ccc....cccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccc...cccccccccccccccc....ccc.......cccc...ccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccc.X.cccccccccccccccc...ccccc.....ccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccc........cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccc.XNcccccccccccccccc...ccccc.....ccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccc........cccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccc...cccccccccccccccc....ccc.......ccc....cccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccc..h....ccccccccccccccccccccccccccccccccc...cccccccccccccccc.....cc........cc....ccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccc...cccccccccccccccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2484961,7 +2486427,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccc..X....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccc...............ccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..X....c...............cccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc..........cccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................cccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccc...............cc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....................ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc...............cc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..N................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....................ccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccc...............c.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................ccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccc......................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................cccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....................ccccccccccccccccccccccccccccc",
@@ -2484971,8 +2486437,8 @@
    "cccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................ccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................cccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................ccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccc....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................ccccccccccccccccccccccccccccccccccc"
+   "ccccccccccccccccccccccccccccccccN...................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc..................Ncccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................ccccccccccccccccccccccccccccccccccc"
   ],
   "exits": {
    "^": "LUMIOSE_PLAZAS",
@@ -2485021,6 +2486487,43 @@
     "condition": [
      "not:world:kalos_story:za_mode"
     ]
+   },
+   {
+    "text": "Woman with Fennekin",
+    "action": "EVENT",
+    "_look": "sheet:kx_woman_1.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_mm03"
+    ],
+    "event": {
+     "stages": [
+      {
+       "lines": [
+        "Woman: My Fennekin's caught a chill and won't eat. They say a Revitalizing Twig works wonders...",
+        "Woman: The herbalist on Vernal Avenue might have one. Would you ask?"
+       ],
+       "flag": "za_sm008_ask"
+      },
+      {
+       "ready": [
+        "za_sm008_twig"
+       ],
+       "flag": "za_sm008",
+       "gift_pokemon": 653,
+       "gift_level": 15,
+       "lines": [
+        "(You hand over the Revitalizing Twig. Fennekin nibbles it - and its ears perk right up!)",
+        "Woman: Look at it! It's taken to you... Would you take it with you? It wants to see the city."
+       ]
+      }
+     ],
+     "then": {
+      "lines": [
+       "Woman: Take good care of Fennekin for me!"
+      ]
+     }
+    }
    },
    {
     "text": "Girl",
@@ -2485295,6 +2486798,109 @@
      "done": [
       "Yvon: Rank X suits you."
      ]
+    }
+   },
+   {
+    "text": "Terri",
+    "action": "EVENT",
+    "_look": "sheet:kx_veteran_f.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_mm24"
+    ],
+    "event": {
+     "stages": [
+      {
+       "lines": [
+        "Terri: My Galarian Stunfisk got away down by the water. It hides by looking like a dropped Poke Ball!"
+       ],
+       "flag": "za_sm072_ask"
+      }
+     ],
+     "then": {
+      "lines": [
+       "Terri: Stunfisk always did love a good disguise."
+      ]
+     }
+    }
+   },
+   {
+    "text": "Poke Ball?",
+    "action": "EVENT",
+    "_look": "sheet:b2_item_ball.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_sm072_ask",
+     "not:za_sm072"
+    ],
+    "event": {
+     "lines": [
+      "(You reach for the Poke Ball - and it wriggles! It's the Galarian Stunfisk.)",
+      "Terri: You found it! It likes you better than me already. Take it - it's yours."
+     ],
+     "flag": "za_sm072",
+     "gift_pokemon": 2038,
+     "gift_level": 50
+    }
+   },
+   {
+    "text": "Ace Trainer",
+    "action": "EVENT",
+    "_look": "sheet:kx_rising_star_f.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_mm30"
+    ],
+    "event": {
+     "lines": [
+      "Glace: A chilling challenge - my Ice team against yours."
+     ],
+     "flag": "za_sm102",
+     "battle": {
+      "name": "Ace Trainer Glace",
+      "class": "PKMN_TRAINER",
+      "sprite": "b2_ace_trainer_f.png",
+      "team": [
+       362,
+       460,
+       478
+      ],
+      "levels": [
+       58,
+       58,
+       59
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "Glace: You melted my team... Take these."
+       ]
+      }
+     },
+     "done": [
+      "(Side Mission 102 complete.)"
+     ]
+    }
+   },
+   {
+    "text": "Froakie",
+    "action": "EVENT",
+    "color": "RED",
+    "_look": "mon:656",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_sm009_2",
+     "not:za_sm009"
+    ],
+    "event": {
+     "lines": [
+      "(You caught up with Froakie again! It croaks, impressed at last - and hops to your side.)"
+     ],
+     "flag": "za_sm009",
+     "gift_pokemon": 656,
+     "gift_level": 15
     }
    }
   ],
@@ -2485663,7 +2487269,7 @@
      "ccc...N.N.ccc",
      "ccc.......ccc",
      "cccN......ccc",
-     "ccc.......ccc",
+     "ccc...N...ccc",
      "ccc......Nccc",
      "ccc......Nccc",
      "c...........c",
@@ -2485727,6 +2487333,23 @@
       "_look": "sheet:kx_artist_m.png"
      },
      {
+      "text": "Old herbalist",
+      "action": "EVENT",
+      "_look": "sheet:kx_gardener.png",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_sm008_ask",
+       "not:za_sm008_twig"
+      ],
+      "event": {
+       "lines": [
+        "Old herbalist: A sick Fennekin? Then it's a Revitalizing Twig you want - a fresh one. Here.",
+        "(You receive a Revitalizing Twig.)"
+       ],
+       "flag": "za_sm008_twig"
+      }
+     },
+     {
       "text": "Worried Trainer",
       "action": "EVENT",
       "event": {
@@ -2485762,7 +2487385,7 @@
      "cccc.....cccc",
      "cccc.....cccc",
      "c.N.........c",
-     "c...........c",
+     "c.........N.c",
      "c...........c",
      "cccccvvvccccc",
      "ccccccccccccc"
@@ -2485858,6 +2487481,46 @@
        ]
       },
       "_look": "sheet:kx_woman_1.png"
+     },
+     {
+      "text": "Fossil dealer",
+      "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm10"
+      ],
+      "event": {
+       "lines": [
+        "Dealer: Fossils, $20,000 apiece - the Jaw, the Sail, or Old Amber."
+       ],
+       "choose": {
+        "flag": "za_fossil_bought",
+        "ask": "WHICH FOSSIL?",
+        "gift": true,
+        "price": 20000,
+        "choices": [
+         {
+          "text": "JAW FOSSIL",
+          "value": "JAW_FOSSIL"
+         },
+         {
+          "text": "SAIL FOSSIL",
+          "value": "SAIL_FOSSIL"
+         },
+         {
+          "text": "OLD AMBER",
+          "value": "OLD_AMBER"
+         }
+        ],
+        "poor": [
+         "Dealer: $20,000, I'm afraid. Come back when you have it."
+        ],
+        "done": [
+         "Dealer: A fine specimen."
+        ]
+       }
+      }
      }
     ]
    },
@@ -2486992,6 +2488655,32 @@
      "gift_item": {
       "GALARICA_CUFF": 1,
       "GALARICA_WREATH": 1
+     }
+    }
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_sm102",
+     "not:za_sm102_got"
+    ],
+    "flag": "za_sm102_got",
+    "cast": [],
+    "call": [
+     "(Glace hands you a Never-Melt Ice and an Ice Stone.)"
+    ],
+    "event": {
+     "gift_item": {
+      "NEVER_MELT_ICE": 1,
+      "ICE_STONE": 1
      }
     }
    }
