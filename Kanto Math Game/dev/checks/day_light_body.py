@@ -17,6 +17,7 @@ def check(c, m):
 
 
 g.dungeon_routes = True; g.walk_towns = True; g.live3d_headless = True
+story.day_night = True   # (Checks 12-14: harness_head keeps maps as drawn for every other suite; this one tests the light)
 story.starting_region = "JOHTO"
 data = json.load(open("assets/data/day_light.json", encoding="utf-8"))
 H = lambda h, m=0: h * 60 + m   # noqa: E731
