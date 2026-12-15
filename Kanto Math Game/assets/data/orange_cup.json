@@ -909,7 +909,7 @@
    "name": "Ash",
    "shown": "Ash",
    "class": "PKMN_TRAINER",
-   "sprite": "player/ash.png",
+   "sprite": "ash_oi.png",
    "special": false,
    "team": [
     {

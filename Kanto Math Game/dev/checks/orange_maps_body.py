@@ -2119,8 +2119,8 @@ check(len(_cup) == 15 and all(len(t["team"]) == 6 for t in _cup)
       and all(46 <= p["level"] < 50 for t in _cup for p in t["team"])
       and {t["name"] for t in _cup if t["special"]} == {"Cissy", "Danny", "Rudy", "Luana", "{rival_name}", "Prima"}
       and {"Misty", "Tracey", "Ash", "Professor Ivy", "Brock", "Tad", "Marina", "Kay", "Jessie & James"} <= _names
-      and all(os.path.exists(os.path.join(g.assets.assets_dir, "graphics", "sprites", "trainers", t["sprite"]))
-              for t in _cup if "{" not in t["sprite"]),
+      and all(t["sprite"].lower() in g.assets.trainer_map for t in _cup if "{" not in t["sprite"]),   # (12-14: the battle
+      #  looks a portrait up by its file name in trainers/ only - "player/ash.png" fell back to the rival's picture)
       "Orange League: fifteen of Orange's own people, six Pokemon each, Lv 46-49 (below Drake's 50), each with a picture")
 _draws = [_oc.draw(g) for _ in range(300)]
 check(all(len(d) == 3 and len(set(d)) == 3 and set(d) <= _names for d in _draws) and len({d[0] for d in _draws}) >= 10,
