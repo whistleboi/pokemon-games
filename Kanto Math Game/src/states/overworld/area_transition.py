@@ -58,7 +58,8 @@ RIDE_SCENE_FRAMES = 180   # one leg of a ride scene, if its own "frames" doesn't
 
 def ride_scene(game, ride):
     """A ride scene shown on the way (Orange 5.7, 11-17: the blimp over the clouds, the parachute drop, Navel's cable car):
-    a ride name from the area data's "RIDE_SCENES" or the scene itself, {"legs": [leg, ...]}. A leg: "picture" (assets path,
+    a ride name from the area data's "RIDE_SCENES" or the scene itself, {"legs": [leg, ...]} (and "legs3d", the same ride
+    on 3D stages where there's live 3D: src/world/oras_stage.py). A leg: "picture" (assets path,
     or a list of layers drawn in order), "sprite" (assets path), "from" / "to" (tiles of 16 pixels: the sprite stands on that
     tile, as a map's people do), "frames", "camera" ([x, y]: a fixed view; else the view follows the sprite). None when the
     ride is unknown or its pictures are missing: the trip goes on without it."""
@@ -67,8 +68,18 @@ def ride_scene(game, ride):
         return None
     base = game.assets.assets_dir
     legs = []
+    use = spec.get("legs") or [spec]
+    if spec.get("legs3d"):   # (Hoenn's rides over Omega Ruby's own 3D seas, where there's live 3D: src/world/oras_stage.py)
+        from src.world import oras_stage
+        if oras_stage.ride_ready(game, spec["legs3d"]):
+            use = spec["legs3d"]
     try:
-        for leg in spec.get("legs") or [spec]:
+        for leg in use:
+            if leg.get("stage3d"):   # (its sprite each way it can head: "%s" = u / d / l / r)
+                imgs = {d: pygame.image.load(os.path.join(base, *(leg["sprite"] % d).split("/"))).convert_alpha() for d in "udlr"
+                        if os.path.exists(os.path.join(base, *(leg["sprite"] % d).split("/")))}
+                legs.append(dict(leg, imgs=imgs, img=next(iter(imgs.values())), frames=int(leg.get("frames") or RIDE_SCENE_FRAMES)))
+                continue
             layers = leg["picture"] if isinstance(leg["picture"], list) else [leg["picture"]]
             pics = [pygame.image.load(os.path.join(base, *p.split("/"))).convert_alpha() for p in layers]
             pic = pygame.Surface(pics[0].get_size())
@@ -287,6 +298,14 @@ class AreaTransitionState(GameState):
                 break
             t -= lg["frames"]
         f = min(1.0, t / max(1, leg["frames"]))
+        if leg.get("stage3d"):   # (a 3D leg: drawn on its stage, the words below as ever)
+            from src.world import oras_stage
+            top = self.dialogue_box.rect.top
+            img = oras_stage.draw_ride(self, leg, f, (self.game.width, top))
+            self.game.screen.fill(BLACK)
+            if img is not None:
+                self.game.screen.blit(img, (0, 0))
+            return
         (x0, y0), (x1, y1) = leg["from"], leg["to"]
         sx, sy = (x0 + (x1 - x0) * f) * 16 + 8, (y0 + (y1 - y0) * f) * 16 + 16
         top = self.dialogue_box.rect.top
