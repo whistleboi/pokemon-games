@@ -167,7 +167,7 @@ _looks = json.dumps([_tm["LOST_HOTEL"], _tm["KALOS_ROUTE_6"], _tm["GLITTERING_CA
 check("obj_trash_can.png" in _looks and "obj_bush.png" in _looks and "obj_cracked_rock.png" in _looks,
       "the Lost Hotel's trash cans, Route 6's bush and the cracked rock look like what they are, not item balls")
 _lg = json.dumps(_tm["KALOS_POKEMON_LEAGUE"])
-check("xy_e4r_" in _lg and "Hennessy" in json.dumps(_tm["BATTLE_CHATEAU"]) and "battle_chateau_cleared" in json.dumps(_tm["BATTLE_CHATEAU"]),
+check("xy_e4r_" in _lg and "Hennessy" in json.dumps(_tm["BATTLE_CHATEAU"]) and "kalos_chateau" in json.dumps(_tm["BATTLE_CHATEAU"]),
       "town_maps.json carries the League rematch and the Chateau's ladder (a merge once dropped them)")
 
 print(f"##### {len(fails)} failures")

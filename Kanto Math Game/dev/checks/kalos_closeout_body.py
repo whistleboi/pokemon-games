@@ -49,25 +49,11 @@ def fight(area, room, text):
     return t
 
 
-print("1) the Battle Chateau's titles")
-story.badges["KALOS"] = ["BUG"]
-t = fight("BATTLE_CHATEAU", None, "Hennessy")
-check(flags.get("xy_chateau_1") and t and t[0][0] == 661, f"Baron Moray first ({t})")
-fight("BATTLE_CHATEAU", None, "Hennessy")
-_ev = [c for o in _tm["BATTLE_CHATEAU"]["people"] for c in (o if isinstance(o, list) else [o])
-       if isinstance(c, dict) and (c.get("event") or {}).get("flag") == "xy_chateau_2"]
-check(flags.get("xy_chateau_2") and _ev and "Viscount" in json.dumps(_ev[0]["event"]["battle"]["dialogue"]),
-      "Baroness Francine: the title of Viscount")
-t = fight("BATTLE_CHATEAU", None, "Hennessy")
-check(not flags.get("xy_chateau_3") and not t, "the Viscount's nobles wait for 3 Badges")
-story.badges["KALOS"] = ["BUG", "CLIFF", "RUMBLE", "PLANT", "VOLTAGE", "FAIRY", "PSYCHIC", "ICEBERG"]
-for n in range(3, 9):
-    fight("BATTLE_CHATEAU", None, "Hennessy")
-check(flags.get("xy_chateau_8") and not flags.get("xy_chateau_9"), "up to Duke with 8 Badges; Duke Wikstrom waits for the League")
-flags["beat_kalos_champion"] = True
-fight("BATTLE_CHATEAU", None, "Hennessy")
-t = fight("BATTLE_CHATEAU", None, "Hennessy")
-check(flags.get("battle_chateau_cleared") and t and t[0][0] == 668, f"Duchess Malva: battle_chateau_cleared, Grand Duke ({t})")
+print("1) the Battle Chateau (12-14: X's points and nobles replace the 12-01 ladder - checked in kalos_g4)")
+_ch = json.dumps(_tm["BATTLE_CHATEAU"])
+check("Hennessy" in _ch and "kalos_chateau" in _ch, "the Chateau's Hennessy and its nobles' spots are on the map")
+story.badges["KALOS"] = ["BUG", "CLIFF", "RUMBLE", "PLANT", "VOLTAGE", "FAIRY", "PSYCHIC", "ICEBERG"]   # (the rematch below:
+flags["beat_kalos_champion"] = True                                                                   #  the old ladder set these)
 
 print("2) the Hall of Fame sets its own flag")
 hof = _tm["KALOS_POKEMON_LEAGUE"]["rooms"]["hof"]["scenes"][0]
@@ -97,8 +83,9 @@ _rc = [c for o in _tm["LUMIOSE_NORTH_EAST"]["rooms"]["institute"]["people"] for 
 check(any("not:beat_kalos_champion" in (c.get("condition") or []) for c in _rc), "the Battle Institute's receptionist talks before the League")
 for _a, _who in (("KALOS_ROUTE_9", "Rhyhorn"), ("KALOS_ROUTE_17", "Mamoswine")):
     _ps = [c for o in _tm[_a]["people"] for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict)]
-    check(not any(c.get("text") == _who for c in _ps) and sum(r.count("N") for r in _tm[_a]["art"]) == len(_tm[_a]["people"]),
-          f"{_a}: no standing {_who} (the enter scene mounts you), people still line up with the map")
+    check(all("not:xy_ride_" + _who.lower() in (c.get("condition") or []) for c in _ps if c.get("text") == _who)
+          and sum(r.count("N") for r in _tm[_a]["art"]) == len(_tm[_a]["people"]),
+          f"{_a}: the {_who} you talk to stand only till you ride (12-14 G1), people still line up with the map")
 from src.pokemon import items as _it
 check("SPRINKLOTAD" in _it.STORY_TEXT and all(m in _it.VALUABLES for m in ("RICH_MULCH", "BOOST_MULCH", "SURPRISE_MULCH", "AMAZE_MULCH")),
       "the Sprinklotad and X's four Mulches have Bag data")
