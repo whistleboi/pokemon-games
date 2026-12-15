@@ -9,6 +9,7 @@ from src.dungeon import core
 fails = 0
 g.dungeon_routes = True
 g.walk_towns = True
+story.day_night = False   # (12-14: maps as drawn, whatever the hour - its picture checks compare pixels; the light of the day is day_light's suite)
 
 
 def check(c, m):

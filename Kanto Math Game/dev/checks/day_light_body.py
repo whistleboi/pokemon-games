@@ -1,7 +1,7 @@
 # The light through the day on walked outdoor maps (12-14, Systems 2; Dev Map DN): src/world/day_light.py + assets/data/
 # day_light.json. Johto's light is SoulSilver's own (data/arealight.narc, kanto_handoff/johto_map_tools/j_day_light.py):
 # midday as drawn, a blue night, an orange dusk, blended so it never jumps; outdoors only; a story night wins; regions with
-# no entry yet stay as drawn.
+# no entry yet stay as drawn. Sinnoh's is Platinum's (the same table, kanto_handoff/sinnoh_map_tools/s_day_light.py).
 #   bash dev/checks/run.sh day_light
 import json
 from src.states.overworld import CityState
@@ -91,6 +91,23 @@ settle(4)
 by_day = mean(g.screen)
 check(sum(at_night) < sum(by_day) * 0.85 and at_night[2] / max(1, sum(at_night)) > by_day[2] / max(1, sum(by_day)),
       f"darker and bluer at night ({tuple(round(c) for c in at_night)} vs {tuple(round(c) for c in by_day)})")
+
+print("4) Sinnoh: Platinum's light (the very same table as SoulSilver's)")
+sk = (data.get("SINNOH") or {}).get("keys") or []
+check(sk == keys and "Platinum" in data["SINNOH"].get("from", ""), f"Platinum's outdoor light set, as SoulSilver's ({len(sk)} keys)")
+check(DL.light(g, "SINNOH", "TWINLEAF_TOWN", H(2)) == DL.light(g, "JOHTO", "CHERRYGROVE_CITY", H(2)), "2:00 in Twinleaf: Johto's night")
+scaves = [a for a, d in g.loader.area_data.get("STORY_PROGRESSION", {}).items() if str(d.get("battle_type")).lower() in ("cave", "distortion") and story.area_region(a) == "SINNOH"]
+check(scaves and all(DL.light(g, "SINNOH", a, H(2)) is None for a in scaves), f"Sinnoh's caves and the Distortion World: never ({len(scaves)})")
+story.starting_region = "SINNOH"
+story.current_area_key = "TWINLEAF_TOWN"; story.story_flags["visited_TWINLEAF_TOWN"] = True
+g.walk_town_pos = None; g.walk_town_room = None
+DL._minute = lambda t=None: float(H(2)) if t is None else real(t)
+g.change_state(CityState(g)); settle()
+at_night = mean(g.screen)
+DL._minute = lambda t=None: float(H(13, 30)) if t is None else real(t)
+settle(4)
+by_day = mean(g.screen)
+check(sum(at_night) < sum(by_day) * 0.85, f"Twinleaf walked: darker at 2:00 than at 13:30 ({tuple(round(c) for c in at_night)} vs {tuple(round(c) for c in by_day)})")
 DL._minute = real
 
 print(f"##### {len(fails)} failures")
