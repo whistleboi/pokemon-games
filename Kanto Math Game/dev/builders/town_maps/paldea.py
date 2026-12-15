@@ -1986,8 +1986,18 @@ _add(PM, *_AUCTION_AT, [
     {"text": "Auctioneer", "action": "EVENT", "_look": "sheet:kx_man_2.png", "condition": ["pd_kofu_hugo", "not:pd_kofu_auction"],
      "event": {"world": "paldea_story", "auction": KOFU_AUCTION,
                "lines": ["Auctioneer: Bidding's open for the legendary Hoenn wakame!"]}},
-    _say("Auctioneer", "Auctioneer: Thanks for bidding! Come back for the next lot.", _look="sheet:kx_man_2.png",
-         condition=["pd_kofu_auction"])])
+    _say("Auctioneer", "Auctioneer: Thanks for bidding! Pass Kofu's Gym Test and you're a regular here.", _look="sheet:kx_man_2.png",
+         condition=["pd_kofu_auction", "not:pd_kofu_test"]),
+    # (G5 12-14: after the Gym Test the market's auctions run every day - src/world/paldea_auction.py, Bulbapedia's
+    #  "Porto Marinada Market" tables; venue 1 here, 2 and 3 at the booths either side - their spots are ours)
+    {"text": "Auctioneer", "action": "EVENT", "_look": "sheet:kx_man_2.png", "condition": ["pd_kofu_test"],
+     "event": {"world": "paldea_auction", "venue": 1}}])
+for _vn, _vdx, _vlook in ((2, 3, "sheet:kx_woman_1.png"), (3, -3, "sheet:kx_man_1.png")):
+    _add(PM, _AUCTION_AT[0] + _vdx, _AUCTION_AT[1], [
+        _say("Auctioneer", "Auctioneer: The auctions here are for regulars. Kofu's Gym Test is the way in.", _look=_vlook,
+             condition=["not:pd_kofu_test"]),
+        {"text": "Auctioneer", "action": "EVENT", "_look": _vlook, "condition": ["pd_kofu_test"],
+         "event": {"world": "paldea_auction", "venue": _vn}}])
 _add(CA, *KOFU_COURT, [
     _ev("Kofu", KOFU, "paldea_kofu", ["pd_kofu_test", "not:pd_kofu"]),
     _say("Kofu", "Kofu: What a feast of a battle! Come back hungry anytime.", _look=KOFU, condition=["pd_kofu"])])
@@ -4549,7 +4559,9 @@ BB_CLUB["signs"].append(["LEAGUE CLUB COMPUTER", "Send BP to other clubs."])
 BB_CLUB["sign_events"]["15,8"] = {"text": "Club computer", "action": "EVENT", "event": {"world": "blueberry_club", "club_pc": True}}
 _add(BB_STORE, 5, 3, {"text": "School Store", "action": "EVENT", "_look": CLERK,
                       "event": {"world": "blueberry_club", "bp_shop": "sv_blueberry"}})
-_add(BB_CAFE, 14, 4, _say("Cafeteria Cook", "Cook: Hungry? Eat up - there's always seconds at Blueberry!", _look="sheet:b2_c66.png"))
+_add(BB_CAFE, 14, 4, {"text": "Cafeteria Cook", "action": "EVENT", "_look": "sheet:b2_c66.png",   # (G5 12-14: the menu, in BP)
+                      "event": {"world": "meals", "meal": "bb cafeteria", "shop": "the Cafeteria",
+                                "lines": ["Cook: Hungry? Eat up - there's always seconds at Blueberry! It's BP here."]}})
 
 # The Terarium's trainers (the file's League Club members: one team each - the Terarium comes after The Way Home), on
 # Blueberry's own student sheets (the younger ones 1-2, the older 3-4, picked from their name)

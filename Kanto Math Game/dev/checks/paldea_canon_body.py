@@ -303,4 +303,62 @@ check(_kb4.get("levels") == [85, 85, 86, 86, 86, 87] and _kb4.get("team", [None]
       and _gb4.get("team") == [332, 430, 943, 553, 983] and _gb4.get("levels") == [65, 65, 65, 65, 66],
       "...with the pages' Club Room and base teams (Kieran's Hydrapple Lv 87, Carmine's Sinistcha 83, Giacomo's Kingambit 66)")
 
+print("G5 (12-14): Porto Marinada's daily auctions, the Blueberry Cafeteria, Blueberry Quest difficulties and bonus quests"
+      " (Bulbapedia's Porto Marinada Market, Blueberry Academy Cafeteria and Blueberry Quest pages)")
+from src.world import paldea_auction as _au5, meals as _ml5, blueberry_club as _bb5, battle_points as _bp5
+import random as _r5
+check(_au5.discount(50, 0.7) == 0.65 and _au5.discount(100, 0.7) == 0.3, "the bundle discount: 50 Poke Balls 0.65, 100 of them 0.30")
+_lots = [_au5.lot(v, "2026-%02d-%02d" % (1 + d // 28, 1 + d % 28)) for v in (1, 2, 3) for d in range(120)]
+_bad = [l for l in _lots if l["start"] % 100 or l["start"] < 100 or len(l["bidders"]) != 2]
+_pb = [l for l in _lots if l["item"] == "POKE_BALLS" and l["qty"] == 100]
+check(not _bad and all(l["start"] == 1500 for l in _pb), f"opening bids rounded to $100, two bidders each ({len(_lots)} lots; 100 Poke Balls open at $1,500)")
+check(_au5.lot(1, "2026-12-14") == _au5.lot(1, "2026-12-14") and len({str(_au5.lot(1, "2026-12-%02d" % d)) for d in range(1, 29)}) > 10,
+      "the same lot all day, a new one each day")
+_items5 = {r[0] for v in _au5.VENUES.values() for r in v}
+check(not (_items5 & {"BOTTLE_CAP", "GOLD_BOTTLE_CAP"}) and {"DREAM_BALL", "PP_MAX", "HP_UP", "HEALTH_WING"} <= _items5,
+      "the venues' tables, Bottle Caps left to Hyper Training's vendors")
+_l5 = {"start": 1000, "expensive": False}
+_bid = {"budget": 2000, "keen": False, "low": 500, "high": 1500}
+_ups = {_au5.rival_turn(_l5, _bid, 1000, _r5.Random(i)) for i in range(60)}
+check(_ups == {1500} and _au5.rival_turn(_l5, _bid, 1600) is None and _au5.rival_turn(_l5, _bid, None) == 1000,
+      f"a bidder raises within their budget and drops out past it ({_ups})")
+_l5x = {"start": 100000, "expensive": True}
+check(_au5.rival_turn(_l5x, {"budget": 400000, "keen": True, "low": 1500, "high": 2000}, 100000, _r5.Random(1)) in (115000, 120000),
+      "expensive lots: raises ten times as much")
+_m5 = story.story_flags.get(_bp5.BP_FLAG, 0)
+story.story_flags[_bp5.BP_FLAG] = 120
+_money5 = story.money
+_ok5 = _ml5.eat(story, _ml5.menu("bb cafeteria")[2], True)
+check(_ok5 and _bp5.bp(story) == 70 and story.money == _money5 and story.meal["dish"] == "Academy Fries"
+      and not _ml5.eat(story, _ml5.menu("bb cafeteria")[3], True),
+      "the Blueberry Cafeteria: Academy Fries for 50 BP (Exp. Point Power), the 150 BP Special too dear with 70")
+_cafe = [c for k, c in _ev4 if k == "TERARIUM_CENTRAL_PLAZA" and (c.get("event") or {}).get("meal") == "bb cafeteria"]
+_auc = sorted((c.get("event") or {}).get("venue") for k, c in _ev4 if k == "PALDEA_PORTO_MARINADA"
+              and (c.get("event") or {}).get("world") == "paldea_auction")
+check(len(_cafe) == 1 and _auc == [1, 2, 3], f"the Cafeteria's cook serves it; Porto Marinada's three auctioneers {_auc}")
+_q5 = story.story_flags.pop("pd_bbq", None)
+story.story_flags["pd_bbq"] = {"active": [], "done": 0}
+_d5 = _bb5.quests(story)
+check(all(_bb5.TIER_OF[(q["kind"], q["goal"])] == 0 for q in _d5["active"]) and _bb5.tier(story) == 0, "beginner quests to start")
+_d5["done"] = 9
+_d5["active"][0]["from"] = -1000
+_said5 = _bb5.claim(story)
+_d5 = _bb5.quests(story)
+check(_d5["done"] == 10 and _d5.get("bonus") and len(_bb5.board_quests(_d5)) == 4 and _d5["bonus"]["bp"] >= 1300,
+      f"ten done: a bonus quest joins the board ({(_d5.get('bonus') or {}).get('text')})")
+_d5["done"] = 14
+_d5["active"][0]["from"] = -1000
+_said5 = _bb5.claim(story)
+check(_bb5.tier(story) == 1 and any("Cyrano" in x for x in _said5), "fifteen done: Cyrano calls with the intermediate quests")
+story.story_flags[_bp5.BP_FLAG] = 99
+check(not _bb5.swap(story, 0), "a swap costs 100 BP: not with 99")
+story.story_flags[_bp5.BP_FLAG] = 600
+check(_bb5.swap(story, 0) and _bp5.bp(story) == 500 and _bb5.swap(story, 3) and _bp5.bp(story) == 0,
+      "100 BP for a quest, 500 for the bonus one")
+story.story_flags[_bp5.BP_FLAG] = _m5
+if _q5 is not None:
+    story.story_flags["pd_bbq"] = _q5
+else:
+    story.story_flags.pop("pd_bbq", None)
+
 print(f"\n##### {len(fails)} failures")

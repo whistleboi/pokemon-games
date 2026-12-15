@@ -1001,3 +1001,19 @@ Still to verify:
 - BB Elite Four (Lacey, Drayton, Crispin, Amarys): once a day in the League Club Room after Terapagos (pd_ud_done), their Elite Four teams, as Bulbapedia says. Carmine and Kieran there after Mochi Mayhem, once a day: Kieran's team is the Champion's at Lv 85-87; Carmine's six (Lv 82-83) are from Bulbapedia's page (not in the file's table we read). Scarlet has them drop in "sometimes"; ours are always there. Kieran at the front desk now steps away after Mochi Mayhem.
 - Team Star's bosses: once a day at their own bases after Penny, Bulbapedia's rematch teams (five at Lv 65, the ace at 66, no Starmobile or Tera).
 - Nemona, Arven and Penny: already once-a-day special coaches in the Club Room (their su2_bukatu teams), so nothing new.
+
+## Gaps G5 (12-14, paldea-2): Porto Marinada's auctions, the Blueberry Cafeteria, Blueberry Quest difficulties (Bulbapedia)
+- Auctions (src/world/paldea_auction.py): after Kofu's Gym Test, three auctioneers each sell one lot a day, as Bulbapedia's "Porto Marinada Market" describes: its tables, bundle discounts, opening bids, bidding, and the eight regulars' budgets. Ours, to verify:
+  - Left out of the lots: items we don't have yet (sandwich fillings; Cracked / Chipped Pot) and Bottle Caps (they come only from Hyper Training's vendors).
+  - Venue 4 (legend items) and Atticus's clothing emporium aren't built.
+  - The "expensive" line (base price $10,000 or more) is our own guess; Bulbapedia doesn't give it.
+  - The auctioneers' spots are ours: venue 1 where the story's stall was, venues 2 and 3 either side.
+  - You can only bid what you have (Scarlet's auctioneer holds the lot until you can pay).
+- Blueberry Cafeteria: Bulbapedia's four dishes at their BP prices. Each gives the first of its Meal Powers that we have; Pizza's and Shake's powers aren't ours, so Pizza gives Encounter Power: Normal and Shake gives Catching Power. Naranja's cafeteria still doesn't sell food, as in Scarlet.
+- Blueberry Quests:
+  - Three difficulties: Cyrano calls at 15 quests done (Scarlet's number) and at 40 (our number; Bulbapedia only says "later").
+  - A kind's bigger goals are its harder quests.
+  - Every 10 done queues a bonus quest (3 at most). Bonus quests are ours: hatch an Egg, win a Tera Raid, catch 15, beat 8 trainers, paying 1,300-1,500 BP.
+  - Swaps cost 100 BP, or 500 for the bonus quest: Scarlet's 10 and 50, times ten because our quests pay about ten times more.
+  - Team quests are co-op only (Union Circle) and aren't built.
+- The gap's "Bronze to Black ranks" aren't in Scarlet (Bulbapedia lists none), so we built Scarlet's difficulties instead.
