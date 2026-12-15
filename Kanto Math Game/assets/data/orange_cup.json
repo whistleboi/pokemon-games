@@ -12,22 +12,34 @@
      "id": 117,
      "level": 47,
      "moves": [
+      "WATER-GUN",
       "HYDRO-PUMP",
       "ICE-BEAM",
-      "FLIP-TURN",
-      "AGILITY"
+      "FLIP-TURN"
      ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
      "item": null
     },
     {
      "id": 9,
      "level": 47,
      "moves": [
-      "SHELL-SMASH",
       "HYDRO-PUMP",
+      "SHELL-SMASH",
       "ICE-BEAM",
       "DARK-PULSE"
      ],
+     "nature": "MODEST",
+     "evs": {
+      "HP": 4,
+      "SPATK": 252,
+      "SPEED": 252
+     },
      "item": null
     },
     {
@@ -39,6 +51,12 @@
       "THUNDERBOLT",
       "RECOVER"
      ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
      "item": null
     },
     {
@@ -50,6 +68,12 @@
       "ROCK-BLAST",
       "HYDRO-PUMP"
      ],
+     "nature": "NAIVE",
+     "evs": {
+      "ATTACK": 120,
+      "SPATK": 136,
+      "SPEED": 252
+     },
      "item": null
     },
     {
@@ -61,6 +85,12 @@
       "ALLURING-VOICE",
       "THUNDERBOLT"
      ],
+     "nature": "MODEST",
+     "evs": {
+      "DEFENSE": 196,
+      "SPATK": 252,
+      "SPEED": 60
+     },
      "item": "MYSTIC_WATER"
     },
     {
@@ -72,6 +102,12 @@
       "PSYCHIC",
       "FLIP-TURN"
      ],
+     "nature": "MODEST",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
      "item": null
     }
    ],
@@ -94,17 +130,29 @@
       "STONE-EDGE",
       "EXPLOSION"
      ],
+     "nature": "ADAMANT",
+     "evs": {
+      "ATTACK": 252,
+      "DEFENSE": 4,
+      "SPEED": 252
+     },
      "item": null
     },
     {
      "id": 101,
      "level": 47,
      "moves": [
+      "EXPLOSION",
       "THUNDERBOLT",
       "VOLT-SWITCH",
-      "SIGNAL-BEAM",
-      "EXPLOSION"
+      "SIGNAL-BEAM"
      ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
      "item": null
     },
     {
@@ -116,28 +164,46 @@
       "BULLET-PUNCH",
       "FACADE"
      ],
+     "nature": "ADAMANT",
+     "evs": {
+      "ATTACK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
      "item": null
     },
     {
      "id": 123,
      "level": 47,
      "moves": [
+      "CUT",
       "SWORDS-DANCE",
       "DUAL-WINGBEAT",
-      "CLOSE-COMBAT",
-      "TRAILBLAZE"
+      "CLOSE-COMBAT"
      ],
+     "nature": "JOLLY",
+     "evs": {
+      "ATTACK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
      "item": null
     },
     {
      "id": 31,
      "level": 47,
      "moves": [
+      "ICE-BEAM",
       "STEALTH-ROCK",
       "EARTH-POWER",
-      "SLUDGE-WAVE",
-      "ICE-BEAM"
+      "SLUDGE-WAVE"
      ],
+     "nature": "TIMID",
+     "evs": {
+      "HP": 48,
+      "SPATK": 252,
+      "SPEED": 208
+     },
      "item": null
     },
     {
@@ -149,6 +215,12 @@
       "EARTHQUAKE",
       "SCALE-SHOT"
      ],
+     "nature": "ADAMANT",
+     "evs": {
+      "ATTACK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
      "item": "SOFT_SAND"
     }
    ],
@@ -166,33 +238,51 @@
      "id": 125,
      "level": 47,
      "moves": [
+      "THUNDER-PUNCH",
+      "QUICK-ATTACK",
       "THUNDERBOLT",
-      "VOLT-SWITCH",
-      "PSYCHIC",
-      "FOCUS-BLAST"
+      "VOLT-SWITCH"
      ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
      "item": null
     },
     {
      "id": 103,
      "level": 47,
      "moves": [
+      "EGG-BOMB",
       "LEAF-STORM",
       "PSYSHOCK",
-      "ANCIENT-POWER",
-      "GIGA-DRAIN"
+      "ANCIENT-POWER"
      ],
+     "nature": "MODEST",
+     "evs": {
+      "DEFENSE": 4,
+      "SPATK": 252,
+      "SPEED": 252
+     },
      "item": null
     },
     {
      "id": 121,
      "level": 47,
      "moves": [
-      "HYDRO-PUMP",
-      "ICE-BEAM",
       "THUNDERBOLT",
-      "RECOVER"
+      "WATER-GUN",
+      "HYDRO-PUMP",
+      "ICE-BEAM"
      ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
      "item": null
     },
     {
@@ -204,6 +294,12 @@
       "ALLURING-VOICE",
       "VOLT-SWITCH"
      ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
      "item": null
     },
     {
@@ -215,6 +311,12 @@
       "POISON-JAB",
       "KNOCK-OFF"
      ],
+     "nature": "ADAMANT",
+     "evs": {
+      "ATTACK": 252,
+      "DEFENSE": 4,
+      "SPEED": 252
+     },
      "item": null
     },
     {
@@ -226,6 +328,12 @@
       "PROTECT",
       "FLIP-TURN"
      ],
+     "nature": "BOLD",
+     "evs": {
+      "HP": 252,
+      "DEFENSE": 252,
+      "SPDEF": 4
+     },
      "item": "MAGNET"
     }
    ],
@@ -243,22 +351,34 @@
      "id": 65,
      "level": 48,
      "moves": [
-      "NASTY-PLOT",
       "PSYCHIC",
-      "FOCUS-BLAST",
-      "SHADOW-BALL"
+      "HYPER-BEAM",
+      "REFLECT",
+      "NASTY-PLOT"
      ],
+     "nature": "TIMID",
+     "evs": {
+      "DEFENSE": 4,
+      "SPATK": 252,
+      "SPEED": 252
+     },
      "item": null
     },
     {
      "id": 105,
      "level": 48,
      "moves": [
-      "SWORDS-DANCE",
       "BONEMERANG",
-      "KNOCK-OFF",
-      "STONE-EDGE"
+      "DOUBLE-EDGE",
+      "SWORDS-DANCE",
+      "KNOCK-OFF"
      ],
+     "nature": "ADAMANT",
+     "evs": {
+      "HP": 252,
+      "ATTACK": 252,
+      "SPEED": 4
+     },
      "item": "THICK_CLUB"
     },
     {
@@ -270,6 +390,12 @@
       "GRASS-KNOT",
       "THUNDER-WAVE"
      ],
+     "nature": "MODEST",
+     "evs": {
+      "HP": 168,
+      "SPATK": 220,
+      "SPEED": 120
+     },
      "item": null
     },
     {
@@ -281,6 +407,12 @@
       "FOCUS-BLAST",
       "LOVELY-KISS"
      ],
+     "nature": "TIMID",
+     "evs": {
+      "DEFENSE": 4,
+      "SPATK": 252,
+      "SPEED": 252
+     },
      "item": null
     },
     {
@@ -292,6 +424,12 @@
       "SCALD",
       "SLACK-OFF"
      ],
+     "nature": "BOLD",
+     "evs": {
+      "HP": 252,
+      "DEFENSE": 252,
+      "SPDEF": 4
+     },
      "item": null
     },
     {
@@ -303,6 +441,12 @@
       "DRAINING-KISS",
       "SHADOW-BALL"
      ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
      "item": "TWISTED_SPOON"
     }
    ],
@@ -325,6 +469,12 @@
       "BITE",
       "CHARM"
      ],
+     "nature": "ADAMANT",
+     "evs": {
+      "ATTACK": 236,
+      "DEFENSE": 36,
+      "SPEED": 236
+     },
      "item": null
     },
     {
@@ -336,6 +486,12 @@
       "ICE-BEAM",
       "FLAMETHROWER"
      ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
      "item": null
     },
     {
@@ -347,6 +503,12 @@
       "SLUDGE-WAVE",
       "ICE-BEAM"
      ],
+     "nature": "TIMID",
+     "evs": {
+      "HP": 48,
+      "SPATK": 252,
+      "SPEED": 208
+     },
      "item": null
     },
     {
@@ -358,6 +520,12 @@
       "CLOSE-COMBAT",
       "MORNING-SUN"
      ],
+     "nature": "ADAMANT",
+     "evs": {
+      "HP": 160,
+      "ATTACK": 252,
+      "SPEED": 96
+     },
      "item": null
     },
     {
@@ -369,6 +537,12 @@
       "STONE-EDGE",
       "EXPLOSION"
      ],
+     "nature": "ADAMANT",
+     "evs": {
+      "ATTACK": 252,
+      "DEFENSE": 4,
+      "SPEED": 252
+     },
      "item": null
     },
     {
@@ -380,6 +554,12 @@
       "ICE-BEAM",
       "DARK-PULSE"
      ],
+     "nature": "MODEST",
+     "evs": {
+      "HP": 4,
+      "SPATK": 252,
+      "SPEED": 252
+     },
      "item": "MYSTIC_WATER"
     }
    ],
@@ -397,55 +577,85 @@
      "id": 87,
      "level": 48,
      "moves": [
-      "SURF",
+      "AURORA-BEAM",
       "ICE-BEAM",
-      "ICE-SHARD",
-      "ENCORE"
+      "BLIZZARD",
+      "SURF"
      ],
+     "nature": "TIMID",
+     "evs": {
+      "DEFENSE": 4,
+      "SPATK": 252,
+      "SPEED": 252
+     },
      "item": null
     },
     {
      "id": 91,
      "level": 48,
      "moves": [
-      "SHELL-SMASH",
       "ICICLE-SPEAR",
-      "ROCK-BLAST",
-      "HYDRO-PUMP"
+      "CLAMP",
+      "SHELL-SMASH",
+      "ROCK-BLAST"
      ],
+     "nature": "NAIVE",
+     "evs": {
+      "ATTACK": 120,
+      "SPATK": 136,
+      "SPEED": 252
+     },
      "item": null
     },
     {
      "id": 131,
      "level": 48,
      "moves": [
+      "BODY-SLAM",
+      "ICE-BEAM",
       "FREEZE-DRY",
-      "HYDRO-PUMP",
-      "ALLURING-VOICE",
-      "THUNDERBOLT"
+      "HYDRO-PUMP"
      ],
+     "nature": "MODEST",
+     "evs": {
+      "DEFENSE": 196,
+      "SPATK": 252,
+      "SPEED": 60
+     },
      "item": "NEVER_MELT_ICE"
     },
     {
      "id": 124,
      "level": 48,
      "moves": [
+      "ICE-PUNCH",
+      "BLIZZARD",
       "ICE-BEAM",
-      "PSYCHIC",
-      "FOCUS-BLAST",
       "LOVELY-KISS"
      ],
+     "nature": "TIMID",
+     "evs": {
+      "DEFENSE": 4,
+      "SPATK": 252,
+      "SPEED": 252
+     },
      "item": null
     },
     {
      "id": 80,
      "level": 48,
      "moves": [
-      "CALM-MIND",
-      "PSYCHIC-NOISE",
-      "SCALD",
-      "SLACK-OFF"
+      "MEGA-PUNCH",
+      "DISABLE",
+      "AMNESIA",
+      "CALM-MIND"
      ],
+     "nature": "BOLD",
+     "evs": {
+      "HP": 252,
+      "DEFENSE": 252,
+      "SPDEF": 4
+     },
      "item": null
     },
     {
@@ -457,6 +667,12 @@
       "RAPID-SPIN",
       "SLUDGE-BOMB"
      ],
+     "nature": "JOLLY",
+     "evs": {
+      "HP": 252,
+      "DEFENSE": 120,
+      "SPEED": 136
+     },
      "item": null
     }
    ],
@@ -474,66 +690,102 @@
      "id": 121,
      "level": 46,
      "moves": [
+      "WATER-GUN",
+      "TACKLE",
       "HYDRO-PUMP",
-      "ICE-BEAM",
-      "THUNDERBOLT",
-      "RECOVER"
+      "ICE-BEAM"
      ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
      "item": null
     },
     {
      "id": 54,
      "level": 46,
      "moves": [
-      "HYDRO-PUMP",
+      "CONFUSION",
       "PSYCHIC",
-      "ICE-BEAM",
-      "SCALD"
+      "WATER-GUN",
+      "DISABLE"
      ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 240,
+      "SPEED": 240
+     },
      "item": null
     },
     {
      "id": 117,
      "level": 46,
      "moves": [
+      "BUBBLE",
+      "SMOKESCREEN",
       "HYDRO-PUMP",
-      "ICE-BEAM",
-      "FLIP-TURN",
-      "AGILITY"
+      "ICE-BEAM"
      ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
      "item": null
     },
     {
      "id": 186,
      "level": 46,
      "moves": [
-      "SCALD",
-      "ENCORE",
-      "HYPNOSIS",
-      "ICE-BEAM"
+      "HYDRO-PUMP",
+      "FOCUS-BLAST",
+      "BOUNCE",
+      "DOUBLE-SLAP"
      ],
+     "nature": "BOLD",
+     "evs": {
+      "HP": 252,
+      "DEFENSE": 120,
+      "SPATK": 76,
+      "SPEED": 56
+     },
      "item": null
     },
     {
      "id": 130,
      "level": 46,
      "moves": [
-      "DRAGON-DANCE",
-      "WATERFALL",
-      "EARTHQUAKE",
-      "SCALE-SHOT"
+      "HYDRO-PUMP",
+      "HURRICANE",
+      "CRUNCH",
+      "HYPER-BEAM"
      ],
+     "nature": "ADAMANT",
+     "evs": {
+      "ATTACK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
      "item": null
     },
     {
      "id": 176,
      "level": 47,
      "moves": [
-      "NASTY-PLOT",
-      "DAZZLING-GLEAM",
-      "FLAMETHROWER",
-      "ROOST"
+      "METRONOME",
+      "CHARM",
+      "SAFEGUARD",
+      "NASTY-PLOT"
      ],
+     "nature": "TIMID",
+     "evs": {
+      "DEFENSE": 4,
+      "SPATK": 252,
+      "SPEED": 252
+     },
      "item": null
     }
    ],
@@ -552,32 +804,50 @@
      "level": 46,
      "moves": [
       "SWORDS-DANCE",
-      "DUAL-WINGBEAT",
-      "CLOSE-COMBAT",
-      "TRAILBLAZE"
+      "SLASH",
+      "QUICK-ATTACK",
+      "DOUBLE-TEAM"
      ],
+     "nature": "JOLLY",
+     "evs": {
+      "ATTACK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
      "item": null
     },
     {
      "id": 184,
      "level": 46,
      "moves": [
+      "WATER-GUN",
       "BELLY-DRUM",
       "PLAY-ROUGH",
-      "LIQUIDATION",
-      "AQUA-JET"
+      "LIQUIDATION"
      ],
+     "nature": "ADAMANT",
+     "evs": {
+      "HP": 4,
+      "ATTACK": 252,
+      "SPEED": 252
+     },
      "item": null
     },
     {
      "id": 49,
      "level": 46,
      "moves": [
+      "SLEEP-POWDER",
+      "TACKLE",
       "QUIVER-DANCE",
-      "BUG-BUZZ",
-      "SLUDGE-BOMB",
-      "MORNING-SUN"
+      "BUG-BUZZ"
      ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
      "item": null
     },
     {
@@ -589,6 +859,12 @@
       "QUICK-ATTACK",
       "CLOSE-COMBAT"
      ],
+     "nature": "JOLLY",
+     "evs": {
+      "ATTACK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
      "item": null
     },
     {
@@ -600,6 +876,12 @@
       "BUG-BUZZ",
       "SLEEP-POWDER"
      ],
+     "nature": "TIMID",
+     "evs": {
+      "DEFENSE": 4,
+      "SPATK": 252,
+      "SPEED": 252
+     },
      "item": null
     },
     {
@@ -611,6 +893,12 @@
       "PSYCHIC",
       "FLIP-TURN"
      ],
+     "nature": "MODEST",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
      "item": null
     }
    ],
@@ -629,65 +917,101 @@
      "level": 47,
      "moves": [
       "THUNDERBOLT",
-      "VOLT-SWITCH",
-      "SURF",
-      "KNOCK-OFF"
+      "THUNDER",
+      "QUICK-ATTACK",
+      "AGILITY"
      ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
      "item": "LIGHT_BALL"
     },
     {
      "id": 131,
      "level": 47,
      "moves": [
+      "ICE-BEAM",
+      "WATER-GUN",
       "FREEZE-DRY",
-      "HYDRO-PUMP",
-      "ALLURING-VOICE",
-      "THUNDERBOLT"
+      "HYDRO-PUMP"
      ],
+     "nature": "MODEST",
+     "evs": {
+      "DEFENSE": 196,
+      "SPATK": 252,
+      "SPEED": 60
+     },
      "item": null
     },
     {
      "id": 18,
      "level": 47,
      "moves": [
-      "HURRICANE",
-      "HEAT-WAVE",
-      "U-TURN",
-      "ROOST"
+      "WING-ATTACK",
+      "QUICK-ATTACK",
+      "DOUBLE-EDGE",
+      "GUST"
      ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
      "item": null
     },
     {
      "id": 57,
      "level": 47,
      "moves": [
-      "STEALTH-ROCK",
-      "CLOSE-COMBAT",
-      "RAGE-FIST",
-      "U-TURN"
+      "THRASH",
+      "MEGA-KICK",
+      "SEISMIC-TOSS",
+      "SCRATCH"
      ],
+     "nature": "JOLLY",
+     "evs": {
+      "ATTACK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
      "item": null
     },
     {
      "id": 12,
      "level": 47,
      "moves": [
-      "QUIVER-DANCE",
-      "HURRICANE",
-      "BUG-BUZZ",
-      "SLEEP-POWDER"
+      "SLEEP-POWDER",
+      "STUN-SPORE",
+      "WHIRLWIND",
+      "TACKLE"
      ],
+     "nature": "TIMID",
+     "evs": {
+      "DEFENSE": 4,
+      "SPATK": 252,
+      "SPEED": 252
+     },
      "item": null
     },
     {
      "id": 93,
      "level": 48,
      "moves": [
+      "LICK",
       "NASTY-PLOT",
       "SHADOW-BALL",
-      "SLUDGE-BOMB",
-      "FOCUS-BLAST"
+      "SLUDGE-BOMB"
      ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
      "item": null
     }
    ],
@@ -710,6 +1034,12 @@
       "BUG-BUZZ",
       "SLEEP-POWDER"
      ],
+     "nature": "TIMID",
+     "evs": {
+      "DEFENSE": 4,
+      "SPATK": 252,
+      "SPEED": 252
+     },
      "item": null
     },
     {
@@ -721,6 +1051,12 @@
       "SLUDGE-WAVE",
       "ICE-BEAM"
      ],
+     "nature": "TIMID",
+     "evs": {
+      "HP": 48,
+      "SPATK": 252,
+      "SPEED": 208
+     },
      "item": null
     },
     {
@@ -732,6 +1068,12 @@
       "ICE-BEAM",
       "FLAMETHROWER"
      ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
      "item": null
     },
     {
@@ -743,6 +1085,12 @@
       "STRENGTH-SAP",
       "SLEEP-POWDER"
      ],
+     "nature": "BOLD",
+     "evs": {
+      "HP": 252,
+      "DEFENSE": 252,
+      "SPDEF": 4
+     },
      "item": null
     },
     {
@@ -754,6 +1102,12 @@
       "POISON-JAB",
       "KNOCK-OFF"
      ],
+     "nature": "ADAMANT",
+     "evs": {
+      "ATTACK": 252,
+      "DEFENSE": 4,
+      "SPEED": 252
+     },
      "item": null
     },
     {
@@ -765,6 +1119,12 @@
       "EARTHQUAKE",
       "SCALE-SHOT"
      ],
+     "nature": "ADAMANT",
+     "evs": {
+      "ATTACK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
      "item": null
     }
    ],
@@ -782,22 +1142,34 @@
      "id": 95,
      "level": 46,
      "moves": [
-      "EARTHQUAKE",
-      "ROCK-BLAST",
-      "STEALTH-ROCK",
-      "EXPLOSION"
+      "ROCK-THROW",
+      "DIG",
+      "BIND",
+      "TACKLE"
      ],
+     "nature": "JOLLY",
+     "evs": {
+      "HP": 76,
+      "ATTACK": 236,
+      "SPEED": 196
+     },
      "item": null
     },
     {
      "id": 76,
      "level": 46,
      "moves": [
-      "STEALTH-ROCK",
-      "EARTHQUAKE",
-      "STONE-EDGE",
-      "EXPLOSION"
+      "SEISMIC-TOSS",
+      "MEGA-PUNCH",
+      "DIG",
+      "TACKLE"
      ],
+     "nature": "ADAMANT",
+     "evs": {
+      "ATTACK": 252,
+      "DEFENSE": 4,
+      "SPEED": 252
+     },
      "item": null
     },
     {
@@ -805,21 +1177,33 @@
      "level": 46,
      "moves": [
       "FLAMETHROWER",
-      "ENERGY-BALL",
-      "WILL-O-WISP",
-      "ENCORE"
+      "FIRE-SPIN",
+      "QUICK-ATTACK",
+      "AGILITY"
      ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
      "item": null
     },
     {
      "id": 42,
      "level": 46,
      "moves": [
-      "BRAVE-BIRD",
-      "ROOST",
-      "TAUNT",
-      "SUPER-FANG"
+      "WING-ATTACK",
+      "SUPERSONIC",
+      "SONIC-BOOM",
+      "WHIRLWIND"
      ],
+     "nature": "JOLLY",
+     "evs": {
+      "HP": 248,
+      "DEFENSE": 244,
+      "SPEED": 16
+     },
      "item": null
     },
     {
@@ -831,6 +1215,12 @@
       "STONE-EDGE",
       "SUPERPOWER"
      ],
+     "nature": "ADAMANT",
+     "evs": {
+      "ATTACK": 252,
+      "DEFENSE": 4,
+      "SPEED": 252
+     },
      "item": null
     },
     {
@@ -842,6 +1232,12 @@
       "ICE-BEAM",
       "EARTH-POWER"
      ],
+     "nature": "TIMID",
+     "evs": {
+      "DEFENSE": 4,
+      "SPATK": 252,
+      "SPEED": 252
+     },
      "item": "HARD_STONE"
     }
    ],
@@ -859,11 +1255,17 @@
      "id": 62,
      "level": 46,
      "moves": [
-      "BULK-UP",
-      "DRAIN-PUNCH",
-      "KNOCK-OFF",
-      "LIQUIDATION"
+      "ICE-BEAM",
+      "HYPNOSIS",
+      "WATER-GUN",
+      "DOUBLE-TEAM"
      ],
+     "nature": "CAREFUL",
+     "evs": {
+      "HP": 248,
+      "SPDEF": 164,
+      "SPEED": 96
+     },
      "item": null
     },
     {
@@ -875,6 +1277,12 @@
       "FOCUS-BLAST",
       "SURF"
      ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
      "item": null
     },
     {
@@ -886,6 +1294,12 @@
       "CLOSE-COMBAT",
       "MORNING-SUN"
      ],
+     "nature": "ADAMANT",
+     "evs": {
+      "HP": 160,
+      "ATTACK": 252,
+      "SPEED": 96
+     },
      "item": null
     },
     {
@@ -897,6 +1311,12 @@
       "STONE-EDGE",
       "SWORDS-DANCE"
      ],
+     "nature": "ADAMANT",
+     "evs": {
+      "HP": 248,
+      "ATTACK": 16,
+      "SPDEF": 244
+     },
      "item": null
     },
     {
@@ -908,6 +1328,12 @@
       "ANCIENT-POWER",
       "GIGA-DRAIN"
      ],
+     "nature": "MODEST",
+     "evs": {
+      "DEFENSE": 4,
+      "SPATK": 252,
+      "SPEED": 252
+     },
      "item": null
     },
     {
@@ -919,6 +1345,12 @@
       "EARTHQUAKE",
       "SCALE-SHOT"
      ],
+     "nature": "ADAMANT",
+     "evs": {
+      "ATTACK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
      "item": null
     }
    ],
@@ -936,11 +1368,17 @@
      "id": 55,
      "level": 46,
      "moves": [
+      "CONFUSION",
       "HYDRO-PUMP",
       "ICE-BEAM",
-      "PSYCHIC",
-      "FLIP-TURN"
+      "PSYCHIC"
      ],
+     "nature": "MODEST",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
      "item": null
     },
     {
@@ -952,6 +1390,12 @@
       "DRILL-RUN",
       "MEGAHORN"
      ],
+     "nature": "ADAMANT",
+     "evs": {
+      "HP": 64,
+      "ATTACK": 252,
+      "SPEED": 192
+     },
      "item": null
     },
     {
@@ -963,17 +1407,29 @@
       "KNOCK-OFF",
       "HIGH-HORSEPOWER"
      ],
+     "nature": "ADAMANT",
+     "evs": {
+      "ATTACK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
      "item": null
     },
     {
      "id": 73,
      "level": 46,
      "moves": [
+      "WRAP",
+      "POISON-STING",
       "KNOCK-OFF",
-      "FLIP-TURN",
-      "RAPID-SPIN",
-      "SLUDGE-BOMB"
+      "FLIP-TURN"
      ],
+     "nature": "JOLLY",
+     "evs": {
+      "HP": 252,
+      "DEFENSE": 120,
+      "SPEED": 136
+     },
      "item": null
     },
     {
@@ -985,6 +1441,12 @@
       "VOLT-SWITCH",
       "TOXIC"
      ],
+     "nature": "CALM",
+     "evs": {
+      "HP": 88,
+      "DEFENSE": 172,
+      "SPDEF": 248
+     },
      "item": null
     },
     {
@@ -996,6 +1458,12 @@
       "EARTHQUAKE",
       "SCALE-SHOT"
      ],
+     "nature": "ADAMANT",
+     "evs": {
+      "ATTACK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
      "item": null
     }
    ],
@@ -1013,11 +1481,17 @@
      "id": 26,
      "level": 46,
      "moves": [
+      "THUNDER-SHOCK",
+      "MEGA-PUNCH",
       "NASTY-PLOT",
-      "THUNDERBOLT",
-      "FOCUS-BLAST",
-      "SURF"
+      "THUNDERBOLT"
      ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
      "item": null
     },
     {
@@ -1029,6 +1503,12 @@
       "MOONLIGHT",
       "THUNDER-WAVE"
      ],
+     "nature": "BOLD",
+     "evs": {
+      "HP": 252,
+      "DEFENSE": 252,
+      "SPDEF": 4
+     },
      "item": null
     },
     {
@@ -1040,6 +1520,12 @@
       "DAZZLING-GLEAM",
       "FIRE-BLAST"
      ],
+     "nature": "TIMID",
+     "evs": {
+      "HP": 4,
+      "SPATK": 252,
+      "SPEED": 252
+     },
      "item": null
     },
     {
@@ -1051,6 +1537,12 @@
       "FOCUS-BLAST",
       "LOVELY-KISS"
      ],
+     "nature": "TIMID",
+     "evs": {
+      "DEFENSE": 4,
+      "SPATK": 252,
+      "SPEED": 252
+     },
      "item": null
     },
     {
@@ -1062,6 +1554,12 @@
       "FOCUS-BLAST",
       "PSYSHOCK"
      ],
+     "nature": "TIMID",
+     "evs": {
+      "SPATK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
      "item": null
     },
     {
@@ -1073,6 +1571,12 @@
       "THUNDER-WAVE",
       "STEALTH-ROCK"
      ],
+     "nature": "BOLD",
+     "evs": {
+      "HP": 8,
+      "DEFENSE": 252,
+      "SPDEF": 248
+     },
      "item": null
     }
    ],
@@ -1090,55 +1594,86 @@
      "id": 24,
      "level": 46,
      "moves": [
-      "COIL",
-      "GUNK-SHOT",
-      "AQUA-TAIL",
-      "SUCKER-PUNCH"
+      "BITE",
+      "POISON-STING",
+      "WRAP",
+      "GLARE"
      ],
+     "nature": "ADAMANT",
+     "evs": {
+      "ATTACK": 252,
+      "SPDEF": 4,
+      "SPEED": 252
+     },
      "item": null
     },
     {
      "id": 110,
      "level": 46,
      "moves": [
-      "SLUDGE-BOMB",
-      "FLAMETHROWER",
-      "TAUNT",
-      "PAIN-SPLIT"
+      "SLUDGE",
+      "SMOG",
+      "SMOKESCREEN",
+      "TACKLE"
      ],
+     "nature": "BOLD",
+     "evs": {
+      "HP": 252,
+      "DEFENSE": 212,
+      "SPEED": 44
+     },
      "item": null
     },
     {
      "id": 71,
      "level": 46,
      "moves": [
-      "STRENGTH-SAP",
-      "POWER-WHIP",
-      "POISON-JAB",
-      "KNOCK-OFF"
+      "RAZOR-LEAF",
+      "VINE-WHIP",
+      "SLEEP-POWDER",
+      "DOUBLE-EDGE"
      ],
+     "nature": "ADAMANT",
+     "evs": {
+      "ATTACK": 252,
+      "DEFENSE": 4,
+      "SPEED": 252
+     },
      "item": null
     },
     {
      "id": 52,
      "level": 46,
      "moves": [
-      "FAKE-OUT",
-      "U-TURN",
-      "PLAY-ROUGH",
-      "KNOCK-OFF"
+      "FURY-SWIPES",
+      "SCRATCH",
+      "BITE",
+      "FAKE-OUT"
      ],
+     "nature": "ADAMANT",
+     "evs": {
+      "ATTACK": 236,
+      "DEFENSE": 76,
+      "SPEED": 196
+     },
      "item": null
     },
     {
      "id": 108,
      "level": 46,
      "moves": [
-      "BODY-SLAM",
-      "POWER-WHIP",
-      "FIRE-BLAST",
-      "ICE-BEAM"
+      "WRAP",
+      "SUPERSONIC",
+      "STOMP",
+      "SLAM"
      ],
+     "nature": "BRAVE",
+     "evs": {
+      "HP": 36,
+      "ATTACK": 236,
+      "SPATK": 196,
+      "SPEED": 36
+     },
      "item": null
     },
     {
@@ -1150,6 +1685,12 @@
       "TAUNT",
       "SUPER-FANG"
      ],
+     "nature": "JOLLY",
+     "evs": {
+      "HP": 248,
+      "DEFENSE": 244,
+      "SPEED": 16
+     },
      "item": null
     }
    ],

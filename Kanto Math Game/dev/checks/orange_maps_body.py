@@ -2146,8 +2146,11 @@ check(_run and _run["round"] == 1 and getattr(_b, "facility", None) == {"world":
 _mvs = set(json.load(open(os.path.join(g.assets.assets_dir, "data", "moves.json"), encoding="utf-8")))
 _t1 = _oc.entry(g, _run["opponents"][0])
 check(all(len(p.get("moves") or []) == 4 and len(set(p["moves"])) == 4 and set(p["moves"]) <= _mvs for t in _cup for p in t["team"])
-      and _oc.battle_info(g, _run)["team_moves"] == [p["moves"] for p in _t1["team"]],
-      "...every entrant's Pokemon has its own four moves (Smogon's sets, Jordan 12-14), and the battle uses them")
+      and _oc.battle_info(g, _run)["team_moves"] == [p["moves"] for p in _t1["team"]]
+      and all(p.get("nature") and 0 < sum((p.get("evs") or {}).values()) <= 510 for t in _cup for p in t["team"])
+      and _oc.battle_info(g, _run)["team_natures"] == [p["nature"] for p in _t1["team"]]
+      and _oc.battle_info(g, _run)["team_evs"] == [p["evs"] for p in _t1["team"]],
+      "...every entrant's Pokemon has its own four moves, nature and EVs (Smogon's sets, Jordan 12-14), and the battle uses them")
 _go = _oc.after_battle(g, {}, True)
 check(callable(_go) and story.story_flags["orange_cup_run"]["round"] == 2, "...a win goes on to the semifinal")
 story.story_flags["orange_cup_run"] = dict(story.story_flags["orange_cup_run"], round=3)
