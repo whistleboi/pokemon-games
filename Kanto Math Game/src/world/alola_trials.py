@@ -1,5 +1,7 @@
 """
-Kiawe's and Sophocles' trials as Ultra Sun / Ultra Moon plays them (Alola gap G5, 12-14: Jordan - canon, no maths):
+Kiawe's and Sophocles' trials as Ultra Sun / Ultra Moon plays them (Alola gap G5, 12-14: Jordan - canon, no maths;
+Tip H 12-15: played on Wela's summit and in Hokulani's trial room in live 3D from Ultra Moon's own maps, the Pokemon as
+2D sprites on them - STAGES):
 
   {"world": "alola_trials", "dance": n, ...}   Kiawe's trial on Wela's summit: the Marowak dance, then dance again -
       which dancer changed? (1: one Marowak does another step - Kiawe's own, who then leaps at you; 2: someone
@@ -29,6 +31,16 @@ MAROWAK = 2018            # (Alolan Marowak)
 LIGHTS_POOL = (25, 81, 125, 170, 172, 239, 587, 702, 736, 737, 777, 82, 100, 179, 309)
 LIGHTS_SHOWN = {1: 3, 2: 4, 3: 5}
 ORDINAL = ("1st", "2nd", "3rd", "4th", "5th", "6th")
+# the stages, in live 3D from Ultra Moon's own maps (Alola Tip H, 12-15: "everything always 3d with 2d sprites") - the
+# scene (its map's "_picture"), where the camera looks (tiles), and its angle; the dancers stand in a row across the
+# summit's ring, the Pokemon show up over the trial room's screen. Without a 3D card: the battle backdrop as before.
+STAGES = {
+    "kaza": {"f": "sm_ground/A_WELA_SUMMIT.png", "look": (18.0, 12.0), "lift": 1.2, "pitch": 16.0, "dist": 9.5, "fov": 45.0,
+             "row": (14.0, 22.0, 12.0), "h": 2.6},
+    "heya": {"f": "sm_ground/A_HOKULANI_ROOM_245.png", "look": (7.0, 5.0), "lift": 1.0, "pitch": 15.0, "dist": 8.0, "fov": 60.0,
+             "screen": (7.0, 4.4, 0.4), "h": 2.4, "indoor": True},   # (standing on the room's glowing pink pad)
+}
+DARK = (0.10, 0.10, 0.16)   # (the lights out: the stage under a night tint, not a black screen)
 
 
 def _mon_image(game, pid):
@@ -99,9 +111,68 @@ class TrialShowState(GameState):
     def __init__(self, game, back, bg, frames, done):
         super().__init__(game)
         self.back, self.frames, self.done = back, frames, done
-        self.bg = _backdrop(game, bg, game.screen.get_size())
+        self.stage, self.scene = STAGES.get(bg), None
+        self.scene = self._scene(game, self.stage)
+        self.bg = None if self.scene is not None else _backdrop(game, bg, game.screen.get_size())
         self.i, self.t = 0, 0
         self.font = game.assets.fonts.get("label") if hasattr(game.assets, "fonts") else None
+
+    @staticmethod
+    def _scene(game, stage):
+        if not stage or getattr(game, "live3d", True) is False:
+            return None
+        try:
+            from src.dungeon import live3d
+            if not live3d.available(game):
+                return None
+            return live3d.scene_of(game, stage["f"], [0, 0])
+        except Exception:
+            return None
+
+    def _cam(self, dark=False):
+        from src.dungeon import live3d
+        st, sc = self.stage, self.scene
+        x, y = st["look"]
+        gy = sc.ground_at(int(x), int(y)) or 0.0
+        cam = live3d.follow(x, gy + st["lift"], sc.wz(x, y), st["pitch"], st["dist"], 0.0, st["fov"])
+        if st.get("indoor"):
+            cam["indoor"] = True
+        if dark:
+            cam["night"] = DARK
+        return cam
+
+    def _spots(self, n):
+        """Where each of n figures stands on the stage: (x, ground height, z) in the scene's tiles."""
+        st, sc = self.stage, self.scene
+        if "screen" in st:   # (on the trial room's glowing pad)
+            x, y, up = st["screen"]
+            return [(x, (sc.ground_at(int(x), int(y)) or 0.0) + up, sc.wz(x, y))] * n
+        x0, x1, y = st["row"]
+        gy = sc.ground_at(int((x0 + x1) / 2), int(y)) or 0.0   # (all on the ring's one floor)
+        return [(x0 + (x1 - x0) * (k + 0.5) / n, gy, sc.wz(x0 + (x1 - x0) * (k + 0.5) / n, y)) for k in range(n)]
+
+    def _draw_3d(self, screen, f):
+        size = screen.get_size()
+        row = [d for d in (f.get("dancers") or [])]
+        spots = self._spots(len(row))
+        th = self.stage["h"]
+        px = max(64, int(size[1] * 0.4))
+        sprites = []
+        for k, (img, step) in enumerate(row):
+            if img is None:
+                continue
+            pic, dx, dy = self.pose(img, step, self.t, px)
+            x, gy, z = spots[k]
+            k_t = th / px   # (tiles a pixel of the pose)
+            sprites.append((pic, (x + dx * k_t, gy - dy * k_t, z), th * pic.get_height() / px))
+        cam = self._cam(dark=bool(f.get("dark")))
+        screen.blit(self.scene.render(size, cam, sprites), (0, 0))
+        if f.get("numbers") and self.font and not f.get("dark"):
+            from src.utils import Utils
+            for k, (x, gy, z) in enumerate(spots):
+                at = self.scene.project(size, cam, (x, gy, z))
+                if at:
+                    Utils.draw_text_outline(screen, str(k + 1), self.font, (255, 255, 255), int(at[0]), int(at[1]) + 26)
 
     def handle_events(self, events):
         pass
@@ -144,7 +215,9 @@ class TrialShowState(GameState):
         screen = self.game.screen
         sw, sh = screen.get_size()
         f = self.frames[self.i]
-        if f.get("dark"):
+        if self.scene is not None:   # (the stage in live 3D, the Pokemon on it as 2D sprites)
+            self._draw_3d(screen, f)
+        elif f.get("dark"):
             screen.fill((0, 0, 0))
         else:
             screen.blit(self.bg, (0, 0))
