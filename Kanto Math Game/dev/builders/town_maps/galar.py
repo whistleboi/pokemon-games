@@ -102,6 +102,27 @@ CHAT = {
     "tr0155_00_muscle": ["Training's all about the basics. Run, battle, eat, sleep!"],
     "tr0042_00_breederM": ["Raising Pokemon is all about patience. And a good brush."],
 }
+# CHAT's place talk is Wedgehurst's; the other towns have their own for those looks (12-15).
+TOWN_CHAT = {
+    "MOTOSTOKE": {
+        "tr0148_00_childrenF": ["The Wild Area's right outside town. Grown-ups say it's full of strong Pokemon!",
+                                "I want to ride the big lift again!"],
+        "tr0149_00_youngM": ["Galar loves its Pokemon battles. Stadiums in every big city!", "The whole city runs on steam. Brilliant, isn't it?"],
+        "tr0150_00_youngF": ["The Gym Challenge opens right here, in Motostoke Stadium!", "Kabu's Fire Pokemon have sent plenty of Challengers home."],
+        "tr0151_00_middleM": ["These gears have turned since my grandad's day.", "The trains bring in new faces every day."],
+        "tr0153_00_oldM": ["When I was young, there were no stadiums. Just Trainers and the open fields.", "All this steam does wonders for my old joints."],
+        "tr0154_00_oldF": ["Such a busy city! I do love a good battle on the telly, though.", "There's an old tale about a hero and two great Pokemon..."]},
+    "TURFFIELD": {
+        "tr0149_00_youngM": ["Galar loves its Pokemon battles. Stadiums in every big city!", "Milo's the strongest farmer I know. The kindest, too."],
+        "tr0150_00_youngF": ["Have you seen the giant picture on the hillside? Nobody's sure who made it."],
+        "tr0151_00_middleM": ["Good soil, good rain, good crops. That's Turffield.", "The standing stones were here long before the farms."]},
+    "STOW_ON_SIDE": {
+        "tr0148_00_childrenF": ["There's something new at the market every day!", "The old mural's up at the top of the steps."]},
+    "CIRCHESTER": {
+        "tr0149_00_youngM": ["Galar loves its Pokemon battles. Stadiums in every big city!", "Snow again! It's always snow here."],
+        "tr0150_00_youngF": ["The Hero's Bath is an old hot spring. Pokemon love it!", "Wrap up warm! It's colder still out on Route 9."],
+        "tr0153_00_oldM": ["When I was young, there were no stadiums. Just Trainers and the open fields.", "These old stone houses have seen many a winter."]},
+}
 
 
 def _say(text, *lines, **kw):
@@ -279,7 +300,7 @@ def _folk(m, key, skip=()):
             continue
         if _cuts(m, x, y):   # (never in the one-tile gap a path runs through: Wedgehurst's lane to Route 2; 12-07)
             x, y = next(t for t in sorted(_open(m), key=lambda t: abs(t[0] - x) + abs(t[1] - y)) if not _cuts(m, *t))
-        lines = CHAT[p["look"]]
+        lines = TOWN_CHAT.get(key, {}).get(p["look"]) or CHAT[p["look"]]
         n = used.get(p["look"], 0)
         used[p["look"]] = n + 1
         _add(m, x, y, _say("Townsperson", lines[n % len(lines)], _look=STAND_INS[p["look"]], no_tag=True))

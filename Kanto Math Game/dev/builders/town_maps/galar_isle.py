@@ -589,8 +589,8 @@ _add(IS, 176, 51, _say("Notice board", "(DIGLETT WANTED! %d lost round the Isle 
 # island and Stepping-Stone Sea's north (west), the Honeycalm Sea (north), Stepping-Stone's south (southwest), the
 # Workout Sea's south and its big east islet (south, southeast). Each joins its neighbours across the water (and the
 # little shore it shares), as the tundra's parts do; crossings you can't reach from Armor Station are dropped again.
-# Their hidden items are Shield's own (galar_hidden.json, by _canon_hidden); the townsfolk on the islands as _folk
-# places them. Left out, as on the island itself: the item balls (Shield fills them at random each day).
+# Their hidden items are Shield's own (galar_hidden.json, by _canon_hidden); no townsfolk.
+# Left out, as on the island itself: the item balls (Shield fills them at random each day).
 SEA_KEYS = ("ISLE_SEA_WEST", "ISLE_SEA_NORTH", "ISLE_SEA_SOUTHWEST", "ISLE_SEA_SOUTH", "ISLE_SEA_SOUTHEAST")
 OUTSIDE = OUTSIDE + SEA_KEYS
 _SEA = {k: _base(k) for k in SEA_KEYS}
@@ -682,8 +682,8 @@ import collections   # noqa: E402
 ISLE_SEA_REACH = _sea_trim()
 for _m in _ISLE_ALL.values():   # (each map's water reached from more than one side: the build's check starts at every way out)
     _m["parts"] = True
-for _k in SEA_KEYS:
-    _folk(_SEA[_k], _k)
+# (No townsfolk out here: the file's "TradeNPC" figures are the spots its one wandering trader may stand at - our Regina
+# - and "SUB018_NPC" is a side job's; they stood here as Townspeople with Wedgehurst's lines until 12-15.)
 ISW, ISN, ISSW, ISS, ISSE = (_SEA[k] for k in SEA_KEYS)
 
 
