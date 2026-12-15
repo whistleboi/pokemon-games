@@ -1119,6 +1119,8 @@ class StoryManager:
         self.story_flags.update(cfg.get("start_flags") or {})   # (a region's own mode from the start: REGION_START "start_flags")
         self.story_flags["came_from_region"] = src  # the professor mentions it at the starter screen
         self.use_region_store(region)  # the new home region's own party, PC and Bag
+        for _it, _n in (cfg.get("start_items") or {}).items():   # (REGION_START "start_items": what its hero starts with -
+            self.inventory[_it] = max(self.inventory.get(_it, 0), int(_n))   #  X's Holo Caster, 12-14)
         self.enter_region(region)
         self.assign_region_rival(region)  # the region's canon rival until the player picks one
         self.active_badge_region = region
@@ -1607,8 +1609,8 @@ class StoryManager:
             ],
             "KALOS": [
                 ("BUG_BADGE", "KALOS_MAP"),   # (12-01: the walked maps give the rest as X does - the Old Rod the Ambrette
-                ("FAIRY_BADGE", "HOLO_CASTER"),   # Aquarium's, the Super Rod Route 16's fisherman's, the Amulet Coin the Palace's
-            ],                                    # ball, the TMV Pass Sycamore's, the Mega Ring Korrina's)
+            ],   # Aquarium's, the Super Rod Route 16's fisherman's, the Amulet Coin the Palace's ball, the TMV Pass Sycamore's,
+                 #  the Mega Ring Korrina's; the Holo Caster you start with, as X - REGION_START "start_items", 12-14)
             "ALOLA": [
                 ("MELEMELE_STAMP", "ALOLA_MAP"),
                 ("AKALA_STAMP", "RIDE_PAGER"),  # Charizard Glide, after Akala's grand trial (Sun/Moon)
