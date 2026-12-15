@@ -22,6 +22,8 @@ PLACES = [
     ("PUMMELO_ISLAND", "stadium", None, (11, 12), "ORANGE", "beat_orange_champion", "oi_42.png"),
     ("PYRITE_TOWN", "arena", None, (3, 9), "ORRE", None, "orre_trainer_ace_trainer.png"),   # (no title wait: Orre keeps
     #  its title for the post-game lot only - orre_maps; the Lv. 100 rule is the gate)
+    ("HOENN_BATTLE_FRONTIER", "maison", None, (12, 6), "HOENN", "beat_hoenn_champion", "g5_hoenn_expert_m.png"),   # (Hoenn G14, 12-14:
+    #  ORAS had none - the Battle Maison lobby, by the right-hand wall)
 ]
 MARK = "_hyper_training"
 

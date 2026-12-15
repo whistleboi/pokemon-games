@@ -40283,6 +40283,9 @@
     },
     "PYRITE_TOWN:Hyper Trainer": {
       "sheet": "orre_trainer_ace_trainer.png"
+    },
+    "HOENN_BATTLE_FRONTIER:Hyper Trainer": {
+      "sheet": "g5_hoenn_expert_m.png"
     }
   },
   "townsperson": "NPC 17.png",
