@@ -313,6 +313,8 @@ kalos_g2               kalos    story   # (12-14 canon gaps Tip A: Reflection Ca
 kalos_g3               kalos    story   # (12-14 canon gaps Tip A: the roaming Kanto bird, Z-A's leftovers, Zygarde's forms, MM36 loss-ok)
 kalos_g4               kalos    story   # (12-14 canon gaps Tip B: the Battle Chateau as X - points, titles, X's nobles, writs, prizes)
 kalos_g5               kalos    story   # (12-14 canon gaps Tip B: X's O-Powers - the gauge, the menu, levels, Mr. Bonding)
+kalos_g6               kalos    story   # (12-14 canon gaps Tip C: X's items walked as X - ledges, rails, pillars, rocks, falls, Route 22's boulders)
+kalos_g7               kalos    story   # (12-14 canon gaps Tip C: Gym moving parts in live 3D - Shalour's rails rise, Snowbelle's turntables turn)
 
 
 

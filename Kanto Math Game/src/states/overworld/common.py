@@ -499,7 +499,8 @@ def _run_story_event(state, key, check, show):
             return
     if ev.get("daily") and ev.get("flag"):  # (once a day, by the real clock: an Apricorn tree; HGSS, Jordan 11-15)
         import datetime
-        today = f"{ev['flag']}@{datetime.date.today().isoformat()}"
+        _n = ev["daily"] if type(ev["daily"]) is int else 1   # ("daily": 7 - once a week: X's Berry trees regrow after 7 days)
+        today = f"{ev['flag']}@{datetime.date.today().isoformat() if _n == 1 else 'w%d' % (datetime.date.today().toordinal() // _n)}"
         for k in [k for k in story.story_flags if k.startswith(ev["flag"] + "@") and k != today]:
             story.story_flags.pop(k)   # (yesterday's picking forgotten: one flag a tree)
         ev = dict(ev, flag=today)

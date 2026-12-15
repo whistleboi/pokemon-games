@@ -12,15 +12,75 @@ import json
 import os
 
 GEO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kalos_geo.json"), encoding="utf-8"))
+# 12-14 gap G6: X's ledges where its floor heights couldn't tell the way down (Victory Road's and Terminus Cave's flat floor
+# models, parts of Routes 13 and 18) - oriented by X's own ledge tag instead (kanto_handoff/kalos_map_tools/xledges.py)
+# Left walls: the few that drop into a stretch whose way back X has off its grid (stairs it draws but doesn't list) - with
+# them you'd be stuck there (checked: no tile you can reach that you can't walk back out of; kalos_g6).
+LEDGE_SKIP = {"326": {(26, 7), (27, 7), (28, 7), (29, 15), (29, 16), (29, 17), (32, 25), (33, 25), (34, 25)},   # (Victory Road)
+              "344": {(9, 30), (10, 30), (11, 30), (29, 38), (30, 38), (31, 38)}}                            # (Terminus Cave)
+for _z, _ls in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kalos_ledges.json"),
+                              encoding="utf-8"))["ledges"].items():
+    _rows = [list(r) for r in GEO[_z]["rows"]]
+    for _x, _y, _ch in _ls:
+        if (_x, _y) not in LEDGE_SKIP.get(_z, ()):
+            _rows[_y][_x] = _ch
+    GEO[_z]["rows"] = ["".join(r) for r in _rows]
+
+
+# ---------------------------------------------------------------------------- 12-14 gap G6: X's items off our old grid
+# X's own ways to the balls and hidden items once left out (CANON.md's "agreed differences"), read off X's 3D beside its grid
+# (kalos_map_tools answer_key views) and Bulbapedia's item notes. Here the tiles; the rides (grind rails, the bike path) and
+# the stepping pillars are in the G6 block at the end.
+def _g6_set(z, tiles, ch):
+    rows = [list(r) for r in GEO[z]["rows"]]
+    for x, y in tiles:
+        rows[y][x] = ch
+    GEO[z]["rows"] = ["".join(r) for r in rows]
+
+
+_g6_set("157", [(72, 69), (72, 70)], ".")   # (Cyllage: "X Defense - west of the Gym, down the dirt ramp": X's 3D has the dirt
+#                                             strip and the broad dirt below it as one slope there; its grid shuts two tiles)
+_g6_set("222", [(19, 39), (20, 39)], ".")   # (Snowbelle: the frozen pond joins the icy strip to the square - the Full Restore)
+_g6_set("344", [(x, 27) for x in range(37, 45)], ".")   # (Terminus Cave: the rope bridge to the Star Piece - in X's 3D, off
+#                                                         its grid, as the Power Plant's bridge)
+_g6_set("326", [(44, 9), (45, 9)], ".")   # (Victory Road cave 5: the Dragon Fang's pocket, "reached from above" - the drop
+_g6_set("326", [(44, 10), (45, 10)], "_")   #  off the ledge over it, two tiles, its grid doesn't list)
+# Route 8's HP Up: "among the maze of ledges west of the entrance to Connecting Cave ... staying along the cliff edge" - X's
+# record puts it inside the cliff itself (no tile beside it); here on that cliff edge, at the maze's west side.
+next(p for p in GEO["266"]["items"] if p["n"] == 3).update(x=60, y=27)
+
+# X's field obstacles on the grid (gap G6): its rocks to smash (script 10000) and cracked walls (10006), small trees to
+# cut (10002), each on its
+# own tile as X stands it, opened by its HM (walk_town: "0" / "2"; the rocks broken one by one, some hiding a wild
+# Pokemon from the area's Rock Smash pool - "smash_wild", set below). (X's Strength boulders, 10004, aren't: the walked
+# maps have no boulder to push yet.) Only on open ground - a few of X's stand in rock our grid shuts.
+# X's waterfalls (tile kind 0x03): climbed and come down with Waterfall ("$") - Route 22's two (the river's drop at row 44
+# and the side river's), Couriway's, Route 15's and 16's, Frost Cavern's, the Pokemon Village's, Victory Road's.
+G6_FALLS = {"38": [(50, 67), (50, 68), (50, 69)], "275": [(81, 32), (82, 32), (83, 32)], "276": [(48, 7), (48, 8), (48, 9)],
+            "285": [(46, 44), (47, 44), (48, 44), (67, 56), (67, 57), (67, 58)], "313": [(54, 62), (54, 63), (54, 64)],
+            "318": [(11, 6), (12, 6), (13, 6)], "327": [(13, 29), (14, 29), (15, 29), (16, 29), (17, 29)]}
+for _z, _ts in G6_FALLS.items():
+    _g6_set(_z, _ts, "$")
+G6_FIELD = {10000: "0", 10002: "2", 10006: "0"}   # (10006: a cracked wall - X's "kudakikabe" - smashed the same way)
+G6_PLACED = {}
+for _z, _g in GEO.items():
+    if not isinstance(_g, dict) or not _g.get("people"):
+        continue
+    _rows = [list(r) for r in _g["rows"]]
+    for _p in _g["people"]:
+        _ch = G6_FIELD.get(_p.get("script"))
+        if _ch and 0 <= _p["y"] < len(_rows) and 0 <= _p["x"] < len(_rows[0]) and _rows[_p["y"]][_p["x"]] in '."':
+            _rows[_p["y"]][_p["x"]] = _ch
+            G6_PLACED[_z] = G6_PLACED.get(_z, 0) + 1
+    _g["rows"] = ["".join(r) for r in _rows]
 # X's item balls: person script -> what it holds (11-30: X's own table, kalos_map_tools/xscript.py export). Every ball
 # placed below takes its contents from here, whatever its entry says; X's balls an entry leaves out are placed too (on
 # an open tile), but for those in NO_BALL.
 BALLS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kalos_balls.json"), encoding="utf-8"))["balls"]
 NO_BALL = {(285, 7), (285, 8),            # (Route 22 past the river: shut till Surf)
-           (266, 3),                      # (Route 8's HP Up among the ledges by the cave: a tile X's grid shuts)
-           (334, 7),                      # (Connecting Cave's TM40, up past its Strength boulder)
-           (157, 12), (157, 13),          # (Cyllage's X Defense and X Sp. Atk, on ledges our grid doesn't reach)
-           (272, 7), (272, 10), (272, 12)}   # (Route 13's Smooth Rock, Sun Stone, Flame Plate: past grind rails, Rock Smash)
+           (334, 7)}                      # (Connecting Cave's TM40, up past its Strength boulder)
+# (12-14 gap G6: Route 8's HP Up, Cyllage's X Defense and X Sp. Atk, Route 13's Smooth Rock, Sun Stone and Flame Plate and
+#  the others left out before are placed - the G6 block below opens X's ways to them)
 # ((zone, person n): a ball X has that our map can't reach yet)
 
 # X's post-game Mega Stone glints (12-01, the encyclopedia card): X stands each as a person of model 8258 with a flag of its
@@ -61,13 +121,12 @@ def _glint(zone, p):
 # index] on the zone's crop): each map built from a zone gets that zone's, found as X's are - with the Dowsing Machine, or by
 # stepping on the spot / walking into it where it's solid (a rock): walk_town / dungeon's "hidden".
 HIDDEN = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kalos_hidden.json"), encoding="utf-8"))["hidden"]
-NO_HIDDEN = {18,    # (Route 8's Escape Rope, on the cliff arm over the beach)
-             71,    # (Route 15's X Defense, on a rock top)
-             76,    # (Route 16's Max Revive, on the cliff's top edge)
-             80,    # (Frost Cavern's Escape Rope, up on the ice wall)
-             133,   # (Route 22's Max Elixir, up on the ridge)
-             142}   # (Victory Road's Escape Rope, in a walled pocket reached from above in X)
-# (X's index: hidden items on raised ground X walks and our one-level grid doesn't - as NO_BALL's balls, left out)
+NO_HIDDEN = set()
+# (12-14 gap G6: the six hidden items once left out are found. X finds a hidden item from beside it as well as on it; these
+#  four sit a step past the ground we walk (a cliff arm, a rock top, a cliff edge, the ice wall), so each is found in the
+#  wall tile next to it you can face - X's index -> that tile. Victory Road's (142) is reached by X's ledges now (below) and
+#  Route 22's (133) up the ridge by the falls - G6 too.)
+HIDDEN_AT = {18: (46, 64), 71: (102, 35), 76: (93, 1), 80: (55, 1)}
 
 
 def _hidden(z, g):
@@ -76,6 +135,7 @@ def _hidden(z, g):
     for x, y, item, _count, _kind, i in HIDDEN.get(str(z), []):
         if i in NO_HIDDEN:
             continue
+        x, y = HIDDEN_AT.get(i, (x, y))
         cx, cy = x - g["cut"][0], y - g["cut"][1]
         if 0 <= cx < g["w"] and 0 <= cy < g["h"]:
             out["%d,%d" % (cx, cy)] = "POKE_BALLS" if item == "balls" else item
@@ -3400,7 +3460,11 @@ POKEBALL_FACTORY["art"][34] = POKEBALL_FACTORY["art"][34][:64] + "D" + POKEBALL_
 # Zone 275 (Brun Way): from Laverre's gate (west) east to the Lost Hotel's north door and Dendemille's gate (31); Route 16
 # opens off its south edge (276). Lysandre's Holo Clip on the second bridge.
 ROUTE_15 = route(
-    275, {0: _ball("Poke Ball at the stream's north end", "PP_UP", "xy_ball_r15_1", name="a PP Up"),
+    275, {9: {"text": "Berry tree", "action": "EVENT", "no_tag": True, "_look": "sheet:obj_berry_ripe.png",   # (gap G6, 12-14:
+              "event": {"lines": ["There's a Leppa Berry at the foot of the tree!", "You picked up the Leppa Berry."],   # X's tree,
+                        "gift_item": {"LEPPA_BERRY": 1}, "flag": "xy_r15_berry", "daily": 7,             # regrowing in 7 days)
+                        "done": ["There are no Berries at the foot of the tree.", "More should fall in a few days."]}},
+          0: _ball("Poke Ball at the stream's north end", "PP_UP", "xy_ball_r15_1", name="a PP Up"),
           1: _ball("Poke Ball behind the cracked wall", "MACHO_BRACE", "xy_ball_r15_2", name="a Macho Brace"),
           2: _ball("Poke Ball north of the sisters", "PROTEIN", "xy_ball_r15_3", name="a Protein"),
           3: _ball("Poke Ball by the waterfall", "STONE_PLATE", "xy_ball_r15_4", name="the Stone Plate"),
@@ -3420,8 +3484,8 @@ ROUTE_15 = route(
              "call": ["(Your Holo Caster chimes: a Holo Clip from Lysandre!)",
                       "Lysandre: Do all Pokemon - and all people - have the same potential? I wonder...",
                       "Lysandre: If not, then perhaps some should be chosen to carry the future."]}])
-# (X's 9 is a Berry tree and 19-21 trash cans: not on Kalos's maps yet. Rock Smash rocks and the waterfalls' climbs
-#  aren't on the grid either: the balls past them are walked to)
+# (X's 9, the Berry tree, and 19-21 - cracked walls, X's model "kudakikabe": the Protein and the Macho Brace lie behind
+#  them, Bulbapedia - and its waterfall: gap G6, 12-14, the G6 block at the top)
 
 # ---------------------------------------------------------------------------------------------------------- Lost Hotel
 # Zone 349: the north half from Route 15 (the boss of the skaters, the Punk Couple) and the south half from Route 16,
@@ -4154,10 +4218,8 @@ MAPS.update({"LYSANDRE_LABS": LABS, "GEOSENGE_FLARE_HQ": HQ})
 # the order of events from Bulbapedia's X and Y walkthrough Parts 12 and 13, X's own lines in our words.
 # Built a batch ahead of batch 10 (Team Flare's end): B10_DONE, the Journal's own flag for it, opens Route 18's road.
 B10_DONE = "geosenge_flare_cleared"
-NO_BALL.update({(279, 5),     # (Route 18's PP Up: north of the tracks, on a ledge X's grid doesn't join)
-                (344, 9),     # (Terminus Cave's Star Piece: a shaft cut off on the walk grid)
-                (281, 7),     # (Route 19's Max Revive: past the stepping stones)
-                (222, 2)})    # (Snowbelle's Full Restore: in the ice by the pond, cut off on the walk grid)
+# (12-14 gap G6: Route 18's PP Up, Terminus Cave's Star Piece, Route 19's Max Revive and Snowbelle's Full Restore, once left
+#  out here, are placed - X's ways to them are opened in the G6 block at the top)
 LOOK.update({22: "kx_wulfric.png", 4098: "mon:718"})
 OUTSIDE.update({280: 279, 347: 279, 348: 279, 344: 343, 345: 344, 39: 38, 40: 38, 41: 38, 42: 41, 43: 38, 44: 38,
                 223: 222, 224: 222, 225: 222, 226: 222, 227: 222, 228: 222, 229: 222, 230: 222, 231: 222, 232: 222})
@@ -4508,7 +4570,7 @@ MAPS.update({"KALOS_ROUTE_18": ROUTE_18, "TERMINUS_CAVE": TERMINUS_CAVE, "COURIW
 # Wikstrom, Drasna: any order), 255 / 256 the Radiant Chamber (Diantha), 257 the Hall of Fame; then X's parade in
 # Lumiose: the Honor of Kalos and AZ's battle (his Floette comes back). X's trainers: xpools.py POOLS["12"].
 CHAMP = "beat_kalos_champion"
-NO_BALL.add((326, 1))   # (Victory Road's cave 5: a ball on a ledge its slopes reach - not walked yet)
+# (Victory Road cave 5's Dragon Fang, once left out: reached from the ledge above it - 12-14 gap G6, the block at the top)
 E4 = [("Malva", 251, 247, "kx_malva.png", [668, 324, 609, 663], [63, 63, 63, 65],
        {"668": ["HYPER-VOICE", "FLAMETHROWER", "WILD-CHARGE", "NOBLE-ROAR"], "324": ["CURSE", "EARTHQUAKE", "STONE-EDGE", "FLAME-WHEEL"],
         "609": ["FLAMETHROWER", "SHADOW-BALL", "CONFUSE-RAY", "CONFIDE"], "663": ["BRAVE-BIRD", "QUICK-ATTACK", "FLARE-BLITZ", "FLAIL"]},
@@ -4797,7 +4859,8 @@ LEAGUE_ROOMS7["radiant_hall"]["parts"] = True
 
 # Route 22's south side (open now: Surf), the Chamber of Emptiness, the two Ace Trainers past the river; its east door is
 # the League gate's (batch 1 built the north side only, walled from row 35)
-NO_BALL.discard((285, 7))   # (Route 22's 8th stays: past the waterfall)
+NO_BALL.discard((285, 7))   # (Route 22's 7th: the Draco Plate, up the second waterfall)
+NO_BALL.discard((285, 8))   # (and its 8th, TM26: past the Strength hollows - gap G6, 12-14)
 ROUTE_22 = route(
     285, {2: _say("Rising Star by the trees", "Want to raise a weak Pokemon fast? Put it at the top of your team, then switch it out for a strong one as soon as the battle starts!"),
           3: _say("Rising Star by the bank", "I was Grace's biggest fan, the famous Rhyhorn racer! I followed her races all over the world!"),
@@ -4808,10 +4871,27 @@ ROUTE_22 = route(
     {1: ["ROUTE 22", "Detourner Way"], 4: ["TRAINER TIPS", "In battle, check your moves' power and accuracy before you choose!"]},
     edges={53: "SANTALUNE_CITY"}, exits={">": ("KALOS_LEAGUE_GATE", [(66, y) for y in range(25, 30)])},
     trainers={13: ("Lass Elin", 3), 14: ("Lass Elsa", 3), 16: ("Rising Star Loic", 3), 17: ("Rising Star Louise", 3),
-              18: ("Schoolboy Rabbie", 3), 19: ("Schoolgirl Mackenzie", 3), 15: ("Ace Trainer Hilde", 3)},   # (Adelbert: past the
-    # waterfall X has him by - left out till Waterfall's ways are walked)
+              18: ("Schoolboy Rabbie", 3), 19: ("Schoolgirl Mackenzie", 3), 15: ("Ace Trainer Hilde", 3),
+              20: ("Ace Trainer Adelbert", 3)},   # (past the waterfall, where X has him: gap G6, 12-14)
     rooms={"chamber": room(350, {}, {})})
 _door(ROUTE_22, 64, 44, "chamber")
+# (12-14 gap G6) Down the waterfall, X's three Strength boulders and the three hollows they fill (its grid's 0x30 squares):
+# walk into a boulder with Strength and it rolls into its hollow, filling it - the way over to TM26 (Earthquake), and the
+# hidden Max Elixir in the bush beside the south-east one. Each boulder with the hollow nearest it.
+_R22_HOLLOWS = {(62, 67): [(59, 67), (60, 67), (59, 68), (60, 68)], (62, 69): [(67, 70), (68, 70), (67, 71), (68, 71)],
+                (72, 68): [(67, 64), (68, 64), (67, 65), (68, 65)]}
+for _i, (_b, _hole) in enumerate(sorted(_R22_HOLLOWS.items())):
+    _f = "xy_r22_boulder_%d" % _i
+    for _x, _y in _hole + [_b]:
+        ROUTE_22["art"][_y] = ROUTE_22["art"][_y][:_x] + "." + ROUTE_22["art"][_y][_x + 1:]
+    ROUTE_22.setdefault("barred", []).extend([
+        {"tiles": [list(_b)], "look": "ow:pt:rock", "until": {"flag_condition": _f},
+         "lines": ["A big boulder. A Pokemon with STRENGTH could move it."],
+         "open_with": {"condition": ["has_item:HM_STRENGTH"], "flag": _f,   # (the route walker's way: dungeon.py)
+                       "lines": ["Your Pokemon used STRENGTH!", "The boulder rolled into the hollow and filled it!"]}},
+        {"tiles": [list(t) for t in _hole], "look": "unseen", "until": {"flag_condition": _f},
+         "lines": ["A deep hollow in the ground. Something heavy could fill it..."]}])
+
 MAPS.update({"KALOS_ROUTE_22": ROUTE_22, "KALOS_ROUTE_21": ROUTE_21, "KALOS_LEAGUE_GATE": LEAGUE_GATE, "VICTORY_ROAD_KALOS": VICTORY_ROAD,
              "KALOS_POKEMON_LEAGUE": LEAGUE7})
 
@@ -7558,4 +7638,83 @@ for (_area, _room), _keys in _op.BONDING.items():
                         _o["condition"] = list(_o.get("condition") or []) + ["not:" + ZA_GO]
                     _hits[(_area, _room)] = 1
 assert len(_hits) == len(_op.BONDING), sorted(set(_op.BONDING) - set(_hits))
+
+
+# ===================================================================================== 12-14 gap G6: rides and pillars
+# (the tiles are opened in the G6 block at the top). X's grind rails on Route 13 (ten: the Smooth Rock across the one by the
+# Coumarine gate, the Sun Stone's ravine) and Route 18 (the PP Up, "down the grind rail by the Wacan Berry tree") ride as
+# Route 5's do: on with Roller Skates from a rail's end, carried along it - over any notch where two rails meet - and off
+# past its far end. kalos_rides.json "rails" (xrides.py).
+def _g6_rails(m, zone):
+    rails = _RIDES["rails"][zone]
+    cells = {tuple(t) for r in rails for t in r["path"]}
+    ends = {tuple(e) for r in rails for e in r["ends"]}
+    art = m["art"]
+
+    def walk(start, first):
+        path, at, prev = [first], first, start
+        while True:
+            d = (at[0] - prev[0], at[1] - prev[1])
+            ahead = (at[0] + d[0], at[1] + d[1])
+            near = [(at[0] + dx, at[1] + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1))]
+            nxt = [q for q in near if q in cells and q not in path]
+            if not nxt:   # (a notch: two rails meet over a tile X's grid shuts - on over it to the next rail, straightest first)
+                hop = sorted((abs(n[0] - ahead[0]) + abs(n[1] - ahead[1]), n, q) for n in near
+                             if n not in ends and n not in cells and art[n[1]][n[0]] == "c"
+                             for q in ((n[0] + ex, n[1] + ey) for ex, ey in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)))
+                             if q in cells and q not in path and q not in near)
+                if hop:
+                    path += [hop[0][1], hop[0][2]]
+                    prev, at = hop[0][1], hop[0][2]
+                    continue
+            if not nxt:
+                return path, at, prev
+            q = min(nxt, key=lambda q: (abs(q[0] - ahead[0]) + abs(q[1] - ahead[1]), q))
+            path.append(q)
+            prev, at = at, q
+
+    rides = 0
+    for e in sorted(ends):
+        first = next(((e[0] + dx, e[1] + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)) if (e[0] + dx, e[1] + dy) in cells), None)
+        if first is None:
+            continue
+        path, last, prev = walk(e, first)
+        far = next((q for q in ((last[0] + dx, last[1] + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))) if q in ends and q != e), None)
+        off = _b15r_beyond(far, last) if far else _b15r_beyond(last, prev)
+        via = path + ([far] if far else [])
+        if art[off[1]][off[0]] not in '."':
+            continue   # (nowhere open past its end: not a ride)
+        m.setdefault("scenes", []).append({"trigger": {"zone": [e[0], e[1], e[0], e[1]]}, "every": True, "condition": [_SKATES],
+                            "cast": [{"you": [list(t) for t in _b15r_steps([e] + via + [off])[1:]]}]})
+        rides += 1
+    return rides
+
+
+assert _g6_rails(ROUTE_13, "272") >= 6 and _g6_rails(ROUTE_18, "279") == 1
+
+# Cyllage's bike path (X: "On the strip of dirt halfway down the hill of the bike path" - the X Sp. Atk): the hill road with
+# X's arrows runs downhill west in two drops, a flat landing between them; X's grid shuts the drops (you're carried down).
+# Here with the Bicycle: onto a drop's top from the east and you roll down it, west, to the flat below.
+_b15_set(CYLLAGE, [(80, y) for y in range(12, 16)] + [(72, y) for y in range(12, 16)], ".")
+for _top, _foot in ((80, 76), (72, 65)):
+    for _y in range(12, 16):
+        CYLLAGE.setdefault("scenes", []).append({"trigger": {"zone": [_top, _y, _top, _y]}, "every": True,
+                                  "condition": ["world:kalos_story:item:BICYCLE"],
+                                  "cast": [{"you": [[_x, _y] for _x in range(_top - 1, _foot - 1, -1)]}]})
+
+# X's stepping pillars (tag 0x92, the tiles you hop from and land on 0x93): two tiles apart over a gap - "hops", hopped
+# both ways (src/states/overworld/walk_town.py). Route 8's field by the beach, Route 19's pit (the Max Revive), Route 13's
+# by the Flame Plate, the stepping stones on Routes 15 and 22, Victory Road's cave 3.
+for _z, (_m, _room) in {"266": (ROUTE_8, None), "272": (ROUTE_13, None), "275": (ROUTE_15, None), "281": (ROUTE_19, None),
+                        "285": (ROUTE_22, None), "324": (VICTORY_ROAD, "c3")}.items():
+    _p = _m["rooms"][_room] if _room else _m
+    _p["hops"] = sorted("%d,%d" % tuple(t) for t in _RIDES["hops"][_z] if _p["art"][t[1]][t[0]] != "c")
+    _b15_set(_p, [tuple(t) for t in _RIDES["hops"][_z] if _p["art"][t[1]][t[0]] == "c"], ".")
+    _p["hops"] = sorted("%d,%d" % tuple(t) for t in _RIDES["hops"][_z])
+
+# (the rocks placed from X at the top: broken one by one, as X - some hide a wild Pokemon from the area's Rock Smash pool)
+for _k, _v in MAPS.items():
+    for _p in [_v] + list((_v.get("rooms") or {}).values()):
+        if isinstance(_p, dict) and "0" in "".join(_p.get("art") or []):
+            _p["smash_wild"] = True
 

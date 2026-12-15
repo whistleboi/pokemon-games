@@ -2953,6 +2953,12 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             if self.run.floor.walkable(*over) and self.run.floor.mover_at(*over) is None:
                 self.run.player = to
                 hopped = True
+        _hops = self._here_art().get("hops")   # (stepping pillars, a map's "hops": from one, over the gap onto the next two tiles
+        if _hops and not hopped and "%d,%d" % tuple(before) in _hops and not self.run.floor.walkable(*to):   # on, both ways - Kalos's
+            over = (to[0] + dx, to[1] + dy)                                                                   # pillar fields, 12-14)
+            if "%d,%d" % over in _hops and self.run.floor.walkable(*over) and self.run.floor.mover_at(*over) is None:
+                self.run.player = (over[0] - dx, over[1] - dy)
+                hopped = True
         ramp = self._ramp_landing(to, dx, dy)
         if ramp:   # (a bike ramp, ridden its way: you jump off it, one tile on in normal gear, three in top gear: Platinum)
             self.run.player = (ramp[0] - dx, ramp[1] - dy)
