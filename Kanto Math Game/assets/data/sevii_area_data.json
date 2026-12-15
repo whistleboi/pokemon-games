@@ -418,7 +418,8 @@
         },
         {
           "text": "Shop", "door": "center",
-          "action": "SHOP"
+          "action": "SHOP",
+          "stock": ["ULTRA_BALL", "GREAT_BALL", "HYPER_POTION", "REVIVE", "FULL_HEAL", "ESCAPE_ROPE", "MAX_REPEL"]
         },
         {
           "text": "Celio's Tri-Pass", "door": "center", "action": "EVENT", "color": "GOLD",

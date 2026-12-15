@@ -1385,7 +1385,7 @@ THEATER_SCENES = [
 STUDIO_SCENES = [
     {"trigger": {"zone": [12, 18, 16, 20]}, "condition": ["b2_pop_roxie_movie", "not:b2_first_film"],
      "cast": [{"sheet": "b2_c345.png", "from": [14, 15], "to": "player", "stay": True,
-               "lines": ["Stu Deeoh: Ah, there you are! Today's film: 'Brycen-Man Strikes Back'!",
+               "lines": ["Stu Deeoh: Ah, there you are! Today's film: 'Brycen-Man'!",
                          "Stu Deeoh: Your co-star is the great Brycen himself, as the villain! Your partner: a rental Pokemon.",
                          "Stu Deeoh: Pick your lines as the scene goes. Choose the ones that feel just right! Places, everyone!"]}],
      "then": "event:b2_first_film"},
@@ -2475,7 +2475,7 @@ ROYAL_UNOVA["cruise"] = {
     "days": {d: [t for t, v in RU_TRAINERS.items() if d in v[4].split(",")] for d in ("mon", "tue", "wed", "thu", "fri", "sat", "sun")},
     "cabins": {t: {"side": RU_CABINS[v[0]][0], "door": RU_CABINS[v[0]][1], "flag": "b2_ru_" + t.lower()} for t, v in RU_TRAINERS.items()},
     "prizes": {"mon": "LAVA_COOKIE", "tue": "BERRY_JUICE", "wed": "LAVA_COOKIE", "thu": "OLD_GATEAU", "fri": "LAVA_COOKIE",
-               "sat": "RAGECANDYBAR", "sun": "RARE_CANDY"},
+               "sat": "RAGE_CANDY_BAR", "sun": "RARE_CANDY"},
 }
 assert [len(ROYAL_UNOVA["cruise"]["days"][d]) for d in ("mon", "tue", "wed", "thu", "fri", "sat", "sun")] == [4, 3, 4, 5, 4, 6, 7]
 for _xy in ROYAL_UNOVA["links"]:   # (each cabin door a doorway you step through)
@@ -4975,9 +4975,14 @@ R7_HOUSE_E = room(344, {
 }, {}, (34, 18))
 R7_HOUSE_E["title"] = "Rest House"
 TORNADUS = {"text": "Tornadus", "action": "BOSS", "color": "RED", "_look": "mon:641",
-            "condition": ["beat_unova_champion", "not:UNOVA_ROUTE_7_boss_defeated"],
+            "condition": ["beat_unova_champion", "not:UNOVA_ROUTE_7_boss_defeated", "not:unova_version:WHITE_2"],
             "boss": {"id": 641, "name": "Tornadus", "level": 40, "victory_flag": "UNOVA_ROUTE_7_boss_defeated",
                      "lines": ["A fierce wind tears across the route!", "Tornadus swoops down out of the storm!"]}}
+# (12-15: a White 2 player's past has Tornadus, so today's is Thundurus: both storm spirits in either version, for Landorus)
+THUNDURUS_7 = {"text": "Thundurus", "action": "BOSS", "color": "RED", "_look": "mon:642",
+               "condition": ["beat_unova_champion", "not:UNOVA_ROUTE_7_boss_defeated", "unova_version:WHITE_2"],
+               "boss": {"id": 642, "name": "Thundurus", "level": 40, "victory_flag": "UNOVA_ROUTE_7_boss_defeated",
+                        "lines": ["Lightning splits the sky over the route!", "Thundurus swoops down out of the storm!"]}}
 ROUTE_7 = route(
     337, {9: _ball("Poke Ball by the south walkway", "ZINC", "b2_r7_zinc", name="a Zinc"),
           10: _ball("Poke Ball on the east walkway", "TM105", "b2_r7_tm81", name="TM105 X-Scissor"),
@@ -4999,7 +5004,7 @@ ROUTE_7 = route(
                                   "Take care!"]}],
     rooms={"house_w": R7_HOUSE_W, "house_e": R7_HOUSE_E, "grotto": grotto_room(5, (9, 33))},
     inside={"6,36": "house_w", "34,18": "house_e", "9,33": "grotto"},
-    extra_people=[(30, 22, TORNADUS)], title="Route 7")
+    extra_people=[(30, 22, [TORNADUS, THUNDURUS_7])], title="Route 7")
 _doors(ROUTE_7, ROUTE_7["inside"])
 _wall(ROUTE_7, 32, 32, 63, 63)   # (Mistralton's block: the file's picture leaves it empty here)
 ROUTE_7["edge_to"] = dict({"%d,63" % x: [min(max(x + 32, 51), 55), 33] for x in range(17, 26)},
@@ -6184,8 +6189,8 @@ def _route9(z):
         trainers={0: ("Roughneck Chance", 5), 1: ("Biker Zeke", 2), 2: ("Biker Phillip", 1), 3: ("Roughneck Reese", 4),
                   4: ("Hooligans Jim & Cas", 3), 5: ("Hooligans Jim & Cas", 3)},
         hidden={"37,28": "DARK_GEM"},
-        rooms={"mall": MALL, "stockroom": STOCKROOM, "gate_w": R9_GATE},
-        inside={"37,7": "mall", "38,7": "mall", "15,15": "gate_w"}, title="Route 9")
+        rooms={"mall": MALL, "stockroom": STOCKROOM, "gate_w": R9_GATE, "grotto": grotto_room(8, (24, 7))},
+        inside={"37,7": "mall", "38,7": "mall", "15,15": "gate_w", "24,7": "grotto"}, title="Route 9")   # (the grotto: the file's sign 10803)
 
 
 ROUTE_9 = _route9(348)
@@ -6392,7 +6397,9 @@ ROUTE_22 = route(
                           "Colress: A prototype that energises Pokemon. It doesn't work in battle, but you may find a use for it.",
                           "Colress: Now that I think of it... in Seaside Cave on Route 21, I saw something that reminded me of "
                           "when we met on Route 4."], "leave": [63, 13]}]}],
+    rooms={"grotto": grotto_room(10, (43, 3))}, inside={"43,3": "grotto"},   # (the file's sign 10805, up on the walkways)
     title="Route 22")
+_doors(ROUTE_22, ROUTE_22["inside"])
 _put_char(ROUTE_22, 43, 23, "b")   # (Black 2's boulder, person 12: Strength)
 ROUTE_22["edge_to"] = {"63,%d" % y: [1, y] for y in range(12, 15)}
 ROUTE_22["gated_exits"] = {"GIANT_CHASM": ["beat_unova_champion"]}   # (batch 9b walks the Chasm; till then its menu place)
@@ -10698,7 +10705,7 @@ def _past_freeze():
             2: {"text": "Woman in the house", "action": "EVENT", "event": {
                 "lines": ["Welcome! My sweetie's old coworker sends us so many souvenirs. Here, you can have one!",
                           "You received a RageCandyBar!"],
-                "gift_item": {"RAGECANDYBAR": 1}, "flag": "w1_icirrus_ragecandybar",
+                "gift_item": {"RAGE_CANDY_BAR": 1}, "flag": "w1_icirrus_ragecandybar",
                 "done": ["They say the RageCandyBar is my sweetie's old coworker's favourite. It brings us all together!"]}}},
             {}, (50, 57)),
         "fan_club": room(119, {
@@ -12645,7 +12652,8 @@ def _today_isles():
                   8: "Battle Girl Wendy", 9: "Veteran Maya"},
         hidden={"26,6": "PP_MAX", "57,13": "HEART_SCALE", "43,26": "PEARL", "49,40": "PRISM_SCALE", "34,57": "RARE_CANDY",
                 "13,58": "PEARL_STRING"},   # (the file's six, 11-30 ucanon)
-        rooms={"house": house}, inside={"28,33": "house"}, title="Route 18")
+        rooms={"house": house, "grotto": grotto_room(19, (12, 36))}, inside={"28,33": "house", "12,36": "grotto"},
+        title="Route 18")   # (the grotto: the file's sign 10814)
     _doors(r18, r18["inside"])
     for p in GEO["387"]["people"]:   # (the file's boulders: Strength)
         if p["code"] == 8195:

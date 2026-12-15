@@ -714,7 +714,8 @@ check(_pt9.met(story, ("item", "HERBA_MYSTICA")) if hasattr(_pt9, "met") else Tr
 from src.world import paldea_raids as _rd9
 check(_rd9.HERB_DRAWS.get(5) and 0 < _rd9.HERB_CHANCE < 1, "Herba Mystica in 5-7 star raids")
 _js9b = json.dumps(T)
-check(all(('"%s": 3' % h) in _js9b for h in _sw9.HERBS), "Katy, Tyme, Larry, Saguaro and Kofu: three Herba Mystica each, first win")
+from src.world import paldea_coaches as _pc9   # (12-15: what each gives is the visitors' table's, by the battle's "visitor")
+check(all({h: 3} in _pc9.data()["gifts"].values() for h in _sw9.HERBS) and all('"visitor": "%s"' % k in _js9b for k in ("katy", "tyme", "larry", "saguaro", "kofu")), "Katy, Tyme, Larry, Saguaro and Kofu: three Herba Mystica each, first win")
 from src.world import ogre_oustin as _oo9
 class _AR9:
     def __init__(s): s.n = 0
@@ -816,5 +817,83 @@ for _k, _m in T.items():
                     if _w13._actor_img(_w13.npc_sheet(_a["sheet"]), (0, 1), 0) is None:
                         _bad13.add(_a["sheet"])
 check(_n13 > 50 and not _bad13, f"every scene's people draw ({_n13}; none for {sorted(_bad13)})")
+
+# G14 (12-15): the other three Titan dens, Perrin's photo survey, Director Clavell's own four talks
+for _k14, _b14 in (("PALDEA_AREA_THREE", "pd_klawf"), ("PALDEA_ASADO_DESERT", "pd_tusk"), ("PALDEA_CASSEROYA", "pd_dondozo")):
+    _m14 = T[_k14]
+    _d14 = [tuple(map(int, k.split(","))) for k, v in _m14["inside"].items() if v == "den"]
+    _r14 = (_m14.get("rooms") or {}).get("den") or {}
+    _bar14 = [b for b in _m14.get("barred") or [] if [list(t) for t in b["tiles"]] == [list(_d14[0])]] if _d14 else []
+    _n14 = [(_d14[0][0] + dx, _d14[0][1] + dy) for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0))] if _d14 else []
+    check(len(_d14) == 1 and _bar14 and _bar14[0]["until"]["condition"] == [_b14] and any(_m14["art"][y][x] in '."s' for x, y in _n14)
+          and any(s.get("flag") == _b14 + "_den" for s in _r14.get("scenes") or []),
+          f"{_k14}: the Titan's den, shut till it's beaten, then Arven's picnic ({_d14})")
+from src.world import paldea_photos as _ph14
+from src.states import photo_club as _pc14
+_f14, _region14 = dict(story.story_flags), story.get_current_region
+_P14 = _ph14.data(g)["pokemon"]
+check(len({e["id"] for e in _P14}) == 15 == len(_ph14.SAID) and {e["id"] for e in _P14} == set(_ph14.SAID)
+      and all(any(k in h for h, _l in _ph14.HINT) for k in _ph14.SAID), f"15 kinds out in the fog, each with Perrin's word and a hint ({len(_P14)} placed)")
+class _St14:
+    def __init__(s): s.game, s.area_key, s.room, s.player, s.facing, s.said = g, _ph14.AREA, None, _ph14.CAMP_YOU, (0, -1), []
+    def _live(s): return (True, None)
+    def show_message(s, lines, callback=None):
+        s.said += [l for l in lines if l]
+        callback and callback()
+_s14, _done14 = _St14(), []
+story.story_flags.pop(_ph14.SURVEY, None)
+check(not _ph14.on(_s14) and _ph14.fog(_s14, None) is None, "by day: no survey, no fog")
+story.story_flags[_ph14.SURVEY] = True
+for _k in (_ph14.SHOTS, _ph14.FLED, "pd_kt_photos", "pd_kt_ursaluna"):
+    story.story_flags.pop(_k, None)
+check(_ph14.on(_s14) and _ph14.fog(_s14, None) == _ph14.FOG, "the survey's night: the fog, the PHOTO button")
+_old14 = (_ph14.picture, _pc14.save, _pc14.PhotoState, g.change_state, _ph14._go)
+_ph14.picture = lambda st, e, at: None
+_pc14.save = lambda game, pic, prefix="": None
+_pc14.PhotoState = lambda game, back, pic, done=None: done
+g.change_state = lambda d: d and d()
+_ph14._go = lambda st, lines: _done14.append(lines)
+try:
+    def _go14(tag, off=4, now=0):
+        _e = next(e for e in _P14 if e["tag"] == tag)
+        _at = _ph14.spot(_e, now)[0]
+        _s14.player, _s14.facing = (int(_at[0]), int(_at[1]) + off), (0, -1)
+        _s14.said.clear()
+        _ph14.snap(_s14, now)
+        return _e
+    _go14("001", off=20)
+    check("speck" in " ".join(_s14.said) and not story.story_flags.get(_ph14.SHOTS), f"too far off: just a speck {_s14.said[-1:]}")
+    _go14("001")
+    check(story.story_flags.get(_ph14.SHOTS) == [738] and "jaws" in " ".join(_s14.said), f"Vikavolt, up in its tree {_s14.said[:1]}")
+    _go14("001")
+    check(story.story_flags.get(_ph14.SHOTS) == [738] and "already" in " ".join(_s14.said), "the same kind again doesn't count")
+    _s14.__dict__["_photo_ran"] = {}
+    _go14("012a", off=2, now=5000)
+    check("running" in " ".join(_s14.said) and "012a" in story.story_flags.get(_ph14.FLED, []), f"too close: Litwick bolts, a blurry picture {_s14.said[-1:]}")
+    check(_ph14.spot(next(e for e in _P14 if e["tag"] == "012a"), 99999, 5000)[0][:2] == (478.2, 230.16), "...and turns up at Scarlet's second spot")
+    for _t in ("002b_01", "003_01", "004_01", "006", "009a", "010a", "011a_01", "013a", "014a_01"):
+        if not _done14:
+            _go14(_t)
+    check(_done14 and story.story_flags.get("pd_kt_photos") and story.story_flags.get(_ph14.HUNT) and not story.story_flags.get(_ph14.SURVEY)
+          and len(story.story_flags[_ph14.SHOTS]) == 10, f"the tenth kind: back to camp, the Beast's night on ({story.story_flags.get(_ph14.SHOTS)})")
+    story.story_flags["pd_kt_ursaluna"] = True
+    check(_ph14.fog(_s14, None) is None and not story.story_flags.get(_ph14.HUNT), "the Beast met: the night's over")
+finally:
+    _ph14.picture, _pc14.save, _pc14.PhotoState, g.change_state, _ph14._go = _old14
+story.story_flags.clear()
+check(_pt7.where(story, "clavell") is None, "before the Treasure Hunt, Clavell is where the story has him")
+story.story_flags["pd_treasure_hunt"] = True
+check(_pt7.where(story, "clavell") == "director", "the Treasure Hunt on: his first talk, in his office")
+_pt7.done(story)["clavell"] = 1
+story.story_flags["pd_giacomo"] = True
+check(_pt7.step_now(story, "clavell") is None, "his second waits for two of Team Star's bosses")
+story.story_flags["pd_mela"] = True
+check(_pt7.step_now(story, "clavell") is _pt7.STORIES["clavell"][1], "two bosses: his favourite-teacher question")
+_pt7.done(story)["clavell"] = 3
+check(_pt7.step_now(story, "clavell") is None, "his last waits for Starfall Street's end")
+story.story_flags["starfall_street_complete"] = True
+check((_pt7.step_now(story, "clavell") or {}).get("gift") == {"BIG_NUGGET": 1}, "Starfall Street done: his Big Nugget")
+check(all(len(s["ask"][1]) == len(s["ask"][3]) for s in _pt7.STORIES["clavell"]), "an answer for every choice")
+story.story_flags.clear(); story.story_flags.update(_f14)
 
 print(f"\n##### {len(fails)} failures")

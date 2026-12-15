@@ -428,6 +428,8 @@ class StoryManager:
             return game_clock.time_condition(condition.split(":", 1)[1])
         if condition.startswith("caught_kanto:"):  # (kinds of Kanto Pokemon caught: Route 2's aide wants ten before HM Flash, FireRed)
             return self.kanto_caught_count() >= int(condition.split(":", 1)[1])
+        if condition == "mirage_island:today":   # (Hoenn: is Mirage Island out? Pacifidlog's watcher, 12-15)
+            return self.mirage_day()
         if condition.startswith("party_has:"):
             pid = int(condition.split(":", 1)[1])
             return any(p and p.id == pid for p in self.player_team)

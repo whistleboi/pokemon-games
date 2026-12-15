@@ -748,6 +748,7 @@ story.story_flags.update({"beat_hoenn_champion": True, "hoenn_version": "ALPHA_S
 for _a in ("HOENN_TEAM_HIDEOUT", "HOENN_SPACE_CENTER", "HOENN_SKY_PILLAR"):
     story.defeated_trainers.pop(_a, None)
 story.inventory.pop("SHARPEDONITE", None)
+story.story_flags.pop("got_sharpedonite", None)
 said.clear()
 _go_floor("HOENN_TEAM_HIDEOUT", 2, [18, 2], "LILYCOVE_CITY")
 _r = getattr(g.current_state, "run", None)
@@ -761,6 +762,43 @@ if _r:
 _ok = _play(lambda: story.story_flags.get("delta_hideout_keystone"), 4000, on=_shot_when("grabbed the Key Stone", "scene_delta_hideout"))
 check(_ok and any("Zinnia:" in l for l in said) and any("Archie" in l for l in said) and story.inventory.get("SHARPEDONITE"),
       f"the hideout (Alpha Sapphire): Zinnia beats Archie, takes his Key Stone and goes; Shelly hands you the Sharpedonite; Steven calls ({said[:2]} {story.inventory.get('SHARPEDONITE')})")
+# one of each Mega Stone a version (12-15): whoever has it already (the glint on a hideout's floor) gets the words alone
+_had15 = story.inventory.get("SHARPEDONITE", 0)
+_flag15 = story.story_flags.get("got_sharpedonite")
+story.story_flags.pop("delta_hideout_keystone", None)
+said.clear()
+_go_floor("HOENN_TEAM_HIDEOUT", 2, [18, 2], "LILYCOVE_CITY")
+_r = getattr(g.current_state, "run", None)
+if _r:
+    _r.player = (22, 7); frames(2)
+    g.current_state.run.player = (22, 7)
+    try:
+        g.current_state.step(0, 1)
+    except Exception:
+        pass
+_ok = _play(lambda: story.story_flags.get("delta_hideout_keystone"), 4000)
+check(_ok and _had15 == 1 and _flag15 and story.inventory.get("SHARPEDONITE", 0) == 1 and any("already have one" in l for l in said),
+      f"...with the hideout floor's Sharpedonite in the Bag, Shelly gives no second one ({story.inventory.get('SHARPEDONITE')}, {[l for l in said if 'Shelly' in l][-1:]})")
+from src.states.overworld.common import _run_story_event as _rse15
+_got15 = []
+for _sc15 in MAPS["HOENN_BATTLE_FRONTIER"]["scenes"]:
+    _ev15 = next((c["event"] for c in _sc15.get("cast") or [] if (c.get("event") or {}).get("gift_item")), None)
+    if not _ev15:
+        continue
+    _st15 = next(iter(_ev15["gift_item"]))
+    _keep15 = (story.inventory.pop(_st15, None), story.story_flags.pop(_ev15["flag"], None))
+    _ls15 = []
+    for _ in range(2):
+        _rse15(g.current_state, _ev15, lambda c: True, _ls15.extend)
+    _got15.append((_st15, _ev15["flag"], story.inventory.get(_st15, 0), any("already got" in l for l in _ls15)))
+    if _keep15[0] is not None:
+        story.inventory[_st15] = _keep15[0]
+    else:
+        story.inventory.pop(_st15, None)
+    if _keep15[1] is None:
+        story.story_flags.pop(_ev15["flag"], None)
+check(sorted(_got15) == [("CAMERUPTITE", "got_cameruptite", 1, True), ("SHARPEDONITE", "got_sharpedonite", 1, True)],
+      f"the Frontier's pier (ORAS's Battle Resort): the other team's stone once, words alone if you have it ({_got15})")
 _scp = [t for t in g.loader.area_data["STORY_PROGRESSION"]["HOENN_SPACE_CENTER"]["trainer_pool"][:3]]
 check(not any(story.trainer_on_map("HOENN_SPACE_CENTER", i, t) for i, t in enumerate(_scp)),
       f"after the title the Space Center's story grunt, admin and leader are gone - no rematch on the Delta visit ({[t['name'] for t in _scp]})")

@@ -156,5 +156,57 @@ st = walk_route("FLOCCESY_RANCH", (52, 21)); step(0, -1); st = g.current_state; 
 use(st, "Poke Ball in the clearing")
 check(feats.value(story, next(f for f in ft if f["id"] == "grottoes"), "UNOVA") == before + 1, "a grotto's find counts")
 
+print("7) all 20 have a way in (12-15: Routes 9, 18 and 22's were missing), today's storm spirit, the phone and the shop")
+_T = g.loader.town_maps if hasattr(g.loader, "town_maps") else json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_in = {}
+for _a in {g_["area"] for g_ in tab}:
+    for _xy, _rk in (_T[_a].get("inside") or {}).items():
+        for _p in ((_T[_a].get("rooms") or {}).get(_rk) or {}).get("people", []):
+            for _o in (_p if isinstance(_p, list) else [_p]):
+                if isinstance(_o, dict) and (_o.get("event") or {}).get("world") == "grottoes":
+                    _in[_o["event"]["grotto"]] = (_a, tuple(int(v) for v in _xy.split(",")))
+check(set(_in) == set(range(20)) and all(_in[g_["grotto"]][0] == g_["area"] for g_ in tab), f"every grotto has its door, on its own map ({sorted(_in)})")
+
+
+def _far(area, at):
+    """How much open ground joins the tile below a door (Surf, ledges and boulders count as open), and whether a way out is in it."""
+    art, ex = _T[area]["art"], set(_T[area]["exits"])
+    todo, seen, way = [(at[0], at[1] + 1)], set(), False
+    while todo:
+        x, y = todo.pop()
+        if (x, y) in seen or not (0 <= y < len(art) and 0 <= x < len(art[y])) or art[y][x] in "cD":
+            continue
+        seen.add((x, y)); way = way or art[y][x] in ex
+        todo += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
+    return way, len(seen)
+
+
+for _gid in (8, 10, 19):
+    _a, _xy = _in[_gid]
+    check(_far(_a, _xy)[0], f"{_a}: the door at {_xy} joins the route's ways out")
+    flags["visited_" + _a] = True
+    flags["grottoes"][str(_gid)] = {"kind": "item", "id": "POTION"}
+    _st = walk_route(_a, (_xy[0], _xy[1] + 1)); _out = _st.run.floor
+    step(0, -1); _st = g.current_state; _st._sync_figures()
+    check(_st.run.floor is not _out and use(_st, "Poke Ball in the clearing") and flags["grottoes"][str(_gid)]["kind"] == "empty",
+          f"{_a}: in by the door, its Poke Ball picked up")
+    _st = g.current_state; _st.run.player = _st.anim_from = (15, 26); _st.anim = 0
+    step(0, 1); _st = g.current_state
+    check(_st.run.floor is _out and abs(_st.run.player[0] - _xy[0]) + abs(_st.run.player[1] - _xy[1]) <= 2, f"{_a}: and back out ({tuple(_st.run.player)})")
+    _st.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/grotto_{_a}.png")
+flags["beat_unova_champion"] = True
+for _v, _who, _other in (("BLACK_2", "Tornadus", "Thundurus"), ("WHITE_2", "Thundurus", "Tornadus")):
+    flags["unova_version"] = _v
+    _st = walk_route("UNOVA_ROUTE_7", (30, 24)); _st._sync_figures()
+    check(figure(_st, _who) is not None and figure(_st, _other) is None, f"{_v}: today's Route 7 has {_who}, its past the other one")
+from src.world import guide as _gd
+check("Thundurus" in _gd.mission_words(story, "unova_s9", "Tornadus is out there."), "...and the Journal says so in White 2")
+flags["unova_version"] = "BLACK_2"
+from src.world import johto_phone as _jp
+_ad = g.loader.area_data["STORY_PROGRESSION"]
+_ph = {t_["name"] for a_ in _ad.values() if isinstance(a_, dict) for t_ in a_.get("trainer_pool") or [] if isinstance(t_, dict) and t_.get("phone")}
+check(set(_jp.SCHEDULE) <= _ph, f"Johto's phone: everyone with a day swaps numbers ({sorted(set(_jp.SCHEDULE) - _ph)})")
+check(all(o.get("stock") for o in _ad["ONE_ISLAND"]["explore_options"] if o.get("action") == "SHOP"), "One Island's shop has a shelf like the other islands'")
+
 
 print(f"##### {len(fails)} failures")

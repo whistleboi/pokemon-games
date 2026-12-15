@@ -76,82 +76,234 @@
     ]
   },
   "figures": {
-    "AIPOM_HILL:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "ANCIENT_QUARRY:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "ARENAS_APPROACH:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "AVALANCHE_SLOPES:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "AVALUGGS_LEGACY:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "BATHERS_LAGOON:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "BOLDEROLL_SLOPE:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "BONECHILL_WASTES:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "CASTAWAY_SHORE:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "CELESTICA_RUINS:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "CELESTICA_TRAIL:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "CLAMBERCLAW_CLIFFS:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "CLOUDPOOL_RIDGE:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "DEADWOOD_HAUNT:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "DIAMOND_SETTLEMENT:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "DRONING_MEADOW:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "FABLED_SPRING:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "FIRESPIT_ISLAND:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "GAPEJAW_BOG:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "GINKGO_LANDING:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "GLACIER_TERRACE:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "GOLDEN_LOWLANDS:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "HEARTS_CRAG:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "HISUI_LAKE_ACUITY:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "HISUI_LAKE_VALOR:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "HISUI_LAKE_VERITY:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "HISUI_SOLACEON_RUINS:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "HOLM_OF_TRIALS:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "ICEBOUND_FALLS:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "ICEPEAK_ARENA:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "ICEPEAK_CAMP:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "ICE_ROCK:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "ISLESPY_SHORE:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "MOONVIEW_ARENA:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "PEARL_SETTLEMENT:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "SACRED_PLAZA:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "SANDS_REACH:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "SCARLET_BOG:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "SEAGRASS_HAVEN:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "SLUDGE_MOUND:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "SONOROUS_PATH:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "SPRING_PATH:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "TOMBOLO_WALK:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "TRANQUILITY_COVE:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "TRANQUILITY_COVE_WEST:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "URSAS_RING:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "VEILSTONE_CAPE:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "WAYWARD_WOOD:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "WHITEOUT_VALLEY:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "WINDBREAK_STAND:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "ASPIRATION_HILL:Crafting bench": {"item": "CRAFTING_KIT"},
-    "DEERTRACK_HEIGHTS:Crafting bench": {"item": "CRAFTING_KIT"},
-    "GOLDEN_LOWLANDS:Crafting bench": {"item": "CRAFTING_KIT"},
-    "SCARLET_BOG:Crafting bench": {"item": "CRAFTING_KIT"},
-    "GINKGO_LANDING:Crafting bench": {"item": "CRAFTING_KIT"},
-    "TOMBOLO_WALK:Crafting bench": {"item": "CRAFTING_KIT"},
-    "MOONVIEW_ARENA:Crafting bench": {"item": "CRAFTING_KIT"},
-    "SONOROUS_PATH:Crafting bench": {"item": "CRAFTING_KIT"},
-    "WAYWARD_WOOD:Crafting bench": {"item": "CRAFTING_KIT"},
-    "ICEPEAK_CAMP:Crafting bench": {"item": "CRAFTING_KIT"},
-    "WHITEOUT_VALLEY:Crafting bench": {"item": "CRAFTING_KIT"},
-    "ASPIRATION_HILL:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "DEERTRACK_HEIGHTS:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "DEERTRACK_PATH:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "FLOARO_GARDENS:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "GRANDTREE_ARENA:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "GRUELING_GROVE:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "HORSESHOE_PLAINS:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "NATURES_PANTRY:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "OBSIDIAN_FALLS:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "RAMANAS_ISLAND:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "SANDGEM_FLATS:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "SANDGEM_FLATS_SOUTH:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "THE_HEARTWOOD:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "THE_HEARTWOOD_NORTH:Lost Satchel": {"item": "LOST_SATCHEL"},
-    "WINDSWEPT_RUN:Lost Satchel": {"item": "LOST_SATCHEL"},
+    "AIPOM_HILL:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "ANCIENT_QUARRY:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "ARENAS_APPROACH:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "AVALANCHE_SLOPES:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "AVALUGGS_LEGACY:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "BATHERS_LAGOON:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "BOLDEROLL_SLOPE:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "BONECHILL_WASTES:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "CASTAWAY_SHORE:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "CELESTICA_RUINS:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "CELESTICA_TRAIL:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "CLAMBERCLAW_CLIFFS:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "CLOUDPOOL_RIDGE:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "DEADWOOD_HAUNT:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "DIAMOND_SETTLEMENT:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "DRONING_MEADOW:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "FABLED_SPRING:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "FIRESPIT_ISLAND:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "GAPEJAW_BOG:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "GINKGO_LANDING:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "GLACIER_TERRACE:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "GOLDEN_LOWLANDS:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "HEARTS_CRAG:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "HISUI_LAKE_ACUITY:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "HISUI_LAKE_VALOR:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "HISUI_LAKE_VERITY:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "HISUI_SOLACEON_RUINS:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "HOLM_OF_TRIALS:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "ICEBOUND_FALLS:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "ICEPEAK_ARENA:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "ICEPEAK_CAMP:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "ICE_ROCK:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "ISLESPY_SHORE:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "MOONVIEW_ARENA:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "PEARL_SETTLEMENT:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "SACRED_PLAZA:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "SANDS_REACH:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "SCARLET_BOG:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "SEAGRASS_HAVEN:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "SLUDGE_MOUND:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "SONOROUS_PATH:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "SPRING_PATH:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "TOMBOLO_WALK:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "TRANQUILITY_COVE:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "TRANQUILITY_COVE_WEST:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "URSAS_RING:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "VEILSTONE_CAPE:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "WAYWARD_WOOD:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "WHITEOUT_VALLEY:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "WINDBREAK_STAND:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "ASPIRATION_HILL:Crafting bench": {
+      "item": "CRAFTING_KIT"
+    },
+    "DEERTRACK_HEIGHTS:Crafting bench": {
+      "item": "CRAFTING_KIT"
+    },
+    "GOLDEN_LOWLANDS:Crafting bench": {
+      "item": "CRAFTING_KIT"
+    },
+    "SCARLET_BOG:Crafting bench": {
+      "item": "CRAFTING_KIT"
+    },
+    "GINKGO_LANDING:Crafting bench": {
+      "item": "CRAFTING_KIT"
+    },
+    "TOMBOLO_WALK:Crafting bench": {
+      "item": "CRAFTING_KIT"
+    },
+    "MOONVIEW_ARENA:Crafting bench": {
+      "item": "CRAFTING_KIT"
+    },
+    "SONOROUS_PATH:Crafting bench": {
+      "item": "CRAFTING_KIT"
+    },
+    "WAYWARD_WOOD:Crafting bench": {
+      "item": "CRAFTING_KIT"
+    },
+    "ICEPEAK_CAMP:Crafting bench": {
+      "item": "CRAFTING_KIT"
+    },
+    "WHITEOUT_VALLEY:Crafting bench": {
+      "item": "CRAFTING_KIT"
+    },
+    "ASPIRATION_HILL:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "DEERTRACK_HEIGHTS:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "DEERTRACK_PATH:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "FLOARO_GARDENS:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "GRANDTREE_ARENA:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "GRUELING_GROVE:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "HORSESHOE_PLAINS:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "NATURES_PANTRY:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "OBSIDIAN_FALLS:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "RAMANAS_ISLAND:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "SANDGEM_FLATS:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "SANDGEM_FLATS_SOUTH:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "THE_HEARTWOOD:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "THE_HEARTWOOD_NORTH:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
+    "WINDSWEPT_RUN:Lost Satchel": {
+      "item": "LOST_SATCHEL"
+    },
     "HOENN_TRAINER_HILL:Receptionist": {
       "sheet": "em_85.png"
     },
@@ -3192,7 +3344,10 @@
     "PALDEA_NORTH_TWO:Shop": {
       "sheet": "b2_c79.png"
     },
-    "PALDEA_PORTO_MARINADA:Auctioneer": {"sheet": "b2_c18.png", "own": true},
+    "PALDEA_PORTO_MARINADA:Auctioneer": {
+      "sheet": "b2_c18.png",
+      "own": true
+    },
     "PALDEA_PORTO_MARINADA:Item ball": {
       "sheet": "b2_item_ball.png"
     },
@@ -3948,91 +4103,136 @@
     "PALDEA_ZERO_LAB:Item ball": {
       "sheet": "b2_item_ball.png"
     },
-    "PALDEA_MONTENEVERA:Abomasnow": {"pokemon": 460},
-    "PALDEA_MONTENEVERA:Hyper Trainer": {"sheet": "b2_c64.png"},
-    "LOS_PLATOS:Gimmighoul": {"pokemon": 999},
-    "PALDEA_ALFORNADA:Gimmighoul": {"pokemon": 999},
-    "PALDEA_ARTAZON:Gimmighoul": {"pokemon": 999},
-    "PALDEA_CASCARRAFA:Chic Kebab": {"sheet": "b2_c79.png"},
-    "PALDEA_CASCARRAFA:Gimmighoul": {"pokemon": 999},
-    "PALDEA_DALIZAPA:Gimmighoul": {"pokemon": 999},
-    "PALDEA_GLASEADO:Gimmighoul": {"pokemon": 999},
-    "PALDEA_LEVINCIA:Chic Kebab": {"sheet": "b2_c79.png"},
-    "PALDEA_LEVINCIA:Gimmighoul": {"pokemon": 999},
-    "PALDEA_MEDALI:Chef": {"sheet": "b2_c79.png"},
-    "PALDEA_MEDALI:Chic Kebab": {"sheet": "b2_c79.png"},
-    "PALDEA_MEDALI:Gimmighoul": {"pokemon": 999},
-    "PALDEA_MESAGOZA:Chic Kebab": {"sheet": "b2_c79.png"},
-    "PALDEA_MESAGOZA_EAST:Gimmighoul": {"pokemon": 999},
-    "PALDEA_MESAGOZA_WEST:Gimmighoul": {"pokemon": 999},
-    "PALDEA_MONTENEVERA:Chic Kebab": {"sheet": "b2_c79.png"},
-    "PALDEA_MONTENEVERA:Gimmighoul": {"pokemon": 999},
-    "PALDEA_PORTO_MARINADA:Gimmighoul": {"pokemon": 999},
-    "PALDEA_ZAPAPICO:Chic Kebab": {"sheet": "b2_c79.png"},
-    "PALDEA_ZAPAPICO:Gimmighoul": {"pokemon": 999},
-    "TERARIUM_CENTRAL_PLAZA:Crispin": {"sheet": "g5_crispin.png"},
-    "TERARIUM_CENTRAL_PLAZA:Perrin": {"sheet": "pd_perrin.png"},
-    "TERARIUM_CENTRAL_PLAZA:Synclaire": {"sheet": "g5_synclaire.png"},
-    "TERARIUM_CENTRAL_PLAZA:Reese": {"sheet": "g5_reese.png"},
-    "PALDEA_ACADEMY:Mr. Hassel": {"sheet": "pd_hassel.png"},
-    "PALDEA_ACADEMY:Mr. Saguaro": {"sheet": "pd_saguaro.png"},
-    "PALDEA_ACADEMY:Mr. Salvatore": {"sheet": "pd_salvatore.png"},
-    "PALDEA_ACADEMY:Ms. Dendra": {"sheet": "g5_dendra.png"},
-    "PALDEA_ACADEMY:Ms. Raifort": {"sheet": "pd_raifort.png"},
-    "PALDEA_ACADEMY:Ms. Tyme": {"sheet": "pd_tyme.png"},
-    "PALDEA_ACADEMY:Nurse Miriam": {"sheet": "g5_miriam.png"},
-    "PALDEA_ALFORNADA:Deli Cioso": {"sheet": "b2_c79.png"},
-    "PALDEA_AREA_TWO:Deli Cioso": {"sheet": "b2_c79.png"},
-    "PALDEA_ARTAZON:Deli Cioso": {"sheet": "b2_c79.png"},
-    "PALDEA_CASCARRAFA:Deli Cioso": {"sheet": "b2_c79.png"},
-    "PALDEA_LEVINCIA:Deli Cioso": {"sheet": "b2_c79.png"},
-    "PALDEA_MEDALI:Deli Cioso": {"sheet": "b2_c79.png"},
-    "PALDEA_MESAGOZA_WEST:Deli Cioso": {"sheet": "b2_c79.png"},
-    "PALDEA_ZERO_LAB:Research note": {"draw": "none"},
-    "PALDEA_DALIZAPA:The Black Fog": {"pokemon": 93, "form": "black_fog"},
-    "PALDEA_PORTO_MARINADA:Atticus": {"sheet": "g5_atticus.png"},
-    "APPLE_HILLS:Tera Pokemon": {"pokemon": 840},
-    "CANYON_BIOME:Tera Pokemon": {"pokemon": 112, "own": true},
-    "CHARGESTONE_CAVERN:Tera Pokemon": {"pokemon": 604, "own": true},
-    "COASTAL_BIOME:Tera Pokemon": {"pokemon": 732, "own": true},
-    "FELLHORN_GORGE:Tera Pokemon": {"pokemon": 629},
-    "INFERNAL_PASS:Tera Pokemon": {"pokemon": 970, "own": true},
-    "KITAKAMI:Tera Pokemon": {"pokemon": 446},
-    "KITAKAMI_PARADISE_BARRENS:Tera Pokemon": {"pokemon": 299},
-    "KITAKAMI_REVELERS_ROAD:Tera Pokemon": {"pokemon": 37, "own": true},
-    "KITAKAMI_TIMELESS_WOODS:Tera Pokemon": {"pokemon": 738, "own": true},
-    "MOSSFELL_CONFLUENCE:Tera Pokemon": {"pokemon": 1012, "own": true},
-    "ONIS_MAW:Tera Pokemon": {"pokemon": 74},
-    "ONI_MOUNTAIN:Tera Pokemon": {"pokemon": 783},
-    "PALDEA_ALFORNADA_CAVERN:Tera Pokemon": {"pokemon": 197, "own": true},
-    "PALDEA_AREA_FIVE:Tera Pokemon": {"pokemon": 972, "own": true},
-    "PALDEA_AREA_FOUR:Tera Pokemon": {"pokemon": 55, "own": true},
-    "PALDEA_AREA_THREE:Tera Pokemon": {"pokemon": 39, "own": true},
-    "PALDEA_AREA_TWO:Tera Pokemon": {"pokemon": 52, "own": true},
-    "PALDEA_ASADO_DESERT:Tera Pokemon": {"pokemon": 769, "own": true},
-    "PALDEA_CASSEROYA:Tera Pokemon": {"pokemon": 939, "own": true},
-    "PALDEA_DALIZAPA:Tera Pokemon": {"pokemon": 215, "own": true},
-    "PALDEA_EAST_ONE:Tera Pokemon": {"pokemon": 670, "own": true},
-    "PALDEA_EAST_THREE:Tera Pokemon": {"pokemon": 870, "own": true},
-    "PALDEA_EAST_TWO:Tera Pokemon": {"pokemon": 58, "own": true},
-    "PALDEA_GLASEADO:Tera Pokemon": {"pokemon": 217, "own": true},
-    "PALDEA_GLASEADO_NORTH:Tera Pokemon": {"pokemon": 871, "own": true},
-    "PALDEA_NORTH_ONE:Tera Pokemon": {"pokemon": 471, "own": true},
-    "PALDEA_NORTH_SEA_1:Tera Pokemon": {"pokemon": 604},
-    "PALDEA_NORTH_THREE:Tera Pokemon": {"pokemon": 922, "own": true},
-    "PALDEA_NORTH_TWO:Tera Pokemon": {"pokemon": 149, "own": true},
-    "PALDEA_SOCARRAT_TRAIL:Tera Pokemon": {"pokemon": 763},
-    "PALDEA_SOUTH_SIX:Tera Pokemon": {"pokemon": 701},
-    "PALDEA_TAGTREE:Tera Pokemon": {"pokemon": 945},
-    "PALDEA_WEST_ONE_NORTH:Tera Pokemon": {"pokemon": 135, "own": true},
-    "PALDEA_WEST_ONE_SOUTH:Tera Pokemon": {"pokemon": 148, "own": true},
-    "PALDEA_WEST_SEA_1:Tera Pokemon": {"pokemon": 26},
-    "PALDEA_WEST_THREE:Tera Pokemon": {"pokemon": 334, "own": true},
-    "PALDEA_WEST_TWO:Tera Pokemon": {"pokemon": 933, "own": true},
-    "POLAR_BIOME:Tera Pokemon": {"pokemon": 579, "own": true},
-    "SAVANNA_BIOME:Tera Pokemon": {"pokemon": 126, "own": true},
-    "TORCHLIT_LABYRINTH:Tera Pokemon": {"pokemon": 210},
-    "WISTFUL_FIELDS:Tera Pokemon": {"pokemon": 193, "own": true},
+    "PALDEA_MONTENEVERA:Abomasnow": {
+      "pokemon": 460
+    },
+    "PALDEA_MONTENEVERA:Hyper Trainer": {
+      "sheet": "b2_c64.png"
+    },
+    "LOS_PLATOS:Gimmighoul": {
+      "pokemon": 999
+    },
+    "PALDEA_ALFORNADA:Gimmighoul": {
+      "pokemon": 999
+    },
+    "PALDEA_ARTAZON:Gimmighoul": {
+      "pokemon": 999
+    },
+    "PALDEA_CASCARRAFA:Chic Kebab": {
+      "sheet": "b2_c79.png"
+    },
+    "PALDEA_CASCARRAFA:Gimmighoul": {
+      "pokemon": 999
+    },
+    "PALDEA_DALIZAPA:Gimmighoul": {
+      "pokemon": 999
+    },
+    "PALDEA_GLASEADO:Gimmighoul": {
+      "pokemon": 999
+    },
+    "PALDEA_LEVINCIA:Chic Kebab": {
+      "sheet": "b2_c79.png"
+    },
+    "PALDEA_LEVINCIA:Gimmighoul": {
+      "pokemon": 999
+    },
+    "PALDEA_MEDALI:Chef": {
+      "sheet": "b2_c79.png"
+    },
+    "PALDEA_MEDALI:Chic Kebab": {
+      "sheet": "b2_c79.png"
+    },
+    "PALDEA_MEDALI:Gimmighoul": {
+      "pokemon": 999
+    },
+    "PALDEA_MESAGOZA:Chic Kebab": {
+      "sheet": "b2_c79.png"
+    },
+    "PALDEA_MESAGOZA_EAST:Gimmighoul": {
+      "pokemon": 999
+    },
+    "PALDEA_MESAGOZA_WEST:Gimmighoul": {
+      "pokemon": 999
+    },
+    "PALDEA_MONTENEVERA:Chic Kebab": {
+      "sheet": "b2_c79.png"
+    },
+    "PALDEA_MONTENEVERA:Gimmighoul": {
+      "pokemon": 999
+    },
+    "PALDEA_PORTO_MARINADA:Gimmighoul": {
+      "pokemon": 999
+    },
+    "PALDEA_ZAPAPICO:Chic Kebab": {
+      "sheet": "b2_c79.png"
+    },
+    "PALDEA_ZAPAPICO:Gimmighoul": {
+      "pokemon": 999
+    },
+    "TERARIUM_CENTRAL_PLAZA:Crispin": {
+      "sheet": "g5_crispin.png"
+    },
+    "TERARIUM_CENTRAL_PLAZA:Perrin": {
+      "sheet": "pd_perrin.png"
+    },
+    "TERARIUM_CENTRAL_PLAZA:Synclaire": {
+      "sheet": "g5_synclaire.png"
+    },
+    "TERARIUM_CENTRAL_PLAZA:Reese": {
+      "sheet": "g5_reese.png"
+    },
+    "PALDEA_ACADEMY:Mr. Hassel": {
+      "sheet": "pd_hassel.png"
+    },
+    "PALDEA_ACADEMY:Mr. Saguaro": {
+      "sheet": "pd_saguaro.png"
+    },
+    "PALDEA_ACADEMY:Mr. Salvatore": {
+      "sheet": "pd_salvatore.png"
+    },
+    "PALDEA_ACADEMY:Ms. Dendra": {
+      "sheet": "g5_dendra.png"
+    },
+    "PALDEA_ACADEMY:Ms. Raifort": {
+      "sheet": "pd_raifort.png"
+    },
+    "PALDEA_ACADEMY:Ms. Tyme": {
+      "sheet": "pd_tyme.png"
+    },
+    "PALDEA_ACADEMY:Nurse Miriam": {
+      "sheet": "g5_miriam.png"
+    },
+    "PALDEA_ALFORNADA:Deli Cioso": {
+      "sheet": "b2_c79.png"
+    },
+    "PALDEA_AREA_TWO:Deli Cioso": {
+      "sheet": "b2_c79.png"
+    },
+    "PALDEA_ARTAZON:Deli Cioso": {
+      "sheet": "b2_c79.png"
+    },
+    "PALDEA_CASCARRAFA:Deli Cioso": {
+      "sheet": "b2_c79.png"
+    },
+    "PALDEA_LEVINCIA:Deli Cioso": {
+      "sheet": "b2_c79.png"
+    },
+    "PALDEA_MEDALI:Deli Cioso": {
+      "sheet": "b2_c79.png"
+    },
+    "PALDEA_MESAGOZA_WEST:Deli Cioso": {
+      "sheet": "b2_c79.png"
+    },
+    "PALDEA_ZERO_LAB:Research note": {
+      "draw": "none"
+    },
+    "PALDEA_DALIZAPA:The Black Fog": {
+      "pokemon": 93,
+      "form": "black_fog"
+    },
+    "PALDEA_PORTO_MARINADA:Atticus": {
+      "sheet": "g5_atticus.png"
+    },
     "AETHER_PARADISE:Aether Branch Chief Faba": {
       "sheet": "al_faba.png"
     },
@@ -40448,13 +40648,208 @@
     },
     "WYNDON:League Staff": {
       "sheet": "gl_league_staff.png"
+    },
+    "KITAKAMI_TIMELESS_WOODS:Growlithe": {
+      "pokemon": 2039
+    },
+    "PALDEA_AREA_THREE:Mabosstiff": {
+      "pokemon": 943
+    },
+    "PALDEA_ASADO_DESERT:Mabosstiff": {
+      "pokemon": 943
+    },
+    "PALDEA_CASSEROYA:Mabosstiff": {
+      "pokemon": 943
+    },
+    "APPLE_HILLS:Tera Pokemon": {
+      "pokemon": 840
+    },
+    "CANYON_BIOME:Tera Pokemon": {
+      "pokemon": 112,
+      "own": true
+    },
+    "CHARGESTONE_CAVERN:Tera Pokemon": {
+      "pokemon": 604,
+      "own": true
+    },
+    "COASTAL_BIOME:Tera Pokemon": {
+      "pokemon": 732,
+      "own": true
+    },
+    "FELLHORN_GORGE:Tera Pokemon": {
+      "pokemon": 629
+    },
+    "INFERNAL_PASS:Tera Pokemon": {
+      "pokemon": 970,
+      "own": true
+    },
+    "KITAKAMI:Tera Pokemon": {
+      "pokemon": 446
+    },
+    "KITAKAMI_PARADISE_BARRENS:Tera Pokemon": {
+      "pokemon": 299
+    },
+    "KITAKAMI_REVELERS_ROAD:Tera Pokemon": {
+      "pokemon": 37,
+      "own": true
+    },
+    "KITAKAMI_TIMELESS_WOODS:Tera Pokemon": {
+      "pokemon": 738,
+      "own": true
+    },
+    "MOSSFELL_CONFLUENCE:Tera Pokemon": {
+      "pokemon": 1012,
+      "own": true
+    },
+    "ONIS_MAW:Tera Pokemon": {
+      "pokemon": 74
+    },
+    "ONI_MOUNTAIN:Tera Pokemon": {
+      "pokemon": 783
+    },
+    "PALDEA_ALFORNADA_CAVERN:Tera Pokemon": {
+      "pokemon": 197,
+      "own": true
+    },
+    "PALDEA_AREA_FIVE:Tera Pokemon": {
+      "pokemon": 972,
+      "own": true
+    },
+    "PALDEA_AREA_FOUR:Tera Pokemon": {
+      "pokemon": 55,
+      "own": true
+    },
+    "PALDEA_AREA_THREE:Tera Pokemon": {
+      "pokemon": 39,
+      "own": true
+    },
+    "PALDEA_AREA_TWO:Tera Pokemon": {
+      "pokemon": 52,
+      "own": true
+    },
+    "PALDEA_ASADO_DESERT:Tera Pokemon": {
+      "pokemon": 769,
+      "own": true
+    },
+    "PALDEA_CASSEROYA:Tera Pokemon": {
+      "pokemon": 939,
+      "own": true
+    },
+    "PALDEA_DALIZAPA:Tera Pokemon": {
+      "pokemon": 215,
+      "own": true
+    },
+    "PALDEA_EAST_ONE:Tera Pokemon": {
+      "pokemon": 670,
+      "own": true
+    },
+    "PALDEA_EAST_THREE:Tera Pokemon": {
+      "pokemon": 870,
+      "own": true
+    },
+    "PALDEA_EAST_TWO:Tera Pokemon": {
+      "pokemon": 58,
+      "own": true
+    },
+    "PALDEA_GLASEADO:Tera Pokemon": {
+      "pokemon": 217,
+      "own": true
+    },
+    "PALDEA_GLASEADO_NORTH:Tera Pokemon": {
+      "pokemon": 871,
+      "own": true
+    },
+    "PALDEA_NORTH_ONE:Tera Pokemon": {
+      "pokemon": 471,
+      "own": true
+    },
+    "PALDEA_NORTH_SEA_1:Tera Pokemon": {
+      "pokemon": 604
+    },
+    "PALDEA_NORTH_THREE:Tera Pokemon": {
+      "pokemon": 922,
+      "own": true
+    },
+    "PALDEA_NORTH_TWO:Tera Pokemon": {
+      "pokemon": 149,
+      "own": true
+    },
+    "PALDEA_SOCARRAT_TRAIL:Tera Pokemon": {
+      "pokemon": 763
+    },
+    "PALDEA_SOUTH_SIX:Tera Pokemon": {
+      "pokemon": 701
+    },
+    "PALDEA_TAGTREE:Tera Pokemon": {
+      "pokemon": 945
+    },
+    "PALDEA_WEST_ONE_NORTH:Tera Pokemon": {
+      "pokemon": 135,
+      "own": true
+    },
+    "PALDEA_WEST_ONE_SOUTH:Tera Pokemon": {
+      "pokemon": 148,
+      "own": true
+    },
+    "PALDEA_WEST_SEA_1:Tera Pokemon": {
+      "pokemon": 26
+    },
+    "PALDEA_WEST_THREE:Tera Pokemon": {
+      "pokemon": 334,
+      "own": true
+    },
+    "PALDEA_WEST_TWO:Tera Pokemon": {
+      "pokemon": 933,
+      "own": true
+    },
+    "POLAR_BIOME:Tera Pokemon": {
+      "pokemon": 579,
+      "own": true
+    },
+    "SAVANNA_BIOME:Tera Pokemon": {
+      "pokemon": 126,
+      "own": true
+    },
+    "TORCHLIT_LABYRINTH:Tera Pokemon": {
+      "pokemon": 210
+    },
+    "WISTFUL_FIELDS:Tera Pokemon": {
+      "pokemon": 193,
+      "own": true
     }
   },
   "townsperson": "NPC 17.png",
-  "players_ninja": {"male": "g5_ninja_m.png", "female": "g5_ninja_f.png"},
+  "players_ninja": {
+    "male": "g5_ninja_m.png",
+    "female": "g5_ninja_f.png"
+  },
   "players_uniform": {
-    "male": {"grass": "gl_uni_male_grass.png", "water": "gl_uni_male_water.png", "fire": "gl_uni_male_fire.png", "fighting": "gl_uni_male_fighting.png", "ghost": "gl_uni_male_ghost.png", "fairy": "gl_uni_male_fairy.png", "rock": "gl_uni_male_rock.png", "ice": "gl_uni_male_ice.png", "dark": "gl_uni_male_dark.png", "dragon": "gl_uni_male_dragon.png", "champion": "gl_uni_male_champion.png"},
-    "female": {"grass": "gl_uni_female_grass.png", "water": "gl_uni_female_water.png", "fire": "gl_uni_female_fire.png", "fighting": "gl_uni_female_fighting.png", "ghost": "gl_uni_female_ghost.png", "fairy": "gl_uni_female_fairy.png", "rock": "gl_uni_female_rock.png", "ice": "gl_uni_female_ice.png", "dark": "gl_uni_female_dark.png", "dragon": "gl_uni_female_dragon.png", "champion": "gl_uni_female_champion.png"}
+    "male": {
+      "grass": "gl_uni_male_grass.png",
+      "water": "gl_uni_male_water.png",
+      "fire": "gl_uni_male_fire.png",
+      "fighting": "gl_uni_male_fighting.png",
+      "ghost": "gl_uni_male_ghost.png",
+      "fairy": "gl_uni_male_fairy.png",
+      "rock": "gl_uni_male_rock.png",
+      "ice": "gl_uni_male_ice.png",
+      "dark": "gl_uni_male_dark.png",
+      "dragon": "gl_uni_male_dragon.png",
+      "champion": "gl_uni_male_champion.png"
+    },
+    "female": {
+      "grass": "gl_uni_female_grass.png",
+      "water": "gl_uni_female_water.png",
+      "fire": "gl_uni_female_fire.png",
+      "fighting": "gl_uni_female_fighting.png",
+      "ghost": "gl_uni_female_ghost.png",
+      "fairy": "gl_uni_female_fairy.png",
+      "rock": "gl_uni_female_rock.png",
+      "ice": "gl_uni_female_ice.png",
+      "dark": "gl_uni_female_dark.png",
+      "dragon": "gl_uni_female_dragon.png",
+      "champion": "gl_uni_female_champion.png"
+    }
   },
   "players": {
     "lucas": "pt_hero.png",

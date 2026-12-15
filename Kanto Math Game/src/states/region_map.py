@@ -6,6 +6,7 @@ assets/data/map_points.json puts them (dev/builders/build_map_points.py).
 
 - TOWN MAP: where you are (a blinking marker), the towns you've visited, and the town your
   active Journal mission points to (a gold marker, see src/world/guide.py).
+- HISUI (12-15): Legends: Arceus's own maps, the whole region and each land's (src/states/hisui_map.py).
 - FLY: tap a town you've visited, then FLY. LIST opens the town list (FlyState) instead.
 Tabs switch between the regions you've been to."""
 import json
@@ -13,6 +14,7 @@ import os
 
 import pygame
 
+from src.states import hisui_map
 from src.states.base import GameState
 from src.config import WHITE, GOLD, RED, GREEN
 
@@ -62,6 +64,10 @@ class RegionMapState(GameState):
             self.visited = {k for k in self.visited if fly_ok(game, k)}
         here_view = view_of(game, story.current_area_key)
         views = {view_of(game, k) for k in self.visited} | ({here_view} if here_view else set())
+        if fly:   # (no Fly in Hisui: you go by its camps)
+            views.discard(hisui_map.VIEW)
+        self.land = hisui_map.land_of(game, story.current_area_key)   # (Hisui: the land whose own map is up; None: all of it)
+        self.hover_land = None
         order = list(data.get("views", {}))
         self.views = sorted((v for v in views if v), key=lambda v: (v != here_view, order.index(v)))
         self.view_idx = 0
@@ -92,6 +98,8 @@ class RegionMapState(GameState):
                                       bg_color=theme.TAB_OFF, autosize=False, visible=len(self.views) > 1)
         self.btn_prev = CommandButton((right - 64 - 10 - 64, 14, 64, 56), "<", fonts["button"], lambda: self.turn(-1),
                                       bg_color=theme.TAB_OFF, autosize=False, visible=len(self.views) > 1)
+        self.btn_whole = CommandButton((right - 64 - 10 - 64 - 10 - 196, 14, 196, 56), "ALL HISUI",
+                                       fonts["button"], self.open_land, bg_color=theme.TAB_OFF, autosize=False, visible=False)
         self._layout()
 
     # ---------------------------------------------------------------- layout
@@ -102,6 +110,11 @@ class RegionMapState(GameState):
     def _region_map(self):
         """This region's own town map: (image, {area: [x, y]}), or None (it uses the world map)."""
         entry = map_data(self.game).get("region_maps", {}).get(self.view) if self.view else None
+        if self.view == hisui_map.VIEW and entry:
+            if self.land is None:
+                img = hisui_map.whole(self.game)
+                return (img, {}) if img else None
+            entry = hisui_map.lands(self.game)[self.land]
         if not entry:
             return None
         if entry["file"] not in _IMAGES:
@@ -130,9 +143,14 @@ class RegionMapState(GameState):
             crop = self.world.subsurface((x0, y0, x1 - x0, y1 - y0))
         self.scale = min(area_w / (x1 - x0), area_h / (y1 - y0))
         w, h = int((x1 - x0) * self.scale), int((y1 - y0) * self.scale)
-        self.map_img = pygame.transform.scale(crop, (w, h))  # crisp pixel art, like the games
+        grow = pygame.transform.smoothscale if self.view == hisui_map.VIEW else pygame.transform.scale
+        self.map_img = grow(crop, (w, h))  # crisp pixel art, like the games (Hisui's is a painting)
         self.map_rect = self.map_img.get_rect(center=(self.game.width // 2, self.TOP + area_h // 2))
         self.origin = (x0, y0)
+        hisui = self.view == hisui_map.VIEW
+        self.btn_whole.set_visibility(hisui and self.land is not None)
+        for btn in (self.btn_prev, self.btn_next):   # (Hisui: they step through its lands too)
+            btn.set_visibility(hisui or len(self.views) > 1)
 
     def towns(self):
         """(area key, screen position) of every town on this map."""
@@ -158,10 +176,27 @@ class RegionMapState(GameState):
 
     # ---------------------------------------------------------------- actions
     def turn(self, step):
+        if self.view == hisui_map.VIEW:   # (all of Hisui, then each land that's open; past the last, the next region)
+            stops = [None] + [i for i in range(len(hisui_map.lands(self.game))) if hisui_map.is_open(self.game, i)]
+            j = stops.index(self.land) + step if self.land in stops else 0
+            if 0 <= j < len(stops) or len(self.views) == 1:
+                self.open_land(stops[j % len(stops)])
+                return
+            self.land = None
         self.view_idx = (self.view_idx + step) % len(self.views)
-        self.selected = None
+        self.selected = self.hover = self.hover_land = None
         self.btn_fly.set_visibility(False)
         self._layout()
+
+    def open_land(self, land=None):
+        """Hisui: one land's own map, or (None) all of Hisui."""
+        self.land, self.selected, self.hover, self.hover_land = land, None, None, None
+        self._layout()
+
+    def _land_under(self, pos):
+        if self.view != hisui_map.VIEW or self.land is not None or not self.map_rect.collidepoint(pos):
+            return None
+        return hisui_map.land_at(self.game, (pos[0] - self.map_rect.x) / self.scale, (pos[1] - self.map_rect.y) / self.scale)
 
     def go_back(self):
         from src.states.overworld import PlayState
@@ -194,14 +229,21 @@ class RegionMapState(GameState):
         fly()
 
     def start(self):
-        for btn in (self.btn_back, self.btn_fly, self.btn_list, self.btn_prev, self.btn_next):
+        for btn in (self.btn_back, self.btn_fly, self.btn_list, self.btn_prev, self.btn_next, self.btn_whole):
             self.game.ui_manager.add_element(btn)
 
     def handle_events(self, events):
         for event in events:
             if event.type == pygame.MOUSEMOTION:
                 self.hover = self._hit(event.pos)
+                self.hover_land = self._land_under(event.pos)
             elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                land = self._land_under(event.pos)
+                if land is not None:
+                    self.hover_land = land
+                    if hisui_map.is_open(self.game, land):
+                        self.open_land(land)
+                    return
                 key = self._hit(event.pos)
                 if key is None:
                     continue
@@ -210,7 +252,7 @@ class RegionMapState(GameState):
                     return
                 self.selected = key
                 self.btn_fly.set_visibility(self.fly and key in self.visited)
-            elif event.type == pygame.KEYDOWN and event.key in (pygame.K_LEFT, pygame.K_RIGHT) and len(self.views) > 1:
+            elif event.type == pygame.KEYDOWN and event.key in (pygame.K_LEFT, pygame.K_RIGHT) and self.btn_next.visible:
                 self.turn(-1 if event.key == pygame.K_LEFT else 1)
 
     def update(self):
@@ -259,6 +301,8 @@ class RegionMapState(GameState):
         title = "FLY" if self.fly else "TOWN MAP"
         if self.view:
             title += f"  -  {self.view.upper()}"
+            if self.view == hisui_map.VIEW and self.land is not None:
+                title = hisui_map.lands(self.game)[self.land]["name"].upper()
         theme.menu_background(screen, theme.ACCENT["map"], title, fonts["button"], title_x=176)
         theme.draw_textbox(screen, self.bar_rect)
         if not self.map_img:
@@ -268,6 +312,13 @@ class RegionMapState(GameState):
             return
         theme.draw_panel(screen, self.map_rect.inflate(16, 16), radius=10)
         screen.blit(self.map_img, self.map_rect)
+
+        if self.view == hisui_map.VIEW:
+            hisui_map.draw(self, screen)
+            f = fonts["s_med"]
+            theme.shadow_text(screen, hisui_map.hint(self), f, self.bar_rect.x + 32, self.bar_rect.centery - f.get_height() // 2 - 2)
+            self.game.ui_manager.draw(screen)
+            return
 
         here = self.game.story_manager.current_area_key
         size = max(14, int(self.scale * 5))

@@ -1521,6 +1521,7 @@ A3.setdefault("scenes", []).extend([
 _add(A3, *ARVEN_ONE, [
     _ev("Arven", ARVEN, "paldea_klawf_1", ["pd_treasure_hunt", "not:pd_klawf_1"]),
     _ev("Arven", ARVEN, "paldea_klawf_2", ["pd_klawf_1", "not:pd_klawf"]),
+    _say("Arven", "Arven: The den's right behind me. Come on in - I'm making sandwiches!", _look=ARVEN, condition=["pd_klawf", "not:pd_klawf_den"]),
     _say("Arven", "Arven: One Herba Mystica down, four to go. Thanks, seriously.", _look=ARVEN, condition=["pd_klawf"])])
 _HOUSE_FOLK = [
     ("kx_woman.png", "Woman", ["Woman: Cortondo's olives are the best in Paldea. Even the Smoliv think so."]),
@@ -1919,30 +1920,45 @@ _add(E3, *ARVEN_STEEL, [
 # its picnic set: Arven makes the Herba Mystica sandwich for Mabosstiff there after each Titan. Its mouth is the file's
 # ground_un_nushi_entrance01 - on the cliff by Bombirdier's nest and at Orthworm's second fight (paldea_import ROOMS).
 # Shut till the Titan's beaten; the first time in, the picnic.
-_DEN_LET = {id(WN): iter("ZYW"), id(E3): iter("ZYW")}   # (building letters clear of the maps' own)
-for _key, _m, _out, _beat, _herb in (
-        ("OPEN_SKY_DEN", WN, "WEST_ONE_NORTH", "pd_bombirdier", "Bombirdier"),
-        ("ORTHWORM_DEN", E3, "EAST_THREE", "pd_orthworm", "Orthworm")):
+def _titan_den(_key, _m, _out, _beat, _herb, _lines, _after):
+    """The den's door, shut till the Titan's beaten, its room and the picnic the first time in."""
+    _used = set("".join("".join(r) for r in _m["art"])) | set(_m["buildings"])
     _d = _door_of(_out, _key)
-    _door(_m, *_d, "den", "den", _DEN_LET[id(_m)])
+    _door(_m, *_d, "den", "den", iter(c for c in "ZYWXVU" if c not in _used))
     _r = _room(_key)
     _r["title"] = "%s's den" % _herb
     _m.setdefault("rooms", {})["den"] = _r
+    _m.setdefault("labels", {})["den"] = "Titan's den"   # (its name over the mouth: some face away from you)
     _m.setdefault("barred", []).append({"tiles": [list(_d)], "until": {"condition": [_beat]}, "look": "unseen",
                                         "lines": ["(A cave mouth. %s is still about - deal with the Titan first.)" % _herb]})
     _ex, _ey = GEO[_key]["entry"]
     _r.setdefault("scenes", []).append(
         {"trigger": {"zone": _zone(_r, _ex, _ey - 2, 2)}, "condition": [_beat, "not:%s_den" % _beat], "flag": "%s_den" % _beat,
-         "cast": [_here(_r, "pd_arven.png", (13, 14),
-                        ["Arven: This is where %s was hiding the Herba Mystica." % _herb,
-                         "Arven: Perfect spot for a picnic. Hang on - sandwich coming right up!",
-                         "(Arven slices bread, piles on the Herba Mystica and passes the sandwich to Mabosstiff.)",
-                         "Arven: There you go, buddy. Eat up.",
-                         "(Mabosstiff munches it down. Its eyes are a little brighter.)",
-                         "Arven: ...Thanks. Really. I couldn't have got this far on my own."], stay=True)]})
+         "cast": [_here(_r, "pd_arven.png", (13, 14), list(_lines), stay=True)]})
     _add(_r, 16, 15, _say("Mabosstiff", "(Mabosstiff wags its tail.)", _look="mon:943", no_tag=True, condition=[_beat]))
-    _add(_r, 13, 14, _say("Arven", "Arven: Mabosstiff's getting its strength back, bit by bit. Let's head out when you're ready.",
-                          _look=ARVEN, condition=["%s_den" % _beat]))
+    _add(_r, 13, 14, _say("Arven", _after, _look=ARVEN, condition=["%s_den" % _beat]))
+
+
+for _key, _m, _out, _beat, _herb in (
+        ("OPEN_SKY_DEN", WN, "WEST_ONE_NORTH", "pd_bombirdier", "Bombirdier"),
+        ("ORTHWORM_DEN", E3, "EAST_THREE", "pd_orthworm", "Orthworm")):
+    _titan_den(_key, _m, _out, _beat, _herb,
+               ["Arven: This is where %s was hiding the Herba Mystica." % _herb,
+                "Arven: Perfect spot for a picnic. Hang on - sandwich coming right up!",
+                "(Arven slices bread, piles on the Herba Mystica and passes the sandwich to Mabosstiff.)",
+                "Arven: There you go, buddy. Eat up.",
+                "(Mabosstiff munches it down. Its eyes are a little brighter.)",
+                "Arven: ...Thanks. Really. I couldn't have got this far on my own."],
+               "Arven: Mabosstiff's getting its strength back, bit by bit. Let's head out when you're ready.")
+# (G14 12-15, Jordan: the other three dens, the same shared cave at their own mouths in Scarlet's file)
+_titan_den("KLAWF_DEN", A3, "AREA_THREE", "pd_klawf", "Klawf",
+           ["Arven: So this is Klawf's hideout. And there's plenty of Sweet Herba Mystica left!",
+            "Arven: Sit down, sit down. You did the fighting, so I'll do the cooking.",
+            "(Arven slices bread, piles on the Herba Mystica and passes the first sandwich to Mabosstiff.)",
+            "Arven: Come on, bud... just one bite. Please.",
+            "(Mabosstiff sniffs at it, then eats it, very slowly. One ear twitches.)",
+            "Arven: Did you see that?! It ate the whole thing! ...The book was right. We have to find the rest!"],
+           "Arven: First time it's finished a meal in ages. Thanks to you.")
 # ---- Batch 5 story (12-07): Kofu's Gym Test, the Navi base, the Quaking Earth Titan. Spots: Scarlet's file (paldea2/batch5/
 # batch5_spots.json, world metres -> each map's tiles). Kofu runs off to Porto Marinada's auction without his wallet; the
 # lobby asks you to take it to him. At the market he has his Gym Trainer battle you, then gives you $50,000 to win the
@@ -2097,7 +2113,17 @@ for _side, _cond in SIDES:
 _add(AD, *ARVEN_GROUND, [
     _ev("Arven", ARVEN, "paldea_great_tusk_2", ["pd_tusk_1", "not:pd_tusk", "world:paldea_story:scarlet"]),
     _ev("Arven", ARVEN, "paldea_iron_treads_2", ["pd_tusk_1", "not:pd_tusk", "world:paldea_story:violet"]),
+    _say("Arven", "Arven: The den's just over there, in the rock. Come in out of the sun - picnic time!", _look=ARVEN,
+         condition=["pd_tusk", "not:pd_tusk_den"]),
     _say("Arven", "Arven: Four Herba Mystica! Mabosstiff's almost back to its old self.", _look=ARVEN, condition=["pd_tusk"])])
+_titan_den("QUAKING_DEN", AD, "ASADO_DESERT", "pd_tusk", "The Titan",   # (G14: Great Tusk's, or Iron Treads')
+           ["Arven: Phew. Out of the sun at last! And here it is - Sour Herba Mystica.",
+            "Arven: I've been saving some good ham for this. Give me two minutes!",
+            "(Arven slices bread, piles on the Herba Mystica and passes the sandwich to Mabosstiff.)",
+            "(Mabosstiff gulps it down, then gets up on its own four feet and gives a hoarse bark!)",
+            "Arven: You... you barked! I haven't heard that since - ha! Good dog. GOOD dog!",
+            "Arven: One more. Just one more herb, and it'll be its old self again."],
+           "Arven: It stood up all by itself! One more herb to go.")
 # ---- Batch 1 content (paldea-2)
 # Scarlet's own trainers, item balls and hidden items, from paldea_content.json (kanto_handoff/paldea_rom_tools/
 # paldea_content.py: the world_trainer / world_item / c01_item scenes, trdata, common/trmsg and the hidden-item stream).
@@ -2771,8 +2797,8 @@ CS.setdefault("scenes", []).extend([
     {"trigger": {"zone": _zone(CS, *_spot(CS, *DONDOZO_DEN), 4)}, "condition": ["pd_dondozo", "not:pd_ride_climb"],
      "flag": "pd_ride_climb_on",
      "cast": [_cast(CS, "pd_arven.png", ARVEN_DEN,
-                    ["Arven: The last Herba Mystica... Mabosstiff, this one's for you.",
-                     "Arven: Look at him go - he's all better! Thank you. Really."],
+                    ["Arven: We did it... The last Herba Mystica! That's all five!",
+                     "Arven: Mabosstiff's waiting in the den. Come on in - I want to make this one count."],
                     stay=True)],
      "event": {"lines": ["Arven: Your ride gets a bite too. Spicy!",
                          "Your ride's claws grew strong - now it can climb up steep rock faces!"],
@@ -2786,9 +2812,19 @@ CS.setdefault("scenes", []).extend([
 _add(CS, *ARVEN_DEN, [
     _ev("Arven", ARVEN, "paldea_dondozo_2", ["pd_dondozo_1", "not:pd_dondozo_2"]),
     _ev("Arven", ARVEN, "paldea_tatsugiri", ["pd_dondozo_2", "not:pd_dondozo"]),
+    _say("Arven", "Arven: The den's this way. Mabosstiff's waiting - come on!", _look=ARVEN, condition=["pd_dondozo", "not:pd_dondozo_den"]),
     _say("Arven", "Arven: All five Herba Mystica. Mabosstiff's back to his old self - I owe you one.",
          "Arven: Come find me at the lighthouse on Poco Path sometime. There's something I want to show you.", _look=ARVEN,
          condition=["pd_dondozo"])])
+_titan_den("FALSE_DRAGON_DEN", CS, "CASSEROYA", "pd_dondozo", "Dondozo",   # (G14)
+           ["Arven: The Spicy Herba Mystica. The last of the five.",
+            "Arven: I've made this sandwich a hundred times in my head. Okay. Here goes.",
+            "(Arven slices bread, piles on the Herba Mystica, and holds it out with both hands.)",
+            "Arven: Mabosstiff, this one's for you.",
+            "(Mabosstiff eats it all up - then leaps to its feet, bounds round the cave and bowls Arven over, barking!)",
+            "Arven: Ha - hey! Stop it, that tickles! Look at you... You're all better!",
+            "Arven: ...Thank you. I mean it. I used to think I had to do everything alone."],
+           "Arven: Look at it run! I'd forgotten how fast it was.")
 _add(CS, *TATSU_DEN, [
     _say("Tatsugiri", "Tatsugiri: Tatsu...", _look="mon:978", no_tag=True, condition=["pd_dondozo"])])
 
@@ -3322,13 +3358,17 @@ _T_SPOTS = {"director": [(8, 16), (10, 16), (6, 17), (10, 17)], "cafeteria": [(1
             "entrance": [(40, 44), (52, 44), (38, 48), (54, 48)], "store": [(12, 5)]}
 for _troom in sorted({r for _w in _PT.ORDER for r in _PT.rooms_of(_w)}):
     _rmm = AC["rooms"][_troom]
-    _who = [w for w in _PT.ORDER if _troom in _PT.rooms_of(w)]
+    _who = [w for w in _PT.ORDER if _troom in _PT.rooms_of(w) and w != "clavell"]
     _ex, _ey = _entry(dict((rk, gk) for rk, gk, _l in ACADEMY_ROOMS)[_troom])
     _near = _T_SPOTS.get(_troom) or [(_ex + dx, _ey + dy) for dx, dy in ((-3, -4), (3, -4), (-5, -7), (5, -7))]
     for _i, _w in enumerate(_who):
         _add(_rmm, *_spot(_rmm, *_near[_i]), {"text": _PT.NAMES[_w], "action": "EVENT", "_look": "sheet:" + _PT.SHEETS[_w],
                                               "condition": ["world:paldea_teachers:%s:%s" % (_w, _troom)],
                                               "event": {"lines": [], "world": "paldea_teachers", "teacher": _w}})
+# (G14 12-15: Director Clavell's own four talks, at his desk; when one is due it comes before his Gym inspection lines)
+_add(OFFICE, 9, 6, [{"text": "Director Clavell", "action": "EVENT", "_look": "sheet:" + _PT.SHEETS["clavell"][s],
+                     "condition": ["world:paldea_teachers:clavell:director", c],
+                     "event": {"lines": [], "world": "paldea_teachers", "teacher": "clavell"}} for s, c in SIDES])
 
 
 def _level_links(ka, A, kb, B, ch_down, ch_up, every=14, drop=3.0):
@@ -4389,22 +4429,54 @@ _add(MT, *K_PERRIN, [_ev("Perrin", PERRIN, "kitakami_perrin", [_POST, "world:pal
                      _say("Perrin", "Perrin: Every photo I take now, I think of that night in the woods.", _look=PERRIN,
                           condition=["pd_kt_perrin_done"])])
 KW = K1["KITAKAMI_WILDS"]
-K_WOODS = _spot(KW, len(KW["art"][0]) // 2, len(KW["art"]) // 2)
-_add(KW, *K_WOODS, [_say("Perrin", "Perrin: Here we are, the Timeless Woods... Wait - something's in the trees!", _look=PERRIN,
-                         condition=["pd_kt_perrin", "not:pd_kt_ariados"]),
-                    {"text": "Perrin", "action": "EVENT", "_look": PERRIN, "condition": ["pd_kt_ariados", "not:pd_kt_photos"], "event": {
-                        "lines": ["Perrin: The fog's thick... Let's photograph what lives here - it'll draw the Beast out.",
-                                  "(You and Perrin snap ten different Pokemon in the fog. A heavy growl rolls through the trees...)",
-                                  "Perrin: That's it! The Bloodmoon Beast - right behind us!"], "flag": "pd_kt_photos"}},
-                    _say("Perrin", "Perrin: Go on - I'll get the photo. You just get it to calm down!", _look=PERRIN,
-                         condition=["pd_kt_photos", "not:pd_kt_ursaluna"]),
-                    _say("Perrin", "Perrin: Let's head back to Mossui. I need to look at these photos!", _look=PERRIN,
-                         condition=["pd_kt_ursaluna"])])
-_add(KW, K_WOODS[0] - 2, K_WOODS[1], [_ev("Ariados", "mon:168", "kitakami_ariados", ["pd_kt_perrin", "not:pd_kt_ariados"], color="RED")])
-_add(KW, K_WOODS[0] + 3, K_WOODS[1], [_legend("Ursaluna", 9001, 70, "pd_kt_ursaluna",   # (9001: Bloodmoon Ursaluna, its own form - F6 12-12)
-                                              ["(Under a blood-red moon, a huge Ursaluna rears up out of the fog!)"], cond=["pd_kt_photos"],
-                                              look="mon:901:bloodmoon", rematch=True, hp_mult=5, title="The Bloodmoon Beast",
-                                              moves=["BLOOD-MOON", "EARTH-POWER", "SLASH", "CALM-MIND"])])   # (5x HP, a sure catch: F6)   # (its Bloodmoon following sheet)
+# (G14 12-15: Scarlet's own spots - s1_side02_0030 / _0035 / _0050 - and her photo survey, src/world/paldea_photos.py: the
+#  meeting, where Ariados drops out of the trees; her tent; ten kinds photographed on a foggy night; then the Beast in the north)
+K_WOODS, K_CAMP, K_BEAST = (425, 242), (429, 240), (416, 169)
+GROWLITHE = "mon:2039"
+_add(KW, *K_WOODS, [_say("Perrin", "Perrin: Watch yourself, partner! That Ariados is still up there!", _look=PERRIN,
+                         condition=["pd_kt_perrin", "not:pd_kt_ariados"])])
+_add(KW, K_WOODS[0] + 2, K_WOODS[1], [_say("Growlithe", "Growlithe: Growawan!", _look=GROWLITHE, no_tag=True, condition=["pd_kt_perrin", "not:pd_kt_ariados"])])
+_add(KW, *K_CAMP, [{"text": "Perrin", "action": "EVENT", "_look": PERRIN, "condition": ["pd_kt_ariados", "not:pd_kt_photos"],
+                    "event": {"world": "paldea_photos", "step": "camp", "lines": []}},
+                   _say("Perrin", "Perrin: The sign's to the north, partner. Lead on - Growlithe and I are right behind you!", _look=PERRIN,
+                        condition=["pd_kt_photos", "not:pd_kt_beast_seen", "not:pd_kt_ursaluna"]),
+                   _say("Perrin", "Perrin: You're going back for the Beast? My camera's ready if you are!", _look=PERRIN,
+                        condition=["pd_kt_beast_seen", "not:pd_kt_ursaluna"]),
+                   _say("Perrin", "Perrin: I'm heading to Mossui this instant to get these developed. Time wasted is lost! Meet me there!", _look=PERRIN,
+                        condition=["pd_kt_ursaluna", "not:pd_kt_perrin_done"])])
+_add(KW, K_CAMP[0], K_CAMP[1] - 2, [_say("Growlithe", "Growlithe: Wow-ow!", _look=GROWLITHE, no_tag=True, condition=["pd_kt_ariados", "not:pd_kt_perrin_done"])])
+_add(KW, K_WOODS[0] - 2, K_WOODS[1] - 1, [_ev("Ariados", "mon:168", "kitakami_ariados", ["pd_kt_meet", "not:pd_kt_ariados"], color="RED")])
+_add(KW, *K_BEAST, [_legend("Ursaluna", 9001, 70, "pd_kt_ursaluna",   # (9001: Bloodmoon Ursaluna, its own form - F6 12-12)
+                            ["(Under a blood-red moon, the huge Ursaluna bears down on you!)"], cond=[{"any": ["pd_kt_beast_seen", "pd_kt_ursaluna"]}],
+                            look="mon:901:bloodmoon", rematch=True, hp_mult=5, title="The Bloodmoon Beast",
+                            moves=["BLOOD-MOON", "EARTH-POWER", "SLASH", "CALM-MIND"])])   # (5x HP, a sure catch: F6; its Bloodmoon following sheet)
+KW.setdefault("scenes", []).extend([
+    {"trigger": {"zone": [K_WOODS[0] - 6, K_WOODS[1] - 8, K_WOODS[0] + 7, K_WOODS[1] + 6]},
+     "condition": ["pd_kt_perrin", "not:pd_kt_meet", "not:pd_kt_ariados"], "flag": "pd_kt_meet",
+     "cast": [
+         {"you": [], "look": [K_WOODS[0] + 1, K_WOODS[1] + 2, None, 0], "wait": 30,
+          "lines": ["Perrin: Yes... just like that! And now give me cute!", "Perrin: Who's my little star? You are! Oh, I need more film...",
+                    "Growlithe: Growawan!"]},
+         {"you": [], "look": "you",
+          "lines": ["Perrin: Oh! Partner! You made it! How long were you - no. Don't tell me.",
+                    "Perrin: So! This is the part of the woods where people say they've seen the Bloodmoon Beast.",
+                    "Perrin: Always at night, and always in heavy fog. All sorts of rare Pokemon come out then.",
+                    "(Rustle, rustle, rustle...)", "Perrin: Back for another photo, cutie pie?"]},
+         {"sheet": "mon:168", "from": [K_WOODS[0] - 2, K_WOODS[1] - 1], "to": [K_WOODS[0] - 2, K_WOODS[1] - 1], "fly": True, "air": 83.0, "look": [K_WOODS[0] - 1, K_WOODS[1] + 2, None, 0], "wait": 40},
+         {"as": 2, "path": [[K_WOODS[0] - 3, K_WOODS[1] - 1], [K_WOODS[0] - 2, K_WOODS[1] - 1]], "fly": True, "air": [83.0, 80.1], "cry": 168, "shake": 500,
+          "lines": ["Ariados: Shaaa!", "Perrin: Gyah?! Ow, ow...", "(Growlithe stands between Perrin and the Ariados. It needs a hand!)"],
+          "stay": True, "then": "event:kitakami_ariados"}]},
+    {"trigger": {"zone": [K_BEAST[0] - 7, K_BEAST[1] - 2, K_BEAST[0] + 9, K_BEAST[1] + 12]},
+     "condition": ["pd_kt_photos", "not:pd_kt_beast_seen", "not:pd_kt_ursaluna"], "flag": "pd_kt_beast_seen",
+     "cast": [
+         _cast(KW, "pd_perrin.png", (K_BEAST[0] + 5, K_BEAST[1] + 12), ["Perrin: The Searcher says it's somewhere around here... It's awfully quiet."], stay=True),
+         {"you": [], "shake": 900, "lines": ["(STOMP... STOMP...)", "Perrin: Footsteps? Whatever that is, it's enormous..."]},
+         {"sheet": "mon:901:bloodmoon", "from": [K_BEAST[0] + 4, K_BEAST[1]], "path": [list(K_BEAST)], "fly": True, "cry": 901,   # (out of the bush by its spot)
+          "look": [K_BEAST[0] + 2, K_BEAST[1] - 2, None, 135], "shake": 900, "stay": True,
+          "lines": ["Ursaluna: Wa-gaaaaah!", "Perrin: A red moon on its forehead! It's real! It's the Bloodmoon Beast!",
+                    "Perrin: Hold still, big fella... just one photo...", "(FLASH!)", "Perrin: The auto flash! S-sorry!"]},
+         {"as": 2, "cry": 901, "shake": 1200, "stay": True, "set_flag": "pd_kt_beast_seen", "lines": ["Ursaluna: GRRRAAAH!", "Perrin: Growlithe, are you... no? No. Partner! HELP!"]}],
+     "run": "Ursaluna"}])
 # The Glitterati, Billy and O'Nare (Bulbapedia's Glitterati page): seven meetings in order, from your arrival in Kitakami -
 # O'Nare battles at the 1st, 4th and 7th, and they hand over treasure at the rest. Billy stands beside her (his model is
 # Scarlet's Black Belt's, O'Nare's the Model's: stand-ins until masked / fancy sheets exist). Spots picked by the page's words.
@@ -4929,15 +5001,15 @@ def _coach_battle(key, name, tid, sprite):
     return b
 
 
-# G9 (12-15): five coaches give three Herba Mystica each the first time you beat them (Bulbapedia's Herba Mystica page)
-_COACH_HERB = {"katy": "SWEET_HERBA_MYSTICA", "tyme": "BITTER_HERBA_MYSTICA", "larry": "SALTY_HERBA_MYSTICA",
-               "saguaro": "SOUR_HERBA_MYSTICA", "kofu": "SPICY_HERBA_MYSTICA"}
+# Sign-off (c) (12-15): what each visitor gives the first time, the random rewards after, and their trade after three visits
+# (one for Cyrano) are src/world/paldea_coaches.py's, by "visitor" (the Herba Mystica of G9 among them)
+def _visitor(k, b):
+    return dict(b, visitor=k)
 
 
-def _coach_herbs(ck, b):
-    if ck in _COACH_HERB:
-        b["rewards"] = dict(b.get("rewards") or {}, **{_COACH_HERB[ck]: 3})
-    return b
+def _club_trade(k, name, look, cond=()):
+    return {"text": name, "action": "EVENT", "_look": look, "condition": ["world:paldea_coaches:trade:" + k] + list(cond),
+            "event": {"world": "paldea_coaches", "who": k, "name": name.split()[-1]}}
 
 
 # (those who stand nowhere else in Paldea by this name; the school nurse is Miriam's own look)
@@ -4947,24 +5019,25 @@ for (_ck, _cn, _ct, _cs), _at in zip(_bbc.COACHES, _COACH_AT):
     _cx, _cy = _spot(BB_CLUB, *_at)
     _looks = ([("sheet:" + sh, [c]) for sh, c in CLAVELL] if _ck == "clavell"
               else [(_walker(_cn) or _COACH_OWN[_ck], [])])
-    _add(BB_CLUB, _cx, _cy, [
+    _add(BB_CLUB, _cx, _cy, [_club_trade(_ck, _cn, _lk, [_bbc.coach_flag(_ck)] + _lc) for _lk, _lc in _looks] + [
         {"text": _cn, "action": "EVENT", "_look": _lk, "condition": [_bbc.coach_flag(_ck), "not:pd_bb_cbeat_" + _ck] + _lc,
          "event": {"lines": ["%s: Thanks for the invite! I'm one of the club's special coaches now. Let's battle - doubles, Blueberry style!" % _cn],
-                   "flag": "pd_bb_cbeat_" + _ck, "heal": True, "battle": _coach_herbs(_ck, _coach_battle(_ck, _cn, _ct, _cs))}}
+                   "flag": "pd_bb_cbeat_" + _ck, "heal": True, "battle": _visitor(_ck, _coach_battle(_ck, _cn, _ct, _cs))}}
         for _lk, _lc in _looks] + [
         # (12-12: again once a day - Scarlet's coaches battle you as often as you ask)
         {"text": _cn, "action": "EVENT", "_look": _lk, "condition": ["pd_bb_cbeat_" + _ck] + _lc,
          "event": {"lines": ["%s: Coaching at Blueberry's fun! Ready for today's battle?" % _cn], "daily": True,
                    "flag": "pd_bb_cday_" + _ck, "done": ["%s: Great battle today! Come back tomorrow and we'll go again." % _cn],
-                   "heal": True, "battle": _coach_battle(_ck, _cn, _ct, _cs)}} for _lk, _lc in _looks])
+                   "heal": True, "battle": _visitor(_ck, _coach_battle(_ck, _cn, _ct, _cs))}} for _lk, _lc in _looks])
     BB_CLUB.setdefault("moves", {})["%d,%d" % (_cx, _cy)] = {"m": "face", "d": "r"}
 _add(BB_CLUB, *_spot(BB_CLUB, 23, 10), [
     {"text": "Director Cyrano", "action": "EVENT", "_look": CYRANO, "color": "RED",
-     "condition": ["world:blueberry_club:coaches10", "not:pd_bb_cyrano"], "event": {
-         "lines": ["Cyrano: Ten special coaches in the Club Room? You've been busy, yeah?",
+     "condition": ["world:paldea_coaches:trades:10", "not:pd_bb_cyrano"], "event": {
+         "lines": ["Cyrano: Ten trades in the Club Room? You've been busy making friends, yeah?",
                    "Cyrano: I was a Trainer before I was a director, you know. Let's have a battle - just for fun!"],
          "flag": "pd_bb_cyrano", "heal": True,
-         "battle": _bb_battle("shiano", "PKMN_TRAINER", "cyrano.png", ["Cyrano: Ha! That's the stuff. Blueberry's lucky to have you."])}},
+         "battle": _visitor("cyrano", _bb_battle("shiano", "PKMN_TRAINER", "cyrano.png", ["Cyrano: Ha! That's the stuff. Blueberry's lucky to have you."]))}},
+    _club_trade("cyrano", "Director Cyrano", CYRANO, ["pd_bb_cyrano"]),
     _say("Director Cyrano", "Cyrano: Good battle, that. Come round the Club Room any time, yeah?", _look=CYRANO, condition=["pd_bb_cyrano"])])
 
 # ---- D3 part F (paldea-2 12-10; IGN's four "Biome Elite Four" pages and "Facing the Blueberry League Club Champion", our
@@ -5001,11 +5074,11 @@ for (_rn, _rt, _rs, _rl, _rc), _rat in zip((
         ("Carmine", "club_carmine", "carmine.png", CARMINE, "pd_mochi_done"), ("Kieran", "club_kieran", "kieran.png", KIERAN_CH, "pd_mochi_done")),
         ((3, 6), (6, 6), (9, 6), (12, 6), (4, 11), (8, 11))):
     _rx, _ry = _spot(BB_CLUB, *_rat)
-    _add(BB_CLUB, _rx, _ry, {"text": _rn, "action": "EVENT", "_look": _rl, "condition": [_rc], "event": {
+    _add(BB_CLUB, _rx, _ry, [_club_trade(_rn.lower(), _rn, _rl, [_rc]), {"text": _rn, "action": "EVENT", "_look": _rl, "condition": [_rc], "event": {
         "lines": ["%s: Hey! Up for today's battle? Club rules - one a day!" % _rn], "daily": True,
         "flag": "pd_bb_re_" + _rn.lower(), "heal": True,
         "done": ["%s: That was a good one. Same time tomorrow?" % _rn],
-        "battle": _bb_battle(_rt, "PKMN_TRAINER", _rs, ["%s: Whew! You're still the strongest in the club." % _rn])}})
+        "battle": _visitor(_rn.lower(), _bb_battle(_rt, "PKMN_TRAINER", _rs, ["%s: Whew! You're still the strongest in the club." % _rn]))}}])
     BB_CLUB.setdefault("moves", {})["%d,%d" % (_rx, _ry)] = {"m": "face", "d": "d"}
 
 _STU = {"m": ["sheet:g5_student_blueberry_m%d.png" % i for i in (1, 2, 3, 4)], "f": ["sheet:g5_student_blueberry_f%d.png" % i for i in (1, 2, 3, 4)]}
@@ -6043,6 +6116,10 @@ _add(ZP, *_spot(ZP, _x + 6, _y + 4), {"text": "Armor Collector", "action": "EVEN
 _add(OFFICE, 7, 5, [{"text": "Director Clavell", "action": "EVENT", "_look": "sheet:" + sh,
                      "condition": ["beat_paldea_champion", "not:pd_other_starters"] + INSPECTED + [c],
                      "event": {"world": "paldea_others", "starters": True, "gives": [906, 909, 912]}} for sh, c in CLAVELL])
+for _g in OFFICE.get("people", []):   # (a talk of his own that is due comes first: G14)
+    for _o in (_g if isinstance(_g, list) else [_g]):
+        if isinstance(_o, dict) and _o.get("text") == "Director Clavell" and "beat_paldea_champion" in (_o.get("condition") or []):
+            _o["condition"] = list(_o["condition"]) + ["not:world:paldea_teachers:clavell:director"]
 for _ids, _who, _post in (((990, 991, 992, 993, 994, 995, 1006, 1008, 1010), _SC, "pd_zero_koraidon"), ((1022, 1023), _SC, "pd_bb_perrin"),
                           ((984, 985, 986, 987, 988, 989, 1005, 1007, 1009), _VI, "pd_zero_koraidon"), ((1020, 1021), _VI, "pd_bb_perrin")):
     for _i, _pid in enumerate(_ids):

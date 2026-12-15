@@ -156,6 +156,7 @@ class HomeMenuState(MenuGridState):
             CommandButton((w // 2 - 200, 270, 400, 62), "SAVE & QUIT TO TITLE", f["label"], lambda: self._quit(True), bg_color=theme.POKEMON, autosize=False),
             CommandButton((w // 2 - 200, 344, 400, 62), "QUIT TO TITLE (NO SAVE)", f["label"], lambda: self._quit(False), bg_color=theme.FIGHT, autosize=False),
             CommandButton((w // 2 - 200, 418, 400, 62), "CANCEL", f["label"], self.cancel_quit, bg_color=theme.BACK, autosize=False)]
+        self._nav()
 
     def _and_back(self, callback):
         """Open a screen so that its BACK / CANCEL comes back to this menu, not the map."""
@@ -177,9 +178,18 @@ class HomeMenuState(MenuGridState):
 
     def ask_quit(self):
         self.quitting = True
+        self._nav()
 
     def cancel_quit(self):
         self.quitting = False
+        self._nav()
+
+    def _nav(self):
+        """The cursor goes over the menu, or over the quit box while it's up, never both (12-15)."""
+        for b in self.tiles + [self.btn_close]:
+            b.nav_hidden = self.quitting
+        for b in self.quit_buttons:
+            b.nav_hidden = not self.quitting
 
     def _quit(self, save):
         from src.states.menus import MainMenuState

@@ -798,6 +798,52 @@ _dta = MAPS["DIGLETTS_TUNNEL"]["art"]
 if all(_dta[32 + v][90 + u] == "c" for u, v in ((1, 0), (-1, 0), (0, -1))):
     _dta[32] = _dta[32][:90] + "c" + _dta[32][91:]   # (his old spot back to rock)
 
+# ---------------------------------------------------------------- the last awkward spots (12-15, closing gap G7)
+# Jordan 12-15: the search for the file's own trainer spots is dropped, as long as no one stands awkwardly. Every Alola
+# trainer was looked at in live 3D; these moved, the rest stay (the file's own people, the grave visitors and the tunnel's
+# workers at the rock face mean to stand as they do).
+# Route 12's only "sea" is the sand of the ramp down to Ula'ula Beach, and its real sea lies under the cliffs: Swimmer Sara
+# swims off Ula'ula Beach instead, next door (a person with her battle there, as Hau'oli Outskirts' Natasha).
+_r12 = MAPS["ALOLA_ROUTE_12"]
+_r12["art"] = [r.replace("o", "s") for r in _r12["art"]]
+_sx, _sy = [(x, y) for y, r in enumerate(_r12["art"]) for x, c in enumerate(r) if c == "X"][_r12["trainer_spots"].index("Swimmer Sara")]
+_r12["art"][_sy] = _r12["art"][_sy][:_sx] + "s" + _r12["art"][_sy][_sx + 1:]
+_r12["trainer_spots"].remove("Swimmer Sara")
+_r12["moves"].pop("%d,%d" % (_sx, _sy), None)
+_ubm = MAPS["ULAULA_BEACH"]
+for _y in (18, 19, 20):
+    _ubm["art"][_y] = _ubm["art"][_y][:42] + _ubm["art"][_y][42:46].replace("c", "o") + _ubm["art"][_y][46:]
+_add_person(_ubm, 43, 19, _town_trainer(
+    "Swimmer Sara", "SWIMMER", "sm_swimmerf_gen7.png", "pt_swimmerw.png", [121], [32], "sm_tr_sara",
+    "Sara: You made a bigger splash than me!", "Sara: My Starmie swims faster than I do!"))
+for _tk, _n, _to, _d in (
+        ("HANO_BEACH", "Black Belt Ross", (42, 37), "r"),             # out of the surf, onto dry sand
+        ("PONI_COAST", "Youth Athlete Anton", (43, 34), "r"),         # out of a rock pile
+        ("PONI_GROVE", "Ace Trainer Jackson", (52, 45), "d"),         # from a strip of shore no path reaches
+        ("ALOLA_ROUTE_8", "Backpacker Kiana", (70, 9), "d"),          # off the middle of the road
+        ("ALOLA_ROUTE_8", "Rising Star Mikey", (52, 16), "u"),
+        ("PO_TOWN", "Team Skull Grunt 10", None, "r"),                # (turned: they faced a wall a step away)
+        ("PO_TOWN", "Team Skull Grunt 11", None, "d"),
+        ("PO_TOWN", "Team Skull Grunt 12", None, "l"),
+        ("PO_TOWN", "Team Skull Grunt 7", None, "l"),
+        ("PANIOLA_RANCH", "Rising Star Micah", None, "l"),
+        ("MEMORIAL_HILL", "Punk Girl Melissa", None, "l"),
+        ("PONI_COAST", "Sightseer Devin", None, "l"),
+        ("PONI_GAUNTLET", "Black Belt Tracy", None, "l")):
+    _tm = MAPS[_tk]
+    if _to:
+        _move_spot(_tm, _n, _to, _tk)
+    _txs = [(x, y) for y, r in enumerate(_tm["art"]) for x, c in enumerate(r) if c == "X"]
+    _tm["moves"]["%d,%d" % _txs[_tm["trainer_spots"].index(_n)]]["d"] = _d
+_c1 = MAPS["VAST_PONI_CANYON"]["rooms"]["cave1"]   # (Backpacker Perdy, off the lip of the pit)
+_move_spot(_c1, "Backpacker Perdy", (35, 30), "PONI_CAVE_276")
+_c1["moves"]["35,30"]["d"] = "l"
+# Mount Lanakila's Veteran Breon stood in the one-tile way to TM135's ball and stayed there once beaten: into the hollow
+_move_person(MAPS["MOUNT_LANAKILA"]["rooms"]["r205"], (11, 41), (14, 39), {})
+# the Rocket castle: two grunts stood in among the display cases, one inside a warp pillar
+for _rk, _fr, _to in (("c1", (10, 4), (6, 4)), ("c2", (10, 4), (6, 4)), ("b2", (12, 4), (12, 6))):
+    _move_person(MAPS["ROCKET_CASTLE"]["rooms"][_rk], _fr, _to, {})
+
 
 # ---------------------------------------------------------------- Black 2's class sheets for the basic classes (12-08)
 # Jordan (via the hub, kanto_handoff/standin_sprites/README.md): a basic trainer class or townsperson Alola has no sheet of

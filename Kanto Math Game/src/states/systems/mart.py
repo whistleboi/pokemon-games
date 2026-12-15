@@ -198,6 +198,9 @@ class PokeMartState(GameState):
 
     def _name(self, item, qty=1):
         from src.pokemon import tms
+        if item.startswith(self.MATERIAL):
+            name = item[len(self.MATERIAL):]
+            return name if qty == 1 else f"{qty} x {name}"
         if tms.is_tm(item):
             return tms.label(self.game, item)
         if item == "POKE_BALLS":
@@ -208,6 +211,11 @@ class PokeMartState(GameState):
         return name if qty == 1 else f"{qty} x {name}"
 
     def _icon(self, item, size=48):
+        if item.startswith(self.MATERIAL):   # (the Pokemon it comes from)
+            from src.minigames.base import icon as _mon_icon
+            from src.world import paldea_lp
+            pid = paldea_lp.family_of(item[len(self.MATERIAL):])
+            return _mon_icon(self.game, pid, size) if pid else None
         icon = (self.game.assets.ui_ball if item == "POKE_BALLS"
                 else self.game.assets.get_item_image(item) or self.game.assets.get_item_image(item.replace("X_SP_", "X_SP_")
                                                                                               .replace("PARALYZE", "PARLYZ"))
@@ -223,12 +231,17 @@ class PokeMartState(GameState):
         shop_kinds = (set(self.BASE_PRICES) | evo_items | set(self.WEATHER_ROCKS.values())
                       | set(POKEBLOCKS) | set(itemlib.MEDICINE) | set(itemlib.BATTLE) | set(itemlib.FIELD)
                       | set(itemlib.BALL_PRICES) | set(itemlib.VITAMINS) | set(itemlib.VALUABLES) | set(itemlib.HELD) | set(pplib.PP_ITEMS)) - {"POKE_BALLS", "PREMIER_BALL"}
+        from src.world import paldea_lp   # (Pokemon materials, not Gimmighoul's Coins: 999 of them evolve it)
+        mats = [self.MATERIAL + m for m, n in sorted(paldea_lp.materials(story).items()) if n > 0 and paldea_lp.worth(m) and m != "Gimmighoul Coin"]
         return [k for k, q in sorted(story.inventory.items())
                 if q > 0 and k not in key_items and k not in self.NEVER_SOLD
-                and (k in shop_kinds or k.endswith("_BERRY"))]
+                and (k in shop_kinds or k.endswith("_BERRY"))] + mats
 
     def _have(self, item):
         story = self.game.story_manager
+        if item.startswith(self.MATERIAL):
+            from src.world import paldea_lp
+            return paldea_lp.materials(story).get(item[len(self.MATERIAL):], 0)
         return story.balls_left if item == "POKE_BALLS" else story.inventory.get(item, 0)
 
     # ---------------------------------------------------------------- layout
@@ -402,10 +415,13 @@ class PokeMartState(GameState):
         self.cancel_purchase()
 
     CATEGORIES = (("BALLS", theme.RUN), ("MEDICINE", theme.POKEMON), ("BATTLE", theme.FIGHT),
-                  ("EVOLUTION", theme.MEGA), ("TMs", theme.BAG), ("OTHER", theme.BACK))
+                  ("EVOLUTION", theme.MEGA), ("TMs", theme.BAG), ("OTHER", theme.BACK), ("MATERIALS", theme.POKEMON))
+    MATERIAL = "MATERIAL:"   # (a Pokemon material in the SELL list, by its name: Let's Go's, Jordan 12-15 - src/world/paldea_lp.py)
 
     def category_of(self, item):
         from src.pokemon import catching, tms
+        if item.startswith(self.MATERIAL):
+            return "MATERIALS"
         if item == "POKE_BALLS" or item in catching.BALLS or item.endswith("_BALL"):
             return "BALLS"
         if tms.is_tm(item):
@@ -535,6 +551,9 @@ class PokeMartState(GameState):
         if self.mode == "BUY":   # (a Bargain Pass Power working: Black 2's C-Gear, src/world/funfest.py, 12-13)
             from src.world import boosts as _bst   # (any source's: src/world/boosts.py)
             return max(1, int(self._price(item) * _bst.mult(self.game.story_manager, "bargain")))
+        if item.startswith(self.MATERIAL):
+            from src.world import paldea_lp
+            return paldea_lp.worth(item[len(self.MATERIAL):])
         return self._price(item) // 2
 
     def _max_qty(self):
@@ -573,7 +592,11 @@ class PokeMartState(GameState):
         if self.mode == "SELL":
             qty = min(qty, self._have(item))
             total = self._unit_price(item) * qty
-            story.inventory[item] = story.inventory.get(item, 0) - qty
+            if item.startswith(self.MATERIAL):
+                from src.world import paldea_lp
+                paldea_lp.add_material(story, item[len(self.MATERIAL):], -qty)
+            else:
+                story.inventory[item] = story.inventory.get(item, 0) - qty
             story.money += total
             lines = [f"You sold {self._name(item, qty)} for ${total:,}.", f"You now have ${story.money:,}."]
         elif self._purse() < total:
@@ -743,7 +766,8 @@ class PokeMartState(GameState):
             self.dialogue_box.draw(screen)
         else:  # the text box: what the item under the pointer does
             if hovered:
-                line = f"{self._name(hovered)}: {itemlib.describe(hovered) or 'A useful item.'}"
+                line = (f"{self._name(hovered)}: left by a wild Pokemon you beat." if hovered.startswith(self.MATERIAL)
+                        else f"{self._name(hovered)}: {itemlib.describe(hovered) or 'A useful item.'}")
             elif self.phase == "QTY":
                 line = "How many? Then BUY." if self.mode == "BUY" else "How many? Then SELL."
             else:

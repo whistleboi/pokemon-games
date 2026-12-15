@@ -384,6 +384,9 @@ def _start_event_battle(game, area_key, t_info, flag):
     from src.states.battle import TrainerBattleState, TrainerIntroState
     from src.states.battle_double import battle_options
     t_info = _cast_trainer(game, t_info)
+    if t_info.get("visitor"):   # (Blueberry's Club Room: the visit's reward, and the visit counted once it's won; Paldea 12-15)
+        from src.world import paldea_coaches
+        t_info = paldea_coaches.prepare(game, t_info)
     if t_info.get("villain") and str(game.story_manager.get_current_region() or "") == "HOENN":
         from src.world import hoenn as _h   # (a scene's villain, written into a map: dressed as this version's team, like the data's)
         v = _h.VERSIONS.get(_h.version(game.story_manager))
@@ -412,6 +415,8 @@ def _start_event_battle(game, area_key, t_info, flag):
     titan_view.start(game, battle, t_info)
     from src.world import paldea_bosses   # (Paldea's Titans, Starmobiles, Terapagos...: the wide named HP bar, its own rules; F8 12-12)
     paldea_bosses.attach(battle, t_info)
+    if t_info.get("visitor"):
+        battle.after_battle = paldea_coaches.after(t_info["visitor"])
     from src.world import hisui_research   # (Hisui: a Trainer's battle counts for research tasks - moves seen, foes
     hisui_research.attach(battle)          #  knocked out; nothing elsewhere: G11 12-15)
     return TrainerIntroState(game, sprite, t_info.get("_intro_lines") or ["..."], battle)

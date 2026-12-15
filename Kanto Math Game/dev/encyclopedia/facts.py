@@ -716,7 +716,7 @@ def _wild(key):
     if rs:
         out["trees"] += rows_of(rs, "Rock Smash", band)
     gp = p.get("grass_pool_percentages")
-    if gp and DATA.get(gp):
+    if gp and DATA.get(gp) and not (gp == base and out["land"]):   # (the same table again - Paldea, Galar's first routes: shown once)
         out["land"] += with_forms(rows_of(DATA[gp], "Grass", band), p)
     sn, sp = surf_pool(key, town)
     if sp:

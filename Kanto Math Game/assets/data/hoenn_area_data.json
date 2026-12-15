@@ -1669,22 +1669,6 @@
           "sprite": "em_tp_0.png",
           "team": [74, 74, 322],
           "rewards": { "balls": 2 }
-        },
-        {
-          "name": "Team Magma Grunt",
-          "class": "TEAM_MAGMA",
-          "sprite": "em_tp_1.png",
-          "team": [261, 322],
-          "rewards": { "balls": 3 },
-          "levels": [31, 31]
-        },
-        {
-          "name": "Team Aqua Grunt",
-          "class": "TEAM_AQUA",
-          "sprite": "em_tp_1.png",
-          "team": [261, 318],
-          "rewards": { "balls": 3 },
-          "levels": [12, 14]
         }
       ],
       "route_menu": [
@@ -3138,7 +3122,7 @@
           "name": "Aqua Leader Archie",
           "class": "ROCKET_LEADER",
           "sprite": "archie.png",
-          "team": [318, 41, 261],
+          "team": [318, 41, 261], "levels": [18, 17, 17],
           "rewards": { "balls": 10 },
           "is_boss_battle": true,
           "victory_flag": "oceanic_museum_cleared",
@@ -3548,7 +3532,7 @@
     {"id": "hoenn_s16", "type": "SIDE", "title": "Regirock", "description": "The Desert Ruins on Route 111 have opened. Something old waits inside.", "condition": {"required_region": "HOENN", "flag": "regi_trio_awakened"}, "completed_flag": "defeated_regirock", "target": "HOENN_ROUTE_111", "reward": "Regirock"},
     {"id": "hoenn_s17", "type": "SIDE", "title": "Regice", "description": "The Island Cave on Route 105 has opened. It's freezing inside.", "condition": {"required_region": "HOENN", "flag": "regi_trio_awakened"}, "completed_flag": "defeated_regice", "target": "HOENN_ROUTE_105", "reward": "Regice"},
     {"id": "hoenn_s18", "type": "SIDE", "title": "Registeel", "description": "The Ancient Tomb on Route 120 has opened. Something made of steel waits there.", "condition": {"required_region": "HOENN", "flag": "regi_trio_awakened"}, "completed_flag": "defeated_registeel", "target": "HOENN_ROUTE_120", "reward": "Registeel"},
-    {"id": "hoenn_s19", "type": "SIDE", "title": "Regigigas", "description": "All three Regi have answered. Their leader stirs in the Island Cave on Route 105.", "condition": {"required_region": "HOENN", "flag": ["defeated_regirock", "defeated_regice", "defeated_registeel"]}, "completed_flag": "island_cave_regigigas", "target": "HOENN_ROUTE_105", "reward": "Regigigas"},
+    {"id": "hoenn_s19", "type": "SIDE", "title": "Regigigas", "description": "All three Regi have answered. Bring Regirock, Regice and Registeel in your party to the Island Cave on Route 105, and their leader will stir.", "condition": {"required_region": "HOENN", "flag": ["defeated_regirock", "defeated_regice", "defeated_registeel"]}, "completed_flag": "island_cave_regigigas", "target": "HOENN_ROUTE_105", "reward": "Regigigas"},
     {"id": "hoenn_s20", "type": "SIDE", "title": "The Invisible Pokémon", "description": "Something invisible blocks Route 120. The Devon Scope can show it.", "condition": {"required_region": "HOENN", "item": "DEVON_SCOPE"}, "completed_flag": "route120_kecleon", "target": "HOENN_ROUTE_120", "reward": "Kecleon"},
     {"id": "hoenn_s21", "type": "SIDE", "title": "New Mauville", "description": "Wattson wants the security check run in New Mauville, under Route 110.", "condition": {"required_region": "HOENN", "flag": "wattson_new_mauville_asked"}, "completed_flag": "new_mauville_cleared", "target": "HOENN_NEW_MAUVILLE"},
     {"id": "hoenn_s22", "type": "SIDE", "title": "Mt. Pyre's Summit", "description": "Trainers line the path up Mt. Pyre, all the way to the misty summit.", "condition": {"required_region": "HOENN", "visited": "HOENN_MT_PYRE"}, "completed_flag": "mt_pyre_cleared", "target": "HOENN_MT_PYRE"},

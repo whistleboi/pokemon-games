@@ -22,7 +22,7 @@ KINDS = {   # kind: (shop name, the dream, goods by shop rank: rank 1 first, eac
                  "LUM_BERRY", "SITRUS_BERRY", "LEPPA_BERRY"]),
     "cafe": ("Cafe", "I want to cook delicious meals that make Pokemon happy!",
              ["BERRY_JUICE", "FRESH_WATER", "SODA_POP", "LEMONADE", "MOOMOO_MILK", "LAVA_COOKIE", "CASTELIACONE", "OLD_GATEAU",
-              "RAGECANDYBAR", "RARE_CANDY"]),
+              "RAGE_CANDY_BAR", "RARE_CANDY"]),
     "dojo": ("Dojo", "I want to train other people's Pokemon and make them strong!",
              ["HEALTH_WING", "MUSCLE_WING", "RESIST_WING", "GENIUS_WING", "CLEVER_WING", "SWIFT_WING", "PROTEIN", "IRON",
               "CARBOS", "HP_UP"]),
