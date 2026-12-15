@@ -81,6 +81,40 @@ def mon_link(pid, name):
     return f'<a class="x" href="#mon-{b}">{esc(name)}</a>' if 0 < b <= 1025 else esc(name)
 
 
+_BY_NAME = {}
+
+
+def dress_mons(text):
+    """A hand-written battle box's Pokemon (<span class="mon sm">Galarian Meowth <span class="lv">..) gets its picture and its
+    link, as the generated boxes have: found by its name, a form by its species' (12-15). A name it can't place stays as it is."""
+    import unicodedata
+
+    def key(n):
+        n = unicodedata.normalize("NFD", n.lower().replace("’", "'"))
+        return " ".join(re.sub(r"[^a-z0-9♀♂ ]", "", re.sub(r"[-:]", " ", n)).split())
+    if not _BY_NAME:
+        names = {i: key(F.mon_name(i)) for i in range(1, 1026)}
+        for i, n in names.items():   # ("aegislash shield", "mr rime": a species the data names with its form, by its first word too)
+            first = n.split(" ")[0]
+            if " " in n and sum(x.split(" ")[0] == first for x in names.values()) == 1:
+                _BY_NAME[first] = i
+        _BY_NAME.update({n: i for i, n in names.items()})
+
+    def rep(m):
+        raw = re.sub(r"&#(?:39|x27);", "'", m.group(2))
+        low = key(raw)
+        pid = _BY_NAME.get(low)
+        if pid is None and " or " not in low and "," not in raw:
+            words = low.split()   # ("Necrozma (Dusk Mane)", "Zacian - Crowned Sword", "Shadow Skarmory")
+            hits = {_BY_NAME[" ".join(words[i:j])] for i in range(len(words)) for j in range(i + 1, len(words) + 1)
+                    if " ".join(words[i:j]) in _BY_NAME}
+            pid = hits.pop() if len(hits) == 1 else None
+        if pid is None:
+            return m.group(0)
+        return f'{m.group(1)}{icon("p", f"{pid}.png")}<a class="x" href="#mon-{pid}">{m.group(2).strip()}</a>{m.group(3)}'
+    return re.sub(r'(<span class="mon sm">)([^<>{}]+?)(\s*<(?:span|/span))', rep, text)
+
+
 def item_link(key, name):
     return f'<a class="x" href="#item-{str(key).lower()}">{esc(name)}</a>'
 
@@ -195,7 +229,7 @@ def wild_table(rows, caption, water=False, band=None, fixed_land=False):
         return ""
     cap_col = band is not None
     times = any(r.get("times") for r in rows)   # (HGSS's morning / day / night tables, or B2W2's seasons: a rate for each)
-    order = ("Morning", "Day", "Night", "Spring", "Summer", "Autumn", "Winter")
+    order = ("Morning", "Day", "Evening", "Night", "Spring", "Summer", "Autumn", "Winter")
     tt = [t for t in order if any(t in (r.get("times") or {}) for r in rows)]
 
     def rates(r):
@@ -336,13 +370,16 @@ def item_rows(f, room=None):
 
 def items_html(f, room=None):
     rows = item_rows(f, room)
+    n = 0 if room else f.get("digs", 0)   # (Hisui's dig spots: one line, not a row each)
+    digs = (f'<p class="small">{"One spot" if n == 1 else f"{n} spots"} here {"has" if n == 1 else "have"} something buried. Ride Ursaluna to sniff '
+            f'{"it" if n == 1 else "them"} out and dig: what comes up is a surprise.</p>') if n else ""
     if not rows:
-        return ""
+        return digs
     has_when = any(w for _, _, w, _ in rows)
     head = "<th>Item</th><th>Where</th>" + ("<th>When</th>" if has_when else "")
     body = "".join(f'<tr><td><span class="item">{icon("i", i.get("sprite"))}{item_link(i["item"], i["name"])}{qty}</span></td><td>{esc(where)}</td>'
                    + (f"<td>{esc(when)}</td>" if has_when else "") + "</tr>" for i, where, when, qty in rows)
-    return f'<div class="frame"><table><caption>Items</caption><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+    return f'<div class="frame"><table><caption>Items</caption><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>' + digs
 
 
 def team_html(team):
@@ -731,7 +768,14 @@ def fill(text):
         if kind == "cdprizes":
             return f'<div class="grid">{cdprizes_html()}</div>'
         raise SystemExit(f"unknown marker {kind}")
-    return re.sub(r"\{\{(\w+)(?::([^}]*))?\}\}", rep, text)
+
+    def soft(m):   # (ENC_SOFT=1: list every marker that can't be filled instead of stopping at the first; never publish that build)
+        try:
+            return rep(m)
+        except SystemExit as e:
+            print("SOFT", m.group(0)[:90], "->", e)
+            return ""
+    return re.sub(r"\{\{(\w+)(?::([^}]*))?\}\}", soft if os.environ.get("ENC_SOFT") else rep, dress_mons(text))
 
 
 def place_ref(k):

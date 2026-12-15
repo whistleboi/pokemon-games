@@ -226,6 +226,10 @@ def build_region(region, title):
         f = OWN[k]
         if k not in places:   # (no written section: the data's own tables)
             places[k] = {"html": f"<h2>{B.esc(f['name'])}</h2>" + B.fill(f"{{{{tables:{k}}}}}{{{{trainers:{k}}}}}"), "part": None}
+        w = f["wild"]   # (the infobox's wild level: what's really met here, on land first; none where nothing wild lives)
+        rows = w.get("land") or [r for z in w.get("zones") or [] if not z.get("alpha") for r in z["rows"]] or w.get("water") or []
+        lvs = [int(x) for r in rows for x in (r.get("lv") if isinstance(r.get("lv"), (list, tuple)) else []) if x]
+        places[k]["wild"] = [min(lvs), max(lvs)] if lvs else [max(2, f["level"] - 2), f["level"] + 1] if rows and f["level"] else None
         places[k].update(name=f["name"], conn=connections(k, f), level=f["level"], sevii=k in F.SEVII["STORY_PROGRESSION"])
 
     # the buildings of each place (buildings.py): a page each, with a written description where buildings.html has one
@@ -381,6 +385,7 @@ def mechanics(folder="mechanics"):
         text = open(os.path.join(d, fn), encoding="utf-8").read()
         meta = {k: (re.search(rf"<!--{k}:\s*(.*?)-->", text) or [None, ""])[1].strip() for k in ("title", "group", "blurb")}
         body = re.sub(r"<!--\w+:.*?-->\s*", "", text)
+        body = B.dress_mons(body).replace('href="#mon-', 'href="#pokemon-')
         body, box = B.toc(body, "m-" + fn[:-5])
         box = re.sub(r'href="#([^"]+)"', r'href="#\1" data-scroll="\1"', box)
         out[fn[:-5]] = {"title": meta["title"] or fn[:-5], "group": meta["group"] or "Other", "blurb": meta["blurb"],
