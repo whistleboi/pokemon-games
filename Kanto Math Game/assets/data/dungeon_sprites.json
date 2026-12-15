@@ -3923,6 +3923,7 @@
     "TERARIUM_CENTRAL_PLAZA:Crispin": {"sheet": "g5_crispin.png"},
     "TERARIUM_CENTRAL_PLAZA:Perrin": {"sheet": "pd_perrin.png"},
     "TERARIUM_CENTRAL_PLAZA:Synclaire": {"sheet": "g5_student_blueberry_f2.png"},
+    "TERARIUM_CENTRAL_PLAZA:Reese": {"sheet": "g5_student_blueberry_f1.png"},
     "AETHER_PARADISE:Aether Branch Chief Faba": {
       "sheet": "al_faba.png"
     },

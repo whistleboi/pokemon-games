@@ -4192,6 +4192,9 @@ class WildBattleState(TrainerBattleState):
             pokemon.tera_type = boss.tera_type
             pokemon.moves = list(boss.tera_row["moves"])
             pokemon.current_hp = pokemon.get_max_hp()
+            if boss.tera_row.get("seven"):   # (a 7-star Unrivaled boss: Lv 100, its nature and ability, the Mightiest Mark - G10 12-15)
+                from src.world import paldea_seven
+                paldea_seven.on_catch(self.game, boss, pokemon)
         return pokemon
 
     def _catch_prompt_text(self):

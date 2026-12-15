@@ -647,7 +647,7 @@ class RouteEncounters:
         self.game.change_state(battle_state)
 
     # Raid star rank -> battle stage (1★ easy, 4-5★ fully powered).
-    RAID_STAR_STAGE = {1: 1, 2: 2, 3: 2, 4: 3, 5: 3, 6: 3}   # (6: Paldea's black crystals)
+    RAID_STAR_STAGE = {1: 1, 2: 2, 3: 2, 4: 3, 5: 3, 6: 3, 7: 3}   # (6: Paldea's black crystals; 7: its weekly event crystal, G10)
 
     def _roll_raid_star(self, rng=random):
         """Star rank from the region's MAX_RAID star table, keyed by badges earned (champion counts as 9)."""
@@ -711,6 +711,10 @@ class RouteEncounters:
             return rolls[id(item)]
         if item is not None and item.get("raid"):   # (a crystal with its own boss: Area Zero's, [star, "id"] - paldea_others.py)
             return tuple(item["raid"])
+        if item is not None and item.get("seven"):   # (Paldea's 7-star crystal: this week's Unrivaled boss - G10 12-15)
+            from src.world import paldea_seven
+            b = paldea_seven.this_week()
+            return 7, "%d%s" % (b["id"], "" if b["form"] == "normal" else "-" + b["form"])
         if rolls is None and getattr(self, "_raid_next", None):
             return self._raid_next
         cfg = self.game.loader.area_data.get("MAX_RAID", {}) or {}
@@ -767,14 +771,18 @@ class RouteEncounters:
 
         gmax = pick.endswith("-gmax")
         pid = int(pick.split("-")[0])
-        raw = self.game.loader.fetch_specific(pid, form="gmax" if gmax else "normal")
+        seven = None
+        if star == 7:   # (Paldea's weekly Unrivaled boss, its own form - Hisuian Typhlosion: src/world/paldea_seven.py, G10 12-15)
+            from src.world import paldea_seven
+            seven = paldea_seven.this_week()
+        raw = self.game.loader.fetch_specific(pid, form="gmax" if gmax else (seven["form"] if seven else "normal"))
         base_name = raw.get("display_name") or raw["name"]
         if tera is None:
             raw["display_name"] = f"{'G-MAX' if gmax else 'DYNAMAX'} {base_name}"
         pokemon = Pokemon(raw, self.game.assets, size_mult=2.0)
         pokemon.raid_stage = self.RAID_STAR_STAGE[star]
         pokemon.raid_star = star
-        pokemon.level = int((cfg.get("levels") or {}).get(str(star)) or levels.RAID_LEVELS[star])
+        pokemon.level = 100 if seven else int((cfg.get("levels") or {}).get(str(star)) or levels.RAID_LEVELS[star])
         pokemon.current_hp = pokemon.get_max_hp()
         pokemon.raid_base_name = base_name
 
@@ -784,6 +792,11 @@ class RouteEncounters:
         intro = _gw.at_den(self.game.story_manager) + intro
         if tera is not None:   # (its Tera Type from the game's table, else one of its own types; it Terastallizes as it comes out)
             tt = str(((tera.get(str(star)) or {}).get(str(pid))) or random.choice(list(pokemon.types or ["NORMAL"]))).upper()
+            if seven:
+                tt = seven["tera"]
+                pokemon._seven = seven
+                paldea_seven.dress(self.game, pokemon, seven)
+                base_name = f"{base_name} the Unrivaled"
             pokemon.tera_type, pokemon._story_tera, pokemon.raid_kind = tt, True, "tera"
             intro = [f"A {star}★ Tera Raid Battle!", f"A Tera {tt.title()} {base_name} burst out of the crystal!"]
             from src.world import paldea_lp, paldea_raids   # (its row of Scarlet's table: moves, shield, rewards; F9 12-12)
@@ -802,6 +815,9 @@ class RouteEncounters:
             )
             if getattr(pokemon, "tera_row", None):
                 battle_state.no_switch = "One Pokemon each in a Tera Raid! Yours comes back if it faints."
+            if seven and paldea_seven.caught(self.game.story_manager, seven):   # (caught once per save, as in Scarlet)
+                battle_state.no_catch = True
+                battle_state.win_lines = [f"{base_name.upper()} was defeated!", "You've already caught this one. It can't be caught again."]
             battle_state.play_state_data = {
                 "balls_left": self.balls_left,
                 "current_streak": self.current_streak,

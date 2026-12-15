@@ -426,4 +426,130 @@ story.current_area_key = _ar15
 check(_m15.tera_type == "FIRE" and not getattr(_m15, "_wild_tera", False) and _n15.tera_type == "FAIRY",
       f"Entei's set Tera stays Fire; a plain wild one still shimmers ({_m15.tera_type}, {_n15.tera_type})")
 
+print("G10 (12-15): the Item Printer (Bulbapedia's Item Printer page)")
+from src.world import paldea_printer as _pr, paldea_lp as _lp10, battle_points as _bp10
+import random as _r10
+_f10 = dict(story.story_flags); _inv10 = dict(story.inventory)
+_rs = [c for k, c in _ev4 if k == "TERARIUM_CENTRAL_PLAZA" and (c.get("event") or {}).get("world") == "paldea_printer"]
+check(len(_rs) == 1 and _rs[0]["condition"] == ["pd_bb_club"], "Reese by the printer in the League Club Room")
+check(len(_pr.standard(1)) >= 115 and not any(r[0] in _pr.NEVER for r in _pr.standard(4)) and "STELLAR_TERA_SHARD" not in
+      [r[0] for r in _pr.standard(3)] and len(_pr.lotto()) >= 20,
+      f"Scarlet's table: {len(_pr.standard(1))} items (no Bottle Caps; no Stellar Shards below Master Ball), {len(_pr.lotto())} balls")
+check(_pr.rate("Ditto Goo", 1) == 45 and _pr.rate("Ditto Goo", 2) == 54 and _pr.rate("Ditto Goo", 3) == 68 and _pr.rate("Venonat Fang", 2) == 14,
+      "the material rates by tier")
+story.story_flags.pop(_pr.FLAG, None)
+check(_pr.run(story, 1) == "not installed", "not installed at first")
+_pr.kept(story)["tier"] = 1
+story.story_flags[_lp10.MATS_FLAG] = {"Venonat Fang": 9, "Gimmighoul Coin": 500}
+story.story_flags[_bp10.BP_FLAG] = 100
+check(_pr.pick_materials(story, 1, 1) == {"Venonat Fang": 9} and _pr.pick_materials(story, 2, 1) is None,
+      f"the materials are picked for you, never a Gimmighoul Coin ({_pr.pick_materials(story, 1, 1)})")
+_out = _pr.run(story, 1, _r10.Random(3))
+check(isinstance(_out, tuple) and len(_out[0]) == 1 and _bp10.bp(story) == 95 and "Venonat Fang" not in _lp10.materials(story),
+      f"one job: 5 BP and 100% of materials for {_out[0] if isinstance(_out, tuple) else _out}")
+story.story_flags[_lp10.MATS_FLAG] = {"Ditto Goo": 30}
+k = _pr.kept(story); k.update(tier=3, jobs=0, bonus="ball", left=10)
+_out = _pr.run(story, 10, _r10.Random(5))
+check(isinstance(_out, tuple) and all(any(key == r[0] for r in _pr.LOTTO) for key, _n in _out[0]) and k["left"] == 0 and k["jobs"] == 10,
+      f"the Poke Ball Lotto for its 10 jobs: {_out[0] if isinstance(_out, tuple) else _out}")
+k.update(tier=1, jobs=25)
+check(_pr.upgrade_due(story) == ("Great Ball", 200), "the Great Ball upgrade after 25 jobs")
+k.update(tier=3, jobs=200); story.story_flags.pop("pd_ud_done", None)
+check(_pr.upgrade_due(story) is None, "the Master Ball one waits for Terapagos")
+story.story_flags.clear(); story.story_flags.update(_f10); story.inventory = _inv10
+
+print("G6 (12-15): the Academy's classes (Serebii's Academy Classes page; the teachers' Quotes pages on Bulbapedia)")
+from src.world import paldea_classes as _pc6
+from src.states.systems import pick_list as _pl6
+_f6 = dict(story.story_flags); _inv6 = dict(story.inventory); _bd6 = list(story.badges.get("PALDEA", []))
+_ac6 = [m for k, m in T.items() if "homeroom" in ((m.get("rooms") or {}))]
+_hr6 = _ac6[0]["rooms"]["homeroom"] if _ac6 else {}
+_sc6 = [s for s in _hr6.get("scenes", []) if (s.get("event") or {}).get("world") == "paldea_classes"]
+check(len(_sc6) == 7 and {s["event"]["lesson"] for s in _sc6} == set(_pc6.ORDER) and all(s.get("every") for s in _sc6),
+      f"a class scene in the Homeroom for each of the 7 subjects ({len(_sc6)})")
+_dk6 = [c for k, c in _ev4 if (c.get("event") or {}).get("world") == "paldea_classes" and (c.get("event") or {}).get("desk")]
+check(len(_dk6) == 1 and _dk6[0]["condition"] == ["pd_homeroom"], "the front desk signs you up from your first day")
+check(all(len(_pc6.LESSONS[s]) == 6 and all(len(x) == 5 for x in _pc6.EXAMS[s]) for s in _pc6.ORDER)
+      and all(q["right"] is None or 0 <= q["right"] < len(q["choices"]) for s in _pc6.ORDER
+              for q in [l[1] for l in _pc6.LESSONS[s]] + _pc6.EXAMS[s][0] + _pc6.EXAMS[s][1]),
+      "six lessons, a five-question midterm and final per subject, every answer one of its choices")
+for _n6 in range(1, 7):
+    _q6, _c6, _r6 = _pc6.sum_for(_n6, _r10.Random(_n6))
+    check(len(set(_c6)) == 3 and _c6[_r6].isdigit(), f"Ms. Tyme's own sum {_n6}: {_q6} -> {_c6[_r6]} of {_c6}")
+story.story_flags.pop(_pc6.FLAG, None); story.story_flags.pop(_pc6.ALL_DONE, None)
+story.badges["PALDEA"] = []
+check(_pc6.next_step(story, "math") == ("lesson", 1), "math starts at lesson 1")
+_pc6.kept(story)["math"] = 2
+check(_pc6.next_step(story, "math") == ("locked", 3), "lesson 3 waits for a badge")
+class _St6:
+    def __init__(s): s.game, s.said, s.rooms = g, [], []
+    def show_message(s, lines, callback=None):
+        s.said += list(lines)
+        callback and callback()
+    def npc_room(s, *a): s.rooms.append(a)
+class _Pick6:
+    def __init__(s, game, back, title, rows, done):
+        s.rows, s.done = rows, done
+_st6 = _St6()
+_cs6 = g.change_state
+_q_now = []
+def _change6(x):
+    if isinstance(x, _Pick6):
+        _q_now.append(x)
+_pl6_old = _pl6.PickListState
+_pl6.PickListState = _Pick6
+g.change_state = _change6
+try:
+    story.badges["PALDEA"] = ["a", "b", "c", "d", "e", "f", "g", "h"]
+    _pc6.kept(story)["math"] = 0
+    _pc6.desk(_st6, [], _st6.show_message)
+    _d6 = _q_now.pop(0)
+    _d6.done("math")
+    check(story.story_flags.get(_pc6.NOW) == "math" and _st6.rooms == [("homeroom",) + _pc6.SEAT],
+          "signing up for Math sends you to your seat in the Homeroom")
+    def _right_pick(p):
+        for s in _pc6.ORDER:
+            for q in [l[1] for l in _pc6.LESSONS[s]] + _pc6.EXAMS[s][0] + _pc6.EXAMS[s][1]:
+                if [c for c, _v in p.rows] == q["choices"] and _st6.said and q["q"] in _st6.said[-1]:
+                    return q["right"] or 0
+        return None
+    def _run(rightly=True):
+        n = 0
+        while _q_now and n < 50:
+            p = _q_now.pop(0); n += 1
+            r = _right_pick(p)
+            if r is None:   # (Ms. Tyme's own sum: its question is in the last line)
+                r = _sum_right.get(_st6.said[-1], 0)
+            p.done(r if rightly else (r + 1) % len(p.rows))
+    _sum_right = {}
+    _orig_sum = _pc6.sum_for
+    def _sum_spy(n, rng=None):
+        q, c, r = _orig_sum(n, _r10.Random(1))
+        _sum_right["Ms. Tyme: " + q] = r
+        return q, c, r
+    _pc6.sum_for = _sum_spy
+    for _i in range(3):
+        story.story_flags[_pc6.NOW] = "math"
+        _pc6.lesson(_st6, "math")
+        _run()
+    check(_pc6.kept(story).get("math") == 3 and _pc6.next_step(story, "math") == ("midterm", 0),
+          f"three Math lessons, then the midterm ({_pc6.kept(story).get('math')})")
+    story.inventory.pop("EXP_CANDY_S", None)
+    _pc6.lesson(_st6, "math"); _run(rightly=False)
+    check(not _pc6.kept(story).get("math_mid") and not story.inventory.get("EXP_CANDY_S"), "a failed midterm: no candy, take it again")
+    _pc6.lesson(_st6, "math"); _run()
+    check(_pc6.kept(story).get("math_mid") and story.inventory.get("EXP_CANDY_S") == 5, "passing the midterm: 5 Exp. Candy S")
+    for s in _pc6.ORDER:
+        _pc6.kept(story).update({s: 6, s + "_mid": True, s + "_fin": s != "math"})
+    story.inventory.pop("EXP_CANDY_M", None); story.inventory.pop("EXP_CANDY_L", None)
+    _pc6.lesson(_st6, "math"); _run()
+    check(story.inventory.get("EXP_CANDY_M") == 5 and story.inventory.get("EXP_CANDY_L") == 5 and _pc6.next_step(story, "math") == ("done", 0),
+          "the last final: 5 Exp. Candy M, and 5 Exp. Candy L for clearing every class")
+    _pc6.sum_for = _orig_sum
+finally:
+    _pl6.PickListState = _pl6_old
+    g.change_state = _cs6
+story.badges["PALDEA"] = _bd6
+story.story_flags.clear(); story.story_flags.update(_f6); story.inventory = _inv6
+
 print(f"\n##### {len(fails)} failures")

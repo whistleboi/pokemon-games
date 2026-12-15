@@ -1043,3 +1043,33 @@ Still to verify:
   - Titles are ours, from story milestones; Scarlet's come from Title Power meals, which we don't have. The colour and frame lists are ours.
 - Perrin's photo requests: not built (still one talk).
 - Union Circle: Tera Raids won with co-op friends count as group quests (feats "group_quests"), and every 3 bring one of Snacksworth's group-only treats sooner (Rayquaza, Kyurem, Necrozma). Unverified: whether co-op guests can join a Paldea Tera Raid at all (coop/raid.py is Galar's Max Raids). If they can't, nothing counts yet; solo players still get these treats once the rest are out, as before. Group BBQ quests themselves aren't built.
+
+## Gaps G10 (12-15, paldea-2): Item Printer, 7-star raids
+- Item Printer (src/world/paldea_printer.py): Reese in the League Club Room. You give 200 BP to install it; each job costs BP (5/4/3/3 by tier) plus TM Materials worth 100%. Materials are picked automatically, never Gimmighoul Coins. Jobs run 1, 5 or 10 at a time. Upgrades: Great 200 BP + 25 jobs (2x Item Bonus), Ultra 500 BP + 75 jobs (Poke Ball Lotto), Master 1000 BP + 175 jobs + Terapagos (Stellar Tera Shards). Each job has a 2% chance to start a 10-job bonus. Scarlet's own table and material rates (Bulbapedia); the Great and Ultra rates are the Poke Ball rate x1.2 and x1.5, which matches Bulbapedia's columns. Ours, to verify:
+  - Reese's sheet and spot are a stand-in; there's no printer model on the map.
+  - The tier names (Poke Ball and so on) are text only.
+  - No Bottle Caps: vendors only.
+  - The Master tier's "several of one item per job" isn't built.
+  - The printing animation is a text line.
+- 7-star raids (src/world/paldea_seven.py): one "Black Tera Crystal" beside Mesagoza West's Pokemon Center after you become Champion, one raid a day. It brings this week's boss, a new one each Monday, cycling the 43 distinct Unrivaled bosses from Bulbapedia's Poke Portal News 2022-25 (repeats dropped). Lv 100, with Bulbapedia's own Tera Type, moves, part-way acts, nature, ability and HP multiplier (over 100 here, so x25-60 becomes x8-20). Each species and Tera Type can be caught once per save; caught, it is Lv 100 and wears the Mightiest Mark ("the Unrivaled"). Rewards: Bulbapedia's fixed Everyone + Host ones, plus the first-time TM and Ability Patch. Ours, to verify:
+  - The crystal's spot, the weekly cycle and the daily limit.
+  - 6 more turns than other raids.
+  - The shield values are a 6-star's.
+  - The stat-vitamin rewards for some bosses (Bulbapedia lists them; the rest default to Protein).
+  - No random drops.
+  - The Mightiest Mark is kept as a ribbon key (MIGHTIEST_MARK) so Galar's 44-mark list stays the same; index 101 isn't used.
+  - The Mewtwo event's Mew and its other special rewards aren't built.
+  - Shared engine edits: route_encounters.py (roll_raid, action_max_raid), battle.py (the catch), dungeon.py (the crystal's preview form), contest.py and galar_marks.py (the mark's name and title).
+  - A caught Hisuian 7-star boss keeps its Scarlet ability (Hisuian Typhlosion's Frisk) only until a reload: our species data gives Hisuian forms their base species' abilities, and ability_override isn't saved. Fixing that means species data for Hisuian forms (found 12-15, not a Paldea change).
+
+## Gaps G6 (12-15, paldea-2): the Academy's classes (Serebii's Academy Classes page, the teachers' Quotes pages on Bulbapedia)
+- Classes (src/world/paldea_classes.py): sign up at the Entrance Hall's front desk (from your first day; the Ace Tournament is on the same desk once you're Champion). You go to your seat in the Homeroom, the teacher walks to the front, and the lesson or exam runs. There are 7 subjects with 6 lessons each, a 5-question midterm after lesson 3 and a final after lesson 6. 3 right passes a midterm, 4 a final. Rewards: 5 Exp. Candy S per midterm, 5 Exp. Candy M per final, 5 Exp. Candy L once all are cleared.
+  - Every class is held in the one Homeroom (Scarlet uses other classrooms: a_sch_class1d / class2g); no classmates are shown.
+  - The lesson talk is ours: one line per lesson, retelling its topic. Each lesson's question follows Scarlet's where Bulbapedia has it (Tyme, Saguaro, Salvatore's first lesson); the rest are built from the exam topics.
+  - Ms. Tyme's Math adds a worked sum of our own to each lesson (the maths game's part).
+  - The questions that need the Switch are reworded: Biology's "which button lets your Pokemon out" and Languages' two "listen to Pikachu's cry" questions.
+  - Which badge count opens which lesson is ours (lessons 1-2 at once; 3 at 1 badge; then 3, 4 and 5).
+  - A failed exam can be taken again straight away; Scarlet's own retry rule isn't checked.
+  - No class attendance count, and no Pokemon in the classroom.
+  - The teachers' own stories (Befriending Teachers) are G7.
+- Shared engine edits: none. Map: paldea.py's front desk (now the classes' desk, with the Ace Tournament on it) and 7 Homeroom class scenes; Jacq is hidden while a class is on.

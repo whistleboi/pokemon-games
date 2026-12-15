@@ -1240,9 +1240,9 @@ HOMEROOM["scenes"] = [
                     ["Nemona: I've got a meeting in the Staff Room. Use the Academy's map by the door to get around!"],
                     leave=[9, 14])]},
 ]
-_add(HOMEROOM, 14, 6, {"text": "Mr. Jacq", "action": "EVENT", "_look": JACQ, "condition": ["pd_homeroom"], "event": {   # (G2 12-14:
+_add(HOMEROOM, 14, 6, {"text": "Mr. Jacq", "action": "EVENT", "_look": JACQ, "condition": ["pd_homeroom", "not:pd_class_now"], "event": {   # (G2 12-14:
     "world": "paldea_dex", "rewards": "paldea",   #  his Pokedex rewards, Bulbapedia's Jacq page)
-    "lines": ["Jacq: Biology, Math and Battle Studies - sign up at the front desk whenever you like.",
+    "lines": ["Jacq: Seven subjects, six lessons each - sign up for a class at the front desk whenever you like.",
               "Jacq: Now, let's have a look at your Pokedex!"]}})
 # the Staff Room (the office's lower half, as the file's office01): Geeta and Nemona - Victory Road
 _add(OFFICE, 6, 15, [_ev("Nemona", NEMONA, "paldea_victory_road", ["pd_homeroom", "not:pd_geeta"]), _say("Nemona", "Nemona: Eight Gyms, then the Champion Assessment. You can do it!", _look=NEMONA,
@@ -3269,8 +3269,17 @@ _add(AC, 50, 100, [
     _say("Nemona", "Nemona: That tournament was the best! Sign up at the front desk for another - I'll be there!",
          _look="sheet:pd_nemona.png", condition=["pd_ace_won"])])
 _add(HALL, 45, 38, [   # (the front desk: under the hall's north counter)
-    {"text": "Receptionist", "action": "EVENT", "_look": CLERK, "condition": ["beat_paldea_champion"],
-     "event": {"lines": [], "world": "paldea_ace", "desk": True}}])
+    {"text": "Receptionist", "action": "EVENT", "_look": CLERK, "condition": ["pd_homeroom"],   # (G6 12-15: classes,
+     "event": {"lines": [], "world": "paldea_classes", "desk": True}}])                          #  and the Ace Tournament)
+# G6 (12-15): a class you signed up for at the desk - you're in your seat, the teacher walks to the front, and the lesson
+# (or exam) runs (src/world/paldea_classes.py).
+from src.world import paldea_classes as _PC   # noqa: E402
+HOMEROOM["scenes"] += [
+    {"trigger": "enter", "condition": ["world:paldea_classes:" + _s], "every": True,
+     "cast": [_here(HOMEROOM, _PC.SUBJECTS[_s][1], (14, 6), ["%s: Take your seats, everyone - class is starting!" % _PC.SUBJECTS[_s][0]],
+                    stay=True)],
+     "event": {"lines": [], "world": "paldea_classes", "lesson": _s}}
+    for _s in _PC.ORDER]
 
 
 def _level_links(ka, A, kb, B, ch_down, ch_up, every=14, drop=3.0):
@@ -4884,6 +4893,10 @@ _add(BB_CLUB, *_spot(BB_CLUB, 23, 10), [
 # Amarys's: the Canyon's flying course; Lacey's: her five questions (a wrong one, a student's battle); Drayton's: three
 # students who battle only Pokemon caught in the Terarium.
 CRISPIN, AMARYS = "sheet:g5_crispin.png", "sheet:g5_amarys.png"   # (12-13: their own, dev/builders/paldea_walkers.py)
+# The Item Printer (G10 12-15, Bulbapedia: Reese of the Science Club, in the League Club Room; 200 BP installs it -
+# src/world/paldea_printer.py). Her spot is ours; her sheet a Blueberry student's stand-in (skip list).
+_add(BB_CLUB, *_spot(BB_CLUB, 30, 13), {"text": "Reese", "action": "EVENT", "_look": "sheet:g5_student_blueberry_f1.png",
+                                        "condition": ["pd_bb_club"], "event": {"world": "paldea_printer"}})
 # Synclaire and the Synchro Machine (G11 12-15, Bulbapedia: from Synclaire in the Central Plaza after her trial test, once
 # The Indigo Disk is done - here once Terapagos is caught). Her spot is ours; her sheet a Blueberry student's stand-in (skip list).
 _add(TP, *_spot(TP, BB_DOOR[0] - 4, BB_DOOR[1] + 4), [
@@ -5959,6 +5972,12 @@ for _g in ("MESAGOZA_WEST", "MESAGOZA_EAST", "MOSSUI_TOWN", "TERARIUM_PLAZA"):  
     _x, _y = next((x, y) for g, x, y in TM_MACHINES if g == _g)                  #  beside these Centers; Scarlet marks its map)
     _add(_BY_ANY[_g], _x + 2, _y + 2, {"text": "Outbreak News", "action": "EVENT", "_look": "sheet:kx_clerk.png",
                                        "event": {"swarm_news": "PALDEA", "lines": []}})
+# The 7-star crystal (G10 12-15): Scarlet's weekly "Unrivaled" event raids on one black crystal of ours by Mesagoza West's
+# Pokemon Center, once you're Champion (src/world/paldea_seven.py; route_encounters reads "seven").
+_x7, _y7 = next((x, y) for g, x, y in TM_MACHINES if g == "MESAGOZA_WEST")
+_add(MW, *_spot(MW, _x7 + 5, _y7 + 3), {"text": "Black Tera Crystal", "action": "MAX_RAID", "no_tag": True, "crystal": "SEVEN_STAR",
+                                         "seven": True,
+                                         "condition": ["pd_tera_orb", "beat_paldea_champion", "world:paldea_raids:SEVEN_STAR"]})
 
 
 # ---- F11b (paldea-2 12-12): Snacksworth inside Blueberry's front doors once the Indigo Disk's story is told (the file stands
