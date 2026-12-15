@@ -4149,6 +4149,10 @@ class WildBattleState(TrainerBattleState):
             lines = list(getattr(self, "win_lines", None) or
                          [f"{self.opponent_pokemon.display_name.upper()} was defeated!"])
             for item, qty in getattr(self, "boss_rewards", {}).items():
+                if item == "balls":   # (the Black Fog's: Poke Balls have their own count, 12-15)
+                    story.balls_left += qty
+                    lines.append(f"You received {qty} POKé BALLS!")
+                    continue
                 story.inventory[item] = story.inventory.get(item, 0) + qty
                 lines.append(f"You received {forms.item_label(item).upper()}" + (f" x{qty}!" if qty > 1 else "!"))
             self.player_won = True

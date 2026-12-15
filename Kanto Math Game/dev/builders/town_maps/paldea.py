@@ -2001,6 +2001,16 @@ for _vn, _vdx, _vlook in ((2, 3, "sheet:kx_woman_1.png"), (3, -3, "sheet:kx_man_
              condition=["not:pd_kofu_test"]),
         {"text": "Auctioneer", "action": "EVENT", "_look": _vlook, "condition": ["pd_kofu_test"],
          "event": {"world": "paldea_auction", "venue": _vn}}])
+# (Sign-off 7, Jordan 12-15: the fourth auction, the legends' own items; and Atticus's stall at the side - in Scarlet once Team Star's
+#  stories and The Indigo Disk are told - selling ninja suits: src/world/paldea_ninja.py. Their spots are ours.)
+_add(PM, _AUCTION_AT[0] + 6, _AUCTION_AT[1], [
+    _say("Auctioneer", "Auctioneer: The auctions here are for regulars. Kofu's Gym Test is the way in.", _look="sheet:kx_man_2.png",
+         condition=["not:pd_kofu_test"]),
+    {"text": "Auctioneer", "action": "EVENT", "_look": "sheet:kx_man_2.png", "condition": ["pd_kofu_test"],
+     "event": {"world": "paldea_auction", "venue": 4}}])
+_add(PM, _AUCTION_AT[0] + 10, _AUCTION_AT[1] + 2, {"text": "Atticus", "action": "EVENT", "_look": "sheet:g5_atticus.png",
+                                                  "condition": ["pd_atticus", "pd_ud_done"],
+                                                  "event": {"world": "paldea_ninja", "lines": []}})
 _add(CA, *KOFU_COURT, [
     _ev("Kofu", KOFU, "paldea_kofu", ["pd_kofu_test", "not:pd_kofu"]),
     _say("Kofu", "Kofu: What a feast of a battle! Come back hungry anytime.", _look=KOFU, condition=["pd_kofu"])])
@@ -6082,6 +6092,18 @@ _spec = _ilu.spec_from_file_location("paldea_looks", os.path.join(os.path.dirnam
 _looks = _ilu.module_from_spec(_spec)
 _spec.loader.exec_module(_looks)
 _looks.portraits(MAPS)
+# Sign-off 11 (Jordan 12-15): the Black Fog haunts the fog of Dalizapa Passage (src/world/black_fog.py).
+_add(DZ, *_spot(DZ, 293, 98), {"text": "The Black Fog", "action": "EVENT", "color": "PURPLE", "_look": "mon:93:black_fog",
+                              "condition": ["world:black_fog:dalizapa"], "event": {"world": "walked_legend", "lines": [
+                                  "The air turns ice-cold. Black fog pours through the passage...",
+                                  "Two huge eyes open in the mist. A giant Haunter rises: the Black Fog!",
+                                  "Long ago people worshipped it as a god. It feeds on dreams. Don't let it get yours!"],
+                                  "legend": {"id": 10501, "name": "Black Fog", "level": 50, "victory_flag": "black_fog_banished_dalizapa",
+                                             "fog": "dalizapa", "no_catch": True, "won": [
+                                                 "The Black Fog is too proud to ever be caught.",
+                                                 "It Self-Destructs in a burst of black mist... and is gone.",
+                                                 "But a cold whisper lingers: it will rise again in another haunted place."],
+                                             "rewards": {"balls": 10, "RARE_CANDY": 3}}}})
 # G8 (12-15): where a picnic can be set up, as in Scarlet - out in the fields (zones a_w, a_r, and Kitakami's a_su), not
 # in towns or Team Star's bases (src/world/paldea_picnic.py). Each map's geo entry by its 3D picture, P_<name>.png.
 _NO_PICNIC = ("MOSSUI_TOWN", "KITAKAMI_HALL", "LEAGUE", "LEAGUE_ROOF")   # (the League: its grounds, a building's)

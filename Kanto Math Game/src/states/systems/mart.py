@@ -277,6 +277,9 @@ class PokeMartState(GameState):
                           bg_color=theme.RUN, autosize=False)
             for k, (label, cb) in enumerate((("-1", lambda: self.change_qty(-1)), ("+1", lambda: self.change_qty(1)),
                                              ("+10", lambda: self.change_qty(10)), ("MAX", self.max_qty)))]
+        self.pay = "MONEY"   # (Paldea's shops take League Points too, $1 = 1 LP: Scarlet's; Jordan 12-15)
+        self.btn_pay = CommandButton((q.x + 110, q.y + 96, 420, 44), "PAY WITH: MONEY", fonts["label"], self.toggle_pay,
+                                     bg_color=theme.BAG, autosize=False)
         self.btn_yes = CommandButton((q.centerx - 230, q.bottom - 76, 210, 60), "BUY", fonts["button"],
                                      self.confirm_purchase, bg_color=theme.POKEMON, autosize=False)
         self.btn_no = CommandButton((q.centerx + 20, q.bottom - 76, 210, 60), "CANCEL", fonts["button"],
@@ -466,11 +469,11 @@ class PokeMartState(GameState):
             self.btn_yes.text = self.mode
             self.btn_prev.set_visibility(False)
             self.btn_next.set_visibility(False)
-            for b in self.qty_buttons + [self.btn_yes, self.btn_no]:
+            for b in self.qty_buttons + [self.btn_yes, self.btn_no] + ([self.btn_pay] if self._takes_lp() else []):
                 b.set_visibility(True)
                 ui.add_element(b)
         else:
-            for b in self.qty_buttons + [self.btn_yes, self.btn_no]:
+            for b in self.qty_buttons + [self.btn_yes, self.btn_no, self.btn_pay]:
                 b.set_visibility(False)
             items = self._list()
             self.items_per_page = per = self._page_size()
@@ -500,6 +503,33 @@ class PokeMartState(GameState):
                 ui.add_element(btn)
         ui.add_element(self.dialogue_box)
 
+    # ---------------------------------------------------------------- League Points (Paldea: src/world/paldea_lp.py)
+    def _takes_lp(self):
+        from src.world import paldea_lp
+        return self.mode == "BUY" and not self.tutor_sale and paldea_lp.in_paldea(self.game)
+
+    def _by_lp(self):
+        return self.pay == "LP" and self._takes_lp()
+
+    def _purse(self):
+        from src.world import paldea_lp
+        story = self.game.story_manager
+        return paldea_lp.lp(story) if self._by_lp() else story.money
+
+    def _cash(self, n):
+        return f"{n:,} LP" if self._by_lp() else f"${n:,}"
+
+    def toggle_pay(self):
+        if self.pay == "MONEY":
+            from src.world import paldea_lp
+            no = paldea_lp.refused(self.game.story_manager)   # (Peachy's, in Mossui Town, at first)
+            if no:
+                self._show(no)
+                return
+        self.pay = "LP" if self.pay == "MONEY" else "MONEY"
+        self.btn_pay.text = f"PAY WITH: {'LEAGUE POINTS' if self.pay == 'LP' else 'MONEY'}"
+        self.qty = min(self.qty, self._max_qty())
+
     # ---------------------------------------------------------------- buying and selling
     def _unit_price(self, item):
         if self.mode == "BUY":   # (a Bargain Pass Power working: Black 2's C-Gear, src/world/funfest.py, 12-13)
@@ -512,7 +542,7 @@ class PokeMartState(GameState):
         if self.mode == "SELL":
             return max(1, self._have(item))
         price = self._unit_price(item)
-        afford = self.game.story_manager.money // price if price else 99
+        afford = self._purse() // price if price else 99
         from src.pokemon import tms
         if tms.is_tm(item):
             return 1  # (a TM is used again and again)
@@ -546,9 +576,10 @@ class PokeMartState(GameState):
             story.inventory[item] = story.inventory.get(item, 0) - qty
             story.money += total
             lines = [f"You sold {self._name(item, qty)} for ${total:,}.", f"You now have ${story.money:,}."]
-        elif story.money < total:
-            lines = ["You don't have enough money!",
-                     f"That's ${total:,}, and you have ${story.money:,}. You need ${total - story.money:,} more."]
+        elif self._purse() < total:
+            have = self._purse()
+            lines = [f"You don't have enough {'League Points' if self._by_lp() else 'money'}!",
+                     f"That's {self._cash(total)}, and you have {self._cash(have)}. You need {self._cash(total - have)} more."]
         else:
             if item == "POKE_BALLS":
                 if story.MAX_ITEMS - story.balls_left < 5 * qty:
@@ -560,15 +591,18 @@ class PokeMartState(GameState):
             elif story.add_item(item, qty) < qty:
                 self._show([f"You can't carry more than {story.MAX_ITEMS} of those!"])
                 return
-            story.money -= total
-            from src.world import feats as _feats
+            from src.world import feats as _feats, paldea_lp
+            if self._by_lp():
+                paldea_lp.add_lp(story, -total)
+            else:
+                story.money -= total
+                _feats.note(story, "spent", int(total))
             _feats.note(story, "purchases")   # (Black 2's shopping Medals, 11-25: purchases and money spent)
-            _feats.note(story, "spent", int(total))
             if item == "POKE_BALLS" and qty >= 2:
                 _feats.note(story, "premier")
             if self.game.assets.heal_sfx:
                 self.game.assets.heal_sfx.play()
-            lines = [f"You bought {self._name(item, qty)} for ${total:,}!", f"You have ${story.money:,} left."]
+            lines = [f"You bought {self._name(item, qty)} for {self._cash(total)}!", f"You have {self._cash(self._purse())} left."]
             if item == "POKE_BALLS" and qty >= 2:
                 lines.insert(1, f"You also got {qty // 2} Premier Ball{'s' if qty >= 4 else ''} as a bonus!")
         self._show(lines)
@@ -659,7 +693,12 @@ class PokeMartState(GameState):
         accent = theme.ACCENT["mart"]
         theme.menu_background(screen, accent, "POKé MART", fonts["button"], title_x=176)
         story = self.game.story_manager
-        Utils.draw_text_outline(screen, f"${story.money:,}", fonts["button"], WHITE, w - 24, theme.HEADER_H // 2 - 4,
+        purse = f"${story.money:,}"
+        if self._takes_lp():   # (money and League Points side by side)
+            from src.world import paldea_lp
+            purse += f"   {paldea_lp.lp(story):,} LP"
+        purse_font = fonts["button"] if fonts["button"].size(purse)[0] <= w - 48 - self.btn_sell_tab.rect.right else fonts["label"]
+        Utils.draw_text_outline(screen, purse, purse_font, WHITE, w - 24, theme.HEADER_H // 2 - 4,
                                 align="right", outline_color=theme.shade(accent, 0.45), thickness=3)
         for b in (self.btn_back, self.btn_buy_tab, self.btn_sell_tab):
             b.draw(screen)
@@ -759,18 +798,21 @@ class PokeMartState(GameState):
         verb = "BUY" if self.mode == "BUY" else "SELL"
         theme.shadow_text(screen, f"{verb} {self._name(item).upper()}", fonts["button"], q.x + 110, q.y + 26)
         price = self._unit_price(item)
-        theme.shadow_text(screen, f"${price:,} each   (you have {self._have(item)})", fonts["label"], q.x + 110,
+        cash = self._cash
+        theme.shadow_text(screen, f"{cash(price)} each   (you have {self._have(item)})", fonts["label"], q.x + 110,
                           q.y + 66, color=(110, 116, 136))
         theme.shadow_text(screen, f"x{self.qty}", fonts["big"], q.right - 40, q.y + 150, align="right")
         for b in self.qty_buttons:
             b.draw(screen)
+        if self._takes_lp():
+            self.btn_pay.draw(screen)
         total = price * self.qty
-        money = self.game.story_manager.money
+        money = self._purse()
         after = money - total if self.mode == "BUY" else money + total
-        theme.shadow_text(screen, f"{self.qty} x ${price:,} = ${total:,}", fonts["s_med"], q.centerx, q.y + 240,
+        theme.shadow_text(screen, f"{self.qty} x {cash(price)} = {cash(total)}", fonts["s_med"], q.centerx, q.y + 240,
                           align="center")
         sign = "-" if self.mode == "BUY" else "+"
-        theme.shadow_text(screen, f"Money: ${money:,} {sign} ${total:,} = ${after:,}", fonts["label"], q.centerx,
+        theme.shadow_text(screen, f"{'League Points' if self._by_lp() else 'Money'}: {cash(money)} {sign} {cash(total)} = {cash(after)}", fonts["label"], q.centerx,
                           q.y + 272, color=theme.HP_RED if after < 0 else (110, 116, 136), align="center")
         self.btn_yes.draw(screen)
         self.btn_no.draw(screen)

@@ -9,6 +9,7 @@
   bosses beaten (OPEN_LP: the dearest recipe), The Teal Mask's TMs in Kitakami, The Indigo Disk's at Blueberry Academy. A TM
   given by a Feat stays the Feat's.
 assets/data/paldea_systems.json: kanto_handoff/paldea_rom_tools/svsystems.py from the file."""
+import datetime
 import json
 import os
 import random
@@ -43,6 +44,27 @@ def add_lp(story, n):
     before = lp(story)
     story.story_flags[LP_FLAG] = max(0, min(MAX_LP, before + int(n)))
     return lp(story) - before
+
+
+PEACHY, PEACHY_FLAG, OFFERS = "MOSSUI_TOWN", "pd_peachy_lp", 3
+
+
+def refused(story):
+    """What the clerk says to League Points if this shop won't take them (None: it does). Every Paldea shop takes them, $1 = 1
+    LP, but Peachy's in Mossui Town: from the day after you've offered them three times (Scarlet's; Jordan 12-15).
+    story_flags["pd_peachy_lp"] = [offers, the day of the last one]."""
+    if story.current_area_key != PEACHY:
+        return None
+    today = datetime.date.today().isoformat()
+    n, day = story.story_flags.get(PEACHY_FLAG) or (0, today)
+    if n >= OFFERS and day != today:
+        return None
+    if n < OFFERS:
+        n += 1
+        story.story_flags[PEACHY_FLAG] = [n, today]
+    return (["League Points? I don't know what those are, dear. We only take money here."] if n == 1 else
+            ["Those points again? They're good all over Paldea, you say? I'm not so sure..."] if n == 2 else
+            ["You really want to pay with those League Points, don't you? Give me a day to look into it."])
 
 
 # ------------------------------------------------------------------------------------------- materials

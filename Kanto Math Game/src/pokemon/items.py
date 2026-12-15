@@ -1072,6 +1072,8 @@ STORY_TEXT = {
     "YELLOW_NECTAR": "A flower nectar from Melemele Meadow: Oricorio that drinks it dances in the Pom-Pom Style (Electric).",
     "PINK_NECTAR": "A flower nectar from Royal Avenue: Oricorio that drinks it dances in the Pa'u Style (Psychic).",
     "PURPLE_NECTAR": "A flower nectar from Poni Meadow: Oricorio that drinks it dances in the Sensu Style (Ghost).",
+    "SCROLL_OF_DARKNESS": "A scroll of the dark's teachings: shown to Kubfu, it evolves into Single Strike Style Urshifu.",
+    "SCROLL_OF_WATERS": "A scroll of the waters' teachings: shown to Kubfu, it evolves into Rapid Strike Style Urshifu.",
     "GRACIDEA": "A flower for Shaymin: in the daytime it changes Shaymin to its Sky Forme (use it again to change back).",
     "GOLD_TEETH": "The Safari Zone Warden's lost false teeth. He'll be glad to have them back.",
     "INTRIGUING_STONE": "An odd stone someone in town is keen to see.",
