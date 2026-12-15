@@ -3142,9 +3142,7 @@
     "PALDEA_NORTH_TWO:Shop": {
       "sheet": "b2_c79.png"
     },
-    "PALDEA_PORTO_MARINADA:Auctioneer": {
-      "sheet": "b2_c18.png"
-    },
+    "PALDEA_PORTO_MARINADA:Auctioneer": {"sheet": "b2_c21.png", "own": true},
     "PALDEA_PORTO_MARINADA:Item ball": {
       "sheet": "b2_item_ball.png"
     },
@@ -3902,6 +3900,28 @@
     },
     "PALDEA_MONTENEVERA:Abomasnow": {"pokemon": 460},
     "PALDEA_MONTENEVERA:Hyper Trainer": {"sheet": "b2_c64.png"},
+    "LOS_PLATOS:Gimmighoul": {"pokemon": 999},
+    "PALDEA_ALFORNADA:Gimmighoul": {"pokemon": 999},
+    "PALDEA_ARTAZON:Gimmighoul": {"pokemon": 999},
+    "PALDEA_CASCARRAFA:Chic Kebab": {"sheet": "b2_c79.png"},
+    "PALDEA_CASCARRAFA:Gimmighoul": {"pokemon": 999},
+    "PALDEA_DALIZAPA:Gimmighoul": {"pokemon": 999},
+    "PALDEA_GLASEADO:Gimmighoul": {"pokemon": 999},
+    "PALDEA_LEVINCIA:Chic Kebab": {"sheet": "b2_c79.png"},
+    "PALDEA_LEVINCIA:Gimmighoul": {"pokemon": 999},
+    "PALDEA_MEDALI:Chef": {"sheet": "b2_c79.png"},
+    "PALDEA_MEDALI:Chic Kebab": {"sheet": "b2_c79.png"},
+    "PALDEA_MEDALI:Gimmighoul": {"pokemon": 999},
+    "PALDEA_MESAGOZA:Chic Kebab": {"sheet": "b2_c79.png"},
+    "PALDEA_MESAGOZA_EAST:Gimmighoul": {"pokemon": 999},
+    "PALDEA_MESAGOZA_WEST:Gimmighoul": {"pokemon": 999},
+    "PALDEA_MONTENEVERA:Chic Kebab": {"sheet": "b2_c79.png"},
+    "PALDEA_MONTENEVERA:Gimmighoul": {"pokemon": 999},
+    "PALDEA_PORTO_MARINADA:Gimmighoul": {"pokemon": 999},
+    "PALDEA_ZAPAPICO:Chic Kebab": {"sheet": "b2_c79.png"},
+    "PALDEA_ZAPAPICO:Gimmighoul": {"pokemon": 999},
+    "TERARIUM_CENTRAL_PLAZA:Crispin": {"sheet": "g5_crispin.png"},
+    "TERARIUM_CENTRAL_PLAZA:Perrin": {"sheet": "pd_perrin.png"},
     "AETHER_PARADISE:Aether Branch Chief Faba": {
       "sheet": "al_faba.png"
     },

@@ -2072,6 +2072,35 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         self.run.player = t
         self.run.reveal()   # (walked by a scene: you see where you go, 11-18)
 
+    def npc_glide(self, me, stops, g):
+        """A scene's glide (src/world/scene_glide.py): only in the live 3D view; the frames it takes, else 0."""
+        try:
+            if not (hasattr(self, "_dl_live") and self._dl_live()):
+                return 0
+        except Exception:
+            return 0
+        from src.world import scene_glide as _sg
+        self._glide = None
+        _sc = self._dl_live()[0]
+        return _sg.start(self, me, stops, g, self._dl_height, lambda x, y: max(_sc.surfaces(x, y), default=None))
+
+    def npc_glide_at(self, t):
+        if getattr(self, "_glide", None):
+            from src.world import scene_glide as _sg
+            self._glide["t"] = t
+            self.facing = _sg.way(self._glide)
+
+    def npc_glide_end(self):
+        gl = getattr(self, "_glide", None)
+        if not gl:
+            return
+        self._glide = None
+        t = (int(round(gl["pts"][-1][0])), int(round(gl["pts"][-1][1])))
+        self.run.player = t
+        self.anim_from, self.partner, self.partner_from = t, t, t
+        self.anim = 0
+        self.run.reveal()
+
     def npc_lock(self, on):
         self._scene_lock = on
         if on:
@@ -6563,6 +6592,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
     def _draw_world(self, screen, view, fonts):
         """The map in its frame (draw() adds the frame, the HUD, the encounter): its tile-to-screen function."""
+        _stage = __import__("src.world.oras_stage", fromlist=["draw"]).draw(self, screen, view, fonts)   # (12-14, Hoenn: a story
+        if _stage is not None:   #  scene played on Omega Ruby's own 3D place - src/world/oras_stage.py)
+            return _stage
         if self._dl_live():   # (Black 2's own models from a moving camera: dungeon_live.py, 11-21)
             return self._draw_world_live(screen, view, fonts)
         f = self.run.floor

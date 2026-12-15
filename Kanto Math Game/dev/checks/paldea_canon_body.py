@@ -136,4 +136,229 @@ for _c in ("Raifort", "Saguaro", "Salvatore", "Tyme"):
     check(_coach.get(_c) == {"sheet:pd_%s.png" % _c.lower()}, f"Club Room: {_c} on their own sheet {sorted(_coach.get(_c, ()))}")
 check(_coach.get("Clavell") == {"sheet:pd_clavell_scarlet.png", "sheet:pd_clavell_violet.png"}, f"Club Room: Clavell on his own sheets {sorted(_coach.get('Clavell', ()))}")
 
+print("G1 (12-14): the mainland species that had no wild source, in Bulbapedia's areas at their weights")
+_ad = json.load(open("assets/data/paldea_area_data.json", encoding="utf-8"))
+_G1 = {931: ("AREA_THREE", "EAST_ONE", "EAST_TWO", "EAST_THREE"), 957: ("AREA_TWO", "AREA_FIVE", "WEST_ONE", "EAST_TWO"),
+       174: ("AREA_ONE", "AREA_TWO"), 96: ("AREA_ONE", "AREA_THREE"), 636: ("ASADO_DESERT",), 953: ("ASADO_DESERT",),
+       975: ("CASSEROYA", "NORTH_ONE", "NORTH_THREE"), 707: ("GLASEADO", "SOUTH_SIX"), 442: ("GLASEADO", "SOCARRAT_TRAIL")}
+for _pid, _areas in _G1.items():
+    _miss = [a for a in _areas if str(_pid) not in _ad.get("PALDEA_%s_PERCENTAGES" % a, {})]
+    check(not _miss, f"#{_pid} is wild in {', '.join(_areas)} {_miss}")
+check(_ad["PALDEA_ASADO_DESERT_PERCENTAGES"].get("953") == 80 and _ad["PALDEA_AREA_ONE_PERCENTAGES"].get("174") == 60,
+      "...at the area pages' own weights (Rellor 80, Igglybuff 60)")
+
+print("G3 (12-14): the quick fixes - stake count, flight from Mesagoza, roaming Gimmighoul, the Tera Orb's charge and Medali's"
+      " chef, wild Tera Pokemon, Chic Kebab")
+import random as _r3
+from src.pokemon import zpower as _zp, variants as _var
+from src.world import paldea_stakes as _pst, paldea_others as _pot, paldea_tera_chef as _chef, paldea_lp as _plp, meals as _ml
+
+
+def _opts3(m):
+    for o in m.get("people") or []:
+        for c in (o if isinstance(o, list) else [o]):
+            if isinstance(c, dict):
+                yield c
+    for r in (m.get("rooms") or {}).values():
+        yield from _opts3(r)
+
+
+_ev3 = [(k, c.get("event") or {}) for k, m in T.items() if k.startswith("PALDEA") for c in _opts3(m)]
+_stk = [e for k, e in _ev3 if e.get("world") == "paldea_stakes"]
+check(len(_stk) == 32 and all(len(e["stakes"]) == 8 and e["flag"] in e["stakes"] for e in _stk),
+      f"the 32 Ruin stakes each count their colour's eight ({len(_stk)})")
+story.current_area_key = "PALDEA_MEDALI"
+_heard3 = []
+_st3 = type("S", (), {"game": g})()
+_e = _stk[0]
+for _f in _e["stakes"]:
+    story.story_flags.pop(_f, None)
+_pst.event(_st3, _e, ["(pulled)"], _heard3.extend)
+check(_heard3[-1] == "(7 %s stakes left.)" % _e["colour"] and story.story_flags.get(_e["flag"]), f"...one out: 7 left {_heard3}")
+for _f in _e["stakes"]:
+    story.story_flags[_f] = True
+_heard3.clear()
+_pst.event(_st3, _e, ["(pulled)"], _heard3.extend)
+check(_heard3 == ["(pulled)"], "...the last: no count (the map's cry and glowing seal take over)")
+_cry = [sc for m in T.values() for sc in m.get("scenes") or [] if "(Its seal is glowing now - the way inside is open.)" in (sc.get("call") or [])]
+check(len(_cry) >= 4, f"...and every shrine's last-stake scene says its seal glows ({len(_cry)})")
+for _f in _e["stakes"]:
+    story.story_flags.pop(_f, None)
+
+_inv3 = dict(story.inventory)
+story.inventory.pop("FLYING_TAXI", None)
+_hr = story.story_flags.pop("pd_homeroom", None)
+_rs = set(getattr(story, "region_stores", {}) or {})
+story.sync_badges()
+_no = story.inventory.get("FLYING_TAXI", 0)
+story.story_flags["pd_homeroom"] = True
+story.sync_badges()
+check(not _no and story.inventory.get("FLYING_TAXI") and story.can_fly(),
+      "the Flying Taxi from your first day at the Academy (Mesagoza), not the 4th badge")
+if not _hr:
+    story.story_flags.pop("pd_homeroom", None)
+
+_rm = [(k, e) for k, e in _ev3 if e.get("roamer")]
+check(len(_rm) >= 10 and all(e.get("daily") and e.get("flag") for k, e in _rm) and len({k for k, e in _rm}) == len(_rm),
+      f"Roaming Gimmighoul: one by each mainland town's Center, daily ({len(_rm)})")
+_c0 = _plp.materials(story).get(_pot.COIN, 0)
+_heard3.clear()
+_pot.event(_st3, _rm[0][1], [], _heard3.extend)
+_got = _plp.materials(story).get(_pot.COIN, 0) - _c0
+check(1 <= _got <= 3 and "Gimmighoul Coin" in _heard3[-1], f"...1-3 coins each ({_got}: {_heard3})")
+_plp.add_material(story, _pot.COIN, -_got)
+
+check(_zp.SHARDS_TO_CHANGE == 50 and not _zp.mart_stock(story), "Tera Shards: 50 for a change, and no Mart sells them")
+_p3 = mk(906)
+story.player_team = [_p3]
+for _t in _zp.TYPES:
+    story.inventory.pop(f"{_t}_TERA_SHARD", None)
+story.inventory["ICE_TERA_SHARD"] = 49
+check(not _chef.can_cook(story) and "49" in _chef.cook(story, _p3, "ICE")[0], "...Medali's chef: 49 isn't enough")
+story.inventory["ICE_TERA_SHARD"] = 60
+_ln = _chef.cook(story, _p3, "ICE")
+check(_zp.tera_type(_p3) == "ICE" and story.inventory.get("ICE_TERA_SHARD") == 10, f"...50 cook it a new Tera Type {_ln[-1]}")
+check(sum(1 for k, e in _ev3 if e.get("world") == "paldea_tera_chef" and k == "PALDEA_MEDALI") == 1, "...and he's in Medali")
+story.story_flags[_zp.ORB_EMPTY] = True
+from src.states.overworld.area_transition import heal_team as _ht
+_ht(g)
+_c1 = _zp.orb_charged(story)
+story.story_flags[_zp.ORB_EMPTY] = True
+from src.world import paldea_raids as _prd3
+_prd3.visit(story, {"crystal": "ZZ_G3"})
+check(_c1 and _zp.orb_charged(story), "the Tera Orb: a Center's heal and a Tera crystal both charge it")
+
+story.inventory["TERA_ORB"] = 1
+story.story_flags.pop(_zp.ORB_EMPTY, None)
+_b3 = battle("PALDEA_MEDALI", 906, 915)
+check(_b3.tera_option(), "...charged: the TERA button")
+_b3.terastallize(_b3.player_pokemon)
+_b4 = battle("PALDEA_MEDALI", 906, 915)
+check(story.story_flags.get(_zp.ORB_EMPTY) and not _b4.tera_option(), "...used: empty till you charge it")
+story.story_flags.pop(_zp.ORB_EMPTY, None)
+
+
+class _R:
+    def __init__(self, v):
+        self.v = v
+
+    def random(self):
+        return self.v
+
+    def choice(self, s):
+        return s[3]
+
+
+_w = mk(915)
+_zp.wild_tera(g, _w, _R(0.001))
+_w2 = mk(915)
+_zp.wild_tera(g, _w2, _R(0.5))
+check(getattr(_w, "_wild_tera", False) and _zp.tera_type(_w) == "ELECTRIC" and not getattr(_w2, "_wild_tera", False),
+      "wild Tera: now and then (1 in 50) a wild one shimmers, with any type")
+_b5 = WildBattleState(g, _w, "PALDEA_MEDALI")
+g.change_state(_b5)
+_seen5 = drive(_b5)   # (the foe's entry runs as the battle opens)
+_fo = _b5.opponent_pokemon
+check(_fo is _w and getattr(_w, "_tera_types", None) and list(_w.types) == ["ELECTRIC"] and _b5._gimmicks()["tera_used"].get("opponent"),
+      f"...and comes out Terastallized ({getattr(_fo, 'types', None)}, {[l for l in _seen5 if 'Tera' in l][:1]})")
+
+_kb = [(k, e) for k, e in _ev3 if e.get("meal") == "kebab"]
+check(len(_kb) == 7 and {d for d, *_x in _ml.MENUS["kebab"]} == {"Pinchitos", "Grilled Rice Balls"},
+      f"Chic Kebab: the file's seven carts, Bulbapedia's two dishes ({sorted(k for k, e in _kb)})")
+story.inventory.clear()
+story.inventory.update(_inv3)
+
+print("G4 (12-14): Perrin's Terarium tip and the post-game rematches (Bulbapedia's Perrin, BB Elite Four, Carmine, Kieran and"
+      " Team Star bosses' pages)")
+_ev4 = [(k, c) for k, m in T.items() if k.startswith(("PALDEA", "TERARIUM")) for c in _opts3(m)]
+_pr = [c for k, c in _ev4 if c.get("text") == "Perrin" and k == "TERARIUM_CENTRAL_PLAZA"]
+_tip = [c for c in _pr if (c.get("event") or {}).get("flag") == "pd_bb_perrin"]
+_ball = [c for c in _pr if (c.get("event") or {}).get("flag") == "pd_bb_perrin_done"]
+check(len(_tip) == 2 and all("world:paldea_dex:blueberry:200" in c["condition"] for c in _tip)
+      and all((c["event"].get("gift_item") or {}).get("SPORT_BALL") == 1 for c in _ball) and len(_ball) == 2,
+      f"Perrin in the Terarium: her tip at 200 in the Blueberry Pokedex, a Sport Ball for the two ({len(_pr)} options)")
+_leg4 = {((c.get("event") or {}).get("legend") or {}).get("id"): c["condition"] for k, c in _ev4
+         if k == "PALDEA_AREA_ZERO_DEPTHS" and (c.get("event") or {}).get("legend")}
+check(all("pd_bb_perrin" in _leg4.get(i, []) and "bb_league_champion" not in _leg4.get(i, []) for i in (1020, 1021, 1022, 1023)),
+      "...and the four Indigo Disk Paradox Pokemon by the Zero Lab wait for her photos")
+from src.world import paldea_dex as _pdx4
+_d4 = dict(g.data.data.get("pokedex") or {})
+_bd = _pdx4.blueberry_dex(story)
+g.data.data["pokedex"] = {str(i): {"id": i} for i in _bd[:199]}
+_c199 = _pdx4.condition(story, "blueberry:200")
+g.data.data["pokedex"] = {str(i): {"id": i} for i in _bd[:200]}
+check(not _c199 and _pdx4.condition(story, "blueberry:200"), "...199 isn't enough, 200 is")
+g.data.data["pokedex"] = _d4
+_re = {c["text"]: c for k, c in _ev4 if (c.get("event") or {}).get("flag", "").startswith(("pd_bb_re_", "pd_star_re_"))}
+_want = {"Lacey": "pd_ud_done", "Drayton": "pd_ud_done", "Crispin": "pd_ud_done", "Amarys": "pd_ud_done",
+         "Carmine": "pd_mochi_done", "Kieran": "pd_mochi_done", "Giacomo": "pd_penny", "Mela": "pd_penny",
+         "Atticus": "pd_penny", "Ortega": "pd_penny", "Eri": "pd_penny"}
+check(set(_re) == set(_want) and all(_want[n] in _re[n]["condition"] and _re[n]["event"].get("daily") for n in _want),
+      f"once-a-day rematches: the BB Elite Four, Carmine and Kieran in the Club Room, Team Star's bosses at their bases ({sorted(_re)})")
+_kb4 = _re.get("Kieran", {}).get("event", {}).get("battle", {})
+_cb4 = _re.get("Carmine", {}).get("event", {}).get("battle", {})
+_gb4 = _re.get("Giacomo", {}).get("event", {}).get("battle", {})
+check(_kb4.get("levels") == [85, 85, 86, 86, 86, 87] and _kb4.get("team", [None])[-1] == 1019
+      and _cb4.get("team") == [262, 733, 877, 38, 560, 1013] and max(_cb4.get("levels") or [0]) == 83
+      and _gb4.get("team") == [332, 430, 943, 553, 983] and _gb4.get("levels") == [65, 65, 65, 65, 66],
+      "...with the pages' Club Room and base teams (Kieran's Hydrapple Lv 87, Carmine's Sinistcha 83, Giacomo's Kingambit 66)")
+
+print("G5 (12-14): Porto Marinada's daily auctions, the Blueberry Cafeteria, Blueberry Quest difficulties and bonus quests"
+      " (Bulbapedia's Porto Marinada Market, Blueberry Academy Cafeteria and Blueberry Quest pages)")
+from src.world import paldea_auction as _au5, meals as _ml5, blueberry_club as _bb5, battle_points as _bp5
+import random as _r5
+check(_au5.discount(50, 0.7) == 0.65 and _au5.discount(100, 0.7) == 0.3, "the bundle discount: 50 Poke Balls 0.65, 100 of them 0.30")
+_lots = [_au5.lot(v, "2026-%02d-%02d" % (1 + d // 28, 1 + d % 28)) for v in (1, 2, 3) for d in range(120)]
+_bad = [l for l in _lots if l["start"] % 100 or l["start"] < 100 or len(l["bidders"]) != 2]
+_pb = [l for l in _lots if l["item"] == "POKE_BALLS" and l["qty"] == 100]
+check(not _bad and all(l["start"] == 1500 for l in _pb), f"opening bids rounded to $100, two bidders each ({len(_lots)} lots; 100 Poke Balls open at $1,500)")
+check(_au5.lot(1, "2026-12-14") == _au5.lot(1, "2026-12-14") and len({str(_au5.lot(1, "2026-12-%02d" % d)) for d in range(1, 29)}) > 10,
+      "the same lot all day, a new one each day")
+_items5 = {r[0] for v in _au5.VENUES.values() for r in v}
+check(not (_items5 & {"BOTTLE_CAP", "GOLD_BOTTLE_CAP"}) and {"DREAM_BALL", "PP_MAX", "HP_UP", "HEALTH_WING"} <= _items5,
+      "the venues' tables, Bottle Caps left to Hyper Training's vendors")
+_l5 = {"start": 1000, "expensive": False}
+_bid = {"budget": 2000, "keen": False, "low": 500, "high": 1500}
+_ups = {_au5.rival_turn(_l5, _bid, 1000, _r5.Random(i)) for i in range(60)}
+check(_ups == {1500} and _au5.rival_turn(_l5, _bid, 1600) is None and _au5.rival_turn(_l5, _bid, None) == 1000,
+      f"a bidder raises within their budget and drops out past it ({_ups})")
+_l5x = {"start": 100000, "expensive": True}
+check(_au5.rival_turn(_l5x, {"budget": 400000, "keen": True, "low": 1500, "high": 2000}, 100000, _r5.Random(1)) in (115000, 120000),
+      "expensive lots: raises ten times as much")
+_m5 = story.story_flags.get(_bp5.BP_FLAG, 0)
+story.story_flags[_bp5.BP_FLAG] = 120
+_money5 = story.money
+_ok5 = _ml5.eat(story, _ml5.menu("bb cafeteria")[2], True)
+check(_ok5 and _bp5.bp(story) == 70 and story.money == _money5 and story.meal["dish"] == "Academy Fries"
+      and not _ml5.eat(story, _ml5.menu("bb cafeteria")[3], True),
+      "the Blueberry Cafeteria: Academy Fries for 50 BP (Exp. Point Power), the 150 BP Special too dear with 70")
+_cafe = [c for k, c in _ev4 if k == "TERARIUM_CENTRAL_PLAZA" and (c.get("event") or {}).get("meal") == "bb cafeteria"]
+_auc = sorted((c.get("event") or {}).get("venue") for k, c in _ev4 if k == "PALDEA_PORTO_MARINADA"
+              and (c.get("event") or {}).get("world") == "paldea_auction")
+check(len(_cafe) == 1 and _auc == [1, 2, 3], f"the Cafeteria's cook serves it; Porto Marinada's three auctioneers {_auc}")
+_q5 = story.story_flags.pop("pd_bbq", None)
+story.story_flags["pd_bbq"] = {"active": [], "done": 0}
+_d5 = _bb5.quests(story)
+check(all(_bb5.TIER_OF[(q["kind"], q["goal"])] == 0 for q in _d5["active"]) and _bb5.tier(story) == 0, "beginner quests to start")
+_d5["done"] = 9
+_d5["active"][0]["from"] = -1000
+_said5 = _bb5.claim(story)
+_d5 = _bb5.quests(story)
+check(_d5["done"] == 10 and _d5.get("bonus") and len(_bb5.board_quests(_d5)) == 4 and _d5["bonus"]["bp"] >= 1300,
+      f"ten done: a bonus quest joins the board ({(_d5.get('bonus') or {}).get('text')})")
+_d5["done"] = 14
+_d5["active"][0]["from"] = -1000
+_said5 = _bb5.claim(story)
+check(_bb5.tier(story) == 1 and any("Cyrano" in x for x in _said5), "fifteen done: Cyrano calls with the intermediate quests")
+story.story_flags[_bp5.BP_FLAG] = 99
+check(not _bb5.swap(story, 0), "a swap costs 100 BP: not with 99")
+story.story_flags[_bp5.BP_FLAG] = 600
+check(_bb5.swap(story, 0) and _bp5.bp(story) == 500 and _bb5.swap(story, 3) and _bp5.bp(story) == 0,
+      "100 BP for a quest, 500 for the bonus one")
+story.story_flags[_bp5.BP_FLAG] = _m5
+if _q5 is not None:
+    story.story_flags["pd_bbq"] = _q5
+else:
+    story.story_flags.pop("pd_bbq", None)
+
 print(f"\n##### {len(fails)} failures")

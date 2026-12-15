@@ -133,10 +133,16 @@ SHOPS["xy_tms"] = ("Battle Maison: TMs", [
 # attendant's held items. Left out as above: the Mints, Ability Capsule and Bottle Cap (no Nature / Ability swaps or Hyper
 # Training here) and the items whose battle effect isn't built (Assault Vest, Eject Pack, Blunder Policy, Weakness Policy,
 # Room Service, Terrain Extender, Throat Spray, Absorb Bulb, Luminous Moss, Snowball).
-SHOPS["swsh_tower"] = ("Battle Tower: items", [
-    ("CHOICE_BAND", 25), ("CHOICE_SPECS", 25), ("CHOICE_SCARF", 25), ("LIFE_ORB", 25), ("RED_CARD", 20), ("EJECT_BUTTON", 20),
-    ("FOCUS_SASH", 15), ("AIR_BALLOON", 15), ("WHITE_HERB", 15), ("MENTAL_HERB", 15), ("POWER_HERB", 15), ("LIGHT_CLAY", 15),
-    ("ADRENALINE_ORB", 10), ("CELL_BATTERY", 10)])
+SHOPS["swsh_tower"] = ("Battle Tower: items", [   # (the right-hand attendant, Bulbapedia's whole list: Galar G4 12-14)
+    ("ABILITY_CAPSULE", 50), ("BOTTLE_CAP", 25), ("CHOICE_BAND", 25), ("CHOICE_SPECS", 25), ("CHOICE_SCARF", 25),
+    ("ASSAULT_VEST", 25), ("LIFE_ORB", 25), ("RED_CARD", 20), ("EJECT_BUTTON", 20), ("EJECT_PACK", 20), ("BLUNDER_POLICY", 20),
+    ("WEAKNESS_POLICY", 20), ("FOCUS_SASH", 15), ("AIR_BALLOON", 15), ("WHITE_HERB", 15), ("MENTAL_HERB", 15),
+    ("POWER_HERB", 15), ("ROOM_SERVICE", 15), ("LIGHT_CLAY", 15), ("TERRAIN_EXTENDER", 15), ("THROAT_SPRAY", 10),
+    ("ADRENALINE_ORB", 10), ("ABSORB_BULB", 10), ("CELL_BATTERY", 10), ("LUMINOUS_MOSS", 10), ("SNOWBALL", 10)])
+SHOPS["swsh_tower_mints"] = ("Battle Tower: Mints", [   # (the left-hand attendant: every Mint, 50 BP; Galar G4 12-14)
+    (k + "_MINT", 50) for k in ("LONELY", "ADAMANT", "NAUGHTY", "BRAVE", "BOLD", "IMPISH", "LAX", "RELAXED", "MODEST", "MILD",
+                                "RASH", "QUIET", "CALM", "GENTLE", "CAREFUL", "SASSY", "TIMID", "HASTY", "JOLLY", "NAIVE",
+                                "SERIOUS")])
 SHOPS["swsh_hammerlocke"] = ("Hammerlocke: BP exchange", [   # (Shield's, in Hammerlocke's middle Pokemon Center, 12-07)
     ("RARE_CANDY", 20), ("PP_UP", 10), ("POWER_BRACER", 10), ("POWER_BELT", 10), ("POWER_LENS", 10), ("POWER_BAND", 10),
     ("POWER_ANKLET", 10), ("POWER_WEIGHT", 10), ("MACHO_BRACE", 10), ("DESTINY_KNOT", 10), ("RAZOR_CLAW", 10),

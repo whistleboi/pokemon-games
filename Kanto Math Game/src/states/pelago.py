@@ -1,11 +1,14 @@
-"""Poke Pelago's screen (src/world/pelago.py): the island view of Sun / Moon's bottom screen (Bulbapedia's Isle Abeens,
-Isle Aplenny and Isle Avue pictures as the look), drawn in code - a round island in a blue sea, a sand rim, your PC
-Pokemon wandering about (their walking sprites), the bean counts top right, the arrows at the sides to change island,
-BACK bottom left and Mohn's Raft Hut bottom right.
+"""Poke Pelago's screen (src/world/pelago.py): the island view of Ultra Moon's bottom screen, from the game's own art -
+each island at each phase drawn from Ultra Moon's models from above and in front (assets/graphics/pelago/<isle><phase>.png,
+baked by kanto_handoff/alola_rom_tools/smpelago.py), with 2D sprites on it as the game has: your PC Pokemon wandering
+(their walking sprites), fallen beans, planted plots, bathers. The buttons, bean icons, crates, the pools' drinks and the
+bubbles are the island view's own pictures (pelago/ui/). Where each sprite stands comes from the models too
+(pelago/pelago.json: the plots, pools, the bean tree and the lawns, projected with the pictures' camera).
 
-Tap: the beanstalk (beans fall), a bean (picked up), a plot (plant / pick / how long), a bath's sign (put in, take out,
+Tap: the bean tree (beans fall), a bean (picked up), a plot (plant / pick / how long), a pool's drink (put in, take out,
 cool down), a bathing Pokemon (Mohn's word; a ready Egg hatches), the crate (beans in). Keys: left / right change island,
 H the hut, Esc back."""
+import json
 import math
 import os
 
@@ -14,17 +17,7 @@ import pygame
 from src.states.base import GameState
 from src.world import pelago as pl
 
-SEA = (40, 120, 210)
-SEA2 = (70, 160, 235)
-SAND = (232, 205, 140)
-SAND2 = (205, 170, 105)
-GRASS = (110, 190, 95)
-GRASS2 = (90, 165, 80)
-SOIL = (150, 100, 60)
-SOIL2 = (120, 78, 45)
-WATER = (175, 225, 240)
-ROCK = (150, 140, 130)
-BEAN_COL = {"plain": (220, 70, 70), "patterned": (90, 160, 235), "rainbow": (250, 200, 60)}
+DIR = ("graphics", "pelago")
 
 
 class PelagoState(GameState):
@@ -36,64 +29,85 @@ class PelagoState(GameState):
         self.t = 0
         self.msg = []
         self.sprites = {}
+        self.pics = {}
+        try:
+            with open(os.path.join(game.assets.assets_dir, *DIR, "pelago.json"), encoding="utf-8") as fh:
+                self.J = json.load(fh)
+        except (OSError, ValueError):
+            self.J = {}
         w, h = game.width, game.height
-        self.cx, self.cy = w // 2, h // 2 + 30
-        self.rx, self.ry = int(min(w * 0.36, 470)), int(min(h * 0.40, 290))
+        sw, sh = self.J.get("size", [w, h])
+        self.kx, self.ky = w / max(1, sw), h / max(1, sh)
         pl.state(self.story)
         if pl.phase(self.story, "abeens") >= 1:
             pl.shake(self.story, 3)   # (beans dropped while you were away)
         pl.settle(self.story)
 
     # ------------------------------------------------------------ layout
+    def at(self, p):
+        return int(p[0] * self.kx), int(p[1] * self.ky)
+
+    def pic(self, name, size=None):
+        """One of the island view's pictures (pelago/<name>.png), scaled to size (w, h) or to a height (int)."""
+        key = (name, size)
+        if key not in self.pics:
+            try:
+                img = pygame.image.load(os.path.join(self.game.assets.assets_dir, *DIR, name + ".png")).convert_alpha()
+            except (pygame.error, FileNotFoundError):
+                img = pygame.Surface((8, 8), pygame.SRCALPHA)
+            if isinstance(size, int):
+                size = (max(1, int(img.get_width() * size / max(1, img.get_height()))), size)
+            if size:
+                img = pygame.transform.smoothscale(img, size)
+            self.pics[key] = img
+        return self.pics[key]
+
     def rects(self):
         w, h = self.game.width, self.game.height
-        return {"back": pygame.Rect(18, h - 92, 74, 74), "hut": pygame.Rect(w - 92, h - 92, 74, 74),
-                "left": pygame.Rect(14, h // 2 - 40, 56, 80), "right": pygame.Rect(w - 70, h // 2 - 40, 56, 80),
-                "crate": (pygame.Rect(self.cx - 130, self.cy + int(self.ry * 0.66), 54, 46) if self.isle_key() == "avue"
-                          else pygame.Rect(self.cx + int(self.rx * 0.55), self.cy + int(self.ry * 0.38), 54, 46))}
+        return {"back": pygame.Rect(18, h - 84, 104, 72), "hut": pygame.Rect(w - 122, h - 84, 104, 72),
+                "left": pygame.Rect(14, h // 2 - 50, 50, 100), "right": pygame.Rect(w - 64, h // 2 - 50, 50, 100),
+                "crate": pygame.Rect(w - 130, h - 214, 112, 112)}
 
     def isle_key(self):
         return pl.ISLES[self.isle]
 
     def stalk_rect(self):
-        return pygame.Rect(self.cx - 50, self.cy - 190, 100, 210)
+        x, y, ww, hh = self.J.get("tree", {}).get(str(max(1, pl.phase(self.story, "abeens"))), [590, 200, 100, 200])
+        return pygame.Rect(int(x * self.kx), int(y * self.ky), int(ww * self.kx), int(hh * self.ky))
 
     def bean_spots(self):
         """Where each bean on the ground lies (fixed by its place in the list)."""
-        out = []
-        for i, _k in enumerate(pl.state(self.story)["ground"]):
-            a = (i * 2.399) % (2 * math.pi)
-            d = 0.45 + 0.35 * ((i * 0.618) % 1.0)
-            out.append((self.cx + int(math.cos(a) * self.rx * 0.75 * d), self.cy + 40 + int(math.sin(a) * self.ry * 0.6 * d)))
-        return out
+        spots = self.J.get("beans") or [(640, 400)]
+        return [self.at(spots[i % len(spots)]) for i in range(len(pl.state(self.story)["ground"]))]
 
     def plot_spots(self):
-        """Aplenny's 18 plots: three wedges of six round the well."""
-        out = []
-        for wedge in range(3):
-            base = -math.pi / 2 + wedge * 2 * math.pi / 3 + math.pi / 3
-            for k in range(6):
-                ring, step = divmod(k, 3)
-                a = base + (step - 1) * 0.42
-                d = 0.48 + ring * 0.28
-                out.append((self.cx + int(math.cos(a) * self.rx * d), self.cy + int(math.sin(a) * self.ry * d)))
-        return out
+        """Aplenny's 18 plots: three wedges of six round the well (the first six the front wedge, built first)."""
+        return [self.at(p) for p in self.J.get("plots", [])]
+
+    def bath(self, b):
+        return (self.J.get("baths") or [{"spots": [], "sign": (640, 360)}] * 3)[b]
 
     def bath_rects(self):
         out = []
         for b in range(3):
-            x = self.cx + (b - 1) * int(self.rx * 0.62)
-            out.append(pygame.Rect(0, 0, int(self.rx * 0.56), int(self.ry * 0.62)))
-            out[-1].center = (x, self.cy + 20)
+            pts = [self.at(p) for p in self.bath(b)["spots"]] or [(640, 360)]
+            xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+            out.append(pygame.Rect(min(xs) - 30, min(ys) - 50, max(xs) - min(xs) + 60, max(ys) - min(ys) + 70))
         return out
 
     def sign_rect(self, b):
-        r = self.bath_rects()[b]
-        return pygame.Rect(r.centerx - 26, r.bottom + 6, 52, 34)
+        x, y = self.at(self.bath(b)["sign"])
+        return pygame.Rect(x - 40, y - 46, 80, 48)
 
     def bath_spots(self, b, n):
-        r = self.bath_rects()[b]
-        return [(r.x + r.w * (0.22 + 0.28 * (i % 3)), r.y + r.h * (0.35 + 0.35 * (i // 3))) for i in range(n)]
+        return [self.at(p) for p in self.bath(b)["spots"][:n]]
+
+    def lawn(self, isle):
+        e = self.J.get("lawn", {}).get(isle)
+        if not e:
+            return None
+        (cx, cy), (xx, _), (_, zy) = self.at(e["c"]), self.at(e["x"]), self.at(e["z"])
+        return cx, cy, abs(xx - cx), abs(zy - cy)
 
     # ------------------------------------------------------------ pictures
     def walker(self, pid, size=56):
@@ -340,28 +354,21 @@ class PelagoState(GameState):
     def draw(self):
         s = self.game.screen
         w, h = s.get_size()
-        s.fill(SEA)
-        for i in range(0, h, 26):   # (the sea's ripples)
-            off = int(math.sin(self.t / 30 + i / 40) * 20)
-            pygame.draw.line(s, SEA2, (off - 20 + (i * 37) % 120, i), (off + 60 + (i * 37) % 120, i), 2)
-            pygame.draw.line(s, SEA2, (w // 2 + off + (i * 53) % 300, i + 12), (w // 2 + off + 70 + (i * 53) % 300, i + 12), 2)
         isle = self.isle_key()
-        isl = pygame.Rect(0, 0, self.rx * 2, self.ry * 2)
-        isl.center = (self.cx, self.cy)
-        pygame.draw.ellipse(s, SAND2, isl.inflate(16, 16))
-        pygame.draw.ellipse(s, SAND, isl)
-        inner = isl.inflate(-int(self.rx * 0.14), -int(self.ry * 0.16))
-        built = pl.phase(self.story, isle) >= 1
-        if not built:
-            pygame.draw.ellipse(s, (180, 175, 140), inner)
-            self.text("Not built yet - ask Mohn at the Raft Hut", self.cx, self.cy, (60, 50, 40))
+        ph = pl.phase(self.story, isle)
+        s.blit(self.pic("%s%d" % (isle, max(1, ph)), (w, h)), (0, 0))
+        if ph < 1:   # (not built: the island as it will be, in shadow)
+            dark = pygame.Surface((w, h), pygame.SRCALPHA)
+            dark.fill((10, 20, 40, 150))
+            s.blit(dark, (0, 0))
+            self.text("Not built yet - ask Mohn at the Raft Hut", w // 2, h // 2, (255, 255, 255))
         elif isle == "abeens":
-            self.draw_abeens(s, inner)
+            self.draw_abeens(s)
         elif isle == "aplenny":
-            self.draw_aplenny(s, inner)
+            self.draw_aplenny(s)
         else:
-            self.draw_avue(s, inner)
-        if built:
+            self.draw_avue(s)
+        if ph >= 1:
             self.draw_crate(s)
         self.draw_hud(s)
 
@@ -374,139 +381,95 @@ class PelagoState(GameState):
             img = f.render(t, True, col)
             self.game.screen.blit(img, (x, y))
 
-    def draw_fence(self, s, inner):
-        for k in range(26):
-            a = math.pi + k * math.pi / 25
-            x, y = self.cx + int(math.cos(a) * inner.w * 0.49), self.cy + int(math.sin(a) * inner.h * 0.49)
-            pygame.draw.line(s, (240, 235, 220), (x, y), (x, y - 14), 3)
-        pygame.draw.arc(s, (240, 235, 220), inner.inflate(-6, -6).move(0, -10), 0, math.pi, 2)
-
-    def draw_wanderers(self, s, mons, area, size=56):
+    def draw_wanderers(self, s, mons, isle, size=52):
+        e = self.lawn(isle)
+        if not e:
+            return
+        cx, cy, rx, ry = e
         for k, (_idx, p) in enumerate(mons):
             a = self.t / 240 + k * 2.1
-            x = area.centerx + int(math.cos(a + k) * area.w * 0.32)
-            y = area.centery + int(math.sin(a * 1.3 + k) * area.h * 0.28)
+            x = cx + int(math.cos(a + k) * rx * 0.8)
+            y = cy + int(math.sin(a * 1.3 + k) * ry * 0.8)
             img = self.walker(int(p.id), size)
             s.blit(img, img.get_rect(midbottom=(x, y)))
 
-    def draw_abeens(self, s, inner):
-        pygame.draw.ellipse(s, GRASS, inner)
-        pygame.draw.ellipse(s, GRASS2, inner.inflate(-int(inner.w * 0.3), -int(inner.h * 0.3)), 3)
-        self.draw_fence(s, inner)
-        st = self.stalk_rect()
-        ph = pl.phase(self.story, "abeens")
-        top = st.bottom - int(st.h * (0.55 + 0.15 * ph))
-        pygame.draw.line(s, (70, 140, 60), (st.centerx, st.bottom), (st.centerx, top), 14)
-        for k in range(3 + ph * 2):   # (leaves up the stalk)
-            y = st.bottom - 30 - k * (st.bottom - top - 30) // max(1, 2 + ph * 2)
-            side = -1 if k % 2 else 1
-            leaf = pygame.Rect(0, 0, 70, 26)
-            leaf.midleft = (st.centerx, y) if side > 0 else (st.centerx - 70, y)
-            pygame.draw.ellipse(s, (95, 185, 70), leaf)
-            pygame.draw.ellipse(s, (60, 130, 50), leaf, 2)
-        pygame.draw.circle(s, (120, 200, 90), (st.centerx, top), 34)
-        for (x, y), kind in zip(self.bean_spots(), pl.state(self.story)["ground"]):
-            pygame.draw.ellipse(s, BEAN_COL[kind], (x - 11, y - 7, 22, 14))
-            pygame.draw.ellipse(s, (255, 255, 255), (x - 6, y - 5, 6, 4))
-        n = (6, 12, 18)[ph - 1]
-        self.draw_wanderers(s, pl.visitors(self.story, "abeens", min(n, 8)), inner)
+    def bubble(self, s, x, y, kind):
+        img = self.pic("ui/" + kind, 34)
+        s.blit(img, img.get_rect(midbottom=(x, y)))
 
-    def draw_aplenny(self, s, inner):
-        pygame.draw.ellipse(s, GRASS, inner)
+    def draw_abeens(self, s):
+        for (x, y), kind in zip(self.bean_spots(), pl.state(self.story)["ground"]):
+            img = self.pic("ui/bean_" + kind, 26)
+            s.blit(img, img.get_rect(center=(x, y)))
+        n = (6, 12, 18)[pl.phase(self.story, "abeens") - 1]
+        self.draw_wanderers(s, pl.visitors(self.story, "abeens", min(n, 8)), "abeens")
+
+    def draw_aplenny(self, s):
         n = pl.PLOTS.get(pl.phase(self.story, "aplenny"), 0)
-        for wedge in range(3):   # (three wedges of soil round the middle, as the island's own picture)
-            a0 = -math.pi / 2 + wedge * 2 * math.pi / 3 + 0.12
-            a1 = a0 + 2 * math.pi / 3 - 0.24
-            pts = [(self.cx + math.cos(a0) * inner.w * 0.14, self.cy + math.sin(a0) * inner.h * 0.14)]
-            for k in range(13):
-                a = a0 + (a1 - a0) * k / 12
-                pts.append((self.cx + math.cos(a) * inner.w * 0.48, self.cy + math.sin(a) * inner.h * 0.48))
-            pts.append((self.cx + math.cos(a1) * inner.w * 0.14, self.cy + math.sin(a1) * inner.h * 0.14))
-            pygame.draw.polygon(s, SOIL if wedge * 6 < n else (165, 150, 120), pts)
-        well = pygame.Rect(0, 0, 90, 64)
-        well.center = (self.cx, self.cy)
-        pygame.draw.ellipse(s, ROCK, well)
-        pygame.draw.ellipse(s, (60, 70, 90), well.inflate(-28, -22))
+        mound = self.pic("ui/mound", 26)
         for i, (x, y) in enumerate(self.plot_spots()[:n]):
-            pygame.draw.ellipse(s, SOIL2, (x - 24, y - 12, 48, 24))
             p = pl.plots(self.story)[i]
             if not p:
                 continue
+            s.blit(mound, mound.get_rect(center=(x, y)))
             g = pl.growth(self.story, i)
-            if g < 1.0:
-                hgt = 8 + int(28 * g)
-                pygame.draw.line(s, (60, 150, 60), (x, y), (x, y - hgt), 4)
-                pygame.draw.ellipse(s, (90, 190, 70), (x - 12, y - hgt - 6, 24, 12))
-            else:
-                pygame.draw.line(s, (60, 150, 60), (x, y), (x, y - 30), 4)
-                img = self.berry(p["berry"], 30)
-                s.blit(img, img.get_rect(center=(x, y - 34)))
-        self.draw_wanderers(s, pl.visitors(self.story, "aplenny", (3, 6, 9)[pl.phase(self.story, "aplenny") - 1]),
-                            inner.inflate(-60, -40), 48)
+            size = 30 if g >= 1.0 else 12 + int(12 * g)   # (the Berry swells as it grows; ripe, full size)
+            img = self.berry(p["berry"], size)
+            s.blit(img, img.get_rect(midbottom=(x, y - 4)))
+        spots = self.plot_spots()[:n]   # (the visitors tend the plots: each works its way along the built ones)
+        for k, (_idx, p) in enumerate(pl.visitors(self.story, "aplenny", (3, 6, 9)[pl.phase(self.story, "aplenny") - 1])):
+            step = (self.t // 180 + k * 5) % max(1, len(spots))
+            (x0, y0), (x1, y1) = spots[step], spots[(step + 1) % len(spots)]
+            f = min(1.0, (self.t % 180) / 90.0)
+            img = self.walker(int(p.id), 44)
+            s.blit(img, img.get_rect(midbottom=(int(x0 + (x1 - x0) * f) + 18, int(y0 + (y1 - y0) * f) + 6)))
 
-    def draw_avue(self, s, inner):
-        pygame.draw.ellipse(s, (150, 110, 90), inner)
-        pygame.draw.ellipse(s, (120, 90, 75), inner, 6)
-        pier = pygame.Rect(0, 0, 120, int(self.ry * 0.5))
-        pier.midtop = (self.cx, inner.bottom - 30)
-        pygame.draw.rect(s, (160, 110, 70), pier)
-        for k in range(1, 5):
-            pygame.draw.line(s, (120, 80, 50), (pier.x + k * pier.w // 5, pier.y), (pier.x + k * pier.w // 5, pier.bottom), 2)
+    def draw_avue(self, s):
         n = pl.BATHS.get(pl.phase(self.story, "avue"), 0)
-        for b, r in enumerate(self.bath_rects()):
-            pygame.draw.ellipse(s, ROCK, r.inflate(14, 14))
-            pygame.draw.ellipse(s, WATER if b < n else (130, 125, 115), r)
-            if b >= n:
-                continue
-            for k in range(3):   # (steam)
-                yy = r.y - 6 - ((self.t + k * 25) % 70) * 0.6
-                pygame.draw.circle(s, (240, 245, 250), (r.x + r.w * (0.3 + 0.2 * k), int(yy)), 6)
+        for b in range(n):
             hot = pl.overheated(self.story, b)
             mons = pl.bath_mons(self.story, b)
             for (x, y), (_idx, p) in zip(self.bath_spots(b, len(mons)), mons):
-                img = self.egg(40) if getattr(p, "is_egg", False) else self.walker(int(p.id), 52)
-                s.blit(img, img.get_rect(midbottom=(int(x), int(y) + 12)))
+                bob = int(math.sin(self.t / 25 + x) * 2)
+                img = self.egg(34) if getattr(p, "is_egg", False) else self.walker(int(p.id), 46)
+                s.blit(img, img.get_rect(midbottom=(x, y + 10 + bob)))
                 if pl.egg_ready(p) or hot:
-                    pygame.draw.circle(s, (255, 255, 255), (int(x) + 16, int(y) - 40), 12)
-                    self.text("!" if pl.egg_ready(p) else "@", int(x) + 16, int(y) - 40, (200, 60, 160) if hot else (230, 80, 60))
+                    self.bubble(s, x + 14, y - 34, "alert" if pl.egg_ready(p) else "ask")
             sg = self.sign_rect(b)
-            pygame.draw.rect(s, (200, 160, 100), sg, border_radius=4)
-            pygame.draw.rect(s, (120, 80, 50), sg, 2, border_radius=4)
-            self.text(str(b + 1), sg.centerx, sg.centery, (80, 50, 30))
+            img = self.pic("ui/bath%d" % (b + 1), 48)
+            s.blit(img, img.get_rect(center=sg.center))
+            self.text(str(b + 1), sg.right - 6, sg.top + 6, (255, 255, 255))
 
     def draw_crate(self, s):
         r = self.rects()["crate"]
-        pygame.draw.rect(s, (150, 100, 55), r, border_radius=4)
-        pygame.draw.rect(s, (90, 60, 30), r, 3, border_radius=4)
-        pygame.draw.line(s, (90, 60, 30), (r.x, r.centery), (r.right, r.centery), 2)
-        if pl.crate_until(self.story, self.isle_key()) > pl.NOW():
-            for k in range(3):
-                pygame.draw.ellipse(s, BEAN_COL[pl.KINDS[k]], (r.x + 6 + k * 15, r.y - 6, 14, 10))
+        img = self.pic("ui/crate%d" % max(1, pl.phase(self.story, self.isle_key())), (r.w, r.h))
+        if pl.crate_until(self.story, self.isle_key()) <= pl.NOW():   # (empty: the crate faded, as unfilled)
+            img = img.copy()
+            img.set_alpha(140)
+        s.blit(img, r)
 
     def draw_hud(self, s):
         w, h = s.get_size()
         r = self.rects()
         isle = self.isle_key()
         ph = pl.phase(self.story, isle)
-        self.text("%s%s" % (pl.NAMES[isle], ("  -  phase %d" % ph) if ph else ""), 24, 18, (255, 255, 255), "button", False)
-        x = w - 380
+        thumb = self.pic("ui/thumb_" + isle, 48)
+        s.blit(thumb, (18, 12))
+        self.text("%s%s" % (pl.NAMES[isle], ("  -  phase %d" % ph) if ph else ""), 18 + thumb.get_width() + 12, 18,
+                  (255, 255, 255), "button", False)
+        x = w - 400
         for k in pl.KINDS:   # (the bean counts, as the island view's corner)
-            pygame.draw.ellipse(s, BEAN_COL[k], (x, 26, 30, 20))
-            pygame.draw.ellipse(s, (255, 255, 255), (x + 6, 29, 8, 5))
-            self.text(str(pl.beans(self.story, k)), x + 40, 18, (255, 255, 255), "label", False)
-            x += 120
-        for key, label in (("back", "BACK"), ("hut", "HUT")):
-            c = r[key].center
-            pygame.draw.circle(s, (60, 150, 230), c, 37)
-            pygame.draw.circle(s, (255, 255, 255), c, 37, 3)
-            self.text(label, c[0], c[1], (255, 255, 255))
-        for key, sign in (("left", -1), ("right", 1)):
-            rr = r[key]
-            pts = [(rr.centerx - 14 * sign, rr.top), (rr.centerx + 14 * sign, rr.centery), (rr.centerx - 14 * sign, rr.bottom)]
-            pygame.draw.polygon(s, (90, 170, 240), pts)
-            pygame.draw.polygon(s, (255, 255, 255), pts, 3)
+            img = self.pic("ui/pile_" + k, 40)
+            s.blit(img, (x, 12))
+            self.text(str(pl.beans(self.story, k)), x + 48, 18, (255, 255, 255), "label", False)
+            x += 130
+        s.blit(self.pic("ui/back", (r["back"].w, r["back"].h)), r["back"])
+        s.blit(self.pic("ui/hut", (r["hut"].w, r["hut"].h)), r["hut"])
+        arrow = self.pic("ui/arrow", (r["right"].w, r["right"].h))
+        s.blit(arrow, r["right"])
+        s.blit(pygame.transform.flip(arrow, True, False), r["left"])
         if self.msg:
-            box = pygame.Rect(120, h - 96, w - 240, 70)
+            box = pygame.Rect(140, h - 96, w - 290, 70)
             pygame.draw.rect(s, (25, 35, 60), box, border_radius=12)
             pygame.draw.rect(s, (255, 255, 255), box, 2, border_radius=12)
             self.text(self.msg[0], box.centerx, box.centery)

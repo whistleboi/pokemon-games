@@ -91,9 +91,10 @@ def dress(pokemon, star, area, rng=random, game=None):
 
 
 def visit(story, item):
-    """Touching a crystal for the first time today: its League Points (0 after)."""
+    """Touching a crystal for the first time today: its League Points (0 after). Any crystal charges the Tera Orb (G3 12-14)."""
     if not item or not item.get("crystal"):
         return 0
+    story.story_flags.pop("pd_tera_orb_empty", None)
     kept = _kept(story)
     if item["crystal"] in kept["seen"]:
         return 0
@@ -316,6 +317,9 @@ def draw(battle, screen):
 
 
 # ------------------------------------------------------------------------------------------- after it
+GLIMMER = {3: 2, 4: 5, 5: 10, 6: 12}   # (the Glimmering Charm's extra Tera Shards by stars - Bulbapedia; G2 12-14)
+
+
 def rewards(game, boss, rng=random):
     """What a beaten boss leaves: [(kind, name, how many)] - "item", "material" or "lp"."""
     from src.world import paldea_lp
@@ -339,6 +343,9 @@ def rewards(game, boss, rng=random):
             if ("item", k) in out or k in tms.owned(game.story_manager):
                 continue
         out[("item", k)] = out.get(("item", k), 0) + n
+    if game.story_manager.inventory.get("GLIMMERING_CHARM", 0) > 0 and star in GLIMMER:
+        k = f"{kind_of}_TERA_SHARD"
+        out[("item", k)] = out.get(("item", k), 0) + GLIMMER[star]
     return [(a, b, n) for (a, b), n in out.items()]
 
 
@@ -348,6 +355,8 @@ def pay(battle, then):
     if not st or st.get("paid") or st["over"] or not (battle.opponent_hp <= 0 or getattr(battle, "catch_phase", None) == "CAUGHT"):
         return False
     st["paid"] = True
+    from src.world import feats as _feats
+    _feats.note(battle.game.story_manager, "tera_raids")   # (Tera Raids won: the bonus Blueberry Quest's count, G5 12-14)
     from src.pokemon import forms
     from src.world import paldea_lp
     game, story = battle.game, battle.game.story_manager

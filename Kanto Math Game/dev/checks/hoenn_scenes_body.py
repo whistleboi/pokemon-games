@@ -883,4 +883,84 @@ story.player_team = _team
 story.story_flags.clear(); story.story_flags.update(_keep); story.inventory.clear(); story.inventory.update(_inv)
 story.repel_routes = _rep_sp
 
+print("r) the 3D pass (Jordan 12-14: every scene 3D with 2D sprites): G11's walked scenes on Omega Ruby's own places")
+_staged = {}
+for _k, _m in MAPS.items():
+    if not _k.startswith(("HOENN_", "LITTLEROOT", "PETALBURG")):
+        continue
+    for _part in [_m] + list((_m.get("rooms") or {}).values()) + list(_m.get("floors") or []):
+        for _sc in _part.get("scenes") or []:
+            if isinstance(_sc, dict) and _sc.get("stage3d"):
+                _staged[_sc.get("flag")] = _sc["stage3d"]
+_want = ["hoenn_truck_intro", "hoenn_mom_sendoff", "hoenn_birch_chased", "hoenn_wally_caught", "rusturf_briney_thanks",
+         "seafloor_orb_raised", "seafloor_awakening_seen", "hoenn_eon_island_landed", "southern_island_grunt_met",
+         "hoenn_eon_met", "museum_leader_met", "space_center_leader_met"]
+_bad = [f for f in _want if f not in _staged or not os.path.exists("assets/3d/hoenn_scenes/%s.npz" % _staged[f]["stage"])
+        or len(_staged[f].get("fit") or []) != 4]
+check(not _bad, f"{len(_want)} scenes have a stage (assets/3d/hoenn_scenes, ORAS's own maps) and a fit onto it (missing: {_bad})")
+from src.world import oras_stage as _ost
+from src.dungeon import live3d as _l3
+g.live3d_headless = True
+if _l3.available(g):   # (a card that draws: the truck scene really drawn on its stage, you on Omega Ruby's ground there)
+    for _k in list(story.story_flags):
+        if "hoenn" in _k:
+            story.story_flags.pop(_k, None)
+    story.story_flags["hoenn_version"] = "OMEGA_RUBY"
+    _tm = list(story.player_team); story.player_team = []
+    g.walk_town_pos, g.walk_town_room, g.walk_town_exit = ("LITTLEROOT_TOWN", (3, 10), (1, 0)), None, None
+    story.current_area_key, story.last_area_key = "LITTLEROOT_TOWN", None
+    g.change_state(_CS(g))
+    _drawn, _sp = None, None
+    for _ in range(400):
+        _st = g.current_state
+        _st.update()
+        _sp = _ost.spec(_st)
+        if _sp:
+            _drawn = _ost.draw(_st, g.screen, _st._view(), g.assets.fonts)
+            break
+    _scn = _ost._SCENES.get("z6")
+    _fx = _sp["fit"] if _sp else [0, 0, 0, 0]
+    _g0 = _scn.ground_under(_fx[0] * 4.5 + _fx[1], _fx[2] * 10.5 + _fx[3]) if _scn is not None else None
+    check(_drawn is not None and _sp.get("hide") == ["ow:em:truck"] and _g0 is not None and abs(_g0) < 0.5,
+          f"the truck scene drawn on ORAS's Littleroot (its own truck there, ours left off); you on its ground ({_g0})")
+    if SHOTS:
+        _st.draw(); pygame.image.save(g.screen, os.path.join(SHOTS, "scene_3d_truck.png"))
+    story.player_team = _tm
+    story.story_flags.clear(); story.story_flags.update(_keep)
+from src.states.overworld.area_transition import AreaTransitionState as _ATS, ride_scene as _ride
+_rides = ("hoenn_briney_dewford", "hoenn_briney_104", "hoenn_briney_slateport", "hoenn_briney_slateport_back",
+          "hoenn_eon_flight", "hoenn_eon_flight_back")
+g.live3d_headless = True
+_bad = []
+if _l3.available(g):
+    for _r in _rides:
+        _st = _ATS(g, "DEWFORD_TOWN", initial_message=["..."], ride=_r)
+        _legs = _st.scene or []
+        if not _legs or not all(l.get("stage3d") for l in _legs):
+            _bad.append((_r, "flat"))
+            continue
+        _tot = sum(l["frames"] for l in _legs)
+        for _k in (0.1, 0.5, 0.9):
+            _st.ride_t = int(_tot * _k)
+            _st._draw_scene()
+        _l0 = _legs[0]["stage3d"]
+        if "briney" in _r and _l0.get("model") != "boat":
+            _bad.append((_r, "no boat"))
+    check(not _bad, f"Briney's boat and the Eon pair's flight ride in 3D on Omega Ruby's own seas (its own boat model, you and Briney on deck) - 6 rides drawn ({_bad})")
+_had = g.__dict__.get("live3d", "none")
+g.live3d = False
+check(all(not any(l.get("stage3d") for l in (_ride(g, _r) or [{"stage3d": 1}])) for _r in _rides),
+      "no live 3D (a phone): the rides play their flat Emerald legs as before")
+g.__dict__.pop("live3d") if _had == "none" else setattr(g, "live3d", _had)
+from src.states import delta_ending as _dend
+_lit = max(len(_dend.stars(t)) for t in (2.0, 4.0, 6.0, 8.0))
+check(_lit >= 8 and os.path.exists("assets/3d/hoenn_delta/star.npz") and os.path.exists("assets/graphics/delta_ending/star.png"),
+      f"the Litleonid shower: Omega Ruby's own meteoroid flame, small and many ({_lit} at once; star.npz + the phone's star.png)")
+_de = _dend.DeltaEnding(g)
+_card = _de.letter_card((960, 540))
+_px = _card.get_at((12, _card.get_height() // 2))[:3] if _card is not None else (0, 0, 0)
+check(_card is not None and _card.get_width() > 500 and abs(_px[0] - 243) < 40 and abs(_px[2] - 204) < 50,
+      f"Zinnia's letter: a sheet of the Journal's parchment, its vines, woodcut and hand ({_px})")
+g.live3d_headless = False
+
 print(f"\n##### {fails} failures")

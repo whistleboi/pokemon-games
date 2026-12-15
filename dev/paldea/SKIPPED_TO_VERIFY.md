@@ -974,3 +974,46 @@ Still to verify:
 
 ## Hyper Training (12-14, paldea-2; Jordan's rule via the hub: Bottle Caps only through a Hyper Training vendor)
 - Montenevera's Hyper Trainer: Bulbapedia's "next to the Pokemon Center, a man with an Abomasnow" (Exp. Candy M x2 on the snow heap near him). Placed on the file's own pair, tr0860_hunkm (39,23) and the Pokemon at his side (39,22), north-east of the Center's counters. {"world": "hyper_training", "region": "PALDEA"}, Lv. 50. Ours: the Hiker sheet for him and Abomasnow's line. Part 9 checks the Bag does nothing and a Lv. 50 trades a cap for a 31.
+
+## Gaps G1 (12-14, paldea-2): the mainland species with no wild source
+- Why they were missing: the pools took Scarlet's biome-wide rows only on the biome numbers we had named, inside a -2..+1 level band. Squawkabilly, Igglybuff, Klefki (biome 3), Drowzee, Tinkatink (21) and Cetitan (6) are on unnamed biomes; Rellor and Larvesta sat above the desert's band.
+- Fixed from Bulbapedia's saved area pages, at each page's weight (dev/builders/paldea_missing_wild.py): Igglybuff and Drowzee in South One/Two (Drowzee also Three); Tinkatink in South Two-Five, West One, East Two; Squawkabilly in South Three and East One-Three; Rellor and Larvesta in the desert; Klefki at Glaseado and South Six; Cetitan at Casseroya, North One and North Three.
+- Ours: Squawkabilly's four plumages are one species (no plumage forms in our game; their weights added, 50). Spiritomb has no wild row in Scarlet, only fixed Lv 49 spawns; here it's a weight-1 row in Glaseado, Casseroya, North One and Socarrat Trail. Igglybuff's Pokemon League rows aren't used (no wild pool there).
+
+## Gaps G2 (12-14, paldea-2): the dex rewards (Bulbapedia's Jacq, Diploma and Glimmering Charm pages)
+- Jacq in the Homeroom checks your Paldea Pokedex (its 400): 30 caught - TM057 (False Swipe), 100 - 20 Ultra Balls, 200 - 20 Quick Balls, 400 - the Shiny Charm and the Paldea diploma. src/world/paldea_dex.py.
+- Jacq on Reveler's Road, the whole Kitakami Pokedex (200): its diploma and the Glimmering Charm. Cyrano by Blueberry's front doors, the Blueberry Pokedex but Walking Wake, Iron Leaves and Pecharunt: its diploma. (The gap list had the Glimmering Charm with Blueberry; Bulbapedia gives it for Kitakami.)
+- The Glimmering Charm: a beaten raid's extra Tera Shards of its type, 3-6 stars: 2 / 5 / 10 / 12 (src/world/paldea_raids.py GLIMMER).
+- The Pokedex screen: Kitakami's and Blueberry's dexes are tabs of their own after Paldea's, once you've been (src/states/systems/pokedex.py SUB_DEXES, shared). The Paldea tab still lists all three in a row (Jordan's 8a, as Kalos).
+- Ours: Scarlet gives 3 TM057s; ours is one (TMs are reusable here). Scarlet's Clavell gives the Paldea diploma in the Biology Lab, which we don't have, so Jacq gives it for him. The diplomas are key items (Scarlet shows them in the Pokedex).
+
+## Gaps G3 (12-14, paldea-2): the quick fixes
+- Ruin stakes: each stake says how many of its colour are left (src/world/paldea_stakes.py); the last one's scene adds "Its seal is glowing now". Ours: a line, not Scarlet's glowing seal model.
+- Flight: Scarlet's Flying Taxi from your first day at the Academy (pd_homeroom, in Mesagoza), story.py sync_badges; the legend still learns to fly at the 4th badge. (Shared file: story.py.)
+- Roaming Gimmighoul: 1-3 coins each, once a day by the real clock, one by each mainland town's Center (12 towns; no Center machine in Cabo Poco / Los Platos / Mesagoza Plaza). Ours: Scarlet's wander every town and sight (the Ten Sights get two each); ours stand still and come back the next day. The chests still hold 65 (not Scarlet's 50), to keep the evolution in reach.
+- Tera Orb: empties when used, charged by any heal (a Center, a whiteout) or touching a Tera crystal. Terapagos's fight keeps its own charge. Tera Shards: 50 to change a Tera Type, only at the chef in Medali's Treasure Eatery (src/world/paldea_tera_chef.py); Marts no longer sell them, and the Bag just says where the chef is. Ours: the chef uses the clerk's sprite. (Shared files: zpower.py, battle_gimmicks.py, area_transition.py heal_team, bag.py.)
+- Wild Tera: 1 in 50 wild Pokemon in Paldea come out Terastallized, with any of the 18 types, kept if caught (zpower.wild_tera, called from variants.for_new). Ours: the rate; Scarlet's fixed Tera spawns are not placed. (Shared file: variants.py.)
+- Chic Kebab: the seven carts Scarlet's file places (objects_un_skewers_cart01): Mesagoza, two in Levincia, Zapapico, Montenevera, Cascarrafa and Medali. Bulbapedia's two dishes and prices (Pinchitos 1,200, Grilled Rice Balls 950), each with its first Meal Power in our simple system. Not placed: Artazon's (south-east of the pool) and Mesagoza's second, which the file read doesn't place.
+- Lighthouses: checked against the file. Porto Marinada's top holds a Moon Stone and TM163, Levincia's TM034, all already on our maps as item balls; the north coast's (by Glaseado) holds nothing. Poco Path's is the one with a door, and ours can be entered; Scarlet's other three are climbed outside.
+
+## Gaps G4 (12-14, paldea-2): Perrin's Terarium tip and the post-game rematches (Bulbapedia's character pages)
+- Perrin in the Terarium's Central Plaza after the Blueberry League. At 200 in the Blueberry Pokedex she shows photos of the version's two Indigo Disk Paradox Pokemon (Gouging Fire + Raging Bolt / Iron Boulder + Iron Crown); their spots by the Zero Lab (and the other version's Strange Tera Crystals) open on pd_bb_perrin, not the BB title as before. Show her both: a Sport Ball. Ours: Perrin's spot (Scarlet doesn't pin her to one), and her photos are lines, not pictures.
+- BB Elite Four (Lacey, Drayton, Crispin, Amarys): once a day in the League Club Room after Terapagos (pd_ud_done), their Elite Four teams, as Bulbapedia says. Carmine and Kieran there after Mochi Mayhem, once a day: Kieran's team is the Champion's at Lv 85-87; Carmine's six (Lv 82-83) are from Bulbapedia's page (not in the file's table we read). Scarlet has them drop in "sometimes"; ours are always there. Kieran at the front desk now steps away after Mochi Mayhem.
+- Team Star's bosses: once a day at their own bases after Penny, Bulbapedia's rematch teams (five at Lv 65, the ace at 66, no Starmobile or Tera).
+- Nemona, Arven and Penny: already once-a-day special coaches in the Club Room (their su2_bukatu teams), so nothing new.
+
+## Gaps G5 (12-14, paldea-2): Porto Marinada's auctions, the Blueberry Cafeteria, Blueberry Quest difficulties (Bulbapedia)
+- Auctions (src/world/paldea_auction.py): after Kofu's Gym Test, three auctioneers each sell one lot a day, as Bulbapedia's "Porto Marinada Market" describes: its tables, bundle discounts, opening bids, bidding, and the eight regulars' budgets. Ours, to verify:
+  - Left out of the lots: items we don't have yet (sandwich fillings; Cracked / Chipped Pot) and Bottle Caps (they come only from Hyper Training's vendors).
+  - Venue 4 (legend items) and Atticus's clothing emporium aren't built.
+  - The "expensive" line (base price $10,000 or more) is our own guess; Bulbapedia doesn't give it.
+  - The auctioneers' spots are ours: venue 1 where the story's stall was, venues 2 and 3 either side.
+  - You can only bid what you have (Scarlet's auctioneer holds the lot until you can pay).
+- Blueberry Cafeteria: Bulbapedia's four dishes at their BP prices. Each gives the first of its Meal Powers that we have; Pizza's and Shake's powers aren't ours, so Pizza gives Encounter Power: Normal and Shake gives Catching Power. Naranja's cafeteria still doesn't sell food, as in Scarlet.
+- Blueberry Quests:
+  - Three difficulties: Cyrano calls at 15 quests done (Scarlet's number) and at 40 (our number; Bulbapedia only says "later").
+  - A kind's bigger goals are its harder quests.
+  - Every 10 done queues a bonus quest (3 at most). Bonus quests are ours: hatch an Egg, win a Tera Raid, catch 15, beat 8 trainers, paying 1,300-1,500 BP.
+  - Swaps cost 100 BP, or 500 for the bonus quest: Scarlet's 10 and 50, times ten because our quests pay about ten times more.
+  - Team quests are co-op only (Union Circle) and aren't built.
+- The gap's "Bronze to Black ranks" aren't in Scarlet (Bulbapedia lists none), so we built Scarlet's difficulties instead.

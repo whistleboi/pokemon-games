@@ -526,6 +526,8 @@ class RouteActions:
         self.rounds_completed += 1
 
         pokemon = self._fish_bite()
+        if pokemon is not None:
+            pokemon._hooked = True   # (on a rod: Galar's Fishing Mark, src/world/galar_marks.py)
         if pokemon is None:
             self.show_dialogue(["Not even a nibble..."])
             self.show_progression_menu()

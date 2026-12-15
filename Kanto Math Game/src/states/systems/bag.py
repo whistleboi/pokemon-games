@@ -332,7 +332,7 @@ class BagState(GameState):
             self.game.change_state(PokemonPartyMenuState(
                 self.game, previous_state=self, context="use_item", on_select=self.on_pokemon_select_time_flute))
             return
-        if item_key in ("N_SOLARIZER", "N_LUNARIZER") and self.context != "battle":   # (USUM: Necrozma + Solgaleo / Lunala)
+        if item_key in ("N_SOLARIZER", "N_LUNARIZER", "REINS_OF_UNITY") and self.context != "battle":   # (USUM: Necrozma + Solgaleo / Lunala; SwSh: the Reins, Calyrex + its steed)
             self.game.change_state(PokemonPartyMenuState(
                 self.game, previous_state=self, context="use_item", on_select=self.on_pokemon_select_fusion))
             return
@@ -395,9 +395,9 @@ class BagState(GameState):
             self.game.change_state(PokemonPartyMenuState(
                 self.game, previous_state=self, context="use_item", on_select=self.on_pokemon_select_crystal))
             return
-        if zpower.shard_type(item_key):  # Tera Shards: 10 change a Pokemon's Tera Type
-            self.game.change_state(PokemonPartyMenuState(
-                self.game, previous_state=self, context="use_item", on_select=self.on_pokemon_select_shards))
+        if zpower.shard_type(item_key):  # Tera Shards: Medali's chef cooks 50 into a new Tera Type (G3 12-14, Scarlet's)
+            self._back_to_bag([f"The chef at Medali's Treasure Eatery can cook {zpower.SHARDS_TO_CHANGE} of these into a meal "
+                               "that changes a Pokemon's Tera Type."])
             return
         if tms.is_tm(item_key):  # teach its move (the TM is kept)
             self.game.change_state(PokemonPartyMenuState(
@@ -926,7 +926,7 @@ class BagState(GameState):
             return int(getattr(p, "id", 0) or 0) == 492
         if item == "REVEAL_GLASS":
             return int(getattr(p, "id", 0) or 0) in self.FORCES_OF_NATURE
-        if item in ("N_SOLARIZER", "N_LUNARIZER"):
+        if item in ("N_SOLARIZER", "N_LUNARIZER", "REINS_OF_UNITY"):
             from src.pokemon import fusion
             return fusion.works(item, p, self.game.story_manager.player_team)
         if item in self.NECTARS:

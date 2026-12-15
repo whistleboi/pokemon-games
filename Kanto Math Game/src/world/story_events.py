@@ -562,6 +562,10 @@ EVENTS = {
                                     "Leon: Galar - meet your new Champion!"],
                      "player_lost": ["Leon: Champion time - still mine! Come back when you're ready."]}}},
     # ---------------------------------------------------------------- Galar batch 9: the post-game (Bulbapedia parts 21-25)
+    # (G4 12-14: the end credits - the Maximizers play Hulbury's harbour, then you're home in Postwick, as Shield)
+    "galar_credits": {"lines": ["(The celebrations go on long into the night...)"], "travel": "HULBURY", "land": [None, 27, 46]},
+    "galar_credits_home": {"lines": ["(Some days later, at home in Postwick...)"], "travel": "POSTWICK", "land": [None, 4, 18],
+                           "flag": "gl_credits"},
     "galar_pg_master": {"lines": ["Professor Magnolia: Our new Champion! Galar owes you a great deal, dear.",
                                   "Professor Magnolia: Please - take this. A Master Ball. It catches any Pokemon at all.",
                                   "{player_name} received a Master Ball!",
