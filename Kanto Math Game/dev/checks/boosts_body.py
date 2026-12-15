@@ -79,4 +79,74 @@ for mod, kind in ((catching, '"capture"'), (breeding, '"hatching"'), (_it, '"bef
                   (_mt, '"bargain"'), (_wt, '"lucky"'), (_gr, '"grotto"'), (_ph, '"exploring"'), (_wtn, "encounter_mult"), (_dg, "encounter_mult")):
     src_ = inspect.getsource(mod)
     check("boosts" in src_ and kind in src_, f"{mod.__name__.split('.')[-1]}: {kind} from src/world/boosts.py")
+print("7) Stat boosts in waiting (Kalos's O-Powers): one at the battle's start, one at each turn's end, the rest lost")
+import pygame
+from src.states.battle import WildBattleState
+
+
+def _click(pos):
+    for t in (pygame.MOUSEBUTTONDOWN, pygame.MOUSEBUTTONUP):
+        ev = pygame.event.Event(t, button=1, pos=pos)
+        if not g.ui_manager.handle_events([ev]):
+            g.current_state.handle_events([ev])
+
+
+def _run(b, frames=900):
+    log = []
+    for _ in range(frames):
+        st = g.current_state
+        box = getattr(st, "dialogue_box", None)
+        if box is not None and box.visible:
+            shown = tuple(box.text_lines)
+            if getattr(_run, "_last", None) != (id(box), shown):
+                _run._last = (id(box), shown)
+                log.extend(shown)
+            _click(box.rect.center)
+        st.update()
+        if st is b and b.phase == "MENU" and not b.dialogue_box.visible and not b.turn_actions:
+            break
+    return log
+
+
+def _mon(pid, level):
+    p = mk(pid)
+    p.level, p.moves = level, ["GROWL"]
+    p.current_hp = p.get_max_hp()
+    return p
+
+
+story.level_cap_mode = "NONE"
+story.player_team = [_mon(6, 80)]
+F.pop(boosts.STAGE_KEY, None)
+b = WildBattleState(g, _mon(19, 5), story.current_area_key)
+g.change_state(b)
+_run(b)
+check(b.stages(b.player_pokemon)["ATTACK"] == 0 and not b.__dict__.get("_stage_q"), "an empty queue: nothing changes")
+b.exit_battle()
+
+boosts.queue_stage(story, "ATTACK", 2, "Attack Power Lv. 2")
+boosts.queue_stage(story, "crit", 1, "Critical Power Lv. 1")
+boosts.queue_stage(story, "ACCURACY", 1, "Accuracy Power Lv. 1")
+check(len(boosts.pending_stages(story)) == 3 and boosts.pending_stages(story)[1]["stat"] == "CRIT", "three filed before the battle")
+b = WildBattleState(g, _mon(19, 5), story.current_area_key)
+g.change_state(b)
+log = _run(b)
+me = b.player_pokemon
+check(b.stages(me)["ATTACK"] == 2 and any("Attack Power" in l for l in log), f"turn 1: Attack +2 on the lead, its line shown")
+check(not boosts.pending_stages(story) and len(b._stage_q) == 2, "  - the battle took the queue (the story's is empty)")
+check(b.vol(me).get("focus", 0) == 0, "  - one at a time: Critical Power waits")
+b._stage_q and None
+b._turn_end_done = False
+b.turn_actions = []
+b.feedback_timer = 0
+b.phase = "EXECUTING"
+lines = boosts.fire_stage(b)
+check(b.vol(me).get("focus") == 1 and any("pumped" in l for l in lines), "a turn's end: Critical Power, the crit ratio +1")
+check(b.stages(me)["ACCURACY"] == 0 and len(b._stage_q) == 1, "  - Accuracy still waiting")
+src_ = inspect.getsource(WildBattleState.__mro__[1])
+check("fire_stage(self)" in src_ and "_turn_end_done = True" in src_, "battle.py fires one at each turn's end")
+b.exit_battle()
+check(not boosts.pending_stages(story), "the battle over: the one not fired is lost")
+boosts.queue_stage(story, "SPEED", 1)
+check(boosts.take_stages(story)[0]["stat"] == "SPEED" and boosts.take_stages(story) == [], "take_stages empties the queue")
 print(f"##### {fails} failures")
