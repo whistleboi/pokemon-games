@@ -180,6 +180,8 @@ class MoveEffects:
         evasion = self.stages(defender)["EVASION"]
         if evasion > 0 and (self.vol(defender).get("identified") or self.vol(defender).get("miracle_eye")):
             evasion = 0  # (Foresight, Odor Sleuth, Miracle Eye)
+        if evasion > 0 and self.ab(attacker) == "MINDSEYE":
+            evasion = 0  # (Mind's Eye: Bloodmoon Ursaluna, Paldea's sign-off 12-15)
         s = max(-6, min(6, self.stages(attacker)["ACCURACY"] - evasion))
         return acc_stage_mult(s)
 

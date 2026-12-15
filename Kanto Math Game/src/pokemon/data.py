@@ -400,6 +400,15 @@ class Pokemon:
                 setattr(self, attr, pygame.transform.scale(img, (int(w * 1.25), int(h * 1.25))))
         return self
 
+    def wear_picture(self, img):
+        """Another front picture for this battle, at its own size (a Starmobile: Sprites 12-15). Not saved."""
+        if img is not None and getattr(self, "image", None) is not None:
+            k = max(1, round(self.image.get_width() * 1.4 / max(1, img.get_width())))   # (whole pixels: battle_sprite leaves it so)
+            self.image = pygame.transform.scale(img, (img.get_width() * k, img.get_height() * k))
+            if getattr(self, "sidebar_image", None) is not None:
+                self.sidebar_image = _fit_square(img, self.sidebar_image.get_width())
+        return self
+
     def set_volume(self, volume):
         if self.cry:
             self.cry.set_volume(volume)

@@ -5,7 +5,7 @@ alola_b11	46	2026-12-06
 alola_b12	19	2026-12-06
 alola_b13	18	2026-12-06
 alola_b14	64	2026-12-09
-alola_b15	40	2026-12-06
+alola_b15	41	2026-12-15
 alola_b16	54	2026-12-14
 alola_b17	21	2026-12-06
 alola_b18	66	2026-12-10
@@ -21,7 +21,7 @@ alola_b7	15	2026-12-06
 alola_b8	63	2026-12-06
 alola_b9	49	2026-12-09
 alola_canon	2	2026-12-06
-alola_pilot	54	2026-12-07
+alola_pilot	55	2026-12-15
 alola_played	18	2026-12-06
 alola_totem	10	2026-12-06
 ambush	26	2026-11-24
@@ -82,13 +82,13 @@ gym_tms	10	2026-11-24
 held_more	16	2026-12-02
 hisui_b9	95	2026-12-09
 hisui_engine	20	2026-12-01
-hisui_gaps	172	2026-12-14
+hisui_gaps	182	2026-12-14
 hisui_live3d	97	2026-12-07
 hisui_played	7	2026-12-07
 hisui_tools	13	2026-12-01
 hoenn_gates	244	2026-12-14
 hoenn_looks	12	2026-12-08
-hoenn_maps	772	2026-12-14
+hoenn_maps	775	2026-12-14
 hoenn_played	55	2026-12-14
 hoenn_rules	62	2026-12-14
 hoenn_soaring	107	2026-11-24
@@ -105,6 +105,7 @@ johto_live3d	139	2026-12-14
 johto_live3d_depth	7	2026-12-01
 johto_looks	5	2026-11-24
 johto_played	28	2026-11-24
+journal_lumiose	63	2026-12-15
 journal_parts	31	2026-11-29
 journal_regions	49	2026-11-24
 journal_rules	284	2026-12-15
@@ -232,7 +233,7 @@ paldea_story_22	6	2026-12-09
 paldea_story_22b	22	2026-12-12
 paldea_story_23	18	2026-12-09
 paldea_story_24	14	2026-12-09
-paldea_story_25	31	2026-12-09
+paldea_story_25	37	2026-12-15
 paldea_story_26	9	2026-12-10
 paldea_story_26b	24	2026-12-10
 paldea_story_27	21	2026-12-10
@@ -253,7 +254,7 @@ paldea_old_saves	19	2026-12-12
 paldea_final_3	16	2026-12-12
 paldea_final_4	8	2026-12-10
 paldea_tools	7	2026-12-08
-paldea_meals	23	2026-12-08
+paldea_meals	33	2026-12-15
 paldea_shop_items	45	2026-12-10
 paldea_flat_draw	3	2026-12-09
 partners	23	2026-12-12
@@ -342,9 +343,9 @@ sinnoh_maps_b	93	2026-12-12
 triples	21	2026-12-11
 rotations	21	2026-12-11
 kalos_maison_b	40	2026-12-11
-paldea_music	48	2026-12-12
+paldea_music	53	2026-12-15
 paldea_gates	123	2026-12-12
-paldea_canon	29	2026-12-13
+paldea_canon	165	2026-12-15
 paldea_leaders	58	2026-12-12
 paldea_live3d	13	2026-12-12
 paldea_centers	2	2026-12-12
@@ -386,7 +387,6 @@ kalos_g7b	17	2026-12-15
 kalos_g11	23	2026-12-15
 galar_g4	37	2026-12-15
 galar_g7	28	2026-12-15
-hoenn_scenes	101	2026-12-14
 form_abilities	17	2026-12-15
 galar_g8	23	2026-12-15
 galar_g9	26	2026-12-15
@@ -406,3 +406,6 @@ device_menu	149	2026-12-15
 hisui_map	39	2026-12-15
 galar_g16	36	2026-12-15
 kalos_za_trip	26	2026-12-15
+hoenn_scenes	103	2026-12-15
+paldea_ninja	48	2026-12-15
+paldea_starmobiles	16	2026-12-15

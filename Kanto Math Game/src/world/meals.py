@@ -16,41 +16,115 @@ CATCH_MULT = 1.5
 EXP_MULT = 1.5
 EVENT_HANDLES = ()
 
-# (dish, price, power, type)  - our own dishes, each kind's own taste
+# (dish, price, power, type): our own dishes, one power each (bakeries, delis and patisseries sell no meals in Scarlet)
 MENUS = {
-    "sandwich": [("Jambon-Beurre", 600, "exp", None), ("Veggie Sandwich", 600, "encounter", "GRASS"),
-                 ("Fried Fillet Sandwich", 700, "encounter", "WATER"), ("Spicy Sandwich", 700, "encounter", "FIRE")],
-    "cafe": [("Cafe Latte", 400, "catch", None), ("Fruit Tart", 500, "encounter", "FAIRY"),
-             ("Herb Tea", 400, "encounter", "GRASS"), ("Espresso", 450, "exp", None)],
     "bakery": [("Seed Bread", 350, "encounter", "BUG"), ("Croissant", 350, "exp", None),
                ("Berry Bun", 400, "encounter", "GRASS")],
     "deli": [("Cured Ham Plate", 700, "encounter", "NORMAL"), ("Cheese Board", 650, "catch", None),
              ("Olive Mix", 500, "encounter", "GROUND")],
     "patisserie": [("Cream Puff", 500, "encounter", "FAIRY"), ("Chocolate Cake", 600, "exp", None),
                    ("Sugar Cookies", 450, "catch", None)],
-    "seafood": [("Grilled Fish", 900, "encounter", "WATER"), ("Seafood Rice", 1100, "exp", None),
-                ("Fried Squid", 900, "encounter", "DARK")],
-    "spanish bar": [("Tapas Set", 900, "encounter", "FIRE"), ("Potato Omelette", 800, "encounter", "GROUND"),
-                    ("Garlic Prawns", 950, "catch", None)],
-    "sushi": [("Sushi Platter", 1200, "encounter", "WATER"), ("Spicy Roll", 1100, "encounter", "DRAGON"),
-              ("Chef's Choice", 1500, "exp", None)],
-    "chinese": [("Mapo Tofu", 1000, "encounter", "FIRE"), ("Dumplings", 900, "encounter", "FIGHTING"),
-                ("Fried Rice", 900, "catch", None)],
-    "french": [("Ratatouille", 1200, "encounter", "PSYCHIC"), ("Crepes", 1000, "encounter", "FAIRY"),
-               ("Coq au Vin", 1400, "exp", None)],
-    "family": [("Omelette Rice", 800, "encounter", "NORMAL"), ("Hamburg Steak", 900, "exp", None),
-               ("Kids' Plate", 700, "catch", None), ("Curry Rice", 900, "encounter", "ELECTRIC")],
-    # (Medali's Treasure Eatery, 12-10: its own menu, not the family restaurant's - Larry's grilled rice balls, the
-    #  Normal Gym's town; ordering the secret menu is still the Gym Test's)
-    # (Chic Kebab's carts, G3 12-14: Bulbapedia's two dishes and prices, their first Meal Power in ours)
-    "kebab": [("Pinchitos", 1200, "exp", None), ("Grilled Rice Balls", 950, "encounter", "FAIRY")],
-    "treasure eatery": [("Grilled Rice Balls", 900, "encounter", "NORMAL"), ("Treasure Paella", 1200, "exp", None),
-                        ("Golden Croquettes", 1000, "catch", None), ("Lemon Fritters", 800, "encounter", "FLYING")],
 }
-# (Blueberry Academy's Cafeteria, G5 12-14: Bulbapedia's four dishes and their BP prices; each gives the first of its
-#  Meal Powers that we have - Pizza's Teensy / Raid and Shake's Item Drop / Title aren't ours, so theirs are our picks)
-MENUS["bb cafeteria"] = [("Academy Pizza", 50, "encounter", "NORMAL"), ("Academy Shake", 100, "catch", None),
-                         ("Academy Fries", 50, "exp", None), ("Academy Special", 150, "catch", None)]
+# Scarlet's own menus (Paldea's sign-off 12-15; Bulbapedia's page for each chain and the Blueberry Academy Cafeteria): the
+# dish, its price and its three Meal Powers - (power, type (None: every type), level).
+MENUS.update({
+    "family": [
+        ("Dry Curry", 1800, [("humungo", "FAIRY", 1), ("raid", "GROUND", 1), ("catch", "WATER", 1)]),
+        ("Chocolate-Vanilla Fruit Parfait", 1400, [("catch", "GROUND", 1), ("item", "DARK", 1), ("exp", "POISON", 1)]),
+        ("Lemon Gelato", 900, [("item", "GHOST", 1), ("humungo", "ROCK", 1), ("exp", "NORMAL", 1)]),
+        ("Caesar Salad", 1300, [("exp", "FLYING", 1), ("teensy", "NORMAL", 1), ("item", "FIRE", 1)]),
+        ("Salisbury Steak with Fried Fixings", 1900, [("egg", None, 1), ("encounter", "FLYING", 1), ("catch", "FAIRY", 1)]),
+    ],
+    "kebab": [
+        ("Pinchitos", 1200, [("item", "DARK", 1), ("teensy", "DRAGON", 1), ("exp", "ROCK", 1)]),
+        ("Grilled Rice Balls", 950, [("encounter", "FAIRY", 1), ("teensy", "ELECTRIC", 1), ("egg", None, 1)]),
+    ],
+    "sandwich": [
+        ("Zesty Sandwich", 1750, [("humungo", "PSYCHIC", 1), ("exp", "FIGHTING", 1), ("encounter", "WATER", 1)]),
+        ("Jam Sandwich", 850, [("catch", "FIGHTING", 1), ("item", "PSYCHIC", 1), ("egg", None, 1)]),
+        ("Tropical Sandwich", 1450, [("egg", None, 1), ("encounter", "FIGHTING", 1), ("catch", "DRAGON", 1)]),
+        ("Marmalade Sandwich", 950, [("item", "FIGHTING", 1), ("catch", "ROCK", 1), ("egg", None, 1)]),
+        ("Avocado Sandwich", 1200, [("exp", "DRAGON", 1), ("encounter", "ELECTRIC", 1), ("catch", "DARK", 1)]),
+    ],
+    "french": [
+        ("Galette de la Maman", 3000, [("humungo", "DRAGON", 2), ("catch", "ELECTRIC", 1), ("raid", "FIRE", 1)]),
+        ("Compote du Fils", 2800, [("egg", None, 2), ("exp", "FLYING", 1), ("encounter", "FAIRY", 1)]),
+        ("Ratatouille du Grand-pere", 3600, [("item", "PSYCHIC", 2), ("encounter", "ICE", 1), ("catch", "ROCK", 1)]),
+        ("Quiche de la Grand-mere", 3400, [("catch", "ICE", 2), ("exp", "FAIRY", 1), ("egg", None, 1)]),
+        ("Pot-au-Feu de la Fille", 3800, [("teensy", "STEEL", 2), ("item", "FIRE", 1), ("exp", "FLYING", 1)]),
+    ],
+    "spanish bar": [
+        ("Paella de Paldea", 1800, [("humungo", "DARK", 1), ("egg", None, 1), ("item", "WATER", 1)]),
+        ("Fruit Punch", 950, [("catch", "PSYCHIC", 1), ("encounter", "FAIRY", 1), ("teensy", "WATER", 1)]),
+        ("Escalivada", 1500, [("raid", "ICE", 1), ("encounter", "DRAGON", 1), ("exp", "PSYCHIC", 1)]),
+        ("Potato Tortilla", 1600, [("item", "POISON", 1), ("humungo", "GRASS", 1), ("egg", None, 1)]),
+        ("Klawf al Ajillo", 1500, [("catch", "ELECTRIC", 1), ("exp", "ROCK", 1), ("raid", "FAIRY", 1)]),
+    ],
+    "chinese": [
+        ("Mapo Tofu", 1700, [("encounter", "FIRE", 1), ("item", "FLYING", 1), ("teensy", "PSYCHIC", 1)]),
+        ("Annin Tofu", 900, [("egg", None, 1), ("raid", "GHOST", 1), ("teensy", "ICE", 1)]),
+        ("Pickled Toedscool and Cucumber", 950, [("teensy", "GHOST", 1), ("egg", None, 1), ("item", "ROCK", 1)]),
+        ("Pepper Steak", 1700, [("item", "POISON", 1), ("teensy", "GRASS", 1), ("egg", None, 1)]),
+        ("Ramen", 1600, [("humungo", "GROUND", 1), ("catch", "NORMAL", 1), ("raid", "DARK", 1)]),
+    ],
+    "crepes": [
+        ("Strawberry Chocolate Crepe", 950, [("raid", "WATER", 1), ("catch", "FAIRY", 1), ("egg", None, 1)]),
+        ("Strawberry Whipped Cream Crepe", 950, [("exp", "GROUND", 1), ("humungo", "ICE", 1), ("encounter", "ELECTRIC", 1)]),
+        ("Chocolate Banana Crepe", 900, [("egg", None, 1), ("encounter", "WATER", 1), ("teensy", "STEEL", 1)]),
+    ],
+    "cafe": [
+        ("Spicy Potatoes", 1450, [("encounter", "DRAGON", 1), ("teensy", "DARK", 1), ("exp", "GRASS", 1)]),
+        ("Alfajores", 950, [("raid", "PSYCHIC", 1), ("catch", "STEEL", 1), ("humungo", "DARK", 1)]),
+        ("Lemon Soda", 900, [("teensy", "DARK", 1), ("egg", None, 1), ("exp", "WATER", 1)]),
+        ("Coffee", 850, [("item", "WATER", 1), ("exp", "GRASS", 1), ("humungo", "STEEL", 1)]),
+        ("Quesadilla", 1600, [("catch", "DRAGON", 1), ("egg", None, 1), ("teensy", "GRASS", 1)]),
+    ],
+    "seafood": [
+        ("Seafood Pinchos", 1500, [("encounter", "WATER", 1), ("raid", "DARK", 1), ("exp", "GHOST", 1)]),
+        ("Arroz con Leche", 950, [("item", "STEEL", 1), ("catch", "GRASS", 1), ("humungo", "GROUND", 1)]),
+        ("Ceviche", 1300, [("humungo", "BUG", 1), ("exp", "FIGHTING", 1), ("item", "GROUND", 1)]),
+        ("Smoked Fillet with Herbs", 1400, [("egg", None, 1), ("teensy", "GHOST", 1), ("exp", "FAIRY", 1)]),
+        ("Seafood Pasta", 1600, [("teensy", "GRASS", 1), ("item", "ROCK", 1), ("raid", "FLYING", 1)]),
+    ],
+    "churros": [
+        ("Churro", 850, [("exp", "PSYCHIC", 1), ("catch", "GROUND", 1), ("teensy", "FIRE", 1)]),
+        ("Chocolate Churro", 950, [("encounter", "PSYCHIC", 1), ("item", "BUG", 1), ("raid", "NORMAL", 1)]),
+        ("Cinnamon Churro", 900, [("catch", "DRAGON", 1), ("egg", None, 1), ("teensy", "GRASS", 1)]),
+    ],
+    "ice cream": [
+        ("Mint Chocolate Ice Cream", 950, [("raid", "FAIRY", 1), ("humungo", "STEEL", 1), ("egg", None, 1)]),
+        ("Fizzy Ice Cream", 900, [("exp", "NORMAL", 1), ("catch", "WATER", 1), ("humungo", "FIRE", 1)]),
+        ("Strawberry Ice Cream", 900, [("egg", None, 1), ("exp", "WATER", 1), ("raid", "ROCK", 1)]),
+        ("Mango Ice Cream", 900, [("teensy", "NORMAL", 1), ("raid", "DRAGON", 1), ("catch", "ELECTRIC", 1)]),
+        ("Nacli Salt Ice Cream", 900, [("humungo", "ICE", 1), ("item", "GRASS", 1), ("catch", "DARK", 1)]),
+        ("Teriyaki Ice Cream", 1150, [("item", "BUG", 1), ("raid", "FIGHTING", 1), ("egg", None, 1)]),
+    ],
+    "sushi": [
+        ("Four-Piece Sushi (Flower Set)", 2000, [("catch", "STEEL", 1), ("exp", "BUG", 1), ("teensy", "DRAGON", 1)]),
+        ("Four-Piece Sushi (Bird Set)", 2000, [("teensy", "ELECTRIC", 1), ("catch", "DRAGON", 1), ("raid", "GRASS", 1)]),
+        ("Four-Piece Sushi (Wind Set)", 2000, [("item", "ROCK", 1), ("teensy", "ICE", 1), ("exp", "BUG", 1)]),
+        ("Four-Piece Sushi (Moon Set)", 2000, [("exp", "FIGHTING", 1), ("raid", "GROUND", 1), ("egg", None, 1)]),
+        ("Miso Soup", 900, [("humungo", "FLYING", 1), ("item", "WATER", 1), ("catch", "ICE", 1)]),
+        ("Exclusive Four-Piece Sushi (Frost Set)", 4000, [("raid", "WATER", 2), ("egg", None, 1), ("item", "STEEL", 1)]),
+        ("Exclusive Four-Piece Sushi (Graupel Set)", 4000, [("exp", "BUG", 2), ("teensy", "PSYCHIC", 1), ("raid", "ELECTRIC", 1)]),
+        ("Exclusive Four-Piece Sushi (Hail Set)", 4000, [("item", "DRAGON", 2), ("egg", None, 1), ("teensy", "ELECTRIC", 1)]),
+        ("Exclusive Four-Piece Sushi (Sleet Set)", 4000, [("humungo", "STEEL", 2), ("exp", "POISON", 1), ("raid", "ROCK", 1)]),
+        ("Consomme", 3500, [("catch", "GHOST", 2), ("humungo", "WATER", 1), ("encounter", "FIRE", 1)]),
+    ],
+    "treasure eatery": [
+        ("Mustard Rice Ball", 750, [("exp", "ROCK", 1), ("catch", "ICE", 1), ("humungo", "ELECTRIC", 1)]),
+        ("Sweet Adzuki Bean Soup", 800, [("exp", "NORMAL", 1), ("item", "STEEL", 1), ("encounter", "POISON", 1)]),
+        ("Homemade Umeboshi", 500, [("teensy", "FIRE", 1), ("exp", "GHOST", 1), ("egg", None, 1)]),
+        ("Bitter Melon Stir-Fry", 950, [("item", "GROUND", 1), ("humungo", "GHOST", 1), ("encounter", "ROCK", 1)]),
+        ("Soba Noodle Soup", 920, [("egg", None, 1), ("encounter", "FIRE", 1), ("raid", "GRASS", 1)]),
+    ],
+})
+# (Blueberry Academy's Cafeteria: in BP, its powers for every type)
+MENUS["bb cafeteria"] = [
+    ("Academy Pizza", 50, [("teensy", None, 2), ("raid", None, 1)]),
+    ("Academy Shake", 100, [("item", None, 2), ("title", None, 1)]),
+    ("Academy Fries", 50, [("humungo", None, 2), ("exp", None, 1)]),
+    ("Academy Special", 150, [("catch", None, 2), ("egg", None, 1), ("sparkling", None, 1)])]
 BP_KINDS = {"bb cafeteria"}   # (paid in BP, as at Blueberry)
 KINDS = {"sandwich shop": "sandwich", "restaurant": "family"}
 
@@ -233,6 +307,44 @@ def hud_line(story):
     return "%s (%d steps)" % (power_name(m["power"], m.get("type")), m["steps"])
 
 
+def corner_rows(story):
+    """The meal going, for the walked maps' left band: [the dish, its steps left, then each power]; [] with none."""
+    m = active(story)
+    if not m:
+        return []
+    return [str(m.get("dish", "Meal")), "%d steps left" % m["steps"]] + [
+        power_name(p.get("power"), p.get("type"), p.get("level")) for p in powers(story)]
+
+
+def draw_corner(game, screen, x, top, width=276):
+    """The meal going, under the small map in the walked maps' left band (sign-off 12-15: only the old menu screens said it).
+    Moved up, over the small map's foot, where a tall map leaves no room above the CAMERA button."""
+    rows = corner_rows(game.story_manager)
+    if not rows:
+        return None
+    import pygame
+    font = game.assets.fonts["small"]
+    lh = font.get_linesize() + 2
+    h = lh * len(rows) + 14
+    r = pygame.Rect(x, min(top, game.height - 100 - h), min(width, max(font.size(t)[0] for t in rows) + 24), h)
+    shade = pygame.Surface(r.size, pygame.SRCALPHA)
+    shade.fill((10, 14, 24, 215))
+    screen.blit(shade, r.topleft)
+    pygame.draw.rect(screen, (240, 150, 90), r, 2, border_radius=8)
+    for i, t in enumerate(rows):
+        while font.size(t)[0] > r.w - 20 and len(t) > 4:
+            t = t[:-2].rstrip() + "."
+        screen.blit(font.render(t, True, (250, 220, 110) if i == 0 else (235, 238, 245)), (r.x + 12, r.y + 7 + i * lh))
+    return r
+
+
+def dish_powers(dish):
+    """A MENUS row's powers as they read: ["Egg Power Lv. 1", ...]."""
+    if isinstance(dish[2], list):
+        return [power_name(p, t, lv) for p, t, lv in dish[2]]
+    return [power_name(dish[2], dish[3])]
+
+
 def menu(kind):
     kind = str(kind or "family").lower()
     return MENUS.get(kind) or MENUS.get(KINDS.get(kind, "family"))
@@ -240,7 +352,7 @@ def menu(kind):
 
 def eat(story, dish, bp=False):
     """Buy and eat dish (a MENUS row): True if paid for (in BP when bp). The power replaces any meal going."""
-    name, price, power, typ = dish
+    name, price = dish[0], dish[1]
     if bp:
         from src.world import battle_points as bpl
         if bpl.bp(story) < price:
@@ -250,7 +362,10 @@ def eat(story, dish, bp=False):
         return False
     else:
         story.money -= price
-    story.meal = {"dish": name, "power": power, "type": typ, "steps": STEPS}
+    if isinstance(dish[2], list):   # (Scarlet's dishes: three powers, as a sandwich's)
+        story.meal = {"dish": name, "powers": [{"power": p, "type": t, "level": lv} for p, t, lv in dish[2]], "steps": STEPS}
+    else:
+        story.meal = {"dish": name, "power": dish[2], "type": dish[3], "steps": STEPS}
     return True
 
 
@@ -262,23 +377,31 @@ def event(state, ev, lines, show):
     shop = ev.get("shop") or "the counter"
     bp = str(ev.get("meal") or "").lower() in BP_KINDS
 
-    def done(i):
+    def cost(d):
+        return "%d BP" % d[1] if bp else "$%d" % d[1]
+
+    def menu_page(say=()):
+        if bp:
+            from src.world import battle_points as bpl
+            head = "MENU  (%d BP)" % bpl.bp(story)
+        else:
+            head = "MENU  ($%d)" % int(getattr(story, "money", 0) or 0)
+        _pick(state, list(say), head, [("%s  %s" % (d[0], cost(d)), i) for i, d in enumerate(dishes)], chose)
+
+    def chose(i):   # (its powers first, then buy it or look on)
         if i is None:
             return show(["Come back when you're hungry!"])
         d = dishes[i]
+        _pick(state, ["%s, %s: %s." % (d[0], cost(d), ", ".join(dish_powers(d)))], d[0].upper(),
+              [("EAT  %s" % cost(d), True), ("BACK TO THE MENU", False)], lambda yes: done(d) if yes else menu_page())
+
+    def done(d):
         old = active(story)
         if not eat(story, d, bp):
             return show(["You don't have enough %s for the %s." % ("BP" if bp else "money", d[0])])
         out = ["You ate the %s! It was delicious." % d[0],
-               "%s for the next %d steps!" % (power_name(d[2], d[3]), STEPS)]
+               "%s for the next %d steps!" % (", ".join(dish_powers(d)), STEPS)]
         if old:
             out.insert(1, "(It replaced your %s's power.)" % old.get("dish", "meal"))
         show(out)
-    if bp:
-        from src.world import battle_points as bpl
-        rows = [("%s  %d BP  - %s" % (d[0].upper(), d[1], power_name(d[2], d[3])), i) for i, d in enumerate(dishes)]
-        head = "MENU  (%d BP)" % bpl.bp(story)
-    else:
-        rows = [("%s  $%d  - %s" % (d[0].upper(), d[1], power_name(d[2], d[3])), i) for i, d in enumerate(dishes)]
-        head = "MENU  ($%d)" % int(getattr(story, "money", 0) or 0)
-    _pick(state, list(lines or ["Welcome to %s! What would you like?" % shop]), head, rows, done)
+    menu_page(lines or ["Welcome to %s! What would you like?" % shop])

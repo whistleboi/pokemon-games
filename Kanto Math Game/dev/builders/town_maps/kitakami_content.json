@@ -885,7 +885,6 @@
   "sp_trainer_05 at 609,1573: an Ogre Clan spot (post-story, D2)",
   "sp_trainer_06 at 1200,1148: an Ogre Clan spot (post-story, D2)",
   "sp_trainer_07 at 1000,985: an Ogre Clan spot (post-story, D2)",
-  "ball KITAKAMI_WILDS 310,327: Masterpiece Teacup (not in our game)",
   "hidden WISTFUL_FIELDS 191,481: area 7 lake - no table or no item we have",
   "hidden FELLHORN_GORGE 72,128: area 9 lake - no table or no item we have",
   "hidden KITAKAMI_WILDS 115,183: area 11 riverside - no table or no item we have",
@@ -1767,6 +1766,17 @@
    "name": "Revive",
    "rare": false,
    "src": "dun_itemball_su1_area11_2"
+  },
+  {
+   "map": "KITAKAMI_WILDS",
+   "x": 310,
+   "y": 327,
+   "flag": "pd_kt_kitakami_wilds_124",
+   "item": "MASTERPIECE_TEACUP",
+   "num": 1,
+   "name": "Masterpiece Teacup",
+   "rare": false,
+   "src": "dun_itemball_su1_area11_3"
   },
   {
    "map": "MOSSUI_TOWN",
@@ -8847,7 +8857,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 436,
    "y": 341,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
@@ -8903,7 +8913,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 465,
    "y": 195,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -8980,7 +8990,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 221,
    "y": 224,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -9085,7 +9095,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 97,
    "y": 225,
-   "item": "TINY_MUSHROOM",
+   "item": "BIG_MUSHROOM",
    "biome": "prairie"
   },
   {
@@ -9134,7 +9144,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 447,
    "y": 365,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -9176,7 +9186,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 78,
    "y": 188,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -9190,7 +9200,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 332,
    "y": 380,
-   "item": "TINY_MUSHROOM",
+   "item": "BIG_MUSHROOM",
    "biome": "prairie"
   },
   {
@@ -9624,7 +9634,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 442,
    "y": 284,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -9848,7 +9858,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 262,
    "y": 300,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
@@ -9946,7 +9956,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 450,
    "y": 236,
-   "item": "TINY_MUSHROOM",
+   "item": "BIG_MUSHROOM",
    "biome": "prairie"
   },
   {
@@ -9967,14 +9977,14 @@
    "map": "KITAKAMI_WILDS",
    "x": 476,
    "y": 177,
-   "item": "TINY_MUSHROOM",
+   "item": "BIG_MUSHROOM",
    "biome": "prairie"
   },
   {
    "map": "KITAKAMI_WILDS",
    "x": 280,
    "y": 345,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
@@ -10086,7 +10096,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 396,
    "y": 203,
-   "item": "TINY_MUSHROOM",
+   "item": "BIG_MUSHROOM",
    "biome": "prairie"
   },
   {
@@ -10142,7 +10152,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 179,
    "y": 195,
-   "item": "TINY_MUSHROOM",
+   "item": "BIG_MUSHROOM",
    "biome": "prairie"
   },
   {
@@ -10163,7 +10173,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 351,
    "y": 264,
-   "item": "CHESTO_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -10184,7 +10194,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 288,
    "y": 285,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
@@ -10205,7 +10215,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 229,
    "y": 178,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
@@ -10254,7 +10264,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 422,
    "y": 374,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
@@ -10296,7 +10306,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 406,
    "y": 146,
-   "item": "CHESTO_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -10310,7 +10320,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 234,
    "y": 268,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -10338,7 +10348,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 356,
    "y": 314,
-   "item": "TINY_MUSHROOM",
+   "item": "BIG_MUSHROOM",
    "biome": "prairie"
   },
   {
@@ -10394,14 +10404,14 @@
    "map": "KITAKAMI_WILDS",
    "x": 397,
    "y": 314,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
    "map": "KITAKAMI_WILDS",
    "x": 404,
    "y": 265,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
@@ -10625,7 +10635,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 116,
    "y": 259,
-   "item": "BIG_MUSHROOM",
+   "item": "LEPPA_BERRY",
    "biome": "prairie"
   },
   {
@@ -10716,7 +10726,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 344,
    "y": 229,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
@@ -10744,14 +10754,14 @@
    "map": "KITAKAMI_WILDS",
    "x": 378,
    "y": 305,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
    "map": "KITAKAMI_WILDS",
    "x": 429,
    "y": 301,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -10800,7 +10810,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 28,
    "y": 191,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
@@ -10828,7 +10838,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 237,
    "y": 255,
-   "item": "BIG_MUSHROOM",
+   "item": "LEPPA_BERRY",
    "biome": "prairie"
   },
   {
@@ -10947,7 +10957,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 256,
    "y": 236,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
@@ -10989,7 +10999,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 225,
    "y": 250,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -11003,7 +11013,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 316,
    "y": 253,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -11108,7 +11118,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 394,
    "y": 142,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -11129,7 +11139,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 189,
    "y": 252,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -11227,7 +11237,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 365,
    "y": 327,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -11276,7 +11286,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 318,
    "y": 352,
-   "item": "TINY_MUSHROOM",
+   "item": "BIG_MUSHROOM",
    "biome": "prairie"
   },
   {
@@ -11318,7 +11328,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 462,
    "y": 150,
-   "item": "TINY_MUSHROOM",
+   "item": "BIG_MUSHROOM",
    "biome": "prairie"
   },
   {
@@ -11353,7 +11363,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 480,
    "y": 198,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -11388,7 +11398,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 413,
    "y": 261,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -11451,7 +11461,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 430,
    "y": 297,
-   "item": "CHESTO_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -11514,7 +11524,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 86,
    "y": 209,
-   "item": "BIG_MUSHROOM",
+   "item": "LEPPA_BERRY",
    "biome": "prairie"
   },
   {
@@ -11528,7 +11538,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 453,
    "y": 365,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
@@ -11654,14 +11664,14 @@
    "map": "KITAKAMI_WILDS",
    "x": 364,
    "y": 169,
-   "item": "BIG_MUSHROOM",
+   "item": "LEPPA_BERRY",
    "biome": "prairie"
   },
   {
    "map": "KITAKAMI_WILDS",
    "x": 100,
    "y": 214,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
@@ -11899,7 +11909,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 157,
    "y": 190,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -11948,7 +11958,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 185,
    "y": 201,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -12025,7 +12035,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 403,
    "y": 143,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
@@ -12305,7 +12315,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 369,
    "y": 312,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
@@ -12396,7 +12406,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 400,
    "y": 208,
-   "item": "TINY_MUSHROOM",
+   "item": "BIG_MUSHROOM",
    "biome": "prairie"
   },
   {
@@ -12424,7 +12434,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 374,
    "y": 193,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
@@ -12858,14 +12868,14 @@
    "map": "KITAKAMI_WILDS",
    "x": 316,
    "y": 186,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
    "map": "KITAKAMI_WILDS",
    "x": 380,
    "y": 231,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -12900,7 +12910,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 410,
    "y": 171,
-   "item": "BIG_MUSHROOM",
+   "item": "LEPPA_BERRY",
    "biome": "prairie"
   },
   {
@@ -12914,7 +12924,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 239,
    "y": 224,
-   "item": "BIG_MUSHROOM",
+   "item": "LEPPA_BERRY",
    "biome": "prairie"
   },
   {
@@ -13005,7 +13015,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 64,
    "y": 185,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
@@ -13019,7 +13029,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 437,
    "y": 196,
-   "item": "BIG_MUSHROOM",
+   "item": "LEPPA_BERRY",
    "biome": "prairie"
   },
   {
@@ -13068,7 +13078,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 126,
    "y": 178,
-   "item": "BIG_MUSHROOM",
+   "item": "LEPPA_BERRY",
    "biome": "prairie"
   },
   {
@@ -13138,7 +13148,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 361,
    "y": 254,
-   "item": "BIG_MUSHROOM",
+   "item": "LEPPA_BERRY",
    "biome": "prairie"
   },
   {
@@ -13187,7 +13197,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 322,
    "y": 275,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
@@ -13201,7 +13211,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 483,
    "y": 172,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -13264,7 +13274,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 349,
    "y": 305,
-   "item": "TINY_MUSHROOM",
+   "item": "BIG_MUSHROOM",
    "biome": "prairie"
   },
   {
@@ -13677,7 +13687,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 304,
    "y": 245,
-   "item": "CHESTO_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -13761,7 +13771,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 389,
    "y": 201,
-   "item": "BIG_MUSHROOM",
+   "item": "LEPPA_BERRY",
    "biome": "prairie"
   },
   {
@@ -13789,7 +13799,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 426,
    "y": 333,
-   "item": "CHESTO_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -13908,7 +13918,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 250,
    "y": 211,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -13957,7 +13967,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 458,
    "y": 229,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -14125,14 +14135,14 @@
    "map": "KITAKAMI_WILDS",
    "x": 42,
    "y": 167,
-   "item": "TINY_MUSHROOM",
+   "item": "BIG_MUSHROOM",
    "biome": "prairie"
   },
   {
    "map": "KITAKAMI_WILDS",
    "x": 185,
    "y": 185,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -14272,14 +14282,14 @@
    "map": "KITAKAMI_WILDS",
    "x": 61,
    "y": 227,
-   "item": "BIG_MUSHROOM",
+   "item": "LEPPA_BERRY",
    "biome": "prairie"
   },
   {
    "map": "KITAKAMI_WILDS",
    "x": 68,
    "y": 271,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -14482,7 +14492,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 461,
    "y": 157,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
@@ -14636,7 +14646,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 50,
    "y": 185,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -14846,7 +14856,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 391,
    "y": 244,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -14923,7 +14933,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 74,
    "y": 228,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -15021,7 +15031,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 329,
    "y": 278,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
@@ -15119,7 +15129,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 275,
    "y": 204,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
@@ -15245,7 +15255,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 373,
    "y": 235,
-   "item": "CHESTO_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -15266,7 +15276,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 447,
    "y": 171,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -15385,7 +15395,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 143,
    "y": 223,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -15525,7 +15535,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 92,
    "y": 225,
-   "item": "CHESTO_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -15805,7 +15815,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 293,
    "y": 297,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
@@ -15833,7 +15843,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 40,
    "y": 191,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
@@ -15889,7 +15899,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 401,
    "y": 316,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
@@ -16134,7 +16144,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 25,
    "y": 198,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -16316,7 +16326,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 106,
    "y": 221,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -16351,7 +16361,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 87,
    "y": 195,
-   "item": "TINY_MUSHROOM",
+   "item": "BIG_MUSHROOM",
    "biome": "prairie"
   },
   {
@@ -16575,7 +16585,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 396,
    "y": 165,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
@@ -16645,7 +16655,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 368,
    "y": 174,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -16834,7 +16844,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 60,
    "y": 219,
-   "item": "CHESTO_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -16862,7 +16872,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 337,
    "y": 275,
-   "item": "BIG_MUSHROOM",
+   "item": "LEPPA_BERRY",
    "biome": "prairie"
   },
   {
@@ -16953,7 +16963,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 264,
    "y": 226,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -16981,7 +16991,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 11,
    "y": 176,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
@@ -17002,7 +17012,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 45,
    "y": 181,
-   "item": "TINY_MUSHROOM",
+   "item": "BIG_MUSHROOM",
    "biome": "prairie"
   },
   {
@@ -17037,7 +17047,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 383,
    "y": 166,
-   "item": "TINY_MUSHROOM",
+   "item": "BIG_MUSHROOM",
    "biome": "prairie"
   },
   {
@@ -17065,14 +17075,14 @@
    "map": "KITAKAMI_WILDS",
    "x": 379,
    "y": 298,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
    "map": "KITAKAMI_WILDS",
    "x": 328,
    "y": 240,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -17177,14 +17187,14 @@
    "map": "KITAKAMI_WILDS",
    "x": 446,
    "y": 152,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
    "map": "KITAKAMI_WILDS",
    "x": 376,
    "y": 318,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
@@ -17296,7 +17306,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 102,
    "y": 189,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -17373,7 +17383,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 344,
    "y": 277,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
@@ -17394,7 +17404,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 463,
    "y": 206,
-   "item": "CHESTO_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -17534,7 +17544,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 346,
    "y": 349,
-   "item": "TINY_MUSHROOM",
+   "item": "BIG_MUSHROOM",
    "biome": "prairie"
   },
   {
@@ -17583,14 +17593,14 @@
    "map": "KITAKAMI_WILDS",
    "x": 343,
    "y": 196,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
    "map": "KITAKAMI_WILDS",
    "x": 283,
    "y": 351,
-   "item": "BIG_MUSHROOM",
+   "item": "LEPPA_BERRY",
    "biome": "prairie"
   },
   {
@@ -17723,14 +17733,14 @@
    "map": "KITAKAMI_WILDS",
    "x": 391,
    "y": 343,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
    "map": "KITAKAMI_WILDS",
    "x": 420,
    "y": 225,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -17765,7 +17775,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 242,
    "y": 217,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -17877,7 +17887,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 105,
    "y": 198,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
@@ -18080,21 +18090,21 @@
    "map": "KITAKAMI_WILDS",
    "x": 386,
    "y": 332,
-   "item": "CHESTO_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
    "map": "KITAKAMI_WILDS",
    "x": 229,
    "y": 253,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
    "map": "KITAKAMI_WILDS",
    "x": 269,
    "y": 197,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -18157,14 +18167,14 @@
    "map": "KITAKAMI_WILDS",
    "x": 256,
    "y": 194,
-   "item": "BIG_MUSHROOM",
+   "item": "LEPPA_BERRY",
    "biome": "prairie"
   },
   {
    "map": "KITAKAMI_WILDS",
    "x": 313,
    "y": 350,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
@@ -18206,7 +18216,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 227,
    "y": 182,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
@@ -18255,7 +18265,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 254,
    "y": 297,
-   "item": "CHESTO_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -18269,7 +18279,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 338,
    "y": 232,
-   "item": "TINY_MUSHROOM",
+   "item": "BIG_MUSHROOM",
    "biome": "prairie"
   },
   {
@@ -18297,7 +18307,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 473,
    "y": 183,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -18437,7 +18447,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 390,
    "y": 280,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -18542,14 +18552,14 @@
    "map": "KITAKAMI_WILDS",
    "x": 248,
    "y": 193,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
    "map": "KITAKAMI_WILDS",
    "x": 363,
    "y": 202,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
@@ -18612,7 +18622,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 426,
    "y": 222,
-   "item": "CHESTO_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -18731,7 +18741,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 314,
    "y": 195,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -18920,7 +18930,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 405,
    "y": 332,
-   "item": "BIG_MUSHROOM",
+   "item": "LEPPA_BERRY",
    "biome": "prairie"
   },
   {
@@ -18969,7 +18979,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 378,
    "y": 196,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
@@ -19116,14 +19126,14 @@
    "map": "KITAKAMI_WILDS",
    "x": 463,
    "y": 209,
-   "item": "TINY_MUSHROOM",
+   "item": "BIG_MUSHROOM",
    "biome": "prairie"
   },
   {
    "map": "KITAKAMI_WILDS",
    "x": 344,
    "y": 340,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
@@ -19207,7 +19217,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 415,
    "y": 183,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -19249,14 +19259,14 @@
    "map": "KITAKAMI_WILDS",
    "x": 70,
    "y": 197,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
    "map": "KITAKAMI_WILDS",
    "x": 332,
    "y": 191,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -19522,14 +19532,14 @@
    "map": "KITAKAMI_WILDS",
    "x": 345,
    "y": 361,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
    "map": "KITAKAMI_WILDS",
    "x": 411,
    "y": 211,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -19634,7 +19644,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 438,
    "y": 347,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -19704,7 +19714,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 342,
    "y": 338,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -19970,7 +19980,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 409,
    "y": 285,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -20005,7 +20015,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 433,
    "y": 352,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
@@ -20075,7 +20085,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 407,
    "y": 334,
-   "item": "BIG_MUSHROOM",
+   "item": "LEPPA_BERRY",
    "biome": "prairie"
   },
   {
@@ -20180,7 +20190,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 459,
    "y": 377,
-   "item": "BIG_MUSHROOM",
+   "item": "LEPPA_BERRY",
    "biome": "prairie"
   },
   {
@@ -20201,7 +20211,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 340,
    "y": 180,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
@@ -20222,7 +20232,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 450,
    "y": 191,
-   "item": "TINY_MUSHROOM",
+   "item": "BIG_MUSHROOM",
    "biome": "prairie"
   },
   {
@@ -20383,7 +20393,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 270,
    "y": 269,
-   "item": "BIG_MUSHROOM",
+   "item": "LEPPA_BERRY",
    "biome": "prairie"
   },
   {
@@ -20425,7 +20435,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 422,
    "y": 208,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -20439,7 +20449,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 410,
    "y": 325,
-   "item": "CHESTO_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -20572,7 +20582,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 300,
    "y": 255,
-   "item": "BIG_MUSHROOM",
+   "item": "LEPPA_BERRY",
    "biome": "prairie"
   },
   {
@@ -20691,7 +20701,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 443,
    "y": 326,
-   "item": "CHESTO_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -20768,7 +20778,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 384,
    "y": 235,
-   "item": "TINY_MUSHROOM",
+   "item": "BIG_MUSHROOM",
    "biome": "prairie"
   },
   {
@@ -20908,7 +20918,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 447,
    "y": 358,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -21013,7 +21023,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 425,
    "y": 222,
-   "item": "LEPPA_BERRY",
+   "item": "APICOT_BERRY",
    "biome": "prairie"
   },
   {
@@ -21272,7 +21282,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 370,
    "y": 299,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -21405,7 +21415,7 @@
    "map": "KITAKAMI_WILDS",
    "x": 296,
    "y": 335,
-   "item": "APICOT_BERRY",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {

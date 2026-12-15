@@ -57,8 +57,11 @@ def main():
         if d or a:
             drops[sp] = [d, a]
     spots = {}
+    maps = json.load(open(os.path.join(HERE, "..", "..", "assets", "data", "town_maps.json"), encoding="utf-8"))
     for m, x, y, name in src["spots"]:
         k = ok(name)
+        if "HISUI_" + m in maps:   # (the plain name is Sinnoh's: the lakes, Solaceon Ruins, Wayward Cave - 12-15)
+            m = "HISUI_" + m
         if k:
             spots.setdefault(m, {})["%d,%d" % (x, y)] = k
     out = {"source": "dev/builders/hisui_materials.py <- plmaterials.py (Legends: Arceus poke_misc / poke_drop_item / "

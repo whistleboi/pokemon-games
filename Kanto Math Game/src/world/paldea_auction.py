@@ -12,8 +12,7 @@ sell one lot each a day:
     lots whose base price is $10,000 or more are "expensive": every raise is ten times as much
     you can only bid what you have; won or lost, the venue's lot is gone till tomorrow
 
-Ours: Scarlet's items we don't have yet (sandwich fillings, Cracked / Chipped Pots) are left out of the tables, and so
-are Bottle Caps (Hyper Training's caps come only from its vendors); venue 4's legend items and Atticus's clothes are
+Ours: left out of the tables are Bottle Caps (Hyper Training's caps come only from its vendors); venue 4's legend items and Atticus's clothes are
 on Paldea's final-pass list. The "expensive" line ($10,000 base) is ours - Bulbapedia doesn't give it.
 
 Event: {"world": "paldea_auction", "venue": 1|2|3}."""
@@ -47,7 +46,11 @@ VENUES[3] += [("PP_UP", 3000, 10000, (3, 20), 0.5, 20), ("PP_MAX", 10000, 30000,
 for _v in (1, 2, 3):   # (in all three venues)
     VENUES[_v] += ([(s, 1500, 3000, (1, 1), 0, 10) for s in ("SUN_STONE", "MOON_STONE", "SHINY_STONE", "DUSK_STONE", "DAWN_STONE")]
                    + [("KINGS_ROCK", 3000, 10000, (1, 1), 0, 10), ("METAL_COAT", 1000, 3000, (1, 1), 0, 10),
-                      ("RAZOR_CLAW", 5000, 15000, (1, 1), 0, 10)]
+                      ("RAZOR_CLAW", 5000, 15000, (1, 1), 0, 10), ("CRACKED_POT", 3000, 10000, (1, 1), 0, 10),
+                      ("CHIPPED_POT", 3000, 10000, (1, 1), 0, 10)]
+                   + [("FRIED_FILLET", 200, 360, (20, 50), 0.5, 24), ("HERBED_SAUSAGE", 200, 400, (20, 50), 0.5, 24),
+                      ("HORSERADISH", 200, 410, (20, 50), 0.5, 24), ("CURRY_POWDER", 200, 450, (20, 50), 0.5, 23),
+                      ("KLAWF_STICK", 300, 500, (20, 50), 0.5, 23)]   # (sandwich fillings, in since sandwiches: sign-off 12-15)
                    + [(b, 100000, 200000, (1, 1), 0, 2) for b in ("FAST_BALL", "LEVEL_BALL", "LURE_BALL", "HEAVY_BALL",
                                                                   "LOVE_BALL", "FRIEND_BALL", "MOON_BALL", "DREAM_BALL")])
 # the market's regulars: (who, wish item, base budget rate, wish budget rate, low raise, high raise, wish line)

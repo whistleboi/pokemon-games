@@ -1,5 +1,10 @@
 {
- "_about": "Paldea's soundtrack: Scarlet's own tracks (Wwise streams in the sound packs), converted by kanto_handoff/paldea_rom_tools/svmusic.py; each place's track is the bgm its field area names in the file (paldea_geo). Converted per batch. Poco Path's lighthouse has no bgm in Scarlet (it falls back to the path's). (src/core/music.py region_track reads this.) 12-10 final pass: svmusic skips silent variants - Cascarrafa (WEST_C02) and Levincia (EAST_C03) have their own tracks; Artazon's EAST_T04 plays the East towns' (Zapapico's), Medali's WEST_T06 Porto Marinada's, Dalizapa its North field's (CAVE_M_IN only muffles it), Cortondo South town's (no town zone in AREA_TWO yet).",
+ "_about": "Paldea's soundtrack: Scarlet's own tracks (Wwise streams in the sound packs), converted by kanto_handoff/paldea_rom_tools/svmusic.py; each place's track is the bgm its field area names in the file (paldea_geo). Converted per batch. Poco Path's lighthouse has no bgm in Scarlet (it falls back to the path's). (src/core/music.py region_track reads this.) 12-10 final pass: svmusic skips silent variants - Cascarrafa (WEST_C02) and Levincia (EAST_C03) have their own tracks; Artazon's EAST_T04 plays the East towns' (Zapapico's), Medali's WEST_T06 Porto Marinada's, Dalizapa its North field's (CAVE_M_IN only muffles it), Cortondo South town's (its zone in AREA_TWO, 12-15).",
+ "zones": {
+  "PALDEA_AREA_TWO": [{"track": "south_town", "rect": [94, 298, 182, 362]}],
+  "INFERNAL_PASS": [{"track": "crystal_pool", "rect": [170, 130, 232, 174]}],
+  "KITAKAMI_HALL": [{"track": "mask_festival", "flags": ["pd_kt_fest_on", "not:pd_kt_festival"]}]
+ },
  "areas": {
   "CABO_POCO": "south_t01_outdoor",
   "PALDEA_ROUTE_1": "south_r01",

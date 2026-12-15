@@ -9,6 +9,9 @@ export PYTHONUNBUFFERED=1   # (a suite stopped by its time-out still shows its l
 _rows() { sed 's/\r$//; s/#.*//' "$LIST" | awk 'NF >= 2 && $1 != "alias" && $1 != "gone"'; }
 _gone() { sed 's/\r$//' "$LIST" | awk -v n="$1" '$1 == "gone" && $2 == n { $1 = $2 = ""; sub(/^ +/, ""); print; f = 1 } END { exit !f }'; }
 _has_tag() { _rows | awk -v n="$1" -v t="$2" '$1 == n { if (("," $3 ",") ~ ("," t ",")) f = 1 } END { exit !f }'; }
+# limit <name> <usual>: the seconds a suite may take before it's stopped. johto_playthrough plays its whole region (no FROM /
+# STOP_AT): 7 minutes on a quiet PC, over 25 on a busy one (12-15); its own KPT_TIME stops it first, with the report.
+limit() { case "$1" in johto_playthrough) echo 3600;; walk:*) echo "${3:-$2}";; *) echo "$2";; esac; }
 _alias() { sed 's/\r$//; s/#.*//' "$LIST" | awk -v n="$1" '$1 == "alias" && $2 == n { $1 = $2 = ""; print; f = 1 } END { exit !f }'; }
 
 # expand <word>: the suite names (or walk:<r>) a word on the command line stands for, one per line.

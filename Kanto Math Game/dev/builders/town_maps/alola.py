@@ -4138,7 +4138,7 @@ _add_person(PONI_PLAINS, *_open_near("PONI_PLAINS", _dx["x"], _dx["y"] + 2), _t1
                   "199": ["PSYCHIC", "POWER-GEM", "ICE-BEAM", "FLAMETHROWER"], "376": ["METEOR-MASH", "ZEN-HEADBUTT", "BULLET-PUNCH", "BRICK-BREAK"],
                   "65": ["PSYCHIC", "PSYSHOCK", "FOCUS-BLAST", "ENERGY-BALL"]},
      "dialogue": {"player_won": ["Dexio: Magnificent. Keep that Alakazite - Mega Evolution suits you."]}},
-    "Dexio: Sina's off chasing Zygarde Cells again. Good luck, Champion!", cond=[ALOLA_CHAMP]))
+    "Dexio: Sina will be sorry she missed this one. Good luck, Champion!", cond=[ALOLA_CHAMP]))
 _lk = next(p for p in GEO["PONI_PLAINS"]["people"] if p["n"] == 4)
 _add_person(PONI_PLAINS, *_open_near("PONI_PLAINS", _lk["x"], _lk["y"] + 2), [
     {"text": "Looker", "action": "EVENT", "_look": _LOOKER, "condition": [ALOLA_CHAMP, "not:al_red_card"],
@@ -4572,6 +4572,11 @@ _add_person(ROCKET_CASTLE, *_open_near("CASTLE_COURT", 66, 28), _rr_fight(
 _cd = next(d for d in GEO["CASTLE_COURT"]["doors"] if d["id"] == 301)
 _bar(ROCKET_CASTLE, [(_cd["x"], _cd["y"])], ["al_rr_faba2"], ["(Faba stands in the way of the castle's door.)"])
 MAPS["ROCKET_CASTLE"] = ROCKET_CASTLE
+# The way back in (12-15): the courtyard's ways out lead to Aether Paradise, whose halls stay the Foundation's own, so
+# Lillie waits on the docks (the ferry lands there) and takes you back up till Giovanni is beaten.
+_add_person(AETHER_PARADISE, 41, 52, [
+    {"text": "Lillie", "action": "EVENT", "_look": _LILLIE, "condition": [RR_START, "not:" + RR_DONE],
+     "event": {"lines": ["Lillie: Team Rainbow Rocket is still up there. Let's go back to the castle!"], "travel": "ROCKET_CASTLE"}}])
 
 # ================================================================================ batch 16a (alola-ahead, 12-01)
 # Side content, part a (questions/ALOLA.md 6; USUM parts 7, 13, 19, 22, 34): Pikachu Valley off Route 4; the Kantonian
