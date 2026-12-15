@@ -2821805,7 +2821805,7 @@
    "cccccccccccccccccc..................................................................NcN.^",
    "ccccccccccccccccc......cc.............................................................cc^",
    "ccccccccccccccccc.....cccc.........................................................N..cc^",
-   "cccccccccccccccc.....ccccccc.....................ccc...................................N^",
+   "cccccccccccccccc.....ccccccc.....................ccc..................................NN^",
    "ccccccccccccccc.....cccccccc..............cccccccc...cc.................................^",
    "ccccccccccccccc.....ccccccc..............ccccccccc...cc.................................^",
    "cccccccccccccc.....ccccccc.............ccccccccccc...c..................................^",
@@ -2821972,6 +2821972,18 @@
       "(The Gimmighoul isn't here. It'll be back tomorrow, coin and all.)"
      ]
     }
+   },
+   {
+    "text": "Black Tera Crystal",
+    "action": "MAX_RAID",
+    "no_tag": true,
+    "crystal": "SEVEN_STAR",
+    "seven": true,
+    "condition": [
+     "pd_tera_orb",
+     "beat_paldea_champion",
+     "world:paldea_raids:SEVEN_STAR"
+    ]
    },
    {
     "text": "Outbreak News",
@@ -2825859,11 +2825871,11 @@
        "action": "EVENT",
        "_look": "sheet:b2_c79.png",
        "condition": [
-        "beat_paldea_champion"
+        "pd_homeroom"
        ],
        "event": {
         "lines": [],
-        "world": "paldea_ace",
+        "world": "paldea_classes",
         "desk": true
        }
       }
@@ -2826267,13 +2826279,14 @@
       "action": "EVENT",
       "_look": "sheet:g5_jacq.png",
       "condition": [
-       "pd_homeroom"
+       "pd_homeroom",
+       "not:pd_class_now"
       ],
       "event": {
        "world": "paldea_dex",
        "rewards": "paldea",
        "lines": [
-        "Jacq: Biology, Math and Battle Studies - sign up at the front desk whenever you like.",
+        "Jacq: Seven subjects, six lessons each - sign up for a class at the front desk whenever you like.",
         "Jacq: Now, let's have a look at your Pokedex!"
        ]
       }
@@ -2826400,6 +2826413,209 @@
        "(Ding-dong! \"Would {player_name} please come to the Director's Office? Thank you.\")"
       ],
       "cast": []
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "world:paldea_classes:math"
+      ],
+      "every": true,
+      "cast": [
+       {
+        "sheet": "pd_tyme.png",
+        "from": [
+         14,
+         5
+        ],
+        "to": [
+         14,
+         5
+        ],
+        "lines": [
+         "Ms. Tyme: Take your seats, everyone - class is starting!"
+        ],
+        "stay": true
+       }
+      ],
+      "event": {
+       "lines": [],
+       "world": "paldea_classes",
+       "lesson": "math"
+      }
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "world:paldea_classes:biology"
+      ],
+      "every": true,
+      "cast": [
+       {
+        "sheet": "g5_jacq.png",
+        "from": [
+         14,
+         5
+        ],
+        "to": [
+         14,
+         5
+        ],
+        "lines": [
+         "Mr. Jacq: Take your seats, everyone - class is starting!"
+        ],
+        "stay": true
+       }
+      ],
+      "event": {
+       "lines": [],
+       "world": "paldea_classes",
+       "lesson": "biology"
+      }
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "world:paldea_classes:history"
+      ],
+      "every": true,
+      "cast": [
+       {
+        "sheet": "pd_raifort.png",
+        "from": [
+         14,
+         5
+        ],
+        "to": [
+         14,
+         5
+        ],
+        "lines": [
+         "Ms. Raifort: Take your seats, everyone - class is starting!"
+        ],
+        "stay": true
+       }
+      ],
+      "event": {
+       "lines": [],
+       "world": "paldea_classes",
+       "lesson": "history"
+      }
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "world:paldea_classes:languages"
+      ],
+      "every": true,
+      "cast": [
+       {
+        "sheet": "pd_salvatore.png",
+        "from": [
+         14,
+         5
+        ],
+        "to": [
+         14,
+         5
+        ],
+        "lines": [
+         "Mr. Salvatore: Take your seats, everyone - class is starting!"
+        ],
+        "stay": true
+       }
+      ],
+      "event": {
+       "lines": [],
+       "world": "paldea_classes",
+       "lesson": "languages"
+      }
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "world:paldea_classes:art"
+      ],
+      "every": true,
+      "cast": [
+       {
+        "sheet": "pd_hassel.png",
+        "from": [
+         14,
+         5
+        ],
+        "to": [
+         14,
+         5
+        ],
+        "lines": [
+         "Mr. Hassel: Take your seats, everyone - class is starting!"
+        ],
+        "stay": true
+       }
+      ],
+      "event": {
+       "lines": [],
+       "world": "paldea_classes",
+       "lesson": "art"
+      }
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "world:paldea_classes:home_ec"
+      ],
+      "every": true,
+      "cast": [
+       {
+        "sheet": "pd_saguaro.png",
+        "from": [
+         14,
+         5
+        ],
+        "to": [
+         14,
+         5
+        ],
+        "lines": [
+         "Mr. Saguaro: Take your seats, everyone - class is starting!"
+        ],
+        "stay": true
+       }
+      ],
+      "event": {
+       "lines": [],
+       "world": "paldea_classes",
+       "lesson": "home_ec"
+      }
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "world:paldea_classes:battle"
+      ],
+      "every": true,
+      "cast": [
+       {
+        "sheet": "g5_dendra.png",
+        "from": [
+         14,
+         5
+        ],
+        "to": [
+         14,
+         5
+        ],
+        "lines": [
+         "Ms. Dendra: Take your seats, everyone - class is starting!"
+        ],
+        "stay": true
+       }
+      ],
+      "event": {
+       "lines": [],
+       "world": "paldea_classes",
+       "lesson": "battle"
+      }
      }
     ]
    },
@@ -3074660,7 +3074876,7 @@
      "ccccccccccccccccN......N......N.cccc",
      "ccccccccccccccccN.N.N...........cccc",
      "cccccccccccccccc................cccc",
-     "cccccccccccccccc................cccc",
+     "cccccccccccccccc..............N.cccc",
      "ccccccccccccccc!..N.N.N.N.N.N.N.cccc",
      "cccccccccccccccc................cccc",
      "cccccccccccccccccc.ccccccccccccccccc",
@@ -3077300,6 +3077516,17 @@
        }
       }
      ],
+     {
+      "text": "Reese",
+      "action": "EVENT",
+      "_look": "sheet:g5_student_blueberry_f1.png",
+      "condition": [
+       "pd_bb_club"
+      ],
+      "event": {
+       "world": "paldea_printer"
+      }
+     },
      [
       {
        "text": "Poppy",
