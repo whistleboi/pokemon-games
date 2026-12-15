@@ -960,6 +960,8 @@ STORY_TEXT = {
     "COIN_CASE": "A case for Game Corner coins.",
     "CONTEST_PASS": "Lets you enter Pokemon Contests.",
     "DEVON_SCOPE": "A scope that shows Pokemon you can't see.",
+    "METEORITE_SHARD": "A glowing shard of an old meteorite. Rayquaza is drawn to its power.",
+    "PAIR_OF_TICKETS": "Two tickets to watch the meteor shower at the Mossdeep Space Center.",
     "SILPH_SCOPE": "A scope that shows ghosts for what they really are.",
     "DIPLOMA": "Proof that you completed the Pokedex.",
     "DIVE_GEAR": "Gear for diving under deep water.",

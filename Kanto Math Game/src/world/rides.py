@@ -70,12 +70,14 @@ SEATS = {
     "latias": ((16, 10, lambda x, y: True), (18.5, 18, lambda x, y: x <= 14.5), (15.5, 18, lambda x, y: False)),
     "wailmer": ((16, 12, lambda x, y: True), (17.5, 12.5, lambda x, y: False), (16, 13.5, lambda x, y: False)),
     "kyogre": ((16, 20, lambda x, y: y >= 18), (17.5, 18.5, lambda x, y: False), (15.75, 19.5, lambda x, y: False)),
+    # (12-14, Hoenn G12 D: Mega Rayquaza, the Delta Episode's ride into space - src/states/delta_ride.py; seen from behind)
+    "rayquaza_mega": ((16, 10, lambda x, y: True), (18, 15, lambda x, y: x <= 14), (16, 14, lambda x, y: False)),
 }
-FINE = {"koraidon": 4, "miraidon": 4, "kyogre": 4}   # (sheets 64 of their own pixels across a cell, each this many map pixels; seats still in 32nds)
+FINE = {"koraidon": 4, "miraidon": 4, "kyogre": 4, "rayquaza_mega": 4}   # (sheets 64 of their own pixels across a cell, each this many map pixels; seats still in 32nds)
 # rides with no sheet of their own in rides/: the following-Pokemon sheet of that species (followers/<id>.png)
 SHEETS = {"aerodactyl": 142, "arcanine": 59, "dodrio": 85, "dragonite": 149, "gyarados": 130, "haunter": 93, "kangaskhan": 115,
           "onix": 95, "persian": 53, "rapidash": 78, "rhydon": 112, "snorlax": 143, "starmie": 121, "mantine": 226,
-          "latios": 381, "latias": 380, "wailmer": 320, "kyogre": 382,
+          "latios": 381, "latias": 380, "wailmer": 320, "kyogre": 382, "rayquaza_mega": "384_mega",
           "charizard": 6, "lapras": 131, "machamp": 68, "rhyhorn": 111, "tauros": 128, "sharpedo": 319}   # (these six: for a shiny one)
 # your own lap in your riding picture: so many map pixels under your chin (facing you), or over your feet (side, behind)
 LAP = (15, 9, 12)

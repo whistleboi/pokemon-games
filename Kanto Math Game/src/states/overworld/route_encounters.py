@@ -568,6 +568,18 @@ class RouteEncounters:
             self.show_dialogue(_resolve_lines(self.game, boss_data["lines"]),
                                callback=lambda b=dict(boss_data, lines=None): self.action_challenge_boss(b))
             return
+        if boss_data and boss_data.get("cutscene") == "delta_ride":   # (a 3D cutscene first, then the battle: the Delta Episode's
+            from src.states.delta_ride import DeltaRide                #  ride into space before Deoxys - Hoenn G12 D, 12-14)
+            self.is_progression_paused = True
+            self.hide_menu_buttons()
+
+            def rode(b=dict(boss_data, cutscene=None)):
+                if hasattr(self, "is_resuming"):
+                    self.is_resuming = True
+                self.game.change_state(self)
+                self.action_challenge_boss(b)
+            self.game.change_state(DeltaRide(self.game, rode))
+            return
 
         self.is_progression_paused = False
         self.hide_menu_buttons()
