@@ -110,12 +110,8 @@ class CityState(TownMenu, TownStory, KantoTown, JohtoTown, GameState):
 
         self.yes_btn = Button((0, 0, 0, 0), "YES", game.assets.fonts["small"], None, bg_color=GREEN, visible=False, autosize=False)
         self.no_btn = Button((0, 0, 0, 0), "NO", game.assets.fonts["small"], None, bg_color=RED, visible=False, autosize=False)
-
-        for btn in self.hud_buttons:
-            self.game.ui_manager.add_element(btn)
-
-        self.game.ui_manager.add_element(self.yes_btn)
-        self.game.ui_manager.add_element(self.no_btn)
+        # (12-14: the buttons go on screen in start(), not here - a town built but not shown yet (a return_state)
+        #  left them in the live list, and the MENU button's closure kept the whole town alive: Checks' leak report)
 
     def _open_options(self):
         from src.states.menus import open_difficulty_options
@@ -441,7 +437,7 @@ class CityState(TownMenu, TownStory, KantoTown, JohtoTown, GameState):
                 self.game.story_manager.story_flags["beat_champion"] = True
 
         pygame.event.clear()
-        for btn in self.hud_buttons:
+        for btn in self.hud_buttons + [self.yes_btn, self.no_btn]:
             if btn not in self.game.ui_manager.elements:
                 self.game.ui_manager.add_element(btn)
 
