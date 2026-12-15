@@ -735,4 +735,59 @@ check(_ok and any("Aster" in l for l in said) and any("crushed" in l for l in sa
       f"then Aster snatches the shifter, Zinnia crushes it, takes Courtney's Key Stone and heads for the team's base ({said[:3]})")
 story.story_flags.clear(); story.story_flags.update(_keep); story.inventory.clear(); story.inventory.update(_inv)
 
+print("p) G12 bundle C: the hideout, Steven again, Wallace in Sootopolis, Sky Pillar's five chapters")
+_keep = dict(story.story_flags); _inv = dict(story.inventory)
+for k in [k for k in story.story_flags if k.startswith("delta_")]:
+    story.story_flags.pop(k, None)
+story.story_flags.update({"beat_hoenn_champion": True, "hoenn_version": "ALPHA_SAPPHIRE", "received_pokedex_hoenn": True,
+                          "hoenn_mom_sendoff": True, "move_offer_hoenn": True, "helped_wally": True, "petalburg_center_tour": True,
+                          "seafloor_cavern_cleared": True, "sootopolis_wallace_met": True, "delta_started": True,
+                          "got_meteorite_shard": True, "delta_shifter_crushed": True, "delta_space_center_plan": True,
+                          "delta_space_center_horde_met": True, "delta_space_center_horde": True, "delta_space_center_multi": True,
+                          "delta_shifter_stolen": True, "delta_draconid_story": True})
+for _a in ("HOENN_TEAM_HIDEOUT", "HOENN_SPACE_CENTER", "HOENN_SKY_PILLAR"):
+    story.defeated_trainers.pop(_a, None)
+story.inventory.pop("SHARPEDONITE", None)
+said.clear()
+_go_floor("HOENN_TEAM_HIDEOUT", 2, [18, 2], "LILYCOVE_CITY")
+_r = getattr(g.current_state, "run", None)
+if _r:
+    _r.player = (22, 7); frames(2)
+    g.current_state.run.player = (22, 7)
+    try:
+        g.current_state.step(0, 1)
+    except Exception:
+        pass
+_ok = _play(lambda: story.story_flags.get("delta_hideout_keystone"), 4000, on=_shot_when("grabbed the Key Stone", "scene_delta_hideout"))
+check(_ok and any("Zinnia:" in l for l in said) and any("Archie" in l for l in said) and story.inventory.get("SHARPEDONITE"),
+      f"the hideout (Alpha Sapphire): Zinnia beats Archie, takes his Key Stone and goes; Shelly hands you the Sharpedonite; Steven calls ({said[:2]} {story.inventory.get('SHARPEDONITE')})")
+_scp = [t for t in g.loader.area_data["STORY_PROGRESSION"]["HOENN_SPACE_CENTER"]["trainer_pool"][:3]]
+check(not any(story.trainer_on_map("HOENN_SPACE_CENTER", i, t) for i, t in enumerate(_scp)),
+      f"after the title the Space Center's story grunt, admin and leader are gone - no rematch on the Delta visit ({[t['name'] for t in _scp]})")
+said.clear()
+_go_floor("HOENN_SPACE_CENTER", 1, [13, 2], "MOSSDEEP_CITY")
+_ok = _play(lambda: story.story_flags.get("delta_lorekeeper_told"), 3000, on=_shot_when("Lorekeeper", "scene_delta_lorekeeper"))
+check(_ok and any("Wallace" in l for l in said), f"the Space Center: Steven - only a Lorekeeper opens Sky Pillar; find Wallace ({said[:1]})")
+said.clear()
+t = town("SOOTOPOLIS_CITY", "HOENN_ROUTE_126")
+t.player = t.anim_from = (29, 8); t.anim = 0; t.walk_goal = None; frames(2)
+t.step(0, -1)
+_ok = _tplay(lambda: story.story_flags.get("delta_wallace_sootopolis"), on=_shot_when("Draconids", "scene_delta_wallace_sootopolis"))
+check(_ok and any("Wallace:" in l for l in said), f"Sootopolis: Wallace by the Cave of Origin will open Sky Pillar ({getattr(g.current_state, 'player', None)} {said[:1]})")
+_o = find_opt("HOENN_ROUTE_131", "BATTLE WALLACE") if "find_opt" in globals() else None
+story.story_flags["delta_wallace_131"] = True
+for _n, (_fl, _at, _d) in enumerate(((2, [11, 7], (0, -1)), (3, [5, 2], (-1, 0)), (4, [9, 4], (1, 0)), (5, [7, 2], (-1, 0)),
+                                     (6, [9, 3], (1, 0))), 1):
+    said.clear()
+    _go_floor("HOENN_SKY_PILLAR", _fl, _at, "HOENN_ROUTE_131")
+    try:
+        g.current_state.run.player = tuple(_at); frames(1)
+        g.current_state.step(*_d)
+    except Exception:
+        pass
+    _ok = _play(lambda: story.story_flags.get("delta_pillar_ch%d" % _n), 3000,
+                on=_shot_when("Zinnia:", "scene_delta_pillar_%d" % _n))
+    check(_ok and any("Zinnia:" in l for l in said), f"Sky Pillar floor {_fl - 1}F: Zinnia's chapter {_n} of the Draconids' story ({said[:1]})")
+story.story_flags.clear(); story.story_flags.update(_keep); story.inventory.clear(); story.inventory.update(_inv)
+
 print(f"\n##### {fails} failures")

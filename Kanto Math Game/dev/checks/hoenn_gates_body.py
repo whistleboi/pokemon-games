@@ -227,6 +227,9 @@ STEPS = [
     ("delta_horde_met", ["delta_space_center_horde_met"], [], 8),   # (the grunts' scene seen: they stand there for a retry)
     ("delta_horde", ["delta_space_center_horde"], [], 8),
     ("delta_mossdeep", ["delta_space_center_multi", "delta_shifter_crushed"], [], 8),   # (G12 B: the Space Center's Multi Battle, the shifter crushed)
+    ("delta_hideout", ["delta_hideout_keystone"], [], 8),   # (G12 C: Zinnia takes the leader's Key Stone; his Mega Stone is yours)
+    ("delta_lorekeeper", ["delta_lorekeeper_told"], [], 8),
+    ("delta_wallace_soot", ["delta_wallace_sootopolis"], [], 8),
     ("delta_wallace", ["delta_wallace_131"], [], 8),
 ]
 _NAMES = [s[0] for s in STEPS]
@@ -1562,7 +1565,7 @@ def g59():
     chain = [("PETALBURG_CITY", "HOENN_ROUTE_102", "Battle Courtney", "delta_admin_met", "delta_courtney_petalburg"),   # (G12: this version's admin only -
              ("HOENN_GRANITE_CAVE", "HOENN_ROUTE_106", "BATTLE ZINNIA", "delta_zinnia_met", "delta_zinnia_granite"),   #  Courtney in Omega Ruby)
              ("RUSTBORO_CITY", "HOENN_ROUTE_104", "Team Magma Grunt (Devon 1)", "delta_draconid", "h4_rustboro_city_delta_grunt_1"),   # (G12 B: after Meteor Falls)
-             ("HOENN_ROUTE_131", "PACIFIDLOG_TOWN", "BATTLE WALLACE", "delta_mossdeep", "delta_wallace_131")]
+             ("HOENN_ROUTE_131", "PACIFIDLOG_TOWN", "BATTLE WALLACE", "delta_wallace_soot", "delta_wallace_131")]   # (G12 C: after Sootopolis)
     for key, came, text, step, flag in chain:
         for which, also in (("before", False), ("after", True)):
             at(step, also=also)

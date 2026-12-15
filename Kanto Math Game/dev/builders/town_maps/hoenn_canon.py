@@ -1134,6 +1134,7 @@ def _oras_scenes(maps):
 
     _delta_a(maps)
     _delta_b(maps)
+    _delta_c(maps)
     for _m in maps.values():   # (the Delta scenes' people speak again and stay on - "as" without "stay" would walk them off
         for _part in [_m] + list((_m.get("rooms") or {}).values()) + list(_m.get("floors") or []):   # after their line)
             for _sc in _part.get("scenes") or []:
@@ -1382,6 +1383,111 @@ def _delta_b(maps):
                     "Scientist: It controls the Link Cable! Without it the rocket plan can't work.",
                     "Scientist: I think they're heading for the Space Center in Mossdeep - and Steven's there!"]},
                 {"as": 0, "path": [[11, 16], [11, 15]]}, {"as": 0}]})
+
+
+def _delta_c(maps):
+    """G12 bundle C (12-14): the Delta Episode from the hideout to Sky Pillar's five floors (ORAS zone 97 script 1, the
+    Space Center, Sootopolis zone 20, Route 131 zone 60, Sky Pillar zone 176). Lines in our own words."""
+    m = maps.get("HOENN_TEAM_HIDEOUT")
+    if m and len(m.get("floors") or []) > 2:
+        # The leader's room (ORAS zone 97 script 1): Zinnia has just beaten this version's leader; she snatches his Key
+        # Stone, tells you to follow her to the old sealed tower and goes. The leader has his admin hand you his Mega Stone,
+        # then Steven calls. ORAS's room onto B2F's east room, round the spot Matt stood in.
+        f2 = m["floors"][2]
+        for ver, stone, name in (("OMEGA_RUBY", "CAMERUPTITE", "Cameruptite"), ("ALPHA_SAPPHIRE", "SHARPEDONITE", "Sharpedonite")):
+            f2.setdefault("scenes", []).append({
+                "trigger": {"zone": [15, 2, 33, 9]}, "condition": ["delta_shifter_crushed", "hoenn_version:" + ver, "not:delta_hideout_keystone"],
+                "flag": "delta_hideout_keystone", "oras": [97, 1], "cast": [
+                    {"sheet": "@leader", "from": [24, 12], "to": [24, 12], "face": "u", "stay": True, "look": [24, 11]},
+                    {"sheet": "@admin_a", "from": [26, 12], "to": [26, 12], "face": "l", "stay": True, "concurrent": True},
+                    {"sheet": "g5_zinnia.png", "from": [24, 11], "to": [24, 11], "face": "d", "stay": True, "concurrent": True},
+                    {"sheet": "mon:293", "from": [25, 11], "to": [25, 11], "face": "d", "stay": True, "concurrent": True},
+                    {"as": 0, "lines": ["{leader}: Ngh... Beaten - by her?!"]},
+                    {"as": 2, "lines": ["Zinnia: And the winner is... me! Nice work, Aster."]},
+                    {"as": 3, "cry": 293, "lines": ["Aster: Murrr! Murrr!"]},
+                    {"as": 2, "face": "u", "emote": True, "lines": [
+                        "Zinnia: Oh, hey, {player_name}! Don't just stand there - come say hi."]},
+                    {"as": 0, "emote": True, "lines": ["{leader}: You?! What are you doing here?"]},
+                    {"as": 2, "face": "d", "lines": [
+                        "Zinnia: A minute too late, I'm afraid.",
+                        "Zinnia grabbed the Key Stone from {leader}!"]},
+                    {"as": 1, "emote": True, "lines": ["{admin}: {leader}! Are you all right?"]},
+                    {"as": 2, "face": "u", "lines": [
+                        "Zinnia: That's every piece, Aster. Now we can call Rayquaza down.",
+                        "Zinnia: Come after me, {player_name}. I'll be at the old tower that's been sealed since ancient times.",
+                        "Zinnia: Don't know it? Ask your old Champion. See you there!"]},
+                    {"as": 2, "path": [[23, 11], [20, 11], [17, 11], [16, 11]]},
+                    {"as": 3, "path": [[25, 10], [21, 10], [17, 10], [16, 10]], "concurrent": True},
+                    {"as": 2}, {"as": 3},
+                    {"as": 0, "face": "u", "lines": [
+                        "{leader}: Hmph. What use is a Mega Stone without a Key Stone to go with it?",
+                        "{leader}: {admin}. Give the kid my " + name + "."]},
+                    {"as": 1, "face": "u", "lines": [
+                        "{admin}: ...Are you sure? ...All right. Here."],
+                     "event": {"lines": ["You received the " + name + "!"], "gift_item": {stone: 1}}},
+                    {"as": 0, "lines": [
+                        "{leader}: That woman is no ordinary Trainer. Whatever she's after, you're the one who can stop her."]},
+                    {"you_by": [], "lines": [
+                        "Your PokeNav Plus rings: an Entry Call!",
+                        "Steven: {player_name}! Are you all right? ...She took the Key Stone, and spoke of an old sealed tower?",
+                        "Steven: I think I see now. Meet me at the Space Center in Mossdeep."]}]})
+    m = maps.get("HOENN_SPACE_CENTER")
+    if m and len(m.get("floors") or []) > 1:
+        # Steven again on 2F: only a Lorekeeper can open Sky Pillar - and Wallace is one. Find him at the Cave of Origin.
+        m["floors"][1].setdefault("scenes", []).append({
+            "trigger": "enter", "condition": ["delta_hideout_keystone", "not:delta_lorekeeper_told"], "flag": "delta_lorekeeper_told",
+            "cast": [
+                {"sheet": "em_134.png", "from": [14, 4], "to": "player", "stay": True, "lines": [
+                    "Steven: Thank you for coming, {player_name}. The tower Zinnia spoke of must be Sky Pillar.",
+                    "Steven: It has been sealed for ages. Only a Lorekeeper - one who keeps the old knowledge - can open it.",
+                    "Steven: Wallace is one of them. He should be at the Cave of Origin in Sootopolis City.",
+                    "Steven: I'll stay here with the professor and work on another way to stop the meteoroid. Zinnia is yours. Good luck!"]},
+                {"as": 0, "path": [[14, 3], [14, 4], [14, 5]]}, {"as": 0}]})
+    m = maps.get("SOOTOPOLIS_CITY")
+    if m:
+        # Outside the Cave of Origin (ORAS zone 20 script 1): Wallace, of Sootopolis's old line, will open Sky Pillar for
+        # you - an altar to Rayquaza on one of Route 131's islets - and goes ahead.
+        m.setdefault("scenes", []).append({
+            "trigger": {"zone": [21, 5, 33, 9]}, "condition": ["delta_lorekeeper_told", "not:delta_wallace_sootopolis"],
+            "flag": "delta_wallace_sootopolis", "oras": [20, 1], "cast": [
+                {"sheet": "g5_hoenn_wallace.png", "from": [25, 3], "to": "player", "emote": True, "stay": True, "lines": [
+                    "Wallace: {player_name}. Steven told me you'd come.",
+                    "Wallace: My family descends from Sootopolis's first people. I can open the way into Sky Pillar for you.",
+                    "Wallace: The tower is an altar raised to Rayquaza. Only the Draconids know how to call it down.",
+                    "Wallace: It stands on a small islet on Route 131. I'll go ahead and break the seal - follow when you're ready."]},
+                {"as": 0, "path": [[25, 4], [25, 3]]}, {"as": 0}]})
+    m = maps.get("HOENN_SKY_PILLAR")
+    if m and len(m.get("floors") or []) > 6:
+        # Sky Pillar 1F-5F (ORAS zone 176): Zinnia waits on each floor and tells the next part of the Draconids' story,
+        # then climbs on ahead. ORAS's one tall room onto Emerald's five small floors.
+        chapters = [
+            (2, {"zone": [9, 2, 13, 6]}, [10, 3], [[10, 2]], [
+                "Zinnia: Long ago, the world brimmed with energy, and Primal Groudon and Primal Kyogre fought over it without end.",
+                "Zinnia: People could only watch as disaster followed disaster.",
+                "Zinnia: Then a rain of meteoroids fell from the dark beyond the sky - onto a waterfall where a tribe of dragon tamers lived..."]),
+            (3, {"zone": [0, 2, 4, 6]}, [2, 4], [[2, 3], [2, 2], [3, 2]], [
+                "Zinnia: The fallen stones shone like rainbows, as if alive. Drawn by that light, a Pokemon glowing emerald came down from the heavens.",
+                "Zinnia: Rayquaza. It overpowered both Primal Pokemon, and peace returned. The people called it their savior.",
+                "Zinnia: A thousand years on, a far bigger meteoroid struck the sea. The crater it left became Sootopolis."]),
+            (4, {"zone": [10, 2, 13, 5]}, [12, 3], [[12, 2], [11, 2]], [
+                "Zinnia: That strike split the land, and natural energy poured out. The Primal pair woke again, hungry for it.",
+                "Zinnia: The people remembered, and wished for the emerald Pokemon. The great Meteorite in Sootopolis blazed like a Key Stone.",
+                "Zinnia: Rayquaza came again - and as the people prayed, it changed, wrapped in light, into a form beyond anything known."]),
+            (5, {"zone": [2, 2, 6, 3]}, [4, 2], [[3, 2]], [
+                "Zinnia: Its golden streamers filled the sky. The wind and emerald light drained the Primal pair, and they sank away into land and sea.",
+                "Zinnia: A tall stranger from a distant land saw it all, and named it Delta - born of the world's turmoil, calming it through people's wishes and the stones.",
+                "Zinnia: So the Draconids built this tower to hold the rainbow stone, and painted their history on its walls."]),
+            (6, {"zone": [10, 2, 13, 4]}, [12, 3], [[11, 3], [10, 3], [10, 2]], [
+                "Zinnia: A thousand years of peace followed. But the Draconids knew their history turns in circles.",
+                "Zinnia: They foretold another meteoroid - bigger than any before, big enough to end the world.",
+                "Zinnia: The Lorekeepers' answer: call Rayquaza down before it strikes. That's why I'm here."])]
+        for n, (fl, trig, at, way, lines) in enumerate(chapters, 1):
+            flag = "delta_pillar_ch%d" % n
+            m["floors"][fl].setdefault("scenes", []).append({
+                "trigger": trig, "condition": ["delta_wallace_131", "not:" + flag] + (["delta_pillar_ch%d" % (n - 1)] if n > 1 else []),
+                "flag": flag, "oras": [176, n], "cast": [
+                    {"sheet": "g5_zinnia.png", "from": at, "to": at, "face": "d", "stay": True, "look": at, "lines": lines},
+                    {"as": 0, "path": way}, {"as": 0, "look": "you"}]})
 
 
 def apply(maps):
