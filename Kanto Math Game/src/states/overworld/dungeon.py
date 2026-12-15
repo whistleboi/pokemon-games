@@ -2758,6 +2758,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         """(landing, "jump" | "glide") over the steep face beside you that way on Koraidon / Miraidon, where it's clear to
         land, or None (src/world/paldea_rides.py)."""
         from src.world import paldea_rides as _pr
+        from src.world import hisui_rides as _hr   # (Hisui: off a high edge, Braviary's glide - canon gaps G6, 12-14)
+        if hasattr(self, "run") and _hr.can_glide(self.game.story_manager):
+            _gl = _hr.glide(self, at, dx, dy)
+            return (_gl, "glide") if _gl else None
         if not _pr.here(self.game.story_manager) or not hasattr(self, "run"):
             return None
         f = self.run.floor

@@ -26,6 +26,9 @@ def tick(ds):
         area = area_of(ds)
         hisui_distortions.tick(ds, area)
         _outbreak(ds, area)
+        from src.world import hisui_craft
+        hisui_craft.field(ds)   # (the crafting materials lying about, back each day: G4)
+        _glide(ds)
     except Exception:
         pass
 
@@ -65,3 +68,22 @@ def _outbreak(ds, area):
         m = Mover("wild", at[0], at[1], p)
         m.temper = "wander"
         f.movers.append(m)
+
+
+def _glide(ds):
+    """Braviary's glide (G6): once you're off, it lasts by how far it goes, Braviary under you; landed, on foot again."""
+    from src.world import hisui_rides
+    story = ds.game.story_manager
+    a = getattr(ds, "_air", None)
+    if a and getattr(ds, "anim", 0) > 0 and a.get("kind") == "glide":
+        if not a.get("_hisui"):
+            n = hisui_rides.glide_frames(a["from"], a["to"])
+            if n > a["n"]:
+                ds.anim += n - a["n"]
+                a["n"] = n
+            a["_hisui"] = True
+            a["arc"] = 0.25   # (a long, flat glide: hardly a rise)
+            story.story_flags[hisui_rides.GLIDING] = True
+    elif story.story_flags.get(hisui_rides.GLIDING):
+        story.story_flags.pop(hisui_rides.GLIDING, None)
+

@@ -25,6 +25,21 @@ ICONS = {
     "GRIT_DUST": 1759, "GRIT_GRAVEL": 1760, "GRIT_PEBBLE": 1761, "GRIT_ROCK": 1762,
     "SEED_OF_MASTERY": 1621,
     "STICKY_GLOB": 1690, "SPOILED_APRICORN": 1688, "BALL_OF_MUD": 1684, "CASTER_FERN": 1620,
+    # (G4 crafting, 12-14: the materials, the crafted goods new to us, the Crafting Kit)
+    "APRICORN": 1613, "TUMBLESTONE": 1628, "BLACK_TUMBLESTONE": 1681, "SKY_TUMBLESTONE": 1682,
+    "IRON_CHUNK": 1679, "WOOD": 1637, "CAKE_LURE_BASE": 1709, "SPRINGY_MUSHROOM": 1635,
+    "DAZZLING_HONEY": 1632, "HEARTY_GRAINS": 1633, "PLUMP_BEANS": 1634, "CRUNCHY_SALT": 1636,
+    "SOOTFOOT_ROOT": 1687, "POP_POD": 1686, "MEDICINAL_LEEK": 1694, "VIVICHOKE": 1695,
+    "PEP_UP_PLANT": 1696, "BUGWORT": 1651, "KINGS_LEAF": 1638, "SWORDCAP": 1701,
+    "IRON_BARKTONGUE": 1702, "DIRESHROOM": 1704, "DOPPEL_BONNETS": 1703, "CANDY_TRUFFLE": 1708,
+    "SAND_RADISH": 1705, "HOPO_BERRY": 1754, "REMEDY": 1630, "FINE_REMEDY": 1631,
+    "SUPERB_REMEDY": 1755, "JUBILIFE_MUFFIN": 1614, "AUX_POWER": 1756, "AUX_GUARD": 1757,
+    "AUX_EVASION": 1758, "AUX_POWERGUARD": 1615, "SALT_CAKE": 1728, "SWAP_SNACK": 1619,
+    "CHOICE_DUMPLING": 1617, "TWICE_SPICED_RADISH": 1618, "CRAFTING_KIT": 1782,
+    # (crafted goods with no picture till now - the Star Piece, Old Gateau and Max Elixir too: PLA's icons for every region)
+    "SMOKE_BOMB": 1717, "SCATTER_BANG": 1716, "STAR_PIECE": 91, "MUSHROOM_CAKE": 1727,
+    "HONEY_CAKE": 1724, "GRAIN_CAKE": 1725, "BEAN_CAKE": 1726, "OLD_GATEAU": 54,
+    "MAX_ELIXIR": 41, "STEALTH_SPRAY": 1693,
 }
 
 
@@ -67,15 +82,28 @@ def figures():
     raw = open(p, encoding="utf-8", newline="").read()
     fig = json.loads(raw).get("figures", {})
     eol = "\r\n" if "\r\n" in raw else "\n"
-    new = [key + ":Lost Satchel" for key in hisui.SATCHEL_MAPS if key + ":Lost Satchel" not in fig]
+    new = [(key + ":Lost Satchel", '{"item": "LOST_SATCHEL"}') for key in hisui.SATCHEL_MAPS if key + ":Lost Satchel" not in fig]
+    # (G4: the camps' crafting benches, drawn as the Crafting Kit - their 3D bench is part of the camp's scenery, not a thing
+    #  we can point at; the Craftworks' is Anvin's CRAFT)
+    tm = json.load(open(os.path.join(GAME, "assets", "data", "town_maps.json"), encoding="utf-8"))
+    for key, m in tm.items():
+        if not isinstance(m, dict) or m.get("region", "HISUI") != "HISUI":
+            continue
+        for k2, mm in [(key, m)]:
+            for o in mm.get("people", []):
+                for c in (o if isinstance(o, list) else [o]):
+                    if isinstance(c, dict) and (c.get("event") or {}).get("craft") and (c.get("event") or {}).get("world") == "hisui_craft":
+                        name = key + ":Crafting bench"
+                        if name not in fig and name not in dict(new):
+                            new.append((name, '{"item": "CRAFTING_KIT"}'))
     n = len(new)
     if n:   # (written in as lines of their own, so the rest of the shared file stays as it is)
         head = '  "figures": {' + eol
         at = raw.index(head) + len(head)
-        raw = raw[:at] + "".join('    "%s": {"item": "LOST_SATCHEL"},%s' % (k, eol) for k in new) + raw[at:]
+        raw = raw[:at] + "".join('    "%s": %s,%s' % (k, v, eol) for k, v in new) + raw[at:]
         json.loads(raw)
         open(p, "w", encoding="utf-8", newline="").write(raw)
-    print("%d satchel figures added (%d maps)" % (n, len(hisui.SATCHEL_MAPS)))
+    print("%d satchel / bench figures added (%d satchel maps)" % (n, len(hisui.SATCHEL_MAPS)))
 
 
 if __name__ == "__main__":
