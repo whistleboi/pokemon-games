@@ -1154,22 +1154,16 @@ Every line above was sorted against main 0b53e902d; the sorted list and Jordan's
 - (Done, G14 12-15: Perrin's photo survey, Clavell's talks in place of a get-together, the last three dens.)
 - Built 12-15: walked towns, routes and caves show the meal going, its steps left and each power under the small map (meals.draw_corner; checked in paldea_meals).
 
-## Gap G14 (12-15, paldea-2): Perrin's photo survey, three Titan dens, Director Clavell's talks
-- Salandit: Scarlet puts three families in caves under the Timeless Woods, which our map has no floor for. One stands on the ground right above its cave; the other two (npc_kuma_fieldwork_poke_002a, 002c) are left out.
-- The shy Pokemon run at 3 tiles (6 m), a clear photo needs 8-13 tiles by the Pokemon's size, and Duskull show 5 seconds in 8: our numbers, Scarlet's are in its scripts.
-- Photos are taken with a PHOTO button, aimed for you at the nearest Pokemon you face; Scarlet's free camera isn't built. Ending the survey early keeps your photos (Scarlet's rule not checked).
-- Two Pokemon in one photo (Scarlet has a line for Volbeat with Illumise) count one at a time.
-- Perrin's search for the Beast is one walk north from her camp: you go alone and she catches up at its spot; in Scarlet you walk there together after another wait in the tent.
-- The den doors stand in front of the file's mouths; the Asado Desert and Casseroya ones face north, away from the usual camera, so each den has a name tag.
-- The sandwich in each den is told in lines, as in the first two dens: Arven's cooking isn't animated.
-- Clavell's second and third talks start after two and four of Team Star's bosses (Gamer Journalist's guide: every couple of bosses); Scarlet's own triggers not read from the file.
-- Skwovet's photo is half hidden by a branch at Scarlet's own spot; the other 14 kinds frame well.
-
 ## Jordan's sign-off answers (region-paldea, 12-15)
 - League Points at Marts and item shops: Paldea's only; machines' sellers and selling stay money. Peachy's refuses them till the day after three offers.
 - The fourth auction leaves out the Prison Bottle: there is no Hoopa Unbound form in the game. Our own price band (500-4,000 a bid step's start) is a guess.
 - Atticus: Scarlet sells his suits one at a time; ours sells both at $100,000 each, on Sprites' two sheets for every character (players_ninja).
-- The seven "missing" coaches: Bulbapedia has 23 special coaches, the same 23 we have. The file's other seven (Cyrano, Kieran, Carmine, Drayton, Lacey, Amarys, Crispin) are battled in our Club Room. Not built: each coach's trade after three visits, the first-battle gifts and the number of trades that unlock the next.
+- The seven "missing" coaches: Bulbapedia has 23 special coaches, the same 23 we have. The file's other seven (Cyrano, Kieran, Carmine, Drayton, Lacey, Amarys, Crispin) are battled in our Club Room.
+- The Club Room's trades, first gifts and unlocks (built 12-15: src/world/paldea_coaches.py, from Scarlet's tables by kanto_handoff coach_trades.py). Ours, to look at:
+  - A visit is a day: Scarlet's coaches come two at a time for three hours or more; ours stay for good, so a day's win counts as a visit.
+  - Sixteen first gifts can't be given, as nothing here wears or shows them: phone cases (Brassius, Iono, Arven, Kieran), clothes (Ryme, Clavell, Jacq, Geeta, Lacey, Drayton, Carmine), emotes (Hassel, Miriam, Amarys) and sandwich picks (Penny, Crispin). Their first win pays one of Scarlet's random rewards.
+  - The random rewards are even: the file gives no odds. Traded Pokemon get our two perfect IVs at least, as every Pokemon here does.
+  - Director Cyrano now waits for ten trades, as in Scarlet, not ten coaches.
 - Wild Tera Pokemon: the 110 spots of Scarlet's file and the 12 Stellar crystals, back every midnight (Scarlet: half the days). The jewel breaks at 20% of its HP and no Ball can be thrown before. Scarlet also shows them glowing and puts a crystal on their head: ours show the file's Tera Type icon over the head.
 - Tera Raids: one black 6-star crystal a day in each land (Paldea, Kitakami, the Terarium) after ten 4- or 5-star wins past the Ace Tournament; Jacq's phone call in our words. 7-star raids came over the internet in Scarlet: ours stay the weekly crystal.
 - The mainland by version: who is whose and the weights are the file's; the places are the file's twins' and Bulbapedia's pages. Times of day (Drifloon and Misdreavus at night only) aren't used, as for the rest of our pools. One outbreak a day is of the other version's own land Pokemon; its sea ones (Skrelp, Clauncher) come in raids.
@@ -1180,3 +1174,13 @@ Every line above was sorted against main 0b53e902d; the sorted list and Jordan's
 - Fixed: a solid model in the way ("prop:") wasn't drawn on routes, only in towns: the Loyal Three Monument and Alola Route 15's sea rocks.
 - Fixed before it went out: a Pokemon standing on water made its whole map work out its heights again (Casseroya: minutes). A map's "wet" list keeps the tile water.
 - To look at: no falling water seen at Cascarrafa from the channel (77,69); white gaps where the sea meets South Province (Area Six); the Dreaded Den's black surroundings and flat ground; Area Zero's hard white cloud edge. Jordan has the pictures (PALDEA_LOOKS_12-15.md in the hub's notes).
+## Gap G14 (12-15, paldea-2): Perrin's photo survey, three Titan dens, Director Clavell's talks
+- Salandit: Scarlet puts three families in caves under the Timeless Woods, which our map has no floor for. One stands on the ground right above its cave; the other two (npc_kuma_fieldwork_poke_002a, 002c) are left out.
+- The shy Pokemon run at 3 tiles (6 m), a clear photo needs 8-13 tiles by the Pokemon's size, and Duskull show 5 seconds in 8: our numbers, Scarlet's are in its scripts.
+- Photos are taken with a PHOTO button, aimed for you at the nearest Pokemon you face; Scarlet's free camera isn't built. Ending the survey early keeps your photos (Scarlet's rule not checked).
+- Two Pokemon in one photo (Scarlet has a line for Volbeat with Illumise) count one at a time.
+- Perrin's search for the Beast is one walk north from her camp: you go alone and she catches up at its spot; in Scarlet you walk there together after another wait in the tent.
+- The den doors stand in front of the file's mouths; the Asado Desert and Casseroya ones face north, away from the usual camera, so each den has a name tag.
+- The sandwich in each den is told in lines, as in the first two dens: Arven's cooking isn't animated.
+- Clavell's second and third talks start after two and four of Team Star's bosses (Gamer Journalist's guide: every couple of bosses); Scarlet's own triggers not read from the file.
+- Skwovet's photo is half hidden by a branch at Scarlet's own spot; the other 14 kinds frame well.

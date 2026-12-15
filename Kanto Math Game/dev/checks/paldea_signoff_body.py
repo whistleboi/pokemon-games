@@ -117,10 +117,7 @@ check(int(u.id) in (892, 8005) and story.inventory["SCROLL_OF_WATERS"] == 0, f"K
 
 print("4) Atticus's ninja suits")
 flags["pd_atticus"] = flags["pd_ud_done"] = True
-real = paldea_ninja.sheets
-if not real(g):   # (the Sprites lane's sheets aren't on this branch yet: any two sheets stand in for the test)
-    print("   (stand-in sheets)")
-    paldea_ninja.sheets = lambda game: {"male": "g5_atticus.png", "female": "pd_kofu.png"}
+check(paldea_ninja.sheets(g) == {"male": "g5_ninja_m.png", "female": "g5_ninja_f.png"}, "the two suits' sheets")
 from src.states.overworld.dungeon import player_sheet
 own = player_sheet(g)
 story.money = 150000
@@ -153,7 +150,6 @@ check(player_sheet(g) == own, "and off again")
 settle(60); paldea_ninja.event(g.current_state, {}, [], None)
 pick("SUIT (M)")
 check(story.money == 50000 and player_sheet(g) == own, "the other one: not enough money")
-paldea_ninja.sheets = real
 
 print("5) who stands where")
 T = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
@@ -333,6 +329,108 @@ for side, theirs in (("SCARLET", V_ - S_), ("VIOLET", S_ - V_)):
     seen = {s for t in days for s in t.values() if str(s) in theirs}
     check(min(n) == max(n) == 1 and len(seen) >= 8, f"{side.title()}: one outbreak a day of the other version's own ({len(seen)} kinds in 30 days)")
 flags["paldea_version"] = "SCARLET"
+
+print("11) the Club Room's visitors: first gifts, trades after three visits, who waits for how many trades")
+from src.world import paldea_coaches as pc, blueberry_club as bbc, battle_points as bpl, paldea_teachers as pt, kalos_pss as pss
+from src.states.overworld.common import _start_event_battle
+from src.world import galar_marks as gm
+from src.pokemon import abilities as abl, natures
+for k in [k for k in flags if k.startswith(("pd_bb_c", "pd_bb_re_")) or k in (pc.KEY, pt.FLAG)]:
+    flags.pop(k)
+flags["pd_mochi_done"] = flags["pd_bb_club"] = True
+D = pc.data()
+check(len(D["trades"]) == 30 and {k for k, *_ in bbc.COACHES} <= set(D["trades"]) and len(D["random"]) == 14, "30 trades, 14 random rewards")
+for who in D["trades"]:
+    m, t = pc.make(g, who), D["trades"][who]
+    ok = (int(m.id) == t["id"] and m.level == t["level"] and natures.of(m) == t["nature"] and all(v in (t["ivs"][k_], 31) for k_, v in m.ivs.items()) and m.moves == t["moves"]
+          and m.tera_type == t["tera"] and m.gender == t["gender"] and abl.ability(g, m))
+    rec = story._pokemon_record(m)
+    b = story._load_pokemon(json.loads(json.dumps(rec)), g.loader)
+    same = (b.name, b.types, b.level, b.ivs, b.moves, b.tera_type, b.gender, natures.of(b), b.ribbons, b.traded, b.is_shiny, b.ability_slot)
+    was = (m.name, m.types, m.level, m.ivs, m.moves, m.tera_type, m.gender, natures.of(m), m.ribbons, m.traded, m.is_shiny, m.ability_slot)
+    if not (ok and same == was):
+        check(False, f"{who}'s {m.name} ({m.id}) as Scarlet has it, and after a save {ok} {[(x, y) for x, y in zip(was, same) if x != y]}")
+check(pc.make(g, "nemona").types == ["FIGHTING"] and pc.make(g, "cyrano").is_shiny and abl.ability(g, pc.make(g, "miriam")) == "REGENERATOR",
+      f"Nemona's Combat Breed {pc.make(g, 'nemona').types}, Cyrano's shiny Blitzle, Miriam's Regenerator {abl.ability(g, pc.make(g, 'miriam'))}")
+check(gm.named(pc.make(g, "rika")) == "Rika's WOOPER", gm.named(pc.make(g, "rika")))
+# who may come
+bpl.add_bp(story, 9000)
+check(all(bbc.ready(story, k) for k in "katy brassius iono kofu larry ryme tulip grusha nemona arven penny".split()), "eight from the start, three after Mochi Mayhem")
+check("3 trades" in bbc.invite(story, "clavell") and "5 trades" in bbc.invite(story, "rika") and "8 trades" in bbc.invite(story, "geeta")
+      and not bbc.invited(story), "the others wait for trades")
+club = lambda: T["TERARIUM_CENTRAL_PLAZA"]["rooms"]["club"]
+opt = lambda name: [o for o in flat(club()["people"]) if o.get("text") == name]
+holds = lambda c: not holds(c[4:]) if c.startswith("not:") else bool(flags.get(c) or (":" in c and story.special_condition(c)))
+now_ = lambda name: next((o for o in opt(name) if all(holds(c) for c in o.get("condition") or [])), None)
+check(all(any((o.get("event") or {}).get("who") for o in opt(n)) for n in ("Katy", "Lacey", "Kieran", "Director Cyrano")), "each has the trade to offer")
+bbc.invite(story, "katy")
+
+
+def win_day(name, who):
+    """A day's battle with them, won: what it paid."""
+    o = now_(name)
+    info = dict(o["event"]["battle"])
+    intro = _start_event_battle(g, "TERARIUM_CENTRAL_PLAZA", info, None)
+    b = getattr(intro, "next_state", None) or intro
+    b.after_battle(b, False)
+    n0 = pc.visits(story, who)
+    b.after_battle(b, True)
+    flags["pd_bb_cbeat_" + who] = True
+    return dict(b.__dict__.get("rewards") or info.get("rewards") or {}), n0, pc.visits(story, who)
+
+
+_day = pc.today
+got_, n0, n1 = win_day("Katy", "katy")
+check(got_.get("SWEET_HERBA_MYSTICA") == 3 and (n0, n1) == (0, 1), f"Katy's first: three Sweet Herba Mystica, a loss no visit {got_} {n0} {n1}")
+pays = []
+for i in (2, 3):
+    check(now_("Katy")["event"].get("world") != "paldea_coaches", f"visit {i}: no trade yet")
+    pc.today = lambda i=i: "2027-02-%02d" % i
+    pays.append(win_day("Katy", "katy")[0])
+R = {a: b for a, b in D["random"]}
+check(all(len(set(p) & set(R)) == 1 and "SWEET_HERBA_MYSTICA" not in p for p in pays) and pc.visits(story, "katy") == 3, f"then a random one each time {pays}")
+check(now_("Katy")["event"] == {"world": "paldea_coaches", "who": "katy", "name": "Katy"}, "after three visits: the trade")
+# the trade, through its menus
+story.player_team = [mon(25), mon(150), mon(16)]
+story.player_team[2].is_shiny = True
+story.pc_pokemon = [mon(19)]
+st = town("TERARIUM_CENTRAL_PLAZA", tuple(club()["landings"][0]), room="club"); settle(30)
+pc.event(st, now_("Katy")["event"], [], lambda l: said.extend(l))
+rows(); settle(10)
+check("LV. 15 COMBEE" in g.current_state.title, g.current_state.title)
+shot("coach_trade")
+g.current_state.pick("yes"); settle(20)
+check([r.split(" Lv")[0] for r in rows()] == ["Pikachu", "Rattata"], f"not Mewtwo, not the shiny Pidgey {rows()}")
+shot("coach_trade_pick")
+pick("Pikachu")
+k_ = story.player_team[0]
+check(int(k_.id) == 415 and k_.traded and pc.trades(story) == 1 and now_("Katy")["event"].get("world") is None, f"Pikachu for Combee; no second trade {k_.name} {said[-2:]}")
+pc.event(g.current_state, {"who": "katy"}, [], lambda l: None)
+check(pc.swap(g, "katy", "pc", 0) is None, "nor by asking again")
+# "not now": the battle instead, the offer again tomorrow
+flags[pc.KEY]["lacey"] = {"n": 3}
+check(now_("Lacey")["event"].get("who") == "lacey", "Lacey offers hers")
+settle(80); pc.event(g.current_state, now_("Lacey")["event"], [], lambda l: None); until(("PickListState",)); g.current_state.pick(None); settle(20)
+check(now_("Lacey")["event"].get("battle") and not pc.traded(story, "lacey"), "not now: today's battle")
+pc.today = lambda: "2027-02-09"
+check(now_("Lacey")["event"].get("who") == "lacey", "tomorrow the offer again")
+for k, n in (("lacey", 2), ("iono", 3), ("kofu", 4), ("larry", 5)):
+    flags[pc.KEY][k] = {"n": 3, "traded": 1}
+    if n == 3:
+        check(bbc.ready(story, "clavell") and bbc.ready(story, "jacq") and not bbc.ready(story, "rika"), "three trades: Clavell and Jacq")
+        check("know you better" in bbc.invite(story, "tyme"), "Ms. Tyme wants to be friends first")
+        flags.setdefault(pt.FLAG, {})["tyme"] = len(pt.STORIES["tyme"])
+        check(bbc.ready(story, "tyme") and not bbc.ready(story, "dendra"), "then she comes")
+check(bbc.ready(story, "rika") and bbc.ready(story, "poppy") and not bbc.ready(story, "geeta") and not now_("Director Cyrano"), "five: Rika and Poppy")
+for k in ("ryme", "tulip", "grusha"):
+    flags[pc.KEY][k] = {"n": 3, "traded": 1}
+check(bbc.ready(story, "geeta") and not now_("Director Cyrano"), "eight: Geeta")
+for k in ("rika", "poppy"):
+    flags[pc.KEY][k] = {"n": 3, "traded": 1}
+check(now_("Director Cyrano")["event"].get("battle"), "ten: Director Cyrano")
+flags["pd_bb_cyrano"] = True
+check(now_("Director Cyrano")["event"].get("who") == "cyrano", "and his trade after that one battle")
+pc.today = _day
 
 print(f"##### {len(fails)} failures")
 for f in fails:

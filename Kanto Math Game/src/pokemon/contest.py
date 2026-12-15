@@ -108,6 +108,8 @@ def ribbon_label(ribbon):
     if str(ribbon).startswith("MARK_"):   # (Galar's marks, kept with the ribbons: src/world/galar_marks.py, G7 12-14)
         from src.world.galar_marks import mark_label
         return mark_label(ribbon) or str(ribbon)
+    if str(ribbon).startswith("PARTNER_"):   # (traded by a friend in Blueberry's Club Room: src/world/paldea_coaches.py, 12-15)
+        return "Partner Ribbon"
     if str(ribbon) in SPECIAL_RIBBONS:
         return SPECIAL_RIBBONS[str(ribbon)]
     if str(ribbon).startswith("SC_"):   # (Sinnoh's Super Contest ribbons, G8: src/world/super_contest.py)

@@ -1,7 +1,7 @@
 # Paldea's walked story, part 30 (12-10): D3 parts D and E, from part 27's save - a side part like 28-29, it writes no save.
 # Blueberry Quests (the Entrance Hall's Quest Desk, the Club Room's board: three at a time, BP when done), the Club Room's
 # computer (biome upgrades at Scarlet's 3,000 BP, special coaches at 200 BP), the coaches' doubles (Nemona's team by your
-# starter), Director Cyrano after ten coaches, the TM seller (The Indigo Disk's TMs for BP).
+# starter), Director Cyrano after ten trades (src/world/paldea_coaches.py: 12-15), the TM seller (The Indigo Disk's TMs for BP).
 # Maps: dev/builders/town_maps/paldea.py ("D3 parts D and E"). Glue after harness_head.py:  bash dev/checks/run.sh paldea_story_30
 exec(open("dev/checks/paldea_story_lib.py", encoding="utf-8").read())
 _gs_from = gs_load_save(27)
@@ -47,7 +47,7 @@ picks("coach"); settle(20)
 picks("nemona"); settle(80)
 check(flags.get("pd_bb_coach_nemona") and bpl.bp(story) == 1800, f"Nemona invited for 200 BP {said[-1:]} ({bpl.bp(story)})")
 
-print("104) the coaches battle in doubles; Nemona's team by your starter; Cyrano after ten")
+print("104) the coaches battle in doubles; Nemona's team by your starter; Cyrano after ten trades")
 st = town(PLAZA, _club, room="club"); settle(30)
 check(talk(st, "Nemona"), "Nemona in the Club Room")
 from src.states.overworld.common import _region_starter_id
@@ -58,12 +58,13 @@ check(flags.get("pd_bb_cbeat_nemona"), "Nemona beaten")
 _cl = [c for o in _tm[PLAZA]["rooms"]["club"]["people"] for c in _opts(o) if isinstance(c, dict) and (c.get("event") or {}).get("battle")]
 check(len(_cl) >= 25 and all(c["event"]["battle"].get("double") for c in _cl), f"every coach's battle is a double ({len(_cl)})")
 st = town(PLAZA, _club, room="club"); settle(30)
-check(not talk(st, "Director Cyrano"), "Cyrano not yet (one coach)")
+check(not talk(st, "Director Cyrano"), "Cyrano not yet (no trades)")
 for k, *_ in bbc.COACHES[1:9]:
     flags[bbc.coach_flag(k)] = True
 bpl.add_bp(story, 200)
-_line = bbc.invite(story, bbc.COACHES[9][0])
-check(len(bbc.invited(story)) == 10 and "Someone else" in _line, f"the tenth coach: {_line}")
+_line = bbc.invite(story, "rika")
+check(len(bbc.invited(story)) == 9 and "trades" in _line, f"Rika waits for five trades: {_line}")
+flags["pd_coaches"] = {k: {"n": 3, "traded": 1} for k, *_ in bbc.COACHES[:10]}
 st = town(PLAZA, _club, room="club"); settle(30)
 check(talk(st, "Director Cyrano"), "Director Cyrano comes to the Club Room")
 fight(list(zip(_BBT["shiano"]["team"], _BBT["shiano"]["levels"])), "Cyrano")

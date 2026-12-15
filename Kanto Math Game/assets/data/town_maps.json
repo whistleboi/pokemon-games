@@ -3086960,422 +3086960,504 @@
      ]
     ],
     "people": [
-     {
-      "text": "Drayton",
-      "action": "EVENT",
-      "_look": "sheet:g5_drayton.png",
-      "condition": [
-       "pd_ud_done"
-      ],
-      "event": {
-       "lines": [
-        "Drayton: Hey! Up for today's battle? Club rules - one a day!"
-       ],
-       "daily": true,
-       "flag": "pd_bb_re_drayton",
-       "heal": true,
-       "done": [
-        "Drayton: That was a good one. Same time tomorrow?"
-       ],
-       "battle": {
-        "name": "Drayton",
-        "class": "PKMN_TRAINER",
-        "sprite": "drayton.png",
-        "team": [
-         149,
-         330,
-         612,
-         254,
-         230,
-         1018
-        ],
-        "levels": [
-         78,
-         78,
-         79,
-         79,
-         79,
-         80
-        ],
-        "rewards": {
-         "balls": 6
-        },
-        "dialogue": {
-         "player_won": [
-          "Drayton: Whew! You're still the strongest in the club."
-         ]
-        },
-        "is_boss_battle": true,
-        "team_moves": [
-         [
-          "EXTREME-SPEED",
-          "THUNDER-PUNCH",
-          "ICE-SPINNER",
-          "TAILWIND"
-         ],
-         [
-          "EARTHQUAKE",
-          "STONE-EDGE",
-          "FIRE-PUNCH",
-          "BREAKING-SWIPE"
-         ],
-         [
-          "EARTHQUAKE",
-          "BREAKING-SWIPE",
-          "IRON-HEAD",
-          "DRAGON-DANCE"
-         ],
-         [
-          "DRAGON-CHEER",
-          "LEAF-STORM",
-          "X-SCISSOR",
-          "ACROBATICS"
-         ],
-         [
-          "RAIN-DANCE",
-          "ICE-BEAM",
-          "HYDRO-PUMP",
-          "HURRICANE"
-         ],
-         [
-          "ELECTRO-SHOT",
-          "FLASH-CANNON",
-          "SNARL"
-         ]
-        ],
-        "held": [
-         "YACHE_BERRY",
-         "LIFE_ORB",
-         "FOCUS_SASH",
-         "WEAKNESS_POLICY",
-         "EXPERT_BELT",
-         "ASSAULT_VEST"
-        ],
-        "tera": [
-         null,
-         null,
-         null,
-         null,
-         null,
-         "DRAGON"
-        ],
-        "double": true
-       }
-      }
-     },
-     {
-      "text": "Crispin",
-      "action": "EVENT",
-      "_look": "sheet:g5_crispin.png",
-      "condition": [
-       "pd_ud_done"
-      ],
-      "event": {
-       "lines": [
-        "Crispin: Hey! Up for today's battle? Club rules - one a day!"
-       ],
-       "daily": true,
-       "flag": "pd_bb_re_crispin",
-       "heal": true,
-       "done": [
-        "Crispin: That was a good one. Same time tomorrow?"
-       ],
-       "battle": {
-        "name": "Crispin",
-        "class": "PKMN_TRAINER",
-        "sprite": "crispin.png",
-        "team": [
-         4003,
-         663,
-         103,
-         323,
-         467,
-         257
-        ],
-        "levels": [
-         77,
-         77,
-         78,
-         78,
-         78,
-         79
-        ],
-        "rewards": {
-         "balls": 6
-        },
-        "dialogue": {
-         "player_won": [
-          "Crispin: Whew! You're still the strongest in the club."
-         ]
-        },
-        "is_boss_battle": true,
-        "team_moves": [
-         [
-          "WILL-O-WISP",
-          "OVERHEAT",
-          "THUNDERBOLT",
-          "HEX"
-         ],
-         [
-          "SUNNY-DAY",
-          "BRAVE-BIRD",
-          "FLARE-BLITZ",
-          "ROOST"
-         ],
-         [
-          "LEECH-SEED",
-          "PSYSHOCK",
-          "PROTECT",
-          "SOLAR-BEAM"
-         ],
-         [
-          "EARTH-POWER",
-          "HEAT-WAVE",
-          "ANCIENT-POWER",
-          "ZEN-HEADBUTT"
-         ],
-         [
-          "PSYCHIC",
-          "THUNDERBOLT",
-          "HEAT-WAVE",
-          "SUNNY-DAY"
-         ],
-         [
-          "STONE-EDGE",
-          "FOCUS-BLAST",
-          "TEMPER-FLARE",
-          "SHADOW-CLAW"
-         ]
-        ],
-        "held": [
-         "ROCKY_HELMET",
-         "FOCUS_SASH",
-         "SITRUS_BERRY",
-         "EXPERT_BELT",
-         "PASSHO_BERRY",
-         "ASSAULT_VEST"
-        ],
-        "tera": [
-         null,
-         null,
-         null,
-         null,
-         null,
-         "FIRE"
-        ],
-        "double": true
-       }
-      }
-     },
-     {
-      "text": "Lacey",
-      "action": "EVENT",
-      "_look": "sheet:g5_lacey.png",
-      "condition": [
-       "pd_ud_done"
-      ],
-      "event": {
-       "lines": [
-        "Lacey: Hey! Up for today's battle? Club rules - one a day!"
-       ],
-       "daily": true,
-       "flag": "pd_bb_re_lacey",
-       "heal": true,
-       "done": [
-        "Lacey: That was a good one. Same time tomorrow?"
-       ],
-       "battle": {
-        "name": "Lacey",
-        "class": "PKMN_TRAINER",
-        "sprite": "lacey.png",
-        "team": [
-         547,
-         210,
-         730,
-         2023,
-         869,
-         530
-        ],
-        "levels": [
-         78,
-         78,
-         79,
-         79,
-         79,
-         80
-        ],
-        "rewards": {
-         "balls": 6
-        },
-        "dialogue": {
-         "player_won": [
-          "Lacey: Whew! You're still the strongest in the club."
-         ]
-        },
-        "is_boss_battle": true,
-        "team_moves": [
-         [
-          "LIGHT-SCREEN",
-          "TAILWIND",
-          "ENERGY-BALL",
-          "MOONBLAST"
-         ],
-         [
-          "PLAY-ROUGH",
-          "FIRE-PUNCH",
-          "ICE-PUNCH",
-          "STOMPING-TANTRUM"
-         ],
-         [
-          "HYPER-VOICE",
-          "MOONBLAST",
-          "ICE-BEAM",
-          "SHADOW-BALL"
-         ],
-         [
-          "SHELL-SIDE-ARM",
-          "PSYCHIC",
-          "FLAMETHROWER",
-          "ICE-BEAM"
-         ],
-         [
-          "DECORATE",
-          "RECOVER",
-          "GIGA-DRAIN",
-          "ALLURING-VOICE"
-         ],
-         [
-          "TERA-BLAST",
-          "IRON-HEAD",
-          "ROCK-TOMB",
-          "HIGH-HORSEPOWER"
-         ]
-        ],
-        "held": [
-         "FOCUS_SASH",
-         "EXPERT_BELT",
-         "THROAT_SPRAY",
-         "SITRUS_BERRY",
-         "LEFTOVERS",
-         "ASSAULT_VEST"
-        ],
-        "tera": [
-         null,
-         null,
-         null,
-         null,
-         null,
-         "FAIRY"
-        ],
-        "double": true
-       }
-      }
-     },
-     {
-      "text": "Amarys",
-      "action": "EVENT",
-      "_look": "sheet:g5_amarys.png",
-      "condition": [
-       "pd_ud_done"
-      ],
-      "event": {
-       "lines": [
-        "Amarys: Hey! Up for today's battle? Club rules - one a day!"
-       ],
-       "daily": true,
-       "flag": "pd_bb_re_amarys",
-       "heal": true,
-       "done": [
-        "Amarys: That was a good one. Same time tomorrow?"
-       ],
-       "battle": {
-        "name": "Amarys",
-        "class": "PKMN_TRAINER",
-        "sprite": "amarys.png",
-        "team": [
-         227,
-         2009,
-         212,
-         579,
-         395,
-         376
-        ],
-        "levels": [
-         78,
-         78,
-         79,
-         79,
-         79,
-         80
-        ],
-        "rewards": {
-         "balls": 6
-        },
-        "dialogue": {
-         "player_won": [
-          "Amarys: Whew! You're still the strongest in the club."
-         ]
-        },
-        "is_boss_battle": true,
-        "team_moves": [
-         [
-          "STEALTH-ROCK",
-          "WHIRLWIND",
-          "BODY-PRESS",
-          "DUAL-WINGBEAT"
-         ],
-         [
-          "EARTHQUAKE",
-          "SUCKER-PUNCH",
-          "IRON-HEAD",
-          "STONE-EDGE"
-         ],
-         [
-          "BULLET-PUNCH",
-          "TRAILBLAZE",
-          "POUNCE",
-          "AERIAL-ACE"
-         ],
-         [
-          "TRICK-ROOM",
-          "PROTECT",
-          "ENERGY-BALL",
-          "PSYCHIC"
-         ],
-         [
-          "ICE-BEAM",
-          "HYDRO-PUMP",
-          "FLASH-CANNON",
-          "GRASS-KNOT"
-         ],
-         [
-          "HARD-PRESS",
-          "ICE-PUNCH",
-          "ZEN-HEADBUTT",
-          "BRICK-BREAK"
-         ]
-        ],
-        "held": [
-         "ROCKY_HELMET",
-         "FOCUS_SASH",
-         "OCCA_BERRY",
-         "LEFTOVERS",
-         "MYSTIC_WATER",
-         "EXPERT_BELT"
-        ],
-        "tera": [
-         null,
-         null,
-         null,
-         null,
-         null,
-         "STEEL"
-        ],
-        "double": true
-       }
-      }
-     },
      [
+      {
+       "text": "Drayton",
+       "action": "EVENT",
+       "_look": "sheet:g5_drayton.png",
+       "condition": [
+        "world:paldea_coaches:trade:drayton",
+        "pd_ud_done"
+       ],
+       "event": {
+        "world": "paldea_coaches",
+        "who": "drayton",
+        "name": "Drayton"
+       }
+      },
+      {
+       "text": "Drayton",
+       "action": "EVENT",
+       "_look": "sheet:g5_drayton.png",
+       "condition": [
+        "pd_ud_done"
+       ],
+       "event": {
+        "lines": [
+         "Drayton: Hey! Up for today's battle? Club rules - one a day!"
+        ],
+        "daily": true,
+        "flag": "pd_bb_re_drayton",
+        "heal": true,
+        "done": [
+         "Drayton: That was a good one. Same time tomorrow?"
+        ],
+        "battle": {
+         "name": "Drayton",
+         "class": "PKMN_TRAINER",
+         "sprite": "drayton.png",
+         "team": [
+          149,
+          330,
+          612,
+          254,
+          230,
+          1018
+         ],
+         "levels": [
+          78,
+          78,
+          79,
+          79,
+          79,
+          80
+         ],
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Drayton: Whew! You're still the strongest in the club."
+          ]
+         },
+         "is_boss_battle": true,
+         "team_moves": [
+          [
+           "EXTREME-SPEED",
+           "THUNDER-PUNCH",
+           "ICE-SPINNER",
+           "TAILWIND"
+          ],
+          [
+           "EARTHQUAKE",
+           "STONE-EDGE",
+           "FIRE-PUNCH",
+           "BREAKING-SWIPE"
+          ],
+          [
+           "EARTHQUAKE",
+           "BREAKING-SWIPE",
+           "IRON-HEAD",
+           "DRAGON-DANCE"
+          ],
+          [
+           "DRAGON-CHEER",
+           "LEAF-STORM",
+           "X-SCISSOR",
+           "ACROBATICS"
+          ],
+          [
+           "RAIN-DANCE",
+           "ICE-BEAM",
+           "HYDRO-PUMP",
+           "HURRICANE"
+          ],
+          [
+           "ELECTRO-SHOT",
+           "FLASH-CANNON",
+           "SNARL"
+          ]
+         ],
+         "held": [
+          "YACHE_BERRY",
+          "LIFE_ORB",
+          "FOCUS_SASH",
+          "WEAKNESS_POLICY",
+          "EXPERT_BELT",
+          "ASSAULT_VEST"
+         ],
+         "tera": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          "DRAGON"
+         ],
+         "double": true,
+         "visitor": "drayton"
+        }
+       }
+      }
+     ],
+     [
+      {
+       "text": "Crispin",
+       "action": "EVENT",
+       "_look": "sheet:g5_crispin.png",
+       "condition": [
+        "world:paldea_coaches:trade:crispin",
+        "pd_ud_done"
+       ],
+       "event": {
+        "world": "paldea_coaches",
+        "who": "crispin",
+        "name": "Crispin"
+       }
+      },
+      {
+       "text": "Crispin",
+       "action": "EVENT",
+       "_look": "sheet:g5_crispin.png",
+       "condition": [
+        "pd_ud_done"
+       ],
+       "event": {
+        "lines": [
+         "Crispin: Hey! Up for today's battle? Club rules - one a day!"
+        ],
+        "daily": true,
+        "flag": "pd_bb_re_crispin",
+        "heal": true,
+        "done": [
+         "Crispin: That was a good one. Same time tomorrow?"
+        ],
+        "battle": {
+         "name": "Crispin",
+         "class": "PKMN_TRAINER",
+         "sprite": "crispin.png",
+         "team": [
+          4003,
+          663,
+          103,
+          323,
+          467,
+          257
+         ],
+         "levels": [
+          77,
+          77,
+          78,
+          78,
+          78,
+          79
+         ],
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Crispin: Whew! You're still the strongest in the club."
+          ]
+         },
+         "is_boss_battle": true,
+         "team_moves": [
+          [
+           "WILL-O-WISP",
+           "OVERHEAT",
+           "THUNDERBOLT",
+           "HEX"
+          ],
+          [
+           "SUNNY-DAY",
+           "BRAVE-BIRD",
+           "FLARE-BLITZ",
+           "ROOST"
+          ],
+          [
+           "LEECH-SEED",
+           "PSYSHOCK",
+           "PROTECT",
+           "SOLAR-BEAM"
+          ],
+          [
+           "EARTH-POWER",
+           "HEAT-WAVE",
+           "ANCIENT-POWER",
+           "ZEN-HEADBUTT"
+          ],
+          [
+           "PSYCHIC",
+           "THUNDERBOLT",
+           "HEAT-WAVE",
+           "SUNNY-DAY"
+          ],
+          [
+           "STONE-EDGE",
+           "FOCUS-BLAST",
+           "TEMPER-FLARE",
+           "SHADOW-CLAW"
+          ]
+         ],
+         "held": [
+          "ROCKY_HELMET",
+          "FOCUS_SASH",
+          "SITRUS_BERRY",
+          "EXPERT_BELT",
+          "PASSHO_BERRY",
+          "ASSAULT_VEST"
+         ],
+         "tera": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          "FIRE"
+         ],
+         "double": true,
+         "visitor": "crispin"
+        }
+       }
+      }
+     ],
+     [
+      {
+       "text": "Lacey",
+       "action": "EVENT",
+       "_look": "sheet:g5_lacey.png",
+       "condition": [
+        "world:paldea_coaches:trade:lacey",
+        "pd_ud_done"
+       ],
+       "event": {
+        "world": "paldea_coaches",
+        "who": "lacey",
+        "name": "Lacey"
+       }
+      },
+      {
+       "text": "Lacey",
+       "action": "EVENT",
+       "_look": "sheet:g5_lacey.png",
+       "condition": [
+        "pd_ud_done"
+       ],
+       "event": {
+        "lines": [
+         "Lacey: Hey! Up for today's battle? Club rules - one a day!"
+        ],
+        "daily": true,
+        "flag": "pd_bb_re_lacey",
+        "heal": true,
+        "done": [
+         "Lacey: That was a good one. Same time tomorrow?"
+        ],
+        "battle": {
+         "name": "Lacey",
+         "class": "PKMN_TRAINER",
+         "sprite": "lacey.png",
+         "team": [
+          547,
+          210,
+          730,
+          2023,
+          869,
+          530
+         ],
+         "levels": [
+          78,
+          78,
+          79,
+          79,
+          79,
+          80
+         ],
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Lacey: Whew! You're still the strongest in the club."
+          ]
+         },
+         "is_boss_battle": true,
+         "team_moves": [
+          [
+           "LIGHT-SCREEN",
+           "TAILWIND",
+           "ENERGY-BALL",
+           "MOONBLAST"
+          ],
+          [
+           "PLAY-ROUGH",
+           "FIRE-PUNCH",
+           "ICE-PUNCH",
+           "STOMPING-TANTRUM"
+          ],
+          [
+           "HYPER-VOICE",
+           "MOONBLAST",
+           "ICE-BEAM",
+           "SHADOW-BALL"
+          ],
+          [
+           "SHELL-SIDE-ARM",
+           "PSYCHIC",
+           "FLAMETHROWER",
+           "ICE-BEAM"
+          ],
+          [
+           "DECORATE",
+           "RECOVER",
+           "GIGA-DRAIN",
+           "ALLURING-VOICE"
+          ],
+          [
+           "TERA-BLAST",
+           "IRON-HEAD",
+           "ROCK-TOMB",
+           "HIGH-HORSEPOWER"
+          ]
+         ],
+         "held": [
+          "FOCUS_SASH",
+          "EXPERT_BELT",
+          "THROAT_SPRAY",
+          "SITRUS_BERRY",
+          "LEFTOVERS",
+          "ASSAULT_VEST"
+         ],
+         "tera": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          "FAIRY"
+         ],
+         "double": true,
+         "visitor": "lacey"
+        }
+       }
+      }
+     ],
+     [
+      {
+       "text": "Amarys",
+       "action": "EVENT",
+       "_look": "sheet:g5_amarys.png",
+       "condition": [
+        "world:paldea_coaches:trade:amarys",
+        "pd_ud_done"
+       ],
+       "event": {
+        "world": "paldea_coaches",
+        "who": "amarys",
+        "name": "Amarys"
+       }
+      },
+      {
+       "text": "Amarys",
+       "action": "EVENT",
+       "_look": "sheet:g5_amarys.png",
+       "condition": [
+        "pd_ud_done"
+       ],
+       "event": {
+        "lines": [
+         "Amarys: Hey! Up for today's battle? Club rules - one a day!"
+        ],
+        "daily": true,
+        "flag": "pd_bb_re_amarys",
+        "heal": true,
+        "done": [
+         "Amarys: That was a good one. Same time tomorrow?"
+        ],
+        "battle": {
+         "name": "Amarys",
+         "class": "PKMN_TRAINER",
+         "sprite": "amarys.png",
+         "team": [
+          227,
+          2009,
+          212,
+          579,
+          395,
+          376
+         ],
+         "levels": [
+          78,
+          78,
+          79,
+          79,
+          79,
+          80
+         ],
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Amarys: Whew! You're still the strongest in the club."
+          ]
+         },
+         "is_boss_battle": true,
+         "team_moves": [
+          [
+           "STEALTH-ROCK",
+           "WHIRLWIND",
+           "BODY-PRESS",
+           "DUAL-WINGBEAT"
+          ],
+          [
+           "EARTHQUAKE",
+           "SUCKER-PUNCH",
+           "IRON-HEAD",
+           "STONE-EDGE"
+          ],
+          [
+           "BULLET-PUNCH",
+           "TRAILBLAZE",
+           "POUNCE",
+           "AERIAL-ACE"
+          ],
+          [
+           "TRICK-ROOM",
+           "PROTECT",
+           "ENERGY-BALL",
+           "PSYCHIC"
+          ],
+          [
+           "ICE-BEAM",
+           "HYDRO-PUMP",
+           "FLASH-CANNON",
+           "GRASS-KNOT"
+          ],
+          [
+           "HARD-PRESS",
+           "ICE-PUNCH",
+           "ZEN-HEADBUTT",
+           "BRICK-BREAK"
+          ]
+         ],
+         "held": [
+          "ROCKY_HELMET",
+          "FOCUS_SASH",
+          "OCCA_BERRY",
+          "LEFTOVERS",
+          "MYSTIC_WATER",
+          "EXPERT_BELT"
+         ],
+         "tera": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          "STEEL"
+         ],
+         "double": true,
+         "visitor": "amarys"
+        }
+       }
+      }
+     ],
+     [
+      {
+       "text": "Nemona",
+       "action": "EVENT",
+       "_look": "sheet:pd_nemona.png",
+       "condition": [
+        "world:paldea_coaches:trade:nemona",
+        "pd_bb_coach_nemona"
+       ],
+       "event": {
+        "world": "paldea_coaches",
+        "who": "nemona",
+        "name": "Nemona"
+       }
+      },
       {
        "text": "Nemona",
        "action": "EVENT",
@@ -3087445,7 +3087527,8 @@
            923,
            911
           ]
-         }
+         },
+         "visitor": "nemona"
         }
        }
       },
@@ -3087521,12 +3087604,27 @@
            923,
            911
           ]
-         }
+         },
+         "visitor": "nemona"
         }
        }
       }
      ],
      [
+      {
+       "text": "Arven",
+       "action": "EVENT",
+       "_look": "sheet:pd_arven.png",
+       "condition": [
+        "world:paldea_coaches:trade:arven",
+        "pd_bb_coach_arven"
+       ],
+       "event": {
+        "world": "paldea_coaches",
+        "who": "arven",
+        "name": "Arven"
+       }
+      },
       {
        "text": "Arven",
        "action": "EVENT",
@@ -3087570,7 +3087668,8 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "arven"
         }
        }
       },
@@ -3087620,12 +3087719,27 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "arven"
         }
        }
       }
      ],
      [
+      {
+       "text": "Penny",
+       "action": "EVENT",
+       "_look": "sheet:pd_penny.png",
+       "condition": [
+        "world:paldea_coaches:trade:penny",
+        "pd_bb_coach_penny"
+       ],
+       "event": {
+        "world": "paldea_coaches",
+        "who": "penny",
+        "name": "Penny"
+       }
+      },
       {
        "text": "Penny",
        "action": "EVENT",
@@ -3087669,7 +3087783,8 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "penny"
         }
        }
       },
@@ -3087719,12 +3087834,43 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "penny"
         }
        }
       }
      ],
      [
+      {
+       "text": "Clavell",
+       "action": "EVENT",
+       "_look": "sheet:pd_clavell_scarlet.png",
+       "condition": [
+        "world:paldea_coaches:trade:clavell",
+        "pd_bb_coach_clavell",
+        "world:paldea_story:scarlet"
+       ],
+       "event": {
+        "world": "paldea_coaches",
+        "who": "clavell",
+        "name": "Clavell"
+       }
+      },
+      {
+       "text": "Clavell",
+       "action": "EVENT",
+       "_look": "sheet:pd_clavell_violet.png",
+       "condition": [
+        "world:paldea_coaches:trade:clavell",
+        "pd_bb_coach_clavell",
+        "world:paldea_story:violet"
+       ],
+       "event": {
+        "world": "paldea_coaches",
+        "who": "clavell",
+        "name": "Clavell"
+       }
+      },
       {
        "text": "Clavell",
        "action": "EVENT",
@@ -3087795,7 +3087941,8 @@
            229,
            908
           ]
-         }
+         },
+         "visitor": "clavell"
         }
        }
       },
@@ -3087869,7 +3088016,8 @@
            229,
            908
           ]
-         }
+         },
+         "visitor": "clavell"
         }
        }
       },
@@ -3087946,7 +3088094,8 @@
            229,
            908
           ]
-         }
+         },
+         "visitor": "clavell"
         }
        }
       },
@@ -3088023,12 +3088172,27 @@
            229,
            908
           ]
-         }
+         },
+         "visitor": "clavell"
         }
        }
       }
      ],
      [
+      {
+       "text": "Geeta",
+       "action": "EVENT",
+       "_look": "sheet:pd_geeta.png",
+       "condition": [
+        "world:paldea_coaches:trade:geeta",
+        "pd_bb_coach_geeta"
+       ],
+       "event": {
+        "world": "paldea_coaches",
+        "who": "geeta",
+        "name": "Geeta"
+       }
+      },
       {
        "text": "Geeta",
        "action": "EVENT",
@@ -3088072,7 +3088236,8 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "geeta"
         }
        }
       },
@@ -3088122,12 +3088287,27 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "geeta"
         }
        }
       }
      ],
      [
+      {
+       "text": "Katy",
+       "action": "EVENT",
+       "_look": "sheet:pd_katy.png",
+       "condition": [
+        "world:paldea_coaches:trade:katy",
+        "pd_bb_coach_katy"
+       ],
+       "event": {
+        "world": "paldea_coaches",
+        "who": "katy",
+        "name": "Katy"
+       }
+      },
       {
        "text": "Katy",
        "action": "EVENT",
@@ -3088163,8 +3088343,7 @@
           81
          ],
          "rewards": {
-          "balls": 6,
-          "SWEET_HERBA_MYSTICA": 3
+          "balls": 6
          },
          "dialogue": {
           "player_won": [
@@ -3088172,7 +3088351,8 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "katy"
         }
        }
       },
@@ -3088222,12 +3088402,27 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "katy"
         }
        }
       }
      ],
      [
+      {
+       "text": "Brassius",
+       "action": "EVENT",
+       "_look": "sheet:pd_brassius.png",
+       "condition": [
+        "world:paldea_coaches:trade:brassius",
+        "pd_bb_coach_brassius"
+       ],
+       "event": {
+        "world": "paldea_coaches",
+        "who": "brassius",
+        "name": "Brassius"
+       }
+      },
       {
        "text": "Brassius",
        "action": "EVENT",
@@ -3088271,7 +3088466,8 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "brassius"
         }
        }
       },
@@ -3088321,12 +3088517,27 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "brassius"
         }
        }
       }
      ],
      [
+      {
+       "text": "Iono",
+       "action": "EVENT",
+       "_look": "sheet:pd_iono.png",
+       "condition": [
+        "world:paldea_coaches:trade:iono",
+        "pd_bb_coach_iono"
+       ],
+       "event": {
+        "world": "paldea_coaches",
+        "who": "iono",
+        "name": "Iono"
+       }
+      },
       {
        "text": "Iono",
        "action": "EVENT",
@@ -3088370,7 +3088581,8 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "iono"
         }
        }
       },
@@ -3088420,12 +3088632,27 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "iono"
         }
        }
       }
      ],
      [
+      {
+       "text": "Kofu",
+       "action": "EVENT",
+       "_look": "sheet:pd_kofu.png",
+       "condition": [
+        "world:paldea_coaches:trade:kofu",
+        "pd_bb_coach_kofu"
+       ],
+       "event": {
+        "world": "paldea_coaches",
+        "who": "kofu",
+        "name": "Kofu"
+       }
+      },
       {
        "text": "Kofu",
        "action": "EVENT",
@@ -3088461,8 +3088688,7 @@
           81
          ],
          "rewards": {
-          "balls": 6,
-          "SPICY_HERBA_MYSTICA": 3
+          "balls": 6
          },
          "dialogue": {
           "player_won": [
@@ -3088470,7 +3088696,8 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "kofu"
         }
        }
       },
@@ -3088520,12 +3088747,27 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "kofu"
         }
        }
       }
      ],
      [
+      {
+       "text": "Larry",
+       "action": "EVENT",
+       "_look": "sheet:pd_larry.png",
+       "condition": [
+        "world:paldea_coaches:trade:larry",
+        "pd_bb_coach_larry"
+       ],
+       "event": {
+        "world": "paldea_coaches",
+        "who": "larry",
+        "name": "Larry"
+       }
+      },
       {
        "text": "Larry",
        "action": "EVENT",
@@ -3088561,8 +3088803,7 @@
           83
          ],
          "rewards": {
-          "balls": 6,
-          "SALTY_HERBA_MYSTICA": 3
+          "balls": 6
          },
          "dialogue": {
           "player_won": [
@@ -3088570,7 +3088811,8 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "larry"
         }
        }
       },
@@ -3088620,12 +3088862,27 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "larry"
         }
        }
       }
      ],
      [
+      {
+       "text": "Ryme",
+       "action": "EVENT",
+       "_look": "sheet:pd_ryme.png",
+       "condition": [
+        "world:paldea_coaches:trade:ryme",
+        "pd_bb_coach_ryme"
+       ],
+       "event": {
+        "world": "paldea_coaches",
+        "who": "ryme",
+        "name": "Ryme"
+       }
+      },
       {
        "text": "Ryme",
        "action": "EVENT",
@@ -3088669,7 +3088926,8 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "ryme"
         }
        }
       },
@@ -3088719,12 +3088977,27 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "ryme"
         }
        }
       }
      ],
      [
+      {
+       "text": "Tulip",
+       "action": "EVENT",
+       "_look": "sheet:pd_tulip.png",
+       "condition": [
+        "world:paldea_coaches:trade:tulip",
+        "pd_bb_coach_tulip"
+       ],
+       "event": {
+        "world": "paldea_coaches",
+        "who": "tulip",
+        "name": "Tulip"
+       }
+      },
       {
        "text": "Tulip",
        "action": "EVENT",
@@ -3088768,7 +3089041,8 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "tulip"
         }
        }
       },
@@ -3088818,12 +3089092,27 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "tulip"
         }
        }
       }
      ],
      [
+      {
+       "text": "Grusha",
+       "action": "EVENT",
+       "_look": "sheet:pd_grusha.png",
+       "condition": [
+        "world:paldea_coaches:trade:grusha",
+        "pd_bb_coach_grusha"
+       ],
+       "event": {
+        "world": "paldea_coaches",
+        "who": "grusha",
+        "name": "Grusha"
+       }
+      },
       {
        "text": "Grusha",
        "action": "EVENT",
@@ -3088867,7 +3089156,8 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "grusha"
         }
        }
       },
@@ -3088917,12 +3089207,27 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "grusha"
         }
        }
       }
      ],
      [
+      {
+       "text": "Rika",
+       "action": "EVENT",
+       "_look": "sheet:pd_rika.png",
+       "condition": [
+        "world:paldea_coaches:trade:rika",
+        "pd_bb_coach_rika"
+       ],
+       "event": {
+        "world": "paldea_coaches",
+        "who": "rika",
+        "name": "Rika"
+       }
+      },
       {
        "text": "Rika",
        "action": "EVENT",
@@ -3088966,7 +3089271,8 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "rika"
         }
        }
       },
@@ -3089016,115 +3089322,133 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "rika"
         }
        }
       }
      ],
-     {
-      "text": "Kieran",
-      "action": "EVENT",
-      "_look": "sheet:g5_kieran_champion.png",
-      "condition": [
-       "pd_mochi_done"
-      ],
-      "event": {
-       "lines": [
-        "Kieran: Hey! Up for today's battle? Club rules - one a day!"
+     [
+      {
+       "text": "Kieran",
+       "action": "EVENT",
+       "_look": "sheet:g5_kieran_champion.png",
+       "condition": [
+        "world:paldea_coaches:trade:kieran",
+        "pd_mochi_done"
        ],
-       "daily": true,
-       "flag": "pd_bb_re_kieran",
-       "heal": true,
-       "done": [
-        "Kieran: That was a good one. Same time tomorrow?"
+       "event": {
+        "world": "paldea_coaches",
+        "who": "kieran",
+        "name": "Kieran"
+       }
+      },
+      {
+       "text": "Kieran",
+       "action": "EVENT",
+       "_look": "sheet:g5_kieran_champion.png",
+       "condition": [
+        "pd_mochi_done"
        ],
-       "battle": {
-        "name": "Kieran",
-        "class": "PKMN_TRAINER",
-        "sprite": "kieran.png",
-        "team": [
-         186,
-         149,
-         861,
-         474,
-         727,
-         1019
+       "event": {
+        "lines": [
+         "Kieran: Hey! Up for today's battle? Club rules - one a day!"
         ],
-        "levels": [
-         85,
-         85,
-         86,
-         86,
-         86,
-         87
+        "daily": true,
+        "flag": "pd_bb_re_kieran",
+        "heal": true,
+        "done": [
+         "Kieran: That was a good one. Same time tomorrow?"
         ],
-        "rewards": {
-         "balls": 6
-        },
-        "dialogue": {
-         "player_won": [
-          "Kieran: Whew! You're still the strongest in the club."
-         ]
-        },
-        "is_boss_battle": true,
-        "team_moves": [
-         [
-          "ICE-BEAM",
-          "HELPING-HAND",
-          "WEATHER-BALL",
-          "PSYCHIC"
+        "battle": {
+         "name": "Kieran",
+         "class": "PKMN_TRAINER",
+         "sprite": "kieran.png",
+         "team": [
+          186,
+          149,
+          861,
+          474,
+          727,
+          1019
          ],
-         [
-          "BREAKING-SWIPE",
-          "HURRICANE",
-          "EXTREME-SPEED",
-          "THUNDER"
+         "levels": [
+          85,
+          85,
+          86,
+          86,
+          86,
+          87
          ],
-         [
-          "REFLECT",
-          "LIGHT-SCREEN",
-          "SPIRIT-BREAK",
-          "SUCKER-PUNCH"
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Kieran: Whew! You're still the strongest in the club."
+          ]
+         },
+         "is_boss_battle": true,
+         "team_moves": [
+          [
+           "ICE-BEAM",
+           "HELPING-HAND",
+           "WEATHER-BALL",
+           "PSYCHIC"
+          ],
+          [
+           "BREAKING-SWIPE",
+           "HURRICANE",
+           "EXTREME-SPEED",
+           "THUNDER"
+          ],
+          [
+           "REFLECT",
+           "LIGHT-SCREEN",
+           "SPIRIT-BREAK",
+           "SUCKER-PUNCH"
+          ],
+          [
+           "HYPER-BEAM",
+           "SHADOW-BALL",
+           "THUNDERBOLT",
+           "ICE-BEAM"
+          ],
+          [
+           "DARKEST-LARIAT",
+           "FLARE-BLITZ",
+           "FAKE-OUT",
+           "BRICK-BREAK"
+          ],
+          [
+           "FICKLE-BEAM",
+           "TERA-BLAST",
+           "EARTH-POWER",
+           "GYRO-BALL"
+          ]
          ],
-         [
-          "HYPER-BEAM",
-          "SHADOW-BALL",
-          "THUNDERBOLT",
-          "ICE-BEAM"
+         "held": [
+          "WACAN_BERRY",
+          "EXPERT_BELT",
+          "FOCUS_SASH",
+          "LIFE_ORB",
+          "SITRUS_BERRY",
+          "ASSAULT_VEST"
          ],
-         [
-          "DARKEST-LARIAT",
-          "FLARE-BLITZ",
-          "FAKE-OUT",
-          "BRICK-BREAK"
+         "tera": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          "FIGHTING"
          ],
-         [
-          "FICKLE-BEAM",
-          "TERA-BLAST",
-          "EARTH-POWER",
-          "GYRO-BALL"
-         ]
-        ],
-        "held": [
-         "WACAN_BERRY",
-         "EXPERT_BELT",
-         "FOCUS_SASH",
-         "LIFE_ORB",
-         "SITRUS_BERRY",
-         "ASSAULT_VEST"
-        ],
-        "tera": [
-         null,
-         null,
-         null,
-         null,
-         null,
-         "FIGHTING"
-        ],
-        "double": true
+         "double": true,
+         "visitor": "kieran"
+        }
        }
       }
-     },
+     ],
      [
       {
        "text": "Director Cyrano",
@@ -3089132,12 +3089456,12 @@
        "_look": "sheet:g5_cyrano.png",
        "color": "RED",
        "condition": [
-        "world:blueberry_club:coaches10",
+        "world:paldea_coaches:trades:10",
         "not:pd_bb_cyrano"
        ],
        "event": {
         "lines": [
-         "Cyrano: Ten special coaches in the Club Room? You've been busy, yeah?",
+         "Cyrano: Ten trades in the Club Room? You've been busy making friends, yeah?",
          "Cyrano: I was a Trainer before I was a director, you know. Let's have a battle - just for fun!"
         ],
         "flag": "pd_bb_cyrano",
@@ -3089225,8 +3089549,23 @@
           null,
           "ROCK"
          ],
-         "double": true
+         "double": true,
+         "visitor": "cyrano"
         }
+       }
+      },
+      {
+       "text": "Director Cyrano",
+       "action": "EVENT",
+       "_look": "sheet:g5_cyrano.png",
+       "condition": [
+        "world:paldea_coaches:trade:cyrano",
+        "pd_bb_cyrano"
+       ],
+       "event": {
+        "world": "paldea_coaches",
+        "who": "cyrano",
+        "name": "Cyrano"
        }
       },
       {
@@ -3089258,111 +3089597,142 @@
        ]
       }
      },
-     {
-      "text": "Carmine",
-      "action": "EVENT",
-      "_look": "sheet:g5_carmine.png",
-      "condition": [
-       "pd_mochi_done"
-      ],
-      "event": {
-       "lines": [
-        "Carmine: Hey! Up for today's battle? Club rules - one a day!"
+     [
+      {
+       "text": "Carmine",
+       "action": "EVENT",
+       "_look": "sheet:g5_carmine.png",
+       "condition": [
+        "world:paldea_coaches:trade:carmine",
+        "pd_mochi_done"
        ],
-       "daily": true,
-       "flag": "pd_bb_re_carmine",
-       "heal": true,
-       "done": [
-        "Carmine: That was a good one. Same time tomorrow?"
+       "event": {
+        "world": "paldea_coaches",
+        "who": "carmine",
+        "name": "Carmine"
+       }
+      },
+      {
+       "text": "Carmine",
+       "action": "EVENT",
+       "_look": "sheet:g5_carmine.png",
+       "condition": [
+        "pd_mochi_done"
        ],
-       "battle": {
-        "name": "Carmine",
-        "class": "PKMN_TRAINER",
-        "sprite": "carmine.png",
-        "team": [
-         262,
-         733,
-         877,
-         38,
-         560,
-         1013
+       "event": {
+        "lines": [
+         "Carmine: Hey! Up for today's battle? Club rules - one a day!"
         ],
-        "levels": [
-         82,
-         82,
-         82,
-         82,
-         82,
-         83
+        "daily": true,
+        "flag": "pd_bb_re_carmine",
+        "heal": true,
+        "done": [
+         "Carmine: That was a good one. Same time tomorrow?"
         ],
-        "rewards": {
-         "balls": 6
-        },
-        "dialogue": {
-         "player_won": [
-          "Carmine: Whew! You're still the strongest in the club."
-         ]
-        },
-        "is_boss_battle": true,
-        "team_moves": [
-         [
-          "SUPER-FANG",
-          "HOWL",
-          "YAWN",
-          "SUCKER-PUNCH"
+        "battle": {
+         "name": "Carmine",
+         "class": "PKMN_TRAINER",
+         "sprite": "carmine.png",
+         "team": [
+          262,
+          733,
+          877,
+          38,
+          560,
+          1013
          ],
-         [
-          "BEAK-BLAST",
-          "THROAT-CHOP",
-          "FLAME-CHARGE",
-          "DUAL-WINGBEAT"
+         "levels": [
+          82,
+          82,
+          82,
+          82,
+          82,
+          83
          ],
-         [
-          "AURA-WHEEL",
-          "LASH-OUT",
-          "THUNDER-WAVE",
-          "SEED-BOMB"
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Carmine: Whew! You're still the strongest in the club."
+          ]
+         },
+         "is_boss_battle": true,
+         "team_moves": [
+          [
+           "SUPER-FANG",
+           "HOWL",
+           "YAWN",
+           "SUCKER-PUNCH"
+          ],
+          [
+           "BEAK-BLAST",
+           "THROAT-CHOP",
+           "FLAME-CHARGE",
+           "DUAL-WINGBEAT"
+          ],
+          [
+           "AURA-WHEEL",
+           "LASH-OUT",
+           "THUNDER-WAVE",
+           "SEED-BOMB"
+          ],
+          [
+           "FLAMETHROWER",
+           "EXTRASENSORY",
+           "WILL-O-WISP",
+           "DISABLE"
+          ],
+          [
+           "BRICK-BREAK",
+           "CRUNCH",
+           "ICE-PUNCH",
+           "BULK-UP"
+          ],
+          [
+           "MATCHA-GOTCHA",
+           "HEX",
+           "STUN-SPORE",
+           "SCALD"
+          ]
          ],
-         [
-          "FLAMETHROWER",
-          "EXTRASENSORY",
-          "WILL-O-WISP",
-          "DISABLE"
+         "held": [
+          null,
+          null,
+          "FOCUS_SASH",
+          null,
+          null,
+          "OCCA_BERRY"
          ],
-         [
-          "BRICK-BREAK",
-          "CRUNCH",
-          "ICE-PUNCH",
-          "BULK-UP"
+         "tera": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          "GRASS"
          ],
-         [
-          "MATCHA-GOTCHA",
-          "HEX",
-          "STUN-SPORE",
-          "SCALD"
-         ]
-        ],
-        "held": [
-         null,
-         null,
-         "FOCUS_SASH",
-         null,
-         null,
-         "OCCA_BERRY"
-        ],
-        "tera": [
-         null,
-         null,
-         null,
-         null,
-         null,
-         "GRASS"
-        ],
-        "double": true
+         "double": true,
+         "visitor": "carmine"
+        }
        }
       }
-     },
+     ],
      [
+      {
+       "text": "Salvatore",
+       "action": "EVENT",
+       "_look": "sheet:pd_salvatore.png",
+       "condition": [
+        "world:paldea_coaches:trade:salvatore",
+        "pd_bb_coach_salvatore"
+       ],
+       "event": {
+        "world": "paldea_coaches",
+        "who": "salvatore",
+        "name": "Salvatore"
+       }
+      },
       {
        "text": "Salvatore",
        "action": "EVENT",
@@ -3089406,7 +3089776,8 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "salvatore"
         }
        }
       },
@@ -3089456,12 +3089827,27 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "salvatore"
         }
        }
       }
      ],
      [
+      {
+       "text": "Tyme",
+       "action": "EVENT",
+       "_look": "sheet:pd_tyme.png",
+       "condition": [
+        "world:paldea_coaches:trade:tyme",
+        "pd_bb_coach_tyme"
+       ],
+       "event": {
+        "world": "paldea_coaches",
+        "who": "tyme",
+        "name": "Tyme"
+       }
+      },
       {
        "text": "Tyme",
        "action": "EVENT",
@@ -3089497,8 +3089883,7 @@
           81
          ],
          "rewards": {
-          "balls": 6,
-          "BITTER_HERBA_MYSTICA": 3
+          "balls": 6
          },
          "dialogue": {
           "player_won": [
@@ -3089506,7 +3089891,8 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "tyme"
         }
        }
       },
@@ -3089556,7 +3089942,8 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "tyme"
         }
        }
       }
@@ -3089573,6 +3089960,20 @@
       }
      },
      [
+      {
+       "text": "Poppy",
+       "action": "EVENT",
+       "_look": "sheet:pd_poppy.png",
+       "condition": [
+        "world:paldea_coaches:trade:poppy",
+        "pd_bb_coach_poppy"
+       ],
+       "event": {
+        "world": "paldea_coaches",
+        "who": "poppy",
+        "name": "Poppy"
+       }
+      },
       {
        "text": "Poppy",
        "action": "EVENT",
@@ -3089616,7 +3090017,8 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "poppy"
         }
        }
       },
@@ -3089666,12 +3090068,27 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "poppy"
         }
        }
       }
      ],
      [
+      {
+       "text": "Hassel",
+       "action": "EVENT",
+       "_look": "sheet:pd_hassel.png",
+       "condition": [
+        "world:paldea_coaches:trade:hassel",
+        "pd_bb_coach_hassel"
+       ],
+       "event": {
+        "world": "paldea_coaches",
+        "who": "hassel",
+        "name": "Hassel"
+       }
+      },
       {
        "text": "Hassel",
        "action": "EVENT",
@@ -3089715,7 +3090132,8 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "hassel"
         }
        }
       },
@@ -3089765,12 +3090183,27 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "hassel"
         }
        }
       }
      ],
      [
+      {
+       "text": "Jacq",
+       "action": "EVENT",
+       "_look": "sheet:g5_jacq.png",
+       "condition": [
+        "world:paldea_coaches:trade:jacq",
+        "pd_bb_coach_jacq"
+       ],
+       "event": {
+        "world": "paldea_coaches",
+        "who": "jacq",
+        "name": "Jacq"
+       }
+      },
       {
        "text": "Jacq",
        "action": "EVENT",
@@ -3089814,7 +3090247,8 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "jacq"
         }
        }
       },
@@ -3089864,12 +3090298,27 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "jacq"
         }
        }
       }
      ],
      [
+      {
+       "text": "Dendra",
+       "action": "EVENT",
+       "_look": "sheet:g5_dendra.png",
+       "condition": [
+        "world:paldea_coaches:trade:dendra",
+        "pd_bb_coach_dendra"
+       ],
+       "event": {
+        "world": "paldea_coaches",
+        "who": "dendra",
+        "name": "Dendra"
+       }
+      },
       {
        "text": "Dendra",
        "action": "EVENT",
@@ -3089913,7 +3090362,8 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "dendra"
         }
        }
       },
@@ -3089963,12 +3090413,27 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "dendra"
         }
        }
       }
      ],
      [
+      {
+       "text": "Miriam",
+       "action": "EVENT",
+       "_look": "sheet:g5_miriam.png",
+       "condition": [
+        "world:paldea_coaches:trade:miriam",
+        "pd_bb_coach_miriam"
+       ],
+       "event": {
+        "world": "paldea_coaches",
+        "who": "miriam",
+        "name": "Miriam"
+       }
+      },
       {
        "text": "Miriam",
        "action": "EVENT",
@@ -3090012,7 +3090477,8 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "miriam"
         }
        }
       },
@@ -3090062,12 +3090528,27 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "miriam"
         }
        }
       }
      ],
      [
+      {
+       "text": "Raifort",
+       "action": "EVENT",
+       "_look": "sheet:pd_raifort.png",
+       "condition": [
+        "world:paldea_coaches:trade:raifort",
+        "pd_bb_coach_raifort"
+       ],
+       "event": {
+        "world": "paldea_coaches",
+        "who": "raifort",
+        "name": "Raifort"
+       }
+      },
       {
        "text": "Raifort",
        "action": "EVENT",
@@ -3090111,7 +3090592,8 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "raifort"
         }
        }
       },
@@ -3090161,12 +3090643,27 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "raifort"
         }
        }
       }
      ],
      [
+      {
+       "text": "Saguaro",
+       "action": "EVENT",
+       "_look": "sheet:pd_saguaro.png",
+       "condition": [
+        "world:paldea_coaches:trade:saguaro",
+        "pd_bb_coach_saguaro"
+       ],
+       "event": {
+        "world": "paldea_coaches",
+        "who": "saguaro",
+        "name": "Saguaro"
+       }
+      },
       {
        "text": "Saguaro",
        "action": "EVENT",
@@ -3090202,8 +3090699,7 @@
           81
          ],
          "rewards": {
-          "balls": 6,
-          "SOUR_HERBA_MYSTICA": 3
+          "balls": 6
          },
          "dialogue": {
           "player_won": [
@@ -3090211,7 +3090707,8 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "saguaro"
         }
        }
       },
@@ -3090261,7 +3090758,8 @@
           ]
          },
          "is_boss_battle": true,
-         "double": true
+         "double": true,
+         "visitor": "saguaro"
         }
        }
       }
