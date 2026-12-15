@@ -1,0 +1,1362 @@
+{
+"_source": "Bulbapedia, Ingredient (Scarlet and Violet) and Sandwich pages, read 12-15; values per piece. 'pieces': how many a filling lays down (ours, close to Scarlet's creative mode); 'where': Bulbapedia's shops.",
+"ingredients": [
+{
+"name": "Mayonnaise",
+"kind": "condiment",
+"price": 120,
+"flavor": {
+"Salty": 8,
+"Sour": 20
+},
+"power": {
+"Egg": -3,
+"Exp": 12,
+"Raid": 21
+},
+"type": {
+"Normal": 2,
+"Fighting": 2
+},
+"where": "Artisan Bakery, Aquiesta Supermarket, Peachy's",
+"pieces": 1
+},
+{
+"name": "Ketchup",
+"kind": "condiment",
+"price": 110,
+"flavor": {
+"Sweet": 8,
+"Salty": 16,
+"Sour": 16
+},
+"power": {
+"Egg": -3,
+"Exp": 12,
+"Raid": 21
+},
+"type": {
+"Flying": 2,
+"Poison": 2
+},
+"where": "Artisan Bakery, Aquiesta Supermarket, Peachy's",
+"pieces": 1
+},
+{
+"name": "Mustard",
+"kind": "condiment",
+"price": 130,
+"flavor": {
+"Sweet": 4,
+"Salty": 8,
+"Sour": 8,
+"Hot": 16
+},
+"power": {
+"Egg": -3,
+"Exp": 12,
+"Raid": 21
+},
+"type": {
+"Ground": 2,
+"Rock": 2
+},
+"where": "Artisan Bakery, Aquiesta Supermarket",
+"pieces": 1
+},
+{
+"name": "Butter",
+"kind": "condiment",
+"price": 250,
+"flavor": {
+"Sweet": 12,
+"Salty": 12
+},
+"power": {
+"Egg": -3,
+"Exp": 12,
+"Raid": 21
+},
+"type": {
+"Bug": 2,
+"Ghost": 2
+},
+"where": "Artisan Bakery, Aquiesta Supermarket, Peachy's",
+"pieces": 1
+},
+{
+"name": "Peanut Butter",
+"kind": "condiment",
+"price": 300,
+"flavor": {
+"Sweet": 16,
+"Salty": 12
+},
+"power": {
+"Egg": -3,
+"Exp": 12,
+"Raid": 21
+},
+"type": {
+"Steel": 2,
+"Fire": 2
+},
+"where": "Artisan Bakery, Aquiesta Supermarket",
+"pieces": 1
+},
+{
+"name": "Chili Sauce",
+"kind": "condiment",
+"price": 320,
+"flavor": {
+"Sweet": 8,
+"Salty": 12,
+"Sour": 8,
+"Hot": 20
+},
+"power": {
+"Egg": -3,
+"Exp": 12,
+"Raid": 21
+},
+"type": {
+"Water": 2,
+"Grass": 2
+},
+"where": "Deli Cioso, Aquiesta Supermarket",
+"pieces": 1
+},
+{
+"name": "Salt",
+"kind": "condiment",
+"price": 90,
+"flavor": {
+"Salty": 20,
+"Bitter": 4
+},
+"power": {
+"Egg": -3,
+"Exp": 12,
+"Raid": 21
+},
+"type": {
+"Electric": 2,
+"Psychic": 2
+},
+"where": "Artisan Bakery, Aquiesta Supermarket, Peachy's",
+"pieces": 1
+},
+{
+"name": "Pepper",
+"kind": "condiment",
+"price": 100,
+"flavor": {
+"Salty": 4,
+"Bitter": 8,
+"Hot": 16
+},
+"power": {
+"Egg": -3,
+"Exp": 12,
+"Raid": 21
+},
+"type": {
+"Ice": 2,
+"Dragon": 2
+},
+"where": "Artisan Bakery, Aquiesta Supermarket, Peachy's",
+"pieces": 1
+},
+{
+"name": "Yogurt",
+"kind": "condiment",
+"price": 140,
+"flavor": {
+"Sweet": 16,
+"Sour": 16
+},
+"power": {
+"Egg": -3,
+"Exp": 12,
+"Raid": 21
+},
+"type": {
+"Dark": 2,
+"Fairy": 2
+},
+"where": "Artisan Bakery, Aquiesta Supermarket, Peachy's",
+"pieces": 1
+},
+{
+"name": "Whipped Cream",
+"kind": "condiment",
+"price": 200,
+"flavor": {
+"Sweet": 20
+},
+"power": {
+"Egg": 5,
+"Exp": -3,
+"Item Drop": 12,
+"Teensy": -15
+},
+"type": {
+"Normal": 4,
+"Flying": 4,
+"Ground": 4
+},
+"where": "Artisan Bakery, Aquiesta Supermarket",
+"pieces": 1
+},
+{
+"name": "Cream Cheese",
+"kind": "condiment",
+"price": 280,
+"flavor": {
+"Sweet": 12,
+"Salty": 12,
+"Sour": 12
+},
+"power": {
+"Egg": 5,
+"Exp": -3,
+"Item Drop": 12,
+"Teensy": -15
+},
+"type": {
+"Bug": 4,
+"Steel": 4,
+"Water": 4
+},
+"where": "Artisan Bakery, Aquiesta Supermarket",
+"pieces": 1
+},
+{
+"name": "Jam",
+"kind": "condiment",
+"price": 120,
+"flavor": {
+"Sweet": 16,
+"Salty": 4,
+"Sour": 16
+},
+"power": {
+"Egg": 5,
+"Exp": -3,
+"Item Drop": 12,
+"Teensy": -15
+},
+"type": {
+"Electric": 4,
+"Ice": 4,
+"Dark": 4
+},
+"where": "Artisan Bakery, Aquiesta Supermarket, Peachy's",
+"pieces": 1
+},
+{
+"name": "Marmalade",
+"kind": "condiment",
+"price": 260,
+"flavor": {
+"Sweet": 12,
+"Salty": 4,
+"Sour": 16,
+"Bitter": 20
+},
+"power": {
+"Egg": 5,
+"Exp": -3,
+"Item Drop": 12,
+"Teensy": -15
+},
+"type": {
+"Fighting": 4,
+"Poison": 4,
+"Rock": 4
+},
+"where": "Artisan Bakery, Aquiesta Supermarket, Peachy's",
+"pieces": 1
+},
+{
+"name": "Olive Oil",
+"kind": "condiment",
+"price": 300,
+"flavor": {
+"Sour": 4,
+"Bitter": 4
+},
+"power": {
+"Egg": 5,
+"Exp": -3,
+"Item Drop": 12,
+"Teensy": -15
+},
+"type": {
+"Ghost": 4,
+"Fire": 4,
+"Grass": 4
+},
+"where": "Artisan Bakery, Aquiesta Supermarket, Peachy's",
+"pieces": 1
+},
+{
+"name": "Vinegar",
+"kind": "condiment",
+"price": 300,
+"flavor": {
+"Sweet": 4,
+"Sour": 20,
+"Bitter": 4
+},
+"power": {
+"Egg": 5,
+"Exp": -3,
+"Item Drop": 12,
+"Teensy": -15
+},
+"type": {
+"Psychic": 4,
+"Dragon": 4,
+"Fairy": 4
+},
+"where": "Deli Cioso, Aquiesta Supermarket",
+"pieces": 1
+},
+{
+"name": "Horseradish",
+"kind": "condiment",
+"price": 410,
+"flavor": {
+"Sweet": 4,
+"Hot": 16
+},
+"power": {
+"Humungo": -3,
+"Teensy": 21,
+"Encounter": 12
+},
+"type": {
+"Normal": 2,
+"Fighting": 2,
+"Flying": 2,
+"Poison": 2,
+"Ground": 2,
+"Rock": 2
+},
+"where": "Aquiesta Supermarket, Porto Marinada auction, Peachy's",
+"pieces": 1
+},
+{
+"name": "Curry Powder",
+"kind": "condiment",
+"price": 450,
+"flavor": {
+"Sweet": 4,
+"Salty": 4,
+"Sour": 4,
+"Bitter": 12,
+"Hot": 30
+},
+"power": {
+"Humungo": -3,
+"Teensy": 21,
+"Encounter": 12
+},
+"type": {
+"Bug": 2,
+"Ghost": 2,
+"Steel": 2,
+"Fire": 2,
+"Water": 2,
+"Grass": 2
+},
+"where": "Aquiesta Supermarket, Porto Marinada auction, Peachy's",
+"pieces": 1
+},
+{
+"name": "Wasabi",
+"kind": "condiment",
+"price": 330,
+"flavor": {
+"Sweet": 4,
+"Salty": 4,
+"Hot": 20
+},
+"power": {
+"Humungo": -3,
+"Teensy": 21,
+"Encounter": 12
+},
+"type": {
+"Electric": 2,
+"Psychic": 2,
+"Ice": 2,
+"Dragon": 2,
+"Dark": 2,
+"Fairy": 2
+},
+"where": "Aquiesta Supermarket",
+"pieces": 1
+},
+{
+"name": "Sweet Herba Mystica",
+"kind": "condiment",
+"price": null,
+"flavor": {
+"Sweet": 500
+},
+"power": {
+"Title": 1000,
+"Sparkling": 1000
+},
+"type": {
+"Normal": 250,
+"Fighting": 250,
+"Flying": 250,
+"Poison": 250,
+"Ground": 250,
+"Rock": 250,
+"Bug": 250,
+"Ghost": 250,
+"Steel": 250,
+"Fire": 250,
+"Water": 250,
+"Grass": 250,
+"Electric": 250,
+"Psychic": 250,
+"Ice": 250,
+"Dragon": 250,
+"Dark": 250,
+"Fairy": 250
+},
+"where": "Tera Raid Battles (5-6 stars)",
+"pieces": 1
+},
+{
+"name": "Salty Herba Mystica",
+"kind": "condiment",
+"price": null,
+"flavor": {
+"Salty": 500
+},
+"power": {
+"Title": 1000,
+"Sparkling": 1000
+},
+"type": {
+"Normal": 250,
+"Fighting": 250,
+"Flying": 250,
+"Poison": 250,
+"Ground": 250,
+"Rock": 250,
+"Bug": 250,
+"Ghost": 250,
+"Steel": 250,
+"Fire": 250,
+"Water": 250,
+"Grass": 250,
+"Electric": 250,
+"Psychic": 250,
+"Ice": 250,
+"Dragon": 250,
+"Dark": 250,
+"Fairy": 250
+},
+"where": "Tera Raid Battles (5-6 stars)",
+"pieces": 1
+},
+{
+"name": "Sour Herba Mystica",
+"kind": "condiment",
+"price": null,
+"flavor": {
+"Sour": 500
+},
+"power": {
+"Title": 1000,
+"Sparkling": 1000
+},
+"type": {
+"Normal": 250,
+"Fighting": 250,
+"Flying": 250,
+"Poison": 250,
+"Ground": 250,
+"Rock": 250,
+"Bug": 250,
+"Ghost": 250,
+"Steel": 250,
+"Fire": 250,
+"Water": 250,
+"Grass": 250,
+"Electric": 250,
+"Psychic": 250,
+"Ice": 250,
+"Dragon": 250,
+"Dark": 250,
+"Fairy": 250
+},
+"where": "Tera Raid Battles (5-6 stars)",
+"pieces": 1
+},
+{
+"name": "Bitter Herba Mystica",
+"kind": "condiment",
+"price": null,
+"flavor": {
+"Bitter": 500
+},
+"power": {
+"Title": 1000,
+"Sparkling": 1000
+},
+"type": {
+"Normal": 250,
+"Fighting": 250,
+"Flying": 250,
+"Poison": 250,
+"Ground": 250,
+"Rock": 250,
+"Bug": 250,
+"Ghost": 250,
+"Steel": 250,
+"Fire": 250,
+"Water": 250,
+"Grass": 250,
+"Electric": 250,
+"Psychic": 250,
+"Ice": 250,
+"Dragon": 250,
+"Dark": 250,
+"Fairy": 250
+},
+"where": "Tera Raid Battles (5-6 stars)",
+"pieces": 1
+},
+{
+"name": "Spicy Herba Mystica",
+"kind": "condiment",
+"price": null,
+"flavor": {
+"Hot": 500
+},
+"power": {
+"Title": 1000,
+"Sparkling": 1000
+},
+"type": {
+"Normal": 250,
+"Fighting": 250,
+"Flying": 250,
+"Poison": 250,
+"Ground": 250,
+"Rock": 250,
+"Bug": 250,
+"Ghost": 250,
+"Steel": 250,
+"Fire": 250,
+"Water": 250,
+"Grass": 250,
+"Electric": 250,
+"Psychic": 250,
+"Ice": 250,
+"Dragon": 250,
+"Dark": 250,
+"Fairy": 250
+},
+"where": "Tera Raid Battles (5-6 stars)",
+"pieces": 1
+},
+{
+"name": "Lettuce",
+"kind": "filling",
+"price": 90,
+"flavor": {
+"Sweet": 1,
+"Bitter": 2
+},
+"power": {
+"Catching": 4,
+"Raid": -1,
+"Encounter": 7
+},
+"type": {
+"Grass": 6
+},
+"where": "Artisan Bakery, Aquiesta Supermarket, Peachy's",
+"pieces": 3
+},
+{
+"name": "Tomato",
+"kind": "filling",
+"price": 100,
+"flavor": {
+"Sweet": 2,
+"Sour": 4,
+"Bitter": 1
+},
+"power": {
+"Catching": 4,
+"Raid": -1,
+"Encounter": 7
+},
+"type": {
+"Fairy": 6
+},
+"where": "Sure Cans, Aquiesta Supermarket, Peachy's",
+"pieces": 3
+},
+{
+"name": "Cherry Tomatoes",
+"kind": "filling",
+"price": 120,
+"flavor": {
+"Sweet": 3,
+"Sour": 5,
+"Bitter": 1
+},
+"power": {
+"Catching": 4,
+"Raid": -1,
+"Encounter": 7
+},
+"type": {
+"Bug": 6
+},
+"where": "Sure Cans, Aquiesta Supermarket, Peachy's",
+"pieces": 3
+},
+{
+"name": "Cucumber",
+"kind": "filling",
+"price": 130,
+"flavor": {
+"Sour": 1,
+"Bitter": 1
+},
+"power": {
+"Catching": 4,
+"Raid": -1,
+"Encounter": 7
+},
+"type": {
+"Water": 6
+},
+"where": "Deli Cioso, Aquiesta Supermarket, Peachy's",
+"pieces": 3
+},
+{
+"name": "Pickle",
+"kind": "filling",
+"price": 90,
+"flavor": {
+"Sweet": 1,
+"Sour": 4,
+"Bitter": 2
+},
+"power": {
+"Catching": 4,
+"Raid": -1,
+"Encounter": 7
+},
+"type": {
+"Fighting": 6
+},
+"where": "Sure Cans, Aquiesta Supermarket",
+"pieces": 3
+},
+{
+"name": "Onion",
+"kind": "filling",
+"price": 130,
+"flavor": {
+"Sweet": 2,
+"Bitter": 1,
+"Hot": 3
+},
+"power": {
+"Catching": 4,
+"Raid": -1,
+"Encounter": 7
+},
+"type": {
+"Psychic": 6
+},
+"where": "Artisan Bakery, Aquiesta Supermarket, Peachy's",
+"pieces": 3
+},
+{
+"name": "Red Onion",
+"kind": "filling",
+"price": 230,
+"flavor": {
+"Sweet": 3,
+"Bitter": 1
+},
+"power": {
+"Catching": 4,
+"Raid": -1,
+"Encounter": 7
+},
+"type": {
+"Ghost": 6
+},
+"where": "Deli Cioso, Aquiesta Supermarket",
+"pieces": 3
+},
+{
+"name": "Green Bell Pepper",
+"kind": "filling",
+"price": 230,
+"flavor": {
+"Sweet": 1,
+"Sour": 1,
+"Bitter": 5
+},
+"power": {
+"Catching": 4,
+"Raid": -1,
+"Encounter": 7
+},
+"type": {
+"Poison": 6
+},
+"where": "Deli Cioso, Aquiesta Supermarket, Peachy's",
+"pieces": 3
+},
+{
+"name": "Red Bell Pepper",
+"kind": "filling",
+"price": 240,
+"flavor": {
+"Sweet": 1,
+"Sour": 1,
+"Bitter": 3
+},
+"power": {
+"Catching": 4,
+"Raid": -1,
+"Encounter": 7
+},
+"type": {
+"Fire": 6
+},
+"where": "Deli Cioso, Aquiesta Supermarket",
+"pieces": 3
+},
+{
+"name": "Yellow Bell Pepper",
+"kind": "filling",
+"price": 240,
+"flavor": {
+"Sweet": 1,
+"Sour": 1,
+"Bitter": 3
+},
+"power": {
+"Catching": 4,
+"Raid": -1,
+"Encounter": 7
+},
+"type": {
+"Electric": 6
+},
+"where": "Deli Cioso, Aquiesta Supermarket",
+"pieces": 3
+},
+{
+"name": "Avocado",
+"kind": "filling",
+"price": 180,
+"flavor": {
+"Sweet": 3,
+"Sour": 1
+},
+"power": {
+"Catching": 4,
+"Raid": -1,
+"Encounter": 7
+},
+"type": {
+"Dragon": 6
+},
+"where": "Deli Cioso, Aquiesta Supermarket, Peachy's",
+"pieces": 3
+},
+{
+"name": "Bacon",
+"kind": "filling",
+"price": 150,
+"flavor": {
+"Sweet": 1,
+"Salty": 5,
+"Sour": 1,
+"Bitter": 4
+},
+"power": {
+"Catching": 4,
+"Raid": -1,
+"Encounter": 7
+},
+"type": {
+"Rock": 6
+},
+"where": "Deli Cioso",
+"pieces": 3
+},
+{
+"name": "Ham",
+"kind": "filling",
+"price": 170,
+"flavor": {
+"Sweet": 1,
+"Salty": 5
+},
+"power": {
+"Catching": 4,
+"Raid": -1,
+"Encounter": 7
+},
+"type": {
+"Ground": 6
+},
+"where": "Artisan Bakery, Aquiesta Supermarket, Peachy's",
+"pieces": 3
+},
+{
+"name": "Prosciutto",
+"kind": "filling",
+"price": 200,
+"flavor": {
+"Sweet": 2,
+"Salty": 4,
+"Sour": 1
+},
+"power": {
+"Catching": 4,
+"Raid": -1,
+"Encounter": 7
+},
+"type": {
+"Flying": 6
+},
+"where": "Deli Cioso",
+"pieces": 3
+},
+{
+"name": "Chorizo",
+"kind": "filling",
+"price": 150,
+"flavor": {
+"Salty": 4,
+"Bitter": 2,
+"Hot": 4
+},
+"power": {
+"Exp": 7,
+"Item Drop": -1,
+"Encounter": 4
+},
+"type": {
+"Normal": 12,
+"Poison": 12,
+"Bug": 12,
+"Fire": 12,
+"Electric": 12,
+"Dragon": 12
+},
+"where": "Deli Cioso",
+"pieces": 3
+},
+{
+"name": "Herbed Sausage",
+"kind": "filling",
+"price": 400,
+"flavor": {
+"Sweet": 1,
+"Salty": 4,
+"Bitter": 4
+},
+"power": {
+"Exp": 7,
+"Item Drop": -1,
+"Encounter": 4
+},
+"type": {
+"Fighting": 12,
+"Ground": 12,
+"Ghost": 12,
+"Water": 12,
+"Psychic": 12,
+"Dark": 12
+},
+"where": "Deli Cioso, Porto Marinada auction, Peachy's",
+"pieces": 3
+},
+{
+"name": "Hamburger",
+"kind": "filling",
+"price": 380,
+"flavor": {
+"Sweet": 6,
+"Salty": 12,
+"Bitter": 9
+},
+"power": {
+"Catching": 12,
+"Raid": -3,
+"Encounter": 21
+},
+"type": {
+"Steel": 18
+},
+"where": "Deli Cioso",
+"pieces": 1
+},
+{
+"name": "Klawf Stick",
+"kind": "filling",
+"price": 500,
+"flavor": {
+"Sweet": 4,
+"Salty": 4
+},
+"power": {
+"Catching": 4,
+"Raid": -1,
+"Encounter": 7
+},
+"type": {
+"Ice": 6
+},
+"where": "Aquiesta Supermarket, Porto Marinada auction",
+"pieces": 3
+},
+{
+"name": "Smoked Fillet",
+"kind": "filling",
+"price": 330,
+"flavor": {
+"Sweet": 1,
+"Salty": 3,
+"Sour": 2,
+"Bitter": 3
+},
+"power": {
+"Catching": 4,
+"Raid": -1,
+"Encounter": 7
+},
+"type": {
+"Dark": 6
+},
+"where": "Deli Cioso",
+"pieces": 3
+},
+{
+"name": "Fried Fillet",
+"kind": "filling",
+"price": 360,
+"flavor": {
+"Sweet": 2,
+"Salty": 3,
+"Bitter": 3
+},
+"power": {
+"Catching": 21,
+"Raid": 12,
+"Encounter": -3
+},
+"type": {
+"Normal": 20,
+"Flying": 20,
+"Ground": 20,
+"Bug": 20,
+"Steel": 20,
+"Water": 20,
+"Electric": 20,
+"Ice": 20,
+"Dark": 20
+},
+"where": "Deli Cioso",
+"pieces": 1
+},
+{
+"name": "Egg",
+"kind": "filling",
+"price": 80,
+"flavor": {
+"Sweet": 1,
+"Salty": 2,
+"Bitter": 1
+},
+"power": {
+"Exp": 7,
+"Item Drop": -1,
+"Encounter": 4
+},
+"type": {
+"Flying": 12,
+"Rock": 12,
+"Steel": 12,
+"Grass": 12,
+"Ice": 12,
+"Fairy": 12
+},
+"where": "Deli Cioso",
+"pieces": 3
+},
+{
+"name": "Potato Tortilla",
+"kind": "filling",
+"price": 250,
+"flavor": {
+"Sweet": 3,
+"Salty": 4,
+"Sour": 1,
+"Bitter": 3,
+"Hot": 1
+},
+"power": {
+"Catching": 21,
+"Raid": 12,
+"Encounter": -3
+},
+"type": {
+"Fighting": 20,
+"Poison": 20,
+"Rock": 20,
+"Ghost": 20,
+"Fire": 20,
+"Grass": 20,
+"Psychic": 20,
+"Dragon": 20,
+"Fairy": 20
+},
+"where": "Deli Cioso",
+"pieces": 1
+},
+{
+"name": "Tofu",
+"kind": "filling",
+"price": 260,
+"flavor": {
+"Sweet": 3
+},
+"power": {
+"Catching": 4,
+"Raid": -1,
+"Encounter": 7
+},
+"type": {
+"Normal": 6
+},
+"where": "Aquiesta Supermarket, Peachy's",
+"pieces": 4
+},
+{
+"name": "Rice",
+"kind": "filling",
+"price": 280,
+"flavor": {
+"Sweet": 3,
+"Sour": 1
+},
+"power": {
+"Humungo": 21,
+"Teensy": -3,
+"Encounter": 12
+},
+"type": {
+"Normal": 30,
+"Fighting": 30,
+"Flying": 30,
+"Fire": 30,
+"Water": 30,
+"Grass": 30
+},
+"where": "Sure Cans, Peachy's",
+"pieces": 1
+},
+{
+"name": "Noodles",
+"kind": "filling",
+"price": 280,
+"flavor": {
+"Salty": 4
+},
+"power": {
+"Humungo": 21,
+"Teensy": -3,
+"Encounter": 12
+},
+"type": {
+"Poison": 30,
+"Ground": 30,
+"Rock": 30,
+"Electric": 30,
+"Psychic": 30,
+"Ice": 30
+},
+"where": "Sure Cans, Peachy's",
+"pieces": 1
+},
+{
+"name": "Potato Salad",
+"kind": "filling",
+"price": 110,
+"flavor": {
+"Sweet": 2,
+"Salty": 3,
+"Sour": 4,
+"Bitter": 1
+},
+"power": {
+"Humungo": 21,
+"Teensy": -3,
+"Encounter": 12
+},
+"type": {
+"Bug": 30,
+"Ghost": 30,
+"Steel": 30,
+"Dragon": 30,
+"Dark": 30,
+"Fairy": 30
+},
+"where": "Deli Cioso, Peachy's",
+"pieces": 1
+},
+{
+"name": "Cheese",
+"kind": "filling",
+"price": 120,
+"flavor": {
+"Sweet": 1,
+"Salty": 3
+},
+"power": {
+"Catching": 2,
+"Exp": 2,
+"Item Drop": 2,
+"Encounter": -2
+},
+"type": {
+"Normal": 5,
+"Fighting": 5,
+"Flying": 5,
+"Poison": 5,
+"Ground": 5,
+"Rock": 5,
+"Bug": 5,
+"Ghost": 5,
+"Steel": 5,
+"Fire": 5,
+"Water": 5,
+"Grass": 5,
+"Electric": 5,
+"Psychic": 5,
+"Ice": 5,
+"Dragon": 5,
+"Dark": 5,
+"Fairy": 5
+},
+"where": "Artisan Bakery, Aquiesta Supermarket",
+"pieces": 3
+},
+{
+"name": "Banana",
+"kind": "filling",
+"price": 80,
+"flavor": {
+"Sweet": 4,
+"Sour": 1
+},
+"power": {
+"Egg": 4,
+"Catching": -1,
+"Item Drop": 7,
+"Humungo": -5
+},
+"type": {
+"Normal": 7,
+"Bug": 7,
+"Electric": 7
+},
+"where": "Sure Cans",
+"pieces": 3
+},
+{
+"name": "Strawberry",
+"kind": "filling",
+"price": 140,
+"flavor": {
+"Sweet": 4,
+"Sour": 4
+},
+"power": {
+"Egg": 4,
+"Catching": -1,
+"Item Drop": 7,
+"Humungo": -5
+},
+"type": {
+"Fighting": 7,
+"Ghost": 7,
+"Psychic": 7
+},
+"where": "Sure Cans",
+"pieces": 3
+},
+{
+"name": "Apple",
+"kind": "filling",
+"price": 130,
+"flavor": {
+"Sweet": 4,
+"Sour": 3,
+"Bitter": 1
+},
+"power": {
+"Egg": 4,
+"Catching": -1,
+"Item Drop": 7,
+"Humungo": -5
+},
+"type": {
+"Flying": 7,
+"Steel": 7,
+"Ice": 7
+},
+"where": "Sure Cans, Peachy's",
+"pieces": 3
+},
+{
+"name": "Kiwi",
+"kind": "filling",
+"price": 180,
+"flavor": {
+"Sweet": 2,
+"Sour": 5,
+"Bitter": 1
+},
+"power": {
+"Egg": 4,
+"Catching": -1,
+"Item Drop": 7,
+"Humungo": -5
+},
+"type": {
+"Poison": 7,
+"Fire": 7,
+"Dragon": 7
+},
+"where": "Sure Cans",
+"pieces": 3
+},
+{
+"name": "Pineapple",
+"kind": "filling",
+"price": 250,
+"flavor": {
+"Sweet": 3,
+"Sour": 5,
+"Bitter": 1
+},
+"power": {
+"Egg": 4,
+"Catching": -1,
+"Item Drop": 7,
+"Humungo": -5
+},
+"type": {
+"Ground": 7,
+"Water": 7,
+"Dark": 7
+},
+"where": "Sure Cans",
+"pieces": 3
+},
+{
+"name": "Jalapeno",
+"kind": "filling",
+"price": 220,
+"flavor": {
+"Sour": 2,
+"Hot": 5
+},
+"power": {
+"Egg": 4,
+"Catching": -1,
+"Item Drop": 7,
+"Humungo": -5
+},
+"type": {
+"Rock": 7,
+"Grass": 7,
+"Fairy": 7
+},
+"where": "Sure Cans",
+"pieces": 3
+},
+{
+"name": "Watercress",
+"kind": "filling",
+"price": 270,
+"flavor": {
+"Salty": 1,
+"Sour": 2,
+"Bitter": 5,
+"Hot": 1
+},
+"power": {
+"Egg": 2,
+"Raid": 2,
+"Encounter": -2
+},
+"type": {
+"Normal": 1,
+"Fighting": 1,
+"Flying": 1,
+"Poison": 1,
+"Ground": 1,
+"Rock": 1,
+"Bug": 1,
+"Ghost": 1,
+"Steel": 1
+},
+"where": "Deli Cioso, Aquiesta Supermarket",
+"pieces": 3
+},
+{
+"name": "Basil",
+"kind": "filling",
+"price": 280,
+"flavor": {
+"Salty": 1,
+"Sour": 1,
+"Bitter": 4
+},
+"power": {
+"Egg": 2,
+"Raid": 2,
+"Encounter": -2
+},
+"type": {
+"Fire": 1,
+"Water": 1,
+"Grass": 1,
+"Electric": 1,
+"Psychic": 1,
+"Ice": 1,
+"Dragon": 1,
+"Dark": 1,
+"Fairy": 1
+},
+"where": "Deli Cioso, Aquiesta Supermarket",
+"pieces": 4
+}
+]
+}

@@ -1587,6 +1587,9 @@ class WalkTownState(TownWalkUps, CityState):
             self.flash(_said[-1], 150)
         from src.world import paldea_picnic as _pic   # (Paldea: Eggs hatch as you walk, G8 12-15)
         _hatch = _pic.walked(self.game)
+        _herb_line = _pic.walked_line(self.game)   # (a Titan's Herba Mystica from Arven, G9)
+        if _herb_line:
+            self.flash(_herb_line, 200)
         self._remember()
         if _hatch is not None:
             return _pic.hatch(self, _hatch)
@@ -2057,7 +2060,9 @@ class WalkTownState(TownWalkUps, CityState):
             pool = patch.get("pool")
         if not isinstance(pool, dict) or not pool or (getattr(self, "grid", None) or self.rows)[to[1]][to[0]] != '"' or random.random() >= self.GRASS_RATE * _pp_enc(self):
             return False
-        raw = self.game.loader.fetch_specific(int(__import__("src.pokemon.field_abilities", fromlist=["pick"]).pick(self.game, pool)))
+        _fab_pick = __import__("src.pokemon.field_abilities", fromlist=["pick"]).pick   # (an Encounter Power meal or sandwich:
+        _pid = __import__("src.world.meals", fromlist=["pick_id"]).pick_id(self.game, lambda: _fab_pick(self.game, pool))   #  its type, G9)
+        raw = self.game.loader.fetch_specific(int(_pid)) if _pid else None
         if not raw:
             return False
         mon = Pokemon(raw, self.game.assets, size_mult=3.125)

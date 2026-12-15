@@ -96,6 +96,9 @@ def wild_drop(game, mon, rng=random):
     if not name:
         return None
     n = rng.randint(1, 3)
+    from src.world import meals as _meals   # (a sandwich's Item Drop Power for its type: maybe one more - G9 12-15)
+    if rng.random() < _meals.ITEM_LV.get(_meals.level_of(game, "item", mon), 0.0):
+        n += 1
     if int(mon.id) == 999:   # (a Gimmighoul's chest: its coins - src/world/paldea_others.py)
         from src.world.paldea_others import CHEST_COINS
         n = CHEST_COINS

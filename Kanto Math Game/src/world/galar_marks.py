@@ -219,10 +219,10 @@ def _one_roll(rng, weather, fishing, hour):
     return None
 
 
-def pick(weather=None, fishing=False, charm=False, hour=None, rng=None):
-    """The mark a wild Pokemon gets, or None (the Mark Charm: up to three goes)."""
+def pick(weather=None, fishing=False, charm=False, hour=None, rng=None, extra=0):
+    """The mark a wild Pokemon gets, or None (the Mark Charm: up to three goes; extra: a Title Power's more)."""
     rng = rng or random
-    for _ in range(3 if charm else 1):
+    for _ in range((3 if charm else 1) + int(extra or 0)):
         got = _one_roll(rng, weather, fishing, hour)
         if got:
             return got
@@ -232,12 +232,15 @@ def pick(weather=None, fishing=False, charm=False, hour=None, rng=None):
 def roll(game, mon, area_key=None, fishing=False, rng=None):
     """A wild Pokemon met in Galar: maybe a mark, worn as its title. Returns the mark name or None."""
     story = game.story_manager
-    if story.get_current_region() != "GALAR" or getattr(mon, "is_egg", False):
+    from src.world import meals as _meals   # (a sandwich's Title Power for its type: marks in Paldea too, more rolls - G9 12-15)
+    extra = _meals.extra_mark_rolls(game, mon)
+    if (story.get_current_region() != "GALAR" and not extra) or getattr(mon, "is_egg", False):
         return None
     if any(str(r).startswith("MARK_") for r in (getattr(mon, "ribbons", None) or [])):
         return None
     area_key = area_key or story.current_area_key
-    got = pick(weather_mark(game, area_key), fishing, story.inventory.get("MARK_CHARM", 0) > 0, rng=rng)
+    got = pick(weather_mark(game, area_key), fishing, story.inventory.get("MARK_CHARM", 0) > 0, rng=rng,
+               **({"extra": extra} if extra else {}))
     if got:
         if getattr(mon, "ribbons", None) is None:
             mon.ribbons = []

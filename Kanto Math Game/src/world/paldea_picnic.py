@@ -8,6 +8,8 @@ you on the 3D map, and your team comes out around them (their walking sprites). 
   BASKET     the Eggs found in the basket: while you picnic, two of your team that could breed (breeding.py's rules,
              Ditto too) leave an Egg there now and then - a roll every EGG_EVERY_MS, at EGG_CHANCE (more with the Oval
              Charm), 10 at most, as Scarlet's basket. Taken: onto your team, or to the PC when it's full.
+  SANDWICH   make a sandwich from your ingredients: its three Meal Powers (src/world/paldea_sandwich.py, G9), and the
+             sandwich itself on the table (Scarlet's own model)
   PACK UP    the set is packed away.
 Eggs hatch as you walk in Paldea too (Scarlet's Eggs hatch by steps): WALK_PER_TRIP steps count as one of the trips
 breeding.on_travel counts (Flame Body and the like double it).
@@ -25,7 +27,7 @@ BASKET_MAX = 10
 WALK_PER_TRIP = 40
 WALK_FLAG = "pd_egg_walk"
 SCALE = 1.0   # (props a metre a tile: the maps' tiles are 2 m, but people stand 1.5 tiles (3 m) tall, so true size looked tiny)
-TABLE, CHAIR, BASKET = "sv_picnic_table", "sv_picnic_chair", "sv_picnic_basket"
+TABLE, CHAIR, BASKET, SANDWICH = "sv_picnic_table", "sv_picnic_chair", "sv_picnic_basket", "sv_sandwich"
 
 
 def _story(state):
@@ -98,8 +100,10 @@ def eggs_due(state, now=None, rng=random):
     """Rolls for the basket since the last look: an Egg at each roll that comes up. -> how many were added."""
     pic = state._picnic
     now = pygame.time.get_ticks() if now is None else now
-    n = int(max(0, now - pic["t"]) // EGG_EVERY_MS)
-    pic["t"] += n * EGG_EVERY_MS
+    from src.world import meals
+    every = int(EGG_EVERY_MS / (1 + meals.level_of(state.game, "egg")))   # (Egg Power: rolls 2x / 3x / 4x as often)
+    n = int(max(0, now - pic["t"]) // every)
+    pic["t"] += n * every
     pair = pairs(state.game, _story(state).player_team)
     if not pair:
         return 0
@@ -177,10 +181,14 @@ def menu(state):
         return
     eggs_due(state)
     n = len(state._picnic["basket"])
-    rows = [("PLAY", "play"), ("WASH", "wash"), ("BASKET (%d)" % n if n else "BASKET", "basket"), ("PACK UP", "end")]
+    rows = [("SANDWICH", "sandwich"), ("PLAY", "play"), ("WASH", "wash"), ("BASKET (%d)" % n if n else "BASKET", "basket"),
+            ("PACK UP", "end")]
 
     def chose(v):
         game.change_state(state)
+        if v == "sandwich":
+            from src.world import paldea_sandwich
+            return paldea_sandwich.make(state, lambda: menu(state))
         if v == "play":
             return _say_then(state, play(state), lambda: menu(state))
         if v == "basket":
@@ -212,6 +220,10 @@ def props(state, sc, h):
         p = live3d.prop(state.game, name)
         if p is not None:
             out.append((p, (tx + 0.5 + dx, h(tx, ty), sc.wz(tx, ty) + 0.5 + dz), False, (yaw, 0.0, k)))
+    if pic.get("sandwich"):   # (the one you made, on the table: Scarlet's own sandwich model)
+        p = live3d.prop(state.game, SANDWICH)
+        if p is not None:
+            out.append((p, (tx + 0.5, h(tx, ty) + 0.76 * k, sc.wz(tx, ty) + 0.5), False, (0.0, 0.0, k * 3.0)))   # (3x: our people stand twice life size)
     return out
 
 
@@ -241,7 +253,8 @@ def walked(game, rng=random):
     if not any(p is not None and getattr(p, "is_egg", False) for p in team):
         return None
     n = int(story.story_flags.get(WALK_FLAG, 0) or 0) + 1
-    if n < WALK_PER_TRIP:
+    from src.world import meals
+    if n < WALK_PER_TRIP / meals.EGG_LV.get(meals.level_of(game, "egg"), 1.0):   # (Egg Power: hatched faster, G9)
         story.story_flags[WALK_FLAG] = n
         return None
     story.story_flags[WALK_FLAG] = 0
@@ -256,6 +269,15 @@ def walked(game, rng=random):
     if ready is not None:
         story.story_flags["eggs_hatched"] = int(story.story_flags.get("eggs_hatched", 0) or 0) + 1
     return ready
+
+
+def walked_line(game):
+    """Anything to say as you walk in Paldea: a Titan's Herba Mystica from Arven (src/world/paldea_sandwich.py)."""
+    story = game.story_manager
+    if not in_paldea(story):
+        return None
+    from src.world import paldea_sandwich
+    return paldea_sandwich.titan_herbs(story)
 
 
 def hatch(state, i):

@@ -2209,7 +2209,7 @@ def _meal_clerk(name, kind, line):
 # The item stores' shelves (Bulbapedia's Delibird Presents / Chansey Supply pages, 12-07): "ITEM@n" from n badges,
 # "@post" after the League (mart.py). Delibird Presents: the same balls and goods at every branch, battle items by city;
 # Chansey Supply the same everywhere. Items our game doesn't have, and the phone cases, are left off (STOCK_LEFT_OFF; skip
-# list). Sure Cans and Aquiesta sell only sandwich ingredients - no sandwich making yet, so their clerks only talk.
+# list). Sure Cans and Aquiesta sell only sandwich ingredients (G9 12-15: their shelves, src/world/paldea_sandwich.py).
 def _item_key(n):   # (not _k: later loops at the top of this file use _k as their key, and _stock runs after)
     import re as _re
     return _re.sub(r"[^A-Z0-9]+", "_", n.upper().replace("'", "").replace(".", "").replace("É", "E")).strip("_")
@@ -2273,10 +2273,16 @@ def _store_clerk(s, line):
         shelf = _DELIBIRD_ALL + _DELIBIRD_CITY.get(s["town"], _DELIBIRD_CITY["MESAGOZA"])
     elif s["name"] == "Chansey Supply":
         shelf = _CHANSEY
-    else:
-        return _say(s["name"], line, "Clerk: Our shelves are all picnic ingredients - perfect for sandwiches on the road.",
-                    "Clerk: (Making sandwiches isn't open yet - come back another time!)", _look=CLERK)
+    else:   # (Sure Cans, Aquiesta: Bulbapedia's ingredients and prices - sandwiches at a picnic, G9 12-15)
+        return _ingredient_clerk(s["name"], line + " Our shelves are all picnic ingredients - perfect for sandwiches!")
     return {"text": s["name"], "action": "EVENT", "_look": CLERK, "event": {"lines": [line], "stock": _stock(shelf)}}
+
+
+def _ingredient_clerk(name, line):
+    """A shelf of sandwich ingredients (src/world/paldea_sandwich.py stock: Bulbapedia's shops and prices)."""
+    from src.world import paldea_sandwich as _sw
+    return {"text": name, "action": "EVENT", "_look": CLERK,
+            "event": {"lines": [line], "stock": ["%s$%d" % (k, pr) for k, pr in _sw.stock(name)]}}
 
 
 SHOPS_OPENED, SHOPS_SKIPPED = [], []
@@ -2310,6 +2316,10 @@ for _s in _SHOPS["doors"]:
     else:
         _opt = _meal_clerk(_s["name"], _s["kind"], _line)
     _add(_rm, *_spot(_rm, *_CLERK_AT[_s["room"]]), _opt)
+    if _s["name"] == "Artisan Bakery":   # (G9 12-15: its ingredient shelf, and Deli Cioso's counter - Scarlet puts a Deli Cioso
+        _cx, _cy = _CLERK_AT[_s["room"]]   #  beside every bakery of ours; its own doors aren't in the file's shop list)
+        _add(_rm, *_spot(_rm, _cx - 3, _cy), _ingredient_clerk("Artisan Bakery", "Clerk: Sandwich makings, fresh from the oven's neighbours!"))
+        _add(_rm, *_spot(_rm, _cx + 3, _cy), _ingredient_clerk("Deli Cioso", "Clerk: Welcome to Deli Cioso! Meats, fillets and more for your sandwiches."))
     _m.setdefault("rooms", {})[_rk] = _rm
     _used.setdefault(_key, []).append((_tx, _ty))
     SHOPS_OPENED.append((_key, _rk, _s["name"]))

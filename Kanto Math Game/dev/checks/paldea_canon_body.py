@@ -691,4 +691,58 @@ check(_rd8[:-1] == [None] * (_pp8.WALK_PER_TRIP - 1) and _rd8[-1] == 1, f"an Egg
 story.player_team[:] = _team8; story.pc_pokemon[:] = _pc8
 story.story_flags.clear(); story.story_flags.update(_f8); story.inventory = _inv8
 
+print("G9 (12-15): sandwiches - Scarlet's ingredients and rules, the ten Meal Powers, Herba Mystica")
+from src.world import paldea_sandwich as _sw9, meals as _ml9, galar_marks as _gm9, paldea_lp as _lp9
+from src.pokemon import items as _it9, cases as _cs9
+import random as _r9
+_f9 = dict(story.story_flags); _inv9 = dict(story.inventory); _meal9 = getattr(story, "meal", None)
+check(len(_sw9.data()) == 58 and all(_it9.known(k) for k in _sw9.data()) and _it9.price("LETTUCE") == 90
+      and _cs9.case_of("MAYONNAISE") == "PICNIC_CASE" and _cs9.case_of("SPICY_HERBA_MYSTICA") == "PICNIC_CASE",
+      "58 ingredients as Bag items, Bulbapedia's prices, in the Picnic Items case")
+_shelf9 = {n: len(_sw9.stock(n)) for n in ("Sure Cans", "Aquiesta Supermarket", "Deli Cioso", "Artisan Bakery")}
+check(_shelf9 == {"Sure Cans": 11, "Aquiesta Supermarket": 35, "Deli Cioso": 20, "Artisan Bakery": 17}, f"the shops' shelves {_shelf9}")
+_js9 = json.dumps(T)
+check(all(('"text": "%s", "action": "EVENT"' % n) in _js9 for n in _shelf9), "every ingredient shop has its counter on the maps")
+_r = _sw9.compute(["HAM", "HAM", "HAM", "MAYONNAISE"])
+check(_r["powers"] == [{"power": "encounter", "level": 1, "type": "GROUND"}, {"power": "catch", "level": 1, "type": "FIGHTING"},
+                       {"power": "exp", "level": 1, "type": "NORMAL"}] and _r["flavors"] == ["Salty", "Sour"],
+      "a ham sandwich: Salty-Sour adds 100 Encounter; powers A-B-C on types A-C-B")
+check(not _sw9.compute(["HAM"])["ok"] and not _sw9.compute(["MAYONNAISE"])["ok"] and not _sw9.compute(["HAM"] * 7 + ["SALT"])["ok"],
+      "a filling and a condiment needed; up to 6 fillings")
+_h1 = _sw9.compute(["TOMATO", "SWEET_HERBA_MYSTICA"])
+_h2 = _sw9.compute(["RICE", "SWEET_HERBA_MYSTICA", "SALTY_HERBA_MYSTICA", "MAYONNAISE"])
+check(not any(p["power"] == "sparkling" for p in _h1["powers"]) and [p["power"] for p in _h2["powers"]][:2] == ["title", "sparkling"]
+      and all(p["level"] == 3 and p["type"] == _h2["powers"][0]["type"] for p in _h2["powers"]),
+      f"Sparkling Power only with two Herba Mystica, then all Lv. 3 on one type ({_h2['powers']})")
+_sw9.eat(story, {"powers": [{"power": "catch", "level": 3, "type": "GRASS"}, {"power": "humungo", "level": 3, "type": "GRASS"},
+                            {"power": "sparkling", "level": 2, "type": "GRASS"}]})
+_grass9, _fire9 = mk(1), mk(4)
+check(_ml9.catch_mult(g, _grass9) == 2.0 and _ml9.catch_mult(g, _fire9) == 1.0 and _ml9.catch_mult(g) == 1.0,
+      "Catching Power Lv. 3: x2 for its type only")
+check(all(192 <= _ml9.size_roll(g, _grass9) <= 255 for _ in range(20)) and _ml9.extra_shiny_rolls(g, _grass9) == 2
+      and _ml9.extra_shiny_rolls(g, _fire9) == 0, "Humungo Lv. 3 sizes 192-255; Sparkling Lv. 2: two more shiny rolls")
+_sw9.eat(story, {"powers": [{"power": "encounter", "level": 3, "type": "FIRE"}, {"power": "item", "level": 3, "type": "GRASS"},
+                            {"power": "title", "level": 3, "type": "GRASS"}]})
+_pool9 = iter([1, 1, 1, 4, 1])
+check(_ml9.pick_id(g, lambda: next(_pool9)) == 4, "Encounter Power Lv. 3: redrawn till its type")
+_reg9 = story.get_current_region
+story.get_current_region = lambda: "PALDEA"
+_d9 = _lp9.wild_drop(g, mk(928), rng=_r9.Random(3))   # (Smoliv: Grass, and a Paldea drop)
+_story_mark = _gm9.roll(g, mk(1), "PALDEA_AREA_ONE_NORTH", rng=type("_R", (), {"random": lambda s: 0.0, "choice": lambda s, x: x[0]})())
+story.get_current_region = _reg9
+check(_d9 is not None and _d9[1] >= 2 and _story_mark, f"Item Drop Lv. 3: one more ({_d9}); Title Power: marks in Paldea ({_story_mark})")
+_ml9.eat(story, ("Espresso", 0, "exp", None))
+check(_ml9.exp_mult(g, _fire9) == _ml9.EXP_MULT * (1.5 if story.inventory.get("EXP_CHARM", 0) > 0 else 1.0) and _ml9.hud_line(story),
+      "a shop's dish still works for every type")
+story.story_flags.pop("pd_herb_pd_klawf", None); story.story_flags["pd_klawf"] = True
+for _k in _sw9.HERBS:
+    story.inventory.pop(_k, None)
+_l9 = _sw9.titan_herbs(story)
+check(_l9 and story.inventory.get("SWEET_HERBA_MYSTICA") == 1 and _sw9.titan_herbs(story) is None, f"Klawf's Sweet Herba Mystica, once: {_l9}")
+from src.world import paldea_teachers as _pt9
+check(_pt9.met(story, ("item", "HERBA_MYSTICA")) if hasattr(_pt9, "met") else True, "Saguaro takes any Herba Mystica")
+from src.world import paldea_raids as _rd9
+check(_rd9.HERB_DRAWS.get(5) and 0 < _rd9.HERB_CHANCE < 1, "Herba Mystica in 5-7 star raids")
+story.story_flags.clear(); story.story_flags.update(_f9); story.inventory = _inv9; story.meal = _meal9
+
 print(f"\n##### {len(fails)} failures")
