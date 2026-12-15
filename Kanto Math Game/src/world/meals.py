@@ -226,7 +226,11 @@ def on_step(game):
 
 def hud_line(story):
     m = active(story)
-    return "%s (%d steps)" % (power_name(m["power"], m.get("type")), m["steps"]) if m else None
+    if not m:
+        return None
+    if isinstance(m.get("powers"), list):   # (three powers: too long for the corner)
+        return "%s: %d Meal Power%s (%d steps)" % (m.get("dish", "Meal"), len(m["powers"]), "" if len(m["powers"]) == 1 else "s", m["steps"])
+    return "%s (%d steps)" % (power_name(m["power"], m.get("type")), m["steps"])
 
 
 def menu(kind):
