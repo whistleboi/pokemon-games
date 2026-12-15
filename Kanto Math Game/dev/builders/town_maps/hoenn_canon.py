@@ -1597,7 +1597,9 @@ def _delta_c(maps):
                         "{leader}: {admin}. Give the kid my " + name + "."]},
                     {"as": 1, "face": "u", "lines": [
                         "{admin}: ...Are you sure? ...All right. Here."],
-                     "event": {"lines": ["You received the " + name + "!"], "gift_item": {stone: 1}}},
+                     # (one of each stone, 12-15: the floor's glint before the League - Jordan 11-06 - and this gift share a flag)
+                     "event": {"lines": ["You received the " + name + "!"], "gift_item": {stone: 1}, "flag": "got_" + stone.lower(),
+                               "done": ["{admin}: ...You already have one? Then keep it. You'll need it."]}},
                     {"as": 0, "lines": [
                         "{leader}: That woman is no ordinary Trainer. Whatever she's after, you're the one who can stop her."]},
                     {"you_by": [], "lines": [

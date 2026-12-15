@@ -166105,7 +166105,11 @@
          ],
          "gift_item": {
           "CAMERUPTITE": 1
-         }
+         },
+         "flag": "got_cameruptite",
+         "done": [
+          "{admin}: ...You already have one? Then keep it. You'll need it."
+         ]
         },
         "stay": true
        },
@@ -166367,7 +166371,11 @@
          ],
          "gift_item": {
           "SHARPEDONITE": 1
-         }
+         },
+         "flag": "got_sharpedonite",
+         "done": [
+          "{admin}: ...You already have one? Then keep it. You'll need it."
+         ]
         },
         "stay": true
        },
@@ -175976,7 +175984,10 @@
        "gift_item": {
         "SHARPEDONITE": 1
        },
-       "flag": "got_sharpedonite_frontier"
+       "flag": "got_sharpedonite",
+       "done": [
+        "Matt: Huh? You've already got a Sharpedonite? Then we're square, kid."
+       ]
       }
      }
     ]
@@ -176008,7 +176019,10 @@
        "gift_item": {
         "CAMERUPTITE": 1
        },
-       "flag": "got_cameruptite_frontier"
+       "flag": "got_cameruptite",
+       "done": [
+        "Courtney: Huh? You've already got a Cameruptite? Then we're square, kid."
+       ]
       }
      }
     ]
