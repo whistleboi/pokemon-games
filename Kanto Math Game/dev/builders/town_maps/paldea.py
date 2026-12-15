@@ -267,7 +267,10 @@ AC["labels"] = {"house": "ACADEMY"}
 ACADEMY_ROOMS = [("entrance", "ACADEMY_ENTRANCE", "Entrance Hall"), ("homeroom", "ACADEMY_CLASS_1A", "Homeroom (Class 1-A)"),
                  ("director", "ACADEMY_DIRECTOR", "Director's Office"), ("dorm", "ACADEMY_DORM", "Your Dorm Room"),
                  ("cafeteria", "ACADEMY_CAFE", "Cafeteria"), ("store", "ACADEMY_SHOP", "School Store"),
-                 ("schoolyard", "ACADEMY_GROUNDS", "Schoolyard")]
+                 ("schoolyard", "ACADEMY_GROUNDS", "Schoolyard"),
+                 # (G7 12-15: the teachers' rooms, Scarlet's a_sch_office03 / room02 / room01 / room03 (its lab))
+                 ("infirmary", "ACADEMY_INFIRMARY", "Infirmary"), ("art", "ACADEMY_ART", "Art Room"),
+                 ("home_ec", "ACADEMY_HOME_EC", "Home Ec Room"), ("lab", "ACADEMY_LAB", "Biology Lab")]
 
 
 def _entry(key):
@@ -3280,6 +3283,20 @@ HOMEROOM["scenes"] += [
                     stay=True)],
      "event": {"lines": [], "world": "paldea_classes", "lesson": _s}}
     for _s in _PC.ORDER]
+# G7 (12-15): the teachers' own stories (src/world/paldea_teachers.py) - each teacher in the room of their next step, or
+# their own; one spot per teacher per room. The Staff Room is the Director's Office's lower half.
+from src.world import paldea_teachers as _PT   # noqa: E402
+_T_SPOTS = {"director": [(8, 16), (10, 16), (6, 17), (10, 17)], "cafeteria": [(12, 5), (16, 5)],
+            "entrance": [(40, 44), (52, 44), (38, 48), (54, 48)], "store": [(12, 5)]}
+for _troom in sorted({r for _w in _PT.ORDER for r in _PT.rooms_of(_w)}):
+    _rmm = AC["rooms"][_troom]
+    _who = [w for w in _PT.ORDER if _troom in _PT.rooms_of(w)]
+    _ex, _ey = _entry(dict((rk, gk) for rk, gk, _l in ACADEMY_ROOMS)[_troom])
+    _near = _T_SPOTS.get(_troom) or [(_ex + dx, _ey + dy) for dx, dy in ((-3, -4), (3, -4), (-5, -7), (5, -7))]
+    for _i, _w in enumerate(_who):
+        _add(_rmm, *_spot(_rmm, *_near[_i]), {"text": _PT.NAMES[_w], "action": "EVENT", "_look": "sheet:" + _PT.SHEETS[_w],
+                                              "condition": ["world:paldea_teachers:%s:%s" % (_w, _troom)],
+                                              "event": {"lines": [], "world": "paldea_teachers", "teacher": _w}})
 
 
 def _level_links(ka, A, kb, B, ch_down, ch_up, every=14, drop=3.0):
