@@ -338,7 +338,11 @@ def rider(who, sit):
 
 def main(sit):
     os.makedirs(OUT, exist_ok=True)
-    tall = {}
+    try:   # (the outfits' lines stay: ninja_suits.py, 12-15)
+        with open(os.path.join(OUT, "riders.json"), encoding="utf-8") as f:
+            tall = json.load(f)
+    except (OSError, ValueError):
+        tall = {}
     for who in list(WHO) + list(SITTING):
         pics, h = rider(who, sit)
         s = Image.new("RGBA", (96, 48), (0, 0, 0, 0))

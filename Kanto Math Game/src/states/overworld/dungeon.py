@@ -6151,6 +6151,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         """Your trainer's own sheet of a kind (dungeon_sprites.json "player_extra": bike, surf, fish, field, dive, run;
         Orange Islands 5.7's Ash, 11-17), else None: the walking sheet as before."""
         char = str(getattr(self.game, "player_character", "") or "red").lower()
+        if ((getattr(getattr(self.game, "story_manager", None), "story_flags", None) or {}).get("player_look") or {}).get(char):
+            return None   # (in an outfit: running or fishing in your own sheet would change your clothes for a moment, 12-15)
         return ((sprite_map(self.game).get("player_extra") or {}).get(char) or {}).get(kind) or None
 
     def _extra_frame(self, kind, facing=(0, 1), col=0):
