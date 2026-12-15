@@ -7,7 +7,7 @@ legendary battle only counts where a gate needs it (the story ones). Each region
 team of six, led by its first partner, a little above its Champion's level. Written to the first
 empty save slot as ALL CHAMPIONS; no other file is touched.
 
-    python dev/tools/make_all_champions_save.py [--to ALOLA]
+    python dev/tools/make_all_champions_save.py [--to ALOLA] [--dir FOLDER]   (--dir: that folder's first empty slot)
     python dev/tools/make_all_champions_save.py --check game_data_N.json   (load it as Continue does and check it)
 
 12-10: every region in REGION_START, 13 titles: Kanto, Orange, Johto, Hoenn, Orre, Sinnoh, Hisui, Unova, Kalos, Lumiose
@@ -51,6 +51,60 @@ CODE_TAKEN = {"KANTO": ["OAKS_PARCEL"]}
 # Optional legendary battles a gate somewhere mentions, but the story doesn't need (no post-game, no extras).
 SKIP_FLAGS = {"UNOVA_ROUTE_22_boss_defeated", "MISTRALTON_CAVE_boss_defeated", "VICTORY_ROAD_UNOVA_boss_defeated"}
 HOENN_VERSION = "OMEGA_RUBY"
+# 12-15: what a real playthrough has at each title (flags, Bag, trainers beaten), gathered from the playthrough checks' own
+# saves. The regions are walked now and most of their scenes are in the maps, which run() and finish_story() don't read: a
+# save without these replayed the story wherever you went. Lumiose has no playthrough save: lumiose_scenes().
+PLAYED = os.path.join("dev", "tools", "champion_flags.json")
+# The post-game run() and the Journal still reach: taken out again, with what it gave.
+POST_FLAGS = ["unlocked_national_dex", "got_rainbow_pass", "got_sevii_gems", "network_machine_fixed", "got_shiny_charm", "visited_SHAMOUTI_ISLAND"]
+POST_ITEMS = ["RAINBOW_PASS", "SAPPHIRE", "OLD_SEA_MAP", "SHINY_CHARM"]
+
+
+# Story scenes before the titles that the playthroughs stepped round or were saved just short of (walk-in scenes still
+# waiting in the finished save, 12-15): the story's own, not the side content.
+PASSED = ["sm_strangers", "sm_center_tour", "gl_wy_walkout", "gl_credits_go", "mt_chimney_other_leader", "wattson_square_talk",
+          "hideout_horde_beaten", "petalburg_center_tour", "xy_hq_escape", "xy_labs_az", "xy_vr_rival", "xy_vr_rival_seen",
+          "xy_hall_of_fame", "xy_parade", "xy_az_battled", "xy_floette", "xy_home_champion", "got_gs_ball_ivy", "xd_cave_folly", "xd_libra_gorigan", "pd_rika_poppy", "pd_klawf_den",
+          "pd_tusk_den", "pd_dondozo_den", "pd_orthworm_den", "pd_bombirdier_den", "dw_saw_mesprit", "b2_charge_voice",
+          "b2_opelucid_iris", "b2_ledge_demo", "b2_r7_mom_call"]
+
+
+def as_played(game, region):
+    """The region's flags, Bag and beaten trainers at its title, from a real playthrough."""
+    story = game.story_manager
+    with open(PLAYED, encoding="utf-8") as f:
+        got = json.load(f).get(region) or {}
+    for k in got.get("flags") or []:
+        story.story_flags[k] = True
+    story.story_flags.update(got.get("ints") or {})
+    for item, n in (got.get("bag") or {}).items():
+        story.inventory[item] = max(n, story.inventory.get(item, 0))
+    for area, ids in (got.get("trainers") or {}).items():
+        have = story.defeated_trainers.setdefault(area, [])
+        add = [i for i in ids if i not in have]
+        have.update(add) if isinstance(have, set) else have.extend(add)
+
+
+def lumiose_scenes(game):
+    """Z-A's own scenes and gifts between its missions (za_mm..., the simulations, the Royales up to the last the story asks
+    for, each Rogue Mega's stone): everything in the maps the story passes through. Its side missions stay open."""
+    flags = game.story_manager.story_flags
+    maps = json.load(open(os.path.join("assets", "data", "town_maps.json"), encoding="utf-8"))
+
+    def walk(o):
+        if isinstance(o, dict):
+            f = o.get("flag") or o.get("victory_flag")
+            if isinstance(f, str) and (re.match(r"za_(mm\d|sim_\d|got_|josee$)", f)
+                                       or re.match(r"za_royale_([1-9]|1[0-4])$", f)):
+                if "za_starter:" not in str(o.get("condition")) or "za_starter:152" in str(o.get("condition")):
+                    flags[f] = True
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    for key, m in maps.get("maps", maps).items():
+        walk(m)
 
 
 
@@ -367,7 +421,7 @@ def grant_gifts(game, regions):
     (and takes its take_item back, as in play: Oak's Parcel is delivered); every HM an event of a beaten region gives goes
     in even if its own flag wasn't set (HMs are all before the title: Johto's Surf at the theatre, Hoenn's from Wally's
     dad, Sinnoh's at Celestic); Alola's ride Pokemon too (hms.RIDE_FLAGS / RIDE_ITEMS). Returns the items added."""
-    from src.world import hms
+    from src.world import hms, paldea_lp
     story = game.story_manager
     flags, bag = story.story_flags, story.inventory
     prog = game.loader.area_data.get("STORY_PROGRESSION", {})
@@ -382,8 +436,10 @@ def grant_gifts(game, regions):
         here = story.area_region(area) in beaten
         for ev in list(_events(prog.get(area))) + list(_events(maps.get(area))):
             done = bool(ev.get("flag")) and bool(flags.get(ev["flag"]))
+            if done and (ev.get("gift_item") or {}).get("lp"):
+                paldea_lp.add_lp(story, ev["gift_item"]["lp"])   # (Team Star's League Points: not a Bag item, 12-15)
             for item, n in (ev.get("gift_item") or {}).items():
-                if item in ("balls", "money") or not isinstance(n, int):
+                if item in ("balls", "money", "lp") or not isinstance(n, int):
                     continue
                 if done or (here and item.startswith("HM_")):
                     give[item] = max(give.get(item, 0), n)
@@ -432,20 +488,23 @@ def team_for(game, region, starter, starters=()):
 
 def main():
     g = gm.Game()
-    slot = save_slots.first_empty(save_slots.folder(g))
-    g.data.save_file = save_slots.slot_path(save_slots.folder(g), slot)  # before anything can write
+    where = sys.argv[sys.argv.index("--dir") + 1] if "--dir" in sys.argv else save_slots.folder(g)
+    slot = save_slots.first_empty(where)
+    g.data.save_file = save_slots.slot_path(where, slot)  # before anything can write
     g.start_new_game()
     g.player_name, g.player_character = "CHAMP", "red"
     story = g.story_manager
     prog = g.loader.area_data["STORY_PROGRESSION"]
     from src.states.overworld import is_league
+    from src.states.hall_of_fame import record
     order = [r for r, _c in story.get_region_starts()]
     if "--to" in sys.argv:   # (stop after this region, e.g. --to ALOLA: Kanto through Alola; Jordan 12-06)
         last = sys.argv[sys.argv.index("--to") + 1].upper()
         order = order[:order.index(last) + 1]
     story.starting_region = order[0]
     story.story_flags["hoenn_version"] = HOENN_VERSION
-    story.story_flags.update(unova_version="BLACK_2", kalos_version="X", alola_version="SUN")   # (picked, so no version screen on load)
+    story.story_flags.update(unova_version="BLACK_2", kalos_version="X", alola_version="SUN",
+                             galar_version="SHIELD", paldea_version="SCARLET")   # (picked, so no version screen on load)
     report = []
     for region in order:
         cfg = story.get_region_start(region)
@@ -462,6 +521,9 @@ def main():
         if region != order[0] and not cfg.get("travel_only"):
             story.story_flags[f"moved_to_{r}"] = True
         seen = run(g, region, CODE_FLAGS.get(region, []))
+        as_played(g, region)
+        if region == "LUMIOSE":
+            lumiose_scenes(g)
         left = finish_story(g, region)   # (MAIN steps still open here wait on the title: the post-game)
         # the League, then the title
         _gyms, league = league_redo.gyms(story, region)
@@ -491,6 +553,8 @@ def main():
             g.data.add_pokemon(p)
         story.player_team = team
         story.balls_left = max(story.balls_left, 30)
+        record(g, region, team)   # (the Hall of Fame: 12-15)
+        story.story_flags[f"hall_of_fame_count_{r}"] = 1
         report.append((region, len(story.badges.get(region, [])), len(seen), [(p.display_name, p.level) for p in team]))
         print(f"{region}: MAIN steps left after the title (post-game): {len(left)} {left[:8]}")
     story.link_champion_regions()
@@ -498,8 +562,15 @@ def main():
     story.current_area_key = story.get_region_start(last).get("start_area")
     story.use_region_store(last)
     story.active_badge_region = last
+    for f in PASSED:
+        story.story_flags[f] = True
+    for f in POST_FLAGS:
+        story.story_flags.pop(f, None)
     got = grant_gifts(g, order)   # (12-06, Jordan: no Route 19 - the steps were marked done but their gifts never handed over)
     print(f"gifts handed over: {len(got)} {sorted(got)}")
+    for item in POST_ITEMS:
+        story.inventory.pop(item, None)
+    story.balls_left += story.inventory.pop("balls", 0)   # (a gift of Poke Balls: a count, not an item)
     g.update_save_data()
     g.data.data["save_name"] = NAME
     g.data.data["save_area"] = prog[story.current_area_key].get("route_name", story.current_area_key.title())
@@ -564,7 +635,9 @@ def check(path):
         maker = {f: m["id"] for m in mains for f in conds(m.get("completed_flag"))}
         need = lambda m: [n for n in conds((m.get("condition") or {}).get("flag") if isinstance(m.get("condition"), dict)
                                            else None) if isinstance(n, str)]
-        waits, grew = set(), True   # (the post-game: steps that wait on the title, step by step)
+        # (the post-game: steps that wait on the title, step by step; Sevii's second trip waits on its pass, an item)
+        waits = {m["id"] for m in mains if set(conds(m.get("completed_flag"))) & set(POST_FLAGS)}
+        grew = True
         while grew:
             grew = False
             for m in mains:
