@@ -632,6 +632,7 @@ NATURE_STATS = {"LONELY": ("ATTACK", "DEFENSE"), "ADAMANT": ("ATTACK", "SPATK"),
                 "JOLLY": ("SPEED", "SPATK"), "NAIVE": ("SPEED", "SPDEF"), "SERIOUS": None}
 MINTS = {f"{n}_MINT": n for n in NATURE_STATS}
 _STAT_LABEL = {"HP": "HP", "ATTACK": "Attack", "DEFENSE": "Defense", "SPATK": "Sp. Atk", "SPDEF": "Sp. Def", "SPEED": "Speed"}
+STAT_ORDER = ("HP", "ATTACK", "DEFENSE", "SPATK", "SPDEF", "SPEED")
 MORE_ITEMS = {**{k: {"price": 20000, "text": (f"Its scent gives a Pokemon a {n.title()} nature: more "
                                                f"{_STAT_LABEL[s[0]]}, less {_STAT_LABEL[s[1]]}." if s else
                                                "Its scent makes a Pokemon's stats grow evenly: none raised or lowered.")}
@@ -697,6 +698,8 @@ def price(item):
         from src.pokemon import cases as _cases   # (the evolution stones live in the Bag's stone case, with no entry here; Unova 11-24)
         if item in _cases.STONES:
             return STONE_PRICE
+        if item in GRIT_SELL:   # (Hisui's Grit: sells for half, as everything does - the Dust's $50 is PLA's)
+            return GRIT_SELL[item] * 2
     return got
 
 
@@ -882,6 +885,40 @@ for _k, _t in OGERPON_MASKS.items():
 EXP_CANDY = {"EXP_CANDY_XS": 100, "EXP_CANDY_S": 800, "EXP_CANDY_M": 3000, "EXP_CANDY_L": 10000, "EXP_CANDY_XL": 30000}
 # Legends: Arceus's Origin Forme items (Jordan 12-02): used on the one Pokemon, it changes to its Origin Forme and back.
 ORIGIN_ITEMS = {"ADAMANT_CRYSTAL": 483, "LUSTROUS_GLOBE": 484, "GRISEOUS_CORE": 487}
+# Legends: Arceus's Grit (Hisui canon gaps G3, Jordan 12-14: "Grit raises EVs"). PLA's effort levels 0-10 become our effort
+# points: a level is 25 of them (level 10 = the stat's full 252). Each Grit raises one stat by one level, and only from the
+# levels it covers (Bulbapedia, Effort level): Dust 0-2, Gravel 3-5, Pebble 6-8, Rock 9. Never past 510 in all.
+GRIT = {"GRIT_DUST": (0, 2), "GRIT_GRAVEL": (3, 5), "GRIT_PEBBLE": (6, 8), "GRIT_ROCK": (9, 9)}
+GRIT_STEP = 25
+GRIT_SELL = {"GRIT_DUST": 50, "GRIT_GRAVEL": 250, "GRIT_PEBBLE": 1000, "GRIT_ROCK": 2500}   # (the Dust's $50 is PLA's; the rest ours)
+
+
+def effort_level(pokemon, stat):
+    """Legends: Arceus's effort level (0-10) for a stat, from its effort points."""
+    ev = int((getattr(pokemon, "evs", None) or {}).get(stat, 0) or 0)
+    return 10 if ev >= 252 else min(10, ev // GRIT_STEP)
+
+
+def use_grit(pokemon, item, stat):
+    """(raised, line): a Grit on one stat - the next effort level, if the Grit covers the stat's level now."""
+    lo, hi = GRIT[item]
+    lv = effort_level(pokemon, stat)
+    label = _STAT_LABEL[stat]
+    if lv >= 10:
+        return False, f"{pokemon.display_name}'s {label} can't go any higher."
+    if not lo <= lv <= hi:
+        need = next(k for k, (a, b) in GRIT.items() if a <= lv <= b).replace("_", " ").title()
+        return False, f"{pokemon.display_name}'s {label} is at effort level {lv}: that takes {need}."
+    evs = pokemon.__dict__.setdefault("evs", {})
+    have, total = int(evs.get(stat, 0) or 0), sum(int(v or 0) for v in evs.values())
+    gain = min((252 if lv == 9 else (lv + 1) * GRIT_STEP) - have, EV_TOTAL - total)
+    if gain <= 0:
+        return False, f"{pokemon.display_name} can't gain any more effort."
+    before = pokemon.get_max_hp()
+    evs[stat] = have + gain
+    if stat == "HP":
+        pokemon.current_hp = min(pokemon.get_max_hp(), pokemon.current_hp + pokemon.get_max_hp() - before)
+    return True, f"{pokemon.display_name}'s {label} rose to effort level {effort_level(pokemon, stat)}!"
 
 # Story and key items: what each is for (the Bag shows it). Kept short, in our own words.
 STORY_TEXT = {
@@ -893,6 +930,15 @@ STORY_TEXT = {
     "RED_CHAIN": "A chain woven from the lake beings' gifts. It can bind the mighty Pokemon of time and space.",
     "ORIGIN_ORE": "A strange ore from Primeval Grotto, full of power from the rift. Made into the Origin Ball.",
     "ORIGIN_BALL": "A Poke Ball made with Origin Ore, strong enough to hold a Pokemon from beyond the rift.",
+    # (Hisui canon gaps, 12-14: Grit, the Seed of Mastery and Sticky Glob materials, in our words)
+    "GRIT_DUST": "Mysterious dust. Raises the effort level of one of a Pokemon's stats - only up to level 3.",
+    "GRIT_GRAVEL": "Mysterious gravel. Raises the effort level of one of a Pokemon's stats from level 3 up to level 6.",
+    "GRIT_PEBBLE": "A mysterious pebble. Raises the effort level of one of a Pokemon's stats from level 6 up to level 9.",
+    "GRIT_ROCK": "A mysterious rock. Raises the effort level of one of a Pokemon's stats from level 9 to the top, 10.",
+    "SEED_OF_MASTERY": "A seed full of a Pokemon's will to grow. Zisu uses it to help a Pokemon master a move.",
+    "SPOILED_APRICORN": "An Apricorn gone bad. A crafting material for Sticky Globs.",
+    "BALL_OF_MUD": "A ball of sticky mud. A crafting material for Sticky Globs.",
+    "CASTER_FERN": "A fern that grows in the wild. A crafting material for Sticky Globs, Smoke Bombs and Scatter Bangs.",
     "FOREST_BALM": "A balm Kleavor loves. Throw it at the frenzied Lord of the Woods to calm it.",
     "MARSH_BALM": "A balm Lilligant loves. Throw it at the frenzied Lady of the Ridge to calm her.",
     "VOLCANO_BALM": "A balm Arcanine loves. Throw it at the frenzied Lord of the Isle to calm it.",

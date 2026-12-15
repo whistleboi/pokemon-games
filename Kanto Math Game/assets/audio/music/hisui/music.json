@@ -3,150 +3,222 @@
  "areas": {
   "AIPOM_HILL": {
    "DAY": "ha_fi_area03_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "ANCIENT_QUARRY": {
    "DAY": "ha_fi_area04_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "ANCIENT_RETREAT": "ha_fi_area06",
   "ARENAS_APPROACH": {
    "DAY": "ha_fi_area05_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "ASPIRATION_HILL": {
    "DAY": "ha_fi_area01_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "AVALANCHE_SLOPES": {
    "DAY": "ha_fi_area05_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "AVALUGGS_LEGACY": {
    "DAY": "ha_fi_area05_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "BATHERS_LAGOON": {
    "DAY": "ha_fi_area03_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "BOLDEROLL_SLOPE": {
    "DAY": "ha_fi_area02_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "BONECHILL_CAVE": {
    "DAY": "ha_fi_area05_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "BONECHILL_WASTES": {
    "DAY": "ha_fi_area05_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "CASTAWAY_SHORE": {
    "DAY": "ha_fi_area03_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "CELESTICA_RUINS": {
    "DAY": "ha_fi_area04_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "CELESTICA_TRAIL": {
    "DAY": "ha_fi_area04_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "CLAMBERCLAW_CLIFFS": {
    "DAY": "ha_fi_area04_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "CLOUDPOOL_RIDGE": {
    "DAY": "ha_fi_area02_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "CREVASSE_PASSAGE": {
    "DAY": "ha_fi_area05_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "DEADWOOD_HAUNT": {
    "DAY": "ha_fi_area03_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "DEERTRACK_HEIGHTS": {
    "DAY": "ha_fi_area01_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "DEERTRACK_PATH": {
    "DAY": "ha_fi_area01_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "DIAMOND_SETTLEMENT": {
    "DAY": "ha_fi_area02_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "DRONING_MEADOW": {
    "DAY": "ha_fi_area02_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "FABLED_SPRING": {
    "DAY": "ha_fi_area04_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "FIRESPIT_ISLAND": {
    "DAY": "ha_fi_area03_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "FLOARO_GARDENS": {
    "DAY": "ha_fi_area01_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "GAPEJAW_BOG": {
    "DAY": "ha_fi_area02_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "GINKGO_LANDING": {
    "DAY": "ha_fi_area03_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "GLACIER_TERRACE": {
    "DAY": "ha_fi_area05_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "GOLDEN_LOWLANDS": {
    "DAY": "ha_fi_area02_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "GRANDTREE_ARENA": {
    "DAY": "ha_fi_area01_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "GRUELING_GROVE": {
    "DAY": "ha_fi_area01_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "HEARTS_CRAG": {
    "DAY": "ha_fi_area05_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "HIBERNAL_CAVE": {
    "DAY": "ha_fi_area05_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "HISUI_ACUITY_CAVERN": "ha_fi_area01_s01",
   "HISUI_JUBILIFE": "ha_fi_area00",
   "HISUI_LAKE_ACUITY": {
    "DAY": "ha_fi_area05_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "HISUI_LAKE_VALOR": {
    "DAY": "ha_fi_area02_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "HISUI_LAKE_VERITY": {
    "DAY": "ha_fi_area01_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "HISUI_SOLACEON_RUINS": {
    "DAY": "ha_fi_area02_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "HISUI_TURNBACK_CAVE": "ha_fi_area03_s02",
   "HISUI_VALOR_CAVERN": "ha_fi_area01_s01",
@@ -154,105 +226,155 @@
   "HISUI_WAYWARD_CAVE": "ha_fi_area04_s02",
   "HOLM_OF_TRIALS": {
    "DAY": "ha_fi_area02_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "HORSESHOE_PLAINS": {
    "DAY": "ha_fi_area01_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "ICEBOUND_FALLS": {
    "DAY": "ha_fi_area05_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "ICEPEAK_ARENA": {
    "DAY": "ha_fi_area05_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "ICEPEAK_CAMP": {
    "DAY": "ha_fi_area05_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "ICEPEAK_CAVERN": {
    "DAY": "ha_fi_area05_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "ICE_COLUMN_CHAMBER": {
    "DAY": "ha_fi_area05_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "ICE_ROCK": {
    "DAY": "ha_fi_area05_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "ISLESPY_SHORE": {
    "DAY": "ha_fi_area03_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "LAVA_DOME_SANCTUM": "ha_fi_area03_r08",
   "LUNKERS_LAIR": {
    "DAY": "ha_fi_area03_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "MOONVIEW_ARENA": {
    "DAY": "ha_fi_area04_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "NATURES_PANTRY": {
    "DAY": "ha_fi_area01_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "OBSIDIAN_FALLS": {
    "DAY": "ha_fi_area01_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "OREBURROW_TUNNEL": {
    "DAY": "ha_fi_area01_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "PEARL_SETTLEMENT": {
    "DAY": "ha_fi_area05_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "PRELUDE_BEACH": "ha_fi_area00",
   "RAMANAS_ISLAND": {
    "DAY": "ha_fi_area01_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "SACRED_PLAZA": {
    "DAY": "ha_fi_area04_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "SANDGEM_FLATS": {
    "DAY": "ha_fi_area01_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "SANDGEM_FLATS_SOUTH": {
    "DAY": "ha_fi_area01_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "SANDS_REACH": {
    "DAY": "ha_fi_area03_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "SCARLET_BOG": {
    "DAY": "ha_fi_area02_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "SEAGRASS_HAVEN": {
    "DAY": "ha_fi_area03_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "SEASIDE_HOLLOW": {
    "DAY": "ha_fi_area03_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "SECRET_HOLLOW": {
    "DAY": "ha_fi_area05_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "SLUDGE_MOUND": {
    "DAY": "ha_fi_area02_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "SNOWPOINT_TEMPLE_1F": "ha_fi_area05_s01",
   "SNOWPOINT_TEMPLE_2F": "ha_fi_area05_s01",
@@ -261,70 +383,102 @@
   "SNOWPOINT_TEMPLE_TOP": "ha_fi_area05_s01",
   "SOLACEON_RUINS_INSIDE": {
    "DAY": "ha_fi_area02_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "SONOROUS_PATH": {
    "DAY": "ha_fi_area04_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "SPRING_PATH": {
    "DAY": "ha_fi_area03_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "STONE_PORTAL": "ha_fi_area04_r16",
   "TEMPLE_OF_SINNOH": {
    "DAY": "ha_fi_area04_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "TEMPLE_OF_SINNOH_SKY": {
    "DAY": "ha_fi_area04_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "TEMPLE_STAIRWAY": "ha_fi_area04_s01",
   "TEMPLE_STAIRWAY_TOP": "ha_fi_area04_s01",
   "THE_HEARTWOOD": {
    "DAY": "ha_fi_area01_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "THE_HEARTWOOD_NORTH": {
    "DAY": "ha_fi_area01_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "TOMBOLO_WALK": {
    "DAY": "ha_fi_area03_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "TRANQUILITY_COVE": {
    "DAY": "ha_fi_area03_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "TRANQUILITY_COVE_WEST": {
    "DAY": "ha_fi_area03_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "URSAS_RING": {
    "DAY": "ha_fi_area02_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "VEILSTONE_CAPE": {
    "DAY": "ha_fi_area03_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "WAYWARD_WOOD": {
    "DAY": "ha_fi_area04_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "WHITEOUT_VALLEY": {
    "DAY": "ha_fi_area05_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "WINDBREAK_STAND": {
    "DAY": "ha_fi_area03_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   },
   "WINDSWEPT_RUN": {
    "DAY": "ha_fi_area01_day",
-   "NIGHT": "ha_fi_cmn_night"
+   "NIGHT": "ha_fi_cmn_night",
+   "MORNING": "ha_fi_cmn_morning",
+   "LATE_NIGHT": "ha_fi_cmn_night_late"
   }
  },
  "rooms": {
