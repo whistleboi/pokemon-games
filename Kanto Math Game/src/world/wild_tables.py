@@ -53,8 +53,8 @@ def _lucky():
     from src.ui import theme
     if getattr(theme, "GAME", None) is None:
         return 0
-    from src.world import funfest
-    return int(funfest.power(theme.GAME.story_manager, "lucky") or 0)
+    from src.world import boosts   # (any source's: src/world/boosts.py)
+    return int(boosts.add(theme.GAME.story_manager, "lucky"))
 
 
 def pick(area, kind, rng=None):

@@ -13,6 +13,9 @@ Flag not set, map not listed, or in a room: nothing changes. The region's story 
 By the clock (12-14, the game-wide day / night, src/world/game_clock.py): a rule or map entry may name parts of the day
 instead of, or as well as, a flag - "parts": ["evening", "night", "late_night"] - and tints the map then (with a flag
 too: only while both hold). No region's rules use it yet; each region chooses its own maps and colours.
+
+Rooms (12-14, Paldea: Penny's schoolyard battle at night): a rule or map entry may list rooms of its maps that take the
+tint too - "rooms": ["schoolyard"] (room keys of the map's "rooms"). Every room not listed stays as it is.
 """
 import json
 import os
@@ -59,17 +62,20 @@ def _holds(rule, flags):
 
 
 def tint_for(game, area, town_map=None, room=None):
-    """(r, g, b) multipliers if this map is at night now, else None."""
-    if room:
-        return None
+    """(r, g, b) multipliers if this map (or, when listed in the rule's "rooms", this room of it) is at night now, else None."""
     flags = _flags(game)
     own = (town_map or {}).get("night_tint") if isinstance(town_map, dict) else None
-    if isinstance(own, dict) and _holds(own, flags):
+    if isinstance(own, dict) and _here(own, room) and _holds(own, flags):
         return _colour(own)
     for r in rules(game):
-        if area in (r.get("maps") or ()) and _holds(r, flags):
+        if area in (r.get("maps") or ()) and _here(r, room) and _holds(r, flags):
             return _colour(r)
     return None
+
+
+def _here(rule, room):
+    """Outdoors always; a room only when the rule lists it."""
+    return not room or room in (rule.get("rooms") or ())
 
 
 def of_state(state):

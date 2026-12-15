@@ -358,10 +358,30 @@ def fight_figure(area, came, text, floors=24, ready=None):
     if found is None:
         return None, f"{text}: not standing on any floor of {area}"
     f = r.run.floor
+    r._scene_lock, r._scene_key = False, None   # (flipping floors to find it can stop on one mid-scene - Navel Rock's Summit, where
+    #  Ho-Oh's walkway scene starts under you - and leave it holding you; a player can't leave a floor mid-scene)
     f.movers = [m for m in f.movers if m.kind not in ("wild", "trainer")]
     n = next(((found.x - dx, found.y - dy, dx, dy) for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0))
               if f.walkable(found.x - dx, found.y - dy) and f.mover_at(found.x - dx, found.y - dy) is None
               and (found.x - dx, found.y - dy) not in f.exits), None)
+    _sc = next((s for s in ((r._here_art() if r.run.recipe.get("art") else {}).get("scenes") or [])
+                if isinstance(s, dict) and s.get("run") == text and (s.get("trigger") or {}).get("zone")), None)
+    if n is None and _sc is not None:
+        # a figure up on a perch (Navel Rock's Ho-Oh, FireRed's): step into its scene's zone and it comes down to you
+        x0, y0, x1, y1 = _sc["trigger"]["zone"]
+        zx = (x0 + x1) // 2
+        r.run.player = (zx, y1 + 1); r.anim = 0; r.anim_from = r.partner = r.partner_from = r.run.player
+        r.encounter_free = 999
+        FOUGHT.clear()
+        r.step(0, -1)
+        for _ in range(1500):
+            frames(1)
+            if not is_map(g.current_state):
+                break
+            if getattr(getattr(g.current_state, "dialogue_box", None), "visible", False):
+                g.current_state.dialogue_box.advance()
+        battle_drive()
+        return (r.run.index, found.x, found.y), None
     if n is None:
         return None, f"{text}: nowhere to stand beside it ({found.x}, {found.y})"
     r.run.player = (n[0], n[1]); r.anim = 0; r.anim_from = r.partner = r.partner_from = r.run.player

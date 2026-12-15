@@ -2119,8 +2119,8 @@ check(len(_cup) == 15 and all(len(t["team"]) == 6 for t in _cup)
       and all(46 <= p["level"] < 50 for t in _cup for p in t["team"])
       and {t["name"] for t in _cup if t["special"]} == {"Cissy", "Danny", "Rudy", "Luana", "{rival_name}", "Prima"}
       and {"Misty", "Tracey", "Ash", "Professor Ivy", "Brock", "Tad", "Marina", "Kay", "Jessie & James"} <= _names
-      and all(os.path.exists(os.path.join(g.assets.assets_dir, "graphics", "sprites", "trainers", t["sprite"]))
-              for t in _cup if "{" not in t["sprite"]),
+      and all(t["sprite"].lower() in g.assets.trainer_map for t in _cup if "{" not in t["sprite"]),   # (12-14: the battle
+      #  looks a portrait up by its file name in trainers/ only - "player/ash.png" fell back to the rival's picture)
       "Orange League: fifteen of Orange's own people, six Pokemon each, Lv 46-49 (below Drake's 50), each with a picture")
 _draws = [_oc.draw(g) for _ in range(300)]
 check(all(len(d) == 3 and len(set(d)) == 3 and set(d) <= _names for d in _draws) and len({d[0] for d in _draws}) >= 10,
@@ -2143,6 +2143,14 @@ _st = g.current_state
 _b = getattr(_st, "next_state", None) or _st
 check(_run and _run["round"] == 1 and getattr(_b, "facility", None) == {"world": "orange_cup"} and type(_st).__name__ == "TrainerIntroState",
       f"...signing up starts round one's battle ({type(_st).__name__}, {_run and _run['opponents']})")
+_mvs = set(json.load(open(os.path.join(g.assets.assets_dir, "data", "moves.json"), encoding="utf-8")))
+_t1 = _oc.entry(g, _run["opponents"][0])
+check(all(len(p.get("moves") or []) == 4 and len(set(p["moves"])) == 4 and set(p["moves"]) <= _mvs for t in _cup for p in t["team"])
+      and _oc.battle_info(g, _run)["team_moves"] == [p["moves"] for p in _t1["team"]]
+      and all(p.get("nature") and 0 < sum((p.get("evs") or {}).values()) <= 510 for t in _cup for p in t["team"])
+      and _oc.battle_info(g, _run)["team_natures"] == [p["nature"] for p in _t1["team"]]
+      and _oc.battle_info(g, _run)["team_evs"] == [p["evs"] for p in _t1["team"]],
+      "...every entrant's Pokemon has its own four moves, nature and EVs (Smogon's sets, Jordan 12-14), and the battle uses them")
 _go = _oc.after_battle(g, {}, True)
 check(callable(_go) and story.story_flags["orange_cup_run"]["round"] == 2, "...a win goes on to the semifinal")
 story.story_flags["orange_cup_run"] = dict(story.story_flags["orange_cup_run"], round=3)

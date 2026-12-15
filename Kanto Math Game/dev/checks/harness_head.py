@@ -13,6 +13,26 @@ def _peak_mem_note():   # (Checks 12-14: the suite's peak memory, for run.sh / r
     except Exception:
         pass
 _atexit_mem.register(_peak_mem_note)
+if os.environ.get("CHECKS_MEMTRACE"):   # (CHECKS_MEMTRACE=1 bash dev/checks/run.sh -v <suite>: each time memory climbs another
+    import threading as _th_mem, traceback as _tb_mem   #  250 MB, the suite's line it was on - to find what a heavy suite keeps)
+    def _memtrace():
+        import time, psutil
+        _p, _main, _top = psutil.Process(), _th_mem.main_thread().ident, 0
+        while True:
+            _m = _p.memory_info().rss // 2**20
+            if _m > _top + 250:
+                _top = _m
+                _fr = sys._current_frames().get(_main)
+                _st = [f"{os.path.basename(x.filename)}:{x.lineno}" for x in _tb_mem.extract_stack(_fr)][-4:] if _fr else []
+                import gc as _gcm
+                _live = {}
+                for _o in _gcm.get_objects():
+                    _n = type(_o).__name__
+                    if _n in ("DungeonState", "WalkTownState", "CityState", "PlayState", "Scene"):
+                        _live[_n] = _live.get(_n, 0) + 1
+                print(f"(memtrace {_m} MB at {' < '.join(reversed(_st))}; alive {_live})", flush=True)
+            time.sleep(0.2)
+    _th_mem.Thread(target=_memtrace, daemon=True).start()
 os.environ["SDL_VIDEODRIVER"] = "dummy"; os.environ["SDL_AUDIODRIVER"] = "dummy"
 sys.path.insert(0, os.getcwd())
 import pygame

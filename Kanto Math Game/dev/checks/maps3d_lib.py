@@ -12,7 +12,22 @@ _fl = {}
 
 
 def _scene(e):
-    return _l3.scene_of(g, "%s/%s.png" % (M3D_SCENES, e["scene"]), at=(0, 0))
+    # (Checks 12-14, memory: live3d._keep holds the scenes of the last three areas you were in, by current_area_key - here
+    #  that never changed, so every scene stayed: galar_live3d 9 GB. Each scene is its own "area" while it loads, so the
+    #  oldest let go as in the game; one asked for again loads again)
+    _was = story.current_area_key
+    story.current_area_key = "_m3d:" + str(e["scene"])
+    try:
+        _s = _l3.scene_of(g, "%s/%s.png" % (M3D_SCENES, e["scene"]), at=(0, 0))
+        if _s is not None:   # (what a check may still ask of a scene let go: its file, indoors or out, its sky)
+            _M3D_SEEN[_s.path] = types.SimpleNamespace(path=_s.path, indoor=_s.indoor, sky_pic=_s.sky_pic)
+        return _s
+    finally:
+        story.current_area_key = _was
+
+
+import types
+_M3D_SEEN = {}
 
 
 def _joins(a, b, fl=None):

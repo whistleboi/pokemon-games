@@ -366,7 +366,8 @@ class PokemonDetailState(GameState):
                 rows.append(("Met in", str(region).title()))
             if getattr(p, "size", None) is not None:   # (Scarlet / Violet's size classes - Jordan 12-02)
                 from src.pokemon.data import size_class
-                rows.append(("Size", size_class(p.size) + (" - an alpha" if getattr(p, "alpha", False) else "")))
+                rows.append(("Size", ("Totem-sized" if getattr(p, "totem", False) else size_class(p.size))
+                             + (" - an alpha" if getattr(p, "alpha", False) else "")))
             if self.game.story_manager.inventory.get("TERA_ORB"):
                 from src.pokemon import zpower
                 rows.append(("Tera Type", zpower.tera_type(p).title()))

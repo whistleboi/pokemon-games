@@ -196,3 +196,12 @@ SHOPS["usum_tree_right"] = ("Battle Tree: Mega Stones", [(k, 64) for k in (
     "ALAKAZITE", "AERODACTYLITE", "HERACRONITE", "HOUNDOOMINITE", "SALAMENCITE", "AGGRONITE", "LOPUNNITE", "MEWTWONITE_X",
     "MEWTWONITE_Y", "METAGROSSITE", "SLOWBRONITE", "SABLENITE", "ABOMASITE", "MANECTITE", "SWAMPERTITE", "LATIASITE",
     "LATIOSITE", "LUCARIONITE")])
+
+# Ultra Sun / Ultra Moon's Battle Royal Dome (Bulbapedia's Battle Royal Dome page; Alola gap G2, 12-14): its three
+# exchange counters, price for price (the third counter is the battles' receptionist: src/world/alola_gaps.py).
+SHOPS["usum_royal_1"] = ("Battle Royal Dome: stat items", [(k, 2) for k, _ in VITAMINS] + [("RARE_CANDY", 48), ("ABILITY_CAPSULE", 100)])
+SHOPS["usum_royal_2"] = ("Battle Royal Dome: Power items", POWERS + [("EVERSTONE", 16)])
+SHOPS["usum_royal_4"] = ("Battle Royal Dome: held items", [(k, 48) for k in (
+    "BRIGHT_POWDER", "QUICK_CLAW", "SOOTHE_BELL", "SCOPE_LENS", "LEFTOVERS", "SHELL_BELL", "MUSCLE_BAND", "WISE_GLASSES",
+    "EXPERT_BELT", "ZOOM_LENS", "METRONOME", "DESTINY_KNOT", "ICY_ROCK", "SMOOTH_ROCK", "HEAT_ROCK", "DAMP_ROCK",
+    "FLOAT_STONE", "BINDING_BAND")])

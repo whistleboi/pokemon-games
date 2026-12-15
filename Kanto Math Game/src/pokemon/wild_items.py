@@ -40,9 +40,18 @@ def _species(game, mon):
         return str(getattr(mon, "id", 0))
 
 
+# The Paradox Pokemon (Scarlet and Violet's ancient and future ones, their DLC's too): a wild one holds Booster Energy 5% of
+# the time (Bulbapedia's Booster Energy page; src/states/battle_paradox.py uses it). Not in the games' lists the json came from.
+PARADOX = frozenset(list(range(984, 996)) + [1005, 1006, 1009, 1010, 1020, 1021, 1022, 1023])
+PARADOX_ITEMS = {"common": None, "uncommon": "BOOSTER_ENERGY", "rare": None}
+
+
 def table(game, mon):
     """{"common", "uncommon", "rare"} for its species, or {}."""
-    return (_data().get("wild_items") or {}).get(_species(game, mon)) or {}
+    own = (_data().get("wild_items") or {}).get(_species(game, mon)) or {}
+    if not own and int(getattr(mon, "id", 0) or 0) in PARADOX:
+        return dict(PARADOX_ITEMS)
+    return own
 
 
 def roll(game, mon, boost=False):
