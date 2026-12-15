@@ -40172,8 +40172,11 @@
     "wes": "orre_wes.png",
     "calem": "kx_calem.png",
     "serena": "kx_serena.png",
+    "sd_urbain": "kxz_urbain.png",
+    "sd_taunie": "kxz_taunie.png",
     "girls": [
       "serena",
+      "sd_taunie",
       "lyra",
       "may",
       "dawn",

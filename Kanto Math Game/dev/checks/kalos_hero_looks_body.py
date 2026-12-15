@@ -20,6 +20,8 @@ def check(c, m):
 players = sprite_map(g).get("players") or {}
 check(players.get("calem") == "kx_calem.png" and players.get("serena") == "kx_serena.png" and "serena" in players.get("girls", []),
       "Calem and Serena walk as the player")
+check(players.get("sd_urbain") == "kxz_urbain.png" and players.get("sd_taunie") == "kxz_taunie.png" and "sd_taunie" in players.get("girls", [])
+      and all(os.path.isfile(char_sheet(g, players[w])) for w in ("sd_urbain", "sd_taunie")), "Urbain and Taunie (Z-A) walk as the player")
 for who in ("calem", "serena"):
     base_p = char_sheet(g, f"kx_{who}.png")
     base = pygame.image.load(base_p)
