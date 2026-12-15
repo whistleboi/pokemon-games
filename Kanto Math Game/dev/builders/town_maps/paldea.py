@@ -2030,10 +2030,10 @@ NAVI_GATE = _w5("NAVI_BASE", 3182, 3248)
 NAVI_GRUNT = _w5("NAVI_BASE", 3186, 3254)
 ATTICUS_SPOT = _w5("NAVI_BASE", 3118, 3202)
 _add(NB, *NAVI_GATE, [
-    _say("Youssef", "Youssef: This is the Navi Squad's base. Atticus doesn't want visitors.", _look="sheet:kx_schoolboy.png",
+    _say("Youssef", "Youssef: This is the Navi Squad's base. Atticus doesn't want visitors.", _look="sheet:@student_youssef",
          condition=["not:pd_cassiopeia_1"]),
-    _ev("Youssef", "sheet:kx_schoolboy.png", "paldea_youssef", ["pd_cassiopeia_1", "not:pd_youssef"]),
-    _say("Youssef", "Youssef: Atticus... I hope he's okay.", _look="sheet:kx_schoolboy.png", condition=["pd_youssef"])])
+    _ev("Youssef", "sheet:@student_youssef", "paldea_youssef", ["pd_cassiopeia_1", "not:pd_youssef"]),
+    _say("Youssef", "Youssef: Atticus... I hope he's okay.", _look="sheet:@student_youssef", condition=["pd_youssef"])])
 _add(NB, *NAVI_GRUNT, [
     _say("Team Star Grunt", "Grunt: Get past Youssef first, if you can!", _look="sheet:g5_star_grunt_m.png", condition=["not:pd_youssef"]),
     {"text": "Team Star Grunt", "action": "EVENT", "_look": "sheet:g5_star_grunt_m.png",
@@ -2428,10 +2428,10 @@ _add(MD, *GRATE, [
                   "(Clue: extra crispy, Fire Blast style!)"], "flag": "pd_clue_cook"}},
     _say("Grate", "(A dark grate, with steps all around it.)", _look="unseen", condition=["not:pd_larry_signup"])])
 _add(EATERY, 4, 30, [
-    {"text": "Regular", "action": "EVENT", "_look": "sheet:kx_gentleman.png", "condition": ["pd_larry_signup"], "event": {
+    {"text": "Regular", "action": "EVENT", "_look": "sheet:g5_eatery_regular.png", "condition": ["pd_larry_signup"], "event": {
         "lines": ["Regular: The secret menu? The regulars always have it with a squeeze of lemon.",
                   "(Clue: lemon!)"], "flag": "pd_clue_garnish"}},
-    _say("Regular", "Regular: Best food in Medali, this place.", _look="sheet:kx_gentleman.png",
+    _say("Regular", "Regular: Best food in Medali, this place.", _look="sheet:g5_eatery_regular.png",
          condition=["not:pd_larry_signup"])])
 _add(EATERY, 16, 30, [
     {"text": "Waiter", "action": "EVENT", "_look": CLERK, "condition": ["pd_larry_signup", "not:pd_larry_menu"],
@@ -2478,10 +2478,10 @@ _RYME_STAGES = [dict(json.loads(json.dumps(__import__('src.world.story_events', 
                 for k, f in (("paldea_ryme_tas", "pd_ryme_1"), ("paldea_ryme_lani", "pd_ryme_2"), ("paldea_ryme_sledge", "pd_ryme_3"))]
 _add(MV, *_SLEDGE, [
     _say("MC Sledge", "MC Sledge: Sign up at the Gym first, then come show the crowd what you've got!",
-         _look="sheet:kx_punk_m.png", condition=["not:pd_ryme_signup"]),
-    {"text": "MC Sledge", "action": "EVENT", "_look": "sheet:kx_punk_m.png", "condition": ["pd_ryme_signup", "not:pd_ryme_3"],
+         _look="sheet:g5_mc_sledge.png", condition=["not:pd_ryme_signup"]),
+    {"text": "MC Sledge", "action": "EVENT", "_look": "sheet:g5_mc_sledge.png", "condition": ["pd_ryme_signup", "not:pd_ryme_3"],
      "event": {"stages": _RYME_STAGES}},   # (after the first, the next comes by itself: the scenes below)
-    _say("MC Sledge", "MC Sledge: Ryme's on! Make some noise!", _look="sheet:kx_punk_m.png", condition=["pd_ryme_3"])])
+    _say("MC Sledge", "MC Sledge: Ryme's on! Make some noise!", _look="sheet:g5_mc_sledge.png", condition=["pd_ryme_3"])])
 for _r in (1, 2):   # (back to back, as in Scarlet: the next Gym Trainer steps up as you come off the last battle, your team healed)
     MV.setdefault("scenes", []).append(
         {"trigger": {"zone": _zone(MV, *_SLEDGE, 2)}, "condition": ["pd_ryme_%d" % _r, "not:pd_ryme_%d" % (_r + 1)],
@@ -4821,13 +4821,13 @@ BB_COASTAL_PLAZA = (101, 194)   # (the file's subarea_su2bigfourfairy, its middl
 BB_PLAZAS = {"SAVANNA_BIOME": (74, 315), "COASTAL_BIOME": BB_COASTAL_PLAZA, "CANYON_BIOME": (241, 235), "POLAR_BIOME": (189, 259)}
 _CO = T3["COASTAL_BIOME"]
 _add(_CO, BB_COASTAL_PLAZA[0] - 2, BB_COASTAL_PLAZA[1] + 1, [
-    {"text": "Instructor", "action": "EVENT", "_look": "sheet:b2_c52.png", "condition": ["pd_bb_terarium", "not:pd_bb_class1", "world:blueberry_story:alolan"], "event": {
+    {"text": "Instructor", "action": "EVENT", "_look": "sheet:g5_bb_instructor.png", "condition": ["pd_bb_terarium", "not:pd_bb_class1", "world:blueberry_story:alolan"], "event": {
         "lines": ["Instructor: An Alolan form! Same Pokemon, but Alola's sun and sea changed how it looks. Full marks!",
                   "Lacey: Nice work. Class dismissed! Oh - Blueberry Quests: little jobs that earn you Blueberry Points. BP pays for most things here.",
                   "Lacey: And someone's waiting for you at the Central Plaza. Go on!"],
         "flag": "pd_bb_class1"}},
     _say("Instructor", "Instructor: Today's assignment: catch an Alolan form and show it to me. Alolan Grimer and Muk live right here in the Coastal Biome!",
-         "Instructor: (Bring it with you in your party.)", _look="sheet:b2_c52.png",
+         "Instructor: (Bring it with you in your party.)", _look="sheet:g5_bb_instructor.png",
          condition=["pd_bb_terarium", "not:pd_bb_class1", "not:world:blueberry_story:alolan"])])
 _add(_CO, BB_COASTAL_PLAZA[0] + 2, BB_COASTAL_PLAZA[1] + 1, [
     _say("Lacey", "Lacey: Welcome to class! Today's lesson is regional forms. Listen to the instructor!", _look=LACEY,
@@ -4976,13 +4976,13 @@ _add(BB_CLUB, *_spot(BB_CLUB, 23, 10), [
 # students who battle only Pokemon caught in the Terarium.
 CRISPIN, AMARYS = "sheet:g5_crispin.png", "sheet:g5_amarys.png"   # (12-13: their own, dev/builders/paldea_walkers.py)
 # The Item Printer (G10 12-15, Bulbapedia: Reese of the Science Club, in the League Club Room; 200 BP installs it -
-# src/world/paldea_printer.py). Her spot is ours; her sheet a Blueberry student's stand-in (skip list).
-_add(BB_CLUB, *_spot(BB_CLUB, 30, 13), {"text": "Reese", "action": "EVENT", "_look": "sheet:g5_student_blueberry_f1.png",
+# src/world/paldea_printer.py). Her spot is ours; her sheet her own (dev/builders/paldea_named.py).
+_add(BB_CLUB, *_spot(BB_CLUB, 30, 13), {"text": "Reese", "action": "EVENT", "_look": "sheet:g5_reese.png",
                                         "condition": ["pd_bb_club"], "event": {"world": "paldea_printer"}})
 # Synclaire and the Synchro Machine (G11 12-15, Bulbapedia: from Synclaire in the Central Plaza after her trial test, once
-# The Indigo Disk is done - here once Terapagos is caught). Her spot is ours; her sheet a Blueberry student's stand-in (skip list).
+# The Indigo Disk is done - here once Terapagos is caught). Her spot is ours; her sheet her own (dev/builders/paldea_named.py).
 _add(TP, *_spot(TP, BB_DOOR[0] - 4, BB_DOOR[1] + 4), [
-    {"text": "Synclaire", "action": "EVENT", "_look": "sheet:g5_student_blueberry_f2.png", "condition": ["pd_ud_done"],
+    {"text": "Synclaire", "action": "EVENT", "_look": "sheet:g5_synclaire.png", "condition": ["pd_ud_done"],
      "event": {"world": "paldea_synchro"}}])
 # The League Club Room's rematches (G4 12-14, Bulbapedia's Lacey / Drayton / Crispin / Amarys / Carmine / Kieran pages):
 # once Terapagos is caught, the BB Elite Four battle you here once a day with their Elite Four teams; after Mochi Mayhem
@@ -5189,7 +5189,7 @@ _B2_SHEET = {   # everyone else on a borrowed class sheet (Center, shops, Gym st
     # Academy Students (Jordan 12-08: classes walk on Black 2's own sheet before any Gemini one): School Kid boy/girl
     "kx_schoolboy": "b2_c13", "kx_school_boy_t": "b2_c13", "kx_schoolgirl": "b2_c15", "kx_school_girl_t": "b2_c15"}
 _B2_KEEP = ("Dendra", "Gisela", "Adara", "Jacq", "Mr. Jacq")   # (named: on Jordan's Gemini list)
-_B2_BY_NAME = {"Emily": "b2_c184", "Rafael": "b2_c183", "Old Man": "b2_c28", "MC Sledge": "b2_c56"}
+_B2_BY_NAME = {"Emily": "b2_c184", "Rafael": "b2_c183", "Old Man": "b2_c28"}
 
 
 # Jordan 12-09: the Academy's students walk on our own student sheets (dev/paldea/drawn_sheets/make_students.py; sources
@@ -5211,7 +5211,7 @@ def _b2_sheet(val, who, student=False):
     pre = "sheet:" if val.startswith("sheet:") else ""
     base = val[len(pre):]
     stem = base[:-4] if base.endswith(".png") else base
-    if stem.startswith("g5_student_"):   # (a uniform already: Blueberry's students changed into the Academy's for their battles, 12-13)
+    if stem.startswith(("g5_student_", "@student_")):   # (a uniform already: Blueberry's students changed into the Academy's for their battles, 12-13)
         return val
     if who in ("Gisela", "Adara"):   # (Medali's two students, in Academy uniform)
         return pre + _student_look(who, "f")
@@ -5681,7 +5681,7 @@ _add(HALL, *M_PARCEL, [
     _say("Delivery Worker", "Delivery Worker: All delivered! Have a good one.", _look=CLERK, condition=["pd_mochi_berry"])])
 # Peachy's stand, beside the Community Center
 M_PEACHY = _spot(MT, _KC_DOOR[0] + 4, _KC_DOOR[1] + 1)
-PEACHY = "sheet:b2_c66.png"
+PEACHY = "sheet:g5_peachy.png"
 _add(MT, *M_PEACHY, [
     _say("Peachy", "Peachy: Welcome to Peachy's! Kitakami's own mochi - sweet as anything!", _look=PEACHY,
          condition=[{"any": ["not:pd_mochi_berry", "pd_mochi_start"]}]),
@@ -5793,7 +5793,7 @@ MT.setdefault("scenes", []).append({
     "cast": [_here(MT, KIERAN, (M_KIERAN[0], M_KIERAN[1]), ["Kieran: Nemona! ...She's not out here either.",
                                                            "Kieran: Hey - those two from the orchard. Let's ask them!"])]})
 _add(MT, *M_WORKERS, [
-    {"text": "Aya", "action": "EVENT", "_look": "sheet:b2_c23.png", "condition": ["pd_mochi_out", "not:pd_mochi_workers"], "event": {
+    {"text": "Aya", "action": "EVENT", "_look": "sheet:g5_aya.png", "condition": ["pd_mochi_out", "not:pd_mochi_workers"], "event": {
         "lines": ["Kieran: Excuse me - have you seen a girl go by? Green hair, really loud...",
                   "Aya: Mochi... mochiii...", "Shige: More... mochi...",
                   "(Their eyes glow a dull purple - the same as Carmine's!)",
@@ -5803,10 +5803,10 @@ _add(MT, *M_WORKERS, [
                              ["Aya: Mochi... ...Huh? Where am I?",
                               "Kieran: They - they've gone to sleep, standing up. Come here, Champ - let me patch your team up first.",
                               "Kieran: Nemona went up the road - towards Kitakami Hall. Come on!"])}},
-    _say("Aya", "Aya: ...Zzz... mochi...", _look="sheet:b2_c23.png", condition=["pd_mochi_workers", "not:pd_mochi_done"])])
+    _say("Aya", "Aya: ...Zzz... mochi...", _look="sheet:g5_aya.png", condition=["pd_mochi_workers", "not:pd_mochi_done"])])
 _add(MT, M_WORKERS[0] + 1, M_WORKERS[1], [
-    _say("Shige", "Shige: More... mochi...", _look="sheet:b2_c69.png", condition=["pd_mochi_out", "not:pd_mochi_workers"]),
-    _say("Shige", "Shige: ...Zzz...", _look="sheet:b2_c69.png", condition=["pd_mochi_workers", "not:pd_mochi_done"])])
+    _say("Shige", "Shige: More... mochi...", _look="sheet:g5_shige.png", condition=["pd_mochi_out", "not:pd_mochi_workers"]),
+    _say("Shige", "Shige: ...Zzz...", _look="sheet:g5_shige.png", condition=["pd_mochi_workers", "not:pd_mochi_done"])])
 # (Kieran heals you after the workers: the battle's rewards can't, so the heal rides on his next words, as a nurse's)
 _add(MT, M_KIERAN[0] - 2, M_KIERAN[1] + 3, {
     "text": "Kieran", "action": "EVENT", "_look": KIERAN, "condition": ["pd_mochi_workers", "not:pd_mochi_grand_on"], "event": {

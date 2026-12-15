@@ -102,6 +102,27 @@ CHAT = {
     "tr0155_00_muscle": ["Training's all about the basics. Run, battle, eat, sleep!"],
     "tr0042_00_breederM": ["Raising Pokemon is all about patience. And a good brush."],
 }
+# CHAT's place talk is Wedgehurst's; the other towns have their own for those looks (12-15).
+TOWN_CHAT = {
+    "MOTOSTOKE": {
+        "tr0148_00_childrenF": ["The Wild Area's right outside town. Grown-ups say it's full of strong Pokemon!",
+                                "I want to ride the big lift again!"],
+        "tr0149_00_youngM": ["Galar loves its Pokemon battles. Stadiums in every big city!", "The whole city runs on steam. Brilliant, isn't it?"],
+        "tr0150_00_youngF": ["The Gym Challenge opens right here, in Motostoke Stadium!", "Kabu's Fire Pokemon have sent plenty of Challengers home."],
+        "tr0151_00_middleM": ["These gears have turned since my grandad's day.", "The trains bring in new faces every day."],
+        "tr0153_00_oldM": ["When I was young, there were no stadiums. Just Trainers and the open fields.", "All this steam does wonders for my old joints."],
+        "tr0154_00_oldF": ["Such a busy city! I do love a good battle on the telly, though.", "There's an old tale about a hero and two great Pokemon..."]},
+    "TURFFIELD": {
+        "tr0149_00_youngM": ["Galar loves its Pokemon battles. Stadiums in every big city!", "Milo's the strongest farmer I know. The kindest, too."],
+        "tr0150_00_youngF": ["Have you seen the giant picture on the hillside? Nobody's sure who made it."],
+        "tr0151_00_middleM": ["Good soil, good rain, good crops. That's Turffield.", "The standing stones were here long before the farms."]},
+    "STOW_ON_SIDE": {
+        "tr0148_00_childrenF": ["There's something new at the market every day!", "The old mural's up at the top of the steps."]},
+    "CIRCHESTER": {
+        "tr0149_00_youngM": ["Galar loves its Pokemon battles. Stadiums in every big city!", "Snow again! It's always snow here."],
+        "tr0150_00_youngF": ["The Hero's Bath is an old hot spring. Pokemon love it!", "Wrap up warm! It's colder still out on Route 9."],
+        "tr0153_00_oldM": ["When I was young, there were no stadiums. Just Trainers and the open fields.", "These old stone houses have seen many a winter."]},
+}
 
 
 def _say(text, *lines, **kw):
@@ -279,7 +300,7 @@ def _folk(m, key, skip=()):
             continue
         if _cuts(m, x, y):   # (never in the one-tile gap a path runs through: Wedgehurst's lane to Route 2; 12-07)
             x, y = next(t for t in sorted(_open(m), key=lambda t: abs(t[0] - x) + abs(t[1] - y)) if not _cuts(m, *t))
-        lines = CHAT[p["look"]]
+        lines = TOWN_CHAT.get(key, {}).get(p["look"]) or CHAT[p["look"]]
         n = used.get(p["look"], 0)
         used[p["look"]] = n + 1
         _add(m, x, y, _say("Townsperson", lines[n % len(lines)], _look=STAND_INS[p["look"]], no_tag=True))
@@ -2407,14 +2428,14 @@ HL["barred"].append({"tiles": [list(_door_of("HAMMERLOCKE", "ROUTE_7"))], "look"
 # The ruins: ladders and stairs up to the snow. Five trainers (the two colleagues battle together); a Falinks troop on patrol.
 R8 = _base("ROUTE_8")
 # A Falinks troop on patrol in the ruins' east court (G2 12-14: Shield's Route 8 Falinks march in a line): the head
-# wanders, the other five trail it a step behind each; walk into any of them for a battle (Lv 40, the route's level).
+# wanders, the other five trail it a step behind each (row 12 since 12-15: Lisa's tent stands on the court's north side); walk into any of them for a battle (Lv 40, the route's level).
 _FAL = ["Falinks"] + ["Falinks %d" % _i for _i in range(2, 7)]
 R8.setdefault("moves", {})
 for _i, (_x, _nm) in enumerate(zip(range(31, 25, -1), _FAL)):
-    _add(R8, _x, 9, {"text": _nm, "action": "EVENT", "no_tag": True, "_look": "mon:870",
+    _add(R8, _x, 12, {"text": _nm, "action": "EVENT", "no_tag": True, "_look": "mon:870",
                      "event": {"lines": ["(The Falinks troop halts and turns to face you!)"], "world": "galar_story",
                                "wild_fixed": [870, 40]}})
-    R8["moves"]["%d,9" % _x] = ({"m": "wander", "d": "lrud", "r": [2, 1]} if not _i else {"m": "trail", "who": _FAL[_i - 1]})
+    R8["moves"]["%d,12" % _x] = ({"m": "wander", "d": "lrud", "r": [2, 1]} if not _i else {"m": "trail", "who": _FAL[_i - 1]})
 _trainers(R8, [(16, 37, "Doctor Joanna", "l"), (4, 17, "Backpacker Barbara", "d"), (12, 16, "Musician Charles", "r"),
                (24, 10, "Colleagues Jordan and Alison", "l")])
 _add(R8, 24, 11, _say("Alison", "Alison: Our team-building trip! Jordan insisted on the ruins.",
@@ -3595,6 +3616,8 @@ exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gala
              "galar_watts.py", "exec"))   # (the Watt Traders: G11 12-15)
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "galar_camp.py"), encoding="utf-8").read(),
              "galar_camp.py", "exec"))   # (the Ingredients Sellers, the Camping King, the Dojo fridge: G15 12-15)
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "galar_camps.py"), encoding="utf-8").read(),
+             "galar_camps.py", "exec"))   # (other Trainers' camps: G16 12-15)
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "galar_card.py"), encoding="utf-8").read(),
              "galar_card.py", "exec"))   # (the fitting rooms, Ballonlea's TM Acrobatics: G9 12-15)
 MAPS = {"POSTWICK": PW, "GALAR_ROUTE_1": R1, "WEDGEHURST": WH, "GALAR_ROUTE_2": R2, "GALAR_ROUTE_2_LAKESIDE": LK,

@@ -6155,6 +6155,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         """Your trainer's own sheet of a kind (dungeon_sprites.json "player_extra": bike, surf, fish, field, dive, run;
         Orange Islands 5.7's Ash, 11-17), else None: the walking sheet as before."""
         char = str(getattr(self.game, "player_character", "") or "red").lower()
+        if ((getattr(getattr(self.game, "story_manager", None), "story_flags", None) or {}).get("player_look") or {}).get(char):
+            return None   # (in an outfit: running or fishing in your own sheet would change your clothes for a moment, 12-15)
         return ((sprite_map(self.game).get("player_extra") or {}).get(char) or {}).get(kind) or None
 
     def _extra_frame(self, kind, facing=(0, 1), col=0):
@@ -6290,6 +6292,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             spec = {"pokemon": int(_own[8:])} if _own.startswith("pokemon:") else {"sheet": _own[6:] if _own.startswith("sheet:") else _own}
             if _own.count(":") > 1 and _own.startswith("mon:"):   # ("mon:901:bloodmoon": a form's own sheet)
                 spec = {"pokemon": mon_look(_own)[0], "form": mon_look(_own)[1]}
+        if item.get("draw") == "none":   # (the map's own word for the same: nothing drawn - a daily camp's tent, Galar G16 12-15)
+            spec = {"draw": "none"}
         _mom =sm.get("player_mom") or {}   # (your own Mom: one look in every region, Jordan 11-29)
         if _mom.get("sheet") and f"{self.area_key}:{item.get('text')}" in (_mom.get("who") or ()):
             spec = dict(spec, sheet=_mom["sheet"])

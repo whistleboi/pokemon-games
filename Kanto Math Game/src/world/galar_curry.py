@@ -92,14 +92,15 @@ def rating(score, most):
     return 4 if share >= 0.95 else 3 if share >= 0.75 else 2 if share >= 0.5 else 1 if share >= 0.25 else 0
 
 
-def eat(game, ingredient, berries, cls):
-    """Every Pokemon in your party eats: HP / status / PP by the rating, friendship, Exp. Returns the lines."""
+def eat(game, ingredient, berries, cls, more=0.0):
+    """Every Pokemon in your party eats: HP / status / PP by the rating, friendship, Exp. Returns the lines.
+    more: the Exp. is that share greater (cooking with others: src/world/galar_camps.py)."""
     from src.pokemon import moves as movelib, items
     from src.world import levels
     story = game.story_manager
     lines = []
     cap = levels.xp_cap(story)
-    share = exp_points(ingredient, berries) / 50.0 * CLASS_EXP[cls]
+    share = exp_points(ingredient, berries) / 50.0 * CLASS_EXP[cls] * (1.0 + more)
     for p in story.player_team:
         if not p or getattr(p, "is_egg", False):
             continue

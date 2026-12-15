@@ -6,7 +6,8 @@ Writes OUT_DIR/facts.json (every place: wild tables, items, trainers, people, si
 and OUT_DIR/sheets/<AREA>.txt (the same, readable, for writing each place's sections). Nothing here is guessed: the
 wild rates and levels follow the game's own code -
 - land: the area's pool (Safari Zone / Seafoam / Tower: each zone's own pool), its alt_forms weights (route.py /
-  loader.py); levels = levels.wild_level (area level -2..+1, at least 2) or the area's "wild_levels" land band;
+  loader.py); levels = levels.wild_level (area level -2..+1, at least 2) or the area's "wild_levels": a land band, one
+  species' own, or its own game's slot levels by how it's met ("kinds": Kanto, Sevii, Hoenn - 12-13);
 - water: surf_pool_percentages / <AREA>_SURF_PERCENTAGES (dungeon.py, walk_town._surf_table);
 - fishing: route_actions._fishing_pool's chain, levels max(wild level, rod minimum 5/10/15), and
   evolution.suited_to_level (a hooked Gyarados below Lv 20 comes up as a Magikarp);
@@ -544,6 +545,125 @@ def part_zones(p):
     return zones
 
 
+# A walked floor with its own land Pokemon (dungeon._wild_for_pool: the floor's "pool" or the area's "floor_pools", at
+# "floor_levels"): what that floor is called here (12-15).
+FLOOR_NAMES = {"DARK_CAVE": {0: "the Violet City side", 1: "the Blackthorn City side"}, "HOENN_SHOAL_CAVE": {4: "the ice room"},
+               **{f"HOENN_ROUTE_{n}": {1: "the seabed"} for n in (107, 124, 126, 127, 128, 129, 130)},
+               "ORANGE_ROUTE_58": {1: "the seabed"}, "ORANGE_ROUTE_60": {1: "the seabed"}}
+
+
+def floor_tables(p, key, out, band):
+    floors = (MAPS.get(key) or {}).get("floors") or []
+    own = {i: f.get("pool") for i, f in enumerate(floors) if isinstance(f, dict) and DATA.get(f.get("pool") or "")}
+    own.update({int(i): n for i, n in (p.get("floor_pools") or {}).items() if DATA.get(n)})
+    for i, name in sorted((FLOOR_NAMES.get(key) or {}).items()):
+        if i in own:
+            lv = (p.get("floor_levels") or {}).get(str(i)) or band
+            out["zones"].append({"zone": name, "pool": own[i], "rows": with_forms(rows_of(DATA[own[i]], land_kind(p, key), lv), p)})
+    if own and all(i in own for i in range(len(floors))) and out["zones"]:
+        out["land"] = []   # (every floor has its own: the area's usual pool is never met)
+
+
+# How a Pokemon is met -> its game's slots in the area's "wild_levels" {"kinds"} (levels.slot_level, 12-13): FireRed's for Kanto
+# and Sevii, Omega Ruby's for Hoenn. Each slot has its own levels, so each row does too.
+HOW_KIND = {"Surfing": "surf", "Old Rod": "old", "Good Rod": "good", "Super Rod": "super", "Rock Smash": "smash",
+            "Grass": "land", "Cave": "land", "Walking": "land"}
+
+
+def johto_safari(p, out):
+    """The Johto Safari's own slots by area and time of day (src/world/johto_safari.py: SoulSilver's), before any object is
+    placed - the area's older pools are not used any more (12-14)."""
+    d = json.load(open(os.path.join(A, "data", "johto_safari_blocks.json"), encoding="utf-8"))
+    names = {z["key"]: fix(z.get("name", z["key"])) for z in p.get("zones") or []}
+    out["zones"], out["water"], out["land"] = [], [], []
+    water = {}
+    for area, kinds in d["areas"].items():
+        for kind, label in (("grass", "Grass"), ("surf", "Surfing"), ("old_rod", "Old Rod"), ("good_rod", "Good Rod"), ("super_rod", "Super Rod")):
+            rows = {}
+            for ti, tname in enumerate(("Morning", "Day", "Night")):
+                for sp, lv in (kinds.get(kind) or {"slots": [[], [], []]})["slots"][ti]:
+                    if not sp:
+                        continue
+                    e = rows.setdefault(sp, {"id": int(sp), "how": label, "lv": [lv, lv], "rate": 0.0, "times": {}})
+                    e["lv"] = [min(e["lv"][0], lv), max(e["lv"][1], lv)]
+                    e["times"][tname] = e["times"].get(tname, 0) + 10
+            for e in rows.values():
+                e["rate"] = max(e["times"].values())
+            if kind == "grass":
+                out["zones"].append({"zone": names.get(area, area.replace("_", " ").title()), "pool": "johto_safari_blocks " + area,
+                                     "rows": sorted(rows.values(), key=lambda r: -sum(r["times"].values()))})
+            else:
+                for sp, e in rows.items():   # (the water: every area's together, each at its best rate)
+                    w = water.setdefault((label, sp), {k: v for k, v in e.items() if k != "times"})
+                    w["lv"] = [min(w["lv"][0], e["lv"][0]), max(w["lv"][1], e["lv"][1])]
+                    w["rate"] = max(w["rate"], e["rate"])
+    order = ["Surfing", "Old Rod", "Good Rod", "Super Rod"]
+    out["water"] = sorted(water.values(), key=lambda r: (order.index(r["how"]), -r["rate"]))
+
+
+def hisui_spawns(key, out):
+    """Hisui's wild Pokemon from Legends: Arceus's own spawners (src/world/hisui_spawns.py): each spot's group, its slots'
+    weights by time of day in clear weather, at the slots' levels. A row's rate is its share of those walking (or swimming,
+    or flying) about at that time; alphas that always live in one spot get their own table (12-15)."""
+    spawners = HISUI_SPAWNS.get(key)
+    if not spawners:
+        return
+    out["land"], out["water"], out["zones"] = [], [], []
+    tods = ("Morning", "Day", "Evening", "Night")
+    alphas, rows, totals = {}, {}, {}
+    for s in spawners:
+        n = (s["n"][0] + s["n"][1]) / 2.0
+        if all(x[4] for x in s["slots"]):
+            for x in s["slots"]:
+                e = alphas.setdefault(int(x[0]), {"id": int(x[0]), "how": "Alpha", "lv": [x[2], x[3]], "rate": 100.0})
+                e["lv"] = [min(e["lv"][0], x[2]), max(e["lv"][1], x[3])]
+            continue
+        for ti, tname in enumerate(tods):
+            ws = [(x, float(x[1]) * (float(x[5][ti]) if x[5] else 1) * (float(x[6][0]) if x[6] else 1)) for x in s["slots"]]
+            tot = sum(w for _x, w in ws)
+            if tot <= 0:
+                continue
+            totals[(s["kind"], tname)] = totals.get((s["kind"], tname), 0) + n
+            for x, w in ws:
+                if w <= 0:
+                    continue
+                e = rows.setdefault((s["kind"], int(x[0])), {"id": int(x[0]), "lv": [x[2], x[3]], "times": {}, "rate": 0.0})
+                e["lv"] = [min(e["lv"][0], x[2]), max(e["lv"][1], x[3])]
+                e["times"][tname] = e["times"].get(tname, 0) + n * w / tot
+    words = {"land": "Walking about", "water": "In the water", "sky": "In the air"}
+    for (kind, _sp), e in rows.items():
+        e["how"] = words.get(kind, kind)
+        e["times"] = {t: v * 100.0 / totals[(kind, t)] for t, v in e["times"].items()}
+        e["rate"] = max(e["times"].values())
+        out["water" if kind == "water" else "land"].append(e)
+    for k in ("land", "water"):
+        out[k].sort(key=lambda r: (r["how"] != words["land"], -sum(r["times"].values())))
+    if alphas:
+        out["zones"].append({"zone": "alphas that always live here", "pool": "hisui_spawners", "alpha": True,
+                             "rows": sorted(alphas.values(), key=lambda r: r["lv"][0])})
+
+
+HISUI_SPAWNS = load("hisui_spawners.json") if os.path.exists(os.path.join(A, "data", "hisui_spawners.json")) else {}
+
+
+def slot_levels(p, key, out):
+    kinds = (p.get("wild_levels") or {}).get("kinds")
+    if not kinds:
+        return
+    if "land" not in kinds and "surf" in kinds and out["land"] and p.get("battle_type") == "ocean":   # (its only tall grass is on the seabed)
+        if not any(r["how"] == "Surfing" for r in out["water"]):   # (open sea: the usual pool is met while surfing)
+            out["water"] = [dict(r, how="Surfing") for r in out["land"]] + out["water"]
+        out["land"] = []
+    for r in out["land"] + out["water"] + out["trees"]:
+        bands = (kinds.get(HOW_KIND.get(r["how"])) or {}).get(str(r["id"]))
+        if bands:
+            r["lv"] = [int(min(b[0] for b in bands)), int(max(max(b[0], b[1]) for b in bands))]
+    for r in out["dexnav"]:   # (dexnav.make: the DexNav's own slot if it has one, else as met in the grass)
+        bands = (kinds.get("dexnav") or {}).get(str(r["id"])) or (kinds.get("land") or {}).get(str(r["id"]))
+        if bands:
+            r["lv"] = [int(min(b[0] for b in bands)), int(max(max(b[0], b[1]) for b in bands))]
+
+
 def _wild(key):
     p = PLACES.get(key) or {}
     town = p.get("area_type") in ("town", "city") or key.endswith(("_TOWN", "_CITY", "_ISLAND"))
@@ -552,7 +672,8 @@ def _wild(key):
         out["notes"].append("wild Pokemon from the area's wild_tables (slot data, src/world/wild_tables.py)")
     band = land_band(key)
     if p.get("wild_levels"):
-        out["notes"].append(f"land levels fixed by the area's wild_levels {band}")
+        out["notes"].append("levels slot by slot from its own game (wild_levels kinds)" if p["wild_levels"].get("kinds")
+                            else f"land levels fixed by the area's wild_levels {band}")
     if p.get("wild_parts"):
         out["zones"] += part_zones(p)
         out["notes"].append("the map's parts each have their own wild Pokemon by weather (wild_parts); the area's usual pool is for the rest")
@@ -614,8 +735,9 @@ def _wild(key):
             flo, fhi = max(lo, need), max(hi, need)
             merged = {}
             for k, v in pct(pool).items():
+                own_slot = (((p.get("wild_levels") or {}).get("kinds") or {}).get(rod.split("_")[0].lower()) or {}).get(str(k))
                 for lv in range(flo, fhi + 1):
-                    s = suited(k, lv)
+                    s = int(k) if own_slot else suited(k, lv)   # (its game's own slot: no stepping back a stage, 12-13)
                     e = merged.setdefault(s, {"rate": 0.0, "lv": [lv, lv]})
                     e["rate"] += v / (fhi - flo + 1)
                     e["lv"] = [min(e["lv"][0], lv), max(e["lv"][1], lv)]
@@ -662,6 +784,11 @@ def _wild(key):
             for r in rows_of(DATA[dp], "DexNav" + (" (water)" if kind == "surf" else ""), band):
                 r["dex_when"] = "title" if r["id"] > 386 else "origin"
                 out["dexnav"].append(r)
+    floor_tables(p, key, out, band)
+    slot_levels(p, key, out)
+    if key == "JOHTO_SAFARI_ZONE":
+        johto_safari(p, out)
+    hisui_spawns(key, out)
     region = region_of(key)
     for r in out["land"] + out["water"] + out["trees"] + out["hordes"] + out["dexnav"] + [r for z in out["zones"] for r in z["rows"]]:
         r["name"] = mon_name(r["id"]) if not r.get("form") else f"{FORM_WORD.get(r['form'], r['form'].title())} {mon_name(r['id'])}"
@@ -856,6 +983,9 @@ def scan_map(m, by, where, facts):
             pr["script_text"] = deep_fix(GAME_TEXT[pr["target"]])
     scene_battles(m.get("scenes") or [], where + " (scene)", facts["battles"])
     for xy, it in (m.get("hidden") or {}).items():
+        if str(it).startswith("DIG:"):   # (Hisui: a dig spot, its find rolled as Ursaluna digs - hisui_rides.py)
+            facts["digs"] = facts.get("digs", 0) + 1
+            continue
         facts["items"].append({"item": it, "name": item_name(it), "sprite": item_sprite(it), "qty": 1, "where": where,
                                "hidden": True, "at": xy})
     return people

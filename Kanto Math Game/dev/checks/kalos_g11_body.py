@@ -98,7 +98,7 @@ key = wz.GATES[gt][0]
 check(kr.is_open(story) and all(kr.stands(story, gt, k) for k in range(kr.SPOTS))
       and not any(kr.stands(story, (gt + 1) % 5, k) for k in range(kr.SPOTS)), f"tonight on {kr.BOULEVARDS[gt]}, nowhere else")
 name = kr.trainer(gt, 0)[4]
-p0 = kr.points(story)
+p0, w0 = kr.points(story), kr.per_win(story)
 st = town(key, near(key, name))
 check(talk(st, name), f"{name} stands there at night")
 cur = until(BATTLES, 900)
@@ -108,14 +108,27 @@ team = [(p.id, p.level) for p in (getattr(b, "opponent_team", None) or [])]
 lv = kr.next_ticket(story)[4]
 check(team and all(lv - 1 <= l <= lv for _i, l in team), f"Wild Zone Pokemon at the night's level, Lv. {lv} ({team})")
 win(cur); settle(200)
-check(kr.points(story) >= p0 + kr.per_win(story) and not kr.stands(story, gt, 0), f"points for the win, gone for tonight ({kr.points(story)})")
+paid = 1000 if flags.get("za_ticket_za_mm04") else 0   # (a lucky Bonus Card night: the ticket in one win, its points spent)
+check(kr.points(story) + paid >= p0 + w0 and not kr.stands(story, gt, 0), f"points for the win, gone for tonight ({kr.points(story)})")
+
+_had = {k: flags.pop(k) for k in list(flags) if k.startswith("za_ticket_")}
+_short = []
+for _row in kr.TICKETS:
+    if not kr.done(story, _row[0]):
+        if kr.next_ticket(story)[0] == _row[0] and kr.per_win(story) * _row[3] < _row[2]:
+            _short.append(_row[1])
+        flags["za_ticket_" + _row[0]] = True
+for k in [k for k in flags if k.startswith("za_ticket_")]:
+    flags.pop(k)
+flags.update(_had)
+check(not _short, f"every ticket in the wins planned for it ({_short})")
 
 print("4) Bonus Cards and the ticket")
 cs = kr.cards()
 check(len(cs) == 3 and cs == kr.cards() and cs[0][0] == "type", f"three cards a night ({[kr.card_text(c) for c in cs]})")
 flags["za_points"] = 0
 for k in list(flags):
-    if k.startswith("za_bz_card") or k.startswith("za_bz_wins"):
+    if k.startswith("za_ticket_") or k.startswith("za_bz_card") or k.startswith("za_bz_wins"):
         flags.pop(k)
 pw = kr.per_win(story)
 got = kr.win(story, gt, 1, [cs[0][1]], False)

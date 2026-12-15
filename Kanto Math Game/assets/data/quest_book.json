@@ -644,6 +644,38 @@
       {"mission": "kalos_za100", "title": "To Keep the World in Balance", "say": "Xerneas and Yveltal are both safe. L is waiting at Hotel Z."},
       {"mission": "kalos_za101", "title": "Zygarde", "say": "Zygarde is waiting at the top of Prism Tower."}
     ]},
+    {"title": "Mega Dimension: Hoopa's Rings", "chapters": [
+      {"mission": "kalos_zmd01", "title": "Donuts of Unworldly Deliciousness", "say": "A girl in an apron has turned up at Hotel Z, with a small Pokémon and its golden rings. She's one pack of butter short."},
+      {"mission": "kalos_zmd02", "title": "Through Hoopa's Ring", "say": "Ansha and Hoopa are waiting by the canal at the Justice Dojo. Hoopa will open nothing on an empty stomach."},
+      {"mission": "kalos_zmd03", "title": "Survey No. 1", "say": "Corbeau wants Hyperspace measured: 7,000 Survey Points, one rift core at a time. The portal hangs by Café Soleil, and every rift costs a donut."},
+      {"mission": "kalos_zmd04", "title": "The Mega Evolution Successor", "say": "Korrina is on Centrico's court, and she has heard about you."},
+      {"mission": "kalos_zmd05", "title": "Rogue Mega Absol Z", "say": "A distortion crackles on Centrico, and something wreathed in pink light paces on the other side."},
+      {"mission": "kalos_zmd06", "title": "Lebanne Arrives with a Bang", "say": "Hotel Z's door has just been flung open. Lebanne is outside, with Gwynn, and she is not pleased."},
+      {"mission": "kalos_zmd07", "title": "Survey No. 2", "say": "10,000 Survey Points in all, says Corbeau. Then something screeches from the scaffolding by Racine Construction."}
+    ]},
+    {"title": "Mega Dimension: The Survey", "chapters": [
+      {"mission": "kalos_zmd08", "title": "A Day Off", "say": "No survey today. Ansha and Korrina are at the Lumiose Museum, and Café Soleil comes after. It's quiet at Hotel Z, for now."},
+      {"mission": "kalos_zmd09", "title": "Survey No. 3", "say": "15,000 Survey Points in all. A Rogue Mega has turned up at Sushi High Roller, of all places."},
+      {"mission": "kalos_zmd10", "title": "Naveen's Secret", "say": "Naveen never came down to breakfast. His Scrafty keeps looking at the stairs."},
+      {"mission": "kalos_zmd11", "title": "Survey No. 4", "say": "23,000 Survey Points in all. The great distortion over Prism Tower is growing, and two voices are raised outside Hotel Richissime."},
+      {"mission": "kalos_zmd12", "title": "Rogue Mega Meowstic", "say": "Behind Hotel Richissime the air shimmers like glass. A Meowstic sits inside its own barrier."},
+      {"mission": "kalos_zmd13", "title": "Bolts and Brawn", "say": "Canari and Ivor have marched into Corbeau's office. They want their share of Hyperspace."},
+      {"mission": "kalos_zmd14", "title": "Survey No. 5", "say": "28,000 Survey Points in all. Near Wild Zone 9's gate, the distortion is hot to the touch."},
+      {"mission": "kalos_zmd15", "title": "Midnight at Hotel Z", "say": "Midnight at Hotel Z. A shout comes from upstairs: Lida."}
+    ]},
+    {"title": "Mega Dimension: The Greatest Gift", "chapters": [
+      {"mission": "kalos_zmd16", "title": "Operation Mega Donut", "say": "The walls of Corbeau's office have begun to ripple. 50,000 Survey Points in all stand between you and whatever dreams over Prism Tower."},
+      {"mission": "kalos_zmd17", "title": "Newmoon Nightmare", "say": "A Bad Dreams Cruller takes one sweet, one spicy and one sour star berry. Something in the dark over Prism Tower has been dreaming all of this."},
+      {"mission": "kalos_zmd18", "title": "The Greatest Gift", "say": "Hyperspace is calm, and Ansha's Legendary Pokémon is still out there. Grisham may know a recipe, once the survey reads 70,000."},
+      {"mission": "kalos_zmd19", "title": "The Ruby Distortion", "say": "An Omega Old-Fashioned takes one sweet, one spicy and one dry star berry. Behind the ruby light, the ground is burning."},
+      {"mission": "kalos_zmd20", "title": "The Sapphire Distortion", "say": "An Alpha Old-Fashioned takes one sour, one dry and one bitter star berry. Behind the sapphire light there is only sea."},
+      {"mission": "kalos_zmd21", "title": "One Last Recipe", "say": "Corbeau has come to Hotel Z himself. At 100,000 Survey Points, the last recipe is finished."},
+      {"mission": "kalos_zmd22", "title": "The Emerald Distortion", "say": "A Delta Old-Fashioned takes one sweet, one sour and one dry star berry. Above Hotel Z the sky has turned emerald, and Ansha can't look away."}
+    ]},
+    {"title": "Mega Dimension: Odd Distortions", "chapters": [
+      {"mission": "kalos_zmd23", "title": "A Letter Across Dimensions", "say": "A small, quiet distortion hangs near South Boulevard. Someone on the other side has a letter to send."},
+      {"mission": "kalos_zmd24", "title": "Crabominable Against Crabominable", "say": "Two Rogue Mega Pokémon are fighting each other behind a distortion by the Wild Zone gate on South Boulevard's west side. Neither will stop."}
+    ]},
     {"title": "Lumiose Side Missions", "chapters": [
       {"mission": "kalos_za200", "title": "Burn, Litleo, Burn", "say": "Armie's Fire team is spoiling for a battle on South Boulevard, past the taxi lot."},
       {"mission": "kalos_za201", "title": "Full Course: One Star", "say": "Rintaro serves three Gourmets in a row at Restaurant Le Nah."},
@@ -656,6 +688,31 @@
       {"mission": "kalos_za208", "title": "The Nervous Novice Cabbie", "say": "A new cabbie at South Boulevard's taxi lot only knows one way, and her nerves need settling first. Battle her, then take a ride."},
       {"mission": "kalos_za209", "title": "Full Course: Three Stars", "say": "Rintaro's hardest course: ten Gourmets in a row at Le Nah."},
       {"mission": "kalos_za210", "title": "Let Us Battle Artistically", "say": "An Artist in Centrico Plaza says battle is art, and art is an explosion."}
+    ]},
+    {"title": "Favors Around Lumiose", "chapters": [
+      {"mission": "kalos_za211", "title": "A Use for an Evolution Stone", "say": "Trader Remy on South Boulevard has a Thunder Stone and no Pikachu. He'd part with his Heracross for one."},
+      {"mission": "kalos_za213", "title": "A Feisty Chespin", "say": "A Chespin is butting the tyres at South Boulevard's taxi lot. One loss won't settle it."},
+      {"mission": "kalos_za214", "title": "Get Well, Fennekin", "say": "A Fennekin in the southern plazas has caught a chill. The old herbalist nearby knows about such things."},
+      {"mission": "kalos_za215", "title": "A Challenge from Froakie", "say": "A Froakie up on the scaffolding, South Boulevard's west side, only respects someone who can keep up."},
+      {"mission": "kalos_za216", "title": "A Shiny Mareep?", "say": "A woman on North Boulevard swears she saw a Mareep with wool of the wrong colour."},
+      {"mission": "kalos_za217", "title": "Spewpa in the Museum", "say": "Twelve Spewpa are playing hide-and-seek in the Lumiose Museum, on both floors."},
+      {"mission": "kalos_za218", "title": "A Call from Mable", "say": "Three Pokémon have come all the way from Kanto to the Research Lab's third floor. One of them is hoping for a Trainer."},
+      {"mission": "kalos_za220", "title": "An Abra Playmate", "say": "A girl's Riolu wants a playmate who can Teleport. She'd trade it for an Abra."},
+      {"mission": "kalos_za221", "title": "Restored from a Fossil", "say": "Reg at the Research Lab has the machine and the money. The Stone Emporium has the fossils."},
+      {"mission": "kalos_za222", "title": "Slowpoke for Slowpoke", "say": "A traveller brought a Slowpoke from Galar, and misses the Kalos kind."},
+      {"mission": "kalos_za226", "title": "Find My Galarian Stunfisk", "say": "Terri's Galarian Stunfisk slipped away by the water. It looks a lot like a dropped Poké Ball."},
+      {"mission": "kalos_za231", "title": "Alola, Raichu", "say": "A lady on North Boulevard's east side has a Raichu that surfs on its own tail. After the battle she'd trade it for a Raichu of yours."}
+    ]},
+    {"title": "Battles Around Lumiose", "chapters": [
+      {"mission": "kalos_za212", "title": "A Break Time Battle", "say": "The Holovator is cooling down near the Rust Syndicate Office, and Sommi has a few minutes to fill."},
+      {"mission": "kalos_za219", "title": "Long-Range Moves Have Style", "say": "Distan battles from right across the court, on South Boulevard's west side."},
+      {"mission": "kalos_za223", "title": "Floette Frolicking with Flowers", "say": "Vivace's five Floette are dancing in the plazas south of Hotel Z."},
+      {"mission": "kalos_za224", "title": "Get ENERGIZED", "say": "Roco on North Boulevard says every hit is a critical one. Roco sounds very sure."},
+      {"mission": "kalos_za225", "title": "The Best Use for Leftovers", "say": "Seizi's team never seems to run dry. They're on North Boulevard's east side."},
+      {"mission": "kalos_za227", "title": "Pancham the Courier", "say": "Wild Pokémon are blocking a parcel route on the west side. Andi and Pancham could use company."},
+      {"mission": "kalos_za228", "title": "A Chilling Challenge", "say": "Glace's Ice team is waiting in the southern plazas. The air is colder there."},
+      {"mission": "kalos_za229", "title": "Josée's Training", "say": "Josée is training at the Justice Dojo, with two Alpha Pangoro standing by."},
+      {"mission": "kalos_za230", "title": "Goodbye, Gengar", "say": "Gwynn is alone in a corner of the Justice Dojo. She has one last battle to ask of you."}
     ]}
   ],
   "ORRE": [

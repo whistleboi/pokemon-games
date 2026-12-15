@@ -5,6 +5,8 @@
   and pays you no mind for a while ("Times you've given it food"); a Ball of Mud, Snowball or Sticky Glob - stunned, it
   can't move or notice you ("stunned it by using items"); a Scatter Bang - it runs off ("scared it off"); a Pokeshi Doll -
   it comes to look and stays ("lured"). One thrown, one used up.
+- HIDE (12-15: the same button and list, from HIDE_RANGE tiles): a Smoke Bomb - every wild one loses sight of you and can't
+  see you for SMOKE_S; a Stealth Spray - they notice you only from SPRAY_SIGHT tiles for SPRAY_S (the times: ours).
 - Sleeping: at night a calm or skittish one (never an alpha) is sometimes asleep where it spawns (SLEEP_CHANCE: ours):
   it stays put, never notices you, and a catch counts "caught while sleeping" (hisui_research's snapshot).
 - Leaping out: picking up a tree's Wood or Apricorn, or an ore deposit's Iron Chunk / Tumblestone (the game's own material
@@ -23,6 +25,9 @@ import time
 REGION = "HISUI"
 RANGE = 5
 FOOD_S, STUN_S, LURE_S = 10.0, 6.0, 8.0
+HIDE_RANGE = 10
+SMOKE_S, SPRAY_S, SPRAY_SIGHT = 8.0, 60.0, 2
+HIDES = ("SMOKE_BOMB", "STEALTH_SPRAY")
 SLEEP_CHANCE = 1 / 3
 LEAP_CHANCE = 0.25
 CAKES = ("BEAN_CAKE", "GRAIN_CAKE", "HONEY_CAKE", "MUSHROOM_CAKE", "SALT_CAKE")
@@ -54,15 +59,20 @@ def throwables(story):
     return [("%s x%d" % (k.replace("_", " ").title(), inv.get(k, 0)), k, kind) for k, kind in out]
 
 
-def target(ds):
-    """The nearest wild Pokemon within RANGE tiles (None: none)."""
+def hides(story):
+    inv = story.inventory or {}
+    return [("%s x%d" % (k.replace("_", " ").title(), inv[k]), k, "hide") for k in HIDES if inv.get(k, 0) > 0]
+
+
+def target(ds, within=RANGE):
+    """The nearest wild Pokemon within that many tiles (None: none)."""
     px, py = ds.run.player
     best = None
     for m in ds.run.floor.movers:
         if m.kind != "wild" or getattr(m, "payload", None) is None:
             continue
         d = abs(m.x - px) + abs(m.y - py)
-        if d <= RANGE and (best is None or d < best[0]):
+        if d <= within and (best is None or d < best[0]):
             best = (d, m)
     return best[1] if best else None
 
@@ -71,22 +81,55 @@ def act(ds):
     """The map's action button: ("THROW", what it does) near a wild Pokemon with something to throw."""
     if not _here(ds) or getattr(ds, "mode", "MAP") != "MAP" or getattr(ds, "encounter", None) is not None:
         return None
+    story = ds.game.story_manager
     m = target(ds)
-    if m is None or not throwables(ds.game.story_manager):
-        return None
-    return "THROW", lambda: menu(ds, m)
+    if m is not None and throwables(story):
+        return "THROW", lambda: menu(ds, m)
+    if hides(story) and target(ds, HIDE_RANGE) is not None:
+        return "HIDE", lambda: menu(ds, None)
+    return None
 
 
 def menu(ds, m):
     from src.states.systems.pick_list import PickListState
     game = ds.game
-    name = str(getattr(m.payload, "display_name", "it")).upper()
-    rows = [(label, (item, kind)) for label, item, kind in throwables(game.story_manager)]
+    story = game.story_manager
+    rows = [(label, (item, kind)) for label, item, kind in (throwables(story) if m is not None else []) + hides(story)]
+    title = "HIDE" if m is None else "THROW AT %s" % str(getattr(m.payload, "display_name", "it")).upper()
 
     def done(v):
-        if v:
+        if v and v[1] == "hide":
+            hide(ds, v[0])
+        elif v:
             throw(ds, m, v[0], v[1])
-    game.change_state(PickListState(game, ds, "THROW AT %s" % name, rows, done))
+    game.change_state(PickListState(game, ds, title, rows, done))
+
+
+def _use_up(story, item):
+    story.inventory[item] -= 1
+    if story.inventory[item] <= 0:
+        story.inventory.pop(item, None)
+
+
+def hide(ds, item, now=None):
+    """Use a Smoke Bomb or a Stealth Spray: how far wild ones notice you (run.SIGHT) until it wears off (tick)."""
+    story = ds.game.story_manager
+    if item not in HIDES or story.inventory.get(item, 0) <= 0:
+        return ""
+    _use_up(story, item)
+    now = time.time() if now is None else now
+    smoke = item == "SMOKE_BOMB"
+    ds.run._hi_hide = now + (SMOKE_S if smoke else SPRAY_S)
+    ds.run.SIGHT = 0 if smoke else SPRAY_SIGHT
+    if smoke:
+        for m in ds.run.floor.movers:
+            if m.kind == "wild" and m is not getattr(ds, "encounter", None):
+                m.alert = False
+                m._hi_alert = False
+    said = "Smoke! The wild Pokemon lose sight of you." if smoke else "You sprayed the Stealth Spray. You're harder to notice."
+    if hasattr(ds, "flash"):
+        ds.flash(said, 120)
+    return said
 
 
 def pin(m, seconds=None, now=None):
@@ -109,9 +152,7 @@ def throw(ds, m, item, kind, now=None):
     story = ds.game.story_manager
     if story.inventory.get(item, 0) <= 0 or m not in ds.run.floor.movers:
         return ""
-    story.inventory[item] -= 1
-    if story.inventory[item] <= 0:
-        story.inventory.pop(item, None)
+    _use_up(story, item)
     from src.world import hisui_research as R
     sid = R.species(m.payload)
     name = str(getattr(m.payload, "display_name", "It"))
@@ -144,6 +185,9 @@ def tick(ds, now=None):
     if not _here(ds):
         return
     now = time.time() if now is None else now
+    if getattr(ds.run, "_hi_hide", None) is not None and now >= ds.run._hi_hide:   # (the smoke clears, the spray wears off)
+        ds.run._hi_hide = None
+        ds.run.__dict__.pop("SIGHT", None)
     for m in ds.run.floor.movers:
         p = getattr(m, "_hi_pin", None)
         if not p:

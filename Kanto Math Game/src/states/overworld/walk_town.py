@@ -3466,6 +3466,8 @@ class WalkTownState(TownWalkUps, CityState):
         sc.props.extend(__import__("src.world.paldea_picnic", fromlist=["props"]).props(self, sc, h))   # (a picnic's table, chairs, basket: G8)
         from src.world import drayden_gym as _dg   # (Drayden's Gym: the black dragon heads under the lift pads)
         sc.props.extend(_dg.props(self, sc, h))
+        from src.world import galar_camps as _gcs   # (Galar's campers' tents: G16 12-15)
+        sc.props.extend(_gcs.props(self, sc, h))
         if getattr(self, "teacup", None):   # (Stow-on-Side Gym's teacups, Shield's own model: src/world/galar_teacup.py)
             from src.world import galar_teacup as _tcup
             sc.props.extend(_tcup.props(self, sc, h))

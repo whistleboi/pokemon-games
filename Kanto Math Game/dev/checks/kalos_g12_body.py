@@ -227,4 +227,29 @@ t, b = fight()
 check(flags.get("za_ex3_rogue") and t == [(807, 100)], f"Rogue Mega Zeraora ({t}; {heard()[:90]})")
 settle(200)
 
+print("8) Ansha says each legend's recipe while it's needed")
+_old = {k: flags.pop(k, None) for k in ("zmd_salt", "zmd_oil", "zmd_groudon", "zmd_kyogre", "zmd_rayquaza", donuts.FLAG)}
+check(not zmd.recipe_lines(story), "before Grisham's salt: nothing")
+flags["zmd_salt"] = True
+check(zmd.recipe_lines(story) == zmd.RECIPE_LINES["omega"] + zmd.RECIPE_LINES["alpha"], "the salt: the Omega and the Alpha")
+flags["zmd_groudon"] = True
+check(zmd.recipe_lines(story) == zmd.RECIPE_LINES["alpha"], "Groudon caught: only the Alpha")
+flags.update({"zmd_kyogre": True, "zmd_oil": True})
+check(zmd.recipe_lines(story) == zmd.RECIPE_LINES["delta"], "the oil: the Delta")
+check(all({b.split("_")[0].title() for b in zmd.SPECIALS[k][0]} == set(ln[2].replace(",", "").replace(" and", "").split()[:3])
+          for k, ln in zmd.RECIPE_LINES.items()), "each line names its donut's own three star berries")
+from src.states.donut import DonutShopState
+_shop = DonutShopState(g, g.current_state)
+check(any("Delta Old-Fashioned" in ln for ln in _shop.pending or []), "she says it as the shop opens")
+_shop = DonutShopState(g, _shop.town)   # (a second visit: just her lines)
+g.change_state(_shop)
+for _i in range(400):   # (typed out, not skipped)
+    _shop.update()
+_db = _shop.dialogue_box
+check(all(len(_db._pages(_i)) == 1 for _i in range(len(_db.text_lines))), "each of her lines fits the box")
+shot("08_recipe")
+flags[donuts.FLAG] = {"special": "delta"}
+check(not zmd.recipe_lines(story), "the donut baked: no more")
+flags.update({k: v for k, v in _old.items() if v is not None})
+
 print(f"##### {len(fails)} failures")

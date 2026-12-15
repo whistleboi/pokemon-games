@@ -15,6 +15,7 @@ from src.core.data import DataManager
 from src.core.math_engine import MathEngine
 from src.core.music import MusicManager
 from src.core.android import AndroidInput, is_android as _is_android
+from src.core.pad import Pad
 from src.ui.keyboard import KeyboardNav
 from src.world.story import StoryManager
 from src.pokemon.loader import PokemonLoader
@@ -235,6 +236,7 @@ class Game:
         self.current_state.start()
 
         self.keyboard = KeyboardNav(self)
+        self.pad = Pad(self)   # a Switch Pro Controller, Joy-Cons... (src/core/pad.py)
         self.music = MusicManager(self)
         self.music.for_state(self.current_state)
 
@@ -399,10 +401,11 @@ class Game:
             if not pygame.display.get_active():
                 # Minimized: keep answering the window's events (Windows marks a window that
                 # stops reading them as "Not Responding" and offers to close it), but skip drawing.
-                for event in self.android.filter(pygame.event.get()):  # (it notices coming back)
+                for event in self.pad.filter(self.android.filter(pygame.event.get())):  # (it notices coming back)
                     if event.type == pygame.QUIT:
                         pygame.quit()
                         sys.exit()
+                self.pad.let_go()
                 pygame.time.wait(100)
                 continue
             try:
@@ -471,7 +474,7 @@ class Game:
 
     def _frame(self):
         """One frame: input, update, draw (run() wraps it in the safety net)."""
-        events = self.android.filter(pygame.event.get())  # on a phone: typing, Back, leaving the app
+        events = self.pad.filter(self.android.filter(pygame.event.get()))  # a controller's presses as keys and taps; on a phone: typing, Back, leaving the app
         wipe = getattr(self, "area_wipe", None)   # (a door's or an area's wipe: no one moves till the new place shows)
         if wipe is not None:
             events = [e for e in events if e.type not in (pygame.KEYDOWN, pygame.MOUSEBUTTONDOWN, getattr(pygame, "FINGERDOWN", -1))]
@@ -528,6 +531,7 @@ class Game:
             from src.coop import world as coop_world
             coop_world.draw(self)
         self.keyboard.draw(self.screen)
+        self.pad.draw(self.screen)
         if getattr(self, "_fade_left", 0) > 0 and self._fade_from is not None:
             self._fade_from.set_alpha(int(255 * self._fade_left / self.FADE_FRAMES))
             self.screen.blit(self._fade_from, (0, 0))

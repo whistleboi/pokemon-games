@@ -65,6 +65,7 @@ kitakami_games         systems  battle,world,quick   # (12-09: Ogerpon's one fig
 night_tint             systems  world,live3d,quick   # (12-10: a story night over outdoor maps - src/world/night_tint.py; Paldea's Mochi night in Kitakami)
 battle_on_faint        systems  battle,quick         # (12-14, Systems 2: a foe's on_faint(battle) keeps it standing - Hisui's Noble stun builds on it)
 form_abilities         systems  battle,quick         # (12-15, Systems 2: regional forms kept as base id + form use their own abilities, also after a reload)
+controller             systems  ui,quick             # (12-15, Systems 2: a Switch pad through the real frame - walking, menus, battle, minigames, typing, pointer; the arrows reach every screen that reads them)
 cam_drag               systems  world,live3d,quick   # (12-10: middle mouse turns / tips the live 3D camera where it turns - third_cam.mouse; Hisui, Paldea, Galar)
 ds3d                   systems  world,live3d
 ds3d_b                 systems  world,live3d    # (12-14: ds3d's second half - every Unova place live in 3D, Unova's seasons)
@@ -109,6 +110,7 @@ guide_exits            journal  journal
 journal_regions        journal  journal
 journal_rules          journal  journal
 journal_hisui          journal  journal
+journal_lumiose        journal  journal   # (12-15 J13: Lumiose's 21 newer side missions, the Mega Dimension and Raging Lightning, every way-point played; the marker at Hyperspace's portal, the Wild Zone gates and a rift's core)
 journal_paldea         journal  journal   # (12-12: Paldea on the marker, every story and DLC step from the one before by the maps' own ways; the book's three paths and three DLC arcs)
 journal_parts          journal  journal
 
@@ -325,6 +327,7 @@ kalos_g13              kalos    story   # (12-14 canon gap G13: Hyper Training -
 kalos_g10              kalos    story   # (12-14 canon gap G10: Z-A's Wild Zones - five gates, a zone a day, Alphas, zone TMs)
 kalos_g11              kalos    story   # (12-14 canon gap G11: Z-A Royale nights - Battle Zone, points, Bonus Cards, tickets, Lumiose's clock)
 kalos_g12              kalos    story   # (12-15 canon gap G12: Z-A's Mega Dimension - Ansha, the survey, Rogue Mega arenas, the legends' donuts)
+kalos_za_trip          kalos    story   # (12-15: a Lumiose City game alone, nothing linked - Wild Zone and Hyperspace trips keep its party, every zone, Zygarde and the Mega Dimension reachable)
 
 
 
@@ -497,6 +500,7 @@ galar_g12              galar    story   # (12-15 canon gap G12 batch 1: Dynamax 
 galar_g13              galar    story   # (12-15 canon gap G13: the Cram-o-matic, Armorite Ore + its uses; Restricted Sparring, the daily rematches, donations, Regina)
 galar_g14              galar    story   # (12-15 canon gap G14: Kabu's mission 2-on-1 with the Gym Trainers, src/states/battle_rival_wild.py)
 galar_g15              galar    story   # (12-15 canon gap G15: curry - ingredients, Berries, the 151 kinds, ratings, the Curry Dex; src/world/galar_curry.py, src/states/galar_camp.py)
+galar_g16              galar    story   # (12-15 canon gap G16: visiting other Trainers' camps - Shield's eight route camps, the daily tents; src/world/galar_camps.py, CampVisitState)
 
 # paldea (12-06: step 0 - the Pokemon Scarlet file readers, lean: the pilot Cabo Poco to Los Platos; paldea_live3d after Jordan's OK on the cuts)
 paldea_tools           paldea   canon,report
@@ -561,6 +565,9 @@ paldea_lp              paldea   quick   # (12-12, F9: League Points, materials, 
 paldea_raids           paldea   quick   # (12-12, F9: Tera Raid rules - a crystal's raid of the day, own moves, shield, cheers, time, rewards)
 paldea_bosses          paldea   quick   # (12-12, F8: the boss bar, Terapagos's phases, the Guardian of Paradise, Area Zero's tag battles, the Titans' chases, Stellar once a type)
 paldea_rides           paldea   quick   # (12-12, F11: Koraidon / Miraidon's Dash, High Jump, Glide, Climb and Fly from their Titans, Kitakami's water, Scarlet's prize money, daily coaches, the Champion Ribbon and Sporty Cap)
+paldea_ninja           paldea   look    # (12-15, sign-off 7: Atticus's two ninja suits on every character, walking and riding)
+paldea_starmobiles     paldea   look    # (12-15, sign-off: the five Starmobiles' battle pictures, worn by the story battles' Revavroom)
+paldea_named           paldea   look    # (12-15, sign-off: nine named people on their own sheets, and the Starmobile pictures in the built maps)
 paldea_snacks          paldea   quick   # (12-12, F11b: Snacksworth's treats for Blueberry Quests and the 25 legends they call, each at Scarlet's own spot; the menu-era Terarium gone)
 paldea_ways            paldea   maps    # (12-12: every way between Paldea's, Kitakami's and the Terarium's maps leads back - on foot, swimming, climbing; no one-way doors)
 canon_species_paldea   paldea   dex   # (12-12, F14: every Paldea dex species (906-1025) in one playthrough, Scarlet and Violet each)

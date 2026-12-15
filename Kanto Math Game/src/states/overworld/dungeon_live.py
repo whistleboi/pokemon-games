@@ -70,7 +70,9 @@ class RouteLive:
             look = str(bar.get("look") or "")
             if look.startswith("prop:") and look[5:] not in names and str(decor.get(t, "")).startswith("barrier:"):
                 names.append(look[5:])
-        return [(p, (0.0, 0.0, 0.0), False) for p in (live3d.prop(self.game, n) for n in names) if p is not None]
+        out = [(p, (0.0, 0.0, 0.0), False) for p in (live3d.prop(self.game, n) for n in names) if p is not None]
+        from src.world import galar_camps as _gcs   # (Galar's campers' tents: G16 12-15)
+        return out + list(_gcs.props(self, sc, h) or [])
 
     def _dl_height(self, fx, fy):
         """The ground's height (tiles) under (fx, fy), blended between tiles (a kerb a slope mid-step)."""
@@ -266,7 +268,7 @@ class RouteLive:
         sprites, shadows, emotes = [], [], []
 
         def put(img, fx, fy, lift=0.0, tall=None):
-            if img is not None:
+            if img is not None and img.get_width() > 1:   # (1 x 1: a spot with nobody drawn - no shadow either, 12-15)
                 from src.states.overworld.dungeon import live_height
                 sprites.append((img, (fx + 0.5, h(fx, fy) + lift, sc.wz(fx, fy) + 0.55), tall or live_height(img, LIVE_SPRITE)))   # (a person: one adult height, 11-23)
                 shadows.append((fx + 0.5, h(fx, fy), sc.wz(fx, fy) + 0.55))
