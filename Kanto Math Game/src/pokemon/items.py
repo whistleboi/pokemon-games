@@ -44,6 +44,7 @@ MEDICINE = {
     "SWEET_HEART": {"heal": 20, "price": 100, "text": "A sweet heart-shaped chocolate. Restores 20 HP."},   # (12-02: B2W2's)
     "OLD_GATEAU": {"cure": "all", "price": 200, "text": "The Old Chateau's hidden specialty. Cures any status condition."},   # (the Royal Unova's Thursday prize, 11-21)
     "LUMIOSE_GALETTE": {"cure": "all", "price": 200, "text": "A popular pastry sold in Lumiose City. Cures any status condition."},   # (ORAS's Trick House, Hoenn 11-24)
+    "PEWTER_CRUNCHIES": {"cure": "all", "price": 250, "text": "Pewter City's famous crunchy snack. Cures any status condition."},   # (a Battle Cafe prize: Galar G8, 12-15)
     "SHALOUR_SABLE": {"cure": "all", "price": 200, "text": "Shalour City's famous shortbread. Cures any status condition."},   # (ORAS's Trick House, Hoenn 11-24)
     "BIG_MALASADA": {"cure": "all", "price": 350, "text": "Alola's favourite fried bread, extra large. Cures any status condition."},   # (USUM: Royal Avenue's malasada shop, Alola batch 19)
     "RAGECANDYBAR": {"cure": "all", "price": 300, "text": "Mahogany Town's famous candy. Cures any status condition."},   # (its Saturday prize)
@@ -186,6 +187,8 @@ HELD = {"BOOSTER_ENERGY": {"text": "Held by a Paradox Pokemon: turns on its Prot
         "FULL_INCENSE": {"price": 9600, "text": "Held: its holder always moves last."},   # (HGSS: Mt. Mortar; effect not built yet)
         "PURE_INCENSE": {"price": 9600, "text": "Give it to your lead Pokemon to hold: fewer wild Pokemon come near."},   # (HGSS: Mt. Silver, N16)
         "EXPERT_BELT": {"price": 4000, "text": "Held: its holder's super-effective moves hit harder."},   # (HGSS: Mt. Silver; effect not built yet)
+        "SACHET": {"price": 3000, "text": "A sachet filled with fragrant perfumes. (Traded holding it, a Spritzee evolves.)"},   # (Galar G8: a Battle Cafe prize)
+        "WHIPPED_DREAM": {"price": 3000, "text": "A soft and sweet treat made of fluffy, puffy whipped cream. (Traded holding it, a Swirlix evolves.)"},
         "PRISM_SCALE": {"price": 500, "text": "A mysterious scale that shines in many colours. (Traded holding it, a Feebas evolves.)"},   # (X: Lumiose, office 3 4F)
         "DESTINY_KNOT": {"price": 200, "text": "Held: if its holder falls in love, the foe does too. At the Day Care, it passes on more of a parent's strengths."},   # (HGSS: Route 26; effect not built yet)
         "BLACK_BELT": {"price": 1000, "text": "Give it to a Pokemon to hold: its Fighting-type moves hit harder."},   # (HGSS: Wesley, Lake of Rage)
@@ -697,8 +700,16 @@ MORE_ITEMS = {**{k: {"price": 20000, "text": (f"Its scent gives a Pokemon a {n.t
               # (12-10, Kitakami / Blueberry: Mossfell Confluence's stall sells the apple at $500; the School Store
               #  the alloy for 300 BP - its money price is for any Mart that stocks it)
               "SYRUPY_APPLE": {"price": 500, "text": "A very syrupy apple. Give it to Applin and it evolves into Dipplin."},
+              "STRAWBERRY_SWEET": {"price": 500, "text": "A sweet shaped like a strawberry. Give it to Milcery, then spin - it evolves into Alcremie."},
+              "BERRY_SWEET": {"price": 500, "text": "A sweet shaped like a berry. Give it to Milcery, then spin - it evolves into Alcremie."},
+              "LOVE_SWEET": {"price": 500, "text": "A sweet shaped like a heart. Give it to Milcery, then spin - it evolves into Alcremie."},
+              "STAR_SWEET": {"price": 500, "text": "A sweet shaped like a star. Give it to Milcery, then spin - it evolves into Alcremie."},
+              "CLOVER_SWEET": {"price": 500, "text": "A sweet shaped like a clover. Give it to Milcery, then spin - it evolves into Alcremie."},
+              "FLOWER_SWEET": {"price": 500, "text": "A sweet shaped like a flower. Give it to Milcery, then spin - it evolves into Alcremie."},
+              "RIBBON_SWEET": {"price": 500, "text": "A sweet shaped like a ribbon. Give it to Milcery, then spin - it evolves into Alcremie."},
               "METAL_ALLOY": {"price": 6000, "text": "A strange metal. Give it to Duraludon and it evolves into Archaludon."}}
-APPLES = {"SWEET_APPLE", "TART_APPLE", "SYRUPY_APPLE", "METAL_ALLOY"}   # (evolution items used from the Bag:
+APPLES = {"SWEET_APPLE", "TART_APPLE", "SYRUPY_APPLE", "METAL_ALLOY",
+          "STRAWBERRY_SWEET", "BERRY_SWEET", "LOVE_SWEET", "STAR_SWEET", "CLOVER_SWEET", "FLOWER_SWEET", "RIBBON_SWEET"}   # (evolution items used from the Bag:
 #  pokemon_levels.json "840>841"/"840>842"/"840>1011"/"884>1018")
 
 

@@ -782,8 +782,9 @@ _add(_mr["boutique"], 7, 5, _say("Boutique clerk", "Clerk: Welcome! Motostoke's 
                                  " catwalk.", _look=STAND_INS["tr0051_00_women"]))
 _add(_mr["salon"], 8, 6, _say("Stylist", "Stylist: A new look for the Gym Challenge? Come back when you've a badge or two"
                               " and we'll talk!", _look=STAND_INS["tr0051_00_women"]))
-_add(_mr["restaurant"], 8, 2, _say("Waiter", "Waiter: Welcome to the restaurant. The Chairman himself dines here"
-                                   " sometimes, you know.", _look=STAND_INS["tr0035_00_waiter"]))
+# The Battle Cafe (Yoshida's Coffee; Shield's cafe door): its Cafe Master battles once a day for a sweet prize (Galar G8,
+# 12-15 - src/world/galar_sweets.py; Motostoke, Hammerlocke and Wyndon, Bulbapedia's Battle Cafe).
+_add(_mr["restaurant"], 8, 2, {"text": "Cafe Master", "action": "EVENT", "_look": "sheet:gl_cafemaster.png", "event": {"world": "galar_sweets", "cafe": "motostoke"}})
 _add(_mr["restaurant"], 5, 6, _say("Gentleman", "Chairman Rose built half of Galar's power plants. Motostoke owes him a lot.",
                                    _look=STAND_INS["tr0153_00_oldM"]))
 # The stadium's front hall: sign-up (the receptionist), Bede on his way out; the morning after, the way to the pitch.
@@ -1756,8 +1757,8 @@ _add(_lr["boutique"], 7, 5, _say("Boutique clerk", "Clerk: Hammerlocke's own sty
                                  _look=STAND_INS["tr0051_00_women"]))
 _add(_lr["salon"], 8, 10, _say("Stylist", "Stylist: A new look for a new city? Sit down, sit down!",
                                _look=STAND_INS["tr0051_00_women"]))
-_add(_lr["store"], 8, 2, {"text": "Shop", "action": "SHOP", "_look": STAND_INS["tr0142_00_clerkM"]})
-_add(_lr["store"], 15, 5, _say("Student", "This shop's got everything. I spent all my pocket money!",
+_add(_lr["store"], 8, 2, {"text": "Cafe Master", "action": "EVENT", "_look": "sheet:gl_cafemaster.png", "event": {"world": "galar_sweets", "cafe": "hammerlocke"}})   # (the Battle Cafe: Shield's cafe door - G8)
+_add(_lr["store"], 15, 5, _say("Student", "I beat the Cafe Master and got a Love Sweet! My Milcery's going to love it!",
                                _look=STAND_INS["tr0147_00_childrenM"], no_tag=True))
 # The houses: Black Belt Brian (his Cottonee's Focus Sash), the Soothe Bell girl, the Heat Rock gentleman.
 _add(_lr["house_1"], 2, 8, [
@@ -1876,8 +1877,8 @@ for _p in GEO["HAMMERLOCKE"]["people"]:
     _used[_p["look"]] = _n + 1
     _add(HL, _p["x"], _p["y"], _say("Townsperson", _HL_CHAT[_p["look"]][_n % 2], _look=STAND_INS[_p["look"]],
                                     no_tag=True))
-# The item balls (Bulbapedia, part 10, matched to the spots it describes). Left out: the Strawberry Sweet (Alcremie's
-# sweets: G8). G3 12-14: Paula's Old Letter by the vault (for Frank in Ballonlea; her Reaper Cloth is left where she stood
+# The item balls (Bulbapedia, part 10, matched to the spots it describes); the Strawberry Sweet southwest of the Poke Ball
+# statue by the station (G8 12-15: Alcremie's sweets). G3 12-14: Paula's Old Letter by the vault (for Frank in Ballonlea; her Reaper Cloth is left where she stood
 # once it's delivered) and the boy who borrows an Applin (Shield's Sweet Apple, Sword's Tart Apple) - Shield's own spots.
 _add(HL, 16, 22, [
     {"text": "Paula", "action": "EVENT", "_look": STAND_INS["tr0148_00_childrenF"], "condition": ["not:gl_hl_letter"],
@@ -1905,7 +1906,8 @@ for _x, _y, _f, _g, _nm in ((58, 19, "gl_hl_hyper", {"HYPER_POTION": 2}, "2 Hype
                             (27, 18, "gl_hl_muscle", {"MUSCLE_BAND": 1}, "a Muscle Band"),
                             (29, 27, "gl_hl_tm29", {"TM002": 1}, "TM002 (Charm)"),
                             (121, 12, "gl_hl_wise", {"WISE_GLASSES": 1}, "Wise Glasses"),
-                            (108, 13, "gl_hl_great", {"GREAT_BALL": 2}, "2 Great Balls")):
+                            (108, 13, "gl_hl_great", {"GREAT_BALL": 2}, "2 Great Balls"),
+                            (113, 23, "gl_hl_sweet", {"STRAWBERRY_SWEET": 1}, "a Strawberry Sweet")):
     _ball(HL, _x, _y, _f, _g, _nm)
 HL["hidden"] = {"114,6": "RARE_CANDY", "89,35": "NUGGET", "31,20": "X_ATTACK", "60,23": "SUPER_REPEL", "101,37": "DIRE_HIT"}
 # The Hammerlocke Hills stairs and the city's south gate (a warp both ways in the file).
@@ -3106,8 +3108,7 @@ _add(_wr["boutique"], 7, 5, _say("Boutique clerk", "Clerk: Wyndon's finest fashi
                                  _look=STAND_INS["tr0051_00_women"]))
 _add(_wr["salon"], 8, 10, _say("Stylist", "Stylist: Look your best for the cameras, Challenger!",
                                _look=STAND_INS["tr0051_00_women"]))
-_add(_wr["cafe"], 8, 3, _say("Waiter", "Waiter: The cafe's packed with fans this week. Champion Cup fever!",
-                             _look=STAND_INS["tr0035_00_waiter"]))
+_add(_wr["cafe"], 8, 3, {"text": "Cafe Master", "action": "EVENT", "_look": "sheet:gl_cafemaster.png", "event": {"world": "galar_sweets", "cafe": "wyndon"}})   # (the Battle Cafe - G8)
 _add(_wr["cafe"], 3, 4, _say("Old man", "I watched Leon's first final in this very cafe. Ten years ago now!",
                              _look=STAND_INS["tr0153_00_oldM"], no_tag=True))
 # The row houses: League Staff Isaac (his three Rotom), the Frosmoth trade.

@@ -407,8 +407,13 @@ Battle Stadium, Rotom Rally's board, the Boutique and the Hairdresser (shop rule
       rainy days are thunderstorms, snowy ones snowstorms, a quarter of clear ones overcast, fog Misty). The Mark Charm:
       Bulbapedia has it from Armor Station's Doctor for the Isle of Armor Pokedex (210, Zarude aside), not Peonia - built
       there (3 extra goes). The Curry Mark waits for G15's camp. Check: galar_g7 (28).
-- [ ] G8. Alcremie: the seven sweets (Hammerlocke's Strawberry Sweet ball back), the spin rule for its 63 forms, the
-      Battle Cafe's daily battles giving sweets. (Sprites: Alcremie's forms if the dex art lacks them.)
+- [x] G8. Alcremie (12-15, src/world/galar_sweets.py): the seven Sweets; one on Milcery from the Bag opens the spin
+      (hold left / right, let go to pose) - Bulbapedia's rule by hour, direction and length (Rainbow Swirl: 19:00-19:59,
+      over 10 s); its 63 looks = FORM_MAP 8101-8162 ("plain": named Alcremie), art from Everlasting X Devastating Y
+      (dev/builders/galar_alcremie.py: front/back/shiny/icon/follower). Hammerlocke's Strawberry Sweet ball back (113,23).
+      Battle Cafes in Shield's cafe rooms (Motostoke "restaurant", Hammerlocke "store" - its misplaced shop went, Wyndon
+      "cafe"): Cafe Masters Dwight / Bernard / Richard, Bulbapedia's teams, once a day, a random prize from the list
+      (Sweets, treats, Exp. Candies by cafe). Sachet, Whipped Dream, Pewter Crunchies given descriptions. Check: galar_g8.
 - [ ] G9. Gym uniforms on the player's sheet (Sprites lane makes them first) + a League Card editor (background, pose,
       text) beside today's rare-card collection. Also the Ballonlea man who gives TM Acrobatics to a Fire-uniform wearer (from G1).
 - [ ] G10. Pokemon Jobs, offline: the Center PC's job board (Shield's jobs, durations, Exp. and item rewards), no online part.
