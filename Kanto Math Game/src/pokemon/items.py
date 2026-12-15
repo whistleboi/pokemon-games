@@ -112,6 +112,7 @@ FIELD = {
     "POKE_RADAR": {"radar": True, "keep": True, "price": 0, "text": "Use it in tall grass: patches nearby shake, and rare Pokemon may jump out. Keep meeting the same kind to build a chain. It charges as you walk."},
     "VS_SEEKER": {"seeker": True, "keep": True, "price": 0, "text": "Use it out on a route: trainers you've beaten today may want a rematch. It recharges as you walk."},
     "C_GEAR": {"cgear": True, "keep": True, "price": 0, "text": "Black 2's C-Gear: off to the Entralink from routes and towns, your Pass Powers, a Funfest Mission's progress."},   # (12-13: src/world/funfest.py)
+    "O_POWERS": {"world_item": "kalos_opowers", "keep": True, "price": 0, "text": "X's O-Powers: use one from the energy gauge - Capture, Exp. Point, Encounter and more, from Mr. Bonding."},   # (12-14: src/world/kalos_opowers.py)
     "HOLO_CASTER": {"holo": True, "keep": True, "price": 0, "text": "X's Holo Caster: the Holo Clips you've been sent, kept to watch again."},   # (12-14: kalos_story.holo_caster)
     "MEDAL_BOX": {"medals": True, "keep": True, "price": 0, "text": "A box for the Medals Mr. Medal gives you. Open it to see them."},   # (B2W2's Medal Rally, starter set: src/world/medals.py; 11-20)
 }

@@ -2434163,7 +2434163,7 @@
      "cc.........cc",
      "cc.....N.c.cc",
      "cc..........c",
-     "cc.......c.cc",
+     "cc....N..c.cc",
      "c..........cc",
      "c...N....c.cc",
      "c...........c",
@@ -2434210,6 +2434210,26 @@
        ]
       },
       "_look": "sheet:kx_gentleman.png"
+     },
+     {
+      "text": "Mr. Bonding",
+      "action": "EVENT",
+      "event": {
+       "world": "kalos_opowers",
+       "bonding": [
+        "hatching"
+       ],
+       "lines": [
+        "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
+       ],
+       "again": [
+        "Mr. Bonding: Hello again, friend!"
+       ]
+      },
+      "_look": "sheet:kx_mr_bonding.png",
+      "condition": [
+       "not:world:kalos_story:za_mode"
+      ]
      },
      {
       "text": "Woman at the table",
@@ -2438261,7 +2438281,17 @@
        5
       ]
      }
-    ]
+    ],
+    "event": {
+     "world": "kalos_opowers",
+     "bonding": [
+      "attack",
+      "defense"
+     ],
+     "lines": [
+      "Mr. Bonding: Oh, and these - O-Powers! Use them from your Bag whenever the gauge allows."
+     ]
+    }
    }
   ]
  },
@@ -2441506,7 +2441536,14 @@
       "text": "Mr. Bonding",
       "action": "EVENT",
       "event": {
+       "world": "kalos_opowers",
+       "bonding": [
+        "sp_atk"
+       ],
        "lines": [
+        "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
+       ],
+       "again": [
         "Mr. Bonding: Hello again, friend! Bonds make you stronger - remember that!"
        ]
       },
@@ -2447311,7 +2447348,7 @@
    "AD.....................DB",
    "cc.....................cc",
    "cc.....................cc",
-   "cc.....................cc",
+   "cc..............N......cc",
    "cc.......N.....N...N...cc",
    "cccccccc.........cccccccc",
    "ccccccccccvvvvvcccccccccc",
@@ -2447342,6 +2447379,18 @@
   "signs": [],
   "people": [
    {
+    "text": "Maid",
+    "action": "EVENT",
+    "_look": "sheet:kx_woman.png",
+    "condition": [
+     "xy_chateau_baron"
+    ],
+    "event": {
+     "world": "kalos_chateau",
+     "writ": true
+    }
+   },
+   {
     "text": "Guest",
     "action": "EVENT",
     "event": {
@@ -2447361,535 +2447410,18 @@
     },
     "_look": "sheet:kx_beauty.png"
    },
-   [
-    {
-     "text": "Hennessy",
-     "action": "EVENT",
-     "_look": "sheet:kx_gentleman.png",
-     "condition": [
-      "not:xy_chateau_1"
-     ],
-     "event": {
-      "lines": [
-       "Hennessy: Your next opponent awaits: Baron Moray."
-      ],
-      "flag": "xy_chateau_1",
-      "battle": {
-       "name": "Baron Moray",
-       "class": "NOBILITY",
-       "sprite": "sd_gentleman-gen6xy.png",
-       "team": [
-        661
-       ],
-       "levels": [
-        22
-       ],
-       "is_boss_battle": false,
-       "rewards": {
-        "balls": 3
-       },
-       "dialogue": {
-        "player_won": [
-         "Baron Moray: Splendid. You battle with true nobility."
-        ]
-       }
-      }
-     }
-    },
-    {
-     "text": "Hennessy",
-     "action": "EVENT",
-     "_look": "sheet:kx_gentleman.png",
-     "condition": [
-      "xy_chateau_1",
-      "not:xy_chateau_2"
-     ],
-     "event": {
-      "lines": [
-       "Hennessy: Your next opponent awaits: Baroness Francine."
-      ],
-      "flag": "xy_chateau_2",
-      "battle": {
-       "name": "Baroness Francine",
-       "class": "NOBILITY",
-       "sprite": "sd_madame-gen6.png",
-       "team": [
-        669
-       ],
-       "levels": [
-        23
-       ],
-       "is_boss_battle": false,
-       "rewards": {
-        "balls": 3
-       },
-       "dialogue": {
-        "player_won": [
-         "Baroness Francine: Splendid. You battle with true nobility.",
-         "Hennessy: Bravo! I hereby grant you the title of Viscount!"
-        ]
-       }
-      }
-     }
-    },
-    {
-     "text": "Hennessy",
-     "action": "EVENT",
-     "_look": "sheet:kx_gentleman.png",
-     "condition": [
-      "xy_chateau_2",
-      "not:xy_chateau_3",
-      "has_rumble_badge"
-     ],
-     "event": {
-      "lines": [
-       "Hennessy: Your next opponent awaits: Viscount Braine."
-      ],
-      "flag": "xy_chateau_3",
-      "battle": {
-       "name": "Viscount Braine",
-       "class": "NOBILITY",
-       "sprite": "sd_gentleman-gen6xy.png",
-       "team": [
-        690,
-        688
-       ],
-       "levels": [
-        31,
-        32
-       ],
-       "is_boss_battle": false,
-       "rewards": {
-        "balls": 3
-       },
-       "dialogue": {
-        "player_won": [
-         "Viscount Braine: Splendid. You battle with true nobility."
-        ]
-       }
-      }
-     }
-    },
-    {
-     "text": "Hennessy ",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "Hennessy: Your next opponent battles only Trainers with more Badges. Come back when you've grown!"
-      ]
-     },
-     "condition": [
-      "xy_chateau_2",
-      "not:xy_chateau_3",
-      "not:has_rumble_badge"
-     ],
-     "_look": "sheet:kx_gentleman.png"
-    },
-    {
-     "text": "Hennessy",
-     "action": "EVENT",
-     "_look": "sheet:kx_gentleman.png",
-     "condition": [
-      "xy_chateau_3",
-      "not:xy_chateau_4",
-      "has_rumble_badge"
-     ],
-     "event": {
-      "lines": [
-       "Hennessy: Your next opponent awaits: Viscountess Beatrice."
-      ],
-      "flag": "xy_chateau_4",
-      "battle": {
-       "name": "Viscountess Beatrice",
-       "class": "NOBILITY",
-       "sprite": "sd_madame-gen6.png",
-       "team": [
-        72,
-        692
-       ],
-       "levels": [
-        32,
-        33
-       ],
-       "is_boss_battle": false,
-       "rewards": {
-        "balls": 3
-       },
-       "dialogue": {
-        "player_won": [
-         "Viscountess Beatrice: Splendid. You battle with true nobility.",
-         "Hennessy: Bravo! I hereby grant you the title of Earl!"
-        ]
-       }
-      }
-     }
-    },
-    {
-     "text": "Hennessy ",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "Hennessy: Your next opponent battles only Trainers with more Badges. Come back when you've grown!"
-      ]
-     },
-     "condition": [
-      "xy_chateau_3",
-      "not:xy_chateau_4",
-      "not:has_rumble_badge"
-     ],
-     "_look": "sheet:kx_gentleman.png"
-    },
-    {
-     "text": "Hennessy",
-     "action": "EVENT",
-     "_look": "sheet:kx_gentleman.png",
-     "condition": [
-      "xy_chateau_4",
-      "not:xy_chateau_5",
-      "has_voltage_badge"
-     ],
-     "event": {
-      "lines": [
-       "Hennessy: Your next opponent awaits: Earl Glen."
-      ],
-      "flag": "xy_chateau_5",
-      "battle": {
-       "name": "Earl Glen",
-       "class": "NOBILITY",
-       "sprite": "sd_gentleman-gen6xy.png",
-       "team": [
-        702,
-        397,
-        676
-       ],
-       "levels": [
-        40,
-        41,
-        42
-       ],
-       "is_boss_battle": false,
-       "rewards": {
-        "balls": 5
-       },
-       "dialogue": {
-        "player_won": [
-         "Earl Glen: Splendid. You battle with true nobility."
-        ]
-       }
-      }
-     }
-    },
-    {
-     "text": "Hennessy ",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "Hennessy: Your next opponent battles only Trainers with more Badges. Come back when you've grown!"
-      ]
-     },
-     "condition": [
-      "xy_chateau_4",
-      "not:xy_chateau_5",
-      "not:has_voltage_badge"
-     ],
-     "_look": "sheet:kx_gentleman.png"
-    },
-    {
-     "text": "Hennessy",
-     "action": "EVENT",
-     "_look": "sheet:kx_gentleman.png",
-     "condition": [
-      "xy_chateau_5",
-      "not:xy_chateau_6",
-      "has_voltage_badge"
-     ],
-     "event": {
-      "lines": [
-       "Hennessy: Your next opponent awaits: Countess Patricia."
-      ],
-      "flag": "xy_chateau_6",
-      "battle": {
-       "name": "Countess Patricia",
-       "class": "NOBILITY",
-       "sprite": "sd_madame-gen6.png",
-       "team": [
-        324,
-        679,
-        683
-       ],
-       "levels": [
-        41,
-        42,
-        43
-       ],
-       "is_boss_battle": false,
-       "rewards": {
-        "balls": 5
-       },
-       "dialogue": {
-        "player_won": [
-         "Countess Patricia: Splendid. You battle with true nobility.",
-         "Hennessy: Bravo! I hereby grant you the title of Marquis!"
-        ]
-       }
-      }
-     }
-    },
-    {
-     "text": "Hennessy ",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "Hennessy: Your next opponent battles only Trainers with more Badges. Come back when you've grown!"
-      ]
-     },
-     "condition": [
-      "xy_chateau_5",
-      "not:xy_chateau_6",
-      "not:has_voltage_badge"
-     ],
-     "_look": "sheet:kx_gentleman.png"
-    },
-    {
-     "text": "Hennessy",
-     "action": "EVENT",
-     "_look": "sheet:kx_gentleman.png",
-     "condition": [
-      "xy_chateau_6",
-      "not:xy_chateau_7",
-      "has_psychic_badge"
-     ],
-     "event": {
-      "lines": [
-       "Hennessy: Your next opponent awaits: Marquis Grant."
-      ],
-      "flag": "xy_chateau_7",
-      "battle": {
-       "name": "Marquis Grant",
-       "class": "NOBILITY",
-       "sprite": "grant.png",
-       "team": [
-        697,
-        699,
-        698
-       ],
-       "levels": [
-        50,
-        51,
-        52
-       ],
-       "is_boss_battle": false,
-       "rewards": {
-        "balls": 5
-       },
-       "dialogue": {
-        "player_won": [
-         "Marquis Grant: Splendid. You battle with true nobility."
-        ]
-       }
-      }
-     }
-    },
-    {
-     "text": "Hennessy ",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "Hennessy: Your next opponent battles only Trainers with more Badges. Come back when you've grown!"
-      ]
-     },
-     "condition": [
-      "xy_chateau_6",
-      "not:xy_chateau_7",
-      "not:has_psychic_badge"
-     ],
-     "_look": "sheet:kx_gentleman.png"
-    },
-    {
-     "text": "Hennessy",
-     "action": "EVENT",
-     "_look": "sheet:kx_gentleman.png",
-     "condition": [
-      "xy_chateau_7",
-      "not:xy_chateau_8",
-      "has_psychic_badge"
-     ],
-     "event": {
-      "lines": [
-       "Hennessy: Your next opponent awaits: Marchioness Armandine."
-      ],
-      "flag": "xy_chateau_8",
-      "battle": {
-       "name": "Marchioness Armandine",
-       "class": "NOBILITY",
-       "sprite": "sd_madame-gen6.png",
-       "team": [
-        470,
-        713,
-        471
-       ],
-       "levels": [
-        51,
-        52,
-        53
-       ],
-       "is_boss_battle": false,
-       "rewards": {
-        "balls": 5
-       },
-       "dialogue": {
-        "player_won": [
-         "Marchioness Armandine: Splendid. You battle with true nobility.",
-         "Hennessy: Bravo! I hereby grant you the title of Duke!"
-        ]
-       }
-      }
-     }
-    },
-    {
-     "text": "Hennessy ",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "Hennessy: Your next opponent battles only Trainers with more Badges. Come back when you've grown!"
-      ]
-     },
-     "condition": [
-      "xy_chateau_7",
-      "not:xy_chateau_8",
-      "not:has_psychic_badge"
-     ],
-     "_look": "sheet:kx_gentleman.png"
-    },
-    {
-     "text": "Hennessy",
-     "action": "EVENT",
-     "_look": "sheet:kx_gentleman.png",
-     "condition": [
-      "xy_chateau_8",
-      "not:xy_chateau_9",
-      "beat_kalos_champion"
-     ],
-     "event": {
-      "lines": [
-       "Hennessy: Your next opponent awaits: Duke Wikstrom."
-      ],
-      "flag": "xy_chateau_9",
-      "battle": {
-       "name": "Duke Wikstrom",
-       "class": "NOBILITY",
-       "sprite": "wikstrom.png",
-       "team": [
-        212,
-        476,
-        681,
-        707
-       ],
-       "levels": [
-        62,
-        62,
-        63,
-        64
-       ],
-       "is_boss_battle": false,
-       "rewards": {
-        "balls": 5
-       },
-       "dialogue": {
-        "player_won": [
-         "Duke Wikstrom: Splendid. You battle with true nobility."
-        ]
-       }
-      }
-     }
-    },
-    {
-     "text": "Hennessy ",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "Hennessy: Your next opponent battles only Trainers with more Badges. Come back when you've grown!"
-      ]
-     },
-     "condition": [
-      "xy_chateau_8",
-      "not:xy_chateau_9",
-      "not:beat_kalos_champion"
-     ],
-     "_look": "sheet:kx_gentleman.png"
-    },
-    {
-     "text": "Hennessy",
-     "action": "EVENT",
-     "_look": "sheet:kx_gentleman.png",
-     "condition": [
-      "xy_chateau_9",
-      "not:battle_chateau_cleared",
-      "beat_kalos_champion"
-     ],
-     "event": {
-      "lines": [
-       "Hennessy: Your next opponent awaits: Duchess Malva."
-      ],
-      "flag": "battle_chateau_cleared",
-      "battle": {
-       "name": "Duchess Malva",
-       "class": "NOBILITY",
-       "sprite": "malva.png",
-       "team": [
-        668,
-        663,
-        609,
-        324
-       ],
-       "levels": [
-        65,
-        65,
-        66,
-        68
-       ],
-       "is_boss_battle": true,
-       "rewards": {
-        "balls": 5
-       },
-       "dialogue": {
-        "player_won": [
-         "Duchess Malva: Splendid. You battle with true nobility.",
-         "Hennessy: Bravo! I hereby grant you the title of Grand Duke!"
-        ]
-       }
-      }
-     }
-    },
-    {
-     "text": "Hennessy ",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "Hennessy: Your next opponent battles only Trainers with more Badges. Come back when you've grown!"
-      ]
-     },
-     "condition": [
-      "xy_chateau_9",
-      "not:battle_chateau_cleared",
-      "not:beat_kalos_champion"
-     ],
-     "_look": "sheet:kx_gentleman.png"
-    },
-    {
-     "text": "Hennessy",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "Hennessy: Grand Duke! The Chateau has no higher title to give. Do come and battle for the fun of it!"
-      ]
-     },
-     "condition": [
-      "battle_chateau_cleared"
-     ],
-     "_look": "sheet:kx_gentleman.png"
+   {
+    "text": "Hennessy",
+    "action": "EVENT",
+    "_look": "sheet:kx_gentleman.png",
+    "condition": [
+     "xy_chateau_baron"
+    ],
+    "event": {
+     "world": "kalos_chateau",
+     "host": true
     }
-   ]
+   }
   ],
   "rooms": {
    "salon_w": {
@@ -2447904,7 +2447436,7 @@
      "c...ccccc...c",
      "c....ccc....c",
      "cc....c....cc",
-     "cc.........cc",
+     "cc......N..cc",
      "cc.........cc",
      "ccc.......ccc",
      "cccccvvvccccc",
@@ -2447928,15 +2447460,584 @@
      "_shadows": true
     },
     "people": [
-     {
-      "text": "Baron",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Good day! Earn your title and we may battle."
-       ]
+     [
+      {
+       "text": "Noble",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_gentleman.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:0:rich_boy"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 0
+       }
       },
-      "_look": "sheet:kx_gentleman.png"
+      {
+       "text": "Noble",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_butler.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:0:butler"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 0
+       }
+      },
+      {
+       "text": "Noble",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_gentleman.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:0:monsieur"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 0
+       }
+      },
+      {
+       "text": "Noble",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_lady.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:0:lady"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 0
+       }
+      },
+      {
+       "text": "Noble",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_woman.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:0:maid"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 0
+       }
+      },
+      {
+       "text": "Noble",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_lady.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:0:madame"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 0
+       }
+      },
+      {
+       "text": "Noble",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_furisode_1.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:0:furisode"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 0
+       }
+      },
+      {
+       "text": "Noble",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_viola.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:0:viola"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 0
+       }
+      },
+      {
+       "text": "Noble",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_grant.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:0:grant"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 0
+       }
+      },
+      {
+       "text": "Noble",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_korrina.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:0:korrina"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 0
+       }
+      },
+      {
+       "text": "Noble",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_ramos.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:0:ramos"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 0
+       }
+      },
+      {
+       "text": "Noble",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_clemont.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:0:clemont"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 0
+       }
+      },
+      {
+       "text": "Noble",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_valerie.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:0:valerie"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 0
+       }
+      },
+      {
+       "text": "Noble",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_olympia.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:0:olympia"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 0
+       }
+      },
+      {
+       "text": "Noble",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_wulfric.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:0:wulfric"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 0
+       }
+      },
+      {
+       "text": "Noble",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_malva.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:0:malva"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 0
+       }
+      },
+      {
+       "text": "Noble",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_siebold.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:0:siebold"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 0
+       }
+      },
+      {
+       "text": "Noble",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_wikstrom.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:0:wikstrom"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 0
+       }
+      },
+      {
+       "text": "Noble",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_drasna.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:0:drasna"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 0
+       }
+      },
+      {
+       "text": "Noble",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_diantha.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:0:diantha"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 0
+       }
+      }
+     ],
+     [
+      {
+       "text": "Noble ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_gentleman.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:1:rich_boy"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 1
+       }
+      },
+      {
+       "text": "Noble ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_butler.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:1:butler"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 1
+       }
+      },
+      {
+       "text": "Noble ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_gentleman.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:1:monsieur"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 1
+       }
+      },
+      {
+       "text": "Noble ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_lady.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:1:lady"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 1
+       }
+      },
+      {
+       "text": "Noble ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_woman.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:1:maid"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 1
+       }
+      },
+      {
+       "text": "Noble ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_lady.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:1:madame"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 1
+       }
+      },
+      {
+       "text": "Noble ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_furisode_1.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:1:furisode"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 1
+       }
+      },
+      {
+       "text": "Noble ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_viola.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:1:viola"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 1
+       }
+      },
+      {
+       "text": "Noble ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_grant.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:1:grant"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 1
+       }
+      },
+      {
+       "text": "Noble ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_korrina.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:1:korrina"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 1
+       }
+      },
+      {
+       "text": "Noble ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_ramos.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:1:ramos"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 1
+       }
+      },
+      {
+       "text": "Noble ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_clemont.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:1:clemont"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 1
+       }
+      },
+      {
+       "text": "Noble ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_valerie.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:1:valerie"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 1
+       }
+      },
+      {
+       "text": "Noble ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_olympia.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:1:olympia"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 1
+       }
+      },
+      {
+       "text": "Noble ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_wulfric.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:1:wulfric"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 1
+       }
+      },
+      {
+       "text": "Noble ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_malva.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:1:malva"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 1
+       }
+      },
+      {
+       "text": "Noble ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_siebold.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:1:siebold"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 1
+       }
+      },
+      {
+       "text": "Noble ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_wikstrom.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:1:wikstrom"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 1
+       }
+      },
+      {
+       "text": "Noble ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_drasna.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:1:drasna"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 1
+       }
+      },
+      {
+       "text": "Noble ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_diantha.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:1:diantha"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 1
+       }
+      }
+     ]
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "every": true,
+      "condition": [
+       "xy_chateau_baron",
+       "world:kalos_chateau:news"
+      ],
+      "cast": [],
+      "event": {
+       "world": "kalos_chateau",
+       "news": true
+      }
      }
     ]
    },
@@ -2447952,7 +2448053,7 @@
      "cc.........cc",
      "c...........c",
      "cc.........cc",
-     "c...........c",
+     "c..N........c",
      "cc.........cc",
      "ccc.......ccc",
      "cccccvvvccccc",
@@ -2447976,15 +2448077,584 @@
      "_shadows": true
     },
     "people": [
-     {
-      "text": "Baroness",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Such a lovely chateau, isn't it?"
-       ]
+     [
+      {
+       "text": "Noble  ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_gentleman.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:2:rich_boy"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 2
+       }
       },
-      "_look": "sheet:kx_lady.png"
+      {
+       "text": "Noble  ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_butler.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:2:butler"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 2
+       }
+      },
+      {
+       "text": "Noble  ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_gentleman.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:2:monsieur"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 2
+       }
+      },
+      {
+       "text": "Noble  ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_lady.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:2:lady"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 2
+       }
+      },
+      {
+       "text": "Noble  ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_woman.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:2:maid"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 2
+       }
+      },
+      {
+       "text": "Noble  ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_lady.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:2:madame"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 2
+       }
+      },
+      {
+       "text": "Noble  ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_furisode_1.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:2:furisode"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 2
+       }
+      },
+      {
+       "text": "Noble  ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_viola.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:2:viola"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 2
+       }
+      },
+      {
+       "text": "Noble  ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_grant.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:2:grant"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 2
+       }
+      },
+      {
+       "text": "Noble  ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_korrina.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:2:korrina"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 2
+       }
+      },
+      {
+       "text": "Noble  ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_ramos.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:2:ramos"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 2
+       }
+      },
+      {
+       "text": "Noble  ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_clemont.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:2:clemont"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 2
+       }
+      },
+      {
+       "text": "Noble  ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_valerie.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:2:valerie"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 2
+       }
+      },
+      {
+       "text": "Noble  ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_olympia.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:2:olympia"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 2
+       }
+      },
+      {
+       "text": "Noble  ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_wulfric.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:2:wulfric"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 2
+       }
+      },
+      {
+       "text": "Noble  ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_malva.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:2:malva"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 2
+       }
+      },
+      {
+       "text": "Noble  ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_siebold.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:2:siebold"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 2
+       }
+      },
+      {
+       "text": "Noble  ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_wikstrom.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:2:wikstrom"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 2
+       }
+      },
+      {
+       "text": "Noble  ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_drasna.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:2:drasna"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 2
+       }
+      },
+      {
+       "text": "Noble  ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_diantha.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:2:diantha"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 2
+       }
+      }
+     ],
+     [
+      {
+       "text": "Noble   ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_gentleman.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:3:rich_boy"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 3
+       }
+      },
+      {
+       "text": "Noble   ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_butler.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:3:butler"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 3
+       }
+      },
+      {
+       "text": "Noble   ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_gentleman.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:3:monsieur"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 3
+       }
+      },
+      {
+       "text": "Noble   ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_lady.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:3:lady"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 3
+       }
+      },
+      {
+       "text": "Noble   ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_woman.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:3:maid"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 3
+       }
+      },
+      {
+       "text": "Noble   ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_lady.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:3:madame"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 3
+       }
+      },
+      {
+       "text": "Noble   ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_furisode_1.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:3:furisode"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 3
+       }
+      },
+      {
+       "text": "Noble   ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_viola.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:3:viola"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 3
+       }
+      },
+      {
+       "text": "Noble   ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_grant.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:3:grant"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 3
+       }
+      },
+      {
+       "text": "Noble   ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_korrina.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:3:korrina"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 3
+       }
+      },
+      {
+       "text": "Noble   ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_ramos.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:3:ramos"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 3
+       }
+      },
+      {
+       "text": "Noble   ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_clemont.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:3:clemont"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 3
+       }
+      },
+      {
+       "text": "Noble   ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_valerie.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:3:valerie"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 3
+       }
+      },
+      {
+       "text": "Noble   ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_olympia.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:3:olympia"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 3
+       }
+      },
+      {
+       "text": "Noble   ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_wulfric.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:3:wulfric"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 3
+       }
+      },
+      {
+       "text": "Noble   ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_malva.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:3:malva"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 3
+       }
+      },
+      {
+       "text": "Noble   ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_siebold.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:3:siebold"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 3
+       }
+      },
+      {
+       "text": "Noble   ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_wikstrom.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:3:wikstrom"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 3
+       }
+      },
+      {
+       "text": "Noble   ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_drasna.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:3:drasna"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 3
+       }
+      },
+      {
+       "text": "Noble   ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_diantha.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:3:diantha"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 3
+       }
+      }
+     ]
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "every": true,
+      "condition": [
+       "xy_chateau_baron",
+       "world:kalos_chateau:news"
+      ],
+      "cast": [],
+      "event": {
+       "world": "kalos_chateau",
+       "news": true
+      }
      }
     ]
    },
@@ -2447994,7 +2448664,7 @@
      "ccccccccccccccccccccccccccccccc",
      "cc...c....c....c....c....c...cc",
      "c.............................c",
-     "c.............................c",
+     "c..N.......................N..c",
      "c.............................c",
      "c.............................c",
      "c......ccccccc...ccccccc......c",
@@ -2448007,7 +2448677,7 @@
      "c......ccccccccccccccccc......c",
      "c.......vcccccccccccccv.....N.c",
      "c.......ccccccccccccccc.......c",
-     "c.......ccccccccccccccc.......c",
+     "c...N...ccccccccccccccc.......c",
      "c.......ccccccccccccccc.......c",
      "c.......ccccccccccccccc.......c",
      "ccccccccccccccccccccccccccccccc"
@@ -2448031,15 +2448701,1148 @@
      "_shadows": true
     },
     "people": [
-     {
-      "text": "Marquis",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Only the finest Trainers reach the higher ranks."
-       ]
+     [
+      {
+       "text": "Noble     ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_gentleman.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:5:rich_boy"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 5
+       }
       },
-      "_look": "sheet:kx_gentleman.png"
+      {
+       "text": "Noble     ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_butler.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:5:butler"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 5
+       }
+      },
+      {
+       "text": "Noble     ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_gentleman.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:5:monsieur"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 5
+       }
+      },
+      {
+       "text": "Noble     ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_lady.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:5:lady"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 5
+       }
+      },
+      {
+       "text": "Noble     ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_woman.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:5:maid"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 5
+       }
+      },
+      {
+       "text": "Noble     ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_lady.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:5:madame"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 5
+       }
+      },
+      {
+       "text": "Noble     ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_furisode_1.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:5:furisode"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 5
+       }
+      },
+      {
+       "text": "Noble     ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_viola.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:5:viola"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 5
+       }
+      },
+      {
+       "text": "Noble     ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_grant.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:5:grant"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 5
+       }
+      },
+      {
+       "text": "Noble     ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_korrina.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:5:korrina"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 5
+       }
+      },
+      {
+       "text": "Noble     ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_ramos.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:5:ramos"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 5
+       }
+      },
+      {
+       "text": "Noble     ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_clemont.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:5:clemont"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 5
+       }
+      },
+      {
+       "text": "Noble     ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_valerie.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:5:valerie"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 5
+       }
+      },
+      {
+       "text": "Noble     ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_olympia.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:5:olympia"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 5
+       }
+      },
+      {
+       "text": "Noble     ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_wulfric.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:5:wulfric"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 5
+       }
+      },
+      {
+       "text": "Noble     ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_malva.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:5:malva"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 5
+       }
+      },
+      {
+       "text": "Noble     ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_siebold.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:5:siebold"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 5
+       }
+      },
+      {
+       "text": "Noble     ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_wikstrom.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:5:wikstrom"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 5
+       }
+      },
+      {
+       "text": "Noble     ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_drasna.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:5:drasna"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 5
+       }
+      },
+      {
+       "text": "Noble     ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_diantha.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:5:diantha"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 5
+       }
+      }
+     ],
+     [
+      {
+       "text": "Noble      ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_gentleman.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:6:rich_boy"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 6
+       }
+      },
+      {
+       "text": "Noble      ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_butler.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:6:butler"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 6
+       }
+      },
+      {
+       "text": "Noble      ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_gentleman.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:6:monsieur"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 6
+       }
+      },
+      {
+       "text": "Noble      ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_lady.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:6:lady"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 6
+       }
+      },
+      {
+       "text": "Noble      ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_woman.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:6:maid"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 6
+       }
+      },
+      {
+       "text": "Noble      ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_lady.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:6:madame"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 6
+       }
+      },
+      {
+       "text": "Noble      ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_furisode_1.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:6:furisode"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 6
+       }
+      },
+      {
+       "text": "Noble      ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_viola.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:6:viola"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 6
+       }
+      },
+      {
+       "text": "Noble      ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_grant.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:6:grant"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 6
+       }
+      },
+      {
+       "text": "Noble      ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_korrina.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:6:korrina"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 6
+       }
+      },
+      {
+       "text": "Noble      ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_ramos.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:6:ramos"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 6
+       }
+      },
+      {
+       "text": "Noble      ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_clemont.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:6:clemont"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 6
+       }
+      },
+      {
+       "text": "Noble      ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_valerie.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:6:valerie"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 6
+       }
+      },
+      {
+       "text": "Noble      ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_olympia.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:6:olympia"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 6
+       }
+      },
+      {
+       "text": "Noble      ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_wulfric.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:6:wulfric"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 6
+       }
+      },
+      {
+       "text": "Noble      ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_malva.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:6:malva"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 6
+       }
+      },
+      {
+       "text": "Noble      ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_siebold.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:6:siebold"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 6
+       }
+      },
+      {
+       "text": "Noble      ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_wikstrom.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:6:wikstrom"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 6
+       }
+      },
+      {
+       "text": "Noble      ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_drasna.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:6:drasna"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 6
+       }
+      },
+      {
+       "text": "Noble      ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_diantha.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:6:diantha"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 6
+       }
+      }
+     ],
+     [
+      {
+       "text": "Noble    ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_gentleman.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:4:rich_boy"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 4
+       }
+      },
+      {
+       "text": "Noble    ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_butler.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:4:butler"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 4
+       }
+      },
+      {
+       "text": "Noble    ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_gentleman.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:4:monsieur"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 4
+       }
+      },
+      {
+       "text": "Noble    ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_lady.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:4:lady"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 4
+       }
+      },
+      {
+       "text": "Noble    ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_woman.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:4:maid"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 4
+       }
+      },
+      {
+       "text": "Noble    ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_lady.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:4:madame"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 4
+       }
+      },
+      {
+       "text": "Noble    ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_furisode_1.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:4:furisode"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 4
+       }
+      },
+      {
+       "text": "Noble    ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_viola.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:4:viola"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 4
+       }
+      },
+      {
+       "text": "Noble    ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_grant.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:4:grant"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 4
+       }
+      },
+      {
+       "text": "Noble    ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_korrina.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:4:korrina"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 4
+       }
+      },
+      {
+       "text": "Noble    ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_ramos.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:4:ramos"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 4
+       }
+      },
+      {
+       "text": "Noble    ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_clemont.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:4:clemont"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 4
+       }
+      },
+      {
+       "text": "Noble    ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_valerie.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:4:valerie"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 4
+       }
+      },
+      {
+       "text": "Noble    ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_olympia.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:4:olympia"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 4
+       }
+      },
+      {
+       "text": "Noble    ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_wulfric.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:4:wulfric"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 4
+       }
+      },
+      {
+       "text": "Noble    ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_malva.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:4:malva"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 4
+       }
+      },
+      {
+       "text": "Noble    ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_siebold.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:4:siebold"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 4
+       }
+      },
+      {
+       "text": "Noble    ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_wikstrom.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:4:wikstrom"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 4
+       }
+      },
+      {
+       "text": "Noble    ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_drasna.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:4:drasna"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 4
+       }
+      },
+      {
+       "text": "Noble    ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_diantha.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:4:diantha"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 4
+       }
+      }
+     ],
+     [
+      {
+       "text": "Noble       ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_gentleman.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:7:rich_boy"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 7
+       }
+      },
+      {
+       "text": "Noble       ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_butler.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:7:butler"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 7
+       }
+      },
+      {
+       "text": "Noble       ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_gentleman.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:7:monsieur"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 7
+       }
+      },
+      {
+       "text": "Noble       ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_lady.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:7:lady"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 7
+       }
+      },
+      {
+       "text": "Noble       ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_woman.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:7:maid"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 7
+       }
+      },
+      {
+       "text": "Noble       ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_lady.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:7:madame"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 7
+       }
+      },
+      {
+       "text": "Noble       ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_furisode_1.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:7:furisode"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 7
+       }
+      },
+      {
+       "text": "Noble       ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_viola.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:7:viola"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 7
+       }
+      },
+      {
+       "text": "Noble       ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_grant.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:7:grant"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 7
+       }
+      },
+      {
+       "text": "Noble       ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_korrina.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:7:korrina"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 7
+       }
+      },
+      {
+       "text": "Noble       ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_ramos.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:7:ramos"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 7
+       }
+      },
+      {
+       "text": "Noble       ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_clemont.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:7:clemont"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 7
+       }
+      },
+      {
+       "text": "Noble       ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_valerie.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:7:valerie"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 7
+       }
+      },
+      {
+       "text": "Noble       ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_olympia.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:7:olympia"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 7
+       }
+      },
+      {
+       "text": "Noble       ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_wulfric.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:7:wulfric"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 7
+       }
+      },
+      {
+       "text": "Noble       ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_malva.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:7:malva"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 7
+       }
+      },
+      {
+       "text": "Noble       ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_siebold.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:7:siebold"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 7
+       }
+      },
+      {
+       "text": "Noble       ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_wikstrom.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:7:wikstrom"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 7
+       }
+      },
+      {
+       "text": "Noble       ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_drasna.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:7:drasna"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 7
+       }
+      },
+      {
+       "text": "Noble       ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_diantha.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:7:diantha"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 7
+       }
+      }
+     ]
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "every": true,
+      "condition": [
+       "xy_chateau_baron",
+       "world:kalos_chateau:news"
+      ],
+      "cast": [],
+      "event": {
+       "world": "kalos_chateau",
+       "news": true
+      }
      }
     ]
    },
@@ -2448055,7 +2449858,7 @@
      "cc.........cc",
      "cc....N....cc",
      "c...........c",
-     "c...........c",
+     "c..N........c",
      "ccc.......ccc",
      "ccc.......ccc",
      "ccccccccccccc"
@@ -2448078,15 +2449881,584 @@
      "_shadows": true
     },
     "people": [
-     {
-      "text": "Duke",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Few ever climb this far."
-       ]
+     [
+      {
+       "text": "Noble        ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_gentleman.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:8:rich_boy"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 8
+       }
       },
-      "_look": "sheet:kx_gentleman.png"
+      {
+       "text": "Noble        ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_butler.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:8:butler"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 8
+       }
+      },
+      {
+       "text": "Noble        ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_gentleman.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:8:monsieur"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 8
+       }
+      },
+      {
+       "text": "Noble        ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_lady.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:8:lady"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 8
+       }
+      },
+      {
+       "text": "Noble        ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_woman.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:8:maid"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 8
+       }
+      },
+      {
+       "text": "Noble        ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_lady.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:8:madame"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 8
+       }
+      },
+      {
+       "text": "Noble        ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_furisode_1.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:8:furisode"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 8
+       }
+      },
+      {
+       "text": "Noble        ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_viola.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:8:viola"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 8
+       }
+      },
+      {
+       "text": "Noble        ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_grant.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:8:grant"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 8
+       }
+      },
+      {
+       "text": "Noble        ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_korrina.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:8:korrina"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 8
+       }
+      },
+      {
+       "text": "Noble        ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_ramos.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:8:ramos"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 8
+       }
+      },
+      {
+       "text": "Noble        ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_clemont.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:8:clemont"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 8
+       }
+      },
+      {
+       "text": "Noble        ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_valerie.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:8:valerie"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 8
+       }
+      },
+      {
+       "text": "Noble        ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_olympia.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:8:olympia"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 8
+       }
+      },
+      {
+       "text": "Noble        ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_wulfric.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:8:wulfric"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 8
+       }
+      },
+      {
+       "text": "Noble        ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_malva.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:8:malva"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 8
+       }
+      },
+      {
+       "text": "Noble        ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_siebold.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:8:siebold"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 8
+       }
+      },
+      {
+       "text": "Noble        ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_wikstrom.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:8:wikstrom"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 8
+       }
+      },
+      {
+       "text": "Noble        ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_drasna.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:8:drasna"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 8
+       }
+      },
+      {
+       "text": "Noble        ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_diantha.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:8:diantha"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 8
+       }
+      }
+     ],
+     [
+      {
+       "text": "Noble         ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_gentleman.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:9:rich_boy"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 9
+       }
+      },
+      {
+       "text": "Noble         ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_butler.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:9:butler"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 9
+       }
+      },
+      {
+       "text": "Noble         ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_gentleman.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:9:monsieur"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 9
+       }
+      },
+      {
+       "text": "Noble         ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_lady.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:9:lady"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 9
+       }
+      },
+      {
+       "text": "Noble         ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_woman.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:9:maid"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 9
+       }
+      },
+      {
+       "text": "Noble         ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_lady.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:9:madame"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 9
+       }
+      },
+      {
+       "text": "Noble         ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_furisode_1.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:9:furisode"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 9
+       }
+      },
+      {
+       "text": "Noble         ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_viola.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:9:viola"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 9
+       }
+      },
+      {
+       "text": "Noble         ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_grant.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:9:grant"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 9
+       }
+      },
+      {
+       "text": "Noble         ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_korrina.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:9:korrina"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 9
+       }
+      },
+      {
+       "text": "Noble         ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_ramos.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:9:ramos"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 9
+       }
+      },
+      {
+       "text": "Noble         ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_clemont.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:9:clemont"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 9
+       }
+      },
+      {
+       "text": "Noble         ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_valerie.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:9:valerie"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 9
+       }
+      },
+      {
+       "text": "Noble         ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_olympia.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:9:olympia"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 9
+       }
+      },
+      {
+       "text": "Noble         ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_wulfric.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:9:wulfric"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 9
+       }
+      },
+      {
+       "text": "Noble         ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_malva.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:9:malva"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 9
+       }
+      },
+      {
+       "text": "Noble         ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_siebold.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:9:siebold"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 9
+       }
+      },
+      {
+       "text": "Noble         ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_wikstrom.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:9:wikstrom"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 9
+       }
+      },
+      {
+       "text": "Noble         ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_drasna.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:9:drasna"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 9
+       }
+      },
+      {
+       "text": "Noble         ",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:kx_diantha.png",
+       "condition": [
+        "xy_chateau_baron",
+        "world:kalos_chateau:slot:9:diantha"
+       ],
+       "event": {
+        "world": "kalos_chateau",
+        "slot": 9
+       }
+      }
+     ]
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "every": true,
+      "condition": [
+       "xy_chateau_baron",
+       "world:kalos_chateau:news"
+      ],
+      "cast": [],
+      "event": {
+       "world": "kalos_chateau",
+       "news": true
+      }
      }
     ]
    }
@@ -2448142,6 +2450514,19 @@
       ]
      }
     ]
+   },
+   {
+    "trigger": "enter",
+    "every": true,
+    "condition": [
+     "xy_chateau_baron",
+     "world:kalos_chateau:rank_up"
+    ],
+    "cast": [],
+    "event": {
+     "world": "kalos_chateau",
+     "rank_up": true
+    }
    }
   ]
  },
@@ -2449814,7 +2452199,14 @@
       "text": "Mr. Bonding",
       "action": "EVENT",
       "event": {
+       "world": "kalos_opowers",
+       "bonding": [
+        "sp_def"
+       ],
        "lines": [
+        "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
+       ],
+       "again": [
         "Mr. Bonding: Hello again! Every bond you make is a power of its own."
        ]
       },
@@ -2454079,7 +2456471,7 @@
     "art": [
      "cccccccccccccccccccccccccc",
      "c....N.ccccccccccccccccccc",
-     "c.......cccccccccccccccccc",
+     "c...N...cccccccccccccccccc",
      "c.......cccccccccccccccccc",
      "c...c....................c",
      "cvvvc....................c",
@@ -2454131,6 +2456523,23 @@
        ]
       },
       "_look": "sheet:kx_gentleman.png"
+     },
+     {
+      "text": "Mr. Bonding",
+      "action": "EVENT",
+      "event": {
+       "world": "kalos_opowers",
+       "bonding": [
+        "prize"
+       ],
+       "lines": [
+        "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
+       ],
+       "again": [
+        "Mr. Bonding: Hello again, friend!"
+       ]
+      },
+      "_look": "sheet:kx_mr_bonding.png"
      },
      {
       "text": "Tourist",
@@ -2455823,8 +2458232,15 @@
       "text": "Mr. Bonding",
       "action": "EVENT",
       "event": {
+       "world": "kalos_opowers",
+       "bonding": [
+        "speed"
+       ],
        "lines": [
-        "Mr. Bonding: Hello again!"
+        "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
+       ],
+       "again": [
+        "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
        ]
       },
       "_look": "sheet:kx_mr_bonding.png"
@@ -2456358,8 +2458774,15 @@
          "text": "Mr. Bonding",
          "action": "EVENT",
          "event": {
+          "world": "kalos_opowers",
+          "bonding": [
+           "speed"
+          ],
           "lines": [
-           "Mr. Bonding: Hello again!"
+           "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
+          ],
+          "again": [
+           "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
           ]
          },
          "_look": "sheet:kx_mr_bonding.png"
@@ -2456913,8 +2459336,15 @@
          "text": "Mr. Bonding",
          "action": "EVENT",
          "event": {
+          "world": "kalos_opowers",
+          "bonding": [
+           "speed"
+          ],
           "lines": [
-           "Mr. Bonding: Hello again!"
+           "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
+          ],
+          "again": [
+           "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
           ]
          },
          "_look": "sheet:kx_mr_bonding.png"
@@ -2458663,7 +2461093,14 @@
       "text": "Mr. Bonding",
       "action": "EVENT",
       "event": {
+       "world": "kalos_opowers",
+       "bonding": [
+        "critical"
+       ],
        "lines": [
+        "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
+       ],
+       "again": [
         "Mr. Bonding: Hello once more!"
        ]
       },
@@ -2462612,7 +2465049,14 @@
       "text": "Mr. Bonding",
       "action": "EVENT",
       "event": {
+       "world": "kalos_opowers",
+       "bonding": [
+        "befriending"
+       ],
        "lines": [
+        "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
+       ],
+       "again": [
         "Mr. Bonding: Hello again!"
        ]
       },
@@ -2470792,12 +2473236,22 @@
       "text": "Mr. Bonding",
       "action": "EVENT",
       "event": {
+       "world": "kalos_opowers",
+       "bonding": [
+        "bargain"
+       ],
        "lines": [
+        "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
+       ],
+       "again": [
         "Hello! I'm Mr. Bonding, and I share the power of connecting with others.",
         "Bonds between people and Pokemon are a power all their own!"
        ]
       },
-      "_look": "sheet:kx_mr_bonding.png"
+      "_look": "sheet:kx_mr_bonding.png",
+      "condition": [
+       "not:world:kalos_story:za_mode"
+      ]
      },
      {
       "text": "Woman",
@@ -2487416,7 +2489870,14 @@
       "text": "Mr. Bonding",
       "action": "EVENT",
       "event": {
+       "world": "kalos_opowers",
+       "bonding": [
+        "encounter"
+       ],
        "lines": [
+        "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
+       ],
+       "again": [
         "Mr. Bonding: Hello again!"
        ]
       },
@@ -2492114,7 +2494575,14 @@
       "text": "Mr. Bonding",
       "action": "EVENT",
       "event": {
+       "world": "kalos_opowers",
+       "bonding": [
+        "accuracy"
+       ],
        "lines": [
+        "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
+       ],
+       "again": [
         "Mr. Bonding: Hello once more!"
        ]
       },
@@ -2499476,7 +2501944,14 @@
       "text": "Mr. Bonding",
       "action": "EVENT",
       "event": {
+       "world": "kalos_opowers",
+       "bonding": [
+        "exp"
+       ],
        "lines": [
+        "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
+       ],
+       "again": [
         "Mr. Bonding: Hello once more!"
        ]
       },
@@ -2504865,7 +2507340,14 @@
       "text": "Mr. Bonding",
       "action": "EVENT",
       "event": {
+       "world": "kalos_opowers",
+       "bonding": [
+        "stealth"
+       ],
        "lines": [
+        "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
+       ],
+       "again": [
         "Mr. Bonding: Hello once more! Quiet steps, fewer meetings."
        ]
       },
@@ -2507624,7 +2510106,14 @@
       "text": "Mr. Bonding",
       "action": "EVENT",
       "event": {
+       "world": "kalos_opowers",
+       "bonding": [
+        "pp"
+       ],
        "lines": [
+        "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
+       ],
+       "again": [
         "Mr. Bonding: Hello once more!"
        ]
       },

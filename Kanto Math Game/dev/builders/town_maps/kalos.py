@@ -6554,37 +6554,35 @@ _add_person(LAB_3F, *_near_open(LAB_3F, 12, 6), [{"text": "Professor Sycamore ",
 #  11-30: one promotion battle each), Hennessy matches you with the menu era's ten nobles in order, a new title every two
 #  wins, and the higher titles wait on your Badges: Baron from the start, Viscount at 3 Badges, Earl at 5, Marquis at 7,
 #  Duke after the League. Duchess Malva at the top: battle_chateau_cleared, and the title of Grand Duke.)
-CHATEAU_LADDER = [
-    ("Baron Moray", "sd_gentleman-gen6xy.png", [661], [22], None),
-    ("Baroness Francine", "sd_madame-gen6.png", [669], [23], None),
-    ("Viscount Braine", "sd_gentleman-gen6xy.png", [690, 688], [31, 32], "has_rumble_badge"),
-    ("Viscountess Beatrice", "sd_madame-gen6.png", [72, 692], [32, 33], "has_rumble_badge"),
-    ("Earl Glen", "sd_gentleman-gen6xy.png", [702, 397, 676], [40, 41, 42], "has_voltage_badge"),
-    ("Countess Patricia", "sd_madame-gen6.png", [324, 679, 683], [41, 42, 43], "has_voltage_badge"),
-    ("Marquis Grant", "grant.png", [697, 699, 698], [50, 51, 52], "has_psychic_badge"),
-    ("Marchioness Armandine", "sd_madame-gen6.png", [470, 713, 471], [51, 52, 53], "has_psychic_badge"),
-    ("Duke Wikstrom", "wikstrom.png", [212, 476, 681, 707], [62, 62, 63, 64], CHAMPION),
-    ("Duchess Malva", "malva.png", [668, 663, 609, 324], [65, 65, 66, 68], CHAMPION)]
-CHATEAU_TITLES = {2: "Viscount", 4: "Earl", 6: "Marquis", 8: "Duke", 10: "Grand Duke"}
-_lad = []
-for _n, (_who, _spr, _team, _lv, _gate) in enumerate(CHATEAU_LADDER, 1):
-    _flag = "battle_chateau_cleared" if _n == len(CHATEAU_LADDER) else "xy_chateau_%d" % _n
-    _cond = (["xy_chateau_%d" % (_n - 1)] if _n > 1 else []) + ["not:" + _flag] + ([_gate] if _gate else [])
-    _won = ["%s: Splendid. You battle with true nobility." % _who]
-    if _n in CHATEAU_TITLES:
-        _won.append("Hennessy: Bravo! I hereby grant you the title of %s!" % CHATEAU_TITLES[_n])
-    _lad.append({"text": "Hennessy", "action": "EVENT", "_look": "sheet:kx_gentleman.png", "condition": _cond,
-                 "event": {"lines": ["Hennessy: Your next opponent awaits: %s." % _who], "flag": _flag,
-                           "battle": {"name": _who, "class": "NOBILITY", "sprite": _spr, "team": _team, "levels": _lv,
-                                      "is_boss_battle": _n == len(CHATEAU_LADDER), "rewards": {"balls": 3 if _n < 5 else 5},
-                                      "dialogue": {"player_won": _won}}}})
-    if _gate:   # (the next title's nobles wait on your Badges: Hennessy says so)
-        _lad.append(_say("Hennessy ", "Hennessy: Your next opponent battles only Trainers with more Badges. Come back when you've grown!",
-                         condition=(["xy_chateau_%d" % (_n - 1)] if _n > 1 else []) + ["not:" + _flag, "not:" + _gate],
-                         _look="sheet:kx_gentleman.png"))
-_lad.append(_say("Hennessy", "Hennessy: Grand Duke! The Chateau has no higher title to give. Do come and battle for the fun of it!",
-                 condition=["battle_chateau_cleared"], _look="sheet:kx_gentleman.png"))
-_add_person(CHATEAU, *_near_open(CHATEAU, 19, 22), _lad)
+# 12-14, canon gap G4 (Jordan): the Chateau as X plays it - src/world/kalos_chateau.py keeps your title and noble points,
+# who is in (X's own 83 nobles, assets/data/kalos_chateau.json), the writs and the prizes. Here: Hennessy in the hall (your
+# points), the lady by the door (writs), and 10 spots in the rooms that show whoever holds them (by look); a new title as
+# you come through the hall; a new arrival told as you come into a room.
+from src.world import kalos_chateau as _kc   # noqa: E402
+
+_add_person(CHATEAU, *_near_open(CHATEAU, 19, 22), {"text": "Hennessy", "action": "EVENT", "_look": "sheet:kx_gentleman.png",
+                                                    "condition": ["xy_chateau_baron"], "event": {"world": "kalos_chateau", "host": True}})
+_add_person(CHATEAU, *_near_open(CHATEAU, 16, 14), {"text": "Maid", "action": "EVENT", "_look": "sheet:kx_woman.png",
+                                                    "condition": ["xy_chateau_baron"], "event": {"world": "kalos_chateau", "writ": True}})
+CHATEAU["scenes"].append({"trigger": "enter", "every": True, "condition": ["xy_chateau_baron", "world:kalos_chateau:rank_up"],
+                          "cast": [], "event": {"world": "kalos_chateau", "rank_up": True}})
+_SPOTS = [("salon_w", (4, 4)), ("salon_w", (8, 9)), ("salon_e", (6, 4)), ("salon_e", (3, 9)), ("gallery", (28, 14)),
+          ("gallery", (3, 3)), ("gallery", (27, 3)), ("gallery", (4, 16)), ("tower", (6, 7)), ("tower", (3, 9))]
+for _r in ("salon_w", "salon_e", "gallery", "tower"):   # (the rooms' old fixed nobles make way for the spots)
+    _m = CHATEAU["rooms"][_r]
+    _m["art"] = [r.replace("N", ".") for r in _m["art"]]
+    _m["people"] = []
+    _m.setdefault("scenes", []).append({"trigger": "enter", "every": True, "condition": ["xy_chateau_baron", "world:kalos_chateau:news"],
+                                        "cast": [], "event": {"world": "kalos_chateau", "news": True}})
+for _i, (_r, _xy) in enumerate(_SPOTS):
+    _m = CHATEAU["rooms"][_r]
+    _opts = []
+    for _lk in _kc.all_looks():
+        _sheet = _kc.LOOKS[_lk][0] if _lk in _kc.LOOKS else "kx_%s.png" % _lk
+        _opts.append({"text": "Noble" + " " * _i, "action": "EVENT", "no_tag": True, "_look": "sheet:" + _sheet,
+                      "condition": ["xy_chateau_baron", "world:kalos_chateau:slot:%d:%s" % (_i, _lk)],
+                      "event": {"world": "kalos_chateau", "slot": _i}})
+    _add_person(_m, *_near_open(_m, *_xy), _opts)
 
 
 # (11-30, the playthrough: Korrina's Gym's skate ramps are X's ledge tags, and a walked town has no ledges - they were walls,
@@ -7518,3 +7516,46 @@ for _m in MAPS.values():   # (an item ball X's model table left bare: the ball's
             for _o in (_w if isinstance(_w, list) else [_w]):
                 if isinstance(_o, dict) and not _o.get("_look") and str((_o.get("event") or {}).get("flag", "")).startswith("xy_ball"):
                     _o["_look"] = "sheet:b2_item_ball.png"
+
+
+# ------------------------------------------------------------------------- O-Powers (12-14 canon gap G5, Jordan's pick)
+# Mr. Bonding gives X's O-Powers place by place (src/world/kalos_opowers.py BONDING): the Route 5 gate's first meeting gives
+# Attack + Defense; each hotel / Center he stands in gives its own; Cyllage's hotel and Cafe Introversion get him (X's,
+# missing here till now) - Hatching last, once you have all the others and a style of 190. The menu: the O-Powers key item.
+from src.world import kalos_opowers as _op   # noqa: E402
+
+_add_person(CYLLAGE["rooms"]["hotel_2f"], *_near_open(CYLLAGE["rooms"]["hotel_2f"], 4, 2),
+            _say("Mr. Bonding", "Mr. Bonding: Hello again, friend!", _look="sheet:kx_mr_bonding.png"))
+_CI = LUMIOSE_SOUTH["rooms"]["cafe_introversion"]
+_add_person(_CI, *_near_open(_CI, 6, 6), _say("Mr. Bonding", "Mr. Bonding: Hello again, friend!", _look="sheet:kx_mr_bonding.png"))
+_BOND_LINES = {"attack": "Mr. Bonding: Here - a little power to share. Use it when your Pokemon need a push!"}
+
+
+def _bonding(o, keys):
+    """Mr. Bonding's option (or the gate's scene) gives these O-Powers the first time; his own line after."""
+    again = list((o.get("event") or {}).get("lines") or ["Mr. Bonding: Hello again, friend!"])
+    say = ["Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."]
+    o["event"] = {"world": "kalos_opowers", "bonding": list(keys), "lines": say, "again": again}
+
+
+_hits = {}
+for (_area, _room), _keys in _op.BONDING.items():
+    _parts = [MAPS[_area]] + [sm["map"] for sm in MAPS[_area].get("story_maps") or []]
+    for _m in _parts:
+        _p = _m if not _room else _m["rooms"][_room]
+        if _room is None:   # (the Route 5 gate: his first meeting, a scene)
+            for _sc in _p.get("scenes") or []:
+                if _sc.get("flag") == "xy_mr_bonding":
+                    _sc["event"] = {"world": "kalos_opowers", "bonding": list(_keys),
+                                    "lines": ["Mr. Bonding: Oh, and these - O-Powers! Use them from your Bag whenever the gauge allows."]}
+                    _hits[(_area, _room)] = 1
+            continue
+        for _w in _p.get("people") or []:
+            for _o in (_w if isinstance(_w, list) else [_w]):
+                if isinstance(_o, dict) and _o.get("text") == "Mr. Bonding":
+                    _bonding(_o, _keys)
+                    if _area in ZA_AREAS:   # (X's, not Z-A's: the Lumiose maps share the save's flags)
+                        _o["condition"] = list(_o.get("condition") or []) + ["not:" + ZA_GO]
+                    _hits[(_area, _room)] = 1
+assert len(_hits) == len(_op.BONDING), sorted(set(_op.BONDING) - set(_hits))
+
