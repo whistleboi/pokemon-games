@@ -3938,6 +3938,7 @@
     "PALDEA_LEVINCIA:Deli Cioso": {"sheet": "b2_c79.png"},
     "PALDEA_MEDALI:Deli Cioso": {"sheet": "b2_c79.png"},
     "PALDEA_MESAGOZA_WEST:Deli Cioso": {"sheet": "b2_c79.png"},
+    "PALDEA_ZERO_LAB:Research note": {"draw": "none"},
     "AETHER_PARADISE:Aether Branch Chief Faba": {
       "sheet": "al_faba.png"
     },

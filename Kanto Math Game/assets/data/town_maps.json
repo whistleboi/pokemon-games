@@ -2820370,7 +2820370,7 @@
     "_look": "sheet:b2_c79.png",
     "event": {
      "world": "meals",
-     "meal": "patisserie",
+     "meal": "crepes",
      "shop": "Kanto Crepes",
      "lines": [
       "Vendor: Fresh crepes at Kanto Crepes! Something sweet for the road?"
@@ -2824475,7 +2824475,7 @@
    ".c....cccc..........ccN.....ccccc.......ccc.......................c.ccc..........................<",
    "vc....cccc...........c......c..cc.......ccc..........................cc..........................<",
    "v......ccc.................c..ccc.......cc...........................c...........................<",
-   "vc....cccc......c..........c..cc.......ccc..............c............c..................cc.......<",
+   "vc....cccc......c..........c..cc.......ccc..............c............c..................cc....N..<",
    ".......ccc.................c..cc.......ccc...........................cc.................cc.......<",
    ".c...c.ccc...............c.....c.......ccc...........................c...........................<",
    "c.....cccccccc..........cc.............cc............................c..............N....ccccccccc",
@@ -2824757,12 +2824757,25 @@
     }
    },
    {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_mat_mesagoza_east",
+    "event": {
+     "world": "paldea_others",
+     "material": "Gimmighoul Coin",
+     "n": 15,
+     "flag": "pd_mat_mesagoza_east"
+    }
+   },
+   {
     "text": "Smoochurro",
     "action": "EVENT",
     "_look": "sheet:b2_c79.png",
     "event": {
      "world": "meals",
-     "meal": "patisserie",
+     "meal": "churros",
      "shop": "Smoochurro",
      "lines": [
       "Vendor: Fresh churros at Smoochurro! Something sweet for the road?"
@@ -2846489,7 +2846502,7 @@
     "_look": "sheet:b2_c79.png",
     "event": {
      "world": "meals",
-     "meal": "patisserie",
+     "meal": "churros",
      "shop": "Smoochurro",
      "lines": [
       "Vendor: Fresh churros at Smoochurro! Something sweet for the road?"
@@ -2861452,155 +2861465,155 @@
    }
   },
   "hidden": {
-   "220,183": "POTION",
+   "220,183": "WIKI_BERRY",
    "378,320": "POTION",
-   "376,228": "POTION",
+   "376,228": "IAPAPA_BERRY",
    "406,299": "POKE_BALLS",
    "282,209": "POKE_BALLS",
-   "309,306": "POTION",
+   "309,306": "FIGY_BERRY",
    "418,229": "POKE_BALLS",
    "282,219": "EVERSTONE",
    "399,289": "POKE_BALLS",
    "541,68": "POTION",
    "369,244": "STARDUST",
-   "63,280": "POTION",
-   "367,354": "POTION",
+   "63,280": "IAPAPA_BERRY",
+   "367,354": "FIGY_BERRY",
    "316,121": "POTION",
    "370,143": "FLOAT_STONE",
-   "321,426": "POTION",
+   "321,426": "FIGY_BERRY",
    "266,182": "POTION",
    "366,280": "HARD_STONE",
-   "127,338": "POTION",
+   "127,338": "WIKI_BERRY",
    "512,306": "HARD_STONE",
-   "275,273": "POTION",
+   "275,273": "FIGY_BERRY",
    "312,59": "POKE_BALLS",
    "430,138": "POKE_BALLS",
    "450,281": "STARDUST",
-   "365,171": "POTION",
-   "271,395": "POTION",
-   "435,410": "POTION",
-   "366,303": "POTION",
+   "365,171": "IAPAPA_BERRY",
+   "271,395": "FIGY_BERRY",
+   "435,410": "MAGO_BERRY",
+   "366,303": "FIGY_BERRY",
    "456,348": "POTION",
-   "247,335": "POTION",
+   "247,335": "FIGY_BERRY",
    "409,274": "POTION",
    "441,112": "POTION",
    "279,161": "STARDUST",
    "306,141": "POTION",
    "434,367": "POTION",
    "406,244": "ENERGY_ROOT",
-   "312,292": "POTION",
-   "225,290": "POTION",
+   "312,292": "MAGO_BERRY",
+   "225,290": "IAPAPA_BERRY",
    "308,311": "POKE_BALLS",
-   "149,181": "POTION",
+   "149,181": "FIGY_BERRY",
    "264,229": "POTION",
    "317,117": "POTION",
    "306,95": "POTION",
-   "331,476": "POTION",
-   "153,330": "POTION",
-   "288,404": "POTION",
-   "344,195": "POTION",
-   "65,342": "POTION",
-   "216,302": "POTION",
-   "191,202": "POTION",
-   "136,314": "POTION",
-   "113,265": "POTION",
-   "286,245": "POTION",
+   "331,476": "IAPAPA_BERRY",
+   "153,330": "MAGO_BERRY",
+   "288,404": "FIGY_BERRY",
+   "344,195": "IAPAPA_BERRY",
+   "65,342": "MAGO_BERRY",
+   "216,302": "IAPAPA_BERRY",
+   "191,202": "WIKI_BERRY",
+   "136,314": "MAGO_BERRY",
+   "113,265": "WIKI_BERRY",
+   "286,245": "WIKI_BERRY",
    "356,93": "POKE_BALLS",
-   "355,293": "POTION",
+   "355,293": "MAGO_BERRY",
    "415,120": "POTION",
    "307,441": "POTION",
-   "202,200": "POTION",
+   "202,200": "WIKI_BERRY",
    "291,123": "POTION",
    "510,118": "POTION",
-   "69,316": "POTION",
-   "193,296": "POTION",
+   "69,316": "WIKI_BERRY",
+   "193,296": "IAPAPA_BERRY",
    "234,183": "POTION",
-   "226,348": "POTION",
-   "323,372": "POTION",
-   "210,222": "POTION",
+   "226,348": "AGUAV_BERRY",
+   "323,372": "WIKI_BERRY",
+   "210,222": "WIKI_BERRY",
    "414,375": "POTION",
-   "291,414": "POTION",
-   "106,246": "POTION",
-   "245,170": "POTION",
-   "328,459": "POTION",
+   "291,414": "MAGO_BERRY",
+   "106,246": "MAGO_BERRY",
+   "245,170": "MAGO_BERRY",
+   "328,459": "MAGO_BERRY",
    "381,287": "STARDUST",
    "324,485": "POKE_BALLS",
    "338,212": "ENERGY_ROOT",
-   "285,416": "POTION",
-   "225,346": "POTION",
+   "285,416": "IAPAPA_BERRY",
+   "225,346": "FIGY_BERRY",
    "326,378": "POTION",
    "283,98": "POKE_BALLS",
-   "75,298": "POTION",
+   "75,298": "IAPAPA_BERRY",
    "330,35": "POKE_BALLS",
    "325,411": "POTION",
    "367,54": "POKE_BALLS",
    "155,131": "POTION",
-   "240,277": "POTION",
-   "312,435": "POTION",
-   "117,179": "POTION",
-   "115,292": "POTION",
-   "315,479": "POTION",
+   "240,277": "MAGO_BERRY",
+   "312,435": "AGUAV_BERRY",
+   "117,179": "IAPAPA_BERRY",
+   "115,292": "MAGO_BERRY",
+   "315,479": "WIKI_BERRY",
    "384,198": "POKE_BALLS",
    "215,144": "ENERGY_ROOT",
-   "66,256": "POTION",
+   "66,256": "IAPAPA_BERRY",
    "448,85": "POKE_BALLS",
-   "55,228": "POTION",
+   "55,228": "IAPAPA_BERRY",
    "333,323": "POTION",
    "427,112": "POKE_BALLS",
-   "153,304": "POTION",
+   "153,304": "FIGY_BERRY",
    "422,207": "POTION",
-   "275,259": "POTION",
-   "366,355": "POTION",
+   "275,259": "IAPAPA_BERRY",
+   "366,355": "WIKI_BERRY",
    "361,254": "POKE_BALLS",
    "417,275": "REVIVE",
    "331,159": "POTION",
    "386,119": "FLOAT_STONE",
-   "349,384": "POTION",
-   "301,290": "POTION",
-   "360,402": "POTION",
-   "366,427": "POTION",
-   "81,248": "POTION",
-   "249,276": "POTION",
+   "349,384": "WIKI_BERRY",
+   "301,290": "AGUAV_BERRY",
+   "360,402": "FIGY_BERRY",
+   "366,427": "IAPAPA_BERRY",
+   "81,248": "AGUAV_BERRY",
+   "249,276": "MAGO_BERRY",
    "312,175": "POTION",
-   "346,195": "POTION",
-   "298,262": "POTION",
+   "346,195": "IAPAPA_BERRY",
+   "298,262": "MAGO_BERRY",
    "283,89": "POKE_DOLL",
-   "284,182": "POTION",
+   "284,182": "MAGO_BERRY",
    "307,242": "POTION",
-   "168,318": "POTION",
-   "389,395": "POTION",
-   "221,199": "POTION",
-   "312,356": "POTION",
+   "168,318": "FIGY_BERRY",
+   "389,395": "MAGO_BERRY",
+   "221,199": "AGUAV_BERRY",
+   "312,356": "WIKI_BERRY",
    "231,231": "POTION",
    "317,105": "ENERGY_ROOT",
-   "301,201": "POTION",
-   "247,223": "POTION",
+   "301,201": "MAGO_BERRY",
+   "247,223": "IAPAPA_BERRY",
    "427,302": "POTION",
-   "275,384": "POTION",
+   "275,384": "MAGO_BERRY",
    "464,402": "STARDUST",
-   "445,313": "POTION",
+   "445,313": "FIGY_BERRY",
    "395,171": "ENERGY_ROOT",
    "229,287": "POTION",
-   "322,422": "POTION",
+   "322,422": "AGUAV_BERRY",
    "400,326": "POTION",
    "388,264": "POKE_BALLS",
    "258,132": "POKE_BALLS",
    "514,90": "POTION",
-   "446,394": "POTION",
+   "446,394": "MAGO_BERRY",
    "342,79": "STARDUST",
-   "284,308": "POTION",
-   "376,422": "POTION",
+   "284,308": "MAGO_BERRY",
+   "376,422": "WIKI_BERRY",
    "358,396": "POTION",
    "247,366": "POTION",
    "345,171": "FLOAT_STONE",
    "457,128": "POTION",
-   "171,299": "POTION",
-   "352,296": "POTION",
+   "171,299": "FIGY_BERRY",
+   "352,296": "AGUAV_BERRY",
    "361,83": "REVIVE",
    "330,203": "POKE_BALLS",
-   "369,376": "POTION",
+   "369,376": "IAPAPA_BERRY",
    "509,364": "STARDUST",
-   "215,309": "POTION",
+   "215,309": "IAPAPA_BERRY",
    "380,62": "ENERGY_ROOT",
    "400,93": "POTION",
    "402,55": "ENERGY_ROOT",
@@ -2861614,16 +2861627,16 @@
    "376,151": "ENERGY_ROOT",
    "448,343": "POTION",
    "470,120": "POKE_BALLS",
-   "466,370": "POTION",
-   "72,312": "POTION",
+   "466,370": "AGUAV_BERRY",
+   "72,312": "WIKI_BERRY",
    "296,217": "STARDUST",
    "485,373": "PEARL",
    "494,104": "POTION",
    "543,346": "POTION",
    "255,199": "POTION",
-   "342,200": "POTION",
+   "342,200": "WIKI_BERRY",
    "425,350": "POTION",
-   "231,296": "POTION"
+   "231,296": "WIKI_BERRY"
   },
   "rock_climb": true,
   "scenes": [
@@ -2872537,7 +2872550,7 @@
     "_look": "sheet:b2_c79.png",
     "event": {
      "world": "meals",
-     "meal": "patisserie",
+     "meal": "ice cream",
      "shop": "Sugar-N-Ice",
      "lines": [
       "Vendor: Fresh ice cream at Sugar-N-Ice! Something sweet for the road?"
@@ -2872865,7 +2872878,7 @@
     "_look": "sheet:b2_c79.png",
     "event": {
      "world": "meals",
-     "meal": "patisserie",
+     "meal": "churros",
      "shop": "Smoochurro",
      "lines": [
       "Vendor: Fresh churros at Smoochurro! Something sweet for the road?"
@@ -2873022,7 +2873035,7 @@
     "_look": "sheet:b2_c79.png",
     "event": {
      "world": "meals",
-     "meal": "patisserie",
+     "meal": "crepes",
      "shop": "Kanto Crepes",
      "lines": [
       "Vendor: Fresh crepes at Kanto Crepes! Something sweet for the road?"
@@ -2873322,7 +2873335,7 @@
     "_look": "sheet:b2_c79.png",
     "event": {
      "world": "meals",
-     "meal": "patisserie",
+     "meal": "ice cream",
      "shop": "Sugar-N-Ice",
      "lines": [
       "Vendor: Fresh ice cream at Sugar-N-Ice! Something sweet for the road?"
@@ -2873367,7 +2873380,7 @@
     "_look": "sheet:b2_c79.png",
     "event": {
      "world": "meals",
-     "meal": "patisserie",
+     "meal": "crepes",
      "shop": "Kanto Crepes",
      "lines": [
       "Vendor: Fresh crepes at Kanto Crepes! Something sweet for the road?"
@@ -2874051,7 +2874064,7 @@
     "_look": "sheet:b2_c79.png",
     "event": {
      "world": "meals",
-     "meal": "patisserie",
+     "meal": "ice cream",
      "shop": "Sugar-N-Ice",
      "lines": [
       "Vendor: Fresh ice cream at Sugar-N-Ice! Something sweet for the road?"
@@ -2874636,7 +2874649,7 @@
     "_look": "sheet:b2_c79.png",
     "event": {
      "world": "meals",
-     "meal": "patisserie",
+     "meal": "crepes",
      "shop": "Kanto Crepes",
      "lines": [
       "Vendor: Fresh crepes at Kanto Crepes! Something sweet for the road?"
@@ -2874681,7 +2874694,7 @@
     "_look": "sheet:b2_c79.png",
     "event": {
      "world": "meals",
-     "meal": "patisserie",
+     "meal": "churros",
      "shop": "Smoochurro",
      "lines": [
       "Vendor: Fresh churros at Smoochurro! Something sweet for the road?"
@@ -2877513,7 +2877526,7 @@
     "_look": "sheet:b2_c79.png",
     "event": {
      "world": "meals",
-     "meal": "patisserie",
+     "meal": "crepes",
      "shop": "Kanto Crepes",
      "lines": [
       "Vendor: Fresh crepes at Kanto Crepes! Something sweet for the road?"
@@ -2877526,7 +2877539,7 @@
     "_look": "sheet:b2_c79.png",
     "event": {
      "world": "meals",
-     "meal": "patisserie",
+     "meal": "ice cream",
      "shop": "Sugar-N-Ice",
      "lines": [
       "Vendor: Fresh ice cream at Sugar-N-Ice! Something sweet for the road?"
@@ -2908571,7 +2908584,10 @@
    ]
   },
   "split": true,
-  "hidden": {},
+  "hidden": {
+   "125,2": "IAPAPA_BERRY",
+   "119,63": "FIGY_BERRY"
+  },
   "rock_climb": true
  },
  "PALDEA_NAVI_BASE": {
@@ -2918253,23 +2918269,105 @@
    }
   },
   "hidden": {
+   "598,181": "IAPAPA_BERRY",
+   "319,51": "IAPAPA_BERRY",
+   "294,33": "AGUAV_BERRY",
+   "325,112": "MAGO_BERRY",
    "187,6": "EVERSTONE",
+   "308,71": "WIKI_BERRY",
+   "523,91": "FIGY_BERRY",
+   "499,85": "IAPAPA_BERRY",
+   "201,48": "AGUAV_BERRY",
+   "306,137": "FIGY_BERRY",
+   "293,112": "WIKI_BERRY",
+   "323,47": "FIGY_BERRY",
+   "171,147": "MAGO_BERRY",
+   "337,28": "WIKI_BERRY",
+   "244,38": "WIKI_BERRY",
+   "593,190": "WIKI_BERRY",
+   "535,50": "IAPAPA_BERRY",
+   "253,153": "WIKI_BERRY",
    "332,13": "POTION",
    "162,104": "PEARL",
+   "415,125": "AGUAV_BERRY",
+   "173,130": "FIGY_BERRY",
+   "256,205": "MAGO_BERRY",
+   "498,120": "FIGY_BERRY",
+   "577,142": "WIKI_BERRY",
+   "219,137": "MAGO_BERRY",
+   "204,173": "MAGO_BERRY",
+   "234,91": "AGUAV_BERRY",
+   "218,42": "MAGO_BERRY",
+   "563,80": "MAGO_BERRY",
+   "577,198": "FIGY_BERRY",
    "577,65": "STARDUST",
+   "252,114": "WIKI_BERRY",
    "505,28": "POKE_BALLS",
+   "595,163": "MAGO_BERRY",
+   "366,142": "AGUAV_BERRY",
+   "580,172": "FIGY_BERRY",
+   "335,111": "MAGO_BERRY",
+   "550,136": "FIGY_BERRY",
+   "525,121": "WIKI_BERRY",
    "566,47": "EVERSTONE",
+   "516,36": "AGUAV_BERRY",
+   "374,112": "MAGO_BERRY",
+   "457,110": "IAPAPA_BERRY",
+   "430,102": "AGUAV_BERRY",
+   "363,48": "FIGY_BERRY",
+   "447,127": "AGUAV_BERRY",
+   "585,129": "WIKI_BERRY",
+   "276,92": "AGUAV_BERRY",
+   "514,56": "WIKI_BERRY",
+   "382,129": "WIKI_BERRY",
    "604,186": "POKE_BALLS",
+   "472,137": "WIKI_BERRY",
+   "306,97": "MAGO_BERRY",
+   "499,144": "WIKI_BERRY",
+   "172,214": "WIKI_BERRY",
+   "412,94": "IAPAPA_BERRY",
+   "425,33": "WIKI_BERRY",
+   "328,83": "FIGY_BERRY",
+   "253,79": "IAPAPA_BERRY",
    "397,24": "POTION",
+   "382,112": "IAPAPA_BERRY",
+   "414,109": "AGUAV_BERRY",
+   "239,50": "IAPAPA_BERRY",
+   "366,26": "MAGO_BERRY",
+   "244,136": "IAPAPA_BERRY",
    "406,18": "POKE_BALLS",
+   "252,135": "MAGO_BERRY",
+   "292,30": "AGUAV_BERRY",
+   "266,52": "IAPAPA_BERRY",
+   "246,55": "FIGY_BERRY",
+   "346,54": "IAPAPA_BERRY",
+   "220,146": "FIGY_BERRY",
    "117,13": "POKE_BALLS",
    "255,10": "POKE_BALLS",
+   "306,43": "WIKI_BERRY",
+   "263,146": "MAGO_BERRY",
+   "323,97": "MAGO_BERRY",
    "252,14": "EVERSTONE",
+   "236,80": "WIKI_BERRY",
+   "177,188": "MAGO_BERRY",
    "126,4": "HARD_STONE",
    "115,58": "POTION",
+   "223,98": "IAPAPA_BERRY",
+   "227,91": "WIKI_BERRY",
+   "206,150": "MAGO_BERRY",
+   "204,125": "WIKI_BERRY",
    "248,8": "POKE_BALLS",
+   "217,112": "AGUAV_BERRY",
+   "230,126": "IAPAPA_BERRY",
    "181,72": "PEARL",
+   "203,29": "AGUAV_BERRY",
+   "184,155": "AGUAV_BERRY",
+   "192,189": "FIGY_BERRY",
+   "181,49": "IAPAPA_BERRY",
+   "133,43": "AGUAV_BERRY",
    "140,124": "PEARL",
+   "163,44": "AGUAV_BERRY",
+   "155,26": "AGUAV_BERRY",
    "91,119": "PEARL"
   },
   "rock_climb": true,
@@ -2920277,7 +2920375,7 @@
     "_look": "sheet:b2_c79.png",
     "event": {
      "world": "meals",
-     "meal": "patisserie",
+     "meal": "ice cream",
      "shop": "Sugar-N-Ice",
      "lines": [
       "Vendor: Fresh ice cream at Sugar-N-Ice! Something sweet for the road?"
@@ -2920402,7 +2920500,7 @@
     "_look": "sheet:b2_c79.png",
     "event": {
      "world": "meals",
-     "meal": "patisserie",
+     "meal": "crepes",
      "shop": "Kanto Crepes",
      "lines": [
       "Vendor: Fresh crepes at Kanto Crepes! Something sweet for the road?"
@@ -2920825,7 +2920923,7 @@
     "_look": "sheet:b2_c79.png",
     "event": {
      "world": "meals",
-     "meal": "patisserie",
+     "meal": "churros",
      "shop": "Smoochurro",
      "lines": [
       "Vendor: Fresh churros at Smoochurro! Something sweet for the road?"
@@ -2925755,7 +2925853,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....................................ccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccc................cc...cc..........c...................................c.....c.ccc.................................................................cc...........cc...cccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................................c.ccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........cccc...........//...cc.ccc.......cc..................................c.....c.c..............................................................cccc...cccc.......N.c...cccccccccccccccccccccccccccccccccccccccccccccccccccc..N....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.c...............................ccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccc.......c...cc.....cc....ccc..................................ccccccc.c............................................................cc...........ccc.......c...cccccccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............................ccccccc.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............cccc..cccccc.........cccccc...................................cccccc..c.........................................................cc.....ccccc......cc......cc..c.cccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............................ccccccc.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............ccccN.cccccc.........cccccc...................................cccccc..c.........................................................cc.....ccccc......cc......cc..c.cccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............................cccccc.<<<<<<<cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............cccccc................c.....................................ccccc..c.......................................................cc.....cccccccccc.....cc.....cc...ccccccccccccccccccccccccccccccccccccccccccc..........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............................cccccc<ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccc.cccc.............c.....................................ccccc.c.....................................................ccc.....cccccccccccccc....cc......c..ccccccccccccccccccccccccccccccccccccccccccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............................ccccccc.<ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccc...cc......ccccccccc....c.....................................cccc..c....................................................c......cccccccccccccccccc....c.....c...ccccccccccccccccccccccccccccccccccccccccc........cc..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2926842,6 +2926940,19 @@
       "GUARD_SPEC": 1
      },
      "flag": "pd_dalizapa_16"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_mat_dalizapa",
+    "event": {
+     "world": "paldea_others",
+     "material": "Meditite Sweat",
+     "n": 1,
+     "flag": "pd_mat_dalizapa"
     }
    },
    {
@@ -2929283,20 +2929394,20 @@
    }
   },
   "hidden": {
-   "40,79": "SUPER_POTION",
+   "40,79": "FIGY_BERRY",
    "148,87": "POKE_BALLS",
-   "78,105": "SUPER_POTION",
-   "35,63": "SUPER_POTION",
-   "108,105": "POKE_BALLS",
+   "78,105": "WIKI_BERRY",
+   "35,63": "FIGY_BERRY",
+   "108,105": "GREAT_BALL",
    "49,63": "POKE_BALLS",
    "83,121": "POKE_BALLS",
-   "98,39": "GREAT_BALL",
-   "91,114": "SUPER_POTION",
-   "88,95": "POKE_DOLL",
-   "140,84": "POKE_BALLS",
-   "54,59": "GREAT_BALL",
-   "77,126": "GREAT_BALL",
-   "40,59": "SUPER_POTION",
+   "98,39": "POTION",
+   "91,114": "WIKI_BERRY",
+   "88,95": "IAPAPA_BERRY",
+   "140,84": "GREAT_BALL",
+   "54,59": "POTION",
+   "77,126": "POKE_DOLL",
+   "40,59": "WIKI_BERRY",
    "476,273": "REVIVE",
    "412,257": "GREAT_BALL",
    "475,267": "SUPER_POTION",
@@ -2929547,7 +2929658,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............................................ccccccccccccccccccccccccccccccccccc.......cc.cccc.cc...........................................cccc.....cc........................................................................c............................................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........................................ccccccccccccccccccccccccccccccccccc...cccccccc......................................................ccccc...cc.....................................................................cccc...........................................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................................ccccccccccccccccccccccccccccccccccccccccccccc..............................................................cccccc...c....................................................................cccc............................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................................ccccccccccc.....cccccccc......................................................................................cccccc...c.....................................................................ccc.............................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................................ccccccccccc.....cccccccc......................................................................................cccccc...c........N............................................................ccc.............................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............................c..ccccccccccccccccccccc...............................................................................................cccc.....c......................./ccc.....................................cccccc..............................................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............................ccccccccccccccccccccc....................................................................................................ccccc....cc......................c/ccccc.................................cccccc...............................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............................ccccc...ccccccccccc..........................................................................................................cccc.....c......................cc.ccccccc..............................ccc..................................................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2930509,6 +2930620,19 @@
      "done": [
       "Alfonso: Medali has a Gym, but I don't see a battle court anywhere!"
      ]
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_mat_west_three",
+    "event": {
+     "world": "paldea_others",
+     "material": "Murkrow Bauble",
+     "n": 1,
+     "flag": "pd_mat_west_three"
     }
    },
    {
@@ -2934286,204 +2934410,204 @@
   },
   "hidden": {
    "107,460": "SUPER_POTION",
-   "137,424": "POTION",
-   "178,505": "GRASSY_SEED",
-   "292,208": "SUPER_POTION",
-   "140,501": "PSYCHIC_SEED",
-   "246,322": "GRASSY_SEED",
+   "137,424": "MAGO_BERRY",
+   "178,505": "MAGO_BERRY",
+   "292,208": "WIKI_BERRY",
+   "140,501": "ELECTRIC_SEED",
+   "246,322": "AGUAV_BERRY",
    "399,54": "POKE_BALLS",
-   "382,251": "POKE_BALLS",
-   "85,267": "SUPER_POTION",
-   "240,273": "MISTY_SEED",
-   "232,547": "POTION",
+   "382,251": "GREAT_BALL",
+   "85,267": "FIGY_BERRY",
+   "240,273": "FIGY_BERRY",
+   "232,547": "MAGO_BERRY",
    "54,442": "STARDUST",
-   "403,86": "GREAT_BALL",
-   "364,130": "POTION",
-   "199,456": "PSYCHIC_SEED",
-   "377,313": "POTION",
-   "323,225": "POKE_BALLS",
-   "268,511": "POTION",
-   "426,311": "GREAT_BALL",
-   "162,432": "POKE_DOLL",
-   "268,524": "SUPER_POTION",
-   "298,466": "POTION",
+   "403,86": "POTION",
+   "364,130": "AGUAV_BERRY",
+   "199,456": "MISTY_SEED",
+   "377,313": "MAGO_BERRY",
+   "323,225": "GREAT_BALL",
+   "268,511": "MAGO_BERRY",
+   "426,311": "POKE_DOLL",
+   "162,432": "IAPAPA_BERRY",
+   "268,524": "FIGY_BERRY",
+   "298,466": "MAGO_BERRY",
    "378,74": "POKE_BALLS",
-   "304,339": "MISTY_SEED",
-   "83,409": "GREAT_BALL",
+   "304,339": "FIGY_BERRY",
+   "83,409": "POKE_DOLL",
    "169,552": "POKE_BALLS",
-   "200,474": "PSYCHIC_SEED",
-   "310,288": "PSYCHIC_SEED",
-   "84,278": "POTION",
-   "162,417": "SUPER_POTION",
+   "200,474": "ELECTRIC_SEED",
+   "310,288": "ELECTRIC_SEED",
+   "84,278": "AGUAV_BERRY",
+   "162,417": "WIKI_BERRY",
    "399,304": "POKE_BALLS",
-   "258,330": "MISTY_SEED",
-   "301,473": "GREAT_BALL",
+   "258,330": "POKE_DOLL",
+   "301,473": "POKE_DOLL",
    "177,212": "EVERSTONE",
-   "65,426": "POTION",
-   "360,465": "GREAT_BALL",
-   "188,380": "POKE_BALLS",
-   "371,258": "POKE_DOLL",
-   "66,272": "SUPER_POTION",
-   "137,336": "MISTY_SEED",
-   "394,101": "POTION",
-   "164,303": "POTION",
+   "65,426": "MAGO_BERRY",
+   "360,465": "POTION",
+   "188,380": "GREAT_BALL",
+   "371,258": "IAPAPA_BERRY",
+   "66,272": "WIKI_BERRY",
+   "137,336": "FIGY_BERRY",
+   "394,101": "MAGO_BERRY",
+   "164,303": "MAGO_BERRY",
    "147,253": "POKE_BALLS",
    "200,557": "POKE_BALLS",
    "244,521": "POKE_BALLS",
-   "307,267": "ELECTRIC_SEED",
-   "339,223": "POTION",
-   "178,466": "GRASSY_SEED",
-   "373,305": "POKE_DOLL",
-   "309,453": "SUPER_POTION",
-   "382,317": "POTION",
-   "124,350": "GRASSY_SEED",
-   "241,342": "POKE_DOLL",
-   "167,477": "POKE_DOLL",
-   "225,537": "POTION",
-   "285,321": "PSYCHIC_SEED",
-   "79,327": "GRASSY_SEED",
-   "341,124": "POTION",
-   "115,272": "POKE_DOLL",
-   "280,335": "POKE_DOLL",
-   "389,299": "GREAT_BALL",
-   "230,569": "POTION",
-   "201,630": "POKE_DOLL",
-   "323,241": "ELECTRIC_SEED",
-   "209,333": "MISTY_SEED",
-   "419,196": "POKE_BALLS",
-   "434,54": "SUPER_POTION",
-   "299,335": "POKE_DOLL",
+   "307,267": "WIKI_BERRY",
+   "339,223": "AGUAV_BERRY",
+   "178,466": "AGUAV_BERRY",
+   "373,305": "IAPAPA_BERRY",
+   "309,453": "WIKI_BERRY",
+   "382,317": "MAGO_BERRY",
+   "124,350": "MAGO_BERRY",
+   "241,342": "IAPAPA_BERRY",
+   "167,477": "AGUAV_BERRY",
+   "225,537": "MAGO_BERRY",
+   "285,321": "MISTY_SEED",
+   "79,327": "AGUAV_BERRY",
+   "341,124": "MAGO_BERRY",
+   "115,272": "IAPAPA_BERRY",
+   "280,335": "IAPAPA_BERRY",
+   "389,299": "POTION",
+   "230,569": "AGUAV_BERRY",
+   "201,630": "IAPAPA_BERRY",
+   "323,241": "WIKI_BERRY",
+   "209,333": "FIGY_BERRY",
+   "419,196": "SUPER_POTION",
+   "434,54": "WIKI_BERRY",
+   "299,335": "IAPAPA_BERRY",
    "359,213": "POKE_BALLS",
-   "142,494": "POKE_DOLL",
-   "337,137": "POKE_BALLS",
-   "353,287": "POKE_BALLS",
-   "115,412": "SUPER_POTION",
-   "130,481": "GRASSY_SEED",
+   "142,494": "AGUAV_BERRY",
+   "337,137": "GREAT_BALL",
+   "353,287": "GREAT_BALL",
+   "115,412": "WIKI_BERRY",
+   "130,481": "MAGO_BERRY",
    "147,318": "PSYCHIC_SEED",
-   "202,559": "POKE_BALLS",
-   "371,233": "POTION",
-   "221,283": "PSYCHIC_SEED",
+   "202,559": "GREAT_BALL",
+   "371,233": "AGUAV_BERRY",
+   "221,283": "ELECTRIC_SEED",
    "224,375": "POKE_BALLS",
-   "361,46": "POKE_DOLL",
-   "214,659": "GREAT_BALL",
-   "361,288": "SUPER_POTION",
-   "149,391": "PSYCHIC_SEED",
-   "267,313": "MISTY_SEED",
+   "361,46": "IAPAPA_BERRY",
+   "214,659": "POTION",
+   "361,288": "FIGY_BERRY",
+   "149,391": "ELECTRIC_SEED",
+   "267,313": "FIGY_BERRY",
    "416,218": "POKE_BALLS",
-   "374,287": "POKE_DOLL",
-   "179,421": "SUPER_POTION",
-   "89,396": "POKE_BALLS",
-   "117,408": "POKE_BALLS",
-   "285,297": "GRASSY_SEED",
-   "326,461": "POKE_BALLS",
+   "374,287": "IAPAPA_BERRY",
+   "179,421": "FIGY_BERRY",
+   "89,396": "SUPER_POTION",
+   "117,408": "GREAT_BALL",
+   "285,297": "MAGO_BERRY",
+   "326,461": "GREAT_BALL",
    "107,469": "POKE_BALLS",
-   "330,277": "POKE_DOLL",
-   "207,305": "MISTY_SEED",
-   "201,360": "GREAT_BALL",
+   "330,277": "IAPAPA_BERRY",
+   "207,305": "FIGY_BERRY",
+   "201,360": "POTION",
    "205,443": "PSYCHIC_SEED",
-   "87,381": "SUPER_POTION",
+   "87,381": "FIGY_BERRY",
    "411,113": "POKE_BALLS",
-   "120,280": "GREAT_BALL",
+   "120,280": "POKE_DOLL",
    "386,124": "POKE_BALLS",
-   "256,350": "PSYCHIC_SEED",
+   "256,350": "GRASSY_SEED",
    "388,209": "POKE_BALLS",
-   "169,528": "MISTY_SEED",
-   "238,591": "SUPER_POTION",
-   "280,241": "GRASSY_SEED",
-   "127,372": "MISTY_SEED",
-   "293,485": "SUPER_POTION",
+   "169,528": "FIGY_BERRY",
+   "238,591": "FIGY_BERRY",
+   "280,241": "MAGO_BERRY",
+   "127,372": "POKE_DOLL",
+   "293,485": "WIKI_BERRY",
    "105,242": "EVERSTONE",
-   "188,316": "POKE_DOLL",
-   "160,293": "POKE_BALLS",
+   "188,316": "IAPAPA_BERRY",
+   "160,293": "SUPER_POTION",
    "241,536": "POKE_BALLS",
-   "184,558": "POTION",
-   "357,101": "POKE_DOLL",
-   "224,268": "GRASSY_SEED",
-   "341,117": "SUPER_POTION",
-   "218,305": "ELECTRIC_SEED",
-   "139,295": "POKE_BALLS",
-   "385,278": "SUPER_POTION",
-   "153,252": "SUPER_POTION",
-   "64,510": "SUPER_POTION",
-   "209,233": "GREAT_BALL",
+   "184,558": "AGUAV_BERRY",
+   "357,101": "IAPAPA_BERRY",
+   "224,268": "MAGO_BERRY",
+   "341,117": "FIGY_BERRY",
+   "218,305": "WIKI_BERRY",
+   "139,295": "GREAT_BALL",
+   "385,278": "WIKI_BERRY",
+   "153,252": "FIGY_BERRY",
+   "64,510": "FIGY_BERRY",
+   "209,233": "SUPER_POTION",
    "40,282": "POTION",
-   "241,358": "POKE_DOLL",
+   "241,358": "IAPAPA_BERRY",
    "144,418": "POKE_BALLS",
-   "274,266": "PSYCHIC_SEED",
-   "123,267": "GREAT_BALL",
-   "191,411": "POTION",
-   "216,309": "GRASSY_SEED",
-   "238,350": "MISTY_SEED",
-   "222,508": "ELECTRIC_SEED",
-   "137,540": "SUPER_POTION",
+   "274,266": "ELECTRIC_SEED",
+   "123,267": "POKE_DOLL",
+   "191,411": "AGUAV_BERRY",
+   "216,309": "AGUAV_BERRY",
+   "238,350": "FIGY_BERRY",
+   "222,508": "WIKI_BERRY",
+   "137,540": "FIGY_BERRY",
    "301,320": "PSYCHIC_SEED",
-   "228,250": "MISTY_SEED",
-   "212,445": "MISTY_SEED",
-   "165,243": "SUPER_POTION",
-   "308,325": "MISTY_SEED",
-   "228,525": "GREAT_BALL",
-   "323,267": "GRASSY_SEED",
+   "228,250": "FIGY_BERRY",
+   "212,445": "FIGY_BERRY",
+   "165,243": "WIKI_BERRY",
+   "308,325": "FIGY_BERRY",
+   "228,525": "POTION",
+   "323,267": "MAGO_BERRY",
    "154,287": "POKE_BALLS",
-   "216,483": "ELECTRIC_SEED",
+   "216,483": "WIKI_BERRY",
    "353,185": "POTION",
-   "355,248": "POTION",
-   "420,259": "GREAT_BALL",
-   "123,253": "POKE_BALLS",
-   "245,369": "MISTY_SEED",
-   "364,434": "POKE_BALLS",
+   "355,248": "MAGO_BERRY",
+   "420,259": "SUPER_POTION",
+   "123,253": "GREAT_BALL",
+   "245,369": "FIGY_BERRY",
+   "364,434": "GREAT_BALL",
    "24,335": "HARD_STONE",
-   "247,244": "MISTY_SEED",
-   "202,304": "PSYCHIC_SEED",
-   "349,319": "SUPER_POTION",
-   "194,347": "GREAT_BALL",
-   "338,283": "GRASSY_SEED",
+   "247,244": "POKE_DOLL",
+   "202,304": "MISTY_SEED",
+   "349,319": "WIKI_BERRY",
+   "194,347": "POTION",
+   "338,283": "MAGO_BERRY",
    "112,501": "POKE_BALLS",
    "315,151": "EVERSTONE",
-   "202,228": "POKE_BALLS",
-   "62,486": "POKE_BALLS",
-   "217,665": "GREAT_BALL",
-   "251,500": "GREAT_BALL",
-   "119,244": "POTION",
+   "202,228": "GREAT_BALL",
+   "62,486": "GREAT_BALL",
+   "217,665": "POTION",
+   "251,500": "POTION",
+   "119,244": "AGUAV_BERRY",
    "177,573": "POKE_BALLS",
-   "147,354": "ELECTRIC_SEED",
-   "106,252": "GREAT_BALL",
-   "157,337": "ELECTRIC_SEED",
-   "125,490": "GRASSY_SEED",
-   "102,274": "SUPER_POTION",
-   "172,462": "MISTY_SEED",
-   "278,239": "GRASSY_SEED",
-   "115,543": "GREAT_BALL",
-   "148,520": "MISTY_SEED",
-   "109,394": "POTION",
-   "72,336": "POKE_DOLL",
-   "145,322": "MISTY_SEED",
-   "44,312": "POKE_DOLL",
+   "147,354": "WIKI_BERRY",
+   "106,252": "POKE_DOLL",
+   "157,337": "WIKI_BERRY",
+   "125,490": "AGUAV_BERRY",
+   "102,274": "WIKI_BERRY",
+   "172,462": "FIGY_BERRY",
+   "278,239": "AGUAV_BERRY",
+   "115,543": "POKE_DOLL",
+   "148,520": "FIGY_BERRY",
+   "109,394": "AGUAV_BERRY",
+   "72,336": "AGUAV_BERRY",
+   "145,322": "FIGY_BERRY",
+   "44,312": "AGUAV_BERRY",
    "127,394": "PSYCHIC_SEED",
-   "223,616": "POKE_BALLS",
-   "61,418": "SUPER_POTION",
-   "184,595": "POKE_DOLL",
-   "185,312": "SUPER_POTION",
-   "207,398": "POKE_DOLL",
-   "147,491": "MISTY_SEED",
-   "171,386": "PSYCHIC_SEED",
-   "51,357": "POTION",
-   "54,295": "ELECTRIC_SEED",
-   "49,400": "GREAT_BALL",
-   "87,373": "SUPER_POTION",
-   "101,335": "MISTY_SEED",
-   "45,330": "MISTY_SEED",
-   "60,278": "POTION",
-   "402,183": "POKE_DOLL",
-   "289,233": "MISTY_SEED",
-   "191,249": "POTION",
-   "274,299": "POKE_DOLL",
-   "229,308": "POKE_DOLL",
-   "172,255": "SUPER_POTION",
+   "223,616": "GREAT_BALL",
+   "61,418": "WIKI_BERRY",
+   "184,595": "IAPAPA_BERRY",
+   "185,312": "WIKI_BERRY",
+   "207,398": "IAPAPA_BERRY",
+   "147,491": "FIGY_BERRY",
+   "171,386": "MISTY_SEED",
+   "51,357": "MAGO_BERRY",
+   "54,295": "WIKI_BERRY",
+   "49,400": "POTION",
+   "87,373": "FIGY_BERRY",
+   "101,335": "FIGY_BERRY",
+   "45,330": "POKE_DOLL",
+   "60,278": "MAGO_BERRY",
+   "402,183": "IAPAPA_BERRY",
+   "289,233": "FIGY_BERRY",
+   "191,249": "MAGO_BERRY",
+   "274,299": "IAPAPA_BERRY",
+   "229,308": "IAPAPA_BERRY",
+   "172,255": "FIGY_BERRY",
    "139,272": "POKE_BALLS",
-   "197,296": "GRASSY_SEED",
-   "218,234": "POTION",
-   "334,458": "POKE_BALLS",
-   "337,233": "GREAT_BALL"
+   "197,296": "AGUAV_BERRY",
+   "218,234": "AGUAV_BERRY",
+   "334,458": "SUPER_POTION",
+   "337,233": "POTION"
   },
   "inside": {
    "357,514": "zero_gate"
@@ -2994601,7 +2994725,7 @@
    "cccccc...................N.ccccc",
    "cccccc^.<..................ccccc",
    "ccccc.......................cccc",
-   "ccccc........c....c.........cccc",
+   "ccccc........N....c.........cccc",
    "ccc.............N.cc.........ccc",
    "ccc........c.......cc........ccc",
    "ccc........c........cc.......ccc",
@@ -2994673,6 +2994797,20 @@
      "flag": "pd_zero_lab_booster"
     }
    },
+   [
+    {
+     "text": "Research note",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(The Professor's research note. \"The Ball lock works. While it runs, no Poke Ball opens but those registered to my own ID.\")",
+       "(\"If anyone ever comes to switch off the machine, their Pokemon won't be able to help them...\")"
+      ]
+     },
+     "_look": "none",
+     "no_tag": true
+    }
+   ],
    [
     {
      "text": "Professor",
@@ -2995270,7 +2995408,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<..............................................................................ccccc.................................c...ccc.........................................................ooooooooooooooooooooooooooooooocccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............................................................................ccccc............/.......................ccc......................................................oooooooooooooooooooooooooooooooocccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............................................................................ccccc..........c/...........c.........ccccc.................................................ooooooooooooooooooooooooooooooooooooocccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............................................................................ccccccc......cc............ccc.....cccccc.................................................oooooooooooooooooooooooooooooooooooocccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............................................................................ccccccc......cc............ccc.....cccccc......N..........................................oooooooooooooooooooooooooooooooooooocccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............................................................................cccccccccccccc............ccccccccccccc..................................................oooooooooooooooooooooooooooooooooooocccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............................................................................ccccccccccccc.....................ccc...................................................oooooooooooooooooooooooooooooooooocccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................................................................................ccccccccc.............................................................................oooooooooooooooooooooooooooooooooocccccccccccccccccc",
@@ -2995924,6 +2996062,22 @@
       "TM146": 1
      },
      "flag": "pd_east_sea_1_12"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_east_sea_1_13",
+    "event": {
+     "lines": [
+      "You found Vinegar!"
+     ],
+     "gift_item": {
+      "VINEGAR": 1
+     },
+     "flag": "pd_east_sea_1_13"
     }
    }
   ],
@@ -3030090,7 +3030244,7 @@
      ],
      "event": {
       "lines": [
-       "Woman: That beautiful bird flew up Oni Mountain - into the big cave on its west side, Chilling Waterhead."
+       "Woman: That beautiful bird? I saw it flying round the top of Oni Mountain, on the east side - by the big cave up there."
       ],
       "flag": "pd_kt_hint_fez"
      }
@@ -3030100,7 +3030254,7 @@
      "action": "EVENT",
      "event": {
       "lines": [
-       "Woman: That beautiful bird flew up Oni Mountain - into the big cave on its west side, Chilling Waterhead."
+       "Woman: That beautiful bird? I saw it flying round the top of Oni Mountain, on the east side - by the big cave up there."
       ]
      },
      "_look": "sheet:b2_c20.png",
@@ -3036407,15 +3036561,15 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccc.ccccccccccccccccccccccccc......Nccccc.....cc.................cccc..........ccccc......c...cccccccccccccccccccccccccccccccccccc.............ccccccccc........ccccccccc..cccccccc.cccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccc..cc..cccccccccccccccccc.........cccc.cc.......................cc..............c....c.......cccccccccccccccccccccccccccccccccc............cccccccccc........cccccccccc...ccccc...ccc...cccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccc..........cccc.c............................................cc........cccccccccccccccccccccccccccccccc............ccccccccccc....Nccccccccccc.....ccccccc.cc....cccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccc.............ccc.....N..N..N..................c...........................cccccccccccccccccccccccccccccc...........cccccccccccc.....ccccccccccc......ccccccc........c.ccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccc......cccccccc....................................N................c...........................ccccccccccccccccccccccccccccc..........cccccccccccc....cccccccccccc........ccc............c.ccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccc......cccc........................c.....N.........ccc..........................................cccccccccccccccccccccccccccc.........ccccccccc.......cccccccccccc..........ccc.c.N........c.ccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccc.....ccccc...................................N....ccccccc......................................c.ccccccccccccccccccccccccccccccc...cccccccccc.....cccccccccccccc......cc..ccc.c..........c.ccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccc.....cccccc.........................................Ncccccc.....................................c...cccccccccccccccccccccc....ccccccccccccccc.....cccccccccccccc...........cccccc.........c.ccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccc.....cccccc.............................N...........cccccc..................................ccc.c.....ccccccccc.cccccccccc../.......ccccccccc....cccccccccccccc............ccccccc........./ccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccc.............ccc..............................c...........................cccccccccccccccccccccccccccccc...........cccccccccccc.....ccccccccccc......ccccccc........c.ccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc......cccccccc.....................................................c...........................ccccccccccccccccccccccccccccc..........cccccccccccc....cccccccccccc........ccc............c.ccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc......cccc........................c...............ccc..........................................cccccccccccccccccccccccccccc.........ccccccccc.......cccccccccccc..........ccc.c.N........c.ccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc.....ccccc........................................ccccccc......................................c.ccccccccccccccccccccccccccccccc...cccccccccc.....cccccccccccccc......cc..ccc.c..........c.ccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc.....cccccc..........................................cccccc.....................................c...cccccccccccccccccccccc....ccccccccccccccc.....cccccccccccccc...........cccccc.........c.ccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc.....cccccc.........................................cccccc..................................ccc.c.....ccccccccc.cccccccccc../.......ccccccccc....cccccccccccccc............ccccccc........./ccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc.....cccccc.........................c..........!........ccc...................................cc.c......cccccc...cccc..cc..cc/c..cccccccccccc.....ccccccccccc...............cccccccc......../ccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc....cccccc......N...................c..................ccc.......................................c.......ccccc/ccccc..........ccccccccccccc........cc.......................cccccccc......../ccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccc....cccccc..........................c.....N.........N............................................c........cccc/cccc...................ccc.....................ccc/c...........cccccccc....N..ccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc....cccccc..........................c............................................................c........cccc/cccc...................ccc.....................ccc/c...........cccccccc....N..ccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccc....cccccc...........................c...cc........cc............................................c...................................ccc......................ccccccc^^^^^^^^...cccccccc......ccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccc....ccccc............................c...cc........cc.....................................cc.....c...................................ccc....................^cccccccccccccccc^^..ccccccc......ccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc.....cccc.............................ccc.ccc...............................................c.....c...................................cccc..................^ccccccccccccccccccc^...cccccc.....ccccccccccccccccccccc",
@@ -3036423,16 +3036577,16 @@
    "ccccccccccccccccccccccccccccccccccccccccccc...ccc................................c.............................................N..N.........c..................................ccccccc.................^ccccccccccccccccccccc^...cccc....cccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccc...cccccc..............................c.cc......................................................c..................................ccccccccc................ccccccccccccccccccccccc^..ccccc..ccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccc..cccccc...............................c........................................................c...................................ccccccccc..............c.cccccccccccccccccccccccc^..ccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccc...............................c.cc....................................................c.....................................cccccccc...............cccccccccccccccccccccccccc^..ccccc.cc.ccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccc................................c........................ccc..........................cc.......................................ccc..cc...............ccccccccccccccccccccccccccc^.cc.......ccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc...............................c.cc..................................................N.c.....................................cccccccc...............cccccccccccccccccccccccccc^..ccccc.cc.ccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccc................................c........................ccc....................N..N..cc.......................................ccc..cc...............ccccccccccccccccccccccccccc^.cc.......ccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccc.//..................................c....c...cc.............ccc...........................c...............................ccc....cccc...c...............^ccccccccccccccccccccccccccc^.//......cccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccc..c...................................c....c..cccc.cc..........c.................c.........c...............................c..c/cccc.c....c...............^cccccccccccccccccccccccccccc^cc......cccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc..c...................................c....c..cccc.cc..........c.................c..N....N.c..N............................c..c/cccc.c....c...............^cccccccccccccccccccccccccccc^cc......cccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccc.c....................................c.....ccccc.cc............................cc......cc................................cc.............................^ccccccccccccccccccccccccccccccc......cccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc.....................................c....ccccccccc..........ccc...cc.........c......cc.................................................c..............^ccccccccccccccccccccccccccccccc....Nccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccc........................................ccccccccccc.......cc..cccc..cc............N..c...................................................c..............^cccccccccccccccccccccccccccccccc...cccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc........................................ccccccccccc.......cc..cccc..cc...........NN..c.......N...........................................c..............^cccccccccccccccccccccccccccccccc...cccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc...........................................cccccccccccccc...Nccccc....cc............c...................................................ccc........ccc..^cccccccccccccccccccccccccccccccccc.cccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc.........................................................c...cccccc...cccc........cc.................................................N.cccc/........cc..^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccc...........................................................cccccccccccccccccc.ccccc.....................................................cccc/............^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccc...........................................................cccccccccccccccccc.cccccN.........N..........................................cccc/............^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccc............................................................................cc.........................................................ccccc......c......^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc........................................................................................................................................ccccc.........cc...^cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccc........................................................................................................................................ccccccc........cc...^cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -3036683,103 +3036837,6 @@
     }
    },
    {
-    "text": "Villager",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "Villager: Mochi... mochi..."
-     ]
-    },
-    "_look": "sheet:b2_c64.png",
-    "condition": [
-     "pd_mochi_friends",
-     "not:pd_mochi_pecharunt"
-    ]
-   },
-   {
-    "text": "Pecharunt",
-    "action": "EVENT",
-    "color": "RED",
-    "_look": "mon:1025",
-    "condition": [
-     "pd_mochi_nemona",
-     {
-      "any": [
-       "not:pd_mochi_pecharunt",
-       "legend_back:pd_mochi_pecharunt"
-      ]
-     }
-    ],
-    "event": {
-     "world": "walked_legend",
-     "lines": [
-      "(Pecharunt's out of tricks. Its shell shudders - and it flies at you!)"
-     ],
-     "legend": {
-      "id": 1025,
-      "name": "Pecharunt",
-      "level": 88,
-      "victory_flag": "pd_mochi_pecharunt",
-      "rematch": true,
-      "title": "Pecharunt",
-      "hp_mult": 2,
-      "mint": "TIMID",
-      "no_shiny": true,
-      "moves": [
-       "NASTY-PLOT",
-       "TOXIC",
-       "MALIGNANT-CHAIN",
-       "SHADOW-BALL"
-      ],
-      "worn": [
-       "(Pecharunt's shell cracks open - and out it tumbles, worn out!)"
-      ]
-     }
-    }
-   },
-   {
-    "text": "Villager",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "Villager: Mochi... mochi..."
-     ]
-    },
-    "_look": "sheet:b2_c10.png",
-    "condition": [
-     "pd_mochi_friends",
-     "not:pd_mochi_pecharunt"
-    ]
-   },
-   {
-    "text": "Villager",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "Villager: Mochi... mochi..."
-     ]
-    },
-    "_look": "sheet:b2_c16.png",
-    "condition": [
-     "pd_mochi_friends",
-     "not:pd_mochi_pecharunt"
-    ]
-   },
-   {
-    "text": "Villager",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "Villager: Mochi... mochi..."
-     ]
-    },
-    "_look": "sheet:b2_c25.png",
-    "condition": [
-     "pd_mochi_friends",
-     "not:pd_mochi_pecharunt"
-    ]
-   },
-   {
     "text": "Item ball",
     "action": "EVENT",
     "no_tag": true,
@@ -3036794,124 +3036851,6 @@
      },
      "flag": "pd_kt_apple_hills_36"
     }
-   },
-   [
-    {
-     "text": "Nemona",
-     "action": "EVENT",
-     "_look": "sheet:pd_nemona.png",
-     "color": "RED",
-     "condition": [
-      "pd_mochi_plaza",
-      "not:pd_mochi_nemona"
-     ],
-     "event": {
-      "lines": [
-       "Nemona: ...Mochi. ...Battle. ...BATTLE!",
-       "(Even possessed, Nemona wants nothing more than a battle with you.)"
-      ],
-      "flag": "pd_mochi_nemona",
-      "battle": {
-       "name": "Nemona",
-       "class": "PKMN_TRAINER",
-       "sprite": "nemona.png",
-       "team": [
-        745,
-        784,
-        706,
-        743,
-        923,
-        914
-       ],
-       "levels": [
-        86,
-        86,
-        86,
-        86,
-        86,
-        87
-       ],
-       "rewards": {
-        "balls": 6
-       },
-       "dialogue": {
-        "player_won": [
-         "Nemona: Mochi... ...Huh? Wh- where am I? Why's everyone - ?",
-         "Kieran: Nemona! You're back! ...Champ - look out, the Pokemon!"
-        ]
-       },
-       "is_boss_battle": true,
-       "team_choice": {
-        "906": [
-         745,
-         784,
-         706,
-         743,
-         923,
-         914
-        ],
-        "909": [
-         745,
-         784,
-         706,
-         350,
-         923,
-         908
-        ],
-        "912": [
-         745,
-         784,
-         706,
-         477,
-         923,
-         911
-        ]
-       }
-      }
-     }
-    },
-    {
-     "text": "Nemona",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "Nemona: My head... What happened? ...Go get it!"
-      ]
-     },
-     "_look": "sheet:pd_nemona.png",
-     "condition": [
-      "pd_mochi_nemona",
-      "not:pd_mochi_done"
-     ]
-    }
-   ],
-   {
-    "text": "Villager",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "Villager: Mochi... mochi..."
-     ]
-    },
-    "_look": "sheet:b2_c49.png",
-    "condition": [
-     "pd_mochi_friends",
-     "not:pd_mochi_pecharunt"
-    ]
-   },
-   {
-    "text": "Villager",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "Villager: Mochi... mochi..."
-     ]
-    },
-    "_look": "sheet:b2_c29.png",
-    "condition": [
-     "pd_mochi_friends",
-     "not:pd_mochi_pecharunt"
-    ]
    },
    {
     "text": "Item ball",
@@ -3036928,34 +3036867,6 @@
      },
      "flag": "pd_kt_apple_hills_25"
     }
-   },
-   {
-    "text": "Villager",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "Villager: Mochi... mochi..."
-     ]
-    },
-    "_look": "sheet:b2_c69.png",
-    "condition": [
-     "pd_mochi_friends",
-     "not:pd_mochi_pecharunt"
-    ]
-   },
-   {
-    "text": "Villager",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "Villager: Mochi... mochi..."
-     ]
-    },
-    "_look": "sheet:b2_c23.png",
-    "condition": [
-     "pd_mochi_friends",
-     "not:pd_mochi_pecharunt"
-    ]
    },
    {
     "text": "Item ball",
@@ -3037215,6 +3037126,193 @@
     }
    ],
    {
+    "text": "Villager",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Villager: Mochi... mochi..."
+     ]
+    },
+    "_look": "sheet:b2_c10.png",
+    "condition": [
+     "pd_mochi_friends",
+     "not:pd_mochi_pecharunt"
+    ]
+   },
+   {
+    "text": "Villager",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Villager: Mochi... mochi..."
+     ]
+    },
+    "_look": "sheet:b2_c64.png",
+    "condition": [
+     "pd_mochi_friends",
+     "not:pd_mochi_pecharunt"
+    ]
+   },
+   {
+    "text": "Pecharunt",
+    "action": "EVENT",
+    "color": "RED",
+    "_look": "mon:1025",
+    "condition": [
+     "pd_mochi_nemona",
+     {
+      "any": [
+       "not:pd_mochi_pecharunt",
+       "legend_back:pd_mochi_pecharunt"
+      ]
+     }
+    ],
+    "event": {
+     "world": "walked_legend",
+     "lines": [
+      "(Pecharunt's out of tricks. Its shell shudders - and it flies at you!)"
+     ],
+     "legend": {
+      "id": 1025,
+      "name": "Pecharunt",
+      "level": 88,
+      "victory_flag": "pd_mochi_pecharunt",
+      "rematch": true,
+      "title": "Pecharunt",
+      "hp_mult": 2,
+      "mint": "TIMID",
+      "no_shiny": true,
+      "moves": [
+       "NASTY-PLOT",
+       "TOXIC",
+       "MALIGNANT-CHAIN",
+       "SHADOW-BALL"
+      ],
+      "worn": [
+       "(Pecharunt's shell cracks open - and out it tumbles, worn out!)"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Villager",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Villager: Mochi... mochi..."
+     ]
+    },
+    "_look": "sheet:b2_c25.png",
+    "condition": [
+     "pd_mochi_friends",
+     "not:pd_mochi_pecharunt"
+    ]
+   },
+   [
+    {
+     "text": "Nemona",
+     "action": "EVENT",
+     "_look": "sheet:pd_nemona.png",
+     "color": "RED",
+     "condition": [
+      "pd_mochi_plaza",
+      "not:pd_mochi_nemona"
+     ],
+     "event": {
+      "lines": [
+       "Nemona: ...Mochi. ...Battle. ...BATTLE!",
+       "(Even possessed, Nemona wants nothing more than a battle with you.)"
+      ],
+      "flag": "pd_mochi_nemona",
+      "battle": {
+       "name": "Nemona",
+       "class": "PKMN_TRAINER",
+       "sprite": "nemona.png",
+       "team": [
+        745,
+        784,
+        706,
+        743,
+        923,
+        914
+       ],
+       "levels": [
+        86,
+        86,
+        86,
+        86,
+        86,
+        87
+       ],
+       "rewards": {
+        "balls": 6
+       },
+       "dialogue": {
+        "player_won": [
+         "Nemona: Mochi... ...Huh? Wh- where am I? Why's everyone - ?",
+         "Kieran: Nemona! You're back! ...Champ - look out, the Pokemon!"
+        ]
+       },
+       "is_boss_battle": true,
+       "team_choice": {
+        "906": [
+         745,
+         784,
+         706,
+         743,
+         923,
+         914
+        ],
+        "909": [
+         745,
+         784,
+         706,
+         350,
+         923,
+         908
+        ],
+        "912": [
+         745,
+         784,
+         706,
+         477,
+         923,
+         911
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Nemona",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Nemona: My head... What happened? ...Go get it!"
+      ]
+     },
+     "_look": "sheet:pd_nemona.png",
+     "condition": [
+      "pd_mochi_nemona",
+      "not:pd_mochi_done"
+     ]
+    }
+   ],
+   {
+    "text": "Villager",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Villager: Mochi... mochi..."
+     ]
+    },
+    "_look": "sheet:b2_c16.png",
+    "condition": [
+     "pd_mochi_friends",
+     "not:pd_mochi_pecharunt"
+    ]
+   },
+   {
     "text": "Item ball",
     "action": "EVENT",
     "no_tag": true,
@@ -3037229,6 +3037327,20 @@
      },
      "flag": "pd_kt_apple_hills_13"
     }
+   },
+   {
+    "text": "Villager",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Villager: Mochi... mochi..."
+     ]
+    },
+    "_look": "sheet:b2_c29.png",
+    "condition": [
+     "pd_mochi_friends",
+     "not:pd_mochi_pecharunt"
+    ]
    },
    [
     {
@@ -3037293,6 +3037405,20 @@
     }
    ],
    {
+    "text": "Villager",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Villager: Mochi... mochi..."
+     ]
+    },
+    "_look": "sheet:b2_c49.png",
+    "condition": [
+     "pd_mochi_friends",
+     "not:pd_mochi_pecharunt"
+    ]
+   },
+   {
     "text": "Item ball",
     "action": "EVENT",
     "no_tag": true,
@@ -3037323,6 +3037449,34 @@
      },
      "flag": "pd_kt_apple_hills_31"
     }
+   },
+   {
+    "text": "Villager",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Villager: Mochi... mochi..."
+     ]
+    },
+    "_look": "sheet:b2_c69.png",
+    "condition": [
+     "pd_mochi_friends",
+     "not:pd_mochi_pecharunt"
+    ]
+   },
+   {
+    "text": "Villager",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Villager: Mochi... mochi..."
+     ]
+    },
+    "_look": "sheet:b2_c23.png",
+    "condition": [
+     "pd_mochi_friends",
+     "not:pd_mochi_pecharunt"
+    ]
    },
    {
     "text": "Item ball",
@@ -3039212,10 +3039366,10 @@
    {
     "trigger": {
      "zone": [
-      84,
-      27,
-      100,
-      43
+      124,
+      44,
+      140,
+      60
      ]
     },
     "condition": [
@@ -3039227,12 +3039381,12 @@
      {
       "sheet": "sheet:g5_kieran.png",
       "from": [
-       90,
-       30
+       130,
+       47
       ],
       "to": [
-       90,
-       30
+       130,
+       47
       ],
       "lines": [
        "Kieran: Champ! Over here - they're everywhere!",
@@ -3039242,12 +3039396,12 @@
      {
       "sheet": "sheet:g5_carmine.png",
       "from": [
-       94,
-       30
+       134,
+       47
       ],
       "to": [
-       94,
-       30
+       134,
+       47
       ],
       "lines": [
        "Carmine: Mochi... mochi...",
@@ -3039257,12 +3039411,12 @@
      {
       "sheet": "mon:1025",
       "from": [
-       92,
-       29
+       132,
+       46
       ],
       "to": [
-       92,
-       29
+       132,
+       46
       ],
       "lines": [
        "(Pecharunt floats above the Loyal Three's statues, giggling.)",
@@ -3039274,10 +3039428,10 @@
    {
     "trigger": {
      "zone": [
-      82,
-      25,
-      102,
-      45
+      122,
+      42,
+      142,
+      62
      ]
     },
     "condition": [
@@ -3039289,12 +3039443,12 @@
      {
       "sheet": "sheet:g5_kieran.png",
       "from": [
-       90,
-       30
+       130,
+       47
       ],
       "to": [
-       90,
-       30
+       130,
+       47
       ],
       "lines": [
        "(The purple light fades from everyone's eyes. One by one, the villagers sit down, yawning.)",
@@ -3039304,12 +3039458,12 @@
      {
       "sheet": "sheet:g5_carmine.png",
       "from": [
-       94,
-       30
+       134,
+       47
       ],
       "to": [
-       94,
-       30
+       134,
+       47
       ],
       "lines": [
        "Carmine: Ugh... why does my mouth taste like peaches?"
@@ -3039318,12 +3039472,12 @@
      {
       "sheet": "sheet:pd_nemona.png",
       "from": [
-       92,
-       31
+       132,
+       47
       ],
       "to": [
-       92,
-       31
+       132,
+       47
       ],
       "lines": [
        "Nemona: Did I battle you? I don't remember any of it! We'll have to do it again!"
@@ -3039332,12 +3039486,12 @@
      {
       "sheet": "sheet:pd_arven.png",
       "from": [
-       91,
-       37
+       131,
+       54
       ],
       "to": [
-       91,
-       37
+       131,
+       54
       ],
       "lines": [
        "Arven: Never eating mochi again. ...Okay, maybe Peachy's. Someday."
@@ -3039346,12 +3039500,12 @@
      {
       "sheet": "sheet:pd_penny.png",
       "from": [
-       93,
-       37
+       133,
+       54
       ],
       "to": [
-       93,
-       37
+       133,
+       54
       ],
       "lines": [
        "Penny: That was the worst sleepover ever. ...Kind of fun, though.",
@@ -3044914,7 +3045068,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccc..c...cc............c..ccccccccc.......ccc....ccccc............cc............cccccccccccccccccc..............vcccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccc.cc..cc......cc.............ccc........cc..cccccc.........c................cccccccccccccccccc................vccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..cccccc.ccccc..cc.cc.......c..............ccc........cccccc..........cccccccccc........ccccccccccccccccc..................vccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccccccccccc...ccccc.....................ccc.....cc.ccccccc....cccccccccc............cccccccccccccccccc...................vcccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccccccccccc...ccccc.....................ccc.....cc.ccccccc....cccccccccc............cccccccccccccccccc.................N.vcccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..ccccccccc.cccc...cccccc....................cc.....c...ccccccccccccccccc..............cccccccccccccccccccc..................vcccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..cccccccccc..ccc....cccccc...............c...cc......cccccccccccccccccc................ccccccccccccccccccccc..................vccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccc...c......ccccccc............cc...cc.......cccccccccccccc......ccccc...c....ccccccccccccccccccccc..................vccccccccccccccccccccccccccccc",
@@ -3044926,14 +3045080,14 @@
    "cccccccccccccccccccccccccccccccccccccccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<................cccccccccc...cc........ccccc..c...............ccccc.............c.......................ccccccccccccccccccccccc...............vcccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<.................ccccccccc......c......ccccc....c................ccc.............c.........................cccccccccccccccccccccc...............vccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<..................ccccccc............cccccccc.....................cc.............c...........................cccccccccccccccccccc...............cccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<...................ccccccc.............ccccccccc.c...................c............cc............................cccccccccccccccccc...............cccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<...................ccccccc.............ccccccccc.c...................c............cc............................cccccccccccccccccci..............cccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccc.................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<...................cccccc..............ccccccccccc................................cc.............................cccccccccccccccccc............c..vcccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<....................cccccc...............ccccccccc.................................ccc.........................c..cccccccccccccccccc..........cccc..vccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<........N............cccccccc............ccccccccccc................................cccc........cc.............cc..cccccccccccccccccc........ccccc...cvcccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc............cc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<....................cccccccccccc..cccc..cccccccccccc................................ccccc.........c............c...cccccccccccccccccc.....cccccccc.....vccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc............cc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<.....................cccccccccccccccccccccccccccccc..c..........................cc....ccccc.......ccc...........c...ccccccccccccccccccccccccccccccccc...vccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc..........ccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<.....................ccccc...cccccccccccccccccccccccc....................cccc...cc.......ccc.......c.c...........c....ccccccccccccccccccccccccccccccc....cccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccc..........cc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<....................ccc........ccccccccccccccccccccccc.c....................c...c.........ccccccc.....c..............ccccccccccccccccccccccccccccccc......ccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc..........cc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<....................ccc........cccccccccccccccccccccccic....................c...c.........ccccccc.....c..............ccccccccccccccccccccccccccccccc......ccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc...........cc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<................................cccccccccccccccccccccccccc.......................c.......ccccccccccccc............cc..cccccccccccccccccccccccccccccc........cvcccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc...........cc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<...................ccc..........ccccccccccccccccccccccccccc..............................ccccccccccccccc..........cc..ccccccccccccccccccccccccc...c........../vccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc.........cccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<...................cccccc.......cc........ccccccccccccccccc...........................c...cccccccccccccc.c........cccccccccccccccccccccccccc....................vcccccccccccccccc",
@@ -3045437,6 +3045591,164 @@
      "condition": [
       "pd_kt_ogre_munechika"
      ]
+    }
+   ],
+   [
+    {
+     "text": "Fezandipiti",
+     "action": "EVENT",
+     "_look": "mon:1016",
+     "event": {
+      "flag": "pd_kt_fezan",
+      "heal": true,
+      "battle": {
+       "name": "Fezandipiti",
+       "class": "POKEMON",
+       "sprite": "mon:1016",
+       "team": [
+        1016
+       ],
+       "levels": [
+        35
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "dialogue": {
+        "player_won": [
+         "Fezandipiti shrank back down and fled! It dropped the Hearthflame Mask. Carmine picks it up, to keep it safe at the house for now."
+        ],
+        "player_lost": [
+         "The huge Fezandipiti is too strong... Heal up and try again."
+        ]
+       },
+       "titan": 2,
+       "totem": {
+        "aura": {
+         "SPE": 1
+        }
+       },
+       "battle_options": {
+        "double": true,
+        "partner": {
+         "name": "Carmine",
+         "class": "PKMN_TRAINER",
+         "sprite": "carmine.png",
+         "team": [
+          262,
+          877,
+          542,
+          38,
+          1013
+         ],
+         "levels": [
+          33,
+          33,
+          34,
+          34,
+          35
+         ]
+        }
+       },
+       "movesets": {
+        "1016": [
+         "QUICK-ATTACK",
+         "WING-ATTACK",
+         "POISON-JAB",
+         "DAZZLING-GLEAM"
+        ]
+       }
+      }
+     },
+     "_from_event": "kitakami_fezandipiti",
+     "condition": [
+      "pd_kt_hint_fez",
+      "pd_kt_fez_seen",
+      "not:pd_kt_fezan",
+      "not:beat_paldea_champion"
+     ],
+     "color": "RED",
+     "big": 3.75
+    },
+    {
+     "text": "Fezandipiti",
+     "action": "EVENT",
+     "_look": "mon:1016",
+     "event": {
+      "flag": "pd_kt_fezan",
+      "heal": true,
+      "battle": {
+       "name": "Fezandipiti",
+       "class": "POKEMON",
+       "sprite": "mon:1016",
+       "team": [
+        1016
+       ],
+       "levels": [
+        85
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "dialogue": {
+        "player_won": [
+         "Fezandipiti shrank back down and fled! It dropped the Hearthflame Mask. Carmine picks it up, to keep it safe at the house for now."
+        ],
+        "player_lost": [
+         "The huge Fezandipiti is too strong... Heal up and try again."
+        ]
+       },
+       "titan": 2,
+       "totem": {
+        "aura": {
+         "SPE": 1
+        }
+       },
+       "battle_options": {
+        "double": true,
+        "partner": {
+         "name": "Carmine",
+         "class": "PKMN_TRAINER",
+         "sprite": "carmine.png",
+         "team": [
+          262,
+          877,
+          542,
+          38,
+          1013
+         ],
+         "levels": [
+          70,
+          71,
+          72,
+          72,
+          74
+         ]
+        }
+       },
+       "movesets": {
+        "1016": [
+         "CROSS-POISON",
+         "PLAY-ROUGH",
+         "DUAL-WINGBEAT",
+         "DAZZLING-GLEAM"
+        ]
+       }
+      }
+     },
+     "_from_event": "kitakami_fezandipiti_strong",
+     "condition": [
+      "pd_kt_hint_fez",
+      "pd_kt_fez_seen",
+      "not:pd_kt_fezan",
+      "beat_paldea_champion"
+     ],
+     "color": "RED",
+     "big": 3.75
     }
    ],
    {
@@ -3047766,6 +3048078,14 @@
     24,
     86
    ],
+   "398,177": [
+    35,
+    51
+   ],
+   "478,170": [
+    112,
+    41
+   ],
    "360,282": [
     137,
     34
@@ -3047924,6 +3048244,163 @@
       ],
       "stay": true,
       "then": "event:kitakami_munkidori_1_strong"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      404,
+      167,
+      416,
+      179
+     ]
+    },
+    "condition": [
+     "pd_kt_hint_fez",
+     "not:pd_kt_fez_seen",
+     "not:pd_kt_fezan"
+    ],
+    "flag": "pd_kt_fez_seen",
+    "cast": [
+     {
+      "sheet": "mon:1016",
+      "from": [
+       422,
+       177
+      ],
+      "to": [
+       422,
+       177
+      ],
+      "fly": true,
+      "big": 3.75,
+      "air": 163.5,
+      "cry": 1016,
+      "look": [
+       420,
+       181,
+       162.5
+      ],
+      "wait": 70,
+      "lines": [
+       "Fezandipiti: Yip-ip-ippy!"
+      ],
+      "stay": true
+     },
+     {
+      "as": 0,
+      "path": [
+       [
+        398,
+        177
+       ]
+      ],
+      "fly": true,
+      "big": 3.75,
+      "air": [
+       163.5,
+       161.2
+      ],
+      "look": [
+       406,
+       182,
+       161.0
+      ]
+     },
+     {
+      "you": [],
+      "face": "l",
+      "look": "you",
+      "lines": [
+       "(Fezandipiti flew into the cave! It must come out somewhere on the far side - after it!)"
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      477,
+      158,
+      489,
+      170
+     ]
+    },
+    "condition": [
+     "pd_kt_fez_seen",
+     "not:pd_kt_fez_on",
+     "not:pd_kt_fezan",
+     "not:beat_paldea_champion"
+    ],
+    "flag": "pd_kt_fez_on",
+    "cast": [
+     {
+      "you": [],
+      "look": [
+       485,
+       162,
+       88.0
+      ],
+      "wait": 80
+     },
+     {
+      "sheet": "sheet:g5_carmine.png",
+      "from": [
+       479,
+       169
+      ],
+      "to": "player",
+      "lines": [
+       "Carmine: There you are! And there's Fezandipiti - look at the size of it!",
+       "Carmine: No more flying off. Let's get that mask back, together!"
+      ],
+      "stay": true,
+      "look": "you",
+      "then": "event:kitakami_fezandipiti"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      477,
+      158,
+      489,
+      170
+     ]
+    },
+    "condition": [
+     "pd_kt_fez_seen",
+     "not:pd_kt_fez_on",
+     "not:pd_kt_fezan",
+     "beat_paldea_champion"
+    ],
+    "flag": "pd_kt_fez_on",
+    "cast": [
+     {
+      "you": [],
+      "look": [
+       485,
+       162,
+       88.0
+      ],
+      "wait": 80
+     },
+     {
+      "sheet": "sheet:g5_carmine.png",
+      "from": [
+       479,
+       169
+      ],
+      "to": "player",
+      "lines": [
+       "Carmine: There you are! And there's Fezandipiti - look at the size of it!",
+       "Carmine: No more flying off. Let's get that mask back, together!"
+      ],
+      "stay": true,
+      "look": "you",
+      "then": "event:kitakami_fezandipiti_strong"
      }
     ]
    },
@@ -3050195,7 +3050672,8 @@
       "not:pd_kt_munki2",
       "not:beat_paldea_champion"
      ],
-     "color": "RED"
+     "color": "RED",
+     "big": 4.5
     },
     {
      "text": "Munkidori",
@@ -3050271,7 +3050749,8 @@
       "not:pd_kt_munki2",
       "beat_paldea_champion"
      ],
-     "color": "RED"
+     "color": "RED",
+     "big": 4.5
     },
     {
      "text": "Munkidori",
@@ -3057481,7 +3057960,8 @@
       "not:pd_kt_okidogi",
       "not:beat_paldea_champion"
      ],
-     "color": "RED"
+     "color": "RED",
+     "big": 3.0
     },
     {
      "text": "Okidogi",
@@ -3057557,7 +3058037,8 @@
       "not:pd_kt_okidogi",
       "beat_paldea_champion"
      ],
-     "color": "RED"
+     "color": "RED",
+     "big": 3.0
     },
     {
      "text": "Okidogi",
@@ -3060926,7 +3061407,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....oooooc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccc.cc......ccccc.......ccc.......ccccc...ccccccc..................cc......cc...........................c...c.........................................c.cccccc.....ccc...ccccc......................................................cc....cc..........................................................................................................",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..coooooc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..ccc..ccc.cc.......cccc........c.........cc.........ccc..................ccc......c...........................c...c.........................................c..cccccc....ccc...ccccc.....................................c.................c.....c..........................................................................................................",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooco...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccc...cc..cc........ccc..............................ccc..................ccc......c..........................cc...c...........................................cccccc.....ccc.ccccccc..cc..................................................c.....c..........................................................................................................",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccocoooooo..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cc..........................................ccc..................ccc...c..c.........................cc...c.........................................c..cccccc....cccccccccccc.cc..................................................c................................................................................................................",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccocoooooo..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cc.......................N..................ccc..................ccc...c..c.........................cc...c.........................................c..cccccc....cccccccccccc.cc..................................................c................................................................................................................",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooccoooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cc....................................cc.....ccc..................ccc..c..cc........................ccc...c........................................c..cccccc.....Ncccccccccc......................................................c....c..........................................................................................................",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................ccccccc.cccccc..ccc.cc....ccc...................ccc.cc..cc........................cc...c............................................ccccc.......ccccccccc...................................................cccccccc...........................................................................................................",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............ccccccc................cc.....c....cc....................ccccc....c.......................ccc..c.........................................c..ccccc.......cccccccccc..................................................c....ccc...........................................................................................................",
@@ -3062746,6 +3063227,22 @@
     "action": "EVENT",
     "no_tag": true,
     "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_kt_kitakami_wilds_124",
+    "event": {
+     "lines": [
+      "You found Masterpiece Teacup!"
+     ],
+     "gift_item": {
+      "MASTERPIECE_TEACUP": 1
+     },
+     "flag": "pd_kt_kitakami_wilds_124"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
     "flag_condition": "not pd_kt_kitakami_wilds_49",
     "event": {
      "lines": [
@@ -3064538,19 +3065035,19 @@
    "309,293": "CHESTO_BERRY",
    "332,325": "CHESTO_BERRY",
    "332,316": "TINY_MUSHROOM",
-   "436,340": "LEPPA_BERRY",
+   "436,340": "APICOT_BERRY",
    "254,189": "LEPPA_BERRY",
    "302,344": "TINY_MUSHROOM",
-   "465,195": "APICOT_BERRY",
+   "465,195": "AGUAV_BERRY",
    "64,233": "LEPPA_BERRY",
-   "223,224": "APICOT_BERRY",
-   "97,225": "TINY_MUSHROOM",
+   "223,224": "AGUAV_BERRY",
+   "97,225": "BIG_MUSHROOM",
    "434,274": "LEPPA_BERRY",
    "181,321": "SALAC_BERRY",
-   "446,365": "APICOT_BERRY",
-   "78,188": "APICOT_BERRY",
+   "446,365": "AGUAV_BERRY",
+   "78,188": "AGUAV_BERRY",
    "434,292": "LEPPA_BERRY",
-   "332,381": "TINY_MUSHROOM",
+   "332,381": "BIG_MUSHROOM",
    "463,207": "TINY_MUSHROOM",
    "474,209": "SALAC_BERRY",
    "461,202": "APICOT_BERRY",
@@ -3064560,83 +3065057,83 @@
    "193,235": "PEARL",
    "257,177": "APICOT_BERRY",
    "298,291": "TINY_MUSHROOM",
-   "442,284": "APICOT_BERRY",
+   "442,284": "AGUAV_BERRY",
    "284,217": "APICOT_BERRY",
    "212,190": "STARDUST",
    "441,193": "APICOT_BERRY",
    "34,178": "APICOT_BERRY",
    "167,234": "APICOT_BERRY",
-   "262,300": "LEPPA_BERRY",
+   "262,300": "APICOT_BERRY",
    "220,271": "CHESTO_BERRY",
    "475,207": "CHESTO_BERRY",
    "434,184": "CHESTO_BERRY",
-   "450,236": "TINY_MUSHROOM",
-   "476,177": "TINY_MUSHROOM",
-   "280,345": "LEPPA_BERRY",
+   "450,236": "BIG_MUSHROOM",
+   "476,177": "BIG_MUSHROOM",
+   "280,345": "APICOT_BERRY",
    "59,249": "CHESTO_BERRY",
    "345,217": "APICOT_BERRY",
    "415,313": "LEPPA_BERRY",
    "237,244": "TINY_MUSHROOM",
-   "396,203": "TINY_MUSHROOM",
+   "396,203": "BIG_MUSHROOM",
    "415,209": "CHESTO_BERRY",
-   "179,195": "TINY_MUSHROOM",
-   "351,264": "CHESTO_BERRY",
+   "179,195": "BIG_MUSHROOM",
+   "351,264": "AGUAV_BERRY",
    "459,217": "CHESTO_BERRY",
-   "288,285": "LEPPA_BERRY",
-   "229,178": "LEPPA_BERRY",
+   "288,285": "APICOT_BERRY",
+   "229,178": "APICOT_BERRY",
    "332,192": "CHESTO_BERRY",
    "8,194": "PECHA_BERRY",
    "250,299": "SALAC_BERRY",
-   "422,374": "LEPPA_BERRY",
+   "422,374": "APICOT_BERRY",
    "375,197": "TINY_MUSHROOM",
-   "406,146": "CHESTO_BERRY",
+   "406,146": "AGUAV_BERRY",
    "259,287": "APICOT_BERRY",
-   "234,268": "APICOT_BERRY",
+   "234,268": "AGUAV_BERRY",
    "81,252": "PECHA_BERRY",
-   "356,314": "TINY_MUSHROOM",
+   "356,314": "BIG_MUSHROOM",
    "302,202": "CHESTO_BERRY",
    "419,275": "SALAC_BERRY",
-   "397,314": "APICOT_BERRY",
-   "404,265": "LEPPA_BERRY",
+   "397,314": "AGUAV_BERRY",
+   "404,265": "APICOT_BERRY",
    "68,218": "TINY_MUSHROOM",
    "61,235": "CHESTO_BERRY",
    "472,196": "LEPPA_BERRY",
    "390,223": "CHESTO_BERRY",
-   "116,259": "BIG_MUSHROOM",
+   "116,259": "LEPPA_BERRY",
    "443,308": "APICOT_BERRY",
    "475,189": "LEPPA_BERRY",
-   "344,229": "LEPPA_BERRY",
-   "378,305": "APICOT_BERRY",
-   "429,301": "APICOT_BERRY",
-   "28,191": "LEPPA_BERRY",
-   "237,255": "BIG_MUSHROOM",
+   "344,229": "APICOT_BERRY",
+   "378,305": "AGUAV_BERRY",
+   "429,301": "AGUAV_BERRY",
+   "28,191": "APICOT_BERRY",
+   "237,255": "LEPPA_BERRY",
    "417,229": "TINY_MUSHROOM",
    "467,174": "APICOT_BERRY",
    "354,374": "LEPPA_BERRY",
-   "256,236": "LEPPA_BERRY",
-   "225,250": "APICOT_BERRY",
-   "316,253": "APICOT_BERRY",
-   "394,142": "APICOT_BERRY",
-   "189,252": "APICOT_BERRY",
+   "256,236": "APICOT_BERRY",
+   "225,250": "AGUAV_BERRY",
+   "316,253": "AGUAV_BERRY",
+   "394,142": "AGUAV_BERRY",
+   "189,252": "AGUAV_BERRY",
    "457,185": "LEPPA_BERRY",
    "404,351": "APICOT_BERRY",
-   "365,327": "APICOT_BERRY",
+   "365,327": "AGUAV_BERRY",
    "88,161": "TINY_MUSHROOM",
    "414,165": "APICOT_BERRY",
-   "318,352": "TINY_MUSHROOM",
+   "318,352": "BIG_MUSHROOM",
    "414,179": "LEPPA_BERRY",
    "145,248": "TINY_MUSHROOM",
-   "462,150": "TINY_MUSHROOM",
-   "480,198": "APICOT_BERRY",
-   "413,261": "APICOT_BERRY",
+   "462,150": "BIG_MUSHROOM",
+   "480,198": "AGUAV_BERRY",
+   "413,261": "AGUAV_BERRY",
    "414,157": "TINY_MUSHROOM",
-   "430,297": "CHESTO_BERRY",
+   "430,297": "AGUAV_BERRY",
    "73,199": "TINY_MUSHROOM",
-   "86,209": "BIG_MUSHROOM",
-   "453,365": "LEPPA_BERRY",
+   "86,209": "LEPPA_BERRY",
+   "453,365": "APICOT_BERRY",
    "307,240": "APICOT_BERRY",
-   "364,169": "BIG_MUSHROOM",
-   "100,214": "LEPPA_BERRY",
+   "364,169": "LEPPA_BERRY",
+   "100,214": "APICOT_BERRY",
    "362,201": "APICOT_BERRY",
    "215,275": "PEARL",
    "331,357": "LEPPA_BERRY",
@@ -3064650,14 +3065147,14 @@
    "293,340": "TINY_MUSHROOM",
    "410,206": "LEPPA_BERRY",
    "100,200": "CHESTO_BERRY",
-   "157,190": "APICOT_BERRY",
+   "157,190": "AGUAV_BERRY",
    "249,183": "CHESTO_BERRY",
    "187,241": "TINY_MUSHROOM",
-   "185,201": "APICOT_BERRY",
+   "185,201": "AGUAV_BERRY",
    "284,286": "LEPPA_BERRY",
    "312,305": "CHESTO_BERRY",
    "409,358": "TINY_MUSHROOM",
-   "403,143": "LEPPA_BERRY",
+   "403,143": "APICOT_BERRY",
    "282,240": "STARDUST",
    "287,216": "STARDUST",
    "382,288": "LEPPA_BERRY",
@@ -3064665,34 +3065162,34 @@
    "72,174": "APICOT_BERRY",
    "211,191": "STARDUST",
    "282,218": "PEARL",
-   "369,312": "LEPPA_BERRY",
+   "369,312": "APICOT_BERRY",
    "181,235": "STARDUST",
    "188,305": "LIECHI_BERRY",
    "328,239": "TINY_MUSHROOM",
-   "400,208": "TINY_MUSHROOM",
-   "374,193": "LEPPA_BERRY",
+   "400,208": "BIG_MUSHROOM",
+   "374,193": "APICOT_BERRY",
    "220,268": "PEARL",
    "419,222": "LEPPA_BERRY",
    "217,187": "STARDUST",
    "184,235": "STARDUST",
    "89,225": "CHESTO_BERRY",
    "189,260": "STARDUST",
-   "316,186": "APICOT_BERRY",
-   "380,231": "APICOT_BERRY",
-   "410,171": "BIG_MUSHROOM",
-   "239,224": "BIG_MUSHROOM",
+   "316,186": "AGUAV_BERRY",
+   "380,231": "AGUAV_BERRY",
+   "410,171": "LEPPA_BERRY",
+   "239,224": "LEPPA_BERRY",
    "388,147": "CHESTO_BERRY",
    "286,353": "CHESTO_BERRY",
-   "64,185": "LEPPA_BERRY",
-   "437,196": "BIG_MUSHROOM",
-   "126,178": "BIG_MUSHROOM",
+   "64,185": "APICOT_BERRY",
+   "437,196": "LEPPA_BERRY",
+   "126,178": "LEPPA_BERRY",
    "313,240": "LEPPA_BERRY",
    "286,356": "LEPPA_BERRY",
-   "361,254": "BIG_MUSHROOM",
+   "361,254": "LEPPA_BERRY",
    "394,267": "TINY_MUSHROOM",
-   "322,275": "LEPPA_BERRY",
-   "483,172": "APICOT_BERRY",
-   "349,305": "TINY_MUSHROOM",
+   "322,275": "APICOT_BERRY",
+   "483,172": "AGUAV_BERRY",
+   "349,305": "BIG_MUSHROOM",
    "259,253": "CHESTO_BERRY",
    "427,372": "LEPPA_BERRY",
    "247,183": "APICOT_BERRY",
@@ -3064703,66 +3065200,66 @@
    "359,187": "LEPPA_BERRY",
    "421,195": "BIG_MUSHROOM",
    "348,197": "LIECHI_BERRY",
-   "304,245": "CHESTO_BERRY",
+   "304,245": "AGUAV_BERRY",
    "214,282": "STARDUST",
    "341,315": "LEPPA_BERRY",
    "404,202": "CHESTO_BERRY",
-   "389,201": "BIG_MUSHROOM",
-   "426,333": "CHESTO_BERRY",
+   "389,201": "LEPPA_BERRY",
+   "426,333": "AGUAV_BERRY",
    "21,202": "GANLON_BERRY",
    "205,197": "STARDUST",
-   "250,211": "APICOT_BERRY",
+   "250,211": "AGUAV_BERRY",
    "306,366": "APICOT_BERRY",
-   "457,229": "APICOT_BERRY",
+   "457,229": "AGUAV_BERRY",
    "72,260": "CHESTO_BERRY",
    "149,207": "PEARL",
    "315,374": "APICOT_BERRY",
    "424,348": "CHESTO_BERRY",
    "96,202": "TINY_MUSHROOM",
    "53,177": "TINY_MUSHROOM",
-   "42,167": "TINY_MUSHROOM",
-   "185,185": "APICOT_BERRY",
+   "42,167": "BIG_MUSHROOM",
+   "185,185": "AGUAV_BERRY",
    "422,319": "CHESTO_BERRY",
    "453,213": "BIG_MUSHROOM",
    "401,275": "CHESTO_BERRY",
    "172,228": "STARDUST",
-   "61,227": "BIG_MUSHROOM",
-   "68,271": "APICOT_BERRY",
+   "61,227": "LEPPA_BERRY",
+   "68,271": "AGUAV_BERRY",
    "13,197": "STARDUST",
    "187,189": "TINY_MUSHROOM",
    "223,262": "STARDUST",
    "152,175": "CHESTO_BERRY",
    "185,259": "LIECHI_BERRY",
-   "461,157": "LEPPA_BERRY",
+   "461,157": "APICOT_BERRY",
    "396,174": "TINY_MUSHROOM",
    "423,214": "BIG_MUSHROOM",
    "304,253": "BIG_MUSHROOM",
-   "50,185": "APICOT_BERRY",
+   "50,185": "AGUAV_BERRY",
    "380,227": "CHESTO_BERRY",
    "304,305": "TINY_MUSHROOM",
    "201,200": "PEARL",
    "243,192": "CHESTO_BERRY",
    "295,214": "TINY_MUSHROOM",
-   "391,244": "APICOT_BERRY",
+   "391,244": "AGUAV_BERRY",
    "393,304": "LEPPA_BERRY",
    "34,224": "STARDUST",
-   "74,228": "APICOT_BERRY",
+   "74,228": "AGUAV_BERRY",
    "421,232": "TINY_MUSHROOM",
-   "329,278": "LEPPA_BERRY",
+   "329,278": "APICOT_BERRY",
    "371,187": "APICOT_BERRY",
-   "275,204": "LEPPA_BERRY",
+   "275,204": "APICOT_BERRY",
    "251,168": "CHESTO_BERRY",
-   "373,235": "CHESTO_BERRY",
-   "447,171": "APICOT_BERRY",
+   "373,235": "AGUAV_BERRY",
+   "447,171": "AGUAV_BERRY",
    "283,263": "LEPPA_BERRY",
-   "143,223": "APICOT_BERRY",
+   "143,223": "AGUAV_BERRY",
    "446,364": "TINY_MUSHROOM",
    "323,228": "GANLON_BERRY",
    "407,199": "TINY_MUSHROOM",
    "305,371": "LEPPA_BERRY",
    "261,278": "TINY_MUSHROOM",
    "163,255": "TINY_MUSHROOM",
-   "92,225": "CHESTO_BERRY",
+   "92,225": "AGUAV_BERRY",
    "82,252": "STARDUST",
    "248,282": "CHESTO_BERRY",
    "451,258": "CHESTO_BERRY",
@@ -3064772,11 +3065269,11 @@
    "355,235": "APICOT_BERRY",
    "366,222": "CHESTO_BERRY",
    "165,298": "TINY_MUSHROOM",
-   "293,297": "LEPPA_BERRY",
+   "293,297": "APICOT_BERRY",
    "395,232": "APICOT_BERRY",
-   "40,191": "LEPPA_BERRY",
+   "40,191": "APICOT_BERRY",
    "130,187": "LEPPA_BERRY",
-   "401,316": "LEPPA_BERRY",
+   "401,316": "APICOT_BERRY",
    "10,200": "GANLON_BERRY",
    "367,245": "CHESTO_BERRY",
    "309,295": "TINY_MUSHROOM",
@@ -3064785,15 +3065282,15 @@
    "384,338": "LEPPA_BERRY",
    "236,186": "PEARL",
    "56,173": "APICOT_BERRY",
-   "25,198": "APICOT_BERRY",
+   "25,198": "AGUAV_BERRY",
    "133,177": "CHESTO_BERRY",
    "64,171": "CHESTO_BERRY",
    "395,159": "CHESTO_BERRY",
    "191,236": "PEARL",
    "117,196": "TINY_MUSHROOM",
-   "106,221": "APICOT_BERRY",
+   "106,221": "AGUAV_BERRY",
    "428,165": "TINY_MUSHROOM",
-   "87,195": "TINY_MUSHROOM",
+   "87,195": "BIG_MUSHROOM",
    "144,204": "PEARL",
    "174,200": "CHESTO_BERRY",
    "192,250": "PEARL",
@@ -3064802,11 +3065299,11 @@
    "438,169": "TINY_MUSHROOM",
    "238,214": "TINY_MUSHROOM",
    "323,270": "CHESTO_BERRY",
-   "396,165": "LEPPA_BERRY",
+   "396,165": "APICOT_BERRY",
    "117,173": "CHESTO_BERRY",
    "379,323": "CHESTO_BERRY",
    "63,179": "TINY_MUSHROOM",
-   "368,174": "APICOT_BERRY",
+   "368,174": "AGUAV_BERRY",
    "304,360": "LEPPA_BERRY",
    "437,193": "LEPPA_BERRY",
    "155,216": "STARDUST",
@@ -3064815,149 +3065312,149 @@
    "223,223": "PEARL",
    "229,240": "PEARL",
    "219,186": "STARDUST",
-   "60,219": "CHESTO_BERRY",
+   "60,219": "AGUAV_BERRY",
    "394,148": "CHESTO_BERRY",
-   "337,275": "BIG_MUSHROOM",
+   "337,275": "LEPPA_BERRY",
    "307,184": "CHESTO_BERRY",
    "348,241": "APICOT_BERRY",
-   "264,226": "APICOT_BERRY",
-   "11,176": "LEPPA_BERRY",
-   "45,181": "TINY_MUSHROOM",
+   "264,226": "AGUAV_BERRY",
+   "11,176": "APICOT_BERRY",
+   "45,181": "BIG_MUSHROOM",
    "237,203": "STARDUST",
    "43,214": "GANLON_BERRY",
-   "383,166": "TINY_MUSHROOM",
-   "379,298": "APICOT_BERRY",
-   "328,240": "APICOT_BERRY",
-   "446,152": "APICOT_BERRY",
-   "376,318": "LEPPA_BERRY",
-   "102,189": "APICOT_BERRY",
-   "344,277": "LEPPA_BERRY",
-   "463,206": "CHESTO_BERRY",
+   "383,166": "BIG_MUSHROOM",
+   "379,298": "AGUAV_BERRY",
+   "328,240": "AGUAV_BERRY",
+   "446,152": "AGUAV_BERRY",
+   "376,318": "APICOT_BERRY",
+   "102,189": "AGUAV_BERRY",
+   "344,277": "APICOT_BERRY",
+   "463,206": "AGUAV_BERRY",
    "284,272": "TINY_MUSHROOM",
    "369,320": "TINY_MUSHROOM",
    "71,212": "LEPPA_BERRY",
    "291,250": "TINY_MUSHROOM",
-   "346,349": "TINY_MUSHROOM",
+   "346,349": "BIG_MUSHROOM",
    "74,206": "CHESTO_BERRY",
-   "343,196": "LEPPA_BERRY",
-   "283,351": "BIG_MUSHROOM",
+   "343,196": "APICOT_BERRY",
+   "283,351": "LEPPA_BERRY",
    "58,263": "STARDUST",
    "187,208": "STARDUST",
    "400,186": "LEPPA_BERRY",
    "168,194": "CHESTO_BERRY",
    "224,229": "STARDUST",
-   "391,343": "APICOT_BERRY",
-   "420,225": "APICOT_BERRY",
+   "391,343": "AGUAV_BERRY",
+   "420,225": "AGUAV_BERRY",
    "164,177": "TINY_MUSHROOM",
-   "242,216": "APICOT_BERRY",
-   "105,198": "LEPPA_BERRY",
+   "242,216": "AGUAV_BERRY",
+   "105,198": "APICOT_BERRY",
    "317,355": "CHESTO_BERRY",
    "289,197": "CHESTO_BERRY",
-   "386,332": "CHESTO_BERRY",
-   "229,253": "APICOT_BERRY",
-   "269,197": "APICOT_BERRY",
+   "386,332": "AGUAV_BERRY",
+   "229,253": "AGUAV_BERRY",
+   "269,197": "AGUAV_BERRY",
    "245,210": "LEPPA_BERRY",
    "292,352": "CHESTO_BERRY",
    "437,192": "TINY_MUSHROOM",
-   "256,194": "BIG_MUSHROOM",
-   "313,350": "LEPPA_BERRY",
+   "256,194": "LEPPA_BERRY",
+   "313,350": "APICOT_BERRY",
    "232,209": "STARDUST",
-   "227,182": "LEPPA_BERRY",
+   "227,182": "APICOT_BERRY",
    "265,187": "CHESTO_BERRY",
    "303,246": "CHESTO_BERRY",
-   "254,297": "CHESTO_BERRY",
-   "338,232": "TINY_MUSHROOM",
+   "254,297": "AGUAV_BERRY",
+   "338,232": "BIG_MUSHROOM",
    "301,288": "FULL_HEAL",
    "310,399": "TINY_MUSHROOM",
-   "473,183": "APICOT_BERRY",
+   "473,183": "AGUAV_BERRY",
    "290,365": "LEPPA_BERRY",
    "286,208": "TINY_MUSHROOM",
-   "390,280": "APICOT_BERRY",
+   "390,280": "AGUAV_BERRY",
    "351,242": "GANLON_BERRY",
    "432,308": "CHESTO_BERRY",
    "435,160": "CHESTO_BERRY",
    "283,270": "CHESTO_BERRY",
    "269,244": "TINY_MUSHROOM",
    "449,268": "LEPPA_BERRY",
-   "248,193": "LEPPA_BERRY",
-   "363,202": "LEPPA_BERRY",
+   "248,193": "APICOT_BERRY",
+   "363,202": "APICOT_BERRY",
    "322,297": "TINY_MUSHROOM",
-   "426,222": "CHESTO_BERRY",
+   "426,222": "AGUAV_BERRY",
    "340,264": "TINY_MUSHROOM",
    "74,216": "TINY_MUSHROOM",
-   "314,195": "APICOT_BERRY",
+   "314,195": "AGUAV_BERRY",
    "432,385": "APICOT_BERRY",
    "320,247": "APICOT_BERRY",
    "399,148": "STARDUST",
    "335,226": "TINY_MUSHROOM",
    "474,180": "CHESTO_BERRY",
-   "405,332": "BIG_MUSHROOM",
+   "405,332": "LEPPA_BERRY",
    "347,213": "LEPPA_BERRY",
    "348,326": "TINY_MUSHROOM",
    "430,287": "APICOT_BERRY",
-   "378,196": "LEPPA_BERRY",
+   "378,196": "APICOT_BERRY",
    "414,184": "CHESTO_BERRY",
    "322,359": "LEPPA_BERRY",
    "73,242": "APICOT_BERRY",
    "84,212": "CHESTO_BERRY",
    "88,187": "TINY_MUSHROOM",
    "58,186": "CHESTO_BERRY",
-   "463,209": "TINY_MUSHROOM",
-   "344,339": "LEPPA_BERRY",
+   "463,209": "BIG_MUSHROOM",
+   "344,339": "APICOT_BERRY",
    "370,159": "TINY_MUSHROOM",
-   "415,182": "APICOT_BERRY",
+   "415,182": "AGUAV_BERRY",
    "273,163": "LEPPA_BERRY",
-   "70,197": "LEPPA_BERRY",
-   "332,191": "APICOT_BERRY",
+   "70,197": "APICOT_BERRY",
+   "332,191": "AGUAV_BERRY",
    "332,259": "CHESTO_BERRY",
    "323,218": "APICOT_BERRY",
    "399,298": "CHESTO_BERRY",
    "355,351": "TINY_MUSHROOM",
    "414,342": "TINY_MUSHROOM",
    "120,208": "TINY_MUSHROOM",
-   "345,361": "APICOT_BERRY",
-   "411,211": "APICOT_BERRY",
+   "345,361": "AGUAV_BERRY",
+   "411,211": "AGUAV_BERRY",
    "352,216": "TINY_MUSHROOM",
-   "437,347": "APICOT_BERRY",
+   "437,347": "AGUAV_BERRY",
    "396,143": "BIG_MUSHROOM",
    "469,211": "TINY_MUSHROOM",
-   "342,338": "APICOT_BERRY",
-   "409,285": "APICOT_BERRY",
+   "342,338": "AGUAV_BERRY",
+   "409,285": "AGUAV_BERRY",
    "444,154": "TINY_MUSHROOM",
    "240,193": "PEARL",
-   "433,352": "LEPPA_BERRY",
+   "433,352": "APICOT_BERRY",
    "443,376": "TINY_MUSHROOM",
-   "407,334": "BIG_MUSHROOM",
+   "407,334": "LEPPA_BERRY",
    "383,203": "LEPPA_BERRY",
    "305,286": "LEPPA_BERRY",
    "414,350": "CHESTO_BERRY",
    "441,155": "LEPPA_BERRY",
-   "459,377": "BIG_MUSHROOM",
-   "340,180": "LEPPA_BERRY",
-   "450,191": "TINY_MUSHROOM",
+   "459,377": "LEPPA_BERRY",
+   "340,180": "APICOT_BERRY",
+   "450,191": "BIG_MUSHROOM",
    "150,224": "TINY_MUSHROOM",
    "422,150": "APICOT_BERRY",
    "411,207": "TINY_MUSHROOM",
-   "270,269": "BIG_MUSHROOM",
+   "270,269": "LEPPA_BERRY",
    "190,258": "STARDUST",
-   "422,208": "APICOT_BERRY",
-   "410,325": "CHESTO_BERRY",
+   "422,208": "AGUAV_BERRY",
+   "410,325": "AGUAV_BERRY",
    "417,185": "APICOT_BERRY",
    "464,229": "LEPPA_BERRY",
-   "300,255": "BIG_MUSHROOM",
+   "300,255": "LEPPA_BERRY",
    "310,251": "STARDUST",
    "127,248": "TINY_MUSHROOM",
    "454,275": "TINY_MUSHROOM",
-   "443,326": "CHESTO_BERRY",
+   "443,326": "AGUAV_BERRY",
    "330,181": "CHESTO_BERRY",
    "372,284": "LEPPA_BERRY",
    "459,175": "TINY_MUSHROOM",
-   "384,235": "TINY_MUSHROOM",
+   "384,235": "BIG_MUSHROOM",
    "464,192": "APICOT_BERRY",
    "335,269": "CHESTO_BERRY",
-   "447,358": "APICOT_BERRY",
+   "447,358": "AGUAV_BERRY",
    "130,209": "CHESTO_BERRY",
-   "425,222": "LEPPA_BERRY",
+   "425,222": "APICOT_BERRY",
    "147,206": "PEARL",
    "460,277": "BIG_MUSHROOM",
    "396,368": "LEPPA_BERRY",
@@ -3064965,10 +3065462,10 @@
    "462,233": "TINY_MUSHROOM",
    "410,352": "LEPPA_BERRY",
    "354,291": "CHESTO_BERRY",
-   "370,299": "APICOT_BERRY",
+   "370,299": "AGUAV_BERRY",
    "334,218": "TINY_MUSHROOM",
    "238,201": "STARDUST",
-   "296,335": "APICOT_BERRY",
+   "296,335": "AGUAV_BERRY",
    "342,335": "TINY_MUSHROOM"
   },
   "picnic": true
@@ -3065247,7 +3065744,7 @@
    "cccccccccccccccccccccccccccccccccN........Nccccccccccooccccocooo........c.....cccccccccc.....ccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccc/...ccc...cc.......cccccccccoccoooooco..cooo.........ccc.coccccc....ccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccc.....ccc............cccccccccccoocooooocc....oco..........occcccc...ccccccccccccc.ccccccccccccc",
-   "cccccccccccccccccccccccccc....ccccc..cc.....Ncccccccccccooocccc...../ccco..........ccccccc...ccccccccccccc..cc...ccccccc",
+   "cccccccccccccccccccccccccc....ccccc..cc.....Ncccccccccccooocccc...../ccco..........ccccccc...ccccccccccccc..cc..^ccccccc",
    "ccccccccccccccccccccccccc.....ccc.c.....cc...coccccooccccoco...........ccc.........ccccccc...cccccccccccccc......ccccccc",
    "cccccccccccccccccccccccc.....cc.....cc..ccccoocccccoccccccc...NNccc......cc........occccccc...ccccccccccc.....cccccccccc",
    "cccccccccccccccccccccccc.....cc...c.//...ccooocccccccccccccc..ccccccc.....ccc......cccccccc....cc...........cccccccccccc",
@@ -3065257,7 +3065754,7 @@
    "ccccccccccccccccccccc........cccccccccocccccccccccoccccccccccccccccc.....cccc.......cccccccccccccccccccccccccccccccccccc",
    "cccccccccccccc..............ccccc.ccccccccccccccocccccccccccccccccc..c......ccc.....Nccccccccccccccccccccccccccccccccccc",
    "ccccccccccccc.............cccccc...cccccccccccccccccccccccccccccccc.../..............ccccccccccccccccccccccccccccccccccc",
-   "cccccccccccc............/cccccc...N.cccc.cc..cccccccccccccccc.c..ccc.cc...........c.cccccccccccccccccccccccccccccccccccc",
+   "cccccccccccc............/cccccc...N^cccc.cc..cccccccccccccccc.c..ccc.cc...........c.cccccccccccccccccccccccccccccccccccc",
    "ccccccccccc............cccccc......ccccc.ccc...ccccccccc/ccc.........cccc...cc....cccccccccccccccccccccccccccccccccccccc",
    "cccccccccc..............cccc......cccccc.ccc......cccccN...cc....c.cNccccc..cc....cccccccccccccccccccccccccccccccccccccc",
    "cccccccccN.........c.c..ccc.....cc.N/ccc..ccccN....cccc.....cc.ccccccccccc......cccccccccccccccccccccccccccccccccccccccc",
@@ -3065281,7 +3065778,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccc.c..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccc.c.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccc..c.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccc..cN^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc..c.^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccc.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -3065771,160 +3066268,6 @@
      "flag": "pd_kt_chilling_waterhead_6"
     }
    },
-   [
-    {
-     "text": "Fezandipiti",
-     "action": "EVENT",
-     "_look": "mon:1016",
-     "event": {
-      "flag": "pd_kt_fezan",
-      "heal": true,
-      "battle": {
-       "name": "Fezandipiti",
-       "class": "POKEMON",
-       "sprite": "mon:1016",
-       "team": [
-        1016
-       ],
-       "levels": [
-        35
-       ],
-       "rewards": {
-        "balls": 3
-       },
-       "is_boss_battle": true,
-       "no_catch": true,
-       "dialogue": {
-        "player_won": [
-         "Fezandipiti shrank back down and fled! It dropped the Hearthflame Mask. Carmine picks it up, to keep it safe at the house for now."
-        ],
-        "player_lost": [
-         "The huge Fezandipiti is too strong... Heal up and try again."
-        ]
-       },
-       "titan": 2,
-       "totem": {
-        "aura": {
-         "SPE": 1
-        }
-       },
-       "battle_options": {
-        "double": true,
-        "partner": {
-         "name": "Carmine",
-         "class": "PKMN_TRAINER",
-         "sprite": "carmine.png",
-         "team": [
-          262,
-          877,
-          542,
-          38,
-          1013
-         ],
-         "levels": [
-          33,
-          33,
-          34,
-          34,
-          35
-         ]
-        }
-       },
-       "movesets": {
-        "1016": [
-         "QUICK-ATTACK",
-         "WING-ATTACK",
-         "POISON-JAB",
-         "DAZZLING-GLEAM"
-        ]
-       }
-      }
-     },
-     "_from_event": "kitakami_fezandipiti",
-     "condition": [
-      "pd_kt_hint_fez",
-      "not:pd_kt_fezan",
-      "not:beat_paldea_champion"
-     ],
-     "color": "RED"
-    },
-    {
-     "text": "Fezandipiti",
-     "action": "EVENT",
-     "_look": "mon:1016",
-     "event": {
-      "flag": "pd_kt_fezan",
-      "heal": true,
-      "battle": {
-       "name": "Fezandipiti",
-       "class": "POKEMON",
-       "sprite": "mon:1016",
-       "team": [
-        1016
-       ],
-       "levels": [
-        85
-       ],
-       "rewards": {
-        "balls": 3
-       },
-       "is_boss_battle": true,
-       "no_catch": true,
-       "dialogue": {
-        "player_won": [
-         "Fezandipiti shrank back down and fled! It dropped the Hearthflame Mask. Carmine picks it up, to keep it safe at the house for now."
-        ],
-        "player_lost": [
-         "The huge Fezandipiti is too strong... Heal up and try again."
-        ]
-       },
-       "titan": 2,
-       "totem": {
-        "aura": {
-         "SPE": 1
-        }
-       },
-       "battle_options": {
-        "double": true,
-        "partner": {
-         "name": "Carmine",
-         "class": "PKMN_TRAINER",
-         "sprite": "carmine.png",
-         "team": [
-          262,
-          877,
-          542,
-          38,
-          1013
-         ],
-         "levels": [
-          70,
-          71,
-          72,
-          72,
-          74
-         ]
-        }
-       },
-       "movesets": {
-        "1016": [
-         "CROSS-POISON",
-         "PLAY-ROUGH",
-         "DUAL-WINGBEAT",
-         "DAZZLING-GLEAM"
-        ]
-       }
-      }
-     },
-     "_from_event": "kitakami_fezandipiti_strong",
-     "condition": [
-      "pd_kt_hint_fez",
-      "not:pd_kt_fezan",
-      "beat_paldea_champion"
-     ],
-     "color": "RED"
-    }
-   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -3065954,6 +3066297,14 @@
    "40,103": [
     400,
     231
+   ],
+   "35,51": [
+    398,
+    177
+   ],
+   "112,41": [
+    478,
+    170
    ]
   },
   "fog3d": {
@@ -3080578,7 +3080929,7 @@
    "150,91": "PECHA_BERRY",
    "14,97": "EVERSTONE",
    "101,100": "CHERI_BERRY",
-   "93,20": "LEPPA_BERRY",
+   "93,20": "FIGY_BERRY",
    "30,86": "FLOAT_STONE",
    "47,38": "ORAN_BERRY",
    "40,116": "EVERSTONE",
@@ -3080587,9 +3080938,9 @@
    "62,51": "SITRUS_BERRY",
    "63,110": "FLOAT_STONE",
    "135,98": "EVERSTONE",
-   "80,21": "SITRUS_BERRY",
+   "80,21": "AGUAV_BERRY",
    "108,136": "CHERI_BERRY",
-   "126,76": "SITRUS_BERRY",
+   "126,76": "AGUAV_BERRY",
    "144,89": "CHESTO_BERRY",
    "42,67": "ORAN_BERRY",
    "136,110": "CHERI_BERRY",
@@ -3080603,7 +3080954,7 @@
    "37,134": "STAR_PIECE",
    "32,54": "WATER_STONE",
    "26,88": "FLOAT_STONE",
-   "99,12": "SITRUS_BERRY",
+   "99,12": "AGUAV_BERRY",
    "98,120": "ASPEAR_BERRY",
    "89,109": "LEPPA_BERRY",
    "36,86": "RARE_BONE",
@@ -3080729,7 +3081080,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccccccccccc^....cc.................ccccc...........................................................................................................................c.....ccc...........................................................................................................................................................................ccc................................................cccccoocoooooooooocooooooooocooooooooo",
    "ccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccccccccccc^....cc................cccccc......................................................................................................................ccccc.....ccc.....................................................c.........................................................................................................................................................................cccccoocoooooooooocooooooooocooooooooo",
    "cccccccccccccccccccccccccccccccccccccccccccc.ccccccccccccccccccccccccccccccccc^.......................cc.ccc......................................................................................................................c.........cc...............................................................................cc...........................................................................................................................c...................ccccooocooooooooocoooooooooocooooooooo",
-   "cccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccccccccc^...............cc...........................................................................................................N..................cccc..........cc...............................................................................cc.N...............................................................................................................................c.............ccccooocooooooooocoooooooooocooooooooo",
+   "cccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccccccccc^...............cc...........................................................................................................N..................cccc..........cc.................N.............................................................cc.N...............................................................................................................................c.............ccccooocooooooooocoooooooooocooooooooo",
    "ccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccc^...............cc.............................................................................................................................cc..c.........ccc...............................................................................cc..........................................................................................................................ccccc.cc.............ccccooocooooooooocoooooooooocooooooooo",
    "ccccccccccccccccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccc^.............................................................................................................................................c.............cccc........................................................................................................................................................................................................ccc......cccc...........ccccooocooooooooocoooooooooocooooooooo",
    "cccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccc^....................................................................ccc.....N............................................................................ccccccc.......................................................................................................................................................................................................cc.........ccccccccccccc.ccccooocooooooooocoooooooooocooooooooo",
@@ -3081014,7 +3081365,7 @@
    "cc.............................................ccccc...c............c.........cc....................cc..................................................................................................................................................................................................ccccccccccccccccccc......................cccc.......................cccc.....ccccccc...............ccccccccccccc...cccccccccccccccccccccccoooooooocoooooooooooocooooooooooocoooooooooooocooooooooooocooooooo",
    "cc.............................................ccccc...c............c..........c...............................................................................................................................................cc........................................................................ccccccccccccccccc........................cccc.......................cccc..cccccccc................cccccccccccccc...cccccccccccccccccccccccoooooocoooooooooooocooooooooooocoooooooooooocooooooooooocoooooooo",
    "cc.............................................cccc...c.............c.ccc......c.....................................................N....................................................................................................................................................................cccccccccccccc...........................cccc..................cc.ccccccccccccccc...............ccccccccccccccccc..ccccccccccccccccccccccoooooccooooooooooocoooooooooooocooooooooooocoooooooooooocoooooooo",
-   "cc............................................cccc....c.............c..ccc..N.N..........................................................................................................................................................................................................................Ncccccccccccc...............................ccc.............cccccccccccccccccccc...............cccccccccccccccccccc..ccccccccccccccccccccccooocooooooooooooocooooooooooocoooooooooooccooooooooooocooooooooo",
+   "cc............................................cccc....c..N..........c..ccc..N.N..........................................................................................................................................................................................................................Ncccccccccccc...............................ccc.............cccccccccccccccccccc...............cccccccccccccccccccc..ccccccccccccccccccccccooocooooooooooooocooooooooooocoooooooooooccooooooooooocooooooooo",
    ".ccc..........................................cccc..................cccccccc...c..................................................../ccccc..................................................................................................................................................cc...........cccc...ccccc.................................cc/c.ccccccccccccccccccccccccccccc...............cccccccccccccccccccccc..cccccccccccccccccccccooocoooooooooooocoooooooooooocooooooooooocooooooooooocoooooooooo",
    "...c..cc.....................................ccccc....c.....N.........ccccccc.c....................................................c/..ccccc............cc...............................................................................................................................................cccc.........................................../cccccccccccccccccccccccccccccccc.............cccccccccccccccccccccccccccccccccccccccccccccccocoooooooooooocoooooooooooocooooooooooocoooooooooooocoooooooooo",
    "......cc......................................cccc....c..........cc...ccccccccc...c................................................c....cc.c.........c....cccc.........................................................................................................................................ccccccc........................................../..ccccccccccccccccccccccccccccccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooocoooooooooooccooooooooooocooooooooooocooooooooooo",
@@ -3081077,7 +3081428,7 @@
    "ccccccccc..............................................................................................cccc..............................ccccccc.......cccc........ccc...cc..........cccccccccccccccN.................................ccccccc...................cccc...............................ccccccccc..................................................c..ccccccccccccc................................................................ccccccccccccccccccccccccccccccccccccccccccccccccoooooooooocooooooooooo",
    "ccccc.................................................................................................ccccccc.............................c.cc..........ccc...............cccc.......cccccccccccccccc..............................c.cccccccc...................cccc................................ccccccccc...................................................cccccccccc.cc...c..............................................................ccccccccccccccccccccccccccccccccccccccccccccccccoooooooocoooooooooooo",
    "ccccc..................................................................................................cccccc...............................cc............c................ccc.......cccccccccccccccc................................cccccccccc.................ccccc................................ccccccccc................................................ccccccccccc..cc..c...............................................................cccccccccccccccccccccccccccccccccccccccccccccccccooooooocoooooooooooo",
-   "cccccc.c.............................................................................................cccccc............................c...................................cc........cccc..ccccccccccc..............................cccccccccccccc..............ccccc...............................ccccccccccc...............................................ccccccccc..c....cc................................................................cccccccccccccccccccccccccccccccccccccccccccccccccooooocooooooooooooc",
+   "cccccc.c.............................................................................................cccccc............................c.N.................................cc........cccc..ccccccccccc..............................cccccccccccccc..............ccccc...............................ccccccccccc...............................................ccccccccc..c....cc................................................................cccccccccccccccccccccccccccccccccccccccccccccccccooooocooooooooooooc",
    "cc....................................................................................................cccccc......................................................c.........c........ccc....cccccccc.c............................c.cccccccccccccccc...cc........ccccc..............................cccccccccccc...........................................ccccccccccc.c.cc......c...............................................................ccccccccccc.cccccccccccccccccccccccccccccccccccccooocoooooooooooooc",
    "cc........................................................../..........................................ccccc........................................cc........cc.cc.........c.......ccc.....cccccc....c...............ccccc../.c....cccccccccccccccccccc.........ccccc.............................cccccccccccccc.........................................cccccccccccc.c....c.cc.................................................................ccccccccccc..cccccccccccccccccccccccccccccccccccccocoooooooooooocco",
    "cccc...................................................................................................cccc.........................................cc.......cccccc.........c......cccc.....cccccc......c...........ccccccc.c/ccccc.cccccccccccccccc..............ccccc............................ccccccccccccccc......................................cccccccccccc.....cc.c....c................................................................ccccccccccc..cccccccccccccccccccccccccccccccccccccooooooooooooocoo",
@@ -3081306,6 +3081657,22 @@
       "WATER_TERA_SHARD": 16
      },
      "flag": "pd_tr_savanna_biome_129"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_tr_savanna_biome_132",
+    "event": {
+     "lines": [
+      "You found Berry Sweet!"
+     ],
+     "gift_item": {
+      "BERRY_SWEET": 1
+     },
+     "flag": "pd_tr_savanna_biome_132"
     }
    },
    {
@@ -3083055,6 +3083422,22 @@
     }
    },
    {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_tr_savanna_biome_134",
+    "event": {
+     "lines": [
+      "You found Love Sweet!"
+     ],
+     "gift_item": {
+      "LOVE_SWEET": 1
+     },
+     "flag": "pd_tr_savanna_biome_134"
+    }
+   },
+   {
     "text": "Pokemon Center",
     "action": "HEAL",
     "_look": "sheet:b2_c78.png"
@@ -3084016,6 +3084399,22 @@
       "MAX_REVIVE": 1
      },
      "flag": "pd_tr_savanna_biome_20"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_tr_savanna_biome_133",
+    "event": {
+     "lines": [
+      "You found Berry Sweet!"
+     ],
+     "gift_item": {
+      "BERRY_SWEET": 1
+     },
+     "flag": "pd_tr_savanna_biome_133"
     }
    },
    {
@@ -3086631,7 +3087030,7 @@
    "cc............................oooooooo....cccc........c.............................ccc.....ccc.....ccccc.......ccc............ccc.........................cccc.c...........cc......cccc....cc.............................cc...c...........ccc.cc...cccccc.....................cc...cocc...............................ccc................................cccc...................cccocoocooooooooooooocoooooooooooocoooooooooooocoooooooooooocooooooooooooocooooooooooocoooooooooooccooooooooooocoooooooooooocooooo",
    "cc............................oooooooocc.ccccc........ccc...........................cccc....cccccc................c............ccc.........................cccc.c...........c....cccc........cc.............................c...c...........ccc.......ccccccc...................c...cccc................................occ...............................cccc..c.................ccccoooocoooooooooooocooooooooooooocoooooooooooocooooooooooooccoooooooooooccooooooooooocoooooooooooocooooooooooocooooooooooocooooo",
    "cc............................oooooooooccccccc........ccc....................ccN.....c.c....cccccccc.......................................................ccc..cc.........cc..cccccccc........c.............................c..c...........c.c........ccccccc..................c..ccocc................................cc................................ccc......................cccooooocooooooooooooccoooooooooooccoooooooooooocoooooooooooocoooooooooooocooooooooooocoooooooooooocooooooooooocoooooooooooocoooo",
-   "cc............................ooooooooooccccc........................................c.cc..ccccccccc........................................c..............cccc..c.........c..ccccc....c.........ccc.........................c...c....c..................ccccc..............c...c..cccc.................................cc.............................c..ccc......................ccccooooocoooooooooooocoooooooooooocooooooooooooocoooooooooooocoooooooooooocooooooooooocoooooooooooocooooooooooocooooooooooocoooo",
+   "cc............................ooooooooooccccc........................................c.cc..ccccccccc........................................c..............cccc..c.........c..ccccc....c.........ccc.........................c...c....c..................ccccc............N.c...c..cccc.................................cc.............................c..ccc......................ccccooooocoooooooooooocoooooooooooocooooooooooooocoooooooooooocoooooooooooocooooooooooocoooooooooooocooooooooooocooooooooooocoooo",
    "cc.............................oooooooocccccc...........................................c..cccccccccc.........cc...........................................ccccc.c........c..ccc........c..........ccc.......ccc.............cc..c....c.c................ccccc............cc....c..cccc.................................cc............................cccccc.......................ccccoooooocoooooooooooocoooooooooooocoooooooooooocooooooooooooocooooooooooocoooooooooooocooooooooooocoooooooooooocooooooooooocooo",
    "cc.............................oooooooooccccc........................cc.............c...c.ccccccccccccc......ccc............................................cccc.ccc....ccc.cc...........ccc.........ccc....cccc........c.....c..c........................cccc..........ccccc...c..cccc..................................cc...........................cccccc.......................cccooooooocoooooooooooocooooooooooooocoooooooooooocoooooooooooocoooooooooooocoooooooooooccooooooooooocooooooooooocooooooooooocooo",
    "cc.............................ooooooooocccccc.......................c..............c..c...ccccccccccc.....cccc............................................c.ccc...cccccc..ccc............cccccc.......cc...cccc.......cc.....c.....cc....................cccc..........ccccc.......//....................................cc.........................cccccc........................cccoooooooocoooooooooooocoooooooooooocooooooooooooocoooooooooooocooooooooooocoooooooooooocooooooooooocoooooooooooocooooooooooocoo",
@@ -3086640,7 +3087039,7 @@
    "cc...............................ooooooooccccccc............ccc.c.................c...ccc.......cccc..................N.........................................ccc/ccccccc........................cc.....cc............ccc....c..c......................cccc...................c...ccoc....................................cc......................c.............................ccoooooooooooocooooooooooooocoooooooooooocoooooooooooocoooooooooooocooooooooooocoooooooooooocooooooooooocoooooooooooocoooooooooooc",
    "cc...............................ooooooooocccccccc...........c...................c....c.cc........cc.........................cc..................................../cccc............................c/.....c............cc.....c..c......................ccc....................c...ccoc....................................c.....................................................cococoooooooooocoooooooooooocoooooooooooocooooooooooooocoooooooooooocooooooooooocooooooooooocoooooooooooocooooooooooocoooooooooooo",
    "cc................................oooooooocccccccccc............................c....cc..cc...................cccc.........cccc..............ccccc................c.c...............cc..............c/c.....c..................c..c.............c.......ccc....................c....ccoc....................................cc....................................................ccccccocoooooooocoooooooooooocoooooooooooocoooooooooooocoooooooooooocoooooooooooocooooooooooocooooooooooocoooooooooooocooooooooooo",
-   "cc................................oooooooooccccccccc..........................cc....cccc..cc................ccccccccc......ccc....................cccccc............ccc.............cccc............./cc....c..................c..c.....................ccc...................cc.....coc....................................ccc...................................................cccccccccooooooocooooooooooooccoooooooooooocoooooooooooocoooooooooooocooooooooooocooooooooooocoooooooooooocoooooooooooccoooooooooo",
+   "cc................................oooooooooccccccccc..........................cc....cccc..cc................ccccccccc......ccc....................cccccc............ccc.............cccc............./cc....c.N................c..c.....................ccc...................cc.....coc....................................ccc...................................................cccccccccooooooocooooooooooooccoooooooooooocoooooooooooocoooooooooooocooooooooooocooooooooooocoooooooooooocoooooooooooccoooooooooo",
    "cc.................................oooooooooccccccccc................ccccccccc......ccccc..ccc............cccccccccccc.......c....................cccccc..c.c.......ccc............cccc................ccc...c.................c..c.....................ccc...................c......coc.....................................oc....................................................cccccccccooooooocooooooooooooocoooooooooooocoooooooooooocooooooooooocoooooooooooocooooooooooocoooooooooooocooooooooooocoooooooooo",
    "cc.................................oooooooooocccccccccccccccccccccccc..............ccc..cc....cccccc.cccccccccc......cc...........................ccccccccc.................................ccc.........ccc..c.................c..c.....................ccc..................cc.....cccc.....................................cccc..................................................cccccccccccoooooocoooooooooooocooooooooooooocoooooooooooocooooooooooocooooooooooocoooooooooooccooooooooooocoooooooooooocooooooooo",
    "cc..................................oooooooooocccccc.....................c.......ccc.....ccc........cccccccccc....../.ccc.....cccc.................cccccccc.cccc...............c............cc.............c..c................cc.cc...................cccc................ccc.....ccoc.......................................cccc.................................................cccccccccccooooooocoooooooooooocoooooooooooocoooooooooooocooooooooooocoooooooooooocoooooooooooocooooooooooocooooooooooocooooooooo",
@@ -3086758,7 +3087157,7 @@
    ".cccccccc........c......ccc......................................................c..............N.....cccc/cccccc.............cccccccc...............ccc....................cc.cc......ccccc.......cccc...............c...ccccccccoooooooooccccccccccccc...........cccccccccccccccccccccccccccccccccc..................................................cccccc................c...ccc..........oocc......ccc.....................................cc.....ccoooooooocoooooooooocooooooooooocoooooooooocoooooooooocooooo",
    ".c...............c......cccc..............cc..........................................................cccc/ccccc...........ccccccccc..................cc........c............cc.................ccc...................cc..ccccccccooooooocccccccccccccc.........cc.ccccccccccccccccccccccccccccccccccc.....................................cc..........cccccc................c....ccc........ooccc......cccc......................................c.....coooooooocooooooooooocoooooooooocoooooooooocooooooooooocoooo",
    ".c..cc...........cc......ccc.........................................................................ccccc/cccc...........ccccccccc.....c..............cc.......cccc..........ccccccc.........ccc......................c..ccc..cccooooooccccccccccccccc.........cc..ccccccccccccccccccccccccccccccccccc................................................cccccc................c....cccc......co..........ccccc.....................................c....ccoccoooooocoooooooooocoooooooooocooooooooooocoooooooooocoooo",
-   ".c...c............c......ccc.....................cc.................................................cccccc...............ccccccccc.....cc..c...........cc.......c.cc.................ccccc..ccc.........................c.......cccoooocccccccccccccccc..cccccccc..ccccccccccccc...cccccccccccccccccccc.....c...cc...................................ccccc...................c....c.ccc.....oo............c.cccc.c.....................................ccooooooooocoooooooooocooooooooooocoooooooooocoooooooooocoooo",
+   ".c...c............c......ccc.....................cc.................................................cccccc...............ccccccccc.....cc..c...........cc.......cNcc.................ccccc..ccc.........................c.......cccoooocccccccccccccccc..cccccccc..ccccccccccccc...cccccccccccccccccccc.....c...cc...................................ccccc...................c....c.ccc.....oo............c.cccc.c.....................................ccooooooooocoooooooooocooooooooooocoooooooooocoooooooooocoooo",
    "...................c......ccc....cc/ccc..........ccc...............................................cccccc...............ccccccccc.......c..cc...........c.........cc......................ccc...........................ccc......ccccoccccccccccccccccccccccccccc.ccccccccc...........ccccccccccccccccc....cc...ccc...........................c.......cccc...................c....c..cc....cooc..............cocccc............................/.......ccooooooooocooooooooooocoooooooooocoooooooooocooooooooooocooo",
    "...................cc.....cc....ccc/cccc.........ccc.................c...........ccccc.............cccccc..............ccccc.ccc...........c...........cc.........cc........................................N.............cc.......cccccccccccccccccccccccccccccc.ccccccc................cccccccccccccc....cc.ccccc..........................................................c...cc..co.....ooocc.............ccocccc...................................ccccccooooocoooooooooocoooooooooocooooooooooocoooooooooocooo",
    ".cc.........N.......c.......cc.cccc/ccccc..................cccc...........N...cc.ccccccccc...c....ccccccc..............cccc..cc.........cc.............cc.................................................ccc...............cc.....cccccccccccccccccccccccccccc......ccc...................cccccccccccc.......cccc...........................................................c...c...co......ooooocccooc.......cccccccc.............cc...................ccccccccoocoooooooooocooooooooooocoooooooooocoooooooooocooo",
@@ -3086834,7 +3087233,7 @@
    "c..................c....cccccc...cc......cccccccccccc.c.c......c..........cccc..cc...cc.cccccccooooooooccccccccc...ccccccccc..............cc....cccccccccccccccccccccooo...o.............................................................c.......cccc........................cc.................c........c..N..................................ccccccccccoooooooooooooooooo.....................................................cc.........ccccc....c.........................ccc..ccccccooooooooocoooooooooocoooooo",
    "...........cc......c...cccccccccccccc..cccccccccccccc.c.c.....c.........ccc......cccccccccccccccooocoocccccccccccc..cccccccccc............cc....cccccccccccccccccccccooooo.......................................................c.......c.......ccccc.......ccc.............ccc...............cc.............................c................c.cccccooooooooooooooooooooo...................................................c..oc........ccccc..............................ccc..ccccccooooooooocoooooooooocoooooo",
    "^..................c..cccc.N.cccccccccccccccccccccccc...c.c...c......c.cc..........ccc....ccccccccccccccccccccccccc.cccccccccccc...........cc...ccccccccccccccccccccccooooo...................................................ccccc......c.......ccccc......c...c...........cccc.............................................ccc..............cc.ccccooooooooooooooooooooooo.......................................................cc......ccccc.............................cccc...ccccccoooooooocoooooooooocoooooo",
-   "^............N....c..ccccc....ccccccccccc...ccccccccccc.c....cc.....ccc...............c...ccccccccccccc...cc..........cccccccccccc.......c......cccccccccccccccccccccccoooo..oo......................................Ncc......cc.c.......c......cccccc..........c..........ccccc.N.................ccc......................cccc..............c..ccccooooooooooooooooooooooo...................................................c...cc......ccccc.............................cccc...ccccccoooooooocoooooooooocoooooo",
+   "^............N....c..ccccc....ccccccccccc.N.ccccccccccc.c....cc.....ccc...............c...ccccccccccccc...cc..........cccccccccccc.......c......cccccccccccccccccccccccoooo..oo......................................Ncc......cc.c.......c......cccccc..........c..........ccccc.N.................ccc......................cccc..............c..ccccooooooooooooooooooooooo...................................................c...cc......ccccc.............................cccc...ccccccoooooooocoooooooooocoooooo",
    "^.................c..ccccc....ccccccccc.....ccccccccccc.c....c......c..................c..cccccco.occco...c....c....c.ccccccccccccc......cc....cccccccccccccccccccccccccoooooo...............................c...........................c......ccccc............N.........ccccc...................ccc......................ccc..............cc.ccccooooooooooooooooooooooooo......................................................cc.....ccccc...................ccc.cc.....cccc...ccccccoooooooocoooooooooocoooooo",
    "^c................c..ccccc........ccc.......ccccccccccc......cc...ccc..................c..ccocccc.....c........ccc>.c..cccccccccccc............ccccccccccoocooooooooocccooooooooo...........................cc..........................Nc......ccccc.....................c.cccccc.................ccc..........................N............c..ccccoooooooooooooooooooooooooo....................................................ccc.....ccccc.........................ccc..cccc...ccccccooooooooocooooooooocoooooo",
    "cc................c..ccccc..................ccccccccccc..cccccccccc....................c..ccccccc.....c...N....cccc.c..ccccccccccccc..........ccccccccoooooooooooooooooooooooooooo...........................c.................cc.......c.......ccccc....................cc.cc..c...........................................................c...ccccoooooooooooooooooooooooooooo...................................................c......ccccc..............................ccc.c..ccccccooooooooocoooooooooocooooo",
@@ -3086918,7 +3087317,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........ccccccccccccccccccccccccccccccc........c.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................N.......cc.........N......ccc..................................................................................................c......................................................c..c............................ccc.....................................cccccccooocoooooooooocoooooooo",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............cccccccccccccccccccccccccccc.......cccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccc.........................cc................ccc..........................................................................................................................................................c..c...........................ccc.......................................cccccccoocoooooooooocoooooooo",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv.............N.........cccccccccc..ccccccccc.........cc.c......cccccccccccccccccccccccccccccccccccc.ccc...ccccccccc.......cc.................cc................cccc.........................................................................................................................................................cccc.....................cccccccc..........................................ccccccocoooooooooocoooooooo",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv.................................N......................c.......cccccccccccccccccccccccccccccccccc..........ccccc...............c.............................ccccc.........................................................................................................................................................cccc.....................ccccccc.............................................ccccocoooooooooocoooooooo",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv.................................N......................c.......cccccccccccccccccccccccccccccccccc..........ccccc...............c.............................ccccc...........................................................................N.............................................................................cccc.....................ccccccc.............................................ccccocoooooooooocoooooooo",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv...........................c............................cc...........cccccc..........ccccc..ccccc.............................cccc..........................cccccc..........................................................................................................................................................cccc.....................ccccccc..............................................cccocoooooooooocoooooooo",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv...........................c..............................cc.........cccc......................................................ccc.........................ccccc...............................................................................................c..c.........................................................cccc...........cc........cccccc...............................................ccoocoooooooooocoooooooo",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv................cccc......................................cc.........................................................cccc.......c.........................ccccc...........cccc.................................................................................c............................................................cccc.........cccc........cccccc...............................................ccoococoooooooocoooooooo",
@@ -3087580,6 +3087979,22 @@
     "action": "EVENT",
     "no_tag": true,
     "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_tr_coastal_biome_139",
+    "event": {
+     "lines": [
+      "You found Clover Sweet!"
+     ],
+     "gift_item": {
+      "CLOVER_SWEET": 1
+     },
+     "flag": "pd_tr_coastal_biome_139"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
     "flag_condition": "not pd_tr_coastal_biome_15",
     "event": {
      "lines": [
@@ -3087629,6 +3088044,22 @@
      "done": [
       "Satoru: OK, you've earned it—I'll tell you Lacey's secret! Apparently...Lacey sometimes takes naps using one of her Pokemon's soft tummy as a pillow! Did you know that?"
      ]
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_tr_coastal_biome_140",
+    "event": {
+     "lines": [
+      "You found Flower Sweet!"
+     ],
+     "gift_item": {
+      "FLOWER_SWEET": 1
+     },
+     "flag": "pd_tr_coastal_biome_140"
     }
    },
    {
@@ -3088359,6 +3088790,22 @@
       "QUICK_BALL": 3
      },
      "flag": "pd_tr_coastal_biome_27"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_tr_coastal_biome_141",
+    "event": {
+     "lines": [
+      "You found Berry Sweet!"
+     ],
+     "gift_item": {
+      "BERRY_SWEET": 1
+     },
+     "flag": "pd_tr_coastal_biome_141"
     }
    },
    {
@@ -3089313,6 +3089760,22 @@
     "action": "EVENT",
     "no_tag": true,
     "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_tr_coastal_biome_142",
+    "event": {
+     "lines": [
+      "You found Love Sweet!"
+     ],
+     "gift_item": {
+      "LOVE_SWEET": 1
+     },
+     "flag": "pd_tr_coastal_biome_142"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
     "flag_condition": "not pd_tr_coastal_biome_121",
     "event": {
      "lines": [
@@ -3089980,6 +3090443,22 @@
       "HYPER_POTION": 1
      },
      "flag": "pd_tr_coastal_biome_54"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_tr_coastal_biome_143",
+    "event": {
+     "lines": [
+      "You found Berry Sweet!"
+     ],
+     "gift_item": {
+      "BERRY_SWEET": 1
+     },
+     "flag": "pd_tr_coastal_biome_143"
     }
    },
    {
@@ -3090811,217 +3091290,220 @@
    }
   },
   "hidden": {
-   "101,317": "SITRUS_BERRY",
-   "147,203": "SITRUS_BERRY",
+   "101,317": "AGUAV_BERRY",
+   "147,203": "AGUAV_BERRY",
    "349,346": "LEPPA_BERRY",
-   "6,305": "SITRUS_BERRY",
-   "219,213": "SITRUS_BERRY",
-   "167,246": "SITRUS_BERRY",
+   "6,305": "AGUAV_BERRY",
+   "219,213": "AGUAV_BERRY",
+   "167,246": "AGUAV_BERRY",
    "62,410": "SITRUS_BERRY",
-   "193,198": "LEPPA_BERRY",
-   "195,189": "LEPPA_BERRY",
+   "193,198": "FIGY_BERRY",
+   "195,189": "SITRUS_BERRY",
    "282,494": "STARDUST",
-   "13,372": "LEPPA_BERRY",
-   "198,416": "SITRUS_BERRY",
-   "237,188": "LEPPA_BERRY",
-   "244,192": "SITRUS_BERRY",
+   "13,372": "SITRUS_BERRY",
+   "198,416": "AGUAV_BERRY",
+   "237,188": "SITRUS_BERRY",
+   "244,192": "FIGY_BERRY",
    "274,446": "LEPPA_BERRY",
    "171,473": "STARDUST",
-   "134,184": "SITRUS_BERRY",
-   "16,404": "SITRUS_BERRY",
-   "266,206": "LEPPA_BERRY",
+   "134,184": "MAGO_BERRY",
+   "16,404": "FIGY_BERRY",
+   "266,205": "LEPPA_BERRY",
    "149,340": "SITRUS_BERRY",
-   "59,364": "SITRUS_BERRY",
+   "59,364": "WIKI_BERRY",
    "161,437": "TINY_MUSHROOM",
    "301,411": "LEPPA_BERRY",
    "106,308": "LEPPA_BERRY",
    "171,449": "LEPPA_BERRY",
    "112,420": "SITRUS_BERRY",
-   "42,372": "SITRUS_BERRY",
-   "261,229": "SITRUS_BERRY",
+   "42,372": "MAGO_BERRY",
+   "261,229": "WIKI_BERRY",
    "191,390": "LEPPA_BERRY",
-   "71,192": "LEPPA_BERRY",
-   "303,390": "SITRUS_BERRY",
-   "126,203": "SITRUS_BERRY",
-   "88,322": "SITRUS_BERRY",
+   "71,192": "FIGY_BERRY",
+   "303,390": "MAGO_BERRY",
+   "126,203": "MAGO_BERRY",
+   "88,322": "MAGO_BERRY",
    "285,274": "LEPPA_BERRY",
    "291,486": "SOFT_SAND",
-   "106,362": "SITRUS_BERRY",
+   "106,362": "MAGO_BERRY",
    "229,472": "LEPPA_BERRY",
    "226,486": "LEPPA_BERRY",
-   "277,439": "SITRUS_BERRY",
+   "277,439": "IAPAPA_BERRY",
    "127,455": "SITRUS_BERRY",
    "142,411": "SITRUS_BERRY",
-   "266,217": "SITRUS_BERRY",
-   "317,307": "LEPPA_BERRY",
+   "266,217": "IAPAPA_BERRY",
+   "317,307": "SITRUS_BERRY",
    "206,437": "LEPPA_BERRY",
-   "289,387": "LEPPA_BERRY",
+   "289,387": "SITRUS_BERRY",
    "80,228": "TINY_MUSHROOM",
    "236,373": "LEPPA_BERRY",
    "163,237": "LEPPA_BERRY",
    "128,250": "LEPPA_BERRY",
    "306,421": "LEPPA_BERRY",
    "145,219": "SOFT_SAND",
-   "188,383": "LEPPA_BERRY",
+   "188,383": "SITRUS_BERRY",
    "72,444": "SITRUS_BERRY",
-   "163,246": "LEPPA_BERRY",
-   "67,327": "SITRUS_BERRY",
-   "305,304": "LEPPA_BERRY",
-   "318,308": "SITRUS_BERRY",
-   "46,209": "LEPPA_BERRY",
+   "163,246": "SITRUS_BERRY",
+   "67,327": "WIKI_BERRY",
+   "305,304": "SITRUS_BERRY",
+   "318,308": "MAGO_BERRY",
+   "46,209": "SITRUS_BERRY",
+   "57,160": "GALARICA_TWIG",
    "126,405": "SITRUS_BERRY",
-   "138,200": "SITRUS_BERRY",
+   "138,200": "MAGO_BERRY",
    "319,348": "LEPPA_BERRY",
    "158,448": "LEPPA_BERRY",
-   "101,299": "LEPPA_BERRY",
+   "101,299": "FIGY_BERRY",
    "187,423": "LEPPA_BERRY",
-   "211,220": "LEPPA_BERRY",
+   "211,220": "SITRUS_BERRY",
    "92,315": "LEPPA_BERRY",
    "299,359": "SITRUS_BERRY",
-   "4,361": "SITRUS_BERRY",
+   "4,361": "WIKI_BERRY",
    "44,285": "LEPPA_BERRY",
-   "254,217": "LEPPA_BERRY",
-   "73,297": "SITRUS_BERRY",
+   "254,217": "SITRUS_BERRY",
+   "73,297": "AGUAV_BERRY",
    "277,460": "SOFT_SAND",
    "137,442": "ORAN_BERRY",
-   "239,444": "SITRUS_BERRY",
+   "239,444": "MAGO_BERRY",
    "146,481": "LUM_BERRY",
-   "252,450": "LEPPA_BERRY",
+   "252,450": "SITRUS_BERRY",
    "101,423": "TINY_MUSHROOM",
+   "99,150": "GALARICA_TWIG",
    "63,213": "LEPPA_BERRY",
-   "237,213": "SITRUS_BERRY",
+   "237,213": "AGUAV_BERRY",
    "53,460": "SITRUS_BERRY",
-   "157,238": "SITRUS_BERRY",
+   "157,238": "IAPAPA_BERRY",
    "221,359": "LEPPA_BERRY",
    "164,332": "LEPPA_BERRY",
-   "66,326": "SITRUS_BERRY",
+   "66,326": "IAPAPA_BERRY",
    "136,240": "LEPPA_BERRY",
-   "182,223": "SITRUS_BERRY",
+   "182,223": "AGUAV_BERRY",
    "162,255": "LEPPA_BERRY",
-   "307,381": "SITRUS_BERRY",
+   "307,381": "AGUAV_BERRY",
    "317,439": "STARDUST",
-   "202,236": "SITRUS_BERRY",
+   "202,236": "AGUAV_BERRY",
    "103,420": "SITRUS_BERRY",
    "279,495": "WATER_STONE",
-   "250,475": "SITRUS_BERRY",
+   "250,475": "IAPAPA_BERRY",
    "411,462": "STARDUST",
-   "181,221": "LEPPA_BERRY",
+   "181,221": "SITRUS_BERRY",
    "91,434": "ORAN_BERRY",
    "116,478": "LEPPA_BERRY",
-   "132,341": "LEPPA_BERRY",
-   "50,343": "LEPPA_BERRY",
+   "132,341": "SITRUS_BERRY",
+   "50,343": "SITRUS_BERRY",
    "31,362": "LEPPA_BERRY",
-   "26,392": "LEPPA_BERRY",
-   "177,232": "LEPPA_BERRY",
-   "257,471": "SITRUS_BERRY",
-   "241,472": "SITRUS_BERRY",
-   "288,313": "SITRUS_BERRY",
+   "26,392": "SITRUS_BERRY",
+   "177,232": "SITRUS_BERRY",
+   "257,471": "AGUAV_BERRY",
+   "241,472": "AGUAV_BERRY",
+   "288,313": "MAGO_BERRY",
    "376,438": "EVERSTONE",
    "265,369": "LEPPA_BERRY",
    "49,270": "LEPPA_BERRY",
-   "298,413": "SITRUS_BERRY",
-   "203,183": "SITRUS_BERRY",
+   "298,413": "WIKI_BERRY",
+   "203,183": "FIGY_BERRY",
    "64,289": "RARE_BONE",
    "372,443": "LEPPA_BERRY",
-   "51,322": "SITRUS_BERRY",
-   "26,299": "LEPPA_BERRY",
-   "288,440": "SITRUS_BERRY",
+   "51,322": "MAGO_BERRY",
+   "26,299": "FIGY_BERRY",
+   "288,440": "WIKI_BERRY",
    "294,457": "EVERSTONE",
-   "18,395": "SITRUS_BERRY",
-   "101,369": "SITRUS_BERRY",
-   "226,391": "SITRUS_BERRY",
+   "18,395": "AGUAV_BERRY",
+   "93,162": "GALARICA_TWIG",
+   "101,369": "AGUAV_BERRY",
+   "226,391": "MAGO_BERRY",
    "92,225": "FLOAT_STONE",
-   "302,286": "SITRUS_BERRY",
-   "250,231": "LEPPA_BERRY",
+   "302,286": "MAGO_BERRY",
+   "250,231": "SITRUS_BERRY",
    "315,492": "EVERSTONE",
    "152,475": "LUM_BERRY",
    "154,228": "LEPPA_BERRY",
    "263,301": "EVERSTONE",
-   "195,188": "LEPPA_BERRY",
-   "161,370": "SITRUS_BERRY",
-   "130,219": "LEPPA_BERRY",
+   "195,188": "SITRUS_BERRY",
+   "161,370": "AGUAV_BERRY",
+   "130,219": "SITRUS_BERRY",
    "221,241": "LEPPA_BERRY",
-   "231,459": "SITRUS_BERRY",
-   "187,382": "LEPPA_BERRY",
+   "231,459": "WIKI_BERRY",
+   "187,382": "SITRUS_BERRY",
    "122,428": "SITRUS_BERRY",
    "87,119": "TINY_MUSHROOM",
-   "67,195": "LEPPA_BERRY",
-   "38,404": "SITRUS_BERRY",
-   "269,399": "LEPPA_BERRY",
+   "67,195": "SITRUS_BERRY",
+   "38,404": "IAPAPA_BERRY",
+   "269,399": "FIGY_BERRY",
    "131,244": "EVERSTONE",
-   "23,304": "SITRUS_BERRY",
+   "23,304": "MAGO_BERRY",
    "321,248": "HARD_STONE",
-   "140,492": "SITRUS_BERRY",
-   "66,312": "SITRUS_BERRY",
-   "168,378": "SITRUS_BERRY",
-   "297,395": "SITRUS_BERRY",
-   "97,292": "LEPPA_BERRY",
-   "173,225": "LEPPA_BERRY",
-   "183,341": "LEPPA_BERRY",
+   "140,492": "IAPAPA_BERRY",
+   "66,312": "WIKI_BERRY",
+   "168,378": "MAGO_BERRY",
+   "297,395": "AGUAV_BERRY",
+   "97,292": "SITRUS_BERRY",
+   "173,225": "SITRUS_BERRY",
+   "183,341": "SITRUS_BERRY",
    "165,404": "RARE_BONE",
    "64,279": "FLOAT_STONE",
    "90,477": "LEPPA_BERRY",
-   "295,291": "SITRUS_BERRY",
+   "295,291": "IAPAPA_BERRY",
    "210,449": "STARDUST",
-   "244,191": "SITRUS_BERRY",
+   "244,191": "FIGY_BERRY",
    "89,408": "SITRUS_BERRY",
-   "203,497": "SITRUS_BERRY",
-   "199,373": "SITRUS_BERRY",
-   "205,184": "SITRUS_BERRY",
-   "35,419": "SITRUS_BERRY",
-   "240,277": "SITRUS_BERRY",
-   "104,303": "SITRUS_BERRY",
-   "175,244": "SITRUS_BERRY",
-   "213,496": "SITRUS_BERRY",
+   "203,497": "WIKI_BERRY",
+   "199,373": "WIKI_BERRY",
+   "205,184": "WIKI_BERRY",
+   "35,419": "AGUAV_BERRY",
+   "240,277": "MAGO_BERRY",
+   "104,303": "WIKI_BERRY",
+   "175,244": "WIKI_BERRY",
+   "213,496": "MAGO_BERRY",
    "130,400": "LEPPA_BERRY",
    "55,276": "LEPPA_BERRY",
    "133,239": "STARDUST",
-   "278,305": "SITRUS_BERRY",
+   "278,305": "IAPAPA_BERRY",
    "357,426": "TINY_MUSHROOM",
-   "128,173": "LEPPA_BERRY",
-   "79,327": "SITRUS_BERRY",
-   "214,233": "SITRUS_BERRY",
+   "128,173": "SITRUS_BERRY",
+   "79,327": "IAPAPA_BERRY",
+   "214,233": "WIKI_BERRY",
    "126,470": "RARE_BONE",
-   "179,231": "SITRUS_BERRY",
+   "179,231": "AGUAV_BERRY",
    "117,465": "SITRUS_BERRY",
    "192,274": "SITRUS_BERRY",
-   "310,370": "SITRUS_BERRY",
-   "128,369": "SITRUS_BERRY",
-   "199,409": "LEPPA_BERRY",
-   "159,202": "SITRUS_BERRY",
-   "224,494": "SITRUS_BERRY",
+   "310,370": "WIKI_BERRY",
+   "128,369": "MAGO_BERRY",
+   "199,409": "SITRUS_BERRY",
+   "159,202": "MAGO_BERRY",
+   "224,494": "AGUAV_BERRY",
    "83,427": "LEPPA_BERRY",
-   "18,300": "SITRUS_BERRY",
+   "18,300": "MAGO_BERRY",
    "132,480": "LEPPA_BERRY",
    "71,398": "LEPPA_BERRY",
    "73,450": "HARD_STONE",
-   "237,469": "SITRUS_BERRY",
+   "237,469": "MAGO_BERRY",
    "40,397": "LEPPA_BERRY",
    "63,105": "WATER_STONE",
-   "60,322": "SITRUS_BERRY",
+   "60,322": "IAPAPA_BERRY",
    "50,338": "LEPPA_BERRY",
    "190,469": "HARD_STONE",
    "189,365": "LEPPA_BERRY",
    "134,261": "STARDUST",
-   "281,396": "SITRUS_BERRY",
-   "360,359": "SITRUS_BERRY",
+   "281,396": "WIKI_BERRY",
+   "360,359": "AGUAV_BERRY",
    "80,132": "TINY_MUSHROOM",
-   "309,277": "SITRUS_BERRY",
+   "309,277": "WIKI_BERRY",
    "233,229": "LEPPA_BERRY",
-   "43,353": "LEPPA_BERRY",
-   "38,324": "SITRUS_BERRY",
-   "337,321": "SITRUS_BERRY",
+   "43,353": "SITRUS_BERRY",
+   "38,324": "IAPAPA_BERRY",
+   "337,321": "WIKI_BERRY",
    "112,421": "ORAN_BERRY",
    "143,219": "FLOAT_STONE",
    "117,409": "HARD_STONE",
    "91,396": "SITRUS_BERRY",
-   "351,335": "LEPPA_BERRY",
+   "351,335": "FIGY_BERRY",
    "376,339": "LEPPA_BERRY",
    "60,154": "LEPPA_BERRY",
-   "228,251": "SITRUS_BERRY",
+   "228,251": "WIKI_BERRY",
    "192,141": "FLOAT_STONE",
    "258,479": "LEPPA_BERRY",
-   "79,216": "SITRUS_BERRY",
+   "79,216": "MAGO_BERRY",
    "120,172": "SITRUS_BERRY",
    "146,445": "ORAN_BERRY",
    "369,426": "SOFT_SAND",
@@ -3091032,280 +3091514,284 @@
    "131,442": "SITRUS_BERRY",
    "180,420": "SITRUS_BERRY",
    "229,237": "STARDUST",
-   "176,190": "SITRUS_BERRY",
-   "211,369": "SITRUS_BERRY",
-   "345,324": "SITRUS_BERRY",
+   "176,190": "MAGO_BERRY",
+   "211,369": "IAPAPA_BERRY",
+   "345,324": "IAPAPA_BERRY",
    "85,112": "FLOAT_STONE",
-   "191,228": "SITRUS_BERRY",
+   "191,228": "AGUAV_BERRY",
    "253,308": "TINY_MUSHROOM",
    "258,493": "FLOAT_STONE",
    "40,278": "LEPPA_BERRY",
-   "147,188": "LEPPA_BERRY",
+   "147,188": "SITRUS_BERRY",
+   "56,170": "GALARICA_TWIG",
    "331,282": "LEPPA_BERRY",
    "259,495": "WATER_STONE",
    "264,445": "EVERSTONE",
-   "29,319": "SITRUS_BERRY",
-   "141,327": "LEPPA_BERRY",
-   "210,271": "LEPPA_BERRY",
+   "29,319": "MAGO_BERRY",
+   "141,327": "FIGY_BERRY",
+   "210,271": "SITRUS_BERRY",
    "166,405": "TINY_MUSHROOM",
-   "140,217": "LEPPA_BERRY",
+   "140,217": "SITRUS_BERRY",
    "103,461": "SITRUS_BERRY",
    "5,415": "LEPPA_BERRY",
    "121,400": "LEPPA_BERRY",
-   "75,304": "LEPPA_BERRY",
-   "65,354": "LEPPA_BERRY",
-   "112,361": "LEPPA_BERRY",
+   "75,304": "SITRUS_BERRY",
+   "65,354": "FIGY_BERRY",
+   "112,361": "SITRUS_BERRY",
    "298,382": "LEPPA_BERRY",
-   "168,232": "LEPPA_BERRY",
+   "168,232": "SITRUS_BERRY",
    "332,247": "STARDUST",
    "87,113": "LEPPA_BERRY",
    "360,348": "LEPPA_BERRY",
    "356,299": "LEPPA_BERRY",
    "199,337": "LEPPA_BERRY",
    "124,217": "LEPPA_BERRY",
-   "243,478": "LEPPA_BERRY",
+   "243,478": "FIGY_BERRY",
    "127,463": "LEPPA_BERRY",
    "61,107": "STARDUST",
    "140,429": "ORAN_BERRY",
    "274,392": "LEPPA_BERRY",
-   "61,316": "LEPPA_BERRY",
-   "253,247": "SITRUS_BERRY",
+   "61,316": "SITRUS_BERRY",
+   "253,247": "IAPAPA_BERRY",
    "115,422": "LEPPA_BERRY",
    "127,452": "LEPPA_BERRY",
-   "265,356": "SITRUS_BERRY",
+   "265,356": "AGUAV_BERRY",
    "77,457": "SITRUS_BERRY",
-   "10,398": "SITRUS_BERRY",
+   "10,398": "AGUAV_BERRY",
    "79,410": "ORAN_BERRY",
-   "138,328": "SITRUS_BERRY",
-   "210,416": "LEPPA_BERRY",
+   "138,328": "FIGY_BERRY",
+   "210,416": "SITRUS_BERRY",
    "52,416": "RARE_BONE",
    "103,229": "STARDUST",
-   "270,437": "SITRUS_BERRY",
+   "270,437": "WIKI_BERRY",
    "26,399": "LEPPA_BERRY",
-   "212,341": "SITRUS_BERRY",
-   "226,243": "SITRUS_BERRY",
-   "10,330": "SITRUS_BERRY",
-   "193,357": "LEPPA_BERRY",
-   "177,478": "SITRUS_BERRY",
+   "212,341": "AGUAV_BERRY",
+   "226,243": "MAGO_BERRY",
+   "10,330": "IAPAPA_BERRY",
+   "193,357": "FIGY_BERRY",
+   "177,478": "AGUAV_BERRY",
    "191,398": "LEPPA_BERRY",
    "55,440": "ORAN_BERRY",
    "123,238": "TINY_MUSHROOM",
-   "73,357": "LEPPA_BERRY",
-   "289,325": "SITRUS_BERRY",
+   "73,357": "SITRUS_BERRY",
+   "289,325": "AGUAV_BERRY",
    "44,432": "ORAN_BERRY",
    "126,430": "SITRUS_BERRY",
    "284,274": "LEPPA_BERRY",
-   "158,334": "LEPPA_BERRY",
+   "158,334": "SITRUS_BERRY",
    "270,475": "TINY_MUSHROOM",
-   "235,281": "SITRUS_BERRY",
-   "165,334": "LEPPA_BERRY",
-   "214,328": "SITRUS_BERRY",
-   "159,250": "SITRUS_BERRY",
+   "235,281": "AGUAV_BERRY",
+   "165,334": "SITRUS_BERRY",
+   "214,328": "IAPAPA_BERRY",
+   "159,250": "MAGO_BERRY",
    "109,317": "LEPPA_BERRY",
-   "161,345": "SITRUS_BERRY",
-   "113,307": "SITRUS_BERRY",
-   "225,250": "LEPPA_BERRY",
-   "18,345": "SITRUS_BERRY",
-   "215,272": "SITRUS_BERRY",
+   "161,345": "IAPAPA_BERRY",
+   "113,307": "IAPAPA_BERRY",
+   "225,250": "SITRUS_BERRY",
+   "18,345": "IAPAPA_BERRY",
+   "215,272": "WIKI_BERRY",
    "286,495": "FLOAT_STONE",
-   "235,487": "SITRUS_BERRY",
-   "190,206": "LEPPA_BERRY",
+   "57,171": "GALARICA_TWIG",
+   "235,487": "MAGO_BERRY",
+   "190,206": "SITRUS_BERRY",
    "149,194": "LEPPA_BERRY",
    "71,215": "LEPPA_BERRY",
-   "26,352": "SITRUS_BERRY",
+   "26,352": "IAPAPA_BERRY",
    "78,421": "SITRUS_BERRY",
-   "257,247": "LEPPA_BERRY",
+   "257,247": "SITRUS_BERRY",
    "102,455": "TINY_MUSHROOM",
-   "87,495": "SITRUS_BERRY",
+   "87,495": "WIKI_BERRY",
    "303,416": "LEPPA_BERRY",
    "294,455": "TINY_MUSHROOM",
-   "27,421": "SITRUS_BERRY",
-   "209,238": "LEPPA_BERRY",
-   "152,224": "SITRUS_BERRY",
+   "27,421": "MAGO_BERRY",
+   "209,238": "FIGY_BERRY",
+   "152,224": "WIKI_BERRY",
    "157,441": "SITRUS_BERRY",
    "258,433": "LEPPA_BERRY",
-   "113,368": "SITRUS_BERRY",
+   "113,368": "MAGO_BERRY",
    "353,387": "SITRUS_BERRY",
    "150,466": "ORAN_BERRY",
-   "198,262": "LEPPA_BERRY",
+   "198,262": "SITRUS_BERRY",
    "196,263": "LEPPA_BERRY",
-   "63,202": "LEPPA_BERRY",
-   "110,494": "SITRUS_BERRY",
+   "63,202": "SITRUS_BERRY",
+   "110,494": "FIGY_BERRY",
    "105,353": "LEPPA_BERRY",
    "97,375": "ORAN_BERRY",
-   "54,379": "SITRUS_BERRY",
+   "54,379": "IAPAPA_BERRY",
    "86,438": "RARE_BONE",
    "268,475": "LEPPA_BERRY",
-   "65,216": "SITRUS_BERRY",
+   "65,216": "IAPAPA_BERRY",
    "92,421": "SITRUS_BERRY",
-   "255,417": "LEPPA_BERRY",
+   "255,417": "SITRUS_BERRY",
    "74,459": "LUM_BERRY",
-   "244,251": "LEPPA_BERRY",
-   "8,408": "LEPPA_BERRY",
-   "205,358": "SITRUS_BERRY",
-   "216,274": "LEPPA_BERRY",
-   "215,403": "SITRUS_BERRY",
+   "244,251": "FIGY_BERRY",
+   "8,408": "SITRUS_BERRY",
+   "205,358": "IAPAPA_BERRY",
+   "216,274": "SITRUS_BERRY",
+   "215,403": "MAGO_BERRY",
    "194,141": "WATER_STONE",
-   "328,351": "SITRUS_BERRY",
+   "328,351": "IAPAPA_BERRY",
    "267,392": "LEPPA_BERRY",
    "139,246": "SOFT_SAND",
    "190,388": "LEPPA_BERRY",
    "32,307": "LEPPA_BERRY",
    "277,453": "TINY_MUSHROOM",
    "34,286": "FLOAT_STONE",
-   "242,474": "SITRUS_BERRY",
-   "216,483": "LEPPA_BERRY",
-   "3,342": "LEPPA_BERRY",
+   "242,474": "FIGY_BERRY",
+   "216,483": "SITRUS_BERRY",
+   "3,342": "SITRUS_BERRY",
    "71,304": "LEPPA_BERRY",
    "363,431": "EVERSTONE",
    "230,294": "LEPPA_BERRY",
-   "12,350": "SITRUS_BERRY",
+   "12,350": "MAGO_BERRY",
    "113,421": "SITRUS_BERRY",
    "139,453": "LEPPA_BERRY",
    "274,467": "TINY_MUSHROOM",
-   "222,401": "SITRUS_BERRY",
-   "184,399": "SITRUS_BERRY",
-   "297,376": "SITRUS_BERRY",
+   "222,401": "WIKI_BERRY",
+   "184,399": "IAPAPA_BERRY",
+   "297,376": "MAGO_BERRY",
    "270,337": "ORAN_BERRY",
    "116,374": "ORAN_BERRY",
    "79,385": "LEPPA_BERRY",
-   "236,249": "LEPPA_BERRY",
-   "140,362": "SITRUS_BERRY",
-   "19,359": "SITRUS_BERRY",
+   "236,249": "SITRUS_BERRY",
+   "140,362": "AGUAV_BERRY",
+   "19,359": "WIKI_BERRY",
    "138,379": "LEPPA_BERRY",
    "272,209": "ORAN_BERRY",
    "268,483": "FLOAT_STONE",
    "207,190": "LEPPA_BERRY",
-   "223,383": "SITRUS_BERRY",
+   "223,383": "AGUAV_BERRY",
    "290,494": "FLOAT_STONE",
-   "239,457": "SITRUS_BERRY",
+   "239,457": "MAGO_BERRY",
    "138,182": "LEPPA_BERRY",
-   "335,309": "SITRUS_BERRY",
-   "291,385": "SITRUS_BERRY",
-   "161,198": "SITRUS_BERRY",
-   "249,379": "SITRUS_BERRY",
+   "335,309": "IAPAPA_BERRY",
+   "291,385": "IAPAPA_BERRY",
+   "161,198": "MAGO_BERRY",
+   "249,379": "IAPAPA_BERRY",
    "173,457": "LUM_BERRY",
-   "196,219": "SITRUS_BERRY",
+   "196,219": "WIKI_BERRY",
    "134,330": "LEPPA_BERRY",
-   "234,205": "SITRUS_BERRY",
+   "234,205": "AGUAV_BERRY",
    "279,445": "LEPPA_BERRY",
    "152,428": "SITRUS_BERRY",
-   "14,387": "LEPPA_BERRY",
-   "241,386": "SITRUS_BERRY",
+   "14,387": "FIGY_BERRY",
+   "241,386": "WIKI_BERRY",
    "42,297": "LEPPA_BERRY",
-   "181,212": "LEPPA_BERRY",
-   "73,195": "LEPPA_BERRY",
+   "181,212": "FIGY_BERRY",
+   "73,195": "SITRUS_BERRY",
    "199,271": "ORAN_BERRY",
    "251,372": "LEPPA_BERRY",
-   "235,198": "LEPPA_BERRY",
+   "235,198": "FIGY_BERRY",
    "259,295": "TINY_MUSHROOM",
-   "94,216": "SITRUS_BERRY",
-   "354,330": "SITRUS_BERRY",
-   "175,358": "SITRUS_BERRY",
+   "94,216": "FIGY_BERRY",
+   "354,330": "IAPAPA_BERRY",
+   "175,358": "IAPAPA_BERRY",
    "272,278": "LUM_BERRY",
    "62,405": "LEPPA_BERRY",
    "332,298": "SITRUS_BERRY",
    "172,409": "TINY_MUSHROOM",
-   "185,193": "SITRUS_BERRY",
+   "185,193": "AGUAV_BERRY",
    "215,273": "LEPPA_BERRY",
    "160,318": "SITRUS_BERRY",
-   "219,393": "SITRUS_BERRY",
+   "219,393": "MAGO_BERRY",
    "249,417": "LEPPA_BERRY",
    "299,496": "LEPPA_BERRY",
    "162,455": "STARDUST",
-   "219,419": "LEPPA_BERRY",
+   "219,419": "SITRUS_BERRY",
    "105,399": "SITRUS_BERRY",
-   "216,286": "SITRUS_BERRY",
-   "232,227": "SITRUS_BERRY",
-   "231,483": "SITRUS_BERRY",
-   "325,314": "SITRUS_BERRY",
-   "204,410": "SITRUS_BERRY",
-   "299,342": "LEPPA_BERRY",
+   "216,286": "WIKI_BERRY",
+   "232,227": "WIKI_BERRY",
+   "231,483": "IAPAPA_BERRY",
+   "325,314": "AGUAV_BERRY",
+   "204,410": "IAPAPA_BERRY",
+   "299,342": "FIGY_BERRY",
    "296,484": "LEPPA_BERRY",
-   "255,408": "SITRUS_BERRY",
+   "255,408": "IAPAPA_BERRY",
    "138,485": "STARDUST",
    "293,424": "HARD_STONE",
    "193,274": "LEPPA_BERRY",
-   "219,239": "SITRUS_BERRY",
+   "219,239": "FIGY_BERRY",
+   "92,149": "GALARICA_TWIG",
    "38,390": "LEPPA_BERRY",
-   "181,387": "LEPPA_BERRY",
-   "255,242": "SITRUS_BERRY",
+   "181,387": "FIGY_BERRY",
+   "255,242": "AGUAV_BERRY",
    "294,473": "TINY_MUSHROOM",
-   "341,304": "LEPPA_BERRY",
+   "341,304": "FIGY_BERRY",
    "279,463": "EVERSTONE",
-   "297,400": "SITRUS_BERRY",
+   "297,400": "MAGO_BERRY",
    "244,468": "LEPPA_BERRY",
    "181,420": "SITRUS_BERRY",
    "308,316": "LEPPA_BERRY",
    "264,192": "LEPPA_BERRY",
-   "208,280": "LEPPA_BERRY",
+   "208,280": "SITRUS_BERRY",
    "316,431": "LEPPA_BERRY",
-   "304,306": "SITRUS_BERRY",
+   "304,306": "AGUAV_BERRY",
    "291,474": "TINY_MUSHROOM",
    "265,213": "LEPPA_BERRY",
    "79,455": "LUM_BERRY",
    "78,443": "SITRUS_BERRY",
-   "160,206": "SITRUS_BERRY",
+   "160,206": "WIKI_BERRY",
    "67,447": "SITRUS_BERRY",
    "265,477": "LEPPA_BERRY",
-   "126,357": "SITRUS_BERRY",
+   "126,357": "AGUAV_BERRY",
    "129,253": "SOFT_SAND",
    "345,401": "ORAN_BERRY",
-   "341,328": "SITRUS_BERRY",
+   "341,328": "MAGO_BERRY",
    "328,489": "TINY_MUSHROOM",
    "265,182": "LUM_BERRY",
-   "359,334": "LEPPA_BERRY",
+   "359,334": "SITRUS_BERRY",
    "359,392": "LEPPA_BERRY",
-   "297,303": "SITRUS_BERRY",
-   "267,356": "SITRUS_BERRY",
+   "297,303": "IAPAPA_BERRY",
+   "267,356": "MAGO_BERRY",
    "178,257": "FLOAT_STONE",
    "56,378": "STARDUST",
    "92,228": "TINY_MUSHROOM",
-   "156,187": "SITRUS_BERRY",
-   "89,300": "SITRUS_BERRY",
-   "125,211": "LEPPA_BERRY",
-   "136,213": "LEPPA_BERRY",
+   "156,187": "IAPAPA_BERRY",
+   "89,300": "AGUAV_BERRY",
+   "125,211": "FIGY_BERRY",
+   "136,213": "SITRUS_BERRY",
    "297,272": "LEPPA_BERRY",
    "80,131": "TINY_MUSHROOM",
-   "315,337": "LEPPA_BERRY",
+   "315,337": "SITRUS_BERRY",
    "183,447": "LEPPA_BERRY",
-   "302,298": "LEPPA_BERRY",
+   "302,298": "SITRUS_BERRY",
    "304,262": "SITRUS_BERRY",
-   "323,269": "LEPPA_BERRY",
+   "323,269": "FIGY_BERRY",
    "334,310": "SITRUS_BERRY",
-   "343,345": "SITRUS_BERRY",
+   "343,345": "MAGO_BERRY",
+   "58,182": "GALARICA_TWIG",
    "373,383": "RARE_BONE",
-   "247,210": "SITRUS_BERRY",
+   "247,210": "AGUAV_BERRY",
    "337,271": "ORAN_BERRY",
    "151,383": "LEPPA_BERRY",
-   "316,331": "SITRUS_BERRY",
-   "294,375": "LEPPA_BERRY",
+   "316,331": "AGUAV_BERRY",
+   "294,375": "SITRUS_BERRY",
    "363,493": "WATER_STONE",
-   "353,340": "SITRUS_BERRY",
+   "353,340": "WIKI_BERRY",
    "83,471": "STARDUST",
-   "190,269": "SITRUS_BERRY",
-   "35,330": "LEPPA_BERRY",
-   "330,315": "LEPPA_BERRY",
+   "190,269": "WIKI_BERRY",
+   "35,330": "FIGY_BERRY",
+   "330,315": "FIGY_BERRY",
    "384,496": "STARDUST",
    "253,296": "LEPPA_BERRY",
    "94,400": "TINY_MUSHROOM",
-   "24,377": "SITRUS_BERRY",
+   "24,377": "IAPAPA_BERRY",
    "159,397": "SITRUS_BERRY",
    "327,495": "STARDUST",
    "363,354": "LUM_BERRY",
    "364,428": "LEPPA_BERRY",
-   "117,303": "LEPPA_BERRY",
+   "117,303": "SITRUS_BERRY",
    "337,480": "LEPPA_BERRY",
    "250,342": "SITRUS_BERRY",
-   "276,397": "SITRUS_BERRY",
+   "276,397": "WIKI_BERRY",
    "143,449": "SITRUS_BERRY",
    "236,274": "LEPPA_BERRY",
    "174,442": "SITRUS_BERRY",
-   "264,356": "SITRUS_BERRY",
-   "58,214": "SITRUS_BERRY",
+   "264,356": "MAGO_BERRY",
+   "58,214": "MAGO_BERRY",
    "56,425": "STARDUST",
    "43,361": "RARE_BONE",
-   "255,205": "LEPPA_BERRY",
+   "255,205": "FIGY_BERRY",
    "266,455": "STARDUST",
    "88,375": "LEPPA_BERRY"
   },
@@ -3095955,7 +3096441,7 @@
    "oooooooooooocoooooooooooocooooooooooooccooooooooooooocoooooooooooooocooooooooooooccoooooooooooooccooooooooooooocoooooooooooooocooooooooooooooocooooooooooooooocooooooooooooooccooooooooooooooccoooooooooooooooccccc........................cccc....................ccccc................ccccc...................ccoc........................ooocooooo..............ccoccccoccccccccc..cc.........ccc.....cccccccooooooooooooooooc.......c......cc......................ccoooooooooooccccccccccoooooooc............c.",
    "ooooooooooocoooooooooooocooooooooooooocooooooooooooocoooooooooooooccooooooooooooocooooooooooooocoooooooooooooocoooooooooooooocooooooooooooooccooooooooooooooccoooooooooooooocoooooooooooooooocoooooooooooooooccooccc.......................ccccc...................cccccc................cccc........c.........ccoo.........................cccocccoo.............coccccccccccccc.......ccc.cccccc.........cccccccccooooooooooooc.......................................cooooooooooocccccccccccooooooc............c.",
    "oooooooooocooooooooooooocoooooooooooocoooooooooooooccoooooooooooocoooooooooooooocoooooooooooooocooooooooooooocoooooooooooooccoooooooooooooocooooooooooooooocoooooooooooooooccooooooooooooooccooooooooooooooooccccccc........................cccc....................cccccc...............cccc.....cc.occ......cccc...........................cocccccoc...........ccccccccccccccc.............................ccccccccoooooooooooc...........c...........................coooooooooocccccccccccccooooocc...........c.",
-   "oooooooooocoooooooooooocoooooooooooocooooooooooooocoooooooooooooocooooooooooooocoooooooooooooccooooooooooooocoooooooooooooocooooooooooooooocooooooooooooooccoooooooooooooocooooooooooooooocooooooooooooooooococccccc.........................ccc.....................ccccc...............cccc....coc.ccoccccccccoc...........................occccccoo...........occcccccccccccc..............................ccccccccooooooooooc...................................ccccooooooooooooccccccccccccooooocc...........c.",
+   "oooooooooocoooooooooooocoooooooooooocooooooooooooocoooooooooooooocooooooooooooocoooooooooooooccooooooooooooocoooooooooooooocooooooooooooooocooooooooooooooccoooooooooooooocooooooooooooooocooooooooooooooooococccccc.........................ccc.....................ccccc...............cccc....coc.ccoccccccccoc...........................occccccoo..........Nocccccccccccccc..............................ccccccccooooooooooc...................................ccccooooooooooooccccccccccccooooocc...........c.",
    "ooooooooocoooooooooooocooooooooooooccoooooooooooocoooooooooooooocoooooooooooooccooooooooooooocooooooooooooocoooooooooooooocooooooooooooooccoooooooooooooocooooooooooooooocooooooooooooooocoooooooooooooooocccccccc............................ccc.....................cc.c...............ccccc.ccc.....ccooccccc.............................occccccoo.........ccccccccccccccccc..cccccc.......................Ncccccccoooooooooc...................................ccooooooooooooooccccccccccccooooocc...........c.",
    "oooooooocoooooooooooocoooooooooooocoooooooooooooocooooooooooooocooooooooooooocoooooooooooooocooooooooooooocoooooooooooooccoooooooooooooocooooooooooooooocooooooooooooooocooooooooooooooocoooooooooooooooccccccccc.............................ccc......................c.c...............cccccco.........c.c.c...............................oc.cccooc........coccccccccccccccccccccccccc........................ccccccoooooooooc..................................ccoooooooooooooooocccccccccccoooooocc..........c.",
    "ooooooocooooooooooooocoooooooooooocooooooooooooccooooooooooooocoooooooooooooocooooooooooooccoooooooooooooccooooooooooooocooooooooooooooccoooooooooooooocooooooooooooooocoooooooooooocccccocoocoooooooooocccccccc.............cccccc..........ccccc...................c.c.................cccccc..............................................co/cccc........coccccccccccccccccccccccc.cccc.......................cccccooooooooccc.................................cccoooooooooooooooooccccccccccoooooocc..........c.",
@@ -3096151,7 +3096637,7 @@
    "ooooooooooocoooooooooocoooooooooococcccccccccccccccccccc...........cc......ccccccccccccc........cc.....ccccccccc...........................cc..........cccccccccccccccccccccccccc..........cccccccccc.......ccccccccccc....c..ccc........ccccc.........ccc......cccccccccc..........ccccccc......cccc......................................................................................................................................ccccccccccccccccccccccccccccccccc...........cccccccccccccccc...........cc",
    "oooooooooocoooooooooocooooooooooococcccccccccccccccccccc...........c.......ccccccccccccccc......cc....cccccccccc.....N.................ccccc............ccccccccccccccccccccccccc..........cccccccccc..cccccccccccccc......c...ccc......cccccc.........ccc.....cccccccccccc.........ccccccc.....cccc.......................................................................................................................................ccccccccccccccccccccccccccccccc...........ccccccccccccccccc...........ccc",
    "oooooooooocoooooooooocoooooooooococccccccccccccccccccccc..........cc.......cccccccccccccc.......cc...cccccccccc.c.....................cc................ccccccccccccccccccccccccc...........cccccccccccccccccccccc.................cc...cccccccc.......ccc.....ccccccccccccc........cccccc......cccc....................................................................................................................................Ncccccccccccccccccccccccccccccccc...........ccccccccccccccccc............ccc",
-   "ooooooooocooooooooooocoooooooooococcccccccccccccccccc............cc.........cccccccccccc........cc..ccccccccccc......................cc............cc.....ccccccccccccccccccccccc/c.......cccccccccccccccccccccccc..................ccccccccc..........ccc....ccccccccccccccc.......cccccN......c..cc.................................................................................................................ccc..c.c..........cccccccccccccccccccccccccccccccc............ccccccccccccccc...............cc",
+   "ooooooooocooooooooooocoooooooooococcccccccccccccccccc............cc.........cccccccccccc........cc..ccccccccccc......................cc............cc.....ccccccccccccccccccccccc/c.......cccccccccccccccccccccccc..................ccccccccc..........ccc....ccccccccccccccc.......cccccN......c..cc.............................................................N...................................................ccc..c.c..........cccccccccccccccccccccccccccccccc............ccccccccccccccc...............cc",
    "ooooooooocoooooooooocooooooooooococcccccccccccccccccc...........ccc..........ccccccccc..........cc..cccccccccccc.....................c..........ccccc.........ccccccccccccccccccc/ccc...ccccccccccccccccccccccccc.........c..........cccccccN......c........ccccccccccccccccc.....cc...c........c...c.............................................................ccc.................................................cccccccc.........ccccccccccccccccccccccccccccccccccccc........ccccccccc.....................cc",
    "ooooooooocoooooooooocoooooooooocoocccccccccccccccccccc..........cc.............cccccc...........cc.ccccccccccc......................cc...........cccc..........ccccccccccccc......cccc..cccccccccccccccccccccccc....cc....c....c.....cccccccc.......c.......ccc.cccccccccccccc.....c............cc...c............................................................ccc.................................................ccccccccc.......ccccccccccccccccccccccccccccccccccccccc.......cccccccc......................cc",
    "oooooooocooooooooooocoooooooooocoocccccccccccccccccccccc........cc..............ccccc...........ccccccccccccc......................cc...........ccccc..............ccccccc...........cccccccccccccccccccccccccc..ccccc....c..ccc.....cccccccc.......cc...........cccccccccccccc....c..............c..c.............................................................c.....................N............................ccccccccc.....ccccccccccccccccccc..ccccccccccccccccccccc......ccccccc.......................cc",
@@ -3096197,7 +3096683,7 @@
    "oooooocoooooooooocooooooocccccccccccccccccccccccccccccccccccccc...........ccccccccccccccccccccccccc.........cccccccc..cc/cccccccccccc.cccc...cc.......cccccccccccccccccccccccccccccccccccccccccccccccccc.........cccccccccccccccccc...ccccccccccccccccccccccc........cccccccccccccccccc........ccccc.............cc..cccc.c.cccc...ooo........ooooc..cccc............................cc.c........ccccccccccccccccccccccccccccccccccccc.......c.................cccccc...ccc.........cccccc..........ccc...........cc",
    "oooooocoooooooooocooooooocccccccccccccccccccccccccccccccccccccc.c........ccccccccccccccccccccccccccc........cccccccc..cc/cccccccccc............c....cccccccccccccccccccccccccccccccccccccccccccccccc..........c...ccccccccccccccccc..cccccccccccccccccccccccc........cccccccccccccccccccN......cccccccc...............cc.c..cccc...ooo........ooooo...cccc..........................cc..c.......cccccccccccccccccccccccccccccccccccccc.....c.c.................cccccccc...............ccccc........cccc...........cc",
    "oooooocoooooooooocoooooocccccccccccccccccccccccccccccccccccccc..ccc.....cccccccccccccccccccccccccccc.......cccccccc.......ccccccccc............ccccccccccccccccccccccccccccccccccccccccccccccccccccc...c.....cc.......ccccccccccccccccccccccccccccccccccccccc.cc....cccccccccccccccccccc.......cccccccc..........cc......cc.cccc...oooo.......oooooo...ccc..........................c...........ccccccc.....ccccccccccccccccccccccccccc...cccc..................cccc...................ccccc......cccc............cc",
-   "oooooocoooooooooocooooooccccccccccccccccccccccccccccccccccccccc..cccc...cccccccccccccccccccccccccccc......cccccccccc....cccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccc.cc..........cccccccccccccccccccccccccccccccccccccccc.ccccccccccccccccccccccc.......ccccccccc.................N.cccc....cooo.......oooooo....c...........................c..c........cccccc..........ccccccccccccccccccccc.....ccc...................ccccc...................ccccc...cccc..............cc",
+   "oooooocoooooooooocooooooccccccccccccccccccccccccccccccccccccccc..cccc...cccccccccccccccccccccccccccc......cccccccccc....cccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccc.cc..........cccccccccccccccccccccccccccccccccccccccc.ccccccccccccccccccccccc.......ccccccccc.................N.cccc....cooo.......oooooo....c...........................c..c........cccccc..........ccccccccccccccccccccc.....ccc...................ccccc.N.................ccccc...cccc..............cc",
    "ooooocoooooooooocooooooccccccccccccccccccccccccccccc...ccccccccc..ccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccc..........ccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccc.........ccccccc................cccccc......oooo.....ooooooo................................c.........ccccccc...........ccccccccccccccccccccc....cccc............N.......cccc...................ccccccc.ccc...............cc",
    "ooooocoooooooooocooooooccccccccccccccccccccccccc...........cccccc..cccccccccccccccccccccccccccccccc......cccccccccccccccccccccccc........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............ccc........cccccccccccccccccccccccccccccccccccccccc..ccccccccccccccccccccc..........ccccccc.................ccc.......oooo....ooooooo................................c........cccccccc............ccccccccc.cccccccccc....cccc.....................ccccc............cccc..cccccccc..................cc",
    "ooooocoooooooooocoooooccccccccccccccccccccccc................ccccc..ccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............cc........ccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccc...cccc.....ccccc.................ccc.......oooooooooooooo.................................c..c.....ccccccc.............cccccccc..cccccccccc....cc.......................ccccc............cccc..ccccccc...................cc",
@@ -3096429,6 +3096915,22 @@
       "DIVE_BALL": 2
      },
      "flag": "pd_tr_polar_biome_77"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_tr_polar_biome_139",
+    "event": {
+     "lines": [
+      "You found Berry Sweet!"
+     ],
+     "gift_item": {
+      "BERRY_SWEET": 1
+     },
+     "flag": "pd_tr_polar_biome_139"
     }
    },
    {
@@ -3098045,6 +3098547,22 @@
     "action": "EVENT",
     "no_tag": true,
     "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_tr_polar_biome_137",
+    "event": {
+     "lines": [
+      "You found Love Sweet!"
+     ],
+     "gift_item": {
+      "LOVE_SWEET": 1
+     },
+     "flag": "pd_tr_polar_biome_137"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
     "flag_condition": "not pd_tr_polar_biome_58",
     "event": {
      "lines": [
@@ -3098528,6 +3099046,22 @@
       "DARK_TERA_SHARD": 7
      },
      "flag": "pd_tr_polar_biome_103"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_tr_polar_biome_138",
+    "event": {
+     "lines": [
+      "You found Berry Sweet!"
+     ],
+     "gift_item": {
+      "BERRY_SWEET": 1
+     },
+     "flag": "pd_tr_polar_biome_138"
     }
    },
    {

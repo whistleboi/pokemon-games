@@ -55,7 +55,33 @@ boss(PB, "kitakami_okidogi_strong", 1014, 85, "Okidogi in the north of Paradise 
 check(flags.get("pd_kt_okidogi"), "Okidogi flees, dropping the Cornerstone Mask (its after-battle lines)")
 boss(WF, "kitakami_munkidori_2_strong", 1015, 85, "Munkidori at Wisteria Pond")
 check(flags.get("pd_kt_munki2"), "the Wellspring Mask (its after-battle lines)")
-boss(CW, "kitakami_fezandipiti_strong", 1016, 85, "Fezandipiti at Chilling Waterhead's far end")
+# (G13, 12-15: seen first off the high ledge, flying into the cave; then outside its low mouth, through the cave on foot)
+st = town(OM, zone_tile(OM, "pd_kt_fez_seen")); _up = []
+for _ in range(1500):
+    settle(1)
+    for _a in (st.scenes.actors if getattr(st, "scenes", None) else []):
+        _up.append((_a["sheet"], tuple(_a["m"].pos), _a["spec"].get("big")))
+    if flags.get("pd_kt_fez_seen") and not _busy(g.current_state):
+        break
+check(flags.get("pd_kt_fez_seen") and ("mon:1016", (422, 177), 3.75) in _up and any(p[1][0] <= 402 for p in _up),
+      f"Fezandipiti hangs off the high ledge, then flies into the cave's mouth ({_up[:1]} .. {_up[-1:]})")
+check("yip-ip-ippy" in heard().lower() and "into the cave" in heard().lower(), f"its call, and where it went {said[-2:]}")
+_cw, _hi, _lo = _tm[CW], (35, 51), (112, 41)
+_ok = {(x, y) for y, r in enumerate(_cw["art"]) for x, c in enumerate(r) if c in "./N,"} | {_hi, _lo}
+_seen, _q = {_hi}, deque([_hi])
+while _q:
+    _x, _y = _q.popleft()
+    for _n in ((_x + 1, _y), (_x - 1, _y), (_x, _y + 1), (_x, _y - 1)):
+        if _n in _ok and _n not in _seen:
+            _seen.add(_n); _q.append(_n)
+check(_lo in _seen and _cw["edge_to"].get("35,51") == [398, 177] and _cw["edge_to"].get("112,41") == [478, 170],
+      "the cave's high mouth leads down to its low one")
+st = town(OM, zone_tile(OM, "pd_kt_fez_on"))
+cur = until(BATTLES, 900)
+b = getattr(cur, "next_state", None) or cur
+_o = (getattr(b, "opponent_team", None) or [None])[0]
+check(_o is not None and (int(_o.id), int(_o.level)) == (1016, 85), f"out of the low mouth: Carmine, and Fezandipiti Lv 85 ({type(b).__name__}) {said[-2:]}")
+win(cur); no_evolve(); settle(300)
 check(flags.get("pd_kt_fezan"), "the Hearthflame Mask (its after-battle lines)")
 
 lap("titans")

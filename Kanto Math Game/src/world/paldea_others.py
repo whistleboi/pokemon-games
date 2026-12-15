@@ -18,6 +18,10 @@ def event(state, ev, lines, show):
         return show(swap(state.game))
     if ev.get("starters"):
         return show(starters(state.game))
+    if ev.get("material"):   # (an item ball of materials: 15 Gimmighoul Coins in Mesagoza, a Murkrow Bauble, Meditite Sweat; sign-off 12-15)
+        from src.world import paldea_lp
+        paldea_lp.add_material(state.game.story_manager, ev["material"], int(ev["n"]))
+        return show(["You found %s%s!" % (ev["material"], "" if ev["n"] == 1 else " x%d" % ev["n"])])
     if ev.get("roamer"):   # (a Roaming Form Gimmighoul: 1-3 coins, once a day - the map's "daily" flag; G3 12-14)
         from src.world import paldea_lp
         import random

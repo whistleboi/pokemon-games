@@ -382,7 +382,7 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
   - Glitterati (12-09, from Bulbapedia's Glitterati page): all seven meetings, in order from your arrival in Kitakami - battles on Kitakami Road, Apple Hills and the Great Crater's edge (Arboliva Lv 65, Persian Lv 69, then 25 Big Nuggets); 15 Big Pearls (Fury Falls), 15 Nuggets (north-west of Grasswither Shrine), 10 Pearl Strings (Casseroya Lake), 10 Big Nuggets (northern Glaseado). Billy never battles; he stands beside O'Nare. Every spot is picked by hand from the page's words (Casseroya's is not on the island). Their sheets are stand-ins (O'Nare b2_c20, Billy b2_c46, as Scarlet's Model and Black Belt). The Glitterati Case and the Oh No! emote aren't in our game.
 - D1 part D (The Teal Mask to its end):
   - (12-09) The Loyal Three and the Crystal Pool's Milotic are tag battles now, Carmine beside you with her last battle's team (Lv 33-35 / 70-74 after The Way Home), as in Scarlet. Still single Titans, not Tera-Titans; IGN's opening boost: Okidogi Defence, Munkidori Sp. Atk, Fezandipiti Speed. Her team in each fight is the same - check Scarlet's.
-  - Fezandipiti's level is set to Okidogi's and Munkidori's (35, 85 after The Way Home); Fellhorn Gorge's page has no table for it. In Scarlet you first see it in Fellhorn Gorge and follow it into Chilling Waterhead. Here it waits inside Chilling Waterhead, by the mouth furthest north-east, and the Fellhorn sighting is skipped.
+  - Fezandipiti's level is set to Okidogi's and Munkidori's (35, 85 after The Way Home); Fellhorn Gorge's page has no table for it. In Scarlet you first see it in Fellhorn Gorge and follow it into Chilling Waterhead. (Both done in G13, 12-15: sighted off the high ledge, fought outside the cave's low mouth.)
   - Ogerpon's four phases are four talks (Hearthflame, Wellspring and Cornerstone as Terastallized boss battles, then the Teal Mask catch). In Scarlet it's one continuous fight with 170% HP. Its masks come from Grandpa after the catch (Bulbapedia's Dreaded Den items table); in IGN, each Loyal Three battle drops one. (12-09: on the map it wears each mask's own sheet - Jordan's 1017_fire/water/rock_mask; in battle it is plain Ogerpon, Terastallized.) (F8, 12-12: one 170% HP fight now; this line is stale.)
   - (12-09: the Milotic is a tag battle with Carmine now - see the Loyal Three note.)
   - Story places picked by hand: Okidogi at the north middle of Paradise Barrens, Munkidori at Wistful Fields' south-east corner (Wisteria Pond), the caretaker north-west of the Kitakami Hall signpost, Carmine's last battle beside the Loyalty Plaza signpost, and the three villagers (by the Pokemon Center, the west side, behind the Community Center).
@@ -1018,6 +1018,13 @@ Still to verify:
   - Team quests are co-op only (Union Circle) and aren't built.
 - The gap's "Bronze to Black ranks" aren't in Scarlet (Bulbapedia lists none), so we built Scarlet's difficulties instead.
 
+## Gaps G13 (12-15, paldea-2): the Fezandipiti sighting
+- From Scarlet's file (sdc01_3gods_c_before, sdc01_3gods_c): where you stand, where it hangs (327 m up), its 3.75 times size, its call, and the fight outside the cave's low mouth.
+- Ours: the camera, the way it flies (straight to the cave's high mouth), the line telling you to follow, and Carmine's words.
+- Chilling Waterhead's high and low mouths are joined by hand: our cut has no floor for 3-6 tiles in each.
+- The fight stands at (486, 158); the file's (491, 158) is across the seam, in Fellhorn Gorge.
+- Okidogi and Munkidori stand at the file's 3 and 4.5 times size too; their spots are still ours, not the file's.
+
 ## Gaps G12 (12-15, paldea-2): told-in-lines scenes played on the 3D maps (2D sprites walking)
 - Now played (the people's words kept; the staging is ours):
   - Kitakami's bus stop: Briar counts heads and a carsick classmate sits down (a Naranja student sheet).
@@ -1029,7 +1036,7 @@ Still to verify:
   - The Area Zero landing: Arven, Nemona and Penny come off the lift.
   - Each station's terminal: a friend walks over before you press it.
 - The Professor still speaks only as a voice (over the radio), as in Scarlet; no picture of the Professor before the Zero Lab.
-- Not done: the Fezandipiti sighting (still told in a hint line). Pecharunt's finale was already a cast scene.
+- The Fezandipiti sighting is played since G13. Pecharunt's finale was already a cast scene.
 - The spots the people come from and stand at are ours.
 
 ## Gaps G11 (12-15, paldea-2): Synchro Machine, camera, League Card, group quests
@@ -1131,3 +1138,18 @@ Still to verify:
 - NOT DONE: the ingredients' Bag icons. Bulbapedia has Scarlet's own 58 ("Bag X SV Sprite.png"), but they can only be fetched through the browser, a costly copy, so they're left for a later batch. The Bag shows them without an icon.
 - NOT DONE: Scarlet's premade dishes at our restaurants still give our old single powers (not Scarlet's sets of three).
 - Shared engine edits: meals.py (powers with levels/types; the old one-power dishes unchanged), catching.py and battle.py and wild_walkup.py (the target's/foe's type passed), battle.py WildBattleState (Sparkling rolls), galar_marks.py (Title rolls outside Galar), route_catch.py (size), walk_town.py (grass Encounter Power, the herb line), items.py and cases.py (Picnic Items), paldea_lp.py, paldea_raids.py.
+
+## Sign-off pass (12-15, region-paldea)
+Every line above was sorted against main 0b53e902d; the sorted list and Jordan's questions are in the hub's notes, PALDEA_SIGNOFF_12-15.md. Nothing is signed off as skipped until Jordan answers.
+- Built in this pass, so closed above:
+  - Restaurants: Scarlet's menus, prices and three powers a dish in thirteen kinds of shop, and the Blueberry Cafeteria's. The powers are read out first, then EAT or BACK TO THE MENU. Bakery, deli and patisserie dishes are still ours, with one power.
+  - Mochi Mayhem's plaza scenes, at the Loyal Three Monument.
+  - The Masterpiece Teacup, the Terarium's Sweets, Vinegar, the five pinch Berries (hidden items and raids).
+  - The three balls of materials (src/world/paldea_others.py "material").
+  - Auctions: pots and five sandwich fillings. Their place in the tables and the fillings' prices: check against Scarlet.
+  - Lycanroc by day and night in five areas (dev/builders/paldea_lycanroc_night.py).
+  - Music for Cortondo, the Crystal Pool and the Festival of Masks (music.json "zones"; the rectangles are ours).
+  - Mind's Eye against raised evasion.
+  - The Zero Lab's Ball lock note. The words and the desk are ours.
+- Approved by Jordan 12-14 but not built: Perrin's photo requests, the teachers' get-together, the dens of Klawf, Great Tusk / Iron Treads and Dondozo.
+- Built 12-15: walked towns, routes and caves show the meal going, its steps left and each power under the small map (meals.draw_corner; checked in paldea_meals).
