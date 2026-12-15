@@ -40,8 +40,15 @@ def our_id(name, form, ids):
     return ids.get(n) or ids[n.replace(" ", "-")]
 
 
-def build():
+def sword_file():
+    """Pokemon Sword's own tables (galar_rom_tools/swsword.py, G6 12-14): {"hidden": {zone: ...}, "species": ...}."""
+    return json.load(open(os.path.join(HERE, "town_maps", "galar_sword_wild.json"), encoding="utf-8"))
+
+
+def build(sword=False):
+    """Shield's parts (galar_geo.json's tables), or with sword=True Sword's own from the same file (galar_sword_wild.json)."""
     geo = json.load(open(os.path.join(HERE, "town_maps", "galar_geo.json"), encoding="utf-8"))["WILD_AREA_SOUTH"]
+    sw = sword_file()["hidden"] if sword else None
     ids = _ids()
     chars = "0123456789abcdefghijklmnopqrstuvwxyz"
     names = {p["label"]: p["name"].replace("�", "'").replace("’", "'") for p in geo["places"]}
@@ -49,7 +56,7 @@ def build():
     for i, z in enumerate(geo["zones"]):
         c = chars[i]
         part_names[c] = names.get(z, z)
-        hid = (geo["wild"].get(z) or {}).get("hidden") or {}
+        hid = (sw.get(z) or {}) if sword else ((geo["wild"].get(z) or {}).get("hidden") or {})
         if not hid:
             continue
 

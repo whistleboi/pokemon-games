@@ -105,7 +105,7 @@ check(_vp.pool_name(story, ad, "GALAR_ROUTE_2_PERCENTAGES") == "GALAR_ROUTE_2_SW
       "Route 2 on Sword: Seedot, no Lotad")
 wa = prog["WILD_AREA"]
 _rain = [s[0] for s in wa["wild_parts_sword"]["tables"]["1"]["RAIN"]["grass"]]
-check(273 in _rain and 270 not in _rain, f"the Wild Area's Rolling Fields in the rain on Sword: Seedot ({_rain})")
+check(274 in _rain and 270 not in _rain, f"the Wild Area's Rolling Fields in the rain on Sword: Nuzleaf, Sword's own table ({_rain})")   # (G6 12-14: the file's encount_k)
 _opt = lambda key, room=None, area="SLUMBERING_WEALD": [c for m in [(_tm[area].get("rooms") or {}).get(room) if room else _tm[area]]
                                                         for o in m["people"] for c in _opts(o) if isinstance(c, dict)
                                                         and c.get("_from_event") == key]

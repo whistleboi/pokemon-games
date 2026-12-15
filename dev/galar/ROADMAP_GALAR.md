@@ -375,16 +375,30 @@ Battle Stadium, Rotom Rally's board, the Boutique and the Hairdresser (shop rule
       Edmund's Mymo (Mr. Mime Lv 40 for an Obstagoon) at Spikemuth's stage; the twig weavers (Workout Sea islet: 8 Twigs
       -> Cuff; Roaring-Sea Caves: 15 -> Wreath; galar_story.py twig_trade); Hyde's Porygon (Lv 25, Analytic) after the
       final trial. Twigs are found once each (32 spots), not daily as in Shield.
-- [ ] G4. Post-game desks: the Battle Tower's rental teams and ranks, the tower's second counter (find what it sells),
-      Marnie's daily rematch, the Maximizers' credits.
-      Hyper Training (Jordan 12-14, every region): Bottle Caps work only by trading them to the Hyper Training man at
-      Wyndon's Battle Tower (Lv 100 Pokemon, Bulbapedia's details), never from the Bag; uses Systems' shared
-      src/world/hyper_training.py (per-region rule + map-person event) once it is in main. The Cram-o-matic stays a
-      Bottle Cap source as in Sword/Shield (G13).
-- [ ] G5. Crown Tundra extras: the Galarian birds' own moves, untying Calyrex from its steed (the Reins), the Regi
-      rematches at Peony's ring, full Star Tournament teams (the file's TRID_*_ST), Peony's calls.
-- [ ] G6. Sword's own tables: Sword's encount tables from pkNX / Serebii (we hold only Shield's file) replacing the
-      swapped pairs in galar_version_pools.py; hidden items by version (a when-flag; Sword's Route 6 Fossilized Dino).
+- [x] G4. Post-game desks (tip B, 12-14): src/world/galar_tower.py - Single and Double Battles each with its own rank (1-10,
+      MAX; five tiers; 2/2/2/3/3/3/4/4/4/6 wins), never lost; Flat Rules Lv 50 (level_cap); 2 BP a win, each rank's prizes
+      (Rare Candies, Bottle Caps, Mints, Ability Capsule, Gold Bottle Cap) and the win milestones (PP Up 10 ... Lansat 100,
+      every 100 from 200); Leon before each new tier and every tenth win at MAX (Charizard Gigantamaxes; his tier roster,
+      Bulbapedia), his rare League Card, the Tower Master Ribbon; the other trainers still the Frontier's Gen IV sets by tier.
+      Rental desk (29,7): Mr. Al Rent's five teams (Basic/Skill/Tough singles, Rain/Slow doubles). Counters: Mints at (11,10)
+      (all 21, 50 BP; swsh_tower_mints), the item counter completed (26, Bulbapedia's list). Desks not moved (Systems'
+      vendor at 31,9). Marnie: Spikemuth (101,9) once a day after the Champion, Lv 59-60, 72-74 after the Star Tournament.
+      The Maximizers' credits: Wyndon pitch after Leon -> Hulbury harbour (two Toxtricity, Obstagoon, Rillaboom as 2D
+      sprites on the live-3D harbour, credit lines) -> home in Postwick. Jordan 12-14: "scene" - not Shield's own credits
+      movie (romfs bin/appli/credit/movie/staff.mp4, 4:19, 127 MB; it would need a video decoder).
+      Hyper Training: NOT Galar's any more (12-14) - Systems built the lobby's vendor (e5cf154b8, 31,9). Galar keeps out of
+      the tower lobby's vendor spot; the Cram-o-matic stays a Bottle Cap source as in Sword/Shield (G13).
+- [x] G5. Crown Tundra extras (tip B): the Galarian birds' own SwSh learnsets (pokemon_levels.json 2027-2029: Freezing
+      Glare / Thunderous Kick / Fiery Wrath at 45); the Reins of Unity untie and tie Calyrex (fusion.py: two pairs, a Rider
+      caught fused gives a fresh steed at its level); full Star Tournament teams (three each, levels and moves by version -
+      Bulbapedia; our Shield extract has no Crown Tundra trainers, so no TRID_*_ST); Peony's calls (three, on the tundra's
+      maps once each Clue is done). Regi rematches: they already fight again till caught; "Peony's ring" has nothing
+      behind it on Bulbapedia - left as is (tell the hub if it means something else).
+- [x] G6. Sword's own tables (tip B): the Shield file carries Sword's (encount_k / encount_symbol_k) -
+      galar_rom_tools/swsword.py -> town_maps/galar_sword_wild.json; galar_wild.build(sword=True) gives the Wild Area's
+      Sword parts as they are; routes/dungeons with a stretch in the file swap by what it holds (it agreed with the pairs
+      everywhere; one Wild Area slot changed: Sword's Rolling Fields Metapod). Route 6's fossil spot by version (Sword
+      Dino 44,74, Shield Fish 45,74 - hidden_when; both were there for everyone before).
 - [ ] G7. Marks and titles: weather / time / personality / rare marks on wild Pokemon, the title in battle, the Mark
       Charm from Peonia (Crown Tundra).
 - [ ] G8. Alcremie: the seven sweets (Hammerlocke's Strawberry Sweet ball back), the spin rule for its 63 forms, the
