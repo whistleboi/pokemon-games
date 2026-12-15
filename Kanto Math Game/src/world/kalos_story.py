@@ -202,6 +202,10 @@ def _wild(state, ev, lines, show):
     mon = Pokemon(game.loader.fetch_specific(int(pid)), game.assets, size_mult=3.125)
     mon.level = random.randint(int(lo), int(hi))
     mon.current_hp = mon.get_max_hp()
+    if ev.get("shiny"):   # (one met Shiny: Z-A's Side Mission 017, the Shiny Mareep - 12-14 gap G9)
+        mon.is_shiny = True
+    if ev.get("flag"):    # (once only, met then gone)
+        game.story_manager.story_flags[ev["flag"]] = True
 
     def go():
         battle = WildBattleState(game, mon, game.story_manager.current_area_key)
@@ -541,9 +545,9 @@ def after_battle(game, info, won):
     if not course:
         return []
     i = int(info.get("i", 0))
-    if not won:
-        return ["Rintaro: Ah... the meal ends here, I'm afraid. Your team has been looked after.",
-                "Rintaro: Come back hungry - the full course starts again from the first plate."]
+    if not won:   # (a course's own words for a loss: the Feisty Chespin's three rounds, G9)
+        return list(course.get("lost") or ["Rintaro: Ah... the meal ends here, I'm afraid. Your team has been looked after.",
+                                           "Rintaro: Come back hungry - the full course starts again from the first plate."])
     if i + 1 < len(course["stages"]):
         return lambda: game.change_state(_course_battle(game, course, i + 1))
     game.story_manager.story_flags[course["flag"]] = True
