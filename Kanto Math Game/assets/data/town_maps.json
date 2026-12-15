@@ -2605034,7 +2605034,7 @@
    "cccccccccccccccccccc...............................N................c..c.............cccccccccccccccccccc",
    "ccccccccccccccccccccc...............................................c.c............cccccccccccccccccccccc",
    "ccccccccccccccccccccccccc....cc.....................................c.c...........c..cccccccccccccccccccc",
-   "ccccccccccccccccccccccccc.....cc..c.........cc....c................cc...cc..........ccccccccccccccccccccc",
+   "ccccccccccccccccccccccccc.....cc..c.........cc....c....N...........cc...cc..........ccccccccccccccccccccc",
    "ccccccccccccccccccccccccc.....ccc..........ccc..ccc.............ccccccccc....cc.ccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc......cccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccc.....cccccccccccccc.N.ccc...c......ccccccccccccccccccccccccccccccccccccccccccc",
@@ -2610852,6 +2610852,19 @@
     }
    ],
    {
+    "text": "Tuli",
+    "action": "EVENT",
+    "_look": "sheet:hi_villager_f.png",
+    "event": {
+     "world": "hisui_craft",
+     "tuli": true,
+     "lines": []
+    },
+    "condition": [
+     "hi_m8"
+    ]
+   },
+   {
     "text": "Unown",
     "action": "EVENT",
     "_look": "mon:201",
@@ -2612230,11 +2612243,26 @@
     },
     "signs": [],
     "people": [
-     {
-      "text": "Anvin",
-      "action": "SHOP",
-      "_look": "sheet:hi_anvin.png"
-     }
+     [
+      {
+       "text": "Anvin",
+       "action": "EVENT",
+       "_look": "sheet:hi_anvin.png",
+       "event": {
+        "world": "hisui_craft",
+        "anvin": true,
+        "lines": []
+       },
+       "condition": [
+        "hi_trial_caught"
+       ]
+      },
+      {
+       "text": "Anvin",
+       "action": "SHOP",
+       "_look": "sheet:hi_anvin.png"
+      }
+     ]
     ],
     "edge_to": {},
     "theme": "room"
@@ -2612509,7 +2612537,7 @@
    "cccccccccccccccccccccccccc.\".\"c...\"....ccccccccccNc.Nccccccccccccccccccccccccccccccc...........................ccccccc.........>",
    "ccccccccccccccccccccccc.\"\"cc.\"\"c........ccccccccccc.......cNNccccccccccc..c.cccccccc...........................ccccccc.........>",
    "cccccccccccccccccccccccc....\"...c....\"...cccccccccc......cc.c..ccccc............ccc............................cccccccc........>",
-   "ccccccccccccccccccccccccc..\"\"c..ccc......cccccccccc..........c.ccc.cc............ccc...........................ccccccc.........>",
+   "ccccccccccccccccccccccccc..\"\"c..ccc......cccccccccc..........cNccc.cc............ccc...........................ccccccc.........>",
    "ccccccccccccccccc\"\"ccccccc\".....ccc.\"\"....ccccccccc.............cc.c.cccc.......ccc.............................cccccc.........>",
    "cccccccccccccc....c..cccccc.\".c.\"\"cc\".\"\"...cccccccc.cc.....N..c..................cc.............................Ncccc..........>",
    "ccccccccccccc..\".cc.\".ccccc.\".\"\"\"\".cc\"\"\".\"\".cccccccccc......N\"...................cc.c............................ccc...........>",
@@ -2612729,6 +2612757,17 @@
     "text": "Camp",
     "action": "HEAL",
     "_look": "sheet:hi_security_f.png"
+   },
+   {
+    "text": "Crafting bench",
+    "action": "EVENT",
+    "_look": "none",
+    "event": {
+     "world": "hisui_craft",
+     "craft": true,
+     "lines": []
+    },
+    "condition": []
    },
    [
     {
@@ -2617697,7 +2617736,7 @@
    "cccccc\"\"\"\"\"\"\"..................ccc....c................ccccccccccccccccccccc.............cccccccccccc.......",
    "cccccc\"\"\"\".\".\"..................cc............cc....cccccccccccccc\"cc\"\".cccccc............cccccccccc........",
    "ccccccc.\".\"\".\"......NNN........ccc..cc........c.....ccccccccccc.\"..c\"....ccccccc..........cccccccccc........",
-   "cccccccc..\"\"\"\"\"\"...cccN........ccc.ccc........c....cccccccccccc.cc\".....cccccccc...........ccccccccc........",
+   "cccccccc..\"\"\"\"\"\"...cccNN.......ccc.ccc........c....cccccccccccc.cc\".....cccccccc...........ccccccccc........",
    "ccccccccc\".\"\"\"\"..ccccc.........cccccc.........c...ccccccccccccc.\".......cc\"\".cccc..........cccccccc.........",
    "ccccccccccc......cc............cccccc.........c..cccccccccccccc.........\"....ccccc..........cccccc..........",
    "ccccccccccc...\"..\"\".............ccccc........cc.ccccccccccccccc.....\"\"\"...\"...cccc...cc.....................",
@@ -2618113,7 +2618152,18 @@
       "not:hi_rq92_done"
      ]
     }
-   ]
+   ],
+   {
+    "text": "Crafting bench",
+    "action": "EVENT",
+    "_look": "none",
+    "event": {
+     "world": "hisui_craft",
+     "craft": true,
+     "lines": []
+    },
+    "condition": []
+   }
   ],
   "edge_to": {
    "0,3": [
@@ -2627923,7 +2627973,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccc.c...c.............c.............cooooooc.................................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccc....cc..cccN.c..c...........................coooooc..................................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cN..ccccc.........................coooooc........................oooo......>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccc............Nc..ccccc..........................cooooc.......................oooooo.....>",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc............Nc.Nccccc..........................cooooc.......................oooooo.....>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............ccc.........................cooooooc.....................oooooooo....>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......N..N.....cc...cc..........c.......c.cooooooc...........ccc.......oooooooo....>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................................c..........coooooc...........cccc......oooooooo....>",
@@ -2628050,6 +2628100,17 @@
     "text": "Mirelands Camp",
     "action": "HEAL",
     "_look": "sheet:hi_security_m.png"
+   },
+   {
+    "text": "Crafting bench",
+    "action": "EVENT",
+    "_look": "none",
+    "event": {
+     "world": "hisui_craft",
+     "craft": true,
+     "lines": []
+    },
+    "condition": []
    },
    [
     {
@@ -2631139,7 +2631200,7 @@
    "<...............................................c.ccc.......................c...............cccccccccc.........................cc..........cccccc",
    "<................................................cccc........c...............c......c.......cccccccccc....................c...ccc..........cccccc",
    "<..................c....................cc........cccc.................cc.....cc...cc.......ccccccccccc.................NNc...cc...........cccccc",
-   "<.................ccc..................cc.........ccccc..........cc.....c.........c........ccccccccccc.................N..c...cc...........cccccc",
+   "<.................ccc..................cc.........ccccc..........cc.....c.........c........ccccccccccc.................N.Nc...cc...........cccccc",
    "<..................c...c..................o........ccccc............................c......ccccccccccc.................cccc...cc...........cccccc",
    "<.................o......................oo........c.cccccccc...............................ccccccccccc...............ccccc...c..........cccccccc",
    "<...c............ooo..................................ccccccccc............................cccccccccccc.............c.cccc....c........cccccccccc",
@@ -2631463,6 +2631524,17 @@
     "condition": [
      "not:world:hisui_story:banished"
     ]
+   },
+   {
+    "text": "Crafting bench",
+    "action": "EVENT",
+    "_look": "none",
+    "event": {
+     "world": "hisui_craft",
+     "craft": true,
+     "lines": []
+    },
+    "condition": []
    },
    {
     "text": "Massive mass outbreak",
@@ -2645550,7 +2645622,7 @@
    "ccccccccccc.....c...ccccccc..cccccccccccccccc.\"cc\"cc\"...\"..............c............c.......ssssscssssssssssssssssoooooooooooooooooooow",
    "cccccccccc...cc.c..cccccccc..Nccccccccccccccc...\"...\"............\"\"\"................c.......ssssssssss.cssssssssssoooooooooooooooooooow",
    "ccccccccccc..cc....ccccc..N....ccccccccccccc.....\"..................\"...............c.......ssssssssssccsssssssssssooooooooooooooooooow",
-   "ccccccccccccc.....NN..c.........ccccccccccc.............................\".\".................sssssssssscsssssssssssoooooooooooooooooooow",
+   "ccccccccccccc.....NN..c.....N...ccccccccccc.............................\".\".................sssssssssscsssssssssssoooooooooooooooooooow",
    "ccccccccccccc............................\"...........................\"....\"\"\"...............ssssss....cssssssssssssooooooooooooooooooow",
    "cccccccccccc............................\"\".........................................\"........ssssss....csssssssssssoooooooooooooooooooow",
    "cccccccccccc...........N..........N.........................................................sssssss...ssssssssssssoooooooooooooooooooow",
@@ -2645755,6 +2645827,17 @@
     "text": "Beachside Camp supplies",
     "action": "SHOP",
     "_look": "sheet:hi_security_m.png"
+   },
+   {
+    "text": "Crafting bench",
+    "action": "EVENT",
+    "_look": "none",
+    "event": {
+     "world": "hisui_craft",
+     "craft": true,
+     "lines": []
+    },
+    "condition": []
    },
    [
     {
@@ -2656174,7 +2656257,7 @@
    "<.c....c...c.....cc............c...ssoooooooooooooooooooooooooooooooooooooooooooooooo",
    "<.NN.....cc........................ssoooooooooooooooooooooooooooooooooooooooooooooooo",
    "<.......NccN...c...............c...ssoooooooooooooooooooooooooooooooooooooooooooooooo",
-   "<..............c..c............c...sssooooooooooooooooooooooooooooooooooooooooooooooo",
+   "<.........N....c..c............c...sssooooooooooooooooooooooooooooooooooooooooooooooo",
    "<................c.............c...sssooooooooooooooooooooooooooooooooooooooooooooooo",
    "<.......c.....c....................sssooooooooooooooooooooooooooooooooooooooooooooooo",
    "<......cc...ccc....................ssscoooooooooooooooooooooooooooooooooooooooooooooo",
@@ -2656364,6 +2656447,17 @@
      ]
     }
    ],
+   {
+    "text": "Crafting bench",
+    "action": "EVENT",
+    "_look": "none",
+    "event": {
+     "world": "hisui_craft",
+     "craft": true,
+     "lines": []
+    },
+    "condition": []
+   },
    {
     "text": "A wisp",
     "action": "EVENT",
@@ -2657397,7 +2657491,7 @@
    "ccccccccccccccccccc\"\"\"ccc...c......ccccc.ccccccc...........c...cc.c.cccc.c....c.................ccc/ccccccccccccc......ccccccccccccc/cccccc..........>",
    "cccccccccccccccccccccccccccc......ccccccccccccccccc........c........c..NN...N....................cc/cccccccccccc.........ccccccccccc/cccc............>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc...............N.....................................................\"ccccccccc.ccc.......cc....>",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccc............................................................//..\"\"...cccc.............>",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccc.......N....................................................//..\"\"...cccc.............>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc.....c.c..cc.....N....................................................cccc\"\"c..cccc.............>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc....cc....cc...............................c..........................cccc./cccccc..............>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc.............................................cc.cc.................c..ccccc/cccccc..c...........>",
@@ -2657797,6 +2657891,17 @@
     "condition": [
      "not:world:hisui_story:banished"
     ]
+   },
+   {
+    "text": "Crafting bench",
+    "action": "EVENT",
+    "_look": "none",
+    "event": {
+     "world": "hisui_craft",
+     "craft": true,
+     "lines": []
+    },
+    "condition": []
    },
    [
     {
@@ -2661747,7 +2661852,7 @@
    "<......cc.............cccccccc....................................\"\"\"\"\"\"\"\".................c........ccoooooocc............c...........cccccccccccccccc",
    "<......cc.......c..ccccccccccc........\"\".......................\"\"\"\"\"\"\"\"\"\"\"\".....................cc...ccoooooccc.cc...................ccccccccccccccccc",
    "<...............cccccccccccccc......c/cc\"\".........c../c..\"\"\"\"\"\"\"\"\"\"\"\"\"\"........................cc....coooooocc..c.....\"\"\"..........cccccccccccccccccc",
-   ".............ccccccccccccccccc......c.\"c\"\"\"........c........\"\"\"..\"\"\".........................N...cc...ccooooo./\"....c..\"\"\"\"\"\".....c/cccccccccccccccccc",
+   ".............ccccccccccccccccc......c.\"c\"\"\"........c........\"\"\"..\"\"\".........................N..Ncc...ccooooo./\"....c..\"\"\"\"\"\".....c/cccccccccccccccccc",
    "c...........cccccccccccccccc.......cc..c\"\"\"........ccc.c\"\"......\"\".............................NNccc...cooooooccc.......\"\"\"\"\"....cc/cccccccccccccccooo",
    "cc.........ccccccccccccccc..........c.cc..............c..\"..\"\"\"\"\"......................................ccoooooocc..c............ccc/cccccccccccccccooo",
    "cc........ccccccccccccc.............ccc........................ccc/..............................c.......cooooocc..............cccc.ccccccccccccccoooo",
@@ -2662038,6 +2662143,17 @@
     "text": "Mountain Camp supplies",
     "action": "SHOP",
     "_look": "sheet:hi_security_m.png"
+   },
+   {
+    "text": "Crafting bench",
+    "action": "EVENT",
+    "_look": "none",
+    "event": {
+     "world": "hisui_craft",
+     "craft": true,
+     "lines": []
+    },
+    "condition": []
    },
    {
     "text": "Mountain Camp",
@@ -2664556,7 +2664672,7 @@
    "<........///....cccc..ccoooooooooooooc......ccccc.........c......c..................cc......................cc..ccc....cN....cc.........cccccc...\"cccc",
    "<....c..cccc....cccc..coooooooooooooooc....ccccc.c...................................c.....................cccccccccc........cccc.......ccccc.....\".\"\"",
    "c...c...ccccc....///..cooooooooooooooocc..ccccc........c...................................................ccccccccccccc.......N.......cccccc.......\"\"",
-   "<.......ccccc...cccc..cooooooooooooooooccccccccc....................................................../cccccccccccccccccccc..cc........cccccc.c.......",
+   "<.......ccccc...cccc..cooooooooooooooooccccccccc....................................................../cccccccccccccccccccc..cc..N.....cccccc.c.......",
    "<.......ccccc...cccc..ccoooooooooooooooccccc..c.............cc.......................c.............ccc/ccccccccccccccccccccc.ccc...NN.cccccccc........",
    "<...c...ccccc...cccc...coooooooooooooooocccc.........................................c..............cc/ccccccccccccccccccccc.Ncc...N....cccccc........",
    "<..cc...ccccc...cccc...ccooooooooooooooooccc.........c..............................................cc.ccccccccccccccccccccc.....cccc...ccccccc.......",
@@ -2664741,6 +2664857,17 @@
     "condition": [
      "not:world:hisui_story:banished"
     ]
+   },
+   {
+    "text": "Crafting bench",
+    "action": "EVENT",
+    "_look": "none",
+    "event": {
+     "world": "hisui_craft",
+     "craft": true,
+     "lines": []
+    },
+    "condition": []
    },
    {
     "text": "Highlands Camp",
@@ -2668918,7 +2669045,7 @@
    "ccccccccccccccccc.ccccccccccc................cc......ccc..cc.....c....cccc........c.......................cc...........>",
    "ccccccccccccccccc...cccccccccc...........c...cc.......///.ccc..cccc.................................../.....cc.........>",
    "cccccccccccccccccc.../.ccccccccc...cc...cc.....cc......ccc.......ccc.............N.......................ccc.c.........>",
-   "cccccccccccccccccc...ccccccccccc...cc.ccc......c.......cccc......./..........c...........................cc............>",
+   "cccccccccccccccccc...ccccccccccc...cc.ccc......c.......cccc......./..........c.....N.....................cc............>",
    "ccccccccccccccccccc..cccccccccc.......ccc................cc.......c....ccccc...........................................>",
    "cccccccccccccccccccc....ccccccc.......ccc.cc..............c/cc....cc....ccccc...............................cc.........>",
    "cccccccccccccccccccc.......cccc/.....cccccccc......cc.......ccc...c........cc.................c............cccc........>",
@@ -2669163,6 +2669290,17 @@
     "condition": [
      "not:world:hisui_story:banished"
     ]
+   },
+   {
+    "text": "Crafting bench",
+    "action": "EVENT",
+    "_look": "none",
+    "event": {
+     "world": "hisui_craft",
+     "craft": true,
+     "lines": []
+    },
+    "condition": []
    },
    {
     "text": "Icepeak Camp supplies",
@@ -2678386,7 +2678524,7 @@
    "<......................cc......./cccc.ccccccc.cccccccccccccccccccccccccccccc.................c.cccccccccccccccccccc.cc......................",
    "<../.N..............ccccc......./ccccccccccccccccccccccccccccccccccccccccccc/ccc.................ccccccccccccccccccccc......................",
    "<.cccc..............ccccc........ccccccccccccccccccccccccccccccccccccccccccc/cccc.................ccccccccccccccccccc.......................",
-   "cccccc........N......c......cccccccccccccccccccccccccccccccccccc.......ccccc/.ccc.c...................ccccccccccccc.........................",
+   "cccccc.N......N......c......cccccccccccccccccccccccccccccccccccc.......ccccc/.ccc.c...................ccccccccccccc.........................",
    "ccccc......................cccccccccccccccccccccccccccc.....//....................ccc...................cccccccccc..........................",
    "cccccc....N..................ccccccccccccccccccccccccc................................cccc....................///...........................",
    "ccccc...............c...cccccccccccc.....cccc.cccccccc................................ccccccc...............................................",
@@ -2678547,6 +2678685,17 @@
     "condition": [
      "not:world:hisui_story:banished"
     ]
+   },
+   {
+    "text": "Crafting bench",
+    "action": "EVENT",
+    "_look": "none",
+    "event": {
+     "world": "hisui_craft",
+     "craft": true,
+     "lines": []
+    },
+    "condition": []
    },
    [
     {

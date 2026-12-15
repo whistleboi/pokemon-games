@@ -1,6 +1,7 @@
 # Hisui canon gaps (12-14, kanto_handoff/ROADMAP_HISUI.md "Canon gaps: batch plan"): Tip A - G1 (lost satchels, Vessa's
 # prizes, Adaman's Sticky Glob materials), G3 (Grit: EVs, drops, Zisu's exchange and tutor) and the morning / late-night
-# field music.
+# field music. Tip B part 1 - G2 (mass outbreaks, timed distortions). Tip C - G4 (crafting: recipes, materials, drops,
+# benches, Anvin, Tuli) and G6 (Braviary's glide).
 # Glue after harness_head.py:  bash dev/checks/run.sh hisui_gaps
 import json
 import os
@@ -249,4 +250,110 @@ check(HD.current(g, d["closes"] + 1) is None and len(ds.run.floor.items) == it0
       "it closes: its items and Pokemon go with it")
 HD.tick(ds, "ha_area02", now=d["closes"] + 2, dt=0)
 check(_st9 := (flags[HD.STATE]["walked"] == 0.0), "another area: the clock starts again")
+
+print("9) Crafting: PLA's recipes, materials, drops, benches (Tip C, G4)")
+from src.world import hisui_craft as CR
+check(len(CR.RECIPES) == 43 and all(CR.exists(r[0]) for r in CR.RECIPES)
+      and all(g.assets.get_item_image(CR.icon_key(r[0])) is not None for r in CR.RECIPES),
+      "the Crafting page's 43 recipes, every one an item with its picture (the ancient balls: Systems' S11)")
+check(all(CR.exists(k) or k in IL.MATERIALS for r in CR.RECIPES for k in r[1]), "every material is an item")
+_dd = CR.data()["drops"]
+check(_dd["25"][0] == ["ORAN_BERRY", 35, "SPOILED_APRICORN", 15] and _dd["25"][1][:2] == ["EXP_CANDY_M", 100],
+      "the file's drop table: Pikachu - Oran Berry 35%, Spoiled Apricorn 15%; its alpha an Exp. Candy M")
+
+
+class _M:
+    id, form, alpha, current_hp = 25, "", True, 0
+
+
+check(all(CR.roll_drop(_M(), random.Random(i)).get("EXP_CANDY_M") == 1 for i in range(20)), "an alpha drops from its own table")
+b3 = _B()
+b3.opponent_team = [_M()]
+_s3 = HG.battle_over(b3)
+check("Candy M" in _s3, "knocked out, its materials come with the Grit (" + _s3 + ")")
+flags.pop(CR.BASICS, None)
+check(CR.known_recipes(story) == [], "no recipes before Anvin's lesson")
+heard = []
+CR.event(_St(), {"world": "hisui_craft", "anvin": True}, [], heard.append)
+check(flags.get(CR.BASICS) and story.inventory.get(CR.KIT) and story.inventory.get("APRICORN", 0) >= 20
+      and {"POKE_BALLS", "POTION"} <= set(CR.known_recipes(story)), "Mission 3: the kit, 20 Apricorns and Tumblestones, the first recipes")
+b0, ap = story.balls_left, story.inventory["APRICORN"]
+check(CR.make(story, "POKE_BALLS", 3) == 3 and story.balls_left == b0 + 3 and story.inventory["APRICORN"] == ap - 3,
+      "crafting 3 Poke Balls: 3 Apricorns and Tumblestones used")
+check({"GIGATON_BALL", "ULTRA_BALL", "FULL_RESTORE"} <= set(CR.known_recipes(story)),
+      "rank recipes at ten stars")
+check(dict(CR.for_sale(story)).get("STICKY_GLOB") == 20000 and dict(CR.for_sale(story)).get("MAX_REVIVE") == 25000,
+      "Anvin's recipes at PLA's prices")
+story.inventory.pop("SOOTFOOT_ROOT", None)
+check(CR.can_make(story, "SMOKE_BOMB") == 0, "short of a material: none made")
+_sp = CR.data()["spots"]
+check(len(_sp) >= 60 and sum(map(len, _sp.values())) > 1500, f"the file's materials on {len(_sp)} maps")
+_mk = "HORSESHOE_PLAINS"
+_x0, _y0 = (int(v) for v in next(iter(_sp[_mk])).split(","))
+flags.pop(CR.TAKEN, None)
+ds = walked(_mk, (_x0, _y0 + 1))
+CR.field(ds)
+_mine = dict(ds.run.floor._hisui_mats)
+check(len(_mine) >= len(_sp[_mk]) - 1, f"lying on the map ({len(_mine)} of {len(_sp[_mk])})")
+_at, (_spot, _item) = next(iter(_mine.items()))
+ds.run.floor.items.pop(_at)
+CR.field(ds)
+check(_spot in flags[CR.TAKEN]["spots"], "picked up: marked for today")
+ds = walked(_mk, (_x0, _y0 + 1))
+CR.field(ds)
+check(_at not in ds.run.floor._hisui_mats and len(ds.run.floor._hisui_mats) == len(_mine) - 1, "gone till tomorrow")
+flags[CR.TAKEN]["day"] -= 1
+ds = walked(_mk, (_x0, _y0 + 1))
+CR.field(ds)
+check(len(ds.run.floor._hisui_mats) == len(_mine), "back the next day")
+_benches = every(lambda e: e.get("world") == "hisui_craft" and e.get("craft"))
+_sm = json.load(open("assets/data/dungeon_sprites.json", encoding="utf-8"))["figures"]
+check(len({k for k, _ in _benches}) == 11 and all(_sm.get(k + ":Crafting bench") for k, _ in _benches)
+      and every(lambda e: e.get("anvin")), f"a bench at every one of PLA's 11 camps, drawn; Anvin's CRAFT at the Craftworks")
+check(every(lambda e: e.get("tuli")), "Tuli's cart in Jubilife")
+flags["hi_m8"] = flags["hi_m10"] = True
+check("ORAN_BERRY$80" in CR._stock(story) and "CANDY_TRUFFLE" in CR._stock(story) and "KINGS_LEAF" not in CR._stock(story),
+      "Tuli's goods grow by mission, at PLA's prices")
+from src.states.systems.hisui_craft_screen import CraftState
+cs = CraftState(g, ds)
+cs.draw()
+cs._move(1); cs._more(1); cs.craft()
+check(cs.item() in CR.known_recipes(story), "the crafting screen draws and crafts")
+from src.pokemon import cases as _cases
+check(_cases.case_of("IRON_CHUNK") == "MATERIAL_CASE",
+      "materials sit in their own case in the Bag")
+
+print("10) Braviary's glide off high edges (Tip C, G6)")
+from src.world import hisui_rides as HR
+flags.pop(HR.GLIDE_FLAG, None)
+ds = walked("DEERTRACK_HEIGHTS", (21, 116))
+f = ds.run.floor
+check(ds._dl_live() is not None, "the Heights in the live 3D view")
+spots = [((x, y), d) for y in range(f.h) for x in range(f.w) if f.walkable(x, y)
+         for d in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+check(not any(HR.glide(ds, a, *d) for a, d in spots[::7]), "no Braviary yet: no glide")
+flags[HR.GLIDE_FLAG] = True
+found = []
+for a, d in spots:
+    t = HR.glide(ds, a, *d)
+    if t:
+        found.append((a, d, t))
+check(len(found) > 20, f"with Braviary: high edges to glide from ({len(found)} on the Heights)")
+_long = max(found, key=lambda e: abs(e[2][0] - e[0][0]) + abs(e[2][1] - e[0][1]))
+_far = abs(_long[2][0] - _long[0][0]) + abs(_long[2][1] - _long[0][1])
+check(all(ds._dl_height(*t) < ds._dl_height(*a) - 0.5 for a, d, t in found) and _far <= HR.GLIDE_MAX,
+      f"always down, never further than {HR.GLIDE_MAX} tiles (the longest: {_far})")
+(a, d, t) = _long
+ds.run.player = a
+ds.anim = 0
+ds.step(*d)
+check(tuple(ds.run.player) == tuple(t) and getattr(ds, "_air", None) and ds._air["kind"] == "glide", "off the edge: gliding to its landing")
+HF = __import__("src.world.hisui_field", fromlist=["tick"])
+HF.tick(ds)
+check(ds._air["n"] == HR.glide_frames(a, t) and flags.get(HR.GLIDING) and HR.current(story) == "braviary",
+      f"in the air: Braviary carries you, {ds._air['n']} frames for {_far} tiles")
+for _ in range(200):
+    ds.anim = max(0, ds.anim - 1)
+    HF.tick(ds)
+check(not flags.get(HR.GLIDING) and HR.current(story) != "braviary", "landed: on foot (or your ride) again")
 print(f"##### {len(fails)} failures")

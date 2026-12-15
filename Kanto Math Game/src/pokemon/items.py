@@ -33,6 +33,11 @@ MEDICINE = {
     "ENERGY_ROOT": {"heal": 200, "price": 1200, "text": "A very bitter root. Restores 200 HP."},
     "HEAL_POWDER": {"cure": "all", "price": 300, "text": "A very bitter powder. Cures any status condition."},
     "REVIVAL_HERB": {"revive": 1.0, "price": 2800, "text": "A very bitter herb. Revives a fainted Pokemon with all its HP."},
+    # (Hisui, crafted - G4 12-14: PLA's bitter remedies, the Potions' match; the Jubilife Muffin cures like a Full Heal)
+    "REMEDY": {"heal": 20, "price": 150, "text": "A bitter powder of Bugwort. Restores 20 HP."},
+    "FINE_REMEDY": {"heal": 60, "price": 500, "text": "A bitter remedy made finer with a Pep-Up Plant. Restores 60 HP."},
+    "SUPERB_REMEDY": {"heal": 120, "price": 1000, "text": "The finest bitter remedy, made with a Vivichoke. Restores 120 HP."},
+    "JUBILIFE_MUFFIN": {"cure": "all", "price": 250, "text": "Jubilife Village's own muffin. Cures any status condition."},
     "LAVA_COOKIE": {"cure": "all", "price": 200, "text": "Mt. Chimney's own treat, baked with volcanic ash. Cures any status condition."},
     "CASTELIACONE": {"cure": "all", "price": 100, "text": "Castelia City's famous soft-serve ice cream. Cures any status condition."},   # (B2W2, 11-20)
     "RAGE_CANDY_BAR": {"cure": "all", "price": 350, "text": "A Mahogany Town sweet you can buy in Alola too. Cures any status condition."},   # (12-02: Malie Garden's; Gen 7)
@@ -73,6 +78,12 @@ BATTLE = {
     "X_SP_DEF": {"stat": "SPDEF", "price": 2000, "text": "Sharply raises Sp. Def in battle."},
     "X_SPEED": {"stat": "SPEED", "price": 1000, "text": "Sharply raises Speed in battle."},
     "X_ACCURACY": {"stat": "ACCURACY", "price": 1000, "text": "Sharply raises accuracy in battle."},
+    # (Hisui's Aux items, crafted - G4 12-14: two stats up at once, a stage each)
+    "AUX_POWER": {"stats": [["ATTACK", 1], ["SPATK", 1]], "price": 1000, "text": "Raises Attack and Sp. Atk in battle."},
+    "AUX_GUARD": {"stats": [["DEFENSE", 1], ["SPDEF", 1]], "price": 1000, "text": "Raises Defense and Sp. Def in battle."},
+    "AUX_EVASION": {"stats": [["EVASION", 1]], "price": 1000, "text": "Raises evasiveness in battle."},
+    "AUX_POWERGUARD": {"stats": [["ATTACK", 1], ["SPATK", 1], ["DEFENSE", 1], ["SPDEF", 1]], "price": 3000,
+                       "text": "Raises Attack, Sp. Atk, Defense and Sp. Def in battle."},
     "DIRE_HIT": {"focus": 2, "price": 1000, "text": "Makes critical hits much more likely in battle."},
     "GUARD_SPEC": {"mist": 5, "price": 1500, "text": "Stops your team's stats being lowered for five turns."},
     # Run from a wild Pokemon for sure (FireRed's Poke Doll, ORAS's Poke Toy, Gen 3's Fluffy Tail)
@@ -89,12 +100,16 @@ FIELD = {
     "JOY_SCENT": {"price": 600, "text": "A cologne. A Shadow Pokemon that smells it opens its heart a little."},
     "EXCITE_SCENT": {"price": 800, "text": "A cologne. A Shadow Pokemon that smells it opens its heart some more."},
     "VIVID_SCENT": {"price": 1000, "text": "A cologne. A Shadow Pokemon that smells it opens its heart a lot."},
-    # (Hisui, 12-02: what Legends: Arceus crafts, sold in Jubilife and the camps instead - Jordan, crafting is out; requests
-    #  ask for them. No effect of their own here.)
+    # (Hisui: what Legends: Arceus crafts - sold in Jubilife and the camps (12-02), and crafted since the canon gaps' G4
+    #  (12-14, src/world/hisui_craft.py); requests ask for them. No effect of their own here.)
     "MUSHROOM_CAKE": {"price": 300, "text": "A cake of mushrooms. Hisui's Pokemon love its smell."},
     "BEAN_CAKE": {"price": 200, "text": "A cake of beans. Some of Hisui's Pokemon can't resist it."},
     "GRAIN_CAKE": {"price": 250, "text": "A cake of grains, for the Pokemon of the plains."},
     "HONEY_CAKE": {"price": 400, "text": "A sweet honey cake. Pokemon follow its scent."},
+    "SALT_CAKE": {"price": 400, "text": "A salty cake. Pokemon of the shore and the snow like it."},
+    "SWAP_SNACK": {"price": 300, "text": "Bonn's swap snack, a sweet of truffle, root and mushroom."},
+    "CHOICE_DUMPLING": {"price": 400, "text": "A filling dumpling of ferns, mushrooms and grains."},
+    "TWICE_SPICED_RADISH": {"price": 600, "text": "A radish pickled twice over in salt and spice. Radisa's prize recipe."},
     "STICKY_GLOB": {"price": 300, "text": "A sticky glob. In Hisui, thrown to slow a Pokemon down."},
     "SMOKE_BOMB": {"price": 300, "text": "A smoke bomb. In Hisui, thrown to slip away unseen."},
     "SCATTER_BANG": {"price": 200, "text": "A scatter bang. In Hisui, thrown to startle a Pokemon."},
@@ -398,6 +413,42 @@ def friend_gain(pokemon, n):
 # Vitamins (the games, Gen 3 on: Lilycove's 3F): each adds 10 effort points to one stat, up to 100 from vitamins
 # (and 510 in all). A stat gains a point for every 4 effort points at Lv 100 (data.Pokemon.stat_value).
 VITAMIN_EV, VITAMIN_CAP, EV_TOTAL = 10, 100, 510
+# Hisui's crafting materials (G4, 12-14): bought at PLA's prices (Anvin's Craftworks, Tuli's cart; the rest ours), sold for
+# half; found lying in the field, dropped by wild Pokemon, bought (src/world/hisui_craft.py)
+_MAT = {"APRICORN": (40, "A wild Apricorn. Crafted into Poke Balls."),
+        "TUMBLESTONE": (60, "A hard stone. Crafted into Poke Balls."),
+        "BLACK_TUMBLESTONE": (80, "A heavy black stone. Crafted into Heavy, Leaden and Gigaton Balls."),
+        "SKY_TUMBLESTONE": (100, "A light blue stone. Crafted into Feather, Wing and Jet Balls."),
+        "IRON_CHUNK": (200, "A chunk of iron. Makes Poke Balls stronger."),
+        "WOOD": (100, "A piece of wood. Anvin carves it into Pokeshi Dolls."),
+        "CAKE_LURE_BASE": (100, "The batter of every cake lure."),
+        "SPRINGY_MUSHROOM": (200, "A bouncy mushroom. Made into Mushroom Cakes."),
+        "DAZZLING_HONEY": (200, "Bright golden honey. Made into Honey Cakes."),
+        "HEARTY_GRAINS": (200, "Filling grains. Made into Grain Cakes."),
+        "PLUMP_BEANS": (200, "Fat beans. Made into Bean Cakes."),
+        "CRUNCHY_SALT": (200, "Coarse salt. Made into Salt Cakes."),
+        "CASTER_FERN": (140, "A fern that grows in the wild. Crafted into Sticky Globs, Smoke Bombs and Scatter Bangs."),
+        "SOOTFOOT_ROOT": (300, "A root that burns with a lot of smoke. Crafted into Smoke Bombs."),
+        "POP_POD": (400, "A pod that bursts with a bang. Crafted into Scatter Bangs."),
+        "SPOILED_APRICORN": (20, "An Apricorn gone bad. Crafted into Sticky Globs."),
+        "BALL_OF_MUD": (20, "A ball of sticky mud. Crafted into Sticky Globs."),
+        "MEDICINAL_LEEK": (120, "A leek good for the body. Crafted into Potions and Revives."),
+        "VIVICHOKE": (400, "A healing plant. Crafted into Hyper Potions, Superb Remedies and Revives."),
+        "PEP_UP_PLANT": (160, "A plant full of energy. Crafted into medicine."),
+        "BUGWORT": (180, "A bitter herb. Crafted into Remedies and Stealth Sprays."),
+        "KINGS_LEAF": (1000, "A rare leaf. Crafted into the strongest medicine."),
+        "SWORDCAP": (240, "A sharp mushroom. Crafted into Aux Powers."),
+        "IRON_BARKTONGUE": (240, "A hard mushroom. Crafted into Aux Guards."),
+        "DIRESHROOM": (480, "A fierce mushroom. Crafted into Dire Hits."),
+        "DOPPEL_BONNETS": (480, "A pair of mushrooms. Crafted into Aux Evasions."),
+        "CANDY_TRUFFLE": (600, "A sweet truffle. Crafted into Dire Hits and Aux Evasions."),
+        "SAND_RADISH": (800, "A radish from sandy ground. Pickled into Twice-Spiced Radishes."),
+        "HOPO_BERRY": (300, "A Berry of Hisui. Crafted into Stealth Sprays and Jubilife Muffins."),
+        "RAZZ_BERRY": (500, "A red Berry. Baked into Jubilife Muffins."),
+        "NANAB_BERRY": (200, "A sweet Berry. Pokemon like it."),
+        "PINAP_BERRY": (400, "A spicy-sour Berry. Pokemon like it.")}
+MATERIALS = {k: {"price": p, "text": t} for k, (p, t) in _MAT.items()}
+
 VITAMINS = {"HP_UP": {"stat": "HP", "price": 9800, "text": "Raises a Pokemon's HP a little, for good."},
             "PROTEIN": {"stat": "ATTACK", "price": 9800, "text": "Raises a Pokemon's Attack a little, for good."},
             "IRON": {"stat": "DEFENSE", "price": 9800, "text": "Raises a Pokemon's Defense a little, for good."},
@@ -682,7 +733,7 @@ def known(item):
 
 def info(item):
     return (MEDICINE.get(item) or BATTLE.get(item) or FIELD.get(item) or HELD.get(item) or VITAMINS.get(item) or VALUABLES.get(item)
-            or ABILITY_ITEMS.get(item)
+            or ABILITY_ITEMS.get(item) or MATERIALS.get(item)
             or APRICORNS.get(item) or MORE_ITEMS.get(item) or PP_ITEMS.get(item) or ({"text": BERRY_TEXT[item]} if item in BERRY_TEXT else None)
             or ({"text": STORY_TEXT[item]} if item in STORY_TEXT else None) or {})
 
@@ -935,10 +986,8 @@ STORY_TEXT = {
     "GRIT_GRAVEL": "Mysterious gravel. Raises the effort level of one of a Pokemon's stats from level 3 up to level 6.",
     "GRIT_PEBBLE": "A mysterious pebble. Raises the effort level of one of a Pokemon's stats from level 6 up to level 9.",
     "GRIT_ROCK": "A mysterious rock. Raises the effort level of one of a Pokemon's stats from level 9 to the top, 10.",
+    "CRAFTING_KIT": "A kit of tools for crafting items from materials anywhere you are, out in the wilds of Hisui.",
     "SEED_OF_MASTERY": "A seed full of a Pokemon's will to grow. Zisu uses it to help a Pokemon master a move.",
-    "SPOILED_APRICORN": "An Apricorn gone bad. A crafting material for Sticky Globs.",
-    "BALL_OF_MUD": "A ball of sticky mud. A crafting material for Sticky Globs.",
-    "CASTER_FERN": "A fern that grows in the wild. A crafting material for Sticky Globs, Smoke Bombs and Scatter Bangs.",
     "FOREST_BALM": "A balm Kleavor loves. Throw it at the frenzied Lord of the Woods to calm it.",
     "MARSH_BALM": "A balm Lilligant loves. Throw it at the frenzied Lady of the Ridge to calm her.",
     "VOLCANO_BALM": "A balm Arcanine loves. Throw it at the frenzied Lord of the Isle to calm it.",
