@@ -93,7 +93,7 @@ _bp = __import__("src.world.battle_points", fromlist=["bp"])
 _bp.add_bp(story, 1000)
 flags.pop("pd_mochi_done")
 check("busy back in Paldea" in bbc.invite(story, "arven") and not flags.get("pd_bb_coach_arven"), "Arven busy before the epilogue")
-check(bbc.ready(story, "geeta"), "the others are ready any time")
+check(bbc.ready(story, "katy") and not bbc.ready(story, "geeta"), "Katy any time, Geeta after eight trades (12-15)")
 flags["pd_mochi_done"] = True
 bbc.invite(story, "arven")
 check(flags.get("pd_bb_coach_arven"), "Arven invited after it")

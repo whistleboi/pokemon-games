@@ -5003,15 +5003,15 @@ def _coach_battle(key, name, tid, sprite):
     return b
 
 
-# G9 (12-15): five coaches give three Herba Mystica each the first time you beat them (Bulbapedia's Herba Mystica page)
-_COACH_HERB = {"katy": "SWEET_HERBA_MYSTICA", "tyme": "BITTER_HERBA_MYSTICA", "larry": "SALTY_HERBA_MYSTICA",
-               "saguaro": "SOUR_HERBA_MYSTICA", "kofu": "SPICY_HERBA_MYSTICA"}
+# Sign-off (c) (12-15): what each visitor gives the first time, the random rewards after, and their trade after three visits
+# (one for Cyrano) are src/world/paldea_coaches.py's, by "visitor" (the Herba Mystica of G9 among them)
+def _visitor(k, b):
+    return dict(b, visitor=k)
 
 
-def _coach_herbs(ck, b):
-    if ck in _COACH_HERB:
-        b["rewards"] = dict(b.get("rewards") or {}, **{_COACH_HERB[ck]: 3})
-    return b
+def _club_trade(k, name, look, cond=()):
+    return {"text": name, "action": "EVENT", "_look": look, "condition": ["world:paldea_coaches:trade:" + k] + list(cond),
+            "event": {"world": "paldea_coaches", "who": k, "name": name.split()[-1]}}
 
 
 # (those who stand nowhere else in Paldea by this name; the school nurse is Miriam's own look)
@@ -5021,24 +5021,25 @@ for (_ck, _cn, _ct, _cs), _at in zip(_bbc.COACHES, _COACH_AT):
     _cx, _cy = _spot(BB_CLUB, *_at)
     _looks = ([("sheet:" + sh, [c]) for sh, c in CLAVELL] if _ck == "clavell"
               else [(_walker(_cn) or _COACH_OWN[_ck], [])])
-    _add(BB_CLUB, _cx, _cy, [
+    _add(BB_CLUB, _cx, _cy, [_club_trade(_ck, _cn, _lk, [_bbc.coach_flag(_ck)] + _lc) for _lk, _lc in _looks] + [
         {"text": _cn, "action": "EVENT", "_look": _lk, "condition": [_bbc.coach_flag(_ck), "not:pd_bb_cbeat_" + _ck] + _lc,
          "event": {"lines": ["%s: Thanks for the invite! I'm one of the club's special coaches now. Let's battle - doubles, Blueberry style!" % _cn],
-                   "flag": "pd_bb_cbeat_" + _ck, "heal": True, "battle": _coach_herbs(_ck, _coach_battle(_ck, _cn, _ct, _cs))}}
+                   "flag": "pd_bb_cbeat_" + _ck, "heal": True, "battle": _visitor(_ck, _coach_battle(_ck, _cn, _ct, _cs))}}
         for _lk, _lc in _looks] + [
         # (12-12: again once a day - Scarlet's coaches battle you as often as you ask)
         {"text": _cn, "action": "EVENT", "_look": _lk, "condition": ["pd_bb_cbeat_" + _ck] + _lc,
          "event": {"lines": ["%s: Coaching at Blueberry's fun! Ready for today's battle?" % _cn], "daily": True,
                    "flag": "pd_bb_cday_" + _ck, "done": ["%s: Great battle today! Come back tomorrow and we'll go again." % _cn],
-                   "heal": True, "battle": _coach_battle(_ck, _cn, _ct, _cs)}} for _lk, _lc in _looks])
+                   "heal": True, "battle": _visitor(_ck, _coach_battle(_ck, _cn, _ct, _cs))}} for _lk, _lc in _looks])
     BB_CLUB.setdefault("moves", {})["%d,%d" % (_cx, _cy)] = {"m": "face", "d": "r"}
 _add(BB_CLUB, *_spot(BB_CLUB, 23, 10), [
     {"text": "Director Cyrano", "action": "EVENT", "_look": CYRANO, "color": "RED",
-     "condition": ["world:blueberry_club:coaches10", "not:pd_bb_cyrano"], "event": {
-         "lines": ["Cyrano: Ten special coaches in the Club Room? You've been busy, yeah?",
+     "condition": ["world:paldea_coaches:trades:10", "not:pd_bb_cyrano"], "event": {
+         "lines": ["Cyrano: Ten trades in the Club Room? You've been busy making friends, yeah?",
                    "Cyrano: I was a Trainer before I was a director, you know. Let's have a battle - just for fun!"],
          "flag": "pd_bb_cyrano", "heal": True,
-         "battle": _bb_battle("shiano", "PKMN_TRAINER", "cyrano.png", ["Cyrano: Ha! That's the stuff. Blueberry's lucky to have you."])}},
+         "battle": _visitor("cyrano", _bb_battle("shiano", "PKMN_TRAINER", "cyrano.png", ["Cyrano: Ha! That's the stuff. Blueberry's lucky to have you."]))}},
+    _club_trade("cyrano", "Director Cyrano", CYRANO, ["pd_bb_cyrano"]),
     _say("Director Cyrano", "Cyrano: Good battle, that. Come round the Club Room any time, yeah?", _look=CYRANO, condition=["pd_bb_cyrano"])])
 
 # ---- D3 part F (paldea-2 12-10; IGN's four "Biome Elite Four" pages and "Facing the Blueberry League Club Champion", our
@@ -5075,11 +5076,11 @@ for (_rn, _rt, _rs, _rl, _rc), _rat in zip((
         ("Carmine", "club_carmine", "carmine.png", CARMINE, "pd_mochi_done"), ("Kieran", "club_kieran", "kieran.png", KIERAN_CH, "pd_mochi_done")),
         ((3, 6), (6, 6), (9, 6), (12, 6), (4, 11), (8, 11))):
     _rx, _ry = _spot(BB_CLUB, *_rat)
-    _add(BB_CLUB, _rx, _ry, {"text": _rn, "action": "EVENT", "_look": _rl, "condition": [_rc], "event": {
+    _add(BB_CLUB, _rx, _ry, [_club_trade(_rn.lower(), _rn, _rl, [_rc]), {"text": _rn, "action": "EVENT", "_look": _rl, "condition": [_rc], "event": {
         "lines": ["%s: Hey! Up for today's battle? Club rules - one a day!" % _rn], "daily": True,
         "flag": "pd_bb_re_" + _rn.lower(), "heal": True,
         "done": ["%s: That was a good one. Same time tomorrow?" % _rn],
-        "battle": _bb_battle(_rt, "PKMN_TRAINER", _rs, ["%s: Whew! You're still the strongest in the club." % _rn])}})
+        "battle": _visitor(_rn.lower(), _bb_battle(_rt, "PKMN_TRAINER", _rs, ["%s: Whew! You're still the strongest in the club." % _rn]))}}])
     BB_CLUB.setdefault("moves", {})["%d,%d" % (_rx, _ry)] = {"m": "face", "d": "d"}
 
 _STU = {"m": ["sheet:g5_student_blueberry_m%d.png" % i for i in (1, 2, 3, 4)], "f": ["sheet:g5_student_blueberry_f%d.png" % i for i in (1, 2, 3, 4)]}

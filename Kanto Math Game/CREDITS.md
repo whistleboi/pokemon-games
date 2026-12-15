@@ -200,7 +200,7 @@ Bloodmoon Ursaluna's back, shiny and shiny back (`assets/graphics/sprites/pokemo
 
 ## Paldea's systems (12-12)
 
-The TM Machine's recipes, League Points, materials and the Tera Raid table (`assets/data/paldea_systems.json`) come from Pokemon Scarlet's own data (Nintendo, Game Freak, Creatures); what the raid actions, cheers and outbreak counts do was checked against **Serebii** (https://www.serebii.net/scarletviolet/).
+The TM Machine's recipes, League Points, materials and the Tera Raid table (`assets/data/paldea_systems.json`), and the League Club Room's trades and gifts (`assets/data/paldea_coaches.json`; some moves from Bulbapedia) come from Pokemon Scarlet's own data (Nintendo, Game Freak, Creatures); what the raid actions, cheers and outbreak counts do was checked against **Serebii** (https://www.serebii.net/scarletviolet/).
 
 Perrin's walking sheet (`characters/paldea/pd_perrin.png`) is cut from a fan sheet of Carmine and Perrin that Jordan found; it carries no maker's name.
 

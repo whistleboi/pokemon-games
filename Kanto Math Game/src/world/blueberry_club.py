@@ -5,11 +5,11 @@ the Club Room's upgrades that change play - the cosmetic ones are shut, on Palde
           Pokedex lists "once environment is upgraded" come to that biome (dlc_area_data.json "upgrades": flag
           pd_bb_up_<biome>, src/world/version_pools.py); a cave's upgrade comes with the biome over it
         - invite a special coach (200 BP each): Paldea's people come to the Club Room to battle you (doubles, their
-          su2_bukatu_* teams from Scarlet's file: paldea.py's D3-E); with 10 invited, Director Cyrano comes too
+          su2_bukatu_* teams from Scarlet's file: paldea.py's D3-E); what they give and trade, and who waits for how many
+          trades, is src/world/paldea_coaches.py (12-15: Director Cyrano too comes after ten trades, not ten coaches)
     {"world": "blueberry_club", "bp_shop": key}    a BP counter (battle_points.SHOPS: "sv_blueberry", the School Store;
                                                    "sv_blueberry_tms", the Club Room's TM seller - the Indigo Disk's TMs)
     {"world": "blueberry_club", "bbq": true}       the BBQ board: Blueberry Quests (below)
-Conditions ("world:blueberry_club:<arg>"): "coaches10" (ten coaches invited: Cyrano's).
 
 Blueberry Quests (BBQs; Scarlet's solo quests, from the phone - here a board in the Entrance Hall and the Club Room): three
 at a time, each a count of something done since you took it (src/world/feats.py's counts, in the region you're in:
@@ -84,7 +84,8 @@ AFTER_MOCHI = {"nemona", "arven", "penny"}   # (Scarlet: your Paldea friends joi
 
 def ready(story, key):
     """Can this coach be invited yet?"""
-    return key not in AFTER_MOCHI or bool(story.story_flags.get("pd_mochi_done"))
+    from src.world import paldea_coaches
+    return (key not in AFTER_MOCHI or bool(story.story_flags.get("pd_mochi_done"))) and not paldea_coaches.why_not(story, key)
 
 
 def coach_flag(key):
@@ -93,12 +94,6 @@ def coach_flag(key):
 
 def invited(story):
     return [k for k, *_ in COACHES if story.story_flags.get(coach_flag(k))]
-
-
-def condition(story, arg):
-    if arg == "coaches10":
-        return len(invited(story)) >= 10
-    return False
 
 
 def event(state, ev, lines, show):
@@ -133,16 +128,17 @@ def invite(story, key):
     name = next(n for k, n, *_ in COACHES if k == key)
     if story.story_flags.get(coach_flag(key)):
         return f"{name} is a coach at the club already."
+    from src.world import paldea_coaches
+    why = paldea_coaches.why_not(story, key, name)
+    if why:
+        return why
     if not ready(story, key):
         return f"{name} is busy back in Paldea for now."
     if bpl.bp(story) < COACH_BP:
         return f"Inviting {name} needs {COACH_BP} BP. You have {bpl.bp(story)}."
-    was = len(invited(story))
     bpl.add_bp(story, -COACH_BP)
     story.story_flags[coach_flag(key)] = True
     out = f"You sent {COACH_BP} BP. {name} will come to the Club Room as a special coach! You have {bpl.bp(story)} BP left."
-    if was < 10 <= was + 1:
-        out += " ...Someone else wants to visit the Club Room, too."
     return out
 
 

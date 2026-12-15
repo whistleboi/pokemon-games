@@ -130,6 +130,8 @@ def title_of_key(key):
     k = str(key)
     if k.startswith("MARK_"):
         return MARKS[k[5:]][2] if k[5:] in MARKS else None
+    if k.startswith("PARTNER_"):   # (the Partner Ribbon's: "Rika's WOOPER" - Paldea 12-15; worn before the name, see named)
+        return k[8:].title() + "'s"
     from src.pokemon.contest import ribbon_label
     return RIBBON_TITLES.get(ribbon_label(k))
 
@@ -151,6 +153,8 @@ def named(mon, upper=True):
     """Its name as battle shows it: "NICKIT the Peckish", or just "NICKIT"."""
     name = mon.display_name.upper() if upper else mon.display_name
     t = title(mon)
+    if t.endswith("'s"):
+        return f"{t} {name}"
     return f"{name} {t}" if t else name
 
 
