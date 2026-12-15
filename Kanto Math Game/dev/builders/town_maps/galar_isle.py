@@ -335,6 +335,8 @@ IOA_R3 = _rival_fight(
               "(Avery fills the court with strange psychic power before the battle's even begun!)"],
     won_sw=["Klara: No... no way! After everything I did...!"],
     won_sh=["Avery: I... lost? Even with my psychic powers...?"], balls=8)
+for _v in IOA_R3:   # (G12 12-15: the Battle Court is a Power Spot - the rival Dynamaxes Galarian Slowbro at once, as in Shield)
+    _v[0]["battle"]["battle_options"] = {"power_spot": True, "foe_dynamax": True, "foe_dynamax_slot": 3}
 _ct["scenes"] = _fight_scenes((70, 60, 92, 100), (81, 45), "gl_ioa_rival3_s", IOA_R3, cond=["gl_ioa_trial2"])
 _add(_ct, 81, 42, _fight_opts("Rival", IOA_R3, cond=["gl_ioa_trial2"]))
 _add(_ct, 81, 87, [
@@ -497,6 +499,7 @@ for _took, _ursh, _mv in (("darkness", 8005, ["SURGING-STRIKES", "CLOSE-COMBAT",
         "name": "Mustard", "class": "DOJO_MASTER", "sprite": "mustard.png", "is_boss_battle": True,
         "team": [t for t, _m in _MF] + [_ursh], "levels": [73, 73, 74, 75, 75, 75], "team_moves": [m for _t, m in _MF] + [_mv],
         "rewards": {"balls": 15},
+        "battle_options": {"power_spot": True, "foe_dynamax": True, "foe_dynamax_slot": 5},   # (G12: Urshifu Gigantamaxes at once)
         "dialogue": {"player_won": ["Mustard: Hoo hoo hoo! Magnificent! You're the finest student this Dojo's ever had!"],
                      "player_lost": ["Mustard: A good battle! Come back when you're ready for another."]}}}
     _final.append(_ev("Mustard", MUSTARD, _ev_f, ["gl_ioa_soup", "gl_ioa_tower_" + _took, "not:gl_ioa_final"]))

@@ -455,7 +455,10 @@ def card_state(game, back, edit=True):
 
 # ------------------------------------------------------------------ map events
 def rotomi_rows():
-    return [("LEAGUE CARD MAKER", "card_make"), ("SEE YOUR LEAGUE CARD", "card_view")]
+    from src.ui import theme
+    from src.world import galar_dynamax   # (the Mystery Gift: a Dynamax Crystal a day once you're Champion - G12)
+    gifts = galar_dynamax.gift_rows(theme.GAME.story_manager) if theme.GAME is not None else []
+    return [("LEAGUE CARD MAKER", "card_make"), ("SEE YOUR LEAGUE CARD", "card_view")] + gifts
 
 
 def rotomi_pick(state_, v):
@@ -465,6 +468,10 @@ def rotomi_pick(state_, v):
         return True
     if v == "card_view":
         state_.game.change_state(card_state(state_.game, state_, False))
+        return True
+    if v == "mystery_gift":
+        from src.world import galar_dynamax, galar_jobs
+        galar_jobs._say(state_, galar_dynamax.gift(state_.game.story_manager))
         return True
     return False
 

@@ -129,6 +129,8 @@ FIELD = {
     "VS_SEEKER": {"seeker": True, "keep": True, "price": 0, "text": "Use it out on a route: trainers you've beaten today may want a rematch. It recharges as you walk."},
     "C_GEAR": {"cgear": True, "keep": True, "price": 0, "text": "Black 2's C-Gear: off to the Entralink from routes and towns, your Pass Powers, a Funfest Mission's progress."},   # (12-13: src/world/funfest.py)
     "O_POWERS": {"world_item": "kalos_opowers", "keep": True, "price": 0, "text": "X's O-Powers: use one from the energy gauge - Capture, Exp. Point, Encounter and more, from Mr. Bonding."},   # (12-14: src/world/kalos_opowers.py)
+    **{"DYNAMAX_CRYSTAL_" + _c: {"world_item": "galar_dynamax", "price": 0, "text": "A crystal holding the energy of the star \u2605%s%s. Use it at the Watchtower Lair in the Wild Area to draw out a Dynamax Pokemon." % (_c[:3].title(), _c[3:])}   # (Galar G12: src/world/galar_dynamax.py)
+       for _c in ("AND458", "AND15", "AND337", "AND603", "AND390", "SGR6879", "SGR6859", "SGR6913", "SGR7348", "SGR7121", "SGR6746", "SGR7194")},
     "WISHING_PIECE": {"world_item": "galar_watts", "price": 3000, "text": "A little pink stone. Throw it into a Pokemon Den and the den glows: its Watts again, and a strong Dynamax Pokemon is drawn out."},   # (Galar G11 12-15: src/world/galar_watts.py)
     "ROTOM_CATALOG": {"world_item": "galar_rotom", "keep": True, "price": 0, "text": "A catalog of appliances Rotom can slip into. Pick one and a Rotom in your team changes form."},   # (Galar G3 12-14: src/world/galar_rotom.py)
     "HOLO_CASTER": {"holo": True, "keep": True, "price": 0, "text": "X's Holo Caster: the Holo Clips you've been sent, kept to watch again."},   # (12-14: kalos_story.holo_caster)

@@ -337,7 +337,12 @@ class PokemonDetailState(GameState):
         y = rect.y + 18
         for label, value in rows:
             theme.shadow_text(screen := self.game.screen, label, f["label"], rect.x + 20, y, color=(110, 116, 136))
-            theme.shadow_text(screen, str(value), f["label"], rect.x + 20 + label_w, y)
+            if isinstance(value, tuple) and value[:1] == ("bar",):   # (Shield's Dynamax Level: ten bars, the level's lit - G12)
+                for k in range(value[2]):
+                    pygame.draw.rect(screen, (220, 40, 90) if k < value[1] else (70, 74, 92),
+                                     (rect.x + 20 + label_w + k * 15, y + 6, 11, 18), border_radius=2)
+            else:
+                theme.shadow_text(screen, str(value), f["label"], rect.x + 20 + label_w, y)
             y += 38
         return y
 
@@ -379,6 +384,8 @@ class PokemonDetailState(GameState):
                     ("Types", "/".join(t.title() for t in p.types))]
         if getattr(p, "gmax_factor", False):
             rows.append(("G-Max", "Yes"))
+        if p is self.own and not self.dex and self.game.story_manager.inventory.get("DYNAMAX_BAND"):
+            rows.append(("Dynamax Lv", ("bar", int(getattr(p, "dynamax_level", 0) or 0), 10)))
         if getattr(p, "everstone", False):
             rows.append(("Holding", "Everstone"))
         if getattr(p, "held_item", None):

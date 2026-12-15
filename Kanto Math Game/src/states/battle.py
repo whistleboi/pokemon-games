@@ -4380,12 +4380,16 @@ class WildBattleState(TrainerBattleState):
                         if _mult:                                                       #  F6 12-12 - isn't kept: the same share of its own)
                             self.opponent_pokemon.current_hp = max(1, int(self.opponent_pokemon.current_hp / _mult))
                         caught = self.opponent_pokemon
-                        _dcandy = 0
+                        _dcandy, _dcandy_more = 0, []
                         if getattr(caught, "raid_stage", None) and getattr(caught, "raid_kind", "max") != "tera" \
                                 and not getattr(caught, "max_lair_spec", None):
                             from src.pokemon import dynamax as _dmx   # (a Max Raid's Dynamax Candy: Galar G12, 12-15)
                             _dcandy = _dmx.raid_candy(getattr(caught, "raid_star", 1))
                             self.game.story_manager.add_item(_dmx.CANDY, _dcandy)
+                            from src.world import galar_dynamax as _gdx   # (a crystal's den empties; every 3rd raid a Max Mushroom)
+                            if getattr(caught, "crystal_raid", False):
+                                _gdx.crystal_done(self.game.story_manager)
+                            _dcandy_more = _gdx.raid_won(self.game.story_manager)
                         if getattr(caught, "raid_stage", None):
                             caught = self._raid_catch_to_party_pokemon(caught)
                             from src.world import feats as _feats
@@ -4402,7 +4406,7 @@ class WildBattleState(TrainerBattleState):
                         if critical:
                             caught_lines = ["A critical capture!"] + caught_lines
                         if _dcandy:
-                            caught_lines = caught_lines + [f"You got {_dcandy} Dynamax Candy from the raid!"]
+                            caught_lines = caught_lines + [f"You got {_dcandy} Dynamax Candy from the raid!"] + _dcandy_more
                         self.dialogue_box.reset(caught_lines)
                         catching.after_catch(self.game, caught, getattr(self, "_thrown_ball", None))
                         self.game.states["play"].p_data = [

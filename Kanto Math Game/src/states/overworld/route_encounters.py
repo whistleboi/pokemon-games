@@ -711,6 +711,10 @@ class RouteEncounters:
             return rolls[id(item)]
         if item is not None and item.get("raid"):   # (a crystal with its own boss: Area Zero's, [star, "id"] - paldea_others.py)
             return tuple(item["raid"])
+        from src.world import galar_dynamax as _gdx   # (a Dynamax Crystal used at the Watchtower Lair: its Pokemon, G12 12-15)
+        _cr = _gdx.crystal_raid(self.game.story_manager)
+        if _cr:
+            return _cr
         if rolls is None and getattr(self, "_raid_next", None):
             return self._raid_next
         cfg = self.game.loader.area_data.get("MAX_RAID", {}) or {}
@@ -758,6 +762,8 @@ class RouteEncounters:
             self.__dict__.get("_raid_rolls", {}).pop(id(item), None)
         else:
             self._raid_next = None  # (the next one rolls fresh)
+        from src.world import galar_dynamax as _gdx
+        _crystal = _gdx.crystal_raid(self.game.story_manager) == rolled
         cfg = self.game.loader.area_data.get("MAX_RAID", {}) or {}
         tera = cfg.get("tera") if "tera" in cfg else None   # ({} = every boss in one of its own types)
 
@@ -777,11 +783,15 @@ class RouteEncounters:
         pokemon.level = int((cfg.get("levels") or {}).get(str(star)) or levels.RAID_LEVELS[star])
         pokemon.current_hp = pokemon.get_max_hp()
         pokemon.raid_base_name = base_name
+        if _crystal:   # (the Dynamax Crystal's Pokemon: the den holds it until it's caught)
+            pokemon.crystal_raid = True
 
         intro = [f"A {star}★ Max Raid Battle!",
                  f"{'A Gigantamax' if gmax else 'A Dynamax'} {base_name} burst out of the den!"]
         from src.world import galar_watts as _gw   # (a Galar den pays its Watts the day's first time: G11 12-15)
         intro = _gw.at_den(self.game.story_manager) + intro
+        if _crystal:
+            intro = ["The Dynamax Crystal's energy is pouring into the Watchtower Lair!"] + intro
         if tera is not None:   # (its Tera Type from the game's table, else one of its own types; it Terastallizes as it comes out)
             tt = str(((tera.get(str(star)) or {}).get(str(pid))) or random.choice(list(pokemon.types or ["NORMAL"]))).upper()
             pokemon.tera_type, pokemon._story_tera, pokemon.raid_kind = tt, True, "tera"
