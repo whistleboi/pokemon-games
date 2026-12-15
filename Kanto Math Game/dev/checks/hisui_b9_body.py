@@ -245,10 +245,9 @@ DD = g.loader.area_data.get("HISUI_DISTORTIONS", {})
 check(sorted(DD) == ["ha_area01", "ha_area02", "ha_area03", "ha_area04", "ha_area05"]
       and {"137", "81", "408", "410", "215"} <= {k for v in DD.values() for k in v["mons"]},
       "the file's distortions in every area: Porygon, Magnemite, Cranidos, Shieldon, Sneasel among them")
-day = next(_dt.date(2027, 1, 1) + _dt.timedelta(days=i) for i in range(60)
-           if (flags.pop(HD.STATE, None) or True) and HD.today(g, "ha_area01", _dt.date(2027, 1, 1) + _dt.timedelta(days=i)))
-t = HD.today(g, "ha_area01", day)
-flags[HD.STATE]["date"] = _dt.date.today().isoformat()   # (that day's distortion, as today's)
+import random as _r9, time as _t9
+flags.pop(HD.STATE, None)
+t = HD.form(g, "ha_area01", _r9.Random(3), now=_t9.time() - 60)   # (12-14: timed as PLA's - formed a minute ago, open now)
 n = t["spot"]
 dk, dc = next((k2, c2) for k2, c2 in every(lambda e: e.get("world") == "hisui_distortions" and e.get("spot") == ["ha_area01", n]))
 check(live(dc), f"a distortion opens at one of the Fieldlands' spots ({dk}, spot {n})")
@@ -256,7 +255,7 @@ x, y = dc["event"]["at"]
 st = walked(dk, (x, y + 1))
 HD.event(st, dc["event"], [], lambda ls: said.extend(ls))
 enc = getattr(st, "encounter", None)
-check(enc is not None and str(int(enc.payload.id)) in DD["ha_area01"]["mons"] and t["left"] == HD.LASTS - 1,
+check(enc is not None and str(int(enc.payload.id)) in DD["ha_area01"]["mons"] and HD.is_open(g, "ha_area01", n),
       f"walking in: one of its Pokemon meets you ({getattr(getattr(enc, 'payload', None), 'name', None)})")
 import os as _os9
 from src.world import hisui_distortion_fx as _HFX   # (12-09: drawn from Legends: Arceus's own effect art, dev/builders/hisui_warp_fx.py)

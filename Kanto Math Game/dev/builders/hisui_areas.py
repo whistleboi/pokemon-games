@@ -317,6 +317,8 @@ def main():
             e["route_menu"].insert(0, {"text": "FACE " + b["name"].upper(), "action": "BOSS", "color": "PURPLE",
                                        "condition": b["condition"], "flag_condition": "not " + b["victory_flag"]})
         _ar = (geo.get(gk) or {}).get("area", "")[:9]
+        if _ar and key not in TOWNS:
+            e["hisui_area"] = _ar   # (its PLA area: the outbreaks' and distortions' clock, src/world/hisui_field.py; 12-14)
         _w = {}
         if _ar == "ha_area03":   # (Jordan 12-02, #45: the Coastlands' Shellos are the East Sea's)
             _w.update({"422_east": 1.0, "423_east": 1.0})
