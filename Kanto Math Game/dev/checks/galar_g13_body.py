@@ -125,6 +125,9 @@ check(len(ev_of("ISLE_OF_ARMOR", "galar_dojo", who="spar")) == 1 and len(ev_of("
       "the Sparring student, the rival, Honey and the vending student in the Dojo")
 check(len(ev_of("ISLE_SEA_SOUTHEAST", "galar_dojo", who="regina")) + len(ev_of("ISLE_OF_ARMOR_NORTH", "galar_dojo", who="regina")) == 3,
       "Regina's three spots")
+_tm = __import__("json").load(open("assets/data/town_maps.json", encoding="utf-8"))
+check(not [1 for k, m in _tm.items() if k.startswith("ISLE_SEA") for p in m["people"] if p.get("text") == "Townsperson"],
+      "...and no Townspeople at her other spots on the sea maps (12-15)")
 fire = [mk(4, 60), mk(37, 40), mk(58, 30), mk(150, 70), mk(5, 20)]
 story.player_team = fire
 pool = gd.able(story, "FIRE")

@@ -148,6 +148,13 @@ def spawners(geo_key):
                 slots.append([our_id(sp, slot.get("Form"), hisuian), float(slot["BaseProbability"]), lo, hi,
                               1 if int(slot.get("NumPerfectIvs") or 0) >= 3 else 0,
                               _mult(e, "TimeOfDayMultiplier", 4), _mult(e, "WeatherMultiplier", 8, 1)])
+        for sl in slots:   # (the file's one Lv 1 table - the Heartwood's fixed alpha Bibarel, a placeholder: the levels its
+            if sl[3] <= 1:   #  area's other alpha tables give that species; ours, 12-15)
+                own = [(int(t["MinLevel"]), int(t["MaxLevel"])) for t in tables.values() if int(t["MaxLevel"]) > 1
+                       for x in t["Table"] if our_id(x["Species"], x.get("Form"), hisuian) == sl[0]
+                       and int(x.get("NumPerfectIvs") or 0) >= 3 and not int(x.get("OverrideMinLevel") or 0)]
+                if own:
+                    sl[2], sl[3] = min(own)
         if slots:
             out.append({"at": [tx, tz], "r": max(1, int(round(float(s.get("Scalar") or 8) / 2.0))),
                         "n": [int(s.get("MinSpawnCount", 1)), max(int(s.get("MinSpawnCount", 1)), int(s.get("MaxSpawnCount", 1)))],

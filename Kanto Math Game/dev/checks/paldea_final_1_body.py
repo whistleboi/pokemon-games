@@ -59,8 +59,8 @@ check(("TERA_SHARD", 5) in paldea_ace.PRIZES, "the Ace Tournament's prizes draw 
 print("2) the forms")
 check(7041 in _SE["paldea_larry_e4"]["battle"]["team"], "Larry's Oricorio is Pom-Pom (7041)")
 _ad = g.loader.area_data
-check(all("7043" in _ad[k] and "741" not in _ad[k] and "7044" in _ad[k] for k in ("WISTFUL_FIELDS_SCARLET_PERCENTAGES", "WISTFUL_FIELDS_VIOLET_PERCENTAGES")),
-      "Wistful Fields: Sensu Oricorio, Midnight Lycanroc")
+check(all("7043" in _ad[k] and "741" not in _ad[k] and "745" in _ad[k] and "7044" not in _ad[k] for k in ("WISTFUL_FIELDS_SCARLET_PERCENTAGES", "WISTFUL_FIELDS_VIOLET_PERCENTAGES")),
+      "Wistful Fields: Sensu Oricorio, Midday Lycanroc")   # (its page has only the Midday Form, by day; sign-off 12-15)
 check(all("2057" in _ad[k] and "2055" not in _ad[k] for k in ("PALDEA_EAST_ONE_PERCENTAGES", "PALDEA_WEST_TWO_PERCENTAGES")),
       "Paldean Tauros: Combat (2057) and Blaze (2056) in Scarlet's fields")
 check("2058" in json.dumps(_tm.get("PALDEA_NAVI_BASE", {})),

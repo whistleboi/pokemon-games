@@ -32298,6 +32298,17 @@
    "src": "itemball_area26_7"
   },
   {
+   "map": "EAST_SEA_1",
+   "x": 355,
+   "y": 112,
+   "flag": "pd_east_sea_1_13",
+   "item": "VINEGAR",
+   "num": 1,
+   "name": "Vinegar",
+   "rare": false,
+   "src": "itemball_area26_8"
+  },
+  {
    "map": "NORTH_ONE",
    "x": 252,
    "y": 126,
@@ -40847,7 +40858,7 @@
    "map": "AREA_FIVE",
    "x": 220,
    "y": 183,
-   "item": "POTION",
+   "item": "WIKI_BERRY",
    "biome": "prairie"
   },
   {
@@ -40861,7 +40872,7 @@
    "map": "AREA_FIVE",
    "x": 376,
    "y": 228,
-   "item": "POTION",
+   "item": "IAPAPA_BERRY",
    "biome": "prairie"
   },
   {
@@ -40882,7 +40893,7 @@
    "map": "AREA_FIVE",
    "x": 309,
    "y": 306,
-   "item": "POTION",
+   "item": "FIGY_BERRY",
    "biome": "prairie"
   },
   {
@@ -40924,14 +40935,14 @@
    "map": "AREA_FIVE",
    "x": 63,
    "y": 280,
-   "item": "POTION",
+   "item": "IAPAPA_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 367,
    "y": 354,
-   "item": "POTION",
+   "item": "FIGY_BERRY",
    "biome": "prairie"
   },
   {
@@ -40952,7 +40963,7 @@
    "map": "AREA_FIVE",
    "x": 321,
    "y": 426,
-   "item": "POTION",
+   "item": "FIGY_BERRY",
    "biome": "prairie"
   },
   {
@@ -40973,7 +40984,7 @@
    "map": "AREA_FIVE",
    "x": 127,
    "y": 338,
-   "item": "POTION",
+   "item": "WIKI_BERRY",
    "biome": "prairie"
   },
   {
@@ -40987,7 +40998,7 @@
    "map": "AREA_FIVE",
    "x": 275,
    "y": 273,
-   "item": "POTION",
+   "item": "FIGY_BERRY",
    "biome": "prairie"
   },
   {
@@ -41015,28 +41026,28 @@
    "map": "AREA_FIVE",
    "x": 365,
    "y": 171,
-   "item": "POTION",
+   "item": "IAPAPA_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 272,
    "y": 395,
-   "item": "POTION",
+   "item": "FIGY_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 435,
    "y": 410,
-   "item": "POTION",
+   "item": "MAGO_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 366,
    "y": 305,
-   "item": "POTION",
+   "item": "FIGY_BERRY",
    "biome": "prairie"
   },
   {
@@ -41050,7 +41061,7 @@
    "map": "AREA_FIVE",
    "x": 247,
    "y": 335,
-   "item": "POTION",
+   "item": "FIGY_BERRY",
    "biome": "prairie"
   },
   {
@@ -41099,14 +41110,14 @@
    "map": "AREA_FIVE",
    "x": 312,
    "y": 292,
-   "item": "POTION",
+   "item": "MAGO_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 225,
    "y": 290,
-   "item": "POTION",
+   "item": "IAPAPA_BERRY",
    "biome": "prairie"
   },
   {
@@ -41120,7 +41131,7 @@
    "map": "AREA_FIVE",
    "x": 149,
    "y": 181,
-   "item": "POTION",
+   "item": "FIGY_BERRY",
    "biome": "prairie"
   },
   {
@@ -41148,70 +41159,70 @@
    "map": "AREA_FIVE",
    "x": 331,
    "y": 476,
-   "item": "POTION",
+   "item": "IAPAPA_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 153,
    "y": 330,
-   "item": "POTION",
+   "item": "MAGO_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 288,
    "y": 404,
-   "item": "POTION",
+   "item": "FIGY_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 344,
    "y": 195,
-   "item": "POTION",
+   "item": "IAPAPA_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 65,
    "y": 342,
-   "item": "POTION",
+   "item": "MAGO_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 216,
    "y": 302,
-   "item": "POTION",
+   "item": "IAPAPA_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 191,
    "y": 202,
-   "item": "POTION",
+   "item": "WIKI_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 136,
    "y": 314,
-   "item": "POTION",
+   "item": "MAGO_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 113,
    "y": 265,
-   "item": "POTION",
+   "item": "WIKI_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 286,
    "y": 245,
-   "item": "POTION",
+   "item": "WIKI_BERRY",
    "biome": "prairie"
   },
   {
@@ -41225,7 +41236,7 @@
    "map": "AREA_FIVE",
    "x": 355,
    "y": 294,
-   "item": "POTION",
+   "item": "MAGO_BERRY",
    "biome": "prairie"
   },
   {
@@ -41246,7 +41257,7 @@
    "map": "AREA_FIVE",
    "x": 202,
    "y": 200,
-   "item": "POTION",
+   "item": "WIKI_BERRY",
    "biome": "prairie"
   },
   {
@@ -41267,14 +41278,14 @@
    "map": "AREA_FIVE",
    "x": 69,
    "y": 316,
-   "item": "POTION",
+   "item": "WIKI_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 193,
    "y": 296,
-   "item": "POTION",
+   "item": "IAPAPA_BERRY",
    "biome": "prairie"
   },
   {
@@ -41288,21 +41299,21 @@
    "map": "AREA_FIVE",
    "x": 226,
    "y": 348,
-   "item": "POTION",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 323,
    "y": 372,
-   "item": "POTION",
+   "item": "WIKI_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 210,
    "y": 222,
-   "item": "POTION",
+   "item": "WIKI_BERRY",
    "biome": "prairie"
   },
   {
@@ -41316,28 +41327,28 @@
    "map": "AREA_FIVE",
    "x": 291,
    "y": 414,
-   "item": "POTION",
+   "item": "MAGO_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 106,
    "y": 246,
-   "item": "POTION",
+   "item": "MAGO_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 245,
    "y": 171,
-   "item": "POTION",
+   "item": "MAGO_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 328,
    "y": 459,
-   "item": "POTION",
+   "item": "MAGO_BERRY",
    "biome": "prairie"
   },
   {
@@ -41365,14 +41376,14 @@
    "map": "AREA_FIVE",
    "x": 285,
    "y": 416,
-   "item": "POTION",
+   "item": "IAPAPA_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 225,
    "y": 346,
-   "item": "POTION",
+   "item": "FIGY_BERRY",
    "biome": "prairie"
   },
   {
@@ -41393,7 +41404,7 @@
    "map": "AREA_FIVE",
    "x": 75,
    "y": 298,
-   "item": "POTION",
+   "item": "IAPAPA_BERRY",
    "biome": "prairie"
   },
   {
@@ -41428,35 +41439,35 @@
    "map": "AREA_FIVE",
    "x": 240,
    "y": 277,
-   "item": "POTION",
+   "item": "MAGO_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 312,
    "y": 435,
-   "item": "POTION",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 117,
    "y": 179,
-   "item": "POTION",
+   "item": "IAPAPA_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 115,
    "y": 292,
-   "item": "POTION",
+   "item": "MAGO_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 315,
    "y": 479,
-   "item": "POTION",
+   "item": "WIKI_BERRY",
    "biome": "prairie"
   },
   {
@@ -41477,7 +41488,7 @@
    "map": "AREA_FIVE",
    "x": 66,
    "y": 256,
-   "item": "POTION",
+   "item": "IAPAPA_BERRY",
    "biome": "prairie"
   },
   {
@@ -41491,7 +41502,7 @@
    "map": "AREA_FIVE",
    "x": 55,
    "y": 228,
-   "item": "POTION",
+   "item": "IAPAPA_BERRY",
    "biome": "prairie"
   },
   {
@@ -41512,7 +41523,7 @@
    "map": "AREA_FIVE",
    "x": 153,
    "y": 304,
-   "item": "POTION",
+   "item": "FIGY_BERRY",
    "biome": "prairie"
   },
   {
@@ -41526,14 +41537,14 @@
    "map": "AREA_FIVE",
    "x": 275,
    "y": 259,
-   "item": "POTION",
+   "item": "IAPAPA_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 366,
    "y": 355,
-   "item": "POTION",
+   "item": "WIKI_BERRY",
    "biome": "prairie"
   },
   {
@@ -41568,42 +41579,42 @@
    "map": "AREA_FIVE",
    "x": 349,
    "y": 384,
-   "item": "POTION",
+   "item": "WIKI_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 301,
    "y": 290,
-   "item": "POTION",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 360,
    "y": 402,
-   "item": "POTION",
+   "item": "FIGY_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 366,
    "y": 427,
-   "item": "POTION",
+   "item": "IAPAPA_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 81,
    "y": 248,
-   "item": "POTION",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 249,
    "y": 276,
-   "item": "POTION",
+   "item": "MAGO_BERRY",
    "biome": "prairie"
   },
   {
@@ -41617,14 +41628,14 @@
    "map": "AREA_FIVE",
    "x": 346,
    "y": 195,
-   "item": "POTION",
+   "item": "IAPAPA_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 298,
    "y": 262,
-   "item": "POTION",
+   "item": "MAGO_BERRY",
    "biome": "prairie"
   },
   {
@@ -41638,7 +41649,7 @@
    "map": "AREA_FIVE",
    "x": 284,
    "y": 182,
-   "item": "POTION",
+   "item": "MAGO_BERRY",
    "biome": "prairie"
   },
   {
@@ -41652,28 +41663,28 @@
    "map": "AREA_FIVE",
    "x": 168,
    "y": 318,
-   "item": "POTION",
+   "item": "FIGY_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 389,
    "y": 395,
-   "item": "POTION",
+   "item": "MAGO_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 221,
    "y": 199,
-   "item": "POTION",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 312,
    "y": 356,
-   "item": "POTION",
+   "item": "WIKI_BERRY",
    "biome": "prairie"
   },
   {
@@ -41694,14 +41705,14 @@
    "map": "AREA_FIVE",
    "x": 301,
    "y": 201,
-   "item": "POTION",
+   "item": "MAGO_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 247,
    "y": 223,
-   "item": "POTION",
+   "item": "IAPAPA_BERRY",
    "biome": "prairie"
   },
   {
@@ -41715,7 +41726,7 @@
    "map": "AREA_FIVE",
    "x": 275,
    "y": 384,
-   "item": "POTION",
+   "item": "MAGO_BERRY",
    "biome": "prairie"
   },
   {
@@ -41729,7 +41740,7 @@
    "map": "AREA_FIVE",
    "x": 445,
    "y": 313,
-   "item": "POTION",
+   "item": "FIGY_BERRY",
    "biome": "prairie"
   },
   {
@@ -41750,7 +41761,7 @@
    "map": "AREA_FIVE",
    "x": 322,
    "y": 422,
-   "item": "POTION",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -41785,7 +41796,7 @@
    "map": "AREA_FIVE",
    "x": 447,
    "y": 394,
-   "item": "POTION",
+   "item": "MAGO_BERRY",
    "biome": "prairie"
   },
   {
@@ -41799,14 +41810,14 @@
    "map": "AREA_FIVE",
    "x": 284,
    "y": 308,
-   "item": "POTION",
+   "item": "MAGO_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 376,
    "y": 422,
-   "item": "POTION",
+   "item": "WIKI_BERRY",
    "biome": "prairie"
   },
   {
@@ -41841,14 +41852,14 @@
    "map": "AREA_FIVE",
    "x": 171,
    "y": 299,
-   "item": "POTION",
+   "item": "FIGY_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 352,
    "y": 296,
-   "item": "POTION",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -41869,7 +41880,7 @@
    "map": "AREA_FIVE",
    "x": 369,
    "y": 376,
-   "item": "POTION",
+   "item": "IAPAPA_BERRY",
    "biome": "prairie"
   },
   {
@@ -41883,7 +41894,7 @@
    "map": "AREA_FIVE",
    "x": 215,
    "y": 309,
-   "item": "POTION",
+   "item": "IAPAPA_BERRY",
    "biome": "prairie"
   },
   {
@@ -41981,14 +41992,14 @@
    "map": "AREA_FIVE",
    "x": 466,
    "y": 370,
-   "item": "POTION",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
    "map": "AREA_FIVE",
    "x": 72,
    "y": 312,
-   "item": "POTION",
+   "item": "WIKI_BERRY",
    "biome": "prairie"
   },
   {
@@ -42030,7 +42041,7 @@
    "map": "AREA_FIVE",
    "x": 342,
    "y": 200,
-   "item": "POTION",
+   "item": "WIKI_BERRY",
    "biome": "prairie"
   },
   {
@@ -42044,7 +42055,7 @@
    "map": "AREA_FIVE",
    "x": 231,
    "y": 296,
-   "item": "POTION",
+   "item": "WIKI_BERRY",
    "biome": "prairie"
   },
   {
@@ -45087,10 +45098,129 @@
   },
   {
    "map": "WEST_TWO",
+   "x": 598,
+   "y": 181,
+   "item": "IAPAPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 319,
+   "y": 51,
+   "item": "IAPAPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 294,
+   "y": 33,
+   "item": "AGUAV_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 325,
+   "y": 112,
+   "item": "MAGO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
    "x": 187,
    "y": 6,
    "item": "EVERSTONE",
    "biome": "riverside"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 308,
+   "y": 71,
+   "item": "WIKI_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 523,
+   "y": 91,
+   "item": "FIGY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 499,
+   "y": 85,
+   "item": "IAPAPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 201,
+   "y": 48,
+   "item": "AGUAV_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 306,
+   "y": 137,
+   "item": "FIGY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 293,
+   "y": 112,
+   "item": "WIKI_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 323,
+   "y": 47,
+   "item": "FIGY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 171,
+   "y": 147,
+   "item": "MAGO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 337,
+   "y": 28,
+   "item": "WIKI_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 244,
+   "y": 38,
+   "item": "WIKI_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 593,
+   "y": 190,
+   "item": "WIKI_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 535,
+   "y": 50,
+   "item": "IAPAPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 253,
+   "y": 153,
+   "item": "WIKI_BERRY",
+   "biome": "prairie"
   },
   {
    "map": "WEST_TWO",
@@ -45108,10 +45238,101 @@
   },
   {
    "map": "WEST_TWO",
+   "x": 415,
+   "y": 125,
+   "item": "AGUAV_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 173,
+   "y": 130,
+   "item": "FIGY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 256,
+   "y": 205,
+   "item": "MAGO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 498,
+   "y": 120,
+   "item": "FIGY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 577,
+   "y": 142,
+   "item": "WIKI_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 219,
+   "y": 137,
+   "item": "MAGO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 204,
+   "y": 173,
+   "item": "MAGO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 234,
+   "y": 91,
+   "item": "AGUAV_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 218,
+   "y": 42,
+   "item": "MAGO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 563,
+   "y": 80,
+   "item": "MAGO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 577,
+   "y": 198,
+   "item": "FIGY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "PORTO_MARINADA",
+   "x": 125,
+   "y": 0,
+   "item": "IAPAPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
    "x": 577,
    "y": 65,
    "item": "STARDUST",
    "biome": "riverside"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 252,
+   "y": 114,
+   "item": "WIKI_BERRY",
+   "biome": "prairie"
   },
   {
    "map": "WEST_TWO",
@@ -45122,10 +45343,122 @@
   },
   {
    "map": "WEST_TWO",
+   "x": 595,
+   "y": 163,
+   "item": "MAGO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 366,
+   "y": 142,
+   "item": "AGUAV_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 580,
+   "y": 172,
+   "item": "FIGY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 335,
+   "y": 111,
+   "item": "MAGO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 550,
+   "y": 136,
+   "item": "FIGY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 525,
+   "y": 121,
+   "item": "WIKI_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
    "x": 566,
    "y": 47,
    "item": "EVERSTONE",
    "biome": "riverside"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 516,
+   "y": 36,
+   "item": "AGUAV_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 374,
+   "y": 112,
+   "item": "MAGO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 457,
+   "y": 110,
+   "item": "IAPAPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 430,
+   "y": 102,
+   "item": "AGUAV_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 363,
+   "y": 48,
+   "item": "FIGY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 447,
+   "y": 127,
+   "item": "AGUAV_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 585,
+   "y": 129,
+   "item": "WIKI_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 276,
+   "y": 92,
+   "item": "AGUAV_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 514,
+   "y": 56,
+   "item": "WIKI_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 382,
+   "y": 129,
+   "item": "WIKI_BERRY",
+   "biome": "prairie"
   },
   {
    "map": "WEST_TWO",
@@ -45136,6 +45469,62 @@
   },
   {
    "map": "WEST_TWO",
+   "x": 472,
+   "y": 137,
+   "item": "WIKI_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 306,
+   "y": 97,
+   "item": "MAGO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 499,
+   "y": 145,
+   "item": "WIKI_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 172,
+   "y": 214,
+   "item": "WIKI_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 412,
+   "y": 94,
+   "item": "IAPAPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 425,
+   "y": 33,
+   "item": "WIKI_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 328,
+   "y": 83,
+   "item": "FIGY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 253,
+   "y": 79,
+   "item": "IAPAPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
    "x": 397,
    "y": 24,
    "item": "POTION",
@@ -45143,10 +45532,87 @@
   },
   {
    "map": "WEST_TWO",
+   "x": 382,
+   "y": 112,
+   "item": "IAPAPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 414,
+   "y": 109,
+   "item": "AGUAV_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 239,
+   "y": 50,
+   "item": "IAPAPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 366,
+   "y": 26,
+   "item": "MAGO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 244,
+   "y": 136,
+   "item": "IAPAPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
    "x": 406,
    "y": 18,
    "item": "POKE_BALLS",
    "biome": "riverside"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 252,
+   "y": 135,
+   "item": "MAGO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 292,
+   "y": 30,
+   "item": "AGUAV_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 266,
+   "y": 52,
+   "item": "IAPAPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 246,
+   "y": 55,
+   "item": "FIGY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 346,
+   "y": 54,
+   "item": "IAPAPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 220,
+   "y": 146,
+   "item": "FIGY_BERRY",
+   "biome": "prairie"
   },
   {
    "map": "WEST_TWO",
@@ -45164,10 +45630,45 @@
   },
   {
    "map": "WEST_TWO",
+   "x": 306,
+   "y": 43,
+   "item": "WIKI_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 263,
+   "y": 146,
+   "item": "MAGO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 323,
+   "y": 97,
+   "item": "MAGO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
    "x": 252,
    "y": 14,
    "item": "EVERSTONE",
    "biome": "riverside"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 236,
+   "y": 80,
+   "item": "WIKI_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 177,
+   "y": 188,
+   "item": "MAGO_BERRY",
+   "biome": "prairie"
   },
   {
    "map": "WEST_TWO",
@@ -45185,10 +45686,52 @@
   },
   {
    "map": "WEST_TWO",
+   "x": 223,
+   "y": 98,
+   "item": "IAPAPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 227,
+   "y": 91,
+   "item": "WIKI_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 206,
+   "y": 150,
+   "item": "MAGO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 204,
+   "y": 125,
+   "item": "WIKI_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
    "x": 248,
    "y": 8,
    "item": "POKE_BALLS",
    "biome": "riverside"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 217,
+   "y": 112,
+   "item": "AGUAV_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 230,
+   "y": 126,
+   "item": "IAPAPA_BERRY",
+   "biome": "prairie"
   },
   {
    "map": "WEST_TWO",
@@ -45199,10 +45742,66 @@
   },
   {
    "map": "WEST_TWO",
+   "x": 203,
+   "y": 29,
+   "item": "AGUAV_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 184,
+   "y": 155,
+   "item": "AGUAV_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "PORTO_MARINADA",
+   "x": 119,
+   "y": 63,
+   "item": "FIGY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 192,
+   "y": 189,
+   "item": "FIGY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 181,
+   "y": 49,
+   "item": "IAPAPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 133,
+   "y": 43,
+   "item": "AGUAV_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
    "x": 140,
    "y": 124,
    "item": "PEARL",
    "biome": "beach"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 163,
+   "y": 44,
+   "item": "AGUAV_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "WEST_TWO",
+   "x": 155,
+   "y": 26,
+   "item": "AGUAV_BERRY",
+   "biome": "prairie"
   },
   {
    "map": "WEST_TWO",
@@ -45215,35 +45814,35 @@
    "map": "WEST_THREE",
    "x": 137,
    "y": 424,
-   "item": "POTION",
+   "item": "MAGO_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 178,
    "y": 505,
-   "item": "GRASSY_SEED",
+   "item": "MAGO_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 292,
    "y": 208,
-   "item": "SUPER_POTION",
+   "item": "WIKI_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 140,
    "y": 501,
-   "item": "PSYCHIC_SEED",
+   "item": "ELECTRIC_SEED",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 246,
    "y": 322,
-   "item": "GRASSY_SEED",
+   "item": "AGUAV_BERRY",
    "biome": "forest"
   },
   {
@@ -45257,28 +45856,28 @@
    "map": "WEST_THREE",
    "x": 384,
    "y": 251,
-   "item": "POKE_BALLS",
+   "item": "GREAT_BALL",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 85,
    "y": 267,
-   "item": "SUPER_POTION",
+   "item": "FIGY_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 240,
    "y": 273,
-   "item": "MISTY_SEED",
+   "item": "FIGY_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 232,
    "y": 551,
-   "item": "POTION",
+   "item": "MAGO_BERRY",
    "biome": "prairie"
   },
   {
@@ -45292,14 +45891,14 @@
    "map": "DALIZAPA",
    "x": 40,
    "y": 79,
-   "item": "SUPER_POTION",
+   "item": "FIGY_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 403,
    "y": 86,
-   "item": "GREAT_BALL",
+   "item": "POTION",
    "biome": "prairie"
   },
   {
@@ -45313,63 +45912,63 @@
    "map": "WEST_THREE",
    "x": 364,
    "y": 130,
-   "item": "POTION",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 199,
    "y": 456,
-   "item": "PSYCHIC_SEED",
+   "item": "MISTY_SEED",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 377,
    "y": 313,
-   "item": "POTION",
+   "item": "MAGO_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 323,
    "y": 225,
-   "item": "POKE_BALLS",
+   "item": "GREAT_BALL",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 268,
    "y": 511,
-   "item": "POTION",
+   "item": "MAGO_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 426,
    "y": 311,
-   "item": "GREAT_BALL",
+   "item": "POKE_DOLL",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 162,
    "y": 432,
-   "item": "POKE_DOLL",
+   "item": "IAPAPA_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 268,
    "y": 528,
-   "item": "SUPER_POTION",
+   "item": "FIGY_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 298,
    "y": 462,
-   "item": "POTION",
+   "item": "MAGO_BERRY",
    "biome": "prairie"
   },
   {
@@ -45383,14 +45982,14 @@
    "map": "WEST_THREE",
    "x": 304,
    "y": 339,
-   "item": "MISTY_SEED",
+   "item": "FIGY_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 83,
    "y": 409,
-   "item": "GREAT_BALL",
+   "item": "POKE_DOLL",
    "biome": "prairie"
   },
   {
@@ -45404,42 +46003,42 @@
    "map": "WEST_THREE",
    "x": 200,
    "y": 474,
-   "item": "PSYCHIC_SEED",
+   "item": "ELECTRIC_SEED",
    "biome": "forest"
   },
   {
    "map": "DALIZAPA",
    "x": 78,
    "y": 105,
-   "item": "SUPER_POTION",
+   "item": "WIKI_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 310,
    "y": 288,
-   "item": "PSYCHIC_SEED",
+   "item": "ELECTRIC_SEED",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 84,
    "y": 278,
-   "item": "POTION",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 162,
    "y": 417,
-   "item": "SUPER_POTION",
+   "item": "WIKI_BERRY",
    "biome": "prairie"
   },
   {
    "map": "DALIZAPA",
    "x": 35,
    "y": 63,
-   "item": "SUPER_POTION",
+   "item": "FIGY_BERRY",
    "biome": "prairie"
   },
   {
@@ -45453,14 +46052,14 @@
    "map": "WEST_THREE",
    "x": 258,
    "y": 330,
-   "item": "MISTY_SEED",
+   "item": "POKE_DOLL",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 301,
    "y": 473,
-   "item": "GREAT_BALL",
+   "item": "POKE_DOLL",
    "biome": "prairie"
   },
   {
@@ -45474,56 +46073,56 @@
    "map": "WEST_THREE",
    "x": 65,
    "y": 426,
-   "item": "POTION",
+   "item": "MAGO_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 360,
    "y": 466,
-   "item": "GREAT_BALL",
+   "item": "POTION",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 188,
    "y": 380,
-   "item": "POKE_BALLS",
+   "item": "GREAT_BALL",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 371,
    "y": 258,
-   "item": "POKE_DOLL",
+   "item": "IAPAPA_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 66,
    "y": 272,
-   "item": "SUPER_POTION",
+   "item": "WIKI_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 137,
    "y": 336,
-   "item": "MISTY_SEED",
+   "item": "FIGY_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 394,
    "y": 101,
-   "item": "POTION",
+   "item": "MAGO_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 164,
    "y": 303,
-   "item": "POTION",
+   "item": "MAGO_BERRY",
    "biome": "prairie"
   },
   {
@@ -45551,28 +46150,28 @@
    "map": "WEST_THREE",
    "x": 307,
    "y": 267,
-   "item": "ELECTRIC_SEED",
+   "item": "WIKI_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 339,
    "y": 223,
-   "item": "POTION",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 178,
    "y": 466,
-   "item": "GRASSY_SEED",
+   "item": "AGUAV_BERRY",
    "biome": "forest"
   },
   {
    "map": "DALIZAPA",
    "x": 108,
    "y": 105,
-   "item": "POKE_BALLS",
+   "item": "GREAT_BALL",
    "biome": "prairie"
   },
   {
@@ -45586,105 +46185,105 @@
    "map": "WEST_THREE",
    "x": 372,
    "y": 305,
-   "item": "POKE_DOLL",
+   "item": "IAPAPA_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 312,
    "y": 457,
-   "item": "SUPER_POTION",
+   "item": "WIKI_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 382,
    "y": 317,
-   "item": "POTION",
+   "item": "MAGO_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 124,
    "y": 350,
-   "item": "GRASSY_SEED",
+   "item": "MAGO_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 241,
    "y": 342,
-   "item": "POKE_DOLL",
+   "item": "IAPAPA_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 167,
    "y": 477,
-   "item": "POKE_DOLL",
+   "item": "AGUAV_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 225,
    "y": 537,
-   "item": "POTION",
+   "item": "MAGO_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 285,
    "y": 321,
-   "item": "PSYCHIC_SEED",
+   "item": "MISTY_SEED",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 79,
    "y": 327,
-   "item": "GRASSY_SEED",
+   "item": "AGUAV_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 341,
    "y": 124,
-   "item": "POTION",
+   "item": "MAGO_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 115,
    "y": 272,
-   "item": "POKE_DOLL",
+   "item": "IAPAPA_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 280,
    "y": 335,
-   "item": "POKE_DOLL",
+   "item": "IAPAPA_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 389,
    "y": 299,
-   "item": "GREAT_BALL",
+   "item": "POTION",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 230,
    "y": 569,
-   "item": "POTION",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 201,
    "y": 630,
-   "item": "POKE_DOLL",
+   "item": "IAPAPA_BERRY",
    "biome": "prairie"
   },
   {
@@ -45698,35 +46297,35 @@
    "map": "WEST_THREE",
    "x": 323,
    "y": 241,
-   "item": "ELECTRIC_SEED",
+   "item": "WIKI_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 209,
    "y": 333,
-   "item": "MISTY_SEED",
+   "item": "FIGY_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 419,
    "y": 196,
-   "item": "POKE_BALLS",
+   "item": "SUPER_POTION",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 434,
    "y": 54,
-   "item": "SUPER_POTION",
+   "item": "WIKI_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 299,
    "y": 335,
-   "item": "POKE_DOLL",
+   "item": "IAPAPA_BERRY",
    "biome": "forest"
   },
   {
@@ -45740,42 +46339,42 @@
    "map": "WEST_THREE",
    "x": 142,
    "y": 494,
-   "item": "POKE_DOLL",
+   "item": "AGUAV_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 337,
    "y": 137,
-   "item": "POKE_BALLS",
+   "item": "GREAT_BALL",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 353,
    "y": 287,
-   "item": "POKE_BALLS",
+   "item": "GREAT_BALL",
    "biome": "prairie"
   },
   {
    "map": "DALIZAPA",
    "x": 98,
    "y": 39,
-   "item": "GREAT_BALL",
+   "item": "POTION",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 115,
    "y": 412,
-   "item": "SUPER_POTION",
+   "item": "WIKI_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 130,
    "y": 481,
-   "item": "GRASSY_SEED",
+   "item": "MAGO_BERRY",
    "biome": "forest"
   },
   {
@@ -45789,21 +46388,21 @@
    "map": "WEST_THREE",
    "x": 202,
    "y": 559,
-   "item": "POKE_BALLS",
+   "item": "GREAT_BALL",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 371,
    "y": 233,
-   "item": "POTION",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 221,
    "y": 283,
-   "item": "PSYCHIC_SEED",
+   "item": "ELECTRIC_SEED",
    "biome": "forest"
   },
   {
@@ -45817,35 +46416,35 @@
    "map": "WEST_THREE",
    "x": 361,
    "y": 46,
-   "item": "POKE_DOLL",
+   "item": "IAPAPA_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 214,
    "y": 659,
-   "item": "GREAT_BALL",
+   "item": "POTION",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 361,
    "y": 288,
-   "item": "SUPER_POTION",
+   "item": "FIGY_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 149,
    "y": 391,
-   "item": "PSYCHIC_SEED",
+   "item": "ELECTRIC_SEED",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 267,
    "y": 313,
-   "item": "MISTY_SEED",
+   "item": "FIGY_BERRY",
    "biome": "forest"
   },
   {
@@ -45859,49 +46458,49 @@
    "map": "WEST_THREE",
    "x": 374,
    "y": 287,
-   "item": "POKE_DOLL",
+   "item": "IAPAPA_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 179,
    "y": 421,
-   "item": "SUPER_POTION",
+   "item": "FIGY_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 89,
    "y": 396,
-   "item": "POKE_BALLS",
+   "item": "SUPER_POTION",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 117,
    "y": 408,
-   "item": "POKE_BALLS",
+   "item": "GREAT_BALL",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 285,
    "y": 297,
-   "item": "GRASSY_SEED",
+   "item": "MAGO_BERRY",
    "biome": "forest"
   },
   {
    "map": "DALIZAPA",
    "x": 91,
    "y": 114,
-   "item": "SUPER_POTION",
+   "item": "WIKI_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 326,
    "y": 461,
-   "item": "POKE_BALLS",
+   "item": "GREAT_BALL",
    "biome": "prairie"
   },
   {
@@ -45915,21 +46514,21 @@
    "map": "WEST_THREE",
    "x": 330,
    "y": 277,
-   "item": "POKE_DOLL",
+   "item": "IAPAPA_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 207,
    "y": 305,
-   "item": "MISTY_SEED",
+   "item": "FIGY_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 201,
    "y": 360,
-   "item": "GREAT_BALL",
+   "item": "POTION",
    "biome": "prairie"
   },
   {
@@ -45943,7 +46542,7 @@
    "map": "WEST_THREE",
    "x": 87,
    "y": 381,
-   "item": "SUPER_POTION",
+   "item": "FIGY_BERRY",
    "biome": "prairie"
   },
   {
@@ -45957,7 +46556,7 @@
    "map": "WEST_THREE",
    "x": 120,
    "y": 280,
-   "item": "GREAT_BALL",
+   "item": "POKE_DOLL",
    "biome": "prairie"
   },
   {
@@ -45971,7 +46570,7 @@
    "map": "WEST_THREE",
    "x": 256,
    "y": 350,
-   "item": "PSYCHIC_SEED",
+   "item": "GRASSY_SEED",
    "biome": "forest"
   },
   {
@@ -45985,35 +46584,35 @@
    "map": "WEST_THREE",
    "x": 169,
    "y": 528,
-   "item": "MISTY_SEED",
+   "item": "FIGY_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 239,
    "y": 591,
-   "item": "SUPER_POTION",
+   "item": "FIGY_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 280,
    "y": 241,
-   "item": "GRASSY_SEED",
+   "item": "MAGO_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 127,
    "y": 373,
-   "item": "MISTY_SEED",
+   "item": "POKE_DOLL",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 294,
    "y": 486,
-   "item": "SUPER_POTION",
+   "item": "WIKI_BERRY",
    "biome": "prairie"
   },
   {
@@ -46027,14 +46626,14 @@
    "map": "WEST_THREE",
    "x": 188,
    "y": 316,
-   "item": "POKE_DOLL",
+   "item": "IAPAPA_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 160,
    "y": 293,
-   "item": "POKE_BALLS",
+   "item": "SUPER_POTION",
    "biome": "prairie"
   },
   {
@@ -46048,70 +46647,70 @@
    "map": "WEST_THREE",
    "x": 184,
    "y": 558,
-   "item": "POTION",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 357,
    "y": 101,
-   "item": "POKE_DOLL",
+   "item": "IAPAPA_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 224,
    "y": 268,
-   "item": "GRASSY_SEED",
+   "item": "MAGO_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 341,
    "y": 117,
-   "item": "SUPER_POTION",
+   "item": "FIGY_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 217,
    "y": 305,
-   "item": "ELECTRIC_SEED",
+   "item": "WIKI_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 139,
    "y": 295,
-   "item": "POKE_BALLS",
+   "item": "GREAT_BALL",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 384,
    "y": 278,
-   "item": "SUPER_POTION",
+   "item": "WIKI_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 153,
    "y": 252,
-   "item": "SUPER_POTION",
+   "item": "FIGY_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 65,
    "y": 510,
-   "item": "SUPER_POTION",
+   "item": "FIGY_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 209,
    "y": 233,
-   "item": "GREAT_BALL",
+   "item": "SUPER_POTION",
    "biome": "prairie"
   },
   {
@@ -46125,7 +46724,7 @@
    "map": "WEST_THREE",
    "x": 241,
    "y": 358,
-   "item": "POKE_DOLL",
+   "item": "IAPAPA_BERRY",
    "biome": "forest"
   },
   {
@@ -46139,56 +46738,56 @@
    "map": "WEST_THREE",
    "x": 274,
    "y": 266,
-   "item": "PSYCHIC_SEED",
+   "item": "ELECTRIC_SEED",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 123,
    "y": 267,
-   "item": "GREAT_BALL",
+   "item": "POKE_DOLL",
    "biome": "prairie"
   },
   {
    "map": "DALIZAPA",
    "x": 88,
    "y": 95,
-   "item": "POKE_DOLL",
+   "item": "IAPAPA_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 191,
    "y": 411,
-   "item": "POTION",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 216,
    "y": 309,
-   "item": "GRASSY_SEED",
+   "item": "AGUAV_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 238,
    "y": 350,
-   "item": "MISTY_SEED",
+   "item": "FIGY_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 222,
    "y": 508,
-   "item": "ELECTRIC_SEED",
+   "item": "WIKI_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 137,
    "y": 540,
-   "item": "SUPER_POTION",
+   "item": "FIGY_BERRY",
    "biome": "prairie"
   },
   {
@@ -46202,42 +46801,42 @@
    "map": "WEST_THREE",
    "x": 228,
    "y": 250,
-   "item": "MISTY_SEED",
+   "item": "FIGY_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 212,
    "y": 445,
-   "item": "MISTY_SEED",
+   "item": "FIGY_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 165,
    "y": 243,
-   "item": "SUPER_POTION",
+   "item": "WIKI_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 308,
    "y": 325,
-   "item": "MISTY_SEED",
+   "item": "FIGY_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 228,
    "y": 524,
-   "item": "GREAT_BALL",
+   "item": "POTION",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 323,
    "y": 267,
-   "item": "GRASSY_SEED",
+   "item": "MAGO_BERRY",
    "biome": "forest"
   },
   {
@@ -46251,7 +46850,7 @@
    "map": "WEST_THREE",
    "x": 216,
    "y": 483,
-   "item": "ELECTRIC_SEED",
+   "item": "WIKI_BERRY",
    "biome": "forest"
   },
   {
@@ -46265,35 +46864,35 @@
    "map": "WEST_THREE",
    "x": 355,
    "y": 248,
-   "item": "POTION",
+   "item": "MAGO_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 420,
    "y": 259,
-   "item": "GREAT_BALL",
+   "item": "SUPER_POTION",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 123,
    "y": 253,
-   "item": "POKE_BALLS",
+   "item": "GREAT_BALL",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 245,
    "y": 369,
-   "item": "MISTY_SEED",
+   "item": "FIGY_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 364,
    "y": 434,
-   "item": "POKE_BALLS",
+   "item": "GREAT_BALL",
    "biome": "prairie"
   },
   {
@@ -46307,35 +46906,35 @@
    "map": "WEST_THREE",
    "x": 247,
    "y": 244,
-   "item": "MISTY_SEED",
+   "item": "POKE_DOLL",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 202,
    "y": 304,
-   "item": "PSYCHIC_SEED",
+   "item": "MISTY_SEED",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 349,
    "y": 319,
-   "item": "SUPER_POTION",
+   "item": "WIKI_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 194,
    "y": 347,
-   "item": "GREAT_BALL",
+   "item": "POTION",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 338,
    "y": 283,
-   "item": "GRASSY_SEED",
+   "item": "MAGO_BERRY",
    "biome": "forest"
   },
   {
@@ -46356,35 +46955,35 @@
    "map": "WEST_THREE",
    "x": 202,
    "y": 228,
-   "item": "POKE_BALLS",
+   "item": "GREAT_BALL",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 63,
    "y": 486,
-   "item": "POKE_BALLS",
+   "item": "GREAT_BALL",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 217,
    "y": 665,
-   "item": "GREAT_BALL",
+   "item": "POTION",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 251,
    "y": 500,
-   "item": "GREAT_BALL",
+   "item": "POTION",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 119,
    "y": 244,
-   "item": "POTION",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
@@ -46398,119 +46997,119 @@
    "map": "WEST_THREE",
    "x": 147,
    "y": 354,
-   "item": "ELECTRIC_SEED",
+   "item": "WIKI_BERRY",
    "biome": "forest"
   },
   {
    "map": "DALIZAPA",
    "x": 140,
    "y": 84,
-   "item": "POKE_BALLS",
+   "item": "GREAT_BALL",
    "biome": "prairie"
   },
   {
    "map": "DALIZAPA",
    "x": 54,
    "y": 59,
-   "item": "GREAT_BALL",
+   "item": "POTION",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 106,
    "y": 252,
-   "item": "GREAT_BALL",
+   "item": "POKE_DOLL",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 157,
    "y": 337,
-   "item": "ELECTRIC_SEED",
+   "item": "WIKI_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 125,
    "y": 491,
-   "item": "GRASSY_SEED",
+   "item": "AGUAV_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 102,
    "y": 274,
-   "item": "SUPER_POTION",
+   "item": "WIKI_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 172,
    "y": 462,
-   "item": "MISTY_SEED",
+   "item": "FIGY_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 278,
    "y": 239,
-   "item": "GRASSY_SEED",
+   "item": "AGUAV_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 115,
    "y": 543,
-   "item": "GREAT_BALL",
+   "item": "POKE_DOLL",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 148,
    "y": 520,
-   "item": "MISTY_SEED",
+   "item": "FIGY_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 109,
    "y": 394,
-   "item": "POTION",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 72,
    "y": 337,
-   "item": "POKE_DOLL",
+   "item": "AGUAV_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 145,
    "y": 322,
-   "item": "MISTY_SEED",
+   "item": "FIGY_BERRY",
    "biome": "forest"
   },
   {
    "map": "DALIZAPA",
    "x": 77,
    "y": 126,
-   "item": "GREAT_BALL",
+   "item": "POKE_DOLL",
    "biome": "prairie"
   },
   {
    "map": "DALIZAPA",
    "x": 40,
    "y": 59,
-   "item": "SUPER_POTION",
+   "item": "WIKI_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 44,
    "y": 312,
-   "item": "POKE_DOLL",
+   "item": "AGUAV_BERRY",
    "biome": "forest"
   },
   {
@@ -46524,140 +47123,140 @@
    "map": "WEST_THREE",
    "x": 223,
    "y": 616,
-   "item": "POKE_BALLS",
+   "item": "GREAT_BALL",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 61,
    "y": 418,
-   "item": "SUPER_POTION",
+   "item": "WIKI_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 184,
    "y": 595,
-   "item": "POKE_DOLL",
+   "item": "IAPAPA_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 185,
    "y": 312,
-   "item": "SUPER_POTION",
+   "item": "WIKI_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 207,
    "y": 398,
-   "item": "POKE_DOLL",
+   "item": "IAPAPA_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 147,
    "y": 491,
-   "item": "MISTY_SEED",
+   "item": "FIGY_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 171,
    "y": 386,
-   "item": "PSYCHIC_SEED",
+   "item": "MISTY_SEED",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 51,
    "y": 357,
-   "item": "POTION",
+   "item": "MAGO_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 54,
    "y": 295,
-   "item": "ELECTRIC_SEED",
+   "item": "WIKI_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 49,
    "y": 400,
-   "item": "GREAT_BALL",
+   "item": "POTION",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 87,
    "y": 373,
-   "item": "SUPER_POTION",
+   "item": "FIGY_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 101,
    "y": 335,
-   "item": "MISTY_SEED",
+   "item": "FIGY_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 45,
    "y": 330,
-   "item": "MISTY_SEED",
+   "item": "POKE_DOLL",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 60,
    "y": 278,
-   "item": "POTION",
+   "item": "MAGO_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 402,
    "y": 183,
-   "item": "POKE_DOLL",
+   "item": "IAPAPA_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 289,
    "y": 233,
-   "item": "MISTY_SEED",
+   "item": "FIGY_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 191,
    "y": 249,
-   "item": "POTION",
+   "item": "MAGO_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 274,
    "y": 299,
-   "item": "POKE_DOLL",
+   "item": "IAPAPA_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 229,
    "y": 308,
-   "item": "POKE_DOLL",
+   "item": "IAPAPA_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 172,
    "y": 255,
-   "item": "SUPER_POTION",
+   "item": "FIGY_BERRY",
    "biome": "prairie"
   },
   {
@@ -46671,28 +47270,28 @@
    "map": "WEST_THREE",
    "x": 197,
    "y": 296,
-   "item": "GRASSY_SEED",
+   "item": "AGUAV_BERRY",
    "biome": "forest"
   },
   {
    "map": "WEST_THREE",
    "x": 218,
    "y": 234,
-   "item": "POTION",
+   "item": "AGUAV_BERRY",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 334,
    "y": 458,
-   "item": "POKE_BALLS",
+   "item": "SUPER_POTION",
    "biome": "prairie"
   },
   {
    "map": "WEST_THREE",
    "x": 337,
    "y": 233,
-   "item": "GREAT_BALL",
+   "item": "POTION",
    "biome": "prairie"
   },
   {
@@ -58236,7 +58835,6 @@
   "ball MESAGOZA_EAST 94,184: Gimmighoul Coin x15 (not in our game)",
   "ball WEST_THREE 282,223: Murkrow Bauble x1 (not in our game)",
   "ball DALIZAPA 247,114: Meditite Sweat x1 (not in our game)",
-  "ball EAST_SEA_1 355,112: Vinegar x1 (not in our game)",
   "hidden AREA_THREE 80,246: area 1 riverside has no draw table",
   "hidden AREA_ONE_EAST 197,74: area 1 lake has no draw table",
   "hidden AREA_ONE_EAST 31,154: area 1 ocean has no draw table",
@@ -58602,105 +59200,21 @@
   "hidden ASADO_DESERT 364,286: area 10 rocky_area has no draw table",
   "hidden ASADO_DESERT 106,126: area 10 rocky_area has no draw table",
   "hidden ASADO_DESERT 29,180: area 10 rocky_area has no draw table",
-  "hidden WEST_TWO 598,181: table 1022 has no item we have",
   "hidden PORTO_MARINADA 101,102: area 11 ocean has no draw table",
-  "hidden WEST_TWO 319,51: table 1022 has no item we have",
-  "hidden WEST_TWO 294,33: table 1022 has no item we have",
-  "hidden WEST_TWO 325,112: table 1022 has no item we have",
-  "hidden WEST_TWO 308,71: table 1022 has no item we have",
   "hidden WEST_TWO 140,68: area 11 ocean has no draw table",
-  "hidden WEST_TWO 523,91: table 1022 has no item we have",
-  "hidden WEST_TWO 499,85: table 1022 has no item we have",
-  "hidden WEST_TWO 201,48: table 1022 has no item we have",
-  "hidden WEST_TWO 306,137: table 1022 has no item we have",
-  "hidden WEST_TWO 293,112: table 1022 has no item we have",
-  "hidden WEST_TWO 323,47: table 1022 has no item we have",
-  "hidden WEST_TWO 171,147: table 1022 has no item we have",
-  "hidden WEST_TWO 337,28: table 1022 has no item we have",
-  "hidden WEST_TWO 244,38: table 1022 has no item we have",
-  "hidden WEST_TWO 593,190: table 1022 has no item we have",
-  "hidden WEST_TWO 535,50: table 1022 has no item we have",
-  "hidden WEST_TWO 253,153: table 1022 has no item we have",
   "hidden WEST_TWO 116,132: area 11 town has no draw table",
-  "hidden WEST_TWO 415,125: table 1022 has no item we have",
-  "hidden WEST_TWO 173,130: table 1022 has no item we have",
-  "hidden WEST_TWO 256,205: table 1022 has no item we have",
-  "hidden WEST_TWO 498,120: table 1022 has no item we have",
   "hidden WEST_TWO 473,80: area 11 rocky_area has no draw table",
-  "hidden WEST_TWO 577,142: table 1022 has no item we have",
-  "hidden WEST_TWO 219,137: table 1022 has no item we have",
-  "hidden WEST_TWO 204,173: table 1022 has no item we have",
-  "hidden WEST_TWO 234,91: table 1022 has no item we have",
-  "hidden WEST_TWO 218,42: table 1022 has no item we have",
   "hidden PORTO_MARINADA 107,4: area 11 town has no draw table",
-  "hidden WEST_TWO 563,80: table 1022 has no item we have",
-  "hidden WEST_TWO 577,198: table 1022 has no item we have",
-  "hidden PORTO_MARINADA 125,0: table 1022 has no item we have",
   "hidden ASADO_DESERT 523,23: area 11 rocky_area has no draw table",
-  "hidden WEST_TWO 252,114: table 1022 has no item we have",
-  "hidden WEST_TWO 595,163: table 1022 has no item we have",
-  "hidden WEST_TWO 366,142: table 1022 has no item we have",
-  "hidden WEST_TWO 580,172: table 1022 has no item we have",
-  "hidden WEST_TWO 335,111: table 1022 has no item we have",
-  "hidden WEST_TWO 550,136: table 1022 has no item we have",
-  "hidden WEST_TWO 525,121: table 1022 has no item we have",
   "hidden WEST_TWO 136,87: area 11 ocean has no draw table",
-  "hidden WEST_TWO 516,36: table 1022 has no item we have",
-  "hidden WEST_TWO 374,112: table 1022 has no item we have",
-  "hidden WEST_TWO 457,110: table 1022 has no item we have",
   "hidden WEST_TWO 169,124: area 11 rocky_area has no draw table",
-  "hidden WEST_TWO 430,102: table 1022 has no item we have",
-  "hidden WEST_TWO 363,48: table 1022 has no item we have",
   "hidden WEST_TWO 343,137: area 11 rocky_area has no draw table",
-  "hidden WEST_TWO 447,127: table 1022 has no item we have",
-  "hidden WEST_TWO 585,129: table 1022 has no item we have",
-  "hidden WEST_TWO 276,92: table 1022 has no item we have",
-  "hidden WEST_TWO 514,56: table 1022 has no item we have",
   "hidden WEST_TWO 544,72: area 11 rocky_area has no draw table",
   "hidden WEST_TWO 153,88: area 11 ocean has no draw table",
-  "hidden WEST_TWO 382,129: table 1022 has no item we have",
-  "hidden WEST_TWO 472,137: table 1022 has no item we have",
-  "hidden WEST_TWO 306,97: table 1022 has no item we have",
   "hidden WEST_TWO 386,73: area 11 rocky_area has no draw table",
-  "hidden WEST_TWO 499,145: table 1022 has no item we have",
-  "hidden WEST_TWO 172,214: table 1022 has no item we have",
-  "hidden WEST_TWO 412,94: table 1022 has no item we have",
-  "hidden WEST_TWO 425,33: table 1022 has no item we have",
-  "hidden WEST_TWO 328,83: table 1022 has no item we have",
-  "hidden WEST_TWO 253,79: table 1022 has no item we have",
-  "hidden WEST_TWO 382,112: table 1022 has no item we have",
-  "hidden WEST_TWO 414,109: table 1022 has no item we have",
-  "hidden WEST_TWO 239,50: table 1022 has no item we have",
-  "hidden WEST_TWO 366,26: table 1022 has no item we have",
-  "hidden WEST_TWO 244,136: table 1022 has no item we have",
-  "hidden WEST_TWO 252,135: table 1022 has no item we have",
-  "hidden WEST_TWO 292,30: table 1022 has no item we have",
-  "hidden WEST_TWO 266,52: table 1022 has no item we have",
-  "hidden WEST_TWO 246,55: table 1022 has no item we have",
-  "hidden WEST_TWO 346,54: table 1022 has no item we have",
-  "hidden WEST_TWO 220,146: table 1022 has no item we have",
-  "hidden WEST_TWO 306,43: table 1022 has no item we have",
-  "hidden WEST_TWO 263,146: table 1022 has no item we have",
-  "hidden WEST_TWO 323,97: table 1022 has no item we have",
-  "hidden WEST_TWO 236,80: table 1022 has no item we have",
-  "hidden WEST_TWO 177,188: table 1022 has no item we have",
-  "hidden WEST_TWO 223,98: table 1022 has no item we have",
-  "hidden WEST_TWO 227,91: table 1022 has no item we have",
-  "hidden WEST_TWO 206,150: table 1022 has no item we have",
-  "hidden WEST_TWO 204,125: table 1022 has no item we have",
-  "hidden WEST_TWO 217,112: table 1022 has no item we have",
-  "hidden WEST_TWO 230,126: table 1022 has no item we have",
-  "hidden WEST_TWO 203,29: table 1022 has no item we have",
-  "hidden WEST_TWO 184,155: table 1022 has no item we have",
-  "hidden PORTO_MARINADA 119,63: table 1022 has no item we have",
-  "hidden WEST_TWO 192,189: table 1022 has no item we have",
   "hidden PORTO_MARINADA 79,114: area 11 ocean has no draw table",
-  "hidden WEST_TWO 181,49: table 1022 has no item we have",
   "hidden WEST_TWO 98,30: area 11 ocean has no draw table",
-  "hidden WEST_TWO 133,43: table 1022 has no item we have",
-  "hidden WEST_TWO 163,44: table 1022 has no item we have",
   "hidden WEST_TWO 60,119: area 11 ocean has no draw table",
-  "hidden WEST_TWO 155,26: table 1022 has no item we have",
   "hidden WEST_TWO 114,135: area 11 town has no draw table",
   "hidden WEST_TWO 126,94: area 11 ocean has no draw table",
   "hidden PORTO_MARINADA 6,15: area 11 ocean has no draw table",
