@@ -70,6 +70,8 @@ op.event(st, {"world": "kalos_opowers", "bonding": ["sp_atk"]}, ["hi"], got.appe
 check("sp_atk" in op.have(story) and "Sp. Atk. Power" in " ".join(got[-1]), f"Camphrier's hotel: Sp. Atk. Power ({got[-1]})")
 op.event(st, {"world": "kalos_opowers", "bonding": ["sp_atk"], "again": ["again"]}, [], got.append)
 check(got[-1] == ["again"], "a second talk: just his line")
+_bonds = json.dumps(json.load(open("assets/data/town_maps.json", encoding="utf-8")))
+check('"again": ["Mr. Bonding: Hello again, friend! Here - another O-Power' not in _bonds, "no repeat line promises another O-Power")
 op.event(st, {"world": "kalos_opowers", "bonding": ["hatching"]}, [], got.append)
 check("hatching" not in op.have(story) and "every other" in got[-1][0], "Hatching: not before all the others")
 op.give(story, [k for k in op.POWERS if k != "hatching"])
