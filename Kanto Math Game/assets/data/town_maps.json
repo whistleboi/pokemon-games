@@ -2540229,25 +2540229,16 @@
           "al_battle_royal",
           "not:al_wela_d1"
          ],
+         "world": "alola_trials",
+         "dance": 1,
+         "flag": "al_wela_d1",
          "lines": [
-          "(Kiawe and the Marowak dance by the firelight...)",
-          "Kiawe: My trial is a test of the eyes! Watch my dance, then answer."
+          "Kiawe: My trial is a test of the eyes! Watch our dance, then we dance it again.",
+          "Kiawe: Tell me what changed the second time!",
+          "(Kiawe and the Marowak dance by the firelight...)"
          ],
-         "quiz": [
-          {
-           "q": "Four Marowak each spun their flaming bone 3 times. How many spins in all?",
-           "options": [
-            "7",
-            "12",
-            "10"
-           ],
-           "right": 1
-          }
-         ],
-         "quiz_flag": "al_wela_d1",
-         "must_be_right": true,
          "wrong": [
-          "Kiawe: Not quite! Watch the dance again and think it through."
+          "Kiawe: Not quite! Watch the dance again - talk to me when you're ready."
          ],
          "after": [
           "Kiawe: Right! ...Hm? Marowak, what are you doing?!"
@@ -2540296,25 +2540287,15 @@
           "al_wela_m1",
           "not:al_wela_d2"
          ],
+         "world": "alola_trials",
+         "dance": 2,
+         "flag": "al_wela_d2",
          "lines": [
-          "(Kiawe and the Marowak dance by the firelight...)",
-          "Kiawe: The second dance! Count carefully."
+          "Kiawe: The second dance! Keep your eyes on every dancer.",
+          "(Kiawe and the Marowak dance by the firelight...)"
          ],
-         "quiz": [
-          {
-           "q": "The first dance had 9 steps, the second had 15. How many more steps?",
-           "options": [
-            "6",
-            "24",
-            "5"
-           ],
-           "right": 0
-          }
-         ],
-         "quiz_flag": "al_wela_d2",
-         "must_be_right": true,
          "wrong": [
-          "Kiawe: Not quite! Watch the dance again and think it through."
+          "Kiawe: Not quite! Watch the dance again - talk to me when you're ready."
          ],
          "after": [
           "Kiawe: Right again! ...Who's that dancing with us?"
@@ -2540361,25 +2540342,15 @@
           "al_wela_david",
           "not:al_wela_d3"
          ],
+         "world": "alola_trials",
+         "dance": 3,
+         "flag": "al_wela_d3",
          "lines": [
-          "(Kiawe and the Marowak dance by the firelight...)",
-          "Kiawe: The last dance - the Totem's own!"
+          "Kiawe: The last dance - five of us now! Watch closely.",
+          "(Kiawe and the Marowak dance by the firelight...)"
          ],
-         "quiz": [
-          {
-           "q": "Three rows of 5 Marowak danced. How many Marowak?",
-           "options": [
-            "8",
-            "15",
-            "35"
-           ],
-           "right": 1
-          }
-         ],
-         "quiz_flag": "al_wela_d3",
-         "must_be_right": true,
          "wrong": [
-          "Kiawe: Not quite! Watch the dance again and think it through."
+          "Kiawe: Not quite! Watch the dance again - talk to me when you're ready."
          ],
          "after": [
           "Kiawe: That's it! ...The ground shakes - the Totem Pokemon is here!"
@@ -2554487,27 +2554458,18 @@
            "al_steelium",
            "not:al_hoku_l1"
           ],
+          "world": "alola_trials",
+          "lights": 1,
+          "flag": "al_hoku_l1",
           "lines": [
-           "(Sophocles turns the Roller's panels... the Charjabug shuffle about.)"
+           "Sophocles: My trial tests your memory! Watch the Pokemon on the screen - then the lights go out.",
+           "(The lights dim... the big screen flickers on.)"
           ],
-          "quiz": [
-           {
-            "q": "Sophocles: Line up three Charjabug and feed the Pinger! Each Charjabug gives 7 volts. How many volts from a line of 3?",
-            "options": [
-             "21",
-             "10",
-             "24"
-            ],
-            "right": 0
-           }
-          ],
-          "quiz_flag": "al_hoku_l1",
-          "must_be_right": true,
           "wrong": [
-           "Sophocles: Hmm, that line won't power up. Try again!"
+           "Sophocles: Nope! Memory's a muscle - talk to me and we'll run it again."
           ],
           "after": [
-           "Sophocles: The Pinger's picking something up!"
+           "Sophocles: Right! And the Pinger's picking something up!"
           ]
          },
          {
@@ -2554553,27 +2554515,18 @@
            "al_hoku_p1",
            "not:al_hoku_l2"
           ],
+          "world": "alola_trials",
+          "lights": 2,
+          "flag": "al_hoku_l2",
           "lines": [
-           "(Sophocles turns the Roller's panels... the Charjabug shuffle about.)"
+           "Sophocles: Round two - more Pokemon this time. Remember every one!",
+           "(The lights dim... the big screen flickers on.)"
           ],
-          "quiz": [
-           {
-            "q": "Sophocles: Second line! The Pinger needs 40 volts. Two Charjabug give 16. How many volts are still missing?",
-            "options": [
-             "24",
-             "56",
-             "26"
-            ],
-            "right": 0
-           }
-          ],
-          "quiz_flag": "al_hoku_l2",
-          "must_be_right": true,
           "wrong": [
-           "Sophocles: Hmm, that line won't power up. Try again!"
+           "Sophocles: Nope! Memory's a muscle - talk to me and we'll run it again."
           ],
           "after": [
-           "Sophocles: Signal's even stronger this time!"
+           "Sophocles: Right again! Signal's even stronger this time!"
           ]
          },
          {
@@ -2554619,24 +2554572,15 @@
            "al_hoku_p2",
            "not:al_hoku_l3"
           ],
+          "world": "alola_trials",
+          "lights": 3,
+          "flag": "al_hoku_l3",
           "lines": [
-           "(Sophocles turns the Roller's panels... the Charjabug shuffle about.)"
+           "Sophocles: Last round - full power! Keep track of the order they come in.",
+           "(The lights dim... the big screen flickers on.)"
           ],
-          "quiz": [
-           {
-            "q": "Sophocles: Last line - full power! 9 Charjabug, 3 in each line. How many lines?",
-            "options": [
-             "3",
-             "6",
-             "27"
-            ],
-            "right": 0
-           }
-          ],
-          "quiz_flag": "al_hoku_l3",
-          "must_be_right": true,
           "wrong": [
-           "Sophocles: Hmm, that line won't power up. Try again!"
+           "Sophocles: Nope! Memory's a muscle - talk to me and we'll run it again."
           ],
           "after": [
            "Sophocles: Too much power! The Pinger's cables are tearing loose - Togedemaru, no!",
