@@ -3,21 +3,39 @@
 
 - {"pastures": True}: Marie's Pastures - your Pokemon storage (the PC's boxes).
 - {"trade_give": True}: Simona's Trading Post - give one of your party away for Merit Points (Jordan 12-02, questions 16:
-  "from Pokemon given away"; PLA's Merit Points come from other players' lost satchels online). merit(p) points each,
-  kept in story_flags["hi_merit_points"]. Never your last Pokemon.
-- {"trade_shop": True}: spend Merit Points on the Trading Post's shelf (SHELF).
+  "from Pokemon given away"). merit(p) points each, kept in story_flags["hi_merit_points"]. Never your last Pokemon.
+- {"satchel": "<id>"}: a lost satchel on the maps (PLA's Merit Points come from other players' lost satchels online;
+  ours lie on the field maps, one a day each - canon gaps G1, 12-14): SATCHEL_MP points when you take it back.
+- {"trade_shop": True}: spend Merit Points on the Trading Post's shelf (SHELF: PLA's own items and prices).
 - {"charm": True}: Lucille's charm - the Shiny Charm once your Hisui Pokedex is complete (hisui_story "dex_complete").
 An event's own "flag" / "gift_item" are set here too (the story runner hands world events over before its own).
 """
 EVENT_HANDLES = ("flag", "gift_item")   # (this module sets an event's own flag and gifts: common.py leaves them to it)
 MP = "hi_merit_points"
-SHELF = (("RARE_CANDY", 40), ("PP_UP", 60), ("ABILITY_CAPSULE", 100), ("NUGGET", 20), ("STAR_PIECE", 30),
-         ("COMET_SHARD", 80))   # (our pick: PLA's Trading Post sells Exp. Candy, Grit, Ability Capsules, rare berries...)
+# PLA's Trading Post, items and Merit Point prices (Bulbapedia, Trading Post - canon gaps G1, 12-14)
+SHELF = (("POKE_BALLS", 10), ("RARE_CANDY", 1000), ("FIRE_STONE", 1000), ("WATER_STONE", 1000), ("THUNDER_STONE", 1000),
+         ("LEAF_STONE", 1000), ("ICE_STONE", 1000), ("MOON_STONE", 1000), ("SUN_STONE", 1000), ("SHINY_STONE", 1200),
+         ("DUSK_STONE", 1200), ("DAWN_STONE", 1200), ("OVAL_STONE", 400), ("RAZOR_CLAW", 1400), ("RAZOR_FANG", 1400),
+         ("REAPER_CLOTH", 1400), ("METAL_COAT", 1000), ("PROTECTOR", 1400), ("ELECTIRIZER", 1400), ("MAGMARIZER", 1400),
+         ("UP_GRADE", 1000), ("DUBIOUS_DISC", 1400), ("LINKING_CORD", 1000))
+SATCHEL_MP = 100   # (ours: PLA's depends on the other player's progress)
 
 
 def merit(p):
-    """Merit Points for a Pokemon given away: 5, plus one for every 5 levels."""
-    return 5 + int(getattr(p, "level", 1) or 1) // 5
+    """Merit Points for a Pokemon given away (ours, on PLA's scale): 50, plus ten for every 5 levels."""
+    return 50 + 10 * (int(getattr(p, "level", 1) or 1) // 5)
+
+
+def _today():
+    import datetime
+    return datetime.date.today().isoformat()
+
+
+def condition(story, arg):
+    """"satchel:<id>": that lost satchel lies there today (not yet taken back today)."""
+    if str(arg).startswith("satchel:"):
+        return (story.story_flags or {}).get("hi_satchel_" + str(arg)[8:]) != _today()
+    return False
 
 
 def points(story):
@@ -44,6 +62,14 @@ def event(state, ev, lines, show):
         _say_then(state, out or ["Marie: Your Pokemon are safe in the pastures. Who would you like to see?"],
                   lambda: game.change_state(PCState(game, state)))
         return
+    if ev.get("satchel"):
+        sid = str(ev["satchel"])
+        if not condition(story, "satchel:" + sid):
+            return show(out + ["Nothing is here now."])
+        story.story_flags["hi_satchel_" + sid] = _today()
+        story.story_flags[MP] = points(story) + SATCHEL_MP
+        return show(out + ["Someone's lost satchel! You returned it to the Trading Post's Lost & Found.",
+                           "%s earned %d Merit Points! (%d in all)" % (game.player_name, SATCHEL_MP, points(story))])
     if ev.get("trade_give"):
         return _give(state, game, story, out, show)
     if ev.get("trade_shop"):
