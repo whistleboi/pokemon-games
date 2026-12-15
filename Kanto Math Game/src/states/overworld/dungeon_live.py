@@ -371,11 +371,13 @@ class RouteLive:
             me = _scenery.grass_hide(self, me)   # (in tall grass: your legs hidden, 12-14)
         finally:
             self.facing = _keep
+        if (getattr(self, "_lg", None) or {}).get("synced"):   # (synced, dashing out on LET'S GO: not standing here too - 12-15)
+            me = None
         lead = None if getattr(self, "_glide", None) else self.follower()   # (gliding: your Pokemon rides in its Ball)
         surfing = self._on_surf() or (self.anim > 0 and self._on_surf(self.anim_from))
         _water = surfing
         from src.world import rides as _rides
-        if surfing and _rides.swimming(_rides.active(self)):   # (12-02: your own ride Pokemon: you on it is your picture)
+        if surfing and (_rides.swimming(_rides.active(self)) or __import__("src.world.paldea_synchro", fromlist=["on"]).on(self)):   # (12-02: your own ride Pokemon: you on it is your picture)
             surfing = False
             lead = None
         if surfing and me is not None:   # (on the water you ride your Pokemon, as the flat map draws it: 11-22, the Johto

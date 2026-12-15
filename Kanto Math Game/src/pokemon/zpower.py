@@ -59,6 +59,8 @@ for _t, _c in CRYSTAL.items():
                      f"{Z_MOVE[_t]}.")
     ITEM_TEXT[f"{_t}_TERA_SHARD"] = (f"The chef at Medali's Treasure Eatery cooks {SHARDS_TO_CHANGE} into a meal that "
                                      f"changes a Pokemon's Tera Type to {_t.title()}.")
+ITEM_TEXT["STELLAR_TERA_SHARD"] = (f"The chef at Medali's Treasure Eatery cooks {SHARDS_TO_CHANGE} into a meal that changes a "
+                                   "Pokemon's Tera Type to Stellar: every type's moves hit harder once.")   # (12-15)
 # Species Z-Crystals (Alola batch 19, Ultra Sun / Ultra Moon's): held by its own species (any form, or the one form named)
 # knowing the move, the Z-Move is that species' own: the games' fixed power, its own added effect.
 # crystal: ([(species, form or None)], the move, its Z-Move, power, category (None: the move's own), effect)
