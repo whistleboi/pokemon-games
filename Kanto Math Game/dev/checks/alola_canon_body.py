@@ -38,13 +38,18 @@ TM = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 GEO = json.load(open("dev/builders/town_maps/alola_geo.json", encoding="utf-8"))
 
 print("1) trainers: Ultra Moon's own records against the area pools")
+ON_A_MAP = {340: "ULAULA_BEACH"}   # (12-15: Swimmer Sara swims off Ula'ula Beach, a person there; Route 12 has no sea to stand in)
 last = {}
 for batch, areas in sp.POOLS.items():
     for area, rows in areas.items():
         last[area] = (batch, rows)
 met, diff = 0, []
 for area, (batch, rows) in sorted(last.items()):
-    pool = AD.get(area, {}).get("trainer_pool", [])
+    pool = list(AD.get(area, {}).get("trainer_pool", []))
+    for i, (tid, _c, _s) in enumerate(rows):
+        if tid in ON_A_MAP:   # (her battle, put back at her place in the pool's order)
+            pool[i:i] = [_o["event"]["battle"] for _p in TM[ON_A_MAP[tid]]["people"] for _o in (_p if isinstance(_p, list) else [_p])
+                         if ((_o.get("event") or {}).get("battle") or {}).get("name") == sp.entry(UM[tid], _c, _s)["name"]][:1]
     for i, (tid, cls, spr) in enumerate(rows):
         e = sp.entry(UM[tid], cls, spr)
         mine = pool[i] if i < len(pool) else None

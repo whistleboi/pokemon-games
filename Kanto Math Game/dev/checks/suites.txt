@@ -66,6 +66,8 @@ night_tint             systems  world,live3d,quick   # (12-10: a story night ove
 battle_on_faint        systems  battle,quick         # (12-14, Systems 2: a foe's on_faint(battle) keeps it standing - Hisui's Noble stun builds on it)
 form_abilities         systems  battle,quick         # (12-15, Systems 2: regional forms kept as base id + form use their own abilities, also after a reload)
 controller             systems  ui,quick             # (12-15, Systems 2: a Switch pad through the real frame - walking, menus, battle, minigames, typing, pointer; the arrows reach every screen that reads them)
+lets_go                systems  routes             # (12-15, Systems 2: Let's Go - your Pokemon beats weaker wild ones on the map: who, HP, Exp, materials, called back; a route of each region)
+device_menu            systems  ui                 # (12-15, Systems 2: the MENU on the region's own device - Johto's Pokegear: up and down, its cards, every entry, keys, taps, a controller)
 cam_drag               systems  world,live3d,quick   # (12-10: middle mouse turns / tips the live 3D camera where it turns - third_cam.mouse; Hisui, Paldea, Galar)
 ds3d                   systems  world,live3d
 ds3d_b                 systems  world,live3d    # (12-14: ds3d's second half - every Unova place live in 3D, Unova's seasons)
@@ -564,6 +566,8 @@ paldea_lp              paldea   quick   # (12-12, F9: League Points, materials, 
 paldea_raids           paldea   quick   # (12-12, F9: Tera Raid rules - a crystal's raid of the day, own moves, shield, cheers, time, rewards)
 paldea_bosses          paldea   quick   # (12-12, F8: the boss bar, Terapagos's phases, the Guardian of Paradise, Area Zero's tag battles, the Titans' chases, Stellar once a type)
 paldea_rides           paldea   quick   # (12-12, F11: Koraidon / Miraidon's Dash, High Jump, Glide, Climb and Fly from their Titans, Kitakami's water, Scarlet's prize money, daily coaches, the Champion Ribbon and Sporty Cap)
+paldea_ninja           paldea   look    # (12-15, sign-off 7: Atticus's two ninja suits on every character, walking and riding)
+paldea_starmobiles     paldea   look    # (12-15, sign-off: the five Starmobiles' battle pictures, worn by the story battles' Revavroom)
 paldea_snacks          paldea   quick   # (12-12, F11b: Snacksworth's treats for Blueberry Quests and the 25 legends they call, each at Scarlet's own spot; the menu-era Terarium gone)
 paldea_ways            paldea   maps    # (12-12: every way between Paldea's, Kitakami's and the Terarium's maps leads back - on foot, swimming, climbing; no one-way doors)
 canon_species_paldea   paldea   dex   # (12-12, F14: every Paldea dex species (906-1025) in one playthrough, Scarlet and Violet each)

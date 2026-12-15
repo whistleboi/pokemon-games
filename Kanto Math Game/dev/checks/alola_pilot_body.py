@@ -107,6 +107,38 @@ for _k in KEYS:
             _wall.append((_k, n, (x, y), _f))
 check(not _bunch, f"Alola: no trainers bunched up (only the double-battle pairs side by side) - {_nt} trainers {_bunch[:6]}")
 check(not _wall, f"Alola: no trainer stands facing a wall or walled in {_wall[:6]}")
+# (12-15, G7 closed: nobody who battles stands in the one way to somewhere - they stay there once beaten)
+def _cut_off(a, p):
+    """The smaller side's size when standing on p cuts the open ground in two, else 0."""
+    op = lambda t: 0 <= t[1] < len(a) and 0 <= t[0] < len(a[t[1]]) and t != p and a[t[1]][t[0]] not in "cb#Tr"
+    sides, seen = [], set()
+    for d in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        s = (p[0] + d[0], p[1] + d[1])
+        if not op(s) or s in seen:
+            continue
+        todo, n = [s], 0
+        seen.add(s)
+        while todo:
+            x, y = todo.pop()
+            n += 1
+            for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if op(q) and q not in seen:
+                    seen.add(q)
+                    todo.append(q)
+        sides.append(n)
+    return min(sides) if len(sides) > 1 else 0
+
+
+_shut_in = []
+for _k in KEYS:
+    for _rk, _m in [("", _tm[_k])] + list((_tm[_k].get("rooms") or {}).items()):
+        _a = _m["art"]
+        _who = list(zip([(x, y) for y, r in enumerate(_a) for x, c in enumerate(r) if c == "X"], _m.get("trainer_spots") or []))
+        for _p, _o in zip([(x, y) for y, r in enumerate(_a) for x, c in enumerate(r) if c == "N"], _m.get("people") or []):
+            _who += [(_p, _c["event"]["battle"].get("name")) for _c in (_o if isinstance(_o, list) else [_o])
+                     if isinstance(_c, dict) and (_c.get("event") or {}).get("battle")][:1]
+        _shut_in += [(_k, _rk, n, p) for p, n in _who if _cut_off(_a, p) >= 8]
+check(not _shut_in, f"Alola: no trainer stands in the only way to a part of a map {_shut_in[:6]}")
 
 print("2) walking Iki Town")
 t = town("IKI_TOWN", (48, 48), face=(0, -1))

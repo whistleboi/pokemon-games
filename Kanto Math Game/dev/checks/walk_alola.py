@@ -87,5 +87,12 @@ story.story_flags["al_hope_hapu"] = True   # (the chief's boat to Exeggutor Isla
 expansion_check("poni expansion", PONI, S)
 gate_check("alola post-game", POST, S, "beat_alola_champion")
 story.story_flags.update({"VAST_PONI_boss_defeated": True, "beat_alola_champion": True})
+story.story_flags["al_rr_plaza"] = True   # (Episode RR: the Rockets thrown out of Festival Plaza, then Lillie at your home)
 badge(R, "GROUNDIUM_Z")
 expansion_check("alola post-game expansion", POST, S)
+# (12-15: the castle both ways in - Lillie at your home the first time, then Lillie on Aether's docks till it's over)
+for _f, _from in (({"al_rr_start": False}, "HAUOLI_OUTSKIRTS"), ({"al_rr_start": True}, "AETHER_PARADISE")):
+    story.story_flags.update(_f)
+    _in = sorted(a for a in ("HAUOLI_OUTSKIRTS", "AETHER_PARADISE") if "ROCKET_CASTLE" in _rides(a, g.current_state))
+    if _in != [_from]:
+        print(f"   FAIL the castle's way in with {_f}: {_in}, not {_from}")

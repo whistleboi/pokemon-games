@@ -17,7 +17,7 @@ The buttons follow Pokemon Scarlet and Violet's default controls.
 | - | Pokedex | Closes the Pokedex | |
 | + | Run or ride till pressed again | | |
 | L | Camera back behind you | Page or tab back | |
-| R | Let's Go (being built) | Page or tab on | Tera, Mega, Z-Move or Dynamax |
+| R | Let's Go: your Pokemon out, or back | Page or tab on | Tera, Mega, Z-Move or Dynamax |
 | ZL (hold) | The buttons beside the map, and a list of the controls | | |
 
 Minigames: A is the action, the stick steers, Y / X / A (and B) are the answers from left to right, + leaves.

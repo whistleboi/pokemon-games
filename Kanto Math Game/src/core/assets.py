@@ -181,6 +181,11 @@ class AssetManager:
                 self._form_ids = cache
         return cache.get((int(base), str(form).lower()))
 
+    def alt_picture(self, name):
+        """A picture in altform/ by its file's name ("966_starmobile_segin"), or None."""
+        f = self.alt_sprite_map.get(f"{name}.png".lower())
+        return pygame.image.load(os.path.join(self.alt_sprites_dir, f)).convert_alpha() if f else None
+
     def get_pokemon_image(self, p_id, form, is_shiny, placeholder=True):
         """Retreives the correct sprite surface from assets based on
         metadata."""

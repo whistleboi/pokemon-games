@@ -134326,7 +134326,7 @@
    "ccccccccccccccccccccccccccccAccccccccccc",
    "ccccccccccccccccccccccccccccDDcccccccccc",
    "cccccccccccccccccccccccccc.......ccccccc",
-   "ccccccccccccccccccccccccc..X..Xccccccccc",
+   "ccccccccccccccccccccccccc..X...ccccccccc",
    "ccccccccccccccccccccccccccNNcccccccccccc",
    "ccccccccccccccccccccccc.......cccccccccc",
    "ccccccccccccccccccccccc......ccccccccccc",
@@ -134336,7 +134336,7 @@
    "cccccccccccvccc............ccccccccccccc",
    "ccccccccc.............!....ccccccccccccc",
    "ccccccccc.....N...........cccccccccccccc",
-   "ccccccccccc...........X...cccccccccccccc",
+   "ccccccccccc...............cccccccccccccc",
    "ccccccccccccc..X.......ccccccccccccccccc",
    "cccccccccccccccccccc..cccccccccccccccccc",
    "cccccccccccccccccccc..cccccccccccccccccc",
@@ -134433,9 +134433,7 @@
   ],
   "trainer_spots": [
    "Hiker Trent",
-   "Team Magma Grunt",
    "Camper Larry",
-   "Team Aqua Grunt",
    "Street Thug Jaylin",
    "Hiker Brice",
    "Picnicker Carol"
@@ -145672,7 +145670,7 @@
        "lines": [
         "Pokéblock Master: Travelling alone at your age? Good for you! Let me teach you about Pokéblocks.",
         "Each colour raises one condition: red Cool, blue Beauty, pink Cute, green Smart, yellow Tough.",
-        "Every Pokéblock adds sheen too. Once a Pokémon's sheen is full, it won't eat any more, so choose well!",
+        "A Pokémon can eat as many as you like, until that condition can't go any higher.",
         "Here, one of each to start you off."
        ],
        "gift_item": {
@@ -145684,7 +145682,7 @@
        },
        "flag": "got_pokeblock_master_gift",
        "done": [
-        "Pokéblock Master: Feed the colour that matches the Contest you're entering. And mind the sheen!"
+        "Pokéblock Master: Feed the colour that matches the Contest you're entering!"
        ]
       }
      },
@@ -149622,7 +149620,7 @@
    "<ooooooooo....ccccccc....cccccc.........ccccc......ccccccc..ccccccccc..ccccccccc",
    "<ooooooooo.N...cccIcc.cccc.cCcc.........cc.........cccccccc.ccccncccc..ccccccccc",
    "<oooooooooo....cccDcc....!.cDcc.....ccccccc.........cccccccc......!...cccccccccc",
-   "<oooooooooo....cc...................cFcccccc........ccccccccccN.....N.cccccccccc",
+   "<oooooooooo....cc...................cFcccccc........cccccccccc........cccccccccc",
    "<oooooooooo....ccc..................cDcc.ccc.N.......cccccccccc...cccccccccccccc",
    "<...ooooooo....ccc.cc.....................ccc.........ccccccccc...cccccccccccccc",
    "<......ooooo....ccccccc...................cccc...c......cccccc........cccccccccc",
@@ -149721,8 +149719,6 @@
    },
    "Boy",
    "Sailor",
-   "Battle Courtney",
-   "Battle Matt",
    {
     "text": "Flower girl",
     "action": "EVENT",
@@ -158069,15 +158065,28 @@
        ]
       }
      },
-     {
-      "text": "Mirage watcher",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "I look for Mirage Island every day. I can't see it today..."
-       ]
+     [
+      {
+       "text": "Mirage watcher",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "I look for Mirage Island every day. I can't see it today..."
+        ]
+       },
+       "condition": "not:mirage_island:today"
+      },
+      {
+       "text": "Mirage watcher",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Look, out to sea! I can see Mirage Island today!"
+        ]
+       },
+       "condition": "mirage_island:today"
       }
-     }
+     ]
     ],
     "moves": {
      "9,4": {
@@ -165910,7 +165919,11 @@
          ],
          "gift_item": {
           "CAMERUPTITE": 1
-         }
+         },
+         "flag": "got_cameruptite",
+         "done": [
+          "{admin}: ...You already have one? Then keep it. You'll need it."
+         ]
         },
         "stay": true
        },
@@ -166172,7 +166185,11 @@
          ],
          "gift_item": {
           "SHARPEDONITE": 1
-         }
+         },
+         "flag": "got_sharpedonite",
+         "done": [
+          "{admin}: ...You already have one? Then keep it. You'll need it."
+         ]
         },
         "stay": true
        },
@@ -175781,7 +175798,10 @@
        "gift_item": {
         "SHARPEDONITE": 1
        },
-       "flag": "got_sharpedonite_frontier"
+       "flag": "got_sharpedonite",
+       "done": [
+        "Matt: Huh? You've already got a Sharpedonite? Then we're square, kid."
+       ]
       }
      }
     ]
@@ -175813,7 +175833,10 @@
        "gift_item": {
         "CAMERUPTITE": 1
        },
-       "flag": "got_cameruptite_frontier"
+       "flag": "got_cameruptite",
+       "done": [
+        "Courtney: Huh? You've already got a Cameruptite? Then we're square, kid."
+       ]
       }
      }
     ]
@@ -2551637,7 +2551660,7 @@
    },
    "38,27": {
     "m": "face",
-    "d": "d",
+    "d": "l",
     "s": 3
    },
    "45,36": {
@@ -2558545,7 +2558568,7 @@
    },
    "25,22": {
     "m": "face",
-    "d": "d",
+    "d": "l",
     "s": 3
    }
   },
@@ -2560398,7 +2560421,7 @@
    "ccccc<sscsssssssscccsssssscccss..ssssssssssssssooooooooooooooooo",
    "ccccc<sssssssssccssssccsssccsssssssssssssssssssooooooooooooooooo",
    "ccccc<sssssssscccsssscccssssssssssssssssssssssoooooooooooooooooo",
-   "ccccc<sssssssssccssssccsssssssssccsssssssssssXoooooooooooooooooo",
+   "ccccc<sssssssssccssssccsssssssssccssssssssXsssoooooooooooooooooo",
    "ccccc<ssssssssssssssssssssssssscccsssssssssssooooooooooooooooooo",
    "ccccc<ssssssssssssssssssssssssssccssssssssssoooooooooooooooooooo",
    "ccccc<ssssssssssssssssssssscssssssssssssssoooooooooooooooooooooo",
@@ -2560559,9 +2560582,9 @@
     "d": "u",
     "s": 3
    },
-   "45,37": {
+   "42,37": {
     "m": "face",
-    "d": "l",
+    "d": "r",
     "s": 3
    }
   },
@@ -2560629,7 +2560652,7 @@
    "ccccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc....N......cccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccc.......N...cccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccN..........cccccccccccccccccccccccccccccccc",
@@ -2561077,6 +2561100,23 @@
      3
     ]
    },
+   [
+    {
+     "text": "Lillie",
+     "action": "EVENT",
+     "_look": "sheet:al_lillie.png",
+     "condition": [
+      "al_rr_start",
+      "not:al_rr_done"
+     ],
+     "event": {
+      "lines": [
+       "Lillie: Team Rainbow Rocket is still up there. Let's go back to the castle!"
+      ],
+      "travel": "ROCKET_CASTLE"
+     }
+    }
+   ],
    [
     {
      "text": "Gladion",
@@ -2563913,14 +2563953,14 @@
    "cccccccccccccccccccccccccccccccccc\"\"c...........c.........c..Nc....\"\"\"\"\"..........ccc\"\"\"\"\"ccccccccccccccccc...ccccccc",
    "ccccccccccccccccccccccccccccccccc\"\"\"............c......ccc.....c..c\"\"..ccccc.....ccccc\"\"\"\".cccccccccccccccc...ccccccc",
    "ccccccccccccccccccccccccccccccccc\"\"\"............c...............cc.....ccccc.....ccccc\"\"\"\"..ccccccccccccccc...ccccccc",
-   "ccccccccccccccccccccccccccccccccc\"\"\"....c....ccc.......................................\"\"\"....ccccccXccccccc..ccccccc",
+   "ccccccccccccccccccccccccccccccccc\"\"\"....c....ccc......................X................\"\"\"....ccccccXccccccc..ccccccc",
    "cccccccccccccccccccccccccccccccc\"\"\".....X........................................................AD....ccccc...cccccc",
    "ccccccccccccccccccccccccccccccc.\"\"......................................................................cccc...cccccc",
-   "ccccccccccccccccccccccccccccccccc.....................................X........................................cccccc",
+   "ccccccccccccccccccccccccccccccccc..............................................................................cccccc",
    "cccccccccccccccccccccccccccccccccc.........................................................N...................cccccc",
-   "ccccccccccccccccccccccccccccccccc...................X...........................................................ccccc",
+   "ccccccccccccccccccccccccccccccccc...............................................................................ccccc",
    "cccccccccccccccccccccccccccccccc..............................................................................c..cccc",
-   "ccccccccccccccccccccccccccccccc.........................\"....\"...................................................cccc",
+   "ccccccccccccccccccccccccccccccc.....................X...\"....\"...................................................cccc",
    "cccccccccccccccccccccccccccccc...................cccccc.\"\"\"\"\"\"..cccccccccccccccccccccccc..........................ccc",
    "cccccccccccccccccccccccccccccc...........ccccccccccccccc\"\"\"\"\"\"\"cccccccccccccccccccccccccccc.cc....................ccc",
    "ccccccccccccccccccccccccccccc..........ccccccccccccccccc\"\"\"\"\"\"\"\"ccccccccccccccccccccccccccccccccc.................ccc",
@@ -2564991,9 +2565031,9 @@
   ],
   "split": true,
   "trainer_spots": [
+   "Backpacker Kiana",
    "Scientist Tyrone",
    "Rising Star Nicki",
-   "Backpacker Kiana",
    "Rising Star Mikey",
    "Ace Trainer Eileen",
    "Preschooler Kaleb",
@@ -2565004,16 +2565044,6 @@
    "40,10": {
     "m": "face",
     "d": "r",
-    "s": 3
-   },
-   "70,12": {
-    "m": "face",
-    "d": "l",
-    "s": 3
-   },
-   "52,14": {
-    "m": "face",
-    "d": "d",
     "s": 3
    },
    "100,9": {
@@ -2565039,6 +2565069,16 @@
    "36,62": {
     "m": "face",
     "d": "l",
+    "s": 3
+   },
+   "70,9": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "52,16": {
+    "m": "face",
+    "d": "u",
     "s": 3
    }
   },
@@ -2570904,9 +2570944,9 @@
    "ccccccccccccccccccccccccccccccccccccccccc..........\"\"\"\"\"\"\"\"\"\".ccccccccc...c.....cccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccc..............\"\".\"...ccccccccccc.......cccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccc...............cccccccccccccc..........cccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccc.f............^Xcccccccccccccc.........cccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccc............ooooocccccccccccccc........cccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccc.............ooooccccccccccccccc.....cccccccccccccccc"
+   "ccccccccccccccccccccccccccccccccccccccccc.f............^scccccccccccccc.........cccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccc............ssssscccccccccccccc........cccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccc.............ssssccccccccccccccc.....cccccccccccccccc"
   ],
   "exits": {
    "e": "ALOLA_ROUTE_11",
@@ -2571045,18 +2571085,12 @@
    "Rising Star Matthew",
    "Scientist Jayson",
    "Surfer Robert",
-   "Collector Andrew",
-   "Swimmer Sara"
+   "Collector Andrew"
   ],
   "moves": {
    "80,70": {
     "m": "face",
     "d": "l",
-    "s": 3
-   },
-   "56,103": {
-    "m": "face",
-    "d": "d",
     "s": 3
    },
    "30,18": {
@@ -2579722,9 +2579756,9 @@
    ".ccccccccccc\"\"\"\"\"\"\"cssssssssssssccscccssssssssssccccccccccccccccc",
    "cccccccccccc\"\"\"\"\"cccccssssssssssssssssssssssssscccccccccccccccccc",
    "ccccccccccc.\"\"\"\"ccccccssssssssssssssssssssssssccccccccccccccccccc",
-   "cccccccccc....\"ccccccsssssssssssssssssssssssccccccccccccccccccccc",
-   "ccccccccc....cccccccccssssssssssssssssssssscccccccccccccccccccccc",
-   "cccccccccc..ccccccccccssssssssssssssssssssccccccccccccccccccccccc",
+   "cccccccccc....\"ccccccsssssssssssssssssssssssooccccccccccccccccccc",
+   "ccccccccc....cccccccccsssssssssssssssssssssNooccccccccccccccccccc",
+   "cccccccccc..ccccccccccssssssssssssssssssssooooccccccccccccccccccc",
    "ccccccccccc.ccccccccccssssssssssssssssssccccccccccccccccccccccccc",
    "cccccccccccccccccccccssssssssssNccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccssssssssssccccccccccccccccccccccccccccccccccc",
@@ -2579818,6 +2579852,54 @@
      6
     ]
    },
+   [
+    {
+     "text": "Swimmer Sara",
+     "action": "EVENT",
+     "_look": "sheet:b2_c41.png",
+     "condition": [
+      "not:sm_tr_sara"
+     ],
+     "event": {
+      "flag": "sm_tr_sara",
+      "lines": [
+       "Sara: Hey! You're a Trainer too? Let's battle!"
+      ],
+      "battle": {
+       "name": "Swimmer Sara",
+       "class": "SWIMMER",
+       "sprite": "sm_swimmerf_gen7.png",
+       "team": [
+        121
+       ],
+       "levels": [
+        32
+       ],
+       "rewards": {
+        "balls": 1
+       },
+       "dialogue": {
+        "player_won": [
+         "Sara: You made a bigger splash than me!"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Swimmer Sara",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Sara: My Starmie swims faster than I do!"
+      ]
+     },
+     "_look": "sheet:b2_c41.png",
+     "condition": [
+      "sm_tr_sara"
+     ]
+    }
+   ],
    [
     {
      "text": "Surf Spot",
@@ -2584246,7 +2584328,7 @@
    },
    "29,16": {
     "m": "face",
-    "d": "d",
+    "d": "l",
     "s": 3
    },
    "9,20": {
@@ -2584256,17 +2584338,17 @@
    },
    "4,13": {
     "m": "face",
-    "d": "d",
+    "d": "r",
     "s": 2
    },
    "4,18": {
     "m": "face",
-    "d": "u",
+    "d": "d",
     "s": 2
    },
    "8,6": {
     "m": "face",
-    "d": "r",
+    "d": "l",
     "s": 2
    },
    "24,30": {
@@ -2586937,9 +2587019,9 @@
      "cccccccccccc.ccccccccccccc...ccccccccccccccccccccccccccccccc",
      "ccccccccccc...ccccccccccccc...cccccccccccccccccccccccccccccc",
      "ccccccccc...N..cccccccccccc...cccccccccccccccccccccccccccccc",
-     "cccccccc.......cccccccccccc...cccccccccccccccccccccccccccccc",
+     "cccccccc......Ncccccccccccc...cccccccccccccccccccccccccccccc",
      "cccccccc..cccccccccc.ccccc.......ccccccccccccccccccccccccccc",
-     "ccccccccc..N.........................ccccccccccccccccccccccc",
+     "ccccccccc............................ccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccc...........cccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccc......cccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccc",
@@ -2597682,9 +2597764,9 @@
      "cccccccccc..v.....ccccccc...........cc..X.cccccccccccccccccc",
      "ccccccccc....cccccccccccccccccc...cccc....cccccccccccccccccc",
      "cccccccccc..ccccccccccccccccccc..0ccc.c....cccc...cccccccccc",
-     "ccccccccccccccccccccccccccccccc...cX.......cccccN.cccccccccc",
+     "ccccccccccccccccccccccccccccccc...c........cccccN.cccccccccc",
      "ccccccccccccccccccccccccccccccc.0......c....cccc...ccccccccc",
-     "ccccccccccccccccccccccccccccccc......ccc....cccc.b.ccccccccc",
+     "ccccccccccccccccccccccccccccccc....X.ccc....cccc.b.ccccccccc",
      "cccccccccccccccccccccccccccccccc....cccc...........ccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccc.....0....ccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccc.........cccccccccc",
@@ -2597836,9 +2597918,9 @@
       "d": "l",
       "s": 3
      },
-     "35,28": {
+     "35,30": {
       "m": "face",
-      "d": "r",
+      "d": "l",
       "s": 3
      }
     },
@@ -2599085,8 +2599167,8 @@
    "ccccccccccccc\"\"\"\"\".......\"\"\"\"\"cccc.......\"\"\"\"ccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccc\"\"\"..\"\"\"\"\"\"\"\"\"\"ccccccccccc.\"\"\"\"ccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccc\"\"\".\"\".\"\"\"\"\"\"\"cccccccccccccccc\"ccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccc\"\"..\"\"\"\"\"\"\"\"ccccccccccccccccccc.\"\"\"\"..ccccccc...ccccccccccc...X.ccccc",
-   "cccccccccccccccc\"\"\"\"\"\"\"\"ccccccccccccccccccccccc.......cccccc.f.cccccccccc.....cccccc",
+   "ccccccccccccccc\"\"..\"\"\"\"\"\"\"\"ccccccccccccccccccc.\"\"\"\"..ccccccc...ccccccccccc.....ccccc",
+   "cccccccccccccccc\"\"\"\"\"\"\"\"ccccccccccccccccccccccc.....X.cccccc.f.cccccccccc.....cccccc",
    "ccccccccccccccccc\"\"\"\"\"cccccccccccccccccccccccccc........ccc.....cccccccc......cccccc",
    "ccccccccccccccccc\"\"\"\"ccccccccccccccccccccccccccccc..............cccccccc.....ccccccc",
    "ccccccccccccccccc...cccccccccccccccccccccccccccccccc...........cccccccc.....cccccccc",
@@ -2599193,7 +2599275,7 @@
     "d": "d",
     "s": 3
    },
-   "77,44": {
+   "52,45": {
     "m": "face",
     "d": "d",
     "s": 3
@@ -2599666,9 +2599748,9 @@
    "cccccccccccccccccccccccccccccccccc..ccccccccc......ccccccccccc",
    "ccccccccccccccccccccccccccccccccc.c.cccccccccc.....ccccccccccc",
    "ccccccccccccccccccccccccccccccccc..ccccccccccc.b...ccccccccccc",
-   "ccccccccccccccccccccccccccccccccc...cccccccccc..X..ccccccccccc",
+   "ccccccccccccccccccccccccccccccccc...cccccccccc.....ccccccccccc",
    "cccccccccccccccccccccccccccccccccc..ccccccccc......ccccccccccc",
-   "cccccccccccccccccccccccccccccccccc....cc........cc.ccccccccccc",
+   "cccccccccccccccccccccccccccccccccc....cc...X....cc.ccccccccccc",
    "ccccccccccccccccccccccccccccccccccc.....cc.....ccc.ccccccccccc",
    "ccccccccccccccccccccccccccccccccccc......c....cccc..cccccccccc",
    "ccccccccccccccccccccccccccccccccccc.....cc...cccccc.cccccccccc",
@@ -2599795,14 +2599877,9 @@
     "d": "d",
     "s": 3
    },
-   "48,32": {
-    "m": "face",
-    "d": "d",
-    "s": 3
-   },
    "46,40": {
     "m": "face",
-    "d": "d",
+    "d": "l",
     "s": 3
    },
    "55,46": {
@@ -2599813,6 +2599890,11 @@
    "55,53": {
     "m": "face",
     "d": "d",
+    "s": 3
+   },
+   "43,34": {
+    "m": "face",
+    "d": "r",
     "s": 3
    }
   },
@@ -2600045,7 +2600127,7 @@
    },
    "69,46": {
     "m": "face",
-    "d": "d",
+    "d": "l",
     "s": 3
    }
   },
@@ -2604224,9 +2604306,9 @@
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccc.....1......cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
      "cccc........N...cccccccccccccccccccccccc",
-     "cccc............cccccccccccccccccccccccc",
-     "cccc............cccccccccccccccccccccccc",
      "cccc1...........cccccccccccccccccccccccc",
      "cccc............cccccccccccccccccccccccc",
      "cccc............cccccccccccccccccccccccc",
@@ -2604939,7 +2605021,7 @@
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccc.....1...ccccccccccccccccccccccccccc",
-     "cccc......N..ccccccccccccccccccccccccccc",
+     "cccc..N......ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
      "cccc666666566ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
@@ -2605173,7 +2605255,7 @@
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccc.....1.N.ccccccccccccccccccccccccccc",
-     "cccc......N..ccccccccccccccccccccccccccc",
+     "cccc..N......ccccccccccccccccccccccccccc",
      "cccc656666665ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",

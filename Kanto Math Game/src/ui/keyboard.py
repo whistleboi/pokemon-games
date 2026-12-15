@@ -28,7 +28,7 @@ OWN_ARROWS = {"SafariState": True, "RingFlightState": True, "PracticeState": Tru
               "PokedexState": True, "DexEntryState": True, "AthlonState": True, "IonoHuntState": True, "RibbonCaseState": False,
               "HisuiResearchState": False, "LeagueCardState": True, "_Spin": False}
 # (these read arrows too, but their buttons need the highlight more: L / R on a controller still turn their pages)
-BUTTONS_FIRST = ("RegionMapState", "PokemonDetailState", "HomeMenuState", "ItemCountState", "YesNoQuizState", "SafariObjectsState",
+BUTTONS_FIRST = ("RegionMapState", "PokemonDetailState", "HomeMenuState", "DeviceMenuState", "ItemCountState", "YesNoQuizState", "SafariObjectsState",
                  "BlackjackState")
 
 

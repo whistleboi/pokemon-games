@@ -3176,6 +3176,22 @@ st._go("mirage_house", "OUT:17,21"); frames(2)
 _n5 = story.inventory.get("TM054", 0)
 said = _talk_to(st, (3, 4))
 check(story.inventory.get("TM054", 0) == _n5 + 1, f"Pacifidlog: the man in the south-east house gives TM Psyshock (ORAS) ({said[-1:]})")
+story.mirage_day = lambda day=None: False
+_no12 = _talk_to(st, (9, 4))
+story.mirage_day = lambda day=None: True
+_yes12 = _talk_to(st, (9, 4))
+del story.mirage_day
+check(any("can't see it today" in x for x in _no12) and any("I can see Mirage Island" in x for x in _yes12),
+      f"Pacifidlog: the Mirage watcher says whether Mirage Island is out today ({_no12[:1]}, {_yes12[:1]})")
+_p112 = [t["name"] for t in g.loader.area_data["STORY_PROGRESSION"]["HOENN_ROUTE_112"]["trainer_pool"]]
+_s112 = _tm["HOENN_ROUTE_112"]["trainer_spots"]
+check(_p112 == ["Camper Larry", "Picnicker Carol", "Hiker Brice", "Street Thug Jaylin", "Hiker Trent"] and sorted(_s112) == sorted(_p112)
+      and sum(r.count("X") for r in _tm["HOENN_ROUTE_112"]["art"]) == 5,
+      f"Route 112: ORAS's five Trainers, no grunt to battle ({_p112}, {_s112})")
+_ppl12 = _tm["MOSSDEEP_CITY"]["people"]
+check(not {"Battle Courtney", "Battle Matt"} & {q for q in _ppl12 if isinstance(q, str)} and sum(r.count("N") for r in _tm["MOSSDEEP_CITY"]["art"]) == len(_ppl12)
+      and "sheen" not in str(_tm["LILYCOVE_CITY"]["rooms"]["pokeblock_house"]["people"]).lower(),
+      f"Mossdeep: no empty names in the street; Lilycove's Pokeblock Master speaks of no sheen (people {len(_ppl12)})")
 story.story_flags.clear(); story.story_flags.update(_f5)
 story.inventory.clear(); story.inventory.update(_inv5)
 story.player_team = _team5

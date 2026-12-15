@@ -154,7 +154,7 @@ class Floor:
     def mover_at(self, x, y):
         for m in self.movers:  # (a jumbo one, size 2: a Max Raid's Pokemon, takes up 2 x 2 tiles)
             k = getattr(m, "size", 1)
-            if m.x <= x < m.x + k and m.y <= y < m.y + k:
+            if m.x <= x < m.x + k and m.y <= y < m.y + k and not getattr(m, "through", False):   # (through: yours, out on Let's Go)
                 return m
         return None
 
