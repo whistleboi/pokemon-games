@@ -2782041,7 +2782041,7 @@
      "cccccccccccc...ccc.....c.ccc...ccccccccccccc",
      "cccccccccccc.Nc........c.....N.ccccccccccccc",
      "ccccccccccc.N..........c....c.N.cccccccccccc",
-     "cccccccccc..c..........c.....c..cccccccccccc",
+     "cccccccccc..c..........c.....c.Ncccccccccccc",
      "cccccccccccN....................cccccccccccc",
      "cccccccccc........................cccccccccc",
      "cccccccc.c.............c...........ccccccccc",
@@ -2782158,6 +2782158,33 @@
       "shop": "swsh_tower",
       "_look": "sheet:gl_league_staff.png"
      },
+     [
+      {
+       "text": "League Staff",
+       "action": "EVENT",
+       "_hyper_training": true,
+       "event": {
+        "world": "hyper_training",
+        "region": "GALAR"
+       },
+       "condition": [
+        "beat_galar_champion"
+       ]
+      },
+      {
+       "text": "League Staff",
+       "action": "EVENT",
+       "condition": [
+        "not:beat_galar_champion"
+       ],
+       "_hyper_training": true,
+       "event": {
+        "lines": [
+         "League Staff: Hyper Training is for Champions! Take the title, then bring me a Lv. 100 Pokemon and a Bottle Cap."
+        ]
+       }
+      }
+     ],
      {
       "text": "Battle Tower: Mints",
       "action": "BP_SHOP",
