@@ -241,7 +241,13 @@ def make(game, ids, level):
     from src.pokemon.data import Pokemon
     team = []
     for pid in ids:
+        rent = pid if isinstance(pid, dict) else {}   # (a rental with its own set - {"id", "moves", "held"}: Alola's Battle Agency, 12-14)
+        pid = rent.get("id", pid)
         p = Pokemon(game.loader.fetch_specific(int(pid)), game.assets, size_mult=2.5)
+        if rent.get("moves"):
+            p.preset_moves, p.moves = list(rent["moves"]), []
+        if rent.get("held"):
+            p.held_item = rent["held"]
         p.level = int(level)
         p.current_hp = p.get_max_hp()
         p.frontier_rental = True
