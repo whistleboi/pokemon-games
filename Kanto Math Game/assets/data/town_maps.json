@@ -2736038,6 +2736038,89 @@
       ]
      }
     ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "gl_credits_go",
+     "not:gl_credits"
+    ],
+    "then": "event:galar_credits_home",
+    "cast": [
+     {
+      "sheet": "mon:849",
+      "from": [
+       20,
+       44
+      ],
+      "to": [
+       24,
+       43
+      ],
+      "face": "d",
+      "stay": true,
+      "cry": 849,
+      "lines": [
+       "(Down on Hulbury's harbour, the Maximizers strike up!)",
+       "POKEMON SHIELD - the Gym Challenge"
+      ]
+     },
+     {
+      "sheet": "mon:849",
+      "from": [
+       20,
+       45
+      ],
+      "to": [
+       26,
+       43
+      ],
+      "face": "d",
+      "stay": true,
+      "cry": 849,
+      "lines": [
+       "Milo, Nessa, Kabu, Allister, Opal, Gordie, Melony, Piers, Raihan - Galar's Gym Leaders"
+      ]
+     },
+     {
+      "sheet": "mon:862",
+      "from": [
+       21,
+       46
+      ],
+      "to": [
+       28,
+       43
+      ],
+      "face": "d",
+      "stay": true,
+      "cry": 862,
+      "lines": [
+       "Hop, Marnie, Bede - your rivals",
+       "Sonia and Professor Magnolia, Chairman Rose and Oleana"
+      ]
+     },
+     {
+      "sheet": "mon:812",
+      "from": [
+       22,
+       46
+      ],
+      "to": [
+       30,
+       43
+      ],
+      "face": "d",
+      "stay": true,
+      "cry": 812,
+      "shake": true,
+      "lines": [
+       "...and Leon, the unbeatable Champion - until now.",
+       "Galar's Champion: {player_name}!",
+       "(The band plays on as the lights of the harbour come up...)"
+      ]
+     }
+    ]
    }
   ],
   "hidden": {
@@ -2751365,6 +2751448,14 @@
   ],
   "labels": {
    "gym": "STOW-ON-SIDE STADIUM"
+  },
+  "hidden_when": {
+   "44,74": [
+    "world:galar_story:version_sword"
+   ],
+   "45,74": [
+    "world:galar_story:version_shield"
+   ]
   }
  },
  "GLIMWOOD_TANGLE": {
@@ -2766933,19 +2767024,188 @@
      ]
     }
    ],
-   {
-    "text": "Marnie",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "Marnie: You beat Piers. ...He'll be all right. Raihan's next - back through Route 9's tunnel."
+   [
+    {
+     "text": "Marnie",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Marnie: You beat Piers. ...He'll be all right. Raihan's next - back through Route 9's tunnel."
+      ]
+     },
+     "_look": "sheet:gl_marnie.png",
+     "condition": [
+      "has_dark_badge",
+      "not:beat_galar_champion"
      ]
     },
-    "_look": "sheet:gl_marnie.png",
-    "condition": [
-     "has_dark_badge"
-    ]
-   },
+    {
+     "text": "Gym Leader Marnie",
+     "action": "EVENT",
+     "_look": "sheet:gl_marnie.png",
+     "condition": [
+      "beat_galar_champion",
+      "not:gl_gst_won"
+     ],
+     "event": {
+      "flag": "gl_sp_marnie_daily",
+      "daily": true,
+      "heal": true,
+      "done": [
+       "Marnie: One match a day. Come back tomorrow - me and Morpeko'll be here."
+      ],
+      "battle": {
+       "name": "Gym Leader Marnie",
+       "class": "LEADER",
+       "sprite": "marnie.png",
+       "is_boss_battle": true,
+       "team": [
+        510,
+        454,
+        560,
+        877,
+        861
+       ],
+       "rewards": {
+        "balls": 5
+       },
+       "movesets": {
+        "510": [
+         "FAKE-OUT",
+         "TORMENT",
+         "NASTY-PLOT",
+         "SNARL"
+        ],
+        "454": [
+         "DRAIN-PUNCH",
+         "GUNK-SHOT",
+         "EARTHQUAKE",
+         "POISON-JAB"
+        ],
+        "560": [
+         "ICE-PUNCH",
+         "THUNDER-PUNCH",
+         "DRAIN-PUNCH",
+         "CRUNCH"
+        ],
+        "877": [
+         "AURA-WHEEL",
+         "SEED-BOMB",
+         "TORMENT",
+         "QUICK-ATTACK"
+        ],
+        "861": [
+         "SPIRIT-BREAK",
+         "DARKEST-LARIAT",
+         "BULK-UP",
+         "PLAY-ROUGH"
+        ]
+       },
+       "dialogue": {
+        "intro": [
+         "Marnie: The new Gym Leader of Spikemuth. ...Still sounds weird. Let's battle."
+        ],
+        "player_won": [
+         "Marnie: Yeah... you're still the Champion. Come back tomorrow."
+        ],
+        "player_lost": [
+         "Marnie: Spikemuth's Gym is still tough. Come back tomorrow."
+        ]
+       },
+       "levels": [
+        59,
+        59,
+        59,
+        60,
+        60
+       ]
+      }
+     }
+    },
+    {
+     "text": "Gym Leader Marnie",
+     "action": "EVENT",
+     "_look": "sheet:gl_marnie.png",
+     "condition": [
+      "beat_galar_champion",
+      "gl_gst_won"
+     ],
+     "event": {
+      "flag": "gl_sp_marnie_daily",
+      "daily": true,
+      "heal": true,
+      "done": [
+       "Marnie: One match a day. Come back tomorrow - me and Morpeko'll be here."
+      ],
+      "battle": {
+       "name": "Gym Leader Marnie",
+       "class": "LEADER",
+       "sprite": "marnie.png",
+       "is_boss_battle": true,
+       "team": [
+        510,
+        454,
+        560,
+        877,
+        861
+       ],
+       "rewards": {
+        "balls": 5
+       },
+       "movesets": {
+        "510": [
+         "FAKE-OUT",
+         "TORMENT",
+         "NASTY-PLOT",
+         "SNARL"
+        ],
+        "454": [
+         "DRAIN-PUNCH",
+         "GUNK-SHOT",
+         "EARTHQUAKE",
+         "POISON-JAB"
+        ],
+        "560": [
+         "ICE-PUNCH",
+         "THUNDER-PUNCH",
+         "DRAIN-PUNCH",
+         "CRUNCH"
+        ],
+        "877": [
+         "AURA-WHEEL",
+         "SEED-BOMB",
+         "TORMENT",
+         "QUICK-ATTACK"
+        ],
+        "861": [
+         "SPIRIT-BREAK",
+         "DARKEST-LARIAT",
+         "BULK-UP",
+         "PLAY-ROUGH"
+        ]
+       },
+       "dialogue": {
+        "intro": [
+         "Marnie: The new Gym Leader of Spikemuth. ...Still sounds weird. Let's battle."
+        ],
+        "player_won": [
+         "Marnie: Yeah... you're still the Champion. Come back tomorrow."
+        ],
+        "player_lost": [
+         "Marnie: Spikemuth's Gym is still tough. Come back tomorrow."
+        ]
+       },
+       "levels": [
+        73,
+        72,
+        72,
+        73,
+        74
+       ]
+      }
+     }
+    }
+   ],
    {
     "text": "Police officer",
     "action": "EVENT",
@@ -2773848,12 +2774108,34 @@
          "class": "GYM_LEADER",
          "sprite": "milo.png",
          "team": [
-          830,
+          275,
+          421,
           841
          ],
          "levels": [
-          70,
-          70
+          72,
+          73,
+          74
+         ],
+         "team_moves": [
+          [
+           "LEAF-BLADE",
+           "THROAT-CHOP",
+           "BODY-SLAM",
+           "FAKE-OUT"
+          ],
+          [
+           "SUNNY-DAY",
+           "SOLAR-BEAM",
+           "DAZZLING-GLEAM",
+           "WEATHER-BALL"
+          ],
+          [
+           "GRAV-APPLE",
+           "DRAGON-RUSH",
+           "DRAGON-DANCE",
+           "ACROBATICS"
+          ]
          ],
          "rewards": {
           "balls": 2
@@ -2773867,14 +2774149,65 @@
            "sprite": "hop.png",
            "team": [
             832,
-            823
+            889,
+            818
            ],
            "levels": [
+            69,
             70,
             70
            ],
            "rewards": {
             "balls": 2
+           },
+           "team_choice": {
+            "810": [
+             832,
+             889,
+             815
+            ],
+            "813": [
+             832,
+             889,
+             818
+            ],
+            "816": [
+             832,
+             889,
+             812
+            ]
+           },
+           "movesets": {
+            "812": [
+             "DRUM-BEATING",
+             "SLAM",
+             "KNOCK-OFF",
+             "HIGH-HORSEPOWER"
+            ],
+            "815": [
+             "GUNK-SHOT",
+             "IRON-HEAD",
+             "PYRO-BALL",
+             "LOW-SWEEP"
+            ],
+            "818": [
+             "SNIPE-SHOT",
+             "SUCKER-PUNCH",
+             "ICE-BEAM",
+             "DARK-PULSE"
+            ],
+            "832": [
+             "COTTON-GUARD",
+             "DOUBLE-KICK",
+             "DOUBLE-EDGE",
+             "HEADBUTT"
+            ],
+            "889": [
+             "CRUNCH",
+             "BEHEMOTH-BASH",
+             "IRON-DEFENSE",
+             "PLAY-ROUGH"
+            ]
            }
           },
           "second_trainer": {
@@ -2773882,12 +2774215,34 @@
            "class": "GYM_LEADER",
            "sprite": "nessa.png",
            "team": [
-            834,
-            847
+            768,
+            748,
+            834
            ],
            "levels": [
-            70,
-            70
+            72,
+            73,
+            74
+           ],
+           "team_moves": [
+            [
+             "FIRST-IMPRESSION",
+             "LIQUIDATION",
+             "SWORDS-DANCE",
+             "SHADOW-CLAW"
+            ],
+            [
+             "BANEFUL-BUNKER",
+             "RECOVER",
+             "VENOSHOCK",
+             "LIQUIDATION"
+            ],
+            [
+             "LIQUIDATION",
+             "JAW-LOCK",
+             "ROCK-TOMB",
+             "CRUNCH"
+            ]
            ],
            "rewards": {
             "balls": 2
@@ -2773908,7 +2774263,182 @@
         "beat_galar_champion",
         "gl_ct_clue1",
         "world:galar_story:flag:gl_gst_partner:hop",
-        "not:gl_gst_r1"
+        "not:gl_gst_r1",
+        "world:galar_story:version_sword"
+       ]
+      },
+      {
+       "text": "Receptionist",
+       "action": "EVENT",
+       "_look": "sheet:b2_c42.png",
+       "event": {
+        "lines": [
+         "Receptionist: Round one: Milo and Nessa! Off you go!"
+        ],
+        "flag": "gl_gst_r1",
+        "heal": true,
+        "battle": {
+         "name": "Milo",
+         "class": "GYM_LEADER",
+         "sprite": "milo.png",
+         "team": [
+          272,
+          421,
+          842
+         ],
+         "levels": [
+          72,
+          73,
+          74
+         ],
+         "team_moves": [
+          [
+           "SEED-BOMB",
+           "WATERFALL",
+           "BODY-SLAM",
+           "FAKE-OUT"
+          ],
+          [
+           "SUNNY-DAY",
+           "SOLAR-BEAM",
+           "DAZZLING-GLEAM",
+           "WEATHER-BALL"
+          ],
+          [
+           "APPLE-ACID",
+           "DRAGON-PULSE",
+           "IRON-DEFENSE",
+           "RECOVER"
+          ]
+         ],
+         "rewards": {
+          "balls": 2
+         },
+         "is_boss_battle": true,
+         "battle_options": {
+          "double": true,
+          "partner": {
+           "name": "Hop",
+           "class": "PKMN_TRAINER",
+           "sprite": "hop.png",
+           "team": [
+            832,
+            888,
+            818
+           ],
+           "levels": [
+            69,
+            70,
+            70
+           ],
+           "rewards": {
+            "balls": 2
+           },
+           "team_choice": {
+            "810": [
+             832,
+             888,
+             815
+            ],
+            "813": [
+             832,
+             888,
+             818
+            ],
+            "816": [
+             832,
+             888,
+             812
+            ]
+           },
+           "movesets": {
+            "812": [
+             "DRUM-BEATING",
+             "SLAM",
+             "KNOCK-OFF",
+             "HIGH-HORSEPOWER"
+            ],
+            "815": [
+             "GUNK-SHOT",
+             "IRON-HEAD",
+             "PYRO-BALL",
+             "LOW-SWEEP"
+            ],
+            "818": [
+             "SNIPE-SHOT",
+             "SUCKER-PUNCH",
+             "ICE-BEAM",
+             "DARK-PULSE"
+            ],
+            "832": [
+             "COTTON-GUARD",
+             "DOUBLE-KICK",
+             "DOUBLE-EDGE",
+             "HEADBUTT"
+            ],
+            "888": [
+             "CRUNCH",
+             "BEHEMOTH-BLADE",
+             "SWORDS-DANCE",
+             "CLOSE-COMBAT"
+            ]
+           }
+          },
+          "second_trainer": {
+           "name": "Nessa",
+           "class": "GYM_LEADER",
+           "sprite": "nessa.png",
+           "team": [
+            768,
+            748,
+            834
+           ],
+           "levels": [
+            72,
+            73,
+            74
+           ],
+           "team_moves": [
+            [
+             "FIRST-IMPRESSION",
+             "LIQUIDATION",
+             "SWORDS-DANCE",
+             "SHADOW-CLAW"
+            ],
+            [
+             "BANEFUL-BUNKER",
+             "RECOVER",
+             "VENOSHOCK",
+             "LIQUIDATION"
+            ],
+            [
+             "LIQUIDATION",
+             "JAW-LOCK",
+             "ROCK-TOMB",
+             "CRUNCH"
+            ]
+           ],
+           "rewards": {
+            "balls": 2
+           }
+          }
+         },
+         "dialogue": {
+          "player_won": [
+           "Milo: Well, that's us out! You two make a grand pair."
+          ],
+          "player_lost": [
+           "Milo: Good match! Try again any time."
+          ]
+         }
+        }
+       },
+       "condition": [
+        "beat_galar_champion",
+        "gl_ct_clue1",
+        "world:galar_story:flag:gl_gst_partner:hop",
+        "not:gl_gst_r1",
+        "world:galar_story:version_shield"
        ]
       },
       {
@@ -2773926,12 +2774456,34 @@
          "class": "GYM_LEADER",
          "sprite": "bea_fighting_allister_ghost.png",
          "team": [
+          701,
           870,
-          865
+          68
          ],
          "levels": [
-          70,
-          70
+          72,
+          73,
+          74
+         ],
+         "team_moves": [
+          [
+           "FLYING-PRESS",
+           "SWORDS-DANCE",
+           "HIGH-JUMP-KICK",
+           "POISON-JAB"
+          ],
+          [
+           "NO-RETREAT",
+           "MEGAHORN",
+           "CLOSE-COMBAT",
+           "THROAT-CHOP"
+          ],
+          [
+           "FIRE-PUNCH",
+           "KNOCK-OFF",
+           "CROSS-CHOP",
+           "ICE-PUNCH"
+          ]
          ],
          "rewards": {
           "balls": 2
@@ -2773945,14 +2774497,65 @@
            "sprite": "hop.png",
            "team": [
             832,
-            823
+            889,
+            818
            ],
            "levels": [
+            69,
             70,
             70
            ],
            "rewards": {
             "balls": 2
+           },
+           "team_choice": {
+            "810": [
+             832,
+             889,
+             815
+            ],
+            "813": [
+             832,
+             889,
+             818
+            ],
+            "816": [
+             832,
+             889,
+             812
+            ]
+           },
+           "movesets": {
+            "812": [
+             "DRUM-BEATING",
+             "SLAM",
+             "KNOCK-OFF",
+             "HIGH-HORSEPOWER"
+            ],
+            "815": [
+             "GUNK-SHOT",
+             "IRON-HEAD",
+             "PYRO-BALL",
+             "LOW-SWEEP"
+            ],
+            "818": [
+             "SNIPE-SHOT",
+             "SUCKER-PUNCH",
+             "ICE-BEAM",
+             "DARK-PULSE"
+            ],
+            "832": [
+             "COTTON-GUARD",
+             "DOUBLE-KICK",
+             "DOUBLE-EDGE",
+             "HEADBUTT"
+            ],
+            "889": [
+             "CRUNCH",
+             "BEHEMOTH-BASH",
+             "IRON-DEFENSE",
+             "PLAY-ROUGH"
+            ]
            }
           },
           "second_trainer": {
@@ -2773960,12 +2774563,34 @@
            "class": "GYM_LEADER",
            "sprite": "gordie_rock_melony_ice.png",
            "team": [
-            839,
-            874
+            213,
+            248,
+            839
            ],
            "levels": [
-            70,
-            70
+            72,
+            73,
+            74
+           ],
+           "team_moves": [
+            [
+             "STICKY-WEB",
+             "STEALTH-ROCK",
+             "GASTRO-ACID",
+             "ROCK-TOMB"
+            ],
+            [
+             "CRUNCH",
+             "STONE-EDGE",
+             "BODY-PRESS",
+             "ICE-PUNCH"
+            ],
+            [
+             "TAR-SHOT",
+             "EARTHQUAKE",
+             "FLARE-BLITZ",
+             "STONE-EDGE"
+            ]
            ],
            "rewards": {
             "balls": 2
@@ -2773986,9 +2774611,9 @@
         "beat_galar_champion",
         "gl_ct_clue1",
         "gl_gst_r1",
-        "world:galar_story:version_sword",
         "world:galar_story:flag:gl_gst_partner:hop",
-        "not:gl_gst_r2"
+        "not:gl_gst_r2",
+        "world:galar_story:version_sword"
        ]
       },
       {
@@ -2774006,12 +2774631,34 @@
          "class": "GYM_LEADER",
          "sprite": "sd_allister.png",
          "team": [
-          94,
-          864
+          477,
+          864,
+          94
          ],
          "levels": [
-          70,
-          70
+          72,
+          73,
+          74
+         ],
+         "team_moves": [
+          [
+           "SHADOW-PUNCH",
+           "FIRE-PUNCH",
+           "ICE-PUNCH",
+           "DISABLE"
+          ],
+          [
+           "HEX",
+           "STRENGTH-SAP",
+           "ANCIENT-POWER",
+           "AMNESIA"
+          ],
+          [
+           "SHADOW-BALL",
+           "SLUDGE-BOMB",
+           "DARK-PULSE",
+           "HYPNOSIS"
+          ]
          ],
          "rewards": {
           "balls": 2
@@ -2774025,14 +2774672,65 @@
            "sprite": "hop.png",
            "team": [
             832,
-            823
+            888,
+            818
            ],
            "levels": [
+            69,
             70,
             70
            ],
            "rewards": {
             "balls": 2
+           },
+           "team_choice": {
+            "810": [
+             832,
+             888,
+             815
+            ],
+            "813": [
+             832,
+             888,
+             818
+            ],
+            "816": [
+             832,
+             888,
+             812
+            ]
+           },
+           "movesets": {
+            "812": [
+             "DRUM-BEATING",
+             "SLAM",
+             "KNOCK-OFF",
+             "HIGH-HORSEPOWER"
+            ],
+            "815": [
+             "GUNK-SHOT",
+             "IRON-HEAD",
+             "PYRO-BALL",
+             "LOW-SWEEP"
+            ],
+            "818": [
+             "SNIPE-SHOT",
+             "SUCKER-PUNCH",
+             "ICE-BEAM",
+             "DARK-PULSE"
+            ],
+            "832": [
+             "COTTON-GUARD",
+             "DOUBLE-KICK",
+             "DOUBLE-EDGE",
+             "HEADBUTT"
+            ],
+            "888": [
+             "CRUNCH",
+             "BEHEMOTH-BLADE",
+             "SWORDS-DANCE",
+             "CLOSE-COMBAT"
+            ]
            }
           },
           "second_trainer": {
@@ -2774040,12 +2774738,34 @@
            "class": "GYM_LEADER",
            "sprite": "sd_melony.png",
            "team": [
-            875,
-            873
+            866,
+            555,
+            131
            ],
            "levels": [
-            70,
-            70
+            72,
+            73,
+            74
+           ],
+           "team_moves": [
+            [
+             "FREEZE-DRY",
+             "PSYCHIC",
+             "ENERGY-BALL",
+             "NASTY-PLOT"
+            ],
+            [
+             "FLARE-BLITZ",
+             "ICICLE-CRASH",
+             "STONE-EDGE",
+             "EARTHQUAKE"
+            ],
+            [
+             "BLIZZARD",
+             "HYDRO-PUMP",
+             "THUNDER",
+             "LIFE-DEW"
+            ]
            ],
            "rewards": {
             "balls": 2
@@ -2774066,9 +2774786,9 @@
         "beat_galar_champion",
         "gl_ct_clue1",
         "gl_gst_r1",
-        "world:galar_story:version_shield",
         "world:galar_story:flag:gl_gst_partner:hop",
-        "not:gl_gst_r2"
+        "not:gl_gst_r2",
+        "world:galar_story:version_shield"
        ]
       },
       {
@@ -2774086,12 +2774806,34 @@
          "class": "CHAMPION",
          "sprite": "leon.png",
          "team": [
-          6,
-          887
+          681,
+          887,
+          6
          ],
          "levels": [
-          70,
-          70
+          80,
+          78,
+          80
+         ],
+         "team_moves": [
+          [
+           "KINGS-SHIELD",
+           "SHADOW-BALL",
+           "SACRED-SWORD",
+           "STEEL-BEAM"
+          ],
+          [
+           "SHADOW-BALL",
+           "FLAMETHROWER",
+           "THUNDERBOLT",
+           "DRACO-METEOR"
+          ],
+          [
+           "FIRE-BLAST",
+           "AIR-SLASH",
+           "SOLAR-BEAM",
+           "ANCIENT-POWER"
+          ]
          ],
          "rewards": {
           "balls": 2
@@ -2774105,14 +2774847,65 @@
            "sprite": "hop.png",
            "team": [
             832,
-            823
+            889,
+            818
            ],
            "levels": [
+            69,
             70,
             70
            ],
            "rewards": {
             "balls": 2
+           },
+           "team_choice": {
+            "810": [
+             832,
+             889,
+             815
+            ],
+            "813": [
+             832,
+             889,
+             818
+            ],
+            "816": [
+             832,
+             889,
+             812
+            ]
+           },
+           "movesets": {
+            "812": [
+             "DRUM-BEATING",
+             "SLAM",
+             "KNOCK-OFF",
+             "HIGH-HORSEPOWER"
+            ],
+            "815": [
+             "GUNK-SHOT",
+             "IRON-HEAD",
+             "PYRO-BALL",
+             "LOW-SWEEP"
+            ],
+            "818": [
+             "SNIPE-SHOT",
+             "SUCKER-PUNCH",
+             "ICE-BEAM",
+             "DARK-PULSE"
+            ],
+            "832": [
+             "COTTON-GUARD",
+             "DOUBLE-KICK",
+             "DOUBLE-EDGE",
+             "HEADBUTT"
+            ],
+            "889": [
+             "CRUNCH",
+             "BEHEMOTH-BASH",
+             "IRON-DEFENSE",
+             "PLAY-ROUGH"
+            ]
            }
           },
           "second_trainer": {
@@ -2774120,12 +2774913,34 @@
            "class": "GYM_LEADER",
            "sprite": "raihan.png",
            "team": [
-            884,
-            330
+            330,
+            706,
+            884
            ],
            "levels": [
-            70,
-            70
+            75,
+            74,
+            76
+           ],
+           "team_moves": [
+            [
+             "SANDSTORM",
+             "DRAGON-CLAW",
+             "EARTHQUAKE",
+             "CRUNCH"
+            ],
+            [
+             "LIFE-DEW",
+             "THUNDER",
+             "HYDRO-PUMP",
+             "SLUDGE-BOMB"
+            ],
+            [
+             "DRAGON-CLAW",
+             "IRON-HEAD",
+             "STONE-EDGE",
+             "BODY-PRESS"
+            ]
            ],
            "rewards": {
             "balls": 2
@@ -2774147,7 +2774962,183 @@
         "gl_ct_clue1",
         "gl_gst_r2",
         "world:galar_story:flag:gl_gst_partner:hop",
-        "not:gl_gst_r3"
+        "not:gl_gst_r3",
+        "world:galar_story:version_sword"
+       ]
+      },
+      {
+       "text": "Receptionist",
+       "action": "EVENT",
+       "_look": "sheet:b2_c42.png",
+       "event": {
+        "lines": [
+         "Receptionist: The final! Leon and Raihan await!"
+        ],
+        "flag": "gl_gst_r3",
+        "heal": true,
+        "battle": {
+         "name": "Leon",
+         "class": "CHAMPION",
+         "sprite": "leon.png",
+         "team": [
+          681,
+          887,
+          6
+         ],
+         "levels": [
+          80,
+          78,
+          80
+         ],
+         "team_moves": [
+          [
+           "KINGS-SHIELD",
+           "SHADOW-BALL",
+           "SACRED-SWORD",
+           "STEEL-BEAM"
+          ],
+          [
+           "SHADOW-BALL",
+           "FLAMETHROWER",
+           "THUNDERBOLT",
+           "DRACO-METEOR"
+          ],
+          [
+           "FIRE-BLAST",
+           "AIR-SLASH",
+           "SOLAR-BEAM",
+           "ANCIENT-POWER"
+          ]
+         ],
+         "rewards": {
+          "balls": 2
+         },
+         "is_boss_battle": true,
+         "battle_options": {
+          "double": true,
+          "partner": {
+           "name": "Hop",
+           "class": "PKMN_TRAINER",
+           "sprite": "hop.png",
+           "team": [
+            832,
+            888,
+            818
+           ],
+           "levels": [
+            69,
+            70,
+            70
+           ],
+           "rewards": {
+            "balls": 2
+           },
+           "team_choice": {
+            "810": [
+             832,
+             888,
+             815
+            ],
+            "813": [
+             832,
+             888,
+             818
+            ],
+            "816": [
+             832,
+             888,
+             812
+            ]
+           },
+           "movesets": {
+            "812": [
+             "DRUM-BEATING",
+             "SLAM",
+             "KNOCK-OFF",
+             "HIGH-HORSEPOWER"
+            ],
+            "815": [
+             "GUNK-SHOT",
+             "IRON-HEAD",
+             "PYRO-BALL",
+             "LOW-SWEEP"
+            ],
+            "818": [
+             "SNIPE-SHOT",
+             "SUCKER-PUNCH",
+             "ICE-BEAM",
+             "DARK-PULSE"
+            ],
+            "832": [
+             "COTTON-GUARD",
+             "DOUBLE-KICK",
+             "DOUBLE-EDGE",
+             "HEADBUTT"
+            ],
+            "888": [
+             "CRUNCH",
+             "BEHEMOTH-BLADE",
+             "SWORDS-DANCE",
+             "CLOSE-COMBAT"
+            ]
+           }
+          },
+          "second_trainer": {
+           "name": "Raihan",
+           "class": "GYM_LEADER",
+           "sprite": "raihan.png",
+           "team": [
+            330,
+            706,
+            884
+           ],
+           "levels": [
+            75,
+            74,
+            76
+           ],
+           "team_moves": [
+            [
+             "SANDSTORM",
+             "DRAGON-CLAW",
+             "EARTHQUAKE",
+             "CRUNCH"
+            ],
+            [
+             "LIFE-DEW",
+             "THUNDER",
+             "HYDRO-PUMP",
+             "SLUDGE-BOMB"
+            ],
+            [
+             "DRAGON-CLAW",
+             "IRON-HEAD",
+             "STONE-EDGE",
+             "BODY-PRESS"
+            ]
+           ],
+           "rewards": {
+            "balls": 2
+           }
+          }
+         },
+         "dialogue": {
+          "player_won": [
+           "Leon: What a final! The Star Tournament's yours!"
+          ],
+          "player_lost": [
+           "Leon: Good match! Try again any time."
+          ]
+         }
+        }
+       },
+       "condition": [
+        "beat_galar_champion",
+        "gl_ct_clue1",
+        "gl_gst_r2",
+        "world:galar_story:flag:gl_gst_partner:hop",
+        "not:gl_gst_r3",
+        "world:galar_story:version_shield"
        ]
       },
       {
@@ -2774165,12 +2775156,34 @@
          "class": "GYM_LEADER",
          "sprite": "milo.png",
          "team": [
-          830,
+          275,
+          421,
           841
          ],
          "levels": [
-          70,
-          70
+          72,
+          73,
+          74
+         ],
+         "team_moves": [
+          [
+           "LEAF-BLADE",
+           "THROAT-CHOP",
+           "BODY-SLAM",
+           "FAKE-OUT"
+          ],
+          [
+           "SUNNY-DAY",
+           "SOLAR-BEAM",
+           "DAZZLING-GLEAM",
+           "WEATHER-BALL"
+          ],
+          [
+           "GRAV-APPLE",
+           "DRAGON-RUSH",
+           "DRAGON-DANCE",
+           "ACROBATICS"
+          ]
          ],
          "rewards": {
           "balls": 2
@@ -2774183,12 +2775196,34 @@
            "class": "PKMN_TRAINER",
            "sprite": "marnie.png",
            "team": [
-            861,
-            510
+            877,
+            560,
+            861
            ],
            "levels": [
-            70,
-            70
+            73,
+            72,
+            74
+           ],
+           "team_moves": [
+            [
+             "AURA-WHEEL",
+             "SEED-BOMB",
+             "TORMENT",
+             "QUICK-ATTACK"
+            ],
+            [
+             "ICE-PUNCH",
+             "THUNDER-PUNCH",
+             "DRAIN-PUNCH",
+             "CRUNCH"
+            ],
+            [
+             "SPIRIT-BREAK",
+             "DARKEST-LARIAT",
+             "BULK-UP",
+             "PLAY-ROUGH"
+            ]
            ],
            "rewards": {
             "balls": 2
@@ -2774199,12 +2775234,34 @@
            "class": "GYM_LEADER",
            "sprite": "nessa.png",
            "team": [
-            834,
-            847
+            768,
+            748,
+            834
            ],
            "levels": [
-            70,
-            70
+            72,
+            73,
+            74
+           ],
+           "team_moves": [
+            [
+             "FIRST-IMPRESSION",
+             "LIQUIDATION",
+             "SWORDS-DANCE",
+             "SHADOW-CLAW"
+            ],
+            [
+             "BANEFUL-BUNKER",
+             "RECOVER",
+             "VENOSHOCK",
+             "LIQUIDATION"
+            ],
+            [
+             "LIQUIDATION",
+             "JAW-LOCK",
+             "ROCK-TOMB",
+             "CRUNCH"
+            ]
            ],
            "rewards": {
             "balls": 2
@@ -2774225,7 +2775282,153 @@
         "beat_galar_champion",
         "gl_ct_clue1",
         "world:galar_story:flag:gl_gst_partner:marnie",
-        "not:gl_gst_r1"
+        "not:gl_gst_r1",
+        "world:galar_story:version_sword"
+       ]
+      },
+      {
+       "text": "Receptionist",
+       "action": "EVENT",
+       "_look": "sheet:b2_c42.png",
+       "event": {
+        "lines": [
+         "Receptionist: Round one: Milo and Nessa! Off you go!"
+        ],
+        "flag": "gl_gst_r1",
+        "heal": true,
+        "battle": {
+         "name": "Milo",
+         "class": "GYM_LEADER",
+         "sprite": "milo.png",
+         "team": [
+          272,
+          421,
+          842
+         ],
+         "levels": [
+          72,
+          73,
+          74
+         ],
+         "team_moves": [
+          [
+           "SEED-BOMB",
+           "WATERFALL",
+           "BODY-SLAM",
+           "FAKE-OUT"
+          ],
+          [
+           "SUNNY-DAY",
+           "SOLAR-BEAM",
+           "DAZZLING-GLEAM",
+           "WEATHER-BALL"
+          ],
+          [
+           "APPLE-ACID",
+           "DRAGON-PULSE",
+           "IRON-DEFENSE",
+           "RECOVER"
+          ]
+         ],
+         "rewards": {
+          "balls": 2
+         },
+         "is_boss_battle": true,
+         "battle_options": {
+          "double": true,
+          "partner": {
+           "name": "Marnie",
+           "class": "PKMN_TRAINER",
+           "sprite": "marnie.png",
+           "team": [
+            877,
+            560,
+            861
+           ],
+           "levels": [
+            73,
+            72,
+            74
+           ],
+           "team_moves": [
+            [
+             "AURA-WHEEL",
+             "SEED-BOMB",
+             "TORMENT",
+             "QUICK-ATTACK"
+            ],
+            [
+             "ICE-PUNCH",
+             "THUNDER-PUNCH",
+             "DRAIN-PUNCH",
+             "CRUNCH"
+            ],
+            [
+             "SPIRIT-BREAK",
+             "DARKEST-LARIAT",
+             "BULK-UP",
+             "PLAY-ROUGH"
+            ]
+           ],
+           "rewards": {
+            "balls": 2
+           }
+          },
+          "second_trainer": {
+           "name": "Nessa",
+           "class": "GYM_LEADER",
+           "sprite": "nessa.png",
+           "team": [
+            768,
+            748,
+            834
+           ],
+           "levels": [
+            72,
+            73,
+            74
+           ],
+           "team_moves": [
+            [
+             "FIRST-IMPRESSION",
+             "LIQUIDATION",
+             "SWORDS-DANCE",
+             "SHADOW-CLAW"
+            ],
+            [
+             "BANEFUL-BUNKER",
+             "RECOVER",
+             "VENOSHOCK",
+             "LIQUIDATION"
+            ],
+            [
+             "LIQUIDATION",
+             "JAW-LOCK",
+             "ROCK-TOMB",
+             "CRUNCH"
+            ]
+           ],
+           "rewards": {
+            "balls": 2
+           }
+          }
+         },
+         "dialogue": {
+          "player_won": [
+           "Milo: Well, that's us out! You two make a grand pair."
+          ],
+          "player_lost": [
+           "Milo: Good match! Try again any time."
+          ]
+         }
+        }
+       },
+       "condition": [
+        "beat_galar_champion",
+        "gl_ct_clue1",
+        "world:galar_story:flag:gl_gst_partner:marnie",
+        "not:gl_gst_r1",
+        "world:galar_story:version_shield"
        ]
       },
       {
@@ -2774243,12 +2775446,34 @@
          "class": "GYM_LEADER",
          "sprite": "bea_fighting_allister_ghost.png",
          "team": [
+          701,
           870,
-          865
+          68
          ],
          "levels": [
-          70,
-          70
+          72,
+          73,
+          74
+         ],
+         "team_moves": [
+          [
+           "FLYING-PRESS",
+           "SWORDS-DANCE",
+           "HIGH-JUMP-KICK",
+           "POISON-JAB"
+          ],
+          [
+           "NO-RETREAT",
+           "MEGAHORN",
+           "CLOSE-COMBAT",
+           "THROAT-CHOP"
+          ],
+          [
+           "FIRE-PUNCH",
+           "KNOCK-OFF",
+           "CROSS-CHOP",
+           "ICE-PUNCH"
+          ]
          ],
          "rewards": {
           "balls": 2
@@ -2774261,12 +2775486,34 @@
            "class": "PKMN_TRAINER",
            "sprite": "marnie.png",
            "team": [
-            861,
-            510
+            877,
+            560,
+            861
            ],
            "levels": [
-            70,
-            70
+            73,
+            72,
+            74
+           ],
+           "team_moves": [
+            [
+             "AURA-WHEEL",
+             "SEED-BOMB",
+             "TORMENT",
+             "QUICK-ATTACK"
+            ],
+            [
+             "ICE-PUNCH",
+             "THUNDER-PUNCH",
+             "DRAIN-PUNCH",
+             "CRUNCH"
+            ],
+            [
+             "SPIRIT-BREAK",
+             "DARKEST-LARIAT",
+             "BULK-UP",
+             "PLAY-ROUGH"
+            ]
            ],
            "rewards": {
             "balls": 2
@@ -2774277,12 +2775524,34 @@
            "class": "GYM_LEADER",
            "sprite": "gordie_rock_melony_ice.png",
            "team": [
-            839,
-            874
+            213,
+            248,
+            839
            ],
            "levels": [
-            70,
-            70
+            72,
+            73,
+            74
+           ],
+           "team_moves": [
+            [
+             "STICKY-WEB",
+             "STEALTH-ROCK",
+             "GASTRO-ACID",
+             "ROCK-TOMB"
+            ],
+            [
+             "CRUNCH",
+             "STONE-EDGE",
+             "BODY-PRESS",
+             "ICE-PUNCH"
+            ],
+            [
+             "TAR-SHOT",
+             "EARTHQUAKE",
+             "FLARE-BLITZ",
+             "STONE-EDGE"
+            ]
            ],
            "rewards": {
             "balls": 2
@@ -2774303,9 +2775572,9 @@
         "beat_galar_champion",
         "gl_ct_clue1",
         "gl_gst_r1",
-        "world:galar_story:version_sword",
         "world:galar_story:flag:gl_gst_partner:marnie",
-        "not:gl_gst_r2"
+        "not:gl_gst_r2",
+        "world:galar_story:version_sword"
        ]
       },
       {
@@ -2774323,12 +2775592,34 @@
          "class": "GYM_LEADER",
          "sprite": "sd_allister.png",
          "team": [
-          94,
-          864
+          477,
+          864,
+          94
          ],
          "levels": [
-          70,
-          70
+          72,
+          73,
+          74
+         ],
+         "team_moves": [
+          [
+           "SHADOW-PUNCH",
+           "FIRE-PUNCH",
+           "ICE-PUNCH",
+           "DISABLE"
+          ],
+          [
+           "HEX",
+           "STRENGTH-SAP",
+           "ANCIENT-POWER",
+           "AMNESIA"
+          ],
+          [
+           "SHADOW-BALL",
+           "SLUDGE-BOMB",
+           "DARK-PULSE",
+           "HYPNOSIS"
+          ]
          ],
          "rewards": {
           "balls": 2
@@ -2774341,12 +2775632,34 @@
            "class": "PKMN_TRAINER",
            "sprite": "marnie.png",
            "team": [
-            861,
-            510
+            877,
+            560,
+            861
            ],
            "levels": [
-            70,
-            70
+            73,
+            72,
+            74
+           ],
+           "team_moves": [
+            [
+             "AURA-WHEEL",
+             "SEED-BOMB",
+             "TORMENT",
+             "QUICK-ATTACK"
+            ],
+            [
+             "ICE-PUNCH",
+             "THUNDER-PUNCH",
+             "DRAIN-PUNCH",
+             "CRUNCH"
+            ],
+            [
+             "SPIRIT-BREAK",
+             "DARKEST-LARIAT",
+             "BULK-UP",
+             "PLAY-ROUGH"
+            ]
            ],
            "rewards": {
             "balls": 2
@@ -2774357,12 +2775670,34 @@
            "class": "GYM_LEADER",
            "sprite": "sd_melony.png",
            "team": [
-            875,
-            873
+            866,
+            555,
+            131
            ],
            "levels": [
-            70,
-            70
+            72,
+            73,
+            74
+           ],
+           "team_moves": [
+            [
+             "FREEZE-DRY",
+             "PSYCHIC",
+             "ENERGY-BALL",
+             "NASTY-PLOT"
+            ],
+            [
+             "FLARE-BLITZ",
+             "ICICLE-CRASH",
+             "STONE-EDGE",
+             "EARTHQUAKE"
+            ],
+            [
+             "BLIZZARD",
+             "HYDRO-PUMP",
+             "THUNDER",
+             "LIFE-DEW"
+            ]
            ],
            "rewards": {
             "balls": 2
@@ -2774383,9 +2775718,9 @@
         "beat_galar_champion",
         "gl_ct_clue1",
         "gl_gst_r1",
-        "world:galar_story:version_shield",
         "world:galar_story:flag:gl_gst_partner:marnie",
-        "not:gl_gst_r2"
+        "not:gl_gst_r2",
+        "world:galar_story:version_shield"
        ]
       },
       {
@@ -2774403,12 +2775738,34 @@
          "class": "GYM_LEADER",
          "sprite": "piers.png",
          "team": [
-          862,
-          849
+          435,
+          849,
+          862
          ],
          "levels": [
-          70,
-          70
+          73,
+          73,
+          74
+         ],
+         "team_moves": [
+          [
+           "SUCKER-PUNCH",
+           "SCREECH",
+           "TOXIC",
+           "SNARL"
+          ],
+          [
+           "OVERDRIVE",
+           "SLUDGE-BOMB",
+           "TAUNT",
+           "VENOM-DRENCH"
+          ],
+          [
+           "OBSTRUCT",
+           "THROAT-CHOP",
+           "COUNTER",
+           "SHADOW-CLAW"
+          ]
          ],
          "rewards": {
           "balls": 2
@@ -2774421,12 +2775778,34 @@
            "class": "PKMN_TRAINER",
            "sprite": "marnie.png",
            "team": [
-            861,
-            510
+            877,
+            560,
+            861
            ],
            "levels": [
-            70,
-            70
+            73,
+            72,
+            74
+           ],
+           "team_moves": [
+            [
+             "AURA-WHEEL",
+             "SEED-BOMB",
+             "TORMENT",
+             "QUICK-ATTACK"
+            ],
+            [
+             "ICE-PUNCH",
+             "THUNDER-PUNCH",
+             "DRAIN-PUNCH",
+             "CRUNCH"
+            ],
+            [
+             "SPIRIT-BREAK",
+             "DARKEST-LARIAT",
+             "BULK-UP",
+             "PLAY-ROUGH"
+            ]
            ],
            "rewards": {
             "balls": 2
@@ -2774437,12 +2775816,34 @@
            "class": "GYM_LEADER",
            "sprite": "raihan.png",
            "team": [
-            884,
-            330
+            330,
+            706,
+            884
            ],
            "levels": [
-            70,
-            70
+            75,
+            74,
+            76
+           ],
+           "team_moves": [
+            [
+             "SANDSTORM",
+             "DRAGON-CLAW",
+             "EARTHQUAKE",
+             "CRUNCH"
+            ],
+            [
+             "LIFE-DEW",
+             "THUNDER",
+             "HYDRO-PUMP",
+             "SLUDGE-BOMB"
+            ],
+            [
+             "DRAGON-CLAW",
+             "IRON-HEAD",
+             "STONE-EDGE",
+             "BODY-PRESS"
+            ]
            ],
            "rewards": {
             "balls": 2
@@ -2774464,7 +2775865,154 @@
         "gl_ct_clue1",
         "gl_gst_r2",
         "world:galar_story:flag:gl_gst_partner:marnie",
-        "not:gl_gst_r3"
+        "not:gl_gst_r3",
+        "world:galar_story:version_sword"
+       ]
+      },
+      {
+       "text": "Receptionist",
+       "action": "EVENT",
+       "_look": "sheet:b2_c42.png",
+       "event": {
+        "lines": [
+         "Receptionist: The final! Piers and Raihan await!"
+        ],
+        "flag": "gl_gst_r3",
+        "heal": true,
+        "battle": {
+         "name": "Piers",
+         "class": "GYM_LEADER",
+         "sprite": "piers.png",
+         "team": [
+          435,
+          849,
+          862
+         ],
+         "levels": [
+          73,
+          73,
+          74
+         ],
+         "team_moves": [
+          [
+           "SUCKER-PUNCH",
+           "SCREECH",
+           "TOXIC",
+           "SNARL"
+          ],
+          [
+           "OVERDRIVE",
+           "SLUDGE-BOMB",
+           "TAUNT",
+           "VENOM-DRENCH"
+          ],
+          [
+           "OBSTRUCT",
+           "THROAT-CHOP",
+           "COUNTER",
+           "SHADOW-CLAW"
+          ]
+         ],
+         "rewards": {
+          "balls": 2
+         },
+         "is_boss_battle": true,
+         "battle_options": {
+          "double": true,
+          "partner": {
+           "name": "Marnie",
+           "class": "PKMN_TRAINER",
+           "sprite": "marnie.png",
+           "team": [
+            877,
+            560,
+            861
+           ],
+           "levels": [
+            73,
+            72,
+            74
+           ],
+           "team_moves": [
+            [
+             "AURA-WHEEL",
+             "SEED-BOMB",
+             "TORMENT",
+             "QUICK-ATTACK"
+            ],
+            [
+             "ICE-PUNCH",
+             "THUNDER-PUNCH",
+             "DRAIN-PUNCH",
+             "CRUNCH"
+            ],
+            [
+             "SPIRIT-BREAK",
+             "DARKEST-LARIAT",
+             "BULK-UP",
+             "PLAY-ROUGH"
+            ]
+           ],
+           "rewards": {
+            "balls": 2
+           }
+          },
+          "second_trainer": {
+           "name": "Raihan",
+           "class": "GYM_LEADER",
+           "sprite": "raihan.png",
+           "team": [
+            330,
+            706,
+            884
+           ],
+           "levels": [
+            75,
+            74,
+            76
+           ],
+           "team_moves": [
+            [
+             "SANDSTORM",
+             "DRAGON-CLAW",
+             "EARTHQUAKE",
+             "CRUNCH"
+            ],
+            [
+             "LIFE-DEW",
+             "THUNDER",
+             "HYDRO-PUMP",
+             "SLUDGE-BOMB"
+            ],
+            [
+             "DRAGON-CLAW",
+             "IRON-HEAD",
+             "STONE-EDGE",
+             "BODY-PRESS"
+            ]
+           ],
+           "rewards": {
+            "balls": 2
+           }
+          }
+         },
+         "dialogue": {
+          "player_won": [
+           "Piers: What a final! The Star Tournament's yours!"
+          ],
+          "player_lost": [
+           "Piers: Good match! Try again any time."
+          ]
+         }
+        }
+       },
+       "condition": [
+        "beat_galar_champion",
+        "gl_ct_clue1",
+        "gl_gst_r2",
+        "world:galar_story:flag:gl_gst_partner:marnie",
+        "not:gl_gst_r3",
+        "world:galar_story:version_shield"
        ]
       },
       {
@@ -2777203,6 +2778751,38 @@
       ]
      },
      {
+      "trigger": {
+       "zone": [
+        96,
+        100,
+        112,
+        151
+       ]
+      },
+      "condition": [
+       "beat_galar_champion",
+       "not:gl_credits_go",
+       "not:gl_pg_master"
+      ],
+      "flag": "gl_credits_go",
+      "then": "event:galar_credits",
+      "cast": [
+       {
+        "sheet": "gl_leon.png",
+        "from": [
+         103,
+         104
+        ],
+        "to": "player",
+        "lines": [
+         "Leon: Listen to them! That's all for you, Champion.",
+         "Leon: Galar's got a new story now. Go on - take it all in."
+        ],
+        "stay": true
+       }
+      ]
+     },
+     {
       "trigger": "enter",
       "condition": [
        "not:defeated_marnie_semis"
@@ -2778546,7 +2780126,7 @@
      "cccccccccccc.Nc........c.....N.ccccccccccccc",
      "ccccccccccc.N..........c....c.N.cccccccccccc",
      "cccccccccc..c..........c.....c..cccccccccccc",
-     "ccccccccccc.....................cccccccccccc",
+     "cccccccccccN....................cccccccccccc",
      "cccccccccc........................cccccccccc",
      "cccccccc.c.............c...........ccccccccc",
      "ccccccccc.........................cccccccccc",
@@ -2778588,8 +2780168,8 @@
       "action": "EVENT",
       "_look": "sheet:b2_c42.png",
       "event": {
-       "world": "galar_story",
-       "tower": "gtower"
+       "world": "galar_tower",
+       "desk": "singles"
       }
      },
      [
@@ -2778641,26 +2780221,31 @@
      {
       "text": "Rental desk",
       "action": "EVENT",
+      "_look": "sheet:gl_league_staff.png",
       "event": {
-       "lines": [
-        "Staff: Rental teams aren't being lent out yet - bring your own Pokemon!"
-       ]
-      },
-      "_look": "sheet:gl_league_staff.png"
+       "world": "galar_tower",
+       "rental": true
+      }
      },
      {
       "text": "Receptionist: doubles",
       "action": "EVENT",
       "_look": "sheet:b2_c42.png",
       "event": {
-       "world": "galar_story",
-       "tower": "gtower2"
+       "world": "galar_tower",
+       "desk": "doubles"
       }
      },
      {
       "text": "Battle Tower: items",
       "action": "BP_SHOP",
       "shop": "swsh_tower",
+      "_look": "sheet:gl_league_staff.png"
+     },
+     {
+      "text": "Battle Tower: Mints",
+      "action": "BP_SHOP",
+      "shop": "swsh_tower_mints",
       "_look": "sheet:gl_league_staff.png"
      },
      [
@@ -2778709,7 +2780294,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Every win earns Battle Points. The counter on the left takes them."
+        "Every win earns Battle Points. Mints on the left counter, battle items on the right."
        ]
       },
       "_look": "sheet:b2_c26.png",
@@ -2794467,6 +2796052,52 @@
     ]
    },
    {
+    "trigger": "enter",
+    "condition": [
+     "gl_ct_calyrex",
+     "not:gl_ct_clue1"
+    ],
+    "flag": "gl_ct_call1",
+    "cast": [],
+    "call": [
+     "(Your Rotom Phone is ringing... It's Peony!)",
+     "Peony: You caught the King of Bountiful Harvests?! Ultra-mega-WOW! Get yourself back to the inn, chief!"
+    ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     {
+      "any": [
+       "gl_ct_regieleki",
+       "gl_ct_regidrago"
+      ]
+     },
+     "not:gl_ct_clue2"
+    ],
+    "flag": "gl_ct_call2",
+    "cast": [],
+    "call": [
+     "(Your Rotom Phone is ringing... It's Peony!)",
+     "Peony: The fella at the ruins says the last giant's woken up and gone off with you! Come tell me about it!"
+    ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "gl_ct_articuno",
+     "gl_ct_zapdos",
+     "gl_ct_moltres",
+     "not:gl_ct_clue3"
+    ],
+    "flag": "gl_ct_call3",
+    "cast": [],
+    "call": [
+     "(Your Rotom Phone is ringing... It's Peony!)",
+     "Peony: All three of those birds?! You're a legend yourself! Inn. Now. I want the whole story!"
+    ]
+   },
+   {
     "trigger": {
      "zone": [
       41,
@@ -2796829,6 +2798460,52 @@
     ]
    },
    {
+    "trigger": "enter",
+    "condition": [
+     "gl_ct_calyrex",
+     "not:gl_ct_clue1"
+    ],
+    "flag": "gl_ct_call1",
+    "cast": [],
+    "call": [
+     "(Your Rotom Phone is ringing... It's Peony!)",
+     "Peony: You caught the King of Bountiful Harvests?! Ultra-mega-WOW! Get yourself back to the inn, chief!"
+    ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     {
+      "any": [
+       "gl_ct_regieleki",
+       "gl_ct_regidrago"
+      ]
+     },
+     "not:gl_ct_clue2"
+    ],
+    "flag": "gl_ct_call2",
+    "cast": [],
+    "call": [
+     "(Your Rotom Phone is ringing... It's Peony!)",
+     "Peony: The fella at the ruins says the last giant's woken up and gone off with you! Come tell me about it!"
+    ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "gl_ct_articuno",
+     "gl_ct_zapdos",
+     "gl_ct_moltres",
+     "not:gl_ct_clue3"
+    ],
+    "flag": "gl_ct_call3",
+    "cast": [],
+    "call": [
+     "(Your Rotom Phone is ringing... It's Peony!)",
+     "Peony: All three of those birds?! You're a legend yourself! Inn. Now. I want the whole story!"
+    ]
+   },
+   {
     "trigger": {
      "zone": [
       32,
@@ -2798905,6 +2800582,52 @@
    }
   ],
   "scenes": [
+   {
+    "trigger": "enter",
+    "condition": [
+     "gl_ct_calyrex",
+     "not:gl_ct_clue1"
+    ],
+    "flag": "gl_ct_call1",
+    "cast": [],
+    "call": [
+     "(Your Rotom Phone is ringing... It's Peony!)",
+     "Peony: You caught the King of Bountiful Harvests?! Ultra-mega-WOW! Get yourself back to the inn, chief!"
+    ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     {
+      "any": [
+       "gl_ct_regieleki",
+       "gl_ct_regidrago"
+      ]
+     },
+     "not:gl_ct_clue2"
+    ],
+    "flag": "gl_ct_call2",
+    "cast": [],
+    "call": [
+     "(Your Rotom Phone is ringing... It's Peony!)",
+     "Peony: The fella at the ruins says the last giant's woken up and gone off with you! Come tell me about it!"
+    ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "gl_ct_articuno",
+     "gl_ct_zapdos",
+     "gl_ct_moltres",
+     "not:gl_ct_clue3"
+    ],
+    "flag": "gl_ct_call3",
+    "cast": [],
+    "call": [
+     "(Your Rotom Phone is ringing... It's Peony!)",
+     "Peony: All three of those birds?! You're a legend yourself! Inn. Now. I want the whole story!"
+    ]
+   },
    {
     "trigger": {
      "zone": [

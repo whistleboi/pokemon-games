@@ -114,11 +114,11 @@ from src.world import battle_points as _bp
 _was = _bp.bp(story)
 check(talk(g.current_state, "Receptionist: singles"), "the singles desk")
 cur = until(BATTLES, 900)
-_fac = getattr(getattr(cur, "next_state", None) or cur, "frontier", None)
+_fac = (getattr(getattr(cur, "next_state", None) or cur, "facility", None) or {}).get("world")   # (G4 12-14: SwSh's ranked tower)
 if type(cur).__name__ in BATTLES:
     win(cur)
 settle(200)
-check(_fac == "gtower" and _bp.bp(story) > _was, f"a Battle Tower streak's first win: BP ({_fac}, {_was} -> {_bp.bp(story)})")
+check(_fac == "galar_tower" and _bp.bp(story) > _was, f"a Battle Tower win: BP ({_fac}, {_was} -> {_bp.bp(story)})")
 check("swsh_tower" in _bp.SHOPS and any(o.get("shop") == "swsh_tower" for o in _tm["WYNDON"]["rooms"]["battle_tower"]["people"]
       if isinstance(o, dict)), "the tower's BP shop")
 _tms = [p for o in _tm["WYNDON"]["rooms"]["battle_tower"]["people"] for p in (o if isinstance(o, list) else [o])

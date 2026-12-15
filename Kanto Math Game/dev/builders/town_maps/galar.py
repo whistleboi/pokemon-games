@@ -1409,6 +1409,17 @@ HU["scenes"] = [
               _cast("gl_hop.png", (24, 36), ["Hop: Was that really the Chairman? Brilliant! Right - I'm off to find"
                                              " Nessa!"], leave=[29, 37])]},
 ]
+HU["scenes"].append(   # (the end credits, G4 12-14: the Maximizers on the harbour - the band's cries as their song)
+    {"trigger": "enter", "condition": ["gl_credits_go", "not:gl_credits"], "then": "event:galar_credits_home",
+     "cast": [{"sheet": "mon:849", "from": [20, 44], "to": [24, 43], "face": "d", "stay": True, "cry": 849,
+               "lines": ["(Down on Hulbury's harbour, the Maximizers strike up!)", "POKEMON SHIELD - the Gym Challenge"]},
+              {"sheet": "mon:849", "from": [20, 45], "to": [26, 43], "face": "d", "stay": True, "cry": 849,
+               "lines": ["Milo, Nessa, Kabu, Allister, Opal, Gordie, Melony, Piers, Raihan - Galar's Gym Leaders"]},
+              {"sheet": "mon:862", "from": [21, 46], "to": [28, 43], "face": "d", "stay": True, "cry": 862,
+               "lines": ["Hop, Marnie, Bede - your rivals", "Sonia and Professor Magnolia, Chairman Rose and Oleana"]},
+              {"sheet": "mon:812", "from": [22, 46], "to": [30, 43], "face": "d", "stay": True, "cry": 812, "shake": True,
+               "lines": ["...and Leon, the unbeatable Champion - until now.",
+                         "Galar's Champion: {player_name}!", "(The band plays on as the lights of the harbour come up...)"]}]})
 _add(HU, 63, 23, [
     _ev("Nessa", NESSA, "galar_hu_nessa", ["not:gl_hu_nessa"]),
     _say("Nessa", "Nessa: See you in the stadium, Challenger. Don't keep me waiting!", _look=NESSA,
@@ -2837,8 +2848,30 @@ _add(SP, 106, 8, [
     _say("Piers", "Piers: That's the gig over. Look after Marnie's dream for her, yeah? She'll be Champion one day.",
          _look=PIERS, condition=["has_dark_badge"]),
 ])
-_add(SP, 101, 9, _say("Marnie", "Marnie: You beat Piers. ...He'll be all right. Raihan's next - back through Route 9's"
-                      " tunnel.", _look=MARNIE, condition=["has_dark_badge"]))
+# Marnie, Spikemuth's Gym Leader after the Champion (G4 12-14, Bulbapedia's rematch): an exhibition match once a day; her
+# team at Lv 59-60, at 72-74 once the Galarian Star Tournament's been won (the Crown Tundra's level).
+_MARNIE_RE = {"name": "Gym Leader Marnie", "class": "LEADER", "sprite": "marnie.png", "is_boss_battle": True,
+              "team": [510, 454, 560, 877, 861], "rewards": {"balls": 5},
+              "movesets": {"510": ["FAKE-OUT", "TORMENT", "NASTY-PLOT", "SNARL"],
+                           "454": ["DRAIN-PUNCH", "GUNK-SHOT", "EARTHQUAKE", "POISON-JAB"],
+                           "560": ["ICE-PUNCH", "THUNDER-PUNCH", "DRAIN-PUNCH", "CRUNCH"],
+                           "877": ["AURA-WHEEL", "SEED-BOMB", "TORMENT", "QUICK-ATTACK"],
+                           "861": ["SPIRIT-BREAK", "DARKEST-LARIAT", "BULK-UP", "PLAY-ROUGH"]},
+              "dialogue": {"intro": ["Marnie: The new Gym Leader of Spikemuth. ...Still sounds weird. Let's battle."],
+                           "player_won": ["Marnie: Yeah... you're still the Champion. Come back tomorrow."],
+                           "player_lost": ["Marnie: Spikemuth's Gym is still tough. Come back tomorrow."]}}
+_add(SP, 101, 9, [
+    _say("Marnie", "Marnie: You beat Piers. ...He'll be all right. Raihan's next - back through Route 9's tunnel.",
+         _look=MARNIE, condition=["has_dark_badge", "not:beat_galar_champion"]),
+    {"text": "Gym Leader Marnie", "action": "EVENT", "_look": MARNIE, "condition": ["beat_galar_champion", "not:gl_gst_won"],
+     "event": {"flag": "gl_sp_marnie_daily", "daily": True, "heal": True,
+               "done": ["Marnie: One match a day. Come back tomorrow - me and Morpeko'll be here."],
+               "battle": dict(_MARNIE_RE, levels=[59, 59, 59, 60, 60])}},
+    {"text": "Gym Leader Marnie", "action": "EVENT", "_look": MARNIE, "condition": ["beat_galar_champion", "gl_gst_won"],
+     "event": {"flag": "gl_sp_marnie_daily", "daily": True, "heal": True,
+               "done": ["Marnie: One match a day. Come back tomorrow - me and Morpeko'll be here."],
+               "battle": dict(_MARNIE_RE, levels=[73, 72, 72, 73, 74])}},
+])
 _ball(SP, 54, 13, "gl_sp_revive", {"MAX_REVIVE": 1}, "a Max Revive")   # (the file's (54, 12), one down into the nook:
 #  on the street it shut the way on beside the beaten Scrafty grunt - 12-08, galar_playthrough m32)
 _ball(SP, 107, 11, "gl_sp_specs", {"CHOICE_SPECS": 1}, "Choice Specs")
@@ -3205,6 +3238,14 @@ _wp["scenes"].append(
               {"as": 2, "lines": ["Raihan: Hear that crowd? Don't let it get to you. ...Actually, do. Makes it more"
                                   " fun."]},
               {"as": 3, "lines": ["Bede: Try not to embarrass yourself in front of all these people."]}]})
+# The end credits (G4 12-14, as Shield): the pitch after Leon, then the Maximizers - Hulbury's band, two Toxtricity, an
+# Obstagoon and a Rillaboom - play the credits on the harbour (Hulbury's scene below), then home to Postwick. A save past
+# Magnolia's Master Ball has had its post-game already: no credits then.
+_wp["scenes"].append(
+    {"trigger": {"zone": [96, 100, 112, 151]}, "condition": ["beat_galar_champion", "not:gl_credits_go", "not:gl_pg_master"],
+     "flag": "gl_credits_go", "then": "event:galar_credits",
+     "cast": [_cast(LEON[6:], (103, 104), ["Leon: Listen to them! That's all for you, Champion.",
+                                           "Leon: Galar's got a new story now. Go on - take it all in."], stay=True)]})
 _add(_wp, 103, 104, [
     _ev("Marnie", MARNIE, "galar_wy_marnie", ["has_dragon_badge", "not:defeated_marnie_semis"]),
     _ev("Hop", HOP, "galar_wy_hop", ["defeated_marnie_semis", "not:defeated_hop_semis"]),
@@ -3459,19 +3500,22 @@ _wr["battle_tower"] = _room("BATTLE_TOWER", _WST, links=[("ROSE_TOWER_PLAZA", "p
 _bt = _wr["battle_tower"]
 _wr["rose_lobby"]["becomes"] = {"room": "battle_tower", "condition": ["gl_pg_hop_final"]}
 _wr["plaza"]["arrive_as"] = {"ROOM:battle_tower": "ROOM:rose_lobby"}
+# G4 12-14: Sword / Shield's own tower - ranks and tiers, Leon before each new tier, rank-up prizes, the rental teams
+# (src/world/galar_tower.py); the two BP counters (Mints on the left, battle items on the right, Bulbapedia's lists).
 _add(_bt, 16, 5, {"text": "Receptionist: singles", "action": "EVENT", "_look": STAFF,
-                  "event": {"world": "galar_story", "tower": "gtower"}})
+                  "event": {"world": "galar_tower", "desk": "singles"}})
 _add(_bt, 12, 8, {"text": "Receptionist: doubles", "action": "EVENT", "_look": STAFF,
-                  "event": {"world": "galar_story", "tower": "gtower2"}})
+                  "event": {"world": "galar_tower", "desk": "doubles"}})
 _add(_bt, 30, 8, {"text": "Battle Tower: items", "action": "BP_SHOP", "shop": "swsh_tower", "_look": STAFF})
+_add(_bt, 11, 10, {"text": "Battle Tower: Mints", "action": "BP_SHOP", "shop": "swsh_tower_mints", "_look": STAFF})
 _add(_bt, 13, 7, [
     _ev("Staff", STAFF, "galar_pg_type_null", ["not:gl_bt_type_null"]),
     _say("Staff", "Staff: Look after that Type: Null. It's been waiting a long time for a trainer.", _look=STAFF,
          condition=["gl_bt_type_null"]),
 ])
-_add(_bt, 29, 7, _say("Rental desk", "Staff: Rental teams aren't being lent out yet - bring your own Pokemon!", _look=STAFF))
+_add(_bt, 29, 7, {"text": "Rental desk", "action": "EVENT", "_look": STAFF, "event": {"world": "galar_tower", "rental": True}})
 for _x, _y, _look, _line in ((26, 19, "tr0153_00_oldM", "Leon runs the tower now. Win enough in a row and he battles you himself!"),
-                             (28, 19, "tr0152_00_middleF", "Every win earns Battle Points. The counter on the left takes them."),
+                             (28, 19, "tr0152_00_middleF", "Every win earns Battle Points. Mints on the left counter, battle items on the right."),
                              (13, 19, "tr0148_00_childrenF", "This used to be Rose Tower! Now it's all battles, all day.")):
     _add(_bt, _x, _y, _say("Visitor", _line, _look=STAND_INS[_look], no_tag=True))
 
@@ -3613,6 +3657,10 @@ def _canon_hidden(key, m):
 
 for _k, _m in MAPS.items():
     _canon_hidden(_k, _m)
+# (G6 12-14: Route 6's fossil spot holds one per version - the file lists Dino then Fish on the one tile, placed side by
+#  side above; Bulbapedia: Sword's Fossilized Dino, Shield's Fossilized Fish. Each only in its own game.)
+assert ST["hidden"].get("44,74") == "FOSSILIZED_DINO" and ST["hidden"].get("45,74") == "FOSSILIZED_FISH"
+ST["hidden_when"] = {"44,74": [SWORD], "45,74": [SHIELD]}
 
 
 # Trainer class portraits (12-07, Jordan: 2D Gen 8 sprites): every trainer of a class gets its class's picture, Showdown's
