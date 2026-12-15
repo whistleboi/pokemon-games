@@ -410,6 +410,20 @@ def scene_sheet(game, token):
         except Exception:
             return "mon:381"
         return "mon:%d" % v["eon_id" if token == "@eon" else "other_eon_id"]
+    if token == "@admin_a":  # (this version's first admin: Tabitha in Omega Ruby, Shelly in Alpha Sapphire - G12's hideout)
+        try:
+            from src.world import hoenn as _h
+            aqua = _h.version(story) == "ALPHA_SAPPHIRE"
+        except Exception:
+            aqua = False
+        return "g5_hoenn_shelly.png" if aqua else "g5_hoenn_tabitha.png"
+    if token == "@admin_b":  # (this version's second admin, the Delta Episode's: Courtney in Omega Ruby, Matt in Alpha Sapphire - G12)
+        try:
+            from src.world import hoenn as _h
+            aqua = _h.version(story) == "ALPHA_SAPPHIRE"
+        except Exception:
+            aqua = False
+        return "g5_hoenn_matt.png" if aqua else "g5_courtney.png"
     if token in ("@leader", "@other_leader"):  # (this version's villain leader, or the other team's: Emerald's Maxie and Archie)
         try:
             from src.world import hoenn as _h
@@ -1197,7 +1211,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             recipe = dict(recipe, wild=[max(1, w * 2 // 3) for w in (recipe.get("wild") or [4, 6])])
         _drop = getattr(game, "arrive_floor", None)   # (an elevator ride: (area, floor, [x, y]) - Goldenrod Dept. Store's lift down to B1F)
         if _drop and _drop[0] == self.area_key:
-            start = int(_drop[1])
+            start = int(((recipe.get("art") or {}).get("room_floors") or {}).get(_drop[1], 0)) if isinstance(_drop[1], str) else int(_drop[1])
+            #  (or a room by its name, become a floor: Area Zero's warp panels, F12 12-14)
         _sf = (recipe.get("art") or {}).get("start_floor_flag")   # (a map of alternatives, the floor a story flag picks: the Johto Safari
         if _sf:                                                     #  Zone's ten layouts, chosen at its Area Setup desk; 11-16)
             start = max(0, min(n - 1, int(story.story_flags.get(_sf) or 0)))
@@ -1940,8 +1955,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
     def _scenes(self):
         from src.dungeon import npc
-        key = (id(self.run.floor), self.run.index)
-        if getattr(self, "_scene_key", None) != key:
+        key = (self.run.floor, self.run.index)   # (12-14, Hoenn: the floor itself, not its id() - a new floor could take a freed
+        old = getattr(self, "_scene_key", None)  #  floor's id and get its stale scene list: Sky Pillar's chapters, now and then)
+        if old is None or old[0] is not key[0] or old[1] != key[1]:
             here = self._here_art() if self.run.recipe.get("art") else {}
             self._scene_key, self._scene_run = key, npc.Scenes(here.get("scenes"), self)
         return self._scene_run
@@ -2531,6 +2547,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             self.btn_flee.set_visibility(False)
         pygame.event.clear()
         self.game.story_manager.story_flags[f"visited_{self.area_key}"] = True
+        for _k, _a in self.game.loader.area_data.get("STORY_PROGRESSION", {}).items():   # (a Mirage day's island stands in for
+            if ((_a or {}).get("mirage") or {}).get("area") == self.area_key:              #  Route 130: you've been to Route 130; 12-14)
+                self.game.story_manager.story_flags[f"visited_{_k}"] = True
         self.is_resuming = False
         if hasattr(self, "run"):
             from src.world import funfest as _ff
@@ -2934,6 +2953,12 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             over = (to[0] + dx, to[1] + dy)
             if self.run.floor.walkable(*over) and self.run.floor.mover_at(*over) is None:
                 self.run.player = to
+                hopped = True
+        _hops = self._here_art().get("hops")   # (stepping pillars, a map's "hops": from one, over the gap onto the next two tiles
+        if _hops and not hopped and "%d,%d" % tuple(before) in _hops and not self.run.floor.walkable(*to):   # on, both ways - Kalos's
+            over = (to[0] + dx, to[1] + dy)                                                                   # pillar fields, 12-14)
+            if "%d,%d" % over in _hops and self.run.floor.walkable(*over) and self.run.floor.mover_at(*over) is None:
+                self.run.player = (over[0] - dx, over[1] - dy)
                 hopped = True
         ramp = self._ramp_landing(to, dx, dy)
         if ramp:   # (a bike ramp, ridden its way: you jump off it, one tile on in normal gear, three in top gear: Platinum)
@@ -7331,6 +7356,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         step = next((s for s in mission["steps"] if s.get("area", guide.mission_target(self.game, mission)) == self.area_key
                      and not (s.get("done") and guide._ok(story, s["done"])) and guide._ok(story, s.get("when"))), None)
         _cur = guide.current_step(self.game, mission)   # (an earlier way-point elsewhere not done yet: that one first - Team Galactic
+        if step is None and _cur is not None and _cur.get("area") == self.area_key:   # (the way-point read onto this map: a Mirage
+            step = _cur                                                            #  day's island in Route 130's place; 12-14)
         if step is not None and _cur is not None and _cur is not step and _cur.get("area", guide.mission_target(self.game, mission)) != self.area_key                 and not (_cur.get("done") and _cur.get("done") == step.get("done")):   # (one leg under one flag: any of its places - Hoenn's sail to Sky Pillar, 11-25)
             return None                                  #  HQ's Cyrus waits till the warehouse's Galactic Key; Sinnoh 11-25)
         _rooms = (self.run.recipe.get("art") or {}).get("room_floors")   # (a route with rooms: its ground is floor 0, the rooms the rest -

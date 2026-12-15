@@ -11,9 +11,11 @@ is Zamazenta, Sword's Zacian (the save's version). Nothing is won or lost; the e
 {"world": "galar_story", "starter_item": {starter id: item}}: Leon's present by Motostoke's lift (batch 2) - the held
 item that powers up your first partner's type (Miracle Seed, Charcoal, Mystic Water: Bulbapedia's walkthrough, part 4).
 
-{"world": "galar_story", "boss": {"id", "level", "flag", "catch"?}}: a wild Pokemon you must beat and can't catch or run from -
+{"world": "galar_story", "boss": {"id", "level", "flag", "catch"?, "stages"?}}: a wild Pokemon you must beat and can't catch or run from -
 Eternatus on the Energy Plant's roof, then its Eternamax form (batch 8; Bulbapedia's walkthrough, part 19: "you can't
 throw any balls"). The win sets the flag; the catch afterwards is its own event (a gift: the game's forced catch).
+"stages": {"SPE": 6, ...} - its stat stages as the battle opens (G1 12-14: the Isle's first-trial Slowpoke, +6 Speed in
+Shield), with "stages_line" said first.
 """
 MIST_TURNS = 3
 STOW_BADGES, CIRCHESTER_BADGES = ("GHOST", "FIGHTING"), ("ICE", "ROCK")   # (Shield's Leader, Sword's: Allister / Bea, Melony / Gordie)
@@ -68,6 +70,10 @@ def event(state, ev, lines, show):
         return _boss(state, ev, lines)
     if ev.get("tower"):
         return _tower(state, ev)
+    if ev.get("cheer_battle"):
+        return _cheer_battle(state, ev, lines)
+    if ev.get("twig_trade"):   # (Galarica Twigs for a Cuff or a Wreath: G3 12-14)
+        return _twig_trade(state, ev, lines, show)
     if ev.get("bp"):   # (Battle Points for a win: the Galarian Star Tournament's, batch 11)
         from src.world import battle_points
         got = battle_points.add_bp(state.game.story_manager, int(ev["bp"]))
@@ -211,6 +217,17 @@ def _boss(state, ev, lines):
         def handle_run(self):
             self.show_message("There's no running from this one!", callback=self.return_to_menu)
 
+        def return_to_menu(self):
+            if b.get("stages") and not self.__dict__.get("_gl_staged") and self.opponent_team:
+                self._gl_staged = True   # (once, as the battle opens - Galar's own, no engine change)
+                foe = self.opponent_team[0]
+                changes = [[self.TOTEM_STATS.get(str(k).upper(), str(k).upper()), int(n)] for k, n in b["stages"].items()]
+                lines = ([b["stages_line"]] if b.get("stages_line") else []) + self.change_stages(foe, changes)
+                if lines:
+                    self.show_message(lines, callback=self.return_to_menu)
+                    return
+            super().return_to_menu()
+
     def go():
         battle = BossBattle(game, mon, getattr(state, "area_key", None) or game.story_manager.current_area_key,
                             is_boss_battle=True)
@@ -223,6 +240,69 @@ def _boss(state, ev, lines):
         _back(state, battle)
         game.change_state(battle)
     _say_then(state, list(lines or []), go)
+    return True
+
+
+# Team Yell's cheers in Wyndon (G2 12-14; Bulbapedia's walkthrough, part 17): Macro Cosmos's Eric, three times, and after
+# the first turn of each battle Marnie and Team Yell cheer you on - Speed, then Defense and Sp. Def, then Attack and
+# Sp. Atk, two stages each on your Pokemon out. Galar's own: the battle's turn-end hook is wrapped on this battle only.
+CHEERS = {"galar_wy_eric_1": ("SPEED",), "galar_wy_eric_2": ("DEFENSE", "SPDEF"), "galar_wy_eric_3": ("ATTACK", "SPATK")}
+CHEER_LINE = "Marnie and Team Yell are cheering you on!"
+
+
+def cheer(battle, stats):
+    """Wrap this battle's turn-end hook: the cheer once, at the end of the first turn your Pokemon is still standing."""
+    orig = battle._turn_quiz
+
+    def turn_end():
+        if not battle.__dict__.get("_gl_cheered") and battle.turn_count >= 1 and battle.player_pokemon \
+                and battle.player_hp > 0 and battle.opponent_hp > 0:
+            battle._gl_cheered = True
+            out = [CHEER_LINE] + battle.change_stages(battle.player_pokemon, [[s, 2] for s in stats])
+            battle.phase = "RESOLVE_TURN"
+            battle.dialogue_box.reset(out)
+            battle.dialogue_box.set_visibility(True)
+            battle.feedback_timer = 30
+            return True
+        return orig()
+    battle._turn_quiz = turn_end
+    return battle
+
+
+def _twig_trade(state, ev, lines, show):
+    """{"twig_trade": {"need": 8, "give": "GALARICA_CUFF", "flag": ..., "done": [...], "short": [...]}}: Shield's two
+    women who weave Galarica Twigs - the Workout Sea's Cuff for eight, the Roaring-Sea Caves' Wreath for fifteen. Once each."""
+    from src.pokemon import forms
+    story = state.game.story_manager
+    t = ev["twig_trade"]
+    if story.story_flags.get(t["flag"]):
+        show(list(t.get("done") or ["..."]))
+        return True
+    have = int(story.inventory.get("GALARICA_TWIG", 0) or 0)
+    need = int(t["need"])
+    if have < need:
+        show(list(lines or []) + [line.replace("{need}", str(need)).replace("{have}", str(have))
+                                  for line in (t.get("short") or [])])
+        return True
+    story.inventory["GALARICA_TWIG"] = have - need
+    story.inventory[t["give"]] = story.inventory.get(t["give"], 0) + 1
+    story.story_flags[t["flag"]] = True
+    show(list(lines or []) + ["You handed over %d Galarica Twigs." % need] + list(t.get("thanks") or [])
+         + ["%s received the %s!" % (getattr(state.game, "player_name", "You"), forms.item_label(t["give"]).upper())])
+    return True
+
+
+def _cheer_battle(state, ev, lines):
+    """{"world": "galar_story", "cheer_battle": a story_events key}: that event's battle, with Team Yell's cheer."""
+    from src.world import story_events as _se
+    from src.states.overworld.common import _start_event_battle, _resolve_lines
+    game, key = state.game, ev["cheer_battle"]
+    base = _se.EVENTS[key]
+    pre = _resolve_lines(game, list(lines or []) + list(base.get("lines") or []))
+    intro = _start_event_battle(game, game.story_manager.current_area_key, dict(base["battle"], _intro_lines=pre or None),
+                                base.get("flag"))
+    cheer(getattr(intro, "next_state", None) or intro, CHEERS.get(key, ()))
+    game.change_state(intro)
     return True
 
 

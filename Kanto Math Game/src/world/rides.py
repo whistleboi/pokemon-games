@@ -13,7 +13,9 @@ Which ride, by what you're doing (active()):
   (src/world/hisui_rides.current: Wyrdeer till you pick, Ursaluna, Sneasler, or on foot); towns on foot.
 - Orange: on the water Lapras, once it joins you (Jordan 12-13: no HM Surf there).
 - Alola: on the water Lapras (the Lapras Paddle), or Sharpedo while you run (al_ride_sharpedo); on the routes Tauros
-  while you run (al_ride_tauros); Mudsdale on Route 12's rough ground (al_ride_mudsdale, the map's "ride_ground").
+  while you run (al_ride_tauros); Mudsdale on Route 12's rough ground (al_ride_mudsdale, the map's "ride_ground");
+  Stoutland while Stoutland Search is on (the MENU's STOUTLAND, once Mallow registers it: stoutland_on; gap G6, 12-14) -
+  it sniffs out hidden items (src/world/itemfinder.py's panel).
 - Paldea: Koraidon / Miraidon (src/world/paldea_rides.py; DarkusShadow's riding poses, 12-12): out in the wild while you run,
   in the air, and on the water.
 - Kanto: the Pokemon behind you, if it's one of Let's Go's 18 (PARTNERS; Jordan 12-12), out in the wild while you run; on
@@ -68,12 +70,14 @@ SEATS = {
     "latias": ((16, 10, lambda x, y: True), (18.5, 18, lambda x, y: x <= 14.5), (15.5, 18, lambda x, y: False)),
     "wailmer": ((16, 12, lambda x, y: True), (17.5, 12.5, lambda x, y: False), (16, 13.5, lambda x, y: False)),
     "kyogre": ((16, 20, lambda x, y: y >= 18), (17.5, 18.5, lambda x, y: False), (15.75, 19.5, lambda x, y: False)),
+    # (12-14, Hoenn G12 D: Mega Rayquaza, the Delta Episode's ride into space - src/states/delta_ride.py; seen from behind)
+    "rayquaza_mega": ((16, 10, lambda x, y: True), (18, 15, lambda x, y: x <= 14), (16, 14, lambda x, y: False)),
 }
-FINE = {"koraidon": 4, "miraidon": 4, "kyogre": 4}   # (sheets 64 of their own pixels across a cell, each this many map pixels; seats still in 32nds)
+FINE = {"koraidon": 4, "miraidon": 4, "kyogre": 4, "rayquaza_mega": 4}   # (sheets 64 of their own pixels across a cell, each this many map pixels; seats still in 32nds)
 # rides with no sheet of their own in rides/: the following-Pokemon sheet of that species (followers/<id>.png)
 SHEETS = {"aerodactyl": 142, "arcanine": 59, "dodrio": 85, "dragonite": 149, "gyarados": 130, "haunter": 93, "kangaskhan": 115,
           "onix": 95, "persian": 53, "rapidash": 78, "rhydon": 112, "snorlax": 143, "starmie": 121, "mantine": 226,
-          "latios": 381, "latias": 380, "wailmer": 320, "kyogre": 382,
+          "latios": 381, "latias": 380, "wailmer": 320, "kyogre": 382, "rayquaza_mega": "384_mega",
           "charizard": 6, "lapras": 131, "machamp": 68, "rhyhorn": 111, "tauros": 128, "sharpedo": 319}   # (these six: for a shiny one)
 # your own lap in your riding picture: so many map pixels under your chin (facing you), or over your feet (side, behind)
 LAP = (15, 9, 12)
@@ -227,8 +231,31 @@ def active(state):
             _here.add(tuple(state.anim_from))
         if _here & _rg.get("mudsdale", set()) and _flag(story, "al_ride_mudsdale"):
             return "mudsdale"
+        if stoutland_on(story):
+            return "stoutland"
         return "tauros" if wild and _running() and _flag(story, "al_ride_tauros") else None
     return None
+
+
+STOUTLAND_FLAG, STOUTLAND_ON = "al_ride_stoutland", "al_stoutland_on"
+
+
+def stoutland_on(story):
+    """Stoutland Search (USUM's Ride Pager): Mallow registered it, it's switched on, and you're in Alola."""
+    try:
+        here = str(story.get_current_region()).upper() == "ALOLA"
+    except Exception:
+        return False
+    flags = story.story_flags or {}
+    return here and bool(flags.get(STOUTLAND_FLAG)) and bool(flags.get(STOUTLAND_ON))
+
+
+def toggle_stoutland(story):
+    """Switch Stoutland Search on or off; returns the line to show."""
+    on = not (story.story_flags or {}).get(STOUTLAND_ON)
+    story.story_flags[STOUTLAND_ON] = on
+    return ("Stoutland bounds over - hop on! It sniffs the ground for hidden items." if on
+            else "You hop off Stoutland. Good dog!")
 
 
 def riders(game):

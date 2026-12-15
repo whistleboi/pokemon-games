@@ -89,6 +89,29 @@ st = town(PLAZA, tuple(_tm[PLAZA]["rooms"]["class_1"]["landings"][0]), room="cla
 check(flags.get("pd_ud_done") and "book" in heard() and "front gate" in heard(), f"Briar's book; Stellar Pokemon in the Terarium; a man at the front gate {said[-2:]}")
 lap("Blueberry")
 
+print("123b) the second book (F12 12-14, as in Scarlet): Briar's book to the Professor by the pool; Arven; the hall's shelf")
+_bk = "VIOLET_BOOK" if flags.get("paldea_version") == "VIOLET" else "SCARLET_BOOK"
+_had = story.inventory.get(_bk, 0)
+story.inventory[_bk] = 0   # (the first copy went into the time machine)
+check(story.inventory.get("BRIARS_BOOK", 0) == 1, f"Briar's book in your Bag {story.inventory.get('BRIARS_BOOK')}")
+st = town(UL, open_tile(UL)); settle(10)
+_pk = spot_of(st, "Professor")
+if _pk:
+    st = town(UL, beside(st, _pk)); settle(30); said.clear(); st._talk(_pk); settle(150)
+check(_pk and flags.get("pd_ud_book_swap") and story.inventory.get(_bk, 0) == 1 and not story.inventory.get("BRIARS_BOOK"),
+      f"the Professor by the pool trades the {_bk} for Briar's book {said[:1]}")
+_cafe = tiles_of("PALDEA_ACADEMY", ".", "cafeteria")[0]
+st = town("PALDEA_ACADEMY", _cafe, room="cafeteria"); settle(10)
+_ak = spot_of(st, "Arven")
+if _ak:
+    st = town("PALDEA_ACADEMY", beside(st, _ak), room="cafeteria"); settle(30); said.clear(); st._talk(_ak); settle(150)
+check(flags.get("pd_ud_book_arven") and "sandwiches" in heard().lower(), f"Arven in the Cafeteria sees the book {said[-1:]}")
+st = town("PALDEA_ACADEMY", (50, 54), room="entrance"); settle(20)
+said.clear(); st._talk((50, 55)) if (50, 55) in st.people else None; settle(200)
+check("titans" in heard().lower() and "crystal" in heard().lower(), f"the Entrance Hall's copy on the shelf by the doors {said[:1]}")
+story.inventory[_bk] = _had
+lap("the second book")
+
 print("124) the menu-era Terapagos and expedition gone; the Journal's Indigo Disk missions")
 _deep = _tm[LAB]["rooms"]["deep"]
 check(not any(c.get("text") == "Terapagos" for o in _deep["people"] for c in _opts(o) if isinstance(c, dict)), "no Terapagos in the lab's deep room")

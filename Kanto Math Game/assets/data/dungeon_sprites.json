@@ -3828,6 +3828,54 @@
       "sheet": "pd_clive_violet.png",
       "own": true
     },
+    "UNDERDEPTHS_LOWER:Professor": {
+      "sheet": "pd_turo.png",
+      "own": true
+    },
+    "PALDEA_AREA_ZERO_DEPTHS:Bed": {
+      "draw": "none"
+    },
+    "PALDEA_AREA_ZERO_DEPTHS:Journal": {
+      "draw": "none"
+    },
+    "PALDEA_AREA_ZERO_DEPTHS:Terminal": {
+      "draw": "none"
+    },
+    "PALDEA_AREA_ZERO_DEPTHS:Warp panel": {
+      "draw": "none"
+    },
+    "PALDEA_AREA_ZERO_LOWER:Bed": {
+      "draw": "none"
+    },
+    "PALDEA_AREA_ZERO_LOWER:Journal": {
+      "draw": "none"
+    },
+    "PALDEA_AREA_ZERO_LOWER:Terminal": {
+      "draw": "none"
+    },
+    "PALDEA_AREA_ZERO_LOWER:Warp panel": {
+      "draw": "none"
+    },
+    "PALDEA_AREA_ZERO_UPPER:Bed": {
+      "draw": "none"
+    },
+    "PALDEA_AREA_ZERO_UPPER:Journal": {
+      "draw": "none"
+    },
+    "PALDEA_AREA_ZERO_UPPER:Terminal": {
+      "draw": "none"
+    },
+    "PALDEA_AREA_ZERO_UPPER:Warp panel": {
+      "draw": "none"
+    },
+    "PALDEA_WEST_THREE:Warp panel": {
+      "draw": "none"
+    },
+    "PALDEA_ZERO_LAB:Item ball": {
+      "sheet": "b2_item_ball.png"
+    },
+    "PALDEA_MONTENEVERA:Abomasnow": {"pokemon": 460},
+    "PALDEA_MONTENEVERA:Hyper Trainer": {"sheet": "b2_c64.png"},
     "AETHER_PARADISE:Aether Branch Chief Faba": {
       "sheet": "al_faba.png"
     },
@@ -40150,6 +40198,96 @@
     },
     "FALLARBOR_TOWN:Meteorite": {
       "item": "METEORITE"
+    },
+    "SLATEPORT_CITY:Sailor fan": {
+      "sheet": "em_99.png"
+    },
+    "SLATEPORT_CITY:Market shopper": {
+      "sheet": "em_5.png"
+    },
+    "SLATEPORT_CITY:Combo coach": {
+      "sheet": "em_7.png"
+    },
+    "SLATEPORT_CITY:Shy entrant": {
+      "sheet": "em_21.png"
+    },
+    "SLATEPORT_CITY:Prize desk": {
+      "sheet": "em_85.png"
+    },
+    "SLATEPORT_CITY:Contest Hall guide": {
+      "sheet": "em_85.png"
+    },
+    "VERDANTURF_TOWN:Wind lover": {
+      "sheet": "em_99.png"
+    },
+    "VERDANTURF_TOWN:Repeat watcher": {
+      "sheet": "em_5.png"
+    },
+    "VERDANTURF_TOWN:Mega dreamer": {
+      "sheet": "em_7.png"
+    },
+    "VERDANTURF_TOWN:Quiet grandpa": {
+      "sheet": "em_21.png"
+    },
+    "VERDANTURF_TOWN:Prize desk": {
+      "sheet": "em_85.png"
+    },
+    "VERDANTURF_TOWN:Contest Hall guide": {
+      "sheet": "em_85.png"
+    },
+    "FALLARBOR_TOWN:Ash-dusted girl": {
+      "sheet": "em_99.png"
+    },
+    "FALLARBOR_TOWN:Startle survivor": {
+      "sheet": "em_5.png"
+    },
+    "FALLARBOR_TOWN:Order thinker": {
+      "sheet": "em_7.png"
+    },
+    "FALLARBOR_TOWN:Professor's helper": {
+      "sheet": "em_21.png"
+    },
+    "FALLARBOR_TOWN:Prize desk": {
+      "sheet": "em_85.png"
+    },
+    "FALLARBOR_TOWN:Contest Hall guide": {
+      "sheet": "em_85.png"
+    },
+    "SLATEPORT_CITY:Fans": {
+      "sheet": "em_19.png"
+    },
+    "VERDANTURF_TOWN:Fans": {
+      "sheet": "em_19.png"
+    },
+    "FALLARBOR_TOWN:Fans": {
+      "sheet": "em_19.png"
+    },
+    "LILYCOVE_CITY:Fans": {
+      "sheet": "em_19.png"
+    },
+    "HOENN_SOUTHERN_ISLAND:SEEK THE EON POKEMON": {
+      "draw": "none"
+    },
+    "TRAINER_TOWER:Mr. Hyper": {
+      "sheet": "fr_54.png"
+    },
+    "JOHTO_BATTLE_FRONTIER:Hyper Trainer": {
+      "sheet": "hg_gsfighter.png"
+    },
+    "SINNOH_BATTLE_FRONTIER:Veteran": {
+      "sheet": "pt_man3.png"
+    },
+    "PWT:Hyper Trainer": {
+      "sheet": "b2_c32.png"
+    },
+    "PUMMELO_ISLAND:Hyper Trainer": {
+      "sheet": "oi_42.png"
+    },
+    "PYRITE_TOWN:Hyper Trainer": {
+      "sheet": "orre_trainer_ace_trainer.png"
+    },
+    "HOENN_BATTLE_FRONTIER:Hyper Trainer": {
+      "sheet": "g5_hoenn_expert_m.png"
     }
   },
   "townsperson": "NPC 17.png",
@@ -40743,7 +40881,35 @@
     "may.png": "em_105.png",
     "name:Teammates Kate & Joy": "em_47.png",
     "name:Teammates Kim & Iris": "em_47.png",
-    "name:Teammates Tyra & Ivy": "em_47.png"
+    "name:Teammates Tyra & Ivy": "em_47.png",
+    "name:Pyramid Trainer 1-1": "em_40.png",
+    "name:Pyramid Trainer 1-2": "em_21.png",
+    "name:Pyramid Trainer 1-3": "em_31.png",
+    "name:Pyramid Trainer 2-1": "em_34.png",
+    "name:Pyramid Trainer 2-2": "em_55.png",
+    "name:Pyramid Trainer 2-3": "em_66.png",
+    "name:Pyramid Trainer 3-1": "em_20.png",
+    "name:Pyramid Trainer 3-2": "em_44.png",
+    "name:Pyramid Trainer 3-3": "em_33.png",
+    "name:Pyramid Trainer 3-4": "em_32.png",
+    "name:Pyramid Trainer 4-1": "em_21.png",
+    "name:Pyramid Trainer 4-2": "em_31.png",
+    "name:Pyramid Trainer 4-3": "em_48.png",
+    "name:Pyramid Trainer 4-4": "em_40.png",
+    "name:Pyramid Trainer 5-1": "em_55.png",
+    "name:Pyramid Trainer 5-2": "em_66.png",
+    "name:Pyramid Trainer 5-3": "em_37.png",
+    "name:Pyramid Trainer 5-4": "em_34.png",
+    "name:Pyramid Trainer 6-1": "em_44.png",
+    "name:Pyramid Trainer 6-2": "em_33.png",
+    "name:Pyramid Trainer 6-3": "em_32.png",
+    "name:Pyramid Trainer 6-4": "em_20.png",
+    "name:Pyramid Trainer 6-5": "em_44.png",
+    "name:Pyramid Trainer 7-1": "em_31.png",
+    "name:Pyramid Trainer 7-2": "em_48.png",
+    "name:Pyramid Trainer 7-3": "em_40.png",
+    "name:Pyramid Trainer 7-4": "em_21.png",
+    "name:Pyramid Trainer 7-5": "em_31.png"
   },
   "trainers_KANTO": {
     "blue.png": "fr_72.png",

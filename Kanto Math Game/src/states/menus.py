@@ -461,6 +461,8 @@ class RegionSelectionState(GameState):
         story.region_stores, story.linked_regions = {}, set()  # a new run: one fresh party, PC and Bag
         story.story_flags.update(cfg.get("start_flags") or {})   # (a region's own mode from the start: Lumiose's Z-A, 12-01)
         story.use_region_store(region)
+        for _it, _n in (cfg.get("start_items") or {}).items():   # (what a region's hero starts with: X's Holo Caster, 12-14)
+            story.inventory[_it] = max(story.inventory.get(_it, 0), int(_n))
 
         self.game.change_state(RivalSelectionState(self.game))
 

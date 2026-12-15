@@ -30,6 +30,10 @@ def condition(story, arg):
         r = (getattr(story, "region_rivals", None) or {}).get("LUMIOSE") or {}   #  no pick yet: by look, as Z-A)
         who = str(r.get("character") or ("sd_urbain" if female(story) else "sd_taunie"))
         return who == "sd_" + arg[11:]
+    if arg.startswith("wz_alpha:"):   # (a Wild Zone's fixed Alpha not met today, wz_alpha:<zone>:<k> - gap G10)
+        from src.world import kalos_wild_zones as _wz
+        _a, n, k = arg.split(":")
+        return not (story.story_flags or {}).get(_wz.alpha_flag(int(n), int(k)))
     if arg == "za_mode":   # (Legends Z-A on the Lumiose maps: the Lumiose City region is being played - 12-01)
         return bool((story.story_flags or {}).get("lumiose_active"))
     if arg.startswith("plot:"):   # (a Berry plot's stage, plot:<n>:<stage>: its look, Route 7's Berry fields - Batch 15)
@@ -89,6 +93,8 @@ def event(state, ev, lines, show):
             return fn(state, ev, lines, show)
     if ev.get("za_starter"):
         return _za_starter(state, ev, lines, show)
+    if ev.get("course"):
+        return _course(state, ev, lines, show)
     if ev.get("legend"):
         from src.world import walked_legend
         return walked_legend.event(state, ev, lines, show)
@@ -112,6 +118,8 @@ def event(state, ev, lines, show):
         return _ribbon(state, ev, lines, show)
     if ev.get("safari"):
         return _safari(state, show)
+    if ev.get("wild_zone") is not None:
+        return _wild_zone(state, int(ev["wild_zone"]), show)
     if ev.get("battle_test"):
         return _battle_test(state, show)
     if ev.get("plot") is not None:
@@ -200,6 +208,15 @@ def _wild(state, ev, lines, show):
     mon = Pokemon(game.loader.fetch_specific(int(pid)), game.assets, size_mult=3.125)
     mon.level = random.randint(int(lo), int(hi))
     mon.current_hp = mon.get_max_hp()
+    if ev.get("alpha"):   # (a Wild Zone's fixed Alpha, gap G10: stronger, bigger - Pokemon.make_alpha)
+        mon.make_alpha()
+    if ev.get("shiny"):   # (one met Shiny: Z-A's Side Mission 017, the Shiny Mareep - 12-14 gap G9)
+        mon.is_shiny = True
+    if ev.get("flag"):    # (once only, met then gone)
+        game.story_manager.story_flags[ev["flag"]] = True
+    if ev.get("wz_alpha"):   # (a Wild Zone Alpha: gone for today once met, back tomorrow)
+        from src.world import kalos_wild_zones as _wz
+        game.story_manager.story_flags[_wz.alpha_flag(*ev["wz_alpha"])] = True
 
     def go():
         battle = WildBattleState(game, mon, game.story_manager.current_area_key)
@@ -512,6 +529,106 @@ def _maison_multi(state, multi=MAISON_MULTI):
     return True
 
 
+# Rintaro's Full Course of Battles (Z-A's side missions 029 / 060 / 094 at Le Nah; 12-14 gap G1, as Z-A): the Gourmets
+# one after another with no healing between - each win goes straight on to the next course; a loss ends the meal (your
+# team is healed, as any facility's) and the next try starts again from the first course.
+# {"world": "kalos_story", "course": {"flag", "title", "stages": [battle info, ...], "lines": [[intro], ...]}, "flag"}
+def _course_battle(game, course, i):
+    from src.states.overworld.common import _start_event_battle
+    info = dict(course["stages"][i], _intro_lines=list(course["lines"][i]))
+    intro = _start_event_battle(game, game.story_manager.current_area_key, info, None)
+    battle = getattr(intro, "next_state", None) or intro
+    battle.facility = {"world": "kalos_story", "course": course, "i": i}
+    return intro
+
+
+def _course(state, ev, lines, show):
+    from src.states.overworld.common import _say_then
+    game = state.game
+    _say_then(state, list(lines or ["Rintaro: Your table is ready."]),
+              lambda: game.change_state(_course_battle(game, ev["course"], 0)))
+    return True
+
+
+def after_battle(game, info, won):
+    """A facility battle of Kalos's own (battle.facility {"world": "kalos_story"}): the Full Course's courses."""
+    course = info.get("course")
+    if not course:
+        return []
+    i = int(info.get("i", 0))
+    if not won:   # (a course's own words for a loss: the Feisty Chespin's three rounds, G9)
+        return list(course.get("lost") or ["Rintaro: Ah... the meal ends here, I'm afraid. Your team has been looked after.",
+                                           "Rintaro: Come back hungry - the full course starts again from the first plate."])
+    if i + 1 < len(course["stages"]):
+        return lambda: game.change_state(_course_battle(game, course, i + 1))
+    game.story_manager.story_flags[course["flag"]] = True
+    return list(course.get("done") or ["Rintaro: The full course, finished. Bravo."])
+
+
+# The Holo Caster (X; 12-14 gap G2): you start with it, and it keeps the Holo Clips you've been sent to watch again -
+# each clip's own lines from its scene on the map (found by its flag), in story order.
+HOLO_CLIPS = [("xy_holo_clip", "Professor Sycamore - Route 11", None),
+              ("xy_coumarine_call", "Your rival - Coumarine City", None),
+              ("xy_lysandre_clip", "Lysandre - Coumarine City", None),
+              ("xy_r15_clip", "Lysandre - Route 15", None),
+              ("xy_r17_clip", "Your rival - Route 17", None),
+              ("xy_lysandre_broadcast", "Lysandre - to all of Kalos", None),
+              ("xy_az_crater", "Professor Sycamore - after the weapon", [
+                  "Sycamore: It's over... The ultimate weapon is gone, and Kalos is safe. Thank you, truly.",
+                  "Sycamore: There's something I want to talk to you about. Come and meet me in Couriway Town."]),
+              ("xy_looker_0", "Someone who won't give a name", None)]
+
+
+def _clip_scene(maps, flag):
+    def walk(o):
+        if isinstance(o, dict):
+            if o.get("flag") == flag and ("call" in o or "cast" in o):
+                return o
+            for v in o.values():
+                got = walk(v)
+                if got:
+                    return got
+        elif isinstance(o, list):
+            for v in o:
+                got = walk(v)
+                if got:
+                    return got
+        return None
+    return walk(maps)
+
+
+def clip_lines(game, flag, own=None):
+    """A clip's lines to play again: its scene's call and cast lines, the chime itself left out."""
+    if own:
+        return list(own)
+    from src.states.overworld import walk_town
+    maps = walk_town.custom(game)
+    sc = _clip_scene({k: v for k, v in maps.items() if not k.startswith(("KANTO", "JOHTO"))}, flag) or {}
+    out = [ln for ln in (sc.get("call") or []) if "chime" not in ln]
+    for c in sc.get("cast") or []:
+        out += [ln for ln in (c.get("lines") or []) if "chime" not in ln]
+    return out or ["(The clip has faded.)"]
+
+
+def holo_caster(bag, back_to_bag):
+    from src.states.overworld.common import _fill_names
+    from src.states.systems.pick_list import PickListState
+    game = bag.game
+    flags = game.story_manager.story_flags
+    have = [(title, i) for i, (flag, title, _own) in enumerate(HOLO_CLIPS) if flags.get(flag)]
+    if not have:
+        back_to_bag(["The Holo Caster: no Holo Clips yet."])
+        return
+
+    def chose(i):
+        if i is None:
+            back_to_bag(["You put the Holo Caster away."])
+            return
+        flag, title, own = HOLO_CLIPS[i]
+        back_to_bag(["(Holo Clip: %s)" % title] + [_fill_names(game, ln) for ln in clip_lines(game, flag, own)])
+    game.change_state(PickListState(game, bag, "HOLO CASTER", have, chose))
+
+
 # Inver's Inverse Battles (Route 18's house; X, Batch 15 - Bulbapedia's Inver page, 12-01): once a day, three of his pool
 # with their held items at Lv. 55 (65 after the Hall of Fame); his reward goes by how you battled - super effective hits
 # less not very effective ones - three of it if none of yours fainted, else one.
@@ -643,6 +760,21 @@ def _groom(state, show):
         add_style(story, 1)
         show(["Stylist: Voila! %s's new trim is magnifique!" % name, "A trim lasts about five days before it grows out."])
     _pick(state, ["Stylist: Bienvenue! Shall we give your Furfrou a new trim? It's $%d." % TRIM_COST], "WHICH TRIM?", rows, picked)
+    return True
+
+
+def _wild_zone(state, gate, show):
+    """{"world": "kalos_story", "wild_zone": gate}: a Wild Zone gate on Lumiose's streets (Legends Z-A; gap G10) - today's
+    zone of the gate's four, into its fenced park (src/world/kalos_wild_zones.py)."""
+    from src.world import kalos_wild_zones as wz
+    from src.states.overworld import AreaTransitionState
+    game = state.game
+    n = wz.today(game.story_manager, gate)
+    if n is None:
+        return show(["(The Wild Zone gate is shut. A sign: OPENING SOON - Pokemon Research Lab.)"])
+    game.arrive_floor = (wz.area(n), 0, list(wz.ENTRY[n]))
+    game.change_state(AreaTransitionState(game, wz.area(n), initial_message=[
+        "(The gate opens on Wild Zone %d until %s. Pokemon roam free inside - watch out for Alphas!)" % (n, wz.until())]))
     return True
 
 

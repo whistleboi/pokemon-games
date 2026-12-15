@@ -42,7 +42,7 @@ suites; `share_helpers.py` moves word-for-word copies into one (Checks C5). Plan
 `dex_audit_body.py` (every region's dex obtainable; join with `checks/harness_head.py`), `map_grid.py`,
 `map_compare.py`, `tile_classify.py`, `journeys_layout.py`, `journeys_render.py` (older map-making helpers),
 `export_map_audit.py` (writes `dev/map_audit/`, every map beside its source; not in git), `make_android_copy.py`,
-`make_all_champions_save.py`, `make_orre_test_save.py`, `generate_names.py`, `fix_png_crc.py`.
+`make_all_champions_save.py` (every region's title; `--check <save>` loads and checks one), `make_orre_test_save.py`, `generate_names.py`, `fix_png_crc.py`.
 
 ## reference/ — pictures kept for reference
 Region and world maps, a few source town pictures (`maps/`), Hisuian overworld sheets (`followers/`). See its README.

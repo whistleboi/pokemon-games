@@ -213,10 +213,23 @@ STEPS = [
     ("league", [f"league_won_EVER_GRANDE_CITY_{i}" for i in range(1, 5)], [], 8),
     ("champion", ["beat_hoenn_champion", "beat_hoenn_elite_four", "league_won_EVER_GRANDE_CITY_5", "move_offer_hoenn"], [], 8),
     ("delta_mom", ["delta_started"], [], 8),
-    ("delta_petalburg", ["delta_courtney_petalburg", "delta_matt_petalburg"], [], 8),
-    ("delta_zinnia", ["delta_zinnia_granite"], [], 8),
+    ("delta_zinnia_lr", ["delta_zinnia_littleroot", "delta_rival_keystone"], [], 8),
+    ("delta_admin_met", ["delta_admin_petalburg_met"], [], 8),
+    ("delta_petalburg", ["delta_courtney_petalburg", "delta_matt_petalburg", "delta_steven_call_petalburg"], [], 8),
+    ("delta_devon_story", ["delta_devon_story"], [], 8),
+    ("delta_zinnia_met", ["delta_zinnia_granite_met"], [], 8),
+    ("delta_zinnia", ["delta_zinnia_granite", "got_meteorite_shard"], ["METEORITE_SHARD"], 8),
+    ("delta_space_plan", ["delta_space_center_plan"], [], 8),
+    ("delta_draconid", ["delta_draconid_story"], [], 8),
+    ("delta_devon_raid", ["delta_devon_raid_seen"], [], 8),
     ("delta_devon", ["h4_rustboro_city_delta_grunt_1", "h4_rustboro_city_delta_grunt_2", "h4_rustboro_city_delta_grunt_3"], [], 8),
-    ("delta_mossdeep", ["delta_courtney_mossdeep", "delta_matt_mossdeep"], [], 8),
+    ("delta_shifter", ["delta_shifter_stolen", "delta_admin_space_glimpse"], [], 8),
+    ("delta_horde_met", ["delta_space_center_horde_met"], [], 8),   # (the grunts' scene seen: they stand there for a retry)
+    ("delta_horde", ["delta_space_center_horde"], [], 8),
+    ("delta_mossdeep", ["delta_space_center_multi", "delta_shifter_crushed"], [], 8),   # (G12 B: the Space Center's Multi Battle, the shifter crushed)
+    ("delta_hideout", ["delta_hideout_keystone"], [], 8),   # (G12 C: Zinnia takes the leader's Key Stone; his Mega Stone is yours)
+    ("delta_lorekeeper", ["delta_lorekeeper_told"], [], 8),
+    ("delta_wallace_soot", ["delta_wallace_sootopolis"], [], 8),
     ("delta_wallace", ["delta_wallace_131"], [], 8),
 ]
 _NAMES = [s[0] for s in STEPS]
@@ -1549,13 +1562,10 @@ def g58():
 def g59():
     gid = "delta_chain"
     title(gid, "The Delta Episode's steps, in ORAS order: each opens only after the one before (DECISIONS #13)")
-    chain = [("PETALBURG_CITY", "HOENN_ROUTE_102", "Battle Courtney", "delta_mom", "delta_courtney_petalburg"),
-             ("PETALBURG_CITY", "HOENN_ROUTE_102", "Battle Matt", "delta_mom", "delta_matt_petalburg"),
-             ("HOENN_GRANITE_CAVE", "HOENN_ROUTE_106", "BATTLE ZINNIA", "delta_petalburg", "delta_zinnia_granite"),
-             ("RUSTBORO_CITY", "HOENN_ROUTE_104", "Team Magma Grunt (Devon 1)", "delta_zinnia", "h4_rustboro_city_delta_grunt_1"),
-             ("MOSSDEEP_CITY", "HOENN_ROUTE_124", "Battle Courtney", "delta_devon", "delta_courtney_mossdeep"),
-             ("MOSSDEEP_CITY", "HOENN_ROUTE_124", "Battle Matt", "delta_devon", "delta_matt_mossdeep"),
-             ("HOENN_ROUTE_131", "PACIFIDLOG_TOWN", "BATTLE WALLACE", "delta_mossdeep", "delta_wallace_131")]
+    chain = [("PETALBURG_CITY", "HOENN_ROUTE_102", "Battle Courtney", "delta_admin_met", "delta_courtney_petalburg"),   # (G12: this version's admin only -
+             ("HOENN_GRANITE_CAVE", "HOENN_ROUTE_106", "BATTLE ZINNIA", "delta_zinnia_met", "delta_zinnia_granite"),   #  Courtney in Omega Ruby)
+             ("RUSTBORO_CITY", "HOENN_ROUTE_104", "Team Magma Grunt (Devon 1)", "delta_draconid", "h4_rustboro_city_delta_grunt_1"),   # (G12 B: after Meteor Falls)
+             ("HOENN_ROUTE_131", "PACIFIDLOG_TOWN", "BATTLE WALLACE", "delta_wallace_soot", "delta_wallace_131")]   # (G12 C: after Sootopolis)
     for key, came, text, step, flag in chain:
         for which, also in (("before", False), ("after", True)):
             at(step, also=also)
@@ -1573,8 +1583,8 @@ def g59():
                     press_option(st, opt)
             side(gid, f"{text} @ {key.title()}: {which}", ok == also and bool(story.story_flags.get(flag)) == also,
                  f"{'after' if also else 'before'} the step before it ({step}): {text} {'is there' if ok else 'is not'}; played: {flag} {story.story_flags.get(flag)}", "event")
-    for key, came, step, what in (("HOENN_SPACE_CENTER", "MOSSDEEP_CITY", "delta_devon", "the Space Center's Delta Grunts (after Devon)"),
-                                  ("HOENN_TEAM_HIDEOUT", "LILYCOVE_CITY", "delta_mossdeep", "the hideout's Delta Grunts (after Mossdeep's Admins)")):
+    for key, came, step, what in (("HOENN_SPACE_CENTER", "MOSSDEEP_CITY", "delta_horde_met", "the Space Center's Delta Grunts (after their scene, for a retry)"),
+                                  ("HOENN_TEAM_HIDEOUT", "LILYCOVE_CITY", "delta_mossdeep", "the hideout's Delta Grunts (after the shifter is crushed)")):
         for which, also in (("before", False), ("after", True)):
             at(step, also=also)
             t = trainers_out(key, came, lambda n, p: "DELTA" in n.upper())
@@ -1589,7 +1599,7 @@ def g60():
     side(gid, "before: Champion only", not out, f"Champion, the Delta Episode not reached Wallace: Sky Pillar stays shut (from {n}: {where()}) {s_[-1:]}")
     at("delta_wallace")
     out, n, s_ = take_exit("HOENN_ROUTE_131", "PACIFIDLOG_TOWN", "HOENN_SKY_PILLAR")
-    side(gid, "before", not out, f"the Mossdeep Admins beaten, Wallace not: shut (from {n}: {where()})")
+    side(gid, "before", not out, f"the Space Center's shifter crushed, Wallace not: shut (from {n}: {where()})")
     at("delta_wallace", also=True)
     out, n, s_ = take_exit("HOENN_ROUTE_131", "PACIFIDLOG_TOWN", "HOENN_SKY_PILLAR")
     side(gid, "after", out, f"Wallace beaten: into Sky Pillar ({where()})")

@@ -18,6 +18,19 @@
     "KITAKAMI_TIMELESS_WOODS"
    ],
    "_why": "Paldea, the Mochi Mayhem epilogue: one night in Kitakami (region-paldea 12-10)"
+  },
+  {
+   "flag": "pd_star_night",
+   "maps": [
+    "PALDEA_ACADEMY",
+    "PALDEA_MESAGOZA",
+    "PALDEA_MESAGOZA_WEST",
+    "PALDEA_MESAGOZA_EAST"
+   ],
+   "rooms": [
+    "schoolyard"
+   ],
+   "_why": "Paldea, Starfall Street's end: from Clive's 'the schoolyard, after dark' till Team Star's gathering ends (pd_star_dorm) - Penny's battle at night, as in Scarlet (12-14)"
   }
  ]
 }

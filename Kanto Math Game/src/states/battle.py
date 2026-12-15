@@ -1543,6 +1543,10 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         if self.battle_options.get("styles"):   # (S12: DRW / FRB tags)
             __import__("src.states.battle_styles", fromlist=["dress"]).dress(self)
         lines = self._totem_open()   # (a Totem's aura, as the battle opens: USUM)
+        if not lines and "_stage_q" not in self.__dict__:   # (stat boosts in waiting - Kalos's O-Powers: the queue taken as the
+            from src.world import boosts as _bst              #  battle opens, the first fired now, one at each turn's end)
+            self._stage_q = _bst.take_stages(self.game.story_manager)
+            lines = _bst.fire_stage(self)
         if lines:
             self.show_message(lines, callback=self.return_to_menu)
             return
@@ -1755,6 +1759,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         elif self.weather and not self._weather_announced and self.phase == "MENU":
             self._weather_announced = True
             self.show_message(self.WEATHER_TEXT[self.weather][0], callback=self.return_to_menu)
+        elif self.phase == "MENU" and "_stage_q" not in self.__dict__ and getattr(self.game.story_manager, "story_flags", {}).get("boost_stages"):
+            self.return_to_menu()   # (no opening lines: the first stat boost in waiting fires now - Kalos's O-Powers)
 
     def handle_events(self, events):
         if self.phase in ["OUTRO", "RESOLVE_TURN", "ENEMY_SUMMON", "VICTORY_TEXT", "REWARD_TEXT", "TRAINER_SLIDE_IN", "RETRACT_ANIM", "PLAYER_SUMMON"] or self.faint_anim.active:
@@ -3825,6 +3831,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                     self._turn_end_done = True
                     weather_msgs = self._weather_end_of_turn() + self.effects_end_of_turn() + self.dynamax_end_of_turn()
                     weather_msgs = weather_msgs + __import__("src.states.battle_hp_forms", fromlist=["end_of_turn"]).end_of_turn(self)   # (a form change at set HP points: Zygarde's, 12-14)
+                    if self.__dict__.get("_stage_q"):   # (the next stat boost in waiting: Kalos's O-Powers)
+                        weather_msgs = weather_msgs + __import__("src.world.boosts", fromlist=["fire_stage"]).fire_stage(self)
                     if self.battle_options.get("arena") or self.battle_options.get("palace"):   # (the Frontier's rules: the
                         weather_msgs = weather_msgs + __import__("src.world.frontier_rules", fromlist=["pick"]).turn_end(self)                            #  judges, a style change)
                     if weather_msgs:

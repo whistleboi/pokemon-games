@@ -32,7 +32,8 @@ def trainer(area, t):
     name = t.get("sprite") or "rival.png"
     if name in ("{rival_character}",) or "{" in name:
         return
-    sh = OWN.get(name)
+    sh = OWN.get(f"name:{t.get('name')}") or OWN.get(name)   # (someone with their own sheet by name, as the map draws them:
+                                                            #  dungeon._trainer_img - the Battle Pyramid's Trainers)
     if not sh:
         portrait[area].append(f"{t.get('name')} ({name})")
     elif not sheet_ok(sh):

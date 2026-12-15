@@ -1132,6 +1132,429 @@ def _oras_scenes(maps):
                 {"as": 0, "lines": ["Steven: Shall we head back? My partner will carry us both."]}],
             "event": {"lines": [], "ride": "hoenn_eon_flight_back", "travel": "HOENN_ROUTE_118", "land_floor": [0, 44, 7]}})
 
+    _delta_a(maps)
+    _delta_b(maps)
+    _delta_c(maps)
+    _delta_d(maps)
+    for _m in maps.values():   # (the Delta scenes' people speak again and stay on - "as" without "stay" would walk them off
+        for _part in [_m] + list((_m.get("rooms") or {}).values()) + list(_m.get("floors") or []):   # after their line)
+            for _sc in _part.get("scenes") or []:
+                if str(_sc.get("flag", "")).startswith(("delta_", "got_meteorite_shard")):
+                    for _c in _sc.get("cast") or []:
+                        if _c.get("as") is not None and len(_c) > 1:
+                            _c.setdefault("stay", True)
+
+
+def _delta_a(maps):
+    """The Delta Episode's opening, walked (G12 bundle A; Bulbapedia's ORAS walkthrough part 23, ORAS's own scripts where the
+    game files have them: Petalburg zone 13 script 11, Devon zone 288 script 2, Granite Cave zone 81 script 2). Littleroot's
+    part is a cutscene in ORAS (not in the script files): staged here from the walkthrough. Every line in our own words."""
+    m = maps.get("LITTLEROOT_TOWN")
+    if m:
+        # Out of your door after Mom's news: Zinnia and Aster (her Whismur) are waiting. She knows all about you and your
+        # Key Stone, and is gone up Route 101.
+        m.setdefault("scenes", []).append({
+            "trigger": {"zone": [3, 9, 8, 11]}, "condition": ["delta_started", "not:delta_zinnia_littleroot"],
+            "flag": "delta_zinnia_littleroot", "cast": [
+                {"sheet": "g5_zinnia.png", "from": [9, 10], "to": "player", "emote": True, "stay": True, "lines": [
+                    "???: So you're the one. The new Champion... and a Key Stone on your wrist, too.",
+                    "Zinnia: I'm Zinnia. And this is Aster. Don't mind us - we were only passing through."]},
+                {"sheet": "mon:293", "from": [10, 10], "to": [10, 10], "stay": True, "lines": ["Aster: Murrr!"]},
+                {"as": 0, "lines": ["Zinnia: You'll be seeing me again soon, I think. Bye-bye!"]},
+                {"as": 0, "path": [[9, 9], [10, 9], [10, 5], [10, 2], [10, 1]]},
+                {"as": 1, "path": [[10, 9], [11, 9], [11, 5], [11, 2], [11, 1]], "concurrent": True},
+                {"as": 0}, {"as": 1}]})
+        room = (m.get("rooms") or {}).get("rival_2")
+        if room is not None:
+            # Next door, upstairs: your friend's Key Stone is gone - someone came in by the window.
+            room.setdefault("scenes", []).append({
+                "trigger": "enter", "condition": ["delta_zinnia_littleroot", "not:delta_rival_keystone"],
+                "flag": "delta_rival_keystone", "cast": [
+                    {"sheet": "@rival", "from": [5, 3], "to": [5, 3], "face": "u", "stay": True, "lines": [
+                        "{rival_name}: It's gone... My Key Stone was right here a minute ago!"]},
+                    {"as": 0, "path": [[4, 3], [3, 3], [2, 3]], "emote": True, "lines": [
+                        "{rival_name}: {player_name}! A girl with a Whismur climbed in at the window and took it - just like that!",
+                        "{rival_name}: She said something about Petalburg City on her way out. Be careful - she looked really strong."]}]})
+    _ad = json.load(open(os.path.join(os.path.dirname(__file__), "..", "..", "..", "assets", "data", "hoenn_area_data.json"),
+                         encoding="utf-8"))["STORY_PROGRESSION"]
+    _opt = lambda area, text: next(o for k in ("explore_options", "route_menu") for o in _ad[area].get(k) or []
+                                   if isinstance(o, dict) and o.get("text") == text)   # (its battle: the scene plays it; the button
+    m = maps.get("PETALBURG_CITY")                                                      #  shows after, for a try again)
+    if m:
+        # Petalburg (ORAS zone 13 script 11): this version's admin has Wally cornered by his door, after a Key Stone he
+        # hasn't got; Wally sees you, and the admin turns on you instead. Afterwards Wally's own is missing too, he goes
+        # in, and Steven gets through on the PokeNav Plus's Entry Call. ORAS's tiles onto ours by the town's doors.
+        for ver, who in (("OMEGA_RUBY", "Battle Courtney"), ("ALPHA_SAPPHIRE", "Battle Matt")):
+            m.setdefault("scenes", []).append({
+                "trigger": {"zone": [1, 9, 12, 13]}, "condition": ["delta_rival_keystone", "hoenn_version:" + ver, "not:delta_admin_petalburg_met"],
+                "flag": "delta_admin_petalburg_met", "oras": [13, 11], "event": _opt("PETALBURG_CITY", who)["event"], "cast": [
+                    {"sheet": "em_135.png", "from": [7, 6], "to": [7, 6], "face": "d", "stay": True, "look": [7, 8]},
+                    {"sheet": "@admin_b", "from": [7, 8], "to": [7, 8], "face": "u", "stay": True, "lines": [
+                        "{admin_b}: Don't play dumb with me. Hand over your Key Stone, and nobody gets hurt.",
+                        "Wally: I keep telling you - I don't have it!"]},
+                    {"as": 0, "emote": True, "lines": ["Wally: {player_name}!"]},
+                    {"as": 1, "path": [[7, 9], [7, 10], [6, 10], [6, 11]], "emote": True, "look": "you", "lines": [
+                        "{admin_b}: The Champion, wearing a Key Stone of their own. Even better.",
+                        "{admin_b}: We need every Key Stone we can get. Yours is next!"]}]})
+            m["scenes"].append({
+                "trigger": {"zone": [0, 0, 30, 30]}, "condition": ["hoenn_version:" + ver, "delta_" + who.split()[-1].lower() + "_petalburg",
+                                                                    "not:delta_steven_call_petalburg"],
+                "flag": "delta_steven_call_petalburg", "oras": [13, 11], "cast": [
+                    {"sheet": "em_135.png", "from": [7, 6], "to": "player", "stay": True, "lines": [
+                        "Wally: Thank you, {player_name}. But my Key Stone went missing before they even got here...",
+                        "Wally: I'd better go and tell Mom and Dad. Be careful!"]},
+                    {"as": 0, "path": [[7, 6], [7, 5]]}, {"as": 0},
+                    {"you_by": [], "lines": [
+                        "Your PokeNav Plus rings: an Entry Call!",
+                        "Steven: {player_name}? It's Steven. Sorry to call out of nowhere - this app is still being tested.",
+                        "Steven: Something has come up. Please come to Devon in Rustboro City. I'll tell you everything there."]}]})
+    room = ((maps.get("RUSTBORO_CITY") or {}).get("rooms") or {}).get("devon_3")
+    if room is not None:
+        # Devon's top floor (ORAS zone 288 script 2): Steven is with his father, who tells you about the falling star and
+        # the plan to stop it - and asks you to bring a Meteorite Shard from Granite Cave.
+        room.setdefault("scenes", []).append({
+            "trigger": "enter", "condition": ["delta_steven_call_petalburg", "not:delta_devon_story"],
+            "flag": "delta_devon_story", "oras": [288, 2], "cast": [
+                {"sheet": "em_134.png", "from": [15, 7], "to": "player", "stay": True, "lines": [
+                    "Steven: Thank you for coming. My father has something to tell you."]},
+                {"person": "Mr. Stone", "lines": [
+                    "Mr. Stone: Three thousand years ago, far from here, a man built a weapon that ran on Pok\u00e9mon's own life.",
+                    "Mr. Stone: My grandfather learned of it, and set out to use that same power for good. Devon calls it Infinity Energy.",
+                    "Mr. Stone: Now a meteoroid more than six miles wide is on its way to us. The Space Center and Devon have a plan: a rocket.",
+                    "Mr. Stone: For it to work, we need a Meteorite Shard. Will you bring one from Granite Cave, by Dewford Town?"]},
+                {"as": 0, "lines": [
+                    "Steven: I'll take the Link Cable to the Space Center in Mossdeep and start getting ready. See you there."]},
+                {"as": 0, "path": [[14, 7], [10, 7], [6, 7], [3, 7], [3, 3], [2, 2]]}, {"as": 0}]})
+    m = maps.get("HOENN_GRANITE_CAVE")
+    if m and m.get("floors"):
+        # Granite Cave's back room (ORAS zone 81 script 2): Zinnia is talking to the old wall painting with Aster; she
+        # notices you, asks if you came for a Meteorite Shard - and has to battle you first. Afterwards she gives you one
+        # and goes. ORAS's room runs south to north; ours north to south (its way in at the top): placed by hand.
+        f0 = m["floors"][0]
+        f0.setdefault("scenes", []).append({
+            "trigger": "enter", "condition": ["delta_devon_story", "not:delta_zinnia_granite"],
+            "flag_condition": "not delta_zinnia_granite_met", "flag": "delta_zinnia_granite_met", "oras": [81, 2],
+            "event": _opt("HOENN_GRANITE_CAVE", "BATTLE ZINNIA")["event"], "cast": [
+                {"sheet": "g5_zinnia.png", "from": [8, 9], "to": [8, 9], "face": "d", "stay": True, "look": [8, 10], "lines": [
+                    "Zinnia: Hmm... it's just like they said. The painting shows the old ones in their Primal shapes.",
+                    "Zinnia: My ancestors lived here once - the ones who passed down how to keep the world safe."]},
+                {"sheet": "mon:293", "from": [9, 9], "to": [9, 9], "face": "u", "emote": True, "cry": 293, "stay": True, "lines": ["Aster: Murrr?"]},
+                {"as": 0, "face": "u", "emote": True, "lines": ["Zinnia: What is it, Aster? ...Oh!"]},
+                {"as": 0, "path": [[8, 8], [8, 7], [8, 6], [7, 5]], "stay": True, "look": "you", "lines": [
+                    "Zinnia: We keep running into each other, {player_name}. Did you come for the painting?",
+                    "Zinnia: Or for a Meteorite Shard - the kind that gives a rocket its power?",
+                    "Zinnia: Either way... I can't help it. I have to battle you! Show me everything you and your team have got!"]}]})
+        f0["scenes"].append({
+            "trigger": {"zone": [0, 0, 15, 14]}, "condition": ["delta_zinnia_granite", "not:got_meteorite_shard"], "flag": "got_meteorite_shard",
+            "oras": [81, 2], "cast": [
+                {"sheet": "g5_zinnia.png", "from": [7, 6], "to": "player", "stay": True, "lines": [
+                    "Zinnia: Ahh, that was fun! Here - a Meteorite Shard. Take it. I won't stop you.",
+                    "Zinnia: But tell me, {player_name}... do you really know what that rocket of theirs will do?"],
+                 "event": {"lines": ["You received a Meteorite Shard!"], "gift_item": {"METEORITE_SHARD": 1}}},
+                {"sheet": "mon:293", "from": [8, 6], "to": [8, 6], "stay": True, "cry": 293},
+                {"as": 0, "path": [[7, 5], [7, 4]]}, {"as": 1, "path": [[8, 5], [8, 4]], "concurrent": True},
+                {"as": 0}, {"as": 1},
+                {"you_by": [], "lines": [
+                    "Your PokeNav Plus rings: an Entry Call!",
+                    "Steven: {player_name}, did you get the Meteorite Shard? Wonderful. Please bring it to the Space Center in Mossdeep."]}]})
+
+
+def _delta_b(maps):
+    """The Delta Episode, bundle B (G12; Bulbapedia's ORAS walkthrough part 23, ORAS's own scripts where the files have
+    them: Meteor Falls zone 72 script 1, the Space Center's grunts zone 337 script 12; the Space Center's 2F talks are
+    cutscenes, staged from the walkthrough and zone 338's people). Every line in our own words."""
+    m = maps.get("HOENN_SPACE_CENTER")
+    if m and len(m.get("floors") or []) > 1:
+        f1 = m["floors"][1]
+        m.setdefault("figure_floors", {}).update({"Team Grunts (Delta)": 0, "Team Grunt (Delta 2F)": 1})   # (their own floors: not
+        #                                                                                                    spread at random)
+        for p in f1.get("people") or []:   # (the main story's Steven at the window: not there in the Delta Episode)
+            if isinstance(p, dict) and p.get("text") == "Steven ":
+                c = p.get("condition") or []
+                p["condition"] = (c if isinstance(c, list) else [c]) + ["not:delta_started"]
+        # 2F: Steven and Professor Cozmo take the Meteorite Shard; Cozmo's plan, Zinnia's warning, and the second shard.
+        f1.setdefault("scenes", []).append({
+            "trigger": "enter", "condition": ["got_meteorite_shard", "not:delta_space_center_plan"], "flag": "delta_space_center_plan",
+            "oras": [338, 7], "cast": [
+                {"sheet": "em_134.png", "from": [10, 5], "to": "player", "stay": True, "lines": [
+                    "Steven: {player_name}! You got a Meteorite Shard? Professor - here it is."]},
+                {"sheet": "em_46.png", "from": [9, 3], "to": [12, 3], "stay": True, "look": "you", "lines": [
+                    "Cozmo: Splendid! Now listen. The rocket runs on Infinity Energy - and we'll add the energy in Key Stones to it.",
+                    "Cozmo: Together that's as much power as a Mega Evolution. Fired from the rocket, it will open a warp hole...",
+                    "Cozmo: ...and the meteoroid will fall through it, far away from us!"]},
+                {"sheet": "g5_zinnia.png", "from": [15, 5], "path": [[14, 5], [14, 4], [14, 3]], "stay": True, "look": "you", "lines": [
+                    "Zinnia: Infinity Energy again? Then you'll only make the same mistake as long ago.",
+                    "Zinnia: No - something even worse. All that knowledge, and that's the best plan you have?"]},
+                {"sheet": "mon:293", "from": [15, 6], "path": [[15, 5], [15, 4]], "stay": True, "concurrent": True},
+                {"as": 2, "path": [[14, 4], [14, 5], [15, 5]]}, {"as": 3, "path": [[15, 5], [15, 6]], "concurrent": True},
+                {"as": 2}, {"as": 3},
+                {"as": 1, "lines": [
+                    "Cozmo: Ahem. One shard isn't enough, though. The warp hole needs a second, purer one...",
+                    "Cozmo: ...and the only place to find one is Meteor Falls."]},
+                {"as": 0, "lines": ["Steven: Then I'm going to Meteor Falls. Follow me as soon as you can, {player_name}."]},
+                {"as": 0, "path": [[14, 2], [14, 3], [14, 4], [15, 4], [15, 5]]}, {"as": 0}]})
+        # After the multi battle (2F): Aster snatches the dimensional shifter, and Zinnia crushes it - it would save this
+        # world by sending the meteoroid to another one. She takes the admin's Key Stone and goes for their leader's next.
+        f1["scenes"].append({
+            "trigger": {"zone": [0, 0, 16, 10]}, "condition": ["delta_space_center_multi", "not:delta_shifter_crushed"],
+            "flag": "delta_shifter_crushed", "cast": [
+                {"sheet": "em_134.png", "from": [14, 2], "to": [14, 2], "face": "l", "stay": True, "lines": [
+                    "Steven: It's over. Now, give back the dimensional shifter - the Link Cable can't work without it."]},
+                {"sheet": "mon:293", "from": [15, 5], "path": [[15, 4], [15, 3], [14, 3]], "emote": True, "cry": 293, "stay": True,
+                 "lines": ["Aster: Murrr!", "Aster snatched the dimensional shifter!"]},
+                {"sheet": "g5_zinnia.png", "from": [15, 5], "path": [[15, 4], [15, 3]], "stay": True, "look": "you", "lines": [
+                    "Zinnia: Good boy, Aster. This little thing could save our world, all right...",
+                    "Zinnia: But my people's stories say Mega Evolution bends space - and that there's another world, a lot like this one.",
+                    "Zinnia: A world with no Mega Evolution, no ancient war, no weapon. If the meteoroid lands there, nobody can stop it."]},
+                {"as": 2, "shake": True, "lines": ["Zinnia crushed the dimensional shifter!",
+                                                   "Zinnia: I'll protect both worlds - my own way."]},
+                {"as": 0, "lines": ["Steven: No... that was our only hope..."]},
+                {"as": 2, "path": [[14, 3]], "lines": [
+                    "Zinnia snatched the Key Stone from {admin_b}!",
+                    "Zinnia: Thanks for this. Next is your leader's Key Stone - I'll go and get it at your base."]},
+                {"as": 2, "path": [[15, 3], [15, 4], [15, 5]]}, {"as": 1, "path": [[15, 3], [15, 4], [15, 5]], "concurrent": True},
+                {"as": 2}, {"as": 1}]})
+        # 1F (ORAS zone 337 script 12): the team's grunts hold the stairs; they line up, and battle you all at once.
+        f0 = m["floors"][0]
+        for ver, team, pic in (("OMEGA_RUBY", "Magma", "magma_grunt.png"), ("ALPHA_SAPPHIRE", "Aqua", "aqua_grunt.png")):
+            f0.setdefault("scenes", []).append({
+                "trigger": "enter", "condition": ["delta_shifter_stolen", "hoenn_version:" + ver, "not:delta_space_center_horde"],
+                "flag_condition": "not delta_space_center_horde_met", "flag": "delta_space_center_horde_met", "oras": [337, 12],
+                "event": {"flag": "delta_space_center_horde", "battle": {
+                    "name": f"Team {team} Grunts", "class": "TEAM_" + team.upper(), "sprite": pic, "team": [262] * 5, "levels": [25] * 5,
+                    "rewards": {"balls": 3}, "dialogue": {"player_won": ["Grunt: All five of us... beaten by one kid!"]}}},
+                "cast": [{"sheet": "@grunt", "from": [x, 3], "to": [x, 3], "face": "d", "stay": True} for x in (9, 10, 11, 12, 13)] + [
+                    {"as": 2, "path": [[11, 4]], "emote": True, "lines": ["Grunt: It's the Champion! Nobody goes up those stairs!"]},
+                    {"as": 0, "path": [[9, 4]], "lines": ["Grunt: Our Admin's busy up there."]},
+                    {"as": 4, "path": [[13, 4]], "lines": ["Grunt: All together now - get 'em!"]}]})
+    m = maps.get("MOSSDEEP_CITY")
+    if m:
+        # Outside the Space Center: this version's admin and grunts hurrying in, the dimensional shifter with them.
+        m.setdefault("scenes", []).append({
+            "trigger": {"zone": [62, 19, 66, 24]}, "condition": ["delta_shifter_stolen", "not:delta_admin_space_glimpse"],
+            "flag": "delta_admin_space_glimpse", "cast": [
+                {"sheet": "@grunt", "from": [63, 17], "to": [63, 17], "face": "u", "stay": True, "look": [64, 17]},
+                {"sheet": "@grunt", "from": [65, 17], "to": [65, 17], "face": "u", "stay": True, "concurrent": True},
+                {"sheet": "@admin_b", "from": [64, 17], "to": [64, 17], "face": "u", "stay": True, "concurrent": True},
+                {"as": 2, "lines": ["{admin_b}: Inside, quickly! The rocket's upstairs - and so is that meddling Steven."]},
+                {"as": 2, "path": [[64, 16], [64, 15]]},
+                {"as": 0, "path": [[64, 17], [64, 16], [64, 15]], "concurrent": True},
+                {"as": 1, "path": [[64, 17], [64, 16], [64, 15]], "concurrent": True},
+                {"as": 2}, {"as": 0}, {"as": 1, "look": "you"}]})
+    m = maps.get("HOENN_METEOR_FALLS")
+    if m and len(m.get("floors") or []) > 1:
+        # Meteor Falls' upper room (ORAS zone 72 script 1): Steven with the Draconids' elder. She tells of Rayquaza and the
+        # first Mega Evolution, and of the Lorekeeper - Zinnia, who taught the team to wake the ancient ones.
+        m["floors"][1].setdefault("scenes", []).append({
+            "trigger": {"zone": [8, 4, 12, 5]}, "condition": ["delta_space_center_plan", "not:delta_draconid_story"],
+            "flag": "delta_draconid_story", "oras": [72, 1], "cast": [
+                {"sheet": "em_134.png", "from": [10, 3], "to": [10, 3], "face": "l", "emote": True, "stay": True,
+                 "lines": ["Steven: {player_name}, over here."]},
+                {"you": [[9, 4], [9, 3]], "face": "r"},
+                {"as": 0, "face": "r", "lines": ["Steven: This is an elder of the Draconids - the people who keep the story of Mega Evolution."]},
+                {"person": "AN OLD WOMAN", "lines": [
+                    "Elder: Long ago, whenever disaster came to Hoenn, Rayquaza came down and saved us.",
+                    "Elder: Our Lorekeeper made a wish before a stone that shone like a rainbow, and Rayquaza was wrapped in light...",
+                    "Elder: ...and it changed. Strong enough to stand against even the ancient ones. Later, people called it Mega Evolution.",
+                    "Elder: Today's Lorekeeper is Zinnia. It was she who taught {team} how to wake the ancient Pok\u00e9mon...",
+                    "Elder: ...so that Rayquaza would come - and stop the falling star."]},
+                {"as": 0, "lines": ["Steven: Zinnia did that? Knowing how many people the ancient ones could hurt?"]},
+                {"person": "AN OLD WOMAN", "lines": [
+                    "Elder: The world keeps its balance. Even your plan asks something in return, young man.",
+                    "Elder: And Zinnia will hold to hers until the very end - even if it costs her own life."]},
+                {"as": 0, "lines": ["Steven: ...I need to think about this. I'm going back to Devon, {player_name}."]},
+                {"as": 0, "path": [[10, 4], [9, 4], [9, 5], [9, 6], [9, 7]]}, {"as": 0}]})
+    m = maps.get("RUSTBORO_CITY")
+    if m:
+        # Devon (after Meteor Falls): a scientist runs out with the team's grunts on his heels. Beat all three; then he tells
+        # you they took the dimensional shifter - the Link Cable's control device - to the Space Center.
+        m.setdefault("scenes", []).append({
+            "trigger": {"zone": [7, 16, 24, 25]}, "condition": ["delta_draconid_story", "not:delta_devon_raid_seen"],
+            "flag": "delta_devon_raid_seen", "cast": [
+                {"sheet": "em_46.png", "from": [11, 15], "path": [[11, 16], [11, 17]], "emote": True, "look": "you", "lines": [
+                    "Scientist: Help! Somebody help! {team} burst into Devon!"]},
+                {"person": "Team Magma Grunt (Devon 1)", "lines": ["Grunt: Out of the way! Orders from the top!"]},
+                {"person": "Team Aqua Grunt (Devon 1)", "lines": ["Grunt: Out of the way! Orders from the top!"]}]})
+        m["scenes"].append({
+            "trigger": {"zone": [0, 0, 40, 40]}, "condition": ["h4_rustboro_city_delta_grunt_1", "h4_rustboro_city_delta_grunt_2",
+                                                                "h4_rustboro_city_delta_grunt_3", "not:delta_shifter_stolen"],
+            "flag": "delta_shifter_stolen", "cast": [
+                {"sheet": "em_46.png", "from": [11, 15], "to": "player", "stay": True, "lines": [
+                    "Scientist: Thank you! But it's too late - one of them got away with the dimensional shifter.",
+                    "Scientist: It controls the Link Cable! Without it the rocket plan can't work.",
+                    "Scientist: I think they're heading for the Space Center in Mossdeep - and Steven's there!"]},
+                {"as": 0, "path": [[11, 16], [11, 15]]}, {"as": 0}]})
+
+
+def _delta_c(maps):
+    """G12 bundle C (12-14): the Delta Episode from the hideout to Sky Pillar's five floors (ORAS zone 97 script 1, the
+    Space Center, Sootopolis zone 20, Route 131 zone 60, Sky Pillar zone 176). Lines in our own words."""
+    m = maps.get("HOENN_TEAM_HIDEOUT")
+    if m and len(m.get("floors") or []) > 2:
+        # The leader's room (ORAS zone 97 script 1): Zinnia has just beaten this version's leader; she snatches his Key
+        # Stone, tells you to follow her to the old sealed tower and goes. The leader has his admin hand you his Mega Stone,
+        # then Steven calls. ORAS's room onto B2F's east room, round the spot Matt stood in.
+        f2 = m["floors"][2]
+        for ver, stone, name in (("OMEGA_RUBY", "CAMERUPTITE", "Cameruptite"), ("ALPHA_SAPPHIRE", "SHARPEDONITE", "Sharpedonite")):
+            f2.setdefault("scenes", []).append({
+                "trigger": {"zone": [15, 2, 33, 9]}, "condition": ["delta_shifter_crushed", "hoenn_version:" + ver, "not:delta_hideout_keystone"],
+                "flag": "delta_hideout_keystone", "oras": [97, 1], "cast": [
+                    {"sheet": "@leader", "from": [24, 12], "to": [24, 12], "face": "u", "stay": True, "look": [24, 11]},
+                    {"sheet": "@admin_a", "from": [26, 12], "to": [26, 12], "face": "l", "stay": True, "concurrent": True},
+                    {"sheet": "g5_zinnia.png", "from": [24, 11], "to": [24, 11], "face": "d", "stay": True, "concurrent": True},
+                    {"sheet": "mon:293", "from": [25, 11], "to": [25, 11], "face": "d", "stay": True, "concurrent": True},
+                    {"as": 0, "lines": ["{leader}: Ngh... Beaten - by her?!"]},
+                    {"as": 2, "lines": ["Zinnia: And the winner is... me! Nice work, Aster."]},
+                    {"as": 3, "cry": 293, "lines": ["Aster: Murrr! Murrr!"]},
+                    {"as": 2, "face": "u", "emote": True, "lines": [
+                        "Zinnia: Oh, hey, {player_name}! Don't just stand there - come say hi."]},
+                    {"as": 0, "emote": True, "lines": ["{leader}: You?! What are you doing here?"]},
+                    {"as": 2, "face": "d", "lines": [
+                        "Zinnia: A minute too late, I'm afraid.",
+                        "Zinnia grabbed the Key Stone from {leader}!"]},
+                    {"as": 1, "emote": True, "lines": ["{admin}: {leader}! Are you all right?"]},
+                    {"as": 2, "face": "u", "lines": [
+                        "Zinnia: That's every piece, Aster. Now we can call Rayquaza down.",
+                        "Zinnia: Come after me, {player_name}. I'll be at the old tower that's been sealed since ancient times.",
+                        "Zinnia: Don't know it? Ask your old Champion. See you there!"]},
+                    {"as": 2, "path": [[23, 11], [20, 11], [17, 11], [16, 11]]},
+                    {"as": 3, "path": [[25, 10], [21, 10], [17, 10], [16, 10]], "concurrent": True},
+                    {"as": 2}, {"as": 3},
+                    {"as": 0, "face": "u", "lines": [
+                        "{leader}: Hmph. What use is a Mega Stone without a Key Stone to go with it?",
+                        "{leader}: {admin}. Give the kid my " + name + "."]},
+                    {"as": 1, "face": "u", "lines": [
+                        "{admin}: ...Are you sure? ...All right. Here."],
+                     "event": {"lines": ["You received the " + name + "!"], "gift_item": {stone: 1}}},
+                    {"as": 0, "lines": [
+                        "{leader}: That woman is no ordinary Trainer. Whatever she's after, you're the one who can stop her."]},
+                    {"you_by": [], "lines": [
+                        "Your PokeNav Plus rings: an Entry Call!",
+                        "Steven: {player_name}! Are you all right? ...She took the Key Stone, and spoke of an old sealed tower?",
+                        "Steven: I think I see now. Meet me at the Space Center in Mossdeep."]}]})
+    m = maps.get("HOENN_SPACE_CENTER")
+    if m and len(m.get("floors") or []) > 1:
+        # Steven again on 2F: only a Lorekeeper can open Sky Pillar - and Wallace is one. Find him at the Cave of Origin.
+        m["floors"][1].setdefault("scenes", []).append({
+            "trigger": "enter", "condition": ["delta_hideout_keystone", "not:delta_lorekeeper_told"], "flag": "delta_lorekeeper_told",
+            "cast": [
+                {"sheet": "em_134.png", "from": [14, 4], "to": "player", "stay": True, "lines": [
+                    "Steven: Thank you for coming, {player_name}. The tower Zinnia spoke of must be Sky Pillar.",
+                    "Steven: It has been sealed for ages. Only a Lorekeeper - one who keeps the old knowledge - can open it.",
+                    "Steven: Wallace is one of them. He should be at the Cave of Origin in Sootopolis City.",
+                    "Steven: I'll stay here with the professor and work on another way to stop the meteoroid. Zinnia is yours. Good luck!"]},
+                {"as": 0, "path": [[14, 3], [14, 4], [14, 5]]}, {"as": 0}]})
+    m = maps.get("SOOTOPOLIS_CITY")
+    if m:
+        # Outside the Cave of Origin (ORAS zone 20 script 1): Wallace, of Sootopolis's old line, will open Sky Pillar for
+        # you - an altar to Rayquaza on one of Route 131's islets - and goes ahead.
+        m.setdefault("scenes", []).append({
+            "trigger": {"zone": [21, 5, 33, 9]}, "condition": ["delta_lorekeeper_told", "not:delta_wallace_sootopolis"],
+            "flag": "delta_wallace_sootopolis", "oras": [20, 1], "cast": [
+                {"sheet": "g5_hoenn_wallace.png", "from": [25, 3], "to": "player", "emote": True, "stay": True, "lines": [
+                    "Wallace: {player_name}. Steven told me you'd come.",
+                    "Wallace: My family descends from Sootopolis's first people. I can open the way into Sky Pillar for you.",
+                    "Wallace: The tower is an altar raised to Rayquaza. Only the Draconids know how to call it down.",
+                    "Wallace: It stands on a small islet on Route 131. I'll go ahead and break the seal - follow when you're ready."]},
+                {"as": 0, "path": [[25, 4], [25, 3]]}, {"as": 0}]})
+    m = maps.get("HOENN_SKY_PILLAR")
+    if m and len(m.get("floors") or []) > 6:
+        # Sky Pillar 1F-5F (ORAS zone 176): Zinnia waits on each floor and tells the next part of the Draconids' story,
+        # then climbs on ahead. ORAS's one tall room onto Emerald's five small floors.
+        chapters = [
+            (2, {"zone": [9, 2, 13, 6]}, [10, 3], [[10, 2]], [
+                "Zinnia: Long ago, the world brimmed with energy, and Primal Groudon and Primal Kyogre fought over it without end.",
+                "Zinnia: People could only watch as disaster followed disaster.",
+                "Zinnia: Then a rain of meteoroids fell from the dark beyond the sky - onto a waterfall where a tribe of dragon tamers lived..."]),
+            (3, {"zone": [0, 2, 4, 6]}, [2, 4], [[2, 3], [2, 2], [3, 2]], [
+                "Zinnia: The fallen stones shone like rainbows, as if alive. Drawn by that light, a Pokemon glowing emerald came down from the heavens.",
+                "Zinnia: Rayquaza. It overpowered both Primal Pokemon, and peace returned. The people called it their savior.",
+                "Zinnia: A thousand years on, a far bigger meteoroid struck the sea. The crater it left became Sootopolis."]),
+            (4, {"zone": [10, 2, 13, 5]}, [12, 3], [[12, 2], [11, 2]], [
+                "Zinnia: That strike split the land, and natural energy poured out. The Primal pair woke again, hungry for it.",
+                "Zinnia: The people remembered, and wished for the emerald Pokemon. The great Meteorite in Sootopolis blazed like a Key Stone.",
+                "Zinnia: Rayquaza came again - and as the people prayed, it changed, wrapped in light, into a form beyond anything known."]),
+            (5, {"zone": [2, 2, 6, 3]}, [4, 2], [[3, 2]], [
+                "Zinnia: Its golden streamers filled the sky. The wind and emerald light drained the Primal pair, and they sank away into land and sea.",
+                "Zinnia: A tall stranger from a distant land saw it all, and named it Delta - born of the world's turmoil, calming it through people's wishes and the stones.",
+                "Zinnia: So the Draconids built this tower to hold the rainbow stone, and painted their history on its walls."]),
+            (6, {"zone": [10, 2, 13, 4]}, [12, 3], [[11, 3], [10, 3], [10, 2]], [
+                "Zinnia: A thousand years of peace followed. But the Draconids knew their history turns in circles.",
+                "Zinnia: They foretold another meteoroid - bigger than any before, big enough to end the world.",
+                "Zinnia: The Lorekeepers' answer: call Rayquaza down before it strikes. That's why I'm here."])]
+        for n, (fl, trig, at, way, lines) in enumerate(chapters, 1):
+            flag = "delta_pillar_ch%d" % n
+            m["floors"][fl].setdefault("scenes", []).append({
+                "trigger": trig, "condition": ["delta_wallace_131", "not:" + flag] + (["delta_pillar_ch%d" % (n - 1)] if n > 1 else []),
+                "flag": flag, "oras": [176, n], "cast": [
+                    {"sheet": "g5_zinnia.png", "from": at, "to": at, "face": "d", "stay": True, "look": at, "lines": lines},
+                    {"as": 0, "path": way}, {"as": 0, "look": "you"}]})
+
+
+
+def _delta_d(maps):
+    """G12 bundle D (12-14): the Sky Pillar's apex, in ORAS's order (Walkthrough Part 23): Zinnia and Aster under the meteor
+    shower, she knocks you out and calls Rayquaza; it can't Mega Evolve until your Meteorite Shard lights up and it swallows
+    it; it tests you (SUMMON RAYQUAZA); Zinnia teaches it Dragon Ascent and battles you; then the ride into space
+    (src/states/delta_ride.py) and Deoxys; back on top, the ending (src/states/delta_ending.py). ORAS zone 181's scenes onto
+    Emerald's top floor (floor 7)."""
+    m = maps.get("HOENN_SKY_PILLAR")
+    if not m or len(m.get("floors") or []) < 8:
+        return
+    top = m["floors"][7]
+    top.setdefault("scenes", []).append({
+        "trigger": {"zone": [9, 10, 19, 12]}, "condition": ["delta_pillar_ch5", "not:delta_apex_scene"],
+        "flag": "delta_apex_scene", "oras": [181, 4], "cast": [
+            {"sheet": "g5_zinnia.png", "from": [14, 6], "to": [14, 6], "face": "u", "stay": True, "look": [14, 7]},
+            {"sheet": "mon:293", "from": [13, 6], "to": [13, 6], "face": "u", "stay": True, "concurrent": True},
+            {"as": 0, "lines": ["Streaks of light cross the night sky - the meteor shower has begun."]},
+            {"as": 0, "lines": [
+                "Zinnia: Pretty, isn't it? I used to watch these with someone. My very first Aster.",
+                "Zinnia: Some things you lose, you never get back. I'm not letting this world be one of them."]},
+            {"as": 1, "cry": 293, "lines": ["Aster: Murrr..."]},
+            {"as": 0, "face": "d", "emote": True, "lines": [
+                "Zinnia: Sorry, {player_name}. This next part is mine alone. Aster - Hyper Voice!"]},
+            {"as": 1, "shake": True, "lines": ["A roaring blast of sound! Everything goes dark..."]},
+            {"as": 0, "lines": ["...When you come to, Zinnia is kneeling before the altar."]},
+            {"as": 0, "face": "u", "lines": [
+                "Zinnia: Lord of the sky, guardian of this land - hear me! The Lorekeeper calls you!"]},
+            {"sheet": "mon:384", "from": [14, 2], "to": [14, 4], "face": "d", "stay": True, "cry": 384, "shake": True},
+            {"as": 0, "emote": True, "lines": [
+                "Zinnia: You came...! Now, Rayquaza - Mega Evolve! Stop the meteoroid!"]},
+            {"as": 0, "lines": ["Rayquaza only looks down at her. Nothing happens."]},
+            {"as": 0, "lines": [
+                "Zinnia: No... The stones inside it have faded after all these centuries. It can't change any more...",
+                "Zinnia: Then everything I've done... was for nothing."]},
+            {"as": 0, "lines": ["Your Meteorite Shard starts to glow, bright as a Key Stone!"]},
+            {"as": 2, "emote": True, "cry": 384, "shake": True, "lines": ["Rayquaza swooped down and swallowed the glowing shard!"]},
+            {"as": 0, "face": "d", "emote": True, "lines": [
+                "Zinnia: The power's back in it - I can feel it! Ha... of course it was you, {player_name}.",
+                "Zinnia: But Rayquaza won't fly for just anyone. It wants to see what you're made of. Show it!"]},
+            {"as": 2}, {"as": 0, "path": [[13, 6]], "face": "d"}, {"as": 1}]})
+    top["scenes"].append({
+        "trigger": {"zone": [9, 4, 19, 17]}, "condition": ["rayquaza_awakened", "not:delta_dragon_ascent"],
+        "flag": "delta_dragon_ascent", "oras": [181, 5], "cast": [
+            {"sheet": "g5_zinnia.png", "from": [13, 6], "to": "player", "emote": True, "stay": True, "lines": [
+                "Zinnia: It chose you. ...Good. I knew it would.",
+                "Zinnia: One last thing I can give it - the move the Draconids kept for it alone. Hold still, Rayquaza."],
+             "event": {"teach": {"384": {"move": "DRAGON-ASCENT", "replace": "FLY"}}}},
+            {"as": 0, "lines": [
+                "Zinnia: Dragon Ascent. It'll carry the two of you past the sky.",
+                "Zinnia: Now - the last duty of the last Lorekeeper. Let me see you ride that power. Battle me!"]}],
+        "event": {"flag": "delta_zinnia_defeated", "battle": {
+            "name": "Lorekeeper Zinnia", "class": "ROCKET_LEADER", "sprite": "zinnia.png", "team": [706, 697, 334, 715, 373],
+            "levels": [60, 60, 60, 60, 62], "is_boss_battle": True, "rewards": {"balls": 10},
+            "movesets": {"706": ["DRAGON-PULSE", "MUDDY-WATER", "ICE-BEAM", "THUNDERBOLT"], "697": ["DRAGON-CLAW", "EARTHQUAKE", "STONE-EDGE", "CRUNCH"],
+                         "334": ["DRAGON-PULSE", "FLAMETHROWER", "HYPER-VOICE", "MOONBLAST"], "715": ["DRAGON-PULSE", "AIR-SLASH", "SHADOW-BALL", "SUPER-FANG"],
+                         "373": ["DRAGON-CLAW", "FIRE-FANG", "THUNDER-FANG", "CRUNCH"]},
+            "dialogue": {"player_won": ["Zinnia: Ha! That's the power that'll save Hoenn. I'm sure of it now."],
+                         "player_lost": ["Zinnia: Shake it off. The sky's still waiting for you."]}}}})
+    top["scenes"].append({   # (back from Deoxys: the ending - Zinnia's letter, the montage, the meteor shower, home; on Omega
+        "trigger": {"zone": [0, 0, 40, 40]}, "condition": ["delta_episode_cleared", "not:delta_ending_seen"],   #  Ruby's 3D stages
+        "flag": "delta_ending_seen", "cast": [                                                                  #  with our 2D people,
+            {"sheet": "mon:293", "from": [13, 6], "to": "player", "emote": True, "stay": True, "lines": [         #  Jordan via the hub)
+                "Rayquaza set you down gently on the top of Sky Pillar, and flew off into the clear sky."]}],
+        "event": {"minigame": "delta_ending"}})
 
 def apply(maps):
     _slateport_sub(maps)

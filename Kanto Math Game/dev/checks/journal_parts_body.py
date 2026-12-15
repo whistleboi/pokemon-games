@@ -237,12 +237,12 @@ for _f in ("galactic_lake_acuity_cleared", "sinnoh_storage_door_open"):
 print("Into the goal place by the part its way-point is in, before you've been there (J7, 12-11: Hoenn's Delta Episode, no stand-in steps)")
 guide.WALKED_REGIONS |= {"HOENN"}
 story.enter_region("HOENN")
-for _f in ("beat_hoenn_champion", "delta_matt_mossdeep"):
+for _f in ("beat_hoenn_champion", "delta_shifter_crushed", "delta_hideout_keystone", "delta_lorekeeper_told", "delta_wallace_sootopolis"):
     story.story_flags[_f] = True
 kit("HM_SURF", "HM_DIVE")
 _d1 = next(m for m in g.loader.area_data["JOURNAL_MISSIONS"] if m["id"] == "hoenn_d1")
 check(not any(str(s_.get("label", "")).startswith("To Route") for s_ in _d1.get("steps") or []), "hoenn_d1 has no stand-in sea steps")
-_wal = next(s_ for s_ in _d1["steps"] if s_.get("label") == "Wallace")
+_wal = next(s_ for s_ in _d1["steps"] if s_.get("label") == "Wallace" and s_.get("area") == "HOENN_ROUTE_131")   # (G12 C: Sootopolis has a Wallace step too)
 _gt = guide.step_ways(g, "HOENN_ROUTE_131", _wal)
 check(bool(_gt), f"the table tells Wallace's part of Route 131 ({sorted(_gt or ())})")
 _tracked = getattr(story, "tracked_mission", None)
@@ -259,7 +259,7 @@ _ok131 = bool(_sp) and (not _out or (bool(_ld) and any(tuple(e[:3]) in _gt for e
 check(_ok131, f"Route 130's lower sea: the marker leads round (by the seabed) to a way into Route 131 that lands by Wallace, not out into"
               f" the pocket ({_sp}, lands {_ld}; till 12-11: out at (0, 22), in, and back)")
 story.tracked_mission = _tracked
-for _f in ("beat_hoenn_champion", "delta_matt_mossdeep"):
+for _f in ("beat_hoenn_champion", "delta_shifter_crushed", "delta_hideout_keystone", "delta_lorekeeper_told", "delta_wallace_sootopolis"):
     story.story_flags.pop(_f, None)
 
 print("Mt. Coronet's Route 211 sides on the way north (sinnoh_m12): the marker heads for the Strength boulder toward Route 216")

@@ -3,19 +3,13 @@ The region hook {"world": "alola_gaps", <key>: ...}; the map people are dev/buil
 
 G1 (Tip A):
     hyper        Mr. Hyper in Hau'oli's Shopping Mall (USUM: after the title): a Bottle Cap trains one stat of a Lv. 100
-                 Pokemon to the top, a Gold Bottle Cap every stat. (The Bag's own use of the caps stays: it's shared with
-                 the regions that give them.)
+                 Pokemon to the top, a Gold Bottle Cap every stat - src/world/hyper_training.py, shared by every region
+                 (12-14: the caps work only there, never from the Bag).
     totem_gift   {"id", "level"}: Samson Oak's prize, a Totem-sized Pokemon (Pokemon.make_totem).
     photo        the Alola Photo Club's studio: a Pokemon, a backdrop and a pose; the photo is shown and saved as a picture
                  (src/states/photo_club.py).
 """
-STATS = (("HP", "HP"), ("ATTACK", "Attack"), ("DEFENSE", "Defense"), ("SPATK", "Sp. Atk"), ("SPDEF", "Sp. Def"),
-         ("SPEED", "Speed"))
-HYPER_LEVEL = 100
-
-
-def _ivs(p):
-    return p.__dict__.get("ivs") or {k: 15 for k, _l in STATS}
+HYPER_LEVEL = 100   # (the shared rule's: hyper_training.RULES)
 
 
 def _pick(state, title, rows, chose, lines):
@@ -26,50 +20,9 @@ def _pick(state, title, rows, chose, lines):
 
 
 def _hyper(state, ev, lines, show):
-    game, story = state.game, state.game.story_manager
-    who = "Mr. Hyper"
-    team = [p for p in story.player_team if p is not None and not getattr(p, "is_egg", False)]
-    rows = [(f"{p.display_name} Lv {p.level}", i) for i, p in enumerate(team)]
-
-    def train(p, stat):
-        inv = story.inventory
-        ivs = dict(_ivs(p))
-        before = p.get_max_hp()
-        if stat == "ALL":
-            inv["GOLD_BOTTLE_CAP"] = inv.get("GOLD_BOTTLE_CAP", 0) - 1
-            ivs = {k: 31 for k in ivs}
-            said = f"{p.display_name}'s every stat is as strong as it can be!"
-        else:
-            inv["BOTTLE_CAP"] = inv.get("BOTTLE_CAP", 0) - 1
-            ivs[stat] = 31
-            said = f"{p.display_name}'s {dict(STATS)[stat]} is as strong as it can be!"
-        for k in ("BOTTLE_CAP", "GOLD_BOTTLE_CAP"):
-            if inv.get(k, 0) <= 0:
-                inv.pop(k, None)
-        p.ivs = ivs
-        p.current_hp = min(p.get_max_hp(), p.current_hp + max(0, p.get_max_hp() - before))
-        show([f"{who}: HYPER TRAINING! Hup! Hup! HUUUP!", said, f"{who}: Hyper Training complete!"])
-
-    def chose(i):
-        if i is None:
-            return show([f"{who}: Come back when you're ready for some HYPER training!"])
-        p = team[i]
-        if int(p.level) < HYPER_LEVEL:
-            return show([f"{who}: {p.display_name} isn't Lv. {HYPER_LEVEL} yet! Hyper Training is only for Pokemon at the top!"])
-        ivs = _ivs(p)
-        if all(v >= 31 for v in ivs.values()):
-            return show([f"{who}: {p.display_name} is already as strong as it can be! Nothing left to train!"])
-        bc, gc = story.inventory.get("BOTTLE_CAP", 0), story.inventory.get("GOLD_BOTTLE_CAP", 0)
-        if bc <= 0 and gc <= 0:
-            return show([f"{who}: No Bottle Caps? No HYPER training! Bring me a Bottle Cap!"])
-        opts = [(f"{label} - Bottle Cap", k) for k, label in STATS if ivs.get(k, 0) < 31] if bc > 0 else []
-        if gc > 0:
-            opts.append(("Every stat - Gold Bottle Cap", "ALL"))
-        _pick(state, "WHICH STAT?", opts, lambda s: show([f"{who}: Changed your mind?"]) if s is None else train(p, s),
-              [f"{who}: Which stat shall we take to the top?"])
-
-    _pick(state, "WHICH POKEMON?", rows, chose,
-          list(lines or [f"{who}: I am Mr. Hyper! Give me a Bottle Cap and I'll HYPER train a Lv. {HYPER_LEVEL} Pokemon!"]))
+    """Mr. Hyper: the shared Hyper Training (src/world/hyper_training.py), Alola's rule."""
+    from src.world import hyper_training
+    return hyper_training.run(state, "ALOLA", lines, show)
 
 
 def _totem_gift(state, ev, lines, show):

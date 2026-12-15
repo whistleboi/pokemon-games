@@ -160,7 +160,7 @@ _new = [t for i in ("raids", "dynamax", "gmax", "lair", "wilds") for tier in _gf
 check(not (set(_new) & _used), f"the new Feats' TMs aren't handed out on Galar's maps ({sorted(set(_new) & _used)})")
 story.starting_region = "GALAR"
 story.enter_region("GALAR")
-_tt = set(tutors.tutor_tms(g))
+_tt = set(tutors.tutor_tms(g, "GALAR"))   # (Galar's own: with no area set the current region reads as Hoenn, 12-14)
 check(not (set(_new) & _tt), f"nor taught by Galar's tutors ({sorted(set(_new) & _tt)})")
 _code = {"raids": ("src/states/battle.py", '"raids"'), "gmax_caught": ("src/states/battle.py", '"gmax_caught"'),
          "dynamax": ("src/states/battle_gimmicks.py", '"dynamax"'), "lair_runs": ("src/world/max_lair.py", '"lair_runs"')}

@@ -112,6 +112,9 @@ FIELD = {
     "POKE_RADAR": {"radar": True, "keep": True, "price": 0, "text": "Use it in tall grass: patches nearby shake, and rare Pokemon may jump out. Keep meeting the same kind to build a chain. It charges as you walk."},
     "VS_SEEKER": {"seeker": True, "keep": True, "price": 0, "text": "Use it out on a route: trainers you've beaten today may want a rematch. It recharges as you walk."},
     "C_GEAR": {"cgear": True, "keep": True, "price": 0, "text": "Black 2's C-Gear: off to the Entralink from routes and towns, your Pass Powers, a Funfest Mission's progress."},   # (12-13: src/world/funfest.py)
+    "O_POWERS": {"world_item": "kalos_opowers", "keep": True, "price": 0, "text": "X's O-Powers: use one from the energy gauge - Capture, Exp. Point, Encounter and more, from Mr. Bonding."},   # (12-14: src/world/kalos_opowers.py)
+    "ROTOM_CATALOG": {"world_item": "galar_rotom", "keep": True, "price": 0, "text": "A catalog of appliances Rotom can slip into. Pick one and a Rotom in your team changes form."},   # (Galar G3 12-14: src/world/galar_rotom.py)
+    "HOLO_CASTER": {"holo": True, "keep": True, "price": 0, "text": "X's Holo Caster: the Holo Clips you've been sent, kept to watch again."},   # (12-14: kalos_story.holo_caster)
     "MEDAL_BOX": {"medals": True, "keep": True, "price": 0, "text": "A box for the Medals Mr. Medal gives you. Open it to see them."},   # (B2W2's Medal Rally, starter set: src/world/medals.py; 11-20)
 }
 BALL_PRICES = {"POKE_BALLS": 1000, "GREAT_BALL": 600, "ULTRA_BALL": 800, "PREMIER_BALL": 20, "NET_BALL": 1000,
@@ -634,9 +637,9 @@ MORE_ITEMS = {**{k: {"price": 20000, "text": (f"Its scent gives a Pokemon a {n.t
                                                f"{_STAT_LABEL[s[0]]}, less {_STAT_LABEL[s[1]]}." if s else
                                                "Its scent makes a Pokemon's stats grow evenly: none raised or lowered.")}
                  for k, n in MINTS.items() for s in [NATURE_STATS[n]]},
-              "BOTTLE_CAP": {"price": 20000, "text": "A shiny cap. It raises a Pokemon's weakest gene (IV) all the way."},
+              "BOTTLE_CAP": {"price": 20000, "text": "A shiny cap. Trade it to a Hyper Training master to train one stat of a top-level Pokemon all the way."},
               # (12-10 Paldea final pass: the Ace Tournament's prize and a Terarium ball; also the Battle Tree's 50-win prize (Alola) - every gene to the top)
-              "GOLD_BOTTLE_CAP": {"price": 60000, "text": "A dazzling gold cap. It raises all of a Pokemon's genes (IVs) all the way."},
+              "GOLD_BOTTLE_CAP": {"price": 60000, "text": "A dazzling gold cap. Trade it to a Hyper Training master to train every stat of a top-level Pokemon all the way."},
               "SWEET_APPLE": {"price": 2200, "text": "A very sweet apple. Give it to Applin and it evolves into Appletun."},
               "TART_APPLE": {"price": 2200, "text": "A very sour apple. Give it to Applin and it evolves into Flapple."},
               # (12-10, Kitakami / Blueberry: Mossfell Confluence's stall sells the apple at $500; the School Store
@@ -653,8 +656,11 @@ def nature_mult(pokemon, stat):
     return natures.mult(pokemon, stat)
 
 
+CAPS = ("BOTTLE_CAP", "GOLD_BOTTLE_CAP")   # (kept as items; Hyper Training only - not used from the Bag)
+
+
 def use_more(game, pokemon, item):
-    """(worked, line): a Mint or a Bottle Cap on a Pokemon (the Ability Capsule: use_ability_item)."""
+    """(worked, line): a Mint on a Pokemon (a Bottle Cap: Hyper Training only) (the Ability Capsule: use_ability_item)."""
     who = getattr(pokemon, "display_name", "It")
     if item in MINTS:   # (its nature stays; its stats grow as the Mint's nature's - no effect if they already do)
         from src.pokemon import natures
@@ -664,25 +670,8 @@ def use_more(game, pokemon, item):
         pokemon.mint = nature
         return True, (f"{who} took in the scent. Its stats will grow as a {nature.title()} nature's!" if natures.stats_of(nature)
                       else f"{who} took in the scent. Its stats will grow evenly!")
-    if item == "GOLD_BOTTLE_CAP":   # (every IV at once: the Battle Tree's 50-win prize in Ultra Sun / Ultra Moon)
-        ivs = pokemon.__dict__.get("ivs") or {k: 15 for k in ("HP", "ATTACK", "DEFENSE", "SPATK", "SPDEF", "SPEED")}
-        if all(v >= 31 for v in ivs.values()):
-            return False, "It won't have any effect."
-        before = pokemon.get_max_hp()
-        pokemon.ivs = {k: 31 for k in ivs}
-        pokemon.current_hp = min(pokemon.get_max_hp(), pokemon.current_hp + pokemon.get_max_hp() - before)
-        return True, f"{who}'s genes all grew as strong as they can be!"
-    if item == "BOTTLE_CAP":
-        ivs = pokemon.__dict__.get("ivs") or {k: 15 for k in ("HP", "ATTACK", "DEFENSE", "SPATK", "SPDEF", "SPEED")}
-        low = min(ivs, key=lambda k: ivs[k])
-        if ivs[low] >= 31:
-            return False, "It won't have any effect."
-        before = pokemon.get_max_hp()
-        ivs[low] = 31
-        pokemon.ivs = ivs
-        if low == "HP":
-            pokemon.current_hp = min(pokemon.get_max_hp(), pokemon.current_hp + pokemon.get_max_hp() - before)
-        return True, f"{who}'s {_STAT_LABEL[low]} grew as strong as it can be!"
+    if item in CAPS:   # (12-14: a Bottle Cap works only traded to a Hyper Training master - src/world/hyper_training.py)
+        return False, "It can't be used from the Bag. Trade it to a Hyper Training master!"
     return False, "It won't have any effect."
 
 
@@ -738,6 +727,8 @@ OTHER_TEXT = {
     "RIBBON_LEGEND": "The Legend Ribbon: beat Red on Mt. Silver and every Pokemon on the team wears it (a reward, not a Bag item).",
     "MAX_MUSHROOMS": "Rare mushrooms from the Max Raid dens. Cook three into Max Soup and a Pokemon that can Gigantamax gains the Gigantamax Factor.",
     "DYNITE_ORE": "A glowing ore from the Max Lair. The scientist there trades items for it.",
+    "GALARICA_TWIG": "A twig from a Galarica tree on the Isle of Armor. Woven together, they make a Cuff or a Wreath.",   # (Galar G3 12-14)
+    "OLD_LETTER": "A letter written long ago. Paula in Hammerlocke asked you to take it to her great-grandad Frank in Ballonlea.",   # (Galar G3 12-14)
     "WOODEN_CROWN": "An old wooden crown, worn and weathered. It belongs on the statue in Freezington.",
     "LEGENDARY_CLUE_1": "Peony's first clue: the King of Bountiful Harvests, said to have lived in Freezington.",
     "LEGENDARY_CLUE_2": "Peony's second clue: giant Pokemon said to sleep in ancient ruins around the tundra.",
@@ -769,6 +760,7 @@ OTHER_TEXT = {
     "INDIGO_STYLE_CARD": "Blueberry Academy's uniform and student card, from Director Cyrano.",
     "SCARLET_BOOK": "A record of an expedition into the Great Crater of Paldea. A name is scrawled on it in a child's hand.",
     "VIOLET_BOOK": "A record of an expedition into the Great Crater of Paldea. A name is scrawled on it in a child's hand.",
+    "BRIARS_BOOK": "Briar's own account of the expedition into the Area Zero Underdepths: The Hidden Treasure of Area Zero.",
     "ZYGARDE_CELL": "A Cell of Zygarde. Collect them in the Zygarde Cube to put Zygarde together.",
     "ZYGARDE_CUBE": "A case that stores Zygarde Cells and Cores, and teaches Zygarde new moves.",
     "UP_GRADE": "A clear little device. Give it to Porygon and it evolves into Porygon2.",
@@ -958,6 +950,8 @@ STORY_TEXT = {
     "COIN_CASE": "A case for Game Corner coins.",
     "CONTEST_PASS": "Lets you enter Pokemon Contests.",
     "DEVON_SCOPE": "A scope that shows Pokemon you can't see.",
+    "METEORITE_SHARD": "A glowing shard of an old meteorite. Rayquaza is drawn to its power.",
+    "PAIR_OF_TICKETS": "Two tickets to watch the meteor shower at the Mossdeep Space Center.",
     "SILPH_SCOPE": "A scope that shows ghosts for what they really are.",
     "DIPLOMA": "Proof that you completed the Pokedex.",
     "DIVE_GEAR": "Gear for diving under deep water.",

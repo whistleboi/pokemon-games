@@ -114,8 +114,8 @@ _bt = [s["battle"] for s in _st if s.get("battle")]
 check(len(_bt) == 3 and [b["team"][0] for b in _bt] == [239, 125, 777] and _bt[2]["totem"]["aura"] == {"DEF": 2}
       and _bt[2]["totem"]["ally"]["id"] == 227 and _bt[2]["totem"]["ally2"]["id"] == 702,
       "Sophocles' trial: Elekid, Electabuzz, Totem Togedemaru (aura +2 Def, Skarmory / Dedenne)")
-check(sum(1 for s in _st if s.get("quiz")) == 3 and any((s.get("gift_item") or {}).get("ELECTRIUM_Z") for s in _st),
-      "three Charjabug lines as math questions; the Electrium Z")
+check(sum(1 for s in _st if s.get("lights")) == 3 and any((s.get("gift_item") or {}).get("ELECTRIUM_Z") for s in _st),
+      "three rounds of the lights-out screen (gap G5); the Electrium Z")
 
 print("6) wild Pokemon and music")
 for key, sid in (("ALOLA_ROUTE_10", "674"), ("MALIE_GARDEN", "752"), ("MOUNT_HOKULANI", "605")):

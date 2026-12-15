@@ -248,7 +248,8 @@ _k = _ne["event"]["berry_pile"]["key"]
 story.story_flags.pop(_k, None); story.story_flags.pop(_k + "_ever", None)
 story.inventory["LIECHI_BERRY"] = story.inventory["COBA_BERRY"] = 0
 cur = side(town("PONI_WILDS", _near), _ne["event"])
-check(story.inventory.get("LIECHI_BERRY") == 1 and isinstance(cur, WildBattleState) and cur.opponent_pokemon.id == 739
+from src.states.battle_many import SosBattleState as _Sos   # (gap G9: a wild one in Alola may call for help)
+check(story.inventory.get("LIECHI_BERRY") == 1 and isinstance(cur, (WildBattleState, _Sos)) and cur.opponent_pokemon.id == 739
       and 41 <= cur.opponent_pokemon.level <= 44, f"the first pick: the big pile's Liechi Berry, and a Crabrawler leaps out ({said[-2:]})")
 import random as _rnd
 _choice = _rnd.choice

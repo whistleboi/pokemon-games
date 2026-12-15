@@ -1,6 +1,7 @@
 """The Journal as a Quest Book (Jordan, 11-22; kanto_handoff/QUEST_BOOK_DESIGN.md): STORY (arcs and chapters), SIDE
 (errands and events), FEATS (tiered achievements)."""
 
+import math
 import pygame
 from src.states.base import GameState
 from src.ui.panels import CommandButton
@@ -261,7 +262,111 @@ class JournalState(GameState):
     def draw(self):
         if self.pda:
             return self._draw_classic()
-        return self._draw_book()
+        return self._draw_turning()
+
+    # ------------------------------------------------------------------------------- page turns (12-14)
+    FLIP_MS, FADE_MS = 420, 200
+
+    def _draw_turning(self):
+        """The book, with a page turn when the tab or the page of the list changes (forward for a later tab or
+        "Later", back for an earlier one) and the right page fading across when another row is picked."""
+        screen = self.game.screen
+        now = pygame.time.get_ticks()
+        view, sel = (self.tab, self.scroll_idx), (self.tab, self.selected)
+        old = getattr(self, "_spread_last", None)
+        if old is not None and view != getattr(self, "_shown_view", view):
+            order = ("STORY", "SIDE", "FEATS", "FAME")
+            a, b = self._shown_view, view
+            step = (order.index(b[0]) - order.index(a[0])) if a[0] != b[0] else (b[1] - a[1])
+            self._anim = ("flip", now, 1 if step > 0 else -1, old)
+            snd = getattr(self.game.assets, "page_sfx", None)
+            if snd:
+                snd.play()
+        elif old is not None and sel != getattr(self, "_shown_sel", sel) and not getattr(self, "_anim", None):
+            self._anim = ("fade", now, 0, old)
+        self._shown_view, self._shown_sel = view, sel
+        self._draw_book()
+        spread = self._spread()
+        anim = getattr(self, "_anim", None)
+        if anim:
+            kind, start, dirn, before = anim
+            t = (now - start) / (self.FLIP_MS if kind == "flip" else self.FADE_MS)
+            if t >= 1:
+                self._anim = None
+            elif kind == "flip":
+                self._flip(screen, spread, before, screen.subsurface(spread).copy(), dirn, t)
+            else:
+                d = self.detail_rect.move(-spread.x, -spread.y)
+                part = before.subsurface(d).copy()
+                part.set_alpha(int(255 * (1 - t) ** 2))
+                screen.blit(part, self.detail_rect)
+        self._spread_last = screen.subsurface(spread).copy()
+
+    def _spread(self):
+        lp, d = self.list_rect, self.detail_rect
+        return pygame.Rect(lp.x, lp.y, d.right - lp.x, lp.h)
+
+    def _flip(self, screen, spread, old, new, dirn, t):
+        """One frame of a page turning about the spine: the leaf narrows to the spine showing the page it leaves,
+        then opens on the other side showing the page it brings, shaded as it stands up."""
+        t = t * t * (3 - 2 * t)   # (eased)
+        sp = (self.list_rect.right + self.detail_rect.x) // 2 - spread.x
+        h = spread.h
+        left_w, right_w = sp, spread.w - sp
+        if dirn > 0:   # forward: the right page turns over to the left
+            screen.blit(old, spread.topleft, pygame.Rect(0, 0, left_w, h))
+            if t < 0.5:
+                src, full, side = old.subsurface((sp, 0, right_w, h)), right_w, 1
+            else:
+                src, full, side = new.subsurface((0, 0, left_w, h)), left_w, -1
+        else:          # back: the left page turns over to the right
+            screen.blit(old, (spread.x + sp, spread.y), pygame.Rect(sp, 0, right_w, h))
+            if t < 0.5:
+                src, full, side = old.subsurface((0, 0, left_w, h)), left_w, -1
+            else:
+                src, full, side = new.subsurface((sp, 0, right_w, h)), right_w, 1
+        w = max(1, int(full * abs(math.cos(math.pi * t))))
+        up = math.sin(math.pi * t)   # (how far the leaf stands up: 0 flat, 1 upright)
+        spx = spread.x + sp
+        cast = int(46 * up)   # the leaf's shadow on the page beneath
+        if cast > 1:
+            sh = pygame.Surface((cast, h), pygame.SRCALPHA)
+            for i in range(cast):
+                pygame.draw.line(sh, (30, 18, 8, int(70 * (1 - i / cast) ** 2)), (i if side > 0 else cast - 1 - i, 0),
+                                 (i if side > 0 else cast - 1 - i, h))
+            screen.blit(sh, (spx + w, spread.y) if side > 0 else (spx - w - cast, spread.y))
+        self._bent_leaf(screen, src, full, w, side, spx, spread.y, h, up)
+
+    def _bent_leaf(self, screen, src, full, w, side, spx, y, h, up):
+        """The turning leaf, bent: drawn in thin strips from the spine out. The paper curves (strips crowd toward the
+        free edge), the free edge rises and looks taller (nearer you), and the curve is shaded darker where it
+        faces away from the light with a pale glint along the bend."""
+        phi = 0.25 + 1.15 * up            # (the bend: most when the leaf stands up)
+        lift = h * 0.07 * up
+        def g(u):
+            return math.sin(u * phi) / math.sin(phi)
+        n = max(1, w // 4)
+        edge = []
+        for k in range(n):
+            u0, u1 = k / n, (k + 1) / n
+            sx0 = int(full * (u0 if side > 0 else 1 - u1))
+            sx1 = max(sx0 + 1, int(full * (u1 if side > 0 else 1 - u0)))
+            px0, px1 = w * g(u0), w * g(u1)
+            dw = max(1, int(math.ceil(px1 - px0)))
+            um = (u0 + u1) / 2
+            top, bottom = lift * um ** 1.5, lift * 0.55 * um ** 1.5
+            col = pygame.transform.scale(src.subsurface((sx0, 0, sx1 - sx0, h)), (dw, int(h + top + bottom)))
+            slope = (px1 - px0) / max(1e-6, w / n)       # (narrow strips: the curve turned away, so darker)
+            m = int(255 - 120 * up * (1 - min(1, slope)) - 40 * up * (1 - um))
+            glint = max(0, 1 - abs(um - 0.62) / 0.1) * up
+            m = max(70, min(255, m + int(50 * glint)))
+            col.fill((m, m, m), special_flags=pygame.BLEND_RGB_MULT)
+            x = spx + px0 if side > 0 else spx - px0 - dw
+            screen.blit(col, (int(x), int(y - top)))
+            if k == n - 1:
+                edge = [(int(spx + side * (w - 1)), int(y - top)), (int(spx + side * (w - 1)), int(y + h + bottom))]
+        if edge:
+            pygame.draw.line(screen, (150, 120, 80), edge[0], edge[1], 2)
 
     def _draw_classic(self):
         from src.ui.dialogue import wrap_text
@@ -452,8 +557,9 @@ class JournalState(GameState):
         book.desk(screen)
         book.cover(screen, self.book_rect, self.cover)
         lp, d = self.list_rect, self.detail_rect
-        book.page(screen, lp, True)
-        book.page(screen, d, False)
+        here = str(g.story_manager.get_current_region() or "").upper()
+        book.page(screen, lp, True, here)   # (the region's two games as woodcuts behind the writing, 12-14)
+        book.page(screen, d, False, here)
         gut = pygame.Rect(lp.right, lp.y, d.x - lp.right, lp.h)
         for i in range(gut.w):
             t = abs(i - gut.w / 2) / (gut.w / 2)
@@ -465,7 +571,7 @@ class JournalState(GameState):
         title = {"STORY": "Story", "SIDE": "Errands", "FEATS": "Feats", "FAME": "Fame Checker"}[self.tab]
         hf, cf = book.hand(g, 23), book.caps(g, 16)
         text_c = book.mix(tab_c, (0, 0, 0), 0.35)
-        book.text(screen, f"{region} \u00b7 {title}" if region else title, book.caps(g, 30), lp.x + 40, lp.y + 22, text_c)
+        book.initial(screen, f"{region} \u00b7 {title}" if region else title, lp.x + 40, lp.y + 22, text_c, g)   # (illuminated, 12-14)
         if self.tab == "STORY":
             note = f"{sum(1 for r in self.rows if r['kind'] == 'arc')} arcs"
         elif self.tab == "SIDE":
@@ -476,7 +582,7 @@ class JournalState(GameState):
         else:
             note = f"{sum(sum(1 for t in r['tiers'] if t[2]) for r in self.rows)} medals"
         book.text(screen, note, book.hand(g, 19), lp.right - 34, lp.y + 34, book.MUTED, align="right")
-        pygame.draw.line(screen, book.BRASS, (lp.x + 40, lp.y + 66), (lp.right - 34, lp.y + 66), 2)
+        book.orn_rule(screen, lp.x + 40, lp.right - 34, lp.y + 68, book.BRASS)
         book.ruled(screen, lp.x + 40, lp.right - 20, lp.y + 82, lp.y + 82 + self.ROWS * 38, 38)
         if not self.rows:
             empty = {"STORY": "No story yet.", "SIDE": "No errands yet.", "FEATS": "No feats here.",

@@ -1462,6 +1462,7 @@ _talk13("steven", "Beldum's Poké Ball")
 check(len(story.player_team) == _n13 + 1 and story.player_team[-1].id == 374, "Mossdeep: once you're Champion, Steven leaves you a Beldum")
 story.player_team = _team13
 # the Space Center: quiet before the Mind Badge, stormed after it
+_ch13 = story.story_flags.pop("beat_hoenn_champion", None)   # (G12 C: the story's team leaves the Space Center after the title)
 story.story_flags.pop("badge_mind_earned", None)
 st = open_map("HOENN_SPACE_CENTER", "MOSSDEEP_CITY")
 _quiet = not any(m.kind == "trainer" and "beat_hoenn_champion" not in ((m.payload[1] if isinstance(m.payload, tuple) else m.payload).get("when_flags") or []) for f in st.run.floors for m in f.movers)
@@ -1474,6 +1475,8 @@ _delta13 = [t.get("spot_name") for t in _pay13 if "beat_hoenn_champion" in (t.ge
 _dneed13 = next((t.get("when_flags") for t in _pay13 if "beat_hoenn_champion" in (t.get("when_flags") or [])), None) or next((t.get("when_flags") for t in _area["HOENN_SPACE_CENTER"].get("trainer_pool", []) if "beat_hoenn_champion" in (t.get("when_flags") or [])), [])
 check(_quiet and len(_all13) == 3 and len(_delta13) == (2 if all(story.story_flags.get(f) for f in _dneed13) else 0),   # (H5: the Delta chain's own step)
       f"Space Center: Emerald's two floors; the team storms it only after the Mind Badge; ORAS's Delta Episode grunts after the Champion ({_all13}, {_delta13})")
+if _ch13:
+    story.story_flags["beat_hoenn_champion"] = True
 _r125 = _tm13["HOENN_ROUTE_125"]
 check(not _r125.get("floors") and "HOENN_SHOAL_CAVE" in _r125["exits"].values() and len(_r125.get("trainer_spots", [])) >= 3,
       "Route 125: Emerald's map, its Trainers (Emerald's three and ORAS's), and Shoal Cave's mouth")
@@ -2540,11 +2543,11 @@ st = open_map("HOENN_SKY_PILLAR", "HOENN_ROUTE_131")
 _way24 = st._guide_route((st.run.index, *st.run.player), (7, 14, 10), "x")
 story.inventory.pop("BICYCLE", None)
 check(_way24 is not None, f"Sky Pillar: the Journal's marker leads to the top on the Bicycle - through 4F's cracks to 3F's pocket and back up, as Emerald's ({_way24})")
-story.story_flags.update({"beat_hoenn_champion": True, "delta_zinnia_defeated": True})
+story.story_flags.update({"beat_hoenn_champion": True, "delta_apex_scene": True, "delta_dragon_ascent": True})   # (G12 D: ORAS's order - Rayquaza called down, then Zinnia)
 st = open_map("HOENN_SKY_PILLAR", "HOENN_ROUTE_131")
 st.run.jump_floor(7, (16, 15))
 _top = sorted(m.payload.get("text") if isinstance(m.payload, dict) else (m.payload[1] or {}).get("name") for m in st.run.floor.movers if m.kind in ("figure", "trainer"))
-check("SUMMON RAYQUAZA" in _top and "Lorekeeper Zinnia" in _top, f"Sky Pillar: Rayquaza asleep on top, Zinnia there for the Delta Episode ({_top})")
+check("SUMMON RAYQUAZA" in _top and "Lorekeeper Zinnia" in _top, f"Sky Pillar: once Zinnia has called it down, Rayquaza waits on top; after Dragon Ascent she stands there for a battle ({_top})")
 story.story_flags.clear(); story.story_flags.update(_saved24)
 story.inventory.clear(); story.inventory.update(_inv24)
 
@@ -3529,8 +3532,8 @@ for _ver in ("OMEGA_RUBY", "ALPHA_SAPPHIRE"):
     _pool10 = g.loader.area_data["STORY_PROGRESSION"]["HOENN_TEAM_HIDEOUT"]["trainer_pool"]
     _hordes = [t["name"] for t in _pool10 if list(t.get("team") or []) == [261] * 5]
     _out = {}
-    for _when, _fl in (("story", {}), ("delta", {"beat_hoenn_champion": True, "delta_courtney_mossdeep": True, "delta_matt_mossdeep": True})):
-        for _k in ("beat_hoenn_champion", "delta_courtney_mossdeep", "delta_matt_mossdeep"):
+    for _when, _fl in (("story", {}), ("delta", {"beat_hoenn_champion": True, "delta_shifter_crushed": True})):
+        for _k in ("beat_hoenn_champion", "delta_shifter_crushed"):
             story.story_flags.pop(_k, None)
         story.story_flags.update(_fl)
         _on = [t.get("spot_name") or t["name"] for i, t in enumerate(_pool10) if story.trainer_on_map("HOENN_TEAM_HIDEOUT", i, t)]

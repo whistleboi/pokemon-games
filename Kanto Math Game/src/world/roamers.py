@@ -25,6 +25,12 @@ Sapphire - flees when you meet it on Southern Island and roams Hoenn's routes, l
 Emerald; caught or knocked out, Southern Island's step is done (southern_island_eon_caught). Event {"world": "roamers",
 "flee": "other_eon"} (this story's other Eon Pokemon).
 
+Kalos too (X, Kalos G3 12-14): the Kanto bird of your starter's line (Chespin's -> Articuno, Fennekin's -> Zapdos,
+Froakie's -> Moltres) meets you as you leave Lumiose Station with the TMV Pass after the League, flees, and roams Kalos's
+routes (1-22) at Lv 70. It always flees; after 11 meetings in all (the first counted) it settles in the Sea Spirit's Den
+(SETTLE: its flag "xy_kanto_bird_den"), the one place it stays to battle. Caught or knocked out while it roams: the den's
+step is done (xy_kanto_bird).
+
 State: story_flags["roamers"] {"243": {"area": key, "hp": int or None, "status": str or None, "ko_hof": count or None}}.
 """
 import random
@@ -33,12 +39,18 @@ import random
 ROAMERS = {"JOHTO": ("johto_beasts_fled", [(243, 40), (244, 40)]),
            # (Sinnoh's two have a flag each - (species, level, the flag that lets it loose); None: no flag for the region)
            "SINNOH": (None, [(481, 50, "sinnoh_mesprit_roaming"), (488, 50, "sinnoh_cresselia_roaming")]),
-           "HOENN": (None, [(380, 40, "hoenn_latias_roaming"), (381, 40, "hoenn_latios_roaming")])}
+           "HOENN": (None, [(380, 40, "hoenn_latias_roaming"), (381, 40, "hoenn_latios_roaming")]),
+           "KALOS": (None, [(144, 70, "xy_bird_roaming_144"), (145, 70, "xy_bird_roaming_145"), (146, 70, "xy_bird_roaming_146")])}
 # Meeting a Sinnoh roamer: its lines, its flag, and the flag it sets when caught or knocked out (where it was met).
 FLEE = {481: ("MESPRIT", "sinnoh_mesprit_roaming", "LAKE_VERITY_boss_defeated"),
         488: ("CRESSELIA", "sinnoh_cresselia_roaming", "FULLMOON_ISLAND_boss_defeated"),
         380: ("LATIAS", "hoenn_latias_roaming", "southern_island_eon_caught"),
-        381: ("LATIOS", "hoenn_latios_roaming", "southern_island_eon_caught")}
+        381: ("LATIOS", "hoenn_latios_roaming", "southern_island_eon_caught"),
+        144: ("ARTICUNO", "xy_bird_roaming_144", "xy_kanto_bird"),
+        145: ("ZAPDOS", "xy_bird_roaming_145", "xy_kanto_bird"),
+        146: ("MOLTRES", "xy_bird_roaming_146", "xy_kanto_bird")}
+# A roamer that stops roaming after so many meetings (the first, where it fled, counted) and waits somewhere: X's bird.
+SETTLE = {144: (11, "xy_kanto_bird_den"), 145: (11, "xy_kanto_bird_den"), 146: (11, "xy_kanto_bird_den")}
 
 # The routes they roam (HGSS: Johto's land routes 29-39, 42-46) and which are next to which (joined directly or through
 # one town, cave or forest between them).
@@ -90,9 +102,18 @@ _HN = {101: [102, 103], 102: [101, 103, 104], 103: [101, 102, 110], 104: [102, 1
        133: [132, 134], 134: [133, 109, 110]}
 HOENN_NEXT = {f"HOENN_ROUTE_{k}": [f"HOENN_ROUTE_{v}" for v in vs] for k, vs in _HN.items()}
 NEXT.update(HOENN_NEXT)
+# Kalos's routes (X's map), joined through the town, forest or cave between them.
+_KL_TOWNS = [(1,), (1, 2), (2, 3), (3, 4, 22), (4, 5, 13, 14, 16), (5, 6, 7), (7, 8), (8, 9), (8, 9, 10), (10, 11), (11, 12),
+             (12, 13), (14, 15), (15, 16, 17), (17, 18), (18, 19), (19, 20, 21), (21, 22)]
+KALOS_NEXT = {}
+for _grp in _KL_TOWNS:
+    for _a in _grp:
+        KALOS_NEXT.setdefault(f"KALOS_ROUTE_{_a}", set()).update(f"KALOS_ROUTE_{_b}" for _b in _grp if _b != _a)
+KALOS_NEXT = {k: sorted(v) for k, v in KALOS_NEXT.items()}
+NEXT.update(KALOS_NEXT)
 ROUTES = {"JOHTO": [k for k in NEXT if k.startswith("JOHTO_")], "KANTO": sorted(KANTO_NEXT), "SINNOH": sorted(SINNOH_NEXT),
-          "HOENN": sorted(HOENN_NEXT)}
-FIELDS = {"JOHTO": "JOHTO", "KANTO": "JOHTO", "SINNOH": "SINNOH", "HOENN": "HOENN"}   # (where they may roam: the region whose roamers they are)
+          "HOENN": sorted(HOENN_NEXT), "KALOS": sorted(KALOS_NEXT)}
+FIELDS = {"JOHTO": "JOHTO", "KANTO": "JOHTO", "SINNOH": "SINNOH", "HOENN": "HOENN", "KALOS": "KALOS"}   # (where they may roam: the region whose roamers they are)
 
 
 def field_open(story, field):
@@ -133,6 +154,12 @@ HOENN_AT = {101: (107, 211), 102: (90, 194), 103: (115, 170), 104: (60, 160), 10
             128: (420, 190), 129: (390, 215), 130: (360, 220), 131: (325, 214), 132: (260, 214), 133: (225, 220),
             134: (195, 225)}
 MAP_AT.update({f"HOENN_ROUTE_{k}": v for k, v in HOENN_AT.items()})
+# Kalos's (map_points.json "region_maps" KALOS): between the towns each route joins.
+KALOS_AT = {1: (293, 275), 2: (293, 240), 3: (292, 224), 4: (268, 175), 5: (226, 185), 6: (190, 250), 7: (165, 232),
+            8: (115, 232), 9: (60, 212), 10: (36, 160), 11: (100, 98), 12: (203, 45), 13: (250, 82), 14: (297, 103),
+            15: (399, 98), 16: (347, 134), 17: (455, 147), 18: (432, 188), 19: (373, 253), 20: (320, 300), 21: (350, 228),
+            22: (325, 185)}
+MAP_AT.update({f"KALOS_ROUTE_{k}": v for k, v in KALOS_AT.items()})
 
 CHANCE = 0.25   # (ours: a Pokemon appearing on its route is it, once a visit)
 
@@ -263,8 +290,24 @@ def after_battle(game, mon):
             story.story_flags[done] = True
         return
     e.update(hp=hp, status=getattr(mon, "status", None) or None)
+    if _settle(story, pid, e):
+        return
     e["area"] = random.choice(ROUTES[field_of(e["area"]) or region])   # (it runs off anywhere in the region it's in)
     e.pop("_seen", None)
+
+
+def _settle(story, pid, e):
+    """One more meeting with a roamer that settles (SETTLE): enough, and it stops roaming and waits where it settles."""
+    if int(pid) not in SETTLE:
+        return False
+    need, flag = SETTLE[int(pid)]
+    e["met"] = int(e.get("met") or 0) + 1
+    if e["met"] < need:
+        return False
+    story.story_flags[flag] = True
+    story.story_flags.pop((FLEE.get(int(pid)) or (None, None))[1], None)   # (no longer loose: it waits there now)
+    e.update(settled=True, hp=None, status=None)
+    return True
 
 
 def flees(battle):
@@ -309,4 +352,6 @@ def event(state_, ev, lines, show):
     e = loose(story, region).get(pid)
     if e is not None:
         e["area"] = random.choice(ROUTES[region])   # (it flees somewhere in the region)
+        if int(pid) in SETTLE:
+            e["met"] = 1   # (this meeting counts: X's bird settles after 11 in all)
     show(list(lines or []) + [f"{name} fled!", f"{name} is now roaming {region.title()}!"])

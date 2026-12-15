@@ -905,7 +905,7 @@ Still to verify:
   - Penny asks Clive to record her battle for the bosses.
   - After her battle: her memory of the last call before she left for Galar (a flashback), then Clive unmasks as Director Clavell, then the five squad bosses walk out to her ("Hasta la vistar, Cassiopeia! And hello, Penny!"), and Clavell makes them run the Star Training Centers.
   - Clavell's battle (Serebii's three teams, unchanged) is in his office now, then Penny owns up to hacking the LP. Scarlet's first Clavell battle is at the Academy, after Penny's.
-  - The bosses' and Clive's places in the schoolyard are ours. The schoolyard is a room, so it is not dark (no night tint in rooms: region/systems).
+  - The bosses' and Clive's places in the schoolyard are ours. (The schoolyard at night: closed in batch 6, below.)
   - Penny's later call and the school stairs: played since the F12 fixes below.
 - "The Ruchbah gathering" in the F plan was most likely this gathering of the bosses (no Ruchbah-only scene is listed on Bulbapedia). "Clive's machines" (the base's drink machines) were built in batch 8.
 
@@ -929,16 +929,48 @@ Still to verify:
 - The Scarlet Book (Violet Book) is a key item (Bulbapedia's Scarlet Book page):
   - Arven gives it at Station No. 2's lock.
   - It goes into the time machine at the pedestal (taken from the Bag).
-  - Not built: the Indigo Disk's second copy from Sada (after Terapagos), and the copy on the Academy's reception shelf.
+  - (Built in batch 5: the second copy from the Professor, and the Entrance Hall shelf.)
 - Station No. 4 (IGN: through the underground, and wrecked, so nothing guards it):
   - Coming up to its door in the Depths, the four of you see it wrecked (a scene: pd_zero_st4_seen). The Journal has a step for it.
   - The station looks like the others: no wrecked model.
-  - Not built: every station's warp panel (Scarlet's warp to the Zero Gate and the other stations) and the stations' journals.
+  - (Built in batch 5: the warp panels and journals.)
 - The Loyal Three Monument breaking (Bulbapedia's Loyalty Plaza page; the words our own):
   - After Kieran's battle, he strikes the fencepost (a purple mist) and hands back the mask before running home.
   - The monument rumbles, the screen shakes, a pillar of purple light, and the Loyal Three stand on its stones.
   - Carmine runs up, and they race off east towards Kitakami Hall.
-  - Ours: the monument's spot (two tiles above Kieran's), the pillar told in a line (no light effect drawn), and the broken monument isn't drawn (no rubble picture). Its repair after the story (the caretaker's Hurray! emote) is not built.
+  - (Batch 5: the monument placed from the file, its rubble drawn, and its repair built.)
 - Still on the list:
-  - Booster Energy: needs Protosynthesis and Quark Drive in battle (abilities.json has them; the battle doesn't use them). Scarlet has one in the Zero Lab's hall (IGN), and wild Paradox Pokemon hold it (5%). Asked of region/systems through 12. Paldea.
-  - The schoolyard at night: night_tint draws outdoors only (tint_for returns None in a room) and game_clock.py has no part-of-day rules in this base yet. Asked of region/systems: a rule that can name rooms.
+  - (Booster Energy: closed in batch 6.)
+  - (Closed in batch 6, below.) The schoolyard at night, as it was: night_tint draws outdoors only (tint_for returns None in a room) and game_clock.py has no part-of-day rules in this base yet. Asked of region/systems: a rule that can name rooms.
+
+## F12 batch 5 (12-14, paldea-2): the rest of F12, as in Scarlet
+- The Loyal Three Monument (12. Paldea's look at batch 4's pictures: the camera faced a bare cliff):
+  - Placed from Scarlet's file now: the monument is the plaza's own model (objects_un_dlc1_slplaza01, at 938.4, -593.5 m), and Kieran and Carmine stand where the file puts them. The old spot came from the orienteering signpost, 40 tiles west.
+  - The monument is drawn whole, as rubble after the Loyal Three wake, and whole again once rebuilt. These are three bars with the model's parts: assets/3d/unova/prop_sv_loyal_monument.npz (parts 0-5) and prop_sv_loyal_rubble.npz (parts 6-10), made by monument_props.py in the scratchpad from the file's model.
+  - Broken in the scene itself, when the ground shakes (a cast "set_flag": pd_kt_monument_broken; a small addition to src/dungeon/npc.py).
+  - The repair (Bulbapedia's Caretaker and Loyalty Plaza pages): once Ogerpon is caught, the caretaker at Kitakami Hall runs the "We Love Loyalty Plaza" drive. You give $10,000 or $100,000 at a time, with a Pretty Feather per $10,000. At $1,000,000 it is rebuilt, and the caretaker waits at the plaza to show you (src/world/kitakami_drive.py).
+  - To verify: Scarlet's Hurray! emote and the Flashy Festival Jinbei aren't given (no emotes or clothes here); the caretaker just says "Hurray!". The pillar of light is told in a line.
+  - To verify: Mochi Mayhem's scenes at the plaza still use the old signpost spot (M_PLAZA = K_SIGN_1), 40 tiles west of the monument.
+- Nemona in the dorm (12. Paldea's look): after Victory Road she's in your room at the door for her lines ("rivals for real"), then leaves; you flop onto the bed.
+- Area Zero's research stations (Bulbapedia's Area Zero and "Area Zero journals" pages; the journals' words our own, shortened):
+  - Each station's warp panel (the hex pad in the middle of the floor): to the Zero Gate, or to any station whose lock you've opened. You land on the pad's south side. travel_choices' "land_floor" may now name a room (common.py and dungeon.py: a room becomes a floor of a route map).
+  - Two journals on each station's desk, either side of the terminal: the Professor's diary. Stations 3 and 4 differ by version (Koraidon or Miraidon; "that man" or "that woman").
+  - To verify: the Zero Lab's own note (the Poke Ball lock system) isn't placed. Station No. 4 still has no wrecked model.
+- The second book copies (Bulbapedia's Scarlet Book page):
+  - Briar's book is a key item now (BRIARS_BOOK), given in Classroom 1-4.
+  - The AI Professor waits by the big pool in the lower Underdepths, trades you the second Scarlet Book (Violet Book) for Briar's book, and stays to read it.
+  - With it in your Bag, Arven in the Cafeteria has a short talk about it. Bulbapedia says only "at Naranja Academy"; the Cafeteria is our pick, where he first meets you.
+  - The Entrance Hall's copy is on the shelf just right of the front doors: its pages are Bulbapedia's chapters, shortened and in our own words.
+  - To verify: the Professor's spot (open floor on the big pool's east shore, near the way to the crystal chamber) is ours. Scarlet's Crystal Pool is a cave lake; check its picture.
+- F12 is then complete, apart from the two Systems waits below (both still on the list: Booster Energy, and the schoolyard at night).
+
+## F12 batch 6 (12-14, paldea-2): the Zero Gate's warp, Booster Energy, picture polish
+- The Zero Gate has its own warp panel (just north of where the stations' panels set you down): to any station you've unlocked, as in Scarlet. walk:paldea passes (the Depths and the Lower Field had no way back to West Province).
+- Booster Energy: closed. Systems 2 made the item and Protosynthesis / Quark Drive in battle (main cc73e0230). Now one lies on the Zero Lab hall's floor as an item ball (the hall's east side is our pick), and a wild Paradox Pokemon holds it 5% of the time (src/pokemon/wild_items.py PARADOX: 984-995, 1005, 1006, 1009, 1010, 1020-1023; those species had no list of their own).
+- The Loyal Three Monument's statues: Scarlet's model has them - three small stone figures (about 0.6 m) set within its red-framed shrine, whose dark stone face fills the front. From our camera they don't show (we checked: without the shrine's curtain the picture is the same). The props now use the full-detail model, without its untextured shadow parts. To verify against Scarlet: whether the statues should be seen from the plaza.
+- The Loyal Three stand spread across the rubble, side to side (they were in a north-south line, one behind another from the camera), facing you.
+- The stations' terminal, bed, journals and warp panels, and the Zero Gate's panel, draw nothing now ("none": a route map's room). A stand-in person was standing on each. The yellow tag over the station's pad is the Journal's route guide: the current mission's way to West Province now goes by the warp.
+- The schoolyard at night: closed. Clive's "after dark" sets pd_star_night; the Academy, Mesagoza and the schoolyard (a room, main 8018a28c7's room tint) draw at night till the gathering ends and you wake in your dorm (assets/data/night_tint.json). Other Academy rooms stay lit. Part 17 checks both ends.
+
+## Hyper Training (12-14, paldea-2; Jordan's rule via the hub: Bottle Caps only through a Hyper Training vendor)
+- Montenevera's Hyper Trainer: Bulbapedia's "next to the Pokemon Center, a man with an Abomasnow" (Exp. Candy M x2 on the snow heap near him). Placed on the file's own pair, tr0860_hunkm (39,23) and the Pokemon at his side (39,22), north-east of the Center's counters. {"world": "hyper_training", "region": "PALDEA"}, Lv. 50. Ours: the Hiker sheet for him and Abomasnow's line. Part 9 checks the Bag does nothing and a Lv. 50 trades a cap for a 31.

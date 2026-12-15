@@ -66,10 +66,10 @@ from src.pokemon import data as _pdata
 check("mint" in str(open("src/world/story.py", encoding="utf-8").read()), "the nature is saved with the Pokemon")
 p = _mon(25)
 p.ivs = {"HP": 31, "ATTACK": 3, "DEFENSE": 20, "SPATK": 31, "SPDEF": 31, "SPEED": 31}
-ok, line = itemlib.use_more(g, p, "BOTTLE_CAP")
-check(ok and p.ivs["ATTACK"] == 31, f"Bottle Cap: the weakest IV to 31 ({p.ivs}) {line!r}")
-p.ivs = {k: 31 for k in p.ivs}
-check(not itemlib.use_more(g, p, "BOTTLE_CAP")[0], "all IVs at 31: no effect")
+from src.world import hyper_training as _ht   # (12-14: caps work only at Hyper Training, never from the Bag)
+line = _ht.train(story, p, "ATTACK")
+check(p.ivs["ATTACK"] == 31, f"Bottle Cap at Hyper Training: Attack to 31 ({p.ivs}) {line!r}")
+check(not itemlib.use_more(g, p, "BOTTLE_CAP")[0], "a Bottle Cap does nothing from the Bag")
 two = next(int(k) for k, e in ablib.species_table(g).items() if str(k).isdigit() and len(set(e.get("abilities") or [])) == 2)
 p = _mon(two)
 p.ability_slot = 0

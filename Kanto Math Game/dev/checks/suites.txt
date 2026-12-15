@@ -24,6 +24,7 @@ exp_mode               main     battle
 faces                  main     world
 flyrule                main     world,quick
 followers              main     world
+cosplay_pics           main     world
 gym_tms                main     items
 hordes                 main     battle
 items                  main     items
@@ -92,6 +93,7 @@ day_parts              systems  world,quick     # (12-14: one game-wide day / ni
 day_light              systems  world,live3d,quick   # (12-14: the light through the day on walked outdoor maps - src/world/day_light.py; Johto's from SoulSilver's arealight)
 battle_forms           systems  battle,quick    # (12-14: a foe's form change at set HP points - Zygarde 10% / 50% / Complete - and loss_ok battles)
 boosts                 systems  world,quick     # (12-14: timed boosts game-wide - Pass Powers, O-Powers, Roto Loto - src/world/boosts.py)
+hyper_training         systems  world,items     # (12-14: Bottle Caps only at Hyper Training - src/world/hyper_training.py; the closed regions' six lobby trainers)
 battle_many            systems  battle,quick    # (12-14 S10: N against one - a trainer's team at once, trainer + wild, a Totem beside its allies, S.O.S. helpers that join, raids with partners; src/states/battle_many.py)
 battle_styles          systems  battle,quick    # (12-14 S12: Agile / Strong on mastered moves, Legends: Arceus's action order, Frostbite / Drowsy - battle option "styles", src/states/battle_styles.py)
 battle_paradox         systems  battle,quick    # (12-14: Protosynthesis / Quark Drive and Booster Energy - src/states/battle_paradox.py; Paldea places the item)
@@ -306,6 +308,16 @@ kalos_played           kalos    story,battle
 kalos_canon            kalos    canon,report
 kalos_portraits        kalos    look
 canon_species_kalos    kalos    dex
+kalos_g1               kalos    story   # (12-14 canon gaps Tip A: the Poke Radar, the charms)
+kalos_g2               kalos    story   # (12-14 canon gaps Tip A: Reflection Cave's pocket, the E4 entrances, the Holo Caster)
+kalos_g3               kalos    story   # (12-14 canon gaps Tip A: the roaming Kanto bird, Z-A's leftovers, Zygarde's forms, MM36 loss-ok)
+kalos_g4               kalos    story   # (12-14 canon gaps Tip B: the Battle Chateau as X - points, titles, X's nobles, writs, prizes)
+kalos_g5               kalos    story   # (12-14 canon gaps Tip B: X's O-Powers - the gauge, the menu, levels, Mr. Bonding)
+kalos_g6               kalos    story   # (12-14 canon gaps Tip C: X's items walked as X - ledges, rails, pillars, rocks, falls, Route 22's boulders)
+kalos_g7               kalos    story   # (12-14 canon gaps Tip C: Gym moving parts in live 3D - Shalour's rails rise, Snowbelle's turntables turn)
+kalos_g9               kalos    story   # (12-14 canon gaps Tip D: Z-A's gift-Pokemon side missions + the named Trainers)
+kalos_g13              kalos    story   # (12-14 canon gap G13: Hyper Training - X's Maison lobby, Z-A's Justice Dojo)
+kalos_g10              kalos    story   # (12-14 canon gap G10: Z-A's Wild Zones - five gates, a zone a day, Alphas, zone TMs)
 
 
 
@@ -401,6 +413,12 @@ alola_b15              alola    story
 alola_b16              alola    story
 alola_g1               alola    story
 alola_g2               alola    story
+alola_g3               alola    world
+alola_g4               alola    story
+alola_g6               alola    world
+alola_g9               alola    story
+alola_g10              alola    world
+alola_g11              alola    world
 alola_b17              alola    story
 alola_b18              alola    story
 gone alola_open folded into alola_b10/b14/b15/b16/b19_world/pilot (12-06, Checks' review)
@@ -456,6 +474,7 @@ galar_old_saves        galar    story   # (12-07: Jordan's frozen Galar saves (d
 galar_centers          galar    look   # (12-07: every Galar Center room is Shield's own with its people: the nurse, the clerks (the big cities' second clerk with its own shelf, Bulbapedia's prices), Hammerlocke's BP exchange, townsfolk at the file's spots; ~10 s)
 galar_quests           galar    journal   # (12-07: Galar's Quest Book side pages - every step on a walked map, every flag a page waits on set by the maps, a world hook or the code - and its own Feats (Max Raids, Dynamax, Gigantamax, Dynamax Adventures, the wilds); ~10 s)
 galar_canon            galar    canon,report   # (12-07: Shield's file (kanto_handoff/galar_rom_tools swcanon.py export) against our walked maps: standing trainers' teams and levels (doubles as our pairs), hidden items tile by tile; 0 fails; 17 known differences printed as a report, waiting on Galar (Route 9 / Wyndon / Route 8 items swapped, the DLC maps' hidden items, Samuel's Gossifleur); ~23 s)
+galar_g1               galar    story   # (12-14 canon gaps Tip A, G1-G3: the quick fixes, the story's missing moments and themes, the gifts and trades; lean, a fresh Shield game)
 
 # paldea (12-06: step 0 - the Pokemon Scarlet file readers, lean: the pilot Cabo Poco to Los Platos; paldea_live3d after Jordan's OK on the cuts)
 paldea_tools           paldea   canon,report

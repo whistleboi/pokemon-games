@@ -73,6 +73,17 @@ def play(start):
                 g.change_state(b)
             continue
         break
+    for _ in range(1500 if getattr(b, "is_many", False) else 0):   # (gap G9: an S.O.S. battle plays on to its end, offering
+        if g.current_state is not b or b.phase == "MENU":                #  the catch as each one falls - LET IT GO)
+            break
+        if b.phase == "CATCH_OFFER":
+            b.skip_offered()
+        elif b.dialogue_box.visible:
+            for _k in (pygame.MOUSEBUTTONDOWN, pygame.MOUSEBUTTONUP):
+                _l = g.ui_manager.unconsumed([pygame.event.Event(_k, button=1, pos=b.dialogue_box.rect.center)])
+                if _l:
+                    b.handle_events(_l)
+        b.update()
     if g.current_state is b and getattr(b, "player_won", False) and hasattr(b, "catch_no"):
         b.catch_no()   # (a wild one beaten: "Catch it?" - NO, as a player passing it by)
         for _ in range(200):
@@ -173,6 +184,6 @@ from src.states.battle import WildBattleState   # noqa: E402
 story.current_area_key = "ALOLA_ROUTE_1"
 w = WildBattleState(g, mk(734), "ALOLA_ROUTE_1")
 who, foes, asked, won = play(w)
-check(asked >= 1 and int(getattr(w, "opponent_hp", 1) or 0) <= 0 and g.current_state is not w,
+check(asked >= 1 and (int(getattr(w, "opponent_hp", 1) or 0) <= 0 or not w.battlers("opponent")) and g.current_state is not w,
       f"a wild Yungoos on Route 1: fainted over {asked} turn(s) ({type(g.current_state).__name__})")
 print(f"\n##### {len(fails)} failures")

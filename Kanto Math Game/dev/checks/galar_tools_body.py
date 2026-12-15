@@ -215,8 +215,9 @@ for a, v in _sp.items():
         _walk_cls(_tm[a])
 _borrowed = sorted(set(_wrong))
 _missing = sorted({p[1] for p in _pics if p[1] != "{rival_character}" and not os.path.exists(os.path.join("assets", "graphics", "sprites", "trainers", p[1]))})
-# 148: Motostoke's Darren, Chaka and Elle aren't battled any more (7b8e681ca: as in Shield, they only join its wild battles)
-check(len(_pics) >= 148 and not _borrowed, f"every class trainer on a walked Galar map wears their class's 2D Gen 8 sprite ({len(_pics)} trainers; {_borrowed[:4]})")
+# 148: Motostoke's Darren, Chaka and Elle aren't battled any more (7b8e681ca: as in Shield, they only join its wild battles);
+# 145: Eric's three Wyndon battles start from story_events through Team Yell's cheer (galar_story cheer_battle, G2 12-14)
+check(len(_pics) >= 145 and not _borrowed, f"every class trainer on a walked Galar map wears their class's 2D Gen 8 sprite ({len(_pics)} trainers; {_borrowed[:4]})")
 check(not _missing, f"each picture is there ({_missing})")
 _names = {n: s for n, s in _pics}
 check(_names.get("Allister") == "sd_allister.png" and _names.get("Melony") == "sd_melony.png" and _names.get("Klara") == "sd_klara.png",

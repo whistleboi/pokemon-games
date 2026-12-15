@@ -113,7 +113,11 @@ def current_step(game, mission):
         if s.get("when") and not _ok(story, s["when"]):
             continue
         label = mission_words(story, (mission or {}).get("id"), s.get("label"))
-        return dict(s, label=label) if label != s.get("label") else s
+        s = dict(s, label=label) if label != s.get("label") else s
+        _mi = ((game.loader.area_data.get("STORY_PROGRESSION", {}).get(s.get("area")) or {}).get("mirage") or {}).get("area")
+        if _mi and getattr(story, "mirage_day", None) and story.mirage_day():   # (a Mirage day: Route 130 is walked as Mirage
+            s = dict(s, area=_mi)                                                 #  Island's map, same shape - its way-points there; 12-14)
+        return s
     return None
 
 

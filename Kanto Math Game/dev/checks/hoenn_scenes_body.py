@@ -541,4 +541,346 @@ for _area, _beaten, _done, _start, _who in (
         g.change_state(p); frames(1)
     story.story_flags.clear(); story.story_flags.update(_keep)
 
+print("n) G12 bundle A: the Delta Episode's opening - Littleroot, Petalburg, Devon, Granite Cave")
+_keep = dict(story.story_flags); _inv = dict(story.inventory)
+for k in [k for k in story.story_flags if k.startswith("delta_")] + ["got_meteorite_shard"]:
+    story.story_flags.pop(k, None)
+story.story_flags.update({"beat_hoenn_champion": True, "hoenn_version": "OMEGA_RUBY", "received_pokedex_hoenn": True,
+                          "hoenn_mom_sendoff": True, "delta_started": True, "move_offer_hoenn": True,
+                          "helped_wally": True, "petalburg_center_tour": True})
+story.player_team = [mk(260)]; story.player_team[0].level = 60
+g.dungeon_routes = True; g.walk_towns = True
+
+
+def _tplay(until, n=3000, on=None):
+    """_play for a town's walking map (its scenes are st.scenes)."""
+    for _ in range(n):
+        st = g.current_state
+        if on:
+            on(st)
+        talking = getattr(st, "npc_active", False) or (getattr(st, "dialogue_box", None) is not None and st.dialogue_box.visible)
+        if talking:
+            _note(st)
+            if getattr(st, "npc_active", False):
+                st.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=(640, 600))])
+            else:
+                st.dialogue_box.advance()
+        st.update(); st.draw()
+        sc_ = getattr(st, "scenes", None) or _sc(st)
+        if until() and not talking and (sc_ is None or not sc_.busy()):
+            return True
+    return False
+
+
+def _shot_when(word, name):
+    done = []
+
+    def on(st):
+        if not done and any(word in l for l in said) and (getattr(st, "npc_active", False) or getattr(getattr(st, "dialogue_box", None), "visible", False)):
+            done.append(1); shot(name)
+    return on
+
+
+said.clear()
+t = town("LITTLEROOT_TOWN", "HOENN_ROUTE_101")
+t.player = t.anim_from = (5, 10); t.anim = 0; t.walk_goal = None; frames(2)
+t.step(0, -1)
+_ok = _tplay(lambda: story.story_flags.get("delta_zinnia_littleroot"), on=_shot_when("Zinnia", "scene_delta_zinnia_littleroot"))
+check(_ok and any("Zinnia" in l for l in said) and any("Aster" in l for l in said),
+      "Littleroot: out of your door after Mom's news, Zinnia and Aster are waiting, and leave up Route 101")
+said.clear()
+t = town("LITTLEROOT_TOWN", "HOENN_ROUTE_101", room="rival_2")
+_ok = _tplay(lambda: story.story_flags.get("delta_rival_keystone"), on=_shot_when("Key Stone", "scene_delta_rival_keystone"))
+check(_ok and any("Key Stone" in l for l in said) and any("Petalburg" in l for l in said),
+      f"next door, your friend's Key Stone is gone - in by the window - and she was heading for Petalburg ({type(g.current_state).__name__} {getattr(g.current_state, 'room', None)} {[(sc_.pending(x), x.get('flag')) for sc_ in [getattr(g.current_state, 'scenes', None)] if sc_ for x in sc_.list]} {said[:2]})")
+for ver, who, admin in (("ALPHA_SAPPHIRE", "Matt", "matt"), ("OMEGA_RUBY", "Courtney", "courtney")):
+    for k in ("delta_admin_petalburg_met", "delta_courtney_petalburg", "delta_matt_petalburg", "delta_steven_call_petalburg"):
+        story.story_flags.pop(k, None)
+    story.story_flags["hoenn_version"] = ver
+    said.clear(); _met = []
+    t = town("PETALBURG_CITY", "HOENN_ROUTE_102")
+    t.player = t.anim_from = (13, 10) if ver == "OMEGA_RUBY" else (5, 12); t.anim = 0; t.walk_goal = None; frames(2)   # (from the east too: the playthrough's way in)
+    t.step(-1, 0) if ver == "OMEGA_RUBY" else t.step(0, -1)
+    _sheets = set()
+
+    def _pb(st, _met=_met, _sheets=_sheets):
+        if isinstance(st, (_TIS, _TBS)):
+            _met.append(st)
+        for a in (getattr(getattr(st, "scenes", None), "actors", None) or []):
+            _sheets.add(str(a.get("sheet")))
+        if ver == "OMEGA_RUBY":
+            _shot_cw(st)
+    _shot_cw = _shot_when("Key Stone", "scene_delta_petalburg")
+    _tplay(lambda: _met, on=_pb)
+    _b = _met[0].next_state if _met and isinstance(_met[0], _TIS) and getattr(_met[0], "next_state", None) else (_met[0] if _met else None)
+    _name = str(getattr(_b, "trainer_name", "") or getattr(_b, "opponent_name", "") or (getattr(_b, "trainer_info", None) or {}).get("name", ""))
+    check(_met and any("Wally" in l for l in said) and any(f"{who}:" in l for l in said) and "em_135.png" in _sheets,
+          f"{ver}: Petalburg - {who} has Wally cornered by his door, turns on you, and battles ({_name or type(_b).__name__} {said[:3]} {sorted(_sheets)[:5]})")
+    if _met:
+        _beat(_met[0])
+        frames(2)
+    story.story_flags["delta_" + admin + "_petalburg"] = True
+    said.clear()
+    _ok = _tplay(lambda: story.story_flags.get("delta_steven_call_petalburg"), on=_shot_when("Entry Call", "scene_delta_steven_call"))
+    check(_ok and any("Steven" in l for l in said) and any("Devon" in l for l in said) and not story.story_flags.get(
+          "delta_" + ("courtney" if admin == "matt" else "matt") + "_petalburg"),
+          f"{ver}: afterwards Wally goes in, and Steven's Entry Call sends you to Devon (only {who} in this version) ({getattr(g.current_state, 'player', None)} {[(x['spec'].get('path'), x['m'].pos, x['m'].path) for x in getattr(getattr(g.current_state, 'scenes', None), 'actors', [])]} {getattr(getattr(g.current_state, 'scenes', None), 'playing', None) and g.current_state.scenes.playing[1]} {said[-2:]})")
+said.clear()
+t = town("RUSTBORO_CITY", "HOENN_ROUTE_104", room="devon_3")
+_ok = _tplay(lambda: story.story_flags.get("delta_devon_story"), on=_shot_when("Mr. Stone", "scene_delta_devon"))
+check(_ok and any("Infinity Energy" in l for l in said) and any("Granite Cave" in l for l in said),
+      "Devon's top floor: Mr. Stone tells the old weapon's story and the rocket plan, and asks for a Meteorite Shard")
+said.clear(); _met = []
+story.defeated_trainers.pop("HOENN_GRANITE_CAVE", None)
+g.walk_town_pos = g.walk_town_room = g.walk_town_exit = None
+g.arrive_floor = ("HOENN_GRANITE_CAVE", 0, [7, 4])
+story.current_area_key, story.last_area_key = "HOENN_GRANITE_CAVE", "HOENN_ROUTE_106"
+p = _PS(g); g.states["play"] = p; g.change_state(p); frames(2)
+_zon = _shot_when("painting", "scene_delta_zinnia_granite")
+_play(lambda: _met, 3000, on=lambda st: (_met.append(st) if isinstance(st, (_TIS, _TBS)) else _zon(st)))
+check(_met and any("painting" in l for l in said) and any("Aster" in l for l in said),
+      "Granite Cave's back room: Zinnia at the old painting with Aster, then her battle")
+if _met:
+    _beat(_met[0]); frames(2)
+story.story_flags["delta_zinnia_granite"] = True
+said.clear()
+_ok = _play(lambda: story.story_flags.get("got_meteorite_shard"), 3000, on=_shot_when("Meteorite Shard", "scene_delta_shard"))
+check(_ok and story.inventory.get("METEORITE_SHARD", 0) > 0 and any("Space Center" in l for l in said),
+      "she hands over a Meteorite Shard and goes; Steven calls you to the Space Center")
+story.story_flags.clear(); story.story_flags.update(_keep); story.inventory.clear(); story.inventory.update(_inv)
+
+print("o) G12 bundle B: the Space Center's plan, Meteor Falls, Devon's grunts, the Space Center attack and the shifter")
+_keep = dict(story.story_flags); _inv = dict(story.inventory)
+for k in [k for k in story.story_flags if k.startswith(("delta_", "h4_rustboro_city_delta"))]:
+    story.story_flags.pop(k, None)
+story.story_flags.update({"beat_hoenn_champion": True, "hoenn_version": "OMEGA_RUBY", "received_pokedex_hoenn": True,
+                          "hoenn_mom_sendoff": True, "move_offer_hoenn": True, "helped_wally": True, "petalburg_center_tour": True,
+                          "delta_started": True, "got_meteorite_shard": True})
+for _a in ("HOENN_SPACE_CENTER", "HOENN_METEOR_FALLS"):
+    story.defeated_trainers.pop(_a, None)
+
+
+def _go_floor(area, fl, at, came):
+    g.walk_town_pos = g.walk_town_room = g.walk_town_exit = None
+    g.arrive_floor = (area, fl, list(at))
+    story.current_area_key, story.last_area_key = area, came
+    p_ = _PS(g); g.states["play"] = p_; g.change_state(p_); frames(2)
+    return p_
+
+
+said.clear()
+_go_floor("HOENN_SPACE_CENTER", 1, [13, 2], "MOSSDEEP_CITY")
+_ok = _play(lambda: story.story_flags.get("delta_space_center_plan"), 3000, on=_shot_when("warp hole", "scene_delta_space_plan"))
+check(_ok and any("Cozmo:" in l for l in said) and any("Zinnia:" in l for l in said) and any("Meteor Falls" in l for l in said),
+      f"the Space Center's 2F: Cozmo's rocket plan, Zinnia's warning, and a second shard in Meteor Falls ({said[:2]})")
+said.clear()
+_go_floor("HOENN_METEOR_FALLS", 1, [9, 5], "HOENN_ROUTE_114")
+_dr1, _dr2 = _shot_when("over here", "scene_delta_draconid_0"), _shot_when("Elder:", "scene_delta_draconid")
+_ok = _play(lambda: story.story_flags.get("delta_draconid_story"), 3000, on=lambda st: (_dr1(st), _dr2(st)))
+check(_ok and any("Lorekeeper" in l for l in said) and any("Devon" in l for l in said),
+      f"Meteor Falls: Steven and the Draconid elder - Rayquaza, the Lorekeeper Zinnia; Steven goes back to Devon ({said[:2]})")
+said.clear()
+t = town("RUSTBORO_CITY", "HOENN_ROUTE_104")
+t.player = t.anim_from = (11, 21); t.anim = 0; t.walk_goal = None; frames(2)
+t.step(0, -1)
+_ok = _tplay(lambda: story.story_flags.get("delta_devon_raid_seen"), on=_shot_when("burst into Devon", "scene_delta_devon_raid"))
+_grunts = [o.get("text") for o in g.loader.area_data["STORY_PROGRESSION"]["RUSTBORO_CITY"]["explore_options"]
+           if "(Devon" in str(o.get("text")) and story.check_condition(o.get("condition"))] if hasattr(story, "check_condition") else ["?"]
+check(_ok and any("Devon" in l for l in said) and any("Grunt:" in l for l in said),
+      f"Rustboro: a scientist runs out of Devon with the grunts behind him ({said[:3]})")
+for _i in (1, 2, 3):
+    story.story_flags[f"h4_rustboro_city_delta_grunt_{_i}"] = True
+said.clear()
+t = town("RUSTBORO_CITY", "HOENN_ROUTE_104")
+t.player = t.anim_from = (11, 21); t.anim = 0; t.walk_goal = None; frames(2)
+t.step(0, -1)
+_ok = _tplay(lambda: story.story_flags.get("delta_shifter_stolen"), on=_shot_when("dimensional shifter", "scene_delta_shifter_stolen"))
+check(_ok and any("dimensional shifter" in l for l in said) and any("Space Center" in l for l in said),
+      f"after the three grunts: they got away with the dimensional shifter, off to the Space Center ({getattr(g.current_state, 'player', None)} {said[:2]})")
+story.story_flags["delta_shifter_stolen"] = True
+said.clear()
+t = town("MOSSDEEP_CITY", "HOENN_ROUTE_124")
+t.player = t.anim_from = (64, 25); t.anim = 0; t.walk_goal = None; frames(2)
+t.step(0, -1)
+_ok = _tplay(lambda: story.story_flags.get("delta_admin_space_glimpse"), on=_shot_when("Inside, quickly", "scene_delta_glimpse"))
+check(_ok and any("Courtney:" in l for l in said), f"Mossdeep: Courtney and her grunts hurry into the Space Center ({getattr(g.current_state, 'player', None)} {said[:2]})")
+for ver, who in (("ALPHA_SAPPHIRE", "Aqua"), ("OMEGA_RUBY", "Magma")):
+    story.story_flags["hoenn_version"] = ver
+    for k in ("delta_space_center_horde_met", "delta_space_center_horde"):
+        story.story_flags.pop(k, None)
+    said.clear(); _met = []
+    _go_floor("HOENN_SPACE_CENTER", 0, [7, 8], "MOSSDEEP_CITY")
+    _hz = _shot_when("stairs", "scene_delta_horde") if ver == "OMEGA_RUBY" else (lambda st: None)
+    _play(lambda: _met, 3000, on=lambda st: (_met.append(st) if isinstance(st, (_TIS, _TBS)) else _hz(st)))
+    _b = _met[0].next_state if _met and isinstance(_met[0], _TIS) and getattr(_met[0], "next_state", None) else (_met[0] if _met else None)
+    _n = len([p_ for p_ in (getattr(_b, "opponent_team", None) or []) if p_ is not None])
+    check(_met and any("stairs" in l for l in said), f"{ver}: the Space Center's 1F - five {who} grunts hold the stairs, all at once ({_n} Pokemon)")
+    if _met:
+        _beat(_met[0]); frames(2)
+    story.story_flags["delta_space_center_horde"] = True
+story.story_flags.pop("delta_space_center_horde", None)   # (the 2F pair stand there as soon as the shifter is stolen: the
+said.clear(); _met = []                                    #  grunts' battle is fought after the building has opened)
+_go_floor("HOENN_SPACE_CENTER", 1, [13, 2], "MOSSDEEP_CITY")
+_play(lambda: _met, 3000, on=lambda st: (_met.append(st) if isinstance(st, (_TIS, _TBS)) else None))
+_b = _met[0].next_state if _met and isinstance(_met[0], _TIS) and getattr(_met[0], "next_state", None) else (_met[0] if _met else None)
+_bo = getattr(_b, "battle_options", None) or {}
+check(_met and (_bo.get("partner") or {}).get("name") == "Steven" and _bo.get("second_trainer"),
+      f"2F: Courtney and a grunt against you and Steven - a Multi Battle ({type(_b).__name__} {sorted(_bo)})")
+if _met:
+    _beat(_met[0]); frames(2)
+story.story_flags["delta_space_center_multi"] = True
+said.clear()
+_ok = _play(lambda: story.story_flags.get("delta_shifter_crushed"), 3000, on=_shot_when("crushed", "scene_delta_shifter_crushed"))
+check(_ok and any("Aster" in l for l in said) and any("crushed" in l for l in said) and any("base" in l for l in said),
+      f"then Aster snatches the shifter, Zinnia crushes it, takes Courtney's Key Stone and heads for the team's base ({said[:3]})")
+story.story_flags.clear(); story.story_flags.update(_keep); story.inventory.clear(); story.inventory.update(_inv)
+
+print("p) G12 bundle C: the hideout, Steven again, Wallace in Sootopolis, Sky Pillar's five chapters")
+_keep = dict(story.story_flags); _inv = dict(story.inventory)
+for k in [k for k in story.story_flags if k.startswith("delta_")]:
+    story.story_flags.pop(k, None)
+story.story_flags.update({"beat_hoenn_champion": True, "hoenn_version": "ALPHA_SAPPHIRE", "received_pokedex_hoenn": True,
+                          "hoenn_mom_sendoff": True, "move_offer_hoenn": True, "helped_wally": True, "petalburg_center_tour": True,
+                          "seafloor_cavern_cleared": True, "sootopolis_wallace_met": True, "delta_started": True,
+                          "got_meteorite_shard": True, "delta_shifter_crushed": True, "delta_space_center_plan": True,
+                          "delta_space_center_horde_met": True, "delta_space_center_horde": True, "delta_space_center_multi": True,
+                          "delta_shifter_stolen": True, "delta_draconid_story": True})
+for _a in ("HOENN_TEAM_HIDEOUT", "HOENN_SPACE_CENTER", "HOENN_SKY_PILLAR"):
+    story.defeated_trainers.pop(_a, None)
+story.inventory.pop("SHARPEDONITE", None)
+said.clear()
+_go_floor("HOENN_TEAM_HIDEOUT", 2, [18, 2], "LILYCOVE_CITY")
+_r = getattr(g.current_state, "run", None)
+if _r:
+    _r.player = (22, 7); frames(2)
+    g.current_state.run.player = (22, 7)
+    try:
+        g.current_state.step(0, 1)
+    except Exception:
+        pass
+_ok = _play(lambda: story.story_flags.get("delta_hideout_keystone"), 4000, on=_shot_when("grabbed the Key Stone", "scene_delta_hideout"))
+check(_ok and any("Zinnia:" in l for l in said) and any("Archie" in l for l in said) and story.inventory.get("SHARPEDONITE"),
+      f"the hideout (Alpha Sapphire): Zinnia beats Archie, takes his Key Stone and goes; Shelly hands you the Sharpedonite; Steven calls ({said[:2]} {story.inventory.get('SHARPEDONITE')})")
+_scp = [t for t in g.loader.area_data["STORY_PROGRESSION"]["HOENN_SPACE_CENTER"]["trainer_pool"][:3]]
+check(not any(story.trainer_on_map("HOENN_SPACE_CENTER", i, t) for i, t in enumerate(_scp)),
+      f"after the title the Space Center's story grunt, admin and leader are gone - no rematch on the Delta visit ({[t['name'] for t in _scp]})")
+said.clear()
+_go_floor("HOENN_SPACE_CENTER", 1, [13, 2], "MOSSDEEP_CITY")
+_ok = _play(lambda: story.story_flags.get("delta_lorekeeper_told"), 3000, on=_shot_when("Lorekeeper", "scene_delta_lorekeeper"))
+check(_ok and any("Wallace" in l for l in said), f"the Space Center: Steven - only a Lorekeeper opens Sky Pillar; find Wallace ({said[:1]})")
+said.clear()
+t = town("SOOTOPOLIS_CITY", "HOENN_ROUTE_126")
+t.player = t.anim_from = (29, 8); t.anim = 0; t.walk_goal = None; frames(2)
+t.step(0, -1)
+_ok = _tplay(lambda: story.story_flags.get("delta_wallace_sootopolis"), on=_shot_when("Draconids", "scene_delta_wallace_sootopolis"))
+check(_ok and any("Wallace:" in l for l in said), f"Sootopolis: Wallace by the Cave of Origin will open Sky Pillar ({getattr(g.current_state, 'player', None)} {said[:1]})")
+_o = find_opt("HOENN_ROUTE_131", "BATTLE WALLACE") if "find_opt" in globals() else None
+story.story_flags["delta_wallace_131"] = True
+_rep_sp = getattr(story, "repel_routes", 0)
+story.repel_routes = 99
+for _n, (_fl, _at, _d) in enumerate(((2, [11, 7], (0, -1)), (3, [5, 2], (-1, 0)), (4, [9, 4], (1, 0)), (5, [7, 2], (-1, 0)),
+                                     (6, [9, 3], (1, 0))), 1):
+    said.clear()
+    _go_floor("HOENN_SKY_PILLAR", _fl, _at, "HOENN_ROUTE_131")
+    try:
+        g.current_state.run.floor.movers[:] = [m for m in g.current_state.run.floor.movers if m.kind != "wild"]   # (the wild Pokemon walking
+        #  the floors: one reaching you opened its catch / run choice now and then, and the chapter never came - the flaky fails)
+        g.current_state.run.player = tuple(_at); frames(1)
+        g.current_state.step(*_d)
+    except Exception:
+        pass
+    _ok = _play(lambda: story.story_flags.get("delta_pillar_ch%d" % _n), 3000,
+                on=_shot_when("Zinnia:", "scene_delta_pillar_%d" % _n))
+    check(_ok and any("Zinnia:" in l for l in said), f"Sky Pillar floor {_fl - 1}F: Zinnia's chapter {_n} of the Draconids' story ({said[:1]})"
+          + ("" if _ok else f" [{type(g.current_state).__name__} {getattr(getattr(g.current_state, 'run', None), 'index', None)} {getattr(getattr(g.current_state, 'run', None), 'player', None)} ch{_n - 1}={story.story_flags.get('delta_pillar_ch%d' % (_n - 1))} w131={story.story_flags.get('delta_wallace_131')} mode={getattr(g.current_state, 'mode', None)}]"))
+story.story_flags.clear(); story.story_flags.update(_keep); story.inventory.clear(); story.inventory.update(_inv)
+
+print("q) G12 bundle D: the apex in ORAS's order - Rayquaza comes, Dragon Ascent, Zinnia, then the 3D ride and Deoxys")
+_keep = dict(story.story_flags); _inv = dict(story.inventory); _team = list(story.player_team)
+story.story_flags.update({"beat_hoenn_champion": True, "hoenn_version": "OMEGA_RUBY", "received_pokedex_hoenn": True,
+                          "hoenn_mom_sendoff": True, "got_meteorite_shard": True, "delta_wallace_131": True,
+                          **{"delta_pillar_ch%d" % _n: True for _n in range(1, 6)}})
+for _k in ("delta_apex_scene", "rayquaza_awakened", "delta_dragon_ascent", "delta_zinnia_defeated", "delta_episode_cleared"):
+    story.story_flags.pop(_k, None)
+story.defeated_trainers.pop("HOENN_SKY_PILLAR", None)
+said.clear()
+_go_floor("HOENN_SKY_PILLAR", 7, [12, 13], "HOENN_ROUTE_131")
+try:
+    g.current_state.run.player = (12, 13); frames(1)
+    g.current_state.step(0, -1)
+except Exception:
+    pass
+_ok = _play(lambda: story.story_flags.get("delta_apex_scene"), 5000, on=_shot_when("swallowed", "scene_delta_apex"))
+check(_ok and any("Mega Evolve" in l for l in said) and any("swallowed" in l for l in said) and any("Aster" in l for l in said),
+      f"the apex: Zinnia and Aster under the meteor shower, Rayquaza comes but can't change till it swallows your glowing shard ({said[:2]})")
+_sp = g.loader.area_data["STORY_PROGRESSION"]["HOENN_SKY_PILLAR"]
+_menu = {o["text"]: o for o in _sp["route_menu"]}
+check(_menu["SUMMON RAYQUAZA"]["condition"][0] == "delta_apex_scene" and _sp["area_boss"].get("level") == 70,
+      "then Rayquaza tests you (Lv 70) - before Zinnia's battle, as in ORAS")
+check(_sp["trainer_pool"][0].get("when_flags") == ["delta_dragon_ascent"] and _menu["RIDE RAYQUAZA INTO SPACE"]["condition"][0] == "delta_zinnia_defeated",
+      "Zinnia battles you after Rayquaza is caught (a rematch stands on the top if you lose); the ride opens once she's beaten")
+_ray = mk(384); _ray.moves = ["EXTREME-SPEED", "DRAGON-PULSE", "DRAGON-DANCE", "FLY"]
+story.player_team = [mk(258), _ray]
+story.story_flags["rayquaza_awakened"] = True
+said.clear()
+try:
+    g.current_state.run.player = (12, 12); frames(1)
+    g.current_state.step(0, -1)
+except Exception:
+    pass
+_ok = _play(lambda: type(g.current_state).__name__ != "PlayState"
+            and not hasattr(g.current_state, "run"), 5000, on=_shot_when("Dragon Ascent", "scene_delta_dragon_ascent"))
+check("DRAGON-ASCENT" in _ray.moves and "FLY" not in _ray.moves and "Battle" in type(g.current_state).__name__ + type(getattr(g.current_state, "next_state", None)).__name__,
+      f"Zinnia teaches Rayquaza Dragon Ascent in place of Fly, then battles you ({_ray.moves} {type(g.current_state).__name__})")
+from src.states.delta_ride import DeltaRide as _DR, END as _END
+_boss = dict(_menu["RIDE RAYQUAZA INTO SPACE"]["boss"])
+check(_boss.get("cutscene") == "delta_ride" and _boss.get("level") == 80, "the ride: the 3D ride into space first, then Deoxys (Lv 80)")
+story.story_flags["delta_zinnia_defeated"] = True
+_go_floor("HOENN_SKY_PILLAR", 7, [14, 10], "HOENN_ROUTE_131")
+_ps = g.current_state
+_ps.action_challenge_boss(dict(_boss, lines=None))
+_r = g.current_state
+check(isinstance(_r, _DR), f"RIDE RAYQUAZA INTO SPACE plays the ride ({type(_r).__name__})")
+if isinstance(_r, _DR) and SHOTS:
+    for _t, _n in ((2.5, "rise"), (9.5, "space"), (12.6, "meteoroid"), (15.0, "shatter"), (17.4, "delta")):
+        _r.t = _t; _r.draw(); pygame.image.save(g.screen, os.path.join(SHOTS, "scene_delta_ride_%s.png" % _n))
+    _r.t = 0.0
+for _ in range(int(_END * 25) + 30):
+    if not isinstance(g.current_state, _DR):
+        break
+    g.current_state.update()
+_b = g.current_state
+_foe = getattr(_b, "opponent_pokemon", None)
+check(type(_b).__name__ == "WildBattleState" and getattr(_foe, "id", None) == 386 and getattr(_foe, "level", None) == 80,
+      f"after the ride: Deoxys, Lv 80 ({type(_b).__name__} {getattr(_foe, 'id', None)} {getattr(_foe, 'level', None)})")
+# (back on top after Deoxys: Aster brings Zinnia's letter, then the ending on Omega Ruby's own stages - delta_ending.py)
+from src.states.delta_ending import DeltaEnding as _DE, SHOTS as _ESHOTS
+for _k in ("delta_episode_cleared", "delta_ending_seen"):
+    story.story_flags.pop(_k, None)
+story.story_flags["delta_episode_cleared"] = True
+_go_floor("HOENN_SKY_PILLAR", 7, [15, 10], "HOENN_ROUTE_131")
+said.clear()
+_ok = _play(lambda: isinstance(g.current_state, _DE), 3000)
+_e = g.current_state
+_shots = []
+if isinstance(_e, _DE):
+    for _i, _sh in enumerate(_ESHOTS):
+        _e.i, _e.t = _i, (9.0 if _i == 0 else _e.secs(_i) * 0.5)
+        _e.draw(); _shots.append(_e.caption(_i, _e.t))
+        if SHOTS:
+            pygame.image.save(g.screen, os.path.join(SHOTS, "scene_delta_end_%d_%s.png" % (_i, _sh["key"])))
+    _e.i, _e.t = 0, 0.0
+    for _ in range(int(sum(_e.secs(_j) for _j in range(len(_ESHOTS))) * 25) + 60):
+        if not isinstance(g.current_state, _DE):
+            break
+        g.current_state.update()
+_play(lambda: story.story_flags.get("delta_ending_seen"), 600)
+_zin = [m for m in getattr(getattr(getattr(g.current_state, "run", None), "floor", None), "movers", []) if m.kind == "trainer"
+        and "Zinnia" in str((m.payload[1] or {}).get("name") if isinstance(m.payload, (list, tuple)) else "")]
+check(_ok and len(_shots) == len(_ESHOTS) and story.story_flags.get("delta_ending_seen") and hasattr(g.current_state, "run") and not _zin,
+      f"after Deoxys: Aster brings Zinnia's letter; the ending plays on Omega Ruby's 3D stages ({len(_shots)} shots), then back on the top - Zinnia gone ({_ok} {story.story_flags.get('delta_ending_seen')} {type(g.current_state).__name__} {len(_zin)})")
+story.player_team = _team
+story.story_flags.clear(); story.story_flags.update(_keep); story.inventory.clear(); story.inventory.update(_inv)
+story.repel_routes = _rep_sp
+
 print(f"\n##### {fails} failures")

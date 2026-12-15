@@ -105,8 +105,19 @@ def reachable(key, m):
                   for s in m.get("scenes") or [] if isinstance(s.get("trigger"), dict) and len(s["trigger"].get("zone") or []) == 4   #  to another spot of
                   and s["trigger"]["zone"][:2] == s["trigger"]["zone"][2:] and isinstance(s.get("room"), list)                       #  this same room: Amity
                   and len(s["room"]) == 3 and s["room"][0] == _here}                                                             #  Square's hut pads, Sinnoh 11-25)
+    for s in m.get("scenes") or []:   # (a ride on a one-tile trigger: carried along its "you" path to where it ends - a grind
+        z = (s.get("trigger") or {}).get("zone") if isinstance(s.get("trigger"), dict) else None   # rail, a bike slope: Kalos 12-14)
+        you = next((c["you"] for c in s.get("cast") or [] if isinstance(c, dict) and c.get("you")), None)
+        if z and len(z) == 4 and z[:2] == z[2:] and you and (z[0], z[1]) not in scene_pads:
+            scene_pads[(z[0], z[1])] = tuple(you[-1][:2])
+    hops = {tuple(int(v) for v in t.split(",")) for t in m.get("hops") or ()}   # (stepping pillars: hopped two tiles, both ways)
     while todo:
         x, y = todo.pop()
+        for dx, dy in (((1, 0), (-1, 0), (0, 1), (0, -1)) if (x, y) in hops else ()):
+            o = (x + 2 * dx, y + 2 * dy)
+            if o in hops and o not in seen and art[o[1]][o[0]] in OPEN:
+                seen.add(o)
+                todo.append(o)
         if (x, y) in scene_pads and scene_pads[(x, y)] not in seen:
             seen.add(scene_pads[(x, y)])
             todo.append(scene_pads[(x, y)])
@@ -219,6 +230,8 @@ def main():
             reachable(name, part)
             preview(name, part)
             print(f"  {name}: {len(part['art'][0])} x {len(part['art'])}")
+    __import__("place_hyper_trainers").apply(MAPS)   # (12-14: Hyper Training in the closed regions' battle lobbies - their looks are
+    #  in dungeon_sprites.json already; dev/builders/place_hyper_trainers.py)
     safe_write(os.path.join("assets", "data", "town_maps.json"), json.dumps(MAPS, ensure_ascii=False, indent=1) + "\n")
 
 

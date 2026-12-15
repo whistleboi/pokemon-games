@@ -80,7 +80,10 @@ class PokemonPartyMenuState(GameState):
         self.field_buttons = {m: CommandButton((0, 0, 196, 54), field_moves.LABEL[m], f["label"],
                                                (lambda m=m: self._field_move(m)), bg_color=theme.MEGA, visible=False,
                                                autosize=False) for m in field_moves.FIELD}
-        self.popup_buttons = [self.btn_switch, self.btn_summary] + list(self.field_buttons.values())
+        # (12-14, Alola gap G4) Pokemon Refresh, as on Sun / Moon's lower screen - src/states/refresh.py
+        self.btn_refresh = CommandButton((0, 0, 196, 54), "REFRESH", f["label"], self._refresh,
+                                         bg_color=theme.FIGHT, visible=False, autosize=False)
+        self.popup_buttons = [self.btn_switch, self.btn_summary, self.btn_refresh] + list(self.field_buttons.values())
         for btn in self.popup_buttons:
             self.game.ui_manager.add_element(btn)
 
@@ -137,7 +140,8 @@ class PokemonPartyMenuState(GameState):
         slot = self.slots[index].rect
         pr = self.popup_rect
         moves = self._field_known(index)
-        pr.h = 176 + 62 * len(moves)
+        refresh = self._refresh_here(index)
+        pr.h = 176 + 62 * (len(moves) + refresh)
         pr.y = min(max(theme.HEADER_H + 8, slot.centery - pr.h // 2), self.bottom_rect.top - 8 - pr.h)
         pr.x = slot.right - pr.w - 12 if index % 2 == 0 else slot.left + 12
         self.btn_summary.rect.topleft = (pr.x + 12, pr.y + 50)
@@ -147,6 +151,27 @@ class PokemonPartyMenuState(GameState):
         for k, m in enumerate(moves):
             self.field_buttons[m].rect.topleft = (pr.x + 12, pr.y + 174 + k * 62)
             self.field_buttons[m].set_visibility(True)
+        if refresh:
+            self.btn_refresh.rect.topleft = (pr.x + 12, pr.y + 174 + len(moves) * 62)
+            self.btn_refresh.set_visibility(True)
+
+    def _refresh_here(self, index):
+        """Pokemon Refresh is offered in Alola, on the overworld's own party screen, for a Pokemon (not an Egg)."""
+        team = getattr(self.game.story_manager, "player_team", [])
+        if self.context != "normal" or not (0 <= index < len(team)) or getattr(team[index], "is_egg", False):
+            return False
+        try:
+            return self.game.story_manager.get_current_region() == "ALOLA"
+        except Exception:
+            return False
+
+    def _refresh(self):
+        from src.states.refresh import open_for
+        team = getattr(self.game.story_manager, "player_team", [])
+        idx = self.selected_slot_index
+        self._hide_popup()
+        if 0 <= idx < len(team):
+            open_for(self.game, team[idx], self)
 
     def _field_known(self, index):
         """The field moves the Pokemon in slot `index` knows (only on the overworld's party screen)."""
@@ -214,6 +239,8 @@ class PokemonPartyMenuState(GameState):
             slot.selected = False
         self.btn_switch.set_visibility(False)
         self.btn_summary.set_visibility(False)
+        if hasattr(self, "btn_refresh"):
+            self.btn_refresh.set_visibility(False)
         for btn in getattr(self, "field_buttons", {}).values():
             btn.set_visibility(False)
 
@@ -293,6 +320,8 @@ class PokemonPartyMenuState(GameState):
             theme.popup_panel(screen, self.popup_rect, name, f["label"])
             self.btn_summary.draw(screen)
             self.btn_switch.draw(screen)
+            if self.btn_refresh.visible:
+                self.btn_refresh.draw(screen)
             for btn in self.field_buttons.values():
                 if btn.visible:
                     btn.draw(screen)

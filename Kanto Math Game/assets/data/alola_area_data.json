@@ -706,6 +706,7 @@
       ],
       "next_area": "AETHER_PARADISE"
     },
+    "FESTIVAL_PLAZA": {"area_type": "town", "route_name": "Festival Plaza", "region": "ALOLA", "travel_options": [], "next_area": null},
     "BATTLE_TREE": {"area_type": "town", "route_name": "Battle Tree", "region": "ALOLA", "travel_options": [{"text": "Poni Gauntlet", "target_area": "PONI_GAUNTLET"}], "next_area": "PONI_GAUNTLET"},
     "RESOLUTION_CAVE": {"beast_hunt": [{"id": 799, "level": 70, "when": ["beat_alola_champion", "al_ub5"]}], 
       "area_type": "dungeon",
@@ -744,6 +745,7 @@
         }
       ],
       "next_area": "PONI_MEADOW",
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "RESOLUTION_CAVE_SOS_PERCENTAGES"
     },
     "PONI_GAUNTLET": {
@@ -870,6 +872,7 @@
         }
       ],
       "next_area": "PONI_COAST",
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "PONI_GAUNTLET_SOS_PERCENTAGES"
     },
     "PONI_COAST": {
@@ -994,6 +997,7 @@
       ],
       "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "FISH", "action": "FISH", "condition": "can_fish", "color": "ORANGE"}, {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"}, {"text": "Poni Plains", "action": "EXIT", "target_area": "PONI_PLAINS", "condition": "can_exit", "color": "RED"}, {"text": "Resolution Cave", "action": "EXIT", "target_area": "RESOLUTION_CAVE", "condition": "can_exit", "color": "RED"}],
       "next_area": "PONI_PLAINS",
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "PONI_MEADOW_SOS_PERCENTAGES"
     },
     "PONI_PLAINS": {
@@ -1054,6 +1058,7 @@
         }
       ],
       "next_area": "PONI_GROVE",
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "PONI_PLAINS_SOS_PERCENTAGES"
     },
     "PONI_GROVE": {"beast_hunt": [{"id": 806, "level": 60, "when": ["beat_alola_champion", "al_ub_done", "world:alola_story:version_sun"]}, {"id": 805, "level": 60, "when": ["beat_alola_champion", "al_ub_done", "not:world:alola_story:version_sun"]}], 
@@ -1119,6 +1124,7 @@
         }
       ],
       "next_area": "ANCIENT_PONI_PATH",
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "PONI_GROVE_SOS_PERCENTAGES"
     },
     "PONI_BREAKER_COAST": {
@@ -1142,6 +1148,7 @@
         {"text": "Ruins of Hope", "action": "EXIT", "target_area": "RUINS_OF_HOPE", "condition": "can_exit", "color": "RED"}
       ],
       "next_area": "ANCIENT_PONI_PATH",
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "PONI_BREAKER_COAST_SOS_PERCENTAGES"
     },
     "ANCIENT_PONI_PATH": {
@@ -1274,6 +1281,7 @@
         }
       ],
       "next_area": "SEAFOLK_VILLAGE",
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "PONI_WILDS_SOS_PERCENTAGES"
     },
     "EXEGGUTOR_ISLAND": {
@@ -1331,6 +1339,7 @@
         {"text": "Lake of the Sunne and Moone", "action": "EXIT", "target_area": "LAKE_OF_THE_SUNNE_MOONE", "condition": ["can_exit", "beat_alola_champion"], "color": "RED"}
       ],
       "next_area": "ALOLA_ROUTE_17",
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "ULAULA_MEADOW_SOS_PERCENTAGES"
     },
     "AETHER_HOUSE": {
@@ -1393,6 +1402,7 @@
         {"text": "Ruins of Abundance", "action": "EXIT", "target_area": "RUINS_OF_ABUNDANCE", "condition": ["can_exit", "beat_alola_champion"], "color": "RED"}
       ],
       "next_area": "ALOLA_ROUTE_13",
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "HAINA_DESERT_SOS_PERCENTAGES"
     },
     "ALOLA_ROUTE_13": {
@@ -1434,6 +1444,7 @@
         }
       ],
       "next_area": "ALOLA_ROUTE_12",
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "ALOLA_ROUTE_13_SOS_PERCENTAGES"
     },
     "BLUSH_MOUNTAIN": {
@@ -1477,6 +1488,7 @@
         }
       ],
       "next_area": "ALOLA_ROUTE_12",
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "BLUSH_MOUNTAIN_SOS_PERCENTAGES"
     },
     "ULAULA_BEACH": {
@@ -1554,6 +1566,7 @@
       ],
       "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"}, {"text": "Route 11", "action": "EXIT", "target_area": "ALOLA_ROUTE_11", "condition": "can_exit", "color": "RED"}, {"text": "Ula'ula Beach", "action": "EXIT", "target_area": "ULAULA_BEACH", "condition": "can_exit", "color": "RED"}, {"text": "Route 13", "action": "EXIT", "target_area": "ALOLA_ROUTE_13", "condition": "can_exit", "color": "RED"}, {"text": "Blush Mountain", "action": "EXIT", "target_area": "BLUSH_MOUNTAIN", "condition": "can_exit", "color": "RED"}],
       "next_area": "ALOLA_ROUTE_11",
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "ALOLA_ROUTE_12_SOS_PERCENTAGES"
     },
     "MALIE_GARDEN": {"beast_hunt": [{"id": 798, "level": 60, "when": ["beat_alola_champion", "al_ub4", "world:alola_story:version_sun"]}, {"id": 797, "level": 60, "when": ["beat_alola_champion", "al_ub4", "not:world:alola_story:version_sun"]}], 
@@ -1608,6 +1621,7 @@
         }
       ],
       "next_area": "MALIE_CITY",
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "MALIE_GARDEN_SOS_PERCENTAGES"
     },
     "DIVIDING_PEAK_TUNNEL": {
@@ -1705,6 +1719,7 @@
         }
       ],
       "next_area": "MEMORIAL_HILL",
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "AKALA_OUTSKIRTS_SOS_PERCENTAGES"
     },
     "ALOLA_ROUTE_9": {
@@ -1755,6 +1770,7 @@
         }
       ],
       "next_area": "KONIKONI_CITY",
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "ALOLA_ROUTE_9_SOS_PERCENTAGES"
     },
     "HEAHEA_BEACH": {
@@ -1853,6 +1869,7 @@
         }
       ],
       "next_area": "HANO_GRAND_RESORT",
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "HANO_BEACH_SOS_PERCENTAGES"
     },
     "HANO_GRAND_RESORT": {
@@ -1973,6 +1990,7 @@
         }
       ],
       "next_area": "PANIOLA_RANCH",
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "ALOLA_ROUTE_6_SOS_PERCENTAGES"
     },
     "PANIOLA_RANCH": {
@@ -2034,6 +2052,7 @@
         }
       ],
       "next_area": "PANIOLA_TOWN",
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "PANIOLA_RANCH_SOS_PERCENTAGES"
     },
     "PANIOLA_TOWN": {
@@ -2066,6 +2085,7 @@
         }
       ],
       "next_area": "ALOLA_ROUTE_4",
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "PANIOLA_TOWN_SOS_PERCENTAGES"
     },
     "SANDY_CAVE": {
@@ -2191,6 +2211,7 @@
         }
       ],
       "next_area": "SEAWARD_CAVE",
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "KALAE_BAY_SOS_PERCENTAGES"
     },
     "SEAWARD_CAVE": {
@@ -2238,6 +2259,7 @@
         }
       ],
       "next_area": "MELEMELE_MEADOW",
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "SEAWARD_CAVE_SOS_PERCENTAGES"
     },
     "MELEMELE_MEADOW": {"beast_hunt": [{"id": 794, "level": 65, "when": ["beat_alola_champion", "al_ub2", "world:alola_story:version_sun"]}], 
@@ -2285,6 +2307,7 @@
         }
       ],
       "next_area": "ALOLA_ROUTE_3",
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "MELEMELE_MEADOW_SOS_PERCENTAGES"
     },
     "ALOLA_ROUTE_3": {
@@ -2343,6 +2366,7 @@
         }
       ],
       "next_area": "ALOLA_ROUTE_1",
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "ALOLA_ROUTE_3_SOS_PERCENTAGES"
     },
     "IKI_TOWN": {
@@ -2378,6 +2402,7 @@
       ],
       "next_area": "ALOLA_ROUTE_2",
       "department_store": true,
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "HAUOLI_CITY_SOS_PERCENTAGES",
         "grass_pool_percentages": "HAUOLI_CITY_PERCENTAGES"
     },
@@ -2452,6 +2477,7 @@
         }
       ],
       "next_area": "ALOLA_ROUTE_10",
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "MALIE_CITY_SOS_PERCENTAGES"
     },
     "TAPU_VILLAGE": {
@@ -2490,6 +2516,7 @@
         {"text": "Shop", "action": "SHOP"}
       ],
       "next_area": "VAST_PONI_CANYON",
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "SEAFOLK_VILLAGE_SOS_PERCENTAGES"
     },
     "ALOLA_POKEMON_LEAGUE": {
@@ -2543,6 +2570,7 @@
         {"name": "Fisherman Carl", "class": "FISHERMAN", "sprite": "sm_fisherman_gen7.png", "team": [129, 129, 129], "levels": [16, 16, 16], "rewards": {"balls": 2}}
       ],
       "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "Route 5 (south)", "action": "EXIT", "target_area": "ALOLA_ROUTE_5", "condition": "can_exit", "color": "RED"}],
+      "sos": {"join": true, "max": 2, "bonus": true},
       "sos_pool": "BROOKLET_HILL_SOS_PERCENTAGES"
     },
     "WELA_VOLCANO_PARK": {"beast_hunt": [{"id": 793, "level": 55, "when": ["beat_alola_champion", "al_ub1"]}], 
@@ -2563,6 +2591,7 @@
         { "text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN" },
         { "text": "Route 7 (base)", "action": "EXIT", "target_area": "ALOLA_ROUTE_7", "condition": "can_exit", "color": "RED" }
       ],
+      "sos": {"join": true, "max": 2, "bonus": true},
       "sos_pool": "WELA_VOLCANO_PARK_SOS_PERCENTAGES"
     },
     "LUSH_JUNGLE": {"beast_hunt": [{"id": 796, "level": 65, "when": ["beat_alola_champion", "al_ub3"]}], 
@@ -2578,6 +2607,7 @@
         { "text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN" },
         { "text": "Route 5", "action": "EXIT", "target_area": "ALOLA_ROUTE_5", "condition": "can_exit", "color": "RED" }
       ],
+      "sos": {"join": true, "max": 2, "bonus": true},
       "sos_pool": "LUSH_JUNGLE_SOS_PERCENTAGES"
     },
     "AETHER_PARADISE": {
@@ -2636,6 +2666,7 @@
       "night_pool_percentages": "MOUNT_HOKULANI_NIGHT_PERCENTAGES",
       "min_rounds": 2,
       "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "Route 10 (base)", "action": "EXIT", "target_area": "ALOLA_ROUTE_10", "condition": "can_exit", "color": "RED"}, {"text": "MALIE CITY", "action": "EXIT", "target_area": "MALIE_CITY", "condition": "can_exit", "color": "RED"}],
+      "sos": {"join": true, "max": 2, "bonus": true},
       "sos_pool": "MOUNT_HOKULANI_SOS_PERCENTAGES"
     },
     "THRIFTY_MEGAMART": {
@@ -2646,6 +2677,7 @@
       "wild_pool_percentages": "ALOLA_THRIFTY_MEGAMART_PERCENTAGES",
       "min_rounds": 2,
       "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "Route 14", "action": "EXIT", "target_area": "ALOLA_ROUTE_14", "condition": "can_exit", "color": "RED"}],
+      "sos": {"join": true, "max": 2, "bonus": true},
       "sos_pool": "THRIFTY_MEGAMART_SOS_PERCENTAGES"
     },
     "VAST_PONI_CANYON": {
@@ -2682,6 +2714,7 @@
         {"text": "Ancient Poni Path", "action": "EXIT", "target_area": "ANCIENT_PONI_PATH", "condition": "can_exit", "color": "RED"}
       ],
       
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "VAST_PONI_CANYON_SOS_PERCENTAGES"
     },
     "ALTAR_SUNNE_MOONE": {
@@ -2712,6 +2745,7 @@
         {"text": "Pokémon League", "action": "EXIT", "target_area": "ALOLA_POKEMON_LEAGUE", "condition": "can_exit", "color": "RED"}
       ],
       "weather": "SNOW",
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "MOUNT_LANAKILA_SOS_PERCENTAGES"
     },
     "MAHALO_TRAIL": {"area_type": "town", "route_name": "Mahalo Trail", "region": "ALOLA", "travel_options": [{"text": "Iki Town", "target_area": "IKI_TOWN"}, {"text": "Plank Bridge", "target_area": "MAHALO_BRIDGE"}], "next_area": "IKI_TOWN"},
@@ -2739,6 +2773,7 @@
       "next_area": "HAUOLI_CITY",
       "day_pool_percentages": "ALOLA_ROUTE_1_DAY_PERCENTAGES",
       "night_pool_percentages": "ALOLA_ROUTE_1_NIGHT_PERCENTAGES",
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "ALOLA_ROUTE_1_SOS_PERCENTAGES"
     },
     "ALOLA_ROUTE_2": {
@@ -2796,6 +2831,7 @@
         {"text": "Pikachu Valley", "action": "EXIT", "target_area": "PIKACHU_VALLEY", "condition": ["can_exit"], "color": "RED"}
       ],
       "next_area": "HEAHEA_CITY",
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "ALOLA_ROUTE_4_SOS_PERCENTAGES"
     },
     "ALOLA_ROUTE_5": {
@@ -2828,6 +2864,7 @@
         {"text": "Paniola Ranch", "action": "EXIT", "target_area": "PANIOLA_RANCH", "condition": "can_exit", "color": "RED"}
       ],
       "next_area": "BROOKLET_HILL",
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "ALOLA_ROUTE_5_SOS_PERCENTAGES"
     },
     "ALOLA_ROUTE_7": {
@@ -2842,6 +2879,7 @@
       ],
       "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "can_battle", "color": "GREEN"}, {"text": "Wela Volcano Park", "action": "EXIT", "target_area": "WELA_VOLCANO_PARK", "condition": "can_exit", "color": "RED"}, {"text": "Route 8", "action": "EXIT", "target_area": "ALOLA_ROUTE_8", "condition": "can_exit", "color": "RED"}, {"text": "Royal Avenue", "action": "EXIT", "target_area": "ROYAL_AVENUE", "condition": "can_exit", "color": "RED"}, {"text": "Dividing Peak Tunnel", "action": "EXIT", "target_area": "DIVIDING_PEAK_TUNNEL", "condition": "can_exit", "color": "RED"}],
       "next_area": "KONIKONI_CITY",
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "ALOLA_ROUTE_7_SOS_PERCENTAGES"
     },
     "ALOLA_ROUTE_8": {
@@ -2872,6 +2910,7 @@
         {"text": "Dividing Peak Tunnel", "action": "EXIT", "target_area": "DIVIDING_PEAK_TUNNEL", "condition": "can_exit", "color": "RED"}
       ],
       "next_area": "ALOLA_ROUTE_7",
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "ALOLA_ROUTE_8_SOS_PERCENTAGES"
     },
     "ALOLA_ROUTE_10": {
@@ -2898,6 +2937,7 @@
       ],
       "next_area": "MOUNT_HOKULANI",
       "area_boss": { "id": 801, "name": "Magearna", "victory_flag": "ALOLA_ROUTE_10_boss_defeated" },
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "ALOLA_ROUTE_10_SOS_PERCENTAGES"
     },
     "ALOLA_ROUTE_11": {
@@ -2924,6 +2964,7 @@
         {"text": "Route 12", "action": "EXIT", "target_area": "ALOLA_ROUTE_12", "condition": "can_exit", "color": "RED"}
       ],
       "next_area": "TAPU_VILLAGE",
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "ALOLA_ROUTE_11_SOS_PERCENTAGES"
     },
     "ALOLA_ROUTE_14": {
@@ -2949,6 +2990,7 @@
       ],
       "next_area": "THRIFTY_MEGAMART",
       "area_boss": { "id": 807, "name": "Zeraora", "victory_flag": "ALOLA_ROUTE_14_boss_defeated" },
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "ALOLA_ROUTE_14_SOS_PERCENTAGES"
     },
     "ALOLA_ROUTE_15": {"route_menu": [{"text": "Route 16", "action": "EXIT", "target_area": "ALOLA_ROUTE_16", "condition": "can_exit", "color": "RED"}, {"text": "Tapu Village", "action": "EXIT", "target_area": "TAPU_VILLAGE", "condition": "can_exit", "color": "RED"}], 
@@ -2970,6 +3012,7 @@
         {"name": "Swimmer Kyra", "class": "SWIMMER", "sprite": "sm_swimmerf_gen7.png", "team": [119, 457], "levels": [35, 35], "rewards": {"balls": 2}}
       ],
       "next_area": "PO_TOWN",
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "ALOLA_ROUTE_15_SOS_PERCENTAGES"
     },
     "ALOLA_ROUTE_16": {
@@ -2986,6 +3029,7 @@
       ],
       "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"}, {"text": "Ula'ula Meadow", "action": "EXIT", "target_area": "ULAULA_MEADOW", "condition": "can_exit", "color": "RED"}, {"text": "Route 15", "action": "EXIT", "target_area": "ALOLA_ROUTE_15", "condition": ["can_exit"], "color": "RED"}],
       "next_area": "SEAFOLK_VILLAGE",
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "ALOLA_ROUTE_16_SOS_PERCENTAGES"
     },
     "ALOLA_ROUTE_17": {"beast_hunt": [{"id": 798, "level": 60, "when": ["beat_alola_champion", "al_ub4", "world:alola_story:version_sun"]}], 
@@ -3013,6 +3057,7 @@
       ],
       "next_area": "MALIE_CITY",
       "weather": "RAIN",
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "ALOLA_ROUTE_17_SOS_PERCENTAGES"
     },
     "DIGLETTS_TUNNEL": {"beast_hunt": [{"id": 793, "level": 55, "when": ["beat_alola_champion", "al_ub1"]}], 
@@ -3037,6 +3082,7 @@
         { "text": "Heahea City", "action": "EXIT", "target_area": "HEAHEA_CITY", "condition": "can_exit", "color": "RED" },
         {"text": "Route 9", "action": "EXIT", "target_area": "ALOLA_ROUTE_9", "condition": "can_exit", "color": "RED"}
       ],
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "DIGLETTS_TUNNEL_SOS_PERCENTAGES"
     },
     "MEMORIAL_HILL": {"beast_hunt": [{"id": 796, "level": 65, "when": ["beat_alola_champion", "al_ub3"]}], 
@@ -3069,6 +3115,7 @@
         {"text": "Akala Outskirts", "action": "EXIT", "target_area": "AKALA_OUTSKIRTS", "condition": "can_exit", "color": "RED"}
       ],
       "area_boss": { "id": 802, "name": "Marshadow", "victory_flag": "MEMORIAL_HILL_boss_defeated" },
+        "sos": {"join": true, "max": 2, "bonus": true},
         "sos_pool": "MEMORIAL_HILL_SOS_PERCENTAGES"
     },
     "RUINS_OF_LIFE": {
@@ -3105,9 +3152,9 @@
       {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"},
       {"text": "Route 1", "action": "EXIT", "target_area": "ALOLA_ROUTE_1", "condition": "can_exit", "color": "RED"},
       {"text": "Hau'oli City", "action": "EXIT", "target_area": "HAUOLI_CITY", "condition": ["can_exit"], "color": "RED"}
-    ], "next_area": "ALOLA_ROUTE_1", "level": 12, "sos_pool": "MELEMELE_SEA_SOS_PERCENTAGES", "can_fish": true},
+    ], "next_area": "ALOLA_ROUTE_1", "level": 12, "sos": {"join": true, "max": 2, "bonus": true}, "sos_pool": "MELEMELE_SEA_SOS_PERCENTAGES", "can_fish": true},
     "FARTHEST_HOLLOW": {"route_menu": [{"text": "Ten Carat Hill", "action": "EXIT", "target_area": "TEN_CARAT_HILL", "condition": "can_exit", "color": "RED"}], "area_type": "wild_route", "route_name": "Farthest Hollow", "region": "ALOLA", "battle_type": "grass", "wild_pool_percentages": "FARTHEST_HOLLOW_PERCENTAGES", "trainer_pool": [], "next_area": "TEN_CARAT_HILL"},
-    "TEN_CARAT_HILL": {"area_type": "wild_route", "route_name": "Ten Carat Hill", "region": "ALOLA", "battle_type": "cave", "wild_pool_percentages": "TEN_CARAT_HILL_PERCENTAGES", "min_rounds": 2, "trainer_pool": [], "route_menu": [{"text": "Farthest Hollow", "action": "EXIT", "target_area": "FARTHEST_HOLLOW", "condition": "can_exit", "color": "RED"}, {"text": "Hau'oli Outskirts", "action": "EXIT", "target_area": "HAUOLI_OUTSKIRTS", "condition": "can_exit", "color": "RED"}, {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"}, {"text": "Route 1", "action": "EXIT", "target_area": "ALOLA_ROUTE_1", "condition": "can_exit", "color": "RED"}], "next_area": "ALOLA_ROUTE_1", "level": 12, "sos_pool": "TEN_CARAT_HILL_SOS_PERCENTAGES"},
+    "TEN_CARAT_HILL": {"area_type": "wild_route", "route_name": "Ten Carat Hill", "region": "ALOLA", "battle_type": "cave", "wild_pool_percentages": "TEN_CARAT_HILL_PERCENTAGES", "min_rounds": 2, "trainer_pool": [], "route_menu": [{"text": "Farthest Hollow", "action": "EXIT", "target_area": "FARTHEST_HOLLOW", "condition": "can_exit", "color": "RED"}, {"text": "Hau'oli Outskirts", "action": "EXIT", "target_area": "HAUOLI_OUTSKIRTS", "condition": "can_exit", "color": "RED"}, {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"}, {"text": "Route 1", "action": "EXIT", "target_area": "ALOLA_ROUTE_1", "condition": "can_exit", "color": "RED"}], "next_area": "ALOLA_ROUTE_1", "level": 12, "sos": {"join": true, "max": 2, "bonus": true}, "sos_pool": "TEN_CARAT_HILL_SOS_PERCENTAGES"},
     "RUINS_OF_HOPE": {"area_type": "dungeon", "route_name": "Ruins of Hope", "region": "ALOLA", "battle_type": "indoor", "min_rounds": 0, "trainer_pool": [], "route_menu": [{"text": "Meet Tapu Fini", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD"}, {"text": "Poni Breaker Coast", "action": "EXIT", "target_area": "PONI_BREAKER_COAST", "condition": "can_exit", "color": "RED"}], "area_boss": {"id": 788, "level": 60, "name": "Tapu Fini", "victory_flag": "RUINS_OF_HOPE_boss_defeated", "moves": ["NATURES-MADNESS", "MUDDY-WATER", "AQUA-RING", "HYDRO-PUMP"]}, "next_area": "PONI_BREAKER_COAST"},
     "RUINS_OF_ABUNDANCE": {"area_type": "dungeon", "route_name": "Ruins of Abundance", "region": "ALOLA", "battle_type": "indoor", "min_rounds": 0, "trainer_pool": [], "route_menu": [{"text": "Meet Tapu Bulu", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD"}, {"text": "Haina Desert", "action": "EXIT", "target_area": "HAINA_DESERT", "condition": "can_exit", "color": "RED"}], "area_boss": {"id": 787, "level": 60, "name": "Tapu Bulu", "victory_flag": "RUINS_OF_ABUNDANCE_boss_defeated", "moves": ["NATURES-MADNESS", "ZEN-HEADBUTT", "MEGAHORN", "SKULL-BASH"]}, "next_area": "HAINA_DESERT"},
     "RUINS_OF_CONFLICT": {"area_type": "dungeon", "route_name": "Ruins of Conflict", "region": "ALOLA", "battle_type": "indoor", "min_rounds": 0, "trainer_pool": [], "route_menu": [{"text": "Meet Tapu Koko", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD"}, {"text": "Mahalo Trail (to Iki Town)", "action": "EXIT", "target_area": "MAHALO_BRIDGE", "condition": "can_exit", "color": "RED"}], "area_boss": {"id": 785, "level": 60, "name": "Tapu Koko", "victory_flag": "RUINS_OF_CONFLICT_boss_defeated", "moves": ["NATURES-MADNESS", "DISCHARGE", "AGILITY", "ELECTRO-BALL"]}, "next_area": "MAHALO_BRIDGE"}

@@ -8,6 +8,12 @@ team of six, led by its first partner, a little above its Champion's level. Writ
 empty save slot as ALL CHAMPIONS; no other file is touched.
 
     python dev/tools/make_all_champions_save.py [--to ALOLA]
+    python dev/tools/make_all_champions_save.py --check game_data_N.json   (load it as Continue does and check it)
+
+12-10: every region in REGION_START, 13 titles: Kanto, Orange, Johto, Hoenn, Orre, Sinnoh, Hisui, Unova, Kalos, Lumiose
+(Legends Z-A's end, za_mm42), Alola, Galar, Paldea. Sevii, Decolore, the Isle of Armor / Crown Tundra and Kitakami /
+Blueberry are their regions' post-game (no League of their own), so they're left as they are. Hisui can't be gone back
+to once left (no Fly points, no rift on walked Jubilife): --check notes it.
 """
 import json
 import os
@@ -259,8 +265,16 @@ def finish_story(game, region):
     prog = game.loader.area_data["STORY_PROGRESSION"]
     title = story.champion_flag(region)
     gyms, _league = league_redo.gyms(story, region)
-    for key, badge in gyms:
-        gym = prog[key]["gym"]
+    gyms = [(key, badge, prog[key]["gym"]) for key, badge in gyms]
+    from src.states.overworld import is_league
+    for key, area in prog.items():   # (a second Gym in one area, "gym_<name>": Orre's Birch in Realgam - 12-10, Orre had 7)
+        if story.area_region(key) != region:
+            continue
+        for k, gym in area.items():
+            badge = (gym.get("leader") or {}).get("badge_reward") if k.startswith("gym_") and isinstance(gym, dict) else None
+            if badge and not is_league(gym) and all(b != badge for _k, b, _g in gyms):
+                gyms.append((key, badge, gym))
+    for key, badge, gym in gyms:
         for t in gym.get("trainers", []) + [gym.get("leader") or {}]:
             if t.get("victory_flag") and not is_champ_cond(t["victory_flag"]):
                 story.story_flags[t["victory_flag"]] = True
@@ -274,8 +288,31 @@ def finish_story(game, region):
     last = {"UNOVA": "b2_hall_of_fame"}.get(region, title)
     cut = next((i for i, m in enumerate(mains) if last in conds(m.get("completed_flag"))), None)
     if cut is not None:
-        after = mains[cut + 1:]
-        mains = mains[:cut + 1] if last != title else mains[:cut]
+        # (12-10: the list isn't always story order - Paldea lists the Zero Lab before the Gyms, paths and Way Home that
+        #  lead to it. So the steps the last one needs, step by step back, are before it wherever they're listed, and
+        #  the steps that wait on it are after it wherever they're listed)
+        need = lambda m: [n for n in conds((m.get("condition") or {}).get("flag") if isinstance(m.get("condition"), dict)
+                                           else None) if isinstance(n, str)]
+        maker = {f: m["id"] for m in mains for f in conds(m.get("completed_flag"))}
+        byid = {m["id"]: m for m in mains}
+        before, todo = set(), [mains[cut]["id"]]
+        while todo:
+            for n in need(byid[todo.pop()]):
+                if n in maker and maker[n] not in before:
+                    before.add(maker[n])
+                    todo.append(maker[n])
+        waits, grew = set(), True
+        while grew:
+            grew = False
+            for m in mains:
+                if m["id"] not in waits and any(n in (last, title) or maker.get(n) in waits for n in need(m)):
+                    waits.add(m["id"])
+                    grew = True
+        ids = (before | {m["id"] for m in mains[:cut]}) - waits - {mains[cut]["id"]}
+        if last != title:
+            ids.add(mains[cut]["id"])
+        after = [m for m in mains if m["id"] not in ids]
+        mains = [m for m in mains if m["id"] in ids]
         keep = {f for m in mains for f in conds(m.get("completed_flag"))}
         for m in after:   # (the flood in run() can reach post-title steps whose gate isn't the title flag: undo them)
             for f in conds(m.get("completed_flag")):
@@ -299,6 +336,13 @@ def finish_story(game, region):
                 for f in fs:
                     story.story_flags[f] = True
                 changed = True
+    for m in mains:   # (12-10: a hint step with nothing to finish closes on its "flag_not" - Johto's Cut, Rocket HQ, the
+        c = m.get("condition")   #  Burned Tower's beasts are set in code, so the Journal still showed them open)
+        if conds(m.get("completed_flag")) or m.get("completed_badge") or not isinstance(c, dict):
+            continue
+        for f in conds(c.get("flag_not")):
+            if isinstance(f, str) and f != title and not is_champ_cond(f) and f not in (c.get("flag") or []):
+                story.story_flags[f] = True
     left = [m for m in mains if conds(m.get("completed_flag")) and not all(story.story_flags.get(f) for f in conds(m["completed_flag"]))]
     for m in left[:6]:
         print("   open:", m["id"], m.get("completed_flag"), m.get("condition"))
@@ -468,5 +512,112 @@ def main():
     print(f"slot {slot + 1} ({os.path.basename(g.data.save_file)}): {NAME}, {g.data.data['save_area']}")
 
 
+# Regions the game has no way back into once you've left (12-10): the check notes them instead of failing.
+ONE_WAY = {"HISUI"}
+ONE_WAY_WHY = {"HISUI": "it has no Fly points, and walked Jubilife has no Space-Time Rift (only the old menu option, "
+                        "beat_sinnoh_champion); you leave through Prelude Beach's portal"}
+
+
+def check(path):
+    """Load a built save the way Continue does and check it (12-10): every region's title flag set, the Journal shows each
+    region's title step done and nothing after the title started, the trainer card counts every title, and from where the
+    save stands every region can be walked to through the game's own gates (dev/checks/reach_lib.py). Writes nothing."""
+    import copy
+    from src.core.data import DataManager
+    from src.world import quest_book
+    from src.ui import trainer_card
+    DataManager.save = lambda self, *a, **k: None
+    fails = []
+
+    def ok(c, m):
+        print(("   ok   " if c else "   FAIL ") + m)
+        if not c:
+            fails.append(m)
+
+    g = gm.Game()
+    g.dungeon_routes = g.walk_towns = g.live3d_headless = True
+    sv = json.load(open(path, encoding="utf-8"))
+    g.data.data = copy.deepcopy(sv)
+    ok(g.load_game_data(), f"{os.path.basename(path)} loads ({sv.get('save_name')}, {sv.get('save_area')}, "
+                           f"{type(g.current_state).__name__})")
+    story = g.story_manager
+    here = story.current_area_key
+    ok(bool(story.player_team), f"a team in hand ({len(story.player_team)}) at {here}")
+    starts = story.get_region_starts()
+    regions = [r for r, _c in starts]
+    ok(all(story.is_region_champion(r) for r in regions),
+       f"every region's title: {[r for r in regions if not story.is_region_champion(r)] or 'all ' + str(len(regions))}")
+    want = sum(1 for _r, c in starts if not c.get("travel_only"))
+    titles = trainer_card._titles(g, story.story_flags)
+    ok(titles == want, f"the trainer card counts every title ({titles}/{want})")
+    ok(set(story.linked_regions) >= {r for r, c in starts if not c.get("travel_only")},
+       f"PCs and Bags linked across the titles ({len(story.linked_regions)})")
+    # the Journal, region by region
+    for r, cfg in starts:
+        story.current_area_key = cfg.get("start_area")
+        mode = (cfg.get("shares_areas") or {}).get("flag")
+        if mode:
+            story.story_flags[mode] = True   # (Lumiose: its Journal is Z-A's while its mode is on)
+        title = story.champion_flag(r)
+        states = quest_book._mission_states(g)
+        mains = [m for m in story.region_missions() if str(m.get("type", "")).upper() == "MAIN"]
+        maker = {f: m["id"] for m in mains for f in conds(m.get("completed_flag"))}
+        need = lambda m: [n for n in conds((m.get("condition") or {}).get("flag") if isinstance(m.get("condition"), dict)
+                                           else None) if isinstance(n, str)]
+        waits, grew = set(), True   # (the post-game: steps that wait on the title, step by step)
+        while grew:
+            grew = False
+            for m in mains:
+                if m["id"] not in waits and title not in conds(m.get("completed_flag")) and any(
+                        n == title or maker.get(n) in waits for n in need(m)):
+                    waits.add(m["id"])
+                    grew = True
+        if r == "UNOVA":   # (Unova's past and Z-A-style after-story come after B2's Hall of Fame in its list)
+            cut = next((i for i, m in enumerate(mains) if "b2_hall_of_fame" in conds(m.get("completed_flag"))), None)
+            waits |= {m["id"] for m in mains[cut + 1:]} if cut is not None else set()
+        pre = [m for m in mains if m["id"] not in waits]
+        undone = [m["id"] for m in pre if (m.get("completed_flag") or m.get("completed_badge"))   # (hint-only steps have
+                  and states.get(m["id"], ("?",))[0] != "done"]                                    #  nothing to finish)
+        started = [m["id"] for m in mains if m["id"] in waits and states.get(m["id"], ("?",))[0] == "done"]
+        arcs = quest_book.arcs(g, r)
+        ok(not undone and arcs, f"{r}: every Journal step up to the title done ({len(pre)}; not done: {undone[:8] or 'none'}), "
+                                f"{sum(1 for a in arcs if a['state'] == 'done')}/{len(arcs)} arcs done, "
+                                f"{len(mains) - len(pre)} post-game steps")
+        if started:
+            print(f"        (post-game steps already done: {started[:8]})")
+        if mode:
+            story.story_flags.pop(mode, None)
+    # travel: Fly between regions (its map has a tab per region you've been to; a town with a Center or the region's
+    # home town), then on from each landing through the game's own gates (Hisui through Jubilife's portal)
+    story.current_area_key = here
+    ok(story.can_fly(), "Fly is in hand")
+    from src.states.region_map import RegionMapState
+    fly = RegionMapState(g, g.current_state, fly=True)
+    glb = {"g": g, "story": story}
+    exec(open(os.path.join("dev", "checks", "reach_lib.py"), encoding="utf-8").read(), glb)
+    seen = set()
+    for start in [here] + sorted(fly.visited):
+        if start not in seen:
+            got, _gyms = glb["reach"](start)
+            seen |= got
+        story.current_area_key = here
+    flown = {story.area_region(a) for a in fly.visited}
+    got = {story.area_region(a) for a in seen}
+    for r, cfg in starts:
+        sh = cfg.get("shares_areas")
+        if sh and set(sh.get("areas") or []) & seen:   # (Lumiose: Z-A is played on Kalos's own Lumiose maps)
+            got.add(r)
+    for r in sorted((ONE_WAY & set(regions)) - got):
+        print(f"   note {r}: not reachable once left - {ONE_WAY_WHY[r]}")
+    ok(set(regions) - ONE_WAY <= got, f"every region reachable: Fly lands in {len(flown)} regions ({len(fly.visited)} places, "
+                            f"{len(fly.views)} map tabs), {len(seen)} places in all; cut off: {sorted(set(regions) - got - ONE_WAY) or 'none'}")
+    print(f"##### {len(fails)} fails")
+    return not fails
+
+
 if __name__ == "__main__":
+    if "--check" in sys.argv:
+        _i = sys.argv.index("--check")
+        _p = sys.argv[_i + 1] if len(sys.argv) > _i + 1 else save_slots.slot_path(".", 0)
+        sys.exit(0 if check(_p) else 1)
     main()

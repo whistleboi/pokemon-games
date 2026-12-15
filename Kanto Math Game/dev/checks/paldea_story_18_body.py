@@ -166,6 +166,40 @@ for _ in range(6):
         break
 check(flags.get("pd_zero_st4_seen") and "tore through" in heard().lower(), f"Station No. 4 wrecked: your friends see it {said[:2]}")
 station(4, ZD, None, 0, 0, "")
+said.clear()   # (F12 12-14, as in Scarlet: each station's journals on the desk, and its warp panel - to any station unlocked)
+st = town(ZD, (16, 6), room="station4"); settle(20)
+_jk = next((k for k, o in st.people.items() if k == (16, 5)), None)
+if _jk:
+    st._talk(_jk); settle(100)
+check(_jk and "aggressive" in heard().lower(), f"Station No. 4's journal: the second {MINE['book'].split()[0]} Paradox {said[-1:]}")
+st = town(ZD, (14, 10), room="station4"); settle(20)
+_pk = (14, 9) if (14, 9) in st.people else None
+if _pk:
+    st._talk(_pk); settle(100)
+check(_pk and picks("@Research Station No. 1"), "the warp panel: to Research Station No. 1")
+settle(300)
+_cur = g.current_state
+_fl = ((getattr(_cur, "recipe", None) or {}).get("art") or {}).get("room_floors") or {}   # (a route's rooms are floors of it)
+_at = (getattr(_cur, "area_key", None), getattr(getattr(_cur, "run", None), "index", None), getattr(getattr(_cur, "run", None), "player", None))
+check(_at[0] == ZU and _fl.get("station1") is not None and _at[1] == _fl["station1"] and tuple(_at[2]) == (14, 13),
+      f"warped to Station No. 1, by its pad ({_at}, {_fl})")
+flags["pd_zero_gate"] = True   # (batch 6: the Zero Gate's own panel, back down to any station unlocked)
+st = town("PALDEA_WEST_THREE", (20, 15), room="zero_gate"); settle(20)
+_gk = (20, 14) if (20, 14) in getattr(st, "people", {}) else None
+if _gk:
+    st._talk(_gk); settle(100)
+check(_gk and picks("@Research Station No. 4"), "the Zero Gate's warp panel: to Research Station No. 4")
+settle(300)
+_cur = g.current_state
+_fl = ((getattr(_cur, "recipe", None) or {}).get("art") or {}).get("room_floors") or {}
+_at = (getattr(_cur, "area_key", None), getattr(getattr(_cur, "run", None), "index", None), getattr(getattr(_cur, "run", None), "player", None))
+check(_at[0] == ZD and _at[1] == _fl.get("station4") and tuple(_at[2]) == (14, 13), f"warped from the Zero Gate to Station No. 4 ({_at})")
+from src.pokemon import wild_items as _wi   # (batch 6: Booster Energy, Bulbapedia's - a wild Paradox Pokemon holds one 5% of the time)
+_bt = _wi.table(g, type("M", (), {"id": 984})())
+check(_bt.get("uncommon") == "BOOSTER_ENERGY" and not _bt.get("common"), f"a wild Great Tusk may hold Booster Energy (5%): {_bt}")
+_lb = [o for p in _tm["PALDEA_ZERO_LAB"]["people"] for o in (p if isinstance(p, list) else [p]) if isinstance(o, dict)
+       and "BOOSTER_ENERGY" in __import__("json").dumps(o)]
+check(len(_lb) == 1, f"a Booster Energy ball in the Zero Lab's hall ({len(_lb)})")
 lap("Station 4")
 
 print("63) the Zero Lab's door: the Paradox Pokemon; into the lab")

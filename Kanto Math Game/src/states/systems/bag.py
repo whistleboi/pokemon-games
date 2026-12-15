@@ -146,7 +146,7 @@ class BagState(GameState):
         from src.pokemon import tms, zpower
         return (key in itemlib.MEDICINE or key in itemlib.FIELD or key in self.USABLE_KEYS or key in pplib.PP_ITEMS
                 or key in itemlib.EV_BERRIES or itemlib.holdable(key) or key in itemlib.VITAMINS or key in itemlib.ABILITY_ITEMS or key == "MAX_MUSHROOMS" or key in ("GRACIDEA", "REVEAL_GLASS") or key in self.NECTARS
-                or key in itemlib.EXP_CANDY or key in itemlib.ORIGIN_ITEMS or key in itemlib.MORE_ITEMS
+                or key in itemlib.EXP_CANDY or key in itemlib.ORIGIN_ITEMS or (key in itemlib.MORE_ITEMS and key not in itemlib.CAPS)
                 or key in ("N_SOLARIZER", "N_LUNARIZER")
                 or key == "EVERSTONE" or key in self.evo_keys or key in ALL_POKEBLOCKS or tms.is_tm(key)
                 or bool(zpower.shard_type(key)) or zpower.is_crystal(key) or key in itemlib.HELD)
@@ -404,7 +404,7 @@ class BagState(GameState):
                 self.game, previous_state=self, context="use_item", on_select=self.on_pokemon_select_tm))
             return
 
-        if item_key in itemlib.MORE_ITEMS and item_key not in itemlib.APPLES:   # (a Mint, Bottle Cap - Paldea 12-07)
+        if item_key in itemlib.MORE_ITEMS and item_key not in itemlib.APPLES and item_key not in itemlib.CAPS:   # (a Mint - Paldea 12-07; caps: Hyper Training only, 12-14)
             self.game.change_state(PokemonPartyMenuState(
                 self.game, previous_state=self, context="use_item", on_select=lambda i, k=item_key: self.on_pokemon_select_more(i, k)))
             return
@@ -928,7 +928,7 @@ class BagState(GameState):
                     and self.game.story_manager.inventory.get(item, 0) >= zpower.SHARDS_TO_CHANGE)
         if item in itemlib.VITAMINS:
             return itemlib.use_vitamin(copy.deepcopy(p), item)[0]
-        if item in itemlib.MORE_ITEMS and item not in itemlib.APPLES:
+        if item in itemlib.MORE_ITEMS and item not in itemlib.APPLES and item not in itemlib.CAPS:
             return itemlib.use_more(self.game, copy.deepcopy(p), item)[0]
         if item in itemlib.ABILITY_ITEMS:
             return itemlib.use_ability_item(self.game, copy.copy(p), item)[0]
@@ -1198,6 +1198,14 @@ class BagState(GameState):
         if "cgear" in data:  # the C-Gear (Black 2): the Entralink, Pass Powers, a Funfest Mission (src/world/funfest.py)
             from src.world import funfest
             funfest.cgear(self, self._back_to_bag)
+            return
+        if "world_item" in data:  # a key item that is a region's own menu: src/world/<module>.use_item(bag, back) (X's O-Powers, 12-14)
+            import importlib
+            importlib.import_module("src.world." + str(data["world_item"])).use_item(self, self._back_to_bag)
+            return
+        if "holo" in data:  # the Holo Caster (X): the Holo Clips you've been sent, to watch again (src/world/kalos_story.py)
+            from src.world import kalos_story
+            kalos_story.holo_caster(self, self._back_to_bag)
             return
         if "medals" in data:  # the Medal Box (B2W2's Medal Rally): the Medals you have
             from src.world import medals
