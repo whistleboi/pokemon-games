@@ -2849740,7 +2849740,7 @@
       "battle": {
        "name": "Segin Starmobile",
        "class": "POKEMON",
-       "sprite": "mon:966",
+       "sprite": "alt:966_starmobile_segin",
        "team": [
         966
        ],
@@ -2878792,7 +2878792,7 @@
       "battle": {
        "name": "Schedar Starmobile",
        "class": "POKEMON",
-       "sprite": "mon:966",
+       "sprite": "alt:966_starmobile_schedar",
        "team": [
         966
        ],
@@ -2908963,7 +2908963,7 @@
        "Youssef: This is the Navi Squad's base. Atticus doesn't want visitors."
       ]
      },
-     "_look": "sheet:@student_m1",
+     "_look": "sheet:@student_youssef",
      "condition": [
       "not:pd_cassiopeia_1"
      ]
@@ -2908971,7 +2908971,7 @@
     {
      "text": "Youssef",
      "action": "EVENT",
-     "_look": "sheet:@student_m1",
+     "_look": "sheet:@student_youssef",
      "event": {
       "flag": "pd_youssef",
       "heal": true,
@@ -2909018,7 +2909018,7 @@
        "Youssef: Atticus... I hope he's okay."
       ]
      },
-     "_look": "sheet:@student_m1",
+     "_look": "sheet:@student_youssef",
      "condition": [
       "pd_youssef"
      ]
@@ -2909108,7 +2909108,7 @@
       "battle": {
        "name": "Navi Starmobile",
        "class": "POKEMON",
-       "sprite": "mon:966",
+       "sprite": "alt:966_starmobile_navi",
        "team": [
         966
        ],
@@ -2923729,7 +2923729,7 @@
       {
        "text": "Regular",
        "action": "EVENT",
-       "_look": "sheet:b2_c44.png",
+       "_look": "sheet:g5_eatery_regular.png",
        "condition": [
         "pd_larry_signup"
        ],
@@ -2923749,7 +2923749,7 @@
          "Regular: Best food in Medali, this place."
         ]
        },
-       "_look": "sheet:b2_c44.png",
+       "_look": "sheet:g5_eatery_regular.png",
        "condition": [
         "not:pd_larry_signup"
        ]
@@ -2924349,7 +2924349,7 @@
        "MC Sledge: Sign up at the Gym first, then come show the crowd what you've got!"
       ]
      },
-     "_look": "sheet:b2_c56.png",
+     "_look": "sheet:g5_mc_sledge.png",
      "condition": [
       "not:pd_ryme_signup"
      ]
@@ -2924357,7 +2924357,7 @@
     {
      "text": "MC Sledge",
      "action": "EVENT",
-     "_look": "sheet:b2_c56.png",
+     "_look": "sheet:g5_mc_sledge.png",
      "condition": [
       "pd_ryme_signup",
       "not:pd_ryme_3"
@@ -2924480,7 +2924480,7 @@
        "MC Sledge: Ryme's on! Make some noise!"
       ]
      },
-     "_look": "sheet:b2_c56.png",
+     "_look": "sheet:g5_mc_sledge.png",
      "condition": [
       "pd_ryme_3"
      ]
@@ -2946253,7 +2946253,7 @@
       "battle": {
        "name": "Ruchbah Starmobile",
        "class": "POKEMON",
-       "sprite": "mon:966",
+       "sprite": "alt:966_starmobile_ruchbah",
        "team": [
         966
        ],
@@ -2947606,7 +2947606,7 @@
       "battle": {
        "name": "Caph Starmobile",
        "class": "POKEMON",
-       "sprite": "mon:966",
+       "sprite": "alt:966_starmobile_caph",
        "team": [
         966
        ],
@@ -3030297,7 +3030297,7 @@
    {
     "text": "Peachy",
     "action": "EVENT",
-    "_look": "sheet:b2_c66.png",
+    "_look": "sheet:g5_peachy.png",
     "condition": [
      "pd_mochi_friends",
      "not:pd_mochi_done"
@@ -3030350,7 +3030350,7 @@
        "Peachy: Welcome to Peachy's! Kitakami's own mochi - sweet as anything!"
       ]
      },
-     "_look": "sheet:b2_c66.png",
+     "_look": "sheet:g5_peachy.png",
      "condition": [
       {
        "any": [
@@ -3030363,7 +3030363,7 @@
     {
      "text": "Peachy",
      "action": "EVENT",
-     "_look": "sheet:b2_c66.png",
+     "_look": "sheet:g5_peachy.png",
      "condition": [
       "pd_mochi_berry",
       "not:pd_mochi_start"
@@ -3030759,7 +3030759,7 @@
     {
      "text": "Aya",
      "action": "EVENT",
-     "_look": "sheet:b2_c23.png",
+     "_look": "sheet:g5_aya.png",
      "condition": [
       "pd_mochi_out",
       "not:pd_mochi_workers"
@@ -3030855,7 +3030855,7 @@
        "Aya: ...Zzz... mochi..."
       ]
      },
-     "_look": "sheet:b2_c23.png",
+     "_look": "sheet:g5_aya.png",
      "condition": [
       "pd_mochi_workers",
       "not:pd_mochi_done"
@@ -3030871,7 +3030871,7 @@
        "Shige: More... mochi..."
       ]
      },
-     "_look": "sheet:b2_c69.png",
+     "_look": "sheet:g5_shige.png",
      "condition": [
       "pd_mochi_out",
       "not:pd_mochi_workers"
@@ -3030885,7 +3030885,7 @@
        "Shige: ...Zzz..."
       ]
      },
-     "_look": "sheet:b2_c69.png",
+     "_look": "sheet:g5_shige.png",
      "condition": [
       "pd_mochi_workers",
       "not:pd_mochi_done"
@@ -3073753,7 +3073753,7 @@
     {
      "text": "Synclaire",
      "action": "EVENT",
-     "_look": "sheet:g5_student_blueberry_f2.png",
+     "_look": "sheet:g5_synclaire.png",
      "condition": [
       "pd_ud_done"
      ],
@@ -3079744,7 +3079744,7 @@
      {
       "text": "Reese",
       "action": "EVENT",
-      "_look": "sheet:g5_student_blueberry_f1.png",
+      "_look": "sheet:g5_reese.png",
       "condition": [
        "pd_bb_club"
       ],
@@ -3087606,7 +3087606,7 @@
     {
      "text": "Instructor",
      "action": "EVENT",
-     "_look": "sheet:b2_c52.png",
+     "_look": "sheet:g5_bb_instructor.png",
      "condition": [
       "pd_bb_terarium",
       "not:pd_bb_class1",
@@ -3087630,7 +3087630,7 @@
        "Instructor: (Bring it with you in your party.)"
       ]
      },
-     "_look": "sheet:b2_c52.png",
+     "_look": "sheet:g5_bb_instructor.png",
      "condition": [
       "pd_bb_terarium",
       "not:pd_bb_class1",

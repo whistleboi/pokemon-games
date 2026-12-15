@@ -1138,7 +1138,7 @@
       "sheet": "g5_student_blueberry_f3.png"
     },
     "COASTAL_BIOME:Instructor": {
-      "sheet": "b2_c52.png"
+      "sheet": "g5_bb_instructor.png"
     },
     "COASTAL_BIOME:Item ball": {
       "sheet": "b2_item_ball.png"
@@ -1373,7 +1373,7 @@
       "sheet": "pd_arven.png"
     },
     "MOSSUI_TOWN:Aya": {
-      "sheet": "b2_c23.png"
+      "sheet": "g5_aya.png"
     },
     "MOSSUI_TOWN:Boy": {
       "sheet": "b2_c1.png"
@@ -1406,7 +1406,7 @@
       "sheet": "b2_c79.png"
     },
     "MOSSUI_TOWN:Peachy": {
-      "sheet": "b2_c66.png"
+      "sheet": "g5_peachy.png"
     },
     "MOSSUI_TOWN:Penny": {
       "sheet": "pd_penny.png"
@@ -1421,7 +1421,7 @@
       "sheet": "b2_c79.png"
     },
     "MOSSUI_TOWN:Shige": {
-      "sheet": "b2_c69.png"
+      "sheet": "g5_shige.png"
     },
     "MOSSUI_TOWN:Shop": {
       "sheet": "b2_c79.png"
@@ -2828,7 +2828,7 @@
       "sheet": "b2_c187.png"
     },
     "PALDEA_MEDALI:Regular": {
-      "sheet": "b2_c44.png"
+      "sheet": "g5_eatery_regular.png"
     },
     "PALDEA_MEDALI:Santiago": {
       "sheet": "@student_m4"
@@ -2969,7 +2969,7 @@
       "sheet": "b2_item_ball.png"
     },
     "PALDEA_MONTENEVERA:MC Sledge": {
-      "sheet": "b2_c56.png"
+      "sheet": "g5_mc_sledge.png"
     },
     "PALDEA_MONTENEVERA:Mr. Jacq": {
       "sheet": "g5_jacq.png"
@@ -3002,7 +3002,7 @@
       "sheet": "g5_star_grunt_m.png"
     },
     "PALDEA_NAVI_BASE:Youssef": {
-      "sheet": "@student_m1"
+      "sheet": "@student_youssef"
     },
     "PALDEA_NORTH_ONE:Aleix": {
       "sheet": "@student_m1"
@@ -3922,8 +3922,8 @@
     "PALDEA_ZAPAPICO:Gimmighoul": {"pokemon": 999},
     "TERARIUM_CENTRAL_PLAZA:Crispin": {"sheet": "g5_crispin.png"},
     "TERARIUM_CENTRAL_PLAZA:Perrin": {"sheet": "pd_perrin.png"},
-    "TERARIUM_CENTRAL_PLAZA:Synclaire": {"sheet": "g5_student_blueberry_f2.png"},
-    "TERARIUM_CENTRAL_PLAZA:Reese": {"sheet": "g5_student_blueberry_f1.png"},
+    "TERARIUM_CENTRAL_PLAZA:Synclaire": {"sheet": "g5_synclaire.png"},
+    "TERARIUM_CENTRAL_PLAZA:Reese": {"sheet": "g5_reese.png"},
     "PALDEA_ACADEMY:Mr. Hassel": {"sheet": "pd_hassel.png"},
     "PALDEA_ACADEMY:Mr. Saguaro": {"sheet": "pd_saguaro.png"},
     "PALDEA_ACADEMY:Mr. Salvatore": {"sheet": "pd_salvatore.png"},
