@@ -190,4 +190,58 @@ _st.story_flags["unova_version"] = "BLACK_2"
 check(guide.mission_words(_st, "w1_m10", "Reshiram, the Dark Stone") == "Reshiram, the Dark Stone", "Black 2: the past as written")
 _st.story_flags["unova_version"] = _old
 
+# (J10, 12-15: every way-point step of every mission, all regions - its place and room are walked, its tile is on the map,
+#  and its when / done flags are set somewhere: a step whose flag nothing sets holds the marker there for good - Sevii's
+#  warehouse "Door codes" after Kanto G1 took the number lock out; Unova w1_m4's museum point was a town tile)
+print("Every way-point step leads somewhere real and can be passed")
+CODE_FLAGS = {"walk_cynthia_met", "hi_runaway_155", "hi_runaway_722", "hi_runaway_501"}   # (set by name in code: walk_partners, hisui_story)
+
+
+def _step_flags(v):
+    if isinstance(v, list):
+        return [y for x in v for y in _step_flags(x)]
+    if isinstance(v, dict):
+        return [y for x in v.values() for y in _step_flags(x)]
+    return [v] if isinstance(v, str) else []
+
+
+import collections as _co
+_quoted = _co.Counter(re.findall(r"[\"']([A-Za-z0-9_@.-]+)[\"']", _blob))
+
+
+def _set_somewhere(x):   # (a "not:" flag nothing sets is always true, so it never holds the marker)
+    if ":" in x or x in CODE_FLAGS or x.startswith(("visited_", "beat_", "received_", "feat_", "forms_complete_")) \
+            or x.endswith("_boss_defeated") or (x.startswith("has_") and x.endswith("_badge")):
+        return True
+    return _quoted[x] >= 2
+
+
+_bad_p, _bad_at, _bad_sf = [], [], []
+for i, m in missions.items():
+    for n, s in enumerate(m.get("steps") or []):
+        a = s.get("area") or m.get("target")
+        mp = _tmaps.get(a)
+        if mp is None:
+            _bad_p.append((i, n, a))
+            continue
+        if s.get("room"):
+            rms = dict(mp.get("rooms") or {})
+            for _sm in mp.get("story_maps") or []:
+                rms.update((_sm.get("map") or {}).get("rooms") or {})
+            if s["room"] not in rms:
+                _bad_p.append((i, n, a, s["room"]))
+                continue
+            mp = rms[s["room"]]
+        art, at = (None if s.get("floor") else mp.get("art")), s.get("at")
+        if art and at and not (0 <= at[1] < len(art) and 0 <= at[0] < len(art[at[1]])):
+            _bad_at.append((i, n, a, s.get("room"), at))
+        _bad_sf += [(i, n, x) for x in _step_flags(s.get("done")) + _step_flags(s.get("when")) if not _set_somewhere(x)]
+check(not _bad_p, f"every step's place (and room) is a walked map ({_bad_p[:12]})")
+check(not _bad_at, f"every step's tile is on its map ({_bad_at[:12]})")
+check(not _bad_sf, f"every step's when / done flag is set somewhere ({_bad_sf[:12]})")
+_bad_ci = [(r, c["mission"], c["steps"]) for r in regions for a in book[r] for c in a.get("chapters") or []
+           if c.get("steps") and c.get("mission") in missions
+           and not all(0 <= k < len(missions[c["mission"]].get("steps") or []) for k in c["steps"])]
+check(not _bad_ci, f"every chapter's step numbers are steps of its mission ({_bad_ci[:12]})")
+
 print(f"##### {fails} failures")

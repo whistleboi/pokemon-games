@@ -72,7 +72,7 @@
       {"mission": "sevii_m5", "steps": [0], "title": "The Lady of Four Island", "say": "An old friend has gone home to Four Island. She's heard troubling things about the ice cave across the water."},
       {"mission": "sevii_m5", "steps": [1, 2], "title": "Icefall Cave", "say": "Someone is catching Pokemon deep in the frozen cave, and they aren't catching them kindly."},
       {"mission": "sevii_m5", "steps": [3, 4], "title": "The Dotted Hole", "say": "In Ruin Valley there's a door covered in strange dots. Behind it lies a blue gem... and someone else wants it."},
-      {"mission": "sevii_m5", "steps": [5, 6, 7, 8], "title": "The Rocket Warehouse", "say": "Team Rocket's warehouse on Five Isle Meadow is locked tight. Only their own passwords will open it."},
+      {"mission": "sevii_m5", "steps": [5, 6, 7], "title": "The Rocket Warehouse", "say": "Team Rocket's warehouse on Five Isle Meadow is locked tight. Only their own passwords will open it."},
       {"mission": "sevii_m5b", "title": "The Machine Awakes", "say": "Ruby and Sapphire, side by side at last. Celio's machine is ready to reach the whole world."}
     ]}
   ],
