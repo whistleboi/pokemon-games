@@ -2539584,7 +2539584,7 @@
    "cccccc.........ccccooosooooooooooooooo",
    "cccccc.............oooosoooooooooooooo",
    "ccccccc............oooosoooooooooooooo",
-   "ccccccc............oooossooooooooooooo",
+   "ccccccc..N.........oooossooooooooooooo",
    "cccccc..........cccoooossooooooooooooo",
    "cccccc..........cccoooossooooooooooooo",
    "cccccc..........ccooooossooooooooooooo",
@@ -2539745,6 +2539745,40 @@
      "_look": "sheet:kx_swimmer_m.png",
      "condition": [
       "al_r7_dakota"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Mohn",
+     "action": "EVENT",
+     "_look": "sheet:kx_man_2.png",
+     "condition": [
+      "al_kiawe_trial",
+      "not:al_pelago_open"
+     ],
+     "event": {
+      "world": "pelago",
+      "open": true,
+      "lines": [
+       "???: Ho there! You're the one doing the island challenge, eh? The name's Mohn.",
+       "Mohn: I look after a few islands out at sea - Poke Pelago. Pokemon from your Boxes can go there to play.",
+       "Mohn: Come visit any time, from your MENU. Here, some beans to get you started!"
+      ]
+     }
+    },
+    {
+     "text": "Mohn",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Mohn: Your Pokemon are having a fine time out at Poke Pelago!"
+      ]
+     },
+     "_look": "sheet:kx_man_2.png",
+     "condition": [
+      "al_pelago_open",
+      "not:al_title_won_1"
      ]
     }
    ],
@@ -2545685,7 +2545719,7 @@
      "cccccccccccccccccccccccccccccccccccccccccccc...........cccccccccccccccc...........cccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccc............ccccccchcccccc............cccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccc............ccc........ccc............cccccccccccccccccccccccccccccccccccccc",
-     "ccccccccccccccccccccccccccccccccccccccccccccc..................N..N..............ccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccc...............N.NN..N..............ccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccc....................................ccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccc..................................cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccc.........N................N.......cccccccccccccccccccccccccccccccccccccccc",
@@ -2545812,6 +2545846,42 @@
      "_shadows": true
     },
     "people": [
+     [
+      {
+       "text": "Mohn",
+       "action": "EVENT",
+       "_look": "sheet:kx_man_2.png",
+       "condition": [
+        "al_title_won_1",
+        "not:al_mohn_aether"
+       ],
+       "event": {
+        "flag": "al_mohn_aether",
+        "lines": [
+         "Mohn: So this is Aether Paradise! Pokemon living free and safe - it's a lot like my Poke Pelago.",
+         "Lusamine: ...Have you been here before?",
+         "Mohn: Me? No, never! I'd remember a place like this. ...Well, maybe. I don't remember much, to tell the truth.",
+         "Mohn: Even so, I'm happy. Pokemon left alone in a Box deserve somewhere to rest, don't you think?",
+         "Lusamine: ...Yes. I believe they do. Take care of them - and of yourself.",
+         "(Lusamine watches him go, and says nothing more.)"
+        ]
+       }
+      }
+     ],
+     {
+      "text": "Lusamine",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Lusamine: ..."
+       ]
+      },
+      "_look": "sheet:al_lusamine.png",
+      "condition": [
+       "al_title_won_1",
+       "not:al_mohn_aether"
+      ]
+     },
      [
       {
        "text": "Team Skull Boss Guzma",

@@ -80,3 +80,31 @@ def _g9_totems(node):
 
 
 _G9_TOTEMS = _g9_totems(MAPS)
+
+# ---------------------------------------------------------------- G10: Poke Pelago, and Mohn (USUM)
+# Mohn meets you on Route 7 once Kiawe's trial is done and tells you about Poke Pelago: the MENU's POKE PELAGO opens
+# (src/world/pelago.py, the screen src/states/pelago.py). After you beat Gladion in a title defense (al_title_won_1),
+# Mohn visits Aether Paradise and meets Lusamine, who sees he remembers nothing of her, nor of his past - and lets him go.
+# Mohn walks as a stand-in sheet till his own is drawn (asked of the sprites lane).
+_MOHN = "sheet:kx_man_2.png"
+_add_person(ALOLA_ROUTE_7, *_art_near(ALOLA_ROUTE_7, 9, 20), [
+    {"text": "Mohn", "action": "EVENT", "_look": _MOHN, "condition": [KIAWE_DONE, "not:al_pelago_open"],
+     "event": {"world": "pelago", "open": True,
+               "lines": ["???: Ho there! You're the one doing the island challenge, eh? The name's Mohn.",
+                         "Mohn: I look after a few islands out at sea - Poke Pelago. Pokemon from your Boxes can go there to play.",
+                         "Mohn: Come visit any time, from your MENU. Here, some beans to get you started!"]}},
+    _say("Mohn", "Mohn: Your Pokemon are having a fine time out at Poke Pelago!", _look=_MOHN,
+         condition=["al_pelago_open", "not:al_title_won_1"])])
+_ent = AETHER_PARADISE["rooms"]["entrance"]
+_add_person(_ent, *_art_near(_ent, 60, 15), [
+    {"text": "Mohn", "action": "EVENT", "_look": _MOHN, "condition": ["al_title_won_1", "not:al_mohn_aether"],
+     "event": {"flag": "al_mohn_aether",
+               "lines": ["Mohn: So this is Aether Paradise! Pokemon living free and safe - it's a lot like my Poke Pelago.",
+                         "Lusamine: ...Have you been here before?",
+                         "Mohn: Me? No, never! I'd remember a place like this. ...Well, maybe. I don't remember much, to tell the truth.",
+                         "Mohn: Even so, I'm happy. Pokemon left alone in a Box deserve somewhere to rest, don't you think?",
+                         "Lusamine: ...Yes. I believe they do. Take care of them - and of yourself.",
+                         "(Lusamine watches him go, and says nothing more.)"]}},
+    ])
+_add_person(_ent, *_art_near(_ent, 62, 15), _say("Lusamine", "Lusamine: ...", _look="sheet:al_lusamine.png",
+                                                 condition=["al_title_won_1", "not:al_mohn_aether"]))
