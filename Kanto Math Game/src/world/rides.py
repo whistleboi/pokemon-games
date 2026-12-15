@@ -273,6 +273,9 @@ def riders(game):
 def rider_name(game):
     """Your character, if you have riding pictures; else Red or Leaf, as your walking picture falls back."""
     who = str(getattr(game, "player_character", "") or "red").lower()
+    look = ((getattr(getattr(game, "story_manager", None), "story_flags", None) or {}).get("player_look") or {}).get(who)
+    if look and str(look).rsplit(".", 1)[0] in riders(game):   # (an outfit with riding pictures of its own: the ninja suits, 12-15)
+        return str(look).rsplit(".", 1)[0]
     if who in riders(game):
         return who
     from src.states.overworld import dungeon as dn
@@ -335,7 +338,7 @@ def picture(game, name, facing, col=0):
     from src.states.overworld import dungeon as dn
     from src.core.sprite_paths import char_sheet
     who = rider_name(game)
-    sheet = (dn.sprite_map(game).get("players") or {}).get(who)
+    sheet = (dn.sprite_map(game).get("players") or {}).get(who) or who + ".png"   # (an outfit's rider is named by its sheet)
     try:
         img = pygame.image.load(char_sheet(getattr(game.assets, "assets_dir", None) or "assets", sheet)).convert_alpha()
     except (OSError, TypeError, pygame.error):

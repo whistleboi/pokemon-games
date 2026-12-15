@@ -302,6 +302,10 @@ def _trainer_sprite(game, sprite_name):
         img = game.assets.get_pokemon_image(int(str(sprite_name)[4:]), "normal", False)   #  at the altar: itself in the intro,
         if img:                                                                          #  not a person; Alola 12-01)
             return img
+    elif str(sprite_name or "").startswith("alt:"):   # (a picture in altform/: the Starmobiles, Sprites 12-15)
+        img = game.assets.alt_picture(str(sprite_name)[4:])
+        if img:
+            return img
     elif sprite_name != "{rival_character}":
         from src.world import paldea_version as _pv   # (Arven, Nemona and Team Star dress by Scarlet or Violet: F7 12-12)
         img = game.assets.get_trainer_image(_pv.portrait(game.story_manager, sprite_name) or "rival.png")
@@ -392,6 +396,8 @@ def _start_event_battle(game, area_key, t_info, flag):
     t_info = titan_view.prepare(t_info)            #  round two with Arven beside you, the Titan at twice its HP)
     team = _story_team(game, area_key, t_info)
     titan_view.prepare_team(team, t_info)
+    if str(t_info.get("sprite") or "").startswith("alt:") and team:   # (it is drawn so in the battle too)
+        team[0].wear_picture(game.assets.alt_picture(t_info["sprite"][4:]))
     sprite = _trainer_sprite(game, t_info.get("sprite"))
     dlg = t_info.get("dialogue") or {}
     battle = TrainerBattleState(
